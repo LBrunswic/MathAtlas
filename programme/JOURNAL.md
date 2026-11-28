@@ -1526,3 +1526,23 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (155, no skip), fixtures ✓ (54), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
 - commits: 96d0e572 eca7895e eb60e220 (ledgers: the recorded commit only; restate detect 0)
 - next: `wave` gives T-tac-dual-emitter-examples alone, and no abstract or localisation target is ready, so rule 2 comes first: a planning run to promote T-lad-cite-4-64-local-uniqueness-witness (with the binder note) beside it
+
+## 2026-11-28 18:30 · planning run · rule 2 after wave 64; 247 → 249 targets
+- Promoted to ready: T-lad-cite-4-64-local-uniqueness-witness (keeper). Its four passages are re-located at today's lines. The T2 entry's sketch is to name timelikeLine_isAcausal_zero and splitBy_of_t1_secondCountable. The keeper writes no Lean and runs no scratch compile, so it can share wave 65 with the exclusive emitter target.
+- New ready: T-abs-ers-4-63-union-witness (closer, layer 1, p11, not exclusive): §8 of Causal.ErsWitnesses, timelike-line instances of Prop 4.63's T2 original and its second-countable form. Both are used only inside other forms' proofs today. The hypotheses come from ErsNoArcWitness.data and agreementGlues_clampAgree, with no import change. The auditor is to confirm non-vacuity: the union ]-1, 1[ is larger than hloc's set.
+- New planned: T-lad-cite-4-63-union-witness (keeper). When it is promoted, the planner adds a Witnesses sentence to the binder note of ersprop:PropLocUniqueness.
+- The binder note of ersthm:ThmUnique (papers/ers-predictability): its Witnesses sentence now names one witness per form, including ErsNoArcWitness.corollaries for the _noArc local-uniqueness form and the two new 4.64 instances. It also names timelikeLine_ers_theorem_4_64_Ioo for the original, and says the trade _maxCommonDevelopment_ form has none by name (it follows from its _noArc form). binder.py status unchanged.
+- T-loc-born-infeld-causal's evidence: its ErsWitnesses line references are dated at 689ad392.
+- After waves 65–67, the only work that needs no ruling is the optional T-tool-ladder-standing-space and the PropLocUniqueness binder sentence.
+- Blocking, unchanged:
+  - OQ-95/96;
+  - OQ-97;
+  - OQ-100;
+  - three needs-ruling targets with no OQ row;
+  - OQ-145 with lean-gx;
+  - four research targets.
+- gates: roadmaps ✓, ladder ✓, binder ✓ (status unchanged), tests ✓, blueprint ✓ (agree-binders ✓, 0 page errors), hub: all gates green, no new red
+- next:
+  - wave 65: T-lad-cite-4-64-local-uniqueness-witness (keeper), T-tac-dual-emitter-examples (tactician, exclusive);
+  - wave 66: T-abs-ers-4-63-union-witness, with T-tac-dual-rule-coverage once promoted;
+  - wave 67: T-lad-cite-4-63-union-witness once promoted.
