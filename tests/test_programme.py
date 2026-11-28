@@ -1198,55 +1198,72 @@ class LadderDualKeys(unittest.TestCase):
                                         CC + "CausallyOpenFuture", CC + "CausallyOpen")[0], "iff")
         self.assertEqual(ld._top_split("(a ↔ b) ↔ c ∧ (d ∧ e)", "↔"), ["(a ↔ b)", "c ∧ (d ∧ e)"])
 
-    def test_dry_run_with_a_key_keeps_the_hand_written_dual(self):
-        """With a key on the shipped ladder and the hand-written Dual.lean in the tree, emit-lean
-        --dry-run says Rules.lean and Test.lean are unchanged and keeps Dual.lean and DualTest.lean."""
+    def _dry_run(self, index=None):
+        """emit-lean --dry-run on the shipped ladder (with `lean_index` returning `index` if given): its
+        printed lines, after checking that it touched none of the four Ladder files."""
         import contextlib
         import io
-        if ld.DUAL_MODULE in ld.lean_index().get("generated", ()):
-            self.skipTest("Causal/Ladder/Dual.lean is generated: the switch is done")
-        with open(ld.FILE, encoding="utf-8") as fh:
-            text = fh.read()
-        if "\ndual = " in text:  # the shipped ladder carries its keys (T-lad-dual-keys)
-            keyed = text
-        else:
-            keyed = text.replace('\nid = "is_causal"\n', '\nid = "is_causal"\ndual = "Causal.Causality.dual_isCausal"\n', 1)
-            self.assertNotEqual(keyed, text)
         paths = (ld.RULES, ld.TEST, ld.DUAL, ld.DUAL_TEST)
         before = [os.stat(p).st_mtime_ns for p in paths]
-        with tempfile.TemporaryDirectory() as tmp:
-            f = os.path.join(tmp, "ladder.toml")
-            with open(f, "w", encoding="utf-8") as fh:
-                fh.write(keyed)
-            self.assertEqual(ld.check(ld.load(f)), [])
-            out, saved = io.StringIO(), ld.FILE
-            try:
-                ld.FILE = f
-                with contextlib.redirect_stdout(out):
-                    ld.main(["emit-lean", "--dry-run"])
-            finally:
-                ld.FILE = saved
-        lines = out.getvalue().splitlines()
-        self.assertEqual(lines[:2], ["ladder: lean-causal/Causal/Ladder/Rules.lean unchanged",
+        out, saved = io.StringIO(), ld.lean_index
+        try:
+            if index is not None:
+                ld.lean_index = lambda root=ld.LEAN_ROOT: index
+            with contextlib.redirect_stdout(out):
+                ld.main(["emit-lean", "--dry-run"])
+        finally:
+            ld.lean_index = saved
+        self.assertEqual([os.stat(p).st_mtime_ns for p in paths], before)
+        return out.getvalue().splitlines()
+
+    def test_dry_run_on_the_shipped_tree_reports_all_four_unchanged(self):
+        """Since T-tac-dual-generated the shipped Dual.lean and DualTest.lean are generated, so
+        emit-lean --dry-run on the shipped ladder (which carries its keys, T-lad-dual-keys) prints one
+        line per module it writes, all four unchanged, and touches no file."""
+        ix, d = ld.lean_index(), ld.load()
+        self.assertTrue(ld.has_dual_keys(d))
+        self.assertTrue({ld.DUAL_MODULE, ld.DUAL_TEST_MODULE} <= ix["generated"])
+        self.assertTrue(ld.dual_generated(d, ix))
+        self.assertEqual(self._dry_run(), ["ladder: lean-causal/Causal/Ladder/%s.lean unchanged" % x
+                                           for x in ("Rules", "Test", "Dual", "DualTest")])
+
+    def test_dry_run_with_a_hand_written_dual_keeps_it(self):
+        """The hand-written branch, kept for a tree whose Dual.lean and DualTest.lean are not emit-lean's
+        (as before T-tac-dual-generated): with the shipped index patched so that neither is generated,
+        the dry run keeps both, says Rules.lean would change (in the two docstring lines that call
+        Dual generated, which then call it hand-written), Test.lean unchanged, and touches no file."""
+        import copy
+        ix = copy.deepcopy(ld.lean_index())
+        ix["generated"] -= {ld.DUAL_MODULE, ld.DUAL_TEST_MODULE}
+        self.assertFalse(ld.dual_generated(ld.load(), ix))
+        rules = ld.emit_lean(ld.load(), ix).split("\n")
+        with open(ld.RULES, encoding="utf-8") as fh:
+            shipped = fh.read().split("\n")
+        self.assertEqual(len(rules), len(shipped))
+        diff = [(a, b) for a, b in zip(shipped, rules) if a != b]
+        self.assertEqual(diff, [
+            ("This module imports `Causal.Ladder.Dual`, the time-reversal rules of the same rule set, generated",
+             "This module imports `Causal.Ladder.Dual`, the hand-written time-reversal rules of the same rule"),
+            ("with it from the ladder's `dual` keys, so every user of `causal_ladder` reasons across `C.dual`.",
+             "set, so every user of `causal_ladder` reasons across `C.dual` (T-tac-ladder-dual).")])
+        lines = self._dry_run(ix)
+        self.assertEqual(lines[:2], ["ladder: lean-causal/Causal/Ladder/Rules.lean would change",
                                      "ladder: lean-causal/Causal/Ladder/Test.lean unchanged"])
         self.assertEqual(lines[2:], ["ladder: lean-causal/Causal/Ladder/%s.lean is hand-written: kept (emit-lean "
                                      "writes it from the dual keys once it is removed)" % x for x in ("Dual", "DualTest")])
-        self.assertEqual([os.stat(p).st_mtime_ns for p in paths], before)
 
     def test_shipped_dual_modules(self):
-        """Causal/Ladder/Dual.lean and DualTest.lean are hand-written (T-tac-ladder-dual) until
-        T-tac-dual-generated, and emit-lean's output from then on."""
+        """Causal/Ladder/Dual.lean and DualTest.lean were hand-written (T-tac-ladder-dual) until
+        T-tac-dual-generated, and are emit-lean's output since: both equal the emitter's text on the
+        shipped ladder and index, and start with the generated line."""
         ix, d = ld.lean_index(), ld.load()
+        self.assertTrue(ld.has_dual_keys(d))
         for mod, path, emit in ((ld.DUAL_MODULE, ld.DUAL, ld.emit_dual), (ld.DUAL_TEST_MODULE, ld.DUAL_TEST,
                                                                           ld.emit_dual_test)):
             with open(path, encoding="utf-8") as fh:
                 cur = fh.read()
-            if mod in ix["generated"]:
-                self.assertEqual(cur, emit(d, ix), "%s is stale: run python3 tools/ladder.py emit-lean" % path)
-            else:
-                self.assertFalse(cur.startswith(ld.GENERATED))
-        if not ld.has_dual_keys(d):
-            self.assertIsNone(ld.emit_dual(d, ix))
+            self.assertIn(mod, ix["generated"])
+            self.assertEqual(cur, emit(d, ix), "%s is stale: run python3 tools/ladder.py emit-lean" % path)
 
 
 class Binder(unittest.TestCase):

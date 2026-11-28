@@ -1,0 +1,94 @@
+{
+ "target": "T-tac-dual-generated",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "host": "node1",
+ "head": "58fe5e52",
+ "labels": [],
+ "labels_note": "No paper label: tactic infrastructure. No module docstring in the changed Lean files carries a **`label`** mark (grep of Causal/Ladder/*.lean for '**`': none).",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": [
+   "taskset -c 0-11 lake build --no-build Causal: 'All targets up-to-date (8934 jobs)'; lake build --no-build CausalScaffold: up to date (8779 jobs), only the 7 permitted scaffold sorry warnings replayed.",
+   "taskset -c 0-11 lake env lean -DwarningAsError=true Causal/Ladder/DualExamples.lean: exit 0, no output (the 27 examples pass in their new module).",
+   "sorry tokens in Causal/Ladder/*.lean: 0 in each of the 6 files; the strict lib is warningAsError with globs Causal.* (lakefile.toml), so DualExamples is built strict.",
+   "Axioms (probe via lake env lean --stdin, nothing written in the tree): Lean.collectAxioms over every constant of the namespace Causal.LadderDual (46 found) gives nothing beyond propext/Classical.choice/Quot.sound; #print axioms inextensibleNestedOn_dual, inextensibleNestedOn_of_dual, curvesExtend_dual: [propext, Classical.choice, Quot.sound]. hasTimeFunction_dual_iff and curvesExtend_dual_iff are absent from the environment.",
+   "Builder's scratch/make_check.log (mtime 15:21:44) postdates the last Lean edit of the switch (Basic.lean 15:15:22, Causal.lean 15:15:41; Ladder files 15:14:48, DualExamples 15:14:21): lake build Causal 8934 jobs green, strict sorry 0 in 375 files, axiom sweep 18908 strict declarations standard, 'lean-causal: all gates green', rc=0. With the up-to-date --no-build above, every causal_ladder user compiled on the generated rules."
+  ]
+ },
+ "checks": [
+  {
+   "check": "1. Bytes and the dry run",
+   "commands": [
+    "sha256sum lean-causal/Causal/Ladder/*.lean + the two campaign files; cmp",
+    "python3 tools/ladder.py emit-lean --dry-run",
+    "git diff HEAD -- lean-causal/Causal/Ladder/Rules.lean; git diff HEAD --quiet -- lean-causal/Causal/Ladder/Test.lean"
+   ],
+   "result": "Dual.lean 4b5ed1227c9f… = campaign/T-lad-dual-keys/DualFromLadder.lean (cmp identical); DualTest.lean 95155e0a42fc… = campaign/T-tac-ladder-dual-key/DualKeyedDualTest.lean (cmp identical). Dry run on the live ladder (sha 080ba07b…, the keeper's concurrent edit): Rules, Test, Dual, DualTest all 'unchanged', exit 0. Rules.lean diff: one hunk, lines 41-42 only (the two docstring lines). Test.lean identical to HEAD. The keeper's ladder.toml diff adds 9 [[consequence]] tables and edits notes; no `dual =` line changes."
+  },
+  {
+   "check": "2. The 27 moved examples",
+   "commands": [
+    "git show HEAD:lean-causal/Causal/Ladder/DualTest.lean | sed -n 64,157p vs sed -n 59,152p lean-causal/Causal/Ladder/DualExamples.lean; diff",
+    "grep -n '^example'; grep -c fail_if_success",
+    "grep -n DualExamples lean-causal/Causal.lean"
+   ],
+   "result": "diff empty: the block is byte-identical. 27 examples (DualExamples lines 61-149), 4 negatives (fail_if_success; the 5th grep hit is the docstring), 23 positives. Causal.lean:222 imports Causal.Ladder.DualExamples. DualExamples imports Causal.Ladder.Rules plus 8 vocabulary modules (ArcConnected, CauchyExtension, ChronalNeighbourBridge, CurvesExtend, Generated, LadderLocal, NestedCausalities, Properties), never Causal.Ladder.Dual; all 8 are in Rules' transitive closure, and the file compiles with only `import Causal.Ladder.Rules` (lines 2-9 deleted, fed via --stdin, -DwarningAsError=true: exit 0). See finding 1. The model-import guard (run_cmd) is kept and passed."
+  },
+  {
+   "check": "3. The rule set",
+   "commands": [
+    "attribute lines of HEAD's hand-written Dual.lean (two attribute blocks) vs the live file's 46 one-line attributes",
+    "probe (lake env lean --stdin): HEAD's Dual.lean text, namespace renamed Causal.LadderDualHEAD, attributes dropped, compiled beside `import Causal.Ladder.Dual`; for the 44 shared names compare levelParams, Expr.eqv of the types, and the binder telescope (names with macro scopes erased, binder info)"
+   ],
+   "result": "HEAD: 44 attributed rules (23 plain safe forward, 21 with pattern Causality.dual C) + the 2 unattributed iffs. Live: 46 (24 plain, 22 pattern). Same names; kind identical for every shared rule; only new: inextensibleNestedOn_of_dual (plain) and inextensibleNestedOn_dual (pattern). Types: 44 of 44 alpha-equivalent, same level params, 44 of 44 binder telescopes equal up to macro scopes (the only raw difference is the hygienic instance name inst._@.<module>, an artifact of compiling the probe from stdin); 0 elaboration errors in the probe. New types: C.InextensibleNestedOn C' W → C.dual.InextensibleNestedOn C'.dual W and its converse, from Causal.Causality.dual_inextensibleNestedOn_iff. Users of the dropped iffs (grep of the hub excluding .lake/.git/campaign): none in any Lean package (lean-causal Causal and scaffold, lean, lean-gx, lean-benzecri, lean-egf, lean-syracuse, lean-yamabe), binder, ledger, ladder or curation; named only in the journal, the roadmap, kb/0248 and the generated reports/atlas and reports/blueprint data. No Causal.LadderDual.* use outside Causal/Ladder/."
+  },
+  {
+   "check": "4. Import closure of Causal.Ladder.Rules",
+   "commands": ["python3 import walk over the sources at HEAD (git show) and live"],
+   "result": "Rules' own imports identical to HEAD. Closure (Causal.* modules, Rules included) 52 -> 54: gains exactly Causal.InextensibleNestedBasics and Causal.LineDevelopment, loses none. Neither reaches Rules or Dual (no cycle). No model module (Causal.Minkowski, Static, SingularFlat, Flat*, Model.*, Port.*) in the closure; the run_cmd guards of Test, DualTest and DualExamples compiled. Generated Dual imports 15 (HEAD 13: -Inextensible, +Generated, +InextensibleNestedBasics, +TimelikeHomotopy), as the REPORT says."
+  },
+  {
+   "check": "5. Tests and tool gates",
+   "commands": [
+    "python3 unittest TextTestRunner over tests.test_programme + tests.test_roadmap",
+    "in-process mutants (no file written; Ladder mtimes checked unchanged after)",
+    "bash tools/fixtures/ladder/run.sh",
+    "python3 tools/ladder.py check"
+   ],
+   "result": "run 139, failures 0, errors 0, skipped 0, expectedFailures 0, unexpectedSuccesses 0. Read: _dry_run patches ld.lean_index (main reads it as a module global at call time, so the patch reaches emit-lean) and asserts the four files' mtimes unchanged; test_dry_run_on_the_shipped_tree asserts keys present, both modules in index['generated'], dual_generated true, and exactly the four 'unchanged' lines; test_dry_run_with_a_hand_written_dual_keeps_it, on a deep-copied index without the two modules, asserts dual_generated false, emit_lean differing from the shipped Rules.lean in exactly the two docstring lines (by content), and the 'would change' / 'unchanged' / two 'hand-written: kept' lines; test_shipped_dual_modules is unconditional. Mutants: (a) the tree's Dual/DualTest hand-written (index without them) -> four-unchanged test FAIL, shipped-modules test FAIL, hand-written test PASS (as it should); (b) dual_generated ignoring a hand-written module -> hand-written test FAIL; (c) emit_dual_test one line longer -> four-unchanged FAIL, shipped-modules FAIL; restored: all PASS. Unkeyed emit_dual/emit_dual_test None stays covered at tests/test_programme.py:997-999. Fixture: 50 breakages, 'every breakage fails the check', exit 1 (run.sh's success contract). check passes: 27 properties, 28 implications, 108 counterexamples, 140 consequences."
+  },
+  {
+   "check": "6. Build state",
+   "result": "See build. Up to date now; make_check.log postdates every Lean edit."
+  },
+  {
+   "check": "7. Prose and tools/ladder.py",
+   "commands": [
+    "git diff HEAD -- Basic.lean, README.md, tools/ladder.py",
+    "ast.dump of HEAD vs live tools/ladder.py with module/function/class docstrings removed"
+   ],
+   "result": "tools/ladder.py: code identical modulo docstrings and comments (ast equal); hunks at :11 (help docstring) and :1708-1712 (comment), both accurate (_written / dual_generated read as described). Basic.lean:15-19 accurate; Basic.lean:51-53's invariant still holds of the generated docstring's Termination paragraph. README row 62 and 102 counts match the files: 46 rules = 19 two-sided x2 + 3 pair x2 + 2 introductions; 24 `dual =` lines in programme/ladder.toml; DualTest 544 examples = 85 `by causal_ladder` positives (68+7+4+6) + 459 fail_if_success (the 545th '^example' grep hit is docstring line 23). Row 103 and DualExamples' docstring: see finding 1. DualExamples' docstring has title, SCOPE (true: the dual.dual positive closes by assumption and says so; inextensible_nested is tested only in DualTest, :233-236) and Provenance; no label, so no checklist is due (kb/0006)."
+  },
+  {
+   "check": "8. Scope",
+   "commands": ["git status --short --untracked-files=all"],
+   "result": "The builder's changes are the dispatched files: lean-causal/Causal.lean, Causal/Ladder/{Basic,Dual,DualTest,Rules}.lean, new Causal/Ladder/DualExamples.lean, lean-causal/README.md, tools/ladder.py, tests/test_programme.py, the campaign directory. Test.lean rewritten with identical bytes (no diff). The removal of the hand-written Dual/DualTest is the intended replacement by emit-lean. Others' paths, as the dispatch says: programme/ladder.toml, programme/roadmap.toml, reports/programme/numbers.py, papers/*/certificate/{RESTATED.md,restatements.toml,restate/CHECK-*} (present at the start of this audit). Not in the dispatch's list: lean-causal/kb/entries/{0048,0248,0264,0336} became modified during this audit (all four mtimes 15:30:40, after REPORT.json at 15:29:26); their text is the REPORT's stale_kb_for_the_master proposals, so they read as the master's curation, not the builder's. The master should confirm they are its own and commit them with its curation."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/Ladder/DualExamples.lean:24 and lean-causal/README.md:103",
+   "what": "Both say DualExamples 'imports `Causal.Ladder.Rules` only, as a user of the tactic does'. It imports Rules and 8 more modules (DualExamples.lean:2-9: ArcConnected, CauchyExtension, ChronalNeighbourBridge, CurvesExtend, Generated, LadderLocal, NestedCausalities, Properties). The REPORT (step 3) states this correctly. All 8 are already in Rules' transitive closure, so they are redundant: the file compiles with `import Causal.Ladder.Rules` alone (checked with -DwarningAsError=true via --stdin, exit 0). The true part of the claim, that it never imports Causal.Ladder.Dual directly, holds.",
+   "fix": "Delete DualExamples.lean lines 2-9, which makes both sentences true with no prose edit and needs a rebuild of DualExamples only (nothing imports it but Causal). Or keep the imports and reword both places to 'imports `Causal.Ladder.Rules` and vocabulary modules already in its closure, never `Causal.Ladder.Dual`'."
+  }
+ ],
+ "notes": [
+  "Disclosed by the builder and not counted as findings: the generated docstrings of Dual.lean (:80) and DualTest.lean do not name Causal.Ladder.DualExamples. What they say is still true, and fixing it is an emitter change proposed for later. tools/ladder.py:15-16 (--dry-run help) and :1011-1013, and tools/fixtures/ladder/breakages.py:157 still describe the hand-written Dual; all three are outside this target's lines.",
+  "The REPORT's evidence logs scratch/make_check.log, build_ladder.log, emit_lean.out and fixture_ladder.out are git-ignored (.gitignore:10 '*.log', and *.out), so the committed campaign directory will not contain them. Earlier campaigns are the same; this is noted only so that nobody looks for them in git.",
+  "Every probe ran from /tmp through `lake env lean --stdin`, one process at a time under taskset -c 0-11. No lake build was run and nothing was written in the tree except this file."
+ ]
+}

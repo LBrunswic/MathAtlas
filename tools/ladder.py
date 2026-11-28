@@ -8,7 +8,7 @@
                                                checked edges and facts (and its tests,
                                                Causal/Ladder/Test.lean); when a property carries
                                                a `dual` key, also Causal/Ladder/Dual.lean and
-                                               DualTest.lean, unless they are hand-written
+                                               DualTest.lean, never over a hand-written one
     python3 tools/ladder.py dot                the implication DAG in Graphviz
     -h, --help anywhere                        this text; nothing is read or written. Any other
                                                argument a subcommand does not take: exit 2.
@@ -1705,10 +1705,11 @@ def emit_test(data, index=None):
 #                                on C.dual with its two-sided premises on C, each introduction, each
 #                                pair node both ways; and, not derived, every cross pair a
 #                                counterexample of the ladder, or its time reversal, refutes.
-# A module on disk whose first line is not GENERATED is never overwritten (_written): the hand-written
-# Dual.lean and DualTest.lean of T-tac-ladder-dual stay until T-tac-dual-generated removes them, and
-# Rules.lean calls Dual hand-written until then (dual_generated). With no key, emit-lean writes
-# exactly what it wrote before the key existed.
+# A module on disk whose first line is not GENERATED is never overwritten (_written), and Rules.lean
+# calls Dual hand-written while it is (dual_generated): so the hand-written Dual.lean and DualTest.lean
+# of T-tac-ladder-dual were kept until T-tac-dual-generated removed them (2026-11-28), and emit-lean
+# has written both from the keys since. With no key, emit-lean writes exactly what it wrote before
+# the key existed.
 
 DUAL = os.path.join(LEAN_ROOT, "Causal", "Ladder", "Dual.lean")
 DUAL_TEST = os.path.join(LEAN_ROOT, "Causal", "Ladder", "DualTest.lean")

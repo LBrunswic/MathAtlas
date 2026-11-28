@@ -12,10 +12,11 @@ hand), one per `checked` implication of the ladder that carries no side conditio
 whose witness lives in the ETT layer, and one per `checked` fact (a property every causality has,
 on the spaces of its standing) whose witness's module `Causal.Ladder.Rules` may import;
 `Causal.Ladder.Test`, generated with it, shows the tactic derives exactly the transitive closure
-of the emitted rules. `Causal.Ladder.Rules` imports `Causal.Ladder.Dual`, the hand-written rules
-of the same rule set that cross time reversal (`C.dual`), so every user of the tactic has them;
-`Causal.Ladder.DualTest` shows what they derive. A rule set must be declared in a module other
-than the ones that add rules to it (an aesop restriction), hence this file.
+of the emitted rules. `Causal.Ladder.Rules` imports `Causal.Ladder.Dual`, the rules of the same
+rule set that cross time reversal (`C.dual`), generated with it from the ladder's `dual` keys, so
+every user of the tactic has them; `Causal.Ladder.DualTest`, generated with them, and the
+hand-written `Causal.Ladder.DualExamples` show what they derive. A rule set must be declared in
+a module other than the ones that add rules to it (an aesop restriction), hence this file.
 
 Usage: with hypotheses `hT : C.Tarentin`, `hO : C.CausallyOpen`, `hS : C.StronglyCausal` in
 context, `causal_ladder` closes `C.StronglyCausalOpen` or `C.CausallyOpenFuture`. Import

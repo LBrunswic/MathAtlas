@@ -38,8 +38,8 @@ rule with the rule pattern of its causality (it holds of every causality term in
 implications can use it). A fact whose witness's module imports this module cannot be a rule
 here (an import cycle): `Causal.Ladder.Test` registers it locally, to test the rule.
 
-This module imports `Causal.Ladder.Dual`, the hand-written time-reversal rules of the same rule
-set, so every user of `causal_ladder` reasons across `C.dual` (T-tac-ladder-dual).
+This module imports `Causal.Ladder.Dual`, the time-reversal rules of the same rule set, generated
+with it from the ladder's `dual` keys, so every user of `causal_ladder` reasons across `C.dual`.
 Every other checked implication or fact is a `-- skipped` line below, with its reason.
 Regenerate with `python3 tools/ladder.py emit-lean`; `Causal.Ladder.Test` is generated with it.
 
