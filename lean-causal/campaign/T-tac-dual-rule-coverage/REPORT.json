@@ -1,0 +1,1192 @@
+{
+ "package": "T-tac-dual-rule-coverage",
+ "target": "T-tac-dual-rule-coverage (wave 67, tactician, optional p11; package lean-causal, not exclusive; the only lake user of the wave)",
+ "host": "node1",
+ "head": "a85557fc",
+ "files": [
+  "lean-causal/scripts/dual_rule_coverage.py (new, 761 lines, sha256 c60702af after fix round 1; beside sorry_count.py, outside every lakefile glob)",
+  "tests/test_programme.py (new class DualRuleCoverage, 13 tests after fix round 1, and `import json`; nothing else changed)",
+  "tools/fixtures/ladder/dual-coverage/covered/Erase_is_causal.lean, .out (a recorded run of the script on node1, is_causal's file erasing its own rules; re-recorded in fix round 1, with the sentinel)",
+  "tools/fixtures/ladder/dual-coverage/uncovered/Erase_is_causal.lean, .out (the fixture on which it fails, the same file erasing tarentin's rules instead; re-recorded in fix round 1)",
+  "lean-causal/campaign/T-tac-dual-rule-coverage/: REPORT.json, per_key.json/.out, per_rule.json/.out, fixture_erase_instead.json/.out (the three runs' --json and stdout), mutants.py (13 mutants of the script, each must fail the tests), scratch/Erase_globally_hyperbolic.lean/.out (the excepted key's scratch file and Lean's answer, the finding's evidence)"
+ ],
+ "not_written": "tools/ladder.py, programme/ladder.toml, lean-causal/Causal/** (git status: clean), Causal.lean, lean-causal/Makefile, lakefile.toml, scripts/AxiomSweep.lean and sorry_count.py, tools/fixtures/ladder/run.sh and breakages.py, kb/: each sha256 equal to HEAD's blob, except programme/ladder.toml (54ce5a58, HEAD 85bbd374), which the keeper edited during the wave (comments; emit-lean --dry-run unchanged, the matrix of HEAD's ladder and of today's equal, sha e8f0707a…). No emit-lean without --dry-run, no lake build, no git write, nothing committed.",
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [],
+ "script": {
+  "path": "lean-causal/scripts/dual_rule_coverage.py",
+  "run": [
+   "python3 lean-causal/scripts/dual_rule_coverage.py                       # every dual key, both its rules erased (26 compiles, 75 s on node1)",
+   "python3 lean-causal/scripts/dual_rule_coverage.py --per-rule            # every rule erased alone (51 compiles, 140 s)",
+   "python3 lean-causal/scripts/dual_rule_coverage.py --key ID [--key ID2]  # some keys only",
+   "python3 lean-causal/scripts/dual_rule_coverage.py --key is_causal --erase-instead tarentin   # the Lean half of the fixture: must exit 1",
+   "python3 lean-causal/scripts/dual_rule_coverage.py --plan [--keep DIR]   # write the scratch files, compile nothing",
+   "--json FILE (results), --keep DIR (scratch files and Lean's output; refused under Causal/, scaffold/, .lake/), --cpus (taskset list, default 0-11), --timeout (per compile, default 600 s)"
+  ],
+  "exit": "0 every key covered but the listed EXCEPTIONS (each printed with its reason); 1 a key uncovered and not excepted, an unreadable run (a pre-check or the control failing, an unexpected Lean message, an exit status other than 0 or 1, the end-of-file sentinel missing or not the last message), a baseline probe that does not close, a stale exception, or a joint run of an exception uncovered; 2 a precondition (emit-lean --dry-run not unchanged, Lake reporting the Ladder modules out of date, a text that does not parse) or an argument (nothing compiled).",
+  "how": "Preconditions: `python3 tools/ladder.py emit-lean --dry-run` must report Rules.lean, Dual.lean and DualTest.lean `unchanged` (Test.lean is not read), and `lake build --no-build Causal.Ladder.Rules Causal.Ladder.Dual Causal.Ladder.DualTest` must exit 0 (fix round 1: Lake's own hash-based judgement; DualTest imports exactly the scratch files' imports, so it covers every olean a compile reads; it builds nothing; --plan runs no lake). The keys and their rules are parsed off Dual.lean (each `-- <id>: …` comment and the `attribute [aesop … (rule_sets := [CausalLadder])] name` lines under it; the patterned one is p_dual, C → C.dual), the 85 derived examples off DualTest.lean (sections from `Derived across time reversal` to `Not derived`; each example one line under its `-- P(…) ⇒ Q(…)` comment); a format change raises and exits 2. A key's own examples: its two diagonal examples (two-sided and pair keys), its two introduction examples (introductions); per rule, p_dual owns P(C) ⇒ P(C.dual), p_of_dual the converse. One baseline file probes all 85 with nothing erased: each must report `closes`, else a probe cannot see a closing example and every verdict would be vacuous. Then one file per key (or rule), compiled one at a time by `taskset -c 0-11 lake env lean -DmaxErrors=0 --json <file>` from lean-causal/ (writes nothing under .lake): the own examples verbatim (pre, must close); `erase_aesop_rules [<rules> (rule_sets := [CausalLadder])]`; all 85 derived examples in DualTest's own refuted form (`example <hyps> : True := by` / `fail_if_success have : <goal> := by causal_ladder` / `trivial`), so an example that still closes is exactly one error `The tactic provided to \\`fail_if_success\\` succeeded but was expected to fail` at its block and one that fails is silent; one own example of another key, verbatim (control, must close; chosen as the next key in Dual's order whose first own example the model predicts kept); last, `#print \"dual_rule_coverage: end of file\"`, the sentinel, whose message must be the last of the run (fix round 1). Lean's `--json` messages are mapped to the blocks by line; any other message, a message outside every block, an exit status that disagrees with the error count or is not 0 or 1, or a missing or misplaced sentinel makes the run invalid. A key is covered when at least one own example fails after the erasure. Each run's lost set is compared with ladder.py's model (dual_lits' edges and facts without standing, dual_close with the reversal split by direction): reported, never a verdict.",
+  "exceptions": "EXCEPTIONS (in the script, with its reason): globally_hyperbolic, partners is_causal and causally_compact. An excepted key's runs are reported `uncovered (EXCEPTION)` with the reason; each partner adds a joint run erasing both keys' rules, which must be covered (so the reason is checked by Lean, not trusted); an excepted key found covered (a stale exception) or a joint run uncovered fails the check. The --erase-instead fixture is never excepted."
+ },
+ "preconditions_observed": "emit-lean --dry-run: Rules, Test, Dual, DualTest unchanged; `lake build --no-build Causal.Ladder.Rules Causal.Ladder.Dual Causal.Ladder.DualTest`: 'All targets up-to-date (3139 jobs)', exit 0, 0.8 s, no file under .lake written; check: 27 properties, 28 implications, 108 counterexamples, 149 consequences.",
+ "baseline": "Baseline.lean: 85 probes, 85 close with nothing erased (2.7 s).",
+ "per_key": [
+  {
+   "run": "is_causal",
+   "status": "covered",
+   "seconds": 2.73,
+   "erased": [
+    "isCausal_of_dual",
+    "isCausal_dual"
+   ],
+   "own": [
+    "[1] DualTest.lean:65 is_causal(C) ⇒ is_causal(C.dual): fails after the erasure",
+    "[2] DualTest.lean:67 is_causal(C.dual) ⇒ is_causal(C): fails after the erasure"
+   ],
+   "control": "[3] strongly_causal(C) ⇒ strongly_causal(C.dual): closes",
+   "lost": [
+    "[1] is_causal(C) ⇒ is_causal(C.dual)",
+    "[2] is_causal(C.dual) ⇒ is_causal(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "strongly_causal",
+   "status": "covered",
+   "seconds": 2.83,
+   "erased": [
+    "stronglyCausal_of_dual",
+    "stronglyCausal_dual"
+   ],
+   "own": [
+    "[3] DualTest.lean:69 strongly_causal(C) ⇒ strongly_causal(C.dual): fails after the erasure",
+    "[5] DualTest.lean:73 strongly_causal(C.dual) ⇒ strongly_causal(C): fails after the erasure"
+   ],
+   "control": "[8] strongly_causal_open(C) ⇒ strongly_causal_open(C.dual): closes",
+   "lost": [
+    "[3] strongly_causal(C) ⇒ strongly_causal(C.dual)",
+    "[5] strongly_causal(C.dual) ⇒ strongly_causal(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "strongly_causal_open",
+   "status": "covered",
+   "seconds": 2.82,
+   "erased": [
+    "stronglyCausalOpen_of_dual",
+    "stronglyCausalOpen_dual"
+   ],
+   "own": [
+    "[8] DualTest.lean:79 strongly_causal_open(C) ⇒ strongly_causal_open(C.dual): fails after the erasure",
+    "[11] DualTest.lean:85 strongly_causal_open(C.dual) ⇒ strongly_causal_open(C): fails after the erasure"
+   ],
+   "control": "[14] globally_hyperbolic(C) ⇒ globally_hyperbolic(C.dual): closes",
+   "lost": [
+    "[8] strongly_causal_open(C) ⇒ strongly_causal_open(C.dual)",
+    "[11] strongly_causal_open(C.dual) ⇒ strongly_causal_open(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "globally_hyperbolic",
+   "status": "uncovered (EXCEPTION)",
+   "seconds": 2.81,
+   "erased": [
+    "globallyHyperbolic_of_dual",
+    "globallyHyperbolic_dual"
+   ],
+   "own": [
+    "[14] DualTest.lean:91 globally_hyperbolic(C) ⇒ globally_hyperbolic(C.dual): closes after the erasure",
+    "[17] DualTest.lean:97 globally_hyperbolic(C.dual) ⇒ globally_hyperbolic(C): closes after the erasure"
+   ],
+   "control": "[19] causally_compact(C) ⇒ causally_compact(C.dual): closes",
+   "lost": [],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "globally_hyperbolic+is_causal",
+   "status": "covered",
+   "seconds": 2.76,
+   "erased": [
+    "globallyHyperbolic_of_dual",
+    "globallyHyperbolic_dual",
+    "isCausal_of_dual",
+    "isCausal_dual"
+   ],
+   "own": [
+    "[14] DualTest.lean:91 globally_hyperbolic(C) ⇒ globally_hyperbolic(C.dual): fails after the erasure",
+    "[17] DualTest.lean:97 globally_hyperbolic(C.dual) ⇒ globally_hyperbolic(C): fails after the erasure"
+   ],
+   "control": "[19] causally_compact(C) ⇒ causally_compact(C.dual): closes",
+   "lost": [
+    "[1] is_causal(C) ⇒ is_causal(C.dual)",
+    "[2] is_causal(C.dual) ⇒ is_causal(C)",
+    "[13] globally_hyperbolic(C) ⇒ is_causal(C.dual)",
+    "[14] globally_hyperbolic(C) ⇒ globally_hyperbolic(C.dual)",
+    "[16] globally_hyperbolic(C.dual) ⇒ is_causal(C)",
+    "[17] globally_hyperbolic(C.dual) ⇒ globally_hyperbolic(C)",
+    "[75] is_causal(C) ∧ causally_compact(C) ⇒ globally_hyperbolic(C.dual) (Causal.Causality.IsCausal.globallyHyperbolic on C.dual)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "globally_hyperbolic+causally_compact",
+   "status": "covered",
+   "seconds": 2.8,
+   "erased": [
+    "globallyHyperbolic_of_dual",
+    "globallyHyperbolic_dual",
+    "causallyCompact_of_dual",
+    "causallyCompact_dual"
+   ],
+   "own": [
+    "[14] DualTest.lean:91 globally_hyperbolic(C) ⇒ globally_hyperbolic(C.dual): fails after the erasure",
+    "[17] DualTest.lean:97 globally_hyperbolic(C.dual) ⇒ globally_hyperbolic(C): fails after the erasure"
+   ],
+   "control": "[21] push_up(C) ⇒ push_up(C.dual): closes",
+   "lost": [
+    "[14] globally_hyperbolic(C) ⇒ globally_hyperbolic(C.dual)",
+    "[15] globally_hyperbolic(C) ⇒ causally_compact(C.dual)",
+    "[17] globally_hyperbolic(C.dual) ⇒ globally_hyperbolic(C)",
+    "[18] globally_hyperbolic(C.dual) ⇒ causally_compact(C)",
+    "[19] causally_compact(C) ⇒ causally_compact(C.dual)",
+    "[20] causally_compact(C.dual) ⇒ causally_compact(C)",
+    "[75] is_causal(C) ∧ causally_compact(C) ⇒ globally_hyperbolic(C.dual) (Causal.Causality.IsCausal.globallyHyperbolic on C.dual)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "causally_compact",
+   "status": "covered",
+   "seconds": 2.72,
+   "erased": [
+    "causallyCompact_of_dual",
+    "causallyCompact_dual"
+   ],
+   "own": [
+    "[19] DualTest.lean:101 causally_compact(C) ⇒ causally_compact(C.dual): fails after the erasure",
+    "[20] DualTest.lean:103 causally_compact(C.dual) ⇒ causally_compact(C): fails after the erasure"
+   ],
+   "control": "[21] push_up(C) ⇒ push_up(C.dual): closes",
+   "lost": [
+    "[19] causally_compact(C) ⇒ causally_compact(C.dual)",
+    "[20] causally_compact(C.dual) ⇒ causally_compact(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "push_up",
+   "status": "covered",
+   "seconds": 2.76,
+   "erased": [
+    "pushUp_of_dual",
+    "pushUp_dual"
+   ],
+   "own": [
+    "[21] DualTest.lean:105 push_up(C) ⇒ push_up(C.dual): fails after the erasure",
+    "[23] DualTest.lean:109 push_up(C.dual) ⇒ push_up(C): fails after the erasure"
+   ],
+   "control": "[25] causally_open(C) ⇒ causally_open(C.dual): closes",
+   "lost": [
+    "[21] push_up(C) ⇒ push_up(C.dual)",
+    "[23] push_up(C.dual) ⇒ push_up(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "causally_open",
+   "status": "covered",
+   "seconds": 2.8,
+   "erased": [
+    "causallyOpen_of_dual",
+    "causallyOpen_dual"
+   ],
+   "own": [
+    "[25] DualTest.lean:113 causally_open(C) ⇒ causally_open(C.dual): fails after the erasure",
+    "[29] DualTest.lean:121 causally_open(C.dual) ⇒ causally_open(C): fails after the erasure"
+   ],
+   "control": "[33] absolutely_minimal(C) ⇒ absolutely_minimal(C.dual): closes",
+   "lost": [
+    "[25] causally_open(C) ⇒ causally_open(C.dual)",
+    "[26] causally_open(C) ⇒ causally_open_future(C.dual)",
+    "[29] causally_open(C.dual) ⇒ causally_open(C)",
+    "[30] causally_open(C.dual) ⇒ causally_open_future(C)",
+    "[77] causally_open_future(C) ∧ causally_open_future(C.dual) ⇒ causally_open(C.dual) (causallyOpen_of_future_of_past)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "absolutely_minimal",
+   "status": "covered",
+   "seconds": 2.72,
+   "erased": [
+    "absolutelyMinimal_of_dual",
+    "absolutelyMinimal_dual"
+   ],
+   "own": [
+    "[33] DualTest.lean:129 absolutely_minimal(C) ⇒ absolutely_minimal(C.dual): fails after the erasure",
+    "[34] DualTest.lean:131 absolutely_minimal(C.dual) ⇒ absolutely_minimal(C): fails after the erasure"
+   ],
+   "control": "[36] causally_arc_connected(C) ⇒ causally_arc_connected(C.dual): closes",
+   "lost": [
+    "[33] absolutely_minimal(C) ⇒ absolutely_minimal(C.dual)",
+    "[34] absolutely_minimal(C.dual) ⇒ absolutely_minimal(C)",
+    "[73] absolutely_minimal(C) ∧ locally_causally_open_future(C.dual) ⇒ causally_open_future(C.dual) (Causal.Causality.AbsolutelyMinimal.causallyOpenFuture_of_locallyCausallyOpenFuture on C.dual)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "causally_arc_connected",
+   "status": "covered",
+   "seconds": 2.77,
+   "erased": [
+    "causallyArcConnected_of_dual",
+    "causallyArcConnected_dual"
+   ],
+   "own": [
+    "[36] DualTest.lean:135 causally_arc_connected(C) ⇒ causally_arc_connected(C.dual): fails after the erasure",
+    "[38] DualTest.lean:139 causally_arc_connected(C.dual) ⇒ causally_arc_connected(C): fails after the erasure"
+   ],
+   "control": "[39] causally_plain(C) ⇒ causally_plain(C.dual): closes",
+   "lost": [
+    "[36] causally_arc_connected(C) ⇒ causally_arc_connected(C.dual)",
+    "[38] causally_arc_connected(C.dual) ⇒ causally_arc_connected(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "causally_plain",
+   "status": "covered",
+   "seconds": 2.75,
+   "erased": [
+    "causallyPlain_of_dual",
+    "causallyPlain_dual"
+   ],
+   "own": [
+    "[39] DualTest.lean:141 causally_plain(C) ⇒ causally_plain(C.dual): fails after the erasure",
+    "[40] DualTest.lean:143 causally_plain(C.dual) ⇒ causally_plain(C): fails after the erasure"
+   ],
+   "control": "[41] tarentin(C) ⇒ tarentin(C.dual): closes",
+   "lost": [
+    "[39] causally_plain(C) ⇒ causally_plain(C.dual)",
+    "[40] causally_plain(C.dual) ⇒ causally_plain(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "tarentin",
+   "status": "covered",
+   "seconds": 2.8,
+   "erased": [
+    "tarentin_of_dual",
+    "tarentin_dual"
+   ],
+   "own": [
+    "[41] DualTest.lean:145 tarentin(C) ⇒ tarentin(C.dual): fails after the erasure",
+    "[42] DualTest.lean:147 tarentin(C.dual) ⇒ tarentin(C): fails after the erasure"
+   ],
+   "control": "[44] time_function(C) ⇒ time_function(C.dual): closes",
+   "lost": [
+    "[41] tarentin(C) ⇒ tarentin(C.dual)",
+    "[42] tarentin(C.dual) ⇒ tarentin(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "time_function",
+   "status": "covered",
+   "seconds": 2.78,
+   "erased": [
+    "hasTimeFunction_of_dual",
+    "hasTimeFunction_dual"
+   ],
+   "own": [
+    "[44] DualTest.lean:151 time_function(C) ⇒ time_function(C.dual): fails after the erasure",
+    "[47] DualTest.lean:157 time_function(C.dual) ⇒ time_function(C): fails after the erasure"
+   ],
+   "control": "[49] curves_extend(C) ⇒ curves_extend(C.dual): closes",
+   "lost": [
+    "[44] time_function(C) ⇒ time_function(C.dual)",
+    "[47] time_function(C.dual) ⇒ time_function(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "curves_extend",
+   "status": "covered",
+   "seconds": 2.79,
+   "erased": [
+    "curvesExtend_of_dual",
+    "curvesExtend_dual"
+   ],
+   "own": [
+    "[49] DualTest.lean:161 curves_extend(C) ⇒ curves_extend(C.dual): fails after the erasure",
+    "[50] DualTest.lean:163 curves_extend(C.dual) ⇒ curves_extend(C): fails after the erasure"
+   ],
+   "control": "[51] locally_push_up(C) ⇒ locally_push_up(C.dual): closes",
+   "lost": [
+    "[49] curves_extend(C) ⇒ curves_extend(C.dual)",
+    "[50] curves_extend(C.dual) ⇒ curves_extend(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "locally_push_up",
+   "status": "covered",
+   "seconds": 2.78,
+   "erased": [
+    "locallyPushUp_of_dual",
+    "locallyPushUp_dual"
+   ],
+   "own": [
+    "[51] DualTest.lean:165 locally_push_up(C) ⇒ locally_push_up(C.dual): fails after the erasure",
+    "[52] DualTest.lean:167 locally_push_up(C.dual) ⇒ locally_push_up(C): fails after the erasure"
+   ],
+   "control": "[54] locally_causally_open(C) ⇒ locally_causally_open(C.dual): closes",
+   "lost": [
+    "[51] locally_push_up(C) ⇒ locally_push_up(C.dual)",
+    "[52] locally_push_up(C.dual) ⇒ locally_push_up(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "locally_causally_open",
+   "status": "covered",
+   "seconds": 2.75,
+   "erased": [
+    "locallyCausallyOpen_of_dual",
+    "locallyCausallyOpen_dual"
+   ],
+   "own": [
+    "[54] DualTest.lean:171 locally_causally_open(C) ⇒ locally_causally_open(C.dual): fails after the erasure",
+    "[56] DualTest.lean:175 locally_causally_open(C.dual) ⇒ locally_causally_open(C): fails after the erasure"
+   ],
+   "control": "[58] chronal_neighbours(C) ⇒ chronal_neighbours(C.dual): closes",
+   "lost": [
+    "[53] locally_causally_open(C) ⇒ locally_causally_open_future(C.dual)",
+    "[54] locally_causally_open(C) ⇒ locally_causally_open(C.dual)",
+    "[55] locally_causally_open(C.dual) ⇒ locally_causally_open_future(C)",
+    "[56] locally_causally_open(C.dual) ⇒ locally_causally_open(C)",
+    "[79] locally_causally_open_future(C) ∧ locally_causally_open_future(C.dual) ⇒ locally_causally_open(C.dual) (locallyCausallyOpen_of_future_of_past)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "chronal_neighbours",
+   "status": "covered",
+   "seconds": 2.8,
+   "erased": [
+    "chronalNeighbours_of_dual",
+    "chronalNeighbours_dual"
+   ],
+   "own": [
+    "[58] DualTest.lean:179 chronal_neighbours(C) ⇒ chronal_neighbours(C.dual): fails after the erasure",
+    "[61] DualTest.lean:185 chronal_neighbours(C.dual) ⇒ chronal_neighbours(C): fails after the erasure"
+   ],
+   "control": "[63] has_chronal_neighbour(C) ⇒ has_chronal_neighbour(C.dual): closes",
+   "lost": [
+    "[58] chronal_neighbours(C) ⇒ chronal_neighbours(C.dual)",
+    "[61] chronal_neighbours(C.dual) ⇒ chronal_neighbours(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "has_chronal_neighbour",
+   "status": "covered",
+   "seconds": 2.72,
+   "erased": [
+    "hasChronalNeighbourEverywhere_of_dual",
+    "hasChronalNeighbourEverywhere_dual"
+   ],
+   "own": [
+    "[63] DualTest.lean:189 has_chronal_neighbour(C) ⇒ has_chronal_neighbour(C.dual): fails after the erasure",
+    "[64] DualTest.lean:191 has_chronal_neighbour(C.dual) ⇒ has_chronal_neighbour(C): fails after the erasure"
+   ],
+   "control": "[65] future_one_connected(C) ⇒ future_one_connected(C.dual): closes",
+   "lost": [
+    "[63] has_chronal_neighbour(C) ⇒ has_chronal_neighbour(C.dual)",
+    "[64] has_chronal_neighbour(C.dual) ⇒ has_chronal_neighbour(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "future_one_connected",
+   "status": "covered",
+   "seconds": 2.78,
+   "erased": [
+    "futureOneConnected_of_dual",
+    "futureOneConnected_dual"
+   ],
+   "own": [
+    "[65] DualTest.lean:193 future_one_connected(C) ⇒ future_one_connected(C.dual): fails after the erasure",
+    "[66] DualTest.lean:195 future_one_connected(C.dual) ⇒ future_one_connected(C): fails after the erasure"
+   ],
+   "control": "[67] locally_strongly_causal(C) ⇒ locally_strongly_causal(C.dual): closes",
+   "lost": [
+    "[65] future_one_connected(C) ⇒ future_one_connected(C.dual)",
+    "[66] future_one_connected(C.dual) ⇒ future_one_connected(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "locally_strongly_causal",
+   "status": "covered",
+   "seconds": 2.74,
+   "erased": [
+    "locallyStronglyCausal_of_dual",
+    "locallyStronglyCausal_dual"
+   ],
+   "own": [
+    "[67] DualTest.lean:197 locally_strongly_causal(C) ⇒ locally_strongly_causal(C.dual): fails after the erasure",
+    "[68] DualTest.lean:199 locally_strongly_causal(C.dual) ⇒ locally_strongly_causal(C): fails after the erasure"
+   ],
+   "control": "[76] causally_open_future(C) ∧ causally_open_future(C.dual) ⇒ causally_open(C) (causallyOpen_of_future_of_past): closes",
+   "lost": [
+    "[67] locally_strongly_causal(C) ⇒ locally_strongly_causal(C.dual)",
+    "[68] locally_strongly_causal(C.dual) ⇒ locally_strongly_causal(C)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "causally_open_future",
+   "status": "covered",
+   "seconds": 2.76,
+   "erased": [
+    "causallyOpen_of_future_of_past"
+   ],
+   "own": [
+    "[76] DualTest.lean:221 causally_open_future(C) ∧ causally_open_future(C.dual) ⇒ causally_open(C) (causallyOpen_of_future_of_past): fails after the erasure",
+    "[77] DualTest.lean:223 causally_open_future(C) ∧ causally_open_future(C.dual) ⇒ causally_open(C.dual) (causallyOpen_of_future_of_past): fails after the erasure"
+   ],
+   "control": "[78] locally_causally_open_future(C) ∧ locally_causally_open_future(C.dual) ⇒ locally_causally_open(C) (locallyCausallyOpen_of_future_of_past): closes",
+   "lost": [
+    "[76] causally_open_future(C) ∧ causally_open_future(C.dual) ⇒ causally_open(C) (causallyOpen_of_future_of_past)",
+    "[77] causally_open_future(C) ∧ causally_open_future(C.dual) ⇒ causally_open(C.dual) (causallyOpen_of_future_of_past)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "locally_causally_open_future",
+   "status": "covered",
+   "seconds": 2.75,
+   "erased": [
+    "locallyCausallyOpen_of_future_of_past"
+   ],
+   "own": [
+    "[78] DualTest.lean:225 locally_causally_open_future(C) ∧ locally_causally_open_future(C.dual) ⇒ locally_causally_open(C) (locallyCausallyOpen_of_future_of_past): fails after the erasure",
+    "[79] DualTest.lean:227 locally_causally_open_future(C) ∧ locally_causally_open_future(C.dual) ⇒ locally_causally_open(C.dual) (locallyCausallyOpen_of_future_of_past): fails after the erasure"
+   ],
+   "control": "[80] le_nested(C, C') ⇒ le_nested(C.dual, C'.dual): closes",
+   "lost": [
+    "[78] locally_causally_open_future(C) ∧ locally_causally_open_future(C.dual) ⇒ locally_causally_open(C) (locallyCausallyOpen_of_future_of_past)",
+    "[79] locally_causally_open_future(C) ∧ locally_causally_open_future(C.dual) ⇒ locally_causally_open(C.dual) (locallyCausallyOpen_of_future_of_past)"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "le_nested",
+   "status": "covered",
+   "seconds": 2.76,
+   "erased": [
+    "leNested_of_dual",
+    "leNested_dual"
+   ],
+   "own": [
+    "[80] DualTest.lean:232 le_nested(C, C') ⇒ le_nested(C.dual, C'.dual): fails after the erasure",
+    "[81] DualTest.lean:234 le_nested(C.dual, C'.dual) ⇒ le_nested(C, C'): fails after the erasure"
+   ],
+   "control": "[82] curve_nested(C, C') ⇒ curve_nested(C.dual, C'.dual): closes",
+   "lost": [
+    "[80] le_nested(C, C') ⇒ le_nested(C.dual, C'.dual)",
+    "[81] le_nested(C.dual, C'.dual) ⇒ le_nested(C, C')"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "curve_nested",
+   "status": "covered",
+   "seconds": 2.75,
+   "erased": [
+    "curveNestedOn_of_dual",
+    "curveNestedOn_dual"
+   ],
+   "own": [
+    "[82] DualTest.lean:236 curve_nested(C, C') ⇒ curve_nested(C.dual, C'.dual): fails after the erasure",
+    "[83] DualTest.lean:238 curve_nested(C.dual, C'.dual) ⇒ curve_nested(C, C'): fails after the erasure"
+   ],
+   "control": "[84] inextensible_nested(C, C') ⇒ inextensible_nested(C.dual, C'.dual): closes",
+   "lost": [
+    "[82] curve_nested(C, C') ⇒ curve_nested(C.dual, C'.dual)",
+    "[83] curve_nested(C.dual, C'.dual) ⇒ curve_nested(C, C')"
+   ],
+   "model_predicts_the_lost_set": true
+  },
+  {
+   "run": "inextensible_nested",
+   "status": "covered",
+   "seconds": 2.75,
+   "erased": [
+    "inextensibleNestedOn_of_dual",
+    "inextensibleNestedOn_dual"
+   ],
+   "own": [
+    "[84] DualTest.lean:240 inextensible_nested(C, C') ⇒ inextensible_nested(C.dual, C'.dual): fails after the erasure",
+    "[85] DualTest.lean:242 inextensible_nested(C.dual, C'.dual) ⇒ inextensible_nested(C, C'): fails after the erasure"
+   ],
+   "control": "[1] is_causal(C) ⇒ is_causal(C.dual): closes",
+   "lost": [
+    "[84] inextensible_nested(C, C') ⇒ inextensible_nested(C.dual, C'.dual)",
+    "[85] inextensible_nested(C.dual, C'.dual) ⇒ inextensible_nested(C, C')"
+   ],
+   "model_predicts_the_lost_set": true
+  }
+ ],
+ "per_key_summary": "24 keys: 23 covered, each with BOTH own examples failing after the erasure (no own example closes another way); globally_hyperbolic uncovered, an EXCEPTION, and both its joint runs covered. Every control closes, no run invalid, every compile exit 1 with its sentinel last, 2.7-2.8 s per compile, 74.7 s in all (26 compiles with the baseline). Exit 0.",
+ "per_rule": [
+  {
+   "rule": "isCausal_of_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    2
+   ],
+   "lost": [
+    2
+   ]
+  },
+  {
+   "rule": "isCausal_dual",
+   "status": "covered",
+   "seconds": 2.73,
+   "own": [
+    1
+   ],
+   "lost": [
+    1
+   ]
+  },
+  {
+   "rule": "stronglyCausal_of_dual",
+   "status": "covered",
+   "seconds": 2.78,
+   "own": [
+    5
+   ],
+   "lost": [
+    5
+   ]
+  },
+  {
+   "rule": "stronglyCausal_dual",
+   "status": "covered",
+   "seconds": 2.78,
+   "own": [
+    3
+   ],
+   "lost": [
+    3
+   ]
+  },
+  {
+   "rule": "stronglyCausalOpen_of_dual",
+   "status": "covered",
+   "seconds": 2.77,
+   "own": [
+    11
+   ],
+   "lost": [
+    11
+   ]
+  },
+  {
+   "rule": "stronglyCausalOpen_dual",
+   "status": "covered",
+   "seconds": 2.74,
+   "own": [
+    8
+   ],
+   "lost": [
+    8
+   ]
+  },
+  {
+   "rule": "globallyHyperbolic_of_dual",
+   "status": "uncovered",
+   "seconds": 2.72,
+   "own": [
+    17
+   ],
+   "lost": []
+  },
+  {
+   "rule": "globallyHyperbolic_of_dual+is_causal",
+   "status": "covered",
+   "seconds": 2.78,
+   "own": [
+    17
+   ],
+   "lost": [
+    1,
+    2,
+    16,
+    17
+   ]
+  },
+  {
+   "rule": "globallyHyperbolic_of_dual+causally_compact",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    17
+   ],
+   "lost": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "rule": "globallyHyperbolic_dual",
+   "status": "uncovered",
+   "seconds": 2.77,
+   "own": [
+    14
+   ],
+   "lost": []
+  },
+  {
+   "rule": "globallyHyperbolic_dual+is_causal",
+   "status": "covered",
+   "seconds": 2.74,
+   "own": [
+    14
+   ],
+   "lost": [
+    1,
+    2,
+    13,
+    14,
+    75
+   ]
+  },
+  {
+   "rule": "globallyHyperbolic_dual+causally_compact",
+   "status": "covered",
+   "seconds": 2.73,
+   "own": [
+    14
+   ],
+   "lost": [
+    14,
+    15,
+    19,
+    20,
+    75
+   ]
+  },
+  {
+   "rule": "causallyCompact_of_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    20
+   ],
+   "lost": [
+    20
+   ]
+  },
+  {
+   "rule": "causallyCompact_dual",
+   "status": "covered",
+   "seconds": 2.77,
+   "own": [
+    19
+   ],
+   "lost": [
+    19
+   ]
+  },
+  {
+   "rule": "pushUp_of_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    23
+   ],
+   "lost": [
+    23
+   ]
+  },
+  {
+   "rule": "pushUp_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    21
+   ],
+   "lost": [
+    21
+   ]
+  },
+  {
+   "rule": "causallyOpen_of_dual",
+   "status": "covered",
+   "seconds": 2.74,
+   "own": [
+    29
+   ],
+   "lost": [
+    29,
+    30
+   ]
+  },
+  {
+   "rule": "causallyOpen_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    25
+   ],
+   "lost": [
+    25,
+    26,
+    77
+   ]
+  },
+  {
+   "rule": "absolutelyMinimal_of_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    34
+   ],
+   "lost": [
+    34
+   ]
+  },
+  {
+   "rule": "absolutelyMinimal_dual",
+   "status": "covered",
+   "seconds": 2.72,
+   "own": [
+    33
+   ],
+   "lost": [
+    33,
+    73
+   ]
+  },
+  {
+   "rule": "causallyArcConnected_of_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    38
+   ],
+   "lost": [
+    38
+   ]
+  },
+  {
+   "rule": "causallyArcConnected_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    36
+   ],
+   "lost": [
+    36
+   ]
+  },
+  {
+   "rule": "causallyPlain_of_dual",
+   "status": "covered",
+   "seconds": 2.78,
+   "own": [
+    40
+   ],
+   "lost": [
+    40
+   ]
+  },
+  {
+   "rule": "causallyPlain_dual",
+   "status": "covered",
+   "seconds": 2.74,
+   "own": [
+    39
+   ],
+   "lost": [
+    39
+   ]
+  },
+  {
+   "rule": "tarentin_of_dual",
+   "status": "covered",
+   "seconds": 2.72,
+   "own": [
+    42
+   ],
+   "lost": [
+    42
+   ]
+  },
+  {
+   "rule": "tarentin_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    41
+   ],
+   "lost": [
+    41
+   ]
+  },
+  {
+   "rule": "hasTimeFunction_of_dual",
+   "status": "covered",
+   "seconds": 2.79,
+   "own": [
+    47
+   ],
+   "lost": [
+    47
+   ]
+  },
+  {
+   "rule": "hasTimeFunction_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    44
+   ],
+   "lost": [
+    44
+   ]
+  },
+  {
+   "rule": "curvesExtend_of_dual",
+   "status": "covered",
+   "seconds": 2.73,
+   "own": [
+    50
+   ],
+   "lost": [
+    50
+   ]
+  },
+  {
+   "rule": "curvesExtend_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    49
+   ],
+   "lost": [
+    49
+   ]
+  },
+  {
+   "rule": "locallyPushUp_of_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    52
+   ],
+   "lost": [
+    52
+   ]
+  },
+  {
+   "rule": "locallyPushUp_dual",
+   "status": "covered",
+   "seconds": 2.71,
+   "own": [
+    51
+   ],
+   "lost": [
+    51
+   ]
+  },
+  {
+   "rule": "locallyCausallyOpen_of_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    56
+   ],
+   "lost": [
+    55,
+    56
+   ]
+  },
+  {
+   "rule": "locallyCausallyOpen_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    54
+   ],
+   "lost": [
+    53,
+    54,
+    79
+   ]
+  },
+  {
+   "rule": "chronalNeighbours_of_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    61
+   ],
+   "lost": [
+    61
+   ]
+  },
+  {
+   "rule": "chronalNeighbours_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    58
+   ],
+   "lost": [
+    58
+   ]
+  },
+  {
+   "rule": "hasChronalNeighbourEverywhere_of_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    64
+   ],
+   "lost": [
+    64
+   ]
+  },
+  {
+   "rule": "hasChronalNeighbourEverywhere_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    63
+   ],
+   "lost": [
+    63
+   ]
+  },
+  {
+   "rule": "futureOneConnected_of_dual",
+   "status": "covered",
+   "seconds": 2.73,
+   "own": [
+    66
+   ],
+   "lost": [
+    66
+   ]
+  },
+  {
+   "rule": "futureOneConnected_dual",
+   "status": "covered",
+   "seconds": 2.74,
+   "own": [
+    65
+   ],
+   "lost": [
+    65
+   ]
+  },
+  {
+   "rule": "locallyStronglyCausal_of_dual",
+   "status": "covered",
+   "seconds": 2.77,
+   "own": [
+    68
+   ],
+   "lost": [
+    68
+   ]
+  },
+  {
+   "rule": "locallyStronglyCausal_dual",
+   "status": "covered",
+   "seconds": 2.73,
+   "own": [
+    67
+   ],
+   "lost": [
+    67
+   ]
+  },
+  {
+   "rule": "causallyOpen_of_future_of_past",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    76,
+    77
+   ],
+   "lost": [
+    76,
+    77
+   ]
+  },
+  {
+   "rule": "locallyCausallyOpen_of_future_of_past",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    78,
+    79
+   ],
+   "lost": [
+    78,
+    79
+   ]
+  },
+  {
+   "rule": "leNested_of_dual",
+   "status": "covered",
+   "seconds": 2.76,
+   "own": [
+    81
+   ],
+   "lost": [
+    81
+   ]
+  },
+  {
+   "rule": "leNested_dual",
+   "status": "covered",
+   "seconds": 2.74,
+   "own": [
+    80
+   ],
+   "lost": [
+    80
+   ]
+  },
+  {
+   "rule": "curveNestedOn_of_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    83
+   ],
+   "lost": [
+    83
+   ]
+  },
+  {
+   "rule": "curveNestedOn_dual",
+   "status": "covered",
+   "seconds": 2.77,
+   "own": [
+    82
+   ],
+   "lost": [
+    82
+   ]
+  },
+  {
+   "rule": "inextensibleNestedOn_of_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    85
+   ],
+   "lost": [
+    85
+   ]
+  },
+  {
+   "rule": "inextensibleNestedOn_dual",
+   "status": "covered",
+   "seconds": 2.75,
+   "own": [
+    84
+   ],
+   "lost": [
+    84
+   ]
+  }
+ ],
+ "per_rule_summary": "46 rules: 44 covered, each by its own direction (p_dual loses P(C) ⇒ P(C.dual), p_of_dual loses P(C.dual) ⇒ P(C); an introduction rule loses both its examples), so the patterned p_dual never stands in for p_of_dual or conversely on one reversal; globallyHyperbolic_dual and globallyHyperbolic_of_dual uncovered (the EXCEPTION), their 4 joint runs covered. 51 compiles, 140.3 s, every one exit 1 with its sentinel last. Exit 0.",
+ "fixture": {
+  "lean_half": "python3 lean-causal/scripts/dual_rule_coverage.py --key is_causal --erase-instead tarentin: the baseline closes all 85; is_causal's file erases tarentin_of_dual and tarentin_dual instead of its own rules; both own examples ([1] is_causal(C) ⇒ is_causal(C.dual), [2] the converse) still close, the control closes, tarentin's two diagonals are lost: `is_causal: not covered: its erasure leaves [1] …, [2] … closing`, exit 1 (5.5 s). Recorded in tools/fixtures/ladder/dual-coverage/uncovered/, beside its twin covered/ (the same file erasing is_causal's own rules: the two texts differ in the title and the erasure line only; Lean's output is deterministic: a rerun's .out was byte-identical; re-recorded in fix round 1, the sentinel's message last).",
+  "python_half": "tests/test_programme.py DualRuleCoverage reads both recorded outputs (uncovered -> exit_status 1, covered -> 0) and stubs messages for every verdict: covered, the simulated 'erasure leaves the example closing' (uncovered), control failing, pre failing, a message outside every block, another error in a probe, a warning, a non-JSON line, a crash (rc 1, no message), rc 0 with an error, baseline ok and failed; and exit_status on exceptions (excepted uncovered passes with a note; stale, joint-uncovered and fixture runs fail). Fix round 1 adds test_a_killed_truncated_or_capped_run_is_never_covered (rc -9 with and without the sentinel, rc 137 and 2, the sentinel missing at rc 1 and rc 0, a message after it, two sentinels, one at another line, the maxErrors cap; and the real recorded covered output cut before its last 1, 2 or 40 messages, cut mid-line, or given rc -9: each invalid) and test_the_lean_and_lake_commands."
+ },
+ "findings": [
+  "globally_hyperbolic's two reversal rules are redundant (for the planner): erasing globallyHyperbolic_dual and globallyHyperbolic_of_dual leaves both its DualTest diagonal examples (DualTest.lean:91 [14] GH(C) ⇒ GH(C.dual), :97 [17] GH(C.dual) ⇒ GH(C)) closing, and loses no derived example at all. Route: GH(C) gives is_causal(C) and causally_compact(C) (the checked edges witnessed by Causal.Causality.GloballyHyperbolic.isCausal and .causallyCompact), each crosses by its own key, and the conjunctive edge witnessed by Causal.Causality.IsCausal.globallyHyperbolic concludes GH(C.dual). Checked by Lean: erasing GH's rules with is_causal's loses GH's diagonals (and [1] [2] [13] [16] [75]); with causally_compact's, GH's diagonals (and [15] [18] [19] [20] [75]). Since the three edges carry no standing and no `under`, the route exists in every context, so GH's rules never derive anything the rest of the set cannot; each use saves two forward steps of maxRuleApplicationDepth 60 (kb/0225). Recommendation: keep the key (T-tool-ladder-dual-coverage keys every node) and the rules (depth); the EXCEPTION records it, and turns into a failure (a stale exception) if one of the three edges is withdrawn.",
+  "No own example of the other 23 keys closes by another route: in every covered run both own examples fail (per key) and the direction's own example fails (per rule).",
+  "34 of the 85 derived examples are lost by no single key's erasure (they have two routes): the off-diagonal single-property examples that cross at either end (e.g. [4] strongly_causal(C) ⇒ locally_strongly_causal(C.dual): through SC(C.dual) or through LSC(C)), GH's diagonals, and 6 of the 7 conjunctive examples. Numbers: [4, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 22, 24, 27, 28, 31, 32, 35, 37, 43, 45, 46, 48, 57, 59, 60, 62, 69, 70, 71, 72, 74, 75].",
+  "The 7 conjunctive examples ([69]-[75], DualTest.lean :204-216) each close by the route their comment names, the rule on C.dual: each survives the erasure of its conclusion's key, which removes the only other route (the rule on C, then the conclusion's reversal). [73] (absolutely_minimal ∧ locally_causally_open_future(C.dual) ⇒ causally_open_future(C.dual)) has no other route (its conclusion is one-sided) and is lost when absolutely_minimal's rules are erased.",
+  "ladder.py's model of DualTest is exact under erasure: in all 77 runs (26 per key, 50 per rule, 1 fixture) the set of derived examples aesop loses equals what dual_close (reversal split by direction, dual_lits' edges) predicts; the Python side of emit_dual_test predicts aesop's behaviour on one reversal exactly."
+ ],
+ "tests": {
+  "commands": [
+   "python3 -m unittest tests.test_programme tests.test_roadmap",
+   "python3 -I lean-causal/campaign/T-tac-dual-rule-coverage/mutants.py",
+   "bash tools/fixtures/ladder/run.sh",
+   "python3 tools/ladder.py check; matrix; emit-lean --dry-run"
+  ],
+  "results": "172 tests OK, none skipped (159 before + 13 new; the ResourceWarnings printed come from the Binder tests and roadmap.py, not the new class). 20 of 20 mutants killed (round 0's 13, and rc-any, sentinel-ignored, sentinel-order-ignored, sentinel-not-written, sentinel-any-line, lean-capped, freshness-blind). run.sh exit 1, 'every breakage fails the check' (no breakage added). check 0 violations; matrix sha e8f0707a…; emit-lean --dry-run: all four unchanged. No test calls lake: the CLI test runs --plan only, which runs no lake (it prints 'freshness not checked'), and the Lake and Lean commands are tested as argument lists."
+ },
+ "rules_generated": "None: emit-lean was run with --dry-run only (Rules, Test, Dual, DualTest unchanged). The check reads the 46 rules emit-lean generated from the 24 keys (19 two-sided × 2, 3 pair × 2, 2 introductions) and DualTest's 85 derived examples, all of which close in the baseline; the 459 refuted examples are out of scope (an erasure cannot make one close).",
+ "patterns": [
+  "kb/0264's erase-and-fail check is the pattern turned into a tool: lean-causal/scripts/dual_rule_coverage.py. It would replace the hand-written prototypes lean-causal/campaign/T-tac-dual-generated/scratch/EraseInextensible.lean and the erase-and-fail step of every future tactician target that adds a dual key (T-tac-dual-has-chronal-neighbour did it by hand).",
+  "The probe form is DualTest's own refuted form, read through `lake env lean --json`: one JSON message per line with pos.line, so per-example outcomes come from one compile without making any example a hard failure."
+ ],
+ "aesop_limits": [
+  "erase_aesop_rules is a command: it erases for the rest of the file, so each erasure needs a file and a compile (2.7-2.8 s each: about 1.2 s to load the imports, the prototype's whole compile, and 1.5 s for the 85 searches).",
+  "fail_if_success swallows every inner error, so a probe whose goal does not elaborate would read as 'fails'. Hence the pre-checks (the own examples verbatim before the erasure) and the baseline (every probe must report 'closes' with nothing erased).",
+  "erase_aesop_rules checks existence: a missing constant is `unknown identifier: …`, a theorem that is not a rule `'…' is not registered … in any rule set` (Aesop/Frontend/Extension.lean:142), both outside every block, so the run is invalid, never covered.",
+  "No search limit was hit, checked separately since fail_if_success hides the reason: the 67 (example, erasure) pairs lost in the per-key runs, recompiled positively after the same erasures (26 scratch files in /tmp, removed), all fail with \"tactic 'aesop' failed, failed to prove the goal after exhaustive search.\", none at maxRuleApplications (200) or maxRuleApplicationDepth (60). The per-rule erasures are subsets of the per-key ones."
+ ],
+ "proposals": [
+  "lean-causal/Makefile (not written, outside the lease): add `python3 scripts/dual_rule_coverage.py` as the last line of `audit`, after `build` (the oleans are then fresh); +75 s on node1; it calls the hub's tools/ladder.py from lean-causal's parent, so DEC-158's move into lean/ must update the script's HERE/ROOT (the Ladder paths are relative to HERE).",
+  "If the script is ever registered in tools/selftest.py's GATES, its fixture may not call lake: a `--replay DIR` mode re-reading recorded .lean/.out pairs (the verdict functions are already pure) would let tools/fixtures/ladder/dual-coverage/run.sh fail on uncovered/ without Lean. Not implemented: no gate asked for it.",
+  "Planner: decide whether globally_hyperbolic's redundancy needs anything beyond the EXCEPTION (recommended: nothing; see findings[0])."
+ ],
+ "extra_decls": [],
+ "kb_proposals": [
+  "kb/0264: append 'Since T-tac-dual-rule-coverage, `python3 lean-causal/scripts/dual_rule_coverage.py` runs this check for every dual key (`--per-rule` for every rule, `--key ID` for some) against the built oleans, from the generated Dual.lean and DualTest.lean, after checking emit-lean --dry-run reports them unchanged: 26 compiles of 2.8 s on node1, exit 0 when every key is covered but its EXCEPTIONS.'",
+  "New (pitfall): globally_hyperbolic's reversal rules are redundant: GH ⇔ is_causal ∧ causally_compact by three unconditional edges, so its DualTest diagonals close without its rules; erase-and-fail on a node equivalent to a conjunction of keyed nodes needs a joint erasure (dual_rule_coverage.py's EXCEPTIONS, checked by joint runs).",
+  "New (tip): to read per-example outcomes of a scratch file, write each as `fail_if_success have : goal := by causal_ladder` and compile with `lake env lean --json`: one JSON object per message, pos.line locating it; a closing example is exactly the error 'The tactic provided to `fail_if_success` succeeded but was expected to fail'.",
+  "New (fact): ladder.py's dual_close, with the reversal split by direction (p_dual: side 0 to 1, p_of_dual: 1 to 0), predicts exactly which DualTest examples causal_ladder loses under any erasure of dual rules (77 of 77 runs, 2026-11-28).",
+  "New (pitfall): Lean's maxErrors defaults to 100 and the command-line driver exits 1 at the 101st error, so a scratch file whose expected outcomes are errors (fail_if_success probes that close) is silently truncated past 100: pass -DmaxErrors=0 and end the file with a sentinel `#print` whose message must come last."
+ ],
+ "notes": "Nothing committed; no library file written; no lake build (only lake env lean on scratch files, in /tmp, removed; the excepted key's file and output kept in this directory as evidence, outside the lakefile globs). The script imports tools/ladder.py read-only for the model (sys.dont_write_bytecode) and runs its emit-lean --dry-run as a subprocess, so the keeper's concurrent edits to programme/ladder.toml are read as they are at the start of a run. tests/test_programme.py loads the script by path (importlib), writing a .pyc under lean-causal/scripts/__pycache__ (gitignored). The master's integration: run `python3 -m unittest tests.test_programme tests.test_roadmap` after the keeper's commit, since the shipped-tree tests read programme/ladder.toml.",
+ "fix_round_1": {
+  "audit": "lean-causal/campaign/T-tac-dual-rule-coverage/AUDIT-1.json, verdict minor, two findings; both fixed.",
+  "finding_0_truncated_output": {
+   "what": "Silence was read as evidence (an own or probe block that fails, a pre or control block that closes), and the only whole-run check was (rc != 0) != (errors > 0), so a compile killed after the closing probes had reported could read covered.",
+   "worse_than_the_audit_says": "Lean's option maxErrors defaults to 100 (Lean/Language/Basic.lean:305): at the 101st error the driver prints 'maximum number of errors (100; from option `maxErrors`) reached, exiting' and exits 1. Every closing probe is an error and a per-key file reports about 83 today, so a DualTest grown by a few keys would have ended every run early with rc 1, its last blocks (the own examples of the last keys, the control) silent: a false covered with no signal at all. Measured on a scratch file of 105 failing examples: without the option 101 messages and rc 1, the cap message last; with -DmaxErrors=0, 105 errors and the sentinel.",
+   "fix": [
+    "Lean runs with -DmaxErrors=0 (compile_command), so nothing is capped.",
+    "Every scratch file ends with `#print \"dual_rule_coverage: end of file\"` (SENTINEL_LINE), after `end`. Its message (severity information, at that line) must appear exactly once and be the last message, else the run is invalid. The driver reports messages in the order of the commands (SnapshotTree.runAndReport, 'in tree preorder', Lean/Language/Basic.lean), so the sentinel, last, says every block before it has been reported.",
+    "An exit status outside RAN_TO_END = (0, 1) (a signal, a crash, the timeout's -1) is an anomaly: the run is invalid whatever its blocks say.",
+    "Docstring: the 'Three readings come from silence' paragraph states this; the exit-1 list names the exit status and the sentinel."
+   ],
+   "tests": "test_a_killed_truncated_or_capped_run_is_never_covered and the reworked test_verdicts_on_stubbed_messages; mutants rc-any, sentinel-ignored, sentinel-order-ignored, sentinel-not-written, sentinel-any-line and lean-capped are each killed."
+  },
+  "finding_1_freshness": {
+   "what": "stale_oleans compared mtimes of Basic, Rules and Dual, which Lake does not use: it could refuse an up-to-date tree and missed stale witness modules.",
+   "fix": "Replaced by `taskset -c 0-11 lake build --no-build Causal.Ladder.Rules Causal.Ladder.Dual Causal.Ladder.DualTest` from lean-causal/ (fresh_command, freshness_problem), exit 2 if it does not exit 0: exit 3 (Lake's noBuildCode, Lake/Build/Run.lean:275) is reported as out of date, any other status with Lake's last lines. DualTest imports exactly the modules a scratch file imports, so Lake's verdict on it covers every olean a compile reads, witnesses included. On an up-to-date tree it builds and writes nothing (0.8 s; checked: no file under lean-causal/.lake newer than a stamp taken before the first call, across all runs of this round); on a stale one Lake writes only a `.nobuild` trace beside the stale module's (Lake/Build/Common.lean:313-317), its own record. --plan runs no lake (the hub's tests run --plan). The mtime code and the OLEANS constant are gone; a test asserts the script reads no mtime.",
+   "tests": "test_the_lean_and_lake_commands; mutant freshness-blind killed."
+  },
+  "reruns": {
+   "default": "python3 lean-causal/scripts/dual_rule_coverage.py --keep /tmp/… --json campaign/…/per_key.json: exit 0, 74.7 s; Lake reports the three up to date; baseline 85/85 close; 25 of 26 runs covered, globally_hyperbolic excepted, both joint runs covered; every compile rc 1, 0 anomalies (each sentinel received, last), model agrees in 26 of 26.",
+   "fixture": "--key is_causal --erase-instead tarentin: exit 1, 'is_causal: not covered: its erasure leaves [1] is_causal(C) ⇒ is_causal(C.dual), [2] is_causal(C.dual) ⇒ is_causal(C) closing'; rc 1, sentinel last; re-recorded in tools/fixtures/ladder/dual-coverage/uncovered/ (its twin covered/ from the default run).",
+   "per_rule": "--per-rule: exit 0, 140.3 s, 48 of 50 covered, 2 excepted (GH's rules), 0 anomalies.",
+   "identical": "Every run's status and lost set, per key and per rule, equals round 0's (compared programmatically against this REPORT's round-0 tables before they were regenerated): the fix changes what an unreadable run would say, and no shipped verdict.",
+   "tests": "python3 -m unittest tests.test_programme tests.test_roadmap: 172 OK, none skipped. mutants.py: 20 of 20 killed. bash tools/fixtures/ladder/run.sh: exit 1, every breakage fails. check, matrix (e8f0707a…), emit-lean --dry-run (four unchanged): as before. lean-causal/Causal, Causal.lean, scaffold, lakefile.toml, Makefile, lake-manifest.json, tools/ladder.py: git status clean."
+  },
+  "kb_proposal": "New (pitfall): Lean's maxErrors defaults to 100 and the command-line driver exits 1 at the 101st error, so a scratch file whose expected outcomes are errors (fail_if_success probes that close) is silently truncated past 100: pass -DmaxErrors=0 and end the file with a sentinel `#print` whose message must come last."
+ }
+}

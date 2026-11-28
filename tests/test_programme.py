@@ -3,6 +3,7 @@
 
 Each rule is shown to fail on a hand-built input that breaks it, and the shipped files to pass.
 """
+import json
 import os
 import re
 import subprocess
@@ -2140,6 +2141,378 @@ class LadderLineRefNear(unittest.TestCase):
         self.assertEqual(bad.count(filler), 1)
         near = bad.replace(filler, "")
         self.assertEqual(ld.check(tomllib.loads(near), names, labels, text=near), [])  # 3 lines away
+
+
+def _load_coverage():
+    """lean-causal/scripts/dual_rule_coverage.py as a module (it lives outside tools/, beside sorry_count.py)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "dual_rule_coverage", os.path.join(ROOT, "lean-causal", "scripts", "dual_rule_coverage.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+drc = _load_coverage()
+DCFIX = os.path.join(ROOT, "tools", "fixtures", "ladder", "dual-coverage")
+
+
+def dc_examples():
+    """A DualTest-shaped text with three derived examples (a's two diagonals, b's first) and one refuted."""
+    return "\n".join([
+        "import Causal.Ladder.Rules", "", "variable {M : Type u} [TopologicalSpace M] (C C' : Causal.Causality M)", "",
+        "/-! ## Derived across time reversal, from one property -/", "",
+        "-- a(C) ⇒ a(C.dual)", "example (_h0 : A C) : A C.dual := by causal_ladder",
+        "-- a(C.dual) ⇒ a(C)", "example (_h0 : A C.dual) : A C := by causal_ladder",
+        "-- b(C) ⇒ b(C.dual)", "example (_h0 : B C) : B C.dual := by causal_ladder", "",
+        "/-! ## Not derived across time reversal: refuted pairs -/", "",
+        "-- a(C) ⇏ c(C.dual) (refuted: w)", "example (_h0 : A C) : True := by",
+        "  fail_if_success have : Cc C.dual := by causal_ladder", "  trivial", ""])
+
+
+def dc_msg(line, data, severity="error"):
+    return json.dumps({"pos": {"line": line, "column": 2}, "severity": severity, "data": data})
+
+
+class DualRuleCoverage(unittest.TestCase):
+    """T-tac-dual-rule-coverage: lean-causal/scripts/dual_rule_coverage.py, kb/0264's erase-and-fail
+    check made mechanical. No test runs Lean: the texts it reads, the scratch files it writes and
+    its verdict on Lean's messages are tested here, the verdict on stubbed messages and on two
+    recorded outputs of the script on node1 (tools/fixtures/ladder/dual-coverage: is_causal's file
+    erasing its own rules, covered, and erasing tarentin's instead, the fixture on which it fails)."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(ld.DUAL, encoding="utf-8") as fh:
+            cls.keys = drc.parse_dual(fh.read())
+        with open(ld.DUAL_TEST, encoding="utf-8") as fh:
+            cls.dual_test = fh.read()
+        cls.dt = drc.parse_dual_test(cls.dual_test)
+        cls.ix, cls.data = ld.lean_index(), ld.load()
+        cls.edges = ld.dual_lits(cls.data, cls.ix)[4]
+
+    def _by(self, kid):
+        return next(k for k in self.keys if k["id"] == kid)
+
+    def test_the_keys_and_rules_read_off_dual_are_the_emitters(self):
+        rev, intro, faults = ld.dual_keys(self.data, self.ix)
+        self.assertEqual(faults, [])
+        ns = "Causal.LadderDual."
+        want = [(r["id"], "two", None, sorted([ns + r["name"] + "_dual", ns + r["name"] + "_of_dual"]))
+                for r in rev if r["sort"] == "causality"]
+        want += [(i["id"], "intro", i["target"], [ns + i["name"]]) for i in intro]
+        want += [(r["id"], "pair", None, sorted([ns + r["name"] + "_dual", ns + r["name"] + "_of_dual"]))
+                 for r in rev if r["sort"] == "pair"]
+        got = [(k["id"], k["kind"], k["target"], sorted(r["name"] for r in k["rules"])) for k in self.keys]
+        self.assertEqual(got, want)
+        self.assertEqual((len(self.keys), sum(len(k["rules"]) for k in self.keys)), (24, 46))
+        for k in self.keys:          # the patterned rule is the one into C.dual
+            for r in k["rules"]:
+                self.assertEqual(r["dir"], "intro" if k["kind"] == "intro" else
+                                 "of" if r["name"].endswith("_of_dual") else "to", r["name"])
+
+    def test_the_derived_examples_and_each_keys_own(self):
+        exs = self.dt["examples"]
+        kinds = [e["kind"] for e in exs]
+        self.assertEqual([kinds.count(k) for k in ("single", "conj", "intro", "pair")], [68, 7, 4, 6])
+        self.assertEqual(len(exs), self.dual_test.count(drc.PROBE_TAIL) - self.dual_test.count("fail_if_success"))
+        self.assertTrue(all(e["text"] == self.dual_test.split("\n")[e["line"] - 1] for e in exs))
+        for k in self.keys:
+            mine = drc.own(k, exs)
+            self.assertEqual(len(mine), 2, k["id"])
+            got = sorted(exs[n - 1]["comment"] for n in mine)
+            if k["kind"] == "intro":
+                f, t = "%s(C) ∧ %s(C.dual)" % (k["id"], k["id"]), k["target"]
+                self.assertEqual(got, ["%s ⇒ %s(C) (%s)" % (f, t, k["rules"][0]["name"].split(".")[-1]),
+                                       "%s ⇒ %s(C.dual) (%s)" % (f, t, k["rules"][0]["name"].split(".")[-1])])
+            else:
+                a, b = ("C, C'", "C.dual, C'.dual") if k["kind"] == "pair" else ("C", "C.dual")
+                self.assertEqual(got, sorted(["%s(%s) ⇒ %s(%s)" % (k["id"], a, k["id"], b),
+                                              "%s(%s) ⇒ %s(%s)" % (k["id"], b, k["id"], a)]))
+                to, of = drc.own(k, exs, "to"), drc.own(k, exs, "of")
+                self.assertEqual(sorted(to + of), mine)
+                self.assertEqual(exs[to[0] - 1]["lhs"], [(k["id"], 0)])
+
+    def test_an_unknown_format_is_refused(self):
+        with self.assertRaises(drc.Unreadable):
+            drc.parse_dual_test(dc_examples().replace("/-! ## Not derived", "/-! ## Something else"))
+        with self.assertRaises(drc.Unreadable):
+            drc.parse_dual_test(dc_examples().replace("-- a(C.dual) ⇒ a(C)\n", "\n"))
+        with self.assertRaises(drc.Unreadable):
+            drc.parse_dual("namespace Causal.LadderDual\n/-! ## Two-sided nodes -/\n-- p: L (an iff)\n"
+                           "attribute [aesop safe forward (rule_sets := [CausalLadder])] p_of_dual\n")   # no p_dual
+        with self.assertRaises(drc.Unreadable):
+            drc.split_example("example (h : A C) := by causal_ladder")
+
+    def test_the_probe_is_dualtests_refuted_form(self):
+        pair = next(e for e in self.dt["examples"] if e["kind"] == "pair" and "Opens" in e["hyps"])
+        self.assertTrue(pair["hyps"].startswith("(W : TopologicalSpace.Opens M) (_h0 : "))
+        self.assertEqual(pair["text"], "example %s : %s := by causal_ladder" % (pair["hyps"], pair["goal"]))
+        lines = drc.probe_lines(pair, "probe")
+        self.assertEqual(lines[0], "-- [probe %d] %s" % (pair["n"], pair["comment"]))
+        refuted = re.search(r"\nexample (\(.*\)) : True := by\n  fail_if_success have : (.*) := by causal_ladder\n"
+                            r"  trivial\n", self.dual_test)
+        self.assertIsNotNone(refuted)                   # DualTest's own negative form, which the probe copies
+        self.assertEqual(lines[1:], ["example %s : True := by" % pair["hyps"],
+                                     "  fail_if_success have : %s := by causal_ladder" % pair["goal"], "  trivial"])
+
+    def test_the_shipped_plan(self):
+        runs = drc.plan(self.keys, self.dt, edges=self.edges)
+        self.assertEqual([n for n, *_ in runs][:3], ["baseline", "is_causal", "strongly_causal"])
+        self.assertEqual(len(runs), 1 + 24 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
+        name, _, text, meta = next(r for r in runs if r[0] == "causally_open")
+        bl = drc.blocks(text)
+        roles = [b[0] for b in bl]
+        self.assertEqual([roles.count(r) for r in ("pre", "own", "probe", "control")], [2, 2, 83, 1])
+        lines = text.split("\n")
+        erase = next(i + 1 for i, x in enumerate(lines) if x.startswith("erase_aesop_rules"))
+        self.assertEqual(lines[erase - 1], "erase_aesop_rules [Causal.LadderDual.causallyOpen_of_dual (rule_sets := "
+                         "[CausalLadder]), Causal.LadderDual.causallyOpen_dual (rule_sets := [CausalLadder])]")
+        self.assertTrue(all(b[3] < erase for b in bl if b[0] == "pre"))
+        self.assertTrue(all(b[2] > erase for b in bl if b[0] != "pre"))
+        self.assertEqual(bl[-1][0], "control")
+        self.assertTrue(all(t.endswith("\nend\n\n%s\n" % drc.SENTINEL_LINE) for _, _, t, _ in runs))
+        self.assertEqual(lines.index(drc.SENTINEL_LINE) + 1, len(lines) - 1)     # the last line, after `end`
+        ex = {e["n"]: e for e in self.dt["examples"]}
+        for role, n, first, last in bl:
+            self.assertTrue(lines[first - 1].startswith("-- [%s %d] %s" % (role, n, ex[n]["comment"])))
+            self.assertEqual(lines[first:last], [ex[n]["text"]] if role in ("pre", "control") else
+                             drc.probe_lines(ex[n], role)[1:])
+        ctl = meta["control"]                         # another key's own example, which the erasure keeps
+        self.assertNotIn(ctl, meta["own"])
+        self.assertIn(ctl, meta["predicted_closing"])
+        base = drc.blocks(runs[0][2])
+        self.assertEqual(([b[0] for b in base].count("probe"), len(base)), (85, 85))
+        self.assertNotIn("erase_aesop_rules", runs[0][2])
+        rules = drc.plan(self.keys, self.dt, per_rule=True, edges=self.edges)
+        self.assertEqual(len(rules), 1 + 46 + sum(2 * len(p) for _, p in drc.EXCEPTIONS.values()))
+        joint = [r for r in runs if r[3].get("joint")]
+        self.assertEqual({(r[3]["key"], r[3]["joint"]) for r in joint},
+                         {(k, p) for k, (_, ps) in drc.EXCEPTIONS.items() for p in ps})
+        for _, _, _, m in joint:
+            self.assertEqual(set(m["erased"]), {r["name"] for k in (m["key"], m["joint"]) for r in self._by(k)["rules"]})
+        fix = drc.plan(self.keys, self.dt, only={"is_causal"}, erase_instead="tarentin", edges=self.edges)
+        self.assertEqual([r[3]["erased"] for r in fix[1:]], [[r["name"] for r in self._by("tarentin")["rules"]]])
+
+    def _scratch(self, owns=(1,), control=3, erased=("R.a_of_dual", "R.a_dual")):
+        dt = drc.parse_dual_test(dc_examples())
+        return drc.scratch(dt, "t", list(erased), list(owns), control)
+
+    def _lines(self, text):
+        return {(b[0], b[1]): b[2] + 1 for b in drc.blocks(text)}      # the example's first line
+
+    def _end(self, text):
+        """The sentinel's message, at the line of the scratch text's `#print`."""
+        return dc_msg(text.split("\n").index(drc.SENTINEL_LINE) + 1, drc.SENTINEL, "information")
+
+    def test_verdicts_on_stubbed_messages(self):
+        text = self._scratch()
+        at = self._lines(text)
+        self.assertTrue(text.endswith("\nend\n\n%s\n" % drc.SENTINEL_LINE))
+        close2 = [dc_msg(at[("probe", 2)] + 1, drc.SUCCEEDED + ":\n  have …")]   # probe 2 still closes, own 1 not
+        ok = close2 + [self._end(text)]
+        v = drc.verdict(text, drc.messages("\n".join(ok)), 1)
+        self.assertEqual((v["status"], v["own"], v["probe"], v["pre"], v["control"], v["anomalies"]),
+                         ("covered", {1: False}, {2: True, 3: False}, {1: True}, {3: True}, []))
+        # the simulated "erasure leaves the example closing": own 1 closes too
+        bad = close2 + [dc_msg(at[("own", 1)] + 1, drc.SUCCEEDED + ":\n  have …"), self._end(text)]
+        v = drc.verdict(text, drc.messages("\n".join(bad)), 1)
+        self.assertEqual((v["status"], v["own"]), ("uncovered", {1: True}))
+        cases = {   # each makes the run unreadable
+            "control fails": close2 + [dc_msg(at[("control", 3)], drc.AESOP_FAILED + ", failed to prove the goal"),
+                                       self._end(text)],
+            "pre fails": [dc_msg(at[("pre", 1)], drc.AESOP_FAILED + ", failed to prove the goal")] + ok,
+            "outside": [dc_msg(text.split("\n").index(next(x for x in text.split("\n")
+                                                           if x.startswith("erase_aesop"))) + 1,
+                               "unknown identifier: R.a_dual")] + ok,
+            "other error": [dc_msg(at[("probe", 2)], "unknown identifier 'B'"), self._end(text)],
+            "warning": close2 + [dc_msg(at[("own", 1)], "unused variable", "warning"), self._end(text)],
+            "not json": ok + ["error: something"],
+        }
+        for why, ms in cases.items():
+            v = drc.verdict(text, drc.messages("\n".join(ms)), 1)
+            self.assertEqual(v["status"], "invalid", why)
+            self.assertTrue(v["anomalies"], why)
+        self.assertEqual(drc.verdict(text, [], 1)["status"], "invalid")          # a crash: no message
+        self.assertEqual(drc.verdict(text, drc.messages("\n".join(ok)), 0)["status"], "invalid")
+        v = drc.verdict(text, drc.messages(self._end(text)), 0)                 # every probe fails: still read
+        self.assertEqual((v["status"], v["anomalies"]), ("covered", []))
+        base = drc.scratch(drc.parse_dual_test(dc_examples()), "b", [], [], None)
+        bat = self._lines(base)
+        every = [dc_msg(bat[("probe", n)] + 1, drc.SUCCEEDED) for n in (1, 2, 3)]
+        self.assertEqual(drc.verdict(base, drc.messages("\n".join(every + [self._end(base)])), 1)["status"],
+                         "baseline-ok")
+        v = drc.verdict(base, drc.messages("\n".join(every[:2] + [self._end(base)])), 1)
+        self.assertEqual((v["status"], v["not_closing"]), ("baseline-failed", [3]))
+        self.assertEqual(drc.verdict(base, drc.messages("\n".join(every)), 1)["status"], "baseline-failed")
+
+    def test_a_killed_truncated_or_capped_run_is_never_covered(self):
+        """Fix round 1 (AUDIT-1 findings[0]): a compile that stops after the closing probes have reported
+        and before the own probes and the control would leave them silent, which reads 'fails' and
+        'closes': covered. The exit status and the sentinel make every such run invalid."""
+        text = self._scratch()
+        at = self._lines(text)
+        close2 = [dc_msg(at[("probe", 2)] + 1, drc.SUCCEEDED + ":\n  have …")]
+        cases = {
+            "killed, rc -9, no sentinel": (close2, -9),
+            "killed, rc -9, sentinel printed": (close2 + [self._end(text)], -9),
+            "rc 137": (close2 + [self._end(text)], 137),
+            "rc 2": (close2 + [self._end(text)], 2),
+            "rc 1, the sentinel missing": (close2, 1),
+            "rc 0, the sentinel missing": ([], 0),
+            "a message after the sentinel": ([self._end(text)] + close2, 1),
+            "two sentinels": (close2 + [self._end(text)] * 2, 1),
+            "a sentinel at another line": (close2 + [dc_msg(at[("control", 3)], drc.SENTINEL, "information")], 1),
+            "capped at maxErrors": (close2 + [dc_msg(at[("probe", 3)] + 1, "maximum number of errors (100; from "
+                                                     "option `maxErrors`) reached, exiting")], 1),
+        }
+        for why, (ms, rc) in cases.items():
+            v = drc.verdict(text, drc.messages("\n".join(ms)), rc)
+            self.assertEqual(v["status"], "invalid", why)
+            self.assertTrue(v["anomalies"], why)
+        v = drc.verdict(text.replace(drc.SENTINEL_LINE + "\n", ""), drc.messages("\n".join(close2)), 1)
+        self.assertIn("the scratch file has 0 end-of-file sentinels, not one", v["anomalies"])
+        # the recorded covered output (real Lean output), cut before its last messages, or with a signal's status
+        with open(os.path.join(DCFIX, "covered", "Erase_is_causal.lean"), encoding="utf-8") as fh:
+            real = fh.read()
+        with open(os.path.join(DCFIX, "covered", "Erase_is_causal.out"), encoding="utf-8") as fh:
+            rc, out = drc.read_out(fh.read())
+        lines = [x for x in out.split("\n") if x.strip()]
+        self.assertEqual(drc.verdict(real, drc.messages("\n".join(lines)), rc)["status"], "covered")
+        for cut in (1, 2, 40):
+            self.assertEqual(drc.verdict(real, drc.messages("\n".join(lines[:-cut])), rc)["status"], "invalid", cut)
+        self.assertEqual(drc.verdict(real, drc.messages("\n".join(lines)), -9)["status"], "invalid")
+        self.assertEqual(drc.verdict(real, drc.messages("\n".join(lines[:-1] + [lines[-1][:40]])), rc)["status"],
+                         "invalid")                                     # a last line cut mid-write
+
+    def test_the_lean_and_lake_commands(self):
+        """Fix round 1 (AUDIT-1 findings[1]): freshness is Lake's `--no-build` verdict, not mtimes; and
+        Lean runs without its error cap."""
+        cmd = drc.compile_command("/tmp/x.lean", "0-11")
+        self.assertEqual(cmd[cmd.index("lake"):], ["lake", "env", "lean", "-DmaxErrors=0", "--json", "/tmp/x.lean"])
+        fresh = drc.fresh_command("0-11")
+        self.assertEqual(fresh[fresh.index("lake"):], ["lake", "build", "--no-build", "Causal.Ladder.Rules",
+                                                       "Causal.Ladder.Dual", "Causal.Ladder.DualTest"])
+        if fresh[0] == "taskset":
+            self.assertEqual(fresh[:3], ["taskset", "-c", "0-11"])
+        self.assertIsNone(drc.freshness_problem(0, "All targets up-to-date (3139 jobs)."))
+        stale, other = drc.freshness_problem(3, "error: target is out-of-date"), drc.freshness_problem(1, "error: bad")
+        self.assertIsNotNone(stale)
+        self.assertIsNotNone(other)
+        self.assertIn("out of date", stale)
+        self.assertIn("exited 1", other)
+        self.assertFalse(hasattr(drc, "stale_oleans"))
+        with open(drc.__file__, encoding="utf-8") as fh:
+            self.assertNotIn("getmtime", fh.read())
+
+    def _run(self, status, key="a", **kw):
+        own = {1: status == "uncovered"}
+        return {"name": kw.pop("name", key), "key": key, "verdict": {"status": status, "own": own, "anomalies": []},
+                "comments": {1: "a(C) ⇒ a(C.dual)"}, **kw}
+
+    def test_exit_status(self):
+        good = {"verdict": {"status": "baseline-ok", "anomalies": []}}
+        self.assertEqual(drc.exit_status([self._run("covered")], good, {})[:2], (0, []))
+        st, why, _ = drc.exit_status([self._run("uncovered")], good, {})
+        self.assertEqual(st, 1)
+        self.assertEqual(why, ["a: not covered: its erasure leaves [1] a(C) ⇒ a(C.dual) closing"])
+        self.assertEqual(drc.exit_status([self._run("invalid")], good, {})[0], 1)
+        self.assertEqual(drc.exit_status([self._run("covered")], None, {})[0], 1)
+        self.assertEqual(drc.exit_status([], {"verdict": {"status": "baseline-failed", "anomalies": [],
+                                                           "not_closing": [3]}}, {})[0], 1)
+        exc = {"a": ("its route", ("b",))}
+        st, why, notes = drc.exit_status([self._run("uncovered"), self._run("covered", name="a+b", joint="b")], good, exc)
+        self.assertEqual((st, why), (0, []))
+        self.assertIn("an EXCEPTION", notes[0])
+        self.assertIn("its route", notes[0])
+        for bad in ([self._run("covered")],                                  # a stale exception
+                    [self._run("uncovered", name="a+b", joint="b")],         # the reason does not hold
+                    [self._run("uncovered", erase_instead="b")]):            # the fixture is never excepted
+            self.assertEqual(drc.exit_status(bad, good, exc)[0], 1, bad)
+        with self.assertRaises(drc.Unreadable):
+            drc.plan(self.keys, self.dt, exceptions={"nosuch": ("r", ("is_causal",))})
+        with self.assertRaises(drc.Unreadable):
+            drc.plan(self.keys, self.dt, exceptions={"is_causal": ("r", ())})
+
+    def test_the_recorded_fixture_fails_and_its_twin_passes(self):
+        """The two files differ in their erasure only (and the title naming it): is_causal's own
+        rules (covered) and tarentin's (the fixture: is_causal's examples close, the check fails)."""
+        got = {}
+        for case in ("covered", "uncovered"):
+            d = os.path.join(DCFIX, case)
+            with open(os.path.join(d, "Erase_is_causal.lean"), encoding="utf-8") as fh:
+                text = fh.read()
+            with open(os.path.join(d, "Erase_is_causal.out"), encoding="utf-8") as fh:
+                rc, out = drc.read_out(fh.read())
+            ms = drc.messages(out)
+            self.assertEqual((ms[-1]["severity"], ms[-1]["data"]), ("information", drc.SENTINEL))
+            self.assertTrue(all(m["severity"] == "error" and m["data"].startswith(drc.SUCCEEDED) for m in ms[:-1]))
+            v = drc.verdict(text, ms, rc)
+            got[case] = (text, v)
+            run = {"name": "is_causal", "key": "is_causal", "verdict": v, "erase_instead": "tarentin" * (case != "covered"),
+                   "comments": {n: "" for n in v["own"]}}
+            self.assertEqual(drc.exit_status([run], {"verdict": {"status": "baseline-ok"}})[0],
+                             0 if case == "covered" else 1)
+        (t0, v0), (t1, v1) = got["covered"], got["uncovered"]
+        diff = [i for i, (a, b) in enumerate(zip(t0.split("\n"), t1.split("\n"))) if a != b]
+        self.assertEqual(len(diff), 2)
+        self.assertTrue(t1.split("\n")[diff[1]].startswith("erase_aesop_rules [Causal.LadderDual.tarentin_of_dual"))
+        self.assertEqual((v0["status"], v0["own"], v0["pre"], v0["control"]),
+                         ("covered", {1: False, 2: False}, {1: True, 2: True}, {3: True}))
+        self.assertEqual((v1["status"], v1["own"]), ("uncovered", {1: True, 2: True}))
+        self.assertEqual(sorted(n for n, c in v1["probe"].items() if not c), [41, 42])   # tarentin's own, lost
+
+    def test_dry_run_problems(self):
+        lines = ["ladder: lean-causal/Causal/Ladder/%s.lean unchanged" % m for m in ("Rules", "Test", "Dual", "DualTest")]
+        self.assertEqual(drc.dry_run_problems("\n".join(lines)), [])
+        self.assertEqual(drc.dry_run_problems("\n".join(lines[:1] + lines[2:])), [])     # Test.lean is not read
+        stale = [x.replace("DualTest.lean unchanged", "DualTest.lean would change") for x in lines]
+        self.assertEqual(drc.dry_run_problems("\n".join(stale)), ["ladder: lean-causal/Causal/Ladder/DualTest.lean "
+                                                                  "would change"])
+        kept = lines[:2] + ["ladder: lean-causal/Causal/Ladder/Dual.lean is hand-written: kept (…)"]
+        self.assertEqual(len(drc.dry_run_problems("\n".join(kept))), 2)                   # Dual kept, DualTest absent
+        r = subprocess.run([sys.executable, "-B", ld.__file__, "emit-lean", "--dry-run"], cwd=ROOT,
+                           capture_output=True, text=True)
+        self.assertEqual(drc.dry_run_problems(r.stdout), [], r.stdout)
+
+    def test_the_model_is_dual_close_and_predicts_each_key_but_the_exception(self):
+        forms, ids, two, one, edges = ld.dual_lits(self.data, self.ix)
+        for e in self.dt["examples"]:
+            if e["kind"] in ("single", "conj"):
+                self.assertEqual(drc.model_close(set(e["lhs"]), edges, set(two), set(two), one),
+                                 ld.dual_close(set(e["lhs"]), edges, two, one), e["comment"])
+        exs = self.dt["examples"]
+        self.assertEqual(drc.predicted_closing(exs, self.edges, self.keys, set()), {e["n"] for e in exs})
+        for k in self.keys:
+            keep = drc.predicted_closing(exs, self.edges, self.keys, {r["name"] for r in k["rules"]})
+            mine = set(drc.own(k, exs))
+            self.assertEqual(mine <= keep, k["id"] in drc.EXCEPTIONS, k["id"])
+            self.assertEqual(bool(mine & keep), k["id"] in drc.EXCEPTIONS, k["id"])
+            for p in drc.EXCEPTIONS.get(k["id"], ("", ()))[1]:
+                gone = {r["name"] for q in (k["id"], p) for r in self._by(q)["rules"]}
+                self.assertFalse(mine & drc.predicted_closing(exs, self.edges, self.keys, gone), (k["id"], p))
+
+    def test_the_cli_plans_on_the_shipped_tree_and_writes_nothing_there(self):
+        script = drc.__file__
+        self.assertFalse(any(drc._inside(script, os.path.join(ROOT, "lean-causal", d)) for d in ("Causal", "scaffold")))
+        lad = os.path.dirname(ld.DUAL)
+        before = {n: os.stat(os.path.join(lad, n)).st_mtime_ns for n in os.listdir(lad)}
+        with tempfile.TemporaryDirectory() as tmp:
+            r = subprocess.run([sys.executable, "-B", script, "--plan", "--keep", tmp], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("24 keys, 46 rules (Dual.lean); 85 derived examples (DualTest.lean); 24 runs", r.stdout)
+            self.assertIn("nothing compiled", r.stdout)
+            self.assertIn("freshness not checked (--plan compiles nothing and runs no lake)", r.stdout)
+            files = sorted(os.listdir(tmp))
+            self.assertEqual(len(files), 1 + 24 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
+            self.assertIn("Baseline.lean", files)
+        after = {n: os.stat(os.path.join(lad, n)).st_mtime_ns for n in os.listdir(lad)}
+        self.assertEqual(after, before)
+        for argv in (["--bogus"], ["--keep", os.path.join(ROOT, "lean-causal", "Causal", "x"), "--plan"],
+                     ["--plan", "--key", "nosuch"]):
+            r = subprocess.run([sys.executable, "-B", script] + argv, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2, (argv, r.stdout, r.stderr))
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "lean-causal", "Causal", "x")))
 
 
 class Lease(unittest.TestCase):
