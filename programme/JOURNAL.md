@@ -1627,3 +1627,27 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
     - four research targets and the T-lad-consequences umbrella.
 - gates: roadmaps ✓, ladder ✓, binder ✓ (status unchanged), tests ✓, blueprint ✓ (agree-binders ✓, 0 page errors), hub: all gates green, no new red
 - next: wave 67: T-lad-cite-4-63-union-witness (keeper), T-tac-dual-rule-coverage (tactician)
+
+## 2026-11-28 21:14 · wave of 2 · T-lad-cite-4-63-union-witness, T-tac-dual-rule-coverage
+- T-lad-cite-4-63-union-witness (keeper): comments only, and the parsed ladder equals HEAD's.
+  - The S Cauchy and T2 entries of Prop 4.63 name their instances, each with the SCOPE bound: the meeting's uniqueness and the agreement filter are inert at this datum.
+  - ers_prop_4_63 is recorded as also running inside both §7 instances.
+  - The ERS block's lists gain the instances and the four two-point witnesses of Causal.ErsSCWitnesses.
+  - I re-ran the parse comparison, check and cmp.
+- T-tac-dual-rule-coverage (tactic, optional): lean-causal/scripts/dual_rule_coverage.py runs kb/0264's erase-and-fail check per key or per rule, with baseline, control, sentinel and freshness guards.
+  - Shipped tree: 23 of 24 keys covered. The audit reproduced every run.
+  - Finding: globally_hyperbolic's two rules are redundant. GH(C) gives is_causal and causally_compact, each crosses by its key, and IsCausal.globallyHyperbolic concludes GH(C.dual). They are kept: check requires a key on every causality-sort node, and they save search depth. The exception checks itself by joint erasures.
+  - 34 of the 85 derived examples have two routes, and the losses matched dual_close's prediction in all 77 runs.
+  - Audit minor, fixed in one round:
+    - a compile killed by a signal, or cut off by Lean's 100-error cap (worse than the audit saw: a per-key file already has about 83 errors), could read as covered. Now -DmaxErrors=0, a last-message sentinel, and an exit status outside {0, 1} is invalid;
+    - mtime freshness is replaced by Lake's own `lake build --no-build`.
+  - 13 tests, no lake (172, no skip), 20 of 20 mutants killed. kb/0348; kb/0264 extended.
+- For the planner:
+  - promote T-abs-ers-4-63-filter-witness (optional; its dependency is done);
+  - the script's hub path (lines ~72–78) and its literal lean-causal/Causal/Ladder/ prefix must be updated when lean-causal moves into lean/ (DEC-158). It fails closed (exit 2), not silently;
+  - the auditor's proposal, not taken here: wire the script into lean-causal's audit target (+75 s), which is lean-causal's Makefile.
+- ladder: 27 properties, 28 implications, 108 counterexamples, 149 consequences, 7 edge hypotheses, 24 dual keys (23 rule-covered, GH redundant); 432/432 within a sort: 41 implied, 385 fails, 6 open
+- binders: ers-predictability 28 rows bound, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19 rows bound, layer 1 in Lean 16, layer 3 in Lean 0; sbierski-schwarzschild 30 rows bound, layer 1 in Lean 30, layer 3 in Lean 0
+- gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (172, no skip), fixtures ✓ (54), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
+- commits: 82849419 090c0c82 c675d92d (ledgers: the recorded commit only; restate detect 0)
+- next: `wave` is empty. The last no-ruling target is the optional T-abs-ers-4-63-filter-witness (planned). Rule 2 gives a planning run to promote it, then wave 68, then only rulings block.
