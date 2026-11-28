@@ -12,8 +12,9 @@
     python3 tools/ladder.py dot                the implication DAG in Graphviz
     -h, --help anywhere                        this text; nothing is read or written. Any other
                                                argument a subcommand does not take: exit 2.
-                                               --dry-run: say whether Rules.lean / Test.lean would
-                                               change, write nothing.
+                                               --dry-run: say whether each module emit-lean writes
+                                               would change (and which hand-written ones it
+                                               keeps), write nothing.
 
 Schema. Every table and key not listed here is a violation (a misspelt `standing` would otherwise
 be dropped silently, and its edge chained as unconditional).
@@ -103,8 +104,24 @@ valid on its space applied to C and to C.dual, the reversals and the introductio
 of C or of C.dual it lacks (a key the ladder's counterexamples call one-sided). emit-lean turns the
 keys into rules (above `emit_dual`); with no key it writes what it wrote before the key existed.
 
+A keyed ladder (T-tool-ladder-dual-coverage) is one in which some [[property]] carries a `dual` key,
+whether check accepts that key or not. On a keyed ladder every node of sort causality or pair carries
+one: a two-sided node names its time-reversal lemma, and a one-sided node the node it introduces.
+check refuses each node without one,
+
+    property <id>: no dual key, on a keyed ladder (K of the N causality- and pair-sort nodes carry
+    one): <what its key names>
+
+since a keyless node is read as a one-sided node that introduces nothing: no rule of Dual.lean
+and no contradiction check crosses time reversal at it, and nothing would say so. A geometry node
+takes no key, and a node of an unknown sort is refused for its sort only. A ladder with no key stays
+valid as before. emit-lean does not run check, so the rule changes no text it writes.
+
 Standing hypotheses. `standing` lists hypotheses on the topological space M that are not ladder
-nodes; each word is a Mathlib class on M, which the witness takes as an instance argument:
+nodes; each word is a Mathlib class on M, which the witness takes as an instance argument. On a
+[[consequence]] without `at`, which has no M, the words are classes on the spaces its edge
+hypotheses read (for corresponding_compact's, the glued spaces X and Y, or every piece M i of a
+family), and its `under` says which:
 
     T0 T1 T2 T3 regular normal   T0Space T1Space T2Space T3Space RegularSpace NormalSpace
     R1                           R1Space
@@ -592,6 +609,7 @@ def check(data, names=None, labels=None, index=None, text=None):
         index = lean_index() if index is None else index
         for pid, why in dual_keys(data, index)[2]:
             errs.append("property %s: dual: %s" % (pid, why))
+        errs += dual_coverage(data)    # T-tool-ladder-dual-coverage: a schema fault, so it gates the contradictions
 
     def lean_ref(tag, key, e, required=True):
         if not e.get(key):
@@ -1008,7 +1026,8 @@ def lineref_violations(text):
 # A skipped checked edge is a comment line in Rules.lean that names it and says why.
 #
 # Since T-tac-ladder-integration (2026-11-22):
-# * Rules.lean imports Causal.Ladder.Dual (the hand-written time-reversal rules) when that module
+# * Rules.lean imports Causal.Ladder.Dual (the hand-written time-reversal rules; generated since
+#   T-tac-dual-generated, and then imported with no condition: dual_generated) when that module
 #   exists and does not import Rules (dual_import); every causal_ladder user then reasons across
 #   C.dual.
 # * An edge whose witness's module imports Causal.Ladder.Rules is skipped (`cycle`): Rules.lean
@@ -1727,6 +1746,28 @@ def has_dual_keys(data):
     """Does a [[property]] of `data` carry a `dual` key?"""
     props = data.get("property")
     return isinstance(props, list) and any(isinstance(p, dict) and "dual" in p for p in props)
+
+
+DUAL_SORTS = ("causality", "pair")
+COVERAGE_HINT = {
+    "causality": 'a two-sided node names its time-reversal lemma, dual = "<full name>", and a one-sided '
+                 'node the two-sided node it introduces, dual = { introduces = "<id>", lemma = "<full name>" }',
+    "pair": 'a pair node names its time-reversal lemma (R C.dual C\'.dual ↔ R C C\'), dual = "<full name>"'}
+
+
+def dual_coverage(data):
+    """The violations of a keyed ladder (has_dual_keys: some [[property]] carries a `dual` key, valid or
+    not): one per node of sort causality or pair without a key, in the ladder's order; [] on a ladder
+    with no key (T-tool-ladder-dual-coverage). A keyless node would be read as one-sided, introducing
+    nothing, by the rules and by dual_contradictions alike. Check only: dual_keys, and so emit-lean,
+    is unchanged."""
+    if not has_dual_keys(data):
+        return []
+    nodes = [p for p in data["property"] if isinstance(p, dict) and p.get("sort", DEFAULT_SORT) in DUAL_SORTS]
+    keyed = sum(1 for p in nodes if "dual" in p)
+    return ["property %s: no dual key, on a keyed ladder (%d of the %d causality- and pair-sort nodes carry "
+            "one): %s" % (p.get("id"), keyed, len(nodes), COVERAGE_HINT[p.get("sort", DEFAULT_SORT)])
+            for p in nodes if "dual" not in p]
 
 
 def _written(module, index):

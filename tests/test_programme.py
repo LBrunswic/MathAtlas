@@ -932,10 +932,43 @@ class LadderFixture(unittest.TestCase):
         names, labels = ld.lean_names(), ld.ett_labels()
         self.assertEqual(ld.check(tomllib.loads(text), names, labels, text=text), [])
         self.assertGreaterEqual(len(ns["BREAKAGES"]), 20)
+        keyless = set()
         for name, (want, _) in ns["BREAKAGES"].items():
             bad = ns["broken"](text, name)       # with its text: the line-reference lint reads it
             errs = ld.check(tomllib.loads(bad), names, labels, text=bad)
             self.assertTrue(has(errs, want), (name, want, errs))
+            if has(errs, "no dual key, on a keyed ladder ("):
+                keyless.add(name)
+        # T-tool-ladder-dual-coverage: the breakages that leave a causality- or pair-sort node keyless
+        # are its own and the two that append a keyless node for a rule of their own
+        self.assertEqual(keyless, {"label", "dual-introduces-keyless"} | set(ns["COVERAGE_BREAKAGES"]))
+
+    def test_each_coverage_breakage_fails_alone(self):
+        """T-tool-ladder-dual-coverage: a two-sided node's key deleted, a one-sided node's deleted (one
+        line each, the node found by what the ladder says of it), a keyless pair node appended: each
+        is exactly one violation, on that node."""
+        ns = {"__name__": "ladder_breakages"}
+        path = os.path.join(self.DIR, "breakages.py")
+        with open(path, encoding="utf-8") as fh:
+            exec(compile(fh.read(), path, "exec"), ns)
+        with open(ld.FILE, encoding="utf-8") as fh:
+            text = fh.read()
+        names, labels, ix = ld.lean_names(), ld.ett_labels(), ld.lean_index()
+        p = ns["picks"](tomllib.loads(text))
+        node = {"dual-key-removed": ns["two_sided_free"](p), "dual-introduction-removed": ns["one_sided"](p),
+                "dual-pair-keyless": "zz_fixture"}
+        self.assertEqual(set(ns["COVERAGE_BREAKAGES"]), set(node))
+        self.assertEqual(ns["EDIT_BREAKAGES"], {"dual-key-removed", "dual-introduction-removed"})
+        for name, (want, _) in ns["COVERAGE_BREAKAGES"].items():
+            bad = ns["broken"](text, name)
+            if name in ns["EDIT_BREAKAGES"]:
+                self.assertEqual(len(bad.split("\n")), len(text.split("\n")) - 1, name)
+                self.assertNotIn(node[name], {q["id"] for q in tomllib.loads(bad)["property"] if "dual" in q})
+            errs = ld.check(tomllib.loads(bad), names, labels, ix, text=bad)
+            self.assertEqual(len(errs), 1, (name, errs))
+            self.assertTrue(errs[0].startswith("property %s: %s" % (node[name], ns["COVERAGE"])), (name, errs))
+            self.assertIn(want, errs[0])
+        self.assertIn("a pair node names its time-reversal lemma", errs[0])
 
     def test_run_sh_bites(self):
         r = subprocess.run(["bash", os.path.join(self.DIR, "run.sh")], capture_output=True, text=True,
@@ -981,6 +1014,14 @@ GOOD = {"a": CC + "dual_A", "b": CC + "B.dual", "c": CC + "dual_C",
         "d": {"introduces": "c", "lemma": CC + "c_iff"}, "e": {"introduces": "c", "lemma": CC + "mkC"},
         "r": CC + "dual_R", "l": CC + "dual_L"}
 PAT = "attribute [aesop safe forward (pattern := Causal.Causality.dual C) (rule_sets := [CausalLadder])] "
+NOKEY = "no dual key, on a keyed ladder ("
+
+
+def all_keyed(**keys):
+    """dladder keyed on every causality- and pair-sort node (GOOD), `keys` overriding GOOD's; a key
+    given as None leaves its node keyless. T-tool-ladder-dual-coverage: on a keyed ladder a keyless
+    node of those sorts is a violation of its own, so a fixture about one key keys every other."""
+    return dladder(**{k: v for k, v in {**GOOD, **keys}.items() if v is not None})
 
 
 def dchk(d, ix=None):
@@ -1055,7 +1096,8 @@ class LadderDualKeys(unittest.TestCase):
         self.assertNotIn("-- skipped", out)
 
     def test_emit_dual_definition_introduction(self):
-        d = dladder(c=CC + "dual_C", d={"introduces": "c", "lemma": CC + "C"})
+        d = all_keyed(d={"introduces": "c", "lemma": CC + "C"})
+        self.assertEqual(dchk(d), [])
         out = ld.emit_dual(d, dindex())
         self.assertIn("theorem c_of_future_of_past (hf : %sD C) (hp : %sD C.dual) : %sC C :=\n  ⟨hf, hp⟩\n" % (
             CC, CC, CC), out)
@@ -1079,7 +1121,9 @@ class LadderDualKeys(unittest.TestCase):
             ({"c": CC + "dual_C", "d": {"introduces": "c", "lemma": CC + "c_iff"},
               "e": {"introduces": "d", "lemma": CC + "mkC"}}, "e",
              "introduces d, a one-sided node (its own key is an introduction)"),
-            ({"d": {"introduces": "c", "lemma": CC + "c_iff"}}, "d", "introduces c, which carries no two-sided dual key"),
+            # c keyless: e, which introduces c too, has the same fault, and c the coverage violation
+            ({"c": None, "d": {"introduces": "c", "lemma": CC + "c_iff"}}, "d",
+             "introduces c, which carries no two-sided dual key"),
             ({"d": {"introduces": "zz", "lemma": CC + "c_iff"}}, "d", "introduces 'zz', which is not a property"),
             ({"d": {"introduces": "d", "lemma": CC + "c_iff"}}, "d", "introduces itself"),
             ({"r": CC + "dual_R", "d": {"introduces": "r", "lemma": CC + "c_iff"}}, "d", "introduces r, of sort pair"),
@@ -1091,13 +1135,20 @@ class LadderDualKeys(unittest.TestCase):
             ({"c": CC + "dual_C", "d": {"introduces": "c", "lemma": CC + "B"}}, "d", "is neither a theorem"),
         ]
         for keys, pid, want in cases:
-            d = dladder(**keys)
+            d = all_keyed(**keys)                # every other node keyed (T-tool-ladder-dual-coverage)
             errs = dchk(d)
-            self.assertTrue(has(errs, "property %s: dual: " % pid) and has(errs, want), (keys, want, errs))
+            self.assertEqual(sum(1 for e in errs if e.startswith("property %s: dual: " % pid) and want in e), 1,
+                             (keys, want, errs))
+            # nothing else but the same fault elsewhere, and the keyless nodes the case asks for
+            unkeyed = ["property %s" % k for k, v in keys.items() if v is None]
+            self.assertEqual([e.split(":")[0] for e in errs if NOKEY in e], unkeyed, (keys, errs))
+            self.assertTrue(all(want in e or NOKEY in e for e in errs), (keys, want, errs))
             self.assertIn("-- skipped dual key of %s: " % pid, ld.emit_dual(d, dindex()))
-        d = dladder(a=CC + "dual_A")
+        d = all_keyed()
         d["property"][0]["lean"] = CC + "Far"                         # the node's own def outside the layer
-        self.assertTrue(has(dchk(d), "property a: dual: no Lean form: Causal.Causality.Far lives in"))
+        errs = dchk(d)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertTrue(errs[0].startswith("property a: dual: no Lean form: Causal.Causality.Far lives in"), errs)
 
     def test_the_node_name_ends_where_it_matches(self):
         """T-tac-ladder-dual-key's audit: the lemma of a node whose name the node's only starts is
@@ -1111,13 +1162,13 @@ class LadderDualKeys(unittest.TestCase):
             ix["tsigs"][CC + n] = sig
         for key, want in ((CC + "dual_AOpen", "is `C.dual.P ↔ C.P` for a P other than Causal.Causality.A"),
                           (CC + "AOpen.dual", "is `C.P → C.dual.P` for a P other than Causal.Causality.A")):
-            errs = dchk(dladder(a=key), ix)
+            errs = dchk(all_keyed(a=key), ix)
             self.assertEqual(len(errs), 1, errs)
             self.assertIn("property a: dual: lemma %s: " % key, errs[0])
             self.assertIn(want, errs[0])
-        self.assertEqual(dchk(dladder(a=CC + "dual_AOn"), ix), [])
+        self.assertEqual(dchk(all_keyed(a=CC + "dual_AOn"), ix), [])
         # (a one-letter synthetic name C would match the causality variable C: the target is A)
-        errs = dchk(dladder(a=CC + "dual_A", d={"introduces": "a", "lemma": CC + "aOpen_iff"}), ix)
+        errs = dchk(all_keyed(d={"introduces": "a", "lemma": CC + "aOpen_iff"}), ix)
         self.assertEqual(len(errs), 1, errs)
         self.assertIn("is `C.Q ↔ C.P ∧ C.dual.P` for a P other than Causal.Causality.D or a Q other than "
                       "Causal.Causality.A", errs[0])
@@ -1264,6 +1315,93 @@ class LadderDualKeys(unittest.TestCase):
                 cur = fh.read()
             self.assertIn(mod, ix["generated"])
             self.assertEqual(cur, emit(d, ix), "%s is stale: run python3 tools/ladder.py emit-lean" % path)
+
+
+class LadderDualCoverage(unittest.TestCase):
+    """T-tool-ladder-dual-coverage: once a [[property]] carries a `dual` key (any, even one check
+    refuses), check refuses each node of sort causality or pair without one: a two-sided node names
+    its time-reversal lemma, a one-sided node the node it introduces. A geometry node takes none, and
+    a ladder with no key is valid as before. The rule is check's alone: dual_keys, and so emit-lean's
+    text, reads a partly keyed ladder as before."""
+    CAUSALITY = ('property a: no dual key, on a keyed ladder (6 of the 7 causality- and pair-sort nodes carry '
+                 'one): a two-sided node names its time-reversal lemma, dual = "<full name>", and a one-sided '
+                 'node the two-sided node it introduces, dual = { introduces = "<id>", lemma = "<full name>" }')
+    PAIR = ("property r: no dual key, on a keyed ladder (6 of the 7 causality- and pair-sort nodes carry one): "
+            "a pair node names its time-reversal lemma (R C.dual C'.dual ↔ R C C'), dual = \"<full name>\"")
+
+    def test_each_keyless_node_is_one_violation(self):
+        self.assertEqual(dchk(all_keyed(a=None)), [self.CAUSALITY])
+        self.assertEqual(dchk(all_keyed(r=None)), [self.PAIR])
+        for x in "bdel":            # two-sided by an implication, one-sided (an iff, a builder), a pair
+            errs = dchk(all_keyed(**{x: None}))
+            self.assertEqual(len(errs), 1, errs)
+            self.assertTrue(errs[0].startswith("property %s: %s6 of the 7 " % (x, NOKEY)), errs)
+        # c keyless: the introductions d and e lose their target too, each a fault of its own key
+        errs = dchk(all_keyed(c=None))
+        self.assertEqual([e.split(":")[0] for e in errs], ["property d", "property e", "property c"], errs)
+        self.assertTrue(all("introduces c, which carries no two-sided dual key" in e for e in errs[:2]), errs)
+        self.assertIn(NOKEY, errs[2])
+
+    def test_in_the_ladders_order_and_counted(self):
+        d = dladder(a=CC + "dual_A")                     # one key of seven
+        errs = dchk(d)
+        self.assertEqual([e.split(":")[0] for e in errs], ["property %s" % x for x in "bcderl"], errs)
+        self.assertTrue(all(NOKEY + "1 of the 7 " in e for e in errs), errs)
+        self.assertEqual(ld.dual_coverage(d), errs)
+        self.assertTrue(ld.check_line(ld.summary(d, errs)).endswith("; 6 violation(s)"))
+
+    def test_geometry_takes_none_and_an_unknown_sort_is_refused_for_its_sort(self):
+        d = all_keyed()
+        self.assertNotIn("dual", next(p for p in d["property"] if p["id"] == "g"))
+        self.assertEqual(dchk(d), [])
+        d["property"].append(cprop("s", CC + "A", sort="spacetime"))
+        errs = dchk(d)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("property s: sort 'spacetime' is not one of", errs[0])
+
+    def test_any_key_makes_the_ladder_keyed_and_none_leaves_it_valid(self):
+        self.assertEqual(dchk(dladder()), [])           # no key: as before the key existed
+        self.assertEqual(ld.dual_coverage(dladder()), [])
+        errs = dchk(dladder(g=CC + "dual_A"))           # the one key, on a geometry node, refused
+        self.assertEqual([e.split(":")[0] for e in errs], ["property %s" % x for x in "gabcderl"], errs)
+        self.assertIn("property g: dual: a geometry node has no time reversal", errs[0])
+        self.assertTrue(all(NOKEY + "0 of the 7 " in e for e in errs[1:]), errs)
+
+    def test_check_only(self):
+        """dual_keys reads no coverage: a partly keyed ladder's Dual.lean has the rules of its keys and
+        no `-- skipped` line for the keyless nodes (a mutant listing them among the faults fails)."""
+        d = dladder(a=CC + "dual_A", r=CC + "dual_R", d={"introduces": "c", "lemma": CC + "c_iff"})
+        rev, intro, faults = ld.dual_keys(d, dindex())
+        self.assertEqual([r["id"] for r in rev], ["a", "r"])
+        self.assertEqual(intro, [])
+        self.assertEqual(faults, [("d", "introduces c, which carries no two-sided dual key: the node an "
+                                        "introduction concludes is two-sided, its key naming its time-reversal lemma")])
+        out = ld.emit_dual(d, dindex())
+        self.assertEqual(out.count("\ntheorem "), 4)
+        self.assertEqual([x for x in out.splitlines() if x.startswith("-- skipped")],
+                         ["-- skipped dual key of d: " + faults[0][1]])
+        # check: d's fault first, then the keyless b, c, e and l, in the ladder's order
+        self.assertEqual([e.split(":")[0] for e in dchk(d)], ["property %s" % x for x in "dbcel"])
+
+    def test_a_keyless_node_is_a_schema_fault(self):
+        """It gates the semantic checks as every schema fault does: the contradiction across time
+        reversal of test_a_key_is_checked_against_the_counterexamples is reported once l is keyed."""
+        d = all_keyed(l=None)
+        d["implies"].append(edge(["b"], "d", "w_bc"))
+        d["fails"] = [{"from": "b", "to": "c", "witness": "cex_a_not_c", "status": "checked"}]
+        ix = dindex()
+        ix["decls"]["cex_a_not_c"] = "Causal.Base"
+        self.assertEqual([e.split(":")[0] for e in dchk(d, ix)], ["property l"])
+        next(p for p in d["property"] if p["id"] == "l")["dual"] = GOOD["l"]
+        errs = dchk(d, ix)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("contradiction across time reversal: counterexample cex_a_not_c", errs[0])
+
+    def test_the_shipped_ladder_keys_every_node(self):
+        d = ld.load()
+        nodes = [p for p in d["property"] if p.get("sort", "causality") in ld.DUAL_SORTS]
+        self.assertTrue(nodes and all("dual" in p for p in nodes), [p["id"] for p in nodes if "dual" not in p])
+        self.assertEqual(ld.dual_coverage(d), [])
 
 
 class Binder(unittest.TestCase):

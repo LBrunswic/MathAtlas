@@ -3,10 +3,11 @@
 # added: standing words, unknown keys and tables, namespace-exact names, conjunctive `at`, labels
 # against papers/ett's ledger, sorts, `fails` with a list `from`, [[transfer]]; the `dual` key since
 # T-tac-ladder-dual-key; a consequence's edge_hypotheses since T-tool-ladder-edge-consequences; an
-# undated Lean line reference in a comment, a note and a statement since T-tool-ladder-lineref-lint),
-# each applied to a copy of programme/ladder.toml in a temporary directory, never in the tree. The
-# unbroken copy must pass first (else the fixture proves nothing: exit 0). Exit non-zero only if
-# every breakage fails.
+# undated Lean line reference in a comment, a note and a statement since T-tool-ladder-lineref-lint;
+# a keyless causality- or pair-sort node of a keyed ladder since T-tool-ladder-dual-coverage, two of
+# them a deleted `dual =` line rather than an appended entry), each applied to a copy of
+# programme/ladder.toml in a temporary directory, never in the tree. The unbroken copy must pass
+# first (else the fixture proves nothing: exit 0). Exit non-zero only if every breakage fails.
 set -u
 set -o pipefail
 H="${LEANARTICLES_HUB:-$(cd "$(dirname "$0")/../../.." && pwd)}"

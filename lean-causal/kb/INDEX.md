@@ -349,3 +349,4 @@ rediscover. One fact per entry.
 | [0341](entries/0341-ladder-py-scratch-hub.md) | pitfall | Develop tools/ladder.py in a scratch hub with real copies, not symlinks |
 | [0342](entries/0342-dated-ladder-quotes.md) | convention | Quoting the ladder in a docstring: date it, find the commit on one line, date the frame |
 | [0343](entries/0343-ladder-lineref-lint.md) | convention | The ladder lints undated Lean line references: write Causal/X.lean:N with a sha, or the name |
+| [0344](entries/0344-dual-key-coverage.md) | pitfall | On a keyed ladder a new causality- or pair-sort property needs its dual key in the same edit |

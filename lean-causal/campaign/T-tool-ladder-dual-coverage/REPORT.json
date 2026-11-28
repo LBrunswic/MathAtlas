@@ -1,0 +1,91 @@
+{
+ "package": "T-tool-ladder-dual-coverage",
+ "target": "T-tool-ladder-dual-coverage (wave 63, tactician, package none: no Lean written, built or compiled)",
+ "host": "node1",
+ "head": "d469bbe0",
+ "files": [
+  "../tools/ladder.py (docstring :15-17, :107-118, :120-124; check() :612; comment :1029-1030; DUAL_SORTS, COVERAGE_HINT, dual_coverage() :1751-1771)",
+  "../tools/fixtures/ladder/breakages.py (docstring :2-19, `import re`, comment :162-165, COVERAGE_BREAKAGES block :255-304, broken() :358-363)",
+  "../tools/fixtures/ladder/run.sh (header comment :2-10 only)",
+  "../tests/test_programme.py (helper all_keyed and NOKEY :1017-1024; three LadderDualKeys tests completed; new class LadderDualCoverage :1320, 7 tests; LadderFixture: one loop extended, one test added)",
+  "campaign/T-tool-ladder-dual-coverage/mutants.py (the mutation check, re-runnable: python3 -I mutants.py HUB; writes nothing in HUB)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [],
+ "rule": {
+  "keyed_ladder": "A ladder is keyed when has_dual_keys(data) holds: some [[property]] table carries the key `dual`, whatever its value or its node's sort, even a key check refuses (a key on a geometry node makes the ladder keyed). That is the same predicate check and emit-lean already used to decide whether to read the keys at all.",
+  "requirement": "On a keyed ladder every [[property]] of sort causality (the default) or pair carries a `dual` key. A two-sided node names its time-reversal lemma, a one-sided node the node it introduces. A geometry node takes none. A node of an unknown sort is refused for its sort only, not for coverage.",
+  "why": "A keyless node is read as one-sided with no introduction. No rule of Dual.lean crosses time reversal at it, dual_contradictions never reads it on C.dual, and before this change nothing said so.",
+  "violation_causality": "property <id>: no dual key, on a keyed ladder (K of the N causality- and pair-sort nodes carry one): a two-sided node names its time-reversal lemma, dual = \"<full name>\", and a one-sided node the two-sided node it introduces, dual = { introduces = \"<id>\", lemma = \"<full name>\" }",
+  "violation_pair": "property <id>: no dual key, on a keyed ladder (K of the N causality- and pair-sort nodes carry one): a pair node names its time-reversal lemma (R C.dual C'.dual ↔ R C C'), dual = \"<full name>\"",
+  "where": "tools/ladder.py dual_coverage(data), called in check() right after the key faults (`property X: dual: ...`), in the ladder's order. It is a schema fault, so like every schema fault it stops _contradictions and dual_contradictions from running. It reads no Lean index and is not in dual_keys(), so emit_dual and emit_dual_test, and through them emit-lean, are unchanged on any ladder, including a partly keyed one.",
+  "no_key": "A ladder with no `dual` key is valid as before: dual_coverage returns [] and check is unchanged, so the unkeyed fixtures (dladder(), lad(), ladder5) and emit-lean's no-key path are untouched."
+ },
+ "prose_edits": [
+  "(i) tools/ladder.py :120-124, the standing paragraph, gains: 'On a [[consequence]] without `at`, which has no M, the words are classes on the spaces its edge hypotheses read (for corresponding_compact's, the glued spaces X and Y, or every piece M i of a family), and its `under` says which'. Checked against the shipped ladder: its 7 consequences without `at` all name corresponding_compact. Those with standing = [\"T2\"] say in `under` that T2 is on both glued spaces X and Y, or on every piece M i of a family glue datum.",
+  "(ii) tools/ladder.py :15-17, the --dry-run help: 'say whether each module emit-lean writes would change (and which hand-written ones it keeps), write nothing.' (it was 'whether Rules.lean / Test.lean would change'). test_help_writes_nothing still passes.",
+  "(iii) tools/ladder.py :1029-1030, the dated 'Since T-tac-ladder-integration (2026-11-22)' paragraph is kept as history: '(the hand-written time-reversal rules; generated since T-tac-dual-generated, and then imported with no condition: dual_generated)'. The added clause matches emit_lean: when dual_generated holds the import is unconditional, and dual_import is consulted only otherwise.",
+  "(iv) tools/fixtures/ladder/breakages.py :162-165: 'The library names they use are the shipped ladder's (DUAL_LIB): the definitions of causally_open and causally_open_future, their keys, which the generated Causal/Ladder/Dual.lean cites, and the witness of the edge between them'. This is more exact than the suggested 'keys of the shipped ladder': DUAL_LIB holds two definitions (CausallyOpen, CausallyOpenFuture), two keys (dual_causallyOpen, causallyOpen_iff) and one edge witness (CausallyOpen.future, the [[implies]] causally_open => causally_open_future), and that witness is cited by Rules.lean, not Dual.lean."
+ ],
+ "docstring_added": "tools/ladder.py :107-118, a paragraph after the `dual` key's 'check refuses' paragraph: what a keyed ladder is, the requirement, the message's shape, why, that geometry takes no key, that an unknown sort is refused for its sort only, that a keyless ladder stays valid, and that emit-lean does not run check, so the rule changes no text it writes.",
+ "fixtures": {
+  "new_breakages": [
+   "dual-key-removed (edit): deletes the `dual =` line of the first two-sided causality-sort node that no introduction names. On the shipped ladder that is is_causal: exactly 1 violation, 'property is_causal: no dual key, on a keyed ladder (23 of the 24 ...'. Choosing a node no introduction names means no introduction loses its target, so the breakage carries no second fault.",
+   "dual-introduction-removed (edit): deletes the `dual =` line of the first one-sided node, causally_open_future: exactly 1 violation, the causality message.",
+   "dual-pair-keyless (append): a [[property]] zz_fixture of sort pair with le_nested's lean and no key: exactly 1 violation, the pair message (24 of the 25)."
+  ],
+  "edit_scheme": "Until now a breakage could only append (TOML closes a table once the next starts, so appending cannot take a key off a node). EDIT_BREAKAGES names the breakages whose builder takes (text, picks) and returns the whole text, and broken() dispatches on it. drop_key(text, pid) finds the [[property]] block holding `id = \"pid\"` between column-0 table headers, deletes its one `dual =` line, and asserts that the result parses to exactly the original tables minus that node's key. A mislocated or second deletion is therefore an AssertionError, which run.sh reports as 'breakage not built' (exit 0, so selftest goes red).",
+  "existing_breakages_now_also_keyless": "label and dual-introduces-keyless append a keyless causality-sort node for a rule of their own. On the keyed shipped ladder they now carry the coverage violation beside the one they name, and both still fail with their named violation (the in-process test asserts it). sort-unknown appends a node of sort 'spacetime' and gains nothing. tests pin the set of breakages carrying the coverage violation to exactly {label, dual-introduces-keyless, dual-key-removed, dual-introduction-removed, dual-pair-keyless}.",
+  "run_sh": "53 breakages (50 before), each fails check: 'ladder fixture: every breakage fails the check', exit 1, as the runner requires. Live run after install, keeper's ladder ba4e3ea0."
+ },
+ "tests": {
+  "completed_fixtures": [
+   "Helper all_keyed(**keys) = dladder keyed on every causality- and pair-sort node (GOOD), `keys` overriding; None leaves a node keyless. NOKEY = the message's stem. (Named all_keyed, since two older tests use a local `keyed`.)",
+   "test_emit_dual_definition_introduction: all_keyed(d={introduces c, lemma Causal.Causality.C}). It now also asserts dchk(d) == [], so the definition-introduction shape is shown to pass check, not only to emit.",
+   "test_faults: each of the 21 cases builds all_keyed(**keys), so the key under test is the only fault. Asserted per case: exactly one fault on pid containing `want`; the coverage violations are exactly those of the nodes the case sets to None; every violation is `want` or coverage. The 'introduces c, which carries no two-sided dual key' case now says c = None and gets 3 violations: d's and e's faults (e introduces c too) and c's coverage violation. The final Far case asserts exactly 1 violation.",
+   "test_the_node_name_ends_where_it_matches: its three dladder(a=...) and dladder(a=..., d=...) fixtures became all_keyed(...). It was the one existing test the rule broke: it asserts len(errs) == 1 on a ladder that keys one node, and so got 7 or 6 violations."
+  ],
+  "new_tests": [
+   "LadderDualCoverage.test_each_keyless_node_is_one_violation: the exact causality message (a) and pair message (r), '6 of the 7'; b, d, e, l one violation each; c keyless gives d's and e's faults plus c's coverage violation.",
+   "LadderDualCoverage.test_in_the_ladders_order_and_counted: dladder(a=...) gives b, c, d, e, r, l in order with '1 of the 7'; dual_coverage(d) equals check's list; check_line ends '; 6 violation(s)'.",
+   "LadderDualCoverage.test_geometry_takes_none_and_an_unknown_sort_is_refused_for_its_sort: all_keyed() with keyless g passes; a keyless node of sort 'spacetime' gives its sort violation only.",
+   "LadderDualCoverage.test_any_key_makes_the_ladder_keyed_and_none_leaves_it_valid: dladder() gives [] (and dual_coverage gives []); dladder(g=dual_A), whose only key is a refused one on a geometry node, gives g's fault and then 7 coverage violations with '0 of the 7'.",
+   "LadderDualCoverage.test_check_only: on dladder(a, r, d->c) dual_keys gives reversals [a, r], no introduction, and exactly d's fault; emit_dual has 4 theorems and the one '-- skipped dual key of d' line, no line for the keyless nodes; check lists d, b, c, e, l.",
+   "LadderDualCoverage.test_a_keyless_node_is_a_schema_fault: test_a_key_is_checked_against_the_counterexamples' contradiction with l keyless gives only 'property l' (the contradiction check does not run); with l keyed again, exactly the contradiction across time reversal.",
+   "LadderDualCoverage.test_the_shipped_ladder_keys_every_node: all 24 causality- and pair-sort nodes carry a key, and dual_coverage(shipped) == [].",
+   "LadderFixture.test_each_coverage_breakage_fails_alone: each of the 3 is exactly one violation, starting 'property <node>: no dual key, on a keyed ladder (', with <node> computed from the ladder by the builder's own pick (two_sided_free, one_sided, zz_fixture); each edit breakage deletes exactly one line, and the node is keyless after it; the pair one carries the pair hint.",
+   "LadderFixture.test_each_breakage_fails_with_its_violation (extended): also collects the breakages carrying the coverage violation and pins that set (above)."
+  ],
+  "suite": "python3 -m unittest tests.test_programme tests.test_roadmap: 147 tests OK, counted with a TextTestRunner: run 147, failures 0, errors 0, skipped 0, expected failures 0, unexpected successes 0 (139 before: 8 new, none removed).",
+  "mutation_check": "campaign/T-tool-ladder-dual-coverage/mutants.py runs 6 mutants of tools/ladder.py, each in its own /tmp hub, against LadderDualCoverage, LadderDualKeys, LadderFixture and Ladder. Run before and after install with identical results; every mutant fails at least one test. no-rule (dual_coverage returns []): 9 tests, test_faults and test_run_sh_bites among them. causality-only (pair nodes not covered): 8, test_run_sh_bites among them, because dual-pair-keyless then passes. geometry-too: 16, the shipped ladder among them. in-dual-keys (coverage put among dual_keys' faults, which would change emitted Dual.lean): 7, test_check_only among them. not-gating (coverage appended after the contradiction checks): test_a_keyless_node_is_a_schema_fault. valid-keys-only (a ladder keyed only by an accepted key): test_any_key_makes_the_ladder_keyed_and_none_leaves_it_valid."
+ },
+ "invariants": {
+  "check_shipped": "0 violations. Summary line, live tool and new tool on the same ladder: identical (sha256 of the output 3610748617ca8349…). At copy time the ladder was 080ba07b… with 140 consequences; the keeper's edit during the wave made it ba4e3ea0… with 149, and the new rule passes on both.",
+  "matrix": "byte-identical, old and new tool, on both ladder versions (sha256 e8f0707aaadbbef2…, 702 lines).",
+  "dot": "identical (9b5bbe68…).",
+  "emit_lean_dry_run": "the four lines 'ladder: lean-causal/Causal/Ladder/{Rules,Test,Dual,DualTest}.lean unchanged', identical before and after. File shas unchanged: Rules 26c45982…, Test 0d5e1f13…, Dual 4b5ed122…, DualTest 95155e0a…. No emit-lean was run without --dry-run.",
+  "emit_any_ladder": "dual_keys() is untouched, and emit_lean, emit_test, emit_dual and emit_dual_test read no coverage, so emitted text is unchanged on every ladder, partly keyed ones included (test_check_only; the in-dual-keys mutant).",
+  "selftest": "make selftest: exit 0, 'selftest: every gate shown to bite'; ladder -> 'every breakage fails the check'. I checked first that it builds no Lean: registers selftest plus 15 fixture run.sh files, each calling a Python gate (git read-only for registers and corrections; papers_check runs only the Python per-paper gates). Its dropbox-ignore fixture leaves the gitignored, empty .selftest-tmp/ at the hub root, by design.",
+  "importers": "reports/blueprint/build.py calls ld.check(data) on the shipped ladder: no new violation, page unchanged. A page built with --ladder L from a partly keyed trial ladder will now show the coverage violations. tools/binder.py uses only lean_names, load and resolves; tools/corrections.py only the comment blanker and regexes: unaffected.",
+  "concurrency": "Developed in /tmp/ldc-hub (tools/ and tests/ real copies, every other top-level entry symlinked, kb/0341). Installed into the live tree by four same-directory os.rename calls (fixture and tests first, ladder.py last), each after re-checking that the live file still had its sha256 from copy time (all unchanged: ladder.py 16453018…, breakages.py fc358225…, run.sh a1bdebdb…, test_programme.py 4efd6078…). File modes kept (run.sh 0775). check passed at every step. Scratch removed."
+ },
+ "shas_after": {
+  "tools/ladder.py": "1f14d057f3a80aa3713d8dd4f5ad04db41740785b03ea8a373832e382fd8889d",
+  "tools/fixtures/ladder/breakages.py": "1ed8ef4d240d8484780c92ec05c18b04177b7a881a9201862a82813ea0883ed2",
+  "tools/fixtures/ladder/run.sh": "afa51fef812565a56fc698b0cccf44450e2b144ee87846e841124c7227a82abe",
+  "tests/test_programme.py": "2f0b49c2f181db851e46520e1efeec5b79f47a88eb461e0ffed20c6428ad2bad",
+  "programme/ladder.toml (keeper's, at the end)": "ba4e3ea05664dc9a5c19c22529c2ce3ad9f21999589e171cd4d459e7bcaa4c9b"
+ },
+ "rules_generated": "None: this target writes no Lean. Rules.lean (26 edge rules, 1 fact rule), Dual.lean (46 theorems), Test.lean (77 derived, 432 not derived) and DualTest.lean (544 examples) are byte-identical to HEAD.",
+ "patterns": "No lemma, simp set or macro: the target is a check rule. The repeated pattern in the tests, a dual-key fixture that must key every other node, is now one helper, all_keyed(**keys) (None to leave a node keyless). A fixture that cannot be written by appending is now one function, drop_key(text, pid), with a parse-equality self-assertion.",
+ "aesop_limits": "Not exercised (no Lean). The rule exists because of a known limit: a node without a key gets no time-reversal rule, so causal_ladder never crosses C.dual at it. Before, that gap was silent on a keyed ladder; now check names it.",
+ "extra_decls": [],
+ "kb_proposals": [
+  "New (pitfall): on a keyed programme/ladder.toml (it is keyed: all 24 causality- and pair-sort nodes), a new [[property]] of sort causality or pair needs its `dual` key in the same edit, or check fails with 'property X: no dual key, on a keyed ladder (...)'. Two-sided: dual = \"<its time-reversal lemma>\"; one-sided: dual = { introduces = \"<two-sided id>\", lemma = \"<builder, iff or the two-sided node's own definition>\" }. A geometry node takes none (T-tool-ladder-dual-coverage).",
+  "New (how-to): a test fixture about one dual key keys every other node: tests/test_programme.py all_keyed(**keys), None to leave a node keyless; a bare dladder() with one key is now a partly keyed ladder with a coverage violation per keyless node. A fixture breakage that must remove something uses breakages.py's EDIT_BREAKAGES and drop_key(text, pid), which asserts that only that key changed.",
+  "kb/0341 (append): in the scratch hub, tests.test_roadmap.test_the_shipped_roadmap_passes fails ('done without an existing commit', 272 of them), because roadmap.check runs `git cat-file -e` on ROOT and the scratch has no .git. Run test_roadmap in the live tree, since it imports nothing under development, or accept that one failure in scratch. Do not symlink .git into /tmp.",
+  "The rule is a schema fault: a keyless node stops _contradictions and dual_contradictions from running, as every schema fault does. A keeper who drops a key to see whether a contradiction goes away sees only the coverage violation."
+ ],
+ "notes": "For the master. (1) Commit with --only: tools/ladder.py, tools/fixtures/ladder/breakages.py, tools/fixtures/ladder/run.sh, tests/test_programme.py, lean-causal/campaign/T-tool-ladder-dual-coverage/ (REPORT.json, mutants.py). Nothing in lean-causal/Causal, programme/ or reports/ was written. (2) The keeper's programme/ladder.toml moved during the wave (080ba07b… -> ba4e3ea0…, 140 -> 149 consequences, no [[property]] added). The new check passes on it, and the matrix and dry run are unchanged on it. (3) Not in scope, left as is: the docstrings of emit_dual and emit_dual_test (T-tac-dual-emitter-examples). (4) The planner's line numbers were exact (:15-16, :106-107, :1010-1013, breakages :157). The suggested wording for (iv) was corrected, see prose_edits. (5) No git command was run; no lake process."
+}

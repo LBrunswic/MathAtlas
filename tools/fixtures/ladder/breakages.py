@@ -2,17 +2,22 @@
 """Breakages of a copy of programme/ladder.toml: one per rule `tools/ladder.py check` gained with
 T-tool-ladder-py (and its successors: the `dual` key's, T-tac-ladder-dual-key; a consequence's
 edge_hypotheses key, T-tool-ladder-edge-consequences; the line-reference lint,
-T-tool-ladder-lineref-lint). Each must make the check fail, with the violation named here; each of
-EDGE_BREAKAGES and LINEREF_BREAKAGES with that one violation only.
+T-tool-ladder-lineref-lint; a key on every causality- and pair-sort node of a keyed ladder,
+T-tool-ladder-dual-coverage). Each must make the check fail, with the violation named here; each of
+EDGE_BREAKAGES, LINEREF_BREAKAGES and COVERAGE_BREAKAGES with that one violation only.
 
     python3 breakages.py --list                 the breakage names, one per line
     python3 breakages.py LADDER NAME OUT        write LADDER broken by NAME to OUT
 
 A breakage APPENDS entries to the ladder (TOML lets an array of tables continue anywhere), built
-from the ids and witnesses the ladder already has, so that the keeper's edits do not stale it.
-tests/test_programme.py imports BREAKAGES and checks each in-process; run.sh drives the CLI.
+from the ids and witnesses the ladder already has, so that the keeper's edits do not stale it. The
+breakages of EDIT_BREAKAGES delete a line instead (a key cannot be taken from a node by appending):
+each finds its node by what the ladder says of it, and asserts that the ladder then reads as before
+but for that one key. tests/test_programme.py imports BREAKAGES and checks each in-process; run.sh
+drives the CLI.
 """
 import os
+import re
 import sys
 import tomllib
 
@@ -154,9 +159,10 @@ BREAKAGES = {
 
 # T-tac-ladder-dual-key: the `dual` key. A breakage cannot add a key to a node of the ladder (TOML
 # closes a table once the next one starts), so it appends fixture nodes `zz_*` carrying the keys.
-# The library lemmas they name are those of the hand-written Causal/Ladder/Dual.lean (DUAL_LIB);
-# the lemmas a key may not name are found in the Lean index (lean_index), so that a move in the
-# library does not stale them.
+# The library names they use are the shipped ladder's (DUAL_LIB): the definitions of causally_open
+# and causally_open_future, their keys, which the generated Causal/Ladder/Dual.lean cites, and the
+# witness of the edge between them; the lemmas a key may not name are found in the Lean index
+# (lean_index), so that a move in the library does not stale them.
 DUAL_LIB = {"two": "Causal.Causality.CausallyOpen", "one": "Causal.Causality.CausallyOpenFuture",
             "two_key": "Causal.Causality.dual_causallyOpen", "intro": "Causal.Causality.causallyOpen_iff",
             "edge": "Causal.Causality.CausallyOpen.future"}
@@ -246,6 +252,58 @@ DUAL_BREAKAGES = {
 BREAKAGES.update(DUAL_BREAKAGES)
 
 
+# T-tool-ladder-dual-coverage: on a keyed ladder (some [[property]] carries a `dual` key) every node
+# of sort causality or pair carries one. Each breakage leaves one such node keyless and causes exactly
+# that one violation: a two-sided node's key deleted (the first that no introduction names, so that
+# no introduction loses its target), a one-sided node's key deleted, and a keyless pair node
+# appended. Two breakages above append a keyless causality-sort node for a rule of their own, label
+# and dual-introduces-keyless, so on the keyed shipped ladder they carry this violation beside the
+# one they name; tests/test_programme.py pins which breakages carry it.
+COVERAGE = "no dual key, on a keyed ladder ("
+_HEAD = re.compile(r"\[{1,2}[A-Za-z_][\w.]*\]{1,2}\s*(#.*)?$")
+
+
+def two_sided_free(p):
+    """The first two-sided causality-sort node (its key a lemma) that no introduction names."""
+    named = {q["dual"].get("introduces") for q in p["props"] if isinstance(q.get("dual"), dict)}
+    return next(q["id"] for q in p["props"] if q.get("sort", "causality") == "causality"
+                and isinstance(q.get("dual"), str) and q["id"] not in named)
+
+
+def one_sided(p):
+    """The first one-sided node (its key an introduction)."""
+    return next(q["id"] for q in p["props"] if isinstance(q.get("dual"), dict))
+
+
+def drop_key(text, pid):
+    """`text` with the one `dual = …` line of the [[property]] `pid` deleted, asserting that the
+    ladder then parses to the same tables but for that node's key."""
+    lines = text.split("\n")
+    heads = [i for i, line in enumerate(lines) if _HEAD.match(line)] + [len(lines)]
+    own = re.compile(r'id\s*=\s*"%s"\s*(#.*)?$' % re.escape(pid))
+    hits = [j for a, b in zip(heads, heads[1:]) if lines[a].startswith("[[property]]")
+            and any(own.match(line) for line in lines[a + 1:b])
+            for j in range(a + 1, b) if re.match(r"dual\s*=", lines[j])]
+    assert len(hits) == 1, "property %s: %d `dual =` lines, not one" % (pid, len(hits))
+    out = "\n".join(lines[:hits[0]] + lines[hits[0] + 1:])
+    want = tomllib.loads(text)
+    want["property"] = [{k: v for k, v in q.items() if not (q.get("id") == pid and k == "dual")}
+                        for q in want["property"]]
+    assert tomllib.loads(out) == want, "deleting the `dual =` line of %s changed more than its key" % pid
+    return out
+
+
+COVERAGE_BREAKAGES = {
+    "dual-key-removed": (COVERAGE, lambda text, p: drop_key(text, two_sided_free(p))),
+    "dual-introduction-removed": (COVERAGE, lambda text, p: drop_key(text, one_sided(p))),
+    "dual-pair-keyless": ("property zz_fixture: " + COVERAGE,
+                          lambda p: "\n[[property]]\nid = \"zz_fixture\"\nlean = %s\nsort = \"pair\"\nwhat = \"fixture\"\n"
+                                    % _q(p["pair_lean"])),
+}
+EDIT_BREAKAGES = {"dual-key-removed", "dual-introduction-removed"}
+BREAKAGES.update(COVERAGE_BREAKAGES)
+
+
 # T-tool-ladder-edge-consequences: a [[consequence]] names the edge hypotheses it is a consequence of
 # in edge_hypotheses, and may then omit `at`. Each breakage appends one consequence, built from the
 # ladder's first edge hypothesis and a consequence witness, and causes exactly one violation (the
@@ -298,8 +356,11 @@ BREAKAGES.update(LINEREF_BREAKAGES)
 
 
 def broken(text, name):
-    """The ladder's TOML text with the breakage `name` appended."""
-    return text.rstrip("\n") + "\n" + BREAKAGES[name][1](picks(tomllib.loads(text)))
+    """The ladder's TOML text with the breakage `name` appended (or, for EDIT_BREAKAGES, applied)."""
+    p = picks(tomllib.loads(text))
+    if name in EDIT_BREAKAGES:
+        return BREAKAGES[name][1](text, p)
+    return text.rstrip("\n") + "\n" + BREAKAGES[name][1](p)
 
 
 def main(argv):
