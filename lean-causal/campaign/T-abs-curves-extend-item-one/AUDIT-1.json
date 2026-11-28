@@ -1,0 +1,58 @@
+{
+ "target": "T-abs-curves-extend-item-one",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "host": "node1",
+ "head": "d469bbe0 (nothing of this target committed; read 2026-11-28)",
+ "labels": [],
+ "label_notes": "No label: library prose, layer 1. Neither file carries a ``**`label`**`` mark before or after (regex over both texts); CurvesExtend's first 4000 characters are byte-identical to HEAD (first differing character at offset 8215). IsolatedLineConjoined's first 4000 characters differ (first difference at offset 3184), but they hold no label token before or after, and tools/ledger.py:409 reads only label marks there, so no ledger moves.",
+ "items": [
+  {
+   "item": "1. Causal/CurvesExtend.lean:109-111",
+   "faithful": true,
+   "notes": "The new bullet: 'The relative form (every open `W`, every interval) is item (1), not (2)–(3), of the obstruction in `IsCauchyEmbedding.exists_mem_image_inf` (`CausalScaffold.SubExtension`), given a time function, or on any T1, second countable space (`Causality.exists_inextensible_of_t1_secondCountable`).' Read against scaffold/CausalScaffold/SubExtension.lean:87, the SORRY(lem:C_ext_connexe) of Causal.IsCauchyEmbedding.exists_mem_image_inf (:83): item (1) is 'every causal curve of `A` (resp. `B`) over an interval to lie on an inextensible one of `A` (`CurvesExtend` relative to an open set, a Zorn-type existence)'. Causal.Causality.exists_inextensible_of_t1_secondCountable (CurvesExtendSecondCountable.lean:1382) states, with [T1Space M] [SecondCountableTopology M] and any C, W, I, c: C.CausalCurveIn W I c → ∃ J γ, C.Inextensible W J γ ∧ c '' I ⊆ γ '' J. CausalCurveIn (Inextensible.lean:164) is a future causal curve of W over a nonempty OrdConnected I, i.e. over any interval; W is any open set, so A and B are both covered; T2 (exists_mem_image_inf's instance) implies T1. 'Lie on' as image containment is the reading the scaffold text supports: its own gloss is '`CurvesExtend` relative to an open set', and both CurvesExtend (CauchyExtension.lean:88) and CurvesExtendOn (CBG/CausalConvex.lean:153) formalize 'lies on an inextensible causal curve' as `c '' Icc a b ⊆ c' '' I`; the text says nothing of a reparametrisation or sub-arc. So the theorem is exactly item (1), and the interval form, not the segment form curvesExtendOn_of_t1_secondCountable, is the right name. Under a sub-arc reading the sentence would remain true (Causality.exists_subArc_of_t1_secondCountable, CExtConnexeCauchy/SubArc.lean:708, implies image containment) but the scaffold does not ask for it. 'Given a time function' is accurate: Causal.Causality.exists_inextensible_of_timeFunction (CurvesExtend.lean:411) is, for any W and any interval, Continuous T → (∀ x y, C.le ⊤ x y → x ≠ y → T x < T y) → C.CausalCurveIn W I c → ∃ J γ, C.Inextensible W J γ ∧ c '' I ⊆ γ '' J ∧ ∀ τ ∈ J, T (γ τ) = τ, with no other hypothesis, i.e. item (1) given a time function in the module's reading (its checklist row). 'Not (2)–(3)' is true and claims nothing about the declaration as a whole (which the strict library proves under [SecondCountableTopology N] by Causal.IsCauchyEmbedding.exists_mem_image_inf_of_secondCountable, standard axioms; disclosed in the REPORT, not this target's). Both names resolve relative to `Causal` (Probe.lean §3, ScaffoldName.lean). The sentence is true and no longer leaves item (1) looking open without a time function. 'or on any T1, second countable space' for the planner's 'and on every … without one' is an acceptable wording: the parenthesised theorem has no time-function hypothesis."
+  },
+  {
+   "item": "2. Causal/IsolatedLineConjoined.lean:47-48",
+   "faithful": true,
+   "notes": "git show 166420a2:programme/ladder.toml :2527-2531: 'Left out, though no entry gives it: the notched plane's / and its reversal's ¬ Tarentin (the plane's is an entry since T-lad-has-chronal-neighbour, to = / tarentin with has_chronal_neighbour in `from`, below; its reversal's still none). It moves no / pair (…); the / conjunctions it alone refutes in Lean, …'. The quote at :43-46 begins at 'the conjunctions it alone refutes', so its 'it' is the notched plane's and its reversal's ¬ Tarentin: the new gloss is right. 166420a2 is an ancestor of HEAD; the same comment stands today (HEAD ladder :3455-3457, tree :3505-3507). The [[fails]] is named unambiguously: in the ladder at 166420a2, at HEAD and in the working tree (keeper's edits), the notched plane has exactly one [[fails]] with to = tarentin (from of 15 ids including has_chronal_neighbour, witness Causal.notchedCausality_separates_hasChronalNeighbour); its other entry with that witness is → locally_causally_open, and the reversal's only entry (witness Causal.notchedCausality_dual_separates_hasChronalNeighbour) is → locally_causally_open_future. 'Time reversal' is the library's own term (ChronalNeighbourConjoined.lean:6, NotchedPlane.lean:764). Defect: the parentheses no longer balance (finding 1)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "commands": [
+   "taskset -c 0-11 lake build --no-build Causal (lean-causal): 'All targets up-to-date (8934 jobs)', exit 0; Causal/CurvesExtend.olean 16:23:39 and IsolatedLineConjoined.olean 16:23:53 newer than the sources (16:22:54, 16:22:55); lakefile.toml:23 warningAsError = true for Causal",
+   "python3 -I scripts/sorry_count.py: 'sorry (strict, Causal/): 0 in 375 files'; scaffold 7 in 9 files (untouched); grep -c sorry: 0 in each edited file",
+   "taskset -c 0-11 lake env lean scripts/AxiomSweep.lean: 'axiom sweep (strict): 18908 declarations in 376 modules' … 'all within propext/Classical.choice/Quot.sound, except 22 scaffold declaration(s) resting on a sorry'",
+   "#print axioms (probe in /tmp, outside the repository, deleted): Causal.Causality.exists_inextensible_of_timeFunction, Causal.Causality.exists_inextensible_of_t1_secondCountable, Causal.Causality.curvesExtend_of_timeFunction, Causal.isolatedLine_separates: each [propext, Classical.choice, Quot.sound]",
+   "taskset -c 0-11 lake env lean campaign/T-abs-curves-extend-item-one/ScaffoldName.lean: exit 0, output cmp-equal to the closer's after/scaffold.out (exists_mem_image_inf in CausalScaffold.SubExtension with sorryAx, as expected of the scaffold; exists_mem_image_inf_of_secondCountable in Causal.CExtConnexeCauchy.Basic, standard)"
+  ]
+ },
+ "constant_dump": {
+  "independent": "HEAD's and the tree's copies of each edited file, each with the same constant-dump suffix (every constant of the file: name, level params, type hash, value hash, type), compiled with taskset -c 0-11 lake env lean, one at a time, from /tmp (outside the repository, deleted): CurvesExtend 25 constants, sha256 9084a3df80689cc024f68845d0b2059067e86ecffed2a573bfa27b2c67b46c3f for both, cmp-equal; IsolatedLineConjoined 5 constants, sha256 ef8d0b4c1b59ad7608603914ccbbfb91f6b4d36a66a4dca22a3d678c29c8ab2d for both, cmp-equal. Neither compile printed a warning.",
+  "closer_probe_rerun": "DUMP_OUT/DOC_OUT to /tmp, taskset -c 0-11 lake env lean campaign/T-abs-curves-extend-item-one/Probe.lean: exit 0, 3970 constants (30 in the two modules), sha256 487a8881237de2275e1ea2a1b6da88483e84eedf16caaffd6d5d8ffb22c93948, cmp-equal to the closer's before/ and after/ dump.txt; the docstring dump differs from before/ in exactly the two '<module doc 0>' rows and equals after/.",
+  "whole_library": "the closer's DumpAll.lean (import Causal) on today's build: 18897 constants, sha256 ab0436d4b9177e0fab72e13379837f8ebc5f08b0a7d463c7d83fd61dcd460026, equal to the closer's before and after.",
+  "code_identity": "git diff -U0: hunks @@ -109,3 +109,3 @@ (CurvesExtend, inside /-! :4 … -/ :125, no other '-/' between) and @@ -47,2 +47,2 @@ (IsolatedLineConjoined, inside /-! :6 … -/ :81). Comment-stripped text (nested /- -/ and --) identical to HEAD for both files."
+ },
+ "line_counts": "wc -l: CurvesExtend 588 (HEAD 588), IsolatedLineConjoined 160 (HEAD 160); characters 32566 → 32565 and 9818 → 9830 as reported. Externally cited lines unchanged: CurvesExtendSecondCountable.lean:104 cites :90–99, CBG/Geometry.lean:301, :314, :584 cite :423 and :586 cites :461 (all outside 109–111, same text); lean-gx/GX/BTZ/CBG.lean:1777, :1779 cite :409, :447 (older lines, lean-gx pins Causal at another rev). IsolatedLineConjoined is cited by line only in dated records (programme/roadmap.toml evidence and, besides what the REPORT lists, campaign/T-abs-lineref-docstrings{,-rest}/ and T-abs-sc-open-hoist/ JSON), none at :47–48.",
+ "restate_and_marks": "git diff -U0 lean-causal/Causal | grep '^+' | grep -iE 'false|sorry|SORRY\\(|\\*\\*`': no match (exit 1). No label mark before or after in either file. Docstring contract (kb/entries/0006): title, quote blocks, '## Hypothesis checklist', '## SCOPE (disclosed)' and Provenance present and unchanged in both modules; the CurvesExtend edit is inside SCOPE, the IsolatedLineConjoined edit is the attribution line of a '>' block, and both are true but for finding 1.",
+ "scope": "git status --short: in lean-causal only Causal/CurvesExtend.lean, Causal/IsolatedLineConjoined.lean and campaign/T-abs-curves-extend-item-one/ are the closer's; campaign/T-tool-ladder-dual-coverage/, tools/ladder.py, tools/fixtures/ladder/*, tests/test_programme.py, programme/ladder.toml, programme/roadmap.toml and reports/blueprint/* are the concurrent paths the dispatch names (lease 'programme'); papers/*/certificate/{RESTATED.md,restatements.toml,restate/} are held by the live 'restate' lease. Nothing in lean/, lean-gx/, the scaffold, Causal.lean, kb or the ledgers changed. In scope.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/IsolatedLineConjoined.lean:47-48",
+   "what": "Cosmetic: the parentheses no longer balance. The attribution '(the ladder at `166420a2`, the comment heading …' opened at :47 is never closed: the ')' ending :48 closes the inner '(the plane's is its `[[fails]]` `→ tarentin`'. Before the edit the two lines balanced ('()'), after they read '(()'. The planner's and the previous auditor's suggested wording had the same defect. The mathematics of the gloss is right.",
+   "fix": "Same two lines, same length (line 48 stays at 100 characters): replace ' (the plane's is its' by '; the plane's is its', so that :48 reads '> notched plane's and its time reversal's `¬ Tarentin`; the plane's is its `[[fails]]` `→ tarentin`)'. Docstring-only; the constant dumps stay byte-identical."
+  }
+ ],
+ "answers_to_dispatch": {
+  "1_diff": "only docstring lines (109–111, 47–48); code identical with comments stripped; 588 and 160 lines kept.",
+  "2_mathematics": "exists_inextensible_of_t1_secondCountable is exactly item (1) as the scaffold states it (interval, any open W, 'lie on' = image containment, the reading the scaffold's own gloss '`CurvesExtend` relative to an open set' supports, not the sub-arc one); 'given a time function' is accurate (exists_inextensible_of_timeFunction); the sentence is true and not misleading.",
+  "3_gloss": "right per the ladder at 166420a2 :2527-2531 and today's ladder; the [[fails]] → tarentin of the notched plane is unique at 166420a2, HEAD and in the tree; parentheses unbalanced (finding 1).",
+  "4_dumps": "byte-identical: per-module HEAD vs tree, closure (3970), whole library (18897).",
+  "5_build": "up to date under warningAsError, strict sorry 0, axioms standard, no restate word, no label mark touched.",
+  "6_scope": "clean."
+ }
+}

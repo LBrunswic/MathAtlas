@@ -106,9 +106,9 @@ whose inverse `T(K) → K` (`invFunOn T K`) is a causal curve: a curve with its 
   build it. The corollary is one term:
   `isCauchySurface_of_isLocallyCauchyTwoSided hT hG hC hJm hJp (curvesExtend_of_timeFunction hTc hTs) hψ hSc hSconn hloc`,
   or with `hG.curvesExtend hμp hμm hT hC hJm hJp` under the Geroch hypotheses.
-* The relative form (every open `W`, every interval) is item (1) of the obstruction recorded in
-  `IsCauchyEmbedding.exists_mem_image_inf` (`CausalScaffold.SubExtension`: "`CurvesExtend` relative
-  to an open set, a Zorn-type existence"), given a time function; items (2)–(3) there are untouched.
+* The relative form (every open `W`, every interval) is item (1), not (2)–(3), of the obstruction in
+  `IsCauchyEmbedding.exists_mem_image_inf` (`CausalScaffold.SubExtension`), given a time function,
+  or on any T1, second countable space (`Causality.exists_inextensible_of_t1_secondCountable`).
 * `IsTimeGraph` is stated under `[Nonempty M]`, which `invFunOn` needs; the theorems build the
   instance from the curve.
 * **ETT layer** (T-abs-hoist-time-function, 2026-11-21). The section on static spacetimes and

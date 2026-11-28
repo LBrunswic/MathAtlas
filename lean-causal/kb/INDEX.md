@@ -350,3 +350,5 @@ rediscover. One fact per entry.
 | [0342](entries/0342-dated-ladder-quotes.md) | convention | Quoting the ladder in a docstring: date it, find the commit on one line, date the frame |
 | [0343](entries/0343-ladder-lineref-lint.md) | convention | The ladder lints undated Lean line references: write Causal/X.lean:N with a sha, or the name |
 | [0344](entries/0344-dual-key-coverage.md) | pitfall | On a keyed ladder a new causality- or pair-sort property needs its dual key in the same edit |
+| [0345](entries/0345-c-ext-connexe-item-one.md) | fact | Item (1) of SORRY(lem:C_ext_connexe) is exists_inextensible_of_t1_secondCountable |
+| [0346](entries/0346-fixed-length-docstring-budget.md) | pitfall | A fixed-length docstring rewrite is a character budget; CurvesExtend rebuilds 160 modules |

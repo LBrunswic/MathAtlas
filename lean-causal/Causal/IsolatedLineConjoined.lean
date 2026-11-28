@@ -44,8 +44,8 @@ part of the `from` (both cite `Causal.isolatedLine_separates` since `aa3af230`):
 > like (with causally_compact, is_causal, time_function, strong causality), the isolated line
 > refutes too, argued: it is causal, a time function is the identity, and its diamonds are compact,
 > empty across 0 (0 is related to itself only, Causal.isolatedLine), none of which is in Lean.
-> (the ladder at `166420a2`, the comment heading the T-lad-record-plain-chronal section; "it" is
-> the notched plane's `¬ Tarentin`, its `[[fails]]` `[has_chronal_neighbour, …] → tarentin`)
+> (the ladder at `166420a2`, the comment heading the T-lad-record-plain-chronal section; "it" is the
+> notched plane's and its time reversal's `¬ Tarentin`; the plane's is its `[[fails]]` `→ tarentin`)
 
 ## Hypothesis checklist
 
