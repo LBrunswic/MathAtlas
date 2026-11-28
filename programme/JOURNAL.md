@@ -1369,3 +1369,32 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (138, no skip), fixtures ✓ (50), blueprint ✓ (agree-binders ✓, 0 page errors), hub: all gates green, no new red
 - commits: 7e99824c fe300ae3 04c0ffd7 da8de372 (ledgers: the recorded commit only; restate detect 0)
 - next: one ready target (T-pub-numbers-edge-levels) and no abstract or localisation target, so rule 2: a planning run
+
+## 2026-11-28 15:05 · planning run · rule 2 after wave 61; 238 → 241 targets
+- Promoted to ready:
+  - T-tac-dual-generated (tactic, exclusive in lean-causal). In memory with the hand-written modules out of the index, the generated Dual equals DualFromLadder.lean (sha 4b5ed122…) and DualTest equals DualKeyedDualTest.lean (95155e0a…). Rules.lean changes in its docstring lines 41–42 only, and its closure gains InextensibleNestedBasics and LineDevelopment, with no cycle. Scope added:
+    - the test's second skip becomes an assertion, so neither branch hides behind a skip;
+    - Dual.lean's two non-rule iffs are dropped (unused; hasTimeFunction_dual_iff duplicates dual_hasTimeFunction);
+    - the stale prose it fixes: Causal/Ladder/Basic.lean:15–17, README rows :62 and :102, and tools/ladder.py's :10–11 and :1709–1711;
+    - Causal.lean gains the new examples module.
+  - T-lad-record-edge-consequences (keeper): 45 `under` citations, 9 negative; the four stale passages are re-located. No Lean is written and no scratch compile runs during the rebuild, so it can share the wave.
+  - T-abs-curves-extend-item-one (closer, exclusive): its last dependency, T-lad-dual-keys, is done.
+- New:
+  - T-pub-blueprint-dual-key (publisher, ready): the `dual` key on the property panels.
+  - T-tool-ladder-dual-coverage (tactician, planned after T-tac-dual-generated): once a ladder carries any key, every causality and pair node must carry one. It is a check violation, not a warning.
+  - T-tool-ladder-lineref-near (tactician, optional, planned): a commit annotation within 3 lines of the reference, with the audit's two wording nits.
+- For the master to curate at the switch: kb/0264's last sentence, kb/0336's switch paragraph, kb/0248's first sentence.
+- For /atlas-team, from T-lad-dual-keys's keeper: tools/rename_tool.py (T-arch-rename-tool, /atlas-team's) collects the ladder's structured references from `lean` and `witness` only (its ladder section, :577–:583). A `dual` lemma, whether a string or a table's `lemma`, is rewritten as text but not treated as a structured reference. `ladder.py check` still catches a dangling one, so this is a gap, not a hole.
+- Blocking, unchanged:
+  - OQ-95/96 (the gluing chain);
+  - OQ-97 (the CBG hoist and the targets behind it);
+  - OQ-100 (about 19 localisation targets);
+  - three needs-ruling targets with no OQ row;
+  - OQ-145 with lean-gx;
+  - four research targets.
+- gates: roadmaps ✓, ladder ✓, binder ✓, tests ✓, blueprint ✓ (0 page errors), hub: all gates green, no new red
+- next:
+  - wave 62: T-tac-dual-generated (exclusive), T-lad-record-edge-consequences, T-pub-numbers-edge-levels;
+  - wave 63: T-abs-curves-extend-item-one (exclusive), T-pub-blueprint-dual-key, and T-tool-ladder-dual-coverage once promoted;
+  - wave 64: T-tool-ladder-lineref-near once promoted;
+  - then only the blocking list.
