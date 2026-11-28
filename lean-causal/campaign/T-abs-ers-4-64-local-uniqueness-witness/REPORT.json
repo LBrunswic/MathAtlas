@@ -1,0 +1,150 @@
+{
+ "target": "T-abs-ers-4-64-local-uniqueness-witness",
+ "package": "lean-causal",
+ "files": [
+  "Causal/ErsWitnesses.lean"
+ ],
+ "campaign_files": [
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/REPORT.json",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/Dump.lean",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/dump_before.txt",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/dump_after.txt",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/dump.diff",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/Axioms.lean",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/axioms.txt",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/Uses.lean",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/uses.txt",
+  "campaign/T-abs-ers-4-64-local-uniqueness-witness/scratch/check.log"
+ ],
+ "builds": true,
+ "build_command": "cd /home/maxbrain/Dropbox/LeanArticles/lean-causal && taskset -c 0-11 lake build Causal.ErsWitnesses; then cd .. && taskset -c 0-11 make -C lean-causal check",
+ "build_result": "Before any edit, `lake build --no-build Causal.ErsWitnesses` printed 'All targets up-to-date (3147 jobs)', so the before-dump read current oleans. After stating with tagged sorry, `lake env lean Causal/ErsWitnesses.lean` gave exactly the two 'declaration uses sorry' warnings (lines 706, 713); after the proofs, no output at all. `lake build Causal.ErsWitnesses`: 'Built Causal.ErsWitnesses', 'Build completed successfully (3147 jobs)', no warning; nothing upstream rebuilt. `make -C lean-causal check` (pinned to cores 0-11, the only lake process): strict build 8934 jobs, rebuilding exactly the module's 5 importers (Causal.ErsSCWitnesses, Ers482Solution, Ers482RestartSeparation, ErsEtaleMghd, ErsEtaleMghdWitnesses) and the root `Causal`; scaffold build 8779 jobs (the 7 pre-existing scaffold sorry warnings only); sorry count strict 0 in 375 files, scaffold 7 in 9 files; axiom sweep strict 18910 declarations in 376 modules, all within propext/Classical.choice/Quot.sound except 22 scaffold declarations resting on a sorry (pre-existing, permitted); 'lean-causal: all gates green', make exit 0 (scratch/check.log). `git status` after the gate: only lean-causal/Causal/ErsWitnesses.lean modified and this campaign directory new; the gate wrote no tracked file (build.log is ignored).",
+ "sorry_count": 0,
+ "layer": "ETT layer (layer 1). No import added or removed: the module already imports Causal.ErsUnions (T2 form), Causal.Ers464SecondCountable (trade form) and Causal.Ers464WithoutArc (ErsNoArcWitness.data, clampAgree, coe_top_inf_ersWitnessIoo); timelikeLine_isAcausal_zero (Causal.CauchyDiamond), splitBy_of_t1_secondCountable (Causal.ErsSecondCountable) and timelikeLine_causallyArcConnected (Causal.LinesCurves) are reached through them, as §4–§5 already use them. No model import (Causal.Minkowski, Static, Flat.*, Model.*, Port.*, SingularFlat), no metric notion: the model is the timelike line on ℝ, the ETT layer's witness model (kb/0011).",
+ "labels": [],
+ "rows_touched": "No label is marked or claimed (the module's rule). The two witnesses instantiate unmarked skeleton forms of papers/ers-predictability row ersthm:ThmUnique (ghd_02_19.tex:858, statement :859; Step 1's use of Prop 4.63 at :868). The binder row binds the forms (the T2 form Causal.Causality.ers_theorem_4_64_of_localUniqueness is in its `ett`; the trade form is named in its note), not their instances.",
+ "declarations": [
+  {
+   "name": "Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness",
+   "file_line": "Causal/ErsWitnesses.lean:706",
+   "statement": "theorem timelikeLine_ers_theorem_4_64_of_localUniqueness : clampAgree (⊤ ⊓ ersWitnessIoo)   -- i.e. Causal.ErsNoArcWitness.clampAgree (⊤ ⊓ Causal.ersWitnessIoo); no binder",
+   "form": "Causal.Causality.ers_theorem_4_64_of_localUniqueness (Causal/ErsUnions.lean), [T2Space M]",
+   "instance": "M = ℝ, C = timelikeLine, U₁ = ⊤ (ℝ), U₂ = ersWitnessIoo (]-1, 1[), S = {0}, agree = ErsNoArcWitness.clampAgree (u₁ = id and the clamp x ↦ max (-1) (min x 1) agree on V); T2Space ℝ by instance",
+   "hypotheses": [
+    {
+     "binder": "hglue : AgreementGlues agree",
+     "discharged_by": "ErsNoArcWitness.agreementGlues_clampAgree"
+    },
+    {
+     "binder": "hG : C.GloballyHyperbolicOn U₁",
+     "discharged_by": "hG, data's 1st conjunct"
+    },
+    {
+     "binder": "hT : C.TarentinOn U₁",
+     "discharged_by": "hT, data's 2nd conjunct"
+    },
+    {
+     "binder": "hacausal : C.IsAcausalOn U₁ S",
+     "discharged_by": "timelikeLine_isAcausal_zero.isAcausalOn ⊤ (Causal.CauchyDiamond; Causality.IsAcausal.isAcausalOn, Causal.ErsUniqueness), as timelikeLine_ers_corollary_4_71 passes it"
+    },
+    {
+     "binder": "hsplit : C.SplitBy U₁ S",
+     "discharged_by": "splitBy_of_t1_secondCountable hC₁ (Causal.ErsSecondCountable), hC₁ data's 3rd conjunct ({0} Cauchy in ℝ), as timelikeLine_ers_corollary_4_69 passes it"
+    },
+    {
+     "binder": "hK : C.CompactSlabs U₁ S",
+     "discharged_by": "hK, data's 5th conjunct"
+    },
+    {
+     "binder": "hconn : IsPreconnected ((U₁ ⊓ U₂ : Opens M) : Set M)",
+     "discharged_by": "rw [coe_top_inf_ersWitnessIoo]; exact isPreconnected_Ioo, as ErsNoArcWitness.conclusions proves it"
+    },
+    {
+     "binder": "hloc : C.LocalUniqueness S (U₁ ⊓ U₂) agree",
+     "discharged_by": "hloc, data's 6th conjunct: DS_0 = ]-1/2, 1/2[ with S_0 = {0}"
+    },
+    {
+     "binder": "hstay : ∀ V, IsCommonDevelopment … V → FrontierStaysIn U₁ S V (U₁ ⊓ U₂)",
+     "discharged_by": "hstay, data's 8th conjunct"
+    },
+    {
+     "binder": "hstep : ∀ V, IsCommonDevelopment … V → SliceRestart U₁ S V (U₁ ⊓ U₂) (∃ V' > V common development)",
+     "discharged_by": "hstep, data's 9th conjunct"
+    }
+   ],
+   "proof_shape": "Causal.ErsNoArcWitness.data (D := timelikeLine) (fun h => h.1) fun h => h, destructured ⟨hG, hT, hC₁, -, hK, hloc, -, hstay, hstep⟩ as §4–§5 take it (its 4th conjunct, {0} Cauchy in ]-1, 1[, and its 7th, a given common development, are not asked by either form); one `have hconn`; then `exact ers_theorem_4_64_of_localUniqueness …` with the ten arguments in the form's order. The proof term names Causal.Causality.ers_theorem_4_64_of_localUniqueness and no other 4.64 form (scratch/uses.txt).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "proved"
+  },
+  {
+   "name": "Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable",
+   "file_line": "Causal/ErsWitnesses.lean:719",
+   "statement": "theorem timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable : clampAgree (⊤ ⊓ ersWitnessIoo)   -- no binder",
+   "form": "Causal.Causality.ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable (Causal/Ers464SecondCountable.lean), [T2Space M] [SecondCountableTopology M]",
+   "instance": "the same data; T2Space ℝ and SecondCountableTopology ℝ by instance",
+   "hypotheses": [
+    {
+     "binder": "hglue",
+     "discharged_by": "ErsNoArcWitness.agreementGlues_clampAgree"
+    },
+    {
+     "binder": "hG, hT",
+     "discharged_by": "data's 1st and 2nd conjuncts"
+    },
+    {
+     "binder": "hC₁ : C.IsCauchySurfaceOn U₁ S",
+     "discharged_by": "hC₁, data's 3rd conjunct"
+    },
+    {
+     "binder": "harc : C.CausallyArcConnectedOn U₁",
+     "discharged_by": "timelikeLine_causallyArcConnected (Causal.LinesCurves); CausallyArcConnected is CausallyArcConnectedOn ⊤ by definition (Causal/ArcConnected.lean), as timelikeLine_ers_corollary_4_71_of_isCauchySurfaceOn_secondCountable passes it"
+    },
+    {
+     "binder": "hK, hconn, hloc, hstay, hstep",
+     "discharged_by": "as for the T2 form"
+    }
+   ],
+   "proof_shape": "Causal.ErsNoArcWitness.data (D := timelikeLine) (fun h => h.1) fun h => h, destructured ⟨hG, hT, hC₁, -, hK, hloc, -, hstay, hstep⟩ as §4–§5 take it (its 4th conjunct, {0} Cauchy in ]-1, 1[, and its 7th, a given common development, are not asked by either form); one `have hconn`; then `exact ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable …` with the ten arguments in the form's order. The proof term names that form and no other 4.64 form (scratch/uses.txt).",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "status": "proved"
+  }
+ ],
+ "checklist": "Each new theorem has no binder of its own; its statement is its form's conclusion agree (U₁ ⊓ U₂) at the instance; every binder of the form is given a proof, none added, none dropped (the module's checklist). Both conclusions are the type of timelikeLine_ers_corollary_4_71 and of ErsNoArcWitness.corollaries' conjuncts (same type hash 787594010 in the dump).",
+ "docstring_changes": [
+  "Title: '# Non-vacuity witnesses for ERS19 Corollaries 4.68, 4.69, 4.71 and Theorem 4.82' became '# Non-vacuity witnesses for ERS19 Theorems 4.64 and 4.82 and Corollaries 4.68, 4.69, 4.71' (89 characters; a form with 'with Prop 4.63' ran past 100, so that phrase is in the bullet).",
+  "Opening paragraph: 'Programme target `T-abs-ers-witnesses`' gains ', §7 by `T-abs-ers-4-64-local-uniqueness-witness`' (reflowed, +1 line).",
+  "Bullet list: a new first bullet, in the paper's order: '`ersthm:ThmUnique` — `ghd_02_19.tex:858`: with Prop 4.63 assembled, `timelikeLine_ers_theorem_4_64_of_localUniqueness` and its `_of_isCauchySurfaceOn_secondCountable` form.' (unmarked, +3 lines).",
+  "Quotes: a new first quote, Theorem 4.64 verbatim (`:859`, as Causal.Ers464WithoutArc quotes it) with Step 1's 'By Proposition 4.63 we know that this set is non-empty.' (`:868`), the sentence the _of_localUniqueness forms assemble (+5 lines with its blank line; the docstring contract, kb/0006).",
+  "Witnesses table: a new first row '| 4.64 with Prop 4.63 assembled, two forms | the data of 4.69 (`ErsNoArcWitness.data`); local uniqueness by `DS_0 = ]-1/2, 1/2[` |' (+1 line).",
+  "The `_noArc` sentence now reads: 'The `…_noArc` forms of 4.64 with local uniqueness, 4.69 and 4.71 already have witnesses (`Causal.Ers464WithoutArc`): `ErsNoArcWitness.corollaries` for 4.64's and 4.71's, `ErsNoArcWitness.conclusions` for 4.69's; they are not restated.' (+1 line). Checked: corollaries' 1st conjunct is the _noArc local-uniqueness form, its 2nd the _noArc 4.71; conclusions' 4th is the _noArc 4.69.",
+  "Hypothesis checklist: a new first row '| 4.64's `hloc` (local uniqueness, Prop 4.63's input) | ✓ non-vacuous: `DS_0 = ]-1/2, 1/2[ ⊊ U₁ ∩ U₂` |' (+1 line).",
+  "A new section docstring '/-! ## 7. Theorem 4.64 with Prop 4.63 assembled … -/' (target, the two forms and their modules, the data, the conclusion, the `_noArc` sibling's witness), and a docstring per theorem saying how its data discharges its form."
+ ],
+ "line_shift": "Deviation from the dispatch's 'so §1–§6 keep their lines': §7 is the last section, before `end Causal`, and §1–§6 are unchanged in content and order, but the docstring additions above them (the dispatch asks for title, bullet, table row and sentence; I added the quote and the checklist row for the docstring contract) shift every declaration of §1–§6 by +12 lines (`/-! ## 1.` 113 → 125; ers_theorem_4_82_hstep_iff 210 → 222; `end Causal` 678 → 728). A line-neutral rewrite (kb/0346) was measured and is not possible without cutting existing prose: reflowing every docstring paragraph at width 100 saves 0 lines. The minimum the dispatch's own list costs is +5. Live line references into the file: none in programme/, papers/, lean-causal/{Causal,scaffold,kb,docs,README.md}, roadmap/, tools/, registers/. The one hit is generated: reports/blueprint/index.html cites ErsWitnesses.lean:210 (ers_theorem_4_82_hstep_iff), now :222, regenerated by the blueprint rebuild. Dated roadmap evidence and older campaign REPORT/AUDIT files cite old lines as history.",
+ "constant_dump": "scratch/Dump.lean dumps every constant whose module is Causal.ErsWitnesses: name, kind, universe levels, type Expr.hash, value Expr.hash (ConstantInfo.value? (allowOpaque := true)), binder telescope with macro scopes erased, pretty-printed type. Before: 60 constants (dump_before.txt, on the up-to-date HEAD oleans). After: 62 (dump_after.txt). `diff` (dump.diff) is exactly two added lines: 'Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness thm [] 787594010 4095659775' and 'Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable thm [] 787594010 3161091141'. The other 60 constants are identical in every field, values included.",
+ "axioms_check": "scratch/Axioms.lean, `lake env lean`: both depend on axioms [propext, Classical.choice, Quot.sound] (scratch/axioms.txt).",
+ "name_check": "`grep -rnw` of both names over lean-causal/Causal, lean-causal/scaffold, lean/, lean-gx/, lean-benzecri/ before writing: no hit, so no clash; the names are the planner's.",
+ "findings": [],
+ "questions": [],
+ "for_keeper_T-lad-cite-4-64-local-uniqueness-witness": [
+  "Names (cite by name; the instances live in Causal/ErsWitnesses.lean §7, whose lines moved, so no line reference): Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness, the instance of Causal.Causality.ers_theorem_4_64_of_localUniqueness; Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable, the instance of Causal.Causality.ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable. Both conclude Causal.ErsNoArcWitness.clampAgree (⊤ ⊓ Causal.ersWitnessIoo).",
+  "Passages at HEAD 57d7fc53 of programme/ladder.toml: (1) :4892–4898, the T2 entry's comment (witness at :4903), 'Non-vacuity (kb/0011): no instance by name, a gap reported to the planner …'. One detail of its sketch differs from the instance as written: the comment says {0}'s acausality and splitting 'are proved inline in Causal.timelikeLine_ers_theorem_4_64_Ioo'; the instance takes hacausal from Causal.timelikeLine_isAcausal_zero (via Causal.Causality.IsAcausal.isAcausalOn ⊤) and hsplit from Causal.Causality.splitBy_of_t1_secondCountable applied to data's {0} Cauchy in ℝ, with no inline proof. (2) :4908–4921, the `_noArc` entry's comment (witness at :4926), which names the trade form: its instance is the second name above; the `_noArc` form's own instance stays Causal.ErsNoArcWitness.corollaries (first conjunct), as :4919 says. (3) the ERS block's witness list, '# * Non-vacuity (kb/0011), on the timelike line with S = {0}:' from :4443, with the ErsWitnesses names at :4462–4470. (4) the change log 'After T-lad-record-local-uniqueness-forms' from :754, whose ':768 The first has no instance by name … the gap goes to the planner' is history to date in brackets.",
+  "Unrelated to this target and not in its scope: the comment of the entry whose witness is Causal.Causality.ers_prop_4_63_of_isCauchySurfaceOn_secondCountable (:4758) also says 'no instance by name'. The T2 instance above runs Causal.Causality.ers_prop_4_63 (the OQ-41 form) inside ers_theorem_4_64_of_localUniqueness. It does not run the S Cauchy Prop 4.63 form, so that gap is not closed here."
+ ],
+ "for_binder_note_ersthm:ThmUnique": "The note's closing 'Witnesses:' sentence (papers/ers-predictability/certificate/binder.toml, row ersthm:ThmUnique) can gain the two names: of the T2 form Causal.Causality.ers_theorem_4_64_of_localUniqueness (in the row's `ett`), Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness; of its trade form ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable (named in the note, not in `ett`), Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable. The `_noArc` local-uniqueness form of record (in `ett`) is witnessed by Causal.ErsNoArcWitness.corollaries (first conjunct), which the note does not name today either. No `ett` entry changes: the row binds forms, not instances.",
+ "extra_decls": [],
+ "kb_proposals": [
+  "Witnessing an `_of_localUniqueness` form of ERS Thm 4.64 on the line costs one `have`. Take ErsNoArcWitness.data at D = timelikeLine; its 6th conjunct is hloc (DS_0 = ]-1/2, 1/2[). Then hacausal is timelikeLine_isAcausal_zero.isAcausalOn ⊤, hsplit is splitBy_of_t1_secondCountable hC₁, and harc is timelikeLine_causallyArcConnected itself (CausallyArcConnected is CausallyArcConnectedOn ⊤ by definition). hconn is rw [coe_top_inf_ersWitnessIoo]; exact isPreconnected_Ioo (Causal.ErsWitnesses §7, T-abs-ers-4-64-local-uniqueness-witness).",
+  "'A new last section keeps the earlier lines' fails when the module docstring grows too: every line below it shifts. Measure the docstring's reflow slack first (textwrap at width 100, break_long_words=False). ErsWitnesses had none, so its §1–§6 moved +12. Before promising fixed lines, grep for live `File.lean:N` references; the blueprint's leanloc is generated.",
+  "In a constant dump on Lean v4.31, `ConstantInfo.value?` returns none for an imported theorem unless called with (allowOpaque := true). Without it a dump hashes only types, and a changed proof goes unseen."
+ ],
+ "notes": "Nothing to graduate: the file is in the strict library already (Causal.lean imports it). Not edited, outside the lease, for the master if wanted: lean-causal/README.md's row for Causal.ErsWitnesses ('non-vacuity witnesses on the timelike line for ERS19 Cors 4.68, 4.69, 4.71 and Thm 4.82 in every form …') could gain 'and Thm 4.64 with Prop 4.63 assembled (T2 and trade forms, T-abs-ers-4-64-local-uniqueness-witness)'. Its sibling rows, Causal.ErsUnions (README :82) and Causal.Ers464SecondCountable (:95), say the forms exist and do not list instances, so they need nothing. No git command that writes was run. The other modified files in `git status` (papers/*/certificate/RESTATED.md, restatements.toml, programme/roadmap.toml) were modified before this session and are not mine."
+}

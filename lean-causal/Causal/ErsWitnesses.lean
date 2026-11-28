@@ -10,13 +10,17 @@ import Causal.CBG.CausalConvex
 import Causal.Ladder.Rules
 
 /-!
-# Non-vacuity witnesses for ERS19 Corollaries 4.68, 4.69, 4.71 and Theorem 4.82
+# Non-vacuity witnesses for ERS19 Theorems 4.64 and 4.82 and Corollaries 4.68, 4.69, 4.71
 
-Programme target `T-abs-ers-witnesses` (`programme/roadmap.toml`; layer 1: ETT-layer imports
-only, no model, no metric notion). Source: Eperon–Reall–Sbierski, arXiv 1802.03020,
-`papers/ers-predictability` (`legacy/labeled/ghd_02_19.tex`). Witnesses (kb/0011) for forms that
-had none; **no label is marked**, and none is certified here:
+Programme target `T-abs-ers-witnesses`, §7 by `T-abs-ers-4-64-local-uniqueness-witness`
+(`programme/roadmap.toml`; layer 1: ETT-layer imports only, no model, no metric notion). Source:
+Eperon–Reall–Sbierski, arXiv 1802.03020, `papers/ers-predictability`
+(`legacy/labeled/ghd_02_19.tex`). Witnesses (kb/0011) for forms that had none; **no label is
+marked**, and none is certified here:
 
+* `ersthm:ThmUnique` — `ghd_02_19.tex:858`: with Prop 4.63 assembled,
+  `timelikeLine_ers_theorem_4_64_of_localUniqueness` and its
+  `_of_isCauchySurfaceOn_secondCountable` form.
 * `erscor:CorDisCon` — `ghd_02_19.tex:921`: `timelikeLine_ers_corollary_4_68` and its `_eqOn`,
   `_of_isCauchySurfaceOn_secondCountable` (both) and `…_noArc` (both) forms; the finding
   `real_isPreconnected_inf_of_isCauchySurfaceOn`, `real_ers_corollary_4_68_agree`.
@@ -31,6 +35,11 @@ had none; **no label is marked**, and none is certified here:
 
 Each `timelikeLine_<form>` applies `<form>` to a proof of each of its hypotheses on `ℝ` with the
 timelike line and `S = {0}`, and states the form's conclusion on that data.
+
+> Theorem 4.64. Let u1 : U1 → R and u2 : U2 → R be two globally hyperbolic developments of
+> (4.61) arising from the same initial data given on a connected hypersurface S ⊆ R^{d+1}.
+> Assume that U1 ∩ U2 is connected. Then u1 and u2 agree on U1 ∩ U2. (`:859`) […] By
+> Proposition 4.63 we know that this set is non-empty. (`:868`)
 
 > Corollary 4.68. Let u1 : U1 → R and u2 : U2 → R be two globally hyperbolic developments of
 > (4.61) arising from the same initial data on a connected hypersurface S ⊆ R^{d+1}. If there
@@ -56,13 +65,15 @@ timelike line and `S = {0}`, and states the form's conclusion on that data.
 
 | form | data on `ℝ`, timelike line, `S = {0}` |
 |---|---|
+| 4.64 with Prop 4.63 assembled, two forms | the data of 4.69 (`ErsNoArcWitness.data`); local uniqueness by `DS_0 = ]-1/2, 1/2[` |
 | 4.68, all six forms | `U₁ = ℝ`, `U₂ = ]-1, 1[ ∪ ]2, 3[`, `u₁ = 0`, `u₂ = 1` on `]2, ∞[`, `0` elsewhere (`ErsWitness.data_4_68`) |
 | 4.69, three forms | `U₁ = ℝ`, `U₂ = ]-1, 1[`, `u₁ = id`, `u₂` the clamp (`ErsNoArcWitness.data`) |
 | 4.71, three forms | the same, `Cτ = C₂ = C`, `hn₁`, `hn₂` by `InextensibleNestedOn.refl`, `T`'s curve `id` |
 | 4.82, five forms | `ι = Bool`, `dom true = ]-1, 1[` (maximal), `dom false = ]-1/2, 1/2[`, `cau` the line (`ErsWitness.data_4_82`) |
 
-The `…_noArc` forms of 4.69 and 4.71 already have witnesses (`ErsNoArcWitness.conclusions`,
-`ErsNoArcWitness.corollaries`, `Causal.Ers464WithoutArc`); they are not restated.
+The `…_noArc` forms of 4.64 with local uniqueness, 4.69 and 4.71 already have witnesses
+(`Causal.Ers464WithoutArc`): `ErsNoArcWitness.corollaries` for 4.64's and 4.71's,
+`ErsNoArcWitness.conclusions` for 4.69's; they are not restated.
 
 ## Hypothesis checklist
 
@@ -70,6 +81,7 @@ Witnesses, not certificates: every binder of every form is inhabited, none is ad
 
 | hypothesis | here |
 |---|---|
+| 4.64's `hloc` (local uniqueness, Prop 4.63's input) | ✓ non-vacuous: `DS_0 = ]-1/2, 1/2[ ⊊ U₁ ∩ U₂` |
 | 4.68's `hdis` / `hx` (a disagreement on `U₁ ∩ U₂`) | ✓ at `x = 5/2` |
 | 4.68's `hlocal`, `hstay`, `hstep` | ✓ non-vacuous: at `]-1/2, 1/2[` the premise is met at `1/2` (`ErsWitness.restart_premise_4_68`) |
 | 4.82's `hmax`, `honesided` | ✓ non-vacuous: `dom false < dom true`; the frontier of `dom true` off `closure S` is `{-1, 1}` (`ErsWitness.frontier_dom82_true_diff`) |
@@ -674,5 +686,43 @@ theorem timelikeLine_ers_theorem_4_82_of_isCauchySurfaceOn_secondCountable :
     data_4_82
   exact ers_theorem_4_82_of_isCauchySurfaceOn_secondCountable dom82 (fun _ => timelikeLine)
     (mem_singleton (0 : ℝ)) true hSU hmax hconn hG hT hcauchy hK hSclosed honesided hstep
+
+/-! ## 7. Theorem 4.64 with Prop 4.63 assembled
+
+Programme target `T-abs-ers-4-64-local-uniqueness-witness`. The two `_of_localUniqueness` forms
+of Theorem 4.64 that had no instance: the T2 form `ers_theorem_4_64_of_localUniqueness`
+(`Causal.ErsUnions`) and its trade form
+`ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable`
+(`Causal.Ers464SecondCountable`). Both run on the data of §4 (`ErsNoArcWitness.data` at the
+timelike line: `U₁ = ℝ`, `U₂ = ]-1, 1[`, `S = {0}`, `u₁ = id`, `u₂` the clamp), whose local
+uniqueness is `DS_0 = ]-1/2, 1/2[`; each conclusion is `clampAgree (⊤ ⊓ ersWitnessIoo)`, as for
+the `_noArc` form (`ErsNoArcWitness.corollaries`, first conjunct). -/
+
+/-- **A witness of `ers_theorem_4_64_of_localUniqueness`** (the T2 form, `Causal.ErsUnions`): the
+data of `ErsNoArcWitness.data` at the timelike line, with local uniqueness (`DS_0 = ]-1/2, 1/2[`)
+in place of a given common development; `{0}` acausal in `ℝ` (`timelikeLine_isAcausal_zero`), so
+in `U₁ = ℝ`; `{0}` splits `ℝ`, being Cauchy there (`splitBy_of_t1_secondCountable`);
+`U₁ ∩ U₂ = ]-1, 1[` is preconnected. The solutions agree on `U₁ ∩ U₂`. -/
+theorem timelikeLine_ers_theorem_4_64_of_localUniqueness : clampAgree (⊤ ⊓ ersWitnessIoo) := by
+  obtain ⟨hG, hT, hC₁, -, hK, hloc, -, hstay, hstep⟩ :=
+    ErsNoArcWitness.data (D := timelikeLine) (fun h => h.1) fun h => h
+  have hconn : IsPreconnected (((⊤ : Opens ℝ) ⊓ ersWitnessIoo : Opens ℝ) : Set ℝ) := by
+    rw [coe_top_inf_ersWitnessIoo]; exact isPreconnected_Ioo
+  exact ers_theorem_4_64_of_localUniqueness agreementGlues_clampAgree hG hT
+    (timelikeLine_isAcausal_zero.isAcausalOn ⊤) (splitBy_of_t1_secondCountable hC₁) hK hconn hloc
+    hstay hstep
+
+/-- **A witness of `ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable`**
+(`Causal.Ers464SecondCountable`) on the same data: `{0}` Cauchy in `ℝ` and the timelike line
+causally arc-connected (`timelikeLine_causallyArcConnected`) in place of `hacausal` and `hsplit`.
+The solutions agree on `U₁ ∩ U₂`. -/
+theorem timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable :
+    clampAgree (⊤ ⊓ ersWitnessIoo) := by
+  obtain ⟨hG, hT, hC₁, -, hK, hloc, -, hstay, hstep⟩ :=
+    ErsNoArcWitness.data (D := timelikeLine) (fun h => h.1) fun h => h
+  have hconn : IsPreconnected (((⊤ : Opens ℝ) ⊓ ersWitnessIoo : Opens ℝ) : Set ℝ) := by
+    rw [coe_top_inf_ersWitnessIoo]; exact isPreconnected_Ioo
+  exact ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable
+    agreementGlues_clampAgree hG hT hC₁ timelikeLine_causallyArcConnected hK hconn hloc hstay hstep
 
 end Causal
