@@ -10,14 +10,18 @@ import Causal.CBG.CausalConvex
 import Causal.Ladder.Rules
 
 /-!
-# Non-vacuity witnesses for ERS19 Theorems 4.64 and 4.82 and Corollaries 4.68, 4.69, 4.71
+# Non-vacuity witnesses for ERS19 Prop 4.63, Theorems 4.64 and 4.82 and Corollaries 4.68, 4.69, 4.71
 
-Programme target `T-abs-ers-witnesses`, §7 by `T-abs-ers-4-64-local-uniqueness-witness`
-(`programme/roadmap.toml`; layer 1: ETT-layer imports only, no model, no metric notion). Source:
-Eperon–Reall–Sbierski, arXiv 1802.03020, `papers/ers-predictability`
-(`legacy/labeled/ghd_02_19.tex`). Witnesses (kb/0011) for forms that had none; **no label is
-marked**, and none is certified here:
+Programme target `T-abs-ers-witnesses`, §7 by `T-abs-ers-4-64-local-uniqueness-witness`, §8 by
+`T-abs-ers-4-63-union-witness` (`programme/roadmap.toml`; layer 1: ETT-layer imports only, no
+model, no metric notion). Source: Eperon–Reall–Sbierski, arXiv 1802.03020,
+`papers/ers-predictability` (`legacy/labeled/ghd_02_19.tex`). Witnesses (kb/0011) for forms that
+had none; **no label is marked**, and none is certified here:
 
+* `ersprop:PropLocUniqueness` — `ghd_02_19.tex:836`: `timelikeLine_ers_prop_4_63_of_isAcausalOn`
+  (of the T2 form `ers_prop_4_63`) and
+  `timelikeLine_ers_prop_4_63_of_isCauchySurfaceOn_secondCountable`; the union of the local
+  developments is `]-1, 1[` (`ErsWitness.localDevelopmentUnion_clampAgree`).
 * `ersthm:ThmUnique` — `ghd_02_19.tex:858`: with Prop 4.63 assembled,
   `timelikeLine_ers_theorem_4_64_of_localUniqueness` and its
   `_of_isCauchySurfaceOn_secondCountable` form.
@@ -34,7 +38,15 @@ marked**, and none is certified here:
   `ers_theorem_4_82_hstep_iff`.
 
 Each `timelikeLine_<form>` applies `<form>` to a proof of each of its hypotheses on `ℝ` with the
-timelike line and `S = {0}`, and states the form's conclusion on that data.
+timelike line and `S = {0}`, and states the form's conclusion on that data. The instance of
+`ers_prop_4_63` is `timelikeLine_ers_prop_4_63_of_isAcausalOn`, since `timelikeLine_ers_prop_4_63`
+(`Causal.ErsUnions`) names the instance of its GH form `ers_prop_4_63_globallyHyperbolicOn`.
+
+> Proposition 4.63 (Local uniqueness). Let u1 : U1 → R and u2 : U2 → R be two globally
+> hyperbolic developments for (4.61) of the same initial data prescribed on a hypersurface
+> S ⊆ R^{d+1}. Then there exists a common globally hyperbolic development v : V → R. (`:837`)
+> […] We now set V = ⋃_{p∈S} DS_p. It is immediate that u1 and u2 agree on this set and that V
+> is globally hyperbolic with Cauchy hypersurface S. (`:843`)
 
 > Theorem 4.64. Let u1 : U1 → R and u2 : U2 → R be two globally hyperbolic developments of
 > (4.61) arising from the same initial data given on a connected hypersurface S ⊆ R^{d+1}.
@@ -65,6 +77,7 @@ timelike line and `S = {0}`, and states the form's conclusion on that data.
 
 | form | data on `ℝ`, timelike line, `S = {0}` |
 |---|---|
+| 4.63, two forms | the data of 4.69 (`ErsNoArcWitness.data`); local uniqueness by `DS_0 = ]-1/2, 1/2[`; the union is `]-1, 1[` |
 | 4.64 with Prop 4.63 assembled, two forms | the data of 4.69 (`ErsNoArcWitness.data`); local uniqueness by `DS_0 = ]-1/2, 1/2[` |
 | 4.68, all six forms | `U₁ = ℝ`, `U₂ = ]-1, 1[ ∪ ]2, 3[`, `u₁ = 0`, `u₂ = 1` on `]2, ∞[`, `0` elsewhere (`ErsWitness.data_4_68`) |
 | 4.69, three forms | `U₁ = ℝ`, `U₂ = ]-1, 1[`, `u₁ = id`, `u₂` the clamp (`ErsNoArcWitness.data`) |
@@ -81,7 +94,8 @@ Witnesses, not certificates: every binder of every form is inhabited, none is ad
 
 | hypothesis | here |
 |---|---|
-| 4.64's `hloc` (local uniqueness, Prop 4.63's input) | ✓ non-vacuous: `DS_0 = ]-1/2, 1/2[ ⊊ U₁ ∩ U₂` |
+| `hloc` of 4.63 and 4.64 (local uniqueness, Prop 4.63's input) | ✓ non-vacuous: `DS_0 = ]-1/2, 1/2[ ⊊ U₁ ∩ U₂` |
+| 4.63's conclusion (the union `V` of the local developments) | ✓ beyond `hloc`'s set: `V = ]-1, 1[ ⊋ DS_0` (`ErsWitness.localDevelopmentUnion_clampAgree`) |
 | 4.68's `hdis` / `hx` (a disagreement on `U₁ ∩ U₂`) | ✓ at `x = 5/2` |
 | 4.68's `hlocal`, `hstay`, `hstep` | ✓ non-vacuous: at `]-1/2, 1/2[` the premise is met at `1/2` (`ErsWitness.restart_premise_4_68`) |
 | 4.82's `hmax`, `honesided` | ✓ non-vacuous: `dom false < dom true`; the frontier of `dom true` off `closure S` is `{-1, 1}` (`ErsWitness.frontier_dom82_true_diff`) |
@@ -109,6 +123,18 @@ Witnesses, not certificates: every binder of every form is inhabited, none is ad
   (`ers_theorem_4_82_hstep_of_le`). Given the other hypotheses, `hstep` is therefore equivalent
   to the conclusion (`ers_theorem_4_82_hstep_iff`). No witness can exercise it; the witness
   exercises the rest. The other 4.82 forms take the same `hstep`.
+* **Prop 4.63 at a one-point `S`.** A causal curve meets `S = {0}` in at most one point, so the
+  uniqueness of the meeting in the union lemmas is trivial (kb/0294), and `DS_0` alone is already
+  a common development. What the two instances say beyond `hloc` is about the union itself, which
+  is all of `U₁ ∩ U₂` (`ErsWitness.localDevelopmentUnion_clampAgree`). The agreement is inert
+  here too: `clampAgree` holds on every open subset of `U₁ ∩ U₂ = ]-1, 1[`, where the clamp is the
+  identity, so the instances exercise neither the meeting's uniqueness nor the agreement filter,
+  and their conclusion is that `]-1, 1[` is a common development, as `ErsNoArcWitness.data` already
+  proves. With `U₂ = ℝ` the filter would bite (the union `]-1, 1[` is strictly inside `U₁ ∩ U₂`),
+  which these instances do not take up. The union lemmas have
+  two-point witnesses (`S = {0, 3}` in a disconnected ambient) in `Causal.ErsSCWitnesses`; the GH
+  forms' instances are `timelikeLine_ers_prop_4_63` (`Causal.ErsUnions`) and
+  `timelikeLine_ers_prop_4_63_secondCountable` (`Causal.Ers464SecondCountable`).
 * `timelikeLine_tarentinOn` (the timelike line is tarentin on every open set) and
   `oneSidedBoundary_of_ordConnected` (an order-connected open of `ℝ` has a one-sided boundary off
   any set) are general helpers.
@@ -724,5 +750,64 @@ theorem timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_se
     rw [coe_top_inf_ersWitnessIoo]; exact isPreconnected_Ioo
   exact ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable
     agreementGlues_clampAgree hG hT hC₁ timelikeLine_causallyArcConnected hK hconn hloc hstay hstep
+
+/-! ## 8. Proposition 4.63's two skeleton forms
+
+Programme target `T-abs-ers-4-63-union-witness`. The two skeleton forms of Proposition 4.63 that
+had no instance by name: the T2 form `ers_prop_4_63` (`Causal.ErsUnions`; `u₁` a GHD read as `S`
+acausal in `U₁`, OQ-41) and its trade form `ers_prop_4_63_of_isCauchySurfaceOn_secondCountable`
+(`Causal.Ers475CauchyForm`; read as `S` Cauchy in `U₁`, DEC-162). Both run on the data of §4
+(`ErsNoArcWitness.data` at the timelike line: `U₁ = ℝ`, `U₂ = ]-1, 1[`, `S = {0}`, the agreement
+`clampAgree`), whose local uniqueness is `DS_0 = ]-1/2, 1/2[`; each concludes that the union of
+the local developments in `U₁ ∩ U₂` is a common development. That union is `U₁ ∩ U₂ = ]-1, 1[`
+itself, strictly larger than `DS_0` (`ErsWitness.localDevelopmentUnion_clampAgree`). -/
+
+namespace ErsWitness
+
+/-- **The union of the local developments of the §4 data is `U₁ ∩ U₂ = ]-1, 1[`**, strictly
+larger than `DS_0 = ]-1/2, 1/2[` (`halfIoo`), the set by which `ErsNoArcWitness.data` proves local
+uniqueness: `]-1, 1[` lies in `U₁ ∩ U₂`, the solutions agree on it (`clampAgree_of_subset`) and
+`{0}` is a Cauchy surface of it, so it is a member of the family whose union is taken. -/
+theorem localDevelopmentUnion_clampAgree :
+    timelikeLine.localDevelopmentUnion ({0} : Set ℝ) (⊤ ⊓ ersWitnessIoo) clampAgree =
+        ⊤ ⊓ ersWitnessIoo ∧
+      halfIoo <
+        timelikeLine.localDevelopmentUnion ({0} : Set ℝ) (⊤ ⊓ ersWitnessIoo) clampAgree := by
+  have hC : timelikeLine.IsCauchySurfaceOn (⊤ ⊓ ersWitnessIoo) ({0} : Set ℝ) := by
+    rw [top_inf_eq]; exact timelikeLine_isCauchySurfaceOn_Ioo one_pos rfl
+  have heq : timelikeLine.localDevelopmentUnion ({0} : Set ℝ) (⊤ ⊓ ersWitnessIoo) clampAgree =
+      ⊤ ⊓ ersWitnessIoo :=
+    le_antisymm (sSup_le fun _ hD => hD.1)
+      (le_sSup ⟨le_rfl, clampAgree_of_subset coe_top_inf_ersWitnessIoo.le, {0}, subset_rfl, hC⟩)
+  refine ⟨heq, ?_⟩
+  rw [heq, top_inf_eq]
+  refine lt_of_le_of_ne (dom82_le false) fun h => three_quarters_not_mem_dom82_false ?_
+  have h34 : (3 / 4 : ℝ) ∈ ersWitnessIoo := three_quarters_mem_dom82_true
+  rwa [← h] at h34
+
+end ErsWitness
+
+/-- **A witness of `ers_prop_4_63_of_isCauchySurfaceOn_secondCountable`**
+(`Causal.Ers475CauchyForm`; `S` Cauchy in `U₁`, T2 and second countable): the data of
+`ErsNoArcWitness.data` at the timelike line, `hG` its first conjunct, `hcauchy` its third (`{0}`
+Cauchy in `ℝ`), `hloc` its sixth (`DS_0 = ]-1/2, 1/2[`). The union of the local developments in
+`U₁ ∩ U₂ = ]-1, 1[` is a common development. -/
+theorem timelikeLine_ers_prop_4_63_of_isCauchySurfaceOn_secondCountable :
+    timelikeLine.IsCommonDevelopment ({0} : Set ℝ) ⊤ ersWitnessIoo clampAgree
+      (timelikeLine.localDevelopmentUnion ({0} : Set ℝ) (⊤ ⊓ ersWitnessIoo) clampAgree) := by
+  obtain ⟨hG, -, hC₁, -, -, hloc, -, -, -⟩ :=
+    ErsNoArcWitness.data (D := timelikeLine) (fun h => h.1) fun h => h
+  exact ers_prop_4_63_of_isCauchySurfaceOn_secondCountable agreementGlues_clampAgree hG hC₁ hloc
+
+/-- **A witness of `ers_prop_4_63`** (the T2 form, `Causal.ErsUnions`; `S` acausal in `U₁`,
+OQ-41) on the same data: `hacausal` is `{0}` acausal in `ℝ` (`timelikeLine_isAcausal_zero`), in
+place of `hcauchy`. The union of the local developments in `U₁ ∩ U₂ = ]-1, 1[` is a common
+development. -/
+theorem timelikeLine_ers_prop_4_63_of_isAcausalOn :
+    timelikeLine.IsCommonDevelopment ({0} : Set ℝ) ⊤ ersWitnessIoo clampAgree
+      (timelikeLine.localDevelopmentUnion ({0} : Set ℝ) (⊤ ⊓ ersWitnessIoo) clampAgree) := by
+  obtain ⟨hG, -, -, -, -, hloc, -, -, -⟩ :=
+    ErsNoArcWitness.data (D := timelikeLine) (fun h => h.1) fun h => h
+  exact ers_prop_4_63 agreementGlues_clampAgree hG (timelikeLine_isAcausal_zero.isAcausalOn ⊤) hloc
 
 end Causal
