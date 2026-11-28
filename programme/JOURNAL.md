@@ -1651,3 +1651,25 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (172, no skip), fixtures ✓ (54), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
 - commits: 82849419 090c0c82 c675d92d (ledgers: the recorded commit only; restate detect 0)
 - next: `wave` is empty. The last no-ruling target is the optional T-abs-ers-4-63-filter-witness (planned). Rule 2 gives a planning run to promote it, then wave 68, then only rulings block.
+
+## 2026-11-28 21:55 · wave of 1 · T-abs-ers-4-63-filter-witness · idle after
+- T-abs-ers-4-63-filter-witness (abstract, layer 1, optional): promoted by the master. Its dependencies were done and the planner's evidence said "with no new reading"; the planner had confirmed nothing else is plannable without a ruling, so a planning run would only have flipped the status. Causal.ErsWitnesses §9 takes the §8 datum with U₂ = ℝ:
+  - ErsWitness.localDevelopmentUnion_clampAgree_top: the union is ]-1, 1[ ⊊ ℝ, clampAgree fails on ℝ, and the filter bites;
+  - the two skeleton forms instanced there (_top);
+  - ErsWitness.hstep_separation_4_64_clampAgree_top, eleven conjuncts: the first nine hypotheses of ers_theorem_4_64_of_localUniqueness hold, its conclusion fails, and hstep fails. So local uniqueness on S with the rest does not give the restart. It proves nothing the paper states. The planned name not_hstep_… was changed because the statement is a conjunction and a not_ name would read as a refutation to restate.py; the roadmap title of this done target keeps the planned name.
+  - A helper ErsWitness.localUniqueness_clampAgree_top.
+  - S is still one point (SCOPE). Constant dump 65 → 70, standard axioms.
+  - Audit minor: two wording fixes, applied ("the T2 form's hstep"; the argued failing point 1 is a spacelike boundary point).
+- The binder note of ersprop:PropLocUniqueness: its "planned" sentence names §9's four declarations instead. A note only; binder.py status unchanged.
+- ladder: 27 properties, 28 implications, 108 counterexamples, 149 consequences, 7 edge hypotheses, 24 dual keys; 432/432 within a sort: 41 implied, 385 fails, 6 open
+- binders: ers-predictability 28 rows bound, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19 rows bound, layer 1 in Lean 16, layer 3 in Lean 0; sbierski-schwarzschild 30 rows bound, layer 1 in Lean 30, layer 3 in Lean 0
+- gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (172, no skip), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red (run twice, after the target and after the binder note)
+- commits: 32ed80d4 95708204 (ledgers: the recorded commit only; restate detect 0)
+- idle: waiting on rulings. `wave` is empty: 198 done, 39 planned, 3 needs-ruling, 2 blocked. Every planned target waits on:
+  - OQ-95/96: the gluing field's form and the fate of the non-minimal objects (T-abs-gluing-design → retype → field → T-lad-gluing-reading → T-bind-gluing);
+  - OQ-97: the SingularFlatAxioms hoist (T-abs-hoist-cbg-geometry, blocked), and behind it T-abs-cbg-initial-data, T-lad-development-nodes, T-abs-cbg-corresponding-compact, T-bind-cbg-hoist, T-loc-vacuum-geometry;
+  - OQ-100: the Lorentzian package's name (T-pkg-smooth-lorentz, blocked), and about 19 localisation targets;
+  - three needs-ruling targets with no OQ row yet: T-loc-c0-metric-causality (where C⁰ metrics live), T-loc-lipschitz-plain (where Lipschitz metrics live), T-abs-scaffold-c-ext-connexe (retire, restate or keep the scaffold sorry; item (1) of its SORRY is now proved on T1 second countable spaces, kb/0345);
+  - OQ-145 with lean-gx, held by /atlas-team (the tamifying localisations);
+  - four research targets with no construction: T-abs-minimal-not-arc-connected, T-abs-cauchy-inclusion-convex, T-abs-minimality-subset, T-abs-inextensible-nested-mono; and the umbrella T-lad-consequences.
+- Optional, for the master if wanted, needing no ruling: a comments-only keeper target naming §9 and the separation in the ladder (the closer's REPORT lists the passages); wiring dual_rule_coverage.py into lean-causal's audit target (+75 s).
