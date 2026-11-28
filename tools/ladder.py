@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The causality ladder of ETT (programme/ladder.toml): check it, classify it, emit its Lean rules.
 
-    python3 tools/ladder.py check [--file F]   schema, ids, sorts, labels, Lean names, no contradiction
+    python3 tools/ladder.py check [--file F]   schema, ids, sorts, labels, Lean names, no contradiction,
+                                               no undated Lean line reference (below)
     python3 tools/ladder.py matrix [--file F]  every ordered pair of properties, classified (below)
     python3 tools/ladder.py emit-lean [--dry-run]  write lean-causal/Causal/Ladder/Rules.lean from the
                                                checked edges and facts (and its tests,
@@ -161,8 +162,9 @@ these values that applies:
 contradiction), an [[open]] pair already implied or refuted, an entry joining two sorts, a
 [[transfer]] whose counterexample satisfies the hypotheses of a proved, unconditional transfer of
 the same property and direction (one with `under`, proved only under a condition in words, is
-conditional and not applied) (its nesting reaching the proved one's in the pair-sort closure), and every
-schema fault above. Its summary line is
+conditional and not applied) (its nesting reaching the proved one's in the pair-sort closure), every
+schema fault above, and every paragraph of the ladder's prose holding a Lean line reference with no
+commit annotation (below; listed last). Its summary line is
 
     ladder: P properties, I implications, F counterexamples, C consequences; K of N ordered pairs
     classified (within one sort), X ill-typed (across sorts), S implied under standing only,
@@ -174,6 +176,40 @@ dict, and two the line does not print: edge_hypotheses (the [[edge_hypothesis]] 
 edge_consequences (the [[consequence]] entries with an edge_hypotheses key, among the C;
 T-tool-ladder-edge-consequences). What emit-lean makes of `standing`, and which edges it skips, is
 said above `emitted`.
+
+Line references (T-tool-ladder-lineref-lint). A Lean line number goes stale with every edit of its
+module; a dated one says which version it was read at. check reads the ladder's source as written
+(tomllib drops the comments; load() keeps the text, data.text, and check(data, text=) takes one) and
+fails on each paragraph that holds a Lean line reference and no commit annotation:
+
+    carriers     every `#` comment and every string value: note, statement, under, what, reads, …
+                 (a line number is as stale in a statement as in a note, and the blueprint shows the
+                 strings without the comments beside them). Each is read on its lines in the file.
+    paragraph    of comments, a run of `#` lines on consecutive lines of the file, ended by an empty
+                 `#` line and by any other line; a list item (a text that starts with `* ` or `- `
+                 after its indentation) starts a paragraph of its own, which holds the lines indented
+                 past its marker (its continuation and its sub-items) and ends at the first line that
+                 is not. A comment after a value on its line is a paragraph of its own. Of a string,
+                 a run of its non-blank lines (a one-line string is one paragraph). A comment and the
+                 string below it are two paragraphs: each is dated on its own.
+    reference    a path of a .lean file with a line, Causal/X.lean:N (also :N–M, :N-M or #LN); a
+                 dotted name of Causal, CausalScaffold or Mathlib with a line, Causal.X:N; and a bare
+                 :N (no letter, digit, `_`, `.`, `/`, `:`, `'` or `-` glued before it) that follows one
+                 of these in its paragraph with no file named in between: another line of that file.
+                 Not a reference: a TeX or text line (ghd_02_19.tex:880, sbierski2023c.txt:356–358,
+                 and a bare :N after one), and a bare :N after a file named with no line or with no
+                 file before it in its paragraph: in "(Causal/DiamondConfinement.lean; Sbierski Thm
+                 4.11, :1623)" the :1623 is Sbierski's. A bare :N decides nothing alone (the
+                 reference it follows already fails the undated paragraph); it is listed with it.
+    annotation   a word of 7 to 40 lowercase hexadecimal characters, one at least a digit, glued to
+                 no letter, digit or `_`, anywhere in the paragraph: "lines at fb728e2b",
+                 "(aa3af230)", "since b5b0a37d", "as read at a4fb5a09", "strict since 7923138" each
+                 date it. The commit is not looked up (the public mirror rewrites the history); a
+                 calendar date is not one, nor is a word of hex letters (defaced: no digit), and a
+                 sha with no digit needs a longer prefix.
+
+Not caught: a Lean file named with no line, then a bare :N (Causal/Ers482Solution.lean … its :107),
+which reads exactly as Sbierski's :1623 above; write Causal/X.lean:107, or cite by name (kb/0342).
 No model is called; Lean names are resolved by reading the sources.
 """
 import glob
@@ -233,9 +269,20 @@ KEYS = {
 }
 
 
+class Loaded(dict):
+    """A ladder as load() returns it: the parsed tables (a dict), and `text`, the TOML source they
+    were read from, which check() lints for undated Lean line references (lineref_violations;
+    T-tool-ladder-lineref-lint). A ladder built in memory, or parsed by tomllib, is a plain dict:
+    it has no text, and check lints it only when given one (text=)."""
+    text = None
+
+
 def load(path=FILE):
     with open(path, "rb") as fh:
-        return tomllib.load(fh)
+        text = fh.read().decode("utf-8")
+    data = Loaded(tomllib.loads(text))
+    data.text = text
+    return data
 
 
 def ids_of(x):
@@ -471,10 +518,13 @@ def _transfer_sides(t):
     return (wid, nar) if t.get("direction", "to_narrower") == "to_narrower" else (nar, wid)
 
 
-def check(data, names=None, labels=None, index=None):
+def check(data, names=None, labels=None, index=None, text=None):
     """The violations of the ladder `data` (a list of strings). `names` (the full names of the
     declarations), `labels` (the ETT labels) and `index` (lean_index's, read only when a property
-    carries a `dual` key) default to the repository's."""
+    carries a `dual` key) default to the repository's. `text`, the TOML source, defaults to the one
+    load() attached (data.text); when there is one, its undated Lean line references are violations
+    too (lineref_violations), listed last."""
+    text = getattr(data, "text", None) if text is None else text
     errs = []
     names = lean_names() if names is None else names
     labels = ett_labels() if labels is None else labels
@@ -646,6 +696,8 @@ def check(data, names=None, labels=None, index=None):
         errs += _contradictions(data)
     if not errs and has_dual_keys(data):
         errs += dual_contradictions(data, index)
+    if isinstance(text, str):          # T-tool-ladder-lineref-lint: last, so that it gates nothing
+        errs += lineref_violations(text)
     return errs
 
 
@@ -771,6 +823,161 @@ def check_line(s):
                    "%d implied under standing only, %d refuted off the ambient only, %d transfers" % (
                        s["classified"], s["within"], s["ill_typed"], s["implied_standing"], s["fails_off"],
                        s["transfers"]))
+
+
+# ------------------------------------------------------------------ line references
+#
+# T-tool-ladder-lineref-lint. The rule is the docstring's ("Line references"). It reads the TOML
+# source, since tomllib drops the comments: toml_prose lexes it (the source parsed already, so it is
+# well formed), prose_paragraphs cuts the prose into paragraphs, lean_line_refs finds a paragraph's
+# Lean line references, and lineref_violations reports each undated paragraph holding one.
+
+#: extensions a path is a file mention with: a later bare :N is that file's line. Only .lean is Lean.
+LINEREF_EXT = ("lean", "tex", "txt", "md", "pdf", "py", "toml", "json", "bib", "sty", "cls", "sh", "html",
+               "csv", "log")
+_LINENO = r"\d+(?:[–-]\d+)?"
+_LINEREF = re.compile(
+    r"(?<![\w./-])(?P<path>[\w./-]*\.(?P<ext>%s))(?![\w-])(?P<pline>:%s(?!\w)|#L\d+(?:-L?\d+)?(?!\w))?"
+    % ("|".join(LINEREF_EXT), _LINENO)
+    + r"|(?<![\w./-])(?P<mod>(?:Causal|CausalScaffold|Mathlib)(?:\.[\w']+)+):%s(?!\w)" % _LINENO
+    + r"|(?<![\w./:'-])(?P<bare>:%s)(?!\w)" % _LINENO)
+#: a commit annotation: 7 to 40 lowercase hex characters, one a digit, not glued to a word
+COMMIT = re.compile(r"(?<!\w)(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}(?!\w)")
+_PROSE_STOP = re.compile(r"[\n#\"'\[\]{}=]")
+_BASIC = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
+_LITERAL = re.compile(r"'([^'\n]*)'")
+_BASIC_ML = re.compile(r'"""((?:[^"\\]|\\[\s\S]|"(?!""))*)("{3,5})')
+_LITERAL_ML = re.compile(r"'''((?:[^']|'(?!''))*)('{3,5})")
+_QUOTED_KEY = re.compile(r"[ \t]*[.=]")
+_HEADER = re.compile(r"\[\[?[ \t]*([^\]\n]*?)[ \t]*\]\]?")
+_ITEM = re.compile(r"( *)[*-] ")
+
+
+def toml_prose(text):
+    """The prose of a TOML source as written in it: (comments, strings). comments: (line, text,
+    full) per `#` comment outside a string, text what follows the `#`, full when only blanks precede
+    it on its line. strings: (header, key, [(line, text)]) per string value, its source lines between
+    the delimiters numbered as in the file (a multi-line string's first newline is a line of its
+    own), header the last table header as written ([[x]] or [x], None before the first) and key the
+    last component of the key it is the value of (for a string in an array or an inline table, that
+    array's or entry's key). A quoted key is not a string value."""
+    comments, strings = [], []
+    i, n, line, bol, depth, header, key = 0, len(text), 1, 0, 0, None, None
+    while True:
+        m = _PROSE_STOP.search(text, i)
+        if not m:
+            break
+        i, c = m.start(), m.group()
+        if c == "\n":
+            line, i, bol = line + 1, i + 1, i + 1
+        elif c == "#":
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+            comments.append((line, text[i + 1:j], not text[bol:i].strip()))
+            i = j
+        elif c in "\"'":
+            ml = text.startswith(c * 3, i)
+            s = ((_BASIC_ML if ml else _BASIC) if c == '"' else (_LITERAL_ML if ml else _LITERAL)).match(text, i)
+            if not s:
+                raise ValueError("toml_prose: a string at line %d does not close" % line)
+            body = s.group(1) + (s.group(2)[3:] if ml else "")
+            if _QUOTED_KEY.match(text, s.end()):
+                key = body
+            else:
+                strings.append((header, key, [(line + k, part) for k, part in enumerate(body.split("\n"))]))
+            nl = text.count("\n", i, s.end())
+            if nl:
+                line, bol = line + nl, text.rfind("\n", i, s.end()) + 1
+            i = s.end()
+        elif c == "[" and depth == 0 and not text[bol:i].strip():
+            h = _HEADER.match(text, i)
+            header, key = (h.group(0), None) if h else (None, None)
+            i = h.end() if h else i + 1
+        elif c in "[{":
+            depth, i = depth + 1, i + 1
+        elif c in "]}":
+            depth, i = max(0, depth - 1), i + 1
+        else:  # "=": the key before it, after the last `{` or `,` of the line (an inline table's entry)
+            k = re.split(r"[{,]", text[bol:i])[-1].strip()
+            key = k.split(".")[-1].strip().strip("\"'") if k else key
+            i += 1
+    return comments, strings
+
+
+def prose_paragraphs(text):
+    """The paragraphs of the source's prose, in the file's order: (carrier, first, last, [(line,
+    text)]), carrier 'comment' or '<key> of <header>' (e.g. 'note of [[edge_hypothesis]]')."""
+    comments, strings = toml_prose(text)
+    out, cur, prev, item = [], [], None, None
+
+    def flush():
+        if cur:
+            out.append(("comment", cur[0][0], cur[-1][0], list(cur)))
+        cur.clear()
+
+    for line, txt, full in comments:
+        if not full:                     # after a value: a paragraph of its own, and the run is broken
+            out.append(("comment", line, line, [(line, txt)]))
+            continue
+        t = txt[1:] if txt.startswith(" ") else txt
+        ind, mk = len(t) - len(t.lstrip(" ")), _ITEM.match(t)
+        if prev is None or line != prev + 1 or not t.strip() or (
+                mk and (item is None or ind <= item)) or (not mk and item is not None and ind <= item):
+            flush()
+            item = ind if mk else None
+        prev = line
+        if t.strip():
+            cur.append((line, txt))
+    flush()
+    for header, key, lines in strings:
+        what = "%s of %s" % (key or "string", header or "the top level")
+        run = []
+        for ln, t in lines + [(None, "")]:
+            if t.strip():
+                run.append((ln, t))
+            elif run:
+                out.append((what, run[0][0], run[-1][0], run))
+                run = []
+    out.sort(key=lambda p: p[1])         # in the file's order (sorted() is stable)
+    return out
+
+
+def lean_line_refs(lines):
+    """The Lean line references of a paragraph [(line, text)], in order: [(line, reference)]. A bare
+    :N is one when the last mention of a file (or dotted name with a line) before it in the paragraph
+    is a Lean one with a line: a file named with no line, or a non-Lean file, ends the run."""
+    out, last = [], None
+    for ln, t in lines:
+        for m in _LINEREF.finditer(t):
+            if m.group("path"):
+                last = (m.group("ext") == "lean", bool(m.group("pline")))
+                if last == (True, True):
+                    out.append((ln, m.group()))
+            elif m.group("mod"):
+                last = (True, True)
+                out.append((ln, m.group()))
+            elif last == (True, True):
+                out.append((ln, m.group("bare")))
+    return out
+
+
+def lineref_violations(text):
+    """One violation per paragraph of the TOML source `text` that holds a Lean line reference and no
+    commit annotation (COMMIT). [] on the shipped ladder."""
+    errs = []
+    for what, first, last, lines in prose_paragraphs(text):
+        refs = lean_line_refs(lines)
+        if not refs or any(COMMIT.search(t) for _, t in lines):
+            continue
+        by_line = {}
+        for ln, r in refs:
+            by_line.setdefault(ln, []).append(r)
+        errs.append("line %d: a Lean line reference with no commit annotation in its paragraph (%s, %s): %s; "
+                    "date the paragraph (a commit, e.g. \"lines at <sha>\") or cite the declaration by name" % (
+                        refs[0][0], what, "line %d" % first if first == last else "lines %d–%d" % (first, last),
+                        ", ".join(r for _, r in refs) if len(by_line) == 1 else
+                        "; ".join("%s (line %d)" % (", ".join(rs), ln) for ln, rs in by_line.items())))
+    return errs
 
 
 # ------------------------------------------------------------------ emit-lean

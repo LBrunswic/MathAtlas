@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Breakages of a copy of programme/ladder.toml: one per rule `tools/ladder.py check` gained with
 T-tool-ladder-py (and its successors: the `dual` key's, T-tac-ladder-dual-key; a consequence's
-edge_hypotheses key, T-tool-ladder-edge-consequences). Each must make the check fail, with the
-violation named here; each of EDGE_BREAKAGES with that one violation only.
+edge_hypotheses key, T-tool-ladder-edge-consequences; the line-reference lint,
+T-tool-ladder-lineref-lint). Each must make the check fail, with the violation named here; each of
+EDGE_BREAKAGES and LINEREF_BREAKAGES with that one violation only.
 
     python3 breakages.py --list                 the breakage names, one per line
     python3 breakages.py LADDER NAME OUT        write LADDER broken by NAME to OUT
@@ -40,11 +41,13 @@ def picks(data):
     bare = next(e for e in data["implies"] if e.get("status") == "checked" and not e.get("standing"))
     fact = data["fact"][0]
     eh = next((e["id"] for e in data.get("edge_hypothesis", []) if e.get("id")), None)
+    eh_lean = next((e["lean"] for e in data.get("edge_hypothesis", []) if e.get("lean")), None)
     srt = {q["id"]: q.get("sort", "causality") for q in props}
     other = next(q["id"] for q in props if srt[q["id"]] == srt[fact["property"]] and q["id"] != fact["property"])
     assert len(cau) >= 2 and pair, "the ladder needs two causality-sort properties and one pair-sort one"
     assert eh, "the ladder needs an [[edge_hypothesis]]"
     return {"c1": cau[0], "c2": cau[1], "pair": pair[0], "edge": edge, "conj": conj, "cons": cons, "eh": eh,
+            "eh_lean": eh_lean,
             "fail": fail, "bare": bare, "fact": fact, "fact_other": other, "lean": props[0]["lean"],
             "props": props, "pair_lean": next(q["lean"] for q in props if q.get("sort") == "pair")}
 
@@ -272,6 +275,26 @@ EDGE_BREAKAGES = {
                                                               extra='standing = ["Hausdorff"]\n')),
 }
 BREAKAGES.update(EDGE_BREAKAGES)
+
+
+# T-tool-ladder-lineref-lint: a Lean line reference in a paragraph of the ladder's prose with no commit
+# annotation. Each appends one undated reference, in a carrier of its own (a comment paragraph after a
+# blank line, a note of a new [[edge_hypothesis]], a statement of a new [[consequence]]), and causes
+# exactly one violation. tests/test_programme.py shows the same texts dated, or as TeX lines, pass.
+LINEREF_COMMENT = "# A fixture: the witness was read at Causal/Ladder/Basic.lean:12, and its dual at :20.\n"
+LINEREF_NOTE = "read at Causal/Ladder/Basic.lean:12, and its dual at :20"
+LINEREF_BREAKAGES = {
+    "lineref-comment": ("with no commit annotation in its paragraph (comment,",
+                        lambda p: "\n" + LINEREF_COMMENT),
+    "lineref-note": ("with no commit annotation in its paragraph (note of [[edge_hypothesis]],",
+                     lambda p: "\n[[edge_hypothesis]]\nid = \"zz_lineref_fixture\"\nlean = %s\nwhat = \"fixture\"\n"
+                               "note = %s\n" % (_q(p["eh_lean"]), _q(LINEREF_NOTE))),
+    "lineref-statement": ("with no commit annotation in its paragraph (statement of [[consequence]],",
+                          lambda p: _consequence(_q(p["cons"]["at"] if isinstance(p["cons"]["at"], str)
+                                                    else p["cons"]["at"][0]), p["cons"]["witness"]).replace(
+                              'statement = "fixture"', "statement = %s" % _q(LINEREF_NOTE))),
+}
+BREAKAGES.update(LINEREF_BREAKAGES)
 
 
 def broken(text, name):

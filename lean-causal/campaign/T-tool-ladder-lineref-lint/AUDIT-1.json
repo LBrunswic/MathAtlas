@@ -1,0 +1,86 @@
+{
+  "target": "T-tool-ladder-lineref-lint",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "verdict_note": "This target's own work is sound and meets the acceptance. Its findings are minor and non-blocking. One blocking item sits in the wave but is not this target's defect (cross_target[0]): the skip at tests/test_programme.py:1210-1211. T-tac-ladder-dual-key (ae0842f1) wrote it, and T-lad-dual-keys' uncommitted dual keys switched it on. It must be fixed before programme/ladder.toml's keys are committed. The fix is a 4-line edit to tests/test_programme.py, a file this target also changes, so the master can apply it in the wave commit.",
+  "labels": [],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "n/a (tooling target, package none: no Lean written or built)",
+    "commands": {
+      "python3 tools/ladder.py check": "exit 0; 'ladder: 27 properties, 28 implications, 108 counterexamples, 131 consequences; 432 of 432 ordered pairs classified (within one sort), 270 ill-typed (across sorts), 0 implied under standing only, 0 refuted off the ambient only, 7 transfers', identical to HEAD's tool (git show HEAD:tools/ladder.py | python3 - check) on the same live ladder",
+      "git show HEAD:programme/ladder.toml | python3 tools/ladder.py check --file /dev/stdin": "exit 0, the same line",
+      "python3 tools/ladder.py matrix | sha256sum": "e8f0707aaadbbef2745f3b73ad6f4d7541259b5e83c5a18a01896fee15c0660e, 702 lines. Equal to /tmp/matrix-before-61.txt and to HEAD's tool on the live ladder",
+      "python3 tools/ladder.py emit-lean --dry-run": "Rules.lean unchanged, Test.lean unchanged, Dual.lean and DualTest.lean 'hand-written: kept' (from the keeper's keys). The output is byte-identical to HEAD's tool (sha256 f1cfd553... for both) and to final/dry_run.out",
+      "bash tools/fixtures/ladder/run.sh": "exit 1, 'every breakage fails the check'. 50 breakages (breakages.py --list = 50), 50 '->' lines, none PASSED",
+      "lineref breakages via the CLI (check --file on each broken copy)": "lineref-comment, lineref-note and lineref-statement each exit 1 with exactly 1 violation ('1 violation(s)'), and each names its carrier: '(comment, line 6933)', '(note of [[edge_hypothesis]], line 6937)', '(statement of [[consequence]], line 6935)'",
+      "python3 -m unittest tests.test_programme tests.test_roadmap": "Ran 138 tests, OK (skipped=1). The skip is LadderDualKeys.test_dry_run_with_a_key_keeps_the_hand_written_dual: 'the shipped ladder carries dual keys'",
+      "python3 tools/binder.py check": "'binder: 3 binder(s), all links resolve', exit 0"
+    }
+  },
+  "checks": {
+    "1_invariants": "Pass. The check summary line is unchanged, the matrix is byte-identical (e8f0707a...), and the emit-lean dry-run output is unchanged for Rules.lean and Test.lean. Each was compared against HEAD's tool run on the same ladder.",
+    "2_fixtures_and_tests": "Pass. All 50 breakages fail. The 3 new ones fail with exactly one violation, each for its named reason. 138 tests ran with 1 skip, which cross_target[0] covers.",
+    "3_skip": "See cross_target[0]. The skip is not this target's defect, and it hides a live assertion.",
+    "4_soundness_probes": {
+      "undated Causal/X.lean:N": "1 violation each in a comment, a note, a [[consequence]] statement, a dual string and a dual inline-table lemma",
+      "dated": "passes with the sha on the same line, on the next line of the paragraph, and on the paragraph's first line ('# Lines at fb728e2b:' then two lines later the ref)",
+      "bare :N": "After a dated path it is a reference and passes. After an undated path it is a reference and fails, with 1 violation. After ghd_02_19.tex:880 it is not a reference. After 'Causal/X.lean:12 then ETT.tex, :20' only :12 counts, and the same after a lineless Lean path. A bare :N never changes pass or fail alone: it is listed only when an earlier line-carrying Lean ref of the same paragraph already decides it",
+      "dotted": "Causal.X:12, Causal.Causality.foo:12, Mathlib.Order.Basic:12 and Causal.X:12, :20 are all references, and they fail undated",
+      "other forms caught": "lean-causal/Causal/X.lean:12, CausalScaffold/X.lean#L5, `Causal/X.lean:12` in backticks or quotes, Causal/X.lean:12:5 (counted as :12), en-dash ranges. An em-dash range keeps only :12, which is still a reference",
+      "not caught (prose)": "'Causal/X.lean line 12', 'Causal/X.lean:L12', 'Causal/X.lean (:12)', 'Causal/X.lean, :12'. These are documented or outside the target's scope",
+      "annotation false-dating": "Any 7-40 hex word with a digit and no letter, digit or _ glued to it dates a paragraph. That includes the plain numbers 1234567 and 2026112, the compact date 20261128, and 'T-abc1234' and 'DEC-1234567' (the - is not \\w). On today's ladder this is not a real risk. All 63 distinct COMMIT words (154 occurrences, the same on HEAD and live) resolve to commits (git cat-file -e w^{commit}). The 5 all-digit ones (1735598, 5654963, 7923138, 8044439, 9448424) are used as commits in their text ('strict since 7923138', 'strict library since 8044439'). The only other run of 7 or more digits, 3247324, is the prefix of the sha 3247324f at :1390. Ladder, TeX and text line numbers reach 4 digits, and dates are written dashed",
+      "builder's survey reproduced": "survey.py on the live ladder: 9 Lean references, 72 not Lean, 0 violations. The 9 are Causal/PastInextensibleMeetsCauchy.lean:513 with :520, :191 and :198; SubArc.lean:568 with :513 and :520; Ppcm.lean:188 with :192. All are dated. The target's named text references read as not Lean: sbierski2023c.txt:356–358 and :1139–1144 (:5234-5235 live), the statement's :845 (:5709), :1623 after the lineless Causal/DiamondConfinement.lean (:5726), :528 and :1625 (:5831, :5833), :785–793 (:5884) and :145–158 (:5896). With every COMMIT word replaced by 'someday', exactly 3 violations appear, on HEAD (:454, :506, :610) and on the live ladder (:455, :507, :611), and they are exactly the three dated paragraphs",
+      "lexer robustness": "Tried in memory: quoted dotted keys, a trailing comment on a table header, escaped quotes and # inside a basic string, # inside a literal string, a multi-line basic string ending in 4 quotes, nested arrays starting a line, an array element with a trailing comment, [[t.u]], and a line-ending backslash. Every carrier was found on its right line. The only flaw is cosmetic: the key a.\"b.c\" is labelled 'c'",
+      "test bite (in-memory mutants against LadderLineRefs)": "baseline 10/10 pass. Accepting 6-character shas: 1 failure. Hex words with no digit counting: 1. No list items: 1. A bare :N after a lineless Lean path counting: 5. TeX lines counting as Lean: 3. Lint off: 6"
+    },
+    "5_loaded": "Every production caller reads the ladder through load(), so every one is linted: the CLI main (:2383), reports/blueprint/build.py ladder_block (:509-510, ld.load(path) then ld.check(data), so the --ladder trial is linted too), reports/programme/numbers.py ladder_now (:199-200), and tools/binder.py (:101, which calls load() for ids only and never check). check_line(summary(load(), check(load()))) equals the CLI's line. numbers.py's ladder_series runs each historical snapshot's own tools/ladder.py (run_tool on LADDER_PATHS), so the lint never reaches old ladders: no regression. Loaded is a dict subclass: isinstance(d, dict) holds, d == tomllib.loads(text), and deepcopy keeps .text, though dict(d) drops it. A tomllib.loads or in-memory ladder is linted only with text=. The Loaded docstring, the check() docstring and the module docstring (:182) all say so, and test_check_lints_the_text_of_load_and_the_text_given pins it ('no text, no lint'). One effect follows: a deepcopy of load() mutated in memory (test_shipped_ladder_with_the_key_on_every_citing_consequence) lints the original text, not the mutation. That is harmless today because the shipped text passes",
+    "6_limits": {
+      "long runs": "Confirmed and measured. On the live ladder an undated '# (fixture) read at Causal/Ladder/Dual.lean:12.' inserted mid-run at :211 (inside :78–:342, dated by 82a2f330, 5654963, 04727ec4, bdce0bdd) or at :941 (inside :854–:1026, 20 shas) gives 0 violations. At HEAD, 52 comment paragraphs are 20 lines or longer, and 21 of them are dated. The same line inserted into the keeper's new 10-line, undated change-log paragraph (:655–:664 live) gives 1 violation. Worth a follow-up target (finding 1)",
+      "fourth shape": "Confirmed: 'Causal/Ers482Solution.lean … its :107' at :604–:605 is not read as a reference, and its paragraph is dated. Syntax cannot tell it from Sbierski's ':1623' after Causal/DiamondConfinement.lean. A low-priority follow-up could close it: name Sbierski's text file at those four bare lines (sbierski2023c.txt:1623 and so on), then flag a bare :N after a lineless Lean path. Not needed now",
+      "prose 'line N of'": "Confirmed as not caught. No follow-up recommended. On today's ladder every 'line N' match is a model name with a count ('the rational line 9', 'gated line 7', 'the jump line 1' at :114, :279-:308, :2886, :3357, :6904). A prose-form rule would misfire on these, and no prose-form Lean line reference exists"
+    },
+    "7_scope": "Pass. The builder's diff is limited to tools/ladder.py (+219), tools/fixtures/ladder/breakages.py, tools/fixtures/ladder/run.sh (header only) and tests/test_programme.py (+230: two call sites gain text=, plus HEAD_DATED, HEAD_TEXT_REFS and LadderLineRefs), and every hunk belongs to the lint. The campaign directory holds REPORT.json, survey.py (it writes nothing) and final/. programme/ladder.toml's diff is the keeper's (24 'dual =' lines and its change-log comments, with no lint-related edit). Every other modified path belongs to the loops the dispatch names. The scratch hub /tmp/lineref-hub is gone. After this audit git status --short still shows 39 entries, plus this file",
+    "docstring_contract": "kb/0006 does not apply (no Lean module). The new 'Line references' section of tools/ladder.py's docstring (:180-:212) matches the code on carriers, paragraph, reference, annotation and the disclosed gap, with one over-broad phrase (finding 2)"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "tools/ladder.py:907-942 (prose_paragraphs) and lineref_violations :964",
+      "what": "One sha anywhere in a paragraph dates every reference in it. The two long, dated comment runs (live :78–:342, 265 lines, and :854–:1026, 173 lines) accept an undated Lean line reference anywhere inside them: inserting 'Causal/Ladder/Dual.lean:12' mid-run gives 0 violations. The builder disclosed this, and it follows the target's 'per paragraph' wording, but these schema and provenance runs are exactly where keepers add change-log text.",
+      "fix": "A follow-up target. Either the keeper splits the two runs into paragraphs with empty '#' lines (a ladder edit, which the lint already reads as breaks), or the lint gains a bound: the sha must sit in the same list item or within k lines of the reference, or a reference in a paragraph of more than N lines needs a sha within k lines. Not blocking."
+    },
+    {
+      "severity": "minor",
+      "where": "tools/ladder.py:208",
+      "what": "The docstring says 'a calendar date is not one'. That holds only for dashed dates (2026-11-28). A compact date such as 20261128, any 7-40 digit number, or a hex-digit word after '-' (T-abc1234) dates a paragraph under COMMIT. This is no risk on today's ladder: all 63 COMMIT words resolve to commits, and no other run of 7 or more digits exists outside the sha 3247324f. REPORT.json's limitations do mention a 7-digit number.",
+      "fix": "Say 'a dashed calendar date (2026-11-28)', and add that any 7-40 digit number counts, since the commit is not looked up. Optional."
+    },
+    {
+      "severity": "minor",
+      "where": "tests/test_programme.py:1490-1491 and :1516",
+      "what": "The comment calls HEAD_TEXT_REFS 'verbatim excerpts', but item [1] is a truncated prefix of the :1605 note, closed with a quote that is not in the source. Every other item is verbatim at HEAD (checked against git show HEAD:programme/ladder.toml). The coverage is unaffected.",
+      "fix": "Say 'verbatim or truncated', or keep the full note line. Cosmetic."
+    }
+  ],
+  "cross_target": [
+    {
+      "severity": "major",
+      "blocking": "the commit of programme/ladder.toml's dual keys (T-lad-dual-keys). It does not block this target's tooling.",
+      "where": "tests/test_programme.py:1210-1211, LadderDualKeys.test_dry_run_with_a_key_keeps_the_hand_written_dual",
+      "owner": "Written by T-tac-ladder-dual-key in commit ae0842f1 (git log -S 'the shipped ladder carries dual keys'; blame ae0842f1b on :1201-:1212; its REPORT.json does not mention the skip). Switched on by T-lad-dual-keys, which filled the 24 keys (uncommitted, this wave). Not T-tool-ladder-lineref-lint, which reported it and attributed it correctly.",
+      "what": "The test's premise is 'with a key on the shipped ladder and the hand-written Dual.lean in the tree, emit-lean --dry-run says Rules.lean and Test.lean are unchanged and keeps Dual.lean and DualTest.lean'. It injected one key into an unkeyed ladder, and it skips when the ladder already has keys, because a second 'dual =' on is_causal would be a duplicate TOML key. The shipped ladder now meets the premise outright, and the test stops asserting it: unittest prints OK (skipped=1). The skipped assertion is the very invariant the keeper claims in its change log ('While Dual.lean and DualTest.lean are hand-written, emit-lean keeps them and Rules.lean and Test.lean do not change'), so the gate can no longer fail.",
+      "fix": "Replace the skip by testing the shipped text as it is: `if \"\\ndual = \" in text: keyed = text` / `else: keyed = text.replace(...)`, with the existing assertNotEqual moved into the else branch. Checked in memory: the test, patched this way (one str.replace on the module source, nothing written), runs on today's ladder with 0 failures, 0 errors and 0 skips. Optionally keep the unkeyed path covered too: in memory, emit_lean and emit_test of the shipped ladder with every 'dual' popped still equal Rules.lean and Test.lean, and emit_dual is None. Apply this in the wave commit that lands the keys. The file is also in this target's diff, so the master edits it once."
+    },
+    {
+      "severity": "minor",
+      "blocking": "no (latent)",
+      "where": "tests/test_programme.py:1206-1207",
+      "owner": "T-tac-ladder-dual-key's test; it becomes live at T-tac-dual-generated",
+      "what": "This is the same class of defect: once Dual.lean is generated, the same test skips ('the switch is done') instead of asserting the post-switch behaviour.",
+      "fix": "At T-tac-dual-generated, turn it into an assertion that emit-lean --dry-run reports all four Ladder files unchanged."
+    }
+  ],
+  "probe_hygiene": "All probes ran in memory (python3 -B heredocs importing tools/ladder.py, git show piped to stdin). The two scratch outputs in /tmp (audit61-matrix.txt, audit61-runsh.txt) were deleted. selftest.py, the blueprint make, lake and emit-lean without --dry-run were never run. The only file written is this one."
+}

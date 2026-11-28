@@ -348,3 +348,4 @@ rediscover. One fact per entry.
 | [0340](entries/0340-edge-consequences-key.md) | convention | A consequence of an edge hypothesis names it in edge_hypotheses, and may omit at |
 | [0341](entries/0341-ladder-py-scratch-hub.md) | pitfall | Develop tools/ladder.py in a scratch hub with real copies, not symlinks |
 | [0342](entries/0342-dated-ladder-quotes.md) | convention | Quoting the ladder in a docstring: date it, find the commit on one line, date the frame |
+| [0343](entries/0343-ladder-lineref-lint.md) | convention | The ladder lints undated Lean line references: write Causal/X.lean:N with a sha, or the name |

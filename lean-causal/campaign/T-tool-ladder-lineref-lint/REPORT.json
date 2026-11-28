@@ -1,0 +1,103 @@
+{
+  "package": "T-tool-ladder-lineref-lint",
+  "target": "T-tool-ladder-lineref-lint (wave 61, tactician, package none: no Lean written or built)",
+  "files": [],
+  "tool_files": {
+    "tools/ladder.py": [
+      "Usage line of check (:4-:5): '... no contradiction, no undated Lean line reference (below)'.",
+      "'`check` fails on' paragraph (:163-:165): adds 'every paragraph of the ladder's prose holding a Lean line reference with no commit annotation (below; listed last)'.",
+      "New docstring section 'Line references (T-tool-ladder-lineref-lint)' (:180-:213): defines carriers, paragraph, reference and annotation, and names the one shape the lint does not catch.",
+      "class Loaded(dict) and load() (:272-:286): load() returns the parsed dict with the TOML source attached as .text. A plain dict (built in memory, or from tomllib) has no text.",
+      "check(data, names, labels, index, text=None) (:521): text defaults to data.text. The lint runs last (:699-:700), after the contradiction checks, so it cannot suppress them.",
+      "New section '# ---- line references' (:828-:978): LINEREF_EXT, _LINEREF, COMMIT, toml_prose (a TOML lexer for comments and string values, with file line numbers), prose_paragraphs, lean_line_refs, lineref_violations.",
+      "check_line, summary, matrix, emit-lean and dot are not edited."
+    ],
+    "tools/fixtures/ladder/breakages.py": "Docstring names the target. picks() gains eh_lean (the first edge hypothesis's `lean`). New LINEREF_BREAKAGES (3), merged into BREAKAGES.",
+    "tools/fixtures/ladder/run.sh": "Header comment names the new breakages. The logic is unchanged.",
+    "tests/test_programme.py": "New class LadderLineRefs (10 tests) and two module constants of verbatim HEAD excerpts (HEAD_DATED, HEAD_TEXT_REFS). LadderFixture.test_each_breakage_fails_with_its_violation and LadderEdgeConsequences.test_each_edge_breakage_fails_with_its_one_violation now pass the broken text to check(text=...): the lint reads the text, and an edge breakage still causes exactly one violation with the lint on."
+  },
+  "builds": true,
+  "sorry_count": 0,
+  "labels": [],
+  "rule": {
+    "reference": "Three forms count as a Lean line reference. (1) A path of a .lean file with a line: Causal/X.lean:N, also :N–M, :N-M or #LN. Any path ending in .lean counts: lean-causal/…, scaffold/CausalScaffold/…, Rules.lean:40, Mathlib/…/X.lean:30. (2) A dotted name under Causal, CausalScaffold or Mathlib with a line: Causal.Ers482Solution:107. (3) A bare :N, with no letter, digit, _, ., /, :, ' or - glued before it. It counts only when the last file mention before it in its paragraph is a Lean reference that carries a line (form 1 or 2). A file named with no line ends the run, and so does a non-Lean file (extensions tex, txt, md, pdf, py, toml, json, bib, sty, cls, sh, html, csv, log). The following are never Lean references: a TeX or text line (ghd_02_19.tex:880, references/sbierski/text/sbierski2023c.txt:356–358), a bare :N after one of those, a bare :N after a Lean path with no line, and a bare :N with no file before it in its paragraph. A bare :N decides nothing alone. It needs a line-carrying Lean reference earlier in the same paragraph, and that reference already fails the paragraph when it is undated, so the bare :N only appears in the message.",
+    "paragraph": "For comments: a run of full-line # comments on consecutive lines of the file. The run ends at an empty # line and at any other line (blank, TOML, or a line with a trailing comment). A list item starts a new paragraph; a list item is a text that starts with '* ' or '- ' after its indentation, measured after '#' and one space. The item's paragraph holds the lines indented past its marker, both continuations and sub-items, and ends at the first line that is not indented past it. A comment after something else on its line is a paragraph of its own. For strings: a run of the string's non-blank source lines, so a one-line string is one paragraph. A comment and the string below it are separate paragraphs, each dated on its own: the blueprint shows the strings without the comments. The keeper's hanging indent fits this rule. Of the 140 list items on the ladder, none continues on an unindented line. The one item a heuristic flagged, at :557, ends with an editorial bracket, and the unindented line after it starts new prose.",
+    "annotation": "A word of 7 to 40 lowercase hex characters, at least one of them a digit, with no letter, digit or _ glued to either side, anywhere in the paragraph. That matches regex COMMIT: (?<!\\w)(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}(?!\\w). It covers every form the keeper uses: 'lines at fb728e2b', '(aa3af230)', 'since b5b0a37d', 'as read at a4fb5a09', 'at 4a78ce34', and the all-digit 'strict since 7923138'. All-digit shas are accepted on purpose: 5 of the 63 hex words on the ladder are 7-digit commits (1735598, 5654963, 7923138, 8044439, 9448424). The rule rejects a word of hex letters only ('defaced'), a 6-character prefix, uppercase, a word glued with _ (Causal.foo_4a78ce34) and a calendar date. The sha is not looked up in git. The public mirror rewrites the history, so a lookup would fail there, and check would also need git. Every one of the 63 hex words on HEAD's ladder resolves to a commit with git cat-file.",
+    "violation": "One violation per undated paragraph, listed after every other violation. Shape: 'line N: a Lean line reference with no commit annotation in its paragraph (<carrier>, lines A–B): <refs>; date the paragraph (a commit, e.g. \"lines at <sha>\") or cite the declaration by name'. <carrier> is 'comment' or '<key> of <header>', for example 'note of [[edge_hypothesis]]' or 'statement of [[consequence]]'. <refs> is grouped by line when the paragraph spans several lines. The summary line has the existing form: 'N violation(s)'."
+  },
+  "carriers_read": "Every # comment, and every string value of every key: note, statement, under, what, reads, the strings of an inline dual table, and the rest. The statement string is read. A line number goes stale in a statement as it does in a note, and the blueprint renders strings without their comments. Keys whose values are names (id, lean, witness, from, to) never hold a line reference, so reading them costs nothing. The lexer, toml_prose, handles basic, literal and both multi-line string kinds, escapes, quoted keys (not counted as strings), dotted keys, inline tables, nested arrays and table headers. On the shipped ladder its 2210 strings (2236 live), unescaped by tomllib, equal tomllib's strings as multisets, and its full-line comments are exactly the lines starting with # (4742 at HEAD, 4780 live). It reads the ladder in about 0.02 s.",
+  "fixtures": {
+    "run_sh": "bash tools/fixtures/ladder/run.sh ran 50 breakages (47 before). Every one fails the check, and the script exits 1 with 'every breakage fails the check'. Output in final/run_sh.out.",
+    "lineref_breakages_each_one_violation": {
+      "lineref-comment": "Appends, after a blank line, '# A fixture: the witness was read at Causal/Ladder/Basic.lean:12, and its dual at :20.' The check gives exactly one violation: 'line 6933: a Lean line reference with no commit annotation in its paragraph (comment, line 6933): Causal/Ladder/Basic.lean:12, :20; ...'.",
+      "lineref-note": "Appends an [[edge_hypothesis]] zz_lineref_fixture, whose lean is the first edge hypothesis's, with note 'read at Causal/Ladder/Basic.lean:12, and its dual at :20'. Exactly one violation: '(note of [[edge_hypothesis]], line 6937)'.",
+      "lineref-statement": "Appends a [[consequence]] with the at and witness of an existing one and that same text as its statement. Exactly one violation: '(statement of [[consequence]], line 6935)'."
+    },
+    "each_fails_for_its_reason": "In-process (test_each_lineref_breakage_fails_alone_and_passes_dated), each breakage text gives exactly one violation with the expected substring and the references 'Causal/Ladder/Basic.lean:12, :20'. The same text passes when parsed without its text, so the lint alone fails it. It also passes when dated ('read at fb728e2b,') and when the path is turned into a TeX line (ghd_02_19.tex:12)."
+  },
+  "tests": {
+    "command": "python3 -m unittest tests.test_programme tests.test_roadmap",
+    "result": "Ran 138 tests, OK, skipped=1 (test_programme 122, 10 of them new; 128 before). Output in final/unittest.out. The skip is 'the shipped ladder carries dual keys' (test_programme.py:1211). The keeper's in-progress dual keys cause it, not this target.",
+    "new": [
+      "test_shipped_ladder_passes_and_load_keeps_its_text: lint of the shipped text is []. load().text is the file. load() == tomllib.loads. deepcopy keeps .text. summary() is the same with or without it.",
+      "test_check_lints_the_text_of_load_and_the_text_given: on a tiny ladder file, check(load(path)) gives one violation, as the blueprint calls it. check(tomllib dict) gives none. check(dict, text=) gives the same one. The CLI check --file exits 1 and prints it. Dated, it passes.",
+      "test_the_dated_shipped_references_pass_and_fail_undated: the three dated HEAD excerpts (:454–:456, :502–:507, :603–:610) are references, and they pass. With their shas replaced, each gives exactly one violation. Their reference lists are pinned.",
+      "test_text_references_are_not_lean_references: the target's survey excerpts give no reference, even undated. Covered: ghd_02_19.tex:880 in a comment and in a note, sbierski2023c.txt:356–358 then :1139–1144, the statement's :845, :1623 after Causal/DiamondConfinement.lean, :528 and :1625, :785–793 and :145–158. A TeX path or a lineless Lean path ends a Lean run.",
+      "test_what_a_reference_is: the path, range, #L, Rules.lean, Mathlib and dotted-name forms are references. 'Causal/X.lean: 12', 'File.lean:N', '12:30' and '(x :ℝ)' are not. The documented gap (lineless path, then a bare :107) gives no reference.",
+      "test_what_an_annotation_is: 8 forms pass, including the all-digit 7923138 and a 40-character sha. 8 non-annotations fail: a 6-character prefix, a date, 'defaced', uppercase, _-glued, letter-glued, 41 digits, and a sha inside a Lean name.",
+      "test_what_a_paragraph_is: 6 shapes pass: the sha on the next line, on the line before, in an item's continuation, on an item above its sub-item, on a sub-item's continuation, and in a lead-in above prose. 10 shapes fail: an empty # line between, a blank line, a TOML line, a lead-in above an item, two items, an item whose indent ended, two sub-items, a trailing comment, a comment above a string, and a blank line inside a multi-line string.",
+      "test_the_carriers_and_the_source_lines: comment, trailing comment, [ambient] note, literal what, inline-table lemma, multi-line statement, quoted key's value, and a # inside a string, each with its line and carrier. The message's span and per-line grouping are pinned.",
+      "test_toml_prose_reads_every_string_of_the_shipped_ladder: the lexer's strings and full-line comments agree with tomllib and with a line scan.",
+      "test_each_lineref_breakage_fails_alone_and_passes_dated: see fixtures."
+    ],
+    "bite": "Eight mutants of the installed ladder.py were run in the scratch hub against LadderLineRefs, and every one fails it: no list-item breaks (1 failure), strings not read (3), hex-letter words count (1), 6-character shas count (1), a bare :N after a lineless Lean path counts (5), TeX lines count as Lean (3), an empty # line no longer breaks (1), and check without the lint (2)."
+  },
+  "runs": {
+    "live_ladder": "python3 tools/ladder.py check exits 0 with an unchanged summary line: 'ladder: 27 properties, 28 implications, 108 counterexamples, 131 consequences; 432 of 432 ordered pairs classified (within one sort), 270 ill-typed (across sorts), 0 implied under standing only, 0 refuted off the ambient only, 7 transfers'. This is the live ladder with the keeper's in-progress T-lad-dual-keys edits (+71 -9: the schema-in-short line, a change-log paragraph and the dual keys so far). The keeper's text trips nothing. Output in final/check_live.out.",
+    "head_ladder": "check --file on HEAD's ladder (5a3b096a) exits 0 with the same line. Output in final/check_head_ladder.out.",
+    "matrix": "Byte-identical, 702 lines, sha256 e8f0707a…. Three runs agree: the installed tool on the live ladder, HEAD's tool on the same ladder, and HEAD's tool on HEAD's ladder (the baseline taken before any edit). Output in final/matrix.out.",
+    "emit_lean_dry_run": "Rules.lean and Test.lean are reported unchanged. Dual.lean and DualTest.lean are reported 'hand-written: kept'. That line comes from the keeper's dual keys, and HEAD's tool prints the same output byte for byte on the same ladder. Output in final/dry_run.out.",
+    "bites_on_the_real_ladder": "With every commit annotation of the ladder replaced by a non-sha word, the lint gives exactly 3 violations, on HEAD and on the live ladder. They are the three dated paragraphs: Causal/PastInextensibleMeetsCauchy.lean:513, :520; :191, :198, then Causal/CExtConnexeCauchy/SubArc.lean:568; :513, :520, then Causal/CBG/Ppcm.lean:188, :192.",
+    "blueprint_agreement": "reports/blueprint/build.py, which the publisher is editing, still calls ld.load(path) then ld.check(data). That call now lints through data.text, so the page's ladder line and the CLI's stay equal, and both say 'N violation(s)' when the lint fires. Checked by computing check_line(summary(load(), check(load()))), which equals the CLI's line. tools/binder.py check: '3 binder(s), all links resolve'. Neither file was edited."
+  },
+  "false_positive_survey": {
+    "script": "campaign/T-tool-ladder-lineref-lint/survey.py: `python3 -I survey.py <hub> <ladder> [line ...]` prints every line-number token of the prose with the lint's reading and the paragraph's annotations. Outputs in final/survey_live.out and final/survey_head_ladder.out.",
+    "totals": "On HEAD's ladder and on the live one: 81 line-number tokens. 9 are Lean references: the 3 path references and their 6 bare continuations, all dated. 72 are not Lean. 0 violations.",
+    "the_targets_cases": [
+      ":454 Causal/PastInextensibleMeetsCauchy.lean:513 and its :520, and :455's :191, :198: Lean. Paragraph :454–:471, dated fb728e2b and b5b0a37d. It passes.",
+      ":504 :147, :162, :174, :182, :108, :191, :198: they follow Causal/PastInextensibleMeetsCauchy.lean (:503, no line), so they are not Lean. The paragraph :502–:507 is dated anyway.",
+      ":506 Causal/CExtConnexeCauchy/SubArc.lean:568 is Lean. The bare :513, :520 at :507 continue it in the lint's reading (in the prose they are the history of PastInextensibleMeetsCauchy). Dated 4a78ce34, b5b0a37d. It passes.",
+      ":605 :107, :556 follow Causal/Ers482Solution.lean with no line, so they are not Lean: the fourth shape, and the one gap. The paragraph :603–:610 is dated a4fb5a09, bdc22114, aa3af230.",
+      ":610 Causal/CBG/Ppcm.lean:188 and the ':192 since' after it: Lean, dated aa3af230. It passes.",
+      ":787 and :1605 (a note) ghd_02_19.tex:880: TeX, not Lean.",
+      ":4125 to :6458, the ERS blocks: 41 tokens, all ghd_02_19.tex lines or bare lines that continue them. None is Lean.",
+      ":5172 references/sbierski/text/sbierski2023c.txt:356–358 and the bare :1139–1144 at :5173: text, not Lean.",
+      ":5647 ':845' inside a statement: no file before it in its paragraph, so not Lean.",
+      ":5664 ':1623' after Causal/DiamondConfinement.lean, which has no line: not Lean. This is the hard case, and it passes undated (paragraph :5664–:5669 has no annotation).",
+      ":5769 ':528' and :5771 ':1625' after the same lineless path: not Lean, undated, pass.",
+      ":5822 ':785–793' and :5834 ':145–158': no file before them, so not Lean, undated, pass."
+    ]
+  },
+  "limitations": [
+    "Not caught: a Lean file named with no line, then a bare :N meant as its line ('Causal/Ers482Solution.lean ... its :107', the fourth shape at :604–:605). It reads exactly like Sbierski's ':1623' after 'Causal/DiamondConfinement.lean' at :5664, which must pass, so syntax cannot tell the two apart. The docstring says so and asks for Causal/X.lean:107 or a name. On today's ladder the one such paragraph is dated.",
+    "Long paragraphs: the keeper's change-log and provenance blocks are long unbroken # runs. The largest are :77–:341 (265 lines, 4 shas) and :816–:988 (173 lines, 20 shas) at HEAD, :78–:342 and :854–:1026 live. One sha anywhere in such a run dates every reference in it. Measured at HEAD: 86 of 468 comment paragraphs carry a sha, covering 1762 of 4718 comment lines (37%), and 21 of the 52 paragraphs of 20 lines or more are dated. An undated Lean line written inside one of those would pass. A distance window (the sha within k lines of the reference) would close this, but it is not 'per paragraph' and would reject a lead-in that dates a whole list. Either the keeper breaks long runs with an empty # line, which the lint already reads as a break, or a later target adds the window.",
+    "Prose forms that are not references: 'line 513 of Causal/X.lean', 'Causal/X.lean, line 513', 'lines 147–162'. The target asked only for path:N and its bare continuations.",
+    "The annotation is not checked against git, so any hex word with a digit dates the paragraph, including a fake one or a 7-digit number. The lint keeps undated lines from returning by accident. It does not authenticate dates."
+  ],
+  "rules_generated": "None. This is a tooling target: no Lean was written or built. Rules.lean and Test.lean are unchanged (emit-lean --dry-run), so the closure pairs the tests derive are the same as before.",
+  "patterns": "None turned into a lemma or macro. This is a check target.",
+  "aesop_limits": "Not applicable: no rule changed.",
+  "for_the_keeper": [
+    "check now fails on a Lean line reference (Causal/X.lean:N, Causal.X:N, and a bare :N continuing one) in a comment paragraph or a string with no 7-40 character hex sha in the same paragraph. Cite by name or module (kb/0342), or date the paragraph: 'lines at <sha>'.",
+    "A comment and the entry's note or statement are separate paragraphs: a note that cites a line needs its own sha.",
+    "TeX and reference-text lines (ghd_02_19.tex:880, sbierski…txt:356, and the bare :N after them) are never flagged. Neither is a bare :N after a Lean path with no line. Write 'Causal/X.lean:107', not 'Causal/X.lean … its :107', or the lint cannot see the line.",
+    "Optional: an empty # line between change-log entries makes each entry its own paragraph. Today one sha anywhere in the 265-line block at the top dates every reference in it."
+  ],
+  "extra_decls": [],
+  "kb_proposals": [
+    "tools/ladder.py check lints the ladder's prose (T-tool-ladder-lineref-lint). A paragraph, of comments (a run of # lines; an empty # line ends it, and a '* '/'- ' item with its hanging indent is its own) or of a string value, that holds a Lean line reference (X.lean:N, Causal.X:N, or a bare :N after one) needs a 7-40 character hex word with a digit. TeX and text lines never fire, and neither does a bare :N after a lineless path.",
+    "ladder.load() returns a dict subclass carrying .text, and check() lints it by default. A ladder from tomllib.loads or built in memory is not linted unless you pass check(data, text=...). The in-process fixture tests pass the broken text for that reason.",
+    "The lint cannot see 'Causal/X.lean ... its :107', because the same syntax carries Sbierski's lines (:1623 at :5664). Cite Causal/X.lean:107 or, better, the declaration (kb/0342)."
+  ],
+  "notes": "Installed in the tree, uncommitted: tools/ladder.py, tools/fixtures/ladder/breakages.py, tools/fixtures/ladder/run.sh and tests/test_programme.py (git diff --stat: +468 -13). Development followed kb/0341: a scratch hub at /tmp/lineref-hub with real copies of tools/ and tests/, and programme, lean-causal and papers symlinked. Before install, all four live files were checked against the sha256 sums taken at the start and found unchanged. Each was then moved into place by one os.replace from a temp file in its own directory, ladder.py first, keeping file modes. Before the rename, the live ladder (with the keeper's edits) passed the scratch tool's check. programme/ladder.toml, Lean files, binder.py, the blueprint and selftest.py were not touched or run. emit-lean ran only with --dry-run. The report directory keeps survey.py and final/ (run_sh.out, unittest.out, check_live.out, check_head_ladder.out, matrix.out, dry_run.out, survey_live.out, survey_head_ladder.out)."
+}

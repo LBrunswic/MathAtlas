@@ -930,10 +930,11 @@ class LadderFixture(unittest.TestCase):
         with open(ld.FILE, encoding="utf-8") as fh:
             text = fh.read()
         names, labels = ld.lean_names(), ld.ett_labels()
-        self.assertEqual(ld.check(tomllib.loads(text), names, labels), [])
+        self.assertEqual(ld.check(tomllib.loads(text), names, labels, text=text), [])
         self.assertGreaterEqual(len(ns["BREAKAGES"]), 20)
         for name, (want, _) in ns["BREAKAGES"].items():
-            errs = ld.check(tomllib.loads(ns["broken"](text, name)), names, labels)
+            bad = ns["broken"](text, name)       # with its text: the line-reference lint reads it
+            errs = ld.check(tomllib.loads(bad), names, labels, text=bad)
             self.assertTrue(has(errs, want), (name, want, errs))
 
     def test_run_sh_bites(self):
@@ -1206,10 +1207,11 @@ class LadderDualKeys(unittest.TestCase):
             self.skipTest("Causal/Ladder/Dual.lean is generated: the switch is done")
         with open(ld.FILE, encoding="utf-8") as fh:
             text = fh.read()
-        if "\ndual = " in text:
-            self.skipTest("the shipped ladder carries dual keys")
-        keyed = text.replace('\nid = "is_causal"\n', '\nid = "is_causal"\ndual = "Causal.Causality.dual_isCausal"\n', 1)
-        self.assertNotEqual(keyed, text)
+        if "\ndual = " in text:  # the shipped ladder carries its keys (T-lad-dual-keys)
+            keyed = text
+        else:
+            keyed = text.replace('\nid = "is_causal"\n', '\nid = "is_causal"\ndual = "Causal.Causality.dual_isCausal"\n', 1)
+            self.assertNotEqual(keyed, text)
         paths = (ld.RULES, ld.TEST, ld.DUAL, ld.DUAL_TEST)
         before = [os.stat(p).st_mtime_ns for p in paths]
         with tempfile.TemporaryDirectory() as tmp:
@@ -1452,7 +1454,8 @@ class LadderEdgeConsequences(unittest.TestCase):
         names, labels = ld.lean_names(), ld.ett_labels()
         self.assertGreaterEqual(len(ns["EDGE_BREAKAGES"]), 3)
         for name, (want, _) in ns["EDGE_BREAKAGES"].items():
-            errs = ld.check(tomllib.loads(ns["broken"](text, name)), names, labels)
+            bad = ns["broken"](text, name)
+            errs = ld.check(tomllib.loads(bad), names, labels, text=bad)
             self.assertEqual(len(errs), 1, (name, errs))
             self.assertIn(want, errs[0], name)
 
@@ -1482,6 +1485,228 @@ class BinderEdgeHypotheses(unittest.TestCase):
         self.assertTrue(any("not a ladder property or edge hypothesis" in e for e in self.errs([r], frozenset())))
         r = {"label": "thm:x", "ett": ["T-abs-x"], "localisation": ["nope"], "open_localisation": ["nope"]}
         self.assertTrue(any("'nope' is not a ladder property or edge hypothesis" in e for e in self.errs([r])))
+
+
+# T-tool-ladder-lineref-lint. Verbatim excerpts of programme/ladder.toml at 5a3b096a (its lines 454-456,
+# 502-507, 603-610, then the text references of the target's survey), so that a keeper's edit does not
+# stale them.
+HEAD_DATED = {
+    "meets-cauchy": (
+        "# Both signatures were read from the source (Causal/PastInextensibleMeetsCauchy.lean:513, :520), with\n"
+        "# no build (lines at fb728e2b; :191, :198 since b5b0a37d, refreshed by T-lad-meets-cauchy-refresh;\n"
+        "# by name since T-lad-lineref-names).\n"),
+    "sub-arc": (
+        "# * Stale line references. T-abs-end-pieces-one-sided (b5b0a37d) moved the one-sided end pieces out\n"
+        "#   of Causal/PastInextensibleMeetsCauchy.lean, so its theorems moved up: the (2.4) block's comments\n"
+        "#   now cite :147, :162, :174, :182, :108, :191 and :198 (each re-read today; lines at 4a78ce34), and\n"
+        "#   Causal.Causality.PastInextensible.of_retraction at its new home,\n"
+        "#   Causal/CExtConnexeCauchy/SubArc.lean:568 (at 4a78ce34). The dated line of the paragraph of\n"
+        "#   T-lad-record-past-inextensible-meets-cauchy above keeps :513, :520 as history, annotated.\n"),
+    "ppcm": (
+        "# * The 28 stale references come first. The block of ERS Thm 4.82 over a solution predicate cited\n"
+        "#   Causal/Ers482Solution.lean by bare line, as read at a4fb5a09. bdc22114\n"
+        "#   (T-abs-ers-4-82-restart-separation) added two lines after its :107 and two after its :556, so\n"
+        "#   each of the 27 was 2 or 4 lines off. Each now names its declaration. Where the comment already\n"
+        "#   names it, the line number is dropped. Where the comment heads the entry whose witness it cited,\n"
+        "#   the module (Causal.Ers482Solution) replaces it; the restart entry's comment, which gave two lines\n"
+        "#   only, names its two witnesses on the line. The 28th is Causal.Causality.Jplus_inter_Jminus_eq,\n"
+        "#   cited at Causal/CBG/Ppcm.lean:188 (aa3af230) and at :192 since; it now cites the module.\n"),
+}
+HEAD_TEXT_REFS = (
+    "#   form. It is Step 2's \"γ([0,1]) ⊆ U₂\" (ghd_02_19.tex:880). Layer 3: T-loc-quasilinear-frontier.\n",
+    "note = \"ERS Thm 4.64 Step 2, its U₂ half: 'γ([0,1]) ⊆ U₂' (ghd_02_19.tex:880). DEC-162 keeps it apart\"\n",
+    "# Causal.CauchyDual, with no model. No statement of ETT.tex is behind it, so there is no label. It is\n"
+    "# the last step of Sbierski's Thm 1.5 (references/sbierski/text/sbierski2023c.txt:356–358,\n"
+    "# :1139–1144). Each signature was read from the source, with no build (closers hold lean-causal), and\n",
+    "statement = \"future one-connectedness reads ≪ only: a causality D on M with the same relations ≪_U as C "
+    "on every open U is future one-connected iff C is (Sbierski's conformal invariance, :845, at layer 1)\"\n",
+    "# Confinement, the curve form (Causal/DiamondConfinement.lean; Sbierski Thm 4.11, :1623):\n",
+    "# The precompact chart diamonds (Causal/DiamondConfinement.lean; Sbierski Thm 3.1 Step 1.2, :528,\n"
+    "# and Thm 4.11's \"its closure\n"
+    "# in M̃ is contained in Õ\", :1625): [LocallyCompactSpace M] [R1Space M] (h : C.LocallyStronglyCausal)\n",
+    "# The given-curve form (the hypothesis of Thms 4.10, 4.11, :785–793): [LocallyCompactSpace M]\n",
+    "# The assembly, the target's form (Thm 3.1 and Thm 4.9, §1 :145–158): [PreconnectedSpace M]\n",
+)
+def undate(text):
+    """`text` with every commit annotation replaced by a word that is none."""
+    return ld.COMMIT.sub("someday", text)
+
+
+class LadderLineRefs(unittest.TestCase):
+    """T-tool-ladder-lineref-lint: a Lean line reference in a paragraph of the ladder's prose with no
+    commit annotation is a violation (tools/ladder.py's docstring, "Line references")."""
+
+    def lint(self, src):
+        return ld.lineref_violations(src)
+
+    def refs(self, src):
+        return [r for _, _, _, lines in ld.prose_paragraphs(src) for _, r in ld.lean_line_refs(lines)]
+
+    def test_shipped_ladder_passes_and_load_keeps_its_text(self):
+        with open(ld.FILE, encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertEqual(self.lint(text), [])
+        data = ld.load()
+        self.assertEqual(data.text, text)
+        self.assertEqual(data, tomllib.loads(text))
+        import copy
+        self.assertEqual(copy.deepcopy(data).text, text)      # kb/0276's simulations keep it
+        self.assertEqual(ld.summary(data), ld.summary(tomllib.loads(text)))
+
+    def test_check_lints_the_text_of_load_and_the_text_given(self):
+        good = ('[[property]]\nid = "a"\nlean = "P.a"\nwhat = "a"\n\n[[property]]\nid = "b"\nlean = "P.b"\n'
+                'what = "b"\n\n# a_to_b reads Causal/X.lean:12.\n[[implies]]\nfrom = ["a"]\nto = "b"\n'
+                'witness = "a_to_b"\nstatus = "checked"\n')
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "ladder.toml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(good)
+            errs = ld.check(ld.load(path), NAMES, LABELS)       # as `check --file` and the blueprint read it
+            r = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", "ladder.py"), "check",
+                                "--file", path], capture_output=True, text=True)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertTrue(errs[0].startswith("line 11: a Lean line reference with no commit annotation in its "
+                                           "paragraph (comment, line 11): Causal/X.lean:12;"), errs)
+        self.assertEqual(ld.check(tomllib.loads(good), NAMES, LABELS), [])   # no text, no lint
+        self.assertEqual(ld.check(tomllib.loads(good), NAMES, LABELS, text=good), errs)
+        self.assertEqual(r.returncode, 1, r.stdout)          # the CLI resolves names in lean-causal: P.a is
+        self.assertIn("ladder: " + errs[0] + "\n", r.stdout)  # not found there, so it says more, and this
+        fixed = good.replace("Causal/X.lean:12.", "Causal/X.lean:12 (lines at fb728e2b).")
+        self.assertEqual(ld.check(tomllib.loads(fixed), NAMES, LABELS, text=fixed), [])
+
+    def test_the_dated_shipped_references_pass_and_fail_undated(self):
+        for name, src in HEAD_DATED.items():
+            self.assertTrue(self.refs(src), name)
+            self.assertEqual(self.lint(src), [], name)
+            self.assertEqual(len(self.lint(undate(src))), 1, name)
+        self.assertEqual(self.refs(HEAD_DATED["meets-cauchy"]),
+                         ["Causal/PastInextensibleMeetsCauchy.lean:513", ":520", ":191", ":198"])
+        self.assertEqual(self.refs(HEAD_DATED["ppcm"]), ["Causal/CBG/Ppcm.lean:188", ":192"])
+        # the dated paragraph's bare :147 … follow a path with no line: not references (below)
+        self.assertEqual(self.refs(HEAD_DATED["sub-arc"]),
+                         ["Causal/CExtConnexeCauchy/SubArc.lean:568", ":513", ":520"])
+
+    def test_text_references_are_not_lean_references(self):
+        for src in HEAD_TEXT_REFS:
+            self.assertEqual(self.refs(src), [], src)
+            self.assertEqual(self.lint(undate(src)), [], src)
+        self.assertEqual(self.refs("# ETT.tex:255–260, :270; Causal/X.lean, :9; ghd_02_19.tex:1 then :2\n"), [])
+        # a TeX path ends the run of a Lean one, and a Lean path with no line ends it too
+        self.assertEqual(self.refs("# Causal/X.lean:5, :6 and ghd_02_19.tex:880, :881\n"),
+                         ["Causal/X.lean:5", ":6"])
+        self.assertEqual(self.refs("# Causal/X.lean:5 and Causal/Y.lean, its :7\n"), ["Causal/X.lean:5"])
+
+    def test_what_a_reference_is(self):
+        for src, want in (("# Causal/X.lean:12\n", ["Causal/X.lean:12"]),
+                          ("# (lean-causal/Causal/A/B.lean:3–9)\n", ["lean-causal/Causal/A/B.lean:3–9"]),
+                          ("# scaffold/CausalScaffold/X.lean:4-5\n", ["scaffold/CausalScaffold/X.lean:4-5"]),
+                          ("# Rules.lean:40, :41\n", ["Rules.lean:40", ":41"]),
+                          ("# Mathlib/Order/Basic.lean:30\n", ["Mathlib/Order/Basic.lean:30"]),
+                          ("# blob/main/Causal/X.lean#L513\n", ["blob/main/Causal/X.lean#L513"]),
+                          ("# Causal.Ers482Solution:107, :556\n", ["Causal.Ers482Solution:107", ":556"]),
+                          ("# Causal/X.lean: 12, Causal/X.lean, a File.lean:N, 12:30, (x :ℝ)\n", []),
+                          ("# Causal.Causality.foo and Causal/X.lean by name\n", [])):
+            self.assertEqual(self.refs(src), want, src)
+        # the documented gap: a Lean path with no line, then a bare line, reads as Sbierski's :1623 does
+        self.assertEqual(self.refs("# Causal/Ers482Solution.lean added two lines after its :107\n"), [])
+
+    def test_what_an_annotation_is(self):
+        for note in ("lines at fb728e2b", "(aa3af230)", "since b5b0a37d", "as read at a4fb5a09",
+                     "strict since 7923138", "at 4a78ce34.", "HEAD 5a3b096a6b7c", "c" * 39 + "1"):
+            self.assertEqual(self.lint("# Causal/X.lean:12, %s\n" % note), [], note)
+        for note in ("at abc123", "on 2026-11-28", "defaced", "at FB728E2B", "T-x_fb728e2b", "fb728e2bz",
+                     "1" * 41, "Causal.foo_4a78ce34"):
+            self.assertEqual(len(self.lint("# Causal/X.lean:12, %s\n" % note)), 1, note)
+
+    def test_what_a_paragraph_is(self):
+        passes = (
+            "# read at Causal/X.lean:12, with\n# no build (lines at fb728e2b)\n",          # the next line
+            "# (lines at fb728e2b)\n# then Causal/X.lean:12\n",                              # the line before
+            "# * an item, Causal/X.lean:12, its\n#   continuation (at fb728e2b)\n",
+            "# * an item at fb728e2b:\n#   - a sub-item, Causal/X.lean:12\n",
+            "# * an item at fb728e2b,\n#   - a sub-item,\n#     Causal/X.lean:12\n",
+            "# Read at fb728e2b:\n# Causal/X.lean:12\n",
+        )
+        fails = (
+            "# dated at fb728e2b\n#\n# Causal/X.lean:12\n",                                # an empty `#` line
+            "# dated at fb728e2b\n\n# Causal/X.lean:12\n",                                 # a blank line
+            "# dated at fb728e2b\nx = 1\n# Causal/X.lean:12\n",                            # a TOML line
+            "# Read at fb728e2b:\n# * Causal/X.lean:12\n",                                 # an item starts one
+            "# * at fb728e2b\n# * Causal/X.lean:12\n",                                     # so does the next
+            "# * Causal/X.lean:12, its\n# Dated at fb728e2b.\n",                           # the item's indent ended
+            "#   - at fb728e2b\n#   - Causal/X.lean:12\n",
+            "# Causal/X.lean:12 is read\nx = 1  # at fb728e2b\n",                           # a trailing comment
+            "# lines at fb728e2b\nnote = \"Causal/X.lean:12\"\n",                          # a comment, a string
+            'note = """\nCausal/X.lean:12\n\nat fb728e2b"""\n',                            # a blank line
+        )
+        for src in passes:
+            self.assertEqual(self.lint(src), [], src)
+        for src in fails:
+            self.assertEqual(len(self.lint(src)), 1, src)
+        self.assertEqual(self.lint('note = """\nCausal/X.lean:12\nat fb728e2b"""\n'), [])
+
+    def test_the_carriers_and_the_source_lines(self):
+        src = ('# a comment\n[ambient]\nnote = "Causal/A.lean:1"\n\n[[property]]\nid = "p"  # Causal/B.lean:2\n'
+               'what = \'Causal/C.lean:3\'\ndual = { introduces = "q", lemma = "Causal/D.lean:4" }\n'
+               'statement = """\nfirst\n\nCausal/E.lean:5"""\n"quoted key" = "Causal/F.lean:6"\n'
+               'under = "a # in a string is no comment, Causal/G.lean:7"\n')
+        errs = self.lint(src)
+        self.assertEqual([e.split(": a Lean line reference")[0] for e in errs],
+                         ["line 3", "line 6", "line 7", "line 8", "line 12", "line 13", "line 14"], errs)
+        self.assertEqual([e.split("in its paragraph (")[1].split(", line")[0] for e in errs],
+                         ["note of [ambient]", "comment", "what of [[property]]", "lemma of [[property]]",
+                          "statement of [[property]]", "quoted key of [[property]]", "under of [[property]]"])
+        self.assertIn("(statement of [[property]], line 12): Causal/E.lean:5;", errs[4])
+        two = self.lint("# Causal/X.lean:513, :520, with\n# no build; :191, :198 since\n")
+        self.assertEqual(len(two), 1, two)
+        self.assertIn("(comment, lines 1–2): Causal/X.lean:513, :520 (line 1); :191, :198 (line 2);", two[0])
+        comments, strings = ld.toml_prose(src)
+        self.assertEqual([(ln, full) for ln, _, full in comments], [(1, True), (6, False)])
+        self.assertEqual(len(strings), 8)            # p, q and the six values above; the quoted key is none
+        self.assertEqual(strings[-3][2], [(9, ""), (10, "first"), (11, ""), (12, "Causal/E.lean:5")])
+
+    def test_toml_prose_reads_every_string_of_the_shipped_ladder(self):
+        """The lexer's strings, unescaped by tomllib, are exactly tomllib's (as multisets), and its
+        full-line comments are the lines that start with `#`."""
+        with open(ld.FILE, encoding="utf-8") as fh:
+            text = fh.read()
+        comments, strings = ld.toml_prose(text)
+        vals = []
+
+        def walk(x):
+            if isinstance(x, str):
+                vals.append(x)
+            elif isinstance(x, list):
+                for y in x:
+                    walk(y)
+            elif isinstance(x, dict):
+                for y in x.values():
+                    walk(y)
+        walk(tomllib.loads(text))
+        got = [tomllib.loads('x = """%s"""' % "\n".join(t for _, t in parts))["x"] for _, _, parts in strings]
+        self.assertEqual(sorted(got), sorted(vals))
+        self.assertEqual([ln for ln, _, full in comments if full],
+                         [k + 1 for k, x in enumerate(text.split("\n")) if x.lstrip().startswith("#")])
+
+    def test_each_lineref_breakage_fails_alone_and_passes_dated(self):
+        ns = {"__name__": "ladder_breakages"}
+        path = os.path.join(ROOT, "tools", "fixtures", "ladder", "breakages.py")
+        with open(path, encoding="utf-8") as fh:
+            exec(compile(fh.read(), path, "exec"), ns)
+        with open(ld.FILE, encoding="utf-8") as fh:
+            text = fh.read()
+        names, labels = ld.lean_names(), ld.ett_labels()
+        self.assertEqual(set(ns["LINEREF_BREAKAGES"]), {"lineref-comment", "lineref-note", "lineref-statement"})
+        for name, (want, _) in ns["LINEREF_BREAKAGES"].items():
+            bad = ns["broken"](text, name)
+            errs = ld.check(tomllib.loads(bad), names, labels, text=bad)
+            self.assertEqual(len(errs), 1, (name, errs))
+            self.assertIn(want, errs[0], name)
+            self.assertIn("Causal/Ladder/Basic.lean:12, :20", errs[0], name)
+            self.assertEqual(ld.check(tomllib.loads(bad), names, labels), [], name)    # the lint alone
+            for dated in (bad.replace("read at", "read at fb728e2b,"),
+                          bad.replace("Causal/Ladder/Basic.lean:12", "ghd_02_19.tex:12")):
+                self.assertEqual(ld.check(tomllib.loads(dated), names, labels, text=dated), [], name)
 
 
 class Lease(unittest.TestCase):
