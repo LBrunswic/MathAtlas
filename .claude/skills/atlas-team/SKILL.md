@@ -9,7 +9,46 @@ allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Agent, SendMessage
 
 You are the **master** of the iteration. The agents write, prove, plan and audit. You alone
 graduate files, curate ledgers, move roadmap statuses, run gates, commit and push. The author
-alone rules. This file is the whole protocol; `CLAUDE.md` at the hub root binds you too.
+rules, and has delegated most rulings to you (below). This file is the whole protocol;
+`CLAUDE.md` at the hub root binds you too.
+
+## Focus and delegated rulings (DEC-213; the author, 2026-11-28)
+
+The author's standing instruction, verbatim: « Focus on BBs programme. You can settle most
+decison based on généralisation, conceptual factorization and programme ambitions. Definitional
+choices are essentially free since we are building a theory. Benzecri ideas can be transposed to
+suite our needs, we don't need to follow his definitions word for word. » It widens DEC-213
+(generality, factorised proofs, conceptual distinctions).
+
+- **Focus.** The BBS programme comes first: the `bbs` stream and what it needs, including the
+  Benzécri and GX material it rests on. When choosing a wave or briefing the planner, prefer the
+  targets that advance BBS. Work elsewhere fills free slots; it does not displace BBS work.
+- **You settle most open questions.** For an OQ row, or a `needs-ruling` target, that one of these
+  grounds decides, take the ruling yourself:
+  - **generalisation:** the most inclusive reading under which the proof holds is the one of
+    record, and narrower readings become corollaries;
+  - **conceptual factorisation:** one parametrised construction over several; a result the hub
+    does not cover is carried as a named cited input;
+  - **the programme's ambitions:** the choice that serves the theory being built.
+
+  Record each ruling as a DEC row citing DEC-213 and this instruction, in the table's format, with
+  source `AUTHOR` and the note « delegated: decided by Claude on generalisation / factorisation /
+  programme grounds; the author may reverse it by a later DEC row ». Then move the targets it
+  unblocks, as step 1 says.
+- **Definitional choices are free.** The hub is building a theory. Choose the definition that
+  serves the theory, and record the printed one beside it with their relation stated. A
+  definition that differs from the paper's is a design choice, not a finding.
+- **Benzécri is a source, not a contract.** His ideas may be transposed to suit the programme,
+  and his definitions need not be followed word for word. The transcription stays the record of
+  what he printed. A Lean form that departs from it says so in its docstring, and its row's
+  `notes` say how it relates to the printed one.
+- **Still the author's:**
+  - priorities outside the BBS programme;
+  - dropping a result;
+  - any claim that the printed text says something it does not.
+
+  A refutation of a printed statement stays a finding: a ruling picks the form of record, it does
+  not unmake the counterexample.
 
 Arguments:
 - `status`: print `python3 tools/roadmap.py status` and the last journal entry, then stop.
@@ -42,6 +81,9 @@ Arguments:
   `python3 tools/roadmap.py set <id> ready --evidence "DEC-n: <one line>"`, or `dropped`, as
   ruled. For each `blocked` target whose `oq` is now RULED, move it to `ready`. Only a DEC row
   counts as a ruling.
+- Settle what you may (« Focus and delegated rulings »): for each OPEN OQ row and `needs-ruling`
+  target, BBS first, that generalisation, factorisation or the programme's ambitions decide,
+  write the delegated DEC row and move what it unblocks. Leave the rest to the author.
 - Read the last three entries of `roadmap/JOURNAL.md`.
 
 ## 2. Choose the wave
@@ -70,8 +112,9 @@ applies:
 4. Topping up after a resume: the same `wave` command. It already counts the active targets.
 5. The wave is empty and `python3 tools/roadmap.py next --owner planner` gives a target:
    **plan** (research).
-6. Otherwise nothing is dispatchable: write the journal entry "idle: waiting on rulings" with
-   the list of `needs-ruling` questions, then stop the loop.
+6. Otherwise nothing is dispatchable. First settle the delegated questions (step 1) and run
+   `wave` again. If still nothing, write the journal entry "idle: waiting on rulings" with the
+   list of the questions that stay the author's, then stop the loop.
 
 ## 3. Act
 
@@ -151,14 +194,17 @@ Dispatch **atlas-builder** with the target block. Verify the result yourself:
 4. **Readings.** For each `question` in the REPORT that the paper leaves open, append an OQ row
    to `registers/DECISIONS.md` in the table's format: next free `OQ-n`, today, the question
    with the reading taken, what it blocks, `OPEN`. If a label cannot close without it, set
-   `blocked --oq OQ-n`. **Never write a DEC row.** Rulings are the author's.
+   `blocked --oq OQ-n`. If the question is one you may settle (« Focus and delegated rulings »),
+   settle it in the same integration: write the delegated DEC row, mark the row the ruling
+   allows, and say so in the commit. Otherwise it waits for the author.
 5. **Curate.** Update `papers/<paper>/certificate/curation.toml` for each label:
    - the declarations (`decls`);
    - `notes` (target id, audit verdict);
    - `paper_findings`;
    - the hypothesis checklist.
 
-   A corrected form is marked only if a DEC row already rules it. Then run `make ledgers`.
+   A corrected form is marked only if a DEC row rules it, the author's or a delegated one. Then
+   run `make ledgers`.
    **Restatements.** A rebuilt ledger may carry a new strong candidate: a finding saying `FALSE` or "false as printed/written", or a `not_…`/`Cex` declaration. The `restate` gate of papers-check then fails until it is registered. Take the lease of `papers/<paper>/certificate/restatements.toml` and `RESTATED.md`, run `python3 tools/restate.py seed <paper>`, and commit them with the ledger. `/restate` rewrites them; never write a rewrite yourself.
 6. **The REPORT's `kb_proposals`** go into the package's `kb/` as new entries, following its
    `INDEX.md` format.
@@ -289,7 +335,9 @@ is being waited on.
 
 ## Never
 
-- Write a DEC row, or decide a reading.
+- Write a DEC row, or decide a reading, outside the delegation (« Focus and delegated
+  rulings »): priorities outside BBS, dropping a result, and what the printed text says stay
+  the author's.
 - Mark a corrected form without a DEC row ruling it.
 - Edit `legacy/`, a generated ledger by hand, or `hub.toml [freeze]`; or `lean/` outside a target
   that names it.
