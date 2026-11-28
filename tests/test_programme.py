@@ -1312,6 +1312,151 @@ class LadderEdgeHypotheses(unittest.TestCase):
         self.assertTrue(has(chk(d), "edge_hypothesis eh: duplicate id"))
 
 
+class LadderEdgeConsequences(unittest.TestCase):
+    """T-tool-ladder-edge-consequences: a [[consequence]] names the [[edge_hypothesis]] ids it is a
+    consequence of in edge_hypotheses, and may then omit `at`. check resolves the witness
+    namespace-exactly, checks the ids (an unknown one and a property id told apart), keeps `at` of one
+    sort and reads `standing` as before; matrix, emit-lean and the summary line ignore the entries
+    (summary() counts them apart)."""
+    NAMES = NAMES | {CC + "A", CC + "B", CC + "C", CC + "D", CC + "E", "P.eh", "P.eh2", "w_cons"}
+    LINE = re.compile(r"ladder: \d+ properties, \d+ implications, \d+ counterexamples, (\d+) consequences; "
+                      r"\d+ of \d+ ordered pairs classified \(within one sort\), \d+ ill-typed \(across sorts\), "
+                      r"\d+ implied under standing only, \d+ refuted off the ambient only, \d+ transfers$")
+
+    def base(self, *cons):
+        d = ladder5([edge(["a"], "b", "w_ab"), edge(["c", "d"], "e", "w_conj")],
+                    fails=[{"from": "a", "to": "c", "witness": "cex_a_not_c", "status": "checked"}],
+                    edge_hypothesis=[{"id": "eh", "lean": "P.eh", "what": "x"},
+                                     {"id": "eh2", "lean": "P.eh2", "what": "y"}])
+        d["property"].append(cprop("g", "P.g", sort="geometry"))
+        if cons:
+            d["consequence"] = [dict({"statement": "s", "witness": "w_cons", "status": "checked"}, **c)
+                                for c in cons]
+        return d
+
+    def chk(self, d):
+        return ld.check(d, self.NAMES | {"w_ab", "w_conj", "P.g"}, LABELS)
+
+    GOOD = ({"edge_hypotheses": ["eh"]}, {"edge_hypotheses": "eh"}, {"edge_hypotheses": ["eh", "eh2"]},
+            {"edge_hypotheses": ["eh"], "at": "a"}, {"edge_hypotheses": "eh2", "at": ["a", "c"]},
+            {"edge_hypotheses": ["eh"], "at": "g"},
+            {"edge_hypotheses": ["eh"], "standing": ["T2", "connected"], "under": "eh, in words"},
+            {"at": "a"})
+
+    def test_good_forms_pass(self):
+        self.assertEqual(self.chk(self.base()), [])
+        for c in self.GOOD:
+            self.assertEqual(self.chk(self.base(c)), [], c)
+        self.assertEqual(self.chk(self.base(*self.GOOD)), [])
+
+    def test_each_violation_is_one_and_named(self):
+        cases = [
+            ("unknown edge hypothesis 'zz' (the [[edge_hypothesis]] ids: eh, eh2)", {"edge_hypotheses": ["zz"]}),
+            ("edge_hypotheses: 'a' is a [[property]] id, not an edge hypothesis", {"edge_hypotheses": ["a"]}),
+            ("edge_hypotheses: 'g' is a [[property]] id", {"edge_hypotheses": "g", "at": "a"}),
+            ("consequence Q.w_cons: witness not found in lean-causal (a full name)",
+             {"edge_hypotheses": ["eh"], "witness": "Q.w_cons"}),
+            ("missing witness", {"edge_hypotheses": ["eh"], "witness": ""}),
+            ("unknown property 'eh' (an [[edge_hypothesis]] id, no node", {"at": ["eh"]}),
+            ("unknown property 'eh' (an [[edge_hypothesis]] id, no node", {"at": ["a", "eh"], "edge_hypotheses": "eh2"}),
+            ("at is empty (omit it", {"edge_hypotheses": ["eh"], "at": []}),
+            ("edge_hypotheses is empty (omit the key)", {"edge_hypotheses": [], "at": "a"}),
+            ("edge_hypotheses is empty (omit the key)", {"edge_hypotheses": []}),
+            ("an edge-hypothesis id is repeated", {"edge_hypotheses": ["eh", "eh"]}),
+            ("edge_hypotheses must be an id or a list of ids", {"edge_hypotheses": [1], "at": "a"}),
+            ("edge_hypotheses must be an id or a list of ids", {"edge_hypotheses": {"id": "eh"}}),
+            ("joins two sorts", {"edge_hypotheses": ["eh"], "at": ["a", "g"]}),
+            ("unknown standing word 'Hausdorff'", {"edge_hypotheses": ["eh"], "standing": ["Hausdorff"]}),
+            ("standing must be a list of words", {"edge_hypotheses": ["eh"], "standing": "T2"}),
+            ("status must be one of", {"edge_hypotheses": ["eh"], "status": "proved"}),
+            ("missing statement", {"edge_hypotheses": ["eh"], "statement": ""}),
+            ("unknown key 'edge_hypothesis'", {"edge_hypothesis": ["eh"], "at": "a"}),
+            ("missing at", {}),                         # without the key, as before
+            ("missing at", {"at": []}),
+        ]
+        for want, c in cases:
+            errs = self.chk(self.base(c))
+            self.assertEqual(len(errs), 1, (c, errs))
+            self.assertIn(want, errs[0], (c, errs))
+        # the hint appears only for an edge-hypothesis id
+        self.assertEqual(self.chk(self.base({"at": ["zz"]})), ["consequence w_cons: unknown property 'zz'"])
+
+    def test_an_edge_hypothesis_id_where_a_property_is_asked_is_hinted(self):
+        hint = "unknown property 'eh' (an [[edge_hypothesis]] id, no node"
+        for kind, e in (("implies", edge(["eh"], "b", "w_ab")), ("fact", {"property": "eh", "witness": "w_ab",
+                        "status": "checked"}), ("open", {"from": "a", "to": "eh", "note": "?"})):
+            d = self.base()
+            d.setdefault(kind, []).append(e)
+            self.assertTrue(has(self.chk(d), hint), kind)
+
+    def test_matrix_emit_and_line_ignore_them(self):
+        bare, keyed = self.base({"at": "a"}), self.base({"at": "a"}, *self.GOOD[:-1])
+        self.assertEqual(self.chk(keyed), [])
+        self.assertEqual(ld.matrix(keyed), ld.matrix(bare))
+        ix = findex()
+        ix["decls"].update({"w_cons": "Causal.Base", "P.eh": "Causal.Base", "P.eh2": "Causal.Base"})
+        self.assertEqual(ld.emitted(keyed, ix), ld.emitted(bare, ix))
+        self.assertEqual(ld.emit_lean(keyed, ix), ld.emit_lean(bare, ix))
+        self.assertEqual(ld.emit_test(keyed, ix), ld.emit_test(bare, ix))
+        sb, sk = ld.summary(bare), ld.summary(keyed)
+        self.assertEqual((sb["edge_consequences"], sk["edge_consequences"]), (0, 7))
+        self.assertEqual((sb["edge_hypotheses"], sk["edge_hypotheses"]), (2, 2))
+        self.assertEqual((sb["consequences"], sk["consequences"]), (1, 8))
+        lb, lk = ld.check_line(sb), ld.check_line(sk)
+        self.assertEqual([self.LINE.match(x).group(1) for x in (lb, lk)], ["1", "8"], (lb, lk))
+        self.assertEqual(lk.replace(" 8 consequences;", " 1 consequences;"), lb)
+        self.assertEqual({k: v for k, v in sk.items() if k not in ("consequences", "edge_consequences")},
+                         {k: v for k, v in sb.items() if k not in ("consequences", "edge_consequences")})
+
+    def test_summary_survives_a_malformed_table(self):
+        d = self.base({"edge_hypotheses": "eh"})
+        d["edge_hypothesis"] = 3
+        errs = ld.check(d, self.NAMES, LABELS)
+        self.assertTrue(has(errs, "edge_hypothesis: must be an array of tables"))
+        self.assertEqual(ld.summary(d, errs)["edge_hypotheses"], 0)
+
+    def test_shipped_ladder_with_the_key_on_every_citing_consequence(self):
+        """In memory: the shipped ladder, the key added to every consequence whose `under` cites an
+        edge-hypothesis id as a word, and one consequence without `at` per edge hypothesis. check
+        passes, the line differs only by the count C, the matrix and emit-lean's text are the same."""
+        ix, base = ld.lean_index(), ld.load()
+        names, labels = set(ix["decls"]), ld.ett_labels()
+        keyed = ld.load()
+        eids = [e["id"] for e in keyed["edge_hypothesis"]]
+        cited = 0
+        for c in keyed["consequence"]:
+            got = [i for i in eids if re.search(r"(?<!\w)%s(?!\w)" % re.escape(i), c.get("under", ""))]
+            if got:
+                c["edge_hypotheses"] = got
+                cited += 1
+        w = keyed["consequence"][0]["witness"]
+        keyed["consequence"] += [{"edge_hypotheses": i, "statement": "probe", "witness": w, "status": "seed"}
+                                 for i in eids]
+        self.assertGreater(cited, 0)
+        self.assertEqual(ld.check(keyed, names, labels), [])
+        sb, sk = ld.summary(base, []), ld.summary(keyed, [])
+        self.assertEqual(sk["edge_consequences"], cited + len(eids))
+        self.assertEqual(ld.check_line(sk).replace(" %d consequences;" % sk["consequences"],
+                                                   " %d consequences;" % sb["consequences"]), ld.check_line(sb))
+        self.assertEqual(ld.matrix(keyed), ld.matrix(base))
+        self.assertEqual(ld.emit_lean(keyed, ix), ld.emit_lean(base, ix))
+        self.assertEqual(ld.emit_test(keyed, ix), ld.emit_test(base, ix))
+
+    def test_each_edge_breakage_fails_with_its_one_violation(self):
+        ns = {"__name__": "ladder_breakages"}
+        path = os.path.join(ROOT, "tools", "fixtures", "ladder", "breakages.py")
+        with open(path, encoding="utf-8") as fh:
+            exec(compile(fh.read(), path, "exec"), ns)
+        with open(ld.FILE, encoding="utf-8") as fh:
+            text = fh.read()
+        names, labels = ld.lean_names(), ld.ett_labels()
+        self.assertGreaterEqual(len(ns["EDGE_BREAKAGES"]), 3)
+        for name, (want, _) in ns["EDGE_BREAKAGES"].items():
+            errs = ld.check(tomllib.loads(ns["broken"](text, name)), names, labels)
+            self.assertEqual(len(errs), 1, (name, errs))
+            self.assertIn(want, errs[0], name)
+
+
 class BinderEdgeHypotheses(unittest.TestCase):
     def setUp(self):
         self.lp = os.path.join(ROOT, "papers", "zz-binder-eh-test", "ledger")

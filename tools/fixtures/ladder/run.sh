@@ -2,9 +2,10 @@
 # `tools/ladder.py check` must fail on each breakage of breakages.py (one per rule T-tool-ladder-py
 # added: standing words, unknown keys and tables, namespace-exact names, conjunctive `at`, labels
 # against papers/ett's ledger, sorts, `fails` with a list `from`, [[transfer]]; the `dual` key since
-# T-tac-ladder-dual-key), each applied to a
-# copy of programme/ladder.toml in a temporary directory, never in the tree. The unbroken copy must
-# pass first (else the fixture proves nothing: exit 0). Exit non-zero only if every breakage fails.
+# T-tac-ladder-dual-key; a consequence's edge_hypotheses since T-tool-ladder-edge-consequences), each
+# applied to a copy of programme/ladder.toml in a temporary directory, never in the tree. The
+# unbroken copy must pass first (else the fixture proves nothing: exit 0). Exit non-zero only if
+# every breakage fails.
 set -u
 set -o pipefail
 H="${LEANARTICLES_HUB:-$(cd "$(dirname "$0")/../../.." && pwd)}"

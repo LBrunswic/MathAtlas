@@ -345,3 +345,5 @@ rediscover. One fact per entry.
 | [0337](entries/0337-dual-key-orientation-rfl.md) | pitfall | Lean does not catch a reversed dual iff: the shape check does |
 | [0338](entries/0338-flrw-a-across-time-reversal.md) | pattern | (A) crosses time reversal both ways, and along an extension through C.dual |
 | [0339](entries/0339-exp-inextensible-chronal-curve.md) | pattern | Real.exp is a cheap future-inextensible chronal curve of (0, ∞) on the timelike line |
+| [0340](entries/0340-edge-consequences-key.md) | convention | A consequence of an edge hypothesis names it in edge_hypotheses, and may omit at |
+| [0341](entries/0341-ladder-py-scratch-hub.md) | pitfall | Develop tools/ladder.py in a scratch hub with real copies, not symlinks |

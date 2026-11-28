@@ -28,7 +28,8 @@ be dropped silently, and its edge chained as unconditional).
                      space (list of words: what the counterexample's space satisfies; absent: the
                      ambient, i.e. the counterexample is one of ETT's spacetimes)
     [[consequence]]  at (an id or a list, read as a conjunction, of one sort), statement, witness,
-                     status; under; standing
+                     status; under; standing; edge_hypotheses (an id or a list of [[edge_hypothesis]]
+                     ids; with it `at` may be absent: below, T-tool-ladder-edge-consequences)
     [[open]]         from, to, note
     [[transfer]]     pair (an id of sort pair: C nested in C', C the narrower), property (an id of
                      sort causality), direction (to_narrower: C' has it, hence C; or to_wider;
@@ -43,9 +44,31 @@ be dropped silently, and its edge chained as unconditional).
     [[edge_hypothesis]]  id, lean, what; label (an ETT label); reads (words: what it is a
                      hypothesis on, e.g. "a causality and an open set"); note. A localisation hypothesis
                      the rulings keep OUT of the nodes (DEC-159, DEC-162, DEC-166 (b)): it classifies no
-                     pair, so matrix and emit-lean ignore the table; an `under` may cite it by id, and
-                     tools/binder.py accepts its ids as localisation, open_localisation and proves ids.
+                     pair, so matrix and emit-lean ignore the table; an `under` may cite it by id, in
+                     words and unchecked, a [[consequence]] names it in edge_hypotheses, checked (below),
+                     and tools/binder.py accepts its ids as localisation, open_localisation and proves ids.
                      Its id is no [[property]] id, and its Lean name resolves (T-tool-ladder-edge-hypotheses).
+
+Consequences of an edge hypothesis (T-tool-ladder-edge-consequences). A [[consequence]] names the
+edge hypotheses it is a consequence of in a key of its own,
+
+    edge_hypotheses = ["corresponding_compact"]   an id or a list of [[edge_hypothesis]] ids: those
+                     its witness takes as hypotheses, or concludes, or refutes (its statement says
+                     which; the key records the link, not the role, and decides nothing)
+
+and `at` keeps its meaning, the nodes. A consequence of edge hypotheses alone has no `at`: so
+corresponding_compact's, a predicate on a gluing datum with no causality, which belongs to no node.
+One at nodes keeps them in `at`, of one sort as before: so past_boundary_chart's at
+[globally_hyperbolic, tarentin], whose `under` cites it in words. check refuses a value that is not
+an id or a list of ids; an empty list (omit the key); an id that is no [[edge_hypothesis]] id, a
+[[property]] id (a node, which goes in `at`) told apart from an unknown one; a repeated id; and an
+empty `at` beside the key (omit `at`). Without the key, `at` is required and non-empty, as before.
+The witness resolves namespace-exactly and `standing` is read as on every consequence. An
+[[edge_hypothesis]] id in `at`, or in the ids of another entry (from, to, a fact's property, a
+transfer's narrower and wider), is an unknown property, with a hint naming the key (a transfer's
+pair and property say only that it is not a property). `under` is not compared with the key.
+matrix, emit-lean and dot read no [[consequence]], so they ignore the key and the entries without
+`at`.
 
 status is seed | checked. Lean names (property `lean`, every witness and counterexample) resolve
 NAMESPACE-EXACTLY: a name is found when it is the full name of a declaration of
@@ -147,7 +170,10 @@ schema fault above. Its summary line is
 
 (one line; `N violation(s)` after the semicolon instead when there are any): K counts implied,
 fails and open pairs among the N pairs within one sort; summary() gives the same numbers as a
-dict. What emit-lean makes of `standing`, and which edges it skips, is said above `emitted`.
+dict, and two the line does not print: edge_hypotheses (the [[edge_hypothesis]] entries) and
+edge_consequences (the [[consequence]] entries with an edge_hypotheses key, among the C;
+T-tool-ladder-edge-consequences). What emit-lean makes of `standing`, and which edges it skips, is
+said above `emitted`.
 No model is called; Lean names are resolved by reading the sources.
 """
 import glob
@@ -198,7 +224,7 @@ KEYS = {
     "property": {"id", "lean", "what", "label", "sort", "dual"},
     "implies": {"from", "to", "witness", "status", "under", "standing"},
     "fails": {"from", "to", "witness", "status", "space"},
-    "consequence": {"at", "statement", "witness", "status", "under", "standing"},
+    "consequence": {"at", "statement", "witness", "status", "under", "standing", "edge_hypotheses"},
     "open": {"from", "to", "note"},
     "transfer": {"pair", "property", "direction", "narrower", "wider", "witness", "counterexample",
                  "status", "under", "standing", "space"},
@@ -415,6 +441,30 @@ def _one_sort(tag, xs, sort, errs):
             tag, ", ".join("%s (%s)" % (x, sort[x]) for x in xs if x in sort)))
 
 
+def _edge_refs(tag, e, known, edge_known, errs):
+    """The [[edge_hypothesis]] ids the [[consequence]] `e` names in edge_hypotheses (T-tool-ladder-
+    edge-consequences), each checked against `edge_known` (the table's ids) and `known` (the
+    property ids, told apart); [] when the key is absent or malformed."""
+    if "edge_hypotheses" not in e:
+        return []
+    xs = ids_of(e["edge_hypotheses"])
+    if xs is None:
+        errs.append("%s: edge_hypotheses must be an id or a list of ids" % tag)
+        return []
+    if not xs:
+        errs.append("%s: edge_hypotheses is empty (omit the key)" % tag)
+    for x in xs:
+        if x in known:
+            errs.append("%s: edge_hypotheses: %r is a [[property]] id, not an edge hypothesis (a node "
+                        "goes in `at`)" % (tag, x))
+        elif x not in edge_known:
+            errs.append("%s: unknown edge hypothesis %r (the [[edge_hypothesis]] ids: %s)" % (
+                tag, x, ", ".join(sorted(edge_known)) or "none"))
+    if len(set(xs)) < len(xs):
+        errs.append("%s: an edge-hypothesis id is repeated" % tag)
+    return xs
+
+
 def _transfer_sides(t):
     """(source ids, target ids) of a transfer: the wider C' is the source of `to_narrower`."""
     nar, wid = ids_of(t.get("narrower")) or [], ids_of(t.get("wider")) or []
@@ -472,6 +522,7 @@ def check(data, names=None, labels=None, index=None):
             _label("property %s" % p.get("id"), p["label"], labels, errs)
     ehs = data.get("edge_hypothesis", [])
     eids = [e.get("id") for e in ehs]
+    edge_known = {x for x in eids if isinstance(x, str)}
     for i in sorted(set(x for x in eids if eids.count(x) > 1), key=str):
         errs.append("edge_hypothesis %s: duplicate id" % i)
     for e in ehs:
@@ -502,7 +553,9 @@ def check(data, names=None, labels=None, index=None):
     def known_ids(tag, xs):
         for x in xs:
             if x not in known:
-                errs.append("%s: unknown property %r" % (tag, x))
+                errs.append("%s: unknown property %r%s" % (tag, x, (
+                    " (an [[edge_hypothesis]] id, no node: a [[consequence]] names it in edge_hypotheses)"
+                    if x in edge_known else "")))
 
     for kind in ("implies", "fails", "consequence"):
         for e in data.get(kind, []):
@@ -511,12 +564,18 @@ def check(data, names=None, labels=None, index=None):
                 errs.append("%s: status must be one of %s" % (tag, STATUS))
             lean_ref(tag, "witness", e)
             if kind == "consequence":
+                # T-tool-ladder-edge-consequences: with an edge_hypotheses key (even a malformed one,
+                # refused by _edge_refs) `at` may be absent; without it, as before
+                _edge_refs(tag, e, known, edge_known, errs)
                 at = ids_of(e.get("at"))
                 if at is None:
                     errs.append("%s: at must be an id or a list of ids" % tag)
                     at = []
-                elif not at:
+                elif not at and "edge_hypotheses" not in e:
                     errs.append("%s: missing at" % tag)
+                elif not at and "at" in e:
+                    errs.append("%s: at is empty (omit it: a consequence of edge hypotheses alone names "
+                                "no node)" % tag)
                 ends = at
                 if not e.get("statement"):
                     errs.append("%s: missing statement" % tag)
@@ -691,7 +750,16 @@ def summary(data, errs=()):
             "within": len(within), "ill_typed": len(m) - len(within),
             "classified": sum(1 for v in within if v in CLASSIFIED),
             "implied_standing": sum(1 for v in within if v == "implied-standing"),
-            "fails_off": sum(1 for v in within if v == "fails-off")}
+            "fails_off": sum(1 for v in within if v == "fails-off"),
+            # T-tool-ladder-edge-consequences; not printed by check_line, whose text is unchanged
+            "edge_hypotheses": len(_rows(data, "edge_hypothesis")),
+            "edge_consequences": sum(1 for c in _rows(data, "consequence") if "edge_hypotheses" in c)}
+
+
+def _rows(data, kind):
+    """The tables of the array `kind`, [] when it is absent or not an array of tables."""
+    rows = data.get(kind, [])
+    return [e for e in rows if isinstance(e, dict)] if isinstance(rows, list) else []
 
 
 def check_line(s):

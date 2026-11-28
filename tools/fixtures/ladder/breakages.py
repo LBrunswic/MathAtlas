@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Breakages of a copy of programme/ladder.toml: one per rule `tools/ladder.py check` gained with
-T-tool-ladder-py (and its successors: the `dual` key's, T-tac-ladder-dual-key). Each must make the
-check fail, with the violation named here.
+T-tool-ladder-py (and its successors: the `dual` key's, T-tac-ladder-dual-key; a consequence's
+edge_hypotheses key, T-tool-ladder-edge-consequences). Each must make the check fail, with the
+violation named here; each of EDGE_BREAKAGES with that one violation only.
 
     python3 breakages.py --list                 the breakage names, one per line
     python3 breakages.py LADDER NAME OUT        write LADDER broken by NAME to OUT
@@ -38,10 +39,12 @@ def picks(data):
     fail = data["fails"][0]
     bare = next(e for e in data["implies"] if e.get("status") == "checked" and not e.get("standing"))
     fact = data["fact"][0]
+    eh = next((e["id"] for e in data.get("edge_hypothesis", []) if e.get("id")), None)
     srt = {q["id"]: q.get("sort", "causality") for q in props}
     other = next(q["id"] for q in props if srt[q["id"]] == srt[fact["property"]] and q["id"] != fact["property"])
     assert len(cau) >= 2 and pair, "the ladder needs two causality-sort properties and one pair-sort one"
-    return {"c1": cau[0], "c2": cau[1], "pair": pair[0], "edge": edge, "conj": conj, "cons": cons,
+    assert eh, "the ladder needs an [[edge_hypothesis]]"
+    return {"c1": cau[0], "c2": cau[1], "pair": pair[0], "edge": edge, "conj": conj, "cons": cons, "eh": eh,
             "fail": fail, "bare": bare, "fact": fact, "fact_other": other, "lean": props[0]["lean"],
             "props": props, "pair_lean": next(q["lean"] for q in props if q.get("sort") == "pair")}
 
@@ -54,6 +57,12 @@ def _implies(e, extra=""):
 def _consequence(at, witness, extra=""):
     return "\n[[consequence]]\nat = %s\nstatement = \"fixture\"\nwitness = %s\nstatus = \"checked\"\n%s" % (
         at, _q(witness), extra)
+
+
+def _edge_consequence(eh, witness, at=None, extra=""):
+    """A [[consequence]] with an edge_hypotheses key (the TOML value `eh`), and `at` only if given."""
+    return "\n[[consequence]]\n%sedge_hypotheses = %s\nstatement = \"fixture\"\nwitness = %s\nstatus = \"checked\"\n%s" % (
+        "" if at is None else "at = %s\n" % at, eh, _q(witness), extra)
 
 
 # name -> (a substring of the violation it must cause, data -> the TOML text appended)
@@ -232,6 +241,37 @@ DUAL_BREAKAGES = {
                        p["fail"]["witness"]))),
 }
 BREAKAGES.update(DUAL_BREAKAGES)
+
+
+# T-tool-ladder-edge-consequences: a [[consequence]] names the edge hypotheses it is a consequence of
+# in edge_hypotheses, and may then omit `at`. Each breakage appends one consequence, built from the
+# ladder's first edge hypothesis and a consequence witness, and causes exactly one violation (the
+# three of the target's acceptance first).
+EDGE_BREAKAGES = {
+    "edge-consequence-unknown": ("unknown edge hypothesis 'no_such_edge_hypothesis'",
+                                 lambda p: _edge_consequence(_lst(["no_such_edge_hypothesis"]), p["cons"]["witness"])),
+    "edge-consequence-property-id": ("is a [[property]] id, not an edge hypothesis",
+                                     lambda p: _edge_consequence(_lst([p["c1"]]), p["cons"]["witness"])),
+    "edge-consequence-witness": ("witness not found in lean-causal (a full name)",
+                                 lambda p: _edge_consequence(_lst([p["eh"]]), p["cons"]["witness"].rsplit(".", 1)[1])),
+    "edge-consequence-in-at": ("(an [[edge_hypothesis]] id, no node",
+                               lambda p: _consequence(_lst([p["eh"]]), p["cons"]["witness"])),
+    "edge-consequence-at-empty": ("at is empty (omit it",
+                                  lambda p: _edge_consequence(_lst([p["eh"]]), p["cons"]["witness"], at="[]")),
+    "edge-consequence-empty": ("edge_hypotheses is empty (omit the key)",
+                               lambda p: _edge_consequence("[]", p["cons"]["witness"], at=_q(p["c1"]))),
+    "edge-consequence-repeated": ("an edge-hypothesis id is repeated",
+                                  lambda p: _edge_consequence(_lst([p["eh"], p["eh"]]), p["cons"]["witness"])),
+    "edge-consequence-shape": ("edge_hypotheses must be an id or a list of ids",
+                               lambda p: _edge_consequence("1", p["cons"]["witness"], at=_q(p["c1"]))),
+    "edge-consequence-two-sorts": ("joins two sorts",
+                                   lambda p: _edge_consequence(_lst([p["eh"]]), p["cons"]["witness"],
+                                                               at=_lst([p["c1"], p["pair"]]))),
+    "edge-consequence-standing": ("unknown standing word 'Hausdorff'",
+                                  lambda p: _edge_consequence(_lst([p["eh"]]), p["cons"]["witness"],
+                                                              extra='standing = ["Hausdorff"]\n')),
+}
+BREAKAGES.update(EDGE_BREAKAGES)
 
 
 def broken(text, name):
