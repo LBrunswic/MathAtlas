@@ -1398,3 +1398,30 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
   - wave 63: T-abs-curves-extend-item-one (exclusive), T-pub-blueprint-dual-key, and T-tool-ladder-dual-coverage once promoted;
   - wave 64: T-tool-ladder-lineref-near once promoted;
   - then only the blocking list.
+
+## 2026-11-28 15:45 · wave of 3 · T-tac-dual-generated, T-lad-record-edge-consequences, T-pub-numbers-edge-levels
+- T-tac-dual-generated (tactic, exclusive): causal_ladder's time-reversal rules are generated. The hand-written Dual.lean and DualTest.lean are removed, and emit-lean wrote both from the 24 keys, byte-identical to the scratch files checked in waves 58 and 61.
+  - Dual has 46 rules: the old 44 (same names, kinds and alpha-equivalent types; the audit compiled HEAD's file beside the live one) plus inextensible_nested's pair. DualTest has 544 examples.
+  - The 27 hand-written examples moved verbatim to Causal.Ladder.DualExamples. The two unused iffs are dropped.
+  - Rules' closure gains InextensibleNestedBasics and LineDevelopment, with no model and no cycle. 44 modules rebuilt, all green.
+  - The "switch done" skip is now an assertion, and the hand-written branch runs on a patched index: 139 tests, no skip.
+  - Audit minor: DualExamples said "imports Rules only" but also imported 8 modules already in Rules' closure. I dropped the 8 and rebuilt the module.
+  - kb/0048, 0248, 0264 and 0336 curated.
+- T-lad-record-edge-consequences (keeper): 45 consequences keyed, each against its witness's signature, positive citations only. Left unkeyed:
+  - 17 negative citations (the planner counted 9; Prop 4.63's "asks neither" adds 8);
+  - 18 entries whose witness takes only local uniqueness's existential (hlocal), not Causality.LocalUniqueness. This is the keeper's reading of what the key claims, a recording convention, not a reading of mathematics.
+  - 9 new entries: corresponding_compact's 7 consequences with no `at`, and past_boundary_chart's two instance checks.
+  - 131 → 140 consequences, 54 naming an edge hypothesis. Matrix byte-identical, emit-lean's four files unchanged. The stale notes, the table comment and the header schema are updated. I re-ran check, cmp and summary().
+- T-pub-numbers-edge-levels (publisher): numbers.py drops the empty `at` level and writes \numLadderEdgeConsequences when the commit's summary has the key (it reads 54 now). The 2026-11-21 report regenerates byte for byte. Checked by its gate (make check of the dated report).
+- For the planner, none needing a ruling:
+  - promote T-tool-ladder-dual-coverage (its dependency is done; the tactician's REPORT lists the partially keyed fixtures it must complete, and a "remove one key" breakage) and T-tool-ladder-lineref-near (both dependencies done);
+  - the keeper proposes T-lad-record-local-uniqueness-forms: record ers_theorem_4_64_of_localUniqueness and its two forms keyed local_uniqueness, the honest entries in place of the 18 existential citations. It also lists further keyed candidates (hstep_iff forms, not_exists_leaving_bare, the one_sided_boundary suppliers);
+  - schema wording: on a no-`at` gluing consequence, `standing` names classes on the glued spaces, while the docstring says "hypotheses on M" (one line in tools/ladder.py);
+  - whether consequences that conclude or refute corresponding_compact (its sufficient conditions, the exponential gluing) become keyed entries;
+  - emitter docstrings to name DualExamples (with the next change that rewrites Dual, since a Dual edit rebuilds 41 modules); a per-pair rule-coverage check automating erase-and-fail (campaign/T-tac-dual-generated/scratch/EraseInextensible.lean);
+  - stale prose outside this wave's leases: tools/fixtures/ladder/breakages.py:157 ("hand-written Dual"), tools/ladder.py:15–16 (dry-run help names Rules and Test only).
+- ladder: 27 properties, 28 implications, 108 counterexamples, 140 consequences (54 naming an edge hypothesis), 7 edge hypotheses, 24 dual keys; 432/432 within a sort: 41 implied, 385 fails, 6 open; causal_ladder: 26 edge rules, 1 fact rule, 46 generated dual rules
+- binders: ers-predictability 28 rows bound, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19 rows bound, layer 1 in Lean 16, layer 3 in Lean 0; sbierski-schwarzschild 30 rows bound, layer 1 in Lean 30, layer 3 in Lean 0
+- gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (139, no skip), fixtures ✓ (50), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
+- commits: 8da573d4 e7bf56c3 3e9cfefb 16c97090 (ledgers: the recorded commit only; restate detect 0)
+- next: `wave` gives T-abs-curves-extend-item-one (exclusive) and T-pub-blueprint-dual-key. Only one abstract target is ready, so rule 2 comes first: a planning run to promote the two tooling targets and record the proposals above
