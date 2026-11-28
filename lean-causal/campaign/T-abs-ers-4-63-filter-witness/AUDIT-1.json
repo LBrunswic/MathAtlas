@@ -1,0 +1,66 @@
+{
+ "target": "T-abs-ers-4-63-filter-witness",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Non-blocking. Every statement matches the target, each conjunct is proved, the build is green with no sorry and standard axioms, the constant dump changes only by the five new theorems, and the scope is clean. The two minor findings are optional wording fixes in docstrings.",
+ "labels": [
+  {
+   "label": "ersprop:PropLocUniqueness",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, as the target and module rule require. These are witnesses of two existing skeleton forms, not certificates. (b) The probe #check and the rerun of Shape.lean (output byte-identical to scratch/shape.txt) show the following. Elaborating ers_prop_4_63 and ers_prop_4_63_of_isCauchySurfaceOn_secondCountable at C = timelikeLine, S = {0}, U₁ = U₂ = ⊤, agree = clampAgree leaves exactly four binders: hglue, hG, hacausal|hcauchy, hloc. The remaining conclusion is Expr-equal to each _top instance's type, and the instances have no binder of their own. Uses.lean (rerun, identical) shows that each proof term names its own form and not the other one, which matters because the two instances have the same type. (a) localDevelopmentUnion_clampAgree_top is exactly the title's statement: union = ersWitnessIoo ∧ ersWitnessIoo < ⊤ ⊓ ⊤ ∧ ¬ clampAgree (⊤ ⊓ ⊤), with strictness and failure both at 2 (2 ∉ ]-1, 1[, clamp 2 = 1). The filter bites, in the auditor's probe A3: ⊤ ⊓ ⊤ ≤ ⊤ ⊓ ⊤, and {0} is Cauchy in ⊤ ⊓ ⊤, so the agreement alone excludes it. hloc is not vacuous (probe A4): DS_0 = ]-1/2, 1/2[ contains 0, agrees, and is strictly inside the union ]-1, 1[. The one-point S, under which the meeting's uniqueness is still not exercised, is disclosed in the §9 docstring and in the SCOPE bullet 'Prop 4.63 at a one-point S'."
+  },
+  {
+   "label": "ersthm:ThmUnique",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. The separation hstep_separation_4_64_clampAgree_top is about the Lean form ers_theorem_4_64_of_localUniqueness (Causal/ErsUnions.lean:383) and claims nothing about the paper. The docstring says so in four places: §9's section docstring, the theorem docstring, the new SCOPE bullet, and the README row. Shape.lean (rerun) shows the form at the datum leaves exactly ten binders. The separation's eleven conjuncts are, by Expr ==, binders 1–9 in order (hglue, hG, hT, hacausal, hsplit, hK, hconn, hloc, hstay), then Not of the conclusion clampAgree (⊤ ⊓ ⊤), then Not of binder 10 (hstep). Probe A1 also feeds conjuncts 1–9 to the form itself, which with any hstep contradicts conjunct 10. The theorem has no binder, and every conjunct is proved (standard axioms), so none is assumed. The planner's bare statement (c), elaborated from its literal text, is Expr-equal to the eleventh conjunct (probe A6: '== true; defeq true'; the ascription differs in spelling only). hstay is not vacuous in a bad way (probe A2). Its V ranges over a nonempty set: ]-1, 1[ is a common development of ℝ, ℝ. For that V, q = 1 lies in frontier V ∩ L. The J⁺ premise holds at 1, and the set J⁻(1) ∩ J⁺(0) ∩ frontier V that must lie in L contains 1. It holds because L = U₁ ∩ U₂ = ℝ, which is Step 2 (:880, 'γ([0,1]) ⊆ U₂') in the degenerate case U₂ = ℝ. The docstring states that reason. The SCOPE's 'Argued, not proved' sentence (restart fails at V = ]-1, 1[, frontier point 1) is clearly marked as not in the library, and it is true. Probe A5 proves ¬ SliceRestart ⊤ {0} ersWitnessIoo ↑(⊤ ⊓ ⊤) (Q) directly, as does the closer's NonVacuity example 4. The quote and line agree with the TeX: ghd_02_19.tex:911 reads '... by Proposition \\ref{PropLocUniqueness} they agree in some small globally hyperbolic neighbourhood O ⊆ D₁Σ_W ∩ D₂Σ_W of Σ_W'. Step 5 begins at :909, so 'Step 5, :911' is accurate. The rename from not_hstep_… to hstep_separation_… is appropriate. The declaration is an 11-conjunct conjunction, not a negation, and refutes nothing the paper states. A not_ component would match tools/restate.py:80 NEG_PART if the name ever entered a row's decls. The name follows Causal/Ers482RestartSeparation.lean:361 restart_separation, and the evidence allowed both the conjunction and the rename. At integration the master must use the new name in place of the planned not_hstep_4_64_clampAgree_top in the roadmap title, journal and binder notes."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "commands": [
+   "hostname -> node1; HEAD f96c206e",
+   "cd lean-causal && taskset -c 0-11 lake build --no-build Causal -> 'All targets up-to-date (8934 jobs).', exit 0",
+   "taskset -c 0-11 lake env lean -DwarningAsError=true Causal/ErsWitnesses.lean -> no output, exit 0 (1.46 s wall). To check that the file is really elaborated: a copy of the source with five #print axioms and `example : False := by norm_num` appended, run standalone as campaign/…/AuditSrc.lean and then deleted. It printed the five axiom lines and the expected error on the appended example only.",
+   "command grep -c sorry Causal/ErsWitnesses.lean -> 0; command grep -n 'sorry|admit|axiom |native_decide|implemented_by|@[extern' -> no hit",
+   "#print axioms (closer's scratch/Axioms.lean rerun, output byte-identical to scratch/axioms.txt, and the auditor's AuditSrc copy): localUniqueness_clampAgree_top, localDevelopmentUnion_clampAgree_top, timelikeLine_ers_prop_4_63_of_isCauchySurfaceOn_secondCountable_top, timelikeLine_ers_prop_4_63_of_isAcausalOn_top, hstep_separation_4_64_clampAgree_top -> each [propext, Classical.choice, Quot.sound]",
+   "scratch/Shape.lean rerun -> identical to scratch/shape.txt (all Expr == true, no loose bvars, no mvars)",
+   "scratch/NonVacuity.lean rerun -> no output, exit 0; scratch/Uses.lean rerun -> identical to scratch/uses.txt",
+   "DUMP_OUT=/tmp/… lake env lean scratch/Dump.lean -> 70 constants, byte-identical to scratch/dump_after.txt. diff against dump_before.txt: 0 removed lines, 5 added, exactly the five new theorems. dump_before.txt is byte-identical to campaign/T-abs-ers-4-63-union-witness/scratch/dump_after.txt, and eec17652 (that target) is the last commit to touch the file (git log). The git diff removes only module-docstring lines and no code.",
+   "Auditor probe campaign/T-abs-ers-4-63-filter-witness/AuditProbe.lean (A1–A6, imports Causal.ErsWitnesses), run with lake env lean -> exit 0, the only output being 'conjuncts: 11; planner (c) == conjunct 11: true; defeq: true' and the #checks. Deleted afterwards; /tmp outputs removed."
+  ],
+  "not_rerun": "make -C lean-causal check was not rerun (the dispatch forbids lake build). The closer's scratch/check.log ends 'lean-causal: all gates green'. The closer running the package gate is a CAMPAIGN.md deviation ('never make check'), but the two previous ErsWitnesses targets did the same as this loop's practice, it was the only lake process, and it wrote no tracked file (git status). It is not a finding."
+ },
+ "checks": {
+  "layer_1": "git diff has no import line (0 [-+]import). The imports are unchanged and match no Minkowski/Static/Flat/Model/Port/SingularFlat module. timelikeLine is Causal/Lines.lean:78. No statement mentions a metric, a length or a geodesic: the proofs use interior_Icc, interior_maximal, linarith and norm_num on ℝ.",
+  "marks": "No ``**`label`**`` anywhere in the file (grep '\\*\\*`' -> no hit). The six labels sit at character offsets 905–2338, inside the first 4000.",
+  "restate_triggers": "Scanned the added lines of both files for FALSE, 'false as', refut, counterexample, 'corrected form', not_, Cex and cex: no hit. No ledger row of ers-predictability names Causal/ErsWitnesses.lean or any new declaration (ledger.json scan: 0 hits), so no row's decls change.",
+  "line_shift": "§1–§8 shift by +19 (## 1. 151→170, ## 8. 754→773, end Causal 813→960), and the new declarations sit at :857, :869, :900, :912 and :929, as the REPORT says. Line citations into ErsWitnesses.lean outside campaign directories: programme/roadmap.toml:494 (T-lad-record-stale-refs, done) and :2434 (T-abs-ers-4-82-solution-form, done) are history, and :2997 (T-loc-born-infeld-causal, planned) cites ':418 at 689ad392', dated and naming the declaration. programme/JOURNAL.md:1523 is history, and reports/blueprint/index.html is generated. ladder.toml, the binders, lean-causal/{Causal,kb,docs,README.md}, tools and registers have none. No live citation breaks.",
+  "scope": "git status --short. This target's paths are lean-causal/Causal/ErsWitnesses.lean (mtime 21:30), lean-causal/README.md (21:28, one line, the Causal.ErsWitnesses row) and the campaign directory. programme/roadmap.toml (21:18) is the master's status planned→active. papers/*/certificate/{RESTATED.md,restatements.toml,restate/CHECK-*.json} all date from 2026-11-25 12:51–12:55, before this wave, and belong to another loop. Nothing outside the dispatch was edited.",
+  "docstring_contract_kb0006": "The order is intact: # title, the label bullets (unmarked), > quotes of :837/:843/:859/:868/…, the witnesses table, ## Hypothesis checklist, ## SCOPE (disclosed), Provenance. The new rows and bullets are true: the filter row and the hstep row, which does not carry a ✓. Each new theorem has a docstring stating its proof route, which matches the code.",
+  "readme": "The single changed line is accurate. It names (a), both instances and the separation, and says the separation is 'nothing the paper states'.",
+  "kb_proposal_3_checked": "True. On this host `grep` is a shell function: the long-line search of ghd_02_19.tex for ':911' text returned nothing through it, while `command grep` returned 911."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/ErsWitnesses.lean:30-32 (bullet ersthm:ThmUnique)",
+   "what": "The clause '…`timelikeLine_ers_theorem_4_64_of_localUniqueness` and its `_of_isCauchySurfaceOn_secondCountable` form; at `U₂ = ℝ` its `hstep` fails while the other hypotheses hold (`ErsWitness.hstep_separation_4_64_clampAgree_top`, §9)' has an ambiguous 'its'. Grammatically it refers to an instance, which has no hstep, or to the trade form named just before. The separation is proved only for the T2 form ers_theorem_4_64_of_localUniqueness. The trade form ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable (Causal/Ers464SecondCountable.lean:312) has the same hstep, and its separation would follow by the same argument, but the library does not prove it. The checklist row and the SCOPE bullet do name the T2 form.",
+   "fix": "Optional wording, e.g. '; at `U₂ = ℝ` the T2 form's `hstep` is not implied by its other hypotheses (`ErsWitness.hstep_separation_4_64_clampAgree_top`, §9)'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/ErsWitnesses.lean:150-156 (SCOPE bullet 'The separation of §9 …', the 'Argued, not proved' sentence)",
+   "what": "The argued sentence ('the restart fails at `V = ]-1, 1[` and its frontier point `1`, where no common development is larger, all of them lying in `]-1, 1[`') leaves out the premise SliceRestart needs at 1: that 1 is a spacelike boundary point, J⁻(1) ∩ {-1, 1} ∩ J⁺(0) = {1}. The claim is true and clearly marked as not in the library. The closer's scratch example 4 and the auditor's probe A5 both prove ¬ SliceRestart ⊤ {0} ersWitnessIoo ↑(⊤ ⊓ ⊤) Q in about twenty lines.",
+   "fix": "Optional. Add '(a spacelike boundary point: J⁻(1) ∩ {-1, 1} ∩ J⁺(0) = {1})' to the sentence, or promote the probe's proof into §9 as a lemma and cite it in place of 'Argued, not proved'."
+  }
+ ],
+ "notes_for_the_master": [
+  "The roadmap title and journal name the planned Causal.ErsWitness.not_hstep_4_64_clampAgree_top. Use Causal.ErsWitness.hstep_separation_4_64_clampAgree_top at integration. The bare statement is its projection .2.2.2.2.2.2.2.2.2.2 (Expr-equal, probe A6).",
+  "The REPORT's for_planner_binder_notes and for_keeper are suggestions only. No binder or ladder file was touched.",
+  "The README's 'the agreement cuts that union to ]-1, 1[ ⊊ ℝ' reads a little oddly, since the §8 union was already ]-1, 1[; at U₂ = ℝ it is a different union, in ℝ. Accurate, so not a finding."
+ ]
+}
