@@ -47,6 +47,10 @@ Arguments:
     `printed` and `printed_sha256` to the ledger's, and note it in the journal.
   - A **checked** entry whose check went stale is an edited rewrite: move it back to `drafted` by
     hand (status edit only) and send it to the checker.
+  - A **blocked** entry whose `oq` is now RULED (the gate says « blocked needs `oq`, an OPEN
+    question ») is unblocked by the ruling: set it back to `found`, remove `oq`, and add the ruling
+    DEC to `basis`. The rewriter then rewrites it under that ruling. Delegated rulings (DEC-213)
+    count like any other DEC row.
 
 ## 2. Choose the wave
 
