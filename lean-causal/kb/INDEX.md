@@ -352,3 +352,4 @@ rediscover. One fact per entry.
 | [0344](entries/0344-dual-key-coverage.md) | pitfall | On a keyed ladder a new causality- or pair-sort property needs its dual key in the same edit |
 | [0345](entries/0345-c-ext-connexe-item-one.md) | fact | Item (1) of SORRY(lem:C_ext_connexe) is exists_inextensible_of_t1_secondCountable |
 | [0346](entries/0346-fixed-length-docstring-budget.md) | pitfall | A fixed-length docstring rewrite is a character budget; CurvesExtend rebuilds 160 modules |
+| [0347](entries/0347-emitter-docstring-only.md) | pattern | Showing an emitter change touches docstrings only; testing a tree-conditional text |

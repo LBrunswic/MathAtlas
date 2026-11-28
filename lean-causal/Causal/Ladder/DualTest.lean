@@ -27,14 +27,20 @@ that a counterexample of the ladder, or its time reversal, refutes (459 examples
 `P(C) ⇏ Q(C.dual)`, and every `P(C.dual) ⇏ Q(C)` with a one-sided end). A refuted pair stays
 underived however the ladder grows; a derived one goes with a withdrawn rule, and emit-lean
 writes this file again. The first command fails if a model module is imported, directly or
-transitively, as in `Causal.Ladder.Test`.
+transitively, as in `Causal.Ladder.Test`. The examples beyond the SCOPE below are hand-written,
+in `Causal.Ladder.DualExamples`.
 
 ## SCOPE (disclosed)
 
 * The examples are on a bare topological space: a rule with `standing` instances is not
-  exercised here (`Causal.Ladder.Test` exercises it on `C`).
+  exercised here (`Causal.Ladder.Test` exercises it on `C`, `Causal.Ladder.DualExamples`
+  across time reversal).
 * No example has more than one time reversal: `C.dual.dual` is `C` by `rfl`, so the builtin
-  `assumption` closes such a goal without the rules (kb/0264).
+  `assumption` closes such a goal without the rules (kb/0264); `Causal.Ladder.DualExamples`
+  has examples with more than one.
+* Each goal is one property, of `C` or of `C.dual`, or one pair relation: the shapes the
+  time-reversed witnesses use (a conjunction about `C.dual` from facts about `C`, a term
+  argument, a negation read backwards; kb/0091) are exercised in `Causal.Ladder.DualExamples`.
 * A pair node is tested both ways; no pair is refuted across one reversal here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

@@ -1316,6 +1316,46 @@ class LadderDualKeys(unittest.TestCase):
             self.assertIn(mod, ix["generated"])
             self.assertEqual(cur, emit(d, ix), "%s is stale: run python3 tools/ladder.py emit-lean" % path)
 
+    def test_dual_texts_name_dual_examples_only_when_the_index_has_it(self):
+        """T-tac-dual-emitter-examples: the module docstrings of Dual.lean and DualTest.lean name the
+        hand-written Causal.Ladder.DualExamples when the index has that module, and say nothing of it
+        otherwise (a tree without it is not sent to a missing module); the two texts differ inside the
+        module docstring (/-! … -/) only. On the synthetic ladder, whose dindex() has no such module
+        until one is added, and on the shipped ladder, whose index has it until it is removed."""
+        import copy
+        ex = "Causal.Ladder.DualExamples"
+
+        def split(text):              # (imports, module docstring, the rest): the docstring's lines
+            head, rest = text.split("\n/-!\n", 1)
+            doc, tail = rest.split("\n-/\n", 1)
+            return head, doc, tail
+        bare, added = dindex(), dindex()
+        self.assertNotIn(ex, bare["imports"])
+        added["imports"][ex] = [ld.RULES_MODULE]
+        shipped = copy.deepcopy(ld.lean_index())
+        self.assertIn(ex, shipped["imports"])
+        removed = copy.deepcopy(shipped)
+        del removed["imports"][ex]
+        said = {ld.emit_dual: "The hand-written `%s` holds the\nexamples beyond it: more than one time "
+                              "reversal, rules with standing instances, and the shapes\n" % ex,
+                ld.emit_dual_test: "(kb/0264); `%s`\n  has examples with more than one.\n" % ex}
+        unsaid = {ld.emit_dual: "`Causal.Ladder.DualTest`, generated with it, shows what they derive and what "
+                                "they do not.\n",
+                  ld.emit_dual_test: "transitively, as in `Causal.Ladder.Test`.\n\n## SCOPE"}
+        for d, without, with_ in ((dladder(**GOOD), bare, added), (ld.load(), removed, shipped)):
+            for emit in (ld.emit_dual, ld.emit_dual_test):
+                no, yes = emit(d, without), emit(d, with_)
+                self.assertNotIn("DualExamples", no)
+                self.assertIn(unsaid[emit], no)
+                self.assertIn(said[emit], yes)
+                self.assertNotIn(unsaid[emit], yes)
+                (h0, d0, t0), (h1, d1, t1) = split(no), split(yes)
+                self.assertEqual((h0, t0), (h1, t1))
+                self.assertNotEqual(d0, d1)
+        for path in (ld.DUAL, ld.DUAL_TEST):     # the shipped tree has the module: its files name it
+            with open(path, encoding="utf-8") as fh:
+                self.assertIn("`%s`" % ex, split(fh.read())[1])
+
 
 class LadderDualCoverage(unittest.TestCase):
     """T-tool-ladder-dual-coverage: once a [[property]] carries a `dual` key (any, even one check

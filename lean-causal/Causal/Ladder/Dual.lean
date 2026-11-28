@@ -77,7 +77,10 @@ declaration, and an iff gives a forward rule nothing to match. The keys, node by
 | `locally_causally_open_future` (one-sided) | introduces `locally_causally_open`: `Causal.Causality.LocallyCausallyOpen` (the definition of the two-sided node) | `locallyCausallyOpen_of_future_of_past` |
 
 `Causal.Ladder.Rules` imports this module, so every user of `causal_ladder` has these rules;
-`Causal.Ladder.DualTest`, generated with it, shows what they derive and what they do not.
+`Causal.Ladder.DualTest`, generated with it, shows what they derive and what they do not, across
+one time reversal on a bare space. The hand-written `Causal.Ladder.DualExamples` holds the
+examples beyond it: more than one time reversal, rules with standing instances, and the shapes
+the time-reversed witnesses use (kb/0091).
 
 ## SCOPE (disclosed)
 

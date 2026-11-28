@@ -1,0 +1,56 @@
+{
+ "target": "T-tac-dual-emitter-examples",
+ "auditor_round": 1,
+ "host": "node1",
+ "head": "774c439c",
+ "verdict": "minor",
+ "verdict_summary": "The builder's work meets every acceptance item and needs no change. The one minor finding is outside its files and predates it: kb/0091, which the new generated text cites, ends with a clause that has been stale since T-tac-ladder-dual. It is a kb-curation item and does not block integration.",
+ "labels": [],
+ "labels_note": "This is a tactic target with no paper label. REPORT.json lists labels: [], and neither Dual.lean nor DualTest.lean has a **`label`** mark (grep -c '\\*\\*`' gives 0 and 0).",
+ "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+ "checks": [
+  {"check": "1. Generated files: hunks inside the module docstring, code unchanged, 544 examples, dry run",
+   "commands": [
+    "git show HEAD:lean-causal/Causal/Ladder/{Dual,DualTest,Rules,Test}.lean > /tmp/audit-dee/*.head.lean; python3 -I /tmp/audit-dee/strip.py (difflib opcodes against the /-! ... -/ line range; all /- -/ and -- comments stripped, then compared)",
+    "cmp HEAD and working Rules.lean / Test.lean; git diff --quiet HEAD -- Rules.lean Test.lean DualExamples.lean Basic.lean",
+    "grep -cE '^example( |\\()' DualTest.lean (HEAD and working)",
+    "python3 tools/ladder.py emit-lean --dry-run; python3 tools/ladder.py check"],
+   "result": "Dual.lean, 297 -> 300 lines: one hunk, HEAD line 80 replaced by lines 80-83, inside the docstring (HEAD :18-97, now :18-100). DualTest.lean, 2077 -> 2083 lines: three hunks (HEAD 30 -> 30-31, 35 -> 36-37, 37 -> 39-43), all inside the docstring (HEAD :15-41, now :15-47). In both files the lines before and after the docstring are identical to HEAD, and the stripped code is identical (157 and 1484 non-empty lines). Rules.lean, Test.lean, DualExamples.lean and Basic.lean are byte-identical to HEAD (sha256 26c45982, 0d5e1f13, 6a3241a2, e28fa13f). DualTest has 544 examples before and after: 85 positives and 459 fail_if_success negatives. The dry run reports all four files unchanged (exit 0). check gives 0 violations: 27 properties, 28 implications, 108 counterexamples, 149 consequences."},
+  {"check": "2. Is the new prose true, and is kb/0091 the right citation?",
+   "result": "Every claim is supported. DualExamples.lean (145 lines, untouched, sha 6a3241a2) has: the section 'More than one time reversal' (4 examples), plus C.dual.dual.dual in the has_chronal_neighbour section; the section 'Rules with standing instances, across time reversal' (4 examples with [T1Space M], or [T2Space M] [SecondCountableTopology M], matching the ladder edges strongly_causal -> is_causal, standing T1, and globally_hyperbolic & tarentin -> time_function, standing T2 + second_countable); and the section 'The shapes of the time-reversed witnesses (kb/0091)', which has an 11-conjunct C.dual conjunction from C facts, a term argument `f (by causal_ladder)`, and two negations read backwards. The new DualTest claims also hold: the examples are on a bare space (the only `variable` is [TopologicalSpace M], and there are no T1/T2/SecondCountable binders), the one `dual.dual` occurrence is in the docstring, and no example goal is compound (none of the 544 goals contains ∧, ¬, →, ∀ or ∃). So 'Each goal is one property, of C or of C.dual, or one pair relation' is true. 'The examples beyond the SCOPE below are hand-written, in DualExamples' is also true for every SCOPE bullet, including the last: DualExamples refutes LeNested C C' ⇏ LeNested C.dual C'. kb/0091 ('A time-reversed witness: ...') is the right entry, the same one DualExamples cites in its docstring and section header, and Causal/HalfLitDual.lean is the witness that uses these shapes. Two caveats: the 'negation read backwards' pattern is kb/0080 (DualExamples cites it at that example), and kb/0091's last clause is stale (finding 1)."},
+  {"check": "3. tools/ladder.py: diff confined, condition, byte-identical without the module",
+   "commands": [
+    "python3 -I /tmp/audit-dee/funcs.py (ast: the top-level defs whose dump differs; difflib hunks mapped to functions)",
+    "scratch hub /tmp/audit-dee/hub (per kb/0341: tools/ladder.py a real copy of HEAD's; programme, lean-causal and papers symlinked), then python3 -I /tmp/audit-dee/cmp_emit.py"],
+   "result": "Only emit_dual and emit_dual_test changed, in 7 difflib hunks, all inside those two functions. Every other def and every top-level statement has an identical AST dump. Both functions set `examples = \"Causal.Ladder.DualExamples\" in index[\"imports\"]`, and index['imports'] has one key per Causal/**/*.lean file, so the condition means the module exists in the tree. The comparison was run on the live ladder.toml and on HEAD's (their tomllib loads are equal). The new emitters, given a deepcopy of the index minus DualExamples, return exactly what HEAD's tool returns on the shipped index, byte for byte, and the result does not contain 'DualExamples'. HEAD's emitters ignore the module. On the shipped index the new emitters return exactly the Dual.lean and DualTest.lean on disk. emit_lean and emit_test agree between HEAD, the new tool and the files on disk."},
+  {"check": "4. Tests and fixture",
+   "commands": [
+    "python3 -m unittest tests.test_programme tests.test_roadmap",
+    "python3 -m unittest -v ... | grep skip",
+    "python3 -I /tmp/audit-dee/mutate.py {dual,dual_test,both} {True,False}: ladder.py exec'd with the condition replaced, registered as sys.modules['ladder'], then the new test and test_shipped_dual_modules run",
+    "bash tools/fixtures/ladder/run.sh"],
+   "result": "156 tests OK, 0 skipped (the 'skip' matches are test names such as test_emit_skips_*). The new test, test_shipped_dual_modules and test_dry_run_on_the_shipped_tree_reports_all_four_unchanged pass. Mutations: the new test fails in all six cases. Forcing True fails with \"'DualExamples' unexpectedly found\". Forcing False fails because the new sentence is not found, and test_shipped_dual_modules fails too. The control (the condition put back unchanged) passes. Fixture: exit 1, 'every breakage fails the check', 54 of 54 breakages failing."},
+  {"check": "5. Constants of Causal.Ladder.*",
+   "commands": ["cd lean-causal && DUMP_OUT=/tmp/audit-dee/dump_audit.txt taskset -c 0-11 lake env lean /tmp/audit-dee/AuditDump.lean (the builder's DumpAfter.lean plus a collectAxioms sweep)", "cmp /tmp/audit-dee/dump_audit.txt scratch/dump_before.txt"],
+   "result": "49 constants: 46 Causal.LadderDual.* in Causal.Ladder.Dual and 3 in Basic. The dump is byte-identical to the builder's dump_before.txt (sha256 970a4c79). collectAxioms finds nothing outside propext, Classical.choice and Quot.sound in any of the 49."},
+  {"check": "6. Build",
+   "commands": ["cd lean-causal && taskset -c 0-11 lake build --no-build Causal", "ls --time-style=full-iso the sources and .lake/build/lib/lean/Causal/Ladder/{Dual,DualTest,Rules}.olean and Causal.olean", "grep -c sorry Dual.lean DualTest.lean"],
+   "result": "'All targets up-to-date (8934 jobs)', exit 0. Dual.olean was built at 18:31:31, Rules.olean at 18:31:32, DualTest.olean at 18:31:51 and Causal.olean at 18:31:54, all after the sources were written at 18:29:40. Causal.lean imports Dual, DualTest and DualExamples. sorry count 0 in Dual.lean and DualTest.lean. emit-lean rewrote Rules.lean and Test.lean with identical bytes, so their mtimes moved (18:29:40) but their sha256 did not."},
+  {"check": "7. Scope",
+   "commands": ["git status --short (at audit start and again during it)", "git diff --stat"],
+   "result": "The builder's paths: tools/ladder.py (+33/-6, two functions), tests/test_programme.py (+40, one new test in LadderDualKeys), lean-causal/Causal/Ladder/Dual.lean, DualTest.lean and the campaign dir. Each file's sha256 matches REPORT.json. The other modified paths are not the builder's: programme/ladder.toml (the keeper's edit, comments only, with tomllib load equal to HEAD's), programme/roadmap.toml (master), lean-causal/Causal/Ladder/Dual.lean is the builder's but Causal/Ladder/Basic, Rules, Test and DualExamples are unchanged, papers/*/certificate/restat* and restate/CHECK-* (the restate loop, present at audit start). lean-causal/kb/INDEX.md, kb/entries/0336 (one appended sentence) and the new kb/entries/0347 appeared at 18:34:09, during this audit: they were absent from the first git status, 36 s after REPORT.json, and after the builder handed back. They match the REPORT's kb_proposals and are presumably the master's curation, not the builder's. Their content agrees with what this audit verified. The builder's /tmp scratch hub is gone. No AUDIT existed before this one."},
+  {"check": "Docstring contract (kb/0006)",
+   "result": "Both generated modules keep '# Title', '## SCOPE (disclosed)' and 'Provenance: mathlib fabf563a ...'. They have no labels and no marks, and SCOPE stays true (see check 2). The new lines are at most 96 characters wide; the wider lines are the pre-existing tables. The REPORT's limitations are disclosed accurately: only the module's presence is tested, not its content, and renaming the module changes emit-lean's output."}
+ ],
+ "findings": [
+  {"severity": "minor",
+   "where": "lean-causal/kb/entries/0091-time-reversed-witness.md:7 (pre-existing, outside the builder's files)",
+   "what": "The new generated text sends readers to kb/0091 in Dual.lean:83 and DualTest.lean:42. kb/0091 still ends with 'it never crosses from `C` to `C.dual` itself (kb/0048)', and it describes the witness pattern as dual_* transport in `have`s before causal_ladder. Both have been stale since T-tac-ladder-dual: kb/0048 now says causal_ladder 'reasons across `C.dual` through `Causal.Ladder.Dual`', and DualExamples' first witness-shape example derives the C.dual facts from the C facts directly. The citation is still the right entry, but the entry contradicts the module that cites it.",
+   "fix": "kb curation, with no change to this target's files. Date the clause in kb/0091: 'since T-tac-ladder-dual causal_ladder crosses from C to C.dual itself, through Causal.Ladder.Dual's rules (kb/0336); the dual_* haves are needed only for what no dual key covers, e.g. a property of an open set (…On W)'."}
+ ],
+ "notes": [
+  "The DualTest bullet cites kb/0091 alone for all three shapes. The 'negation read backwards' shape is kb/0080's pattern, but DualExamples' own docstring cites the same way, so this is not a finding.",
+  "The builder's own 'stale_text_outside_the_lease' (the comment block tools/ladder.py:1744-1771 does not mention the docstrings naming DualExamples) is accurate and harmless. The clause it proposes there is optional.",
+  "Probe files and scratch hub were in /tmp/audit-dee (removed after the audit). The only file written in the repository is this AUDIT-1.json."
+ ]
+}

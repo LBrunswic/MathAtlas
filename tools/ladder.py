@@ -2147,10 +2147,14 @@ def _module_doc(lines):
 
 def emit_dual(data, index=None):
     """The text of Causal/Ladder/Dual.lean generated from the `dual` keys (dual_keys), or None when no
-    property carries one (the hand-written module of T-tac-ladder-dual is then the one)."""
+    property carries one (the hand-written module of T-tac-ladder-dual is then the one). Its module
+    docstring names the hand-written Causal.Ladder.DualExamples beside DualTest when `index` has that
+    module, and says nothing of it otherwise, so that a tree without it is not sent to a missing
+    module (T-tac-dual-emitter-examples)."""
     index = lean_index() if index is None else index
     if not has_dual_keys(data):
         return None
+    examples = "Causal.Ladder.DualExamples" in index["imports"]
     rev, intro, faults = dual_keys(data, index)
     mods = sorted(set().union(*(x["mods"] for x in rev + intro)) if rev or intro else ())
     one_c = [r for r in rev if r["sort"] == DEFAULT_SORT]
@@ -2199,8 +2203,12 @@ def emit_dual(data, index=None):
         "declaration, and an iff gives a forward rule nothing to match. The keys, node by node:",
         ""] + table + [
         "",
-        "`Causal.Ladder.Rules` imports this module, so every user of `causal_ladder` has these rules;",
-        "`Causal.Ladder.DualTest`, generated with it, shows what they derive and what they do not.",
+        "`Causal.Ladder.Rules` imports this module, so every user of `causal_ladder` has these rules;"] + ([
+        "`Causal.Ladder.DualTest`, generated with it, shows what they derive and what they do not, across",
+        "one time reversal on a bare space. The hand-written `Causal.Ladder.DualExamples` holds the",
+        "examples beyond it: more than one time reversal, rules with standing instances, and the shapes",
+        "the time-reversed witnesses use (kb/0091)."] if examples else [
+        "`Causal.Ladder.DualTest`, generated with it, shows what they derive and what they do not."]) + [
         "",
         "## SCOPE (disclosed)",
         "",
@@ -2326,10 +2334,14 @@ def emit_dual_test(data, index=None):
     carries one. Derived: every single-property pair across time reversal of the closure on a bare
     space, each conjunctive edge on C.dual with its two-sided premises on C, each introduction (of C
     and of C.dual), each pair node both ways. Not derived: every P(C) ⇏ Q(C.dual), and every
-    P(C.dual) ⇏ Q(C) with a one-sided end, that a counterexample or its time reversal refutes."""
+    P(C.dual) ⇏ Q(C) with a one-sided end, that a counterexample or its time reversal refutes. Its
+    module docstring sends the examples beyond its SCOPE (more than one reversal, standing instances,
+    the witnesses' shapes) to the hand-written Causal.Ladder.DualExamples when `index` has that
+    module, and says nothing of it otherwise (T-tac-dual-emitter-examples)."""
     index = lean_index() if index is None else index
     if not has_dual_keys(data):
         return None
+    examples = "Causal.Ladder.DualExamples" in index["imports"]
     lits = dual_lits(data, index)
     forms, ids, two, one, edges = lits
     rev, intro, _ = dual_keys(data, index)
@@ -2375,7 +2387,22 @@ def emit_dual_test(data, index=None):
         "that a counterexample of the ladder, or its time reversal, refutes (%d examples: every" % len(ref),
         "`P(C) ⇏ Q(C.dual)`, and every `P(C.dual) ⇏ Q(C)` with a one-sided end). A refuted pair stays",
         "underived however the ladder grows; a derived one goes with a withdrawn rule, and emit-lean",
-        "writes this file again. The first command fails if a model module is imported, directly or",
+        "writes this file again. The first command fails if a model module is imported, directly or"] + ([
+        "transitively, as in `Causal.Ladder.Test`. The examples beyond the SCOPE below are hand-written,",
+        "in `Causal.Ladder.DualExamples`.",
+        "",
+        "## SCOPE (disclosed)",
+        "",
+        "* The examples are on a bare topological space: a rule with `standing` instances is not",
+        "  exercised here (`Causal.Ladder.Test` exercises it on `C`, `Causal.Ladder.DualExamples`",
+        "  across time reversal).",
+        "* No example has more than one time reversal: `C.dual.dual` is `C` by `rfl`, so the builtin",
+        "  `assumption` closes such a goal without the rules (kb/0264); `Causal.Ladder.DualExamples`",
+        "  has examples with more than one.",
+        "* Each goal is one property, of `C` or of `C.dual`, or one pair relation: the shapes the",
+        "  time-reversed witnesses use (a conjunction about `C.dual` from facts about `C`, a term",
+        "  argument, a negation read backwards; kb/0091) are exercised in `Causal.Ladder.DualExamples`."
+        ] if examples else [
         "transitively, as in `Causal.Ladder.Test`.",
         "",
         "## SCOPE (disclosed)",
@@ -2383,7 +2410,7 @@ def emit_dual_test(data, index=None):
         "* The examples are on a bare topological space: a rule with `standing` instances is not",
         "  exercised here (`Causal.Ladder.Test` exercises it on `C`).",
         "* No example has more than one time reversal: `C.dual.dual` is `C` by `rfl`, so the builtin",
-        "  `assumption` closes such a goal without the rules (kb/0264).",
+        "  `assumption` closes such a goal without the rules (kb/0264)."]) + [
         "* A pair node is tested both ways; no pair is refuted across one reversal here."]
     lines = [GENERATED, "import Causal.Ladder.Rules", "import %s" % DUAL_MODULE] + [
         "import %s" % m for m in mods if m != DUAL_MODULE] + [""] + _module_doc(doc) + [
