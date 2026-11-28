@@ -1546,3 +1546,23 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
   - wave 65: T-lad-cite-4-64-local-uniqueness-witness (keeper), T-tac-dual-emitter-examples (tactician, exclusive);
   - wave 66: T-abs-ers-4-63-union-witness, with T-tac-dual-rule-coverage once promoted;
   - wave 67: T-lad-cite-4-63-union-witness once promoted.
+
+## 2026-11-28 18:50 · wave of 2 · T-lad-cite-4-64-local-uniqueness-witness, T-tac-dual-emitter-examples
+- T-lad-cite-4-64-local-uniqueness-witness (keeper): comments only, and the parsed ladder equals HEAD's.
+  - The T2 entry names its timelike-line instance and how it takes each hypothesis; the "proved inline" sketch is gone.
+  - The _noArc entry names the trade form's instance, and the ERS block's ErsWitnesses list gains both.
+  - The change log's "no instance by name" is dated.
+  - I re-ran the parse comparison, check and cmp.
+- T-tac-dual-emitter-examples (tactic, exclusive): the generated Dual.lean and DualTest.lean name Causal.Ladder.DualExamples when the index has it, and give HEAD's text byte for byte otherwise.
+  - Only module-docstring lines changed: Rules and Test are byte-identical, the 49 Causal.Ladder.* constants are identical, and DualTest keeps 544 examples. Dual's 42 importers rebuilt green.
+  - A both-ways test runs on a deep copy of the index and fails with the condition forced either way.
+  - Audit minor. Its finding was kb/0091's clause that causal_ladder "never crosses from C to C.dual", stale since T-tac-ladder-dual. I dated it and pointed it to DualExamples and kb/0080.
+  - kb/0336 extended; kb/0347.
+- For the planner:
+  - promote T-tac-dual-rule-coverage (its dependencies are done; optional);
+  - the keeper's notes, none needing a ruling: the original Prop 4.63 entry (ers_prop_4_63) is also run by the new T2 instance, since ers_theorem_4_64_of_localUniqueness calls it, and a comment could say so. The second-countable form of Prop 4.63 still has no instance by name. T-abs-ers-4-63-union-witness, ready, covers both forms, and T-lad-cite-4-63-union-witness then names them.
+- ladder: 27 properties, 28 implications, 108 counterexamples, 149 consequences, 7 edge hypotheses, 24 dual keys; 432/432 within a sort: 41 implied, 385 fails, 6 open
+- binders: ers-predictability 28 rows bound, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19 rows bound, layer 1 in Lean 16, layer 3 in Lean 0; sbierski-schwarzschild 30 rows bound, layer 1 in Lean 30, layer 3 in Lean 0
+- gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (156, no skip), fixtures ✓ (54), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
+- commits: 15549bd0 7b4fcf25 59e7e152 (ledgers: the recorded commit only; restate detect 0)
+- next: `wave` gives T-abs-ers-4-63-union-witness alone; one abstract target is ready, so rule 2: a planning run to promote T-tac-dual-rule-coverage beside it
