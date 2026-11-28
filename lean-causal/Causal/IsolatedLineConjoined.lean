@@ -8,21 +8,23 @@ import Causal.Ladder.Rules
 
 No label of `ETT.tex` is certified here. The file is the programme target
 `T-abs-isolated-line-conjoined` (layer 1, `programme/roadmap.toml`). The line with a
-chronologically isolated origin (`Causal.isolatedLine`, `Causal.LocateExtension`, kb/0050) has two
-`[[fails]]` entries in `programme/ladder.toml`. Both have the `from`
+chronologically isolated origin (`Causal.isolatedLine`, `Causal.LocateExtension`, kb/0050) had two
+`[[fails]]` entries in `programme/ladder.toml` when this module was written (the ladder at
+`166420a2`). Both had the `from`
 `[causally_arc_connected, causally_plain, strongly_causal, strongly_causal_open, causally_open]`,
-and their `to` are `tarentin` and `has_chronal_neighbour`. Each cites a witness that carries only
-part of the `from`:
+and their `to` were `tarentin` and `has_chronal_neighbour`. Each cited a witness that carried only
+part of the `from` (both cite `Causal.isolatedLine_separates` since `aa3af230`):
 
 > The witness stays the half carrying causally_arc_connected and causally_plain.
-> (`programme/ladder.toml:1799–1800`, the entry `→ tarentin`, witness
+> (the ladder at `166420a2`, the comment on the `[[fails]]` `→ tarentin`, witness
 > `Causal.tarentin_and_plain_needed`)
 
 > Since T-lad-record-sc-open-edge (2026-11-23) `from` also has strongly_causal and
 > strongly_causal_open: Causal.isolatedLine_scOpen_without_tarentin
-> (Causal.SCOpenWithoutTarentin) states StronglyCausal ∧ CausallyOpen ∧
-> StronglyCausalOpen of the line (with ¬ Tarentin) (`programme/ladder.toml:2021–2023`, the entry
-> `→ has_chronal_neighbour`, witness `Causal.isolatedLine_separates_chronalNeighbours`)
+> [Causal.SCOpenWithoutTarentin] states StronglyCausal ∧ CausallyOpen ∧
+> StronglyCausalOpen of the line (with ¬ Tarentin) (the ladder at `166420a2`, the comment on the
+> `[[fails]]` `→ has_chronal_neighbour`, witness `Causal.isolatedLine_separates_chronalNeighbours`;
+> the bracket replaces the ladder's line reference into that module)
 
 * **`Causal.isolatedLine_separates`** is the full form. It decides every one of the ladder's 19
   causality-sort nodes, positive ones first, and adds the hereditary reading of minimality:
@@ -42,7 +44,8 @@ part of the `from`:
 > like (with causally_compact, is_causal, time_function, strong causality), the isolated line
 > refutes too, argued: it is causal, a time function is the identity, and its diamonds are compact,
 > empty across 0 (0 is related to itself only, Causal.isolatedLine), none of which is in Lean.
-> (`programme/ladder.toml:2530–2534`, "it" the notched plane's `¬ Tarentin`)
+> (the ladder at `166420a2`, the comment heading the T-lad-record-plain-chronal section; "it" is
+> the notched plane's `¬ Tarentin`, its `[[fails]]` `[has_chronal_neighbour, …] → tarentin`)
 
 ## Hypothesis checklist
 

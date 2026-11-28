@@ -14,7 +14,8 @@ No label of `ETT.tex` is certified here. The file is the programme target
 * `Causal.DensWitness.densCausality` lives in `Causal.CBG.SubExtensionAbstract`. It sets
   `x ≤_U y` iff `x ≤ y`, `x, y ∈ U` and `U` fills at least half of `]x, y]`.
 * It is the conjoined Lean witness of `[globally_hyperbolic, tarentin] ⇏ causally_arc_connected`,
-  in the no-gluing reading. The ladder's comment names that separation and leaves it unrecorded:
+  in the no-gluing reading. When this module was written, the ladder's comment named that
+  separation and left it unrecorded:
 
 > The separation [globally_hyperbolic, tarentin] ⇏ causally_arc_connected, which no counterexample
 > on the ladder gives as a conjunction (each single premise is refuted, by different models), has
@@ -25,7 +26,8 @@ No label of `ETT.tex` is certified here. The file is the programme target
 > Causal.densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc), but in three
 > declarations, none conjoining them, so it is not recorded (a proposal: a conjoined statement; it
 > is not absolutely minimal, so it would refute the pair in the no-gluing reading only).
-> (`programme/ladder.toml:243–251`, the comment of T-lad-record-ers-cauchy-forms)
+> (the ladder at `82a2f330`, the comment of T-lad-record-ers-cauchy-forms; the separation is the
+> `[[fails]]` `[globally_hyperbolic, tarentin] → causally_arc_connected` since `fdd6e202`)
 
 * **The positive conjuncts (18).**
   * `GloballyHyperbolic` and `Tarentin`, the entry's `from`.

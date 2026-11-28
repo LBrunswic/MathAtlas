@@ -9,11 +9,11 @@ No label of `ETT.tex` is certified here: the file is the programme target
 `T-abs-inextensible-nested-basics` (layer 1, `programme/roadmap.toml`), the keeper's proposal of
 T-lad-nested-inextensible (journal 2026-11-22 23:10: "InextensibleNestedOn.refl/trans/dual"). It
 gives the ladder's pair node `inextensible_nested` (`Causal.Causality.InextensibleNestedOn C C' W`,
-`Causal.NestedCausalities`) its basic lemmas, and settles the question its entry leaves open:
+`Causal.NestedCausalities`) its basic lemmas, and settles the question its entry left open:
 
 > C is inextensibly nested in C' on an open W: every inextensible causal curve of W for C is an
 > inextensible causal curve of W for C' (W = M unless an entry names W; not known to pass to a
-> smaller open) (`programme/ladder.toml:854`)
+> smaller open) (the `[[property]]` `inextensible_nested`'s `what`, the ladder at `a4ce20a2`)
 
 * `Causality.InextensibleNestedOn.refl`, `Causality.InextensibleNestedOn.trans` — **with no
   hypothesis**. The definition asks of a `C`-inextensible curve that it be `C'`-inextensible, which

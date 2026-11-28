@@ -17,7 +17,8 @@ marked**. The statement, as the target words it:
 > one of its members (uncountable cofinality, through T-abs-omega-one-constant); maximal is
 > inextensible
 
-The fact it discharges, as the library states it (the docstring of `Causality.CurvesExtend`, `Causal.CauchyExtension`):
+The fact it discharges, as the library stated it before this module (the docstring of
+`Causality.CurvesExtend`, `Causal.CauchyExtension`, amended at `7923138b`):
 
 > **A model fact, carried as a named hypothesis** (kb/0012): every future causal curve over a
 > segment lies on an inextensible causal curve. In a Lorentzian manifold this is the existence of
@@ -105,13 +106,12 @@ rationals of the excess.
     trivially (a curve of maximal image is inextensible); argued, not formalized.
 * **The inextensible curve comes from Zorn** (choice, through towers: no uniqueness of
   reparametrisations is needed, kb/0094). It is not unique, and its interval is not normalised.
-* **Library prose that this module makes outdated** (not edited here, a frozen strict library):
+* **Library prose that this module made outdated**, amended when it graduated (`7923138b`), and
+  quoted here as it read before:
   * the docstring of `Causality.CurvesExtend` ("the library does not prove it for topological
     spacetimes", `Causal.CauchyExtension`);
   * the SCOPE of `Causal.CurvesExtend` ("whether `CurvesExtend` holds in every strongly causal
-    spacetime is open here", `Causal/CurvesExtend.lean:97–98`).
-
-  They are for the master to amend at graduation.
+    spacetime is open here", its first bullet before `7923138b`).
 * `continuousOn_of_strictMonoOn_ordConnected` is the ETT-layer twin, with an ordconnected domain,
   of `Causal.Flat.continuousOn_of_strictMonoOn` (`Causal/Flat/Develop.lean:1614`, a model module
   this layer may not import). The name is distinct on purpose.

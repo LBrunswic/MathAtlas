@@ -347,3 +347,4 @@ rediscover. One fact per entry.
 | [0339](entries/0339-exp-inextensible-chronal-curve.md) | pattern | Real.exp is a cheap future-inextensible chronal curve of (0, ∞) on the timelike line |
 | [0340](entries/0340-edge-consequences-key.md) | convention | A consequence of an edge hypothesis names it in edge_hypotheses, and may omit at |
 | [0341](entries/0341-ladder-py-scratch-hub.md) | pitfall | Develop tools/ladder.py in a scratch hub with real copies, not symlinks |
+| [0342](entries/0342-dated-ladder-quotes.md) | convention | Quoting the ladder in a docstring: date it, find the commit on one line, date the frame |

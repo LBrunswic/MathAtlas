@@ -8,8 +8,8 @@ import Mathlib.NumberTheory.Real.Irrational
 Programme target `T-abs-nested-converse` (`programme/roadmap.toml`; layer 1, no label of
 `ETT.tex`). Imports: `Causal.NestedCausalities`, `Causal.LinesReachable` (ETT layer, no model) and
 `Mathlib.NumberTheory.Real.Irrational` (an irrational between two reals). Sources: the ladder's
-`[[open]]` entry `curve_nested → le_nested` (`programme/ladder.toml:1206`) and
-Eperon–Reall–Sbierski 1802.03020 Remark 4.74
+`[[open]]` entry `curve_nested → le_nested` (the ladder at `8044439c`; a `[[fails]]` since
+`52b8b45d`) and Eperon–Reall–Sbierski 1802.03020 Remark 4.74
 (`papers/ers-predictability/legacy/labeled/ghd_02_19.tex:993`).
 
 * **`T-abs-nested-converse/1-converse`** — `Causality.CurveNestedOn.leNested_of_causallyArcConnected`
@@ -39,7 +39,7 @@ Eperon–Reall–Sbierski 1802.03020 Remark 4.74
 > diagonal) have only constant causal curves, so the first is curve-nested in the second, while
 > 0 ≤ 1 holds in the first only. True when C is causally arc-connected (x ≤_U y of C lies on a
 > C-causal curve of U, which is C'-causal by curve nesting on U, so x ≤_U y for C'), not in Lean
-> either. (`programme/ladder.toml:1209`)
+> either. (the `note` of that `[[open]]`, the ladder at `8044439c`)
 
 > Let us remark that better bounds on the light cones of $g^{\mu \nu}(u, du)$ translate into an
 > improvement of the uniqueness results. Above, we have only made use of the trivial Minkowski

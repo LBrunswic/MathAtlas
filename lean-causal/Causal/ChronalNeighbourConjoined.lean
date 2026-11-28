@@ -7,12 +7,12 @@ import Causal.NotchedPlane
 
 No label of `ETT.tex` is certified here. The file is the programme target
 `T-abs-chronal-neighbour-conjoined` (layer 1, `programme/roadmap.toml`). It implements the keeper's
-proposals of T-lad-has-chronal-neighbour (5117a6d). Two `[[fails]]` entries of
-`programme/ladder.toml` have `has_chronal_neighbour`
-(`Causal.Causality.HasChronalNeighbourEverywhere`) in their `from`, but their witnesses state it
+proposals of T-lad-has-chronal-neighbour (5117a6d). When this module was written (the ladder at
+`c72ff51e`), two `[[fails]]` entries of `programme/ladder.toml` had `has_chronal_neighbour`
+(`Causal.Causality.HasChronalNeighbourEverywhere`) in their `from`, but their witnesses stated it
 "through one or two named lemmas, not as a conjunct". Each conjoined declaration below carries
-every conjunct of the recorded witness and the node as well, so the keeper can point the entry at
-one declaration.
+every conjunct of the recorded witness and the node as well, so that the keeper could point the
+entry at one declaration (done at `552aa09f`).
 
 > Its has_chronal_neighbour is the other half, split as the gated line's global hyperbolicity is:
 > every point has chronal past neighbours in every open set, v − (ε, ε) ≪_V v
@@ -20,12 +20,14 @@ one declaration.
 > past in M (Causal.Causality.ChronalPastNeighbours.Iminus_nonempty), the past side of
 > HasChronalNeighbour […] A conjoined Lean statement (the witness with
 > HasChronalNeighbourEverywhere, or a lemma ChronalPastNeighbours.hasChronalNeighbourEverywhere) is
-> the keeper's proposal. (`programme/ladder.toml:2526–2539`, the notched plane's entry)
+> the keeper's proposal. (the ladder at `c72ff51e`, the comment on the notched plane's `[[fails]]`
+> `[has_chronal_neighbour, absolutely_minimal, …] → tarentin`)
 
 > Its first conjunct, globalLine.NonemptyChronalCones, gives has_chronal_neighbour by one
 > application of Causal.Causality.NonemptyChronalCones.hasChronalNeighbourEverywhere […]: split as
 > the gated line's global hyperbolicity is, no one Lean statement conjoining the two halves.
-> (`programme/ladder.toml:1898–1902`, the global line's third entry)
+> (the ladder at `c72ff51e`, the comment on the global line's third entry, the `[[fails]]`
+> `[has_chronal_neighbour, push_up, causally_open, is_causal] → absolutely_minimal`)
 
 * `Causality.ChronalPastNeighbours.hasChronalNeighbourEverywhere` and its future form
   `Causality.ChronalFutureNeighbours.hasChronalNeighbourEverywhere`, with the point forms
