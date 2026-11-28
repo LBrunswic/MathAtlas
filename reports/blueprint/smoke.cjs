@@ -3,7 +3,9 @@
 // only off ETT's spacetimes, a pair implied through a [[fact]], a pair refuted only by a counterexample
 // read backwards, a counterexample's backward reading, a conditional transfer, an edge hypothesis (its
 // Lean name, reads, what, note, the consequences naming it and the binder rows using it, against DATA),
-// a consequence's edge_hypotheses as links, a binder row with an edge id (a link to its panel, not a
+// a consequence's edge_hypotheses as links, every property's time-reversal line (its `dual` key, against
+// DATA: lemma and location, shape, the node a one-sided one introduces, followed there and back; never an
+// extra), a binder row with an edge id (a link to its panel, not a
 // ghost), a binder row and a roadmap target, at desktop and phone width, in both colour schemes; count
 // page errors (uncaught exceptions). The matrix's cells and key are counted
 // against tools/ladder.py's summary (classified, implied under standing only, refuted off the ambient
@@ -18,7 +20,7 @@
 // never from the page's hit-testing, which is what is under test.
 //
 // A check whose case the ladder does not have says so and passes; SMOKE_REQUIRE lists the cases that
-// must be present (fact, backward, reads-back, conditional, edge-cons, binder-eh), as for a trial page
+// must be present (fact, backward, reads-back, conditional, edge-cons, binder-eh, dual, dual-intro), as for a trial page
 // built from a ladder written to have them (build.py --ladder).
 //
 //   PLAYWRIGHT=<.../node_modules/playwright> node smoke.cjs index.html     (SHOTS=DIR keeps screenshots)
@@ -233,6 +235,59 @@ const ehPanel = (page, id) => page.evaluate(id => {
       const before = await panelH2(page);
       await page.locator(`#world .node[data-id="${first}"]`).click();
       const h = await nextH2(page, before); if (h !== first) throw new Error("panel shows " + h); return h; });
+    await check("every property panel shows its dual key as its time-reversal line (lemma and location, shape, the node it introduces, the one-sided nodes introducing it), none as an extra", async () => {
+      const ids = await page.evaluate(() => DATA.ladder.props.map(p => p.id));
+      const asExtra = await page.evaluate(() => DATA.ladder.props.filter(p => "dual" in (p.extra || {})).map(p => p.id));
+      if (asExtra.length) throw new Error(`${asExtra.length} propert${asExtra.length > 1 ? "ies carry" : "y carries"} dual as an extra in DATA: ${asExtra.join(", ")}`);
+      const tally = { two: 0, one: 0, by: 0, shape: 0, refused: 0, none: 0 };
+      for (const id of ids) {
+        await page.evaluate(i => { location.hash = "#/ladder/p/" + encodeURIComponent(i); }, id);
+        if (await toH2(page, id) !== id) throw new Error(id + ": panel shows " + await panelH2(page));
+        const r = await page.evaluate(id => {
+          const L = DATA.ladder, p = L.props.find(x => x.id === id), d = p.dual, P = document.querySelector("#panel"), tr = P.querySelector(".tr"), bad = [];
+          // what DATA says the line holds, read here and not through the page's own functions
+          const by = L.props.filter(x => x.dual && x.dual.introduces === id).map(x => x.id), any = L.props.some(x => x.dual);
+          if ([...P.querySelectorAll(".prov > div")].some(div => /^dual:/.test(div.innerText.trim()))) bad.push("dual printed as an extra");
+          if (!d && !by.length) {
+            const want = any && (p.sort === "causality" || p.sort === "pair");
+            if (want ? !tr || tr.dataset.side !== "none" : !!tr) bad.push(want ? "no line saying it has no dual key" : "a time-reversal section without a dual key");
+            return { bad, kind: "none" }; }
+          if (!tr) return { bad: ["no time-reversal section"], kind: "" };
+          if (d && d.lemma != null) {
+            const m = tr.querySelector(".tr-lemma .mono"), loc = tr.querySelector(".tr-lemma .loc");
+            if (!m || m.textContent !== d.lemma) bad.push("lemma " + (m ? m.textContent : "missing"));
+            if (d.loc ? !loc || !loc.innerText.includes(d.loc) : !loc || !/not the full name/.test(loc.innerText)) bad.push("location " + (d.loc || "(unresolved)"));
+            const chip = tr.querySelector(".tr-shape");
+            if (d.shape ? !chip || chip.dataset.shape !== d.shape : !!chip) bad.push("shape " + (d.shape || "(none read)") + ", shown " + (chip ? chip.dataset.shape : "none"));
+            if (d.introduces) {
+              const link = tr.querySelector(`.tr-intro button.pl[data-go="#/ladder/p/${encodeURIComponent(d.introduces)}"]`);
+              if (L.props.some(x => x.id === d.introduces) ? !link : !tr.querySelector(".tr-intro .pl.ghost")) bad.push("the link to " + d.introduces); }
+          } else if (d && !/as written/.test(tr.innerText)) bad.push("the key as written");
+          const errs = [...tr.querySelectorAll("p.err")].map(e => e.innerText);
+          for (const w of (d && d.faults) || []) if (!errs.some(e => e.includes("property " + id + ": dual: " + w))) bad.push("check's violation " + w);
+          const shownBy = [...tr.querySelectorAll(".tr-by button.pl")].map(b => b.textContent);
+          if (shownBy.join("|") !== by.join("|")) bad.push(`introduced by ${shownBy.join(", ") || "none"}, DATA ${by.join(", ") || "none"}`);
+          return { bad, kind: !d ? "by-only" : d.introduces ? "one" : d.lemma != null ? "two" : "written", by: by.length, shape: !!(d && d.shape), refused: !!(d && (d.faults || []).length) }; }, id);
+        if (r.bad.length) throw new Error(id + ": " + r.bad.join("; "));
+        if (r.kind in tally) tally[r.kind]++;
+        if (r.by) tally.by++; if (r.shape) tally.shape++; if (r.refused) tally.refused++;
+      }
+      await page.evaluate(() => { location.hash = "#/ladder"; }); await page.waitForFunction(() => !document.querySelector("#panel h2.mono"), null, { timeout: 2000 });
+      if (!tally.two && !tally.one) return absent("dual", `no property carries a dual key (${ids.length} panels, none shows a time-reversal line)`);
+      return `${ids.length} panels: ${tally.two} two-sided, ${tally.one} one-sided, ${tally.shape} with the shape dual_keys reads, ${tally.refused} refused, ${tally.by} introduced by a one-sided node, ${tally.none} without a key; 0 extras (DATA: 0 properties carry dual as an extra)`; });
+    await check("a one-sided node's time-reversal line links the node it introduces; that panel lists it back", async () => {
+      const q = await page.evaluate(() => { const L = DATA.ladder, p = L.props.find(x => x.dual && x.dual.introduces && L.props.some(y => y.id === x.dual.introduces));
+        return p ? { one: p.id, two: p.dual.introduces, lemma: p.dual.lemma, shape: p.dual.shape || "" } : null; });
+      if (!q) return absent("dual-intro", "no one-sided node introduces a property of the ladder");
+      await page.evaluate(i => { location.hash = "#/ladder/p/" + encodeURIComponent(i); }, q.one);
+      if (await toH2(page, q.one) !== q.one) throw new Error("panel shows " + await panelH2(page));
+      await page.locator(`#panel .tr-intro button.pl[data-go="#/ladder/p/${encodeURIComponent(q.two)}"]`).click();
+      if (await toH2(page, q.two) !== q.two) throw new Error("the introduction link opened " + await panelH2(page));
+      const back = page.locator(`#panel .tr-by button.pl[data-go="#/ladder/p/${encodeURIComponent(q.one)}"]`);
+      if (!(await back.count())) throw new Error(`the panel of ${q.two} does not list ${q.one} as introducing it`);
+      await back.click(); if (await toH2(page, q.one) !== q.one) throw new Error("the link back opened " + await panelH2(page));
+      await page.evaluate(() => { location.hash = "#/ladder"; }); await page.waitForFunction(() => !document.querySelector("#panel h2.mono"), null, { timeout: 2000 });
+      return `${q.one} introduces ${q.two} by ${q.lemma}${q.shape ? " (" + q.shape + ")" : ""}: linked, and ${q.two} lists ${q.one} back`; });
     await page.click("#zfit");   // the whole ladder in view, as on load (selecting a property may have centred on it)
     for (const off of [0, OFF]) await check(`click every drawn segment of every implication ${off ? off + " px beside" : "on"} its line`, async () => {
       const pts = await segmentPointsIn(page, off, Infinity), miss = [], bad = [];
@@ -524,6 +579,14 @@ const ehPanel = (page, id) => page.evaluate(id => {
       if (await toH2(page, id) !== id) throw new Error("panel shows " + await panelH2(page));
       const said = await ehPanel(page, id), w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       if (w[0] > w[1] + 1) throw new Error("page is " + w[0] + "px wide at " + w[1]); return said + ` (${w.join("/")})`; });
+    await check("phone: a one-sided property's time-reversal line, no horizontal overflow", async () => {
+      const id = await page.evaluate(() => (DATA.ladder.props.find(p => p.dual && p.dual.introduces) || DATA.ladder.props.find(p => p.dual) || {}).id);
+      if (!id) return absent("dual", "no property carries a dual key");
+      await page.evaluate(i => { location.hash = "#/ladder/p/" + encodeURIComponent(i); }, id);
+      if (await toH2(page, id) !== id) throw new Error("panel shows " + await panelH2(page));
+      const r = await page.evaluate(() => { const tr = document.querySelector("#panel .tr"); return { side: tr && tr.dataset.side, w: [document.documentElement.scrollWidth, innerWidth] }; });
+      if (!r.side) throw new Error("no time-reversal section");
+      if (r.w[0] > r.w[1] + 1) throw new Error("page is " + r.w[0] + "px wide at " + r.w[1]); return `${id} (${r.side}-sided line), ${r.w.join("/")}`; });
     await check("phone: no horizontal overflow", async () => {
       const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       if (w[0] > w[1] + 1) throw new Error("page is " + w[0] + "px wide at " + w[1]); return w.join("/"); });

@@ -43,7 +43,13 @@ The ladder is evaluated by tools/ladder.py and by nothing else on this page:
   * _transfer_sides              which causality of a [[transfer]] is its source;
   * emitted                      which implications emit-lean makes rules of causal_ladder;
   * ids_of                       a consequence's `at` and its edge_hypotheses (T-tool-ladder-edge-
-                                 consequences): the [[edge_hypothesis]] ids it names, `under` unread.
+                                 consequences): the [[edge_hypothesis]] ids it names, `under` unread;
+  * dual_keys, SHAPES, INTRO_KEYS
+                                 a property's `dual` key (T-pub-blueprint-dual-key): the shape of its
+                                 time-reversal lemma or introduction and the forms it is read at, or
+                                 the reason it is refused, and SHAPES' words for the shape; the lemma
+                                 is located as `lean` is. Only a property carrying the key gets the
+                                 record, so a ladder without one gives the DATA it gave before.
 The [[edge_hypothesis]] table (T-tool-ladder-edge-hypotheses; on this page since T-pub-blueprint-edge-
 hypotheses) is shown as it is written, each Lean name resolved and located as a property's is. An
 edge hypothesis is no node, so it is drawn in no graph and enters no pair: its panel lists the
@@ -313,7 +319,7 @@ class Ledger:
 # ------------------------------------------------------------------ the ladder, through tools/ladder.py
 # The keys of each table the page shows in their own place; any other key is shown as it is written.
 SHOWN = {
-    "property": {"id", "lean", "what", "label", "sort"},
+    "property": {"id", "lean", "what", "label", "sort", "dual"},
     "implies": {"from", "to", "witness", "status", "under", "standing"},
     "fails": {"from", "to", "witness", "status", "space"},
     "consequence": {"at", "statement", "witness", "status", "under", "standing", "edge_hypotheses"},
@@ -505,6 +511,50 @@ def space_block(e, data, amb):
             "lacksAmbient": sorted(amb - on), "onAmbient": ld.on_ambient(e, data)}
 
 
+def dual_block(data, lean):
+    """Each property's `dual` key as its panel shows it (T-pub-blueprint-dual-key), by position in the
+    [[property]] list, with a note when tools/ladder.py's dual_keys fails; ({}, "") on a ladder without
+    the key, so such a page's DATA is the one built before the key was shown.
+
+    A key is read as it is written: a string is the time-reversal lemma of a two-sided node; a table
+    {introduces, lemma} names the two-sided node a one-sided one introduces, and the lemma; anything
+    else is kept as `written`. Each lemma is located as a property's `lean` is. The shape (dual_keys'
+    'iff' / 'imp' of a reversal, 'iff' / 'builder' / 'def' of an introduction, with SHAPES' words for
+    it, and the forms it reads at C and at C.dual), or the reason dual_keys refuses the key (the
+    violation `check` prints), is dual_keys', never this page's."""
+    props = data.get("property") or []
+    if not any(isinstance(p, dict) and "dual" in p for p in props):
+        return {}, ""
+    read, note = {}, ""
+    try:
+        rev, intro, faults = ld.dual_keys(data, lean.index)
+        says = getattr(ld, "SHAPES", {})
+        for r in rev:
+            read[r["id"]] = {"shape": r["shape"], "says": says.get(r["shape"], ""), "forms": list(r["forms"])}
+        for r in intro:
+            read[r["id"]] = {"shape": r["shape"], "says": says.get(r["shape"], ""), "forms": list(r["forms"]),
+                             "tform": r["tform"]}
+        for pid, why in faults:
+            read.setdefault(pid, {}).setdefault("faults", []).append(why)
+    except Exception as ex:   # a ladder or tools/ladder.py mid-edit: the panel says so rather than guess
+        note = "tools/ladder.py dual_keys() failed: %s: %s" % (type(ex).__name__, ex)
+    out = {}
+    for k, p in enumerate(props):
+        if not isinstance(p, dict) or "dual" not in p:
+            continue
+        key = p["dual"]
+        if isinstance(key, str) and key:
+            rec = {"lemma": key, "loc": lean.locate(key)}
+        elif (isinstance(key, dict) and sorted(key) == sorted(getattr(ld, "INTRO_KEYS", ("introduces", "lemma")))
+              and all(isinstance(v, str) and v for v in key.values())):
+            rec = {"introduces": key["introduces"], "lemma": key["lemma"], "loc": lean.locate(key["lemma"])}
+        else:
+            rec = {"written": key}
+        rec.update(read.get(p.get("id"), {}))
+        out[k] = rec
+    return out, note
+
+
 def ladder_block(lean, ett, path=LADDER):
     data = ld.load(path)
     errs = list(ld.check(data))
@@ -524,6 +574,10 @@ def ladder_block(lean, ett, path=LADDER):
           "label": p.get("label", ""), "what": p.get("what", ""), "sort": sort.get(p.get("id"), ld.DEFAULT_SORT),
           "extra": extras("property", p), "ett": ett.row(p["label"]) if p.get("label") else None}
          for p in props]
+    # the `dual` key in its own place: only a property carrying one gets the record (dual_block)
+    duals, dual_note = dual_block(data, lean)
+    for k, rec in duals.items():
+        P[k]["dual"] = rec
 
     # Which implications `tools/ladder.py emit-lean` makes rules of causal_ladder (ladder.emitted).
     emit, emit_note = {}, ""
@@ -709,7 +763,7 @@ def ladder_block(lean, ett, path=LADDER):
             "pairs": pairs, "summary": S, "counts": dict(sorted(counts.items())), "classifiedAs": list(ld.CLASSIFIED),
             "errors": errs, "line": line, "ambient": ambient, "vocab": vocab, "sorts": sorts,
             "sortKey": "sort", "defaultSort": ld.DEFAULT_SORT, "sortNames": list(ld.SORTS),
-            "emitKnown": not emit_note, "emitNote": emit_note}
+            "emitKnown": not emit_note, "emitNote": emit_note, **({"dualNote": dual_note} if dual_note else {})}
 
 
 # ------------------------------------------------------------------ binders

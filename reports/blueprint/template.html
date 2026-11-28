@@ -742,6 +742,31 @@ function ladderOverview(){
     <div id="ov-eh"><h3>Edge hypotheses (${EHS.length})</h3><p style="margin-bottom:6px">Localisation hypotheses kept out of the nodes (dotted): no pair, no arrow; each panel lists the consequences naming it and the binder rows using it. <button class="pl" data-go="#/ladder/edge-hypotheses">All of them</button></p><div class="linklist">${EHS.map(x => ehBtn(x.id)).join("")}</div></div>
     ${provHTML()}`);
 }
+/* A property's `dual` key in its own place (build.py's dual_block, read through tools/ladder.py's dual_keys):
+   a two-sided node's time-reversal lemma; a one-sided node's introduction of a two-sided one, with the
+   lemma; each lemma located as `lean` is. The shape is dual_keys' (SHAPES' words; the forms it reads at C
+   and at C.dual), omitted when dual_keys does not read one; a key it refuses shows check's violation.
+   A two-sided node lists the one-sided nodes introducing it. Nothing when the ladder has no dual key. */
+const DUAL_BY = {};
+LAD.props.forEach(x => { if (x.dual && x.dual.introduces) (DUAL_BY[x.dual.introduces] = DUAL_BY[x.dual.introduces] || []).push(x.id); });
+const HAS_DUAL = LAD.props.some(x => x.dual);
+function dualRead(d){ const f = d.forms || [];
+  if (!d.shape || f.length < 2) return "";
+  return (d.introduces ? { iff: `${d.tform} ↔ ${f[0]} ∧ ${f[1]}`, builder: `${f[0]} → ${f[1]} → ${d.tform}`, def: `${d.tform} := ${f[0]} ∧ ${f[1]}` }
+    : { iff: `${f[1]} ↔ ${f[0]}`, imp: `${f[0]} → ${f[1]}` })[d.shape] || ""; }
+function dualHTML(p){
+  const d = p.dual, by = DUAL_BY[p.id] || [];
+  if (!d && !by.length) return HAS_DUAL && (p.sort === "causality" || p.sort === "pair") ? `<div class="tr" data-side="none"><h3>Time reversal</h3><p class="small">The ladder gives ${esc(p.id)} no <span class="kw">dual</span> key.</p></div>` : "";
+  const byHTML = by.length ? `<p class="tr-by" style="margin-top:6px">Introduced by the one-sided ${by.map(x => propBtn(x)).join(", ")}, with ${by.length > 1 ? "their past forms" : "its past form"} (read at C.dual).</p>` : "";
+  if (!d) return `<div class="tr" data-side="by"><h3>Time reversal</h3>${byHTML}</div>`;
+  const rd = dualRead(d);
+  const how = d.lemma == null ? `<p>The <span class="kw">dual</span> key as written: <span class="mono">${esc(JSON.stringify(d.written))}</span></p>`
+    : `${d.introduces ? `<p class="tr-intro">One-sided: with its past form (read at C.dual) it introduces ${propBtn(d.introduces)}, by</p>` : `<p>Two-sided: its time-reversal lemma</p>`}
+      <div class="tr-lemma">${leanLine(d.lemma, d.loc)}</div>
+      ${d.shape ? `<div class="chips" style="margin-top:4px"><span class="chip tr-shape" data-shape="${esc(d.shape)}" style="white-space:normal" title="the shape tools/ladder.py's dual_keys reads off the lemma">${esc(d.says || d.shape)}</span></div>${rd ? `<p class="small tr-read" style="margin-top:4px">read as <span class="mono" style="font-size:.72rem">${esc(rd)}</span></p>` : ""}` : ""}`;
+  return `<div class="tr" data-side="${d.introduces ? "one" : d.lemma == null ? "written" : "two"}"><h3>Time reversal</h3>${how}
+    ${(d.faults || []).map(w => `<p class="err" style="margin-top:4px">tools/ladder.py check: property ${esc(p.id)}: dual: ${esc(w)}</p>`).join("")}${LAD.dualNote ? `<p class="err" style="margin-top:4px">${esc(LAD.dualNote)}</p>` : ""}${byHTML}</div>`;
+}
 function pairBtn(a, b, id){ const v = pair(a, b);
   return `<button class="pl ${v.c === "implied-standing" ? "c" : ""} ${FAIL.has(v.c) ? "f" : v.c === "fails-off" ? "fo" : ""}" data-go="#/ladder/pair/${enc(a)}/${enc(b)}" title="${esc(clsText(v))}">${esc(a === id ? b : a)}</button>`; }
 function showProp(id){
@@ -772,7 +797,7 @@ function showProp(id){
   const trOfHTML = !trOf.length ? "" : `<div><h3>Along nestings (${trOf.length})</h3><ul class="wit">${trOf.map(k => transferLi(k)).join("")}</ul></div>`;
   panel(`<div><h3>Ladder property${SORTS.length > 1 ? " · sort " + esc(p.sort) : ""}</h3><h2 class="mono">${esc(p.id)}</h2></div>
     <p style="color:var(--ink)">${esc(p.what)}</p>
-    <div>${leanLine(p.lean, p.leanloc)}</div>
+    <div>${leanLine(p.lean, p.leanloc)}</div>${dualHTML(p)}
     ${ettHTML(p.label, e)}
     ${extrasHTML(p.extra)}
     ${factsOf(id).length ? `<div><h3>Holds outright (${factsOf(id).length})</h3><p style="margin-bottom:8px">A <span class="mono">[[fact]]</span>: ${esc(id)} holds on every object of sort ${esc(p.sort)}${factsOf(id).every(j => !FX[j].beyond.length) ? "" : " on which the fact's standing holds"}, with no premise, so every property of the sort implies it (tools/ladder.py's closure and counterexamples start from it).</p><ul class="wit">${factsOf(id).map(factLi).join("")}</ul></div>` : ""}

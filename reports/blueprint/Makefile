@@ -13,11 +13,13 @@
 #                  implication, on its line and 4 px beside it, every ∧ junction, a transfer, a
 #                  counterexample with a conjunctive `from`, a pair implied through a [[fact]], a pair
 #                  refuted only by a counterexample read backwards, a counterexample's backward reading,
-#                  a conditional transfer, an edge hypothesis's panel (its consequences and binder rows)
-#                  and a binder row's edge id; a case the ladder lacks passes saying so). Needs the
-#                  network for the CDN libraries.
+#                  a conditional transfer, an edge hypothesis's panel (its consequences and binder rows),
+#                  every property's time-reversal line (its `dual` key, never an extra), a one-sided
+#                  node's introduction link and back, and a binder row's edge id; a case the ladder
+#                  lacks passes saying so). Needs the network for the CDN libraries.
 #   make smoke     the smoke test alone, on the current index.html. SHOTS=DIR keeps screenshots;
-#                  SMOKE_REQUIRE="fact backward reads-back conditional edge-cons" fails on a case the page lacks
+#                  SMOKE_REQUIRE="fact backward reads-back conditional edge-cons dual dual-intro" fails on a
+#                  case the page lacks
 #                  (for a trial page: python3 build.py --ladder L --out F, then node smoke.cjs F).
 #
 # The inputs are many files across the repository (and lean-causal's sources, read for locations),
