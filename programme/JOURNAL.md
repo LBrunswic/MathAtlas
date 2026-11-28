@@ -1425,3 +1425,31 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (139, no skip), fixtures ✓ (50), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
 - commits: 8da573d4 e7bf56c3 3e9cfefb 16c97090 (ledgers: the recorded commit only; restate detect 0)
 - next: `wave` gives T-abs-curves-extend-item-one (exclusive) and T-pub-blueprint-dual-key. Only one abstract target is ready, so rule 2 comes first: a planning run to promote the two tooling targets and record the proposals above
+
+## 2026-11-28 16:05 · planning run · rule 2 after wave 62; 241 → 244 targets
+- T-tool-ladder-dual-coverage (tactician, package none) promoted to ready. Once a ladder carries any key, every causality and pair node must carry one. Scope added:
+  - the partially keyed test fixtures and a "remove one key" breakage;
+  - the prose: tools/ladder.py's standing wording for no-`at` consequences, its dry-run help and its dated "hand-written Dual" paragraph, and breakages.py:157.
+- New ready: T-lad-record-local-uniqueness-forms (keeper, p8).
+  - Causality.ers_theorem_4_64_of_localUniqueness and its _noArc form become entries keyed [local_uniqueness, frontier_stays_in, slice_restart]. They are the honest local_uniqueness entries in place of the 18 existential citations, which stay unkeyed.
+  - The two hstep_iff forms become entries at is_causal keyed [slice_restart, one_sided_boundary]. They are read as facts of shape (i), with no answer to OQ-156 assumed, and the keeper may decline them.
+  - corresponding_compact's five sufficient conditions become no-`at` entries.
+  - Not consequences: not_exists_leaving_bare (a counterexample, already recorded) and the one_sided_boundary suppliers (layer 3, already in the binder).
+  - Expected: 140 → 149 consequences, 54 → 63 keyed.
+- Still planned:
+  - T-tool-ladder-lineref-near: its dependent cannot be ready before its dependency, so it now waits on T-tool-ladder-dual-coverage and T-lad-record-local-uniqueness-forms. Re-measured at 4a51abaa: 9 Lean references in 3 paragraphs, each within 1 line of its sha.
+- New planned:
+  - T-tac-dual-emitter-examples (tactician, exclusive, p10): emit_dual and emit_dual_test name DualExamples, which rebuilds Dual and its 42 importers;
+  - T-tac-dual-rule-coverage (optional, p11): an automated erase-and-fail per key.
+- Blocking, unchanged:
+  - OQ-95/96;
+  - OQ-97;
+  - OQ-100;
+  - three needs-ruling targets with no OQ row;
+  - OQ-145 with lean-gx;
+  - four research targets.
+- gates: roadmaps ✓, ladder ✓, binder ✓, tests ✓, blueprint ✓ (0 page errors), hub: all gates green, no new red
+- next:
+  - wave 63: T-lad-record-local-uniqueness-forms (keeper), T-tool-ladder-dual-coverage (tactician), T-abs-curves-extend-item-one (closer, exclusive), T-pub-blueprint-dual-key (publisher);
+  - then planning runs to promote T-tool-ladder-lineref-near (wave 64), T-tac-dual-emitter-examples (wave 65) and T-tac-dual-rule-coverage (wave 66);
+  - then only the blocking list.
