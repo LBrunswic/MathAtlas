@@ -1453,3 +1453,29 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
   - wave 63: T-lad-record-local-uniqueness-forms (keeper), T-tool-ladder-dual-coverage (tactician), T-abs-curves-extend-item-one (closer, exclusive), T-pub-blueprint-dual-key (publisher);
   - then planning runs to promote T-tool-ladder-lineref-near (wave 64), T-tac-dual-emitter-examples (wave 65) and T-tac-dual-rule-coverage (wave 66);
   - then only the blocking list.
+
+## 2026-11-28 17:00 · wave of 4 · T-lad-record-local-uniqueness-forms, T-tool-ladder-dual-coverage, T-abs-curves-extend-item-one, T-pub-blueprint-dual-key
+- T-lad-record-local-uniqueness-forms (keeper): 9 entries, none declined.
+  - Thm 4.64 with local uniqueness and its _noArc form, at [globally_hyperbolic, tarentin], keyed local_uniqueness, slice_restart and frontier_stays_in. The trade form is named in a comment.
+  - Thm 4.82's two hstep iffs at is_causal, keyed slice_restart and one_sided_boundary. They are facts that hold whatever OQ-156 decides, so OQ-156 stays open.
+  - corresponding_compact's five sufficient conditions, with no `at`.
+  - 140 → 149 consequences, 63 keyed. Matrix byte-identical; I re-ran check, cmp and summary().
+  - One stale sentence corrected: the uniform forms' restart separation has been proved since bdc22114.
+- T-tool-ladder-dual-coverage (tooling): on a keyed ladder, check refuses a causality- or pair-sort node without `dual`. A ladder with no key stays valid. Output is byte-identical to HEAD's tool on the shipped ladder; the audit ran a 512-ladder differential. 3 breakages (53), 8 tests (147, no skip). The dual-key tests key every other node, which makes them stricter. Four stale passages of prose fixed. Audit clean. kb/0344, and kb/0341 extended.
+- T-abs-curves-extend-item-one (abstract, layer 1 prose, exclusive):
+  - CurvesExtend.lean:109–111, same three lines: item (1) holds given a time function, or on any T1, second countable space (Causality.exists_inextensible_of_t1_secondCountable). The audit agreed that the scaffold's gloss supports the image-containment reading.
+  - IsolatedLineConjoined.lean:47–48's gloss now covers the time reversal too.
+  - Constant dumps identical; about 160 modules rebuilt.
+  - Audit minor: an unbalanced parenthesis in the gloss. I fixed it with one character and rebuilt the leaf.
+  - kb/0345, kb/0346.
+- T-pub-blueprint-dual-key (publisher): each property panel has a "Time reversal" section (the lemma, its shape, the introduction link and "introduced by"), and no `dual` extra remains (24 → 0). A no-key ladder gives HEAD's DATA. Checked by its gate, which I re-ran.
+- For the planner, none needing a ruling:
+  - promote T-tool-ladder-lineref-near (its dependencies are done) and T-tac-dual-emitter-examples (its dependency T-tool-ladder-dual-coverage is done; exclusive in lean-causal);
+  - the keeper proposes T-abs-ers-4-64-local-uniqueness-witness (layer 1): a named instance of Causality.ers_theorem_4_64_of_localUniqueness on the timeline (no declaration instantiates the T2 form today), with a proof sketch from ErsNoArcWitness.data in its report;
+  - optional tools question: a gluing consequence's standing word does not say which space (X, Y or the gluing) it is on, which is why _of_t2Space carries no word;
+  - the closer's kb proposals are in 0345 and 0346.
+- ladder: 27 properties, 28 implications, 108 counterexamples, 149 consequences (63 naming an edge hypothesis, 12 without `at`), 7 edge hypotheses, 24 dual keys (coverage checked); 432/432 within a sort: 41 implied, 385 fails, 6 open
+- binders: ers-predictability 28 rows bound, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19 rows bound, layer 1 in Lean 16, layer 3 in Lean 0; sbierski-schwarzschild 30 rows bound, layer 1 in Lean 30, layer 3 in Lean 0
+- gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (147, no skip), fixtures ✓ (53), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
+- commits: 3c531c5d aaf6ec3e 00a6a026 a4276401 6d62da26 (ledgers: the recorded commit only; restate detect 0)
+- next: `wave` is empty, so rule 2: a planning run to promote T-tool-ladder-lineref-near and T-tac-dual-emitter-examples and to record the keeper's witness proposal
