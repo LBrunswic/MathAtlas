@@ -1580,3 +1580,26 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
   - four research targets.
 - gates: roadmaps ✓, ladder ✓, binder ✓, tests ✓, blueprint ✓ (0 page errors), hub: all gates green, no new red
 - next: wave 66: T-abs-ers-4-63-union-witness (closer), T-tool-ladder-standing-space (tactician)
+
+## 2026-11-28 19:41 · wave of 2 · T-abs-ers-4-63-union-witness, T-tool-ladder-standing-space
+- T-abs-ers-4-63-union-witness (abstract, layer 1): Causal.ErsWitnesses §8 instances Prop 4.63's two skeleton forms on the timelike line: the S Cauchy second-countable form and the T2 acausal form, timelikeLine_ers_prop_4_63_of_isAcausalOn.
+  - The helper ErsWitness.localDevelopmentUnion_clampAgree shows the union is ]-1, 1[, strictly larger than hloc's set.
+  - Shape-checked against each form: no hypothesis added or dropped. Constant dump 62 → 65, standard axioms.
+  - Audit minor: at this data the agreement is inert too (clampAgree holds on every open of ]-1, 1[), so the instances exercise neither the meeting's uniqueness nor the agreement filter. Their conclusion is what ErsNoArcWitness.data already proves. I added this to the SCOPE bullet and rebuilt.
+  - The auditor proved in a probe that U₂ = ℝ makes the filter bite: the union ]-1, 1[ is strictly inside U₁ ∩ U₂. That is a candidate for a stronger witness.
+  - README row added.
+- T-tool-ladder-standing-space (tooling): option (b), the convention stated in the schema docstring, with the code unchanged as a syntax tree.
+  - The standing stays a list of words, each a class on one or more of the spaces the edge hypotheses read, `under` saying which. A class on the gluing takes no word.
+  - Why no per-space form: nothing decides on the words, no edge hypothesis declares a space, and the vocabulary's implications have one premise each.
+  - 3 tests pin it (159, no skip). The audit compared HEAD's tool with the live one: check, matrix, dot, emit-lean and standing() of all 334 entries are unchanged.
+  - Audit minor: "one space" → "one or more", fixed. Optional publisher nit: the blueprint chip's "[CompactSpace M]" title on a no-`at` consequence.
+- For the planner, none needing a ruling:
+  - promote T-lad-cite-4-63-union-witness (its dependency is done). Its passages (ladder ~:4790–4792, ~:4811–4812, the ERS list ~:4469–4502) gain the two instance names. ers_prop_4_63 also runs inside both §7 instances.
+  - The planner adds the Witnesses sentence to the binder note of ersprop:PropLocUniqueness; the closer's REPORT has a draft.
+  - promote T-tac-dual-rule-coverage (its dependency is done).
+  - optional: a stronger Prop 4.63 witness with U₂ = ℝ, which exercises the agreement filter (the auditor's probe, campaign/T-abs-ers-4-63-union-witness/AUDIT-1.json).
+- ladder: 27 properties, 28 implications, 108 counterexamples, 149 consequences, 7 edge hypotheses, 24 dual keys; 432/432 within a sort: 41 implied, 385 fails, 6 open
+- binders: ers-predictability 28 rows bound, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19 rows bound, layer 1 in Lean 16, layer 3 in Lean 0; sbierski-schwarzschild 30 rows bound, layer 1 in Lean 30, layer 3 in Lean 0
+- gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (159, no skip), fixtures ✓ (54), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
+- commits: eec17652 f2026976 8e04492b (ledgers: the recorded commit only; restate detect 0)
+- next: `wave` is empty, so rule 2: a planning run to promote T-lad-cite-4-63-union-witness (with the binder sentence) and T-tac-dual-rule-coverage
