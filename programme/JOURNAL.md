@@ -1603,3 +1603,27 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (159, no skip), fixtures ✓ (54), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
 - commits: eec17652 f2026976 8e04492b (ledgers: the recorded commit only; restate detect 0)
 - next: `wave` is empty, so rule 2: a planning run to promote T-lad-cite-4-63-union-witness (with the binder sentence) and T-tac-dual-rule-coverage
+
+## 2026-11-28 20:00 · planning run · rule 2 after wave 66; 249 → 250 targets
+- Promoted to ready:
+  - T-lad-cite-4-63-union-witness (keeper). Its passages are pinned, and the call chain is checked: ers_prop_4_63 runs inside both §7 instances. Its comments must not claim that the agreement filter or the meeting's uniqueness is exercised.
+  - T-tac-dual-rule-coverage (tactician, lean-causal). Scope re-read and unchanged.
+- New planned: T-abs-ers-4-63-filter-witness (closer, optional, p12), a §9 at U₂ = ℝ:
+  - (a) the union is ]-1, 1[ ⊊ ℝ, and clampAgree fails on ℝ;
+  - (b) both skeleton forms at U₂ = ⊤;
+  - (c) a separation: every hypothesis of ers_theorem_4_64_of_localUniqueness holds except hstep, and its conclusion fails. Not probed yet; if it fails to discharge, (a) and (b) stand.
+  - It depends on T-tac-dual-rule-coverage, so two lake processes never run at once.
+- The binder note of ersprop:PropLocUniqueness (papers/ers-predictability) gains a Witnesses sentence: the four instances, the inertness caveat, the four two-point witnesses of Causal.ErsSCWitnesses, and the planned filter witness. binder.py status unchanged.
+- Dispatchable work that waits on no ruling:
+  - wave 67: T-lad-cite-4-63-union-witness, T-tac-dual-rule-coverage;
+  - wave 68: T-abs-ers-4-63-filter-witness;
+  - conditional follow-ups: rule-coverage findings, a §9 ladder citation, the binder note after wave 68.
+  - Then only rulings and holds remain:
+    - OQ-95/96;
+    - OQ-97;
+    - OQ-100;
+    - three needs-ruling targets with no OQ row;
+    - OQ-145 with lean-gx;
+    - four research targets and the T-lad-consequences umbrella.
+- gates: roadmaps ✓, ladder ✓, binder ✓ (status unchanged), tests ✓, blueprint ✓ (agree-binders ✓, 0 page errors), hub: all gates green, no new red
+- next: wave 67: T-lad-cite-4-63-union-witness (keeper), T-tac-dual-rule-coverage (tactician)
