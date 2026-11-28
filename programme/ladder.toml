@@ -17,7 +17,10 @@
 #                 space satisfies; absent: the ambient, i.e. it is one of ETT's spacetimes)
 # [[consequence]] at (an id or a list, read as a conjunction, of one sort), statement (one line),
 #                 witness, status; under (the witness's other hypotheses in words, ladder ids named as
-#                 such); standing
+#                 such); standing; edge_hypotheses (an id or a list of [[edge_hypothesis]] ids: those
+#                 the witness takes, concludes or refutes, the role said in `under`; with it `at` may
+#                 be absent, as on corresponding_compact's consequences, which belong to no node:
+#                 T-tool-ladder-edge-consequences, kb/0340, filled by T-lad-record-edge-consequences)
 # [[transfer]]    pair (a pair-sort id: C nested in C', C the narrower), property (a causality-sort
 #                 id), direction (to_narrower: C' has it, hence C; to_wider: C has it, hence C'),
 #                 narrower and wider (causality-sort ids asked besides of C and of C'), exactly one of
@@ -27,10 +30,11 @@
 #                 status; standing; note (T-tool-ladder-py-2). Two: rigid (every Level-B local model)
 #                 and curves_extend (every causality on a T1, second countable space)
 # [[edge_hypothesis]] id, lean, what; label; reads; note (T-tool-ladder-edge-hypotheses): a
-#                 localisation hypothesis that is no node. It classifies no pair, and an `under` names it
-#                 by id. Seven: five since T-lad-edge-hypotheses, past_boundary_chart since
-#                 T-lad-programme-properties, and corresponding_compact since T-lad-gluing-nodes;
-#                 the table before the implications
+#                 localisation hypothesis that is no node. It classifies no pair; a consequence names it
+#                 in edge_hypotheses (checked) and says in its `under`, by id and in words, how the
+#                 witness takes it (unchecked). Seven: five since T-lad-edge-hypotheses,
+#                 past_boundary_chart since T-lad-programme-properties, and corresponding_compact since
+#                 T-lad-gluing-nodes; the table before the implications
 #
 # status `seed`: the witness name exists, but its hypotheses have not been read against the entry;
 # the ladder-keeper reads them and turns it `checked` (or fixes `from`, `standing`, `under`).
@@ -69,7 +73,9 @@
 # All four are ambient, so the closure through them is exact on ETT's spacetimes. On a
 # [[consequence]] `under` keeps the witness's other hypotheses in words (a consequence chains nothing;
 # its separation words may move to `standing`, a later pass). An edge hypothesis among them is named
-# by its [[edge_hypothesis]] id, as a word, since T-lad-edge-hypotheses. A [[transfer]] with `under` is
+# by its [[edge_hypothesis]] id, as a word, since T-lad-edge-hypotheses, and since
+# T-lad-record-edge-consequences also in the consequence's edge_hypotheses key, where the citation is
+# positive (the key, unlike `under`, is checked). A [[transfer]] with `under` is
 # conditional: proved only under a condition in words, it is kept out of the contradiction check (a
 # counterexample need not meet the condition), so a conditional transfer is a [[transfer]], not a
 # [[consequence]] (T-tool-ladder-py-2; e.g. globally_hyperbolic along le_nested, with closed diamonds,
@@ -590,7 +596,9 @@
 #   consequences, its pair form, its failures, its sufficient conditions and the fact that A3 read as
 #   topology does not give it go in its note, as past_boundary_chart's theorem does. No label: ETT
 #   states no such property (prop:C_connexe is the pair form's row, and the step that needs the
-#   compactness is inside the proof of prop:Cauchy_point_min, ETT.tex:2303).
+#   compactness is inside the proof of prop:Cauchy_point_min, ETT.tex:2303). [Dated: this held until
+#   T-lad-record-edge-consequences, below, which records those consequences as entries with no `at`,
+#   in the key of T-tool-ladder-edge-consequences (e8f93c89).]
 # Edge hypotheses go from 6 to 7. No [[property]], [[implies]], [[fails]], [[consequence]], [[fact]],
 # [[transfer]] or [[open]] entry changes, and emit-lean reads no edge hypothesis, so neither
 # Causal/Ladder/Rules.lean nor Causal/Ladder/Test.lean would change. No binder names the id (the three
@@ -694,6 +702,53 @@
 # `dual` key, and three time-reversal consequences' called their witness the node's `dual` lemma for
 # this target; each now says it is the node's key. The schema in short lists the key. No entry is
 # added or removed, and no witness, `under`, `what`, `statement` or note changes.
+# After T-lad-record-edge-consequences (2026-11-28) still 432 of 432, the same 41, 385 and 6: the
+# matrix was saved before the edit and compared after it (byte-identical). It fills the
+# edge_hypotheses key of T-tool-ladder-edge-consequences (e8f93c89; kb/0340), which records that a
+# consequence's witness takes, concludes or refutes an edge hypothesis: the link, not the role, which
+# `under` says.
+# * 45 consequences gain the key beside their `at`: every entry whose `under` cited an edge id as a
+#   word, each read against its witness's signature in tools/ladder.py's source index, with no build.
+#   A citation is keyed when the witness's statement holds the edge hypothesis's Lean definition, up
+#   to unfolding: SliceRestart inline in the hstep of
+#   Causal.Causality.ers_theorem_4_82_of_oneSidedBoundary; the fields step, stay and localUniq of
+#   Causal.Causality.RestartsIn (Thm 4.75); Causal.Causality.FutureBoundaryChart, which is
+#   C.dual.PastBoundaryChart; Causal.Causality.HasChronalNeighbour at one frontier point, the right
+#   side of Causal.Causality.futureBoundary_union_pastBoundary_nonempty_iff. Keyed: slice_restart 29,
+#   frontier_stays_in 20, local_uniqueness 6, one_sided_boundary 11, chronal_neighbour_at_boundary 6,
+#   past_boundary_chart 6.
+# * 35 citations are left unkeyed. 17 are negative: "no frontier_stays_in" in the nine Thm 4.82
+#   entries that locate the restart in all of the development (9), and "Prop 4.63 asks neither
+#   slice_restart nor frontier_stays_in" in Prop 4.63's four (4 + 4). 18 are local_uniqueness's
+#   existential: the witnesses of Thm 4.64, Rem 4.67, Cors 4.68, 4.69, 4.71, 4.73, Thms 4.79, 4.80 and
+#   the two 4.82 forms through Thm 4.64 take hlocal, ∃ V, IsCommonDevelopment …, not
+#   Causal.Causality.LocalUniqueness. Prop 4.63 derives hlocal from it under Thm 4.64's other
+#   hypotheses, in another theorem (Causal.Causality.ers_theorem_4_64_of_localUniqueness and its
+#   Cauchy forms, named in the ERS block's comment, no entry), so the key would claim a link that
+#   these witnesses do not carry.
+# * past_boundary_chart's key goes on its six entries, each refuting the chart or its time reversal
+#   (kb/0340: the key records the link, not its direction), and on two new entries at
+#   [globally_hyperbolic, tarentin], the instance checks
+#   Causal.Causality.GloballyHyperbolic.not_flrwTypeA_of_pastBoundaryChart and
+#   Causal.Causality.GloballyHyperbolic.not_flrwTypeB_of_pastBoundaryChart, read as consequences:
+#   they are the only entries that take the chart as a hypothesis (a chart forces ¬(A), resp. ¬(B)),
+#   the contrapositives of (A) alone and (B) alone.
+# * corresponding_compact's consequences become seven entries with no `at`, in a block of their own
+#   before the transfers: the proper-map form, C closed and H closed on the X side, the non-Hausdorff
+#   points closed with the property on both sides, the two family forms and the connectedness step of
+#   prop:Cauchy_point_min. Their standing T2 is of the glued spaces, said in `under` (a gluing
+#   consequence has no M). The forms, the pair form, the failures and the sufficient conditions stay
+#   in the note, whose list of consequences is shortened to a pointer.
+# * Passages brought up to date: past_boundary_chart's note (eight keyed consequences, two corollaries
+#   for an extension, the instance checks now entries), corresponding_compact's note (its consequences
+#   are entries), the [[edge_hypothesis]] table's comment, the schema in short and the `under`
+#   paragraph above, the closed-ambient block's instance-check bullet, the Thm 1.5 block's opening and
+#   the ERS block's hlocal bullet. T-lad-gluing-nodes' paragraph above is history, dated in brackets.
+# Consequences go from 131 to 140, 54 of them with the key (summary()'s edge_consequences), 7 with no
+# `at`. No [[property]], [[implies]], [[fails]], [[fact]], [[transfer]], [[open]] or
+# [[edge_hypothesis]] entry is added or removed, and no witness, `at`, `under` or `statement` of an
+# existing entry changes. matrix, emit-lean and dot read no consequence, so no pair moves and neither
+# Causal/Ladder/Rules.lean nor Causal/Ladder/Test.lean would change.
 #
 # Three sorts of property (T-lad-cbg-geometry-nodes, T-lad-nested-nodes, 2026-11-20); `pair` is
 # described after `geometry`. A property of sort `causality` (the default: no `sort` field) has a Lean
@@ -1626,10 +1681,14 @@ dual = "Causal.Causality.dual_inextensibleNestedOn_iff"
 # of the nodes (DEC-159, DEC-162, DEC-166 (b)). Each is a Lean definition that is not a predicate on
 # one causality alone: it takes further parameters (an open set, a surface, a region, a location, the
 # solutions), takes no causality, or is asked at the frontier points of one open set only. So it
-# classifies no pair, and matrix and emit-lean ignore the table. A consequence that takes one names
-# its id as a word in its `under`. The `under` gives the id, then the Lean name with the parameters at
-# which the witness takes it, and the binder (hstep, hstay, hloc, honesided, hchr). check() does not
-# read `under`. tools/binder.py accepts the ids as localisation, open_localisation and proves ids.
+# classifies no pair, and matrix and emit-lean ignore the table. A consequence whose witness takes
+# one, concludes it or refutes it names its id in edge_hypotheses, which check() resolves
+# (T-tool-ladder-edge-consequences, kb/0340; filled entry by entry by T-lad-record-edge-consequences,
+# 2026-11-28, never where `under` cites the id negatively). Its `under` says how, in words: the id,
+# then the Lean name with the parameters at which the witness takes it, and the binder (hstep, hstay,
+# hloc, honesided, hchr, h). check() does not read `under`, nor compare it with the key. A
+# consequence of edge hypotheses alone has no `at`: corresponding_compact's (their block, before the
+# transfers). tools/binder.py accepts the ids as localisation, open_localisation and proves ids.
 # `lean` is the definition. `reads` is what it is a hypothesis on, read off its binders. `what` is its
 # body, read from the source with no build on 2026-11-27 (Causal/ErsUniqueness.lean;
 # Causal/ErsUnions.lean; Causal/LadderLocal.lean; Causal/LocateExtension.lean); every name
@@ -1700,7 +1759,7 @@ id = "past_boundary_chart"
 lean = "Causal.Causality.PastBoundaryChart"
 reads = "a causality C, two opens W (Sbierski's ι(M)) and Ũ (the chart) of M, and a point p of M (the past boundary point)"
 what = "C.PastBoundaryChart W Ũ p is Nonempty (C.PastBoundaryChartData W Ũ p), data with six fields: (i) p ∈ Ũ and p ∉ W; (ii) an open inside V ≤ W ⊓ Ũ (Sbierski's Ũ_>); (iii) V future-closed in Ũ, ∀ x ∈ V, I⁺(x, Ũ) ⊆ I⁺(x, V) ((2.4) reversed, in relation form); (iv) a chronal curve γ̃ of Ũ over [0, 1] with γ̃ 0 = p and γ̃ t ∈ V for t ∈ (0, 1]; (v) s₀ ∈ (0, 1) with closure (I⁺(p, Ũ) ∩ I⁻(γ̃ s₀, Ũ)) compact and inside Ũ; (vi) for every compact K ⊆ Ũ, a chronal curve σ of Ũ over [0, 1] with σ 0 ∉ W, σ t ∈ V ∖ K for t ∈ (0, 1], and γ̃ 1 ≪_Ũ σ 1"
-note = "Sbierski 2312.07443 Prop 2.1 (1711.11380 Prop 2.2: a local boundary chart with sandwiched cones) read for the past boundary, with (4.1) and the two vertical curves of §4.1, read causally (kb/0001: Sbierski's M̃ is M, ι(M) the open W). The cone sandwich, the Lipschitz graph and (4.1) enter only through fields (iii)–(vi). Its time reversal is Causal.Causality.FutureBoundaryChart C W Ũ p (Causal/FlrwType.lean), defined as C.dual.PastBoundaryChart W Ũ p (Prop 2.1 as printed); it has no id of its own. No entry takes the chart as a hypothesis: the theorem that uses it refutes it. That theorem is Causal.Causality.not_pastBoundaryChart_of_flrwType. On a T2, second countable M, take an open W, causally arc-connected and future one-connected as a spacetime, with ≤_W antisymmetric. Suppose (A) the chronological future in W of every past-inextensible chronal curve of W is W, and (B) every I⁻(x, W), x ∈ W, contains a Cauchy surface of W. Then W has a past boundary chart at no point: ¬ C.PastBoundaryChart W Ũ p for every Ũ and p. Its time reversal is Causal.Causality.not_futureBoundaryChart_of_flrwType. Neither is an entry: their hypotheses at W are not nodes, and at W = M the theorem is empty, since no point lies off M. Their ladder form is the corollary for an extension, Causal.IsSpacetimeExtension.not_pastBoundaryChart_of_flrwType. It is the consequence at causally_arc_connected, future_one_connected and is_causal of the extension's source, and its `under` names this id. The predicate is inhabited: Causal.minkowski_pastBoundaryChart (Causal/Model/MinkowskiPastBoundaryChart.lean) gives a chart of the half-space W = {t > 0} of 𝐌^{1+n}, n ≥ 1 (Causal.minkowskiPosHalfSpace), with Ũ = (−1, 1) × B(0, 1/10) (Causal.minkowskiChartBox), at p = 0. It instantiates the definition as it stands, with no restatement. So the theorem is not vacuous, and the condition of T-abs-flrw-type's AUDIT-1 (finding 1), to record the chart only once an instance lands, is met. On that W every other hypothesis of the theorem holds, and (A) and (B) both fail (Causal.minkowski_posHalfSpace_flrwType_check). The theorem applied without restatement, Causal.minkowski_posHalfSpace_not_flrwTypeA_and_B, gives ¬((A) ∧ (B)). So the instance does not show that (A) or (B) is needed alone, and no model whose ≤ is closed and antisymmetric can (Causal/FlrwTypeClosedAmbient.lean, T-abs-flrw-type-closed-ambient, a2671ebc). In such an ambient each of (A), (B) alone excludes a chart, with no future one-connectedness: (A) on a T2 space (Causal.Causality.not_pastBoundaryChart_of_flrwTypeA_of_isClosed_le), and (B) on a T2, second countable space with W causally arc-connected (Causal.Causality.not_pastBoundaryChart_of_flrwTypeB_of_isClosed_le). By their local forms (Causal.Causality.not_pastBoundaryChart_of_flrwTypeA_of_closedIn, Causal.Causality.not_pastBoundaryChart_of_flrwTypeB_of_closedIn) it is enough that ≤_U be closed in U × U and antisymmetric for one open U containing W and Ũ. So a model separating (A) from (B) among the theorem's other hypotheses (T2, second countable, W causally arc-connected), in either direction, needs an ambient whose ≤_U is not closed or not antisymmetric for every such U. On the half-space each of (A), (B) fails alone (Causal.minkowski_posHalfSpace_not_flrwTypeA, Causal.minkowski_posHalfSpace_not_flrwTypeB), which the instance checks Causal.Causality.GloballyHyperbolic.not_flrwTypeA_of_pastBoundaryChart and Causal.Causality.GloballyHyperbolic.not_flrwTypeB_of_pastBoundaryChart re-derive. Their globally hyperbolic forms, Causal.Causality.GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeA (T2) and Causal.Causality.GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeB (T2, second countable, W causally arc-connected), are two consequences at [globally_hyperbolic, tarentin] whose `under` names this id (T-lad-meets-cauchy-refresh). Neither proof uses field (iii) or the last conjunct of (vi), γ̃ 1 ≪_Ũ σ 1. That is evidence for OQ-159, not an answer: Causal.timelikeLine_not_pastBoundaryChart uses (iii) in a closed causal ambient. There is no chart for n = 0 (Causal.minkowski_zero_not_pastBoundaryChart), nor on the timelike line (Causal.timelikeLine_not_pastBoundaryChart, Causal/FlrwType.lean): one dimension leaves no room for field (vi). OQ-159 (registers/DECISIONS.md:387, OPEN, no target blocked) asks whether the six fields are the ETT notion of record, or whether they should be weakened as the proof allows: it uses (vi) at one compact set only, the closure of (v)'s diamond. This entry records the Lean definition as it stands and decides nothing; a ruling that changes the definition changes only `what`. The row says 'no instance is built yet'. That was true when it was written and has been stale since 6c1b6dba; the register is append-only, so the instance is recorded here. Layer 3: Minkowski space as above. For C⁰ metrics it is T-loc-c0-past-boundary-chart (planned, behind T-loc-c0-metric-causality), whose field (iii) goes through Causal.Causality.Iplus_subset_inside_of_boundaryChart (Causal/BoundaryChartCauchy.lean). tools/roadmap.py's ladder_ids reads [[property]] ids only, so the two localisation targets keep provides = [] and may cite this id in their evidence; tools/binder.py accepts it. ETT states no such chart, and 2312.07443 is not ledgered: no label."
+note = "Sbierski 2312.07443 Prop 2.1 (1711.11380 Prop 2.2: a local boundary chart with sandwiched cones) read for the past boundary, with (4.1) and the two vertical curves of §4.1, read causally (kb/0001: Sbierski's M̃ is M, ι(M) the open W). The cone sandwich, the Lipschitz graph and (4.1) enter only through fields (iii)–(vi). Its time reversal is Causal.Causality.FutureBoundaryChart C W Ũ p (Causal/FlrwType.lean), defined as C.dual.PastBoundaryChart W Ũ p (Prop 2.1 as printed); it has no id of its own. The theorem that uses the chart refutes it: Causal.Causality.not_pastBoundaryChart_of_flrwType. On a T2, second countable M, take an open W, causally arc-connected and future one-connected as a spacetime, with ≤_W antisymmetric. Suppose (A) the chronological future in W of every past-inextensible chronal curve of W is W, and (B) every I⁻(x, W), x ∈ W, contains a Cauchy surface of W. Then W has a past boundary chart at no point: ¬ C.PastBoundaryChart W Ũ p for every Ũ and p. Its time reversal is Causal.Causality.not_futureBoundaryChart_of_flrwType. Neither is an entry: their hypotheses at W are not nodes, and at W = M the theorem is empty, since no point lies off M. Their ladder forms are the corollaries for an extension, Causal.IsSpacetimeExtension.not_pastBoundaryChart_of_flrwType and its time reversal Causal.IsSpacetimeExtension.not_futureBoundaryChart_of_flrwType, two consequences at causally_arc_connected, future_one_connected and is_causal of the extension's source. The predicate is inhabited: Causal.minkowski_pastBoundaryChart (Causal/Model/MinkowskiPastBoundaryChart.lean) gives a chart of the half-space W = {t > 0} of 𝐌^{1+n}, n ≥ 1 (Causal.minkowskiPosHalfSpace), with Ũ = (−1, 1) × B(0, 1/10) (Causal.minkowskiChartBox), at p = 0. It instantiates the definition as it stands, with no restatement. So the theorem is not vacuous, and the condition of T-abs-flrw-type's AUDIT-1 (finding 1), to record the chart only once an instance lands, is met. On that W every other hypothesis of the theorem holds, and (A) and (B) both fail (Causal.minkowski_posHalfSpace_flrwType_check). The theorem applied without restatement, Causal.minkowski_posHalfSpace_not_flrwTypeA_and_B, gives ¬((A) ∧ (B)). So the instance does not show that (A) or (B) is needed alone, and no model whose ≤ is closed and antisymmetric can (Causal/FlrwTypeClosedAmbient.lean, T-abs-flrw-type-closed-ambient, a2671ebc). In such an ambient each of (A), (B) alone excludes a chart, with no future one-connectedness: (A) on a T2 space (Causal.Causality.not_pastBoundaryChart_of_flrwTypeA_of_isClosed_le), and (B) on a T2, second countable space with W causally arc-connected (Causal.Causality.not_pastBoundaryChart_of_flrwTypeB_of_isClosed_le). By their local forms (Causal.Causality.not_pastBoundaryChart_of_flrwTypeA_of_closedIn, Causal.Causality.not_pastBoundaryChart_of_flrwTypeB_of_closedIn) it is enough that ≤_U be closed in U × U and antisymmetric for one open U containing W and Ũ. So a model separating (A) from (B) among the theorem's other hypotheses (T2, second countable, W causally arc-connected), in either direction, needs an ambient whose ≤_U is not closed or not antisymmetric for every such U. On the half-space each of (A), (B) fails alone (Causal.minkowski_posHalfSpace_not_flrwTypeA, Causal.minkowski_posHalfSpace_not_flrwTypeB), which the instance checks Causal.Causality.GloballyHyperbolic.not_flrwTypeA_of_pastBoundaryChart and Causal.Causality.GloballyHyperbolic.not_flrwTypeB_of_pastBoundaryChart re-derive. Their globally hyperbolic forms, Causal.Causality.GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeA (T2) and Causal.Causality.GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeB (T2, second countable, W causally arc-connected), and their time reversals Causal.Causality.GloballyHyperbolic.not_futureBoundaryChart_of_flrwTypeA and Causal.Causality.GloballyHyperbolic.not_futureBoundaryChart_of_flrwTypeB, are four consequences at [globally_hyperbolic, tarentin]. The instance checks, their contrapositives for (A) and (B), are two more there, and the only entries that take the chart as a hypothesis: on a globally hyperbolic, tarentin T2 spacetime a chart forces (A) to fail, and (B) when W is causally arc-connected and M second countable. The eight consequences name this id in edge_hypotheses (T-lad-record-edge-consequences): six refute the chart or its time reversal and two take it, since the key records the link, not its direction (kb/0340). Neither proof uses field (iii) or the last conjunct of (vi), γ̃ 1 ≪_Ũ σ 1. That is evidence for OQ-159, not an answer: Causal.timelikeLine_not_pastBoundaryChart uses (iii) in a closed causal ambient. There is no chart for n = 0 (Causal.minkowski_zero_not_pastBoundaryChart), nor on the timelike line (Causal.timelikeLine_not_pastBoundaryChart, Causal/FlrwType.lean): one dimension leaves no room for field (vi). OQ-159 (registers/DECISIONS.md:387, OPEN, no target blocked) asks whether the six fields are the ETT notion of record, or whether they should be weakened as the proof allows: it uses (vi) at one compact set only, the closure of (v)'s diamond. This entry records the Lean definition as it stands and decides nothing; a ruling that changes the definition changes only `what`. The row says 'no instance is built yet'. That was true when it was written and has been stale since 6c1b6dba; the register is append-only, so the instance is recorded here. Layer 3: Minkowski space as above. For C⁰ metrics it is T-loc-c0-past-boundary-chart (planned, behind T-loc-c0-metric-causality), whose field (iii) goes through Causal.Causality.Iplus_subset_inside_of_boundaryChart (Causal/BoundaryChartCauchy.lean). tools/roadmap.py's ladder_ids reads [[property]] ids only, so the two localisation targets keep provides = [] and may cite this id in their evidence; tools/binder.py accepts it. ETT states no such chart, and 2312.07443 is not ledgered: no label."
 
 # The local compactness of corresponding points (T-lad-gluing-nodes, 2026-11-28; the table's comment).
 # DEC-160 (OQ-40, registers/DECISIONS.md:171): of Chruściel 1112.5779 Lemma 3.3's "H is closed", keep
@@ -1716,7 +1775,7 @@ id = "corresponding_compact"
 lean = "Causal.Gluing.CorrespondingCompact"
 reads = "a gluing datum, two maps j₁ : W → X and j₂ : W → Y into topological spaces X and Y (open embeddings in the theorems that read the gluing); no causality"
 what = "CorrespondingCompact j₁ j₂ is ∀ x ∈ frontier (range j₁), ∃ V ∈ 𝓝 x, ∃ K : Set Y, IsCompact K ∧ ∀ x' ∈ V, ∀ y, IsCorrespondingBoundaryPair j₁ j₂ x' y → y ∈ K: every boundary point x of j₁(W) in X has a neighbourhood V and a compact K ⊆ Y holding every point y of ∂ j₂(W) that corresponds to a point x' of V (Sbierski 1309.7591 Def 3.5, Causal.Gluing.IsCorrespondingBoundaryPair: x' ∈ ∂ j₁(W), y ∈ ∂ j₂(W), and all neighbourhoods V ∋ x', V' ∋ y have a w with j₁ w ∈ V and j₂ w ∈ V'). As the points of ∂ j₁(W) converge in X, their corresponding points cannot escape every compact set of Y. It is the X-side property (Chruściel's M₁); the Y side is CorrespondingCompact j₂ j₁. Pure topology"
-note = "DEC-160 (OQ-40) makes this compactness a ladder localisation property. Its Lean definition is a predicate on a gluing datum with no causality, so it fits none of the sorts causality, geometry and pair; it is an edge hypothesis, as one_sided_boundary is, and classifies no pair. Its consequences are recorded here and not as [[consequence]] entries, since a consequence's `at` names nodes and this id belongs to none. Forms. It is Iff.rfl to the inline hypothesis of Causal.Gluing.isClosed_nonHausdorffLeft_of_isCompact (Causal.Gluing.correspondingCompact_iff). The restriction to boundary points is cosmetic: it holds at every point of X (Causal.Gluing.correspondingCompact_iff_forall). It makes the projection of the corresponding pairs onto X a proper map, with no hypothesis (Causal.Gluing.CorrespondingCompact.isProperMap), and is equivalent to that properness when X is weakly locally compact (Causal.Gluing.correspondingCompact_iff_isProperMap). The pair form beside it needs no hypothesis at all: the corresponding pairs are closed in X × Y for any spaces and maps (Causal.Gluing.isClosed_correspondingPairs, ETT prop:C_connexe's second half). The compact form. Under the property a closed set of corresponding pairs projects to a closed set of X (Causal.Gluing.CorrespondingCompact.isClosed_image_fst), so Sbierski's C is closed (Causal.Gluing.isClosed_correspondingLeft_of_correspondingCompact). For X, Y T2 and j₁, j₂ open embeddings, Chruściel's H is closed (Causal.Gluing.isClosed_nonHausdorffLeft_of_correspondingCompact); DEC-160's two forms in one statement are Causal.Gluing.isClosed_correspondingPairs_and_nonHausdorffLeft. With the property on both sides (for j₁, j₂ and for j₂, j₁), the non-Hausdorff points of the gluing are closed in the gluing (Causal.Gluing.isClosed_nonHausdorffPoints_of_correspondingCompact, through the Y-side H, Causal.Gluing.preimage_ι₂_nonHausdorffPoints). For a family gluing, the non-Hausdorff points seen in M i are closed when every pair (i, j) has the property and the boundaries are locally finite (Causal.CBG.FamilyGlueData.isClosed_preimage_ι_nonHausdorffPoints), or the pieces finitely many (Causal.CBG.FamilyGlueData.isClosed_preimage_ι_nonHausdorffPoints_of_finite). The connectedness step of ETT's proof of prop:Cauchy_point_min (ETT.tex:2303, through prop:C_connexe) holds under it: with C open in ∂ j₁(W), a preconnected subset of ∂ j₁(W) meeting C lies in C (Causal.Gluing.CorrespondingCompact.subset_correspondingLeft_of_isPreconnected). Without it the step fails as topology with both halves of prop:C_connexe holding (Causal.Gluing.expGluing_not_subset_correspondingLeft). That is the ETT ledger's finding at prop:C_connexe (papers/ett/ledger/LEDGER.md: the step needs the partners kept in a compact set), whose conclusion holds in the CBG setting by another route (Causal.CBG.IsCorrPair.exists_corresponds_of_le, with the compact J⁺(ψ S) ∩ J⁻(p₀')). Where it fails. On the exponential gluing (j₁ (a, c) = (a, eᶜ), j₂ (a, c) = (a, c) on (0, ∞) × ℝ, into two copies of ℝ²) the point corresponding to (0, b) is (0, log b), which escapes as b → 0⁺: the property fails (Causal.Gluing.not_correspondingCompact_expGluing), H is not closed (Causal.Gluing.not_isClosed_nonHausdorffLeft_expGluing), nor are the gluing's non-Hausdorff points (Causal.Gluing.not_isClosed_nonHausdorffPoints_expGluing), while the pairs are closed (all three in Causal.Gluing.expGluing_witness). There the Y-side property holds (Causal.Gluing.correspondingCompact_expGluing_swap), so neither side implies the other. On the shear gluing (j₁ (a, c) = (a, a c)) the origin corresponds to every point of {0} × ℝ: the property fails (Causal.Gluing.not_correspondingCompact_shearGluing) and H, the origin, is closed (Causal.Gluing.isClosed_nonHausdorffLeft_shearGluing; both in Causal.Gluing.shearGluing_witness). So the property is strictly stronger than the closedness of H, and the compact form's converse fails. It holds with a corresponding pair on the line with two origins (Causal.Gluing.correspondingCompact_lineTwoOrigins), whose non-Hausdorff points are therefore closed (Causal.Gluing.isClosed_nonHausdorffPoints_lineTwoOrigins). Sufficient conditions: no corresponding pair (Causal.Gluing.correspondingCompact_of_forall_not); ∂ j₂(W) compact (Causal.Gluing.correspondingCompact_of_isCompact_frontier); Y compact (Causal.Gluing.correspondingCompact_of_compactSpace); on a locally compact X, near every point of the closure of C the corresponding points are the values of a map continuous there (Causal.Gluing.correspondingCompact_of_continuousOn); a Hausdorff gluing along open embeddings (Causal.Gluing.correspondingCompact_of_t2Space). A3 read as topology does not give it: on the exponential gluing the corresponding points are, near every point of C itself, the values of the continuous map (a, b) ↦ (a, log b), and the property fails at (0, 0), a point of closure C ∖ C (Causal.Gluing.expGluing_continuous_extension_witness). So an extension at corresponding points, the shape of Sbierski's Lemma 3.8 and of the geometry node germ_extension (A3, Causal.CBG.LocalModel.GermExtFuture), does not imply the property as topology; whether A3 gives it in the CBG setting is not in Lean (the docstring of correspondingCompact_of_continuousOn). The two other facts OQ-40 asked about stay out of the ladder under DEC-160: uniqueness of the corresponding point and openness of C in ∂U fail for a bare gluing (Causal.Gluing.shearGluing_not_unique, Causal.Gluing.shearGluing_not_isOpen_in_frontier), and in the CBG setting they are derived from causal properties and A3 (Causal.CBG.IsCorrPair.eq_of_corresponds, Causal.CBG.CGHDData.isOpen_correspondingSet), as papers/sbierski-mghd's binder records. No binder names this id: Sbierski's MGHD argument uses the pair criterion (Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair), not H closed. No label: ETT states no such property, prop:C_connexe is the pair form's row, and the step that needs the compactness is inside a proof. Layer 3: no model supplies it in Lean and no localisation target is planned for it."
+note = "DEC-160 (OQ-40) makes this compactness a ladder localisation property. Its Lean definition is a predicate on a gluing datum with no causality, so it fits none of the sorts causality, geometry and pair; it is an edge hypothesis, as one_sided_boundary is, and classifies no pair. Its consequences are [[consequence]] entries with no `at`, since this id belongs to no node, each naming it in edge_hypotheses (T-lad-record-edge-consequences; their block, before the transfers): the proper-map form, C closed, H closed, the non-Hausdorff points closed with the property on both sides, the two family forms and the connectedness step of prop:Cauchy_point_min. This note keeps the rest. Forms. It is Iff.rfl to the inline hypothesis of Causal.Gluing.isClosed_nonHausdorffLeft_of_isCompact (Causal.Gluing.correspondingCompact_iff). The restriction to boundary points is cosmetic: it holds at every point of X (Causal.Gluing.correspondingCompact_iff_forall). It is equivalent to the properness of the projection of the corresponding pairs onto X when X is weakly locally compact (Causal.Gluing.correspondingCompact_iff_isProperMap), the direction from the property, with no hypothesis, being an entry. The pair form beside it needs no hypothesis at all: the corresponding pairs are closed in X × Y for any spaces and maps (Causal.Gluing.isClosed_correspondingPairs, ETT prop:C_connexe's second half). The compact form is in the entries. C is closed through Causal.Gluing.CorrespondingCompact.isClosed_image_fst (a closed set of corresponding pairs projects to a closed set of X); DEC-160's two forms in one statement are Causal.Gluing.isClosed_correspondingPairs_and_nonHausdorffLeft; the both-sides form goes through the Y-side H (Causal.Gluing.preimage_ι₂_nonHausdorffPoints); the connectedness step is the one in ETT's proof of prop:Cauchy_point_min (ETT.tex:2303, through prop:C_connexe). Without the property the step fails as topology with both halves of prop:C_connexe holding (Causal.Gluing.expGluing_not_subset_correspondingLeft). That is the ETT ledger's finding at prop:C_connexe (papers/ett/ledger/LEDGER.md: the step needs the partners kept in a compact set), whose conclusion holds in the CBG setting by another route (Causal.CBG.IsCorrPair.exists_corresponds_of_le, with the compact J⁺(ψ S) ∩ J⁻(p₀')). Where it fails. On the exponential gluing (j₁ (a, c) = (a, eᶜ), j₂ (a, c) = (a, c) on (0, ∞) × ℝ, into two copies of ℝ²) the point corresponding to (0, b) is (0, log b), which escapes as b → 0⁺: the property fails (Causal.Gluing.not_correspondingCompact_expGluing), H is not closed (Causal.Gluing.not_isClosed_nonHausdorffLeft_expGluing), nor are the gluing's non-Hausdorff points (Causal.Gluing.not_isClosed_nonHausdorffPoints_expGluing), while the pairs are closed (all three in Causal.Gluing.expGluing_witness). There the Y-side property holds (Causal.Gluing.correspondingCompact_expGluing_swap), so neither side implies the other. On the shear gluing (j₁ (a, c) = (a, a c)) the origin corresponds to every point of {0} × ℝ: the property fails (Causal.Gluing.not_correspondingCompact_shearGluing) and H, the origin, is closed (Causal.Gluing.isClosed_nonHausdorffLeft_shearGluing; both in Causal.Gluing.shearGluing_witness). So the property is strictly stronger than the closedness of H, and the compact form's converse fails. It holds with a corresponding pair on the line with two origins (Causal.Gluing.correspondingCompact_lineTwoOrigins), whose non-Hausdorff points are therefore closed (Causal.Gluing.isClosed_nonHausdorffPoints_lineTwoOrigins). Sufficient conditions: no corresponding pair (Causal.Gluing.correspondingCompact_of_forall_not); ∂ j₂(W) compact (Causal.Gluing.correspondingCompact_of_isCompact_frontier); Y compact (Causal.Gluing.correspondingCompact_of_compactSpace); on a locally compact X, near every point of the closure of C the corresponding points are the values of a map continuous there (Causal.Gluing.correspondingCompact_of_continuousOn); a Hausdorff gluing along open embeddings (Causal.Gluing.correspondingCompact_of_t2Space). A3 read as topology does not give it: on the exponential gluing the corresponding points are, near every point of C itself, the values of the continuous map (a, b) ↦ (a, log b), and the property fails at (0, 0), a point of closure C ∖ C (Causal.Gluing.expGluing_continuous_extension_witness). So an extension at corresponding points, the shape of Sbierski's Lemma 3.8 and of the geometry node germ_extension (A3, Causal.CBG.LocalModel.GermExtFuture), does not imply the property as topology; whether A3 gives it in the CBG setting is not in Lean (the docstring of correspondingCompact_of_continuousOn). The two other facts OQ-40 asked about stay out of the ladder under DEC-160: uniqueness of the corresponding point and openness of C in ∂U fail for a bare gluing (Causal.Gluing.shearGluing_not_unique, Causal.Gluing.shearGluing_not_isOpen_in_frontier), and in the CBG setting they are derived from causal properties and A3 (Causal.CBG.IsCorrPair.eq_of_corresponds, Causal.CBG.CGHDData.isOpen_correspondingSet), as papers/sbierski-mghd's binder records. No binder names this id: Sbierski's MGHD argument uses the pair criterion (Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair), not H closed. No label: ETT states no such property, prop:C_connexe is the pair form's row, and the step that needs the compactness is inside a proof. Layer 3: no model supplies it in Lean and no localisation target is planned for it."
 
 # ------------------------------------------------------------------ implications
 
@@ -4219,6 +4278,7 @@ status = "checked"
 # hypothesis and the words describing it are unchanged.
 [[consequence]]
 at = "is_causal"
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton: a maximal development U₁ = dom i₁ whose boundary off closure S is one-sided contains, under the restart, every development: dom i ⊆ U₁ for every i"
 witness = "Causal.Causality.ers_theorem_4_82_of_oneSidedBoundary"
 under = "developments (dom i, cau i), each with S ⊆ dom i and dom i preconnected, s₀ ∈ S, U₁ = dom i₁ maximal among them; is_causal of each cau i on its dom i (ladder node, read on the development: hcaus); S splits each dom i (every point in J⁺_{dom i}(S) ∪ J⁻_{dom i}(S)); J⁺_{dom i}(x), J⁻_{dom i}(x) relatively closed in dom i; the slabs J∓_{dom i}(q) ∩ J±_{dom i}(S) compact; closure S ∩ dom i ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): OneSidedBoundary U₁ (closure S), i.e. Causal.Causality.OneSidedBoundary (dom i₁) (closure S), every frontier point of U₁ off closure S having arbitrarily small neighbourhoods V with V ∩ U₁ preconnected ((4.83)'s topological content); slice_restart, an edge hypothesis and no node (DEC-162), as the restart hstep (Causal.Causality.SliceRestart definitionally: at each frontier point p ∈ dom i of the component of U₁ ∩ dom i through s₀ at which that frontier is spacelike, a neighbourhood V ⊆ dom i of p with V ∩ U₁ inside the component gives a development strictly larger than U₁); no frontier_stays_in (the restart is located in all of dom i)"
@@ -4250,6 +4310,12 @@ status = "checked"
 #   Causal.Causality.LocalUniqueness, and Prop 4.63 gives hlocal from it
 #   (Causal.Causality.ers_theorem_4_64_of_localUniqueness). Since T-lad-edge-hypotheses the `under`s
 #   name it so, with no pointer to T-lad-development-nodes, which keeps the form for data (a node).
+#   An entry whose witness takes hlocal only does not name local_uniqueness in edge_hypotheses
+#   (T-lad-record-edge-consequences): the witness does not take Causal.Causality.LocalUniqueness, and
+#   the derivation is another theorem. The entries whose witness takes it proper name it: Prop 4.63's
+#   and Thm 4.75's (the field localUniq of Causal.Causality.RestartsIn). Nor do the ids go on an entry
+#   whose `under` says "no frontier_stays_in" (the 4.82 forms that locate the restart in all of the
+#   development) or "asks neither slice_restart nor frontier_stays_in" (Prop 4.63's).
 # * Second countable forms. A `…_secondCountable` form that only drops binders (the
 #   through-hypotheses, Minkowski's hmext, or a hsplit derived from a Cauchy hypothesis the original
 #   already has) is the entry's witness, standing ["T2", "second_countable"]. On the ambient it is the
@@ -4396,6 +4462,7 @@ status = "checked"
 # V ⊆ dom i ∧ V ∩ dom i₁ ⊆ Aᵢ) → ∃ j, dom i₁ < dom j.
 [[consequence]]
 at = "is_causal"
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton, the restart written as slice_restart: a maximal development U₁ = dom i₁ whose boundary off closure S is one-sided contains every development: dom i ⊆ U₁ for every i"
 witness = "Causal.Causality.ers_theorem_4_82_of_sliceRestart"
 under = "developments (dom i, cau i), each with S ⊆ dom i and dom i preconnected, s₀ ∈ S, U₁ = dom i₁ maximal among them; is_causal of each cau i on its dom i (ladder node, read on the development: hcaus); S splits each dom i (Causal.Causality.SplitBy (dom i) S); J⁺_{dom i}(x), J⁻_{dom i}(x) relatively closed in dom i; compact slabs (Causal.Causality.CompactSlabs (dom i) S); closure S ∩ dom i ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): OneSidedBoundary U₁ (closure S), i.e. Causal.Causality.OneSidedBoundary (dom i₁) (closure S), every frontier point of U₁ off closure S having arbitrarily small neighbourhoods V with V ∩ U₁ preconnected ((4.83)'s topological content); slice_restart, an edge hypothesis and no node (DEC-162): Causal.Causality.SliceRestart (cau i) (dom i) S Aᵢ (dom i) Qᵢ for every i (hstep), Aᵢ the component of U₁ ∩ dom i through s₀, i.e. at each frontier point p ∈ dom i of Aᵢ at which that frontier is spacelike in dom i relative to S (Causal.Causality.IsSpacelikeBoundaryPoint), a neighbourhood V ⊆ dom i of p with V ∩ U₁ ⊆ Aᵢ gives a development strictly larger than U₁; no frontier_stays_in (the restart is located in all of dom i)"
@@ -4408,6 +4475,7 @@ status = "checked"
 # hT : ∀ i, (cau i).TarentinOn (dom i); otherwise the previous entry's binders.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton, every development globally hyperbolic and tarentin: a maximal development U₁ = dom i₁ whose boundary off closure S is one-sided contains every development: dom i ⊆ U₁ for every i"
 witness = "Causal.Causality.ers_theorem_4_82_of_globallyHyperbolicOn"
 under = "developments (dom i, cau i), each with S ⊆ dom i and dom i preconnected, s₀ ∈ S, U₁ = dom i₁ maximal among them; globally_hyperbolic and tarentin of each cau i read on its dom i (ladder nodes, read on the development: hG, hT); S splits each dom i (Causal.Causality.SplitBy (dom i) S); compact slabs (Causal.Causality.CompactSlabs (dom i) S); closure S ∩ dom i ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): OneSidedBoundary U₁ (closure S), i.e. Causal.Causality.OneSidedBoundary (dom i₁) (closure S), every frontier point of U₁ off closure S having arbitrarily small neighbourhoods V with V ∩ U₁ preconnected ((4.83)'s topological content); slice_restart, an edge hypothesis and no node (DEC-162): Causal.Causality.SliceRestart (cau i) (dom i) S Aᵢ (dom i) Qᵢ for every i (hstep), Aᵢ the component of U₁ ∩ dom i through s₀, i.e. at each frontier point p ∈ dom i of Aᵢ at which that frontier is spacelike in dom i relative to S, a neighbourhood V ⊆ dom i of p with V ∩ U₁ ⊆ Aᵢ gives a development strictly larger than U₁; no frontier_stays_in"
@@ -4422,6 +4490,7 @@ status = "checked"
 # than the previous entry (S Cauchy gives the splitting), and it is the form in the paper's reading.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton, with S a Cauchy surface of each development (DEC-162): a maximal development U₁ = dom i₁ whose boundary off closure S is one-sided contains every development: dom i ⊆ U₁ for every i"
 witness = "Causal.Causality.ers_theorem_4_82_of_isCauchySurfaceOn_secondCountable"
 under = "developments (dom i, cau i), each with S ⊆ dom i and dom i preconnected, s₀ ∈ S, U₁ = dom i₁ maximal among them; globally_hyperbolic and tarentin of each cau i read on its dom i (ladder nodes, read on the development: hG, hT); S a Cauchy surface of each dom i for cau i (hcauchy, DEC-162); compact slabs (Causal.Causality.CompactSlabs (dom i) S); closure S ∩ dom i ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): OneSidedBoundary U₁ (closure S), i.e. Causal.Causality.OneSidedBoundary (dom i₁) (closure S), every frontier point of U₁ off closure S having arbitrarily small neighbourhoods V with V ∩ U₁ preconnected ((4.83)'s topological content); slice_restart, an edge hypothesis and no node (DEC-162): Causal.Causality.SliceRestart (cau i) (dom i) S Aᵢ (dom i) Qᵢ for every i (hstep), Aᵢ the component of U₁ ∩ dom i through s₀, i.e. at each frontier point p ∈ dom i of Aᵢ at which that frontier is spacelike in dom i relative to S, a neighbourhood V ⊆ dom i of p with V ∩ U₁ ⊆ Aᵢ gives a development strictly larger than U₁; no frontier_stays_in"
@@ -4494,6 +4563,7 @@ status = "checked"
 # developments.
 [[consequence]]
 at = "is_causal"
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton over a solution predicate, the restart geometric and asked of every pair of developments: a maximal development (U₁, u₁) whose boundary off closure S is one-sided contains every development (U₂, u₂), which it extends: U₂ ⊆ U₁ and u₁ = u₂ on U₂"
 witness = "Causal.ers_theorem_4_82_solution_of_restarts_isCausal"
 under = "developments (U, u) of an abstract problem sol, cau (Causal.IsDevelopment: u solves on U ⊇ S, S a Cauchy surface of U for cau u; DEC-162), sol local, gluing and restricting (Causal.SolutionLocal, SolutionsGlue, SolutionRestricts); s₀ ∈ S; (U₁, u₁) maximal (Causal.IsMaximalDevelopment, ERS l. 117: no development extending it has a larger domain; ERS identify it with l. 1094 through Thm 4.64, ghd_02_19.tex:1094); is_causal of each cau u on its development U (ladder node, read on the development: hcaus); J⁺_U(x), J⁻_U(x) relatively closed in U; for each development: U preconnected; S splits U (Causal.Causality.SplitBy U S); compact slabs (Causal.Causality.CompactSlabs U S); closure S ∩ U ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): Causal.Causality.OneSidedBoundary U₁ (closure S); u₁ = u₂ on A, the component of U₁ ∩ U₂ through s₀, for each development (U₂, u₂) (Remark 4.67's variation, named: hagree); slice_restart, an edge hypothesis and no node (DEC-162), for every pair of developments (U₀, u₀), (U₂, u₂), maximal or not (hrestart): Causal.Causality.SliceRestart (cau u₂) U₂ S A₀₂ U₂ (Causal.GluedRestartAt cau S U₀ U₂ u₀ u₂ A₀₂), A₀₂ the component of U₀ ∩ U₂ through s₀, i.e. at each frontier point p ∈ U₂ of A₀₂ at which that frontier is spacelike in U₂ relative to S, every neighbourhood V ⊆ U₂ of p with V ∩ U₀ ⊆ A₀₂ contains an open O, not inside U₀, with S a Cauchy surface of U₀ ∪ O for the causality of the glued solution Causal.glueSolutions U₀ u₀ u₂ (u₀ on U₀, u₂ off it); it names no maximal development; no frontier_stays_in (the restart is located in all of U₂)"
@@ -4504,6 +4574,7 @@ status = "checked"
 # hG, hT for hcaus, hJm, hJp).
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton over a solution predicate, the restart geometric and asked of every pair of developments, every development globally hyperbolic and tarentin: a maximal development (U₁, u₁) whose boundary off closure S is one-sided contains every development (U₂, u₂), which it extends: U₂ ⊆ U₁ and u₁ = u₂ on U₂"
 witness = "Causal.ers_theorem_4_82_solution_of_restarts"
 under = "developments (U, u) of an abstract problem sol, cau (Causal.IsDevelopment: u solves on U ⊇ S, S a Cauchy surface of U for cau u; DEC-162), sol local, gluing and restricting (Causal.SolutionLocal, SolutionsGlue, SolutionRestricts); s₀ ∈ S; (U₁, u₁) maximal (Causal.IsMaximalDevelopment, ERS l. 117: no development extending it has a larger domain; ERS identify it with l. 1094 through Thm 4.64, ghd_02_19.tex:1094); globally_hyperbolic and tarentin of each cau u read on its development U (ladder nodes, read on the development: hG, hT); for each development: U preconnected; S splits U (Causal.Causality.SplitBy U S); compact slabs (Causal.Causality.CompactSlabs U S); closure S ∩ U ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): Causal.Causality.OneSidedBoundary U₁ (closure S); u₁ = u₂ on A, the component of U₁ ∩ U₂ through s₀, for each development (U₂, u₂) (Remark 4.67's variation, named: hagree); slice_restart, an edge hypothesis and no node (DEC-162), for every pair of developments (U₀, u₀), (U₂, u₂), maximal or not (hrestart): Causal.Causality.SliceRestart (cau u₂) U₂ S A₀₂ U₂ (Causal.GluedRestartAt cau S U₀ U₂ u₀ u₂ A₀₂), A₀₂ the component of U₀ ∩ U₂ through s₀, i.e. at each frontier point p ∈ U₂ of A₀₂ at which that frontier is spacelike in U₂ relative to S, every neighbourhood V ⊆ U₂ of p with V ∩ U₀ ⊆ A₀₂ contains an open O, not inside U₀, with S a Cauchy surface of U₀ ∪ O for the causality of the glued solution Causal.glueSolutions U₀ u₀ u₂ (u₀ on U₀, u₂ off it); it names no maximal development; no frontier_stays_in (the restart is located in all of U₂)"
@@ -4515,6 +4586,7 @@ status = "checked"
 # restart_exercised).
 [[consequence]]
 at = "is_causal"
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82's restart step (ersthm:ThmNotBlocking), at any development: a development (U₂, u₂) not inside a development (U₁, u₁), maximal or not, whose boundary off closure S is one-sided, gives an open O ⊆ U₂ with the glued solution a development on U₁ ∪ O, strictly larger than U₁, extending u₁ and equal to u₂ on O"
 witness = "Causal.ers_theorem_4_82_restart"
 under = "developments (U₁, u₁), (U₂, u₂) of an abstract problem sol, cau (Causal.IsDevelopment; DEC-162), sol local, gluing and restricting (Causal.SolutionLocal, SolutionsGlue, SolutionRestricts); s₀ ∈ S; U₂ ⊄ U₁; U₂ preconnected; is_causal of cau u₂ on U₂ (ladder node, read on the development: hcaus); J⁺_{U₂}(x), J⁻_{U₂}(x) relatively closed in U₂; S splits U₂; compact slabs of U₂; closure S ∩ U₂ ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): Causal.Causality.OneSidedBoundary U₁ (closure S); u₁ = u₂ on A, the component of U₁ ∩ U₂ through s₀ (hagree); slice_restart, an edge hypothesis and no node (DEC-162): Causal.Causality.SliceRestart (cau u₂) U₂ S A U₂ Q with Q = Causal.GluedRestartAt cau S U₁ U₂ u₁ u₂ A, i.e. at each frontier point p ∈ U₂ of A at which that frontier is spacelike in U₂ relative to S, every neighbourhood V ⊆ U₂ of p with V ∩ U₁ ⊆ A contains an open O, not inside U₁, with S a Cauchy surface of U₁ ∪ O for the causality of the glued solution (Causal.glueSolutions U₁ u₁ u₂: u₁ on U₁, u₂ off it); no frontier_stays_in (the restart is located in all of U₂). Exercised at a non-maximal U₁: Causal.Ers482Witness.timelikeLine_ers_theorem_4_82_restart (]-1/2, 1/2[ against ]-1, 1[, p = ±1/2, restart_exercised)"
@@ -4524,6 +4596,7 @@ status = "checked"
 # (i) The paper's shape at is_causal (Causal.Ers482Solution): the restart of the maximal U₁ alone.
 [[consequence]]
 at = "is_causal"
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton over a solution predicate in the paper's shape, the restart of the maximal development alone, geometric: a maximal development (U₁, u₁) whose boundary off closure S is one-sided contains every development (U₂, u₂), which it extends: U₂ ⊆ U₁ and u₁ = u₂ on U₂"
 witness = "Causal.ers_theorem_4_82_solution"
 under = "developments (U, u) of an abstract problem sol, cau (Causal.IsDevelopment: u solves on U ⊇ S, S a Cauchy surface of U for cau u; DEC-162), sol local, gluing and restricting (Causal.SolutionLocal, SolutionsGlue, SolutionRestricts); s₀ ∈ S; (U₁, u₁) maximal (Causal.IsMaximalDevelopment, ERS l. 117: no development extending it has a larger domain; ERS identify it with l. 1094 through Thm 4.64, ghd_02_19.tex:1094); is_causal of each cau u on its development U (ladder node, read on the development: hcaus); J⁺_U(x), J⁻_U(x) relatively closed in U; for each development: U preconnected; S splits U (Causal.Causality.SplitBy U S); compact slabs (Causal.Causality.CompactSlabs U S); closure S ∩ U ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): Causal.Causality.OneSidedBoundary U₁ (closure S); u₁ = u₂ on A, the component of U₁ ∩ U₂ through s₀, for each development (U₂, u₂) (Remark 4.67's variation, named: hagree); slice_restart, an edge hypothesis and no node (DEC-162), for each development (U₂, u₂): Causal.Causality.SliceRestart (cau u₂) U₂ S A U₂ Q with Q = Causal.GluedRestartAt cau S U₁ U₂ u₁ u₂ A, i.e. at each frontier point p ∈ U₂ of A at which that frontier is spacelike in U₂ relative to S, every neighbourhood V ⊆ U₂ of p with V ∩ U₁ ⊆ A contains an open O, not inside U₁, with S a Cauchy surface of U₁ ∪ O for the causality of the glued solution (Causal.glueSolutions U₁ u₁ u₂: u₁ on U₁, u₂ off it); no frontier_stays_in (the restart is located in all of U₂). Given the rest, its hstep is equivalent to the conclusion (Causal.ers_theorem_4_82_solution_hstep_iff), as for the four 4.82 entries above."
@@ -4533,6 +4606,7 @@ status = "checked"
 # (i) The paper's shape, every development globally hyperbolic and tarentin (Causal.Ers482Solution).
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton over a solution predicate in the paper's shape, the restart geometric, every development globally hyperbolic and tarentin: a maximal development (U₁, u₁) whose boundary off closure S is one-sided contains every development (U₂, u₂), which it extends: U₂ ⊆ U₁ and u₁ = u₂ on U₂"
 witness = "Causal.ers_theorem_4_82_solution_of_globallyHyperbolicOn"
 under = "developments (U, u) of an abstract problem sol, cau (Causal.IsDevelopment: u solves on U ⊇ S, S a Cauchy surface of U for cau u; DEC-162), sol local, gluing and restricting (Causal.SolutionLocal, SolutionsGlue, SolutionRestricts); s₀ ∈ S; (U₁, u₁) maximal (Causal.IsMaximalDevelopment, ERS l. 117: no development extending it has a larger domain; ERS identify it with l. 1094 through Thm 4.64, ghd_02_19.tex:1094); globally_hyperbolic and tarentin of each cau u read on its development U (ladder nodes, read on the development: hG, hT); for each development: U preconnected; S splits U (Causal.Causality.SplitBy U S); compact slabs (Causal.Causality.CompactSlabs U S); closure S ∩ U ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): Causal.Causality.OneSidedBoundary U₁ (closure S); u₁ = u₂ on A, the component of U₁ ∩ U₂ through s₀, for each development (U₂, u₂) (Remark 4.67's variation, named: hagree); slice_restart, an edge hypothesis and no node (DEC-162), for each development (U₂, u₂): Causal.Causality.SliceRestart (cau u₂) U₂ S A U₂ Q with Q = Causal.GluedRestartAt cau S U₁ U₂ u₁ u₂ A, i.e. at each frontier point p ∈ U₂ of A at which that frontier is spacelike in U₂ relative to S, every neighbourhood V ⊆ U₂ of p with V ∩ U₁ ⊆ A contains an open O, not inside U₁, with S a Cauchy surface of U₁ ∪ O for the causality of the glued solution (Causal.glueSolutions U₁ u₁ u₂: u₁ on U₁, u₂ off it); no frontier_stays_in (the restart is located in all of U₂). Given the rest, its hstep is equivalent to the conclusion (Causal.ers_theorem_4_82_solution_hstep_iff, whose hypotheses this form's give), as for the four 4.82 entries above."
@@ -4543,6 +4617,7 @@ status = "checked"
 # (Causal.Ers482Solution; hacausal, hlocal, hstay, hstep₄₆₄ for hagree).
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton over a solution predicate in the paper's shape, the restart geometric, Remark 4.67's variation derived from Thm 4.64 for U₁ and A: a maximal development (U₁, u₁) whose boundary off closure S is one-sided contains every development (U₂, u₂), which it extends: U₂ ⊆ U₁ and u₁ = u₂ on U₂"
 witness = "Causal.ers_theorem_4_82_solution_of_ers_theorem_4_64"
 under = "developments (U, u) of an abstract problem sol, cau (Causal.IsDevelopment: u solves on U ⊇ S, S a Cauchy surface of U for cau u; DEC-162), sol local, gluing and restricting (Causal.SolutionLocal, SolutionsGlue, SolutionRestricts); s₀ ∈ S; (U₁, u₁) maximal (Causal.IsMaximalDevelopment, ERS l. 117: no development extending it has a larger domain; ERS identify it with l. 1094 through Thm 4.64, ghd_02_19.tex:1094); globally_hyperbolic and tarentin of each cau u read on its development U (ladder nodes, read on the development: hG, hT); for each development: U preconnected; S splits U (Causal.Causality.SplitBy U S); compact slabs (Causal.Causality.CompactSlabs U S); closure S ∩ U ⊆ S; S acausal in U₁ for cau u₁ (Causal.Causality.IsAcausalOn, OQ-41); one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): Causal.Causality.OneSidedBoundary U₁ (closure S); for each development (U₂, u₂), Thm 4.64's hypotheses for the pair (U₁, A), for cau u₁, A = Causal.componentOpens (U₁ ⊓ U₂) s₀ (the component as an open set; U₁ ∩ A = A, Causal.coe_inf_componentOpens) and agreement EqOn u₁ u₂: local_uniqueness's existential (hlocal: a common development of U₁ and A exists, Causal.Causality.IsCommonDevelopment), frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ A) for every common development V), slice_restart with Q a strictly larger common development (hstep₄₆₄: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ A) 'a common development strictly larger than V' for every common development V), edge hypotheses and no nodes (DEC-162); slice_restart, an edge hypothesis and no node (DEC-162), for each development (U₂, u₂): Causal.Causality.SliceRestart (cau u₂) U₂ S A U₂ Q with Q = Causal.GluedRestartAt cau S U₁ U₂ u₁ u₂ A, i.e. at each frontier point p ∈ U₂ of A at which that frontier is spacelike in U₂ relative to S, every neighbourhood V ⊆ U₂ of p with V ∩ U₁ ⊆ A contains an open O, not inside U₁, with S a Cauchy surface of U₁ ∪ O for the causality of the glued solution (Causal.glueSolutions U₁ u₁ u₂: u₁ on U₁, u₂ off it); frontier_stays_in only in Thm 4.64's hypotheses for (U₁, A); the 4.82 restart is located in all of U₂. Given the rest, its hstep is equivalent to the conclusion (Causal.ers_theorem_4_82_solution_hstep_iff, whose hypotheses this form's give), as for the four 4.82 entries above."
@@ -4553,6 +4628,7 @@ status = "checked"
 # hsplit, hacausal).
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in", "one_sided_boundary"]
 statement = "ERS Thm 4.82 (ersthm:ThmNotBlocking), skeleton over a solution predicate in the paper's shape on a second countable background with S connected (ghd_02_19.tex:814), the restart geometric, Remark 4.67's variation derived: a maximal development (U₁, u₁) whose boundary off closure S is one-sided contains every development (U₂, u₂), which it extends: U₂ ⊆ U₁ and u₁ = u₂ on U₂"
 witness = "Causal.ers_theorem_4_82_solution_secondCountable"
 under = "developments (U, u) of an abstract problem sol, cau (Causal.IsDevelopment: u solves on U ⊇ S, S a Cauchy surface of U for cau u; DEC-162), sol local, gluing and restricting (Causal.SolutionLocal, SolutionsGlue, SolutionRestricts); s₀ ∈ S; (U₁, u₁) maximal (Causal.IsMaximalDevelopment, ERS l. 117: no development extending it has a larger domain; ERS identify it with l. 1094 through Thm 4.64, ghd_02_19.tex:1094); S preconnected; globally_hyperbolic and tarentin of each cau u read on its development U (ladder nodes, read on the development: hG, hT); for each development: compact slabs (Causal.Causality.CompactSlabs U S), closure S ∩ U ⊆ S; one_sided_boundary, an edge hypothesis and no node (DEC-166 (b)): Causal.Causality.OneSidedBoundary U₁ (closure S); for each development (U₂, u₂), Thm 4.64's hypotheses for the pair (U₁, A), for cau u₁, A = Causal.componentOpens (U₁ ⊓ U₂) s₀ (the component as an open set; U₁ ∩ A = A, Causal.coe_inf_componentOpens) and agreement EqOn u₁ u₂: local_uniqueness's existential (hlocal: a common development of U₁ and A exists, Causal.Causality.IsCommonDevelopment), frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ A) for every common development V), slice_restart with Q a strictly larger common development (hstep₄₆₄: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ A) 'a common development strictly larger than V' for every common development V), edge hypotheses and no nodes (DEC-162); slice_restart, an edge hypothesis and no node (DEC-162), for each development (U₂, u₂): Causal.Causality.SliceRestart (cau u₂) U₂ S A U₂ Q with Q = Causal.GluedRestartAt cau S U₁ U₂ u₁ u₂ A, i.e. at each frontier point p ∈ U₂ of A at which that frontier is spacelike in U₂ relative to S, every neighbourhood V ⊆ U₂ of p with V ∩ U₁ ⊆ A contains an open O, not inside U₁, with S a Cauchy surface of U₁ ∪ O for the causality of the glued solution (Causal.glueSolutions U₁ u₁ u₂: u₁ on U₁, u₂ off it); frontier_stays_in only in Thm 4.64's hypotheses for (U₁, A); the 4.82 restart is located in all of U₂; no hconn, hsplit or hacausal: each development preconnected and split by S follow from S Cauchy in it on a T2, second countable M (Causal.Causality.isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable, Causal.Causality.splitBy_of_t1_secondCountable), and Thm 4.64 is taken through its _noArc form, S Cauchy in U₁ (Causal.Causality.ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc, kb/0292). Given the rest, its hstep is equivalent to the conclusion (Causal.ers_theorem_4_82_solution_hstep_iff, whose hypotheses this form's give), as for the four 4.82 entries above."
@@ -4576,6 +4652,7 @@ status = "checked"
 # ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable_noArc.
 [[consequence]]
 at = "globally_hyperbolic"
+edge_hypotheses = "local_uniqueness"
 statement = "ERS Prop 4.63 (ersprop:PropLocUniqueness), skeleton, with S a Cauchy surface of U₁ (DEC-162): the union of the local developments in U₁ ∩ U₂ is a common development of the same data, S a Cauchy surface of it (its global hyperbolicity is not concluded)"
 witness = "Causal.Causality.ers_prop_4_63_of_isCauchySurfaceOn_secondCountable"
 under = "globally_hyperbolic of C read on U₁ (ladder node, U₁ seen as a spacetime: hG; only the antisymmetry of ≤_{U₁} is used); S a Cauchy surface of U₁ for C (hcauchy, DEC-162's reading of 'u₁ a GHD'), in place of the original's S acausal in U₁ (OQ-41); the solutions an agreement predicate that glues (Causal.AgreementGlues); local_uniqueness, an edge hypothesis and no node (DEC-162): Causal.Causality.LocalUniqueness S (U₁ ∩ U₂) agree (hloc), i.e. every point of S lies in an open D ⊆ U₁ ∩ U₂ on which the solutions agree, with a Cauchy surface of D contained in S (Sogge's DS_p); the union is Causal.Causality.localDevelopmentUnion, a common development in the sense of Causal.Causality.IsCommonDevelopment (an open V ⊆ U₁ ∩ U₂ containing S on which the solutions agree, with S a Cauchy surface of V); no causally_arc_connected; Prop 4.63 asks neither slice_restart nor frontier_stays_in"
@@ -4595,6 +4672,7 @@ status = "checked"
 # Causal.timelikeLine_ers_prop_4_63, through the printed conclusion's form below.
 [[consequence]]
 at = "globally_hyperbolic"
+edge_hypotheses = "local_uniqueness"
 statement = "ERS Prop 4.63 (ersprop:PropLocUniqueness), skeleton: two developments of the same data have a common development, the union of the local developments in U₁ ∩ U₂ (its global hyperbolicity is not concluded)"
 witness = "Causal.Causality.ers_prop_4_63"
 under = "globally_hyperbolic of C read on U₁ (ladder node, U₁ seen as a spacetime: hG; only the antisymmetry of ≤_{U₁} is used); S acausal in U₁ (hacausal: Causal.Causality.IsAcausalOn U₁ S, OQ-41's reading of 'u₁ a GHD'); the solutions an agreement predicate that glues (Causal.AgreementGlues); local_uniqueness, an edge hypothesis and no node (DEC-162): Causal.Causality.LocalUniqueness S (U₁ ∩ U₂) agree (hloc), i.e. every point of S lies in an open D ⊆ U₁ ∩ U₂ on which the solutions agree, with a Cauchy surface of D contained in S (Sogge's DS_p); the union is Causal.Causality.localDevelopmentUnion, a common development in the sense of Causal.Causality.IsCommonDevelopment (an open V ⊆ U₁ ∩ U₂ containing S on which the solutions agree, with S a Cauchy surface of V); no causally_arc_connected, no second countability; Prop 4.63 asks neither slice_restart nor frontier_stays_in"
@@ -4619,6 +4697,7 @@ status = "checked"
 # uniqueness by DS_0 = ]-1/2, 1/2[).
 [[consequence]]
 at = ["globally_hyperbolic", "causally_arc_connected", "curves_extend"]
+edge_hypotheses = "local_uniqueness"
 statement = "ERS Prop 4.63 (ersprop:PropLocUniqueness), the printed conclusion, skeleton: the union of the local developments in U₁ ∩ U₂ is a common development of the same data, globally hyperbolic and causally convex in U₁"
 witness = "Causal.Causality.ers_prop_4_63_globallyHyperbolicOn"
 under = "globally_hyperbolic, causally_arc_connected and curves_extend of C read on U₁ (ladder nodes, U₁ seen as a spacetime: hG; hC, Causal.Causality.CausallyArcConnectedOn U₁; hext, Causal.Causality.CurvesExtendOn U₁, kb/0012); S a Cauchy surface of U₁ for C (hS: 'u₁ a GHD with Cauchy hypersurface S'), in place of the original's S acausal in U₁, which is derived; the solutions an agreement predicate that glues (Causal.AgreementGlues); local_uniqueness, an edge hypothesis and no node (DEC-162): Causal.Causality.LocalUniqueness S (U₁ ∩ U₂) agree (hloc), i.e. every point of S lies in an open D ⊆ U₁ ∩ U₂ on which the solutions agree, with a Cauchy surface of D contained in S (Sogge's DS_p); the union is Causal.Causality.localDevelopmentUnion, a common development in the sense of Causal.Causality.IsCommonDevelopment, and causally convex in U₁ is Causal.Causality.CausallyConvexIn; Prop 4.63 asks neither slice_restart nor frontier_stays_in"
@@ -4637,6 +4716,7 @@ status = "checked"
 # CurvesExtendOn ⊤).
 [[consequence]]
 at = ["globally_hyperbolic", "causally_arc_connected"]
+edge_hypotheses = "local_uniqueness"
 statement = "ERS Prop 4.63 (ersprop:PropLocUniqueness), the printed conclusion, skeleton, on a second countable background: the union of the local developments in U₁ ∩ U₂ is a common development of the same data, globally hyperbolic and causally convex in U₁"
 witness = "Causal.Causality.ers_prop_4_63_globallyHyperbolicOn_secondCountable"
 under = "globally_hyperbolic and causally_arc_connected of C read on U₁ (ladder nodes, U₁ seen as a spacetime: hG; hC, Causal.Causality.CausallyArcConnectedOn U₁); no curves_extend asked (the previous entry's hext, a theorem on a T1, second countable space: Causal.Causality.curvesExtendOn_of_t1_secondCountable); S a Cauchy surface of U₁ for C (hS: 'u₁ a GHD with Cauchy hypersurface S'); the solutions an agreement predicate that glues (Causal.AgreementGlues); local_uniqueness, an edge hypothesis and no node (DEC-162): Causal.Causality.LocalUniqueness S (U₁ ∩ U₂) agree (hloc), i.e. every point of S lies in an open D ⊆ U₁ ∩ U₂ on which the solutions agree, with a Cauchy surface of D contained in S (Sogge's DS_p); the union is Causal.Causality.localDevelopmentUnion, a common development in the sense of Causal.Causality.IsCommonDevelopment, and causally convex in U₁ is Causal.Causality.CausallyConvexIn; Prop 4.63 asks neither slice_restart nor frontier_stays_in"
@@ -4657,6 +4737,7 @@ status = "checked"
 # slice_restart located in L.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Thm 4.64 (ersthm:ThmUnique), skeleton: two developments of the same data with U₁ ∩ U₂ connected agree on U₁ ∩ U₂"
 witness = "Causal.Causality.ers_theorem_4_64"
 under = "globally_hyperbolic and tarentin of C read on U₁ (ladder nodes, U₁ seen as a spacetime: hG, hT); the solutions an agreement predicate that glues (Causal.AgreementGlues); S acausal in U₁ (Causal.Causality.IsAcausalOn, OQ-41), splitting U₁ (Causal.Causality.SplitBy U₁ S: every point in J⁺_{U₁}(S) ∪ J⁻_{U₁}(S)), with compact slabs J∓_{U₁}(q) ∩ J±_{U₁}(S) (Causal.Causality.CompactSlabs); U₁ ∩ U₂ preconnected; a common development exists (hlocal, local_uniqueness's existential on this background, an edge hypothesis and no node (DEC-162)), a common development being an open V ⊆ U₁ ∩ U₂ containing S on which the solutions agree, with S a Cauchy surface of V for C (Causal.Causality.IsCommonDevelopment); frontier_stays_in, an edge hypothesis and no node (DEC-162; OQ-57 (b), kept apart from the restart): Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V (hstay), i.e. for every frontier point q of V in U₁ ∩ U₂ lying in J⁺_{U₁}(S) (resp. J⁻_{U₁}(S)), the frontier points of V in J⁻_{U₁}(q) ∩ J⁺_{U₁}(S) (resp. J⁺_{U₁}(q) ∩ J⁻_{U₁}(S)) lie in U₁ ∩ U₂ (Step 2's γ([0,1]) ⊆ U₂); slice_restart, an edge hypothesis and no node (DEC-162): Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) Q for every common development V (hstep), Q 'a common development strictly larger than V', i.e. at every frontier point p of V in U₁ ∩ U₂ at which that frontier is spacelike in U₁ relative to S (Causal.Causality.IsSpacelikeBoundaryPoint), a strictly larger common development (Steps 3–5 with Prop 4.63)"
@@ -4681,6 +4762,7 @@ status = "checked"
 #   Causal.Causality.ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Thm 4.64 (ersthm:ThmUnique), skeleton, with S a Cauchy surface of U₁ (DEC-162): two developments of the same data with U₁ ∩ U₂ connected agree on U₁ ∩ U₂"
 witness = "Causal.Causality.ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc"
 under = "globally_hyperbolic and tarentin of C read on U₁ (ladder nodes, U₁ seen as a spacetime: hG, hT); S a Cauchy surface of U₁ for C (hC₁, DEC-162's reading of 'u₁ a GHD'), in place of the previous entry's S acausal in and splitting U₁; no causally_arc_connected (the trade form's harc, not needed); compact slabs (Causal.Causality.CompactSlabs U₁ S); the solutions an agreement predicate that glues (Causal.AgreementGlues); U₁ ∩ U₂ preconnected; a common development exists (hlocal, local_uniqueness's existential, an edge hypothesis (DEC-162); Causal.Causality.IsCommonDevelopment); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162), in the words of the previous entry"
@@ -4692,6 +4774,7 @@ status = "checked"
 # (U₁ ⊓ U₂). GH of U₁ ∩ U₂ is not concluded here (module SCOPE); the next entry concludes it.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Rem 4.67 (ersrem:RemTime), first sentence, skeleton: under Thm 4.64's hypotheses U₁ ∩ U₂ is the greatest common development"
 witness = "Causal.Causality.ers_remark_4_67"
 under = "Thm 4.64's (the entry above at globally_hyperbolic, tarentin): globally_hyperbolic and tarentin of C read on U₁ (ladder nodes: hG, hT); the solutions an agreement predicate that glues; S acausal in U₁, splitting it, with compact slabs; U₁ ∩ U₂ preconnected; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
@@ -4709,6 +4792,7 @@ status = "checked"
 # uses it (Causal/Ers464WithoutArc.lean, SCOPE).
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin", "causally_arc_connected"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Rem 4.67 (ersrem:RemTime), first sentence as printed, with S a Cauchy surface of U₁ (DEC-162): U₁ ∩ U₂ is the greatest common development, and it is globally hyperbolic and causally convex in U₁"
 witness = "Causal.Causality.ers_remark_4_67_globallyHyperbolicOn_secondCountable"
 under = "globally_hyperbolic, tarentin and causally_arc_connected of C read on U₁ (ladder nodes: hG, hT, hC); S a Cauchy surface of U₁ for C (hS, DEC-162); compact slabs (Causal.Causality.CompactSlabs U₁ S); the solutions an agreement predicate that glues; U₁ ∩ U₂ preconnected; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
@@ -4726,6 +4810,7 @@ status = "checked"
 # with harc.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Rem 4.67 (ersrem:RemTime), first sentence, skeleton, with S a Cauchy surface of U₁ (DEC-162): under Thm 4.64's hypotheses so read, U₁ ∩ U₂ is the greatest common development"
 witness = "Causal.Causality.ers_remark_4_67_of_isCauchySurfaceOn_secondCountable_noArc"
 under = "globally_hyperbolic and tarentin of C read on U₁ (ladder nodes: hG, hT); S a Cauchy surface of U₁ for C (hC₁, DEC-162), in place of the first entry's S acausal in and splitting U₁; no causally_arc_connected (the trade form's harc, not needed); compact slabs (Causal.Causality.CompactSlabs U₁ S); the solutions an agreement predicate that glues; U₁ ∩ U₂ preconnected; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
@@ -4742,6 +4827,7 @@ status = "checked"
 # ers_remark_4_67_future_of_isCauchySurfaceOn_secondCountable, _past_.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Rem 4.67 (ersrem:RemTime), second sentence, skeleton: with the normal of S future directed in both developments, a point of U₁ ∩ U₂ to the future of S in U₁ (for C) is to the future of S in U₂ (for C₂) (the past form, ERS's 'similarly for the past', is named in the comment)"
 witness = "Causal.Causality.ers_remark_4_67_future_secondCountable"
 under = "globally_hyperbolic and tarentin of C read on U₁ (ladder nodes: hG, hT); the solutions an agreement predicate that glues; S acausal in U₁ and a Cauchy surface of U₁ for C; compact slabs; U₁ ∩ U₂ preconnected; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162); the causality follows the solution on U₁ ∩ U₂ with the normal of S future directed in both (Causal.Causality.FollowsSolution C C₂ agree (U₁ ∩ U₂): if the solutions agree there, ≤_{U₁ ∩ U₂} of C lies in that of C₂)"
@@ -4754,6 +4840,7 @@ status = "checked"
 # Causal.Causality.ers_corollary_4_68_eqOn.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Cor 4.68 (erscor:CorDisCon), skeleton: if two developments of the same data disagree on U₁ ∩ U₂, then U₁ ∩ U₂ is not connected"
 witness = "Causal.Causality.ers_corollary_4_68"
 under = "globally_hyperbolic and tarentin of C read on U₁ (ladder nodes: hG, hT); the solutions an agreement predicate that glues, not agreeing on U₁ ∩ U₂; S acausal in U₁, splitting it, with compact slabs; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
@@ -4770,6 +4857,7 @@ status = "checked"
 # less their binder harc.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Cor 4.68 (erscor:CorDisCon), skeleton, with S a Cauchy surface of U₁ (DEC-162): if two developments of the same data disagree on U₁ ∩ U₂, then U₁ ∩ U₂ is not connected"
 witness = "Causal.Causality.ers_corollary_4_68_of_isCauchySurfaceOn_secondCountable_noArc"
 under = "globally_hyperbolic and tarentin of C read on U₁ (ladder nodes: hG, hT); S a Cauchy surface of U₁ for C (hC₁, DEC-162); no causally_arc_connected (the trade form's harc, not needed); compact slabs; the solutions an agreement predicate that glues, not agreeing on U₁ ∩ U₂; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
@@ -4785,6 +4873,7 @@ status = "checked"
 # Cauchy in U₂ (isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable).
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Cor 4.69 (erscor:globally_defined_globally_hyperbolic), skeleton: a development defined on all of M agrees on U₂ with every other development U₂ of the same data"
 witness = "Causal.Causality.ers_corollary_4_69_secondCountable"
 under = "globally_hyperbolic and tarentin of C at M (ladder nodes: hG, hT); the solutions an agreement predicate that glues; S acausal in M for C, splitting M, with compact slabs; S preconnected and a Cauchy surface of U₂ for C₂; a common development of M and U₂ exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn ⊤ S V U₂ for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart ⊤ S V U₂ 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162), located in U₂ = M ∩ U₂"
@@ -4800,6 +4889,7 @@ status = "checked"
 # causally_arc_connected) less its binder harc : C.CausallyArcConnected (the node at M).
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Cor 4.69 (erscor:globally_defined_globally_hyperbolic), skeleton, with S a Cauchy surface of M (DEC-162): a development defined on all of M agrees on U₂ with every other development U₂ of the same data"
 witness = "Causal.Causality.ers_corollary_4_69_of_isCauchySurface_secondCountable_noArc"
 under = "globally_hyperbolic and tarentin of C at M (ladder nodes: hG, hT); S a Cauchy surface of M for C (hC₁, DEC-162); no causally_arc_connected (the trade form's harc, not needed); compact slabs; S preconnected and a Cauchy surface of U₂ for C₂; the solutions an agreement predicate that glues; a common development of M and U₂ exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn ⊤ S V U₂ for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart ⊤ S V U₂ 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
@@ -4820,6 +4910,7 @@ status = "checked"
 # Causal.Causality.ers_theorem_4_75_eqOn, the same hdev, hcomp.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in", "local_uniqueness"]
 statement = "ERS Thm 4.75 (ersthm:ThmEx), skeleton: local developments covering S patch to one solution v on U = ⋃ D i, equal to each u_i on D i, with S ⊆ U and S a Cauchy surface of U for every causality of v that is causal on U"
 witness = "Causal.Causality.ers_theorem_4_75"
 under = "a family of patches (D i, u i, cau i) covering S, each a local development (Causal.Causality.IsLocalDevelopment (D i) S for cau i: globally_hyperbolic and tarentin of cau i read on D i (ladder nodes), S acausal in D i, splitting it, with compact slabs, and a Cauchy surface of D i; local existence, Sogge); for i ≠ j and each component A of D i ∩ D j, Causal.Causality.RestartsIn (cau i) (D i) A S (u i = u j on V) (hcomp), i.e. A meets S, local uniqueness on S ∩ A (Causal.Causality.LocalUniqueness: local_uniqueness, an edge hypothesis and no node, DEC-162), frontier_stays_in, an edge hypothesis and no node (DEC-162): Causal.Causality.FrontierStaysIn (D i) S V A for every development V in A (Causal.Causality.IsDevelopmentIn: an open V ⊆ A containing S ∩ A on which u i = u j, with S a Cauchy surface of V), and slice_restart, an edge hypothesis and no node (DEC-162): Causal.Causality.SliceRestart (D i) S V A 'a strictly larger development in A' for every development V in A; for the conclusion's causality Cu (agreeing with each cau i on the opens of D i), ≤_U of Cu antisymmetric (is_causal of Cu read on U: part of ERS's printed conclusion, assumed as in Causal.Causality.ers_theorem_4_77, OQ-41 (d))"
@@ -4847,6 +4938,7 @@ status = "checked"
 # Causal.timelikeLine_ers_theorem_4_75_secondCountable.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in", "local_uniqueness"]
 statement = "ERS Thm 4.75 (ersthm:ThmEx), skeleton, each local development read with S a Cauchy surface of its patch (DEC-162): local developments covering S patch to one solution v on U = ⋃ D i, equal to each u_i on D i, with S ⊆ U and S a Cauchy surface of U for every causality of v that is causal on U"
 witness = "Causal.Causality.ers_theorem_4_75_secondCountable"
 under = "a family of patches (D i, u i, cau i) covering S, each a Cauchy local development (Causal.Causality.IsCauchyLocalDevelopment (D i) S for cau i: globally_hyperbolic and tarentin of cau i read on D i (ladder nodes), with compact slabs, and S a Cauchy surface of D i, DEC-162's reading of 'u_p a GHD'; S neither asked acausal in D i nor splitting it; local existence, Sogge); no causally_arc_connected; for i ≠ j and each component A of D i ∩ D j, Causal.Causality.RestartsIn (cau i) (D i) A S (u i = u j on V) (hcomp), as in the previous entry: A meets S, local_uniqueness on S ∩ A, an edge hypothesis and no node (DEC-162): Causal.Causality.LocalUniqueness (S ∩ A) A, frontier_stays_in, an edge hypothesis and no node (DEC-162): Causal.Causality.FrontierStaysIn (D i) S V A for every development V in A (Causal.Causality.IsDevelopmentIn: an open V ⊆ A containing S ∩ A on which u i = u j, with S a Cauchy surface of V), and slice_restart, an edge hypothesis and no node (DEC-162): Causal.Causality.SliceRestart (D i) S V A 'a strictly larger development in A' for every development V in A; for the conclusion's causality Cu (agreeing with each cau i on the opens of D i), ≤_U of Cu antisymmetric (is_causal of Cu read on U: part of ERS's printed conclusion, assumed as in the previous entry, OQ-41 (d))"
@@ -5330,7 +5422,9 @@ status = "checked"
 # reversals as entries: the extension corollary's, after the past one, and the globally hyperbolic
 # form of (B)'s, after (B) alone. Since T-lad-record-flrw-future-a (2026-11-28) it holds the globally
 # hyperbolic form of (A)'s as an entry too, last, with its witness from T-abs-flrw-future-a-witness
-# (04e84c58).
+# (04e84c58). Since T-lad-record-edge-consequences (2026-11-28) each entry of the block names
+# past_boundary_chart in edge_hypotheses, and the closed ambient's two instance checks are entries,
+# last: they take the chart as a hypothesis, where the other six refute it.
 #
 # The open-set form is not an entry. Causal.Causality.not_pastBoundaryChart_of_flrwType:
 # [T2Space M] [SecondCountableTopology M] (hcac : C.CausallyArcConnectedOn W)
@@ -5378,6 +5472,7 @@ status = "checked"
 # * On a witness: exp : ℝ → ℝ, onto (0, ∞) (Causal.timelikeLine_exp_not_pastBoundaryChart).
 [[consequence]]
 at = ["causally_arc_connected", "future_one_connected", "is_causal"]
+edge_hypotheses = "past_boundary_chart"
 statement = "Sbierski 2312.07443 Thm 1.5, abstract, for an extension ι : N → M: if N (Sbierski's M) is causally arc-connected, future one-connected and causal, and (A) and (B) hold on N, then ι(N) has a past boundary chart at no point of M (¬ C.PastBoundaryChart ι(N) Ũ p for every open Ũ and every p)"
 witness = "Causal.IsSpacetimeExtension.not_pastBoundaryChart_of_flrwType"
 under = "the nodes of `at` are of CN on N, the source; N a non-empty topological space with a causality CN, and ι : N → M with Causal.IsSpacetimeExtension CN C ι (OQ-154's reading); (A) every past-inextensible chronal curve δ of N (CN.PastInextensible ⊤, chronal on its segments) has chronological future N, ⋃ t I⁺(δ t) = N (hA); (B) every I⁻(x), x ∈ N, contains a Cauchy surface of N (hB); the conclusion refutes past_boundary_chart, the edge hypothesis, at W = ι(N), for every Ũ and p; the standing is of M, the target"
@@ -5404,6 +5499,7 @@ status = "checked"
 #   Causal.timelikeLine_iUnion_Iminus_eq_univ and (B⁻) Causal.timelikeLine_exists_cauchy_Iplus).
 [[consequence]]
 at = ["causally_arc_connected", "future_one_connected", "is_causal"]
+edge_hypotheses = "past_boundary_chart"
 statement = "Sbierski 2312.07443 Thm 1.5, abstract, time-reversed, for an extension ι : N → M: if N (Sbierski's M) is causally arc-connected, future one-connected and causal, and (A⁻) and (B⁻) hold on N, then ι(N) has a future boundary chart at no point of M (¬ C.FutureBoundaryChart ι(N) Ũ p for every open Ũ and every p)"
 witness = "Causal.IsSpacetimeExtension.not_futureBoundaryChart_of_flrwType"
 under = "the nodes of `at` are of CN on N, the source; N a non-empty topological space with a causality CN, and ι : N → M with Causal.IsSpacetimeExtension CN C ι (OQ-154's reading); (A⁻) every future-inextensible chronal curve δ of N (CN.FutureInextensible ⊤, chronal on its segments) has chronological past N, ⋃ t I⁻(δ t) = N (hA); (B⁻) every I⁺(x), x ∈ N, contains a Cauchy surface of N (hB); the conclusion refutes the time reversal of past_boundary_chart (Causal.Causality.FutureBoundaryChart, C.dual.PastBoundaryChart, no id of its own) at W = ι(N), for every Ũ and p; the standing is of M, the target"
@@ -5456,7 +5552,8 @@ status = "checked"
 #   line was not in Lean, so (A)'s globally hyperbolic form had no witness and no entry
 #   (T-abs-flrw-future-extension's REPORT.json findings[4], confirmed by its AUDIT-1). The local and
 #   M-forms have no entry, as for the past ones.
-# * The instance checks, no entry, the contrapositives:
+# * The instance checks, the contrapositives, entries since T-lad-record-edge-consequences (last in the
+#   block, with their comment):
 #   Causal.Causality.GloballyHyperbolic.not_flrwTypeA_of_pastBoundaryChart and
 #   Causal.Causality.GloballyHyperbolic.not_flrwTypeB_of_pastBoundaryChart (second countable, W
 #   causally arc-connected). On the half-space of 𝐌^{1+n}, n ≥ 1, they re-derive
@@ -5490,6 +5587,7 @@ status = "checked"
 # through (hG.isClosed_le hT) and hG.1.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = "past_boundary_chart"
 statement = "Sbierski 2312.07443 Thm 1.5, (A) alone in a closed ambient: on a globally hyperbolic, tarentin M, an open W every past-inextensible chronal curve of which has chronological future W in W has a past boundary chart at no point (¬ C.PastBoundaryChart W Ũ p for every open Ũ and every p)"
 witness = "Causal.Causality.GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeA"
 under = "W any open set of M; (A) on W: every past-inextensible chronal curve γ of W (C.PastInextensible W, chronal on its segments) has ⋃ t I⁺(γ t, W) = W (hA, the shape of Causal.Causality.not_pastBoundaryChart_of_flrwType's); no (B), no future one-connectedness and no causal arc-connectedness of W is asked; ≤_M is closed through Causal.Causality.GloballyHyperbolic.isClosed_le and antisymmetric through globally_hyperbolic's IsCausal conjunct; the conclusion refutes past_boundary_chart, the edge hypothesis, at W, for every Ũ and p"
@@ -5502,6 +5600,7 @@ status = "checked"
 # ⊢ ¬ C.PastBoundaryChart W Ũ p. It is the M-form through (hG.isClosed_le hT) and hG.1.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = "past_boundary_chart"
 statement = "Sbierski 2312.07443 Thm 1.5, (B) alone in a closed ambient: on a globally hyperbolic, tarentin M, a causally arc-connected open W every I⁻(x, W), x ∈ W, of which contains a Cauchy surface of W has a past boundary chart at no point (¬ C.PastBoundaryChart W Ũ p for every open Ũ and every p)"
 witness = "Causal.Causality.GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeB"
 under = "W any open set of M, causally arc-connected (C.CausallyArcConnectedOn W, hcac; not the node causally_arc_connected, which is of M); (B) on W: every I⁻(x, W), x ∈ W, contains a Cauchy surface of W, ∃ S, C.IsCauchySurfaceOn W S ∧ S ⊆ I⁻(x, W) (hB, the shape of Causal.Causality.not_pastBoundaryChart_of_flrwType's); no (A) and no future one-connectedness is asked; ≤_M is closed through Causal.Causality.GloballyHyperbolic.isClosed_le and antisymmetric through globally_hyperbolic's IsCausal conjunct; the conclusion refutes past_boundary_chart, the edge hypothesis, at W, for every Ũ and p"
@@ -5520,6 +5619,7 @@ status = "checked"
 # a witness (the block's comment).
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = "past_boundary_chart"
 statement = "Sbierski 2312.07443 Thm 1.5, (B) alone in a closed ambient, time-reversed: on a globally hyperbolic, tarentin M, a causally arc-connected open W every I⁺(x, W), x ∈ W, of which contains a Cauchy surface of W has a future boundary chart at no point (¬ C.FutureBoundaryChart W Ũ p for every open Ũ and every p)"
 witness = "Causal.Causality.GloballyHyperbolic.not_futureBoundaryChart_of_flrwTypeB"
 under = "W any open set of M, causally arc-connected (C.CausallyArcConnectedOn W, hcac; not the node causally_arc_connected, which is of M); (B⁻) on W: every I⁺(x, W), x ∈ W, contains a Cauchy surface of W, ∃ S, C.IsCauchySurfaceOn W S ∧ S ⊆ I⁺(x, W) (hB); no (A) or (A⁻) and no future one-connectedness is asked; ≤_M is closed through Causal.Causality.GloballyHyperbolic.isClosed_le and antisymmetric through globally_hyperbolic's IsCausal conjunct; the conclusion refutes the time reversal of past_boundary_chart (Causal.Causality.FutureBoundaryChart, C.dual.PastBoundaryChart, no id of its own) at W, for every Ũ and p"
@@ -5549,10 +5649,49 @@ status = "checked"
 # * No pair moves: (A⁻) and "≤ closed" are no nodes, and a consequence chains nothing.
 [[consequence]]
 at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = "past_boundary_chart"
 statement = "Sbierski 2312.07443 Thm 1.5, (A) alone in a closed ambient, time-reversed: on a globally hyperbolic, tarentin M, an open W every future-inextensible chronal curve of which has chronological past W in W has a future boundary chart at no point (¬ C.FutureBoundaryChart W Ũ p for every open Ũ and every p)"
 witness = "Causal.Causality.GloballyHyperbolic.not_futureBoundaryChart_of_flrwTypeA"
 under = "W any open set of M; (A⁻) on W: every future-inextensible chronal curve γ of W (C.FutureInextensible W, chronal on its segments) has ⋃ t I⁻(γ t, W) = W (hA); no (B) or (B⁻), no future one-connectedness and no causal arc-connectedness of W is asked; ≤_M is closed through Causal.Causality.GloballyHyperbolic.isClosed_le and antisymmetric through globally_hyperbolic's IsCausal conjunct; the conclusion refutes the time reversal of past_boundary_chart (Causal.Causality.FutureBoundaryChart, C.dual.PastBoundaryChart, no id of its own) at W, for every Ũ and p"
 standing = ["T2"]
+status = "checked"
+
+# The instance checks (T-lad-record-edge-consequences, 2026-11-28): the contrapositives of (A) alone
+# and (B) alone, read from Causal/FlrwTypeClosedAmbient.lean with no build.
+# Causal.Causality.GloballyHyperbolic.not_flrwTypeA_of_pastBoundaryChart: [T2Space M] (hT : C.Tarentin)
+# (hG : C.GloballyHyperbolic) (h : C.PastBoundaryChart W Ũ p) ⊢ ¬ (A) on W, (A) in the shape of (A)
+# alone's hA. Causal.Causality.GloballyHyperbolic.not_flrwTypeB_of_pastBoundaryChart: [T2Space M]
+# [SecondCountableTopology M] (hT) (hG) (hcac : C.CausallyArcConnectedOn W) (h) ⊢ ¬ (B) on W, (B) in
+# the shape of (B) alone's hB. W, Ũ and p are implicit (the module's variables).
+# * Read as consequences. They are the only entries that take the chart as a hypothesis: the other
+#   six that name past_boundary_chart refute it or its time reversal. A chart on a globally
+#   hyperbolic, tarentin T2 spacetime forces (A) to fail, and (B) when W is causally arc-connected and
+#   M second countable. That is what holds from the chart on, so both are entries, keyed with the id.
+#   Each is the contrapositive of (A) alone's, resp. (B) alone's, entry, so it adds the direction and
+#   no mathematics.
+# * The instance. At the half-space W = {t > 0} of 𝐌^{1+n}, n ≥ 1, with the chart
+#   Causal.minkowski_pastBoundaryChart at 0, they give Causal.minkowski_posHalfSpace_not_flrwTypeA and
+#   Causal.minkowski_posHalfSpace_not_flrwTypeB by closedness and antisymmetry, through
+#   Causal.minkowski_isCausal, Causal.minkowski_tarentin and Causal.minkowski_globallyHyperbolic (for
+#   (B) the half-space is causally arc-connected, Causal.minkowski_posHalfSpace_flrwType_check). The
+#   module does not import the layer-3 model; the closer's campaign Probe.lean checks the application.
+# * No pair moves: (A), (B) and "≤ closed" are no nodes, and a consequence chains nothing.
+[[consequence]]
+at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = "past_boundary_chart"
+statement = "Sbierski 2312.07443 Thm 1.5, (A) alone in a closed ambient, contrapositive (the instance check): on a globally hyperbolic, tarentin M, an open W with a past boundary chart (C.PastBoundaryChart W Ũ p for some open Ũ and point p) fails (A): some past-inextensible chronal curve of W has chronological future in W other than W"
+witness = "Causal.Causality.GloballyHyperbolic.not_flrwTypeA_of_pastBoundaryChart"
+under = "W and Ũ open sets of M, p a point of M; past_boundary_chart, the edge hypothesis, at W, Ũ and p (h), taken as a hypothesis; the conclusion is ¬(A) on W, (A) in the shape of (A) alone's hA (every past-inextensible chronal curve γ of W, C.PastInextensible W and chronal on its segments, has ⋃ t I⁺(γ t, W) = W); no (B), no future one-connectedness and no causal arc-connectedness of W is asked; ≤_M is closed through Causal.Causality.GloballyHyperbolic.isClosed_le and antisymmetric through globally_hyperbolic's IsCausal conjunct; the contrapositive of Causal.Causality.GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeA"
+standing = ["T2"]
+status = "checked"
+
+[[consequence]]
+at = ["globally_hyperbolic", "tarentin"]
+edge_hypotheses = "past_boundary_chart"
+statement = "Sbierski 2312.07443 Thm 1.5, (B) alone in a closed ambient, contrapositive (the instance check): on a globally hyperbolic, tarentin M, a causally arc-connected open W with a past boundary chart (C.PastBoundaryChart W Ũ p for some open Ũ and point p) fails (B): some I⁻(x, W), x ∈ W, contains no Cauchy surface of W"
+witness = "Causal.Causality.GloballyHyperbolic.not_flrwTypeB_of_pastBoundaryChart"
+under = "W and Ũ open sets of M, p a point of M; W causally arc-connected (C.CausallyArcConnectedOn W, hcac; not the node causally_arc_connected, which is of M); past_boundary_chart, the edge hypothesis, at W, Ũ and p (h), taken as a hypothesis; the conclusion is ¬(B) on W, (B) in the shape of (B) alone's hB (∀ x ∈ W, ∃ S, C.IsCauchySurfaceOn W S ∧ S ⊆ I⁻(x, W)); no (A) and no future one-connectedness is asked; ≤_M is closed through Causal.Causality.GloballyHyperbolic.isClosed_le and antisymmetric through globally_hyperbolic's IsCausal conjunct; the contrapositive of Causal.Causality.GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeB"
+standing = ["T2", "second_countable"]
 status = "checked"
 
 # ---- consequences at has_chronal_neighbour, and the boundary form of Lemma 2.17
@@ -5603,6 +5742,7 @@ status = "checked"
 # of M away from ∂O (Causal.Causality.exists_leaving_of_local).
 [[consequence]]
 at = "causally_arc_connected"
+edge_hypotheses = "chronal_neighbour_at_boundary"
 statement = "Sbierski 1507.00601 Lemma 2.17 in ETT, boundary form: for an open embedding ι : N → M of a non-empty space onto a proper subset, a chronal curve γ of C or of C.dual lies in ι(N) on [0, 1), ends on ∂ι(N), and is a chronal curve of the spacetime ι(N) on every [0, s], s < 1"
 witness = "Causal.Causality.exists_leaving_of_isOpenEmbedding"
 under = "chronal_neighbour_at_boundary at O = ι(N), the localisation hypothesis at the frontier points of ι(N) only, an edge hypothesis and no node (DEC-159): every p ∈ ∂ι(N) has a chronal neighbour, Causal.Causality.HasChronalNeighbour p (I⁺(p) or I⁻(p) non-empty in M) (hchr), which has_chronal_neighbour (ladder node) gives at every point; ι an open embedding (IsOpenEmbedding ι), N non-empty, range ι ≠ M; M connected (standing)"
@@ -5616,6 +5756,7 @@ status = "checked"
 # (Causal.Causality.hasChronalNeighbour_of_mem_boundary).
 [[consequence]]
 at = "causally_arc_connected"
+edge_hypotheses = "chronal_neighbour_at_boundary"
 statement = "for every open O, a chronal curve of M, future or past, leaves O (∂⁺O ∪ ∂⁻O ≠ ∅) iff some frontier point of O has a chronal neighbour"
 witness = "Causal.Causality.futureBoundary_union_pastBoundary_nonempty_iff"
 under = "O open; nothing else: the right side of the iff is chronal_neighbour_at_boundary at one frontier point only, ∃ p ∈ ∂O with Causal.Causality.HasChronalNeighbour p (the edge hypothesis, no node, DEC-159, asks it at every p ∈ ∂O)"
@@ -5625,6 +5766,7 @@ status = "checked"
 # C.HasChronalNeighbour p) ⊢ frontier O ⊆ closure (C.futureBoundary O ∪ C.pastBoundary O).
 [[consequence]]
 at = "causally_arc_connected"
+edge_hypotheses = "chronal_neighbour_at_boundary"
 statement = "for every open O, if every frontier point of O has a chronal neighbour, the endpoints of leaving chronal curves, ∂⁺O ∪ ∂⁻O, are dense in ∂O"
 witness = "Causal.Causality.frontier_subset_closure_boundary"
 under = "O open; chronal_neighbour_at_boundary at O, an edge hypothesis and no node (DEC-159): Causal.Causality.HasChronalNeighbour p for every p ∈ ∂O (hchr), which has_chronal_neighbour (ladder node) gives"
@@ -5906,6 +6048,7 @@ status = "checked"
 # causality near ∂W only.
 [[consequence]]
 at = ["causally_arc_connected", "locally_strongly_causal"]
+edge_hypotheses = "chronal_neighbour_at_boundary"
 statement = "the causal skeleton of Sbierski 1507.00601 Thm 3.1 and Thm 4.9: for a proper non-empty open W, causally arc-connected and future one-connected as a spacetime, with chronal neighbours at its frontier, a chronal curve of C or of C.dual leaves W at a frontier point, is future-inextensible in W, and has precompact chart diamonds at its end containing the diamonds of W (ExitDiamonds W γ)"
 witness = "Causal.Causality.exists_c0_extension_skeleton"
 under = "W ⊊ M open and non-empty (hne, hproper); chronal_neighbour_at_boundary at O = W (hchr); W causally arc-connected and future one-connected as a spacetime (CausallyArcConnectedOn W, FutureOneConnectedOn W)"
@@ -5929,6 +6072,7 @@ status = "checked"
 # is causally_arc_connected; the assembly above is this form with hsc from the node.
 [[consequence]]
 at = "causally_arc_connected"
+edge_hypotheses = "chronal_neighbour_at_boundary"
 statement = "the causal skeleton of Sbierski 1507.00601 Thm 3.1 with strong causality near the frontier only: for a proper non-empty open W, causally arc-connected and future one-connected as a spacetime, every frontier point of which has a chronal neighbour and an open neighbourhood strongly causal as a spacetime, a chronal curve of C or of C.dual leaves W at a frontier point, is future-inextensible in W, and has ExitDiamonds W at its end"
 witness = "Causal.Causality.exists_c0_extension_skeleton_of_frontier"
 under = "W ⊊ M open and non-empty; chronal_neighbour_at_boundary at O = W (hchr); every frontier point of W with an open neighbourhood U strongly causal as a spacetime (hsc: C.StronglyCausalOn U, locally_strongly_causal at ∂W only); W causally arc-connected and future one-connected as a spacetime (CausallyArcConnectedOn W, FutureOneConnectedOn W)"
@@ -5950,6 +6094,7 @@ status = "checked"
 # Causal.IsSpacetimeExtension.exists_c0_skeleton_of_hasChronalNeighbourEverywhere.
 [[consequence]]
 at = ["causally_arc_connected", "locally_strongly_causal"]
+edge_hypotheses = "chronal_neighbour_at_boundary"
 statement = "the causal skeleton of Sbierski 1507.00601 Thm 3.1 and Thm 4.9 for an extension ι : N → M: a chronal curve of M (of C or of C.dual) leaves ι(N) at a frontier point, is ι ∘ δ before it for a curve δ of N chronal on every [0, s], s < 1, and future-inextensible in N, has ExitDiamonds ι(N) at its end, and the diamonds of N between points of δ are those of ι(N)"
 witness = "Causal.IsSpacetimeExtension.exists_c0_skeleton"
 under = "N a non-empty topological space with a causality CN and ι : N → M with Causal.IsSpacetimeExtension CN C ι; chronal_neighbour_at_boundary at O = range ι (hchr); N causally arc-connected and future one-connected (causally_arc_connected and future_one_connected of CN)"
@@ -6252,6 +6397,7 @@ status = "checked"
 # T-lad-record-curves-corollaries (2026-11-22).
 [[consequence]]
 at = "curve_nested"
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Cor 4.73 (erscor:CorUniqueSub), skeleton: for subluminal equations, if u₁ is moreover an m-GHD, two developments of the same data agree on U₁ ∩ U₂"
 witness = "Causal.Causality.ers_corollary_4_73_secondCountable"
 under = "curve nesting of C₂ in Minkowski's Cm on W = U₂ (subluminality, C₂ the narrower: hnest); is_causal of Cm (ladder node: hm); S preconnected, acausal for Cm (OQ-41 (c): ERS print m-achronal), a Cauchy surface of U₁ for Cm and of U₂ for C₂; globally_hyperbolic and tarentin of C read on U₁ (ladder nodes of the causality sort: hG, hT); S acausal in U₁ for C, splitting U₁, with compact slabs; the solutions an agreement predicate that glues (Causal.AgreementGlues); a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162); Causal.Causality.IsCommonDevelopment); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162), as in Thm 4.64's entry (at globally_hyperbolic, tarentin)"
@@ -6267,6 +6413,7 @@ status = "checked"
 # `_noArc` form. S stays acausal for Cm (hmacausal, the paper's own hypothesis).
 [[consequence]]
 at = "curve_nested"
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Cor 4.73 (erscor:CorUniqueSub), skeleton, with S a Cauchy surface of U₁ (DEC-162): for subluminal equations, if u₁ is moreover an m-GHD, two developments of the same data agree on U₁ ∩ U₂"
 witness = "Causal.Causality.ers_corollary_4_73_of_isCauchySurfaceOn_secondCountable_noArc"
 under = "curve nesting of C₂ in Minkowski's Cm on W = U₂ (subluminality, C₂ the narrower: hnest); is_causal of Cm (ladder node: hm); S preconnected, acausal for Cm (OQ-41 (c)), a Cauchy surface of U₁ for Cm and of U₂ for C₂; globally_hyperbolic and tarentin of C read on U₁ (ladder nodes of the causality sort: hG, hT); S a Cauchy surface of U₁ for C (hC₁, DEC-162); no causally_arc_connected of C on U₁ (the trade form's harc, not needed); compact slabs; the solutions an agreement predicate that glues; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
@@ -6461,6 +6608,7 @@ status = "checked"
 # 4.64's); conclusion agree (U₁ ⊓ U₂). U₁ ∩ U₂ connected is Lemma 4.70's conclusion, not a hypothesis.
 [[consequence]]
 at = "inextensible_nested"
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Cor 4.71 (erscor:CorSupLum), skeleton: when the causality Cτ of a field T is inextensibly nested in both developments' ((4.62), superluminal equations) and every inextensible Cτ-curve meets S at most once, two developments of the same data agree on U₁ ∩ U₂"
 witness = "Causal.Causality.ers_corollary_4_71_secondCountable"
 under = "inextensible nesting of Cτ in C on W = U₁ and of Cτ in C₂ on W = U₂ (the node twice, Cτ the narrower: hn₁, hn₂); is_causal of Cτ (ladder node); every inextensible causal curve of M for Cτ meets S at most once; S preconnected, a Cauchy surface of U₁ for C and of U₂ for C₂; globally_hyperbolic and tarentin of C read on U₁ (ladder nodes of the causality sort: hG, hT); S acausal in U₁ for C, with compact slabs; the solutions an agreement predicate that glues (Causal.AgreementGlues); a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162); Causal.Causality.IsCommonDevelopment); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162), as in Thm 4.64's entry (at globally_hyperbolic, tarentin)"
@@ -6476,6 +6624,7 @@ status = "checked"
 # `_noArc` form.
 [[consequence]]
 at = "inextensible_nested"
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Cor 4.71 (erscor:CorSupLum), skeleton, with S a Cauchy surface of U₁ and not asked acausal in it (DEC-162): when Cτ is inextensibly nested in both developments' causalities and every inextensible Cτ-curve meets S at most once, two developments of the same data agree on U₁ ∩ U₂"
 witness = "Causal.Causality.ers_corollary_4_71_of_isCauchySurfaceOn_secondCountable_noArc"
 under = "inextensible nesting of Cτ in C on W = U₁ and of Cτ in C₂ on W = U₂ (the node twice, Cτ the narrower: hn₁, hn₂); is_causal of Cτ (ladder node); every inextensible causal curve of M for Cτ meets S at most once; S preconnected, a Cauchy surface of U₁ for C and of U₂ for C₂; globally_hyperbolic and tarentin of C read on U₁ (ladder nodes of the causality sort: hG, hT); neither S acausal in U₁ nor causally_arc_connected of C on U₁ (the trade form's harc, not needed); compact slabs; the solutions an agreement predicate that glues; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
@@ -6511,6 +6660,7 @@ status = "checked"
 # about developments, no ladder node.
 [[consequence]]
 at = ["curve_nested", "inextensible_nested"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Thm 4.79 (ersthm:ThmMUGHD), skeleton: for a subluminal equation with data on a preconnected, m-acausal S, the MUGHD exists: a unique development whose domain contains that of every unique development"
 witness = "Causal.ers_theorem_4_79_secondCountable"
 under = "for every solution u on every open U, curve nesting and inextensible nesting of its causality cau u in Minkowski's Cm on W = U (the two nodes, cau u the narrower: hsub, hinext), and causally_arc_connected of cau u read on U (ladder node of the causality sort: harc); is_causal of Cm (ladder node: hm); S preconnected and acausal for Cm; the abstract equation: solutions local and gluing, the causality following the solution (Causal.SolutionLocal, Causal.SolutionsGlue, Causal.CausalityFollows); a development exists (hex: Thm 4.75's existence); the Minkowski fact hDm (as in the previous entry); for every m-development (U, u) (Causal.IsMDevelopment): globally_hyperbolic and tarentin of cau u read on U (ladder nodes of the causality sort: hG, hT), compact slabs; for every m-development (U₁, u₁) and development (U₂, u₂) (Causal.IsDevelopment: S Cauchy in U₂, DEC-162): a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)), frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for cau u₁ and every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for cau u₁ and every common development V), edge hypotheses and no nodes (DEC-162), Cor 4.73's quantified over these pairs"
@@ -6524,10 +6674,120 @@ status = "checked"
 # IsMaximalMDevelopment.le_of_isMaximalUniqueDevelopment.
 [[consequence]]
 at = ["curve_nested", "inextensible_nested"]
+edge_hypotheses = ["slice_restart", "frontier_stays_in"]
 statement = "ERS Thm 4.80 (ersthm:consider_subluminal_quasilinear_wave), skeleton: for a subluminal equation with data on a preconnected, m-acausal S, the m-MGHD exists: an m-development whose domain contains that of every m-development, which it extends"
 witness = "Causal.ers_theorem_4_80_secondCountable"
 under = "as Thm 4.79's (the previous entry): curve nesting and inextensible nesting of each solution's cau u in Cm on its U (the two nodes: hsub, hinext), causally_arc_connected of cau u on U (harc); is_causal of Cm (hm); S preconnected and acausal for Cm; the abstract equation (Causal.SolutionLocal, Causal.SolutionsGlue, Causal.CausalityFollows); a development exists (hex); the Minkowski fact hDm; globally_hyperbolic and tarentin of each m-development's causality on its domain (hG, hT), compact slabs; for every m-development (U₁, u₁) and development (U₂, u₂): a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)), frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂)) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development') for cau u₁ and every common development V, edge hypotheses and no nodes (DEC-162)"
 standing = ["T2", "second_countable"]
+status = "checked"
+
+# ---- consequences of an edge hypothesis alone, with no `at` (T-lad-record-edge-consequences,
+# 2026-11-28; the form of T-tool-ladder-edge-consequences, e8f93c89, kb/0340): corresponding_compact's.
+# Its Lean definition Causal.Gluing.CorrespondingCompact j₁ j₂ is a predicate on a gluing datum
+# j₁ : W → X, j₂ : W → Y with no causality, so a statement under it belongs to no node: each entry
+# names the id in edge_hypotheses and has no `at` (DEC-160, OQ-40; the [[edge_hypothesis]]'s note).
+# Read from Causal/GluingCompact.lean (T-abs-gluing-compact-def, 5eed9fff) and, for the sets, from
+# Causal/GluingHausdorff.lean, with no build; each name was resolved by tools/ladder.py's index.
+# * The sets. Sbierski's C is Causal.Gluing.correspondingLeft j₁ j₂, the points of ∂ j₁(W) with a
+#   corresponding point (Sbierski 1309.7591 Def 3.5, Causal.Gluing.IsCorrespondingBoundaryPair).
+#   Chruściel's H is Causal.Gluing.nonHausdorffLeft j₁ j₂, the points of X whose image in the gluing
+#   Causal.Gluing j₁ j₂ is a non-Hausdorff point (Causal.nonHausdorffPoints). The corresponding pairs
+#   are Causal.Gluing.correspondingPairs j₁ j₂ ⊆ X × Y, closed with no hypothesis
+#   (Causal.Gluing.isClosed_correspondingPairs, the pair form DEC-160 keeps beside these).
+# * `standing`. A gluing consequence has no M. Its words are the Mathlib classes the witness takes as
+#   instance arguments on the glued spaces: T2 is [T2Space X] [T2Space Y], or [∀ i, T2Space (M i)] for
+#   a family, and `under` says which. ETT's spacetimes are Hausdorff, so on them the word is ambient.
+# * Which are entries: the statements under the property, the target's list (the proper-map form, C
+#   and H closed on the X side, the non-Hausdorff points closed with the property on both sides, the
+#   family forms, the connectedness step of prop:Cauchy_point_min). Not entries: the forms
+#   (Causal.Gluing.correspondingCompact_iff, Iff.rfl to the inline hypothesis;
+#   Causal.Gluing.correspondingCompact_iff_forall, every point of X;
+#   Causal.Gluing.correspondingCompact_iff_isProperMap, for X weakly locally compact the property is
+#   the first entry's properness, its converse a sufficient condition); the step
+#   Causal.Gluing.CorrespondingCompact.isClosed_image_fst (a closed set of corresponding pairs projects
+#   to a closed set of X), through which the first two go; DEC-160's conjunction
+#   Causal.Gluing.isClosed_correspondingPairs_and_nonHausdorffLeft, the H entry beside the pair form;
+#   and every statement that concludes or refutes the property (its sufficient conditions, the
+#   exponential and shear gluings, the line with two origins), which the note keeps.
+# * No pair moves: the entries have no `at`, and matrix, emit-lean and dot read no consequence.
+
+# The proper-map form: (h : CorrespondingCompact j₁ j₂) ⊢ IsProperMap (fun p : correspondingPairs j₁ j₂
+# => (p : X × Y).1), for any topological spaces X, Y and any maps (no topology on W). The proof is
+# isProperMap_iff_isClosedMap_and_compact_fibers, the closed map through isClosed_image_fst.
+[[consequence]]
+edge_hypotheses = "corresponding_compact"
+statement = "Under corresponding_compact the projection (x, y) ↦ x of the corresponding boundary pairs onto X is a proper map (continuous, closed, with compact fibres)"
+witness = "Causal.Gluing.CorrespondingCompact.isProperMap"
+under = "corresponding_compact, the edge hypothesis, on the X side: Causal.Gluing.CorrespondingCompact j₁ j₂ (h); nothing else: any topological spaces X and Y and any maps j₁ : W → X, j₂ : W → Y, with no topology on W and no embedding; the pairs are Causal.Gluing.correspondingPairs j₁ j₂, a subspace of X × Y"
+status = "checked"
+
+# C closed: (h : CorrespondingCompact j₁ j₂) ⊢ IsClosed (correspondingLeft j₁ j₂), the inline form
+# Causal.Gluing.isClosed_correspondingLeft_of_isCompact restated with the named property.
+[[consequence]]
+edge_hypotheses = "corresponding_compact"
+statement = "Under corresponding_compact Sbierski's C, the points of ∂ j₁(W) having a corresponding point in ∂ j₂(W), is closed in X"
+witness = "Causal.Gluing.isClosed_correspondingLeft_of_correspondingCompact"
+under = "corresponding_compact, the edge hypothesis, on the X side: Causal.Gluing.CorrespondingCompact j₁ j₂ (h); nothing else (any topological spaces X, Y and maps j₁, j₂); C is Causal.Gluing.correspondingLeft j₁ j₂"
+status = "checked"
+
+# H closed, the compact form: [T2Space X] [T2Space Y] (hj₁ : IsOpenEmbedding j₁)
+# (hj₂ : IsOpenEmbedding j₂) (h : CorrespondingCompact j₁ j₂) ⊢ IsClosed (nonHausdorffLeft j₁ j₂).
+# DEC-160's two forms in one statement: Causal.Gluing.isClosed_correspondingPairs_and_nonHausdorffLeft.
+[[consequence]]
+edge_hypotheses = "corresponding_compact"
+statement = "Chruściel 1112.5779 Lemma 3.3's compact form (DEC-160): under corresponding_compact, for open embeddings into Hausdorff spaces, H, the points of X whose image in the gluing is a non-Hausdorff point, is closed in X"
+witness = "Causal.Gluing.isClosed_nonHausdorffLeft_of_correspondingCompact"
+under = "X and Y Hausdorff ([T2Space X] [T2Space Y]: the standing T2, on both glued spaces); W a topological space and j₁ : W → X, j₂ : W → Y open embeddings (hj₁, hj₂); corresponding_compact, the edge hypothesis, on the X side: Causal.Gluing.CorrespondingCompact j₁ j₂ (h); H is Causal.Gluing.nonHausdorffLeft j₁ j₂, the preimage in X of the non-Hausdorff points of the gluing Causal.Gluing j₁ j₂"
+standing = ["T2"]
+status = "checked"
+
+# Both sides: [T2Space X] [T2Space Y] (hj₁) (hj₂) (h₁ : CorrespondingCompact j₁ j₂)
+# (h₂ : CorrespondingCompact j₂ j₁) ⊢ IsClosed (nonHausdorffPoints (Gluing j₁ j₂)), through the X-side
+# H (the previous entry) and the Y-side H, which is C for (j₂, j₁) (Causal.Gluing.preimage_ι₂_nonHausdorffPoints).
+# On the exponential gluing, where the X side fails, the set is not closed
+# (Causal.Gluing.not_isClosed_nonHausdorffPoints_expGluing; the note).
+[[consequence]]
+edge_hypotheses = "corresponding_compact"
+statement = "With corresponding_compact on both sides, for open embeddings into Hausdorff spaces, the non-Hausdorff points of the gluing of X and Y along W form a closed set"
+witness = "Causal.Gluing.isClosed_nonHausdorffPoints_of_correspondingCompact"
+under = "X and Y Hausdorff ([T2Space X] [T2Space Y]: the standing T2, on both glued spaces); W a topological space and j₁, j₂ open embeddings (hj₁, hj₂); corresponding_compact, the edge hypothesis, on both sides: Causal.Gluing.CorrespondingCompact j₁ j₂ (h₁, the X side) and Causal.Gluing.CorrespondingCompact j₂ j₁ (h₂, the Y side); the gluing is Causal.Gluing j₁ j₂ and its non-Hausdorff points Causal.nonHausdorffPoints"
+standing = ["T2"]
+status = "checked"
+
+# The family form: {D : FamilyGlueData I M} [∀ i, T2Space (M i)] (i : I)
+# (hlf : LocallyFinite fun j => frontier (D.U i j : Set (M i)))
+# (h : ∀ j, CorrespondingCompact (Subtype.val : D.U i j → M i) (D.φ i j))
+# ⊢ IsClosed (D.ι i ⁻¹' nonHausdorffPoints D.Glued), through
+# Causal.CBG.FamilyGlueData.preimage_ι_nonHausdorffPoints (that preimage is ⋃ j of the C of (i, j)).
+# With finitely many pieces ([Finite I]) hlf is locallyFinite_of_finite: the next entry.
+[[consequence]]
+edge_hypotheses = "corresponding_compact"
+statement = "For a family gluing with Hausdorff pieces, the non-Hausdorff points of the glued space seen in a piece M i are closed in M i when corresponding_compact holds for (i, j) for every j and the boundaries ∂ U i j are locally finite in M i"
+witness = "Causal.CBG.FamilyGlueData.isClosed_preimage_ι_nonHausdorffPoints"
+under = "a family glue datum D (Causal.CBG.FamilyGlueData: spaces M i, opens U i j ⊆ M i, continuous transitions φ i j : U i j → M j with values in U j i, the cocycle condition); every piece Hausdorff ([∀ i, T2Space (M i)]: the standing T2, on every M i); a fixed index i; the frontiers ∂ U i j, j ∈ I, locally finite in M i (hlf); corresponding_compact, the edge hypothesis, for every j: Causal.Gluing.CorrespondingCompact (Subtype.val : U i j → M i) (φ i j) (h); the set closed is the preimage under D.ι i of the non-Hausdorff points of Causal.CBG.FamilyGlueData.Glued"
+standing = ["T2"]
+status = "checked"
+
+[[consequence]]
+edge_hypotheses = "corresponding_compact"
+statement = "The family form for finitely many pieces: with Hausdorff pieces and corresponding_compact for (i, j) for every j, the non-Hausdorff points of the glued space seen in a piece M i are closed in M i"
+witness = "Causal.CBG.FamilyGlueData.isClosed_preimage_ι_nonHausdorffPoints_of_finite"
+under = "a family glue datum D (Causal.CBG.FamilyGlueData) with finitely many pieces ([Finite I], in place of the previous entry's local finiteness hlf); every piece Hausdorff ([∀ i, T2Space (M i)]: the standing T2, on every M i); a fixed index i; corresponding_compact, the edge hypothesis, for every j: Causal.Gluing.CorrespondingCompact (Subtype.val : U i j → M i) (φ i j) (h)"
+standing = ["T2"]
+status = "checked"
+
+# The connectedness step of ETT's proof of prop:Cauchy_point_min (ETT.tex:2303: "Proposition
+# prop:C_connexe then shows that c_n is entirely contained in C_1"): (h : CorrespondingCompact j₁ j₂)
+# (hopen : ∃ O, IsOpen O ∧ O ∩ frontier (range j₁) = correspondingLeft j₁ j₂) {c : Set X}
+# (hc : IsPreconnected c) (hcf : c ⊆ frontier (range j₁)) (hmeet : (c ∩ correspondingLeft j₁ j₂).Nonempty)
+# ⊢ c ⊆ correspondingLeft j₁ j₂, through C closed (the C entry). Without the property the step fails
+# as topology with both halves of prop:C_connexe holding (Causal.Gluing.expGluing_not_subset_correspondingLeft):
+# the ETT ledger's finding at prop:C_connexe (the note). The step is inside a proof: no label.
+[[consequence]]
+edge_hypotheses = "corresponding_compact"
+statement = "The connectedness step of ETT's proof of prop:Cauchy_point_min, through prop:C_connexe: under corresponding_compact, if Sbierski's C is open in ∂ j₁(W), a preconnected subset of ∂ j₁(W) meeting C lies in C"
+witness = "Causal.Gluing.CorrespondingCompact.subset_correspondingLeft_of_isPreconnected"
+under = "corresponding_compact, the edge hypothesis, on the X side: Causal.Gluing.CorrespondingCompact j₁ j₂ (h); C (Causal.Gluing.correspondingLeft j₁ j₂) open in ∂ j₁(W): an open O of X with O ∩ ∂ j₁(W) = C (hopen, the first half of prop:C_connexe); a subset c of ∂ j₁(W), preconnected and meeting C (hc, hcf, hmeet); nothing else (any topological spaces X, Y and maps j₁, j₂)"
 status = "checked"
 
 # ------------------------------------------------------------------ transfers along a nesting
