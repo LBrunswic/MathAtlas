@@ -1,0 +1,56 @@
+--- /tmp/ss-base/tools/ladder.py	2026-11-28 18:29:29.315186885 +0000
++++ /tmp/ss-hub/tools/ladder.py	2026-11-28 19:16:35.787755523 +0000
+@@ -65,12 +65,12 @@
+ an id or a list of ids; an empty list (omit the key); an id that is no [[edge_hypothesis]] id, a
+ [[property]] id (a node, which goes in `at`) told apart from an unknown one; a repeated id; and an
+ empty `at` beside the key (omit `at`). Without the key, `at` is required and non-empty, as before.
+-The witness resolves namespace-exactly and `standing` is read as on every consequence. An
+-[[edge_hypothesis]] id in `at`, or in the ids of another entry (from, to, a fact's property, a
+-transfer's narrower and wider), is an unknown property, with a hint naming the key (a transfer's
+-pair and property say only that it is not a property). `under` is not compared with the key.
+-matrix, emit-lean and dot read no [[consequence]], so they ignore the key and the entries without
+-`at`.
++The witness resolves namespace-exactly and `standing` is read as on every consequence (on which
++spaces, when there is no `at`: Standing hypotheses, below). An [[edge_hypothesis]] id in `at`, or
++in the ids of another entry (from, to, a fact's property, a transfer's narrower and wider), is an
++unknown property, with a hint naming the key (a transfer's pair and property say only that it is
++not a property). `under` is not compared with the key. matrix, emit-lean and dot read no
++[[consequence]], so they ignore the key and the entries without `at`.
+ 
+ status is seed | checked. Lean names (property `lean`, every witness and counterexample) resolve
+ NAMESPACE-EXACTLY: a name is found when it is the full name of a declaration of
+@@ -118,10 +118,8 @@
+ valid as before. emit-lean does not run check, so the rule changes no text it writes.
+ 
+ Standing hypotheses. `standing` lists hypotheses on the topological space M that are not ladder
+-nodes; each word is a Mathlib class on M, which the witness takes as an instance argument. On a
+-[[consequence]] without `at`, which has no M, the words are classes on the spaces its edge
+-hypotheses read (for corresponding_compact's, the glued spaces X and Y, or every piece M i of a
+-family), and its `under` says which:
++nodes; each word is a Mathlib class on M, which the witness takes as an instance argument (on a
++[[consequence]] without `at`, which has no M, a class on another space: below):
+ 
+     T0 T1 T2 T3 regular normal   T0Space T1Space T2Space T3Space RegularSpace NormalSpace
+     R1                           R1Space
+@@ -142,6 +140,21 @@
+ closed under them: the ambient {T2, second_countable} is {T0, T1, R1, T2, second_countable,
+ first_countable, separable}.
+ 
++The standing of a consequence without `at` (T-tool-ladder-standing-space). It stays a list of
++words, and each word is a class on one of the spaces its edge hypotheses read (for
++corresponding_compact's, the glued spaces X and Y, or every piece M i of a family); its `under`
++says which: so compact, in correspondingCompact_of_compactSpace, is Y's and not X's. A class on a
++space the edge hypotheses do not read takes no word, and `under` says it: so the T2Space of the
++gluing Causal.Gluing j₁ j₂ in Causal.Gluing.correspondingCompact_of_t2Space (corresponding_compact
++reads X, Y and the two maps, not the quotient), a real hypothesis there (it amounts to T2 on X and
++Y and no corresponding pair), which the word T2, ambient, would show as one every ETT spacetime
++has. No form keys the words by space: nothing decides on them (matrix, emit-lean and dot read no
++consequence; check reads each word against the vocabulary, the blueprint against the ambient, word
++by word); no [[edge_hypothesis]] declares a space, and a form keyed by the spaces they read could
++not name the gluing either; and each implication of the vocabulary has one premise, so the closure
++of the list is the union of its closures on each space: the list loses only which space a word is
++on, which `under` says.
++
+ Classification. An edge is valid on a space S (a closed set of words) when its `standing` is in S.
+ For each property a, closure(a) is the transitive closure of {a} through the [[implies]] edges
+ valid on the ambient (a conjunction premise counts only when all its ids hold). An [[implies]] with

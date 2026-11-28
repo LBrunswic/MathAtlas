@@ -1,0 +1,66 @@
+--- /tmp/ss-base/tests/test_programme.py	2026-11-28 18:29:29.323957034 +0000
++++ /tmp/ss-hub/tests/test_programme.py	2026-11-28 19:17:38.662643118 +0000
+@@ -1655,6 +1655,63 @@
+             self.assertIn(want, errs[0], name)
+ 
+ 
++class LadderStandingSpace(unittest.TestCase):
++    """T-tool-ladder-standing-space: on a [[consequence]] without `at` the standing stays a list of
++    words, each a class on one of the spaces its edge hypotheses read, its `under` saying which; a
++    class on a space they do not read (the gluing of correspondingCompact_of_t2Space) takes no word,
++    and `under` says it. A convention of the docstring, with no form keyed by space: these tests pin
++    both, so that a per-space form cannot arrive without the docstring that says it."""
++    UNDER = "compact on Y only, locally_compact on X only; the gluing Hausdorff, in words only"
++
++    def ladder(self, **c):
++        d = ladder5([edge(["a"], "b", "w_ab")],
++                    edge_hypothesis=[{"id": "eh", "lean": "P.eh", "what": "x", "reads": "X and Y"}])
++        d["consequence"] = [dict({"edge_hypotheses": "eh", "statement": "s", "witness": "w_cons",
++                                  "status": "checked", "under": self.UNDER}, **c)]
++        return d
++
++    def chk(self, d):
++        return ld.check(d, NAMES | {CC + x for x in "ABCDE"} | {"P.eh", "w_cons", "w_ab"}, LABELS)
++
++    def test_the_docstring_states_the_convention(self):
++        doc = " ".join(ld.__doc__.split())
++        for phrase in ("The standing of a consequence without `at` (T-tool-ladder-standing-space). "
++                       "It stays a list of words",
++                       "each word is a class on one of the spaces its edge hypotheses read",
++                       "its `under` says which",
++                       "A class on a space the edge hypotheses do not read takes no word, and `under` "
++                       "says it",
++                       "Causal.Gluing.correspondingCompact_of_t2Space",
++                       "No form keys the words by space"):
++            self.assertIn(phrase, doc)
++
++    def test_the_list_is_the_one_form(self):
++        # words on two spaces in one list, and no word at all: valid, read as written
++        for words in (["compact", "locally_compact"], ["T2"], []):
++            d = self.ladder(standing=words)
++            self.assertEqual(self.chk(d), [], words)
++            self.assertEqual(ld.standing(d["consequence"][0]), words)
++        d = self.ladder()
++        self.assertEqual((self.chk(d), ld.standing(d["consequence"][0])), ([], []))
++        # a table keyed by space, or a word qualified by one, is refused as any other value
++        for bad, want in (({"Y": ["compact"], "X": ["locally_compact"]}, "standing must be a list of words"),
++                          (["Y.compact"], "unknown standing word 'Y.compact'"),
++                          (["gluing:T2"], "unknown standing word 'gluing:T2'")):
++            errs = self.chk(self.ladder(standing=bad))
++            self.assertEqual(len(errs), 1, (bad, errs))
++            self.assertIn(want, errs[0], bad)
++        self.assertEqual(ld.standing({"standing": {"Y": ["compact"]}}), [])
++
++    def test_the_closure_of_a_list_is_the_union_of_its_closures(self):
++        """Every implication of the vocabulary has one premise, so closing a list of words on two
++        spaces loses only which space a word is on (the docstring's soundness of the one list)."""
++        self.assertTrue(all(isinstance(imp, tuple) and all(w in ld.STANDING for w in imp)
++                            for _, imp in ld.STANDING.values()))
++        for u in ld.STANDING:
++            for v in ld.STANDING:
++                self.assertEqual(ld.vocab_closure([u, v]), ld.vocab_closure([u]) | ld.vocab_closure([v]), (u, v))
++
++
+ class BinderEdgeHypotheses(unittest.TestCase):
+     def setUp(self):
+         self.lp = os.path.join(ROOT, "papers", "zz-binder-eh-test", "ledger")
