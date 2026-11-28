@@ -1503,3 +1503,26 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
   - wave 64: T-abs-ers-4-64-local-uniqueness-witness (closer) and T-tool-ladder-lineref-near (tactician);
   - wave 65: T-tac-dual-emitter-examples (exclusive), with T-lad-cite-4-64-local-uniqueness-witness once promoted;
   - wave 66: T-tac-dual-rule-coverage once promoted.
+
+## 2026-11-28 18:00 · wave of 2 · T-abs-ers-4-64-local-uniqueness-witness, T-tool-ladder-lineref-near
+- T-abs-ers-4-64-local-uniqueness-witness (abstract, layer 1): Causal.ErsWitnesses §7 instances ERS Thm 4.64 with Prop 4.63 assembled, in its T2 form (timelikeLine_ers_theorem_4_64_of_localUniqueness) and its trade form. Neither form had an instance.
+  - The instance: U₁ = ℝ, U₂ = ]-1, 1[, S = {0}, clampAgree. Each theorem has no hypothesis of its own, and every hypothesis of its form is discharged.
+  - The audit showed the instance is real: clampAgree fails on ℝ and on ]-2, 2[, the conclusion is wider than hloc's set, and hstay and hstep are met, not vacuous.
+  - No import change; constant dump 60 → 62. §1–§6 moved down 12 lines with the docstring; no live citation points into them.
+  - Audit clean. README row added.
+- T-tool-ladder-lineref-near (tooling): the lint asks a commit within 3 lines of each reference, above or below. The shipped ladder needs both directions: the :461 references are dated from the line below.
+  - An undated reference at the farthest line of the five longest paragraphs now fails in all five; HEAD's tool passed four.
+  - The shipped ladder passes. All 66 annotation words resolve as commits, and no non-sha token dates anything.
+  - 1 breakage (54), 8 tests (155, no skip).
+  - Audit minor: a docstring example ("a bare :N 4 lines below a dated one fails") held only when the reference before it was dated above. I corrected it.
+  - kb/0343 rewritten.
+- For the planner:
+  - promote T-lad-cite-4-64-local-uniqueness-witness (its dependency is done). The planner adds the two witness names to the binder note of ersthm:ThmUnique (papers/ers-predictability/certificate/binder.toml:309). That note covers the trade form only as one of "ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable and its two forms", and it does not name the _noArc form's witness ErsNoArcWitness.corollaries either.
+  - The keeper's passages to rewrite: ladder :4892–4898 (the T2 entry's sketch: the instance uses timelikeLine_isAcausal_zero and splitBy_of_t1_secondCountable, not the inline proofs of timelikeLine_ers_theorem_4_64_Ioo), :4908–4921, the ERS block's witness list from :4443, and the change log's :768 (history, to date).
+  - Also noticed, outside these targets: ers_prop_4_63_of_isCauchySurfaceOn_secondCountable (ladder :4758) has no instance by name.
+  - roadmap.toml:2946 (T-loc-born-infeld-causal) cites ErsWitnesses.lean:406 for timelikeLine_ers_corollary_4_68, now :418. The declaration is named beside the number, so it still resolves.
+- ladder: 27 properties, 28 implications, 108 counterexamples, 149 consequences, 7 edge hypotheses, 24 dual keys; 432/432 within a sort: 41 implied, 385 fails, 6 open
+- binders: ers-predictability 28 rows bound, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19 rows bound, layer 1 in Lean 16, layer 3 in Lean 0; sbierski-schwarzschild 30 rows bound, layer 1 in Lean 30, layer 3 in Lean 0
+- gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (155, no skip), fixtures ✓ (54), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
+- commits: 96d0e572 eca7895e eb60e220 (ledgers: the recorded commit only; restate detect 0)
+- next: `wave` gives T-tac-dual-emitter-examples alone, and no abstract or localisation target is ready, so rule 2 comes first: a planning run to promote T-lad-cite-4-64-local-uniqueness-witness (with the binder note) beside it
