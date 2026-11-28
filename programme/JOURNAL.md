@@ -1479,3 +1479,27 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (147, no skip), fixtures ✓ (53), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
 - commits: 3c531c5d aaf6ec3e 00a6a026 a4276401 6d62da26 (ledgers: the recorded commit only; restate detect 0)
 - next: `wave` is empty, so rule 2: a planning run to promote T-tool-ladder-lineref-near and T-tac-dual-emitter-examples and to record the keeper's witness proposal
+
+## 2026-11-28 17:20 · planning run · rule 2 after wave 63; 244 → 247 targets
+- Promoted to ready:
+  - T-tool-ladder-lineref-near (tactician, package none). Re-measured with the lint's own functions on the 7421-line ladder: 9 Lean references in 3 paragraphs, each at most 1 line from a sha, so all pass the 3-line bound.
+  - T-tac-dual-emitter-examples (tactician, exclusive in lean-causal): emit_dual and emit_dual_test name DualExamples, which rebuilds Dual's 42 importers. It has no explicit dependency on the lint target; wave() allows one tactician per wave and its exclusive lock keeps it out of a wave with a lean-causal closer.
+- New ready: T-abs-ers-4-64-local-uniqueness-witness (closer, layer 1, not exclusive, p8).
+  - A named timelike-line instance of Causality.ers_theorem_4_64_of_localUniqueness, the T2 form, and of the trade form _of_isCauchySurfaceOn_secondCountable. Neither form has an instance today.
+  - Both go in a new last section of Causal.ErsWitnesses. It already applies ErsNoArcWitness.data and imports the three ERS modules, it is downstream of Rules, so the target is not exclusive, and it has 5 importers.
+- New planned:
+  - T-lad-cite-4-64-local-uniqueness-witness (keeper): the four ladder "no instance" passages name the instances. The planning run that promotes it also adds the names to the binder note of ersthm:ThmUnique (papers/ers-predictability), so that dispatch must allow the binder edit.
+  - T-tool-ladder-standing-space (tactician, optional, p12): a gluing consequence's standing words on X, Y or the pieces, versus the blueprint's comparison with M's ambient. Either a per-space form or a documented convention, the tactician's choice.
+- After waves 64–66 the only target left that needs no ruling is the optional T-tool-ladder-standing-space.
+- Blocking, unchanged:
+  - OQ-95/96;
+  - OQ-97;
+  - OQ-100;
+  - three needs-ruling targets with no OQ row: T-abs-scaffold-c-ext-connexe, T-loc-lipschitz-plain, T-loc-c0-metric-causality;
+  - OQ-145 with lean-gx;
+  - four research targets.
+- gates: roadmaps ✓, ladder ✓, binder ✓, tests ✓, blueprint ✓ (0 page errors), hub: all gates green, no new red
+- next:
+  - wave 64: T-abs-ers-4-64-local-uniqueness-witness (closer) and T-tool-ladder-lineref-near (tactician);
+  - wave 65: T-tac-dual-emitter-examples (exclusive), with T-lad-cite-4-64-local-uniqueness-witness once promoted;
+  - wave 66: T-tac-dual-rule-coverage once promoted.
