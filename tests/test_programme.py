@@ -1642,9 +1642,12 @@ class BinderEdgeHypotheses(unittest.TestCase):
         self.assertTrue(any("'nope' is not a ladder property or edge hypothesis" in e for e in self.errs([r])))
 
 
-# T-tool-ladder-lineref-lint. Verbatim excerpts of programme/ladder.toml at 5a3b096a (its lines 454-456,
-# 502-507, 603-610, then the text references of the target's survey), so that a keeper's edit does not
-# stale them.
+# T-tool-ladder-lineref-lint. Excerpts of programme/ladder.toml at 5a3b096a, so that a keeper's edit does
+# not stale them. HEAD_DATED: its lines 454-456, 502-507 and 603-610, verbatim. HEAD_TEXT_REFS: the text
+# references of the target's survey, its lines 787, 1605, 5171-5173, 5647, 5664, 5769-5771, 5822 and
+# 5834, verbatim but for [1], the note of line 1605 cut after "keeps it apart" and closed there with a
+# quote (the note runs on; the cut keeps its ghd_02_19.tex:880). This said "verbatim excerpts" until
+# T-tool-ladder-lineref-near.
 HEAD_DATED = {
     "meets-cauchy": (
         "# Both signatures were read from the source (Causal/PastInextensibleMeetsCauchy.lean:513, :520), with\n"
@@ -1720,8 +1723,9 @@ class LadderLineRefs(unittest.TestCase):
             r = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", "ladder.py"), "check",
                                 "--file", path], capture_output=True, text=True)
         self.assertEqual(len(errs), 1, errs)
-        self.assertTrue(errs[0].startswith("line 11: a Lean line reference with no commit annotation in its "
-                                           "paragraph (comment, line 11): Causal/X.lean:12;"), errs)
+        self.assertTrue(errs[0].startswith("line 11: a Lean line reference with no commit annotation within 3 "
+                                           "lines of it in its paragraph (comment, line 11): Causal/X.lean:12; "
+                                           "date it"), errs)     # no annotation: no nearest one is named
         self.assertEqual(ld.check(tomllib.loads(good), NAMES, LABELS), [])   # no text, no lint
         self.assertEqual(ld.check(tomllib.loads(good), NAMES, LABELS, text=good), errs)
         self.assertEqual(r.returncode, 1, r.stdout)          # the CLI resolves names in lean-causal: P.a is
@@ -1851,7 +1855,8 @@ class LadderLineRefs(unittest.TestCase):
         with open(ld.FILE, encoding="utf-8") as fh:
             text = fh.read()
         names, labels = ld.lean_names(), ld.ett_labels()
-        self.assertEqual(set(ns["LINEREF_BREAKAGES"]), {"lineref-comment", "lineref-note", "lineref-statement"})
+        self.assertEqual(set(ns["LINEREF_BREAKAGES"]),
+                         {"lineref-comment", "lineref-note", "lineref-statement", "lineref-far"})
         for name, (want, _) in ns["LINEREF_BREAKAGES"].items():
             bad = ns["broken"](text, name)
             errs = ld.check(tomllib.loads(bad), names, labels, text=bad)
@@ -1862,6 +1867,182 @@ class LadderLineRefs(unittest.TestCase):
             for dated in (bad.replace("read at", "read at fb728e2b,"),
                           bad.replace("Causal/Ladder/Basic.lean:12", "ghd_02_19.tex:12")):
                 self.assertEqual(ld.check(tomllib.loads(dated), names, labels, text=dated), [], name)
+
+
+class LadderLineRefNear(unittest.TestCase):
+    """T-tool-ladder-lineref-near: a Lean line reference is dated only by a commit annotation of its
+    paragraph on a file line at most LINEREF_NEAR = 3 from the reference's, either way (tools/ladder.py's
+    docstring, "Line references": near, violation). Before it, one sha anywhere in a paragraph dated
+    every reference of it."""
+
+    SHA = "fb728e2b"
+
+    def lint(self, src):
+        return ld.lineref_violations(src)
+
+    def para(self, gap, above=True, ref="Causal/X.lean:12"):
+        """One comment paragraph: the reference and the only annotation `gap` lines apart."""
+        if gap == 0:
+            return "# read at %s, dated %s.\n" % (ref, self.SHA)
+        lines = ["# filler %d," % k for k in range(gap - 1)]
+        a, r = "# dated %s," % self.SHA, "# read at %s." % ref
+        return "\n".join([a] + lines + [r] if above else [r] + lines + [a]) + "\n"
+
+    def test_the_bound_is_three_lines_either_way(self):
+        self.assertEqual(ld.LINEREF_NEAR, 3)
+        self.assertIn("at most LINEREF_NEAR = 3 lines away", ld.__doc__)
+        for gap in range(8):
+            for above in (True, False):
+                src = self.para(gap, above)
+                self.assertEqual(len(ld.prose_paragraphs(src)), 1, src)          # one paragraph each time
+                errs = self.lint(src)
+                if gap <= 3:
+                    self.assertEqual(errs, [], src)
+                    continue
+                ref, sha = (gap + 1, 1) if above else (1, gap + 1)
+                self.assertEqual(len(errs), 1, src)
+                self.assertTrue(errs[0].startswith(
+                    "line %d: a Lean line reference with no commit annotation within 3 lines of it in its "
+                    "paragraph (comment, lines 1–%d): Causal/X.lean:12; the paragraph's nearest annotation, "
+                    "%s at line %d, is %d lines away; date it (a commit within 3 lines, e.g. \"lines at "
+                    "<sha>\") or cite the declaration by name" % (ref, gap + 1, self.SHA, sha, gap)), errs)
+
+    def test_the_distance_is_between_the_two_tokens_lines(self):
+        # the annotation's own line counts, not the line its sentence starts on: 4 lines, though the
+        # sentence that dates the history starts on the reference's next line
+        self.assertEqual(len(self.lint("# Causal/X.lean:12. Its\n# history is\n# long\n# and\n# dated %s.\n"
+                                       % self.SHA)), 1)
+        # nor the line the paragraph starts on: the item's marker is 5 lines above, its sha 3 below
+        self.assertEqual(self.lint("# * an item,\n#   a\n#   b\n#   c\n#   d\n#   Causal/X.lean:12,\n#   e\n"
+                                   "#   f\n#   at %s\n" % self.SHA), [])
+        # two annotations: the near one dates it; both far, the nearest is named (above on a tie)
+        two = "# at 1234567\n# a\n# b\n# c\n# d\n# Causal/X.lean:12\n# e\n# f\n%s# g %s\n"
+        self.assertEqual(self.lint(two % ("", self.SHA)), [])
+        errs = self.lint(two % ("# h\n", self.SHA))
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("nearest annotation, %s at line 10, is 4 lines away;" % self.SHA, errs[0])
+        tie = self.lint("# at 1234567\n# a\n# b\n# c\n# Causal/X.lean:12\n# d\n# e\n# f\n# g %s\n" % self.SHA)
+        self.assertIn("nearest annotation, 1234567 at line 1, is 4 lines away;", tie[0])
+        # the paragraph still bounds it: 2 lines away, across an empty `#` line, and no nearest is named
+        errs = self.lint("# Causal/X.lean:12\n#\n# %s\n" % self.SHA)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertNotIn("nearest", errs[0])
+
+    def test_each_reference_is_measured_from_its_own_line(self):
+        head = "# Causal/X.lean:12 (at %s), then\n# a\n# b\n# c\n# its :20\n" % self.SHA
+        errs = self.lint(head)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertTrue(errs[0].startswith("line 5: "), errs)
+        self.assertIn("(comment, lines 1–5): :20; the paragraph's nearest annotation, %s at line 1, is 4 "
+                      "lines away;" % self.SHA, errs[0])
+        self.assertEqual(self.lint(head.replace("# c\n", "")), [])          # :20 3 lines below: dated
+        bare = self.lint("# Causal/X.lean:12, then\n# a\n# b\n# c\n# its :20 (at %s)\n" % self.SHA)
+        self.assertIn("(comment, lines 1–5): Causal/X.lean:12; the paragraph's", bare[0])
+        many = self.lint("# Causal/X.lean:12,\n# Causal/Y.lean:3,\n# a\n# b\n# c\n# Causal/Z.lean:4\n# at %s\n"
+                         % self.SHA)
+        self.assertEqual(len(many), 1, many)                                # one per paragraph
+        self.assertIn("): Causal/X.lean:12 (line 1); Causal/Y.lean:3 (line 2); the paragraph's nearest "
+                      "annotation, %s at line 7, is 6 lines away;" % self.SHA, many[0])
+
+    def test_a_string_uses_its_own_lines(self):
+        long = " ".join("word" for _ in range(1500))
+        self.assertEqual(self.lint('note = "Causal/X.lean:12, %s, read at %s"\n' % (long, self.SHA)), [])
+        # an escaped newline is no line: one source line, distance 0
+        self.assertEqual(self.lint('note = "Causal/X.lean:12\\n\\n\\n\\n\\nat %s"\n' % self.SHA), [])
+        for q in ('"""', "'''"):
+            far = '[ambient]\nnote = %s\nCausal/X.lean:12\na\nb\nc\nat %s%s\n' % (q, self.SHA, q)
+            errs = self.lint(far)
+            self.assertEqual(len(errs), 1, (q, errs))
+            self.assertTrue(errs[0].startswith("line 3: "), errs)              # the file's line
+            self.assertIn("(note of [ambient], lines 3–7): Causal/X.lean:12; the paragraph's nearest "
+                          "annotation, %s at line 7, is 4 lines away;" % self.SHA, errs[0])
+            self.assertEqual(self.lint(far.replace("\nc\n", "\n")), [], q)
+        # a comment right above the string is another paragraph: it never dates it, near or not
+        self.assertEqual(len(self.lint('# at %s\nnote = "Causal/X.lean:12"\n' % self.SHA)), 1)
+
+    def test_a_long_run_is_no_longer_dated_by_one_sha(self):
+        """The shape of the ladder's 265-line change-log run: five shas, a reference 30 lines from the
+        nearest. One paragraph, dated; the reference fails, and passes 3 lines from a sha."""
+        shas = {10: "82a2f330", 60: "5654963", 120: "04727ec4", 200: "bdce0bdd", 260: "aa3af230"}
+
+        def run(ref_at):
+            return "".join("# %s line %d of the change log\n" % (
+                ("at " + shas[k]) if k in shas else ("Causal/Ladder/Dual.lean:12, read" if k == ref_at else "a"),
+                k) for k in range(1, 266))
+        src = run(150)
+        (para,) = ld.prose_paragraphs(src)
+        self.assertEqual((para[1], para[2]), (1, 265))
+        self.assertEqual(sum(1 for _, t in para[3] if ld.COMMIT.search(t)), 5)
+        errs = self.lint(src)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("line 150: ", errs[0])
+        self.assertIn("04727ec4 at line 120, is 30 lines away", errs[0])
+        self.assertEqual(self.lint(run(123)), [])
+        self.assertEqual(len(self.lint(run(124))), 1)
+        self.assertEqual(self.lint(run(57)), [])
+
+    def test_the_shipped_dated_excerpts_are_within_three_lines(self):
+        def dist(src):
+            out = []
+            for _, _, _, lines in ld.prose_paragraphs(src):
+                dates = [ln for ln, t in lines for _ in ld.COMMIT.finditer(t)]
+                out += [min(abs(ln - d) for d in dates) for ln, _ in ld.lean_line_refs(lines)]
+            return out
+        self.assertEqual({k: dist(v) for k, v in HEAD_DATED.items()},
+                         {"meets-cauchy": [1, 1, 0, 0], "sub-arc": [0, 1, 1], "ppcm": [0, 0]})
+        # Ppcm.lean:188 dated only by its own (aa3af230): the paragraph's other shas are 6 lines up
+        src = HEAD_DATED["ppcm"]
+        cut = src.replace(" (aa3af230)", "")
+        self.assertEqual(cut.count("\n"), src.count("\n"))
+        self.assertTrue(ld.COMMIT.search(cut))                                # still a dated paragraph
+        errs = self.lint(cut)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("line 8: ", errs[0])
+        self.assertIn("): Causal/CBG/Ppcm.lean:188, :192; the paragraph's nearest annotation, a4fb5a09 at "
+                      "line 2, is 6 lines away;", errs[0])
+        # SubArc.lean:568 and its :513, :520 without line 5's sha: 2 and 3 lines from line 3's, dated;
+        # without line 3's too, 4 and 5 from line 1's b5b0a37d
+        one = HEAD_DATED["sub-arc"].replace(" (at 4a78ce34)", "")
+        self.assertEqual(self.lint(one), [])
+        two = one.replace("; lines at 4a78ce34", "")
+        self.assertNotEqual(two, one)
+        errs = self.lint(two)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("Causal/CExtConnexeCauchy/SubArc.lean:568 (line 5); :513, :520 (line 6); the paragraph's "
+                      "nearest annotation, b5b0a37d at line 1, is 4 lines away;", errs[0])
+
+    def test_which_words_date_a_reference(self):
+        """The docstring's annotation, as corrected: every 7-40 hex word with a digit counts, a commit
+        or not (a compact date, a word after `-`); a dashed date does not."""
+        for word in ("20261128", "1234567", "T-abc1234", "DEC-1234567", self.SHA):
+            self.assertEqual(self.lint("# Causal/X.lean:12, %s\n" % word), [], word)
+            self.assertIn(word if word != self.SHA else "fb728e2b", ld.__doc__)
+        for word in ("2026-11-28", "defaced", "FB728E2B", "abc123", "1" * 41, "fb728e2bz", "Causal.foo_4a78ce34"):
+            self.assertEqual(len(self.lint("# Causal/X.lean:12, %s\n" % word)), 1, word)
+        self.assertIn("2026-11-28", ld.__doc__)
+        self.assertNotIn("calendar date is not one", " ".join(ld.__doc__.split()))
+
+    def test_the_far_breakage_fails_and_passes_three_lines_away(self):
+        ns = {"__name__": "ladder_breakages"}
+        path = os.path.join(ROOT, "tools", "fixtures", "ladder", "breakages.py")
+        with open(path, encoding="utf-8") as fh:
+            exec(compile(fh.read(), path, "exec"), ns)
+        with open(ld.FILE, encoding="utf-8") as fh:
+            text = fh.read()
+        names, labels = ld.lean_names(), ld.ett_labels()
+        bad = ns["broken"](text, "lineref-far")
+        end = text.rstrip("\n").count("\n") + 1                       # the shipped ladder's last line
+        (para,) = [p for p in ld.prose_paragraphs(bad) if p[1] > end and ld.lean_line_refs(p[3])]
+        self.assertEqual(len([m for _, t in para[3] for m in ld.COMMIT.finditer(t)]), 1)   # dated, once
+        errs = ld.check(tomllib.loads(bad), names, labels, text=bad)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn("(comment, lines %d–%d): Causal/Ladder/Basic.lean:12, :20; the paragraph's nearest "
+                      "annotation, fb728e2b at line %d, is 4 lines away;" % (para[1], para[2], para[1]), errs[0])
+        self.assertEqual(para[2] - para[1], 4)
+        filler = ns["LINEREF_FAR_FILLER"]
+        self.assertEqual(bad.count(filler), 1)
+        near = bad.replace(filler, "")
+        self.assertEqual(ld.check(tomllib.loads(near), names, labels, text=near), [])  # 3 lines away
 
 
 class Lease(unittest.TestCase):

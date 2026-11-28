@@ -2,9 +2,10 @@
 """Breakages of a copy of programme/ladder.toml: one per rule `tools/ladder.py check` gained with
 T-tool-ladder-py (and its successors: the `dual` key's, T-tac-ladder-dual-key; a consequence's
 edge_hypotheses key, T-tool-ladder-edge-consequences; the line-reference lint,
-T-tool-ladder-lineref-lint; a key on every causality- and pair-sort node of a keyed ladder,
-T-tool-ladder-dual-coverage). Each must make the check fail, with the violation named here; each of
-EDGE_BREAKAGES, LINEREF_BREAKAGES and COVERAGE_BREAKAGES with that one violation only.
+T-tool-ladder-lineref-lint, and its distance bound, T-tool-ladder-lineref-near; a key on every
+causality- and pair-sort node of a keyed ladder, T-tool-ladder-dual-coverage). Each must make the
+check fail, with the violation named here; each of EDGE_BREAKAGES, LINEREF_BREAKAGES and
+COVERAGE_BREAKAGES with that one violation only.
 
     python3 breakages.py --list                 the breakage names, one per line
     python3 breakages.py LADDER NAME OUT        write LADDER broken by NAME to OUT
@@ -336,21 +337,33 @@ BREAKAGES.update(EDGE_BREAKAGES)
 
 
 # T-tool-ladder-lineref-lint: a Lean line reference in a paragraph of the ladder's prose with no commit
-# annotation. Each appends one undated reference, in a carrier of its own (a comment paragraph after a
-# blank line, a note of a new [[edge_hypothesis]], a statement of a new [[consequence]]), and causes
-# exactly one violation. tests/test_programme.py shows the same texts dated, or as TeX lines, pass.
+# annotation within 3 lines of it. Each appends one undated reference, in a carrier of its own (a
+# comment paragraph after a blank line, a note of a new [[edge_hypothesis]], a statement of a new
+# [[consequence]]), and causes exactly one violation. T-tool-ladder-lineref-near adds lineref-far: a
+# comment paragraph whose one commit annotation is 4 lines above its reference. tests/test_programme.py
+# shows the same texts dated on the reference's line, or as TeX lines, pass, and lineref-far with one
+# line fewer (LINEREF_FAR_FILLER dropped: 3 lines away) too.
 LINEREF_COMMENT = "# A fixture: the witness was read at Causal/Ladder/Basic.lean:12, and its dual at :20.\n"
 LINEREF_NOTE = "read at Causal/Ladder/Basic.lean:12, and its dual at :20"
+LINEREF_FAR_FILLER = "# two,\n"
+LINEREF_FAR = ("# A fixture (fb728e2b is the only commit annotation of this paragraph). The reference\n"
+               "# is four lines below it, one too many:\n"
+               "# one,\n" + LINEREF_FAR_FILLER
+               + "# the witness was read at Causal/Ladder/Basic.lean:12, and its dual at :20.\n")
 LINEREF_BREAKAGES = {
-    "lineref-comment": ("with no commit annotation in its paragraph (comment,",
+    "lineref-comment": ("with no commit annotation within 3 lines of it in its paragraph (comment,",
                         lambda p: "\n" + LINEREF_COMMENT),
-    "lineref-note": ("with no commit annotation in its paragraph (note of [[edge_hypothesis]],",
+    "lineref-note": ("with no commit annotation within 3 lines of it in its paragraph (note of "
+                     "[[edge_hypothesis]],",
                      lambda p: "\n[[edge_hypothesis]]\nid = \"zz_lineref_fixture\"\nlean = %s\nwhat = \"fixture\"\n"
                                "note = %s\n" % (_q(p["eh_lean"]), _q(LINEREF_NOTE))),
-    "lineref-statement": ("with no commit annotation in its paragraph (statement of [[consequence]],",
+    "lineref-statement": ("with no commit annotation within 3 lines of it in its paragraph (statement of "
+                          "[[consequence]],",
                           lambda p: _consequence(_q(p["cons"]["at"] if isinstance(p["cons"]["at"], str)
                                                     else p["cons"]["at"][0]), p["cons"]["witness"]).replace(
                               'statement = "fixture"', "statement = %s" % _q(LINEREF_NOTE))),
+    "lineref-far": ("the paragraph's nearest annotation, fb728e2b at line ",
+                    lambda p: "\n" + LINEREF_FAR),
 }
 BREAKAGES.update(LINEREF_BREAKAGES)
 

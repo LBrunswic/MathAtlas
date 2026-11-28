@@ -181,7 +181,7 @@ contradiction), an [[open]] pair already implied or refuted, an entry joining tw
 the same property and direction (one with `under`, proved only under a condition in words, is
 conditional and not applied) (its nesting reaching the proved one's in the pair-sort closure), every
 schema fault above, and every paragraph of the ladder's prose holding a Lean line reference with no
-commit annotation (below; listed last). Its summary line is
+commit annotation within 3 lines of it (below; listed last). Its summary line is
 
     ladder: P properties, I implications, F counterexamples, C consequences; K of N ordered pairs
     classified (within one sort), X ill-typed (across sorts), S implied under standing only,
@@ -194,10 +194,11 @@ edge_consequences (the [[consequence]] entries with an edge_hypotheses key, amon
 T-tool-ladder-edge-consequences). What emit-lean makes of `standing`, and which edges it skips, is
 said above `emitted`.
 
-Line references (T-tool-ladder-lineref-lint). A Lean line number goes stale with every edit of its
-module; a dated one says which version it was read at. check reads the ladder's source as written
-(tomllib drops the comments; load() keeps the text, data.text, and check(data, text=) takes one) and
-fails on each paragraph that holds a Lean line reference and no commit annotation:
+Line references (T-tool-ladder-lineref-lint; the distance since T-tool-ladder-lineref-near). A Lean
+line number goes stale with every edit of its module; a dated one says which version it was read at.
+check reads the ladder's source as written (tomllib drops the comments; load() keeps the text,
+data.text, and check(data, text=) takes one) and fails on each paragraph that holds a Lean line
+reference with no commit annotation near it: in its paragraph, at most LINEREF_NEAR = 3 lines away.
 
     carriers     every `#` comment and every string value: note, statement, under, what, reads, …
                  (a line number is as stale in a statement as in a note, and the blueprint shows the
@@ -216,17 +217,38 @@ fails on each paragraph that holds a Lean line reference and no commit annotatio
                  Not a reference: a TeX or text line (ghd_02_19.tex:880, sbierski2023c.txt:356–358,
                  and a bare :N after one), and a bare :N after a file named with no line or with no
                  file before it in its paragraph: in "(Causal/DiamondConfinement.lean; Sbierski Thm
-                 4.11, :1623)" the :1623 is Sbierski's. A bare :N decides nothing alone (the
-                 reference it follows already fails the undated paragraph); it is listed with it.
+                 4.11, :1623)" the :1623 is Sbierski's. Each reference, a bare :N included, needs an
+                 annotation near its own line: a bare :N 4 lines below the only annotation,
+                 which dates the reference before it, fails.
     annotation   a word of 7 to 40 lowercase hexadecimal characters, one at least a digit, glued to
-                 no letter, digit or `_`, anywhere in the paragraph: "lines at fb728e2b",
-                 "(aa3af230)", "since b5b0a37d", "as read at a4fb5a09", "strict since 7923138" each
-                 date it. The commit is not looked up (the public mirror rewrites the history); a
-                 calendar date is not one, nor is a word of hex letters (defaced: no digit), and a
-                 sha with no digit needs a longer prefix.
+                 no letter, digit or `_`: "lines at fb728e2b", "(aa3af230)", "since b5b0a37d", "as
+                 read at a4fb5a09", "strict since 7923138" each date the references near it. The
+                 commit is not looked up (the public mirror rewrites the history), so every word of
+                 that shape counts, a commit or not: a number of 7 to 40 digits (a compact date,
+                 20261128, is one) and a word after a `-` (T-abc1234, DEC-1234567). None of these
+                 counts: a dashed date (2026-11-28: no part has 7 characters), a word of hex letters
+                 only (defaced), an uppercase one (FB728E2B), one of 6 characters or fewer or of 41 or
+                 more, one glued to a letter, digit or `_` (fb728e2bz, Causal.foo_4a78ce34). A sha
+                 whose 7-character prefix has no digit needs a longer prefix.
+    near         a reference and an annotation of the same paragraph are near when the file lines
+                 they are on differ by 3 at most, either way (each is one token, on one line): a
+                 reference on line L is dated by an annotation of its paragraph on a line L-3 … L+3,
+                 so one 3 lines above or below dates it, and one 4 lines away does not. A paragraph's
+                 lines are consecutive lines of the file, so this is also their distance in it. In a
+                 string the lines are the string's own source lines, numbered as in the file (a
+                 basic string's escaped newline is no line): a one-line string, however long, is one
+                 line, so an annotation anywhere in it dates it. A comment above a string is another
+                 paragraph, near or not.
+    violation    one per paragraph holding a reference with no annotation near it, at the line of the
+                 first such reference; it lists those references (grouped by line when they are on
+                 several), and, when the paragraph has annotations, the one nearest the first (the
+                 upper on a tie) and its distance. The paragraph's other references are dated and
+                 not listed.
 
 Not caught: a Lean file named with no line, then a bare :N (Causal/Ers482Solution.lean … its :107),
 which reads exactly as Sbierski's :1623 above; write Causal/X.lean:107, or cite by name (kb/0342).
+An annotation dates what is near it, whatever it is near: in a long one-line note, one sha dates
+every reference of the note.
 No model is called; Lean names are resolved by reading the sources.
 """
 import glob
@@ -848,7 +870,9 @@ def check_line(s):
 # T-tool-ladder-lineref-lint. The rule is the docstring's ("Line references"). It reads the TOML
 # source, since tomllib drops the comments: toml_prose lexes it (the source parsed already, so it is
 # well formed), prose_paragraphs cuts the prose into paragraphs, lean_line_refs finds a paragraph's
-# Lean line references, and lineref_violations reports each undated paragraph holding one.
+# Lean line references, and lineref_violations reports each paragraph holding one with no commit
+# annotation within LINEREF_NEAR lines of it (T-tool-ladder-lineref-near: before it, one sha anywhere
+# in the paragraph dated every reference of it, and the ladder's longest comment run is 265 lines).
 
 #: extensions a path is a file mention with: a later bare :N is that file's line. Only .lean is Lean.
 LINEREF_EXT = ("lean", "tex", "txt", "md", "pdf", "py", "toml", "json", "bib", "sty", "cls", "sh", "html",
@@ -861,6 +885,8 @@ _LINEREF = re.compile(
     + r"|(?<![\w./:'-])(?P<bare>:%s)(?!\w)" % _LINENO)
 #: a commit annotation: 7 to 40 lowercase hex characters, one a digit, not glued to a word
 COMMIT = re.compile(r"(?<!\w)(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}(?!\w)")
+#: a reference is dated by an annotation of its paragraph at most this many file lines from it
+LINEREF_NEAR = 3
 _PROSE_STOP = re.compile(r"[\n#\"'\[\]{}=]")
 _BASIC = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
 _LITERAL = re.compile(r"'([^'\n]*)'")
@@ -980,21 +1006,34 @@ def lean_line_refs(lines):
 
 
 def lineref_violations(text):
-    """One violation per paragraph of the TOML source `text` that holds a Lean line reference and no
-    commit annotation (COMMIT). [] on the shipped ladder."""
-    errs = []
+    """One violation per paragraph of the TOML source `text` that holds a Lean line reference with no
+    commit annotation (COMMIT) of the paragraph on a line at most LINEREF_NEAR from the reference's,
+    either way (T-tool-ladder-lineref-near); it lists those references only. [] on the shipped
+    ladder."""
+    near, errs = LINEREF_NEAR, []
     for what, first, last, lines in prose_paragraphs(text):
         refs = lean_line_refs(lines)
-        if not refs or any(COMMIT.search(t) for _, t in lines):
+        if not refs:
+            continue
+        dates = [(ln, m.group()) for ln, t in lines for m in COMMIT.finditer(t)]
+        far = [(ln, r) for ln, r in refs if not any(abs(ln - d) <= near for d, _ in dates)]
+        if not far:
             continue
         by_line = {}
-        for ln, r in refs:
+        for ln, r in far:
             by_line.setdefault(ln, []).append(r)
-        errs.append("line %d: a Lean line reference with no commit annotation in its paragraph (%s, %s): %s; "
-                    "date the paragraph (a commit, e.g. \"lines at <sha>\") or cite the declaration by name" % (
-                        refs[0][0], what, "line %d" % first if first == last else "lines %d–%d" % (first, last),
-                        ", ".join(r for _, r in refs) if len(by_line) == 1 else
-                        "; ".join("%s (line %d)" % (", ".join(rs), ln) for ln, rs in by_line.items())))
+        at = far[0][0]
+        nearest = ""
+        if dates:
+            d, sha = min(dates, key=lambda x: (abs(x[0] - at), x[0]))
+            nearest = "the paragraph's nearest annotation, %s at line %d, is %d lines away; " % (sha, d, abs(d - at))
+        errs.append("line %d: a Lean line reference with no commit annotation within %d lines of it in its "
+                    "paragraph (%s, %s): %s; %sdate it (a commit within %d lines, e.g. \"lines at <sha>\") or "
+                    "cite the declaration by name" % (
+                        at, near, what, "line %d" % first if first == last else "lines %d–%d" % (first, last),
+                        ", ".join(r for _, r in far) if len(by_line) == 1 else
+                        "; ".join("%s (line %d)" % (", ".join(rs), ln) for ln, rs in by_line.items()),
+                        nearest, near))
     return errs
 
 

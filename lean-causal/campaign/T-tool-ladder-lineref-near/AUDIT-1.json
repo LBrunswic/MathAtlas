@@ -1,0 +1,71 @@
+{
+  "target": "T-tool-ladder-lineref-near",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "labels_note": "Tooling target, package none: no label, no Lean statement, no mark. Faithfulness here means that the rule the tool implements, its docstring and the REPORT's claims are the target block's. They are, except for one docstring example sentence (finding 1).",
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "n/a (no Lean written, built or compiled; no lake run by the builder or by this audit)",
+    "lean_docstring_contract_kb0006": "n/a (no Lean module)"
+  },
+  "checks": {
+    "1_invariants": {
+      "method": "Scratch hub per kb/0341: /tmp/audit-lrn/hub-head with HEAD's tools/ladder.py, tools/fixtures/ladder and tests/test_programme.py as real files (git archive HEAD), and programme, lean-causal, papers, registers, roadmap, reports, lean and bib symlinked. HEAD's tool and the live tool were run on the same programme/ladder.toml (sha256 ba4e3ea0..., identical to HEAD 57d7fc53's; git diff --quiet HEAD -- programme/ladder.toml).",
+      "check": "python3 -B tools/ladder.py check: exit 0 for both, output byte-identical (cmp): 'ladder: 27 properties, 28 implications, 108 counterexamples, 149 consequences; 432 of 432 ordered pairs classified (within one sort), 270 ill-typed (across sorts), 0 implied under standing only, 0 refuted off the ambient only, 7 transfers'. 0 violations.",
+      "matrix": "python3 -B tools/ladder.py matrix: HEAD tool and live tool byte-identical (cmp), and identical to /tmp/matrix-before-63.txt (cmp). 702 lines, sha256 e8f0707aaadbbef2745f3b73ad6f4d7541259b5e83c5a18a01896fee15c0660e, as in the REPORT's final/matrix.out.",
+      "emit_lean_dry_run": "python3 -B tools/ladder.py emit-lean --dry-run (only with --dry-run): HEAD tool and live tool byte-identical; Rules.lean, Test.lean, Dual.lean, DualTest.lean all 'unchanged'.",
+      "tests": "python3 -B -m unittest -v tests.test_programme tests.test_roadmap in the live tree: 'Ran 155 tests ... OK', 155 'ok' results, 0 skipped, 0 FAIL/ERROR/xfail/xpass (the only 'skip' matches are the test names test_emit_skips_*/test_fact_skips). The 8 LadderLineRefNear tests are among them. The 584 ResourceWarnings come from Binder, BinderEdgeHypotheses, LadderTransfer, Lease and RoadmapRules, none from the lint classes. git status unchanged by the run.",
+      "run_sh": "bash tools/fixtures/ladder/run.sh: exit 1 (its success code), 54 breakages listed by breakages.py --list, 54 '->' failure lines, 0 PASSED, last line 'ladder fixture: every breakage fails the check'.",
+      "lineref_far": "breakages.py base.toml lineref-far far.toml, then ladder.py check --file far.toml: exit 1, exactly one violation: 'line 7427: a Lean line reference with no commit annotation within 3 lines of it in its paragraph (comment, lines 7423–7427): Causal/Ladder/Basic.lean:12, :20; the paragraph's nearest annotation, fb728e2b at line 7423, is 4 lines away; date it ...', summary '1 violation(s)'. The appended paragraph has one annotation (fb728e2b, line 7423) and the reference at 7427: distance 4, the stated reason. With LINEREF_FAR_FILLER ('# two,\\n', present once) removed: exit 0, the unchanged summary line (distance 3 passes)."
+    },
+    "2_soundness": {
+      "method": "/tmp/audit-lrn/probes.py, in memory, lineref_violations of the live tool and of HEAD's tool on 45 hand-built sources; all 45 as expected.",
+      "distance": "ref 4 lines below the only sha: 1 violation (HEAD tool 0); 4 above: 1 (HEAD 0); 3 below: 0; 3 above: 0.",
+      "paragraph_bound": "sha, empty '#' line, ref (distance 2): fails, no nearest named; ref, empty '#', sha: fails; sha line then a new '* ' item holding the ref (distance 1): fails; two sibling items, sha in the first: fails; sha, blank non-comment line, ref: fails; sha in a value line's trailing comment, ref on the next comment line: fails; ref comment, sha in the string value on the next line: fails; one-line string ref with a trailing '# sha' on the same line (distance 0, another paragraph): fails.",
+      "strings": "multi-line \"\"\" note, sha 2 lines below the ref inside the string: passes; 4 lines below: fails, reported at the file's line; comment sha directly above a one-line string: fails; directly above a multi-line string: fails; multi-line string with ref, blank line, sha (two string paragraphs, distance 2): fails; ''' string with sha 3 below: passes; basic multi-line string with line-ending backslashes, sha 2 source lines below: passes.",
+      "bare_N": "dated path at L (sha on its line), bare :20 at L+5, no sha near: fails, the violation at L+5 lists ':20' only, nearest fb728e2b 5 lines away (HEAD tool: passes); bare :20 at L+3: passes; undated head at L with its bare :N dated 4 lines below: fails listing the head only.",
+      "two_sided": "Confirmed. In memory, the 'annotations above or on the line only' rule (0 <= L_ref - L_ann <= 3) gives one violation on the live ladder, paragraph :461 with Causal/PastInextensibleMeetsCauchy.lean:513 and :520 at line 461, whose only annotations (fb728e2b, b5b0a37d) are on line 462. The two-sided rule gives []. The builder's mutants.py (rerun, in memory) agrees: 'annotations above only' fails 10 of 18 lint tests, including test_shipped_ladder_passes_and_load_keeps_its_text.",
+      "bite": "mutants.py rerun against the live hub: baseline 18/18 pass; near=4 fails 9, near=2 fails 9, old any-sha rule 8, bare :N exempt 5, above only 10, distance from the paragraph's first line 7, nearest not named 8, every reference listed 1, nearest by line order 2. Matches final/mutants.out. probe.py rerun: the 9 distances, the five long-run probes (old 0 / new 1 on the four dated runs, 1 / 1 on the undated one) and the coverage numbers (507 comment paragraphs, 5054 lines, 95 dated, 1883 lines, 678 near lines) all match the REPORT."
+    },
+    "3_annotation_docstring": {
+      "regex": "COMMIT = (?<!\\w)(?=[0-9a-f]*[0-9])[0-9a-f]{7,40}(?!\\w), unedited, no re.I.",
+      "counts_verified": "20261128, 1234567, T-abc1234, DEC-1234567, fb728e2b, aaaaaa1, 40 zeros, abcdefab1, 'fb728e2b.', '/fb728e2b', ':fb728e2b' each date a reference.",
+      "does_not_count_verified": "2026-11-28, defaced, FB728E2B, Fb728e2b, abc123 (6), 41 digits, fb728e2bz, Causal.foo_4a78ce34, xfb728e2b, fb728e2b_, 'éfb728e2b' (a Unicode letter is \\w, and the docstring says 'letter'), abcdefa (7 hex letters, no digit) each do not.",
+      "verdict": "The docstring's list (tools/ladder.py:222-:231) is exactly the regex: 7 to 40 lowercase hex, at least one digit, glued to no letter, digit or '_', not looked up; a compact date and a word after '-' count; a dashed date, letters only, uppercase, <=6, >=41 and glued words do not; a sha whose 7-char prefix has no digit needs a longer prefix. 'a calendar date is not one' is gone.",
+      "false_dating_on_shipped_ladder": "None. The prose holds 66 distinct COMMIT words (165 occurrences); every one resolves with git cat-file -e <w>^{commit}. The five all-digit ones (1735598, 5654963, 7923138, 8044439, 9448424) stand in sha contexts ('(1735598) emit-lean', 'T-tool-ladder-edge-hypotheses, 5654963)', 'strict since 7923138', 'strict library since 8044439, f868749', '9448424; ETT layer') and resolve to the commits of those targets (17355988 T-tac-ladder-integration, 5654963a T-tool-ladder-edge-hypotheses, 7923138b T-abs-curves-extend-second-countable, 8044439c T-abs-nested-converse, 94484249 T-abs-timelike-homotopy). No COMMIT word on the ladder follows a '-'.",
+      "the_9_references": "3 paragraphs, 9 references, max distance 1: :461-478 (Causal/PastInextensibleMeetsCauchy.lean:513, :520 at 461, distance 1; :191, :198 at 462, distance 0), :509-514 (SubArc.lean:568 at 513, distance 0; :513, :520 at 514, distance 1), :612-619 (Ppcm.lean:188, :192 at 619, distance 0). The tokens that date them, fb728e2b, b5b0a37d, 4a78ce34 and aa3af230, are real commits (git cat-file -e ok; subjects T-lad-record-past-inextensible-meets-cauchy, T-abs-end-pieces-one-sided, T-lad-meets-cauchy-refresh, T-lad-record-stale-refs), as are the paragraph's other shas a4fb5a09 and bdc22114."
+    },
+    "4_test_comment": "Checked against git show 5a3b096a:programme/ladder.toml: HEAD_DATED meets-cauchy, sub-arc and ppcm are verbatim full lines at 454-456, 502-507 and 603-610. HEAD_TEXT_REFS [0], [2]-[7] are verbatim full lines at 787, 5171-5173, 5647, 5664, 5769-5771, 5822 and 5834. [1] is not found verbatim: its longest prefix found (101 of 103 chars) is line 1605 up to 'DEC-162 keeps it apart', where the source continues ' from the restart. It is taken as hstay ...' and the excerpt closes with '\"\\n'. The new comment (tests/test_programme.py:1645-1650) says exactly this.",
+    "5_consumers": "reports/blueprint/build.py imported in memory (it sets dont_write_bytecode; main() not called, so index.html is not written): ladder_block(Lean(), Ledger('ett'), LADDER) gives errors [] and the unchanged summary line; on the lineref-far ladder it gives 1 error with the new text and '1 violation(s)'. It uses the live tools/ladder.py. No consumer parses the message: grep for 'commit annotation', 'date the paragraph' and 'lineref' finds only ladder.py, breakages.py, run.sh, test_programme.py, kb/0343 and narrative files (programme/JOURNAL.md, roadmap.toml, the generated reports/blueprint/index.html, whose one match is a done target's text). template.html does not mention it.",
+    "6_scope": "git status: the builder's edits are exactly tools/ladder.py, tools/fixtures/ladder/breakages.py, tools/fixtures/ladder/run.sh, tests/test_programme.py (git diff byte-identical to final/diff.patch; +272 -39; ladder.py's diff touches the docstring, the section comment, LINEREF_NEAR and lineref_violations only) and the campaign directory. Concurrent and not the builder's, as the dispatch says: lean-causal/Causal/ErsWitnesses.lean and campaign/T-abs-ers-4-64-local-uniqueness-witness (closer), lean-causal/README.md and programme/roadmap.toml (master), papers/*/certificate/restatements.toml, RESTATED.md and restate/CHECK-*.json (/restate loop). Also lean-causal/kb/INDEX.md and lean-causal/kb/entries/0343-ladder-lineref-lint.md, modified 17:45:26. That is after REPORT.json (17:44:33) and after this audit's first git status, which did not list them. Their content is the REPORT's kb_0343_replacement and INDEX line, verbatim (compared in memory), so it looks like the master's curation, not the builder's. The master should confirm it holds them before committing them with this target. The text is accurate."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "tools/ladder.py:220-221",
+      "what": "The 'reference' entry ends: 'Each reference, a bare :N included, needs an annotation near its own line: a bare :N 4 lines below a dated one fails.' The rule (correctly) measures from the bare :N's line to the nearest annotation, not to the reference it follows, so the example holds only when the reference before it is dated on its own line or from above. Counterexample, run in memory: '# Causal/X.lean:12, read\\n# a\\n# at fb728e2b\\n# b\\n# and its :20\\n'. The head is dated from 2 lines below, and the bare :20, 4 lines below the head, is 2 from the sha, so it passes: lineref_violations gives []. The REPORT's 'bare_N' sentence has the same wording, and its test (test_each_reference_is_measured_from_its_own_line) uses a head dated on its own line, where the sentence is true.",
+      "fix": "Say what is measured, e.g. '... needs an annotation near its own line: a bare :N 4 lines below the only annotation, which dates the reference before it, fails.' (or 'a bare :N 4 lines below a reference dated on its own line fails'). No code change."
+    }
+  ],
+  "observations": [
+    "Disclosed limit, not a finding: the window counts lines, not what a sha belongs to, and this can be seen on the shipped ladder. In paragraph :509-514, lean_line_refs reads the bare ':513, :520' on line 514 as SubArc.lean lines (they continue SubArc.lean:568), while the prose says they are the meets-cauchy paragraph's PastInextensibleMeetsCauchy.lean lines, kept 'as history, annotated' there at fb728e2b. 4a78ce34, 1 line up, dates them. This attribution predates the target, and the REPORT's limitations cover it.",
+    "test_which_words_date_a_reference asserts '1234567' in ld.__doc__. That is satisfied only through 'DEC-1234567'; the docstring's own wording for it is 'a number of 7 to 40 digits'. Harmless.",
+    "No probe file was written in the tree: the audit's probes and scratch hub lived under /tmp/audit-lrn and are deleted."
+  ],
+  "commands": [
+    "git archive HEAD tools/ladder.py tools/fixtures/ladder tests/test_programme.py | tar -x -C /tmp/audit-lrn/hub-head; symlinks for programme lean-causal papers registers roadmap reports lean bib",
+    "python3 -B {hub-head,live}/tools/ladder.py check | matrix | emit-lean --dry-run; cmp each pair; cmp /tmp/matrix-before-63.txt live_matrix.out",
+    "python3 -B -m unittest -v tests.test_programme tests.test_roadmap  -> Ran 155 tests, OK, 0 skipped",
+    "bash tools/fixtures/ladder/run.sh  -> exit 1, 54 fail, 0 PASSED",
+    "python3 -B tools/fixtures/ladder/breakages.py base.toml lineref-far far.toml; python3 -B tools/ladder.py check --file far.toml (exit 1, 1 violation); without '# two,' (exit 0)",
+    "python3 -B /tmp/audit-lrn/probes.py  -> 45 of 45 as expected",
+    "python3 -B /tmp/audit-lrn/live.py  -> 9 refs in 3 paragraphs, max distance 1; 66 COMMIT words all commits; above-only rule fails at :461",
+    "python3 -B lean-causal/campaign/T-tool-ladder-lineref-near/mutants.py HUB; python3 -I -B .../probe.py HUB",
+    "python3 -B /tmp/audit-lrn/excerpts.py /tmp/audit-lrn/ladder-5a3b.toml (git show 5a3b096a:programme/ladder.toml)",
+    "python3 -B /tmp/audit-lrn/blueprint_probe.py  -> blueprint ladder_block: errors [] on the live ladder",
+    "git cat-file -e <sha>^{commit} for 1735598 5654963 7923138 8044439 9448424 fb728e2b b5b0a37d 4a78ce34 a4fb5a09 bdc22114 aa3af230",
+    "git status --short --untracked-files=all before and after each run: unchanged by the audit"
+  ]
+}
