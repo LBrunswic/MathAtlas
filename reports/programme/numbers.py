@@ -9,7 +9,9 @@ Every figure is read from commit REV, never from the working tree, so two runs g
 whatever the shared checkout holds meanwhile. The files a figure comes from are extracted from REV
 (`git archive`, read-only) into a temporary directory and read there by the tools of that commit:
 
-  programme/ladder.toml                 tools/ladder.py: check(), summary(), matrix(), emitted()
+  programme/ladder.toml                 tools/ladder.py: check(), summary(), matrix(), emitted();
+                                        \\numLadderEdgeConsequences (summary()'s edge_consequences)
+                                        only at a commit whose summary() has that key
   papers/*/certificate/binder.toml      tools/binder.py: `status` (its three counts) and `check`;
                                         the per-layer coverage below is read off binders()
   programme/roadmap.toml                tools/roadmap.py: load(), STATUS and KIND (their order);
@@ -207,8 +209,15 @@ def ladder_now(ld, macros, tables):
         st = collections.Counter(e.get("status") for e in data.get(sec, []))
         for v in ld.STATUS:
             macros[macro_name("ladder", sec, v)] = st.get(v, 0)
-    macros[macro_name("ladder", "consequence levels")] = len(
-        {tuple(ld.ids_of(c.get("at"))) for c in data.get("consequence", [])})
+    # a level is a consequence's `at` set: a consequence without `at` (of edge hypotheses alone,
+    # T-tool-ladder-edge-consequences) is at no level, so its empty tuple is not counted
+    levels = {tuple(ld.ids_of(c.get("at"))) for c in data.get("consequence", [])}
+    levels.discard(())
+    macros[macro_name("ladder", "consequence levels")] = len(levels)
+    # written only when the commit's own summary() carries the key (since e8f93c89): a report at an
+    # earlier commit has no such macro, and regenerates byte for byte
+    if "edge_consequences" in s:
+        macros[macro_name("ladder", "edge consequences")] = s["edge_consequences"]
     sort = ld.sort_of(data)
     m = ld.matrix(data)
     classes = ("implied", "fails", "open", "fails-off", "implied-standing", "unknown")
