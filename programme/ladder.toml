@@ -7,7 +7,8 @@
 # violation. In short:
 #
 # [[property]]    id, lean (the Causal definition), what (one line); label (an ETT ledger label, if
-#                 any); sort ("causality", the default when absent; "geometry"; "pair": below)
+#                 any); sort ("causality", the default when absent; "geometry"; "pair": below); dual
+#                 (its time reversal, on a causality or pair node: T-lad-dual-keys' paragraph)
 # [[implies]]     from (an id or a list, read as a conjunction), to, witness (a Lean theorem), status;
 #                 standing (words for hypotheses on M that are no ladder node: below); under (a side
 #                 condition in words: none is left, below)
@@ -656,6 +657,43 @@
 # [[edge_hypothesis]] entry is added or removed, and no witness, `under`, `what`, `statement` or note
 # of an existing entry changes. A consequence chains nothing and emit-lean reads none, so neither
 # Causal/Ladder/Rules.lean nor Causal/Ladder/Test.lean changes (emit-lean --dry-run).
+# After T-lad-dual-keys (2026-11-28) still 432 of 432, the same 41, 385 and 6: the matrix was saved
+# before the edit and compared after it (byte-identical). It fills the `dual` key that
+# T-tac-ladder-dual-key added to the schema (tools/ladder.py's docstring; kb/0336) on the 24
+# properties of sort causality or pair, exactly as the KEYS of that target's scratch
+# lean-causal/campaign/T-tac-ladder-dual-key/keyed.py. The 3 geometry nodes take none.
+# * 22 reversals: the 19 two-sided causality nodes and the 3 pair nodes name their time-reversal
+#   lemma. Each is an iff C.dual.P ↔ C.P (a pair node's reverses both causalities and keeps the open
+#   W), but curves_extend's, the implication Causal.Causality.CurvesExtend.dual (the library has no
+#   iff; C.dual.dual is C by rfl, so one direction is enough). causally_arc_connected's is the On
+#   form read at ⊤, Causal.Causality.dual_causallyArcConnectedOn. Of the 22, the 21 that the
+#   hand-written Causal.Ladder.Dual tabulates are its lemmas, fully qualified; the 22nd,
+#   inextensible_nested's Causal.Causality.dual_inextensibleNestedOn_iff
+#   (Causal.InextensibleNestedBasics), has no rule there.
+# * 2 introductions, in the same edit as the keys of the nodes they introduce (an introduction of a
+#   keyless node is refused): causally_open_future introduces causally_open by
+#   Causal.Causality.causallyOpen_iff (C.CausallyOpen ↔ C.CausallyOpenFuture ∧
+#   C.dual.CausallyOpenFuture, Iff.rfl), and locally_causally_open_future introduces
+#   locally_causally_open by that node's own definition, Causal.Causality.LocallyCausallyOpen
+#   (C.LocallyCausallyOpenFuture ∧ C.dual.LocallyCausallyOpenFuture; no library lemma builds it).
+# Each lemma resolves in tools/ladder.py's index, and check reads its statement off the source (22
+# reversals, 2 introductions, no fault, no contradiction across time reversal; of the definition it
+# checks only that it is the introduced node's, its unfolding is the compile's). Lean does not catch
+# a reversed iff (kb/0337): the orientation is the shape check's, the rest the compile's. emit_dual
+# of this ladder, as a scratch module of lean-causal/campaign/T-lad-dual-keys/ imported by nothing,
+# compiles with warnings as errors, and so does a second scratch file holding Causal.Ladder.Rules'
+# edge rules, the same 46 dual rules, the 544 examples emit_dual_test generates and the 27
+# hand-written examples of Causal.Ladder.DualTest, importing neither Causal.Ladder.Rules nor
+# Causal.Ladder.Dual. The 46 rules are Causal.Ladder.Dual's 44, same names and kinds, and
+# inextensible_nested's pair (with its two rule attributes erased, exactly its two examples fail).
+# Both files are byte for byte those T-tac-ladder-dual-key compiled from its keyed copy, but for two
+# reworded comment lines in the second's header. While Dual.lean and DualTest.lean are
+# hand-written, emit-lean keeps them and Rules.lean and Test.lean do not change (emit-lean
+# --dry-run): the keys write no Lean file until the switch (T-tac-dual-generated).
+# Comments refreshed: future_one_connected's and locally_strongly_causal's said the schema had no
+# `dual` key, and three time-reversal consequences' called their witness the node's `dual` lemma for
+# this target; each now says it is the node's key. The schema in short lists the key. No entry is
+# added or removed, and no witness, `under`, `what`, `statement` or note changes.
 #
 # Three sorts of property (T-lad-cbg-geometry-nodes, T-lad-nested-nodes, 2026-11-20); `pair` is
 # described after `geometry`. A property of sort `causality` (the default: no `sort` field) has a Lean
@@ -992,24 +1030,28 @@ id = "is_causal"
 lean = "Causal.Causality.IsCausal"
 label = "def:causal_spacetime"
 what = "≤_M is antisymmetric (an order, reflexivity and transitivity being axioms): no closed causal loops in M"
+dual = "Causal.Causality.dual_isCausal"
 
 [[property]]
 id = "strongly_causal"
 lean = "Causal.Causality.StronglyCausal"
 label = "def:strongly_causal_spacetime"
 what = "every neighbourhood of every point contains a neighbourhood, not necessarily open, causally convex in M (the definition, DEC-7)"
+dual = "Causal.Causality.dual_stronglyCausal"
 
 [[property]]
 id = "strongly_causal_open"
 lean = "Causal.Causality.StronglyCausalOpen"
 label = "def:strongly_causal_spacetime"
 what = "every neighbourhood of every point contains an OPEN neighbourhood causally convex in M (the literal reading through defi:convexite_causale; auxiliary since DEC-7)"
+dual = "Causal.Causality.dual_stronglyCausalOpen"
 
 [[property]]
 id = "globally_hyperbolic"
 lean = "Causal.Causality.GloballyHyperbolic"
 label = "def:globally_hyperbolic"
 what = "causal, and every full diamond J_M(p,q) is compact (is_causal ∧ causally_compact: Causal.Causality.globallyHyperbolic_iff, Iff.rfl)"
+dual = "Causal.Causality.dual_globallyHyperbolic"
 
 # T-lad-gh-causal (2026-11-21). The second conjunct of def:globally_hyperbolic, which the Lean
 # writes out rather than naming (Causal.Causality.GloballyHyperbolic); the three edges below make
@@ -1020,12 +1062,14 @@ id = "causally_compact"
 lean = "Causal.Causality.CausallyCompact"
 label = "def:causally_compact"
 what = "every full diamond J_M(p,q) = J⁻(q) ∩ J⁺(p) is compact (no causality asked: a closed causal loop is allowed)"
+dual = "Causal.Causality.dual_causallyCompact"
 
 [[property]]
 id = "push_up"
 lean = "Causal.Causality.PushUp"
 label = "defi:pushup"
 what = "in every open U: x ≤_U y ≪_U z or x ≪_U y ≤_U z implies x ≪_U z"
+dual = "Causal.Causality.dual_pushUp"
 
 # ---- def:causally_open_spacetime_open: two nodes of record (DEC-163, 2026-11-22; OQ-67, OQ-69,
 # OQ-80; T-lad-record-rulings). DEC-8 reads the definition with J± (causally_open,
@@ -1059,36 +1103,42 @@ id = "causally_open"
 lean = "Causal.Causality.CausallyOpen"
 label = "def:causally_open_spacetime_open"
 what = "for every open U and open V ⊂ U, J⁺_U(V) and J⁻_U(V) are open (the definition read with J±, DEC-8; a node of record, DEC-163)"
+dual = "Causal.Causality.dual_causallyOpen"
 
 [[property]]
 id = "causally_open_future"
 lean = "Causal.Causality.CausallyOpenFuture"
 label = "def:causally_open_spacetime_open"
 what = "for every open U and open V ⊂ U, J⁺_U(V) is open (the definition as printed, J⁺ alone; a node of record beside causally_open since DEC-163, strictly weaker: the one-way membrane)"
+dual = { introduces = "causally_open", lemma = "Causal.Causality.causallyOpen_iff" }
 
 [[property]]
 id = "absolutely_minimal"
 lean = "Causal.Precausality.AbsolutelyMinimal"
 label = "def:topological_space_causality_absolutely"
 what = "for every open cover, the precausality generated by the restrictions to its members is the given one"
+dual = "Causal.Causality.dual_absolutelyMinimal"
 
 [[property]]
 id = "causally_arc_connected"
 lean = "Causal.Causality.CausallyArcConnected"
 label = "def:causal_arc_connectedness"
 what = "in every open U, p ≤_U q (resp. p ≪_U q) iff a causal (resp. chronal) curve in U joins p to q"
+dual = "Causal.Causality.dual_causallyArcConnectedOn"
 
 [[property]]
 id = "causally_plain"
 lean = "Causal.Causality.CausallyPlain"
 label = "defi:causalement_plat"
 what = "for every open U and A ⊂ M, Int J±_U(A) ⊂ closure I±_U(A): no open set of causal, non-chronological points (no bubbles)"
+dual = "Causal.Causality.dual_causallyPlain"
 
 [[property]]
 id = "tarentin"
 lean = "Causal.Causality.Tarentin"
 label = "def:tarentin_spacetime"
 what = "every neighbourhood of every x contains p, q with x ∈ Int J_M(p,q)"
+dual = "Causal.Causality.dual_tarentin"
 
 # Defined in Causal/CurvesExtend.lean (ETT layer: no model imported), beside the theorem whose
 # hypothesis it is (curvesExtend_of_timeFunction; also Sbierski Lemma 3.3's), moved there verbatim,
@@ -1103,6 +1153,7 @@ what = "every neighbourhood of every x contains p, q with x ∈ Int J_M(p,q)"
 id = "time_function"
 lean = "Causal.Causality.HasTimeFunction"
 what = "there is a continuous T : M → ℝ with T x < T y whenever x ≤_M y and x ≠ y (Sbierski Lemma 3.3's hypothesis; not ETT's defi:fonction_temps, which asks a morphism to the timelike line)"
+dual = "Causal.Causality.dual_hasTimeFunction"
 
 # Defined in Causal/CauchyExtension.lean; no ETT label. Carried until 7923138 as a named model fact
 # (kb/0012: "the library does not prove it for topological spacetimes"), it is a theorem since
@@ -1129,6 +1180,7 @@ what = "there is a continuous T : M → ℝ with T x < T y whenever x ≤_M y an
 id = "curves_extend"
 lean = "Causal.Causality.CurvesExtend"
 what = "every causal curve of M over a segment [a, b] lies on an inextensible causal curve of M (over some interval)"
+dual = "Causal.Causality.CurvesExtend.dual"
 
 # Premise-free on every T1, second countable space (T-abs-curves-extend-second-countable, 7923138;
 # recorded by T-lad-record-curves-fact, 2026-11-21). Causal.Causality.curvesExtend_of_t1_secondCountable
@@ -1205,12 +1257,14 @@ note = "every causality on a T1, second countable space has curves_extend (Zorn 
 id = "locally_push_up"
 lean = "Causal.Causality.LocallyPushUp"
 what = "every point has an open neighbourhood W having push-up as a spacetime (PushUpOn W: in every open U ⊆ W, x ≤_U y ≪_U z or x ≪_U y ≤_U z implies x ≪_U z)"
+dual = "Causal.Causality.dual_locallyPushUp"
 
 # The hypothesis of prop:topological_spacetime_absolutely_minimal as printed (J⁺ alone).
 [[property]]
 id = "locally_causally_open_future"
 lean = "Causal.Causality.LocallyCausallyOpenFuture"
 what = "every point has an open neighbourhood W causally open in the future as a spacetime (CausallyOpenFutureOn W: J⁺_U(V) open for all opens V ⊆ U ⊆ W)"
+dual = { introduces = "locally_causally_open", lemma = "Causal.Causality.LocallyCausallyOpen" }
 
 # The same in the DEC-8 reading (J±). The Lean is the conjunction of the future form for C and for
 # C.dual; one neighbourhood for both sides is equivalent (Causal.Causality.locallyCausallyOpen_iff).
@@ -1218,6 +1272,7 @@ what = "every point has an open neighbourhood W causally open in the future as a
 id = "locally_causally_open"
 lean = "Causal.Causality.LocallyCausallyOpen"
 what = "local causal openness in the future and in the past: every point has an open neighbourhood W with J⁺_U(V) and J⁻_U(V) open for all opens V ⊆ U ⊆ W"
+dual = "Causal.Causality.dual_locallyCausallyOpen"
 
 # Two-sided: ChronalFutureNeighbours of C.dual (the past side, `.1`, which is
 # Causal.Causality.ChronalPastNeighbours by definition since T-abs-one-sided-future-base, 1cef44b,
@@ -1233,6 +1288,7 @@ what = "local causal openness in the future and in the past: every point has an 
 id = "chronal_neighbours"
 lean = "Causal.Causality.ChronalNeighbours"
 what = "in every open V, every v ∈ V has p, p' ∈ V with p ≪_V v ≪_V p' (chronology taken in V)"
+dual = "Causal.Causality.dual_chronalNeighbours"
 
 # ---- has_chronal_neighbour (T-lad-has-chronal-neighbour, 2026-11-23; DEC-159, OQ-51): the
 # localisation property of locating an extension (Sbierski 1507.00601 Lemma 2.17, Grant–Kunzinger–
@@ -1302,6 +1358,7 @@ what = "in every open V, every v ∈ V has p, p' ∈ V with p ≪_V v ≪_V p' (
 id = "has_chronal_neighbour"
 lean = "Causal.Causality.HasChronalNeighbourEverywhere"
 what = "every point p has a chronal neighbour in M, on one side at least: I⁺(p) or I⁻(p) non-empty, chronology taken in M (Causal.Causality.HasChronalNeighbour at every point; the endpoint of the closed half-line, I⁻ = ∅ ≠ I⁺, qualifies)"
+dual = "Causal.Causality.dual_hasChronalNeighbourEverywhere"
 
 # ---- future_one_connected (T-lad-future-one-connected-node, 2026-11-27): Sbierski 1507.00601 Def 2.13
 # (InexSchwarzschild2.tex:380–386), the localisation property of his C⁰-inextendibility proofs that
@@ -1323,7 +1380,7 @@ what = "every point p has a chronal neighbour in M, on one side at least: I⁺(p
 #   definition (its `under` says so).
 # * Future only, and two-sided all the same: Def 2.13 says "future directed", and the node is
 #   invariant under time reversal (Causal.Causality.dual_futureOneConnected, an iff, a consequence
-#   below), so it needs no past form. The schema has no `dual` key; that is T-lad-dual-keys'.
+#   below), so it needs no past form. That iff is the node's `dual` key (T-lad-dual-keys).
 # * It reads ≪ only (Causal.Causality.futureOneConnectedOn_congr_lt, a consequence): no clause asks ≤.
 # Layer 3 per model. The timelike line has it on every open set (Causal.timelikeLine_futureOneConnectedOn,
 # Causal/TimelikeHomotopy.lean; at M Causal.timelikeLine_futureOneConnected; time-reversed
@@ -1361,6 +1418,7 @@ what = "every point p has a chronal neighbour in M, on one side at least: I⁺(p
 id = "future_one_connected"
 lean = "Causal.Causality.FutureOneConnected"
 what = "any two future chronal curves of M over [0, 1] with the same endpoints are chronally homotopic with fixed endpoints: some Γ continuous on [0, 1]², every slice a future chronal curve between the two endpoints (Sbierski 1507.00601 Def 2.13; FutureOneConnectedOn ⊤)"
+dual = "Causal.Causality.dual_futureOneConnected"
 
 # ---- locally_strongly_causal (T-lad-c0-extension-nodes, 2026-11-27): the confinement hypothesis of
 # Sbierski 1507.00601 Thm 3.1 Step 1.2 (InexSchwarzschild2.tex:528: the closure of the chart diamond
@@ -1382,9 +1440,9 @@ what = "any two future chronal curves of M over [0, 1] with the same endpoints a
 #   point contains one" (Causal.Causality.locallyStronglyCausal_iff_nhds, a consequence), the
 #   arbitrarily small form, as for locally_push_up (Causal.Causality.locallyPushUp_iff_nhds).
 # * Two-sided: invariant under time reversal (Causal.Causality.dual_locallyStronglyCausal, an iff,
-#   through Causal.Causality.dual_stronglyCausalOn; a consequence), so it needs no past form. The
-#   schema has no `dual` key; that is T-lad-dual-keys'. A causal_ladder rule pair across C.dual is the
-#   tactician's, as T-tac-dual-future-one-connected is for future_one_connected.
+#   through Causal.Causality.dual_stronglyCausalOn; a consequence), so it needs no past form. That
+#   iff is the node's `dual` key (T-lad-dual-keys), and its causal_ladder rule pair across C.dual is
+#   in Causal.Ladder.Dual (T-tac-dual-future-one-connected), as future_one_connected's is.
 # * Not the closure property itself. What Thm 3.1 Steps 1.2 and 3 use is the precompact chart
 #   diamond, which the node gives near every point on a locally compact R₁ space
 #   (Causal.Causality.LocallyStronglyCausal.exists_isCompact_closure, a consequence); that property
@@ -1441,6 +1499,7 @@ what = "any two future chronal curves of M over [0, 1] with the same endpoints a
 id = "locally_strongly_causal"
 lean = "Causal.Causality.LocallyStronglyCausal"
 what = "every point has an open neighbourhood W strongly causal as a spacetime (StronglyCausalOn W: every neighbourhood of every point of W contains a neighbourhood, not necessarily open, causally convex in W; strongly_causal's DEC-7 form with the relations of W)"
+dual = "Causal.Causality.dual_locallyStronglyCausal"
 
 # ------------------------------------------------------------------ properties of a geometry
 # Sort `geometry` (header): Sbierski 1309.7591's A1, A3, A4 in lean-causal's CBG interface, the fields
@@ -1511,6 +1570,7 @@ id = "le_nested"
 lean = "Causal.Causality.LeNested"
 sort = "pair"
 what = "C is ≤-nested in C': for every open U, x ≤_U y for C implies x ≤_U y for C' (C the narrower causality, C' the wider)"
+dual = "Causal.Causality.dual_leNested_iff"
 
 # Subluminality as ERS's Lemma 4.72 uses it (CurveNestedOn C₂ C_m U₂: the cone of g(u₂, du₂) inside
 # Minkowski's, on the development's domain U₂), and (4.87) of Lemma 4.86 (the slope-δ cone inside
@@ -1528,6 +1588,7 @@ id = "curve_nested"
 lean = "Causal.Causality.CurveNestedOn"
 sort = "pair"
 what = "C is curve-nested in C' on an open W: every future causal curve of W for C, over a segment, is one for C' (W = M unless an entry names W; at M it holds on every open)"
+dual = "Causal.Causality.dual_curveNestedOn_iff"
 
 # T-lad-nested-inextensible (2026-11-22), DEC-161 (b): the nesting of record for ERS Lemma 4.70
 # ((4.62), "T is timelike with respect to g(u, du)": Causal.Causality.ers_lemma_4_70's hn₁, hn₂, Cτ
@@ -1557,6 +1618,7 @@ id = "inextensible_nested"
 lean = "Causal.Causality.InextensibleNestedOn"
 sort = "pair"
 what = "C is inextensibly nested in C' on an open W: every inextensible causal curve of W for C is an inextensible causal curve of W for C' (W = M unless an entry names W; it does not pass to a smaller open in general, Causal.not_inextensibleNestedOn_mono)"
+dual = "Causal.Causality.dual_inextensibleNestedOn_iff"
 
 # ------------------------------------------------------------------ edge hypotheses
 # [[edge_hypothesis]] (schema: T-tool-ladder-edge-hypotheses, 5654963; filled by
@@ -5605,8 +5667,8 @@ standing = ["T1"]
 status = "checked"
 
 # Time reversal: C.dual.HasChronalNeighbourEverywhere ↔ C.HasChronalNeighbourEverywhere (the point
-# predicate's two sides swap, Causal.Causality.dual_hasChronalNeighbour). The node's `dual` lemma
-# for T-lad-dual-keys.
+# predicate's two sides swap, Causal.Causality.dual_hasChronalNeighbour). The node's `dual` key
+# (T-lad-dual-keys).
 [[consequence]]
 at = "has_chronal_neighbour"
 statement = "the node is invariant under time reversal: C.dual has a chronal neighbour at every point iff C has"
@@ -5622,7 +5684,7 @@ status = "checked"
 
 # Time reversal (Causal/TimelikeHomotopy.lean): C.dual.FutureOneConnected ↔ C.FutureOneConnected, through
 # Causal.Causality.FutureOneConnectedOn.dual (the curve parameter reversed, s ↦ 1 − s); the On form is
-# Causal.Causality.dual_futureOneConnectedOn. The node's `dual` lemma for T-lad-dual-keys.
+# Causal.Causality.dual_futureOneConnectedOn. The node's `dual` key (T-lad-dual-keys).
 [[consequence]]
 at = "future_one_connected"
 statement = "future one-connectedness is invariant under time reversal: C.dual is future one-connected iff C is"
@@ -5732,7 +5794,7 @@ status = "checked"
 
 # Time reversal (Causal/DiamondConfinement.lean): C.dual.LocallyStronglyCausal ↔ C.LocallyStronglyCausal,
 # through Causal.Causality.dual_stronglyCausalOn (causal convexity in W reads the diamonds J_W, which C.dual
-# shares). The node's `dual` lemma for T-lad-dual-keys.
+# shares). The node's `dual` key (T-lad-dual-keys).
 [[consequence]]
 at = "locally_strongly_causal"
 statement = "local strong causality is invariant under time reversal: C.dual is locally strongly causal iff C is"
