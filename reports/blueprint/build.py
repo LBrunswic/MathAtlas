@@ -10,7 +10,10 @@
 
 Inputs, all read, none written:
   * programme/ladder.toml          through tools/ladder.py only (below); --ladder L reads L instead
-  * papers/*/certificate/binder.toml  through tools/binder.py: binders, check
+  * papers/*/certificate/binder.toml  through tools/binder.py: binders, and check given the ladder's
+                                   [[property]] ids and its [[edge_hypothesis]] ids, as `binder.py check`
+                                   gives them (so each binder's verdict on the page is the tool's; `make
+                                   check` compares the two, agree_binders.py)
   * programme/roadmap.toml         through tools/roadmap.py: load, check, open_questions
   * papers/<slug>/ledger/ledger.json  row kind, title, file and line; the statement text is read from
                                    the ledger's labeled source at its tex_span (as the atlas does)
@@ -22,7 +25,8 @@ Inputs, all read, none written:
 
 The ladder is evaluated by tools/ladder.py and by nothing else on this page:
   * check, summary, check_line   the violations, the counts and the summary line `ladder.py check`
-                                 prints, verbatim;
+                                 prints, verbatim (summary's edge_hypotheses and edge_consequences,
+                                 which the line does not print, included);
   * matrix                       the class of every ordered pair (ill-typed, implied, fails, open,
                                  fails-off, implied-standing, unknown), verbatim;
   * ambient, standing, valid, space, on_ambient, vocab_closure, STANDING
@@ -37,7 +41,13 @@ The ladder is evaluated by tools/ladder.py and by nothing else on this page:
   * facts_on, _start             the [[fact]]s valid on a space (a property holding outright on its
                                  sort's objects) and what a space has before any edge;
   * _transfer_sides              which causality of a [[transfer]] is its source;
-  * emitted                      which implications emit-lean makes rules of causal_ladder.
+  * emitted                      which implications emit-lean makes rules of causal_ladder;
+  * ids_of                       a consequence's `at` and its edge_hypotheses (T-tool-ladder-edge-
+                                 consequences): the [[edge_hypothesis]] ids it names, `under` unread.
+The [[edge_hypothesis]] table (T-tool-ladder-edge-hypotheses; on this page since T-pub-blueprint-edge-
+hypotheses) is shown as it is written, each Lean name resolved and located as a property's is. An
+edge hypothesis is no node, so it is drawn in no graph and enters no pair: its panel lists the
+consequences whose edge_hypotheses name it (with or without `at`) and the binder rows that use it.
 What the page adds is presentation: for a pair the matrix calls implied (or a counterexample's
 reading: of a fails pair, the counterexamples on the ambient, those off it listed apart; of a
 fails-off pair, those off it, whose spaces must be the ones off_spaces names), an irredundant set
@@ -306,11 +316,12 @@ SHOWN = {
     "property": {"id", "lean", "what", "label", "sort"},
     "implies": {"from", "to", "witness", "status", "under", "standing"},
     "fails": {"from", "to", "witness", "status", "space"},
-    "consequence": {"at", "statement", "witness", "status", "under", "standing"},
+    "consequence": {"at", "statement", "witness", "status", "under", "standing", "edge_hypotheses"},
     "open": {"from", "to", "note"},
     "transfer": {"pair", "property", "direction", "narrower", "wider", "witness", "counterexample",
                  "status", "under", "standing", "space"},
     "fact": {"property", "witness", "status", "standing", "note"},
+    "edge_hypothesis": {"id", "lean", "what", "label", "reads", "note"},
 }
 
 
@@ -537,11 +548,19 @@ def ladder_block(lean, ett, path=LADDER):
     C = []
     for e in data.get("consequence", []):
         std = ld.standing(e)
-        C.append({"at": ids(e.get("at")), "statement": e.get("statement", ""), "witness": e.get("witness", ""),
+        C.append({"at": ids(e.get("at")), "eh": ids(e.get("edge_hypotheses")),
+                  "statement": e.get("statement", ""), "witness": e.get("witness", ""),
                   "loc": lean.locate(e.get("witness")), "status": e.get("status", ""), "under": e.get("under", ""),
                   "standing": std, "beyond": sorted(set(std) - amb), "extra": extras("consequence", e)})
     O = [{"from": e.get("from"), "to": e.get("to"), "note": e.get("note", ""), "extra": extras("open", e)}
          for e in data.get("open", [])]
+    # [[edge_hypothesis]]: a localisation hypothesis kept out of the nodes (DEC-159, DEC-162, DEC-166 (b));
+    # its Lean name resolved and located as a property's is
+    EH = [{"id": e.get("id"), "lean": e.get("lean", ""), "leanloc": lean.locate(e.get("lean")),
+           "label": e.get("label", ""), "reads": e.get("reads", ""), "what": e.get("what", ""),
+           "note": e.get("note", ""), "extra": extras("edge_hypothesis", e),
+           "ett": ett.row(e["label"]) if e.get("label") else None}
+          for e in data.get("edge_hypothesis", [])]
 
     ok = not errs                       # tools/ladder.py classifies only a ladder that checks
     derive = Derive(data)
@@ -686,6 +705,7 @@ def ladder_block(lean, ett, path=LADDER):
         if p["sort"] not in sorts:
             sorts.append(p["sort"])
     return {"props": P, "implies": I, "fails": F, "facts": FX, "cons": C, "open": O, "transfers": T, "along": along,
+            "edges": EH,
             "pairs": pairs, "summary": S, "counts": dict(sorted(counts.items())), "classifiedAs": list(ld.CLASSIFIED),
             "errors": errs, "line": line, "ambient": ambient, "vocab": vocab, "sorts": sorts,
             "sortKey": "sort", "defaultSort": ld.DEFAULT_SORT, "sortNames": list(ld.SORTS),
@@ -697,11 +717,13 @@ LEMMA_HEAD = re.compile(r"^((?:Def|Definition|Thm|Theorem|Lemma|Cor|Corollary|Pr
                         r"Conjecture|Conj|Example|Claim)\.?\s+[0-9]+(?:\.[0-9]+)*)\b")
 
 
-def binder_block(lean, ladder_ids, target_ids, ledgers):
+def binder_block(lean, ladder_ids, edge_ids, target_ids, ledgers):
+    """Every binder, with tools/binder.py check's violations given the ladder's [[property]] ids and its
+    [[edge_hypothesis]] ids, as `binder.py check` gives them (T-tool-ladder-edge-hypotheses)."""
     out = []
     for slug, b in sorted(bd.binders().items()):
         led = ledgers.setdefault(slug, Ledger(slug))
-        errs = sorted(bd.check(slug, b, lean.names, ladder_ids, target_ids))
+        errs = sorted(bd.check(slug, b, lean.names, ladder_ids, target_ids, edge_ids))
 
         def ref(x):
             if x.startswith("T-"):
@@ -802,8 +824,10 @@ def main(argv):
     L = ladder_block(lean, ledgers["ett"], ladder)
     R = roadmap_block()
     ladder_ids = {p["id"] for p in L["props"]}
+    # the edge ids as tools/binder.py's main reads them off the ladder: every [[edge_hypothesis]] with an id
+    edge_ids = {e["id"] for e in L["edges"] if e.get("id")}
     target_ids = {t.get("id") for t in R["targets"]}
-    B = binder_block(lean, ladder_ids, target_ids, ledgers)
+    B = binder_block(lean, ladder_ids, edge_ids, target_ids, ledgers)
     inputs = [ladder, ROADMAP, README, DECISIONS] + [os.path.join(ROOT, b["path"]) for b in B] + sorted(
         ld_.path for ld_ in ledgers.values() if ld_.ok) + sorted(
         p for p in (os.path.join(ROOT, "papers", b["slug"], "legacy", "MANIFEST.json") for b in B) if os.path.exists(p))

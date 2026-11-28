@@ -1,12 +1,16 @@
 // Headless smoke test of the blueprint page: load it, click into a property, an implication, a pair,
 // a transfer along a nesting, a counterexample with a conjunctive `from`, an open pair, a pair refuted
 // only off ETT's spacetimes, a pair implied through a [[fact]], a pair refuted only by a counterexample
-// read backwards, a counterexample's backward reading, a conditional transfer, a binder row and a
-// roadmap target, at desktop and phone width, in both colour schemes; count page errors (uncaught
-// exceptions). The matrix's cells and key are counted
+// read backwards, a counterexample's backward reading, a conditional transfer, an edge hypothesis (its
+// Lean name, reads, what, note, the consequences naming it and the binder rows using it, against DATA),
+// a consequence's edge_hypotheses as links, a binder row with an edge id (a link to its panel, not a
+// ghost), a binder row and a roadmap target, at desktop and phone width, in both colour schemes; count
+// page errors (uncaught exceptions). The matrix's cells and key are counted
 // against tools/ladder.py's summary (classified, implied under standing only, refuted off the ambient
-// only). Exit 1 on any page error, on a click that does not open its panel and on a count that differs.
-// The page's ladder line against `tools/ladder.py check` is the Makefile's `agree`, not this file's.
+// only), and the edge hypotheses and the consequences naming them against its edge_hypotheses and
+// edge_consequences. Exit 1 on any page error, on a click that does not open its panel and on a count
+// that differs. The page's ladder line against `tools/ladder.py check` is the Makefile's `agree`, and
+// each binder's verdict against `tools/binder.py check`'s its `agree-binders`, not this file's.
 //
 // Implications are clicked where they are drawn: every segment of every implication (a single premise's
 // arrow; a conjunction's segment per premise into its ∧ junction and the one out of it), on its line and
@@ -14,8 +18,8 @@
 // never from the page's hit-testing, which is what is under test.
 //
 // A check whose case the ladder does not have says so and passes; SMOKE_REQUIRE lists the cases that
-// must be present (fact, backward, reads-back, conditional), as for a trial page built from a ladder
-// written to have them (build.py --ladder).
+// must be present (fact, backward, reads-back, conditional, edge-cons, binder-eh), as for a trial page
+// built from a ladder written to have them (build.py --ladder).
 //
 //   PLAYWRIGHT=<.../node_modules/playwright> node smoke.cjs index.html     (SHOTS=DIR keeps screenshots)
 const path = require("path");
@@ -122,6 +126,36 @@ const transferPanel = page => page.evaluate(() => {
   if (bad.length) throw new Error("panel of transfer " + k + " lacks " + bad.join(", "));
   return `${transferTitle(t)}: ${t.name}, ${t.src.length} + ${t.tgt.length} ids asked besides`; });
 
+/* What DATA says the panel of edge hypothesis `id` lists: the witnesses of the consequences whose
+   edge_hypotheses name it, and the binder rows (slug/label) naming it as localisation, open_localisation
+   or proves, read off DATA here, not through the page's own functions. */
+const ehExpected = (page, id) => page.evaluate(id => ({
+  cons: DATA.ladder.cons.filter(c => (c.eh || []).includes(id)).map(c => c.witness),
+  noAt: DATA.ladder.cons.filter(c => (c.eh || []).includes(id) && !c.at.length).map(c => c.witness),
+  rows: DATA.binders.flatMap(B => B.rows.filter(r => r.loc.includes(id) || r.open.includes(id) || r.geo.some(g => g.proves.includes(id))).map(r => B.slug + "/" + r.label)) }), id);
+/* The open edge hypothesis's panel against DATA (its entry, ehExpected): Lean name and location, reads,
+   what, note, every consequence naming it and every binder row using it. */
+const ehPanel = (page, id) => page.evaluate(id => {
+  const x = DATA.ladder.edges.find(e => e.id === id), P = document.querySelector("#panel"), bad = [];
+  const q = s => P.querySelector(s), txt = s => (q(s) || {}).innerText || "";
+  if (P.querySelector("h2").innerText !== id) bad.push("heading " + P.querySelector("h2").innerText);
+  if (!q(".eh-lean .mono") || q(".eh-lean .mono").textContent !== x.lean) bad.push("Lean name");
+  if (x.leanloc ? !txt(".eh-lean .loc").includes(x.leanloc) : true) bad.push("Lean location " + (x.leanloc || "(unresolved)"));
+  if (x.reads && !txt(".eh-reads").includes(x.reads)) bad.push("reads");
+  if (!P.innerText.includes(x.what)) bad.push("what");
+  if (x.note && !txt(".eh-note").includes(x.note)) bad.push("note");
+  const cons = [...P.querySelectorAll(".eh-cons li[data-w]")].map(li => li.dataset.w);
+  const rows = [...P.querySelectorAll('.eh-binders button[data-go^="#/binders/"]')].map(b => decodeURIComponent(b.dataset.go).split("/").slice(2).join("/"));
+  const want = { cons: DATA.ladder.cons.filter(c => (c.eh || []).includes(id)).map(c => c.witness),
+    rows: DATA.binders.flatMap(B => B.rows.filter(r => r.loc.includes(id) || r.open.includes(id) || r.geo.some(g => g.proves.includes(id))).map(r => B.slug + "/" + r.label)) };
+  if (cons.join("|") !== want.cons.join("|")) bad.push(`consequences ${cons.length}, DATA ${want.cons.length}`);
+  if (rows.join("|") !== want.rows.join("|")) bad.push(`binder rows ${rows.length}, DATA ${want.rows.length}`);
+  const h = [...P.querySelectorAll("h3")].map(h => h.textContent);
+  if (!h.includes(`Consequences naming it (${want.cons.length})`)) bad.push("the consequences' heading");
+  if (!h.includes(`In the binders (${want.rows.length})`)) bad.push("the binders' heading");
+  if (bad.length) throw new Error("panel of " + id + ": " + bad.join(", "));
+  return `${id}: ${x.lean} at ${x.leanloc}; ${want.cons.length} consequence(s), ${want.rows.length} binder row(s)`; }, id);
+
 (async () => {
   const browser = await pw.chromium.launch();
   const results = [];
@@ -141,6 +175,59 @@ const transferPanel = page => page.evaluate(() => {
       if (!txt || !txt.includes(line)) throw new Error("the panel does not show " + line);
       if (shown !== errs) throw new Error(`${shown} violation(s) shown, ${errs} in DATA`);
       return line.replace(/^ladder: [^;]*; /, "") + ` (${errs} violation(s) shown)`; });
+    await check("the overview links every edge hypothesis; its counts are tools/ladder.py's summary's (edge_hypotheses, edge_consequences)", async () => {
+      const r = await page.evaluate(() => { const L = DATA.ladder, S = L.summary, bad = [];
+        const n = (L.edges || []).length, k = L.cons.filter(c => (c.eh || []).length).length, noAt = L.cons.filter(c => !c.at.length).length;
+        if (S.edge_hypotheses !== n) bad.push(`${n} edge hypotheses in DATA, the summary says ${S.edge_hypotheses}`);
+        if (S.edge_consequences !== k) bad.push(`${k} consequences naming one in DATA, the summary says ${S.edge_consequences}`);
+        const links = [...document.querySelectorAll('#ov-eh button[data-go^="#/ladder/eh/"]')].map(b => decodeURIComponent(b.dataset.go.split("/").pop()));
+        if (links.join("|") !== L.edges.map(e => e.id).join("|")) bad.push("the overview links " + (links.join(", ") || "none"));
+        const stat = [...document.querySelectorAll("#panel .stat div")].find(d => /^edge hypotheses/.test(d.querySelector("span").innerText));
+        if (!stat || +stat.querySelector("b").innerText !== n) bad.push("the overview's count of edge hypotheses");
+        if (L.cons.some(c => !c.at.length && !(c.eh || []).length)) bad.push("a consequence with neither at nor edge_hypotheses");
+        return { bad, n, k, noAt }; });
+      if (r.bad.length) throw new Error(r.bad.join("; "));
+      return `${r.n} edge hypotheses linked; ${r.k} consequence(s) naming one, ${r.noAt} without at`; });
+    await check("click an edge hypothesis: Lean name, reads, what, note, its consequences and binder rows against DATA; follow a binder row", async () => {
+      const id = await page.evaluate(() => { const E = DATA.ladder.edges || [], n = id => DATA.binders.reduce((a, B) => a + B.rows.filter(r => r.loc.includes(id) || r.geo.some(g => g.proves.includes(id))).length, 0);
+        return E.length ? E.slice().sort((a, b) => n(b.id) - n(a.id))[0].id : null; });
+      if (!id) return "no [[edge_hypothesis]] in the ladder";
+      await page.locator(`#ov-eh button[data-go="#/ladder/eh/${encodeURIComponent(id)}"]`).click();
+      if (await toH2(page, id) !== id) throw new Error("panel shows " + await panelH2(page));
+      const said = await ehPanel(page, id), w = await ehExpected(page, id);
+      if (!w.rows.length) return said;
+      await page.locator('#panel .eh-binders button[data-go^="#/binders/"]').first().click();
+      await page.waitForFunction(r => decodeURIComponent(location.hash) === "#/binders/" + r, w.rows[0], { timeout: 3000 });
+      const h = await panelH2(page), eh = await page.locator(`#panel .pl.eh[data-go="#/ladder/eh/${encodeURIComponent(id)}"]`).count();
+      if (!eh) throw new Error(`the row ${w.rows[0]} does not link ${id} back`);
+      await page.evaluate(() => { location.hash = "#/ladder"; }); await page.waitForFunction(() => !document.querySelector("#panel h2.mono"), null, { timeout: 2000 });
+      return `${said}; -> ${w.rows[0]} (${h}), which links it back`; });
+    await check("every edge hypothesis's panel lists the consequences naming it (with or without at) and the binder rows using it", async () => {
+      const E = await page.evaluate(() => (DATA.ladder.edges || []).map(e => e.id)), out = [];
+      for (const id of E) { await page.evaluate(id => { location.hash = "#/ladder/eh/" + encodeURIComponent(id); }, id);
+        if (await toH2(page, id) !== id) throw new Error(id + ": panel shows " + await panelH2(page));
+        await ehPanel(page, id); const w = await ehExpected(page, id); out.push(`${id} ${w.cons.length}/${w.rows.length}`); }
+      const lost = await page.evaluate(() => DATA.ladder.cons.filter(c => !c.at.length && !(c.eh || []).some(x => (DATA.ladder.edges || []).some(e => e.id === x))).map(c => c.witness));
+      if (lost.length) throw new Error("listed in no panel: " + lost.join(", "));
+      await page.evaluate(() => { location.hash = "#/ladder"; }); await page.waitForFunction(() => !document.querySelector("#panel h2.mono"), null, { timeout: 2000 });
+      return E.length ? E.length + " panels (consequences/binder rows): " + out.join(", ") : "no [[edge_hypothesis]] in the ladder"; });
+    await check("a consequence's edge_hypotheses are links to their panels, not an extra; one without at is listed in its edge hypotheses' panels", async () => {
+      const c = await page.evaluate(() => { const L = DATA.ladder, k = L.cons.findIndex(c => (c.eh || []).length && !c.at.length), j = k >= 0 ? k : L.cons.findIndex(c => (c.eh || []).length);
+        return j >= 0 ? L.cons[j] : null; });
+      if (!c) return absent("edge-cons", `no consequence names an edge hypothesis (tools/ladder.py summary: edge_consequences ${await page.evaluate(() => DATA.ladder.summary.edge_consequences)})`);
+      const where = [...c.eh.map(x => ["#/ladder/eh/" + encodeURIComponent(x), x]), ...(c.at.length === 1 ? [["#/ladder/p/" + encodeURIComponent(c.at[0]), c.at[0]]] : [])];
+      for (const [h, h2] of where) {
+        await page.evaluate(h => { location.hash = h; }, h);
+        if (await toH2(page, h2) !== h2) throw new Error(`${decodeURIComponent(h)} shows ` + await panelH2(page));
+        const r = await page.evaluate(w => { const li = [...document.querySelectorAll("#panel li[data-w]")].find(li => li.dataset.w === w); if (!li) return null;
+          return { links: [...li.querySelectorAll('.cons-eh button[data-go^="#/ladder/eh/"]')].map(b => decodeURIComponent(b.dataset.go.split("/").pop())), extra: /edge_hypotheses:/.test(li.querySelector(".prov")?.innerText || "") }; }, c.witness);
+        if (!r) throw new Error(`${c.witness} is not listed at ${decodeURIComponent(h)}`);
+        if (r.links.join("|") !== c.eh.join("|")) throw new Error(`at ${decodeURIComponent(h)} its edge hypotheses are linked as ${r.links.join(", ")}`);
+        if (r.extra) throw new Error("edge_hypotheses is printed as an extra key"); }
+      const b = page.locator(`#panel li[data-w="${c.witness}"] .cons-eh button`).first(), id = decodeURIComponent((await b.getAttribute("data-go")).split("/").pop());
+      await b.click(); if (await toH2(page, id) !== id) throw new Error("the link opened " + await panelH2(page));
+      await page.evaluate(() => { location.hash = "#/ladder"; }); await page.waitForFunction(() => !document.querySelector("#panel h2.mono"), null, { timeout: 2000 });
+      return `${c.witness} (${c.at.length ? "at " + c.at.join(" ∧ ") : "no at"}; edge hypotheses ${c.eh.join(", ")}): linked in ${where.map(w => decodeURIComponent(w[0])).join(", ")}`; });
     const first = await page.evaluate(() => DATA.ladder.props.find(p => DATA.ladder.implies.some(e => e.from.includes(p.id)))?.id || DATA.ladder.props[0].id);
     await check("click property " + first, async () => {
       const before = await panelH2(page);
@@ -370,6 +457,26 @@ const transferPanel = page => page.evaluate(() => {
       if (!(await b.count())) return "no ladder link in this row";
       const id = (await b.innerText()).trim(), before = await panelH2(page); await b.click();
       const h = await nextH2(page, before); if (h !== id) throw new Error("panel shows " + h); return h; });
+    await check("binders tab: the violations shown are DATA's; click a row with an edge id: a link to its panel, not a ghost, not 'not a ladder property'", async () => {
+      await page.click("#tab-binders");
+      const nb = await page.evaluate(() => [DATA.binders.reduce((n, B) => n + B.errors.length, 0), document.querySelectorAll("#v-binders .banner li").length]);
+      if (nb[0] !== nb[1]) throw new Error(`${nb[1]} violation(s) in the banner, ${nb[0]} in DATA`);
+      const row = page.locator(".brow[data-go]").filter({ has: page.locator(".pl.eh") }).first();
+      if (!(await row.count())) return absent("binder-eh", "no binder row uses an edge hypothesis");
+      const go = decodeURIComponent(await row.getAttribute("data-go")), [, , slug, label] = go.split("/");
+      const ghosts = await row.evaluate(el => { const E = new Set((DATA.ladder.edges || []).map(e => e.id)); return [...el.querySelectorAll(".pl.ghost")].map(g => g.textContent).filter(t => E.has(t)); });
+      if (ghosts.length) throw new Error("the row draws edge ids as ghosts: " + ghosts.join(", "));
+      const before = await panelH2(page); await row.click(); await nextH2(page, before);
+      const r = await page.evaluate(([slug, label]) => { const B = DATA.binders.find(b => b.slug === slug), x = B.rows.find(r => r.label === label), E = new Set((DATA.ladder.edges || []).map(e => e.id));
+        const ids = [...new Set([...x.loc, ...x.open, ...x.geo.flatMap(g => g.proves)])].filter(i => E.has(i)), P = document.querySelector("#panel");
+        const linked = new Set([...P.querySelectorAll('.pl.eh[data-go^="#/ladder/eh/"]')].map(b => decodeURIComponent(b.dataset.go.split("/").pop())));
+        return { ids, missing: ids.filter(i => !linked.has(i)), ghost: [...P.querySelectorAll(".pl.ghost")].map(g => g.textContent).filter(t => E.has(t)), said: /not a ladder property/.test(P.innerText) }; }, [slug, label]);
+      if (r.missing.length) throw new Error("the row's panel does not link " + r.missing.join(", "));
+      if (r.ghost.length) throw new Error("the row's panel draws as ghosts " + r.ghost.join(", "));
+      if (r.said) throw new Error("the row's panel says 'not a ladder property'");
+      const b = page.locator("#panel .pl.eh").first(), id = (await b.innerText()).trim(); await b.click();
+      if (await toH2(page, id) !== id) throw new Error("the edge id opened " + await panelH2(page));
+      return `${slug} ${label}: ${r.ids.join(", ")} linked; -> ${id}`; });
     await check("roadmap tab, click a target", async () => {
       await page.click("#tab-roadmap");
       const c = page.locator(".tcard").first(); const id = decodeURIComponent((await c.getAttribute("data-go")).split("/").pop());
@@ -410,6 +517,13 @@ const transferPanel = page => page.evaluate(() => {
     await check("phone: binders, open a row", async () => {
       await page.click("#tab-binders"); const before = await panelH2(page); await page.locator(".brow[data-go]").nth(1).click();
       const h = await nextH2(page, before); if (h === before) throw new Error("panel did not change"); return h; });
+    await check("phone: open an edge hypothesis, no horizontal overflow", async () => {
+      const id = await page.evaluate(() => (DATA.ladder.edges || [])[0]?.id);
+      if (!id) return "no [[edge_hypothesis]] in the ladder";
+      await page.evaluate(i => { location.hash = "#/ladder/eh/" + encodeURIComponent(i); }, id);
+      if (await toH2(page, id) !== id) throw new Error("panel shows " + await panelH2(page));
+      const said = await ehPanel(page, id), w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      if (w[0] > w[1] + 1) throw new Error("page is " + w[0] + "px wide at " + w[1]); return said + ` (${w.join("/")})`; });
     await check("phone: no horizontal overflow", async () => {
       const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       if (w[0] > w[1] + 1) throw new Error("page is " + w[0] + "px wide at " + w[1]); return w.join("/"); });

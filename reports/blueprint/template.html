@@ -100,6 +100,7 @@ button.chip{cursor:pointer}
 .pl.c{border-style:dashed;border-color:var(--partial)}
 .pl.f{border-color:var(--fails);color:var(--fails)}
 .pl.fo{border-color:var(--fails);color:var(--fails);border-style:dashed}
+.pl.eh{border-style:dotted;border-color:var(--accent)}
 .pl.ghost{color:var(--ink-3);border-style:dashed;cursor:default}
 .pl.ghost:hover{background:none}
 .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -118,6 +119,7 @@ ul.wit>li.f{border-left-color:var(--fails)}
 ul.wit>li.fo{border-left:3px dashed var(--fails)}
 ul.wit>li.ok{border-left-color:var(--closed)}
 ul.wit>li.tg{border-left-color:var(--accent)}
+ul.wit>li.eh{border-left:3px dotted var(--accent)}
 .warn{border-left:3px solid var(--partial);padding:2px 0 2px 10px;color:var(--ink-2);font-size:.84rem;line-height:1.45}
 .err{border-left:3px solid var(--fails);padding:2px 0 2px 10px;color:var(--ink-2);font-size:.84rem}
 details summary{cursor:pointer;color:var(--ink-2);font-size:.86rem}
@@ -288,7 +290,7 @@ details summary{cursor:pointer;color:var(--ink-2);font-size:.86rem}
   <span class="spacer"></span>
   <div class="search">
     <label for="q" style="font-size:.78rem;color:var(--ink-3)">Find</label>
-    <input id="q" list="ids" placeholder="property, label or target" autocomplete="off">
+    <input id="q" list="ids" placeholder="property, edge hypothesis, label or target" autocomplete="off">
     <datalist id="ids"></datalist>
   </div>
   <a class="roadbtn" href="../atlas/atlas.html" title="The dependency atlas of every paper (reports/atlas, kept by /atlas-team)"><span class="long">Dependency atlas</span><span class="short">Atlas</span> ↗</a>
@@ -340,6 +342,8 @@ const enc = encodeURIComponent;
 const LAYER = {}; LAYERS.forEach(l => LAYER[l.n] = l);
 const layerName = n => LAYER[n] ? `Layer ${n} · ${LAYER[n].title}` : `Layer ${n}`;
 const PROP = {}; LAD.props.forEach(p => PROP[p.id] = p);
+/* [[edge_hypothesis]]: a localisation hypothesis kept out of the nodes; tools/ladder.py's matrix and emit-lean ignore the table */
+const EHS = LAD.edges || [], EH = {}; EHS.forEach(e => EH[e.id] = e);
 const TGT = {}; ROAD.targets.forEach(t => TGT[t.id] = t);
 const BIND = {}; BINDERS.forEach(b => BIND[b.slug] = b);
 const ST_ORDER = ["active","ready","needs-ruling","blocked","planned","done","dropped"].filter(s => ROAD.statuses.includes(s)).concat(ROAD.statuses.filter(s => !["active","ready","needs-ruling","blocked","planned","done","dropped"].includes(s)));
@@ -373,7 +377,9 @@ function transferTitle(t){ return `${t.pair} ${t.kind === "witness" ? "carries" 
 const FX = LAD.facts || [];
 const factsOf = id => FX.map((x, j) => j).filter(j => FX[j].property === id);
 
-function propBtn(id, cls){ return PROP[id] ? `<button class="pl ${cls||""}" data-go="#/ladder/p/${enc(id)}">${esc(id)}</button>` : `<span class="pl ghost" title="not a property of programme/ladder.toml">${esc(id)}</span>`; }
+/* A ladder id: a property's link; an edge hypothesis's (dotted: no node); otherwise a ghost. */
+function propBtn(id, cls){ return PROP[id] ? `<button class="pl ${cls||""}" data-go="#/ladder/p/${enc(id)}">${esc(id)}</button>` : EH[id] ? ehBtn(id, cls) : `<span class="pl ghost" title="neither a property nor an edge hypothesis of programme/ladder.toml">${esc(id)}</span>`; }
+function ehBtn(id, cls){ return EH[id] ? `<button class="pl eh ${cls||""}" data-go="#/ladder/eh/${enc(id)}" title="an edge hypothesis of programme/ladder.toml, no node: a hypothesis on ${esc(EH[id].reads || "(reads not given)")}">${esc(id)}</button>` : `<span class="pl ghost" title="not an [[edge_hypothesis]] id of programme/ladder.toml">${esc(id)}</span>`; }
 function tgtChip(id, compact){ const t = TGT[id]; if (!t) return `<span class="chip missing" title="not a target of programme/roadmap.toml">${esc(id)}</span>`;
   const st = esc(ST_LABEL[t.status] || t.status);
   return compact ? `<button class="chip target cmp" data-go="#/roadmap/${enc(id)}" title="${esc(id)} (${st}): ${esc(t.title)}"><i class="dot s-${esc(t.status)}"></i>${esc(id)}</button>`
@@ -437,11 +443,28 @@ function factLi(j){ const x = FX[j];
 function derivationHTML(d, fx){ d = d || []; fx = fx || [];
   return d.length || fx.length ? `<ul class="wit">${fx.map(factLi).join("")}${d.map(edgeLi).join("")}</ul>` : `<p>The two properties coincide.</p>`; }
 const chainSize = (d, fx) => [(d || []).length ? plural(d.length, "edge") : "", (fx || []).length ? plural(fx.length, "fact") : ""].filter(Boolean).join(", ") || "0 edges";
-function consLi(c, via){
-  return `<li class="${c.status === "checked" ? "ok" : ""}${(via && via.c) || c.beyond.length ? " c" : ""}"><span style="color:var(--ink)">${esc(c.statement)}</span>${leanLine(c.witness, c.loc)}
-    <div class="chips" style="margin-top:4px">${statusChip(c.status)}${via || c.at.length > 1 ? `<span class="chip ${via && via.c ? "cond" : ""}">at ${c.at.map(esc).join(" ∧ ")}${via && via.c ? ", reached only under standing hypotheses" : ""}</span>` : ""}${stdChips(c.standing, c.beyond)}</div>
-    ${c.under ? `<div class="warn" style="margin-top:4px"><b>under</b> ${esc(c.under)}</div>` : ""}${extrasHTML(c.extra)}</li>`;
+/* A consequence; `via`: reached through the closure; `ehp`: listed in an edge hypothesis's panel, so its
+   `at` is drawn as links (or said to be absent). Its edge_hypotheses are links to their panels. */
+function consLi(c, via, ehp){
+  const at = ehp ? (c.at.length ? `<div class="linklist cons-at" style="margin-top:4px"><span class="small">at</span>${c.at.map(x => propBtn(x)).join("")}</div>` : `<p class="small cons-at" style="margin-top:4px">No <span class="kw">at</span>: a consequence of edge hypotheses alone, at no node.</p>`) : "";
+  const eh = (c.eh || []).length ? `<div class="linklist cons-eh" style="margin-top:4px"><span class="small">edge hypotheses</span>${c.eh.map(x => ehBtn(x)).join("")}</div>` : "";
+  return `<li class="${c.status === "checked" ? "ok" : ""}${(via && via.c) || c.beyond.length ? " c" : ""}" data-w="${esc(c.witness)}"><span style="color:var(--ink)">${esc(c.statement)}</span>${leanLine(c.witness, c.loc)}
+    <div class="chips" style="margin-top:4px">${statusChip(c.status)}${!ehp && (via || c.at.length > 1) ? `<span class="chip ${via && via.c ? "cond" : ""}">at ${c.at.map(esc).join(" ∧ ")}${via && via.c ? ", reached only under standing hypotheses" : ""}</span>` : ""}${stdChips(c.standing, c.beyond)}</div>
+    ${at}${eh}${c.under ? `<div class="warn" style="margin-top:4px"><b>under</b> ${esc(c.under)}</div>` : ""}${extrasHTML(c.extra)}</li>`;
 }
+/* The consequences whose edge_hypotheses name the edge hypothesis id, with or without `at` (tools/ladder.py's ids_of; `under` is not read). */
+const consNaming = id => LAD.cons.map((c, i) => ({...c, i})).filter(c => (c.eh || []).includes(id));
+/* The binder rows that use a ladder id (a property or an edge hypothesis): as localisation, open_localisation or proves. */
+function bindersUsing(id){ const uses = [];
+  BINDERS.forEach(B => B.rows.forEach(r => { const w = [];
+    if (r.loc.includes(id)) w.push("needs it"); if (r.open.includes(id)) w.push("lists it as open");
+    const ms = r.geo.filter(g => g.proves.includes(id)).map(g => g.model); if (ms.length) w.push("proved for " + ms.join(", "));
+    if (w.length) uses.push({B, r, w}); }));
+  return uses; }
+function usesHTML(uses){ return `<div><h3>In the binders (${uses.length})</h3><ul class="wit">${uses.map(u => `<li><button class="pl" data-go="#/binders/${enc(u.B.slug)}/${enc(u.r.label)}">${esc(u.B.slug)} · ${esc(u.r.ref || u.r.label)}</button><span class="loc">${esc(u.w.join("; "))}</span></li>`).join("")}</ul></div>`; }
+/* A ladder entry's ETT label, with the ledger row it names. */
+function ettHTML(label, e){
+  return label ? `<div><h3>In ETT</h3>${e ? `<div class="chips"><span class="chip">${esc(e.kind)}${e.number ? " " + esc(e.number) : ""}${e.title ? " · " + esc(e.title) : ""}</span><span class="chip">${esc(e.file)}:${e.line}</span>${e.lean ? `<span class="chip ${e.lean === "closed" ? "closed" : ""}">ledger: ${esc(e.lean)}</span>` : ""}<span class="mono">${esc(label)}</span></div>${e.tex ? `<div class="tex" id="tex" style="margin-top:8px">${texHTML(e.tex)}</div>` : ""}` : `<p class="warn"><span class="mono">${esc(label)}</span> is not a row of <span class="mono">papers/ett/ledger/ledger.json</span>.</p>`}</div>` : ""; }
 /* The consequences valid at a property: those at it; those at a conjunction every id of which it
    reaches through the closure (its own id or an implied pair); and, apart, the conjunctions naming it
    that it does not reach by itself. */
@@ -707,8 +730,8 @@ function ladderOverview(){
     ${ambientHTML()}
     <div class="stat"><div><b>${LAD.props.length}</b><span>properties</span></div><div><b>${nChecked}/${LAD.implies.length}</b><span>implications checked</span></div><div><b>${LAD.fails.length}</b><span>counterexamples${nOffF ? `, ${nOffF} off ETT's spacetimes` : ""}</span></div>
       <div><b>${LAD.errors.length ? "—" : S.classified + "/" + S.within}</b><span>ordered pairs within one sort classified</span></div><div><b>${LAD.errors.length ? "—" : S.ill_typed}</b><span>pairs across two sorts (ill-typed)</span></div><div><b>${LAD.errors.length ? "—" : S.implied_standing}</b><span>implied under standing only</span></div><div><b>${LAD.errors.length ? "—" : S.fails_off}</b><span>refuted off ETT's spacetimes only</span></div>
-      <div><b>${LAD.cons.length}</b><span>consequences</span></div><div><b>${TR.length}</b><span>transfers along a nesting${TR.some(t => t.cond) ? `, ${TR.filter(t => t.cond).length} conditional` : ""}</span></div><div><b>${LAD.open.length}</b><span><span class="mono">[[open]]</span> entries</span></div>
-      <div><b>${FX.length}</b><span>facts (a property holding outright on its sort)</span></div></div>
+      <div><b>${LAD.cons.length}</b><span>consequences${S.edge_consequences ? `, ${S.edge_consequences} naming an edge hypothesis${LAD.cons.some(c => !c.at.length) ? ` (${LAD.cons.filter(c => !c.at.length).length} at no node)` : ""}` : ""}</span></div><div><b>${TR.length}</b><span>transfers along a nesting${TR.some(t => t.cond) ? `, ${TR.filter(t => t.cond).length} conditional` : ""}</span></div><div><b>${LAD.open.length}</b><span><span class="mono">[[open]]</span> entries</span></div>
+      <div><b>${FX.length}</b><span>facts (a property holding outright on its sort)</span></div><div><b>${EHS.length}</b><span>edge hypotheses (no node)</span></div></div>
     ${LAD.errors.length ? "" : `<div class="chips"><span class="chip closed">implied ${cnt("implied")}</span>${cnt("implied-standing") ? `<span class="chip cond">implied under standing ${cnt("implied-standing")}</span>` : ""}<span class="chip fails">refuted ${cnt("fails")}</span>${cnt("fails-off") ? `<span class="chip fails-off">refuted only off ETT's spacetimes ${cnt("fails-off")}</span>` : ""}<span class="chip open">open ${cnt("open")}</span><span class="chip none">unclassified ${cnt("unknown")}</span>${cnt("ill-typed") ? `<span class="chip none">ill-typed ${cnt("ill-typed")}</span>` : ""}</div>`}
     ${SORTS.length > 1 ? `<p>The properties come in ${SORTS.length} sorts (the field <span class="mono">${esc(LAD.sortKey)}</span>; without it, ${esc(LAD.defaultSort)}): ${SORTS.map(x => `${esc(x)} ${LAD.props.filter(p => p.sort === x).length}`).join(", ")}. Each is drawn in its own frame and has its own matrix; a pair joining two sorts is ill-typed, and is not among the pairs to classify. A property of sort <span class="mono">pair</span> is a nesting of two causalities C in C′; what it carries from one to the other is a <span style="white-space:nowrap"><button class="pl" data-go="#/ladder/transfers">transfer</button>.</span></p>` : ""}
     ${FX.length ? `<p>${plural(FX.length, "fact", "facts")} (<span class="mono">[[fact]]</span>: a property holding outright on every object of its sort, no premise; tools/ladder.py starts every closure and every counterexample of the sort from it): ${FX.map(x => `${propBtn(x.property)} (sort ${esc(x.sort)}, <span class="mono">${esc(x.witness)}</span>)`).join(", ")}.</p>` : ""}
@@ -716,6 +739,7 @@ function ladderOverview(){
     <div><h3>tools/ladder.py check, as this build ran it</h3><p class="mono">${esc(LAD.line)}</p>${LAD.errors.map(e => `<p class="err">${esc(e)}</p>`).join("")}</div>
     <p>${plural(nStd, "implication takes", "implications take")} standing hypotheses${nBeyond ? `, ${nBeyond} of them beyond ETT's spacetimes` : nStd ? ", all of them satisfied by ETT's spacetimes" : ""}${nUnder ? `; ${plural(nUnder, "carries", "carry")} <span class="mono">under</span>, which tools/ladder.py chains as unconditional` : ""}.${LAD.emitKnown ? ` <span class="mono">tools/ladder.py emit-lean</span> makes ${LAD.implies.filter(e => e.emit && e.emit.rule).length} of the ${LAD.implies.length} implications rules of the <span class="mono">causal_ladder</span> tactic.` : ""}${LAD.emitNote ? ` <span class="err">${esc(LAD.emitNote)}</span>` : ""} Select a property for its implications and their witnesses, the pairs it refutes or leaves open, the transfers it enters and the consequences valid from it on; select an arrow for its witness; <b>Pairs</b> shows every ordered pair within a sort, and the transfers.</p>
     <div><h3>Properties</h3><div class="linklist">${LAD.props.map(p => propBtn(p.id)).join("")}</div></div>
+    <div id="ov-eh"><h3>Edge hypotheses (${EHS.length})</h3><p style="margin-bottom:6px">Localisation hypotheses kept out of the nodes (dotted): no pair, no arrow; each panel lists the consequences naming it and the binder rows using it. <button class="pl" data-go="#/ladder/edge-hypotheses">All of them</button></p><div class="linklist">${EHS.map(x => ehBtn(x.id)).join("")}</div></div>
     ${provHTML()}`);
 }
 function pairBtn(a, b, id){ const v = pair(a, b);
@@ -733,11 +757,7 @@ function showProp(id){
   const unk = ids.filter(b => is(id, b, "unknown")), unkIn = ids.filter(a => is(a, id, "unknown"));
   const pb = (a, b) => pairBtn(a, b, id);
   const K = consOf(id);
-  const uses = [];
-  BINDERS.forEach(B => B.rows.forEach(r => { const w = [];
-    if (r.loc.includes(id)) w.push("needs it"); if (r.open.includes(id)) w.push("lists it as open");
-    const ms = r.geo.filter(g => g.proves.includes(id)).map(g => g.model); if (ms.length) w.push("proved for " + ms.join(", "));
-    if (w.length) uses.push({B, r, w}); }));
+  const uses = bindersUsing(id);
   const tg = ROAD.targets.filter(t => (t.uses || []).includes(id) || (t.provides || []).includes(id));
   const e = p.ett;
   const ill = ids.filter(b => is(id, b, "ill-typed")).length;
@@ -753,7 +773,7 @@ function showProp(id){
   panel(`<div><h3>Ladder property${SORTS.length > 1 ? " · sort " + esc(p.sort) : ""}</h3><h2 class="mono">${esc(p.id)}</h2></div>
     <p style="color:var(--ink)">${esc(p.what)}</p>
     <div>${leanLine(p.lean, p.leanloc)}</div>
-    ${p.label ? `<div><h3>In ETT</h3>${e ? `<div class="chips"><span class="chip">${esc(e.kind)}${e.number ? " " + esc(e.number) : ""}${e.title ? " · " + esc(e.title) : ""}</span><span class="chip">${esc(e.file)}:${e.line}</span>${e.lean ? `<span class="chip ${e.lean === "closed" ? "closed" : ""}">ledger: ${esc(e.lean)}</span>` : ""}<span class="mono">${esc(p.label)}</span></div>${e.tex ? `<div class="tex" id="tex" style="margin-top:8px">${texHTML(e.tex)}</div>` : ""}` : `<p class="warn"><span class="mono">${esc(p.label)}</span> is not a row of <span class="mono">papers/ett/ledger/ledger.json</span>.</p>`}</div>` : ""}
+    ${ettHTML(p.label, e)}
     ${extrasHTML(p.extra)}
     ${factsOf(id).length ? `<div><h3>Holds outright (${factsOf(id).length})</h3><p style="margin-bottom:8px">A <span class="mono">[[fact]]</span>: ${esc(id)} holds on every object of sort ${esc(p.sort)}${factsOf(id).every(j => !FX[j].beyond.length) ? "" : " on which the fact's standing holds"}, with no premise, so every property of the sort implies it (tools/ladder.py's closure and counterexamples start from it).</p><ul class="wit">${factsOf(id).map(factLi).join("")}</ul></div>` : ""}
     ${out.length ? `<div><h3>Implies directly (${out.length})</h3><ul class="wit">${out.map(edgeLi).join("")}</ul></div>` : ""}
@@ -772,9 +792,35 @@ function showProp(id){
     <div><h3>Consequences at this level (${K.direct.length})</h3>${K.direct.length ? `<ul class="wit">${K.direct.map(c => consLi(c)).join("")}</ul>` : `<p>The ladder records no consequence at ${esc(id)}.</p>`}</div>
     ${K.inherited.length ? `<div><h3>Consequences inherited through the closure (${K.inherited.length})</h3><ul class="wit">${K.inherited.map(x => consLi(x.c, x.via)).join("")}</ul></div>` : ""}
     ${K.partial.length ? `<div><h3>At a conjunction with other properties (${K.partial.length})</h3><ul class="wit">${K.partial.map(x => consLi(x.c) + "").join("")}</ul></div>` : ""}
-    ${uses.length ? `<div><h3>In the binders (${uses.length})</h3><ul class="wit">${uses.map(u => `<li><button class="pl" data-go="#/binders/${enc(u.B.slug)}/${enc(u.r.label)}">${esc(u.B.slug)} · ${esc(u.r.ref || u.r.label)}</button><span class="loc">${esc(u.w.join("; "))}</span></li>`).join("")}</ul></div>` : ""}
+    ${uses.length ? usesHTML(uses) : ""}
     ${tg.length ? `<div><h3>On the roadmap (${tg.length})</h3><div class="linklist">${tg.map(t => tgtChip(t.id)).join("")}</div></div>` : ""}`);
   typeset($("#tex"), DATA.ettMacros, "ett");
+}
+/* An edge hypothesis: no node, so no pair and no closure; its consequences are those naming it in
+   edge_hypotheses, with or without `at`, and its binder rows those using it. */
+function showEdgeHyp(id){
+  const x = EH[id]; if (!x){ showEdgeHyps(); return; }
+  const K = consNaming(id), uses = bindersUsing(id);
+  const tg = ROAD.targets.filter(t => (t.uses || []).includes(id) || (t.provides || []).includes(id));
+  panel(`<div><h3>Edge hypothesis · no node</h3><h2 class="mono">${esc(x.id)}</h2></div>
+    <p style="color:var(--ink)">${esc(x.what)}</p>
+    <div class="eh-lean">${leanLine(x.lean, x.leanloc)}</div>
+    <div class="eh-reads"><h3>A hypothesis on</h3><p>${x.reads ? esc(x.reads) : `<span class="small">The entry has no <span class="kw">reads</span>.</span>`}</p></div>
+    ${ettHTML(x.label, x.ett)}
+    ${extrasHTML(x.extra)}
+    <div class="eh-cons"><h3>Consequences naming it (${K.length})</h3>${K.length ? `<p style="margin-bottom:8px">The <span class="mono">[[consequence]]</span> entries whose <span class="kw">edge_hypotheses</span> name ${esc(id)}${K.some(c => !c.at.length) ? `, ${K.filter(c => !c.at.length).length} of them without <span class="kw">at</span> (at no node, listed only here)` : ""}.</p><ul class="wit">${K.map(c => consLi(c, null, true)).join("")}</ul>` : `<p>No <span class="mono">[[consequence]]</span> names it in <span class="kw">edge_hypotheses</span>.</p>`}</div>
+    <div class="eh-binders">${uses.length ? usesHTML(uses) : `<h3>In the binders (0)</h3><p>No binder row names it as localisation, open_localisation or proves.</p>`}</div>
+    ${tg.length ? `<div><h3>On the roadmap (${tg.length})</h3><div class="linklist">${tg.map(t => tgtChip(t.id)).join("")}</div></div>` : ""}
+    ${x.note ? `<div class="eh-note"><h3>Note</h3><p style="font-size:.86rem">${esc(x.note)}</p></div>` : ""}
+    <p class="prov">An edge hypothesis is no node: <span class="mono">tools/ladder.py</span>'s matrix and emit-lean ignore the <span class="mono">[[edge_hypothesis]]</span> table, so it enters no pair and no rule of <span class="mono">causal_ladder</span>; <span class="mono">tools/binder.py</span> accepts its id as localisation, open_localisation and proves. <button class="pl" data-go="#/ladder/edge-hypotheses">Every edge hypothesis</button></p>`);
+  typeset($("#tex"), DATA.ettMacros, "ett");
+}
+function showEdgeHyps(){
+  const nk = EHS.map(x => consNaming(x.id).length), nb = EHS.map(x => bindersUsing(x.id).length);
+  panel(`<div><h3>The causality ladder</h3><h2>Edge hypotheses</h2></div>
+    <p>An <span class="mono">[[edge_hypothesis]]</span> of <span class="mono">programme/ladder.toml</span> is a localisation hypothesis kept out of the nodes: it classifies no pair, so <span class="mono">tools/ladder.py</span>'s matrix and emit-lean ignore the table. A <span class="mono">[[consequence]]</span> names it in <span class="kw">edge_hypotheses</span>, with or without <span class="kw">at</span>; <span class="mono">tools/binder.py</span> accepts its id as localisation, open_localisation and proves.</p>
+    <div class="stat"><div><b>${EHS.length}</b><span>edge hypotheses</span></div><div><b>${LAD.cons.filter(c => (c.eh || []).length).length}</b><span>consequences naming one</span></div><div><b>${BINDERS.reduce((n, B) => n + B.rows.filter(r => [...r.loc, ...r.open, ...r.geo.flatMap(g => g.proves)].some(y => EH[y])).length, 0)}</b><span>binder rows using one</span></div></div>
+    ${EHS.length ? `<ul class="wit">${EHS.map((x, k) => `<li class="eh">${ehBtn(x.id)}${leanLine(x.lean, x.leanloc)}<p style="margin-top:4px">a hypothesis on ${esc(x.reads || "(no reads)")}</p><span class="loc">${plural(nk[k], "consequence")} · ${plural(nb[k], "binder row")}</span></li>`).join("")}</ul>` : `<p>The ladder has no <span class="mono">[[edge_hypothesis]]</span> entry.</p>`}`);
 }
 /* What a counterexample's space is: one of ETT's spacetimes, or a space with fewer standing words. */
 function spaceHTML(x){
@@ -921,7 +967,7 @@ function binderRowHTML(B, r){
   return `<div class="brow" role="row" tabindex="0" data-go="#/binders/${enc(B.slug)}/${enc(r.label)}" id="row-${esc(B.slug)}-${esc(r.label)}">
     <div class="rname">${rowName(r)}</div>
     <div><span class="lbl">${esc(layerName(1))}</span><div class="chips">${stChip(s1, true)}</div>${namesLine(r.ett)}</div>
-    <div><span class="lbl">${esc(layerName(2))}</span><div class="chips">${stChip(s2, true)}</div>${r.loc.length ? `<div class="linklist">${r.loc.map(x => propBtn(x)).join("")}</div>` : ""}${r.open.length ? `<div class="linklist">${r.open.map(x => PROP[x] ? `<button class="pl c" data-go="#/ladder/p/${enc(x)}" title="in the row's open_localisation; a ladder node since the binder was written">${esc(x)}</button>` : `<span class="pl ghost" title="not a ladder node: ${esc((PROPOSED[B.slug]||{})[x]?.what || "")}">${esc(x)}</span>`).join("")}</div>` : ""}</div>
+    <div><span class="lbl">${esc(layerName(2))}</span><div class="chips">${stChip(s2, true)}</div>${r.loc.length ? `<div class="linklist">${r.loc.map(x => propBtn(x)).join("")}</div>` : ""}${r.open.length ? `<div class="linklist">${r.open.map(x => PROP[x] ? `<button class="pl c" data-go="#/ladder/p/${enc(x)}" title="in the row's open_localisation; a ladder node since the binder was written">${esc(x)}</button>` : EH[x] ? `<button class="pl eh c" data-go="#/ladder/eh/${enc(x)}" title="in the row's open_localisation; an edge hypothesis of the ladder (no node)">${esc(x)}</button>` : `<span class="pl ghost" title="not a ladder node: ${esc((PROPOSED[B.slug]||{})[x]?.what || "")}">${esc(x)}</span>`).join("")}</div>` : ""}</div>
     <div><span class="lbl">${esc(layerName(3))}</span>${r.geo.length ? r.geo.map(g => `<div class="geo"><span class="model">${esc(g.model)}</span>${stChip(refsStatus(g.by), true)}</div>`).join("") : `<div class="chips">${stChip(s3)}</div>`}</div>
   </div>`;
 }
@@ -952,7 +998,7 @@ function bindersOverview(){
   panel(`<div><h3>The binders</h3><h2>Each Sbierski row split into its ETT theorem, its localisation properties and its geometric lemmas</h2></div>
     <p>A binder is <span class="mono">papers/&lt;slug&gt;/certificate/binder.toml</span>, read through <span class="mono">tools/binder.py</span>; the row's kind, title and line come from the paper's ledger. Each row names its ETT theorem (layer 1), the ladder properties it needs (layer 2) and, per model class, the geometric lemma that proves them (layer 3).</p>
     <div><h3>Status of a layer</h3><ul>
-      <li><span class="chip closed">closed</span> every entry is a Lean name declared in <span class="mono">lean-causal/Causal</span>, the strict library (where <span class="mono">sorry</span> is a compile error); layer 2: every property the row needs is a ladder node.</li>
+      <li><span class="chip closed">closed</span> every entry is a Lean name declared in <span class="mono">lean-causal/Causal</span>, the strict library (where <span class="mono">sorry</span> is a compile error); layer 2: every property the row needs is a ladder node or an edge hypothesis of the ladder (a dotted link), as <span class="mono">tools/binder.py check</span> accepts them.</li>
       <li><span class="chip target">T-…</span> an entry is a programme target, with its status; layer 2: a property not yet a ladder node, with the target the binder proposes for it.</li>
       <li><span class="chip open">open</span> nothing names it: layer 1 or 3 without an entry, or an open property with no target.</li>
       <li><span class="chip none">none needed</span> the row needs no localisation property.</li></ul>
@@ -980,7 +1026,7 @@ function showRow(slug, label){
   const refLi = x => x.t === "lean" ? `<li class="ok">${leanLine(x.x, x.loc)}</li>` : x.t === "target" ? `<li class="tg"><div class="chips">${tgtChip(x.x)}</div><p style="margin-top:3px;font-size:.84rem">${esc(TGT[x.x]?.title || "")}</p></li>` : `<li class="f"><span class="mono">${esc(x.x)}</span><span class="chip missing">resolves to neither a Lean name nor a target</span></li>`;
   const props = [...r.loc, ...r.open.filter(x => !r.loc.includes(x))];
   const cross = r.geo.length && props.length ? `<table class="cross"><thead><tr><th style="text-align:left">property</th>${r.geo.map(g => `<th>${esc(g.model)}</th>`).join("")}</tr></thead><tbody>
-      ${props.map(p => `<tr><td class="p">${PROP[p] ? propBtn(p) : `<span class="pl ghost">${esc(p)}</span>`}${r.open.includes(p) ? ` <span class="chip open" style="font-size:.66rem">open</span>` : ""}</td>${r.geo.map(g => { const s = refsStatus(g.by).s;
+      ${props.map(p => `<tr><td class="p">${PROP[p] || EH[p] ? propBtn(p) : `<span class="pl ghost">${esc(p)}</span>`}${r.open.includes(p) ? ` <span class="chip open" style="font-size:.66rem">open</span>` : ""}</td>${r.geo.map(g => { const s = refsStatus(g.by).s;
         return g.proves.includes(p) ? `<td class="${s === "closed" ? "y" : "t"}" title="${esc(g.model)} proves it: ${s}">${s === "closed" ? "✓" : "T"}</td>` : `<td class="o" title="not among this entry's proves">·</td>`; }).join("")}</tr>`).join("")}</tbody></table>
       <p class="prov" style="margin-top:4px">✓ proved by a closed entry; T by an entry on a target; · not among the entry's <span class="mono">proves</span>.</p>` : "";
   const users = B.rows.filter(x => x.ledger && x.ledger.deps.includes(label));
@@ -990,8 +1036,8 @@ function showRow(slug, label){
     ${r.note ? `<div><h3>How it factors (the binder's note)</h3><p>${esc(r.note)}</p></div>` : ""}
     <div><h3>${esc(layerName(1))}</h3><div class="chips" style="margin-bottom:6px">${stChip(L1(r))}</div><ul class="wit">${r.ett.map(refLi).join("")}</ul></div>
     <div><h3>${esc(layerName(2))}</h3><div class="chips" style="margin-bottom:6px">${stChip(L2(B, r))}</div>
-      ${r.loc.length ? `<ul class="wit">${r.loc.map(p => `<li class="${PROP[p] ? "ok" : "f"}">${propBtn(p)}<p style="margin-top:3px;font-size:.84rem">${esc(PROP[p]?.what || "not a ladder property")}</p></li>`).join("")}</ul>` : (r.open.length ? "" : `<p>The row needs no localisation property.</p>`)}
-      ${r.open.length ? `<p style="margin:8px 0 6px">Listed as open (<span class="mono">open_localisation</span>)${r.open.some(x => PROP[x]) ? "; those with a ladder link have become ladder nodes since" : ""}:</p><ul class="wit">${r.open.map(p => `<li class="c"><span class="mono" style="font-weight:500">${esc(p)}</span><p style="margin:3px 0;font-size:.84rem">${esc(pr[p]?.what || "")}</p><div class="chips">${pr[p]?.target ? tgtChip(pr[p].target) : `<span class="chip open">no proposed target</span>`}${PROP[p] ? propBtn(p) : ""}</div></li>`).join("")}</ul>` : ""}
+      ${r.loc.length ? `<ul class="wit">${r.loc.map(p => `<li class="${PROP[p] ? "ok" : EH[p] ? "eh" : "f"}">${propBtn(p)}${EH[p] ? ` <span class="chip" title="an [[edge_hypothesis]] of programme/ladder.toml: tools/binder.py accepts it as a localisation id">edge hypothesis, no node</span>` : ""}<p style="margin-top:3px;font-size:.84rem">${esc(PROP[p]?.what || EH[p]?.what || "neither a ladder property nor an edge hypothesis")}</p></li>`).join("")}</ul>` : (r.open.length ? "" : `<p>The row needs no localisation property.</p>`)}
+      ${r.open.length ? `<p style="margin:8px 0 6px">Listed as open (<span class="mono">open_localisation</span>)${r.open.some(x => PROP[x]) ? "; those with a ladder link have become ladder nodes since" : ""}${r.open.some(x => EH[x]) ? "; a dotted link is an edge hypothesis of the ladder" : ""}:</p><ul class="wit">${r.open.map(p => `<li class="c"><span class="mono" style="font-weight:500">${esc(p)}</span><p style="margin:3px 0;font-size:.84rem">${esc(pr[p]?.what || EH[p]?.what || "")}</p><div class="chips">${pr[p]?.target ? tgtChip(pr[p].target) : `<span class="chip open">no proposed target</span>`}${PROP[p] || EH[p] ? propBtn(p) : ""}</div></li>`).join("")}</ul>` : ""}
       ${r.open_reason ? `<p class="warn" style="margin-top:8px">${esc(r.open_reason)}</p>` : ""}</div>
     <div><h3>${esc(layerName(3))}</h3><div class="chips" style="margin-bottom:6px">${stChip(L3(r))}</div>
       ${r.geo.length ? r.geo.map(g => `<div style="margin-bottom:10px"><div class="chips" style="margin-bottom:5px"><b style="font-size:.86rem">${esc(g.model)}</b>${stChip(refsStatus(g.by))}</div>
@@ -1086,7 +1132,8 @@ function route(){
     if (parts[1] === "transfer"){ const t = TR[+parts[2]]; selProp = t && PROP[t.pair] ? t.pair : null; }
     markLadder(); ladderLegend(); if (drawn && mode === "graph" && selProp && fitTransform().k < 0.45) view();
     if (parts[1] === "p") showProp(parts[2]); else if (parts[1] === "pair") showPair(parts[2], parts[3]); else if (parts[1] === "edge") showEdge(+parts[2]);
-    else if (parts[1] === "transfer") showTransfer(+parts[2]); else if (parts[1] === "transfers") showTransfers(); else ladderOverview();
+    else if (parts[1] === "transfer") showTransfer(+parts[2]); else if (parts[1] === "transfers") showTransfers();
+    else if (parts[1] === "eh") showEdgeHyp(parts[2]); else if (parts[1] === "edge-hypotheses") showEdgeHyps(); else ladderOverview();
   } else if (v === "binders"){
     if (parts[2]) showRow(parts[1], parts[2]); else if (parts[1]) { showBinder(parts[1]); const s = document.getElementById("b-" + parts[1]); if (s) s.scrollIntoView({block:"start"}); } else bindersOverview();
     if (parts[2]){ const el = document.getElementById(`row-${parts[1]}-${parts[2]}`); if (el) el.scrollIntoView({block:"nearest"}); }
@@ -1108,6 +1155,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && e.target.tagName !=
 /* search */
 const FIND = {};
 LAD.props.forEach(p => FIND[p.id] = "#/ladder/p/" + enc(p.id));
+EHS.forEach(x => FIND[x.id] = "#/ladder/eh/" + enc(x.id));
 BINDERS.forEach(B => B.rows.forEach(r => FIND[r.label] = `#/binders/${enc(B.slug)}/${enc(r.label)}`));
 ROAD.targets.forEach(t => FIND[t.id] = "#/roadmap/" + enc(t.id));
 $("#ids").innerHTML = Object.keys(FIND).sort().map(k => `<option value="${esc(k)}"></option>`).join("");
