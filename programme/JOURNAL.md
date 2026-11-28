@@ -1566,3 +1566,17 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (156, no skip), fixtures ✓ (54), blueprint ✓ (agree, agree-binders, 0 page errors), hub: all gates green, no new red
 - commits: 15549bd0 7b4fcf25 59e7e152 (ledgers: the recorded commit only; restate detect 0)
 - next: `wave` gives T-abs-ers-4-63-union-witness alone; one abstract target is ready, so rule 2: a planning run to promote T-tac-dual-rule-coverage beside it
+
+## 2026-11-28 19:10 · planning run · rule 2 after wave 65; 249 targets
+- Promoted to ready: T-tool-ladder-standing-space (tactician, package none). A standing word on a no-`at` consequence says which space it is on, by a schema form or a documented convention. Acceptance: check, matrix and emit-lean unchanged on the shipped ladder, and standing() unchanged for every shipped entry.
+- T-tac-dual-rule-coverage stays planned and now also depends on T-abs-ers-4-63-union-witness. Its scratch compiles and the closer's build would be two lake processes on lean-causal at once, so the planner chose the conservative order. Its scope is corrected: no hub test runs lake, so the verdict logic is tested in Python, and the Lean case is run by hand on node1 and shown in the REPORT. It reads only the 85 derived examples, and each key's own examples must fail after its rules are erased.
+- T-lad-cite-4-63-union-witness stays planned. Its passages are re-located, and it takes the keeper's wave-65 note: the T2 4.64 instance also runs ers_prop_4_63.
+- What remains that waits on no ruling: T-abs-ers-4-63-union-witness and T-tool-ladder-standing-space (wave 66), then T-lad-cite-4-63-union-witness with its binder sentence and T-tac-dual-rule-coverage (wave 67), and follow-ups only if standing-space picks a schema form or rule-coverage finds a redundant key. After that only rulings block:
+  - OQ-95/96;
+  - OQ-97;
+  - OQ-100;
+  - three needs-ruling targets with no OQ row;
+  - OQ-145 with lean-gx;
+  - four research targets.
+- gates: roadmaps ✓, ladder ✓, binder ✓, tests ✓, blueprint ✓ (0 page errors), hub: all gates green, no new red
+- next: wave 66: T-abs-ers-4-63-union-witness (closer), T-tool-ladder-standing-space (tactician)
