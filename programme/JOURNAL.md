@@ -1347,3 +1347,25 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
   - wave 62, after a planning run that promotes them: T-tac-dual-generated (exclusive), T-lad-record-edge-consequences, T-pub-numbers-edge-levels;
   - wave 63: T-abs-curves-extend-item-one (exclusive);
   - then only the blocking list.
+
+## 2026-11-28 14:44 · wave of 3 · T-lad-dual-keys, T-pub-blueprint-edge-hypotheses, T-tool-ladder-lineref-lint
+- T-lad-dual-keys (keeper): the 24 causality- and pair-sort nodes carry their `dual` key, exactly T-tac-ladder-dual-key's KEYS:
+  - 22 reversals: 21 iffs, and curves_extend's implication CurvesExtend.dual;
+  - 2 introductions: causally_open by causallyOpen_iff, locally_causally_open by its definition.
+  Summary line and matrix unchanged. emit-lean keeps the hand-written Dual.lean and DualTest.lean. The module emitted from the live ladder is byte-identical to DualKeyed.lean (Dual.lean's 44 rules plus inextensible_nested's pair). It and its 571-example test compile with warningAsError, and erasing the new pair breaks exactly its two examples. I re-checked the keys, the matrix, the dry run and the cmp with DualKeyed.lean. kb/0336 updated: the keys now live in the ladder.
+- T-pub-blueprint-edge-hypotheses (publisher): build.py passes the edge ids to binder.py's check, so the page's 74 false binder violations are gone. make check gains agree-binders, shown to fail on HEAD's build.py. Each edge hypothesis has a panel (Lean name, reads, what, note, the consequences naming it, the binder rows using it). Consequence items link their edge_hypotheses, and binder rows link edge ids. A probe ladder's no-`at` consequence is listed in its panel, where HEAD's page listed it nowhere. Checked by its gate (two identical builds, agree, agree-binders, smoke 0 page errors), which I re-ran.
+- T-tool-ladder-lineref-lint (tooling): check refuses an undated Lean line reference in any comment or string of the ladder. A commit annotation is a 7–40-character hex word with a digit, anywhere in the paragraph. TeX and reference-text lines never count. On today's ladder there are 9 Lean references, all dated, and 0 violations. With every sha stripped, exactly the 3 dated paragraphs fail. 3 fixtures (50), 10 tests. Audit minor:
+  - one sha dates a whole paragraph, and the change-log runs reach 265 lines, so an undated reference inside one passes;
+  - the docstring's "a calendar date is not one" holds only for dashed dates.
+  kb/0343.
+- The audit found one blocking problem outside its target. LadderDualKeys.test_dry_run_with_a_key_keeps_the_hand_written_dual, written by T-tac-ladder-dual-key (ae0842f1), skipped itself once T-lad-dual-keys filled the keys, so its gate could no longer fail. I applied the audit's fix in 7e99824c: it now runs on the shipped keyed text. 138 tests, no skip. Its second skip, "Dual.lean is generated", goes live at T-tac-dual-generated and needs the same treatment there.
+- For the planner, none needing a ruling:
+  - promote T-tac-dual-generated (its dependency is done; include the second skip above, kb/0264's last sentence and kb/0336's switch paragraph) and T-lad-record-edge-consequences (both dependencies done);
+  - the keeper proposes T-tool-rename-dual-key (tools/rename_tool.py does not treat a `dual` lemma as a structured reference) and T-tool-ladder-dual-coverage (nothing makes a new causality or pair node carry a key; check passes with any subset);
+  - the lint audit suggests a follow-up on long change-log runs: break them with empty `#` lines (keeper), or require the sha near the reference (tactician);
+  - the publisher reports the `dual` key shows as an "extra" on 24 property panels (SHOWN['property'] lacks it), a dict for the two introductions.
+- ladder: 27 properties, 28 implications, 108 counterexamples, 131 consequences, 7 edge hypotheses, 24 dual keys; 432/432 within a sort: 41 implied, 385 fails, 6 open
+- binders: ers-predictability 28 rows bound, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19 rows bound, layer 1 in Lean 16, layer 3 in Lean 0; sbierski-schwarzschild 30 rows bound, layer 1 in Lean 30, layer 3 in Lean 0
+- gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (138, no skip), fixtures ✓ (50), blueprint ✓ (agree-binders ✓, 0 page errors), hub: all gates green, no new red
+- commits: 7e99824c fe300ae3 04c0ffd7 da8de372 (ledgers: the recorded commit only; restate detect 0)
+- next: one ready target (T-pub-numbers-edge-levels) and no abstract or localisation target, so rule 2: a planning run
