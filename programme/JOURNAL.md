@@ -1321,3 +1321,29 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, tests ✓ (128), fixtures ✓ (47), blueprint ✓ (0 page errors), hub: all gates green, no new red (the bbs reds of 13:00 are gone)
 - commits: e8f93c89 c98e1a6a ecad5513 ceab038b (ledgers: the recorded commit only; restate detect 0)
 - next: `wave` is empty; rule 2, a planning run, to promote the three planned targets whose dependencies are now done
+
+## 2026-11-28 14:00 · planning run · rule 2 after wave 60; 235 → 238 targets
+- Promoted to ready:
+  - T-lad-dual-keys (keeper). The 24 keys of keyed.py are unchanged since ae0842f1. In memory: check 0 violations, 22 reversals and 2 introductions, emit_dual 46 theorems. The oleans postdate their sources.
+  - T-tool-ladder-lineref-lint (tactician, package none). Baseline re-measured: 3 dated path references, at :454, :506 and :610, plus two new edge cases.
+- New ready:
+  - T-pub-blueprint-edge-hypotheses (publisher, p7). build.py:704 calls bd.check without edge_ids, so the committed page carries 74 false binder violations (ers-predictability 66, sbierski-schwarzschild 8). The fix adds a make-check step comparing the page with binder.py check, shown to fail on HEAD's build.py. Also in scope: one panel per edge hypothesis, `edge_hypotheses` shown as links, and a probe with a no-`at` consequence.
+  - T-pub-numbers-edge-levels (publisher, p9): numbers.py:210–211 skips the empty `at` level, and the 2026-11-21 report still regenerates byte for byte.
+- Rescoped, still planned:
+  - T-lad-record-edge-consequences: per-entry migration (45 consequences cite an edge id in `under`; 9 frontier_stays_in citations are negative), plus the stale notes and the header's schema summary. It now depends on T-pub-blueprint-edge-hypotheses, so no-`at` entries have somewhere to show.
+  - T-tac-dual-generated: its only undone dependency is T-lad-dual-keys.
+- New planned: T-abs-curves-extend-item-one (closer, exclusive, p9). CurvesExtend.lean:109–111 is rewritten in the same three lines to name Causality.exists_inextensible_of_t1_secondCountable, keeping 588 lines (cited by line at CBG/Geometry.lean and lean-gx/GX/BTZ/CBG.lean). It also takes the audit's IsolatedLineConjoined.lean:47–48 gloss, and depends on T-lad-dual-keys so the rebuild does not run beside the keeper's scratch compile.
+- T-abs-scaffold-c-ext-connexe (needs-ruling): evidence appended only. Item (1) of SORRY(lem:C_ext_connexe) now holds on every T1, second countable space, so on every ETT spacetime. exists_mem_image_inf asks no second countability, though, so the SORRY text is outdated for ETT's spacetimes, not for the statement as posed. Items (2) and (3) are still unproved.
+- Blocking, unchanged:
+  - OQ-95/96 (the gluing chain);
+  - OQ-97 (the CBG hoist and six targets behind it);
+  - OQ-100 (about 19 localisation targets);
+  - three needs-ruling targets with no OQ row;
+  - OQ-145 with lean-gx;
+  - four research targets.
+- gates: roadmaps ✓, ladder ✓, binder ✓, tests ✓, blueprint ✓ (0 page errors), hub: all gates green, no new red
+- next:
+  - wave 61: T-lad-dual-keys (keeper), T-pub-blueprint-edge-hypotheses (publisher), T-tool-ladder-lineref-lint (tactician);
+  - wave 62, after a planning run that promotes them: T-tac-dual-generated (exclusive), T-lad-record-edge-consequences, T-pub-numbers-edge-levels;
+  - wave 63: T-abs-curves-extend-item-one (exclusive);
+  - then only the blocking list.
