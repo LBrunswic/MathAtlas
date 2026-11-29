@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-ads-btz-domain",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(none: research target, colI_v1.tex l.480-491, sub:backgroundads; used at l.1379-1381)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Nothing marked, none due (no ledger label, N18). Normalisation c~ = adsInstLift is DEC-275 (b) and disclosed (SCOPE (a), checklist warning). c~+ = adsConjGeod c~ = {(pi, b e1)} checked (adsNegLift sends (0, b e1) to (pi, -b e1)). Distance criterion re-derived by hand: cos d(Y_(0,b e1), Y_w) = (1 + b y1)/(sqrt(1+b^2) r); Cauchy-Schwarz 1 + b y1 <= sqrt(1+b^2) sqrt(1+y1^2) (from (b - y1)^2 >= 0) makes the foot b = y1 the closest point, cos delta = sqrt(1+y1^2)/r > 0 so delta < pi/2; for phi in (0, pi/2), delta < phi iff cos^2 phi r^2 < 1 + y1^2 iff y2^2 < r^2 sin^2 phi; correct, and the iff in adsSphDist_foot_lt_iff covers phi <= 0 and phi >= pi/2 correctly. I+(c~) and I-(c~+) go through adsCoverCausality_lt_iff_adsSphDist at U = top with the foot as witness in both directions: genuine. mem_adsGeodDomain_iff: at theta = pi/2 both disjuncts are the free ones and |y2| < r holds, so E = {0 < theta < pi, |y2| < r sin theta} = {|y2| < t}: correct. 'The union of these three and nothing else' is a genuine set equality (adsGeodDomain_eq, explicit right side; also clause 1 of adsGeodDomain_printed, which forces both E subset A0 u A1 u plane and plane subset E). Wedge reading: n_s = (0,1,s e2) null for s = +-1 (kForm = 1 - s^2), H_s = {t = s y2}, IsKTotGeodPlane (finrank 3, base point in the section) and IsKDegenerate with v = n_s itself: genuine light-like totally geodesic planes; X cap H_1 cap H_-1 is exactly the two branches of c~, c~+ split by sign of x0 (adsWedge_edge, an equality); the piece is the wedge t > |y2| among the four quadrants cut by the two planes, the future one; the image maps are equalities onto the quadric halves. Third piece: whole lifted plane theta = pi/2 in E, its image is the sheet t > 0 of X cap {x0 = 0}, in no A_n. Reading of future/past as chronological at U = top disclosed (questions, checklist warning), consistent with AdSCoverFutures and 'open domain' at l.1379. Finding verified against the tex: l.488-491 lists the space-like plane as a third item, so the passage is exact at c~, unlike l.476-478 (E(p) = A0 u past of p+ in A1 u future of p- in A-1, which omits the planes theta = +-pi/2, recorded in AdSCoverFutures as not_adsDomainE_eq_printed). Instance genuine: concrete points (pi/4,0) in E cap A0, (3pi/4,0) in E cap A1, (pi/2,0) in E outside every A_n, p~0 in c~ and not in E, (pi/4, e2) on H_1 (r sin theta = 1 = y2) and not in E, so the wedge is strict; adsWedgeH_lightlike's hypothesis s^2 = 1 is satisfied at s = +-1."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSDomainGeodesic.lean from lean-gx/: rc 0, no output. The only 'sorry' token is in the docstring ('0 `sorry`'). No set_option, no axiom, no Causal.* import (imports GX.BBS.AdSCoverFutures only). #print axioms via a probe under the campaign directory (deleted) on adsGeodDomain_printed, adsGeodDomain_instance, adsGeodDomain_eq, mem_adsGeodDomain_iff, mem_iplus_adsInstLift_iff, mem_iminus_adsConjGeod_iff, adsWedge_edge, adsWedgeH_lightlike, adsSphDist_adsGeodPt_foot_le, adsSphDist_foot_lt_iff: [propext, Classical.choice, Quot.sound] each. Scope: git status shows the new file, the campaign directory, and in GXScaffold.lean one added import line for this module (the CTCSingular and RestrictOpen lines belong to the other two closers); every other modified path was already modified at session start and belongs to other loops. Docstring contract: checklist and SCOPE present and true."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSDomainGeodesic.lean:147",
+      "what": "GX.norm_sq_fin_two is the same statement and proof as Causal.Flat.norm_sq_fin_two (lean-causal/Causal/Flat/Penrose.lean:1103), which is already in scope through the import chain. It is not a clash with GX/ (different namespace, and no GX module uses the name today), but it becomes an ambiguous identifier in any later module that has both `namespace GX` and `open Causal.Flat` (many GX/BTZ modules open Causal), which would break that module at graduation.",
+      "fix": "Delete GX.norm_sq_fin_two and use Causal.Flat.norm_sq_fin_two, or rename it (e.g. adsNorm_sq_fin_two)."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSDomainGeodesic.lean:327",
+      "what": "GX.sin_pos_of_abs_lt is a generic name for a lemma about AdSCover points (|y2| < r sin theta implies sin theta > 0). It is free today, but it squats on a name in the general style of Mathlib's Real.sin_pos_of_* lemmas and would read ambiguously under `open Real`.",
+      "fix": "Rename it to something specific, e.g. sin_angle_pos_of_abs_space_lt, or make it private."
+    }
+  ]
+}
