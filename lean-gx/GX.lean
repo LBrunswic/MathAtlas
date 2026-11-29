@@ -152,5 +152,8 @@ import GX.BBS.PushOffLocal
 import GX.BBS.PushOff
 import GX.BBS.StableClass
 import GX.BBS.AdSCoverCausality
+import GX.BBS.ClosureAchronal
+import GX.BBS.AdSConjugate
+import GX.BBS.CauchyEmbedding
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

@@ -1,0 +1,94 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-closure-achronal",
+  "files": [
+    "scaffold/GXScaffold/BBS/ClosureAchronal.lean",
+    "scaffold/GXScaffold.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbslem:closure_closed_edgeless_achronal",
+      "tex_lines": [
+        2362,
+        2365
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.SingularChartStructure.isAchronal_closure_of_isAchronalIn_regOpens",
+        "GX.SingularChartStructure.isAchronal_closure_curves",
+        "GX.SingularChartStructure.closure_isClosed_isAchronal",
+        "GX.SingularChartStructure.not_lt_of_mem_closure",
+        "GX.SingularChartStructure.isNontrivialOn_of_isCurve_klt",
+        "GX.adsCoverStructure_isParticleStructure",
+        "GX.adsCoverStructure_closure_isAchronal_slice",
+        "GX.adsCoverStructure_closure_isAchronal_punctured_slice"
+      ],
+      "hypotheses": [
+        {
+          "paper": "M a singular AdS spacetime with only massive particles, no interaction (l.2276-2277)",
+          "here": "weakened",
+          "note": "A.IsParticleStructure (DEC-267 (a)), every cone angle, kappa = -1"
+        },
+        {
+          "paper": "S closed in M*",
+          "here": "weakened",
+          "note": "not used for the achronality half"
+        },
+        {
+          "paper": "S edgeless",
+          "here": "weakened",
+          "note": "not used for the achronality half"
+        },
+        {
+          "paper": "S an achronal subset of M*",
+          "here": "reading",
+          "note": "DEC-267 (c): S ⊆ A.regOpens and A.IsAchronalIn A.regOpens S (FutPast's time-like curves with values in M*, non-trivial = not constant on [0,1], DEC-257)"
+        },
+        {
+          "paper": "achronal subset of M (conclusion)",
+          "here": "both readings",
+          "note": "lean-causal's (A.adsParticleCausality hA).IsAchronal (no x ≪ y, x = y included) and FutPast's A.IsAchronal"
+        },
+        {
+          "paper": "closed (conclusion)",
+          "here": "proved",
+          "note": "isClosed_closure"
+        },
+        {
+          "paper": "edgeless (conclusion)",
+          "here": "not proved",
+          "note": "stays in T-bbs-s6-closure-lemma"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.2362-2365: the achronality of the closure uses neither the closedness nor the edgelessness of S, only S ⊆ M* achronal for the regular time-like curves; it holds inside every open U (achronality inside U ∩ M* gives no x ≪_U y on closure S), for every cone angle (no θ < 2π). The proof the paper gives (l.2341-2361, the Lipschitz/Hölder graphs) concerns edgelessness and does not argue achronality; the achronality argument here is openness of I^± plus the push-off of l.2441-2444, which the paper states later (§ 6.3)."
+      ],
+      "questions": [
+        "« achronal subset of M » in the conclusion: the paper does not say whether it means the relational § 6 Causality or the curve-class notion of bbsdef:subset_achronal_resp_acausal; both are proved, the relational one (Causality.IsAchronal, as in bbsrem_ghnongh) is taken as the statement of record, the curve one follows from it."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.adsCoverStructure_closure_isAchronal_slice: in ũAdS₃ (adsCoverStructure, sing = ∅, a particle structure vacuously) the slice {θ = 0} is regular and achronal in M* (θ strictly increases along time-like curves), and its closure is closed and achronal in both senses.",
+    "GX.adsCoverStructure_closure_isAchronal_punctured_slice (AUDIT-1 fix): in ũAdS₃ the slice {θ = 0} minus the point (0, 0) is regular, achronal in M*, not closed ((0, 0) is in its closure and not in the set), and its closure is closed and achronal in both senses by the theorem.",
+    "Not built: a regular achronal set whose closure meets a particle (in e(𝔢(L))); the library has no time function on the model, so achronality in M* of a set accumulating at the vertex was not cheap."
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.isNontrivialOn_of_isCurve_klt",
+    "GX.adsCoverStructure_isParticleStructure"
+  ],
+  "kb_proposals": [
+    "A future time-like curve of record whose origin is regular is non-trivial on [0,1] (GX.SingularChartStructure.isNontrivialOn_of_isCurve_klt, every κ): the regular clause at 0 in a chart and not_klt_self_of_mem; use it whenever an IsAchronalFor hypothesis must be fed a curve from the push-off.",
+    "To pass from x ≪_U y on closure S to x' ≪_U y' on S, apply mem_closure_iff twice with the Causality fields isOpen_lt_right U x and then isOpen_lt_left U y' (y' first, then x'); no local model at singular points is needed."
+  ],
+  "notes": "One new file, sorry-free, passes lake env lean -DwarningAsError=true and lake build GXScaffold.BBS.ClosureAchronal; imports strict GX.BBS.PushOff, GX.BBS.Achronal, GX.BBS.CauchySurface, GX.BBS.AdSCoverCausality only (no Causal.* import), no linter option. One import line appended to scaffold/GXScaffold.lean. New top-level names grepped against GX/, the scaffold and lean-causal: no clash. The roadmap names the graduated file lean-gx/GX/BBS/ClosureAchronal.lean. Not marked: the edgelessness half of the row is in T-bbs-s6-closure-lemma. AUDIT-1 (minor) addressed: the punctured-slice instance added; scaffold/GXScaffold.lean listed in files."
+}

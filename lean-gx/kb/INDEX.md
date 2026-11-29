@@ -456,3 +456,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0451](entries/0451-a-class-of-restrictions-stableclass-rest.md) | pattern | A class of restrictions StableClass.restrict must carry membership of the upper side in it |
 | [0452](entries/0452-uads-3-as-a-singular-kappa-structure-is.md) | pattern | uAdS_3 as a singular kappa-structure is GX.adsCoverStructure (sing = ∅, atlas the maximal  |
 | [0453](entries/0453-to-move-a-window-parwin-s-into-a-neighbo.md) | pattern | To move a window parWin s ε into a neighbourhood of γ s for a curve continuous on [0,1], u |
+| [0454](entries/0454-a-future-time-like-curve-of-record-whose.md) | pattern | A future time-like curve of record whose origin is regular is non-trivial on [0,1] (GX.Sin |
+| [0455](entries/0455-to-pass-from-x-u-y-on-closure-s-to-x-u-y.md) | pattern | To pass from x ≪_U y on closure S to x' ≪_U y' on S, apply mem_closure_iff twice with the  |
+| [0456](entries/0456-the-conjugate-geodesic-of-a-set-c-in-ads.md) | pattern | The conjugate geodesic of a set c̃ in ũAdS₃ is GX.adsConjGeod c̃ = adsNegLift '' c̃ (DEC-2 |
+| [0457](entries/0457-a-time-like-curve-from-z-to-adsneglift-z.md) | pattern | A time-like curve from z to adsNegLift z in AdSCover |
+| [0458](entries/0458-the-lifts-of-z-are-exactly-k-1-k-y-k-gx.md) | pattern | The lifts of ±π z are exactly (θ + kπ, (−1)^k y), k ∈ ℤ (GX.mem_adsConjPoints_iff, from ad |
+| [0459](entries/0459-an-isomorphism-of-singular-kappa-structu.md) | pattern | An isomorphism of singular kappa-structures is a lean-causal abstract M>=0-morphism of any |
+| [0460](entries/0460-the-clauses-of-a-space-like-surface-edge.md) | pattern | The clauses of a space-like surface (edgeless, locally acausal, C^1 space-like) move along |
+| [0461](entries/0461-isopenembedding-toopenpartialhomeomorph.md) | pattern | IsOpenEmbedding.toOpenPartialHomeomorph needs Nonempty; to avoid it, state an embedding as |
+| [0462](entries/0462-uads-3-is-a-topological-3-manifold-gx-ad.md) | pattern | uAdS_3 is a topological 3-manifold (GX.adsCover_isTopologicalManifold, via ContinuousLinea |
+| [0463](entries/0463-lake-env-lean-has-autoimplicit-on.md) | pattern | lake env lean has autoImplicit on |

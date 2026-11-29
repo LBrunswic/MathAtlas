@@ -1,0 +1,35 @@
+{
+  "target": "T-bbs-s6-closure-achronal",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbslem:closure_closed_edgeless_achronal",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Partial for the row, and correctly unmarked: the module docstring writes the label without the ** ** mark, as '— **not marked**', and SCOPE (a) leaves edgelessness to T-bbs-s6-closure-lemma. For the half that is proved, Lean ≥ paper holds hypothesis by hypothesis. (1) M: kappa = -1 and A.IsParticleStructure, which allows every cone angle. That is wider than 'only massive particles' (theta < 2*pi), and DEC-267 (a) makes 'no interaction' a theorem. (2) 'closed edgeless': both are dropped, which is a generalisation. (3) 'achronal subset of M*': S ⊆ A.regOpens together with A.IsAchronalIn A.regOpens S. This is the weakest reading: only curves with values in M* are forbidden, as DEC-267 (c) rules. (4) Conclusion: closure in M, closed by isClosed_closure. Achronality is proved in two forms: lean-causal's Causality.IsAchronal for adsParticleCausality (no x ≪_⊤ y, with x = y included), and FutPast's curve form A.IsAchronal. Both readings are proved. Taking the relational form as the statement of record, with the curve form as its corollary through TransGen.single, is sound: the relational form is the stronger one, since it rules out chains as well, and it matches bbsrem_ghnongh. The argument checks out. In not_lt_of_mem_closure, isOpen_lt_right U x and mem_closure_iff give y' ∈ S with x ≪_U y'; isOpen_lt_left U y' then gives x' ∈ S with x' ≪_U y'; pushOff gives a KLt curve of record whose values are regular and lie in U. That curve has values in U ∩ regOpens, which contradicts hS. Case x = y: it is covered. With x ≪ x, the two closure steps give x', y' ∈ S, possibly equal, and the push-off curve from x' to y' is non-trivial by isNontrivialOn_of_isCurve_klt even when x' = y'. So a closed time-like curve through a point of closure S is excluded too. isNontrivialOn_of_isCurve_klt is sound. If the curve were constant on [0,1], the RegClause at the regular parameter 0 (chart e, window parWin 0 epsilon) with u = min(epsilon/2, 1) > 0 would give KLt kappa (e (γ 0)) (e (γ 0)), and not_klt_self_of_mem rules that out. Its only hypothesis is γ 0 ∉ A.sing, which the caller discharges from S ⊆ regOpens. The finding is true: achronality uses neither closedness nor edgelessness nor theta < 2*pi. It is also fair to say that the paper's 'We have just proved' (l.2341–2361) argues only the Lipschitz/Hölder graph structure (edgelessness) and never achronality, which here needs the push-off that the paper only states in § 6.3 (l.2442–2444, 'slightly perturbed … avoiding the singular lines'). The finding is filed as an observation, not as a refutation."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/ClosureAchronal.lean` from lean-gx/ exits 0 with no output (run with pipefail). The file has no `sorry` token: the one grep hit is the docstring's '**0 `sorry`**'. It sets no set_option and declares no axiom. A probe under the campaign directory (deleted afterwards) ran `#print axioms` on all seven declarations the REPORT names; each gives [propext, Classical.choice, Quot.sound]. The imports are GX.BBS.PushOff, Achronal, CauchySurface and AdSCoverCausality, all strict, with no Causal.* import. `python3 scripts/causal_import_gate.py` prints 'ok (DEC-33)'. None of the seven new top-level names appears anywhere else in lean-gx/GX, lean-gx/scaffold, lean-causal/Causal or lean-causal/CausalScaffold, so there is no clash to block graduation. The closer's lake build was not rerun, because the dispatch forbids it; the existing olean (16:01) is newer than the source (16:00:58)."
+  },
+  "scope": "git status --short shows, for this target, only lean-gx/scaffold/GXScaffold/BBS/ClosureAchronal.lean (new), the one appended line 'import GXScaffold.BBS.ClosureAchronal' in lean-gx/scaffold/GXScaffold.lean, and lean-gx/campaign/T-bbs-s6-closure-achronal/. The other entries belong to other loops or closers: the AdSConjugate.lean and CauchyEmbedding.lean files, the restatement registers and CHECK files, and roadmap/roadmap.toml (the loop's own status edit). None of them is attributable to this closer.",
+  "docstring_contract": "The contract followed is lean-causal kb 0006, as lean-gx/docs/CAMPAIGN.md l.51 directs; lean-gx's own kb 0006 is about spherical models. The docstring has the label line with its source line, the verbatim quote, the main declarations, a hypothesis checklist (weakened rows marked ⚠, the edgelessness row ✗) and SCOPE (a)/(b). Everything in them is true as checked above.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/ClosureAchronal.lean:177",
+      "what": "The instance is degenerate in two ways, both disclosed in SCOPE (b). First, sing = ∅, so IsParticleStructure holds vacuously and no particle is involved. Second, {θ = 0} in ũAdS₃ is already closed, so the closure step (the whole content of the lemma) adds nothing. The theorem itself is not vacuous: S ⊆ regOpens and IsAchronalIn are met by a genuine set, and IsParticleStructure is met non-vacuously by the existing GammaLinkCircle.DevData.isParticleStructure. The weakness is only that the instance does not exercise the closure.",
+      "fix": "Cheap, and within reach today: use S = {θ = 0} \\ {z₀} (or the slice minus any non-closed piece) in ũAdS₃. That S is achronal as a subset of the slice, and its closure, the whole slice, strictly contains it. Not within reach of a closer: a regular achronal set in e(𝔢(L)) whose closure meets the singular line. That needs a time function, or at least monotonicity of some coordinate along KLt curves of the model, and the library has none at the moment; the only model-level results are chronFuture_vertex and isAchronal_O. It belongs with T-bbs-s6-closure-lemma, which needs the same tool for edgelessness."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-s6-closure-achronal/REPORT.json:4",
+      "what": "\"files\" lists only ClosureAchronal.lean. The dispatched edit to lean-gx/scaffold/GXScaffold.lean (one import line) appears only in \"notes\".",
+      "fix": "Add scaffold/GXScaffold.lean to \"files\". It has no effect on the mathematics."
+    }
+  ]
+}
