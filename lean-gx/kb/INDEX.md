@@ -426,3 +426,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0416](entries/0416-absolute-minimality-of-the-chain-precaus.md) | pattern | Absolute minimality of the chain precausality of ANY singular kappa-structure, on every op |
 | [0417](entries/0417-one-sheet-of-x-0-is-gx-sheetstructure.md) | pattern | One sheet of X_0 is GX.sheetStructure  |
 | [0418](entries/0418-minkowski-is-absolutely-minimal-on-every.md) | pattern | Minkowski is absolutely minimal on every open set via Causal.minkowski_causallyArcConnecte |
+| [0419](entries/0419-futpastconverse-without-q-p-0-or-rho-1-i.md) | pattern | FutPastConverse without Q(p) != 0 or rho = 1 is GXScaffold.BBS.FutPastConverseAll (names * |
+| [0420](entries/0420-in-an-rcases-pattern-on-vertex-germ-rigi.md) | pattern | In an rcases pattern on vertex_germ_rigidity(_all), do not clear m with `-` |
+| [0421](entries/0421-stable-causality-for-lean-causal-causali.md) | pattern | Stable causality for lean-causal Causalities is GX.Dominates / GX.IsChronological / GX.IsS |
+| [0422](entries/0422-causal-lines-and-causal-morphism-timelik.md) | pattern | Causal.Lines and Causal.Morphism (timelikeLine, lightlikeLine, IsTimeFunction, timelikeLin |
+| [0423](entries/0423-the-cauchy-surface-of-a-singular-kappa-s.md) | pattern | The Cauchy surface of a singular kappa-structure is GX.SingularChartStructure.IsCauchySurf |
+| [0424](entries/0424-a-lean-causal-causality-is-determined-by.md) | pattern | A lean-causal Causality is determined by its precausality |

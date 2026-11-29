@@ -1,0 +1,69 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-futpast-converse",
+  "files": [
+    "scaffold/GXScaffold/BBS/FutPastConverseAll.lean"
+  ],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsprop:classising",
+      "tex_lines": [
+        531,
+        546,
+        1019,
+        1060
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.GammaLinkCircle.DevData.vertex_reading_lineVal_all",
+        "GX.GammaLinkCircle.DevData.vertex_lineVal_all",
+        "GX.GammaLinkCircle.DevData.vertex_devTransfer_all",
+        "GX.GammaLinkCircle.DevData.devTransfer_of_isIso_all",
+        "GX.SingularChartStructure.IsIso.isCurve_model_all",
+        "GX.SingularChartStructure.IsIso.image_futIn_model_all",
+        "GX.SingularChartStructure.germ_independence_all",
+        "GX.SingularChartStructure.futIn_subset_of_vertex_all",
+        "GX.SingularChartStructure.futIn_ball_eq_all",
+        "GX.exists_germ_independence_flip_lightlike"
+      ],
+      "hypotheses": [
+        {
+          "paper": "x a point of a singular line of a singular AdS spacetime M, every local model at x (l.1040-1042)",
+          "here": "equal",
+          "note": "every local model phi sending x to the vertex, no hypothesis on its link: the hypothesis Q(p) != 0 or rho = 1 of GX.BBS.FutPastConverse (its SCOPE (a)) is removed; every kappa for germ independence and curves, kappa = -1 for l.1040-1042"
+        },
+        {
+          "paper": "germ independence of the local models (hidden step of l.1040-1042)",
+          "here": "equal",
+          "note": "reading of record DEC-263 (a) amended by DEC-264, now with no hypothesis on either model (germ_independence_all)"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.1040-1042 (« it is easy to see »): the hidden step, germ independence of local models at a singular-line point, holds for every pair of local models, light-like lines with parabolic holonomy included (GX.SingularChartStructure.germ_independence_all); so in every singular AdS spacetime I±_{U_eps}(x) = U_eps ∩ phi^{-1}(e(H±)) for every local model phi at x and small eps (futIn_ball_eq_all). The earlier finding « proved off parabolic light-like links, open there; a gap, not a refutation » can now read « proved for every link; a gap in the paper's argument, not a refutation ».",
+        "N13 § 1's correction to N12 § 4 is confirmed in Lean: FutPastConverse's hypothesis was used directly in the step `key` of vertex_reading_lineVal, and the one new argument (s' constant along u -> (0, u, r) by radial_plane_const_of_reading with h = kLinGroup κ 2 B) removes the case split. The weak point N13 names (the coercion of kLin B to kGroup κ 2) is no obstruction: kLinGroup κ 2 B coerces to kLin B definitionally, so hΨ of vertex_germ_rigidity_all feeds radial_plane_const_of_reading as is."
+      ],
+      "questions": [
+        "Reading taken: FutPastConverse's SCOPE (a) is what closes, not the row. The row stays partial: in every M this file proves I±_{U_ε}(x) = U_ε ∩ φ⁻¹(e(ℍ±)) for every local model (futIn_ball_eq_all), with the Misner clauses of FutPastConverse; the per-type clauses are stated in the model only (bbsprop_classising_spacetime, bbsprop_classising_line) and no assembly theorem states them in M (they reduce to the model through futIn_ball_eq_all). The link half's Lean (GXScaffold.BBS.HSClassification) awaits curation under DEC-229 (OQ-135 is ruled), and the occurrence claims DEC-229 (c) leaves unformalized stay unformalized."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.exists_germ_independence_flip_lightlike: the degree-2 cuspidal light-like L of GX.vertex_germ_rigidity_all_flip (Q(p) = 0, Δ.hol ≠ 1, and the same for L⁻ = C.antipode), the vertex x₀ with the identity and the flip e(e(L)) -> e(e(L⁻)) as its two local models; the FutPastConverse hypothesis fails on both models; for every κ the two readings agree near x₀ (line values up to one diag(1, B), developed relations for every invariant R), and at κ = -1, read through the flip, FutIn/PastIn (KLt (-1)) of x₀ in flip⁻¹(ball ε) equal flip⁻¹(suspCone (Δ.antipode.hypPart ±) ∩ ball ε) for 0 < ε ≤ ε₀."
+  ],
+  "extra_decls": [],
+  "kb_proposals": [
+    "FutPastConverse without Q(p) != 0 or rho = 1 is GXScaffold.BBS.FutPastConverseAll (names *_all): the line values at a vertex germ come from radial_plane_const_of_reading with h := kLinGroup κ 2 B (coerces to kLin B by rfl; h0 by simp [kLinGroup, kBase], hp from B p = c p'), which makes w'(s') eventually constant along u -> (0, u, r); bound it with Filter.isBoundedUnder_of_eventually_le, then pageB -> 0 kills it, no case split on p'.",
+    "In an rcases pattern on vertex_germ_rigidity(_all), do not clear m with `-`: hΨ's periodicity clause mentions m, so clearing m clears hΨ (Unknown identifier hΨ)."
+  ],
+  "notes": "New file only; GX.BBS.FutPastConverse untouched (its statements are the corollaries of the *_all namesakes, not restated). Typechecks with lake env lean -DwarningAsError=true, sets no option, imports the strict GX.BBS.FutPastConverse and GX.BBS.VertexGermRigidityAll only; lake build GXScaffold.BBS.FutPastConverseAll succeeded with no GX or mathlib rebuild. The roadmap evidence names a strict target path lean-gx/GX/BBS/FutPastConverseAll.lean; per the dispatch it is written in the scaffold, ready to git mv. Import line added at the end of scaffold/GXScaffold.lean. No name clash with GX/ or the scaffold (grepped). The Misner clause IsSingLinePointVia.futIn_eq_empty_of_misner needs no _all form (a Misner p has Q(p) > 0). For the ledger: bbsprop:classising's notes can drop FutPastConverse's light-like SCOPE (a); add GX/BBS/FutPastConverseAll.lean to extra_lean_files on graduation. AUDIT-1 (minor) wording fixes applied: OQ-135 cited as ruled (DEC-229), causal clauses in M stated precisely, 'every statement that carries it'."
+}

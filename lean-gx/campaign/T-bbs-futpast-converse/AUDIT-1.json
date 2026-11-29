@@ -1,0 +1,41 @@
+{
+  "target": "T-bbs-futpast-converse",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsprop:classising",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked (backticks only, docstring l.16), status partial: correct. The nine _all statements were compared by hand against their GX.BBS.FutPastConverse namesakes (FutPastConverse.lean l.212, 402, 416, 481, 552, 609, 657, 728, 753). Each has the same binders and the same conclusion, with exactly one hypothesis removed: hp' (Q(p') != 0 or Delta'.hol = 1) for the four DevData lemmas, hp (on the first model) for the five SingularChartStructure ones. A probe confirmed it mechanically: `example : type_of% @old := by intros; apply new <;> assumption` elaborates for all nine. The new key step (l.216-238) is sound. W(u) = Delta'.vlift (Psi (0,u,r)).1 is eventually constant along F = nhdsWithin t0 (Ioo 0 pi), by radial_plane_const_of_reading with h = kLinGroup kappa 2 B. Its h0 is `<0, by simp>`, its hp is B p = c p', and hxy is rfl because both first coordinates are 0. Both points lie in vRegion delta: u in ]0,pi[ and r < delta for the evaluation point, pi/2 for the midpoint. So norm o W is eventually bounded by a constant (isBoundedUnder_of_eventually_le), pageB -> 0 times bounded -> 0 (zero_smul_isBoundedUnder_le), and the limit is unique. No case split on p' remains. The instance exists_germ_independence_flip_lightlike is genuine. It uses the L of the strict GX.vertex_germ_rigidity_all_flip, with Q(C.pt) = 0, Delta.hol != 1, Q(C.antipode.pt) = 0 and Delta.antipode.hol != 1, so the old hypothesis fails on both models: refl over Delta and the flip over Delta.antipode. Its conclusion is the nontrivial set equality I^+-_{U_eps}(x0) = flip^{-1}(e(H^+-(L^-)) cap ball eps), not a vacuous form. The Misner clause needs no _all form: futIn_eq_empty_of_misner takes no hp."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/FutPastConverseAll.lean` from lean-gx/: exit 0, no output. The only `sorry` in the file is the word in the docstring ('**0 `sorry`**', l.12); there is no set_option, axiom, admit or native_decide. Imports are the strict GX.BBS.FutPastConverse and GX.BBS.VertexGermRigidityAll only. `#print axioms` on all ten REPORT decls, through a probe in the campaign directory (since deleted), gives [propext, Classical.choice, Quot.sound] for each. Lake build not rerun (dispatch); the olean (13:01:12) is newer than the source (13:00:36)."
+  },
+  "scope_check": "git status --short: the closer's paths are the new scaffold/GXScaffold/BBS/FutPastConverseAll.lean, the campaign directory and one import line `import GXScaffold.BBS.FutPastConverseAll` in scaffold/GXScaffold.lean. The `import GXScaffold.BBS.StableCausality` line beside it belongs to T-bbs-s6-stable-defs. The other modified files (roadmap.toml status flips, the restatement registers, GXScaffold.lean's StableCausality/CauchySurface files) were dirty at session start and belong to the loop and other closers. No GX/ file is touched. Name clashes: none. Each of the ten names occurs only in FutPastConverseAll.lean (grep -w over GX/ and scaffold/).",
+  "docstring_contract": "Title, unmarked label with colI_v1.tex:531 inside the first 4000 characters, verbatim quote of l.1040-1042, a Hypothesis checklist, a SCOPE (disclosed) and Provenance are all present. The checklist rows are true.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/FutPastConverseAll.lean:21-22, 67; REPORT.json questions[0]",
+      "what": "The row is said to stay partial 'for its link half (OQ-135)', as if OQ-135 were open. It is RULED (DEC-229, registers/DECISIONS.md l.240 and l.420). The curation row's blocked_on names two things. The first is T-bbs-layer-home for the causal half, whose only dependency not yet done is this target. The second is OQ-135, 'its Lean, GXScaffold.BBS.HSClassification (3a8e7df), is curated once the bbs restatement register is free'. So what keeps the row partial is no open OQ. It is the uncurated link-half Lean (HSClassification, still in the scaffold), together with the occurrence claims that DEC-229 (c) leaves unformalized.",
+      "fix": "Write 'the link half: its Lean (GXScaffold.BBS.HSClassification) awaits curation under DEC-229, and occurrence of the BTZ-like, cuspidal and extreme types is not formalized (DEC-229 (c))' instead of '(OQ-135)'. Name T-bbs-layer-home's causal half as closed by this target in the ledger notes."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/FutPastConverseAll.lean:21-22; REPORT.json questions[0]",
+      "what": "'The causal clauses of the row are closed in every M' overstates what is stated in Lean. What this file proves in an arbitrary M: I^+-_{U_eps}(x) = U_eps cap phi^{-1}(e(H^+-)) (futIn_ball_eq_all), plus the earlier Misner clauses in M. The per-type clauses (no future, no past, connected, k/2 components) are theorems in the model only (bbsprop_classising_spacetime, bbsprop_classising_line). Their transfer to M is a one-line homeomorphism argument, but no assembly theorem states them in M. The row is unmarked and partial, so this is wording, not a false mark.",
+      "fix": "Say 'the causal clauses reduce in every M to the model ones through futIn_ball_eq_all'. Optionally, add an assembly theorem in M for the counts at graduation."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/FutPastConverseAll.lean:12-14",
+      "what": "'It removes the hypothesis ... of every statement of GX.BBS.FutPastConverse'. Two statements of that file have no _all form. futIn_eq_empty_of_misner carries no such hypothesis (SCOPE (b) says so). exists_germ_independence_flip is an instance and is superseded by exists_germ_independence_flip_lightlike. Harmless.",
+      "fix": "Say 'of every statement that carries it'."
+    }
+  ]
+}

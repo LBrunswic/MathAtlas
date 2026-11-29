@@ -141,5 +141,8 @@ import GX.BBS.VertexGermRigidityAll
 import GX.BBS.SingularLinesTypeOpen
 import GX.BBS.ParticleStructure
 import GX.BBS.FlatSheet
+import GX.BBS.FutPastConverseAll
+import GX.BBS.StableCausality
+import GX.BBS.CauchySurface
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
