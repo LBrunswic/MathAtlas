@@ -1464,3 +1464,8 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓ (109 strict files), roadmap ✓, registers ✓; hub: only the known red (papers/bbs restate register, /restate's)
 - commits: 01d8c9c1 fd1b2007 e032d2e3
 - next: T-bbs-recurate-ruled (master); T-bbs-kappa-suspension and the other umbrella parts (planner)
+
+## 2026-11-29 04:10 · master · T-bbs-recurate-ruled
+- the 19 bbs rows whose OQs DEC-214–249 ruled: 9 marked (5 newly: hs_surface_topological_surface_endowed, case_tachyons_see_remark, has_positive_mass_simple, masspositive, however_no_positive_negative), 10 partial with their targets named (T-bbs-holonomy-bridge gates four positivity rows); refutations kept out of the decls for /restate; the stale IPm mark on the printed lies_domain removed
+- gates: lean-gx ✓, roadmap ✓; hub: only the known red (papers/bbs restate register, /restate's)
+- next: planner — T-bbs-holonomy-bridge, T-bbs-kappa-suspension, T-bbs-p-p-so12, T-bbs-bisusp-quotient
