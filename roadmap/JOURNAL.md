@@ -1727,3 +1727,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - delegated DEC-274 (the convexity hypotheses, the restriction of record, curves inside a ray); OQ-175 untouched
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-ads-cover-futures, T-bbs-ctc-line-curves, T-bbs-s6-causalconvex
+
+## 2026-11-29 17:25 · wave of 3 · T-bbs-ads-cover-futures, T-bbs-ctc-line-curves, T-bbs-s6-causalconvex
+- T-bbs-ads-cover-futures: the futures of ũAdS₃ exactly (I⁺ = {d < Δθ}, J⁺ = {d ≤ Δθ}); two refutations of the printed text, audited genuine: l.473–474 and l.478 omit the lifted planes over p^⊥ (in the future, in E(p), in no 𝒜_n); corrected forms add them; in background prose with no ledger label, so not in the restatement register (worth the author's eye); audit minor (fixed)
+- T-bbs-ctc-line-curves: closed causal curves inside a singular ray are constant, every κ; the rays half of ctc-singular is assembly; audit minor (fixed)
+- T-bbs-s6-causalconvex: bbslem:causalconvex marked (DEC-274 (a)); reaches lean-causal through GX.BTZ.CBG (worklist: a GX/Lorentz bridge; tools/import_gate.py reports an undeclared BBS → Lorentzian edge); audit minor (fixed)
+- lean-gx: 160 strict files, scaffold 7 tagged sorrys in 5 files; bbs ledger 36 Lean-stated (was 35)
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 1df03e62 a73dc975 844daa3a 73189228 (ledgers)
+- wall time: 16:44–17:25; agents in parallel: 3
+- next: T-bbs-s6-restrict ready; the planner (ctc-singular assembly, ads-btz-domain on cover-futures, s6-line-time, s6-coincide)
