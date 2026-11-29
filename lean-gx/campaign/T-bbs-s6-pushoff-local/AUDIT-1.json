@@ -1,0 +1,35 @@
+{
+ "target": "T-bbs-s6-pushoff-local",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: research target, papers/bbs/NOTES-3+1.md N14 § 2; paper l.2442-2444)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "pushOff_local_nbhd is N14 § 2's statement word for word: kappa = -1, Q(p) < 0, any c, one eps, a/b regular, a in PastIn (KLt) (lineNbhd (-1) c eps) (singLine L c), b in FutIn, a curve with Delta.IsCurve (-1) (KLt (-1)), gamma 0 = a, gamma 1 = b, every gamma u not in sing. pushOff_local is stronger (the germ form: for every eps <= eps0 a delta <= eps, the curve kept inside lineNbhd eps), and pushOff_local_nbhd is derived from it. Neither has a hypothesis on C.coneAngle. The only inputs are hp and c. DevData exists for every GammaLinkCircle (nonempty_devData), and exists_angle has no hypothesis on the angle, so « every cone angle » is genuine and nothing is bounded behind it. No label exists, so there is no mark: the docstring bolds declaration names only, which is correct. klt_pushGr checked by hand against klt_neg_one_iff (KLt (-1) a b <-> -1 < kPolar < 1 and adsTime > 0). With x_i = sqrt(1 + Q M_i) >= 3/4 and |minkB M1 M2| <= 1/8, kPolar = x1 x2 - B > 0. 2(1 - kPolar) = (x1 - x2)^2 - Q(M2 - M1) > 0. adsTime = x1 D0 + M1.0 (x1 - x2), D0 = M2.0 - M1.0 > 0, with |x1 - x2| <= (2/3) D0 and |M1.0| <= 1/4, hence >= (3/4 - 1/6) D0 > 0. Its hypotheses (sup-norm <= 1/4, future time-like difference) are satisfiable and are the natural ones. The three pieces: each linPath is a Delta.IsCurve through isCurve_pt. At every u it reads the curve in a cone chart given by eventually_kChart_lift, and rho > 0 on Icc 0 1 gives regularity (pt_notMem_sing). The admissibility |d rho| + rho_max |d phi| < dT bounds the frame norm of the increment through norm_polar_sub_le, using rho(u1) <= max. The junctions are linPath endpoints with rho > 0, hence regular, so not IsSingLinePoint. concat_klt_of_neg is applied at the structure level, and the result is converted back (isCurve_structure_of_reg / isCurve_of_structure_of_reg, both trivial and both sound because every point is regular). exists_three_pieces chooses rho_eps <= g / (4 (D + 1)), with D the angular gap. No bound on D is used anywhere."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/PushOffLocal.lean` from lean-gx/ exits 0 with no output (12.6 s). The only `sorry` in the file is the word in the docstring (l.14). No set_option, axiom, admit or native_decide. #print axioms (probe campaign/T-bbs-s6-pushoff-local/AxProbe.lean, deleted afterwards) on pushOff_local, pushOff_local_nbhd, exists_pushOff_vertex, exists_pushOff_endpoints, pushOff_on_pages, exists_pushOff_instances, klt_pushGr, nonempty_pushAngle and PushAngle.isCurve_linPath gives [propext, Classical.choice, Quot.sound] for each. The olean (14:56:39) is newer than the source (14:55:59). Name clashes: a probe importing both `GX` and `GXScaffold.BBS.PushOffLocal` elaborates (ClashProbe.lean, deleted), and grep finds none of the new names in GX/ or the scaffold. There is no overlap with GHNonGH.lean's declaration names. Scope: the only edit outside the target's new files is the import line `GXScaffold.BBS.PushOffLocal` in scaffold/GXScaffold.lean. The other modified paths in git status were already modified at the start of the session and belong to other loops."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/PushOffLocal.lean:1225-1250 (exists_pushOff_instances)",
+   "what": "The REPORT's instance text and the docstring say the two pages « carry a regular point a of the local past and b of the local future ». The statement of exists_pushOff_instances does not contain `a ∈ Δ.PastIn …` or `b ∈ Δ.FutIn …`: only the centred pages and the curve avoiding sing, which gives regularity of a and b. The instance is genuine: pushOff_on_pages builds a and b from exists_pushOff_endpoints, which does state the PastIn/FutIn membership for any two pages. The pages are distinct (E 0 ≠ E (1/2), from periodic.fiber). The angles pi and 3pi are both time-like, and 3pi > 2pi lies outside the massive class (mass_neg_iff). But the theorem named as the instance does not itself witness the hypotheses of pushOff_local.",
+   "fix": "Add the conjuncts `a ∈ Δ.PastIn (-1) (KLt (-1)) (Δ.lineNbhd (-1) 0 δ) (singLine L 0)` and the FutIn one (for some δ > 0) to pushOff_on_pages and exists_pushOff_instances. pushOff_on_pages already has haP' and hbF' in hand. Alternatively, reword the docstring and REPORT to say that the membership is witnessed by exists_pushOff_endpoints."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/PushOffLocal.lean:1162-1168 (exists_pushOff_endpoints) and the instance",
+   "what": "'Page' is read on the centred point, `centrePH (-1) c a = [[σ, t], r]`, with t and r not constrained in the statement. This is meaningful only because a is regular and centrePH preserves the singular set, so t ∈ ]0, π[ and r > 0. The REPORT discloses the reading in its questions. Recorded so that the master sees that the page assertion depends on regularity rather than on the stated existential.",
+   "fix": "Optional: add `0 < (t : ℝ) ∧ (t : ℝ) < π ∧ 0 < r` to the page existentials. exists_reg_page already provides them."
+  }
+ ],
+ "route_finding": "Confirmed. The proved route is not N14's chords, and the curve is not claimed to lie in e(H+) after its first piece. N14 § 2's route was a proof plan, not part of its statement, and the docstring discloses the change (checklist row ⚠, SCOPE (a)). The target title's « by chords … » clause is a route description and is not proved. The master should not record the title's route as certified. The chord-formula consistency claim (REPORT finding 3) was checked by hand only, and is not formalized, as the REPORT says. It is not a claim about the paper and carries no weight in the audit.",
+ "docstring_contract": "Title, quote of l.2441-2444, Hypothesis checklist, SCOPE (disclosed) and Provenance are all present. The checklist rows are true: local form only (⚠), kappa = -1 and Q(p) < 0 carried, every cone angle with the DEC-270 fallback unused, the endpoints and the lineNbhd support, the route (⚠). SCOPE (a) and (b) are accurate."
+}

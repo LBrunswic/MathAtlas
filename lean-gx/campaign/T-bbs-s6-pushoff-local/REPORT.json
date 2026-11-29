@@ -1,0 +1,111 @@
+{
+ "target": "T-bbs-s6-pushoff-local",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/BBS/PushOffLocal.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "(none: research target, papers/bbs/NOTES-3+1.md N14 § 2; paper l.2442-2444)",
+   "tex_lines": [
+    2441,
+    2444
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.GammaLinkCircle.DevData.pushOff_local",
+    "GX.GammaLinkCircle.DevData.pushOff_local_nbhd",
+    "GX.GammaLinkCircle.DevData.exists_pushOff_vertex",
+    "GX.GammaLinkCircle.DevData.exists_pushOff_endpoints",
+    "GX.GammaLinkCircle.DevData.pushOff_on_pages",
+    "GX.GammaLinkCircle.DevData.exists_pushOff_instances"
+   ],
+   "hypotheses": [
+    {
+     "paper": "kappa = -1, L time-like (Q(p) < 0)",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "any cone angle (N14 § 2); DEC-270 fallback theta < 2pi",
+     "here": "carried in full",
+     "note": "the fallback is not used: every cone angle is proved, no larger angle left open"
+    },
+    {
+     "paper": "a, b regular, a in PastIn(z), b in FutIn(z) of a small lineNbhd",
+     "here": "carried",
+     "note": "germ form: for every eps <= eps0 there is delta <= eps; the curve stays in lineNbhd eps. The planner's one-eps form is pushOff_local_nbhd"
+    },
+    {
+     "paper": "by chords (plane sections of the quadric), one in the page of a, the others inside e(H+(z))",
+     "here": "not claimed",
+     "note": "a route, not a statement: replaced by three pieces linear in graph-cylinder coordinates (SCOPE (a))"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "N14 § 2's statement (local form) holds for EVERY cone angle, by a route that needs no lift through Delta.d and no chord count: in the graph chart M -> (sqrt(1+Q M), M) of AdS near p0, the Minkowski order of the graph coordinates implies KLt (-1) for ||M|| <= 1/4 (GX.klt_pushGr), and in cylindrical frame coordinates (T, rho, phi) around the line the turn from the page of a to the page of b at radius rho_eps costs only rho_eps |phi_b - phi_a|. So DEC-270's fallback to the massive class (theta < 2pi) is not needed for this lemma; the instance with theta = 3pi is in exists_pushOff_instances.",
+    "The curve built is not made of AdS chords and, after its first piece, need not lie in e(H+(z)): the target title's 'by chords ..., the others inside e(H+(z))' describes N14's route and is not what is proved; the existence statement of N14 § 2 is proved as stated (and in a stronger germ form, with the curve inside a prescribed lineNbhd).",
+    "N14 § 2's chord formulas (steps 2-3: kPolar(a, y1) = cos e_a cos e_1 - sin e_a sin e_1 cosh d, kPolar(x1, x2) = cos(e2 - e1) + sin e1 sin e2 (cosh d - 1)) are consistent with the library's sign conventions (kPolar (-1) p q = p0 q0 - minkB p_w q_w, so B(nu_past, nu_future) = cosh d); checked by hand, not formalized, since the route above does not use them."
+   ],
+   "questions": [
+    "Reading of 'local form' (N14 § 2 gives 'there is eps > 0 ... a, b in lineNbhd eps'): taken both as N14 prints it (pushOff_local_nbhd, one eps, the curve's support unconstrained) and in the germ form (pushOff_local: for every eps <= eps0 a delta <= eps, the curve inside lineNbhd eps), which the global T-bbs-s6-pushoff will need to keep the perturbation inside a tube. The germ form is the declaration of record proposed; the master may prefer the other.",
+    "'Pages' in the instance are read on the centred points (centrePH (-1) c a = [[sigma_a, t], r]); the translation keeps pages (trMap_pagePt), so this is the page of a in the centred model, as N14 § 2 works there."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.GammaLinkCircle.DevData.exists_pushOff_instances: the elliptic circle of cone angle pi (massive, exists_elliptic_pi) and that of cone angle 3pi (HSCheminsing.exists_mass_neg), both time-like at the pole; at the vertex singLine L 0, two distinct pages (E 0 != E (1/2)) carry a regular point a in PastIn (lineNbhd delta) and a regular b in FutIn (lineNbhd delta), delta > 0, their centred images [[sigma, t], r] with 0 < t < pi and r > 0, joined by a future time-like curve of the model meeting no singular point (statement carries all these conjuncts; AUDIT-1 fixes (1), (2)).",
+  "GX.GammaLinkCircle.DevData.exists_pushOff_endpoints: for every time-like Delta, every line point c, every small delta and any two pages, regular endpoints satisfying the hypotheses of pushOff_local exist (from exists_reg_page).",
+  "GX.GammaLinkCircle.DevData.PushAngle: inhabited at every time-like p (nonempty_pushAngle)."
+ ],
+ "extra_decls": [
+  "GX.pushGr",
+  "GX.klt_pushGr",
+  "GX.pushGr_mem",
+  "GX.pushGr_mem_kE",
+  "GX.abs_minkQ_le",
+  "GX.TFrame.vecOf",
+  "GX.TFrame.ta_vecOf",
+  "GX.TFrame.cz_vecOf",
+  "GX.TFrame.eq_vecOf",
+  "GX.TFrame.eq_of_ta_cz",
+  "GX.TFrame.vecOf_sub",
+  "GX.TFrame.isFutureTimelike_iff",
+  "GX.TFrame.exists_norm_vecOf_le",
+  "GX.norm_circleExp_sub_le",
+  "GX.norm_polar_sub_le",
+  "GX.concatPath_forall",
+  "GX.GammaLinkCircle.DevData.PushAngle",
+  "GX.GammaLinkCircle.DevData.nonempty_pushAngle",
+  "GX.GammaLinkCircle.DevData.exists_bounds_vlift",
+  "GX.GammaLinkCircle.DevData.PushAngle.pt",
+  "GX.GammaLinkCircle.DevData.PushAngle.lam_smul_M",
+  "GX.GammaLinkCircle.DevData.PushAngle.isCurve_pt",
+  "GX.GammaLinkCircle.DevData.PushAngle.isCurve_linPath",
+  "GX.GammaLinkCircle.DevData.PushAngle.exists_pt_eq",
+  "GX.GammaLinkCircle.DevData.PushAngle.pt_r_le",
+  "GX.GammaLinkCircle.DevData.isCurve_structure_of_reg",
+  "GX.GammaLinkCircle.DevData.isCurve_of_structure_of_reg",
+  "GX.GammaLinkCircle.DevData.exists_three_pieces",
+  "GX.GammaLinkCircle.DevData.PushAngle.exists_curve_of_endpoints",
+  "GX.GammaLinkCircle.DevData.exists_reg_page",
+  "GX.GammaLinkCircle.DevData.exists_two_pages"
+ ],
+ "kb_proposals": [
+  "The graph chart (sqrt(1+Q M), M) of AdS near p0 is chronological for small M: ||M1||,||M2|| <= 1/4 and M2 - M1 future time-like give KLt (-1) (GX.klt_pushGr). Since kStraightInv of a graph point is lam M • M, a time-like curve of e(𝔢(L)) can be built from a Minkowski-chronological path of graph coordinates, avoiding kStraight's two branches (PushOffLocal § 1).",
+  "Curves of the regular part of e(𝔢(L)) at a time-like p: parametrise by frame cylinder coordinates (T, rho, phi) (TFrame, an angle section psi of exists_angle) and read charts with eventually_kChart_lift; a linear piece is time-like when |d rho| + rho_max |d phi| < dT (PushAngle.isCurve_linPath). No winding or chord count is needed for any cone angle.",
+  "Concatenate regular curves of the model through the structure level: DevData.IsCurve and (Delta.liftedSusp.kSuspStructure κ).IsCurve agree on curves of regular points (isCurve_structure_of_reg / isCurve_of_structure_of_reg), then SingularChartStructure.IsCurve.concat_klt_of_neg.",
+  "Pitfall: rw [A.F.ta_smul, A.F.ta_smul, ...] fails once identical subterms were rewritten together; use simp only [F.ta_add, F.ta_smul]. And linarith does not see through (a, b, c).1: dsimp only first."
+ ],
+ "notes": "Single new module, 0 sorry, builds with -DwarningAsError=true (lake build GXScaffold.BBS.PushOffLocal rebuilt nothing upstream). Imports strict GX only (FutPastLine, VertexGermRigidity, HSPositiveMass, AdSLocTrans, TimelikeCausality); no Causal.* import. All new top-level names grepped against GX/ and scaffold/: no clash (GX.lam exists in Hyperbolic/Plane but mine is GX.GammaLinkCircle.DevData.PushAngle.lam). The import line GXScaffold.BBS.GHNonGH in GXScaffold.lean is the other closer's; mine is the line after it. Ready to graduate to strict GX as GX/BBS/PushOffLocal.lean (module rename only). Serves T-bbs-s6-pushoff (the germ form pushOff_local is the one a tube argument needs). AUDIT-1 (minor) applied: pushOff_on_pages and exists_pushOff_instances now state a ∈ PastIn, b ∈ FutIn (for an explicit delta > 0) and the regularity of a, b; the page existentials of these and of exists_pushOff_endpoints carry 0 < t < pi and r > 0."
+}
