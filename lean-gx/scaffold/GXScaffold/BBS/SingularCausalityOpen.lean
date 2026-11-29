@@ -1,5 +1,6 @@
 import GX.BBS.SingularCausality
 import GX.BBS.AdSLocTrans
+import GX.BBS.TimelikeCausality
 
 /-!
 # BBS § 6, the bridge to ETT, open part: openness of `I^±_U` at the points of time-like singular lines (the transitivity for `κ < 0` is now `GX.BBS.AdSLocTrans`)
@@ -7,9 +8,10 @@ import GX.BBS.AdSLocTrans
 Target `T-bbs-s6-precausality` (`roadmap/roadmap.toml`; research target, no label; DEC-213,
 DEC-214). The statements the closer of the target could not close, each tagged with its
 obstruction. Scaffold only: this file stays in `GXScaffold` and is not graduated. Imports
-`GX.BBS.SingularCausality` and `GX.BBS.AdSLocTrans` (T-bbs-ads-loc-trans, which closed the
-two `κ < 0` transitivity statements). 2 `sorry` (the openness at time-like line points), standard
-axioms otherwise.
+`GX.BBS.SingularCausality`, `GX.BBS.AdSLocTrans` (T-bbs-ads-loc-trans, which closed the
+two `κ < 0` transitivity statements) and `GX.BBS.TimelikeCausality`
+(T-bbs-s6-timelike-causality, which closed the openness at time-like line points at `κ = −1`).
+2 `sorry` (the openness at time-like line points for `κ ≠ −1`), standard axioms otherwise.
 
 ## Main declarations
 
@@ -19,17 +21,23 @@ axioms otherwise.
   `isLocTrans_kle_neg`, `isLocTrans_klt_neg`, of which they are now aliases; with them
   `IsCurve.concat` applies at every `κ < 0`.
 * `GX.SingularChartStructure.lt_right_mem_nhds_of_line`, `…lt_left_mem_nhds_of_line`: `I^±_U(x)`
-  is a neighbourhood of each of its points lying on a time-like singular line, `κ ≤ 0`.
+  is a neighbourhood of each of its points lying on a time-like singular line, `κ ≤ 0`; by cases:
+  **proved** at `κ = −1` (`TimelikeCausality`'s `lt_right_mem_nhds_of_timelike`,
+  `lt_left_mem_nhds_of_timelike`), one tagged `sorry` each for `κ ≠ −1`.
 * `GX.SingularChartStructure.timelikeCausality`: the `Causal.Causality` of a singular κ-structure,
   `κ ≤ 0`, all of whose singular points lie on time-like lines (`HasTimelikeLines`), assembled from
-  the two statements above and the proved regular case (`lt_right_mem_nhds`, `lt_left_mem_nhds`).
+  the two statements above and the proved regular case (`lt_right_mem_nhds`, `lt_left_mem_nhds`);
+  at `κ = −1` its sorry-free form is `TimelikeCausality`'s `adsTimelikeCausality`.
 
 ## SCOPE (disclosed)
 
-* The two `κ < 0` transitivity statements are closed (T-bbs-ads-loc-trans); only the openness at
-  time-like line points remains open here.
-* The openness at a point of a time-like line is stated for the chain precausality of record; it is
-  not known to the closer whether it holds as stated (a **[r]** expectation, not evidence).
+* The two `κ < 0` transitivity statements are closed (T-bbs-ads-loc-trans); the openness at
+  time-like line points is closed at `κ = −1` (T-bbs-s6-timelike-causality); only `κ ≠ −1` remains
+  open here.
+* The openness for `κ ≠ −1` is stated for the chain precausality of record; it is not known to the
+  closer whether it holds as stated (a **[r]** expectation, not evidence): the `κ = −1` proof uses
+  FutPast's vertex computation `chronFuture_vertex` (radial curves, `klt_radial`), which is
+  proved at `κ = −1` only.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`.
 -/
@@ -62,7 +70,10 @@ theorem lt_right_mem_nhds_of_line (hκ : κ ≤ 0) {U : TopologicalSpace.Opens M
       (φ : OpenPartialHomeomorph M (Susp (BiSusp L))), y ∈ φ.source ∧
         A.IsIso (Δ.liftedSusp.kSuspStructure κ) φ ∧ Causal.Flat.minkQ ((C.pt : HS 2) : 𝕄) < 0) :
     {y' | TransGen (CurveJoin (A.IsCurve (KLt κ)) U) x y'} ∈ 𝓝 y := by
-  sorry -- SORRY(T-bbs-s6-precausality): the last curve reaches `y` through FutPast's line clause in some local model `φ`; continuing it to the points near `y` needs the local futures of the points of `e(𝔢(L))` near the line (FutPastLine's `futIn_lineNbhd` gives them at the points of the line, `κ = −1`, in the model's own curves only), and their transfer to `A` needs the germ independence of the local models (FutPast SCOPE (b), T-bbs-vertex-germ-rigidity); openness at the apices of a time-like line is HSFutPast SCOPE (b)
+  by_cases hκ1 : κ = -1
+  · subst hκ1
+    exact lt_right_mem_nhds_of_timelike hy hyl
+  · sorry -- SORRY(T-bbs-s6-precausality): `κ ≠ −1` (`κ = 0` and `κ < 0`, `κ ≠ −1`): the proof of `TimelikeCausality.lt_right_mem_nhds_of_timelike` reads the future and past of the vertex of `e(𝔢(L))` as `e(ℍ^±(𝔢(L)))` (FutPast's `chronFuture_vertex`, `suspCone_subset_radial`, FutPastConverse's `futIn_subset_of_vertex`) and estimates the centring translations (`exists_trMap_ball`, `centrePH_singLine_zero`), all proved at `κ = −1` only
 
 /-- **`I⁻_U(x)` is a neighbourhood of each of its points on a time-like singular line**, `κ ≤ 0`. -/
 theorem lt_left_mem_nhds_of_line (hκ : κ ≤ 0) {U : TopologicalSpace.Opens M} {x y : M}
@@ -71,7 +82,10 @@ theorem lt_left_mem_nhds_of_line (hκ : κ ≤ 0) {U : TopologicalSpace.Opens M}
       (φ : OpenPartialHomeomorph M (Susp (BiSusp L))), y ∈ φ.source ∧
         A.IsIso (Δ.liftedSusp.kSuspStructure κ) φ ∧ Causal.Flat.minkQ ((C.pt : HS 2) : 𝕄) < 0) :
     {y' | TransGen (CurveJoin (A.IsCurve (KLt κ)) U) y' x} ∈ 𝓝 y := by
-  sorry -- SORRY(T-bbs-s6-precausality): the past form of `lt_right_mem_nhds_of_line`, same obstruction
+  by_cases hκ1 : κ = -1
+  · subst hκ1
+    exact lt_left_mem_nhds_of_timelike hy hyl
+  · sorry -- SORRY(T-bbs-s6-precausality): `κ ≠ −1`, the past form of `lt_right_mem_nhds_of_line`, same obstruction (FutPast's vertex futures and pasts, FutPastConverse's `futIn_subset_of_vertex`, the translation estimates of `TimelikeCausality`: `κ = −1` only)
 
 variable (A)
 

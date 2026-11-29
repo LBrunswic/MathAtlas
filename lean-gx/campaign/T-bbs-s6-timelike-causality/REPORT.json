@@ -1,0 +1,79 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-timelike-causality",
+  "files": [
+    "scaffold/GXScaffold/BBS/TimelikeCausality.lean (new; 0 sorry; passes lake env lean -DwarningAsError=true; sets no linter option; imports the strict GX.BBS.FutPastConverse, GX.BBS.FutPastLine, GX.BBS.SingularCausality only)",
+    "scaffold/GXScaffold/BBS/SingularCausalityOpen.lean (edited: imports GXScaffold.BBS.TimelikeCausality; lt_right_mem_nhds_of_line and lt_left_mem_nhds_of_line keep their kappa <= 0 statements, proved by cases: kappa = -1 by the new strict-ready lemmas, kappa != -1 one tagged sorry each; SCOPE and header updated; 2 sorry remain, so the file does NOT close entirely)",
+    "scaffold/GXScaffold.lean (one import line added: GXScaffold.BBS.TimelikeCausality)"
+  ],
+  "builds": true,
+  "build_note": "lake build GXScaffold.BBS.TimelikeCausality: success, nothing upstream rebuilt. SingularCausalityOpen typechecks with lake env lean (2 sorry warnings); its olean was not rebuilt (the dispatch asked for one build only).",
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "T-bbs-s6-timelike-causality (research target, no paper label; prose l.1043-1045, l.2266-2268, l.2276-2277)",
+      "tex_lines": [1040, 1046, 2266, 2277],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.SingularChartStructure.adsTimelikeCausality",
+        "GX.SingularChartStructure.adsTimelikeCausality_toPrecausality",
+        "GX.SingularChartStructure.lt_right_mem_nhds_of_timelike",
+        "GX.SingularChartStructure.lt_left_mem_nhds_of_timelike",
+        "GX.GammaLinkCircle.DevData.isOpen_hypPart_of_timelike",
+        "GX.GammaLinkCircle.DevData.isOpen_hypPart_all",
+        "GX.GammaLinkCircle.DevData.hypPart_mem_nhds_north",
+        "GX.GammaLinkCircle.DevData.hypPart_mem_nhds_south",
+        "GX.GammaLinkCircle.DevData.centrePH_singLine_zero",
+        "GX.GammaLinkCircle.DevData.exists_trMap_ball",
+        "GX.GammaLinkCircle.DevData.tendsto_centrePH",
+        "GX.GammaLinkCircle.DevData.exists_line_relay",
+        "GX.exists_adsTimelikeCausality_lt"
+      ],
+      "hypotheses": [
+        {"paper": "M a singular AdS manifold (l.2276)", "here": "carried", "note": "A : SingularKStructure (-1) M, every M"},
+        {"paper": "only massive particles and no interaction (l.2277)", "here": "carried", "note": "A.HasTimelikeLines (existing strict def, SingularCausality): every singular point has a local model e(e(L)) with Q(p) < 0"},
+        {"paper": "the local future and past are open (l.1044)", "here": "carried", "note": "for the chain precausality of record (DEC-260): I^+-_U(x) is a neighbourhood of each of its points, every open U, every x"},
+        {"paper": "kappa <= 0 (the target's planned scaffold statement)", "here": "restricted to kappa = -1", "note": "the planner's reading (DEC-213): FutPast's chronFuture_vertex / suspCone_subset_radial and FutPastConverse's futIn_subset_of_vertex exist at kappa = -1 only; the kappa <= 0 statements stay in SingularCausalityOpen with one tagged sorry each for kappa != -1"}
+      ],
+      "sorries": [],
+      "findings": [
+        "No defect of the paper found. l.1043-1045 « the local past and the local future are non-empty connected open subsets »: the openness is now proved at every point of a time-like line (not only at the vertex of the model, and for the chains of record in an arbitrary singular AdS spacetime), and the time-like H^+-(e(L)) is open at its apex (HSFutPast SCOPE (b), first clause, closed: isOpen_hypPart_of_timelike; in fact isOpen_hypPart_all: H^+-(e(L)) is open for every p). « It is easy to see » hides a real argument: the future of a line point x contains a neighbourhood of a later line point only through a relay through a line point w slightly before x (the translation centring w sends the vertex to singLine(-c), into the interior of e(H^+), and the translation depends continuously on its parameter)."
+      ],
+      "questions": [
+        "Reading taken (planner's, DEC-213 generalisation, for the master to record): the strict Causality of record is at kappa = -1 (§ 6 is about singular AdS manifolds, l.2276); the kappa <= 0 Causality timelikeCausality stays in scaffold SingularCausalityOpen, its two openness lemmas proved by cases (kappa = -1 here, kappa != -1 tagged sorry). Not resolved: whether the kappa != -1 statements hold (the [r] expectation of that file is not evidence).",
+        "Reading taken: « open » is for the chain precausality (TransGen of CurveJoin, DEC-260), the relation of record of SingularCausality; the proof uses chains of three curves (prefix of the last curve, z -> w, w -> y'), no concatenation."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.isFutureTimelike_arcComb_of_bound",
+    "GX.hypCone_arcComb_of_bound",
+    "GX.isOpen_suspCone",
+    "GX.GammaLinkCircle.DevData.exists_bound_vlift",
+    "GX.one_add_max_ne_zero",
+    "GX.one_add_neg_ne_zero",
+    "GX.continuous_trA_param",
+    "GX.continuous_trB_param",
+    "GX.continuous_trX'_param",
+    "GX.trA_zero_zero",
+    "GX.continuous_kTrMu",
+    "GX.kTrMu_zero",
+    "GX.continuous_trTau",
+    "GX.trTau_zero",
+    "GX.pagePt_r",
+    "GX.GammaLinkCircle.DevData.kTrMu_neg_one",
+    "GX.GammaLinkCircle.DevData.DirJoin",
+    "GX.GammaLinkCircle.DevData.exists_apex_sign"
+  ],
+  "instances": [
+    "GX.exists_adsTimelikeCausality_lt: the local model e(e(L)) of a time-like line (L of type timelike true a, from exists_timelike_line_lt; Q(p) < 0 derived from the type) satisfies HasTimelikeLines (through the identity), so adsTimelikeCausality applies to it, and two of its singular points x, y satisfy (adsTimelikeCausality hA).lt top x y. The singular set is non-empty there, so the singular-point branch of the openness proof is exercised. The new hypotheses of lt_right/left_mem_nhds_of_timelike (a local model with Q(p) < 0 at y) are the clause of HasTimelikeLines, met in the same instance."
+  ],
+  "kb_proposals": [
+    "The time-like (indeed every) H^+-(e(L)) is open: GX.GammaLinkCircle.DevData.isOpen_hypPart_all (GXScaffold.BBS.TimelikeCausality); at an apex via hypPart_mem_nhds_north/south (bounded lift invariants liftBQ, uniform small angle hypCone_arcComb_of_bound); suspCone of an open set is open (GX.isOpen_suspCone).",
+    "At kappa = -1, Q(p) < 0, the centring translation of singLine L c has mu = c/2 and sends the vertex to singLine L (-c) (centrePH_singLine_zero); small translations move small balls little, uniformly (exists_trMap_ball: clamp tau below at -1/2 so trA, trB are globally continuous in all six parameters, then the tube lemma over the compact L).",
+    "To open I^+-_U at a singular-line point use a relay (DevData.exists_line_relay): cut the last curve at z, join z to a line point w just before y, and w to a neighbourhood of y; every model curve is read back in M by isCurve_of_model, so no germ independence is needed beyond futIn_subset_of_vertex."
+  ],
+  "notes": "TimelikeCausality.lean is sorry-free and warningAsError-clean, ready to graduate to GX.BBS.TimelikeCausality (then SingularCausalityOpen's import becomes GX.BBS.TimelikeCausality). The planner asked for a strict file under GX/; the dispatch placed it in the scaffold, done so. SingularCausalityOpen does not close: its two declarations keep their kappa <= 0 statements with the kappa != -1 sorry; the master decides whether to keep it. Names checked against GX/ and the scaffold: no clash. HSFutPast's checklist row « open at the apex not proved: SCOPE (b) » is now closed by isOpen_hypPart_of_timelike (that strict file is not edited here)."
+}

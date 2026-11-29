@@ -70,7 +70,7 @@ a Misner `𝔢(L)`) and `GX.BBS.HSPositiveMass` (the charts of `𝔢(L)` on the 
 |---|---|
 | « the local future of `x` is `e(ℍ⁺_x)` » (l.1040–1042) | ⚠ reading of record (the target): the clauses are proved for `ℍ^±(𝔢(L))`; AdS singular spacetimes and `e(Σ)` are not formalized |
 | `ℍ^±_x`, « future (resp. past) time-like elements of `Σ_x` » (l.1039) | ✓ `hypPart`: chart values in `ℍ²±` (`mem_hypPart_iff_chart`), apices by `±p` |
-| time-like: « non-empty connected open subsets, bounded by light-like geodesics » (l.1044–1045) | ⚠ non-empty connected proved (`isConnected_hypPart_of_timelike`); « open » at the apex and « bounded by light-like geodesics » not proved: SCOPE (b) |
+| time-like: « non-empty connected open subsets, bounded by light-like geodesics » (l.1044–1045) | ⚠ non-empty connected proved (`isConnected_hypPart_of_timelike`); « open » at the apex proved in `GX.BBS.TimelikeCausality` (`isOpen_hypPart_all`, every `p`; T-bbs-s6-timelike-causality); « bounded by light-like geodesics » not proved: SCOPE (b) |
 | degree `2`: « the same is true » (l.1046) | ⚠ connected, nonempty, open (`isOpen_hypPart`); « bounded by light-like geodesics » not proved: SCOPE (b) |
 | future BTZ-like, extreme or not: « no future, only one past component » (l.1048–1049) | ✓ (the past one is open, nonempty, connected); its AdS description (l.1049–1052): SCOPE (b) |
 | degree `k ≥ 4`: « `k/2` components », « the local past as well » (l.1053–1055) | ✓ exactly `k/2` (`Fin (k/2)`), so not connected; also for `trivialHolonomy k` (outside the printed list) |
@@ -86,8 +86,9 @@ a Misner `𝔢(L)`) and `GX.BBS.HSPositiveMass` (the charts of `𝔢(L)` on the 
   (layer L3b, not built). Here the clauses are the components of `ℍ^±(𝔢(L))`, the reading of
   record of the target. The singular lines' types are those of HSClassification
   (`LinkType.toLine`, DEC-229 (a)–(d)).
-* **(b) Not formalized:** that the time-like `ℍ^±(𝔢(L))` is open at the apex (it is open off
-  the apices; at a non-time-like `p`, `isOpen_hypPart`); « bounded by light-like geodesics »; the
+* **(b) Not formalized here:** that the time-like `ℍ^±(𝔢(L))` is open at the apex (it is open off
+  the apices; at a non-time-like `p`, `isOpen_hypPart`), now proved for every `p` in
+  `GX.BBS.TimelikeCausality` (`isOpen_hypPart_all`, which supersedes `isOpen_hypPart`); « bounded by light-like geodesics »; the
   BTZ-like past component « isometric to the quotient of the past of a point in `AdS₃` [...]
   annulus × ℝ » (l.1049–1052); the `k/2`-branched covers of l.544 (HSDegree builds them); that a
   Misner neighbourhood has CCCs in every neighbourhood (HSCausal SCOPE (f)).
