@@ -10,8 +10,8 @@ Target `T-bbs-positive-mass` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx, w
 `GX.BBS.HSCheminsing` (cone angle, mass, positivity) and `GXScaffold.Interaction.FunnelGTilde`
 (the rotation lifts `R̃(φ)`).
 
-* `bbsdef:has_positive_mass_simple` — `colI_v1.tex:1821` — partial (unmarked: readings (a)–(d) of
-  SCOPE, a question): `GX.SingularHSStructure.HasPositiveMass`, through
+* **`bbsdef:has_positive_mass_simple`** (marked under DEC-234) — `colI_v1.tex:1821` — readings
+  (a)–(d) of SCOPE of record (DEC-234 (a), (b); OQ-153): `GX.SingularHSStructure.HasPositiveMass`, through
   `GX.SingularHSStructure.IsSpacelikeGeodesic` (a curve of regular points which is, in a chart, a
   unit-speed great circle `GX.dsGeo` of `dS²`; chart-free, `…IsSpacelikeGeodesic.forall_chart`; in
   the de Sitter part, `…IsSpacelikeGeodesic.mem_deSitter`) and

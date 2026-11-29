@@ -20,8 +20,9 @@ complements in `𝕊²`).
   (type and sign kept), `GX.susp_kfold_branched_cover` (`𝔢` of the cover is a `k`-branched cover
   of `𝔢(L₁)`, branched exactly at the two apices for `k ≥ 2`), and the existence of both signs in
   every degree `GX.exists_spacelike_degree_two_mul`.
-* `bbsrem:case_tachyons_see_remark` — `colI_v1.tex:1466` — partial (unmarked: its only sentence is
-  the AdS wedge, `T-bbs-q8`; the link and HS content is read as for `bbsrem:degk`): the same
+* **`bbsrem:case_tachyons_see_remark`** (marked under DEC-227 (c)) — `colI_v1.tex:1466` — read, of
+  record under DEC-227 (c) (OQ-129 (c)), as the light-like case of `bbsrem:degk`'s link and HS
+  content (the printed wedge « turning `k` times around `c` » is AdS, not claimed here): the same
   theorems at a light-like `p` (`0 ≤ Q(p)` covers both), and
   `GX.exists_lightlike_degree_two_mul` (positive and negative light-like singularities of every
   degree `2k`).

@@ -20,8 +20,8 @@ positivity), over the sorry-free scaffold `GXScaffold.BBS.{HSSingularities, HSDe
   clauses true `GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2_reading`; relative to the
   library's convention and the rule l.1303–1304, a link where the future-oriented clause fails
   `GX.not_cuttachyon2_future_printed`.
-* `bbsrem:however_no_positive_negative` — `colI_v1.tex:1480` — partial (unmarked: « no
-  dichotomy » is a reading, SCOPE (d), and the types rest on OQ-116 (b), OQ-135): the assembly
+* **`bbsrem:however_no_positive_negative`** (marked under DEC-229) — `colI_v1.tex:1480` — « no
+  dichotomy » read as SCOPE (d), the types as DEC-216 to DEC-232 rule: the assembly
   `GX.GammaLinkCircle.bbsrem_however_no_positive_negative`; a degree-`0` circle is positive and
   none of the four signed notions of l.906–922 applies to it
   `GX.GammaLinkCircle.isPositive_of_fixed`, `GX.GammaLinkCircle.not_signed_of_fixed`; the sign of

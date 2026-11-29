@@ -9,10 +9,11 @@ Target `T-bbs-hs-model` (`roadmap/roadmap.toml`; DEC-192: layer L2 lives in lean
 `papers/bbs/REVIEW.md` §E, at `n = 2`, without the point-links and stabilisers of the L2 table).
 `papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`.
 
-* `bbsdef:hs_surface_topological_surface_endowed` — `colI_v1.tex:615` — partial (unmarked):
+* **`bbsdef:hs_surface_topological_surface_endowed`** (marked under DEC-216) — `colI_v1.tex:615` —
   `GX.IsHSSurface`, every word of the definition formalized; "topological surface" is read
   `GX.IsTopologicalSurface` (Hausdorff, locally homeomorphic to `ℝ²`, no countability and no
-  connectedness), a reading the paper does not settle (SCOPE (c), a question).
+  connectedness), the reading of record under DEC-216 (OQ-104; SCOPE (c)); second countable or
+  connected surfaces are its corollaries.
   `GX.isHSSurface_iff`: given the `(SO₀(1,2), HS²)`-structure, only Hausdorffness is left.
 
 > Denote by ${\operatorname{HS}}^2$ the set of geodesic rays into $\R^{1,2}$. It admits a natural

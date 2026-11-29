@@ -9,8 +9,8 @@ layer L2 in lean-gx, DEC-192).
 through it the sorry-free scaffold `HSSingularities`, `HSPositive`, `HSDegree`, `HSAntipodal`,
 `HSClassification`, `HSRemarkReadings`).
 
-* `bbsrem:masspositive` — `colI_v1.tex:1166` — partial (unmarked: the singular line is read
-  through its HS link and `θ` is `GX.GammaLinkCircle.coneAngle`, OQ-113 (a)/(b); the physics
+* **`bbsrem:masspositive`** (marked under DEC-233) — `colI_v1.tex:1166` — the singular line read
+  through its HS link and `θ` the cone angle `GX.GammaLinkCircle.coneAngle` (DEC-233; the physics
   sentences are informal): the mass `GX.GammaLinkCircle.mass` (`m = 1 − θ/2π`), negative iff
   `θ > 2π` `GX.GammaLinkCircle.mass_neg_iff`, positive iff `θ < 2π` `…mass_pos_iff`, a non-regular
   time-like singularity is positive iff its mass is `GX.GammaLinkCircle.isPositive_iff_mass_pos`,

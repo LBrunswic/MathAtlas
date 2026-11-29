@@ -9,7 +9,8 @@ Target `T-bbs-i-pm` (`roadmap/roadmap.toml`; BBS § 3.3.2, layer L2 in lean-gx, 
 * `bbsdef:lies_denote_respectively_set` — `colI_v1.tex:819` — partial (unmarked: a reading):
   `GX.dsFutureDirs`, `GX.dsPastDirs` (through `GX.dsProj : T_p HS² → p^⊥`), and `GX.iPlus`,
   `GX.iMinus` at `p ∈ dS²`. "Future oriented directions" is read *future timelike* (SCOPE (a)).
-* **`bbsdef:lies_domain_respectively_set`** — `colI_v1.tex:828` — `GX.lightDomain` (with `c_v`,
+* `bbsdef:lies_domain_respectively_set` — `colI_v1.tex:828` — the printed form (the mark of record
+  is in `IPmRulings.lean`, on the corrected arcs, DEC-218 (b)): `GX.lightDomain` (with `c_v`,
   `GX.cv`), and `GX.iPlus`, `GX.iMinus` at `p ∈ ∂ℍ²±`; the germ does not depend on the lift
   (`GX.mem_lightDomain_iff_forall_lift`), and it is `{B(p,·) < 0}` resp. `{B(p,·) ≥ 0}`.
 * `bbsdef:circle_developing_map_preimages` — `colI_v1.tex:842` — partial (unmarked: l.844 is false
