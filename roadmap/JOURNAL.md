@@ -1535,3 +1535,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - reshaped: -link-determines-converse (light-like degree 0 only), -ctc (the « only if »), -s6-causal and -ads-models now umbrellas
 - gates: roadmap ✓, atlas ✓ (roadmap-only commit; no Lean)
 - next: wave --owner closer,master: T-bbs-link-determines-timelike, T-bbs-futpast-line-points, T-bbs-ctc-if
+
+## 2026-11-29 08:00 · wave of 3 · T-bbs-link-determines-timelike, T-bbs-futpast-line-points, T-bbs-ctc-if
+- T-bbs-link-determines-timelike: the converse of l.850–853 at time-like apices and for every pair but light-like apices in opposite pieces; the kind of an apex a germ invariant (DEC-256 (c)); the remaining sorry is « no germ isomorphism between opposite light-like apices » (if false, the converse fails there in the moved-p reading; open); audit minor (fixed)
+- T-bbs-futpast-line-points: futures, pasts and every clause of bbsprop:classising at every point of a singular line, as germs (DEC-256 (a)); label partial; audit clean
+- T-bbs-ctc-if: the « if » half of bbslem:CTC for every κ, Misner CTCs at the vertex (DEC-256 (b)); label partial; audit minor (fixed)
+- delegated DEC-256; lean-gx: 125 strict files, scaffold 6 tagged sorrys in 5 files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: d57923bb e8f65690 e9f2cb05 17b0666d (ledgers)
+- wall time: 07:29–08:00; agents in parallel: 3
+- next: T-bbs-s6-achronal, T-bbs-jpm, T-bbs-tachyon-links

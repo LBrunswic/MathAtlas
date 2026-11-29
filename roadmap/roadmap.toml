@@ -2682,13 +2682,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 6
 depends = ["T-bbs-link-determines-descent"]
-evidence = "AUDIT-1 of T-bbs-link-determines-descent (lean-gx/campaign/T-bbs-link-determines-descent/AUDIT-1.json, finding 1): « No Lean lemma here or in the strict imports proves that. LinkType.degree is 0 for time-like types (HSApexDegree.lean:131), so exists_lift_onto_of_degree does not apply, and exists_lift_onto_of_hol_eq_one needs trivial holonomy. In Lean the sorry branch therefore still contains time-like pairs, and also de Sitter apices of degree 0 with non-trivial holonomy paired with a non-de-Sitter apex »; its fix: « prove exists_lift_onto_of_timelike (a time-like apex gives a strictly monotone lift onto ℝ) and add it to the cases ». The sorry tag of lean-gx/scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean:71 lists the same three cases. Route. (i) For Q(C.pt) < 0 the holonomy is elliptic; a lift D₀ of Δ.d through linkCover C.pt θ′ (as in exists_lift_onto_of_degree, exists_lift_onto_of_hol_eq_one, LinkDeterminesDescent) is a continuous local homeomorphism ℝ → ℝ, hence strictly monotone, and D₀(s+1) = D₀(s) + c with c ≠ 0 the lifted rotation angle (GammaLinkCircle.coneAngle, HSPositive), so D₀ is unbounded both ways and onto; then the third disjunct of the case split of isIsoMoved_of_germIso holds. (ii) The pieces HS.piece 2 (HSModel: hypPlus, hypMinus, deSitter, bdPlus, bdMinus) met by the regular points of every punctured neighbourhood of the apex of 𝔢(L) determine the kind of C.pt (de Sitter: deSitter only; time-like: one hyperbolic piece only; light-like: deSitter and one hyperbolic piece), and an HS-isomorphism of germs preserves them (its charts change by SO₀(1,2), which preserves each piece). Reading to take (definitional, DEC-213 widened; no ruling needed): the kind of an apex is its HSPiece up to the antipode ±p, consistent with DEC-254's antipodal class. Writes: new lean-gx/scaffold/GXScaffold/BBS/LinkDeterminesTimelike.lean; edits LinkDeterminesOpen.lean (the case split, the narrowed sorry tag, SCOPE (a); no other target of the wave touches it); one import line of lean-gx/scaffold/GXScaffold.lean; lean-gx/campaign/T-bbs-link-determines-timelike. Instances: a GermIso of two elliptic apices concluded through the new time-like case (say whether it is a round trip, as AUDIT-1 finding 2 asked of the descent); a Misner L and an elliptic L′ whose apices are proved not GermIso."
+evidence = "converse of l.850-853 at time-like apices and for all pairs but opposite light-like apices (isIsoMoved_of_germIso_of_not_opposite); kind of an apex a germ invariant (DEC-256 (c)); remaining sorry reduced to false_of_germIso_opposite in scaffold LinkDeterminesOpen; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "d57923bb"
 
 [[target]]
 id = "T-bbs-futpast-line-points"
@@ -2698,13 +2699,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbsprop:classising"]
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 6
 depends = ["T-bbs-futpast", "T-bbs-singular-lines"]
-evidence = "lean-gx/GX/BBS/FutPast.lean SCOPE (c): « The theorems are at the vertex; another point of the line is centred by the translation centrePH of SingularLines, whose invariance of the model's curves is not formalized. » DEC-255 (c): « points of the line other than the vertex and the converse inclusion in an arbitrary spacetime stay open, so the label stays partial ». bbsprop:classising: bucket D, partial (papers/bbs/ledger/ledger.json). Route. (1) SingularChartStructure.IsIso (SingularAdS): the relations KLe, KLt are G_κ-invariant (kle_smul_iff, klt_smul_iff) and lineVal is fixed by chart changes, so an isomorphism sends SingularChartStructure.IsCurve to IsCurve (the regular clause chart by chart; the local-model clause by composing the local model with the isomorphism, IsIso.trans) and carries chronFuture, chronPast, causalFuture, causalPast. (2) Local futures: I⁺ in an open U is the set of ends of curves of A with values in U; for a radial cone neighbourhood V of the vertex of e(𝔢(L)), I⁺_V(p̄) = e(ℍ⁺) ∩ V at κ = −1 (⊆ from chronFuture_vertex, a curve in V being a curve of the model; ⊇ from suspCone_subset_radial, the radial curves staying in V). (3) At x = singLine L s, trPH with μ from centrePH_spec (defined at x, sends it to the vertex; an isomorphism of Δ.liftedSusp.kSuspStructure κ by isIso_trPH) gives I^±_U(x) as the preimage of I^±_V(p̄), and chron_count and bbsprop_classising_spacetime at x. Reading to take (DEC-213, generalisation): « the local future of x » is the germ at x of I⁺ computed in small open neighbourhoods U of x; the whole-model I⁺(x) of a non-vertex point is not claimed. Writes: new lean-gx/scaffold/GXScaffold/BBS/FutPastLine.lean, one import line of lean-gx/scaffold/GXScaffold.lean, lean-gx/campaign/T-bbs-futpast-line-points. Instances: a point singLine L s with s ≠ 0 on the line of an elliptic L at κ = −1, whose local future is non-empty and connected; for a Misner L, no local future at every point of the line (exists_misner_spacetime carried along the line). The row stays partial on the converse inclusion in an arbitrary spacetime (T-bbs-futpast-converse)."
+evidence = "l.1040-1042 and the counts of l.1043-1059 at every point of a singular line, germ over lineNbhd (DEC-256 (a); futIn_lineNbhd, bbsprop_classising_line); transport by trPH and IsIso; bbsprop:classising partial; audit clean"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "e8f65690"
 
 [[target]]
 id = "T-bbs-ctc-if"
@@ -2714,13 +2716,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbslem:CTC"]
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 6
 depends = ["T-bbs-futpast", "T-bbs-lift-existence"]
-evidence = "Paper, l.1067–1070: « Let Σ be a singular HS-surface. Then the singular AdS-manifold e(Σ) contains closed causal curves (CCC in short) if and only if the de Sitter region of Σ contains CCC. Moreover, if it is the case, every neighborhood of the vertex of e(Σ) contains a CCC of arbitrarly small length. » l.1093–1094: « Since λ(ε) tends to 0 with ε, it follows that if Σ has a CCC, then e(Σ) has a CCC of arbitrarily short length. » bbslem:CTC: bucket D, none (ledger), blocked on the T-bbs-layer-home parts, of which T-bbs-futpast (816208e9) gives the curves of a singular κ-structure (SingularChartStructure.IsCurve, KLe) and T-bbs-lift-existence (80d85709) the lifts (IsSingularHSSurface.exists_lifted). Route: HSCausal's SingularHSStructure.HasCCC (curves in charts read as future causal curves of dS² by DSLe, so in the regular part and in the de Sitter region); f_ε(v) = the point at parameter ε on the ray e(v), read in the cone charts kConeChart of kSuspStructure (SingularAdS) as kStraight of ε times the chart value; the lemma: DSLe v₁ v₂ ⇒ KLe κ (f_ε v₁) (f_ε v₂) in a chart (at κ = −1 by kle_neg_one_iff); the curve avoids the singular rays, so only the regular clause of IsCurve is used. Define a closed causal curve of a singular κ-structure (IsCurve (KLe κ) on [0, 1], γ 0 = γ 1, not constant) beside HSCausal's IsClosedCausalCurve. Readings to take (DEC-213, definitional; no ruling needed): « of arbitrarily small length » read as « inside every neighbourhood of the vertex » (the κ-layer carries no metric; the docstring records it); « the de Sitter region of Σ contains CCC » read as B's HS-structure HasCCC. Instance: for a Misner L (hasCCC_iff_misner, hasCCC_of_misner), CCCs of e(𝔢(L)) in every neighbourhood of the vertex; time-like ones (l.1059–1063, the CTCs) if the curve of hasCCC_of_misner reads time-like, otherwise causal only and the CTC clause recorded as open. The « only if » half stays with T-bbs-ctc; the row stays partial. Writes: new lean-gx/scaffold/GXScaffold/BBS/CTCVertex.lean, one import line of lean-gx/scaffold/GXScaffold.lean, lean-gx/campaign/T-bbs-ctc-if."
+evidence = "« if » half of bbslem:CTC and its Moreover, every kappa and every lift (bbslem_CTC_if), readings DEC-256 (b); time-like form and Misner CTCs at the vertex; « only if » is T-bbs-ctc; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "e9f2cb05"
 
 [[target]]
 id = "T-bbs-s6-achronal"
