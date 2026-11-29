@@ -309,3 +309,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0299](entries/0299-the-developed-image-of-an-h-equivariant.md) | pattern | The developed image of an h-equivariant lift D  |
 | [0300](entries/0300-rp1-circles-are-classified-by-their-lift.md) | pattern | RP1-circles are classified by their lifted holonomy |
 | [0301](entries/0301-no-gx-dsannulus-with-theta-2pi-exists-in.md) | pattern | No GX.DSAnnulus with Theta != 2pi exists in the library |
+| [0302](entries/0302-positivity-of-record-dec-232-is-gx-gamma.md) | pattern | Positivity of record (DEC-232) is GX.GammaLinkCircle.IsPositiveGlue / GX.SingularHSStructu |
+| [0303](entries/0303-linktype-spacelike-true-lightlike-b-true.md) | pattern | LinkType.spacelike true / lightlike b true are library-positive, i.e. negative in the conv |
+| [0304](entries/0304-gluing-pieces-of-a-g-space-along-a-g-x-m.md) | pattern | Gluing pieces of a G-space along a (G,X)-manifold's chart changes |
+| [0305](entries/0305-the-key-lemma-for-the-quotient-topology.md) | pattern | The key lemma for the quotient topology of a gluing is GX.GXGlue.isOpen_chartFun_preimage |
+| [0306](entries/0306-a-type-synonym-def-t-hs-d-carrying-a-sec.md) | pattern | A type synonym `def T := HS d` carrying a second ChartedSpace instance avoids a ChartedSpa |
+| [0307](entries/0307-so-1-2-in-lean-gx-is-gx-so12-scaffold-gx.md) | pattern | SO(1,2) in lean-gx is GX.so12 (scaffold/GXScaffold/BBS/PPSO12.lean) |
+| [0308](entries/0308-to-prove-a-time-orientation-free-version.md) | pattern | To prove a time-orientation-free version of an SO₀(1,2) argument, check where `lorentz` is |
+| [0309](entries/0309-the-half-turn-s-u-gx-negrefl.md) | pattern | The half-turn −s_u (GX.negRefl |

@@ -107,5 +107,8 @@ import GX.BBS.IPmRulings
 import GX.BBS.KappaModel
 import GX.BBS.HSFutPast
 import GX.BBS.SuspIndependence
+import GX.BBS.HolonomyBridge
+import GX.BBS.KappaSuspension
+import GX.BBS.PPSO12
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
