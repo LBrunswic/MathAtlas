@@ -1600,3 +1600,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 120ae7c5 8b5654af c7dd5f54 01faa386 (ledgers)
 - wall time: 10:29–11:05; agents in parallel: 3
 - next: T-bbs-ads-geodesics alone is ready: the planner first (rule 2), BBS focus (s6-timelike-causality, singular-lines-type-semisimple now unblocked; s6-cauchy-defs)
+
+## 2026-11-29 11:20 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-s6-timelike-causality, T-bbs-singular-lines-type-semisimple, T-bbs-vertex-germ-rigidity-all (new), with T-bbs-ads-geodesics
+- research: papers/bbs/NOTES-3+1.md N12, germ rigidity at the vertex for non-trivial holonomy, light-like included ([r]: s′ constant on radial half-planes, so h p₀ = p₀); T-bbs-vertex-germ-rigidity-lightlike done by it; the HS-level LinkDeterminesOpen question stays open
+- reading settled as delegated DEC-265: the strict § 6 time-like Causality at κ = −1; the hypothesis-free rigidity to be ruled when T-bbs-vertex-germ-rigidity-all graduates
+- refined: futpast-converse and singular-lines-type-unique now on -vertex-germ-rigidity-all; s6-cauchy-defs, s6-closure-lemma (needs the particle predicates stated), s6-stable (the gluing proves openness itself)
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-singular-lines-type-semisimple, T-bbs-s6-timelike-causality, T-bbs-ads-geodesics
