@@ -1,0 +1,67 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-kappa-suspension",
+  "files": ["scaffold/GXScaffold/BBS/KappaSuspension.lean"],
+  "imports_edited": ["scaffold/GXScaffold.lean (one line: import GXScaffold.BBS.KappaSuspension)"],
+  "builds": true,
+  "build_check": "lake env lean -DwarningAsError=true clean; lake build GXScaffold.BBS.KappaSuspension succeeded (8630 jobs, only this module rebuilt)",
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "(research target, no ledger label) BBS colI_v1.tex l.640-659, e(Sigma) minus the vertex",
+      "tex_lines": [640, 659],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.EquivProj", "GX.EquivProj.piece_inter", "GX.EquivProj.piece_smul",
+        "GX.GXGlue", "GX.GXGlue.setoid", "GX.GXGlue.mk_eq_mk_iff", "GX.GXGlue.proj", "GX.GXGlue.continuous_proj",
+        "GX.GXGlue.proj_surjective", "GX.GXGlue.chart", "GX.GXGlue.chartFun_mk", "GX.GXGlue.chartedSpace",
+        "GX.GXGlue.chart_eventually_smul_eq", "GX.GXGlue.hasGroupoid", "GX.GXGlue.t2Space",
+        "GX.GXGlue.homeomorphOfSourceEqUniv", "GX.GXGlue.mapHomeomorph", "GX.GXGlue.proj_mapHomeomorph",
+        "GX.GXGlue.isGXMorphism_map", "GX.GXGlue.chartFun_map", "GX.GXGlue.map_id", "GX.GXGlue.map_trans",
+        "GX.kPunct", "GX.kPunctAction", "GX.kProj", "GX.mem_piece_kProj_iff", "GX.exists_kProj_eq",
+        "GX.KSuspReg", "GX.kSuspChartedSpace", "GX.kSusp_hasGroupoid", "GX.kSusp_chart_mem_kPunct",
+        "GX.kSuspReg_hsSurface", "GX.kSuspReg_functorial",
+        "GX.kSuspRegHS", "GX.kProj_kSuspRegHS", "GX.kSuspRegHS_zero", "GX.kSuspRegHS_neg_one",
+        "GX.kSuspRegOpens", "GX.kSuspRegHypPlus", "GX.HSTwoChart", "GX.kSuspRegTwoChart",
+        "GX.kSuspRegTwoChartEquiv", "GX.kSuspRegTwoChartBoost", "GX.kSuspRegSmul"
+      ],
+      "hypotheses": [
+        {"paper": "Sigma an HS-surface (l.640)", "here": "carried", "note": "IsHSSurface (DEC-216); the gluing uses only HasGroupoid, T2 of Sigma gives T2 of e*(Sigma)"},
+        {"paper": "chart changes g_ij restrictions of elements of SO0(1,2), one per overlap (l.640-644)", "here": "weakened", "note": "germ-wise over the maximal atlas (definitional choice, DEC-213): one element near each point"},
+        {"paper": "kappa = -1 (AdS)", "here": "weakened", "note": "every kappa and every d (DEC-214); kappa = 0 and -1 as instances"}
+      ],
+      "sorries": [],
+      "findings": [
+        "l.640-644 « coordinate change maps g_ij given by restrictions of elements of SO0(1,2) », one g_ij per overlap U_ij: imprecise, not false. An HS-atlas only gives one element per connected component of U_ij (gx's gxGroupoid; GX.IsGXAtlas). The printed one-g_ij relation needs an atlas whose overlaps are connected, or one whose changes are single elements. The germ-wise relation of record (GX.GXGlue.setoid) needs neither.",
+        "l.646-651 do not say that e(Sigma) minus the vertex is Hausdorff, and l.654-655 use it (« a three-dimensional manifold »). It holds: GX.GXGlue.t2Space proves it from Sigma Hausdorff and Y Hausdorff, by separating through the projection and then inside one chart."
+      ],
+      "questions": [
+        "Which atlas the quotient of l.649-651 is taken over: the paper's chosen atlas (U_i) or any. Reading taken: the maximal atlas, germ-wise (DEC-213 definitional choice). That the quotient over an arbitrary sub-atlas is homeomorphic to it is not proved in general. It is proved for the two-chart atlas {id, B.} of HS^d (GX.kSuspRegTwoChartEquiv).",
+        "« HS-isomorphism » for regular HS-surfaces. Reading taken (DEC-225 (b)): a homeomorphism both of whose directions are (SO0(1,2), HS2)-morphisms (GX.IsGXMorphism). e* is functorial on these: GX.GXGlue.map_id, map_trans, mapHomeomorph."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.kProj kappa d: an EquivProj (SO0(1,d) on E_kappa(p0) minus p0, over HS^d), the instance of the gluing's hypotheses; IsAnalyticAction is GX.isAnalyticAction_hs",
+    "GX.kSuspRegHS: e*(HS^d) with its identity chart is homeomorphic to E_kappa(p0) minus p0 (any kappa); GX.kSuspRegHS_zero (kappa = 0: sheet x0 = 1 minus p0), GX.kSuspRegHS_neg_one (kappa = -1: {x0 > -1} in AdS minus p0)",
+    "GX.kSuspRegOpens: e*(U) homeomorphic to e(U) minus p0 for every open U (empty U included); GX.kSuspRegHypPlus at U = H2+",
+    "GX.kSuspRegTwoChartEquiv / GX.kSuspRegTwoChartBoost: HS^d with the two-chart atlas {id, B.} gives the same e*(HS^d), B any element of SO0(1,d), instance at the boost HS.boost 0 zeta of SO0(1,2)",
+    "GX.kSuspRegSmul: the HS-isomorphism sigma -> B.sigma of HS^d acts on e*(HS^d) (instance of the functor's hypotheses, through GX.isGXMorphism_smul)",
+    "GX.kSuspReg_hsSurface applies to HS^2 itself (GX.isHSSurface_hs2) and to every open subset (GX.IsHSSurface.opens)"
+  ],
+  "extra_decls": [
+    "GX.GXGlue.eq_of_eventually_smul_eq", "GX.GXGlue.exists_mk_of_mem", "GX.GXGlue.chartFun_mk_of_eventually",
+    "GX.GXGlue.isOpen_chartFun_preimage", "GX.GXGlue.continuousOn_chartFun", "GX.GXGlue.symm_trans_mem_maximalAtlas",
+    "GX.GXGlue.eventually_chartFun_map", "GX.lorentz_smul_rayNormalize (general-d version of GX.smul_rayNormalize, which is d = 2 only)",
+    "GX.kGroupAction (MulAction (kGroup kappa d) (kModel kappa d), the gap named in the evidence)",
+    "GX.continuous_kLin", "GX.mem_kPunct_iff", "GX.mem_kPunct_iff'", "GX.mem_kPunct_zero_iff", "GX.mem_kPunct_neg_one_iff"
+  ],
+  "kb_proposals": [
+    "Gluing pieces of a G-space along a (G,X)-manifold's chart changes: GX.GXGlue G pi M (scaffold BBS/KappaSuspension), over the maximal atlas with a germ-wise relation; it is a (G,Y)-manifold, T2 and functorial. T-bbs-bisusp-quotient should instantiate it at X = Link p, G = Gamma_p, without rebuilding it.",
+    "The key lemma for the quotient topology of a gluing is GX.GXGlue.isOpen_chartFun_preimage. Openness in Quotient of Sigma of subtypes goes isQuotientMap_quotient_mk'.isOpen_preimage, then isOpen_sigma_iff, then isOpen_iff_forall_mem_open per piece. Chart continuity then follows from continuousOn_open_iff.",
+    "A type synonym `def T := HS d` carrying a second ChartedSpace instance avoids a ChartedSpace diamond (GX.HSTwoChart). Charts must be typed as OpenPartialHomeomorph T (HS d) by a named def (GX.twoChartId), or instance search fails on the synonym."
+  ],
+  "notes": "Sorry-free under -DwarningAsError=true, with no linter option set. It can graduate to strict GX as is; its imports are strict GX only (KappaModel, RP1Circles). Nothing is marked, since the target has no ledger label. e(Sigma) minus the vertex homeomorphic to Sigma x R (l.655) is not in this target's title and is not formalized; it belongs with the vertex target."
+}
