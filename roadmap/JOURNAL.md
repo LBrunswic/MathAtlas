@@ -1485,3 +1485,4 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, registers ✓; hub: only the known red (papers/bbs restate register, /restate's)
 - commits: 97d074a6 01be045c 6b4404d7 f1a52323
 - next: T-bbs-kappa-suspension-vertex, T-bbs-bisusp-quotient (both now unblocked; planner)
+- 05:35 correction: 444859d7 was pushed before the gate verdict was read; it carried a new red (bbs ledger check: two rows named HSCheminsing declarations without listing the file; prose inside three bbsrem:p_p decls). Fixed in the next commit; the gate re-run shows only the known restate red
