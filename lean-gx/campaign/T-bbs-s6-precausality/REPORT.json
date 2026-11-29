@@ -1,0 +1,86 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-precausality",
+  "files": [
+    "scaffold/GXScaffold/BBS/SingularCausality.lean",
+    "scaffold/GXScaffold/BBS/SingularCausalityOpen.lean"
+  ],
+  "imports_added": ["scaffold/GXScaffold.lean: import GXScaffold.BBS.SingularCausality, import GXScaffold.BBS.SingularCausalityOpen"],
+  "builds": true,
+  "warningAsError_clean": "SingularCausality.lean passes `lake env lean -DwarningAsError=true` (0 sorry, no linter option); SingularCausalityOpen.lean is scaffold-only (4 tagged sorry)",
+  "sorry_count": 4,
+  "sorry_count_by_file": {"SingularCausality.lean": 0, "SingularCausalityOpen.lean": 4},
+  "axioms": "propext, Classical.choice, Quot.sound only (#print axioms on regularCausality, flatCausality_le_iff, IsCurve.concat, IsCurve.curveOn, hasChords_of_nonpos, exists_timelike_line_lt, exists_hasTimelikeLines, flatCausality_lt_flatPt)",
+  "causal_import_gate": "ok (no Causal.* import: Causal.Causality and Causal.Curves arrive through GX.BBS.Achronal / CausalFutPast)",
+  "labels": [
+    {
+      "label": "(none: prose of § 6, colI_v1.tex l.2266-2268)",
+      "tex_lines": [2266, 2268],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.CurveJoin", "GX.curvePrecausality", "GX.curveCausality",
+        "GX.SingularChartStructure.IsCurve.comp_affine", "GX.SingularChartStructure.isCurve_const",
+        "GX.SingularChartStructure.precausality", "GX.SingularChartStructure.precausality_le_of_lt",
+        "GX.SingularChartStructure.futIn_subset_Jplus", "GX.SingularChartStructure.futIn_subset_Iplus",
+        "GX.SingularChartStructure.causalFuture_subset_Jplus", "GX.SingularChartStructure.chronFuture_subset_Iplus",
+        "GX.SingularChartStructure.causalPast_subset_Jminus", "GX.SingularChartStructure.chronPast_subset_Iminus",
+        "GX.SingularChartStructure.IsCurve.curveOn", "GX.SingularChartStructure.IsCurve.curveOn_le", "GX.SingularChartStructure.IsCurve.curveOn_lt",
+        "GX.IsLocTrans", "GX.concatPath", "GX.continuousOn_concatPath",
+        "GX.SingularChartStructure.IsCurve.concat", "GX.SingularChartStructure.junction_regClause",
+        "GX.SingularChartStructure.transGen_curveJoin_iff",
+        "GX.isOpen_klt", "GX.isOpen_klt_right", "GX.isOpen_klt_left",
+        "GX.klt_zero_iff", "GX.kle_zero_iff", "GX.kle_zero_trans", "GX.klt_zero_trans", "GX.isLocTrans_kle_zero", "GX.isLocTrans_klt_zero",
+        "GX.flatChord", "GX.klt_flatChord", "GX.HasChords", "GX.hasChords_zero",
+        "GX.klt_neg_iff", "GX.kChord", "GX.klt_kChord", "GX.hasChords_neg", "GX.hasChords_of_nonpos",
+        "GX.SingularChartStructure.curveJoin_chord",
+        "GX.SingularChartStructure.lt_right_mem_nhds", "GX.SingularChartStructure.lt_left_mem_nhds",
+        "GX.SingularChartStructure.regularCausality",
+        "GX.flatCausality", "GX.flatCausality_le_iff", "GX.flatCausality_lt_iff",
+        "GX.flat_causalCurveOn", "GX.flat_chronalCurveOn", "GX.flatCausality_lt_flatPt",
+        "GX.exists_timelike_line_lt", "GX.SingularChartStructure.HasTimelikeLines", "GX.exists_hasTimelikeLines", "GX.flatStructure_hasTimelikeLines",
+        "GX.SingularChartStructure.timelikeCausality (Open, rests on sorry)"
+      ],
+      "hypotheses": [
+        {"paper": "x <=_U y iff a future causal curve inside U joins x to y (roadmap row)", "here": "definitional choice (DEC-213)", "note": "a finite CHAIN of FutPast causal curves inside U (Relation.TransGen of CurveJoin); the printed single-curve relation is contained in it (futIn_subset_Jplus) and equal to it when no point is a singular-line point and R is G_kappa-invariant and transitive near the diagonal (transGen_curveJoin_iff), in particular in the flat instance (flatCausality_le_iff, flatCausality_lt_iff)"},
+        {"paper": "Causality for structures whose singular points all lie on time-like lines (roadmap row)", "here": "proved for regular structures, every kappa <= 0 (regularCausality); I^pm_U(x) a neighbourhood of each of its regular points in EVERY structure with chords (lt_right_mem_nhds, lt_left_mem_nhds)", "note": "the singular points: stated with sorry in SingularCausalityOpen (lt_right_mem_nhds_of_line, lt_left_mem_nhds_of_line, timelikeCausality)"},
+        {"paper": "concatenation (roadmap row)", "here": "IsCurve.concat at a junction that is not a singular-line point, R G_kappa-invariant and transitive near the diagonal (IsLocTrans)", "note": "IsLocTrans proved at kappa = 0 (global transitivity); stated at kappa < 0 (Open)"},
+        {"paper": "affine reparametrisation (roadmap row)", "here": "IsCurve.comp_affine, every kappa, every R", "note": "sub-arcs s -> a + (b - a) s, 0 <= a < b <= 1"},
+        {"paper": "FutPast subset ETT (roadmap row)", "here": "IsCurve.curveOn: every FutPast R-curve inside W is a lean-causal Causal.CurveOn of W for the chain relations of R-curves; flat_causalCurveOn / flat_chronalCurveOn for Causality.CausalCurveOn / ChronalCurveOn", "note": "the converse (ETT CausalCurveOn => FutPast curve) not attempted"}
+      ],
+      "sorries": [
+        {"decl": "GX.isLocTrans_kle_of_neg / GX.isLocTrans_klt_of_neg (SingularCausalityOpen)", "obstruction": "reverse triangle inequality of AdS near the diagonal: from -1 < <a,b> <= 1, omega(a,b) >= 0 and the same for (b,c), three close points, deduce <a,c> <= 1, omega(a,c) >= 0 (strict for KLt); not formalized"},
+        {"decl": "GX.SingularChartStructure.lt_right_mem_nhds_of_line / lt_left_mem_nhds_of_line (SingularCausalityOpen)", "obstruction": "the last curve reaches the line point through FutPast's line clause in SOME local model; continuing it to nearby points needs the local futures of points of e(e(L)) near the line (FutPastLine's futIn_lineNbhd gives them at line points, kappa = -1, for the model's own curves) and their transfer to A needs germ independence of local models (FutPast SCOPE (b), T-bbs-vertex-germ-rigidity); at the apices HSFutPast SCOPE (b)"}
+      ],
+      "findings": [
+        "colI_v1.tex l.2266-2268 (« the usual notions of causality ... still hold ») is not a statement FutPast's curve notion satisfies as it stands for the single-curve relation: concatenating two curves at a point of a singular line requires the two halves to be read in ONE local model, i.e. the germ independence of the local models that FutPast leaves open (its SCOPE (b)). Transitivity of the causal relation is therefore obtained here by chains (a definitional choice), not by concatenation; where concatenation is available (junction regular or an interaction, R transitive near the diagonal) the two agree.",
+        "The roadmap row's route step (1) needs KLe kappa transitive near the diagonal of X_kappa; at kappa = 0 it is global (kle_zero_trans); at kappa = -1 it is the local reverse triangle inequality, not a consequence of the closed-form kle_neg_one_iff without a normal-neighbourhood argument (stated, Open).",
+        "Openness of I^pm_U at regular points needs no hypothesis on the singular set: it holds at every regular point of every singular kappa-structure, kappa <= 0 (lt_right_mem_nhds, lt_left_mem_nhds), so the roadmap's hypothesis « singular points all on time-like lines » is only about the singular points themselves."
+      ],
+      "questions": [
+        "Reading of record for x <=_U y (DEC-213 delegated, to be recorded as a DEC row): chains of FutPast causal curves inside U. Alternative: single curves (the roadmap's wording), transitive only once concatenation at singular-line junctions is proved (needs germ independence). The chain relation contains the single-curve one and equals it in the flat instance and whenever no point is a singular-line point.",
+        "Is a Causality wanted for kappa > 0 (de Sitter)? HasChords is proved only for kappa <= 0 (the BBS cases AdS and flat); the normalised-secant chord needs a different sign analysis at kappa > 0 (Lorentzian Gram plane)."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.flatCausality : Causal.Causality (kModel 0 2), on Achronal's GX.flatStructure (kappa = 0, empty singular set); non-trivial: GX.flatCausality_lt_flatPt ((1,0) << (1,e_t) in U = top)",
+    "GX.SingularChartStructure.regularCausality hκ hA for every regular singular kappa-structure with chords (every kappa <= 0 by hasChords_of_nonpos)",
+    "GX.exists_timelike_line_lt: in e(e(L)) for a time-like L (kappa = -1), two singular points x, y with precausality.lt top x y",
+    "GX.exists_hasTimelikeLines: e(e(L)) (time-like L, kappa = -1) satisfies HasTimelikeLines with non-empty singular set; GX.flatStructure_hasTimelikeLines (vacuous)",
+    "IsLocTrans 0 (KLe 0), IsLocTrans 0 (KLt 0) (isLocTrans_kle_zero, isLocTrans_klt_zero); HasChords 0, HasChords kappa for kappa < 0"
+  ],
+  "extra_decls": [
+    "GX.kForm_smul", "GX.kPolar_comb", "GX.kPolar_smul_smul", "GX.kForm_tangent", "GX.kSec", "GX.kSec_self", "GX.kForm_kSec", "GX.kForm_kSec_pos", "GX.kChord_mem", "GX.kChord_zero", "GX.kChord_one", "GX.continuous_kForm", "GX.continuousAt_kChord_diag",
+    "GX.mem_parWin_affine", "GX.affine_mem_Icc", "GX.affine_lt", "GX.concat_window_left", "GX.concat_window_right", "GX.concatPath_of_ge",
+    "GX.SingularChartStructure.LineClauseS", "GX.SingularChartStructure.isCurve_iff", "GX.SingularChartStructure.regClause_transfer", "GX.SingularChartStructure.lineClauseS_transfer",
+    "GX.SingularChartStructure.notMem_sing_of_mem_source", "GX.flatChord_val", "GX.dist_flatChord_le", "GX.continuous_flatChord", "GX.isCurve_flatChord"
+  ],
+  "kb_proposals": [
+    "The lean-causal Precausality of a singular kappa-structure is GX.SingularChartStructure.precausality (chains of FutPast curves, GX.curvePrecausality); its Causality for regular structures, kappa <= 0, is regularCausality (GXScaffold.BBS.SingularCausality).",
+    "To prove I^+_U(x) open from curves: cut the last curve of the chain before its end (IsCurve.comp_affine) and continue by a time-like chord in a chart (GX.HasChords; flatChord at kappa = 0, the normalised secant kChord at kappa < 0 with the Gram identity <v1,v2>^2 - F(v1)F(v2) = (<a,b>^2 - 1)(s2 - s1)^2).",
+    "Concatenating FutPast curves at a singular-line point needs germ independence of local models; use chains (Relation.TransGen of GX.CurveJoin) for transitivity, and GX.SingularChartStructure.transGen_curveJoin_iff where no point is a line point.",
+    "Smallness of a parametrised family over [0,1] near the diagonal: IsCompact.eventually_forall_of_forall_eventually (tube lemma) on isCompact_Icc, as in GX.hasChords_neg."
+  ],
+  "notes": "SingularCausality.lean is sorry-free and warningAsError-clean, ready to graduate as GX/BBS/SingularCausality.lean (rename the import lines GXScaffold.BBS.* -> none needed: it imports only strict GX.BBS.Achronal and GX.BBS.CausalFutPast). SingularCausalityOpen.lean must stay in the scaffold (4 tagged sorry); on graduation of the main file its import line becomes `import GX.BBS.SingularCausality`. No existing file edited except the two import lines appended to scaffold/GXScaffold.lean. lake build GXScaffold.BBS.SingularCausality and ...Open built only these two modules (no GX.* or mathlib rebuild). The definitional choice (chains) should become a DEC row under DEC-213."
+}

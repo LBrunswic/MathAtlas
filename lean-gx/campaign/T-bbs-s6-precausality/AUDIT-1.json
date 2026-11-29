@@ -1,0 +1,52 @@
+{
+  "target": "T-bbs-s6-precausality",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(none: prose of BBS § 6, colI_v1.tex l.2266-2268)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No label, nothing marked (correct: research prose). The row is reported 'partial', and the restrictions are disclosed in the checklist and in SCOPE (a)-(c): (i) x <=_U y is defined as a finite CHAIN of FutPast curves inside U (Relation.TransGen of CurveJoin), a definitional choice under DEC-213. The single-curve relation is contained in it (futIn_subset_Jplus) and equal to it when there is no singular-line point and R is G_kappa-invariant and locally transitive (transGen_curveJoin_iff), which is proved for the flat instance (flatCausality_le_iff/_lt_iff). (ii) The Causality is proved only for regular structures (sing = empty) with HasChords, so for every kappa <= 0. The singular-point case is stated in the Open file. (iii) IsCurve.concat excludes singular-line junctions and needs IsLocTrans, proved only at kappa = 0. Structures: curvePrecausality fills every field of Causal.Precausality by real proofs (mem_left/right from the curve endpoints, le_refl from constant curves via isCurve_const, trans by TransGen.trans, mono by restricting U). curveCausality adds le_of_lt (KLt.kle) and the two openness fields as hypotheses, discharged in regularCausality by lt_right_mem_nhds/lt_left_mem_nhds. The relations are not trivial. Related pair: flatCausality_lt_flatPt ((1,0) << (1,e_t)). Unrelated pairs, proved by the auditor's probe with standard axioms only: not flatCausality.lt top (flatPt (1,0)) (flatPt 0), not flatCausality.le top (flatPt (1,0)) (flatPt 0), and lt is irreflexive at every x. All three go through flatCausality_lt_iff/_le_iff and Achronal's flatTime_lt/flatTime_mono. Gram chord: I checked the algebra by hand. For v_i = (1-s_i)a + s_i b with F(a) = F(b) = 1 and P = <a,b>, F(v1)F(v2) - <v1,v2>^2 = (s2-s1)^2 (1-P^2) > 0 (the Gram determinant scales by det^2 of the change of basis, det = s2-s1), and omega(v1,v2) = (s2-s1) omega(a,b) > 0. Normalising by sqrt F > 0 preserves both, and klt_neg_iff (KLt iff P^2 < 1 and omega > 0, for kappa < 0, on X_kappa; the -1 < P conjunct follows from P^2 < 1) closes it. The kernel accepts it. Smallness comes from the tube lemma on [0,1] at the diagonal. Regular-point openness: lt_right_mem_nhds/lt_left_mem_nhds take only HasChords kappa and y not in A.sing, with no hidden hypothesis on the singular set. The chord is pulled back in the chart of the last curve, whose source avoids sing (notMem_sing_of_mem_source)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "SingularCausality.lean: `lake env lean -DwarningAsError=true` exit 0, 0 sorry (the 2 grep hits are docstring prose), no set_option. SingularCausalityOpen.lean: plain `lake env lean` exit 0, exactly 4 `declaration uses sorry` warnings (isLocTrans_kle_of_neg, isLocTrans_klt_of_neg, lt_right_mem_nhds_of_line, lt_left_mem_nhds_of_line), each tagged SORRY(T-bbs-s6-precausality) with its obstruction. #print axioms (probe written under the campaign directory, then deleted) on 25 declarations: all are [propext, Classical.choice, Quot.sound] except Open's timelikeCausality (adds sorryAx, as disclosed). Nothing strict imports the Open file: only scaffold/GXScaffold.lean does. Import gate (DEC-33): the main file imports only the strict GX.BBS.Achronal and GX.BBS.CausalFutPast. lean-causal arrives transitively through strict GX. There is no direct Causal.* import and no lean-causal edit. Provenance: Causal rev 51cbb00 and mathlib fabf563a match lake-manifest.json."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularCausality.lean:130",
+      "what": "The docstring of curvePrecausality says `x ≪_U y` is « the same for `Γle` ». The code uses Γlt.",
+      "fix": "Read « the same for `Γlt` »."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularCausality.lean:1001-1002,1050",
+      "what": "The docstrings of lt_right_mem_nhds / lt_left_mem_nhds say « (`κ = 0`, every singular structure) ». The statements hold for every κ with HasChords κ (so every κ ≤ 0), as the module docstring and the REPORT say. The docstrings understate the statements; they do not overstate them.",
+      "fix": "Replace `κ = 0` by « every κ with chords (`HasChords κ`) »."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularCausality.lean:8,10,15",
+      "what": "The source lines are cited as l.2264–2266 (and l.2263–2266). In papers/bbs/legacy/labeled/colI_v1.tex the quoted sentence is at l.2266–2268. REPORT.json repeats l.2264–2266.",
+      "fix": "Cite l.2266–2268."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularCausalityOpen.lean:50-56,60-66",
+      "what": "lt_right_mem_nhds_of_line / lt_left_mem_nhds_of_line are titled « points on a time-like singular line », but the hypothesis hyl asks only that y lie in the source of some local-model isomorphism with a time-like link. y need not be singular. The statement is therefore broader than its title: still a plausible sorry (at regular points it follows from the proved lt_right_mem_nhds), and harmless.",
+      "fix": "Either add `y ∈ A.sing` to the hypotheses or retitle the statements."
+    },
+    {
+      "severity": "minor",
+      "where": "git status (scope)",
+      "what": "Scope is clean for this target. The tracked diff of scaffold/GXScaffold.lean adds exactly the two import lines, and the target's untracked files are the two SingularCausality*.lean and the campaign directory. The other dirty paths (roadmap/roadmap.toml, the papers/*/certificate/restatements.toml and RESTATED.md files, CHECK-*.json, and the CTCOnlyIf / VertexGermRigidity scaffold files) belong to other loops and closers and were dirty before this audit. They are not attributed to this closer. Recorded for information only.",
+      "fix": "None for this target."
+    }
+  ],
+  "graduation": "SingularCausality.lean is sorry-free, warningAsError-clean, uses standard axioms only and imports only strict GX. It is fit to graduate to GX/BBS/SingularCausality.lean, after which the Open file's import becomes `import GX.BBS.SingularCausality`. The DEC-213 chain reading should be recorded as a DEC row, as the REPORT asks."
+}
