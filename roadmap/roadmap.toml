@@ -2651,13 +2651,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbsprop:classising"]
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 9
 depends = ["T-bbs-ctc-if", "T-bbs-futpast-line-points"]
-evidence = "Paper, l.1059–1062: « Points in Misner singularities have no future, and no past. Besides, any neighborhood of such a point contains closed time-like curves (CTC in short). » CTCVertex.lean SCOPE (c): « CTCs at points of a Misner line other than the vertex (the centring translation centrePH of SingularLines does not carry curves yet, FutPast SCOPE (c)) » are not there. FutPastLine.lean (e8f65690) now carries them: « the translation trPH sends a curve of e(𝔢(L)) in its source to a curve (GX.GammaLinkCircle.DevData.IsCurve.trMap, the line clause included) », and « an isomorphism carries the regular clause (IsIso.regClause), the curves of § 3.6 (IsIso.isCurve) ». FutPastLine's bbsprop:classising row: « the CTCs of l.1059 are not here ». Split off T-bbs-ctc 2026-11-29 (planner), which named this piece « (3) the CTCs near every point of a Misner line, l.1059–1063 ». Route: (1) at the vertex, GX.GammaLinkCircle.DevData.ctc_near_vertex_of_misner (CTCVertex: a CTC in every neighbourhood of the vertex, every κ); (2) at singLine L s, pull a CTC near the vertex back through centrePH κ s (the centring translation, centrePH_spec) with IsCurve.trMap, inside lineNbhd κ s ε (a neighbourhood basis at the point: exists_lineNbhd_subset); closedness (γ 0 = γ 1, non-constant on [0, 1]: IsClosedCurve) is kept by a homeomorphism; (3) in a singular κ-spacetime M, for a local model φ at x (IsSingLinePointVia; SingularChartStructure.IsIso.symm), a CTC of the model inside φ.target ∩ φ(U) maps to a CTC of M inside U by IsIso.isCurve; (4) « no future, no past » in M at such a point: FutPastLine's exists_misner_line_futpast (model) moved through IsIso.image_futIn. No reading to take: the CTC notion is CTCVertex's (DEC-256 (b)), the local futures FutPastLine's (DEC-256 (a)). Instance: GX.exists_misner_ctc_near_vertex's circle, at a point s ≠ 0 of its line (singLine_notMem_O: not the vertex). Writes: one new strict file lean-gx/GX/BBS/CTCMisnerLine.lean importing GX.BBS.CTCVertex and GX.BBS.FutPastLine. bbsprop:classising stays partial (T-bbs-futpast-converse; « bounded by light-like geodesics » and the annulus × ℝ of l.1049–1052)."
+evidence = "CTCs and CCCs of M in every neighbourhood of every Misner singular-line point, any M, every kappa (exists_closedCurve_of_misner); no future/no past in the model and through the Misner model (DEC-262 (d)); for M curves of record one tagged sorry in scaffold CTCMisnerLineOpen; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "bcd2d944"
 
 [[target]]
 id = "T-bbs-ctc-singular"
@@ -2957,13 +2958,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 9
 depends = ["T-bbs-kappa-model"]
-evidence = "Paper, l.413–418: « The geodesics of AdS_{3,+} are the intersections between projective lines of ℝP³ and the interior of Q. [...] Similarly, totally geodesic planes are projections of 3-planes in ℝ^{2,2}. » l.448–453: « One needs also to consider the universal covering ũAdS₃. [...] it is also advisable to consider it as the union of an infinite sequence (𝒜_n) of affine charts. » The T-bbs-ads-models evidence (2026-11-29): the BTZ-like rows « need the global geometry of X₋₁ (space-like geodesics, the conjugate geodesic c₊, totally geodesic planes, l.414–470), beyond the chart at p₀ that T-bbs-kappa-model builds ». No row is its own (background prose, no label). Planned: the universal cover ũAdS₃ is not in the library and its construction (a covering of X₋₁, or the conformal model 𝔻² × ℝ) is a design choice for the master under DEC-213 (definitional) before a closer is dispatched. Made ready 2026-11-29 (planner), split: the cover here, the projective geometry (geodesics and planes as lines and planes of ℝP³, l.413–418) in T-bbs-ads-geodesics. Paper, l.446–448: « One needs also to consider the universal covering ũAdS₃. It is conformally isometric to 𝔻² × ℝ equipped with the metric ds²₀ − dt². » l.457–464: the points conjugate to p are « precisely the centers of the 𝒜_n », and « The center of 𝒜_1 is the first conjugate point p⁺ of p in the future. » Reading to take (DEC-213, definitional and factorisation; for the master to record): ũAdS₃ is ℝ × ℝ² with the covering map π above onto X₋₁ = kModel (−1) 2 (KappaModel: kForm (−1) (x₀, w) = x₀² − minkQ w = 1, so (x₀, w₀) is the time-like plane and x₀² + w₀² = 1 + |y|²), and its (G₋₁, X₋₁)-structure is the pull-back by π (gx Structure/Developing: pullbackChartedSpace; π is then its developing map, and every deck transformation is a (G, X)-morphism, isGXMorphism_of_comp_eq_pullback). The conformal model 𝔻² × ℝ of l.447 is the same space (y ↦ y/(1 + √(1 + |y|²)) onto the open disc), recorded beside it with that map; the paper's AdS₃ is projective (« every 2-plane containing p contains also −p », l.454–456), the library's X₋₁ is the quadric: both have this universal cover, and the affine charts of the projective model lift as 𝒜_n. Grounds: one (G, X)-structure pulled back by a covering is the mechanism the library already has for developing maps (factorisation), so the cut-and-paste constructions of § 3.7 live in a (G₋₁, X₋₁)-manifold like every other singular κ-structure; the explicit θ gives the time order of the 𝒜_n (l.450–451, « every term lying in the future of the previous one ») as a time function, which the BTZ-like rows need. Route: IsCoveringMap π from the periodic cover ℝ → S¹ times the identity of ℝ² (mathlib's IsCoveringMap); ℝ × ℝ² is contractible, hence simply connected; θ is non-decreasing along KLe (−1) chords read through π (the time-like plane (x₀, w₀) rotates positively along future causal vectors: kle_neg_one_iff's area form ω ≥ 0); the instance: the radial time-like geodesic of p₀ lifts to θ ↦ (θ, 0), meeting the centre of every 𝒜_n. Writes: one new strict file lean-gx/GX/BBS/AdSCover.lean importing GX.BBS.KappaVertex and GX.Structure.Developing. No label is marked (background prose, l.395–470)."
+evidence = "universal cover of AdS, every d (DEC-259 (d)): covering map, pulled-back structure, deck group Z, charts A_n ordered by causal curves, conjugate points at the base point; conformal model a homeomorphism (DEC-262); l.452-455 and l.466-470 not formalized; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "1be1f9d9"
 
 [[target]]
 id = "T-bbs-ads-geodesics"

@@ -1574,3 +1574,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 00602fcf 97b2c86c 56e1dd82 be40a3b6 (ledgers)
 - wall time: 08:49–09:50; agents in parallel: 3
 - next: T-bbs-ctc-misner-line, T-bbs-ads-global (two BBS closers ready); planner after
+
+## 2026-11-29 10:20 · wave of 2 · T-bbs-ctc-misner-line, T-bbs-ads-global
+- T-bbs-ctc-misner-line: CTCs near every Misner point of any singular κ-spacetime, every κ; « no future, no past » in the model and through the Misner model (DEC-262 (d)), for M's curves of record one tagged sorry (scaffold CTCMisnerLineOpen); bbsprop:classising partial; audit minor (fixed)
+- T-bbs-ads-global: ũAdS in every dimension (DEC-259 (d)): covering, deck ℤ, charts 𝒜_n ordered by causal curves, conjugate points at p̃₀; research, no label; audit minor (fixed)
+- delegated DEC-262; lean-gx: 133 strict files, scaffold 11 tagged sorrys in 7 files; no name clash (scanned before the build)
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: bcd2d944 1be1f9d9 1185b7d1 (ledgers)
+- wall time: 09:43–10:20; agents in parallel: 2
+- next: no BBS closer ready: the planner (rule 2), BBS focus (futpast-converse now on germ rigidity, s6-closure-lemma/-stable/-cauchy on s6-precausality, ads-geodesics, ctc-singular, vertex-germ-rigidity-lightlike)
