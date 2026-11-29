@@ -1,0 +1,176 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ads-geodesics",
+ "files": [
+  "scaffold/GXScaffold/BBS/AdSGeodesics.lean"
+ ],
+ "import_lines": [
+  "scaffold/GXScaffold.lean: import GXScaffold.BBS.AdSGeodesics (line 15)"
+ ],
+ "builds": true,
+ "warningAsError": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "(none: background prose colI_v1.tex l.414-424, kind research)",
+   "tex_lines": [
+    414,
+    424
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.kSection",
+    "GX.IsKGeodesic",
+    "GX.IsKTotGeodPlane",
+    "GX.IsKSpacelikePlane",
+    "GX.IsKTimelikePlane",
+    "GX.IsKDegenerate",
+    "GX.kTangentAt",
+    "GX.kPlane_type_iff",
+    "GX.kPlane_trichotomy",
+    "GX.kSection_eq_conic",
+    "GX.exists_kForm_pos_of_mem_kSection",
+    "GX.IsKSpacelikeTGPlane",
+    "GX.IsKTimelikeTGPlane",
+    "GX.kTGPlane_type_iff",
+    "GX.kTGPlane_trichotomy",
+    "GX.kSection_span_subset",
+    "GX.kSpan",
+    "GX.exists_eq_kSpan",
+    "GX.kExp_mem_kSection_kSpan",
+    "GX.kSection_kSpan",
+    "GX.kSection_kSpan_eq_range_iff",
+    "GX.kSpan_type_iff",
+    "GX.isKGeodesic_iff_kGeod",
+    "GX.kSection_kSpan_eq_range_kGeod",
+    "GX.kPerp",
+    "GX.nondegenerate_kPolarBil",
+    "GX.finrank_kPerp",
+    "GX.kPerp_kPerp",
+    "GX.kPolar_eq_zero_of_mem_kSection_kPerp",
+    "GX.inf_kPerp_eq_bot",
+    "GX.isKSpacelikePlane_kPerp",
+    "GX.kSection_kPerp_eq",
+    "GX.isKGeodesic_kPerp",
+    "GX.exists_adsLift",
+    "GX.adsLift_kRotElt_iff",
+    "GX.adsInst_spacelike",
+    "GX.adsInst_timelike",
+    "GX.adsInst_lightlike",
+    "GX.adsInst_spacelikeTG",
+    "GX.adsInst_timelikeTG"
+   ],
+   "hypotheses": [
+    {
+     "paper": "geodesics of AdS_{3,+} = projective lines meeting the interior of Q (l.414)",
+     "here": "reading",
+     "note": "DEC-263 (b), DEC-262 (a): non-empty sections of the quadric kModel (-1) d by 2-planes through 0 (IsKGeodesic), every d; a space-like or light-like section is two antipodal curves (kSection_kSpan), one geodesic of AdS_{3,+}"
+    },
+    {
+     "paper": "type of P: space-like / light-like (q_{2,2} degenerate) / time-like (contains a time-like direction) (l.415-419)",
+     "here": "reading",
+     "note": "read off F_{-1} = -q_{2,2} on P: indefinite / degenerate / positive definite; equivalent to the sign of kMetric on the tangent P ∩ p^⊥ (kPlane_type_iff), exactly one (kPlane_trichotomy); every kappa < 0"
+    },
+    {
+     "paper": "totally geodesic planes = 3-planes, space-like, light-like or time-like (l.420-421)",
+     "here": "carried",
+     "note": "IsKTotGeodPlane; types IsKSpacelikeTGPlane (every geodesic in it space-like), IsKTimelikeTGPlane (contains a time-like geodesic), IsKDegenerate; kTGPlane_trichotomy holds for every subspace meeting X_kappa (no dimension hypothesis); kTGPlane_type_iff: Riemannian / Lorentzian induced metric at any point"
+    },
+    {
+     "paper": "space-like planes isometric to H^2 (Klein model), time-like ones to AdS_2 (l.421-424)",
+     "here": "not formalized",
+     "note": "no metric object (DEC-262 (b)); only the Riemannian / Lorentzian character"
+    },
+    {
+     "paper": "the conjugate c_+ of a space-like geodesic c (l.1366-1384)",
+     "here": "reading",
+     "note": "c_+ = X ∩ P^⊥ (kPerp, B_kappa-orthogonal); P^⊥ space-like for d >= 2, a space-like geodesic at d = 2, every point orthogonal to every point of c, and c_+ = {q ∈ X : q ⊥ c} (kSection_kPerp_eq); (P^⊥)^⊥ = P"
+    },
+    {
+     "paper": "lifts of the isometries to uAdS (target)",
+     "here": "carried",
+     "note": "exists_adsLift: every g ∈ kGroup (-1) d lifts to a homeomorphism, a (G,X)-morphism, unique up to adsDeck n (unique n); lifts of kRotElt α are exactly adsRotLift (α + 2πn)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "colI_v1.tex l.415-419: the printed types of the 2-plane P are imprecise as written. No 2-plane meeting AdS is q_{2,2}-space-like (it contains the point p, q_{2,2}(p) = -1), and every one « contains a time-like direction » (p itself), so read literally every geodesic would be time-like and none space-like. Lean: GX.exists_kForm_pos_of_mem_kSection (every subspace meeting X_kappa contains a vector with F_kappa > 0, i.e. q_{2,2} < 0, and is never q_{2,2}-positive-definite). The intended reading, proved here, is the type of the restriction: q_{2,2}|P of signature (1,1) (indefinite) for space-like, negative definite (F positive definite) for time-like, degenerate for light-like (GX.kPlane_type_iff, GX.kPlane_trichotomy). Imprecise, not refuted; no not_ declaration.",
+    "colI_v1.tex l.414 (reading DEC-262 (a)): in the quadric X_{-1}, the section of a space-like or light-like 2-plane through p0 is the exponential curve s -> exp(sσ) together with its antipode (two components), and it is the exponential curve alone exactly when σ is time-like (GX.kSection_kSpan, GX.kSection_kSpan_eq_range_iff). The paper's geodesics live in the projective AdS_{3,+}, where the two components are one geodesic: no defect, a remark for whoever states § 3.7 in the quadric.",
+    "The three-way classification of totally geodesic planes (l.420-421) needs no dimension hypothesis: GX.kTGPlane_trichotomy holds for every linear subspace meeting X_kappa, kappa < 0, every d."
+   ],
+   "questions": [
+    "Causal type of a 3-plane (l.420-421): the paper does not define it. Reading taken: space-like = every geodesic it contains is space-like, time-like = it contains a time-like geodesic, light-like = B_kappa degenerate on it; each is shown equivalent to a pointwise statement on the tangent H ∩ p^⊥ (kTGPlane_type_iff), and exactly one holds. For the master to record beside DEC-263 (b).",
+    "The conjugate c_+ (used l.1366-1384, defined earlier in the tachyon description): reading taken c_+ = X ∩ P^⊥ with P^⊥ the q_{2,2}-orthogonal (equal to the F_{-1}-orthogonal). In the quadric X ∩ P^⊥ again has two antipodal components; which one is c_+ in uAdS is left to T-bbs-ads-btz-lines."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.adsInst_spacelike (d = 2, kappa = -1): c = X ∩ span(p0, (0,(0,e1))) is the hyperbola x0^2 - y1^2 = 1, a space-like geodesic; kPerp (-1) of its plane is exactly span((0,(1,0)), (0,(0,e2))), whose section is the hyperbola t^2 - y2^2 = 1; p0 ∈ c, (0,(1,0)) ∈ c_+, every point of c orthogonal to every point of c_+",
+  "GX.adsInst_timelike: span(p0, (0,(1,0))) is time-like (F positive definite) and its section is range (kGeod (1,0))",
+  "GX.adsInst_lightlike: span(p0, (0,(1,e1))) is degenerate, a light-like geodesic",
+  "GX.adsInst_spacelikeTG: X ∩ p0^⊥ = X ∩ {x0 = 0} is a space-like totally geodesic plane (the plane separating the affine charts A_n of AdSCover)",
+  "GX.adsInst_timelikeTG: X ∩ {y2 = 0} is a time-like totally geodesic plane containing kGeod (1,0)"
+ ],
+ "extra_decls": [
+  "GX.kPolarBil",
+  "GX.kForm_add_eq",
+  "GX.kForm_smul_eq",
+  "GX.kForm_comb",
+  "GX.kPolar_lin_left",
+  "GX.kPolar_lin_right",
+  "GX.kForm_zero_eq",
+  "GX.ne_zero_of_kForm_eq_one",
+  "GX.kMetric_sign",
+  "GX.mem_kTangentAt",
+  "GX.sub_mem_kTangentAt",
+  "GX.finrank_kTangentAt",
+  "GX.exists_smul_of_mem_kTangentAt",
+  "GX.exists_comb_of_mem",
+  "GX.exists_ne_zero_mem_kTangentAt",
+  "GX.finrank_kAmb",
+  "GX.kAmb_ext",
+  "GX.exists_ne_zero_mem_inf",
+  "GX.finrank_le_of_kForm_nonpos",
+  "GX.finrank_le_two_of_kForm_nonneg",
+  "GX.exists_ne_zero_mem_kPolar_ker",
+  "GX.finrank_sup_span_singleton",
+  "GX.mem_sup_span_singleton",
+  "GX.kForm_add_smul_of_orth",
+  "GX.finrank_span_pair_of_orth",
+  "GX.mem_kTangentAt_span_pair",
+  "GX.kBase_mem_kSection_span",
+  "GX.span_pair_le",
+  "GX.smul_mem_kSection_of_pos",
+  "GX.kMetric_zero",
+  "GX.mem_kSpan",
+  "GX.neg_mem_kSection",
+  "GX.kBase_mem_kSection_kSpan",
+  "GX.kForm_pair",
+  "GX.exists_kExp_of_pos",
+  "GX.exists_kExp_of_nonpos",
+  "GX.one_le_kC_of_nonpos",
+  "GX.finrank_kSpan",
+  "GX.mem_kPerp",
+  "GX.eq_zero_of_kPolar_eq_zero",
+  "GX.isRefl_kPolarBil",
+  "GX.exists_adsLift_cont",
+  "GX.eSp",
+  "GX.adsInstP",
+  "GX.adsInstPerp",
+  "GX.adsInstH0",
+  "GX.adsInstH1"
+ ],
+ "kb_proposals": [
+  "Geodesics / totally geodesic planes of X_kappa are GX.kSection kappa P (IsKGeodesic, IsKTotGeodPlane); their type is read off kForm on P (IsKSpacelikePlane = indefinite, IsKTimelikePlane = positive definite, IsKDegenerate) or equivalently off the tangent P ⊓ ker (kPolarBil kappa d p) (GX.kPlane_type_iff, GX.kTGPlane_type_iff); the B_kappa-orthogonal is GX.kPerp (mathlib BilinForm.orthogonal of GX.kPolarBil).",
+  "Sylvester bounds for kForm kappa (kappa < 0, signature (2, d)): GX.finrank_le_of_kForm_nonpos (<= d), GX.finrank_le_two_of_kForm_nonneg (<= 2); with GX.finrank_sup_span_singleton they give every index argument (e.g. P^⊥ of a space-like plane is space-like) without diagonalising.",
+  "Lifts of g ∈ G_{-1} to AdSCover: GX.exists_adsLift (homeomorphism, (G,X)-morphism, unique up to adsDeck n) via mathlib IsCoveringMap.existsUnique_continuousMap_lifts on the simply connected cover; developing_theorem_of_simplyConnected is unusable there (no IsAnalyticAction for kGroup, kb/0379).",
+  "The points of span(p0, (0,σ)) on X_kappa are ±exp_kappa(sσ) for every kappa and σ (GX.kSection_kSpan); the parametrisations are GX.exists_kExp_of_pos (Complex.arg) and GX.exists_kExp_of_nonpos (Real.arsinh), from kExp_smul, kC_mul_sq_of_pos/neg, kJac_of_pos/neg."
+ ],
+ "notes": "Sorry-free, standard axioms, passes lake env lean -DwarningAsError=true and lake build GXScaffold.BBS.AdSGeodesics (only this module rebuilt). Imports the strict GX.BBS.AdSCover only; sets no linter option; no name clash with GX/ or the scaffold (checked, including the two sibling closers' files present now). Ready to graduate to GX/BBS/AdSGeodesics.lean (change the import line accordingly). Everything is stated for every d and, where it holds, every kappa < 0 (or every kappa: kSection_kSpan, kExp_mem_kSection_kSpan); kappa = -1 only for kGeod and the lifts. No label marked (research target, readings DEC-263 (b), DEC-262 (a))."
+}

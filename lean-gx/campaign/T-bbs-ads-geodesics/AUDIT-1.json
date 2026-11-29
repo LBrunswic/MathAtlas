@@ -1,0 +1,35 @@
+{
+  "target": "T-bbs-ads-geodesics",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(none: research target, colI_v1.tex l.414-424 and l.1366-1384, readings DEC-263 (b), DEC-262 (a))",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No label is marked (the bold items in the docstring are declaration names, as in GX/BBS/AdSCover.lean); the REPORT row is partial and SCOPE (a)-(c) discloses the quadric reading, the unformalized metric statements l.421-439 and the lifting route. Conventions checked against KappaModel: kForm k p = p0^2 + k*minkQ(p_w), minkQ = -t^2 + |y|^2, so at k = -1 kForm = -q_{2,2} with q_{2,2} = -x0^2 - t^2 + |y|^2 and kModel (-1) = {q_{2,2} = -1}, the paper's AdS_3 (l.382-384); kMetric = kForm/k for k < 0, = q at k = -1. (1) FINDING l.415-419 verified by hand: a 2-plane P meeting AdS contains p with q_{2,2}(p) = -1, so q_{2,2}|P is never positive definite (no plane is literally space-like) and every P 'contains a time-like direction' (p); the literal reading would make every geodesic time-like. exists_kForm_pos_of_mem_kSection states exactly this, for every subspace and every k; it is worded imprecise, not refuted, and no not_ declaration exists. The reading taken (q|P of signature (1,1) / negative definite / degenerate) is the standard one and is shown equivalent to the sign of the tangent's metric (kPlane_type_iff). (2) TRICHOTOMIES: kPlane_trichotomy (finrank 2, meets X_k, k < 0) and kTGPlane_trichotomy (any subspace meeting X_k, no dimension hypothesis) both state existence of one type and pairwise exclusion; the definitions are non-vacuous (IsKTimelikeTGPlane asks a positive definite 2-plane, which automatically meets X_k; IsKSpacelikeTGPlane quantifies over 2-planes meeting X_k and is paired with the non-emptiness hypothesis). kTGPlane_type_iff's time-like side (a negative tangent value) is indeed Lorentzian: a negative definite 2-dim tangent would give, with p, a 3-dim F-positive subspace, excluded by the Sylvester bound. (3) SYLVESTER BOUNDS: finrank_le_of_kForm_nonpos (<= d) and finrank_le_two_of_kForm_nonneg (<= 2) are correct for signature (2, d) of F_k, k < 0 (positive on (x0, t), negative on y), proved by intersecting with the kernel of the projection to y, resp. to (x0, t). (4) CONSISTENCY with kExp: kSection_kSpan (every k, every sigma) and kSection_kSpan_eq_range_iff (curve alone iff sigma time-like, k < 0) match the geometry (time-like geodesics close up, space-like and light-like sections have two antipodal branches). (5) c+ = X ∩ P^perp: kPerp is mathlib's BilinForm.orthogonal of a nondegenerate reflexive form, finrank and double orthogonal correct for k != 0; isKSpacelikePlane_kPerp (d >= 2) and isKGeodesic_kPerp (d = 2) correct. (6) LIFTS: exists_adsLift_cont applies IsCoveringMap.existsUnique_continuousMap_lifts to g ∘ π on the simply connected AdSCover; the inverse lift and IsCoveringMap.eq_of_comp_eq give a homeomorphism; uniqueness 'every continuous lift is φ ∘ adsDeck n for a unique n' follows from existsUnique_adsDeck applied to ψ⁻¹ ∘ ψ'; this is uniqueness up to the deck group (Z), as stated. adsLift_kRotElt_iff (lifts of kRotElt α are exactly adsRotLift (α + 2πn)) is correct and stronger than the roadmap's 'the lift is adsRotLift α'. The roadmap asked for the developing theorem; the substitution is disclosed in SCOPE (c) and changes no statement. (7) INSTANCES genuine: adsInst_spacelike computes the section x0^2 - y1^2 = 1, kPerp exactly span((0,(1,0)),(0,(0,e2))) with section t^2 - y2^2 = 1, both non-empty with explicit points; adsInst_timelike, adsInst_lightlike, adsInst_spacelikeTG (finrank 3, explicit point, Riemannian tangent), adsInst_timelikeTG (finrank 3, contains the time-like kSpan) are concrete."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSGeodesics.lean (from lean-gx/): exit 0, no output. The only 'sorry' in the file is the docstring sentence l.19. No set_option. Probe campaign/T-bbs-ads-geodesics/AxiomProbe.lean with #print axioms on all 85 GX.* names in REPORT.json: all 85 depend on exactly [propext, Classical.choice, Quot.sound]; probe deleted. lake build not rerun (per dispatch); the closer's olean (11:36:35) postdates the source (11:36:01)."
+  },
+  "scope": "git status: the target's paths are the untracked scaffold/GXScaffold/BBS/AdSGeodesics.lean, the campaign directory, and one import line in scaffold/GXScaffold.lean (line 15; the neighbouring SingularLinesTypeSemisimple import belongs to the sibling closer). Other modified paths (restatements registers, roadmap.toml, SingularLinesTypeOpen.lean, TimelikeCausality.lean) belong to other loops/closers and are not attributable to this target.",
+  "name_clashes": "None: each of the 87 top-level declarations of the file was grepped as a definition (with or without the GX. prefix) in lean-gx/GX and lean-gx/scaffold (including the sibling closers' files present now); no hit outside AdSGeodesics.lean.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/AdSGeodesics.lean:781-783",
+      "what": "The docstring of isKGeodesic_iff_kGeod says the geodesic through p0 'is kGeod σ (ℝ) alone iff σ is time-like', but the theorem's statement carries only the first iff (geodesic through p0 <-> range kGeod σ ∪ -range kGeod σ). The second claim is true and proved, but elsewhere (kSection_kSpan_eq_range_iff at κ = -1; kSection_kSpan_eq_range_kGeod gives one direction).",
+      "fix": "Point the docstring's second clause at kSection_kSpan_eq_range_iff / kSection_kSpan_eq_range_kGeod, or add the conjunct to the statement."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/AdSGeodesics.lean:336",
+      "what": "The finding theorem's docstring calls the printed parenthesis 'vacuous' while the REPORT and the checklist call l.415-419 'imprecise'. Both are accurate (the literal criterion is satisfied by every plane, so it distinguishes nothing), and neither says refuted; noted only so that restate.py triage sees one wording.",
+      "fix": "Optional: 'imprecise as printed (the criterion is satisfied by every plane meeting AdS)'."
+    }
+  ]
+}
