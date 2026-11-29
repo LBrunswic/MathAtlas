@@ -1643,3 +1643,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - planned: T-bbs-s6-ghnongh
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-futpast-converse, T-bbs-s6-stable-defs, T-bbs-s6-cauchy-defs
+
+## 2026-11-29 13:30 · wave of 3 · T-bbs-futpast-converse, T-bbs-s6-stable-defs, T-bbs-s6-cauchy-defs
+- T-bbs-futpast-converse: germ independence and the converse of the local futures with no hypothesis (DEC-269 (b)); bbsprop:classising partial (link half); audit minor (fixed)
+- T-bbs-s6-stable-defs: bbsdef:two_lorentzian_metrics_same and bbsdef:lorentzian_metric_stably_causal marked (DEC-259 (c)); bbsthm:stabletime the named input BEE96StableTime, unmarked; warning (audit): the relational domination is strictly weaker than the tangent one, so BEE96StableTime may claim more than [BEE96]; T-bbs-s6-stable must restrict its witness (smooth metrics, tangent domination) or take a ruling before assuming it; audit minor (fixed)
+- T-bbs-s6-cauchy-defs: bbsdef:space_like_surface_cauchy_surface and bbsdef:singular_ads_spacetime_globally marked (DEC-269 (a)); audit clean
+- bbs ledger: 31 Lean-stated (was 27); lean-gx: 146 strict files, scaffold 7 tagged sorrys in 5 files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: edae1595 98c5a50a 079efd84 2f301519 (ledgers)
+- wall time: 12:57–13:30; agents in parallel: 3
+- next: T-bbs-link-determines-converse, T-bbs-interaction-clause (ready); planner after
