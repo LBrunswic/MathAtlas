@@ -301,3 +301,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0291](entries/0291-the-arcs-of-i-on-p-without-a-holonomy.md) | pattern | The arcs of i± on ℝP̃¹ without a holonomy |
 | [0292](entries/0292-a-lift-g-g-with-a-fixed-point-fixes-the.md) | pattern | A lift g ∈ G̃ with a fixed point fixes the lift of every direction its Γ_p-element fixes |
 | [0293](entries/0293-to-get-a-lifted-pair-along-given-develop.md) | pattern | To get a lifted pair along given developing data in the orientation you need, reverse the  |
+| [0294](entries/0294-two-developing-data-of-one-gamma-p-l-p-c.md) | pattern | Two developing data of one (Gamma_p, l(p))-circle |
+| [0295](entries/0295-the-existential-over-devdata-in-issingul.md) | pattern | The existential over DevData in IsSingularHSSurface and IsApexLink can be made universal |
+| [0296](entries/0296-for-an-angle-in-the-closed-upper-half-pl.md) | pattern | For an angle in the closed upper half-plane use GX.upAngle (arccos of X / sqrt(X^2+Y^2)) |
+| [0297](entries/0297-a-continuous-1-periodic-function-descend.md) | pattern | A continuous 1-periodic function descends along a periodic covering |
+| [0298](entries/0298-pitfall.md) | pattern | Pitfall |
+| [0299](entries/0299-the-developed-image-of-an-h-equivariant.md) | pattern | The developed image of an h-equivariant lift D  |
+| [0300](entries/0300-rp1-circles-are-classified-by-their-lift.md) | pattern | RP1-circles are classified by their lifted holonomy |
+| [0301](entries/0301-no-gx-dsannulus-with-theta-2pi-exists-in.md) | pattern | No GX.DSAnnulus with Theta != 2pi exists in the library |

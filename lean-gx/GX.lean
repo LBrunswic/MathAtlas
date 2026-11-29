@@ -106,5 +106,6 @@ import GX.BBS.HSPositiveMass
 import GX.BBS.IPmRulings
 import GX.BBS.KappaModel
 import GX.BBS.HSFutPast
+import GX.BBS.SuspIndependence
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

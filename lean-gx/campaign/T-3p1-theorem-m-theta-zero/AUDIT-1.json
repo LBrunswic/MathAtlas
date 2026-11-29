@@ -1,0 +1,34 @@
+{
+  "target": "T-3p1-theorem-m-theta-zero",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:causally_regular_hs_sphere_containing",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked (docstring l.14 has no bold label) and REPORT status partial, which is correct. Lean vs paper l.3013-3016: the setting is weakened to any GX.DSAnnulus with hreg; the HS-sphere-to-annulus bridge is not formalized; the 'induced by iota'_L' clause is not claimed. All three are disclosed in the checklist, in SCOPE (a)/(c) and in the REPORT hypotheses. Against DEC-220 (a)/(c): remark_projIso_of_regular (a projective iso C- ~ C+ with projective inverse), hasRealAngle_iff_of_regular, hasDegree_iff_of_regular, hasLiftedHolonomy_iff_of_regular and remark_theta_zero are stated for every DSAnnulus and every Theta. The only hypothesis is hreg (plus hθ for the Theta = 0 corollary). IsIotaPrime does not enter: checked by reading the statements and the proof path, remark_projIso_of_regular -> exists_isDevelopment -> IsDevelopment.exists_projIso -> exists_gTilde_of_holonomy -> exists_projIso_of_equivariant. exists_projIso_of_equivariant (l.506) is true and not vacuous. Its hypotheses are two RP1-circles and h-equivariant continuous lifts for one h. They are instantiated by the parabolic instance directly, and by the hyperbolic instance through _inv, which feeds D2 o neg as an h-equivariant lift. HasLiftedHolonomy (GX/BBS/RP1Circles.lean:1436) requires StrictMono D, so it is the canonical-orientation notion, and it is invariant under projective isomorphism (hasLiftedHolonomy_iff_of_isGXMorphism, TheoremMTheta l.139). Finding 2 therefore follows from the iso, and it is mathematically right: with no fixed point, or with h parabolic, a decreasing equivariant lift is impossible because h moves every component of R minus Fix(h) the same way; with h hyperbolic, R(pi) conjugates f0 to f0^-1. It refines DEC-220 (c) rather than refuting it: the annulus parametrisations rMinus/rPlus can still give h and h^-1, but the parametrisation-free class coincides."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "From lean-gx/: `taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/ThetaZero.lean` exits 0 with no output. No set_option, axiom, admit or native_decide in the file. The axiom probe was a copy of the file with #print axioms for 17 declarations appended (the 6 label decls, exists_projIso_of_equivariant/_conj/_of_hasLiftedHolonomy(_inv), the three instances, exists_conj_uIcc, mem_range_iff_of_equivariant, fixed_iff_of_slDiag, rot_pi_conj_slDiag). It was elaborated with lake env lean and then deleted. Every declaration gives [propext, Classical.choice, Quot.sound]. No lake build was run, as the dispatch constraint requires."
+  },
+  "scope": "git diff HEAD on lean-gx/scaffold/GXScaffold/Interaction/, GX/ and lakefile.toml is empty, so TheoremMTheta is unedited. In lean-gx the changes are scaffold/GXScaffold.lean (+2 import lines: SuspIndependence belongs to the other closer, ThetaZero to this one), the untracked scaffold/GXScaffold/BBS/ (ThetaZero.lean is this target's; SuspIndependence.lean is T-bbs-susp-independence's) and the two campaign directories. The other modified files in the hub (papers/*/certificate/restat*, roadmap.toml status ready -> active) belong to other loops and to the dispatcher, not to this closer.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/ThetaZero.lean:670 (remark_theta_zero); SCOPE (b) l.78-84",
+      "what": "No Lean term witnesses the hypotheses of the Theta = 0 corollary. There is no GX.DSAnnulus with HasRealAngle cMinus 0, so remark_theta_zero, and the Theta = 0 case of remark_projIso_of_regular, are not shown non-vacuous at the annulus level. The roadmap block's instance (an annulus with parabolic C+- and one with hyperbolic C+- of degree 0, 'the funnel of Lemma F') is not built either. Mitigations: the gap is disclosed honestly in SCOPE (b), REPORT 'instances' and kb_proposals. The library really has no such HS-surface (FunnelGTilde is G-tilde algebra only, with no HS-surface), and an open subset of HS^2 only gives Theta = 2pi. remark_projIso_of_regular as a whole is non-vacuous (modelAnnulus, Theta = 2pi). The ℝP¹-circle instances do exercise both Theta = 0 branches (delta and quarter turn) of exists_projIso_of_equivariant, which is the lemma the annulus theorem applies at l.607, but they do not instantiate the DSAnnulus/hreg/hθ hypotheses, and they do not exercise the fixed-point/parabolic-or-hyperbolic conclusion of remark_theta_zero. This does not affect truth, and the label is unmarked, but it blocks marking the Theta = 0 reading later.",
+      "fix": "Keep it disclosed. Open a target for an HS-surface quotient (a strip neighbourhood of a component of the photon circle minus Fix(gamma), modulo a parabolic or hyperbolic gamma in SO0(1,2)) that yields a Theta = 0 DSAnnulus satisfying hreg, and apply remark_theta_zero to it before any mark."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-3p1-theorem-m-theta-zero/REPORT.json findings[1] (last sentence)",
+      "what": "'N4 l.344-349, degree included, are isomorphic, therefore holds as printed for every Theta' overstates. N4 also says that the left isotropic foliation induces the iso, and the Lean does not claim that (SCOPE (c)). N4's 'hol(C-) = hol(C+)' is base-pointed, and the Lean proves equality of the canonical-orientation lifted-holonomy conjugacy classes. The iso and degree sentence itself is proved.",
+      "fix": "Reword: 'the conclusion of N4 l.348-349 (the two ℝP¹-circles, degree included, are isomorphic, with equal canonical lifted-holonomy classes) holds for every Theta; that the iso is induced by the foliation is not claimed'."
+    }
+  ]
+}
