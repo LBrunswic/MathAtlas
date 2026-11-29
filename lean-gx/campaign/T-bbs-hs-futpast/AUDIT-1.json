@@ -1,0 +1,57 @@
+{
+  "target": "T-bbs-hs-futpast",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsprop:classising",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked (plain backticks; the only bold-backtick in the module docstring is the notation **`ℍ^±(𝔢(L))`**, not a label), row partial: correct. The AdS reduction (l.1040-1042), openness at a time-like apex, « bounded by light-like geodesics », the AdS description of the BTZ past component, and the link half (HSClassification's) are disclosed in SCOPE and REPORT. hypPart: Δ.cov '' hypLift, i.e. the points of 𝔢(L) whose developed point lies in ℍ²±. mem_hypPart_iff_chart shows it equals the chart reading at every regular point for every chart of the suspension atlas, and north/south_mem_hypPart_iff handle the apices, so it is the paper's ℍ±_x at the HS level (l.1039). hypPart_count holds for every developing data Δ and every link type t with C.HasType t; there is no extra hypothesis. Count table checked against the paper's definitions (l.873-891): btzFuture is I = i⁻ (L = i⁻(L), i⁺(L) = ∅), so (0,1); btzPast (1,0); Misner, I space-like (0,0); extremeBTZ true (0,1), false (1,0); cuspidal b goes to extremeBTZ (!b) through toLine (l.1011-1012, consistent with the cuspidal future/i⁺ case giving future count 1); time-like (1,1), the apex included; spacelike/lightlike k and trivialHolonomy k, (k/2).toNat with k even ≥ 2 (degree_even, trivialHolonomy_two_le). This matches l.1043-1059 clause by clause. bbsprop_classising_futpast is a faithful reading of the six causal clauses, and its k ≥ 4 clause adds non-preconnectedness (l.544 « non-connected future »). The statements are not vacuous: exists_hasType_listed supplies Misner and degree-4 space-like circles at every p ∈ dS², and nonempty_devData supplies Δ."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSFutPast.lean`: rc 0, no output. The word sorry appears only in docstrings (lines 8, 40). No set_option, axiom, admit, native_decide or implemented_by in the file. Imports only the strict GX.BBS.HSCausal and GX.BBS.HSPositiveMass. The olean (02:24:24) is newer than the source (02:24:02). The auditor's probe (#print axioms on bbsprop_classising_futpast, hypPart_count, hypPart_true_eq_empty_iff, exists_misner_futpast, exists_spacelike_four_futpast, exists_spacelike_noFuture_misner, exists_mem_iMinus_segment_not_hypMinus, exists_arcPt_mem_iff, mem_hypPart_iff_chart, isOpen_hypPart) returned [propext, Classical.choice, Quot.sound] for every declaration and was deleted afterwards. The closer's campaign/T-bbs-hs-futpast/Axioms.lean was rerun and reports 118 constants with nothing beyond the three axioms. That file is harmless: it lives under campaign/, which neither the GX glob (GX.*) nor the GXScaffold glob (srcDir scaffold, GXScaffold.*) covers, and it follows the precedent of the other campaign Axioms.lean files. The instances exists_misner_futpast and exists_spacelike_four_futpast are real closed Lean terms (#check printed their types). No lake build was run by the auditor."
+  },
+  "scope": "git status: the closer's changes are scaffold/GXScaffold/BBS/HSFutPast.lean (new), one import line `import GXScaffold.BBS.HSFutPast` in scaffold/GXScaffold.lean (the IPmRulings and KappaModel lines belong to the other two closers) and campaign/T-bbs-hs-futpast/. The other modified paths (roadmap.toml status flips, papers/*/certificate/restatements.toml and RESTATED.md, KappaModel.lean, IPmRulings.lean, the other campaign directories) belong to the loop and to the other closers and lie outside this target's files. No edit outside the dispatch is attributable to this closer.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "REPORT.json findings[0]; scaffold/GXScaffold/BBS/HSFutPast.lean:79 (checklist row)",
+      "what": "Finding 1 is true: GX.GammaLinkCircle.DevData.hypPart_true_eq_empty_iff proves that at p ∈ dS², ℍ⁺(𝔢(L)) = ∅ iff t = btzFuture ∨ t = misner, and exists_spacelike_noFuture_misner gives the witness. But « imprecise » understates it. The dispatch keeps « imprecise » for degenerate cases, and Misner is a whole non-degenerate type that satisfies « space-like, but has no future » without being future BTZ-like, so the printed characterization (an iff) is false as written. The list context only repairs it implicitly. Labelling it « imprecise » may also keep it out of tools/restate.py's detector, which keys on FALSE / « false as printed ».",
+      "fix": "Word the finding as « false as printed, as a characterization (Misner lines also satisfy it); corrected: space-like, with no future but a past », keeping the note that the list itself sets Misner apart. No not_ declaration is needed: the iff is already proved."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSFutPast.lean:1573-1574, 1610",
+      "what": "Wrong line references: « space-like, but has no future » is at colI_v1.tex l.538 (past BTZ l.539), not l.540, and Misner is at l.541, not l.543. REPORT.json and the module docstring correctly cite l.538-539.",
+      "fix": "l.540 -> l.538, l.543 -> l.541."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSFutPast.lean:73-74",
+      "what": "The checklist ticks ✓ on the time-like and degree-2 rows although « open » at a time-like apex and « bounded by light-like geodesics » (l.1045, which l.1046 extends to degree 2) are not proved. REPORT.json records the time-like hypothesis as « weakened », and SCOPE (b) discloses both points, so this is an inconsistency of notation only.",
+      "fix": "Mark both rows ⚠ (partially proved, rest SCOPE (b)), and add « bounded by light-like geodesics: SCOPE (b) » to the degree-2 row."
+    }
+  ],
+  "checked_findings": [
+    {
+      "finding": "1 (l.538-539, Misner also space-like with no future)",
+      "true": true,
+      "notes": "Kernel-checked by hypPart_true_eq_empty_iff and exists_spacelike_noFuture_misner. The wording is a minor issue, see findings[0]."
+    },
+    {
+      "finding": "2 (tangent directions at a light-like p)",
+      "true": true,
+      "notes": "At p ∈ ∂ℍ²₊ the printed i⁻ (l.828-833, directions entering dS²) contains the two tangent directions. For w with B(p,w) = 0 and w not proportional to p, B(arc, arc) = sin²t·B(w,w) > 0, so the segment never meets ℍ²₋ (exists_mem_iMinus_segment_not_hypMinus). This is consistent with the already-ruled DEC-218 (b) and is not a new claim against the author. exists_arcPt_mem_iff with hypSide_deSitter/bdPlus/bdMinus is the exact statement."
+    },
+    {
+      "finding": "3 (k/2 also for trivial holonomy δ^k)",
+      "true": true,
+      "notes": "Covered by hypPart_count on LinkType.trivialHolonomy k. That type is outside the printed list per HSClassification and DEC-229 (a)."
+    }
+  ]
+}

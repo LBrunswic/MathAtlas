@@ -103,5 +103,8 @@ import GX.BBS.HSLinkRemarks
 import GX.BBS.HSCausal
 import GX.BBS.HSCheminsing
 import GX.BBS.HSPositiveMass
+import GX.BBS.IPmRulings
+import GX.BBS.KappaModel
+import GX.BBS.HSFutPast
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

@@ -288,3 +288,16 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0278](entries/0278-the-degree-of-a-p-p-circle-is-gx-linktyp.md) | pattern | The degree of a (Γ_p, ℓ(p))-circle is GX.LinkType.degree. Read it off any oriented lifted  |
 | [0279](entries/0279-a-lift-d-of-the-developing-map-of-given.md) | pattern | A lift D of the developing map of given developing data Δ (GX.GammaLinkCircle.DevData.exis |
 | [0280](entries/0280-hs-isomorphisms-of-singular-hs-structure.md) | pattern | HS-isomorphisms of singular HS-structures compose and invert (GX.SingularHSStructure.IsIso |
+| [0281](entries/0281-the-corrected-light-like-arcs-of-bbs-3-3.md) | pattern | The corrected light-like arcs of BBS § 3.3.2 are GX.iPlusR / GX.iMinusR (IPmRulings), = in |
+| [0282](entries/0282-to-turn-a-statement-about-a-component-k.md) | pattern | To turn a statement about a component K of a complement into one about K ∩ S |
+| [0283](entries/0283-the-kappa-model-of-dec-214-is-gxscaffold.md) | pattern | The kappa-model of DEC-214 is GXScaffold.BBS.KappaModel |
+| [0284](entries/0284-kmetric-kappa-v-v0-2-kappa-q-v-w-serves.md) | pattern | kMetric kappa v = v0^2 / kappa + Q(v_w) serves every kappa because Lean's x / 0 = 0 and ta |
+| [0285](entries/0285-det-of-a-rotation-in-a-coordinate-2-plan.md) | pattern | det of a rotation in a coordinate 2-plane |
+| [0286](entries/0286-pitfall.md) | pattern | Pitfall |
+| [0287](entries/0287-differentiate-piecewise-cos-sqrt-z-cosh.md) | pattern | Differentiate piecewise cos sqrt z / cosh sqrt(-z) through explicit per-sign formulas (GX |
+| [0288](entries/0288-h-e-l-is-gx-gammalinkcircle-devdata-hypp.md) | pattern | H±(e(L)) is GX.GammaLinkCircle.DevData.hypPart Δ b (b = true future), the cov-image of hyp |
+| [0289](entries/0289-to-count-components-of-a-set-exhibit-a-p.md) | pattern | To count components of a set, exhibit a partition into open connected pieces |
+| [0290](entries/0290-which-segments-v-meet-h2-at-a-non-time-l.md) | pattern | Which segments 𝔢(v) meet H2± at a non-time-like p |
+| [0291](entries/0291-the-arcs-of-i-on-p-without-a-holonomy.md) | pattern | The arcs of i± on ℝP̃¹ without a holonomy |
+| [0292](entries/0292-a-lift-g-g-with-a-fixed-point-fixes-the.md) | pattern | A lift g ∈ G̃ with a fixed point fixes the lift of every direction its Γ_p-element fixes |
+| [0293](entries/0293-to-get-a-lifted-pair-along-given-develop.md) | pattern | To get a lifted pair along given developing data in the orientation you need, reverse the  |
