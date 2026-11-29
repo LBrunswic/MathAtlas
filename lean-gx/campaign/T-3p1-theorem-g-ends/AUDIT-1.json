@@ -1,0 +1,53 @@
+{
+ "target": "T-3p1-theorem-g-ends",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "N5:G-bridge",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "IsPositiveGlue.coneAngle_lt: IsPositiveGlue (DEC-250 (b)) -> every apex link (isPositiveGlueEvery, DEC-226 (c)) -> coneAngle < 2pi at a time-like non-regular link, via the strict isPositiveGlue_iff_of_timelike; isPositive_cone gives (SingKind.cone theta).IsPositive. Converse is pointwise and sharp: isPositiveGlueAt_iff_of_isConePoint (some link <-> theta < 2pi, link transfer by IsApexLink.isPositiveGlue). Matches l.1510-1511 read at singular points (DEC-226 (a)). IsConePoint is non-vacuous (ConeInst.isConePoint_south). Status closed, not marked (no ledger label): consistent."
+  },
+  {
+   "label": "N5:G-hyp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "TheoremGData carries positivity of record, causality (DEC-231), sphere, D- open + IsOpenDisc + past + maximal, C- a regular photon circle of past photons in closure D- with its RP1 structure and a lifted holonomy hol, a Fin a family of cone points (in D-, IsConePoint of the stated angle) and cusps (IsCuspPoint) exhausting sing ∩ closure D-, lifts P with SingKind.IsLift, and (N) as the named field relationN (dispatch). P is existential data, so the Lean hypothesis is no stronger than the paper's (N) on the actual local holonomies. Non-vacuous: GX.vacuum (a = 0) and ConeInst.coneG / theoremG_cone (a = 1, cone angle pi, hol = R~(pi) obtained geometrically by hasLiftedHolonomy, so (N) is checked against geometry there, not only assumed). Row partial: correct. See minor finding on the disc hypothesis with cusps."
+  },
+  {
+   "label": "N9:G-hyperbolic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "end_hyperbolic: hol hyperbolic -> every lifted holonomy of C- has degree 0 and only 0 (funnel_F2_circle). 'C- hyperbolic' is the hypothesis itself; the funnel sentence is not stated and disclosed (SCOPE (c)). Partial on (N): correct."
+  },
+  {
+   "label": "N9:G-parabolic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "end_parabolic: degree 0, unique, and x <= f x (positive parabolic, through IsParabolic.le_apply in FunnelGTilde): N9's corrected row. Finding 'printed N5 row neither proved nor refuted' is accurate: no instance with parabolic P_in is built, and no refutation is claimed. Partial: correct."
+  },
+  {
+   "label": "N9:G-elliptic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "end_elliptic (IsElliptic, tr^2 < 4, every a) and end_elliptic_wide (DEC-217 (d) wide reading, a >= 1). Vacuum finding checked: GX.vacuum satisfies every TheoremGData field (HS^2, a = 0, D- = H^2_- homeomorphic to the unit disc, C- = dH^2_-, hol = delta from a geometric lifted-holonomy proof, (N) = delta^1 * []), toPSL delta = 1 (central, elliptic in the wide reading), HasRealAngle 2pi, and the universal 0 < Theta < 2pi fails (theoremG_vacuum). Correctly classed as a degenerate imprecision, not named not_. Which reading is of record is left as a question: appropriate."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true scaffold/GXScaffold/Interaction/TheoremGEnds.lean: exit 0, no output. The only 'sorry' token is the docstring line '0 `sorry`'. No set_option / linter option. #print axioms on theoremG_cone, theoremG_vacuum, theoremG_needs_positivity, vacuum, end_hyperbolic, end_parabolic, end_elliptic, end_elliptic_wide, kind_isPositive, lt_delta, isPositiveGlueAt_iff_of_isConePoint, IsPositiveGlue.isPositive_cone, IsPositiveGlue.coneAngle_lt, regHasGroupoid: [propext, Classical.choice, Quot.sound] each (probe written under the campaign directory and deleted). No lake build run (dispatch)."
+ },
+ "scope": "git status: within lean-gx only the new TheoremGEnds.lean, the campaign directory and one import line in GXScaffold.lean are this target's; the SingularLines/LiftExistence files and import lines and their campaign dirs belong to the other two closers; FunnelGTilde.lean and TheoremMTheta.lean are tracked and unedited (git diff HEAD empty). The roadmap.toml status flips and the papers/*/certificate restatement edits are other loops' work, not this closer's.",
+ "docstring_contract": "Module docstring has the quoted source, per-label declarations, hypothesis checklist, SCOPE (a)-(e) and provenance; no **`label`** mark anywhere (bold only on declaration docstrings). Checklist and SCOPE checked true, with the exception in the minor finding.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Interaction/TheoremGEnds.lean:242 (field disc), :73 (checklist), :82-85 (SCOPE (a))",
+   "what": "The disc hypothesis is put on D- itself (IsOpenDisc dMinus), while N9 l.740-748, cited for G-hyp, puts it on D-bar = D- ∪ {cusps in its closure}. A cusp cannot lie in the open D- (its punctured neighbourhood is not all past time-like, so `past` excludes it), so with n >= 1 cusps D- is D-bar minus points and is not a disc. TheoremGData therefore probably admits no cusps, and its cusp fields are decorative. This narrows G-hyp against N9's reading (it matches N5's literal 'D- is a disc'), and the checklist and SCOPE (a) say '✓ read' without disclosing it. No proved row uses `disc`, so every conclusion stays true, and the row is already partial.",
+   "fix": "Either state the disc condition on D- ∪ (range pts ∩ cusps) (or drop `disc`, since the end column does not use it), or disclose in SCOPE (a) that the N5 reading 'D- is a disc' is taken, which excludes cusps."
+  }
+ ]
+}

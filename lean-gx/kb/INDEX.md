@@ -339,3 +339,16 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0329](entries/0329-e-sigma-minus-its-singular-set-is-homeom.md) | pattern | e(Sigma) minus its singular set is homeomorphic to gx's KSuspReg kappa 2 B.RegSurf (Lifted |
 | [0330](entries/0330-pitfall.md) | pattern | Pitfall |
 | [0331](entries/0331-to-compare-a-gxglue-point-across-two-cha.md) | pattern | To compare a GXGlue point across two charts, rewrite it with GXGlue.mk_chartFun and apply  |
+| [0332](entries/0332-lift-existence-for-singular-hs-surfaces.md) | pattern | Lift existence for singular HS-surfaces is GX.IsSingularHSSurface.exists_lifted (Σ paracom |
+| [0333](entries/0333-to-glue-positive-lifts-v-c-across-hs-cha.md) | pattern | To glue positive lifts V = c·χ across HS-charts, take V = exp(∑ ρ_i log λ_i)·χ, with ρ a p |
+| [0334](entries/0334-liftedsingularhsstructure-chart-eventual.md) | pattern | LiftedSingularHSStructure.chart_eventually_of_lift in the strict SingularAdS lives in a se |
+| [0335](entries/0335-a-translation-of-x-kappa-along-the-geode.md) | pattern | A translation of X_kappa along the geodesic through p0 in direction P (any kappa, any type |
+| [0336](entries/0336-det-of-id-u-o-f-on-a-finite-free-module.md) | pattern | det of id + U o F on a finite free module |
+| [0337](entries/0337-time-orientation-of-an-element-of-a-cont.md) | pattern | Time orientation of an element of a continuous path from 1 preserving F_kappa and the metr |
+| [0338](entries/0338-maps-of-susp-bisusp-l-fibred-over-l.md) | pattern | Maps of susp(BiSusp L) fibred over L |
+| [0339](entries/0339-the-singular-line-point-of-record-is-gx.md) | pattern | The singular-line point of record is GX.SingularChartStructure.IsSingLinePointVia A x Delt |
+| [0340](entries/0340-pitfall.md) | pattern | Pitfall |
+| [0341](entries/0341-an-elliptic-gamma-p-l-p-circle-of-cone-a.md) | pattern | An elliptic (Gamma_p, l(p))-circle of cone angle pi (positive mass) at every time-like p |
+| [0342](entries/0342-reg-of-a-singularhsstructure.md) | pattern | Reg Σ of a SingularHSStructure |
+| [0343](entries/0343-to-compute-in-e-l-choose-the-developing.md) | pattern | To compute in e(L), choose the developing data |
+| [0344](entries/0344-p-at-a-time-like-point-offers-only-the-h.md) | pattern | Γ_p at a time-like point offers only the half-turn (gammaHalfTurn); links of cone angle kπ |

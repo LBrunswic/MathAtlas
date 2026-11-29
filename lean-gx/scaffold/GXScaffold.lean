@@ -5,6 +5,7 @@ import GXScaffold.Interaction.TheoremMTheta
 import GXScaffold.Spherical.TroyanovAngles
 import GXScaffold.Spherical.ThurstonSuspension
 import GXScaffold.Interaction.FunnelGTilde
+import GXScaffold.Interaction.TheoremGEnds
 import GXScaffold.BTZ.CauchySpear
 import GXScaffold.BBS.ThetaZero
 import GXScaffold.BBS.LinkDeterminesOpen
