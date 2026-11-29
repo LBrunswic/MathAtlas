@@ -75,7 +75,8 @@ standard axioms only.
   (DEC-213, generality): at a parameter on a singular line the curve is read in **some** local model
   `e(𝔢(L))`, where a pair of parameters one of which is on the line is related through the
   canonical development of the line (`lineVal`, fixed by every chart change); interactions are
-  crossed continuously, with no clause. « Go for a while along » a line is then automatic: along a
+  crossed continuously, with no clause (the former reading; the curve of record through interactions,
+  with the vertex clause, is `IsCurveV`, DEC-269 (c), `GX.BBS.InteractionClause`). « Go for a while along » a line is then automatic: along a
   space-like line no two points are related, so a curve only crosses it; along a time-like (light-like)
   line a time-like (causal) curve may run. The model's own notion (`DevData.IsCurve`) is the one the
   equality l.1040–1042 is proved for.
@@ -465,7 +466,9 @@ end GammaLinkCircle.DevData
 causal), on `[0, 1]`: continuous; at a regular parameter read in a chart of `A`; at a parameter
 on a singular line read, near it, in **some** local model `e(𝔢(L))` (an isomorphism `φ` onto an
 open subset of it) as a curve of the model (`GX.GammaLinkCircle.DevData.LineClause`); through an
-interaction it only passes continuously (l.1031–1034: « allowing them to cross an interaction or
+interaction it only passes continuously (the former reading, DEC-255 (a); the curve of record through
+interactions is `GX.SingularChartStructure.IsCurveV` of `GX.BBS.InteractionClause`, with the vertex clause,
+DEC-269 (c), equal to this one off interactions; l.1031–1034: « allowing them to cross an interaction or
 a space-like singular line, or to go for a while along a time-like or a light-like singular
 line »). -/
 def SingularChartStructure.IsCurve (A : SingularKStructure κ M) (R : KAmb 2 → KAmb 2 → Prop)

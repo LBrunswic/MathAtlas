@@ -95,7 +95,10 @@ DEC-256 (b)). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imp
   meeting no point of `(B.kSuspStructure κ).sing` (neither the vertex nor a ray over `𝒮`). The
   conclusion is HSCausal's `HasCCC`, a curve of `Σ ∖ 𝒮`, which the projection of a curve through a
   ray over `s ∈ 𝒮` would leave; and at the vertex FutPast's curves only pass continuously, so the
-  trapping has no clause to run on. The curves through the singular set: target
+  trapping has no clause to run on (the former reading); under the curve of record through interactions,
+  `IsCurveV` (DEC-269 (c)), no closed causal curve passes through the vertex:
+  `GX.BBS.InteractionClause` (`not_isClosedVCurve_vertex`, `bbslem_CTC_onlyIf_vertex`); for `M`'s curves the
+  open half is scaffold `InteractionClauseOpen`. The curves through the singular set: target
   T-bbs-ctc-singular.
 * **(b) The metric of l.1080–1081.** In AdS the future of `p̄` is `ℍ⁺ × ]0, π[` with
   `−dt² + sin²(t) g_hyp`, `t` the proper time from `p̄`; the printed `]0, +∞[` and `cos²(t)`
