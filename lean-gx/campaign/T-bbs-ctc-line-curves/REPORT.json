@@ -1,0 +1,71 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ctc-line-curves",
+  "files": [
+    "scaffold/GXScaffold/BBS/SingularLineCurves.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "imports": ["GX.BBS.InteractionClause", "GX.BBS.FutPastConverseAll", "GX.BBS.SingularLinesType"],
+  "labels": [
+    {
+      "label": "T-bbs-ctc-line-curves (research, no ledger label; the step of bbslem:CTC colI_v1.tex:1066 for curves inside one singular ray, prerequisite of T-bbs-ctc-singular)",
+      "tex_lines": [1066, 1101],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.LiftedSingularHSStructure.kle_ray_of_isCurve",
+        "GX.LiftedSingularHSStructure.r_const_of_isCurve_ray",
+        "GX.LiftedSingularHSStructure.r_monotoneOn_of_isCurve_ray",
+        "GX.LiftedSingularHSStructure.r_antitoneOn_of_isCurve_ray",
+        "GX.LiftedSingularHSStructure.r_monotoneOn_or_antitoneOn_of_isCurve_ray",
+        "GX.LiftedSingularHSStructure.eq_of_isCurve_ray_of_closed",
+        "GX.LiftedSingularHSStructure.not_isClosedCurve_ray",
+        "GX.LiftedSingularHSStructure.not_isClosedCurveV_ray"
+      ],
+      "hypotheses": [
+        {"paper": "Sigma a lifted singular HS-surface (N17 section 4)", "here": "weakened", "note": "the per-model theorems need only a lifted singular HS-structure B and one lifted local model phi at sigma; the surface hypothesis is used only to have such a model at every sigma (r_monotoneOn_or_antitoneOn_of_isCurve_ray, eq_of_isCurve_ray_of_closed, not_isClosedCurve_ray)"},
+        {"paper": "every kappa", "here": "carried", "note": "every kappa (DEC-214)"},
+        {"paper": "a causal curve of record with values in the ray e(s) = {[s, r] | r > 0}", "here": "carried", "note": "DEC-274 (c): IsCurve (KLe kappa) with gamma s in suspCone {sigma} on [0, 1]; IsCurveV handled through IsClosedCurveV.isClosedCurve"},
+        {"paper": "r monotone, the sign fixed by the type and apex of s; constant when s is space-like", "here": "carried", "note": "direction poleDir (phi sigma) = cos(ht (phi sigma)) * p: future causal gives MonotoneOn r, past causal AntitoneOn r, Q(p) > 0 gives gamma constant; the light-like case is inside the causal cases"}
+      ],
+      "sorries": [],
+      "findings": [
+        "N17 section 4's route holds as written and compiles. Only kle_future_core (future rays, global, every kappa), eventually_kle_past (past rays) and eq_of_kle_smul (space-like rays) are needed; fst_le_of_kle_neg and eq_smul_of_kle enter only through kle_future_core.",
+        "For a past-directed ray the inequality r2 <= r1 is proved only near the diagonal, because kle_kRefl (CTCOnlyIf) is formalized for kappa > 0 only under its near-diagonal hypothesis. The windows come from the continuity of r along the curve. The direction of monotonicity still comes from sigma (through phi sigma and p), never from the window, so the pitfall t -> min(t, 1/3, 1 - t) of N17 section 4 does not arise.",
+        "No counterexample: the claim is true as stated. It is not vacuous: on a time-like ray a non-constant, non-closed causal curve of record exists (exists_timelike_ray_radial), so monotone cannot be strengthened to constant outside the space-like case."
+      ],
+      "questions": [
+        "Reading taken (DEC-274 (c), applied): « inside one singular line » means values in the ray over sigma, r > 0, on all of [0, 1]. A curve that also passes through the vertex is not covered here. That case belongs to the vertex half of T-bbs-ctc-singular (InteractionClause's not_isClosedVCurve_vertex).",
+        "Reading taken: « the sign fixed by the type and apex of s » is stated relative to a chosen lifted local model phi at sigma, through poleDir (phi sigma). That two models give the same direction (unless r is constant) is not proved, and nothing downstream needs it (SCOPE (b))."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.minkQ_pos_or_isFutureCausal_or_neg",
+    "GX.eq_of_kle_ray_of_pos",
+    "GX.le_of_minkQ_smul_le",
+    "GX.le_of_kle_ray_of_future",
+    "GX.eventually_le_of_kle_ray_of_past",
+    "GX.GammaLinkCircle.poleDir",
+    "GX.pageA_mk_eq",
+    "GX.GammaLinkCircle.lineVal_mk_pole",
+    "GX.GammaLinkCircle.minkQ_poleDir",
+    "GX.GammaLinkCircle.poleDir_ne_zero",
+    "GX.eq_mk_r_of_mem_suspCone_singleton",
+    "GX.isCurve_structure_of_model"
+  ],
+  "instances": [
+    "GX.exists_timelike_ray_radial: L elliptic of cone angle pi with C.pt = HS.pole 2 (Q(p) < 0), Sigma = E(L), sigma the apex north (in the singular set), poleDir north = p future causal. The radial curve s -> [north, 1 + s] is a causal curve of record of e(E(L)) at kappa = -1. It lies in the ray, has gamma 0 != gamma 1, and r is strictly increasing.",
+    "GX.exists_spacelike_ray_const: L Misner (from exists_hasType_listed, Q(p) > 0), Sigma = E(L), sigma = north. At every kappa, every causal curve of record inside the ray over north is constant, and every constant curve [north, r], r > 0, is a causal curve of record."
+  ],
+  "kb_proposals": [
+    "A curve of record of e(Sigma) inside the ray over a singular point reads in the canonical model Susp.posChart phi (IsLiftedIso.kSusp_isIso, then IsIso.isCurve_model_all) as KLe chords along kStraight kappa (r * poleDir (phi sigma)); GX.LiftedSingularHSStructure.kle_ray_of_isCurve packages it.",
+    "kle_future_core is global, but its past twin goes through kle_kRefl, whose kappa > 0 form needs a near-diagonal hypothesis: use eventually_kle_past with windows taken from the continuity of the curve (mem_nhds_prod_iff, then Metric.mem_nhdsWithin_iff), as in r_antitoneOn_of_isCurve_ray.",
+    "GX.GammaLinkCircle.DevData.isCurve_structure lives in GX.BBS.Achronal, outside the CTC import chain; GX.isCurve_structure_of_model is the same one-liner from isCurve_of_model and isIso_refl."
+  ],
+  "notes": "Sorry-free; passes lake env lean -DwarningAsError=true and lake build GXScaffold.BBS.SingularLineCurves; sets no option (one `omit [TopologicalSpace S] in`). No Causal.* import (kb/0030). No top-level name clashes with GX/ or the scaffold (grepped). The import line was inserted after GXScaffold.BBS.InteractionClauseOpen; GXScaffold.BBS.CauchyConvex (another closer) follows it. For T-bbs-ctc-singular: the ray part is now assembly: sigma closed (DEC-272 (c)) and constant, so the curve lies in one ray and not_isClosedCurve_ray / not_isClosedCurveV_ray exclude it."
+}

@@ -1,0 +1,38 @@
+{
+  "target": "T-bbs-ctc-line-curves",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "T-bbs-ctc-line-curves (research, no ledger label; the step of bbslem:CTC colI_v1.tex:1066-1101 for curves inside one singular ray)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Nothing is marked: bbslem:CTC appears in the docstring unbolded, with 'not marked', which is right for a research step. I read every statement against N17 section 4 and DEC-274 (c). (1) The hypothesis hray asks for gamma s in suspCone {sigma} on all of [0,1]. suspCone requires r > 0 (eq_mk_r_of_mem_suspCone_singleton takes 0 < r out of membership), so 'inside the ray, r > 0 throughout' is stated honestly. The REPORT's questions disclose that curves through the vertex are not covered. (2) The sign comes from sigma, not from the window. r_monotoneOn / r_antitoneOn take one fixed hypothesis on poleDir (phi sigma), the same for every window. In r_monotoneOn_or_antitoneOn_of_isCurve_ray the disjunction sits outside the quantifier over gamma, and the case is picked once from a single phi given by hB. So the pitfall min(t, 1/3, 1-t) cannot arise. (3) Global monotonicity comes from local windows through the strict antitoneOn_of_local (local antitone on parWin implies antitone on Icc 0 1). For the past case, the window is the minimum of the curve-of-record window and a continuity window that puts (r(s1), r(s2)) inside the product neighbourhood from eventually_kle_past. That is sound, and the result is global AntitoneOn. 'Past rays near the diagonal only' applies to the algebra lemma eventually_le_of_kle_ray_of_past, not to the curve theorem, and the SCOPE (a) wording says exactly that. (4) The direction depends on the chosen model phi. This is disclosed in SCOPE (b) and is harmless: every theorem holds for every phi. (5) not_isClosedCurveV_ray is correct. IsClosedCurveV is IsCurveV plus closed plus non-constant, and the strict IsClosedCurveV.isClosedCurve maps it to IsClosedCurve, which not_isClosedCurve_ray excludes. The direction of the implication is right. (6) The hB-dependent theorems are not vacuous: Delta.isLiftedSingularHSSurface (SingularLinesType, isSingLinePointVia_ray_north) gives an instance of IsLiftedSingularHSSurface. (7) Light-like p is covered inside the causal cases (kle_future_core's equality clause gives c >= 1)."
+    }
+  ],
+  "instances": {
+    "exists_timelike_ray_radial": "Genuine. L is elliptic of cone angle pi with C.pt = HS.pole 2 (Q < 0, first coordinate >= 0, so poleDir north = p is future causal). sigma = north is in Delta.liftedSusp.sing. s -> [north, toNNReal(1+s)] is proved a DevData.IsCurve: the regular clause is vacuous because every point is singular, and the line clause uses kle_kStraight_smul with radii 1+s1 < 1+s2. It is lifted to a curve of record by isCurve_structure_of_model (isIso_refl). It lies in the ray, gamma 0 != gamma 1, and r = 1+s is strictly increasing. This is at kappa = -1 only, which is enough for an instance.",
+    "exists_spacelike_ray_const": "Genuine. L is Misner (from exists_hasType_listed applied to a de Sitter point, Q(C.pt) > 0). At every kappa, every curve of record in the ray over north is constant (r_const_of_isCurve_ray with phi = refl, isLiftedIso_refl). Constant curves [north, r], r > 0, are curves of record (DevData.isCurve_const), so the universal statement is not vacuous."
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/SingularLineCurves.lean` from lean-gx/ exits 0 with no output. The file contains no `sorry` and no set_option. The olean (16:54:34) is newer than the source (16:54:18). I ran #print axioms through a probe at campaign/T-bbs-ctc-line-curves/Probe.lean, since deleted, on the 8 REPORT decls and the 2 instances: all are [propext, Classical.choice, Quot.sound]. No top-level name among the 22 new declarations is defined anywhere else in GX/ or scaffold/ (grep for theorem/def/lemma/abbrev/instance/structure with the name, any namespace prefix)."
+  },
+  "scope": "In lean-gx, git status shows the closer's file, its campaign directory and the GXScaffold.lean diff. That diff adds exactly `import GXScaffold.BBS.SingularLineCurves`; the `import GXScaffold.BBS.CauchyConvex` beside it belongs to T-bbs-s6-causalconvex. The other untracked or modified files belong to other closers or loops (AdSCoverFutures, CauchyConvex, roadmap, restatements). None of them is in this target's lane.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularLineCurves.lean:61",
+      "what": "The first checklist row marks the surface hypothesis with a check mark, yet its own text and the REPORT ('here': 'weakened') describe a weakening. The per-model theorems need only a lifted singular HS-structure and one lifted local model at sigma. Under the docstring contract (lean-causal kb/0006) that is '⚠ weakened', not '✓ carried'. The Lean is unaffected: it assumes less than the paper.",
+      "fix": "Change the row's '✓' to '⚠ weakened'."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularLineCurves.lean:21-25",
+      "what": "The '>' block quotes the planner's notes (N16 section 4, N17 section 4), not the paper. That is unavoidable for a research step with no printed sentence, but the block does not say so. The N16 quote also drops the source's bold markup and its ending (it stops at '... at non-vertex points').",
+      "fix": "Optionally add a line saying the paper has no sentence for this step, so the notes are quoted instead."
+    }
+  ]
+}
