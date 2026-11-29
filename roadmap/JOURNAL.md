@@ -1457,3 +1457,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, registers ✓; hub: only the known red (papers/bbs restate register, /restate's)
 - commits: 23c859a3 f7c04e95 11dd1a80 42ed368f
 - next: T-bbs-susp-independence, T-3p1-theorem-m-theta-zero, T-bbs-recurate-ruled (master); T-bbs-kappa-suspension now has its base
+
+## 2026-11-29 03:40 · wave of 2 · T-bbs-susp-independence, T-3p1-theorem-m-theta-zero
+- T-bbs-susp-independence: 𝔢(L) independent of the developing data up to an HS-isomorphism fixing the apices (DEC-225 (c)); graduated to GX/BBS; audit clean
+- T-3p1-theorem-m-theta-zero: the remark for every regular annulus and every Θ, no ι′_L; delegated DEC-249 makes it the form of record and the ι′_L clause immaterial; stays in the scaffold (imports the reserved 3+1 TheoremMTheta); audit minor (no Θ = 0 annulus instance: needs an HS-surface quotient)
+- gates: lean-gx ✓ (109 strict files), roadmap ✓, registers ✓; hub: only the known red (papers/bbs restate register, /restate's)
+- commits: 01d8c9c1 fd1b2007 e032d2e3
+- next: T-bbs-recurate-ruled (master); T-bbs-kappa-suspension and the other umbrella parts (planner)
