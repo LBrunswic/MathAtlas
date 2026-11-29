@@ -1994,3 +1994,174 @@ settles neither.
   `dom_sub` is also needed.
 - § 3: `AdSCoverCausality.lean` compiled sorry-free.
 - § 4: a choice between (i) and (ii), then a closer on T-bbs-ctc-singular's rays part.
+
+## N16 (2026-11-29) — after `PushOff`, `StableClass` and `AdSCoverCausality`: the conjugate geodesic `c₊` is the lift of the antipodal branch, not `X ∩ P^⊥`; the Cauchy embeddings of § 6.5 through lean-causal; what still stops `bbslem:singstable`'s « if » and the rays of `bbslem:CTC`
+
+*The planner's entry, for roadmap targets T-bbs-ads-conjugate (new), T-bbs-s6-cauchy-embedding
+(new), T-bbs-s6-closure-achronal, T-bbs-s6-stable, T-bbs-ctc-singular and T-bbs-ads-btz-lines.
+**[l]** is a verbatim quote of a strict lean-gx or lean-causal declaration or docstring at the
+hub's `HEAD` (f8c04d39), with its file. **[p]** is a verbatim quote of
+`papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning, checked against the
+declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** DEC-266 (c) reads `c₊` as `X ∩ P^⊥`. The paper defines `c₊` as the set of first
+  conjugate points of `c`, and every time-like plane through `c` contains it. `X ∩ P^⊥` has
+  neither property **[r]**. The reading consistent with the text is `c̃₊ = adsNegLift '' c̃`, the
+  lift in `𝒜₁` of the antipodal branch `−c` of `X ∩ P`. `X ∩ P^⊥` is the focal geodesic of `c` at
+  proper time `π/2`, which lies in the space-like plane between `𝒜₀` and `𝒜₁`. T-bbs-ads-conjugate
+  is ready. It needs a delegated DEC row amending DEC-266 (c) on the grounds of the printed
+  definition.
+- **§ 2.** lean-causal already has `IsCauchyEmbedding`, `IsEMorphism` and
+  `IsEMorphism.cauchy_plongement_toutes`. lean-gx already has `IsIso.isCurve`, `IsIso.symm` and
+  `IsIso.image_futIn`. An isomorphism of singular κ-structures is therefore an abstract
+  `𝕄≥0`-morphism of their Causalities, and `bbsrem:cauchy_embedding_image_cauchy` is lean-causal's
+  lemma read through it **[r]**. T-bbs-s6-cauchy-embedding is ready.
+- **§ 3.** The « if » of `bbslem:singstable` is not closer-sized under DEC-270 / DEC-272 (a)
+  **[r]**. A member `g₁` of an abstract stable class has no curves of record, so `pushOff`, which
+  moves the curves of `A`, does not apply to `g₁`'s curves.
+- **§ 4.** Under DEC-272 (c) the slide step of T-bbs-ctc-singular is no longer needed **[r]**.
+  What remains is the constancy of a closed causal curve of record contained in one singular ray.
+
+### 1. The conjugate geodesic
+
+**[p]** l.463–465: « If we consider $\uAdS_3$ as the union of infinitely many copies ${\mathcal A}_n \quad (n \in \Z)$ of the affine chart ${\mathcal A}(p)$
+centered at $p$, with ${\mathcal A}_0 = {\mathcal A}(p)$, then the points conjugate to $p$ are precisely the centers of the ${\mathcal A}_n$, all representing the same element
+in the interior of the hyperboloid. »
+
+**[p]** l.467: « The center of ${\mathcal A}_1$ is  \textit{the first conjugate point $p^+$ of $p$ in the future.} »
+
+**[p]** l.485–487: « The set comprising first conjugate points in the future of points in $c$ is a space-like geodesic $c_+$,
+contained in the chart ${\mathcal A}_1$. Every time-like 2-plane containing $c$ contains
+also $c_+$, and \textit{vice versa.} »
+
+**[p]** l.1210–1213: « In each of these planes,
+there is an open domain $P_i$ bounded by $c$ and another component $c_+$ of
+$Q_1 \cap Q_2$ in the future of $c$ and which does not intersect another component
+of $Q_1 \cap Q_2$. »
+
+**[l]** `lean-gx/GX/BBS/AdSCover.lean`, module docstring: « the time rotations lift to `θ ↦ θ + α`
+(`GX.adsRotLift`, `GX.adsCover_adsRotLift`), **`−1` to `(θ, y) ↦ (θ + π, −y)`**
+(`GX.adsNegLift`, `GX.adsCover_adsNegLift`, its square `adsDeck 1`) »; and « `adsDeck m` sends
+`𝒜_n` to `𝒜_{n+2m}` and the lift of `−1` sends it to `𝒜_{n+1}`; the centre
+`GX.adsCentre n = (nπ, 0)` projects to `(−1)ⁿ p₀`. »
+
+**[l]** `lean-gx/GX/BBS/AdSGeodesics.lean`, module docstring: « `GX.adsInst_spacelike`:
+`c = X ∩ span(p₀, (0,(0,e₁)))`, the hyperbola `x₀² − y₁² = 1`, a space-like geodesic, whose
+conjugate is `X ∩ span((0,(1,0)), (0,(0,e₂)))`, the hyperbola `t² − y₂² = 1` ».
+
+**[l]** `lean-gx/GX/BBS/AdSCover.lean`, `not_mem_iUnion_adsChart_iff`:
+`z ∉ ⋃ n, adsChart n ↔ (adsCover z : KAmb d).1 = 0`.
+
+**Why `X ∩ P^⊥` is not `c₊` [r].**
+- The points of `X ∩ adsInstPerp` are `(0, (t, s e₂))`, with first coordinate `0`. By
+  `not_mem_iUnion_adsChart_iff`, their lifts lie in no `𝒜_n`. They lie on the lifted space-like
+  plane `p₀^⊥` that separates the charts. This contradicts « contained in the chart
+  ${\mathcal A}_1$ ».
+- A time-like plane through `c` is `X ∩ V` with `V ⊇ P` of dimension 3. Then `V ∩ P^⊥` is a
+  line, which meets `X` in at most two points. So no time-like plane through `c` contains
+  `X ∩ P^⊥`. This contradicts « Every time-like 2-plane containing $c$ contains also $c_+$ ».
+- `Q₁ ∩ Q₂ = X ∩ (V₁ ∩ V₂) = X ∩ P = c ∪ −c` in the quadric. Its components in `ũAdS` are the
+  lifts of `c` and `−c`. This agrees with l.1210–1213 only if `c₊` is a lift of `−c`.
+- By l.463–467, the first conjugate point of `z` is the lift of `−π(z)` with the next angle, which
+  is `adsNegLift z` (its angle is `θ + π`, and it is the image of `𝒜_n` in `𝒜_{n+1}`). So
+  `c̃₊ = adsNegLift '' c̃`. It projects onto `−c ⊆ X ∩ P` and lies in `𝒜₁` when `c̃ ⊆ 𝒜₀`
+  (`adsNegLift_mem_adsChart_iff`).
+- `X ∩ P^⊥` is still meaningful. For `x ∈ c` and a unit time-like normal `v ∈ P^⊥`, the geodesic
+  `cos t · x + sin t · v` reaches `v ∈ X ∩ P^⊥` at `t = π/2`. So `X ∩ P^⊥` is the focal geodesic of
+  `c` at proper time `π/2`, inside « the space-like 2-plane between ${\mathcal A}_0$ and
+  ${\mathcal A}_1$ » (l.491). The theorems of AdSGeodesics § 5 are true of it. Only the name
+  « conjugate » is wrong.
+
+**The reading to record** (a delegated amendment of DEC-266 (c); grounds: the printed definition,
+l.485, so not a reading the paper leaves open). Of record, `c₊` is the set of first conjugate
+points, `adsNegLift '' c̃` for a lift `c̃` of `c`. `X ∩ P^⊥` is renamed the orthogonal (focal)
+geodesic in the docstrings, and its declarations are kept.
+
+**Instance.** Take `c̃` the lift in `𝒜₀` of the branch `a > 0` of `adsInst_spacelike`'s hyperbola
+(`adsChartInv 0`). Then `c̃₊ ⊆ 𝒜₁` projects to the branch `a < 0`. The centre `adsCentre 0 ∈ c̃` has
+`adsNegLift (adsCentre 0) = adsCentre 1` (`adsCentre (n+1)` is the image, by the docstring above),
+and `adsCoverCausality_lt_adsCentre 0` relates them.
+
+**What would settle it.** A compiled `AdSConjugate.lean` containing the following, with the
+corrected docstrings of AdSGeodesics § 5:
+- `z ≪ adsNegLift z` for `adsCoverCausality`;
+- `π '' c̃₊ ⊆ X ∩ P`;
+- `c̃₊ ⊆ 𝒜₁`;
+- every time-like totally geodesic plane through `c` containing `c₊`, and conversely;
+- `X ∩ P^⊥` lying on `{x₀ = 0}` at the instance.
+
+### 2. Cauchy embeddings through lean-causal
+
+**[p]** l.2582–2583: « An isometric embedding $i: (M, S) \to (M', S')$ is a Cauchy embedding if
+$S'=i(S)$ is a Cauchy surface of $M'$. »
+
+**[p]** l.2587–2588: « If $i: M \to M'$ is a Cauchy embedding then the image $i(S')$ of any Cauchy surface $S'$
+of $M$ is also a Cauchy surface in $M'$. »
+
+**[p]** l.2651: « $(M, S)$ is maximal if every Cauchy embedding $i: M \to M'$ into a singular AdS spacetime is onto, i.e. an isometric homeomorphism. »
+
+**[l]** `lean-causal/Causal/CauchyExtension.lean`, docstring of
+`IsEMorphism.cauchy_plongement_toutes`: « for an injective abstract morphism `φ : M → N` into a
+causal Hausdorff spacetime, (i) some Cauchy surface of `M` has image a Cauchy surface of `N` iff
+(ii) every one has. »
+
+**[l]** `lean-gx/GX/BBS/FutPastLine.lean`, docstring of `IsIso.isCurve`: « **An isomorphism of
+singular κ-structures carries the curves** (`IsIso.isCurve`; every `κ`, every `G_κ`-invariant `R`:
+time-like and causal curves) ».
+
+**Route [r].**
+1. An isometric embedding is `i` with `hi : IsOpenEmbedding i` and
+   `A.IsIso A′ hi.toOpenPartialHomeomorph`. Its source is `univ`.
+2. For Causalities `C`, `C′` extending `A.precausality` and `A′.precausality`, `i` is
+   `Causal.IsEMorphism C C′ i`:
+   - continuity and openness come from `hi`;
+   - `map_le` and `map_lt` hold because a chain of curves inside `V` goes by `IsIso.isCurve` to a
+     chain inside every `U ⊇ i(V)`;
+   - `locally` holds with `V = ⊤`: the relations of `V′` and of `i(V′)` agree, by `IsIso.symm`
+     and `IsIso.isCurve` as in the `bwd` step of `IsIso.image_futIn`.
+3. `bbsrem:cauchy_embedding_image_cauchy` is then `IsEMorphism.isCauchySurface_image`. It needs
+   `T2Space M′` and `C′.IsCausal`, which are recorded as hypotheses (⚠). The space-likeness of
+   `i(S′)` transports through the charts. The acausal clauses of `IsCauchySurfaceFor` (DEC-269 (a))
+   for the image need curves to extend in `M′` (lean-causal's `CurvesExtend`,
+   `IsCauchySurface.isAcausal`). Proving them is optional, and they are recorded otherwise.
+4. Maximality is relative to a class `𝒫` of target structures. The printed instance is the § 6
+   class at `κ = −1` (`IsParticleStructure`, no interaction, l.2276–2277). The grounds are
+   factorisation: bbsprop:extension1 builds its extension inside that class.
+
+**Instance.** The identity of the flat sheet with the slice `t = 0` (FlatSheet,
+`sheetCausality_isCauchySurface_slice`, the instance of T-bbs-s6-cauchy-defs).
+
+### 3. `bbslem:singstable`, the « if »
+
+**[p]** l.2441–2444: « Moreover, we also have $g_1 \prec g'$ on $M^\ast$. Hence any time-like curve
+for $g_1$ can be slightly perturbed to a time-like curve for $g'$ avoiding the singular lines. »
+
+**[r]** In the paper, `g₁` is the glued smooth metric, and the curves pushed off are `g₁`'s.
+`pushOff` (PushOff.lean) pushes off the curves of record of `A`, that is `g₀`'s. In the class
+reading, `g₁` is an abstract `Causal.Causality` with no curves. A ready target needs a reading
+that gives `𝒦`'s members near the lines a local form the push-off can read. One option is
+members that are themselves singular κ-structures with wider cones: the paper's `g″` built
+« using the local models around singular lines » (l.2433). The other is to carry the « if »
+as a named cited input. This entry does not choose between them.
+
+### 4. `bbslem:CTC` through the rays, under DEC-272 (c)
+
+**[r]** Under DEC-272 (c) a closed causal curve `Γ = [σ, r]` of `e(Σ)` avoiding the vertex is its
+own witness: `σ` is closed, and `r` is a continuous positive radius with `[σ, r]` a FutPast `KLe`
+curve. The slide step to a fixed radius (T-bbs-ctc-singular's earlier evidence) is therefore not
+needed. What remains is that `σ` is not constant:
+- **σ constant at a regular point.** CTCOnlyIf's `false_of_cone` covers the future-causal and
+  past-causal rays, null included. `eq_of_kle_smul` covers the de Sitter rays.
+- **σ constant at a point `s ∈ 𝒮`.** `Γ` is a closed non-constant curve of record inside the
+  singular line `e(s)`. It must be excluded through the line's local futures at non-vertex points
+  (FutPastLine's `futIn_lineNbhd`). No declaration states this yet. It is the weak point.
+
+### 5. What would settle this entry
+
+- § 1: `AdSConjugate.lean` compiled sorry-free, as in § 1 above, and the delegated DEC row.
+- § 2: `CauchyEmbedding.lean` compiled sorry-free: the morphism theorem, the two definitions, the
+  remark (at least its lean-causal half) and the flat-sheet instance.
+- § 3: a reading of `𝒦`'s members near the lines, or of the « if » as an input.
+- § 4: a lemma excluding closed curves of record inside one singular line.

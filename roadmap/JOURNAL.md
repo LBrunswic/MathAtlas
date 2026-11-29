@@ -1700,3 +1700,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: d9c7c407 6143c3a6 d85c58ae 4fc7f376 (ledgers)
 - wall time: 15:24–16:00; agents in parallel: 3
 - next: no BBS closer ready: the planner (s6-closure-achronal on the push-off, s6-stable « if », ads-btz-lines on the new Causality, ctc-singular under DEC-272 (c))
+
+## 2026-11-29 16:15 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-s6-closure-achronal (the achronality half, on the push-off), T-bbs-ads-conjugate (new: c₊ as first conjugate points), T-bbs-s6-cauchy-embedding (new: three § 6.5 rows split off -s6-extension)
+- correction: DEC-266 (c) (delegated, mine) misread c₊ as X ∩ P^⊥; the paper defines it as the first conjugate points; corrected by DEC-273 (a); the kPerp theorems stay true, their prose to be fixed by T-bbs-ads-conjugate
+- research: papers/bbs/NOTES-3+1.md N16 (c₊; the Cauchy-embedding route; what stops the « if » of singstable; the rays of bbslem:CTC)
+- planned: s6-stable « if » needs a reading (class members with a local form, or a named cited input); ctc-singular via a new SingularLineCurves step; ads-btz-lines on -ads-conjugate, the gluing still unrouted
+- delegated DEC-273 (a correction and the Cauchy-embedding readings); OQ-175 untouched (the author's)
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-closure-achronal, T-bbs-ads-conjugate, T-bbs-s6-cauchy-embedding
