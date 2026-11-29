@@ -1562,3 +1562,4 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - planned: T-bbs-ctc-singular, T-bbs-vertex-germ-rigidity-lightlike (planner), T-bbs-ads-geodesics; s6-closure-lemma, -stable, -cauchy now on s6-precausality
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-vertex-germ-rigidity, T-bbs-ctc, T-bbs-s6-precausality
+- correction (09:05): DEC-259 was pushed in 24a801c8 with a malformed row (a bare |y| split it into 9 cells), registers check red; repaired in the next commit (delimiters only, the ruling unchanged), registers ✓
