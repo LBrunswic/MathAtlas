@@ -4,6 +4,7 @@ import GXScaffold.BBS.HSDegree
 import GXScaffold.BBS.HSAntipodal
 import GXScaffold.BBS.HSClassification
 import GXScaffold.BBS.HSRemarkReadings
+import GXScaffold.BBS.HSApexDegree
 import GXScaffold.BBS.HSCausal
 import GXScaffold.BBS.HSLinkRemarks
 import GXScaffold.BBS.HSCheminsing

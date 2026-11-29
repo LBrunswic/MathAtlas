@@ -1,20 +1,22 @@
 import GXScaffold.BBS.HSClassification
 import GXScaffold.BBS.HSLinkRemarks
+import GXScaffold.BBS.HSApexDegree
 
 /-!
 # BBS `bbsdef:Hcausal`: causal singular HS-surfaces and causal singular lines; a Misner `𝔢(L)` has a closed causal curve, a time-like one has none
 
-Targets `T-bbs-hcausal` and `T-bbs-hcausal-tachyons` (`roadmap/roadmap.toml`; BBS layer L2 in
-lean-gx). `papers/bbs/legacy/labeled/colI_v1.tex`. 1 `sorry` in 1 declaration (tagged, below). Imports
-`GXScaffold.BBS.HSClassification` (the types of `(Γ_p, ℓ(p))`-circles: Misner, the degree) and
-`GXScaffold.BBS.HSLinkRemarks` (sorry-free; only for the `Iff.rfl` bridge of its
-`CutGlue.hyp`/`CutGlue.IsCausalPast` to `dsHat`/`DSLe`, T-gx-btz-cleanup), over
+Targets `T-bbs-hcausal`, `T-bbs-hcausal-tachyons` and `T-bbs-hcausal-apex-degree`
+(`roadmap/roadmap.toml`; BBS layer L2 in lean-gx). `papers/bbs/legacy/labeled/colI_v1.tex`.
+0 `sorry`. Imports `GXScaffold.BBS.HSClassification` (the types of `(Γ_p, ℓ(p))`-circles: Misner,
+the degree), `GXScaffold.BBS.HSLinkRemarks` (sorry-free; only for the `Iff.rfl` bridge of its
+`CutGlue.hyp`/`CutGlue.IsCausalPast` to `dsHat`/`DSLe`, T-gx-btz-cleanup) and
+`GXScaffold.BBS.HSApexDegree` (sorry-free: the degree of an apex link, and `GX.BiSusp.regHomeo`), over
 the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the scaffold
 `GXScaffold.BBS.{HSSingularities, HSDegree, HSAntipodal, HSPositive}` (sorry-free).
 
-* `bbsdef:Hcausal` — `colI_v1.tex:1114` — partial (unmarked: the « in other words » is imprecise in
-  scope — read for arbitrary, non-compact singular HS-surfaces it fails — and the « if » of its form for singular lines rests
-  on one tagged `sorry`, the degree of an apex link; readings (a)–(d) of SCOPE): the definitions
+* **`bbsdef:Hcausal`** — `colI_v1.tex:1114` — closed in the readings of record (DEC-231: (a), (b),
+  (d) of SCOPE as taken, (c) « some link », (e) the « in other words » is the statement for singular
+  lines; read for arbitrary non-compact singular HS-surfaces it fails, a finding kept): the definitions
   `GX.SingularHSStructure.IsCausal` (first sentence) and `GX.GammaLinkCircle.IsCausalLine` (second
   sentence), through `GX.DSLe`, `GX.SingularHSStructure.IsFutureCausalCurve`, `…HasCCC`,
   `…HasHighDegreeAt`, `GX.LinkType.IsHighDegree`; the « in other words » for singular lines
@@ -72,10 +74,14 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
   `…not_hasCCC_of_future_past` (a developed image containing a future and a past time-like direction).
   Hence **`𝔢(L)` has a CCC iff `L` is Misner** (`…hasCCC_iff_misner`), sorry-free.
 * **Degree `≥ 4` (proved)**: `GX.GammaLinkCircle.DevData.not_isCausal_of_isHighDegree`.
-* **The « in other words » for singular lines**: `GX.GammaLinkCircle.isCausalLine_iff`; its « only
-  if » is sorry-free (`GX.GammaLinkCircle.DevData.not_misner_of_isCausal`); of its « if », the no-CCC
-  half is sorry-free (`…not_hasCCC`), the degree half rests on one tagged `sorry`,
-  `…not_hasHighDegreeAt` (the degree of an apex link of `𝔢(L)` is the degree of `L`).
+* **The « in other words » for singular lines**: `GX.GammaLinkCircle.isCausalLine_iff`, sorry-free;
+  its « only if » `GX.GammaLinkCircle.DevData.not_misner_of_isCausal`; of its « if », the no-CCC
+  half `…not_hasCCC`, the degree half `…not_hasHighDegreeAt` (every link at `p̄` of degree `≥ 1` of
+  an apex of `𝔢(L)` has the degree of `L`, `GX.GammaLinkCircle.DevData.degree_eq_of_isApexLink`,
+  through `GX.LinkType.isHighDegree_iff`).
+* **« Some link » and « every link » agree** (OQ-139 (c)): `GX.SingularHSStructure.HasHighDegreeAt.forall`
+  (two links at `p̄` of one point, one of degree `≥ 1`, have the same degree,
+  `GX.SingularHSStructure.IsApexLink.degree_eq`).
 * **Finding**: `GX.exists_isSingularHSSurface_sing_empty_hasCCC`, a singular HS-surface without
   singular points with a CCC (`𝔢(L) ∖ {p̄, −p̄}`, `L` Misner; `…HasCCC.restrict_reg`).
 
@@ -85,9 +91,9 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
 |---|---|
 | « a singular HS-surface » (l.1116) | ✓ any `GX.SingularHSStructure` (`GX.IsSingularHSSurface` not needed) |
 | « CCC » (l.1116) | ⚠ reading (SCOPE (a), (b)): a closed future causal curve of the regular de Sitter region, causal in the hyperboloid model of `dS²` |
-| « a singularity of degree `≥ 4` » (l.1116) | ⚠ reading (SCOPE (c)): a point of `𝒮` with some link at `p̄` of degree `≥ 4` (space-like, light-like, or trivial holonomy `δᵏ`) |
+| « a singularity of degree `≥ 4` » (l.1116) | ✓ (DEC-231 (c)) a point of `𝒮` with some link at `p̄` of degree `≥ 4` (space-like, light-like, or trivial holonomy `δᵏ`); then every link at `p̄` is (`HasHighDegreeAt.forall`) |
 | « the suspension `𝔢(L)` of the associated circle » (l.1117) | ⚠ for every developing data `Δ` (SCOPE (d)); for some: `isCausalLine_iff_exists` |
-| « in other words » (l.1120–1125) | ✗ fails read for arbitrary non-compact singular HS-surfaces (`exists_isSingularHSSurface_sing_empty_hasCCC`; closed surfaces undecided); for `𝔢(L)`: `isCausalLine_iff`, « only if » proved, « if » on one tagged `sorry` (the apex degree; the no-CCC half, tachyons and trivial holonomy included, is proved) |
+| « in other words » (l.1120–1125) | ✓ for singular lines (DEC-231 (e)): `isCausalLine_iff`, both directions proved (the apex degree through HSApexDegree); ✗ read for arbitrary non-compact singular HS-surfaces (`exists_isSingularHSSurface_sing_empty_hasCCC`, a finding; closed surfaces undecided, an open target) |
 | « Misner singularities » (l.1124) | ✓ `C.linkType = .misner` (HSClassification) |
 | the CTC of a Misner bigon (l.1059–1063) | ✓ `hasCCC_of_misner` (a CCC; that it is time-like is not stated) |
 
@@ -105,9 +111,13 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
 * **(c) Degree.** « Singularity of degree `≥ 4` » is read through the links at `p̄` of the point
   (`GX.SingularHSStructure.IsApexLink`): some link has a type of degree `≥ 4`. The types include
   `trivialHolonomy k` (holonomy `δᵏ`, degree `k`), outside the printed list (HSClassification
-  SCOPE (b)); time-like and degree-`0` types have no degree `≥ 4`. That two links at `p̄` of one
-  point have the same degree is not formalized (HSAntipodal SCOPE (b)); with « every link » read
-  instead, the other direction of `isCausalLine_iff` would need it (a question).
+  SCOPE (b)); time-like and degree-`0` types have no degree `≥ 4`. DEC-231 rules « some link ».
+  Two links at `p̄` of one point have the same degree as soon as one of them has degree `≥ 1`
+  (`GX.SingularHSStructure.IsApexLink.degree_eq`, HSApexDegree: the HS-isomorphism of the two
+  suspensions reads as one `G ∈ SO₀(1,2)` moving `p` to `p′`), so « every link » gives the same
+  notion (`HasHighDegreeAt.forall`). That the links are isomorphic through the move (`IsIsoVia`) is
+  not formalized (HSApexDegree SCOPE (b)), nor is the degree-`0` case of the apex reading (SCOPE (a)
+  there).
 * **(d) `𝔢(L)`** depends on developing data (HSSuspension SCOPE (b), OQ-126 (c)); `IsCausalLine`
   quantifies over all of them, and `isCausalLine_iff_exists` gives the same answer for some.
 * **(e) Finding (l.1120–1125), a scope imprecision (AUDIT-1).** Read literally for every singular
@@ -115,9 +125,10 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
   `𝔢(L)` is an HS-surface without singularities which has a CCC
   (`exists_isSingularHSSurface_sing_empty_hasCCC`). The example is the Misner neighbourhood with its
   singular point cut out; whether the sentence holds for closed surfaces or HS-spheres (l.780,
-  l.1862) is not decided here. The intended reading is the singular-line form. Read for singular lines (the definition's second sentence, the
-  context of l.1109–1112), it is `isCausalLine_iff`, whose « only if » is proved and whose « if »
-  rests on `not_hasHighDegreeAt` only (`not_hasCCC_of_deSitter` is proved, T-bbs-hcausal-tachyons).
+  l.1862) is not decided here (DEC-231 (e): a distinct statement, an open target). The reading of
+  record is the singular-line form (DEC-231 (e); the definition's second sentence, the context of
+  l.1109–1112): it is `isCausalLine_iff`, proved in both directions (`not_hasCCC_of_deSitter`,
+  T-bbs-hcausal-tachyons; `not_hasHighDegreeAt`, T-bbs-hcausal-apex-degree).
   Space-like and light-like circles of degree `≥ 4` and trivial holonomies `δᵏ`, `k ≥ 4`, have no
   CCC either (`hasCCC_iff_misner`: only Misner `𝔢(L)` have one): for them only the degree clause
   makes `𝔢(L)` non-causal.
@@ -1209,50 +1220,6 @@ monotone and periodic; for `n ≠ 0`, the pairing with the null eigenvector `e�
 monotone and scaled by `c > 0` at each turn, so of one sign, while it is positive over a future
 direction and negative over a past one, both reached since `ŝ` is onto. -/
 
-namespace BiSusp
-
-variable {S : Type*} [TopologicalSpace S]
-
-/-- `mk'` on the regular set, as a map into the complement of the poles. -/
-def regMap (q : regSet (univ : Set S)) : ((poles S)ᶜ : Set (BiSusp S)) :=
-  ⟨mk' q.1, by rw [← image_mk'_regSet_univ]; exact ⟨q.1, q.2, rfl⟩⟩
-
-theorem regMap_bijective : Function.Bijective (regMap (S := S)) := by
-  refine ⟨fun a b h => Subtype.ext (mk'_injOn_regSet a.2 b.2 (congrArg Subtype.val h)), fun x => ?_⟩
-  have hx : (x : BiSusp S) ∈ mk' '' regSet (univ : Set S) := by
-    rw [image_mk'_regSet_univ]; exact x.2
-  obtain ⟨q, hq, hqx⟩ := hx
-  exact ⟨⟨q, hq⟩, Subtype.ext hqx⟩
-
-theorem continuous_regMap : Continuous (regMap (S := S)) :=
-  (continuous_mk'.comp continuous_subtype_val).subtype_mk _
-
-theorem isOpenMap_regMap : IsOpenMap (regMap (S := S)) := by
-  intro U hU
-  obtain ⟨V, hV, rfl⟩ := isOpen_induced_iff.1 hU
-  have hO : IsOpen (mk' '' (V ∩ regSet (univ : Set S))) :=
-    isOpen_image_mk' (hV.inter (isOpen_regSet isOpen_univ)) inter_subset_right
-  have e : regMap '' (Subtype.val ⁻¹' V) =
-      Subtype.val ⁻¹' (mk' '' (V ∩ regSet (univ : Set S))) := by
-    ext x
-    constructor
-    · rintro ⟨q, hq, rfl⟩
-      exact ⟨q.1, ⟨hq, q.2⟩, rfl⟩
-    · rintro ⟨q, ⟨hqV, hq⟩, hqx⟩
-      exact ⟨⟨q, hq⟩, hqV, Subtype.ext hqx⟩
-  rw [e]
-  exact hO.preimage continuous_subtype_val
-
-/-- **The regular part of `BiSusp S` is `S × ]0, π[`**: `mk'` restricted to `regSet univ` is a
-homeomorphism onto the complement of the poles. -/
-def regHomeo : regSet (univ : Set S) ≃ₜ ((poles S)ᶜ : Set (BiSusp S)) :=
-  (Equiv.ofBijective _ regMap_bijective).toHomeomorphOfContinuousOpen continuous_regMap
-    isOpenMap_regMap
-
-theorem coe_regHomeo (q : regSet (univ : Set S)) : (regHomeo q : BiSusp S) = mk' q.1 := rfl
-
-end BiSusp
-
 namespace GammaLinkCircle.DevData
 
 variable {L : Type} [TopologicalSpace L] {C : GammaLinkCircle L} (Δ : C.DevData)
@@ -1918,11 +1885,31 @@ theorem GammaLinkCircle.DevData.hasCCC_iff_misner (Δ : C.DevData) :
   · exact Δ.not_hasCCC_of_null hq h
   · exact Δ.not_hasCCC_of_deSitter_of_ne_misner hq h₁ h
 
-/-- The apices of `𝔢(L)` are of degree `< 4` when `L` is. -/
+/-- **A type has degree `≥ 4` iff its degree is `≥ 4`** (`GX.LinkType.degree`, HSApexDegree). -/
+theorem LinkType.isHighDegree_iff (t : LinkType) : t.IsHighDegree ↔ 4 ≤ t.degree := by
+  rcases t with ⟨_ | _, a⟩ | _ | _ | _ | (_ | _) | (_ | _) | ⟨_ | _, k⟩ | ⟨_ | _, _ | _, k⟩ | k <;>
+    simp [LinkType.IsHighDegree, LinkType.degree]
+
+/-- **The apices of `𝔢(L)` are of degree `< 4` when `L` is**: every link at `p̄` of `p̄` or `−p̄` of
+degree `≥ 1` has the degree of `L` (`GX.GammaLinkCircle.DevData.degree_eq_of_isApexLink`). -/
 theorem GammaLinkCircle.DevData.not_hasHighDegreeAt (Δ : C.DevData)
     (h₂ : ¬ C.linkType.IsHighDegree) : ∀ x ∈ Δ.suspStructure.sing,
       ¬ Δ.suspStructure.HasHighDegreeAt x := by
-  sorry -- SORRY(bbsdef:Hcausal): an apex link of a point of 𝒮 is any (Γ_q, ℓ(q))-circle C' whose 𝔢(C') is HS-isomorphic near p̄' to a neighbourhood of the point; that C' is then isomorphic to L (at p̄) or to its antipodal circle (at −p̄) through a move q ↦ C.pt, and that the degree is invariant under moved isomorphisms, is the developing argument on the punctured neighbourhood left open by HSAntipodal SCOPE (b) (l.850–852, « determine the HS-singular point up to HS-isomorphism »), not formalized
+  rintro x hx ⟨L', _, C', hlink, hhigh⟩
+  rw [LinkType.isHighDegree_iff] at hhigh h₂
+  have := Δ.degree_eq_of_isApexLink hx hlink (by omega)
+  omega
+
+/-- **« Some link » and « every link » agree** (OQ-139 (c), ruled « some link » by DEC-231): at a
+singularity of degree `≥ 4`, every link at `p̄` has degree `≥ 4`
+(`GX.SingularHSStructure.IsApexLink.degree_eq`). -/
+theorem SingularHSStructure.HasHighDegreeAt.forall {M : Type*} [TopologicalSpace M]
+    {A : SingularHSStructure M} {x : M} (h : A.HasHighDegreeAt x) {L₁ : Type} [TopologicalSpace L₁]
+    {C₁ : GammaLinkCircle L₁} (hC₁ : A.IsApexLink x C₁) : C₁.linkType.IsHighDegree := by
+  obtain ⟨L', _, C', hC', hhigh⟩ := h
+  rw [LinkType.isHighDegree_iff] at hhigh ⊢
+  have := hC₁.degree_eq hC' (by omega)
+  omega
 
 /-- **The « only if » of the « in other words », sorry-free**: a causal singular line is neither
 Misner nor of degree `≥ 4`, already when `𝔢(L)` is causal for one developing data. -/

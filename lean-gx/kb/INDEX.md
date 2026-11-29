@@ -283,3 +283,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0273](entries/0273-a-graduation-s-preservation-check-needs.md) | pattern | A graduation's preservation check needs no saved old oleans |
 | [0274](entries/0274-for-an-indexed-glued-atlas-causal-cbg-gl.md) | pattern | For an indexed glued atlas (Causal.CBG.gluedChartedSpace over a chain/family), prove each  |
 | [0275](entries/0275-a-per-module-behaviour-preservation-prob.md) | pattern | A per-module behaviour-preservation probe is the T-btz-trace-graduate probe_source with mo |
+| [0276](entries/0276-to-compare-two-suspensions-near-their-ap.md) | pattern | To compare two suspensions near their apices, lift the punctured cone L̃ × ]0, δ[ (paramet |
+| [0277](entries/0277-g-p-p-for-an-apex-reading.md) | pattern | G p = p′ for an apex reading |
+| [0278](entries/0278-the-degree-of-a-p-p-circle-is-gx-linktyp.md) | pattern | The degree of a (Γ_p, ℓ(p))-circle is GX.LinkType.degree. Read it off any oriented lifted  |
+| [0279](entries/0279-a-lift-d-of-the-developing-map-of-given.md) | pattern | A lift D of the developing map of given developing data Δ (GX.GammaLinkCircle.DevData.exis |
+| [0280](entries/0280-hs-isomorphisms-of-singular-hs-structure.md) | pattern | HS-isomorphisms of singular HS-structures compose and invert (GX.SingularHSStructure.IsIso |

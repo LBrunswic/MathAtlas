@@ -1,0 +1,48 @@
+{
+  "target": "T-bbs-hcausal-apex-degree",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:Hcausal",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Ledger span is l.1114-1118, the definition environment. Its two sentences are GX.SingularHSStructure.IsCausal and GX.GammaLinkCircle.IsCausalLine. These are definitions, and their readings (a), (b), (d) were ruled as taken by DEC-231, with (c) ruled as 'some link'. The 'in other words' at l.1120-1125 sits outside the environment. DEC-231 (e) makes its singular-line form the statement of record, and that form is GX.GammaLinkCircle.isCausalLine_iff, now proved in both directions. Its statement is byte-identical to HEAD. not_hasHighDegreeAt keeps its HEAD statement: only the proof and the docstring changed, and no hypothesis was added. The proof goes through LinkType.isHighDegree_iff and degree_eq_of_isApexLink, which covers both apices: north directly, south through the flip and LinkType.degree_antipode. The 'every link' reading of (c) is also delivered, by HasHighDegreeAt.forall. Its hypothesis 'degree >= 1' is discharged from degree >= 4. So nothing printed in the label lacks a Lean proof under the ruled readings. The surface-wide form of the 'in other words' is false (exists_isSingularHSSurface_sing_empty_hasCCC). It stays a disclosed finding, as DEC-213/DEC-231 require, and the closed-surface form is an open target. The Lean degree >= 4 also counts trivialHolonomy k >= 4. That is at a non-time-like p, so it is within the printed 'space-like or light-like of degree >= 4' by the position of p, and it is disclosed (HSClassification SCOPE (b)). The mark is justified."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "Ran 'taskset -c 0-11 lake env lean -DwarningAsError=true' on scaffold/GXScaffold/BBS/HSApexDegree.lean and on scaffold/GXScaffold/BBS/HSCausal.lean. Both exited 0 with no output. No lake build was run. Every 'sorry' in the two files is docstring prose. A probe (campaign/T-bbs-hcausal-apex-degree/AxProbe.lean, deleted afterwards) ran #print axioms on 14 declarations: the 11 REPORT decls, plus exists_isApexLink_south_degree_four, apex_reading and LinkType.isHighDegree_iff. All give [propext, Classical.choice, Quot.sound]. Neither file contains axiom, opaque, extern, implemented_by or native_decide. Note: the HSCausal.olean the probe imported is 14 s older than HSCausal.lean. The direct lake env lean check of the source covers that gap."
+  },
+  "checks": {
+    "tagged_sorry_closed": "yes. not_hasHighDegreeAt and isCausalLine_iff have the same statements as HEAD and no added hypothesis.",
+    "new_theorems_nonvacuous": "degree_eq_of_isApexLink, IsApexLink.degree_eq and HasHighDegreeAt.forall have hypotheses that are only an apex link plus 'degree >= 1'. Their proofs go through apex_reading via phi and phi^-1, and none is vacuous. exists_isApexLink_south_degree_four builds a trivialHolonomy-4 circle at a de Sitter point, real DevData, the flip as a non-identity HS-isomorphism, and C.antipode of degree 4. It applies degree_eq_of_isApexLink to that data, so the hypotheses are genuinely inhabited. Caveat: in this instance the conclusion also follows from linkType_antipode, so the instance shows the hypotheses can hold but not that the theorem has content beyond the antipode. That is acceptable for non-vacuity.",
+    "scope_a_b_honest": "yes. (a): apex_reading carries hD0u : range D0 = univ, and the degree lemmas need one link of degree >= 1, as the statements say. (b): apex_reading's m is unconstrained, and no IsIsoVia or homeomorphism of links is built.",
+    "moved_decls_unchanged": "yes. The namespace BiSusp block removed from HSCausal (regMap, regMap_bijective, continuous_regMap, isOpenMap_regMap, regHomeo, coe_regHomeo) and the block in HSApexDegree are textually identical (diff empty).",
+    "may_graduate": "yes"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-hcausal-apex-degree/REPORT.json findings[1]",
+      "what": "The finding opens 'the converse direction, which the paper leaves to the reader, is now proved in degree != 0'. The converse of l.850-852 would be that the singular point determines the link up to isomorphism. What is proved is weaker: an apex reading by one G with G p = p', a covering map psi of unconstrained degree m, and invariance of the degree. HSApexDegree's own checklist (a warning mark, 'a homeomorphism of the links is not built') and its SCOPE (b) are accurate. The REPORT headline overstates.",
+      "fix": "When curating, word it as 'the degree half of the converse (and an apex reading by one G) is proved in degree != 0; the link isomorphism is not'."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/README.md",
+      "what": "The README still counts HSCausal's tagged sorry ('5 tagged sorrys'). The README is outside the dispatch and was rightly not edited, but it is now stale.",
+      "fix": "The integrating loop drops the count to 4 and removes HSCausal from the sorry list."
+    },
+    {
+      "severity": "minor",
+      "where": "papers/bbs/ledger (bbsdef:Hcausal row)",
+      "what": "The ledger row still has decls = [] and blocked_on naming this target's sorry.",
+      "fix": "On graduation, curate the row with the REPORT's decls and clear blocked_on."
+    }
+  ],
+  "scope_check": "git status --short shows four paths under lean-gx: HSApexDegree.lean (new), HSCausal.lean, GXScaffold.lean (one import line, listed in the REPORT and needed) and the campaign directory. The other modified paths (papers/*/certificate/restatements.toml, RESTATED.md and the untracked restate/CHECK-*.json) were already present when this audit began. They are /restate loop register work (bbs entries moved to 'blocked' with OQ ids), not the closer's. lean-gx/README.md is untouched.",
+  "not_reaudited": "exists_isSingularHSSurface_sing_empty_hasCCC, the refutation of the surface-wide 'in other words', was audited under T-bbs-hcausal AUDIT-1. It is unchanged here, and this audit checked only its axioms."
+}
