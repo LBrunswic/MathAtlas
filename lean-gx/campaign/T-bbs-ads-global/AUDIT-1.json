@@ -1,0 +1,39 @@
+{
+ "target": "T-bbs-ads-global",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: background prose colI_v1.tex l.446-470, kind research, DEC-259 (d))",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label to mark and none is marked. The bold `GX.…` names in Main declarations do not match ledger.py's mark regex (it needs a `prefix:` label), and other strict GX files bold names the same way. DEC-259 (d) is matched and generalised to every d: AdSCover d = ℝ × ℝᵈ, adsCoverMap(θ,y) = (√(1+|y|²) cos θ, √(1+|y|²) sin θ, y) lands in kModel (−1) d (x0² + t² − |y|² = 1), the structure is pullbackChartedSpace, and the conformal map is recorded beside it. Checked against the metric: with r = 2ρ/(1−ρ²) the AdS metric is ((1+ρ²)/(1−ρ²))² times (−dθ² + 4|du|²/(1+|u|²)²), the hemisphere metric. So adsConformal is the right map; only the homeomorphism is formalised, and that is disclosed. Covering: Prod.map Circle.exp id is an additive quotient covering whose kernel 2πℤ × {0} is discrete, conjugated by the homeomorphism kCircleHomeo : 𝕊¹ × ℝᵈ ≃ₜ X₋₁. The proof is sound. Deck group: Deck p = {φ : E ≃ₜ E // p ∘ φ = p} (GX/Topology/UniversalCover). existsUnique_adsDeck uses the integer-valued continuous function (φθ − θ)/2π on the connected space, and adsDeckEquiv : Multiplicative ℤ ≃* Deck adsCover is a genuine MulEquiv. Lifts: the rotations θ ↦ θ+α and −1 ↦ (θ+π, −y) are proved over π and are (G,X)-morphisms. kNegOne needs Even d, which is necessary, since det(−1) = (−1)^d on ℝ^{d+2}. Charts: the A_n are open and disjoint, the complement of their union is exactly π⁻¹{x0 = 0}, and adsChartHomeo maps onto the half {(−1)ⁿx0 > 0}. The quadric-versus-projective reading is disclosed (SCOPE (a)). Time order: IsCausalCurve is RegClause read through π, with KLe (−1) ⇔ −1 < ⟨a,b⟩ ≤ 1 ∧ ω(a,b) ≥ 0. The monotonicity proof is correct: continuity confines Δθ to |Δθ| < π, where sin ≥ 0 forces Δθ ≥ 0. The hypothesis is non-vacuous: my probe built a KLe curve from A_0 to A_2 (the axis θ = 2πs, through isCausalCurve_axis and KLt.kle), and it typechecks. kle_chart_iff shows that chart-reading equals π-reading locally for KLe; nothing is shown for KLt. Conjugate points: forall_mem_range_adsGeodLift_iff (d ≥ 1, which is necessary because at d = 0 the axis is the only geodesic) reads l.453–461 correctly. 'On every time-like geodesic through p̃0' covers all the radial geodesics u ↦ exp(uσ), u ∈ ℝ, and adsGeodLift is proved to be the unique continuous lift. The centres include n = 0, as the paper's 'precisely the centers of the A_n' does. For l.463–465, exists_isCausalCurve_adsConjPlus proves 'every later conjugate point lies in the future of p+' for n ≥ 2. 'Future conjugate points are n ≥ 1' follows from le_of_isCausalCurve_adsChart but is not assembled, and adsConj_first is only a statement about angles of centres (see findings). All statements are at the base point p̃0 only (see findings)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSCover.lean` (from lean-gx/) produces no output, so it passes; the file sets no option. The one `sorry` token is the docstring line 29 ('0 `sorry`'). #print axioms on all 34 REPORT-named and extra declarations gives [propext, Classical.choice, Quot.sound]. The probe was written under campaign/T-bbs-ads-global/probe_tmp/ and deleted. Scope: in lean-gx, git status shows only the new AdSCover.lean, campaign/T-bbs-ads-global/, and the GXScaffold.lean import (line 16; the two CTCMisnerLine lines belong to the other closer). Name clashes: none of the 110 declaration names collides with GX/, the scaffold, or CTCMisnerLine*.lean. The near-hits (mk, angle, continuous_mk, continuous_mk') are in other namespaces (AdSCover vs BiSusp/GTilde/BTZ…), and isGXMorphism_of_comp_eq_smul_pullback, eq_of_continuous_of_forall_eq_intCast, isCoveringMap_exp_prod, kCircleHomeo, kGeod, kGeod_eq, kC_sq, kS_sq_mul, IsUnitFutureTimelike, fst_sq_add_sq_of_mem, kRotElt, kNegOne, le_of_lt_half_pi are all new."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/AdSCover.lean:75-86",
+   "what": "The Hypothesis checklist skips two claims of the target's range l.446–470. One is l.452–455: space-like and light-like geodesics lie in one A_n, and every time-like geodesic meets every A_n. The other is l.466–470: the future of p in A_0 is a convex cone, and the future of p in ũAdS is that cone together with every A_n, n > 0. Both are left out only implicitly, through SCOPE (c) ('Geodesics … are T-bbs-ads-geodesics'; 'I±, J± not built').",
+   "fix": "Add two checklist rows marked ⚠ not proved here, naming T-bbs-ads-geodesics for l.452–455 and an I±/J± follow-up for l.466–470."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/AdSCover.lean:945-952, 85-86",
+   "what": "The conjugate-point results are stated only at the base point p̃0 = (0,0), the centre of A_0. The paper's statement is for any p with A_0 = A(p). The A_n family is defined relative to p0, so this is the paper's statement up to the transitive action of lifted isometries, but that action is not proved and the checklist marks the row ✓ without saying so. Separately, adsConj_first only says 'a centre with θ > 0 has θ ≥ π'. That is an arithmetic fact about adsCentre n. The causal content ('conjugate points in the future of p̃0 are centres with n ≥ 1') follows from le_of_isCausalCurve_adsChart but is not stated.",
+   "fix": "Note 'at p̃0 (homogeneity not proved)' in the conjugate-point rows. Optionally state: a future causal curve from adsCentre 0 to adsCentre n has 0 ≤ n."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/AdSCover.lean:22-27, 1014",
+   "what": "Docstring cosmetics. l.463 is quoted twice, in two separate > blocks. The section numbering jumps from § 6 to § 8 (kle_chart_iff has no § 7 header). Main declarations say the structure is 'the only one making π a morphism'. maximalAtlas_adsCover proves only maximalAtlas = gxPullbackAtlas π, from which uniqueness is a one-step corollary that is not stated.",
+   "fix": "Merge the quotes, renumber, and phrase it as 'its maximal atlas is the pull-back atlas (hence the unique …)'."
+  }
+ ]
+}

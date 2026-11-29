@@ -1,0 +1,108 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ads-global",
+ "files": [
+  "scaffold/GXScaffold/BBS/AdSCover.lean"
+ ],
+ "import_lines": [
+  "scaffold/GXScaffold.lean: import GXScaffold.BBS.AdSCover (line 16)"
+ ],
+ "builds": true,
+ "warningAsError": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "(none: background prose colI_v1.tex l.446-470, kind research)",
+   "tex_lines": [
+    446,
+    470
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.AdSCover",
+    "GX.adsCover",
+    "GX.isCoveringMap_adsCover",
+    "GX.adsCoverChartedSpace",
+    "GX.isGXMorphism_adsCover",
+    "GX.maximalAtlas_adsCover",
+    "GX.adsDeckEquiv",
+    "GX.existsUnique_adsDeck",
+    "GX.adsNegLift",
+    "GX.isGXMorphism_adsNegLift",
+    "GX.adsRotLift",
+    "GX.adsChart",
+    "GX.adsChartHomeo",
+    "GX.not_mem_iUnion_adsChart_iff",
+    "GX.monotoneOn_angle_of_isCausalCurve",
+    "GX.le_of_isCausalCurve_adsChart",
+    "GX.isCausalCurve_adsCentre",
+    "GX.adsGeodLift",
+    "GX.eq_adsGeodLift",
+    "GX.forall_mem_range_adsGeodLift_iff",
+    "GX.adsConjPlus",
+    "GX.adsConj_first",
+    "GX.exists_isCausalCurve_adsConjPlus",
+    "GX.adsConformal",
+    "GX.kle_chart_iff",
+    "GX.nonneg_of_isCausalCurve_adsCentre"
+   ],
+   "hypotheses": [
+    {
+     "paper": "uAdS_3, universal covering of AdS_3",
+     "here": "carried, every d",
+     "note": "covering of the quadric kModel (-1) d by R x R^d, simply connected (contractible instance)"
+    },
+    {
+     "paper": "its AdS structure",
+     "here": "reading (DEC-259 (d) construction; DEC-262 delegated)",
+     "note": "pull-back of the (G_-1, X_-1)-structure by pi; unique making pi a morphism (maximalAtlas_adsCover)"
+    },
+    {
+     "paper": "conjugate point: on every time-like geodesic through p (l.453-455)",
+     "here": "carried",
+     "note": "read on the lifts through p~0 of the radial time-like geodesics u -> exp(u sigma), sigma unit future, u in R; needs d >= 1; proved at p~0 only, transport by lifted isometries not proved"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "None against the paper: every claim of l.446-465 within the target's scope holds as printed (in the readings below).",
+    "l.457-458 « copies of the affine chart A(p) »: in the quadric model the complement of p0^perp has two components {x0>0}, {x0<0}; A_n is homeomorphic (by pi) to the one of sign (-1)^n, and each is a copy of the projective A(p0) in AdS_{3,+}; the lift of -1, (theta,y) -> (theta+pi,-y), carries A_n to A_{n+1}."
+   ],
+   "questions": [
+    "Which AdS is covered: the paper's AdS_3 of l.383 is the quadric, its AdS_{3,+} (l.394, the projective model) is the quotient by -1. Reading taken (DEC-262): the cover of the quadric kModel (-1) d (deck group Z = <theta -> theta + 2 pi>); over AdS_{3,+} the deck group would be <adsNegLift> (adsNegLift^2 = adsDeck 1), recorded but not stated as a deck group since AdS_{3,+} is not in the library.",
+    "« conformally isometric to D^2 x R » (l.447): only the homeomorphism (theta,y) -> (theta, y/(1+sqrt(1+|y|^2))) is formalized (adsConformal; DEC-262); the conformal factor is not, there being no Lorentzian metric object on uAdS.",
+    "Causal curves of uAdS (DEC-262): read as FutPast's RegClause through the developing map pi on [0,1] (AdSCover.IsCausalCurve); kle_chart_iff proves the reading is chart-independent."
+   ],
+   "not_formalized": [
+    "l.452-455: space-like/light-like geodesics in one A_n, time-like ones meeting every A_n (T-bbs-ads-geodesics)",
+    "l.466-470: the future of p in A_0 (a convex cone) and in uAdS (I+-, J+- of uAdS not built)"
+   ]
+  }
+ ],
+ "instances": [
+  "GX.adsGeodLift_timeUnit: sigma = e_t = (1,0) is unit future time-like and its radial geodesic lifts to the time axis u -> (u,0), which meets every centre (n pi, 0) (adsGeodLift_mul_pi) and is a future time-like curve from the centre of A_n to that of A_{n+1} (isCausalCurve_adsCentre).",
+  "GX.forall_mem_range_adsGeodLift_iff uses the second instance sigma = (sqrt 2, e_1) (d >= 1)."
+ ],
+ "extra_decls": [
+  "GX.isGXMorphism_of_comp_eq_smul_pullback",
+  "GX.eq_of_continuous_of_forall_eq_intCast",
+  "GX.isCoveringMap_exp_prod",
+  "GX.kCircleHomeo",
+  "GX.kGeod_eq",
+  "GX.kC_sq",
+  "GX.kS_sq_mul",
+  "GX.isCausalCurve_axis"
+ ],
+ "kb_proposals": [
+  "uAdS is GX.AdSCover d = R x R^d (a def type synonym: ChartedSpace's model is an outParam, so a ChartedSpace (kModel (-1) d) instance on the bare product would clash with mathlib's), covering kModel (-1) d by GX.adsCover; its (G,X)-structure is the instance adsCoverChartedSpace = pullbackChartedSpace, and any lift phi of g in G (adsCover o phi = g . adsCover) is a (G,X)-morphism by GX.isGXMorphism_of_comp_eq_smul_pullback.",
+  "A product covering R x E -> S^1 x E: build it as an additive quotient covering, Topology.IsQuotientMap.isAddQuotientCoveringMap_of_isDiscrete_ker_addMonoidHom on (QuotientAddGroup.mk').prodMap id (kernel = image of zmultiples under a -> (a,0), IsDiscrete.image isInducing_prodMkLeft), then homeomorph_comp with AddCircle.homeomorphCircle'; mathlib has no IsCoveringMap.prodMap at this pin."
+ ],
+ "notes": "Sorry-free, passes lake env lean -DwarningAsError=true, sets no option, imports only strict GX modules (GX.BBS.FutPast, GX.Structure.Developing): ready to graduate to GX/BBS/AdSCover.lean as the roadmap planned. No name clashes with GX/ or the scaffold (AdSCover.mk/angle/space are namespaced). The dispatch's planned strict path was lean-gx/GX/BBS/AdSCover.lean; it was written in the scaffold per this dispatch. Status set to partial after AUDIT-1: l.452-455 and l.466-470 of the range are not formalized, conjugate points at p~0 only.",
+ "audit_fixes": "AUDIT-1 (minor): checklist rows for l.452-455 and l.466-470 (not formalized, SCOPE (c)); conjugate-point rows marked at p~0 only; corollary nonneg_of_isCausalCurve_adsCentre; l.463 quoted once; sections renumbered 1-7; uniqueness reworded via maximalAtlas = pull-back atlas; DEC-259 (d), DEC-262 cited."
+}
