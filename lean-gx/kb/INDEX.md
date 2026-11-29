@@ -352,3 +352,15 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0342](entries/0342-reg-of-a-singularhsstructure.md) | pattern | Reg Σ of a SingularHSStructure |
 | [0343](entries/0343-to-compute-in-e-l-choose-the-developing.md) | pattern | To compute in e(L), choose the developing data |
 | [0344](entries/0344-p-at-a-time-like-point-offers-only-the-h.md) | pattern | Γ_p at a time-like point offers only the half-turn (gammaHalfTurn); links of cone angle kπ |
+| [0345](entries/0345-e-phi-of-a-lifted-hs-isomorphism-phi-is.md) | pattern | e(phi) of a lifted HS-isomorphism phi is GX.Susp.posChart phi (off the vertex) or GX.suspC |
+| [0346](entries/0346-the-flip-sigma-t-sigma-pi-t-is-a-lifted.md) | pattern | The flip [sigma, t] -> [sigma, pi - t] is a lifted isomorphism e(L) = e(L^-) reading the i |
+| [0347](entries/0347-interactions-of-a-singular-kappa-spaceti.md) | pattern | Interactions of a singular kappa-spacetime |
+| [0348](entries/0348-to-prove-a-property-constant-along-a-con.md) | pattern | To prove a property constant along a connected set from local propagation, cover it by u = |
+| [0349](entries/0349-the-type-of-a-singular-line-of-record-de.md) | pattern | The type of a singular line of record (DEC-254) is GX.LinkType.antiClass t = {t, t.antipod |
+| [0350](entries/0350-descending-an-apex-reading.md) | pattern | Descending an apex reading |
+| [0351](entries/0351-converse-of-the-link-determines-the-hs-s.md) | pattern | Converse of « the link determines the HS-singularity » |
+| [0352](entries/0352-the-image-of-a-p-p-circle-under-a-move-b.md) | pattern | The image of a (Γ_p, ℓ(p))-circle under a move B is GX.GammaLinkCircle.moveBy C B (charts  |
+| [0353](entries/0353-the-local-causal-relation-of-x-kappa-is.md) | pattern | The local causal relation of X_kappa is GX.KLe kappa a b (polar > -1, tangent part b - <a, |
+| [0354](entries/0354-the-achronality-of-the-light-cone-of-p0.md) | pattern | The achronality of the light cone of p0 in AdS is GX.klt_kBase_of_kle (barrier lemma); wit |
+| [0355](entries/0355-chart-values-of-e-e-l-are-up-to-diag-1-g.md) | pattern | Chart values of e(e(L)) are, up to diag(1, g), g in Gamma_p, kStraight(alpha p + beta vlif |
+| [0356](entries/0356-connectedcomponents-suspcone-h-is-equiva.md) | pattern | ConnectedComponents (suspCone H) is equivalent to ConnectedComponents H (GX.nonempty_conne |

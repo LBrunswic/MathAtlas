@@ -1,0 +1,60 @@
+{
+  "target": "T-bbs-singular-lines-type",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:singline (prose l.988-989: the rays over the singular points of Sigma_x)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Lean >= paper. isSingLinePointVia_ray holds for any lifted singular HS-structure B, any sigma in B.sing with a lifted isomorphism phi onto an open subset of e(L) (exactly the local model of record of IsLiftedSingularHSSurface, DEC-252 (b), DEC-253 (a)), every r > 0, every kappa; x need not be an interaction (dropped hypothesis, a generalisation). Conclusion IsSingLinePointVia (e(Sigma)) [sigma, r] Delta is DEC-253 (b)'s germ reading of 'the link of y is isomorphic to e(L)'. The suspension tool is sound: kSusp_isIso checks both clauses of SingularChartStructure.IsIso on Susp.posChart phi (singular sets matched by mk_mem_kSuspSing_iff for r > 0; in cone charts the map reads kLinGroup g = diag(1, g) by kConeChart_map_eventually_eq, from the lift identity b.lift(phi y) = g(a.lift y) and kStraight_lorentz); kSusp_isIso_congr covers the vertex for a global f (vertex to vertex, both singular via Susp.O). The ray point is then centred by the strict IsIso.isSingLinePointVia (centrePH). No label mark; nothing claimed beyond 'closed, unmarked' (the prose has no label of its own)."
+    },
+    {
+      "label": "bbsdef:singline (prose l.992-994: interactions discrete and closed; near an interaction, singular lines of constant type)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Lean >= paper. isDiscrete_isClosed_interactions gives mathlib IsDiscrete (subspace discrete) and IsClosed of {y | IsInteraction y} for every IsSingularKSpacetime, every kappa; the stronger exists_nhds_subsingleton (at most one interaction per neighbourhood) is proved by IsInteraction.map_mem_O (off the vertex every singular point of e(Sigma) is a singular-line point, via the ray theorem; so an interaction goes to the vertex) and injectivity of the chart. exists_nhds_interaction: open U with x the only interaction, and every singular y != x in U on a connected singular line l contained in U \\ {x}, all of whose points carry the same Delta: constancy of the type in the strongest (same link) sense. Instance exists_interaction_discrete (e(HS^2), interactions = the vertex, nonempty) shows the hypotheses are met with a nonempty interaction set."
+    },
+    {
+      "label": "bbsdef:singline (prose l.983-986: the type of a singular line, well defined and constant along it)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Row correctly 'partial', unmarked. Sorry-free: HasLineType, LineType.degree (= LinkType.degree through toLine, degree_toLine), HasLineType.eventually, IsSingLinePoint.exists_hasLineType, and the reduction IsSingularLine.hasLineType_of_unique, which is true: the cover of l by the open sets u (type t near z) and v (some t' != t near z) uses only that each point has some line type and propagation, and the preconnectedness of l; hwd is used only at the intersection point. The hypothesis hwd has no sorry-free instance (it is exactly what the Open file's sorry supplies); this is disclosed ('constancy proved under well-definedness'). The Open file's single sorry (linkType_eq_or_antipode, l.78) carries a SORRY(T-bbs-singular-lines-type) tag with the obstruction; its three consequences carry sorryAx in #print axioms; SingularLinesType.lean does not import the Open file (Open imports Type, not conversely) and none of its declarations depends on sorryAx (probe). The finding (exists_singLine_two_linkTypes) is true and correctly called imprecise (not a not_ refutation): at every point of the line of e(e(L)), L elliptic at the pole with cone angle pi, both e(L) and e(L^-) are links (IsSingLinePointVia.antipode via the suspended flip, a lifted isomorphism reading the identity on lifts by suspVec_negPt_flip), and timelike true pi != timelike false pi (linkType_antipode_ne, case analysis over HS.region). The paper itself points to rk:p-p at l.994. The light-like half of the finding (cuspidal <-> extreme BTZ, future <-> past) is not witnessed by a Lean instance but is immediate from LinkType.antipode's definition and linkType_antipode. Reading caveat (minor finding 1): HasLineType uses LinkType.toLine, which forgets the cone angle and the positive/negative flag of space-like and light-like types; the paper's 'type' up to the antipode keeps both."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/SingularLinesType.lean: exit 0, no output; no set_option / linter option in either file; grep 'sorry' in SingularLinesType.lean finds only two docstring mentions (l.9, l.88), no term. SingularLinesTypeOpen.lean: exit 0, one 'declaration uses sorry' warning at l.75 (the tagged one). #print axioms (probe under the campaign directory, deleted): all 24 main-file declarations named by the REPORT [propext, Classical.choice, Quot.sound]; linkType_eq_or_antipode, IsSingularLine.hasLineType, IsSingularLine.degree_eq add sorryAx, as disclosed. No lake build run (as dispatched)."
+  },
+  "answers": {
+    "q1_rays_discreteness_tool": "True and sound; see labels 1 and 2.",
+    "q2_reduction_and_isolation": "hasLineType_of_unique is true; the Open sorry is tagged and isolated; nothing in SingularLinesType.lean depends on it (import direction and axiom probe).",
+    "q3_finding": "True; 'imprecise' (degenerate, no not_ name) is the right wording, the paper acknowledging it through rk:p-p.",
+    "q4_up_to_antipode_ruling": "Yes. Under the widened delegation (definitional choices free, printed reading recorded beside it) the master may rule that 'the type of the singular line' is the class {t, t^-} of the link type under LinkType.antipode. It is a sound definition: antipode is an involution (antipode_antipode), so the classes are its orbits (a Quot or an unordered pair), toLine factors through it (toLine_antipode), and the class is the finest apex-independent invariant the flip leaves (the finding shows nothing finer than the class can be well defined, since every point has links of type t and t^-). Existence of a class at every singular-line point is sorry-free (exists_hasLineType); its uniqueness, hence 'the type of the line', is exactly the Open file's sorry, so the definition of record is sound but its well-definedness theorem stays open. It should be the class, not toLine, which is strictly coarser (forgets cone angle and positivity, cf. bbsrem l.930: positive and negative hyperbolic circles are not isomorphic).",
+    "q5_instances": "Real Lean terms, sorry-free, standard axioms: exists_singLine_two_linkTypes, DevData.isSingLinePointVia_ray_north, exists_interaction_discrete, DevData.hasLineType_singLine.",
+    "q6_build": "0 sorry, standard axioms, no linter option, -DwarningAsError=true passes.",
+    "q7_scope": "git status in lean-gx: the dispatched new files, the two import lines in scaffold/GXScaffold.lean, the campaign directory; LinkDeterminesOpen.lean, LinkDeterminesDescent.lean and campaign/T-bbs-link-determines-descent belong to the other closers. Hub-level modifications (restatements, RESTATED.md, roadmap.toml) are other loops' and outside this closer's files."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/SingularLinesType.lean:504 (HasLineType), REPORT.json labels[2].questions",
+      "what": "The reading of record for 'the type of the singular line' is LinkType.toLine, which forgets not only the cone angle (disclosed in the REPORT's question) but also the positive/negative flag of space-like and light-like types (not disclosed). The constancy reduction is thus stated for an invariant strictly coarser than the paper's type up to the antipode. Disclosed as a reading on a partial row, so not major.",
+      "fix": "Add the antipodal class (Quot of LinkType by antipode, or the pair {t, t.antipode}) as the type of record, a HasLinkClass predicate beside HasLineType, the same reduction for it (the proof is identical), and state the Open sorry's consequence for the class; mention positivity in the REPORT question."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/SingularLinesType.lean:536 (IsSingularLine.hasLineType_of_unique)",
+      "what": "The hypothesis hwd has no sorry-free instance on any singular line (it is the Open sorry's content); the reduction is true but its hypothesis is not yet shown satisfiable. Disclosed ('under well-definedness'), and the row is partial.",
+      "fix": "None required; when the descent lands, add an instance of hwd on the line of e(e(L))."
+    },
+    {
+      "severity": "minor",
+      "where": "REPORT.json labels[2].findings[0]",
+      "what": "The finding's light-like half (cuspidal <-> extreme BTZ, future <-> past) has no Lean witness; only the time-like case is instantiated (linkType_antipode_ne needs minkQ p < 0). It is immediate from LinkType.antipode, so the claim is true.",
+      "fix": "Say in the finding that the light-like case follows from the definition of LinkType.antipode, or add a light-like instance."
+    }
+  ]
+}

@@ -117,5 +117,8 @@ import GX.BBS.PositiveEvery
 import GX.BBS.SingularAdS
 import GX.BBS.LiftExistence
 import GX.BBS.SingularLines
+import GX.BBS.SingularLinesType
+import GX.BBS.LinkDeterminesDescent
+import GX.BBS.FutPast
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
