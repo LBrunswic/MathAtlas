@@ -1563,3 +1563,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-vertex-germ-rigidity, T-bbs-ctc, T-bbs-s6-precausality
 - correction (09:05): DEC-259 was pushed in 24a801c8 with a malformed row (a bare |y| split it into 9 cells), registers check red; repaired in the next commit (delimiters only, the ruling unchanged), registers ✓
+
+## 2026-11-29 09:50 · wave of 3 · T-bbs-vertex-germ-rigidity, T-bbs-ctc, T-bbs-s6-precausality
+- T-bbs-vertex-germ-rigidity: a vertex germ isomorphism is one h ∈ G_κ (every type, m = ±1), rigid for semisimple target holonomy (DEC-261): h = diag(1, B), B p = ±p′; partial (descent to the links, parabolic lines open); audit minor (fixed)
+- T-bbs-ctc: the « only if » half of bbslem:CTC off the singular set, every κ (DEC-259 (a)); bbslem:CTC now an equivalence in the regular part, still partial; findings l.1080–1081 (sin², not cos²) and the light-like boundary gap; audits AUDIT-1 major (a false κ > 0 remark, a stray bold mark; the Lean right), AUDIT-2 clean
+- T-bbs-s6-precausality: an ETT Precausality on every singular κ-structure (DEC-260), a Causality for regular κ ≤ 0; four tagged sorrys in scaffold SingularCausalityOpen; audit minor (fixed)
+- integration: two name clashes caught by the strict root build (clamp01 with Achronal, kForm_smul with SingularCausality), renamed in CTCOnlyIf
+- delegated DEC-260, DEC-261; lean-gx: 131 strict files, scaffold 10 tagged sorrys in 6 files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 00602fcf 97b2c86c 56e1dd82 be40a3b6 (ledgers)
+- wall time: 08:49–09:50; agents in parallel: 3
+- next: T-bbs-ctc-misner-line, T-bbs-ads-global (two BBS closers ready); planner after
