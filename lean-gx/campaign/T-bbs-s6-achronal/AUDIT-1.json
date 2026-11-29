@@ -1,0 +1,53 @@
+{
+  "target": "T-bbs-s6-achronal",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:subset_achronal_resp_acausal",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Read against colI_v1.tex l.2318-2325. IsAchronalFor Γ U S: every Γ-curve on [0,1] with values in U and both ends in S is constant on [0,1]. With Γ = IsCurve (KLt κ) / IsCurve (KLe κ) and U = univ this is achronal / acausal; IsLocallyAchronal(-Acausal) = every x ∈ S has U ∈ 𝓝 x with U ∩ S achronal for the curves valued in U, the paper's « inside U ». Curves are oriented, so a curve joining two points of S in either order is covered. « Non-trivial » = not constant on [0,1] (ends may coincide) is the standard reading: x ≪ x through a closed time-like curve makes {x} non-achronal, as in the regular theory; the alternative (distinct ends) would make every singleton achronal. FutPast's IsCurve is a condition on [0,1] only, so no hidden extendability hypothesis shrinks the curve class. Instances: non-instances in the structure (exists_timelike_not_achronal: two distinct points of a time-like singular line; exists_misner_not_achronal_near_vertex: CTC points in every neighbourhood of a Misner vertex); a non-empty positive instance only for the model's curves DevData.IsCurve (isAchronal_O), not for SingularChartStructure.IsAchronal (disclosed, SCOPE (a)). IsAcausal and the two local forms have no instance of their own (non-instances of acausal follow from IsAcausal.isAchronal). The definitions are not vacuous on reading (a small chart neighbourhood of a regular point admits time-like curves), but this rests on reading, not a Lean term: minor finding 1."
+    },
+    {
+      "label": "bbsdef:locally_achronal_subset_edgeless",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Read against l.2331-2336. IsEdgeless = locally achronal (time-like curves) ∧ ∀ x ∈ S, ∃ U ∈ 𝓝 x, every causal (KLe) curve valued in U from a point of I⁻_U(x) to a point of I⁺_U(x) meets S at some parameter of [0,1]. This matches the paper's edge condition clause by clause (existential neighbourhood, causal joining curve inside U, past/future inside U, « intersects S »). The I⁻_U reading of « the past of x » is the Penrose/O'Neill edge convention and the weaker condition; the J-reading IsEdgelessCausal is defined and implies it (isEdgeless_of_causal), so the conceptual distinction is recorded as DEC-213 asks. Not trivial at a regular point (I^±_U(x) ≠ ∅ for every neighbourhood). The only edgeless instance is the Misner vertex for the model's curves, where I^±_U(p̄) = ∅ makes the edge condition vacuous (degenerate, disclosed SCOPE (b)); there is no non-instance in Lean and no instance for SingularChartStructure.IsEdgeless: minor finding 1."
+    },
+    {
+      "label": "bbsdef:space_like_surface_closed_edgeless",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, reported partial; correct. IsSpacelikeSurface = closed ∧ IsEdgeless ∧ IsLocallyAcausal ∧ IsSpacelikeC1 (S ∖ 𝓛), the latter: at every point, in every chart, a neighbourhood V ⊆ e.source, an open D ⊆ ℝ² and f C¹ on D, an embedding on D, f(D) = e(T ∩ V), kMetric(df v) > 0 for v ≠ 0. Faithful to l.2368-2369 under the C¹ reading (more inclusive than C^∞); « every chart » is equivalent to « some chart » once chart changes (G_κ isometries) are shown to preserve the condition, not proved and disclosed. Only instance ∅ (isSpacelikeSurface_empty), which is why the row stays partial."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "typecheck": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/Achronal.lean (from lean-gx/): exit 0, no output; lake build not rerun, per dispatch",
+    "sorry": "0 occurrences of `sorry` as a term (the one textual hit is the docstring sentence « 0 `sorry` »); no set_option, no axiom",
+    "axioms": "probe lean-gx/campaign/T-bbs-s6-achronal/AuditProbe.lean (deleted): #print axioms on the 22 theorems of the file, every one [propext, Classical.choice, Quot.sound]",
+    "scope": "git status --short: the target touched only scaffold/GXScaffold/BBS/Achronal.lean (new), one import line of scaffold/GXScaffold.lean (+1, git diff --stat), campaign/T-bbs-s6-achronal/. The other modified paths (roadmap.toml, papers/*/certificate/restate*, CausalFutPast.lean, PositiveDeflection.lean, GXScaffold.lean's other changes if any) belong to the loop or the other closers, and were already present at the session's start",
+    "docstring": "module docstring has the mark list, verbatim quotes, main declarations, a hypothesis checklist and a SCOPE (a)-(c); all checked true against the code (SCOPE (a) correctly says positive instances are for the model's curves only)"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/Achronal.lean:419-491 (§ 4 Instances)",
+      "what": "The marked structure-level definitions have no non-empty positive instance as a Lean term: the achronal vertex (isAchronal_O) and the edgeless Misner vertex (exists_misner_vertex_edgeless) are stated for DevData.IsCurve, not for SingularChartStructure.IsAchronal / IsEdgeless. IsLocallyAchronal, IsLocallyAcausal and IsEdgeless have no non-instance either. On reading the definitions are neither vacuous nor trivially satisfied (at a regular point, chart time-like curves give non-empty I^±_U(x), so an open set is not locally achronal and a regular singleton is not edgeless), and SCOPE (a)-(b) discloses this, so the marks stand. But the evidence rests on reading, not on Lean terms.",
+      "fix": "Later target: a non-instance of IsLocallyAchronal and of IsEdgeless at a regular point (an open chart ball; a regular singleton), and the structure-level vertex achronality once germ rigidity at the vertex is proved (FutPast SCOPE (b))."
+    },
+    {
+      "severity": "minor",
+      "where": "REPORT.json labels[1].findings[0] (l.2339-2342)",
+      "what": "The wording is acceptable (« imprecise outside § 6's class, not refuted inside it »; no not_ declaration; standing hypothesis l.2270-2271 cited). Two precisions are missing. (i) It holds only for the model's curves: since the structure has more curves (isCurve_structure), its I^±_U of the vertex may be non-empty, so the vertex being edgeless for SingularChartStructure.IsEdgeless is not proved. (ii) The paper fixes M (only massive particles) for the whole section, so this is an observation outside the paper's scope rather than an imprecision of the printed sentence. That the point is not a Lipschitz graph over D is evident but not stated in Lean.",
+      "fix": "When it is recorded (restatements / findings), write « outside the standing hypothesis of § 6 (l.2270-2271), for the model's curves: the Misner vertex is a closed achronal edgeless point (I^±_U = ∅), so l.2339-2342 does not extend to Misner lines »; do not file it as a defect of the printed statement."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/Achronal.lean:16-17; REPORT.json labels[1].questions",
+      "what": "The marks cite « of record under DEC-213 », and DEC-213 asks that delegated decisions be recorded as DEC rows citing it. The planner dispatched the non-trivial and C¹ readings; the I⁻_U reading of « the past of x » was the closer's own choice. None of the three has a DEC row yet.",
+      "fix": "The loop records one DEC row (citing DEC-213) for the three readings and updates the docstring citation to it at graduation."
+    }
+  ]
+}

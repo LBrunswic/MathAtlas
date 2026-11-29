@@ -123,5 +123,8 @@ import GX.BBS.FutPast
 import GX.BBS.FutPastLine
 import GX.BBS.CTCVertex
 import GX.BBS.LinkDeterminesTimelike
+import GX.BBS.Achronal
+import GX.BBS.CausalFutPast
+import GX.BBS.PositiveDeflection
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

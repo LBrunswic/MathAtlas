@@ -1,0 +1,48 @@
+{
+  "target": "T-bbs-s6-achronal",
+  "auditor_round": 2,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:subset_achronal_resp_acausal",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Definitions unchanged since AUDIT-1, and faithful under DEC-257 (a), (b). The new § 5 gives structure-level evidence. GX.flatStructure : SingularKStructure 0 (kModel 0 2) is a genuine SingularChartStructure: sing = ∅, atlas = {refl}, compatibility through StructureGroupoid.id_mem, support_eq proved. Its curves are exactly FutPast's SingularChartStructure.IsCurve. The line clause is vacuous only because 𝓛 = ∅, and the regular clause asks, in the identity chart, for local R-monotonicity on [0,1]. flat_window extracts that from IsCurve and does not assume it. KLt 0 is not degenerate: -1 < kPolar 0 a b = a₀b₀ forces one sheet (fst_eq_of_kle_zero), kMetric 0 (b-a) = minkQ(b_w - a_w) < 0 and kTime 0 = x₀ v_t > 0. So KLt 0 is « future time-like difference on a sheet ». Positive instance: flatSlice = {x₀ = 1, t = 0}, which is non-empty (flatPt_mem_flatSlice). It is acausal by an honest time-function argument: flatTime is monotone along KLe-curves (local windows → global via clamp01 and monotone_of_local), and a causal curve with equal end times is locally constant, hence constant (eq_of_kle_of_flatTime_eq uses minkQ ≤ 0 with Δt = 0 ⇒ Δx = 0). Achronal follows from IsAcausal.isAchronal. Non-instance: flatStructure_not_isLocallyAchronal_univ uses a genuine time-like segment (r/2, 0) inside an arbitrary neighbourhood of (1,0), shown to be an IsCurve (isCurve_flatSeg) and non-constant. Its contrapositives give non-instances of IsAchronal, IsAcausal and IsLocallyAcausal of univ (not stated separately, immediate). The mark is deserved under DEC-257."
+    },
+    {
+      "label": "bbsdef:locally_achronal_subset_edgeless",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Definition unchanged and faithful under DEC-257 (c). Positive instance flatStructure_isEdgeless_flatSlice, with U = the sheet {x₀ > 0} (open, a neighbourhood of every slice point). The I⁻_U/I⁺_U witnesses are KLt-curves into and out of x, so flatTime_lt gives flatTime(γ 0) < 0 < flatTime(γ 1). The intermediate value theorem on the continuous γ then gives a parameter with flatTime = 0. Staying in U forces x₀ = 1 (x₀² = 1 and x₀ > 0), so the point lies in the slice. The proof is honest and the edge condition is not vacuous here: I^±_U(x) are non-empty for this U. Non-instance flatStructure_not_isEdgeless_point: {(1,0)} is closed and achronal (flatTime_lt rules out a time-like curve from the point to itself, which correctly includes closed curves). It is not edgeless: in any U, a vertical segment at spatial offset η e₁ runs from a ∈ I⁻_U(x) (time-like segment a→0) to b ∈ I⁺_U(x) (segment 0→b), every segment norm-bounded inside U, and it misses x because its spatial part is the constant η e₁ ≠ 0. This is the right obstruction: an achronal point fails exactly the edge clause. The mark is deserved under DEC-257."
+    },
+    {
+      "label": "bbsdef:space_like_surface_closed_edgeless",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Now marked; deserved under DEC-257 (d). The positive instance flatStructure_isSpacelikeSurface_flatSlice is non-empty, and its four components are proved separately: closed, edgeless, locally acausal from acausal, and IsSpacelikeC1. IsSpacelikeC1 holds for a real reason. The only chart is refl, with V = univ and D = univ. f u = (1, (0, u)) is C¹ (contDiff of const × const × id). D.restrict f is an embedding (left inverse q ↦ q.2.2, continuous). f(D) = e(T ∩ V) is proved both ways using sing = ∅. The derivative is computed by HasFDerivAt as v ↦ (0, (0, v)), and kMetric 0 (0,(0,v)) = minkQ (0, v) = ‖v‖² > 0 for v ≠ 0, a strictly positive (space-like) form under minkQ = -t² + ‖x‖². The κ = 0 convention v₀²/0 = 0 in kMetric is documented in KappaModel and harmless: f(D) ⊆ kModel 0 = {x₀ = ±1} on an open D forces the x₀-component of df to vanish. IsSpacelikeC1 cannot be met trivially: V ∈ 𝓝 x and x ∈ T make T ∩ V non-empty, so D = ∅ is excluded. Non-instances of IsSpacelikeSurface follow immediately from flatStructure_not_isEdgeless_point and flatStructure_not_isLocallyAchronal_univ, but are not stated. There is no non-instance of IsSpacelikeC1 alone (for example a time-like plane): minor finding 2. The single-chart atlas means the « every chart » quantifier is exercised only trivially; chart independence is unproved and disclosed in SCOPE (c)."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "typecheck": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/Achronal.lean (from lean-gx/): exit 0, no output; lake build not run, per dispatch",
+    "sorry": "0 as a term (the one textual hit is the docstring « 0 `sorry` »); no set_option, no axiom, no admit",
+    "axioms": "probes campaign/T-bbs-s6-achronal/AuditProbe2.lean and AuditProbe3.lean (copies of the file followed by #print axioms, both deleted): all 63 theorems of the file plus flatStructure, every one [propext, Classical.choice, Quot.sound]",
+    "scope": "git status --short is identical to the session-start snapshot. The target's paths are scaffold/GXScaffold/BBS/Achronal.lean (new), the one line `import GXScaffold.BBS.Achronal` in scaffold/GXScaffold.lean (the two other added imports belong to T-bbs-jpm and T-bbs-tachyon-links) and campaign/T-bbs-s6-achronal/. All other modified paths belong to the loop or the other closers",
+    "docstring": "mark list (all three, each citing DEC-257), verbatim quotes, main declarations including § 5, hypothesis checklist and SCOPE (a)-(c) are present and true against the code, apart from minor findings 1 and 2",
+    "audit1_followup": "AUDIT-1 finding 1 (no structure-level instances) is resolved by § 5. Finding 2 (wording of the l.2339-2342 observation) is resolved: the text now says « outside the paper's scope », « model's curves », and that it does not extend to Misner lines. Finding 3 (no DEC row) is resolved by DEC-257 (a)-(d), which records the three readings and is cited in the docstring"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/Achronal.lean:77, :94; REPORT.json labels[0].hypotheses[0], labels[1].findings[0]",
+      "what": "The reworded l.2339-2342 finding is mathematically right. exists_misner_vertex_edgeless proves the Misner vertex (κ = -1) closed, achronal and edgeless for DevData.IsCurve, because I^±_U(p̄) = ∅. A single point is not a graph over D, so the regular-case remark (l.2338-2340, « still holds in M » l.2342) does not extend to Misner lines. The qualifiers (model's curves only, outside the standing hypothesis, not a defect of the printed sentence) are correct. But the cited line of the standing hypothesis is wrong. « In all this section M denotes a singular AdS manifold admitting as singularities only massive particules and no interaction » is at colI_v1.tex l.2276-2277. Lines 2270-2271 are the earlier sentence « as long as no interaction appears, global hyperbolicity is still a meaningfull notion ».",
+      "fix": "Replace « l.2270–2271 » by « l.2276–2277 » in the checklist row, SCOPE (b) and the two REPORT entries before the finding is recorded."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/Achronal.lean:21-22",
+      "what": "« Each notion has, in a singular κ-structure, a non-empty instance and a non-instance » is slightly overstated. Non-instances of IsAchronal, IsAcausal, IsLocallyAcausal and IsSpacelikeSurface are immediate corollaries but are not stated. IsSpacelikeC1 has no non-instance, and the unmarked variant IsEdgelessCausal has no positive structure-level instance. The marked notions themselves are not vacuous, and the marks stand.",
+      "fix": "Either state the one-line corollaries plus a non-instance of IsSpacelikeC1 (for example the time-like plane {x₀ = 1, x₁ = 0}), or soften the sentence to « each marked notion »."
+    }
+  ]
+}

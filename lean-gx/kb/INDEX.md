@@ -375,3 +375,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0365](entries/0365-straightened-chords.md) | pattern | Straightened chords |
 | [0366](entries/0366-neighbourhoods-of-the-vertex-of-susp-s-a.md) | pattern | Neighbourhoods of the vertex of Susp S are the balls {r < δ} (Susp.hasBasis_nhds_O); bound |
 | [0367](entries/0367-gx-isfuturetimelike-smul-hscausal-takes.md) | pattern | GX.isFutureTimelike_smul (HSCausal) takes (hc  |
+| [0368](entries/0368-achronality-notions-are-built-once-over.md) | pattern | Achronality notions are built once over a curve class Gamma  |
+| [0369](entries/0369-positive-causal-facts-at-the-vertex-achr.md) | pattern | Positive causal facts at the vertex (achronal, edgeless) are available only for the model' |
+| [0370](entries/0370-for-structure-level-instances-of-causal.md) | pattern | For structure-level instances of causal vocabulary use GX.flatStructure (kappa = 0, regula |
+| [0371](entries/0371-j-of-the-vertex-of-e-e-l-at-1-is-gx-gamm.md) | pattern | J^± of the vertex of e(e(L)) at κ = −1 is GX.GammaLinkCircle.DevData.causalFuture_vertex |
+| [0372](entries/0372-futpast-s-iscurve-admits-constant-curves.md) | pattern | FutPast's IsCurve admits constant curves (KLe κ is reflexive, GX.kle_refl) |
+| [0373](entries/0373-the-closed-time-like-part-of-e-l-is-gx-g.md) | pattern | The closed time-like part of e(L) is GX.GammaLinkCircle.DevData.causPart (closedPiece b =  |
+| [0374](entries/0374-positivity-of-record-on-one-lifted-pair.md) | pattern | Positivity of record on ONE lifted pair |
+| [0375](entries/0375-the-deflection-form-of-positivity.md) | pattern | The deflection form of positivity |
+| [0376](entries/0376-in-r-an-open-interval-inside-s-whose-end.md) | pattern | In R, an open interval inside S whose ends are outside S is the component in S of each of  |
+| [0377](entries/0377-pitfall.md) | pattern | Pitfall |
+| [0378](entries/0378-a-wedge-turning-k-times.md) | pattern | A wedge turning k times |
