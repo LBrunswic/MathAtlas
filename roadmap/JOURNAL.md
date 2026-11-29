@@ -1442,3 +1442,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - finding: under DEC-232 the library's space-like/light-like positivity is the paper's negativity; T-bbs-holonomy-bridge gates four marks
 - new author question: T-3p1-theta-graduate (graduate the 3+1 research module TheoremMTheta as BBS.Local?) — the author's standing reservation on the 3+1 modules
 - next: T-bbs-hs-chain-graduate alone in lean-gx (exclusive), then a wave of the lean-gx BBS closers
+
+## 2026-11-29 02:15 · master · T-bbs-hs-chain-graduate
+- T-bbs-hs-chain-graduate: the ten sorry-free HS modules of BBS graduated to strict GX/BBS (lean-gx 105 strict files); HSPositiveMass's vestigial FunnelGTilde import dropped; bbs curation repointed, stale scaffold overrides dropped; bbsdef:Hcausal reads closed
+- gates: lean-gx ✓, roadmap ✓; hub: only the known red (papers/bbs restate register, /restate's)
+- commits: ba2c15c1 (+ ledgers)
+- next: lean-gx BBS closers (T-bbs-kappa-model, T-bbs-hs-futpast, T-bbs-ipm-rulings) and T-bbs-recurate-ruled (master)
