@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-ctc-singular",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbslem:CTC",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked (plain backticks, docstring l.12), REPORT status partial: correct, since the vertex part (T-bbs-ctc-vertex) and the de Sitter localisation are missing. Definitions match DEC-272 (c) as amended by DEC-275 (a) and N18 section 1. IsExtCausalCurve asks for r continuous on [0,1], r > 0 on [0,1], and [sigma, r] an IsCurve (KLe kappa) of kSuspStructure kappa. IsExtClosedCausalCurve adds r 0 = r 1, sigma 0 = sigma 1 and sigma non-constant on [0,1]. Requiring sigma, not only [sigma, r], to be non-constant is N18's recommended reading and is slightly stronger than DEC-275 (a)'s 'closed causal curve of e(Sigma) avoiding the vertex'; it is recovered in the only-if direction, so the off-vertex equivalence is exact. The equivalence hasExtCCC_iff_offVertex is close to definitional, as the closer says. The if half is repackaging (Gamma = [sigma, r]). The only-if half has two substantive inputs. When Gamma meets a ray over S, not_isClosedCurve_ray (SingularLineCurves) gives non-constancy of dir o Gamma. Otherwise the regular case goes through bbslem_CTC_onlyIf_reg (CTCOnlyIf, the real trapping and projection argument) and back by fEps 1. Its new content toward bbslem:CTC is small. The right-hand side HasExtCCC does not mention the de Sitter region at all. So off the vertex the theorem says little more than 'e(Sigma) has a CCC avoiding the vertex iff it has one, written radially', plus non-constancy of the projection. The paper's actual conclusion (the CCC lives in dS) is proved only when the curve meets no singular ray, which is hasExtRegCCC_iff_hasCCC, essentially CTCOnlyIf's bbslem_CTC_iff_reg restated. That result is genuine and exact on Sigma minus S. The hypothesis row 'Sigma a singular HS-surface: checkmark lifted' uses the library's standard lifted form (IsLiftedSingularHSSurface S B), as in CTCOnlyIf. No paracompact bridge to IsSingularHSSurface is given here; acceptable for a partial row. Quotes l.1067-1068 and l.1096-1100 are verbatim."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CTCSingular.lean (from lean-gx/) exits 0 with no output; no set_option. The only 'sorry' in the file is the word in the docstring (l.10). #print axioms on all 19 declarations named in REPORT (decls, extra_decls, instances) gives [propext, Classical.choice, Quot.sound]. The probe campaign/T-bbs-ctc-singular/Probe.lean was written and deleted. Imports only the strict GX.BBS.SingularLineCurves (no direct Causal.* import). No name clash: none of the 18 new top-level names appears as a def/theorem in lean-gx/GX, lean-gx/scaffold (other files) or lean-causal/Causal. The scaffold diff is exactly one import line. git status in lean-gx/ shows only the dispatched files, the campaign directory and the two other closers' files (RestrictOpen.lean, AdSDomainGeodesic.lean, not audited here)."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/CTCSingular.lean:66-71 (SCOPE (a)); REPORT.json findings[0]",
+      "what": "The closer's finding is true but understated. It says sigma is not shown to stay in the de Sitter region 'at its singular points'. In fact, when Gamma meets a ray over S, the witness dir o Gamma (isExtClosedCausalCurve_dir_of_meets_ray) carries no de Sitter information at any point, regular points included. HasExtCCC never mentions dS. CTCOnlyIf's trapping applies only when the whole curve is regular. The finding is correctly a scope gap, not a claim that the paper is wrong.",
+      "fix": "Reword SCOPE (a) and the REPORT finding: 'when Gamma meets a ray over S, nothing is shown about sigma lying in the de Sitter region, at its singular or its regular points; HasExtCCC does not mention dS'."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/CTCSingular.lean:198-214, 267-281 (instances)",
+      "what": "The instances are genuine Lean terms. exists_misner_hasExtCCC makes IsExtClosedCausalCurve and HasExtCCC non-vacuous (every kappa, regular values). exists_timelike_not_hasExtRegCCC shows the closed radius does its job. exists_isExtCausalCurve_through_sing (kappa = -1, elliptic cone angle pi) instantiates IsExtCausalCurve through S, but only as a non-closed curve. No closed causal curve meeting a ray over S is built, so the hypotheses of isExtClosedCausalCurve_dir_of_meets_ray (a closed causal curve avoiding O and meeting a ray over S), and with them the singular branch of hasExtCCC_of_isClosedCurve, have no witness. That branch may be vacuous for every surface the library can build. This is disclosed in SCOPE (c), so minor. A witness is not within reach from the present library. The only singular curves it builds (SingularLineCurves) stay inside one ray, and the provably non-closed exists_timelike_ray_radial is one of them. The one family with a CCC (Misner, CTCOnlyIf) has it in its regular part. A witness would need a new construction: a causal curve leaving the regular CCC region, entering a singular ray (checking LineClause at the singular parameters) and returning closed. Equivalently, a surface with a CCC through a singular point, which the single-apex models e(L) are not known to provide.",
+      "fix": "Keep disclosed. Add to the roadmap (T-bbs-ctc-vertex or a follow-up) either a closed causal curve of e(Sigma) through a ray over S, or a theorem that none exists off the vertex (which would make the singular branch provably empty and simplify bbslem:CTC)."
+    }
+  ]
+}

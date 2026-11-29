@@ -158,5 +158,8 @@ import GX.BBS.CauchyEmbedding
 import GX.BBS.AdSCoverFutures
 import GX.BBS.SingularLineCurves
 import GX.BBS.CauchyConvex
+import GX.BBS.CTCSingular
+import GX.BBS.RestrictOpen
+import GX.BBS.AdSDomainGeodesic
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

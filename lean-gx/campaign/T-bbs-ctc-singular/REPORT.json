@@ -1,0 +1,88 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ctc-singular",
+  "files": [
+    "scaffold/GXScaffold/BBS/CTCSingular.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "warningAsError": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbslem:CTC",
+      "tex_lines": [
+        1066,
+        1101
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.LiftedSingularHSStructure.IsExtCausalCurve",
+        "GX.LiftedSingularHSStructure.IsExtClosedCausalCurve",
+        "GX.LiftedSingularHSStructure.HasExtCCC",
+        "GX.LiftedSingularHSStructure.hasExtCCC_iff_offVertex",
+        "GX.LiftedSingularHSStructure.hasExtCCC_of_isClosedCurve",
+        "GX.LiftedSingularHSStructure.hasExtCCC_of_isClosedCurveV",
+        "GX.LiftedSingularHSStructure.isExtClosedCausalCurve_dir_of_meets_ray",
+        "GX.LiftedSingularHSStructure.isClosedCurve_of_isExtClosedCausalCurve",
+        "GX.LiftedSingularHSStructure.hasExtRegCCC_iff_hasCCC",
+        "GX.LiftedSingularHSStructure.hasExtCCC_of_hasCCC"
+      ],
+      "hypotheses": [
+        {
+          "paper": "Sigma a singular HS-surface (l.1067)",
+          "here": "kept",
+          "note": "IsLiftedSingularHSSurface S B for the only-if off the vertex (not_isClosedCurve_ray needs a local model at every point of the singular set); the regular case (hasExtRegCCC_iff_hasCCC) and the if half hold for every lifted B"
+        },
+        {
+          "paper": "e(Sigma) contains CCC (l.1067)",
+          "here": "reading",
+          "note": "a closed causal curve of record IsClosedCurve (KLe kappa) avoiding the vertex Susp.O, rays over the singular set allowed; curves through the vertex are T-bbs-ctc-vertex"
+        },
+        {
+          "paper": "the de Sitter region of Sigma contains CCC (l.1068)",
+          "here": "reading",
+          "note": "DEC-272 (c) amended by DEC-275 (a): HasExtCCC (sigma closed, not constant on [0,1], a continuous positive radius r with r 0 = r 1, [sigma, r] a FutPast KLe curve); on Sigma minus the singular set it is HSCausal's HasCCC (DEC-256 (b)), hasExtRegCCC_iff_hasCCC"
+        },
+        {
+          "paper": "every kappa (DEC-214)",
+          "here": "kept",
+          "note": "every kappa; the paper's kappa = -1 included"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.1068, l.1085-1087, l.1096-1099: the paper's conclusion that the CCC lies in the de Sitter region is proved only for closed causal curves of e(Sigma) meeting no ray over the singular set (hasExtRegCCC_iff_hasCCC, through CTCOnlyIf's trapping). When Gamma meets a ray over the singular set, nothing is shown about sigma = dir o Gamma lying in the de Sitter region, at its singular or its regular points: HasExtCCC does not mention dS, and no trapping through the rays over the singular set is stated. A scope gap, not a refutation of the paper.",
+        "The singular branch of the only-if (isExtClosedCausalCurve_dir_of_meets_ray, and that case of hasExtCCC_of_isClosedCurve) has no witness: the library builds no closed causal curve of e(Sigma) entering a ray over the singular set (its singular curves stay inside one ray; Misner's CCCs lie in the regular part), so the branch may be vacuous. Follow-up: build such a curve, or prove that none exists off the vertex (which would make the branch provably empty)."
+      ],
+      "questions": [
+        "What is a CCC of Sigma through singular points (l.1068 read with l.1097)? Reading taken: DEC-272 (c) amended by DEC-275 (a), a closed non-constant sigma with a closed continuous positive radius r such that [sigma, r] is a FutPast KLe curve; equivalently (proved, hasExtCCC_iff_offVertex with isClosedCurve_of_isExtClosedCausalCurve) a closed causal curve of e(Sigma) avoiding the vertex, projected. With this reading the equivalence off the vertex is close to definitional; its content is the non-constancy of the projection (SingularLineCurves) and the regular case (CTCOnlyIf).",
+        "The continuity of sigma is not part of IsExtCausalCurve (only of r); it follows from the curve condition (continuousOn_dir_comp), so nothing is lost."
+      ],
+      "instances": [
+        "GX.exists_isExtCausalCurve_through_sing: L elliptic of cone angle pi, kappa = -1, an extended causal curve of e(L) constant at the singular apex p-bar (radius 1 + s), so IsExtCausalCurve is satisfied through the singular set",
+        "GX.exists_misner_hasExtCCC: L Misner, every kappa, e(L) has an extended closed causal curve with values in its regular part (IsExtClosedCausalCurve, HasExtCCC non-vacuous)",
+        "GX.exists_timelike_not_hasExtRegCCC: L time-like, every kappa, no extended closed causal curve with values in the regular part (the closed radius of DEC-275 (a) keeps the regular case exact)"
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.LiftedSingularHSStructure.isExtCausalCurve_dir",
+    "GX.LiftedSingularHSStructure.continuousOn_dir_comp",
+    "GX.LiftedSingularHSStructure.mk_dir_toNNReal_r",
+    "GX.LiftedSingularHSStructure.mk_notMem_kSuspSing",
+    "GX.LiftedSingularHSStructure.mk_mem_kSuspSing",
+    "GX.LiftedSingularHSStructure.IsExtClosedCausalCurve.isExtCausalCurve"
+  ],
+  "kb_proposals": [
+    "A causal curve Gamma of e(Sigma) avoiding the vertex is literally equal (funext) to [dir o Gamma, (Gamma.r : R).toNNReal] by Real.toNNReal_coe and Susp.mk_dir_r, so the radial decomposition needs no congruence lemma for IsCurve on [0, 1].",
+    "In the only-if off the vertex, split on whether dir o Gamma meets the singular set: if it does, dir o Gamma is its own extended witness (non-constant by not_isClosedCurve_ray); if not, go through HasRegCCC and bbslem_CTC_onlyIf_reg and back by fEps 1, rather than proving non-constancy of a regular projection directly."
+  ],
+  "notes": "0 sorry, standard axioms only; typechecks with -DwarningAsError=true, no linter option set; imports only the strict GX.BBS.SingularLineCurves; lake build GXScaffold.BBS.CTCSingular rebuilt only this module. Nothing marked: the label's vertex part (T-bbs-ctc-vertex) and the de Sitter localisation of sigma at singular points remain. One import line added at the end of scaffold/GXScaffold.lean's import block."
+}

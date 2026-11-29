@@ -475,3 +475,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0470](entries/0470-the-chain-causality-of-every-singular-st.md) | pattern | The chain Causality of every singular κ-structure is causally arc-connected |
 | [0471](entries/0471-causal-causality-causallyconvexin-of-isc.md) | pattern | Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn and Causal.Causality.curvesExtendOn |
 | [0472](entries/0472-the-image-of-a-cauchy-embedding-of-singu.md) | pattern | The image of a Cauchy embedding of singular κ-structures is causally convex |
+| [0473](entries/0473-a-causal-curve-gamma-of-e-sigma-avoiding.md) | pattern | A causal curve Gamma of e(Sigma) avoiding the vertex is literally equal (funext) to [dir o |
+| [0474](entries/0474-in-the-only-if-off-the-vertex-split-on-w.md) | pattern | In the only-if off the vertex, split on whether dir o Gamma meets the singular set |
+| [0475](entries/0475-to-restrict-a-singular-structure-to-an-o.md) | pattern | To restrict a singular structure to an open set, use GX.SingularChartStructure.restrictOpe |
+| [0476](entries/0476-causal-flat-iscauchysurfaceon-timeslab-l.md) | pattern | Causal.Flat.isCauchySurfaceOn_timeSlab lives in Causal.Flat (not Causal). The only strict  |
+| [0477](entries/0477-the-distance-from-a-point-of-the-conform.md) | pattern | The distance from a point of the conformal hemisphere to a lifted space-like geodesic thro |
+| [0478](entries/0478-light-like-totally-geodesic-planes-of-x.md) | pattern | Light-like totally geodesic planes of X_-1 are kernels of kPolarBil at a null vector; IsKD |
+| [0479](entries/0479-euclideanspace-norm-single-and-euclidean.md) | pattern | EuclideanSpace.norm_single and EuclideanSpace.single_apply are deprecated at this pin |
