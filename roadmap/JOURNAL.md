@@ -1618,3 +1618,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 6d64b0ee 7430e283 cc18e5bc 12406e5f (ledgers)
 - wall time: 11:16–12:05; agents in parallel: 3
 - next: T-bbs-vertex-germ-rigidity-all (ready); then the planner (s6-cauchy-defs, s6-closure-lemma with the particle predicates, s6-stable, ads-btz-lines, futpast-converse and singular-lines-type-unique on -rigidity-all)
+
+## 2026-11-29 12:15 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-s6-particle-structure, T-bbs-s6-flat-sheet, T-bbs-s6-stable-defs, with T-bbs-vertex-germ-rigidity-all (priority 8)
+- planned: T-bbs-s6-pushoff (time-like curves pushed off the particle lines, l.2442–2444), T-bbs-ctc-vertex-curves (planner research: can a CCC of e(Σ) pass through the vertex without a CCC of Σ); s6-cauchy-defs, s6-closure-lemma, s6-stable, ctc-singular re-pointed; ads-btz-lines not closer-sized (no tachyon data, no Causality on ũAdS, no gluing)
+- readings settled as delegated DEC-267: the particle predicates through the vertex reading, the flat comparison on one sheet, M* through curves avoiding the singular set, curves of Σ through singular points by slices
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-vertex-germ-rigidity-all, T-bbs-s6-particle-structure, T-bbs-s6-flat-sheet
