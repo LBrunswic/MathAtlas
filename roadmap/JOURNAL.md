@@ -1428,3 +1428,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - left to the author: OQ-160 (transcription), OQ-174 beyond DEC-235, T-bz-transcription-check, T-bz-chapter4 (priority outside BBS); OQ-150–159, 161 (btz, ETT side) not taken this iteration
 - gates: lean-benzecri ✓, roadmap ✓, registers ✓; hub: NEW RED papers-check restate on papers/bbs (3 restatement entries blocked on OQ-116, OQ-120, OQ-131, which DEC-213's batch ruled) and gate-tests through it — in /restate's leased register, not this loop's; for /restate to move them
 - next: T-bbs-hcausal-apex-degree integration; T-bbs-layer-home (the κ-family suspension) in the next wave
+
+## 2026-11-29 01:40 · wave of 1 · T-bbs-hcausal-apex-degree
+- T-bbs-hcausal-apex-degree: degree_eq_of_isApexLink (new scaffold HSApexDegree) closes HSCausal's last tagged sorry; isCausalLine_iff sorry-free both ways; bbsdef:Hcausal marked under DEC-231 (scaffold, sorry-free; it graduates with BBS's HS chain); audit minor; the surface-wide refutation held for /restate
+- gates: lean-gx ✓ (scaffold 4 sorrys), roadmap ✓; hub: the same red as at 01:00 only (papers/bbs restate, /restate's register, 3 entries blocked on OQs DEC-213's batch ruled)
+- commits: 94699066 24443167
+- next: T-bbs-layer-home (the κ-family suspension, DEC-214); a planning run to re-curate the bbs rows still partial on OQs that DEC-214 to DEC-235 ruled, and to plan graduating BBS's sorry-free HS chain
