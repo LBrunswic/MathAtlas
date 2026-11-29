@@ -1662,3 +1662,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 6bb359ce fa8ffb34 f346008b (ledgers)
 - wall time: 13:14–14:05; agents in parallel: 2
 - next: no BBS closer ready: the planner (rigidity for general Σ′, s6-pushoff, s6-ghnongh, s6-closure-lemma, s6-stable with the BEE96 witness restricted, ctc-singular, ads-btz-lines)
+
+## 2026-11-29 14:20 · plan (rule 2, BBS focus)
+- ready: T-bbs-s6-ghnongh (closer), T-bbs-s6-pushoff-local (closer, new), T-bbs-interaction-clause-docs (master, docstrings of strict FutPast and CTCOnlyIf pointing at IsCurveV)
+- research: papers/bbs/NOTES-3+1.md N14 (germ rigidity for a general Σ′: proved [r] when the holonomy fixes no null vector, open otherwise; the chord push-off; a ghnongh route without an extension lemma; the [BEE96] restriction); T-bbs-vertex-germ-rigidity-general planned (research)
+- delegated DEC-270: stable causality relative to a stable class 𝒦 with interposition, BEE96StableTimeIn 𝒦 the only assumed form; T-bbs-s6-stable out of needs-ruling (planned, waits on -pushoff)
+- planned: T-bbs-s6-closure-achronal; s6-pushoff on -pushoff-local
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-ghnongh, T-bbs-s6-pushoff-local, T-bbs-interaction-clause-docs

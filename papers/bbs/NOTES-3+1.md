@@ -1524,3 +1524,251 @@ but it leaves l.1040–1042 open at interactions. If 3.2 (ii) admits a curve, it
   gives the vertex half of `bbslem:CTC` under the reading of record, or a `Σ` with a photon circle
   around which it holds, which is a finding against l.1040–1042 at interactions. Under the vertex
   clause (3.4) neither is needed, and the vertex half is a closer target.
+
+---
+
+## N14 (2026-11-29) — after `InteractionClause`: germ rigidity for a general Σ′ is not one dispatch; the push-off near a time-like line by chords; `bbsrem:ghnongh` without the extension lemma; the [BEE96] input restricted to a class
+
+*The planner's entry, for roadmap targets T-bbs-vertex-germ-rigidity-general (new),
+T-bbs-s6-pushoff-local (new), T-bbs-s6-ghnongh and T-bbs-s6-stable. **[l]** is a verbatim quote
+of a strict lean-gx docstring or a tagged scaffold `sorry` at the hub's `HEAD` (df40e4b3), with
+its file. **[p]** is a verbatim quote of `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the
+planner's reasoning, checked against the declarations it names but not compiled. No earlier
+entry is edited.*
+
+### Outcome
+
+- **§ 1.** The `sorry` of `InteractionClauseOpen` needs germ rigidity at the vertex for a vertex
+  germ isomorphism `e(Σ) → e(Σ′)` with `Σ` arbitrary. N12's method does **not** transfer as it
+  stands. Its global reading `h` lives on the covering coordinates `kPt` of `e(𝔢(L))`, and a
+  general `Σ` has no such cover in the library. Two partial results hold **[r]**. With `𝒮 = ∅`,
+  also `𝒮′ = ∅`. Granted a global reading, `h⁻¹ e₀` is fixed by the holonomy of `Σ`. The
+  residual case is a holonomy fixing a null vector, which is N12 § 2's parabolic winding again.
+  It stays research: T-bbs-vertex-germ-rigidity-general (planner).
+- **§ 2.** The push-off of l.2442–2444 has a local form near a time-like line that is proved by
+  **chords** (plane sections of the quadric), with no winding estimate **[r]**. One chord runs in
+  the page of `a`, from `a` in the past cone of the line point to a point just above it. Further
+  chords run inside the future cone `e(ℍ⁺)`, where `kPolar` has a closed form. The local form is a
+  closer target: T-bbs-s6-pushoff-local, `PushOffLocal.lean`.
+- **§ 3.** `bbsrem:ghnongh` needs **no** extension lemma **[r]**. The witness is one time-like
+  curve of `M*` from a line point `x₁` below `x` to `x`. It is inextensible in `M*` because both
+  of its ends converge to singular points. T-bbs-s6-ghnongh is ready.
+- **§ 4.** The input `BEE96StableTime` is to be assumed only in a form parametrised by a class
+  `𝒦` of Causalities that carries its own domination **[r]**, recommended under DEC-213
+  (factorisation). The printed class, smooth metrics with tangent domination, is named and not
+  built.
+
+### 1. Germ rigidity at the vertex for a general `Σ′`
+
+**[l]** `lean-gx/scaffold/GXScaffold/BBS/InteractionClauseOpen.lean`, SCOPE (a): « A curve of
+record reads its vertex clause in *some* local model `e(Σ′)` through an isomorphism `φ` of germs at
+the vertices. To read it in the cone charts of `e(Σ)` one needs that the chart changes `g ∈ G₋₁`
+of `φ` near the vertex fix `p₀` (vertex germ rigidity for a general `Σ′`; for `Σ′ = 𝔢(L)` it is
+`vertex_germ_rigidity_all`). The cone charts of `e(Σ)` are not uniformly close to `p₀` near the
+vertex (the lifts may be unbounded on a non-compact `Σ`), so the limit argument at the vertex does
+not apply as it stands. »
+
+**[l]** `lean-gx/GX/Singular/Suspension.lean`, docstring of `gens`: « The generators of the
+topology of `def:topological_suspension`: the images of the open subsets of `{r > 0}` (the
+quotient topology on `{r > 0}`) and the images of `Σ × [0, ε[`. »
+
+**[l]** `lean-gx/GX/BBS/SingularAdS.lean`, docstring of `IsIso`: « a homeomorphism matching the
+singular sets which reads, near every regular point and in any two charts, as an element of
+`G`. »
+
+**1.1 `𝒮 = ∅` forces `𝒮′ = ∅` [r].**
+- The only generators of the topology that contain the vertex are the balls `Susp.ball ε`. So
+  every neighbourhood of `O′`, `φ.target` among them, contains a ball `{r < ε′}`, which is
+  uniform over all of `Σ′`.
+- Let `s′ ∈ 𝒮′`. The points `[s′, r]`, `0 < r < ε′`, are singular in `e(Σ′)` and lie in
+  `φ.target`.
+- By the first clause of `IsIso`, their preimages are singular in `e(Σ)`. With `𝒮 = ∅` the
+  singular set of `e(Σ)` is the vertex alone (`isInteraction_vertex`), so all these preimages
+  equal `O`. That contradicts the injectivity of `φ`.
+- So every germ isomorphism in the situation of `InteractionClauseOpen` lands in a `Σ′` with no
+  singular point. Both sides are then regular off the vertex.
+
+**1.2 What a global reading would give [r].**
+- Suppose `φ` lifts to the universal covers of the punctured neighbourhoods,
+  `Σ̃ × ]0, δ[ → Σ̃′ × ]0, δ′[`, with `D′ ∘ Ψ = h ∘ D` for a single `h ∈ G₋₁`. Here `D` is
+  `Ξ_{−1}(r · lift)` along the cover. This is `vertex_reading_unit` for a general `Σ`.
+- Then `h ρ(γ) = ρ′(φ_* γ) h`, as in `vertex_reading`. Since `ρ′ = diag(1, ·)` fixes `e₀`,
+  `ν := h⁻¹ e₀` is fixed by every `ρ(γ)`.
+- So `ν ∈ ℝ e₀ ⊕ Fix_𝕄(ρ(π₁ Σ))`.
+- **If the holonomy of `Σ` fixes no non-zero vector of `𝕄`** (a non-elementary holonomy, for
+  instance), then `ν = ±e₀`. The sign is fixed by the limit at the vertex along one radial ray,
+  so `h p₀ = p₀`. No winding estimate is needed.
+- **If it fixes a non-null vector `ℓ`** (a cyclic elliptic or hyperbolic holonomy, as in N12
+  Step 1), then `ν = a e₀ + (0, b ℓ)`. Pinning `b = 0` needs the invariant `x₀`:
+  - `x₀` is constant along the cone chart changes `diag(1, C)`;
+  - `x₀ ∘ φ = ⟨D, ν⟩` up to sign tends to `1` uniformly on balls when `liftQ′` is bounded;
+  - this gives `a = 1` and `Q(b ℓ) = 0`, hence `b = 0`.
+- **If it fixes a null vector `m`** (parabolic, or trivial holonomy), the same invariant leaves
+  `ν = e₀ + (0, c m)`, with `⟨lift, m⟩` bounded along `Σ̃`. This is N12 § 2's « winding with
+  unbounded lifts », and N12 § 3 excluded it only through the radial half-planes of the
+  covering coordinates of `𝔢(L)`. For a general `Σ` with parabolic holonomy the analogue would be
+  a radial half-plane over a lift of a curve of `Σ` fixed by the holonomy. Whether such a curve
+  exists is not settled here.
+
+**1.3 Why this is not one dispatch.**
+- Step 1.2 needs the developing map of the universal cover of a lifted singular HS-structure. The
+  library has it only for the circles `L` (`DevData`, `kPt`, `kDev`), not for a general `Σ`.
+- The residual parabolic case is open.
+- The research target is T-bbs-vertex-germ-rigidity-general (planner). Its first deliverable is a
+  further NOTES entry on the parabolic case. Its library piece is the developing map of
+  `Σ̃ × ]0, δ[`.
+- This is linked to N13 § 3.2 (ii). There, a curve of `e(D)` spiralling into a photon circle with
+  parabolic holonomy is the open case of the vertex of `bbslem:CTC`. Here, an unpointed germ
+  isomorphism would develop the vertex at `h⁻¹ p₀`, on the null line of `m`, which is again a
+  parabolic photon circle.
+
+**1.4 The recommended reading.** InteractionClauseOpen's `sorry` stays as it is, the open half of
+l.1040–1042 at interactions for the curves of record. Restricting the witnesses of
+`VertexClause` would not help. Pointedness of a witness is a relation between two models, and a
+general `M` has no `p₀` of its own.
+
+### 2. The push-off near a time-like line, by chords
+
+**[p]** l.2442–2444: « Hence any time-like curve for $g_1$ can be slightly perturbed to a
+time-like curve for $g'$ avoiding the singular lines. »
+
+**Statement (local form) [r].** Take `κ = −1`, a time-like circle `L` (`Q(p) < 0`), any cone
+angle `θ`, and a line point `z = singLine L c` of `e(𝔢(L))`. Then there is `ε > 0` with the
+following property. Let `a, b` be regular points of `lineNbhd (−1) c ε` with
+`a ∈ PastIn(z)` and `b ∈ FutIn(z)`; by `futIn_lineNbhd` these are
+`centrePH(c)⁻¹(e(ℍ^∓))`. Then there is a curve `γ` with `Δ.IsCurve (−1) (KLt (−1)) γ` from `a` to
+`b` that meets no singular point.
+
+**Proof plan [r]**, in the centred model, where `z` is the vertex `O` and the line is the ray over
+the two apices:
+
+1. **Pages.** `a = pagePt σ_a α_a β_a`, with `β_a > 0`. It is developed in the 3-space
+   `V_a = span(e₀, (0, p), (0, w(s_a)))`, whose quadric section is an AdS₂ slice containing the
+   line. The half-page `β > 0` is `{q ∈ V_a ∩ X : ⟨q, n_a⟩ > 0}` for a normal `n_a`. A chord of
+   two of its points, a positive combination normalised, stays in it. So it avoids the line, and
+   it lifts at the fixed `s = s_a`.
+2. **First chord.** Pick `y₁` in the page of `a`, in `e(ℍ⁺)`, at small Lorentzian distance `ε₁`
+   from `O`. In AdS, `a ≪ p₀ ≪ y₁`. Write `a = cos ε_a e₀ + sin ε_a ν_a` with `ν_a` unit past
+   time-like, and `y₁ = cos ε₁ e₀ + sin ε₁ ν₁` with `ν₁` unit future time-like. Then
+   `kPolar(a, y₁) = cos ε_a cos ε₁ − sin ε_a sin ε₁ cosh d ≤ cos(ε_a + ε₁)`. This is `< 1`, and
+   `> −1` for small radii. So the chord is time-like, and `KLt` holds along it.
+3. **Chords inside `e(ℍ⁺)`.** For `x_i = cos ε_i e₀ + sin ε_i ν_i`, `ν_i ∈ ℍ²₊`,
+   `kPolar(x₁, x₂) = cos(ε₂ − ε₁) + sin ε₁ sin ε₂ (cosh d − 1)`, where `d = d_{ℍ²}(ν₁, ν₂)`. The
+   chord is time-like iff `sin ε₁ sin ε₂ (cosh d − 1) < 1 − cos(ε₂ − ε₁)`. For a fixed `ε₂` and a
+   bounded `d`, this holds as soon as `ε₁` is small. So `y₁ ≪ b` by one chord when the developed
+   segment `[ν₁, ν_b]` misses the apex and subtends an angle `< π` at it.
+   - In a cone of angle `θ`, the lifts of `b` can be chosen at angular distance `≤ θ/2` from
+     `y₁`. For `θ < 2π` (a massive particle) one chord suffices.
+   - In general, `⌈θ/π⌉` chords do, through `y₁ ≪ y₂ ≪ … ≪ b` with increasing `ε_i`, each
+     subtending `< π`.
+4. **Lifting.** A chord inside `e(ℍ⁺)` is lifted to the covering coordinates through the angle
+   of its `𝕄`-part around `p`. For a time-like `L`, `Δ.d` is a local homeomorphism
+   (`isLocalHomeomorph_d`), hence monotone on `ℝ`. Its angle is a homeomorphism onto an interval
+   of length `> π` around the chord's angles.
+5. **Curve of record.** Each chord lies in the regular part, so `RegClause` holds in a cone chart
+   (`IsCurve` at regular parameters). The pieces are joined at the regular points `y_i` by
+   `IsCurve.concat` (SingularCausality § 4, `IsLocTrans` from `AdSLocTrans`).
+
+**Weak points, to check first.**
+- The sign conventions of `kPolar` and `kTime` in `KLt` for the chord formulas of steps 2–3.
+- Step 4's lift for `θ ≥ 2π`. If it is too heavy, the target may state the massive case
+  `θ < 2π` (the printed class of § 6), recording the general one as open, not claimed.
+
+**The global form** (T-bbs-s6-pushoff) is this lemma at each passage of a chain curve through a
+line, with the junctions read through `germ_independence_all` (FutPastConverseAll).
+
+### 3. `bbsrem:ghnongh` by a curve between two line points
+
+**[p]** l.2457–2461: « The regular part of a Cauchy surface in $M$ is not a Cauchy surface in
+the regular part $M^\ast$, since causal curves can exit the regular region through a time-like
+singularity. »
+
+**Route [r].**
+1. Let `x ∈ S ∩ A.sing`. By `IsParticleStructure`, `x` is read at the vertex of a time-like model
+   through `φ` (`IsSingLinePointVia`). `IsSingLinePointVia.image_subset` gives `ε` with
+   `φ⁻¹(e(ℍ⁻) ∩ {r < ε}) ⊆ A.chronPast x`.
+2. `exists_line_relay` (TimelikeCausality § 3, with `b` = future) gives a line point `w` on the
+   past side and a neighbourhood `N` of the vertex such that `w` is joined in the future
+   direction to every point of `N`.
+3. Take a regular `y ∈ N ∩ e(ℍ⁻) ∩ {r < ε}`.
+4. **The two legs, both regular.**
+   - From `w` to `y`: `y ∈ FutIn(w)`, which by `futIn_lineNbhd` at `w` is
+     `centrePH⁻¹(e(ℍ⁺))`. So `y` is reached from `w` by the centred radial curve
+     (`suspCone_subset_radial`), pulled back by `centrePH`.
+   - From `y` to `x`: the radial curve of `φ`'s model.
+
+   Concatenate them at `y` (`IsCurve.concat`), restrict to `]0, 1[` and read the result in `M`
+   through `φ⁻¹` (`isCurve_of_model`).
+5. **Inextensible in `W = A.singᶜ`.** The curve is a `CausalCurveIn W (Ioo 0 1)` (`curveOn_le`),
+   and its two ends converge to `φ⁻¹ w` and `x`, both singular. A two-ended form of
+   `inextensible_Iio_of_tendsto_not_mem` (lean-causal InextensiblePiece: the after-case there, and
+   the before-case through `Inextensible.dual_reverse`) gives `Inextensible W (Ioo 0 1)`. It needs
+   `[T2Space M]` only.
+6. **No point on `S`.** Every point of the curve is `≪ x` in `adsParticleCausality hA`:
+   - on the second leg by the radial curve;
+   - on the first leg through `y`, by the transitivity of `lt`.
+
+   `x ∈ S`, and `S` is achronal for that Causality (`IsCauchySurfaceFor`'s `C.IsAchronal S`). So
+   the inextensible curve misses `S ∩ W`, and `¬ IsCauchySurfaceOn W (S ∩ W)`.
+
+**Statement to take.**
+- The core lemma: for every `x ∈ A.sing`, there is an inextensible causal curve of `W` all of
+  whose points are `≪ x`. Its instance is the model `e(𝔢(L))` itself
+  (`DevData.isParticleStructure`).
+- The remark: for every `S` achronal for `adsParticleCausality hA` and meeting `A.sing`,
+  `¬ IsCauchySurfaceOn W (S ∩ W)`. The `IsCauchySurfaceFor` form is a corollary.
+
+**Weak point.** Step 4's matching of the relay's `DirJoin` (a curve inside a ball) with `FutIn`
+on `lineNbhd`. If it fails, choose `w` and `y` directly: `y` on the radial past segment of `x`,
+close to `x`, and `w = singLine c` with `c` on the past side, taken so close to the vertex that
+`y ∈ centrePH(c)⁻¹(e(ℍ⁺))`. This works by `tendsto_centrePH` and the openness of `e(ℍ⁺)`
+(`isOpen_suspCone`).
+
+### 4. The [BEE96] input, restricted
+
+**[l]** `lean-gx/GX/BBS/StableCausality.lean`, SCOPE (d): « **Before any theorem assumes it**, the
+witness must be restricted (for example to the Causalities of smooth metrics dominating `g`
+tangentially), or an OQ ruled. »
+
+**[p]** l.2414–2415 (`bbsrem:stablecausal`): « Indeed, there is a smooth Lorentzian metric $g$
+such that $g_0 \prec g \prec g'$, which is stably causal since $g$ is dominated by the achronal
+metric $g'$. »
+
+**Recommended reading [r]** (DEC-213, factorisation: one parametrised construction).
+
+**The class.** A *stable class* `𝒦` on `M` has four parts:
+- a predicate `mem` on Causalities;
+- its own domination `dom g g′`, for `g` any Causality and `g′` in the class;
+- `dom_le : dom g g′ → Dominates g g′`;
+- interposition: `dom g₀ g′ → ∃ g ∈ 𝒦, dom g₀ g ∧ dom g g′`.
+
+It also has three defined notions:
+- `IsStablyCausalIn 𝒦 g` is `∃ g′ ∈ 𝒦, dom g g′ ∧ IsChronological g′`;
+- the cited input is `BEE96StableTimeIn 𝒦`: every `g ∈ 𝒦` that is `IsStablyCausalIn 𝒦` has a
+  time function, and the converse;
+- the printed instance is the Causalities of smooth Lorentzian metrics with tangent domination.
+  It is recorded and not built, so the input is never claimed for a class larger than [BEE96]'s.
+
+`BEE96StableTime`, unrestricted, stays as stated and is never assumed.
+
+**What it gives.**
+- **`bbsrem:stablecausal`.** For every `𝒦` with `BEE96StableTimeIn 𝒦`, a `g₀` that is
+  `IsStablyCausalIn 𝒦` has a time function. Take the interposed `g`, apply the input to it, and
+  transfer the time function to `g₀`.
+- **The transfer is the step to check.** It says that a time function of `g` is one of `g₀` when
+  `Dominates g₀ g`. ETT's `IsTimeFunction` is a `StrongMorphism` to `timelikeLine`, which asks
+  more than monotonicity. If the transfer fails in general, the conclusion is stated in the
+  paper's sense (strictly increasing along causal curves, `IsTimeFunction.strictMonoOn`'s form),
+  recorded as a SCOPE.
+- **`bbslem:singstable`** (its first sentence) needs no input: both sides are relational. Its
+  « Therefore » sentence takes the class.
+
+### 5. What would settle this entry
+
+- § 1: a developing map for `Σ̃ × ]0, δ[` and `h p₀ = p₀` for every holonomy, or a germ
+  isomorphism with `h p₀ ≠ p₀`, which must have a holonomy fixing a null vector by 1.2.
+- § 2: `PushOffLocal.lean` compiled sorry-free, with the instance `θ < 2π` and, if done,
+  `θ ≥ 2π`.
+- § 3: `GHNonGH.lean` compiled sorry-free, with the core lemma instantiated on `e(𝔢(L))`.
+- § 4: a DEC row taking the class reading, or another restriction. Then T-bbs-s6-stable states
+  its theorems over `𝒦`.
