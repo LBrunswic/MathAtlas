@@ -1583,3 +1583,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: bcd2d944 1be1f9d9 1185b7d1 (ledgers)
 - wall time: 09:43–10:20; agents in parallel: 2
 - next: no BBS closer ready: the planner (rule 2), BBS focus (futpast-converse now on germ rigidity, s6-closure-lemma/-stable/-cauchy on s6-precausality, ads-geodesics, ctc-singular, vertex-germ-rigidity-lightlike)
+
+## 2026-11-29 10:35 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-ads-loc-trans (KLe/KLt locally transitive for κ < 0), T-bbs-futpast-converse-semisimple (germ independence off light-like lines; closes CTCMisnerLineOpen), T-bbs-linktype-moved, T-bbs-ads-geodesics
+- planned: T-bbs-singular-lines-type-semisimple, T-bbs-s6-timelike-causality, T-bbs-s6-cauchy-defs; futpast-converse and singular-lines-type-unique narrowed to light-like lines; the light-like rigidity reduced to one boundedness statement (in its evidence; NOTES entry not yet written)
+- readings settled as delegated DEC-263: germ independence of record; AdS geodesics as plane sections of the quadric
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-ads-loc-trans, T-bbs-futpast-converse-semisimple, T-bbs-linktype-moved
