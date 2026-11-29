@@ -1,0 +1,51 @@
+{
+  "target": "T-bbs-tachyon-links",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:positive_negative",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Read against colI_v1 l.1196-1250 under DEC-250 (a) (surgery read on its link) and (b) (IsPositiveGlue, paper holonomy = g^-1, DEC-232). The paper's holonomy sends Q1 onto Q2 and l' is the image of l by it. In the Lean, exists_tachyon_link has the wedge [a,b] of future time-like directions, a < b in the oriented coordinate, and g^-1 a = b, so the indexation and the direction of the gluing map agree with l.1208-1212 and l.1231-1232. « Closer to L2 » is read as y < g^-1 y < sSup(component of y in I+). Under DEC-250 (a) this is the order on the arc ]L1, L2[ of the link circle P that l.1230 identifies with L, so the reading is faithful. The direction of a time-like geodesic l, projected normally to the space-like c, is a future time-like normal direction, i.e. a point of i+(L). Not built, but disclosed in SCOPE (a). The Lean is >= the paper in four ways: every space-like circle of degree k >= 1 with g != 1, not only the degree-2 tachyon; every y in I+; an iff rather than one direction; and the negative and repelling forms (l.1230-1233) as well. The added hypotheses (hg: some fixed point, hfg: f = delta^k g, oriented theta) are decomposition data, not restrictions. The hypotheses are instantiated as Lean terms: exists_tachyon_link (positive, non-regular, IsWedgeLink, applies isPositiveGlue_iff_deflect to every oriented lifted pair, I+ nonempty via iPlusTilde_nonempty) and exists_negative_tachyon_link (non-positive). tachyon_photon_instances gives an explicit p in dS^2. sInf and sSup are not junk: the component is proved to be Ioo (iPlusTilde_structure). The mark is deserved under DEC-250 (a), (b) and the roadmap's « readings to take, no ruling needed »."
+    },
+    {
+      "label": "bbsrem:positive_negative2",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "l.1474-1478, « a study similar to Remark rk:positive/negative »: positive photons attract and negative photons repel. Lean: for Q(p) = 0, every degree k >= 1 and g != 1 (parabolicity derived), IsPositiveGlue iff g^-1 moves every non-fixed direction strictly right, staying inside its component ]x0+n, x0+n+1[ of moved directions. Not positive iff it moves them strictly left. The statement is over all moved directions rather than over i+(L) only, which is more inclusive and disclosed. The physics wording is recorded as informal. Instances: exists_photon_links gives a positive and a negative degree-2 photon at every light-like p, with an explicit light-like point qPt 0 in tachyon_photon_instances. The mark is deserved under DEC-250 (a), (b)."
+    },
+    {
+      "label": "bbsrem:degk",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "First sentence (l.1334-1335): the strict GX.bbsrem_degk_link_hs, at every 0 <= Q(p). It is the DEC-227 branched covering, and its trivial-holonomy degeneracy is disclosed as before (the light-like twin row was marked on the same basis). Second sentence: IsWedgeLinkTurns C theta a b h k is IsOrientedTangent with a lifted pair whose lifted holonomy f lifts h and has f b = a + 2k. isWedgeLinkTurns_one_iff proves that k = 1 gives exactly IsWedgeLink (f b = a + 2): checked, simp on Nat.cast_one and mul_one, definitional. Reading the kept domain as the wedge that turns k times is sound. It matches the tachyon, where the kept D has link [b, a+2], and the removed-wedge reading is impossible for k >= 2. Proved: degree 2k (IsWedgeLinkTurns.factor: f = delta^(2k) g, g b = a, g != 1), positivity of record and non-regularity (spacelike, lightlike), and the k-fold cover by a GX-morphism (cover). The cover's base is the 1-turn wedge [a1, b] glued by a k-th root rho1 of h, with rho1 fixing no direction of [a1, b], so the base is a genuine non-regular degree-2 tachyon. This finding is correct: the k-fold cover of the tachyon glued by h has Gamma_p-holonomy h^k, not h. It is a precision, not a refutation, and it is disclosed in SCOPE (b). The definition is inhabited: exists_isWedgeLinkTurns and exists_tachyon_link_turns, at every p in dS^2 and k >= 1. Minor (below): the sentence is read as a construction (k-turn wedge => degree 2k, k-fold cover). The universal reading, that every degree-2k space-like singularity arises this way, is neither proved nor stated as not claimed."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "Command: lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/PositiveDeflection.lean, run from lean-gx. Clean, no output. The olean is newer than the source. The file has no set_option and no axiom. Its only 'sorry' token is the docstring's « 0 `sorry` ». #print axioms ran through a probe in the campaign directory, since deleted, on 25 declarations (all 23 label decls, tachyon_photon_instances and GX.bbsrem_degk_link_hs). Each depends on [propext, Classical.choice, Quot.sound] only."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/PositiveDeflection.lean:63-74 (SCOPE)",
+      "what": "bbsrem:degk l.1335-1336: « they [the degree-2k space-like singularities] are obtained by identifying P1 and P2 ... wedge turning k times ». The proof establishes the construction direction only: a k-turn wedge link has degree 2k and is a k-fold cover. It does not prove that every degree-2k space-like singularity is a k-turn wedge link, not even every positive one whose holonomy is non-trivial. The construction yields positive circles only (IsWedgeLinkTurns.spacelike), so the universal reading fails for negative ones; the existential reading is the right one. SCOPE does not say which reading is taken.",
+      "fix": "Add to SCOPE (c): « the wedge sentence is read as a construction (as the paper's « can be constructed »): a k-turn wedge link is of degree 2k and a k-fold cover. It only produces positive circles. That every positive degree-2k space-like circle is a k-turn wedge link is not claimed. »"
+    },
+    {
+      "severity": "minor",
+      "where": "campaign/T-bbs-tachyon-links/REPORT.json (c_+ negativity citation)",
+      "what": "The REPORT does not give the same line numbers for c_+'s negativity as the docstring. REPORT hypotheses give « l.1234-1236 », against the docstring's SCOPE (c) « l.1235-1237 ». The text is at l.1235-1237.",
+      "fix": "Cite l.1235-1237 in the REPORT, or leave it; it is cosmetic."
+    }
+  ],
+  "scope": "Within the dispatched paths, the only changes are the new file, one import line in scaffold/GXScaffold.lean (beside the other two closers' lines) and the campaign directory. The other modified paths in git status (restatements, RESTATED.md, restate CHECK files, DECISIONS.md, roadmap.toml, the Achronal and CausalFutPast closers) belong to other loops and closers, not to this target.",
+  "paper_findings_checked": [
+    "l.1228-1233 hold in the convention of record: true. isPositiveGlue_iff_repelling, with the tachyon instance (g^-1 a = b, positive).",
+    "l.1245 is an equivalence for g != 1: true. isPositiveGlue_iff_deflect and not_isPositiveGlue_iff_deflect. At g = 1 there is no deflection while IsPositiveGlue holds vacuously by conjugacy (isPositiveGlue_iff_forall_le): a degenerate case, correctly not called a defect.",
+    "degk precision (the base is glued by a k-th root of h, not by h): true. IsWedgeLinkTurns.cover, rho1^k = h."
+  ]
+}
