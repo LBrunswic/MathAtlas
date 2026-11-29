@@ -1,0 +1,34 @@
+{
+ "target": "T-bbs-positive-every",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsdef:hs_surface_interaction_singular_line",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Paper l.1508-1512 read against GX.GammaLinkCircle.IsPositiveGlue (HolonomyBridge.lean:153, of record under DEC-232/DEC-250 (b)) and SingularHSStructure.IsPositiveGlue/IsPositiveGlueEvery/HasApexLinks (HolonomyBridge.lean:442-455, HSPositive.lean:572-599). SingularHSStructure.isPositiveGlue_iff (IsPositiveGlue <-> IsPositiveGlueEvery /\\ HasApexLinks) is a true equivalence of the library predicates with no added hypothesis; its core IsApexLink.isPositiveGlue takes two arbitrary links at p-bar of one point x and transfers IsPositiveGlue (all three clauses, every oriented pair, every decomposition). DevData.exists_transfer: hypotheses are an HS-isomorphism of a neighbourhood of the north apex with phi(north) at height 0, plus hfree (lifted holonomies of L' fixed-point free); hfree is discharged inside every use (apply_ne_of_timelike for time-like p', GTilde.apply_ne_of_degree_ne_zero for degree k != 0, which is all the space-/light-like clauses with k >= 2 need), and the transfer is exercised through coneAngle_eq_of_isApexLink in exists_coneAngle_eq_of_isApexLink_timelike, so it is not vacuous. Cone-angle/regularity lemmas (isRegular_iff_coneAngle_of_timelike, coneAngle_eq_of_isIso_north via the two-sided <= with j >= 1, minkQ_lt_zero via phi.symm, IsApexLink.isRegular_iff) state what their docstrings say. Antipode: isPositiveGlue_antipode_iff, coneAngle_antipode, isApexLink_south (flip), isApexLink_antipode_of_south are unconditional. DevData.isPositiveGlue_iff / isPositiveGlueEvery_iff: e(L) positive in either reading iff L, both poles (sing = BiSusp.poles). Library-convention twins (IsPositive) mirror them. The mark in the module docstring repeats the existing HolonomyBridge mark under the same DECs and strengthens it (the some-link reading of DEC-226 (c) is shown equivalent to every-link); justified. Checklist and SCOPE present and true; the l.850-853 row is honestly marked partial (only positivity-relevant invariants cross the germ isomorphism)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/PositiveEvery.lean: exit 0, no output. 'sorry' occurs only twice, in the docstring ('0 `sorry`'). No set_option, no axiom. #print axioms on all 56 declarations named in REPORT (labels decls, extra_decls, the three instances), run on a copy under the campaign directory (deleted): every one [propext, Classical.choice, Quot.sound]."
+ },
+ "scope": "git status: the closer's files are scaffold/GXScaffold/BBS/PositiveEvery.lean (new), one import line in scaffold/GXScaffold.lean (the second added line, GXScaffold.BBS.SingularAdS, belongs to the other closer), and campaign/T-bbs-positive-every/. The other modified paths (papers/*/certificate/restat*, roadmap/roadmap.toml, SingularAdS.lean, restate CHECK files) belong to other loops/closers and are not touched by this target.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/PositiveEvery.lean:1115",
+   "what": "The time-like instance exists_coneAngle_eq_of_isApexLink_timelike is at the regular circle l(p) (cone angle 2 pi). It inhabits the hypotheses of coneAngle_eq_of_isApexLink and the transfer, but it shows no non-regular time-like apex, so IsApexLink.isRegular_iff and the strict cone-angle clause are only exhibited in the regular case. The space-like instances (exists_isPositiveGlue_isPositiveGlueEvery, exists_susp_isPositiveGlue_and_not) are non-regular and non-degenerate.",
+   "fix": "Optionally add an elliptic instance (cone angle theta < 2 pi, e.g. HSCheminsing's elliptic circle) applying coneAngle_eq_of_isApexLink to a non-regular time-like link."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json findings[2]; GX/BBS/HSPositive.lean SCOPE (e), (f) l.95-102",
+   "what": "The library note is correct: HSPositive SCOPE (e)/(f) still describe 'some link vs every link' and 'e(L) at -p-bar' as not formalized, now proved here. At graduation those strict docstrings become stale.",
+   "fix": "Update HSPositive SCOPE (e), (f) (and the HolonomyBridge mention) to cite this module when it graduates."
+  }
+ ]
+}
