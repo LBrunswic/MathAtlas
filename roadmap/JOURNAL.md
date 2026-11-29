@@ -1746,3 +1746,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - delegated DEC-275 (the closed radius, amending DEC-272 (c); the btz-domain normalisation); OQ-175 untouched
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-ctc-singular, T-bbs-s6-restrict, T-bbs-ads-btz-domain
+
+## 2026-11-29 18:00 · wave of 3 · T-bbs-ctc-singular, T-bbs-s6-restrict, T-bbs-ads-btz-domain
+- T-bbs-ctc-singular: closed causal curves of e(Σ) off the vertex ⇔ extended closed curves of Σ (DEC-275 (a)); the dS conclusion only for curves meeting no ray, no closed curve entering a ray built; bbslem:CTC partial; audit minor (fixed)
+- T-bbs-s6-restrict: restriction to an open set (DEC-274 (b)); the slab, the library's first Cauchy embedding not onto; a proper instance of bbslem:causalconvex; audit clean
+- T-bbs-ads-btz-domain: E between c̃ and c̃₊ exactly the two wedges and the plane θ = π/2; l.487–491 exact as printed; audit minor (fixed)
+- lean-gx: 163 strict files, scaffold 7 tagged sorrys in 5 files; bbs ledger 36 Lean-stated
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 87e38f24 3bbd0be7 ca7e2af6 d3e32b89 (ledgers)
+- wall time: 17:26–18:00; agents in parallel: 3
+- next: no BBS closer ready: the planner (s6-bordgh on restrict, s6-line-time, s6-coincide, ctc-vertex, ads-btz-lines gluing)
