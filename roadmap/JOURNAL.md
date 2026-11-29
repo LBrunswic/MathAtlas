@@ -1420,3 +1420,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - needs-ruling: T-bz-transcription-check, T-bz-chapter4, T-bbs-q8, T-perf-dilute-limit, T-perf-scope, T-btz-scope, T-alexandrov-package, T-hub-paper-attr-rollout, T-gfn-appendix-scope, T-btz-headline-repr, T-bbs-w4-externals, T-btz-cauchy-regularity
 - open questions for the author added today: OQ-166 to OQ-174 (Benzécri Chapter 3 readings; the import-tier reading)
 - the loop stops here until a DEC row rules one of these
+
+## 2026-11-29 01:00 · rulings under the widened delegation (BBS focus) · T-bbs-hcausal-apex-degree dispatched
+- the author widened DEC-213 (2026-11-28, recorded in the skill: BBS first; definitional choices free; Benzécri transposable)
+- BBS: T-bbs-hcausal-apex-degree unblocked (OQ-139 ruled by DEC-231) and dispatched; T-bbs-q8 and T-bbs-w4-externals closed (already ruled by DEC-214, DEC-215); the 36 bbs rows naming T-bbs-q8 re-pointed at T-bbs-layer-home, now ready (f5b63871)
+- Benzécri Ch. 3: OQ-162 to OQ-173 ruled as DEC-236 to DEC-247 (delegated; reversible by the author); 17 rows marked in the strict Lean's docstrings (d61d8dea, ledger d6683529); about ten more wait only on T-restate-held-curation
+- left to the author: OQ-160 (transcription), OQ-174 beyond DEC-235, T-bz-transcription-check, T-bz-chapter4 (priority outside BBS); OQ-150–159, 161 (btz, ETT side) not taken this iteration
+- gates: lean-benzecri ✓, roadmap ✓, registers ✓; hub: NEW RED papers-check restate on papers/bbs (3 restatement entries blocked on OQ-116, OQ-120, OQ-131, which DEC-213's batch ruled) and gate-tests through it — in /restate's leased register, not this loop's; for /restate to move them
+- next: T-bbs-hcausal-apex-degree integration; T-bbs-layer-home (the κ-family suspension) in the next wave
