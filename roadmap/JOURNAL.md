@@ -1625,3 +1625,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - readings settled as delegated DEC-267: the particle predicates through the vertex reading, the flat comparison on one sheet, M* through curves avoiding the singular set, curves of Σ through singular points by slices
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-vertex-germ-rigidity-all, T-bbs-s6-particle-structure, T-bbs-s6-flat-sheet
+
+## 2026-11-29 12:55 · wave of 3 · T-bbs-vertex-germ-rigidity-all, T-bbs-s6-particle-structure, T-bbs-s6-flat-sheet
+- T-bbs-vertex-germ-rigidity-all: germ rigidity at the vertex without hypothesis, parabolic light-like included (NOTES N12 held, more simply); DEC-268 supersedes DEC-261 (b); SingularLinesTypeOpen's last sorry closed, graduated: the type of every singular line is unique and constant; audit minor (fixed)
+- T-bbs-s6-particle-structure: the § 6 particle predicates (DEC-267 (a)); « no interaction » a theorem; audit minor (the « massive » reading; fixed)
+- T-bbs-s6-flat-sheet: absolute minimality; the flat § 6 Causality is Causal.minkowski 2 on one sheet (DEC-267 (b)); audit minor (fixed)
+- delegated DEC-267, DEC-268; lean-gx: 143 strict files, scaffold 7 tagged sorrys in 5 files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: b54fa986 841633cb 6f3c635d f4b86158 (ledgers)
+- wall time: 12:13–12:55; agents in parallel: 3
+- next: T-bbs-s6-stable-defs ready; the planner (futpast-converse and its light-like case now on -rigidity-all, s6-cauchy-defs, s6-pushoff, ctc-vertex-curves research)
