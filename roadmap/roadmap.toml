@@ -2997,13 +2997,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbsrem:ghnongh"]
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-bbs-s6-cauchy-defs", "T-bbs-s6-particle-structure", "T-bbs-s6-timelike-causality", "T-bbs-futpast-line-points"]
-evidence = "Added 2026-11-29 (planner, sixth BBS plan), split off T-bbs-s6-cauchy-defs. Paper l.2457–2461: « The regular part of a Cauchy surface in $M$ is not a Cauchy surface in the regular part $M^\\ast$, since causal curves can exit the regular region through a time-like singularity. » Ledger: bucket D, nl_status informal. Statement to take [r]: for A : SingularKStructure (−1) M with hA : A.IsParticleStructure, [T2Space M] [SecondCountableTopology M], S with A.IsCauchySurfaceFor (adsParticleCausality hA) S and x ∈ S ∩ A.sing, ¬ (adsParticleCausality hA).IsCauchySurfaceOn W (S ∩ W), W the open A.singᶜ (Causal/Cauchy.lean: IsCauchySurfaceOn, every inextensible causal curve of the open W meets the set exactly once). Route [r]: a time-like curve c of M* ending at x, the radial segment of e(ℍ⁻) in a local model at x (CausalFutPast, IsSingLinePointVia.image_subset), read as a lean-causal CausalCurveIn W (IsCurve.curveOn_lt, SingularCausality); its points are ≪ x, so no point of S (the achronal clause of IsCauchySurfaceFor); extend it to an inextensible curve of W (exists_inextensible_of_t1_secondCountable, Causal/CurvesExtendSecondCountable.lean:1382, whose conclusion is c '' I ⊆ γ '' J, not a parameter extension). Weak point, why this is planned: the points of γ outside c '' I must be shown off S. Those before c are ≤ some c(s) ≤ x and S is relationally acausal, so they are x, which is not in W; those after every c(s) need J⁻ closedness or a limit argument at x (T2, c(s) → x), not written. A closer should first check whether γ can be chosen with no points after c (c's future end tends to x ∉ W, so FutureInextensible already; Causal/InextensiblePiece.lean futureInextensible_of_isLUB_notMem). Non-vacuity needs a globally hyperbolic singular AdS spacetime with a particle, which the library does not have: the statement is made, its hypotheses instantiated separately (the sheet slice of T-bbs-s6-cauchy-defs; a particle line, exists_isMassiveParticleStructure). Made ready 2026-11-29 (planner, seventh BBS plan): the weak point above is removed, papers/bbs/NOTES-3+1.md N14 § 3 [r]: no extension lemma. The witness runs from a line point w below x to x, so both ends leave W. Route: (1) x ∈ S ∩ A.sing, hA gives IsSingLinePointVia x Δ with Q(p) < 0, and IsSingLinePointVia.image_subset (FutPast) gives φ, ε with φ⁻¹(e(ℍ⁻) ∩ ball ε) ⊆ A.chronPast x; (2) exists_line_relay (TimelikeCausality § 3, b = true) gives w = singLine L c on the past side and N ∈ 𝓝 (vertex); (3) y regular in N ∩ suspCone (hypPart false) ∩ ball ε; (4) leg 1, w → y: y ∈ centrePH(c)⁻¹(suspCone (hypPart true)) by futIn_lineNbhd (FutPastLine), so the centred radial curve (suspCone_subset_radial) pulled back by centrePH; leg 2, y → x: the radial curve of φ's model; join at the regular y by IsCurve.concat (SingularCausality § 4) and read in M through isCurve_of_model; (5) the curve restricted to Ioo 0 1 is a CausalCurveIn W (IsCurve.curveOn_le); a two-ended form of lean-causal's inextensible_Iio_of_tendsto_not_mem (InextensiblePiece; the after-case there, the before-case through Inextensible.dual_reverse), proved in the new file, gives Inextensible W (Ioo 0 1) under [T2Space M]; (6) every point is ≪ x in adsParticleCausality hA (leg 2 radially, leg 1 through y and lt_trans), x ∈ S and S achronal, so the curve misses S ∩ W. Statements: the core lemma SingularChartStructure.exists_inextensible_lt_of_mem_sing (every x ∈ A.sing is the future limit of an inextensible causal curve of W all of whose points are ≪ x), instantiated on e(𝔢(L)) (GammaLinkCircle.DevData.isParticleStructure); bbsrem_ghnongh for every S with (adsParticleCausality hA).IsAchronal S and S ∩ A.sing nonempty; the IsCauchySurfaceFor form as a corollary. Fallback for step 4, if the relay's DirJoin does not match FutIn on lineNbhd: y on the radial past segment of x near x, c so close to 0 that y ∈ centrePH(c)⁻¹(e(ℍ⁺)) (tendsto_centrePH, isOpen_suspCone). Writes lean-gx/GX/BBS/GHNonGH.lean (new), marks bbsrem:ghnongh."
+evidence = "bbsrem_ghnongh for every achronal S with a particle (DEC-271), marked; inextensible curves of M* from every singular point; finding: degenerate without a particle; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "d693e715"
 
 [[target]]
 id = "T-bbs-s6-precausality"
@@ -6094,13 +6095,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-bbs-s6-timelike-causality", "T-bbs-futpast-line-points", "T-bbs-ads-loc-trans"]
-evidence = "Added 2026-11-29 (planner, seventh BBS plan), split off T-bbs-s6-pushoff, whose evidence asked that « A closer should have the local lemma's statement and proof plan checked first (a 3+1 notes entry, then this target ready) »: the entry is papers/bbs/NOTES-3+1.md N14 § 2 [r]. Paper l.2442–2444: « Hence any time-like curve for $g_1$ can be slightly perturbed to a time-like curve for $g'$ avoiding the singular lines. » Statement: for Δ with Q(p) < 0 and c : ℝ, ∃ ε > 0, ∀ a b regular in Δ.lineNbhd (−1) c ε with a ∈ Δ.PastIn (−1) (KLt (−1)) U (singLine L c) and b ∈ Δ.FutIn … (equivalently centrePH(c)⁻¹(suspCone (hypPart false/true)), futIn_lineNbhd), ∃ γ, Δ.IsCurve (−1) (KLt (−1)) γ ∧ γ 0 = a ∧ γ 1 = b ∧ ∀ s ∈ Icc 0 1, γ s ∉ sing. Route [r], in the centred model (z the vertex): (1) pages: a = pagePt σ_a α β (SingularLines), β > 0, developed in the AdS₂ slice span(e₀, (0,p), (0,w(s_a))) ∩ X, whose open half β > 0 is convex for chords (positive combinations), so a chord of two of its points avoids the line and lifts at fixed s; (2) the first chord a → y₁, y₁ in a's page inside e(ℍ⁺) at small Lorentzian distance ε₁: kPolar(a, y₁) = cos ε_a cos ε₁ − sin ε_a sin ε₁ cosh d ≤ cos(ε_a + ε₁), so KLt along it; (3) chords inside e(ℍ⁺): for x_i = cos ε_i e₀ + sin ε_i ν_i, kPolar(x₁, x₂) = cos(ε₂ − ε₁) + sin ε₁ sin ε₂ (cosh d − 1) with d = d_{ℍ²}(ν₁, ν₂), time-like as soon as ε₁ is small for bounded d; one chord y₁ → b when the developed segment [ν₁, ν_b] subtends < π at the apex (always possible for θ < 2π, lifts of b at angular distance ≤ θ/2), ⌈θ/π⌉ chords with increasing ε_i otherwise; (4) lifting a chord of e(ℍ⁺) to the covering coordinates through the angle of its 𝕄-part around p (Δ.d a local homeomorphism, isLocalHomeomorph_d, LinkDeterminesDescent, hence monotone); (5) each chord regular, so RegClause in a cone chart; joined at the regular y_i by IsCurve.concat (SingularCausality § 4) with IsLocTrans from AdSLocTrans. New algebraic lemma first: KLt (−1) along a time-like chord, i.e. on c(τ) = cos τ A + sin τ T (A ∈ X₋₁, T unit future time-like, kPolar A T = 0), KLt (c τ₁) (c τ₂) for 0 < τ₂ − τ₁ < π. Weak points: the signs of kPolar/kTime in KLt (FutPast) for the formulas of (2)–(3); the lift (4) for θ ≥ 2π: if too heavy, state θ < 2π (C.coneAngle < 2π, the printed massive class, IsMassiveParticleStructure) and record θ ≥ 2π as open, not claimed. Instance: a ∈ e(ℍ⁻) and b ∈ e(ℍ⁺) in different pages of the model of a massive line (exists_isMassiveParticleStructure). Writes lean-gx/GX/BBS/PushOffLocal.lean (new). Serves T-bbs-s6-pushoff, then T-bbs-s6-closure-achronal and T-bbs-s6-stable."
+evidence = "pushOff_local, every cone angle, kappa = -1 (graph chart klt_pushGr, cylinder coordinates); instances pi and 3pi; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "cb71946d"
 
 [[target]]
 id = "T-bbs-interaction-clause-docs"
@@ -6109,13 +6111,14 @@ stream = "bbs"
 kind = "tooling"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "master"
 priority = 8
 depends = ["T-bbs-interaction-clause"]
-evidence = "DEC-269 (c): « the causal curve of record through an interaction (FutPast's IsCurve, until now continuity only there, DEC-255 (a)) carries the vertex clause [...] curves avoiding interactions are unchanged, and the former reading is recorded beside it ». lean-gx/GX/BBS/FutPast.lean:468 still reads « through an interaction it only passes continuously (l.1031–1034 ...) » as the definition of record, and lean-gx/GX/BBS/CTCOnlyIf.lean:97 SCOPE (a) still reads « at the vertex FutPast's curves only pass continuously, so the trapping has no clause to run on », which InteractionClause (fa8ffb34) answers for IsCurveV (not_isClosedVCurve_vertex, bbslem_CTC_onlyIf_vertex). Grep at df40e4b3 finds no other strict docstring with the stale wording (FutPast, CTCOnlyIf, CTCVertex, SingularCausality, FutPastConverse, FutPastConverseAll, TimelikeCausality). The bbs and gx ledgers are rebuilt if their curated notes quote these docstrings; no row changes status."
+evidence = "FutPast IsCurve and SCOPE (a), CTCOnlyIf SCOPE (a) point at IsCurveV (DEC-269 (c)); docstrings only"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "49a9ef10"
 
 [[target]]
 id = "T-bbs-vertex-germ-rigidity-general"

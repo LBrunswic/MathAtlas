@@ -1670,3 +1670,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - planned: T-bbs-s6-closure-achronal; s6-pushoff on -pushoff-local
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-ghnongh, T-bbs-s6-pushoff-local, T-bbs-interaction-clause-docs
+
+## 2026-11-29 15:20 · wave of 3 · T-bbs-s6-ghnongh, T-bbs-s6-pushoff-local, T-bbs-interaction-clause-docs
+- T-bbs-s6-ghnongh: bbsrem:ghnongh marked under delegated DEC-271 (the remark presumes a particle), for every achronal S, stronger than printed; finding: degenerate without a particle; audit minor (fixed)
+- T-bbs-s6-pushoff-local: the local push-off near a time-like line, every cone angle (not N14's chords); audit minor (fixed)
+- T-bbs-interaction-clause-docs (master): FutPast and CTCOnlyIf docstrings point at IsCurveV; no statement changed
+- kb: five T-bbs-s6-ghnongh entries first titled « lean-gx » by a prefix in the proposals; re-added as 0440–0444 before the commit
+- delegated DEC-270, DEC-271; lean-gx: 151 strict files, scaffold 7 tagged sorrys in 5 files; bbs ledger 32 Lean-stated
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: d693e715 cb71946d 49a9ef10 76476943 (ledgers)
+- wall time: 14:19–15:20; agents in parallel: 2
+- next: no BBS closer ready: the planner (s6-pushoff global, s6-closure-achronal, s6-stable, vertex-germ-rigidity-general research, ctc-singular, ads-btz-lines)
