@@ -1689,3 +1689,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - planned: s6-closure-achronal (route written), s6-stable (the « if » half), ads-btz-lines (on -ads-cover-causality), ctc-singular
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-pushoff, T-bbs-s6-stablecausal, T-bbs-ads-cover-causality (taken in place of T-arch-package-leases under the BBS focus)
+
+## 2026-11-29 16:00 · wave of 3 · T-bbs-s6-pushoff, T-bbs-s6-stablecausal, T-bbs-ads-cover-causality
+- T-bbs-s6-pushoff: the global push-off, one regular time-like curve inside every open U, every cone angle (DEC-272 (b)); audit minor (fixed)
+- T-bbs-s6-stablecausal: stable classes with dom_sub (DEC-272 (a)); bbsrem:stablecausal's argued direction; the restriction half of bbslem:singstable; both unmarked; OQ-175 (author) on « still valid »; audit minor (fixed)
+- T-bbs-ads-cover-causality: ũAdS₃ as a regular κ-structure with a chronological Causality ordered by θ; audit minor (fixed)
+- new OQ-175 (OPEN, the author's): does bbsrem:stablecausal claim only the argued direction
+- lean-gx: 154 strict files, scaffold 7 tagged sorrys in 5 files; bbs ledger 33 Lean-stated
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: d9c7c407 6143c3a6 d85c58ae 4fc7f376 (ledgers)
+- wall time: 15:24–16:00; agents in parallel: 3
+- next: no BBS closer ready: the planner (s6-closure-achronal on the push-off, s6-stable « if », ads-btz-lines on the new Causality, ctc-singular under DEC-272 (c))
