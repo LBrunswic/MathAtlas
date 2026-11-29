@@ -161,7 +161,7 @@ Formalizing is a proof-reading pass with a machine holding the pen. These are th
 | 0 | **Definition**<br>`bbsdef:lies_denote_respectively_set` — [`colI_v1.tex:819`](colI_v1.tex#L819) | def | strict (IPmRulings.lean, IPm.lean, RP1Circles.lean) +1 | **yes** | — |
 | 0 | **Definition**<br>`bbsdef:lies_domain_respectively_set` — [`colI_v1.tex:828`](colI_v1.tex#L828) | def | strict (IPmRulings.lean, IPm.lean, RP1Circles.lean) +1 | **yes** | — |
 | 0 | **Definition**<br>`bbsdef:circle_developing_map_preimages` — [`colI_v1.tex:842`](colI_v1.tex#L842) | def | strict (IPmRulings.lean, IPm.lean, RP1Circles.lean) +1 | **yes** | — |
-| 0 | **Remark**<br>`bbsrem:previous_section_observed_only` — [`colI_v1.tex:926`](colI_v1.tex#L926) | informal | strict (HolonomyBridge.lean, HSSingularities.lean, PSL2NormalForms.lean) +7 | **yes** | — |
+| 0 | **Remark**<br>`bbsrem:previous_section_observed_only` — [`colI_v1.tex:926`](colI_v1.tex#L926) | informal | strict (HolonomyBridge.lean, HSSingularities.lean, PSL2NormalForms.lean) +8 | **yes** | — |
 | 0 | **Remark**<br>`bbsrem:p_p` — [`colI_v1.tex:934`](colI_v1.tex#L934) | informal | strict (PPSO12.lean, HSAntipodal.lean, HSSingularities.lean) +6 | **yes** | — |
 | 0 | **Definition**<br>`bbsdef:singular_hs_surface_oriented_surface` — [`colI_v1.tex:948`](colI_v1.tex#L948) | def | strict (HSSuspension.lean, IPm.lean, RP1Circles.lean) +2 | partial | — |
 | 0 | **Definition**<br>`bbsdef:singular_ads_spacetime_manifold` — [`colI_v1.tex:957`](colI_v1.tex#L957) | def | — | — | D |
@@ -179,7 +179,7 @@ Formalizing is a proof-reading pass with a machine holding the pen. These are th
 | 1 | **Remark**<br>`bbsrem:positive_negative2` — [`colI_v1.tex:1474`](colI_v1.tex#L1474) | informal | — | — | D |
 | 0 | **Remark**<br>`bbsrem:however_no_positive_negative` — [`colI_v1.tex:1480`](colI_v1.tex#L1480) | informal | strict (HSLinkRemarks.lean) | **yes** | — |
 | 0 | **Remark**<br>`bbsrem:now_allow_ourselves_qualify` — [`colI_v1.tex:1485`](colI_v1.tex#L1485) | informal | — | — | T |
-| 0 | **Remark**<br>`bbsrem:cheminsing` — [`colI_v1.tex:1493`](colI_v1.tex#L1493) | informal | strict (HolonomyBridge.lean) | **yes** | — |
+| 0 | **Remark**<br>`bbsrem:cheminsing` — [`colI_v1.tex:1493`](colI_v1.tex#L1493) | informal | strict (HolonomyBridge.lean, HSCheminsing.lean) | **yes** | — |
 | 0 | **Definition**<br>`bbsdef:hs_surface_interaction_singular_line` — [`colI_v1.tex:1508`](colI_v1.tex#L1508) | def | strict (HolonomyBridge.lean, HSPositive.lean, HSSingularities.lean) +5 | **yes** | — |
 | 0 | **Remark**<br>`bbsrem:singular_ads_manifold_cone` — [`colI_v1.tex:1797`](colI_v1.tex#L1797) | proved — [`colI_v1.tex:1804`](colI_v1.tex#L1804) | strict (HSPositiveMass.lean) | partial | C |
 | 0 | **Definition**<br>`bbsdef:has_positive_mass_simple` — [`colI_v1.tex:1821`](colI_v1.tex#L1821) | def | strict (HSPositiveMass.lean) | **yes** | — |
