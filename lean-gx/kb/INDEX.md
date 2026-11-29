@@ -386,3 +386,17 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0376](entries/0376-in-r-an-open-interval-inside-s-whose-end.md) | pattern | In R, an open interval inside S whose ends are outside S is the component in S of each of  |
 | [0377](entries/0377-pitfall.md) | pattern | Pitfall |
 | [0378](entries/0378-a-wedge-turning-k-times.md) | pattern | A wedge turning k times |
+| [0379](entries/0379-rigidity-of-g-kappa-on-x-kappa-is-gx-kgr.md) | pattern | Rigidity of G_kappa on X_kappa is GX.kGroup_eq_of_eqOn (two elements agreeing on an open s |
+| [0380](entries/0380-to-lift-a-vertex-germ-isomorphism-of-e-e.md) | pattern | To lift a vertex germ isomorphism of e(e(L)) take the region R x ]0,pi[ x ]0,delta[ as a s |
+| [0381](entries/0381-the-winding-of-unbounded-lifts-at-a-non.md) | pattern | The winding of unbounded lifts at a non-light-like p is controlled by the diag(1, Gamma_p) |
+| [0382](entries/0382-at-a-non-light-like-p-a-vector-fixed-by.md) | pattern | At a non-light-like p a vector fixed by an element /= 1 of Gamma_p is on R p |
+| [0383](entries/0383-two-links-of-one-singular-line-point.md) | pattern | Two links of one singular-line point |
+| [0384](entries/0384-chord-certificates-of.md) | pattern | Chord certificates of Ξ_κ |
+| [0385](entries/0385-to-exclude-a-closed-curve-of-the-regular.md) | pattern | To exclude a closed curve of the regular part of e(Σ) from a closed invariant cone, use GX |
+| [0386](entries/0386-kle-chords-of-a-curve-of-e-can-be-read-i.md) | pattern | KLe chords of a curve of e(Σ) can be read in any cone chart containing the point (GX.Lifte |
+| [0387](entries/0387-kle-reversal.md) | pattern | KLe reversal |
+| [0388](entries/0388-on-0-1.md) | pattern | On [0, 1] |
+| [0389](entries/0389-the-lean-causal-precausality-of-a-singul.md) | pattern | The lean-causal Precausality of a singular kappa-structure is GX.SingularChartStructure.pr |
+| [0390](entries/0390-to-prove-i-u-x-open-from-curves.md) | pattern | To prove I^+_U(x) open from curves |
+| [0391](entries/0391-concatenating-futpast-curves-at-a-singul.md) | pattern | Concatenating FutPast curves at a singular-line point needs germ independence of local mod |
+| [0392](entries/0392-smallness-of-a-parametrised-family-over.md) | pattern | Smallness of a parametrised family over [0,1] near the diagonal |

@@ -1,0 +1,113 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-vertex-germ-rigidity",
+  "files": [
+    "scaffold/GXScaffold/BBS/VertexGermRigidity.lean",
+    "scaffold/GXScaffold.lean (one import line added)"
+  ],
+  "builds": true,
+  "warningAsError": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "T-bbs-vertex-germ-rigidity (research claim; no ledger label)",
+      "tex_lines": [],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.GammaLinkCircle.DevData.vertex_reading",
+        "GX.GammaLinkCircle.DevData.vertex_reading_unit",
+        "GX.GammaLinkCircle.DevData.vertex_germ_rigidity",
+        "GX.GammaLinkCircle.DevData.radial_const_of_reading",
+        "GX.GammaLinkCircle.DevData.axis_of_reading_trivial",
+        "GX.SingularChartStructure.IsSingLinePointVia.exists_vertex_germ",
+        "GX.SingularChartStructure.IsSingLinePointVia.exists_conj_hol",
+        "GX.GammaLinkCircle.DevData.vertex_germ_rigidity_flip"
+      ],
+      "hypotheses": [
+        {
+          "paper": "every kappa",
+          "here": "carried",
+          "note": "every kappa in R (DEC-214)"
+        },
+        {
+          "paper": "an isomorphism psi of vertex germs of e(e(L)), e(e(L')), vertex to vertex",
+          "here": "carried",
+          "note": "psi an IsIso of the kappa-suspensions of record (DEC-252 (b)) on an open set containing the vertex, x0 in O, psi x0 in O; the reading itself (vertex_reading) does not need psi x0 in O"
+        },
+        {
+          "paper": "semisimple holonomy (time-like, space-like and regular lines)",
+          "here": "reading",
+          "note": "Q(p') /= 0 or rho' = 1, on the target L'; the source-side statement is the theorem applied to psi.symm"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "The claim holds as stated for every clause formalized; no counterexample. Proved: one h in G_kappa with D' o Psi = h o D for EVERY type of L, L' (light-like included); m = +-1 so h rho h^-1 = rho'^{+-1} for every type; under Q(p') /= 0 or rho' = 1: h p0 = p0, h = diag(1, B), B in SO0(1,2), rho = 1 iff rho' = 1, B . p = +-p' in HS^2, radial segments to radial segments.",
+        "The planner's step (5) argument 'B maps the axis of rho to the axis of rho''' needs rho /= 1; at trivial holonomy (regular lines) there is no axis and B p = +-p' is proved instead from the singular line: psi sends [p-bar, r0] to [+-p-bar', rho] (psi injective, vertex to vertex) and the developments converge along t -> 0+ (axis_of_reading_trivial).",
+        "The planner's step (3) ('good lifts', a sharpening of FutPast's eventually_isDevVal_near) is not needed: along one radial segment the lift is s' = fract s' + floor s', and the projection of step (4) is replaced by the diag(1, Gamma_p')-invariants (x0, <p', w>, Q(w)) (GX.linkInv), which need no invariant complement and serve kappa = 0 too. At a time-like p' they give h p0 = p0 directly (no equivariance); at a space-like p' the fixed line of rho'^m is used, and rho'^m = 1 forces rho = 1 and then (reading of psi^-1) rho' = 1, the bounded case.",
+        "Not formalized: 'and descends to the links' as an isomorphism of (Gamma_p, l(p))-circles (IsIsoVia / moved isomorphism) or of apex germs of e(L), e(L'); only its content on the covering ((s', t') independent of r) is proved. Hence the target is partial."
+      ],
+      "questions": [
+        "'semisimple holonomy (time-like, space-like and regular lines)': read as Q(p') /= 0 or rho' = 1 on the target link (rho' = 1 includes light-like p' with trivial holonomy). Since rho = 1 iff rho' = 1 is proved, the second alternative is symmetric; the first is put on the target, and the source form is obtained by applying the theorem to psi.symm. Now of record: DEC-261 (b) (delegated).",
+        "'vertex germ isomorphism': read as an IsIso of the two kappa-suspension structures on an open set containing the vertex, sending the vertex to the vertex (the germ reading of DEC-253 (b)); the conclusions hold on a region r < delta of the covering. Now of record: DEC-261 (a) (delegated).",
+        "'D' o psi~ = h o D': the covering of the punctured regular part is parametrised by R x ]0, pi[ x ]0, delta[ (GX.GammaLinkCircle.DevData.kPt) and D by kDev (s, t, r) = Xi_kappa(r (cos t p + sin t w(s))); psi~ is Psi, ContinuousOn the region. Of record: DEC-261 (c) (delegated)."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.vertex_germ_rigidity_hypotheses: a Misner L (Q(p) > 0), every kappa, the identity germ of e(e(L)) at its vertex meets all hypotheses of vertex_germ_rigidity.",
+    "GX.vertex_germ_rigidity_flip (non-identity, audit round 1): the flip germ e(e(L)) -> e(e(L^-)), [sigma, t] -> [sigma, pi - t] (isLiftedIso_flip composed with IsLiftedIso.kSusp_isIso_congr kappa), at a Misner L (p' = -p space-like), every kappa: all hypotheses hold (vertex to vertex, IsIso, Q(p') /= 0), and the B of vertex_germ_rigidity satisfies B . p = -p' and B . p /= p' (GX.GammaLinkCircle.DevData.flip_reading_axis: along t -> (0, t, r) the lift is (n, pi - t, r), and t = pi/2, pi/4 give B p = p). The planner's holonomy-element instance is still not built (no isomorphism of e(e(L)) induced by A in the library)."
+  ],
+  "extra_decls": [
+    "GX.kStr_ratio_injective",
+    "GX.exists_ne_zero_fst_eq_zero",
+    "GX.dual_eq_zero_of_kStraight",
+    "GX.linearMap_eq_zero_of_kStraight",
+    "GX.kGroup_eq_of_eqOn",
+    "GX.vRegion",
+    "GX.GammaLinkCircle.DevData.arcVec_gammaP",
+    "GX.GammaLinkCircle.DevData.kStraight_gammaP",
+    "GX.GammaLinkCircle.DevData.eventually_kChart_lift",
+    "GX.GammaLinkCircle.DevData.kPt",
+    "GX.GammaLinkCircle.DevData.kDev",
+    "GX.GammaLinkCircle.DevData.continuous_kPt",
+    "GX.GammaLinkCircle.DevData.r_kPt",
+    "GX.GammaLinkCircle.DevData.kPt_add_int",
+    "GX.GammaLinkCircle.DevData.kDev_add_int",
+    "GX.GammaLinkCircle.DevData.kDev_mem_kE",
+    "GX.GammaLinkCircle.DevData.kPt_notMem_sing",
+    "GX.GammaLinkCircle.DevData.isOpen_image_kPt",
+    "GX.GammaLinkCircle.DevData.kPt_inj",
+    "GX.GammaLinkCircle.DevData.kPt_add_one",
+    "GX.GammaLinkCircle.DevData.kDev_add_one",
+    "GX.GammaLinkCircle.DevData.kStraight_kPt_eq",
+    "GX.GammaLinkCircle.DevData.kLin_gammaP_inv_apply",
+    "GX.eq_zero_of_minkB_eq_zero_of_timelike",
+    "GX.linkInv",
+    "GX.continuous_linkInv",
+    "GX.linkInv_kLin",
+    "GX.linkInv_kBase",
+    "GX.gammaP_eq_one_of_kLin",
+    "GX.linkInv_eq_of_tendsto",
+    "GX.eq_kBase_of_linkInv",
+    "GX.exists_eq_smul_of_apply_eq_self",
+    "GX.smul_eq_or_eq_neg_of_apply",
+    "GX.vertex_germ_rigidity_hypotheses",
+    "GX.GammaLinkCircle.DevData.flip_reading_axis",
+    "GX.GammaLinkCircle.DevData.vertex_germ_rigidity_flip"
+  ],
+  "kb_proposals": [
+    "Rigidity of G_kappa on X_kappa is GX.kGroup_eq_of_eqOn (two elements agreeing on an open set of X_kappa meeting {x0 > -1} are equal), through GX.linearMap_eq_zero_of_kStraight (Xi_kappa of a nonempty open set of R^{1,2} spans R x R^{1,2}); there is no IsAnalyticAction (kGroup kappa 2) (kModel kappa 2) instance.",
+    "To lift a vertex germ isomorphism of e(e(L)) take the region R x ]0,pi[ x ]0,delta[ as a subtype (convex: Convex.contractibleSpace gives SimplyConnectedSpace, IsOpen.locPathConnectedSpace) and lift Susp.dir of psi o kPt with exists_lift_sheet; the radius is Susp.r (GX.GammaLinkCircle.DevData.vertex_reading).",
+    "The winding of unbounded lifts at a non-light-like p is controlled by the diag(1, Gamma_p)-invariants GX.linkInv p = (x0, <p, w>, Q(w)) (linkInv_eq_of_tendsto), not by bounding the lifts; then GX.eq_kBase_of_linkInv.",
+    "At a non-light-like p a vector fixed by an element /= 1 of Gamma_p is on R p: GX.exists_eq_smul_of_apply_eq_self (time-like via GammaP.smul_ne_of_timelike, space-like via eq_one_of_apply_eq_self_of_deSitter); B p = c p' gives B . p = +-p': GX.smul_eq_or_eq_neg_of_apply.",
+    "Two links of one singular-line point: GX.SingularChartStructure.IsSingLinePointVia.exists_vertex_germ gives the vertex germ isomorphism; exists_conj_hol gives B rho = rho'^{+-1} B, B p = +-p' off parabolic light-like lines: the input step (1) of T-bbs-singular-lines-type-unique."
+  ],
+  "notes": "Sorry-free under -DwarningAsError=true, no linter option set; imports only the strict GX.BBS.FutPastLine and GX.BBS.HSApexDegree, so it can graduate to GX/BBS/VertexGermRigidity.lean as is (rename the module, move the import from GXScaffold.lean to the GX root). lake build GXScaffold.BBS.VertexGermRigidity rebuilt nothing upstream. SingularLinesTypeOpen and FutPast are untouched: their closing (T-bbs-singular-lines-type-unique, T-bbs-futpast-converse) can now cite exists_conj_hol / vertex_germ_rigidity; the descended link isomorphism and the parabolic case (T-bbs-vertex-germ-rigidity-lightlike) remain. Audit round 1 (minor) addressed: non-identity flip instance added; SCOPE (a) reworded so the descent is not read as proved; DEC-261 cited for the readings. The file now also imports the strict GX.BBS.SingularLinesType (for isLiftedIso_flip, kSusp_isIso_congr). Typechecked with lake env lean -DwarningAsError=true; lake build not rerun, per instruction."
+}
