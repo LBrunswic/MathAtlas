@@ -6,7 +6,7 @@ import GX.BBS.LinkDetermines
 Target `T-bbs-link-determines-descent` (`roadmap/roadmap.toml`; kind research, paper `bbs`; no
 `\label`, so no ledger row is certified here). `papers/bbs/legacy/labeled/colI_v1.tex`,
 l.850–853. 0 `sorry`. Imports the strict `GX.BBS.LinkDetermines` only. Step (2) of the converse
-of `GXScaffold.BBS.LinkDeterminesOpen` (its SCOPE (a)), which now rests on step (1) alone.
+of `GX.BBS.LinkDeterminesOpen` (its SCOPE (a)), which now rests on step (1) alone.
 
 > We invite the reader to convince himself that the $\R\PP^1$-structure and the additional data
 > of $i^\pm(L)$ determine the $(\Gamma_p, \ell(p))$-structure on the link, hence the HS-singular

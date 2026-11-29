@@ -432,3 +432,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0422](entries/0422-causal-lines-and-causal-morphism-timelik.md) | pattern | Causal.Lines and Causal.Morphism (timelikeLine, lightlikeLine, IsTimeFunction, timelikeLin |
 | [0423](entries/0423-the-cauchy-surface-of-a-singular-kappa-s.md) | pattern | The Cauchy surface of a singular kappa-structure is GX.SingularChartStructure.IsCauchySurf |
 | [0424](entries/0424-a-lean-causal-causality-is-determined-by.md) | pattern | A lean-causal Causality is determined by its precausality |
+| [0425](entries/0425-at-an-apex-of-a-suspension-the-height-t.md) | pattern | At an apex of a suspension the height t is a radial coordinate |
+| [0426](entries/0426-the-unused-variables-linter-ignores-clea.md) | pattern | The unused-variables linter ignores `clear` |
+| [0427](entries/0427-the-trapping-argument-along-a-curve-thro.md) | pattern | The trapping argument along a curve through the vertex of e(Σ) is generic |
+| [0428](entries/0428-kle-kbase-kstraight-u-gives-u-future-cau.md) | pattern | KLe κ (kBase) (kStraight κ u) gives u future causal and KLe κ (kStraight κ u) (kBase) give |
+| [0429](entries/0429-pitfall.md) | pattern | Pitfall |
+| [0430](entries/0430-a-vertex-of-e-with-is-an-interaction.md) | pattern | A vertex of e(Σ) with 𝒮 = ∅ is an interaction |

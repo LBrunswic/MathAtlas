@@ -1,0 +1,53 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-link-determines-converse",
+  "files": [
+    "scaffold/GXScaffold/BBS/LinkDeterminesOpposite.lean",
+    "scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean",
+    "scaffold/GXScaffold.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "(none: research target, BBS l.850-853, DEC-228 (b))",
+      "tex_lines": [850, 853],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.tpMk_apply_eq_zero_of_smul_eq_neg",
+        "GX.GammaLinkCircle.DevData.apex_reading_null_any",
+        "GX.GammaLinkCircle.DevData.smul_pt_eq_of_germIso_null",
+        "GX.GammaLinkCircle.DevData.isIsoMoved_of_germIso_null_any",
+        "GX.GammaLinkCircle.DevData.not_germIso_of_opposite",
+        "GX.GammaLinkCircle.DevData.region_eq_of_germIso",
+        "GX.exists_lightlike_antipode_not_germIso",
+        "GX.GammaLinkCircle.DevData.false_of_germIso_opposite (LinkDeterminesOpen, sorry closed)",
+        "GX.GammaLinkCircle.DevData.isIsoMoved_of_germIso (LinkDeterminesOpen, now sorry-free)",
+        "GX.GammaLinkCircle.DevData.germIso_north_iff (LinkDeterminesOpen, now sorry-free)",
+        "GX.SingularHSStructure.germIso_iff_isIsoMoved (LinkDeterminesOpen, now sorry-free)"
+      ],
+      "hypotheses": [
+        {"paper": "light-like apices with non-trivial holonomy (N13 s.2)", "here": "apex_reading_null_any: hp, hp', Delta.hol != 1, no piece hypothesis", "note": "the strict apex_reading_null_inj's hreg was used only to discard -p'; replaced by the radial argument"},
+        {"paper": "opposite light-like pieces, neither developing map onto RP~1", "here": "not_germIso_of_opposite: only hp and hr", "note": "hp' follows from the germ isomorphism (null_iff_of_germIso), hc is not needed (trivial holonomy is handled by exists_lift_onto_of_hol_eq_one + of_cases); false_of_germIso_opposite keeps hp', hc as binders _hp', _hc so its statement is unchanged"}
+      ],
+      "sorries": [],
+      "findings": [
+        "N13 s.2 [r] holds as written and compiles: for every HS-isomorphism of apex germs of two light-like apices with non-trivial holonomy, in either piece, the reading G satisfies G p = p' (never -p'). Weak point checked: hdconst and radial_const need only tpMk p' (G p) = 0, true for G p = -p' too (tpMk_apply_eq_zero_of_smul_eq_neg); the limit step goes through hT'_lim and continuousAt_arcPt/arcPt_zero as planned.",
+        "Consequently no germ isomorphism joins light-like apices in opposite pieces (every holonomy, every degree), and the converse of l.850-853 (DEC-228 (b)) holds for every pair of apices; germIso_north_iff and SingularHSStructure.germIso_iff_isIsoMoved are sorry-free.",
+        "The piece of an apex (all five pieces of HS^2, not only up to the antipode) is a germ invariant (region_eq_of_germIso), strengthening the strict region_eq_or_swap_of_germIso: future and past cuspidal apices are never HS-isomorphic."
+      ],
+      "questions": []
+    }
+  ],
+  "instances": [
+    "GX.exists_lightlike_antipode_not_germIso: at every light-like p, the degree-2 circle L of exists_lightlike_round_trip (C.pt = p, Delta.hol != 1 for every developing data) and its antipode C.antipode (at -p, region different from that of p) both have developing data, and no pair of developing data gives HS-isomorphic apex germs. At degree 2 the opposite case was already excluded by the strict library; degree-0 light-like circles (where the new argument is the only one) are not shown to occur (DEC-229 (b)), disclosed in the file's SCOPE (b)."
+  ],
+  "extra_decls": ["GX.tpMk_apply_eq_zero_of_smul_eq_neg"],
+  "kb_proposals": [
+    "At an apex of a suspension the height t is a radial coordinate: G p in R p' (either sign) makes lifted radial segments constant (radial_const), and the limit of the developed radial segment then pins G p = p'; this is the 2D form of N12 s.3 Step 2.",
+    "The unused-variables linter ignores `clear`: to keep a statement of record whose hypothesis became unused, rename the binder `_h` (type unchanged)."
+  ],
+  "notes": "Dispatch placed the new file in the scaffold (the roadmap evidence had planned a strict GX/BBS/LinkDeterminesOpposite.lean and removing LinkDeterminesOpen); I followed the dispatch. LinkDeterminesOpposite imports only GX.BBS.LinkDeterminesTimelike, passes `lake env lean -DwarningAsError=true`, sets no linter option, and has no name clash in GX/ or the scaffold; `lake build GXScaffold.BBS.LinkDeterminesOpposite` succeeded. LinkDeterminesOpen now imports GXScaffold.BBS.LinkDeterminesOpposite (change to GX.BBS.LinkDeterminesOpposite on graduation), has no sorry, passes -DwarningAsError=true; its two unused hypotheses of false_of_germIso_opposite are named _hp' and _hc. apex_reading_null_any duplicates steps 1-7 of the strict apex_reading_null_inj (SCOPE (a)); a later refactor could derive apex_reading_null_inj from it. The master may graduate both files, or move the four LinkDeterminesOpen theorems into the Opposite file and remove LinkDeterminesOpen as the roadmap planned."
+}

@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-link-determines-converse",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(none: research target, BBS colI_v1.tex l.850-853, the converse, DEC-228 (b))",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No label and no ``**`label`**`` mark in either file, which is correct for a research target. The converse (germIso => IsIsoMoved) is now proved for every pair of apices with no hypothesis (isIsoMoved_of_germIso), so Lean >= the ruled reading. The limit argument (apex_reading_null_any, lines 297-318) is sound: hpm gives G p = p' or G p = -p'. In both cases hGq : tpMk p' (G p) = 0 holds, through tpMk_apply_eq_zero_of_smul_eq or the new tpMk_apply_eq_zero_of_smul_eq_neg. hdconst needs only hGq, through dirOf_smul_arcPt. radial_const (strict; signature `Continuous S' -> (forall s r, d (S' (s,r)) = d (S' (s,0))) -> forall s r, S' (s,r) = S' (s,0)`) then fixes the vector, so dev' (0,r) = arcPt p' (vlift (S' (0,0))) (T' (0,r)). This tends to arcPt p' w 0 = p' (arcPt_zero) because T' (0,r) -> 0. hdev'_lim says the same limit is G p, and tendsto_nhds_unique gives G p = p'. The new theorem has no piece hypothesis at all. In the strict apex_reading_null_inj (GX/BBS/LinkDeterminesTimelike.lean:529), hreg is used only at line 740, in the exfalso branch that discards -p'; hdconst (l.766-769) and radial_const use only hGq. The weak point therefore holds. not_germIso_of_opposite has only hp and hr (hp' is derived through null_iff_of_germIso, and hol = 1 goes through isIsoMoved_of_germIso_of_cases with exists_lift_onto_of_hol_eq_one), and it holds for every holonomy and degree. region_eq_of_germIso has no hypothesis. The four LinkDeterminesOpen statements are unchanged against HEAD; the only change is the binder renames hp' -> _hp' and hc -> _hc in false_of_germIso_opposite, and the types are identical (git diff). Instance exists_lightlike_antipode_not_germIso: a genuine pair. It takes C from exists_lightlike_round_trip hp 1 (C.pt = p, degree 2, Delta.hol != 1 for every Delta) and its antipode (pt = -p, the opposite light-like piece, region different). Both have nonempty DevData, and the universally quantified non-isomorphism is not vacuous. As disclosed in SCOPE (b), it is degree 2, where the strict library already excluded the opposite case. Degree-0 light-like circles, the case only this argument covers, have no instance, and their occurrence is an open claim under DEC-229 (b)/(c). This is disclosed, not hidden."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "From lean-gx/: `taskset -c 0-11 lake env lean -DwarningAsError=true` passes on scaffold/GXScaffold/BBS/LinkDeterminesOpposite.lean and on scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean (exit 0, no output). Neither file contains a `sorry` token outside prose. #print axioms gives [propext, Classical.choice, Quot.sound] for all 11 declarations: the 7 new ones and the 4 LinkDeterminesOpen theorems. The probe was campaign/AxProbe.lean, a copy of LinkDeterminesOpen.lean with #print axioms appended, deleted afterwards. A copy was needed because .lake/build/.../GXScaffold/BBS/LinkDeterminesOpen.olean is stale: it was built from HEAD, and importing it reports sorryAx. The closer built only the Opposite module, as dispatched; the master's build will refresh the stale olean. No name clash: none of the 7 new names occurs as a declaration in GX/ or elsewhere in scaffold/. No strict file is edited: git status shows only lean-gx/scaffold/GXScaffold.lean (one import line), LinkDeterminesOpen.lean, the new LinkDeterminesOpposite.lean and the campaign directory under lean-gx. The other modified paths in the tree (papers/*/certificate/restatements.toml and RESTATED.md, roadmap/roadmap.toml status lines) were present at session start and belong to the restate loop and the master. LinkDeterminesOpen sets no linter option."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/LinkDeterminesOpposite.lean:30, :390; REPORT.json findings[2]",
+      "what": "region_eq_of_germIso is described as covering « all six pieces of HS² ». HS² has five pieces: GX.HSPiece (GX/BBS/HSModel.lean:336) has the constructors hypPlus, hypMinus, deSitter, bdPlus and bdMinus. The theorem is correct; only the count in the prose is wrong.",
+      "fix": "Replace « all six pieces » with « all five pieces » in the module docstring, the theorem docstring and the REPORT finding."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean:1",
+      "what": "LinkDeterminesOpen now imports the scaffold module GXScaffold.BBS.LinkDeterminesOpposite. The REPORT notes disclose this. It must become GX.BBS.LinkDeterminesOpposite, or the four theorems must move into the Opposite file, before either graduates to strict GX. Also, its compiled olean is still the HEAD (sorry) build until the master rebuilds it.",
+      "fix": "At graduation, move both files to GX/BBS together (or fold LinkDeterminesOpen into LinkDeterminesOpposite, as the roadmap planned) and rebuild."
+    }
+  ]
+}

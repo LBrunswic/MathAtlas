@@ -144,5 +144,8 @@ import GX.BBS.FlatSheet
 import GX.BBS.FutPastConverseAll
 import GX.BBS.StableCausality
 import GX.BBS.CauchySurface
+import GX.BBS.LinkDeterminesOpposite
+import GX.BBS.LinkDeterminesOpen
+import GX.BBS.InteractionClause
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

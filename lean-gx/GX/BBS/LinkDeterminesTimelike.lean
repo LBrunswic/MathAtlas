@@ -58,7 +58,7 @@ All proved, 0 `sorry`.
 | germs ⇒ links, time-like apices | ✓ in full (`isIsoMoved_of_germIso_timelike`) |
 | germs ⇒ links, apices of different kinds | ✓ excluded: the kind (sign of `Q`) is a germ invariant |
 | germs ⇒ links, two light-like apices of one piece | ✓ in full (`isIsoMoved_of_germIso_null`) |
-| germs ⇒ links, light-like apices of opposite pieces, degree `0` | ✗ open, `GXScaffold.BBS.LinkDeterminesOpen`'s `sorry` |
+| germs ⇒ links, light-like apices of opposite pieces, degree `0` | ✗ open, `GX.BBS.LinkDeterminesOpen`'s `sorry` |
 
 ## SCOPE (disclosed)
 

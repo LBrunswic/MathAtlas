@@ -6,7 +6,7 @@ import GX.BBS.SuspIndependence
 Target `T-bbs-link-determines` (`roadmap/roadmap.toml`; kind research, paper `bbs`; no `\label`,
 so no ledger row is certified here). `papers/bbs/legacy/labeled/colI_v1.tex`, l.850–853 and the
 Misner item l.876–878. 0 `sorry` in this file; the open converse is stated in
-`GXScaffold.BBS.LinkDeterminesOpen` (1 tagged `sorry`). Imports strict modules only
+`GX.BBS.LinkDeterminesOpen` (1 tagged `sorry`). Imports strict modules only
 (`GX.BBS.SuspIndependence`, hence the HS chain, `HSApexDegree`, `HSAntipodal`).
 
 > We invite the reader to convince himself that the $\R\PP^1$-structure and the additional data
@@ -70,7 +70,7 @@ isomorphisms `GX.GammaLinkCircle.IsIsoVia`, DEC-228 (a)).
 ## SCOPE (disclosed)
 
 * **(a)** The converse « isomorphic germs ⇒ links isomorphic through a move » is stated, not
-  proved (`GXScaffold.BBS.LinkDeterminesOpen`, its SCOPE (a)); only its first step, one `G` with
+  proved (`GX.BBS.LinkDeterminesOpen`, its SCOPE (a)); only its first step, one `G` with
   `G p = p′` matching the developing maps, is proved, at de Sitter apices with non-trivial
   holonomy (here) and for developing maps onto `ℝP̃¹` (`HSApexDegree`).
 * **(b)** « Splits in two »: chirality is proved to be an invariant taking both values, so the

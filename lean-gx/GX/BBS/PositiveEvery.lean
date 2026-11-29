@@ -68,7 +68,7 @@ reading), nothing else.
 | « singularities therein », read at a link at `p̄` | ✓ some link ⇔ every link (DEC-226 (c) is no longer a choice); either apex (DEC-226 (b)) through `isApexLink_antipode_of_south` |
 | « a singular line » | ✓ through `L`, equivalently through `𝔢(L)`, both apices |
 | « cone angle less than `2π` » | ✓ an invariant of the apex (time-like), as is regularity |
-| l.850–853, « up to HS-isomorphism » | ⚠ only what positivity needs: sign, cone angle, regularity (time-like) cross an HS-isomorphism of apex germs; the links themselves are not shown isomorphic (`GXScaffold.BBS.LinkDeterminesOpen`) |
+| l.850–853, « up to HS-isomorphism » | ⚠ only what positivity needs: sign, cone angle, regularity (time-like) cross an HS-isomorphism of apex germs; the links themselves are not shown isomorphic (`GX.BBS.LinkDeterminesOpen`) |
 
 ## SCOPE (disclosed)
 
