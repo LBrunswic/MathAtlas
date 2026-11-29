@@ -1,0 +1,28 @@
+{
+ "target": "T-bbs-futpast",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsprop:classising",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, as it should be (written `bbsprop:classising` without **). Statements checked against colI_v1.tex l.1019-1059 and l.531-546. chronFuture_vertex / chronPast_vertex take only Delta : C.DevData and x in Susp.O (no extra hypothesis, every L, every developing data): I+(vertex) = suspCone (hypPart true), I-(vertex) = suspCone (hypPart false), for the model's curves (DevData.IsCurve), kappa = -1. That is l.1040-1042 at the vertex, in the model e(e(L)), the whole model rather than a shrunken neighbourhood: at least the paper's sentence under the disclosed readings SCOPE (a) and (c). bbsprop_classising_spacetime: hypotheses C.HasType t and x the vertex only; its clauses are the printed ones (time-like and degree-2 lines: I+ and I- connected; future/past BTZ-like and extreme: one of them empty, the other connected; Misner: both empty; degree k >= 4: k/2 components each, not preconnected), plus trivialHolonomy k, which is outside the printed list (DEC-229 (a)). Definitions checked: KLe/KLt at kappa = -1 are -1 < <a,b> <= 1 (resp. < 1) with omega(a,b) >= 0 (resp. > 0), i.e. future causal (time-like) geodesic separation before the first conjugate point, G_kappa-invariant (kle_smul_iff, klt_smul_iff). RegClause asks for local R-monotonicity in one chart. LineClause asks for R over all developed values. Chart values at a regular point differ by Gamma_p elements, which fix lineVal (exists_kLin_chart_eq), so 'all' and 'some' agree and the clause is natural, not over-strict. A constant curve at the vertex is excluded (KLt p0 p0 fails). Interactions are crossed by continuity only (spacetime IsCurve, disclosed). Non-vacuity: the radial curves satisfy IsCurve (suspCone_subset_radial), and the degree-4 instance gives a nonempty I+ with exactly two components, so IsCurve is inhabited and the equality has content. The Misner instance (I+ = I- = empty) is non-trivial because the degree-4 instance shows curves exist. IsSingLinePointVia, the hypothesis of image_subset, has the upstream instance GammaLinkCircle.DevData.isSingLinePointVia_singLine. No future BTZ-like circle exists in the library (DEC-229 (c), occurrence open), so the BTZ clause has no instance (disclosed). Findings: (1) is a proof remark, not a paper error. (2) is genuine: Misner lines are printed as space-like with no future (l.545), so 'space-like but has no future' (l.538) does not single out future BTZ-like lines. This is an imprecision, correctly not called a refutation. (3) is an observation about the extra trivialHolonomy type. (4) is a formalization gap, not a paper error. The three questions are genuine readings."
+  }
+ ],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/FutPast.lean:64",
+   "what": "Checklist row 'M a singular AdS spacetime (l.1026) | ✓ any singular κ-structure' overstates. Only the definitions are general. The equality of l.1040-1042 and the counts are proved only in the local model e(e(L)), and only for the model's own curve notion DevData.IsCurve. In an arbitrary M only the inclusion image_subset is proved, and even for the model as a singular κ-structure only Δ.chronFuture ⊆ A.chronFuture is proved (chronFuture_subset_structure). SCOPE (b) discloses this and the REPORT marks it 'weakened', but the ✓ reads as carried.",
+   "fix": "Write the row as '⚠ special case: theorems in the local model e(𝔢(L)) for DevData.IsCurve; in M only the inclusion (SCOPE (b))'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-futpast/REPORT.json:instances",
+   "what": "The dispatch asked for an instance at a future BTZ-like line (I+ empty near x, I- connected). It is not provided because no future BTZ-like circle is built in the library (DEC-229 (c)). The BTZ clauses of bbsprop_classising_spacetime therefore have no witnessed instance. This is disclosed in the REPORT and in SCOPE (c).",
+   "fix": "None needed for this row; keep the BTZ instance open until a BTZ-like circle is built (occurrence, DEC-229 (c))."
+  }
+ ]
+}
