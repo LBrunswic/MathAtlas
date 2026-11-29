@@ -1,0 +1,48 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-flat-sheet",
+  "files": ["scaffold/GXScaffold/BBS/FlatSheet.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "build_check": "lake env lean -DwarningAsError=true clean; lake build GXScaffold.BBS.FlatSheet ok (nothing upstream rebuilt); scripts/causal_import_gate.py ok",
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "research_claims": [
+    {"claim": "(1) every kappa, every singular kappa-structure A, every open W: A.precausality.AbsolutelyMinimalOn W (and for KLt); passes to regularCausality and adsTimelikeCausality",
+     "status": "closed",
+     "decls": ["GX.curvePrecausality_absolutelyMinimalOn", "GX.SingularChartStructure.precausality_absolutelyMinimalOn", "GX.SingularChartStructure.precausality_absolutelyMinimal", "GX.SingularChartStructure.regularCausality_absolutelyMinimalOn", "GX.SingularChartStructure.adsTimelikeCausality_absolutelyMinimalOn"]},
+    {"claim": "(2) sheetChart : OpenPartialHomeomorph M (kModel 0 2), w -> flatPt w, source univ, target the sheet x0 = 1; sheetStructure : SingularKStructure 0 M (sing = empty, atlas {sheetChart}); sheetCausality := sheetStructure.regularCausality hasChords_zero rfl",
+     "status": "closed",
+     "decls": ["GX.sheetChart", "GX.sheetStructure", "GX.sheetCausality"]},
+    {"claim": "(3) on a convex open V: sheetCausality.le V p q <-> p in V and q in V and (minkowski 2).le top p q; the same for <<",
+     "status": "closed",
+     "decls": ["GX.sheetCausality_le_iff_of_convex", "GX.sheetCausality_lt_iff_of_convex", "GX.kle_zero_one_iff", "GX.klt_zero_one_iff", "GX.sheet_le_top_of_isCurve", "GX.sheet_lt_top_of_isCurve"]},
+    {"claim": "(4) sheetCausality = Causal.minkowski 2",
+     "status": "closed",
+     "decls": ["GX.sheetCausality_eq_minkowski"]},
+    {"claim": "(5) the slice {p | p.1 = 0} is a Cauchy surface of sheetCausality, and acausal for sheetStructure's causal curves",
+     "status": "closed",
+     "decls": ["GX.sheetCausality_isCauchySurface_slice", "GX.sheetStructure_isAcausal_slice"]}
+  ],
+  "instances": [
+    "GX.sheet_slice_nonempty: the slice {p : Minkowski 2 | p.1 = 0} is non-empty (0 lies on it)",
+    "GX.sheetCausality_lt_instance: (0, 0) << (1, 0) in sheetCausality on the whole space",
+    "GX.sheetStructure itself: a concrete regular kappa = 0 structure (one chart), so every hypothesis of the general statements (1) is met by it"
+  ],
+  "extra_decls": ["GX.subdiv_bounds", "GX.exists_subdivision", "GX.transGen_of_subdivision", "GX.continuous_clamp01", "GX.curveJoin_localize", "GX.transGen_curveJoin_localize", "GX.fst_eq_one_iff_pos", "GX.sheetChart_apply", "GX.sheetCausality_toPrecausality", "GX.sheet_isCurve_of", "GX.sheet_window", "GX.sheet_rel_of_isCurve"],
+  "findings": [
+    "Roadmap row, not the paper: its 'Writes' line has the new strict GX/BBS/FlatSheet.lean import Causal.Flat.Achronal, Causal.Flat.IsomCausal and Causal.Flat.CBG directly. That breaks DEC-33 (scripts/causal_import_gate.py, kb/0030): outside GX/{BTZ,Lorentz}/ a module may not import Causal.*. The file imports the strict GX.BBS.TimelikeCausality instead, and the Causal modules it needs come in transitively (Generated, Flat.Form, Flat.Achronal, Flat.IsomCausal, GXStructure). The import gate passes.",
+    "Roadmap row: Causal.CBG.minkowski_absolutelyMinimalOn does not exist at the pin 51cbb00. What exists is Causal.minkowski_causallyArcConnected together with Causal.Causality.CausallyArcConnected.absolutelyMinimalOn_all (Causal/GXStructure.lean), and that is what the file uses. Causal.Flat.CBG is not needed.",
+    "SingularCausality SCOPE (c), 'the comparison of flatCausality with lean-causal's Minkowski causality', is now closed for one sheet. Every SCOPE entry in GX/BBS/SingularCausality.lean still lists it as not done; that file is frozen, so the master may want to update it at graduation."
+  ],
+  "questions": [
+    "Reading taken (DEC-213 definitional / factorisation, flagged for the master to record): the flat comparison of record is on one sheet of X_0 = {x0 = +-1}. The other sheet is its image under x0 -> -x0. lean-causal's minkowski 2 is then literally the § 6 Causality of a regular flat kappa-structure (GX.sheetCausality_eq_minkowski). The two-sheeted comparison was not attempted. On the whole of X_0 the slice of one sheet is not a Cauchy surface: causal curves on the other sheet never meet it.",
+    "For the instance of bbsdef:space_like_surface_cauchy_surface (T-bbs-s6-cauchy-defs): this file proves that the slice is acausal for sheetStructure's curves and is a Cauchy surface in lean-causal's sense for sheetCausality. It does not prove sheetStructure.IsSpacelikeSurface of the slice. The strict Achronal proves that only for flatStructure on X_0 (flatStructure_isSpacelikeSurface_flatSlice). Transporting it through sheetChart, or re-running its edgeless and C^1 proofs on sheetStructure, is left to that target, which must also choose its reading of 'intersects every inextendible causal curve' (FutPast curves or lean-causal curves)."
+  ],
+  "kb_proposals": [
+    "Absolute minimality of the chain precausality of ANY singular kappa-structure, on every open set, is GX.SingularChartStructure.precausality_absolutelyMinimalOn (BBS/FlatSheet). It comes from the generic GX.curvePrecausality_absolutelyMinimalOn, which holds for any curve class closed under affine sub-arcs (Lebesgue subdivision: GX.exists_subdivision, GX.transGen_of_subdivision).",
+    "One sheet of X_0 is GX.sheetStructure : SingularKStructure 0 (Causal.Minkowski 2), and its Causality equals Causal.minkowski 2 (GX.sheetCausality_eq_minkowski). Rewrite with it to use lean-causal's Cauchy, global-hyperbolicity and causal-ladder theory on the kappa = 0 layer.",
+    "Minkowski is absolutely minimal on every open set via Causal.minkowski_causallyArcConnected.absolutelyMinimalOn_all (GXStructure). There is no CBG lemma of that name."
+  ],
+  "notes": "New file only, plus one import line in scaffold/GXScaffold.lean (inserted after SingularCausalityOpen, before the ParticleStructure line another closer added). 0 sorry; sets no linter option; passes -DwarningAsError=true, so it can graduate to GX/BBS/FlatSheet.lean as it stands. Grep of GX/ and scaffold/ found no clash with any new top-level name. No label, so nothing is marked."
+}

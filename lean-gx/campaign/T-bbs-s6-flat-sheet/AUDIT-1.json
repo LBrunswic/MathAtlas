@@ -1,0 +1,36 @@
+{
+  "target": "T-bbs-s6-flat-sheet",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "research_claims_checked": [
+    {"claim": "(1) absolute minimality, every kappa, every singular structure, every open W", "faithful": true,
+     "notes": "GX.curvePrecausality_absolutelyMinimalOn is generic: any curve classes Γle/Γlt with constants in Γle, continuity on [0,1] and closure under affine sub-arcs; proof is a Lebesgue-number subdivision of the preimage cover (exists_subdivision, transGen_of_subdivision), no hypothesis on M beyond TopologicalSpace. precausality_absolutelyMinimalOn instantiates it for every κ and every A : SingularKStructure κ M with no extra hypothesis (IsCurve.comp_affine); regularCausality / adsTimelikeCausality corollaries are definitional (toPrecausality). precausality_absolutelyMinimal via Causal.Precausality.absolutelyMinimal_iff."},
+    {"claim": "(2) sheetChart, sheetStructure, sheetCausality", "faithful": true,
+     "notes": "sheetChart : OpenPartialHomeomorph 𝕄 (kModel 0 2), source univ, target {x0 = 1} (open via x0 > 0 on X_0); sheetStructure has sing = ∅, atlas {sheetChart}; sheetCausality := regularCausality hasChords_zero rfl. Genuine data, not a vacuous structure."},
+    {"claim": "(3) convex-set agreement", "faithful": true,
+     "notes": "For every convex open V: sheetCausality.le V p q ↔ p ∈ V ∧ q ∈ V ∧ (minkowski 2).le ⊤ p q, and the same for lt. Forward direction through windows + subdivision + transitivity of minkowski on ⊤; converse by the straight segment, in V by convexity. Combined with Causal.Flat.le_iff_of_convex / lt_iff_of_convex in (4)."},
+    {"claim": "(4) sheetCausality = Causal.minkowski 2", "faithful": true,
+     "notes": "Genuine propositional equality of terms of type Causal.Causality (Causal.Minkowski 2) (probe: `GX.sheetCausality = Causal.minkowski 2`, no coercion, no transport), proved by lean-causal's Causal.Causality.eq_of_agree_on_basis on the basis of convex open sets (metric balls), with (1) and Causal.minkowski_causallyArcConnected.absolutelyMinimalOn_all."},
+    {"claim": "(5) Cauchy slice and acausality", "faithful": true,
+     "notes": "sheetCausality_isCauchySurface_slice uses lean-causal's own Causal.Causality.IsCauchySurface (= IsCauchySurfaceOn ⊤), via rewriting with (4) and Causal.Flat.isCauchySurface_graph_zero. sheetStructure_isAcausal_slice uses strict GX's SingularChartStructure.IsAcausal (IsAchronalFor (IsCurve A (KLe κ)) univ S). IsSpacelikeSurface of the slice is not proved and is disclosed as left to T-bbs-s6-cauchy-defs."},
+    {"claim": "instances", "faithful": true,
+     "notes": "sheet_slice_nonempty (0 on the slice) and sheetCausality_lt_instance ((0,0) ≪ (1,0) on ⊤) are Lean terms; sheetStructure itself is a concrete instance of the structure hypotheses of (1)."}
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard",
+    "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/FlatSheet.lean` from lean-gx/: rc 0, no output. #print axioms on all 21 named declarations: [propext, Classical.choice, Quot.sound] only (probe under the campaign dir, deleted). scripts/causal_import_gate.py: ok (DEC-33); the file imports only GX.BBS.TimelikeCausality, no Causal.* directly. Name clashes: grep of GX/ and scaffold/ for every new top-level name finds none, and a probe importing both `GX` (full strict root) and GXScaffold.BBS.FlatSheet elaborates. lean-causal pin 51cbb00 confirmed in lake-manifest.json. No linter option set."},
+  "scope": "git status --short in lean-gx shows only scaffold/GXScaffold.lean (two import lines: FlatSheet, ours, and ParticleStructure, the other closer's), the new FlatSheet.lean and the campaign directory, plus other closers' files and hub register changes not attributable to this target.",
+  "docstring_contract": "Main declarations, hypothesis checklist (rows (1)-(5) of the roadmap route) and SCOPE present and true; nothing marked (no label).",
+  "findings": [
+    {"severity": "minor", "where": "scaffold/GXScaffold/BBS/FlatSheet.lean:60-63 and REPORT.json questions[0]",
+     "what": "The one-sheet reading is presented as 'DEC-213 definitional, factorisation; for the master to record', but it is already recorded as DEC-267 (b) (registers/DECISIONS.md l.278). The docstring header (l.7) cites DEC-213, DEC-214 only.",
+     "fix": "At graduation, cite DEC-267 (b) in the header and the SCOPE reading and drop 'for the master to record'."},
+    {"severity": "minor", "where": "GX/BBS/SingularCausality.lean SCOPE (c) (not this target's file)",
+     "what": "As the closer itself reports, SingularCausality's SCOPE still lists the flat/Minkowski comparison as not done; it is now closed for one sheet (the two-sheeted comparison remains open).",
+     "fix": "Master may amend that SCOPE at graduation; no change to FlatSheet.lean needed."}
+  ],
+  "closer_findings_checked": [
+    "Causal.CBG.minkowski_absolutelyMinimalOn absent at the pin: consistent with the file using Causal.minkowski_causallyArcConnected.absolutelyMinimalOn_all, which elaborates.",
+    "Roadmap 'Writes' importing Causal.Flat.* directly would break DEC-33: correct, the gate is restricted; the file's transitive route passes the gate."
+  ]
+}

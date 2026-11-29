@@ -68,8 +68,9 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` 
 * **(b) Openness at singular points** is not proved (the time-like lines; HSFutPast SCOPE (b) at the
   apices): `SingularCausalityOpen`.
 * **(c) Not here**: transitivity of `KLe κ` near the diagonal for `κ < 0` (proved in
-  `GX.BBS.AdSLocTrans`, which imports this file), the comparison of `flatCausality` with lean-causal's Minkowski causality
-  (`X_0` is two copies of `E^{1,2}`), `κ > 0` chords.
+  `GX.BBS.AdSLocTrans`, which imports this file), the comparison of `flatCausality` with lean-causal's Minkowski causality on both sheets
+  (`X_0` is two copies of `E^{1,2}`; one sheet is `GX.BBS.FlatSheet`, `sheetCausality_eq_minkowski`,
+  DEC-267 (b)), `κ > 0` chords.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
 through `GX.BBS.HSModel`.
