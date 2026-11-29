@@ -1,0 +1,63 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ctc-misner-line",
+  "files": [
+    "scaffold/GXScaffold/BBS/CTCMisnerLine.lean",
+    "scaffold/GXScaffold/BBS/CTCMisnerLineOpen.lean",
+    "scaffold/GXScaffold.lean (two import lines appended)"
+  ],
+  "builds": true,
+  "sorry_count": 1,
+  "sorry_count_by_file": {
+    "scaffold/GXScaffold/BBS/CTCMisnerLine.lean": 0,
+    "scaffold/GXScaffold/BBS/CTCMisnerLineOpen.lean": 1
+  },
+  "axioms": "propext, Classical.choice, Quot.sound for every declaration of CTCMisnerLine (checked with #print axioms); CTCMisnerLine passes lake env lean -DwarningAsError=true, sets no option, imports strict GX modules only (GX.BBS.CTCVertex, GX.BBS.FutPastLine, GX.BBS.SingularLinesType)",
+  "labels": [
+    {
+      "label": "bbsprop:classising",
+      "tex_lines": [531, 546],
+      "other_lines": [[1059, 1063]],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.SingularChartStructure.IsIso.isClosedCurve",
+        "GX.SingularChartStructure.IsSingLinePointVia.exists_closedCurve_of_misner",
+        "GX.LinkType.toLine_eq_misner_iff",
+        "GX.SingularChartStructure.HasLineType.exists_closedCurve_of_misner",
+        "GX.GammaLinkCircle.DevData.ctc_near_singLine_of_misner",
+        "GX.GammaLinkCircle.DevData.futIn_singLine_eq_empty_of_misner",
+        "GX.GammaLinkCircle.DevData.comp_futPast_eq_empty_of_misner",
+        "GX.exists_misner_line_ctc"
+      ],
+      "hypotheses": [
+        {"paper": "a singular AdS spacetime (l.1026)", "here": "generalised", "note": "every singular kappa-structure, every kappa, for the CTCs (DEC-214); kappa = -1 for no future / no past"},
+        {"paper": "points in Misner singularities (l.1059)", "here": "as printed", "note": "A.IsSingLinePointVia x Delta with C.linkType = misner, or A.HasLineType x .misner (DEC-254)"},
+        {"paper": "any neighborhood of such a point contains CTC (l.1059-1060)", "here": "as printed", "note": "every U in nhds x; IsClosedCurve (KLt kappa) of CTCVertex (DEC-256 (b)), and a CCC (KLe kappa) as well"},
+        {"paper": "have no future, and no past (l.541, l.1059)", "here": "reading / partial", "note": "proved in the model e(e(L)) at every point of the line (germ reading DEC-256 (a), every subset U of the source of the centring translation) for every Misner Delta, and in M for curves read in the Misner local model (every map phi sending x to the vertex); for the curves of record of M (DEC-255 (a), some local model) stated with a tagged sorry in CTCMisnerLineOpen"}
+      ],
+      "sorries": [
+        {"decl": "GX.SingularChartStructure.IsSingLinePointVia.futIn_eq_empty_of_misner", "file": "scaffold/GXScaffold/BBS/CTCMisnerLineOpen.lean", "obstruction": "a curve of record of M from x is read at parameter 0 in some local model phi' of another circle L', not necessarily the Misner phi; that phi' reads the developed relations of phi is germ independence at the vertex (T-bbs-futpast-converse, on T-bbs-vertex-germ-rigidity), not in the library"}
+      ],
+      "findings": [
+        "colI_v1.tex l.541-542 and l.1059-1060 (« any neighborhood of the singular lines contains closed time-like curves »): true as printed in every singular kappa-spacetime, every kappa, at every point with a Misner link, the vertex and every other point of the line alike (IsSingLinePointVia.exists_closedCurve_of_misner, ctc_near_singLine_of_misner); no correction.",
+        "colI_v1.tex l.1059 (« Points in Misner singularities have no future, and no past »): proved at every point of the line of every Misner e(e(L)) in every subset of the source of the centring translation (futIn_singLine_eq_empty_of_misner, generalising FutPastLine's instance exists_misner_line_futpast from one circle to every Misner circle), and in M for the curves read in the Misner local model; for the curves of record of an arbitrary M it waits on germ independence (T-bbs-futpast-converse). Not refuted."
+      ],
+      "questions": [
+        "Roadmap route step (4) (« no future, no past in M: exists_misner_line_futpast (model) moved through IsIso.image_futIn ») does not compose: exists_misner_line_futpast is about the model's DevData.FutIn (curves read in the one model Delta), IsIso.image_futIn about the structure-level SingularChartStructure.FutIn (curves read in some local model, DEC-255 (a)); the structure-level local future of the vertex of e(e(L)) is not known to be the model's. Reading taken: prove the model form at every point and the M form for curves read in the Misner model; state the structure form with a tagged sorry (CTCMisnerLineOpen), owned by T-bbs-futpast-converse."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.exists_misner_line_ctc: a Misner (Gamma_p, l(p))-circle (exists_misner_futpast's), and at every point singLine L s of its line (s != 0 not the vertex, singLine_notMem_O), every kappa: a CTC and a CCC of e(e(L)) in every neighbourhood, no local future and no local past in every subset of the source of centrePH (-1) s"
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.IsIso.isClosedCurve",
+    "GX.LinkType.toLine_eq_misner_iff"
+  ],
+  "kb_proposals": [
+    "Closed curves of a singular kappa-structure move through isomorphisms by GX.SingularChartStructure.IsIso.isClosedCurve (non-constancy from injOn); to get a CTC of M near a singular-line point, take CTCVertex's CTC near the vertex inside phi.target ∩ phi.symm⁻¹(interior U) and pull it back by phi.symm (IsIso.symm).",
+    "DevData.FutIn (curves read in one model) and SingularChartStructure.FutIn (curves read in some local model, DEC-255 (a)) do not coincide without germ independence: an emptiness proved for the first does not move to the second by IsIso.image_futIn."
+  ],
+  "notes": "CTCMisnerLine is sorry-free, passes -DwarningAsError=true and is ready to graduate to GX/BBS/CTCMisnerLine.lean (its imports are strict). CTCMisnerLineOpen imports only GX.BBS.FutPastLine, so graduating CTCMisnerLine does not move it; it holds the one tagged sorry and stays in the scaffold (or is absorbed by T-bbs-futpast-converse). Built with lake build GXScaffold.BBS.CTCMisnerLine GXScaffold.BBS.CTCMisnerLineOpen; nothing upstream rebuilt."
+}

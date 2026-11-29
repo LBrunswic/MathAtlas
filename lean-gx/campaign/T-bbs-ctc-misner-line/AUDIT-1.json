@@ -1,0 +1,40 @@
+{
+  "target": "T-bbs-ctc-misner-line",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsprop:classising",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked (written `bbsprop:classising` — `colI_v1.tex:531` — partial, unmarked) and REPORT row status partial: correct, since « no future, no past » for M's curves of record is open (CTCMisnerLineOpen, tagged sorry), and the other items of the row are out of scope. CTC clause (l.541-542, l.1059-1060): IsSingLinePointVia.exists_closedCurve_of_misner takes any singular kappa-structure A on M, any kappa, any x with A.IsSingLinePointVia x Δ and C.linkType = .misner, any U ∈ 𝓝 x, and returns Γ : ℝ → M with A.IsClosedCurve (KLt κ) Γ and Γ s ∈ U for every real s (stronger than [0,1]); the same for KLe. A.IsClosedCurve (CTCVertex l.288) is built on SingularChartStructure.IsCurve (FutPast l.471), M's curves of record (regular clause in the charts of A, singular-line clause in some local model), closed (γ 0 = γ 1) and non-constant on [0,1]: this is about M's curves, not the model's. The proof pulls the model CTC back by φ.symm via IsIso.symm and the new IsIso.isClosedCurve (non-constancy kept by injOn). A neighbourhood of the line is a neighbourhood of each of its points, so the pointwise form implies l.541-542's « any neighborhood of the singular lines ». HasLineType form: HasLineType x .misner unfolds to IsSingLinePointVia with linkType.toLine = .misner, and toLine_eq_misner_iff is proved by cases. ctc_near_singLine_of_misner covers every point singLine L s of the model line (vertex included, s = 0) through isSingLinePointVia_singLine. No-future/no-past clause (l.541, l.1059), partial and disclosed: futIn_singLine_eq_empty_of_misner holds for every open... in fact every U ⊆ (centrePH (-1) s).source. That source is open and contains singLine L s (centrePH_spec, used in futIn_subset_centrePH), so the statement is a genuine germ statement and not vacuous. comp_futPast_eq_empty_of_misner holds for any map φ with φ x at the vertex; its content is that the model's chronFuture and chronPast of the vertex are empty (κ = -1). Both are described accurately as model-level, or 'curves read in the Misner model', in the checklist (⚠) and SCOPE (a)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CTCMisnerLine.lean exits 0 with no output. The file has no set_option and imports only strict GX modules (CTCVertex, FutPastLine, SingularLinesType). Its 3 textual 'sorry' hits are docstring prose. CTCMisnerLineOpen.lean typechecks with exactly one 'declaration uses sorry' warning, at l.49, tagged SORRY(bbsprop:classising) with its obstruction. #print axioms (probe under the campaign dir, deleted) gives [propext, Classical.choice, Quot.sound] for all 8 declarations: IsIso.isClosedCurve, IsSingLinePointVia.exists_closedCurve_of_misner, LinkType.toLine_eq_misner_iff, HasLineType.exists_closedCurve_of_misner, DevData.ctc_near_singLine_of_misner, DevData.futIn_singLine_eq_empty_of_misner, DevData.comp_futPast_eq_empty_of_misner, exists_misner_line_ctc."
+  },
+  "checks": {
+    "open_sorry": "IsSingLinePointVia.futIn_eq_empty_of_misner states the structure-level claim: there is V ∈ 𝓝 x such that for every U ⊆ V, A.FutIn (KLt (-1)) U x and A.PastIn (KLt (-1)) U x are empty, with A.FutIn defined over SingularChartStructure.IsCurve, the curves of record. This is the missing half, as stated. The obstruction is accurate: IsCurve's singular-line clause reads the curve in *some* local model φ', not the given Misner φ. The docstring flags it as an [r] expectation. The REPORT's question that roadmap route step (4) does not compose (DevData.FutIn against SingularChartStructure.FutIn) is correct.",
+    "instance": "exists_misner_line_ctc is genuine. It takes exists_misner_futpast's circle (HasType .misner). For every s: singLine L s ∉ O when s ≠ 0 (singLine_notMem_O), so non-vertex points are covered. For every κ, a non-constant closed KLt-curve and a non-constant closed KLe-curve lie in every neighbourhood. Empty FutIn and PastIn hold on every U inside the centring source, which is an open neighbourhood of the point. Nothing in it holds trivially.",
+    "name_clashes": "None. grep -rnw of each new top-level name (isClosedCurve, exists_closedCurve_of_misner, toLine_eq_misner_iff, ctc_near_singLine_of_misner, futIn_singLine_eq_empty_of_misner, comp_futPast_eq_empty_of_misner, exists_misner_line_ctc, futIn_eq_empty_of_misner) over GX/ and scaffold/, excluding CTCMisnerLine*, finds no declaration.",
+    "findings_of_paper": "The REPORT claims no error in the paper: the CTC clause is true as printed and the no-future clause is not refuted. Both claims are consistent with the Lean. No false finding.",
+    "scope": "Closer's footprint: two new files, the campaign dir, and two import lines appended to scaffold/GXScaffold.lean (git diff: +2 lines only). The other dirty paths (papers/*/certificate/restate*, RESTATED.md, roadmap/roadmap.toml, AdSCover.lean) were already dirty before the audit and belong to other loops or closers. None is attributable to this target."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/CTCMisnerLineOpen.lean:3",
+      "what": "The Open file's module docstring has a title, the label line, the main declarations, SCOPE and provenance. It lacks the `>` quote of l.541/l.1059 and the `## Hypothesis checklist` table that the docstring contract (lean-causal/kb/entries/0006) asks for in every file.",
+      "fix": "Add the quoted sentence « Points in Misner singularities have no future, and no past » (l.1059), and a one-row checklist: singular AdS spacetime ✓ (κ = -1); Misner point ✓ IsSingLinePointVia + linkType misner; no future/no past ⚠ stated, sorry."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/CTCMisnerLine.lean:18",
+      "what": "The prose says futIn_singLine_eq_empty_of_misner holds « in every open set of the source of the centring translation ». The theorem in fact holds for every subset U of the source, with no openness assumed. This is stronger, so not a faithfulness issue, but the docstrings and the REPORT understate it. Neither the instance nor the theorem states that the source is a neighbourhood of singLine L s (that is in centrePH_spec).",
+      "fix": "Optional: say 'every subset U of the (open, containing singLine L s: centrePH_spec) source'."
+    }
+  ]
+}

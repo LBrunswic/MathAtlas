@@ -129,5 +129,7 @@ import GX.BBS.PositiveDeflection
 import GX.BBS.SingularCausality
 import GX.BBS.VertexGermRigidity
 import GX.BBS.CTCOnlyIf
+import GX.BBS.CTCMisnerLine
+import GX.BBS.AdSCover
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

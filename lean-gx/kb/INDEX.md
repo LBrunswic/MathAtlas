@@ -400,3 +400,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0390](entries/0390-to-prove-i-u-x-open-from-curves.md) | pattern | To prove I^+_U(x) open from curves |
 | [0391](entries/0391-concatenating-futpast-curves-at-a-singul.md) | pattern | Concatenating FutPast curves at a singular-line point needs germ independence of local mod |
 | [0392](entries/0392-smallness-of-a-parametrised-family-over.md) | pattern | Smallness of a parametrised family over [0,1] near the diagonal |
+| [0393](entries/0393-closed-curves-of-a-singular-kappa-struct.md) | pattern | Closed curves of a singular kappa-structure move through isomorphisms by GX.SingularChartS |
+| [0394](entries/0394-devdata-futin-curves-read-in-one-model-a.md) | pattern | DevData.FutIn (curves read in one model) and SingularChartStructure.FutIn (curves read in  |
+| [0395](entries/0395-uads-is-gx-adscover-d-r-x-r-d-a-def-type.md) | pattern | uAdS is GX.AdSCover d = R x R^d (a def type synonym |
+| [0396](entries/0396-a-product-covering-r-x-e-s-1-x-e.md) | pattern | A product covering R x E -> S^1 x E |
