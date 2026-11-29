@@ -1,0 +1,64 @@
+{
+ "target": "T-bbs-ctc",
+ "auditor_round": 1,
+ "verdict": "major",
+ "labels": [
+  {
+   "label": "bbslem:CTC",
+   "faithful": true,
+   "marked_correctly": false,
+   "notes": "Statements read against colI_v1.tex l.1066-1101. bbslem_CTC_onlyIf_reg: (B.kSuspStructure κ).HasRegCCC → B.toSingular.HasCCC, for every lifted B and every κ. That is Lean ≥ paper on the class of curves DEC-259 (a) rules, and REPORT and SCOPE (a) disclose it as partial (curves through e(𝒮) and the vertex go to T-bbs-ctc-singular). HasRegCCC is honest. It is CTCVertex's IsClosedCurve (KLe κ): an IsCurve on [0,1] with γ 0 = γ 1 and two distinct values, so non-constant. It also requires γ s ∉ sing on all of [0,1], and sing is the complement of the cone-chart support (support_eq), so the vertex and the rays over 𝒮 are excluded. Both sides are instantiated as Lean terms: exists_misner_hasRegCCC (HasRegCCC holds, every κ) and exists_timelike_not_hasRegCCC (¬HasRegCCC, every κ), so the predicate is neither vacuous nor trivially true. bbslem_CTC_iff_reg and bbslem_CTC_if_reg (curves in U, off sing) are as claimed. bbslem_CTC_onlyIf_reg_of_toSingular covers every lift. IsSingularHSSurface.bbslem_CTC_reg adds ParacompactSpace and is disclosed (DEC-253 (a)). Proof-step statements checked. isFutureCausal_dsHat_of_kle is global, with no near-diagonal hypothesis. eq_of_kle_smul says a KLe chord u → c•u, c > 0, forces c = 1. eventually_kle_future and eventually_kle_past: chord end in the cone, Q non-increasing, equality only on the ray outwards (c ≥ 1). false_of_cone: closed, SO₀(1,2)-invariant cone plus near-diagonal trapping gives False for a non-constant closed curve. The assembly instantiates it with (IsFutureCausal, KLe κ) and, on t ↦ Γ(1−t), with (IsFutureCausal ∘ neg, flip (KLe κ)); otherwise Q > 0 at every point and hasCCC_of_dS projects. The case split is exhaustive (Q ≤ 0 with x₀ ≥ 0 or ≤ 0). Mark: the module docstring line 69 reads `* **`bbslem:CTC`**: ...`. That is literally the house mark form, on a partial label; see findings. The header line 12 is correctly unmarked."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CTCOnlyIf.lean` from lean-gx/: exit 0, no output. The one textual `sorry` is the prose « 0 `sorry` » in the docstring. No set_option. A probe in the campaign directory, deleted afterwards, ran #print axioms on 16 declarations: bbslem_CTC_onlyIf_reg, _iff_reg, _if_reg, _onlyIf_reg_of_toSingular, IsSingularHSSurface.bbslem_CTC_reg, HasRegCCC, false_of_cone, hasCCC_of_dS, isFutureCausal_dsHat_of_kle, eventually_kle_future, eventually_kle_past, eq_smul_of_kle, eq_of_kle_smul, kle_kRefl and both instances. Every one reports [propext, Classical.choice, Quot.sound]. Scope: the closer wrote CTCOnlyIf.lean, the campaign directory (REPORT.json only) and one import line `import GXScaffold.BBS.CTCOnlyIf` in GXScaffold.lean. The other modified files in git status belong to other loops and closers (restatements, registers, roadmap, the VertexGermRigidity/SingularCausality closers)."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "campaign/T-bbs-ctc/REPORT.json findings[3] and kb_proposals[3]; scaffold/GXScaffold/BBS/CTCOnlyIf.lean docstrings of § 2 (kRefl / kle_kRefl, l.~59-60, l.722)",
+   "what": "False mathematical claim. The REPORT says that for κ > 0 the reflection ρ(x₀, w) = (x₀, −w) reverses KLe « only near the diagonal ». The kb pitfall says it « reverses KLe exactly only for κ ≤ 0 ». Both are false: the reversal is exact for κ > 0 too. Here is why. For κ > 0, kMetric(v) = v₀²/κ + Q(v_w) is Lorentzian with t the only negative direction, so a nonzero causal ambient vector has v_t ≠ 0, and kTime = v_t is a global time orientation. KLe κ a b forces kMetric(b − Pa) = (1 − P²)/κ ≤ 0, so P ≥ 1. If P = 1, ρ(a − b) has t-component b_t − a_t ≥ 0. If P > 1, take γ(s) = cosh s·a + sinh s·T with T = (b − Pa)/√(P² − 1). Then Pb − a = √(P² − 1)·γ'(s₀), where cosh s₀ = P. γ' is time-like for every s, so its t-component never vanishes and keeps the sign it has at s = 0. Hence (Pb − a)_t > 0, which is KLe κ (ρb) (ρa). A numerical check at κ = 1 agrees: about 4.2·10⁵ random KLe pairs, 3.9·10⁵ of them violating kle_kRefl's hypothesis κ(P² − 1)a_t² < 1, and no failure of the reversal. The Lean is not affected: kle_kRefl with its hypothesis is true, and eventually_kle_past only needs it near the diagonal. But the finding and the kb entry would reach the author and the kb as a fact about the κ > 0 model, together with its stated reason (« the t-component, not a Killing field »).",
+   "fix": "Reword REPORT findings[3]: « the past case is proved from the future one through ρ; the reversal is exact for every κ, and kle_kRefl is stated with a near-diagonal hypothesis for κ > 0 because that is all the proof uses ». Drop or correct kb_proposals[3], keeping its true half: P near 1 does not mean a near b. Adjust any docstring sentence of § 2 that says the same thing."
+  },
+  {
+   "severity": "major",
+   "where": "scaffold/GXScaffold/BBS/CTCOnlyIf.lean:69",
+   "what": "The module docstring's « Main declarations » list has `* **`bbslem:CTC`**: GX.LiftedSingularHSStructure.bbslem_CTC_onlyIf_reg ...`. That is the house mark form ``**`label`**``, the one the strict GX files use to mark (Achronal, HolonomyBridge, ...), and CAMPAIGN.md reads it as a claim of full certification. The label is partial, and REPORT has marked: false. ledger.py's lean_index scans only the first 4000 characters, and this occurrence sits at character 5039, so the current gate does not pick it up. The text still contradicts « partial, unmarked » at l.12, and it would become a mark if the header were shortened.",
+   "fix": "Write the bullet as `* `bbslem:CTC`: ...` (backticks, no bold)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/CTCOnlyIf.lean:101",
+   "what": "SCOPE (b) says « `x₀` itself for `κ ≠ 0`, `fst_le_of_kle_neg` », but fst_le_of_kle_neg assumes κ < 0. The REPORT correctly says « for every κ < 0 ». For κ > 0, x₀ is monotone in the other direction (x₀ = cosh t in the future of p̄), and no lemma here proves it.",
+   "fix": "Replace « κ ≠ 0 » by « κ < 0 »."
+  }
+ ],
+ "verified_findings": [
+  {
+   "finding": "l.1080-1081 cos² vs sin²",
+   "verdict": "correct, correctly worded as imprecise",
+   "notes": "In AdS (κ = −1, x₀² + t² − x² − y² = 1) the future of p̄ is reached by cos t·p̄ + sin t·v, v ∈ ℍ², t ∈ ]0, π[ (conjugate point −p̄ at t = π). The metric is −dt² + sin²(t) g_hyp and x₀ = ⟨p̄, x⟩ = cos t. −dt² + cos²(t) g_hyp is the warped form around a space-like totally geodesic plane, not around a point. cos² vanishes at π/2, and ]0, +∞[ overruns π. Only the time function is used, so the proof is not affected: « imprecise », not a refutation."
+  },
+  {
+   "finding": "l.1076-1084 light-like boundary gap",
+   "verdict": "correct, correctly worded as a gap filled",
+   "notes": "The printed trapping is for time-like lines and the time function lives on the open future, while a CCC is only causal and could a priori run along the null boundary, where Q ≡ 0. The Lean closes this with eq_smul_of_kle: on a null ray the radial factor is ≥ 1. With false_of_cone (Q constant, then the radius constant, then the curve constant), that is a genuine supplementary step."
+  },
+  {
+   "finding": "projection exact, every κ (l.1085-1087, 1096-1100)",
+   "verdict": "correct",
+   "notes": "isFutureCausal_dsHat_of_kle has no near-diagonal hypothesis. This is a positive remark, not a claim against the paper."
+  },
+  {
+   "finding": "reflection only near the diagonal for κ > 0",
+   "verdict": "false (major finding above)"
+  }
+ ],
+ "instances": {
+  "exists_timelike_not_hasRegCCC": "Checked. A time-like L, and for every κ ¬HasRegCCC, via onlyIf_reg and not_hasCCC_of_timelike. It shows HasRegCCC is not trivially true.",
+  "exists_misner_hasRegCCC": "Checked. A Misner L with a vertex, and for every κ HasRegCCC holds, with closed causal curves off sing inside every neighbourhood of every vertex point. It shows HasRegCCC is satisfiable."
+ }
+}

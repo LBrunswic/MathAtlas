@@ -1,0 +1,133 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ctc",
+ "files": [
+  "scaffold/GXScaffold/BBS/CTCOnlyIf.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "bbslem:CTC",
+   "tex_lines": [
+    1066,
+    1101
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.LiftedSingularHSStructure.bbslem_CTC_onlyIf_reg",
+    "GX.LiftedSingularHSStructure.bbslem_CTC_iff_reg",
+    "GX.LiftedSingularHSStructure.bbslem_CTC_if_reg",
+    "GX.bbslem_CTC_onlyIf_reg_of_toSingular",
+    "GX.IsSingularHSSurface.bbslem_CTC_reg",
+    "GX.SingularChartStructure.HasRegCCC",
+    "GX.LiftedSingularHSStructure.false_of_cone",
+    "GX.LiftedSingularHSStructure.hasCCC_of_dS",
+    "GX.isFutureCausal_dsHat_of_kle",
+    "GX.eventually_kle_future",
+    "GX.eventually_kle_past"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Σ a singular HS-surface (l.1067)",
+     "here": "weakened",
+     "note": "any lifted singular HS-structure B, no surface hypothesis used; for the surface-level GX.IsSingularHSSurface.bbslem_CTC_reg ⚠ strengthened to paracompact Σ (DEC-253 (a), lift existence)"
+    },
+    {
+     "paper": "e(Σ) the singular AdS-manifold (κ = −1)",
+     "here": "weakened",
+     "note": "every κ ∈ ℝ (DEC-214), B.kSuspStructure κ"
+    },
+    {
+     "paper": "« e(Σ) contains CCC » (l.1067), « only if » direction",
+     "here": "reading",
+     "note": "(B.kSuspStructure κ).HasRegCCC: a closed causal curve (CTCVertex's IsClosedCurve (KLe κ)) meeting no point of (B.kSuspStructure κ).sing on [0,1] (the planner's reading, DEC-213, for the master to record)"
+    },
+    {
+     "paper": "« the de Sitter region of Σ contains CCC » (l.1068)",
+     "here": "carried",
+     "note": "B.toSingular.HasCCC (DEC-256 (b))"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.1080–1081: « e(ℍ⁺_p̄) is isometric to the product ℍ⁺_p̄ × ]0, +∞[ equipped with … −dt² + cos²(t) g_hyp » is imprecise as printed: in AdS the (local) future of p̄ is ℍ⁺ × ]0, π[ with −dt² + sin²(t) g_hyp, t the proper time from p̄ (before the conjugate point); cos²(t) vanishes at t = π/2 and ]0, +∞[ overruns the conjugate point. Only the time function is used; here it is Q(u) (equivalently x₀ = cos t at κ = −1, GX.fst_le_of_kle_neg for every κ < 0), with no metric.",
+    "l.1076–1084: the trapping argument is written for the open future e(ℍ⁺_p̄), where t is a time function; a closed causal curve could a priori run on its light-like boundary (« ruled by future oriented lightlike lines », l.1077), where t ≡ 0. The proof needs a second step there: along the boundary the chords stay on one null ray and the radial parameter increases (GX.eq_smul_of_kle, the radius step of GX.LiftedSingularHSStructure.false_of_cone). Imprecise (gap filled), not false.",
+    "l.1085–1087 and l.1096–1100 are proved for the curves of the regular part, every κ: the radial projection keeps the chords causal exactly (not only to first order: GX.isFutureCausal_dsHat_of_kle needs no near-diagonal hypothesis), and the projected curve is not constant because no KLe chord joins two points of one space-like ray (GX.eq_of_kle_smul).",
+    "« Similarly, they avoid the past of p̄ » (l.1086): the past case is proved from the future one through the reflection ρ(x₀, w) = (x₀, −w), which reverses KLe exactly for every κ (for κ > 0, kTime = v_t is a global time orientation and P ≥ 1 forces it). GX.kle_kRefl formalizes the exact reversal for κ ≤ 0; for κ > 0 it carries the hypothesis κ(P² − 1)a_t² < 1, which is only what its proof uses (true near the diagonal); the exact κ > 0 reversal is not formalized."
+   ],
+   "questions": [
+    "« e(Σ) contains CCC » (l.1067) in the « only if » direction: read as a closed causal curve of e(Σ) meeting no singular point (HasRegCCC). Grounds (planner, DEC-213 generalisation): the conclusion B.toSingular.HasCCC counts only curves of Σ ∖ 𝒮, and FutPast's curves have no clause at the vertex. Curves through the vertex or the rays e(s), s ∈ 𝒮, are not covered (T-bbs-ctc-singular); the row stays partial on that account.",
+    "« of arbitrarily small length » (l.1070): CTCVertex's reading (inside every neighbourhood of the vertex) is kept; GX.LiftedSingularHSStructure.bbslem_CTC_if_reg adds that the curves can be taken in the regular part."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.exists_timelike_not_hasRegCCC: a time-like (Γ_p, ℓ(p))-circle L (FutPastLine's exists_timelike_line_futpast) whose e(𝔢(L)) has, for every κ, no closed causal curve in its regular part (an instance of ¬HasRegCCC; via bbslem_CTC_onlyIf_reg and not_hasCCC_of_timelike).",
+  "GX.exists_misner_hasRegCCC: a Misner L, its vertex exists, and for every κ e(𝔢(L)) has a closed causal curve in its regular part (HasRegCCC holds: instance of the new definition), inside every neighbourhood of the vertex.",
+  "The hypotheses of the cone argument false_of_cone are instantiated twice in bbslem_CTC_onlyIf_reg: (IsFutureCausal, KLe κ, eventually_kle_future) and, on the reversed curve, (IsFutureCausal ∘ neg, flip (KLe κ), eventually_kle_past)."
+ ],
+ "extra_decls": [
+  "GX.norm_snd_le_of_isFutureCausal",
+  "GX.minkB_nonpos_of_isFutureCausal",
+  "GX.isFutureCausal_add",
+  "GX.eq_zero_of_minkB_nonneg",
+  "GX.eq_smul_of_minkQ_eq",
+  "GX.isFutureCausal_sub_of_smul_sub",
+  "GX.kle_polar_le",
+  "GX.kTime_sub_smul_of_nonpos",
+  "GX.kTime_of_pos",
+  "GX.isFutureCausal_cert_of_nonpos",
+  "GX.isFutureCausal_cert_of_pos",
+  "GX.kStraight_fst",
+  "GX.isFutureCausal_dsHat_of_smul_sub",
+  "GX.kForm_smul_ctc",
+  "GX.eq_of_kle_smul",
+  "GX.kStrX_strictAnti",
+  "GX.isFutureCausal_smul_nonneg",
+  "GX.isFutureCausal_of_smul",
+  "GX.IsFutureTimelike.isFutureCausal'",
+  "GX.fst_le_of_kle_neg",
+  "GX.eq_smul_of_kle",
+  "GX.kle_future_core",
+  "GX.kRefl",
+  "GX.kStraight_neg",
+  "GX.kPolar_kRefl",
+  "GX.kMetric_kRefl",
+  "GX.kRefl_sub_smul",
+  "GX.kle_kRefl",
+  "GX.ctcClamp",
+  "GX.ctcClamp_mem",
+  "GX.ctcClamp_of_mem",
+  "GX.ctcClamp_mono",
+  "GX.abs_ctcClamp_sub_le",
+  "GX.antitoneOn_of_local",
+  "GX.eq_zero_of_local_const",
+  "GX.dsLe_trans",
+  "GX.LiftedChart.coe_kConeChart",
+  "GX.LiftedChart.exists_of_mem_source",
+  "GX.LiftedChart.radial_ne_zero",
+  "GX.LiftedChart.mem_radialChart_source",
+  "GX.LiftedChart.r_eq_of_radial_eq",
+  "GX.LiftedChart.eq_of_radial_eq",
+  "GX.LiftedChart.exists_window",
+  "GX.LiftedChart.r_pos_of_mem_source",
+  "GX.LiftedSingularHSStructure.exists_radial_eq",
+  "GX.LiftedSingularHSStructure.exists_read"
+ ],
+ "kb_proposals": [
+  "Chord certificates of Ξ_κ: for a KLe κ chord a → b with κ ≤ 0 and a₀b₀ ≥ 0, a₀ b_w − b₀ a_w is Minkowski future causal (GX.isFutureCausal_cert_of_nonpos, from κQ(w) = a₀² + b₀² − 2a₀b₀P); for κ > 0 the space part b_w − P a_w of the tangent vector is (GX.isFutureCausal_cert_of_pos). Projection, trapping and the time function all follow from these and Minkowski algebra (scaffold/GXScaffold/BBS/CTCOnlyIf).",
+  "To exclude a closed curve of the regular part of e(Σ) from a closed invariant cone, use GX.LiftedSingularHSStructure.false_of_cone: give a closed SO₀(1,2)-invariant Cone and an ∀ᶠ-near-diagonal trapping lemma with time function Q (constant only along a ray, outwards); the past case is the reversed curve with flip R.",
+  "KLe chords of a curve of e(Σ) can be read in any cone chart containing the point (GX.LiftedSingularHSStructure.exists_read), and a property true ∀ᶠ near (u(s), u(s)) holds on a parameter window (GX.LiftedChart.exists_window).",
+  "KLe reversal: the reflection (x₀, w) ↦ (x₀, −w) reverses KLe κ exactly for every κ (κ > 0: kTime = v_t is a global time orientation and P ≥ 1 forces it); GX.kle_kRefl's near-diagonal hypothesis κ(P² − 1)a_t² < 1 for κ > 0 is only what its proof uses, the exact κ > 0 form is not formalized. Also: P near 1 does not mean a near b (null separation).",
+  "On [0, 1]: GX.antitoneOn_of_local (locally non-increasing on parWin windows ⇒ non-increasing, via ctcClamp and HSCausal's monotone_of_local) and GX.eq_zero_of_local_const (locally constant ⇒ constant, via Icc_subset_of_step)."
+ ],
+ "notes": "The roadmap evidence asked for a strict file lean-gx/GX/BBS/CTCOnlyIf.lean; the dispatch put it in the scaffold (scaffold/GXScaffold/BBS/CTCOnlyIf.lean) — written there, 0 sorry, passes lake env lean -DwarningAsError=true, sets no linter option, imports only strict GX modules (GX.BBS.CTCVertex, GX.BBS.CausalFutPast), so it graduates by git mv. lake build GXScaffold.BBS.CTCOnlyIf succeeded without rebuilding GX. Nothing in GX/BBS changed. bbslem:CTC stays partial (T-bbs-ctc-singular)."
+}

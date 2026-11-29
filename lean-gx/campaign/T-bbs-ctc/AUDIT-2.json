@@ -1,0 +1,37 @@
+{
+ "target": "T-bbs-ctc",
+ "auditor_round": 2,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "bbslem:CTC",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Re-read against AUDIT-1. The Lean statements are as AUDIT-1 described them. HasRegCCC (l.850-851) is IsClosedCurve (KLe κ) plus γ s ∉ sing on [0,1]. bbslem_CTC_onlyIf_reg (l.1415), _iff_reg, _if_reg, _onlyIf_reg_of_toSingular and IsSingularHSSurface.bbslem_CTC_reg ([ParacompactSpace S], DEC-253 (a), disclosed) keep the same hypotheses and conclusions. kle_kRefl (l.728-729) keeps its hypothesis hn : 0 < κ → κ(P²−1)a_t² < 1. Both instances, exists_timelike_not_hasRegCCC and exists_misner_hasRegCCC, are unchanged, so HasRegCCC is still shown neither vacuous nor trivial. The row is partial and unmarked. The only bold occurrence of the label in the file is now gone: l.69 reads `* `bbslem:CTC` (partial): ...` and the header l.12 reads « partial, unmarked ». `grep '\\*\\*'` shows bold only on section words and on declaration docstrings (l.1411, 1473, 1498, 1503 are docstrings of theorems, not module-docstring marks). Lean ≥ paper on the class of curves ruled in SCOPE (a), disclosed as partial."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CTCOnlyIf.lean`, run from lean-gx/: exit 0, no output. lake build was not run, as the dispatch asked. The file has one textual `sorry`, the prose « 0 `sorry` » at l.10. It has no set_option and no axiom declaration. A probe in campaign/T-bbs-ctc/ (a copy of the module with #print axioms appended) ran on 16 declarations and was deleted afterwards: bbslem_CTC_onlyIf_reg, _iff_reg, _if_reg, bbslem_CTC_onlyIf_reg_of_toSingular, IsSingularHSSurface.bbslem_CTC_reg, HasRegCCC, false_of_cone, hasCCC_of_dS, isFutureCausal_dsHat_of_kle, eventually_kle_future, eventually_kle_past, kle_kRefl, eq_of_kle_smul, eq_smul_of_kle and both instances. Every one reports [propext, Classical.choice, Quot.sound]. Scope: git status is the same as at AUDIT-1. Of the four import lines added to scaffold/GXScaffold.lean, this closer's is `import GXScaffold.BBS.CTCOnlyIf`; the other three belong to the two sibling closers. The campaign directory holds only AUDIT-1.json and REPORT.json (and now this file). The other modified files belong to other loops."
+ },
+ "findings": [],
+ "verified_fixes": [
+  {
+   "audit1_finding": 0,
+   "status": "fixed, true",
+   "notes": "The kle_kRefl docstring (l.724-727) now says that the reversal is exact for every κ, that for κ > 0 kTime = v_t is a global time orientation and P ≥ 1 forces it, that the hypothesis is only what the proof uses, and that the exact κ > 0 reversal is not formalized. The module docstring l.60-62 says the same. REPORT findings[3] and kb_proposals[3] say the same, and kb_proposals[3] keeps the true half, « P near 1 does not mean a near b ». The new claim « GX.kle_kRefl formalizes the exact reversal for κ ≤ 0 » is true, because hn is vacuous for κ ≤ 0. No remaining text says « only near the diagonal » or « exactly only for κ ≤ 0 ». The near-diagonal mentions that remain (l.55, 1034, 1075, SCOPE (b)) concern the trapping lemmas, which are genuinely ∀ᶠ statements."
+  },
+  {
+   "audit1_finding": 1,
+   "status": "fixed",
+   "notes": "The bold mark on bbslem:CTC at l.69 is gone. No ``**`bbslem:CTC`**`` remains anywhere in the file."
+  },
+  {
+   "audit1_finding": 2,
+   "status": "fixed",
+   "notes": "SCOPE (b) (l.103) now reads « x₀ itself for κ < 0, fst_le_of_kle_neg », which matches that lemma's hypothesis. It also matches the main-declarations line l.57 and REPORT findings[0]."
+  }
+ ]
+}
