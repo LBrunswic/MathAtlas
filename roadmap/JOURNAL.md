@@ -1635,3 +1635,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: b54fa986 841633cb 6f3c635d f4b86158 (ledgers)
 - wall time: 12:13–12:55; agents in parallel: 3
 - next: T-bbs-s6-stable-defs ready; the planner (futpast-converse and its light-like case now on -rigidity-all, s6-cauchy-defs, s6-pushoff, ctc-vertex-curves research)
+
+## 2026-11-29 13:05 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-futpast-converse (the last case, on vertex_germ_rigidity_all), T-bbs-s6-cauchy-defs, T-bbs-link-determines-converse (the HS apex germ: NOTES N13 § 2 corrects N12, the radial method transfers), T-bbs-interaction-clause (ruled by delegated DEC-269 (c)), with T-bbs-s6-stable-defs
+- research: papers/bbs/NOTES-3+1.md N13 (§ 1 the FutPastConverse fix, § 2 the HS apex G p = p′, § 3 the vertex of bbslem:CTC reduced, § 3.4 the vertex clause); T-bbs-ctc-vertex-curves's note written, two cases open
+- delegated DEC-269: the Cauchy readings, germ independence without hypothesis, the vertex clause of the causal curve of record at interactions; T-bbs-singular-lines-type-unique set done (closed by b54fa986)
+- planned: T-bbs-s6-ghnongh
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-futpast-converse, T-bbs-s6-stable-defs, T-bbs-s6-cauchy-defs

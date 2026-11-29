@@ -1288,3 +1288,239 @@ The closer target this entry supports is **T-bbs-vertex-germ-rigidity-all** (roa
 - A counterexample would be a vertex germ isomorphism with `ρ′ ≠ 1` whose reading `h` moves `p₀`
   along the null line. Step 1 and Step 2 together exclude one. If the closer finds a gap, it should
   be in one of those two steps, and the entry should then be amended by a new entry, not edited.
+
+---
+
+## N13 (2026-11-29) — after `vertex_germ_rigidity_all`: two corrections to N12 § 4, the HS apex question closed by the same radial argument, and the vertex of `bbslem:CTC`
+
+*The planner's entry, for roadmap targets T-bbs-futpast-converse, T-bbs-link-determines-converse
+and T-bbs-ctc-vertex-curves. **[l]** is a verbatim quote of a strict lean-gx docstring, a proof
+comment or a tagged scaffold `sorry` at the hub's `HEAD` (12e8c9f9), with its file. **[p]** is a
+verbatim quote of `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning,
+checked against the declarations it names but not compiled. N12 is not edited; this entry
+amends its § 4 in two places.*
+
+### Outcome
+
+- **Correction 1 (N12 § 4, first bullet).** N12 says `FutPastConverse` uses its hypothesis
+  `Q(p) ≠ 0 ∨ ρ = 1` « only to call `vertex_germ_rigidity` ». That is not so. The proof of
+  `vertex_reading_lineVal` also uses it directly, in the step that computes the line values. The
+  hypothesis-free restatement therefore needs one new argument. It is short (§ 1): `s′` is
+  constant along the segment `t ↦ (0, t, r)`, by `radial_plane_const_of_reading`.
+- **Correction 2 (N12 § 4, third bullet).** N12 says the HS-level question of
+  `LinkDeterminesOpen` is « **not** settled » because « an HS germ at an apex has no radial
+  coordinate ». It has one: the height `t` from the apex, which `apex_reading_null_inj` already
+  uses through `coneHt`. N12 § 3, Step 2 transposes to it word for word. It gives **G p = p′ for
+  every germ isomorphism of light-like apices with non-trivial holonomy, in either piece [r]**
+  (§ 2). So the last tagged `sorry` of `LinkDeterminesOpen` is provable: no germ isomorphism
+  exists between light-like apices in opposite pieces.
+- **The vertex of `bbslem:CTC` (§ 3).** Under FutPast's reading (interactions crossed
+  continuously, with no clause), a closed causal curve through the vertex of `e(Σ)` exists iff a
+  future causal curve of `e(Σ)` reaches the vertex through the suspension of the de Sitter region.
+  The same curves are what would make l.1040–1042 false at an interaction. The question is
+  reduced to one growth condition, which is not settled here. A reading that settles it, the
+  *vertex clause*, is recommended (§ 3.4).
+
+### 1. `FutPastConverse` without its hypothesis
+
+**[l]** `lean-gx/GX/BBS/FutPastConverse.lean`, module docstring, § 2 of « Main declarations »:
+« from `p′`-pairing, or the vector
+  itself when `ρ′ = 1`, of the identity `D′ ∘ Ψ = diag(1, B) D` along `t ↦ (0, t, r)`, `t → 0, π`:
+  `⟨w′, p′⟩`, resp. `w′`, is periodic hence bounded) »
+
+**[l]** The same file, proof of `vertex_reading_lineVal`, the two branches of the step `key`:
+« -- pair with `p′`: `⟨w′, p′⟩` is periodic, hence bounded » and « -- trivial holonomy: `w′` is
+periodic, hence bounded ».
+
+The step `key` is `pageA (ψ z) • p′ = (r cos t₀) • B p` at a line point `z = [σ, t₀, r]`, with
+`t₀ ∈ {0, π}`. It is the limit as `u → t₀` of the identity
+`a(u) p′ + b(u) W(u) = B (r · arcVec p (w(0)) u)`. Here `b(u) → 0`, because the image is on the
+line, and `W(u) = Δ′.vlift (Ψ (0, u, r)).1`. The term `b(u) W(u)` must tend to `0`. The proof
+bounds `W(u)` in one of two ways:
+- if `Q(p′) ≠ 0`, the pairing `⟨W(u), p′⟩` is periodic, hence bounded;
+- if `ρ′ = 1`, `W` itself is periodic, hence bounded.
+
+For a light-like `p′` with `ρ′` parabolic, neither works. `W(s′) = Δ′.vlift s′` grows linearly
+in `s′` along `p′`, and the pairing with `p′` is then zero (N12 § 2, second bullet).
+
+**The fix [r].** Take `(B, Ψ)` from `vertex_germ_rigidity_all`. Then `h := kLin B` sends `e₀` to
+`e₀` (the `𝕄`-part of `kLin B e₀` is `0 = 0 • p′`), and `(0, p)` to `(0, B p) = (0, ±p′)`. These
+are the hypotheses `h0` and `hp` of `radial_plane_const_of_reading`. Its conclusion, for
+`x = (0, u, r)` and `y = (0, π/2, r)`, both in `vRegion δ` for `u ∈ ]0, π[` and `r < δ`, is
+`(Ψ (0, u, r)).1 = (Ψ (0, π/2, r)).1`. So `W(u)` is constant on `]0, π[`, the term `b(u) W(u)`
+tends to `0`, and `key` follows as in the trivial-holonomy branch, now **with no case split**.
+Everything else in `FutPastConverse` uses the hypothesis only to pass it on:
+- `vertex_lineVal`, `vertex_devTransfer`, `devTransfer_of_isIso`, `IsIso.isCurve_model`,
+  `image_futIn_model`, `futIn_subset_of_vertex` and `futIn_ball_eq` call `vertex_reading_lineVal`
+  or the lemma before them in this list;
+- `germ_independence` also builds `hp′` from `hp`, which is no longer needed.
+
+The coercion of `kLin B` to `kGroup κ 2` is the one weak point to check first. `kStraight_lorentz`
+and `exists_kLin_of_mem_kStab` are used in that direction already.
+
+### 2. The HS apex question: G p = p′ for light-like apices with non-trivial holonomy [r]
+
+**[l]** `lean-gx/scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean:92`, the tag: « the conjugacy G
+rho G^-1 = rho'^m gives G p = p' or G p = -p', and G p = -p' is not excluded; every other pair
+is proved (isIsoMoved_of_germIso_of_not_opposite) ».
+
+**[l]** The same file, SCOPE (a): « The conjugacy
+  `G ρ G⁻¹ = ρ′ᵐ` gives `G p = ±p′`, and `G p = −p′` (which lies in the piece of `p`) is not
+  excluded: the lifted radial segments of `𝔢(L′)` may leave every compact set of `L̃′`. »
+
+The proof of `apex_reading_null_inj` (`GX/BBS/LinkDeterminesTimelike.lean`) runs in nine
+numbered steps. Steps 1–6 use no hypothesis on the pieces:
+1. the punctured cone `L̃ × ]0, δ[`, parametrised by `ℝ × ℝ` through `τ = coneHt δ`;
+2. its lift `(S′, T′)` (`exists_lift_sheet`);
+3. the local readings;
+4. their uniqueness;
+5. one reading `G` on the whole sheet: `hglob : ∀ x, dev′ x = G • dev x`;
+6. `hdir`.
+
+Step 7 gives three facts:
+- the two limits along the segment over `s = 0`: `hdev′_lim` (`dev′ (0, r) → G • p`) and
+  `hT′_lim` (`T′ (0, r) → 0`, from `φ(north) = north′`);
+- the conjugacy `G ρ G⁻¹ = ρ′^{m₀}`;
+- `G • p = p′ ∨ G • p = −p′` (`eq_or_eq_neg_of_smul_eq_of_null`).
+
+Only then does it use `hreg` (same piece) to discard `−p′`. Step 9, `hdconst`, needs only
+`hGq : tpMk p′ (G p) = 0`, that is `G p ∈ ℝ p′`. This holds in **both** cases. Then
+`radial_const` gives `S′ (s, r) = S′ (s, 0)`: the lifted radial segments stay in one fibre. This
+answers the tag's worry, « may leave every compact set ».
+
+In the case `G • p = −p′`, along `r ↦ (0, r)`:
+- `dev′ (0, r) = arcPt p′ (Δ′.vlift (S′ (0, 0))) (T′ (0, r))`, with a fixed vector, since `S′` is
+  constant;
+- `T′ (0, r) → 0`;
+- so, by `continuousAt_arcPt p′ (Δ′.tpMk_vlift_ne _) 0` and `arcPt_zero`, `dev′ (0, r) → p′`;
+- by `hdev′_lim` the same limit is `G • p = −p′`.
+
+Hence `p′ = −p′` in `HS 2`, which is absurd. So **`G • p = p′` always**, for every pair of
+light-like apices with `ρ ≠ 1` and HS-isomorphic germs. In opposite pieces this contradicts
+`HS.region_smul` (`G` keeps the piece of `p`, and `p′` is in the piece of `−p`). That is
+`false_of_germIso_opposite`. Its hypothesis `hc`, « neither developing map onto `ℝP̃¹` », gives
+`ρ ≠ 1` through `exists_lift_onto_of_hol_eq_one`. It is used for nothing else.
+
+This is N12 § 3, Step 2 in dimension 2. The radial half-plane there, `{s} × ]0, π[ × ]0, δ[`, is
+the radial segment `{s} × ]0, δ[` here. The fixed-vector input (`G p ∈ ℝ p′`) is the same, and so
+is the discreteness of the fibres of `Δ′.d` (`isLocalHomeomorph_d`). N12's « no radial
+coordinate » confused the apex of `𝔢(L)`, whose radial coordinate is `t`, with the vertex of
+`e(𝔢(L))`, whose radial coordinate is `r`.
+
+Consequences:
+- The converse of l.850–853 holds for **every** pair of apices. In opposite light-like pieces it
+  holds vacuously, because there is no germ isomorphism. `germIso_north_iff` and
+  `SingularHSStructure.germIso_iff_isIsoMoved` become sorry-free.
+- The light-like piece (`∂ℍ²₊` or `∂ℍ²₋`) of an apex with non-trivial holonomy is a germ
+  invariant. Future cuspidal and past cuspidal apices are never HS-isomorphic.
+- N12 § 4's corollary, « Whether every HS germ isomorphism suspends is the HS question again »,
+  is no longer needed.
+
+### 3. The vertex of `bbslem:CTC`
+
+**[p]** l.1032–1033: « Hence, we can extend the notion of causal curves, allowing them to cross an
+interaction or a space-like singular line, or to go for a while along a time-like or a light-like
+singular line. »
+
+**[l]** `lean-gx/GX/BBS/FutPast.lean`, docstring of `SingularChartStructure.IsCurve`: « through an
+interaction it only passes continuously ».
+
+**[l]** `lean-gx/GX/BBS/CTCOnlyIf.lean`, SCOPE (a): « and at the vertex FutPast's curves only pass
+continuously, so the
+  trapping has no clause to run on. »
+
+**[p]** l.1086–1087: « It follows that CCC in $e(\Sigma)$ avoid the future of $\bar{p}$. Similarly, they avoid the past
+of $\bar{p}$: every CCC are entirely contained in the suspension $e(\dS^2_{\bar{p}})$ of the de
+Sitter region of $\Sigma$. »
+
+Notation:
+- `O` is the vertex of `e(Σ)`, and `D` the de Sitter region of `Σ`;
+- `ε = √Q` is the Lorentzian distance from `O` on `e(D)`, and `r` the suspension coordinate;
+- they are related by `r = ε / √(liftQ σ)` (`CTCVertex`'s `fEps`); a neighbourhood basis of `O` is
+  `{r < δ}`.
+
+**3.1 Where a closed causal curve through `O` can go [r].** Let `γ` be a future causal curve of
+`e(Σ)` (FutPast's `IsCurve (KLe κ)`) with `γ(s₀) = O`. Four cases:
+- **Leaving into `e(cl ℍ⁺)`.** `γ` is trapped there (`eventually_kle_future`). The time function
+  of the cone is the proper time from `O` (`Q(u)` in CTCOnlyIf, `x₀` at `κ < 0`). It is strictly
+  monotone off the null ray and tends to its value at `O` only at `O`, so `γ` never returns to `O`.
+- **Arriving from `e(cl ℍ⁻)`.** This is the time-reversed case (`eventually_kle_past`).
+- **Leaving into `e(ℍ⁻)`.** This cannot happen even locally. Along `γ` on `]s₀, s₀ + η[` the
+  proper time to `O` decreases strictly and tends to `0` at `s₀`, so it would be negative.
+- **Arriving into `e(ℍ⁺)`.** Excluded for the same reason.
+
+So a closed causal curve through `O`, with `O` crossed once, leaves `O` into `e(D)` and comes back
+to `O` from `e(D)`. In between, it stays in `e(D)` together with the rays over the singular points
+of `D`.
+
+**3.2 The growth condition [r].** On `e(D)` the metric is `dε² + ε² g_D` at `κ = 0`, and
+`dρ² + sinh²ρ g_D` at `κ = −1` (`ε = sinh ρ`). This is the « explicit form » the paper projects
+with at l.1096–1100. For a causal curve over `σ` it gives `|d log ε| ≤ dτ_σ`, where `τ_σ` is the
+de Sitter proper time of `σ`; at `κ = −1` the bound holds up to a factor tending to 1 at `O`. This
+is the inequality behind CTCVertex's `kle_kStraight_of_minkQ_eq`, read backwards. Choosing
+`log ε = c − τ` makes `γ` null.
+
+Hence **a future causal curve of `e(D)` reaches `O` iff its projection `σ` satisfies
+`τ_σ(s) + ½ log liftQ(σ(s)) → +∞` at that end**. This is `log r → −∞` with the fastest admissible
+decrease of `ε`. A closed causal curve through `O` therefore exists iff some causal curve
+`σ : ]0, 1[ → D` satisfies this growth condition **at both ends**. Then `γ` is
+`s ↦ fEps (e^{c − |τ_σ(s) − τ_σ(s₁)|}) (σ s)`.
+
+Two regimes:
+- **(i) `σ` imprisoned in a compact part of `D`** (`liftQ` bounded below). The condition is
+  infinite proper time. This is CTCVertex's « Moreover »: spiralling over a closed time-like curve
+  of `Σ` does it. Without a CCC of `Σ`, it asks whether a causal curve imprisoned in a compact
+  part of `D` with infinite proper time forces a closed causal curve. On a planar `D` (Σ an
+  HS-sphere) one expects a Poincaré–Bendixson argument on the two null foliations of `D` to give
+  one. It is not written here. The singular points of `D` (tachyons, Misner points) are
+  singularities of those foliations, and they are the case to check.
+- **(ii) `σ` tending to a photon circle `c`** (`liftQ → 0`). In `HS²` itself the condition fails,
+  and exactly marginally. Along the de Sitter geodesic `u(τ) = (sinh τ, cosh τ, 0)`,
+  `½ log liftQ = −τ + O(1)`, so `τ + ½ log liftQ` stays bounded. Equivalently, in Minkowski space a
+  future causal curve has no future endpoint at `O` unless it is in `J⁻(O)`. Around a photon
+  circle with holonomy (parabolic for a cusp, hyperbolic for a BTZ-like circle), the equivariant
+  section `liftQ` is no longer comparable to its value in one development. Whether `σ` can gain
+  proper time faster than `−½ log liftQ` while spiralling into `c` is the open question.
+
+**3.3 The same question is l.1040–1042 at an interaction [r].** The radial geodesics give
+`e(ℍ⁺) ⊆ I⁺(O)` (`klt_kStraight_smul`). A past-directed curve of `e(D)` reaching `O` (condition
+(i) or (ii) at its past end) would put points of `e(D)` in `I⁺(O)`. That would make l.1040–1042,
+« the local future of $x$ in $e(\Sigma_{x})$ [...] is the open domain $e(\HH^+_{x})$ » **[p]**,
+false at interaction points under FutPast's reading. So under the reading of record,
+T-bbs-ctc-vertex-curves and l.1040–1042 at interactions are one question. `chronFuture_vertex`
+(FutPast) is proved only for `Σ = 𝔢(L)`, where the vertex is a line point and `LineClause` reads
+it through `lineVal`, whose value at the vertex is `kBase` (`pageA_of_mem_O` in
+`vertex_reading_lineVal`).
+
+**3.4 Recommended reading: the vertex clause [r]** (DEC-213, factorisation and programme). It
+reads « cross an interaction » (l.1032) as crossing from the past cone of the vertex to its future
+cone. Every development of a vertex chart of `e(Σ)` sends `O` to `p₀ = kBase`. This is what
+`LineClause` already does at the vertex of `𝔢(L)`, and what vertex germ rigidity (`h p₀ = p₀`)
+makes model-independent.
+
+The clause: in some local model `e(Σ)` at an interaction `x`, through `φ` with `φ x = O`, a pair
+of parameters `s₁ < s₂` near `s₀`, one of them at `O`, satisfies `R(q₁, q₂)`, with `p₀` as the
+developed value of `O`.
+
+Grounds:
+- one clause scheme for line points and interaction points (factorisation);
+- 3.1 then closes at once, since a curve leaving `O` is in `e(ℍ⁺)` at once, and the vertex half
+  of `bbslem:CTC`'s « only if » becomes « no CCC passes through an interaction vertex »;
+- l.1040–1042 holds at interactions;
+- curves avoiding interactions are unchanged, so every theorem of record about them stands.
+
+The rival is the reading of record, continuity only. It is the more inclusive class of curves,
+but it leaves l.1040–1042 open at interactions. If 3.2 (ii) admits a curve, it makes them false.
+
+### 4. What would settle this entry
+
+- § 1: `FutPastConverseAll.lean` compiled sorry-free, with an instance at a light-like parabolic
+  line (the flip of `vertex_germ_rigidity_all_flip`, where only the new statements apply).
+- § 2: `false_of_germIso_opposite` compiled sorry-free from the general `G • p = p′`. If the
+  limit step fails, the gap is in `hT′_lim` (apex to apex) or in the continuity of `arcPt` at
+  `t = 0`. A counterexample would be a germ isomorphism of a future cuspidal apex onto a past
+  cuspidal one.
+- § 3: either a proof that 3.2's growth condition fails at both ends when `Σ` has no CCC, which
+  gives the vertex half of `bbslem:CTC` under the reading of record, or a `Σ` with a photon circle
+  around which it holds, which is a finding against l.1040–1042 at interactions. Under the vertex
+  clause (3.4) neither is needed, and the vertex half is a closer target.
