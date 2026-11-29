@@ -1528,3 +1528,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 7c185a5a 1f297a3c 816208e9 059651b3 (ledgers)
 - wall time: 06:20–07:15; agents in parallel: 3
 - next: no BBS closer target is ready: the planner (rule 2), BBS focus (T-bbs-link-determines-converse, T-bbs-ctc, T-bbs-s6-causal, germ independence at the vertex)
+
+## 2026-11-29 07:35 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-link-determines-timelike, T-bbs-futpast-line-points, T-bbs-ctc-if, T-bbs-s6-achronal, T-bbs-jpm, T-bbs-tachyon-links; readings written as readings to take (DEC-213/250/255), no new author question
+- planned: T-bbs-vertex-germ-rigidity (research, no route yet for the winding of lifts), -futpast-converse, -singular-lines-type-unique, -s6-closure-lemma, -s6-stable, -s6-cauchy, -s6-extension, -ads-global, -ads-btz-lines
+- reshaped: -link-determines-converse (light-like degree 0 only), -ctc (the « only if »), -s6-causal and -ads-models now umbrellas
+- gates: roadmap ✓, atlas ✓ (roadmap-only commit; no Lean)
+- next: wave --owner closer,master: T-bbs-link-determines-timelike, T-bbs-futpast-line-points, T-bbs-ctc-if
