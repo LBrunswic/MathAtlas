@@ -1486,3 +1486,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 97d074a6 01be045c 6b4404d7 f1a52323
 - next: T-bbs-kappa-suspension-vertex, T-bbs-bisusp-quotient (both now unblocked; planner)
 - 05:35 correction: 444859d7 was pushed before the gate verdict was read; it carried a new red (bbs ledger check: two rows named HSCheminsing declarations without listing the file; prose inside three bbsrem:p_p decls). Fixed in the next commit; the gate re-run shows only the known restate red
+
+## 2026-11-29 06:40 · wave of 3 · T-bbs-kappa-suspension-vertex, T-bbs-bisusp-quotient, T-bbs-link-determines
+- T-bbs-kappa-suspension-vertex: e(Σ) = e*(Σ) ∪ {p̄}; e*(Σ) ≅ Σ × ℝ; for compact Σ (bounded atlas) e(Σ) is the cone, Hausdorff, atlas-independent; audit minor (fixed)
+- T-bbs-bisusp-quotient: BiSusp L is the paper's quotient over an atlas of record; bbsdef:singular_hs_surface_oriented_surface marked under DEC-225 and DEC-251; audit minor (fixed)
+- T-bbs-link-determines: links determine singular points (every type); the converse refuted for Misner links by chirality (structure half whatever the group, germ half under SO₀(1,2)); the converse's general case on one tagged sorry (scaffold); audit minor (fixed)
+- delegated DEC-251: the atlases of record (relatively compact restrictions of maximal-atlas charts); the maximal-atlas pathology a scope note; « connected domains » alone left open for surfaces
+- lean-gx: 115 strict files, scaffold 5 tagged sorrys (LinkDeterminesOpen new)
+- gates: lean-gx ✓, roadmap ✓, registers ✓; hub: only the known red (papers/bbs restate, /restate's), FAIL lines checked before push
+- commits: 9582067e cd2bd48a adebb686 1759af74
+- next: T-bbs-singular-ads-spacetime (now unblocked), T-bbs-positive-every; planner for the rest of the umbrella

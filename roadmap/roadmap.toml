@@ -2306,13 +2306,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbsdef:singular_hs_surface_oriented_surface"]
 package = "lean-gx"
-status = "planned"
+status = "done"
 owner = "closer"
 priority = 9
 depends = ["T-bbs-susp-independence", "T-bbs-kappa-suspension"]
-evidence = "DEC-225: « (d) yes: that GX.BiSusp is the paper's quotient becomes a target, after (c) ». OQ-126 (d): « That the coordinate model GX.BiSusp (proved homeomorphic to HS², GX.GammaLinkCircle.suspHomeomorph) is the paper's quotient « operate as we did for e(Σ) » (l.779) is argued, not formalized. » Paper, l.648–652 (the e(Σ) gluing it refers to): « Define e(Σ) as the disjoint union of the e(U_i), quotiented by the relation identifying q in e(U_ij) with g_ij(q) in e(U_ji). » Factorisation (DEC-213): the same gluing of radial pieces along chart changes is T-bbs-kappa-suspension's e(Σ). If that target has landed, this one is its HS-level instance, and the Hausdorff argument is shared. Instance to prove: for L = ℓ(p) with its tautological one-chart atlas, the quotient is HS². Refined 2026-11-29 (planner): T-bbs-susp-independence is done (01d8c9c1), and T-bbs-recurate-ruled's REPORT names this target as the last piece of bbsdef:singular_hs_surface_oriented_surface (DEC-225 (c) closed, (d) open). It now also waits on T-bbs-kappa-suspension, which writes the gluing construction once (DEC-213, factorisation). Here that gluing is taken at X = Link p over L's (Γ_p, ℓ(p))-atlas, G = Γ_p, and Y_U = 𝔢(U) = ⋃_{v ∈ U} suspSeg p v, with the poles ±p identified across all charts: they lie in every 𝔢(U), and Γ_p fixes them (gammaP_coe_apply_pt). Strict decls (GX/BBS/HSSuspension.lean): GX.BiSusp, GX.suspSeg (:715), GX.iUnion_suspSeg, GX.smul_arcPt, GX.dirOf_gammaP, GX.GammaLinkCircle.DevData.suspAtlas (:1268), suspAtlas_eventually_eq_smul, suspStructure, GX.GammaLinkCircle.suspHomeomorph (:1430); GX/BBS/SuspIndependence.lean (the result is independent of Δ). It is ready once T-bbs-kappa-suspension is done."
+evidence = "see commit cd2bd48a; audit minor, fixed"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "cd2bd48a"
 
 [[target]]
 id = "T-bbs-holonomy-bridge"
@@ -2355,13 +2356,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "planned"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-hs-chain-graduate", "T-bbs-susp-independence"]
-evidence = "DEC-228: « (b) yes: « the link determines the HS-singularity » becomes a target, with the Misner type split in two by chirality under moved-p isomorphisms ». Paper, l.850–853 (no label): the ℝP¹-structure and i^±(L) determine the (Γ_p, ℓ(p))-structure, left to the reader. REVIEW §F 5 (BBS-Q5). bbsdef:Hcausal's curated finding: « the converse left to the reader (an HS-isomorphism of singular points matches their links) is proved in its degree half for degree ≠ 0 (one G ∈ SO₀(1,2) with G p = p′, equal degrees); that the links are isomorphic is not formalized ». bbsrem:p_p's finding: « for Misner links the ℝP¹-structure and i^±(L) do not determine the (Γ_p, ℓ(p))-structure (two Misner circles with antipodal arcs, same lifted holonomy, i^± = ∅, not isomorphic) ». Instance to prove: those two Misner circles give apices with non-isomorphic germs. Planned: the germ half needs the rigidity at the apex that OQ-128 (c) names, and its size is not known."
+evidence = "see commit adebb686; audit minor, fixed"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "adebb686"
 
 [[target]]
 id = "T-bbs-positive-every"
@@ -2467,13 +2469,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "planned"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-bbs-kappa-suspension"]
-evidence = "Paper, l.650–652: « This quotient space contains a special point p̄, represented in every e(U_i) by p, and called the vertex (we will sometimes abusively denote p̄ by p). » l.653–657: « The fact that Σ is a surface implies that e(Σ) ∖ p̄ is a three-dimensional manifold, homeomorphic to Σ × ℝ. The topological space e(Σ) itself is homeomorphic to the cone over Σ. Therefore e(Σ) is a manifold only when Σ is homeomorphic to the 2-sphere. » l.659: « the suspension e(HS²) is simply the regular AdS-manifold E(p) ». Strict decls to use: GX.Susp, GX.Susp.instT2Space, GX.Susp.eq_quotTop_of_compactSpace (GX/Singular/Suspension.lean; gx, RamcovGX l.722: « The topology we chose is the same as the quotient topology if Σ is compact »), GX.kSusp_univ, GX.kExp_image_kDom (GX/BBS/KappaModel.lean). GX.ConicStructure.celestialStructure (GX/Suspension/Celestial.lean) needs a radius-preserving conic structure, and its docstring calls radius preservation « SUFFICIENT, NOT NECESSARY ». [r] It does not apply with H = SO₀(1,2): no radius on the rays is SO₀(1,2)-invariant along null directions, so the cone homeomorphism needs a chosen trivialisation (NOTES-3+1 N6: « The homeomorphism needs a choice of trivialisation; the geometry does not »). Scope [r]: compact Σ, the case every later use needs (l.963–964: each Σ a 2-sphere). For non-compact Σ the quotient topology at the vertex over infinitely many charts is not settled (N8: « Quotients are where the radial cocycle c(h,σ) matters »); it goes in SCOPE and is not attempted. The « only if » of l.656–657 needs invariance of domain or local homology and is carried as a named cited input under DEC-213's factorisation ground, the « if » half being e(HS²) ≅ E_κ(p₀). « every HS-structure on the 2-sphere is isomorphic to HS² itself » (l.658–659) is a separate claim and is not in scope. Rulings: DEC-214, DEC-216. Instances to prove: e(HS²) ≅ E_κ(p₀) at κ = −1 and κ = 0; two finite atlases of HS² give homeomorphic e(HS²)."
+evidence = "see commit 9582067e; audit minor, fixed"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "9582067e"
 [[target]]
 id = "T-bbs-singular-ads-spacetime"
 title = "bbsdef:singular_ads_spacetime_manifold (l.957–964), at every κ and stated at κ = −1. e(Σ) for a singular HS-surface Σ (l.955: « The construction … extends to singular HS-surfaces »): the cone over Σ, whose regular part is e(Σ ∖ 𝒮) ∖ p̄ and whose rays over 𝒮 are singular. Singular κ-spacetimes: a 3-manifold M with a closed 𝓛, M ∖ 𝓛 a regular (G_κ, X_κ)-manifold, and each x ∈ 𝓛 with a neighbourhood isomorphic to some e(Σ). Witnessed by e(𝔢(L))"
