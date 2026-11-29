@@ -2878,13 +2878,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-bbs-s6-precausality"]
-evidence = "lean-gx/scaffold/GXScaffold/BBS/SingularCausalityOpen.lean:41 and :45, the tags: « SORRY(T-bbs-s6-precausality): the reverse triangle inequality of AdS near the diagonal: from −1 < ⟨a, b⟩ ≤ 1, ω(a, b) ≥ 0 and the same for (b, c), all three points close, ⟨a, c⟩ ≤ 1 and ω(a, c) ≥ 0; the closed-cone algebra of kle_neg_one_iff in a normal neighbourhood, not formalized » and « as isLocTrans_kle_of_neg, with the strict inequalities of klt_neg_iff ». SingularCausality SCOPE (c): « Not here: transitivity of KLe κ near the diagonal for κ < 0 (stated in SingularCausalityOpen) ». The κ = 0 case is strict (isLocTrans_kle_zero, isLocTrans_klt_zero) and gives flatCausality_le_iff, flatCausality_lt_iff. Pure algebra on the quadric, no reading. Route [r] (planner), all names in GX: (1) G_κ-invariance: KLe κ, KLt κ are invariant (isKInvariant_kle, isKInvariant_klt; kle_smul_iff, klt_smul_iff) and kPolar κ is preserved by G_κ (kPolar_map). (2) Transitivity of G_κ on X_κ, pointwise: a point of kE κ 2 is kExp κ w (kExp_image_kDom), and the translation kTrGroup κ P μ along the geodesic through p₀ in the direction P (kTrEquiv_mem_kGroup, kTrLin_kStraight) moves p₀ to it; points with x₀ ≤ −1 first by the rotation kRotElt of AdSCover at κ = −1, or by −1 where it lies in G_κ. (3) The neighbourhood: N = {q | kPolar κ p q > 1/2}-type, so that any two points of N have kPolar > 0 and > −1 (continuity of kPolar at (p, p), kPolar_self). (4) Reduce at the middle point: for a ≤ b ≤ c in N, move b to p₀ by g ∈ G_κ; then (g a).1 = kPolar κ b a > 0, (g c).1 > 0. At κ = −1 and b = p₀, kle_kBase_iff and its past form (adsRev, kle_adsRev_iff) give c = (c₀, c_t, c_y) with 0 < c₀ ≤ 1, c_t ≥ 0, c_t² ≥ ‖c_y‖² (from kForm_neg_one), and a with a_t ≤ 0, a_t² ≥ ‖a_y‖²; then kPolar(a, c) = a₀c₀ + a_t c_t − ⟨a_y, c_y⟩ ≤ a₀c₀ ≤ 1 (reverse Cauchy–Schwarz for opposite cones) and adsTime(a, c) = a₀c_t − c₀a_t ≥ 0, so KLe(a, c) by kle_neg_one_iff; strictly for KLt (klt_kBase_iff, klt_neg_one_iff). (5) General κ < 0 from κ = −1 by the scaling (x₀, v) ↦ (x₀, √(−κ) v), which maps kModel κ onto kModel (−1), preserves kPolar and multiplies adsTime by √(−κ) > 0 (klt_neg_iff's form), or the same computation run directly with klt_neg_iff. Writes: a new strict file GX/BBS/AdSLocTrans.lean (isLocTrans_kle_neg, isLocTrans_klt_neg, and the κ < 0 forms of flatCausality_le_iff: in a regular κ-structure, κ < 0, x ≤_U y iff one causal curve inside U joins them, through transGen_curveJoin_iff); the two theorems of SingularCausalityOpen are then proved from it (the scaffold file keeps its two other tagged sorrys, the openness at time-like line points, which wait on T-bbs-futpast-converse-semisimple). An instance: three chronologically ordered points of the time-like geodesic kGeod through p₀ near p₀, the hypotheses met."
+evidence = "KLe/KLt transitive near the diagonal for every kappa < 0 (isLocTrans_kle_neg, isLocTrans_klt_neg); chain = single-curve relations for regular kappa < 0; two sorrys of SingularCausalityOpen closed, two remain; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "8b5654af"
 
 [[target]]
 id = "T-bbs-futpast-converse-semisimple"
@@ -2894,13 +2895,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbsprop:classising"]
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-bbs-vertex-germ-rigidity", "T-bbs-futpast-line-points", "T-bbs-ctc-misner-line"]
-evidence = "Split off T-bbs-futpast-converse 2026-11-29 (planner, third BBS plan), along the line its own evidence drew: « T-bbs-vertex-germ-rigidity (ready) proves h p₀ = p₀ off light-like lines; at points of a light-like line the converse also waits on T-bbs-vertex-germ-rigidity-lightlike, so this target may be split there when the rigidity lands ». The rigidity landed (00602fcf): GX.GammaLinkCircle.DevData.vertex_germ_rigidity, for Q(p′) ≠ 0 or ρ′ = 1, h = diag(1, B), B ρ = ρ′^{±1} B, B • p = ±p′, radial segments to radial segments; GX.SingularChartStructure.IsSingLinePointVia.exists_vertex_germ (two local models at x give a vertex germ isomorphism ψ = φ⁻¹ ≫ φ′). The obstruction it lifts, verbatim: FutPast SCOPE (b) « the converse needs that two local models at x read the same developed relations near x »; CTCMisnerLineOpen.lean:68 « SORRY(bbsprop:classising): a curve of record of M from x is read at 0 in some local model φ′ of another circle L′, not necessarily the Misner φ; that φ′ reads the developed relations of φ is germ independence at the vertex (T-bbs-futpast-converse, on T-bbs-vertex-germ-rigidity) ». Route [r] (planner): (1) at the vertex, ψ develops as h ∈ G_κ on the punctured regular part (vertex_reading); h preserves KLe, KLt (kle_smul_iff, klt_smul_iff), and h p₀ = p₀ (vertex_germ_rigidity applied to ψ⁻¹, so that the hypothesis Q(p) ≠ 0 ∨ ρ = 1 sits on the given φ: DEC-261 (b), (c), IsIso.symm), so a pair of parameters related through φ′ is related through φ, including the pairs with one end at the vertex (lineVal = p₀ on both sides); (2) at the other points y of the line near x, the centring translation of FutPastLine (trPH, futIn_lineNbhd) makes y a vertex, the composite germ develops as R′ h R⁻¹ (uniqueness of readings, kGroup_eq_of_eqOn), and rigidity at y gives h ∘ lineVal = lineVal′ ∘ ψ, so the line-clause pairs transfer too; (3) a curve of record from x read in φ′ is then read in φ near x, and the model equality I^±_U = e(ℍ^±) (FutPast, futIn_lineNbhd) gives I^±_U(x) ⊆ φ⁻¹(e(ℍ^±)); with image_subset, equality; DEC-255 (a)'s « some » and « every local model » readings agree at such x; (4) a Misner L has Q(p) > 0 (vertex_germ_rigidity_hypotheses), so CTCMisnerLineOpen's futIn_eq_empty_of_misner follows from DevData.comp_futPast_eq_empty_of_misner. Writes: a new strict file GX/BBS/FutPastConverse.lean; futIn_eq_empty_of_misner is proved there and removed from scaffold CTCMisnerLineOpen.lean (which then has no sorry left and is deleted, its root import with it). Not here: light-like lines with ρ ≠ 1 (T-bbs-futpast-converse, on T-bbs-vertex-germ-rigidity-lightlike), the openness of I^±_U at time-like line points (T-bbs-s6-timelike-causality). bbsprop:classising stays partial (light-like lines). Reading to take (definitional, DEC-213; for the master to record): « germ independence » of record is the equality of the developed relations KLe, KLt and of lineVal of two local models at x, on a neighbourhood of x, under the hypothesis on one of them; instance asked for: x on the line of e(𝔢(L)) for a time-like L, with φ the identity and φ′ the flip model of 𝔢(L⁻) (vertex_germ_rigidity_flip, IsSingLinePointVia.antipode), the two readings proved equal."
+evidence = "germ independence off parabolic lines (germ_independence; DEC-263 (a) amended by DEC-264); at kappa = -1 the converse of image_subset, futIn_ball_eq, Misner no future/no past for M curves of record (closes and removes CTCMisnerLineOpen); bbsprop:classising partial; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "120ae7c5"
 
 [[target]]
 id = "T-bbs-linktype-moved"
@@ -2909,13 +2911,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-bbs-link-determines", "T-bbs-classising-types"]
-evidence = "lean-gx/scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean, SCOPE (a): « the full type needs the converse of l.850–853 [...] and the invariance of LinkType under moved isomorphisms (IsIsoMoved), which no file states ». T-bbs-singular-lines-type-unique's evidence: « The invariance of LinkType under IsIsoMoved is a lemma of its own (types are SO₀(1,2)-invariants of the circle: degree, cone angle, sign), to be stated by this target ». In the strict library: the invariance for isomorphisms over the same p, GX.GammaLinkCircle.IsIso.hasType and IsIso.linkType_eq (HSClassification § 7, « Isomorphic circles have the same type »); the move itself, GX.GammaLinkCircle.moveBy and isIsoVia_moveBy (LinkDeterminesDescent), IsIsoMoved.region_eq (a move keeps the piece, LinkDeterminesTimelike), chirality_linkMove_pos_iff (every move keeps the chirality sign, LinkDetermines), IsMisnerOf.isIsoMoved, PositiveEvery's invariance of the cone angle and the sign under moves. Route [r] (planner): factor IsIsoMoved C C′ = ⟨G, G • p = p′, f, IsIsoVia⟩ as the move C ↦ moveBy C G followed by an IsIso over p′, so IsIso.linkType_eq reduces the claim to (moveBy C G).linkType = C.linkType; prove that by transporting the HasType witness (θ, E, D, f) along G: θ composed with the differential of G at p, the lifted holonomy conjugated in G̃ (its angle and the δ-power unchanged), the region clause by IsIsoMoved.region_eq, the sign clauses by chirality_linkMove_pos_iff, then HasType.unique. Writes: a new strict file GX/BBS/LinkTypeMoved.lean (GammaLinkCircle.IsIsoMoved.linkType_eq, and its form for IsIsoVia). No label (research). Instance asked for: a time-like circle and its image under a non-trivial boost B ∈ SO₀(1,2), B p ≠ p, both of type timelike b θ; and a light-like one of degree k ≥ 1. No reading needed: the statement is the one SCOPE (a) names."
+evidence = "IsIsoMoved.linkType_eq across the 13 link types (PairType.move); instances; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "c7dd5f54"
 
 [[target]]
 id = "T-bbs-singular-lines-type-semisimple"

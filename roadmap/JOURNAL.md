@@ -1590,3 +1590,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - readings settled as delegated DEC-263: germ independence of record; AdS geodesics as plane sections of the quadric
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-ads-loc-trans, T-bbs-futpast-converse-semisimple, T-bbs-linktype-moved
+
+## 2026-11-29 11:05 · wave of 3 · T-bbs-futpast-converse-semisimple, T-bbs-ads-loc-trans, T-bbs-linktype-moved
+- T-bbs-futpast-converse-semisimple: germ independence off parabolic light-like lines (DEC-263 (a) amended by DEC-264); at κ = −1 the converse of the local futures and Misner « no future, no past » for M's curves of record; scaffold CTCMisnerLineOpen closed and removed; bbsprop:classising partial; audit minor (fixed)
+- T-bbs-ads-loc-trans: KLe/KLt transitive near the diagonal for every κ < 0; two of SingularCausalityOpen's four sorrys closed; audit minor (fixed at graduation)
+- T-bbs-linktype-moved: a moved isomorphism preserves the link type (13 cases); audit minor (fixed)
+- delegated DEC-264; lean-gx: 136 strict files, scaffold 8 tagged sorrys in 6 files (was 11 in 7)
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 120ae7c5 8b5654af c7dd5f54 01faa386 (ledgers)
+- wall time: 10:29–11:05; agents in parallel: 3
+- next: T-bbs-ads-geodesics alone is ready: the planner first (rule 2), BBS focus (s6-timelike-causality, singular-lines-type-semisimple now unblocked; s6-cauchy-defs)
