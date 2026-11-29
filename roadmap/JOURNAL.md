@@ -1496,3 +1496,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, registers ✓; hub: only the known red (papers/bbs restate, /restate's), FAIL lines checked before push
 - commits: 9582067e cd2bd48a adebb686 1759af74
 - next: T-bbs-singular-ads-spacetime (now unblocked), T-bbs-positive-every; planner for the rest of the umbrella
+
+## 2026-11-29 07:50 · wave of 2 · T-bbs-positive-every, T-bbs-singular-ads-spacetime
+- T-bbs-positive-every: some-link ↔ every-link positivity, 𝔢(L) positive iff L, cone angle and regularity invariant at an apex; audit minor (an elliptic instance added)
+- T-bbs-singular-ads-spacetime: IsSingularKSpacetime (AdS at κ = −1) and the lifted-atlas e(Σ) for singular Σ; delegated DEC-252 fixes its four readings; partial on lift existence (« lifted ⇒ singular HS-surface » only), to be planned as a target; audit minor (fixed)
+- lean-gx: 117 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- next: planner — the lift-existence target, T-bbs-singular-lines (now unblocked), T-3p1-theorem-g refresh
