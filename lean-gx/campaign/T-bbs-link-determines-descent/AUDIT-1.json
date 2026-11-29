@@ -1,0 +1,41 @@
+{
+  "target": "T-bbs-link-determines-descent",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(none) colI_v1.tex l.850-853, converse « the HS-singular point determines the link », step (2) the descent (DEC-228 (b))",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No \\label, no ** mark, row reported partial: consistent. descent_of_reading takes one reading (G, psi, m) plus the injectivity of E s -> E'(psi s). It returns m = +-1 and a homeomorphism f : L ≃ₜ L' with f (E s) = E'(psi s) and IsIsoVia through G. That is the ruled conclusion of step (2). The 'one reading + injectivity' hypothesis is not literally weaker than 'two readings': as bare existentials the two are incomparable, which the closer discloses in SCOPE (b) and questions[0]. What the target is for is the converse in the readable cases, and that is delivered in a form at least as strong as the dispatch asked: either developing map onto instead of both, and de Sitter apices with any holonomy (trivial holonomy goes through exists_lift_onto_of_hol_eq_one and phi^-1) instead of only non-trivial holonomy. apex_reading_deSitter_inj and apex_reading_inj have exactly the hypotheses of the strict apex_reading_deSitter (LinkDetermines.lean:469) and apex_reading (HSApexDegree.lean:561), with the injectivity conjunct added to the conclusion. They are sound (kernel-checked, standard axioms) and strictly stronger. radial_const and radial_inj derive the injectivity from phi being injective on the regular set. Converse corollaries: isIsoMoved_of_germIso_of_deSitter and isIsoMoved_of_germIso_of_cases are proved, and the singular-HS iff forms rest on them. LinkDeterminesOpen.isIsoMoved_of_germIso now splits on the exact disjunction hc. The proved branch calls _of_cases, and the one remaining sorry is in the negative branch, tagged SORRY(T-bbs-link-determines), step (1) only. Instances: GX.nonempty_devData (HSSuspension.lean:1105) exists, so the ∀ Δ Δ' in exists_misner_descent are not vacuous. Instance (1) exhibits a genuine pair meeting the hypotheses of isIsoMoved_of_germIso_deSitter (GermIso, p, Bp ∈ dS², hol ≠ 1). Instance (2) is a consistency check whose GermIso hypothesis is never met, and it is presented as such."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/LinkDeterminesDescent.lean` exits 0 with no output. 0 sorry and no set_option or axiom in the file. Its only import is strict GX.BBS.LinkDetermines. #print axioms gives [propext, Classical.choice, Quot.sound] for exists_misner_descent, isIsoMoved_of_germIso_of_cases, descent_of_reading, isIsoMoved_of_germIso_of_deSitter, apex_reading_inj, apex_reading_deSitter_inj, the two SingularHSStructure iff forms, germIso_north_iff_of_degree and IsMisnerOf.not_germIso_of_descent. The probe was written under the campaign directory and has been deleted. LinkDeterminesOpen.lean typechecks under `lake env lean` with exactly one 'declaration uses sorry' warning, at :56 isIsoMoved_of_germIso. No lake build was run."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean:21-31 (SCOPE (a)) and :70 (sorry tag); scaffold/GXScaffold/BBS/LinkDeterminesDescent.lean:861; REPORT.json findings[0], labels[0].sorries[0]",
+      "what": "The prose says the proved cases include 'every time-like type': the developing map of a time-like apex lifts onto ℝP̃¹. No Lean lemma here or in the strict imports proves that. LinkType.degree is 0 for time-like types (HSApexDegree.lean:131), so exists_lift_onto_of_degree does not apply, and exists_lift_onto_of_hol_eq_one needs trivial holonomy. In Lean the sorry branch therefore still contains time-like pairs, and also de Sitter apices of degree 0 with non-trivial holonomy paired with a non-de-Sitter apex. The tag's gloss ('light-like apices of degree 0 ... and mixed pairs among them') describes the remaining case more narrowly than the Lean branch it guards. The mathematics is very likely right (an injective lift that commutes with an elliptic holonomy is onto), but it is unformalized and is stated as covered.",
+      "fix": "Either prove `exists_lift_onto_of_timelike` (a time-like apex gives a strictly monotone lift onto ℝ) and add it to the cases, or reword SCOPE (a), the docstring at :861, the sorry tag and the REPORT finding to say that time-like apices are covered only once their developing map is shown onto (unformalized), and that the remaining branch is 'neither developing map onto, not both de Sitter'."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/LinkDeterminesDescent.lean:37-42, :1128-1134 (exists_misner_descent docstring); REPORT.json instances[0]",
+      "what": "Instance (1) is a round trip. Its input is hmv : C.IsIsoMoved (C.moveBy B), built from isIsoVia_moveBy. germIso_north_of_isIsoMoved turns it into a GermIso, and isIsoMoved_of_germIso_deSitter turns that back into the same IsIsoMoved. So it witnesses only that the converse's hypotheses are satisfiable, not a new conclusion. The phrase 'turns ... back into IsIsoMoved' hints at this, but neither the docstring nor the REPORT says outright that the returned conclusion was already known.",
+      "fix": "Add one sentence to the exists_misner_descent docstring and to REPORT instances[0]: (1) is a round trip whose conclusion is its own input, and it certifies only the non-vacuity of the hypotheses of isIsoMoved_of_germIso_deSitter (GermIso, p, Bp ∈ dS², hol ≠ 1) on a genuine pair."
+    },
+    {
+      "severity": "minor",
+      "where": "REPORT.json labels[0].hypotheses[1]",
+      "what": "The REPORT calls the replacement of 'readings of φ and φ⁻¹' by 'one reading of φ plus injectivity' a weakened hypothesis. As hypotheses of descent_of_reading the two forms are incomparable: two bare readings do not imply the injectivity, as questions[0] itself concedes. What is weaker is the hypothesis of the end corollaries (a GermIso and one readable side). The reformulation is honest and disclosed. Only the 'weakened' tag on the descent lemma itself is imprecise.",
+      "fix": "Retag that row 'reformulated' with the note that the corollaries isIsoMoved_of_germIso_of_cases and _of_deSitter are stronger than the dispatch asked."
+    }
+  ],
+  "scope": "git status --short in lean-gx shows the closer's paths: the new LinkDeterminesDescent.lean, LinkDeterminesOpen.lean (edited, as the dispatch allows: one import switched, a case split, the sorry narrowed, SCOPE rewritten), one import line in GXScaffold.lean and the campaign directory. The SingularLinesType* files and the SingularLinesType import lines in GXScaffold.lean belong to T-bbs-singular-lines-type. The papers/*/certificate/restat* and roadmap/roadmap.toml diffs belong to other loops. No FutPast* or other strict file is touched.",
+  "docstring_contract": "Module docstring has title, provenance, the verbatim quote (l.850-853), main declarations, Hypothesis checklist and SCOPE (a)-(c), matching the strict GX/BBS modules. The checklist is true, except for the time-like coverage claim above."
+}

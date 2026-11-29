@@ -1,4 +1,4 @@
-import GX.BBS.LinkDetermines
+import GX.BBS.LinkDeterminesDescent
 
 /-!
 # BBS l.850–853, the open half: isomorphic apex germs give isomorphic links (`T-bbs-link-determines`)
@@ -18,18 +18,22 @@ apices with non-trivial holonomy, `apex_reading_deSitter`; for developing maps o
 
 ## SCOPE (disclosed)
 
-* **(a)** `GX.GammaLinkCircle.DevData.isIsoMoved_of_germIso` is a tagged `sorry`: two steps are
-  missing. (1) `G p = p′` for an HS-isomorphism of apex germs when neither reading applies: the
-  light-like apices of degree `0` (future/past cuspidal, extreme BTZ-like: the developed image is
-  an arc, the lifted radial segments of `𝔢(L′)` may leave every compact set of `L̃′`, and the
-  fixed-point argument of `apex_reading_deSitter` — `G p` is fixed by `ρ′ᵐ ≠ 1` on the side
-  `B(·, p′) ≥ 0` of `dS²` — has not been written for a light-like `p′`), and the apices of
-  different kinds (one developing map onto, the other not, not both de Sitter). (2) The descent: the reading `S′` of the punctured cone is
-  constant along the radial segments (`d′` is a local homeomorphism), so it descends to a map
-  `L → L′`; that it is a homeomorphism (`m = ±1`) follows from the reading of `φ⁻¹` once (1)
-  holds for it, and it is then an isomorphism through `G` (`IsIsoVia`) chart by chart. Neither is
-  formalized.
-* **(b)** The two iff statements below rest on (a).
+* **(a)** `GX.GammaLinkCircle.DevData.isIsoMoved_of_germIso` is proved
+  (`GX.BBS.LinkDeterminesDescent`, target `T-bbs-link-determines-descent`) whenever an
+  apex reading exists: both apices de Sitter (every holonomy), or one of the two developing maps
+  onto `ℝP̃¹` (every type of degree `≥ 1`, every trivial holonomy; time-like types have degree `0`
+  and are not shown onto, so they stay in the `sorry` branch below). The
+  descent, step (2), is proved in full there (`descent_of_reading`: `m = ±1` from the injectivity
+  of `φ` on the radial segments, the homeomorphism `L ≃ L′` and `IsIsoVia`). One tagged `sorry`
+  remains, step (1) only: `G p = p′` (the apex reading) when neither developing map is onto
+  `ℝP̃¹` and the apices are not both de Sitter — light-like apices of degree `0` (future/past
+  cuspidal, extreme BTZ-like: the developed image is an arc, the lifted radial segments of
+  `𝔢(L′)` may leave every compact set of `L̃′`, and the fixed-point argument of
+  `apex_reading_deSitter` has not been written for a light-like `p′`), and pairs of apices of
+  different kinds among them.
+* **(b)** The two iff statements below rest on (a) in that remaining case only; in the proved
+  cases they are `germIso_north_iff_of_deSitter`, `germIso_north_iff_of_degree` and their
+  singular forms in `GX.BBS.LinkDeterminesDescent`, sorry-free.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -48,13 +52,23 @@ variable {L L' : Type} [TopologicalSpace L] [TopologicalSpace L'] {C : GammaLink
   {C' : GammaLinkCircle L'}
 
 /-- **The converse: isomorphic germs at the apices give links isomorphic through a move**
-(l.850–853, the direction « the HS-singular point determines the link »). Stated in full; see
-SCOPE (a). -/
+(l.850–853, the direction « the HS-singular point determines the link »). Stated in full; proved
+except for apices with no apex reading, see SCOPE (a). -/
 theorem GammaLinkCircle.DevData.isIsoMoved_of_germIso (Δ : C.DevData) (Δ' : C'.DevData)
     (h : haveI := C.nonempty; haveI := C'.nonempty
       Δ.suspStructure.GermIso (BiSusp.north L) Δ'.suspStructure (BiSusp.north L')) :
     C.IsIsoMoved C' := by
-  sorry -- SORRY(T-bbs-link-determines): (1) G p = p' is not proved for light-like apices of degree 0 nor for apices of different kinds (apex_reading needs D' onto, apex_reading_deSitter needs p, p' in dS^2 and nontrivial holonomy); (2) the descent of the radial reading S' to a homeomorphism L ≃ L' (m = ±1, via the reading of φ⁻¹) and its IsIsoVia property are not formalized
+  haveI := C.nonempty
+  haveI := C'.nonempty
+  by_cases hc : (C.pt ∈ HS.piece 2 .deSitter ∧ C'.pt ∈ HS.piece 2 .deSitter) ∨
+      (∃ (θ' : TpHS C'.pt ≃ₗ[ℝ] ℂ) (D₀ : ℝ → ℝ), Continuous D₀ ∧
+        (∀ s, linkCover C'.pt θ' (D₀ s) = Δ'.d s) ∧ (StrictMono D₀ ∨ StrictAnti D₀) ∧
+        range D₀ = univ) ∨
+      (∃ (θ : TpHS C.pt ≃ₗ[ℝ] ℂ) (D₀ : ℝ → ℝ), Continuous D₀ ∧
+        (∀ s, linkCover C.pt θ (D₀ s) = Δ.d s) ∧ (StrictMono D₀ ∨ StrictAnti D₀) ∧
+        range D₀ = univ)
+  · exact Δ.isIsoMoved_of_germIso_of_cases Δ' h hc
+  · sorry -- SORRY(T-bbs-link-determines): step (1) only, G p = p' (the apex reading) when neither developing map lifts onto the universal cover of RP^1 and the apices are not both de Sitter (light-like apices of degree 0: cuspidal, extreme BTZ-like; time-like apices, whose developing maps are not shown onto; de Sitter apices of degree 0 with non-trivial holonomy paired with a non-de-Sitter apex); the descent (2) is proved (LinkDeterminesDescent.descent_of_reading)
 
 /-- **The link determines the HS-singularity** (l.850–853, DEC-228 (b)), on the suspensions:
 the apices `p̄` of `𝔢(L)` and `p̄′` of `𝔢(L′)` have HS-isomorphic germs iff `L` and `L′` are
