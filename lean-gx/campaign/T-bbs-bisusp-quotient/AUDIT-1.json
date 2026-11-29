@@ -1,0 +1,48 @@
+{
+ "target": "T-bbs-bisusp-quotient",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsdef:singular_hs_surface_oriented_surface",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked (plain `label` at docstring l.11), status partial: correct, because the theorem carries an atlas hypothesis that is disclosed in SCOPE (a) and in REPORT hypotheses ('strengthened'). (1) Truth and generality: GX.LinkAtlas.homeomorph (A.Quot ≃ₜ BiSusp L, every Δ, every pole-bounded atlas) and homeomorphOfRelCompact (Δ-free) typecheck, and their axioms are standard. IsPoleBounded (on the chart's source, ‖[W]‖ ≥ m > 0 and ‖W‖ ≤ M for the canonical lift) is exactly what makes the quotient topology at ±p the cone topology (continuous_cone_symm_ePiece). It is the right chart-wise generality. exists_isRelCompact (indexed by L: chartAt restricted to the interior of a compact neighbourhood) and the regular one-chart instance (regular_isRelCompact, regularQuotHomeomorph, regularSuspHomeomorph) make it non-vacuous. (2) Gluing: Rep = Σ i, ePiece p (φ_i).target, so the pieces are 𝔢(φ_i(U_i)) = ⋃_{v ∈ φ_i(U_i)} suspSeg p v with the subspace topology of HS², and the quotient topology is taken. toGlue sends a regular q to GXGlue.mk (φ_i, φ_i⁻¹[q], q) in the strict GX.GXGlue at G = Γ_p, X = ℓ(p), Y = HS² ∖ {±p}, π = dirProj (mem_piece_dirProj_iff: Y_U = 𝔢(U) ∖ {±p}). By GXGlue.setoid / mk_eq_mk_iff, q ∈ 𝔢(U_i) and q' ∈ 𝔢(U_j) are identified iff they sit over the same σ ∈ U_i ∩ U_j and q' = g q with φ_j = g φ_i near σ. That is l.649–651 read germ-wise (DEC-250 (c)). It sends p to inr true and −p to inr false in every piece, so ±p are identified across all pieces (l.652). Faithful. (4) Under a ruling that « the atlas (U_i) » means a pole-bounded (or relatively compact) atlas, DEC-225 (d) would be proved in full, and with DEC-216 and DEC-225 (a)–(c) already closed (SuspIndependence) the row could be marked once this module graduates to strict GX. Anchors: GX.IsSingularHSSurface (with GX.SingularHSStructure.IsIso), GX.GammaLinkCircle.suspHomeomorph, GX.GammaLinkCircle.DevData.exists_isIso / GX.isSingularHSSurface_iff_forall_devData (independence of Δ), GX.LinkAtlas.homeomorph and GX.LinkAtlas.homeomorphOfRelCompact with GX.LinkAtlas.cone_homeomorph_qmk, homeomorph_qmk_pt, homeomorph_qmk_neg_pt, and GX.LinkAtlas.exists_isRelCompact. The mark's docstring must state the DEC. Caveat for that ruling: the paper's own word at l.640 is « open domains », and an atlas of connected charts is pole-bounded but not covered by IsRelCompact (see finding 2). A ruling « domains = connected charts » would need one more lemma, IsPoleBounded for a chart with finitely many components, before the mark is Lean ≥ paper."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/BiSuspQuotient.lean: exit 0, no output. grep finds no sorry/admit/axiom/set_option tokens (only the docstring words '0 `sorry`'). #print axioms on 26 declarations (homeomorph, homeomorphOfRelCompact, homeomorph_qmk(_pt,_neg_pt), cone_homeomorph_qmk, exists_isRelCompact, regular_isRelCompact, regularQuotHomeomorph, regularSuspHomeomorph, isPoleBounded_of_isCompact, cone_mem_suspAtlas, glueHomeomorph, cone_glueHomeomorph, continuous_cone_symm_ePiece, BiSusp.exists_tube, eventually_arcAngle_lt, eventually_lt_arcAngle, canLift_smul, cone_smul, cone_symm_smul, mem_piece_dirProj_iff, compactSpace, toSusp_ofSusp, ofSusp_toSusp, IsDevChartAt.unique) all give [propext, Classical.choice, Quot.sound]. The probe was a copy of the file under the campaign directory and has been deleted. No lake build run (per dispatch). Imports: strict GX.BBS.KappaSuspension and GX.BBS.SuspIndependence only."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "REPORT.json labels[0].findings[1]; BiSuspQuotient.lean:76-84 (SCOPE (b))",
+   "what": "Finding 1 is argued, not formalized, and it is plausible. With c = B_k on arcs K_k, c is a chart of the maximal atlas, and y_k ∈ 𝔢(c(U)) is glued to B_k⁻¹ y_k. Choose j_k with ε_k B_k⁻¹ j_k → e₊. Then y_k → p in one piece while the glued points tend to the regular point [p + e₊] of the identity piece. qmk is continuous, so the sequence has two distinct limits and the quotient is not Hausdorff. But it is attributed to the paper too strongly. The failure needs a chart with infinitely many components. For a chart whose source is connected (an arc, or all of L), the element g of IsDevChartAt is locally constant (IsDevChartAt.unique), so it is constant on the bounded interval E⁻¹(arc) component. Then W = g·w with w continuous on that interval's compact closure, which makes the chart pole-bounded. The same holds for finitely many components. The paper's l.640 calls the U_i « open domains », and in the usual sense (connected open sets) that already excludes the counterexample. So the dependence on the atlas comes from the hub's maximal-atlas reading of LinkAtlas, not from the printed text. « Imprecise » is defensible only as « 'domain' is not defined ». As worded, « 'topologically a sphere' (l.780) needs such atlases excluded » reads to the author as a gap in the paper. The parallel finding for e(Σ) (findings[2]) has the same issue.",
+   "fix": "Reword findings[1] (and [2]) as a scope note of the hub reading: over the maximal-atlas generality of GX.LinkAtlas the vertex topology depends on the atlas, while for the paper's « open domains » read as connected charts (finitely many components) the argument above shows every chart is pole-bounded. Optionally prove IsPoleBounded for charts with preconnected source (or finitely many components), so that a ruling 'U_i are domains' is Lean ≥ paper without IsRelCompact. Put the question to the master as « pole-bounded / relatively compact / connected charts »."
+  },
+  {
+   "severity": "minor",
+   "where": "BiSuspQuotient.lean:67 (checklist row 'HS-isomorphic through suspAtlas Δ'), :1045-1047",
+   "what": "HS-isomorphism of A.Quot with 𝔢(L) is shown only in charts. cone_homeomorph_qmk proves that the cone chart over φ_i reads the homeomorphism as the identity on 𝔢(U_i) ∖ {±p}. A.Quot is given no HS / SingularHSStructure, and no IsIso statement is proved. The docstring's « hence every chart of suspAtlas Δ reads it as an element of Γ_p near every point » is an inference that is not stated as a lemma. Mathematically adequate, since the quotient's HS-coordinates are by definition its piece coordinates, but the ✓ overstates what is formal.",
+   "fix": "Change the ✓ to say 'in charts (cone_homeomorph_qmk)', or add the composed statement with suspAtlas_eventually_eq_smul as a lemma."
+  },
+  {
+   "severity": "minor",
+   "where": "BiSuspQuotient.lean:63 (checklist)",
+   "what": "The atlas row is marked '⚠ reading'. The docstring contract (lean-causal kb/0006) uses '⚠ strengthened' for an added hypothesis, and the REPORT already says 'strengthened'. The quote range l.649–652 also ends a line early (« by p » is l.653). Cosmetic.",
+   "fix": "Write '⚠ strengthened (pole-bounded / relatively compact atlas)' in the checklist."
+  }
+ ],
+ "scope_check": "git status --short: the closer's paths are lean-gx/scaffold/GXScaffold/BBS/BiSuspQuotient.lean (new), lean-gx/campaign/T-bbs-bisusp-quotient/ and one import line in lean-gx/scaffold/GXScaffold.lean. The other two added import lines (LinkDetermines, LinkDeterminesOpen) belong to T-bbs-link-determines. No strict GX file is modified, and KappaVertex*.lean / LinkDetermines*.lean are untouched by this target. The remaining modified files (papers/*/certificate/restatements.toml, RESTATED.md, restate CHECK files, roadmap/roadmap.toml) belong to the /restate loop and the team's bookkeeping, not to this closer. No scope violation.",
+ "answers": {
+  "q1_pole_bounded": "True, the right chart-wise generality, and non-vacuous through exists_isRelCompact and the regular instance. A connected-chart atlas is also pole-bounded (argued in finding 1) but that is not proved.",
+  "q2_gluing": "Faithful: pieces 𝔢(φ_i(U_i)), relation through strict GX.GXGlue (germ-wise, DEC-250 (c)), ±p identified across pieces, quotient topology.",
+  "q3_finding1": "Plausible as mathematics. « Imprecise » overstates the paper's share, since « open domains » (l.640) excludes charts with infinitely many components. The finding should be reworded as a note on the hub's reading.",
+  "q4_markable": "Yes, under a pole-bounded / relatively compact ruling, after graduation to strict, with the anchors listed in labels[0].notes. Under a 'connected domains' ruling, one further lemma is needed.",
+  "q5_build": "0 sorry, standard axioms, no set_option, -DwarningAsError=true passes.",
+  "q6_scope": "Clean."
+ }
+}
