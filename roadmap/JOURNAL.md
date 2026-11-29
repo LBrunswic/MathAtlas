@@ -1508,3 +1508,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - ready (lean-gx): T-bbs-singular-lines (narrowed), T-bbs-lift-existence (new; unblocks bbsdef:singular_ads_spacetime_manifold), T-3p1-theorem-g-ends (new: the positivity bridge to FunnelGTilde and the C₋ ends), T-bbs-link-determines-descent (new: step 2 of the converse)
 - planned: T-bbs-singular-lines-type, T-bbs-link-determines-converse (the light-like degree-0 case, no route yet); T-3p1-theorem-g rewritten on the current library (waits on G0, wave W4)
 - next: singular-lines, lift-existence, theorem-g-ends
+
+## 2026-11-29 09:50 · wave of 3 · T-bbs-lift-existence, T-bbs-singular-lines, T-3p1-theorem-g-ends
+- T-bbs-lift-existence: lifts exist for every paracompact singular HS-surface; bbsdef:singular_ads_spacetime_manifold marked under DEC-253 (a); audit minor (fixed)
+- T-bbs-singular-lines: the translation R_μ along a line; bbsdef:singline (germ reading, DEC-253 (b)) and bbsrem:singular_ads_manifold_cone (DEC-234 (c)) marked; audit minor (fixed)
+- T-3p1-theorem-g-ends: TheoremGData and G's three end rows over (N); elliptic read as DEC-253 (c); scaffold (imports the reserved 3+1 modules); audit minor (fixed)
+- delegated DEC-253: paracompact local models, the germ reading of singline, the wide elliptic reading of G
+- lean-gx: 119 strict files; scaffold 5 tagged sorrys
+- gates: lean-gx ✓, roadmap ✓, registers ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 80d85709 8fc8851f 5bd7231d (+ ledgers)
+- next: T-bbs-link-determines-descent (ready), T-bbs-singular-lines-type (now unblocked), T-bbs-futpast; planner
