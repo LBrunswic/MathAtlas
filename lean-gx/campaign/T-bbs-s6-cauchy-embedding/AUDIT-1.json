@@ -1,0 +1,51 @@
+{
+  "target": "T-bbs-s6-cauchy-embedding",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:isometric_embedding_cauchy_embedding",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "IsIsometricEmbedding is an OpenPartialHomeomorph with source univ, its map equal to i, and A.IsIso B along it. That is DEC-273 (b)'s open embedding with IsIso: isIsometricEmbedding_iff proves the equivalence for M nonempty, and for M empty both sides hold trivially. GX's IsIso matches the singular sets and reads as an element of G_kappa near every regular point. That is an isometry of the regular parts, and the time orientation is kept because KLe and KLt are G_kappa-invariant. IsCauchyEmbeddingFor = IsIsometricEmbedding ∧ A.IsCauchySurfaceFor C S ∧ B.IsCauchySurfaceFor D (i '' S), as DEC-273 (b) says. Allowing every kappa is a weakening (DEC-214). IsIso.isEMorphismOn is genuine: it proves continuousOn, open images, map_le and map_lt for every V ⊆ source and U ⊇ ψ(V), and the locally clause on V = source (injOn, with the relations of V' and ψ(V') shown equal both ways). Its hypotheses are only that C and D extend the precausalities. isCauchyEmbedding then gives lean-causal's Causal.IsCauchyEmbedding under global hyperbolicity. Instance: the identity of the flat sheet marked by t = 0 is a Cauchy embedding, and also a lean-causal one. Non-instance: the same slice with (1, 0) added. The mark is deserved."
+    },
+    {
+      "label": "bbsrem:cauchy_embedding_image_cauchy",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked and partial, which is correct. The theorems add T2Space N and D.IsCausal for the met-exactly-once clause (isCauchySurface_image, via lean-causal's IsEMorphism.isCauchySurface_image). For the definition of record they also add that i '' S₂ is closed and D-acausal (isCauchySurfaceFor_image). The _of_curvesExtend variant replaces acausality by CausallyArcConnected and CurvesExtend, and _of_isCompact replaces closedness by S₂ compact. Each addition is disclosed in the checklist (⚠ strengthened), in SCOPE (a) and in the REPORT. The transport lemmas are genuine and carry no extra hypotheses beyond T ⊆ ψ.source: achronal-in-U, locally achronal, edgeless, C¹ space-like (through kPolar_fderiv_eq_zero and the G_kappa invariance of kMetric), and space-like surface given a closed image. of_isCauchySurfaceFor formalizes 'without reference to the selected S' under the same hypotheses plus a closed image. The sheet instance (sheetStructure_cauchy_embedding_image_instance) shows the added hypotheses jointly satisfiable, so the theorems are not vacuous."
+    },
+    {
+      "label": "bbsdef:maximal_cauchy_embedding_singular",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "IsMaximalFor P A C S: every Cauchy embedding into a member (N, B, D) of P, with N in the universe of M, is surjective. This is DEC-273 (b) (c). The universe restriction is disclosed. surjective_iff proves 'onto, i.e. an isometric homeomorphism' in both directions. particleTargets = IsSingularAdSSpacetime ∧ IsParticleStructure is the class the planner's evidence (c) names and the one DEC-273 (b) calls 'the § 6 class at κ = −1'. IsMaximalFor.mono records how it relates to other classes. Since this is a definition, the absence of a maximal instance is acceptable, and SCOPE (b) discloses it: a maximal instance needs bbsprop:extension1. Non-vacuity holds for the kappa-generic IsMaximalFor: at kappa = 0 the sheet identity satisfies its antecedent (a Cauchy embedding into a member of any class containing the sheet). It is NOT shown for the printed class IsMaximalCauchy. adsCoverStructure_particleTargets is a genuine member (ũAdS₃ with empty singular set: a T2, globally homeomorphic-to-ℝ³ chart, and the particle clause is vacuous on ∅), but ũAdS₃ is not globally hyperbolic, so no Cauchy embedding into it exists. The library has no kappa = −1 Cauchy surface of record, so the antecedent of IsMaximalCauchy is not shown satisfiable (minor finding 1). The docstrings also misdescribe the class as 'only massive particles' (minor finding 2). Neither affects the mark under DEC-273 (b)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "I ran `taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CauchyEmbedding.lean` from lean-gx/. It exited 0 with no output. The single grep hit for 'sorry' is the docstring's '0 `sorry`'. The file sets no option. #print axioms on 31 declarations (every label decl, the instances and the main transport lemmas), via a probe copied under the campaign directory and deleted afterwards, gives [propext, Classical.choice, Quot.sound] for each. The imports are GX.BBS.CauchySurface, FutPastLine, ParticleStructure and AdSCoverCausality, all strict GX. There is no Causal.* import, so DEC-33 is respected. Name clashes: none in GX/, the scaffold (including ClosureAchronal.lean and AdSConjugate.lean) or lean-causal. Causal.IsIsometricEmbedding (Flat/FlatSpacetime) lives in another namespace. git status in the closer's area shows only the new file, the campaign directory and the three-line import block in GXScaffold.lean, which the three closers share; this closer's line is `import GXScaffold.BBS.CauchyEmbedding`."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/CauchyEmbedding.lean:96-100 (SCOPE (b)); REPORT.json instances[3]",
+      "what": "SCOPE (b) and the REPORT do not show that the antecedent of the printed-class maximality (IsMaximalCauchy) is satisfiable, and they do not say so. The REPORT lists adsCoverStructure_particleTargets as the instance of the printed class. That membership is genuine, but ũAdS₃ admits no Cauchy surface (it is not globally hyperbolic), so it witnesses no Cauchy embedding into the class. No kappa = −1 IsCauchySurfaceFor instance exists in the library. If that notion were unsatisfiable at kappa = −1, IsMaximalCauchy would hold for every (A, C, S). Non-vacuity is shown only for the kappa-generic IsMaximalFor, through the kappa = 0 sheet.",
+      "fix": "Add to SCOPE (b): 'no Cauchy embedding into a member of particleTargets is exhibited (ũAdS₃ is not globally hyperbolic; the library has no κ = −1 Cauchy surface of record); non-vacuity of the antecedent is shown at κ = 0 only.' Better, when a kappa = −1 GH instance lands (for example an AdS slab or domain of dependence), add the identity Cauchy embedding into it as the instance."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/CauchyEmbedding.lean:31-32, 666-669, 689-691",
+      "what": "The module docstring ('a singular AdS spacetime with only massive particles'), the particleTargets docstring ('only massive particles and no interaction, IsParticleStructure') and the isMaximalCauchy_iff docstring ('with only massive particles') describe the class as massive. particleTargets uses IsParticleStructure, which has no cone-angle condition. By DEC-259 (b), the massive class is IsMassiveParticleStructure. The class is therefore wider than the docstrings say, and the resulting maximality is stronger than maximality for massive targets. The checklist row for l.2651 does not record this relation.",
+      "fix": "Say 'with particles (IsParticleStructure, no cone-angle condition; DEC-259 (b))' in the three docstrings. Add to the checklist that maximality for this class implies maximality for the massive class (IsMaximalFor.mono, since IsMassiveParticleStructure ⇒ IsParticleStructure), and that the literal 'into a singular AdS spacetime' class (IsSingularAdSSpacetime alone) is wider still."
+    },
+    {
+      "severity": "minor",
+      "where": "REPORT.json labels[1].findings[0]; SCOPE (a), CauchyEmbedding.lean:90-95",
+      "what": "The finding is correct: the paper's argument proves only that every inextendible causal curve meets i(S') exactly once, and closedness and acausality of i(S') are not argued. It does not say that in the smooth Lorentzian setting both are standard consequences of that clause. A set met exactly once by every inextendible causal curve is acausal once causal curves extend (the finding notes this), and it is a closed achronal topological hypersurface (O'Neill, Lemma 14.29). An author could read 'closedness follows if S' is compact' as a gap in the paper rather than an omitted standard step that the abstract setting does not supply.",
+      "fix": "Add a sentence: 'in the smooth Lorentzian setting, closedness and acausality follow from the met-exactly-once clause by standard arguments (O'Neill 14.29); they are hypotheses here only because the abstract Causality of record does not supply them.' The classification 'imprecise, not refuted' stays."
+    }
+  ]
+}
