@@ -1608,3 +1608,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - refined: futpast-converse and singular-lines-type-unique now on -vertex-germ-rigidity-all; s6-cauchy-defs, s6-closure-lemma (needs the particle predicates stated), s6-stable (the gluing proves openness itself)
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-singular-lines-type-semisimple, T-bbs-s6-timelike-causality, T-bbs-ads-geodesics
+
+## 2026-11-29 12:05 · wave of 3 · T-bbs-singular-lines-type-semisimple, T-bbs-ads-geodesics, T-bbs-s6-timelike-causality
+- T-bbs-singular-lines-type-semisimple: the descent of vertex readings to circles; the type of a singular line (antipodal class) unique and constant at points with a semisimple link (DEC-266 (d)); SingularLinesTypeOpen narrowed to Q(p′) = 0, ρ′ ≠ 1; audit minor (fixed)
+- T-bbs-ads-geodesics: geodesics and totally geodesic planes as plane sections, their trichotomies, c₊, lifts to ũAdS (DEC-266 (a)–(c)); finding l.415–419 imprecise as printed; audit minor (fixed)
+- T-bbs-s6-timelike-causality: the strict § 6 Causality at κ = −1 (DEC-265); ℍ± open for every p (HSFutPast SCOPE (b) first clause closed); SingularCausalityOpen narrowed to κ ≠ −1; audit minor (fixed)
+- delegated DEC-265, DEC-266; lean-gx: 139 strict files, scaffold 8 tagged sorrys in 6 files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 6d64b0ee 7430e283 cc18e5bc 12406e5f (ledgers)
+- wall time: 11:16–12:05; agents in parallel: 3
+- next: T-bbs-vertex-germ-rigidity-all (ready); then the planner (s6-cauchy-defs, s6-closure-lemma with the particle predicates, s6-stable, ads-btz-lines, futpast-converse and singular-lines-type-unique on -rigidity-all)
