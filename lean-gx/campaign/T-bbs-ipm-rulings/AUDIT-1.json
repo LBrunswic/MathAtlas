@@ -1,0 +1,46 @@
+{
+  "target": "T-bbs-ipm-rulings",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:lies_denote_respectively_set",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "l.820-821 is a definition at p in dS2. DEC-218 (a) rules that both domains are defined, the time-like one of record and the causal one beside it. The Lean defines GX.dsFutureDirs/dsPastDirs (strict, time-like) and the new GX.dsFutureCausalDirs/dsPastCausalDirs, and proves I_c = closure I_tau at dS2 (closure_dsFutureDirs/_dsPastDirs) and at every p (iPlusC_eq_closure_iPlus, iMinusC_eq_closure_iMinus). The light-like i+-_c (the closures {B<=0}, {B>=0}) is a definitional extension. It is the one the target title asks for (\"with i+-_c = closure of i+-\"), so it falls under the delegation's « definitional choices are free », and it is disclosed in SCOPE (a). The mark does not depend on it, because the label and l.877 only concern p in dS2. l.877 in the ruled form: IsLiftedDev.misner_causal takes exactly the Misner-case hypotheses (hS is the third disjunct of the strict spacelike_degree_zero), and spacelike_degree_zero_ruled restates the whole trichotomy l.870-879 with no added hypothesis. Lean >= paper under DEC-218 (a). Instance GX.exists_misner_causal holds at every p in dS2, and dS2 is nonempty (HS.piece_nonempty)."
+    },
+    {
+      "label": "bbsdef:lies_domain_respectively_set",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Re-anchored under DEC-218 (b) on GX.iPlusR/iMinusR. These are the printed lightDomain arcs with the tangent directions removed on the dS2 side: i- minus T at boundary H2+ and i+ minus T at boundary H2-, exactly DEC-218 (b)'s smallest correction. The bridge lemmas are kernel-checked and true as stated. iMinusR_of_bdPlus and iPlusR_of_bdMinus give the printed arc minus T. iPlusR_eq_iPlus and iMinusR_eq_iMinus give equality off the side in question. iPlusR_eq_interior and iMinusR_eq_interior give the interior of the printed arc at every p. iPlusC_eq_closure_iPlusR gives closure. The explicit forms {B<0} and {B>0} are also proved. l.835-836 holds at every light-like p (components_compl_tangentDirs_R) and l.840 at every p (frontier_iPlusR_union_frontier_iMinusR). Gamma_p-invariance is proved (smul_mem_iPlusR_iff). The printed literal form and its refutations stay in strict GX/BBS/IPm.lean (not_isOpen_iMinus_of_bdPlus, components_compl_tangentDirs_ne_of_*). Non-vacuity: iMinusLR_regular_ne shows that the correction changes i-(L) for the regular link at boundary H2+, and that piece is nonempty."
+    },
+    {
+      "label": "bbsdef:circle_developing_map_preimages",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "l.843-845 with the corrected arcs, at every p. The universal lemmas IsDevAlong.isOpen_preimage_iPlusR/_iMinusR hold for every continuous E and every d with C.IsDevAlong E d, which is more general than the paper's covering. deck_iPlusR/_iMinusR hold for every phi with E o phi = E, with no homeomorphism required. image_preimage_iPlusR/_iMinusR give the projection onto i+-_R(L). devPreimagesR is only an existential assembly, but the universal forms carry the claim. Instance isOpen_preimage_iMinusR_regular is a real witness: at boundary H2+, for one developing map, the preimage of the corrected arc is open and that of the printed arc is not. The mark rests on one reading that DEC-218 does not name: « open domain » means « open set ». The reading is disclosed (SCOPE (c), REPORT question) and is the one strict IPm.lean SCOPE (c) already took, which the curation accepted. The curation row was blocked only on OQ-116 (b). The connected reading is refuted by strict not_isPreconnected_preimage_iPlus_regular, even with the time-like arc of record. Open is therefore the strongest true form, so the reading neither weakens a true claim nor adds a hypothesis. See minor finding 1 on recording it."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/IPmRulings.lean` exits 0 with no output. No `set_option` and no `sorry` in the file, and the only import is GX.BBS.HSAntipodal (strict). I wrote a probe under the campaign directory and ran `#print axioms` on 77 declarations: every decl and extra_decl of the REPORT, plus the instances and the circle bridge lemmas. All 77 report [propext, Classical.choice, Quot.sound]. The probe was then deleted. Per the dispatch, no lake build was run."
+  },
+  "scope": "git status: the closer's footprint is lean-gx/scaffold/GXScaffold/BBS/IPmRulings.lean (new), the one import line `import GXScaffold.BBS.IPmRulings` in lean-gx/scaffold/GXScaffold.lean (the whole diff of that file), and lean-gx/campaign/T-bbs-ipm-rulings/. GXScaffold/BBS/HSFutPast.lean belongs to T-bbs-hs-futpast. The roadmap.toml status flips and the restatements.toml/RESTATED.md changes across papers predate this audit and are loop-level (master, /restate), not the closer's. No KappaModel*/HSFutPast* file was touched by this target.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/IPmRulings.lean:95-97 (SCOPE (c)); REPORT.json labels[2].questions",
+      "what": "The mark on bbsdef:circle_developing_map_preimages rests on reading « open domain » (l.844) as « open set ». DEC-218 does not name this reading, and the dispatch asks that a mark state the DEC it rests on. The reading is disclosed and was already accepted with strict IPm.lean SCOPE (c), and the alternative (connected) is refuted. So it is the strongest true form, not a weakening, but it is still unrecorded as a ruling.",
+      "fix": "At graduation, the master records the reading as a delegated DEC row (DEC-213 grounds: the connected reading is refuted by GX.not_isPreconnected_preimage_iPlus_regular). Alternatively, the curation notes for the row say explicitly that the mark rests on IPm.lean SCOPE (c). No Lean change is needed."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/IPmRulings.lean:90-91 (SCOPE (a)); REPORT.json labels[0].questions",
+      "what": "SCOPE (a) and the REPORT attribute « i+-_c = closure i+- » to DEC-218 (a). The DEC-218 row in registers/DECISIONS.md says only that the time-like I+-_tau and the causal I+-_c are both defined. The closure identity and the light-like analogues come from the target's title in roadmap/roadmap.toml, not from the DEC. The definition itself is within the delegation, and the marks do not depend on it.",
+      "fix": "Reword SCOPE (a) to say: « the target (T-bbs-ipm-rulings) asks for i+-_c = closure i+-; definitional choice under the delegation (DEC-213), not part of DEC-218's text »."
+    }
+  ]
+}
