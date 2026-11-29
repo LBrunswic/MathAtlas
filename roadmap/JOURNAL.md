@@ -1475,3 +1475,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - new: T-bbs-kappa-suspension-vertex (the vertex for compact Σ; the « only if » of « a manifold only when Σ ≅ S² » a named cited input)
 - T-bbs-bisusp-quotient, -singular-ads-spacetime, -singular-lines wait on the suspension pieces
 - next: the three ready closers
+
+## 2026-11-29 05:20 · wave of 3 · T-bbs-holonomy-bridge, T-bbs-kappa-suspension, T-bbs-p-p-so12
+- T-bbs-holonomy-bridge: IsPositiveGlue, the paper's positivity (DEC-232); hs_surface_interaction_singular_line, cheminsing, previous_section_observed_only marked; cuttachyon2's printed past clause refuted (for /restate), partial; audit minor (fixed)
+- T-bbs-kappa-suspension: the general gluing GXGlue (germ-wise, maximal atlas) and e*(Σ); e*(HS^d) ≅ E_κ(p₀) ∖ p₀; audit minor (two finding wordings: Hausdorffness is asserted at l.654–655, not used; the printed relation needs single-element chart changes, available for paracompact Σ — recorded in DEC-250 (c))
+- T-bbs-p-p-so12: bbsrem:p_p in SO(1,2) for every space-like circle, marked under DEC-228 (a); audit clean
+- delegated DEC-250: the link reading of surgery singularities, IsPositiveGlue of record, the germ-wise gluing
+- all three graduated (lean-gx 112 strict files)
+- gates: lean-gx ✓, roadmap ✓, registers ✓; hub: only the known red (papers/bbs restate register, /restate's)
+- commits: 97d074a6 01be045c 6b4404d7 f1a52323
+- next: T-bbs-kappa-suspension-vertex, T-bbs-bisusp-quotient (both now unblocked; planner)
