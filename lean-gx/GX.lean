@@ -149,5 +149,8 @@ import GX.BBS.LinkDeterminesOpen
 import GX.BBS.InteractionClause
 import GX.BBS.GHNonGH
 import GX.BBS.PushOffLocal
+import GX.BBS.PushOff
+import GX.BBS.StableClass
+import GX.BBS.AdSCoverCausality
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

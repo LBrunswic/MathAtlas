@@ -1,0 +1,90 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-pushoff",
+  "files": [
+    "scaffold/GXScaffold/BBS/PushOff.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "(none: research target, papers/bbs/NOTES-3+1.md N15 § 1; source colI_v1.tex l.2441-2444)",
+      "tex_lines": [
+        2441,
+        2444
+      ],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.SingularChartStructure.pushOff",
+        "GX.SingularChartStructure.pushOff_iff",
+        "GX.SingularChartStructure.adsParticleCausality_lt_iff_regOpens",
+        "GX.SingularChartStructure.IsParticleStructure.exists_isPushNbhd",
+        "GX.SingularChartStructure.IsParticleStructure.exists_notMem_sing",
+        "GX.SingularChartStructure.IsParticleStructure.exists_regJoin_of_isCurve",
+        "GX.SingularChartStructure.IsParticleStructure.exists_regJoin_of_transGen",
+        "GX.GammaLinkCircle.DevData.exists_pushOff_global",
+        "GX.exists_pushOff_instances_global"
+      ],
+      "hypotheses": [
+        {
+          "paper": "any time-like curve for g_1 (l.2443)",
+          "here": "generalised",
+          "note": "any finite chain of time-like curves of record inside U, i.e. (A.adsParticleCausality hA).lt U a b; single curves included"
+        },
+        {
+          "paper": "only massive particles, no interaction (l.2276-2277)",
+          "here": "kept, generalised",
+          "note": "A.IsParticleStructure, every cone angle (no theta < 2 pi); no interaction is a theorem of it"
+        },
+        {
+          "paper": "slightly perturbed",
+          "here": "read",
+          "note": "the new curve lies in the given open U, for every open U; uniform closeness to the given curve not stated"
+        },
+        {
+          "paper": "for g_1 ... for g' (metrics)",
+          "here": "read",
+          "note": "no metric in the kappa-layer (DEC-262 (b)); both curves are time-like curves of record of A"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "The statement of record of DEC-272 (b) is proved in full, for every open U and every cone angle: two regular points a, b with a <<_U b for the § 6 Causality are joined by one future time-like curve of record inside U meeting no singular point. It is l.2442-2444's « slightly perturbed ... avoiding the singular lines » in the curve-of-record reading.",
+        "For regular ends the two readings of « a << b in M* » agree. One is a single regular curve, the other the chain relation inside U ∩ regOpens (adsParticleCausality_lt_iff_regOpens). So IsAchronalIn A.regOpens may consume either.",
+        "N15 § 1's weak point does not arise: the openness of A.FutIn V z at a regular z is never needed. At a regular centre the intermediate point lies in a regular V already, and openness is used only at singular centres, where futIn_ball_eq_all gives it.",
+        "No germ_independence_all and no Lebesgue number is used. N15's step C (a finite subcover, then ordered centres) is replaced by overlap_induction, a supremum argument on [0,1]."
+      ],
+      "questions": [
+        "« slightly perturbed » (l.2443): the curve is only kept inside a given open U. A neighbourhood of the given chain's support is such a U when it is open, but C^0-closeness of the parametrised curves is not stated. Reading taken: containment in every open U (DEC-272 (b)). Should a uniform-closeness form be asked?"
+      ],
+      "instances": [
+        "GX.GammaLinkCircle.DevData.exists_pushOff_global: in the model e(𝔢(L)) of any time-like line (DevData.isParticleStructure (-1) hp), a regular a ∈ e(ℍ⁻) and a regular b ∈ e(ℍ⁺) with a <<_⊤ b. The statement exposes the chain's junction: some x₀ in the singular set (the vertex Susp.mk (north, 0), by mem_sing_of_mem_O) with a ∈ chronPast x₀ and b ∈ chronFuture x₀. The input goes through a singular point, and the regular time-like curve that pushOff gives avoids the singular set.",
+        "GX.exists_pushOff_instances_global: the same, singular junction included, for the elliptic circles of cone angle π (massive) and 3π (beyond the massive class)."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.overlap_induction",
+    "GX.exists_window",
+    "GX.SingularChartStructure.mem_futIn_of_subarc",
+    "GX.SingularChartStructure.RegJoin",
+    "GX.SingularChartStructure.RegJoin.trans",
+    "GX.SingularChartStructure.regJoin_of_futIn",
+    "GX.SingularChartStructure.regJoin_of_pastIn",
+    "GX.SingularChartStructure.IsPushNbhd"
+  ],
+  "kb_proposals": [
+    "The global push-off is GX.SingularChartStructure.pushOff (scaffold BBS/PushOff, to graduate). For a particle structure at κ = −1 and regular a, b, it turns (adsParticleCausality hA).lt U a b into one regular time-like curve inside U. pushOff_iff and adsParticleCausality_lt_iff_regOpens are the iff forms.",
+    "To pass a property along a curve through overlapping local neighbourhoods, use GX.overlap_induction (scaffold BBS/PushOff). It is a supremum argument on [0, 1] that needs no finite subcover or Lebesgue number. The windows come from GX.exists_window.",
+    "Pitfall: in obtain patterns on exists_reg_page, name t and r instead of clearing them with `-`. Clearing them silently drops the later components and the hypotheses come out as unknown identifiers.",
+    "In a particle structure every non-empty open set has a regular point: IsParticleStructure.exists_notMem_sing, exists_reg_page read through a vertex model."
+  ],
+  "notes": "The file passes `lake env lean -DwarningAsError=true` and sets no linter option. It imports the strict GX.BBS.PushOffLocal, GX.BBS.ParticleStructure and GX.BBS.FutPastConverseAll only, with no direct Causal.* import. `lake build GXScaffold.BBS.PushOff` succeeded and rebuilt nothing upstream. New top-level names were grepped against GX/ and the scaffold, with no clash. It graduates as lean-gx/GX/BBS/PushOff.lean. One import line was added to scaffold/GXScaffold.lean, after AdSCoverCausality. AUDIT-1 (minor) addressed: both instance statements now carry the singular junction x₀."
+}

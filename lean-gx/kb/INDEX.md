@@ -447,3 +447,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0442](entries/0442-at-a-singular-point-x-of-a-particle-stru.md) | pattern | at a singular point x of a particle structure, a second vertex reading at a nearby line po |
 | [0443](entries/0443-a-regular-point-of-b-l-exists-as-soon-as.md) | pattern | a regular point of ℍ^b(𝔢(L)) exists as soon as the part is non-empty |
 | [0444](entries/0444-an-achronal-set-meeting-the-singular-set.md) | pattern | an achronal set meeting the singular set of e(𝔢(L)) is not available (achronality of {x} i |
+| [0445](entries/0445-the-global-push-off-is-gx-singularcharts.md) | pattern | The global push-off is GX.SingularChartStructure.pushOff (scaffold BBS/PushOff, to graduat |
+| [0446](entries/0446-to-pass-a-property-along-a-curve-through.md) | pattern | To pass a property along a curve through overlapping local neighbourhoods, use GX.overlap_ |
+| [0447](entries/0447-pitfall.md) | pattern | Pitfall |
+| [0448](entries/0448-in-a-particle-structure-every-non-empty.md) | pattern | In a particle structure every non-empty open set has a regular point |
+| [0449](entries/0449-a-time-function-transfers-from-g-to-g0-w.md) | pattern | A time function transfers from g to g0 whenever the relations of g0 are included in those  |
+| [0450](entries/0450-to-restrict-the-relational-dominates-to.md) | pattern | To restrict the relational Dominates to an open W, use mem_nhds_subtype to get a neighbour |
+| [0451](entries/0451-a-class-of-restrictions-stableclass-rest.md) | pattern | A class of restrictions StableClass.restrict must carry membership of the upper side in it |
+| [0452](entries/0452-uads-3-as-a-singular-kappa-structure-is.md) | pattern | uAdS_3 as a singular kappa-structure is GX.adsCoverStructure (sing = ∅, atlas the maximal  |
+| [0453](entries/0453-to-move-a-window-parwin-s-into-a-neighbo.md) | pattern | To move a window parWin s ε into a neighbourhood of γ s for a curve continuous on [0,1], u |
