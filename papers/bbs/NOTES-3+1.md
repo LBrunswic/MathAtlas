@@ -1107,3 +1107,184 @@ Factors of 2π are dropped throughout; they do not affect a shape in M₄₅. Wr
 - What would settle the entry beyond the derivation: the author's reading of steps 1–2, or any
   textbook statement of 2-body phase space in 2+1 dimensions that is archived with a verbatim
   quote.
+
+---
+
+## N12 (2026-11-29) — germ rigidity at the vertex when the holonomy is not trivial: the boundedness statement, proved through the radial half-planes
+
+*The planner's entry for roadmap target T-bbs-vertex-germ-rigidity-lightlike. **[l]** is a verbatim
+quote of a strict lean-gx docstring or of a tagged scaffold `sorry` at the hub's `HEAD`
+(427e8bec), with its file. **[r]** is the planner's reasoning, checked against the declarations it
+names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- The question of the target, « decide whether h p₀ = p₀ », has the answer **h p₀ = p₀ [r]**,
+  for every κ and for **every** target link with ρ′ ≠ 1, light-like or not. The case ρ′ = 1 is
+  already proved (`axis_of_reading_trivial`). So `vertex_germ_rigidity` would hold with no
+  hypothesis on `p′`.
+- The boundedness statement the target was reduced to (§1) is a consequence of a stronger fact
+  (§3, Step 2). Along each radial half-plane `{s} × ]0, π[ × ]0, δ[` of the covering, the
+  coordinate `s′` of `Ψ` is **constant**. The proof uses two things. The fixed space of ρ is
+  carried onto that of ρ′^m (§3, Step 1). The developing map `d′` of the link has discrete fibres.
+- Lead (b) of the target (compose `h` with a translation `R_μ` along the line) is **not needed**.
+  It stays true algebraically, but a conjugacy alone does not give the link descent.
+
+### 1. The statement the target reduces to
+
+What is proved, and what is not:
+
+- **[l]** `GX/BBS/VertexGermRigidity.lean`, SCOPE (b): « **(b) Light-like lines with non-trivial
+  (parabolic) holonomy** are excluded by the hypothesis `Q(p′) ≠ 0 ∨ ρ′ = 1`: there `linkInv` and
+  the fixed line only give `h p₀` on the developed null line (T-bbs-vertex-germ-rigidity-lightlike).
+  The reading `vertex_reading` and `m = ±1` hold there. »
+- **[l]** `lean-gx/scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean`, the tag of
+  `linkType_eq_or_antipode`: « h p0 = p0 for the developed holonomy-free reading h in G_kappa, not
+  controlled when the image of a radial segment winds in the universal cover of L' with unbounded
+  lifts ».
+
+**(B) Boundedness [r].** Let ψ be an isomorphism of vertex germs of `e(𝔢(L))` and `e(𝔢(L′))`, vertex
+to vertex. Let `(δ, h, m, Ψ)` be its reading by `vertex_reading_unit`. Then for every `s` and every
+`r ∈ ]0, δ[`, the coordinate `(Ψ (s, t, r)).1` stays bounded as `t → 0⁺`.
+
+**(B) ⇒ h p₀ = p₀ [r].** This is the target's evidence, (iii).
+- Take `t_n → 0` with `(Ψ (s, t_n, r)).1` convergent.
+- Then `D′ ∘ Ψ = h ∘ D` passes to the limit, by continuity of `kDev` on the closed region. It gives
+  `h Ξ_κ(r p) = Ξ_κ(u p′)`, where `ψ(singLine L r) = singLine L′ u`.
+- As `r → 0`, `u → 0`, since ψ is continuous at the vertex and sends it to the vertex. So
+  `h p₀ = p₀`.
+
+### 2. Why the two existing routes stop there [r]
+
+- **The invariants `linkInv p′ = (x₀, ⟨p′, ·⟩, Q)`** are Γ_{p′}-invariant (`linkInv_kLin`). They
+  are constant on the null line `{Ξ_κ(λ p′)}`: there they equal `(1, 0, 0)`. So
+  `linkInv_eq_of_tendsto` only places `h p₀` on that line.
+- **The orbits of a parabolic `A′` are not separated near the line.** Write `w = a p′ + b u` in the
+  null plane `p′^⊥`. Then `A′^k w = (a + k c b) p′ + b u`. If `k b → c₀` as `b → 0`, the points
+  tend to `(a + c c₀) p′`. Every point of the line is therefore a limit of developed values of
+  points near any one point of the line. That is the « winding with unbounded lifts » of the tag.
+
+  This argument concerns arbitrary approaches. Along a radial half-plane the developed image is
+  confined to a plane, and that confinement is what §3 uses.
+
+### 3. The proof of (B), in a stronger form [r]
+
+Notation, as in `VertexGermRigidity`:
+- `D = kDev κ`, with `D(s, t, r) = Ξ_κ(r (cos t p + sin t w(s)))`, where `w = Δ.vlift` and
+  `Ξ_κ = kStraight κ`, `kStraight κ u = (kStrX(κ Q u), kStrM(κ Q u) • u)`;
+- `e₀ = kBase 2 = p₀`;
+- `ρ = kLin Δ.hol = diag(1, A)` and `ρ′ = diag(1, A′)`;
+- `h ρ = ρ′^m h` and `m = ±1`, from `vertex_reading_unit`.
+
+**Step 1. h carries the developed line onto the developed line.**
+- Claim: `h (span(e₀, (0, p))) = span(e₀, (0, p′))` whenever `ρ′ ≠ 1`.
+- Both `e₀` and `(0, p)` are fixed by ρ, since `A p = p` for `A ∈ Γ_p`. So their images are fixed
+  by `ρ′^m`.
+- `ρ′^m = diag(1, A′^{±1})` with `A′ ≠ 1`. Its fixed space in `KAmb 2` is `ℝ e₀ ⊕ Fix(A′^{±1})`.
+- A Lorentz element `A′ ∈ Γ_{p′}` other than 1 has fixed space exactly `ℝ p′`, for every kind of
+  `p′`:
+  - for `Q(p′) ≠ 0` this is `exists_eq_smul_of_apply_eq_self`;
+  - for null `p′`, a fixed `w` has a fixed direction, hence a tangent one, so `B(p′, w) = 0`. In
+    the null plane `p′^⊥ = span(p′, u)`, `A′(a p′ + b u) = (a + c b) p′ + b u` with `c ≠ 0`, so
+    `b = 0`. This is the vector form of the argument of `GX.eq_or_eq_neg_of_smul_eq_of_null`
+    (LinkDeterminesTimelike).
+- Then `h` is injective and carries a 2-dimensional space into a 2-dimensional one, so the
+  inclusion is an equality.
+- As a by-product, `ρ ≠ 1` (`hhol_iff` inside `vertex_germ_rigidity`, whose proof is
+  hypothesis-free). Also `p` is null iff `p′` is.
+
+**Step 2. Along a radial half-plane, `s′` is constant.**
+- Fix `s`. For every `(t, r)`, `D(s, t, r) ∈ V_s := span(e₀, (0, p), (0, w(s)))`, a 3-space.
+- By Step 1, `h V_s = span(e₀, (0, p′), (0, w′_s))`, where `w′_s` is the `𝕄`-part of
+  `h (0, w(s))`. We have `w′_s ∉ ℝ p′`, since `h` is injective.
+- Write `Ψ(s, t, r) = (s′, t′, r′)` with `t′ ∈ ]0, π[` and `r′ > 0`. Then
+  `D′(s′, t′, r′) = h D(s, t, r) ∈ h V_s`.
+- Its `𝕄`-part is `kStrM(·) r′ (cos t′ p′ + sin t′ w′(s′))`, and `kStraightInv` recovers the
+  vector. So `w′(s′) ∈ span(p′, w′_s)`, because `sin t′ > 0`.
+- Hence `Δ′.d (s′) = dirOf p′ (w′(s′)) ∈ {σ, −σ}`, where `σ = dirOf p′ w′_s` and `Δ′.dirOf_vlift`
+  is used.
+- `Δ′.d` is a local homeomorphism (`isLocalHomeomorph_d`, LinkDeterminesDescent), so
+  `Δ′.d⁻¹{σ, −σ}` is discrete.
+- `(t, r) ↦ (Ψ(s, t, r)).1` is continuous on the connected `]0, π[ × ]0, δ[`
+  (`ContinuousOn Ψ (vRegion δ)`). It is therefore constant, say equal to `s′₀(s)`. In particular it
+  is bounded, which is (B).
+- Here ψ maps the whole radial half-plane over `E s`, the image of `{s} × ]0, π[ × ]0, δ[`, into
+  the radial half-plane over `E′ s′₀(s)`. In `radial_const_of_reading` only the radial segments are
+  mapped (fixed `t`), and that needs `h = diag(1, B)` first. Here the order is reversed.
+
+**Step 3. The limit.**
+- Let `t → 0⁺`. `ψ (Δ.kPt (s, t, r)) → ψ (singLine L r) = singLine L′ u`, by `continuous_kPt`,
+  continuity of ψ, and `IsIso` preserving `sing`.
+- We have `u ≠ 0`, since ψ is injective and `r > 0`. So `t′ → 0` or `t′ → π` (`BiSusp.continuous_ht`
+  off the vertex), and `r′ → |u|` (`r_kPt`).
+- `kDev′` is continuous, so `D′(s′₀, t′, r′) → Ξ_κ(u p′)`. Hence `h Ξ_κ(r p) = Ξ_κ(u p′)` for every
+  `r ∈ ]0, δ[`.
+- Let `r → 0`. Then `h p₀ = p₀`.
+- From there the proof of `vertex_germ_rigidity` runs unchanged: `h = diag(1, B)`,
+  `B ρ B⁻¹ = ρ′^m`, `B p = ±p′`, and `radial_const_of_reading`.
+
+**Remark (κ).** Nothing above uses the sign of κ. The only metric input is `kStraightInv` on
+`E_κ(p₀)`, where `kStrM > 0`. This is the same input as `radial_const_of_reading`.
+
+### 4. What it unblocks, and the readings recommended under the delegation
+
+Recommended reading **[r]** (DEC-213, generalisation). The germ rigidity of record is
+hypothesis-free: `vertex_germ_rigidity` for every pair of links. The semisimple form, with
+hypothesis `Q(p′) ≠ 0 ∨ ρ′ = 1`, becomes a corollary. The grounds:
+- the proof of §3 covers every `ρ′ ≠ 1` uniformly;
+- the case `ρ′ = 1` is already proved;
+- the hypothesis was the trace of a proof method (step (4) of T-bbs-vertex-germ-rigidity, the
+  projection onto `Fix ρ′`), not of the mathematics.
+
+Consequences:
+- **T-bbs-futpast-converse** (the light-like remainder). `FutPastConverse` uses its hypothesis
+  `hp : Q(p) ≠ 0 ∨ ρ = 1` only to call `vertex_germ_rigidity`, through `vertex_reading_lineVal`,
+  `vertex_devTransfer`, `devTransfer_of_isIso`, `IsIso.isCurve_model`, `image_futIn_model` and
+  `germ_independence`. With the hypothesis-free rigidity, each statement holds without `hp`. This
+  is a restatement in a new file, not new mathematics.
+- **T-bbs-singular-lines-type-unique.** Once `h = diag(1, B)` with `B p = ±p′`, the descent of
+  T-bbs-singular-lines-type-semisimple applies verbatim: `descent_of_reading`,
+  `isIsoMoved_of_reading`, the flip through `IsSingLinePointVia.antipode`, then
+  `IsIsoMoved.linkType_eq`. So **the converse of l.850–853 at light-like apices
+  (T-bbs-link-determines-converse) is no longer on its path**.
+
+  The 3-dimensional germ carries the radial direction, which the 2-dimensional apex germ of
+  `LinkDeterminesOpen` does not have. That is why the HS-level question stays open while the
+  spacetime-level one closes.
+- **LinkDeterminesOpen** (`false_of_germIso_opposite`) is **not** settled by this. An HS germ at
+  an apex has no radial coordinate, and §3, Step 2 has no analogue there. The question
+  « `G p = −p′` excluded? » stays as the tag states it.
+
+  A corollary is worth recording **[r]**. Suppose two light-like apices in opposite pieces have
+  HS-isomorphic germs, and that germ isomorphism extends to an isomorphism of the vertex germs of
+  the suspensions. Then the extension gives `B p = −p′` and `IsIsoMoved C C′⁻`. Whether every
+  HS germ isomorphism suspends is the HS question again.
+
+### 5. Routes and files
+
+The closer target this entry supports is **T-bbs-vertex-germ-rigidity-all** (roadmap, added
+2026-11-29). It writes the new strict file `lean-gx/GX/BBS/VertexGermRigidityAll.lean`, importing
+`GX.BBS.VertexGermRigidity` and `GX.BBS.LinkDeterminesDescent`:
+- `GX.GammaP.eq_smul_of_apply_eq_self` (every `p`, `A ≠ 1`): Step 1's fixed-vector lemma;
+- `GX.GammaLinkCircle.DevData.kLin_fixed_span` (`h` carries `span(e₀, (0, p))` onto
+  `span(e₀, (0, p′))` when `ρ′ ≠ 1`): Step 1;
+- `…radial_plane_const_of_reading`: Step 2, on the model of `radial_const_of_reading`;
+- `…vertex_fix_of_hol_ne_one`: Step 3, `h p₀ = p₀`;
+- `…vertex_germ_rigidity_of_hol_ne_one`: the conclusion of `vertex_germ_rigidity`, hypothesis
+  `Δ'.hol ≠ 1`;
+- `…vertex_germ_rigidity_all`: no hypothesis, by cases on `Δ'.hol = 1`;
+- `SingularChartStructure.IsSingLinePointVia.exists_conj_hol_all`;
+- an instance: a light-like `L` with parabolic holonomy (a cuspidal circle, `HasType` of
+  HSClassification), and the flip `e(𝔢(L)) → e(𝔢(L⁻))` of `exists_germ_independence_flip`, whose
+  reading has `B = 1` and `B p = −(−p)`. All the hypotheses then hold with `Q(p) = 0` and `ρ ≠ 1`.
+
+### 6. What would settle this entry
+
+- **`vertex_germ_rigidity_all` compiled sorry-free** in `VertexGermRigidityAll.lean`, with its
+  instance. This settles §3.
+- The weak point to check first is Step 2's use of `kStraightInv` on `D′(Ψ x)`. That value lies in
+  `E_κ(p₀)` only for `r′` small. If the `vRegion δ` of `vertex_reading_unit` does not ensure this,
+  shrink δ, as `radial_const_of_reading` already does implicitly.
+- A counterexample would be a vertex germ isomorphism with `ρ′ ≠ 1` whose reading `h` moves `p₀`
+  along the null line. Step 1 and Step 2 together exclude one. If the closer finds a gap, it should
+  be in one of those two steps, and the entry should then be amended by a new entry, not edited.
