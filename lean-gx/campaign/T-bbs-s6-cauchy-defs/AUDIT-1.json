@@ -1,0 +1,34 @@
+{
+  "target": "T-bbs-s6-cauchy-defs",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "bbsdef:space_like_surface_cauchy_surface",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "colI_v1.tex:2450-2454 checked clause by clause against CauchySurface.lean:99-101. 'space-like surface' is A.IsSpacelikeSurface (closed, edgeless, locally acausal, C^1 off sing; DEC-257). 'acausal' is both A.IsAcausal (FutPast curves) and C.IsAcausal with C.IsAchronal (lean-causal Causal.Causality.IsAcausal/IsAchronal, unchanged), as DEC-269 (a) rules. 'intersects every inextendible causal curve in M' is lean-causal's own Causal.Causality.IsCauchySurface = IsCauchySurfaceOn top (Causal/Cauchy.lean:73-77, exists-unique over C.Inextensible top), with no local redefinition; isCauchySurfaceFor_iff_meets proves that non-empty intersection is enough, so the 'exactly once' adds nothing beyond the relational acausality. The compatibility C.toPrecausality = A.precausality is a clause, and causality_eq_of_toPrecausality_eq makes such a C unique, so the definition is not tied to an arbitrary Causality. The definition is stronger than the printed reading in singular structures. That is a DEC-269 (a) design choice, and its relation to the printed one is stated and proved: IsCauchySurfaceFor.isCauchySurfacePrinted (record implies printed, every kappa, every structure), and isCauchySurfaceFor_iff_printed_of_regular (equivalence when A.sing = empty and kappa <= 0; its extra HasChords kappa hypothesis is only the parameter of regularCausality and holds for every kappa <= 0 by hasChords_of_nonpos). The singular-case gap (does printed imply record?) is disclosed in SCOPE and in the REPORT's questions. The sentence at l.2454 is IsCauchySurfaceFor.disjoint_Iplus_Iminus: Disjoint (C.Iplus top S) (C.Iminus top S), which is the full claim. Generalising to every kappa and every singular kappa-structure (DEC-214) gives Lean >= paper. The docstring mark names DEC-269 (a)."
+    },
+    {
+      "label": "bbsdef:singular_ads_spacetime_globally",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "l.2464-2466: IsGloballyHyperbolic A := exists C S, A.IsCauchySurfaceFor C S. Compatibility is inside IsCauchySurfaceFor, so this is exactly DEC-269 (a)'s 'some Cauchy surface for some Causality C with C.toPrecausality = A.precausality'. Because C is unique, IsGloballyHyperbolic.isGloballyHyperbolicFor transfers the property to every compatible C, and isGloballyHyperbolic_iff relates the two forms. It inherits the strengthened Cauchy notion; that is disclosed. Every kappa (DEC-214). The mark states DEC-269 (a)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CauchySurface.lean` from lean-gx/: rc 0, no output. No set_option in the file. The only 'sorry' token is the docstring's '0 `sorry`' (l.13). A #print axioms probe (campaign dir, deleted afterwards) over all 20 declarations of the file gave propext, Classical.choice, Quot.sound, or a subset of them (causality_eq_of_toPrecausality_eq: propext, Quot.sound). scripts/causal_import_gate.py: ok (DEC-33). The file imports only GX.BBS.FlatSheet and GX.BBS.AdSLocTrans, both strict GX modules, and no Causal.* module directly."
+  },
+  "instances": {
+    "sheetStructure_isCauchySurfaceFor_slice": "genuine. Every one of the six clauses is a proved term. rfl gives compatibility, since sheetCausality is regularCausality sheetStructure. The space-like surface comes from closedness, edgelessness by the IVT on the time coordinate, local acausality, and C^1 through sheetChart with u |-> (1,(0,u)). The relational clauses come from the regular-case lemmas at kappa = 0. lean-causal's IsCauchySurface comes from the strict FlatSheet.sheetCausality_isCauchySurface_slice, via Causal.Flat.isCauchySurface_graph_zero. The definition is therefore satisfiable, not vacuous.",
+    "sheetStructure_isGloballyHyperbolic(For)": "genuine, direct from the above",
+    "sheetStructure_not_isCauchySurfaceFor_insert": "correct. (0,0) lies on the slice and (1,0) is the inserted point. sheetCausality.le top (0,0) (1,0) holds through sheetCausality_eq_minkowski and minkowski_le_top_iff (time 1 >= spatial distance 0). The relational acausality clause then forces (0,0) = (1,0), which is refuted on the first coordinate. This shows the defining clauses can fail."
+  },
+  "scope": "git status --short: the target's own paths are the untracked CauchySurface.lean, campaign/T-bbs-s6-cauchy-defs/, and the line `import GXScaffold.BBS.CauchySurface` in scaffold/GXScaffold.lean. The other two lines added there (StableCausality, FutPastConverseAll) and every other modification belong to the other closers or other loops, not to this target.",
+  "name_clashes": "none. Each new top-level name (IsCauchySurfaceFor, IsCauchySurfacePrinted, IsGloballyHyperbolic(For), causality_eq_of_toPrecausality_eq, not_klt_self_of_mem, IsAcausal.isAcausal_precausality/isAchronal_precausality, isLocTrans_kle/klt_of_nonpos, isCauchySurfaceFor_iff_meets/_printed_of_regular, isClosed_sheet_slice, sheetStructure_isEdgeless/SpacelikeC1/SpacelikeSurface_slice, sheetStructure_isGloballyHyperbolic(For), sheetStructure_not_isCauchySurfaceFor_insert, disjoint_Iplus_Iminus) was grepped across lean-gx/GX and lean-gx/scaffold with no hit outside this file.",
+  "docstring_contract": "present and true: target, DECs, source lines, imports with DEC-33 statement, per-label marks naming DEC-269 (a), verbatim quotes, main declarations, hypothesis checklist, SCOPE (the singular-case reading and what is not here), provenance.",
+  "findings": []
+}

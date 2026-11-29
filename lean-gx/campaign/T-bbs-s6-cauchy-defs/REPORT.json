@@ -1,0 +1,58 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-cauchy-defs",
+  "files": ["scaffold/GXScaffold/BBS/CauchySurface.lean", "scaffold/GXScaffold.lean (one import line, appended after FutPastConverseAll)"],
+  "builds": true,
+  "build_check": "lake env lean -DwarningAsError=true clean (no linter option set); lake build GXScaffold.BBS.CauchySurface ok, nothing upstream rebuilt; scripts/causal_import_gate.py ok (DEC-33)",
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsdef:space_like_surface_cauchy_surface",
+      "tex_lines": [2450, 2454],
+      "status": "closed",
+      "marked": true,
+      "decls": ["GX.SingularChartStructure.IsCauchySurfaceFor", "GX.SingularChartStructure.IsCauchySurfacePrinted", "GX.SingularChartStructure.IsCauchySurfaceFor.isCauchySurfacePrinted", "GX.SingularChartStructure.isCauchySurfaceFor_iff_meets", "GX.SingularChartStructure.IsCauchySurfaceFor.disjoint_Iplus_Iminus", "GX.SingularChartStructure.isCauchySurfaceFor_iff_printed_of_regular", "GX.sheetStructure_isCauchySurfaceFor_slice"],
+      "hypotheses": [
+        {"paper": "space-like surface", "here": "carried", "note": "A.IsSpacelikeSurface (DEC-257)"},
+        {"paper": "acausal", "here": "carried", "note": "DEC-269 (a): both the FutPast curve form A.IsAcausal and the relational form of C (C.IsAcausal and C.IsAchronal). In a regular structure with kappa <= 0 the relational clauses follow from the curve form, so the definition equals the printed one there (isCauchySurfaceFor_iff_printed_of_regular)"},
+        {"paper": "intersects every inextendible causal curve in M", "here": "carried", "note": "C.IsCauchySurface (lean-causal, exactly once, over C.Inextensible top). isCauchySurfaceFor_iff_meets shows that a non-empty intersection is enough"},
+        {"paper": "the causality of M", "here": "carried", "note": "any lean-causal Causality C with C.toPrecausality = A.precausality. This is a clause of the definition, and such a C is unique (causality_eq_of_toPrecausality_eq)"},
+        {"paper": "singular AdS spacetime", "here": "weakened", "note": "every kappa, every singular kappa-structure (DEC-214)"}
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": ["DEC-269 (a) settles the reading, so it is not open. It is recorded here only because it carries a consequence: in a singular structure the definition of record asks for more than the printed one (the relational clauses). Whether they follow from FutPast's acausality when S meets a singular line is not proved. It needs concatenation at a singular-line point, which IsCurve.concat excludes. Only the implication record => printed is proved in general."]
+    },
+    {
+      "label": "bbsdef:singular_ads_spacetime_globally",
+      "tex_lines": [2464, 2466],
+      "status": "closed",
+      "marked": true,
+      "decls": ["GX.SingularChartStructure.IsGloballyHyperbolic", "GX.SingularChartStructure.IsGloballyHyperbolicFor", "GX.SingularChartStructure.IsGloballyHyperbolic.isGloballyHyperbolicFor", "GX.SingularChartStructure.isGloballyHyperbolic_iff", "GX.sheetStructure_isGloballyHyperbolic", "GX.sheetStructure_isGloballyHyperbolicFor"],
+      "hypotheses": [
+        {"paper": "singular AdS spacetime", "here": "weakened", "note": "every kappa, every singular kappa-structure (DEC-214)"},
+        {"paper": "admits a Cauchy surface", "here": "carried", "note": "DEC-269 (a): some C extending A.precausality and some S with IsCauchySurfaceFor A C S. Since C is unique, this is the same as IsGloballyHyperbolicFor for every compatible C"}
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": []
+    }
+  ],
+  "instances": [
+    "GX.sheetStructure_isCauchySurfaceFor_slice: the slice {p | p.1 = 0} of the flat sheet (GX.sheetStructure, kappa = 0) is a Cauchy surface for sheetCausality. Every clause is proved, including the space-like surface (GX.sheetStructure_isSpacelikeSurface_slice: closed, edgeless, locally acausal, C^1 through sheetChart)",
+    "GX.sheetStructure_isGloballyHyperbolic, GX.sheetStructure_isGloballyHyperbolicFor",
+    "Non-instance GX.sheetStructure_not_isCauchySurfaceFor_insert: the slice with (1, 0) added is not a Cauchy surface, since (0, 0) <= (1, 0)"
+  ],
+  "extra_decls": ["GX.SingularChartStructure.causality_eq_of_toPrecausality_eq", "GX.SingularChartStructure.not_klt_self_of_mem", "GX.SingularChartStructure.IsAcausal.isAcausal_precausality", "GX.SingularChartStructure.IsAcausal.isAchronal_precausality", "GX.SingularChartStructure.isLocTrans_kle_of_nonpos", "GX.SingularChartStructure.isLocTrans_klt_of_nonpos", "GX.isClosed_sheet_slice", "GX.sheetStructure_isEdgeless_slice", "GX.sheetStructure_isSpacelikeC1_slice", "GX.sheetStructure_isSpacelikeSurface_slice"],
+  "findings": [
+    "Roadmap row, not the paper: the route's IsCauchySurfaceFor did not have the compatibility C.toPrecausality = A.precausality as a clause. The file makes it the first clause of the definition, so the definition cannot be used with an unrelated Causality. DEC-269 (a) phrases global hyperbolicity this way. A Causality is determined by its precausality (causality_eq_of_toPrecausality_eq), so nothing is lost.",
+    "Roadmap row: the route wanted the file to import GX.BBS.FlatSheet and GX.BBS.ParticleStructure. ParticleStructure is not needed. The file imports GX.BBS.AdSLocTrans instead, for isLocTrans_kle_neg and isLocTrans_klt_neg (kappa < 0 in the regular case). Causal.Causality.IsAcausal (CauchyExtension) is reachable through FlatSheet, so the relational clause is that declaration itself."
+  ],
+  "questions": [],
+  "kb_proposals": [
+    "The Cauchy surface of a singular kappa-structure is GX.SingularChartStructure.IsCauchySurfaceFor A C S (BBS/CauchySurface). C is a lean-causal Causality with C.toPrecausality = A.precausality, which is a clause. Use isCauchySurfaceFor_iff_meets to prove one from mere intersection. In the regular case use isCauchySurfaceFor_iff_printed_of_regular: FutPast acausality alone is enough there.",
+    "A lean-causal Causality is determined by its precausality: `cases C; cases C'; cases h; rfl` (GX.SingularChartStructure.causality_eq_of_toPrecausality_eq). lean-causal's Causal.causality_eq_of_toPrecausality (GluingCausality) is not reachable from GX.BBS."
+  ],
+  "notes": "New file only, plus one import line appended to scaffold/GXScaffold.lean (re-read right before inserting). 0 sorry. Passes -DwarningAsError=true, so it can graduate as GX/BBS/CauchySurface.lean as it stands (both imports are strict GX modules). A grep of GX/ and scaffold/ found no clash for any new name. bbsrem:ghnongh is not here (T-bbs-s6-ghnongh)."
+}
