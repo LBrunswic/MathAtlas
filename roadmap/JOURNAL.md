@@ -1434,3 +1434,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓ (scaffold 4 sorrys), roadmap ✓; hub: the same red as at 01:00 only (papers/bbs restate, /restate's register, 3 entries blocked on OQs DEC-213's batch ruled)
 - commits: 94699066 24443167
 - next: T-bbs-layer-home (the κ-family suspension, DEC-214); a planning run to re-curate the bbs rows still partial on OQs that DEC-214 to DEC-235 ruled, and to plan graduating BBS's sorry-free HS chain
+
+## 2026-11-29 02:00 · plan · roadmap-planner (rule 2, BBS focus)
+- T-bbs-layer-home → umbrella (planned) over seven parts: T-bbs-kappa-model and T-bbs-hs-futpast ready; -kappa-suspension, -singular-ads-spacetime, -singular-lines, -futpast, -ctc planned; T-bbs-ads-models and T-bbs-s6-causal carry the rest
+- T-bbs-recurate-ruled (master, after the graduation): 19 bbs rows whose OQs DEC-214–235 ruled; new closers T-bbs-ipm-rulings, T-bbs-susp-independence (ready), -bisusp-quotient, -p-p-so12, -link-determines, -holonomy-bridge, -positive-every (planned); T-3p1-theorem-m-theta-zero ready
+- T-bbs-hs-chain-graduate (master, exclusive, lean-gx) ready: the sorry-free HS chain to strict GX/BBS, in import order
+- finding: under DEC-232 the library's space-like/light-like positivity is the paper's negativity; T-bbs-holonomy-bridge gates four marks
+- new author question: T-3p1-theta-graduate (graduate the 3+1 research module TheoremMTheta as BBS.Local?) — the author's standing reservation on the 3+1 modules
+- next: T-bbs-hs-chain-graduate alone in lean-gx (exclusive), then a wave of the lean-gx BBS closers
