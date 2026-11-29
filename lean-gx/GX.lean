@@ -137,5 +137,9 @@ import GX.BBS.LinkTypeMoved
 import GX.BBS.SingularLinesTypeSemisimple
 import GX.BBS.AdSGeodesics
 import GX.BBS.TimelikeCausality
+import GX.BBS.VertexGermRigidityAll
+import GX.BBS.SingularLinesTypeOpen
+import GX.BBS.ParticleStructure
+import GX.BBS.FlatSheet
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

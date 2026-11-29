@@ -1,0 +1,66 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-vertex-germ-rigidity-all",
+  "files": [
+    "scaffold/GXScaffold/BBS/VertexGermRigidityAll.lean",
+    "scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean (edited, as the dispatch allows: its one tagged sorry closed)",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "T-bbs-vertex-germ-rigidity-all (research, no ledger label)",
+      "tex_lines": [],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.GammaLinkCircle.DevData.vertex_germ_rigidity_all",
+        "GX.GammaLinkCircle.DevData.vertex_germ_rigidity_of_hol_ne_one",
+        "GX.GammaLinkCircle.DevData.vertex_fix_of_hol_ne_one",
+        "GX.GammaLinkCircle.DevData.radial_plane_const_of_reading",
+        "GX.GammaLinkCircle.DevData.snd_eq_smul_of_fixed",
+        "GX.GammaP.eq_smul_of_apply_eq_self",
+        "GX.GammaP.eq_one_of_apply_eq_self_of_null",
+        "GX.SingularChartStructure.IsSingLinePointVia.exists_conj_hol_all"
+      ],
+      "hypotheses": [
+        {
+          "paper": "Q(p') != 0 or rho' = 1 (vertex_germ_rigidity, DEC-261 (b))",
+          "here": "removed",
+          "note": "vertex_germ_rigidity_all has no hypothesis on the type; the case rho' = 1 is vertex_germ_rigidity, the case rho' != 1 is vertex_germ_rigidity_of_hol_ne_one"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "N12 section 3, Steps 1 and 2, both hold and compile. Step 1 is needed only as an inclusion: h sends e0 and (0, p) into span(e0, (0, p')) (snd_eq_smul_of_fixed). Neither the equality of the spans nor w'_s not in R p' is needed; the latter follows from [w'(s')] != 0.",
+        "N12 section 6's weak point (kStraightInv on D'(Psi x), the region E_kappa(p0)) does not arise. The M-part of Xi_kappa(u) = (X, M u) has M = kStrM > 0 everywhere. Composing tpMk_{p'} with snd and h gives [w'(s')] = c [w'_s] with c > 0, not merely +-. So d'(s') is the direction of w'_s itself, a constant on each radial half-plane.",
+        "Step 3 is simpler than N12 states it. The limit t -> 0+ onto the singular line is not needed. Along (0, pi/2, r) the coordinate s' is constant (Step 2) and r' -> 0, because psi sends the vertex to the vertex. So D'(Psi) -> p0 while h D -> h p0.",
+        "The fixed-vector lemma for every p is new: GX.GammaP.eq_smul_of_apply_eq_self, with the light-like case eq_one_of_apply_eq_self_of_null. A fixed v off R p has a tangent direction, so B(p, v) = 0 and Q(v) != 0. The isometry then forces T z - z in R[v] to vanish.",
+        "No counterexample: N12's claim (h p0 = p0 for every rho' != 1) is true as stated."
+      ],
+      "questions": [
+        "Reading taken, for the master to record (DEC-213, generalisation, as the roadmap evidence and N12 section 4 propose): the germ rigidity of record is the hypothesis-free vertex_germ_rigidity_all, and vertex_germ_rigidity (hypothesis Q(p') != 0 or rho' = 1, DEC-261 (b)) is its corollary. The hypothesis was the trace of a proof method. The Lean leaves DEC-261 (b) unchanged; only a DEC row can retire it."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.GammaLinkCircle.DevData.isIsoMoved_or_antipode_of_vertex_all",
+    "GX.GammaLinkCircle.DevData.linkType_eq_or_antipode_of_vertex_all",
+    "GX.SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode_all",
+    "GX.vertex_germ_rigidity_all_flip"
+  ],
+  "instances": [
+    "GX.vertex_germ_rigidity_all_flip: a light-like L (Q(p) = 0, p = HS.base of bdPlus) whose holonomy is != 1 for every developing data. This is the degree-2 cuspidal circle of GX.exists_lightlike_round_trip. The flip germ e(E(L)) -> e(E(L^-)) is taken for every kappa. Q(p') = 0 and rho' != 1 hold, so vertex_germ_rigidity does not apply, while vertex_germ_rigidity_all does. Its B satisfies B p = -p' and B p != p' (flip_reading_axis)."
+  ],
+  "kb_proposals": [
+    "To read a direction from a developed value D' = h D in the kappa-model, apply tpMk_{p'} composed with Prod.snd composed with h (a linear map KAmb 2 -> T_{p'}HS^2). The M-part of kStraight is kStrM(.) * u with kStrM > 0 everywhere, so neither kStraightInv nor E_kappa(p0) is needed and the sign comes out +.",
+    "GX.GammaP.eq_smul_of_apply_eq_self (scaffold VertexGermRigidityAll, to graduate) states Fix(A) = R p for A in Gamma_p minus {1}, for every p. Use it instead of exists_eq_smul_of_apply_eq_self, which needs Q(p) != 0."
+  ],
+  "notes": "The roadmap evidence asked for a strict file GX/BBS/VertexGermRigidityAll.lean. The dispatch puts it in the scaffold, and the file is there: scaffold/GXScaffold/BBS/VertexGermRigidityAll.lean. It passes lake env lean -DwarningAsError=true, sets no linter option and imports strict GX modules only, so it can graduate by git mv. SingularLinesTypeOpen now imports GXScaffold.BBS.VertexGermRigidityAll. Its tagged sorry is closed and the file has 0 sorry. It can graduate only after VertexGermRigidityAll graduates, and its import line must then become GX.BBS.VertexGermRigidityAll. lake build GXScaffold.BBS.VertexGermRigidityAll and lake build GXScaffold.BBS.SingularLinesTypeOpen both succeeded and rebuilt no GX or mathlib module. No other file was touched: FutPastConverse and LinkDeterminesOpen are untouched."
+}

@@ -1,0 +1,36 @@
+{
+  "target": "T-bbs-vertex-germ-rigidity-all",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "T-bbs-vertex-germ-rigidity-all (research, no ledger label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "vertex_germ_rigidity_all has the same binders and hypotheses as GX.GammaLinkCircle.DevData.vertex_germ_rigidity (GX/BBS/VertexGermRigidity.lean:1077), minus hp' : Q(p') != 0 or hol' = 1. Its conclusion is the same conjunction, compared clause by clause: delta > 0, B, m, Psi, ContinuousOn, kPt/source/region/kDev = kLin B/period m, B rho = rho'^m B, m = +-1, rho = 1 iff rho' = 1, B p = +-p', radial segments to radial segments. Nothing is narrowed. Case split: hol' = 1 goes to the old theorem (Or.inr), hol' != 1 to vertex_germ_rigidity_of_hol_ne_one. No label is marked, and there is none to mark. Mathematics checked independently. (1) Fixed line, null p: an A != 1 in Gamma_p fixing v off R p fixes dirOf p v, so the direction is tangent (smul_eq_iff_of_null) and B(p, v) = 0. Then v is not null, because null and orthogonal to a null p forces v in R p. For every y, A y = y + c v + d p (nullPairing is invariant, so T y - y is in R[v]). The isometry gives c Q(v) = 0, so c = 0, the tangent action is trivial, and A = 1. This is correct: a non-trivial parabolic element is unipotent with one Jordan block of size 3, so its fixed space is exactly R p. The case Q(p) != 0 reuses exists_eq_smul_of_apply_eq_self. (2) Step 1: fixed vectors of rho = diag(1, A) go to fixed vectors of rho'^m, and A'^m != 1 for m = +-1. Correct as an inclusion, which is all that is used. (3) Step 2: Phi = mkQ_{p'} o snd o h kills h e0 and h(0, p). The M-part of kStraight u is kStrM(kappa Q u) u with kStrM > 0 (kStrM_pos). So tpMk w'(s') = (M r sin t)/(M' r' sin t') . Phi(0, w(s)), with every factor positive on vRegion, and the sign is + everywhere, as claimed. d' is a local homeomorphism (isLocalHomeomorph_d), so s' is locally constant, hence constant on the preconnected ]0, pi[ x ]0, delta[. (4) Step 3: along f r = (0, pi/2, r), r' -> 0 because psi is continuous at the vertex x0 and psi x0 is in O. s' = s0 is constant (Step 2), which is what keeps vlift s0 bounded; this matters because vlift is unbounded along s for parabolic holonomy. So D'(Psi(f r)) -> kStraight 0 = kBase, while h D(f r) -> h kBase, and uniqueness of limits gives h p0 = p0. After that the proof follows vertex_germ_rigidity: exists_kLin_of_mem_kStab, the axis via GammaP.eq_smul_of_apply_eq_self and smul_eq_or_eq_neg_of_apply, and radial_const_of_reading. N12's Step 3 (t -> 0+ onto the singular line) is bypassed legitimately, and SCOPE (a) discloses it. Instance vertex_germ_rigidity_all_flip: Q(C.pt) = 0 and Delta.hol != 1 come from exists_lightlike_round_trip. Q(C.antipode.pt) = 0 holds since minkQ(-p) = minkQ p. Delta.antipode.hol != 1 is derived through the iff clause. So both disjuncts of the old hypothesis Q(p') != 0 or rho' = 1 are false, and the instance genuinely lies outside vertex_germ_rigidity. The flip is a global homeomorphism, IsIso is proved, B p = -p' (flip_reading_axis) and B p != p'. Consumers: SingularLinesTypeOpen.linkType_eq_or_antipode has its statement unchanged (git diff: only the proof body and docstrings changed) and is now 'exact h.linkType_eq_or_antipode_all h''. The file has 0 sorry, and its downstream theorems (antiClass_eq, HasLineClass.unique, IsSingularLine.hasLineClass, linkType_toLine_eq, HasLineType.unique, IsSingularLine.hasLineType, degree_eq) now print standard axioms only. No name clash: none of the 12 new names occurs as a declaration in GX/ or elsewhere in the scaffold. GX.exists_eq_smul_of_apply_eq_self is distinct from GX.GammaP.eq_smul_of_apply_eq_self."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "From lean-gx/, 'taskset -c 0-11 lake env lean -DwarningAsError=true' exits 0 on scaffold/GXScaffold/BBS/VertexGermRigidityAll.lean and on scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean. The VertexGermRigidityAll olean (12:26:49) is newer than its source (12:25:33). Zero 'sorry' tokens in either file outside prose, and no set_option. A probe under the campaign directory (deleted) ran #print axioms on the 12 declarations the REPORT names and on the 8 theorems of SingularLinesTypeOpen: every one depends on [propext, Classical.choice, Quot.sound]. No lake build was run, as instructed."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean:6-56",
+      "what": "The module docstring has no '## Hypothesis checklist' section (docstring contract, lean-causal/kb/entries/0006 item 4). The gap predates this target: it is already absent at HEAD, and the closer only updated the header and SCOPE. It matters now because the file has 0 sorry and is a graduation candidate.",
+      "fix": "Before graduation, add a checklist row for l.983-984 ('two links of one singular-line point': carried, every pair of links, no hypothesis on the type)."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean:3",
+      "what": "SingularLinesTypeOpen now imports the scaffold module GXScaffold.BBS.VertexGermRigidityAll. SCOPE (a) and the REPORT disclose this. It orders graduation (VertexGermRigidityAll first, then this import line rewritten to GX.BBS.VertexGermRigidityAll); it is not a defect.",
+      "fix": "Master: graduate VertexGermRigidityAll first, then rewrite the import line when moving SingularLinesTypeOpen."
+    }
+  ],
+  "scope": "git status --short: within lean-gx, the target touches only scaffold/GXScaffold.lean (one import line, GXScaffold.BBS.VertexGermRigidityAll; the FlatSheet and ParticleStructure lines are the other closers'), scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean (allowed by the dispatch), the new scaffold/GXScaffold/BBS/VertexGermRigidityAll.lean, and campaign/T-bbs-vertex-germ-rigidity-all/. The other modified paths (papers/*/certificate/restatements.toml and RESTATED.md, roadmap/roadmap.toml, the other closers' files) were already in the session-start snapshot and belong to other loops.",
+  "findings_in_paper": "The REPORT makes no claim of an error in the paper. Its statement that N12's claim holds as stated is confirmed by the proof.",
+  "dec_261b": "The Lean now supports retiring DEC-261 (b)'s hypothesis: vertex_germ_rigidity_all is hypothesis-free, and vertex_germ_rigidity is its special case. Retiring it is a DEC row for the master or author; the Lean does not change DEC-261 by itself, as the REPORT says."
+}

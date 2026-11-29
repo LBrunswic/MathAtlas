@@ -419,3 +419,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0409](entries/0409-the-time-like-indeed-every-h-e-l-is-open.md) | pattern | The time-like (indeed every) H^+-(e(L)) is open |
 | [0410](entries/0410-at-kappa-1-q-p-0-the-centring-translatio.md) | pattern | At kappa = -1, Q(p) < 0, the centring translation of singLine L c has mu = c/2 and sends t |
 | [0411](entries/0411-to-open-i-u-at-a-singular-line-point-use.md) | pattern | To open I^+-_U at a singular-line point use a relay (DevData.exists_line_relay) |
+| [0412](entries/0412-to-read-a-direction-from-a-developed-val.md) | pattern | To read a direction from a developed value D' = h D in the kappa-model, apply tpMk_{p'} co |
+| [0413](entries/0413-gx-gammap-eq-smul-of-apply-eq-self-scaff.md) | pattern | GX.GammaP.eq_smul_of_apply_eq_self (scaffold VertexGermRigidityAll, to graduate) states Fi |
+| [0414](entries/0414-the-cone-angle-of-a-time-like-singular-l.md) | pattern | The cone angle of a time-like singular-line point is a germ invariant |
+| [0415](entries/0415-hastimelikelines-open-subset-reading-and.md) | pattern | HasTimelikeLines (open-subset reading) and IsParticleStructure (vertex reading) are equiva |
+| [0416](entries/0416-absolute-minimality-of-the-chain-precaus.md) | pattern | Absolute minimality of the chain precausality of ANY singular kappa-structure, on every op |
+| [0417](entries/0417-one-sheet-of-x-0-is-gx-sheetstructure.md) | pattern | One sheet of X_0 is GX.sheetStructure  |
+| [0418](entries/0418-minkowski-is-absolutely-minimal-on-every.md) | pattern | Minkowski is absolutely minimal on every open set via Causal.minkowski_causallyArcConnecte |

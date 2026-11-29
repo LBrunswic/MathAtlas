@@ -9,7 +9,7 @@ Target `T-bbs-vertex-germ-rigidity` (`roadmap/roadmap.toml`; research, paper `bb
 DEC-213 (widened: definitional choices), DEC-214 (every `κ`), DEC-252 (b) (`e(𝔢(L))` of record),
 DEC-253 (b), DEC-254, DEC-261 (delegated: the readings of record (a) « vertex germ isomorphism »,
 (b) « semisimple = `Q(p′) ≠ 0` or `ρ′ = 1` », (c) the covering `kPt`, `kDev`)). It supplies step (1) of the tagged `sorry` of
-`GXScaffold.BBS.SingularLinesTypeOpen` (SCOPE (a)) and the germ independence `GX.BBS.FutPast`
+`GX.BBS.SingularLinesTypeOpen` (SCOPE (a)) and the germ independence `GX.BBS.FutPast`
 SCOPE (b) asks for, off light-like lines. Imports the strict `GX.BBS.FutPastLine` and
 `GX.BBS.HSApexDegree`. **0 `sorry`**, standard axioms only. No label is marked (there is none).
 

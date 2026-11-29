@@ -56,13 +56,13 @@ only. No label is marked (there is none).
 | `type(L′) ∈ {type(L), type(L)⁻}` | ✓ `linkType_eq_or_antipode_of_semisimple` |
 | the descent to a circle reading `(B, s ↦ s′, m)` | ✓ `circle_reading_of_vertex`, then `isIsoMoved_of_reading` and `IsIsoMoved.linkType_eq` |
 | the antipodal class constant along every such line | ✓ `IsSingularLine.hasLineClass_of_semisimple` (and the line type) |
-| the tagged `sorry` of `SingularLinesTypeOpen` closed under that hypothesis | ✓ `GXScaffold.BBS.SingularLinesTypeOpen`'s `linkType_eq_or_antipode` is split on `Q(p′) ≠ 0 ∨ ρ′ = 1`: proved in that case from `…linkType_eq_or_antipode_of_semisimple`; its tagged `sorry` (now `SORRY(T-bbs-vertex-germ-rigidity-all)`) remains for `Q(p′) = 0`, `ρ′ ≠ 1` only |
+| the tagged `sorry` of `SingularLinesTypeOpen` closed under that hypothesis | ✓ `GX.BBS.SingularLinesTypeOpen`'s `linkType_eq_or_antipode` is split on `Q(p′) ≠ 0 ∨ ρ′ = 1`: proved in that case from `…linkType_eq_or_antipode_of_semisimple`; its tagged `sorry` (now `SORRY(T-bbs-vertex-germ-rigidity-all)`) remains for `Q(p′) = 0`, `ρ′ ≠ 1` only |
 
 ## SCOPE (disclosed)
 
 * **(a)** Light-like lines with non-trivial (parabolic) holonomy (`Q(p′) = 0`, `ρ′ ≠ 1`) are not
   covered: `GX.GammaLinkCircle.DevData.vertex_germ_rigidity` is not available there
-  (T-bbs-vertex-germ-rigidity-all / -lightlike). `GXScaffold.BBS.SingularLinesTypeOpen` imports
+  (T-bbs-vertex-germ-rigidity-all / -lightlike). `GX.BBS.SingularLinesTypeOpen` imports
   this file and keeps its tagged `sorry` for that case only.
 * **(b)** « The type » is read as in `SingularLinesTypeOpen`: the antipodal class (DEC-254) of
   record, `GX.LinkType.toLine` beside it.

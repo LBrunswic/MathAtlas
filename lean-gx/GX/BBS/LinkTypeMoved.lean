@@ -7,7 +7,7 @@ import GX.BBS.FutPastLine
 # The type of a `(Γ_p, ℓ(p))`-circle is invariant under moved isomorphisms
 
 Target `T-bbs-linktype-moved` (`roadmap/roadmap.toml`, kind research, no label; DEC-228 (a) for
-moved isomorphisms, DEC-214). Source: the step of `GXScaffold.BBS.SingularLinesTypeOpen` SCOPE (a)
+moved isomorphisms, DEC-214). Source: the step of `GX.BBS.SingularLinesTypeOpen` SCOPE (a)
 « the invariance of `LinkType` under moved isomorphisms (`IsIsoMoved`), which no file states »,
 and `papers/bbs/legacy/labeled/colI_v1.tex` l.785 (« mutually non isomorphic »), l.855–922 (the
 types). Imports strict modules only: `GX.BBS.LinkDeterminesDescent` (`IsIsoMoved`, `moveBy`),

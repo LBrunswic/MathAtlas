@@ -96,7 +96,7 @@ marked (no label; the well-definedness of the type is open, SCOPE (c)).
   it is kept for the degree (`LineType.degree`).
 * **(c) Not here: well-definedness.** That two links `𝔢(L)`, `𝔢(L′)` of one point have
   `type(L′) ∈ {type(L), type(L)⁻}` (hence one line type, constant along every singular line) is the
-  tagged `sorry` of `GXScaffold.BBS.SingularLinesTypeOpen` (its SCOPE (a): the descent of a vertex
+  tagged `sorry` of `GX.BBS.SingularLinesTypeOpen` (its SCOPE (a): the descent of a vertex
   germ of `e(𝔢(L))` to an apex germ of `𝔢(L)`, then the converse of l.850–853 and the invariance of
   the type under moved isomorphisms). This file proves the reduction (`hasLineType_of_unique`) and
   everything that does not need it.

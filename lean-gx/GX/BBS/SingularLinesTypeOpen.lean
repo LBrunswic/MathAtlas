@@ -1,5 +1,6 @@
 import GX.BBS.SingularLinesType
 import GX.BBS.SingularLinesTypeSemisimple
+import GX.BBS.VertexGermRigidityAll
 
 /-!
 # The type of a singular line is well defined (up to the antipode) and constant along it: the open step
@@ -8,8 +9,8 @@ Target `T-bbs-singular-lines-type` (`roadmap/roadmap.toml`; DEC-213 (widened), D
 DEC-253 (b), DEC-254). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.983–986 and l.993–994 (prose
 after `bbsdef:singline`, no label of its own). Imports `GX.BBS.SingularLinesType`
 (sorry-free, gradable) and `GX.BBS.SingularLinesTypeSemisimple` (sorry-free, the case
-off light-like parabolic lines). **1 tagged `sorry`, here only, for the case `Q(p′) = 0`, `ρ′ ≠ 1`**,
-so that `SingularLinesType` stays sorry-free. Nothing is marked.
+off light-like parabolic lines) and `GX.BBS.VertexGermRigidityAll` (sorry-free, the case
+`Q(p′) = 0`, `ρ′ ≠ 1`, T-bbs-vertex-germ-rigidity-all). **0 `sorry`**. Nothing is marked.
 
 > Therefore, we can define the type of the singular line: it is the type of the
 > $(\Gamma_p, \ell(p))$-circle describing the singularity type of each of its elements. Therefore,
@@ -21,13 +22,13 @@ so that `SingularLinesType` stays sorry-free. Nothing is marked.
 
 ## Main declarations
 
-* `GX.SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode` — **proved when
-  `Q(p′) ≠ 0 ∨ ρ′ = 1`** (from `…linkType_eq_or_antipode_of_semisimple`,
-  `SingularLinesTypeSemisimple`), **tagged `sorry` for `Q(p′) = 0`, `ρ′ ≠ 1`**: two
+* `GX.SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode` — **proved for every
+  pair of links** (from `…linkType_eq_or_antipode_all`, `VertexGermRigidityAll`; off light-like
+  parabolic lines it is `…linkType_eq_or_antipode_of_semisimple`): two
   links `𝔢(L)`, `𝔢(L′)` of one singular-line point have the same type up to the antipode,
   `type(L′) ∈ {type(L), type(L)⁻}`. Up to the antipode is the most that holds: the antipode does
   occur (`GX.exists_singLine_two_linkTypes`, sorry-free, in `SingularLinesType`).
-* Consequences (resting on that `sorry`), for **the type of record, the antipodal class (DEC-254)**:
+* Consequences, for **the type of record, the antipodal class (DEC-254)**:
   `…IsSingLinePointVia.antiClass_eq`, `GX.SingularChartStructure.HasLineClass.unique`, and the class
   is constant along every singular line, `IsSingularLine.hasLineClass`; for the coarser line type
   (which forgets the cone angle and the positive/negative flag): `…IsSingLinePointVia.linkType_toLine_eq` (the line type
@@ -36,19 +37,25 @@ so that `SingularLinesType` stays sorry-free. Nothing is marked.
   sorry-free reduction `IsSingularLine.hasLineType_of_unique`); the degree along
   a line (`IsSingularLine.degree_eq`, through `GX.LineType.degree`).
 
+## Hypothesis checklist
+
+| paper (colI_v1 l.983–986, l.992–994) | here |
+|---|---|
+| « point x in a singular line », its neighbourhood « isomorphic to the suspension e(Σ_x) », Σ_x = 𝔢(L) (l.978–980) | ✓ `A.IsSingLinePointVia x Δ`: a local model of `x` on the κ-suspension of record of `𝔢(L)`, vertex to `x`, every `κ` |
+| « the type of the `(Γ_p, ℓ(p))`-circle describing the singularity type » (l.983–984), well defined for two such circles `L`, `L′` at one point | ✓ carried for every pair of links, no hypothesis on the type (light-like parabolic lines included): `linkType_eq_or_antipode` through the hypothesis-free `vertex_germ_rigidity_all`, the germ rigidity of record (DEC-268); the type up to the antipode, the antipodal class of record (DEC-254) |
+| « a singular line is time-like, space-like or light-like, and it has a degree » (l.985) | ✓ `linkType_toLine_eq`, `HasLineType.unique`, `IsSingularLine.degree_eq` |
+| « the singularity-type is constant » along a singular line (l.993–994) | ✓ `IsSingularLine.hasLineClass` (DEC-254), `IsSingularLine.hasLineType`; « however see Remark rk:p-p »: up to the antipode only, SCOPE (b) |
+
 ## SCOPE (disclosed)
 
-* **(a) The obstruction, light-like lines with parabolic holonomy only.** An `IsSingLinePointVia`
-  pair gives a vertex germ isomorphism `ψ : e(𝔢(L)) → e(𝔢(L′))` (`exists_vertex_germ`). When
-  `Q(p′) ≠ 0` or `ρ′ = 1`, `GX.GammaLinkCircle.DevData.vertex_germ_rigidity` gives its reading
+* **(a) The route, every pair of links.** An `IsSingLinePointVia`
+  pair gives a vertex germ isomorphism `ψ : e(𝔢(L)) → e(𝔢(L′))` (`exists_vertex_germ`).
+  `GX.GammaLinkCircle.DevData.vertex_germ_rigidity_all` (no hypothesis on `p′`; the case
+  `Q(p′) = 0`, `ρ′ ≠ 1` by T-bbs-vertex-germ-rigidity-all) gives its reading
   `h = diag(1, B)`, `B p = ±p′`; `SingularLinesTypeSemisimple` descends it to a circle reading
   (`circle_reading_of_vertex`), hence `L ≅ L′` or `L ≅ L′⁻` through a move, and the type follows by
-  `IsIsoMoved.linkType_eq` (T-bbs-singular-lines-type-semisimple). The remaining case,
-  `Q(p′) = 0` and `ρ′ ≠ 1` (a light-like line with parabolic holonomy), keeps the `sorry`: there
-  the invariants `linkInv` and the fixed line of `ρ′^m` only place `h p₀` on the developed null
-  line, so `h p₀ = p₀` (radial segments to radial segments) is not proved
-  (T-bbs-vertex-germ-rigidity-all, T-bbs-vertex-germ-rigidity-lightlike). The reading `h` and
-  `m = ±1` (`vertex_reading`, `vertex_reading_unit`) hold there too.
+  `IsIsoMoved.linkType_eq`. The former tagged `sorry` (light-like lines with parabolic holonomy)
+  is closed. Graduating this file needs `VertexGermRigidityAll` graduated first.
 * **(b) The reading of « the type ».** Of record (DEC-254): the antipodal class
   `LinkType.antiClass t = {t, t⁻}`. `GX.LinkType.toLine` (`HSClassification` § 10) factors through
   it and forgets the cone angle and the positive/negative flag. The printed « the
@@ -74,14 +81,12 @@ variable {κ : ℝ} {M : Type*} [TopologicalSpace M] {A : SingularKStructure κ 
   {C' : GammaLinkCircle L'}
 
 /-- **l.983–984: the type of a singular-line point is well defined, up to the antipode.** Two
-links `𝔢(L)`, `𝔢(L′)` of one point have `type(L′) = type(L)` or `type(L′) = type(L)⁻`. See SCOPE (a)
-for the remaining case. -/
+links `𝔢(L)`, `𝔢(L′)` of one point have `type(L′) = type(L)` or `type(L′) = type(L)⁻`. Every pair
+of links (SCOPE (a)). -/
 theorem SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode {Δ : C.DevData}
     {Δ' : C'.DevData} (h : A.IsSingLinePointVia x Δ) (h' : A.IsSingLinePointVia x Δ') :
     C'.linkType = C.linkType ∨ C'.linkType = C.linkType.antipode := by
-  by_cases hp' : Causal.Flat.minkQ (C'.pt : 𝕄) ≠ 0 ∨ Δ'.hol = 1
-  · exact h.linkType_eq_or_antipode_of_semisimple h' hp'
-  · sorry -- SORRY(T-bbs-vertex-germ-rigidity-all): the case Q(p') = 0 and hol' != 1 (light-like line, parabolic holonomy): vertex_germ_rigidity (h p0 = p0, so h = diag(1, B), radial segments to radial segments) is not proved there; linkInv and the fixed line of rho'^m only place h p0 on the developed null line. The other case is proved (linkType_eq_or_antipode_of_semisimple, SingularLinesTypeSemisimple)
+  exact h.linkType_eq_or_antipode_all h'
 
 /-- **The type of record is well defined (DEC-254)**: two links of one point have the same
 antipodal class. -/
