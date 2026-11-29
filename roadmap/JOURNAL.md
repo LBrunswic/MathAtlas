@@ -1469,3 +1469,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - the 19 bbs rows whose OQs DEC-214–249 ruled: 9 marked (5 newly: hs_surface_topological_surface_endowed, case_tachyons_see_remark, has_positive_mass_simple, masspositive, however_no_positive_negative), 10 partial with their targets named (T-bbs-holonomy-bridge gates four positivity rows); refutations kept out of the decls for /restate; the stale IPm mark on the printed lies_domain removed
 - gates: lean-gx ✓, roadmap ✓; hub: only the known red (papers/bbs restate register, /restate's)
 - next: planner — T-bbs-holonomy-bridge, T-bbs-kappa-suspension, T-bbs-p-p-so12, T-bbs-bisusp-quotient
+
+## 2026-11-29 04:30 · plan · roadmap-planner (rule 2, BBS focus)
+- ready (lean-gx): T-bbs-holonomy-bridge (the DEC-232 bridge, gates four marks), T-bbs-kappa-suspension (narrowed to the regular part e*(Σ), one gluing construction for every κ), T-bbs-p-p-so12
+- new: T-bbs-kappa-suspension-vertex (the vertex for compact Σ; the « only if » of « a manifold only when Σ ≅ S² » a named cited input)
+- T-bbs-bisusp-quotient, -singular-ads-spacetime, -singular-lines wait on the suspension pieces
+- next: the three ready closers
