@@ -1772,3 +1772,225 @@ It also has three defined notions:
 - § 3: `GHNonGH.lean` compiled sorry-free, with the core lemma instantiated on `e(𝔢(L))`.
 - § 4: a DEC row taking the class reading, or another restriction. Then T-bbs-s6-stable states
   its theorems over `𝒦`.
+
+## N15 (2026-11-29) — after `PushOffLocal` and `GHNonGH`: the global push-off by a covering of the chain, the transfer of a time function through a stable class, a causality on ũAdS, and a gap in the extended curves of `bbslem:CTC`
+
+*The planner's entry, for roadmap targets T-bbs-s6-pushoff (made ready), T-bbs-s6-stablecausal
+(new), T-bbs-ads-cover-causality (new), T-bbs-ctc-singular and T-bbs-s6-closure-achronal.
+**[l]** is a verbatim quote of a strict lean-gx or lean-causal declaration or docstring at the
+hub's `HEAD` (5166eaa0), with its file. **[p]** is a verbatim quote of
+`papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning, checked against the
+declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** The global push-off needs no new geometry **[r]**. Three inputs suffice. The local
+  form is carried to `M` at every singular point by `futIn_ball_eq_all`, `exists_pushOff_vertex`
+  and `isCurve_of_model`. The local futures and pasts are open there. Regular points are dense
+  near a singular point. A finite covering of the chain's parameters then yields one regular
+  time-like curve. T-bbs-s6-pushoff is ready, writing `PushOff.lean`.
+- **§ 2.** The transfer of a time function from `g` to `g₀` in `bbsrem:stablecausal` is a theorem
+  once the class's domination includes the relations on every open set **[r]**. This is the
+  paper's own reason. The reading adds one field to DEC-270's `StableClass`. With it, DEC-270's
+  fallback is not needed. T-bbs-s6-stablecausal is ready, writing `StableClass.lean`. It also
+  takes the « obvious » half of `bbslem:singstable`.
+- **§ 3.** ũAdS₃ is a regular singular κ-structure at `κ = −1`, so `regularCausality` gives it a
+  Causality with no new estimate **[r]**. That is the missing item (ii) of T-bbs-ads-btz-lines.
+  T-bbs-ads-cover-causality is ready, writing `AdSCoverCausality.lean`.
+- **§ 4.** DEC-267 (d)'s extended curves of `Σ` read `fEps ε ∘ σ` at singular `σ`. But `liftQ`
+  is set to `1` on `𝒮` by convention, so `fEps ε ∘ σ` need not be continuous where `σ` crosses
+  `𝒮` **[r]**. T-bbs-ctc-singular is not made ready.
+
+### 1. The global push-off
+
+**[p]** l.2442–2444: « Moreover, we also have $g_1 \prec g'$ on $M^\ast$. Hence any time-like curve
+for $g_1$ can be slightly perturbed to a time-like curve for $g'$ avoiding the singular lines. »
+
+**[l]** `lean-gx/GX/BBS/PushOffLocal.lean`, SCOPE (b): « The global push-off of l.2442–2444 along a
+chain curve and the junctions through `germ_independence_all` (T-bbs-s6-pushoff); light-like and
+space-like lines; causal (`KLe`) curves; interactions. »
+
+**[l]** `lean-gx/GX/BBS/FutPastConverseAll.lean`, docstring of `futIn_ball_eq_all`: « for every
+local model `φ` at `x` and every small `ε`, in `U_ε = φ⁻¹{r < ε}` the local future of `x` is
+`U_ε ∩ φ⁻¹(e(ℍ⁺(𝔢(L))))`, the local past `U_ε ∩ φ⁻¹(e(ℍ⁻(𝔢(L))))`. »
+
+**Statement to take [r].** Let `κ = −1`, `hA : A.IsParticleStructure`, `U` open, and `a`, `b`
+regular with `(adsParticleCausality hA).lt U a b`. Then there is one curve `γ` with
+`A.IsCurve (KLt (−1)) γ`, `γ 0 = a`, `γ 1 = b`, and every `γ u` regular and in `U`.
+- This is « x ≪ y in M* » of DEC-267 (c), read as a single curve.
+- A chain of regular curves is one regular curve, since every junction is regular
+  (`IsCurve.concat_klt_of_neg`). So the single-curve form is the chain form, and it is the one
+  that `IsAchronalIn A.regOpens` (Achronal.lean) consumes.
+
+**Step A, the local lemma in `M` (L\*) [r].** For every `z ∈ M` and every open `W ∋ z` there is an
+open `V` with `z ∈ V ⊆ W` and three properties:
+- `A.FutIn (KLt (−1)) V z` and `A.PastIn (KLt (−1)) V z` are open;
+- the open set `V`, if `z` is regular, lies in `A.regOpens`;
+- every regular `a ∈ A.PastIn V z` and every regular `b ∈ A.FutIn V z` are joined by a regular
+  `KLt` curve inside `W`.
+
+*Singular `z`.*
+- `hA z` gives `φ` with `A.IsSingLinePointVia z Δ` and `Q(p) < 0`.
+- `futIn_ball_eq_all` gives `V = U_δ` and the two sets as `φ.source ∩ φ⁻¹(suspCone … ∩ ball δ)`.
+  These are open by `isOpen_suspCone` and the continuity of `φ`.
+- `exists_pushOff_vertex` (ε with `φ⁻¹(ball ε) ⊆ W`) gives the curve in the model, regular and in
+  `ball ε`.
+- `isCurve_of_model` carries the curve back. The first clause of `IsIso` keeps it regular, exactly
+  as in the proof of `pushOff_local`.
+
+*Regular `z`.*
+- Take `V` a regular chart neighbourhood inside `W ∩ A.regOpens`.
+- The curves of `A.PastIn V z` and `A.FutIn V z` are then regular, and they are concatenated at
+  the regular `z` (`IsCurve.concat_klt_of_neg`).
+- The openness at a regular point is `lt_right_mem_nhds`. Alternatively, it is the chart image of
+  the open `KLt` cone (`isOpen_klt_right`), cut by a chord (`hasChords_neg`).
+
+**Step B, density [r].** In a particle structure every neighbourhood of a singular point contains
+a regular point. Read it in `φ`: `exists_reg_page` gives a regular point of `e(ℍ^b)` at every
+radius. GHNonGH's `exists_mem_hypPart_notMem_poles` is the same fact at the level of `ℍ^b`.
+
+**Step C, the covering [r].**
+1. Write the chain from `a` to `b` as curves `c₁, …, c_k` inside `U` (`TransGen (CurveJoin …)`).
+2. For every piece `c_j` and every `t ∈ [0, 1]`, take `V_{j,t}` from (L\*) at `c_j(t)` with
+   `W = U`. Continuity of `c_j` gives an open interval `J_{j,t}` with `c_j(J_{j,t}) ⊆ V_{j,t}`.
+3. Take a finite subcover of each `[0, 1]` whose centres include `0` and `1`, and order all
+   centres along the chain. The junctions of the chain are then centres, and so are `a` and `b`.
+4. Between two consecutive centres `z_i = c_j(t_i)` and `z_{i+1} = c_j(t_{i+1})` of one piece, pick
+   `s_i` in both intervals. By sub-arcs (`IsCurve.comp_affine`), `y_i = c_j(s_i)` lies in
+   `A.FutIn V_i z_i ∩ A.PastIn V_{i+1} z_{i+1}`. This set is open by (L\*), so by Step B it
+   contains a regular `w_i`. If either centre is regular, `y_i` already lies in a regular `V` and
+   `w_i = y_i` will do.
+5. At each centre `z_i`, (L\*) joins `w_{i−1}` to `w_i` by a regular curve. At `a` and `b`, the
+   sub-arcs inside the regular `V`'s do it.
+6. Concatenate at the regular `w_i` (`IsCurve.concat_klt_of_neg`, AdSLocTrans).
+
+This route needs no `germ_independence_all` at the junctions, since (L\*) uses only the
+single-curve sets at its own centre. It also needs no Lebesgue number: a finite subcover of
+each piece suffices.
+
+**Instance.** In `e(𝔢(L))` (`DevData.isParticleStructure`), take regular `a ∈ e(ℍ⁻)` and
+`b ∈ e(ℍ⁺)` near the vertex, related by the radial chain through the vertex. Any cone angle works,
+`3π` among them as in `exists_pushOff_instances`.
+
+**Weak point.** Step A at a regular `z`, if `A.FutIn V z` is not open for the chart neighbourhood
+chosen. The fix is to replace the single-curve set by the chain set
+`{y | TransGen (CurveJoin … V) z y}`, which `lt_right_mem_nhds` makes a neighbourhood. At a
+regular `z`, a chain inside a regular `V` is one curve (`transGen_curveJoin_iff`).
+
+### 2. The transfer of a time function, and the « obvious » half of `bbslem:singstable`
+
+**[p]** l.2413–2418: « Theorem~\ref{thm.stabletime} is still valid in this more general context.
+Indeed, there is a smooth Lorentzian metric $g$ such that $g_0 \prec g \prec g'$, which is stably
+causal since $g$ is dominated by the achronal metric $g'$. Hence there is a time function $T$ for
+the metric $g$, which is still a time function for $g_0$ since $g_0 \prec g$: causal curves for
+$g_0$ are causal curves for $g$. »
+
+**[p]** l.2430–2431: « The fact that $(M^\ast, g_0)$ is stably causal as soon as $(M, g_0)$ is
+stably causal is obvious. »
+
+**[l]** `lean-causal/Causal/Morphism.lean`: « `defi:fonction_temps` (DEC-10): a **time function** is
+a strong morphism to the timelike line `(ℝ, ≤, <)`. »
+
+**The reading [r]** (DEC-213, definitional; it amends DEC-270 by one field). DEC-270's
+`StableClass` gets the field
+`dom_sub : dom g g′ → ∀ U x y, (g.le U x y → g′.le U x y) ∧ (g.lt U x y → g′.lt U x y)`.
+- This is « causal curves for g₀ are causal curves for g » (l.2418), read on the relations of
+  every open set.
+- It holds for the printed class. StableCausality SCOPE (a) shows that tangent domination makes
+  a `g`-causal curve inside `U` a `g′`-time-like curve inside `U`, on every open `U`.
+
+**The transfer [r].** Let `IsTimeFunction g T` and `dom g₀ g`. Then `T` is a time function of
+`g₀`:
+- `continuous` and `isOpenMap` do not depend on the causality;
+- `map_le` and `map_lt` compose `dom_sub` with those of `g` at the same `V = T⁻¹U`.
+
+So DEC-270's fallback (« strictly increasing along causal curves ») is not needed.
+
+**`bbsrem:stablecausal` [r].** For every `𝒦` with `BEE96StableTimeIn 𝒦` and every Causality `g₀`
+with `IsStablyCausalIn 𝒦 g₀`, `g₀` has a time function:
+1. interpose `g` between `g₀` and the witness `g′`;
+2. `g` is `IsStablyCausalIn 𝒦` through `g′`;
+3. the input gives a time function of `g`;
+4. the transfer gives one of `g₀`.
+
+The converse (« still valid » read as an equivalence for `g₀`) is not argued at l.2413–2418. It
+is recorded as open, not claimed.
+
+**The « obvious » half [r].** The restriction to an open `W` is lean-causal's
+`(C.restrict W).toSubtype` (`Causal/Local.lean`, `GluingCausality.onOpen`). It preserves
+chronology, `Dominates` (a basis of neighbourhoods inside `W`) and the inclusions of `dom_sub`.
+- In the relational reading of DEC-259 (c): `IsStablyCausal g → IsStablyCausal g|W`, for
+  every `W`.
+- In the class reading: a class `𝒦*` on `W` and a restriction compatibility
+  (`g′ ∈ 𝒦 → g′|W ∈ 𝒦*`, `dom g g′ → dom* g|W g′|W`) give
+  `IsStablyCausalIn 𝒦 g₀ → IsStablyCausalIn 𝒦* g₀|W`.
+
+The « if » half (l.2431–2444: `g″` near the lines, the gluing, the push-off) stays in
+T-bbs-s6-stable.
+
+**Instance.** On `ℝ`, take the class `{timelikeLine}` with `dom g g′ := g′ = timelikeLine ∧ dom_sub
+∧ Dominates g g′`.
+- Interposition is by `g := g′` (`dominates_timelikeLine_timelikeLine`).
+- `BEE96StableTimeIn` holds by `bee96StableTime_timelikeLine`.
+- `g₀ = lightlikeLine` is dominated: the same `le`, an empty `lt`, and
+  `dominates_lightlikeLine_timelikeLine`.
+- The theorem returns a time function of `lightlikeLine`. This is consistent with
+  `lightlikeLine_isTimeFunction_id`.
+
+### 3. A causality on ũAdS₃
+
+**[l]** `lean-gx/GX/BBS/AdSCover.lean`, docstring of `AdSCover.IsCausalCurve`: « continuous, and
+near every parameter its development `π ∘ γ` is monotone for the local causal relation `KLe (−1)`
+of `X₋₁` (FutPast's `RegClause` read through the developing map `π`; `KLe` is `G₋₁`-invariant,
+`kle_smul_iff`). »
+
+**Route [r].**
+1. `adsCoverChartedSpace` and `maximalAtlas_adsCover` make `AdSCover 2` a
+   `SingularKStructure (−1)` with `sing = ∅`, its atlas the maximal atlas. `compatible` holds
+   because the chart changes lie in `gxGroupoid`, and `support_eq` because every point has a
+   chart.
+2. Its curves of record are `AdSCover.IsCausalCurve`, for `KLe` by `kle_chart_iff` and for `KLt`
+   by the same proof with `klt_smul_iff`.
+3. `regularCausality (hasChords_of_nonpos …) rfl` is its Causality.
+4. Then:
+   - `θ` is non-decreasing for its `≤` on every open set (`monotoneOn_angle_of_isCausalCurve`
+     along each curve of a chain);
+   - `adsCentre n ≪ adsCentre (n + 1)` (`isCausalCurve_axis`);
+   - `I⁺(𝒜_n) ∩ 𝒜_m = ∅` for `m < n` (`le_of_isCausalCurve_adsChart`).
+
+This gives item (ii) of T-bbs-ads-btz-lines (« no Causality of ũAdS is built »). The futures
+`I^±(c̃)` of a lifted geodesic are then the Causality's own `Iplus`/`Iminus` of a set.
+
+### 4. The extended causal curves of `Σ` (DEC-267 (d)): the convention on `𝒮`
+
+**[l]** `lean-gx/GX/BBS/CTCVertex.lean`, docstring of `liftQ`: « the Minkowski square of the lift of
+`σ` in any lifted chart at `σ` (`liftQ_eq`: chart-independent, the lifts changing by `SO₀(1,2)`);
+`1` on `𝒮`, where it is not used. »
+
+**[r]** Under DEC-267 (d), `fEps ε ∘ σ` is used at the singular parameters of `σ`, where `liftQ`
+takes the conventional value `1`.
+- Near a singular point `s` of the de Sitter region, `liftQ` tends to the Minkowski square of a
+  lift of the apex of the link at `s`. That limit is not `1` in general.
+- So `fEps ε ∘ σ` can jump on the ray `e(s)` exactly where `σ` crosses `s`. A curve through `s`
+  would then fail FutPast's continuity, and the extended curves would be empty through `𝒮`
+  without anyone noticing.
+
+**What a ready target needs.** One of two things, to be chosen with its grounds:
+- **(i)** `liftQ` extended to `𝒮 ∩` (de Sitter region) by its limit, which needs the HS local
+  model at `s` (HSSingularities);
+- **(ii)** a reading of record that replaces `fEps` by any continuous positive radius `r` along `σ`
+  with `[σ, r]` a FutPast `KLe` curve. This is weaker, and it is the paper's « projected along the
+  radial directions » (l.1097).
+
+The slide step at a ray (T-bbs-ctc-singular's evidence) is also still unconfirmed. This entry
+settles neither.
+
+### 5. What would settle this entry
+
+- § 1: `PushOff.lean` compiled sorry-free. It must contain (L\*), the density lemma, the global
+  push-off for every open `U`, and the instance in `e(𝔢(L))`.
+- § 2: `StableClass.lean` compiled sorry-free, with the transfer, `bbsrem:stablecausal` for every
+  `𝒦`, the restriction half and the instance on `ℝ`. A delegated DEC row amending DEC-270 by
+  `dom_sub` is also needed.
+- § 3: `AdSCoverCausality.lean` compiled sorry-free.
+- § 4: a choice between (i) and (ii), then a closer on T-bbs-ctc-singular's rays part.

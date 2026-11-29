@@ -1681,3 +1681,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: d693e715 cb71946d 49a9ef10 76476943 (ledgers)
 - wall time: 14:19–15:20; agents in parallel: 2
 - next: no BBS closer ready: the planner (s6-pushoff global, s6-closure-achronal, s6-stable, vertex-germ-rigidity-general research, ctc-singular, ads-btz-lines)
+
+## 2026-11-29 15:35 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-s6-pushoff (global, single regular curve), T-bbs-s6-stablecausal (new: StableClass, bbsrem:stablecausal, the restriction half of bbslem:singstable), T-bbs-ads-cover-causality (new: ũAdS as a regular κ-structure with its Causality)
+- research: papers/bbs/NOTES-3+1.md N15 (the global push-off route, dom_sub, the causality on ũAdS₃, a gap in DEC-267 (d): liftQ = 1 on 𝒮 makes the slices jump)
+- delegated DEC-272: dom_sub added to the stable class (amends DEC-270), the push-off's single-curve conclusion, the extended curves of Σ by a positive radius (amends DEC-267 (d))
+- planned: s6-closure-achronal (route written), s6-stable (the « if » half), ads-btz-lines (on -ads-cover-causality), ctc-singular
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-pushoff, T-bbs-s6-stablecausal, T-bbs-ads-cover-causality (taken in place of T-arch-package-leases under the BBS focus)
