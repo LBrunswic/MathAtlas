@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-s6-ghnongh",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:ghnongh",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Reported partial and unmarked, with no **`bbsrem:ghnongh`** mark in the module docstring. The statement was read against l.2457-2461 and the lean-causal definitions (Causal/Cauchy.lean IsCauchySurfaceOn: every inextensible causal curve of W meets the set exactly once; Flat/Achronal.lean IsAchronal: no lt ⊤ between two points of S; Inextensible.lean Inextensible = CausalCurveIn and not Extensible). bbsrem_ghnongh: kappa = -1, IsParticleStructure, [T2Space M], S achronal for adsParticleCausality hA, A.sing.Nonempty, conclusion ¬ IsCauchySurfaceOn A.regOpens (S ∩ A.regOpens). It is at least the paper's statement: a Cauchy surface of record gives achronality (IsCauchySurfaceFor's 5th conjunct, used in the corollary IsCauchySurfaceFor.not_isCauchySurfaceOn_regOpens, any C, identified with adsParticleCausality through causality_eq_of_toPrecausality_eq). T2 is part of 'spacetime'/manifold, so it is not an added restriction. A.sing.Nonempty is the only added hypothesis. It is disclosed, partial is justified (the remark is false at sing = ∅), and it is weaker than the planner's 'S ∩ A.sing nonempty', for which the roadmap had planned to mark the row. Mathematics checked. (1) Core lemma: exists_isCurve_klt_sing_reg builds a KLt curve gamma with gamma 0 = x' (a line point, singular through hphi.1), gamma 1 = x, gamma(1/2) = y regular (u off the poles, r = delta/2 > 0). exists_regular_piece trims it to [a,b] with a < 1/2 < b, singular ends and regular interior; it is correct by closedness of the singular set and sSup/sInf. Each point gamma(s), s < 1, is ≪ x through the nondegenerate affine sub-curve on [s,1] (hu1 : s < 1), so the curve lies in I⁻(x) whatever b is. The future end converges to gamma b, which is singular but not necessarily x. That is disclosed as SCOPE (c), and the Lean conclusion claims only 'in I⁻(x)'. (2) Two-ended inextensibility: futureInextensible_Ioo_of_tendsto takes the sup sigma of phi(]a,b[) in the extension's domain, shows c -> c'(sigma) by continuity, and gets c'(sigma) = Q ∉ W from T2, against c'(sigma) ∈ W. This is sound. The past end is the dual via neg_Ioo and dual_futureInextensible_iff. inextensible_regOpens feeds the continuity of FutPast's curve at 0 and 1 within Icc. (3) Both-curves argument: c ⊂ I⁻(x) and c' ⊂ I⁺(x) are inextensible in M*. If both met S at p and q, then p ≪ x ≪ q by TransGen.trans, contradicting achronality. This is valid and needs no point of S on the singular set, so the generalisation in SCOPE (b) is genuine. Instances: exists_inextensible_lt_instance (e(𝔢(L)), cone angle pi, kappa = -1) instantiates the core lemma. exists_bbsrem_ghnongh_instance instantiates every hypothesis together (T2, IsParticleStructure, sing nonempty) with S = ∅ and a nontrivial conclusion. Since S is universally quantified, this is adequate non-vacuity. A non-empty achronal S on a particle model is not exhibited, and neither is a Cauchy surface of record with a particle (so the corollary has no instance at kappa = -1 with a particle). Both are disclosed in SCOPE (d) and the REPORT kb_proposals. Degenerate finding: isCauchySurfaceOn_regOpens_of_sing_eq_empty (every kappa: regOpens = ⊤, the last conjunct of IsCauchySurfaceFor) is correct, and the sheet instance (kappa = 0) is a genuine Cauchy surface of record. Correctly named 'imprecise', with no not_ name."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/GHNonGH.lean: exit 0, no output. The single grep hit for 'sorry' is the docstring text '**0 `sorry`**'. #print axioms through a probe (a copy of the file plus 18 #print lines, under the campaign directory, deleted afterwards): all 18 declarations named in the REPORT give [propext, Classical.choice, Quot.sound]. No set_option. Imports are GX.BBS.CauchySurface and GX.BBS.ParticleStructure only, with no Causal.* import (DEC-33). None of the 18 new names occurs as a declaration in GX/ or elsewhere in scaffold/, including PushOffLocal.lean. Scope: git status shows, in lean-gx, only the new GHNonGH.lean, the one import line added to GXScaffold.lean (diff checked), and the campaign directory. PushOffLocal.lean belongs to the other closer, and the other modified paths (restatements, roadmap) belong to other loops and predate this audit."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/GHNonGH.lean:556",
+      "what": "The docstring of IsCauchySurfaceFor.isCauchySurfaceOn_regOpens_of_sing_eq_empty is titled 'The remark needs a singular point on `S`'. The lemma is about A.sing = ∅, and bbsrem_ghnongh (SCOPE (b)) shows that the singular point need not lie on S.",
+      "fix": "Retitle it 'The remark needs a singular point' (somewhere in M, not on S)."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/GHNonGH.lean:20",
+      "what": "'With no singular point the conclusion is false' is stated for the Cauchy surfaces of record. The degenerate case is instantiated only at kappa = 0 (the flat sheet), while the remark is about AdS (kappa = -1). The general lemma covers kappa = -1, and the SCOPE (a) disclosure ('the library having no regular kappa = -1 Cauchy surface') is accurate. The sentence would be clearer if it said that the concrete counter-instance is kappa = 0.",
+      "fix": "Optional: say in the header line that the counter-instance is the kappa = 0 sheet and the kappa = -1 case is the every-kappa lemma."
+    }
+  ]
+}

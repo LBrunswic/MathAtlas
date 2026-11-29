@@ -438,3 +438,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0428](entries/0428-kle-kbase-kstraight-u-gives-u-future-cau.md) | pattern | KLe κ (kBase) (kStraight κ u) gives u future causal and KLe κ (kStraight κ u) (kBase) give |
 | [0429](entries/0429-pitfall.md) | pattern | Pitfall |
 | [0430](entries/0430-a-vertex-of-e-with-is-an-interaction.md) | pattern | A vertex of e(Σ) with 𝒮 = ∅ is an interaction |
+| [0436](entries/0436-the-graph-chart-sqrt-1-q-m-m-of-ads-near.md) | pattern | The graph chart (sqrt(1+Q M), M) of AdS near p0 is chronological for small M |
+| [0437](entries/0437-curves-of-the-regular-part-of-e-l-at-a-t.md) | pattern | Curves of the regular part of e(𝔢(L)) at a time-like p |
+| [0438](entries/0438-concatenate-regular-curves-of-the-model.md) | pattern | Concatenate regular curves of the model through the structure level |
+| [0439](entries/0439-pitfall.md) | pattern | Pitfall |
+| [0440](entries/0440-a-causal-curve-of-w-over-a-b-converging.md) | pattern | a causal curve of W over ]a,b[ converging at both ends to points off W is inextensible in  |
+| [0441](entries/0441-to-get-a-curve-of-the-regular-part-out-o.md) | pattern | to get a curve of the regular part out of a FutPast IsCurve on [0,1] with singular ends an |
+| [0442](entries/0442-at-a-singular-point-x-of-a-particle-stru.md) | pattern | at a singular point x of a particle structure, a second vertex reading at a nearby line po |
+| [0443](entries/0443-a-regular-point-of-b-l-exists-as-soon-as.md) | pattern | a regular point of ℍ^b(𝔢(L)) exists as soon as the part is non-empty |
+| [0444](entries/0444-an-achronal-set-meeting-the-singular-set.md) | pattern | an achronal set meeting the singular set of e(𝔢(L)) is not available (achronality of {x} i |

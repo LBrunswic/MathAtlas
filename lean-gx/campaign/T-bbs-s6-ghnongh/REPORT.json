@@ -1,0 +1,101 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-ghnongh",
+  "files": [
+    "scaffold/GXScaffold/BBS/GHNonGH.lean"
+  ],
+  "import_lines": [
+    "scaffold/GXScaffold.lean: import GXScaffold.BBS.GHNonGH (after InteractionClauseOpen)"
+  ],
+  "builds": true,
+  "build_notes": "lake env lean -DwarningAsError=true passes with no output; lake build GXScaffold.BBS.GHNonGH built only this module (8674/8674, nothing upstream rebuilt). No linter option set. Imports the strict GX.BBS.CauchySurface and GX.BBS.ParticleStructure only (DEC-33: no Causal.* import).",
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:ghnongh",
+      "tex_lines": [
+        2457,
+        2461
+      ],
+      "status": "closed",
+      "marked": true,
+      "decls": [
+        "GX.SingularChartStructure.bbsrem_ghnongh",
+        "GX.SingularChartStructure.IsCauchySurfaceFor.not_isCauchySurfaceOn_regOpens",
+        "GX.SingularChartStructure.exists_inextensible_lt_of_mem_sing",
+        "GX.SingularChartStructure.exists_inextensible_gt_of_mem_sing",
+        "GX.SingularChartStructure.IsCauchySurfaceFor.isCauchySurfaceOn_regOpens_of_sing_eq_empty",
+        "GX.sheetStructure_isCauchySurfaceOn_regOpens_slice"
+      ],
+      "hypotheses": [
+        {
+          "paper": "M a singular AdS manifold with only massive particles and no interaction (l.2276-2277)",
+          "here": "weakened",
+          "note": "A : SingularKStructure (-1) M with A.IsParticleStructure (any cone angle; no interaction is a theorem, DEC-267 (a))"
+        },
+        {
+          "paper": "M a spacetime",
+          "here": "carried",
+          "note": "[T2Space M]; used only for uniqueness of limits at the two ends of the witness"
+        },
+        {
+          "paper": "S a Cauchy surface of M",
+          "here": "weakened",
+          "note": "bbsrem_ghnongh uses only that S is achronal for adsParticleCausality hA; the Cauchy surface of record (DEC-269 (a), any Causality C) in the corollary"
+        },
+        {
+          "paper": "a Cauchy surface of M* (the regular part)",
+          "here": "carried",
+          "note": "lean-causal IsCauchySurfaceOn A.regOpens (S ∩ A.regOpens), A.regOpens = A.singᶜ (DEC-14)"
+        },
+        {
+          "paper": "(implicit) M has a singular point",
+          "here": "carried",
+          "note": "A.sing.Nonempty, the form of record under DEC-271 (delegated); without it the remark is false (finding)"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.2457-2461 is imprecise as printed: with no singular point M* = M and every Cauchy surface of M is one of M* (GX.SingularChartStructure.IsCauchySurfaceFor.isCauchySurfaceOn_regOpens_of_sing_eq_empty, every κ; concrete instance GX.sheetStructure_isCauchySurfaceOn_regOpens_slice, the slice t = 0 of the flat sheet, κ = 0). The remark presumes a particle. Degenerate case, so 'imprecise', not a refutation, and no not_ name.",
+        "With one singular point the remark is stronger than printed: for EVERY S achronal for the § 6 Causality (S need not be a Cauchy surface of M, nor meet the singular set) S ∩ M* is not a Cauchy surface of M*. At a singular point x, one inextensible causal curve of M* lies in I⁻(x) and one in I⁺(x); if both met S, the two meeting points would be chronologically related through x.",
+        "The mechanism differs from the paper's 'causal curves can exit the regular region through a time-like singularity': the paper's picture is a curve crossing S through a particle. The proof never uses a crossing. Every singular point x is a past (future) endpoint, in M*, of an inextensible causal curve of M* inside I⁻(x) (I⁺(x)), and that alone kills Cauchy-ness in M*."
+      ],
+      "questions": [
+        "Settled by DEC-271 (delegated): the remark concerns a spacetime with at least one particle; marked under it."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.futureInextensible_Ioo_of_tendsto",
+    "GX.pastInextensible_Ioo_of_tendsto",
+    "GX.inextensible_Ioo_of_tendsto",
+    "GX.SingularChartStructure.IsCurve.curveOn_Icc",
+    "GX.SingularChartStructure.IsCurve.exists_regular_piece",
+    "GX.SingularChartStructure.IsCurve.inextensible_regOpens",
+    "GX.BiSusp.exists_notMem_poles_of_mem_nhds",
+    "GX.GammaLinkCircle.DevData.exists_mem_hypPart_notMem_poles",
+    "GX.SingularChartStructure.exists_isCurve_klt_sing_reg",
+    "GX.SingularChartStructure.exists_isCurve_klt_reg_sing",
+    "GX.exists_inextensible_lt_instance",
+    "GX.exists_bbsrem_ghnongh_instance"
+  ],
+  "instances": [
+    "GX.exists_inextensible_lt_instance: the model e(𝔢(L)) at κ = −1 of the elliptic circle of cone angle π (exists_isMassiveParticleStructure) is a particle structure with a singular point x, and an inextensible causal curve of its regular part lies in I⁻(x) (T2 from GammaLinkCircle.t2Space_susp and Susp.instT2Space).",
+    "GX.exists_bbsrem_ghnongh_instance: the same model gives every hypothesis of bbsrem_ghnongh at once ([T2Space], IsParticleStructure, sing non-empty, S = ∅ achronal), and the conclusion.",
+    "GX.sheetStructure_isCauchySurfaceOn_regOpens_slice: the degenerate case. The flat sheet has no singular point, and its Cauchy slice stays a Cauchy surface of the regular part."
+  ],
+  "kb_proposals": [
+    "lean-gx: a causal curve of W over ]a,b[ converging at both ends to points off W is inextensible in W, [T2Space] only (GX.inextensible_Ioo_of_tendsto; the past end by dual_futureInextensible_iff and neg_Ioo). It is the two-ended form of lean-causal's inextensible_Iio_of_tendsto_not_mem.",
+    "lean-gx: to get a curve of the regular part out of a FutPast IsCurve on [0,1] with singular ends and one regular point, trim it. Take the sSup of the singular parameters before the regular one and the sInf after it (IsCurve.exists_regular_piece, closedness of A.sing). This needs no regularity of the legs, which exists_line_relay and suspCone_subset_radial do not state.",
+    "lean-gx: at a singular point x of a particle structure, a second vertex reading at a nearby line point x' = φ⁻¹(singLine c) is φ.trans (centrePH c) (centrePH_spec, IsIso.trans). image_subset-style radial curves in the two readings then join x' to x through a regular point, with concat at the regular junction (isLocTrans_klt_neg).",
+    "lean-gx: a regular point of ℍ^b(𝔢(L)) exists as soon as the part is non-empty: every neighbourhood in BiSusp has a non-pole point (GX.BiSusp.exists_notMem_poles_of_mem_nhds).",
+    "lean-gx: an achronal set meeting the singular set of e(𝔢(L)) is not available (achronality of {x} is chronology at x; no time function on the model). Non-vacuity of achronality hypotheses on singular models currently rests on S = ∅."
+  ],
+  "notes": "Route: N14 § 3, with one change disclosed in the docstring. exists_line_relay was not used: its statement hides that the relay point w is singular and that its curves are regular. Steps 2-4 are replaced by a second vertex reading at a nearby line point x' (centrePH) and a regular junction y close to x'. Step 5 needs no regularity of the legs: the curve is trimmed to its maximal regular piece. Step 6 is strengthened. Using both the past and the future core curve, achronality of S and A.sing.Nonempty suffice, with no point of S required on the singular set. For bbsrem:ghnongh the roadmap planned 'Writes lean-gx/GX/BBS/GHNonGH.lean (new), marks bbsrem:ghnongh'. Graduation is the loop's: the file is warningAsError-clean. The label is reported unmarked because of the added A.sing.Nonempty (see the question). Related flat analogue: lean-causal Causal.Model.EAlphaCauchy.not_isCauchySurfaceOn_regOpens_slice (axis removed from E_α).",
+  "audit": "AUDIT-1 minor; both findings fixed (l.556 retitled, header states κ = 0 counter-instance and κ = −1 via the every-κ lemma)"
+}

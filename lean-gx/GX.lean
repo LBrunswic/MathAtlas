@@ -147,5 +147,7 @@ import GX.BBS.CauchySurface
 import GX.BBS.LinkDeterminesOpposite
 import GX.BBS.LinkDeterminesOpen
 import GX.BBS.InteractionClause
+import GX.BBS.GHNonGH
+import GX.BBS.PushOffLocal
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
