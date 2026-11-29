@@ -1448,3 +1448,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub: only the known red (papers/bbs restate register, /restate's)
 - commits: ba2c15c1 (+ ledgers)
 - next: lean-gx BBS closers (T-bbs-kappa-model, T-bbs-hs-futpast, T-bbs-ipm-rulings) and T-bbs-recurate-ruled (master)
+
+## 2026-11-29 03:10 · wave of 3 · T-bbs-kappa-model, T-bbs-hs-futpast, T-bbs-ipm-rulings
+- T-bbs-kappa-model: the κ-family X_κ, G_κ (DEC-214), every κ and dimension; stabiliser SO₀(1,d), HS^d the link; rays and E_κ(p₀) = {x₀ > −1} at κ = −1; l.631–632 imprecise (the conjugate point excluded); audit minor (fixed)
+- T-bbs-hs-futpast: the causal clauses of bbsprop:classising at the HS level (component counts by type); l.538–539 refuted as a characterization (Misner); unmarked, the AdS half waits on the umbrella's parts; audit minor (fixed)
+- T-bbs-ipm-rulings: the arcs in their ruled forms; bbsdef:lies_denote_respectively_set, lies_domain_respectively_set, circle_developing_map_preimages marked under DEC-218 and the new delegated DEC-248 (i±_c at light-like p as a closure; « open domain » an open set); audit minor (fixed)
+- all three graduated to strict GX/BBS (lean-gx 108 strict files)
+- gates: lean-gx ✓, roadmap ✓, registers ✓; hub: only the known red (papers/bbs restate register, /restate's)
+- commits: 23c859a3 f7c04e95 11dd1a80 42ed368f
+- next: T-bbs-susp-independence, T-3p1-theorem-m-theta-zero, T-bbs-recurate-ruled (master); T-bbs-kappa-suspension now has its base
