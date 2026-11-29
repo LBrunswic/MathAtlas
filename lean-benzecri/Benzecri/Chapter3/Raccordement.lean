@@ -12,7 +12,7 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 `papers/benzecri/legacy/labeled/benzecri1960_ch3.tex` (TO BE CHECKED BY THE AUTHOR; checked here
 against the scan, PDF p. 56). Target T-bz-c3-raccordement.
 
-* `bzprop:c3s6p3_raccordement` — `benzecri1960_ch3.tex:1527` (l.1527–1548, proof l.1550–1568),
+* **`bzprop:c3s6p3_raccordement`** (marked under DEC-247) — `benzecri1960_ch3.tex:1527` (l.1527–1548, proof l.1550–1568),
   NOT marked (partial): the statement is proved for `n ≥ 1` (`Benzecri.prop3_raccordement`), in
   the stronger « accolant » form (`Benzecri.prop3_accole`: `g₁` the identity), and it FAILS in
   `S(0)` (`Benzecri.raccordement_dimZero`, « imprecise »: the hypotheses hold there, the

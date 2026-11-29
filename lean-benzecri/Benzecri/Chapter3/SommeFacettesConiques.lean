@@ -8,7 +8,7 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 `papers/benzecri/legacy/labeled/benzecri1960_ch3.tex` (TO BE CHECKED BY THE AUTHOR, OQ-160),
 checked against the OCR layer of PDF p. 49. Target T-bz-c3-somme-facettes-coniques.
 
-* `bzrem:c3s4r1_somme_facettes_coniques` — `benzecri1960_ch3.tex:1142` (Remarque, l.1142–1148;
+* **`bzrem:c3s4r1_somme_facettes_coniques`** (marked under DEC-246) — `benzecri1960_ch3.tex:1142` (Remarque, l.1142–1148;
   no proof printed) — NOT marked: a reading. `Benzecri.SommeFacettes.remarque_somme_facettes_coniques`
   proves, for `E = ⊕ Lᵢ` (`DirectSum.IsInternal L`), `Wᵢ` a convex body of `lᵢ = s(Lᵢ − O)`
   (`IsCorpsConvexeDans`) and every `w` sum of the `Wᵢ` (§ 2 Déf. 5, `EstSommeS w W`, which

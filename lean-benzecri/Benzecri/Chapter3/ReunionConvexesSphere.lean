@@ -12,7 +12,7 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 statement was checked here against the page image of the scan, PDF p. 53). Target
 T-bz-c3-reunion-convexes-sphere.
 
-* `bzthm:c3s5t1prime_reunion_convexes_sphere` — `benzecri1960_ch3.tex:1399` (printed
+* **`bzthm:c3s5t1prime_reunion_convexes_sphere`** (marked under DEC-244) — `benzecri1960_ch3.tex:1399` (printed
   « THÉORÈME 1 », the théorème 1′ of the head of § 5, l.1399–1411; proof l.1414–1418) —
   `Benzecri.reunion_convexes_sphere` (TFAE of I′, II′, III′ for a convex body `W` of `S(n)`, every
   `n`, `n = 0` included), and the stronger `Benzecri.reunion_convexes_sphere_of_isCompact` (`W`

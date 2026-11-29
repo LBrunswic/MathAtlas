@@ -9,7 +9,7 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 `papers/benzecri/legacy/labeled/benzecri1960_ch3.tex` (TO BE CHECKED BY THE AUTHOR).
 Target T-bz-c3-balayable-somme-cor.
 
-* `bzcor:c3s2p5c_balayable_somme_quelconque` — `benzecri1960_ch3.tex:623` (statement l.623–626,
+* **`bzcor:c3s2p5c_balayable_somme_quelconque`** (marked under DEC-245) — `benzecri1960_ch3.tex:623` (statement l.623–626,
   proof l.628–632), NOT marked: it carries Prop. 4's added hypothesis `¬ ContientDroite (F w)`
   (OQ-168, OQ-171) and the reading `w ≠ ∅`, as Prop. 5 does. PROVED with no `sorry`:
   `Benzecri.Sphere.corollaire_balayable_somme`: for `w` open, convex, nonempty, of empty noyau,

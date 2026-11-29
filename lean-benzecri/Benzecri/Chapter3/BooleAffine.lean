@@ -11,7 +11,7 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 `papers/benzecri/legacy/labeled/benzecri1960_ch3.tex` (TO BE CHECKED BY THE AUTHOR; checked here
 against the page image). Target T-bz-c3-boole-affine. Any real vector space `E` for Théorème 2.
 
-* `bzthm:c3s2t2_algebre_boole_affine` — `benzecri1960_ch3.tex:526` (Théorème 2, l.526–532,
+* **`bzthm:c3s2t2_algebre_boole_affine`** (marked under DEC-239) — `benzecri1960_ch3.tex:526` (Théorème 2, l.526–532,
   no proof printed beyond « De là on déduit aussitôt le », l.524), NOT marked (« le conjugué »
   depends on OQ-163, see SCOPE): `Benzecri.theoreme2`, the
   structure `Benzecri.algebreBoole` on `Benzecri.Distingues W`; closure and De Morgan:
@@ -19,7 +19,7 @@ against the page image). Target T-bz-c3-boole-affine. Any real vector space `E` 
   `inf_sup_le_of_estDistingue`; « le conjugué » under the three readings of Déf. 4 (OQ-163):
   `conjugue_le_of_sontConjugues`, `conjugue_eq_of_disjoint`, `conjugue_eq_of_isSommeConvexes`,
   `demiDroite_complement_conjugue`.
-* `bzcor:c3s2t2c_algebre_parties_affine` — `benzecri1960_ch3.tex:535` (Corollaire, l.535–542, no
+* **`bzcor:c3s2t2c_algebre_parties_affine`** (marked under DEC-239) — `benzecri1960_ch3.tex:535` (Corollaire, l.535–542, no
   proof printed), NOT marked: the printed lower bound `1` fails at `n = 0` (« imprecise », see
   SCOPE): `Benzecri.corollaire_algebre_parties` (the corrected statement: `≤ n`, and `≥ 1` when
   `n ≥ 1`), `Benzecri.isoParties` (the Boolean algebra is the algebra of parts of the set

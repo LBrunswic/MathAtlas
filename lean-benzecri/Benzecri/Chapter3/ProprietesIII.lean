@@ -11,7 +11,7 @@ T-bz-c3-proprietes-i-ii. `E` is a real topological vector space, locally convex 
 printed; `I(V, W)` is `Benzecri.ProprieteI` (Déf. 1), « le support $L$ de $V$ » is
 `affineSpan ℝ V`, « variété d'appui » is `Benzecri.IsVarieteAppui` (Déf. 3).
 
-* `bzprop:c3s5p8_proprietes_I_II` — `benzecri1960_ch3.tex:1323` (Prop. 8, l.1323–1337, proof
+* **`bzprop:c3s5p8_proprietes_I_II`** (marked under DEC-239) — `benzecri1960_ch3.tex:1323` (Prop. 8, l.1323–1337, proof
   l.1340–1364) — `Benzecri.proprietes_I_II` (with `[Nontrivial E]`), `Benzecri.proprietes_I_II_of_ne`
   (no `Nontrivial`, for `V ≠ W`); the halves `Benzecri.proprieteI_of_proprieteII` (any `T₁`
   topology, no compactness) and `Benzecri.proprieteII_of_proprieteI`. New definitions
@@ -24,7 +24,7 @@ printed; `I(V, W)` is `Benzecri.ProprieteI` (Déf. 1), « le support $L$ de $V$ 
 * **`bzcor:c3s5p8c1_II_appui`** — `benzecri1960_ch3.tex:1366` (Cor. 1, l.1366–1370, no proof
   printed) — `Benzecri.proprieteII_appui`, in every space (dimension 0 included). Instance:
   `bordCarre_proprieteII`.
-* `bzcor:c3s5p8c2_II_section_appui` — `benzecri1960_ch3.tex:1373` (Cor. 2, l.1373–1376, no proof
+* **`bzcor:c3s5p8c2_II_section_appui`** (marked under DEC-239) — `benzecri1960_ch3.tex:1373` (Cor. 2, l.1373–1376, no proof
   printed) — `Benzecri.proprieteII_section_appui` (with `[Nontrivial E]`). Imprecise in dimension
   0: `Benzecri.section_appui_dimZero`. Instance: `lineY0_proprieteII`.
 

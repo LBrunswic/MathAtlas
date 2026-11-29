@@ -8,7 +8,7 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 `papers/benzecri/legacy/labeled/benzecri1960_ch3.tex` (TO BE CHECKED BY THE AUTHOR).
 Target T-bz-c3-balayable-somme-prop5.
 
-* `bzprop:c3s2p5_balayable_somme` — `benzecri1960_ch3.tex:613` (Prop. 5, l.613–621), NOT marked
+* **`bzprop:c3s2p5_balayable_somme`** (marked under DEC-245) — `benzecri1960_ch3.tex:613` (Prop. 5, l.613–621), NOT marked
   (it inherits Prop. 4's added hypothesis `¬ ContientDroite (F w)`, OQ-168, and the reading of
   « avec les notations de la proposition 4 », OQ-171): `Benzecri.Sphere.prop5_balayable_somme`,
   PROVED with no `sorry`: for every enumeration `l` of the simple distinguished subvarieties and

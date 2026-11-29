@@ -12,7 +12,7 @@ T-bz-c3-reunion-convexes. `I(V, W)` is `Benzecri.ProprieteI` (Déf. 1), `II(V, W
 is `Benzecri.IsVarieteAppui` (Déf. 3). The space is a finite-dimensional real Hausdorff
 topological vector space (its topology is then the canonical one).
 
-* `bzthm:c3s5t1_reunion_convexes_affine` — `benzecri1960_ch3.tex:1381` (Theorem 1, l.1381–1392;
+* **`bzthm:c3s5t1_reunion_convexes_affine`** (marked under DEC-240) — `benzecri1960_ch3.tex:1381` (Theorem 1, l.1381–1392;
   no proof printed beyond the lead-in « Des propositions 7, 8 et 4 résulte le », l.1378–1379) —
   `Benzecri.reunion_convexes_affine` (TFAE of I, II, III, with `[Nontrivial E]`),
   `Benzecri.reunion_convexes_affine_of_ne` (no `Nontrivial`, for `V ≠ W`); the parts

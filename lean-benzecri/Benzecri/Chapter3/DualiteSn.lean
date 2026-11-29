@@ -23,7 +23,7 @@ nothing here waits on OQ-160's reading of « mis en dualité »; `D′ = D` ther
   `Benzecri.Sphere.prop8` proves the printed « est un convexe » (`D(K)` a closed convex part) *and*
   the stronger « est un corps convexe » the proof gives (`isCorpsConvexeS_D`, OQ-160 (a)), so
   either ruling marks with no Lean change.
-* `bzrem:c3s3r1_transposition` — `benzecri1960_ch3.tex:863` (Remark). Not marked (a reading,
+* **`bzrem:c3s3r1_transposition`** (marked under DEC-238) — `benzecri1960_ch3.tex:863` (Remark). Not marked (a reading,
   and a finding): « la transposition » is read as the dual representation `g ↦ ᵗg⁻¹`
   (`dualRep`, `dualRepEquiv`, `dotPairing_dualRep`), which induces `Δ`, an involutive automorphism
   of `GS(n, ℝ)` (`Delta`, `Delta_mk`, `Delta_Delta`), and `Δ(g) W = D(g(D W))` for every

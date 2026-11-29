@@ -24,7 +24,7 @@ checked against the page image (PDF p. 49). Target T-bz-c3-facette-conique. The 
   (`isFacetteConique_iff_forall`). Instances: the vertex of the closed triangle is conical
   (`FacetteConiqueInstance.isFacetteConique_vertex0`); the boundary point of a closed round cap
   is a facette that is not (`FacetteConiqueInstance.cap_facette_example`).
-* `bzprop:c3s4p10_contingent_conique` — `benzecri1960_ch3.tex:1122` (Prop. 10, l.1122–1125;
+* **`bzprop:c3s4p10_contingent_conique`** (marked under DEC-243) — `benzecri1960_ch3.tex:1122` (Prop. 10, l.1122–1125;
   proof l.1127–1130) — NOT marked: imprecise. `Benzecri.prop10_contingent_conique` proves it for
   a conical facette of support `L ≠ S(n)`: the contingent is a convex part containing `L`,
   identified (`convexQuotientEquiv`) with its image in `S(n)/L`, and under any linear
@@ -32,7 +32,7 @@ checked against the page image (PDF p. 49). Target T-bz-c3-facette-conique. The 
   `S(m)`. The printed statement fails at the interior facette, which is always conical with
   support `S(n)`, and `S(n)/S(n)` is empty (`Benzecri.interior_facette_conique`): no convex body
   lives there. The core: `Benzecri.isCorpsConvexeS_image_quotient`.
-* `bzdef:c3s4d6_base_facette_conique` — `benzecri1960_ch3.tex:1132` (Déf. 6, l.1132–1140) — NOT
+* **`bzdef:c3s4d6_base_facette_conique`** (marked under DEC-243) — `benzecri1960_ch3.tex:1132` (Déf. 6, l.1132–1140) — NOT
   marked: a reading. `Benzecri.Sphere.IsBaseFacetteConique` with « `S(n)` somme de `L` et de
   `L′` » read through the printed bracket « [L ∩ L′ = ∅, S(n) enveloppe convexe de L et L′] »
   (`EstSommeLineaire`, equivalent to `IsCompl L L′`: `estSommeLineaire_iff`). Read literally

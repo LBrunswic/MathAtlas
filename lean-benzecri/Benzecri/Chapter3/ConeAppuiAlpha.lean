@@ -10,7 +10,7 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 Target T-bz-c3-cone-appui-alpha. Props. 1–2 over arbitrary real vector spaces (no topology);
 Déf. 3 and Prop. 3 on `S(n)` with the dot product (`dotPairing`).
 
-* `bzprop:c3s4p1_alpha_cone_appui` — `benzecri1960_ch3.tex:907` (Prop. 1, l.907–922; proof
+* **`bzprop:c3s4p1_alpha_cone_appui`** (marked under DEC-238) — `benzecri1960_ch3.tex:907` (Prop. 1, l.907–922; proof
   l.924–939) — NOT marked (a finding, OQ-162 (a)): `Benzecri.Sphere.prop1_coneAppui`, true with
   (2) read « rencontre $W$ en un point distinct de $a$, $a'$ » (half-lines with their ends
   excluded); false with closed half-lines, the reading recorded for Déf. 1′

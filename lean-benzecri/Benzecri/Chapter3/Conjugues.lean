@@ -16,9 +16,9 @@ Target T-bz-c3-conjugues. Any real vector space `E`, any dimension, no topology.
   with `D'` dropped); reading (b), the supplementary pairs, `Benzecri.theoreme1_supplementaires`
   (also: `L ⊓ D`, `L' ⊓ D` supplementary in `D`, `span (W ∩ D) = D`); reading (c), Déf. 1's sum,
   `Benzecri.theoreme1_sommeConvexes`. True under all three readings.
-* `bzlem:c3s2l1_projection_somme` — `benzecri1960_ch3.tex:466` (Lemme, l.466–469, proof
+* **`bzlem:c3s2l1_projection_somme`** (marked under DEC-237) — `benzecri1960_ch3.tex:466` (Lemme, l.466–469, proof
   l.471–477), NOT marked (reading (b) of OQ-163, see SCOPE): `Benzecri.lemme_projection_somme`.
-* `bzcor:c3s2t1c_projections_commutent` — `benzecri1960_ch3.tex:503` (Corollaire, l.503–509,
+* **`bzcor:c3s2t1c_projections_commutent`** (marked under DEC-237) — `benzecri1960_ch3.tex:503` (Corollaire, l.503–509,
   proof l.511–521), NOT marked (reading (b) of OQ-163, see SCOPE):
   `Benzecri.corollaire_projections_commutent`; the four-fold decomposition of the proof,
   `Benzecri.corollaire_decomposition`.

@@ -19,7 +19,7 @@ Target T-bz-c3-facette-duale. On `S(n)` with the dot product (`dotPairing n`), `
   $F'$ … on a $\langle F, F'\rangle=0$ ») `orthFacettes_of_exists`.
 * **`bzprop:c3s4p5_orthogonalite_alpha`** — `benzecri1960_ch3.tex:1032` (Prop. 5, l.1032–1039;
   proof l.1041–1044) — `Benzecri.Sphere.prop5_orthogonalite`.
-* `bzprop:c3s4p6_facette_duale` — `benzecri1960_ch3.tex:1046` (Prop. 6, l.1046–1049; proof
+* **`bzprop:c3s4p6_facette_duale`** (marked under DEC-239) — `benzecri1960_ch3.tex:1046` (Prop. 6, l.1046–1049; proof
   l.1051–1054) — NOT marked (a reading): `Benzecri.Sphere.prop6_facetteDuale`, true with
   « facette » in the extended sense of § 1 l.289–290 (the facette `∅` of dimension `−1` when the
   noyau is empty, strict `IsFacetteKExt`); false for the facettes of Déf. 4, which are nonempty
