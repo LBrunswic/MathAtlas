@@ -1,0 +1,89 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-particle-structure",
+  "files": [
+    "scaffold/GXScaffold/BBS/ParticleStructure.lean (new; 0 sorry; passes lake env lean -DwarningAsError=true; sets no linter option; imports the strict GX.BBS.TimelikeCausality and GX.BBS.SingularLinesTypeSemisimple only; ready to graduate to GX/BBS/ParticleStructure.lean)",
+    "scaffold/GXScaffold.lean (one import line added after GXScaffold.BBS.SingularCausalityOpen)"
+  ],
+  "builds": true,
+  "build_note": "lake build GXScaffold.BBS.ParticleStructure: success, nothing upstream rebuilt. No name clash with GX/ or the scaffold (grepped every new top-level name).",
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "T-bbs-s6-particle-structure (research target, no paper label; prose l.2276-2277, l.2294-2298)",
+      "tex_lines": [
+        2276,
+        2277
+      ],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.SingularChartStructure.IsParticleStructure",
+        "GX.SingularChartStructure.IsMassiveParticleStructure",
+        "GX.SingularChartStructure.IsMassiveParticleStructure.isParticleStructure",
+        "GX.SingularChartStructure.isMassiveParticleStructure_iff_mass_pos",
+        "GX.SingularChartStructure.isMassiveParticleStructure_iff_forall",
+        "GX.SingularChartStructure.IsParticleStructure.isSingLinePoint",
+        "GX.SingularChartStructure.IsParticleStructure.isSingularLine_singleton",
+        "GX.SingularChartStructure.IsParticleStructure.not_isInteraction",
+        "GX.SingularChartStructure.IsParticleStructure.hasTimelikeLines",
+        "GX.SingularChartStructure.isParticleStructure_iff_hasTimelikeLines",
+        "GX.SingularChartStructure.adsParticleCausality",
+        "GX.SingularChartStructure.adsParticleCausality_toPrecausality",
+        "GX.SingularChartStructure.IsSingLinePointVia.coneAngle_eq_of_timelike",
+        "GX.GammaLinkCircle.DevData.isParticleStructure",
+        "GX.GammaLinkCircle.DevData.isMassiveParticleStructure",
+        "GX.exists_isMassiveParticleStructure",
+        "GX.exists_isParticleStructure_not_massive",
+        "GX.exists_adsParticleCausality_lt"
+      ],
+      "hypotheses": [
+        {
+          "paper": "M a singular AdS manifold (l.2276)",
+          "here": "weakened",
+          "note": "the predicates and their consequences hold for every singular kappa-structure (DEC-214); the Causality adsParticleCausality is at kappa = -1 (DEC-265)"
+        },
+        {
+          "paper": "only massive particules (l.2277)",
+          "here": "carried",
+          "note": "IsParticleStructure: every singular point has a vertex reading IsSingLinePointVia x Delta with Q(p) < 0 (the paper's massive particle: any time-like line, l.276, l.535, l.1169-1171); the positive-mass form IsMassiveParticleStructure adds coneAngle < 2 pi (equivalently 0 < mass), presupposed by the wedge coordinates of l.2294-2298 (DEC-259 (b), DEC-267 (a))"
+        },
+        {
+          "paper": "and no interaction (l.2277)",
+          "here": "proved",
+          "note": "IsParticleStructure.not_isInteraction: a theorem, not a clause (DEC-267 (a))"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "No defect of the paper found. « No interaction » (l.2277) is redundant once every singular point is a particle: a singular-line point x lies on the singular line {x}, so it is not an interaction.",
+        "Route item (5) holds in full and at every kappa, not only at kappa = -1: IsParticleStructure is equivalent to the existing HasTimelikeLines (open-subset reading). The centring translation centrePH (SingularLines) already composes with any chart sending x onto the line, with the same Delta, so Q(p) < 0 is kept.",
+        "The time-like type and the cone angle of a singular-line point do not depend on the local model (IsSingLinePointVia.coneAngle_eq_of_timelike, from linkType_eq_or_antipode_of_semisimple). So for both predicates the « some local model » reading of DEC-255 (a) and the « every local model » reading are the same (isMassiveParticleStructure_iff_forall). Holonomy alone would not separate them: cone angles pi and 3 pi have the same half-turn holonomy. The proof goes through the lifted holonomy recorded in linkType."
+      ],
+      "questions": [
+        "Reading taken (DEC-267 (a), DEC-259 (b), for the master to record with these citations): in the paper's own terms a « massive particle » is any time-like singular line, of any cone angle, negative mass included (l.276, l.535, rk:masspositive l.1169-1171). The printed l.2277 « only massive particules » is therefore IsParticleStructure, and the § 6 Causality uses only it. IsMassiveParticleStructure (m = 1 - theta/2pi > 0, cone angle < 2 pi) is the positive-mass form. l.2297-2298 supports it for § 6: the wedge {2 alpha pi < Arg z < 2 pi} removed and glued there is a wedge only when alpha = 1 - m < 1, i.e. m > 0. Each § 6 result should be stated under the weaker predicate its proof uses."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.exists_isMassiveParticleStructure: e(e(L)) for the elliptic L = R/<delta> at the pole, cone angle pi, every kappa: IsMassiveParticleStructure with non-empty singular set",
+    "GX.exists_isParticleStructure_not_massive: e(e(L)) for L = R/<delta^3>, cone angle 3 pi, every kappa: IsParticleStructure, not IsMassiveParticleStructure (every vertex reading of singLine L 0 has cone angle 3 pi), non-empty singular set. The two predicates differ.",
+    "GX.exists_adsParticleCausality_lt: at kappa = -1 a particle structure (the model of exists_timelike_line_lt) whose adsParticleCausality relates two singular points chronologically",
+    "GX.GammaLinkCircle.DevData.isParticleStructure / isMassiveParticleStructure: every local model e(e(L)) with Q(p) < 0 (and coneAngle < 2 pi), every kappa"
+  ],
+  "extra_decls": [
+    "GX.GammaLinkCircle.region_of_timelike",
+    "GX.GammaLinkCircle.exists_linkType_eq_timelike",
+    "GX.GammaLinkCircle.coneAngle_eq_of_linkType"
+  ],
+  "kb_proposals": [
+    "The cone angle of a time-like singular-line point is a germ invariant: IsSingLinePointVia.coneAngle_eq_of_timelike (ParticleStructure). Use it rather than holonomy conjugacy, which cannot tell pi from 3 pi.",
+    "HasTimelikeLines (open-subset reading) and IsParticleStructure (vertex reading) are equivalent at every kappa. Downstream § 6 results can take either; IsParticleStructure is the hypothesis of record (DEC-259 (b))."
+  ],
+  "notes": "Graduation is one git mv to GX/BBS/ParticleStructure.lean and an import line in GX.lean; the file imports strict modules only. The planner's title wrote the converse as κ = −1 only; it is proved for every κ."
+}
