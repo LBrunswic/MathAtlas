@@ -1737,3 +1737,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 1df03e62 a73dc975 844daa3a 73189228 (ledgers)
 - wall time: 16:44–17:25; agents in parallel: 3
 - next: T-bbs-s6-restrict ready; the planner (ctc-singular assembly, ads-btz-domain on cover-futures, s6-line-time, s6-coincide)
+
+## 2026-11-29 17:40 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-ctc-singular (the rays part, curves avoiding the vertex), T-bbs-ads-btz-domain (E between c̃ and c̃₊ and its three printed pieces), with T-bbs-s6-restrict
+- research: papers/bbs/NOTES-3+1.md N18 (the closed-radius reading; E(c̃); bbscor:bordgh is not a property of causally convex sets in general, a Minkowski diamond shows it, but holds for a Cauchy image; coincide reduced to a connectedness lemma)
+- the AdS refutations of l.473–478 sit in sub:backgroundads, under no ledger label; they stay background-prose findings (journal, Lean, commit)
+- planned: T-bbs-ctc-vertex, T-bbs-s6-bordgh
+- delegated DEC-275 (the closed radius, amending DEC-272 (c); the btz-domain normalisation); OQ-175 untouched
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-ctc-singular, T-bbs-s6-restrict, T-bbs-ads-btz-domain

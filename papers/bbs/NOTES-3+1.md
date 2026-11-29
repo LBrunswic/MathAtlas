@@ -2389,3 +2389,206 @@ and the § 6 class does not assume finiteness. The rigidity route:
 - § 4: `SingularLineCurves.lean`.
 - § 5: a local time function near a time-like line, or a counterexample to the coverage.
 - § 6: (b) at a singular point.
+
+## N18 (2026-11-29) — after `AdSCoverFutures`, `SingularLineCurves` and `CauchyConvex`: the extended closed curves of `bbslem:CTC` need a closed radius; the domain between a lifted geodesic and its conjugate; `bbscor:bordgh` is not a property of every causally convex open set; `bbslem:coincide` at a singular point by the connectedness of the regular part
+
+*The planner's entry, for roadmap targets T-bbs-ctc-singular (made ready, rays part),
+T-bbs-ads-btz-domain (made ready), T-bbs-ctc-vertex and T-bbs-s6-bordgh (new, planned), and the
+refinement of T-bbs-s6-coincide. **[l]** is a verbatim quote of a strict lean-gx declaration or
+docstring at the hub's `HEAD` (fa39dd48), with its file. **[p]** is a verbatim quote of
+`papers/bbs/legacy/labeled/colI_v1.tex`. **[d]** is a verbatim quote of
+`registers/DECISIONS.md`. **[r]** is the planner's reasoning, checked against the declarations
+it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** Under DEC-272 (c) an extended *closed* causal curve of `Σ` must carry a closed radius
+  (`r 0 = r 1`). With a free radius every `Σ` with a regular hyperbolic point would have one
+  **[r]**. With it, the rays part of `bbslem:CTC` is assembly on `SingularLineCurves` **[r]**.
+- **§ 2.** For the instance geodesic `c̃ = adsInstLift`, `E(c̃) = {0 < θ < π, |y₂| < r sin θ}`.
+  Its three printed pieces (l.488–491) come out exactly, the lifted plane included **[r]**.
+- **§ 3.** The printed proof of `bbscor:bordgh` calls it « a general property of causally convex
+  open subsets ». The frontier covering fails for a Minkowski diamond. It holds once `i(M)`
+  contains a Cauchy surface of `M′`, and the rest of the corollary is order-theoretic **[r]**.
+- **§ 4.** The closedness step (b) of N17 § 6 at a singular point reduces to the connectedness of
+  the regular part of small neighbourhoods **[r]**.
+- **The question of l.473–478.** No ledger label covers it: the passage lies in
+  `\subsection{…}\label{sub:backgroundads}` (l.379) before the first labelled environment after
+  it, `bbsprop:classising` (l.531). The nearest labelled row using such a domain is
+  `bbsrem:open_domain_intersection_future` (l.1379), and it is about `E(c)` for a geodesic `c`,
+  not `E(p)`.
+
+### 1. The extended closed curves of `bbslem:CTC`
+
+**[d]** DEC-272 (c): « an extended causal curve of Σ through singular points is one with some
+continuous positive radius r along σ such that [σ, r] is a FutPast KLe curve, the paper's
+« projected along the radial directions » (l.1097), fEps its instance off 𝒮 ».
+
+**[p]** l.1096–1099: « Conversely, if $e(\Sigma)$ has a CCC, it can be projected along the radial
+directions on a surface corresponding to a fixed value of $t$, keeping it causal, as can be seen
+from the explicit form of the metric on $e(\Sigma)$ above. It follows that, when $e(\Sigma)$ has a
+CCC, $\Sigma$ also has one. »
+
+**[l]** `lean-gx/GX/BBS/SingularLineCurves.lean`, docstring of `not_isClosedCurve_ray`: « **No
+closed causal curve inside one singular ray** (CTCVertex's `IsClosedCurve`: closed, not
+constant). »
+
+**[l]** `lean-gx/GX/BBS/CTCOnlyIf.lean`, docstring of `exists_timelike_not_hasRegCCC`:
+« **Instance: a time-like line** (every `κ`): `e(𝔢(L))`, `L` time-like, has no closed causal
+curve in its regular part (its de Sitter part has none, `hasCCC_iff_misner`). »
+
+**A free radius is too wide [r].**
+- DEC-272 (c) defines the extended causal curves. It does not say what an extended *closed*
+  causal curve is.
+- Take `σ` closed only, with `r` free. Let `σ` be a small loop at regular points of the
+  hyperbolic disc `ℍ⁺` of `Σ` around an apex.
+- Over `ℍ⁺` the suspension is the future of the vertex. A curve `[σ, r]` there is future
+  time-like as soon as `r` increases fast enough against the hyperbolic speed of `σ`.
+- Then `[σ, r]` is a FutPast causal curve with `σ` closed and not constant, and it is not closed.
+- This happens at `Σ = 𝔢(L)` with `L` time-like, whose de Sitter part has no closed causal curve
+  (`GammaLinkCircle.DevData.not_hasCCC_of_timelike`, HSCausal). So under the free reading the
+  extended notion would not restrict to `HasCCC` on `Σ ∖ 𝒮`.
+- Recommended reading (definitional, DEC-213; an amendment of DEC-272 (c) for the master to
+  record): an extended closed causal curve is a closed non-constant `σ` with a radius `r`,
+  `r 0 = r 1`, such that `[σ, r]` is a FutPast `KLe` curve. Equivalently, `[σ, r]` is a closed
+  causal curve of `e(Σ)` avoiding the vertex.
+
+**The assembly [r]** (file `CTCSingular.lean`).
+1. *The regular case.* Take `σ` valued in `Σ ∖ 𝒮`.
+   - `[σ, r]` meets no point of `kSuspStructure_sing` (SingularAdS: `Susp.O ∪ Susp.mk '' (B.sing ×ˢ univ)`, by `rfl`).
+   - It is closed, and non-constant because `σ` is. So it gives `HasRegCCC`, and
+     `bbslem_CTC_onlyIf_reg` gives `HasCCC`.
+   - Conversely `fEps 1 ∘ γ` is such a curve (`isClosedCurve_fEps`, `fEps_notMem_sing`).
+2. *Off the vertex.* Let `Γ` be a closed causal curve of record avoiding `Susp.O`. Put
+   `σ = Susp.dir ∘ Γ` (continuous where `r > 0`, `continuousAt_dir`) and `r = Γ.r`
+   (`Susp.continuous_r`), so that `Γ = [σ, r]` (`mk_dir_r`).
+   - If `Γ` meets no ray over `𝒮`, then 1 applies.
+   - Otherwise a constant `σ ≡ σ₀` has `σ₀ ∈ 𝒮`, and `Γ` lies in `suspCone {σ₀}`, against
+     `not_isClosedCurve_ray`. So `σ` is not constant.
+3. *The « if ».* The curve `[σ, r]` itself is the closed causal curve.
+4. *Through interactions.* `IsCurveV.isCurve` transfers the result to `IsClosedCurveV`.
+
+What the closer should disclose: `σ` is not shown to avoid `ℍ^±` at its singular points. The
+trapping argument `false_of_cone` needs regular cone charts along the whole curve.
+
+**What would settle § 1.** `CTCSingular.lean` compiled with 1–4, and an instance: a curve through
+a ray over a space-like or light-like apex, or the non-existence statement at a Misner line.
+
+### 2. The domain between `c̃` and `c̃₊`
+
+**[p]** l.487–491: « The intersection between the future of $c$ and the past of $c_+$ is the union of:
+\begin{itemize}
+\item a wedge between two light-like half-planes both containing $c$ in their boundary,
+\item a wedge between two light-like half-planes both containing $c_+$ in their boundary,
+\item the space-like 2-plane between ${\mathcal A}_0$ and ${\mathcal A}_1$. »
+
+**[l]** `lean-gx/GX/BBS/AdSCoverFutures.lean`, SCOPE (d): « **(d) Not here.** The futures of a lifted
+space-like geodesic `c̃` (l.488–491; T-bbs-ads-btz-lines) and the domain of T-bbs-ads-btz-domain. »
+
+**[l]** `lean-gx/GX/BBS/AdSConjugate.lean`, docstring of `adsInstLift`: « The lift in `𝒜₀` of the
+branch `a > 0` of `c = X ∩ span(p₀, (0, (0, e₁)))`. »
+
+**Computation [r].** By `adsInst_conjugate`, `c̃ = {(0, b e₀) | b ∈ ℝ}` and
+`c̃₊ = adsNegLift '' c̃ = {(π, b e₀)}`. Write `w = (θ, y)` and `r = √(1 + |y|²)`.
+- *The distance to the geodesic.* By `cos_adsSphDist`,
+  `cos d(Y_{(0, b e₀)}, Y_w) = (1 + b y₁)/(√(1 + b²) r)`.
+  - By Cauchy–Schwarz this is at most `√(1 + y₁²)/r`, with equality at `b = y₁`.
+  - So the distance `δ(w)` from `Y_w` to the half great circle of `c` is attained, and
+    `sin δ = |y₂|/r < 1`.
+- *The future and the past.* By `adsCoverCausality_lt_iff_adsSphDist` at `U = ⊤`:
+  - `w ∈ I⁺(c̃) ↔ δ(w) < θ ↔ 0 < θ ∧ (π/2 ≤ θ ∨ |y₂| < r sin θ)`;
+  - `w ∈ I⁻(c̃₊) ↔ δ(w) < π − θ`.
+- *The domain.* `E(c̃) = {0 < θ < π ∧ |y₂| < r sin θ}`. In the ambient coordinates
+  `π w = (r cos θ, r sin θ, y)`, this is `{|y₂| < t}` over the slab `0 < θ < π`.
+- *The pieces.*
+  - `E ∩ 𝒜₀ = {x₀ > 0, |y₂| < t}`. This is the wedge between the half-planes `t = ±y₂`. Their
+    normals `(0, 1, 0, ∓1)` are light-like, and both half-planes contain `c` (`t = y₂ = 0`).
+  - `E ∩ 𝒜₁` is the same wedge over `x₀ < 0`, around `c₊`.
+  - `E ∩ {θ = π/2}` is the whole lifted plane, since `r > |y₂|`.
+  - Nothing else: `0 < θ < π` lies in `𝒜₀ ∪ {θ = π/2} ∪ 𝒜₁`.
+
+So l.488–491 is exact as printed, unlike l.473–478: there the plane is listed. The general `c`
+reduces to `adsInstLift` only by an isometry of `G₋₁` carrying `(p, c)` to `(p₀, adsInstLift)`,
+which the library does not provide (AdSConjugate SCOPE (d)). The instance is the normalisation
+of record, as in AdSCoverFutures.
+
+**What would settle § 2.** `AdSDomainGeodesic.lean` compiled with the domain, the three pieces and
+an instance on the boundary (`(π/4, (0, 1))`: `r sin θ = 1 = y₂`, not in `E`).
+
+### 3. `bbscor:bordgh`
+
+**[p]** l.2637–2639: « The boundary of the image of a Cauchy embedding $i: M \to M'$
+is the union of two closed edgeless achronal subsets $S^+$, $S^-$ of $M'$,
+and $i(M)$ is the intersection between the past of $S^+$ and the future of $S^-$. »
+
+**[p]** l.2645–2646: « This is a general property of causally convex open subsets: $S^+$ (resp.
+$S^-$) is the set of elements in the boundary of $i(M)$ whose past (resp. future) intersects
+$i(M)$. The proof is straightforward and left to the reader. »
+
+**A causally convex open set where it fails [r].** In Minkowski `2+1`, take
+`U = I⁺(p) ∩ I⁻(q)`, with `p = (−1, 0)` and `q = (1, 0)`.
+- `U` is open and causally convex.
+- Take `x = (0, (1, 0))` on its rim. It lies on the light cones of `p` and of `q`.
+- `u ≪ x` with `u ∈ U` would give `p ≪ x`, so `I⁻(x) ∩ U = ∅`. Likewise `I⁺(x) ∩ U = ∅`.
+- So `x ∈ ∂U` lies in neither `S⁺` nor `S⁻`.
+
+The corollary itself is not refuted. The diamond is not the image of a Cauchy embedding into
+Minkowski space: it contains no Cauchy surface of it. What fails is the « general property »
+of the proof.
+
+**Route for a Cauchy image [r].** Let `U = i(M)` and `x ∈ ∂U`.
+1. `S⁺ ∩ S⁻ = ∅`: `u ≪ x ≪ u′` with `u, u′ ∈ U` would put `x` in `U`
+   (`causallyConvexIn_range`).
+2. *Achronal.* Suppose `x ≪ x′` in `S⁺`. Then `I⁺(x) ∩ U = ∅` by 1. But `I⁺(x)` is an open
+   neighbourhood of `x′ ∈ closure U` (`isOpen_lt_right`), so it meets `U`.
+3. *Edgeless.* Let `u ∈ U` with `u ≪ x`, and take a neighbourhood `V ⊆ I⁺(u)` of `x`.
+   - `y ≪ x` in `V` gives `y ∈ U`: `I⁺(y)` meets `U` near `x`, and `u ≪ y`, so convexity applies.
+   - `z ≫ x` gives `z ∉ closure U`.
+   - A curve from `y` to `z` inside `V` therefore has a first frontier point. It lies in
+     `I⁺(u)`, so in `S⁺`.
+
+   No local time function is needed, unlike the closure lemma of N17 § 5.
+4. *Closed.* `S⁺ = ∂U ∩ I⁺(U)` is relatively open in `∂U`, and so is `S⁻`. Given 5, they
+   partition `∂U`, so each is closed.
+5. *The covering, the one step to confirm.* An inextensible causal curve through `x` meets
+   `i(S)` at some `y ≠ x`, so `y ≤ x` or `x ≤ y`. To get `u ≪ x` with `u ∈ U` one needs a
+   push-up `u ≪ y ≤ x ⇒ u ≪ x`. lean-causal's `Causality` has no such axiom. Only
+   `lt_of_lt_of_le_of_cover` (ArcConnected) and `lt_of_lt_of_le_of_not_mem` (SingularFlat) hold,
+   under hypotheses.
+6. `U = I⁻(S⁺) ∩ I⁺(S⁻)` needs the same push-up, and a reading when `S^±` is empty (the
+   printed « Each of $S^+$, $S^-$ might be empty », l.2642). The reading of record has to be fixed
+   there.
+
+**What would settle § 3.** The push-up for the § 6 class (from `pushOff` and the stable class), or
+a counterexample at a singular line. Then `BordGH.lean` on the slab of T-bbs-s6-restrict.
+
+### 4. `bbslem:coincide`, step (b) at a singular point
+
+**[p]** l.2611–2612: « Since there is only a finite number of singular lines
+in $M$, there is a time-like geodesic segment $[y, x]$, where $y$ lies in $S$, »
+
+**[l]** `lean-gx/GX/BBS/PushOff.lean`, module docstring: « **Density** (§ 2)
+`…IsParticleStructure.exists_notMem_sing`: every non-empty open set meets the regular part (`exists_reg_page` read through a vertex model). »
+
+**[r]** Let `W` be the interior of `{i₁ = i₂}`.
+- *Regular points.* `W ∩ M*` is open, and closed in `M*`. At `x ∈ closure W ∩ M*`, `i₁ x = i₂ x`
+  by continuity into a Hausdorff `N`. Both maps are then read near `x` by elements of `G_κ` that
+  agree on an open set, so they are equal.
+- *A singular point.* Let `x ∈ closure W` be singular, and let `V` be a neighbourhood of `x` such
+  that `V ∖ sing` is connected.
+  - `W ∩ V ∖ sing` is non-empty by density, and clopen in `V ∖ sing` by the regular case.
+  - So `i₁ = i₂` on `V ∖ sing`, and on `V` by density and continuity. Hence `x ∈ W`.
+- *Where `V` comes from.* In a line model `e(𝔢(L))`, near a point of the line,
+  `V ∖ sing` is a product of an open piece of `𝔢(L) ∖ 𝒮` with an interval of radii, connected when that piece is.
+  No declaration of the library states it.
+
+**What would settle § 4.** A lemma « every singular point of a particle structure has arbitrarily
+small neighbourhoods with connected regular part ». Then step (b) holds and T-bbs-s6-coincide is
+ready on T-bbs-s6-restrict.
+
+### 5. What would settle this entry
+
+- § 1: `CTCSingular.lean`.
+- § 2: `AdSDomainGeodesic.lean`.
+- § 3: the push-up for the § 6 class, or a counterexample.
+- § 4: the connectedness of the regular part of small neighbourhoods of a singular point.
