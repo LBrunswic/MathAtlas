@@ -1545,3 +1545,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: d57923bb e8f65690 e9f2cb05 17b0666d (ledgers)
 - wall time: 07:29–08:00; agents in parallel: 3
 - next: T-bbs-s6-achronal, T-bbs-jpm, T-bbs-tachyon-links
+
+## 2026-11-29 08:35 · wave of 3 · T-bbs-s6-achronal, T-bbs-jpm, T-bbs-tachyon-links
+- T-bbs-s6-achronal: closed 3/3 labels (bbsdef:subset_achronal_resp_acausal, bbsdef:locally_achronal_subset_edgeless, bbsdef:space_like_surface_closed_edgeless), marked under DEC-257 with structure-level instances on GX.flatStructure; audits AUDIT-1 minor (instances asked), AUDIT-2 minor (wording; fixed at graduation)
+- T-bbs-jpm: J± of the vertex = {x} ∪ e(causPart) (DEC-258 (c)); research, no label; audit clean
+- T-bbs-tachyon-links: closed 3/3 labels (bbsrem:positive_negative, bbsrem:positive_negative2, bbsrem:degk), marked under DEC-250 (a)/(b), DEC-258 (a)/(b), DEC-227; audit minor (fixed)
+- delegated DEC-257, DEC-258; lean-gx: 128 strict files, scaffold 6 tagged sorrys in 5 files; bbs ledger 27 Lean-stated (was 22)
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: d53cd9a4 fea12f98 6d66c1bb f900ebea (ledgers)
+- wall time: 07:59–08:35; agents in parallel: 3
+- next: no BBS closer ready: the planner (rule 2), BBS focus (germ rigidity at the vertex, § 6 closure lemma and stable causality, -ctc « only if », global AdS)

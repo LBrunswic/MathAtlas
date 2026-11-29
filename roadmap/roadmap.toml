@@ -2733,13 +2733,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbsdef:subset_achronal_resp_acausal", "bbsdef:locally_achronal_subset_edgeless", "bbsdef:space_like_surface_closed_edgeless"]
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 7
 depends = ["T-bbs-futpast"]
-evidence = "Paper, l.2316–2325: « Usual definitions in regular Lorentzian manifolds still apply to the singular AdS spacetime M: [...] A subset S of M is achronal (resp. acausal) if there is no non-trivial time-like (resp. causal) curve joining two points in S. It is only locally achronal (resp. locally acausal) if every point in S admits a neighborhood U such that the intersection U ∩ S is achronal (resp. acausal) inside U. » l.2331–2336 (edgeless) and l.2367–2370 (« A space-like surface S in M is a closed edgeless locally acausal subset whose intersection with the regular part M* is a smooth embedded space-like surface »). The three rows: bucket D, none, blocked on « the L3b vocabulary (singular spacetimes) is not built » (ledger), which T-bbs-futpast built (816208e9: SingularChartStructure.IsCurve, chronFuture, causalFuture, every κ). Route: definitions over a SingularKStructure κ M with FutPast's IsCurve (KLt κ) and IsCurve (KLe κ); « inside U » through curves of A with values in U (no restricted structure needed); the regular part through the charts of the structure. Readings to take (DEC-213, definitional; no ruling needed): « non-trivial curve joining two points » = a curve on [0, 1] from x to y, x = y allowed only for a non-constant curve; « smooth embedded space-like surface » on M* = in every chart, a C¹ embedded surface of X_κ whose tangent planes are space-like for kMetric; the docstrings record the printed forms beside them. Instances (κ = −1): {p̄} is achronal in e(𝔢(L)) for an elliptic L (p̄ ∉ e(ℍ⁺) = chronFuture of the vertex, chronFuture_vertex); two points of a time-like singular line are not achronal (a time-like curve runs along the line, DEC-255 (b)); one non-trivial edgeless set if it comes cheaply (for example a level of the radial coordinate in the de Sitter part), else recorded as open. Writes: new lean-gx/scaffold/GXScaffold/BBS/Achronal.lean, one import line of lean-gx/scaffold/GXScaffold.lean, lean-gx/campaign/T-bbs-s6-achronal."
+evidence = "achronal/acausal, locally achronal, edgeless sets and space-like surfaces over a class of curves (DEC-257); structure-level instances on GX.flatStructure; the three bbsdef rows marked; audits minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "d53cd9a4"
 
 [[target]]
 id = "T-bbs-jpm"
@@ -2748,13 +2749,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 7
 depends = ["T-bbs-futpast"]
-evidence = "Paper, l.1035–1037: « Once introduced this notion one can define the future I⁺(x) of a point x as the set of final extremities of future oriented time-like curves starting from x. Similarly, one defines the past I⁻(x), and the causal past/future J^±(x). » FutPast.lean SCOPE (c): « The causal futures J^± are defined, not computed. » DEC-255 (b): along a light-like line, running along it is causal. Route: ⊆ by the closed-cone form of the barrier argument (FutPast: mem_closedCone_iff, klt_kBase_of_kle and its past form klt_kBase_of_kle′, the analogues of isFut_start and isFut_step for KLe along a curve, eventually_isDevVal_near near the line); ⊇ by the radial curves (suspCone_subset_radial and its null analogue for the light-like rays, klt_radial's KLe form) and, for a light-like line, the curve along the line read through lineVal. Readings to take (DEC-213, definitional; no ruling needed): J⁺(x) contains x exactly when the curve notion admits the constant curve (the closer says which, and records it); the closed hyperbolic part is the closure of hypPart Δ true in 𝔢(L) or its lift-level form (the closer proves which equals J⁺). No row is marked (l.1035–1037 is prose inside sub.futpast, no label); it feeds T-bbs-ctc's « only if » and T-bbs-s6-achronal's acausal instances. Instances: an elliptic L with J⁺(p̄) ≠ I⁺(p̄) (a light-like ray from the vertex in J⁺ only); a light-like L whose line is in J⁺(p̄) and not in I⁺(p̄). Writes: new lean-gx/scaffold/GXScaffold/BBS/CausalFutPast.lean, one import line of lean-gx/scaffold/GXScaffold.lean, lean-gx/campaign/T-bbs-jpm."
+evidence = "J± of the vertex = {x} ∪ e(causPart) at kappa = -1, every L and Delta (causalFuture_vertex; DEC-258 (c)); closure I± ⊆ J±; audit clean"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "fea12f98"
 
 [[target]]
 id = "T-bbs-tachyon-links"
@@ -2764,13 +2766,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbsrem:positive_negative", "bbsrem:positive_negative2", "bbsrem:degk"]
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 7
 depends = ["T-bbs-holonomy-bridge", "T-bbs-ipm-rulings", "T-bbs-degk"]
-evidence = "DEC-250 (a): « a singularity obtained by surgery (bbsrem:cheminsing's wedge family, l.948–953's definition by its link model) is read on its link: positivity, type and mass are those of the surgery link »; (b): « positivity of record is GX.GammaLinkCircle.IsPositiveGlue ». Paper, l.1228–1233: « the (Γ_p, ℓ(p))-circle L is naturally identified with 𝒫. Our choice of indexation implies that the left extremity of i⁺(L) is L₁. Since the holonomy send Q₁ onto Q₂, the left extremity L₁ is a repelling fixed point of the holonomy. Therefore, the singular line corresponding to c is positive »; l.1241–1245 (bbsrem:positive_negative): « The direction of ℓ′ is closer to L₂ than was ℓ. In other words, the situation is as if the singular line c were attracting the lightrays »; l.1476–1477 (bbsrem:positive_negative2): « positive photons attract lightrays, whereas negative photons have a repelling behavior »; l.1333–1335 (bbsrem:degk): « obtained by identifying P₁ and P₂, but now seen as the boundaries of a wedge turning k times around c ». Rows: positive_negative and positive_negative2 bucket D, none; degk partial, « the AdS sentences on T-bbs-layer-home » (papers/bbs/certificate/curation.toml). Route: the arcs i^±(L) and their extremities (IPm, IPmRulings), IsPositiveGlue and isPositiveGlue_iff (HolonomyBridge), the wedge links of HSCheminsing (exists_isWedgeLink, IsWedgeLink.spacelike and .lightlike, positive in the gluing-map convention), HSDegree (bbsrem_degk_link_hs, degree 2k as the k-fold cover). Readings to take (DEC-250 (a), (b); no ruling needed): « ℓ′ closer to L₂ than ℓ » is the deflection of a time-like direction of i⁺(L) by the gluing-map holonomy towards the right extremity, strict for a non-regular link; « attracting lightrays » and « repelling behavior » are the physics gloss, recorded informal; c₊'s negativity (l.1234–1236) is outside the labels' spans and not claimed. Instances: the tachyon link (a space-like wedge link, degree 2) positive and deflecting towards its right extremity; a negative space-like link deflecting the other way; a positive and a negative light-like link (exists_lightlike_degree_two_mul). Writes: new lean-gx/scaffold/GXScaffold/BBS/PositiveDeflection.lean, one import line of lean-gx/scaffold/GXScaffold.lean, lean-gx/campaign/T-bbs-tachyon-links."
+evidence = "positivity iff right deflection on the link (DEC-258 (a)); photons; IsWedgeLinkTurns degree 2k positive k-fold cover (DEC-258 (b)); positive_negative, positive_negative2, degk marked; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "6d66c1bb"
 
 [[target]]
 id = "T-bbs-vertex-germ-rigidity"
