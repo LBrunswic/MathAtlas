@@ -1,0 +1,44 @@
+{
+  "target": "T-bbs-s6-causalconvex",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbslem:causalconvex",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Paper l.2622-2624 read against IsCauchyEmbeddingFor.causallyConvexIn_range (CauchyConvex.lean:154). Hypotheses: the Cauchy embedding is DEC-273 (b)'s IsCauchyEmbeddingFor A B C D i S, whose third clause B.IsCauchySurfaceFor D (i '' S) ties D to the chain Causality of B (D.toPrecausality = B.precausality), so D is not a free Causality. Added: [SecondCountableTopology N] and D.IsCausal, exactly DEC-274 (a)'s two hypotheses, disclosed in the checklist and the docstring names DEC-274 (a). [T2Space N] is part of « singular AdS spacetime » (a manifold): it is discharged in the printed class (particleTargets_t2Space, from IsSingularAdSSpacetime alone, h.1.1), so it narrows nothing; the every-kappa form is a widening (DEC-214). Conclusion: D.CausallyConvexIn (range i) ⊤ (every diamond J(p,q), p,q in i(M), inside i(M)) is stronger than the printed curve form, and the printed form is derived for FutPast curves of record (future and past directed, :171, :184) and lean-causal CausalCurveOn over any [a,b] (:195), each from the diamond via le_of_reflTransGen / CausalCurveOn.le_of_le. The proof is lean-causal's Causality.causallyConvexIn_of_isCauchySurfaceOn (CBG/CausalConvex.lean:212: [T2Space], antisymmetry on B = ⊤ = IsCausal, CausallyArcConnectedOn, CurvesExtendOn, A ≤ B, S ⊆ A, Cauchy in A and B), with hext from curvesExtendOn_of_t1_secondCountable and arc-connectedness from the new causallyArcConnected; i '' S Cauchy in the open image via IsEMorphismOn.isCauchySurfaceOn_image_iff. causallyArcConnected (:115): rewrites C.le/C.lt as TransGen of CurveJoin of FutPast curves (le_iff/lt_iff_of_toPrecausality) and builds lean-causal curves by concatenation (exists_curveOn_of_transGen_curveJoin, induction on TransGen with CurveOn.exists_concat); the statement quantifies over every C with C.toPrecausality = A.precausality and is not vacuous (it is what the main theorem consumes for D). The mark is deserved under DEC-274 (a)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CauchyConvex.lean` from lean-gx/: exit 0, no output; no set_option. The one grep hit for `sorry` is the docstring's « 0 `sorry` » (l.12). #print axioms through a probe under the campaign directory (deleted): all nine declarations (the five label decls, causallyArcConnected, exists_curveOn_of_transGen_curveJoin, le_of_reflTransGen, sheetStructure_causalconvex_instance) depend on [propext, Classical.choice, Quot.sound]. scripts/causal_import_gate.py (DEC-33): ok; the file imports no Causal.*."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "campaign/T-bbs-s6-causalconvex/REPORT.json labels[0].findings[0]; CauchyConvex.lean:59",
+      "what": "The finding says the paper's proof uses, without stating it, that the relational order of M' is antisymmetric. The paper's proof (l.2628-2632) does not use antisymmetry visibly: its « l^ ∩ i(S) contains at most one point » is the Cauchy-surface property of i(S), which the hypothesis gives. Antisymmetry is what lean-causal's lemma asks (its hanti), in the abstract Causality where a Cauchy surface need not make the order antisymmetric. The checklist row at l.59 says this correctly (« is relational antisymmetry in lean-causal's lemma »); the REPORT finding attributes it to the paper. The curve-extension half of the finding is accurate (l.2629 « We extend it as an inextendible causal curve » is used without justification, and IsTopologicalManifold carries no countability).",
+      "fix": "Reword before the finding goes to the author: « the proof extends causal segments to inextensible causal curves (l.2629) without justification, which needs a countability the abstract manifold of record does not carry; the formal route, lean-causal's convexity lemma, also asks the target's order to be antisymmetric, which the paper's smooth GH setting gives implicitly. Both are carried under DEC-274 (a). »"
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/CauchyConvex.lean:3",
+      "what": "`import GX.BTZ.CBG` is a strict module and passes the DEC-33 gate, and it creates no Lean cycle and no tier cycle: BBS and Lorentzian are both tier global, nothing in Lorentzian imports GX.BBS, so this is not an upward edge. But tools/import_tiers.toml gives BBS depends = [BBS.Local, Lorentzian.Local, ETT], so `python3 tools/import_gate.py report` lists it as a third witness of `undeclared-dep BBS -> Lorentzian`. The edge already exists through GX/BBS/HSModel.lean:1 and StableCausality.lean:1 (import GX.Lorentz.Bridge), and the gate is in report mode only, so nothing fails today. It does pull the BTZ/E0 CBG layer into a BBS module only to reach two generic lean-causal lemmas, which goes against N17's planned bridge under GX/Lorentz/. The REPORT does not mention the tier entry.",
+      "fix": "Record it in the REPORT and journal as import-gate worklist. Graduation is not blocked. Later, either add a thin GX/Lorentz/ bridge that imports Causal.CBG.CausalConvex and Causal.CurvesExtendSecondCountable (or Causal.CExtConnexeSecondCountable) and switch the import to it, or add Lorentzian to BBS's depends with a DEC row."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/CauchyConvex.lean:223",
+      "what": "The instance meets every hypothesis as a Lean term (IsCauchyEmbeddingFor for id on the flat sheet with S = {t = 0}, SecondCountableTopology 𝕄, T2Space 𝕄, sheetCausality.IsCausal through sheetCausality_eq_minkowski and minkowski_isCausal). Because i = id is onto, the conclusion is trivial. The SCOPE discloses this and defers a proper image to T-bbs-s6-restrict, so it is not a vacuity problem.",
+      "fix": "None needed now. When T-bbs-s6-restrict lands, apply causallyConvexIn_range to the slab |t| < 1, as the roadmap evidence plans."
+    }
+  ],
+  "other_checks": {
+    "scope": "git status --short: the closer touched only scaffold/GXScaffold/BBS/CauchyConvex.lean (new), one import line in scaffold/GXScaffold.lean (after InteractionClauseOpen, the only diff in that file), and campaign/T-bbs-s6-causalconvex/. The other changes in the tree (roadmap.toml, papers/*/certificate/*, AdSCoverFutures.lean, SingularLineCurves.lean, GXScaffold.lean as of the session start) belong to the loop or to the other closers.",
+    "name_clashes": "None. The only same-named decls are in other namespaces: GX.E0.causallyArcConnected (GX/BTZ/Causality.lean:1332), GX.IsBTZEmbedding.rangeOpens (GX/BTZ/Embeddings.lean:166) and GX.BTZCauchySpear.causallyConvexIn_range (scaffold/GXScaffold/BTZ/CauchySpear.lean:141). The new ones are GX.SingularChartStructure.{causallyArcConnected, le_of_reflTransGen, IsIsometricEmbedding.rangeOpens, IsCauchyEmbeddingFor.*} and GX.{exists_curveOn_of_transGen_curveJoin, sheetStructure_causalconvex_instance}. The file compiles with GX.BTZ.CBG's closure in scope.",
+    "docstring_contract": "Label line with the bold mark and DEC-274 (a), verbatim quotes of the statement and the proof, Main declarations, a hypothesis checklist (every row matches the Lean), SCOPE (disclosed), provenance. All true as checked."
+  }
+}

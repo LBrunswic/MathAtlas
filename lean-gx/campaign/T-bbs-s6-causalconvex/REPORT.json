@@ -1,0 +1,82 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-causalconvex",
+  "files": [
+    "scaffold/GXScaffold/BBS/CauchyConvex.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbslem:causalconvex",
+      "tex_lines": [
+        2620,
+        2633
+      ],
+      "status": "closed",
+      "marked": true,
+      "decls": [
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.causallyConvexIn_range",
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.mem_range_of_isCurve",
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.mem_range_of_isCurve_past",
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.mem_range_of_causalCurveOn",
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.causallyConvexIn_range_of_particleTargets",
+        "GX.SingularChartStructure.causallyArcConnected"
+      ],
+      "hypotheses": [
+        {
+          "paper": "i a Cauchy embedding (l.2622)",
+          "here": "carried",
+          "note": "IsCauchyEmbeddingFor A B C D i S, DEC-273 (b)"
+        },
+        {
+          "paper": "into a singular AdS spacetime",
+          "here": "weakened",
+          "note": "every kappa, every singular kappa-structure (DEC-214); the printed class particleTargets at kappa = -1 in causallyConvexIn_range_of_particleTargets, where T2Space comes from the class"
+        },
+        {
+          "paper": "M' Hausdorff",
+          "here": "carried",
+          "note": "[T2Space N], automatic in particleTargets"
+        },
+        {
+          "paper": "M' second countable (not printed)",
+          "here": "strengthened",
+          "note": "DEC-274 (a): [SecondCountableTopology N]; it discharges the curve extension the proof uses at l.2629 (DEC-190, curvesExtendOn_of_t1_secondCountable)"
+        },
+        {
+          "paper": "M' causal (not printed)",
+          "here": "strengthened",
+          "note": "DEC-274 (a): D.IsCausal, the antisymmetry lean-causal's convexity lemma asks"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "The proof extends causal segments to inextensible causal curves (l.2629, « We extend it as an inextendible causal curve ») without justification, which needs a countability the abstract manifold of record (IsTopologicalManifold) does not carry; carried as [SecondCountableTopology N] (DEC-190's convention). The formal route, lean-causal's convexity lemma, also asks the target's order to be antisymmetric (D.IsCausal); this is a hypothesis of that lemma, not a step of the paper's proof, whose « at most one point » (l.2631) is the Cauchy property of i(S), and the paper's smooth globally hyperbolic setting gives it implicitly. Both are carried under DEC-274 (a). Imprecise, not a refutation."
+      ],
+      "questions": [
+        "« causal curve in M' » (l.2623): read as FutPast's curve of record B.IsCurve (KLe κ), future or past directed (mem_range_of_isCurve, mem_range_of_isCurve_past), and also as lean-causal's D.CausalCurveOn ⊤ over any [a, b] (mem_range_of_causalCurveOn); the convexity is also proved in the stronger diamond form D.CausallyConvexIn (range i) ⊤. All readings are proved, so none is chosen over another."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.sheetStructure_causalconvex_instance: the identity Cauchy embedding of the flat sheet marked by t = 0 (sheetStructure_isCauchyEmbeddingFor_id), with SecondCountableTopology 𝕄, T2Space 𝕄, sheetCausality.IsCausal (= Causal.minkowski 2), and the conclusion D.CausallyConvexIn (range id) ⊤; every hypothesis met as a Lean term. A proper (non-surjective) image instance waits on T-bbs-s6-restrict."
+  ],
+  "extra_decls": [
+    "GX.exists_curveOn_of_transGen_curveJoin",
+    "GX.SingularChartStructure.causallyArcConnected",
+    "GX.SingularChartStructure.le_of_reflTransGen",
+    "GX.SingularChartStructure.IsIsometricEmbedding.rangeOpens"
+  ],
+  "kb_proposals": [
+    "The chain Causality of every singular κ-structure is causally arc-connected: GX.SingularChartStructure.causallyArcConnected (any Causality C with C.toPrecausality = A.precausality), from IsCurve.curveOn_Icc and Causal.CurveOn.exists_concat through GX.exists_curveOn_of_transGen_curveJoin.",
+    "Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn and Causal.Causality.curvesExtendOn_of_t1_secondCountable are not in the import closure of GX.BBS.CauchyEmbedding; a BBS module reaches both through import GX.BTZ.CBG (strict, no Causal.* import), and Causal.CExtConnexeSecondCountable is in no GX module's closure.",
+    "The image of a Cauchy embedding of singular κ-structures is causally convex: GX.SingularChartStructure.IsCauchyEmbeddingFor.causallyConvexIn_range ([T2Space N], [SecondCountableTopology N], D.IsCausal; DEC-274 (a))."
+  ],
+  "notes": "Imports GX.BBS.CauchyEmbedding, GX.BBS.GHNonGH, GX.BTZ.CBG (all strict; no Causal.* import, DEC-33 gate satisfied; no bridge under GX/Lorentz/ was needed or written). The lean-causal lemma used is causallyConvexIn_of_isCauchySurfaceOn composed with curvesExtendOn_of_t1_secondCountable (the _of_secondCountable wrapper in Causal.CExtConnexeSecondCountable is unreachable but equivalent). Passes lake env lean -DwarningAsError=true; no linter option set. The label is marked on the strength of DEC-274 (a), stated in the docstring. Import line added to scaffold/GXScaffold.lean after InteractionClauseOpen. Import-gate worklist (AUDIT-1): import GX.BTZ.CBG reaches the two generic lean-causal lemmas through the BTZ/E0 layer and is a third witness of the undeclared tier edge BBS -> Lorentzian (tools/import_gate.py report mode, nothing fails); the cleaner path is a thin bridge under GX/Lorentz/ importing Causal.CBG.CausalConvex and Causal.CurvesExtendSecondCountable, or a DEC row adding Lorentzian to BBS's depends."
+}
