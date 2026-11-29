@@ -8,7 +8,7 @@ Target `T-bbs-s6-precausality` (`roadmap/roadmap.toml`; research target on the p
 DEC-213, DEC-214). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.2266–2268. Imports the
 strict `GX.BBS.Achronal` and `GX.BBS.CausalFutPast` (lean-causal's `Causal.Causality`,
 `Causal.Curves` through them). 0 `sorry`, standard axioms only. No label: l.2263–2266 is prose,
-so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` (4 tagged `sorry`).
+so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` (2 tagged `sorry`; the transitivity for `κ < 0` is `GX.BBS.AdSLocTrans`, T-bbs-ads-loc-trans).
 
 > We already observed in section~\ref{sub.futpast} that the usual notions of causality (causal
 > curves, future, past, time functions...) in regular Lorentzian manifolds still hold.
@@ -56,7 +56,7 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` 
 | `x ≤_U y` iff « a future causal curve inside `U` joins `x` to `y` » (roadmap row) | ⚠ definitional choice (DEC-213): a finite chain of such curves; equal to the printed one when no point is a singular-line point and `R` is transitive near the diagonal (`transGen_curveJoin_iff`), so in the flat instance (`flatCausality_le_iff`); in general the printed relation is contained in it (`futIn_subset_Jplus`) |
 | a `Causality` « for the singular κ-structures whose singular points all lie on time-like lines » (roadmap row) | ⚠ proved for the regular ones, `κ ≤ 0` (`regularCausality`) and pointwise at regular points of any structure; the singular points: stated, `SingularCausalityOpen.timelikeCausality` |
 | « affine reparametrisation » (roadmap row) | ✓ `IsCurve.comp_affine` (sub-arcs of `[0, 1]`) |
-| « concatenation » (roadmap row) | ⚠ at a junction which is not a singular-line point, `R` transitive near the diagonal; proved transitive at `κ = 0`, at `κ < 0` stated (`SingularCausalityOpen`) |
+| « concatenation » (roadmap row) | ⚠ at a junction which is not a singular-line point, `R` transitive near the diagonal; proved transitive at `κ = 0` here, at `κ < 0` in `GX.BBS.AdSLocTrans` (`isLocTrans_kle_neg`, `isLocTrans_klt_neg`) |
 | « FutPast ⊆ ETT » (roadmap row) | ✓ `IsCurve.curveOn` |
 
 ## SCOPE (disclosed)
@@ -67,8 +67,8 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` 
   comparison. The printed relation is contained in it, equal to it where concatenation holds.
 * **(b) Openness at singular points** is not proved (the time-like lines; HSFutPast SCOPE (b) at the
   apices): `SingularCausalityOpen`.
-* **(c) Not here**: transitivity of `KLe κ` near the diagonal for `κ < 0` (stated in
-  `SingularCausalityOpen`), the comparison of `flatCausality` with lean-causal's Minkowski causality
+* **(c) Not here**: transitivity of `KLe κ` near the diagonal for `κ < 0` (proved in
+  `GX.BBS.AdSLocTrans`, which imports this file), the comparison of `flatCausality` with lean-causal's Minkowski causality
   (`X_0` is two copies of `E^{1,2}`), `κ > 0` chords.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`

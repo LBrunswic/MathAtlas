@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-ads-loc-trans",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "T-bbs-ads-loc-trans (research target, no paper label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Nothing is marked, which is correct: there is no label. isLocTrans_kle_neg and isLocTrans_klt_neg state IsLocTrans κ (KLe κ) and IsLocTrans κ (KLt κ) for every κ < 0, with hκ as the only hypothesis. IsLocTrans is the strict GX.IsLocTrans of GX/BBS/SingularCausality.lean:339, imported and not redefined. It is the same constant that IsCurve.concat (:520) and transGen_curveJoin_iff (:555) take as hT, so the two Open theorems are closed honestly: their statements are byte-identical to before, and only the bodies changed, from sorry to an alias. Mathematics checked by hand. With κ < 0, kForm = x0² + |κ| t² − |κ| |y|², so X_κ is AdS and T_b X_κ = b^⊥ has signature (+,−,−), causal meaning kForm ≥ 0. J(b) = (κ b_t, (b0, 0)) is tangent (kPolar(b, J) = 0) and time-like (kForm J = −κ(b0² − κ b_t²) > 0). So {b, J}^⊥ is negative semidefinite (kForm_nonpos_of_perp), and the reverse Cauchy–Schwarz inequality holds: ⟨v, w⟩ ≤ 0 for causal v, w in opposite cones, oriented by kPolar(·, J) = κ·adsTime(·, b). The tangent part a_b of a at b is past, because adsTime(a_b, b) = adsTime(a, b) ≥ 0 and kTime(b, ·) = −adsTime(·, b); c_b is future. So ⟨a, c⟩ = ⟨a, b⟩⟨b, c⟩ + ⟨a_b, c_b⟩ ≤ ⟨a, b⟩⟨b, c⟩ ≤ 1, globally, as claimed. The time form comes from the planar identity (ring) when kPlaneDot(a, b) ≥ 0 and kPlaneDot(b, c) ≥ 0. Those hypotheses hold near the diagonal, since kPlaneDot(p, p) ≥ 1 and the form is continuous (exists_nhds_kPolar_kPlaneDot, an ambient neighbourhood, as IsLocTrans requires). For the strict form, ⟨a, c⟩ < 1 follows from both factors lying in (−1, 1). The added hypotheses of kle_trans_of_neg and klt_trans_of_neg are discharged inside isLocTrans_*_neg, so the headline statements carry none. The instance is genuine: at κ = −1, (1,0,0), (4/5,3/5,0) and (7/25,24/25,0) lie on X_{−1} (cos 2θ = 7/25, sin 2θ = 24/25), and the polars 4/5, 4/5, 7/25 and the adsTime values 3/5, 3/5 are positive. It meets every hypothesis of klt_trans_of_neg, and KLt.kle gives the KLe ones. regularCausality_{le,lt}_iff_of_neg are faithful κ < 0 analogues of flatCausality_{le,lt}_iff for every regular structure (sing = ∅)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSLocTrans.lean` exits 0 with no output. The file sets no option, imports only the strict GX.BBS.SingularCausality, and contains 0 sorry (its two `sorry` hits are docstring words). Plain `lake env lean` on scaffold/GXScaffold/BBS/SingularCausalityOpen.lean exits 0 with 2 `declaration uses sorry` warnings, at :59 and :68 (lt_right_mem_nhds_of_line, lt_left_mem_nhds_of_line). Their statements and SORRY tags do not appear in the diff, so they are unchanged. #print axioms gives [propext, Classical.choice, Quot.sound] for all 13 declarations the REPORT names, and for the two aliases isLocTrans_kle_of_neg and isLocTrans_klt_of_neg, checked against the current Open source. The on-disk GXScaffold.BBS.SingularCausalityOpen olean predates the edit and still reports sorryAx for the aliases; it gets rebuilt with the package. The probe files were deleted. No name clashes: none of the 36 new top-level names is declared in GX/, in the scaffold (other closers' files included) or in lean-causal/Causal."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/SingularCausalityOpen.lean:5",
+      "what": "The module title still reads '... open part: openness of I^±_U at the points of time-like singular lines, and transitivity of KLe κ, KLt κ near the diagonal for κ < 0'. The body of the docstring now says the two transitivity statements are proved (aliases), so the title is no longer true of the file's open part.",
+      "fix": "Drop ', and transitivity of KLe κ, KLt κ near the diagonal for κ < 0' from the title, or say that it is now proved."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/GX/BBS/SingularCausality.lean SCOPE (c)",
+      "what": "The strict file's SCOPE (c), 'Not here: transitivity of KLe κ near the diagonal for κ < 0 (stated in SingularCausalityOpen)', is now outdated. The closer disclosed this in REPORT.json notes. The file was outside its dispatch, so it is not a scope violation.",
+      "fix": "When AdSLocTrans graduates, have the master update SCOPE (c) to point at GX.BBS.AdSLocTrans, and switch the Open file's import to GX.BBS.AdSLocTrans."
+    }
+  ]
+}

@@ -1,18 +1,23 @@
 import GX.BBS.SingularCausality
+import GX.BBS.AdSLocTrans
 
 /-!
-# BBS § 6, the bridge to ETT, open part: openness of `I^±_U` at the points of time-like singular lines, and transitivity of `KLe κ`, `KLt κ` near the diagonal for `κ < 0`
+# BBS § 6, the bridge to ETT, open part: openness of `I^±_U` at the points of time-like singular lines (the transitivity for `κ < 0` is now `GX.BBS.AdSLocTrans`)
 
 Target `T-bbs-s6-precausality` (`roadmap/roadmap.toml`; research target, no label; DEC-213,
 DEC-214). The statements the closer of the target could not close, each tagged with its
 obstruction. Scaffold only: this file stays in `GXScaffold` and is not graduated. Imports
-`GX.BBS.SingularCausality`. 4 `sorry`, standard axioms otherwise.
+`GX.BBS.SingularCausality` and `GX.BBS.AdSLocTrans` (T-bbs-ads-loc-trans, which closed the
+two `κ < 0` transitivity statements). 2 `sorry` (the openness at time-like line points), standard
+axioms otherwise.
 
 ## Main declarations
 
 * `GX.isLocTrans_kle_of_neg`, `GX.isLocTrans_klt_of_neg`: `KLe κ`, `KLt κ` transitive near the
   diagonal of `X_κ` for `κ < 0` (proved at `κ = 0` in `SingularCausality`: `isLocTrans_kle_zero`,
-  `isLocTrans_klt_zero`); with them `IsCurve.concat` applies at `κ = −1`.
+  `isLocTrans_klt_zero`); **proved** (T-bbs-ads-loc-trans) as `AdSLocTrans`'s
+  `isLocTrans_kle_neg`, `isLocTrans_klt_neg`, of which they are now aliases; with them
+  `IsCurve.concat` applies at every `κ < 0`.
 * `GX.SingularChartStructure.lt_right_mem_nhds_of_line`, `…lt_left_mem_nhds_of_line`: `I^±_U(x)`
   is a neighbourhood of each of its points lying on a time-like singular line, `κ ≤ 0`.
 * `GX.SingularChartStructure.timelikeCausality`: the `Causal.Causality` of a singular κ-structure,
@@ -21,6 +26,8 @@ obstruction. Scaffold only: this file stays in `GXScaffold` and is not graduated
 
 ## SCOPE (disclosed)
 
+* The two `κ < 0` transitivity statements are closed (T-bbs-ads-loc-trans); only the openness at
+  time-like line points remains open here.
 * The openness at a point of a time-like line is stated for the chain precausality of record; it is
   not known to the closer whether it holds as stated (a **[r]** expectation, not evidence).
 
@@ -37,12 +44,12 @@ namespace GX
 local notation "𝕄" => Causal.Minkowski 2
 
 /-- **`KLe κ` is transitive near the diagonal of `X_κ`, `κ < 0`.** -/
-theorem isLocTrans_kle_of_neg {κ : ℝ} (hκ : κ < 0) : IsLocTrans κ (KLe κ) := by
-  sorry -- SORRY(T-bbs-s6-precausality): the reverse triangle inequality of AdS near the diagonal: from `−1 < ⟨a, b⟩ ≤ 1`, `ω(a, b) ≥ 0` and the same for `(b, c)`, all three points close, `⟨a, c⟩ ≤ 1` and `ω(a, c) ≥ 0`; the closed-cone algebra of `kle_neg_one_iff` in a normal neighbourhood, not formalized
+theorem isLocTrans_kle_of_neg {κ : ℝ} (hκ : κ < 0) : IsLocTrans κ (KLe κ) :=
+  isLocTrans_kle_neg hκ
 
 /-- **`KLt κ` is transitive near the diagonal of `X_κ`, `κ < 0`.** -/
-theorem isLocTrans_klt_of_neg {κ : ℝ} (hκ : κ < 0) : IsLocTrans κ (KLt κ) := by
-  sorry -- SORRY(T-bbs-s6-precausality): as `isLocTrans_kle_of_neg`, with the strict inequalities of `klt_neg_iff` (`⟨a, c⟩² < 1`, `ω(a, c) > 0`) for three close points
+theorem isLocTrans_klt_of_neg {κ : ℝ} (hκ : κ < 0) : IsLocTrans κ (KLt κ) :=
+  isLocTrans_klt_neg hκ
 
 namespace SingularChartStructure
 

@@ -1,0 +1,60 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-loc-trans",
+  "files": [
+    "scaffold/GXScaffold/BBS/AdSLocTrans.lean",
+    "scaffold/GXScaffold/BBS/SingularCausalityOpen.lean (edited: two kappa<0 sorrys closed as aliases, import added, docstring count/SCOPE updated)",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "warning_as_error": "AdSLocTrans.lean passes lake env lean -DwarningAsError=true; sets no option; imports only the strict GX.BBS.SingularCausality",
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "T-bbs-ads-loc-trans (research target, no paper label)",
+      "tex_lines": [],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.isLocTrans_kle_neg",
+        "GX.isLocTrans_klt_neg",
+        "GX.kle_trans_of_neg",
+        "GX.klt_trans_of_neg",
+        "GX.kPolar_le_mul_of_kle",
+        "GX.kPolar_nonpos_of_opposite",
+        "GX.kle_neg_iff",
+        "GX.SingularChartStructure.IsCurve.concat_kle_of_neg",
+        "GX.SingularChartStructure.IsCurve.concat_klt_of_neg",
+        "GX.SingularChartStructure.regularCausality_le_iff_of_neg",
+        "GX.SingularChartStructure.regularCausality_lt_iff_of_neg",
+        "GX.adsLocTrans_instance"
+      ],
+      "hypotheses": [
+        {"paper": "all three points close (roadmap row)", "here": "carried", "note": "made explicit in kle_trans_of_neg/klt_trans_of_neg as <a,c> > -1 and the (x0,t)-plane products kPlaneDot(a,b), kPlaneDot(b,c) >= 0 (> 0 for b,c in the strict form); exists_nhds_kPolar_kPlaneDot gives the neighbourhood"},
+        {"paper": "every kappa < 0", "here": "carried", "note": "computation at every kappa < 0 directly, no scaling to kappa = -1"}
+      ],
+      "sorries": [],
+      "findings": [
+        "The polar half of the claim holds globally, with no closeness: a <= b <= c (KLe kappa, kappa < 0) gives <a,c> <= <a,b><b,c> <= 1 everywhere on X_kappa (GX.kPolar_le_mul_of_kle). Closeness is needed only for <a,c> > -1 and for omega(a,c) >= 0.",
+        "SingularCausalityOpen: isLocTrans_kle_of_neg and isLocTrans_klt_of_neg are now proved (aliases of the new theorems). That file has 2 sorrys left, lt_right_mem_nhds_of_line and lt_left_mem_nhds_of_line, which belong to T-bbs-futpast-converse-semisimple. So it does not close entirely."
+      ],
+      "questions": [
+        "Route: I did not take the planner's route [r], which moves b to p0 by G_kappa. The proof splits a and c into their component along b and their tangent part at b. It uses a reverse Cauchy-Schwarz in T_b X_kappa, time-oriented by the Killing field J(b) of the (x0,t)-rotation, and a planar identity for omega. So no transitivity of G_kappa on X_kappa is needed. No reading of the statement is involved."
+      ]
+    }
+  ],
+  "instance": "GX.adsLocTrans_instance: at kappa = -1, p0 = (1,(0,0)), q1 = (4/5,(3/5,0)), q2 = (7/25,(24/25,0)) on the time-like geodesic x0^2 + t^2 = 1, y = 0 through p0 (angles 0, theta, 2 theta, cos theta = 4/5). It proves KLt p0 q1, KLt q1 q2, <p0,q2> > -1 and both kPlaneDot > 0, so every hypothesis of klt_trans_of_neg holds, and it concludes KLt p0 q2.",
+  "extra_decls": [
+    "GX.kPlaneDot", "GX.kRotField", "GX.kPolar_add_left", "GX.kPolar_add_right", "GX.kPolar_smul_left", "GX.kPolar_smul_right",
+    "GX.kPolar_kRotField", "GX.kForm_kRotField", "GX.one_le_kPlaneDot_self", "GX.adsTime_add_left", "GX.adsTime_smul_left",
+    "GX.adsTime_self", "GX.adsTime_swap", "GX.kPlaneDot_mul_adsTime", "GX.kForm_nonpos_of_perp", "GX.kPolar_sq_le_of_nonpos",
+    "GX.kPolar_eq_mul_add_tangent", "GX.adsTime_tangent_left", "GX.continuous_kPolar_pair", "GX.continuous_kPlaneDot_pair",
+    "GX.exists_nhds_kPolar_kPlaneDot", "GX.SingularChartStructure.not_isSingLinePoint_of_sing_eq_empty", "GX.adsLocPt", "GX.adsLocPt_mem"
+  ],
+  "kb_proposals": [
+    "Reverse Cauchy-Schwarz on T_b X_kappa (kappa<0): use GX.kPolar_nonpos_of_opposite. Its time orientation is adsTime(., b), dual to the Killing field GX.kRotField b, and it needs no G_kappa transitivity.",
+    "Cauchy-Schwarz for a form that is non-positive on a line (GX.kPolar_sq_le_of_nonpos): apply mathlib's discrim_le_zero to -F(x + t y)."
+  ],
+  "notes": "On graduation of AdSLocTrans to GX/BBS/AdSLocTrans.lean, the import in scaffold SingularCausalityOpen.lean must change from GXScaffold.BBS.AdSLocTrans to GX.BBS.AdSLocTrans. The SingularCausality SCOPE (c) sentence 'transitivity of KLe kappa near the diagonal for kappa < 0 (stated in SingularCausalityOpen)' is now outdated, but that strict file is outside this dispatch. lake build GXScaffold.BBS.AdSLocTrans succeeds without rebuilding GX.* or mathlib. No top-level name clashes with GX/ or the scaffold."
+}
