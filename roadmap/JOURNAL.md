@@ -1503,3 +1503,8 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - lean-gx: 117 strict files
 - gates: lean-gx ✓, roadmap ✓, registers ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
 - next: planner — the lift-existence target, T-bbs-singular-lines (now unblocked), T-3p1-theorem-g refresh
+
+## 2026-11-29 08:10 · plan · roadmap-planner (rule 2, BBS focus)
+- ready (lean-gx): T-bbs-singular-lines (narrowed), T-bbs-lift-existence (new; unblocks bbsdef:singular_ads_spacetime_manifold), T-3p1-theorem-g-ends (new: the positivity bridge to FunnelGTilde and the C₋ ends), T-bbs-link-determines-descent (new: step 2 of the converse)
+- planned: T-bbs-singular-lines-type, T-bbs-link-determines-converse (the light-like degree-0 case, no route yet); T-3p1-theorem-g rewritten on the current library (waits on G0, wave W4)
+- next: singular-lines, lift-existence, theorem-g-ends
