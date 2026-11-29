@@ -1,0 +1,87 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-kappa-model",
+  "files": [
+    "scaffold/GXScaffold/BBS/KappaModel.lean",
+    "scaffold/GXScaffold.lean (one import line added)"
+  ],
+  "builds": true,
+  "build_notes": "lake env lean -DwarningAsError=true clean; lake build GXScaffold.BBS.KappaModel built only this module (8628 jobs, nothing upstream rebuilt). Imports GX.BBS.HSModel (strict) and Mathlib.Analysis.SpecialFunctions.Arcosh only; no Causal.* import, no set_option.",
+  "sorry_count": 0,
+  "axioms": "propext, Classical.choice, Quot.sound only (checked by #print axioms on the 20 main declarations)",
+  "labels": [
+    {
+      "label": "(no ledger label; research target, DEC-214) AdS3 as the quadric, colI_v1.tex l.383-385",
+      "tex_lines": [383, 385],
+      "status": "closed",
+      "marked": false,
+      "decls": ["GX.kModel", "GX.kForm", "GX.mem_kModel_neg_one_iff", "GX.kMetric", "GX.kMetric_neg_one", "GX.kappa_mul_kMetric"],
+      "hypotheses": [],
+      "findings": [],
+      "questions": []
+    },
+    {
+      "label": "(no ledger label) the group G_kappa and 'SO0(1,2) can be considered as the group of isometries of AdS3 fixing p', l.393-399 and l.647-648",
+      "tex_lines": [647, 648],
+      "status": "partial",
+      "marked": false,
+      "decls": ["GX.kGroup", "GX.mem_kGroup_iff", "GX.kTime", "GX.IsKFuture", "GX.eq_zero_of_kTime_eq_zero", "GX.kLin", "GX.kLin_mem_kGroup", "GX.kStab", "GX.exists_kLin_of_mem_kStab", "GX.kStab_eq_map", "GX.kLorentz", "GX.kTangent", "GX.kTangentEquiv", "GX.kMetric_kTangentEquiv_symm", "GX.kTangentEquiv_kLin"],
+      "hypotheses": [
+        {"paper": "Isom_0(AdS3), the identity component (l.393-399)", "here": "reading", "note": "kGroup kappa d is algebraic: linear, F_kappa- and metric-preserving, det = 1, time-orientation preserving. That it is the identity component is not proved (no topology on these groups at the pin, as for lorentz d in HSModel)."}
+      ],
+      "findings": [],
+      "questions": [
+        "Definitional choice (free under the widened delegation): G_kappa is algebraic, with the time orientation given by the Killing field J(p) = (kappa t, x0 e_t) of the (x0, t)-rotation for kappa <= 0 and by d/dt for kappa > 0 (no single formula is time-like on X_kappa for every kappa). Under it the stabiliser of p0 is exactly SO0(1,d) (kStab_eq_map, kLorentz). The identification with the identity component of Isom(X_kappa) and transitivity on X_kappa are open."
+      ]
+    },
+    {
+      "label": "(no ledger label) the radial structure of e(Sigma): r(v), e(v), e(U), e(U) minus p open, e(HS2) = E(p), l.629-638",
+      "tex_lines": [629, 638],
+      "status": "partial",
+      "marked": false,
+      "decls": ["GX.kC", "GX.kS", "GX.kExp", "GX.kDom", "GX.kE", "GX.kExp_mem", "GX.kExp_injOn", "GX.kExp_image_kDom", "GX.kExp_lorentz", "GX.kJac", "GX.hasDerivAt_kJac", "GX.hasDerivAt_kC_mul_sq", "GX.kExp_smul", "GX.kGeodesic_hasDerivAt", "GX.IsKConjugate", "GX.isKConjugate_iff_of_pos", "GX.smul_mem_kDom_iff", "GX.kRay", "GX.kRay_eq_beforeConjugate", "GX.kRay_of_nonpos", "GX.kRay_of_pos", "GX.kSusp", "GX.kSusp_univ", "GX.mem_kSusp_diff_iff", "GX.isOpen_kSusp_diff", "GX.kLin_image_kRay", "GX.kLin_image_kSusp", "GX.closedSegment_not_isOpen"],
+      "hypotheses": [
+        {"paper": "e(v) 'the portion of r(v) between p and the first conjugate point' (l.631-632)", "here": "reading", "note": "conjugate point excluded; the closed reading makes l.636 false (closedSegment_not_isOpen)"},
+        {"paper": "e(U) minus p open in uAdS3, e(HS2) = I+(p-) cap I-(p+) (l.636-638)", "here": "reading", "note": "stated in the quadric X_kappa: E_{-1}(p0) = {x0 > -1} embeds in AdS (both p+ and p- project to -p0); the causal description I+(p-) cap I-(p+) in uAdS is not formalized"},
+        {"paper": "geodesic ray, first conjugate point", "here": "carried", "note": "r(v) = s -> kExp kappa (s sigma) solves gamma'' = -kappa Q(sigma) gamma with gamma(0) = p0, gamma'(0) = (0, sigma); conjugate parameters are the positive zeros of the normal Jacobi function j (j'' = -kappa Q(sigma) j, j(0) = 0, j'(0) = 1). The Levi-Civita connection itself is not formalized."}
+      ],
+      "findings": [
+        "colI_v1.tex l.631-632: 'the portion of r(v) between p and the first conjugate point p^pm' must exclude p^pm. With the endpoint included, e(HS2) minus {p} contains -p0 and is not open in AdS, against l.636 (GX.closedSegment_not_isOpen, every d >= 1). This is an imprecision of wording (the open reading is the evident intent), not a refutation."
+      ],
+      "questions": [
+        "l.636-638 are stated in uAdS3; this file proves them in the quadric AdS3 = X_{-1}, where E(p0) = {x0 > -1}. Reading taken: E(p) of record is E_{-1}(p0) in the quadric, with its lift to uAdS3 left to the layer that builds uAdS."
+      ]
+    },
+    {
+      "label": "(no ledger label) instances kappa = -1 and kappa = 0 (dispatch)",
+      "tex_lines": [629, 638],
+      "status": "closed",
+      "marked": false,
+      "decls": ["GX.kRay_neg_one_of_mem_closure_deSitter", "GX.kRay_neg_one_timelike", "GX.isKConjugate_neg_one_iff", "GX.kRay_neg_one_no_conjugate", "GX.kExp_neg_one_first_conjugate", "GX.tendsto_kExp_neg_one_first_conjugate", "GX.neg_kBase_not_mem_kSusp_neg_one", "GX.kExp_zero_left", "GX.kRay_zero", "GX.mem_kE_zero_iff", "GX.kE_zero", "GX.kSusp_univ_zero", "GX.kEZeroHomeo", "GX.kEZeroHomeo_kLin", "GX.kTransl", "GX.kTransl_mem_kGroup", "GX.kOfIsom", "GX.kOfIsom_mem_kGroup", "GX.kOfIsom_apply_one", "GX.neg_mem_kGroup", "GX.kPlane", "GX.kRot", "GX.kRot_mem_kGroup", "GX.kRot_kBase"],
+      "hypotheses": [],
+      "findings": [],
+      "questions": []
+    }
+  ],
+  "instances": [
+    "kappa = -1, sigma in H^d_pm (minkQ sigma < 0): e(sigma) = gamma([0, pi/sqrt(-Q sigma))), the conjugate parameters are exactly n pi/sqrt(-Q sigma), n >= 1, exp(pi/sqrt(-Q sigma) sigma) = -p0, gamma tends to -p0 from the left, no point of e(sigma) is conjugate, -p0 is not in e(HS^d).",
+    "kappa = -1, sigma in the closure of dS^d (minkQ sigma >= 0): e(sigma) is the whole ray.",
+    "kappa = 0: kExp 0 w = (1, w); every e(sigma) is the whole ray {(1, s sigma)}; e(HS^d) = {1} x R^{1,d}, homeomorphic to Minkowski d, with diag(1,A) acting as A; Isom(E^{1,d}) embeds in kGroup 0 d (kOfIsom, translations as transvections).",
+    "Elements of G_kappa outside the stabiliser: the AdS time rotations kRot a (a in the circle), with kRot a p0 = (Re a, Im a, 0), and -id for kappa <= 0, d even.",
+    "The stabiliser: every A in lorentz d gives kLin A in kGroup kappa d (e.g. HS.boost, HS.rot)."
+  ],
+  "extra_decls": ["GX.minkQ_smul_sub_smul", "GX.minkQ_kTimeVec_nonpos", "GX.kPolar_eq", "GX.kPolar_map", "GX.kC_injOn", "GX.kC_sq_add_mul_kS_sq", "GX.kS_pos", "GX.neg_one_lt_kC", "GX.kJac_of_pos", "GX.kJac_of_neg", "GX.kC_mul_sq_of_pos", "GX.kC_mul_sq_of_neg", "GX.det_kLin", "GX.kLinHom", "GX.kLinHom_injective"],
+  "research_checks": [
+    "Planner's suggestion [r], checked and proved: in the exponential chart the domain is uniform, E_kappa(p0) = exp_kappa {w : kappa Q(w) < pi^2} = {p in X_kappa : x0 > -1} (GX.kExp_image_kDom), exp_kappa injective there (GX.kExp_injOn), exp_kappa(w) = (c(kappa Q w), s(kappa Q w) w) with c, s the even entire functions cos sqrt and sin sqrt / sqrt, commuting with SO0(1,d) (GX.kExp_lorentz). True for every real kappa and every d, not only kappa in {-1, 0, 1}, d = 2.",
+    "At kappa > 0 (dS) the case split of l.629-632 swaps: space-like rays reach a conjugate point at pi/sqrt(kappa Q), time-like and light-like rays do not (GX.kRay_of_pos, GX.kRay_of_nonpos). The uniform statement is GX.kRay_eq_beforeConjugate. Not a finding against BBS (whose model is kappa = -1).",
+    "NOTES-3+1 N6 4 [r] (Klein chart D_kappa = {-kappa Q(w) < 1}) was not formalized: this file uses the exponential chart. The two are compatible on the sheet x0 > 0 (F_kappa(x0, x0 w) = x0^2 (1 + kappa Q(w)) = 1 needs 1 + kappa Q(w) > 0), but only the exponential chart reaches past x0 = 0 to x0 > -1, which is BBS's E(p); this matches N6's own caveat 'This holds for germs only'."
+  ],
+  "kb_proposals": [
+    "The kappa-model of DEC-214 is GXScaffold.BBS.KappaModel: X_kappa = GX.kModel kappa d in R x Minkowski d, F_kappa = x0^2 + kappa Q; GX.kExp, GX.kRay, GX.kSusp (e(v), e(U)); Stab(p0) = SO0(1,d) is GX.kLorentz; E_kappa(p0) = {x0 > -1} is GX.kExp_image_kDom / GX.kSusp_univ.",
+    "kMetric kappa v = v0^2 / kappa + Q(v_w) serves every kappa because Lean's x / 0 = 0 and tangent vectors at kappa = 0 have v0 = 0; for kappa != 0 use GX.kappa_mul_kMetric (kappa * kMetric = kForm).",
+    "det of a rotation in a coordinate 2-plane: conjugate to LinearMap.prodMap (rotation a) id through an explicit LinearEquiv to C x E (GX.kPlane) and use LinearMap.det_conj + det_rotation; det of a translation (x0, w) -> (x0, w + x0 a) is LinearEquiv.transvection.det_eq_one.",
+    "Pitfall: in `have h : forall p, ... kRot a p ...` with an implicit dimension, annotate `p : KAmb d`, else the statement carries a metavariable and linarith/linear_combination fail with 'contains metavariables' or 'cannot synthesize b''.",
+    "Differentiate piecewise cos sqrt z / cosh sqrt(-z) through explicit per-sign formulas (GX.kC_mul_sq_of_pos, GX.kJac_of_pos, ...) and HasDerivAt.congr_deriv, never through the if-then-else definition."
+  ],
+  "notes": "Research target: no ledger label is anchored and nothing is marked. 0 sorry; ready to graduate to strict GX as GX/BBS/KappaModel.lean (no Causal.* import, no set_option). Names are in namespace GX with the prefix k (kModel, kGroup, kExp, kRay, kSusp, ...), chosen not to clash with GX.minkQ or the HS chain. Generalised beyond the dispatch: kappa is any real and d any natural number."
+}

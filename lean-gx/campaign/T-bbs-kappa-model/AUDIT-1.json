@@ -1,0 +1,71 @@
+{
+  "target": "T-bbs-kappa-model",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(no ledger label) AdS3 as the quadric, colI_v1.tex l.383-385",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "kModel kappa d = {x0^2 + kappa Q(w) = 1} in R x R^{1,d}, Q = -t^2 + |x|^2 (Causal.Flat.minkQ). At kappa = -1, mem_kModel_neg_one_iff gives -x0^2 - t^2 + |x|^2 = -1, i.e. q_{2,d} = -1, and kMetric_neg_one gives the induced metric q_{2,d} on tangent vectors. At kappa = 0 the tangent vectors at x0 = +-1 have v0 = 0, so kMetric 0 = Q(v_w) through Lean's x/0 = 0 is the right metric. At kappa = 1 the model is dS. Not marked; no ledger label."
+    },
+    {
+      "label": "(no ledger label) G_kappa, and 'SO0(1,2) ... the isometries of AdS3 fixing p' l.647-648",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "kGroup is a definitional choice made under the delegation: linear, F_kappa- and metric-preserving, det 1, time-orientation preserving. The time function x0 v_t - v0 t for kappa <= 0 is, for kappa < 0, a positive multiple of -B_kappa(v, J) with J = (kappa t, x0 e_t), which is the Killing field of the (x0,t)-rotation and is timelike on X_kappa. For kappa > 0 the time function is v_t, a valid time orientation on dS. eq_zero_of_kTime_eq_zero (which makes inv_mem' work) is proved for every kappa. My own check: at kappa = -1 the conditions cut O(2,d) down to SO0(2,d) = Isom_0(AdS), since the non-identity component of SO(2,d) reverses the orientation of the negative 2-plane and hence J. So the definition is the right one; the REPORT and SCOPE (a) disclose that this is not proved, and that transitivity is not proved. The group is non-vacuous: it contains kLin A for every A in lorentz d at every kappa (kLin_mem_kGroup), the time rotations kRot a at kappa = -1 (kRot_mem_kGroup; kRot a p0 = (Re a, Im a, 0) moves p0), -id for kappa <= 0 and d even, and kOfIsom (Isom(E^{1,d}), translations included) at kappa = 0. exists_kLin_of_mem_kStab and kStab_eq_map are true for every kappa: (g(0,u)).1 = B(p0, g(0,u)) = 0, and Q, future causality and det on A are read off the metric, the time orientation and det at p0. kLorentz is a real MulEquiv. kTangentEquiv is an isometry (kMetric_kTangentEquiv_symm) and is equivariant (kTangentEquiv_kLin), so S(T_p0 X_kappa) = RaySphere(R^{1,d}) = GX.HS d with the action A . sigma. The last step, transporting the RaySphere along kTangentEquiv, is stated in the docstring but is not a separate Lean declaration (see the minor findings). Row partial, not marked: correct."
+    },
+    {
+      "label": "(no ledger label) radial structure r(v), e(v), e(U), e(U) minus p open, e(HS2) = E(p), l.629-638",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "kExp kappa w = (c(kappa Q w), s(kappa Q w) w). The radial curve satisfies gamma'' = -kappa Q(sigma) gamma, gamma(0) = p0, gamma'(0) = (0, sigma), which is the geodesic equation of a quadric whose normal is the position vector. kJac satisfies the normal Jacobi equation j'' = -K Q(sigma) j with K = kappa, the curvature of X_kappa with the metric B_kappa/kappa. Conjugate parameters are n pi / sqrt(kappa Q sigma) when kappa Q > 0 and there are none otherwise. This is correct for AdS (timelike rays refocus, spacelike and null rays do not) and for dS (the roles swap). kRay_eq_beforeConjugate is the 'up to the first conjugate point, excluded' reading. I checked kExp_image_kDom = {x0 > -1} against the paper's E(p) = I+(p-) cap I-(p+) in uAdS. In global coordinates x0 = cosh r cos tau and cos chi = 1/cosh r, so x0 > -1 iff |tau| < pi - chi, which is exactly the causal diamond between p- = (-pi, 0) and p+ = (pi, 0). The diamond projects injectively to AdS. The identification is therefore true, but it is not formalized; SCOPE (b) and the REPORT disclose this and the REPORT marks the row partial. kSusp_univ, mem_kSusp_diff_iff, isOpen_kSusp_diff (openness in X_kappa, which is equivalent to openness in uAdS on E(p) because the projection is an open embedding there) and kLin_image_kRay / kLin_image_kSusp are true. kSusp is defined for every U, and the openness result assumes U open, which is the paper's own hypothesis."
+    },
+    {
+      "label": "(no ledger label) instances kappa = -1 and kappa = 0",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "These are all real Lean terms and none is degenerate. At kappa = -1 with sigma timelike (H^d_+ or H^d_-): kRay_neg_one_timelike gives e(sigma) on [0, pi/sqrt(-Q)); kRay_neg_one_no_conjugate shows it contains no conjugate point; kExp_neg_one_first_conjugate gives exp at the endpoint = -p0; tendsto_kExp_neg_one_first_conjugate gives convergence to -p0. At kappa = -1 with sigma in the closure of dS^d: kRay_neg_one_of_mem_closure_deSitter gives the whole ray. At kappa = 0: kSusp_univ_zero gives e(HS^d) = {1} x R^{1,d}; kEZeroHomeo is a genuine homeomorphism; kEZeroHomeo_kLin shows the stabiliser acts linearly. This matches the instances the roadmap block asks for."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "From lean-gx/: taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/KappaModel.lean exits 0 with no output. The file has 0 occurrences of sorry, admit, axiom or set_option. Its imports are GX.BBS.HSModel (strict) and Mathlib only. I ran #print axioms on 43 declarations (every main declaration the REPORT names) from a probe copy at campaign/T-bbs-kappa-model/AxProbe.lean, since deleted. All 43 give [propext, Classical.choice, Quot.sound]. No lake build was run."
+  },
+  "findings_checked": [
+    {
+      "claim": "l.631-632 'the portion of r(v) between p and the first conjugate point' must exclude p^pm; imprecise, not a refutation",
+      "verdict": "true, correctly classified",
+      "notes": "closedSegment_not_isOpen (d >= 1): the curve eps -> (-cosh eps, (0, sinh eps e)) lies in AdS, passes through -p0 at eps = 0, and lies outside E_{-1}(p0) and off -p0 for eps != 0. So (E union {-p0}) minus {p0}, which is e(HS^d) minus {p0} under the closed reading, is not open. The same failure holds in uAdS, because p+ is the tip of I-(p+). The paper's own l.637-638 identifies e(HS^2) with the open diamond I+(p-) cap I-(p+), which excludes p^pm, so the open reading is the evident intent. Calling this 'imprecise' rather than naming it not_... is right."
+    }
+  ],
+  "scope": "git status --short: the closer's paths are lean-gx/scaffold/GXScaffold/BBS/KappaModel.lean (new), one import line in lean-gx/scaffold/GXScaffold.lean (the other two added lines, IPmRulings and HSFutPast, belong to the sibling closers) and lean-gx/campaign/T-bbs-kappa-model/. The other dirty paths (papers/*/certificate/restatements.toml and RESTATED.md, restate CHECK files, roadmap/roadmap.toml, lean-gx/campaign/T-bbs-hs-futpast and T-bbs-ipm-rulings, HSFutPast.lean and IPmRulings.lean) were already dirty at the start of this audit and belong to other loops and closers. None is attributable to this closer.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/KappaModel.lean:77",
+      "what": "In the hypothesis checklist, the row 'e(HS2) = E(p) (l.637-638)' is ticked with a plain check mark, but the paper's E(p) = I+(p-) cap I-(p+) in uAdS is not formalized: kE is defined as {x0 > -1}. The REPORT correctly treats this as a reading (row partial) and SCOPE (b) discloses it. The identification is mathematically true (I checked it in global coordinates). Only the checklist's mark overstates.",
+      "fix": "Mark the row as a reading, e.g. 'reading: E(p) of record is E_{-1}(p0) = {x0 > -1} in the quadric (SCOPE (b))', as the REPORT does."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/KappaModel.lean:134-138 and 36-37",
+      "what": "kTime's docstring says that for kappa <= 0 the time function is 'B(v, J(p)) up to sign' and that it comes from 'the Killing field of the (x0,t)-rotation'. At kappa = 0, B_0(v, J) = x0 v0 * 0 + 0 = 0 identically, and J = (0, x0 e_t) is a translation field, not a rotation. The definition x0 v_t is right; only the wording is wrong at kappa = 0. For kappa < 0 the quantity is -B_kappa(v, J)/kappa (a positive multiple of -B).",
+      "fix": "Say 'for kappa < 0, a positive multiple of -B_kappa(v, J(p)); at kappa = 0, x0 v_t (the field d/dt on each sheet)'."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/KappaModel.lean:537-542",
+      "what": "'the link S(T_p0 X_kappa) of p0 is HS^d' is asserted in prose. The Lean proves T_p0 X_kappa equivalent to R^{1,d}, isometrically and equivariantly, but states no RaySphere (kTangent kappa d) equivalent to HS d. The step is one line (GX.raySphereHomeomorph (kTangentEquiv kappa d)), so this is a missing corollary, not a gap in the mathematics.",
+      "fix": "Optionally add kLinkHomeo := raySphereHomeomorph (kTangentEquiv kappa d) : RaySphere (kTangent kappa d) homeomorphic to HS d, with its equivariance, so that the link claim is a Lean term."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/KappaModel.lean:81-87 (SCOPE (a))",
+      "what": "The group has elements moving p0 only at kappa = -1 (kRot), kappa = 0 (translations) and, for kappa <= 0 with d even, -id. No element of kGroup 1 d (dS), or of kGroup kappa d for kappa < 0 with kappa != -1, is shown to move p0. SCOPE (a) lists exactly the elements proved, so this is disclosed implicitly. A reader of 'non-vacuous beyond the stabiliser' should know that this holds at kappa = -1 and kappa = 0 only.",
+      "fix": "Optionally add a scaled rotation for kappa < 0 and a boost in the (x0, t) plane for kappa > 0, or say in SCOPE (a) that no element of G_kappa moving p0 is exhibited for kappa > 0."
+    }
+  ]
+}
