@@ -1,0 +1,51 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-restrict",
+  "files": ["scaffold/GXScaffold/BBS/RestrictOpen.lean", "scaffold/GXScaffold.lean (one import line added)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.SingularChartStructure.restrictOpens",
+    "GX.SingularChartStructure.restrictOpens_sing",
+    "GX.SingularChartStructure.isIso_restrictOpens_incl",
+    "GX.SingularChartStructure.isIsometricEmbedding_restrictOpens",
+    "GX.SingularChartStructure.isCurve_restrictOpens_iff",
+    "GX.SingularChartStructure.transGen_curveJoin_restrictOpens_iff",
+    "GX.SingularChartStructure.precausality_restrictOpens_le_iff",
+    "GX.SingularChartStructure.precausality_restrictOpens_lt_iff",
+    "GX.SingularChartStructure.toPrecausality_restrict_toSubtype",
+    "GX.SingularChartStructure.IsSingLinePointVia.restrictOpens",
+    "GX.SingularChartStructure.IsParticleStructure.restrictOpens",
+    "GX.SingularChartStructure.IsMassiveParticleStructure.restrictOpens",
+    "GX.SingularChartStructure.HasTimelikeLines.restrictOpens",
+    "GX.IsTopologicalManifold.restrictOpens",
+    "GX.IsSingularKSpacetime.restrictOpens",
+    "GX.SingularChartStructure.particleTargets_restrictOpens",
+    "GX.exists_restrictOpens_isMassiveParticleStructure",
+    "GX.slabOpens", "GX.slabOpens_nonempty", "GX.slabStructure", "GX.slabCausality", "GX.slabSlice",
+    "GX.slabStructure_sing", "GX.slabCausality_toPrecausality", "GX.image_slabSlice",
+    "GX.slabStructure_isCauchySurfaceFor_slice",
+    "GX.slab_isCauchyEmbeddingFor",
+    "GX.slab_not_surjective",
+    "GX.exists_isCauchyEmbeddingFor_not_surjective",
+    "GX.slab_causallyConvexIn"
+  ],
+  "instances": [
+    "GX.slabStructure (sheetStructure.restrictOpens (Causal.Flat.timeSlab 2 (-1) 1)), its Causality GX.slabCausality = (sheetCausality.restrict _).toSubtype, and the slice t = 0 a Cauchy surface of record of the slab (GX.slabStructure_isCauchySurfaceFor_slice)",
+    "GX.slab_isCauchyEmbeddingFor + GX.slab_not_surjective: the inclusion of the slab into the flat sheet is a Cauchy embedding which is not onto ((2, 0) is not in the slab); packaged as GX.exists_isCauchyEmbeddingFor_not_surjective",
+    "GX.slab_causallyConvexIn: bbslem:causalconvex at a proper image (the slab is causally convex in the sheet, both lean-causal's CausallyConvexIn and the curve form)",
+    "GX.exists_restrictOpens_isMassiveParticleStructure: the restriction of a particle structure with a singular point (elliptic suspension, cone angle pi) to any open set containing a vertex, every kappa, is a massive particle structure with a singular point"
+  ],
+  "findings": [],
+  "questions": [
+    "The restriction to an open set has no printed definition. I took DEC-274 (b)'s reading: the subtype structure, with singular set the preimage, charts subtypeRestr, the inclusion an isometric embedding, and the Causality lean-causal's (C.restrict U).toSubtype. I proved that this Causality is the one of record (toPrecausality_restrict_toSubtype)."
+  ],
+  "kb_proposals": [
+    "To restrict a singular structure to an open set, use GX.SingularChartStructure.restrictOpens A U. The inclusion U.openPartialHomeomorphSubtypeCoe is IsIso (isIso_restrictOpens_incl), and the Causality of record on U is (C.restrict U).toSubtype (toPrecausality_restrict_toSubtype).",
+    "Causal.Flat.isCauchySurfaceOn_timeSlab lives in Causal.Flat (not Causal). The only strict BBS module whose import closure contains it is GX.BBS.CauchyConvex (through GX.BTZ.CBG). Causal.ErsEtaleMghd (isCauchySurfaceOn_iff_restrict_toSubtype) is in no GX import closure. Its use is replaced by IsIsometricEmbedding.isEMorphism followed by Causal.IsEMorphism.isCauchySurface_iff."
+  ],
+  "extra_decls": [],
+  "notes": "Infrastructure target (kind research, no ledger label), so nothing is marked. The file imports only the strict GX.BBS.CauchyConvex and passes lake env lean -DwarningAsError=true with no linter option. lake build GXScaffold.BBS.RestrictOpen built only this module. The new names were grepped against GX/ and the scaffold with no clash. The degenerate case U = empty needs [Nonempty U] in isIsometricEmbedding_restrictOpens, because IsIsometricEmbedding asks for an OpenPartialHomeomorph, which needs an inverse into U. This is an imprecision of that definition at the empty set, not a finding about the paper. Not here: bbscor:bordgh (the boundary of the slab), an instance of maximality, a kappa = -1 instance."
+}
