@@ -1,0 +1,45 @@
+{
+  "target": "T-bbs-ads-conjugate",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "T-bbs-ads-conjugate (research, no ledger label; colI_v1 l.458-468, l.485-487)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No label is marked; the docstring says so. Mathematics of adsConjCurve checked by hand: pi z = (r cos th, r sin th, y), v = (-sin th, cos th, 0) is unit time-like and B-orthogonal to pi z; cos t pi z + sin t v = (rc cos th - s sin th, rc sin th + s cos th, c y) with rho(cy)^2 = 1 + c^2|y|^2 = r^2 c^2 + s^2, so the angle th + arccos(rc/rho) (sin of arccos = s/rho, s = sin t >= 0 on [0, pi]) lifts it; at t = pi the angle is th + pi and the space part -y, i.e. adsNegLift z. Time-likeness: kPolar = cos(dt) in (-1, 1) and adsTime = r sin(dt) > 0 for 0 < dt < pi, which the parWin radius 1/2 guarantees. Conjugate points: adsConjPoints z = points != z over +-pi z, equal to (th + k pi, (-1)^k y), k != 0; this is the set every lifted time-like geodesic through z meets (each lift advances the angle by pi per half period), so the reading is mathematically right, though it is a definition by characterisation and not via 'every time-like geodesic through p contains q' (disclosed as a reading). IsAdsFirstConj (conjugate, z << w, every conjugate w' in some J+_U(z) is w or after w) is a faithful reading of l.467-468 and is non-vacuous (isAdsFirstConj_iff: iff w = adsNegLift z). adsConjGeod_eq_firstConj is exactly l.485's 'set comprising first conjugate points in the future of points in c'. adsConjGeod_subset_kSection_iff holds for every subspace V, so every time-like plane through c in either direction (Lean >= paper; the plane of uAdS read as the full preimage, disclosed SCOPE (b), connected for time-like V). 'c+ is a space-like geodesic' is proved only as pi '' c+ = -pi '' c inside the same X cap P plus the isometry adsNegLift (disclosed SCOPE (a), checklist row marked with the warning sign). The instance is genuine: adsInstLift is the lift in A_0 of the branch a > 0 of x0^2 - y1^2 = 1, proved onto, through adsCentre 0; c+ is the full lift in A_1 over the branch a < 0. The focal-geodesic facts at the instance are correct (witness (0, (5/4, (3/4) e2)) satisfies 25/16 - 9/16 = 1, lies in adsInstPerp and has y2 != 0)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSConjugate.lean` from lean-gx/ passes silently. No set_option. The single grep hit for 'sorry' is the docstring sentence '0 `sorry`'. #print axioms on all 26 declarations the REPORT lists (probe under the campaign directory, deleted): each [propext, Classical.choice, Quot.sound]. No name clash in GX/, scaffold/ or lean-causal/Causal for any of the 26 new names. The 12 strict_docstring_patches: each old string occurs exactly once in GX/BBS/AdSGeodesics.lean at HEAD (unmodified in the worktree), at the stated line; no backticked identifier is lost; the patched copy compiles under -DwarningAsError=true; every changed line lies in a docstring or a doc comment, so the patches change prose only, with no statement or name changed. Scope: the target's own changes are the new file, the campaign directory and one import line `import GXScaffold.BBS.AdSConjugate` in scaffold/GXScaffold.lean (the adjacent ClosureAchronal import belongs to the other closer); the other dirty paths in git status are other loops' (restate registers, roadmap) and other closers' files."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/AdSConjugate.lean:13-15, checklist rows 1-3",
+      "what": "Wrong line citations. The quoted sentence 'The center of A_1 is the first conjugate point ... lies in the future of p^+' is cited as l.463-465. It is l.467-468. The checklist cites l.463 for the first conjugate point (it is l.467) and l.464-465 for its property (it is l.467-468). The REPORT repeats these numbers.",
+      "fix": "Cite l.467-468 for the quote and for those two checklist rows, and l.458-465 for conjugate points."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/AdSConjugate.lean:371-374 (adsConjGeod_subset_adsChart); REPORT hypotheses[0]",
+      "what": "The paper takes A_0 = A(p) to be the chart centred at a point p of c, which every space-like geodesic admits. The Lean uses the fixed charts 𝒜_n of p̃₀, and its hypothesis is c̃ ⊆ 𝒜_n. That covers the paper's case up to an isometry carrying p to p̃₀, but the Lean neither states nor proves that transport. Some space-like geodesics lie in no 𝒜_n of p̃₀, for example the lifts of X ∩ adsInstPerp, and the statement is silent on them. The REPORT calls this hypothesis 'weakened' where it is in fact a normalisation of the chart.",
+      "fix": "In the checklist and the REPORT, describe the row as 'normalised: A(p) = 𝒜_0 of p̃₀, up to an isometry of G₋₁ (not provided)'. Alternatively, prove the transport by a lifted isometry."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-ads-conjugate/REPORT.json labels[0].status; AdSConjugate.lean checklist row 'is a space-like geodesic'",
+      "what": "The row's status is 'closed', but one printed conclusion, 'c₊ is a space-like geodesic' (l.485), is proved only in a reading: π '' c̃₊ ⊆ X ∩ P and c̃₊ is the image of c̃ under the isometry adsNegLift. The library has no notion of a geodesic of ũAdS. This is disclosed (SCOPE (a), the ⚠ row) and no label is marked, so it is not major. The status word overstates it.",
+      "fix": "Write status 'closed (reading: SCOPE (a))', or keep 'closed' and add a note naming the ⚠ conclusion."
+    },
+    {
+      "severity": "minor",
+      "where": "REPORT.json strict_docstring_patches[1] and [4] (AdSGeodesics.lean l.47, l.75)",
+      "what": "The new prose says X ∩ P^⊥ 'is the focal geodesic of c at proper time π/2'. That is true: for x ∈ c and a unit time-like v ∈ P^⊥, cos t·x + sin t·v reaches v at t = π/2, and such v fill X ∩ P^⊥. The Lean, however, proves only the single point adsConjDir (adsCentre 0) ∈ X ∩ P^⊥ (adsConjDir_adsCentre_zero) and the passage over v (adsCover_adsConjCurve_half). The sentence is a DEC-273 (a) ruling stated as fact in a strict docstring, with no theorem behind it.",
+      "fix": "Write '(DEC-273 (a); not formalised as a set equality)', or add the theorem that the time-π/2 points of the normal geodesics of c are exactly X ∩ P^⊥."
+    }
+  ]
+}

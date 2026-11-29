@@ -1,7 +1,7 @@
 import GX.BBS.AdSCover
 
 /-!
-# Geodesics, totally geodesic planes and the conjugate geodesic of `AdS` as plane sections of the quadric `X₋₁`, their causal character, and the lifts of `G₋₁` to `ũAdS`
+# Geodesics, totally geodesic planes and the orthogonal (focal) geodesic of `AdS` as plane sections of the quadric `X₋₁`, their causal character, and the lifts of `G₋₁` to `ũAdS`
 
 Target `T-bbs-ads-geodesics` (`roadmap/roadmap.toml`, kind `research`; DEC-213, DEC-214; the
 readings DEC-262 (a), DEC-263 (b)). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.414–424
@@ -44,19 +44,19 @@ readings DEC-262 (a), DEC-263 (b)). Source `papers/bbs/legacy/labeled/colI_v1.te
   (`GX.kSection_kSpan_eq_range_iff`, `κ < 0`); its type is `σ`'s (`GX.kSpan_type_iff`). At
   `κ = −1`: **`GX.isKGeodesic_iff_kGeod`** (the geodesics through `p₀` are
   `kGeod σ (ℝ) ∪ −kGeod σ (ℝ)`), `GX.kSection_kSpan_eq_range_kGeod` (time-like: `kGeod σ (ℝ)`).
-* **The conjugate geodesic** `c₊ = X_κ ∩ P^⊥` (`GX.kPerp`, the `B_κ`-orthogonal;
-  `GX.nondegenerate_kPolarBil`, `GX.finrank_kPerp`, `GX.kPerp_kPerp`): every point of `c₊` is
+* **The orthogonal (focal) geodesic** `X_κ ∩ P^⊥` (`GX.kPerp`, the `B_κ`-orthogonal;
+  `GX.nondegenerate_kPolarBil`, `GX.finrank_kPerp`, `GX.kPerp_kPerp`; DEC-273 (a): not the conjugate geodesic `c₊`; its focal reading is proved at one point of the instance, `GX.adsConjDir_adsCentre_zero`, which is `adsNegLift '' c̃`, `GX.adsConjGeod` in `GX.BBS.AdSConjugate`): every point of `X_κ ∩ P^⊥` is
   orthogonal to every point of `c` (`GX.kPolar_eq_zero_of_mem_kSection_kPerp`); for a space-like
   2-plane `P`, `P ∩ P^⊥ = 0` (`GX.inf_kPerp_eq_bot`), **`P^⊥` is again space-like**
-  (`GX.isKSpacelikePlane_kPerp`, `d ≥ 2`), `c₊` is exactly the set of points of `X_κ`
-  orthogonal to `c` (`GX.kSection_kPerp_eq`), and at `d = 2` **`c₊` is a space-like geodesic**
+  (`GX.isKSpacelikePlane_kPerp`, `d ≥ 2`), `X_κ ∩ P^⊥` is exactly the set of points of `X_κ`
+  orthogonal to `c` (`GX.kSection_kPerp_eq`), and at `d = 2` **`X_κ ∩ P^⊥` is a space-like geodesic**
   (`GX.isKGeodesic_kPerp`).
 * **Lifts of `G₋₁` to `ũAdS`.** **`GX.exists_adsLift`**: every `g ∈ kGroup (−1) d` lifts to a
   homeomorphism `φ` of `AdSCover d` (`π ∘ φ = g • π`), a `(G₋₁, X₋₁)`-morphism, and every
   continuous lift of `g` is `φ ∘ adsDeck n` for a unique `n ∈ ℤ`; **`GX.adsLift_kRotElt_iff`**:
   the lifts of `kRotElt α` are exactly the `adsRotLift (α + 2πn)`.
 * **Instances** (`κ = −1`, `d = 2`). `GX.adsInst_spacelike`: `c = X ∩ span(p₀, (0,(0,e₁)))`, the
-  hyperbola `x₀² − y₁² = 1`, a space-like geodesic, whose conjugate is
+  hyperbola `x₀² − y₁² = 1`, a space-like geodesic, whose orthogonal (focal) geodesic is
   `X ∩ span((0,(1,0)), (0,(0,e₂)))`, the hyperbola `t² − y₂² = 1`, both non-empty, every point
   of one orthogonal to every point of the other. `GX.adsInst_timelike`: `span(p₀, (0,(1,0)))` is
   time-like with section `kGeod (1,0) (ℝ)`. `GX.adsInst_lightlike`: `span(p₀, (0,(1,e₁)))` is
@@ -72,7 +72,7 @@ readings DEC-262 (a), DEC-263 (b)). Source `papers/bbs/legacy/labeled/colI_v1.te
 | « totally geodesic planes are projections of 3-planes » (l.420) | ✓ `IsKTotGeodPlane`, every `d` |
 | « They can be space-like, light-like or time-like » (l.420–421) | ✓ `kTGPlane_trichotomy` (exactly one), for every subspace meeting `X_κ`, `κ < 0` |
 | space-like planes isometric to `ℍ²`, Klein models; time-like ones to `AdS₂` (l.421–424) | ✗ not formalized (no metric object; SCOPE (b)); only Riemannian / Lorentzian character (`kTGPlane_type_iff`) |
-| `c₊` the conjugate of `c` (l.1366–1384, the T-bbs-ads-models evidence) | ⚠ reading: `c₊ = X ∩ P^⊥`; space-like, orthogonal to `c`, and determined by `c` (`kSection_kPerp_eq`) |
+| `c₊` the conjugate of `c` (l.485–487, l.1366–1384) | ✗ not here: of record (DEC-273 (a), correcting DEC-266 (c)) `c̃₊ = adsNegLift '' c̃`, `GX.adsConjGeod` in `GX.BBS.AdSConjugate`; `X ∩ P^⊥` here is the orthogonal (focal) geodesic (DEC-273 (a); proved at one point of the instance), space-like, orthogonal to `c`, and determined by `c` (`kSection_kPerp_eq`); it has neither printed property of `c₊` (`GX.adsInstPerp_not_mem_adsChart`, `GX.adsInstPerp_not_subset_adsInstH1`) |
 | the lifts of the isometries to `ũAdS` (target title) | ✓ `exists_adsLift`, unique up to `adsDeck` (through mathlib's lifting theorem for the simply connected cover, not `developing_theorem_of_simplyConnected`: SCOPE (c)) |
 
 ## SCOPE (disclosed)
@@ -796,7 +796,7 @@ theorem kSection_kSpan_eq_range_kGeod {σ : Causal.Minkowski d} (hσ : Causal.Fl
     kSection (-1) (kSpan σ) = range (kGeod σ) := by
   exact (kSection_kSpan_eq_range_iff (by norm_num) σ).2 hσ
 
-/-! ## 5. The conjugate geodesic `c₊ = X ∩ P^⊥` -/
+/-! ## 5. The orthogonal (focal) geodesic `X ∩ P^⊥` (DEC-273 (a); the conjugate geodesic `c₊` is `GX.adsConjGeod`) -/
 
 /-- **The `B_κ`-orthogonal** of a subspace. -/
 def kPerp (κ : ℝ) (P : Submodule ℝ (KAmb d)) : Submodule ℝ (KAmb d) :=
@@ -830,12 +830,12 @@ theorem finrank_kPerp {κ : ℝ} (hκ : κ ≠ 0) (P : Submodule ℝ (KAmb d)) :
     finrank ℝ (kPerp κ P) = d + 2 - finrank ℝ P := by
   rw [kPerp, LinearMap.BilinForm.finrank_orthogonal (nondegenerate_kPolarBil hκ), finrank_kAmb]
 
-/-- **The conjugate of the conjugate** is the plane itself. -/
+/-- **The orthogonal of the orthogonal** is the plane itself. -/
 theorem kPerp_kPerp {κ : ℝ} (hκ : κ ≠ 0) (P : Submodule ℝ (KAmb d)) :
     kPerp κ (kPerp κ P) = P :=
   LinearMap.BilinForm.orthogonal_orthogonal (nondegenerate_kPolarBil hκ) (isRefl_kPolarBil κ) P
 
-/-- **Every point of `c₊` is `B_κ`-orthogonal to every point of `c`.** -/
+/-- **Every point of `X_κ ∩ P^⊥` is `B_κ`-orthogonal to every point of `c`.** -/
 theorem kPolar_eq_zero_of_mem_kSection_kPerp {κ : ℝ} {P : Submodule ℝ (KAmb d)} {p q : KAmb d}
     (hp : p ∈ kSection κ P) (hq : q ∈ kSection κ (kPerp κ P)) : kPolar κ p q = 0 :=
   mem_kPerp.1 hq.2 p hp.2
@@ -887,7 +887,7 @@ theorem isKSpacelikePlane_kPerp {κ : ℝ} (hκ : κ < 0) (hd : 2 ≤ d) {P : Su
     have := finrank_le_two_of_kForm_nonneg hκ hge
     omega
 
-/-- **`c₊` is the set of points of `X_κ` orthogonal to every point of `c`.** -/
+/-- **`X_κ ∩ P^⊥` is the set of points of `X_κ` orthogonal to every point of `c`.** -/
 theorem kSection_kPerp_eq {κ : ℝ} (hκ : κ < 0) {P : Submodule ℝ (KAmb d)} (hP : finrank ℝ P = 2)
     (h : IsKSpacelikePlane κ P) :
     kSection κ (kPerp κ P) = {q | q ∈ kModel κ d ∧ ∀ p ∈ kSection κ P, kPolar κ p q = 0} := by
@@ -912,8 +912,8 @@ theorem kSection_kPerp_eq {κ : ℝ} (hκ : κ < 0) {P : Submodule ℝ (KAmb d)}
   obtain ⟨a, b, rfl⟩ := exists_comb_of_mem hP hF hp.2 hv hv0 hw
   rw [kPolar_lin_left, hq p hp, hvq]; ring
 
-/-- **The conjugate geodesic** (`d = 2`): for a space-like geodesic `c = X_κ ∩ P`,
-`c₊ = X_κ ∩ P^⊥` is a space-like geodesic. -/
+/-- **The orthogonal (focal) geodesic** (`d = 2`): for a space-like geodesic `c = X_κ ∩ P`,
+`X_κ ∩ P^⊥` is a space-like geodesic (not the conjugate geodesic `c₊`, DEC-273 (a)). -/
 theorem isKGeodesic_kPerp {κ : ℝ} (hκ : κ < 0) {P : Submodule ℝ (KAmb 2)} (hP : finrank ℝ P = 2)
     (h : IsKSpacelikePlane κ P) :
     IsKGeodesic κ (kSection κ (kPerp κ P)) ∧ IsKSpacelikePlane κ (kPerp κ P) ∧
@@ -1004,13 +1004,13 @@ def eSp (i : Fin 2) : EuclideanSpace ℝ (Fin 2) := EuclideanSpace.single i 1
 /-- The plane of the space-like geodesic `c` through `p₀`: `span(p₀, (0, (0, e₁)))`. -/
 def adsInstP : Submodule ℝ (KAmb 2) := kSpan ((0 : ℝ), eSp 0)
 
-/-- The plane of its conjugate `c₊`: `span((0, (1, 0)), (0, (0, e₂)))`. -/
+/-- The plane of its orthogonal (focal) geodesic: `span((0, (1, 0)), (0, (0, e₂)))`. -/
 def adsInstPerp : Submodule ℝ (KAmb 2) :=
   Submodule.span ℝ {((0 : ℝ), ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 2)))),
     ((0 : ℝ), ((0 : ℝ), eSp 1))}
 
 /-- **The instance**: `c = X ∩ span(p₀, (0,(0,e₁)))` is the hyperbola `x₀² − y₁² = 1`, a
-space-like geodesic; its conjugate is `X ∩ span((0,(1,0)), (0,(0,e₂)))`, the hyperbola
+space-like geodesic; its orthogonal (focal) geodesic is `X ∩ span((0,(1,0)), (0,(0,e₂)))`, the hyperbola
 `t² − y₂² = 1`; both are non-empty, and every point of one is orthogonal to every point of the
 other. -/
 theorem adsInst_spacelike :
