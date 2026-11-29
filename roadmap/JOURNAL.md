@@ -1518,3 +1518,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, registers ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
 - commits: 80d85709 8fc8851f 5bd7231d (+ ledgers)
 - next: T-bbs-link-determines-descent (ready), T-bbs-singular-lines-type (now unblocked), T-bbs-futpast; planner
+
+## 2026-11-29 07:15 · wave of 3 · T-bbs-singular-lines-type, T-bbs-link-determines-descent, T-bbs-futpast
+- T-bbs-singular-lines-type: every singular-line point has a type, the antipodal class {t, t⁻} of record (delegated DEC-254); uniqueness along a line one tagged sorry (scaffold SingularLinesTypeOpen); bbsdef:singline's type clause partial; audit minor (fixed)
+- T-bbs-link-determines-descent: the descent step of the converse of l.850–853 proved; the apex reading at degree-0 non-de-Sitter apices stays one tagged sorry (T-bbs-link-determines-converse); time-like coverage reworded, not proved; audit minor (fixed)
+- T-bbs-futpast: I±(vertex) = e(ℍ±) and every count of l.1043–1059 in the local models at κ = −1; one inclusion in an arbitrary spacetime, the converse needs germ independence; readings delegated DEC-255; bbsprop:classising partial, unmarked; audit minor (fixed)
+- lean-gx: 122 strict files; scaffold 6 tagged sorrys in 5 files (the message of 7c185a5a says « 7 over 6 files »: wrong, this is the count)
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 7c185a5a 1f297a3c 816208e9 059651b3 (ledgers)
+- wall time: 06:20–07:15; agents in parallel: 3
+- next: no BBS closer target is ready: the planner (rule 2), BBS focus (T-bbs-link-determines-converse, T-bbs-ctc, T-bbs-s6-causal, germ independence at the vertex)

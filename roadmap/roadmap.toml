@@ -2536,13 +2536,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "planned"
+status = "done"
 owner = "closer"
 priority = 9
 depends = ["T-bbs-singular-lines", "T-bbs-lift-existence"]
-evidence = "Paper, l.983–984: « Therefore, we can define the type of the singular line: it is the type of the (Γ_p, ℓ(p))-circle describing the singularity type of each of its elements. » l.988–989: « Let p̄ be a singularity of Σ_x. It defines in e(Σ) a ray, and for every y in this ray, the link of y is isomorphic to the suspension e(L) of the (Γ_p, ℓ(p))-circle defining the singular point p̄. » l.992: « It follows that the interactions form a discrete closed subset. » No label of its own (prose after bbsdef:singline, whose ledger span is [969, 975]). Planned, not ready: (i) well-definedness of the type needs that two centred models e(𝔢(L)), e(𝔢(L′)) at one point have isomorphic vertex germs only if 𝔢(L), 𝔢(L′) have HS-isomorphic apex germs (the 3D vertex germ descending to the link), which no library states; the type then follows from invariants already strict (degree_eq_of_isApexLink, PositiveEvery's coneAngle_eq_of_isIso_north) or from the full link through T-bbs-link-determines-converse. (ii) l.988–989 needs e(·) functorial in lifted isomorphisms, applied to the pinned lifts of IsLiftedSingularHSSurface, then T-bbs-singular-lines' translation. (iii) l.992 follows from (ii): in a local model e(Σ) the interactions lie in {vertex}. The planner refines it once T-bbs-singular-lines lands, splitting (iii) off first if (i) is the hard step."
+evidence = "every singular-line point has a type, the antipodal class of record (DEC-254; HasLineClass); uniqueness and constancy along a line one tagged sorry in scaffold SingularLinesTypeOpen; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "7c185a5a"
 
 [[target]]
 id = "T-bbs-link-determines-descent"
@@ -2551,13 +2552,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 9
 depends = ["T-bbs-link-determines"]
-evidence = "The scaffold's tagged sorry, lean-gx/scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean:57: « SORRY(T-bbs-link-determines): (1) G p = p' is not proved for light-like apices of degree 0 nor for apices of different kinds (apex_reading needs D' onto, apex_reading_deSitter needs p, p' in dS^2 and nontrivial holonomy); (2) the descent of the radial reading S' to a homeomorphism L ≃ L' (m = ±1, via the reading of φ⁻¹) and its IsIsoVia property are not formalized ». lean-gx/campaign/T-bbs-link-determines/REPORT.json, sorries[0].obstruction: « (2) the descent: the radial reading S′ is constant along radial segments (d′ a local homeomorphism), hence a map L → L′, which is a homeomorphism (m = ±1) by the reading of φ⁻¹ once (1) holds for it, and then IsIsoVia through G chart by chart; neither formalized ». This target is step (2) alone, so it is one dispatch; step (1) is T-bbs-link-determines-converse. Strict decls to use: GX/BBS/LinkDetermines.lean (GX.GammaLinkCircle.IsIsoMoved, IsIsoVia, DevData.apex_reading_deSitter, linkMove, DevData.germIso_north_of_isIsoMoved, DevData.exists_isIso_of_isIsoVia, SingularHSStructure.GermIso, IsMisnerOf, exists_isMisnerOf, IsMisnerOf.antipode, IsMisnerOf.not_isIsoMoved, IsMisnerOf.not_germIso), GX/BBS/HSApexDegree.lean (DevData.apex_reading, linkCover). Deliverable: a sorry-free module (gradable to strict GX.BBS) with the descent lemma stated over the two readings as hypotheses and the two corollaries; LinkDeterminesOpen's isIsoMoved_of_germIso then rests on step (1) only, and its sorry tag is narrowed to it. Readings ruled, none new: DEC-228 (a) (moved-p isomorphisms through SO₀(1,2)), DEC-228 (b), the GermIso reading of OQ-126. Instances to prove: (1) for the Misner circle L of GX.exists_isMisnerOf at p ∈ dS² and its image under a move B, the de Sitter corollary turns the germ isomorphism of germIso_north_of_isIsoMoved back into IsIsoMoved; (2) with L⁻ (IsMisnerOf.antipode), the corollary and IsMisnerOf.not_isIsoMoved re-derive not_germIso, a consistency check that the hypotheses are met by a genuine pair."
+evidence = "descent step (2) of the converse of l.850-853 proved (descent_of_reading); step (1) at degree-0 non-de-Sitter apices one tagged sorry in scaffold LinkDeterminesOpen (T-bbs-link-determines-converse); audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "1f297a3c"
 
 [[target]]
 id = "T-bbs-link-determines-converse"
@@ -2615,13 +2617,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbsprop:classising"]
 package = "lean-gx"
-status = "planned"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-bbs-singular-lines", "T-bbs-hs-futpast"]
-evidence = "Paper, l.1031–1034: « Hence, we can extend the notion of causal curves, allowing them to cross an interaction or a space-like singular line, or to go for a while along a time-like or a light-like singular line. » l.1035–1037: « Once introduced this notion one can define the future I⁺(x) of a point x as the set of final extremities of future oriented time-like curves starting from x. » l.1040–1042 (quoted in T-bbs-hs-futpast). To import: HSCausal (SingularHSStructure.IsFutureCausalCurve, DSLe, dsHat, the de Sitter causal order), the κ-layer's time orientation, and the Causal.Flat cone notions already used by GX/BBS (DEC-33 allows specific strict Causal.* modules). Readings already ruled: DEC-231 (a) (causal curves of a singular HS-surface live in its regular de Sitter region), DEC-214. A reading the closer takes and records as an OQ row if no ground decides it: « go for a while along » a singular line. Instance to prove: at κ = −1, at a point x of a future BTZ-like line, I⁺(x) is empty near x and I⁻(x) is connected. At a point of a degree-4 space-like line, the local future has 2 components. The annulus × ℝ topology of the BTZ past (l.1050–1052) is optional and not required for the row."
+evidence = "I±(vertex) = e(H±) in every local model at kappa = -1 and the counts of l.1043-1059 (bbsprop_classising_spacetime); one inclusion in an arbitrary spacetime; converse needs germ independence; readings DEC-255; bbsprop:classising partial; audit minor (fixed)"
 added = "2026-11-29"
 proposed_by = "roadmap-planner"
+commit = "816208e9"
 
 [[target]]
 id = "T-bbs-ctc"
