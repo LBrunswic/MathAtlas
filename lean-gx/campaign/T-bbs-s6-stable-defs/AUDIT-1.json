@@ -1,0 +1,47 @@
+{
+  "target": "T-bbs-s6-stable-defs",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:two_lorentzian_metrics_same",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "GX.Dominates (StableCausality.lean:107) is exactly the reading DEC-259 (c) rules: locally, y <=_{g,U} z with y != z gives y <<_{g',U} z. 'Locally' is formalized as a basis of open neighbourhoods at every point, and <<_{g',U} is taken inside U, which is stronger than the global <<_{g'}. Against the printed sentence (l.2380-2383) this is a corollary, not an equivalent. Tangent domination implies it, and on every U, not only on a basis. The converse is false for smooth metrics: take g' with cones strictly wider than g's except at one point p, where they coincide. Tangent domination fails at p, but every g-causal curve is g'-timelike except at one parameter, so the relational form still holds. So the Lean definition is strictly weaker than the printed one. The docstring says only 'the converse is not claimed' (SCOPE (a)). The mark is allowed under the dispatch's rule (a ruled reading proved in full may be marked, DEC stated in the docstring), and the docstring does state DEC-259 (c). It is not a mark of the printed tangent definition."
+    },
+    {
+      "label": "bbsdef:lorentzian_metric_stably_causal",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "GX.IsChronological (no x <<_top x) and GX.IsStablyCausal (some chronological Causality g' dominates g) are DEC-259 (c) verbatim. g' ranges over all lean-causal Causalities, not only over those of Lorentzian metrics, and domination is the relational form. So, for smooth g, this IsStablyCausal is a priori weaker than the printed one: it is implied by the printed one, and the converse is not established. The mark rests on the ruling, which the docstring cites, so it is not a major finding. The non-vacuity instances are genuine: isStablyCausal_timelikeLine and isStablyCausal_lightlikeLine; not_dominates_timelikeLine_lightlikeLine; and fibreCausality, which is not stably causal."
+    },
+    {
+      "label": "bbsthm:stabletime",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, status stated. GX.BEE96StableTime (l.180) is a def (IsStablyCausal g <-> exists T, g.IsTimeFunction T), not an axiom. No .lean file in lean-gx or lean-causal other than this one names BEE96StableTime or IsStablyCausal, and no theorem in this file assumes it. The 'Moreover ... smooth time function' clause is disclosed as not stated. See the minor finding on whether the def is true for smooth metrics in this reading."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/StableCausality.lean: rc 0, no output. The file sets no option. #print axioms on all 24 declarations named in the REPORT, through a probe in the campaign directory that was then deleted: propext, Classical.choice, Quot.sound only; Dominates and Dominates.mono use propext and Quot.sound only. scripts/causal_import_gate.py: 'ok (DEC-33)'. The only import is the strict GX.Lorentz.Bridge. No name clash: Dominates, IsChronological, IsStablyCausal, BEE96StableTime, StableTime.*, the instance names and isChronological_of_isTimeFunction occur nowhere else in lean-gx/GX, lean-gx/scaffold, lean-causal/Causal, lean-causal/CausalScaffold or lean. Scope: this closer's footprint is the new file plus the line 'import GXScaffold.BBS.StableCausality' in scaffold/GXScaffold.lean. The two other added import lines belong to the co-dispatched closers. The other modified paths (papers/*/certificate/restat*, roadmap/roadmap.toml) were already dirty at session start and belong to other loops."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/StableCausality.lean:80-81, 172-179",
+      "what": "The docstring says BEE96StableTime is 'to be assumed only for the Causalities of smooth Lorentzian metrics', which presents it as true there. In this reading the 'stably causal => time function' direction quantifies over an arbitrary Causality g' and uses the relational domination. Both are weaker than [BEE96]'s hypothesis (a smooth metric g' with strictly wider cones). So for a smooth causal metric that is not stably causal, the existence of a chronological, relationally dominating Causality g' is not excluded by [BEE96]. If such a g' exists, the input is false for that smooth metric. Nothing assumes the def today, so soundness is unaffected, but a downstream user would assume more than the citation gives.",
+      "fix": "Say in SCOPE (d) and in the def's docstring that the '=>' direction in this reading is not the theorem of [BEE96] as printed and is not proved to follow from it. Either restrict IsStablyCausal's witness g' when assuming the input, or record an OQ / NOTES item before any theorem assumes BEE96StableTime."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/StableCausality.lean:67-73",
+      "what": "SCOPE (a) says the tangent domination implies the relational one 'on small (convex) neighbourhoods, by compactness of the unit g-causal vectors'. Compactness is not needed: pointwise tangent domination makes every g-causal curve g'-timelike, so the inclusion holds on every open U (the Dominates.of_forall form). The converse is called 'not claimed' when it is in fact false: wider cones touching at one point give relational but not tangent domination. So the relational domination is strictly weaker, and the docstring should say so.",
+      "fix": "Reword SCOPE (a): the printed form implies the relational one on every U; the converse fails (cones touching at one point); the relational form is strictly weaker."
+    }
+  ],
+  "counterexamples": "Both checked and correctly labelled degenerate, neither named not_. pointCausality on PUnit (diagonal <=, empty <<) is stably causal with itself as g' (y != z is impossible). It has no time function because IsTimeFunction requires an open map and a singleton is not open in R. fibreCausality on R x R (<=_U relates the points of U on one vertical line, << empty) has Prod.fst as a time function. Any dominating g' gives (0,0) << (0,eps/2) << (0,0) inside one U, which contradicts chronology. Neither is a Causality of a smooth Lorentzian metric, and the REPORT says the paper is not refuted, so the finding is true as stated: BEE96StableTime is not a theorem of general Causalities.",
+  "instances": "Genuine. The lightlike and timelike lines have the same <=_U (x <= y, Icc x y subset of U). The timelike line's << is the strict version, so both dominations hold globally. The lightlike << is empty, so not_dominates_timelikeLine_lightlikeLine is a real non-triviality check. Both sides of BEE96StableTime hold on both lines: id is a time function of each (lightlikeLine_isTimeFunction_id is proved here, Causal.timelikeLine_isTimeFunction_id comes from lean-causal)."
+}
