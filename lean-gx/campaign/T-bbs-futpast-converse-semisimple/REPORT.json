@@ -1,0 +1,65 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-futpast-converse-semisimple",
+  "files": [
+    "scaffold/GXScaffold/BBS/FutPastConverse.lean",
+    "scaffold/GXScaffold/BBS/CTCMisnerLineOpen.lean (edited: its one sorry is closed in FutPastConverse under the same name; the declaration is removed, the file now declares nothing and is to be deleted with its root import)",
+    "scaffold/GXScaffold.lean (one import line added: GXScaffold.BBS.FutPastConverse)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsprop:classising",
+      "tex_lines": [531, 546],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.SingularChartStructure.germ_independence",
+        "GX.SingularChartStructure.IsIso.isCurve_model",
+        "GX.SingularChartStructure.IsIso.image_futIn_model",
+        "GX.SingularChartStructure.futIn_subset_of_vertex",
+        "GX.SingularChartStructure.futIn_ball_eq",
+        "GX.SingularChartStructure.IsSingLinePointVia.futIn_eq_empty_of_misner"
+      ],
+      "hypotheses": [
+        {"paper": "M a singular AdS spacetime (l.1026)", "here": "generalised", "note": "transfer and curve results for every singular kappa-structure (DEC-214); kappa = -1 for l.1040-1042 and l.1059"},
+        {"paper": "x on a singular line (l.1040)", "here": "restricted", "note": "the local model phi at x has Q(p) != 0 or rho = 1 on its L (DEC-261 (b)); light-like lines with parabolic holonomy excluded (vertex_germ_rigidity needs it)"},
+        {"paper": "the local future of x (l.1040)", "here": "reading", "note": "germ reading: I^+_U(x) for U = phi^-1{r < eps}, eps <= eps0 (futIn_ball_eq); the inclusion in every U in the source (futIn_subset_of_vertex)"}
+      ],
+      "sorries": [],
+      "findings": [
+        "l.1040-1042 « It is easy to see that the local future of x in e(Sigma_x), which is locally isometric to M, is e(H^+_x) »: the transfer from e(Sigma_x) to M needs that every local model at x reads the same causal curves, i.e. germ independence of the local models. It holds (proved here) whenever the link is not light-like or has trivial holonomy; for light-like links with parabolic holonomy it is still open in the library. Not a refutation: a gap in « easy to see »."
+      ],
+      "questions": [
+        "Germ independence (planner's reading, DEC-213, for the master to record): the developed relations (every G_kappa-invariant R, so KLe and KLt) of two local models at x agree literally on a neighbourhood of x; the line values agree up to one element diag(1, B) of G_kappa (literal equality is meaningless: the two models develop in different coordinates). The hypothesis is put on one model only; the theorem shows it passes to the other (Q(p') != 0 from B p = c p', rho' = 1 from rho = 1).",
+        "DEC-255 (a) « some » vs « every » local model: with the hypothesis on the model, a curve of record (read at a line parameter in SOME local model) is read in EVERY local model containing it (IsIso.isCurve_model), so the two readings give the same curves and the same I^+-U there. Off the hypothesis (parabolic light-like) the question stays open."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.GammaLinkCircle.DevData.DevRel",
+    "GX.GammaLinkCircle.DevData.DevTransfer",
+    "GX.GammaLinkCircle.DevData.DevTransfer.mono",
+    "GX.GammaLinkCircle.DevData.DevTransfer.congr",
+    "GX.GammaLinkCircle.DevData.DevTransfer.comp",
+    "GX.GammaLinkCircle.DevData.devTransfer_trMap",
+    "GX.GammaLinkCircle.DevData.kChart_kPt_eq",
+    "GX.GammaLinkCircle.DevData.exists_vRegion_kPt_eq",
+    "GX.GammaLinkCircle.DevData.vertex_reading_lineVal",
+    "GX.GammaLinkCircle.DevData.vertex_lineVal",
+    "GX.GammaLinkCircle.DevData.vertex_devTransfer",
+    "GX.GammaLinkCircle.DevData.devTransfer_of_isIso",
+    "GX.exists_germ_independence_flip"
+  ],
+  "instances": [
+    "GX.exists_germ_independence_flip: a time-like L (the pole, Q(p) < 0), every kappa, the vertex x0 of e(e(L)) with phi = the identity and phi' = the flip e(e(L)) -> e(e(L^-)) (L^- = C.antipode, of another type: linkType_antipode_ne); all hypotheses of germ_independence hold and the two readings are proved equal near x0 (line values up to diag(1, B), developed relations for every invariant R).",
+    "Misner: futIn_eq_empty_of_misner applies to every Misner local model (Q(p) > 0 derived from HasType .misner); the Misner models of exists_misner_line_futpast / vertex_germ_rigidity_hypotheses meet it."
+  ],
+  "kb_proposals": [
+    "Germ independence of two local models e(e(L)), e(e(L')) is GX.GammaLinkCircle.DevData.DevTransfer (FutPastConverse): vertex_devTransfer at the vertex, devTransfer_of_isIso at every line point (centring translations, devTransfer_trMap); off parabolic light-like links a curve of record reads in every local model (SingularChartStructure.IsIso.isCurve_model).",
+    "Line values through a vertex germ: lineVal'(psi z) = diag(1,B) lineVal z. Do not use <p, w(s)> = 0: vlift is not orthogonal to p (T_p HS^2 is M quotiented by R p). Pair the identity D' o Psi = diag(1,B) D with p' (s -> <w'(s), p'> is 1-periodic, hence bounded) or, when rho' = 1, use w' itself (periodic); pageB -> 0 kills the w' term (Filter.Tendsto.zero_smul_isBoundedUnder_le)."
+  ],
+  "notes": "FutPastConverse imports the strict GX.BBS.VertexGermRigidity and GX.BBS.CTCMisnerLine only, sets no option, passes lake env lean -DwarningAsError=true, lake build of the module rebuilt no GX module. It proves GX.SingularChartStructure.IsSingLinePointVia.futIn_eq_empty_of_misner under the name and statement CTCMisnerLineOpen carried; that declaration is removed from CTCMisnerLineOpen.lean (to avoid a duplicate at the root), which now declares nothing: the master deletes it with its import line in GXScaffold.lean. bbsprop:classising stays partial (light-like lines with rho != 1)."
+}

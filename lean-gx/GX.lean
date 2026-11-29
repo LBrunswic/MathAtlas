@@ -131,5 +131,8 @@ import GX.BBS.VertexGermRigidity
 import GX.BBS.CTCOnlyIf
 import GX.BBS.CTCMisnerLine
 import GX.BBS.AdSCover
+import GX.BBS.AdSLocTrans
+import GX.BBS.FutPastConverse
+import GX.BBS.LinkTypeMoved
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

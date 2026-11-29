@@ -404,3 +404,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0394](entries/0394-devdata-futin-curves-read-in-one-model-a.md) | pattern | DevData.FutIn (curves read in one model) and SingularChartStructure.FutIn (curves read in  |
 | [0395](entries/0395-uads-is-gx-adscover-d-r-x-r-d-a-def-type.md) | pattern | uAdS is GX.AdSCover d = R x R^d (a def type synonym |
 | [0396](entries/0396-a-product-covering-r-x-e-s-1-x-e.md) | pattern | A product covering R x E -> S^1 x E |
+| [0397](entries/0397-reverse-cauchy-schwarz-on-t-b-x-kappa-ka.md) | pattern | Reverse Cauchy-Schwarz on T_b X_kappa (kappa<0) |
+| [0398](entries/0398-cauchy-schwarz-for-a-form-that-is-non-po.md) | pattern | Cauchy-Schwarz for a form that is non-positive on a line (GX.kPolar_sq_le_of_nonpos) |
+| [0399](entries/0399-germ-independence-of-two-local-models-e.md) | pattern | Germ independence of two local models e(e(L)), e(e(L')) is GX.GammaLinkCircle.DevData.DevT |
+| [0400](entries/0400-line-values-through-a-vertex-germ.md) | pattern | Line values through a vertex germ |
+| [0401](entries/0401-moved-isomorphisms-carry-a-hastype-witne.md) | pattern | Moved isomorphisms carry a HasType witness (theta, E, D, f) to (tangentAlong B h theta, ph |
+| [0402](entries/0402-hs-boost-0-z-fixes-the-null-points-with.md) | pattern | HS.boost 0 z fixes the null points with x1 = 0, HS.base bdPlus included; use HS.boost 1 z  |

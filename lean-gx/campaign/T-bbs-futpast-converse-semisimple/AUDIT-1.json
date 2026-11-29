@@ -1,0 +1,39 @@
+{
+  "target": "T-bbs-futpast-converse-semisimple",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsprop:classising",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Stays partial and unmarked (FutPastConverse.lean:16, no ** mark), and that is right: the hypothesis Q(p) != 0 or rho = 1 excludes light-like lines with parabolic holonomy, and the docstring (SCOPE (a)) and REPORT (hypotheses 'restricted') both disclose it. Read against l.1040-1042: futIn_subset_of_vertex (inclusion for every U in the source) and futIn_ball_eq (equality in U_eps = phi^-1{r<eps}, eps <= eps0) are the paper's 'local future of x is e(H^+_x)' under the germ reading DEC-256 (a). The hypothesis is on the local model, not an added side condition on M. Against l.541/l.1059: IsSingLinePointVia.futIn_eq_empty_of_misner has no extra hypothesis, since Q(p) > 0 is derived from HasType .misner (FutPastConverse.lean:801-806). Its statement, binders and section variables are textually identical to HEAD:lean-gx/scaffold/GXScaffold/BBS/CTCMisnerLineOpen.lean (diff of the theorem header: identical). The proof takes V = phi.source. germ_independence (l.657) matches DEC-263 (a) with the hypothesis on phi only. The developed relations are an iff for every G_kappa-invariant R, on pairs one of which is singular. That is exactly the pairs LineClause (GX/BBS/FutPast.lean:432) constrains, since regular pairs go through RegClause and the charts of A, so nothing that curves use is left out. The line values agree up to one diag(1,B), not literally: see the minor finding. isCurve_model and image_futIn_model are the 'every local model' reading of DEC-255 (a), under the same model hypothesis. Mathematics checked: (1) vertex_reading_lineVal's limit argument. At z = [sigma, t0, r] on the line, take u -> t0 within ]0,pi[ along (0,u,r). The identity a(u)p' + b(u)w'(S(u)) = B(r cos u p + r sin u w(0)) holds there, with b -> 0 because pageB vanishes on the line. If Q(p') != 0, pair with p': s -> <w'(s),p'> is 1-periodic (the holonomy fixes p' and is Lorentz), so it is bounded whatever S(u) does. The limit then gives pageA(psi z)Q(p') = r cos t0 c Q(p'). If rho' = 1, w' is periodic, so bounded, and the direct limit applies. Either way pageA(psi z)p' = r cos t0 B p, so lineVal'(psi z) = diag(1,B) lineVal z. This is sound and avoids the false <p,w(s)> = 0 (the replaced route step is justified). (2) In germ_independence the hypothesis passes from phi to phi': Q(p') = 0 would give Q(Bp) = c^2 Q(p') = 0 = Q(p) with c != 0, contradicting Q(p) != 0, and rho' = 1 comes from hholiff. (3) devTransfer_of_isIso reduces to the vertex through the centring translations, which carry DevRel (devTransfer_trMap, via the G_kappa invariance of R). Instance exists_germ_independence_flip is genuine. It uses a time-like L from exists_timelike_line_futpast. The two models differ: the identity into e(e(L)) and the flip into e(e(L^-)), L^- = C.antipode, a different DevData and circle. The link type differs, proved in the statement (C.antipode.linkType != C.linkType). The underlying Lean type is the same Susp (BiSusp L), so 'different type' holds as link type, not Lean type. germ_independence is really applied with all its hypotheses discharged (isIso_refl, isLiftedIso_flip.kSusp_isIso_congr, Or.inl hQ.ne)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/FutPastConverse.lean: rc 0, no output. scaffold/GXScaffold/BBS/CTCMisnerLineOpen.lean (now declaration-free) also rc 0. The only occurrences of 'sorry' in either file are in docstrings. No set_option. Imports: strict GX.BBS.VertexGermRigidity and GX.BBS.CTCMisnerLine only. A probe under the campaign directory, deleted afterwards, ran #print axioms on all 19 declarations (the 6 label decls, the 12 extra_decls and the instance): each gives [propext, Classical.choice, Quot.sound]. No name clash: none of the 16 new top-level names is declared in GX/ or elsewhere in scaffold/."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "FutPastConverse.lean:657-669 (germ_independence); registers/DECISIONS.md DEC-263 (a)",
+      "what": "DEC-263 (a) as recorded reads germ independence as 'the equality ... of the developed relations KLe and KLt and of lineVal'. The Lean proves the line values equal only up to one diag(1,B) in G_kappa: C.lineVal(phi y) = diag(1,B) C'.lineVal(phi' y). Literal equality is false in general (C'.pt = c B C.pt with C'.pt != C.pt). The theorem proves the reading that holds, and SCOPE (b) and the REPORT questions disclose it, but the DEC row's wording does not match what is proved.",
+      "fix": "The master records the amended reading (lineVal up to one element diag(1,B) of G_kappa; KLe, KLt and every invariant R literally) as a DEC-263 amendment or a new DEC row when graduating. No Lean change."
+    },
+    {
+      "severity": "minor",
+      "where": "FutPastConverse.lean:68 (checklist row for l.541/l.1059)",
+      "what": "The row says 'every U ⊆ φ.source', but the statement exposes only '∃ V ∈ 𝓝 x, ∀ U ⊆ V' (kept identical to the scaffold statement on purpose). V = φ.source holds in the proof, not in the statement.",
+      "fix": "Reword the row to '∃ V ∈ 𝓝 x (in the proof V = φ.source), every U ⊆ V'."
+    },
+    {
+      "severity": "minor",
+      "where": "REPORT.json labels[0].findings[0]",
+      "what": "The wording is acceptable: it calls the paper's 'easy to see' at l.1040-1042 a gap, not a refutation, and says the parabolic light-like case is open in the library. Germ independence is needed because DEC-255 (a) reads curves through 'some local model', and the paper does not justify it. Nothing in this target gives a reason to doubt the claim itself, so when the finding goes to the author it should keep saying 'open in the library' and not suggest the paper is wrong.",
+      "fix": "None required. Keep the 'not a refutation' qualifier when the finding is carried forward."
+    }
+  ]
+}

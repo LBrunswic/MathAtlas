@@ -23,8 +23,8 @@ axioms only.
   arbitrary `M` for the curves read in the Misner local model
   (`GX.GammaLinkCircle.DevData.comp_futPast_eq_empty_of_misner`). It stays
   partial: « no future, no past » for the curves of `M` of record (DEC-255 (a), read in *some*
-  local model) is the converse of T-bbs-futpast-converse (stated, with its tagged `sorry`, in
-  `GXScaffold.BBS.CTCMisnerLineOpen`), and the other open items of the row (« bounded by
+  local model) is proved in `GX.BBS.FutPastConverse` (`IsSingLinePointVia.futIn_eq_empty_of_misner`,
+  T-bbs-futpast-converse-semisimple, by germ independence), and the other open items of the row (« bounded by
   light-like geodesics », the annulus × ℝ of l.1049–1052) are not here.
 
 > Misner lines: they are space-like, but have no future and no past. Moreover, any neighborhood of
@@ -72,8 +72,8 @@ axioms only.
   Misner one `φ` given at `x`. That every local model at `x` reads the same developed relations is
   germ independence (T-bbs-futpast-converse, on T-bbs-vertex-germ-rigidity), so here « no future,
   no past » is proved for the curves `γ` of `M` with `φ ∘ γ` a curve of the model (the « every
-  local model » reading of DEC-255 (a) implies it). The structure-level statement is stated in
-  `GXScaffold.BBS.CTCMisnerLineOpen` with its tagged `sorry`.
+  local model » reading of DEC-255 (a) implies it). The structure-level statement is proved in
+  `GX.BBS.FutPastConverse` (T-bbs-futpast-converse-semisimple).
 * **(b) Not here.** « bounded by light-like geodesics », the annulus × ℝ of l.1049–1052; the
   explanation l.1060–1063 (the bigon glued by `g`, `gx` in the future of `x`) is CTCVertex's
   `hasCTC_of_misner`, not re-proved.
