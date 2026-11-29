@@ -1,0 +1,44 @@
+{
+ "target": "T-bbs-ctc-if",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbslem:CTC",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial, as it should be: only the « if » half (l.1067-1070 with its « Moreover », proof l.1088-1094) is proved; the « only if » half (l.1095-1099) is T-bbs-ctc. Read hypothesis by hypothesis. (1) Σ: LiftedSingularHSStructure.bbslem_CTC_if holds for every lifted B and every κ, and bbslem_CTC_if_of_toSingular holds for every B with B.toSingular = A, so the result does not depend on which lift is chosen. IsSingularHSSurface.bbslem_CTC_if adds [ParacompactSpace S], which is disclosed in the checklist (⚠) and in SCOPE, and is ruled by DEC-253 (a). (2) « the de Sitter region of Σ contains CCC » is read as HSCausal's HasCCC: a curve of Σ ∖ 𝒮, continuous, periodic of period 1, not constant, whose chords read in charts satisfy DSLe, so it lies in dS². A causal curve through singular points of the dS region is not counted. That may make the hypothesis stronger than the paper's. It is disclosed in SCOPE (a) and in the questions, and the row stays partial. (3) The conclusion, ∀ x ∈ Susp.O, ∀ U ∈ 𝓝 x, ∃ Γ, IsClosedCurve (KLe κ) Γ ∧ ∀ s, Γ s ∈ U, is the « every neighbourhood of the vertex » reading (DEC-213). The length clause is not formalised, which is disclosed in SCOPE (b); hasCCC_kSuspStructure gives the plain « e(Σ) has a CCC ». (4) IsClosedCurve = FutPast's IsCurve R on [0,1], plus γ 0 = γ 1, plus two points of [0,1] with distinct images. That excludes constant curves; this matters because KLe is reflexive: kPolar a a = 1 and the tangent part is 0. It is not vacuous: exists_misner_ctc_near_vertex inhabits it for KLt and for KLe at every κ. I checked the hypothesis of bbslem_CTC_if concretely with a probe example: for the Misner L of exists_misner_futpast, Δ.liftedSusp.toSingular.HasCCC follows from toSingular_liftedSusp and hasCTC_of_misner.hasCCC. (5) kle_kStraight_of_minkQ_eq: its side conditions hP (-2 < κM²(b-c), i.e. the polar P > -1, before the first conjugate point) and hT (only active at κ > 0) are discharged honestly in regClause_fEps_of. Both are strict inequalities that hold on the diagonal (the value there is 0 < 2 and -2 < 0). They extend to a product neighbourhood of (s, s) by continuity of (s₁, s₂) ↦ minkB(u s₁, u s₂) and of the t-components, and the window is then shrunk to min δ₁ δ₀. KLe itself is FutPast's strict-library relation (-1 < kPolar and IsKFuture of the tangent part), not a relation introduced here. (6) fEps uses Real.toNNReal(ε/√liftQ). liftQ is chart-independent (liftQ_eq, via SO₀(1,2) compatibility) and positive along the curve, and kConeChart_fEps shows the point reads as Ξ_κ(ε σ̂). (7) The new time-like notions (DSLt, IsFutureTimelikeCurve, IsClosedTimelikeCurve, HasCTC) mirror HSCausal's causal ones with strict chords and imply them (HasCTC.hasCCC). hasCTC_of_misner inhabits them, so the l.1059-1060 CTC claim is proved at the vertex of e(𝔢(L)) only, which is disclosed in SCOPE (c)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CTCVertex.lean` from lean-gx/: rc 0, no output. The only occurrence of 'sorry' in the file is the docstring sentence « 0 `sorry` ». No set_option, axiom, admit or native_decide. A probe under the campaign directory (now deleted) ran #print axioms on 18 declarations: bbslem_CTC_if (lifted, surface, of_toSingular), hasCCC_kSuspStructure, isClosedCurve_fEps(_lt), exists_fEps_mem_ball, kle/klt_kStraight_of_minkQ_eq, ctc_near_vertex, hasCTC_of_misner, ctc/ccc_near_vertex_of_misner, exists_misner_ctc_near_vertex, HasCTC.hasCCC, liftQ_eq, kConeChart_fEps, regClause_fEps_of. All gave [propext, Classical.choice, Quot.sound]. Scope: the new file is untracked, and its import line is in GXScaffold.lean; the other two import lines there and LinkDeterminesOpen.lean belong to the sibling closers. The papers/*/certificate and roadmap changes belong to other loops. Nothing out of scope is attributable to this closer."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ctc-if/REPORT.json: labels[0].findings[1]",
+   "what": "The « locality of the conformal argument » item is filed under findings, which go to the author as statements about the paper. But it is not an error in the paper. Causality of a curve is an infinitesimal (local) property, so « f_ε is a conformal isometry, so causal curves go to causal curves » (l.1089-1094) is correct as printed. The need for short windows and for the conjugate-point bound P > -1 comes from the chord-based curve definition the library uses (KLe on parameter windows), not from a gap in the paper's argument. The item itself says the comparison holds for every ε > 0.",
+   "fix": "Move it to notes or kb_proposals, or reword it as « formalisation remark, not a defect of the paper: the chord form of causality needs short windows, which the infinitesimal argument of l.1089-1094 does not »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ctc-if/REPORT.json: labels[0].hypotheses[0]; CTCVertex.lean:64",
+   "what": "The row for Σ is tagged \"weakened\". For the surface-level declaration GX.IsSingularHSSurface.bbslem_CTC_if, the Lean assumes more than the paper (ParacompactSpace S): in the contract's terms that is ⚠ strengthened. The strengthening is ruled (DEC-253 (a)) and disclosed, and the lifted form carries no such hypothesis, so nothing is hidden. The tag is still inaccurate for that declaration. The docstring checklist writes « ⚠ paracompact » without the word « strengthened ».",
+   "fix": "Split the hypothesis row: « weakened » for the lifted form, « strengthened (paracompact, DEC-253 (a)) » for IsSingularHSSurface.bbslem_CTC_if. Write « ⚠ strengthened: paracompact (DEC-253 (a)) » in the checklist."
+  }
+ ],
+ "checked_findings_of_closer": [
+  "ε > 0 (l.1088 « for any real number ε »): correct and fairly labelled imprecise (degenerate). f_0 sends every v to the vertex, so f_0 ∘ γ is constant and not a CCC; a negative distance gives no point on r(v). It is not named not_… and is not claimed as a refutation.",
+  "Misner (l.1059-1063): correct. hasCTC_of_misner proves that the curve of HSCausal's hasCCC_of_misner is time-like (DSLt chords, via hyperbola_sq_lt and isFutureTimelike_frame). Coverage is at the vertex only, disclosed.",
+  "asinh ε reparametrisation at κ = -1: checked. With Q(u) = ε², y = -ε² ≤ 0, so X = √(1+ε²) and M = 1. The point (√(1+ε²), ε σ̂) has kPolar with p₀ equal to cosh d = √(1+ε²), hence sinh d = ε."
+ ],
+ "instances_checked": [
+  "Hypothesis B.toSingular.HasCCC of bbslem_CTC_if: concrete term for Δ.liftedSusp of the Misner L of exists_misner_futpast (probe example, elaborated).",
+  "IsClosedCurve (KLe κ) and (KLt κ) of kSuspStructure κ: inhabited near the vertex, every κ (exists_misner_ctc_near_vertex).",
+  "IsFutureTimelikeCurve / HasCTC: inhabited by Δ.suspStructure for Misner L (hasCTC_of_misner).",
+  "Not provided: a joint instance of [ParacompactSpace S] ∧ IsSingularHSSurface S A ∧ A.HasCCC for the surface-level corollary. The lifted theorem, which carries the content, has its instance, so this is not a finding."
+ ]
+}
