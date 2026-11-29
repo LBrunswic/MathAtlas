@@ -1555,3 +1555,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: d53cd9a4 fea12f98 6d66c1bb f900ebea (ledgers)
 - wall time: 07:59–08:35; agents in parallel: 3
 - next: no BBS closer ready: the planner (rule 2), BBS focus (germ rigidity at the vertex, § 6 closure lemma and stable causality, -ctc « only if », global AdS)
+
+## 2026-11-29 08:55 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-vertex-germ-rigidity (route for time-like, space-like and trivial holonomy), T-bbs-ctc (the « only if », curves off the singular set), T-bbs-s6-precausality (FutPast's curves as an ETT Precausality/Causality), T-bbs-ctc-misner-line, T-bbs-ads-global (ũAdS₃)
+- readings settled as delegated DEC-259: the curves the CTC « only if » counts, § 6's particle predicates, § 6.3's Lorentzian metric as an ETT Causality (stabletime a named cited input), the construction of ũAdS₃
+- planned: T-bbs-ctc-singular, T-bbs-vertex-germ-rigidity-lightlike (planner), T-bbs-ads-geodesics; s6-closure-lemma, -stable, -cauchy now on s6-precausality
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-vertex-germ-rigidity, T-bbs-ctc, T-bbs-s6-precausality
