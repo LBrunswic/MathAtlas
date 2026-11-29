@@ -1,0 +1,62 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-lift-existence",
+  "files": ["scaffold/GXScaffold/BBS/LiftExistence.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsdef:singular_ads_spacetime_manifold",
+      "tex_lines": [955, 964],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.IsSingularHSSurface.exists_lifted",
+        "GX.IsSingularHSSurface.exists_lifted_isIso",
+        "GX.IsSingularHSSurface.exists_lifted_of_compact",
+        "GX.GammaLinkCircle.DevData.exists_lifted_suspStructure",
+        "GX.IsSingularHSSurface.exists_isSingularKSpacetime",
+        "GX.IsSingularHSSurface.exists_isSingularKSpacetimeLiteral",
+        "GX.IsSingularHSSurface.exists_isSingularAdSSpacetime"
+      ],
+      "hypotheses": [
+        {"paper": "a singular HS-surface (l.948-953, l.960), no countability (DEC-216)", "here": "strengthened", "note": "ParacompactSpace Σ is added. The target title asks for « Σ ∖ 𝒮 paracompact ». The proof needs a partition of unity on Σ itself (near s ∈ 𝒮 only s's piece may be seen). « Σ ∖ 𝒮 paracompact ⇒ Σ paracompact » for surfaces is [r] (points of 𝒮 are isolated ends), not formalized. Compact Σ, in particular Σ ≃ₜ S² (l.963-964), satisfies both."},
+        {"paper": "e(Σ) exists (l.955)", "here": "carried", "note": "B.toSingular = A exactly: same 𝒮, same charts. So B.sing = A.sing, and the identity is an HS-isomorphism A ≅ B.toSingular."}
+      ],
+      "sorries": [],
+      "findings": [
+        "l.955 (« The construction of AdS-manifolds e(Σ) extends to singular HS-surfaces ») is proved for every singular HS-surface Σ with Σ paracompact. Radial lifts exist, and they agree near each point of 𝒮 with the lifts of the local model 𝔢(L): GX.IsSingularHSSurface.exists_lifted. In this generality the gap DEC-252 recorded (only « lifted ⇒ singular » was proved) is closed. For every singular HS-surface Σ ≃ₜ S² and every κ, e(Σ) is a singular κ-spacetime for suitable lifts (literally, l.959-960 read as printed). The non-paracompact surfaces DEC-216 admits are neither proved nor refuted."
+      ],
+      "questions": [
+        "Hypothesis: I took « Σ paracompact » (ParacompactSpace Σ) instead of the planner's « Σ ∖ 𝒮 paracompact ». For surfaces carrying such a structure the two are equivalent, but that is [r], not formalized. Whether the mark of bbsdef:singular_ads_spacetime_manifold may read the local models' « surface » as paracompact is the definitional choice the roadmap leaves to the loop (DEC-213 widened). It is not presupposed here."
+      ]
+    }
+  ],
+  "instances": [
+    "(1) every compact singular HS-surface: GX.IsSingularHSSurface.exists_lifted_of_compact (CompactSpace ⇒ ParacompactSpace by mathlib's instance)",
+    "(2) 𝔢(L) with its unlifted Δ.suspStructure: GX.GammaLinkCircle.DevData.exists_lifted_suspStructure (BiSusp L compact through C.suspHomeomorph); a lift cover on it: GX.GammaLinkCircle.DevData.exists_liftCover",
+    "(3) e(Σ) a singular κ-spacetime for every singular HS-surface Σ ≃ₜ S² and every κ, with B.toSingular = A: GX.IsSingularHSSurface.exists_isSingularKSpacetime, …Literal, at κ = −1 …exists_isSingularAdSSpacetime",
+    "new predicates: GX.LiftCover (GX.IsSingularHSSurface.exists_liftCover), GX.IsLiftCompatible (GX.isLiftCompatible_singleton), GX.IsRefPair (GX.isRefPair_unit)"
+  ],
+  "extra_decls": [
+    "GX.LiftedChart.unit",
+    "GX.LiftedChart.pullback",
+    "GX.LiftedChart.lorentz_lift_eq",
+    "GX.LiftedChart.chart_eventually_of_lift",
+    "GX.lorentz_apply_hs_eq",
+    "GX.IsRefPair", "GX.IsRefPair.apply_eq", "GX.IsRefPair.apply_eq_smul", "GX.IsRefPair.eventually", "GX.IsRefPair.smul",
+    "GX.IsLiftCompatible", "GX.refFactor", "GX.refFactor_eq", "GX.refFactor_pos",
+    "GX.LiftCover", "GX.liftExponent", "GX.liftOf",
+    "GX.LiftCover.liftExponent_eq_add", "GX.LiftCover.continuousAt_liftExponent", "GX.LiftCover.liftedChart", "GX.LiftCover.lifted", "GX.LiftCover.toSingular_lifted", "GX.LiftCover.liftOf_eventually_eq",
+    "GX.SingularHSStructure.ext'",
+    "GX.PartitionOfUnity.eventually_eq_zero_of_forall_mem",
+    "GX.IsSingularHSSurface.exists_ref", "GX.IsSingularHSSurface.exists_liftCover"
+  ],
+  "kb_proposals": [
+    "Lift existence for singular HS-surfaces is GX.IsSingularHSSurface.exists_lifted (Σ paracompact): B.toSingular = A and IsLiftedSingularHSSurface Σ B; for Σ ≃ₜ S², GX.IsSingularHSSurface.exists_isSingularKSpacetime gives e(Σ) as a singular κ-spacetime (GXScaffold/BBS/LiftExistence).",
+    "To glue positive lifts V = c·χ across HS-charts, take V = exp(∑ ρ_i log λ_i)·χ, with ρ a partition of unity on Σ (not only on Σ ∖ 𝒮) and λ_i the reference norm read through rigidity (GX.refFactor, GXGlue.eq_of_eventually_smul_eq). Near a point lying in a single cover piece, ρ ≡ 1 on that piece (GX.PartitionOfUnity.eventually_eq_zero_of_forall_mem).",
+    "LiftedSingularHSStructure.chart_eventually_of_lift in the strict SingularAdS lives in a section with S : Type (universe 0); GX.LiftedChart.chart_eventually_of_lift (LiftExistence) is the universe-polymorphic copy."
+  ],
+  "notes": "0 sorry, standard axioms only; passes lake env lean -DwarningAsError=true; lake build GXScaffold.BBS.LiftExistence ok (no GX or mathlib rebuild). Imports only the strict GX.BBS.SingularAdS and Mathlib.Topology.PartitionOfUnity. Sets no linter option. The row stays partial: the added hypothesis ParacompactSpace Σ, and the question on its reading."
+}
