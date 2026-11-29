@@ -155,5 +155,8 @@ import GX.BBS.AdSCoverCausality
 import GX.BBS.ClosureAchronal
 import GX.BBS.AdSConjugate
 import GX.BBS.CauchyEmbedding
+import GX.BBS.AdSCoverFutures
+import GX.BBS.SingularLineCurves
+import GX.BBS.CauchyConvex
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

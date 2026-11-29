@@ -466,3 +466,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0461](entries/0461-isopenembedding-toopenpartialhomeomorph.md) | pattern | IsOpenEmbedding.toOpenPartialHomeomorph needs Nonempty; to avoid it, state an embedding as |
 | [0462](entries/0462-uads-3-is-a-topological-3-manifold-gx-ad.md) | pattern | uAdS_3 is a topological 3-manifold (GX.adsCover_isTopologicalManifold, via ContinuousLinea |
 | [0463](entries/0463-lake-env-lean-has-autoimplicit-on.md) | pattern | lake env lean has autoImplicit on |
+| [0464](entries/0464-the-causality-of-uads-3-is-read-on-the-c.md) | pattern | The causality of uAdS_3 is read on the conformal hemisphere |
+| [0465](entries/0465-mathlib-s-innerproductgeometry-angle-le.md) | pattern | Mathlib's InnerProductGeometry.angle_le_angle_add_angle and angle_eq_angle_add_add_angle_a |
+| [0466](entries/0466-pitfall.md) | pattern | Pitfall |
+| [0467](entries/0467-a-curve-of-record-of-e-sigma-inside-the.md) | pattern | A curve of record of e(Sigma) inside the ray over a singular point reads in the canonical  |
+| [0468](entries/0468-kle-future-core-is-global-but-its-past-t.md) | pattern | kle_future_core is global, but its past twin goes through kle_kRefl, whose kappa > 0 form  |
+| [0469](entries/0469-gx-gammalinkcircle-devdata-iscurve-struc.md) | pattern | GX.GammaLinkCircle.DevData.isCurve_structure lives in GX.BBS.Achronal, outside the CTC imp |
+| [0470](entries/0470-the-chain-causality-of-every-singular-st.md) | pattern | The chain Causality of every singular κ-structure is causally arc-connected |
+| [0471](entries/0471-causal-causality-causallyconvexin-of-isc.md) | pattern | Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn and Causal.Causality.curvesExtendOn |
+| [0472](entries/0472-the-image-of-a-cauchy-embedding-of-singu.md) | pattern | The image of a Cauchy embedding of singular κ-structures is causally convex |
