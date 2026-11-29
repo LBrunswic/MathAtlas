@@ -1,12 +1,12 @@
-import GXScaffold.BBS.HSClassification
-import GXScaffold.BBS.HSRemarkReadings
+import GX.BBS.HSClassification
+import GX.BBS.HSRemarkReadings
 
 /-!
 # BBS § 3.3, two link remarks: cutting `dS²` along a light-like ray (`bbsrem:cuttachyon2`) and the absent sign of BTZ-like singularities (`bbsrem:however_no_positive_negative`)
 
 Target `T-bbs-link-remarks` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx, DEC-192).
-`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`. Imports `GXScaffold.BBS.HSClassification` (the types,
-`GX.GammaLinkCircle.HasType`) and `GXScaffold.BBS.HSRemarkReadings` (the l.908–913 form of
+`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`. Imports `GX.BBS.HSClassification` (the types,
+`GX.GammaLinkCircle.HasType`) and `GX.BBS.HSRemarkReadings` (the l.908–913 form of
 positivity), over the sorry-free scaffold `GXScaffold.BBS.{HSSingularities, HSDegree, HSPositive}`.
 
 * `bbsrem:cuttachyon2` — `colI_v1.tex:1299` — partial (unmarked: the two printed clauses cannot
@@ -137,7 +137,7 @@ def hyp (σ : HS 2) : 𝕄 := (Real.sqrt (Causal.Flat.minkQ (σ : 𝕄)))⁻¹ �
 
 /-- **`τ` lies in the causal past of `σ` in `dS²`**: both in `dS²`, and the difference of their
 points on the hyperboloid is future causal (or zero). This is `GX.DSLe τ σ` of
-`GXScaffold.BBS.HSCausal`, restated so that this module does not depend on it (HSCausal rests on
+`GX.BBS.HSCausal`, restated so that this module does not depend on it (HSCausal rests on
 a tagged `sorry`, so an import would hold this sorry-free module back from graduating). The
 identities are stated there, by `rfl`/`Iff.rfl`: `GX.CutGlue.isCausalPast_iff_dsLe`,
 `GX.CutGlue.isCausalFuture_iff_dsLe`, `GX.CutGlue.hyp_eq_dsHat` (T-gx-btz-cleanup). -/

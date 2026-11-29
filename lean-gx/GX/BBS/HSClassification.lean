@@ -1,13 +1,13 @@
-import GXScaffold.BBS.HSAntipodal
-import GXScaffold.BBS.HSPositive
-import GXScaffold.BBS.HSDegree
+import GX.BBS.HSAntipodal
+import GX.BBS.HSPositive
+import GX.BBS.HSDegree
 
 /-!
 # BBS `bbsprop:classising`, the link half: every `(Γ_p, ℓ(p))`-circle has exactly one type of l.855–922, isomorphic circles have the same type, and the singular-line types are these up to the pairing of the two apices
 
 Target `T-bbs-classising-types` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx).
-`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`. Imports `GXScaffold.BBS.HSAntipodal` (the
-apex `−p̄`), `GXScaffold.BBS.HSPositive` (the cone angle) and `GXScaffold.BBS.HSDegree`
+`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`. Imports `GX.BBS.HSAntipodal` (the
+apex `−p̄`), `GX.BBS.HSPositive` (the cone angle) and `GX.BBS.HSDegree`
 (examples of every degree), all sorry-free scaffold modules over `GX.BBS.HSSingularities`.
 
 * `bbsprop:classising` — `colI_v1.tex:531` — partial (unmarked: the causal clauses of the

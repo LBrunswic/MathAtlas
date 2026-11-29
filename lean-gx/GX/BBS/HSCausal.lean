@@ -1,16 +1,16 @@
-import GXScaffold.BBS.HSClassification
-import GXScaffold.BBS.HSLinkRemarks
-import GXScaffold.BBS.HSApexDegree
+import GX.BBS.HSClassification
+import GX.BBS.HSLinkRemarks
+import GX.BBS.HSApexDegree
 
 /-!
 # BBS `bbsdef:Hcausal`: causal singular HS-surfaces and causal singular lines; a Misner `𝔢(L)` has a closed causal curve, a time-like one has none
 
 Targets `T-bbs-hcausal`, `T-bbs-hcausal-tachyons` and `T-bbs-hcausal-apex-degree`
 (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx). `papers/bbs/legacy/labeled/colI_v1.tex`.
-0 `sorry`. Imports `GXScaffold.BBS.HSClassification` (the types of `(Γ_p, ℓ(p))`-circles: Misner,
-the degree), `GXScaffold.BBS.HSLinkRemarks` (sorry-free; only for the `Iff.rfl` bridge of its
+0 `sorry`. Imports `GX.BBS.HSClassification` (the types of `(Γ_p, ℓ(p))`-circles: Misner,
+the degree), `GX.BBS.HSLinkRemarks` (sorry-free; only for the `Iff.rfl` bridge of its
 `CutGlue.hyp`/`CutGlue.IsCausalPast` to `dsHat`/`DSLe`, T-gx-btz-cleanup) and
-`GXScaffold.BBS.HSApexDegree` (sorry-free: the degree of an apex link, and `GX.BiSusp.regHomeo`), over
+`GX.BBS.HSApexDegree` (sorry-free: the degree of an apex link, and `GX.BiSusp.regHomeo`), over
 the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the scaffold
 `GXScaffold.BBS.{HSSingularities, HSDegree, HSAntipodal, HSPositive}` (sorry-free).
 
@@ -163,11 +163,11 @@ def DSLe (σ τ : HS 2) : Prop :=
   σ ∈ HS.piece 2 .deSitter ∧ τ ∈ HS.piece 2 .deSitter ∧
     Causal.Flat.IsFutureCausal (dsHat τ - dsHat σ)
 
-/-- **The bridge to `GXScaffold.BBS.HSLinkRemarks`** (T-gx-btz-cleanup): its point of the
+/-- **The bridge to `GX.BBS.HSLinkRemarks`** (T-gx-btz-cleanup): its point of the
 hyperboloid `GX.CutGlue.hyp` is `dsHat`. -/
 theorem CutGlue.hyp_eq_dsHat : CutGlue.hyp = dsHat := rfl
 
-/-- **The bridge to `GXScaffold.BBS.HSLinkRemarks`** (T-gx-btz-cleanup): its causal past in `dS²`,
+/-- **The bridge to `GX.BBS.HSLinkRemarks`** (T-gx-btz-cleanup): its causal past in `dS²`,
 `GX.CutGlue.IsCausalPast τ σ`, is `DSLe τ σ`, by definition. -/
 theorem CutGlue.isCausalPast_iff_dsLe (τ σ : HS 2) : CutGlue.IsCausalPast τ σ ↔ DSLe τ σ :=
   Iff.rfl

@@ -1,14 +1,14 @@
-import GXScaffold.BBS.HSAntipodal
-import GXScaffold.BBS.HSPositive
+import GX.BBS.HSAntipodal
+import GX.BBS.HSPositive
 
 /-!
 # BBS § 3.3: `bbsrem:previous_section_observed_only` under both readings of OQ-120 (a) and (c)
 
 Target `T-bbs-remark-readings` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx).
 `papers/bbs/legacy/labeled/colI_v1.tex`. Imports `GX.BBS.HSSingularities` (through the two
-files below; the remark in the readings « same `p` » and « l.915 »), `GXScaffold.BBS.HSAntipodal`
+files below; the remark in the readings « same `p` » and « l.915 »), `GX.BBS.HSAntipodal`
 (moved-`p` isomorphisms `GX.GammaLinkCircle.IsIsoVia`, `GX.linkMove`) and
-`GXScaffold.BBS.HSPositive` (the trivial-holonomy circle of degree `4`).
+`GX.BBS.HSPositive` (the trivial-holonomy circle of degree `4`).
 
 * `bbsrem:previous_section_observed_only` — `colI_v1.tex:926` — partial (unmarked: the mark waits
   on OQ-120 (b), OQ-124 and OQ-116 (a); this file removes OQ-120 (a) and (c) from the list of what

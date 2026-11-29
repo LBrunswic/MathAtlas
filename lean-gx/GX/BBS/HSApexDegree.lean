@@ -1,17 +1,17 @@
-import GXScaffold.BBS.HSClassification
-import GXScaffold.BBS.HSRemarkReadings
+import GX.BBS.HSClassification
+import GX.BBS.HSRemarkReadings
 
 /-!
 # BBS `bbsdef:Hcausal`, the apex degree: an HS-isomorphism of a neighbourhood of an apex of `𝔢(L)` onto a neighbourhood of the apex `p̄′` of `𝔢(L′)` reads as one `G ∈ SO₀(1,2)` with `G p = p′`, and the links have the same degree
 
 Target `T-bbs-hcausal-apex-degree` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx).
-`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`. Imports `GXScaffold.BBS.HSClassification`
-(the types of `(Γ_p, ℓ(p))`-circles) and `GXScaffold.BBS.HSRemarkReadings` (moved-`p`
-isomorphisms), both sorry-free. Used by `GXScaffold.BBS.HSCausal` to close the degree half of
+`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`. Imports `GX.BBS.HSClassification`
+(the types of `(Γ_p, ℓ(p))`-circles) and `GX.BBS.HSRemarkReadings` (moved-`p`
+isomorphisms), both sorry-free. Used by `GX.BBS.HSCausal` to close the degree half of
 `bbsdef:Hcausal`'s « in other words » for singular lines.
 
 * `bbsdef:Hcausal` — `colI_v1.tex:1114` — the degree half (supporting, unmarked here; the row is
-  `GXScaffold.BBS.HSCausal`'s): `GX.GammaLinkCircle.DevData.degree_eq_of_isApexLink`, every link
+  `GX.BBS.HSCausal`'s): `GX.GammaLinkCircle.DevData.degree_eq_of_isApexLink`, every link
   at `p̄` of an apex of `𝔢(L)` of degree `≥ 1` has the degree of `L` (that of its antipodal circle
   at `−p̄`, the same, `GX.LinkType.degree_antipode`).
 
@@ -51,7 +51,7 @@ isomorphisms), both sorry-free. Used by `GXScaffold.BBS.HSCausal` to close the d
 * **Non-vacuity**: `GX.exists_isApexLink_south_degree_four` (a degree-`4` circle, the link at `−p̄`
   through the flip).
 * The regular part `GX.BiSusp.regHomeo` (`S × ]0, π[ ≃ₜ BiSusp S ∖ {±p̄}`), moved here from
-  `GXScaffold.BBS.HSCausal`, names unchanged.
+  `GX.BBS.HSCausal`, names unchanged.
 
 ## Hypothesis checklist
 

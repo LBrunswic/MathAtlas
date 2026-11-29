@@ -1,14 +1,4 @@
 import GXScaffold.Basic
-import GXScaffold.BBS.HSPositive
-import GXScaffold.BBS.HSDegree
-import GXScaffold.BBS.HSAntipodal
-import GXScaffold.BBS.HSClassification
-import GXScaffold.BBS.HSRemarkReadings
-import GXScaffold.BBS.HSApexDegree
-import GXScaffold.BBS.HSCausal
-import GXScaffold.BBS.HSLinkRemarks
-import GXScaffold.BBS.HSCheminsing
-import GXScaffold.BBS.HSPositiveMass
 import GXScaffold.Interaction.PuncturedSphere
 import GXScaffold.Interaction.TheoremM
 import GXScaffold.Interaction.TheoremMTheta
@@ -17,4 +7,4 @@ import GXScaffold.Spherical.ThurstonSuspension
 import GXScaffold.Interaction.FunnelGTilde
 import GXScaffold.BTZ.CauchySpear
 
-/-! The scaffold library of the paper `gx`. Modules here may carry tagged `sorry`s; every module has graduated to `GX` except the 3+1 research modules (`Interaction`, T-3p1-theorem-m and T-3p1-theorem-m-theta, sorry-free, kept here as research until the author reads them), BBS § 3.3's downstream readings (`BBS.HS*`; the classification `HSSingularities`, `PSL2NormalForms` and the G̃ toolkit `GTilde` graduated to `GX.BBS`, T-bbs-hs-graduate), the angle-tied Troyanov statement (`Spherical.TroyanovAngles`, two tagged sorrys: T-gx-troyanov, T-gx-troyanov-suspension), the btz § 5 module `BTZ.CauchySpear` (one tagged `sorry`, btzthm:BTZ_Cauchy-completness l.1601–1604), whose sorry-free tools `C1SpacelikeDev`, `C1SpacelikeDevLip`, `AxisNoLimit`, `TraceDev`, `TraceComplete` graduated to `GX.BTZ` (T-btz-trace-graduate); the `btzprop:reg_complete` chain (`CompleteCauchy` to `RegComplete`) graduated to `GX.BTZ` (T-btz-reg-complete-graduate), and the sorry-free btz § 4.1 and § 5 modules (`MaxExtension`, `CommonReg`, `CommonRegIso`, `CauchyEasy`, `SurfaceCompleteLip`, `LineStructure`, `RichardsSplit`, `AdmissibleLinear`, `Admissible`, `SurfaceGroupNonMetabelian`) graduated to `GX.BTZ` (T-btz-s5-graduate). -/
+/-! The scaffold library of the paper `gx`. Modules here may carry tagged `sorry`s; every module has graduated to `GX` (BBS § 3.3 and its HS chain included: T-bbs-hs-graduate, T-bbs-hs-chain-graduate) except the 3+1 research modules (`Interaction`, T-3p1-theorem-m and T-3p1-theorem-m-theta, sorry-free, kept here as research until the author reads them), the angle-tied Troyanov statement (`Spherical.TroyanovAngles`, two tagged sorrys: T-gx-troyanov, T-gx-troyanov-suspension), the btz § 5 module `BTZ.CauchySpear` (one tagged `sorry`, btzthm:BTZ_Cauchy-completness l.1601–1604), whose sorry-free tools `C1SpacelikeDev`, `C1SpacelikeDevLip`, `AxisNoLimit`, `TraceDev`, `TraceComplete` graduated to `GX.BTZ` (T-btz-trace-graduate); the `btzprop:reg_complete` chain (`CompleteCauchy` to `RegComplete`) graduated to `GX.BTZ` (T-btz-reg-complete-graduate), and the sorry-free btz § 4.1 and § 5 modules (`MaxExtension`, `CommonReg`, `CommonRegIso`, `CauchyEasy`, `SurfaceCompleteLip`, `LineStructure`, `RichardsSplit`, `AdmissibleLinear`, `Admissible`, `SurfaceGroupNonMetabelian`) graduated to `GX.BTZ` (T-btz-s5-graduate). -/

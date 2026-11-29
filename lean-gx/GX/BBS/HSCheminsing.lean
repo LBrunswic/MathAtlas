@@ -1,11 +1,11 @@
-import GXScaffold.BBS.HSLinkRemarks
+import GX.BBS.HSLinkRemarks
 
 /-!
 # BBS § 3, two link remarks: the mass of an elliptic singularity (`bbsrem:masspositive`) and the wedge deformation from elliptic through light-like to space-like singularities (`bbsrem:cheminsing`)
 
 Targets `T-bbs-cheminsing` and its tidy-up `T-bbs-cheminsing-tidy` (`roadmap/roadmap.toml`; BBS
 layer L2 in lean-gx, DEC-192).
-`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`. Imports `GXScaffold.BBS.HSLinkRemarks` (and
+`papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`. Imports `GX.BBS.HSLinkRemarks` (and
 through it the sorry-free scaffold `HSSingularities`, `HSPositive`, `HSDegree`, `HSAntipodal`,
 `HSClassification`, `HSRemarkReadings`).
 
@@ -75,7 +75,7 @@ through it the sorry-free scaffold `HSSingularities`, `HSPositive`, `HSDegree`, 
   the lifted holonomy in `G̃` nor of the circles. « Positive mass » of a tachyon: positive in the
   sense of l.906–915 (l.1291 says « positive mass » of a tachyon; the tachyon mass of l.1328 is
   commented out). The surgered surface is identified with a neighbourhood of the apex of `𝔢(L)`
-  on its link only, as in `GXScaffold.BBS.HSLinkRemarks` (argued, not formalized).
+  on its link only, as in `GX.BBS.HSLinkRemarks` (argued, not formalized).
 * **(c) Not formalized:** the physics sentences of `bbsrem:masspositive` (Gott, Carlip); cone
   angles other than `3π` beyond `2π`; `γ_x` elliptic / parabolic / hyperbolic by region (only its
   link's type is used).

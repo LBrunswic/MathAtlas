@@ -93,5 +93,15 @@ import GX.BBS.HSSuspension
 import GX.BBS.GTilde
 import GX.BBS.PSL2NormalForms
 import GX.BBS.HSSingularities
+import GX.BBS.HSPositive
+import GX.BBS.HSAntipodal
+import GX.BBS.HSDegree
+import GX.BBS.HSRemarkReadings
+import GX.BBS.HSClassification
+import GX.BBS.HSApexDegree
+import GX.BBS.HSLinkRemarks
+import GX.BBS.HSCausal
+import GX.BBS.HSCheminsing
+import GX.BBS.HSPositiveMass
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

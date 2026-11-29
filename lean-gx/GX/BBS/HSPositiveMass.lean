@@ -1,6 +1,5 @@
 import GX.BBS.HSSuspension
-import GXScaffold.BBS.HSCheminsing
-import GXScaffold.Interaction.FunnelGTilde
+import GX.BBS.HSCheminsing
 
 /-!
 # BBS § 4.1: space-like geodesics of the de Sitter part, positive mass, and the link of a massive particle
@@ -8,7 +7,7 @@ import GXScaffold.Interaction.FunnelGTilde
 Target `T-bbs-positive-mass` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx, wave W4).
 `papers/bbs/legacy/labeled/colI_v1.tex`. 0 `sorry`, standard axioms only. Imports the strict
 `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sorry-free scaffold
-`GXScaffold.BBS.HSCheminsing` (cone angle, mass, positivity) and `GXScaffold.Interaction.FunnelGTilde`
+`GX.BBS.HSCheminsing` (cone angle, mass, positivity) and `GXScaffold.Interaction.FunnelGTilde`
 (the rotation lifts `R̃(φ)`).
 
 * `bbsdef:has_positive_mass_simple` — `colI_v1.tex:1821` — partial (unmarked: readings (a)–(d) of
