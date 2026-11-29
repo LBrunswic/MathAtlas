@@ -1,0 +1,88 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-singular-lines-type-semisimple",
+ "files": [
+  "scaffold/GXScaffold/BBS/SingularLinesTypeSemisimple.lean"
+ ],
+ "edited_files": [
+  "scaffold/GXScaffold.lean: import GXScaffold.BBS.SingularLinesTypeSemisimple (after SingularLinesTypeOpen, line 13)",
+  "scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean (leased after AUDIT-1): imports GXScaffold.BBS.SingularLinesTypeSemisimple; linkType_eq_or_antipode split by cases on Q(p') != 0 or hol' = 1, proved in that case from linkType_eq_or_antipode_of_semisimple; its one tagged sorry remains for Q(p') = 0 and hol' != 1, retagged SORRY(T-bbs-vertex-germ-rigidity-all); module docstring and SCOPE (a) updated"
+ ],
+ "imports": [
+  "GX.BBS.VertexGermRigidity",
+  "GX.BBS.LinkTypeMoved"
+ ],
+ "builds": true,
+ "warningAsError": true,
+ "linter_options": "none set",
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "(none: research target; colI_v1.tex l.983-986, l.993-994, the SingularLinesTypeOpen tagged sorry off light-like lines)",
+   "tex_lines": [
+    983,
+    994
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.GammaLinkCircle.DevData.circle_reading_of_vertex",
+    "GX.GammaLinkCircle.DevData.isIsoMoved_of_vertex_reading",
+    "GX.GammaLinkCircle.DevData.isIsoMoved_or_antipode_of_vertex",
+    "GX.GammaLinkCircle.DevData.linkType_eq_or_antipode_of_vertex",
+    "GX.SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode_of_semisimple",
+    "GX.SingularChartStructure.IsSingLinePointVia.antiClass_eq_of_semisimple",
+    "GX.SingularChartStructure.IsSingLinePointVia.linkType_toLine_eq_of_semisimple",
+    "GX.SingularChartStructure.HasSemisimpleLink",
+    "GX.SingularChartStructure.IsSingLinePointVia.semisimple_of_hasSemisimpleLink",
+    "GX.SingularChartStructure.HasLineClass.unique_of_semisimple",
+    "GX.SingularChartStructure.HasLineType.unique_of_semisimple",
+    "GX.SingularChartStructure.IsSingularLine.hasLineClass_of_semisimple",
+    "GX.SingularChartStructure.IsSingularLine.hasLineType_of_semisimple",
+    "GX.exists_singLine_semisimple_antipode"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(none printed) the line is not light-like with parabolic holonomy",
+     "here": "added",
+     "note": "Q(p') != 0 or rho' = 1 on L' (DEC-261 (b), the reading of 'semisimple' of record); for the line statements on one link per point (HasSemisimpleLink), passed to every link of the point by semisimple_of_hasSemisimpleLink. This is the target's scope, not a weakening: the remaining case is T-bbs-singular-lines-type-unique / T-bbs-vertex-germ-rigidity-lightlike"
+    },
+    {
+     "paper": "the type of the line (l.983-984)",
+     "here": "read",
+     "note": "the antipodal class of record (DEC-254), LinkType.toLine beside it, as in SingularLinesTypeOpen"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Route as planned with one simplification: the injectivity hypothesis of descent_of_reading is obtained without the reading of psi^-1. For each s there is t0 in ]0,pi[ (IVT on c cos t + nu sin t, B p = c p', B w(s) = mu w'(s') + nu p') such that Psi(s, t0, r) = (s', pi/2, r b_s) for all r in ]0, delta[; two half-planes over E s1, E s2 with E'(s'1) = E'(s'2) then contain points of the same height (pi/2, rho) with one image, and psi injective gives E s1 = E s2.",
+    "t' = t and r' = r are not claimed (they depend on the normalisation of the lifts); only (Psi x).1 = psi_c x.1 is proved (the whole set {s} x ]0,pi[ x ]0,delta[ is connected and d' a local homeomorphism), which makes vertex_germ_rigidity's r-independence clause unnecessary here.",
+    "Case B p = -p': the flip of the reading, (s', t', r') -> (s', pi - t', r'), is a reading into Delta'.antipode with B p = C'.antipode.pt (kDev_antipode_flip); composing psi with the suspended flip would not do, since its rigidity B satisfies B p = -C''.pt again."
+   ],
+   "questions": []
+  }
+ ],
+ "instances": [
+  "GX.exists_singLine_semisimple_antipode (every kappa): the elliptic L of GX.exists_singLine_two_linkTypes (Q(p) < 0), at every point singLine L s the links e(L), e(L^-) (IsSingLinePointVia for Delta and Delta.antipode), HasSemisimpleLink, Q(-p) != 0; linkType_eq_or_antipode_of_semisimple is applied and its 'or' decided in the antipode branch (type(L^-) = type(L)^-, != type(L)), derived, not assumed"
+ ],
+ "extra_decls": [
+  "GX.GammaLinkCircle.DevData.vec_of_kDev_eq",
+  "GX.GammaLinkCircle.DevData.d_of_kDev_eq",
+  "GX.GammaLinkCircle.DevData.kDev_antipode_flip",
+  "GX.eq_zero_of_smul_add_smul",
+  "GX.apply_eq_norm_smul",
+  "GX.tpMk_add_vec",
+  "GX.tpMk_smul_vec",
+  "GX.tpMk_zero_vec"
+ ],
+ "kb_proposals": [
+  "tpMk is an abbrev for Submodule.Quotient.mk: rw with Submodule.Quotient.mk_add/mk_smul fails to see through it; restate them as lemmas about tpMk (GX.tpMk_add_vec, GX.tpMk_smul_vec) and rw with those.",
+  "From a developed reading D' o Psi = diag(1,B) o D: congrArg kStraightInv, rw [<- kStraight_lorentz k B.2, kStraightInv_kStraight, kStraightInv_kStraight] gives the vector identity r'(cos t' p' + sin t' w') = B(r(cos t p + sin t w)) (GX.GammaLinkCircle.DevData.vec_of_kDev_eq)."
+ ],
+ "notes": "After AUDIT-1 (minor) the SingularLinesTypeOpen edit was made (see edited_files); the checklist cell of SingularLinesTypeSemisimple now states that exact state. Typechecks: SingularLinesTypeSemisimple with -DwarningAsError=true (exit 0); SingularLinesTypeOpen with plain lake env lean (one sorry warning, the retagged one). At graduation the Open file's import should become GX.BBS.SingularLinesTypeSemisimple. The planner had named the file strict; the dispatch put it in the scaffold to graduate."
+}

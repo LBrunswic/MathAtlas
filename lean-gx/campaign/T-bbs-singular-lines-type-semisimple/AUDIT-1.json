@@ -1,0 +1,27 @@
+{
+ "target": "T-bbs-singular-lines-type-semisimple",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: research target; colI_v1.tex l.983-986, l.993-994, SingularLinesTypeOpen's open statement off light-like parabolic lines)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label, nothing marked (correct). IsSingLinePointVia.linkType_eq_or_antipode_of_semisimple has exactly the binders, hypotheses h, h' and conclusion of the scaffold SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode, plus hp' : minkQ C'.pt != 0 or Delta'.hol = 1 (DEC-261 (b)); compared declaration by declaration. So rcases on hp' (decidable classically) narrows the open sorry to Q(p') = 0 and rho' != 1, and saying so is honest, once that edit is made. Descent (circle_reading_of_vertex): d_of_kDev_eq gets d'(s') = [B] d(s) from the vector identity mod R p' with positive coefficients r sin t; for fixed s, q |-> (Psi(s,q)).1 on the connected ]0,pi[ x ]0,delta[ is continuous with constant image under d', and d' is a local homeomorphism (isLocalHomeomorph_d, injOn on a chart source), so it is locally constant hence constant (IsLocallyConstant.apply_eq_of_preconnectedSpace). Correct. Injectivity: IVT on g(t) = c cos t + nu sin t (g(0) = c > 0, g(pi) = -c, endpoints excluded), B w(s) = mu w'(s') + nu p' with mu > 0; then independence of p', w'(s') mod p' (eq_zero_of_smul_add_smul) forces t' = pi/2 and r' = r mu sin t0, so the two half-planes over s1, s2 meet height (pi/2, rho) for a common small rho; the hinj hypothesis is derived in isIsoMoved_or_antipode_of_vertex from psi.injOn and kPt_inj. Correct, and it avoids the planner's psi^-1 route. Antipode case: flip (s',t',r') -> (s', pi - t', r') with kDev_antipode_flip gives a reading into Delta'.antipode with B p = C'.antipode.pt; continuity, deck and injectivity clauses carried correctly. semisimple_of_hasSemisimpleLink applies vertex_germ_rigidity with the hypothesis on the second link, the given one, and transfers Q != 0 by Lorentz invariance through B p = +-p0, hol = 1 through the rigidity's iff: correct direction. HasSemisimpleLink is a plain existential over links at x with the hypothesis; the instance inhabits it. Instance exists_singLine_semisimple_antipode: the « or » is resolved by resolve_left with C.antipode.linkType != C.linkType from the strict exists_singLine_two_linkTypes; the antipode equation is the theorem's output, not assumed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/SingularLinesTypeSemisimple.lean: exit 0, no output. The 3 grep hits for 'sorry' are in the docstring only. No set_option. Imports strict GX.BBS.VertexGermRigidity and GX.BBS.LinkTypeMoved only. #print axioms on all 14 REPORT declarations (probe under the campaign directory, deleted): [propext, Classical.choice, Quot.sound]. Name clashes: none of the 21 new names (14 main + 7 helpers + isIsoMoved_of_vertex_reading) is declared elsewhere in GX/ or scaffold/ (AdSGeodesics.lean included). git status: only lean-gx/scaffold/GXScaffold.lean (one import line, verified by diff), the new file and the campaign directory are this target's; the other modified/untracked paths are other loops' (present at session start)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/SingularLinesTypeSemisimple.lean:59; REPORT.json labels[0].status",
+   "what": "The target title includes « the tagged sorry of SingularLinesTypeOpen closed under that hypothesis ». The scaffold sorry is not narrowed: SingularLinesTypeOpen.lean still has its original tag and statement, because the dispatch allowed new files only. The checklist row says '✓ in substance' and the REPORT says 'closed'. Both disclose this (SCOPE (a), REPORT notes), so it is not a hidden weakening, but the deliverable is still to do.",
+   "fix": "Follow-up for the loop, not for this file: in SingularLinesTypeOpen, do rcases on (minkQ C'.pt != 0 or Delta'.hol = 1) using h.linkType_eq_or_antipode_of_semisimple h', and rewrite the SORRY tag to the case Q(p') = 0 and rho' != 1 (naming T-bbs-vertex-germ-rigidity-all / -lightlike). Optionally change the checklist cell to 'partial: statement proved here, scaffold edit pending'."
+  }
+ ]
+}

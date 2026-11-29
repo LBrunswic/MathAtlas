@@ -410,3 +410,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0400](entries/0400-line-values-through-a-vertex-germ.md) | pattern | Line values through a vertex germ |
 | [0401](entries/0401-moved-isomorphisms-carry-a-hastype-witne.md) | pattern | Moved isomorphisms carry a HasType witness (theta, E, D, f) to (tangentAlong B h theta, ph |
 | [0402](entries/0402-hs-boost-0-z-fixes-the-null-points-with.md) | pattern | HS.boost 0 z fixes the null points with x1 = 0, HS.base bdPlus included; use HS.boost 1 z  |
+| [0403](entries/0403-tpmk-is-an-abbrev-for-submodule-quotient.md) | pattern | tpMk is an abbrev for Submodule.Quotient.mk |
+| [0404](entries/0404-from-a-developed-reading-d-o-psi-diag-1.md) | pattern | From a developed reading D' o Psi = diag(1,B) o D |
+| [0405](entries/0405-geodesics-totally-geodesic-planes-of-x-k.md) | pattern | Geodesics / totally geodesic planes of X_kappa are GX.kSection kappa P (IsKGeodesic, IsKTo |
+| [0406](entries/0406-sylvester-bounds-for-kform-kappa-kappa-0.md) | pattern | Sylvester bounds for kForm kappa (kappa < 0, signature (2, d)) |
+| [0407](entries/0407-lifts-of-g-g-1-to-adscover.md) | pattern | Lifts of g ∈ G_{-1} to AdSCover |
+| [0408](entries/0408-the-points-of-span-p0-0-on-x-kappa-are-e.md) | pattern | The points of span(p0, (0,σ)) on X_kappa are ±exp_kappa(sσ) for every kappa and σ (GX.kSec |
+| [0409](entries/0409-the-time-like-indeed-every-h-e-l-is-open.md) | pattern | The time-like (indeed every) H^+-(e(L)) is open |
+| [0410](entries/0410-at-kappa-1-q-p-0-the-centring-translatio.md) | pattern | At kappa = -1, Q(p) < 0, the centring translation of singLine L c has mu = c/2 and sends t |
+| [0411](entries/0411-to-open-i-u-at-a-singular-line-point-use.md) | pattern | To open I^+-_U at a singular-line point use a relay (DevData.exists_line_relay) |

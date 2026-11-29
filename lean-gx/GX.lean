@@ -134,5 +134,8 @@ import GX.BBS.AdSCover
 import GX.BBS.AdSLocTrans
 import GX.BBS.FutPastConverse
 import GX.BBS.LinkTypeMoved
+import GX.BBS.SingularLinesTypeSemisimple
+import GX.BBS.AdSGeodesics
+import GX.BBS.TimelikeCausality
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

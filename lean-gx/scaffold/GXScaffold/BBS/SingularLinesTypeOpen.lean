@@ -1,4 +1,5 @@
 import GX.BBS.SingularLinesType
+import GX.BBS.SingularLinesTypeSemisimple
 
 /-!
 # The type of a singular line is well defined (up to the antipode) and constant along it: the open step
@@ -6,8 +7,9 @@ import GX.BBS.SingularLinesType
 Target `T-bbs-singular-lines-type` (`roadmap/roadmap.toml`; DEC-213 (widened), DEC-214,
 DEC-253 (b), DEC-254). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.983–986 and l.993–994 (prose
 after `bbsdef:singline`, no label of its own). Imports `GX.BBS.SingularLinesType`
-(sorry-free, gradable). **1 tagged `sorry`, here only**, so that `SingularLinesType` stays
-sorry-free. Nothing is marked.
+(sorry-free, gradable) and `GX.BBS.SingularLinesTypeSemisimple` (sorry-free, the case
+off light-like parabolic lines). **1 tagged `sorry`, here only, for the case `Q(p′) = 0`, `ρ′ ≠ 1`**,
+so that `SingularLinesType` stays sorry-free. Nothing is marked.
 
 > Therefore, we can define the type of the singular line: it is the type of the
 > $(\Gamma_p, \ell(p))$-circle describing the singularity type of each of its elements. Therefore,
@@ -19,7 +21,9 @@ sorry-free. Nothing is marked.
 
 ## Main declarations
 
-* `GX.SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode` — **tagged `sorry`**: two
+* `GX.SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode` — **proved when
+  `Q(p′) ≠ 0 ∨ ρ′ = 1`** (from `…linkType_eq_or_antipode_of_semisimple`,
+  `SingularLinesTypeSemisimple`), **tagged `sorry` for `Q(p′) = 0`, `ρ′ ≠ 1`**: two
   links `𝔢(L)`, `𝔢(L′)` of one singular-line point have the same type up to the antipode,
   `type(L′) ∈ {type(L), type(L)⁻}`. Up to the antipode is the most that holds: the antipode does
   occur (`GX.exists_singLine_two_linkTypes`, sorry-free, in `SingularLinesType`).
@@ -34,23 +38,17 @@ sorry-free. Nothing is marked.
 
 ## SCOPE (disclosed)
 
-* **(a) The obstruction.** An `IsSingLinePointVia` pair gives an isomorphism `ψ` of a neighbourhood
-  of the vertex of `e(𝔢(L))` onto a neighbourhood of the vertex of `e(𝔢(L′))` (`ψ(p̄) = p̄′`). Two
-  steps are missing. **(1) The descent** of `ψ` to an HS-isomorphism of apex germs of `𝔢(L)`,
-  `𝔢(L′)`: `ψ` must send radial segments to radial segments. Developing `ψ` on the universal cover
-  of the punctured regular part `L̃ × ]0, π[ × ]0, δ[` gives one `h ∈ G_κ` with
-  `D′ ∘ ψ̃ = h ∘ D`; that `h p₀ = p₀` would follow if `D′ ∘ ψ̃ → p₀` at the vertex, but the image of
-  a radial segment may wind in `L̃′` and the lifts `v′(s)` are unbounded when the holonomy is
-  hyperbolic or parabolic, so the limit is not controlled (the 3D analogue of the light-like
-  degree-0 case of `T-bbs-link-determines-converse`). **(2) The HS step**: from an apex germ
-  isomorphism to `type(L′) ∈ {type(L), type(L)⁻}`. The strict library has the invariants degree
-  (`degree_eq_of_isApexLink`, degree `≥ 1`), time-likeness and cone angle
-  (`PositiveEvery.coneAngle_eq_of_isIso_north`), positivity; the full type needs the converse of
-  l.850–853 (`GXScaffold.BBS.LinkDeterminesOpen`, tagged `sorry`, `T-bbs-link-determines-converse`,
-  `T-bbs-link-determines-descent`) and the invariance of `LinkType` under moved isomorphisms
-  (`IsIsoMoved`), which is now proved, sorry-free (`GX.GammaLinkCircle.IsIsoMoved.linkType_eq`,
-  `GX.BBS.LinkTypeMoved`, `T-bbs-linktype-moved`): what remains of (2) is the converse of
-  l.850–853.
+* **(a) The obstruction, light-like lines with parabolic holonomy only.** An `IsSingLinePointVia`
+  pair gives a vertex germ isomorphism `ψ : e(𝔢(L)) → e(𝔢(L′))` (`exists_vertex_germ`). When
+  `Q(p′) ≠ 0` or `ρ′ = 1`, `GX.GammaLinkCircle.DevData.vertex_germ_rigidity` gives its reading
+  `h = diag(1, B)`, `B p = ±p′`; `SingularLinesTypeSemisimple` descends it to a circle reading
+  (`circle_reading_of_vertex`), hence `L ≅ L′` or `L ≅ L′⁻` through a move, and the type follows by
+  `IsIsoMoved.linkType_eq` (T-bbs-singular-lines-type-semisimple). The remaining case,
+  `Q(p′) = 0` and `ρ′ ≠ 1` (a light-like line with parabolic holonomy), keeps the `sorry`: there
+  the invariants `linkInv` and the fixed line of `ρ′^m` only place `h p₀` on the developed null
+  line, so `h p₀ = p₀` (radial segments to radial segments) is not proved
+  (T-bbs-vertex-germ-rigidity-all, T-bbs-vertex-germ-rigidity-lightlike). The reading `h` and
+  `m = ±1` (`vertex_reading`, `vertex_reading_unit`) hold there too.
 * **(b) The reading of « the type ».** Of record (DEC-254): the antipodal class
   `LinkType.antiClass t = {t, t⁻}`. `GX.LinkType.toLine` (`HSClassification` § 10) factors through
   it and forgets the cone angle and the positive/negative flag. The printed « the
@@ -77,11 +75,13 @@ variable {κ : ℝ} {M : Type*} [TopologicalSpace M] {A : SingularKStructure κ 
 
 /-- **l.983–984: the type of a singular-line point is well defined, up to the antipode.** Two
 links `𝔢(L)`, `𝔢(L′)` of one point have `type(L′) = type(L)` or `type(L′) = type(L)⁻`. See SCOPE (a)
-for the two missing steps. -/
+for the remaining case. -/
 theorem SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode {Δ : C.DevData}
     {Δ' : C'.DevData} (h : A.IsSingLinePointVia x Δ) (h' : A.IsSingLinePointVia x Δ') :
     C'.linkType = C.linkType ∨ C'.linkType = C.linkType.antipode := by
-  sorry -- SORRY(T-bbs-singular-lines-type): (1) the descent of a vertex germ isomorphism e(e(L)) -> e(e(L')) to an HS-isomorphism of apex germs of e(L), e(L') (radial segments to radial segments: h p0 = p0 for the developed holonomy-free reading h in G_kappa, not controlled when the image of a radial segment winds in the universal cover of L' with unbounded lifts) is not formalized; (2) from an apex germ isomorphism to type(L') in {type(L), type(L)^-} needs the converse of l.850-853 (LinkDeterminesOpen's tagged sorry), not available; the invariance of LinkType under moved isomorphisms is proved (GX.GammaLinkCircle.IsIsoMoved.linkType_eq, T-bbs-linktype-moved)
+  by_cases hp' : Causal.Flat.minkQ (C'.pt : 𝕄) ≠ 0 ∨ Δ'.hol = 1
+  · exact h.linkType_eq_or_antipode_of_semisimple h' hp'
+  · sorry -- SORRY(T-bbs-vertex-germ-rigidity-all): the case Q(p') = 0 and hol' != 1 (light-like line, parabolic holonomy): vertex_germ_rigidity (h p0 = p0, so h = diag(1, B), radial segments to radial segments) is not proved there; linkInv and the fixed line of rho'^m only place h p0 on the developed null line. The other case is proved (linkType_eq_or_antipode_of_semisimple, SingularLinesTypeSemisimple)
 
 /-- **The type of record is well defined (DEC-254)**: two links of one point have the same
 antipodal class. -/
