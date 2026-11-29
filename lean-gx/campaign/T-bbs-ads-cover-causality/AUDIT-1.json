@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-ads-cover-causality",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(none: research target, colI_v1 l.446-465 background prose)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No label is marked. The bold entries in the docstring are declaration names (the house pattern of AdSCover.lean, FlatSheet.lean and others), not ledger labels. (1) adsCoverStructure is a genuine SingularKStructure (-1) (AdSCover 2). #print shows sing := ∅ and atlas := maximalAtlas (AdSCover 2) (gxGroupoid (kGroup (-1) 2) (kModel (-1) 2)). compatible comes from compatible_of_mem_maximalAtlas, and support_eq from chart_mem_maximalAtlas plus mem_chart_source. maximalAtlas_adsCover (strict AdSCover.lean) identifies that atlas with gxPullbackAtlas ... adsCover, so it is the pulled-back atlas. (2) adsCover_rel_iff_chart extends kle_chart_iff to every IsKInvariant (-1) R. adsCoverStructure_isCurve_iff is an iff, with no extra hypothesis beyond the invariance of R (KLe and KLt are instances, via isKInvariant_kle/klt), and the singular clause is vacuous because sing = ∅. adsCoverStructure_isCurveV_iff goes through isCurveV_iff_of_not_interaction, which applies because an interaction needs a singular point. (3) adsCoverCausality := regularCausality (hasChords_of_nonpos _) rfl. adsCoverCausality_le_iff and _lt_iff unfold it to TransGen (CurveJoin (AdSCover.IsCausalCurve R) U), the DEC-213 chain reading, which the checklist discloses with ⚠. (4) angle_lt_of_isCausalCurve_klt holds for every d: the sine of the angle difference is positive on a first window and the angle is monotone, so the angle increases strictly. angle_le_of_/angle_lt_of_adsCoverCausality_le/lt follow by induction on TransGen for every open U. isChronological_adsCoverCausality (∀ x, ¬ lt ⊤ x x) follows by lt_irrefl. le_of_adsCoverCausality_le_adsChart gives n ≤ m through le_of_lt_half_pi. The J+ and I+ emptiness lemmas for m < n are correct, with Iplus U S = {y | ∃ x ∈ S, lt U x y}. (5) The instances are genuine. adsCoverCausality_lt_axis is a single isCausalCurve_axis curve in ⊤. adsCoverCausality_lt_adsCentre n is that lemma at nπ < (n+1)π, the paper's 'every term in the future of the previous one and in the past of the next one' at the centres. not_adsCoverCausality_le_adsCentre_succ, for every U and n, is correct: the angle is monotone for ≤ and (n+1)π > nπ. The partial finding is worded correctly. It says the stronger pointwise form (every point of A_{n+1} in the future of some point of A_n) is 'not proved', not 'false'. That form is in fact true (a static observer at fixed y is time-like), so not calling it false is right. SCOPE (b) discloses it, and d = 2 only is SCOPE (a)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSCoverCausality.lean` from lean-gx/ exits 0. The one textual 'sorry' is in the docstring ('0 `sorry`'). No set_option. The imports are the strict GX.BBS.AdSCover, GX.BBS.SingularCausality, GX.BBS.InteractionClause and GX.BBS.StableCausality, with no direct Causal.* import (DEC-33). A probe under the campaign directory, deleted afterwards, ran #print axioms on all 20 declarations (the 18 REPORT decls plus parWin_subset_of_le and exists_parWin_mapsTo): each depends on [propext, Classical.choice, Quot.sound]. I grepped every new top-level name against lean-gx/GX, lean-gx/scaffold (the PushOff and StableClass files included) and lean-causal for def/theorem/lemma/abbrev/instance: no clash. Scope: the diff in scaffold/GXScaffold.lean adds two import lines, StableClass (T-bbs-s6-stablecausal) and AdSCoverCausality (this target). The other modified paths in git status (restatements, roadmap.toml, the other closers' files) belong to other loops and closers, and none is attributable to this closer."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSCoverCausality.lean:50",
+      "what": "The hypothesis-checklist row for « every term lying in the future of the previous one » (l.450-451) is ticked '✓', but it is proved only in part: at the centres, plus the ordering 'a causal chain from A_n to A_m has n ≤ m'. The pointwise form is left out (SCOPE (b)). The contract's ✓ means 'carried'. A partially proved sentence, or one proved in a reading, should carry ⚠. The ordering lemma is also a reading of 'totally ordered' (compatibility of the chart index with ≤), not totality.",
+      "fix": "Change the row's mark to '⚠ in part (SCOPE (b))', or '⚠ reading', and keep the explanation."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-ads-cover-causality/REPORT.json:questions[0]",
+      "what": "The claim that the chain relations coincide with single-curve relations (transGen_curveJoin_iff with AdSLocTrans) is asserted without a Lean statement. It is put as a question, so nothing is claimed as certified. Downstream (T-bbs-ads-btz-lines) should not cite it as proved.",
+      "fix": "None needed now. State it as a lemma if a downstream target relies on single-curve futures."
+    }
+  ]
+}

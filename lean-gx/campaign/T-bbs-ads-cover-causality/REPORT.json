@@ -1,0 +1,62 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-cover-causality",
+  "files": ["scaffold/GXScaffold/BBS/AdSCoverCausality.lean"],
+  "imports_added": ["scaffold/GXScaffold.lean: import GXScaffold.BBS.AdSCoverCausality (after GXScaffold.BBS.StableClass)"],
+  "builds": true,
+  "warningAsError": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "(none: research target, BBS l.446-465 background prose)",
+      "tex_lines": [446, 465],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.adsCoverStructure",
+        "GX.adsCoverStructure_sing",
+        "GX.adsCover_rel_iff_chart",
+        "GX.adsCoverStructure_isCurve_iff",
+        "GX.adsCoverStructure_isCurveV_iff",
+        "GX.adsCoverCausality",
+        "GX.adsCoverCausality_le_iff",
+        "GX.adsCoverCausality_lt_iff",
+        "GX.angle_lt_of_isCausalCurve_klt",
+        "GX.angle_le_of_adsCoverCausality_le",
+        "GX.angle_lt_of_adsCoverCausality_lt",
+        "GX.isChronological_adsCoverCausality",
+        "GX.le_of_adsCoverCausality_le_adsChart",
+        "GX.jplus_adsChart_inter_eq_empty",
+        "GX.iplus_adsChart_inter_eq_empty",
+        "GX.adsCoverCausality_lt_axis",
+        "GX.adsCoverCausality_lt_adsCentre",
+        "GX.not_adsCoverCausality_le_adsCentre_succ"
+      ],
+      "hypotheses": [
+        {"paper": "uAdS_3 with its AdS structure (l.446)", "here": "carried", "note": "AdSCover 2 with the pull-back structure (DEC-259 (d), DEC-262) as SingularKStructure (-1) with sing = empty, atlas the maximal atlas"},
+        {"paper": "causal curves of uAdS", "here": "generalised", "note": "IsCurve R and IsCurveV R of the structure equal AdSCover.IsCausalCurve R for every G_{-1}-invariant R, not only KLe/KLt"},
+        {"paper": "I^pm, J^pm of uAdS", "here": "reading", "note": "DEC-213 chain relations (SingularCausality SCOPE (a)) through regularCausality"}
+      ],
+      "sorries": [],
+      "findings": [
+        "Route N15 § 3 holds as written, every step: no new estimate was needed. Beyond the route, theta is strictly increasing along time-like curves, so the Causality of uAdS_3 is chronological (IsChronological of StableCausality), and I^+_U(A_n) ∩ A_m = ∅ as well as J^+_U(A_n) ∩ A_m = ∅ for m < n, on every open U.",
+        "l.450-451 « every term lying in the future of the previous one » is proved at the centres (adsCentre n << adsCentre (n+1) in M), and « totally ordered » as: a causal chain from A_n to A_m has n <= m. That every point of A_{n+1} lies in the future of some point of A_n is not proved (SCOPE (b))."
+      ],
+      "questions": [
+        "The Causality's relations are the chain relations of DEC-213 (finite chains of curves inside U). On uAdS, KLe (-1) is transitive near the diagonal (AdSLocTrans) and there is no singular point, so they coincide with single-curve relations by transGen_curveJoin_iff; that equality was not stated here since nothing downstream asked for it. Reading taken: the chain form, as for every regularCausality."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.adsCoverStructure has no hypotheses; regularCausality's are discharged by hasChords_of_nonpos (by norm_num) and rfl (sing = ∅).",
+    "GX.adsCoverCausality_lt_adsCentre n: adsCentre n << adsCentre (n+1) in ⊤, via the time axis (isCausalCurve_axis); GX.adsCoverCausality_lt_axis for any θ < θ' on the axis.",
+    "GX.not_adsCoverCausality_le_adsCentre_succ U n: ¬ adsCentre (n+1) <=_U adsCentre n, so the relation is not trivial."
+  ],
+  "extra_decls": ["GX.parWin_subset_of_le", "GX.exists_parWin_mapsTo", "GX.angle_lt_of_isCausalCurve_klt"],
+  "kb_proposals": [
+    "uAdS_3 as a singular kappa-structure is GX.adsCoverStructure (sing = ∅, atlas the maximal atlas); its FutPast curves and its IsCurveV curves are AdSCover.IsCausalCurve for every G-invariant R (adsCoverStructure_isCurve_iff), and its Causality is GX.adsCoverCausality = regularCausality, chronological, with theta monotone for <= and strictly increasing for <<.",
+    "To move a window parWin s ε into a neighbourhood of γ s for a curve continuous on [0,1], use GX.exists_parWin_mapsTo; shrink windows with GX.parWin_subset_of_le."
+  ],
+  "notes": "Graduates to lean-gx/GX/BBS/AdSCoverCausality.lean as is: passes lake env lean -DwarningAsError=true, sets no linter option, imports only strict GX modules (GX.BBS.AdSCover, GX.BBS.SingularCausality, GX.BBS.InteractionClause, GX.BBS.StableCausality), no direct Causal.* import. lake build GXScaffold.BBS.AdSCoverCausality succeeded without rebuilding any GX or mathlib module. New top-level names grepped against GX/, scaffold/ and lean-causal: no clash. On graduation, the import line in scaffold/GXScaffold.lean is to be removed. Serves item (ii) of T-bbs-ads-btz-lines: the futures I^pm(c) of a lifted curve are adsCoverCausality.Iplus/Iminus of its range."
+}
