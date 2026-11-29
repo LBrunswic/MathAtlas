@@ -1653,3 +1653,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: edae1595 98c5a50a 079efd84 2f301519 (ledgers)
 - wall time: 12:57–13:30; agents in parallel: 3
 - next: T-bbs-link-determines-converse, T-bbs-interaction-clause (ready); planner after
+
+## 2026-11-29 14:05 · wave of 2 · T-bbs-link-determines-converse, T-bbs-interaction-clause
+- T-bbs-link-determines-converse: G p = p′ at light-like apices in either piece (NOTES N13 § 2); the converse of l.850–853 for every pair of apices; LinkDeterminesOpen graduated sorry-free; audit minor (fixed)
+- T-bbs-interaction-clause: the causal curve of record through interactions (IsCurveV, DEC-269 (c)); the vertex half of bbslem:CTC; the ⊆ half for M's curves one sorry (scaffold InteractionClauseOpen, germ rigidity for a general Σ′); audit minor (a crossing instance added; fixed)
+- lean-gx: 149 strict files, scaffold 7 tagged sorrys in 5 files (InteractionClauseOpen 1 new, LinkDeterminesOpen 1 closed)
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 6bb359ce fa8ffb34 f346008b (ledgers)
+- wall time: 13:14–14:05; agents in parallel: 2
+- next: no BBS closer ready: the planner (rigidity for general Σ′, s6-pushoff, s6-ghnongh, s6-closure-lemma, s6-stable with the BEE96 witness restricted, ctc-singular, ads-btz-lines)
