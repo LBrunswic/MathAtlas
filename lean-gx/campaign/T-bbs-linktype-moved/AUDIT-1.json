@@ -1,0 +1,35 @@
+{
+  "target": "T-bbs-linktype-moved",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(none: research target, SingularLinesTypeOpen SCOPE (a) step (2), second half)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "GX.GammaLinkCircle.IsIsoMoved.linkType_eq states exactly C.IsIsoMoved C' -> C'.linkType = C.linkType, the invariance SingularLinesTypeOpen SCOPE (a) named and the roadmap title asks for. IsIsoMoved (GX/BBS/LinkDetermines.lean:131) is the strict definition (exists B in lorentz 2 = SO0(1,2), h : B . C.pt = C'.pt, phi : L homeo L', IsIsoVia), unchanged; no hypothesis added. SO0(1,2) is built into IsIsoMoved (DEC-228 (a)), so SCOPE (a) is a disclosure, not a narrowing. PairType.move covers all 13 LinkType cases (rcases pattern: timelike, btzPast, btzFuture, misner, cuspidal true/false, extremeBTZ true/false, spacelike true/false, lightlike b true/false, trivialHolonomy), checked against the PairType definition (HSClassification.lean:134-161): D and f are kept, region by HS.region_smul, the image sets by hset + the move lemmas for iPlus/iMinus/tangentDirs (and their differences), misner by minkQ_dsProj_linkMove_pos_iff, spacelike sign clauses by linkMove_mem_iPlus_iff_all through hcov. Not circular: linkType_eq goes through IsIsoVia.hasType (new) and the strict GammaLinkCircle.hasType_iff / hasType_linkType; no use of the target statement or of any scaffold sorry (imports strict GX only). Instances genuine: (1) the time-like circle of exists_timelike_line_futpast, B = HS.boost 0 1, B p0 != p0 proved from HS.boost_fixed_cases and Q(p0) < 0; the image's type obtained by (C.isIsoVia_moveBy B).hasType ht, not assumed. (2) light-like at HS.base bdPlus via exists_hasType_listed, B = HS.boost 1 1, the move proved on the e1-coordinate; image type derived likewise. Nothing marked; there is no label."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/LinkTypeMoved.lean: rc 0, no output; no set_option. The two textual 'sorry' hits in the file are docstring prose (l.18, l.50). SingularLinesTypeOpen.lean with plain lake env lean: rc 0, one 'declaration uses sorry' warning (l.81), the same single tagged sorry as at HEAD (l.82 there), only its comment text changed. #print axioms on the 14 declarations of REPORT (7 decls + 7 extra_decls), via a probe under the campaign directory (deleted): all [propext, Classical.choice, Quot.sound]. The probe read the built olean (10:35:18), newer than the source (10:34:44)."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/LinkTypeMoved.lean:6-54",
+      "what": "The module docstring has no '## Hypothesis checklist' section (lean-causal kb 0006 item 4, which lean-gx CAMPAIGN.md l.51 binds). Every one of the 48 strict GX/BBS/*.lean files, which this file is meant to join, carries one. The one hypothesis, moves in SO0(1,2), is disclosed in SCOPE (a) and in REPORT, so nothing is hidden, but the contract is not met as written.",
+      "fix": "Before graduation, add a checklist table, e.g. '| SCOPE (a) step | here |' with the rows « moved isomorphisms (IsIsoMoved, DEC-228 (a)) | ✓ carried, B ∈ SO₀(1,2) as in the definition » and « every LinkType (13 constructors) | ✓ PairType.move »."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/LinkTypeMoved.lean:263-273",
+      "what": "The instances are narrower than the planner's wording, but they meet it. The time-like case gives future (b = true) only, not 'timelike b θ' for both b. The light-like case gives even degrees 2k only, because the strict existence result exists_hasType_listed gives only those. 'A light-like one of degree k ≥ 1' is satisfied by k = 2, and REPORT says 2k. This is a note on coverage, not an error.",
+      "fix": "None required. Optionally say in the docstring that the instances cover only even light-like degrees and future time-like circles, because those are the instances the strict library supplies."
+    }
+  ],
+  "scope_check": "git status --short for this target shows only lean-gx/scaffold/GXScaffold/BBS/LinkTypeMoved.lean (new), lean-gx/scaffold/GXScaffold/BBS/SingularLinesTypeOpen.lean (diff: SCOPE (a) prose + the SORRY comment, sorry itself unchanged), lean-gx/scaffold/GXScaffold.lean (diff: one added import line), lean-gx/campaign/T-bbs-linktype-moved/. Other entries (AdSLocTrans.lean, FutPastConverse.lean, roadmap.toml, certificate/restatements) belong to other loops and closers. The SingularLinesTypeOpen prose edit is true: IsIsoMoved.linkType_eq is proved sorry-free, and the remaining parts of step (2) and step (1) are still named.",
+  "name_clashes": "None. The 14 new top-level names (GX.nullPairing_tpMove, nullPairing_linkMove, dsProj_linkMove_eq, minkQ_dsProj_linkMove_pos_iff, linkMove_mem_iPlus_iff_all, linkMove_mem_iMinus_iff_all, linkMove_mem_tangentDirs_iff, PairType.move, GammaLinkCircle.IsIsoVia.hasType, IsIsoVia.linkType_eq, IsIsoMoved.linkType_eq, IsIsoMoved.hasType_iff, linkType_moveBy, exists_linkType_moved_instances) were grepped in lean-gx/GX, lean-gx/scaffold and lean-causal/Causal. None of them is declared anywhere else. The strict GX.linkMove_mem_iPlus_iff is distinct and is used, not redeclared."
+}

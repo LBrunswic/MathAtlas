@@ -48,7 +48,9 @@ sorry-free. Nothing is marked.
   (`PositiveEvery.coneAngle_eq_of_isIso_north`), positivity; the full type needs the converse of
   l.850–853 (`GXScaffold.BBS.LinkDeterminesOpen`, tagged `sorry`, `T-bbs-link-determines-converse`,
   `T-bbs-link-determines-descent`) and the invariance of `LinkType` under moved isomorphisms
-  (`IsIsoMoved`), which no file states.
+  (`IsIsoMoved`), which is now proved, sorry-free (`GX.GammaLinkCircle.IsIsoMoved.linkType_eq`,
+  `GX.BBS.LinkTypeMoved`, `T-bbs-linktype-moved`): what remains of (2) is the converse of
+  l.850–853.
 * **(b) The reading of « the type ».** Of record (DEC-254): the antipodal class
   `LinkType.antiClass t = {t, t⁻}`. `GX.LinkType.toLine` (`HSClassification` § 10) factors through
   it and forgets the cone angle and the positive/negative flag. The printed « the
@@ -79,7 +81,7 @@ for the two missing steps. -/
 theorem SingularChartStructure.IsSingLinePointVia.linkType_eq_or_antipode {Δ : C.DevData}
     {Δ' : C'.DevData} (h : A.IsSingLinePointVia x Δ) (h' : A.IsSingLinePointVia x Δ') :
     C'.linkType = C.linkType ∨ C'.linkType = C.linkType.antipode := by
-  sorry -- SORRY(T-bbs-singular-lines-type): (1) the descent of a vertex germ isomorphism e(e(L)) -> e(e(L')) to an HS-isomorphism of apex germs of e(L), e(L') (radial segments to radial segments: h p0 = p0 for the developed holonomy-free reading h in G_kappa, not controlled when the image of a radial segment winds in the universal cover of L' with unbounded lifts) is not formalized; (2) from an apex germ isomorphism to type(L') in {type(L), type(L)^-} needs the converse of l.850-853 (LinkDeterminesOpen's tagged sorry) and the invariance of LinkType under moved isomorphisms (IsIsoMoved), neither available
+  sorry -- SORRY(T-bbs-singular-lines-type): (1) the descent of a vertex germ isomorphism e(e(L)) -> e(e(L')) to an HS-isomorphism of apex germs of e(L), e(L') (radial segments to radial segments: h p0 = p0 for the developed holonomy-free reading h in G_kappa, not controlled when the image of a radial segment winds in the universal cover of L' with unbounded lifts) is not formalized; (2) from an apex germ isomorphism to type(L') in {type(L), type(L)^-} needs the converse of l.850-853 (LinkDeterminesOpen's tagged sorry), not available; the invariance of LinkType under moved isomorphisms is proved (GX.GammaLinkCircle.IsIsoMoved.linkType_eq, T-bbs-linktype-moved)
 
 /-- **The type of record is well defined (DEC-254)**: two links of one point have the same
 antipodal class. -/
