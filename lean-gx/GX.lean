@@ -120,5 +120,8 @@ import GX.BBS.SingularLines
 import GX.BBS.SingularLinesType
 import GX.BBS.LinkDeterminesDescent
 import GX.BBS.FutPast
+import GX.BBS.FutPastLine
+import GX.BBS.CTCVertex
+import GX.BBS.LinkDeterminesTimelike
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

@@ -364,3 +364,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0354](entries/0354-the-achronality-of-the-light-cone-of-p0.md) | pattern | The achronality of the light cone of p0 in AdS is GX.klt_kBase_of_kle (barrier lemma); wit |
 | [0355](entries/0355-chart-values-of-e-e-l-are-up-to-diag-1-g.md) | pattern | Chart values of e(e(L)) are, up to diag(1, g), g in Gamma_p, kStraight(alpha p + beta vlif |
 | [0356](entries/0356-connectedcomponents-suspcone-h-is-equiva.md) | pattern | ConnectedComponents (suspCone H) is equivalent to ConnectedComponents H (GX.nonempty_conne |
+| [0357](entries/0357-the-holonomies-of-germ-isomorphic-apices.md) | pattern | The holonomies of germ-isomorphic apices are conjugate in SO₀(1,2) with no hypothesis on p |
+| [0358](entries/0358-a-lifted-developing-map-whose-lifted-hol.md) | pattern | A lifted developing map whose lifted holonomy has no fixed point is onto ℝP̃¹ in one line |
+| [0359](entries/0359-the-kind-of-an-apex-sign-of-q-p-is-a-ger.md) | pattern | The kind of an apex (sign of Q(p)) is a germ invariant (sign_minkQ_eq_of_germIso); use it  |
+| [0360](entries/0360-name-negative-facts-positively-hol-eq-on.md) | pattern | Name negative facts positively (hol_eq_one_of_…, …_lt_one_of_…) to keep the not_… prefix f |
+| [0361](entries/0361-the-developed-values-of-e-l-transform-un.md) | pattern | The developed values of e(𝔢(L)) transform under the translation trPH as q' = diag(1, A)·R_ |
+| [0362](entries/0362-local-futures-in-an-open-set.md) | pattern | Local futures in an open set |
+| [0363](entries/0363-singularchartstructure-isiso-symm-for-si.md) | pattern | SingularChartStructure.IsIso.symm (for singular (G, X)-structures) is in GXScaffold.BBS.Fu |
+| [0364](entries/0364-in-a-cone-chart-of-e-the-point-q-v-reads.md) | pattern | In a cone chart of e(Σ), the point [σ, ε/√Q(V(σ))] reads Ξ_κ(ε σ̂) with σ̂ = dsHat(chart σ |
+| [0365](entries/0365-straightened-chords.md) | pattern | Straightened chords |
+| [0366](entries/0366-neighbourhoods-of-the-vertex-of-susp-s-a.md) | pattern | Neighbourhoods of the vertex of Susp S are the balls {r < δ} (Susp.hasBasis_nhds_O); bound |
+| [0367](entries/0367-gx-isfuturetimelike-smul-hscausal-takes.md) | pattern | GX.isFutureTimelike_smul (HSCausal) takes (hc  |

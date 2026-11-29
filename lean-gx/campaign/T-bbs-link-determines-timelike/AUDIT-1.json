@@ -1,0 +1,40 @@
+{
+  "target": "T-bbs-link-determines-timelike",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(none) colI_v1.tex l.850-853, converse « the HS-singular point determines the link », step (1), DEC-228 (b), research target",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Nothing is marked and no ledger label is claimed; status partial is right. The tagged sorry stays in GXScaffold.BBS.LinkDeterminesOpen, and its 'partial' status is disclosed. Mathematics checked: (1) apply_ne_of_timelike. At time-like p the lifted holonomy is elliptic, so it has no fixed point on R~P^1, or it is central delta^n; D 0 < f(D 0) forces n != 0, so delta^n x = x + n != x. This is sound. (2) exists_lift_onto_of_timelike. The fixed-point-free lifted holonomy makes the component {x < f x} all of R, which gives onto in both orientations. (3) exists_conj_hol_of_isIso, G rho G^-1 = rho'^m. No hypothesis on p, p' is needed. (4) hol_eq_one_of_germIso_deSitter_null. rho fixes the vector G^-1 p' exactly. GammaP is the pointwise stabiliser of the vector p (RP1Circles.lean:1724), and that vector is null, so it is off R p for p in dS^2. A boost fixing such a vector is 1. Sound. (5) eq_or_eq_neg_of_smul_eq_of_null. A non-trivial element of the stabiliser of a null vector is unipotent, its fixed rays are +-p, and the proof goes through B(p,q)=0 and the proportionality of orthogonal null vectors. Sound. (6) sign_minkQ_eq_of_germIso. The case split is exhaustive: time-like or trivial holonomy go to an onto lift and apex_reading; dS vs null with non-trivial holonomies is excluded by (4); equal-sign cases are trivial. (7) apex_reading_null_inj. G p = +-p', and G in SO0(1,2) (Causal/Flat/Form.lean:132 preserves the future cone) keeps the piece of p, so G p = p' when the region of p equals the region of p'. Sound. Guard of the remaining sorry (LinkDeterminesOpen.lean:68-77): minkQ p = 0, minkQ p' = 0, region p' = region(-p), and neither developing map onto. For null p, region(-p) is the swap, so this is exactly 'light-like apices in opposite pieces, neither onto', as the docstring and the tag say. 'Degree 0, non-trivial holonomy' is a consequence of not-onto (contrapositives of exists_lift_onto_of_degree / _of_hol_eq_one), stated parenthetically; this is accurate. Finding 2 of the REPORT is worded as open and conditional ('Not refuted, not proved: open'; Open SCOPE (a): 'Whether such a pair can have isomorphic germs is open; if it can, the converse fails as stated there'). That is correct, and it is not a refutation. Finding 1 is a remark on the planner's route, not on the paper. It agrees with l.873-888: extreme BTZ-like has I = i^-, BTZ-like/Misner at dS^2 have punctured neighbourhoods in dS^2. Instances: exists_timelike_round_trip is disclosed as circular. It is non-vacuous: nonempty_devData (HSSuspension.lean:1105) makes the ∀ over DevData inhabited. It meets the time-like case outside every earlier case (not dS, degree < 1, hol != 1 on both sides, cone angle 3π). exists_misner_timelike_not_germIso is not circular: it follows from sign invariance alone, and it is non-vacuous for the same reason."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/LinkDeterminesTimelike.lean: exit 0, no output. The 2 'sorry' strings in the file are in the docstring (l.47, l.57), and there is no set_option. lake env lean scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean: exit 0, one warning 'declaration uses sorry' at l.62 (isIsoMoved_of_germIso), 1 tagged sorry at l.77. #print axioms, through a probe under the campaign dir that was deleted afterwards, on 22 declarations: all 21 of the new file give [propext, Classical.choice, Quot.sound]. LinkDeterminesOpen.isIsoMoved_of_germIso adds sorryAx, as expected and disclosed. No lake build was run, per the dispatch."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/LinkDeterminesTimelike.lean:518-523, 774-780 (apex_reading_null_inj, isIsoMoved_of_germIso_null); SCOPE (d)",
+      "what": "The new hypothesis combination has no Lean instance: light-like p and p', same piece, Δ.hol ≠ 1 (the branch that uses apex_reading_null_inj rather than the onto shortcut). SCOPE (d) is true as written (it covers degree-0 circles). But this lemma is not restricted to degree 0, and an instance is at hand: GX.exists_lightlike_degree_two_mul (HSDegree.lean:1140) gives a light-like circle of degree 2 with lifted holonomy delta^2 g, g parabolic, so its holonomy is non-trivial. A round trip with any B then meets every hypothesis of isIsoMoved_of_germIso_null with hhol false-branch.",
+      "fix": "Add an instance theorem (round trip, disclosed as such) built from exists_lightlike_degree_two_mul and germIso_north_of_isIsoMoved, with Δ.hol ≠ 1 proved. Reword SCOPE (d) to say that the same-piece reading has an instance at degree 2 and none at degree 0."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean:31-40 (SCOPE (a)), sorry tag l.77",
+      "what": "In the remaining branch IsIsoMoved C C' is unsatisfiable outright. IsIsoMoved asks for some B ∈ SO0(1,2) with B p = p', and SO0(1,2) preserves ∂H²₊, so p and p' in opposite pieces rule out every B. The sorry therefore amounts to 'no GermIso between light-like apices in opposite pieces'. The docstring's conditional ('if it can, the converse fails as stated there') is correct, but it reads as if only the one G of the conjugacy were at stake.",
+      "fix": "State in SCOPE (a) that there the goal is equivalent to ¬GermIso, because no move maps ∂H²₊ to ∂H²₋. Optionally prove that as a lemma (IsIsoMoved → region p' = region p for null p) and narrow the sorry to the ¬GermIso statement."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/LinkDeterminesOpen.lean:41-43 (SCOPE (b)); module docstring",
+      "what": "SCOPE (b) still lists only germIso_north_iff_of_deSitter / _of_degree as the sorry-free forms. It does not mention the time-like and same-piece light-like cases that are now proved. The Open module has no hypothesis checklist; this predates the change but falls under the docstring contract (lean-causal kb/0006). In the new file SCOPE items are ordered (a), (d), (b), (c).",
+      "fix": "Update SCOPE (b) to name the new sorry-free cases, or note that no iff form is given for them. Add a short checklist to the Open module. Reorder SCOPE (a)-(d) in the new file."
+    }
+  ],
+  "scope_check": "git status --short: the dispatched files are LinkDeterminesTimelike.lean (new), LinkDeterminesOpen.lean (modified) and the campaign dir. GXScaffold.lean has two added import lines: LinkDeterminesTimelike is this target's, and FutPastLine belongs to closer T-bbs-futpast-line-points. The restatements.toml / RESTATED.md / restate CHECK files and roadmap.toml were already modified at session start and belong to other loops; none is attributable to this closer. CTCVertex and FutPastLine belong to the other closers. No out-of-scope edit is attributable to this target."
+}
