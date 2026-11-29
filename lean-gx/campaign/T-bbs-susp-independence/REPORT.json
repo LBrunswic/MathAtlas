@@ -1,0 +1,67 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-susp-independence",
+  "files": [
+    "scaffold/GXScaffold/BBS/SuspIndependence.lean",
+    "scaffold/GXScaffold.lean (one import line added)"
+  ],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "imports": ["GX.BBS.HSApexDegree (strict)"],
+  "labels": [
+    {
+      "label": "bbsdef:singular_hs_surface_oriented_surface",
+      "tex_lines": [948, 952],
+      "prose_lines": [775, 781],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.GammaLinkCircle.DevData.exists_isIso",
+        "GX.GammaLinkCircle.DevData.exists_isIso_apices",
+        "GX.GammaLinkCircle.DevData.exists_isIso_trans",
+        "GX.isSingularHSSurface_iff_forall_devData",
+        "GX.SingularHSStructure.isApexLink_iff_forall_devData",
+        "GX.GammaLinkCircle.DevData.suspStructure_sing_eq",
+        "GX.GammaLinkCircle.DevData.suspStructure_regOpens_eq"
+      ],
+      "hypotheses": [
+        {"paper": "the suspension e(L) of a (Gamma_p, l(p))-circle, a single object (l.775-781)", "here": "carried", "note": "for any two Delta, Delta' : C.DevData, a homeomorphism F of BiSusp L mapping each segment e(v) onto itself, fixing both ends of each segment (so both apices), which is an HS-isomorphism Delta.suspStructure -> Delta'.suspStructure (SingularHSStructure.IsIso, OQ-126 (b)), defined on all of e(L)"}
+      ],
+      "sorries": [],
+      "findings": [
+        "None against the paper. DEC-225 (c) is closed: the construction of e(L) (l.775-779) is well defined up to HS-isomorphism, and the HS-isomorphism can be taken to be the identity on L, to fix both apices, and to preserve every segment e(v). The existential over developing data in bbsdef:singular_hs_surface_oriented_surface (l.951-952, the Lean IsSingularHSSurface) and in IsApexLink is equivalent to a universal one."
+      ],
+      "questions": [
+        "The row stays unmarked: this module discharges HSSuspension SCOPE (b)/(h) only; the row's mark also waits on DEC-225 (d) (that GX.BiSusp with suspAtlas is the paper's quotient 'operate as we did for e(Sigma)', l.779), which is not formalized here.",
+        "Reading taken for 'does not depend on the developing data': same circle L, same structure C, any two DevData. Independence under a (Gamma_p, l(p))-isomorphism of circles L ~ L' (a different statement) is not addressed."
+      ]
+    }
+  ],
+  "instance": {
+    "decl": "GX.exists_regular_devData_ne",
+    "statement": "For the regular link l(p0) of the time-like p0 = [e_t] (GX.hsTimeUnit, GX.minkQ_hsTimeUnit): developing data Delta and Delta' = Delta.smul g with g the half-turn of Gamma_{p0} (g != 1), distinct developing maps (Delta'.d != Delta.d, by uniqueness of the developing map), an HS-isomorphism of their suspensions fixing both apices, and both suspensions identified with HS^2 by regular_susp."
+  },
+  "extra_decls": [
+    "GX.upAngle", "GX.upAngle_mem", "GX.cos_upAngle", "GX.sin_upAngle", "GX.upAngle_smul_cos_sin",
+    "GX.suspAngle", "GX.suspAngle_mem", "GX.suspAngle_sq_pos", "GX.suspAngle_zero", "GX.suspAngle_pi",
+    "GX.suspAngle_inv", "GX.suspAngle_eq_zero_iff", "GX.suspAngle_eq_pi_iff", "GX.Continuous.suspAngle",
+    "GX.arcPt_eq_arcPt_suspAngle",
+    "GX.BiSusp.reparam", "GX.BiSusp.reparam_mk", "GX.BiSusp.continuous_reparam", "GX.BiSusp.reparam_inv_reparam",
+    "GX.BiSusp.reparamHomeo", "GX.BiSusp.reparamHomeo_apply",
+    "GX.IsPeriodicCover.exists_descend", "GX.GammaLinkCircle.IsDevAlong.smul", "GX.coeff_unique",
+    "GX.eq_arcRatio_smul_add", "GX.gammaP_coe_apply_pt", "GX.arcRatio_pos",
+    "GX.GammaLinkCircle.DevData.d_add_int", "GX.GammaLinkCircle.DevData.smul",
+    "GX.GammaLinkCircle.DevData.exists_sameCover", "GX.GammaLinkCircle.DevData.exists_isIso_of_same",
+    "GX.SingularHSStructure.IsIso.congr_right", "GX.hsTimeUnit", "GX.minkQ_hsTimeUnit"
+  ],
+  "kb_proposals": [
+    "Two developing data of one (Gamma_p, l(p))-circle: GX.GammaLinkCircle.DevData.exists_sameCover gives developing data with the covering, holonomy and directions of the first and the atlas of the second (exists_rel + existsUnique_eq_smul); after it the lifts differ by u = alpha w + beta p, alpha > 0, alpha, beta 1-periodic, and GX.BiSusp.reparamHomeo is the HS-isomorphism (exists_isIso).",
+    "The existential over DevData in IsSingularHSSurface and IsApexLink can be made universal: GX.isSingularHSSurface_iff_forall_devData, GX.SingularHSStructure.isApexLink_iff_forall_devData; transport one HS-isomorphism with GX.GammaLinkCircle.DevData.exists_isIso_trans.",
+    "For an angle in the closed upper half-plane use GX.upAngle (arccos of X / sqrt(X^2+Y^2)): it is continuous everywhere off 0, unlike Complex.arg at -1.",
+    "A continuous 1-periodic function descends along a periodic covering: GX.IsPeriodicCover.exists_descend.",
+    "Pitfall: identifiers with a combining macron (a-bar, b-bar written with U+0304) are not valid Lean identifiers ('expected token')."
+  ],
+  "notes": "Sorry-free, passes lake env lean -DwarningAsError=true, sets no option; lake build GXScaffold.BBS.SuspIndependence rebuilt only this module. Ready to graduate to strict GX (e.g. GX/BBS/SuspIndependence.lean beside HSSuspension); it touches none of the HS chain's files. A time-like point GX.hsTimeUnit is defined here; if another module has one, merge."
+}
