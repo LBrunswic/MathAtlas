@@ -330,3 +330,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0320](entries/0320-every-move-g-p-p-keeps-the-sign-of-the-c.md) | pattern | Every move G • p = p′ keeps the sign of the chirality of space-like directions |
 | [0321](entries/0321-misner-circles-with-a-chirality.md) | pattern | Misner circles with a chirality |
 | [0322](entries/0322-at-p-ds-an-element-of-p-fixing-a-vector.md) | pattern | At p ∈ dS², an element of Γ_p fixing a vector off ℝp is 1 (GX.eq_one_of_apply_eq_self_of_d |
+| [0323](entries/0323-comparing-two-apex-links.md) | pattern | Comparing two apex links |
+| [0324](entries/0324-lifted-holonomy-delta-2-is-regular-at-ev.md) | pattern | Lifted holonomy delta^2 is regular at every p |
+| [0325](entries/0325-pitfall.md) | pattern | Pitfall |
+| [0326](entries/0326-pitfall.md) | pattern | Pitfall |
+| [0327](entries/0327-a-singular-kappa-spacetime-bbsdef-singul.md) | pattern | A singular kappa-spacetime (bbsdef:singular_ads_spacetime_manifold) is GX.IsSingularKSpace |
+| [0328](entries/0328-e-sigma-for-a-singular-sigma-needs-a-rad.md) | pattern | e(Sigma) for a singular Sigma needs a radial trivialisation |
+| [0329](entries/0329-e-sigma-minus-its-singular-set-is-homeom.md) | pattern | e(Sigma) minus its singular set is homeomorphic to gx's KSuspReg kappa 2 B.RegSurf (Lifted |
+| [0330](entries/0330-pitfall.md) | pattern | Pitfall |
+| [0331](entries/0331-to-compare-a-gxglue-point-across-two-cha.md) | pattern | To compare a GXGlue point across two charts, rewrite it with GXGlue.mk_chartFun and apply  |

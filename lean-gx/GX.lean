@@ -113,5 +113,7 @@ import GX.BBS.PPSO12
 import GX.BBS.KappaVertex
 import GX.BBS.BiSuspQuotient
 import GX.BBS.LinkDetermines
+import GX.BBS.PositiveEvery
+import GX.BBS.SingularAdS
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

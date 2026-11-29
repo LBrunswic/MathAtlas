@@ -1,0 +1,61 @@
+{
+ "target": "T-bbs-singular-ads-spacetime",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsdef:singular_ads_spacetime_manifold",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked (line 15, within the first 4000 chars) and REPORT status partial: correct. Read against l.957-961 hypothesis by hypothesis. IsSingularKSpacetime kappa M A = IsTopologicalManifold 3 M (Hausdorff, locally R^3; DEC-216 analogue) and, for every x in A.sing, a lifted singular HS-surface (S,B) and an open partial homeomorphism phi with x in phi.source and A.IsIso (B.kSuspStructure kappa) phi. 'closed L' is a consequence of support_eq (isClosed_sing); 'M minus L regular AdS' is the atlas of A with changes in kGroup (-1) 2 (hasGroupoid_reg; G_kappa is the strict KappaModel group, SCOPE (a) there). IsIso matches singular sets exactly and reads as an element of G near every regular point in any two charts: a genuine (G,X)-isomorphism condition, not a placeholder. The open-subset reading (x anywhere) is the most inclusive of the three; Centred and Literal are proved to imply it, so it is Lean >= paper relative to both printed-word readings. Every kappa is a generalisation (DEC-214). Universe: S : Type, as in the strict IsSingularHSSurface. Non-vacuous: real Lean terms exist with nonempty singular set (exists_singularAdS_elliptic: elliptic L, p = HS.pole 2 time-like, coneAngle = 3 pi from HSCheminsing.exists_mass_neg, singular set = range singLine, a continuous injective line through the vertex; DevData.isSingularKSpacetime for every L, Delta existing by C.nonempty_devData), with empty singular set (isSingularKSpacetime_kSuspVHS on gx's KSuspV = E_kappa(p0)), and with L = {vertex} (isSingularKSpacetimeCentred_hs2). The instances are self-models through refl, which is legitimate but shows inhabitation only, not that a point of L is genuinely singular (disclosed, REPORT question 4). kSuspStructure is sound: atlas = kConeChart '' B.atlas, kConeChart_target = {q | q in kSusp kappa (chart.target) minus {kBase 2}} (e(U) minus p0), chart changes kLinGroup kappa 2 g = diag(1,g) (kConeChart_eventually_eq), support = complement of vertex-and-rays (compl_kSuspSing). regHomeoGlue is a homeomorphism (B.kSuspStructure kappa).regOpens to KSuspReg kappa 2 B.RegSurf, where KSuspReg is the strict GXGlue over the MAXIMAL atlas (GXGlue.Rep), over Sigma minus S (proj_regHomeoGlue) and the identity in the charts of B.atlas (chartFun_regHomeoGlue): the identification with DEC-250 (c)'s e*(Sigma minus S) holds as stated. l.963-964 'if' half: suspHomeoR3, isTopologicalManifold_susp, proved. Note: the ledger's tex_span for this label is [957, 961]; l.955 and l.963-964 are prose outside the defi environment, which the roadmap target folded in."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/SingularAdS.lean` exits 0 (5.8 s; a copy with an injected `rfl` error fails, so elaboration is real). The single grep hit for 'sorry' is the docstring's '0 `sorry`'. No set_option, no linter option, no axiom/admit/native_decide/implemented_by. #print axioms on 30 declarations (the definitions, kSuspStructure, kConeChart_target, kConeChart_eventually_eq, compl_kSuspSing, regHomeoGlue, proj_/chartFun_regHomeoGlue, glueAt_congr, radAt_congr, suspHomeoR3, isTopologicalManifold_susp, every instance including exists_singularAdS_elliptic and DevData.isSingularKSpacetime): all [propext, Classical.choice, Quot.sound]; probe written under the campaign directory and deleted. No lake build run (as dispatched); the olean is newer than the source."
+ },
+ "scope": "git status --short: the closer's footprint is scaffold/GXScaffold/BBS/SingularAdS.lean (new), the import line `import GXScaffold.BBS.SingularAdS` in scaffold/GXScaffold.lean (the adjacent PositiveEvery line belongs to the other closer), and campaign/T-bbs-singular-ads-spacetime/. The other modified paths (papers/*/certificate/restatements.toml, RESTATED.md, restate CHECK files, roadmap/roadmap.toml, the T-bbs-positive-every files) were already dirty at the start of this audit and belong to other loops or the dispatching loop; nothing in PositiveEvery*.lean was touched by this closer.",
+ "findings_check": [
+  {
+   "finding": "l.955 gives no construction of e(Sigma) for singular Sigma",
+   "verdict": "true as to the text: l.955 asserts the extension and gives none. The second half ('needs a radial trivialisation ... SO_0(1,2) has no invariant radius') is an inference. The fact is right (boosts scale null vectors, so no SO_0(1,2)-invariant positive degree-1 function on R^{1,2} minus 0), but 'needs' is not shown. A lift-free route is not excluded: glue e*(Sigma minus S) to the local pieces e(frak-e(V_s)) along their regular parts, which the roadmap's own [r] suggests for e(frak-e(L)), whose Gamma_p chart changes fix p as a vector (used in liftedAtlas_compatible, hBp). See minor finding 2."
+  },
+  {
+   "finding": "l.959-960 literal reading constrains how close singular points may be (kappa != 0)",
+   "verdict": "plausible, correctly tagged [r] and called imprecise, not refuted; it rests on unformalized link invariance. Acceptable as a reading note."
+  },
+  {
+   "finding": "l.963-964 'only if' holds at the vertex only, not at points of the singular rays",
+   "verdict": "true under the reading of record. Witness, not formalized: the points of a ray of e(frak-e(L)) have neighbourhoods isomorphic to open subsets of e(D), where D is an open disc around the apex in frak-e(L), a lifted singular HS-surface not homeomorphic to S^2. So manifoldness of M forces nothing at ray points, and the sentence is a consequence only under the centred or literal reading (with local homology at the vertex)."
+  }
+ ],
+ "delegation_question": "Q5. Yes. All four readings are within the widened delegation and could be ruled by a delegated DEC. (1) 'Open subset of e(Sigma)' is the most inclusive reading (generalisation), consistent with l.951-952, and the centred and literal forms are proved corollaries. (2) '3-manifold' without countability follows DEC-216. (3) L as data follows DEC-226 (a). (4) e(Sigma) for singular Sigma has no printed construction, so the lifted-atlas cone is a definitional choice, with its relation to the record e*(Sigma minus S) of DEC-250 (c) proved off L (regHomeoGlue). Three things would still keep the label partial after such a ruling. (a) Lift existence. The definition quantifies only over LIFTED singular HS-surfaces, but the paper quantifies over singular HS-surfaces, and only lifted => singular is proved (IsLiftedSingularHSSurface.isSingularHSSurface). The converse is open, so the stated relation to the printed notion is one-directional, and if it fails, fewer M qualify than the paper's words allow (Lean < paper). For paracompact Sigma minus S existence looks routine: the obstruction is a positive cocycle s_b = s_a * ||g chi_a||, a coboundary by partition of unity, with the lifts near S pinned to the model's. Under DEC-216's no-countability reading, however, non-paracompact surfaces are in scope and nothing is shown, the same gap DEC-250 (c) records. A ruling can restrict e(Sigma) to lifted Sigma by definition only by stating this converse as open, and a mark would then certify a definition known only to sit inside the printed one. Proving existence at least for compact Sigma, the case l.963-964 makes the relevant one at the vertex, would close it. Independence of the lifts (well-definedness of 'the' suspension) does not block a mark: the quantifier is existential, so more lifts is more inclusive, and DEC-225 (c) treated the analogous independence as a target, not a blocker. (b) The 'only if' of l.963-964. It is outside the label's ledger span [957, 961], so it does not block a mark of the definition if the master takes the ledger span as the label. If the target's span 955-964 is kept, it cannot be ruled away: it is a claim, false as a consequence under the reading of record at ray points (finding 3), and true only for the centred or literal chart at the vertex, via invariance of domain or local homology. That vertex form would have to be proved or carried as a named cited input (DEC-213 factorisation, as the roadmap evidence proposes), and the ray-point imprecision recorded as a finding. (c) Agreement at the vertex with DEC-251's e(Sigma) for regular compact Sigma (the cone KSuspV, vertex a regular point) is shown only off the vertex. This is not a blocker under L-as-data, but the DEC should state the relation.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/SingularAdS.lean:76",
+   "what": "Hypothesis-checklist row for l.963-964 is marked ✓ although only the 'if' half is proved. The REPORT's hypotheses list rightly says 'partial'.",
+   "fix": "Mark the row ⚠ (partial: 'if' proved, 'only if' not formalized, and not a consequence at ray points under the reading of record)."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-bbs-singular-ads-spacetime/REPORT.json findings[0]; SingularAdS.lean:90-93 (SCOPE (b))",
+   "what": "'The topology at the rays over the singular points and at the vertex needs a radial trivialisation' is stated as fact, but it is an inference. A lift-free construction (gluing e*(Sigma minus S) to the local pieces e(frak-e(V_s)) along regular parts, as the roadmap's [r] suggests for e(frak-e(L))) is not excluded. The finding goes to the author.",
+   "fix": "Keep 'l.955 gives no construction' as the finding. Tag the necessity claim [r], or rephrase it as 'is taken here through a radial trivialisation'."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-bbs-singular-ads-spacetime/REPORT.json labels[0].tex_lines",
+   "what": "tex_lines [955, 964] while the ledger's tex_span for the label is [957, 961]. l.955 and l.963-964 are prose outside the defi. This matters for whether the 'only if' half blocks a mark (Q5 (b)).",
+   "fix": "Record the ledger span and list l.955 and l.963-964 as surrounding claims the target folded in, so the integrator can decide what the label certifies."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-bbs-singular-ads-spacetime/REPORT.json findings[2]",
+   "what": "The ray-point half of finding 3 is true but has no Lean witness, although one is cheap: an open disc around the apex of frak-e(L), as a lifted singular HS-surface not homeomorphic to S^2, serving as local model at a ray point.",
+   "fix": "Optional follow-up target: formalize that witness, and carry the vertex form of the 'only if' as a named cited input (local homology)."
+  }
+ ]
+}
