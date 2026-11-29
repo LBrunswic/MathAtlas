@@ -110,5 +110,8 @@ import GX.BBS.SuspIndependence
 import GX.BBS.HolonomyBridge
 import GX.BBS.KappaSuspension
 import GX.BBS.PPSO12
+import GX.BBS.KappaVertex
+import GX.BBS.BiSuspQuotient
+import GX.BBS.LinkDetermines
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

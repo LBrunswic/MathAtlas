@@ -317,3 +317,16 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0307](entries/0307-so-1-2-in-lean-gx-is-gx-so12-scaffold-gx.md) | pattern | SO(1,2) in lean-gx is GX.so12 (scaffold/GXScaffold/BBS/PPSO12.lean) |
 | [0308](entries/0308-to-prove-a-time-orientation-free-version.md) | pattern | To prove a time-orientation-free version of an SO₀(1,2) argument, check where `lorentz` is |
 | [0309](entries/0309-the-half-turn-s-u-gx-negrefl.md) | pattern | The half-turn −s_u (GX.negRefl |
+| [0310](entries/0310-an-so0-1-d-equivariant-ray-preserving-ho.md) | pattern | An SO0(1,d)-equivariant, ray-preserving homeomorphism R^{1,d} ~ E_kappa(p0) for every kapp |
+| [0311](entries/0311-a-radius-on-e-sigma-that-is-linear-along.md) | pattern | A radius on e*(Sigma) that is linear along the rays is sum_i rho_i(x) //Xi^-1(c_i z)// (GX |
+| [0312](entries/0312-the-quotient-over-a-finite-atlas-is-a-co.md) | pattern | The quotient over a finite atlas is a cone only under bounded chart changes (GX.KAtlas.Bou |
+| [0313](entries/0313-kernel-deterministic-timeout.md) | pattern | Kernel deterministic timeout |
+| [0314](entries/0314-every-chart-c-of-the-maximal-atlas-of-a.md) | pattern | Every chart c of the maximal atlas of a (Gamma_p, l(p))-circle has a canonical Delta-lift  |
+| [0315](entries/0315-the-quotient-topology-of-a-gluing-of-clo.md) | pattern | The quotient topology of a gluing of closed cones at the vertex depends on the atlas. With |
+| [0316](entries/0316-to-build-a-gluing-with-extra-vertices-wi.md) | pattern | To build a gluing with extra vertices without proving an equivalence relation, quotient by |
+| [0317](entries/0317-a-neighbourhood-of-an-apex-of-bisusp-s-s.md) | pattern | A neighbourhood of an apex of BiSusp S (S compact) contains a tube {t < ε} |
+| [0318](entries/0318-an-isomorphism-of-p-p-circles-through-a.md) | pattern | An isomorphism of (Γ_p, ℓ(p))-circles through a move B gives a global HS-isomorphism of su |
+| [0319](entries/0319-degree-0-apex-reading-at-de-sitter-apice.md) | pattern | Degree-0 apex reading at de Sitter apices |
+| [0320](entries/0320-every-move-g-p-p-keeps-the-sign-of-the-c.md) | pattern | Every move G • p = p′ keeps the sign of the chirality of space-like directions |
+| [0321](entries/0321-misner-circles-with-a-chirality.md) | pattern | Misner circles with a chirality |
+| [0322](entries/0322-at-p-ds-an-element-of-p-fixing-a-vector.md) | pattern | At p ∈ dS², an element of Γ_p fixing a vector off ℝp is 1 (GX.eq_one_of_apply_eq_self_of_d |
