@@ -1719,3 +1719,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 3d44168c c824c0ce 2b80e412 14ed9f09 (ledgers)
 - wall time: 15:57–16:45; agents in parallel: 3
 - next: no BBS closer ready: the planner (closure-lemma edgelessness, ads-btz-lines on ads-conjugate, s6-stable « if », ctc-singular via SingularLineCurves, s6-extension rest)
+
+## 2026-11-29 16:55 · plan (rule 2, BBS focus)
+- ready (closer, lean-gx): T-bbs-ads-cover-futures (the futures of ũAdS₃ by the hemisphere identity), T-bbs-ctc-line-curves (closed curves inside a ray are constant), T-bbs-s6-causalconvex (bbslem:causalconvex), T-bbs-s6-restrict (restriction to an open set; waits for a slot)
+- research: papers/bbs/NOTES-3+1.md N17 (convexity, restriction, the hemisphere identity and a likely imprecision at l.473–478, ray curves, why edgelessness waits, a coincide route)
+- planned: T-bbs-ads-btz-domain, T-bbs-s6-coincide, T-bbs-s6-line-time; closure-lemma edgelessness now on -s6-line-time
+- delegated DEC-274 (the convexity hypotheses, the restriction of record, curves inside a ray); OQ-175 untouched
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-ads-cover-futures, T-bbs-ctc-line-curves, T-bbs-s6-causalconvex

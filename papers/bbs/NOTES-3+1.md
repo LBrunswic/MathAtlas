@@ -2165,3 +2165,227 @@ needed. What remains is that `σ` is not constant:
   remark (at least its lean-causal half) and the flat-sheet instance.
 - § 3: a reading of `𝒦`'s members near the lines, or of the « if » as an input.
 - § 4: a lemma excluding closed curves of record inside one singular line.
+
+## N17 (2026-11-29) — after `ClosureAchronal`, `AdSConjugate` and `CauchyEmbedding`: the futures of ũAdS₃ through the conformal hemisphere; curves inside a singular ray; causal convexity of a Cauchy image through lean-causal; restriction to an open set; why the edgelessness of the closure and `bbslem:coincide` wait
+
+*The planner's entry, for roadmap targets T-bbs-ads-cover-futures, T-bbs-ctc-line-curves,
+T-bbs-s6-causalconvex, T-bbs-s6-restrict (new, ready), T-bbs-ads-btz-domain, T-bbs-s6-coincide,
+T-bbs-s6-line-time (new, planned), and the refinements of T-bbs-ctc-singular,
+T-bbs-ads-btz-lines, T-bbs-s6-extension and T-bbs-s6-closure-lemma. **[l]** is a verbatim quote
+of a strict lean-gx or lean-causal declaration or docstring at the hub's `HEAD` (503f2e40), with
+its file. **[p]** is a verbatim quote of `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the
+planner's reasoning, checked against the declarations it names but not compiled. No earlier entry
+is edited.*
+
+### Outcome
+
+- **§ 1.** `bbslem:causalconvex` is lean-causal's convexity of a Cauchy inclusion, read through
+  `IsCauchyEmbeddingFor`, once the chain Causality is shown causally arc-connected **[r]**.
+- **§ 2.** The restriction of a singular κ-structure to an open set follows the pattern of
+  `regChartedSpace`. With lean-causal's `isCauchySurfaceOn_timeSlab` it gives a non-surjective
+  Cauchy embedding (the slab `|t| < 1` in the flat sheet) **[r]**.
+- **§ 3.** The futures of ũAdS₃ reduce to one identity on the quadric. The polar form is at most
+  `1` iff `cos Δθ ≤ ⟨Y_z, Y_w⟩`, `Y` the point of the open hemisphere. Hence
+  `I⁺(z) = {d(Y_z, ·) < Δθ}`. The printed descriptions of l.473–478 seem to omit the lifted planes
+  `θ = ±π/2` **[r]**.
+- **§ 4.** A causal curve of record inside a singular ray is monotone in `r` with a sign fixed by
+  the singular point. It reads in the canonical model through `IsIso.isCurve_model_all`, so
+  N16 § 4's weak point has a route **[r]**.
+- **§ 5.** The edgelessness of the closure is a separation statement, not a push-off statement.
+  It stays planned behind a local time function near the line **[r]**.
+- **§ 6.** `bbslem:coincide` has a rigidity route that avoids the exponential map. Its closedness
+  step at singular points is unconfirmed **[r]**.
+
+### 1. Causal convexity of the image of a Cauchy embedding
+
+**[p]** l.2622–2624: « Let $i: M \to M'$ be a Cauchy embedding into a singular AdS spacetime. Then, the image of $i$ is
+causally convex, i.e. any causal curve in $M'$ admitting extremities
+in $i(M)$ lies inside $i(M)$. »
+
+**[l]** `lean-causal/Causal/CExtConnexeSecondCountable.lean`, docstring of
+`Causality.causallyConvexIn_of_isCauchySurfaceOn_of_secondCountable`:
+« `Causality.causallyConvexIn_of_isCauchySurfaceOn` without `hext`, `M` second countable: a
+Cauchy inclusion is causally convex. »
+
+**[l]** `lean-gx/GX/BBS/SingularAdS.lean`, docstring of `GX.IsTopologicalManifold`: « a
+Hausdorff space locally homeomorphic to `ℝⁿ`; no countability, no connectedness. »
+
+**[l]** `lean-gx/GX/BBS/GHNonGH.lean`, docstring of `IsCurve.curveOn_Icc`: « **A sub-segment of
+an `R`-curve is an ETT curve** ».
+
+**Route [r].**
+1. *Arc-connectedness.* Take a Causality `C` with `C.toPrecausality = A.precausality`, for any κ.
+   `C.le U x y` is a `TransGen` chain of FutPast curves inside `U`. Each link is a lean-causal
+   `CurveOn` by `IsCurve.curveOn_Icc`, with `R = KLe κ` or `R = KLt κ`. The links concatenate by
+   `CurveOn.exists_concat`. Conversely, a `CausalCurveOn` relates its ends (`CausalCurveOn.le_of_le`).
+   Together these give `C.CausallyArcConnected`.
+2. *The lemma.* For `h : IsCauchyEmbeddingFor A B C D i S`:
+   - `i` is an injective `IsEMorphism` (`IsIsometricEmbedding.isEMorphism`), with open image;
+   - `i '' S` is a Cauchy surface of the image (`Causality.isCauchySurfaceOn_image_iff`) and of `N`
+     (the clause);
+   - so the lean-causal lemma, with `A` the image and `B = ⊤`, gives `D.CausallyConvexIn (range i) ⊤`.
+3. *The printed form.* A causal curve of record of `B` with ends in the image relates `γ 0 ≤ γ s ≤ γ 1`.
+   So every `γ s` lies in the diamond, hence in the image.
+4. *Hypotheses.*
+   - `[T2Space N]` is automatic in `particleTargets`.
+   - `[SecondCountableTopology N]` is not implied by `IsTopologicalManifold` (quoted above). It is the
+     convention DEC-190 uses to discharge `CurvesExtend`. Recommended: carry it as an instance
+     hypothesis (⚠), not as a change to `IsTopologicalManifold`.
+   - `D.IsCausal` (⚠) as in `IsCauchyEmbeddingFor.isCauchySurface_image`.
+5. *Imports.* kb/0030 forbids `Causal.*` imports in BBS modules outside `GX/{BTZ,Lorentz}/`. If the
+   lemma is not already in the import closure, it comes through a bridge under `GX/Lorentz/`.
+
+### 2. Restriction to an open set
+
+**[l]** `lean-gx/GX/BBS/CauchyEmbedding.lean`, SCOPE (b): « no instance of maximality (it needs
+the maximal extension) and no non-surjective Cauchy embedding (it needs the restriction of a
+structure to an open set, which the library does not have) ».
+
+**[l]** `lean-causal/Causal/Flat/Examples.lean`, `isCauchySurfaceOn_timeSlab`:
+`(minkowski d).IsCauchySurfaceOn (timeSlab d a b) {p | p.1 = c}` for `a < c < b`.
+
+**Route [r].**
+- `A.restrictOpens U` has `sing := Subtype.val ⁻¹' A.sing` and the charts `e.subtypeRestr`, as in
+  `regChartedSpace`. Its compatibility is proved as in `hasGroupoid_reg`.
+- The inclusion is `IsIso`: the change between a restricted chart and a chart of `A` is a change
+  of charts of `A`. The inclusion is therefore an `IsIsometricEmbedding`.
+- The slab: `U = timeSlab 2 (−1) 1` in `𝕄`, with the restricted `sheetStructure` and `S` the slice
+  `t = 0` in `U`.
+  - `S` is a Cauchy surface of `U` by `isCauchySurfaceOn_timeSlab`, through
+    `isCauchySurfaceOn_image_iff` and `sheetCausality_eq_minkowski`.
+  - The image of `S` is the sheet's slice, which is a Cauchy surface of record
+    (`sheetStructure_isCauchySurfaceFor_slice`).
+  - The inclusion misses `(2, 0)`.
+
+This is the first Cauchy embedding that is not onto. It gives `bbslem:causalconvex` an instance
+with a proper image, and it is the setting of `bbscor:bordgh`, whose boundary is `{t = ±1}`.
+
+### 3. The futures of ũAdS₃
+
+**[p]** l.472–474: « Finally, the future in ${\mathcal A}_0$ of $p$ is the interior of a convex cone based at $p$ (more precisely, the interior of
+the convex hull in $\R P^3$ of the union of $p$ with the space-like 2-plane between ${\mathcal A}_0$ and ${\mathcal A}_1$). The future
+of $p$ in $\uAdS_3$ is the union of this cone with all the ${\mathcal A}_n$ with $n>0$. »
+
+**[p]** l.476–478: « In particular, one can give the following description of the domain $E(p)$,
+intersection between the future of $p^-$ and the past of $p^+$:
+its the union of ${\mathcal A}_0$, the past of $p^+$ in ${\mathcal A}_1$ and the future of $p^-$ in ${\mathcal A}_{-1}$. »
+
+**[l]** `lean-gx/GX/BBS/AdSCoverCausality.lean`, SCOPE (b): « **(b) Not here**: that every point
+of `𝒜_{n+1}` (not only its centre) is in the future of some point of `𝒜_n`; the futures of a
+lifted geodesic (T-bbs-ads-btz-lines) ».
+
+**[l]** `lean-gx/GX/BBS/AdSCover.lean`, `adsCoverMap`: « `π(θ, y) = (√(1 + |y|²) cos θ, √(1 + |y|²) sin θ, y)` »;
+`adsChart n = {z | (n − 1/2)π < z.angle ∧ z.angle < (n + 1/2)π}`.
+
+**The identity [r].** Write `r = √(1 + |y|²)` and `Y(θ, y) = (1, y)/r`, a unit vector of the open
+hemisphere `{Y₀ > 0}`.
+- From `adsCoverMap`, `kPolar (−1) (π z) (π w) = r r′ cos Δθ − ⟨y, y′⟩`, with `Δθ = θ_w − θ_z`.
+  Also `⟨Y_z, Y_w⟩ = (1 + ⟨y, y′⟩)/(r r′)`.
+- The tangent part `b − P a` has ambient form `1 − P²`. So it is causal iff `|P| ≤ 1`.
+- `P ≤ 1` iff `cos Δθ ≤ ⟨Y_z, Y_w⟩`, that is `d(Y_z, Y_w) ≤ Δθ` for `0 ≤ Δθ < π`.
+- The future clause is `sin Δθ > 0` (`adsTime_adsCover`).
+- The clause `−1 < P` is a separate condition. At `z = (0, y)`, `w = (π/2 − ε, y)` with `|y|`
+  large, `d = 0` while `P ≈ −|y|²`. So the identity holds near the diagonal only, and only there
+  is it used: FutPast's clauses are window clauses.
+
+Along a causal curve of record, `θ − d(Y_{z₀}, Y)` is then non-decreasing, by the windows and the
+triangle inequality on `S²`. It is strictly increasing along time-like curves. Chains compose by
+the same triangle inequality. Conversely, if `d(Y_z, Y_w) < Δθ`, the curve
+`u ↦ (θ_z + uΔθ, minor great arc)` is time-like, because the open hemisphere is geodesically
+convex. So `I⁺(z) = {w | d(Y_z, Y_w) < Δθ}`.
+
+**Expected finding [r].**
+- At `z = p̃₀`, `d(Y₀, ·) < π/2`. So the lifted plane `θ = π/2` lies in `I⁺(p̃₀)`. By AdSCover's
+  `not_mem_iUnion_adsChart_iff` it lies in no `𝒜_n`.
+- Read literally, « the interior of the convex hull » leaves that plane out. So the union of
+  l.473–474 misses it, and the union of l.478 misses both planes `θ = ±π/2`.
+- l.488–491 does list « the space-like 2-plane between ${\mathcal A}_0$ and ${\mathcal A}_1$ » as
+  its third piece. So this is an imprecision of l.473–478, not of the geodesic version.
+
+**What would settle it.** `AdSCoverFutures.lean` compiled, containing:
+- the identity;
+- the monotonicity of `θ − d(Y_{z₀}, Y)`;
+- `I⁺(z)` and `J⁺(z) ⊆ {≤}`;
+- the description at `p̃₀`, with a point of `{θ = π/2}` exhibited in `I⁺(p̃₀)`.
+
+### 4. Curves inside a singular ray
+
+**[l]** `lean-gx/GX/BBS/FutPast.lean`, docstring of `GammaLinkCircle.DevData.LineClause`: « It lets
+a curve cross the line, or run along it (a time-like or light-like line), but not run along a
+space-like line (two points of it are never related). »
+
+**[l]** `lean-gx/GX/BBS/FutPastConverseAll.lean`, module docstring: « a curve of record is read in
+every local model (`GX.SingularChartStructure.IsIso.isCurve_model_all`) ».
+
+**[l]** `lean-gx/GX/BBS/SingularLinesType.lean`, docstring of
+`LiftedSingularHSStructure.isSingLinePointVia_ray`: « `susp*(φ)` sends it onto the singular line
+of `e(𝔢(L))` ».
+
+**Route [r].** Let `γ` be a causal curve of record of `e(Σ)` with values in the ray
+`{[s, r] | r > 0}`, `s ∈ 𝒮`.
+1. Near a parameter, take the canonical model `ψ = Susp.posChart φ`. It sends `[s, r]` to
+   `[±p̄, r]` (`IsLiftedIso.kSusp_isIso`), so `pageA ∘ ψ = ±r` on the ray.
+2. `IsIso.isCurve_model_all` makes `ψ ∘ γ` a `DevData.IsCurve` on a window.
+3. Both points of a pair lie on the line, so the `LineClause` gives
+   `KLe κ (kStraight κ (±r₁ p)) (kStraight κ (±r₂ p))`.
+4. CTCOnlyIf's lemmas decide this. `eq_of_kle_smul` gives `r₁ = r₂` when `Q(p) > 0`.
+   `fst_le_of_kle_neg`, `eq_smul_of_kle` and `kle_future_core` give the order of `r₁, r₂` when `p` is
+   causal, with the sign fixed by the apex and by the time orientation of `p`.
+5. `antitoneOn_of_local` makes `r ∘ γ` monotone on `[0, 1]`. A closed `γ` therefore has `r`
+   constant, and so is constant.
+
+The sign must come from `s`. A direction chosen window by window is not enough:
+`t ↦ min(t, 1/3, 1 − t)` is locally monotone at every point of `[0, 1]`, closed, and not constant.
+
+**What would settle it.** `SingularLineCurves.lean` compiled, with a time-like and a space-like
+instance. Then the rays part of T-bbs-ctc-singular is assembly: `σ` is closed (DEC-272 (c)) and
+non-constant by CTCOnlyIf or by this file.
+
+### 5. The edgelessness of the closure
+
+**[p]** l.2338–2340: « In the regular case, closed edgeless locally achronal subsets are embedded locally Lipschitz surfaces.
+More precisely, in the coordinates $(z,t)$ defined in section~\ref{sub.localcoord}, they are graphs
+of $1$-Lipschitz maps defined on $D$. »
+
+**[l]** `lean-gx/GX/BBS/ClosureAchronal.lean`, SCOPE (b): « a regular achronal set accumulating
+at a particle (in `e(𝔢(L))`) is not built: the library has no time function on the model. »
+
+**[r]**
+- Take `x` in the closure, on a line. Its edge condition asks that every causal curve inside a
+  small `U`, from `I⁻_U(x)` to `I⁺_U(x)`, meet `closure S`.
+- `pushOff` and the openness of `I^±` give some regular time-like curves between these sets
+  through points of `S`, but nothing about an arbitrary curve.
+- What is needed is that `closure S ∩ U` separates `I⁻_U(x)` from `I⁺_U(x)`. The paper gets it
+  from the graph form. Without a time function near the line there is no graph form to state.
+- PushOffLocal's coordinates `(T, ρ, φ)` are the candidate. `klt_pushGr` gives one direction of
+  the comparison. The other direction, and whether the coordinates cover the de Sitter part near
+  the vertex (`PushAngle.exists_pt_eq` covers only the regular points of `e(ℍ^±)`), are the open
+  points of T-bbs-s6-line-time.
+
+### 6. `bbslem:coincide` without the exponential map
+
+**[p]** l.2611–2612: « Since there is only a finite number of singular lines
+in $M$, there is a time-like geodesic segment $[y, x]$, where $y$ lies in $S$, »
+
+**[r]** Neither the exponential map nor the finiteness of the singular lines is in the library,
+and the § 6 class does not assume finiteness. The rigidity route:
+- **(a)** Let `g ∈ G_κ` fix pointwise an open piece of a space-like `C¹` surface of `X_κ`. The
+  piece spans a subspace of dimension at least `3`. If the dimension is exactly `3`, the subspace
+  is a space-like hyperplane, and `g` is `1` or the reflection in it. The reflection reverses the
+  time orientation, so `g = 1`. Hence `i₁ = i₂` near the regular points of `S`.
+- **(b)** The set of points near which `i₁ = i₂` is open. It is closed at regular points, because
+  two elements of `G_κ` that agree on an open set are equal. At singular points the step is
+  unconfirmed. The candidates are `germ_independence_all`, or density
+  (`IsParticleStructure.exists_notMem_sing`) with continuity into a Hausdorff `N`.
+- **(c)** Every component of `M` meets `S`, through an inextensible causal curve.
+
+**What would settle it.** A closer's confirmation of (b) at a singular point, or a counterexample.
+
+### 7. What would settle this entry
+
+- § 1: `CauchyConvex.lean` compiled, with both forms and the flat-sheet instance.
+- § 2: `RestrictOpen.lean`, with the slab Cauchy embedding not onto.
+- § 3: `AdSCoverFutures.lean`, and the finding on l.473–478 recorded or refuted.
+- § 4: `SingularLineCurves.lean`.
+- § 5: a local time function near a time-like line, or a counterexample to the coverage.
+- § 6: (b) at a singular point.
