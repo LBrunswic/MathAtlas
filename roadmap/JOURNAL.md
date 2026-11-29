@@ -1709,3 +1709,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - delegated DEC-273 (a correction and the Cauchy-embedding readings); OQ-175 untouched (the author's)
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-closure-achronal, T-bbs-ads-conjugate, T-bbs-s6-cauchy-embedding
+
+## 2026-11-29 16:45 · wave of 3 · T-bbs-s6-closure-achronal, T-bbs-ads-conjugate, T-bbs-s6-cauchy-embedding
+- T-bbs-s6-closure-achronal: the closure of a set achronal in M* is achronal in M, every cone angle; edgelessness open; audit minor (a non-degenerate instance added; fixed)
+- T-bbs-ads-conjugate: c₊ as the first conjugate points (DEC-273 (a), correcting DEC-266 (c)); AdSGeodesics prose corrected (12 patches, prose only); audit minor (fixed)
+- T-bbs-s6-cauchy-embedding: bbsdef:isometric_embedding_cauchy_embedding and bbsdef:maximal_cauchy_embedding_singular marked (DEC-273 (b)); the image remark partial; audit minor (fixed)
+- lean-gx: 157 strict files, scaffold 7 tagged sorrys in 5 files; bbs ledger 35 Lean-stated (was 33)
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 3d44168c c824c0ce 2b80e412 14ed9f09 (ledgers)
+- wall time: 15:57–16:45; agents in parallel: 3
+- next: no BBS closer ready: the planner (closure-lemma edgelessness, ads-btz-lines on ads-conjugate, s6-stable « if », ctc-singular via SingularLineCurves, s6-extension rest)
