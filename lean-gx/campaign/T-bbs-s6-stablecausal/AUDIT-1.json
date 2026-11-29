@@ -1,0 +1,41 @@
+{
+  "target": "T-bbs-s6-stablecausal",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:stablecausal",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, proposed partial: correct. StableClass is DEC-270 (mem, dom, dom_le: dom => Dominates, interpose) plus DEC-272 (a) (dom_sub: dom g g' => inclusion of le and lt on every open U). The one departure is interpose, which here asks for interposition only when g' is a member. That is weaker than DEC-270's wording, so more classes qualify and every theorem quantified over StableClass covers more, which is Lean >= the DEC. The paper's own interposition (l.2414-2415) is used only for a smooth g', i.e. a member, so nothing the paper needs is lost. The weakening is disclosed in the checklist row ('asked only for g' in K'), in the structure docstring and in REPORT.notes. IsStablyCausalIn K g0 is the printed definition (l.2410-2412) under DEC-270: a member g', K.dom g0 g', IsChronological g', with g0 arbitrary. isTimeFunction_of_rel_sub is the exact transfer of l.2416-2418: continuity and openness are carried over and map_le/map_lt are composed at the same V. It holds for any two Causalities and needs no fallback. GX.bbsrem_stablecausal assumes BEE96StableTimeIn K (members only) and never the unrestricted GX.BEE96StableTime. Its proof is the paper's: interpose, apply the input to g, transfer. Instance: lineStableClass on R with bee96StableTimeIn_lineStableClass, and the non-member lightlikeLine stably causal in it. These hypotheses are therefore satisfiable, so the theorem is not vacuous. Counterexample timelikeLine_dual_isTimeFunction_not_isStablyCausalIn, checked by hand: the dual time-like line has le top 1 0, and timelikeLine does not, so dom_sub fails for the only possible witness, while -id is a time function of the dual. It correctly shows that the converse does not follow from the class axioms plus the input. It is labelled as no refutation of the paper ('imprecise', recorded open) and is not named not_..., which is honest. Can the proved direction be marked under DEC-270 / DEC-272? No. (i) The remark asserts that Theorem thm.stabletime is 'still valid' in the singular context, and that theorem is an equivalence with a 'Moreover smooth time function' clause. Only the forward implication is proved. (ii) DEC-270 and DEC-272 rule the definitions (class, domination, dom_sub) and the form of the cited input, not that the remark's assertion of record is the forward implication alone. Marking needs a DEC row saying that. (iii) The closer's own counterexample shows that the converse is not even a consequence of the ruled abstraction, so the full ruled statement is open, not proved. With a DEC row reading the remark as 'stably causal => time function', the forward theorem as stated would qualify for the mark: no sorry, standard axioms, and no hypothesis beyond the ruled ones."
+    },
+    {
+      "label": "bbslem:singstable",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, proposed partial: correct. Only the 'only if' half (l.2430-2431) is proved. The 'if' half (l.2431-2444) and the 'Therefore' sentence are disclosed in SCOPE (d) and left to T-bbs-s6-stable. The subtype route is lean-causal's (g.restrict W).toSubtype on every open W, which generalises M* = A.regOpens. Relationally, IsStablyCausal.restrict is built from Dominates.restrict (the neighbourhood is pulled back through mem_nhds_subtype, with imageOpens V = U) and IsChronological.restrict. In the class reading, IsStablyCausalIn.restrict lands in the class of restrictions K.restrict W. That class is a genuine StableClass: its fields are proved, and dom carries membership of the upper side so that interpose keeps a member. IsStablyCausalIn.restrict_of_compat lands in any class K' on W that receives the members and the member-topped dominations. The paper's class on M* (all smooth metrics of M*) would be of that kind. It is not built, and SCOPE (c) discloses this. A witness in the class of restrictions is also a smooth metric on M*, so the restriction-class form is no weaker than the paper's. Instance: isStablyCausalIn_lightlikeLine_restrict on (0, inf), and StableClass.restrict_compat discharges the compat hypotheses. isTimeFunction_restrict is not claimed for the label, which is correct."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/StableClass.lean from lean-gx/: no output (pass). grep -c sorry: 0. #print axioms over all 23 declarations named in REPORT, via a probe copy under the campaign directory (deleted): each is [propext, Classical.choice, Quot.sound], or a subset of it (StableClass: [propext, Quot.sound]). lake build was not rerun, per the dispatch; the StableClass .olean is present."
+  },
+  "scope": "git status: the closer's footprint is scaffold/GXScaffold/BBS/StableClass.lean (new), one import line 'import GXScaffold.BBS.StableClass' in scaffold/GXScaffold.lean, and campaign/T-bbs-s6-stablecausal/. The other import line in GXScaffold.lean (AdSCoverCausality), PushOff.lean, AdSCoverCausality.lean and the papers/*/certificate and roadmap changes belong to other closers or loops; they were already present in the session's starting snapshot.",
+  "name_clashes": "None. Every new top-level name (StableClass, IsStablyCausalIn, BEE96StableTimeIn, isTimeFunction_of_rel_sub, StableClass.isTimeFunction_of_dom, bbsrem_stablecausal, Dominates.restrict, IsChronological.restrict, IsStablyCausal.restrict, rel_sub_restrict, StableClass.restrict, StableClass.restrict_compat, IsStablyCausalIn.restrict_of_compat, IsStablyCausalIn.restrict, isTimeFunction_restrict, lineStableClass, bee96StableTimeIn_lineStableClass, isStablyCausalIn_lightlikeLine, exists_isTimeFunction_lightlikeLine_of_stableClass, isStablyCausalIn_lightlikeLine_restrict, timelikeLine_dual_isTimeFunction_not_isStablyCausalIn) occurs only in StableClass.lean across lean-gx/GX and lean-gx/scaffold. The existing GX.BEE96StableTime and GX.IsStablyCausal are distinct names.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/StableClass.lean:124-126 (BEE96StableTimeIn), used at :168",
+      "what": "bbsrem_stablecausal assumes the full equivalence BEE96StableTimeIn K for members, but its proof uses only the forward half (stably causal => time function). The form follows DEC-270 ('the cited input is assumed only as BEE96StableTimeIn K'), and the hypothesis holds for the printed class by [BEE96], so this is not a faithfulness defect. It is still stronger than needed (kb/0007, weakest sufficient hypotheses).",
+      "fix": "Optional: add a variant that assumes only the forward half for members, and derive bbsrem_stablecausal from it. Alternatively, say in SCOPE that only the forward half is used."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/StableClass.lean:46-52 (Hypothesis checklist)",
+      "what": "Two rows use tags outside the contract's vocabulary (lean-causal kb/0006: ✓ carried / ⚠ weakened / ⚠ strengthened). The definition row is tagged '⚠ read' and the restriction row '⚠ generalised'. The restriction row means 'weakened' (the Lean assumes less: any open W). The interpose row says '✓ carried' although the field is weaker than DEC-270's wording. That is correct with respect to the paper, and the cell itself discloses it.",
+      "fix": "Retag the restriction row '⚠ weakened (every open W)'. Optionally add '(weaker than DEC-270's wording)' to the interpose row."
+    }
+  ]
+}

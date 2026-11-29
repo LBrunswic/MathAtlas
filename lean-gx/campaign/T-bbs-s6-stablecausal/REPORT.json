@@ -1,0 +1,124 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-stablecausal",
+  "files": [
+    "scaffold/GXScaffold/BBS/StableClass.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:stablecausal",
+      "tex_lines": [
+        2402,
+        2419
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.StableClass",
+        "GX.IsStablyCausalIn",
+        "GX.BEE96StableTimeIn",
+        "GX.isTimeFunction_of_rel_sub",
+        "GX.StableClass.isTimeFunction_of_dom",
+        "GX.bbsrem_stablecausal",
+        "GX.IsStablyCausalIn.isStablyCausal",
+        "GX.IsStablyCausalIn.isChronological",
+        "GX.timelikeLine_dual_isTimeFunction_not_isStablyCausalIn"
+      ],
+      "hypotheses": [
+        {
+          "paper": "g0 stably causal: a smooth chronological g' with g0 ≺ g' (l.2410-2412)",
+          "here": "carried",
+          "note": "in the reading of record DEC-270: IsStablyCausalIn 𝒦 g0, the witness a member of 𝒦, 𝒦.dom g0 g', IsChronological g'; g0 any Causality, not assumed in 𝒦"
+        },
+        {
+          "paper": "a smooth g with g0 ≺ g ≺ g' (l.2414-2415)",
+          "here": "carried",
+          "note": "the class field interpose (DEC-270), asked only when g' is a member (more inclusive)"
+        },
+        {
+          "paper": "causal curves for g0 are causal curves for g (l.2418)",
+          "here": "carried",
+          "note": "the class field dom_sub (DEC-272 (a)), inclusion of ≤ and ≪ on every open set"
+        },
+        {
+          "paper": "Theorem thm.stabletime for the smooth g (l.2416)",
+          "here": "strengthened",
+          "note": "BEE96StableTimeIn 𝒦 (DEC-270), asked of members only; a def, never an axiom; it assumes the full equivalence, of which only the forward half (stably causal ⇒ time function) is used by bbsrem_stablecausal (SCOPE (b))"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.2413-2418 argue only one direction of « Theorem thm.stabletime is still valid in this more general context »: stably causal ⇒ time function. That direction is proved in full under DEC-270 / DEC-272 (a) (GX.bbsrem_stablecausal). The converse, time function of g0 ⇒ g0 stably causal, is not argued, and it does not follow from the class axioms and the cited input. GX.timelikeLine_dual_isTimeFunction_not_isStablyCausalIn: the class {timelikeLine} satisfies BEE96StableTimeIn, yet the reversed time-like line has the time function -id and is not stably causal relative to it. This does not refute the paper, whose class is the smooth metrics (imprecise: an unargued half, recorded open).",
+        "The transfer of l.2416-2418 needs exactly the inclusion of the relations (« causal curves for g0 are causal curves for g »). Given that inclusion, continuity and openness are unchanged, map_le and map_lt compose, and DEC-270's fallback (« strictly increasing along causal curves ») is not needed. GX.isTimeFunction_of_rel_sub is stated for any two Causalities, with no class."
+      ],
+      "questions": [
+        "Is « still valid » (l.2413) an equivalence for g0, or only the direction argued? Reading taken: only the argued direction is claimed and the converse is recorded open (not marked). The auditor may judge that the ruled reading (DEC-270 / DEC-272 (a)) is the forward direction and mark it. With the converse included the row stays partial."
+      ]
+    },
+    {
+      "label": "bbslem:singstable",
+      "tex_lines": [
+        2422,
+        2445
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.Dominates.restrict",
+        "GX.IsChronological.restrict",
+        "GX.IsStablyCausal.restrict",
+        "GX.rel_sub_restrict",
+        "GX.StableClass.restrict",
+        "GX.StableClass.restrict_compat",
+        "GX.IsStablyCausalIn.restrict_of_compat",
+        "GX.IsStablyCausalIn.restrict",
+        "GX.isTimeFunction_restrict"
+      ],
+      "hypotheses": [
+        {
+          "paper": "the restriction to the regular part M* (l.2425)",
+          "here": "weakened",
+          "note": "every open W: every open W, through lean-causal (g.restrict W).toSubtype; W = A.regOpens is M*"
+        },
+        {
+          "paper": "the class of smooth metrics on M*",
+          "here": "weakened",
+          "note": "the class of M* is read (reading noted): the class form takes either the class of restrictions 𝒦.restrict W, with no further hypothesis, or any class 𝒦' on W into which restriction maps the members and the dominations whose upper side is a member (restrict_of_compat). The printed class on M* is of the second kind and is not built"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "Only the « only if » half of the first sentence (l.2430-2431, « obvious ») is proved. It holds relationally (DEC-259 (c)) and in the class reading, for every open W and not only for M*. The « if » half (l.2431-2444) and the « Therefore » sentence stay in T-bbs-s6-stable. GX.isTimeFunction_restrict (a time function restricts) is the trivial direction of the « Therefore » sentence, without the smooth clause. It is not claimed for the label."
+      ],
+      "questions": [
+        "Which class on M* does the lemma mean: all smooth metrics of M*, or the restrictions of the class on M? Reading taken: both forms are given. The class of restrictions needs no hypothesis. A general target class needs the compatibility (members restrict to members, dominations restrict to dominations), which the printed smooth class satisfies but which is not built."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.lineStableClass: on ℝ the class {timelikeLine}, whose domination is g' = timelikeLine, the inclusion of the relations and Dominates. Interposition is by g := g'. GX.bee96StableTimeIn_lineStableClass holds the input. GX.isStablyCausalIn_lightlikeLine shows that lightlikeLine, not a member, is stably causal in it. GX.exists_isTimeFunction_lightlikeLine_of_stableClass is the theorem's output on that instance.",
+    "GX.StableClass.restrict with GX.StableClass.restrict_compat is a Lean instance of the compatibility hypotheses of IsStablyCausalIn.restrict_of_compat. GX.isStablyCausalIn_lightlikeLine_restrict applies it on (0, ∞).",
+    "GX.timelikeLine_dual_isTimeFunction_not_isStablyCausalIn: the converse fails for this class and these axioms."
+  ],
+  "extra_decls": [
+    "GX.isTimeFunction_of_rel_sub",
+    "GX.Dominates.restrict",
+    "GX.IsChronological.restrict",
+    "GX.rel_sub_restrict",
+    "GX.isTimeFunction_restrict"
+  ],
+  "kb_proposals": [
+    "A time function transfers from g to g0 whenever the relations of g0 are included in those of g on every open set (GX.isTimeFunction_of_rel_sub): continuity and openness do not depend on the Causality, and map_le and map_lt compose at the same preimage V.",
+    "To restrict the relational Dominates to an open W, use mem_nhds_subtype to get a neighbourhood t of x in M. Apply Dominates to t ∩ W. Pull the resulting U back to Opens W, and use Causal.imageOpens_eq_inf to identify its image with U (GX.Dominates.restrict).",
+    "A class of restrictions StableClass.restrict must carry membership of the upper side in its domination: two Causalities on M can agree on W, so interposition otherwise loses the member."
+  ],
+  "notes": "Imports GX.BBS.StableCausality only, and passes lake env lean -DwarningAsError=true. lake build GXScaffold.BBS.StableClass succeeded and rebuilt nothing upstream. It graduates as GX/BBS/StableClass.lean with no change of content. Every proof is closed, with standard axioms only. Interposition is asked only when g' is a member, a weaker requirement than DEC-270's wording and so a more inclusive class (recorded in the hypothesis checklist). The master may record that as part of the delegated DEC row amending DEC-270. The kb/0001 convention (no subtype in a statement) is set aside for the restriction, as the route prescribes: lean-causal's toSubtype is the paper's « (M*, g0) » as a spacetime of its own (kb/0325). Audit AUDIT-1 (minor) addressed: checklist vocabulary set to ✓ carried / ⚠ weakened / ⚠ strengthened with readings noted in words; SCOPE (b) notes that BEE96StableTimeIn assumes the full equivalence while only its forward half is used. Both labels stay partial and unmarked: whether « still valid » means only the forward direction is a reading for the author."
+}
