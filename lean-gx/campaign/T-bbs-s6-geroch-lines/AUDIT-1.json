@@ -1,0 +1,46 @@
+{
+  "target": "T-bbs-s6-geroch-lines",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [],
+  "decls": [
+    {
+      "decl": "GX.SingularChartStructure.IsParticleStructure.isLindelof_sing_of_isCauchySurface",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "(i). Hypotheses [T2Space M], hA, hS : (A.adsParticleCausality hA).IsCauchySurface S, [SecondCountableTopology S]; conclusion IsLindelof A.sing. A direct application of GX.ComponentCount.isLindelof (T := A.sing): ComponentsNhd from exists_isOpen_inter_sing_subset, the Lindelöf components from isLindelof_connectedComponentIn, ∃! from existsUnique_mem_component_inter hS. Signatures checked with #check: they match exactly. [ConnectedSpace M] is dropped (a weakening, disclosed in the checklist). The Cauchy hypothesis is lean-causal's IsCauchySurface only, the last clause of IsCauchySurfaceFor, so it is weaker than the BBS definition of record: the theorem is more general than the target."
+    },
+    {
+      "decl": "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_of_isCauchySurface",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "(ii). Hypotheses as the target states ([T2Space M], [ConnectedSpace M], hA, hS, [SecondCountableTopology S]); composes (i) with GX.BBS.GerochSing's secondCountableTopology_of_isLindelof_sing, whose signature ([T2Space M] [ConnectedSpace M], hA, IsLindelof A.sing) was checked. Bold decl name in the module docstring is not a label mark: tools/ledger.py's mark regex requires a prefix:label form."
+    },
+    {
+      "decl": "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_iff_of_isCauchySurface",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "(iii). No countability is asked of S. Both directions are genuine: mp is the subspace instance (infer_instance from SecondCountableTopology M), and mpr takes h : SecondCountableTopology S as a local instance and applies (ii). Neither side is assumed in the hypotheses."
+    },
+    {
+      "decl": "GX.isPreconnected_adsStaticDomainOf / GX.isPreconnected_adsStaticSubdomain / GX.connectedSpace_adsStaticBase",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Helpers. isPreconnected_adsStaticDomainOf: for continuous f > 0, {|θ| < f(Y)} is preconnected, via isPreconnected_of_forall from mk 0 0 using the slice range ∪ the vertical segment s ↦ mk (s·θ) y. The statement is correct and the hypotheses are minimal. isPreconnected_adsStaticSubdomain: adsStaticSubdomain is by definition adsStaticDomainOf adsCapPole _, and positivity of adsCapPole is proved. connectedSpace_adsStaticBase: AdsStaticBase is the subtype of adsNestedOpens adsStaticDomain adsStaticSubdomain, whose image under val is adsStaticSubdomain (proved by ext), which is non-empty and preconnected, then IsInducing.isPreconnected_image and Subtype.connectedSpace. Sound; standard axioms."
+    }
+  ],
+  "instances": {
+    "adsStaticBase_geroch_lines_instance": "Checked. It covers every hypothesis of (i)–(iii) as a Lean term on AdsStaticBase: IsParticleStructure via restrictOpens twice, T2, ConnectedSpace, the slice a lean-causal Cauchy surface of adsParticleCausality, and the slice second countable. It also gives the three conclusions. sing = ∅ is stated in the term. The identification of the Causality is honest. adsStatic_isCauchyEmbeddingFor.2.1 is adsStaticBaseStructure.IsCauchySurfaceFor adsStaticBaseCausality adsStaticBaseSlice (the second argument of IsCauchyEmbeddingFor, CauchyEmbedding.lean l.549). Its first clause is adsStaticBaseCausality.toPrecausality = adsStaticBaseStructure.precausality, and adsParticleCausality_toPrecausality is rfl to the same precausality (ParticleStructure.lean l.268). causality_eq_of_toPrecausality_eq (CauchySurface.lean l.121, structure eta on Causality) gives equality. The last clause (.2.2.2.2.2) is C.IsCauchySurface S, transported along the equality. So the hypotheses are jointly satisfiable and not vacuous.",
+    "geroch_lines_conclusion_instance": "Carries only conclusion (ii) at e(𝔢(L)) with non-empty sing, read off exists_isParticleStructure_geroch_sing (checked); the Cauchy hypothesis is not instantiated, disclosed in the docstring and in SCOPE (a).",
+    "gap_judgement": "Acceptable. The theorem's hypotheses are shown satisfiable (sing = ∅ instance), so the statement is not vacuous. The lines enter only through LineInextensible's three facts, which are proved for every Hausdorff particle structure. The missing instance with a singular point and a Cauchy surface of record is an open existence question in the theory (T-bbs-s6-gh-particle, N34 § 3), not a defect of this statement, and it is disclosed in SCOPE (a) and the REPORT notes. Once such a space exists, the theorem applies to it with no change."
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/GerochLines.lean` rc 0, no output. The file sets no set_option or linter option. The only occurrence of 'sorry' is the word in the docstring (l.12). #print axioms gives [propext, Classical.choice, Quot.sound] for the three main theorems, both instances, connectedSpace_adsStaticBase and isPreconnected_adsStaticSubdomain. Name clashes: built GXScaffold.Lorentz.CauchyComponents (its olean was missing; no other lake build was running). The body of GerochLines then elaborated with -DwarningAsError=true after `import GX`, `import GXScaffold.Lorentz.CauchyComponents` and `import GXScaffold`, with rc 0. `lake env lean -DwarningAsError=true scaffold/GXScaffold.lean` gives rc 0. A grep of GX/ and scaffold/ finds the new names only in this file. scripts/causal_import_gate.py: ok (DEC-33). No declaration is named not_…. The probes, written under the campaign directory, were deleted."
+  },
+  "scope": "Within the dispatch. `git status --short` shows the closer's paths: lean-gx/scaffold/GXScaffold.lean (+1 line, `import GXScaffold.Lorentz.GerochLines`), lean-gx/scaffold/GXScaffold/Lorentz/GerochLines.lean (new), and lean-gx/campaign/T-bbs-s6-geroch-lines/. Lorentz/CauchyComponents.lean belongs to the concurrent closer. roadmap/roadmap.toml (status ready→active for the two targets) and papers/*/certificate/restat* were already dirty before this run (the restate loop and the orchestrator), and the restatements.toml mtime is 2026-11-25. None is attributable to this closer.",
+  "docstring_contract": "Present and true: title; a `>` block, the N34 § 1 assembly, honestly tagged [r] (research target, no paper sentence to quote); Hypothesis checklist (✓ / ⚠ weakened for ConnectedSpace in (i)), all entries verified; SCOPE (disclosed) (a) no instance with a non-empty singular set and a Cauchy surface, (b) M connected; Provenance line. No label mark, as required for a research target with no ledger label.",
+  "findings": []
+}
