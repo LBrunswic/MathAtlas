@@ -4637,3 +4637,141 @@ dependency, is strict. The target is made ready unchanged.
 - § 2: `GerochSing.lean` compiled. It would be refuted by a connected particle structure with a
   disconnected regular part, which contradicts `hasBasis_isConnected_reg`.
 - § 3: as N30 § 6.
+
+## N32 (2026-12-04) — after `LineProperTime`, `GerochSing` and `HSIsotropicTotal`: the line development at κ = −1 split into an atlas and a chronal clause, both ready; the components of a particle structure; the isotropic foliations at a degree-2 space-like point as the last § 5 input before the cited ones
+
+*The planner's entry, for roadmap targets T-bbs-s6-line-atlas, T-bbs-s6-line-chronal and
+T-bbs-s6-particle-components (new, ready), T-bbs-ds-isotropic-spacelike (new, planned),
+T-bbs-s6-line-inextensible, T-bbs-s6-geroch-lines, T-bbs-s6-countable-cofinality and
+T-bbs-s45-hs-classification (refined). **[l]** is a verbatim quote of a strict declaration or
+docstring of lean-gx or lean-causal at the hub's `HEAD` (068dd48c), or of the paper, with its
+file and line. **[r]** is the planner's reasoning, checked against the declarations it names but
+not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** N31 § 1 left one check open: how `adsParticleCausality`'s `lt` reads a time-like curve
+  through line points. It is done. The line clause asks only that the developed values of the
+  line be `KLt`-related, and those values are `(cos θ, sin θ e_p)`. So a segment of the line,
+  parametrised by `θ`, is a chronal curve. T-bbs-s6-line-inextensible splits into the atlas
+  (`LineAtlas.lean`) and the chronal clause (`LineChronal.lean`). Both are ready and share no
+  definition. The assembly stays planned on them **[r]**.
+- **§ 2.** The first two steps of N31 § 2's route for the chain union do not use the lines. A
+  particle structure is locally connected. The Cauchy property and the Causality of record pass
+  to a clopen component. Both are ready in `ParticleComponents.lean` **[r]**.
+- **§ 3.** On the § 4–5 front, one piece is neither built nor a DEC-215 cited input: the
+  extension of the isotropic foliations at space-like singular points of degree 2
+  (l.2027–2028). It is a planned target, owner planner. Its route is not yet read against the HS
+  model.
+- No reading arises. `θ⁻¹` and the extended leaf relation are definitional choices (DEC-213). The
+  restriction of a Cauchy surface to a clopen set is classical. OQ-175 is left to the author.
+
+### 1. The chronal clause and the atlas
+
+**[l]** `lean-gx/GX/BBS/TimelikeCausality.lean` l.841–842: « def adsTimelikeCausality (hA : A.HasTimelikeLines) : Causal.Causality M :=
+  curveCausality (A.IsCurve (KLe (-1))) (A.IsCurve (KLt (-1))) A.isCurve_const »
+
+**[l]** `lean-gx/GX/BBS/FutPast.lean` l.426, the second disjunct of `IsDevVal`:
+« (y ∈ (Δ.liftedSusp.kSuspStructure κ).sing ∧ q = C.lineVal κ y) »
+
+**[l]** `lean-gx/GX/BBS/SingularCausality.lean` l.323–325: « /-- **FutPast's time-like curves are ETT chronal curves.** -/
+theorem IsCurve.curveOn_lt {γ : ℝ → M} (h : A.IsCurve (KLt κ) γ) {W : TopologicalSpace.Opens M}
+    (hW : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ W) : Causal.CurveOn A.precausality.lt W γ 0 1 := »
+
+**[l]** `lean-gx/GX/BBS/Achronal.lean` l.404–405: « time-like `L` (`Q(p) < 0`), the vertex `x` and `[p̄, 1]` are two distinct points of the singular
+line joined by a time-like curve of the model along the line (DEC-255 (b)) »
+
+**[l]** `lean-gx/GX/BBS/LineProperTime.lean` l.677–678: « ∃ k : ℝ, ∀ᶠ y in 𝓝 x, y ∈ (Δ.liftedSusp.kSuspStructure (-1)).sing →
+      ψ y ∈ (Δ'.liftedSusp.kSuspStructure (-1)).sing ∧ C'.lineCoord (ψ y) = C.lineCoord y + k »
+
+**[r]** *The chronal clause.* The `lt` of `adsTimelikeCausality` is the precausality's
+`TransGen (CurveJoin (A.IsCurve (KLt (−1))) U)` (`adsTimelikeCausality_toPrecausality`, `rfl`).
+`adsParticleCausality` is the same Causality. A curve that runs along the line has every point
+singular, so only the line clause applies. At a line point the developed value is `lineVal` and
+nothing else, since the chart disjunct of `IsDevVal` needs a regular point. `LineProperTime`
+gives `lineVal (singLine L s) = (cos θ_p(s), sin θ_p(s) e_p)` with `e_p` future unit time-like. So
+the clause reduces to one fact in `ℝ^{1,2}`: for `0 < b − a < π`,
+`KLt (−1) (cos a, sin a e) (cos b, sin b e)`. The polar term is `cos(b − a) > −1`, and the tangent
+part is `sin(b − a) · (−sin a, cos a e)`, future time-like. The line clause is local, so the bound
+`b − a < π` only shrinks the window. `isCurve_of_model` carries the model curve into `M`, and
+`IsCurve.curveOn_lt` makes it an ETT chronal curve over `[0, 1]`. An affine change of parameter
+gives `[a, b]`. The parametrisation `s` with `θ ∘ s = id` is a hypothesis of the lemma, so that
+`LineChronal.lean` and `LineAtlas.lean` define nothing in common.
+
+*The atlas.* This is N31 § 1's construction, unchanged: one vertex reading per singular point,
+with `τ = lineCoord ∘ φ_x` and `σ = φ_x⁻¹ ∘ singLine ∘ θ⁻¹`. `J_x` is open because `singLine` is
+continuous and `θ` is an open embedding. The field `trans` is `exists_lineCoord_add`, applied to
+`φ_x⁻¹ ; φ_y` at `φ_x z` and pulled back along `φ_x`. `Causal.LineDevelopment` is at lean-gx's
+`Causal` pin, and GX/BBS modules already import strict `Causal.*` modules
+(`RestrictCauchy.lean`, `TimelikeCausality.lean`), so no bridge is needed.
+
+*The assembly* (T-bbs-s6-line-inextensible, planned on both): `exists_chronal_line` on
+`S = A.sing` gives `hσ` from the chronal lemma at `s = θ⁻¹`. The Cauchy clause follows
+`existsUnique_mem_component_inter`. The discreteness of `A.sing ∩ S` uses the development's
+`local_onto` directly, as lean-causal's `countable_sing_inter` does through
+`exists_line_development`.
+
+### 2. The components of a particle structure
+
+**[l]** `lean-causal/Causal/Cauchy.lean` l.73–74: « def IsCauchySurfaceOn (W : Opens M) (S : Set M) : Prop :=
+  ∀ (I : Set ℝ) (c : ℝ → M), C.Inextensible W I c → ∃! x, x ∈ c '' I ∩ S »
+
+**[l]** `lean-gx/GX/BBS/RestrictCauchy.lean` l.129–130: « theorem isCauchySurface_restrict_toSubtype_iff (T : Set U) :
+    (C.restrict U).toSubtype.IsCauchySurface T ↔ C.IsCauchySurfaceOn U (Subtype.val '' T) := by »
+
+**[r]** *Local connectedness.* At a regular point a chart lands in `kModel (−1) 2`, which is locally
+path connected. `GerochRegular`'s `locPathConnectedSpace_of_isLocalHomeomorph_surjective` gives
+this along `adsCoverNormed`. At a singular point, `hasBasis_isConnected_reg` gives open
+neighbourhoods `V` with `V ∖ A.sing` connected. `A.sing` has empty interior
+(`IsParticleStructure.interior_sing_eq_empty`), so `V ∖ A.sing` is dense in `V`, and `V` is
+connected. Components are therefore open, hence clopen.
+
+*Clopen restriction.* Let `K` be clopen and `c` a curve with values in `K`. An extension of `c` in
+`M` is continuous on an interval and meets `K`, so it stays in `K`. Hence `c` is inextensible in
+`K` iff it is inextensible in `⊤`. So `C.IsCauchySurface S` gives `C.IsCauchySurfaceOn K (S ∩ K)`,
+and the transport above reads it in the subtype. The Causality of record of
+`A.restrictOpens U` is `(adsParticleCausality.restrict U).toSubtype` for every open `U`: the two
+have the same `toPrecausality` (`toPrecausality_restrict_toSubtype`), and the rest of a Causality
+is propositional. What stays in T-bbs-s6-countable-cofinality is the step « `K` meets `ι(i(S))` »,
+which uses the second countability of `K`, together with the count and the assembly.
+
+### 3. The isotropic foliations at a degree-2 space-like point
+
+**[l]** `papers/bbs/legacy/labeled/colI_v1.tex` l.2027–2028: « Since we assume that $\Sigma$ is causal, space-like singularities
+have degree $2$, and these foliations extend continuously on sigularities (but not differentially) as regular oriented foliations. »
+
+**[l]** `lean-gx/GX/BBS/HSIsotropicFoliation.lean` l.69: « * **(b) Not here.** The extension at degree-2 space-like singular points (l.2027–2028), the »
+
+**[r]** In `𝔢(L)` the segments `𝔢(v)` through `p̄` are given by the cone charts (`suspChart`,
+`suspSeg`). The gluing boost of a degree-2 space-like point fixes `p` and preserves both
+isotropic foliations of `dS²`. So the expected picture is two `ε`-segments at `p̄` for each `ε`,
+one future and one past, joined into one leaf. Two things are not yet read against the strict
+declarations: which points of a degree-2 space-like `L` are `ε`-isotropic, and whether a
+foliation chart at `p̄` has a route. The target is therefore planned, owner planner. After it,
+every remaining input of `bbscor:de_sitter_region_homeomorphic` and `bbscor:Lclosed` is a DEC-215
+cited input: Poincaré–Hopf, Poincaré–Bendixson and the classification of surfaces. The orbit
+package `orbit-surface-topology` that DEC-215 names does not exist yet.
+
+### 4. What remains, with its blockers
+
+- `bbsprop:extension1` unconditional for DEC-279's class: `LineAtlas.lean`, `LineChronal.lean`
+  and `ParticleComponents.lean` (ready, independent). Then T-bbs-s6-line-inextensible (the
+  assembly), T-bbs-s6-geroch-lines and T-bbs-s6-countable-cofinality (planned, each on the one
+  before).
+- `bbscor:Lclosed`, `bbscor:de_sitter_region_homeomorphic`: T-bbs-ds-isotropic-spacelike
+  (planned), then the DEC-215 cited inputs in an orbit package not yet created.
+- `bbsprop:extension2`, `bbsrem:uniqueness_maximal_globally_hyperbolic`, `bbscor:splitting`,
+  `bbsprop:ghtime`, the § 3.7 lines and the § 6 push-up and closure lemma are unchanged since N31
+  § 4 and their own targets' evidence.
+- OQ-175 is left to the author.
+
+### 5. What would settle this entry
+
+- § 1: `LineChronal.lean` and `LineAtlas.lean` compiled. § 1 would be refuted by a pair
+  `a < b` close together on a time-like line of `e(𝔢(L))` whose developed values are not
+  `KLt`-related. That would contradict `0 < sin(b − a)` for `0 < b − a < π`.
+- § 2: `ParticleComponents.lean` compiled. § 2 would be refuted by a particle structure that is not
+  locally connected at a line point, or by an inextensible curve of a clopen `K` that extends in
+  `M`.
+- § 3: the closer's reading of the degree-2 space-like link, and a foliation chart at `p̄`, or a
+  disclosed reason why only (i)–(ii) hold.

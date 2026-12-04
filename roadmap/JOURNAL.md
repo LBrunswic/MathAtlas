@@ -1980,3 +1980,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 4562457f c58ede59 9c3654d2 c474257d (ledgers)
 - wall time: 17:20–18:10; agents in parallel: 3
 - next: the planner (T-bbs-s6-line-inextensible: the translation atlas and exists_chronal_line; then geroch-lines and countable-cofinality)
+
+## 2026-12-04 18:20 · plan (BBS, twenty-fifth)
+- planner: ready T-bbs-s6-line-chronal (a segment of a time-like singular line parametrised by proper time is a chronal curve of the § 6 Causalities), T-bbs-s6-line-atlas (the translation atlas of A.sing for lean-causal's line development), T-bbs-s6-particle-components (particle structures locally connected; Cauchy surfaces restrict to clopen components); line-inextensible split (the assembly), geroch-lines and countable-cofinality refined; new planned T-bbs-ds-isotropic-spacelike (owner planner: the foliation at degree-2 space-like points, no route yet); NOTES N32
+- no delegated ruling; the planner's claim that GX/BBS may import Causal.LineDevelopment directly is to be checked against the DEC-33 gate by the closer (a GX/Lorentz bridge otherwise)
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-line-chronal, T-bbs-s6-line-atlas, T-bbs-s6-particle-components
