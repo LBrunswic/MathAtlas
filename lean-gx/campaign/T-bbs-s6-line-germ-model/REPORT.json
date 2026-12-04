@@ -1,0 +1,57 @@
+{
+  "target": "T-bbs-s6-line-germ-model",
+  "package": "lean-gx",
+  "files": ["scaffold/GXScaffold/BBS/LineGermModel.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.GammaLinkCircle.DevData.exists_lineGerm_model",
+    "GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp_singLine",
+    "GX.map_scale_singLine",
+    "GX.singLine_mul_of_pos",
+    "GX.singLine_mul_of_neg",
+    "GX.lineTheta_eq_of_eq_at",
+    "GX.SingularChartStructure.IsParticleStructure.eventuallyEq_of_mem_closure",
+    "GX.GammaLinkCircle.DevData.centrePH_singLine_small",
+    "GX.GammaLinkCircle.DevData.exists_centrePH_eq_singLine_small",
+    "GX.lineGerm_model_flip",
+    "GX.vertex_germ_scaledSusp_singLine_changeOfLift"
+  ],
+  "status": "closed",
+  "statement": {
+    "main": "GX.GammaLinkCircle.DevData.exists_lineGerm_model: kappa = -1, Q(p2) < 0; Psi0 an IsIso of the kappa-structures of e(e(L1)), e(e(L2)); S a preconnected subset of R with 0 in closure S (a one-sided interval ending at 0 is the case of the title; 0 in S allowed); singLine L1 s in Psi0.source for s in S; Psi0 (singLine L1 s) -> singLine L2 0 along nhdsWithin S 0. Conclusion: an IsIso F with singLine L1 0 in F.source, F (singLine L1 0) = singLine L2 0, and delta > 0 with singLine L1 s in F.source and F =ᶠ[𝓝 (singLine L1 s)] Psi0 for every s in S with |s| < delta.",
+    "line_lemma": "GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp_singLine (every kappa, Q(p') < 0): the data (f, rho) of vertex_germ_eq_scaledSusp together with c != 0, c^2 Q(p') = Q(p), rho(north) = rho(south) = |c|, and for EVERY s: Phi (singLine L s) = singLine L' (c s) and lineTheta p' (c s) = lineTheta p s, Phi = scaleHomeo rho ≫ suspCongr f."
+  },
+  "hypotheses": [
+    {"target": "L1, L2 time-like", "here": "weakened", "note": "only Q(p2) < 0 is carried; Q(p1) < 0 follows from c^2 Q(p2) = Q(p1) at the centred vertex germ"},
+    {"target": "a one-sided interval ending at 0", "here": "generalised", "note": "any preconnected S with 0 in its closure"},
+    {"target": "kappa = -1", "here": "as stated for the main theorem; the line lemma (a) holds for every kappa"}
+  ],
+  "instances": [
+    "GX.lineGerm_model_flip: the flip germ e(e(L)) -> e(e(L^-)) of the time-like line of GX.flip_lineTheta, restricted to the complement of the vertex (so the vertex is NOT in Psi0's source), S = Ioo (-1) 0; every hypothesis of exists_lineGerm_model is proved and the conclusion returned.",
+    "GX.vertex_germ_scaledSusp_singLine_changeOfLift (every kappa): the change-of-lift germ of a time-like line (exists_timelike_line_futpast, exists_vertexGerm_not_eventually_eq_map) satisfies the line lemma with |c| = 1, rho = 1 at both poles, and rho != 1 somewhere."
+  ],
+  "findings": [
+    "N38 § 4 is confirmed in Lean: the radial factor of the global rescaled suspension at both poles is |c| (vertex_germ_eq_scaledSusp_singLine), with c^2 Q(p') = Q(p); it equals 1 exactly when Q(p') = Q(p). The advice of lean-gx/campaign/T-bbs-vertex-germ-suspension/AUDIT-1.json (« the radial factor equals 1 on the singular rays ») holds only in that case; the instance changeOfLift shows rho = 1 at the poles with rho != 1 elsewhere. This is a remark on a campaign note, not on the paper.",
+    "The route needs no line shift: F vertex = vertex is obtained by uniqueness of limits in the Hausdorff e(e(L2)), as N38 § 4 proposes.",
+    "The time-likeness of L1 is a consequence, not a hypothesis (Q(p1) = c^2 Q(p2))."
+  ],
+  "questions": [
+    "« agrees near those line points »: read as F =ᶠ Psi0 near every line point singLine L1 s, s in S, |s| < delta, for some delta > 0 (F's source is cut out by the two centrings, so far points of the segment need not lie in it). The germ at the vertex is what A3 at line points consumes."
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.IsParticleStructure.eventuallyEq_of_mem_closure (identity principle at any point, regular or singular, of a particle structure: two isomorphisms defined at x agreeing near points accumulating at x agree near x)",
+    "GX.map_scale_singLine (a map [σ, r] ↦ [f σ, ρ(σ) r] keeping the line near the vertex keeps it everywhere, ρ = |c| at the poles)",
+    "GX.lineTheta_eq_of_eq_at",
+    "GX.GammaLinkCircle.DevData.centrePH_singLine_small, GX.GammaLinkCircle.DevData.exists_centrePH_eq_singLine_small (centrings at proper time below π/4, both directions)"
+  ],
+  "kb_proposals": [
+    "The line germ at a line point of e(e(L)) at kappa = -1 is GX.GammaLinkCircle.DevData.exists_lineGerm_model (scaffold BBS/LineGermModel): from an isomorphism along a segment ending at the vertex with values tending to the vertex, an isomorphism defined at the vertex and fixing it, agreeing near the segment.",
+    "The global rescaled suspension of a vertex germ keeps the whole singular line with factor |c| at the poles: GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp_singLine; state from vertex_germ_eq_scaledSusp, since exists_global_iso_of_vertex_germ hides ρ.",
+    "Identity principle at a singular or regular point of a particle structure in one call: GX.SingularChartStructure.IsParticleStructure.eventuallyEq_of_mem_closure; along a segment of the line use IsPreconnected.subset_of_closure_inter_subset on singLine '' T with it.",
+    "To put line points in the source or target of centrePH (-1) c without the 2π wrap, keep all proper times below π/4 in absolute value: centrePH_singLine_small and exists_centrePH_eq_singLine_small."
+  ],
+  "notes": "Builds with -DwarningAsError=true, sets no option, imports strict GX modules only (GX.BBS.{VertexGermSuspension,LineProperTime,LineAtlas,RegConnected,Coincide,ParticleComponents,GerochSing}, GX.Lorentz.GermExtRegular); causal_import_gate ok. Name clash check: elaborated after `import GX` and through the whole scaffold root (lake env lean scaffold/GXScaffold.lean), both clean. The roadmap title names lean-gx/GX/BBS/LineGermModel.lean; the dispatch put the file in the scaffold, where it is ready to graduate by git mv."
+}
