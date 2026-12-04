@@ -2096,3 +2096,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-line-germ-model, T-bbs-s6-line-static-homeo, T-bbs-cauchy-slabs (lean-gx cap 3)
+
+## 2026-12-05 01:40 · wave of 3 · T-bbs-cauchy-slabs, T-bbs-s6-line-germ-model, T-bbs-s6-line-static-homeo
+- T-bbs-cauchy-slabs: both slabs compact for every Cauchy surface, model-free; NoCorrCausal from per-member inputs; audit clean
+- T-bbs-s6-line-germ-model: an isomorphism along a line segment approaching the vertex extends to the vertex; the line lemma (radial factor |c| at the poles); identity principle at singular points; audit minor (a checklist row fixed by the master)
+- T-bbs-s6-line-static-homeo: a ball about a line point ≃ₜ a neighbourhood of (0, apex) in ℝ × H_α; period = cone angle, ψ injective; audit minor (the cos θ ≥ 0 clause is removable by shrinking ε₀; optional, left for line-time)
+- lean-gx: 222 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: e0c0e487 2381a15a ce3e41ef ef8396f7 (ledgers last)
+- wall time: 00:45–01:40; agents in parallel: 3
+- next: T-bbs-ads-static-domain-causal (ready); germ-ext-line and line-time now unblocked (planner or direct)
