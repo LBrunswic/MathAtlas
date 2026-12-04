@@ -2592,3 +2592,159 @@ ready on T-bbs-s6-restrict.
 - § 2: `AdSDomainGeodesic.lean`.
 - § 3: the push-up for the § 6 class, or a counterexample.
 - § 4: the connectedness of the regular part of small neighbourhoods of a singular point.
+
+## N19 (2026-12-04) — after `CTCSingular`, `RestrictOpen` and `AdSDomainGeodesic`: the push-up of `bbscor:bordgh` is a carried hypothesis that lean-causal already names; the domain clause of `bbscor:bordgh` in a one-sided form; the connectedness of the regular part near a line point from `isConnected_suspCone_ball`; step (a) of `bbslem:coincide` by a determinant
+
+*The planner's entry, for roadmap targets T-bbs-s6-bordgh (made ready), T-bbs-s6-regconnected and
+T-bbs-s6-surface-rigidity (new, ready), T-bbs-s6-pushup (new, planned), and the refinement of
+T-bbs-s6-coincide. **[l]** is a verbatim quote of a strict declaration or docstring of lean-causal
+or lean-gx at the hub's `HEAD` (6de176b2), with its file. **[p]** is a verbatim quote of
+`papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning, checked against the
+declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** Step 5 of N18 § 3 (the push-up `u ≪ y ≤ x ⇒ u ≪ x`) is not an axiom of `Causality`,
+  but lean-causal names it (`PushUp`, `LocallyPushUp`) and reduces it to local push-up on a cover
+  under causal arc-connectedness, which every chain Causality of a singular κ-structure has.
+  `bbscor:bordgh` is therefore closable now with `D.LocallyPushUp` carried, as DEC-274 (a)
+  carries causality for `bbslem:causalconvex` **[r]**. Whether the § 6 class has it is T-bbs-s6-pushup.
+- **§ 2.** The printed equality `i(M) = I⁻(S⁺) ∩ I⁺(S⁻)` is read as one inclusion that always
+  holds and two one-sided inclusions; the equality follows when every point of `i(M)` has a future
+  and a past leaving `i(M)` **[r]**.
+- **§ 3.** Near a singular-line point read at the vertex, `ball ε ∖ sing` is
+  `suspCone (poles)ᶜ ∩ ball ε`, connected by a declaration already in FutPastLine **[r]**.
+- **§ 4.** An element of `G_κ` fixing a space-like `C¹` surface piece is `1` at every `κ`, by a
+  determinant argument, with no use of time orientation **[r]**.
+
+### 1. The push-up step of `bbscor:bordgh`
+
+**[l]** `lean-causal/Causal/Properties.lean`, docstring of `PushUp`: « `defi:pushup`. "`M` has the
+*push-up property* if for every open subset `U` of `M` and every `x ∈ U`,
+`J^±_U(I^±_U(x)) ⊂ I^±_U(x)` and `I^±_U(J^±_U(x)) ⊂ I^±_U(x)`." »
+
+**[l]** `lean-causal/Causal/ArcConnected.lean`, docstring of `lt_of_lt_of_le_of_cover`:
+« `lem:pushup_local`, the one-step claim followed by concatenation, for the first form of
+push-up: `y ≪ z` and `z ≤ x` imply `y ≪ x`. »
+
+**[l]** `lean-causal/Causal/LocateExtension.lean`, docstring of `CausallyArcConnected.mem_Zplus_iff`:
+« `rem:absolutely_minimal_topological_spacetime` without separation, under causal
+arc-connectedness: `p ∈ Z⁺(M)` iff `I⁺(p) ≠ ∅`. »
+
+**[l]** `lean-causal/Causal/CurvesExtendSecondCountable.lean`, docstring of
+`IsCauchySurfaceOn.mem_Jplus_union_Jminus`: « **A Cauchy surface splits its open set**, on a T1,
+second countable space: every point of `W` is in `J⁺(S, W) ∪ J⁻(S, W)`. »
+
+**[l]** `lean-gx/GX/BBS/CauchyConvex.lean`, docstring of `causallyArcConnected`: « **The chain
+Causality of a singular κ-structure is causally arc-connected** »
+
+**The covering step [r].** Let `U = range i`, `x ∈ ∂U`. Then `x ∉ U` (`U` open).
+1. `D.IsCauchySurface (i '' S)` is the last conjunct of the third clause of
+   `IsCauchyEmbeddingFor`. By `mem_Jplus_union_Jminus` at `W = ⊤`, some `y ∈ i(S)` has
+   `y ≤ x` or `x ≤ y`. Since `y ∈ U`, `y ≠ x`.
+2. Say `y ≤ x`. If `I⁻(y) ≠ ∅`, then `y ∈ Z⁻` (`mem_Zminus_iff`), and `U` being a neighbourhood
+   of `y` gives `u ∈ U` with `u ≪ y`.
+3. With `D.LocallyPushUp`, `lt_of_lt_of_le_of_cover` (the cover: the push-up neighbourhoods; the
+   arc-connectedness: `causallyArcConnected`) gives `u ≪ x`, so `x ∈ S⁺`. The case `x ≤ y` is the
+   dual (`dual_locallyPushUp`, `dual_causallyArcConnectedOn`).
+
+So the hypotheses of record are `D.LocallyPushUp` and `i '' S ⊆ D.Zminus ∩ D.Zplus`. Both hold at
+the slab of T-bbs-s6-restrict, whose target causality is Minkowski's (`sheetCausality_eq_minkowski`,
+`minkowski_pushUp`, `PushUp.locallyPushUp`). The other steps of N18 § 3 need neither.
+
+**Is `LocallyPushUp` true for the § 6 class? [r]** Nothing in the library refutes it, and the
+template that proved `e0_pushUp` for the BTZ model 𝔼₀ (`pushUpOn_of_chartIso`, GX.BTZ.LocalModel)
+applies chart by chart. Two steps are not stated: push-up in a regular chart onto a piece of
+`X_{−1}` (convexity of the piece matters), and push-up at a time-like line point. That is
+T-bbs-s6-pushup; `bbscor:bordgh` closes relative to it.
+
+### 2. The domain clause
+
+**[p]** l.2637–2639: « The boundary of the image of a Cauchy embedding $i: M \to M'$
+is the union of two closed edgeless achronal subsets $S^+$, $S^-$ of $M'$,
+and $i(M)$ is the intersection between the past of $S^+$ and the future of $S^-$. »
+
+**[p]** l.2642: « Each of $S^+$, $S^-$ might be empty, and is not necessarily connected. »
+
+**[r]** Write `I^∓` for the chronological past and future of a set (lean-causal's `Iminus`, `Iplus`).
+- *Always.* `I⁻(S⁺) ∩ I⁺(S⁻) ⊆ U`. If `x ≪ s⁺` and `s⁻ ≪ x` with `s^± ∈ closure U`, the open
+  sets `I⁺(x)` and `I⁻(x)` meet `U`, and causal convexity (`causallyConvexIn_range`) puts `x` in `U`.
+- *One-sided.* `U ∩ I⁻(Uᶜ) ⊆ I⁻(S⁺)`. Let `u ≪ z` with `u ∈ U` and `z ∉ U`. A chronal curve
+  from `u` to `z` (arc-connectedness) has a first point `b ∉ U`. Then `b ∈ ∂U`, and `u ≪ b`
+  (lean-causal's `ChronalCurveOn.exists_firstExit` pattern), so `b ∈ S⁺` and `u ≪ b`. The past
+  form is dual.
+- *The printed equality* follows for a `U` every point of which has its chronological future and
+  past leaving `U`.
+- When `S⁺ = ∅`, the one-sided inclusion says that no chronological future leaves `U`. This is the
+  case l.2642 allows, and the printed equality would then make `U` empty. Reading « the past of »
+  as `I⁻` (not `J⁻`) is the choice under which `U` open is consistent.
+- Recommended reading (DEC-213 generalisation; for the master to record): the three inclusions
+  are the statement of record, and the printed equality is a corollary under its hypothesis.
+
+### 3. The regular part near a line point
+
+**[l]** `lean-gx/GX/BBS/FutPast.lean`: `theorem sing_eq (κ : ℝ) : (Δ.liftedSusp.kSuspStructure κ).sing =
+    Susp.O ∪ Susp.mk '' (BiSusp.poles L ×ˢ univ) := rfl`
+
+**[l]** `lean-gx/GX/BBS/FutPastLine.lean`: `theorem isConnected_suspCone_ball {H : Set S} (hH : IsConnected H) {ε : ℝ≥0} (hε : 0 < ε) :
+    IsConnected (suspCone H ∩ Susp.ball ε : Set (Susp S))`
+
+**[l]** `lean-gx/GX/Singular/Suspension.lean`: `theorem exists_ball_subset_of_isOpen {t : Set (Susp S)} (ht : IsOpen t) {x : Susp S}
+    (hx : x ∈ O) (hxt : x ∈ t) : ∃ ε > 0, ball ε ⊆ t`
+
+**[r]**
+- `Susp.ball ε ∖ sing = suspCone (poles)ᶜ ∩ Susp.ball ε`: the vertex and the rays over the
+  poles are removed.
+- `(poles)ᶜ` is the image of `L × (0, π)` under `BiSusp.mk`, so it is connected because `L` is a
+  circle (`IsCircle L := Nonempty (L ≃ₜ Circle)`, RP1Circles).
+- The balls form a basis at the vertex (`exists_ball_subset_of_isOpen`, no compactness).
+- `IsIso`'s first clause (SingularAdS: `∀ x ∈ φ.source, φ x ∈ B.sing ↔ x ∈ A.sing`) carries
+  the singular set back through `φ`.
+
+So every point read at the vertex of some `e(𝔢(L))` has arbitrarily small open neighbourhoods
+whose regular part is connected and non-empty. This holds for every link type and every `κ`.
+`IsParticleStructure` supplies such a reading at every singular point. That settles N18 § 4.
+
+### 4. Step (a) of `bbslem:coincide`
+
+**[p]** l.2605–2608: « If $x'$, $y'$ are points in $M'$ sufficiently near to $S'$, say, in the
+future of $S'$, then they are equal if and only if the intersections $I^-(x') \cap S'$ and
+$I^-(y') \cap S'$ are equal. Apply this observation to $i_1(x)$, $i_2(x)$ for $x$ near $S$: we
+obtain that $i_1$, $i_2$ coincide in a neighborhood of $S$. »
+
+**[l]** `lean-gx/GX/BBS/KappaModel.lean`, `kGroup`: `carrier := {g | (∀ p, kForm κ (g p) = kForm κ p) ∧
+    (∀ p ∈ kModel κ d, ∀ v, kPolar κ p v = 0 → kMetric κ (g v) = kMetric κ v) ∧
+    LinearMap.det (g : KAmb d →ₗ[ℝ] KAmb d) = 1 ∧ …`
+
+**[r]** The route replaces the printed observation, which needs a local Cauchy-development
+argument near `S′`, by linear algebra.
+1. Let `f : D → X_κ` be `C¹` with a space-like differential at `d₀`, and `p = f d₀`.
+   - `W = span f(D)` contains `p` and the 2-plane `T = im fderiv f d₀ ⊆ p^⊥`.
+   - `p ∉ p^⊥`, since `kPolar κ p p = 1`. So `dim W ≥ 3`.
+2. If `g ∈ G_κ` fixes `f(D)`, then `g = id` on `W`.
+   - If `dim W = 4`, then `g = 1`.
+   - Otherwise take `n ∉ W`. Then `g n = λ n + w` with `w ∈ W`, and `det g = λ`, so `λ = 1`.
+3. `w = 0`.
+   - *κ ≠ 0.* `W` is non-degenerate: `p` is a unit vector orthogonal to `T`, and `kForm κ`
+     restricted to `T` is `κ · kMetric κ`, which is definite. Take `n ∈ W^⊥`. Then `g`
+     preserves `kPolar κ` (`kPolar_map`), so `w ∈ W ∩ W^⊥ = 0`.
+   - *κ = 0.* `T ⊆ {v₀ = 0}`. Take `n` with `n₀ = 0`, Minkowski-orthogonal to `T`.
+     - `kForm 0` gives `w₀ = 0`, so `w ∈ T`.
+     - The metric clause at `p` gives `minkB w t = 0` for every `t ∈ T`, so `w = 0` because `T`
+       is space-like.
+4. The future-preservation clause of `kGroup` is not used.
+5. A 1-dimensional fixed set does not suffice: a spatial rotation about `p₀` in `kGroup 0 2` fixes
+   a time-like line pointwise.
+
+With `IsSpacelikeC1` (Achronal) as the source of `f`, two isometric embeddings agreeing on a
+space-like surface agree near each regular point of it. The closedness steps of N17 § 6 (b)
+(`kGroup_eq_of_eqOn`, and § 3 above at singular points) and step (c) (`mem_Jplus_union_Jminus`
+and a connected causal curve) then assemble `bbslem:coincide`.
+
+### 5. What would settle this entry
+
+- § 1–2: `BordGH.lean` compiled, with the slab instance. Then `LocallyPushUp` for the § 6 class
+  (T-bbs-s6-pushup), or a line point where it fails.
+- § 3: `RegConnected.lean`.
+- § 4: `SurfaceRigidity.lean`, with the κ = 0 identity instance.
+- Then `Coincide.lean`.

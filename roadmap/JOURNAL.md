@@ -1756,3 +1756,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 87e38f24 3bbd0be7 ca7e2af6 d3e32b89 (ledgers)
 - wall time: 17:26–18:00; agents in parallel: 3
 - next: no BBS closer ready: the planner (s6-bordgh on restrict, s6-line-time, s6-coincide, ctc-vertex, ads-btz-lines gluing)
+
+## 2026-12-04 10:55 · plan (BBS, twelfth)
+- planner (interrupted 2026-11-29 by the weekly API limit, resumed 2026-12-04): T-bbs-s6-bordgh ready (push-up as a hypothesis); new ready T-bbs-s6-regconnected, T-bbs-s6-surface-rigidity; new planned T-bbs-s6-pushup; T-bbs-s6-coincide refined, depends on the two new ones; NOTES N19
+- delegated ruling DEC-276: (a) bordgh carries LocallyPushUp and S ⊆ Z⁻ ∩ Z⁺; (b) its domain clause as three inclusions, the printed equality a corollary; (c) coincide factorised through surface rigidity and RegConnected
+- left: T-bbs-s6-line-time (chart of a neighbourhood), T-bbs-ctc-vertex (mixed IsCurveV case), ads-btz-lines (no gluing of κ-structures: infrastructure); OQ-175 the author's
+- ledger debt the planner found: bbslem:CTC, bbsthm:stabletime, bbslem:singstable, bbsrem:cauchy_embedding_image_cauchy, bbslem:closure_closed_edgeless_achronal, bbsrem:defined_cauchy_surfaces_smooth, bbsrem:open_domain_intersection_future have strict Lean not yet curated; stale blocked_on naming T-bbs-layer-home / DEC-214
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-regconnected, T-bbs-s6-surface-rigidity, T-bbs-s6-bordgh (lean-gx, disjoint)
