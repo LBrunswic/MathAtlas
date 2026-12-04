@@ -164,5 +164,8 @@ import GX.BBS.AdSDomainGeodesic
 import GX.BBS.RegConnected
 import GX.BBS.SurfaceRigidity
 import GX.BBS.BordGH
+import GX.BBS.AdSCoverStatic
+import GX.BBS.ChronalNeighbours
+import GX.BBS.Coincide
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

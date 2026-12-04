@@ -1,0 +1,93 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-coincide",
+  "files": [
+    "scaffold/GXScaffold/BBS/Coincide.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbslem:coincide",
+      "tex_lines": [
+        2598,
+        2618
+      ],
+      "status": "closed",
+      "marked": true,
+      "ruling": "DEC-277",
+      "decls": [
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.eq_of_eqOn",
+        "GX.SingularChartStructure.IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor",
+        "GX.SingularChartStructure.IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor_of_dense",
+        "GX.SingularChartStructure.IsIsometricEmbedding.eq_of_eqOn_of_cover",
+        "GX.SingularChartStructure.IsParticleStructure.subset_closure_diff_sing",
+        "GX.SingularChartStructure.IsParticleStructure.dense_compl_sing",
+        "GX.SingularChartStructure.IsIsometricEmbedding.isClosed_interior_eqSet",
+        "GX.SingularChartStructure.IsIsometricEmbedding.mem_interior_eqSet_of_notMem_sing",
+        "GX.SingularChartStructure.mem_iff_of_transGen_curveJoin",
+        "GX.kGroup_eq_of_eqOn_open"
+      ],
+      "hypotheses": [
+        {
+          "paper": "i1, i2 Cauchy embeddings (M, S) -> (M', S')",
+          "here": "weakened",
+          "note": "isometric embeddings (IsIsometricEmbedding, DEC-273 (b)) with S a Cauchy surface of record of the source (IsCauchySurfaceFor); the target clause « i(S) Cauchy » is not used; in the Cauchy-embedding corollary the two target Causalities D1, D2 are independent"
+        },
+        {
+          "paper": "(M', S') a marked globally hyperbolic singular AdS spacetime",
+          "here": "weakened",
+          "note": "B any singular kappa = -1 structure on a Hausdorff N ([T2Space N]); no global hyperbolicity"
+        },
+        {
+          "paper": "M a singular AdS spacetime of Section 6",
+          "here": "carried",
+          "note": "A.IsParticleStructure (Section 6 standing hypothesis, every cone angle); [T1Space M] [SecondCountableTopology M] is the convention of DEC-274 (a), recorded by DEC-277"
+        },
+        {
+          "paper": "i1 = i2 on S",
+          "here": "carried",
+          "note": "EqOn i1 i2 S"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.2610–2613: the proof's « Since there is only a finite number of singular lines in M » is not among the lemma's hypotheses (a particle structure may carry infinitely many singular lines), and the exponential-map step at a singular x is not justified; the gap is in the proof, not the statement. The Lean proof replaces both: surface rigidity near the regular points of S, open-set rigidity of G_kappa at every point of X_kappa, regular points of S near each singular one (from edgelessness and push-off), the connected regular part at a singular point, and the cover M = J+(S) ∪ J-(S).",
+        "l.2605–2608: the first paragraph (points near S' equal iff their I^-(·) ∩ S' agree) is not used; the coincidence near S is surface rigidity (GX.SingularChartStructure.IsIsometricEmbedding.eventuallyEq_of_eqOn_spacelikeC1) on the regular part of S only, and the singular points of S are reached by closure.",
+        "l.2600–2601: the statement is stronger than printed in the ruled reading (DEC-277): the target need not be globally hyperbolic nor i(S) Cauchy; only the source's Cauchy surface and N Hausdorff are used. Not a refutation; an observation for the restatement register if the author wants the weaker hypothesis printed."
+      ],
+      "questions": [
+        "« the same marked spacetime (M', S') » (l.2601): read as the same target structure B; whether i1(S) = S' = i2(S) is asked is immaterial (implied by EqOn on S), and the two target Causalities are allowed to differ. Reading taken: DEC-277.",
+        "« any point x in M » (l.2610): the step every point is joined to S uses M = J+(S) ∪ J-(S), which lean-causal proves on a T1 second countable M (cover_of_t1_secondCountable); that convention is DEC-274 (a)/DEC-277's, taken."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.sheetStructure_coincide_instance: kappa = 0, the identity of the flat sheet marked by t = 0 meets every hypothesis of eq_of_eqOn_isCauchySurfaceFor_of_dense (those of eq_of_eqOn_of_cover follow from it) (Dense sing^c, the preconnected regular neighbourhoods, IsCauchySurfaceFor, S ⊆ closure (S \\ sing))",
+    "GX.sheetStructure_eq_id_of_eqOn_slice: an isometric embedding of the flat sheet into itself fixing t = 0 pointwise is the identity",
+    "GX.slab_eq_val_of_eqOn_slice: an isometric embedding of the slab |t| < 1 into the sheet agreeing with the inclusion on t = 0 is the inclusion (slab_isCauchyEmbeddingFor)",
+    "GX.particle_coincide_hyps_instance: kappa = -1, the elliptic suspension of cone angle pi is a particle structure with a singular point, at which the derived hypotheses (density, preconnected regular neighbourhoods) hold",
+    "No kappa = -1 instance with a Cauchy surface: the library has no kappa = -1 Cauchy surface of record yet (no term of IsCauchySurfaceFor at kappa = -1 with M non-empty), so the kappa = -1 statement of record is non-vacuous in principle but has no Lean instance yet. It applies to every adsCoverStructure.restrictOpens U. Follow-up route (AUDIT-1): U the domain of dependence of the slice theta = 0 in uAdS_3, A := adsCoverStructure.restrictOpens U, C := (adsCoverCausality.restrict U).toSubtype, S the slice; prove IsCauchySurfaceFor through isCauchySurfaceFor_iff_printed_of_regular and isCauchySurfaceFor_iff_meets; then apply eq_of_eqOn_isCauchySurfaceFor at i1 = i2 = Subtype.val."
+  ],
+  "extra_decls": [
+    "GX.kGroup_eq_of_eqOn_open",
+    "GX.SingularChartStructure.mem_iff_of_transGen_curveJoin",
+    "GX.SingularChartStructure.IsParticleStructure.dense_compl_sing",
+    "GX.SingularChartStructure.IsParticleStructure.subset_closure_diff_sing"
+  ],
+  "kb_proposals": [
+    "Open-set rigidity of G_kappa at every point of X_kappa is GX.kGroup_eq_of_eqOn_open (every kappa): kGroup_eq_of_eqOn asks the set to meet {x0 > -1}, and the antipodal set -V does when V does not, by linearity; no local parametrisation is needed.",
+    "Two isometric embeddings of singular kappa-structures agreeing on a Cauchy surface are equal: GX.SingularChartStructure.IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor (kappa = -1, particle structure) and the every-kappa form eq_of_eqOn_isCauchySurfaceFor_of_dense (named hypotheses Dense sing^c, preconnected regular neighbourhoods, S ⊆ closure (S \\ sing)).",
+    "In a particle structure an edgeless set has regular points near each of its points: GX.SingularChartStructure.IsParticleStructure.subset_closure_diff_sing (futIn_ball_eq_all plus exists_reg_page give regular points of I-(s) and I+(s) in any small ball; exists_isPushNbhd joins them by a regular time-like curve; the edge condition puts a point of it on S).",
+    "A clopen set is neither entered nor left along a chain of curves continuous on [0, 1]: GX.SingularChartStructure.mem_iff_of_transGen_curveJoin; with le_iff_of_toPrecausality it turns C.Jplus ⊤ S / C.Jminus ⊤ S into membership propagation."
+  ],
+  "notes": "Imports strict GX modules only (SurfaceRigidity, RegConnected, PushOff, RestrictOpen); lean-causal's cover_of_t1_secondCountable is reached through them. Passes lake env lean -DwarningAsError=true with no linter option. One import line added to scaffold/GXScaffold.lean (after ChronalNeighbours). No Coincide*Open.lean was needed. Marked under DEC-277.",
+  "audit_fixes": [
+    "AUDIT-1 minor: docstring § 6 names the instantiated form (_of_dense); SCOPE (b) states the missing kappa = -1 Cauchy surface of record and the follow-up route (domain of dependence of theta = 0 in uAdS_3, restrictOpens)."
+  ]
+}

@@ -494,3 +494,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0489](entries/0489-global-push-up-of-a-chain-causality-of-a.md) | pattern | Global push-up of a chain Causality of a singular κ-structure from D.LocallyPushUp is (cau |
 | [0490](entries/0490-is-a-reserved-token-in-lean-4-and-cannot.md) | pattern | Σ is a reserved token in Lean 4 and cannot name a binder |
 | [0491](entries/0491-after-rw-subtype-range-coe-in-a-goal-wit.md) | pattern | After rw [Subtype.range_coe] in a goal with several refine holes, a hole introduced by fun |
+| [0492](entries/0492-at-1-every-point-of-a-particle-structure.md) | pattern | At κ = −1 every point of a particle structure is in Zminus ∩ Zplus of any Causality extend |
+| [0493](entries/0493-points-of-x-chronologically-after-a-near.md) | pattern | Points of X₋₁ chronologically after a near a, arbitrarily close |
+| [0494](entries/0494-open-set-rigidity-of-g-kappa-at-every-po.md) | pattern | Open-set rigidity of G_kappa at every point of X_kappa is GX.kGroup_eq_of_eqOn_open (every |
+| [0495](entries/0495-two-isometric-embeddings-of-singular-kap.md) | pattern | Two isometric embeddings of singular kappa-structures agreeing on a Cauchy surface are equ |
+| [0496](entries/0496-in-a-particle-structure-an-edgeless-set.md) | pattern | In a particle structure an edgeless set has regular points near each of its points |
+| [0497](entries/0497-a-clopen-set-is-neither-entered-nor-left.md) | pattern | A clopen set is neither entered nor left along a chain of curves continuous on [0, 1] |
+| [0498](entries/0498-ads-is-the-static-spacetime-over-the-rou.md) | pattern | ũAdS₃ is the static spacetime over the round hemisphere |
+| [0499](entries/0499-causal-iscausaliso-causal-iscausaliso-if.md) | pattern | Causal.IsCausalIso, Causal.isCausalIso_iff, Causal.Causality.transport and IsCausalIso.pus |
+| [0500](entries/0500-to-give-a-type-synonym-of-euclideanspace.md) | pattern | To give a type synonym of EuclideanSpace a different metric, use a one-field structure (GX |
+| [0501](entries/0501-the-basis-agreement-argument-of-causal-c.md) | pattern | The basis-agreement argument of Causal.Causality.eq_of_agree_on_basis runs across a homeom |

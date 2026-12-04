@@ -1,0 +1,43 @@
+{
+  "target": "T-bbs-s6-coincide",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbslem:coincide",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Read against colI_v1.tex l.2598-2602 in DEC-277's reading. Statement of record IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor: kappa = -1, A.IsParticleStructure (the Section 6 standing hypothesis, weaker than 'massive particles, no interaction'), [T1Space M] [SecondCountableTopology M] (DEC-274 (a), named in DEC-277), [T2Space N], B any SingularKStructure (-1) N, two isometric embeddings (the l.2582 notion, DEC-273 (b)), S a Cauchy surface of record of A for C (DEC-269 (a)), EqOn i1 i2 S; conclusion i1 = i2. No hypothesis beyond the ruled ones; the target's Cauchy clause, its global hyperbolicity and any particle condition on B are dropped (Lean > paper). The printed-form corollary IsCauchyEmbeddingFor.eq_of_eqOn takes two Cauchy embeddings with one source marking (C, S) and independent target Causalities D1, D2; one C is no restriction since a Causality is determined by its precausality (causality_eq_of_toPrecausality_eq). Every-kappa forms are honest: eq_of_eqOn_of_cover names Dense sing^c, a preconnected regular neighbourhood at each singular point, S cap M* C1 space-like, S subset closure (S minus sing), M = J+(S) cup J-(S); eq_of_eqOn_isCauchySurfaceFor_of_dense derives the C1 clause and the cover from IsCauchySurfaceFor (cover_of_t1_secondCountable). At kappa = -1 these named hypotheses are discharged from IsParticleStructure and edgelessness, not assumed. Mark **`bbslem:coincide`** with DEC-277 stated, within the first 4000 characters; checklist and SCOPE present and true (SCOPE (b) discloses the missing kappa = -1 Cauchy instance)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/Coincide.lean: exit 0, no output; no set_option in the file. lake build GXScaffold.BBS.Coincide: 'Build completed successfully (8815 jobs)'. The only occurrence of 'sorry' is the docstring's '0 `sorry`'. #print axioms on all 14 declarations of the REPORT (the 10 decls and the 4 instance theorems): [propext, Classical.choice, Quot.sound]. Imports: GX.BBS.SurfaceRigidity, RegConnected, PushOff, RestrictOpen only; no direct Causal.* import. No name clash with GX/ or scaffold/ (grep -w on all 14 names, the sibling scaffold files ChronalNeighbours and AdSCoverStatic included); no theorem named not_*. Probe written under the campaign directory and deleted."
+  },
+  "non_vacuity": {
+    "kappa_0": "sheetStructure_coincide_instance, sheetStructure_eq_id_of_eqOn_slice and slab_eq_val_of_eqOn_slice typecheck and use the every-kappa form at the identity of the sheet and at the slab; I applied slab_eq_val_of_eqOn_slice to slab_isCauchyEmbeddingFor.1 in a probe. sing is empty there, so the hypotheses hd and hc and the closure clause hold trivially at kappa = 0.",
+    "kappa_minus_1_particle": "particle_coincide_hyps_instance typechecks: a kappa = -1 particle structure with a singular point at which Dense sing^c and the preconnected-regular-neighbourhood clause hold. These are the two hypotheses the kappa = -1 form derives from IsParticleStructure.",
+    "kappa_minus_1_cauchy": "No term of IsCauchySurfaceFor at kappa = -1 with M nonempty exists anywhere in GX/ (the only instances are the sheet and the slab, both kappa = 0). The probe shows the statement of record applies to every open U of uAdS_3. Writing A := adsCoverStructure.restrictOpens U, it elaborates with IsParticleStructure.restrictOpens (U := U) adsCoverStructure_isParticleStructure and isIsometricEmbedding_restrictOpens, given [Nonempty U] and [SecondCountableTopology U]. The only missing input is a Cauchy surface of record on some such U. The hypotheses can be met together. kMetric (-1) restricted to X_{-1} has Lorentzian signature (-,+,+), and isCauchySurfaceFor_iff_printed_of_regular holds at every kappa <= 0 (hasChords_of_nonpos), so on a regular structure the record form reduces to the printed form. ClosureAchronal already proves that the slice theta = 0 of uAdS_3 is achronal. The domain of dependence D = {z : |theta z| + d(Y_z, pole) < pi/2} of that slice is globally hyperbolic. I found no definitional obstruction. The MARK is therefore not shown vacuous. The missing witness is a library-level gap of IsCauchySurfaceFor at kappa = -1 (DEC-269), a definition this target did not introduce; SCOPE (b) discloses it. It is not a major finding."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/Coincide.lean:74-77 (SCOPE (b)); REPORT.json instances[4]",
+      "what": "No Lean witness shows that the kappa = -1 statement of record has jointly satisfiable hypotheses with M nonempty, because the library has no kappa = -1 Cauchy surface of record. SCOPE (b) and the REPORT disclose this. The hypotheses are satisfiable on paper (a globally hyperbolic open set of uAdS_3), and the probe shows the theorem applies to every restriction adsCoverStructure.restrictOpens U. The gap is in the library's instances, not in the statement.",
+      "fix": "Follow-up target (not a blocker for this label): a kappa = -1 Cauchy surface of record. Route: U := the domain of dependence {z : AdSCover 2 | |z.angle| + adsSphDist z (mk 0 0)-type distance of the space part to the pole < pi/2} of the slice theta = 0. A := adsCoverStructure.restrictOpens U, with sing = empty and IsParticleStructure.restrictOpens. C := (adsCoverCausality.restrict U).toSubtype, with toPrecausality_restrict_toSubtype. S := the slice theta = 0 in U. Then use isCauchySurfaceFor_iff_printed_of_regular with hasChords_of_nonpos and isCauchySurfaceFor_iff_meets, so that what remains is (i) IsSpacelikeSurface: closed, edgeless, locally acausal, and C1 space-like in every chart of the adsCover atlas; (ii) FutPast acausality: on theta = 0, adsSphDist_le_of_isCausalCurve forces d(Y_z, Y_w) <= 0, so z = w; (iii) every inextensible causal curve of U meets S: theta + d (or theta - d) is monotone along causal curves (AdSCoverFutures section 3), so a past-inextensible curve that stays at theta >= c > 0 converges to a point of U, which contradicts inextensibility. Then instantiate IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor at i1 = i2 = Subtype.val. This also gives GHNonGH and every other kappa = -1 statement that assumes IsCauchySurfaceFor its first instance."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/Coincide.lean:51-52",
+      "what": "Section 6 of the docstring says sheetStructure_coincide_instance gives 'every hypothesis of section 4'. It gives the hypotheses of eq_of_eqOn_isCauchySurfaceFor_of_dense. Those of eq_of_eqOn_of_cover (the cover and the C1 clause) follow from it, so the claim is true in substance but loosely worded.",
+      "fix": "Optional: write 'every hypothesis of eq_of_eqOn_isCauchySurfaceFor_of_dense'."
+    }
+  ],
+  "checks": {
+    "findings_wording": "The closer's REPORT findings and the Lean file contain none of the trigger words false/FALSE/wrong/incorrect as written|printed|stated. The only match is the Bool literal 'hpt false' at Coincide.lean:310, which is code. The proof gap at l.2611 is written 'the gap is in the proof, not the statement'. The third finding says 'stronger than printed ... Not a refutation'. No restatement is seeded.",
+    "paper_findings": "The proof's 'only a finite number of singular lines' (l.2611) is indeed not a hypothesis of the lemma: IsParticleStructure allows infinitely many lines. The exponential-map step at a singular x is not justified as printed. Both are correctly classed as faults of the proof only.",
+    "scope": "git status --short shows the closer's files: scaffold/GXScaffold/BBS/Coincide.lean, campaign/T-bbs-s6-coincide/, and one import line 'import GXScaffold.BBS.Coincide' in scaffold/GXScaffold.lean. The other import lines in that file belong to the concurrent closers. The remaining modified paths (papers/*/certificate/restatements.toml and RESTATED.md, restate CHECK files, roadmap/roadmap.toml) were already present in the session-start snapshot and belong to the restate loop and the planner, not to this closer. Nothing outside the dispatch is attributable to it."
+  }
+}
