@@ -6762,13 +6762,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-s6-extension-zorn", "T-bbs-kstructure-family-glue", "T-bbs-s6-extension-seq-union"]
-evidence = "Added 2026-12-04 (planner, twentieth BBS plan; papers/bbs/NOTES-3+1.md N27 § 2) [r]. Planned on its two dependencies, which define SeqBound and the sequence gluing. First question for the closer, from GX/BBS/ExtensionOrder.lean l.102–103 (« The order does not see the Causalities beyond the Cauchy clause: `j` need not carry `D₁` to `D₂` »): FamilyGlueData.causality needs CompatibleAlong, which the morphisms of the order need not give, so the Causality of the union must come from the structure (the chain causality of the glued precausality, DEC-260) or the order be restricted to morphisms carrying the Causalities; either is a definitional choice (DEC-213). Refined 2026-12-04 (planner, twenty-first BBS plan; papers/bbs/NOTES-3+1.md N28 §§ 1–2) [r]: the first question has no freedom. IsCauchySurfaceFor (GX/BBS/CauchySurface.lean l.99–101) pins C.toPrecausality = A.precausality, and lean-causal's Causality (Causal/Causality.lean l.77, @[ext]) is a precausality plus three propositions, so the Causality of every extension, the union's included, is adsTimelikeCausality of its structure; no DEC is needed for it. The union, its forced Causality and the localisation of causal relations in one member are split off as T-bbs-s6-extension-seq-union (ready, GX/BBS/ExtensionSeqUnion.lean). Left here, after it: D.IsCauchySurfaceOn (range ι n) (i '' S) from each member (RestrictCauchy, lean-causal's transport along a causal isomorphism) and the Cauchy clause through Causality.isCauchySurfaceOn_sSup_of_directedOn, whose antisymmetry hypothesis comes from the members' causality; hence SeqBound for the class extensionTargets ∧ D.IsCausal (or for extensionTargets itself if the closer derives a member's causality from its Cauchy surface), and bbsprop:extension1 for that class modulo CountableCofinality alone. The class with D.IsCausal is a definitional choice (precedent: GX/BBS/CauchyImageClosed.lean carries D.IsCausal, « implicit in the paper's globally hyperbolic setting »), to be recorded by a delegated DEC row before this target is made ready. New file lean-gx/GX/BBS/ExtensionSeq.lean. Made ready 2026-12-04 (planner, twenty-second BBS plan; papers/bbs/NOTES-3+1.md N29 § 1) [r]: DEC-279 is recorded (registers/DECISIONS.md: « the class of targets for the sequence bound of the existence of a maximal extension is extensionTargets with the target Causality causal »); its dependency T-bbs-s6-extension-seq-union is done (03dc13e6: seqStructure, seqCausality, seqCausality_isCausal, the image clauses, precausality_le_top_iff_of_directedOn). The caller's check on ExtensionZorn: no change needed, its theorems take any class P with hP : P ⊆ extensionTargets (GX/BBS/ExtensionZorn.lean l.410–413, exists_le_maximal). Every step is an existing lemma: lean-causal's isCauchySurfaceOn_sSup_of_directedOn (Causal/MaximalZorn.lean l.93–96) and IsEMorphismOn.isCauchySurfaceOn_image_iff (Causal/CauchyExtension.lean l.366–368), ExtensionSeqUnion's isEMorphism_seqι, seqι_comp_i, seqCausality_isCausal, directedOn_range_ofSeq_O, sSup_range_ofSeq_O. One dispatch."
+evidence = "Closed 2026-12-04 (1f77bb11), audit minor (fixed): SeqBound for DEC-279's class; bbsprop:extension1 modulo CountableCofinality alone (GX/BBS/ExtensionSeq.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "1f77bb11"
 
 [[target]]
 id = "T-bbs-ds-isotropic-foliation"
@@ -6840,13 +6841,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 11
 depends = ["T-bbs-ads-btz-other-component", "T-bbs-kstructure-glue", "T-bbs-ads-btz-quotient"]
-evidence = "Added 2026-12-04 (planner, twenty-second BBS plan; papers/bbs/NOTES-3+1.md N29 § 2) [r]. Paper l.1219–1227: « Consider the closure of $D$, and glue $P_1$ to $P_2$ by a hyperbolic isometry of $\\uAdS_3$ fixing every point [...] in $c$ and $c_+$. The resulting spacetime [...] contains two space-like singular lines, still denoted by $c$, $c_+$, and is locally modeled on $\\AdS_3$ on the complement of these lines. » GX/BBS/AdSBTZOtherComponent.lean SCOPE (a): « Not here: the gluing of D̄ along P₁ ~ P₂ into the tachyon spacetime (l.1222–1227), not asked ». In place: D (adsBTZOther, open, connected, adsBTZOther_inter_domain: D ∩ E = {φ < φ₁} ∪ {φ > φ₁ + ζ}), γ₀ an isomorphism of E shifting the rapidity by ζ (GX/BBS/AdSBTZQuotient.lean isIso_adsBTZStructure_smul, adsRapidity_adsBTZMap), P(φ) and γ₀ P(φ) = P(φ + ζ) (GX/BBS/AdSBTZFundamental.lean adsBTZ_smul_halfPlane), the pair gluing with its Hausdorff criterion (GX/BBS/KStructureGlue.lean glue, t2Space_glue_iff). The isometry is forced (N29 § 2): among the hyperbolic isometries fixing c pointwise only the rapidity-ζ boost sends P₁ onto P₂, and its lift fixing c̃ is adsBTZMap ζ. The construction (pair gluing with a strip rather than a quotient of D̄) is a definitional choice (DEC-213), tied to the printed picture by (iv). The tachyon's sign is already read on its link (T-bbs-tachyon-links, DEC-250 (a)). One dispatch."
+evidence = "Closed 2026-12-04 (7987e4f2), audit clean: the tachyon spacetime and ℬ off their lines, glued along γ₀, regular and Hausdorff, the picture map a quotient map (GX/BBS/AdSTachyonGlue.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "7987e4f2"
 
 [[target]]
 id = "T-bbs-ds-isotropic-orient"
@@ -6855,10 +6857,11 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 13
 depends = ["T-bbs-ds-isotropic-foliation", "T-bbs-ds-isotropic"]
-evidence = "Added 2026-12-04 (planner, twenty-second BBS plan; papers/bbs/NOTES-3+1.md N29 § 3) [r]. Paper l.2026–2027: « Future oriented isotropic directions defines two oriented line fields on the regular part of $T$, defining two oriented foliations. » l.2041: « Let $c: \\R \\to L$ be a parametrization of a leaf $L$ of $\\cF_i$, increasing with respect to the time orientation. » l.2044: « By assumption, $T$ contains no CCC. » GX/BBS/HSIsotropicFoliation.lean, its hypothesis checklist: « ⚠ unoriented: [...] the orientation (the future) is not tied to the leaves here, it is carried by GX.isoField (SCOPE (a)) ». In place: isoLeaf, isoDir, minkQ_add_smul_of_isIsoNull (GX/BBS/HSIsotropic.lean), IsoArc, IsoLeafRel, isoFolLeaf (GX/BBS/HSIsotropicFoliation.lean), DSLe, IsFutureCausalCurve, IsClosedCausalCurve, HasCCC and IsFutureCausalCurve.forall_chart (GX/BBS/HSCausal.lean). The orientation of record (DSLe along the leaf) is the paper's « time orientation » read in dS², a definitional choice (DEC-213). The first input of bbscor:Lclosed that is not Poincaré–Bendixson (a named cited input, DEC-215). One dispatch."
+evidence = "Closed 2026-12-04 (d33604ad), audit minor: the time orientation of the isotropic leaves, a partial order under ¬HasCCC; totality open (needs Hausdorff) (GX/BBS/HSIsotropicOrient.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "d33604ad"

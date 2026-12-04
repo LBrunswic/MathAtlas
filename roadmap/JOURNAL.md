@@ -1934,3 +1934,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - not ready: the singular lines of glued spaces (no chart at a line point), the isotropic extension at degree-2 points, static maximality
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-extension-seq, T-bbs-ads-tachyon-regular, T-bbs-ds-isotropic-orient
+
+## 2026-12-04 16:50 · wave of 3 · T-bbs-s6-extension-seq, T-bbs-ads-tachyon-regular, T-bbs-ds-isotropic-orient
+- T-bbs-s6-extension-seq: SeqBound for DEC-279's class; bbsprop:extension1 now rests on CountableCofinality alone; audit minor (fixed)
+- T-bbs-ads-tachyon-regular: the tachyon spacetime and ℬ off their lines by gluing along γ₀; the picture map a quotient map; roadmap's δ ≤ ζ too weak for W (2δ ≤ ζ); audit clean
+- T-bbs-ds-isotropic-orient: the leaves' time orientation, a partial order without CCC; totality needs Hausdorffness (planner's note overstated); audit minor
+- lean-gx: 193 strict files; the queued extension1 blocker applied
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 7987e4f2 d33604ad 1f77bb11 8b09f7cd (ledgers)
+- wall time: 16:00–16:50; agents in parallel: 3
+- next: the planner (CountableCofinality, a chart at a singular line of a glued space, the HS quotient for a Misner instance)
