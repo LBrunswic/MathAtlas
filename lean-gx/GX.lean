@@ -184,6 +184,9 @@ import GX.BBS.HSIsotropic
 import GX.BBS.ExtensionZorn
 import GX.BBS.KStructureFamilyGlue
 import GX.BBS.AdSBTZFundamental
+import GX.BBS.AdSBTZOtherComponent
+import GX.BBS.ExtensionSeqUnion
+import GX.BBS.HSIsotropicFoliation
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

@@ -559,3 +559,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0554](entries/0554-to-show-an-open-connected-set-w-is-the-c.md) | pattern | To show an open connected set W is the component of each of its points in F, prove frontie |
 | [0555](entries/0555-in-lean-4-mathlib-s-t-u-does-not-parse-a.md) | pattern | In Lean 4 Mathlib, s ∩ t \ u does not parse (∩ and \ at the same precedence with different |
 | [0556](entries/0556-the-strip-x0-2-y1-2-1-is-star-convex-abo.md) | pattern | The strip {x0^2 - y1^2 < 1} is star-convex about 0 (GX.starConvex_adsBTZStrip), which give |
+| [0557](entries/0557-a-chain-of-curves-of-a-singular-kappa-st.md) | pattern | A chain of curves of a singular kappa-structure inside the union of a directed open cover  |
+| [0558](entries/0558-to-transport-chains-or-curves-between-a.md) | pattern | To transport chains or curves between a piece of a family gluing and the open range of iot |
+| [0559](entries/0559-a-set-of-familygluedata-glued-is-closed.md) | pattern | A set of FamilyGlueData.Glued is closed iff every iota i preimage is |
+| [0560](entries/0560-the-closure-of-the-btz-fundamental-piece.md) | pattern | The closure of the BTZ fundamental piece W in ũAdS₃ is exactly adsBTZWHull (GX.closure_ads |
+| [0561](entries/0561-to-prove-connectedness-of-an-explicit-op.md) | pattern | To prove connectedness of an explicit open set of ũAdS₃ = ℝ × ℝ², use isPreconnected_of_fo |
+| [0562](entries/0562-the-global-isotropic-foliations-of-a-sin.md) | pattern | The global isotropic foliations of a singular HS-surface are GX.SingularHSStructure.IsoLea |
+| [0563](entries/0563-to-show-an-equivalence-relation-is-const.md) | pattern | To show an equivalence relation is constant along an arc c on uIcc a b, use isPreconnected |
+| [0564](entries/0564-a-singular-hs-structure-on-hs-with-a-pre.md) | pattern | A singular HS-structure on HS² with a prescribed singular set and identity charts on a cov |
