@@ -2135,3 +2135,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 7606c4a3 3a56a65e dd0e5a1b 2f170746 (ledgers) b9321bad (curation fix)
 - wall time: 03:15–04:20; agents in parallel: 3
 - next: T-bbs-s6-line-static-forward, T-bbs-s6-line-static-converse (planned on devrel, now done)
+
+## 2026-12-05 05:00 · wave of 2 · T-bbs-s6-line-static-forward, T-bbs-s6-line-static-converse
+- T-bbs-s6-line-static-forward: a relation of record near a time-like line gives the static relation (continuous induction); the forward half of E0.IsoNear on lineWin; audit clean
+- T-bbs-s6-line-static-converse: a static relation pulls back to a relation of record (one curve); the converse half; audit clean (a probe conjoined the two into exists_isoNear_line's conclusion, under hcos; the assembly should use staticCausality_of_rel_lineWin, whose window is explicit)
+- T-bbs-s6-line-time back to ready: the assembly (both halves, hcos from exists_lineStatic_radius' by restricting ε, LineStaticCausalLine to strict, VertexStaticChartIso discharged)
+- lean-gx: 231 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: de62495f a6184813 0ec37242 (ledgers last)
+- wall time: 04:25–05:00; agents in parallel: 2
+- next: T-bbs-s6-line-time (the assembly)
