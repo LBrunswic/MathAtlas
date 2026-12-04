@@ -3188,3 +3188,127 @@ instantiated (`adsCoverStructure`). »
   `π ∘ mk 0` against `kCircleHomeo`'s `adsRad`.
 - § 2: `RestrictCauchy.lean` compiled, with the slab re-derived from it.
 - § 3: `AdSCauchyRecord.lean`, then `AdSCauchyEmbedding.lean`, compiled with the four instances.
+
+## N23 (2026-12-04) — after `RestrictCauchy` and `AdSSlice`: the first κ = −1 Cauchy surface of record is one call; the ambient half of the κ = −1 Cauchy embedding, split off; what the line-point targets still lack
+
+*The planner's entry, for roadmap targets T-bbs-ads-cauchy-record (made ready),
+T-bbs-ads-static-domains (new, ready) and T-bbs-ads-cauchy-embedding (refined, still planned).
+**[l]** is a verbatim quote of a strict declaration or docstring of lean-gx at the hub's `HEAD`
+(f94265de), or of lean-causal at the pin of lean-gx (`51cbb00`), with its file. **[r]** is the
+planner's reasoning, checked against the declarations it names but not compiled. No earlier entry
+is edited.*
+
+### Outcome
+
+- **§ 1.** N22 §§ 2–3's route for T-bbs-ads-cauchy-record holds against the strict names that
+  landed. Every hypothesis of the general lemma is a named declaration or `rfl` at ũAdS₃, so the
+  target is generalised to every open `U` containing a slice in which it is Cauchy **[r]**.
+- **§ 2.** The ambient half of T-bbs-ads-cauchy-embedding does not depend on the record surface. It
+  becomes T-bbs-ads-static-domains: static domains `{|θ| < f}`, the sub-domain `V`, and the
+  causality of restrictions. N22 § 3's « open point » is a two-line lemma for every Causality **[r]**.
+- **§ 3.** T-bbs-ads-cauchy-embedding keeps the source and target clauses and the four instances,
+  now written against the strict names **[r]**.
+- **§ 4.** No route was found for push-up at line points, the line time function, edgelessness of
+  the closure, the vertex clause of `bbslem:CTC`, or a first piece of gluing. None is made ready **[r]**.
+
+### 1. The Cauchy surface of record of a domain of ũAdS₃
+
+**[l]** `lean-gx/GX/BBS/RestrictCauchy.lean`:
+« `theorem isCauchySurfaceFor_restrictOpens_of_sing_eq_empty [Nonempty U] (hsing : A.sing = ∅)` »,
+with hypotheses « `(hle : IsLocTrans κ (KLe κ)) (hlt : IsLocTrans κ (KLt κ))` »,
+« `(hC : C.toPrecausality = A.precausality) {S : Set M} (hSU : S ⊆ U)` » and
+« `(hsp : A.IsSpacelikeSurface S) (hac : A.IsAcausal S) (hcs : C.IsCauchySurfaceOn U S) :` ».
+
+**[l]** `lean-gx/GX/BBS/PushUpRegular.lean`, `adsCover_pushUpRegular_instance`:
+« `adsCoverStructure.sing = ∅ ∧ adsCoverCausality.toPrecausality = adsCoverStructure.precausality ∧` »,
+proved by « `⟨rfl, rfl, pushUpOn_regOpens rfl, pushUp_of_sing_eq_empty rfl rfl⟩` ».
+
+**[l]** `lean-gx/GX/BBS/AdSSlice.lean`: « `def adsSlice (c : ℝ) : Set (AdSCover 2) := {z | z.angle = c}` ».
+
+**[l]** `lean-gx/GX/BBS/AdSCoverFutures.lean`, docstring of `adsSphDist_adsCentre_lt`:
+« **`d(Y₀, ·) < π/2`**: the hemisphere is open. »
+
+**[r]** Each hypothesis has a named source at `A := adsCoverStructure`, `C := adsCoverCausality`,
+`S := adsSlice c`:
+- `hsing` and `hC`: `rfl`.
+- `hle`, `hlt`: `isLocTrans_kle_neg`, `isLocTrans_klt_neg` at `−1 < 0`.
+- `hsp`, `hac`: `adsCoverStructure_isSpacelikeSurface_adsSlice c`, `adsCoverStructure_isAcausal_adsSlice c`.
+- `[Nonempty U]`: `adsSlice_nonempty c` and `adsSlice c ⊆ U`.
+
+So the lemma holds for every open `U ⊇ adsSlice c` with
+`adsCoverCausality.IsCauchySurfaceOn U (adsSlice c)`, and `IsGloballyHyperbolic` follows as
+`⟨_, _, h⟩`. The instance is `U = adsStaticDomain`, `c = 0`:
+- `adsSlice 0 ⊆ adsStaticDomain` because `|0| = 0` and `adsSphDist_adsCentre_lt 0`;
+- `hcs` is `adsCoverCausality_isCauchySurfaceOn_adsStaticDomain` as stated, since `adsSlice 0` is
+  `{z | z.angle = 0}` by definition.
+
+The coincide corollary is `IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor` with
+`IsParticleStructure.restrictOpens adsCoverStructure_isParticleStructure` and
+`isIsometricEmbedding_restrictOpens`. Its `SecondCountableTopology` comes from `AdSCover 2`'s, as
+`CauchyImageClosed.lean` obtains it, by `inferInstanceAs`.
+
+### 2. Static domains of ũAdS₃, and the causality of a restriction
+
+**[l]** `lean-gx/GX/Lorentz/StaticDomainCauchy.lean`, docstring of
+`isCauchySurfaceOn_staticDomain_self`: « **The note's form (N21 § 2): the slice `t = 0` is a Cauchy
+surface of `{|t| < f(x)}`**, `f` 1-Lipschitz with complete superlevel sets `{f ≥ c}`, `c > 0`. »
+
+**[l]** lean-causal `Causal/Morphism.lean`, `LocalCausality.toSubtype`: « `le V x y := L.le (imageOpens V) x y` ».
+
+**[l]** `lean-gx/GX/BBS/AdSCoverFutures.lean`, docstring of `adsSphDist_le_of_adsCoverCausality_le`:
+« **`J⁺_U(z) ⊆ {w | d(Y_z, Y_w) ≤ θ_w − θ_z}`**, every open `U`. »
+
+**[r]**
+- *Domains.* `adsCoverCausality_isCauchySurfaceOn_adsStaticDomain` uses `π/2 − d(·, pole)` only
+  through the opens identity `hW` and `isCauchySurfaceOn_staticDomain_self`. With
+  `adsStaticDomainOf f := {z | |θ_z| < f (adsStaticHomeo z).2}`, the same proof gives the slice
+  θ = 0 Cauchy in it for every `f` the static lemma accepts.
+- *Sub-domain.* At `f₁ = min 1 (π/2 − d(·, pole))`:
+  - `f₁` is 1-Lipschitz (`LipschitzWith.const_min` on `AdSHemi.lipschitzWith_pole`);
+  - for `0 < c ≤ 1`, `{c ≤ f₁}` is the superlevel set of `AdSHemi.isComplete_superlevel_pole`, and
+    for `c > 1` it is empty;
+  - `V := adsStaticDomainOf f₁` is `≤ adsStaticDomain`, and `mk (5/4) 0` lies in the difference
+    (`5/4 < π/2`, `5/4 ≥ 1`).
+- *Causality of a restriction.* `(C.restrict U).toSubtype.le ⊤ x y` is `C.le (imageOpens ⊤) x y`.
+  This gives `C.le ⊤ x y` by `le_mono`. So a causal `C` has causal restrictions, through
+  `Subtype.ext`, for every space and every open `U`.
+- *Causality of ũAdS₃.* `adsCoverCausality` is causal by the quoted bound applied both ways and
+  `AdSHemi.adsSphDist_eq_zero_iff`. That is the argument of `adsParticleCausality_adsCover_isCausal`.
+
+### 3. The Cauchy embedding, against the strict names
+
+**[r]** Let `U := adsStaticDomain`, `A_U := adsCoverStructure.restrictOpens U`,
+`C_U := (adsCoverCausality.restrict U).toSubtype`, `W := val ⁻¹' V` and `i := val : W → U`.
+- *Isometric.* `isIsometricEmbedding_restrictOpens` at `A := A_U`.
+- *Source.* `isCauchySurfaceFor_restrictOpens` at `A := A_U`, `C := C_U`, `U := W`, with:
+  - `A_U.sing = ∅` (`restrictOpens_sing`);
+  - `hC`, `hsp` and `hac` from § 1's statement at `U`;
+  - `hcs` by `isCauchySurfaceOn_restrict_toSubtype_iff`, `imageOpens W = V` and
+    `val '' (val ⁻¹' adsSlice 0) = adsSlice 0`, then § 2 at `f₁`.
+- *Target.* `i '' (val ⁻¹' (val ⁻¹' adsSlice 0)) = val ⁻¹' adsSlice 0`, then § 1.
+- *Instances.* The four, with `D.IsCausal` from § 2.
+
+### 4. The line-point targets: no new route
+
+**[r]** Since N20 § 3 and N22, no strict declaration has landed near a line point. The only new
+files are `RestrictCauchy` and `AdSSlice`, both on regular structures.
+- *Push-up at line points* (T-bbs-s6-pushup). N20 § 3's three missing pieces are unchanged: the
+  `KLe` twin of `futIn_ball_eq_all`, `J⁺_V(w) ⊆ I⁺_V(w′)` along the line, and the passage from
+  balls to `PushUpOn W`. So is its first question, `pushUpOn_of_chartIso` against the plainness route.
+- *The line time function* (T-bbs-s6-line-time). It still turns on whether `PushAngle.pt` charts a
+  whole neighbourhood of a line point, de Sitter part included.
+- *The edgelessness of the closure* waits on the line time function (N17 § 5).
+- *The vertex clause of `bbslem:CTC`* (T-bbs-ctc-vertex). The trapping clause at ray points is
+  still absent.
+- *The gluing of κ-structures* (T-bbs-ads-btz-lines (iii)). Its first piece, a quotient of a
+  κ-structure by a properly discontinuous group of isometries, has no scoped statement. That is
+  larger than one dispatch on what exists.
+
+### 5. What would settle this entry
+
+- § 1: `AdSCauchyRecord.lean` compiled.
+- § 2: `AdSStaticDomains.lean` compiled, with `adsCoverCausality_isCauchySurfaceOn_adsStaticDomain`
+  re-derived from the general form. If `hW` resists, compare `adsStaticHomeo_apply` with
+  `mem_staticDomain_self_iff` first.
+- § 3: `AdSCauchyEmbedding.lean` compiled with the four instances.
+- § 4: a scoping dispatch that writes one of the routes.

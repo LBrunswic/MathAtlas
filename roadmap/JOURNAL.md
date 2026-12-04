@@ -1827,3 +1827,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 989facf1 c66f3803 11c91674 (ledgers)
 - wall time: 12:48–13:30; agents in parallel: 2
 - next: T-bbs-ads-cauchy-record (its dependencies now done) needs the planner to move it to ready, then T-bbs-ads-cauchy-embedding
+
+## 2026-12-04 13:45 · plan (BBS, sixteenth)
+- planner: ready T-bbs-ads-cauchy-record (one call of isCauchySurfaceFor_restrictOpens_of_sing_eq_empty, generalised to every open U ⊇ slice in which it is Cauchy; the first κ = −1 IsCauchySurfaceFor and IsGloballyHyperbolic, and coincide applied), new ready T-bbs-ads-static-domains (adsStaticDomainOf f, the nested sub-domain V, causality of restricted Causalities; GX/Lorentz); T-bbs-ads-cauchy-embedding refined (on both); NOTES N23
+- not ready (no honest route): s6-pushup at line points, s6-line-time, closure edgelessness, ctc-vertex, btz gluing
+- no delegated ruling; curation: an image-cauchy note re-pointed
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-ads-cauchy-record, T-bbs-ads-static-domains (dispatched with --owner closer, BBS focus; five non-BBS master/builder targets fill the default wave first)
