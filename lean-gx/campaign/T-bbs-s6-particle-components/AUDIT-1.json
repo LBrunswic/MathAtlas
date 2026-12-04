@@ -1,0 +1,63 @@
+{
+ "target": "T-bbs-s6-particle-components",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "decls_checked": [
+  {
+   "decl": "GX.SingularChartStructure.locallyConnectedSpace_of_forall_isSingLinePoint",
+   "faithful": true,
+   "notes": "Hypotheses [LocallyConnectedSpace (kModel κ 2)] and ∀ x ∈ A.sing, A.IsSingLinePoint x; conclusion LocallyConnectedSpace M. Weaker than N32 § 2 (every κ, every link type), discharged at κ = −1. Singular case uses the strict IsSingLinePoint.exists_isConnected_reg_subset (V ∖ sing connected) and interior_sing_eq_empty_of_forall_isSingLinePoint; regular case ChartedSpace.locallyConnectedSpace on regOpens. Honest."
+  },
+  {
+   "decl": "GX.locPathConnectedSpace_kModel_neg_one",
+   "faithful": true,
+   "notes": "Applies locPathConnectedSpace_of_isLocalHomeomorph_surjective to the covering adsCoverNormed (strict GX: isCoveringMap_adsCoverNormed, surjective_adsCoverNormed) with M := kModel (-1) 2 charted over itself. kModel κ d = {p | kForm κ p = 1}, the genuine model. Honest."
+  },
+  {
+   "decl": "GX.SingularChartStructure.IsParticleStructure.isClopen_connectedComponent",
+   "faithful": true,
+   "notes": "IsClopen (connectedComponent x) for every particle structure at κ = −1, via mathlib's isClopen_connectedComponent under the proved local connectedness."
+  },
+  {
+   "decl": "GX.inextensible_iff_of_isClosed",
+   "faithful": true,
+   "notes": "K : Opens M with IsClosed (K : Set M), so K is clopen; openness is used through the Opens type (hKc := ⟨hK, K.isOpen⟩) and in causalCurveIn_iff_top_and_mapsTo. Statement C.Inextensible K I c ↔ C.Inextensible ⊤ I c ∧ MapsTo c I K checked against lean-causal's CausalCurveIn / StrictlyExtends / Inextensible (Causal/Inextensible.lean l.164–185); every Causality, every space. The forward direction rests on CausalCurveIn.mapsTo_of_isClopen (continuity on segments via CurveOn.continuousOn, image of uIcc preconnected)."
+  },
+  {
+   "decl": "GX.isCauchySurfaceOn_inter_of_isClosed",
+   "faithful": true,
+   "notes": "C.IsCauchySurface S → C.IsCauchySurfaceOn K (S ∩ K), K clopen as above, against Causal/Cauchy.lean l.73–77."
+  },
+  {
+   "decl": "GX.isCauchySurface_restrict_toSubtype_of_isClosed",
+   "faithful": true,
+   "notes": "((C.restrict K).toSubtype).IsCauchySurface (Subtype.val ⁻¹' S), through the strict isCauchySurface_restrict_toSubtype_iff (C U T)."
+  },
+  {
+   "decl": "GX.SingularChartStructure.adsParticleCausality_restrictOpens",
+   "faithful": true,
+   "notes": "Equality of Causalities (A.restrictOpens U).adsParticleCausality hA.restrictOpens = ((A.adsParticleCausality hA).restrict U).toSubtype, every open U; non-emptiness unused (a weakening, disclosed)."
+  },
+  {
+   "decl": "GX.SingularChartStructure.IsParticleStructure.exists_component",
+   "faithful": true,
+   "notes": "K : Opens M equal to connectedComponent x, closed, ConnectedSpace K, T2Space M → T2Space K, (A.restrictOpens K).IsParticleStructure, and the Cauchy transport for the Causality of record, for every S. Matches (iv) of the roadmap block; no added hypothesis."
+  }
+ ],
+ "instances": {
+  "GX.GammaLinkCircle.DevData.locallyConnectedSpace_suspSusp": "genuine particle structure e(𝔢(L)) at a time-like line (Δ.isParticleStructure (-1) hp); one component.",
+  "GX.diagCausality": "a genuine lean-causal Causality on every space: le U x y := x = y ∧ x ∈ U, lt := False; all Precausality/Causality fields discharged, isOpen fields on the empty set. Abstract, disclosed in SCOPE (a) and allowed by the roadmap block.",
+  "GX.exists_isClosed_ne_top_isCauchySurface_restrict": "non-vacuous: an auditor probe (deleted) proved that the constant curve over univ is Inextensible ⊤ for diagCausality Bool, hence ¬ (diagCausality Bool).IsCauchySurface ∅, and likewise ¬ ((diagCausality Bool).restrict {true}).toSubtype.IsCauchySurface ∅ (through inextensible_iff_of_isClosed and isCauchySurface_restrict_toSubtype_iff). So univ being Cauchy, in M and in the clopen K = {true} ≠ ⊤, ≠ ⊥, is a substantive statement, not a vacuous one."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/ParticleComponents.lean: exit 0, no output; no set_option in the file. lake build GXScaffold.BBS.ParticleComponents: success (no concurrent lake build). The single grep hit for sorry is the docstring text « 0 `sorry` ». #print axioms on all 18 declarations named in REPORT: [propext, Classical.choice, Quot.sound]. Name clashes: `import GX` + the module elaborates clean; `lake env lean scaffold/GXScaffold.lean` exit 0. DEC-33 gate (scripts/causal_import_gate.py): ok. No declaration named not_…. Probes written under the campaign directory and deleted."
+ },
+ "scope": "git status --short outside papers/*/certificate restatement files and roadmap/roadmap.toml (present at session start, other loops): only lean-gx/scaffold/GXScaffold.lean (one ParticleComponents import line, beside the concurrent closers' LineAtlas/LineAtlasBridge/LineChronal lines), the new ParticleComponents.lean and the campaign directory. Nothing outside the dispatch.",
+ "docstring_contract": "Title, quoted N32 § 2 sentences, Main declarations, Hypothesis checklist (✓/⚠ weakened, no strengthening), SCOPE (a)–(d), Provenance: present and true. No label marked (no ledger label); bold entries are declaration names, the lean-gx convention.",
+ "findings": [],
+ "notes": "Names ending in _of_isClosed take K : Opens M, so the hypothesis is clopen (openness through the Opens type), as the docstring says (« every open K closed in M »); not a defect. The roadmap block's path lean-gx/GX/BBS/ParticleComponents.lean is replaced by the scaffold path per the dispatch (graduation by git mv), disclosed in REPORT notes."
+}

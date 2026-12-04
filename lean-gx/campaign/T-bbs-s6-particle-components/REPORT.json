@@ -1,0 +1,94 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-particle-components",
+ "files": [
+  "scaffold/GXScaffold/BBS/ParticleComponents.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": {
+  "(i) local connectedness": [
+   "GX.IsOpen.isConnected_of_isConnected_diff",
+   "GX.SingularChartStructure.locallyConnectedSpace_of_forall_isSingLinePoint",
+   "GX.locPathConnectedSpace_kModel_neg_one",
+   "GX.SingularChartStructure.IsParticleStructure.locallyConnectedSpace",
+   "GX.SingularChartStructure.IsParticleStructure.isClopen_connectedComponent"
+  ],
+  "(ii) clopen restriction, every Causality": [
+   "GX.causalCurveIn_iff_top_and_mapsTo",
+   "GX.CausalCurveIn.mapsTo_of_isClopen",
+   "GX.inextensible_iff_of_isClosed",
+   "GX.inextensible_iff_of_isClosed_of_mapsTo",
+   "GX.isCauchySurfaceOn_inter_of_isClosed",
+   "GX.isCauchySurface_restrict_toSubtype_of_isClosed"
+  ],
+  "(iii) Causality of record": [
+   "GX.SingularChartStructure.adsParticleCausality_restrictOpens"
+  ],
+  "(iv) assembly": [
+   "GX.SingularChartStructure.IsParticleStructure.isCauchySurface_restrictOpens_of_isClosed",
+   "GX.SingularChartStructure.IsParticleStructure.exists_component"
+  ],
+  "instances": [
+   "GX.GammaLinkCircle.DevData.locallyConnectedSpace_suspSusp",
+   "GX.diagCausality",
+   "GX.diagCausality_isCauchySurface_univ",
+   "GX.exists_isClosed_ne_top_isCauchySurface_restrict"
+  ]
+ },
+ "status": "closed",
+ "hypotheses": [
+  {
+   "target": "A : SingularKStructure (-1) M",
+   "here": "carried in (iii), (iv); weakened for local connectedness to every kappa with [LocallyConnectedSpace (kModel kappa 2)], discharged at kappa = -1 by GX.locPathConnectedSpace_kModel_neg_one"
+  },
+  {
+   "target": "hA : A.IsParticleStructure",
+   "here": "carried; weakened for local connectedness to: every singular point is a singular-line point (IsSingLinePoint, any link type)"
+  },
+  {
+   "target": "K clopen",
+   "here": "carried as K : Opens M with IsClosed (K : Set M); (ii) holds for every Causality of every space, no kappa-structure"
+  },
+  {
+   "target": "U open, nonempty (iii)",
+   "here": "weakened: every open U, non-emptiness unused"
+  },
+  {
+   "target": "Hausdorff when M is",
+   "here": "carried (subtype instance), a conjunct T2Space M -> T2Space K of exists_component"
+  }
+ ],
+ "instances": [
+  "GX.GammaLinkCircle.DevData.locallyConnectedSpace_suspSusp Δ hp: e(𝔢(L)) of a time-like line (minkQ C.pt < 0) is locally connected and connectedComponent x = univ for every x (one component), through IsParticleStructure.locallyConnectedSpace of Δ.isParticleStructure (-1) hp",
+  "GX.exists_isClosed_ne_top_isCauchySurface_restrict: K = {true} in Bool, closed, K ≠ ⊤ and K ≠ ⊥, (diagCausality Bool).IsCauchySurface univ and ((diagCausality Bool).restrict K).toSubtype.IsCauchySurface (Subtype.val ⁻¹' univ) through isCauchySurface_restrict_toSubtype_of_isClosed (an abstract Causality: disclosed)",
+  "hypothesis [LocallyConnectedSpace (kModel κ 2)]: instance at κ = −1 is GX.locPathConnectedSpace_kModel_neg_one (via the LocPathConnectedSpace → LocallyConnectedSpace instance)",
+  "hypothesis ∀ x ∈ A.sing, A.IsSingLinePoint x: every particle structure, fun _ hx => hA.isSingLinePoint hx; e.g. Δ.isParticleStructure (-1) hp"
+ ],
+ "findings": [
+  "N32 § 2's [r] claims (local connectedness of a particle structure, clopen components, inextensibility and the Cauchy property passing to a clopen K, the Causality of record of A.restrictOpens U being ((adsParticleCausality hA).restrict U).toSubtype) are all proved, with no added hypothesis.",
+  "The clopen transport needs no κ-structure: it holds for every Causality of every topological space, and the restriction of the Causality of record holds for every open U, empty or not.",
+  "Local connectedness holds at every κ for which X_κ is locally connected and for every link type of the singular lines (time-likeness unused); only the regular-point case uses κ = −1."
+ ],
+ "questions": [],
+ "extra_decls": [
+  "GX.IsOpen.isConnected_of_isConnected_diff",
+  "GX.causalCurveIn_iff_top_and_mapsTo",
+  "GX.CausalCurveIn.mapsTo_of_isClopen",
+  "GX.diagCausality"
+ ],
+ "kb_proposals": [
+  "A particle structure at κ = −1 is locally connected (GX.SingularChartStructure.IsParticleStructure.locallyConnectedSpace), so connectedComponent x is clopen and IsParticleStructure.exists_component gives it as an Opens with a connected particle structure and the transported Cauchy surface.",
+  "For every Causality C and open K closed in M, C.Inextensible K I c ↔ C.Inextensible ⊤ I c ∧ MapsTo c I K (GX.inextensible_iff_of_isClosed); a Cauchy surface S of M gives ((C.restrict K).toSubtype).IsCauchySurface (Subtype.val ⁻¹' S) by GX.isCauchySurface_restrict_toSubtype_of_isClosed.",
+  "(A.restrictOpens U).adsParticleCausality hA.restrictOpens = ((A.adsParticleCausality hA).restrict U).toSubtype for every open U (GX.SingularChartStructure.adsParticleCausality_restrictOpens); rewrite with it to move Causal facts into the restriction.",
+  "GX.diagCausality M (x ≤_U y iff x = y ∈ U, no chronology) is a Causality on every space whose causal curves are constant, so univ is a Cauchy surface: a cheap instance for statements about an abstract Causality on a disconnected space."
+ ],
+ "notes": "Sorry-free, passes lake env lean -DwarningAsError=true, sets no linter option, imports only the strict GX.BBS.GerochSing and GX.BBS.RestrictCauchy (no Causal.* import, DEC-33). Name clashes checked by elaborating import GX + the module, and the whole scaffold root (scaffold/GXScaffold.lean), both clean. The roadmap block names lean-gx/GX/BBS/ParticleComponents.lean; per the dispatch the file is in the scaffold and graduates by git mv. SCOPE discloses: the K ≠ ⊤ instance of (ii) is an abstract (diagonal) Causality on Bool, not a disconnected particle structure; the Cauchy notion transported is lean-causal's IsCauchySurface, not the record IsCauchySurfaceFor; local connectedness for κ ≠ −1 rests on the hypothesis that X_κ is locally connected; the step « K meets ι(i(S)) » stays in T-bbs-s6-countable-cofinality."
+}
