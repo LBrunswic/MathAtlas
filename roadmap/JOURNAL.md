@@ -1970,3 +1970,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-line-proper-time, T-bbs-s6-geroch-sing, T-bbs-ds-isotropic-total
+
+## 2026-12-04 18:10 · wave of 3 · T-bbs-s6-line-proper-time, T-bbs-s6-geroch-sing, T-bbs-ds-isotropic-total
+- T-bbs-s6-line-proper-time: proper time along a singular line; chart changes are local translations (the form lean-causal's line development reads); the planner's centring clause only modulo 2π; audit minor (fixed)
+- T-bbs-s6-geroch-sing: a connected Hausdorff particle structure is second countable iff its singular set is Lindelöf; audit clean
+- T-bbs-ds-isotropic-total: leaves linearly ordered on Hausdorff surfaces without CCC; T2 necessary, no-CCC needed only for antisymmetry; audit minor (fixed)
+- lean-gx: 199 strict files; the strict GerochRegular and HSIsotropicOrient docstrings updated to point at the new modules
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's); gate read before statuses and push
+- commits: 4562457f c58ede59 9c3654d2 c474257d (ledgers)
+- wall time: 17:20–18:10; agents in parallel: 3
+- next: the planner (T-bbs-s6-line-inextensible: the translation atlas and exists_chronal_line; then geroch-lines and countable-cofinality)
