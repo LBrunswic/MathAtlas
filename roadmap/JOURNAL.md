@@ -1774,3 +1774,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: e6a280e4 ffcb99a0 e2f47707 afc88342 (ledgers)
 - wall time: 10:51–11:40; agents in parallel: 3
 - next: no BBS closer ready; T-bbs-s6-coincide (its lemmas done) and T-bbs-s6-pushup need the planner; ledger curation debt (seven bbs rows with strict Lean uncurated)
+
+## 2026-12-04 12:05 · plan (BBS, thirteenth) and bbs curation
+- planner: T-bbs-s6-coincide ready (general form: two isometric embeddings agreeing on a Cauchy surface of record are equal, κ = −1, particle structures); new ready T-bbs-ads-cover-static (ũAdS₃ as lean-causal's static spacetime, push-up), T-bbs-s6-chronal-neighbours (every point of a particle structure in Z⁻ ∩ Z⁺; bordgh without hZ); new planned T-bbs-s6-pushup-regular, T-bbs-s6-image-cauchy; T-bbs-s6-pushup re-scoped to the line points; NOTES N20
+- delegated ruling DEC-277: bbslem:coincide of record in the general form above, the printed lemma its corollary
+- curation (master, from the planner's proposals): bbslem:CTC, bbsthm:stabletime, bbslem:singstable, bbsrem:cauchy_embedding_image_cauchy, bbslem:closure_closed_edgeless_achronal, bbsrem:open_domain_intersection_future curated partial with their strict decls; bbsrem:defined_cauchy_surfaces_smooth has no Lean (re-pointed only); every stale T-bbs-layer-home / DEC-214 blocker dropped or re-pointed
+- found: the bbs ledger.json had not been re-curated (tools/ledger_curate.py) since several waves, so curation.toml edits (bordgh's bucket among them) were not in the ledger; applied now. One bbslem:CTC finding (l.1080, in the proof, « imprecise, not refuted ») was worded « wrong as written », a restate trigger: reworded; the closure row leaves the helper not_lt_of_mem_closure out of decls (not a refutation). restate detect bbs: 0 unregistered
+- gates: roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- next: T-bbs-s6-coincide, T-bbs-ads-cover-static, T-bbs-s6-chronal-neighbours (lean-gx, disjoint)

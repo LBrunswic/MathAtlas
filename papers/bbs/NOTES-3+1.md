@@ -2748,3 +2748,197 @@ and a connected causal curve) then assemble `bbslem:coincide`.
 - § 3: `RegConnected.lean`.
 - § 4: `SurfaceRigidity.lean`, with the κ = 0 identity instance.
 - Then `Coincide.lean`.
+
+## N20 (2026-12-04) — after `RegConnected`, `SurfaceRigidity` and `BordGH`: `bbslem:coincide` assembled against the strict names, with two steps the earlier routes left implicit; ũAdS₃ is a static spacetime over the gnomonic hemisphere, which gives push-up at regular points; what push-up still needs at a line point
+
+*The planner's entry, for roadmap targets T-bbs-s6-coincide (made ready), T-bbs-ads-cover-static
+(new, ready), T-bbs-s6-pushup-regular (new, planned) and the re-scoping of T-bbs-s6-pushup.
+**[l]** is a verbatim quote of a strict declaration or docstring of lean-causal or lean-gx at the
+hub's `HEAD` (a478718d), with its file. **[p]** is a verbatim quote of
+`papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning, checked against the
+declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** `bbslem:coincide` holds in a factorised form, for any two isometric embeddings that
+  agree on a Cauchy surface of the source. The target's Cauchy clause is not needed. The earlier
+  routes (N17 § 6, N18 § 4, N19 § 4) left two steps implicit. The first is open-set rigidity at
+  an arbitrary point of `X_κ`; `kGroup_eq_of_eqOn` covers only `{x₀ > −1}`. The second is that a
+  Cauchy surface has regular points near each of its singular points, which comes from
+  edgelessness and push-off **[r]**.
+- **§ 2.** The relations of `ũAdS₃` are those of lean-causal's static spacetime over the open
+  hemisphere, read in the gnomonic coordinate. Static spacetimes have push-up in every open set, so
+  `ũAdS₃` has it, and so has every regular chart of a singular AdS structure **[r]**.
+- **§ 3.** At a time-like line point no route to `PushUpOn` is written. Three statements are
+  missing **[r]**.
+
+### 1. `bbslem:coincide`
+
+**[p]** l.2600–2601: « Let $i_1: (M, S) \to (M', S')$, $i_2: (M, S) \to (M', S')$ two Cauchy
+embeddings into the same marked globally hyperbolic singular AdS spacetime $(M', S')$. Assume that
+$i_1$ and $i_2$ coincide on $S$. Then, they coincide on the entire $M$. »
+
+**[p]** l.2610–2613: « Let now $x$ be any point in $M$. Since there is only a finite number of
+singular lines in $M$, there is a time-like geodesic segment $[y, x]$, where $y$ lies in $S$, and
+such that $[y, x[$ is contained in $M^\ast$ ($x$ may be singular). »
+
+**[l]** `lean-gx/GX/BBS/VertexGermRigidity.lean`, docstring of `kGroup_eq_of_eqOn`: « **Rigidity
+of `G_κ` on `X_κ`**: two elements agreeing on an open set of `X_κ` meeting `E_κ(p₀) = {x₀ > −1}`
+are equal. »
+
+**[l]** `lean-gx/GX/BBS/SurfaceRigidity.lean`, docstring of `kGroup_eq_one_of_eventuallyEq`:
+« **An element of `G_κ` fixing pointwise, near `u₀`, the image of a map into `X_κ` whose
+differential at `u₀` has rank `≥ d` is `1`.** »
+
+**[l]** `lean-gx/GX/BBS/Achronal.lean`, docstring of `IsEdgeCond`: « **The edge condition at `x`
+in `U`**: every curve of `Γc` in `U` from the `Γp`-past of `x` in `U` to its `Γp`-future in `U`
+meets `S`. »
+
+**[l]** `lean-gx/GX/BBS/PushOff.lean`, docstring of `IsPushNbhd`: « **A push-off neighbourhood of
+`z` in `U`** (N15 § 1, step A): an open `V ∋ z` inside `U`, regular if `z` is, with open local
+future and past at `z` if `z` is singular, such that every regular point of the local past of `z`
+in `V` (or `z` itself) is joined to every regular point of the local future (or `z`), not both
+equal to `z`, by a regular time-like curve inside `U`. »
+
+**[l]** `lean-causal/Causal/CauchySeparation.lean`, docstring of
+`IsCauchySurface.cover_of_t1_secondCountable`: « Step (1): in a T1, second countable space, every
+point lies on an inextensible causal curve (the constant one, extended), which meets a Cauchy
+surface `S` at a point comparable with it, so `M = J⁺(S) ∪ J⁻(S)`. »
+
+**[r]** The statement of record: `κ = −1`, `A.IsParticleStructure`, `M` T1 and second countable
+(DEC-274 (a)'s convention), `N` Hausdorff, `i₁`, `i₂` isometric embeddings with
+`A.IsCauchySurfaceFor C S` and `EqOn i₁ i₂ S`; then `i₁ = i₂`. Let `W = interior {i₁ = i₂}`.
+
+1. *Open-set rigidity.* If `g ∈ kGroup κ 2` fixes a non-empty open `O ⊆ X_κ`, take `q ∈ O` and
+   `f(u) = (q + u)/√(kForm κ (q + u))` on `q^⊥ = {kPolar κ q u = 0}`, near `u = 0`. Then `f` is
+   differentiable with values in `X_κ`, its differential at `0` is the inclusion of `q^⊥` (rank 3),
+   and `g ∘ f = f` near `0`, so `g = 1` by `kGroup_eq_one_of_eventuallyEq`. The condition
+   `x₀ > −1` of `kGroup_eq_of_eqOn` is not needed.
+2. *Regular points of `S` near a singular one.* Let `s ∈ S ∩ sing` and `O ∋ s` open. The edge
+   clause of `IsSpacelikeSurface` gives `U` with the edge condition at `s`, the past and future for
+   `IsCurve (KLt κ)` and the joining curves `IsCurve (KLe κ)`. `exists_isPushNbhd` in
+   `O ∩ interior U` gives `V`. At the singular `s`, `PastIn V s` and `FutIn V s` are open and
+   non-empty (`futIn_ball_eq_all`, the cones over `ℍ^∓` in a small ball), so they hold regular
+   points `a`, `b` (`exists_notMem_sing`). The regular time-like curve of `IsPushNbhd` from `a` to
+   `b` lies in `O ∩ U` and is causal, so the edge condition puts one of its points in `S`. That
+   point is regular and in `O`.
+3. *`W` is clopen and contains `S`.* `S ∖ sing ⊆ W` is `eventuallyEq_of_eqOn_spacelikeC1` on
+   `T = S ∩ singᶜ`.
+   - At a regular `x ∈ closure W`, `i₁ x = i₂ x` (continuity, `N` Hausdorff). In one chart of `A`
+     at `x` and one of `B` at `i₁ x`, the readings `g₁`, `g₂` agree on the open image of `W`, so
+     `g₁ = g₂` by step 1 and `x ∈ W`.
+   - At a singular `x ∈ closure W`, `exists_isConnected_reg_nhds` gives `V` with `V ∖ sing`
+     connected. `W ∩ (V ∖ sing)` is non-empty (density) and clopen in `V ∖ sing` (the regular
+     case), so `i₁ = i₂` on `V ∖ sing`, and on `V` by density and continuity.
+   - With step 2, `S ⊆ closure (S ∖ sing) ⊆ W`.
+4. *Every point.* `x ∈ J⁺(S) ∪ J⁻(S)` by `cover_of_t1_secondCountable`. A causal curve from a
+   point of `S` to `x` (`causallyArcConnected`) has a connected image meeting `W`, so `x ∈ W`.
+
+The paper's « finite number of singular lines » and exponential map are replaced by steps 2–3.
+The target's Cauchy clause and its global hyperbolicity are not used. So the factorised form is
+stronger than printed, and `bbslem:coincide` is its corollary. The paper's `x ∈ M` is any point:
+step 4 needs `M = J⁺(S) ∪ J⁻(S)`, hence second countability. A delegated DEC row is to record
+that reading (the report).
+
+### 2. `ũAdS₃` as a static spacetime
+
+**[p]** l.446–448: « One needs also to consider the universal covering $\uAdS_3$. It is
+conformally isometric to $\D^2 \times \R$ equipped with the metric $ds^2_0 - dt^2$. »
+
+**[l]** `lean-gx/GX/BBS/AdSCoverFutures.lean`, docstring of `kle_adsCover_iff`: « **The causal
+relation near the diagonal, through the hemisphere**: for `−1 < ⟨π z, π w⟩` and
+`0 ≤ θ_w − θ_z < π`, `KLe (−1) (π z) (π w)` iff `d(Y_z, Y_w) ≤ θ_w − θ_z`. »
+
+**[l]** `lean-gx/GX/BBS/AdSCoverFutures.lean`, docstring of `adsSphDist_adsFutCurve_add`: « **The
+distances add up along the great arc**: for `0 ≤ u₁ ≤ u₂`,
+`d(Y_z, Y(u₂)) = d(Y_z, Y(u₁)) + d(Y(u₁), Y(u₂))`. »
+
+**[l]** `lean-causal/Causal/Static.lean`, module docstring: « Push-up in every open set (`pushUp`):
+a chronological curve followed by a causal one is re-timed inside a tube of the open set
+(`staticLt_of_staticLt_of_staticLe`). »
+
+**[l]** `lean-causal/Causal/Flat/IsomCausal.lean`, docstring of `eq_of_agree_on_basis`: « **Two
+causalities absolutely minimal on every open set, which agree on every member of a basis of the
+topology, are equal.** »
+
+**[r]**
+- Give `ℝ²` (the gnomonic coordinate `y` of `AdSCover 2`) the distance `adsSphDist`, the angle
+  between `Y_y = (1, y)/√(1 + |y|²)` and `Y_{y′}`. This is the round metric of the open
+  hemisphere. Its topology is the Euclidean one, and it is a geodesic space: the great arc is the
+  gnomonic segment, and `adsSphDist_adsFutCurve_add` makes the distance additive along it, so the
+  arc-length reparametrisation is a constant-speed geodesic.
+- On `(a, b) × K`, with `K` open and Euclidean-convex in `y`, both causalities have explicit
+  relations, `d ≤ Δθ` and `d < Δθ`. On the `ũAdS₃` side, the converse half
+  (`adsSphDist_le_of_adsCoverCausality_le`) holds in every `U`, and the direct half needs only
+  `adsFutCurve z w` inside `U`, which `(a, b) × K` contains. On the static side, the geodesic is
+  that same segment.
+- Geodesic balls of the hemisphere are convex in `y`: `d(Y_c, Y_y) < ρ` reads
+  `√(1 + |y|²) < (1 + ⟨c, y⟩)/(cos ρ · √(1 + |c|²))`, a convex function below an affine one. So
+  the sets `(a, b) × K` form a basis.
+- Both causalities are absolutely minimal, so `eq_of_agree_on_basis` identifies them. Then
+  `adsCoverCausality` has `PushUp`.
+- At a regular point of any singular AdS structure, a chart lifted to `ũAdS₃` by a local section
+  of the covering is a chart isomorphism, and `pushUpOn_of_chartIso` gives `PushUpOn` on its
+  source. For targets without particles, this removes the push-up hypothesis of `bbscor:bordgh`.
+
+### 3. Push-up at a line point: what is missing
+
+**[l]** `lean-causal/Causal/ArcConnected.lean`, `PushUpOn`: `∀ U : Opens M, U ≤ W → ∀ ⦃x y z : M⦄,
+    (C.lt U x y → C.le U y z → C.lt U x z) ∧ (C.le U x y → C.lt U y z → C.lt U x z)`
+
+**[l]** `lean-causal/Causal/DeuxPushup.lean`, docstring of
+`pushUpOn_of_causallyPlainOn_of_absolutelyMinimalOn`: « **Finding.** On a `T1` space, an
+absolutely minimal, causally plain open subset has the push-up property. »
+
+**[r]**
+- `PushUpOn W` quantifies over every open `U ⊆ W`, so a statement about the cones of balls at a
+  point does not give it directly.
+- At regular points, § 2 avoids the difficulty by a chart onto a model that has `PushUp` in every
+  open set. The vertex model `e(𝔢(L))` has no such statement.
+- Three steps are missing:
+  1. the local causal future of a line point, the `KLe` twin of `futIn_ball_eq_all`;
+  2. `J⁺_V(w) ⊆ I⁺_V(w′)` for `w′` below `w` on the line, through the centring translations of
+     TimelikeCausality;
+  3. either `PushUp` of the chain causality of `e(𝔢(L))` itself, so that `pushUpOn_of_chartIso`
+     applies, or `CausallyPlainOn` near the vertex.
+- T-bbs-s6-pushup keeps these steps and stays planned. Its first question is which of the two
+  forms in step 3 to prove.
+
+### 4. What would settle this entry
+
+- § 1: `Coincide.lean` compiled with the sheet and slab instances. Then `bbslem:coincide` is
+  closed in the factorised reading.
+- § 2: `AdSCoverStatic.lean` (`adsCoverCausality = ` the transported `staticCausality`, and
+  `PushUp`), then `PushUpRegular.lean`.
+- § 3: a statement of push-up in `e(𝔢(L))`, L time-like, or a line point where it fails.
+
+### 5. The image remark and chronal neighbours (addendum, same run)
+
+**[l]** `lean-gx/GX/BBS/CauchyEmbedding.lean`, module docstring, SCOPE (a): « The local clauses are
+proved here along the isomorphism; closedness and the relational acausality of the image are
+hypotheses (closedness follows from compactness of `S'`, which § 6.5 assumes of `S` only,
+l.2578). »
+
+**[l]** `lean-causal/Causal/Splitting.lean`, docstring of `Jplus_diff_eq_Iplus`: « **Target 3,
+future side.** Let `U` be open, `S ∩ U` acausal in `U` (for `≤_U`) and a Cauchy surface of `U`,
+`M` push-up, no point of `S ∩ U` chronologically related to itself in `U`. If every point of
+`J⁺_U(S ∩ U) ∖ S` carries a chronal thread in `U`, then `J⁺_U(S ∩ U) ∖ S = I⁺_U(S ∩ U)`. »
+
+**[r]**
+- *Acausality of the image.* On a T1, second countable target, the relational acausality that
+  `isCauchySurfaceFor_image` carries is discharged. Curves extend
+  (`curvesExtend_of_t1_secondCountable`) and the chain Causality is arc-connected, so
+  `isCauchySurfaceFor_image_of_curvesExtend` applies.
+- *Closedness of the image.* This needs more. The classical argument takes p in the closure of `S`
+  and an inextensible *time-like* curve through p, which meets `S` at some q. Then q ≪ p (or
+  p ≪ q), and the open `I⁺(q)` meets `S` near p, against achronality.
+  - lean-causal extends causal curves only. With q ≤ p alone, nothing follows.
+  - The alternative is `J⁺(S) ∖ S = I⁺(S)`, which needs push-up (`Jplus_diff_eq_Iplus` above).
+  - So T-bbs-s6-image-cauchy waits on T-bbs-s6-pushup, or on a chronal-extension lemma.
+- *Chronal neighbours.* Every point of a particle structure at κ = −1 lies in `Zminus ∩ Zplus`.
+  At a regular point, a short time-like geodesic `cos t · q + sin t · v` of `X₋₁` does it. At a
+  singular point, `futIn_ball_eq_all` gives the cones over `ℍ^±` in every small ball, non-empty
+  for a time-like link. This removes the hypothesis `hZ` of `IsCauchyEmbeddingFor.bordgh` for
+  § 6 targets. It is T-bbs-s6-chronal-neighbours (ready).
+- *What would settle this section:* `ChronalNeighbours.lean` compiled; then a chronal-extension
+  lemma, or `PushUp` of the § 6 class, for the closedness.
