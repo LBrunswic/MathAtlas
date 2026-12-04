@@ -1996,3 +1996,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: d9533454 144bc3b0 ec600ea3 3eea745d (ledgers)
 - wall time: 17:55–18:35; agents in parallel: 3
 - next: the planner (T-bbs-s6-line-inextensible assembly; then geroch-lines and countable-cofinality)
+
+## 2026-12-04 18:45 · plan (BBS, twenty-sixth)
+- planner: ready T-bbs-s6-line-inextensible (the assembly, in GX/Lorentz for DEC-33: chronal inverse charts, exists_chronal_line on A.sing, components Lindelöf and locally onto, each meets a Cauchy surface exactly once), new ready T-bbs-s6-component-count (plain topology: components meeting a second countable Σ once are countably many, T Lindelöf); geroch-lines and countable-cofinality refined (their remaining steps now citations or the two new pieces); NOTES N33
+- no delegated ruling
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-line-inextensible, T-bbs-s6-component-count

@@ -4775,3 +4775,111 @@ package `orbit-surface-topology` that DEC-215 names does not exist yet.
   `M`.
 - § 3: the closer's reading of the degree-2 space-like link, and a foliation chart at `p̄`, or a
   disclosed reason why only (i)–(ii) hold.
+
+## N33 (2026-12-04) — after `LineChronal`, `LineAtlas` and `ParticleComponents`: the assembly of the line development is ready under `GX/Lorentz`; the Lindelöf count of the lines is model-free topology; what is left of `CountableCofinality` is two short assemblies
+
+*The planner's entry, for roadmap targets T-bbs-s6-line-inextensible (made ready, re-scoped),
+T-bbs-s6-component-count (new, ready), T-bbs-s6-geroch-lines and T-bbs-s6-countable-cofinality
+(refined, planned). **[l]** is a verbatim quote of a strict declaration or docstring of lean-gx,
+lean-causal or mathlib, with its file and line (lean-causal at the hub's `HEAD` 4b3c1450 unless
+lean-gx's `Causal` pin 51cbb004 is named; mathlib at `fabf563a`). **[r]** is the planner's
+reasoning, checked against the declarations it names but not compiled. No earlier entry is
+edited.*
+
+### Outcome
+
+- **§ 1.** N32 § 1 left the assembly planned on the atlas and the chronal clause. Both are now
+  built, so the assembly is ready. Its file is `GX/Lorentz/LineInextensible.lean`: it applies
+  `Causal.LineDevelopment`, and the DEC-33 gate allows that only under `GX/{BTZ,Lorentz}`. N32's
+  claim that a `GX/BBS` module may import it was wrong, and the closer of T-bbs-s6-line-atlas
+  corrected it. « Meets a Cauchy surface exactly once » is lean-causal's definition applied to an
+  inextensible curve over `ℝ`. It needs no further Cauchy theory, so it is not split **[r]**.
+- **§ 2.** The Lindelöf count in lean-causal's `E_{≥0}` proof uses the lines through three facts
+  only. So it is stated once, model-free, in `GX/Topology/ComponentCount.lean`. That target is
+  ready and independent of § 1. T-bbs-s6-geroch-lines becomes the assembly of the two **[r]**.
+- **§ 3.** Two steps of T-bbs-s6-countable-cofinality are now a citation each: « a component
+  meets the Cauchy surface » and the count of the components. The assembly stays planned on
+  T-bbs-s6-geroch-lines **[r]**.
+- No reading arises. The three new statements are topology or an application of lean-causal's
+  definitions, and definitional choices are free (DEC-213). OQ-175 is left to the author.
+
+### 1. The assembly of the line development
+
+**[l]** `lean-gx/scripts/causal_import_gate.py` l.6: « Rules (DEC-33, BARBOT-INTERFACE.md): a module of `lean-gx` may import `Causal.*` only if it lives »
+
+**[l]** `lean-causal/Causal/LineDevelopment.lean` l.889 and l.891:
+« theorem exists_chronal_line [T2Space M] {C : Causality M} (hS : IsClosed S) » and
+« (hσ : ∀ i a b, Icc a b ⊆ J i → C.ChronalCurveOn ⊤ (σ i) a b) {p : M} (hp : p ∈ S) : »
+
+**[l]** `lean-gx/GX/BBS/LineAtlas.lean` l.164: « def J : Set ℝ := lineTheta R.pt '' {s | singLine R.L s ∈ R.φ.target} »
+
+**[l]** `lean-gx/GX/BBS/LineChronal.lean` l.255: « theorem particle_chronalCurveOn_singLine {A : SingularKStructure (-1) M} »
+
+**[l]** `lean-causal/Causal/Cauchy.lean` l.74: « ∀ (I : Set ℝ) (c : ℝ → M), C.Inextensible W I c → ∃! x, x ∈ c '' I ∩ S »
+
+**[r]** *The hypothesis `hσ`.* The atlas's inverse chart is `σ = φ⁻¹ ∘ singLine L ∘ θ⁻¹`
+(`TimelikeLineChart.σ_eq`). Take `a < b` with `[a, b] ⊆ J`. Then `s = θ⁻¹` satisfies the three
+hypotheses of `particle_chronalCurveOn_singLine`. It is continuous (`continuousOn_lineThetaInv`).
+It has `θ (s u) = u` on `J` (`lineTheta_lineThetaInv_of_mem_J`). And `singLine L (s u) ∈ φ.target`:
+`u = θ s₀` for some `s₀` with `singLine L s₀ ∈ φ.target` (the definition of `J`), and
+`θ⁻¹ (θ s₀) = s₀` (`lineThetaInv_lineTheta`). For `b ≤ a`, `CurveOn` asks a relation only
+between parameters `s < s′` of `Icc a b`, and there are none. So `exists_chronal_line` applies
+to `S = A.sing`, which is closed (`isClosed_sing`). It gives, through every singular point, an
+inextensible chronal `γ : ℝ → M` onto its component of `A.sing`.
+
+**[r]** *Exactly once, and discreteness.* `C.IsCauchySurface Σ` applied to `γ` over `univ` gives
+`∃! x, x ∈ range γ ∩ Σ`, i.e. the component meets `Σ` exactly once. `local_onto` at `t = 0` gives
+an open `W ∋ p` with `A.sing ∩ W ⊆ γ '' Ioo (−1) 1 ⊆ range γ`. So `W ∩ Σ ∩ A.sing` is the one
+point `p` when `p ∈ Σ`. This is lean-causal's argument (`countable_sing_inter`) word for word,
+and it uses no model. The target therefore states it for any Causality and any closed set with
+a chronal translation atlas, then specialises it. Its instance is the timeline with `Σ = {0}`.
+The library has no globally hyperbolic particle structure with a singular point
+(`GX/BBS/CauchySurface.lean` SCOPE), so the specialised form is disclosed as having no
+non-vacuous instance yet.
+
+### 2. The count, model-free
+
+**[l]** `lean-causal/Causal/Remarks/SingularRowsSecondCountable.lean`, the three lemmas its count
+rests on: l.203 « theorem exists_isOpen_inter_sing_subset [T2Space M] », l.216
+« theorem isLindelof_component [T2Space M] », l.227 « theorem existsUnique_mem_component_inter [T2Space M] »
+
+**[l]** `lean-gx/GX/BBS/GerochSing.lean` l.307–309: « theorem IsParticleStructure.secondCountableTopology_of_isLindelof_sing [T2Space M]
+    [ConnectedSpace M] (hA : A.IsParticleStructure) (hL : IsLindelof A.sing) :
+    SecondCountableTopology M := by »
+
+**[l]** mathlib `Mathlib/Topology/Bases.lean` l.469–471: « theorem _root_.Set.PairwiseDisjoint.countable_of_isOpen [SeparableSpace α] {ι : Type*}
+    {s : ι → Set α} {a : Set ι} (h : a.PairwiseDisjoint s) (ho : ∀ i ∈ a, IsOpen (s i))
+    (hne : ∀ i ∈ a, (s i).Nonempty) : a.Countable := »
+
+**[r]** Take `T ⊆ X` and `Σ` second countable. Suppose every component of `T` is Lindelöf, is a
+neighbourhood in `T` of each of its points, and meets `Σ` exactly once. Then `T ∩ Σ` is
+discrete in `Σ`, hence countable. Every component contains a point of `T ∩ Σ`, so there are
+countably many components. So `T` is Lindelöf. None of this sees a Causality.
+`GerochSing.lean` asks only `IsLindelof A.sing`, so with `T = A.sing` the conclusion of
+T-bbs-s6-geroch-lines is § 1 plus this count plus l.307. The mathlib lemma above gives the count
+of the components of a chain union too, applied in `Σ` to the traces `K ∩ Σ`. Those traces are
+open in `Σ`, since each component `K` is open (`ParticleComponents.lean`). Witness of necessity:
+on `ℝ` with the discrete topology, `T = univ` and `Σ = ∅` satisfy every hypothesis but the last,
+and `T` is not Lindelöf.
+
+### 3. What is left of `CountableCofinality`
+
+**[l]** `lean-causal/Causal/CauchySeparation.lean` l.97–98 (l.93–94 at the pin): « theorem IsCauchySurface.cover_of_t1_secondCountable [T1Space M] [SecondCountableTopology M]
+    (hS : C.IsCauchySurface S) (x : M) : x ∈ C.Jplus ⊤ S ∪ C.Jminus ⊤ S := »
+
+**[r]** A nonempty component `K` of the chain union is second countable by
+T-bbs-s6-geroch-lines. Its Causality of record has the Cauchy surface `K ∩ ι(i(S))`
+(`ParticleComponents.lean` (iv)). So `K ∩ ι(i(S))` is nonempty: a point of `K` is in
+`J⁺ ∪ J⁻` of it. That is one line, but it imports lean-causal, so the assembly goes to
+`GX/Lorentz/CountableCofinality.lean`. The rest is ComponentCount (v), mathlib's
+`secondCountableTopology_of_countable_cover`, and ExtensionChain's
+`countableCofinality_iff_secondCountable`.
+
+### What would settle this entry
+
+- § 1: `LineInextensible.lean` compiled. The route fails if `particle_chronalCurveOn_singLine`'s
+  target clause cannot be met on all of `J` (a point of `J` whose `θ⁻¹` leaves `φ.target`). The
+  index `A.sing` is already accepted by `exists_development` (`exists_lineDevelopment`).
+- § 2: `ComponentCount.lean` compiled, with its two instances.
+- § 3: settled when T-bbs-s6-countable-cofinality closes. It would be refuted by a component of
+  a chain union that misses `ι(i(S))`.
