@@ -2027,3 +2027,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 837a8470 abdfdb1f b9d9e10b (ledgers last)
 - wall time: 18:45–19:40; agents in parallel: 2
 - next: the planner (T-bbs-s6-countable-cofinality is planned: discharge the component hypothesis on chain unions)
+
+## 2026-12-04 19:50 · plan (BBS, twenty-eighth)
+- planner: T-bbs-s6-countable-cofinality ready (labels bbsprop:extension1, bbsrem:proof_above_sketchy_example; GerochLines per component through ParticleComponents.exists_component); new ready T-bbs-s6-common-sub (the maximal common sub-extension, open sets of e₁.N) and T-bbs-s6-extension-glue (the pair gluing through lean-causal's TwoPiece, in GX/Lorentz); new planned T-bbs-s6-glue-hausdorff (planner) and T-bbs-s6-extension2 (assembly); NOTES N35
+- no delegated ruling
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-countable-cofinality, T-bbs-s6-common-sub, T-bbs-s6-extension-glue

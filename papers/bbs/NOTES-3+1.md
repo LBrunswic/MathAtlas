@@ -5036,3 +5036,209 @@ T-bbs-s6-gh-particle, planned, owner planner.
   particle spacetime from `e(𝔢(L))` whose charts come with it. It would be refuted by a proof
   that the Causality of record of a particle structure never has a Cauchy surface meeting the
   singular set; nothing known suggests one.
+
+## N35 (2026-12-04) — after `GerochLines` and `CauchyComponents`: `bbsprop:extension1` is one assembly and is ready; `bbsprop:extension2` split along its proof into the maximal common sub-extension and the gluing (both ready), the Hausdorffness by maximality (no route yet) and the assembly
+
+*The planner's entry, for roadmap targets T-bbs-s6-countable-cofinality (made ready, now carrying
+`bbsprop:extension1` and `bbsrem:proof_above_sketchy_example`), T-bbs-s6-common-sub and
+T-bbs-s6-extension-glue (new, ready), T-bbs-s6-glue-hausdorff (new, planned, owner planner),
+T-bbs-s6-extension2 (new, planned), and T-bbs-s6-extension, T-bbs-s6-gh-particle (refined).
+**[l]** is a verbatim quote of a strict declaration or docstring of lean-gx or lean-causal, with
+its file and line (lean-gx at the hub's `HEAD` dc87a977; lean-causal at lean-gx's `Causal` pin
+51cbb004, read in `lean-gx/.lake/packages/Causal`, unless « hub HEAD » is named). **[t]** is a
+verbatim quote of `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning,
+checked against the declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** The component hypothesis of `CauchyComponents` is discharged by `GerochLines` applied
+  to each component, with nothing missing: connectedness, Hausdorffness, the particle structure
+  and the Cauchy surface of a component are one strict declaration, the Causality of a chain union
+  is the Causality of record by definition, and the trace of a second countable surface is second
+  countable. So `bbsprop:extension1` for DEC-279's class is one assembly. It is ready, with
+  `bbsrem:proof_above_sketchy_example` **[r]**.
+- **§ 2.** The maximal common sub-extension of `bbsprop:extension2` is ready. It is realised as an
+  open of the first extension, as lean-causal's `Pgcd` does, so that the bound of a chain stays
+  in `Type u`. Its one new lemma is the particle form of `RestrictCauchy` **[r]**.
+- **§ 3.** The gluing along any common sub-extension is globally hyperbolic once it is Hausdorff,
+  through lean-causal's model-free `TwoPiece`. Hence two maximal extensions with a Hausdorff
+  gluing are isomorphic. It is ready, independent of § 2 **[r]**. The Hausdorffness by maximality
+  (l.2708–2750) has no written route. It is recorded, owned by the planner.
+- **§ 4.** T-bbs-s6-gh-particle is unchanged. A second candidate is recorded **[r]**.
+- No reading arises. The class and « maximal » are DEC-279's, the realisation of common
+  sub-extensions in `e₁` is a definitional choice (DEC-213), and the Causality of a gluing is
+  forced (N28 § 1). OQ-175 is left to the author.
+
+### 1. `CountableCofinality`, and `bbsprop:extension1`
+
+**[l]** `lean-gx/GX/BBS/ParticleComponents.lean` l.284–290:
+« theorem IsParticleStructure.exists_component (hA : A.IsParticleStructure) (x : M) :
+    ∃ K : TopologicalSpace.Opens M, (K : Set M) = connectedComponent x ∧ IsClosed (K : Set M) ∧
+      ConnectedSpace K ∧ (T2Space M → T2Space K) ∧
+      (A.restrictOpens K).IsParticleStructure ∧
+      ∀ S : Set M, (A.adsParticleCausality hA).IsCauchySurface S →
+        ((A.restrictOpens K).adsParticleCausality hA.restrictOpens).IsCauchySurface
+          (Subtype.val ⁻¹' S) := by »
+
+**[l]** `lean-gx/GX/Lorentz/GerochLines.lean` l.101–103:
+« theorem secondCountableTopology_of_isCauchySurface [T2Space M] [ConnectedSpace M]
+    (hA : A.IsParticleStructure) {S : Set M} (hS : (A.adsParticleCausality hA).IsCauchySurface S)
+    [SecondCountableTopology S] : SecondCountableTopology M := »
+
+**[l]** `lean-gx/GX/BBS/ExtensionChain.lean` l.376–377:
+« def chainCausality : Causal.Causality (chainData hP hc).Glued :=
+  (chainStructure hP hc).adsParticleCausality (chainStructure_isParticleStructure hP hc) »
+
+**[l]** `lean-gx/GX/BBS/ExtensionSeq.lean` l.150–152:
+« def causalExtensionTargets : ∀ (N : Type u) [TopologicalSpace N], SingularKStructure (-1) N →
+    Causal.Causality N → Prop :=
+  fun N _ B D => extensionTargets N B D ∧ D.IsCausal »
+
+**[t]** l.2680–2683: « The proof above is sketchy: for example, we did not justify the fact that
+the inverse limit is naturally a singular AdS spacetime. This is however a straightforward
+verification, » (l.2682, a commented-out line, omitted) « the same as in the classical situation,
+and is left to the reader. »
+
+**[r]** The caller asked for four checks.
+- *Connectedness per component.* `exists_component` gives `ConnectedSpace K` for the open
+  `K = connectedComponent x`. `GerochLines` asks `[ConnectedSpace M]` of its space, here `K`.
+- *The Cauchy surface restricted to a component.* `exists_component`'s last clause gives it, for
+  the Causality of record of `A.restrictOpens K`, which is exactly the Causality `GerochLines`
+  reads.
+- *Second countability of the trace.* `Subtype.val ⁻¹' Σ ⊆ K` maps injectively and continuously
+  into `Σ` by `x ↦ ⟨x.1, x.2⟩`. That map is an embedding, both topologies being induced from `M`,
+  so the trace is second countable when `Σ` is.
+- *DEC-279's class.* Its causal clause is the `hcaus` of `chainCausality_isCauchySurface`, and
+  `chainCausality` is the Causality of record of `chainStructure` by definition (l.376–377). So no
+  identification lemma is needed.
+
+So `GerochLines` gives each component second countable. `CauchyComponents` (ii) makes `M` second
+countable with no connectedness asked. That is Geroch for particle structures in full, the
+generalisation the target states first. It applies to every chain union with the surface
+`ι α₀ ∘ α₀.i '' S` (`secondCountableTopology_chainSurface`), and
+`countableCofinality_iff_secondCountable` gives `CountableCofinality` for every causal class
+`P ⊆ extensionTargets`. Then `exists_maximal_cauchyEmbedding_causal` is `bbsprop:extension1` with
+no carried hypothesis.
+
+`bbsrem:proof_above_sketchy_example` asserts that the inverse limit is « naturally a singular AdS
+spacetime ». `ExtensionChain` gives the Hausdorff particle structure with its Cauchy surface, and
+this step gives second countability, so the chain has an upper bound in the class
+(`chains_bounded_of_seqBound_countableCofinality`). The verification is not straightforward,
+though: it rests on a Geroch theorem (`GerochRegular`, `GerochLines`). The closer's docstring
+records that as the remark's finding.
+
+### 2. The maximal common sub-extension
+
+**[t]** l.2703–2704: « Reasoning as in the previous proposition, we get that this set admits a maximal element:
+there is a marked extension $(M', S')$ of $(M,S)$, and Cauchy embeddings $\varphi_i: M' \to \widehat{M}_i$ which cannot be simultaneously extended. »
+
+**[l]** `lean-gx/GX/BBS/ExtensionChain.lean` l.58: « ✓ `chainData`, the union along the unique
+morphisms; it lives in `Type (u + 1)` (the index is a set of extensions), so it is not an element
+of `ExtensionFor`, and (iv) does not ask it »
+
+**[l]** `lean-causal/Causal/CBG/Pgcd.lean` (hub HEAD) l.215–216: « an open `W ⊆ N₁` into which
+the inclusion of `ι₁(M₀)` is a Cauchy inclusion, with a structure morphism `f` on `W` such that »
+
+**[l]** `lean-gx/GX/BBS/RestrictCauchy.lean` l.151: « theorem isCauchySurfaceFor_restrictOpens [hne : Nonempty U] (hsing : A.sing ∩ U = ∅) »
+
+**[l]** `lean-gx/GX/BBS/ExtensionSeq.lean` l.104–107: « theorem causality_isCauchySurfaceOn_sSup_of_directedOn [T2Space M] {𝒰 : Set (Opens M)}
+    (h𝒰 : DirectedOn (· ≤ ·) 𝒰)
+    (hanti : ∀ ⦃x y : M⦄, C.le (sSup 𝒰) x y → C.le (sSup 𝒰) y x → x = y)
+    (hU : ∀ U ∈ 𝒰, C.IsCauchySurfaceOn U S) : C.IsCauchySurfaceOn (sSup 𝒰) S := by »
+
+**[r]** « As in the previous proposition » would mean Zorn on the extensions `e'` below `e₁` and
+`e₂`, with the chain union as bound. That union lives in `Type (u + 1)` (l.58), so it is no
+member of `ExtensionFor` at universe `u`. Realising each common sub-extension as an open `W` of
+`e₁.N` avoids this, as lean-causal's `IsCGHD` does. Then the order is inclusion. The map into
+`e₂` is unique by the coincide lemma, so the maps of a chain agree, and the bound of a chain is
+its union, with the directed Cauchy lemma above. Coincide needs `W` to carry a Cauchy surface of
+record. `RestrictCauchy` proves that only without singular points (l.151). The particle form is
+the one new lemma, and it is all pull-back:
+- the space-like clause is local and the inclusion is an isometric embedding;
+- the two acausality clauses hold because the curves and relations of `W` are curves and
+  relations of `N`;
+- the Cauchy clause is `isCauchySurface_restrict_toSubtype_iff`.
+
+The printed form (an extension `e'` maximal among those below `e₁` and `e₂` with compatible
+morphisms) is then the open read as an extension. Zorn is mathlib's
+`zorn_subset_nonempty`-type statement on a set of opens, with `range e₁.i` as the non-empty base.
+
+### 3. The gluing, and the Hausdorff step
+
+**[t]** l.2708–2709: « The key point is to prove that
+$\widehat{M}$ is Hausdorff. » l.2760–2761: « The conclusion is that $\widehat{M}$ is globally
+hyperbolic, and that $\widehat{S}$
+is a Cauchy surface in $\widehat{M}$. »
+
+**[l]** `lean-gx/GX/BBS/KStructureGlue.lean` l.77: « * Not here: a `Causality` on the gluing, global hyperbolicity of `\widehat{M}` (l.2752–2765), and the »
+
+**[l]** `lean-causal/Causal/CBG/Ppcm.lean` l.380–382: « theorem isCauchySurface [T2Space P] (h : D.TwoPiece A B) (hcaus : D.IsCausal) {S : Set P}
+    (hSsub : S ⊆ A) (hSA : D.IsCauchySurfaceOn A S) (hSB : D.IsCauchySurfaceOn B S)
+    (hac : ∀ x ∈ S, ∀ y ∈ S, D.le A x y → x = y) : D.IsCauchySurface S := by »
+(at the hub's HEAD the section is hoisted to `Causal/TwoPiece.lean`, same full names).
+
+**[l]** `lean-gx/GX/BBS/CauchyConvex.lean` l.159–161: « theorem IsCauchyEmbeddingFor.causallyConvexIn_range [T2Space N] [SecondCountableTopology N]
+    (h : A.IsCauchyEmbeddingFor B C D i S) (hD : D.IsCausal) :
+    D.CausallyConvexIn (range i) ⊤ := by »
+
+**[l]** `lean-gx/GX/BBS/FlatSheet.lean` l.225: « theorem adsTimelikeCausality_absolutelyMinimalOn (B : SingularKStructure (-1) M) »
+
+**[l]** `lean-causal/Causal/CBG/Geometry.lean` (hub HEAD) l.297: « singularFlatAxioms : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] »
+
+**[r]** *The gluing (T-bbs-s6-extension-glue).* `TwoPiece` asks four things of the gluing's
+Causality of record, and each is in hand:
+- absolute minimality on `⊤` (l.225);
+- a cover by the two open pieces;
+- the overlap causally convex in each piece. The overlap is `ι₁(range j₁)`, and `j₁` is a Cauchy
+  embedding into a causal, Hausdorff, second countable `e₁`, so l.159–161 applies;
+- agreement of the piece relations on the overlap, which follows from that convexity.
+
+Lean-gx imports `Causal.CBG.Ppcm` only under `GX/Lorentz` (DEC-33), so the file goes there.
+Under `T2Space` of the gluing, `isCauchySurface` gives the Cauchy clause and `isCausal` the
+causality. The other clauses of `IsCauchySurfaceFor` are local, so they are read in a piece. The
+gluing is then an extension above `e₁` and `e₂`. If both are maximal, both `ι_k` are onto, and
+`antisymmRel_iff` gives the isomorphism. The pair form of `IsParticleStructure.familyGlue` is the
+one new structural lemma. Nothing here uses maximality of the common sub-extension, so the
+target is independent of § 2.
+
+*The Hausdorffness (T-bbs-s6-glue-hausdorff).* lean-causal proves Sbierski's Thm 3.13 over a
+`Causal.CBG.Geometry`. That structure has a field `singularFlatAxioms` (l.297), a flat bundle,
+so it does not apply at κ = −1 as it stands. The paper's argument needs three things:
+- an extension of `ψ` as an isometry near a corresponding point: at a regular point by chart
+  continuation, at a line point by vertex germ rigidity;
+- a corresponding pair minimal in `J⁻`, either by Sbierski's Lemma 3.9 or by the paper's
+  maximal causal curve in `S⁺₁` (`BordGH`);
+- Sbierski's Lemma 3.11, that the enlarged open is still a common sub-extension.
+
+Which of lean-causal's `CorrespondingPoints` model-free core covers the second and third is the
+first question. None of the three is written against the strict declarations yet. So the
+target is planned, owned by the planner, and the assembly T-bbs-s6-extension2
+(`bbsprop:extension2`) waits on it.
+
+`bbsrem:uniqueness_maximal_globally_hyperbolic` stays in the umbrella. Its first claim (no
+uniqueness with interactions) needs the § 7 surgery, and its last paragraph defers to colII.
+
+### 4. T-bbs-s6-gh-particle
+
+**[r]** Nothing in `GerochLines` or `CauchyComponents` reaches the vertex reading of N34 § 3 (2).
+§ 1 does not need this instance: its hypotheses are instantiated on the regular static base, and
+its conclusion holds for every chain. A second candidate for the next plan is a domain of
+`e(𝔢(L))` itself, `L` time-like. That space is already a particle structure singular along a
+line (`GerochSing` § 4). A time function on it could be the static time of ũAdS₃ about the
+singular geodesic, read through rotation-invariant coordinates, which the elliptic holonomy
+preserves. This is unchecked: the κ-suspension's coordinates must be read against the strict
+declarations first. The target stays planned, owner planner.
+
+### What would settle this entry
+
+- § 1: `CountableCofinality.lean` compiled. The route fails only if `exists_component`'s Opens
+  subtype and `connectedComponent x` as a set subtype cannot be identified (a `Homeomorph.setCongr`
+  along `(K : Set M) = connectedComponent x` should do).
+- § 2: `CommonSubExtension.lean` compiled. It is refuted if the space-like clause of
+  `IsCauchySurfaceFor` does not pull back along an open inclusion at a singular point. That would
+  be a non-local clause, and nothing in `IsSpacelikeSurface` suggests one.
+- § 3: `ExtensionGlue.lean` compiled for the first target. The second is settled by a written
+  route for the three steps, or refuted by two maximal extensions in DEC-279's class whose gluing
+  along their maximal common sub-extension is not Hausdorff, which would make `bbsprop:extension2`
+  false as printed.
+- § 4: a check of the κ-suspension's coordinates for a static time.
