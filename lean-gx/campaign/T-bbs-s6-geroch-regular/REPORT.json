@@ -1,0 +1,81 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-geroch-regular",
+  "files": ["scaffold/GXScaffold/BBS/GerochRegular.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.isAnalyticAction_kGroup_kModel",
+    "GX.secondCountableTopology_of_normedCover",
+    "GX.secondCountableTopology_of_adsManifold",
+    "GX.SingularChartStructure.secondCountableTopology_regOpens_of_isConnected",
+    "GX.SingularChartStructure.secondCountableTopology_of_sing_eq_empty"
+  ],
+  "research_claims": [
+    {
+      "claim": "N30 § 1 (ii) / target title: a connected Hausdorff space carrying a regular (sing = ∅) singular κ-structure at κ = −1 is second countable",
+      "status": "closed",
+      "decls": ["GX.SingularChartStructure.secondCountableTopology_of_sing_eq_empty"],
+      "hypotheses": [
+        {"paper": "M Hausdorff", "here": "carried", "note": "T2Space M"},
+        {"paper": "M connected", "here": "carried", "note": "ConnectedSpace M"}
+      ]
+    },
+    {
+      "claim": "hence so is the regular part A.singᶜ of a singular κ-structure at κ = −1 on a Hausdorff space when A.singᶜ is connected",
+      "status": "closed",
+      "decls": ["GX.SingularChartStructure.secondCountableTopology_regOpens_of_isConnected"],
+      "hypotheses": [
+        {"paper": "M Hausdorff", "here": "carried", "note": "T2Space M"},
+        {"paper": "A.singᶜ connected", "here": "carried", "note": "IsConnected A.singᶜ"}
+      ]
+    },
+    {
+      "claim": "step (i): IsAnalyticAction (kGroup (−1) 2) (kModel (−1) 2)",
+      "status": "closed",
+      "decls": ["GX.isAnalyticAction_kGroup_kModel"],
+      "note": "proved for every κ (instance), from GX.kGroup_eq_of_eqOn_open; faithfulness is its case V = univ through kBase_mem"
+    },
+    {
+      "claim": "steps (iii)-(v): semilocal simple connectedness through the lifted atlas over ℝ × ℝ², the developing map lifted through adsCover, lean-causal's core, push-down by proj",
+      "status": "closed",
+      "decls": ["GX.secondCountableTopology_of_normedCover", "GX.secondCountableTopology_of_adsManifold", "GX.semilocallySimplyConnected_of_isLocalHomeomorph_surjective", "GX.liftedChartedSpace"]
+    }
+  ],
+  "extra_decls": [
+    "GX.coverSheet",
+    "GX.coe_coverSheet",
+    "GX.mem_coverSheet_target",
+    "GX.liftedChartedSpace",
+    "GX.semilocallySimplyConnected_of_isLocalHomeomorph_surjective",
+    "GX.locPathConnectedSpace_of_isLocalHomeomorph_surjective",
+    "GX.adsCoverNormed",
+    "GX.isCoveringMap_adsCoverNormed",
+    "GX.surjective_adsCoverNormed",
+    "GX.SingularChartStructure.declareSing",
+    "GX.SingularChartStructure.declareSing_sing",
+    "GX.isConnected_compl_singleton_adsCover",
+    "GX.secondCountableTopology_adsCover_geroch",
+    "GX.adsCoverPunctured",
+    "GX.adsCoverPunctured_sing",
+    "GX.secondCountableTopology_adsCoverPunctured_reg"
+  ],
+  "instances": [
+    "GX.secondCountableTopology_adsCover_geroch: ũAdS₃ = AdSCover 2 with adsCoverStructure (sing = ∅, T2, connected) satisfies the hypotheses of secondCountableTopology_of_sing_eq_empty",
+    "GX.secondCountableTopology_adsCoverPunctured_reg z: AdSCover 2 with the point z declared singular (GX.adsCoverPunctured z = adsCoverStructure.declareSing (isClosed_singleton)), sing = {z} non-empty, regular part {z}ᶜ connected (GX.isConnected_compl_singleton_adsCover), satisfies the hypotheses of secondCountableTopology_regOpens_of_isConnected",
+    "the general form's hypotheses (analytic action, surjective covering by a separable normed space) are instantiated by kGroup (−1) 2 on kModel (−1) 2 with GX.adsCoverNormed (isCoveringMap_adsCoverNormed, surjective_adsCoverNormed)"
+  ],
+  "findings": [],
+  "questions": [
+    "The target asks the regular part of a singular structure to be connected; N30 § 1 also sketches the non-connected case (countably many components, each meeting a Lindelöf Cauchy surface). I proved the statement as the target words it (connectedness carried) and left the component count to the chain targets; no reading was taken beyond that."
+  ],
+  "kb_proposals": [
+    "IsAnalyticAction (kGroup κ 2) (kModel κ 2) is now an instance for every κ (GX.isAnalyticAction_kGroup_kModel, BBS/GerochRegular), so developing_theorem and developing_theorem_of_simplyConnected apply to κ-structures; kb/0379's « there is no instance » is superseded.",
+    "Geroch for (G, X)-manifolds whose model X is covered by a separable real normed space: GX.secondCountableTopology_of_normedCover (lift the developing map through the covering, then Causal.secondCountableTopology_of_isLocalHomeomorph); at κ = −1 it is GX.secondCountableTopology_of_adsManifold via GX.adsCoverNormed.",
+    "A space charted over X is charted over E whenever there is a surjective local homeomorphism E → X (GX.liftedChartedSpace); this gives SemilocallySimplyConnected (E normed) and LocPathConnectedSpace for free; GX.SemilocallySimplyConnected and Causal.SemilocallySimplyConnected are definitionally equal, so lean-causal's semilocallySimplyConnected_of_chartedSpace closes the GX goal by exact.",
+    "To declare a closed set singular in a SingularChartStructure, use GX.SingularChartStructure.declareSing (charts restricted to the complement); it gives cheap instances with non-empty singular set."
+  ],
+  "notes": "0 sorry, standard axioms only; passes lake env lean -DwarningAsError=true, lake build GXScaffold.BBS.GerochRegular, elaborates after import GX and with the whole scaffold root; causal_import_gate ok (lean-causal only through the strict GX.BTZ.LocalModel). Imports strict GX modules only (GX.BBS.Coincide, GX.BBS.AdSCoverCausality, GX.BTZ.LocalModel); no Lorentz bridging file was needed. The roadmap block names the graduated path lean-gx/GX/BBS/GerochRegular.lean. The new global instance isAnalyticAction_kGroup_kModel is the first IsAnalyticAction instance on kGroup/kModel (grep found none), so graduation creates no diamond."
+}

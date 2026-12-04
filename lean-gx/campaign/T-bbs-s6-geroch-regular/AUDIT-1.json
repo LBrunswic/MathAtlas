@@ -1,0 +1,40 @@
+{
+  "target": "T-bbs-s6-geroch-regular",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [],
+  "research_claims": [
+    {
+      "decl": "GX.isAnalyticAction_kGroup_kModel",
+      "faithful": true,
+      "notes": "Honest instance of GX.IsAnalyticAction (GX/Structure/Basic.lean l.118: extends FaithfulSMul G X and IsRigidAction G X). Faithfulness: kGroup_eq_of_eqOn_open on V = univ, nonempty by kBase_mem κ (kBase 2 ∈ kModel κ 2 for every κ). Rigidity: kGroup_eq_of_eqOn_open (GX/BBS/Coincide.lean l.100, stated for every κ and every nonempty open V) then rewrite. Proved for every κ at d = 2, more than the target's κ = −1. No other IsAnalyticAction / FaithfulSMul / IsRigidAction instance on kGroup/kModel exists in GX, scaffold, lean or lean-causal; the generic IsRigidAction.subgroup (GX/Singular/Quotient.lean l.2461) would need an ambient IsRigidAction on kModel, which does not exist, and the class is a Prop, so no data diamond is possible. #synth resolves to it."
+    },
+    {
+      "decl": "GX.secondCountableTopology_of_normedCover",
+      "faithful": true,
+      "notes": "Hypotheses: G a group acting on X with ContinuousConstSMul and IsAnalyticAction; p : E → X a covering map, surjective, E a separable real normed space; M T2, ConnectedSpace, ChartedSpace X M, HasGroupoid M (gxGroupoid G X). Conclusion SecondCountableTopology M. Each step checked: liftedChartedSpace (charts composed with chosen local inverses of p, an honest ChartedSpace E M); SemilocallySimplyConnected M by Causal.semilocallySimplyConnected_of_chartedSpace (E normed), defeq to GX's; LocPathConnectedSpace from ChartedSpace.locPathConnectedSpace E M; GX.developing_theorem gives dev, IsGXMorphism, IsLocalHomeomorph; M̃ is T2 (t2Space_of_isCoveringMap) and simply connected; IsCoveringMap.existsUnique_continuousMap_lifts gives F with p ∘ F = dev; IsLocalHomeomorph.of_comp makes F a local homeomorphism; Causal.secondCountableTopology_of_isLocalHomeomorph (lean-causal Causal/Flat/SecondCountable.lean; statement [NormedSpace ℝ E] [T2Space N] [PreconnectedSpace N] [SeparableSpace E], IsLocalHomeomorph D → SecondCountableTopology N) applied as stated to N = M̃, D = F; descent through the open quotient map proj. More general than N30 § 1 (ii) asks; disclosed as ⚠ weakened in the checklist."
+    },
+    {
+      "decl": "GX.SingularChartStructure.secondCountableTopology_of_sing_eq_empty",
+      "faithful": true,
+      "notes": "∀ M [T2Space M] [ConnectedSpace M] (A : SingularKStructure (-1) M), A.sing = ∅ → SecondCountableTopology M: exactly the target title's first sentence, no added hypothesis."
+    },
+    {
+      "decl": "GX.SingularChartStructure.secondCountableTopology_regOpens_of_isConnected",
+      "faithful": true,
+      "notes": "∀ M [T2Space M] (A : SingularKStructure (-1) M), IsConnected A.singᶜ → SecondCountableTopology A.regOpens (regOpens = ⟨A.singᶜ, _⟩, subspace topology), exactly the title's 'hence' sentence. The non-connected case of N30 is disclosed in SCOPE (b) and questions; the target words connectedness as a hypothesis."
+    }
+  ],
+  "instances": {
+    "checked": "Probe (deleted): (adsCoverPunctured z).sing = {z} (adsCoverPunctured_sing), its regular part is nonempty and its atlas nonempty (derived from isConnected_compl_singleton_adsCover and exists_chart); adsCoverStructure has nonempty atlas and sing = ∅; {z}ᶜ ⊆ ũAdS₃ connected proved via isConnected_compl_singleton_of_one_lt_rank on ℝ × ℝ² (rank 3). declareSing is an honest SingularChartStructure (charts restricted to Cᶜ, compatibility and support_eq proved). The general form is instantiated by kGroup (−1) 2 / kModel (−1) 2 with adsCoverNormed (covering, surjective). None of the hypotheses is vacuous."
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/GerochRegular.lean: exit 0, no output; lake build GXScaffold.BBS.GerochRegular: success; no set_option in the file; the only 'sorry' token is in the docstring ('0 sorry'). #print axioms on isAnalyticAction_kGroup_kModel, secondCountableTopology_of_normedCover, secondCountableTopology_of_adsManifold, secondCountableTopology_regOpens_of_isConnected, secondCountableTopology_of_sing_eq_empty, secondCountableTopology_adsCoverPunctured_reg, declareSing: [propext, Classical.choice, Quot.sound]. scripts/causal_import_gate.py: ok (DEC-33). Elaborates after 'import GX' together with the module and as part of 'lake env lean scaffold/GXScaffold.lean' (exit 0): no name clash; new names grep-free elsewhere in GX, scaffold and lean-causal. No helper named not_… (the only not_ is mathlib's not_or in a simp set)."
+  },
+  "scope": "git status: the target's files are scaffold/GXScaffold/BBS/GerochRegular.lean (new), one import line in scaffold/GXScaffold.lean, and campaign/T-bbs-s6-geroch-regular/. The other modified or untracked paths (ExtensionChain.lean and its import line, HSQuotient.lean, papers/*/certificate restatements, roadmap.toml) belong to concurrent closers or loops and were present at the start of the iteration.",
+  "docstring_contract": "Title, verbatim quotes (colI_v1.tex l.2672–2674; NOTES-3+1.md N30 § 1 (ii) checked verbatim at l.4336–4345), hypothesis checklist, SCOPE (a)–(d) and provenance are present and accurate. No label, so no mark.",
+  "findings": []
+}
