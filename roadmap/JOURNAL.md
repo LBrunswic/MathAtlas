@@ -1782,3 +1782,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - found: the bbs ledger.json had not been re-curated (tools/ledger_curate.py) since several waves, so curation.toml edits (bordgh's bucket among them) were not in the ledger; applied now. One bbslem:CTC finding (l.1080, in the proof, « imprecise, not refuted ») was worded « wrong as written », a restate trigger: reworded; the closure row leaves the helper not_lt_of_mem_closure out of decls (not a refutation). restate detect bbs: 0 unregistered
 - gates: roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
 - next: T-bbs-s6-coincide, T-bbs-ads-cover-static, T-bbs-s6-chronal-neighbours (lean-gx, disjoint)
+
+## 2026-12-04 12:30 · wave of 3 · T-bbs-s6-coincide, T-bbs-ads-cover-static, T-bbs-s6-chronal-neighbours
+- T-bbs-s6-coincide: bbslem:coincide closed and marked under DEC-277 (stronger than printed: the target's Cauchy clause and global hyperbolicity unused); audit minor (docstring scope, fixed). No κ = −1 Cauchy surface of record exists in the library yet: the κ = −1 statement is non-vacuous in principle (it applies to every open set of ũAdS₃) but has no Lean instance; AUDIT-1 gives the route (the slice θ = 0 of ũAdS₃ in its domain of dependence)
+- T-bbs-ads-cover-static: ũAdS₃ is lean-causal's static spacetime over the round hemisphere; push-up in every open set; audit clean
+- T-bbs-s6-chronal-neighbours: every point of a particle structure in Z⁻ ∩ Z⁺ (κ = −1); bordgh without hZ for particle targets; audit clean
+- lean-gx: 169 strict files; the bbs ledger re-curated with ledger_curate at every rebuild
+- bookkeeping: the first status commit (058bc22c) went out with coincide still active (roadmap check refused it: extension1/2 blockers named T-bbs-s6-coincide); blockers re-pointed and coincide set done in the follow-up commit
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 2d3a81ef 707d614d 594c9f3a 856710a7 (ledgers) 058bc22c
+- wall time: 11:38–12:35; agents in parallel: 3
+- next: no BBS closer ready: the planner (a κ = −1 Cauchy surface of record, the AUDIT-1 route of T-bbs-s6-coincide; T-bbs-s6-pushup-regular now that ũAdS₃ has push-up; T-bbs-s6-image-cauchy; T-bbs-s6-pushup at line points)
