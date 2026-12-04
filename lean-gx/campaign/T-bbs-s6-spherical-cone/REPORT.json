@@ -1,0 +1,60 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-spherical-cone",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/SphericalCone.lean",
+    "scaffold/GXScaffold.lean (one import line added: GXScaffold.Lorentz.SphericalCone)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": {
+    "(i) metric space": [
+      "GX.sphLaw", "GX.sphVec", "GX.angle_sphVec", "GX.cos_sphLaw", "GX.sphLaw_add_le", "GX.sphLaw_mono",
+      "GX.SphHemiConePoint", "GX.SphHemiConePoint.instPseudoMetricSpace", "GX.SphHemiConePoint.dist_of_pi_le",
+      "GX.SphHemiCone", "GX.SphHemiCone.instMetricSpace", "GX.SphHemiCone.apex", "GX.SphHemiCone.rad", "GX.SphHemiCone.rad_mk"
+    ],
+    "(ii) geodesic": [
+      "GX.SphHemiCone.exists_geodesic_through_apex", "GX.SphHemiCone.exists_geodesic_arc", "GX.slerp_identity",
+      "GX.SphHemiCone.instGeodesicSpace"
+    ],
+    "(iii) time bound": [
+      "GX.SphHemiCone.lipschitzWith_timeBound", "GX.SphHemiCone.isCompact_closedBall_apex",
+      "GX.SphHemiCone.isComplete_superlevel_timeBound"
+    ],
+    "(iv) Cauchy slice": [
+      "GX.SphHemiCone.isCauchySurfaceOn_staticDomain_timeBound"
+    ],
+    "(v) H_{2pi} = AdSHemi 2": [
+      "GX.sphHemiConeTwoPiIso", "GX.sphHemiConeTwoPiIso_apex", "GX.SphHemiConePoint.dist_gnomonic"
+    ]
+  },
+  "status": "closed: (i)-(v) all proved, 0 sorry, no hypothesis beyond alpha > 0 (as [Fact (0 < alpha)], needed only for (ii)-(iv); the metric space is defined for every alpha)",
+  "instances": [
+    "GX.SphHemiCone.isCauchySurfaceOn_staticDomain_timeBound_pi : alpha = pi (< 2pi), Fact (0 < pi) := <pi_pos>",
+    "GX.SphHemiCone.isCauchySurfaceOn_staticDomain_timeBound_three_pi : alpha = 3pi (> 2pi)",
+    "GX.fact_two_pi_pos : Fact (0 < 2 * pi), used by GX.sphHemiConeTwoPiIso",
+    "GX.SphHemiCone.apex_mem_staticDomain : (0, apex) lies in {|t| < pi/2 - d(apex, x)}, every alpha (the domain is not empty)"
+  ],
+  "findings": [],
+  "questions": [
+    "Definitional choice (free under the widened delegation): H_alpha is defined by its distance formula, as lean-causal's flat cone and GX.Cone are: polar coordinates sigma in [0, pi/2[ (open radius), theta in R/alphaZ, distance arccos(cos s1 cos s2 + sin s1 sin s2 cos(min(delta, pi))), apex directions identified by the separation quotient. It is the open ball of radius pi/2 about the apex of the Bridson-Haefliger kappa = 1 cone over the circle of length alpha; that this is the length metric of d sigma^2 + sin^2 sigma d theta^2 is argued in the module SCOPE, not formalized (no Riemannian metric in the library). The radius is open (sigma < pi/2), as N36 section 5 states it; so H_alpha is not complete, and only the superlevel sets of pi/2 - d(apex, .) are, which is what the static lemma asks.",
+    "The target title places the file at lean-gx/GX/Lorentz/SphericalCone.lean; the dispatch places it at scaffold/GXScaffold/Lorentz/SphericalCone.lean (graduation by the loop). I followed the dispatch."
+  ],
+  "extra_decls": [
+    "GX.sphLaw_zero", "GX.sphLaw_pi", "GX.sphLaw_zero_left", "GX.sphLaw_self_le", "GX.abs_sub_le_sphLaw",
+    "GX.sphLaw_le_add", "GX.sphLaw_le_abs_sub_add", "GX.arccos_cos_abs", "GX.sph_components",
+    "GX.SphHemiCone.clampPt", "GX.SphHemiCone.polarClamp", "GX.SphHemiCone.continuous_polarClamp",
+    "GX.SphHemiConePoint.gnomonic", "GX.SphHemiConePoint.inner_gnomonic", "GX.SphHemiCone.toAdSHemi",
+    "GX.SphHemiCone.ofAdSHemi"
+  ],
+  "kb_proposals": [
+    "GX.Singular.Quotient carries its own copy of the flat-cone toolkit (GX.angDist, GX.coneE, GX.ConePoint, GX.Cone, GX.segA, GX.abs_arctan_seg_le, GX.Cone.toPlane, GX.exists_addCircle_rep); inside namespace GX an unqualified angDist resolves to GX.angDist even under open Causal (angDist), and ring/linear_combination then treat GX.angDist and Causal.angDist as distinct atoms, so use the GX copies and do not import Causal.Model.Cone.",
+    "The spherical triangle inequality is mathlib's InnerProductGeometry.angle_le_angle_add_angle (Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality) applied to (cos r, sin r cos phi, sin r sin phi) in EuclideanSpace R (Fin 3); unfolding two sectors side by side then works exactly as in the flat cone.",
+    "A constant-speed great-circle arc is (sin((1-s)D) u + sin(sD) v)/sin D; GX.slerp_identity is the scalar identity (field_simp then linear_combination with sin^2 + cos^2 = 1), and its points stay in a sector so the flat lemma GX.abs_arctan_seg_le bounds their polar angle with r1 = r2.",
+    "In a long proof with many `set` abbreviations, linear_combination and nlinarith can time out unfolding them; clear_value the abbreviation (keeping its defining equation) or replace nlinarith by an explicit calc.",
+    "GX.SphCone (GX.Spherical.ConeSurface) is the (G,X)-structure spherical cone with no metric; the metric H_alpha of radius pi/2 is GX.SphHemiCone, a different object."
+  ],
+  "notes": "Builds with lake env lean -DwarningAsError=true, sets no linter option, elaborates after import GX with no clash, and the whole scaffold root elaborates. lake build GXScaffold.Lorentz.SphericalCone rebuilt only this module. scripts/causal_import_gate.py: ok. Imports only the strict GX.Lorentz.StaticDomainCauchy and one mathlib module, so it can graduate to GX/Lorentz as is."
+}
