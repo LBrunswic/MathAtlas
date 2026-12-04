@@ -672,3 +672,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0667](entries/0667-to-extend-a-vertex-germ-isomorphism-to-a.md) | pattern | To extend a vertex germ isomorphism to a global isomorphism of kappa-suspensions use GX.Ga |
 | [0668](entries/0668-a-conical-identity-psi-x-r-f-x-c-x-r-pro.md) | pattern | A conical identity psi [x, r] = [F x, c(x) r] proved at the regular points of BiSusp exten |
 | [0669](entries/0669-rcases-pattern-pitfall.md) | pattern | rcases pattern pitfall |
+| [0670](entries/0670-causal-remarks-singularrowsdiamond-has-n.md) | pattern | Causal.Remarks.SingularRowsDiamond has no olean at lean-gx's pin; its isOpen_Jminus_of_pus |
+| [0671](entries/0671-the-past-slab-j-t-cap-j-x-is-cbg-iscompa.md) | pattern | The past slab J-(T) cap J+(x) is CBG.isCompact_Jplus_inter_Jminus_of_isCompact read on C.d |
+| [0672](entries/0672-for-the-static-instance-tau-prod-fst-is.md) | pattern | For the static instance, tau = Prod.fst is strictly increasing along <= between distinct p |
+| [0673](entries/0673-the-line-germ-at-a-line-point-of-e-e-l-a.md) | pattern | The line germ at a line point of e(e(L)) at kappa = -1 is GX.GammaLinkCircle.DevData.exist |
+| [0674](entries/0674-the-global-rescaled-suspension-of-a-vert.md) | pattern | The global rescaled suspension of a vertex germ keeps the whole singular line with factor  |
+| [0675](entries/0675-identity-principle-at-a-singular-or-regu.md) | pattern | Identity principle at a singular or regular point of a particle structure in one call |
+| [0676](entries/0676-to-put-line-points-in-the-source-or-targ.md) | pattern | To put line points in the source or target of centrePH (-1) c without the 2π wrap, keep al |
+| [0677](entries/0677-a-map-out-of-sphhemicone-is-defined-on-s.md) | pattern | A map out of SphHemiCone α is defined on SphHemiConePoint α and descended through Prod.map |
+| [0678](entries/0678-continuity-at-the-apex-of-h-is-uniform-i.md) | pattern | Continuity at the apex of H_α is uniform in the direction |
+| [0679](entries/0679-the-angle-section-of-every-pushangle-has.md) | pattern | The angle section ψ of every PushAngle has period C.coneAngle (PushAngle.ψ_add_int_iff, ex |

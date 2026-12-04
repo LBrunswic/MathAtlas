@@ -1,0 +1,78 @@
+{
+  "target": "T-bbs-s6-line-static-homeo",
+  "package": "lean-gx",
+  "files": ["scaffold/GXScaffold/Lorentz/LineStaticChart.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "imports": ["GX.BBS.LineCylinderChart", "GX.Lorentz.SphericalCone"],
+  "causal_import_gate": "ok (DEC-33)",
+  "labels": [],
+  "decls": [
+    "GX.GammaLinkCircle.DevData.PushAngle.exists_lineStaticHomeo",
+    "GX.GammaLinkCircle.DevData.PushAngle.lineStaticHomeo",
+    "GX.GammaLinkCircle.DevData.PushAngle.lineStaticMap",
+    "GX.GammaLinkCircle.DevData.PushAngle.staticWin",
+    "GX.GammaLinkCircle.DevData.PushAngle.isOpen_staticWin",
+    "GX.GammaLinkCircle.DevData.PushAngle.lineStaticHomeo_pt",
+    "GX.GammaLinkCircle.DevData.PushAngle.lineStaticHomeo_of_mem_O",
+    "GX.GammaLinkCircle.DevData.PushAngle.lineStaticHomeo_snd_eq_apex_iff",
+    "GX.GammaLinkCircle.DevData.PushAngle.lineStaticHomeo_singLine",
+    "GX.GammaLinkCircle.DevData.PushAngle.exists_lineStatic_radius",
+    "GX.GammaLinkCircle.DevData.PushAngle.ψ_add_int_iff",
+    "GX.GammaLinkCircle.DevData.PushAngle.exists_sign_ψ",
+    "GX.GammaLinkCircle.DevData.PushAngle.ψ_injective",
+    "GX.GammaLinkCircle.DevData.PushAngle.pt_eq_of_coe_eq",
+    "GX.GammaLinkCircle.DevData.PushAngle.coe_eq_of_pt_eq",
+    "GX.GammaLinkCircle.DevData.PushAngle.staticInv",
+    "GX.GammaLinkCircle.DevData.PushAngle.continuous_staticInv",
+    "GX.staticCoord",
+    "GX.continuous_staticCoord",
+    "GX.GammaLinkCircle.DevData.exists_lineStatic_instance"
+  ],
+  "status": "closed",
+  "statement": "For every angle data A of a time-like (Gamma_p, l(p))-circle C and every 0 < eps <= eps0: a homeomorphism e : Susp.ball eps ≃ₜ W onto an open W ⊆ ℝ × SphHemiCone C.coneAngle containing (0, apex), equal to lineCylHomeo⁻¹ followed by (T, rho, phi) ↦ (arcsin(T/√(1+rho²)), [arctan rho, phi mod C.coneAngle]); the vertex (Susp.O) to (0, apex); (e y).2 = apex iff y is singular (for every kappa), so line points go to ℝ × {apex} and regular points off it; the line point singLine L s with cos θ_p(s) ≥ 0 goes to (θ_p(s), apex), θ_p = lineTheta the proper time.",
+  "period": {
+    "answer": "the period of every angle section is the cone angle of record GX.GammaLinkCircle.coneAngle",
+    "decl": "GX.GammaLinkCircle.DevData.PushAngle.ψ_add_int_iff",
+    "statement": "(∃ n : ℤ, ψ φ' = ψ φ + n) ↔ ∃ m : ℤ, φ' = φ + m * C.coneAngle, for every A : Δ.PushAngle",
+    "relation": "C.coneAngle = |c|, c the constant of GX.GammaLinkCircle.DevData.exists_angle (strict, HSPositiveMass); exists_sign_ψ: ψ (φ + m·coneAngle) = ψ φ + m·ε with ε = ±1 the orientation of A; nonempty_pushAngle's ψ has ψ(φ + |c|) = ψ φ + 1, the case ε = 1. ψ is injective for every A (ψ_injective), though PushAngle does not ask it (the question left by T-bbs-s6-line-cylinder-chart)."
+  },
+  "hypotheses": [
+    {"note": "time-like L, angle data A", "here": "carried (A's frame forces Q(p) < 0, A.minkQ_pt_neg)"},
+    {"note": "small eps", "here": "every 0 < eps <= eps0 (exists_lineStatic_radius: the chart of LineCylinderChart is a quotient map and |T| < 1 on its domain)"},
+    {"note": "line points with t the proper time", "here": "on the arc cos θ_p(s) >= 0 of the line (the one pt_sin_lineTheta covers), which contains the line near the vertex"}
+  ],
+  "instances": [
+    "GX.GammaLinkCircle.DevData.exists_lineStatic_instance: the elliptic circle of cone angle π (exists_elliptic_pi), with developing data and angle data, eps > 0, an open W ∋ (0, apex) in ℝ × H_π, e : Susp.ball eps ≃ₜ W, and a regular point (T, ρ, φ) = (0, δ/2, 0) of the domain whose image is off the apex",
+    "The hypotheses (h : IsQuotientMap (A.lineCylMap eps)) and (hT : ∀ x ∈ A.lineCylDom eps, |x.1| < 1) of lineStaticHomeo are discharged for every A and small eps by exists_lineStatic_radius",
+    "Fact (0 < C.coneAngle), used for compactness of AddCircle, is derived from coneAngle_pos_of_timelike and A.minkQ_pt_neg, not assumed"
+  ],
+  "findings": [
+    "N38 § 5's « refuted if the period of the angle section is not the cone angle » does not occur: the period is C.coneAngle for every angle data (ψ_add_int_iff), so the chart lands in H_α with α = C.coneAngle.",
+    "The quadric check of N38 § 5 (−u² − T² + ρ² = −1) is not needed for the topological half: the inverse (t, σ, θ) ↦ point over (sin t / cos σ, tan σ, θ) is checked by arcsin ∘ sin, arctan ∘ tan and cos(arctan ρ) = 1/√(1+ρ²)."
+  ],
+  "questions": [
+    "The open neighbourhood is staticWin eps = {(t, x) | |t| < π/2, staticInv (t, x) ∈ Susp.ball eps}, open and containing (0, apex), not computed as a product window; reading taken: the note asks for « an open neighbourhood of (0, apex) », which this is.",
+    "staticCoord clamps ρ at 0 (arctan (max ρ 0)) so that it is defined on all of ℝ³; on the chart domain ρ >= 0 and the clamp is inert. Definitional choice (DEC-213)."
+  ],
+  "extra_decls": [
+    "GX.SphHemiConePoint.lipschitzWith_σ",
+    "GX.SphHemiConePoint.sin_mul_sin_mul_le",
+    "GX.SphHemiConePoint.continuousAt_θ",
+    "GX.SphHemiCone.continuous_mk_polar",
+    "GX.abs_lineTheta_le_of_cos_nonneg",
+    "GX.GammaLinkCircle.DevData.PushAngle.exists_angle_comp_ψ",
+    "GX.GammaLinkCircle.DevData.PushAngle.ptCirc",
+    "GX.GammaLinkCircle.DevData.PushAngle.continuous_ptCirc",
+    "GX.GammaLinkCircle.DevData.PushAngle.staticInvPt",
+    "GX.GammaLinkCircle.DevData.PushAngle.continuous_staticInvPt"
+  ],
+  "kb_proposals": [
+    "A map out of SphHemiCone α is defined on SphHemiConePoint α and descended through Prod.map id SeparationQuotient.mk (IsOpenQuotientMap.id.prodMap SeparationQuotient.isOpenQuotientMap_mk, then continuous_comp_iff); constancy on inseparable points comes free from continuity into a T0 space (Inseparable.map, Inseparable.eq).",
+    "Continuity at the apex of H_α is uniform in the direction: apply IsCompact.eventually_forall_of_forall_eventually on univ in AddCircle α (Fact (0 < α)); off the apex use SphHemiConePoint.continuousAt_θ.",
+    "The angle section ψ of every PushAngle has period C.coneAngle (PushAngle.ψ_add_int_iff, exists_sign_ψ) and is injective; with pt_eq_of_coe_eq the point over (T, ρ, φ) is a function of φ mod coneAngle, and PushAngle.ptCirc is that function on AddCircle, continuous."
+  ],
+  "notes": "Research target, no ledger label: nothing marked. 0 sorry, standard axioms, passes lake env lean -DwarningAsError=true, no linter option set. Built with lake build GXScaffold.Lorentz.LineStaticChart; elaborated after import GX and as part of scaffold/GXScaffold.lean without clash. Graduation target per the roadmap block: GX/Lorentz/LineStaticChart.lean (imports two strict modules only). Next: T-bbs-s6-line-time, the same map as a Causal.ChartIso onto staticCausality (SphHemiCone C.coneAngle)."
+}
