@@ -693,3 +693,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0688](entries/0688-gx-chartiso-prod-of-dist-eq.md) | pattern | GX.chartIso_prod_of_dist_eq |
 | [0689](entries/0689-a-direction-on-sphhemicone-off-the-apex.md) | pattern | A direction on SphHemiCone off the apex is GX.SphHemiCone.dirOf (continuous off the apex)  |
 | [0690](entries/0690-a-sorry-free-part-of-a-target-can-gradua.md) | pattern | A sorry-free part of a target can graduate if it is split into its own file |
+| [0691](entries/0691-sphhemicone-0-is-weakly-locally-compact.md) | pattern | SphHemiCone α (α > 0) is weakly locally compact by the instance GX.SphHemiCone.instWeaklyL |
+| [0692](entries/0692-the-causality-of-record-of-a-time-like-m.md) | pattern | The Causality of record of a time-like model e(𝔢(L)) for an IsIso.chartIso composition is  |
+| [0693](entries/0693-a-prop-hypothesis-over-time-like-circles.md) | pattern | A Prop hypothesis over time-like circles that mentions staticCausality (SphHemiCone C.cone |
+| [0694](entries/0694-for-the-slab-clause-of-k-on-any-t2-secon.md) | pattern | For the slab clause of (K) on any T2 second countable particle structure at κ = −1 with D  |
+| [0695](entries/0695-a-t2-particle-structure-at-1-has-no-isol.md) | pattern | A T2 particle structure at κ = −1 has no isolated point (IsParticleStructure.not_isOpen_si |
+| [0696](entries/0696-extensionfor-base-with-w-rangeopens-of-i.md) | pattern | ExtensionFor.base with W = ⊤ (rangeOpens of id rewritten to ⊤) is the cheapest way to disc |
+| [0697](entries/0697-chart-transitions-of-e-l-are-in-p-not-on.md) | pattern | Chart transitions of e(𝔢(L)) are in Γ_p, not only in SO₀(1,2) |
+| [0698](entries/0698-a-developed-relation-between-a-line-poin.md) | pattern | A developed relation between a line point and a point whose developed values are the Γ_p-t |
+| [0699](entries/0699-near-a-time-like-line-at-1-the-developed.md) | pattern | Near a time-like line at κ = −1, the developed relations of a pair touching the line are t |
+| [0700](entries/0700-the-curves-of-record-of-e-l-as-a-singula.md) | pattern | The curves of record of e(𝔢(L)) as a singular κ-structure are exactly its model curves |

@@ -1,0 +1,59 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-cone-slice-line",
+  "files": ["scaffold/GXScaffold/Lorentz/ConeSliceLine.lean", "scaffold/GXScaffold.lean (one import line added)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.SphHemiCone.instWeaklyLocallyCompactSpace",
+    "GX.SphHemiCone.locallyCompactSpace",
+    "GX.VertexStaticChartIso",
+    "GX.LineStaticAgreement",
+    "GX.vertexStaticChartIso_of_lineStaticAgreement",
+    "GX.SingularChartStructure.coneSlice_of_mem_sing",
+    "GX.SingularChartStructure.coneSliceFutureAt_of_mem_sing",
+    "GX.SingularChartStructure.coneSlicePastAt_of_mem_sing",
+    "GX.SingularChartStructure.coneSliceFutureAt_of_isParticleStructure",
+    "GX.SingularChartStructure.coneSlicePastAt_of_isParticleStructure",
+    "GX.SingularChartStructure.noCorrSlice_all",
+    "GX.SingularChartStructure.noCorrSlice_line",
+    "GX.SingularChartStructure.noCorrSlice_causalExtensionTargets_line",
+    "GX.SingularChartStructure.noCorrSlice_causalExtensionTargets",
+    "GX.exists_coneSliceLine_instance"
+  ],
+  "status": "partial",
+  "status_note": "Every clause of the target is proved with 0 sorry: (1) unconditionally; (3) and the NoCorrSlice fields over the named hypothesis (2) VertexStaticChartIso, as the target asks (DEC-213, a factorisation, not a reading). The hypothesis itself is not discharged here; it is T-bbs-s6-line-time's. Additionally VertexStaticChartIso is reduced to LineStaticAgreement, which is exactly the statement of the scaffold's one sorry (PushAngle.exists_isoNear_line, quantified over every circle).",
+  "hypotheses": [
+    {
+      "name": "GX.VertexStaticChartIso",
+      "statement": "for every time-like (Gamma_p, l(p))-circle C (minkQ C.pt < 0) and every Delta : C.DevData, an OpenPartialHomeomorph e(e(L)) -> R x SphHemiCone C.coneAngle with Susp.O in its source that is a Causal.ChartIso from every Causality extending the precausality of record of Delta.liftedSusp.kSuspStructure (-1) onto Causal.staticCausality",
+      "instance": "not provable at this commit: it is the last clause of the scaffold's PushAngle.exists_lineStaticChartIso (LineStaticCausalLine.lean), which rests on the sorry exists_isoNear_line. GX.vertexStaticChartIso_of_lineStaticAgreement proves it from GX.LineStaticAgreement, the statement of that sorry; the chart, its source containing the vertex (Susp.O_subset_ball) and the regular agreement (exists_isoNear_reg) are strict. The regular-part ChartIso has a strict instance: GX.GammaLinkCircle.DevData.exists_lineStaticCausal_instance.",
+      "discharged_by": "T-bbs-s6-line-time"
+    },
+    {
+      "name": "GX.LineStaticAgreement",
+      "statement": "for every angle data A of every circle and every radius at which lineStaticChart is defined, every singular point of the ball has an open O in the chart source on which the chart is an E0.IsoNear from every Causality of record onto staticCausality H_alpha",
+      "instance": "none here; it is verbatim the open step of T-bbs-s6-line-time (N39 § 1: devrel, forward, converse)"
+    }
+  ],
+  "instances": [
+    "GX.exists_coneSliceLine_instance (hV : VertexStaticChartIso): the elliptic circle of cone angle pi (exists_elliptic_pi), its model e(e(L)) at kappa = -1 a particle structure (DevData.isParticleStructure), the vertex singLine L 0 a singular point (kSuspStructure_sing_eq), and both ConeSliceFutureAt and ConeSlicePastAt of adsTimelikeCausality there",
+    "GX.SphHemiCone.instWeaklyLocallyCompactSpace is unconditional for every alpha > 0"
+  ],
+  "findings": [],
+  "questions": [
+    "The vertex in the hypothesis: N39 § 2 says « with the vertex in its source ». Read as (Susp.O : Set (Susp (BiSusp L))) ⊆ e.source, the set r = 0 of the suspension, which is what IsSingLinePointVia's clause φ x ∈ Susp.O produces and what Susp.O_subset_ball gives for the static chart."
+  ],
+  "extra_decls": [
+    "GX.SphHemiCone.instWeaklyLocallyCompactSpace",
+    "GX.SphHemiCone.locallyCompactSpace"
+  ],
+  "kb_proposals": [
+    "SphHemiCone α (α > 0) is weakly locally compact by the instance GX.SphHemiCone.instWeaklyLocallyCompactSpace (ConeSliceLine), so GX.staticCausality_coneSlice applies to ℝ × H_α directly.",
+    "The Causality of record of a time-like model e(𝔢(L)) for an IsIso.chartIso composition is adsTimelikeCausality with HasTimelikeLines given by fun _ _ => ⟨L, inferInstance, C, Δ, OpenPartialHomeomorph.refl _, trivial, isIso_refl _, hp⟩; its precausality identity is rfl.",
+    "A Prop hypothesis over time-like circles that mentions staticCausality (SphHemiCone C.coneAngle) needs the GeodesicSpace instance, hence Fact (0 < C.coneAngle): bind it inside the Prop by haveI := ⟨C.coneAngle_pos_of_timelike hp⟩, and re-create it with haveI in every proof that intros the Prop (it is not in the local context after intro)."
+  ],
+  "notes": "0 sorry; compiles with -DwarningAsError=true, after import GX (name-clash check) and in the whole scaffold root; lake build GXScaffold.Lorentz.ConeSliceLine succeeded; causal_import_gate ok. Imports only strict modules (GX.Lorentz.LineStaticCausal, GX.Lorentz.NoCorresponding), so it can graduate to GX/Lorentz/ConeSliceLine.lean as is (the roadmap title names that path). Graduating it does not close the line-point slice: every slice theorem at singular points takes hV : VertexStaticChartIso. When T-bbs-s6-line-time closes exists_isoNear_line, vertexStaticChartIso_of_lineStaticAgreement discharges hV with no further work, and NoCorrInterface.of_line's hS is noCorrSlice_causalExtensionTargets_line."
+}

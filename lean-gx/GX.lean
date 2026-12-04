@@ -222,6 +222,10 @@ import GX.Lorentz.LineStaticChart
 import GX.Lorentz.StaticDomainCausal
 import GX.Lorentz.GermExtLine
 import GX.Lorentz.LineStaticCausal
+import GX.Lorentz.ConeSliceLine
+import GX.Lorentz.CauchySlabsLevin
+import GX.Lorentz.StaticDomainMember
+import GX.Lorentz.LineStaticDevRel
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
