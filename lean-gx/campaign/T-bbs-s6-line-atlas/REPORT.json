@@ -1,0 +1,79 @@
+{
+ "target": "T-bbs-s6-line-atlas",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/BBS/LineAtlas.lean",
+  "scaffold/GXScaffold/Lorentz/LineAtlasBridge.lean",
+  "scaffold/GXScaffold.lean (two import lines added)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.SingularChartStructure.IsParticleStructure.isTranslationAtlas",
+  "GX.TimelikeLineChart.isTranslationAtlas",
+  "GX.SingularChartStructure.IsParticleStructure.lineChart",
+  "GX.lineThetaInv",
+  "GX.TimelikeLineChart",
+  "GX.TimelikeLineChart.J_subset_Ioo",
+  "GX.TimelikeLineChart.lineTheta_lineThetaInv_of_mem_J",
+  "GX.TimelikeLineChart.σ_eq",
+  "GX.TimelikeLineChart.exists_τ_add"
+ ],
+ "status": "closed",
+ "hypotheses": [
+  {
+   "target": "A : SingularKStructure (-1) M, hA : A.IsParticleStructure",
+   "here": "carried for IsParticleStructure.isTranslationAtlas; the general GX.TimelikeLineChart.isTranslationAtlas needs only a family of time-like (Q(p)<0) isomorphisms onto open sets of e(e(L)) whose sources cover A.sing (not necessarily centred, any index type)"
+  },
+  {
+   "target": "theta^{-1} u = 2 tan(eps_p u/2)/sqrt(-Q(p)), continuous on ]-pi,pi[",
+   "here": "GX.lineThetaInv, continuousOn_lineThetaInv, lineThetaInv_lineTheta (left inverse everywhere), lineTheta_lineThetaInv (right inverse on ]-pi,pi[)"
+  }
+ ],
+ "instances": [
+  "GX.GammaLinkCircle.DevData.lineChartRefl Δ hp : TimelikeLineChart (Δ.liftedSusp.kSuspStructure (-1)) (identity chart, any time-like L), with lineChartRefl_J : J = Ioo (-π) π",
+  "GX.GammaLinkCircle.DevData.isTranslationAtlas_lineChartRefl: the one-chart (ι = Unit) translation atlas of the singular line of e(e(L))",
+  "GX.exists_timelike_lineChart and GX.exists_isTranslationAtlas_particle: the L of exists_timelike_line_futpast; e(e(L)) at κ = −1 is a particle structure (DevData.isParticleStructure), sing = range (singLine L), and the atlas of chosen vertex readings is a translation atlas"
+ ],
+ "extra_decls": [
+  "GX.lineThetaInv_lineTheta",
+  "GX.lineTheta_lineThetaInv",
+  "GX.continuousOn_lineThetaInv",
+  "GX.TimelikeLineChart.isOpen_V",
+  "GX.TimelikeLineChart.isOpen_J",
+  "GX.TimelikeLineChart.continuousOn_τ",
+  "GX.TimelikeLineChart.continuousOn_σ",
+  "GX.TimelikeLineChart.mapsTo_τ",
+  "GX.TimelikeLineChart.mapsTo_σ",
+  "GX.TimelikeLineChart.σ_τ",
+  "GX.TimelikeLineChart.τ_σ",
+  "GX.TimelikeLineChart.singLine_pageA",
+  "GX.TimelikeLineChart.τ_eq",
+  "GX.TimelikeLineChart.σ_lineTheta",
+  "GX.SingularChartStructure.IsParticleStructure.exists_lineChart",
+  "GX.SingularChartStructure.IsParticleStructure.mem_lineChart_V",
+  "GX.SingularChartStructure.IsParticleStructure.lineChart_vertex",
+  "GX.SingularChartStructure.IsParticleStructure.lineChart_isSingLinePointVia",
+  "GX.SingularChartStructure.IsParticleStructure.exists_lineDevelopment (bonus: in a T2 particle structure at κ = −1, Causal.LineDevelopment.exists_development through every singular point)"
+ ],
+ "findings": [
+  "The note's route (NOTES-3+1.md N32 § 1) holds as written: every field of IsTranslationAtlas follows from IsIso's first clause, kSuspStructure_sing_eq, singLine_pageA_of_mem_sing, lineCoord_singLine and exists_lineCoord_add applied to φ_x.symm.trans φ_y. One correction to the planner's evidence (not the mathematics): it says no bridge is needed because GX/BBS modules already import Causal.*; they do not (RestrictCauchy and TimelikeCausality import only GX modules), and DEC-33's gate forbids it, so the IsTranslationAtlas half lives in scaffold/GXScaffold/Lorentz/LineAtlasBridge.lean.",
+  "The vertex condition φ_x x = vertex is used only for the cover field; the atlas lemmas hold for any time-like chart, centred or not (GX.TimelikeLineChart)."
+ ],
+ "questions": [
+  "Index type of the atlas: the note says 'for each x ∈ A.sing'; taken as ι = ↥A.sing (subtype), with the vertex reading chosen by Classical.choice (IsParticleStructure.lineChart). The general form accepts any index type."
+ ],
+ "kb_proposals": [
+  "A time-like line chart of a singular (−1)-structure is GX.TimelikeLineChart A (L, C, Δ, an IsIso φ onto an open set of e(e(L)), Q(p) < 0); its V, τ, J, σ satisfy every field of Causal.LineDevelopment.IsTranslationAtlas (GXScaffold.BBS.LineAtlas), and any family covering A.sing is a translation atlas (GX.TimelikeLineChart.isTranslationAtlas, in the bridge GXScaffold.Lorentz.LineAtlasBridge).",
+  "The inverse of lineTheta P on ]−π, π[ is GX.lineThetaInv P u = 2 tan(ε_P u/2)/√(−Q(P)) (lineThetaInv_lineTheta, lineTheta_lineThetaInv, continuousOn_lineThetaInv).",
+  "GX/BBS modules do not import Causal.* directly (DEC-33 gate); anything stated with a Causal.LineDevelopment notion goes in a GX/Lorentz or scaffold/GXScaffold/Lorentz bridge.",
+  "Causal.LineDevelopment had no olean in lean-gx's Causal package cache before this target; it is now built (lake build Causal.LineDevelopment from lean-gx/)."
+ ],
+ "notes": "Graduation: LineAtlas.lean becomes GX/BBS/LineAtlas.lean (no Causal.* import; imports strict GX.BBS.LineProperTime and GX.BBS.ParticleStructure); LineAtlasBridge.lean becomes GX/Lorentz/LineAtlasBridge.lean and its first import must change from GXScaffold.BBS.LineAtlas to GX.BBS.LineAtlas. Both pass lake env lean -DwarningAsError=true, set no option, 0 sorry, standard axioms only. Elaborated after `import GX` without clash; the whole scaffold root elaborated cleanly before T-bbs-s6-line-chronal added its import line (now the root needs that closer's unbuilt LineChronal olean, not mine). causal_import_gate.py: ok."
+}

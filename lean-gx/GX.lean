@@ -196,6 +196,10 @@ import GX.BBS.HSQuotient
 import GX.BBS.LineProperTime
 import GX.BBS.GerochSing
 import GX.BBS.HSIsotropicTotal
+import GX.BBS.LineChronal
+import GX.BBS.LineAtlas
+import GX.Lorentz.LineAtlasBridge
+import GX.BBS.ParticleComponents
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

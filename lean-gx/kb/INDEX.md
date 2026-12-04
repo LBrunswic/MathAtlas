@@ -600,3 +600,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0595](entries/0595-a-continuation-argument-along-0-l-is-mat.md) | pattern | A continuation argument along [0, L] is mathlib's IsClosed.Icc_subset_of_forall_mem_nhdsWi |
 | [0596](entries/0596-totality-of-refltransgen-r-on-eqvgen-cla.md) | pattern | Totality of ReflTransGen R on EqvGen classes from fork and join of single steps needs no c |
 | [0597](entries/0597-a-non-hausdorff-singular-hs-surface-is-t.md) | pattern | A non-Hausdorff singular HS-surface is two copies of HS2 glued by SingularChartStructure.g |
+| [0598](entries/0598-on-the-time-like-geodesic-a-cos-a-sin-a.md) | pattern | On the time-like geodesic a -> (cos a, sin a e) of AdS, with e future unit time-like, KLt  |
+| [0599](entries/0599-to-move-a-curveon-from-0-1-to-a-b-use-ca.md) | pattern | To move a CurveOn from [0, 1] to [a, b], use Causal.CurveOn.comp_affine with k = 1/(b - a) |
+| [0600](entries/0600-a-time-like-line-chart-of-a-singular-1-s.md) | pattern | A time-like line chart of a singular (−1)-structure is GX.TimelikeLineChart A (L, C, Δ, an |
+| [0601](entries/0601-the-inverse-of-linetheta-p-on-is-gx-line.md) | pattern | The inverse of lineTheta P on ]−π, π[ is GX.lineThetaInv P u = 2 tan(ε_P u/2)/√(−Q(P)) (li |
+| [0602](entries/0602-gx-bbs-modules-do-not-import-causal-dire.md) | pattern | GX/BBS modules do not import Causal.* directly (DEC-33 gate); anything stated with a Causa |
+| [0603](entries/0603-causal-linedevelopment-had-no-olean-in-l.md) | pattern | Causal.LineDevelopment had no olean in lean-gx's Causal package cache before this target;  |
+| [0604](entries/0604-a-particle-structure-at-1-is-locally-con.md) | pattern | A particle structure at κ = −1 is locally connected (GX.SingularChartStructure.IsParticleS |
+| [0605](entries/0605-for-every-causality-c-and-open-k-closed.md) | pattern | For every Causality C and open K closed in M, C.Inextensible K I c ↔ C.Inextensible ⊤ I c  |
+| [0606](entries/0606-a-restrictopens-u-adsparticlecausality-h.md) | pattern | (A.restrictOpens U).adsParticleCausality hA.restrictOpens = ((A.adsParticleCausality hA).r |
+| [0607](entries/0607-gx-diagcausality-m-x-u-y-iff-x-y-u-no-ch.md) | pattern | GX.diagCausality M (x ≤_U y iff x = y ∈ U, no chronology) is a Causality on every space wh |
