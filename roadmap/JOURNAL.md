@@ -1834,3 +1834,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling; curation: an image-cauchy note re-pointed
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-ads-cauchy-record, T-bbs-ads-static-domains (dispatched with --owner closer, BBS focus; five non-BBS master/builder targets fill the default wave first)
+
+## 2026-12-04 14:00 · wave of 2 · T-bbs-ads-cauchy-record, T-bbs-ads-static-domains
+- T-bbs-ads-cauchy-record: the library's first κ = −1 Cauchy surface of record (θ = 0 in the static domain of ũAdS₃), the first κ = −1 globally hyperbolic structure, and bbslem:coincide's general form instantiated at κ = −1; audit minor (citations, fixed)
+- T-bbs-ads-static-domains: the static domains {|θ| < f} of ũAdS₃ with Cauchy slice, the strictly smaller V, causality of restricted Causalities; audit minor (docstring contract, fixed)
+- lean-gx: 176 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 98de31a2 2053b19e 4cb25669 (ledgers)
+- wall time: 13:10–14:00; agents in parallel: 2
+- next: T-bbs-ads-cauchy-embedding (its two prerequisites done) needs the planner to move it to ready: the first κ = −1 Cauchy embedding not onto, and κ = −1 instances of image-cauchy, bordgh, causalconvex and coincide's printed form
