@@ -1,0 +1,101 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ads-domain-cauchy",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/StaticDomainCauchy.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "research_claims": [
+  {
+   "claim": "N21 § 2 static lemma: {t = 0} is a Cauchy surface of U_f = {|t| < f(x)} for staticCausality X, X geodesic metric, f 1-Lipschitz, {f >= c} complete for c > 0",
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.isCauchySurfaceOn_staticDomain_self",
+    "GX.isCauchySurfaceOn_staticDomain",
+    "GX.staticDomain",
+    "GX.mem_staticDomain_self_iff"
+   ],
+   "hypotheses": [
+    {
+     "note": "X geodesic metric space",
+     "here": "carried (MetricSpace X, Causal.GeodesicSpace X)"
+    },
+    {
+     "note": "f 1-Lipschitz",
+     "here": "carried (LipschitzWith 1 f)"
+    },
+    {
+     "note": "{x | c <= f x} complete for every c > 0",
+     "here": "carried"
+    },
+    {
+     "note": "U_f = {|t| < f x}",
+     "here": "generalised: GX.isCauchySurfaceOn_staticDomain proves it for {-g(x) < t < f(x)}, f, g 1-Lipschitz with complete superlevel sets and 0 < f x <-> 0 < g x; the note's form is the case g = f, where the clause is Iff.rfl"
+    }
+   ]
+  },
+  {
+   "claim": "the slice is relationally acausal and achronal in U_f (roadmap evidence)",
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.staticCausality_isAcausal_slice",
+    "GX.staticCausality_slice_acausal_achronal"
+   ],
+   "note": "every slice t = c, IsAcausal at top, and in every open set W: le W p q -> p = q, not lt W p q"
+  },
+  {
+   "claim": "ũAdS₃: the slice θ = 0 is an IsCauchySurfaceOn of {|θ| + d(Y, pole) < π/2} for adsCoverCausality",
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.adsCoverCausality_isCauchySurfaceOn_adsStaticDomain",
+    "GX.adsStaticDomain",
+    "GX.mem_adsStaticDomain",
+    "GX.isCausalIso_adsStaticHomeo",
+    "GX.AdSHemi.isComplete_superlevel_pole",
+    "GX.AdSHemi.lipschitzWith_pole"
+   ],
+   "note": "X = AdSHemi 2, f = π/2 − dist · (AdSHemi.of 0); IsCausalIso from adsCoverCausality_iff_static by Causal.isCausalIso_iff; transport by Causal.IsCausalIso.isCauchySurfaceOn_image_iff. The superlevel sets are complete because they are compact: for y with d(y, pole) <= r < π/2, cos r <= cos d = 1/sqrt(1+|y|^2), so |y| <= 1/cos r."
+  }
+ ],
+ "instances": [
+  "GX.isCauchySurfaceOn_staticDomain_slab: f ≡ 1 on EuclideanSpace ℝ (Fin 2), domain {|t| < 1}",
+  "GX.isCauchySurfaceOn_staticDomain_asymmetric: g ≡ 1, f ≡ 2 on EuclideanSpace ℝ (Fin 2), domain {-1 < t < 2}; inhabits the new clause 0 < f x <-> 0 < g x with f ≠ g",
+  "GX.isCauchySurfaceOn_staticDomain_diamond: f = 1 − ‖x‖ on EuclideanSpace ℝ (Fin 2), domain {|t| + ‖x‖ < 1}",
+  "GX.adsCoverCausality_isCauchySurfaceOn_adsStaticDomain: X = AdSHemi 2 (not complete), f = π/2 − d(·, pole)"
+ ],
+ "findings": [
+  "The note's static lemma (N21 § 2) holds exactly as stated, with no extra hypothesis; its proof route (past tail in {f >= f(x(s1)) - t(s1)}, limit inside U_f, contradiction with inextensibility; dual case; intermediate value theorem; uniqueness by staticLe.eq_of_fst_eq) goes through as written.",
+  "In the asymmetric generalisation {-g < t < f} a clause relating the signs of f and g is needed (here 0 < f x <-> 0 < g x): with g ≡ 3, f ≡ -1 the domain {-3 < t < -1} does not meet the slice. This concerns only the generalisation, not the note, and no Lean counterexample is stated for it."
+ ],
+ "questions": [
+  "The note asks for a cross-check of the slab case f ≡ 1 against Causal.Flat.isCauchySurfaceOn_timeSlab. That lemma is about Causal.Flat.minkowski d on Minkowski d (sup norm of the product), not about staticCausality (EuclideanSpace ℝ (Fin d)), and the two causalities are not identified in the library at this pin. Reading taken: the slab instance is proved independently for staticCausality, and the cross-check is left undone (SCOPE (c))."
+ ],
+ "extra_decls": [
+  "GX.staticCausality_Jminus_ne_singleton_of_mem",
+  "GX.staticCausality_Jplus_ne_singleton_of_mem",
+  "GX.static_exists_tendsto_nhdsGT",
+  "GX.static_exists_tendsto_nhdsLT",
+  "GX.staticCausality_pastExtensible_of_tail",
+  "GX.staticCausality_futureExtensible_of_tail",
+  "GX.isComplete_superlevel_of_completeSpace",
+  "GX.mem_staticDomain"
+ ],
+ "kb_proposals": [
+  "In namespace GX, IsComplete resolves to GX.IsComplete (an atlas notion of GX/Singular/Atlas.lean); write _root_.IsComplete for mathlib's metric completeness.",
+  "A causal curve of an open set W of a static spacetime extends at an end once its tail has its spatial part in a complete set and lies in a closed subset of W: GX.staticCausality_pastExtensible_of_tail and GX.staticCausality_futureExtensible_of_tail; J^±_W(p) ≠ {p} for p in an open W is GX.staticCausality_Jminus_ne_singleton_of_mem / _Jplus_.",
+  "mathlib at this pin has no IsComplete.prod; take the two coordinates' limits separately (Cauchy.map uniformContinuous_fst / _snd, then Tendsto.prodMk_nhds).",
+  "Causal.CausalIsoInvariance had no olean in lean-gx's pinned Causal package; it was built once by lake build Causal.CausalIsoInvariance (3099 jobs, already-built dependencies)."
+ ],
+ "notes": "0 sorry, standard axioms, passes lake env lean -DwarningAsError=true, no set_option; lake build GXScaffold.Lorentz.StaticDomainCauchy succeeds; scripts/causal_import_gate.py ok (DEC-33). The file imports GX.BBS.AdSCoverStatic, Causal.CausalIsoInvariance and Causal.Flat.Cosmological, so it graduates to GX/Lorentz/ only (the DEC-33 gate). Before the final build, Causal.CausalIsoInvariance (no olean in .lake/packages/Causal at pin 51cbb004) was built once with lake build Causal.CausalIsoInvariance, after a pgrep check showed no other lake build. Not done here: the record form IsCauchySurfaceFor in adsCoverStructure.restrictOpens (T-bbs-ads-cauchy-record) and the slice's C¹ space-likeness. No new declaration name clashes with GX/ or scaffold/ (grepped)."
+}

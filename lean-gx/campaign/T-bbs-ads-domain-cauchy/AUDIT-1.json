@@ -1,0 +1,47 @@
+{
+ "target": "T-bbs-ads-domain-cauchy",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "research_claims": [
+  {
+   "claim": "N21 § 2 static lemma: {t = 0} is a Cauchy surface of U_f = {|t| < f(x)} for staticCausality X",
+   "decls": ["GX.isCauchySurfaceOn_staticDomain_self", "GX.isCauchySurfaceOn_staticDomain"],
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "#check: GX.isCauchySurfaceOn_staticDomain_self carries exactly [MetricSpace X] [Causal.GeodesicSpace X], LipschitzWith 1 f, and ∀ c > 0, _root_.IsComplete {x | c ≤ f x}; conclusion (Causal.staticCausality X).IsCauchySurfaceOn (staticDomain f f _ _) {p | p.1 = 0}, with lean-causal's own IsCauchySurfaceOn (Causal/Cauchy.lean l.73, every inextensible causal curve of W meets S exactly once) and staticCausality (Causal/Static.lean l.648). mem_staticDomain_self_iff identifies staticDomain f f with {|t| < f x}. The generalisation adds only g (1-Lipschitz, complete superlevel sets) and the sign clause ∀ x, 0 < f x ↔ 0 < g x, disclosed in the checklist and SCOPE (b); the special case g = f recovers the note's form with the clause discharged by Iff.rfl. The report's claim that some sign clause is needed in the asymmetric form is correct: g ≡ 3, f ≡ -1 satisfy the other hypotheses (superlevel sets of f empty for c > 0) and the vertical curve t ↦ (t, x₀), t ∈ (-3, -1), never meets the slice. That remark concerns the closer's own generalisation, not the paper, and no not_ declaration is made of it."
+  },
+  {
+   "claim": "the slice is relationally acausal and achronal",
+   "decls": ["GX.staticCausality_isAcausal_slice", "GX.staticCausality_slice_acausal_achronal"],
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "IsAcausal is lean-causal's (CauchyExtension.lean l.77, le at ⊤); the relational form holds for every open W and every level c, which is stronger than U_f and level 0."
+  },
+  {
+   "claim": "ũAdS₃: the slice θ = 0 is an IsCauchySurfaceOn of {|θ| + d(Y, pole) < π/2} for adsCoverCausality",
+   "decls": ["GX.adsCoverCausality_isCauchySurfaceOn_adsStaticDomain", "GX.adsStaticDomain", "GX.isCausalIso_adsStaticHomeo", "GX.AdSHemi.isComplete_superlevel_pole", "GX.AdSHemi.lipschitzWith_pole"],
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The conclusion is adsCoverCausality.IsCauchySurfaceOn adsStaticDomain {z | z.angle = 0}; adsCoverCausality is the regularCausality of adsCoverStructure (GX/BBS/AdSCoverCausality.lean l.159). Probe: unfolded the conclusion to ∀ I c, adsCoverCausality.Inextensible adsStaticDomain I c → ∃! x, x ∈ c '' I ∩ {angle = 0} (typechecks); and z ∈ adsStaticDomain ↔ |z.angle| + dist (AdSHemi.of z.space) (AdSHemi.of 0) < π/2, with dist the hemisphere's round metric (AdSHemi.dist_eq, adsSphDist, adsCentre 0 = mk 0 0, the pole over y = 0). isCausalIso_adsStaticHomeo has type Causal.IsCausalIso adsCoverCausality (Causal.staticCausality (AdSHemi 2)) adsStaticHomeo (structure of Causal/CausalIsoInvariance.lean l.181), proved from adsCoverCausality_iff_static by Causal.isCausalIso_iff. AdSHemi.isComplete_superlevel_pole states _root_.IsComplete (mathlib's metric completeness; GX.IsComplete is the atlas notion of GX/Singular/Atlas.lean l.173 and is not used), for every d and c > 0."
+  }
+ ],
+ "instances": {
+  "checked": true,
+  "notes": "Slab (f ≡ 1), asymmetric slab (g ≡ 1, f ≡ 2, exercises the sign clause with f ≠ g), diamond (f = 1 − ‖x‖) on EuclideanSpace ℝ (Fin 2), and the hemisphere (X = AdSHemi 2, f = π/2 − d(·, pole)) all typecheck with standard axioms. Non-vacuity probed: (0, 0) lies in each static domain, (1, 0) is outside the diamond, and AdSCover.mk 0 0 lies in adsStaticDomain; the general lemma's hypotheses are instantiated as terms in each case. Probe written under the campaign directory and deleted."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/StaticDomainCauchy.lean: exit 0, no output. No set_option in the file; the one grep hit for 'sorry' is the docstring's '0 `sorry`'. lake build GXScaffold.Lorentz.StaticDomainCauchy: success (8682 jobs). #print axioms on isCauchySurfaceOn_staticDomain, _self, adsCoverCausality_isCauchySurfaceOn_adsStaticDomain, isCausalIso_adsStaticHomeo, AdSHemi.isComplete_superlevel_pole, staticCausality_slice_acausal_achronal, staticCausality_isAcausal_slice and the three Euclidean instances: [propext, Classical.choice, Quot.sound]."
+ },
+ "import_gate": {
+  "ok": true,
+  "notes": "python3 scripts/causal_import_gate.py: ok (DEC-33). The olean of Causal.CausalIsoInvariance sits in .lake/packages/Causal/lean-causal/.lake/build, ignored by the hub's .gitignore (.lake/); the package checkout is clean at 51cbb004 (git status empty); lakefile.toml and lake-manifest.json unchanged. lake build --no-build GX: all targets up-to-date (8908 jobs), so the strict library is not disturbed. lake build --no-build GXScaffold reports only GXScaffold.BBS.PushUpRegular and GXScaffold.BBS.CauchyImageClosed out of date, the concurrent closers' modules, not this target's."
+ },
+ "names": "None of the 23 declarations of the file is defined elsewhere in GX/ or scaffold/ (grepped by definition), nor in lean-causal at the pin; no declaration starts with not_.",
+ "scope": "git status --short: within lean-gx, only scaffold/GXScaffold.lean (three import lines, this target's being GXScaffold.Lorentz.StaticDomainCauchy; the other two belong to the concurrent closers), the untracked scaffold/GXScaffold/Lorentz/ (StaticDomainCauchy.lean only) and the campaign directory (REPORT.json). The other modified paths (papers/*/certificate/restat*, roadmap/roadmap.toml) and the other two campaign directories were present at dispatch and belong to other loops.",
+ "docstring_contract": "Title, the note's [r] sentences quoted verbatim in > blocks (checked against NOTES-3+1.md N21 § 2), main declarations, Hypothesis checklist, SCOPE (disclosed) (a) record form and C¹ space-likeness not here, (b) sign clause of the generalisation, (c) no cross-check with Causal.Flat.isCauchySurfaceOn_timeSlab, which is indeed about Causal.Flat.minkowski d (Examples.lean l.595), and Provenance. No ledger label and no **`label`** mark (the one bold-backticked name, a declaration name without a colon, does not match tools/ledger.py's mark regex).",
+ "findings": []
+}
