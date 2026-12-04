@@ -1,0 +1,105 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-static-domains",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/AdSStaticDomains.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.adsStaticDomainOf",
+    "GX.mem_adsStaticDomainOf",
+    "GX.adsStaticHomeo_opensCongr_adsStaticDomainOf",
+    "GX.adsCoverCausality_isCauchySurfaceOn_adsStaticDomainOf",
+    "GX.adsSphDist_adsCentre_zero_eq_dist",
+    "GX.adsStaticDomainOf_pole",
+    "GX.adsCoverCausality_isCauchySurfaceOn_adsStaticDomain'",
+    "GX.adsCapPole",
+    "GX.adsCapPole_lipschitzWith",
+    "GX.adsCapPole_isComplete_superlevel",
+    "GX.adsStaticSubdomain",
+    "GX.adsCoverCausality_isCauchySurfaceOn_adsStaticSubdomain",
+    "GX.adsStaticSubdomain_le",
+    "GX.mk_five_fourths_mem_sdiff",
+    "GX.adsStaticSubdomain_ne",
+    "GX.isCausal_restrict_toSubtype",
+    "GX.adsCoverCausality_isCausal",
+    "GX.adsCoverCausality_restrict_isCausal"
+  ],
+  "status": "closed",
+  "claims": [
+    {
+      "claim": "N23 § 2 Domains: for f : AdSHemi 2 -> R 1-Lipschitz with {c <= f} complete for every c > 0, the slice θ = 0 is a Cauchy surface (IsCauchySurfaceOn) of adsStaticDomainOf f for adsCoverCausality",
+      "status": "closed",
+      "decls": [
+        "GX.adsCoverCausality_isCauchySurfaceOn_adsStaticDomainOf"
+      ],
+      "note": "the domain itself is defined for every continuous f and every dimension d; the Cauchy statement carries exactly the note's hypotheses"
+    },
+    {
+      "claim": "adsStaticDomain is the instance at π/2 − d(·, pole)",
+      "status": "closed",
+      "decls": [
+        "GX.adsStaticDomainOf_pole",
+        "GX.adsCoverCausality_isCauchySurfaceOn_adsStaticDomain'"
+      ],
+      "note": "the strict statement re-derived from the general one; the strict GX/Lorentz/StaticDomainCauchy.lean is not edited"
+    },
+    {
+      "claim": "Sub-domain V at f1 = min 1 (π/2 − d(·, pole)): f1 1-Lipschitz, complete superlevel sets, slice Cauchy in V, V <= adsStaticDomain, V ≠ adsStaticDomain (witness mk (5/4) 0)",
+      "status": "closed",
+      "decls": [
+        "GX.adsCapPole_lipschitzWith",
+        "GX.adsCapPole_isComplete_superlevel",
+        "GX.adsCoverCausality_isCauchySurfaceOn_adsStaticSubdomain",
+        "GX.adsStaticSubdomain_le",
+        "GX.mk_five_fourths_mem_sdiff",
+        "GX.adsStaticSubdomain_ne"
+      ]
+    },
+    {
+      "claim": "Every restriction (C.restrict U).toSubtype of a causal Causality C is causal (every topological space, every open U)",
+      "status": "closed",
+      "decls": [
+        "GX.isCausal_restrict_toSubtype"
+      ]
+    },
+    {
+      "claim": "adsCoverCausality is causal, hence all its restrictions",
+      "status": "closed",
+      "decls": [
+        "GX.adsCoverCausality_isCausal",
+        "GX.adsCoverCausality_restrict_isCausal"
+      ]
+    }
+  ],
+  "instances": [
+    "f = π/2 − d(·, AdSHemi.of 0): AdSHemi.lipschitzWith_pole and fun _ hc => AdSHemi.isComplete_superlevel_pole hc (used in GX.adsCoverCausality_isCauchySurfaceOn_adsStaticDomain')",
+    "f = GX.adsCapPole: GX.adsCapPole_lipschitzWith and fun _ hc => GX.adsCapPole_isComplete_superlevel hc (used in GX.adsCoverCausality_isCauchySurfaceOn_adsStaticSubdomain)",
+    "a causal Causality: GX.adsCoverCausality_isCausal; restricted: GX.adsCoverCausality_restrict_isCausal adsStaticDomain and GX.adsCoverCausality_restrict_isCausal adsStaticSubdomain"
+  ],
+  "findings": [
+    "The note's claims of N23 § 2 hold as stated; no correction. adsStaticDomainOf only needs f continuous to be open, so it is defined for every continuous f and every d; the Lipschitz and completeness hypotheses enter only in the Cauchy statement.",
+    "AdSHemi d is not a complete space (no CompleteSpace instance), so the empty superlevel set of adsCapPole (c > 1) is complete through isCompact_empty, not through closedness."
+  ],
+  "questions": [],
+  "extra_decls": [
+    "GX.isCausal_restrict_toSubtype",
+    "GX.adsSphDist_adsCentre_zero_eq_dist"
+  ],
+  "kb_proposals": [
+    "For any Causality C and open U, ((C.restrict U).toSubtype).IsCausal follows from C.IsCausal by GX.isCausal_restrict_toSubtype (C.le_mono le_top, then Subtype.ext); adsCoverCausality.IsCausal is GX.adsCoverCausality_isCausal.",
+    "The static domains {|θ| < f(Y)} of ũAdS₃ are GX.adsStaticDomainOf f hf; their image under adsStaticHomeo.opensCongr is staticDomain f f (GX.adsStaticHomeo_opensCongr_adsStaticDomainOf, proved by rfl after unfolding), so any static Cauchy statement transfers by isCausalIso_adsStaticHomeo.isCauchySurfaceOn_image_iff."
+  ],
+  "notes": "Typechecks under lake env lean -DwarningAsError=true with no linter option; lake build GXScaffold.Lorentz.AdSStaticDomains succeeds (only this module rebuilt). Imports only strict modules (GX.Lorentz.StaticDomainCauchy, GX.BBS.CauchyImageClosed); no direct Causal.* import; scripts/causal_import_gate.py ok. Graduates by git mv to GX/Lorentz/AdSStaticDomains.lean (the roadmap title's path). One import line added to scaffold/GXScaffold.lean after GXScaffold.BBS.AdSCauchyRecord. adsParticleCausality_adsCover_isCausal (CauchyImageClosed) was not re-derived: it is strict and untouched; it could now be rewritten as `he ▸ adsCoverCausality_isCausal` at graduation if the loop wishes. New names grepped: no clash in GX/ or scaffold/. Fix round (AUDIT-1, minor): module docstring gained a SCOPE (disclosed) section (IsCauchySurfaceOn for adsCoverCausality only, not the record form of T-bbs-ads-cauchy-record; adsParticleCausality_adsCover_isCausal not re-derived), a Provenance line, and the checklist row for f marked ⚠ weakened (adsStaticDomainOf defined for every d and every continuous f).",
+  "scope": [
+    "IsCauchySurfaceOn for adsCoverCausality only; the Cauchy surface of record is T-bbs-ads-cauchy-record",
+    "adsParticleCausality_adsCover_isCausal not re-derived"
+  ]
+}
