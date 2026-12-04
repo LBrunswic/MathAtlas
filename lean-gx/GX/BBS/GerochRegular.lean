@@ -74,8 +74,9 @@ strict GX modules).
 
 ## SCOPE (disclosed)
 
-* **(a) The regular part only.** The singular lines (N30 § 1 (iii), T-bbs-s6-geroch-lines) and the
-  passage to the whole space of a singular structure are not here; nor is `CountableCofinality`.
+* **(a) The regular part only.** The singular lines (N30 § 1 (iii)) are not here; the passage to
+  the whole space of a particle structure is `GX/BBS/GerochSing.lean` (second countable iff the
+  singular set is Lindelöf); nor is `CountableCofinality`.
 * **(b) Connectedness.** Carried as stated by the target. N30's argument that each component of
   the regular part of a chain union meets a Lindelöf Cauchy surface (countably many components)
   is not formalized here.

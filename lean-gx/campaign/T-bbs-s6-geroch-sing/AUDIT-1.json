@@ -1,0 +1,29 @@
+{
+  "target": "T-bbs-s6-geroch-sing",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [],
+  "decls_checked": [
+    {"decl": "GX.isConnected_compl_of_forall_nhds_isConnected_diff (and isPreconnected_compl_..., interior_eq_empty_...)", "faithful": true,
+     "notes": "Honest general topology: hypothesis is only that every x in S has arbitrarily small open V with V \\ S connected (hence non-empty); conclusion IsConnected Sᶜ in a ConnectedSpace, and interior S = ∅ with no connectedness assumption. Proof is the separation argument of N31 § 2 (opens {x | ∃ W open, x ∈ W, W \\ S ⊆ u}); S need not be closed, as claimed."},
+    {"decl": "GX.SingularChartStructure.IsParticleStructure.isConnected_compl_sing / interior_sing_eq_empty and the *_of_forall_isSingLinePoint forms", "faithful": true,
+     "notes": "Hypotheses: [ConnectedSpace M] (for connectedness only) and ∀ x ∈ A.sing, A.IsSingLinePoint x, every κ; particle forms go through the strict IsParticleStructure.isSingLinePoint (ParticleStructure.lean l.211). Input IsSingLinePoint.exists_isConnected_reg_subset (RegConnected.lean l.218) is the same content as hasBasis_isConnected_reg, as SCOPE (d) says. Strictly more general than the target (no κ = −1, no T2, no time-like condition), as disclosed in the checklist."},
+    {"decl": "GX.SingularChartStructure.IsParticleStructure.exists_secondCountable_nhds (and IsSingLinePointVia.exists_secondCountable_nhds, exists_secondCountable_nhds_of_notMem_sing)", "faithful": true,
+     "notes": "At a singular point the witness is φ.source of the vertex reading, second countable via C.suspHomeomorph.secondCountableTopology (BiSusp L ≃ₜ HS 2) and Susp's instance; at a regular point a chart source. Every κ, no T2, no connectedness."},
+    {"decl": "GX.secondCountableTopology_of_lindelofSpace_of_forall_nhds / secondCountableTopology_of_isLindelof_of_forall_nhds", "faithful": true,
+     "notes": "Correct general lemmas (Lindelöf subcover of second countable opens plus a second countable open U ⊇ Kᶜ, then mathlib secondCountableTopology_of_countable_cover). No duplicate found in mathlib at the pin (searched Mathlib for a SecondCountableTopology conclusion from Lindelöf hypotheses and for locally-second-countable forms: only secondCountableTopology_of_countable_cover and the converse HereditarilyLindelofSpace instance)."},
+    {"decl": "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_iff_isLindelof_sing (and _of_isLindelof_sing, _regOpens, the *_of_forall_isSingLinePoint forms)", "faithful": true,
+     "notes": "Genuine iff at κ = −1 under [T2Space M] [ConnectedSpace M]: → by HereditarilyLindelofSpace.isLindelof (second countable ⇒ hereditarily Lindelöf), ← by the relative lemma with U = A.regOpens, second countable by the strict secondCountableTopology_regOpens_of_isConnected fed with the connectedness of § 2. Matches target (i)–(iii) with IsLindelof A.sing as the one carried hypothesis (SCOPE (a))."},
+    {"decl": "GX.GammaLinkCircle.DevData.secondCountableTopology_geroch_sing, GX.exists_isParticleStructure_geroch_sing", "faithful": true,
+     "notes": "Non-vacuous. Auditor probe: from exists_elliptic_pi minkQ_pole_neg and C.nonempty_devData obtained a concrete C, Δ with minkQ C.pt < 0 and a non-empty singular set (Susp.mk (BiSusp.north L, 0)) and applied secondCountableTopology_geroch_sing to it; it elaborated. exists_isParticleStructure_geroch_sing itself asserts sing.Nonempty, IsParticleStructure, Lindelöf, empty interior, connected complement for every κ and second countability at κ = −1. The κ = −1 instance is a space already second countable, disclosed in SCOPE (c)."}
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard",
+    "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/GerochSing.lean: exit 0, no output; no set_option in the file. lake build GXScaffold.BBS.GerochSing: success (8817 jobs). lake env lean scaffold/GXScaffold.lean: exit 0 (no name clash through the scaffold root). #print axioms on the 16 main declarations named in the REPORT: [propext, Classical.choice, Quot.sound] each. scripts/causal_import_gate.py: ok (DEC-33); imports only strict GX.BBS.GerochRegular and GX.BBS.RegConnected. No declaration named not_…; the new names occur nowhere else in GX/ or scaffold/ (including the concurrent LineProperTime.lean and HSIsotropicTotal.lean). Probe written under the campaign directory and deleted."},
+  "scope": "git status --short: within the dispatch, only lean-gx/scaffold/GXScaffold/BBS/GerochSing.lean (new), one added import line in lean-gx/scaffold/GXScaffold.lean (diff verified: +import GXScaffold.BBS.GerochSing only) and lean-gx/campaign/T-bbs-s6-geroch-sing/. The other modified/untracked paths (papers/*/certificate restatements, roadmap.toml, the two concurrent scaffold files) were already present at the start of this audit and belong to other loops.",
+  "docstring": "Module docstring has the target, route, a hypothesis checklist (each ⚠ weakening true: every κ in § 2, T2 unused in § 2, connectedness unused for local second countability), a SCOPE section whose items (a)–(d) are accurate, and provenance. Bolded names are declaration names, not `paper:label` marks (tools/ledger.py only reads prefixed labels), and no label is claimed.",
+  "findings": [],
+  "notes_for_loop": [
+    "The target title names lean-gx/GX/BBS/GerochSing.lean; the file sits in the scaffold per the dispatch (graduated location later). Disclosed in REPORT notes.",
+    "The strict GerochRegular.lean SCOPE (a) line can point here on graduation, as the REPORT suggests; it was correctly not edited."
+  ]
+}
