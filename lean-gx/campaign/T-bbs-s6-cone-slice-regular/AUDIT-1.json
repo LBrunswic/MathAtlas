@@ -1,0 +1,32 @@
+{
+ "target": "T-bbs-s6-cone-slice-regular",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "decls_checked": [
+  {"decl": "GX.SingularChartStructure.coneSliceFuture_of_notMem_sing", "faithful": true, "marked_correctly": true,
+   "notes": "Matched term by term against lean-causal Causal/CBG/Geometry.lean l.680-683 at lean-gx's Causal pin (51cbb00), with Y := M, causalityY := C, singY 0 read as A.sing. Hypotheses are only C.toPrecausality = A.precausality, y not in A.sing, O open containing y; no manifold, Hausdorff or countability assumption. Conclusion: K subset of O; each z in K has z not in A.sing (A.sing contains every singular point, so this is at least the BTZ-locus clause), z != y, C.le O z y; for every open V containing K, an open N and a set Gamma with y in N, N <= O, Gamma subset of N, Gamma subset of V, C.IsCauchySurfaceOn N Gamma. Identical shape, nothing weaker. A probe `example` stating the field verbatim (quantified over y) elaborated by direct application. No docstring mark claimed (no label)."},
+  {"decl": "GX.SingularChartStructure.coneSlicePast_of_notMem_sing", "faithful": true, "marked_correctly": true,
+   "notes": "Matches l.689-692 with C.le O y z, plus the extra clause z not in A.sing (stronger; the probe recovered the exact field shape by dropping it). Restricted to y not in A.sing, whereas the lean-causal field asks every point: this is the target's scope (regular points), disclosed in SCOPE (b) and REPORT questions; line points are T-bbs-s6-cone-slice-line."},
+  {"decl": "GX.staticCausality_coneSlice", "faithful": true, "marked_correctly": true,
+   "notes": "Sound: K the closed slice ball of radius delta at t0 = t(p) - s delta (s = +-1 gives the past/future cone correctly: s = 1 yields le O z p, s = -1 yields le O p z), N the time translate of the static domain over a ball of radius delta + eps', Gamma = N intersect {t = t0}, Cauchy by isCauchySurfaceOn_staticDomain_self moved by isCausalIso_staticShift. Added [WeaklyLocallyCompactSpace X] is used twice (compactness of the closed slice ball for exists_thickening_subset_open, completeness of superlevel sets of g); N36 s.3 anticipated it, the checklist marks it with a warning sign, and it enters the main statements only through AdSHemi 2, which has it. It does not appear in the hypotheses of the main statements. Acceptable."},
+  {"decl": "GX.coneSlice_of_chartIso", "faithful": true, "marked_correctly": true,
+   "notes": "Sound transfer: works in W = O meet chartSource e, pulls K back by e.symm, pulls N' back as e.source intersect e^-1 N', and the Cauchy property through E0CBG.isEMorphismOn_of_chartIso and isCauchySurfaceOn_image_iff. The hypothesis hD is quantified over every open O' around e y, discharged by staticCausality_coneSlice."},
+  {"decl": "GX.ChartIso.trans_isCausalIso", "faithful": true, "marked_correctly": true, "notes": "General composition lemma, no extra hypotheses."},
+  {"decl": "GX.adsCover_coneSlice_instance", "faithful": true, "marked_correctly": true,
+   "notes": "Non-vacuous: hC = rfl, adsCoverStructure.sing = empty (adsCoverStructure_sing, rfl), so every point of AdSCover 2 is regular; both forms hold in every open set."},
+  {"decl": "GX.exists_singular_coneSlice_instance", "faithful": true, "marked_correctly": true,
+   "notes": "Non-vacuous: from exists_isMassiveParticleStructure at kappa = -1, cone angle pi, sing.Nonempty stated in the conclusion; the point x comes from IsParticleStructure.exists_notMem_sing and x not in sing is part of the proved statement, so it is genuinely regular; C = adsParticleCausality, whose toPrecausality equals A.precausality by rfl (adsParticleCausality_toPrecausality)."}
+ ],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard",
+  "notes": "One-shot pgrep showed no running lake build. `lake build GXScaffold.Lorentz.ConeSliceRegular` succeeded (8822 jobs, no rebuild of GX). `lake env lean -DwarningAsError=true` on the file: rc 0, no output. No set_option / linter option in the file. The only textual 'sorry' is the docstring line '0 `sorry`'. #print axioms on all 11 named declarations: [propext, Classical.choice, Quot.sound]. Probe written under the campaign directory and deleted."},
+ "gates": {
+  "dec33_causal_import_gate": "ok (scripts/causal_import_gate.py)",
+  "name_clash": "none: the module elaborates together with `import GX`; `lake env lean scaffold/GXScaffold.lean` rc 0 (root now also imports GermExtRegular from a parallel closer); grep of GX/ and scaffold/ for each new name finds only this file, including CommonSubCorrespond.lean and GermExtRegular.lean",
+  "AdSHemi.weaklyLocallyCompactSpace": "a theorem, used via haveI inside one proof; `#synth WeaklyLocallyCompactSpace (AdSHemi 2)` fails after import GX, so no global instance exists to diamond with; harmless",
+  "not_helper": "none; the only `not_` token is mathlib's not_le in a rewrite"
+ },
+ "scope": "git status: within lean-gx only scaffold/GXScaffold.lean (one import line for this module; the GermExtRegular line belongs to a parallel closer), scaffold/GXScaffold/Lorentz/ConeSliceRegular.lean and the campaign directory. The other modified files (papers/*/certificate/restat*, roadmap/roadmap.toml, CHECK files) predate the audit and belong to other loops.",
+ "docstring_contract": "Hypothesis checklist and SCOPE present and accurate; quoted field text matches Geometry.lean l.680-683 / l.689-692 verbatim; provenance pins stated.",
+ "findings": []
+}

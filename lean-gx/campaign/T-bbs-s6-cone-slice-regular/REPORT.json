@@ -1,0 +1,81 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-cone-slice-regular",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/ConeSliceRegular.lean"
+ ],
+ "import_lines": [
+  "scaffold/GXScaffold.lean: import GXScaffold.Lorentz.ConeSliceRegular"
+ ],
+ "builds": true,
+ "warning_as_error": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.SingularChartStructure.coneSliceFuture_of_notMem_sing",
+  "GX.SingularChartStructure.coneSlicePast_of_notMem_sing",
+  "GX.SingularChartStructure.coneSlice_of_notMem_sing",
+  "GX.staticCausality_coneSlice",
+  "GX.coneSlice_of_chartIso",
+  "GX.ChartIso.trans_isCausalIso",
+  "GX.isCausalIso_staticShift",
+  "GX.adsCover_coneSlice_instance",
+  "GX.exists_singular_coneSlice_instance"
+ ],
+ "statement": "For A : SingularKStructure (-1) M, every Causality C with C.toPrecausality = A.precausality, y not in A.sing and O open containing y: both cone-slice forms of lean-causal's coneSliceFuture / coneSlicePast (Causal/CBG/Geometry.lean l.680-692) read on (M, C): a set K contained in O of regular points z != y with C.le O z y (resp. C.le O y z) such that every open V containing K contains a Gamma, Gamma subset of N, with C.IsCauchySurfaceOn N Gamma for an open N, y in N <= O. The past form also gives z not in A.sing (stronger than the LocalModel field).",
+ "hypotheses": [
+  {
+   "roadmap": "A a singular (-1)-structure, C extending its precausality, y regular, O open around y",
+   "here": "as stated; no manifold, Hausdorff, countability or particle hypothesis"
+  },
+  {
+   "roadmap": "static lemma for every geodesic X (N36 s.3)",
+   "here": "GX.staticCausality_coneSlice carries [WeaklyLocallyCompactSpace X] (a compact small closed ball around x(p), used for the thickening step and for completeness of the superlevel sets of rho - d(., x(p)))",
+   "instance": "AdSHemi 2 (GX.AdSHemi.weaklyLocallyCompactSpace, a theorem, not a global instance), used in the proof of the main statement"
+  }
+ ],
+ "new_hypotheses_instances": [
+  "GX.staticCausality_coneSlice: X = AdSHemi 2 with haveI := GX.AdSHemi.weaklyLocallyCompactSpace 2 (MetricSpace and Causal.GeodesicSpace are GX's instances); used in GX.SingularChartStructure.coneSlice_of_notMem_sing",
+  "GX.coneSlice_of_chartIso, hypothesis hD: fun O' hO' => GX.staticCausality_coneSlice hs _ O' hO' with e = psi.trans adsStaticHomeo.toOpenPartialHomeomorph",
+  "Main statements: GX.adsCover_coneSlice_instance (A = adsCoverStructure, C = adsCoverCausality, hC = rfl, every y : AdSCover 2) and GX.exists_singular_coneSlice_instance (the elliptic local model of cone angle pi at kappa = -1, a regular point x, its adsParticleCausality)"
+ ],
+ "instances": [
+  "GX.adsCover_coneSlice_instance",
+  "GX.exists_singular_coneSlice_instance"
+ ],
+ "extra_decls": [
+  "GX.staticShift",
+  "GX.staticShift_apply",
+  "GX.staticShift_symm_apply",
+  "GX.staticCurve_shift",
+  "GX.staticLe_shift",
+  "GX.staticLt_shift",
+  "GX.isCausalIso_staticShift",
+  "GX.ball_subset_thickening_closedBall_of_geodesic",
+  "GX.AdSHemi.weaklyLocallyCompactSpace",
+  "GX.ChartIso.trans_isCausalIso",
+  "GX.coneSlice_of_chartIso"
+ ],
+ "findings": [],
+ "questions": [
+  "The roadmap block names the file lean-gx/GX/Lorentz/ConeSliceRegular.lean (strict path); the dispatch names scaffold/GXScaffold/Lorentz/ConeSliceRegular.lean. The file is written at the dispatch's scaffold path and passes -DwarningAsError=true, so graduation is a file move.",
+  "coneSlicePast at a singular point (lean-causal asks it at every point) is outside this target, which is at regular points; line points are T-bbs-s6-cone-slice-line."
+ ],
+ "scope": [
+  "Line points not treated (T-bbs-s6-cone-slice-line).",
+  "The static cone slice asks WeaklyLocallyCompactSpace X; N36 s.3 anticipated it ('the compactness of the closed slice ball ... or properness of small balls'). Every model of interest (AdSHemi 2, Euclidean spaces, the spherical cone H_alpha once built) has it."
+ ],
+ "kb_proposals": [
+  "Time translations (t, x) -> (t + c, x) are causal automorphisms of every static spacetime: GX.isCausalIso_staticShift; with IsCausalIso.isCauchySurfaceOn_image it moves isCauchySurfaceOn_staticDomain_self to the slice t = c.",
+  "A cone slice (the LocalModel coneSliceFuture/coneSlicePast shape) transfers through any chart isomorphism: GX.coneSlice_of_chartIso, and GX.ChartIso.trans_isCausalIso composes a chart isomorphism with a causal isomorphism (e.g. exists_isIso_adsCover's psi with adsStaticHomeo).",
+  "GX.staticCausality_coneSlice is the static cone slice for every metric, geodesic, weakly locally compact X; the line-point case (T-bbs-s6-cone-slice-line) needs only the static chart onto R x H_alpha and WeaklyLocallyCompactSpace H_alpha.",
+  "AdSHemi d is weakly locally compact by GX.AdSHemi.weaklyLocallyCompactSpace (a theorem, use haveI); it is not a global instance.",
+  "GX.E0CBG.isEMorphismOn_of_chartIso (GX/BTZ/CBG.lean) is the generic chart-isomorphism-to-IsEMorphismOn lemma; with IsEMorphismOn.isCauchySurfaceOn_image_iff it pulls Cauchy surfaces back through a chart."
+ ],
+ "notes": "0 sorry, standard axioms. Imports the strict GX.BBS.PushUpRegular, GX.Lorentz.StaticDomainCauchy and GX.BTZ.CBG only (causal_import_gate ok). Name clashes checked by elaborating 'import GX' together with the module, and the whole scaffold root. Built with lake build GXScaffold.Lorentz.ConeSliceRegular (no GX or mathlib rebuild)."
+}
