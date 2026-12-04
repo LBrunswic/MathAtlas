@@ -1882,3 +1882,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling (the class of extensions a definitional choice, DEC-213); curation: three blockers re-pointed, naming the new files rather than the ready targets
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-ds-isotropic, T-bbs-s6-extension-order, T-bbs-ads-btz-topology
+
+## 2026-12-04 15:10 · wave of 3 · T-bbs-ads-btz-topology, T-bbs-s6-extension-order, T-bbs-ds-isotropic
+- T-bbs-ads-btz-topology: E/⟨γ₀⟩ ≃ₜ open annulus × ℝ, the printed claim confirmed; audit clean
+- T-bbs-s6-extension-order: the order on Cauchy extensions, antisymmetric up to isometry; finding in the proof (l.2675–2676 uses coincide twice); audit clean
+- T-bbs-ds-isotropic: the isotropic line fields of dS² and their plaques, the first piece of §§ 4–5; audit major round 1 (a name clash with HSAntipodal that only the whole scaffold root shows), clean round 2
+- lean-gx: 184 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: b7f7ea7b 4f369a4c ba4557c2 20ce3b18 (ledgers)
+- wall time: 14:20–15:10; agents in parallel: 3
+- next: the planner (Zorn and the chain bound of T-bbs-s6-extension; the singular-point extension of the isotropic foliation; the BTZ fundamental domain)
