@@ -1,0 +1,41 @@
+{
+  "target": "T-bbs-s6-pushup-regular",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "decls_checked": [
+    {"decl": "GX.pushUpOn_of_cover", "faithful": true, "notes": "Open-set form of lean-causal's CausallyArcConnected.pushUp (lem:pushup_local): hypotheses C.CausallyArcConnectedOn W (lean-causal's def:causal_arc_connectedness for W seen as a spacetime, the same hypothesis restricted to W), a family O covering W only (O i need not lie in W), each C.PushUpOn (O i); conclusion C.PushUpOn W. Probe: at W = top it gives lean-causal's C.PushUp through pushUpOn_top, with the same hypotheses as CausallyArcConnected.pushUp. The proof mirrors lean-causal's (absolutelyMinimalOn chain, dual for the second half)."},
+    {"decl": "GX.lt_of_lt_of_le_of_coverOn", "faithful": true, "notes": "First half of pushUpOn_of_cover, for U <= W; a helper with no claim of its own."},
+    {"decl": "GX.SingularChartStructure.IsIso.chartIso", "faithful": true, "notes": "Every kappa, every A, B, psi with A.IsIso B psi (SingularAdS.lean:154, the existing definition), every C, D with C.toPrecausality = A.precausality and D.toPrecausality = B.precausality: Causal.ChartIso C D psi, lean-causal's own definition (both iff's, every open U <= chartSource psi). No added hypothesis."},
+    {"decl": "GX.SingularChartStructure.exists_isIso_adsCover", "faithful": true, "notes": "kappa = -1, every A, every regular x: a psi with x in psi.source, psi.source within A.sing complement and A.IsIso adsCoverStructure psi. Not vacuous: x is in the source."},
+    {"decl": "GX.SingularChartStructure.exists_pushUpOn_of_notMem_sing", "faithful": true, "notes": "kappa = -1, every SingularKStructure (-1) M (no manifold, T2, countability or particle hypothesis), x not in A.sing: an open W, x in W, W within A.sing complement, and for every C : Causal.Causality M with C.toPrecausality = A.precausality, C.PushUpOn W (lean-causal's PushUpOn). W chosen before C, so independent of C. Matches the roadmap statement."},
+    {"decl": "GX.SingularChartStructure.pushUpOn_regOpens", "faithful": true, "notes": "C.PushUpOn A.regOpens for every C extending A.precausality: push-up in every open U contained in the regular part. Stronger than the pointwise roadmap form; SCOPE (b) discloses correctly that chains through singular points are not covered."},
+    {"decl": "GX.SingularChartStructure.pushUp_of_sing_eq_empty", "faithful": true, "notes": "A.sing = empty gives C.PushUp (lean-causal's PushUp) for every C extending A.precausality."},
+    {"decl": "GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh_of_sing_eq_empty", "faithful": true, "notes": "The conclusion is identical, conjunct by conjunct (13 conjuncts), to IsCauchyEmbeddingFor.bordgh (GX/BBS/BordGH.lean:371). bordgh's hypotheses: h, T2Space N, SecondCountableTopology N, hD : D.IsCausal are kept; hpush : D.LocallyPushUp is discharged by pushUp_of_sing_eq_empty, and hZ : i '' S within D.Zminus inter D.Zplus by bordgh_of_isParticleStructure with a particle clause that is vacuous on an empty singular set. The only additions are B.sing = empty and kappa = -1."},
+    {"decl": "GX.adsCover_pushUpRegular_instance", "faithful": true, "notes": "Instance: adsCoverStructure.sing = empty and adsCoverCausality extends its precausality (both rfl), with PushUpOn regOpens and PushUp obtained through the new route."},
+    {"decl": "GX.exists_singular_pushUpRegular_instance", "faithful": true, "notes": "Non-vacuous: the elliptic e(e(L)) of cone angle pi at kappa = -1, sing.Nonempty is a conjunct, a regular x with x not in sing, an open W containing x with PushUpOn W, and PushUpOn on regOpens for adsParticleCausality (a Causality extending the precausality, adsParticleCausality_toPrecausality). Probe: it derives singular set nonempty and regular part nonempty at once."}
+  ],
+  "statements_against_roadmap": {
+    "kappa_minus_one_every_C_extending_precausality": true,
+    "pushUpOn_pushUp_are_lean_causal_predicates": true,
+    "bordgh_full_conclusion_hpush_hZ_discharged_nothing_added_but_sing_empty": true
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/PushUpRegular.lean: exit 0, no output. No set_option in the file. taskset -c 0-11 lake build GXScaffold.BBS.PushUpRegular: success (no other lake build running). The single grep hit for sorry is the docstring sentence '0 sorry'. #print axioms on all ten declarations named in the REPORT: propext, Classical.choice, Quot.sound only. Probe written under the campaign directory and deleted."
+  },
+  "imports_names_scope": {
+    "causal_import_gate": "ok (DEC-33); imports are GX.BBS.AdSCoverStatic, GX.BBS.ChronalNeighbours, GX.BBS.PushOff, GX.BTZ.LocalModel, no Causal.* import",
+    "name_clashes": "none: each of the ten names grepped in lean-gx/GX and lean-gx/scaffold (including the concurrent closers' files) occurs only in PushUpRegular.lean",
+    "not_helpers": "none",
+    "scope": "inside lean-gx the closer touched only scaffold/GXScaffold/BBS/PushUpRegular.lean, one added import line in scaffold/GXScaffold.lean (diff checked) and campaign/T-bbs-s6-pushup-regular/. The other modified files (restatements registers, roadmap.toml, CauchyImageClosed.lean, Lorentz/) were already in the session's start snapshot or belong to the concurrent closers.",
+    "finding_wording": "The REPORT finding places the gap in the proof of bbscor:bordgh ('The gap is in the proof, not the statement') and uses none of the guarded words; it does not read as a refutation."
+  },
+  "docstring_contract": "Title, quote block, Hypothesis checklist and SCOPE (disclosed) are present, as is the Provenance line. No label is marked with **`label`**: bbscor:bordgh is cited without the mark, and the bold in the declaration docstring at l.222 does not match tools/ledger.py's mark regex. The checklist and SCOPE (a), (b) are accurate.",
+  "findings": [
+    {"severity": "minor", "where": "scaffold/GXScaffold/BBS/PushUpRegular.lean:226", "what": "No Lean instance satisfies all the hypotheses of bordgh_of_sing_eq_empty together (an IsCauchyEmbeddingFor at kappa = -1 into a target with B.sing = empty). The new hypothesis B.sing = empty alone is instantiated (adsCoverStructure), but adsCoverStructure is not globally hyperbolic, so it is not a Cauchy-embedding target. The parent bordgh has the same gap. The REPORT notes disclose it.", "fix": "When T-bbs-ads-domain-cauchy lands, add a joint instance (a domain of dependence in AdS3 as target) or record the dependency in the module's SCOPE."},
+    {"severity": "minor", "where": "scaffold/GXScaffold/BBS/PushUpRegular.lean:64-65", "what": "The Provenance line names three of the four imported strict modules; it omits GX.BBS.PushOff, which the header at l.14 lists.", "fix": "List GX.BBS.PushOff in the Provenance line too, or drop the import if it is unused."}
+  ]
+}

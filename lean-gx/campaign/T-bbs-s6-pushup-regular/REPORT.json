@@ -1,0 +1,71 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-pushup-regular",
+  "files": [
+    "scaffold/GXScaffold/BBS/PushUpRegular.lean"
+  ],
+  "import_line_added": "scaffold/GXScaffold.lean: import GXScaffold.BBS.PushUpRegular",
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.lt_of_lt_of_le_of_coverOn",
+    "GX.pushUpOn_of_cover",
+    "GX.SingularChartStructure.IsIso.chartIso",
+    "GX.SingularChartStructure.exists_isIso_adsCover",
+    "GX.SingularChartStructure.exists_pushUpOn_of_notMem_sing",
+    "GX.SingularChartStructure.pushUpOn_regOpens",
+    "GX.SingularChartStructure.pushUp_of_sing_eq_empty",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh_of_sing_eq_empty",
+    "GX.adsCover_pushUpRegular_instance",
+    "GX.exists_singular_pushUpRegular_instance"
+  ],
+  "status": "closed",
+  "marked": [],
+  "statement": "kappa = -1, every singular (-1)-structure A (no manifold, Hausdorff, countability or particle hypothesis), every regular x: an open W with x in W, W inside A.sing complement, and C.PushUpOn W for every Causality C with C.toPrecausality = A.precausality (W independent of C). Generalised: C.PushUpOn A.regOpens (push-up in every open subset of the regular part). Corollaries: A.sing = empty gives C.PushUp; bbscor:bordgh for a Cauchy embedding into a target B with B.sing = empty (T2, second countable, D causal) with neither the push-up hypothesis nor the chronal-neighbour hypothesis hZ.",
+  "route": "As planned (N20 section 2, N21 section 3): chart e of A at x, local section h.symm of isCoveringMap_adsCover.isLocalHomeomorph with h = adsCover, psi = e.trans h.symm; IsIso A adsCoverStructure psi from the compatibility of A's charts and maximalAtlas_adsCover (pull-back atlas); IsIso.chartIso (the two iff's, via transGen_curveJoin and its symm); E0LM.pushUpOn_of_chartIso with adsCoverCausality_pushUp. The extension to A.regOpens uses a W-relative form of lean-causal's lem:pushup_local (pushUpOn_of_cover), with causallyArcConnected (CauchyConvex).",
+  "hypotheses": [
+    {
+      "roadmap": "x regular (x not in A.sing), kappa = -1",
+      "here": "carried",
+      "note": "no other hypothesis on A"
+    },
+    {
+      "roadmap": "C a Causality extending A.precausality",
+      "here": "carried",
+      "note": "C.toPrecausality = A.precausality"
+    },
+    {
+      "roadmap": "bordgh corollary: targets without particles",
+      "here": "carried as B.sing = empty",
+      "note": "hpush and hZ both discharged"
+    }
+  ],
+  "instances": [
+    "GX.adsCover_pushUpRegular_instance: adsCoverStructure.sing = empty (rfl), adsCoverCausality.toPrecausality = adsCoverStructure.precausality (rfl), adsCoverCausality.PushUpOn adsCoverStructure.regOpens and adsCoverCausality.PushUp through the new route (the instance of the new hypothesis B.sing = empty of bordgh_of_sing_eq_empty is this adsCoverStructure).",
+    "GX.exists_singular_pushUpRegular_instance: the elliptic e(e(L)) of cone angle pi at kappa = -1 (exists_isMassiveParticleStructure), singular set non-empty, a regular point x (IsParticleStructure.exists_notMem_sing), an open W containing x with (adsParticleCausality hA).PushUpOn W, and PushUpOn on its whole regular part."
+  ],
+  "findings": [
+    "The proof of bbscor:bordgh (l.2646-2647, « straightforward and left to the reader ») uses push-up of the target; for targets without singular points it holds for every Causality extending the precausality (bordgh_of_sing_eq_empty), so DEC-276 (a)'s carried hypothesis is a theorem there. The gap is in the proof, not the statement; at line points it stays open (T-bbs-s6-pushup)."
+  ],
+  "questions": [
+    "PushUpOn A.regOpens is push-up for open subsets U of the regular part seen as spacetimes; whether push-up holds in an open U meeting singular lines, for chains whose intermediate points avoid the lines, is not addressed. Reading taken: the roadmap's « an open W with C.PushUpOn W » at each regular point, generalised to the whole regular part, nothing claimed at line points."
+  ],
+  "extra_decls": [
+    "GX.pushUpOn_of_cover",
+    "GX.lt_of_lt_of_le_of_coverOn",
+    "GX.SingularChartStructure.IsIso.chartIso"
+  ],
+  "kb_proposals": [
+    "An isomorphism of singular kappa-structures is a lean-causal ChartIso for any Causalities extending the precausalities (IsIso.chartIso); with E0LM.pushUpOn_of_chartIso it transports push-up from any model with PushUp.",
+    "A chart at a regular point of a singular (-1)-structure lifts to an isomorphism onto adsCoverStructure (exists_isIso_adsCover): compose with the inverse of the OpenPartialHomeomorph given by isCoveringMap_adsCover.isLocalHomeomorph, whose coercion is adsCover.",
+    "lean-causal's lem:pushup_local holds relative to an open W (pushUpOn_of_cover): a causally arc-connected W covered by push-up opens has PushUpOn W; it gives push-up on the whole regular part from pointwise local push-up."
+  ],
+  "notes": "Imports only strict modules: GX.BBS.AdSCoverStatic, GX.BBS.ChronalNeighbours, GX.BBS.PushOff, GX.BTZ.LocalModel. Passes lake env lean -DwarningAsError=true; no linter option set. lake build GXScaffold.BBS.PushUpRegular succeeded without rebuilding GX or mathlib. No non-degenerate kappa = -1 Cauchy embedding instance exists in the strict library yet (T-bbs-ads-domain-cauchy is building one), so bordgh_of_sing_eq_empty has no full instance of IsCauchyEmbeddingFor at kappa = -1; its new hypothesis B.sing = empty is instantiated by adsCoverStructure. Fix round (AUDIT-1): Provenance now lists GX.BBS.PushOff; SCOPE (c) states that no Lean instance yet satisfies every hypothesis of bordgh_of_sing_eq_empty at kappa = -1 (uAdS3 is not globally hyperbolic); a full instance waits on T-bbs-ads-domain-cauchy, then T-bbs-ads-cauchy-record."
+}
