@@ -1892,3 +1892,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: b7f7ea7b 4f369a4c ba4557c2 20ce3b18 (ledgers)
 - wall time: 14:20–15:10; agents in parallel: 3
 - next: the planner (Zorn and the chain bound of T-bbs-s6-extension; the singular-point extension of the isotropic foliation; the BTZ fundamental domain)
+
+## 2026-12-04 15:20 · plan (BBS, twentieth)
+- planner: ready T-bbs-s6-extension-zorn (Zorn on Cauchy extensions through lean-causal's AbstractDev, bbsprop:extension1 under two carried hypotheses, SeqBound and CountableCofinality), T-bbs-kstructure-family-glue (gluing a family of singular structures; the sequence case), T-bbs-ads-btz-fundamental (the fundamental domain W̄ ∖ P₁ in rapidity coordinates); planned T-bbs-s6-extension-seq, T-bbs-ds-isotropic-foliation; T-bbs-s6-extension and T-bbs-ads-btz-lines refined; NOTES N27 (a chain of extensions bounded in the second-countable class has countable cofinality: the paper's « straightforward verification » carries exactly that, a gap in the proof)
+- not ready: the vertex half of bbsprop:classising; ℬ ≅ S² × ℝ
+- no delegated ruling now; curation updates queued for when the files land
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-extension-zorn, T-bbs-kstructure-family-glue, T-bbs-ads-btz-fundamental
