@@ -207,6 +207,9 @@ import GX.Lorentz.CauchyComponents
 import GX.BBS.CommonSubExtension
 import GX.Lorentz.CountableCofinality
 import GX.Lorentz.ExtensionGlue
+import GX.Lorentz.ConeSliceRegular
+import GX.Lorentz.GermExtRegular
+import GX.Lorentz.CommonSubCorrespond
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

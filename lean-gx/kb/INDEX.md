@@ -637,3 +637,15 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0632](entries/0632-to-place-a-whole-chain-of-curves-inside.md) | pattern | To place a whole chain of curves inside an open set, show every intermediate point lies be |
 | [0633](entries/0633-the-pair-gluing-of-extensions-causal-glu.md) | pattern | The pair gluing of extensions (Causal.Gluing j1 j2) lives in Type u for extensions in Type |
 | [0634](entries/0634-lean-causal-s-twopiece-is-imported-from.md) | pattern | lean-causal's TwoPiece is imported from Causal.CBG.Ppcm at lean-gx's pin 51cbb004 (hoisted |
+| [0635](entries/0635-the-model-free-kside-sing-empty-is-deriv.md) | pattern | The model-free KSide (Sing empty) is derived from global hyperbolicity, Tarentin, push-up, |
+| [0636](entries/0636-a-common-sub-extension-w-f-is-a-lean-cau.md) | pattern | A common sub-extension (W, f) is a lean-causal IsCorrPair for any extension psi of f and a |
+| [0637](entries/0637-the-gluing-of-extensionglue-along-common.md) | pattern | The gluing of ExtensionGlue along commonSubExt is Causal.Gluing (val  |
+| [0638](entries/0638-a3-at-a-regular-corresponding-pair-is-gx.md) | pattern | A3 at a regular corresponding pair is GX.SingularChartStructure.germExt_regular_future (an |
+| [0639](entries/0639-the-identity-principle-for-isomorphisms.md) | pattern | The identity principle for isomorphisms of singular (G,X)-structures is GX.SingularChartSt |
+| [0640](entries/0640-the-map-f.md) | pattern | The map f  |
+| [0641](entries/0641-the-flat-sheet-sheetstructure-sheetcausa.md) | pattern | The flat sheet (sheetStructure, sheetCausality = Causal.minkowski 2) is a cheap fully prov |
+| [0642](entries/0642-time-translations-t-x-t-c-x-are-causal-a.md) | pattern | Time translations (t, x) -> (t + c, x) are causal automorphisms of every static spacetime |
+| [0643](entries/0643-a-cone-slice-the-localmodel-coneslicefut.md) | pattern | A cone slice (the LocalModel coneSliceFuture/coneSlicePast shape) transfers through any ch |
+| [0644](entries/0644-gx-staticcausality-coneslice-is-the-stat.md) | pattern | GX.staticCausality_coneSlice is the static cone slice for every metric, geodesic, weakly l |
+| [0645](entries/0645-adshemi-d-is-weakly-locally-compact-by-g.md) | pattern | AdSHemi d is weakly locally compact by GX.AdSHemi.weaklyLocallyCompactSpace (a theorem, us |
+| [0646](entries/0646-gx-e0cbg-isemorphismon-of-chartiso-gx-bt.md) | pattern | GX.E0CBG.isEMorphismOn_of_chartIso (GX/BTZ/CBG.lean) is the generic chart-isomorphism-to-I |
