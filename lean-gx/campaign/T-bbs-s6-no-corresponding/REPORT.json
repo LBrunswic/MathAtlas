@@ -1,0 +1,74 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-no-corresponding",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/NoCorresponding.lean",
+  "scaffold/GXScaffold.lean (one import line added: GXScaffold.Lorentz.NoCorresponding)"
+ ],
+ "builds": true,
+ "build_check": "lake build GXScaffold.Lorentz.NoCorresponding ok; lake env lean -DwarningAsError=true on the file ok (no linter option set); elaborated after import GX and through the whole scaffold root (lake env lean scaffold/GXScaffold.lean) with no clash; scripts/causal_import_gate.py ok (DEC-33)",
+ "sorry_count": 0,
+ "axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "labels": [],
+ "decls": [
+  "GX.SingularChartStructure.IsParticleStructure.exists_segment_above",
+  "GX.SingularChartStructure.IsParticleStructure.mem_closure_sing_inter_Iplus_inter",
+  "GX.SingularChartStructure.IsIso.corrPair_mem_sing_iff_past",
+  "GX.SingularChartStructure.orientCausality",
+  "GX.SingularChartStructure.orientCausality_future",
+  "GX.SingularChartStructure.orientCausality_past",
+  "GX.SingularChartStructure.NoCorrCausal",
+  "GX.SingularChartStructure.NoCorrGerm",
+  "GX.SingularChartStructure.NoCorrSlice",
+  "GX.SingularChartStructure.NoCorrInterface",
+  "GX.SingularChartStructure.NoCorrInterface.of_line",
+  "GX.SingularChartStructure.NoCorrInterface.correspondingSet_eq_empty",
+  "GX.SingularChartStructure.NoCorrInterface.t2Space_gluing",
+  "GX.SingularChartStructure.NoCorrInterface.exists_mor_t2Space",
+  "GX.SingularChartStructure.NoCorrInterface.antisymmRel_of_isMax",
+  "GX.SingularChartStructure.NoCorrInterface.exists_isIso_of_isMax",
+  "GX.SingularChartStructure.noSingTargets",
+  "GX.SingularChartStructure.noCorrInterface_noSingTargets",
+  "GX.SingularChartStructure.noSingTargets_correspondingSet_eq_empty",
+  "GX.SingularChartStructure.noSingTargets_pEmpty"
+ ],
+ "status": "closed",
+ "statement": "Interface NoCorrInterface P on a class P of kappa = -1 targets: (K) NoCorrCausal P (every member (N, B, D) with D extending B.precausality is GloballyHyperbolic, Tarentin, PushUp, and for every Cauchy surface T, J+(T) cap J-{x} and J-(T) cap J+{x} compact); (A3) NoCorrGerm P past (line flag off) for both values of past (two members, Psi an isomorphism with U in Psi.source and psi = Psi on U, IsCorrPair, U and V causally convex, T in V with J+(T) a neighbourhood of q, all in the orientation, Corresponds U psi p q, p in sing iff q in sing: some Phi with p in Phi.source, IsIso, Phi p = q, EqOn Phi psi (Phi.source cap U)); (B4) NoCorrSlice P past (line flag off) (ConeSliceFutureAt / ConeSlicePastAt at every point). of_line: for P inside causalExtensionTargets, (K) with the germ at line pairs and the slice at line points gives the interface. Thm 3.13 (correspondingSet_eq_empty): for P inside causalExtensionTargets satisfying the interface, every maximal common sub-extension W of e1, e2 has empty corresponding set; t2Space_gluing: the gluing along it is T2; exists_isIso_of_isMax: if DEC-279's class satisfies the interface, two maximal extensions are isometric over M; antisymmRel_of_isMax: the same (as AntisymmRel) for a sub-class closed under restriction and containing the Hausdorff pair gluing.",
+ "hypotheses": [
+  {"roadmap": "a structure on a class P inside causalExtensionTargets", "here": "carried", "note": "NoCorrInterface P; the inclusion hP is an argument of the theorems that use it"},
+  {"roadmap": "(K) GH, Tarentin, push-up, J+(T) cap J-(x) and J-(T) cap J+(x) compact, as the hypotheses of exists_spacelike_of_pushUp", "here": "carried", "note": "for members whose D extends B.precausality; the compactness is asked for every Cauchy surface T of the member, since a member of a class carries no Cauchy surface of its own (question 1)"},
+  {"roadmap": "(A3) germ at every corresponding pair of the same type, future and past, germExt_regular_future's form without Phi.source in sing complement", "here": "carried", "note": "NoCorrGerm P past with the line flag off; the antecedents of germExt_regular_future that membership and (K) give (GH, Tarentin, strong causality, causal arc-connectedness, Z-, push-up, closed J+) are dropped from the field, which is equivalent under (K)"},
+  {"roadmap": "(B4) cone slice at every point, future and past, without regularity of K", "here": "carried", "note": "NoCorrSlice P past with the line flag off, through CommonSubEnlarge's ConeSliceFutureAt / ConeSlicePastAt"},
+  {"roadmap": "regular fields discharged by germExt_regular_future/_past (with exists_isIso_restrictOpens) and coneSlice*_of_notMem_sing", "here": "carried", "note": "NoCorrInterface.of_line; exists_isIso_restrictOpens is used in the assembly to read psi as an isomorphism Psi on W"},
+  {"roadmap": "mixed pairs excluded by T-bbs-s6-corr-type-agree", "here": "carried", "note": "future corner: corrPair_mem_sing_iff; past corner: corrPair_mem_sing_iff_past, proved here (the segment of the line above a singular point, exists_segment_above)"},
+  {"roadmap": "Thm 3.13: the maximal W of exists_maximal_commonSub has empty correspondingSet", "here": "weakened", "note": "any W with Maximal (IsCommonSub e1 e2) W"},
+  {"roadmap": "its gluing is T2 (t2Space_gluing_iff_of_causal)", "here": "carried", "note": "t2Space_gluing"},
+  {"roadmap": "bbsprop:extension2 for every class satisfying the interface (exists_isIso_of_isMax_of_pairGlue_causal)", "here": "carried", "note": "exists_isIso_of_isMax for DEC-279's class; for a sub-class P, antisymmRel_of_isMax carries RestrictClosed P and the membership in P of the Hausdorff pair gluing of two members along a common one (hglue), which ExtensionGlue proves only for DEC-279's class (question 2)"}
+ ],
+ "instances": [
+  "GX.SingularChartStructure.noCorrInterface_noSingTargets : NoCorrInterface noSingTargets, where noSingTargets N B D := causalExtensionTargets N B D and B.sing = empty and (D.toPrecausality = B.precausality implies the (K) conclusion). Every regular field is discharged through of_line (germExt_regular_future/_past, coneSliceFutureAt_of_notMem_sing/_past); the line fields are vacuous.",
+  "GX.SingularChartStructure.noSingTargets_correspondingSet_eq_empty: Thm 3.13 and the T2 gluing for every pair of extensions in that class.",
+  "GX.SingularChartStructure.noSingTargets_pEmpty: the class is inhabited by the empty space (PEmpty, the empty structure, its adsParticleCausality). This member is degenerate; no non-empty member is proved, because (K) at kappa = -1 is open (N36 section 6, T-bbs-s6-cbg-causal-inputs): no kappa = -1 member is shown globally hyperbolic, Tarentin and push-up at the pin. (K) is part of noSingTargets' definition, so the instance exercises the regular discharge and the vacuity of the line fields, not (K)."
+ ],
+ "findings": [
+  "In the proof, not the statement: 'Up to time reversal, we can assume that x_1 lies in S^+_1' (colI_v1.tex l.2716-2717) is not free in the formal setting, since DEC-279's class is not closed under D to D.dual. Every step is proved in both orientations here; the past orientation of type agreement needs the segment of the line above a singular point (exists_segment_above, corrPair_mem_sing_iff_past), which was not in the strict library.",
+  "Route of record (DEC-283) assembled: the Hausdorff step of bbsprop:extension2 (l.2708-2751) holds for every class inside DEC-279's satisfying the interface, and bbsprop:extension2 itself (l.2686-2765) follows for DEC-279's class once DEC-279's class satisfies it. What remains for marking: (K) for DEC-279's class (T-bbs-s6-cbg-causal-inputs), the germ at line pairs (T-bbs-s6-germ-ext-line), the cone slice at line points (T-bbs-s6-cone-slice-line)."
+ ],
+ "questions": [
+  "(K) for a member: the roadmap says 'J+(T) cap J-(x) compact' with T the member's Cauchy surface, but a member of a class (N, B, D) carries no Cauchy surface. Reading taken: the compactness for every Cauchy surface T of D (holds classically in a globally hyperbolic spacetime; it is what a per-extension use needs). A narrower reading would put the interface on extensions (ExtensionFor P A C S) instead of on the class.",
+  "bbsprop:extension2 for a sub-class P of DEC-279's: exists_isIso_of_isMax_of_pairGlue_causal is stated only for causalExtensionTargets. Reading taken: for a sub-class, the theorem (antisymmRel_of_isMax) carries RestrictClosed P and the membership in P of the Hausdorff pair gluing; for DEC-279's class itself both are discharged (exists_isIso_of_isMax)."
+ ],
+ "extra_decls": [
+  "GX.SingularChartStructure.IsParticleStructure.exists_segment_above",
+  "GX.SingularChartStructure.IsParticleStructure.mem_closure_sing_inter_Iplus_inter",
+  "GX.SingularChartStructure.IsIso.corrPair_mem_sing_iff_past",
+  "GX.SingularChartStructure.NoCorrInterface.exists_mor_t2Space"
+ ],
+ "kb_proposals": [
+  "A hypothesis needed in both time orientations over a class not closed under D.dual can be parametrised by a Bool through orientCausality past D := cond past D.dual D (GX/Lorentz/NoCorresponding); after cases past both instances reduce definitionally, so germExt_regular_future and germExt_regular_past apply with no rewriting.",
+  "Maximal (IsCommonSub e1 e2) W unfolds to an And, so dot notation hmax.no_germs_of_maximal fails; call IsCommonSub.no_germs_of_maximal hP hmax ... by its full name.",
+  "The morphisms of commonSubExt hR hW into e1 and e2 are Subtype.val and the map f of W: prove Mor by a show of the IsCauchyEmbeddingFor goal, rw [e1.image_codRestrict_eq hW.1], then hW.isCauchyEmbeddingFor_val or hW.isCauchyEmbeddingFor hf hfi (NoCorrInterface.exists_mor_t2Space).",
+  "The past twin of CorrTypeAgree's segment lemma is exists_segment_above (Icc (tau x) (tau x + eps/2) on the inverse line chart); with it, corrPair_mem_sing_left/right apply verbatim to C.dual, D.dual."
+ ],
+ "notes": "One new file, sorry-free, standard axioms; it imports strict GX modules only (GX.Lorentz.CommonSubEnlarge, GX.Lorentz.CorrTypeAgree, GX.Lorentz.ExtensionGlue). Nothing is marked: the target has no ledger label, and bbsprop:extension2 is proved only over the interface, which is not established for DEC-279's class (DEC-283). The import line was appended after GXScaffold.BBS.InteractionClauseOpen in scaffold/GXScaffold.lean; on graduation the module becomes GX.Lorentz.NoCorresponding (no clash with lean-causal's Causal.CBG.NoCorresponding, different root)."
+}

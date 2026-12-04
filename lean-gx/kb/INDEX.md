@@ -661,3 +661,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0656](entries/0656-a-constant-speed-great-circle-arc-is-sin.md) | pattern | A constant-speed great-circle arc is (sin((1-s)D) u + sin(sD) v)/sin D; GX.slerp_identity  |
 | [0657](entries/0657-in-a-long-proof-with-many-set-abbreviati.md) | pattern | In a long proof with many `set` abbreviations, linear_combination and nlinarith can time o |
 | [0658](entries/0658-gx-sphcone-gx-spherical-conesurface-is-t.md) | pattern | GX.SphCone (GX.Spherical.ConeSurface) is the (G,X)-structure spherical cone with no metric |
+| [0659](entries/0659-a-hypothesis-needed-in-both-time-orienta.md) | pattern | A hypothesis needed in both time orientations over a class not closed under D.dual can be  |
+| [0660](entries/0660-maximal-iscommonsub-e1-e2-w-unfolds-to-a.md) | pattern | Maximal (IsCommonSub e1 e2) W unfolds to an And, so dot notation hmax.no_germs_of_maximal  |
+| [0661](entries/0661-the-morphisms-of-commonsubext-hr-hw-into.md) | pattern | The morphisms of commonSubExt hR hW into e1 and e2 are Subtype.val and the map f of W |
+| [0662](entries/0662-the-past-twin-of-corrtypeagree-s-segment.md) | pattern | The past twin of CorrTypeAgree's segment lemma is exists_segment_above (Icc (tau x) (tau x |
+| [0663](entries/0663-pushangle-pt-reaches-every-point-near-th.md) | pattern | PushAngle.pt reaches every point near the vertex, singular ones included (rho = 0), and it |
+| [0664](entries/0664-a-continuous-surjection-onto-a-hausdorff.md) | pattern | A continuous surjection onto a Hausdorff space is a quotient map as soon as its restrictio |
+| [0665](entries/0665-on-a-time-like-line-at-kappa-1-the-line.md) | pattern | On a time-like line at kappa = -1, the line point of proper time theta with cos theta >= 0 |
+| [0666](entries/0666-the-radius-of-e-e-l-is-not-an-invariant.md) | pattern | The radius of e(e(L)) is not an invariant |
+| [0667](entries/0667-to-extend-a-vertex-germ-isomorphism-to-a.md) | pattern | To extend a vertex germ isomorphism to a global isomorphism of kappa-suspensions use GX.Ga |
+| [0668](entries/0668-a-conical-identity-psi-x-r-f-x-c-x-r-pro.md) | pattern | A conical identity psi [x, r] = [F x, c(x) r] proved at the regular points of BiSusp exten |
+| [0669](entries/0669-rcases-pattern-pitfall.md) | pattern | rcases pattern pitfall |
