@@ -2145,3 +2145,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: de62495f a6184813 0ec37242 (ledgers last)
 - wall time: 04:25–05:00; agents in parallel: 2
 - next: T-bbs-s6-line-time (the assembly)
+
+## 2026-12-05 05:40 · wave of 1 · T-bbs-s6-line-time (assembly)
+- T-bbs-s6-line-time: exists_isoNear_line closed (forward ∧ converse on lineWin, every point of the ball, hcos derived from |T| < 1); the static chart a ChartIso through the line; VertexStaticChartIso proved, so the cone slices hold at every point of a particle structure and NoCorrInterface's slice field holds for DEC-279's class outright; audit AUDIT-2 minor (stale docstrings in three strict files fixed by the master); the scaffold has no Lorentz module left
+- bbsprop:extension2 for DEC-279's class now rests on (K) alone: GH, Tarentin, push-up for members with singular lines (Tarentin at line points now within reach of the static chart; push-up at line points not built; GH no route at the pin)
+- a scaffold deletion missed by the target commit was committed separately (237b9a2c), ledgers rebuilt after it (9af0579e)
+- lean-gx: 233 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: ba0541f2 3772f07c 237b9a2c 9af0579e and a curation blocker fix
+- wall time: 05:05–05:40; agents: 1
+- next: the planner ((K) for members with singular lines: Tarentin and push-up at line points through the static chart; the GH route)
