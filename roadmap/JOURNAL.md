@@ -1875,3 +1875,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: b4ec7588 0c264611 8c8be112 1e8fb7e5 (ledgers)
 - wall time: 13:55–14:45; agents in parallel: 3
 - next: the planner (T-bbs-ds-isotropic is fully specified; T-bbs-s6-extension on the gluing; T-bbs-ads-btz-lines' fundamental domain)
+
+## 2026-12-04 15:00 · plan (BBS, nineteenth)
+- planner: ready T-bbs-ds-isotropic (the isotropic line fields of dS², the first piece of §§ 4–5), new ready T-bbs-s6-extension-order (the order on extensions of a marked spacetime, antisymmetric up to isometry through coincide; IsMaximalFor as a maximal class), new ready T-bbs-ads-btz-topology (E/⟨γ₀⟩ ≃ₜ strip × circle, the printed annulus × ℝ); T-bbs-s6-extension and T-bbs-ads-btz-lines refined; NOTES N26 (the union of an uncountable chain is not second countable without the splitting: a gap in a « straightforward verification », not a refutation)
+- not targets: the vertex half of bbsprop:classising (no route); extension2's maximal sub-extension (needs Zorn and the chain bound)
+- no delegated ruling (the class of extensions a definitional choice, DEC-213); curation: three blockers re-pointed, naming the new files rather than the ready targets
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-ds-isotropic, T-bbs-s6-extension-order, T-bbs-ads-btz-topology

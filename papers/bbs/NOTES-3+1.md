@@ -3569,3 +3569,103 @@ a line point or the vertex.
 - § 3: a re-run of the name search on a later mathlib pin, and T-bbs-ds-isotropic compiled.
 - § 4: `ClassisingAssembly.lean` compiled, its clauses matching `bbsprop_classising_line` one by
   one.
+
+## N26 (2026-12-04) — after `AdSBTZQuotient`, `KStructureGlue` and `ClassisingAssembly`: the isotropic line fields made ready; the order of `bbsprop:extension1`'s proof; the homeomorphism type of `E/⟨γ₀⟩`; no route yet for the vertex half
+
+*The planner's entry, for roadmap targets T-bbs-ds-isotropic (made ready),
+T-bbs-s6-extension-order (new, ready), T-bbs-ads-btz-topology (new, ready), and T-bbs-s6-extension,
+T-bbs-ads-btz-lines (refined). **[l]** is a verbatim quote of a strict declaration or docstring of
+lean-gx at the hub's `HEAD` (286cfe28), with its file and line. **[t]** is a verbatim quote of
+`papers/bbs/legacy/labeled/colI_v1.tex`. **[g]** is a verbatim quote of a register or curation
+field. **[r]** is the planner's reasoning, checked against the declarations it names but not
+compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** T-bbs-ds-isotropic is unchanged from N25 § 3 and its dependencies are done; it is
+  made ready **[r]**.
+- **§ 2.** The partial order of `bbsprop:extension1`'s proof is a corollary of `bbslem:coincide`
+  and is one dispatch. The upper bound of a chain is not, and carries a second-countability point
+  the paper does not discuss **[r]**.
+- **§ 3.** The homeomorphism type of `E/⟨γ₀⟩` has an explicit route through the invariants
+  already in `AdSBTZQuotient` **[r]**.
+- **§ 4.** The vertex half of `bbsprop:classising` has no new route: nothing landed on the
+  developing map of a lifted singular HS-structure's universal cover **[r]**.
+
+### 1. The isotropic line fields
+
+Nothing to add to N25 § 3. T-bbs-hs-model and T-bbs-photon-circles are done, so the target has
+no open dependency. It is independent of §§ 2–3 below (different files, no shared declaration).
+
+### 2. The order on extensions
+
+**[t]** l.2661–2662: « We define on $\mathcal M$ the relation $(i_1, M_1, S_1) \preceq (i_2, M_2, S_2)$ if
+there is a Cauchy embedding $i: (M_1, S_1) \to (M_2, S_2)$ such that $i_2 = i \circ i_1$. »
+l.2668–2669: « Lemma~\ref{le.coincide} ensures ». l.2672–2674: « Now, any totally ordered subset
+$A$ of $\overline{\mathcal M}$ admits an upper bound in $A$: the inverse limit
+of (representants of) the elements of $A$. »
+
+**[l]** `lean-gx/GX/BBS/Coincide.lean` l.335–337: « at κ = −1, for a particle structure
+`A` on a T1, second countable `M` and any singular AdS structure `B` on a Hausdorff `N`, two
+isometric embeddings agreeing on a Cauchy surface `S` of `A` (`IsCauchySurfaceFor`) are equal. »
+
+**[g]** `papers/bbs/certificate/curation.toml`, `bbsprop:extension1`, `blocked_on`:
+« T-bbs-s6-extension (planned): the inverse limit of a chain of Cauchy embeddings (Zorn) is not in
+the library; inputs bbslem:coincide and bbscor:bordgh (both closed) ».
+
+**[r]** Suppose `j : N₁ → N₂` and `j′ : N₂ → N₁` are Cauchy embeddings with `j ∘ i₁ = i₂` and
+`j′ ∘ i₂ = i₁`. Then `j′ ∘ j` and `id` are isometric embeddings `N₁ → N₁` that agree on
+`i₁(S)`, which is a Cauchy surface of `B₁`. When `B₁` is a particle structure on a T1, second
+countable `N₁`, the coincide lemma gives `j′ ∘ j = id`. Dually `j ∘ j′ = id`. So `j` is onto,
+and `IsIsometricEmbedding.surjective_iff` turns it into an isometric homeomorphism. This is the
+whole content of « $\preceq$ is a partial order » on the quotient. Transitivity needs the
+composition of isometric embeddings, which comes from `IsIso.trans`.
+
+The class of extensions is a definitional choice (DEC-213): particle structures (« without
+interaction », l.2656), T2 and second countable. These are exactly the coincide lemma's
+hypotheses. The static pair of T-bbs-ads-cauchy-embedding is an instance with a strict inequality.
+
+The upper bound of a chain is left with T-bbs-s6-extension. The « inverse limit » is in fact
+the directed union along open embeddings. It is Hausdorff (two points lie in a common member).
+It is second countable when the chain has countable cofinality. For an uncountable chain this
+does not follow from the union alone. It would follow from the splitting `M ≅ S × ℝ`
+(`bbscor:splitting`, T-bbs-s6-cauchy, not built), because `S` is fixed. This is a gap in the
+proof's « straightforward verification » (`bbsrem:proof_above_sketchy_example`), not a
+refutation of `bbsprop:extension1`. The class of extensions could instead drop second
+countability, but then the coincide lemma, which needs it, no longer applies. So that closer
+target should be specified only after T-bbs-s6-cauchy.
+
+### 3. The homeomorphism type of `E/⟨γ₀⟩`
+
+**[t]** l.1385–1386: « It is homeomorphic to the product of the annulus by the real
+line. »
+
+**[l]** `lean-gx/GX/BBS/AdSBTZQuotient.lean` l.68: « **(b) Optional, not done**: « homeomorphic
+to the product of the annulus by the real line » ».
+
+**[r]** On `E` we have `t² − y₂² = 1 − x₀² + y₁² > 0`. The map `(x₀, y₁, φ)` has the inverse
+`adsLiftE(x₀, ρ cosh φ, (y₁, ρ sinh φ))`, with `ρ = √(1 − x₀² + y₁²)`. The point lies in `E`
+because `|ρ sinh φ| < ρ cosh φ`. The map conjugates `γ₀` to `φ ↦ φ + ζ`. Both orbit maps are
+open quotient maps (mathlib `isOpenMap_quotient_mk'_mul`, `IsOpenQuotientMap.prodMap`), so the
+equivariant homeomorphism descends to
+`E/⟨γ₀⟩ ≃ₜ {x₀² − y₁² < 1} × AddCircle ζ`. The strip `{x₀² − y₁² < 1}` is `]−1, 1[ × ℝ`
+through `x₀/√(1 + y₁²)`. The printed « annulus × real line » is `(]−1, 1[ × S¹) × ℝ`.
+
+### 4. Not ready
+
+- **The vertex half of `bbsprop:classising`** (scaffold `InteractionClauseOpen`,
+  T-bbs-vertex-germ-rigidity-general). N14 § 1 needs a developing map of a lifted singular
+  HS-structure's universal cover times `]0, δ[`, and it needs the parabolic case. Neither has
+  landed. The gluing of `KStructureGlue` does not supply either one.
+- **The maximal common sub-extension of `bbsprop:extension2`** is Zorn on the same order as
+  § 2. So it waits on § 2 and on the chain bound.
+- **The global hyperbolicity of the gluing** (l.2752–2765) needs a Causality on the gluing.
+  `KStructureGlue` gives only its precausality.
+
+### 5. What would settle this entry
+
+- § 1: `HSIsotropic.lean` compiled.
+- § 2: `ExtensionOrder.lean` compiled, with antisymmetry up to isometry and the static instance.
+  The second-countability point is settled by a proof of the chain bound under the splitting, or
+  by a chain of extensions whose union is not second countable.
+- § 3: `AdSBTZTopology.lean` compiled.
