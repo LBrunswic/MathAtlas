@@ -567,3 +567,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0562](entries/0562-the-global-isotropic-foliations-of-a-sin.md) | pattern | The global isotropic foliations of a singular HS-surface are GX.SingularHSStructure.IsoLea |
 | [0563](entries/0563-to-show-an-equivalence-relation-is-const.md) | pattern | To show an equivalence relation is constant along an arc c on uIcc a b, use isPreconnected |
 | [0564](entries/0564-a-singular-hs-structure-on-hs-with-a-pre.md) | pattern | A singular HS-structure on HS² with a prescribed singular set and identity charts on a cov |
+| [0565](entries/0565-causal-maximalzorn-iscauchysurfaceon-ssu.md) | pattern | Causal.MaximalZorn (isCauchySurfaceOn_sSup_of_directedOn) is not reachable through the str |
+| [0566](entries/0566-an-extension-changes-class-without-chang.md) | pattern | An extension changes class without changing the order |
+| [0567](entries/0567-an-open-embedding-between-open-sets-of-u.md) | pattern | An open embedding between open sets of uAdS_3 that reads near every point as an element of |
+| [0568](entries/0568-a-piecewise-map-on-two-disjoint-open-pie.md) | pattern | A piecewise map on two disjoint open pieces is an open embedding by IsOpenEmbedding.of_con |
+| [0569](entries/0569-in-t2space-glue-iff-state-the-neighbourh.md) | pattern | In t2Space_glue_iff, state the neighbourhoods as (Subtype.val  |
+| [0570](entries/0570-inside-a-proof-about-a-concrete-structur.md) | pattern | Inside a proof about a concrete structure value (adsTachyonD φ₁ hζ hδ), `set d := …` gener |
+| [0571](entries/0571-continuity-of-a-map-on-a-subspace-that-a.md) | pattern | Continuity of a map on a subspace that agrees near a point with a continuous formula |
+| [0572](entries/0572-gx-rel-of-local-icc-turns-a-local-rule-o.md) | pattern | GX.rel_of_local_Icc turns a local rule on increasing parameters of [a, b] into a relation  |
+| [0573](entries/0573-future-causal-paths-futpathrel.md) | pattern | Future causal paths (FutPathRel |
+| [0574](entries/0574-the-leaf-curve-isocurve-e-s-of-hs2-has-a.md) | pattern | The leaf curve isoCurve e s of HS2 has an explicit continuous inverse isoParam s (sqrt(Q s |

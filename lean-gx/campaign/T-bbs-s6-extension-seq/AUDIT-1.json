@@ -1,0 +1,38 @@
+{
+ "target": "T-bbs-s6-extension-seq",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsprop:extension1",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Status partial, unmarked. In the module docstring the label appears only in plain backticks, never as **`bbsprop:extension1`**. exists_maximal_cauchyEmbedding_causal (colI_v1.tex l.2654-2657) takes hM : causalExtensionTargets M A C, hS : A.IsCauchySurfaceFor C S and hcof : CountableCofinality, and nothing else. Its conclusion is a Cauchy embedding into a member of the class whose image is IsMaximalFor that class. The only hypothesis beyond the paper's setting is CountableCofinality, which is carried and disclosed. It is also necessary (ExtensionZorn.countableCofinality_of_chains_bounded). The class reading (extensionTargets with D.IsCausal, and maximality relative to that class) is DEC-279 of record and is disclosed in the checklist, the SCOPE and the REPORT. What this target adds is the sequence bound, now proved. For any monotone e : N -> ExtensionFor P with causal members: (i) the member's Cauchy surface carried through iota n is a Cauchy surface of range iota n (seqCausality_isCauchySurfaceOn_O); (ii) the union's Cauchy clause (seqCausality_isCauchySurface); (iii) the library's full IsCauchySurfaceFor (seqStructure_isCauchySurfaceFor, the six-tuple of the definition with C.toPrecausality = A.precausality by rfl), IsCauchyEmbeddingFor for iota n and for seqI, and the union as an upper bound (le_seqUnion). seqBound_of_mem is honest: hP, hcaus and hmem are each used as stated, and monotone_nat_of_le_succ turns SeqBound's step hypothesis into Monotone. seqBound_causalExtensionTargets discharges all three for DEC-279's class from seqUnion_extensionTargets and seqCausality_isCausal, with no extra assumption."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/ExtensionSeq.lean` exits 0. The file sets no set_option and no linter option. The only occurrence of the string 'sorry' is in the docstring ('0 `sorry`'). `lake build GXScaffold.BBS.ExtensionSeq` succeeded (8837 jobs), and the scaffold root elaborates with -DwarningAsError=true (`lake env lean scaffold/GXScaffold.lean`, exit 0), so there are no name clashes. The new names do not occur in GX/ or scaffold/ outside this file. #print axioms gives [propext, Classical.choice, Quot.sound] for: causality_isCauchySurfaceOn_sSup_of_directedOn, exists_maximal_cauchyEmbedding_causal, exists_le_maximal_causal, seqBound_causalExtensionTargets, seqBound_of_mem, seqStructure_isCauchySurfaceFor, isCauchyEmbeddingFor_seqι, isCauchyEmbeddingFor_seqI, adsStatic_exists_maximal_cauchyEmbedding_causal, adsStaticCausalStepSeq_lt and adsStaticCausalStepSeq_le_union. scripts/causal_import_gate.py prints 'ok (DEC-33)'. The probe (campaign/.../Probe.lean) was deleted."
+ },
+ "checks": {
+  "restated_lemma": "GX.causality_isCauchySurfaceOn_sSup_of_directedOn has the same binders, hypotheses (h𝒰 DirectedOn, hanti on C.le (sSup 𝒰), hU) and conclusion as Causal.Causality.isCauchySurfaceOn_sSup_of_directedOn. Its section variables {M : Type*} [TopologicalSpace M] {C} {S} match lean-causal's (Causal/MaximalZorn.lean l.83, l.93-96). Universe generality is the same or better. The proof is the same text with namespaces made explicit. lean-causal/Causal/MaximalZorn.lean and the pinned copy (lean-gx/.lake/packages/Causal/lean-causal/Causal/MaximalZorn.lean) are byte-identical. The restatement is honest and no weaker. An rfl comparison by import was not possible: Causal.MaximalZorn has no olean in the pin. That is consistent with the claim that it is unreachable from GX.",
+  "instances": "Probed and the probe deleted. adsStaticCausalStepSeq 0 < adsStaticCausalStepUnion holds (lt_of_lt_of_le adsStaticCausalStepSeq_lt (adsStaticCausalStepSeq_le_union 1)), so the union is strictly above the first member and bounds every member. adsStatic_causalExtensionTargets shows the class is inhabited by a genuine causal target. The hypotheses of adsStatic_exists_maximal_cauchyEmbedding_causal other than CountableCofinality are discharged by terms. The SCOPE correctly discloses that the instance sequence is eventually constant (one strict step).",
+  "scope": "git status shows only the dispatched files: scaffold/GXScaffold/BBS/ExtensionSeq.lean (new), one import line in scaffold/GXScaffold.lean (diff checked: one line), and campaign/T-bbs-s6-extension-seq/. The other modified paths are not the closer's: roadmap.toml has only the loop's ready->active status flips for the three dispatched targets, and papers/*/certificate/restatements.toml, RESTATED.md and restate/CHECK-*.json belong to the /restate loop."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ExtensionSeq.lean:105-152",
+   "what": "§ 0 duplicates a lean-causal theorem verbatim, in statement and proof. The restatement is honest, but it gives two declarations of one fact that can drift apart. The DEC-33 gate forbids Causal.* imports only in the scaffold. When this file graduates to strict GX/BBS/ExtensionSeq.lean, as the roadmap block names it, it may import Causal.MaximalZorn (once that module is built in the pin) like the other strict GX modules that reach lean-causal.",
+   "fix": "Recommendation: at graduation, import Causal.MaximalZorn in the strict module and drop the copy, or keep the name as a one-line alias (`theorem causality_isCauchySurfaceOn_sSup_of_directedOn ... := Causal.Causality.isCauchySurfaceOn_sSup_of_directedOn ...`). This is better than a separate GX/Lorentz bridge file, because only this module uses the lemma. Until then the copy is acceptable."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ExtensionSeq.lean:46",
+   "what": "Checklist row 1 marks the setting hypothesis '✓' with `causalExtensionTargets M A C`, but that hypothesis also requires the source Causality C to be causal (DEC-279's class applied to M itself). This is implicit in 'globally hyperbolic' and covered by DEC-279, but the row does not say it. The CountableCofinality row uses '⚠ carried' rather than the contract's '⚠ strengthened' vocabulary (kb 0006 of lean-causal).",
+   "fix": "In row 1, write '⚠ reading (DEC-279): M's Causality causal, as in the class'. In the CountableCofinality row, write '⚠ strengthened (carried)'."
+  }
+ ]
+}

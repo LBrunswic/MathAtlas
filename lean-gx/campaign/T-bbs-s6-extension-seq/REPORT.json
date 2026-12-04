@@ -1,0 +1,109 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-extension-seq",
+ "files": [
+  "scaffold/GXScaffold/BBS/ExtensionSeq.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "bbsprop:extension1",
+   "tex_lines": [
+    2654,
+    2676
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.SingularChartStructure.exists_maximal_cauchyEmbedding_causal",
+    "GX.SingularChartStructure.ExtensionFor.exists_le_maximal_causal",
+    "GX.SingularChartStructure.ExtensionFor.seqBound_causalExtensionTargets"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(M, S) globally hyperbolic singular AdS without interaction",
+     "here": "strengthened for the printed conclusion",
+     "note": "exists_maximal_cauchyEmbedding_causal asks causalExtensionTargets M A C, which also requires M's own Causality C to be causal (DEC-279)"
+    },
+    {
+     "paper": "the class of targets: globally hyperbolic singular AdS spacetimes without interaction",
+     "here": "reading",
+     "note": "DEC-279: causalExtensionTargets = extensionTargets (Hausdorff, second countable, particle structure; DEC-213) with D.IsCausal; maximal is IsMaximalFor relative to that class"
+    },
+    {
+     "paper": "any totally ordered subset admits an upper bound: the inverse limit (l.2672-2673)",
+     "here": "strengthened (proved for increasing sequences; CountableCofinality carried for chains)",
+     "note": "SeqBound is now proved for DEC-279's class (the glued union of ExtensionSeqUnion with its Cauchy clause); CountableCofinality (every chain has a countable cofinal subset) remains carried, and is necessary (ExtensionZorn.countableCofinality_of_chains_bounded)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The step l.2672-2673 (every totally ordered subset of extensions has an upper bound, the inverse limit) is now established for increasing sequences in DEC-279's class; for chains of uncountable cofinality the paper gives no argument and the union need not be second countable. This is a gap in the proof, not the statement (already reported by T-bbs-s6-extension-zorn; unchanged here)."
+   ],
+   "questions": [
+    "None new. The class reading is DEC-279 (extensionTargets with D.IsCausal); for extensionTargets alone the antisymmetry needed by the directed-union Cauchy lemma is not available unless a member's causality is derived from its Cauchy surface, which this target does not do."
+   ]
+  }
+ ],
+ "decls": {
+  "0 directed union of Cauchy surfaces (restated)": [
+   "GX.causality_isCauchySurfaceOn_sSup_of_directedOn"
+  ],
+  "1 DEC-279 class": [
+   "GX.SingularChartStructure.causalExtensionTargets",
+   "GX.SingularChartStructure.causalExtensionTargets_sub",
+   "GX.SingularChartStructure.ExtensionFor.ofMem",
+   "GX.SingularChartStructure.ExtensionFor.ofMem_le_ofMem_iff"
+  ],
+  "2 (i)-(ii) Cauchy clause of the union": [
+   "GX.SingularChartStructure.ExtensionFor.seqCausality_isCauchySurfaceOn_O",
+   "GX.SingularChartStructure.ExtensionFor.seqCausality_isCauchySurface"
+  ],
+  "3 (iii) upper bound": [
+   "GX.SingularChartStructure.ExtensionFor.seqStructure_isCauchySurfaceFor",
+   "GX.SingularChartStructure.ExtensionFor.isCauchyEmbeddingFor_seqι",
+   "GX.SingularChartStructure.ExtensionFor.isCauchyEmbeddingFor_seqI",
+   "GX.SingularChartStructure.ExtensionFor.seqUnion",
+   "GX.SingularChartStructure.ExtensionFor.le_seqUnion",
+   "GX.SingularChartStructure.ExtensionFor.seqBound_of_mem",
+   "GX.SingularChartStructure.ExtensionFor.seqBound_causalExtensionTargets"
+  ],
+  "4 (iv) maximal extension modulo CountableCofinality": [
+   "GX.SingularChartStructure.ExtensionFor.exists_le_maximal_causal",
+   "GX.SingularChartStructure.exists_maximal_cauchyEmbedding_causal"
+  ],
+  "5 (v) instances": [
+   "GX.adsStatic_causalExtensionTargets",
+   "GX.adsStatic_exists_maximal_cauchyEmbedding_causal",
+   "GX.adsStaticCausalStepSeq",
+   "GX.adsStaticCausalStepSeq_monotone",
+   "GX.adsStaticCausalStepSeq_lt",
+   "GX.adsStaticCausalStepUnion",
+   "GX.adsStaticCausalStepSeq_le_union"
+  ]
+ },
+ "instances": [
+  "causalExtensionTargets (new class): GX.adsStatic_causalExtensionTargets, the marked static sub-domain W of ExtensionOrder (AdsStaticBase, adsStaticBaseStructure, adsStaticBaseCausality).",
+  "hc : forall n, (e n).D.IsCausal and Monotone e: GX.adsStaticCausalStepSeq (adsStaticStepSeq re-read in DEC-279's class via ExtensionFor.ofMem), monotone by GX.adsStaticCausalStepSeq_monotone, first step strict by GX.adsStaticCausalStepSeq_lt, members causal by (adsStaticCausalStepSeq n).mem.2.",
+  "hmem of seqUnion: GX.adsStaticCausalStepUnion, the union as an element of ExtensionFor causalExtensionTargets, an upper bound of every member (GX.adsStaticCausalStepSeq_le_union).",
+  "hP / hcaus / hmem of seqBound_of_mem: causalExtensionTargets_sub, And.right, and (seqUnion_extensionTargets, seqCausality_isCausal), as in seqBound_causalExtensionTargets.",
+  "exists_maximal_cauchyEmbedding_causal: GX.adsStatic_exists_maximal_cauchyEmbedding_causal, every hypothesis discharged on the static base except CountableCofinality."
+ ],
+ "extra_decls": [
+  "GX.causality_isCauchySurfaceOn_sSup_of_directedOn",
+  "GX.SingularChartStructure.ExtensionFor.ofMem",
+  "GX.SingularChartStructure.ExtensionFor.seqBound_of_mem"
+ ],
+ "kb_proposals": [
+  "Causal.MaximalZorn (isCauchySurfaceOn_sSup_of_directedOn) is not reachable through the strict GX modules and GXScaffold/BBS may not import Causal.* (DEC-33); GX.causality_isCauchySurfaceOn_sSup_of_directedOn restates it with the same proof from Causal.CurveComponents, which is reachable.",
+  "An extension changes class without changing the order: ExtensionFor.ofMem re-reads it in any class containing its target, and ofMem_le_ofMem_iff is Iff.rfl, so sequences of one class transfer to a subclass."
+ ],
+ "notes": "No change to GX/BBS/ExtensionZorn.lean: DEC-279's class enters it by causalExtensionTargets_sub (And.left). The roadmap block names GX/BBS/ExtensionSeq.lean as the destination; the file was written in the scaffold per the dispatch, sorry-free and passing -DwarningAsError=true, ready to graduate. Name-clash checks: elaborated after import GX together with the module, and the whole scaffold root (lake env lean scaffold/GXScaffold.lean) passes. causal_import_gate ok. bbsprop:extension1 is not marked: CountableCofinality remains carried. Fix round (AUDIT-1): GX.causality_isCauchySurfaceOn_sSup_of_directedOn is documented as a verbatim restatement of Causal.Causality.isCauchySurfaceOn_sSup_of_directedOn (Causal/MaximalZorn.lean l.93; the docstring begins at l.85), kept because DEC-33 forbids a direct Causal.* import from GX/BBS; checklist row 1 states that causalExtensionTargets M A C requires C causal; the CountableCofinality row reads strengthened."
+}
