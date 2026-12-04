@@ -2155,3 +2155,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: ba0541f2 3772f07c 237b9a2c 9af0579e and a curation blocker fix
 - wall time: 05:05–05:40; agents: 1
 - next: the planner ((K) for members with singular lines: Tarentin and push-up at line points through the static chart; the GH route)
+
+## 2026-12-05 06:10 · plan (BBS, thirty-third)
+- planner: N40. § 1 Tarentin and push-up are local and cross ChartIsos, so they hold for every Causality of record of a particle structure at κ = −1. § 2 CORRECTION: the field (K) of NoCorrInterface is false on causalExtensionTargets (ũAdS₃ is a member, not globally hyperbolic): the journal entries of the last two waves (« extension2 rests on (K) alone ») overstated the position, and GermExtLine's exists_isIso_of_isMax_of_lineSlice is vacuous as stated; the Cauchy surface of record belongs to the extension, not to the class. § 3 global hyperbolicity needs strong causality (no route anywhere) and lean-causal's Geroch engine (scaffold). § 4 a pin bump of lean-gx's Causal is possible (precedent c1d9a45), not urgent
+- delegated ruling DEC-286: DEC-283's marking condition is read on the members with a Cauchy surface (cauchyExtensionTargets); DEC-279's class and the printed statement unchanged
+- ready: T-bbs-s6-pushup (ParticleCausalLocal: Tarentin and push-up), T-bbs-s6-k-cauchy-class (CauchyClass: the refutation on ũAdS₃, the Cauchy class, extension2 from (K) on it), T-bbs-s6-gh-local-inputs (ParticleGHLocal); planned T-bbs-s6-cauchy-strongly-causal (planner), T-gx-causal-pin-bump-geroch (master); needs-ruling T-ett-geroch-engine-strict (lean-causal, the ETT loop's package: a question for the author)
+- curation: extension2's blocker rewritten accordingly
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-pushup, T-bbs-s6-k-cauchy-class, T-bbs-s6-gh-local-inputs

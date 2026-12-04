@@ -6510,3 +6510,263 @@ GH is the one step with no closer-sized route yet. The target stays planner-owne
 
 **What would settle § 4.** GH, Tarentin and push-up for every member, assembled with § 3's
 reduction into `NoCorrCausal causalExtensionTargets`.
+
+## N40 (2026-12-04) — after `LineStaticCausalLine` and `VertexStaticChart`: Tarentin and push-up are local and cross the static chart at line points, so both hold for every Causality of record of a particle structure; (K) over DEC-279's class as stated is false (ũAdS₃ is a member and is not globally hyperbolic), and must range over the members with a Cauchy surface of record; for those, global hyperbolicity needs lean-causal's engine graduated and a pin bump, and one input that is not local: strong causality
+
+*The planner's entry (plan of 2026-12-05, BBS, thirty-third), for T-bbs-s6-pushup (re-scoped to
+Tarentin and push-up, ready), the new targets T-bbs-s6-k-cauchy-class and T-bbs-s6-gh-local-inputs
+(ready), T-bbs-s6-cauchy-strongly-causal (planned, planner), T-ett-geroch-engine-strict
+(needs-ruling) and T-gx-causal-pin-bump-geroch (planned, master), and T-bbs-s6-cbg-causal-inputs
+and T-bbs-s6-extension2 (refreshed). **[l]** quotes a strict declaration of lean-gx at the hub's
+`HEAD` 19dac42f, or of lean-causal at lean-gx's pin 51cbb004 (read in
+`lean-gx/.lake/packages/Causal/lean-causal/`), with file and line; **[s]** quotes lean-causal's
+scaffold at `HEAD` (`lean-causal/scaffold/`, unchanged since the pin: `git diff 51cbb004 HEAD`
+on the file is empty). **[r]** is the planner's reasoning, checked against the declarations it
+names, not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1. Tarentin and push-up at line points.** Both are local, and both cross a `ChartIso`.
+  At a singular point of a particle structure the composite chart `φ ≫ e` of
+  `ConeSliceLine.coneSlice_of_mem_sing` is a `ChartIso` onto `staticCausality H_α`. Every open set
+  of a static spacetime is Tarentin and has push-up. So Tarentin and push-up hold for every
+  Causality of record of a particle structure at κ = −1, with no Cauchy surface and no global
+  hypothesis. T-bbs-s6-pushup is re-scoped to both, and is ready **[r]**.
+- **§ 2. (K) over DEC-279's class is false as stated.** `NoCorrCausal causalExtensionTargets` asks
+  global hyperbolicity of every member. The class carries no Cauchy surface, and `ũAdS₃` itself is
+  a member that is not globally hyperbolic. So `exists_isIso_of_isMax_of_lineSlice`
+  (GermExtLine) rests on a hypothesis no proof can discharge. N36 § 6's « DEC-279's class
+  carries a Cauchy surface of record » is a slip: the extension carries it (`ExtensionFor.isCauchy`),
+  not the class. The repair is a factorisation. Run the interface over the members that carry a
+  Cauchy surface of record, and transfer the maximal extensions to it. The statement of
+  `bbsprop:extension2` does not change. T-bbs-s6-k-cauchy-class is ready **[r]**.
+- **§ 3. Global hyperbolicity, exactly what is missing.** After § 1 and § 2, (K) for the Cauchy
+  class is GH of each member (`IsParticleStructure.causalInputs_of_levin`). lean-causal's engine
+  needs seven inputs. Four are local or already in the library, and are T-bbs-s6-gh-local-inputs
+  (ready) or existing lemmas. The other three are not:
+  - the engine itself, which is in lean-causal's scaffold (a graduation, then a pin bump);
+  - strong causality, which is global and has no route in the library. N36 § 6 and N39 § 4
+    counted it among the local inputs, wrongly;
+  - local causal closedness is local, but its definition is in the same scaffold file.
+- **§ 4. The pin bump.** It is mechanical, with one precedent that broke nothing. It waits on a
+  strict engine. That graduation writes in lean-causal, the ETT programme's package. Which loop
+  writes it is the author's question.
+- Three ready targets in lean-gx, pairwise independent, each in a new file:
+  - T-bbs-s6-pushup (`GX/Lorentz/ParticleCausalLocal.lean`);
+  - T-bbs-s6-k-cauchy-class (`GX/Lorentz/CauchyClass.lean`);
+  - T-bbs-s6-gh-local-inputs (`GX/Lorentz/ParticleGHLocal.lean`).
+
+  No reading of the paper is proposed. § 2 is a choice of the interface's class, and the printed
+  statement is untouched. OQ-175 is untouched.
+
+### 1. Tarentin and push-up at line points
+
+**[l]** lean-causal `Causal/Properties.lean` l.116–117: « def Tarentin : Prop :=
+  ∀ (x : M), ∀ U ∈ 𝓝 x, ∃ p ∈ U, ∃ q ∈ U, x ∈ C.openDiamond ⊤ p q ».
+
+**[l]** `GX/Lorentz/StaticDomainCausal.lean` l.141–145: « theorem tarentinOn_of_isCausalIso {N :
+Type*} [TopologicalSpace N] {D : Causal.Causality N}
+    {e : M ≃ₜ N} (h : Causal.IsCausalIso C D e)
+    (hD : ∀ y ∈ e.opensCongr W, ∀ U ∈ 𝓝 y, ∃ p ∈ U, ∃ q ∈ U,
+      y ∈ D.openDiamond (e.opensCongr W) p q) :
+    ∀ x ∈ W, ∀ U ∈ 𝓝 x, ∃ p ∈ U, ∃ q ∈ U, x ∈ C.openDiamond W p q := by ». Its l.162,
+`staticCausality_tarentinOn`, proves the unfolded `TarentinOn W` for every open `W` of `ℝ × X`,
+`X` any metric geodesic space.
+
+**[l]** `GX/Lorentz/ConeSliceLine.lean` l.195–196: « have hφD : Causal.ChartIso C D φ :=
+hφ.chartIso hC rfl
+  have hΦ := E0.chartIso_trans hφD (he D rfl) », with `he` from `VertexStaticChartIso`, proved
+outright as `GX/Lorentz/VertexStaticChart.lean` l.60 `vertexStaticChartIso`.
+
+**[l]** `GX/BTZ/LocalModel.lean` l.430–432: « theorem pushUpOn_of_chartIso {Z : Type*}
+[TopologicalSpace Z] {D : Causal.Causality Z}
+    {e : OpenPartialHomeomorph X Z} (h : Causal.ChartIso C D e) (hD : D.PushUp) :
+    C.PushUpOn (Causal.chartSource e) := by ». lean-causal `Causal/Static.lean` l.787–788: « /--
+**Push-up in every open set** (`rem:pushup`, `defi:pushup`). -/
+theorem pushUp : (staticCausality X).PushUp := by ». lean-causal `Causal/LadderLocal.lean`
+l.257–258: « theorem CausallyArcConnected.pushUp_of_locallyPushUp (h : C.CausallyArcConnected)
+    (hloc : C.LocallyPushUp) : C.PushUp := by ».
+
+**[r]** Is Tarentin local? Yes, in the direction needed. For an open `W ∋ x`, `≤_W ⊆ ≤_M`
+(`le_mono`). So `J_W(p, q) ⊆ J_M(p, q)`, and the interiors follow. Hence the unfolded `TarentinOn W`
+at `x` gives Tarentin's clause at `x` for `M`. A cover of `M` by opens, each Tarentin as a
+space, makes `M` Tarentin. Is it preserved by a `ChartIso`? Yes, on opens inside the source. Take
+`W ≤ chartSource e`, `x ∈ W`, `N ∈ 𝓝 x`. Push `N ∩ W ∩ e.source` forward, an open neighbourhood
+of `e x`. The model gives `p′, q′` there with `e x` in the interior of `J_{e(W)}(p′, q′)`. Pull
+back `p = e.symm p′`, `q = e.symm q′`. On `W`, `ChartIso` identifies `≤_W` with `≤_{e(W)}`, so
+`J_W(p, q) ⊇ e⁻¹(J_{e(W)}(p′, q′)) ∩ W`. That set is a neighbourhood of `x`, because `e` is
+continuous on the open source. This is `tarentinOn_of_isCausalIso` with a partial homeomorphism in
+place of a global one.
+
+The sources, point by point:
+- At a regular point: `exists_isIso_adsCover` and `IsIso.chartIso` give a `ChartIso` onto
+  `adsCoverCausality`. Every open set of `ũAdS₃` is Tarentin, by `staticCausality_tarentinOn`
+  carried through `isCausalIso_adsStaticHomeo` and `tarentinOn_of_isCausalIso`.
+- At a line point: the composite `φ ≫ e` above, onto `staticCausality H_α`.
+
+Push-up has the same shape, and the library already has both halves:
+- `pushUpOn_of_chartIso` with `Causal.staticCausality.pushUp` (`SphHemiCone α` is a
+  `Causal.GeodesicSpace`, `GX/Lorentz/SphericalCone.lean` l.662) gives `C.PushUpOn` on the source
+  of `φ ≫ e`;
+- with `exists_pushUpOn_of_notMem_sing` at regular points, that is `C.LocallyPushUp`;
+- `pushUp_of_locallyPushUp` with `causallyArcConnected` gives `C.PushUp`.
+
+Neither uses T2, a Cauchy surface or GH. The target factors the composite chart once, as a
+lemma `exists_chartIso_static_of_mem_sing`, and reads both properties off it.
+
+**What would settle § 1.** A compiled `GX/Lorentz/ParticleCausalLocal.lean` giving `C.Tarentin`
+and `C.PushUp` for every `C` of record of a particle structure at κ = −1, with the elliptic local
+model `e(𝔢(L))` (`exists_isMassiveParticleStructure`, singular set non-empty) as instance. *Refuted
+if* a `ChartIso` fails to carry interiors of diamonds. That would need `e` not open on its source,
+which an `OpenPartialHomeomorph` excludes.
+
+### 2. (K) over DEC-279's class
+
+**[l]** `GX/BBS/ExtensionOrder.lean` l.165–167: « def extensionTargets : ∀ (N : Type u)
+[TopologicalSpace N], SingularKStructure (-1) N →
+    Causal.Causality N → Prop :=
+  fun N _ B _ => T2Space N ∧ SecondCountableTopology N ∧ B.IsParticleStructure ».
+`GX/BBS/ExtensionSeq.lean` l.150–152: « def causalExtensionTargets : ∀ (N : Type u)
+[TopologicalSpace N], SingularKStructure (-1) N →
+    Causal.Causality N → Prop :=
+  fun N _ B D => extensionTargets N B D ∧ D.IsCausal ».
+
+**[l]** `GX/Lorentz/NoCorresponding.lean` l.217–222: « def NoCorrCausal : Prop :=
+  ∀ (N : Type u) [TopologicalSpace N] (B : SingularKStructure (-1) N) (D : Causal.Causality N),
+    P N B D → D.toPrecausality = B.precausality →
+    D.GloballyHyperbolic ∧ D.Tarentin ∧ D.PushUp ∧ ∀ T : Set N, D.IsCauchySurface T → ».
+`GX/Lorentz/GermExtLine.lean` l.490: « (hK : NoCorrCausal causalExtensionTargets.{u}) ».
+
+**[l]** The member. `GX/BBS/ClosureAchronal.lean` l.175: « theorem
+adsCoverStructure_isParticleStructure : adsCoverStructure.IsParticleStructure := by ».
+`GX/Lorentz/AdSStaticDomains.lean` l.223: « theorem adsCoverCausality_isCausal :
+adsCoverCausality.IsCausal := by ». `GX/BBS/AdSCover.lean` l.165: « instance : T2Space (AdSCover
+d) := inferInstanceAs (T2Space (ℝ × EuclideanSpace ℝ (Fin d))) ». lean-causal
+`Causal/Static.lean` l.681: « theorem le_top_iff : (staticCausality X).le ⊤ p q ↔ dist p.2 q.2 ≤
+q.1 - p.1 := by ».
+
+**[r]** `(AdSCover 2, adsCoverStructure, adsCoverCausality)` is in `causalExtensionTargets`:
+- T2 by the instance;
+- second countable as in `StaticDomainMember` l.86–87;
+- a particle structure, with no singular point;
+- `adsCoverCausality` causal;
+- its precausality the one of record (`regularCausality_toPrecausality`, used so in
+  `PushUpRegular`).
+
+It is not globally hyperbolic. Through `isCausalIso_adsStaticHomeo` its diamonds are those of
+`staticCausality (AdSHemi 2)`, whose `≤_⊤` is `dist ≤ Δt`. `AdSHemi 2` is the open hemisphere
+(round metric, distances `< π`). So `J((0, o), (2π, o))` contains the slice `{π} × AdSHemi 2`, a
+closed copy of a space homeomorphic to `ℝ²`, and is not compact. So `NoCorrCausal
+causalExtensionTargets` is false, and every theorem with it as a hypothesis is vacuous as stated.
+
+The theorems that use (K) apply it only to the targets of extensions: Thm 3.13 to `e₁.N`, `e₂.N`,
+and `NoCorrInterface.of_line` to the members its germ field ranges over. Every target of an
+extension carries a Cauchy surface of record. `ExtensionFor.isCauchy : A.IsCauchyEmbeddingFor B C
+D i S` contains `B.IsCauchySurfaceFor D (i '' S)` (`GX/BBS/CauchyEmbedding.lean` l.549–551).
+
+The repair is a class
+`cauchyExtensionTargets N B D := causalExtensionTargets N B D ∧ B.IsGloballyHyperbolicFor D`
+(`GX/BBS/CauchySurface.lean` l.105, « a Cauchy surface exists »). It comes with:
+- the map `ExtensionFor causalExtensionTargets A C S → ExtensionFor cauchyExtensionTargets A C S`,
+  identity on the data, whose `mem` comes from `isCauchy`;
+- its inverse, which forgets;
+- both monotone for the preorder of `ExtensionOrder`, so `IsMax` transfers.
+
+Then `bbsprop:extension2` for DEC-279's class follows from `NoCorrInterface cauchyExtensionTargets`,
+unchanged in statement. The germ and slice fields hold on the smaller class by monotonicity
+(`noCorrSliceAll_causalExtensionTargets`, `noCorrGerm_line` with `hP` the projection).
+
+This is not a narrowing of DEC-279's class. The extensions are the same objects, and only the
+interface's quantifier is restricted to what Thm 3.13 uses. Alternatively, `NoCorrCausal` could
+carry the Cauchy surface as a hypothesis. That does not work as it stands: `NoCorrGerm`'s members
+are not given a Cauchy surface, so `of_line` would lose (K) on them. The class is the factorisation
+that keeps every existing proof.
+
+**What would settle § 2.** A compiled `GX/Lorentz/CauchyClass.lean` with:
+- `not_noCorrCausal_causalExtensionTargets` (the `ũAdS₃` member);
+- the transfer of maximal extensions;
+- `bbsprop:extension2` for DEC-279's class from `NoCorrCausal cauchyExtensionTargets` and the slice
+  fields already proved.
+
+*Refuted if* `adsCoverCausality`'s diamonds are compact, which `le_top_iff` and the non-compactness
+of the open hemisphere exclude.
+
+### 3. Global hyperbolicity for the Cauchy class
+
+**[s]** `lean-causal/scaffold/CausalScaffold/GerochEquiv.lean` l.695–700: « theorem
+globallyHyperbolic_of_isCauchySurface_of_isOpen (hC : C.CausallyArcConnected)
+    (hSC : C.StronglyCausal) (hL : C.LocallyCausallyClosed)
+    (hJm : ∀ W : Set M, IsOpen W → IsOpen (C.Jminus ⊤ W))
+    (hJp : ∀ W : Set M, IsOpen W → IsOpen (C.Jplus ⊤ W)) {S : Set M}
+    (hS : C.IsCauchySurface S) (hSp : IsClosed (C.Jplus ⊤ S)) (hSm : IsClosed (C.Jminus ⊤ S)) :
+    C.GloballyHyperbolic := by »; l.587: « variable [SecondCountableTopology M]
+[LocallyCompactSpace M] [MetrizableSpace M] ». The sections `LocalClosedness` (l.101–187) and
+`Engine` (l.191–715) are sorry-free, and the file imports only `Causal.Geroch` and
+`Causal.CauchySeparation`, both strict at the pin.
+
+**[s]** l.108–117: « def IsCausallyClosedOn (U : Opens M) : Prop :=
+  closure {z : M × M | C.le U z.1 z.2} ∩ ((U : Set M) ×ˢ (U : Set M)) ⊆
+    {z : M × M | C.le U z.1 z.2} » and « def LocallyCausallyClosed : Prop :=
+  ∀ p : M, ∃ U : Opens M, p ∈ U ∧ C.IsCausallyClosedOn U ».
+
+**[r]** For a member `(N, B, D)` of the Cauchy class, the engine's inputs, one by one:
+
+| input | status |
+|---|---|
+| `CausallyArcConnected` | ✓ `GX/BBS/CauchyConvex.lean` l.120 `causallyArcConnected` |
+| `J^∓(W)` open for open `W` | ✓ once push-up (§ 1): `GX/Lorentz/CauchySlabs.lean` l.123 `isOpen_Jminus_of_pushUp_of_mem_Zplus`, lean-causal `Causal/LemmaKBare.lean` l.287 `isOpen_Jplus_of_pushUp`, with `Z^±` (`mem_Zminus_inter_Zplus`) |
+| `J^±(S)` closed | ✓ `IsCauchySurface.sigma_separe_of_nonemptyChronalCones` (strict), with `NonemptyChronalCones` from `Z^±` (`CauchySlabsLevin.nonemptyChronalCones_of_mem_Zplus_Zminus`) |
+| `SecondCountableTopology` | ✓ the class |
+| `LocallyCompactSpace`, `MetrizableSpace` | local: charts into `AdSCover 2` and into `ℝ × H_α` (`ConeSliceLine.locallyCompactSpace`); metrizable from T2, local compactness and second countability (Urysohn). **T-bbs-s6-gh-local-inputs** |
+| `LocallyCausallyClosed` | local. A small open diamond of `ℝ × X` is causally convex, so its `≤_U` is `≤_⊤ ∩ U × U`, closed (`le_top_iff`); a `ChartIso` carries it. **T-bbs-s6-gh-local-inputs**, in the unfolded form, because the definition is in the scaffold |
+| the engine | in lean-causal's scaffold: strict lean-gx cannot import it (`lean-gx/lakefile.toml`: « never `CausalScaffold.*` ») |
+| `StronglyCausal` | **no route.** Not local: it asks every neighbourhood of `p` to contain one causally convex *in `M`*. Searched: lean-causal (pin and `HEAD`, strict and scaffold) and lean-gx have no theorem deriving it from a Cauchy surface; the engine and every repaired Geroch form carry it (`theo:geroch`'s « locally causally convex » read as `StronglyCausal`, DEC-7) |
+
+The correction to N36 § 6 and N39 § 4 is the last row. Both listed strong causality with the
+local inputs. It is global. In the Lorentzian proofs that a Cauchy surface gives global
+hyperbolicity, strong causality is the step that uses limit curves. The engine's own chain
+argument (`tendsto_of_mapClusterPt_of_chain`) assumes it rather than proving it. So GH for the
+Cauchy class is three things:
+- the engine made strict;
+- the four local inputs;
+- one research step, *a member of the Cauchy class is strongly causal*.
+
+The last is T-bbs-s6-cauchy-strongly-causal, planned, owner planner. Its first question is whether
+the engine's chain machinery (`exists_inextensible_above_chain`, which needs no strong causality)
+gives a Cauchy-surface argument without limit curves.
+
+**What would settle § 3.** GH for every member of the Cauchy class:
+- the engine imported from strict lean-causal;
+- strong causality proved;
+- the local inputs of T-bbs-s6-gh-local-inputs.
+
+*Refuted* by a member of the Cauchy class that is not strongly causal. Such a member would also
+refute Geroch's (iii)⇒(i) for particle structures, which the paper uses at l.2465.
+
+### 4. The pin bump
+
+**[l]** `lean-gx/lakefile.toml` l.19–28: « # The ETT library (lean-causal), PINNED by commit of the
+hub repository and cloned into
+# .lake/packages/Causal, so gx's builds never touch lean-causal/.lake (which another campaign
+# builds concurrently). Bump deliberately: edit `rev`, then `lake update Causal` only. » and « rev =
+"51cbb004137887f5e7dbbe6b8655f5c05fb5c98e" ».
+
+**[r]** The bump is a master, exclusive, tooling target, as T-gx-causal-pin-bump was (`c1d9a45`,
+ca2ad78 → 51cbb00, « nothing broke »). It means:
+- edit `rev` to a hub commit with the strict engine;
+- run `lake update Causal`;
+- rebuild lean-gx's 233 strict files;
+- repair what breaks.
+
+Since the pin, lean-causal has moved by 49 commits touching it, with
+`55 files changed, 14127 insertions(+), 1204 deletions(-)` in `lean-causal/Causal` (`git diff
+--stat 51cbb004 HEAD`). The risk is renamed or merged declarations that lean-gx uses. The graduation
+is not mechanical either: it moves l.101–715 into a strict file, say
+`lean-causal/Causal/GerochEngine.lean`, and leaves the scaffold importing it. It writes in the ETT
+programme's package. Hence T-ett-geroch-engine-strict is needs-ruling, with one question: which
+loop writes it. T-gx-causal-pin-bump-geroch is planned on it. Neither is urgent before
+T-bbs-s6-cauchy-strongly-causal has a route, because the engine is useless to lean-gx without
+strong causality.
+
+**What would settle § 4.** A DEC row naming the loop. Then the strict file in lean-causal, and
+lean-gx green at the new pin.
