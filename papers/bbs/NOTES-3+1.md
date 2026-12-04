@@ -4236,3 +4236,250 @@ holonomy on the two null half-lines. No route is written.
   argument above.
 - § 3: `HSIsotropicOrient.lean` compiled with the CCC from a closed oriented chain; or a closed
   chain of future arcs that is not a CCC, which would show that the junction argument fails.
+
+## N30 (2026-12-04) — after `ExtensionSeq`, `AdSTachyonGlue` and `HSIsotropicOrient`: `CountableCofinality` has an honest route, the paper's inverse limit for every chain followed by a Geroch-type second countability; quotients of HS-structures are `KStructureQuotient` as it stands; the totality of the leaf order is a continuation argument; the singular lines of § 3.7 are one wedge construction, with no chart route yet
+
+*The planner's entry, for roadmap targets T-bbs-s6-extension-chain (new, ready),
+T-bbs-s6-geroch-regular (new, ready), T-bbs-hs-quotient-misner (new, ready),
+T-bbs-ds-isotropic-total (new, planned), T-bbs-s6-line-inextensible, T-bbs-s6-geroch-lines,
+T-bbs-s6-countable-cofinality, T-bbs-ads-wedge-chart (new, planned), and T-bbs-s6-extension,
+T-bbs-s6-static-maximal (refined). **[l]** is a verbatim quote of a strict declaration or docstring
+of lean-gx or lean-causal at the hub's `HEAD` (c4ea76ff), with its file and line. **[t]** is a
+verbatim quote of `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning,
+checked against the declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** (a) of the caller's list. `CountableCofinality` has a route that uses no new mathematics
+  beyond what lean-causal already proved for flat spacetimes. It has three parts. (i) The union of
+  an arbitrary chain, which is the paper's « inverse limit », with `CountableCofinality`
+  equivalent to the second countability of these unions (ready). (ii) Geroch's theorem for the
+  regular part, through the developing map into `ũAdS₃ = ℝ × ℝ²` and lean-causal's core (ready).
+  (iii) The singular lines, countably many because each meets the second countable Cauchy surface
+  (planned: their global development is not built at κ = −1) **[r]**.
+- **§ 2.** (c). `SingularHSStructure` and `SingularChartStructure (lorentz 2) (HS 2)` have the
+  same fields and the same isomorphisms. So the quotient of an HS-structure is
+  `KStructureQuotient` through a bridge, with nothing new to define. The Misner-type quotient of
+  `{v > 0} ⊆ dS²` by a boost has a closed null leaf, and `hasCCC_of_isoFutArc_cycle` fires on
+  it **[r]**.
+- **§ 3.** (d). Totality under `T2Space M` is a fork/join continuation argument. The route is
+  written; the target is held planned only to keep this plan at three ready lean-gx targets
+  **[r]**.
+- **§ 4.** (b). The tachyon lines, the Misner line of l.1349–1355 and ℬ's lines are one wedge
+  construction. Its completed space is a first piece. The chart at a line point has no written
+  route **[r]**.
+
+### 1. `CountableCofinality`: the route
+
+**[t]** l.2672–2674: « Now, any totally ordered subset
+$A$ of $\overline{\mathcal M}$ admits an upper bound in $A$: the inverse limit
+of (representants of) the elements of $A$. »
+
+**[l]** `lean-gx/GX/BBS/ExtensionSeq.lean` l.64–66: « * **Not proved: `CountableCofinality`** (every chain of extensions has a countable cofinal subset).
+  The paper does not supply it; it is a Poincaré–Volterra type statement (N27 § 1), not in the
+  library. `bbsprop:extension1` stays partial. »
+
+**[l]** `lean-gx/GX/BBS/ExtensionZorn.lean` l.239–243: « theorem mor_unique
+    (hP : ∀ (N : Type u) [TopologicalSpace N] (B : SingularKStructure (-1) N)
+      (D : Causal.Causality N), P N B D → extensionTargets N B D)
+    {e₁ e₂ : ExtensionFor P A C S} {j j' : e₁.N → e₂.N} (hj : Mor e₁ e₂ j) (hj' : Mor e₁ e₂ j') :
+    j = j' := by »
+
+**[l]** `lean-causal/Causal/Flat/SecondCountable.lean` l.241–243: « /-- **The core theorem.** A preconnected Hausdorff space with a local homeomorphism into a
+separable real normed space is second countable. -/
+theorem secondCountableTopology_of_isLocalHomeomorph [NormedSpace ℝ E] [T2Space N] [PreconnectedSpace N] »
+
+**[l]** the same file, l.78: « Separability alone of `M` is never used, and does not suffice (Prüfer surface): what is used is »
+
+**[l]** `lean-causal/Causal/Remarks/SingularRowsSecondCountable.lean` l.39–41: « * **(d)** `isLindelof_component`; `existsUnique_mem_component_inter`: each component meets every
+  Cauchy surface in exactly one point, being the range of an inextensible causal curve over `ℝ`
+  (`SFALine.line`, `SFAMassiveLine.massive_line`). »
+
+**[l]** `lean-gx/GX/BBS/Coincide.lean` l.100–101: « theorem kGroup_eq_of_eqOn_open {κ : ℝ} {g g' : kGroup κ 2} {V : Set (kModel κ 2)}
+    (hV : IsOpen V) (hne : V.Nonempty) (h : ∀ q ∈ V, g • q = g' • q) : g = g' := by »
+
+**[l]** `lean-gx/GX/BBS/AdSCover.lean` l.124: « def AdSCover (d : ℕ) : Type := ℝ × EuclideanSpace ℝ (Fin d) », and
+l.303: « theorem isCoveringMap_adsCover : IsCoveringMap (adsCover (d := d)) := by »
+
+**[l]** `lean-gx/GX/Structure/Developing.lean` l.454–457: « theorem developing_theorem [IsAnalyticAction G X] (hM : SemilocallySimplyConnected M) (x₀ : M) :
+    letI := coverChartedSpace X hM x₀
+    ∃ (dev : UniversalCover M x₀ → X) (hol : Deck (UniversalCover.proj M x₀) →* G),
+      IsGXMorphism G X dev ∧ IsLocalHomeomorph dev ∧ »
+
+**[r]** *Is there an honest route?* Yes. N27 § 1 named Poincaré–Volterra as « a lead only ».
+lean-causal has since done the flat case in full. The core theorem above is Poincaré–Volterra for
+local homeomorphisms into a separable normed space. `SingularRowsSecondCountable` adds the
+singular lines through a Cauchy surface. Both transfer to κ = −1, and the route has three parts.
+
+*(i) The inverse limit of a chain (ready, `ExtensionChain.lean`).* `mor_unique` makes the
+morphisms of a chain unique, so they compose coherently and satisfy the cocycle condition. A chain
+is then a `FamilyGlueData` indexed by itself. For `α ≤ β`, take `U α β = ⊤` and `φ = j_αβ`.
+Otherwise take the range of `j_βα` and its inverse. This is `ofSeq` with `ℕ` replaced by the
+chain. The glued space has the following properties:
+
+- It is Hausdorff. In `familyGlue_t2Space_iff` the `φ`-side frontier is that of a full range,
+  so it is empty.
+- It is a particle structure.
+- It carries the forced Causality (N28 § 1). That Causality is causal when the members are, by
+  the localisation of N28 § 2, which ExtensionSeqUnion states for every directed family.
+- `i(S)` is a Cauchy surface of it, by ExtensionSeq § 0 on the directed opens `range ι α`.
+
+Only second countability is missing. If the union is second countable, the Lindelöf argument of
+`exists_countable_cofinal_of_bounded` runs inside the union and gives a countable cofinal subset.
+That argument needs only a second countable space receiving the chain by compatible open
+embeddings, not an element of the class. Conversely, countable cofinality makes the union a
+countable union of second countable opens. So `CountableCofinality` is equivalent to the second
+countability of the union of every chain. That union is exactly the paper's inverse limit. The
+union lives in `Type (u+1)`. Nothing in the equivalence asks it to be an element of
+`ExtensionFor`, so the universe does not obstruct.
+
+*(ii) The regular part (ready, `GerochRegular.lean`).* Take a connected, Hausdorff, regular
+κ = −1 structure. `kGroup_eq_of_eqOn_open` is rigidity on every nonempty open set, and its case
+`V = univ` is faithfulness. These give the `IsAnalyticAction` instance whose absence AdSGeodesics'
+SCOPE (c) records (kb/0379 was written before Coincide proved the open-set form). The regular part
+is then a `(G₋₁, X₋₁)`-manifold. It is semilocally simply connected, because composing its charts
+with local inverses of the covering `adsCover` gives an atlas over the normed space `ℝ × ℝ²`.
+`developing_theorem` gives `dev : M̃ → X₋₁`, a local homeomorphism. `M̃` is simply connected and
+locally path connected, so `dev` lifts through `adsCover` to `AdSCover 2 = ℝ × EuclideanSpace ℝ
+(Fin 2)`, and the lift is again a local homeomorphism. The core theorem makes `M̃` second
+countable, and the open covering projection carries this down. This is
+`Causal.secondCountableTopology_of_gx` with `ũAdS₃` in place of `𝐌ⁿ`.
+
+*(iii) The singular lines (planned).* This part is
+`SingularRowsSecondCountable.secondCountableTopology_of_isCauchySurface` at κ = −1. The only
+causal input it uses is quoted above: each singular component is the range of an inextensible
+causal curve, so it meets the Cauchy surface in exactly one point. At κ = −1 this is N28 § 3's
+step 1. The same lemma serves T-bbs-s6-static-maximal. FutPastLine and SingularLineCurves have the
+line locally. The global development, a connected Hausdorff 1-manifold made of the local line
+pieces, is not written at κ = −1. It is T-bbs-s6-line-inextensible, and the E_{≥0} proof is the
+template.
+
+*Connectedness.* lean-causal's theorem asks `ConnectedSpace M`. The chain union need not be
+connected. Each component of its regular part contains points of every inextensible time-like
+curve through it, so it meets the Lindelöf surface `S`. Hence there are countably many
+components, and (ii) applies to each one.
+
+*What is missing, exactly.* Only (iii)'s global line development. Everything else is a port of a
+proved flat argument, or bookkeeping on strict declarations. No reading is involved. The
+statement proved is the classical one: second countability is proved, not assumed, as DEC-49 ruled
+for the flat case.
+
+### 2. Quotients of HS-structures, and a closed null leaf
+
+**[l]** `lean-gx/GX/BBS/HSSuspension.lean` l.905–916 (`structure SingularHSStructure`), fields
+« sing : Set M », « atlas : Set (OpenPartialHomeomorph M (HS 2)) », « compatible : ∀ e ∈ atlas, ∀ e' ∈ atlas,
+    e.symm.trans e' ∈ gxGroupoid (Causal.Flat.lorentz 2) (HS 2) », « support_eq : support atlas = singᶜ ».
+
+**[l]** `lean-gx/GX/BBS/SingularAdS.lean` l.130–136: « sing : Set M », « atlas : Set (OpenPartialHomeomorph M X) »,
+« compatible : ∀ e ∈ atlas, ∀ e' ∈ atlas, e.symm.trans e' ∈ gxGroupoid G X », « support_eq : support atlas = singᶜ ».
+
+**[l]** `lean-gx/GX/BBS/HSIsotropicOrient.lean` l.72–74: « No surface where (iv) fires is built: a Misner-type quotient with a closed null
+  leaf needs a quotient HS-structure by a boost, not at hand in the library. »
+
+**[t]** l.2044: « By assumption, $T$ contains no CCC. Hence, according to Poincar\'e-Bendixson Theorem: »
+
+**[r]** *The bridge.* The two structures agree field for field when `G = lorentz 2` and
+`X = HS 2`. Their `IsIso` have the same text (HSSuspension l.923–927, SingularAdS l.154–158).
+So `toChart` and `ofChart` are `⟨A.sing, A.atlas, A.compatible, A.support_eq⟩` both ways. Every
+construction of the chart-structure layer then applies to HS-surfaces with no new definition:
+`KStructureQuotient`'s quotient, `KStructureGlue`, `KStructureFamilyGlue` and `restrictOpens`.
+
+*The instance.* Let `B_ζ` be the boost of `SO₀(1,2)` in the plane of `e₀, e₁`. It fixes `e₂` and
+multiplies one null coordinate `v` by `e^ζ`. Let `Ω = {σ ∈ dS² : v(dsHat σ) > 0}`. `dsHat`
+commutes with `B_ζ`, which preserves `Q`. So `Ω` is open and invariant, and `log v ∘ dsHat` is
+equivariant with the translation by `ζ`. Hence `ℤ` acts on `Ω` freely and properly
+discontinuously, and the quotient is a regular Hausdorff HS-surface. The points
+`σ_s = (s/2, s/2, 1)`, `s > 0`, have `Q = 1` (space-like, in de Sitter). They lie on the null line
+through `σ_1` in the direction `(1, 1, 0)`, which is null and orthogonal to every `σ_s`. They have
+`v = s`. `B_ζ σ_s = σ_{e^ζ s}`. So the half-leaf closes into a circle in the quotient, and
+`r ↦ [σ_{e^{ζr}}]` is 1-periodic, non-constant and future causal: a CCC. The isotropic leaf
+through `σ_1` in `Ω` is exactly this half-leaf, because its continuation reaches `v = 0` at the
+fixed point `[(0,0,1)] ∉ Ω`. Hence the oriented leaf relation has `x ≤ y ≤ x` with `x ≠ y`, and
+`hasCCC_of_isoFutArc_cycle` fires. The signs depend on the library's signature and on which null
+direction is future, and the closer fixes them against `Causal.Flat.minkQ` and `isoDir`. Nothing
+printed is asserted or refuted. This is the surface analogue of the Misner identification of
+l.1349–1361.
+
+### 3. Totality of the leaf order under Hausdorffness
+
+**[l]** `lean-gx/GX/BBS/HSIsotropicOrient.lean` l.63–66: « * **(b) Not proved: totality on a general leaf.** Two points of one leaf of `A` are joined by a
+  zigzag of future arcs; comparing them needs that two future arcs leaving one point are nested
+  (forward uniqueness of the leaf), which uses Hausdorff separation of `M` (a
+  `SingularHSStructure` does not carry it) and a continuation argument across charts. »
+
+**[t]** l.2041: « Let $c: \R \to L$ be a parametrization of a leaf $L$ of $\cF_i$, increasing with respect to the time orientation. »
+
+**[r]** *Fork.* Let two future arcs leave `x`, with images `I₁` and `I₂`. Let `K ⊆ I₁` be the set of
+points `w` such that the part of `I₁` from `x` to `w` lies in `I₂`. Then:
+
+- `K` contains `x`.
+- `K` is closed in `I₁`: `I₂` is compact, so it is closed in the Hausdorff `M`. This is the only
+  use of `T2Space`.
+- `K` is open in `I₁`. At `w ∈ K` that is not the end of `I₂`, both arcs read in one chart near
+  `w`. A chart change is locally an element of `SO₀(1,2)`, which maps ε-leaves to ε-leaves and
+  preserves `DSLe`. So both arcs continue from `w` along the same future half of `isoLeaf ε (e w)`.
+
+If `I₂`'s end `z` is reached, the rest of `I₁` is a future arc from `z`. Otherwise `I₁ ⊆ I₂`, and
+the rest of `I₂` is a future arc from `y`. *Join* is the same argument in reverse. A zigzag is then
+straightened by strong induction on its length, with the four cases `a ≤ b ≤ c`, `a ≤ b ≥ c`,
+`a ≥ b ≤ c` and `a ≥ b ≥ c`. On a non-Hausdorff surface a leaf can branch: take two copies of an
+open set of `HS²` glued off a closed half-leaf. So the hypothesis is needed. That example is
+optional in the target.
+
+### 4. The singular lines of § 3.7: one wedge construction
+
+**[t]** l.1228–1229: « Clearly, these singular lines are space-like singularities, isometric to the singularities associated to
+a space-like $(\Gamma_p, \ell(p))$-circle $L$ of degree two. »
+
+**[t]** l.1353–1355: « Glue its two boundary components
+$S_1$, $S_2$ by an AdS-isometry fixing $c$ pointwise. The reader will easily convince himself that the resulting spacetime
+contains a space-like line of degree $0$, \textit{i.e.} what we have called a Misner singular line. »
+
+**[l]** `lean-gx/GX/BBS/AdSTachyonGlue.lean` l.64–65: « * **(a) Not here**: the singular lines `c`, `c₊` and a chart of the tachyon spacetime at a point of
+  them (roadmap: not asked); a `Causality` on the glued space. »
+
+**[r]** The tachyon (`D` side, degree 2), ℬ (`W` side) and the Misner spacetime of l.1349–1355 (the
+side between `S₁` and `S₂`, degree 0) are one construction. Take a space-like geodesic `c̃`, two
+half-planes bounded by it, a closed region they bound, and an isometry `γ` fixing `c̃` pointwise
+with `γ P₁ = P₂`. Glue `P₁` to `P₂` by `γ` and keep `c̃`. `AdSTachyonGlue` does this off `c̃`, for
+any region `Z` (`AdSTachyonData`). What is missing:
+
+1. The completed space: the picture extended to `c̃ ⊆ Z̄`, with its Hausdorffness at the line.
+   `γ` fixes the line, so a neighbourhood of `q ∈ c̃` is a wedge with its faces identified. This
+   piece is routine.
+2. The link at `q`: the circle of directions at `q` in the region, with the two face-directions
+   identified by `dγ_q`. As an HS-circle this should be `exists_tachyon_wedge`'s data for the
+   tachyon.
+3. The chart: a vertex neighbourhood of `e(𝔢(L))` isomorphic to the glued wedge neighbourhood of
+   `q`, compatibly with `γ`. It needs the exponential at `q` from directions to points, matched
+   with the κ-suspension's cone charts. No route is written.
+
+So T-bbs-ads-wedge-chart stays planned, to be split into (1)–(3) when (3) has a route.
+
+### 5. What remains, with its blockers
+
+- `bbsprop:extension1` unconditional for DEC-279's class: (i) and (ii) of § 1 (ready), then
+  T-bbs-s6-line-inextensible (no written global route), T-bbs-s6-geroch-lines,
+  T-bbs-s6-countable-cofinality.
+- `bbsprop:extension2` and `bbsrem:uniqueness_maximal_globally_hyperbolic`: the maximal common
+  sub-extension and its Hausdorffness argument (l.2708–2750), unchanged since N27.
+- `bbscor:splitting`, `bbsprop:ghtime`: T-bbs-s6-cauchy on T-bbs-s6-stable, unchanged.
+- The § 3.7 lines: § 4, no chart route.
+- `bbscor:Lclosed`: totality (§ 3, route written), then Poincaré–Bendixson (DEC-215, a named cited
+  input).
+- OQ-175 is left to the author.
+
+### 6. What would settle this entry
+
+- § 1 (i): `ExtensionChain.lean` compiled with the chain union and the equivalence. A chain whose
+  morphisms are not coherent would refute the use of `mor_unique`.
+- § 1 (ii): `GerochRegular.lean` compiled. A connected Hausdorff regular AdS structure that is not
+  second countable would refute the route, and it would contradict the core theorem through the
+  lift.
+- § 1 (iii): the global line development at κ = −1, or a component of `A.sing` in a particle
+  structure that is not the range of an inextensible causal curve.
+- § 2: `HSQuotient.lean` compiled with the CCC of the quotient; or an obstruction to proper
+  discontinuity on `Ω`, which would refute the instance, not the bridge.
+- § 3: `HSIsotropicTotal.lean` compiled; or two future arcs from one point of a Hausdorff surface
+  whose images are not nested.
+- § 4: a written chart route at a point of `c̃`.

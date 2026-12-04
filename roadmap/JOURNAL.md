@@ -1945,3 +1945,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - wall time: 16:00–16:50; agents in parallel: 3
 - next: the planner (CountableCofinality, a chart at a singular line of a glued space, the HS quotient for a Misner instance)
 - correction (16:58): the wave's status commit d67c1eed went out with a new papers-check red (bbs ledger: GX.SingularChartStructure.seqStructure_isCauchySurfaceFor curated under the wrong namespace; it lives in ExtensionFor); the wave script ran the gate but did not stop on a new red. Fixed in the next commit; papers-check back to only the known restate red.
+
+## 2026-12-04 17:05 · plan (BBS, twenty-third)
+- planner: a route to CountableCofinality (not from the paper): chain union as a family gluing, CountableCofinality ⟺ chain unions second countable, Geroch for the regular part through the developing map into ũAdS₃ (lean-causal's DEC-49 core), countably many singular lines through the Cauchy surface; the one missing piece is the global development of a singular line (each component of sing the range of an inextensible causal curve)
+- ready: T-bbs-s6-extension-chain (the inverse limit of any chain; CountableCofinality ⟺ chain unions second countable), T-bbs-s6-geroch-regular (a connected Hausdorff regular κ = −1 structure is second countable), T-bbs-hs-quotient-misner (HS quotients through the (G, X) quotient; a Misner-type quotient of dS² with a closed null leaf where hasCCC_of_isoFutArc_cycle fires)
+- planned: T-bbs-ds-isotropic-total, T-bbs-s6-line-inextensible, T-bbs-s6-geroch-lines, T-bbs-s6-countable-cofinality, T-bbs-ads-wedge-chart; NOTES N30
+- delegated ruling DEC-281: the HS quotient of record is the (G, X) quotient through the field-for-field identification
+- curation: extension1 and proof_above_sketchy_example blockers re-pointed
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-extension-chain, T-bbs-s6-geroch-regular, T-bbs-hs-quotient-misner
