@@ -1,0 +1,96 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-line-time",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/LineStaticCausal.lean",
+  "scaffold/GXScaffold/Lorentz/LineStaticCausalLine.lean"
+ ],
+ "builds": true,
+ "sorry_count": 1,
+ "axioms": "standard only (propext, Classical.choice, Quot.sound) for every declaration of LineStaticCausal.lean; sorryAx beneath LineStaticCausalLine's exists_isoNear_line, chartIso_lineStaticChart, exists_lineStaticChartIso, lineStaticTime",
+ "labels": [],
+ "status": "partial",
+ "decls": {
+  "regular_part_no_sorry": [
+   "GX.GammaLinkCircle.DevData.PushAngle.chartIso_lineStaticChart_reg",
+   "GX.GammaLinkCircle.DevData.PushAngle.isIso_regChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_isoNear_reg",
+   "GX.GammaLinkCircle.DevData.PushAngle.lineStaticTime_reg",
+   "GX.GammaLinkCircle.DevData.PushAngle.pushGr_M_static",
+   "GX.GammaLinkCircle.DevData.PushAngle.lineStaticChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_lineStatic_radius'",
+   "GX.GammaLinkCircle.DevData.exists_lineStaticCausal_instance",
+   "GX.GammaLinkCircle.DevData.PushAngle.lineVal_eq_kLin",
+   "GX.GammaLinkCircle.DevData.PushAngle.kle_lineVal_iff_static"
+  ],
+  "whole_ball_on_one_sorry": [
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_lineStaticChartIso",
+   "GX.GammaLinkCircle.DevData.PushAngle.chartIso_lineStaticChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.lineStaticTime",
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_isoNear_line"
+  ]
+ },
+ "sorries": [
+  {
+   "decl": "GX.GammaLinkCircle.DevData.PushAngle.exists_isoNear_line",
+   "file": "scaffold/GXScaffold/Lorentz/LineStaticCausalLine.lean",
+   "obstruction": "local agreement of the static chart with the Causality of record near a point of the line. A curve of record through a line point is read in some other local model e(𝔢(L')) through an isomorphism (SingularChartStructure.IsCurve), with the developed line lineVal and no clause on two regular parameters near the line parameter. Needed: (i) that clause carried into this model (germ_independence_all, not packaged for curves); (ii) KLe(-1)(lineVal θ, dev z) ⟺ d(apex, x) ≤ t − θ in static coordinates: PROVED in the frame (kle_lineVal_iff_static, both orders); what remains is the same for the other chart values g · dev z, g ∈ Γ_p, i.e. that Γ_p fixes lineVal; (iii) for two regular parameters near a line parameter, a split at the line parameters and the regular result; (iv) conversely, a 1-Lipschitz graph through the apex as one curve of record of this model, its regular clause read through isIso_regChart."
+  }
+ ],
+ "instance": "GX.GammaLinkCircle.DevData.exists_lineStaticCausal_instance: the elliptic circle of cone angle π (exists_elliptic_pi), its angle data, ε₀ from exists_lineStatic_radius, the Causality of record adsTimelikeCausality (HasTimelikeLines from Q(p) < 0, isIso_refl), the ChartIso of the static chart restricted to the regular part, and the regular point A.pt (0, δ/2, 0) of the ball. The only new instance hypothesis, [Fact (0 < C.coneAngle)], is A.fact_coneAngle_pos for every angle data.",
+ "hypotheses": [
+  {
+   "target": "the Causality of record of e(𝔢(L))",
+   "here": "carried",
+   "note": "every C' with C'.toPrecausality = (Δ.liftedSusp.kSuspStructure (-1)).precausality"
+  },
+  {
+   "target": "onto staticCausality (SphHemiCone α), α the cone angle",
+   "here": "carried",
+   "note": "[Fact (0 < C.coneAngle)], discharged by A.fact_coneAngle_pos (instance term)"
+  },
+  {
+   "target": "line point of proper time θ to (θ, apex)",
+   "here": "strengthened (fewer hypotheses)",
+   "note": "the clause cos θ ≥ 0 of LineStaticChart is removed by shrinking ε₀ so that ε₀·√(−Q(p)) ≤ 2 (exists_lineStatic_radius', cos_lineTheta_nonneg), as the last audit suggested"
+  }
+ ],
+ "findings": [
+  "N38 § 5's route for the regular points through exists_isIso_adsCover does not give a static map: its lift to ũAdS₃ is the chart value followed by an arbitrary local section of π, an AdS isometry which does not preserve the static coordinates. The file uses instead an explicit isomorphism regChart (the static chart, a sector map H_α → H_{2π}, H_{2π} ≅ AdSHemi 2, adsStaticHomeo⁻¹), proved an isomorphism of singular AdS structures by the identity pushGr(M(sin t / cos σ, tan σ, φ)) = diag(1, F) π(t, tan σ e^{iφ}) (pushGr_M_static). This is a fault of the plan's route, not of any statement.",
+  "N38 § 5 says the line points go through TimelikeCausality. TimelikeCausality gives openness of I^± at line points, not a comparison with static curves; the line-point comparison needs the four steps listed under sorries (in the proof route, not the statement).",
+  "The sector map of H_α onto H_β is an isometry for half-angles δ ≤ α/4, β/4 (dist_sectorMap); no bound by π is needed because angDist saturates at π on both sides."
+ ],
+ "questions": [
+  "Which Causality is 'of record' near the vertex: the target names none. Reading taken: every Causality C' with C'.toPrecausality equal to the precausality of record of Δ.liftedSusp.kSuspStructure (-1) (adsTimelikeCausality is one; the ChartIso holds for all of them at once).",
+  "Whether the causal half should be stated on the whole ball or may be split. Reading taken: the target's statement is the whole-ball exists_lineStaticChartIso (on one sorry, file LineStaticCausalLine); the sorry-free regular-part ChartIso is in a separate file so that it can graduate."
+ ],
+ "extra_decls": [
+  "GX.chartIso_prod_of_dist_eq",
+  "GX.staticCurve_map",
+  "GX.staticTime_of_chartIso",
+  "GX.SphHemiCone.sectorPH",
+  "GX.SphHemiCone.sectorMap",
+  "GX.SphHemiCone.dist_sectorMap",
+  "GX.SphHemiCone.sector",
+  "GX.SphHemiCone.isOpen_sector",
+  "GX.SphHemiCone.dirOf",
+  "GX.SphHemiCone.continuousAt_dirOf",
+  "GX.SphHemiCone.mk_rad_dirOf",
+  "GX.SphHemiConePoint.eq_of_dist_eq_zero_of_σ_pos",
+  "GX.angRep",
+  "GX.continuousAt_angRep",
+  "GX.polarVec",
+  "GX.singLine_r_coe",
+  "GX.cos_lineTheta_nonneg",
+  "GX.kle_adsCoverMap_axis_iff",
+  "GX.kle_adsCoverMap_to_axis_iff"
+ ],
+ "kb_proposals": [
+  "To compare a chart of e(𝔢(L)) with ũAdS₃ statically, build the isomorphism explicitly (GX.GammaLinkCircle.DevData.PushAngle.isIso_regChart: eventually_kChart_lift on the subtype of the source, pushGr_M_static, the pullback atlas of adsCover); exists_isIso_adsCover's lift is not static.",
+  "GX.E0.chartIso_of_isoNear, GX.E0.IsoNear.congr, GX.E0.chartIso_trans (GX/BTZ/Causality.lean, namespace GX.E0 despite being model-free) reduce a Causal.ChartIso to local agreement near each point of the source.",
+  "GX.chartIso_prod_of_dist_eq: (t, x) ↦ (t, f x) is a ChartIso of static spacetimes for every distance-preserving open partial homeomorphism f; combine with GX.SphHemiCone.sectorPH (sectors of H_α and H_β, isometric for δ ≤ α/4, β/4) and sphHemiConeTwoPiIso.",
+  "A direction on SphHemiCone off the apex is GX.SphHemiCone.dirOf (continuous off the apex) and a continuous branch of the angle is GX.angRep (AddCircle.equivIco at −p/2); when a ContinuousAt.comp fails to unify through angRep, give g and f explicitly to ContinuousAt.comp_of_eq.",
+  "A sorry-free part of a target can graduate if it is split into its own file: the whole statement imports it and carries the sorry."
+ ],
+ "notes": "LineStaticCausal.lean passes lake env lean -DwarningAsError=true (0 sorry, no linter option); LineStaticCausalLine.lean imports it and carries the one sorry. Import lines added to scaffold/GXScaffold.lean after GermExtLine. Name clash check: import GX together with both modules, and lake env lean scaffold/GXScaffold.lean, both clean. causal_import_gate ok. Imports are strict GX modules only (GX.Lorentz.LineStaticChart, GX.Lorentz.ConeSliceRegular, GX.BTZ.Causality). The first step of the line points, the KLe/static comparison in the frame, is proved in LineStaticCausal.lean (kle_lineVal_iff_static, lineVal_eq_kLin, kle_adsCoverMap_axis_iff, kle_adsCoverMap_to_axis_iff)."
+}
