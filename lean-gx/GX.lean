@@ -190,6 +190,9 @@ import GX.BBS.HSIsotropicFoliation
 import GX.BBS.ExtensionSeq
 import GX.BBS.AdSTachyonGlue
 import GX.BBS.HSIsotropicOrient
+import GX.BBS.GerochRegular
+import GX.BBS.ExtensionChain
+import GX.BBS.HSQuotient
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

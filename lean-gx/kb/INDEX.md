@@ -577,3 +577,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0572](entries/0572-gx-rel-of-local-icc-turns-a-local-rule-o.md) | pattern | GX.rel_of_local_Icc turns a local rule on increasing parameters of [a, b] into a relation  |
 | [0573](entries/0573-future-causal-paths-futpathrel.md) | pattern | Future causal paths (FutPathRel |
 | [0574](entries/0574-the-leaf-curve-isocurve-e-s-of-hs2-has-a.md) | pattern | The leaf curve isoCurve e s of HS2 has an explicit continuous inverse isoParam s (sqrt(Q s |
+| [0575](entries/0575-isanalyticaction-kgroup-2-kmodel-2-is-no.md) | pattern | IsAnalyticAction (kGroup κ 2) (kModel κ 2) is now an instance for every κ (GX.isAnalyticAc |
+| [0576](entries/0576-geroch-for-g-x-manifolds-whose-model-x-i.md) | pattern | Geroch for (G, X)-manifolds whose model X is covered by a separable real normed space |
+| [0577](entries/0577-a-space-charted-over-x-is-charted-over-e.md) | pattern | A space charted over X is charted over E whenever there is a surjective local homeomorphis |
+| [0578](entries/0578-to-declare-a-closed-set-singular-in-a-si.md) | pattern | To declare a closed set singular in a SingularChartStructure, use GX.SingularChartStructur |
+| [0579](entries/0579-a-chain-of-extensions-is-a-directed-syst.md) | pattern | A chain of extensions is a directed system through GX.SingularChartStructure.ExtensionFor |
+| [0580](entries/0580-countablecofinality-is-countablecofinali.md) | pattern | CountableCofinality is countableCofinality_iff_secondCountable |
+| [0581](entries/0581-singularhsstructure-and-singularchartstr.md) | pattern | SingularHSStructure and SingularChartStructure (lorentz 2) (HS 2) are interchangeable by r |
+| [0582](entries/0582-to-descend-future-causal-curves-or-orien.md) | pattern | To descend future causal curves or oriented leaf chains along a quotient map, use IsFuture |
+| [0583](entries/0583-a-action-whose-parameter-is-not-in-the-c.md) | pattern | A ℤ-action whose parameter is not in the carrier type (here B_ζ^n on Ω) is set up on a typ |
+| [0584](entries/0584-hasccc-of-isofutarc-cycle-asks-a-single.md) | pattern | hasCCC_of_isoFutArc_cycle asks a single non-constant step; from a TransGen chain x →+ y wi |
