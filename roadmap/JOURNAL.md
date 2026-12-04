@@ -1865,3 +1865,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling; curation: three blockers re-pointed (open_domain_intersection_future, extension2, classising)
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-ads-btz-quotient, T-bbs-kstructure-glue, T-bbs-classising-assembly
+
+## 2026-12-04 14:45 · wave of 3 · T-bbs-ads-btz-quotient, T-bbs-kstructure-glue, T-bbs-classising-assembly
+- T-bbs-ads-btz-quotient: the static BTZ quotient E/⟨γ₀⟩ as a Hausdorff singular AdS structure; the action read as the unique lift of γ₀ (audit: the only sensible reading); audit minor (fixed)
+- T-bbs-kstructure-glue: gluing singular structures along open embeddings with Sbierski's Hausdorff criterion; ũAdS₃ instances both ways; audit minor (fixed)
+- T-bbs-classising-assembly: bbsprop:classising's causal half in an arbitrary M at singular-line points; row still partial (vertex half, link half); audit clean
+- lean-gx: 181 strict files; blockers naming the three targets swept before closure
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: b4ec7588 0c264611 8c8be112 1e8fb7e5 (ledgers)
+- wall time: 13:55–14:45; agents in parallel: 3
+- next: the planner (T-bbs-ds-isotropic is fully specified; T-bbs-s6-extension on the gluing; T-bbs-ads-btz-lines' fundamental domain)
