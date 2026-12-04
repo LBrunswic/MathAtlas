@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-ads-btz-quotient",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:open_domain_intersection_future",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Research target, no label of its own (REPORT labels = []). The label appears unmarked in the module docstring, which is correct: its fundamental-domain clause (W-bar minus P1), the isometry with the regular part of B and the homeomorphism type (l.1385-1386) are not built and are disclosed in SCOPE (a), (b). What is proved for the E/<gamma0> clause holds without added hypotheses beyond zeta != 0. (1) gamma0 = adsBTZGamma zeta = kLinGroup (HS.boost 1 zeta) = diag(1, B_zeta). adsBTZGamma_fixes_geod fixes adsCover (adsGeodPt b) for every b, and adsGeodPt is the geodesic of record (adsInstLift_eq_range : adsInstLift = range adsGeodPt, AdSDomainGeodesic l.104; DEC-275 (b)). adsBTZGamma_ne_one holds for zeta != 0. Hyperbolicity is lean-causal's Causal.Flat.IsHyperbolic of the block B_zeta on Minkowski 2 (stdBoost_isHyperbolic). lean-causal has no predicate for elements of kGroup (-1) 2, so this is the only available transfer (see the minor finding). The reading 'gamma0 = every boost of span(t, y2) with zeta != 0' is the roadmap's no-reading choice and is disclosed with a warning sign in the checklist. Other O(1,1)-type stabiliser elements of c (for example -id on span(t, y2) composed with a boost) do not preserve {|y2| < t} and could not glue P1 to P2 inside E, so nothing the paper uses is lost. (2) injOn_adsCover_adsGeodDomain, image_adsCover_adsGeodDomain (= {|y2| < t}, both inclusions) and adsBTZGamma_mapsTo, stated for every zeta and hence also for gamma0^-1, so the set is invariant. (3) adsBTZMap zeta = adsLiftE o gamma0 o pi. eq_adsBTZMap_of_adsCover_eq gives pointwise uniqueness: any point of E over gamma0 pi w is adsBTZMap zeta w, which is stronger than uniqueness among continuous lifts. The action n . w = adsBTZMap (n zeta) w agrees with the n-th iterate by adsBTZMap_add. Judgement on the closer's reading: (pi|_E)^-1 o gamma0^n o pi is the only sensible one. The lifts of gamma0 to the universal cover differ by deck transformations, E sits in the strip 0 < theta < pi on which pi is injective, so exactly one lift maps E into E, and it is also the lift fixing c-tilde pointwise (the paper's 'fixing every point in c'). (4) isQuotientAction_adsBTZ supplies all three fields of KStructureQuotient.IsQuotientAction (isIso for every gamma^n through the maximal atlas, disc with U = {|phi - phi(x)| < |zeta|/2}, free). isProperlyDiscontinuous_adsBTZ supplies both fields of GX.Singular.Quotient.IsProperlyDiscontinuous, separation through the continuous orbit invariants (x0, y1, exp(2 pi i phi/zeta)) in R x R x Circle. The invariant map was checked to be continuous, orbit-constant and orbit-separating. (5) adsBTZ hzeta : SingularKStructure (-1) (Orbits (Multiplicative Z) (AdSBTZDomain zeta)) is the KStructureQuotient construction. sing = empty (adsBTZ_sing), T2 (t2Space_adsBTZ), and orbitMk is a local isomorphism at every x (exists_isIso_adsBTZ). (6) The instance is non-vacuous. It was probed at zeta = 1: the orbit space is nonempty, gamma0 moves adsCover (adsBTZBase 1).pt in the quadric (derived from adsBTZ_instance by injectivity), and B_1 is IsHyperbolic. adsGeodDomain_instance.2.2.2.2.1 is indeed mk (pi/2) 0 in adsGeodDomain. adsBTZ_printed bundles all of it faithfully."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSBTZQuotient.lean`: exit 0, no set_option in the file, imports only strict GX modules. `taskset -c 0-11 lake build GXScaffold` (pgrep first, no other build running): Build completed successfully (8850 jobs); the only sorry warnings are pre-existing ones in other scaffold modules. The one textual 'sorry' in the file is the docstring phrase '0 `sorry`'. #print axioms on adsBTZ_printed, adsBTZ_instance, isQuotientAction_adsBTZ, isProperlyDiscontinuous_adsBTZ, adsBTZ, t2Space_adsBTZ, exists_isIso_adsBTZ, eq_adsBTZMap_of_adsCover_eq and image_adsCover_adsGeodDomain gives [propext, Classical.choice, Quot.sound]. Diamond probe: inferInstance : MulAction (Multiplicative Z) (AdSCover 2) is rfl-equal to adsDeckMulAction with this module imported, and the instance on AdSBTZDomain 1 is rfl-equal to adsBTZAction 1. AdSBTZDomain is a plain def over the subtype of adsGeodOpens, so it cannot meet the deck action. The probe was written under the campaign directory and deleted. DEC-33 gate: scripts/causal_import_gate.py prints 'causal_import_gate: ok (DEC-33)'. Names: no top-level GX name in the file clashes with GX/ or scaffold/ (the bare-name hits are in the GX.AdSBTZDomain namespace: mk, pt, ext, pt_mem, continuous_pt, continuous_mk). No declaration starts with not_. Scope: git status shows only scaffold/GXScaffold/BBS/AdSBTZQuotient.lean (new), the campaign directory and one appended import line in scaffold/GXScaffold.lean (the other two added lines are the concurrent closers'). The other modified paths (papers/*/certificate/restat*, roadmap/roadmap.toml) predate this session's snapshot and belong to the loop, not to this closer."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/AdSBTZQuotient.lean:28, :56, :643-646",
+      "what": "The phrases 'hyperbolic for zeta != 0 (GX.adsBTZGamma_isHyperbolic)' (main declarations) and 'it is hyperbolic' (checklist) speak of gamma0 in G_-1. The theorem proves Causal.Flat.IsHyperbolic of the block B_zeta = HS.boost 1 zeta on Minkowski 2, not of gamma0 = diag(1, B_zeta) in kGroup (-1) 2. lean-causal has no hyperbolicity predicate on G_-1, so this is the natural transfer and the theorem's own docstring ('B_zeta is hyperbolic') is accurate. Only the summary wording overstates it.",
+      "fix": "In the main-declarations bullet and the checklist row, write 'its block B_zeta is hyperbolic in lean-causal's sense (Causal.Flat.IsHyperbolic on R^{1,2}); gamma0 = diag(1, B_zeta)'."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/AdSBTZQuotient.lean:460",
+      "what": "GX.pt_smul is a generic top-level name in namespace GX, although it concerns AdSBTZDomain. It does not clash today (grep of GX/ and scaffold/), but at graduation it invites a future clash and reads ambiguously. Its siblings (pt_mem, pt_mk, continuous_pt) are namespaced under GX.AdSBTZDomain.",
+      "fix": "Rename to GX.AdSBTZDomain.pt_smul (or GX.adsBTZ_pt_smul) before graduating, and update the REPORT decls list."
+    }
+  ]
+}
