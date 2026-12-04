@@ -1,0 +1,120 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-bordgh",
+ "files": [
+  "scaffold/GXScaffold/BBS/BordGH.lean",
+  "scaffold/GXScaffold.lean (one import line added)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "bbscor:bordgh",
+   "tex_lines": [
+    2635,
+    2647
+   ],
+   "status": "closed",
+   "marked": true,
+   "reading": "DEC-276 (a), (b), with DEC-274 (a) for the causal convexity it uses",
+   "decls": [
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.range_eq_Iminus_inter_Iplus",
+    "GX.bordPlus",
+    "GX.bordMinus"
+   ],
+   "hypotheses": [
+    {
+     "paper": "i : M -> M' a Cauchy embedding",
+     "here": "carried",
+     "note": "A.IsCauchyEmbeddingFor B C D i S (DEC-273 (b))"
+    },
+    {
+     "paper": "M' a singular AdS spacetime",
+     "here": "weakened",
+     "note": "every kappa, every singular kappa-structure (DEC-214)"
+    },
+    {
+     "paper": "M' Hausdorff, second countable, D causal (implicit)",
+     "here": "strengthened",
+     "note": "DEC-274 (a), the hypotheses of bbslem:causalconvex, whose convexity the proof invokes"
+    },
+    {
+     "paper": "push-up (implicit)",
+     "here": "strengthened",
+     "note": "DEC-276 (a): D.LocallyPushUp; used only by the covering frontier ⊆ S+ ∪ S-"
+    },
+    {
+     "paper": "chronal neighbours at i(S) (implicit)",
+     "here": "strengthened",
+     "note": "DEC-276 (a): i '' S ⊆ D.Zminus ∩ D.Zplus; used only by the covering"
+    },
+    {
+     "paper": "i(M) = past of S+ ∩ future of S-",
+     "here": "reading",
+     "note": "DEC-276 (b): three inclusions proved unconditionally (given the above); the equality under 'every point of i(M) has a chronological future and past leaving i(M)' (range_eq_Iminus_inter_Iplus, which needs neither push-up nor hZ)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2645 (in the proof, not the statement): the proof's claim « This is a general property of causally convex open subsets » fails: in Minkowski 2+1 the diamond I+(p) ∩ I-(q), p = (-1,0), q = (1,0), is open and causally convex, and the rim point (0, v), |v| = 1, is in its frontier but in neither S+ nor S- (GX.diamond_frontier_not_covered). The covering ∂i(M) = S+ ∪ S- uses the Cauchy surface i(S), push-up and chronal neighbours at i(S). For an open causally convex set in any Causality, disjointness, achronality, closedness given the covering and I-(S+) ∩ I+(S-) ⊆ U hold; the one-sided inclusions also assume causal arc-connectedness, and edgelessness assumes D is a Causality of record of a singular κ-structure.",
+    "l.2638–2639 with l.2642: the printed equality i(M) = I-(S+) ∩ I+(S-) is imprecise: with S+ or S- empty, which l.2642 allows, the right side is empty. The identity of the flat sheet is a Cauchy embedding (the only hypothesis of the printed corollary) with S+ = S- = ∅ and i(M) = M' ≠ ∅ (GX.sheet_id_range_ne_Iminus_inter_Iplus; degenerate, onto case, hence not named not_…). The reading DEC-276 (b) is proved in full.",
+    "l.2645–2646: the proof is a one-line assertion; the formal proof uses: causal convexity (bbslem:causalconvex) for disjointness, achronality, edgelessness and I-(S+) ∩ I+(S-) ⊆ i(M); the first exit of a chronal curve for i(M) ∩ I-(i(M)ᶜ) ⊆ I-(S+); the Cauchy split J+(i(S)) ∪ J-(i(S)) = M', chronal neighbours at i(S) and push-up for the covering; edgelessness is purely topological once V = I+(u) is taken as the neighbourhood (a continuous curve from inside to outside crosses the frontier, and the crossing point is in I+(u), hence in S+)."
+   ],
+   "questions": [
+    "Achronal is proved in both senses (FutPast's B.IsAchronal, no non-trivial time-like curve of record, DEC-257, and lean-causal's D.IsAchronal); edgeless in FutPast's B.IsEdgeless (DEC-257, past/future read as I∓_U). I took both as the paper's words; no further reading was needed.",
+    "« whose past (resp. future) intersects i(M) » (l.2645) is read with the chronological relation (D.lt ⊤), as N19 § 2 and DEC-276 (b) read « the past of »; the causal reading (J±) was not formalized. Not a new reading, recorded for the master."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.slab_bordgh_instance: the slab |t| < 1 of the flat sheet (slab_isCauchyEmbeddingFor) with T2Space 𝕄, SecondCountableTopology 𝕄, sheetCausality.IsCausal, sheetCausality.LocallyPushUp (minkowski_pushUp.locallyPushUp), Subtype.val '' slabSlice ⊆ Zminus ∩ Zplus (mem_Zminus_iff/mem_Zplus_iff with minkowski_causallyArcConnected, witnesses (t ∓ 1, x)), S+ and S- non-empty, and the printed equality range = I-(S+) ∩ I+(S-); GX.slab_bordPlus: S+ = {t = 1}; GX.slab_bordMinus: S- = {t = -1}; GX.frontier_range_slab: frontier = {t = 1} ∪ {t = -1}.",
+  "GX.sheet_id_range_ne_Iminus_inter_Iplus: the onto case, a Cauchy embedding with S± = ∅, where the printed equality fails (imprecise).",
+  "GX.diamond_frontier_not_covered: the diamond of N18 § 3, open and causally convex, a frontier point in neither S+ nor S-."
+ ],
+ "extra_decls": [
+  "GX.mem_bordPlus",
+  "GX.mem_bordMinus",
+  "GX.bordMinus_dual",
+  "GX.exists_mem_frontier_of_isPreconnected",
+  "GX.causallyConvexIn_dual_iff",
+  "GX.mem_of_lt_of_lt_closure",
+  "GX.disjoint_bordPlus_bordMinus",
+  "GX.isAchronal_bordPlus",
+  "GX.isAchronal_bordMinus",
+  "GX.Iminus_bordPlus_inter_Iplus_bordMinus_subset",
+  "GX.inter_Iminus_compl_subset",
+  "GX.inter_Iplus_compl_subset",
+  "GX.eq_Iminus_bordPlus_inter_Iplus_bordMinus",
+  "GX.frontier_subset_bordPlus_union_bordMinus",
+  "GX.isClosed_bordPlus",
+  "GX.isClosed_bordMinus",
+  "GX.isEdgeCond_of_frontier",
+  "GX.frontier_range_slab",
+  "GX.slab_bordPlus",
+  "GX.slab_bordMinus",
+  "GX.slab_bordgh_instance",
+  "GX.sheet_id_range_ne_Iminus_inter_Iplus",
+  "GX.diamond_frontier_not_covered",
+  "GX.SingularChartStructure.mem_of_mem_pastFor",
+  "GX.SingularChartStructure.mem_of_mem_futFor",
+  "GX.SingularChartStructure.lt_of_mem_pastFor",
+  "GX.SingularChartStructure.lt_of_mem_futFor",
+  "GX.SingularChartStructure.isAchronal_of_causality",
+  "GX.SingularChartStructure.isEdgeless_bordPlus",
+  "GX.SingularChartStructure.isEdgeless_bordMinus"
+ ],
+ "kb_proposals": [
+  "The two halves S± of the frontier of an open set are GX.bordPlus D U and GX.bordMinus D U := bordPlus D.dual U; for U open and causally convex they are disjoint, achronal and edgeless with no Cauchy hypothesis, and the covering frontier U ⊆ S+ ∪ S- is GX.frontier_subset_bordPlus_union_bordMinus (a Cauchy surface inside U, push-up, Z- ∩ Z+ on it).",
+  "Edgelessness of a frontier piece needs no time function: take V = I+(u) as the neighbourhood and use GX.isEdgeCond_of_frontier, whose crossing point comes from GX.exists_mem_frontier_of_isPreconnected (isClopen_preimage_val on the preconnected image of [0, 1]).",
+  "Global push-up of a chain Causality of a singular κ-structure from D.LocallyPushUp is (causallyArcConnected hDB).pushUp_of_locallyPushUp hpush; the Cauchy split at W = ⊤ is Causal.Causality.IsCauchySurface.cover_of_t1_secondCountable (Causal.IsCauchySurfaceOn.mem_Jplus_union_Jminus is not a reachable name from GX).",
+  "Σ is a reserved token in Lean 4 and cannot name a binder.",
+  "After rw [Subtype.range_coe] in a goal with several refine holes, a hole introduced by fun h => may still carry range Subtype.val; rewrite at h again before Causal.Flat.mem_timeSlab."
+ ],
+ "notes": "Sorry-free, standard axioms, passes lake env lean -DwarningAsError=true and lake build GXScaffold.BBS.BordGH (only that module rebuilt). Imports only the strict GX.BBS.RestrictOpen; ready to graduate to GX/BBS/BordGH.lean. No linter option set. Marked under DEC-276 (a), (b) and DEC-274 (a), stated in the module docstring."
+}

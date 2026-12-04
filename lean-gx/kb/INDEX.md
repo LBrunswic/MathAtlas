@@ -482,3 +482,15 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0477](entries/0477-the-distance-from-a-point-of-the-conform.md) | pattern | The distance from a point of the conformal hemisphere to a lifted space-like geodesic thro |
 | [0478](entries/0478-light-like-totally-geodesic-planes-of-x.md) | pattern | Light-like totally geodesic planes of X_-1 are kernels of kPolarBil at a null vector; IsKD |
 | [0479](entries/0479-euclideanspace-norm-single-and-euclidean.md) | pattern | EuclideanSpace.norm_single and EuclideanSpace.single_apply are deprecated at this pin |
+| [0480](entries/0480-every-singular-line-point-of-a-singular.md) | pattern | Every singular-line point of a singular kappa-structure (IsSingLinePointVia, any link type |
+| [0481](entries/0481-local-topological-properties-of-the-regu.md) | pattern | Local topological properties of the regular part move through an isomorphism of singular ( |
+| [0482](entries/0482-in-e-e-l-susp-ball-eps-minus-sing-is-sus.md) | pattern | In e(e(L)), Susp.ball eps minus sing is suspCone (BiSusp.poles L)ᶜ inter Susp.ball eps (GX |
+| [0483](entries/0483-the-polar-form-of-kmetric-kappa-is-gx-km.md) | pattern | The polar form of kMetric kappa is GX.kMetricBil kappa d (a LinearMap.BilinForm, with GX.k |
+| [0484](entries/0484-an-element-of-g-kappa-fixing-a-point-p-o.md) | pattern | An element of G_kappa fixing a point p of X_kappa and a hyperplane of T_p X_kappa is 1 (GX |
+| [0485](entries/0485-two-isometric-embeddings-of-singular-kap.md) | pattern | Two isometric embeddings of singular kappa-structures agreeing on an IsSpacelikeC1 set agr |
+| [0486](entries/0486-to-show-det-g-1-forces-g-id-when-g-id-u.md) | pattern | To show det g = 1 forces g = id when g = id + u ⊗ psi, write (g  |
+| [0487](entries/0487-the-two-halves-s-of-the-frontier-of-an-o.md) | pattern | The two halves S± of the frontier of an open set are GX.bordPlus D U and GX.bordMinus D U  |
+| [0488](entries/0488-edgelessness-of-a-frontier-piece-needs-n.md) | pattern | Edgelessness of a frontier piece needs no time function |
+| [0489](entries/0489-global-push-up-of-a-chain-causality-of-a.md) | pattern | Global push-up of a chain Causality of a singular κ-structure from D.LocallyPushUp is (cau |
+| [0490](entries/0490-is-a-reserved-token-in-lean-4-and-cannot.md) | pattern | Σ is a reserved token in Lean 4 and cannot name a binder |
+| [0491](entries/0491-after-rw-subtype-range-coe-in-a-goal-wit.md) | pattern | After rw [Subtype.range_coe] in a goal with several refine holes, a hole introduced by fun |
