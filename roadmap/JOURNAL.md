@@ -1944,3 +1944,4 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 7987e4f2 d33604ad 1f77bb11 8b09f7cd (ledgers)
 - wall time: 16:00–16:50; agents in parallel: 3
 - next: the planner (CountableCofinality, a chart at a singular line of a glued space, the HS quotient for a Misner instance)
+- correction (16:58): the wave's status commit d67c1eed went out with a new papers-check red (bbs ledger: GX.SingularChartStructure.seqStructure_isCauchySurfaceFor curated under the wrong namespace; it lives in ExtensionFor); the wave script ran the gate but did not stop on a new red. Fixed in the next commit; papers-check back to only the known restate red.
