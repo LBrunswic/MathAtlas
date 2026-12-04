@@ -4043,3 +4043,196 @@ component count.
   uniqueness for regular κ = −1 structures, or a strictly increasing chain of extensions of
   uncountable cofinality (which would refute `CountableCofinality` for that class).
 - § 4: `AdSBTZOtherComponent.lean` compiled, the connectedness included.
+
+## N29 (2026-12-04) — after `ExtensionSeqUnion`, `AdSBTZOtherComponent` and `HSIsotropicFoliation`: the sequence bound closes under DEC-279 with no change to `ExtensionZorn`; the regular part of the tachyon spacetime as a pair gluing of `D` with a rapidity strip; the time orientation of the isotropic leaves, and why a closed oriented leaf is a CCC
+
+*The planner's entry, for roadmap targets T-bbs-s6-extension-seq (made ready, refined),
+T-bbs-ads-tachyon-regular (new, ready), T-bbs-ds-isotropic-orient (new, ready), and
+T-bbs-ads-btz-lines (refined). **[l]** is a verbatim quote of a strict declaration or docstring of
+lean-gx or lean-causal at the hub's `HEAD` (dac42e60), with its file and line. **[t]** is a
+verbatim quote of `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning,
+checked against the declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** The Cauchy clause of the union of a sequence and `SeqBound` for DEC-279's class have a
+  route made of existing lemmas. `ExtensionZorn` needs no change: its class is already a
+  parameter `P` with `P ⊆ extensionTargets` as a hypothesis, and DEC-279's class satisfies it by
+  `And.left` **[r]**.
+- **§ 2.** The tachyon gluing of l.1222–1223 has a route for its regular part. Glue `D` to an open
+  rapidity strip around `P₁` along the identity below `P₁` and `γ₀` above it. The two singular
+  lines `c`, `c₊` are not built **[r]**.
+- **§ 3.** The time orientation of the isotropic leaves (l.2041) is the causal order `DSLe` of
+  `dS²` read in charts, because a leaf is a null geodesic. A chain of future-oriented arcs that
+  returns to its start is a closed causal curve, so in a surface without CCC (l.2044) the
+  oriented leaf relation is antisymmetric **[r]**.
+
+### 1. The sequence bound under DEC-279
+
+**[l]** `lean-causal/Causal/MaximalZorn.lean` l.93–96 (quoted in N28 § 2):
+« theorem isCauchySurfaceOn_sSup_of_directedOn [T2Space M] {𝒰 : Set (Opens M)}
+    (h𝒰 : DirectedOn (· ≤ ·) 𝒰)
+    (hanti : ∀ ⦃x y : M⦄, C.le (sSup 𝒰) x y → C.le (sSup 𝒰) y x → x = y)
+    (hU : ∀ U ∈ 𝒰, C.IsCauchySurfaceOn U S) : C.IsCauchySurfaceOn (sSup 𝒰) S := by »
+
+**[l]** `lean-causal/Causal/Properties.lean` l.95: « def IsCausal : Prop := ∀ ⦃x y : M⦄, C.le ⊤ x y → C.le ⊤ y x → x = y »
+
+**[l]** `lean-causal/Causal/CauchyExtension.lean` l.364–368: « /-- **Cauchy surfaces are transported** along a morphism injective on `W`: `S ⊆ V` is a Cauchy
+surface of `V` iff `φ(S)` is a Cauchy surface of `φ(V)`. -/
+theorem isCauchySurfaceOn_image_iff (h : IsEMorphismOn C D W φ) (hinj : InjOn φ W)
+    {V : Opens M} (hVW : V ≤ W) {U : Opens N} (hU : (U : Set N) = φ '' V) {S : Set M}
+    (hS : S ⊆ V) : C.IsCauchySurfaceOn V S ↔ D.IsCauchySurfaceOn U (φ '' S) := by »
+
+**[l]** `lean-gx/GX/BBS/ExtensionSeqUnion.lean` l.490–491: « /-- **The union is causal if every member is.** -/
+theorem seqCausality_isCausal (hc : ∀ n, (e n).D.IsCausal) : (seqCausality he hP).IsCausal := by »
+
+**[l]** `lean-gx/GX/BBS/ExtensionZorn.lean` l.410–413: « theorem exists_le_maximal
+    (hP : ∀ (N : Type u) [TopologicalSpace N] (B : SingularKStructure (-1) N)
+      (D : Causal.Causality N), P N B D → extensionTargets N B D)
+    (hseq : SeqBound P A C S) (hcof : CountableCofinality P A C S) (e : ExtensionFor P A C S) : »
+
+**[r]** Let `P N B D := extensionTargets N B D ∧ D.IsCausal` (DEC-279). The theorems of
+`ExtensionZorn` are stated for any `P` with `hP`, and `hP` holds here by `And.left`. So the
+caller's question has the answer « no change to `ExtensionZorn` ». For a monotone `e : ℕ → ExtensionFor P A C S`:
+
+1. `𝒰 = range (seqData he).O` (or the opens `range ι n`) is directed with `sSup = ⊤`
+   (`directedOn_range_ofSeq_O`, `sSup_range_ofSeq_O`).
+2. `ι n` is an isometric embedding, hence an `IsEMorphism` (`isEMorphism_seqι`) injective on `⊤`.
+   The member's `(e n).D.IsCauchySurface ((e n).i '' S)` is carried by the quote above (with
+   `W = V = ⊤`, `U = range ι n`) to `seqCausality.IsCauchySurfaceOn (range ι n) (seqI '' S)`,
+   using `seqι_comp_i`. If `IsEMorphismOn` is not what `isEMorphism_seqι` gives literally, the
+   bridge is the one `RestrictCauchy` and `CauchyConvex` already use.
+3. `hanti` is `seqCausality_isCausal`, since every member is causal by membership in `P`.
+4. Then `seqCausality.IsCauchySurface (seqI '' S)`. With the clauses of `ExtensionSeqUnion`
+   (acausal, achronal, `B`-acausal, space-like, and the precausality equal by definition), this is
+   `IsCauchySurfaceFor`. So `seqI` and every `ι n` are Cauchy embeddings, the union is an element
+   of `ExtensionFor P A C S` (`seqUnion_extensionTargets` and `seqCausality_isCausal` for `mem`),
+   and `e n ≤` the union through `ι n`. That is `SeqBound P A C S`.
+5. `exists_le_maximal` with `hseq` discharged gives `bbsprop:extension1` for DEC-279's class,
+   modulo `CountableCofinality` alone.
+
+This is one dispatch, `lean-gx/GX/BBS/ExtensionSeq.lean`. The instance is the static base: its
+sequences are in the causal class (`adsStaticStepSeq_isCausal_mem`), and the union of
+`adsStaticStepSeq` is now an upper bound in `ExtensionFor`.
+
+### 2. The regular part of the tachyon spacetime
+
+**[t]** l.1218–1223: « Let $D$ be the other component, containing the future of
+$c_+$ and the past of $c$. Consider the closure of $D$, and
+glue $P_1$ to $P_2$ by a hyperbolic isometry of $\uAdS_3$ fixing every point », then « in $c$ and $c_+$. The resulting spacetime % »
+
+**[t]** l.1226–1227: « lines, still denoted by $c$, $c_+$, and is locally modeled on $\AdS_3$ on the complement of these lines. »
+
+**[l]** `lean-gx/GX/BBS/AdSBTZOtherComponent.lean` l.485–487: « theorem adsBTZOther_inter_domain (φ₁ : ℝ) {ζ : ℝ} (hζ : 0 < ζ) :
+    adsBTZOther φ₁ ζ ∩ adsGeodDomain =
+      {w | w ∈ adsGeodDomain ∧ (adsRapidity w < φ₁ ∨ φ₁ + ζ < adsRapidity w)} := by »
+
+**[l]** `lean-gx/GX/BBS/AdSBTZQuotient.lean` l.307–308: « theorem adsRapidity_adsBTZMap (ζ : ℝ) {w : AdSCover 2} (hw : w ∈ adsGeodDomain) :
+    adsRapidity (adsBTZMap ζ w) = adsRapidity w + ζ := by »
+
+**[l]** `lean-gx/GX/BBS/AdSBTZQuotient.lean` l.500–503: « /-- **Every `γ₀ⁿ` is an isomorphism of `E`**: in any two charts of the maximal atlas it reads as
+an element of `G₋₁`. -/
+theorem isIso_adsBTZStructure_smul (ζ : ℝ) (n : Multiplicative ℤ) :
+    (adsBTZStructure ζ).IsIso (adsBTZStructure ζ) »
+
+**[l]** `lean-gx/GX/BBS/KStructureGlue.lean` l.452–456: « /-- **The glued structure lives on a Hausdorff space iff `M₁`, `M₂` are Hausdorff and there is no
+pair of corresponding boundary points.** -/
+theorem t2Space_glue_iff (h₁ : B.IsIsoEmbedding A₁ j₁) (h₂ : B.IsIsoEmbedding A₂ j₂) :
+    T2Space (Causal.Gluing j₁ j₂) ↔ T2Space M₁ ∧ T2Space M₂ ∧
+      ∀ x y, ¬ (x ∈ frontier (range j₁) ∧ y ∈ frontier (range j₂) ∧ »
+
+**[r]** *The isometry.* `γ₀ = adsBTZGamma ζ` (the boost `diag(1, B_ζ)`) fixes `c` pointwise
+(`adsBTZGamma_fixes_geod`) and shifts the rapidity by `ζ`, so it sends `P₁ = P(φ₁)` onto
+`P₂ = P(φ₁ + ζ)` (`adsBTZ_smul_halfPlane`). The hyperbolic isometries fixing `c` pointwise in the
+identity component form the boost group of the time-like plane orthogonal to `c`, and only the
+boost of rapidity `ζ` sends `P₁` onto `P₂`. Its lift `adsBTZMap ζ` is the one that fixes `c̃`. So
+the printed « hyperbolic isometry » is `γ₀`, up to the normalisation already ruled at the
+geodesic of record (DEC-275 (b)).
+
+*The construction.* Take `0 < δ ≤ ζ` and the open strip `X = E ∩ {φ₁ − δ < φ < φ₁ + δ}`, and
+`Y = X ∖ P₁ = Y⁻ ⊔ Y⁺` (the parts below and above `P₁`). Then `Y⁻ ⊆ D` by the first quote, and
+`γ₀(Y⁺) ⊆ {φ₁ + ζ < φ < φ₁ + ζ + δ} ⊆ D` by the first two. Put `j₂ : Y → X` the inclusion and
+`j₁ : Y → D` the identity on `Y⁻` and `γ₀` on `Y⁺`. Then `j₁` is injective (disjoint images),
+an open embedding, and an isomorphism of the restricted structures, because `Y⁻`, `Y⁺` are
+disjoint opens and `γ₀` is an isomorphism of `E` (third quote, restricted). `KStructureGlue.glue`
+gives a regular (`sing = ∅`) AdS structure on `T = Gluing j₁ j₂`.
+
+*Hausdorff.* By the fourth quote, we need that no pair `(x ∈ D, y ∈ X)` is a corresponding
+boundary pair. Such a `y` lies in the frontier of `Y` in `X`, which is `P₁ ∩ X`. Points `w ∈ Y`
+near `y` with `j₁ w` near `x` lie either in `Y⁻`, where `j₁ w = w → y ∈ P₁`, which is not in `D`,
+or in `Y⁺`, where `j₁ w = γ₀ w → γ₀ y ∈ P₂`, which is not in `D`. Both contradict `x ∈ D`, by the
+Hausdorffness of `ũAdS₃`. So `T` is Hausdorff.
+
+*The printed picture.* `Φ : D ∪ P₁ ∪ P₂ → T` is `ι₁` on `D`, `ι₂` on `P₁`, and `ι₂ ∘ γ₀⁻¹` on
+`P₂`. It should be continuous for the subspace topology of `ũAdS₃`, surjective, and identify
+exactly `p ∈ P₁` with `γ₀ p ∈ P₂`. That is « the closure of `D`, `P₁` glued to `P₂` », minus
+the lines `c`, `c₊`, which `D̄` contains (`adsBTZCut_subset_closure`) and which are not added.
+Whether `Φ` is a quotient map is the closer's check. The same construction with `W` in place of
+`D` (`γ₀` on the part below `P₁`, the identity above) gives the regular part of `ℬ`. Its
+comparison with `E/⟨γ₀⟩` (`adsBTZ`) is not required.
+
+*Not here.* The singular lines: a chart at a point of `c` in the tachyon spacetime is a centred
+neighbourhood isomorphic to one of the vertex of `e(𝔢(L))`, `L` the degree-2 space-like link.
+The tachyon link itself is `GX.exists_tachyon_wedge` (T-bbs-tachyon-links), but no chart of the
+glued space at `c` is built. That would be a later target, after this one.
+
+### 3. The time orientation of the isotropic leaves
+
+**[t]** l.2026–2027: « Future oriented isotropic directions defines two oriented line fields
+on the regular part of $T$, defining two oriented foliations. »
+
+**[t]** l.2041: « Let $c: \R \to L$ be a parametrization of a leaf $L$ of $\cF_i$, increasing with respect to the time orientation. »
+
+**[t]** l.2044: « By assumption, $T$ contains no CCC. Hence, according to Poincar\'e-Bendixson Theorem: »
+
+**[l]** `lean-gx/GX/BBS/HSIsotropic.lean` l.305–307: « /-- **The leaf clause**: `minkQ (σ + s n) = minkQ σ` for `n` null and orthogonal to `σ`. -/
+theorem minkQ_add_smul_of_isIsoNull (hn : IsIsoNull σ n) (s : ℝ) :
+    Causal.Flat.minkQ (σ + s • n) = Causal.Flat.minkQ σ := by »
+
+**[l]** `lean-gx/GX/BBS/HSCausal.lean` l.162–164: « def DSLe (σ τ : HS 2) : Prop :=
+  σ ∈ HS.piece 2 .deSitter ∧ τ ∈ HS.piece 2 .deSitter ∧
+    Causal.Flat.IsFutureCausal (dsHat τ - dsHat σ) »
+
+**[l]** `lean-gx/GX/BBS/HSIsotropicFoliation.lean` l.167–170: « def IsoArc (A : SingularHSStructure M) (ε : ℝ) (x y : M) : Prop :=
+  ∃ e ∈ A.atlas, e x ∈ HS.piece 2 .deSitter ∧ ∃ (c : ℝ → M) (a b : ℝ),
+    ContinuousOn c (uIcc a b) ∧ c a = x ∧ c b = y ∧
+      ∀ t ∈ uIcc a b, c t ∈ e.source ∧ e (c t) ∈ isoLeaf ε (e x) »
+
+**[r]** `dsHat` is invariant under positive rescaling. With the leaf clause above,
+`dsHat [σ + s n] = (σ + s n) / √(Q σ)`. So `dsHat [σ + s' n] − dsHat [σ + s n] = (s' − s) n / √(Q σ)`.
+`n = isoDir ε σ` has first coordinate `1` (`isoDir_fst`) and is null, so it is future light-like.
+Hence `s ≤ s'` iff `DSLe [σ + s n] [σ + s' n]`. The leaf is a future null geodesic of `dS²`, and
+its time orientation is `DSLe` restricted to it, a total order on the leaf. Read in charts:
+
+- a *future arc* is an `IsoArc` with `a ≤ b` along which `t ≤ t'` gives `DSLe (e (c t)) (e (c t'))`;
+- every `IsoArc x y` gives a future arc from `x` to `y` or from `y` to `x`. Pull back the segment of
+  the leaf between `e x` and `e y` by `e.symm`; it lies in `e '' c([a, b]) ⊆ e.target` by
+  connectedness;
+- so `IsoLeafRel` is the equivalence relation generated by the oriented relation
+  `IsoFutLeafRel = TransGen (future arcs)`;
+- an HS-isomorphism reads in charts as elements of `SO₀(1,2)`, which preserve `DSLe`. So it
+  preserves future arcs.
+
+A closed chain `x → … → x` of future arcs, one of them non-constant, concatenates into a
+non-constant periodic curve. At a junction, both pieces read in one chart near the junction
+point, and `DSLe` is transitive (a sum of future causal vectors is future causal). So it is an
+`IsFutureCausalCurve` with period 1, which is a CCC. Hence in a surface with `¬ A.HasCCC` (the
+assumption l.2044 recalls), `IsFutLeafRel` is antisymmetric on `A.regDeSitter`, and every leaf is
+totally ordered by its time orientation, the order l.2041 parametrises by. This is the first
+input of `bbscor:Lclosed` that does not need Poincaré–Bendixson (DEC-215 names that as a cited
+input). Whether every leaf is then homeomorphic to `ℝ` (an injective increasing parametrisation)
+is not asked here.
+
+*Not here.* The extension at degree-2 space-like singular points (l.2027–2028). It needs a chart
+of `𝔢(L)` at its apex in which the leaves are straight, i.e. a continuous conjugation of the boost
+holonomy on the two null half-lines. No route is written.
+
+### 4. What would settle this entry
+
+- § 1: `ExtensionSeq.lean` compiled with `SeqBound` for DEC-279's class and `bbsprop:extension1`
+  modulo `CountableCofinality` alone.
+- § 2: `AdSTachyonGlue.lean` compiled with `T` Hausdorff and regular, and `Φ` identifying exactly
+  `P₁ ∋ p ~ γ₀ p ∈ P₂`; or a corresponding boundary pair, which would refute the Hausdorff
+  argument above.
+- § 3: `HSIsotropicOrient.lean` compiled with the CCC from a closed oriented chain; or a closed
+  chain of future arcs that is not a CCC, which would show that the junction argument fails.

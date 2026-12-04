@@ -1927,3 +1927,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 90ef94f2 bd7b675c 03dc13e6 d43ac63e (ledgers)
 - wall time: 15:30–16:20; agents in parallel: 3
 - next: the planner (T-bbs-s6-extension-seq: the union's Cauchy clause and SeqBound under DEC-279)
+
+## 2026-12-04 16:30 · plan (BBS, twenty-second)
+- planner: ready T-bbs-s6-extension-seq (the union's Cauchy clause, SeqBound for DEC-279's class, bbsprop:extension1 modulo CountableCofinality alone), new ready T-bbs-ads-tachyon-regular (the tachyon spacetime off its lines: D glued to a strip around P₁ by γ₀; the same for W gives ℬ's regular part), new ready T-bbs-ds-isotropic-orient (the time orientation of the isotropic leaves; leaves totally ordered without CCC); btz-lines and s45-hs-classification refined; NOTES N29
+- delegated ruling DEC-280: (a) the tachyon gluing map of record, (b) the time orientation of record of an isotropic leaf
+- not ready: the singular lines of glued spaces (no chart at a line point), the isotropic extension at degree-2 points, static maximality
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-extension-seq, T-bbs-ads-tachyon-regular, T-bbs-ds-isotropic-orient
