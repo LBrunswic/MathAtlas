@@ -1,0 +1,38 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-line-inextensible",
+  "files": ["scaffold/GXScaffold/Lorentz/LineInextensible.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": {
+    "(i) chronal clause of the atlas": ["GX.TimelikeLineChart.chronalCurveOn_σ", "GX.TimelikeLineChart.particle_chronalCurveOn_σ", "GX.SingularChartStructure.IsParticleStructure.hσ_lineChart"],
+    "(ii) inextensible chronal line through every singular point, Lindelof components": ["GX.SingularChartStructure.IsParticleStructure.exists_chronal_lineDevelopment", "GX.SingularChartStructure.IsParticleStructure.exists_chronal_line", "GX.SingularChartStructure.IsParticleStructure.isLindelof_connectedComponentIn"],
+    "(iii) components are neighbourhoods of their points in A.sing": ["GX.SingularChartStructure.IsParticleStructure.exists_isOpen_inter_sing_subset"],
+    "(iv) model-free": ["GX.exists_inextensible_lineDevelopment", "GX.exists_isOpen_inter_subset_connectedComponentIn", "GX.isLindelof_connectedComponentIn_of_isTranslationAtlas", "GX.existsUnique_mem_connectedComponentIn_inter", "GX.discreteTopology_preimage_of_isCauchySurface", "GX.countable_inter_of_isCauchySurface"],
+    "(iv) at kappa = -1": ["GX.SingularChartStructure.IsParticleStructure.existsUnique_mem_component_inter", "GX.SingularChartStructure.IsParticleStructure.discreteTopology_sing_inter", "GX.SingularChartStructure.IsParticleStructure.countable_sing_inter"],
+    "instances": ["GX.exists_particle_chronal_line_instance", "GX.timelikeLine_inextensible_instance"]
+  },
+  "status": "closed",
+  "hypotheses": [
+    {"target": "(i) adsParticleCausality of a particle structure", "here": "weakened", "note": "chronalCurveOn_σ holds for adsTimelikeCausality of any A.HasTimelikeLines; the particle form is a corollary"},
+    {"target": "(iv) the inverse charts chronal over every segment of their J", "here": "weakened", "note": "the model-free (iv) and (iii) ask causal inverse charts (chronal implies causal by ChronalCurveOn.causalCurveOn); (iii) and the Lindelof statement ask no chronal/causal clause at all"},
+    {"target": "(ii)-(iv) [T2Space M], A.sing closed", "here": "carried", "note": "T2 is what Causal.LineDevelopment.exists_development needs; closedness is SingularChartStructure.isClosed_sing"}
+  ],
+  "instances": [
+    "(i)-(iii) at kappa = -1: GX.exists_particle_chronal_line_instance, the particle structure e(e(L)) at a time-like L (exists_isTranslationAtlas_particle), Hausdorff by GammaLinkCircle.t2Space_suspSusp, singular set range (singLine L); through the vertex singLine L 0 an inextensible chronal gamma whose range is the whole singular set (one component), with an open W of (iii)",
+    "(iv) model-free: GX.timelikeLine_inextensible_instance, lean-causal's timelikeLine, S = univ with the one-chart atlas timeline_isTranslationAtlas, chronal inverse chart timelikeLine_chronalCurveOn_id, Sigma = {0} a Cauchy surface (timelikeLine_isCauchySurface_zero), and both conclusions",
+    "(iv) at kappa = -1: no non-vacuous instance. Its hypothesis (A.adsParticleCausality hA).IsCauchySurface Sigma with A.sing nonempty asks a globally hyperbolic particle structure with a singular point, and the library has none (GX/BBS/CauchySurface.lean SCOPE, l.74-75). The statements are proved for every such A; they are disclosed in the file's SCOPE as having no instance yet"
+  ],
+  "findings": [],
+  "questions": [],
+  "extra_decls": ["GX.exists_inextensible_lineDevelopment", "GX.exists_isOpen_inter_subset_connectedComponentIn", "GX.isLindelof_connectedComponentIn_of_isTranslationAtlas", "GX.existsUnique_mem_connectedComponentIn_inter", "GX.discreteTopology_preimage_of_isCauchySurface", "GX.countable_inter_of_isCauchySurface"],
+  "kb_proposals": [
+    "The singular lines of a Hausdorff particle structure at kappa = -1 are inextensible chronal curves over R: GX.SingularChartStructure.IsParticleStructure.exists_chronal_lineDevelopment (one gamma carrying IsLineDevelopment, Inextensible, chronal on every segment, closed embedding when causal), in GXScaffold.Lorentz.LineInextensible.",
+    "The inverse chart of a TimelikeLineChart is chronal over every segment of its J for adsTimelikeCausality of any A.HasTimelikeLines (GX.TimelikeLineChart.chronalCurveOn_σ); the case b <= a is vacuous in CurveOn.",
+    "Model-free, for any Causality of a Hausdorff space and closed S with a causal translation atlas: each component of S meets a Cauchy surface exactly once (GX.existsUnique_mem_connectedComponentIn_inter), S is discrete in it (GX.discreteTopology_preimage_of_isCauchySurface), countable in a second countable one (GX.countable_inter_of_isCauchySurface).",
+    "TopologicalSpace.separableSpace_iff_countable is namespaced at this mathlib pin; lean-causal calls it unqualified inside open TopologicalSpace."
+  ],
+  "notes": "Research target, no ledger label, nothing marked. 0 sorry, standard axioms only (#print axioms on all 18 theorems). Passes lake env lean -DwarningAsError=true, after import GX, and the whole scaffold root (lake env lean scaffold/GXScaffold.lean) after lake build GXScaffold.Lorentz.LineInextensible; causal_import_gate ok. Imports GX.Lorentz.LineAtlasBridge, GX.BBS.LineChronal, GX.BBS.ParticleComponents (for GammaLinkCircle.t2Space_suspSusp through GerochSing) and the strict lean-causal Causal.Geroch (for timelikeLine_isCauchySurface_zero, the instance only); the file lives under Lorentz so it graduates to GX/Lorentz/LineInextensible.lean. The roadmap block names GX/Lorentz/LineInextensible.lean; the dispatch put it in the scaffold, as done here."
+}

@@ -610,3 +610,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0605](entries/0605-for-every-causality-c-and-open-k-closed.md) | pattern | For every Causality C and open K closed in M, C.Inextensible K I c ↔ C.Inextensible ⊤ I c  |
 | [0606](entries/0606-a-restrictopens-u-adsparticlecausality-h.md) | pattern | (A.restrictOpens U).adsParticleCausality hA.restrictOpens = ((A.adsParticleCausality hA).r |
 | [0607](entries/0607-gx-diagcausality-m-x-u-y-iff-x-y-u-no-ch.md) | pattern | GX.diagCausality M (x ≤_U y iff x = y ∈ U, no chronology) is a Causality on every space wh |
+| [0608](entries/0608-the-singular-lines-of-a-hausdorff-partic.md) | pattern | The singular lines of a Hausdorff particle structure at kappa = -1 are inextensible chrona |
+| [0609](entries/0609-the-inverse-chart-of-a-timelikelinechart.md) | pattern | The inverse chart of a TimelikeLineChart is chronal over every segment of its J for adsTim |
+| [0610](entries/0610-model-free-for-any-causality-of-a-hausdo.md) | pattern | Model-free, for any Causality of a Hausdorff space and closed S with a causal translation  |
+| [0611](entries/0611-topologicalspace-separablespace-iff-coun.md) | pattern | TopologicalSpace.separableSpace_iff_countable is namespaced at this mathlib pin; lean-caus |
+| [0612](entries/0612-a-discrete-subspace-of-a-second-countabl.md) | pattern | A discrete subspace of a second countable subspace S is countable via separableSpace_iff_c |
+| [0613](entries/0613-to-identify-a-component-of-a-union-of-pa.md) | pattern | To identify a component of a union of parallel lines indexed by ℤ, push the component forw |
+| [0614](entries/0614-an-uncountable-discrete-space-for-a-nece.md) | pattern | An uncountable discrete space for a necessity witness is a one-line type synonym `def Disc |
