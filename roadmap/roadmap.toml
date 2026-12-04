@@ -6310,7 +6310,7 @@ kind = "close"
 paper = "bbs"
 labels = ["bbslem:coincide"]
 package = "lean-gx"
-status = "ready"
+status = "active"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-s6-cauchy-embedding", "T-bbs-s6-restrict", "T-bbs-s6-regconnected", "T-bbs-s6-surface-rigidity", "T-bbs-s6-pushoff"]
@@ -6420,13 +6420,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-ads-cover-futures"]
-evidence = "Added 2026-12-04 (planner, thirteenth BBS plan; papers/bbs/NOTES-3+1.md N20 § 2) [r]. It is the regular half of T-bbs-s6-pushup. The paper, l.447–448: « It is conformally isometric to $\\D^2 \\times \\R$ equipped with the metric $ds^2_0 - dt^2$. » AdSCoverFutures already proves the relations through the hemisphere: GX.kle_adsCover_iff, GX.klt_adsCover_iff (near the diagonal), GX.adsCoverCausality_le_iff_adsSphDist and _lt_ (for U containing the slab), and GX.adsSphDist_adsFutCurve_add (the distances add along the gnomonic segment). lean-causal's Causal.staticCausality X over a GeodesicSpace X has Causal.staticCausality.pushUp, with « Push-up in every open set (`pushUp`) » in Static.lean's header. Route: (1) H := ℝ² (gnomonic coordinate y) with the distance adsSphDist of the hemisphere points Y_y, a MetricSpace whose topology is the Euclidean one, and a GeodesicSpace, through the great arc: the gnomonic segment reparametrised by arc length, or slerp; (2) the homeomorphism AdSCover 2 ≃ₜ ℝ × H, (θ, y) ↦ (θ, y), carries adsCoverCausality to staticCausality H. Prove it with Causal.Causality.eq_of_agree_on_basis (both sides absolutely minimal: GX.SingularChartStructure.precausality_absolutelyMinimalOn and Causal.staticCausality.absolutelyMinimal) on the basis (a, b) × K, K Euclidean-convex and open in y. There both relations are d ≤ Δθ and d < Δθ. On the ũAdS side this is adsCoverCausality_le_iff_adsSphDist with the curve kept inside (a, b) × K; the hypothesis « U contains the slab » is relaxed to « U contains GX.adsFutCurve z w », which a convex K gives. On the static side the geodesic of H is the same gnomonic segment, and geodesic balls are convex in y: {√(1+|y|²) < affine} is convex; (3) adsCoverCausality.PushUp through Causal.IsCausalIso.pushUp_iff. Instance: p̃₀ ≪ (1, 0) ≤ (2, 0) and its push-up. File lean-gx/GX/BBS/AdSCoverStatic.lean. No label: ũAdS₃ is background prose (l.446–451). It needs no ruling: these are the library's own relations."
+evidence = "Closed 2026-12-04 (2d3a81ef), audit clean: adsCoverCausality is lean-causal's staticCausality over the round hemisphere AdSHemi 2 (adsCoverCausality_iff_static, the iff pair of isCausalIso_iff), hence PushUp and PushUpOn on every open set (GX/BBS/AdSCoverStatic.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "2d3a81ef"
 
 [[target]]
 id = "T-bbs-s6-pushup-regular"
@@ -6466,10 +6467,11 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-s6-bordgh", "T-bbs-futpast-converse", "T-bbs-s6-particle-structure"]
-evidence = "Added 2026-12-04 (planner, thirteenth BBS plan; papers/bbs/NOTES-3+1.md N20 § 5) [r]. GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh (BordGH.lean, e2f47707) carries (hZ : i '' S ⊆ D.Zminus ∩ D.Zplus), under DEC-276 (a). lean-causal, Properties.lean: « def Zplus : Set M := {p | ∀ U ∈ 𝓝 p, (C.Iplus ⊤ {p} ∩ U).Nonempty} ». Route: (1) At a regular p, a chart e ∈ A.atlas at p and a short time-like geodesic of X₋₁ through e p: t ↦ cos t · q + sin t · v, with q = e p, kPolar (−1) q v = 0, kForm (−1) v = −1 and v future (kTime). Its points are KLt (−1)-related for small |t|: kPolar = cos Δt > −1, and the tangent part is time-like and future (FutPast's KLt). Read back through e⁻¹, it is a curve of record (RegClause) inside any given neighbourhood. (2) At a singular p (IsParticleStructure: read at the vertex of e(𝔢(L)), L time-like), GX.SingularChartStructure.futIn_ball_eq_all gives, for every small ε, FutIn (KLt (−1)) (φ.source ∩ φ⁻¹' ball ε) p = φ.source ∩ φ⁻¹' (suspCone (Δ.hypPart true) ∩ ball ε), and PastIn likewise. These are non-empty, because Δ.hypPart true and Δ.hypPart false are non-empty for a time-like p (GX.GammaLinkCircle.DevData.hypPart_true_eq_empty_iff: empty only for BTZ-like or Misner links). (3) A single curve of record in U gives C.lt ⊤ (lt_iff_of_toPrecausality, CauchyEmbedding). Corollary: bordgh with hZ dropped when B.IsParticleStructure. This is a step of T-bbs-s6-image-cauchy. Instances: ũAdS₃ (GX.adsCoverStructure_isParticleStructure) and a singular instance (RegConnected's exists_isParticleStructure_isConnected_reg data). No label and no reading: hZ is the library's own predicate."
+evidence = "Closed 2026-12-04 (707d614d), audit clean: at κ = −1 every point of a particle structure is in Zminus ∩ Zplus for every Causality extending its precausality; bordgh_of_isParticleStructure (bordgh without hZ) (GX/BBS/ChronalNeighbours.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "707d614d"
