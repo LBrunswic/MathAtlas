@@ -1,0 +1,124 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-kstructure-family-glue",
+  "files": [
+    "scaffold/GXScaffold/BBS/KStructureFamilyGlue.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.SingularChartStructure.IsFamilyIso",
+    "GX.SingularChartStructure.isFamilyIso_iff",
+    "GX.SingularChartStructure.familySing",
+    "GX.SingularChartStructure.familyAtlas",
+    "GX.SingularChartStructure.ι_mem_familySing_iff",
+    "GX.SingularChartStructure.familyAtlas_compat",
+    "GX.SingularChartStructure.familyGlue",
+    "GX.SingularChartStructure.familyGlue_sing",
+    "GX.SingularChartStructure.familyGlue_atlas",
+    "GX.SingularChartStructure.ι_mem_familyGlue_sing_iff",
+    "GX.SingularChartStructure.isIso_familyGlue_ι",
+    "GX.SingularChartStructure.isIsoEmbedding_familyGlue_ι",
+    "GX.SingularChartStructure.isIsoEmbedding_pair",
+    "GX.SingularChartStructure.isIsometricEmbedding_familyGlue_ι",
+    "GX.SingularChartStructure.IsParticleStructure.familyGlue",
+    "GX.familyGlue_t2Space_iff",
+    "GX.familyGlue_secondCountable",
+    "GX.SeqGlue.map",
+    "GX.SeqGlue.Rel",
+    "GX.SeqGlue.U",
+    "GX.SeqGlue.φ",
+    "GX.SeqGlue.ofSeq",
+    "GX.SeqGlue.SeqGlued",
+    "GX.SeqGlue.ofSeq_U_of_le",
+    "GX.SeqGlue.ofSeq_φ_of_le",
+    "GX.SeqGlue.ofSeq_U_of_ge",
+    "GX.SeqGlue.map_ofSeq_φ_of_ge",
+    "GX.SeqGlue.ofSeq_ι_succ_comp",
+    "GX.SeqGlue.ofSeq_ι_comp_map",
+    "GX.SeqGlue.ofSeq_graph",
+    "GX.SeqGlue.t2Space_ofSeq",
+    "GX.SeqGlue.secondCountableTopology_ofSeq",
+    "GX.SeqGlue.isIsoEmbedding_map",
+    "GX.SeqGlue.isFamilyIso_ofSeq",
+    "GX.SeqGlue.seqGlue",
+    "GX.SeqGlue.isIsoEmbedding_seqGlue_ι",
+    "GX.adsThetaLt",
+    "GX.adsThetaLt_le",
+    "GX.adsThetaLtStructure",
+    "GX.adsThetaLt_isIsoEmbedding",
+    "GX.adsSeqStructure",
+    "GX.adsSeqStructure_isIsometricEmbedding",
+    "GX.t2Space_adsSeq",
+    "GX.secondCountableTopology_adsSeq",
+    "GX.adsSeqStructure_isParticleStructure"
+  ],
+  "status": "closed",
+  "hypotheses": [
+    {
+      "roadmap": "each φ i j an isomorphism of A i restricted to U i j onto A j restricted to U j i",
+      "here": "carried",
+      "note": "IsFamilyIso (IsIsoEmbedding of A i | U i j into A j along φ i j), equivalent to the roadmap's form along t i j by isFamilyIso_iff; asked only for nonempty U i j (an IsIsoEmbedding out of an empty space into a nonempty one does not exist, so the unguarded form would exclude disjoint pieces)"
+    },
+    {
+      "roadmap": "ι i isometric embeddings",
+      "here": "strengthened",
+      "note": "[Nonempty (M i)], as for KStructureGlue's ι₁, ι₂; harmless"
+    },
+    {
+      "roadmap": "ofSeq for IsIsoEmbedding f n",
+      "here": "weakened",
+      "note": "the topology (ofSeq, Hausdorff, second countable) needs only open embeddings; the structure seqGlue takes IsIsoEmbedding"
+    },
+    {
+      "roadmap": "at κ = −1 a particle structure when every A i is",
+      "here": "weakened",
+      "note": "every κ (checklist row marked ⚠ weakened); trivially true on the ũAdS₃ instance, where sing = ∅"
+    }
+  ],
+  "instances": [
+    "GX.SeqGlue.isFamilyIso_ofSeq GX.adsThetaLt_isIsoEmbedding : IsFamilyIso (ofSeq _) GX.adsThetaLtStructure (the new hypothesis IsFamilyIso, in ũAdS₃ on the opens {θ < n})",
+    "GX.adsSeqStructure : SingularKStructure (-1) (ofSeq _).Glued, with GX.t2Space_adsSeq, GX.secondCountableTopology_adsSeq, GX.adsSeqStructure_isParticleStructure, GX.adsSeqStructure_isIsometricEmbedding n"
+  ],
+  "findings": [
+    "No printed statement is involved (research target). The roadmap's ofSeq case split (U m n = ⊤ with the composite for m ≤ n, the range with the inverse for m > n) is realised by a uniform definition (identification at a common level, GX.SeqGlue.Rel) and the split is proved as four lemmas; it is not definitional.",
+    "KStructureGlue's two-piece gluing glues along embeddings of a third space W, so it is not literally the I = Bool case of FamilyGlueData; the relation proved is GX.SingularChartStructure.isIsoEmbedding_pair: D.pair i j embeds KStructureGlue's glue of A i and A j along U i j, as structures, into familyGlue.",
+    "GX.adsSeqStructure_isParticleStructure is trivially true on the instance (ũAdS₃ has adsCoverStructure.sing = ∅, so the glued singular set is empty); the general GX.SingularChartStructure.IsParticleStructure.familyGlue is a genuine transport of each local model along ι i⁻¹."
+  ],
+  "questions": [
+    "The compatibility hypothesis on empty overlaps: the reading taken is to ask IsIsoEmbedding only when U i j is nonempty (DEC-213, definitional choice); the alternative, an unguarded hypothesis, is unsatisfiable for any family with an empty overlap into a nonempty piece."
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.isIsoEmbedding_of_forall",
+    "GX.SingularChartStructure.isIsoEmbedding_id",
+    "GX.SingularChartStructure.IsIsoEmbedding.comp",
+    "GX.SingularChartStructure.isIsoEmbedding_restrictOpens_val",
+    "GX.SingularChartStructure.IsIsoEmbedding.of_comp",
+    "GX.SingularChartStructure.IsIsoEmbedding.exists_smul_eq_of_comp",
+    "GX.SeqGlue.map_self",
+    "GX.SeqGlue.map_succ",
+    "GX.SeqGlue.map_succ_self",
+    "GX.SeqGlue.map_trans",
+    "GX.SeqGlue.isOpenEmbedding_map",
+    "GX.SeqGlue.injective_map",
+    "GX.SeqGlue.rel_iff",
+    "GX.SeqGlue.rel_refl",
+    "GX.SeqGlue.Rel.symm",
+    "GX.SeqGlue.Rel.trans",
+    "GX.SeqGlue.Rel.eq",
+    "GX.SeqGlue.rel_φ",
+    "GX.SeqGlue.φ_eq_of_rel"
+  ],
+  "kb_proposals": [
+    "SingularChartStructure.IsIsoEmbedding out of an empty space into a nonempty one is never true (it asks for an OpenPartialHomeomorph), so a hypothesis quantified over all overlaps of a gluing must be guarded by Nonempty, as GX.SingularChartStructure.IsFamilyIso is.",
+    "For a sequence N n with maps f n, define the composites with Nat.leRecOn and identify points by agreement at a common level (GX.SeqGlue.Rel); rel_iff makes the level irrelevant and avoids dependent if-then-else on m ≤ n.",
+    "GX.SingularChartStructure.isIsoEmbedding_of_forall, IsIsoEmbedding.comp, IsIsoEmbedding.of_comp and IsIsoEmbedding.exists_smul_eq_of_comp (KStructureFamilyGlue) prove embeddings of structures pointwise, by composition or by cancellation, without handling OpenPartialHomeomorph.trans/symm by hand."
+  ],
+  "notes": "Imports only strict modules: GX.BBS.KStructureGlue, GX.BBS.ClosureAchronal, GX.BTZ.CBG (lean-causal's Causal.CBG.FamilyGluing through Causal.CBG.Maximal); causal_import_gate ok. Passes lake env lean -DwarningAsError=true, sets no option. lake build GXScaffold.BBS.KStructureFamilyGlue succeeded; elaborates after import GX and with the whole scaffold root (no name clash). The import line was added after GXScaffold.BBS.ExtensionZorn in scaffold/GXScaffold.lean. The roadmap names GX/BBS/KStructureFamilyGlue.lean as the destination: the file is ready to graduate there."
+}
