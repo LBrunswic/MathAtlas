@@ -1,0 +1,92 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-tachyon-regular",
+  "files": ["scaffold/GXScaffold/BBS/AdSTachyonGlue.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.adsTachyon_printed",
+    "GX.adsTachyonW_printed",
+    "GX.adsTachyon_instance",
+    "GX.adsTachyonW_instance",
+    "GX.adsTachyonShiftW_collide",
+    "GX.AdSTachyonData",
+    "GX.AdSTachyonData.isIsoEmbedding_j₁",
+    "GX.AdSTachyonData.isIsoEmbedding_j₂",
+    "GX.AdSTachyonData.glued",
+    "GX.AdSTachyonData.glued_sing",
+    "GX.AdSTachyonData.glued_printed",
+    "GX.AdSTachyonData.t2Space",
+    "GX.AdSTachyonData.picture",
+    "GX.AdSTachyonData.continuous_picture",
+    "GX.AdSTachyonData.surjective_picture",
+    "GX.AdSTachyonData.isQuotientMap_picture",
+    "GX.AdSTachyonData.picture_eq_iff",
+    "GX.adsTachyonD",
+    "GX.adsTachyonD_j₁_lo",
+    "GX.adsTachyonD_j₁_hi",
+    "GX.adsTachyonD_closed",
+    "GX.adsTachyonD_picture_P₁",
+    "GX.adsTachyonD_picture_P₂",
+    "GX.adsTachyonD_picture_eq_iff",
+    "GX.adsTachyonW",
+    "GX.adsTachyonW_j₁_lo",
+    "GX.adsTachyonW_j₁_hi",
+    "GX.adsTachyonW_closed",
+    "GX.adsTachyonW_picture_eq_iff"
+  ],
+  "status": "closed",
+  "tex_lines": [1218, 1227],
+  "clauses": {
+    "(i) j1 (identity below P1, gamma0 above), j2 inclusion, both IsIsoEmbedding of restrictions of adsCoverStructure": "proved (adsTachyonD_j₁_lo/_hi, isIsoEmbedding_j₁, isIsoEmbedding_j₂), for every delta > 0 (roadmap: 0 < delta <= zeta)",
+    "(ii) glued structure regular, iota1/iota2 isometric embeddings, ranges cover": "proved (glued_sing, glued_printed)",
+    "(iii) T Hausdorff": "proved (AdSTachyonData.t2Space)",
+    "(iv) picture D u P1 u P2 -> T continuous, surjective, identifies exactly p ~ gamma0 p; quotient map": "proved, quotient map included (isQuotientMap_picture)",
+    "(v) one construction for Z in {W, D}; W gives the regular part of B": "proved for both through the one structure AdSTachyonData (DEC-214); W needs 2 delta <= zeta (finding 1)"
+  },
+  "hypotheses": [
+    {"paper": "roadmap (i): 0 < delta <= zeta, case D", "here": "weakened", "note": "every delta > 0 (adsTachyonD takes only 0 < delta)"},
+    {"paper": "roadmap (i)/(v): 0 < delta <= zeta, case W", "here": "strengthened", "note": "2 delta <= zeta, needed: adsTachyonShiftW_collide"},
+    {"paper": "zeta", "here": "carried", "note": "zeta > 0, as in GX.BBS.AdSBTZOtherComponent"},
+    {"paper": "the gluing map: « a hyperbolic isometry fixing every point in c and c+ » (l.1221-1223)", "here": "carried (DEC-280 (a))", "note": "adsBTZMap zeta, the lift of adsBTZGamma zeta, at the geodesic of record (DEC-275 (b))"}
+  ],
+  "findings": [
+    "Not about the paper: N29 § 2 and the roadmap block take 0 < delta <= zeta for both components. For Z = D every delta > 0 works. For Z = W (gamma0 below P1, the identity above) the two images of the overlap are the rapidity intervals ]phi1 + zeta - delta, phi1 + zeta[ and ]phi1, phi1 + delta[, which meet as soon as zeta < 2 delta; GX.adsTachyonShiftW_collide exhibits two distinct points of the overlap with the same image, so j1 is not injective there. The W construction is stated with 2 delta <= zeta.",
+    "The printed « closure of D » (l.1221) also contains the lines c~, c~+ (GX.adsBTZCut_subset_closure); the picture's domain is D u P1 u P2, the closure of D minus those lines, as the roadmap asks (the lines are not built).",
+    "The picture is a quotient map (GX.AdSTachyonData.isQuotientMap_picture), so the pair gluing of record (DEC-280 (a)) is homeomorphic to the printed quotient « D-bar minus the lines, P1 glued to P2 by gamma0 »."
+  ],
+  "questions": [
+    "Not a new question, recorded for the auditor: the reading of the gluing map is DEC-280 (a) (gamma0 = adsBTZGamma zeta, lifted by adsBTZMap zeta). N29 § 2's claim that it is the only hyperbolic isometry fixing c pointwise and sending P1 onto P2 is [r] and is not formalized here.",
+    "For W, which face is « P1 » in the picture: taken the same formula as for D (iota2 on P1 = P(phi1), iota2 o gamma0^{-1} on P2 = P(phi1 + zeta)); the identification is p ~ gamma0 p with p in P1, as for D (adsTachyonW_picture_eq_iff)."
+  ],
+  "instances": [
+    "GX.adsTachyon_instance: phi1 = 0, zeta = 1, delta = 1 (adsTachyonD 0 one_pos one_pos): T Hausdorff, glued.sing = ∅, the point ((0,0),0) of P1 and its gamma0-image on P2 are distinct points of the domain with the same picture.",
+    "GX.adsTachyonW_instance: adsTachyonW 0 (zeta := 1) (delta := 1/2): T Hausdorff, regular, picture a quotient map.",
+    "The hypotheses of the structure GX.AdSTachyonData (lo_mem, hi_mem, near_a, near_b, hab, hεab, hεδ, hε) are discharged by the two definitions GX.adsTachyonD (any phi1, zeta > 0, delta > 0) and GX.adsTachyonW (any phi1, delta > 0, 2 delta <= zeta)."
+  ],
+  "extra_decls": [
+    "GX.adsCover_isIsoEmbedding_restrictOpens",
+    "GX.adsBTZMap_neg_cancel",
+    "GX.adsBTZMap_cancel_neg",
+    "GX.injOn_adsBTZMap",
+    "GX.adsBTZMap_image_eq",
+    "GX.isOpen_adsBTZMap_image",
+    "GX.adsTachyonBand",
+    "GX.isOpen_adsTachyonBand",
+    "GX.adsBTZMap_mem_band",
+    "GX.adsTachyonBand_nonempty",
+    "GX.exists_halfPlane_shift_iff",
+    "GX.adsBTZLift_zero_coord",
+    "GX.AdSTachyonData.continuousAt_of_restrict"
+  ],
+  "kb_proposals": [
+    "An open embedding between open sets of uAdS_3 that reads near every point as an element of G_-1 is an IsIsoEmbedding of the adsCoverStructure restrictions: GX.adsCover_isIsoEmbedding_restrictOpens (scaffold BBS/AdSTachyonGlue).",
+    "A piecewise map on two disjoint open pieces is an open embedding by IsOpenEmbedding.of_continuous_injective_isOpenMap, with the image of an open set written as the union of the two images, each open because adsBTZMap c restricted to E has inverse adsBTZMap (-c) (GX.adsBTZMap_image_eq).",
+    "In t2Space_glue_iff, state the neighbourhoods as (Subtype.val : Z → AdSCover 2) ⁻¹' O in a separate have; passing (↑) ⁻¹' O inline to the corresponding-pair hypothesis times out at whnf.",
+    "Inside a proof about a concrete structure value (adsTachyonD φ₁ hζ hδ), `set d := …` generalised a bound variable's type and broke the hypotheses; write the full term and use rfl-equations (have e : (adsTachyonD φ₁ hζ hδ).a = 0 := rfl) to rewrite projections.",
+    "Continuity of a map on a subspace that agrees near a point with a continuous formula: (continuousOn_iff_continuous_restrict.2 h).continuousAt hs, with s the preimage of an open neighbourhood (GX.AdSTachyonData.continuousAt_of_restrict)."
+  ],
+  "notes": "Research target, no ledger label. One generic construction (AdSTachyonData) instantiated for D and W (DEC-214). Imports strict GX only: GX.BBS.AdSBTZOtherComponent, GX.BBS.KStructureGlue, GX.BBS.KStructureFamilyGlue (for isIsoEmbedding_of_forall), GX.BBS.AdSBTZQuotient. Typechecks with -DwarningAsError=true, sets no option. Elaborates after `import GX` and in the scaffold root (lake env lean scaffold/GXScaffold.lean). The roadmap's title names lean-gx/GX/BBS/AdSTachyonGlue.lean as the final home; the dispatch put it in the scaffold. Not built: the singular lines c, c+ and a chart of T at them; a Causality on T."
+}
