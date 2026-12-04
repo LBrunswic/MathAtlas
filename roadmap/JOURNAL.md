@@ -1800,3 +1800,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - curation: the image-cauchy row's blocker re-pointed
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-image-cauchy, T-bbs-s6-pushup-regular, T-bbs-ads-domain-cauchy
+
+## 2026-12-04 13:05 · wave of 3 · T-bbs-s6-image-cauchy, T-bbs-s6-pushup-regular, T-bbs-ads-domain-cauchy
+- T-bbs-s6-image-cauchy: bbsrem:cauchy_embedding_image_cauchy closed and marked under DEC-278 (no closedness, acausality or push-up hypothesis); ordered inextensible extension of causal curves; audit minor (citations, fixed); no κ = −1 Cauchy embedding instance yet (disclosed)
+- T-bbs-s6-pushup-regular: push-up on the whole regular part at κ = −1; bordgh with no added hypothesis for targets with no singular point; audit minor (docstrings, fixed)
+- T-bbs-ads-domain-cauchy: the static-domain Cauchy lemma and the slice θ = 0 of ũAdS₃ (lean-causal form; GX/Lorentz); audit clean
+- lean-gx: 172 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 261b4c64 d4387236 4a5d5f3d c3cd97e2 (ledgers)
+- wall time: 12:10–13:05; agents in parallel: 3
+- next: T-bbs-ads-slice-spacelike (planned, fully specified) and T-bbs-ads-cauchy-record (the first κ = −1 Cauchy surface of record and the instances of coincide, image-cauchy, bordgh_of_sing_eq_empty) need the planner to be made ready; T-bbs-s6-pushup at line points
