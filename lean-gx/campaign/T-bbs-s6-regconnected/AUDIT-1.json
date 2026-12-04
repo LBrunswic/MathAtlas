@@ -1,0 +1,30 @@
+{
+ "target": "T-bbs-s6-regconnected",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "(none; serves bbslem:coincide, N18 section 4 / N19 section 3)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label is bold-marked; correct for a research lemma replacing a proof step. Statement checked against the target: IsSingLinePointVia.exists_isConnected_reg_subset holds for every kappa, every L with C : GammaLinkCircle L and every Delta : C.DevData (all link types), with no extra hypothesis; for every U in nhds x it gives V subset U, IsOpen V, x in V, IsConnected (V minus A.sing) (IsConnected includes non-emptiness), i.e. arbitrarily small open neighbourhoods; hasBasis_isConnected_reg is the basis form. IsSingLinePointVia (SingularLines.lean:1224) is the strict definition: an OpenPartialHomeomorph phi with x in source, phi x in Susp.O, A.IsIso (kSuspStructure kappa) phi. Corollary IsParticleStructure.exists_isConnected_reg_nhds: every x in A.sing of a particle structure, via the strict IsParticleStructure.isSingLinePoint. The transport lemma IsIso.exists_isConnected_reg_subset uses only clause 1 of IsIso (SingularAdS.lean:154); its hypothesis hB is the conclusion form at phi x, discharged at the vertex by exists_isConnected_reg_subset_of_mem_O. Paper finding (colI_v1.tex l.2611 « a finite number of singular lines ») is quoted verbatim and correctly described as a proof-step replacement, not an error."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "checks": {
+  "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/RegConnected.lean: exit 0, no output, no set_option in the file; lake build GXScaffold.BBS.RegConnected: success",
+  "sorry": "0 sorry tactics; the single occurrence of the word is in the module docstring (« 0 `sorry` »)",
+  "axioms": "#print axioms on all 11 declarations named in REPORT.decls: [propext, Classical.choice, Quot.sound] each",
+  "imports": "GX.BBS.ParticleStructure and GX.BBS.FutPastLine only; no Causal.* import",
+  "name_clashes": "none of isConnected_compl_poles, ball_diff_sing, isConnected_ball_diff_sing, exists_isConnected_reg_subset(_of_mem_O), hasBasis_isConnected_reg, exists_isConnected_reg_nhds, exists_isParticleStructure_isConnected_reg occurs elsewhere in GX/ or scaffold/ (only the unrelated isPreconnected_ball_diff_singleton)",
+  "instances": "Probe (deleted) typechecked: (1) exists_isMassiveParticleStructure gives L, C, Delta with, at kappa = 0, x := singLine L 1 in sing (from Delta.isSingLinePointVia_singLine 0 1 and IsIso clause 1 with mem_sing_of_mem_O), IsParticleStructure, IsSingLinePointVia x Delta, and IsConnected (Susp.ball 1 minus sing); (2) from exists_isParticleStructure_isConnected_reg at kappa = -1, x in sing and an open V containing x with (V minus sing).Nonempty, so the instance theorem has a genuine singular point (its witness is Susp.mk (BiSusp.north L, 0), mem_sing_of_mem_O, via exists_isMassiveParticleStructure's sing.Nonempty) and is not vacuous; (3) the main lemma applied at the non-vertex singular-line point singLine L 1 at kappa = 1, through the centring isomorphism centrePH, so the transport runs through a non-identity phi.",
+  "scope": "git status of lean-gx: M scaffold/GXScaffold.lean (diff is exactly the one line import GXScaffold.BBS.RegConnected), ?? scaffold/GXScaffold/BBS/RegConnected.lean, ?? campaign/T-bbs-s6-regconnected/; BordGH.lean belongs to a concurrent closer. Hub-level modifications (roadmap.toml, papers/*/certificate restatement files) belong to other loops and are not in lean-gx.",
+  "docstring": "Module docstring carries the hypothesis checklist (3 rows, each true) and SCOPE (a)/(b), both accurate."
+ },
+ "findings": [],
+ "notes": "Not a finding: the roadmap title names lean-gx/GX/BBS/RegConnected.lean, while the dispatch put the file in scaffold/GXScaffold/BBS/. It imports only strict GX modules, has no sorry and builds under -DwarningAsError=true, so it can graduate as is."
+}

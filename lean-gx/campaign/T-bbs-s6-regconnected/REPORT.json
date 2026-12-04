@@ -1,0 +1,47 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-regconnected",
+  "files": ["scaffold/GXScaffold/BBS/RegConnected.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.BiSusp.isConnected_compl_poles",
+    "GX.GammaLinkCircle.isConnected_compl_poles",
+    "GX.GammaLinkCircle.DevData.ball_diff_sing",
+    "GX.GammaLinkCircle.DevData.isConnected_ball_diff_sing",
+    "GX.GammaLinkCircle.DevData.exists_isConnected_reg_subset_of_mem_O",
+    "GX.SingularChartStructure.IsIso.exists_isConnected_reg_subset",
+    "GX.SingularChartStructure.IsSingLinePointVia.exists_isConnected_reg_subset",
+    "GX.SingularChartStructure.IsSingLinePointVia.hasBasis_isConnected_reg",
+    "GX.SingularChartStructure.IsSingLinePoint.exists_isConnected_reg_subset",
+    "GX.SingularChartStructure.IsParticleStructure.exists_isConnected_reg_nhds",
+    "GX.exists_isParticleStructure_isConnected_reg"
+  ],
+  "status": "closed",
+  "statement": "N18 section 4 / N19 section 3 as stated: every point x read at the vertex of some e(e(L)) (IsSingLinePointVia, every link type, every kappa) has, inside every neighbourhood U of x, an open V containing x with V minus A.sing connected (IsConnected, hence non-empty); equivalently these V form a basis of the neighbourhoods of x. Corollaries for every singular-line point (IsSingLinePoint) and for every singular point of a particle structure (IsParticleStructure.exists_isConnected_reg_nhds).",
+  "hypotheses": [
+    {"paper": "singular point of a particle structure (N18 section 4)", "here": "generalised", "note": "every point with a vertex reading IsSingLinePointVia x Delta, any link type, any kappa; the particle-structure form is a corollary"},
+    {"paper": "the transport step", "here": "generalised", "note": "IsIso.exists_isConnected_reg_subset holds for every (G, X) with [ContinuousConstSMul G X] (the ambient instance of SingularChartStructure.IsIso) and uses only the singular-set clause of IsIso; its hypothesis hB (the property at phi x) has the instance GammaLinkCircle.DevData.exists_isConnected_reg_subset_of_mem_O at the vertex of e(e(L))"}
+  ],
+  "instances": [
+    "GX.exists_isParticleStructure_isConnected_reg: the elliptic suspension of cone angle pi (GX.exists_isMassiveParticleStructure), every kappa, is a particle structure with a singular point x at which every neighbourhood contains an open V with V minus sing connected and non-empty",
+    "hypothesis of the main lemma (IsSingLinePointVia): GX.GammaLinkCircle.DevData.isSingLinePointVia_singLine kappa s (strict, SingularLines)",
+    "hypothesis hB of the transport lemma: fun W hW => Delta.exists_isConnected_reg_subset_of_mem_O kappa hO hW"
+  ],
+  "findings": [
+    "colI_v1.tex l.2611 (proof of bbslem:coincide): the printed step at a singular point rests on « a finite number of singular lines in M »; the connectedness of the regular part of small neighbourhoods of a singular point, proved here for every singular point of a particle structure (and every singular-line point, every link type), supplies what step (b) needs without finiteness (N18 section 4). Not a defect of a statement: the lemma is a replacement of a proof step."
+  ],
+  "questions": [],
+  "extra_decls": [
+    "GX.BiSusp.isConnected_compl_poles",
+    "GX.SingularChartStructure.IsIso.exists_isConnected_reg_subset"
+  ],
+  "kb_proposals": [
+    "Every singular-line point of a singular kappa-structure (IsSingLinePointVia, any link type) has a basis of open neighbourhoods V with V minus sing connected and non-empty: GX.SingularChartStructure.IsSingLinePointVia.hasBasis_isConnected_reg; for a particle structure use IsParticleStructure.exists_isConnected_reg_nhds (GXScaffold.BBS.RegConnected).",
+    "Local topological properties of the regular part move through an isomorphism of singular (G, X)-structures by its first clause alone; GX.SingularChartStructure.IsIso.exists_isConnected_reg_subset is the pattern (V := phi.source inter phi preimage W, V minus A.sing = phi.symm image of (W minus B.sing)).",
+    "In e(e(L)), Susp.ball eps minus sing is suspCone (BiSusp.poles L)ᶜ inter Susp.ball eps (GX.GammaLinkCircle.DevData.ball_diff_sing), and (poles S)ᶜ is connected for a connected S (GX.BiSusp.isConnected_compl_poles, image of S x ]0, pi[ under mk with projIcc)."
+  ],
+  "notes": "Imports the strict GX.BBS.ParticleStructure and GX.BBS.FutPastLine only; typechecks under -DwarningAsError=true with no linter option set; ready to graduate to GX/BBS/RegConnected.lean as is (the roadmap title names that path). The one occurrence of the word sorry in the file is in the module docstring (« 0 `sorry` »)."
+}
