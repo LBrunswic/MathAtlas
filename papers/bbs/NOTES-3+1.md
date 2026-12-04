@@ -3868,3 +3868,178 @@ points (l.2027–2028) is a statement in the charts of `𝔢(L)`, and it is not 
   question of T-bbs-s6-extension-seq has to be answered.
 - § 3: `AdSBTZFundamental.lean` compiled, the component clause included.
 - § 4: the foliation file compiled when the target is dispatched.
+
+## N28 (2026-12-04) — after `ExtensionZorn`, `KStructureFamilyGlue` and `AdSBTZFundamental`: the Causality of a union of extensions is forced, not chosen; the sequence bound split at the localisation of curves; no one-dispatch route to a maximal marked AdS domain; the other component `D` of the tachyon cut
+
+*The planner's entry, for roadmap targets T-bbs-s6-extension-seq-union (new, ready),
+T-bbs-ads-btz-other-component (new, ready), T-bbs-ds-isotropic-foliation (made ready, unchanged
+scope, N27 § 4), T-bbs-s6-static-maximal (new, planned), and T-bbs-s6-extension-seq,
+T-bbs-s6-extension, T-bbs-ads-btz-lines (refined). **[l]** is a verbatim quote of a strict
+declaration or docstring of lean-gx or lean-causal at the hub's `HEAD` (859c50e6), with its file
+and line. **[t]** is a verbatim quote of `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the
+planner's reasoning, checked against the declarations it names but not compiled. No earlier entry
+is edited.*
+
+### Outcome
+
+- **§ 1.** N27 § 2's « first question » (which Causality the union of a sequence of extensions
+  carries) has no freedom in it. The Cauchy clause of an extension pins the precausality of its
+  Causality to the structure's, and a Causality is its precausality plus propositions. So the
+  union's Causality is `adsTimelikeCausality` of the glued structure, and the morphisms of the
+  order carry the Causalities automatically. No ruling is needed for it **[r]**.
+- **§ 2.** The sequence bound is split at the localisation of curves. First (ready): the union of
+  an increasing sequence of extensions, its forced Causality, and the fact that every causal
+  relation of the union already holds in one member. Then (planned): the Cauchy clause through
+  lean-causal's directed-union theorem, which asks antisymmetry of `≤` on the union. That
+  antisymmetry follows from the members' causality, which `extensionTargets` does not contain.
+  Carrying `D.IsCausal` in the class is a definitional choice with a precedent
+  (`CauchyImageClosed`) **[r]**.
+- **§ 3.** (c) of the caller's list: a genuine instance of `SeqBound ∧ CountableCofinality`
+  through a maximal marked domain has no one-dispatch route. The static domain of `ũAdS₃` marked
+  by `θ = 0` is the natural candidate. Its maximality among particle targets needs two statements
+  the library does not have **[r]**.
+- **§ 4.** The other component `D` of the tachyon cut (l.1218–1219) has a coordinate route in the
+  hemisphere picture of `AdSCoverFutures` **[r]**.
+
+### 1. The Causality of the union is forced
+
+**[l]** `lean-gx/GX/BBS/CauchySurface.lean` l.99–101: « def IsCauchySurfaceFor (C : Causal.Causality M) (S : Set M) : Prop :=
+  C.toPrecausality = A.precausality ∧ A.IsSpacelikeSurface S ∧ A.IsAcausal S ∧
+    C.IsAcausal S ∧ C.IsAchronal S ∧ C.IsCauchySurface S »
+
+**[l]** `lean-causal/Causal/Causality.lean` l.74–77: « A **causality** on `M` (`defi:causalite`): a precausality whose chronological relation is
+contained in the causal one, axiom (c), and is open. -/
+@[ext]
+structure Causality (M : Type u) [TopologicalSpace M] extends Precausality M where »
+
+The three further fields (l.78–83) are propositions: `le_of_lt`, `isOpen_lt_right`,
+`isOpen_lt_left`.
+
+**[l]** `lean-gx/GX/BBS/TimelikeCausality.lean` l.853–854: « theorem adsTimelikeCausality_toPrecausality (hA : A.HasTimelikeLines) :
+    (A.adsTimelikeCausality hA).toPrecausality = A.precausality := rfl »
+
+**[l]** `lean-gx/GX/BBS/ExtensionOrder.lean` l.102–104: « * The order does not see the Causalities
+beyond the Cauchy clause: `j` need not carry `D₁` to
+  `D₂` (an `IsEMorphism` follows, `IsIsometricEmbedding.isEMorphism`), and two extensions with the
+  same `(N, B, i)` and different `D` are equivalent. »
+
+**[r]** For an extension `e`, `e.isCauchy` contains `e.B.IsCauchySurfaceFor e.D (e.i '' S)`, whose
+first clause is `e.D.toPrecausality = e.B.precausality`. Two Causalities with the same
+precausality are equal, by `Causality.ext` and proof irrelevance on the three propositional
+fields. So `e.D` is a function of `(N, B)`. For a particle structure, `IsParticleStructure.hasTimelikeLines`
+gives `HasTimelikeLines`, and `e.D = e.B.adsTimelikeCausality _`. The « different `D` » of the
+quote above cannot occur. Its first sentence is true, but it does not obstruct anything: every
+isometric embedding is an `IsEMorphism` for these Causalities. N27 § 2's worry was that
+`FamilyGlueData.causality` needs `CompatibleAlong`. That worry is moot, because the union's
+Causality is not glued from the members' Causalities. It is the Causality of the glued structure,
+`(seqGlue _).adsTimelikeCausality _`, with `HasTimelikeLines` from `IsParticleStructure.familyGlue`.
+This is forced by the definition of record, not chosen. DEC-213 is not invoked.
+
+### 2. The sequence bound, split at the localisation of curves
+
+**[l]** `lean-causal/Causal/MaximalZorn.lean` l.93–96: « theorem isCauchySurfaceOn_sSup_of_directedOn [T2Space M] {𝒰 : Set (Opens M)}
+    (h𝒰 : DirectedOn (· ≤ ·) 𝒰)
+    (hanti : ∀ ⦃x y : M⦄, C.le (sSup 𝒰) x y → C.le (sSup 𝒰) y x → x = y)
+    (hU : ∀ U ∈ 𝒰, C.IsCauchySurfaceOn U S) : C.IsCauchySurfaceOn (sSup 𝒰) S := by »
+
+**[l]** `lean-gx/GX/BBS/CauchyImageClosed.lean` l.61: « | `M'` causal (implicit in the paper's globally hyperbolic setting) | ⚠ carried `D.IsCausal`, as in `isCauchySurface_image` | »
+
+**[r]** *Localisation.* Let `B` be a singular κ-structure on `N` and `𝒰` a directed family of opens
+with `sSup 𝒰 = ⊤`. Then `B.precausality.le ⊤ x y` holds iff `B.precausality.le U x y` for some
+`U ∈ 𝒰`, and likewise for `lt`. The relation is `TransGen (CurveJoin …)`
+(`precausality_le_iff`), so a witness is finitely many curves. Each one has a compact image on
+its parameter interval, so it lies in one member, and directedness gives one member for all of
+them. This holds for every directed open cover; the sequence case is one instance. With
+`𝒰 = {range ι n}`, the transfer through the isometric embedding `ι n`
+(`IsIso.isCurve_symm_comp`, `transGen_curveJoin_symm`, as in `precausality_restrictOpens_le_iff`)
+turns « `le (range ι n)` in the union » into « `le ⊤` in `N n` ».
+
+*Consequences, all from the localisation.* (a) The union is causal if every member is. (b) `i(S)`
+is acausal and achronal for the union's Causality, because it is so in every member and
+`ι n ∘ i_n = i`. (c) `i(S)` is `B`-acausal, for FutPast's curves, by the same compactness. (d) `i(S)`
+is a space-like surface by `IsIso.isSpacelikeSurface_image` through `ι 0`. This is
+T-bbs-s6-extension-seq-union.
+
+*The Cauchy clause.* Then `D.IsCauchySurfaceOn (range ι n) (i '' S)` is the member's Cauchy
+surface carried through the isometric homeomorphism onto the open `range ι n`
+(`RestrictCauchy.isCauchySurfaceOn_restrict_toSubtype_iff`, lean-causal's transport along a causal
+isomorphism). The quote above then gives `D.IsCauchySurface (i '' S)`, once `hanti` holds. By (a),
+`hanti` holds when every member is causal. `extensionTargets` does not ask this, and no theorem
+of the hub derives causality from a Cauchy surface of a singular κ-structure. The paper's route
+to it is `bbsprop:ghtime` (a Cauchy time function), which is T-bbs-s6-cauchy on T-bbs-s6-stable.
+So T-bbs-s6-extension-seq proves `SeqBound` for the class `extensionTargets ∧ D.IsCausal`. It can
+use `extensionTargets` itself only if the closer derives the members' causality. This class is a
+definitional choice: the theorems of `ExtensionOrder` and `ExtensionZorn` are already stated for
+any `P ⊆ extensionTargets`, and `CauchyImageClosed` carries `D.IsCausal` on the same grounds. It is
+named for a delegated DEC row so that the maximality obtained (`IsMaximalFor` relative to the
+causal class) is the one of record.
+
+### 3. A maximal marked AdS domain: no one-dispatch route
+
+**[l]** `lean-gx/GX/Lorentz/StaticDomainCauchy.lean` l.516–517: « **The domain `{|θ| + d(Y, Y₀) < π/2}` of `ũAdS₃`** (`Y₀` the pole over `y = 0`): the domain
+of dependence of the slice `θ = 0` (N21 § 2). »
+
+**[l]** `lean-gx/GX/BBS/ExtensionZorn.lean` l.76–77: « the obstruction is a maximality theorem for an explicit marked AdS
+  domain (every Cauchy embedding of it into a Hausdorff, second countable particle structure onto) »
+
+**[r]** Candidate: `(adsStaticDomain, θ = 0)`. If it is maximal for the class `P`, then
+`seqBound_countableCofinality_of_isMaximalFor` gives both hypotheses for its extensions, and its
+identity is the top. The usual Lorentzian argument has two steps, and neither is in the hub.
+
+1. *No singular line in a target.* Let `i` be a Cauchy embedding into a particle target `N`. A
+   singular point of `N` lies on a time-like singular line. If a maximal such line, as a causal
+   curve of `D`, is inextensible, it meets `i(S)`. But `i(S)` is regular, since `ũAdS₃` has no
+   singular point. So `N` would be regular. The inextensibility of a maximal singular line is not
+   proved anywhere (FutPastLine and SingularLineCurves work at a line point, not along a whole
+   line).
+2. *Uniqueness of the development.* A regular AdS spacetime with a Cauchy surface isometric to `ℍ²`
+   that contains `D(ℍ²)` must equal it. This is the uniqueness of the maximal globally hyperbolic
+   development for constant curvature. It needs the splitting `N ≅ S × ℝ` (`bbscor:splitting`,
+   T-bbs-s6-cauchy) and a developing map of a simply connected regular κ-structure into `ũAdS₃`
+   that is injective on `N`. Neither is in lean-gx.
+
+The cheap alternative is a contrived class whose extensions of the static base form finitely many
+isometry classes. It still needs an isometric embedding of a connected domain of `ũAdS₃` into
+`ũAdS₃` to be the restriction of an isometry, and the class it gives is not one the paper uses.
+So no instance target is made ready. T-bbs-s6-static-maximal (planned) records steps 1–2 as the
+route.
+
+### 4. The other component `D`
+
+**[t]** l.1216–1219: « The union $c \cup c_+ \cup P_1 \cup P_2$ disconnects », then « $\uAdS_3$. One
+of these components, denoted $W$, is contained in the future of $c$
+and the past of $c_+$. Let $D$ be the other component, containing the future of
+$c_+$ and the past of $c$. »
+
+**[l]** `lean-gx/GX/BBS/AdSCoverFutures.lean` l.657–658: « /-- **`I⁺(z) = {w | d(Y_z, Y_w) < θ_w − θ_z}`** in `ũAdS₃`. -/
+theorem iplus_adsCover (z : AdSCover 2) : »
+
+**[l]** `lean-gx/GX/BBS/AdSBTZFundamental.lean`, SCOPE (a): « the component `D`. » (under « Not here »).
+
+**[r]** `c̃` lies in `{θ = 0}` and `c̃₊` in `{θ = π}`, and the closed hull `adsBTZWHull` lies in
+`{0 ≤ θ ≤ π}`. So `I⁺(c̃₊) ⊆ {θ > π}` and `I⁻(c̃) ⊆ {θ < 0}`, through `iplus_adsCover` (the angle
+increases strictly along a chronological relation). These two open slabs are path connected and
+miss the cut and `W̄`. In hemisphere coordinates, with `d = d(Y, Y(c̃))` and `d < π/2` on the open
+hemisphere, `E = {d < θ < π − d}`. So `ũAdS₃ ∖ Ē` has two pieces, a lower one `{θ < d}` and an
+upper one `{θ > π − d}`, and they do **not** meet. They are joined through `E ∖ W̄`. Its two parts,
+`{φ > φ₁ + ζ}` and `{φ < φ₁}`, are connected, because they are rapidity strips under
+`adsBTZDomainHomeo`. Each reaches the light-like frontier of `E` off `c̃ ∪ c̃₊`, where the rapidity
+tends to `±∞`, so those frontier points are outside the hull. Each such frontier half-plane
+borders both the lower and the upper piece. So `D := ũAdS₃ ∖ (W̄ ∪ cut)` is connected. It is
+then the second and last component: the complement of the cut is exactly `W ∪ D`, and
+`frontier_adsBTZW_subset` makes `W` clopen there. It contains `I⁺(c̃₊) ∪ I⁻(c̃)`, and its closure
+contains `P₁ ∪ P₂`, which the gluing of l.1222–1223 needs. The connectedness of `D` is the
+closer's first check. If it fails, the closer proves the containments and discloses the
+component count.
+
+### 5. What would settle this entry
+
+- § 1: the union target compiled with `D` defined as `adsTimelikeCausality` and the uniqueness
+  `D' = D` for every Causality `D'` with `D'.toPrecausality = B.precausality`.
+- § 2: the localisation lemma compiled for every directed open cover; then the Cauchy clause, and a
+  DEC row fixing the causal class, or a proof that a Cauchy surface makes these spacetimes causal
+  (which would make the class `extensionTargets` itself).
+- § 3: either the inextensibility of a maximal time-like singular line together with MGHD
+  uniqueness for regular κ = −1 structures, or a strictly increasing chain of extensions of
+  uncountable cofinality (which would refute `CountableCofinality` for that class).
+- § 4: `AdSBTZOtherComponent.lean` compiled, the connectedness included.

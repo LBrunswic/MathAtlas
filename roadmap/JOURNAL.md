@@ -1909,3 +1909,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 4fcee779 b1105551 d871e826 069c4dbb (ledgers)
 - wall time: 14:55–15:45; agents in parallel: 3
 - next: the planner (T-bbs-s6-extension-seq: SeqBound through the family gluing; T-bbs-ds-isotropic-foliation is fully specified)
+
+## 2026-12-04 16:00 · plan (BBS, twenty-first)
+- planner: ready T-bbs-s6-extension-seq-union (the union of an increasing sequence of extensions: Hausdorff, second countable, particle, its forced Causality, the marking space-like and acausal), T-bbs-ads-btz-other-component (the other component D of the BTZ cut), T-bbs-ds-isotropic-foliation (the global foliation); T-bbs-s6-extension-seq refined (Cauchy clause, SeqBound), new planned T-bbs-s6-static-maximal (a top extension for the static domain needs an inextensibility lemma and uniqueness of the maximal development, neither in the hub); NOTES N28
+- finding: the Causality of an extension is forced by the Cauchy clause (no choice); the real residual is the members' causality
+- delegated ruling DEC-279: the class for the sequence bound carries D.IsCausal, « maximal » relative to it
+- curation: the extension1 blocker re-pointed
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-extension-seq-union, T-bbs-ads-btz-other-component, T-bbs-ds-isotropic-foliation
