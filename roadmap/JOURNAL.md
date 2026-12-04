@@ -2106,3 +2106,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: e0c0e487 2381a15a ce3e41ef ef8396f7 (ledgers last)
 - wall time: 00:45–01:40; agents in parallel: 3
 - next: T-bbs-ads-static-domain-causal (ready); germ-ext-line and line-time now unblocked (planner or direct)
+
+## 2026-12-05 02:50 · wave of 3 · T-bbs-ads-static-domain-causal, T-bbs-s6-germ-ext-line, T-bbs-s6-line-time
+- T-bbs-ads-static-domain-causal: static domains globally hyperbolic, Tarentin and push-up without ProperSpace (ũAdS₃, H_α); 0 < f ↔ 0 < g not needed; audit clean
+- T-bbs-s6-germ-ext-line: A3 at corresponding pairs of line points; both germ fields of NoCorrInterface under (K); bbsprop:extension2 for DEC-279's class now rests on (K) and the cone slices at line points; audit minor (checklist fixed by the master)
+- T-bbs-s6-line-time: partial. The regular half graduated (GX.Lorentz.LineStaticCausal: the static chart a ChartIso at regular points, a local time function; audit minor, docstrings fixed); the whole-ball statement stays in the scaffold (GXScaffold.Lorentz.LineStaticCausalLine) on one tagged sorry exists_isoNear_line (four steps: carry the curve clause, KLe for every chart value, regular pairs near the line, the converse). Status back to planned for the planner to split
+- for T-bbs-ads-static-domain-member: the audit lists what the subtype still needs for isCompact_slabs_of_pushUp (instances, CausallyArcConnected, a time function, Z±, NoPastEndpoint, NonemptyChronalCones; a lt/le transfer lemma for restrict.toSubtype)
+- lean-gx: 225 strict files (1 new scaffold file, 1 tagged sorry)
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 41612d48 b53f4ac1 111310f1 9f33dd07 (ledgers last)
+- wall time: 01:45–02:50; agents in parallel: 3
+- next: the planner (line-time's line-point half, static-domain-member, cone-slice-line, the (K) inputs with singular lines)
