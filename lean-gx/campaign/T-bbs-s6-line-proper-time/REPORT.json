@@ -1,0 +1,112 @@
+{
+ "target": "T-bbs-s6-line-proper-time",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/BBS/LineProperTime.lean",
+  "scaffold/GXScaffold.lean (one import line added: GXScaffold.BBS.LineProperTime)"
+ ],
+ "builds": true,
+ "warningAsError": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": {
+  "(i) proper time": [
+   "GX.timeSign",
+   "GX.lineTheta",
+   "GX.lineUnit",
+   "GX.isFutureTimelike_lineUnit",
+   "GX.kStraight_neg_one_smul",
+   "GX.lineTheta_mem_Ioo",
+   "GX.continuous_lineTheta",
+   "GX.range_lineTheta",
+   "GX.isOpenEmbedding_lineTheta",
+   "GX.strictMono_lineTheta",
+   "GX.strictAnti_lineTheta",
+   "GX.lineTheta_injective",
+   "GX.GammaLinkCircle.lineVal_singLine",
+   "GX.GammaLinkCircle.lineVal_singLine_neg_one",
+   "GX.GammaLinkCircle.lineCoord",
+   "GX.GammaLinkCircle.lineCoord_singLine",
+   "GX.GammaLinkCircle.continuous_lineCoord",
+   "GX.pageA_singLine",
+   "GX.GammaLinkCircle.DevData.singLine_pageA_of_mem_sing"
+  ],
+  "(ii) centring": [
+   "GX.kTrLin_cos_sin",
+   "GX.trTau_neg_one",
+   "GX.GammaLinkCircle.DevData.singLine_mem_centrePH_source_iff",
+   "GX.GammaLinkCircle.DevData.centrePH_singLine",
+   "GX.GammaLinkCircle.DevData.centrePH_singLine_of_lt",
+   "GX.GammaLinkCircle.DevData.exists_centrePH_singLine_wrap"
+  ],
+  "(iii) vertex germs": [
+   "GX.GammaLinkCircle.DevData.vertex_germ_singLine",
+   "GX.lineTheta_lorentz",
+   "GX.lineTheta_smul"
+  ],
+  "(iv) chart changes": [
+   "GX.GammaLinkCircle.DevData.exists_lineTheta_add",
+   "GX.GammaLinkCircle.DevData.exists_lineCoord_add"
+  ],
+  "instance": [
+   "GX.flip_lineTheta"
+  ]
+ },
+ "status": {
+  "(i)": "closed: theta_L(s) = eps_p * 2 arctan(s sqrt(-Q p)/2), the target's expected normalisation, verified against kStraight (Xi_{-1}(s p) = (cos theta, sin theta e_p), e_p future unit), lineVal and kTrLin; an open embedding of R onto ]-pi, pi[",
+  "(ii)": "partial: proved modulo 2 pi on the whole source (centrePH_singLine) and exactly when |theta(s) - theta(c)| < pi (centrePH_singLine_of_lt); the literal clause fails on part of the source (exists_centrePH_singLine_wrap, every time-like Delta)",
+  "(iii)": "closed and generalised: every kappa, only L' time-like assumed (L time-like follows from c^2 Q(p') = Q(p))",
+  "(iv)": "closed: in the parameter (exists_lineTheta_add) and in the trans-field form of Causal.IsTranslationAtlas at every point of the source (exists_lineCoord_add)"
+ },
+ "hypotheses": [
+  {
+   "target": "(iii) L and L' time-like",
+   "here": "weakened",
+   "note": "only Q(p') < 0; every kappa"
+  },
+  {
+   "target": "(ii) wherever singLine L s is in the source",
+   "here": "corrected",
+   "note": "modulo 2 pi; exact under |theta(s) - theta(c)| < pi"
+  }
+ ],
+ "instances": [
+  "GX.flip_lineTheta: L, C, Delta from GX.exists_timelike_line_futpast (Q(p) < 0, Q(-p) < 0); psi = (suspCongr BiSusp.flip).toOpenPartialHomeomorph is an isomorphism e(e(L)) -> e(e(L^-)) at every kappa (isLiftedIso_flip.kSusp_isIso_congr), fixes the vertex singLine L 0, sends singLine L s to singLine L (-s), theta_{-p}(-s) = theta_p(s), and any c with psi(singLine L s) = singLine L (c s) near the vertex is -1: it inhabits the hypotheses of vertex_germ_singLine and exists_lineTheta_add / exists_lineCoord_add (kappa = -1, both time-like).",
+  "The hypotheses of the centring lemmas (Q(p) < 0) are inhabited by the same C; exists_centrePH_singLine_wrap holds for every time-like Delta."
+ ],
+ "findings": [
+  "Target clause (ii) (roadmap block of T-bbs-s6-line-proper-time, from NOTES-3+1 N31 § 1 'Centring', [r]) holds only modulo 2 pi. On the line the source of centrePH (-1) c is {s : tau_c < cos theta(s), tau_c < cos(theta(s) - theta(c))}, tau_c = (cos theta(c) - 1)/2, which contains points with |theta(s) - theta(c)| > pi: the AdS time-like geodesic is closed and R_{c/2} wraps around it. Lean counterexample for every time-like Delta: theta(c) = 2 pi/3, s = -c, |theta(s) - theta(c)| = 4 pi/3, and theta(s) - theta(c) is the parameter of no line point (GX.GammaLinkCircle.DevData.exists_centrePH_singLine_wrap). The corrected statement, image = line point of parameter theta(s) - theta(c) + 2 pi k with k in Z, and k = 0 when |theta(s) - theta(c)| < pi, is proved; clause (iv) and the translation-atlas use are unaffected because the constant there is local. This concerns the planner's note, not a printed statement of colI_v1.tex.",
+  "Clause (iii) holds at every kappa and needs only L' time-like; the identity psi(singLine L s) = singLine L' (c s) holds for any kappa and any L with Q(p') != 0 or rho' = 1 (the hypothesis of vertex_reading_lineVal), theta enters only through the algebra of c.",
+  "The route of (iii) through the limit t -> 0, pi on vRegion is not needed: the strict vertex_reading_lineVal (FutPastConverse) already transports the line values by diag(1, B) near the vertex."
+ ],
+ "questions": [
+  "The roadmap block names the file lean-gx/GX/BBS/LineProperTime.lean; the dispatch names scaffold/GXScaffold/BBS/LineProperTime.lean. I wrote the scaffold file (the dispatch); it passes -DwarningAsError=true and imports strict GX modules only, ready to graduate by git mv.",
+  "The line chart of record: I took lineCoord = theta_p o pageA, defined and continuous on all of e(e(L)) and equal to theta_p(s) on singLine L s (pageA is the continuous inverse of the line). Another choice (theta composed with a chosen inverse of singLine on the singular set only) would agree on the singular set, which is all IsTranslationAtlas reads."
+ ],
+ "extra_decls": [
+  "GX.exists_int_of_cos_sin_eq",
+  "GX.cos_two_mul_arctan",
+  "GX.sin_two_mul_arctan",
+  "GX.cos_lineTheta",
+  "GX.sin_lineTheta",
+  "GX.lineTheta_neg",
+  "GX.lineTheta_zero",
+  "GX.timeSign_eq_or",
+  "GX.timeSign_mul_self",
+  "GX.fst_ne_zero_of_minkQ_neg",
+  "GX.fst_neg_of_not_pos"
+ ],
+ "kb_proposals": [
+  "At kappa = -1, Q(p) < 0, the time-oriented proper time of the singular line of e(e(L)) is GX.lineTheta p s = eps_p * 2 arctan(s sqrt(-Q p)/2); GX.kStraight_neg_one_smul reads Xi_{-1}(s p) = (cos theta, sin theta * GX.lineUnit p), and GX.kTrLin_cos_sin says R_{c/2} rotates that geodesic by -theta(c).",
+  "centrePH (-1) c shifts the line parameter theta by -theta(c) only modulo 2 pi on its source (GammaLinkCircle.DevData.centrePH_singLine); use centrePH_singLine_of_lt, which needs |theta(s) - theta(c)| < pi, and keep that bound eventually by continuity.",
+  "pageA is the continuous inverse of the singular line: GX.pageA_singLine and GammaLinkCircle.DevData.singLine_pageA_of_mem_sing; the line chart of record is GammaLinkCircle.lineCoord = lineTheta p o pageA.",
+  "The chart-change lemma of the line development at kappa = -1, in the form of the trans field of Causal.IsTranslationAtlas, is GammaLinkCircle.DevData.exists_lineCoord_add (both lines time-like).",
+  "For a vertex germ, vertex_reading_lineVal (FutPastConverse) gives psi(singLine L s) = singLine L' (c s) in a few lines (GammaLinkCircle.DevData.vertex_germ_singLine); no limit t -> 0, pi is needed."
+ ],
+ "notes": "Sorry-free, standard axioms only, passes lake env lean -DwarningAsError=true, sets no linter option, imports GX.BBS.TimelikeCausality and GX.BBS.VertexGermRigidityAll only. Name-clash check: the file elaborates with `import GX` in place of its imports, and scaffold/GXScaffold.lean elaborates after `lake build GXScaffold.BBS.LineProperTime`. Nothing is marked (no label). The atlas assembly (indexing by A.sing, vertex readings) is left to T-bbs-s6-line-inextensible."
+}
