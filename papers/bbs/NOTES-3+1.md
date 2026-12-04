@@ -5242,3 +5242,375 @@ declarations first. The target stays planned, owner planner.
   along their maximal common sub-extension is not Hausdorff, which would make `bbsprop:extension2`
   false as printed.
 - § 4: a check of the κ-suspension's coordinates for a static time.
+
+## N36 (2026-12-04) — after `CountableCofinality`, `CommonSubExtension` and `ExtensionGlue`: the Hausdorffness of the gluing (l.2708–2750) is Sbierski's Thm 3.13 over an interface; what of lean-causal's route is model-free and what needs the κ-structure; the static chart of a time-like line as the one local lemma behind push-up, local time, slices and the static particle
+
+*The planner's entry, for roadmap target T-bbs-s6-glue-hausdorff (research, owner planner), which
+it carries out and splits: T-bbs-s6-corr-common-sub, T-bbs-s6-germ-ext-regular,
+T-bbs-s6-cone-slice-regular and T-bbs-s6-spherical-cone (new, ready), T-bbs-s6-no-corresponding,
+T-bbs-s6-germ-ext-line, T-bbs-s6-cone-slice-line and T-bbs-s6-cbg-causal-inputs (new, planned),
+T-bbs-s6-extension2 (re-pointed), T-bbs-s6-line-time, T-bbs-s6-pushup and T-bbs-s6-gh-particle
+(refined). **[l]** quotes a strict declaration of lean-gx at the hub's `HEAD` f81ae082, or of
+lean-causal at lean-gx's pin 51cbb004 (read in `lean-gx/.lake/packages/Causal/lean-causal/`),
+with file and line; « scaffold » marks a quote of `lean-causal/scaffold/` at the hub's `HEAD`.
+**[t]** quotes `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning,
+checked against the declarations it names, not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** The printed proof (Zorn on causal curves in `S⁺₁`, then « By compactness of `l₁` »)
+  needs the openness of the corresponding set along a curve, which it does not prove. Sbierski's
+  route does not need it: a corresponding point minimal in `J⁻` (Lemma 3.9), a germ of `ψ` there
+  (Lemma 3.8), a slice (Thm 3.6). That route is the one of record (proposed delegated reading
+  **R1**, factorisation) **[r]**.
+- **§ 2.** Of lean-causal's Thm 3.13, everything is model-free except four facts:
+  - the causal calculus of a globally hyperbolic member (compact diamonds, Tarentin, push-up,
+    compact `J⁺(S) ∩ J⁻(x)`), consumed through `KSide`;
+  - the germ extension at a corresponding pair (A3);
+  - the cone slice at a boundary point (B4);
+  - injectivity of the enlarged map, which lean-causal gets from a time function.
+
+  `singularFlatAxioms` enters only through push-up, Tarentin, causal arc-connectedness, chronal
+  neighbours and `K⁻` density. At κ = −1 with `Sing = ∅` (no BTZ point), each of these is either
+  in lean-gx already or is a consequence of push-up **[r]**.
+- **§ 3.** The three model-free ports and the regular-point cases of A3 and B4 are closer-sized
+  now. They are four ready targets, with the spherical cone (§ 5) **[r]**.
+- **§ 4.** The assembly is a Thm 3.13 for common sub-extensions over a named interface. It
+  includes the injectivity of the enlarged map, from the germs on both sides and the identity
+  principle, with no time function. It waits on the three ports **[r]**.
+- **§ 5.** At a line point, every missing local fact is a consequence of one lemma, **the static
+  chart of a time-like line**: a causal isomorphism from a neighbourhood of a line point of
+  `e(𝔢(L))` onto an open set of the static spacetime `ℝ × H_α`, with the line going to
+  `ℝ × {apex}` (`H_α` the spherical cone of angle `α` and radius `π/2`). The missing facts are
+  push-up, a local time function, the cone slice, and the instance of T-bbs-s6-gh-particle.
+  The metric part, `H_α`, is ready. The chart is T-bbs-s6-line-time, re-scoped; its first
+  question is unchanged **[r]**.
+- **§ 6.** The causal inputs (compact diamonds and Tarentin) for DEC-279's class are a Geroch
+  (iii)⇒(i) at κ = −1. lean-causal's engine for it is sorry-free but lives in the scaffold. This
+  part is planned, owner planner **[r]**.
+- **§ 7.** The frontier beyond `bbsprop:extension2`:
+  - `bbsrem:uniqueness_maximal_globally_hyperbolic` needs § 7's surgery. That is a scope
+    question.
+  - The orbit package of DEC-215 is now a planned master target.
+- Proposed readings: **R1** (§ 1, factorisation). A second one, on § 7's scope, is left as the
+  question of a needs-ruling target. OQ-175 is untouched.
+
+### 1. The printed argument, and the route of record
+
+**[t]** l.2578: « From now we assume that $M$ is globally hyperbolic, admitting a compact Cauchy
+surface $S$. » l.2465: « A singular AdS spacetime is globally hyperbolic if it admits a Cauchy
+surface. »
+
+**[t]** l.2716–2718: « Up to time reversal, we can assume that $x_1$ lies
+in $S^+_1$: it implies that all the $\varphi_1(y_n)$ lies in $I^-(S^+_1)$, and that,
+if $U_1$ is small enough, $U_1 \cap I^-(x_1)$ is contained in $\varphi_1(M')$. It is an open
+subset, hence $\varphi$ extends to some AdS isometry $\overline{\varphi}$ between $U_1$ and $U_2$
+(reducing the $U_i$ if necessary). »
+
+**[t]** l.2732: « By compactness of $l_1$, this extension can be performed along the entire
+$l_1$, »
+
+**[r]** The printed proof has three steps.
+- *The germ.* « $U_1 \cap I^-(x_1)$ is contained in $\varphi_1(M')$ » is lean-causal's
+  `Kminus_inter_Jplus_subset_of_causallyConvexIn` (CorrespondingPoints.lean l.129), provided `x₁`
+  has a neighbourhood inside `J⁺(S₁)`. That proviso is `KSide.separates`.
+- *The minimal point.* « It is an open subset, hence φ extends » reads the isometry on one
+  connected piece and extends it. That is A3.
+- *The continuation.* Zorn gives a maximal past causal curve `l₁ ⊆ S⁺₁` and its endpoint `y₁`.
+  Carrying the germ along `l₁` « by compactness » needs every point of `l₁` to correspond to a
+  point of `S⁺₂`, and the germs to agree on overlaps. That is Sbierski's Lemma 3.8 (`C` open in
+  `∂U`) together with `prop:C_connexe` (`C` closed), neither of which the paper proves.
+
+Sbierski's Lemma 3.9 reaches a point with (3.10) directly: a `≤`-minimal point of the compact
+`J⁺(S) ∩ J⁻(p₀) ∩ ∂U` corresponds to some point, by the cluster argument
+(`IsCorrPair.exists_corresponds_of_le`). No continuation along a curve is needed. Lemma 3.11 then
+gives the slice. Hence reading **R1**, below, on factorisation grounds: the route of record is
+Sbierski's. The paper's continuation is recorded as a finding on the proof, not on the statement.
+
+### 2. Anatomy of lean-causal's Thm 3.13: model-free, and what the geometry supplies
+
+**[l]** `Causal/CBG/NoCorresponding.lean` l.396–399:
+« theorem exists_extension (h : CGHDData 𝔊 s t U ψ S)
+    (hC : (correspondingSet (U : Set M) ψ).Nonempty) :
+    ∃ (U' : Opens M) (ψ' : M → N), U < U' ∧ 𝔊.IsMor s t U' ψ' ∧ EqOn ψ' ψ U ∧
+      (𝔊.causality s).GloballyHyperbolicOn U' ∧ (𝔊.causality s).IsCauchySurfaceOn U' S := by »
+
+**[l]** `Causal/CorrespondingPoints.lean` l.291–302 (the structure all of Lemma 3.9 consumes):
+« structure KSide (C : Causality M) (S Sing : Set M) : Prop where
+  pushUp : C.PushUp
+  causal : C.IsCausal
+  isClosed_Jplus : ∀ x, IsClosed (C.Jplus ⊤ {x})
+  isClosed_Jminus : ∀ x, IsClosed (C.Jminus ⊤ {x})
+  Kminus_reg : ∀ x ∉ Sing, C.Kminus ⊤ {x} = C.Iminus ⊤ {x}
+  mem_Zminus : ∀ x ∉ Sing, x ∈ C.Zminus
+  Kminus_sing : ∀ x ∈ Sing, C.Kminus ⊤ {x} = C.Jminus ⊤ {x} \ {x}
+  Iminus_sing : ∀ x ∈ Sing, C.Iminus ⊤ {x} = ∅
+  dense : ∀ x, C.Jminus ⊤ {x} ⊆ closure (C.Kminus ⊤ {x})
+  separates : ∀ y ∈ C.Jplus ⊤ S \ S, C.Jplus ⊤ S ∈ 𝓝 y
+  isCompact : ∀ x, IsCompact (C.Jplus ⊤ S ∩ C.Jminus ⊤ {x}) »
+
+**[l]** `Causal/CBG/Corresponding.lean` l.237–240 and l.249–251: « theorem kSide_future (s :
+𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic) {S : Set M}
+    (hS : (𝔊.causality s).IsCauchySurface S) :
+    KSide (𝔊.causality s) S (𝔊.sing s 0) := by
+  have h := 𝔊.singularFlatAxioms s » … « isClosed_Jminus := hG.isClosed_Jminus_singleton
+h.tarentin
+      Kminus_reg := fun x hx => h.pushUp.Kminus_eq_Iminus ((h.mem_Zminus_iff x).2 hx)
+      mem_Zminus := fun x hx => (h.mem_Zminus_iff x).2 hx »
+
+**[l]** `Causal/CompactMinimal.lean` l.115–117: « theorem exists_minimal_of_isCompact [T2Space M]
+(hcaus : C.IsCausal)
+    (hcl : ∀ x, IsClosed (C.Jminus ⊤ {x})) {K : Set M} (hK : IsCompact K) (hne : K.Nonempty) :
+    ∃ p ∈ K, ∀ q ∈ K, C.le ⊤ q p → q = p := by »
+
+**[l]** `Causal/CBG/FromModel.lean` l.2234–2236: « theorem isCauchySurfaceOn_sup_of_slice
+[T2Space M] (hcaus : C.IsCausal) {S Γ : Set M}
+    (hac : C.IsAcausal S) {A N : Opens M} (hA : C.IsCauchySurfaceOn A S)
+    (hN : C.IsCauchySurfaceOn N Γ) (hΓ : Γ ⊆ A) : C.IsCauchySurfaceOn (A ⊔ N) S := by »
+
+**[r]** The route, field by field. Its pieces are in four places:
+- `CorrespondingPoints`, `CorrespondingSpacelike` and `CompactMinimal`: ETT layer, no model,
+  importable under `GX/Lorentz` (DEC-33);
+- `CBG/Corresponding` and `CBG/NoCorresponding`: Level A, over a `CBG.Geometry`;
+- `CBG/FromModel`'s `section ModelFree`, `GermPiece` and `SliceGeneral`: statements over
+  Causalities only, in a strict module that also builds Level B.
+
+| step | lean-causal | model-free? | input at κ = −1, DEC-279's class |
+|---|---|---|---|
+| `IsCorrPair` of a CGHD | `CGHDData.isCorrPair` (Corresponding l.198) | the proof is: two morphisms, causal convexity of `U` and `ψ(U)`, causal arc-connectedness | lean-gx has every piece: `IsCommonSub.isCauchyEmbeddingFor`, `causallyConvexIn_range` (CauchyConvex l.159), `IsIsometricEmbedding.le_range_iff`/`lt_range_iff` (ExtensionGlue § 1), `causallyArcConnected` (CauchyConvex l.120) |
+| the gluing is T2 iff `C = ∅` | `t2Space_gluing_iff` (NoCorresponding l.425) | yes (`Gluing`, `corresponds_iff_mem_gluingC`) | `t2Space_glue_iff` (KStructureGlue l.454): the same clause, unfolded |
+| `KSide` future and past | `kSide_future`/`_past` (Corresponding l.237, l.262) | the derivation is, from push-up, Tarentin, GH, `Zminus`/`Zplus`, density, curves extending, compact `J⁺(S) ∩ J⁻(x)` | push-up: regular points done (`pushUpOn_regOpens`), line points T-bbs-s6-pushup; `Zminus`/`Zplus`: `IsSingLinePointVia.mem_Zminus` (ChronalNeighbours l.255) and its twins; curves extend: `curvesExtendOn_of_t1_secondCountable` (T1, second countable); density: the non-BTZ branch of `SingularFlatAxioms.K_densite_sing` (SingularFlat l.478–509) uses push-up and `Zminus`/`Zplus` only; **GH, Tarentin and the compactness are missing** (§ 6) |
+| Lemma 3.9 | `exists_spacelike_corresponding` (NoCorresponding l.228) | yes, given `KSide`: minimal point + `exists_corresponds_of_le` + `K_monotone` | `K_monotone` with `Sing = ∅` is push-up (`q ≤ p₀`, `x ≪ q` ⇒ `x ≪ p₀`) |
+| A3, germ at a corresponding pair | field `germExt_future`/`_past` (Geometry l.346, l.360); discharged at Level B by `germ_ext_reg` (FromModel l.1768) | the piece is model-free: `germ_exists_piece` (FromModel l.1583), `germ_tendsto_of_corresponds` (l.1718), `germ_exists_open_subset_connectedComponentIn` (l.1560); only « one element of `G` on a connected regular piece, extended » is the model | regular `p`, `q`: GX's `IsIsoEmbedding.exists_smul_eq` (KStructureGlue l.124) and `kGroup_eq_of_eqOn` (VertexGermRigidity l.228); line points: § 5 |
+| A4, slice | field `slice_future`/`_past` (Geometry l.376, l.386); from B4 `coneSliceFuture`/`Past` (Geometry l.680, l.689) by `slice_future_of_cone` (FromModel l.2506) | the assembly is model-free (`isCauchySurfaceOn_sup_of_slice`, `extend_of_cauchy_nbhd`, `slice_assemble`) | regular points: a static cone slice through `exists_isIso_adsCover` (PushUpRegular l.164); line points: § 5 |
+| the enlarged map is a morphism | `isMor_piecewise` (NoCorresponding l.159) | the sheaf law of `IsMor` | `IsIso` is local (`isIso_of_locally_eqOn`, CommonSubExtension l.156) |
+| the enlarged map is injective | `IsCGHD.injOn` from the field `timeFunction` (Geometry l.319) | no | **replaced** (§ 4): germs from both sides and the identity principle, no time function |
+
+So at κ = −1, with no BTZ point, `singularFlatAxioms` reduces to push-up, Tarentin and facts
+lean-gx has. What has no strict form at κ = −1 is listed in §§ 5–6.
+
+### 3. What is closer-sized now
+
+**[l]** `lean-gx/GX/BBS/PushUpRegular.lean` l.164–165: « theorem exists_isIso_adsCover {x : M} (hx :
+x ∉ A.sing) :
+    ∃ ψ : OpenPartialHomeomorph M (AdSCover 2), x ∈ ψ.source ∧ ψ.source ⊆ A.singᶜ ∧ »
+
+**[l]** `lean-gx/GX/Lorentz/StaticDomainCauchy.lean` l.304–306: « theorem
+isCauchySurfaceOn_staticDomain [Causal.GeodesicSpace X] {g f : X → ℝ}
+    (hg : LipschitzWith 1 g) (hf : LipschitzWith 1 f) (hfg : ∀ x, 0 < f x ↔ 0 < g x)
+    (hcg : ∀ c : ℝ, 0 < c → _root_.IsComplete {x | c ≤ g x}) »
+
+**[l]** `lean-gx/GX/BBS/KStructureGlue.lean` l.124–127: « theorem IsIsoEmbedding.exists_smul_eq (h :
+B.IsIsoEmbedding A j) {w : W} (hw : w ∉ B.sing)
+    {b : OpenPartialHomeomorph W X} (hb : b ∈ B.atlas) (hwb : w ∈ b.source)
+    {e : OpenPartialHomeomorph M X} (he : e ∈ A.atlas) (hwe : j w ∈ e.source) :
+    ∃ g : G, ∀ᶠ w' in 𝓝 w, e (j w') = g • b w' := by »
+
+**[r]** Three targets, pairwise independent.
+
+**(a) T-bbs-s6-corr-common-sub**, `GX/Lorentz/CommonSubCorrespond.lean`. It covers the rows
+« IsCorrPair », « T2 iff `C = ∅` », « KSide » and « Lemma 3.9 » of the table.
+- The `KSide` row takes the four missing facts as hypotheses: `D.GloballyHyperbolic`,
+  `D.Tarentin`, `D.PushUp`, and the two compactnesses.
+- Everything else is derived.
+- It is the first piece of the interface of § 4.
+
+**(b) T-bbs-s6-germ-ext-regular**, `GX/Lorentz/GermExtRegular.lean`: A3 when `p` and `q` are
+both regular, past and future (the future form for `C.dual`, as `germ_ext_reg` does).
+- `germ_exists_piece` with `Q`, `Q'` the sources of charts of `A₁` at `p` and of `A₂` at `q`
+  gives a connected open piece `A`, with `ψ(A)` in the second chart.
+- `ψ` reads on `A` as one `g ∈ G₋₁`. It does so locally by `exists_smul_eq`, and the element is
+  locally constant by `kGroup_eq_of_eqOn`, so constant on the connected `A`.
+- `φ := e_q⁻¹ ∘ (g • ·) ∘ e_p` is defined near `p`. `g • e_p(p) = e_q(q)` because
+  `germ_tendsto_of_corresponds` gives `ψ → q` along `A` and `e_q` is continuous.
+- `φ = ψ` on `O ∩ U` by the identity principle, on the component that
+  `germ_exists_open_subset_connectedComponentIn` provides.
+- The causal hypotheses of `germ_exists_piece` (GH and Tarentin of `D₂`, strong causality of
+  `D₁`, push-up, closed `J⁺`, a `T ⊆ V` with `J⁺(T) ∈ 𝓝 q`) are carried, named as in
+  lean-causal.
+
+**(c) T-bbs-s6-cone-slice-regular**, `GX/Lorentz/ConeSliceRegular.lean`: B4 in the form of
+`coneSliceFuture` and `coneSlicePast` (Geometry l.680–690), at a regular point of a singular
+`(−1)`-structure, for every Causality extending its precausality. Read through
+`exists_isIso_adsCover`, `IsIso.chartIso` and `adsStaticHomeo`, the construction is
+`minkowski_coneSlice`'s (Flat/CBGSlice l.202) in the static `ℝ × AdSHemi 2`:
+- `K` is a closed slice ball on the cone of `y`;
+- `N` is the static domain over a slightly larger slice ball, shifted in time (a time
+  translation is a causal automorphism of `staticCausality`);
+- `Γ` is its slice, a Cauchy surface by `isCauchySurfaceOn_staticDomain`.
+
+The compactness of the closed slice ball is `AdSHemi.isComplete_superlevel_pole`'s argument at a
+general centre, or properness of small balls.
+
+### 4. The interface, and injectivity without a time function
+
+**[r]** **T-bbs-s6-no-corresponding**, `GX/Lorentz/NoCorresponding.lean`. It is a structure on
+a class `P ⊆ causalExtensionTargets` with three groups of fields:
+- **(K)**, for each member `(N, B, D)` with Cauchy surface `T`: `D.GloballyHyperbolic`,
+  `D.Tarentin`, `D.PushUp`, and `IsCompact (J⁺(T) ∩ J⁻(x))` and `IsCompact (J⁻(T) ∩ J⁺(x))`;
+- **(A3-line)**: the germ at a corresponding pair whose points are line points;
+- **(B4-line)**: the cone slice at line points.
+
+(b) and (c) discharge the regular cases. Type agreement (a regular point corresponds only to a
+regular one) is part of A3-line (§ 5). The conclusions:
+- **Thm 3.6** for common sub-extensions: if `W` has a corresponding pair, then `W` is not
+  maximal.
+- **Thm 3.13**: the maximal `W` of `exists_maximal_commonSub` has none.
+- Its gluing is T2. With `exists_isIso_of_isMax_of_pairGlue_causal` this gives
+  `bbsprop:extension2` for every class satisfying the interface.
+
+The enlarged open `W' = W ⊔ N` is a common sub-extension, by three facts:
+- *Cauchy of record:* `isCauchySurfaceOn_sup_of_slice`, then `IsCauchySurfaceFor.restrictOpens`
+  (CommonSubExtension § 1).
+- *Local isometry:* `ψ` on `W`, `φ` on `N`, glued by `isIso_of_locally_eqOn`.
+- *Injectivity.* Let `p` be the slice point and `q` its partner. A3 applied to the inverse pair
+  `(f(W), f⁻¹)` at `(q, p)` gives `φ'` near `q` with `φ' = f⁻¹` on `O' ∩ f(W)` and
+  `φ'(q) = p`. Then `φ' ∘ φ` is a local isometry near `p`. It equals the identity on the open set
+  `O ∩ W ∩ φ⁻¹(O')`, which is non-empty because `p ∈ closure W`. By the identity principle it is
+  the identity on a connected neighbourhood `O₀ ⊆ φ⁻¹(O')` of `p`. Hence:
+  - if `x ∈ O₀ ∖ W`, `y ∈ W` and `φ(x) = f(y)`, then `x = φ'(φ(x)) = f⁻¹(f(y)) = y ∈ W`, a
+    contradiction;
+  - on `O₀`, `φ` is injective since `φ' ∘ φ = id`.
+
+  Taking the slice `N ⊆ O₀` makes the enlarged map injective. Sbierski's Lemma 3.3 and the field
+  `timeFunction` are not needed. This is why the interface asks A3 at the pair `(q, p)` as well:
+  it is the same field applied to the inverse common sub-extension.
+
+**R1 (proposed delegated reading, factorisation; for the master to record).** The Hausdorff step
+of `bbsprop:extension2` (l.2708–2750) is of record Sbierski's Thm 3.13 route: Lemma 3.9, the germ
+of Lemma 3.8, the slice of Thm 3.6. It is not the printed continuation along a causal curve of
+`S⁺₁` (l.2722–2737). It is proved for common sub-extensions over the named interface above, and
+lean-causal's model-free core is reused. `bbsprop:extension2` is marked only when every field of
+the interface holds for DEC-279's class, with no field carried. Grounds:
+- factorisation: one Thm 3.13 over an interface, with the flat and κ = −1 cases as instances;
+- the printed continuation needs `C` open and closed along a curve, which the paper does not
+  argue (l.2732);
+- the statement is unchanged.
+
+### 5. Line points: the static chart of a time-like line
+
+**[l]** `lean-causal/Causal/Static.lean` l.788 and l.873: « theorem pushUp : (staticCausality
+X).PushUp := by »; « theorem globallyHyperbolic [ProperSpace X] : (staticCausality
+X).GloballyHyperbolic := by ».
+
+**[l]** `lean-gx/GX/BBS/PushOffLocal.lean` l.45–46 (module doc): « `…PushAngle.exists_pt_eq`
+(every regular point of `e(ℍ^±)` near the vertex is such a point, with `ρ < ±T`). »
+
+**[r]** AdS₃ in static coordinates about a time-like geodesic is
+`−cosh²ρ dt² + dρ² + sinh²ρ dφ²`. Put `σ = arctan(sinh ρ)`, so that `dσ = dρ / cosh ρ` and
+`sin σ = tanh ρ`. The metric becomes `cosh²ρ (−dt² + dσ² + sin²σ dφ²)`, with `σ ∈ [0, π/2[`.
+Conformally, then, it is the static spacetime over the open hemisphere: GX's `AdSHemi 2` and
+`adsStaticHomeo`. A massive particle of cone angle `α` replaces `φ ∈ ℝ/2πℤ` by `φ ∈ ℝ/αℤ`. The
+space becomes `H_α`, the spherical cone of angle `α` and radius `π/2`, with distance given by the
+spherical law of cosines, `cos d = cos σ₁ cos σ₂ + sin σ₁ sin σ₂ cos(min(δ, π))`, and
+`d = σ₁ + σ₂` across `δ ≥ π`. The causal structure is conformally invariant, so
+`staticCausality H_α` is the causality of the particle near its line. Every local fact missing
+at a line point follows:
+- **push-up** is `pushUpOn_of_chartIso` with `staticCausality.pushUp`. That answers the first
+  question of T-bbs-s6-pushup: it is the chart route, with the static cone as the model that has
+  push-up;
+- **a local time function** is the static time `t`. That is T-bbs-s6-line-time's statement, and
+  `t` is strictly increasing along `staticLe` with distinct ends;
+- **the cone slice** is (c)'s construction over `H_α`, since `isCauchySurfaceOn_staticDomain` is
+  stated for every geodesic `X`;
+- **T-bbs-s6-gh-particle's instance** is `ℝ × H_α` itself, or its static domain over
+  `π/2 − d(·, apex)`. Its step (2), « a vertex reading at a line point », is the same chart read
+  backwards.
+
+So one chart serves T-bbs-s6-pushup, -line-time, -cone-slice-line and -gh-particle. Its two parts:
+- **`H_α` as a geodesic metric space** (T-bbs-s6-spherical-cone, ready). The template is
+  lean-causal's `Causal/Model/Cone.lean`, a separation quotient of `ℝ≥0 × ℝ/αℤ` with an explicit
+  distance, the planar law of cosines replaced by the spherical one. Also: complete superlevel
+  sets of `π/2 − d(·, apex)`, closed balls of radius `< π/2` compact, and `H_{2π} ≅ AdSHemi 2`.
+- **The chart** (T-bbs-s6-line-time, re-scoped; not ready). PushOffLocal's `(T, ρ, φ)` are
+  cylindrical coordinates about the line's development, but `exists_pt_eq` reaches only the
+  regular points of `e(ℍ^±)`, not the de Sitter part of the link. Cylindrical coordinates about
+  a time-like geodesic are global in AdS. The open point is the page and angle section
+  (`PushAngle`) over the de Sitter annulus of `𝔢(L)`. That is the line-time target's first
+  question, unchanged, and it is now known to be the only one.
+
+**A3 at line points** (T-bbs-s6-germ-ext-line, planned).
+- *Type agreement.* Suppose `q` is a line point and `p` corresponds to it. The line of `N₂`
+  below `q` is chronal (LineChronal), so its points near `q` lie in `I⁻(q) ∩ J⁺(T₂) ⊆ f(W)`
+  (`Kminus_inter_Jplus_subset_of_causallyConvexIn`). Their preimages are singular points of `W`,
+  and they converge to `p` (`germ_tendsto_of_corresponds` for the inverse pair). `A₁.sing` is
+  closed, so `p` is a line point. The converse is symmetric.
+- *The germ.* At a line point `a ∈ W` of the line through `p`, below `p`, `f` is a vertex-germ
+  isomorphism, which develops as one `h` (`vertex_germ_rigidity_all`). Carrying it from `a` to
+  `p` uses the translation atlas of the line (LineAtlas), or the static chart once built.
+- Whether the translation atlas alone suffices is the first question. The target depends on
+  germ-ext-regular for the regular part of the piece.
+
+### 6. The causal inputs (K) for DEC-279's class
+
+**[l]** scaffold `lean-causal/scaffold/CausalScaffold/GerochEquiv.lean` l.695–698: « theorem
+globallyHyperbolic_of_isCauchySurface_of_isOpen (hC : C.CausallyArcConnected)
+    (hSC : C.StronglyCausal) (hL : C.LocallyCausallyClosed)
+    (hJm : ∀ W : Set M, IsOpen W → IsOpen (C.Jminus ⊤ W))
+    (hJp : ∀ W : Set M, IsOpen W → IsOpen (C.Jplus ⊤ W)) {S : Set M} »
+
+**[r]** DEC-279's class carries a Cauchy surface of record, T2, second countability and a causal
+`D`. It does not carry compact diamonds, Tarentin or compact `J⁺(T) ∩ J⁻(x)`. This is the gap
+between the paper's « globally hyperbolic » (l.2465: « admits a Cauchy surface ») and lean-causal's
+`GloballyHyperbolic` (causal and compact diamonds), that is, Geroch's (iii)⇒(i).
+- lean-causal's engine is sorry-free but in the scaffold, so strict lean-gx cannot import it.
+  OQ-130 (a) is the open question of whether it holds without causal openness. It is not
+  touched here.
+- Its local inputs at κ = −1 are:
+  - openness of `J^∓` of open sets (push-up and openness of `I^∓`);
+  - local causal closedness (closedness of `staticLe` on small static boxes);
+  - strong causality.
+  Regular points read them through `exists_isIso_adsCover`, line points through § 5's chart.
+- Two routes: graduating the engine into strict lean-causal (the ETT loop's lease, and a pin
+  bump of lean-gx), or a lean-gx proof for particle structures.
+
+Choosing between them, and splitting, is the planner's next job once § 5's chart exists. Hence
+T-bbs-s6-cbg-causal-inputs, planned, owner planner, after T-bbs-s6-pushup and T-bbs-s6-line-time.
+No reading is proposed to carry (K) in the class. That would narrow DEC-279's class below the one
+for which `bbsprop:extension1` holds, and the maximal extension of record would no longer be
+maximal for it.
+
+### 7. The frontier beyond `bbsprop:extension2`
+
+**[t]** l.2767–2769: « The uniqueness of the maximal globally hyperbolic AdS extension is no
+longer true if
+we allow interactions. Indeed, in the next section we will see how,
+given some singular AdS spacetime without interaction, to define a surgery near a point in a
+singular line, »
+
+**[r]**
+- `bbsrem:uniqueness_maximal_globally_hyperbolic`:
+  - Its first claim is a non-uniqueness built by § 7's surgery (`surg:sec`, l.2942,
+    `bbslem:surgery_key`). The ledger rows of § 7 are blocked on « §7 is AdS-specific: REVIEW §A
+    row 48 reads it out of scope (a reading, not a ruling) » (`papers/bbs/certificate/
+    curation.toml`).
+  - Its second paragraph defers to colII.
+  - It is a needs-ruling target, T-bbs-s6-uniqueness-remark. Its one question: is § 7 in the
+    programme's scope? The master may take that question as delegated, on programme grounds.
+- T-bbs-s6-gh-particle: its step (1) is T-bbs-s6-spherical-cone and its step (2) is § 5's chart.
+  It now depends on both.
+- §§ 4–5: DEC-215's orbit package `orbit-surface-topology` does not exist. Its three cited inputs
+  are stated over the isotropic line fields with their degree-2 singular points, so they wait on
+  T-bbs-ds-isotropic-spacelike. It becomes the planned master target T-bbs-orbit-surface-topology.
+
+### What would settle this entry
+
+- § 2–3:
+  - (a): a compiled `CommonSubCorrespond.lean`. It would fail if the extension of `f : W → N₂` to
+    a map `N₁ → N₂` (`IsCorrPair` takes `ψ : M → N`) does not keep `continuousOn` on `W`. It
+    does, by `ContinuousOn.congr`.
+  - (b): a compiled `GermExtRegular.lean`.
+  - (c): a compiled `ConeSliceRegular.lean`. It is refuted if a time translation of
+    `staticCausality` is not a causal automorphism, which `staticLe`'s definition (l.305) rules
+    out.
+- § 4: the assembly compiled. The injectivity argument is refuted only by a failure of the
+  identity principle for κ-structures on a connected open set meeting a line, which
+  RegConnected excludes.
+- § 5: the metric of the spherical cone compiled; then a causal isomorphism from a neighbourhood
+  of a line point of `e(𝔢(L))` into `ℝ × H_α`. It is refuted if the causal relation of record at
+  a line point (FutPast's `KLe` at the vertex) differs from `staticLe` across the axis. That
+  would make the particle's causality not conformally static, against the metric computation
+  above.
+- § 6: either the graduated engine with its local inputs at κ = −1, or a counterexample. The
+  counterexample would be a member of DEC-279's class with a Cauchy surface of record and a
+  non-compact diamond.
