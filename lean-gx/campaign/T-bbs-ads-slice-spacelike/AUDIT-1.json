@@ -1,0 +1,43 @@
+{
+  "target": "T-bbs-ads-slice-spacelike",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [],
+  "decls_checked": [
+    {
+      "decl": "GX.adsCoverStructure_isSpacelikeSurface_isAcausal_slice_zero",
+      "faithful": true,
+      "notes": "Statement is exactly adsCoverStructure.IsSpacelikeSurface {z | z.angle = 0} and adsCoverStructure.IsAcausal {z | z.angle = 0}, the roadmap's two statements. A probe restated it verbatim as an `example`, with the library's SingularChartStructure.IsSpacelikeSurface / IsAcausal (GX/BBS/Achronal.lean l.251, l.290), and it typechecked. No hypothesis."
+    },
+    {
+      "decl": "GX.adsCoverStructure_isSpacelikeSurface_adsSlice / GX.adsCoverStructure_isAcausal_adsSlice / GX.adsCoverStructure_isEdgeless_adsSlice",
+      "faithful": true,
+      "notes": "Every-c generalisations, unconditional, and they use the library predicates of record (IsSpacelikeSurface = IsClosed ∧ IsEdgeless ∧ IsLocallyAcausal ∧ IsSpacelikeC1 (S ∩ singᶜ); IsAcausal = IsAchronalFor (IsCurve (KLe κ)) univ; IsEdgeless = IsEdgelessFor (KLt) (KLt) (KLe)). No local copies or weakened variants are defined in the file. SCOPE (b) says the edge condition with U = univ is the strongest form. That holds: a time-like or causal curve in U is one in univ, and I^±_U(x) ⊆ I^±_univ(x), so the univ clause implies the clause for every U."
+    },
+    {
+      "decl": "GX.adsCoverStructure_isSpacelikeC1_adsSlice",
+      "faithful": true,
+      "notes": "IsSpacelikeC1 quantifies over every e ∈ A.atlas, and adsCoverStructure.atlas is the maximal atlas of gxGroupoid (kGroup (-1) 2) (kModel (-1) 2) (AdSCoverCausality.lean l.78). The proof takes an arbitrary e ∈ that atlas, rewrites it through maximalAtlas_adsCover into gxPullbackAtlas, and gets g with e y = g⁻¹ • adsCover y near x. So the C¹ clause is proved in every chart, not only the chart of record. The probe confirmed that a chart exists at mk 0 0 (chart_mem_maximalAtlas), so the quantifier is not vacuous. f = L ∘ π(c, ·) with L = g⁻¹, the embedding comes from a left inverse q ↦ (g q).2.2, and f '' D = e '' (S ∩ V) is proved in both directions."
+    },
+    {
+      "decl": "GX.kMetric_adsSliceDeriv_pos, GX.kPolar_adsSliceDeriv, GX.hasFDerivAt_adsCoverMap_mk",
+      "faithful": true,
+      "notes": "Positivity is honest. adsSliceDeriv is tied to the true derivative by hasFDerivAt_adsCoverMap_mk, and the C¹ clause uses (hfd u).fderiv. kMetric (−1) v = −v.1² + minkQ v.2 with minkQ w = −w₀² + |w₁|² (Causal/Flat/Form.lean l.60). On (a cos c, (a sin c, v)) this gives |v|² − a², a = ⟨u,v⟩/√(1+|u|²). It is > 0 for v ≠ 0 by Cauchy–Schwarz: ⟨u,v⟩² ≤ |u|²|v|² < (1+|u|²)|v|². The sign convention matches the library's definition (space-like = positive kMetric). The step through kGroup is also honest: the second clause of kGroup (KappaModel.lean l.266) is ∀ p ∈ kModel, ∀ v, kPolar p v = 0 → kMetric (g v) = kMetric v. It is applied to g⁻¹ ∈ kGroup at p = adsCoverMap (mk c u) ∈ kModel (adsCoverMap_mem), with the kPolar-orthogonality proved in kPolar_adsSliceDeriv."
+    }
+  ],
+  "instance": "The probe (written under the campaign directory and then deleted) typechecked the following. ({z | z.angle = 0} ∩ adsCoverStructure.singᶜ).Nonempty, witnessed by AdSCover.mk 0 0. ∃ e ∈ adsCoverStructure.atlas, mk 0 0 ∈ e.source. AdSCover.mk 1 0 ∉ {z | z.angle = 0}, so the slice is not univ. The REPORT's instances GX.mk_mem_adsSlice and GX.adsSlice_nonempty are sound. No new hypothesis is introduced, so there is nothing else to instantiate.",
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSSlice.lean` exits 0, with no output, from lean-gx/. The file sets no option. `taskset -c 0-11 lake build GXScaffold.BBS.AdSSlice` succeeded (8677 jobs), with no other lake build running. The single `sorry` occurrence in the file is the docstring text « 0 `sorry` », so there are 0 sorry terms. #print axioms on the slice_zero theorem, the SpacelikeSurface, Acausal, Edgeless and SpacelikeC1 slice theorems, kMetric_adsSliceDeriv_pos, kPolar_adsSliceDeriv, hasFDerivAt_adsCoverMap_mk and adsSlice_nonempty gives [propext, Classical.choice, Quot.sound] for each."
+  },
+  "checks": {
+    "causal_import_gate": "scripts/causal_import_gate.py prints `causal_import_gate: ok (DEC-33)`. The file imports only GX.BBS.AdSCoverStatic, GX.BBS.AdSCoverCausality and GX.BBS.Achronal. It names Causal.Flat.minkB and Causal.Flat.minkQ in simp lists, which is a reference reached through strict GX, not an import.",
+    "name_clashes": "None. None of the 16 new names (adsSlice, adsSliceDeriv, hasFDerivAt_adsRad, and the rest) occurs as a declaration anywhere else in lean-gx/GX or lean-gx/scaffold. No declaration is named not_….",
+    "scope": "git status --short shows, beyond the files already modified at the start of the session (papers/*/certificate restatements, roadmap.toml), only three paths. scaffold/GXScaffold/BBS/AdSSlice.lean is new. campaign/T-bbs-ads-slice-spacelike/ is new. scaffold/GXScaffold.lean gains two import lines: `GXScaffold.BBS.AdSSlice` (this closer's) and `GXScaffold.BBS.RestrictCauchy` (the concurrent closer's). Nothing else was touched.",
+    "docstring_contract": "Present: title, main declarations, `## Hypothesis checklist`, `## SCOPE (disclosed)`, provenance line. No ``**`label`**`` mark, which is correct for a research target with no ledger label. The bold declaration names follow the precedent of the strict GX/BBS/AdSCover*.lean files. The checklist and SCOPE are true to the code."
+  },
+  "findings": [],
+  "notes": "Nit, not a finding: the checklist row « ⚠ generalised: every slice θ = c » uses a token outside the contract's vocabulary (✓ carried / ⚠ weakened / ⚠ strengthened). The generalisation is a strengthening of the conclusion (Lean ≥ roadmap), and it is disclosed accurately. Ready to graduate to GX/BBS/AdSSlice.lean, as the target title names."
+}

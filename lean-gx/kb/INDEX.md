@@ -515,3 +515,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0510](entries/0510-a-causal-curve-of-an-open-set-w-of-a-sta.md) | pattern | A causal curve of an open set W of a static spacetime extends at an end once its tail has  |
 | [0511](entries/0511-mathlib-at-this-pin-has-no-iscomplete-pr.md) | pattern | mathlib at this pin has no IsComplete.prod; take the two coordinates' limits separately (C |
 | [0512](entries/0512-causal-causalisoinvariance-had-no-olean.md) | pattern | Causal.CausalIsoInvariance had no olean in lean-gx's pinned Causal package; it was built o |
+| [0513](entries/0513-subtype-val-is-a-causal-isemorphism-from.md) | pattern | Subtype.val is a Causal.IsEMorphism from (C.restrict U).toSubtype to C for every Causality |
+| [0514](entries/0514-a-cauchy-surface-of-record-of-an-open-re.md) | pattern | A Cauchy surface of record of an open restriction A.restrictOpens U at any κ is one applic |
+| [0515](entries/0515-causal-imageopens-top-lean-causal-cbg-pg.md) | pattern | Causal.imageOpens_top (lean-causal CBG/Pgcd.lean, root namespace Causal) is reachable thro |
+| [0516](entries/0516-a-chart-e-of-the-maximal-atlas-of-adscov.md) | pattern | A chart e of the maximal atlas of adsCoverStructure is, near x, g⁻¹ • π |
+| [0517](entries/0517-the-kgroup-clause-p-kmodel-v-kpolar-p-v.md) | pattern | The kGroup clause ∀ p ∈ kModel, ∀ v, kPolar κ p v = 0 → kMetric κ (g v) = kMetric κ v (acc |

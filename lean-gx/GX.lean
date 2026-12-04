@@ -169,6 +169,8 @@ import GX.BBS.ChronalNeighbours
 import GX.BBS.Coincide
 import GX.BBS.CauchyImageClosed
 import GX.BBS.PushUpRegular
+import GX.BBS.RestrictCauchy
+import GX.BBS.AdSSlice
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

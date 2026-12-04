@@ -1,0 +1,58 @@
+{
+  "target": "T-bbs-ads-slice-spacelike",
+  "package": "lean-gx",
+  "files": [
+    "scaffold/GXScaffold/BBS/AdSSlice.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.adsSlice",
+    "GX.mk_mem_adsSlice",
+    "GX.adsSlice_nonempty",
+    "GX.isClosed_adsSlice",
+    "GX.adsCoverStructure_isAcausal_adsSlice",
+    "GX.adsCoverStructure_isEdgeless_adsSlice",
+    "GX.hasFDerivAt_adsRad",
+    "GX.adsSliceDeriv",
+    "GX.adsSliceDeriv_apply",
+    "GX.hasFDerivAt_adsCoverMap_mk",
+    "GX.contDiff_adsCoverMap_mk",
+    "GX.kPolar_adsSliceDeriv",
+    "GX.kMetric_adsSliceDeriv_pos",
+    "GX.adsCoverStructure_isSpacelikeC1_adsSlice",
+    "GX.adsCoverStructure_isSpacelikeSurface_adsSlice",
+    "GX.adsCoverStructure_isSpacelikeSurface_isAcausal_slice_zero"
+  ],
+  "status": "closed",
+  "marked": false,
+  "statement": "adsCoverStructure.IsSpacelikeSurface {z | z.angle = 0} and adsCoverStructure.IsAcausal {z | z.angle = 0} (GX.adsCoverStructure_isSpacelikeSurface_isAcausal_slice_zero), generalised to every slice theta = c (GX.adsCoverStructure_isSpacelikeSurface_adsSlice, GX.adsCoverStructure_isAcausal_adsSlice).",
+  "hypotheses": [],
+  "instances": [
+    "GX.mk_mem_adsSlice c y : mk c y ∈ adsSlice c; GX.adsSlice_nonempty c (the slice contains mk c 0). No new hypothesis is introduced: every statement is unconditional, about the concrete structure adsCoverStructure."
+  ],
+  "findings": [
+    "The N21 § 2 / N22 § 1 coordinates are confirmed by the compiled proof: the differential of y ↦ π(c, y) is v ↦ (a cos c, a sin c, v) with a = ⟨y, v⟩/√(1+|y|²) (GX.adsSliceDeriv_apply, GX.hasFDerivAt_adsCoverMap_mk), kPolar-orthogonal to π(c, y), of kMetric(−1) equal to |v|² − ⟨y, v⟩²/(1+|y|²) > 0 for v ≠ 0 (GX.kMetric_adsSliceDeriv_pos).",
+    "The route holds for every slice θ = c, not only θ = 0; the edge condition holds with U = univ at every point."
+  ],
+  "questions": [],
+  "extra_decls": [
+    "GX.hasFDerivAt_adsRad",
+    "GX.adsSliceDeriv",
+    "GX.kPolar_adsSliceDeriv",
+    "GX.kMetric_adsSliceDeriv_pos"
+  ],
+  "kb_proposals": [
+    "A chart e of the maximal atlas of adsCoverStructure is, near x, g⁻¹ • π: from maximalAtlas_adsCover get g with ∀ᶠ y in 𝓝 x, chartAt (adsCover x) (adsCover y) = g • e y, simp [chartAt_self_eq] gives adsCover y = g • e y, and inv_smul_smul gives (e y : KAmb) = (g⁻¹ : ≃ₗ) (adsCoverMap y); this discharges IsSpacelikeC1 in every chart of the maximal atlas (GX.adsCoverStructure_isSpacelikeC1_adsSlice).",
+    "The kGroup clause ∀ p ∈ kModel, ∀ v, kPolar κ p v = 0 → kMetric κ (g v) = kMetric κ v (accessed as (g⁻¹).2.2.1) transports space-likeness of a differential through a group element, once the differential is shown kPolar-orthogonal to the base point."
+  ],
+  "notes": "Sorry-free under -DwarningAsError=true, no linter option, imports strict GX modules only (GX.BBS.AdSCoverStatic, GX.BBS.AdSCoverCausality, GX.BBS.Achronal); no Causal.* import. Ready to graduate to GX/BBS/AdSSlice.lean. The target block's title names GX/BBS/AdSSlice.lean as the destination. The import line was inserted after GXScaffold.BBS.RestrictCauchy (another closer's)."
+}
