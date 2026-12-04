@@ -1964,3 +1964,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 541bb4e5 caba6d82 d06cda6d a3dc3fcd (ledgers)
 - wall time: 16:45–17:35; agents in parallel: 3
 - next: the planner (T-bbs-s6-line-inextensible, the last piece of the CountableCofinality route; T-bbs-ds-isotropic-total)
+
+## 2026-12-04 17:45 · plan (BBS, twenty-fourth)
+- planner: ready T-bbs-s6-line-proper-time (chart changes at line points are translations of the proper time θ along the line, the one lemma lean-causal's model-free line development needs), T-bbs-s6-geroch-sing (a connected Hausdorff particle structure: connected regular part, second countable neighbourhoods everywhere, second countable when sing is Lindelöf), T-bbs-ds-isotropic-total (totality of the leaf order under T2); line-inextensible, geroch-lines and countable-cofinality refined (the latter component by component, the chain union need not be connected); NOTES N31
+- no delegated ruling
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-line-proper-time, T-bbs-s6-geroch-sing, T-bbs-ds-isotropic-total

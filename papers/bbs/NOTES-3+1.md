@@ -4483,3 +4483,157 @@ So T-bbs-ads-wedge-chart stays planned, to be split into (1)–(3) when (3) has 
 - § 3: `HSIsotropicTotal.lean` compiled; or two future arcs from one point of a Hausdorff surface
   whose images are not nested.
 - § 4: a written chart route at a point of `c̃`.
+
+## N31 (2026-12-04) — after `ExtensionChain`, `GerochRegular` and `HSQuotient`: the singular lines at κ = −1 need only a translation atlas, because lean-causal's line development is model-free; its chart lemma is the time-oriented proper time; the Lindelöf step of Geroch with no line; components of a chain union
+
+*The planner's entry, for roadmap targets T-bbs-s6-line-proper-time (new, ready),
+T-bbs-s6-geroch-sing (new, ready), T-bbs-ds-isotropic-total (made ready, unchanged),
+T-bbs-s6-line-inextensible, T-bbs-s6-geroch-lines and T-bbs-s6-countable-cofinality (refined).
+**[l]** is a verbatim quote of a strict declaration or docstring of lean-gx or lean-causal at the
+hub's `HEAD` (3fcbfb48), with its file and line. **[r]** is the planner's reasoning, checked
+against the declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** N30 § 1 (iii) said the global line development « is not written at κ = −1 ». It does
+  not need to be written. lean-causal's development is model-free and asks only for a
+  translation atlas of a closed set. At κ = −1 the atlas has one non-trivial lemma: chart changes
+  at line points are translations of the time-oriented proper time. That lemma is ready, in
+  `LineProperTime.lean`. The assembly stays planned on it **[r]**.
+- **§ 2.** The part of Geroch's theorem that does not use the lines is ready, in
+  `GerochSing.lean`: a connected particle structure has a connected regular part, and a Lindelöf
+  singular set gives second countability. The chain union is not connected in general, and a
+  route through its components is recorded **[r]**.
+- **§ 3.** The totality of the leaf order is made ready unchanged (N30 § 3).
+- No reading arises. θ is a definitional choice, and both Geroch statements are classical.
+
+### 1. The line development at κ = −1
+
+**[l]** `lean-causal/Causal/LineDevelopment.lean` l.28–30: « * `IsTranslationAtlas S V τ σ J`: charts `τ i : S ∩ V i → J i ⊆ ℝ`, `J i` open, with inverses
+  `σ i`, covering `S`, whose transitions are translations near every point (`τ j = τ i + k` on
+  `S`). »
+
+**[l]** the same file, l.71–72: « * **Model-free.** The atlas is a datum; building it at the `E≥0`-manifolds (one application of
+  the chart lemmas above per pair of charts) is left to the consumers. »
+
+**[l]** the same file, l.889: « theorem exists_chronal_line [T2Space M] {C : Causality M} (hS : IsClosed S) »
+
+**[l]** `lean-gx/GX/BBS/ParticleStructure.lean` l.162–164: « def SingularChartStructure.IsParticleStructure (A : SingularKStructure κ M) : Prop :=
+  ∀ x ∈ A.sing, ∃ (L : Type) (_ : TopologicalSpace L) (C : GammaLinkCircle L) (Δ : C.DevData),
+    A.IsSingLinePointVia x Δ ∧ Causal.Flat.minkQ ((C.pt : HS 2) : 𝕄) < 0 »
+
+**[l]** `lean-gx/GX/BBS/VertexGermRigidityAll.lean` l.445: « (B • C.pt = C'.pt ∨ B • C.pt = -C'.pt) ∧ »,
+with `B : Causal.Flat.lorentz 2`, and `lean-causal/Causal/Flat/Form.lean` l.130–131:
+« /-- **`SO₀(1, d)`**: linear automorphisms of `Minkowski d` preserving `minkQ`, mapping the closed
+future cone into itself, and of determinant `1`. -/ »
+
+**[l]** `lean-gx/GX/BBS/TimelikeCausality.lean` l.36–37: « `…centrePH_singLine_zero` (the
+  translation centring `singLine L c` sends the vertex to `singLine L (−c)`, `μ = c/2`); »
+
+**[r]** *The atlas.* Let `A` be a particle structure at κ = −1. Index the atlas by `A.sing`, and
+choose for each `x` a vertex reading `φ_x` into `e(𝔢(L_x))`. In the model the singular set is
+`range (singLine L)` (`kSuspStructure_sing_eq`). So `A.sing ∩ φ_x.source` is carried onto an open
+piece of the line. Composing with `singLine⁻¹` and a fixed parameter `θ_L` gives `τ_x`. Its image
+`J_x` is open. It need not be connected, and `IsTranslationAtlas` does not ask it to be.
+
+*The parameter.* `singLine L s` is `[p̄, s]` for `s > 0` and `[−p̄, −s]` for `s < 0`. Its developed
+value is `Ξ_{−1}(s p)` in both cases (`lineVal_mk_pole`). At κ = −1 with `Q(p) < 0`, `kStraight`
+is a stereographic map (`kStraightInv q = (2/(1 + x₀)) w`), so `Ξ_{−1}(s p)` runs along the
+time-like geodesic through `p₀` in direction `p`. Its proper angle should be
+`2 arctan(s √(−Q(p)) / 2)`; the closer fixes the normalisation. Put `θ_L = ε_p` times that angle,
+where `ε_p = ±1` as `p` is future or past time-like. Two properties are then needed.
+
+- *Centring.* `R_μ` (`kTrLin`) is a rotation in the plane of `e₀` and `p`, so it shifts the angle
+  by a constant. `centrePH_singLine_zero` is the case `s = 0`. The general case is
+  `θ(s) ↦ θ(s) − θ(c)` on the line.
+- *Vertex germs.* `vertex_germ_rigidity_all` reads a vertex germ isomorphism as `diag(1, B)` on
+  `vRegion δ`. The line is the limit `t → 0, π` of that region, so by continuity `ψ` sends
+  `singLine L s` to `singLine L′ (±λ s)`, where `B p = ±λ p′` as vectors, `λ > 0` (`HS²` is a
+  sphere of rays). `B` preserves `Q`, so `λ² Q(p′) = Q(p)` and the unsigned angle is preserved.
+  `B` is orthochronous, so `p` and `±p′` have the same time orientation and `ε_{p′} · (±1) = ε_p`.
+  Hence `θ` is preserved. The flip `L ↦ L⁻` is the instance of the minus sign: there `s ↦ −s`,
+  and `θ` is still preserved.
+
+A chart change `φ_y ∘ φ_x⁻¹` near a line point is centred on both sides, read at the vertex, and
+uncentred. It is therefore a translation of `θ`, which is the `trans` field. This is
+T-bbs-s6-line-proper-time.
+
+*The rest.* `exists_chronal_line` needs the inverse charts to be chronal for
+`adsParticleCausality` on segments. A segment of the time-like line of `e(𝔢(L))` is a time-like
+curve of record, and `IsIso.isCurve` carries it. How that Causality's `lt` reads such a curve
+through line points is the first check. The conclusion is a continuous chronal `γ : ℝ → M` onto
+each component. It is inextensible, and a closed embedding when the Causality is causal. A
+Cauchy surface then meets each component exactly once, as in `existsUnique_mem_component_inter`.
+This is T-bbs-s6-line-inextensible, planned on the chart lemma.
+
+### 2. Geroch without the lines, and the components of a chain union
+
+**[l]** `lean-gx/GX/BBS/GerochRegular.lean` l.77–78: « * **(a) The regular part only.** The singular lines (N30 § 1 (iii), T-bbs-s6-geroch-lines) and the
+  passage to the whole space of a singular structure are not here; nor is `CountableCofinality`. »
+
+**[l]** `lean-gx/GX/BBS/RegConnected.lean` l.208–210: « theorem IsSingLinePointVia.hasBasis_isConnected_reg {L : Type} [TopologicalSpace L]
+    {C : GammaLinkCircle L} {Δ : C.DevData} (h : A.IsSingLinePointVia x Δ) :
+    (𝓝 x).HasBasis (fun V : Set M => IsOpen V ∧ x ∈ V ∧ IsConnected (V \ A.sing)) id := by »
+
+**[l]** `lean-gx/GX/Singular/Suspension.lean` l.325–326: « /-- `rem:one_may_check_suspension`: the suspension of a second countable space is second
+countable. -/ »
+
+**[l]** `lean-causal/Causal/CurvesExtendSecondCountable.lean` l.1382–1384: « theorem exists_inextensible_of_t1_secondCountable [T1Space M] [SecondCountableTopology M]
+    {C : Causality M} {W : Opens M} {I : Set ℝ} {c : ℝ → M} (hc : C.CausalCurveIn W I c) :
+    ∃ (J : Set ℝ) (γ : ℝ → M), C.Inextensible W J γ ∧ c '' I ⊆ γ '' J := by »
+
+**[r]** *The regular part is connected.* Let `M` be connected and let the regular part split into
+disjoint non-empty opens `U` and `V`. Send a singular point to `U` if it has a neighbourhood
+whose regular part lies in `U`, and to `V` likewise. By the basis above every singular point goes
+to one side. It cannot go to both: two such neighbourhoods contain a third whose regular part is
+connected and non-empty, and that part would meet both `U` and `V`. Both enlarged sets are open,
+so `M` would be disconnected. So `secondCountableTopology_regOpens_of_isConnected` applies with
+no count of regular components. N30 § 1's « Connectedness » paragraph is not needed for connected
+`M`.
+
+*Lindelöf.* Every point has a second countable open neighbourhood: a chart source at a regular
+point, and at a singular point the source of a vertex reading into `Susp (BiSusp L)`. That space
+is second countable because `BiSusp L ≃ₜ HS 2` (`GammaLinkCircle.suspHomeomorph`). So if
+`A.sing` is Lindelöf, `M = Reg ∪ Sing` is Lindelöf and second countable. This is
+T-bbs-s6-geroch-sing. T-bbs-s6-geroch-lines only has to show that `A.sing` is Lindelöf: countably
+many components through a second countable `S`, each the range of `γ : ℝ → M`.
+
+*The chain union.* The members of DEC-279's class are not asked to be connected, so their union
+need not be either. The route:
+
+1. The union `N` is locally connected, so its components `K` are open.
+2. With the restricted structure, `K` is a connected Hausdorff particle structure. When `K` meets
+   `ι(i(S))`, the intersection is a Cauchy surface of `K`, so `K` is second countable by
+   T-bbs-s6-geroch-lines. A `K` with no singular point is second countable by `GerochRegular`
+   alone.
+3. `K` meets `ι(i(S))`. `K` is second countable, so the lemma above extends a short causal curve
+   of `K` to an inextensible one, and that curve meets the Cauchy surface.
+4. The traces `K ∩ ι(i(S))` are disjoint opens of a second countable space, so there are countably
+   many `K`.
+
+The step to check first is that inextensibility and the Cauchy property pass from `N` to an open
+component. This is recorded in T-bbs-s6-countable-cofinality, which stays planned.
+
+### 3. Totality of the leaf order
+
+N30 § 3's route stands as written, with nothing to add. `HSIsotropicOrient.lean`, its only
+dependency, is strict. The target is made ready unchanged.
+
+### 4. What remains, with its blockers
+
+- `bbsprop:extension1` unconditional for DEC-279's class: T-bbs-s6-line-proper-time and
+  T-bbs-s6-geroch-sing (ready), then T-bbs-s6-line-inextensible, T-bbs-s6-geroch-lines and
+  T-bbs-s6-countable-cofinality (planned, each on the one before, routes written).
+- `bbscor:Lclosed`: totality (ready), then Poincaré–Bendixson (DEC-215, a named cited input).
+- `bbsprop:extension2`, `bbsrem:uniqueness_maximal_globally_hyperbolic`, `bbscor:splitting`,
+  `bbsprop:ghtime`, and the § 3.7 lines are unchanged since N30 § 5.
+- OQ-175 is left to the author.
+
+### 5. What would settle this entry
+
+- § 1: `LineProperTime.lean` compiled, with (iv) for every pair of time-like models. It would be
+  refuted by a chart change at a line point of a particle structure that is not a translation of
+  `θ`, for example a germ reversing time along the line. `B` orthochronous excludes that.
+- § 2: `GerochSing.lean` compiled. It would be refuted by a connected particle structure with a
+  disconnected regular part, which contradicts `hasBasis_isConnected_reg`.
+- § 3: as N30 § 6.
