@@ -1,0 +1,115 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ds-isotropic-foliation",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSIsotropicFoliation.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "research_claims": [
+  {
+   "claim": "N27 § 4 / target: the two oriented foliations of A.regDeSitter assembled from the plaques of GX.BBS.HSIsotropic (paper colI_v1.tex l.2026-2027); pseudo-label BBS:l2026:isotropic-foliations, not marked",
+   "tex_lines": [
+    2026,
+    2027
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.SingularHSStructure.IsoArc",
+    "GX.SingularHSStructure.IsoLeafRel",
+    "GX.SingularHSStructure.isoFolLeaf",
+    "GX.SingularHSStructure.isoFoliation",
+    "GX.SingularHSStructure.isoFoliation_eq_eqvGen",
+    "GX.SingularHSStructure.eqvGen_isoArc_iff",
+    "GX.SingularHSStructure.mem_isoFolLeaf_self",
+    "GX.SingularHSStructure.isoFolLeaf_subset_regDeSitter",
+    "GX.SingularHSStructure.isoFolLeaf_eq_empty",
+    "GX.SingularHSStructure.isoFolLeaf_eq_of_mem",
+    "GX.SingularHSStructure.isoFolLeaf_disjoint_or_eq",
+    "GX.SingularHSStructure.biUnion_isoFolLeaf",
+    "GX.SingularHSStructure.pathComponentIn_isoPlaque_subset_isoFolLeaf",
+    "GX.SingularHSStructure.isoFolLeaf_inter_source",
+    "GX.SingularHSStructure.IsIso.isoLeafRel_of_arc",
+    "GX.SingularHSStructure.IsIso.isoLeafRel_of_isoArc",
+    "GX.SingularHSStructure.IsIso.isoLeafRel_map",
+    "GX.SingularHSStructure.IsIso.image_isoFolLeaf",
+    "GX.SingularHSStructure.isoFolLeaf_eq_of_isIso_refl",
+    "GX.SingularHSStructure.isoFolLeaf_ofHSSurface_hs2",
+    "GX.SingularHSStructure.IsoPlaqueRel",
+    "GX.SingularHSStructure.IsoPlaqueLeafRel",
+    "GX.SingularHSStructure.isoPlaqueLeaf",
+    "GX.SingularHSStructure.isoPlaqueLeafRel_symm",
+    "GX.SingularHSStructure.isoPlaqueLeafRel_regDeSitter",
+    "GX.SingularHSStructure.isoPlaqueLeafRel_refl",
+    "GX.SingularHSStructure.isoPlaque_subset_isoPlaqueLeaf",
+    "GX.SingularHSStructure.isoPlaqueLeaf_eq_of_mem",
+    "GX.SingularHSStructure.isoPlaqueLeaf_inter_source",
+    "GX.SingularHSStructure.isoPlaqueLeaf_ofHSSurface_hs2",
+    "GX.SingularHSStructure.IsoLeafRel.isoPlaqueLeafRel",
+    "GX.SingularHSStructure.isoPlaqueLeafRel_atlas_dependent"
+   ],
+   "hypotheses": [
+    {
+     "paper": "T a de Sitter region of a closed, positive, causal Sigma (l.2022-2024)",
+     "here": "weakened",
+     "note": "A.regDeSitter of an arbitrary GX.SingularHSStructure; no compactness, positivity or causality used (as in GX.BBS.HSIsotropic)"
+    },
+    {
+     "paper": "eps = ±1 labels the two foliations",
+     "here": "hε : ε ^ 2 = 1",
+     "note": "label convention of GX.BBS.HSIsotropic (DEC-213)"
+    },
+    {
+     "paper": "HS-isomorphisms map leaves to leaves (target)",
+     "here": "global HS-isomorphism (φ.source = φ.target = univ) for the image equality; partial φ: an arc of a plaque inside φ.source goes to one leaf (IsIso.isoLeafRel_of_arc)",
+     "note": "a partial φ cannot map whole leaves to whole leaves since leaves leave φ.source"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "N27 § 4 [r] (NOTES-3+1.md l.3852-3857) takes as step « x, y lie in one ε-plaque of one chart », the plaque being the full set e.source ∩ e⁻¹(isoLeaf ε (e x)). Such a plaque need not be connected (a chart image can meet a leaf of HS² in several arcs), and the relation generated then depends on the atlas, not only on the HS-structure: GX.SingularHSStructure.isoPlaqueLeafRel_atlas_dependent gives two singular HS-structures on HS² with singular set {p₀}, p₀ = [(0,1,0)] (atlas {HS² ∖ {p₀}} versus {isoCutNeg, isoCutPos}), the identity an HS-isomorphism between them, and the points [p₀ − n], [p₀ + n] of the 1-leaf of p₀, related for the first and not for the second. So the note's claim « under an HS-isomorphism, plaques go to plaques » does not hold for that relation. All its other listed properties hold and are proved (partition of A.regDeSitter, plaques in one class, chart trace a union of plaques, isoLeaf on HS²).",
+    "Taking as step an arc inside one plaque (IsoArc; equivalently the path component of x in a plaque) gives a relation with every property the target lists, the invariance under HS-isomorphisms included (IsIso.image_isoFolLeaf), and atlas-independent (isoFolLeaf_eq_of_isIso_refl). Its classes refine those of the printed relation (IsoLeafRel.isoPlaqueLeafRel). This is the foliation the paper's « two oriented foliations » (l.2027) means; the paper's sentence itself is not contradicted.",
+    "Not done (out of scope, as the target says): the extension at degree-2 space-like singular points (l.2027-2028), the spiralling at BTZ-like points (l.2029-2031), Poincaré-Hopf (l.2031); nor that the leaves are injectively immersed lines."
+   ],
+   "questions": [
+    "Which step defines the foliation: the full plaque (N27 § 4 as printed) or an arc inside a plaque? Reading taken (definitional choice under the widened delegation): the arc step, IsoLeafRel, as the foliation; the printed relation is kept beside it as IsoPlaqueLeafRel with its relation (IsoLeafRel ≤ IsoPlaqueLeafRel) and the counterexample to its invariance.",
+    "« HS-isomorphisms map leaves to leaves »: for partial isomorphisms a whole leaf need not stay in φ.source. Reading taken: equality φ '' leaf = leaf for global isomorphisms; for partial ones the arc version IsIso.isoLeafRel_of_arc."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.SingularHSStructure.isoFolLeaf_ofHSSurface_hs2 with GX.SingularHSStructure.regDeSitter_ofHSSurface_hs2_nonempty (HS² itself; leaves = isoLeaf ε σ)",
+  "GX.SingularHSStructure.isoLeafRel_instance: (ofHSSurface (HS 2)).IsoLeafRel 1 isoBasePt [(1,1,1)], two distinct points on one leaf",
+  "GX.SingularHSStructure.isIso_refl_ofOpensHS2 (instance of IsIso.image_isoFolLeaf's hypotheses: refl, source = target = univ) and GX.SingularHSStructure.isoFolLeaf_ofOpensHS2_cut",
+  "GX.SingularHSStructure.ofOpensHS2 {isoBasePt} {isoCutNeg, isoCutPos} isoCut_open isoCut_cover (a singular HS-structure with nonempty singular set)"
+ ],
+ "extra_decls": [
+  "GX.perTransGen_symm",
+  "GX.perTransGen_mem",
+  "GX.perEqvGen_iff",
+  "GX.perEqvGen_iff'",
+  "GX.SingularHSStructure.continuous_isoLeaf_curve",
+  "GX.SingularHSStructure.isoLeaf_curve_zero",
+  "GX.SingularHSStructure.mem_atlas_ofHSSurface_hs2",
+  "GX.SingularHSStructure.ofOpensHS2",
+  "GX.SingularHSStructure.isoBasePt",
+  "GX.SingularHSStructure.isoCutNeg",
+  "GX.SingularHSStructure.isoCutPos",
+  "GX.SingularHSStructure.eq_isoBasePt_of_coords",
+  "GX.SingularHSStructure.coords_of_mem_isoLeaf_isoBasePt"
+ ],
+ "kb_proposals": [
+  "The global isotropic foliations of a singular HS-surface are GX.SingularHSStructure.IsoLeafRel A ε (transitive closure of arc steps inside one plaque, IsoArc), with the Setoid isoFoliation on A.regDeSitter and leaves isoFolLeaf; full plaques as steps (IsoPlaqueLeafRel) make the relation atlas-dependent (isoPlaqueLeafRel_atlas_dependent).",
+  "To show an equivalence relation is constant along an arc c on uIcc a b, use isPreconnected_uIcc.induction₂ with a local step from Metric.mem_nhdsWithin_iff and OrdConnected.uIcc_subset on Real.ball_eq_Ioo (pattern of IsIso.isoLeafRel_of_arc).",
+  "A singular HS-structure on HS² with a prescribed singular set and identity charts on a cover is GX.SingularHSStructure.ofOpensHS2; the identity between two of them with the same singular set is an HS-isomorphism (isIso_refl_ofOpensHS2)."
+ ],
+ "notes": "File passes lake env lean -DwarningAsError=true, sets no linter option, imports strict GX modules only (GX.BBS.HSIsotropic, GX.BBS.HSApexDegree). Ready to graduate to GX/BBS/HSIsotropicFoliation.lean (the target's title names that path). lake build GXScaffold.BBS.HSIsotropicFoliation succeeded (only this module rebuilt). Name-clash checks clean: the file elaborated after `import GX` (with -DwarningAsError=true), and `lake env lean scaffold/GXScaffold.lean` with the import line added. Axioms: propext, Classical.choice, Quot.sound only."
+}
