@@ -2044,3 +2044,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 76a47c22 28916ec1 a3871d63 bc62538e (ledgers last)
 - wall time: 19:50–20:40; agents in parallel: 3
 - next: the planner (T-bbs-s6-glue-hausdorff, owner planner: the Hausdorffness of the gluing by maximality, l.2708–2750; then T-bbs-s6-extension2)
+
+## 2026-12-04 21:05 · plan (BBS, twenty-ninth)
+- planner: T-bbs-s6-glue-hausdorff researched (N36: Sbierski's Thm 3.13 over a named interface; one static chart over the spherical cone H_α for the line points) and done; ready T-bbs-s6-corr-common-sub, -germ-ext-regular, -cone-slice-regular, -spherical-cone; planned -no-corresponding, -germ-ext-line, -cone-slice-line, -cbg-causal-inputs (planner), T-bbs-orbit-surface-topology (master); extension2 re-pointed; line-time, pushup, gh-particle refined
+- delegated rulings: DEC-283 (the Thm 3.13 route of record for extension2's Hausdorff step), DEC-284 (§ 7 in the programme's scope; T-bbs-s6-uniqueness-remark needs-ruling → planned)
+- curation: extension2's blocker names files; the seven § 7 rows point at DEC-284
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- commits: f1fab9e5 and the status commit
+- next: T-bbs-s6-corr-common-sub, -germ-ext-regular, -cone-slice-regular (lean-gx cap 3; spherical-cone the next wave)
