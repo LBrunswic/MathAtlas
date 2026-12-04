@@ -2033,3 +2033,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-countable-cofinality, T-bbs-s6-common-sub, T-bbs-s6-extension-glue
+
+## 2026-12-04 20:40 · wave of 3 · T-bbs-s6-countable-cofinality, T-bbs-s6-common-sub, T-bbs-s6-extension-glue
+- T-bbs-s6-countable-cofinality: Geroch for Hausdorff particle structures without connectedness; CountableCofinality for DEC-279's class; bbsprop:extension1 and bbsrem:proof_above_sketchy_example closed 2/2, MARKED (DEC-279, delegated DEC-282 for two readings); audit clean
+- T-bbs-s6-common-sub: the maximal common sub-extension of two extensions (opens of e₁, Zorn, no countable cofinality); audit clean
+- T-bbs-s6-extension-glue: the pair gluing is a causal TwoPiece particle structure; Hausdorff ⇒ an extension above both, and two maximal extensions isometric; bbsprop:extension2 up to the Hausdorffness by maximality; audit minor (an instance docstring; fixed by the master)
+- DEC-282 (delegated): the readings of l.2672–2674 and of bbsrem:proof_above_sketchy_example
+- lean-gx: 210 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 76a47c22 28916ec1 a3871d63 bc62538e (ledgers last)
+- wall time: 19:50–20:40; agents in parallel: 3
+- next: the planner (T-bbs-s6-glue-hausdorff, owner planner: the Hausdorffness of the gluing by maximality, l.2708–2750; then T-bbs-s6-extension2)
