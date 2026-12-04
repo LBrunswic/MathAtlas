@@ -1764,3 +1764,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - ledger debt the planner found: bbslem:CTC, bbsthm:stabletime, bbslem:singstable, bbsrem:cauchy_embedding_image_cauchy, bbslem:closure_closed_edgeless_achronal, bbsrem:defined_cauchy_surfaces_smooth, bbsrem:open_domain_intersection_future have strict Lean not yet curated; stale blocked_on naming T-bbs-layer-home / DEC-214
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-regconnected, T-bbs-s6-surface-rigidity, T-bbs-s6-bordgh (lean-gx, disjoint)
+
+## 2026-12-04 11:40 · wave of 3 · T-bbs-s6-regconnected, T-bbs-s6-surface-rigidity, T-bbs-s6-bordgh
+- T-bbs-s6-regconnected: connected regular part of small neighbourhoods of every singular-line point (every κ, every link type) and every singular point of a particle structure; audit clean
+- T-bbs-s6-surface-rigidity: an element of G_κ fixing a point and a tangent hyperplane (any causal type, every κ and d) is 1; the isometric-embedding corollary; audit clean
+- T-bbs-s6-bordgh: bbscor:bordgh closed and marked under DEC-276 (a), (b); findings: l.2645's general claim fails (Minkowski diamond), the printed equality imprecise when S± empty; audit minor (docstrings, fixed)
+- lean-gx: 166 strict files; bbs ledger: bordgh proved; bbslem:coincide now waits only on its assembly T-bbs-s6-coincide
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's: OQ-116, OQ-120, OQ-131 not OPEN)
+- commits: e6a280e4 ffcb99a0 e2f47707 afc88342 (ledgers)
+- wall time: 10:51–11:40; agents in parallel: 3
+- next: no BBS closer ready; T-bbs-s6-coincide (its lemmas done) and T-bbs-s6-pushup need the planner; ledger curation debt (seven bbs rows with strict Lean uncurated)
