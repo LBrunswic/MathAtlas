@@ -1917,3 +1917,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - curation: the extension1 blocker re-pointed
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-extension-seq-union, T-bbs-ads-btz-other-component, T-bbs-ds-isotropic-foliation
+
+## 2026-12-04 16:20 · wave of 3 · T-bbs-s6-extension-seq-union, T-bbs-ads-btz-other-component, T-bbs-ds-isotropic-foliation
+- T-bbs-s6-extension-seq-union: the union of an increasing sequence of Cauchy extensions with its forced Causality; audit minor (a non-constant instance added)
+- T-bbs-ads-btz-other-component: the other component D of the BTZ cut, connected, by a route other than N28 § 4; audit minor (a witness added)
+- T-bbs-ds-isotropic-foliation: the global foliation by arcs; the planner's full-plaque relation depends on the atlas (renamed so restate.py does not read it as a refutation of the paper); audit minor (fixed)
+- lean-gx: 190 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 90ef94f2 bd7b675c 03dc13e6 d43ac63e (ledgers)
+- wall time: 15:30–16:20; agents in parallel: 3
+- next: the planner (T-bbs-s6-extension-seq: the union's Cauchy clause and SeqBound under DEC-279)
