@@ -1,0 +1,40 @@
+{
+ "target": "T-bbs-hs-quotient-misner",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: research target; pseudo-label BBS:l2044:no-CCC-hypothesis-instance)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No ledger label, and none is marked. The only bold-backtick spans in the file are in declaration docstrings, not labels. (i) Bridge: toChart and ofChart copy the four fields, so ofChart_toChart and toChart_ofChart are rfl and chartEquiv has left_inv and right_inv := rfl. isIso_toChart_iff and isIso_ofChart_iff are Iff.rfl. toChart_restrictTo and ofChart_restrictOpens are rfl, so restrictTo (HSPositive l.672) and restrictOpens (RestrictOpen l.91) agree definitionally. regDeSitter_ofChart and regOpens_toChart are rfl. (ii) SingularHSStructure.quotient := ofChart (A.toChart.quotient Γ h) with IsQuotientAction an abbrev of the chart one: this is the KStructure quotient of DEC-281 through the bridge. The transport lemmas are honest. map_of_locally only assumes that at every regular point of A there is an open partial homeomorphism with coe = π that is an A-B IsIso. It pushes the chart condition of IsFutureCausalCurve through the g of IsIso, using dsLe_smul_iff. The .quotient versions discharge that assumption with exists_isIso_quotient, using no extra hypothesis. (iii) Ω is an Opens built by ContinuousOn.isOpen_inter_preimage. It is invariant under every B_a (boost_one_smul_mem_dsMisnerOmega). The action is n·σ = B_{nζ}σ, and val_smul_eq_zpow shows it is B_ζ^n. logV_smul gives logV(n·σ) = logV σ + nζ, which I checked by hand: v∘B_a = e^a v for v = x₀+x₂ and the boost of the e₀,e₂ plane. smul_free holds for ζ>0. smul_disc and properlyDiscontinuousSMul feed IsProperlyDiscontinuous.of_properlyDiscontinuousSMul (both halves). dsMisnerQuotient has sing = ∅, is T2 (t2Space_dsMisnerOrbits) and satisfies the library's IsHSSurface on its regular part (isHSSurface_reg with that T2). (iv) dsMisnerLoop r = [(e^{ζr},1,e^{ζr})]. It is future causal upstairs (dsLe_isoCurve_iff) and pushed down by IsFutureCausalCurve.quotient. It is 1-periodic (n = -1) and not constant: loop 0 ≠ loop 1/2, because e^{ζ/2} = e^{nζ} forces 2n = 1. So it is a genuine IsClosedCausalCurve. dsMisnerQuotient_hasCCC obtains x,u,v from dsMisnerQuotient_isoFutArc_cycle and its last line is exactly SingularHSStructure.hasCCC_of_isoFutArc_cycle hxu huv hvx hne. The cycle uses x = [pt 1] and y = [pt e^{ζ/2}]: future arcs pt 1 → pt e^{ζ/2} and pt e^{ζ/2} → pt e^ζ = [pt 1], with x ≠ y. exists_ne_step_of_transGen extracts the non-constant step. The separate dsMisnerQuotient_hasCCC_of_loop is extra and does not replace this. Axes: the closer used HS.boost 1 ζ (plane e₀,e₂, fixing e₁), v = x₀+x₂, and the half-leaf isoCurve 1 [(0,1,0)] s = [(s,1,s)]. This is a harmless free choice. The spatial rotation (x,y) ↦ (-y,x), an element of SO₀(1,2), conjugates it to the boost of the e₀,e₁ plane with v = x₀ − x₁ and half-leaf [(s,-s,1)], a form the roadmap allows ('or x₀ − x₁', 'the closer fixes the signs'). The roadmap's literal (1,1,0) configuration differs from that by a spatial reflection. A reflection is an isometry preserving time orientation that normalizes SO₀(1,2), so it induces an isomorphism of the structures. SCOPE (a) discloses the choice. The finding wording is a non-refutation: 'No printed statement is asserted or refuted ... does real work'. It contains no 'false' and no 'wrong/incorrect as written', and no helper is named not_…."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSQuotient.lean` exits 0, and the file sets no option (no set_option). The only 'sorry' token in the file is the docstring text '0 `sorry`'. I ran #print axioms through a probe under the campaign directory (now deleted) on chartEquiv, isIso_toChart_iff, toChart_restrictTo, quotient, IsFutureCausalCurve.map_of_locally, IsoFutArc.map_of_locally, IsFutureCausalCurve.quotient, IsoFutLeafRel.quotient, DSMisner.isProperlyDiscontinuous, isQuotientAction_dsMisner, t2Space_dsMisnerOrbits, isHSSurface_dsMisnerQuotient, isClosedCausalCurve_dsMisnerLoop, dsMisnerQuotient_isoFutLeafRel_cycle, dsMisnerQuotient_isoFutArc_cycle, dsMisnerQuotient_hasCCC and dsMisnerQuotient_one_hasCCC. Each gives [propext, Classical.choice, Quot.sound]. Name clash: the body elaborates under `import GX` with -DwarningAsError=true (probe deleted). `lake build GXScaffold` succeeds after a one-shot pgrep found no concurrent build. That build rebuilt the stale ExtensionChain olean, whose source is dated 16:56 and its olean 16:51; GerochRegular was up to date. So the scaffold root elaborates with all three new modules. The DEC-33 gate `python3 scripts/causal_import_gate.py` prints 'causal_import_gate: ok (DEC-33)'. GX.SingularHSStructure.toChart sits in a different namespace from GX.LiftedSingularHSStructure.toChart (SingularAdS.lean l.1046), and the two coexist under import GX and in the scaffold root."
+ },
+ "scope": "The closer's footprint is lean-gx/scaffold/GXScaffold/BBS/HSQuotient.lean (new), lean-gx/campaign/T-bbs-hs-quotient-misner/ and one import line, `import GXScaffold.BBS.HSQuotient`, in lean-gx/scaffold/GXScaffold.lean. The GerochRegular and ExtensionChain import lines beside it belong to the concurrent closers. The other dirty paths are outside this dispatch and are not this closer's: roadmap/roadmap.toml (the loop's ready→active transitions) and papers/*/certificate/restatements.toml, RESTATED.md and restate/CHECK-* (the /restate loop).",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSQuotient.lean:18 (module docstring quote)",
+   "what": "The quote 'Glue its two boundary components $S_1$, $S_2$ by an AdS-isometry fixing $c$ pointwise.' is cited as l.1352–1353. In papers/bbs/legacy/labeled/colI_v1.tex it spans l.1353–1354.",
+   "fix": "Cite l.1353–1354."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSQuotient.lean:62,71-72; REPORT.json questions[0]",
+   "what": "The axis question is justified as 'exchanged by the spatial coordinate swap x ↔ y'. That swap has determinant −1 and is not in SO₀(1,2), so read literally it does not show that the two configurations are the same HS-surface. The conclusion still holds, for two reasons. First, the rotation (x,y) ↦ (−y,x) in SO₀(1,2) maps the closer's configuration to the e₀,e₁ boost with v = x₀ − x₁, a form the roadmap allows. Second, any time-orientation-preserving isometry normalizes SO₀(1,2) and so induces an isomorphism of the structures. Not formalized in either case; no Lean consequence.",
+   "fix": "Rephrase the justification as conjugation by a spatial rotation in SO₀(1,2), or by an isometry that normalizes SO₀(1,2). Optional."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSQuotient.lean:61",
+   "what": "The checklist says 'the action is free iff ζ ≠ 0', but only ζ > 0 is proved (smul_free). The converse at ζ = 0 and the case ζ < 0 are true but stated without proof.",
+   "fix": "Say 'free for ζ > 0 (proved; free iff ζ ≠ 0, not formalized)'. Optional."
+  }
+ ]
+}
