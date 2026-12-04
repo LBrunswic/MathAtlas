@@ -5614,3 +5614,325 @@ singular line, »
 - § 6: either the graduated engine with its local inputs at κ = −1, or a counterexample. The
   counterexample would be a member of DEC-279's class with a Cauchy surface of record and a
   non-compact diamond.
+
+## N37 (2026-12-04) — after `CommonSubCorrespond`, `GermExtRegular` and `ConeSliceRegular`: the enlargement of a common sub-extension is one lemma over named germs and a named slice; the translation atlas alone does not carry a germ to a line point, and the static chart is not needed for it either; the graph-cylinder chart of a line point is separable from `H_α`
+
+*The planner's entry (plan of 2026-12-04, BBS, thirtieth), for T-bbs-s6-no-corresponding,
+T-bbs-s6-germ-ext-line and T-bbs-s6-line-time (refined), and the new targets
+T-bbs-s6-common-sub-enlarge, T-bbs-s6-corr-type-agree, T-bbs-vertex-germ-suspension,
+T-bbs-s6-line-germ-model and T-bbs-s6-line-cylinder-chart. **[l]** quotes a strict declaration of
+lean-gx at the hub's `HEAD` a0f62683, or of lean-causal at lean-gx's pin (read in
+`lean-gx/.lake/packages/Causal/lean-causal/`), with file and line. **[r]** is the planner's
+reasoning, checked against the declarations it names, not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** The three landed files fix the interface of N36 § 4 in Lean names. The enlargement
+  step of Thm 3.6 (a common sub-extension with a corresponding pair is not maximal) needs no
+  type information about the pair once the germ at `(p, q)`, the germ at the inverse pair
+  `(q, p)` and a cone slice at `p` are named. It is one closer target,
+  **T-bbs-s6-common-sub-enlarge**, ready. T-bbs-s6-no-corresponding keeps the interface, Thm 3.13
+  and the assembly, planned on it **[r]**.
+- **§ 2.** N36 § 4's injectivity argument applies the identity principle « on a connected
+  neighbourhood `O₀` of `p` ». The strict identity principle asks a preconnected set *inside the
+  regular part*. For a particle structure every point has arbitrarily small open neighbourhoods
+  with connected, non-empty regular part (RegConnected), which closes the gap at line points too **[r]**.
+- **§ 3. The question of T-bbs-s6-germ-ext-line: no.** The translation atlas does not carry a
+  germ along a segment of the line. It records the singular set and its proper time only, and
+  A3 asks for an isomorphism on an open set. The static chart is not needed either. The vertex
+  readings of a particle structure, the centring translations of the model and
+  `vertex_germ_rigidity_all` carry the germ, provided one model lemma holds: *a vertex germ
+  isomorphism is, near the vertex, the suspension of a global lifted HS-isomorphism*. The atlas
+  enters at one place, to show that the parameter shift along the line is zero, so that the
+  extension sends `p` to `q` **[r]**.
+- **§ 4.** Hence the split of T-bbs-s6-germ-ext-line:
+  - type agreement, ready (**T-bbs-s6-corr-type-agree**);
+  - the vertex germ as a suspension, every κ, ready (**T-bbs-vertex-germ-suspension**);
+  - the line germ extension in the model, planned on it (**T-bbs-s6-line-germ-model**);
+  - the transport to a corresponding pair of line points (the target itself, re-scoped).
+  **[r]**
+- **§ 5.** T-bbs-s6-line-time's first question (does PushOffLocal's `(T, ρ, φ)` chart a whole
+  neighbourhood of a line point, de Sitter annulus included) does not involve `H_α`. It is
+  **T-bbs-s6-line-cylinder-chart**, ready. The causal comparison with `staticCausality H_α` stays
+  in T-bbs-s6-line-time **[r]**.
+- No reading is proposed. OQ-175 is untouched. Five ready targets in lean-gx, pairwise
+  independent and in five distinct new files: T-bbs-s6-spherical-cone,
+  T-bbs-s6-common-sub-enlarge, T-bbs-s6-corr-type-agree, T-bbs-vertex-germ-suspension,
+  T-bbs-s6-line-cylinder-chart.
+
+### 1. The enlargement over named germs and a named slice
+
+**[l]** `lean-gx/GX/Lorentz/CommonSubCorrespond.lean` l.575–583 (the corner point, from the named
+causal inputs on both members):
+« theorem IsCommonSub.exists_spacelike_of_pushUp {e₁ e₂ : ExtensionFor P A C S}
+    {W : Opens e₁.N} (hW : IsCommonSub e₁ e₂ W) {f : W → e₂.N}
+    (hf : (e₁.B.restrictOpens W).IsIsometricEmbedding e₂.B f) »
+with conclusion (l.587–589) « ∃ p ∈ Causal.CBG.correspondingSet (W : Set e₁.N) ψ,
+      e₁.D.Jminus ⊤ {p} ∩ frontier (W : Set e₁.N) ∩ e₁.D.Jplus ⊤ (e₁.i '' S) = {p} ∨
+      e₁.D.Jplus ⊤ {p} ∩ frontier (W : Set e₁.N) ∩ e₁.D.Jminus ⊤ (e₁.i '' S) = {p} ».
+
+**[l]** `lean-gx/GX/Lorentz/GermExtRegular.lean` l.237–238 (the form of a germ):
+« ∃ Φ : OpenPartialHomeomorph M N, p ∈ Φ.source ∧ Φ.source ⊆ A.singᶜ ∧ A.IsIso B Φ ∧
+      Φ p = q ∧ EqOn Φ ψ (Φ.source ∩ U) ».
+
+**[l]** `lean-gx/GX/Lorentz/ConeSliceRegular.lean` module doc (the form of a slice, lean-causal's
+`coneSliceFuture` read on `(M, C)`): « K ⊆ O ∧
+>   (∀ z ∈ K, z ∉ singY 0 ∧ z ≠ y ∧ causalityY.le O z y) ∧
+>   ∀ V : Set Y, IsOpen V → K ⊆ V → ∃ (N : Opens Y) (Γ : Set Y), y ∈ N ∧ N ≤ O ∧
+>     Γ ⊆ N ∧ Γ ⊆ V ∧ causalityY.IsCauchySurfaceOn N Γ ».
+
+**[l]** lean-causal `Causal/CBG/FromModel.lean` l.2359–2362:
+« theorem mem_of_le_of_mem_interior_Jplus_of_mem_Zminus (hconv : C.CausallyConvexIn (U : Set M) ⊤)
+    (hSU : S ⊆ U) (hpU : p ∈ closure (U : Set M)) (hpush : C.PushUp)
+    (hcorner : C.Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ C.Jplus ⊤ S = {p}) {z : M}
+    (hZz : z ∈ C.Zminus) (hz : z ∈ interior (C.Jplus ⊤ S)) (hzp : C.le ⊤ z p) (hne : z ≠ p) : »
+and l.2264–2270, `extend_of_cauchy_nbhd` (« ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧
+C.GloballyHyperbolicOn U' ∧ C.IsCauchySurfaceOn U' S »).
+
+**[l]** `lean-gx/GX/BBS/CommonSubExtension.lean` l.387–390: « def IsCommonSub (e₁ e₂ : ExtensionFor
+P A C S) (W : Opens e₁.N) : Prop :=
+  range e₁.i ⊆ W ∧ e₁.D.IsCauchySurfaceOn W (e₁.i '' S) ∧
+    ∃ f : W → e₂.N, (e₁.B.restrictOpens W).IsIsometricEmbedding e₂.B f ∧
+      ∀ x (hx : e₁.i x ∈ W), f ⟨e₁.i x, hx⟩ = e₂.i x »; l.156 `isIso_of_locally_eqOn`.
+
+**[r]** The enlargement, in the setting of CommonSubCorrespond § 3 (κ = −1,
+`P ⊆ causalExtensionTargets`, `e₁ e₂`, `W` with `IsCommonSub e₁ e₂ W`, `f`, `ψ`, `g` as there,
+`T = e₁.i '' S`). Take a point `p ∈ correspondingSet W ψ` with the future corner
+`J⁻(p) ∩ ∂W ∩ J⁺(T) = {p}`, and `q` with `Corresponds W ψ p q`. Take as named hypotheses:
+- (G) a germ `Φ` at `(p, q)`, in GermExtRegular's form without the clause
+  `Φ.source ⊆ A.singᶜ`;
+- (G′) a germ `Φ'` at `(q, p)` for the inverse pair `(f(W), g)`;
+- (S) a future cone slice at `p` for `e₁.D`, in the form above, without the regularity clause;
+- `e₁.D.GloballyHyperbolic` and `e₁.D.PushUp`.
+
+Then some `W' > W` has `IsCommonSub e₁ e₂ W'`. The past corner is the same for `D.dual`. Route:
+1. *The slice inside the germ.* `J⁺(T) ∈ 𝓝 p` follows from the corner (`p ∈ J⁺(T) \ T`) and
+   `Jplus_mem_nhds_of_isCauchySurface`, which CommonSubCorrespond's `kSide_of_pushUp` already
+   uses for `separates`. Put `O := interior J⁺(T) ∩ Φ.source ∩ Φ⁻¹(Φ'.source) ∩ O₀`, with `O₀` of
+   § 2. Apply (S) at `O`. Every `z ∈ K` lies in `W`, by `mem_of_le_of_mem_interior_Jplus_of_mem_Zminus`:
+   `z ∈ Z⁻` holds for every point of a particle structure
+   (`IsParticleStructure.mem_Zminus_inter_Zplus`, ChronalNeighbours l.310), which is why (S)
+   needs no regularity clause. So `V := W ∩ O` contains `K`, and (S) gives `N ∋ p` with
+   `N ≤ O` and a Cauchy surface `Γ ⊆ W` of `N`.
+2. *Cauchy of record.* `extend_of_cauchy_nbhd` gives `W' := W ⊔ N`, `W < W'`, with `T` a Cauchy
+   surface of `W'`. The inputs are global hyperbolicity, causal arc-connectedness of record
+   (CauchyConvex l.120), and curves extending (`curvesExtendOn_of_t1_secondCountable`).
+3. *The map.* `f' := ψ` on `W`, `Φ` on `N`. It is well defined because `Φ = ψ` on
+   `Φ.source ∩ W`. It is locally an isomorphism, by `isIso_of_locally_eqOn` with the pieces `Ψ`
+   of `exists_isIso_restrictOpens` (GermExtRegular § 3) and `Φ`. It is an open partial
+   homeomorphism once injective, since it is a local homeomorphism.
+4. *Injectivity* (§ 2): `Φ' ∘ Φ = id` on `O₀`. Let `x ∈ N \ W` and `y ∈ W` with `Φ x = f y`.
+   Then `x = Φ'(Φ x) = Φ'(f y) = g(f y) = y ∈ W`, a contradiction, because `f y ∈ Φ'.source ∩ f(W)`.
+   On `N`, `Φ` is injective because it is an open partial homeomorphism.
+5. `f' ∘ e₁.i = e₂.i` holds on `W ⊇ range e₁.i`.
+
+The corollary is Thm 3.6 in contrapositive form: if `Maximal (IsCommonSub e₁ e₂) W`, no
+corresponding point carries (G), (G′) and (S) at its corner. That is
+**T-bbs-s6-common-sub-enlarge**, new file `GX/Lorentz/CommonSubEnlarge.lean`, ready.
+- Instance: `GX.adsStaticCommonSubStep_not_t2Space`'s pair (CommonSubCorrespond § 4): a
+  corresponding pair `p = q` of the static domain through the image of the static base, with
+  `f = val`, the germs the identity, and the slice that of ConeSliceRegular at the regular point
+  `mk 1 0`. If the static domain's global hyperbolicity in lean-causal's sense is not at hand, the
+  closer says so.
+- What T-bbs-s6-no-corresponding keeps:
+  - the interface as a structure on the class, with field groups (K), A3 and B4 at every point;
+    the regular fields are discharged by `germExt_regular_future`/`_past` and
+    `coneSliceFuture_of_notMem_sing`/`coneSlicePast_of_notMem_sing`; mixed pairs are excluded by
+    type agreement (§ 4);
+  - Thm 3.13 (the maximal `W` of `exists_maximal_commonSub` has empty `correspondingSet`), from
+    `exists_spacelike_of_pushUp` and the enlargement;
+  - T2 of the gluing (`IsCommonSub.t2Space_gluing_iff_of_causal`);
+  - `bbsprop:extension2` over the interface (`exists_isIso_of_isMax_of_pairGlue_causal`).
+
+### 2. The identity principle at a line point
+
+**[l]** `lean-gx/GX/Lorentz/GermExtRegular.lean` module doc: « `IsIso.eqOn_of_isPreconnected`
+(**the identity principle** for isomorphisms on a preconnected set of the regular part) ».
+
+**[l]** `lean-gx/GX/BBS/RegConnected.lean` l.225–227: « theorem
+IsParticleStructure.exists_isConnected_reg_nhds (hA : A.IsParticleStructure)
+    (hx : x ∈ A.sing) {U : Set M} (hU : U ∈ 𝓝 x) :
+    ∃ V ⊆ U, IsOpen V ∧ x ∈ V ∧ IsConnected (V \ A.sing) := by ».
+
+**[r]** `Φ' ∘ Φ` and `id` are isomorphisms of `A₁` near `p` (`IsIso.trans`) that agree on
+`W ∩ Φ.source ∩ Φ⁻¹(Φ'.source)`. That set is open, and it meets every neighbourhood of `p`
+because `p ∈ closure W`. Take `O₀ ∋ p` open, inside `Φ.source ∩ Φ⁻¹(Φ'.source)`, with `O₀ \ sing`
+connected:
+- at a singular point, from `exists_isConnected_reg_nhds`;
+- at a regular point, a connected chart ball (`kModel (−1) 2` is locally connected).
+
+Two cases remain.
+- *`O₀ \ sing` meets `W`.* `W ∩ O₀ \ sing` is open, and it is non-empty: `W ∩ O₀` is a non-empty
+  open set, and `sing` has empty interior in a particle structure, since every neighbourhood of
+  a singular point has a non-empty regular part. The identity principle on `O₀ \ sing` then gives
+  `Φ' ∘ Φ = id` there. At the singular points of `O₀` the equality follows by continuity, because
+  `O₀ \ sing` is dense in `O₀`.
+- *It does not.* That is impossible: `W ∩ O₀` is open and non-empty, and it does not lie inside
+  `sing`.
+
+At no point does the argument use whether `p` is regular. N36 § 4's « which RegConnected excludes »
+is this paragraph.
+
+### 3. Does the translation atlas carry a germ to a line point?
+
+**[l]** `lean-gx/GX/BBS/LineAtlas.lean` l.196 and l.235–236: « theorem continuousOn_τ : ContinuousOn
+R.τ (A.sing ∩ R.V) »; « theorem exists_τ_add (R' : TimelikeLineChart A) :
+    ∀ x ∈ A.sing ∩ R.V ∩ R'.V, ∃ k : ℝ, ∀ᶠ y in 𝓝 x, y ∈ A.sing → R'.τ y = R.τ y + k ».
+
+**[l]** `lean-gx/GX/BBS/SingularAdS.lean` l.154–158: « def IsIso (A : SingularChartStructure G X M)
+(B : SingularChartStructure G X N)
+    (φ : OpenPartialHomeomorph M N) : Prop :=
+  (∀ x ∈ φ.source, φ x ∈ B.sing ↔ x ∈ A.sing) ∧
+    ∀ x ∈ φ.source, x ∉ A.sing → ∀ e ∈ A.atlas, x ∈ e.source → ∀ e' ∈ B.atlas, φ x ∈ e'.source →
+      ∃ g : G, ∀ᶠ y in 𝓝 x, e' (φ y) = g • e y ».
+
+**[l]** `lean-gx/GX/BBS/SingularLines.lean` l.1155–1159: « theorem
+GammaLinkCircle.DevData.centrePH_spec (κ s : ℝ) : » … « singLine L s ∈ (Δ.centrePH κ s).source ∧
+      Δ.centrePH κ s (singLine L s) ∈ (Susp.O : Set (Susp (BiSusp L))) ∧
+      (Δ.liftedSusp.kSuspStructure κ).IsIso (Δ.liftedSusp.kSuspStructure κ) (Δ.centrePH κ s) ».
+
+**[l]** `lean-gx/GX/BBS/VertexGermRigidityAll.lean` l.429–437 (`vertex_germ_rigidity_all`): a vertex
+germ isomorphism yields « ∃ δ > 0, ∃ (B : Causal.Flat.lorentz 2) (m : ℤ) (Ψ : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ),
+      ContinuousOn Ψ (vRegion δ) ∧ » with « ψ (Δ.kPt x) = Δ'.kPt (Ψ x) ∧
+        Δ'.kDev κ (Ψ x) = kLin (B : 𝕄 ≃ₗ[ℝ] 𝕄) (Δ.kDev κ x) », and `vRegion δ` is (VertexGermRigidity
+l.254–255) « {x | 0 < x.2.1 ∧ x.2.1 < Real.pi ∧ 0 < x.2.2 ∧ x.2.2 < δ} »: every page, every angle,
+radius below `δ`.
+
+**[l]** `lean-gx/GX/BBS/LinkDeterminesDescent.lean` l.177–179: « **The descent**: a reading with `m = ±1`
+descends to a homeomorphism `f : L ≃ₜ L′`, `f (E s) = E′ (ψ s)`, which is an isomorphism through `G`
+(`IsIsoVia`). -/
+theorem exists_isIsoVia_of_reading ». `lean-gx/GX/BBS/LinkDetermines.lean` l.266–268:
+« theorem isIso_mapHomeo_move (Δ : C.DevData) {B : Causal.Flat.lorentz 2}
+    {hB : B • C.pt = C'.pt} {φ : L ≃ₜ L'} (h : C.IsIsoVia C' B hB φ) : ».
+`lean-gx/GX/BBS/SingularLinesType.lean` l.192–194: « **The suspension of a global lifted
+HS-isomorphism is an isomorphism of κ-suspensions**, vertex included: `susp(f) : [σ, r] ↦ [f σ, r]`
+(`GX.suspCongr`). -/
+theorem IsLiftedIso.kSusp_isIso_congr ».
+
+**[r]** The setting of A3 at line points: `p ∈ ∂U` and `q` corresponding, both line points (§ 4),
+`ψ` an isomorphism on `U`. The vertex readings `φ_p`, `φ_q` of `IsParticleStructure` send `p`
+and `q` to the vertices of `e(𝔢(L₁))` and `e(𝔢(L₂))`. A3 asks for an open partial homeomorphism
+`Φ ∋ p` that is an isomorphism and agrees with `ψ` on `Φ.source ∩ U`.
+
+- *What the atlas gives.* `τ` and `exists_τ_add` concern `A.sing ∩ V` only. They know the line
+  and its proper time, and nothing off the line. An isomorphism is a datum on an open set: by the
+  definition above, at regular points it is one element of `G` in charts. No statement about the
+  singular set alone produces such a datum on the regular part of a neighbourhood of `p`, which
+  `U` does not contain. So the answer to the target's question is **no**.
+- *What the atlas does give* is the one number the route needs. Read `ψ` in `φ_p`, `φ_q` on the
+  segment of the line below `p` that lies in `U`, which is non-empty (§ 4). There it shifts the
+  line coordinate by a constant `k` (`exists_lineCoord_add`, the model form of `exists_τ_add`).
+  On that segment the coordinates tend to `0` at `p` and, by `germ_tendsto_of_corresponds`, to
+  `0` at `q`. So `k = 0`.
+- *The germ, without the static chart.* Let `a = φ_p⁻¹(singLine s_a)` be a line point of `U`
+  below `p`, close to `p`, and `Ψ₀ := φ_q ∘ ψ ∘ φ_p⁻¹` near `φ_p(a)`. Centring both sides
+  (`centrePH`) makes `Ψ₀` a vertex germ, so `vertex_germ_rigidity_all` applies. If that vertex
+  germ coincides near the vertex with `suspCongr f` for a global lifted HS-isomorphism `f`, then
+  `F := centrePH₂⁻¹ ∘ suspCongr f ∘ centrePH₁` is an isomorphism, and its source is the source of
+  the centrings. That source contains the vertex once `|θ(s_a)|` is small
+  (`singLine_mem_centrePH_source_iff`, LineProperTime l.445). `F` agrees with `Ψ₀` near `φ_p(a)`,
+  and so along the segment by § 2's identity principle. It shifts the line by the same `k = 0`, so
+  `F(vertex₁) = vertex₂`. Then `Φ := φ_q⁻¹ ∘ F ∘ φ_p` near `p` is the germ, and `Φ = ψ` on
+  `Φ.source ∩ U` by § 2 on the component that `germ_exists_open_subset_connectedComponentIn`
+  provides.
+- *The one missing model lemma.* A vertex germ isomorphism `ψ` coincides near the vertex with
+  `suspCongr f` for some `f : BiSusp L ≃ₜ BiSusp L′` that is a lifted HS-isomorphism (or that
+  composed with the flip, in the antipodal case). Its pieces are strict:
+  - `vertex_germ_rigidity_all` gives `Ψ` on all pages and angles at small radius, with the radial
+    clause and `m = ±1`;
+  - read at one radius, that is a reading in the sense of `exists_isIsoVia_of_reading`, which
+    gives `φ : L ≃ₜ L′` with `IsIsoVia` through `B`;
+  - `isIso_mapHomeo_move` is the HS-isomorphism, and `kSusp_isIso_congr` its suspension;
+  - equality with `ψ` near the vertex follows from equal developments at regular points
+    (`eq_of_eventually_eq_smul_chart`) and continuity at the line.
+
+  Two points the closer must check. First, `move` lands on `(Δ.move h).suspStructure`, not on
+  `Δ'`'s. SuspIndependence (l.4: « the suspension `𝔢(L)` of a `(Γ_p, ℓ(p))`-circle does not depend on
+  the developing data, up to an HS-isomorphism fixing the two apices ») bridges the two. Second, the
+  radius is preserved, which `kLin` should give, since it acts on the `𝕄` part only.
+
+**What would settle § 3.**
+- *Settled by:* a compiled `VertexGermSuspension.lean`, then `LineGermModel.lean`.
+- *Refuted if:* two vertex germ isomorphisms with the same development differ near the vertex.
+  `vertex_germ_rigidity_all`'s `Ψ` excludes this on the regular part, and the line is closed
+  with empty interior.
+
+### 4. Type agreement, model-free
+
+**[l]** lean-causal `Causal/CorrespondingPoints.lean` l.129–131: « theorem
+Kminus_inter_Jplus_subset_of_causallyConvexIn [FirstCountableTopology M] {U : Opens M}
+    (hU : C.CausallyConvexIn (U : Set M) ⊤) {S : Set M} (hSU : S ⊆ U)
+    (hp : p ∈ closure (U : Set M)) : C.Kminus ⊤ {p} ∩ C.Jplus ⊤ S ⊆ U := by »; l.308 « theorem symm
+(h : IsCorrPair C D U V ψ g) : IsCorrPair D C V U g ψ where ».
+
+**[l]** lean-causal `Causal/CBG/FromModel.lean` l.1718–1725, `germ_tendsto_of_corresponds`:
+« Tendsto ψ (𝓝[(U : Set M) ∩ C.Iminus ⊤ {p}] p) (𝓝 q) ».
+
+**[l]** `lean-gx/GX/BBS/LineChronal.lean` l.229–236, `chronalCurveOn_top_singLine`: « (A.adsTimelikeCausality
+hA).ChronalCurveOn ⊤ (fun u => φ.symm (singLine L (s u))) a b ».
+
+**[r]** Model-free core. Let `Ψ` be an isomorphism on `U`, with `ψ = Ψ` there, so that `Ψ` maps
+`sing` to `sing` on `U` by the first clause of `IsIso`. Assume `IsCorrPair` and
+`Corresponds U ψ p q`, with the hypotheses of `germ_tendsto_of_corresponds` for the inverse pair
+`(V, g)` at `(q, p)`.
+- If `q ∈ closure (B.sing ∩ D.Iminus ⊤ {q})`, then the singular points of `V` near `q`, below
+  `q`, are images of singular points of `U` (`Ψ.symm`). Those preimages tend to `p`, and
+  `A.sing` is closed (`isClosed_sing`, SingularAdS l.148), so `p ∈ A.sing`.
+- The same holds with the roles exchanged.
+
+At κ = −1, for particle structures, the accumulation hypothesis at a singular `q` is the chronal
+line below `q`. The vertex reading at `q` gives a time-like segment ending at `q` (LineChronal).
+Its points lie in `I⁻(q)` for a Causality with the structure's precausality, and they are
+singular. They lie in `V` near `q` by `Kminus_inter_Jplus_subset_of_causallyConvexIn`, with
+`K⁻ = I⁻` from push-up and `Z⁻`.
+
+Hence: at a corresponding pair, `p` is singular iff `q` is. That is
+**T-bbs-s6-corr-type-agree**, new file `GX/Lorentz/CorrTypeAgree.lean`, ready. It also provides
+the segment of the line below `p` inside `U` that § 3 uses. Instance: the model-free core at
+lean-causal's `timelikeLine` (the instance CommonSubCorrespond § 4 already uses), or the reason
+disclosed.
+
+### 5. The cylinder chart of a line point, without `H_α`
+
+**[l]** `lean-gx/GX/BBS/PushOffLocal.lean` l.704–707: « **The covering coordinates of an endpoint**: a
+regular point `y` of `e(ℍ^b(𝔢(L)))` near the vertex is the point over some `x = (T, ρ, φ)`,
+`ρ > 0`, with `|T|` and `ρ` controlled by the radius of `y`, and `ρ < T` (future, `b = true`) or
+`ρ < −T` (past). -/
+theorem exists_pt_eq » with the hypothesis « (hy : y ∈ suspCone (Δ.hypPart b)) ».
+
+**[r]** In the graph chart `pushGr M = (√(1 + Q M), M)`, every point near `p₀` has a graph point
+`M`. The points of `e(ℍ^±)` are those with `M` time-like. The de Sitter annulus is `M`
+space-like, `ρ > |T|`, and the line is `ρ = 0`. Nothing in the graph chart singles out
+time-like `M`. The restriction of `exists_pt_eq` comes from its hypothesis
+`y ∈ suspCone (hypPart b)`, not from the chart. The page and angle section `PushAngle.ψ` is
+defined for every page, since `surj : ∀ s, ∃ φ, ψ φ = s`.
+
+So the first question of T-bbs-s6-line-time is a lemma about the model alone:
+- every point near the vertex is `A.pt x`, de Sitter annulus included, and the line points are
+  the limit `ρ → 0`;
+- `A.pt x = A.pt x'` exactly when `T`, `ρ` agree and `φ` differ by the deck action of the
+  holonomy;
+- this descends to a homeomorphism from a neighbourhood of `{ρ = 0}` in the quotient onto a
+  neighbourhood of the vertex.
+
+That is **T-bbs-s6-line-cylinder-chart**, new file `GX/BBS/LineCylinderChart.lean`, ready. It
+needs neither `H_α` nor lean-causal's static spacetime. T-bbs-s6-line-time keeps three things:
+- the change `sinh ρ_s = ρ`, `sin t · cosh ρ_s = T` to static coordinates;
+- the identification of the quotient with `ℝ × H_α`;
+- the causal comparison of record against `staticLe`, which is N36 § 5's « refuted if ».
+
+### What would settle this entry
+
+- § 1–2: a compiled `CommonSubEnlarge.lean`.
+  - *Refuted if:* the identity principle fails on `O₀ \ sing`. RegConnected excludes this for
+    particle structures.
+  - *Refuted if:* (S) cannot be met at a regular point without its regularity clause.
+    `coneSliceFuture_of_notMem_sing` gives the stronger form, so this cannot happen.
+- § 3: `VertexGermSuspension.lean`, then `LineGermModel.lean`.
+  - *Refuted if:* a vertex germ isomorphism coincides near the vertex with no suspension. That
+    would contradict `vertex_germ_rigidity_all`'s radial clause.
+- § 4: a compiled `CorrTypeAgree.lean`.
+- § 5: a compiled `LineCylinderChart.lean`.
+  - *Refuted if:* some regular point of the de Sitter annulus, arbitrarily near the vertex, is
+    over no `x`. That would contradict the graph chart covering a neighbourhood of `p₀` (the
+    inverse `kStraightInv_pushGr`, PushOffLocal l.457).

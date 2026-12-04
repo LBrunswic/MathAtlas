@@ -2063,3 +2063,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: bc9b379c 2572f897 1faec255 2c8f2616 (ledgers last)
 - wall time: 21:10–21:55; agents in parallel: 3
 - next: T-bbs-s6-spherical-cone (ready); then the planner if fewer than two ready closers (no-corresponding needs the line inputs or can be stated over the interface now)
+
+## 2026-12-04 22:15 · plan (BBS, thirtieth)
+- planner: N37 (the translation atlas alone does not carry a germ to a line point; vertex readings and centring suffice plus « a vertex germ is a suspension »); new ready T-bbs-s6-common-sub-enlarge (Thm 3.6's enlargement over named germ and slice hypotheses), T-bbs-s6-corr-type-agree (p singular iff q), T-bbs-vertex-germ-suspension, T-bbs-s6-line-cylinder-chart; spherical-cone ready; no-corresponding narrowed to the interface and Thm 3.13; germ-ext-line re-scoped to the transport; new planned T-bbs-s6-line-germ-model
+- no delegated ruling; a doc slip in GermExtRegular fixed
+- gates: roadmap ✓, atlas ✓
+- next: T-bbs-s6-spherical-cone, T-bbs-s6-common-sub-enlarge, T-bbs-s6-corr-type-agree (lean-gx cap 3)
