@@ -1,0 +1,39 @@
+{
+ "target": "T-bbs-ads-cover-static",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "decls_checked": [
+  {
+   "decl": "GX.adsCoverCausality_iff_static",
+   "faithful": true,
+   "notes": "Statement: for all U : Opens (AdSCover 2) and all x y, (adsCoverCausality.le U x y <-> (Causal.staticCausality (AdSHemi 2)).le (adsStaticHomeo.opensCongr U) (adsStaticHomeo x) (adsStaticHomeo y)) and the same for lt. This is the right-hand side of Causal.isCausalIso_iff (lean-causal/Causal/CausalIsoInvariance.lean:208) verbatim, with C = adsCoverCausality, D = staticCausality (AdSHemi 2), e = adsStaticHomeo. It holds for every open U and for both relations, with no extra hypothesis. The proof is the eq_of_agree_on_basis argument run across e. It uses absolute minimality on both sides: adsCoverStructure.precausality_absolutelyMinimalOn, and staticCausality.causallyArcConnected.mono le_top .absolutelyMinimalOn. Box agreement goes through the relaxed iff's and staticLe/staticLt_of_isAdSBox."
+  },
+  {
+   "decl": "GX.AdSHemi / instMetricSpace / instGeodesicSpace",
+   "faithful": true,
+   "notes": "AdSHemi d is a one-field structure over EuclideanSpace R (Fin d). It has no TopologicalSpace instance other than the one its MetricSpace induces, where dist = adsSphDist of the hemisphere points Y_y (the round angle). Probe check: the metric topology equals TopologicalSpace.induced coord (Euclidean), proved by le_antisymm from continuous_coord and continuous_of, so it is neither coarser nor finer. adsStaticHomeo is an actual Homeomorph, built from both continuities. instGeodesicSpace instantiates lean-causal's Causal.GeodesicSpace (Static.lean:114) itself, not a copy. It is proved from exists_geodesic_segment (arc-length reparametrisation through the IVT and adsSphDist_adsFutCurve_add) with exactly the class's field shape. eq_of_dist_eq_zero is proved through adsSphDist_eq_zero_iff, so the space is genuinely metric."
+  },
+  {
+   "decl": "GX.adsCoverCausality_pushUp, GX.adsCoverCausality_pushUpOn",
+   "faithful": true,
+   "notes": "The conclusions are lean-causal's Causal.Causality.PushUp (Properties.lean:69) and PushUpOn (ArcConnected.lean:140), not weakened copies. PushUpOn W is proved for every open W from the iff's and Causal.staticLt_of_staticLt_of_staticLe / staticLt_of_staticLe_of_staticLt. PushUp follows through Causal.Causality.pushUp_iff."
+  },
+  {
+   "decl": "GX.adsCoverStatic_instance",
+   "faithful": true,
+   "notes": "It typechecks. It gives concrete relations p0 << (1,0) <= (2,0) and, by push-up, p0 << (2,0), in the top open set. The relations are non-vacuous. All three points lie on the axis y = 0, so the instance does not exercise a nonzero hemisphere displacement. The GeodesicSpace (AdSHemi 2) instance was confirmed by inferInstance in a probe."
+  }
+ ],
+ "non_reachability": "Verified. A probe importing the strict root GX (olean present) fails with 'Unknown identifier Causal.isCausalIso_iff'. No file under lean-gx/GX imports Causal.CausalIsoInvariance directly. Stating the pair of iff's is adequate: it is literally the characterisation in Causal.isCausalIso_iff, so the content equals IsCausalIso adsCoverCausality (staticCausality (AdSHemi 2)) adsStaticHomeo. The disclosure is in SCOPE (a).",
+ "paper_reading": "colI_v1.tex l.446-448: universal cover conformally isometric to D^2 x R with ds0^2 - dt^2, (D^2, ds0^2) a hemisphere. Only the causal content is formalized: the Causality of the universal cover equals the static causality over the round open hemisphere in the gnomonic chart. Conformal factor and Lorentzian metric are not formalized. This is disclosed as a checklist warning and as a REPORT question. No label exists and nothing is marked, so no mark issue.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSCoverStatic.lean exits 0 with no output. No set_option or linter option in the file. The only 'sorry' token is the docstring text '0 `sorry`'. The module olean (11:48:51) is newer than the source (11:48:36). #print axioms gives [propext, Classical.choice, Quot.sound] for adsCoverCausality_iff_static, adsCoverCausality_pushUp, adsCoverCausality_pushUpOn, AdSHemi.instGeodesicSpace, AdSHemi.exists_geodesic_segment, AdSHemi.instMetricSpace, adsStaticHomeo and adsCoverStatic_instance. Probes were written under the campaign directory and deleted."
+ },
+ "imports_names_scope": "The file imports only GX.BBS.AdSCoverFutures and GX.BBS.FlatSheet, with no direct Causal.* import. scripts/causal_import_gate.py prints 'ok (DEC-33)'. None of the 20 new top-level names grepped occurs in GX/ or in another scaffold file. GX.AdSHemi.continuous_of / continuous_coord share a short name with GX.Susp.continuous_of and FiberThread.continuous_coord, but the namespaces differ, so there is no clash. No declaration is named not_. In git status, lean-gx shows only the new file, the campaign directory, the concurrent closers' files and scaffold/GXScaffold.lean. The diff of GXScaffold.lean adds one line for this target (import GXScaffold.BBS.AdSCoverStatic) beside the two of the concurrent closers. roadmap/roadmap.toml and the papers/*/certificate restatement files are other loops' work, not this closer's.",
+ "docstring_contract": "All parts are present and true: title, the quote of l.446-448 (line numbers checked against the labeled source), main declarations, the hypothesis checklist (the conformal-isometry row is a warning, read causally), SCOPE (a) relational form, (b) d = 2 for the causality statements, (c) push-up at singular structures is out of scope, and provenance. Bold declaration names (**`GX....`**) follow the established practice of strict GX/BBS modules; they are not label marks.",
+ "findings": []
+}

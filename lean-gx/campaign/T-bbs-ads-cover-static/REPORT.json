@@ -1,0 +1,88 @@
+{
+ "target": "T-bbs-ads-cover-static",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/BBS/AdSCoverStatic.lean"
+ ],
+ "import_line_added": "scaffold/GXScaffold.lean: import GXScaffold.BBS.AdSCoverStatic (after GXScaffold.BBS.Coincide)",
+ "builds": true,
+ "warningAsError": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.adsCoverCausality_iff_static",
+  "GX.adsCoverCausality_pushUp",
+  "GX.adsCoverCausality_pushUpOn",
+  "GX.AdSHemi",
+  "GX.AdSHemi.instMetricSpace",
+  "GX.AdSHemi.instGeodesicSpace",
+  "GX.AdSHemi.exists_geodesic_segment",
+  "GX.adsStaticHomeo",
+  "GX.adsCoverStatic_instance"
+ ],
+ "status": "closed",
+ "statement": "For every open U of AdSCover 2 and all x y: adsCoverCausality.le U x y <-> (Causal.staticCausality (AdSHemi 2)).le (adsStaticHomeo.opensCongr U) (adsStaticHomeo x) (adsStaticHomeo y), and the same for lt (the relational form of Causal.IsCausalIso, Causal.isCausalIso_iff); hence adsCoverCausality.PushUp and PushUpOn W for every open W.",
+ "hypotheses": [
+  {
+   "roadmap": "H := R^2 with adsSphDist, a MetricSpace with the Euclidean topology, a GeodesicSpace",
+   "here": "carried, every d",
+   "note": "GX.AdSHemi d (one-field structure over EuclideanSpace), instMetricSpace; continuous_of / continuous_coord give the Euclidean topology; instGeodesicSpace from exists_geodesic_segment (the gnomonic segment reparametrised by arc length through the intermediate value theorem and adsSphDist_adsFutCurve_add)"
+  },
+  {
+   "roadmap": "agreement on the basis (a, b) x K, K Euclidean-convex",
+   "here": "carried",
+   "note": "GX.IsAdSBox, GX.exists_isAdSBox; geodesic-ball convexity (N20 § 2 third bullet) is not needed: K is a Euclidean ball and the static geodesic stays on the Euclidean segment"
+  },
+  {
+   "roadmap": "U contains the slab, relaxed to U contains adsFutCurve z w",
+   "here": "carried",
+   "note": "GX.adsCoverCausality_le_iff_adsSphDist_of_adsFutCurve_mem, _lt_"
+  }
+ ],
+ "sorries": [],
+ "instances": [
+  "GX.adsCoverStatic_instance : adsCoverCausality.lt ⊤ (adsCentre 0) (mk 1 0) ∧ adsCoverCausality.le ⊤ (mk 1 0) (mk 2 0) ∧ adsCoverCausality.lt ⊤ (adsCentre 0) (mk 2 0) (the last by push-up)",
+  "(inferInstance : Causal.GeodesicSpace (GX.AdSHemi 2)) — the GeodesicSpace hypothesis of Causal.staticCausality, proved",
+  "GX.exists_isAdSBox ⊤ (x := (GX.AdSCover.mk 0 0 : GX.AdSCover 2)) trivial — a box (a, b) × K of the basis, K a Euclidean ball"
+ ],
+ "findings": [],
+ "questions": [
+  "l.446–448 says ũAdS₃ is « conformally isometric to D² × R with ds₀² − dt² ». Reading taken: the causal content only, i.e. the Causality of ũAdS₃ equals, through (θ, y) ↦ (θ, y), the static causality over the round open hemisphere in the gnomonic chart. The conformal factor and the Lorentzian metric themselves are not formalized."
+ ],
+ "extra_decls": [
+  "GX.AdSHemi.norm_sub_le_angle_of_norm_eq_one",
+  "GX.AdSHemi.lipschitzWith_adsHemi",
+  "GX.AdSHemi.adsSphDist_eq_zero_iff",
+  "GX.AdSHemi.adsSphDist_seg_add",
+  "GX.AdSHemi.continuous_of",
+  "GX.AdSHemi.continuous_coord",
+  "GX.AdSHemi.dist_eq",
+  "GX.adsStaticHomeo_apply",
+  "GX.adsStaticHomeo_symm_apply",
+  "GX.dist_adsStaticHomeo",
+  "GX.IsAdSBox",
+  "GX.exists_isAdSBox",
+  "GX.adsFutCurve_mem_of_isAdSBox",
+  "GX.adsCoverCausality_le_of_adsFutCurve_mem",
+  "GX.adsCoverCausality_lt_of_adsFutCurve_mem",
+  "GX.adsCoverCausality_le_iff_adsSphDist_of_adsFutCurve_mem",
+  "GX.adsCoverCausality_lt_iff_adsSphDist_of_adsFutCurve_mem",
+  "GX.adsCoverCausality_le_iff_of_isAdSBox",
+  "GX.adsCoverCausality_lt_iff_of_isAdSBox",
+  "GX.exists_staticCurve_of_isAdSBox",
+  "GX.staticLe_of_isAdSBox",
+  "GX.staticLt_of_isAdSBox"
+ ],
+ "kb_proposals": [
+  "ũAdS₃ is the static spacetime over the round hemisphere: GX.adsCoverCausality_iff_static gives, for every open U, ≤_U and ≪_U of adsCoverCausality as those of Causal.staticCausality (GX.AdSHemi 2) on adsStaticHomeo.opensCongr U, and GX.adsCoverCausality_pushUp / _pushUpOn follow; use them for push-up at regular points of singular AdS structures.",
+  "Causal.IsCausalIso, Causal.isCausalIso_iff, Causal.Causality.transport and IsCausalIso.pushUp_iff are not reachable from GX (Causal.CausalIsoInvariance is imported by no strict GX module); state causal isomorphisms in GX in the relational form of isCausalIso_iff and transfer push-up by hand through Causal.Causality.pushUp_iff.",
+  "To give a type synonym of EuclideanSpace a different metric, use a one-field structure (GX.AdSHemi), not a def: with a def the Euclidean topology leaks through unification and instance checks fail.",
+  "The basis-agreement argument of Causal.Causality.eq_of_agree_on_basis runs across a homeomorphism without any transport: take the cover {O box, O ≤ U}, use AbsolutelyMinimalOn U on one side and (causallyArcConnected.mono le_top).absolutelyMinimalOn on the image e.opensCongr U on the other, and chain the links with the transitivity of each side."
+ ],
+ "notes": "Imports only strict GX modules (GX.BBS.AdSCoverFutures, GX.BBS.FlatSheet); causal_import_gate ok; passes lake env lean -DwarningAsError=true; sets no linter option. lake build GXScaffold.BBS.AdSCoverStatic built only this module. The file is sorry-free and ready to graduate to GX/BBS/AdSCoverStatic.lean (the roadmap's intended path) by git mv, with the import line moved accordingly. No label: ũAdS₃ is background prose (l.446–451)."
+}
