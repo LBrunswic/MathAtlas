@@ -649,3 +649,15 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0644](entries/0644-gx-staticcausality-coneslice-is-the-stat.md) | pattern | GX.staticCausality_coneSlice is the static cone slice for every metric, geodesic, weakly l |
 | [0645](entries/0645-adshemi-d-is-weakly-locally-compact-by-g.md) | pattern | AdSHemi d is weakly locally compact by GX.AdSHemi.weaklyLocallyCompactSpace (a theorem, us |
 | [0646](entries/0646-gx-e0cbg-isemorphismon-of-chartiso-gx-bt.md) | pattern | GX.E0CBG.isEMorphismOn_of_chartIso (GX/BTZ/CBG.lean) is the generic chart-isomorphism-to-I |
+| [0647](entries/0647-for-a-causally-convex-v-t-inside-v-and-q.md) | pattern | For a causally convex V, T inside V and q in closure V, I-(q) inter J+(T) is inside V with |
+| [0648](entries/0648-the-chronal-segment-of-singular-points-e.md) | pattern | The chronal segment of singular points ending at a singular point of a particle structure, |
+| [0649](entries/0649-the-enlargement-of-a-common-sub-extensio.md) | pattern | The enlargement of a common sub-extension at a corner point is GX.SingularChartStructure.E |
+| [0650](entries/0650-an-inverse-germ-undoes-a-germ-near-a-fro.md) | pattern | An inverse germ undoes a germ near a frontier point of a particle structure |
+| [0651](entries/0651-the-cauchy-clause-of-an-enlargement-need.md) | pattern | The Cauchy clause of an enlargement needs only causality, not global hyperbolicity |
+| [0652](entries/0652-for-the-timelike-line-the-centre-of-any.md) | pattern | For the timelike line, the centre of any open interval is a Cauchy surface of it (GX.timel |
+| [0653](entries/0653-causal-gatearc-0-0-is-unfold-causal-gate.md) | pattern | Causal.gateArc 0 = 0 is `unfold Causal.gateArc orderIsoIooNegOneOne; simp` (orderIsoIooNeg |
+| [0654](entries/0654-gx-singular-quotient-carries-its-own-cop.md) | pattern | GX.Singular.Quotient carries its own copy of the flat-cone toolkit (GX.angDist, GX.coneE,  |
+| [0655](entries/0655-the-spherical-triangle-inequality-is-mat.md) | pattern | The spherical triangle inequality is mathlib's InnerProductGeometry.angle_le_angle_add_ang |
+| [0656](entries/0656-a-constant-speed-great-circle-arc-is-sin.md) | pattern | A constant-speed great-circle arc is (sin((1-s)D) u + sin(sD) v)/sin D; GX.slerp_identity  |
+| [0657](entries/0657-in-a-long-proof-with-many-set-abbreviati.md) | pattern | In a long proof with many `set` abbreviations, linear_combination and nlinarith can time o |
+| [0658](entries/0658-gx-sphcone-gx-spherical-conesurface-is-t.md) | pattern | GX.SphCone (GX.Spherical.ConeSurface) is the (G,X)-structure spherical cone with no metric |

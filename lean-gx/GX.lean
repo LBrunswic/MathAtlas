@@ -210,6 +210,9 @@ import GX.Lorentz.ExtensionGlue
 import GX.Lorentz.ConeSliceRegular
 import GX.Lorentz.GermExtRegular
 import GX.Lorentz.CommonSubCorrespond
+import GX.Lorentz.CorrTypeAgree
+import GX.Lorentz.CommonSubEnlarge
+import GX.Lorentz.SphericalCone
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
