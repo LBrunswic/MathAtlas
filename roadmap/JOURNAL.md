@@ -2069,3 +2069,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling; a doc slip in GermExtRegular fixed
 - gates: roadmap ✓, atlas ✓
 - next: T-bbs-s6-spherical-cone, T-bbs-s6-common-sub-enlarge, T-bbs-s6-corr-type-agree (lean-gx cap 3)
+
+## 2026-12-04 23:10 · wave of 3 · T-bbs-s6-spherical-cone, T-bbs-s6-corr-type-agree, T-bbs-s6-common-sub-enlarge
+- T-bbs-s6-spherical-cone: H_α as a geodesic metric space with the static-domain hypotheses and its Cauchy slice; isometric to AdSHemi 2 at α = 2π; audit clean
+- T-bbs-s6-corr-type-agree: at a corresponding pair p is singular iff q is (push-up not needed for the segment); no κ = −1 instance of the iff yet; audit minor (checklist fixed by the master)
+- T-bbs-s6-common-sub-enlarge: Thm 3.6's enlargement over germs both ways and a cone slice (no global hyperbolicity); finding in the proof at l.2717–2720 (injectivity); no joint κ = −1 instance yet; audit minor (checklist fixed by the master)
+- curation: bbsprop:extension2 (partial) gains two files and a finding
+- lean-gx: 216 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 51a69381 d0681d43 0233384f 4e827045 (ledgers last)
+- wall time: 22:15–23:10; agents in parallel: 3
+- next: T-bbs-vertex-germ-suspension, T-bbs-s6-line-cylinder-chart (ready), and whatever the spherical cone unblocks
