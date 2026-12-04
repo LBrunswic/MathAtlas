@@ -1,0 +1,29 @@
+{
+ "target": "T-bbs-ads-btz-other-component",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: research target, colI_v1.tex l.1216-1219)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label is marked. Bold appears only on declaration names, never as **`label`**. The sentence is read at the geodesic of record c~ = adsInstLift, c~+ = adsConjGeod adsInstLift (the lines of record of GX.BBS.AdSBTZFundamental), with zeta > 0. Both choices are disclosed: the checklist marks zeta '⚠ strengthened' and SCOPE (b) names the geodesic of record. Checked against the paper. (i) 'disconnects ... the other component': components_compl_adsBTZCut states (fun x => connectedComponentIn cut^c x) '' cut^c = {W, D} together with W ≠ D. This is the kb/0058 reading, written with mathlib's connectedComponentIn (the image form is the same set as {K | ∃ x ∈ S, connectedComponentIn S x = K}). compl_adsBTZCut_eq gives cut^c = W ∪ D with W and D disjoint, for every zeta. isOpen_adsBTZOther and isConnected_adsBTZOther hold for zeta > 0. (ii) 'containing the future of c+ and the past of c': iplus_iminus_subset_adsBTZOther uses the library's Causal.Causality.Iplus/Iminus of adsCoverCausality on U = ⊤, applied to adsConjGeod adsInstLift and adsInstLift. The proof uses adsSphDist_lt_of_adsCoverCausality_lt (angle strictly increasing along chronology) together with c~ ⊆ {θ = 0} and c~+ ⊆ {θ = π}. (iii) adsBTZOther_inter_domain (D ∩ E = {φ < φ1} ∪ {φ > φ1 + ζ}) and adsBTZHalfPlane_subset_closure_other (P1 ∪ P2 ⊆ closure D) are honest. They are derived from closure_adsBTZW_inter and from rapidity lines s ↦ adsBTZLift (coord, s) approaching the face from outside [φ1, φ1 + ζ]. (iv) The connectedness route is valid and not circular. Every point of D is joined by a preconnected set inside D to the base point x0 = (-1, 0) in {θ < 0}, through isPreconnected_of_forall. Points with θ < 0 or θ > π use C = {θ < 0} ∪ L ∪ {θ > π}. L is the line y = (0, N) with N from adsBTZOther_side_far, so L lies in D. Points with 0 ≤ θ ≤ π lie on one side (mem_adsBTZOther_iff, built from closure W = hull, which uses only AdSBTZFundamental facts). adsBTZSide_connect moves such a point in y2 (monotone by adsBTZOther_side_mono, valid since |d| < c by adsBTZOther_abs_lt) and then in θ down to -1, staying in the side or in {θ < 0}. The fact being proved is never used. The paper's 'containing' is not taken as equality: SCOPE (c) says so."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "Builds checked: (1) `lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSBTZOtherComponent.lean` gives rc 0 and no output. (2) `lake build GXScaffold.BBS.AdSBTZOtherComponent` succeeds. (3) The file elaborates with its import line replaced by `import GX`: rc 0, no clash. (4) `lake env lean scaffold/GXScaffold.lean` (the whole scaffold root) gives rc 0. File contents: the one occurrence of 'sorry' is the docstring's '0 `sorry`'. There is no set_option, no axiom, and no declaration named not_... (the only not_ is the mathlib lemma not_lt). Axioms: #print axioms gives [propext, Classical.choice, Quot.sound] for adsBTZOtherComponent_printed, adsBTZOther_instance, isConnected_adsBTZOther, components_compl_adsBTZCut, iplus_iminus_subset_adsBTZOther, adsBTZOther_inter_domain, adsBTZHalfPlane_subset_closure_other and closure_adsBTZW_eq_hull. DEC-33: `scripts/causal_import_gate.py` prints 'causal_import_gate: ok (DEC-33)'. Name clashes: none of the new names occurs in GX/ or in another scaffold file. The probes were written under the campaign directory (one name-clash copy in /tmp) and all were deleted. Non-vacuity was probed: at φ1 = 0, ζ = 1, D and its complement are both nonempty, the cut is nonempty (it contains adsBTZLift ((0,0),0) ∈ P1), mk (-4) 0 ∈ D, and the closer's instance supplies a point of I⁺(c~+) ∩ D. The single hypothesis 0 < ζ is met by one_pos."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZOtherComponent.lean:64-66 (SCOPE (c)) and REPORT.json findings[0]",
+   "what": "The claim that D is strictly larger than I⁺(c~+) ∪ I⁻(c~) has no Lean term. The file proves adsBTZLift ((0,0),2) ∈ D but not that this point lies outside I⁺(c~+) ∪ I⁻(c~). The auditor checked the claim with a probe (deleted afterwards), so the finding is true. The probe uses adsBTZLift_mem_halfPlane 2, then adsGeodDomain = I⁺(c~) ∩ I⁻(c~+) and adsSphDist_lt_of_adsCoverCausality_lt, to place the point at 0 < θ < π. The wording is not a refutation: the paper says only 'containing', and both REPORT and SCOPE say so without any guard word.",
+   "fix": "Optional at graduation: add to adsBTZOther_instance the conjunct adsBTZLift ((0,0),2) ∉ adsCoverCausality.Iplus ⊤ (adsConjGeod adsInstLift) ∪ adsCoverCausality.Iminus ⊤ adsInstLift. Its proof takes about ten lines, along the route above."
+  }
+ ],
+ "scope": "git status --short shows, for this target, only lean-gx/scaffold/GXScaffold/BBS/AdSBTZOtherComponent.lean, the campaign directory, and the import line `import GXScaffold.BBS.AdSBTZOtherComponent` in lean-gx/scaffold/GXScaffold.lean. The other import lines in that file belong to the concurrent closers. The papers/*/certificate/restate* and roadmap/roadmap.toml modifications were already in the session's opening snapshot. They belong to other loops and are not attributable to this closer.",
+ "finding_wording": "REPORT findings[0] reads as a non-claim ('the paper does not claim it', 'should know D is larger'). It contains no 'false', 'wrong' or 'incorrect as ...'. The statement stands."
+}
