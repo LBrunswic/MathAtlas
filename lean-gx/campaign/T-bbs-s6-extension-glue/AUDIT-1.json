@@ -1,0 +1,51 @@
+{
+  "target": "T-bbs-s6-extension-glue",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "clauses": [
+    {"clause": "(i) particle structure, second countable, forced Causality",
+     "faithful": true,
+     "notes": "pairGlue_isParticleStructure and pairGlue_secondCountable need only hP. pairGlueCausality is adsParticleCausality of KStructureGlue's glue. It is the forced Causality: IsCauchySurfaceFor pins toPrecausality to the structure's, and Causal.Causality is its precausality plus Prop fields. Probe: any D on the gluing with D.toPrecausality = (pairGlueStructure hj₁ hj₂).precausality equals pairGlueCausality, by Causal.Causality.ext. No choice was made to ease the proofs (DEC-279, N28 § 1)."},
+    {"clause": "(ii) TwoPiece and causal",
+     "faithful": true,
+     "notes": "pairGlue_twoPiece discharges all five fields of lean-causal's TwoPiece (Causal/CBG/Ppcm.lean at pin 51cbb004). cover comes from Gluing.exists_ι and absolutelyMinimalOn from adsTimelikeCausality_absolutelyMinimalOn on ⊤. convex_left and convex_right use bbslem:causalconvex for j₁ and j₂ (IsCauchyEmbeddingFor.causallyConvexIn_range, with hcaus taken from e_k's class membership), carried along ι_k by IsIsometricEmbedding.le_range_iff. agree goes through le_iff_of_mor₁ and le_iff_of_mor₂, which reduce both piece relations to e'.D.le ⊤ by the same convexity (IsCauchyEmbeddingFor.le_iff). No T2 hypothesis is needed. The roadmap asked T2 only for (iii), so this is a weakening and it is disclosed."},
+    {"clause": "(iii) Cauchy surface of record, extension, morphisms",
+     "faithful": true,
+     "notes": "pairGlue_isCauchySurfaceFor proves all six conjuncts of IsCauchySurfaceFor: (1) rfl for the precausality; (2) IsSpacelikeSurface, via ι₁ and closedness of Ŝ; (3) A.IsAcausal (FutPast curves); (4) D.IsAcausal; (5) D.IsAchronal; (6) D.IsCauchySurface, by TwoPiece.isCauchySurface with both piece Cauchy-on clauses transported by IsEMorphismOn.isCauchySurfaceOn_image_iff. The only added hypothesis is [T2Space (Causal.Gluing j₁ j₂)]. pairGlueExt, pairGlue_causalExtensionTargets, mor_pairGlueExt₁ and mor_pairGlueExt₂ are as the roadmap states."},
+    {"clause": "(iv) extension2 modulo Hausdorff",
+     "faithful": true,
+     "notes": "exists_isIso_of_isMax_of_pairGlue_causal assumes only: the common sub-extension data hj₁ : Mor e' e₁ j₁ and hj₂ : Mor e' e₂ j₂ (the setting); IsMax e₁ and IsMax e₂; and [T2Space (Causal.Gluing j₁ j₂)]. Its conclusion is ExtensionFor.antisymmRel_iff's isometric homeomorphism φ with φ ∘ e₁.i = e₂.i. The IsMaximalFor form goes through isMax_iff_isMaximalFor. The hypotheses are jointly satisfiable. Auditor's probe (deleted): obtain a maximal e above adsStaticCausalBase from the scaffold's exists_le_maximal_causalTargets (Lorentz/CountableCofinality.lean, closed), then glue it to itself along id. Its T2 follows from t2Space_gluing_iff because frontier univ = ∅. The probe elaborated with axioms propext, Classical.choice and Quot.sound only."}
+  ],
+  "widened_setting": "Honest. Every theorem takes a class P with hP : P ⊆ causalExtensionTargets, and P = causalExtensionTargets with hP = fun _ _ _ _ h => h recovers the roadmap's setting; the instances use exactly that. In (iv) for a general P, membership of the gluing in P is a separate hypothesis hmem. For DEC-279's class it is discharged by pairGlue_causalExtensionTargets, and the causal-class corollary carries no hmem. A common sub-extension e' with no maximality is the roadmap's own setting. The checklist marks the weakenings with ⚠.",
+  "paper_findings_check": [
+    {"where": "colI_v1.tex l.2758-2759", "verdict": "correct, worded as a fault of the proof",
+     "notes": "The paper confines a causal curve between two points of Ŝ to W₁ 'since globally hyperbolic open subsets are causally convex'. The causal convexity of W₁ in M̂ would follow from W₁ being a Cauchy-embedded image (bbslem:causalconvex), but that is what this paragraph is proving, so the justification is circular. The cited principle is also not a theorem in that generality (globally hyperbolic open subsets need not be causally convex), so the gap is if anything wider than the REPORT says. The REPORT's wording ('in the proof, not the statement') is accurate and uses none of the restate trigger words."},
+    {"where": "colI_v1.tex l.2764", "verdict": "acceptable; a remark on the route, not a fault",
+     "notes": "The paper derives 'these projections are onto' directly from maximality. With IsMaximalFor that is immediate once (iii) makes ι_k a Cauchy embedding into a class member. The Lean route is the order-theoretic one (IsMax, then antisymmRel_iff). The REPORT does not call the paper's step faulty, which is right."},
+    {"where": "colI_v1.tex l.2751-2761 (second countability)", "verdict": "correct", "notes": "The paper does not argue second countability. It is immediate (secondCountableTopology_gluing)."}
+  ],
+  "instances": [
+    {"name": "GX.adsStaticPairGlueSelf", "probed": true,
+     "notes": "Genuine for the hypotheses of (i)-(iii), including T2 (adsStaticPairGlueSelf_t2Space): self-gluing along the identity is trivial, but it shows that the T2 hypothesis of (iii) is satisfiable together with the rest. It is NOT an instance of the hypotheses of (iv). The static base is not maximal (probe: ¬ IsMax adsStaticCausalBase from adsStaticCausalStepSeq_lt), and the fourth conjunct only proves the identity isomorphism through antisymmRel_iff ⟨le_rfl, le_rfl⟩, without the (iv) theorem. Non-vacuity of (iv) does hold, as shown by the auditor's probe above."},
+    {"name": "GX.adsStaticPairGlueStep", "probed": true,
+     "notes": "e' = static base strictly below e₁ = e₂ = adsStaticCausalStepSeq 1 (adsStaticCausalStepSeq_lt), j₁ = j₂ = adsStaticStepMor (adsStaticStepMor_spec). It covers (i)-(ii) as claimed. SCOPE discloses that it is not shown to be non-Hausdorff, which (i)-(ii) do not need."}
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard",
+    "notes": "taskset -c 0-11 lake build GXScaffold.Lorentz.ExtensionGlue completed successfully after an empty pgrep check. lake env lean -DwarningAsError=true on the file exited 0. The file has no set_option, sorry, admit or axiom. #print axioms on the 20 declarations the REPORT names, and on the instances, gives [propext, Classical.choice, Quot.sound] for each."},
+  "gates_and_names": {
+    "dec33_gate": "scripts/causal_import_gate.py: ok (DEC-33)",
+    "clash_import_GX": "A probe with import GX, GXScaffold.Lorentz.ExtensionGlue and GXScaffold.Lorentz.CountableCofinality elaborated cleanly.",
+    "clash_scaffold_root": "lake env lean scaffold/GXScaffold.lean exited 0 (the root imports CountableCofinality and ExtensionGlue).",
+    "clash_common_sub": "BBS/CommonSubExtension.lean (concurrent, not yet in the root) was checked by grep only. None of this file's names occur there. Re-elaborate the root once that module is imported.",
+    "not_helpers": "none"
+  },
+  "scope": "In the snapshot at session start and now, the dispatched paths are lean-gx/scaffold/GXScaffold/Lorentz/ExtensionGlue.lean (new), one import line in lean-gx/scaffold/GXScaffold.lean (+import GXScaffold.Lorentz.ExtensionGlue; the CountableCofinality line belongs to that closer) and this campaign directory. The other modified paths in git status were already modified before this audit and belong to other loops: papers/*/certificate/restatements.toml and RESTATED.md, roadmap/roadmap.toml, CommonSubExtension.lean, and the countable-cofinality campaign. None is attributable to this closer.",
+  "docstring_contract": "Present: title, paper quotes (l.2707-2708, 2752-2759, 2760-2765), Main declarations, Hypothesis checklist with ⚠ weakened marks, SCOPE (disclosed), Provenance. No ** mark: bbsprop:extension2 is written unmarked and SCOPE explains why. Everything is true except the instance docstring below.",
+  "findings": [
+    {"severity": "minor",
+     "where": "lean-gx/scaffold/GXScaffold/Lorentz/ExtensionGlue.lean:648",
+     "what": "The docstring of GX.adsStaticPairGlueSelf reads '**Instance of every hypothesis of (i)–(iv)**'. Its e₁ = e₂ = static base is not maximal (adsStaticCausalStepSeq_lt gives ¬ IsMax), so the IsMax hypotheses of (iv) are not instantiated. The (iv) conjunct is the identity isomorphism, proved without the (iv) theorem. The module docstring ('and (iv)'s conclusion') and the REPORT ('(iv)'s isometry') are accurate. (iv) is not vacuous (see the auditor's probe in clauses), so this is a mis-description, not a vacuity.",
+     "fix": "Reword it to 'Instance of every hypothesis of (i)–(iii), and of (iv)'s conclusion'. Or add a genuine (iv) instance once CountableCofinality graduates: e from exists_le_maximal_causalTargets adsStaticCausalBase, glued to itself along id, with T2 from t2Space_gluing_iff (frontier univ = ∅), and then exists_isIso_of_isMax_of_pairGlue_causal applied."}
+  ]
+}

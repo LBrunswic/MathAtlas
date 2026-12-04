@@ -1,0 +1,92 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-extension-glue",
+  "files": ["scaffold/GXScaffold/Lorentz/ExtensionGlue.lean"],
+  "import_lines": ["scaffold/GXScaffold.lean: import GXScaffold.Lorentz.ExtensionGlue (after Lorentz.CountableCofinality)"],
+  "builds": true,
+  "warningAsError": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": {
+    "i_particle_second_countable": [
+      "GX.SingularChartStructure.ExtensionFor.pairGlueStructure",
+      "GX.SingularChartStructure.ExtensionFor.pairGlue_isParticleStructure",
+      "GX.SingularChartStructure.ExtensionFor.pairGlue_secondCountable",
+      "GX.SingularChartStructure.ExtensionFor.pairGlueCausality",
+      "GX.SingularChartStructure.ExtensionFor.pairGlue_isIsometricEmbedding_ι₁",
+      "GX.SingularChartStructure.ExtensionFor.pairGlue_isIsometricEmbedding_ι₂",
+      "GX.SingularChartStructure.IsParticleStructure.pairGlue"
+    ],
+    "ii_two_piece": [
+      "GX.SingularChartStructure.ExtensionFor.pairGluePiece₁",
+      "GX.SingularChartStructure.ExtensionFor.pairGluePiece₂",
+      "GX.SingularChartStructure.ExtensionFor.pairGlue_twoPiece",
+      "GX.SingularChartStructure.ExtensionFor.pairGlueCausality_isCausal"
+    ],
+    "iii_hausdorff_gluing_is_an_extension": [
+      "GX.SingularChartStructure.ExtensionFor.pairGlue_image_eq",
+      "GX.SingularChartStructure.ExtensionFor.pairGlue_isCauchySurfaceFor",
+      "GX.SingularChartStructure.ExtensionFor.pairGlueExt",
+      "GX.SingularChartStructure.ExtensionFor.pairGlue_causalExtensionTargets",
+      "GX.SingularChartStructure.ExtensionFor.mor_pairGlueExt₁",
+      "GX.SingularChartStructure.ExtensionFor.mor_pairGlueExt₂"
+    ],
+    "iv_extension2_modulo_hausdorff": [
+      "GX.SingularChartStructure.ExtensionFor.antisymmRel_of_isMax_of_pairGlue",
+      "GX.SingularChartStructure.ExtensionFor.exists_isIso_of_isMax_of_pairGlue_causal",
+      "GX.SingularChartStructure.ExtensionFor.exists_isIso_of_isMaximalFor_of_pairGlue_causal"
+    ]
+  },
+  "status": "closed (research target: every clause (i)-(iv) of the roadmap block proved, no sorry; bbsprop:extension2 itself is not marked, its Hausdorff step being a hypothesis as the roadmap states)",
+  "hypotheses": [
+    {"roadmap": "e1 e2 e' in causalExtensionTargets", "here": "weakened", "note": "any class P with P ⊆ causalExtensionTargets (hP); P = causalExtensionTargets with hP = fun _ _ _ _ h => h"},
+    {"roadmap": "any common sub-extension e' with Mor e' e1 j1, Mor e' e2 j2", "here": "carried", "note": "no maximality of e'"},
+    {"roadmap": "(ii) TwoPiece and causality", "here": "weakened", "note": "no T2Space hypothesis: TwoPiece and IsCausal of the gluing hold for every gluing"},
+    {"roadmap": "(iii) T2Space (Causal.Gluing j1 j2)", "here": "carried", "note": "the only added hypothesis, the roadmap's own"},
+    {"roadmap": "(iv) e1, e2 maximal (IsMax, equivalently IsMaximalFor)", "here": "carried", "note": "both forms; for a general class P the gluing's membership in P is a hypothesis hmem, discharged for DEC-279's class by pairGlue_causalExtensionTargets"}
+  ],
+  "instances": [
+    "GX.adsStaticPairGlueSelf: e1 = e2 = e' = adsStaticCausalBase (adsStaticCausalStepSeq 0) glued along _root_.id; Hausdorff (GX.adsStaticPairGlueSelf_t2Space), TwoPiece, causal, Mor e1 ê ι₁, and (iv)'s isometry; the class hypothesis is fun _ _ _ _ h => h, the morphism GX.adsStaticCausalBase_mor_id",
+    "GX.adsStaticPairGlueStep: e' = static base, e1 = e2 = adsStaticCausalStepSeq 1 (the static domain, strictly above e', adsStaticCausalStepSeq_lt), j1 = j2 = GX.adsStaticStepMor (GX.adsStaticStepMor_spec); the gluing is a particle structure, second countable, TwoPiece and causal"
+  ],
+  "findings": [
+    "colI_v1.tex l.2758-2759, in the proof, not the statement: a causal curve linking two points of Ŝ is confined to W1 « since globally hyperbolic open subsets are causally convex ». That convexity of W1 in the gluing is not available before the gluing is known to be globally hyperbolic; the Lean route derives it (TwoPiece.mem_of_le_top) from the causal convexity of the overlap φ_i(M') in each M̂_i (bbslem:causalconvex for the Cauchy embeddings φ_i), with no global hyperbolicity of the gluing used.",
+    "colI_v1.tex l.2751-2761: second countability of M̂ is not argued; it is immediate (two second countable open pieces; GX.secondCountableTopology_gluing).",
+    "The causality of the gluing (and its two-piece structure) holds with no Hausdorff hypothesis (pairGlueCausality_isCausal); the Hausdorff property enters only the Cauchy clause, through lean-causal's TwoPiece.isCauchySurface.",
+    "Step (iv) needs no surjectivity argument: e1 ≤ ê ≥ e2 and maximality of both give e1 ≤ ê ≤ e2 and back, then ExtensionFor.antisymmRel_iff gives the isometry; « these projections are onto » (l.2764) is then a consequence."
+  ],
+  "questions": [],
+  "extra_decls": [
+    "GX.secondCountableTopology_gluing",
+    "GX.SingularChartStructure.transGen_curveJoin_of_between",
+    "GX.SingularChartStructure.IsIsometricEmbedding.transGen_curveJoin_range_iff",
+    "GX.SingularChartStructure.IsIsometricEmbedding.le_range_iff",
+    "GX.SingularChartStructure.IsIsometricEmbedding.lt_range_iff",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.le_iff",
+    "GX.SingularChartStructure.lt_of_lt_top_of_twoPiece",
+    "GX.SingularChartStructure.isParticlePoint_of_isIsoEmbedding",
+    "GX.SingularChartStructure.ExtensionFor.isEmpty_gluing_of_isEmpty",
+    "GX.SingularChartStructure.ExtensionFor.ι₁_mem_pairGluePiece₂_iff",
+    "GX.SingularChartStructure.ExtensionFor.ι₂_mem_pairGluePiece₁_iff",
+    "GX.SingularChartStructure.ExtensionFor.le_iff_of_mor₁",
+    "GX.SingularChartStructure.ExtensionFor.le_iff_of_mor₂",
+    "GX.SingularChartStructure.ExtensionFor.pairGlue_le_piece₁_iff",
+    "GX.SingularChartStructure.ExtensionFor.pairGlue_le_piece₂_iff",
+    "GX.SingularChartStructure.ExtensionFor.pairGlue_lt_piece₁_iff",
+    "GX.SingularChartStructure.ExtensionFor.pairGlue_isClosed_image",
+    "GX.SingularChartStructure.ExtensionFor.pairGlueCausality_isAcausal",
+    "GX.SingularChartStructure.ExtensionFor.pairGlueCausality_isAchronal",
+    "GX.SingularChartStructure.ExtensionFor.pairGlueStructure_isAcausal",
+    "GX.SingularChartStructure.ExtensionFor.pairGlueStructure_isSpacelikeSurface",
+    "GX.adsStaticCausalBase", "GX.adsStaticCausalBase_mor_id", "GX.adsStaticPairGlueSelf_t2Space",
+    "GX.adsStaticPairGlueSelf", "GX.adsStaticStepMor", "GX.adsStaticStepMor_spec", "GX.adsStaticPairGlueStep"
+  ],
+  "kb_proposals": [
+    "A Cauchy embedding into a Hausdorff, second countable, causal target reflects the causal relation (IsCauchyEmbeddingFor.le_iff): convexity of the image plus le_of_causallyConvexIn plus IsIsometricEmbedding.le_range_iff; use it whenever two extensions must agree on a common sub-extension.",
+    "To place a whole chain of curves inside an open set, show every intermediate point lies between the ends (transGen_curveJoin_of_between); in a TwoPiece spacetime of record this gives the chronal relation of a piece (lt_of_lt_top_of_twoPiece), which lean-causal's TwoPiece states only for the causal relation.",
+    "The pair gluing of extensions (Causal.Gluing j1 j2) lives in Type u for extensions in Type u, so it is an ExtensionFor directly; ι₁, ι₂ are isometric embeddings with no Nonempty hypothesis after splitting on Nonempty M (an empty M empties every extension and the gluing).",
+    "lean-causal's TwoPiece is imported from Causal.CBG.Ppcm at lean-gx's pin 51cbb004 (hoisted to Causal/TwoPiece.lean only at the hub's HEAD); only GX/Lorentz and GXScaffold/Lorentz may import it (DEC-33)."
+  ],
+  "notes": "Builds with -DwarningAsError=true, sets no option; elaborates after `import GX` and within the scaffold root (lake env lean scaffold/GXScaffold.lean clean at the time of the final build); causal_import_gate ok. Imports the strict GX.BBS.ExtensionSeq, GX.BBS.CauchyConvex and lean-causal's Causal.CBG.Ppcm (a GX/Lorentz file on graduation). The Hausdorffness by maximality (l.2708-2750) remains T-bbs-s6-glue-hausdorff; with it and T-bbs-s6-common-sub, bbsprop:extension2 is exists_isIso_of_isMax_of_pairGlue_causal applied to the maximal common sub-extension. The instance adsStaticPairGlueStep is not shown to be non-Hausdorff (not needed: (i)-(ii) ask no separation)."
+}

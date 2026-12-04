@@ -204,6 +204,9 @@ import GX.Topology.ComponentCount
 import GX.Lorentz.LineInextensible
 import GX.Lorentz.GerochLines
 import GX.Lorentz.CauchyComponents
+import GX.BBS.CommonSubExtension
+import GX.Lorentz.CountableCofinality
+import GX.Lorentz.ExtensionGlue
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

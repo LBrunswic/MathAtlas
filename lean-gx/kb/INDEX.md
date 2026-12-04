@@ -623,3 +623,17 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0618](entries/0618-to-count-the-components-of-m-index-them.md) | pattern | To count the components of M, index them by ConnectedComponents M with K q = coe preimage  |
 | [0619](entries/0619-an-empty-space-is-second-countable-by-to.md) | pattern | An empty space is second countable by (TopologicalSpace.isTopologicalBasis_empty.2 hE).sec |
 | [0620](entries/0620-a-subset-of-the-range-of-an-open-embeddi.md) | pattern | A subset of the range of an open embedding of a second countable space is second countable |
+| [0621](entries/0621-geroch-for-particle-structures-holds-wit.md) | pattern | Geroch for particle structures holds without connectedness |
+| [0622](entries/0622-to-transport-a-property-from-an-opens-su.md) | pattern | To transport a property from an Opens subtype K to connectedComponent x, destructure K as  |
+| [0623](entries/0623-the-trace-subtype-val-s-of-a-second-coun.md) | pattern | The trace Subtype.val ⁻¹' S of a second countable S inside a subspace K is second countabl |
+| [0624](entries/0624-isiso-of-singular-chart-structures-is-lo.md) | pattern | IsIso of singular chart structures is local |
+| [0625](entries/0625-to-glue-compatible-isometric-embeddings.md) | pattern | To glue compatible isometric embeddings of a chain of opens into one on sSup |
+| [0626](entries/0626-an-isisometricembedding-from-an-empty-ty.md) | pattern | An IsIsometricEmbedding from an empty type into a nonempty one does not exist (the OpenPar |
+| [0627](entries/0627-inside-namespace-gx-singularchartstructu.md) | pattern | Inside namespace GX.SingularChartStructure, `id h` resolves to IsIsometricEmbedding.id; co |
+| [0628](entries/0628-writing-ssup-c.md) | pattern | Writing `(sSup c  |
+| [0629](entries/0629-rewriting-j-i-s-in-a-goal-whose-opens-me.md) | pattern | Rewriting j '' (i '' S) in a goal whose Opens mentions hj.1.rangeOpens of a Cauchy embeddi |
+| [0630](entries/0630-a-common-sub-extension-of-two-extensionf.md) | pattern | A common sub-extension of two ExtensionFor is best realised as an open of the first extens |
+| [0631](entries/0631-a-cauchy-embedding-into-a-hausdorff-seco.md) | pattern | A Cauchy embedding into a Hausdorff, second countable, causal target reflects the causal r |
+| [0632](entries/0632-to-place-a-whole-chain-of-curves-inside.md) | pattern | To place a whole chain of curves inside an open set, show every intermediate point lies be |
+| [0633](entries/0633-the-pair-gluing-of-extensions-causal-glu.md) | pattern | The pair gluing of extensions (Causal.Gluing j1 j2) lives in Type u for extensions in Type |
+| [0634](entries/0634-lean-causal-s-twopiece-is-imported-from.md) | pattern | lean-causal's TwoPiece is imported from Causal.CBG.Ppcm at lean-gx's pin 51cbb004 (hoisted |
