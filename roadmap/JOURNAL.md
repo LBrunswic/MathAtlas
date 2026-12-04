@@ -2052,3 +2052,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - commits: f1fab9e5 and the status commit
 - next: T-bbs-s6-corr-common-sub, -germ-ext-regular, -cone-slice-regular (lean-gx cap 3; spherical-cone the next wave)
+
+## 2026-12-04 21:55 · wave of 3 · T-bbs-s6-corr-common-sub, T-bbs-s6-germ-ext-regular, T-bbs-s6-cone-slice-regular
+- T-bbs-s6-corr-common-sub: a common sub-extension is a corresponding pair; the gluing is Hausdorff iff the corresponding set is empty (a static non-Hausdorff instance); KSide from the named causal inputs; Sbierski Lemma 3.9 model-free; audit minor (κ = −1 corollaries await the causal inputs, disclosed)
+- T-bbs-s6-germ-ext-regular: A3 (Lemma 3.8) at a regular corresponding pair, any analytic (G, X); instance at κ = 0; audit minor (checklist wording fixed by the master; a stronger instance noted)
+- T-bbs-s6-cone-slice-regular: B4 at a regular point, both forms, through the static chart; audit clean
+- curation: bbsprop:extension2 (partial) gains the three files and two findings in the proof (l.2732, l.2716)
+- lean-gx: 213 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: bc9b379c 2572f897 1faec255 2c8f2616 (ledgers last)
+- wall time: 21:10–21:55; agents in parallel: 3
+- next: T-bbs-s6-spherical-cone (ready); then the planner if fewer than two ready closers (no-corresponding needs the line inputs or can be stated over the interface now)
