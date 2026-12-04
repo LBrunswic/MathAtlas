@@ -3312,3 +3312,103 @@ files are `RestrictCauchy` and `AdSSlice`, both on regular structures.
   `mem_staticDomain_self_iff` first.
 - § 3: `AdSCauchyEmbedding.lean` compiled with the four instances.
 - § 4: a scoping dispatch that writes one of the routes.
+
+## N24 (2026-12-04) — after `AdSCauchyRecord` and `AdSStaticDomains`: the κ = −1 Cauchy embedding against the strict names, unsplit; quotients of singular chart structures through gx's push-forward atlas; no first piece of §§ 4–5
+
+*The planner's entry, for roadmap targets T-bbs-ads-cauchy-embedding (made ready),
+T-bbs-kstructure-quotient (new, ready), T-bbs-s45-hs-classification (new, planned umbrella) and
+T-bbs-ads-btz-lines (refined). **[l]** is a verbatim quote of a strict declaration or docstring
+of lean-gx at the hub's `HEAD` (43ff3c94), with its file and line. **[t]** is a verbatim quote of
+`papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning, checked against the
+declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** N23 § 3's route for T-bbs-ads-cauchy-embedding holds against the strict names, with
+  one simplification and one missing three-line lemma. It is not split **[r]**.
+- **§ 2.** The first piece of the gluing of κ-structures has a route: the gx paper's quotient
+  machinery applies verbatim to `SingularChartStructure` on its regular part **[r]**.
+- **§ 3.** §§ 4–5 have no closer-sized first piece on what exists; they get an umbrella **[r]**.
+- **§ 4.** The line-point targets (push-up, line time, closure edgelessness, `bbslem:CTC` at the
+  vertex) have no new route since N23 § 4, since nothing new landed near a line point **[r]**.
+
+### 1. The Cauchy embedding
+
+**[l]** `lean-gx/GX/BBS/RestrictCauchy.lean` l.207, l.210:
+« `theorem isCauchySurfaceFor_restrictOpens_of_sing_eq_empty [Nonempty U] (hsing : A.sing = ∅)` »,
+« `(hsp : A.IsSpacelikeSurface S) (hac : A.IsAcausal S) (hcs : C.IsCauchySurfaceOn U S) :` ».
+
+**[l]** `lean-gx/GX/BBS/RestrictOpen.lean` l.122:
+« `@[simp] theorem restrictOpens_sing : (A.restrictOpens U).sing = Subtype.val ⁻¹' A.sing := rfl` ».
+
+**[l]** `lean-gx/GX/Lorentz/AdSStaticDomains.lean`:
+« `theorem adsStaticSubdomain_le : adsStaticSubdomain ≤ adsStaticDomain := by` » and
+« `theorem adsCoverCausality_restrict_isCausal (U : TopologicalSpace.Opens (AdSCover 2)) :` ».
+
+**[l]** `lean-gx/GX/BBS/AdSCauchyRecord.lean`: « `theorem adsStaticDomain_isCauchySurfaceFor_adsSlice :` ».
+
+**[r]**
+- *Source clause, simplified.* N23 § 3 went through `isCauchySurfaceFor_restrictOpens` and an
+  `IsAcausalIn` step. Its `_of_sing_eq_empty` form at `A := A_U` takes `hac : A_U.IsAcausal S`
+  directly. That is the third field of `adsStaticDomain_isCauchySurfaceFor_adsSlice`. `A_U.sing`
+  is `val ⁻¹' ∅ = ∅` by `restrictOpens_sing`.
+- *The missing lemma.* `adsSlice 0 ⊆ adsStaticSubdomain`: `|0| < min 1 (π/2 − d(y, pole))`, from
+  `adsSphDist_adsCentre_lt 0` and `adsSphDist_adsCentre_zero_eq_dist`. It gives `hSU`,
+  `[Nonempty W]` and `val '' (val ⁻¹' adsSlice 0) = adsSlice 0`.
+- *Generalisation.* State the embedding for opens `V ≤ U` of ũAdS₃ and `c` with `adsSlice c ⊆ V`
+  and the slice Cauchy in both; the instance is `U = adsStaticDomain`, `V = adsStaticSubdomain`,
+  `c = 0`.
+- *Not split.* Each clause is one call of a named lemma and each of the four instances is one line,
+  so the target is one dispatch. A split (embedding, then instances) is the fallback if the
+  nested-subtype identities (`imageOpens W = V`) resist.
+
+### 2. Quotients of singular chart structures
+
+**[t]** l.1381–1383: « In other words, the regular part of $\mathcal{B}$ is isometric
+to the quotient $E/\langle\gamma_{0}\rangle$. »
+
+**[l]** `lean-gx/GX/Singular/Quotient.lean`, docstring of `pushAtlas`: « The charts of `N` in which
+`π`, read on `W` against the charts of `A`, is near every point the restriction of an element of
+`G`: the candidate structure on the quotient. » Docstring of `isLocalHomeomorphOn_orbitMk`: « On
+the free points, the projection is a local homeomorphism. »
+
+**[l]** `lean-gx/GX/BBS/SingularAdS.lean` l.136: « `support_eq : support atlas = singᶜ` ».
+
+**[l]** `lean-gx/GX/BBS/AdSCoverCausality.lean` l.78:
+« `atlas := (gxGroupoid (kGroup (-1) 2) (kModel (-1) 2)).maximalAtlas (AdSCover 2)` ».
+
+**[l]** `lean-gx/GX/BBS/AdSCover.lean`: « Every deck transformation is a `(G₋₁, X₋₁)`-morphism. »
+(docstring of `isGXMorphism_adsDeck`).
+
+**[r]** For `Γ` acting on `M` by `A`-isomorphisms, properly discontinuously (the first half of
+`IsProperlyDiscontinuous`) and freely on `A.singᶜ`:
+- `W := A.singᶜ` is open and `W ⊆ support A.atlas` by `support_eq`.
+- `orbitMk` is a local homeomorphism on `W` by `isLocalHomeomorphOn_orbitMk`.
+- `HasDecks G A.atlas orbitMk W` is the second clause of `A.IsIso A (γ • ·)` at a regular point,
+  with `orbitMk_smul`.
+- The atlas `pushAtlas G A.atlas orbitMk W` is compatible by `pushAtlas_eventually` and
+  `symm_trans_mem_gxGroupoid`. Its support is `orbitMk '' W` by `support_pushAtlas`, which equals
+  `(orbitMk '' A.sing)ᶜ` because `A.sing` is `Γ`-invariant (the first clause of `IsIso`).
+
+Freeness is asked only on the regular part, so cone quotients with fixed singular points are
+included. The instance `ũAdS₃ / ⟨adsDeck 1⟩` uses the maximal atlas and
+`IsGXMorphism.exists_smul_eq_of_mem_maximalAtlas`. The BTZ instance `E/⟨γ₀⟩` needs `γ₀`'s lift
+to act on `E` freely and properly discontinuously; it is left to T-bbs-ads-btz-lines.
+
+### 3. §§ 4–5
+
+**[t]** l.1845: « This is a direct translation of \cite[Theorem 1.3]{cpt} ». l.2031: « By
+Poincar\'e-Hopf index formula ». l.2044: « Hence, according to Poincar\'e-Bendixson Theorem: ».
+
+**[r]** Every row of the layer rests on one of these: an index formula for line fields on
+surfaces, Poincaré–Bendixson, length minimisation over a free homotopy class on a cone surface
+(`bbsprop:hypdegree0`'s proof), or Schlenker's theorem. None is in the hub, and I found none in
+the pinned mathlib, although no scoping dispatch has checked. The first object to state is the
+pair of isotropic line fields of a de Sitter region. `bbsthm:converse` is a candidate named
+cited input.
+
+### 4. What would settle this entry
+
+- § 1: `AdSCauchyEmbedding.lean` compiled with the four instances.
+- § 2: `KQuotient.lean` compiled, with the `adsDeck` instance.
+- § 3: a scoping dispatch that finds, or rules out, the surface-topology inputs in mathlib.

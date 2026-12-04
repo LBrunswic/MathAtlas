@@ -1843,3 +1843,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 98de31a2 2053b19e 4cb25669 (ledgers)
 - wall time: 13:10–14:00; agents in parallel: 2
 - next: T-bbs-ads-cauchy-embedding (its two prerequisites done) needs the planner to move it to ready: the first κ = −1 Cauchy embedding not onto, and κ = −1 instances of image-cauchy, bordgh, causalconvex and coincide's printed form
+
+## 2026-12-04 14:10 · plan (BBS, seventeenth)
+- planner: ready T-bbs-ads-cauchy-embedding (not split: every clause one call of a named lemma; general V ≤ U form, instance adsStaticSubdomain ≤ adsStaticDomain at c = 0), new ready T-bbs-kstructure-quotient (quotient of a singular κ-structure by a group acting by isomorphisms, properly discontinuously, freely off sing; instance ũAdS₃/⟨adsDeck 1⟩; the first piece of the btz gluing); new planned umbrella T-bbs-s45-hs-classification (no closer-sized first piece: Poincaré–Hopf for line fields, Poincaré–Bendixson, cone-surface length minimisation, Schlenker 1.3 all absent); T-bbs-ads-btz-lines refined; NOTES N24
+- no delegated ruling (the quotient a free definitional choice, DEC-213); curation: two btz blockers re-pointed
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-ads-cauchy-embedding, T-bbs-kstructure-quotient
