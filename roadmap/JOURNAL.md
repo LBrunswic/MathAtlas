@@ -1986,3 +1986,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling; the planner's claim that GX/BBS may import Causal.LineDevelopment directly is to be checked against the DEC-33 gate by the closer (a GX/Lorentz bridge otherwise)
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-line-chronal, T-bbs-s6-line-atlas, T-bbs-s6-particle-components
+
+## 2026-12-04 18:35 · wave of 3 · T-bbs-s6-line-chronal, T-bbs-s6-line-atlas, T-bbs-s6-particle-components
+- T-bbs-s6-line-chronal: singular-line segments are chronal curves of the § 6 Causalities; audit clean
+- T-bbs-s6-line-atlas: the translation atlas of A.sing and a line development through every singular point (Causal half in GX/Lorentz/LineAtlasBridge.lean; the planner's DEC-33 claim corrected); audit clean
+- T-bbs-s6-particle-components: local connectedness, clopen components, Cauchy surfaces restricted to them; audit clean
+- lean-gx: 203 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's); gate read before statuses and push
+- commits: d9533454 144bc3b0 ec600ea3 3eea745d (ledgers)
+- wall time: 17:55–18:35; agents in parallel: 3
+- next: the planner (T-bbs-s6-line-inextensible assembly; then geroch-lines and countable-cofinality)

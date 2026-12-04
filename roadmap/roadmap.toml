@@ -6954,13 +6954,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 11
 depends = ["T-bbs-s6-line-proper-time", "T-bbs-s6-timelike-causality"]
-evidence = "Added 2026-12-04 (planner, twenty-fifth BBS plan; papers/bbs/NOTES-3+1.md N32 § 1) [r]. Split off T-bbs-s6-line-inextensible (ii), whose N31 § 1 check was « how that Causality's `lt` reads such a curve through line points ». Checked against the strict declarations: adsTimelikeCausality (GX/BBS/TimelikeCausality.lean l.841) is curveCausality (A.IsCurve (KLe (−1))) (A.IsCurve (KLt (−1))), so its lt is the precausality's (adsTimelikeCausality_toPrecausality, rfl); A.IsCurve's clause at a singular parameter is LineClauseS (GX/BBS/SingularCausality.lean l.411), and in the model Δ.LineClause (GX/BBS/FutPast.lean l.433) asks R q₁ q₂ of the developed values, which at a line point are lineVal only (IsDevVal's second disjunct; the first needs a regular point). GX/BBS/LineProperTime.lean gives lineVal (singLine L s) = Ξ₋₁(s p) = (cos θ_p(s), sin θ_p(s) e_p) (kStraight_neg_one_smul, lineVal_singLine_neg_one) with e_p future unit time-like (isFutureTimelike_lineUnit). A curve running along the line was already used as a time-like curve of record (Achronal.lean not_isAchronal_timelike: « joined by a time-like curve of the model along the line (DEC-255 (b)) », through FutPast's suspCone_subset_radial), so no reading arises. The transfer to M is SingularChartStructure.isCurve_of_model (FutPast.lean l.1652) and IsCurve.curveOn_lt (SingularCausality.lean l.324). The parametrisation s is a hypothesis (θ ∘ s = id on [a, b]) so that this file and GX/BBS/LineAtlas.lean define nothing in common."
+evidence = "Closed 2026-12-04 (d9533454), audit clean: a time-like singular line parametrised by proper time is a chronal curve of the § 6 Causalities, no length bound (GX/BBS/LineChronal.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "d9533454"
 
 [[target]]
 id = "T-bbs-s6-line-atlas"
@@ -6969,13 +6970,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 11
 depends = ["T-bbs-s6-line-proper-time", "T-bbs-s6-particle-structure"]
-evidence = "Added 2026-12-04 (planner, twenty-fifth BBS plan; papers/bbs/NOTES-3+1.md N32 § 1) [r]. Split off T-bbs-s6-line-inextensible (i). lean-causal/Causal/LineDevelopment.lean l.98–108: IsTranslationAtlas has the fields isOpen_V, isOpen_J, continuousOn_τ, continuousOn_σ, mapsTo_τ, mapsTo_σ, σ_τ, τ_σ, cover, trans; the file is at lean-gx's Causal pin (51cbb004, present in lean-gx/.lake/packages/Causal), and GX/BBS modules already import strict Causal.* modules (GX/BBS/RestrictCauchy.lean, GX/BBS/TimelikeCausality.lean), so no bridge is needed. GX/BBS/LineProperTime.lean l.677–678, exists_lineCoord_add: « ∃ k : ℝ, ∀ᶠ y in 𝓝 x, y ∈ (Δ.liftedSusp.kSuspStructure (-1)).sing → ψ y ∈ (Δ'.liftedSusp.kSuspStructure (-1)).sing ∧ C'.lineCoord (ψ y) = C.lineCoord y + k », the trans field in the model. GX/BBS/ParticleStructure.lean l.162–164: IsParticleStructure gives the vertex readings with Q(p) < 0. θ⁻¹ is a definitional choice (DEC-213). The chronal clause is GX/BBS/LineChronal.lean, a separate target, which takes the parametrisation as a hypothesis."
+evidence = "Closed 2026-12-04 (ec600ea3), audit clean: the translation atlas of A.sing for lean-causal's line development, and a development through every singular point (GX/BBS/LineAtlas.lean, GX/Lorentz/LineAtlasBridge.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "ec600ea3"
 
 [[target]]
 id = "T-bbs-s6-particle-components"
@@ -6984,13 +6986,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 12
 depends = ["T-bbs-s6-geroch-sing", "T-bbs-s6-restrict-cauchy", "T-bbs-s6-particle-structure", "T-bbs-s6-geroch-regular"]
-evidence = "Added 2026-12-04 (planner, twenty-fifth BBS plan; papers/bbs/NOTES-3+1.md N32 § 2) [r]. N31 § 2, the chain-union route of T-bbs-s6-countable-cofinality: « The step to check first is that inextensibility and the Cauchy property pass from `N` to an open component. » lean-causal/Causal/Cauchy.lean l.73–74: « def IsCauchySurfaceOn (W : Opens M) (S : Set M) : Prop := ∀ (I : Set ℝ) (c : ℝ → M), C.Inextensible W I c → ∃! x, x ∈ c '' I ∩ S ». GX/BBS/RestrictOpen.lean already has restrictOpens, IsParticleStructure.restrictOpens (l.255) and toPrecausality_restrict_toSubtype (l.220); GX/BBS/RestrictCauchy.lean has isCauchySurface_restrict_toSubtype_iff (§ 1, every Causality); GX/BBS/GerochSing.lean has IsParticleStructure.interior_sing_eq_empty (l.237); GX/BBS/RegConnected.lean has IsSingLinePointVia.hasBasis_isConnected_reg (l.208); GX/BBS/GerochRegular.lean has locPathConnectedSpace_of_isLocalHomeomorph_surjective (l.155) and adsCoverNormed (l.198). Nothing here uses the singular lines, so it is independent of GX/BBS/LineAtlas.lean and GX/BBS/LineChronal.lean. The step « K meets ι(i(S)) » of N31 § 2 (3) uses the second countability of K and stays in T-bbs-s6-countable-cofinality. No reading: the restriction of a Cauchy surface to a clopen set is classical."
+evidence = "Closed 2026-12-04 (144bc3b0), audit clean: particle structures locally connected with clopen components; Cauchy surfaces restrict to clopen sets for every Causality (GX/BBS/ParticleComponents.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "144bc3b0"
 
 [[target]]
 id = "T-bbs-s6-line-inextensible"
