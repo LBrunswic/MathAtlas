@@ -1,0 +1,110 @@
+{
+  "target": "T-bbs-vertex-germ-suspension",
+  "package": "lean-gx",
+  "files": [
+    "scaffold/GXScaffold/BBS/VertexGermSuspension.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": {
+    "refutation": [
+      "GX.GammaLinkCircle.DevData.isIso_changeOfLift",
+      "GX.changeOfLift_not_eventually_eq_map",
+      "GX.GammaLinkCircle.DevData.exists_vertexGerm_not_eventually_eq_map",
+      "GX.not_vertexGerm_eq_suspMap"
+    ],
+    "corrected_form": [
+      "GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp",
+      "GX.GammaLinkCircle.DevData.exists_global_iso_of_vertex_germ",
+      "GX.GammaLinkCircle.DevData.exists_lifted_suspCongr_iff"
+    ],
+    "definitions": [
+      "GX.LiftedSingularHSStructure.IsScaledLiftedIso",
+      "GX.Susp.scaleHomeo",
+      "GX.GammaLinkCircle.DevData.scaleLift",
+      "GX.changeOfLift",
+      "GX.halfReparam",
+      "GX.halfRad",
+      "GX.scaleRad"
+    ],
+    "supporting": [
+      "GX.GammaLinkCircle.DevData.vertex_germ_conical",
+      "GX.GammaLinkCircle.DevData.smul_arcVec_eq_of_kDev",
+      "GX.GammaLinkCircle.DevData.exists_conical",
+      "GX.GammaLinkCircle.DevData.isScaledLiftedIso_of_conical",
+      "GX.LiftedSingularHSStructure.isScaledLiftedIso_one_iff",
+      "GX.LiftedSingularHSStructure.IsScaledLiftedIso.isIso",
+      "GX.LiftedSingularHSStructure.IsScaledLiftedIso.kSusp_isIso",
+      "GX.BiSusp.dense_compl_poles",
+      "GX.arcVec_smul_suspAngle",
+      "GX.arcVec_gammaP_pt",
+      "GX.kStraight_injective"
+    ],
+    "instances": [
+      "GX.vertex_germ_eq_scaledSusp_changeOfLift",
+      "GX.GammaLinkCircle.DevData.exists_lifted_suspCongr_flip"
+    ]
+  },
+  "status": "partial",
+  "marked": false,
+  "hypotheses": [
+    {
+      "paper": "a vertex germ isomorphism psi of e(e(L)), e(e(L')) (vertex to vertex, IsIso of the kSuspStructures)",
+      "here": "kept",
+      "note": "the hypotheses of vertex_germ_rigidity_all verbatim, every kappa, every L, L'"
+    },
+    {
+      "paper": "f a global lifted HS-isomorphism (IsLiftedIso)",
+      "here": "generalised (DEC-213 definitional choice)",
+      "note": "IsScaledLiftedIso: rho(y) b(f y) = g a(y) on the lifts; it is IsLiftedIso exactly when rho = 1 (isScaledLiftedIso_one_iff); always an HS-isomorphism (IsScaledLiftedIso.isIso)"
+    },
+    {
+      "paper": "psi coincides near the vertex with suspCongr f",
+      "here": "refuted; corrected",
+      "note": "true form: psi = [sigma, r] -> [f sigma, rho(sigma) r] near the vertex; printed form iff psi preserves the radius near the vertex"
+    },
+    {
+      "paper": "or with suspCongr f composed with the flip in the antipodal case",
+      "here": "subsumed",
+      "note": "f is any homeomorphism BiSusp L -> BiSusp L'; the flip is composed into it when B p = -p'"
+    }
+  ],
+  "findings": [
+    "The note's claim (papers/bbs/NOTES-3+1.md N37 § 3, the « one missing model lemma »: a vertex germ isomorphism coincides near the vertex with suspCongr f, « the radius preserved because kLin acts on the 𝕄 part only ») does not hold: GX.not_vertexGerm_eq_suspMap, every kappa. For every circle L and developing data Δ, the change of lift Δ -> Δ.scaleLift 2 is a global isomorphism of the kappa-suspensions, vertex to vertex (isIso_changeOfLift), and it halves the radius on the equator t = π/2, so it agrees near the vertex with Susp.map f for no map f at all (changeOfLift_not_eventually_eq_map), hence with no suspCongr f, lifted or not, flipped or not. The development identity r′ (cos t′ p′ + sin t′ w′(s′)) = r B (cos t p + sin t w(s)) fixes r′/r as the ratio of two lifts of one direction, not as 1; DevData.vlift is any continuous equivariant lift.",
+    "The strongest true form is proved, with no added hypothesis: vertex_germ_eq_scaledSusp — psi coincides near the vertex with the rescaled suspension [sigma, r] -> [f sigma, rho(sigma) r] of a global scaled lifted HS-isomorphism (f, rho), f : BiSusp L ≃ₜ BiSusp L′, rho continuous with values in [a, b], a > 0; exists_global_iso_of_vertex_germ — that map is an isomorphism of the kappa-suspensions on all of e(e(L)), vertex included, it maps O to O and rays to rays (dir (Φ z) = f (dir z)), and f is an HS-isomorphism Δ.suspStructure -> Δ′.suspStructure.",
+    "The exact boundary of the printed form: exists_lifted_suspCongr_iff — psi coincides near the vertex with suspCongr f for a global lifted HS-isomorphism f iff (psi z).r = z.r near the vertex.",
+    "For T-bbs-s6-line-germ-model (N37 § 3's F := centrePH₂⁻¹ ∘ suspCongr f ∘ centrePH₁): replace suspCongr f by exists_global_iso_of_vertex_germ's Φ; it has every property the route uses (global isomorphism, vertex to vertex, conical)."
+  ],
+  "questions": [
+    "Is the radial trivialisation of e(e(L)) of record (DEC-252 (b), the lifts cos t p + sin t w(s) of DevData) meant to depend on the choice of the lift w? As formalized it does: e(Δ) and e(Δ.scaleLift 2) are the same HS-suspension with different lifted charts, isomorphic through a map that does not preserve the radius. Reading taken: the definition of record as it stands (any lift), with the corrected converse stated for it; no normalisation of the lifts is proposed.",
+    "« lifted HS-isomorphism » in the target: reading taken (DEC-213 definitional choice, recorded beside the printed one) — the scaled lifted HS-isomorphism IsScaledLiftedIso, which is IsLiftedIso exactly when the factor is 1."
+  ],
+  "instances": [
+    "GX.vertex_germ_eq_scaledSusp_changeOfLift (every kappa): on the circle of GX.exists_lightlike_round_trip, the change-of-lift germ e(Δ) -> e(Δ.scaleLift 2) meets every hypothesis of vertex_germ_eq_scaledSusp, it returns (f, rho), and every rescaled suspension agreeing with psi near the vertex has rho ≠ 1 somewhere (the scaled case is inhabited, not vacuous).",
+    "GX.GammaLinkCircle.DevData.exists_lifted_suspCongr_flip (every kappa, every Δ, L nonempty): the flip germ of vertex_germ_rigidity_all_flip preserves the radius, so exists_lifted_suspCongr_iff returns a global lifted f with psi = suspCongr f near the vertex (the printed form is inhabited where it holds).",
+    "GX.GammaLinkCircle.DevData.exists_vertexGerm_not_eventually_eq_map (every circle, every Δ, every kappa): the counterexample is generic, not an isolated case.",
+    "IsScaledLiftedIso with rho ≠ 1 is inhabited by the (f, rho) of the first instance."
+  ],
+  "extra_decls": [
+    "GX.Susp.scaleHomeo",
+    "GX.BiSusp.dense_compl_poles",
+    "GX.kStraight_injective",
+    "GX.arcVec_gammaP_pt",
+    "GX.arcVec_smul_suspAngle",
+    "GX.GammaLinkCircle.DevData.scaleLift"
+  ],
+  "kb_proposals": [
+    "The radius of e(e(L)) is not an invariant: it is read through the lift w of DevData, which is any continuous equivariant lift; a vertex germ isomorphism is the rescaled suspension [sigma, r] -> [f sigma, rho(sigma) r] (GX.GammaLinkCircle.DevData.vertex_germ_eq_scaledSusp), and it is suspCongr f exactly when it preserves the radius (exists_lifted_suspCongr_iff); GX.changeOfLift is the standard counterexample.",
+    "To extend a vertex germ isomorphism to a global isomorphism of kappa-suspensions use GX.GammaLinkCircle.DevData.exists_global_iso_of_vertex_germ, not suspCongr.",
+    "A conical identity psi [x, r] = [F x, c(x) r] proved at the regular points of BiSusp extends to the poles by GX.BiSusp.dense_compl_poles and Continuous.ext_on (Susp (BiSusp L') is T2 from C'.t2Space_susp); read F and c off psi at one radius r0 (Susp.dir, Susp.r) to get continuity for free.",
+    "rcases pattern pitfall: clearing with `-` a variable (here the m of vertex_germ_rigidity_all) on which a later hypothesis depends silently drops that hypothesis too; name it `_m` instead."
+  ],
+  "notes": "Research target, no ledger label: labels is the empty list. The roadmap block names GX/BBS/VertexGermSuspension.lean; per the dispatch the file is in the scaffold, GXScaffold/BBS/VertexGermSuspension.lean, ready to graduate (passes lake env lean -DwarningAsError=true, sets no linter option, imports only strict GX.BBS.VertexGermRigidityAll and GX.BBS.SuspIndependence, causal_import_gate ok). Name-clash check done: elaborated after `import GX` and through `lake env lean scaffold/GXScaffold.lean` after the module build. The route differs from N37 § 3 (no descent to IsIsoVia, no isIso_mapHomeo_move/SuspIndependence): see the module's SCOPE (b). The planner's dependent T-bbs-s6-line-germ-model should consume exists_global_iso_of_vertex_germ."
+}
