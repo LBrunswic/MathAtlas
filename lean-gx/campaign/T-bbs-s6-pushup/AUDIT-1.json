@@ -1,0 +1,47 @@
+{
+  "target": "T-bbs-s6-pushup",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [],
+  "decls_checked": [
+    {"decl": "GX.SingularChartStructure.exists_chartIso_static_of_mem_sing", "faithful": true,
+     "notes": "Genuine factoring of ConeSliceLine.coneSlice_of_mem_sing l.187-197: same destructuring of hA y hy, same Fact (0 < coneAngle), the vertex chart (now the strict vertexStaticChartIso instead of the hV hypothesis), the same hTL, and E0.chartIso_trans (hφ.chartIso hC rfl) (he D rfl). The source membership ⟨hyφ, hOe hφO⟩ is the same. 'One Φ for every Causality of record' is right: Φ = φ.trans e is chosen from A and y before C is quantified, and Causal.ChartIso reads only C.le and C.lt, i.e. C.toPrecausality, which hC fixes to A.precausality. The strengthening (∀ C after ∃ Φ) is disclosed with ⚠ in the checklist and is a strengthening of the conclusion, so Lean ≥ roadmap."},
+    {"decl": "GX.ParticleCausalLocal.tarentinOn_of_chartIso", "faithful": true,
+     "notes": "Hypothesis hD is lean-causal's TarentinOn D (chartImage e W) unfolded, conclusion is TarentinOn C W unfolded, character for character against Causal/ErsUniqueness.lean l.160-161 (∀ x ∈ W, ∀ N ∈ 𝓝 x, ∃ p ∈ N, ∃ q ∈ N, x ∈ C.openDiamond W p q). Only added hypotheses: ChartIso and W ≤ chartSource e, both the roadmap's. Confirmed that Causal.Causality.TarentinOn is an unknown constant after `import GX` (ErsUniqueness is not in the closure), so the unfolded form is necessary, as REPORT and StaticDomainCausal l.72 say."},
+    {"decl": "GX.ParticleCausalLocal.tarentin_of_cover", "faithful": true,
+     "notes": "Conclusion is lean-causal's own C.Tarentin (Properties.lean l.116). Direction checked: Causality.le_mono : V ≤ U → le V x y → le U x y, so ≤_W ⊆ ≤_M, J_W(p,q) = J⁻_W{q} ∩ J⁺_W{p} ⊆ J_M(p,q), and interior_mono sends x ∈ Int J_W(p,q) to x ∈ Int J_M(p,q), with the same p, q ∈ N. So N40 § 1's 'Tarentin over W ⇒ Tarentin over M at a point' is the right direction: the containment enlarges the diamond, and Tarentin asks a point to lie in the interior of a diamond (no compactness or closedness is involved in lean-causal's Tarentin). The converse (M Tarentin ⇒ W Tarentin) would not follow this way and is not claimed; TarentinOn W for each W is proved separately through the charts in tarentinOn_particle."},
+    {"decl": "GX.adsCoverCausality_tarentinOn", "faithful": true,
+     "notes": "Unfolded TarentinOn W for every open W of AdSCover 2, via the global causal iso to the static spacetime and staticCausality_tarentinOn."},
+    {"decl": "GX.SingularChartStructure.tarentinOn_particle", "faithful": true,
+     "notes": "Every open W, every C of record; hypotheses only IsParticleStructure and hC. Singular case on W ⊓ chartSource Φ then le_mono (inf_le_left) to W; regular case via exists_isIso_adsCover and IsIso.chartIso. Correct direction as above."},
+    {"decl": "GX.SingularChartStructure.tarentin_particle", "faithful": true,
+     "notes": "#check: IsParticleStructure A → C.toPrecausality = A.precausality → C.Tarentin; #print Causal.Causality.Tarentin is lean-causal's definition."},
+    {"decl": "GX.SingularChartStructure.locallyPushUp_particle", "faithful": true,
+     "notes": "Conclusion lean-causal's C.LocallyPushUp (LadderLocal l.151). Singular: E0LM.pushUpOn_of_chartIso with Causal.staticCausality.pushUp; regular: exists_pushUpOn_of_notMem_sing, whose only hypothesis is x ∉ A.sing."},
+    {"decl": "GX.SingularChartStructure.pushUp_particle", "faithful": true,
+     "notes": "#check: ... → C.PushUp; #print Causal.Causality.PushUp is lean-causal's (Properties.lean l.69). causallyArcConnected needs only hC."},
+    {"decl": "GX.SingularChartStructure.causalInputs_restrict_particle", "faithful": true,
+     "notes": "Tarentin and PushUp of (C.restrict W).toSubtype for every open W, from tarentin_restrict_toSubtype (hypothesis: unfolded TarentinOn W) and pushUp_restrict_toSubtype."},
+    {"decl": "GX.SingularChartStructure.IsParticleStructure.causalInputs_of_globallyHyperbolic", "faithful": true,
+     "notes": "Carries T2, second countability, IsParticleStructure, hC and GH; Tarentin and PushUp of causalInputs_of_levin are discharged. Conclusion is exactly NoCorrCausal's clause."},
+    {"decl": "GX.SingularChartStructure.noCorrCausal_of_globallyHyperbolic", "faithful": true,
+     "notes": "NoCorrCausal P (NoCorresponding.lean l.217) from: every member of record is T2, second countable, a particle structure and GH. So (K) now follows from GH plus those three structural hypotheses, not from GH alone in the strict sense; the REPORT's 'needs only GH' is stated 'for a class of T2, second countable particle structures', and the docstring § 5 and checklist name T2 and second countability. Accurate."},
+    {"decl": "GX.exists_particleCausalLocal_instance", "faithful": true,
+     "notes": "Probed (example re-deriving IsParticleStructure, sing.Nonempty, Tarentin, PushUp of adsParticleCausality from it); elaborates. The instance is e(𝔢(L)) at cone angle π with non-empty singular set, so IsParticleStructure is non-vacuously used. No new definition or hypothesis is introduced."}
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "One-shot pgrep showed another closer's `lake build GXScaffold.Lorentz.ParticleGHLocal` (then CauchyClass) running, so no lake build was started; the module was checked with `taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/ParticleCausalLocal.lean` (exit 0, no output; the olean of 23:37:32 is newer than the source of 23:37:11). The only `sorry` in the file is the word in the docstring (l.15); no set_option, axiom, admit or native_decide. #print axioms on all 12 declarations of the REPORT: [propext, Classical.choice, Quot.sound]. Probes written under the campaign directory and deleted."
+  },
+  "gates": {
+    "dec33": "scripts/causal_import_gate.py: ok (DEC-33); the file imports GX.* modules only.",
+    "name_clash": "The file prefixed with `import GX` elaborates with -DwarningAsError=true (exit 0); `lake env lean scaffold/GXScaffold.lean` with the three new import lines (ParticleCausalLocal, ParticleGHLocal, CauchyClass) elaborates (exit 0).",
+    "not_helpers": "No declaration named not_…; no refutation is claimed.",
+    "marks": "No ledger label and nothing marked. The bold ``**`…tarentin_particle`**`` and ``**`…pushUp_particle`**`` in the docstring are declaration names, without the `prefix:` that tools/ledger.py's mark regex (l.310) requires, so they are not read as marks.",
+    "docstring_contract": "Title, a quoted block (the planner's N40 § 1, there being no paper block), Main declarations, Hypothesis checklist with the one ⚠ (strengthened conclusion, a strengthening in Lean's favour), SCOPE ('None', true: § 1-4 carry no T2, Cauchy or GH hypothesis, § 5 names what it carries), Provenance. Present and true."
+  },
+  "scope": "git status --short: the target's own changes are the untracked scaffold/GXScaffold/Lorentz/ParticleCausalLocal.lean, campaign/T-bbs-s6-pushup/, and one import line in scaffold/GXScaffold.lean (the other two import lines and Lorentz/{CauchyClass,ParticleGHLocal}.lean belong to the two concurrent closers). The modified restatements/RESTATED/roadmap files were already modified in the session's starting snapshot and belong to other loops. Nothing outside the dispatch is attributable to this closer.",
+  "findings": []
+}
