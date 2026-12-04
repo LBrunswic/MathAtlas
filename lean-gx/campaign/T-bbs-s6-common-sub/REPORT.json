@@ -1,0 +1,93 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-common-sub",
+  "files": [
+    "scaffold/GXScaffold/BBS/CommonSubExtension.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": {
+    "(i) particle form of the restricted Cauchy surface, every kappa, singular points allowed": [
+      "GX.SingularChartStructure.IsCauchySurfaceFor.restrictOpens",
+      "GX.SingularChartStructure.RestrictClosed",
+      "GX.SingularChartStructure.restrictClosed_extensionTargets",
+      "GX.SingularChartStructure.restrictClosed_causalExtensionTargets",
+      "GX.SingularChartStructure.ExtensionFor.restrictCauchy",
+      "GX.SingularChartStructure.ExtensionFor.restrictCauchy_le",
+      "GX.SingularChartStructure.ExtensionFor.isCauchyEmbeddingFor_codRestrict",
+      "GX.SingularChartStructure.ExtensionFor.image_codRestrict_eq"
+    ],
+    "(ii) common sub-extensions realised in e1, unique map, agreement": [
+      "GX.SingularChartStructure.ExtensionFor.IsCommonSub",
+      "GX.SingularChartStructure.ExtensionFor.isCommonSub_rangeOpens",
+      "GX.SingularChartStructure.ExtensionFor.IsCommonSub.isCauchyEmbeddingFor",
+      "GX.SingularChartStructure.ExtensionFor.commonSubMap_eq",
+      "GX.SingularChartStructure.ExtensionFor.IsCommonSub.existsUnique_map",
+      "GX.SingularChartStructure.ExtensionFor.commonSubMap_comp_inclusion"
+    ],
+    "(iii) chain bound and Zorn": [
+      "GX.SingularChartStructure.ExtensionFor.isCommonSub_sSup",
+      "GX.SingularChartStructure.ExtensionFor.exists_maximal_isCommonSub",
+      "GX.SingularChartStructure.ExtensionFor.exists_maximal_commonSub"
+    ],
+    "(iv) the printed form": [
+      "GX.SingularChartStructure.ExtensionFor.commonSubExt",
+      "GX.SingularChartStructure.ExtensionFor.commonSubExt_le_left",
+      "GX.SingularChartStructure.ExtensionFor.commonSubExt_le_right",
+      "GX.SingularChartStructure.ExtensionFor.isCommonSub_rangeOpens_of_cauchyEmbedding",
+      "GX.SingularChartStructure.ExtensionFor.IsCommonSub.range_eq_of_maximal",
+      "GX.SingularChartStructure.ExtensionFor.IsCommonSub.surjective_of_maximal",
+      "GX.SingularChartStructure.ExtensionFor.IsCommonSub.antisymmRel_of_maximal",
+      "GX.SingularChartStructure.ExtensionFor.isCommonSub_top_of_le",
+      "GX.SingularChartStructure.ExtensionFor.maximal_top_of_le",
+      "GX.SingularChartStructure.ExtensionFor.isGreatest_rangeOpens_of_le"
+    ],
+    "instances": [
+      "GX.adsStatic_maximal_commonSub_self",
+      "GX.adsStatic_maximal_commonSub_lt",
+      "GX.adsStatic_greatest_commonSub_gt",
+      "GX.adsStatic_exists_maximal_commonSub"
+    ]
+  },
+  "extra_decls": [
+    "GX.SingularChartStructure.IsIsometricEmbedding.isEmpty_of_isEmpty",
+    "GX.SingularChartStructure.isIsometricEmbedding_of_isEmpty",
+    "GX.SingularChartStructure.isCauchySurfaceFor_of_isEmpty",
+    "GX.SingularChartStructure.isIso_of_locally_eqOn",
+    "GX.SingularChartStructure.isIsometricEmbedding_inclusion",
+    "GX.SingularChartStructure.IsIsometricEmbedding.codRestrict",
+    "GX.SingularChartStructure.IsIsometricEmbedding.exists_range_comp",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.isCauchySurfaceOn_rangeOpens",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.isCauchySurfaceOn_rangeOpens_of_eq"
+  ],
+  "instances": [
+    "RestrictClosed: GX.SingularChartStructure.restrictClosed_causalExtensionTargets (DEC-279's class) and restrictClosed_extensionTargets",
+    "P contained in causalExtensionTargets: (fun _ _ _ _ h => h : ...) for P = causalExtensionTargets, used in GX.adsStatic_exists_maximal_commonSub",
+    "IsCommonSub with e1 = e2: GX.adsStatic_maximal_commonSub_self (adsStaticCausalStepSeq 0 with itself, U = top)",
+    "IsCommonSub with e1 < e2: GX.adsStatic_maximal_commonSub_lt (the static base against adsStaticExtVal, U = top)",
+    "IsCommonSub with e2 < e1: GX.adsStatic_greatest_commonSub_gt (adsStaticExtVal against the static base: the greatest common sub-extension is the proper open j(N2), shown not to be top)",
+    "exists_maximal_commonSub, both class hypotheses instantiated: GX.adsStatic_exists_maximal_commonSub"
+  ],
+  "findings": [
+    "In the proof, not the statement (l.2703, « Reasoning as in the previous proposition »): the chain bound of bbsprop:extension1 cannot be reused as such, its union living in Type (u+1); realised as opens of the first extension (as lean-causal's IsCGHD), the chain bound here is unconditional: unlike bbsprop:extension1 it needs no countable cofinality, since a union of opens of one second countable space stays in it.",
+    "The step uses neither the maximality of the two extensions (l.2691) nor any property of e2 beyond Hausdorffness; the maximal common sub-extension exists for any two extensions in a class contained in DEC-279's (causality of e1's Causality is the only use of DEC-279's causal clause: the antisymmetry of the directed-union Cauchy lemma).",
+    "« which cannot be simultaneously extended » (l.2704) follows from compatibility with the first map alone: an element of the paper's set above the maximal one through a map commuting with phi_1 is reached (IsCommonSub.surjective_of_maximal) and isometric to it over M (antisymmRel_of_maximal); compatibility with phi_2 is automatic by the uniqueness of the map (bbslem:coincide).",
+    "Infrastructure: RestrictCauchy's isCauchySurfaceFor_restrictOpens asks A.sing ∩ U = ∅ and local transitivity; when the surface is already a Cauchy surface of record of the whole space and Cauchy in W, its restriction to W is one of record with singular points allowed and no IsLocTrans (IsCauchySurfaceFor.restrictOpens), every kappa."
+  ],
+  "questions": [
+    "The paper asks « a maximal element » (l.2703); Zorn gives maximal, not greatest. Reading taken: maximal (exists_maximal_isCommonSub). Whether the maximal common sub-extension is unique is not claimed; it is greatest when e1 ≤ e2 or e2 ≤ e1 (maximal_top_of_le, isGreatest_rangeOpens_of_le). No new reading otherwise: the class is DEC-279's, the realisation in e1 a definitional choice (DEC-213), both recorded in the docstring."
+  ],
+  "kb_proposals": [
+    "IsIso of singular chart structures is local: GX.SingularChartStructure.isIso_of_locally_eqOn proves A.IsIso B φ from, at each point of φ.source, an IsIso φ' agreeing with φ on φ'.source; use it to glue isometric embeddings.",
+    "To glue compatible isometric embeddings of a chain of opens into one on sSup: IsLocalHomeomorph.mk F (local pieces ι.symm.trans ψ_W), isOpenEmbedding_of_injective, then IsOpenEmbedding.toOpenPartialHomeomorph F with toOpenPartialHomeomorph_source/_apply and isIso_of_locally_eqOn (CommonSubExtension isCommonSub_sSup).",
+    "An IsIsometricEmbedding from an empty type into a nonempty one does not exist (the OpenPartialHomeomorph needs invFun); M = ∅ forces every target empty (IsIsometricEmbedding.isEmpty_of_isEmpty) and isIsometricEmbedding_of_isEmpty, isCauchySurfaceFor_of_isEmpty close the empty cases.",
+    "Inside namespace GX.SingularChartStructure, `id h` resolves to IsIsometricEmbedding.id; copy a proof with `have h' := h` before destructuring it when h occurs in the goal (e.g. in h.rangeOpens).",
+    "Writing `(sSup c : Opens X) → Y` or `fun x : (sSup c : Opens X) => …` parses as a binder named sSup and c; write ↥(sSup c).",
+    "Rewriting j '' (i '' S) in a goal whose Opens mentions hj.1.rangeOpens of a Cauchy embedding hj fails (motive not type correct, the set occurs in hj's type); state the lemma with a free target set T and hT : j '' S' = T, and subst.",
+    "A common sub-extension of two ExtensionFor is best realised as an open of the first extension's N (ExtensionFor.IsCommonSub): Zorn then runs on Set (Opens N) with zorn_le_nonempty₀ and stays in Type u."
+  ],
+  "notes": "0 sorry, standard axioms only (#print axioms on exists_maximal_commonSub, surjective_of_maximal, IsCauchySurfaceFor.restrictOpens and the instances). The file passes `lake env lean -DwarningAsError=true`, sets no option, imports the strict GX.BBS.ExtensionSeq and GX.BBS.RestrictCauchy only (causal_import_gate ok). `lake build GXScaffold.BBS.CommonSubExtension` succeeded, rebuilding nothing upstream. Name clashes checked by elaborating `import GX` with the module and the whole scaffold root `scaffold/GXScaffold.lean` (clean; the root imported the oleans of Lorentz/CountableCofinality and Lorentz/ExtensionGlue as built at that moment, so a later rebuild of those two should be rechecked). The roadmap block names GX/BBS/CommonSubExtension.lean; per dispatch the file is in scaffold/GXScaffold/BBS/ and graduates by git mv. Generic names were avoided (restrictCauchy, commonSubMap_eq, isIso_of_locally_eqOn) to reduce clash risk with the two sibling closers."
+}

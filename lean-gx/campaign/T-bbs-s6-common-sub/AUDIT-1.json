@@ -1,0 +1,30 @@
+{
+ "target": "T-bbs-s6-common-sub",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "(none; research target, bbsprop:extension2 stays open)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label is marked: the docstring writes `bbsprop:extension2` unmarked and states it stays open; REPORT labels = []. Decls audited against colI_v1.tex l.2691-2704."
+  }
+ ],
+ "checks": {
+  "(i) IsCauchySurfaceFor.restrictOpens": "Every kappa (section General, kappa free), no hypothesis on B.sing, no IsLocTrans. Hypotheses: hT : B.IsCauchySurfaceFor D T (of record in all of N), T subset W, D.IsCauchySurfaceOn W T. All six clauses of IsCauchySurfaceFor (CauchySurface.lean l.99) are produced honestly: precausality by toPrecausality_restrict_toSubtype; space-like and FutPast-acausal by transport along the IsIso inclusion inverse (the latter from hT.2.2.1.mono_open, acausal in N); D-acausal and D-achronal pulled back from N via D.le_mono/lt_mono le_top (the curves and relations of W are those of N); Cauchy by isCauchySurface_restrict_toSubtype_iff. Compared with RestrictCauchy.lean l.151: that lemma asks only space-like + acausal-in-U of S but A.sing cap U = empty and local transitivity; this one asks S Cauchy of record in all of N. Neither contains the other; SCOPE (c) states the qualification ('when the surface is already a Cauchy surface of record of the whole space'), which is exactly what the use (T = i1(S)) supplies. Empty W handled by isCauchySurfaceFor_of_isEmpty, not vacuous.",
+  "(ii) IsCommonSub": "Open W of e1.N with range i1 subset W, D1.IsCauchySurfaceOn W (i1''S), and an isometric embedding f : W -> N2 with f(i1 x) = i2 x. Realisation in e1 is a definitional choice (DEC-213), recorded with its relation to the printed set (commonSubExt/_le_left/_le_right one way, isCommonSub_rangeOpens_of_cauchyEmbedding the other). f is a Cauchy embedding (IsCommonSub.isCauchyEmbeddingFor). Uniqueness: commonSubMap_eq goes through (i) and IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor (bbslem:coincide, DEC-277), hypotheses extensionTargets of e1 and T2Space of the codomain only; existsUnique_map and commonSubMap_comp_inclusion follow.",
+  "(iii) chain bound and Zorn": "isCommonSub_sSup: non-empty chain c of common subs; Cauchy clause by causality_isCauchySurfaceOn_sSup_of_directedOn with antisymmetry from e1.D causal; glued map F chosen pointwise, agreement on overlaps by commonSubMap_comp_inclusion (chain totality), local IsIso pieces iota.symm.trans psi_W, injectivity along the chain, IsLocalHomeomorph + injective -> open embedding, isIso_of_locally_eqOn: a sound isometric-embedding argument (kernel-checked). exists_maximal_isCommonSub / exists_maximal_commonSub carry only hP : P subset causalExtensionTargets (and RestrictClosed P for the extension reading): no countable cofinality, no maximality of e1, e2. Zorn runs on Opens e1.N (Type u) via zorn_le_nonempty0 from i1(M).",
+  "(iv) printed set": "commonSubExt + _le_left/_le_right give a member of the paper's set from any common sub (diagram commutes by construction); isCommonSub_rangeOpens_of_cauchyEmbedding gives a common sub from any member (any class Q, phi2 only isometric over M: more general than printed). range_eq_of_maximal: a member whose phi1-image contains U equals U; surjective_of_maximal: any compatible k : U -> e.N is onto; antisymmRel_of_maximal: isometric over M. This is a faithful (stronger) reading of 'cannot be simultaneously extended': compatibility with phi1 alone suffices, phi2's compatibility being forced by uniqueness. 'Maximal, not greatest' matches the paper's 'a maximal element' (l.2703) and is disclosed in SCOPE (a); greatest is proved when e1<=e2 or e2<=e1.",
+  "instances": "Probed adsStatic_greatest_commonSub_gt and derived in a probe that top is NOT Maximal for (adsStaticCausalStepSeq 1, adsStaticCausalStepSeq 0), so the instance genuinely exhibits a proper open as the maximal element; adsStatic_maximal_commonSub_self/_lt and adsStatic_exists_maximal_commonSub instantiate both class hypotheses (fun _ _ _ _ h => h, restrictClosed_causalExtensionTargets) with DEC-279's class. Probe deleted.",
+  "findings_review": "Finding 1 (no countable cofinality needed here, the Type (u+1) union of ExtensionChain not reusable) is correct and worded as a fault of the proof. Its comparison 'unlike bbsprop:extension1 it needs ...' is outdated this wave: T-bbs-s6-countable-cofinality discharged countable cofinality for DEC-279's class in the scaffold (Lorentz/CountableCofinality.lean); not this closer's fault, curation should reword it as 'needs no countable cofinality, not even as an intermediate step'. Findings 2-4 verified true. No 'false'/'wrong as printed' wording; no not_ name.",
+  "docstring": "Contract (lean-causal kb 0006): title, quotes of l.2691-2704, hypothesis checklist (maximality of e1,e2 dropped = weakened, class DEC-279 as reading), SCOPE (a)-(c), provenance: present and true. No mark."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "pgrep: no lake build running. lake build GXScaffold.Lorentz.CountableCofinality, GXScaffold.Lorentz.ExtensionGlue, GXScaffold.BBS.CommonSubExtension, one at a time: all succeed. lake env lean -DwarningAsError=true on the file: exit 0, no output; no set_option. sorry: 0 in code (the only occurrence is the docstring's '0 `sorry`'). #print axioms on all 40 declarations named in REPORT (decls + extra_decls): [propext, Classical.choice, Quot.sound] each. Imports GX.BBS.ExtensionSeq, GX.BBS.RestrictCauchy only; scripts/causal_import_gate.py: ok (DEC-33). Name clashes: lake env lean scaffold/GXScaffold.lean (whole root incl. the two sibling files) exit 0; 'import GX' + the module exit 0. No not_ declaration."
+ },
+ "scope": "git status: only lean-gx/scaffold/GXScaffold/BBS/CommonSubExtension.lean (new), one import line in lean-gx/scaffold/GXScaffold.lean, and the campaign directory belong to this target; the other dirty paths (restatement registers, roadmap.toml, the sibling Lorentz files and campaigns) belong to other loops/targets.",
+ "findings": []
+}
