@@ -1,0 +1,41 @@
+{
+ "target": "T-bbs-s6-germ-ext-regular",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: research target, no ledger label; decls GX.SingularChartStructure.germExt_regular_future / _past)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Nothing is marked, which is correct because the target has no label. germExt_regular_future carries every hypothesis of Causal.CBG.germ_exists_piece (FromModel.lean l.1583) under the same names, with nothing added that trivialises it: hcorr hcvU hcvV hGD hTD hSC harc hZp hZq hPC hPD hclC hclD hTV hsep hc, plus [LocallyConnectedSpace M] [T2Space N]. It matches lean-causal's germ_ext_reg (l.1768) hypothesis for hypothesis, apart from the map. There, germ_ext_reg takes LiftPropOn IsLocalStructomorph on U plus InjOn. Here the theorem takes an IsIso open partial homeomorphism Psi with U inside Psi.source and psi = Psi on U. That is exactly 'psi is an isometric embedding on U': the map is injective on U and reads locally in G. The map of a common sub-extension supplies it. IsCommonSub (CommonSubExtension.lean l.387) gives f : W -> N2 with (B.restrictOpens W).IsIsometricEmbedding, and IsIsometricEmbedding.exists_isIso_restrictOpens turns f into Psi with Psi.source = W, A.IsIso B Psi and Psi = f on W. Checked; it needs Nonempty W, which holds as soon as W contains i1(M) with M nonempty. The conclusion is a genuine germ extension: Phi is an open partial homeomorphism, p is in Phi.source, Phi.source lies in the regular part, A.IsIso B Phi, Phi p = q, and Phi = psi on Phi.source inter U. The proof follows the planner's route: one gamma in G on the piece, Phi := e'^-1 o (gamma .) o e, then the identity principle on the connected component. The generalisations are honest. (G, X) is any action with IsAnalyticAction on a T2 X; every kappa model is an instance by isAnalyticAction_kGroup_kModel. C and D are any Causalities, and p in frontier U is dropped because Corresponds alone suffices. germExt_regular_past is the future form applied to C.dual and D.dual, as lean-causal does. The identity-principle tools are checked: eq_of_eventually_eq_smul_chart, IsIso.exists_smul_eq_of_isPreconnected (open/disjoint cover of a preconnected set), IsIso.eqOn_of_isPreconnected (clopen argument in the regular part, T2 N), isIso_chartSmul and IsIso.restrOpen. Each states what its docstring says."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "One-shot pgrep showed no lake build running. 'taskset -c 0-11 lake build GXScaffold.Lorentz.GermExtRegular' succeeded. 'lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/GermExtRegular.lean' returned rc 0 with no output. The file has 0 'sorry' and no set_option, axiom or admit. A #print axioms probe on all 14 named declarations gave [propext, Classical.choice, Quot.sound] each. The probe was written under the campaign directory and deleted. The file elaborates after 'import GX'. 'lake env lean scaffold/GXScaffold.lean' (the root, which includes ConeSliceRegular) returned rc 0, so there is no name clash. scripts/causal_import_gate.py: ok (DEC-33). The direct import of Causal.CBG.FromModel is allowed because the file is under scaffold/GXScaffold/Lorentz. No declaration is named not_..."
+ },
+ "instance_probe": "germExtRegular_sheet_instance (kappa = 0, sheetStructure / sheetCausality = Causal.minkowski 2, U = V = {t < 0}, psi = g = id, T = {(-1,0)}, p = q = 0) proves every hypothesis, then applies the theorem. p = 0 is in frontier U: the file proves it, and the probe also checked 0 not in U and (-1,0) in U. p = 0 is regular (sing = empty). It lies in Zminus, and J+({(-1,0)}) is a neighbourhood of 0. The probe re-ran the theorem with Psi = (refl).restrOpen U, whose source is exactly U. It still returns Phi with 0 in Phi.source, 0 not in U, IsIso and Phi 0 = 0. So the conclusion genuinely extends beyond U and the hypotheses are jointly satisfiable. The missing kappa = -1 instance is acceptable. The theorem is stated over any analytic (G, X), so its hypotheses are kappa-free. N36 section 6 confirms that no strict kappa = -1 Causality is proved GloballyHyperbolic and Tarentin at the pin, and germ_exists_piece requires both of D.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/GermExtRegular.lean:369-427",
+   "what": "In germExtRegular_sheet_instance, Psi = OpenPartialHomeomorph.refl, whose source is univ. Psi itself already satisfies the conclusion on all of M, so the committed witness never shows an extension beyond U. The auditor's probe, with Psi = refl.restrOpen U (source exactly U), elaborates and returns Phi defined at the frontier point 0, which is not in U. The theorem is therefore not vacuous, but the committed instance is weaker than it could be.",
+   "fix": "In the instance, use (isIso_refl sheetStructure).restrOpen germExtSheetHalf.isOpen with hUPsi := fun x hx => ⟨trivial, hx⟩, and add '(0 : 𝕄) ∉ germExtSheetHalf' to the conclusion."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/GermExtRegular.lean:54 (checklist row 'psi an isometric embedding on U'); REPORT.json hypotheses[2]",
+   "what": "The row is marked '⚠ weakened' with 'injectivity of psi is not used'. But psi = Psi on U, with Psi an open partial homeomorphism whose source contains U, forces psi to be injective on U. The hypothesis is an equivalent form of 'psi isometric embedding on U' (for nonempty U, via exists_isIso_restrictOpens), not a weakening. The Lean statement is still >= the roadmap's.",
+   "fix": "Reword the row as '✓ carried (equivalent form)': an IsIso Psi extending psi|U, which is the isometric embedding of U, with injectivity included."
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap target T-bbs-s6-germ-ext-regular (instance clause); REPORT.json questions[0]",
+   "what": "The roadmap asked for a kappa = -1 instance. The closer gives kappa = 0 and discloses the gap in SCOPE and as a question. The gap is justified: N36 section 6 has no strict kappa = -1 GH + Tarentin Causality at the pin. The kappa = -1 witness waits on T-bbs-s6-cbg-causal-inputs.",
+   "fix": "None needed now. Record that the kappa = -1 instance follows T-bbs-s6-cbg-causal-inputs."
+  }
+ ],
+ "scope": "git status shows only lean-gx/scaffold/GXScaffold.lean modified by this target: the import line '+import GXScaffold.Lorentz.GermExtRegular' next to ConeSliceRegular's. The new file is lean-gx/scaffold/GXScaffold/Lorentz/GermExtRegular.lean, and the campaign directory holds only REPORT.json and this AUDIT. The other modified files (restatements, roadmap.toml) were already modified before this audit and belong to other loops. The docstring contract is met: title, paper quote (colI_v1.tex l.2716-2718), Hypothesis checklist, SCOPE (disclosed) and Provenance are all present and, apart from the wording in finding 2, true."
+}

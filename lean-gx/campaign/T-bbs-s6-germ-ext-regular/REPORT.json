@@ -1,0 +1,81 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-germ-ext-regular",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/GermExtRegular.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.SingularChartStructure.germExt_regular_future",
+  "GX.SingularChartStructure.germExt_regular_past",
+  "GX.SingularChartStructure.chartSmul",
+  "GX.SingularChartStructure.chartSmul_apply",
+  "GX.SingularChartStructure.mem_chartSmul_source",
+  "GX.SingularChartStructure.isIso_chartSmul",
+  "GX.SingularChartStructure.eq_of_eventually_eq_smul_chart",
+  "GX.SingularChartStructure.IsIso.exists_smul_eq_of_isPreconnected",
+  "GX.SingularChartStructure.IsIso.eqOn_of_isPreconnected",
+  "GX.SingularChartStructure.IsIso.restrOpen",
+  "GX.SingularChartStructure.IsIsometricEmbedding.exists_isIso_restrictOpens",
+  "GX.germExtSheetHalf",
+  "GX.zero_mem_closure_germExtSheetHalf",
+  "GX.germExtRegular_sheet_instance"
+ ],
+ "status": "closed",
+ "statement": "A3 (Sbierski Lemma 3.8, lean-causal germExt_future/germExt_past) at a regular corresponding pair, future and past, proved with 0 sorry. Conclusion: an open partial homeomorphism Phi : N1 -> N2 with p in Phi.source, Phi.source inside the regular part, A.IsIso B Phi, Phi p = q, Phi = psi on Phi.source inter U.",
+ "hypotheses": [
+  {
+   "roadmap": "A1, A2 singular (-1)-structures",
+   "here": "weakened (generalised)",
+   "note": "singular (G,X)-structures with IsAnalyticAction G X and T2Space X; every kappa by isAnalyticAction_kGroup_kModel"
+  },
+  {
+   "roadmap": "D1, D2 extend the precausalities",
+   "here": "weakened",
+   "note": "not used; any Causalities C, D"
+  },
+  {
+   "roadmap": "psi an isometric embedding on U",
+   "here": "weakened",
+   "note": "an IsIso Psi with U inside Psi.source and psi = Psi on U; injectivity of psi not used; exists_isIso_restrictOpens converts a common sub-extension map f : W -> N2 into such a Psi"
+  },
+  {
+   "roadmap": "p in frontier U",
+   "here": "weakened",
+   "note": "not used, Corresponds alone"
+  },
+  {
+   "roadmap": "N1 locally connected, N2 T2, IsCorrPair, causal convexity, the germ_exists_piece hypotheses, p and q regular",
+   "here": "carried",
+   "note": "named as in lean-causal"
+  }
+ ],
+ "instances": [
+  "GX.germExtRegular_sheet_instance: kappa = 0, A = B = sheetStructure on R^{1,2}, C = D = sheetCausality (= Causal.minkowski 2), U = V = germExtSheetHalf = {t < 0}, psi = g = id, Psi = OpenPartialHomeomorph.refl, T = {(-1, 0)}, p = q = 0 (a frontier point of U, regular): every hypothesis of germExt_regular_future proved, and its conclusion obtained",
+  "IsAnalyticAction (kGroup k 2) (kModel k 2) for every k: GX.isAnalyticAction_kGroup_kModel (strict, GX.BBS.GerochRegular)"
+ ],
+ "findings": [],
+ "questions": [
+  "The roadmap asks for an instance at kappa = -1 (a proper open of the AdS cover, or the static base in the static domain). It is not given: at the pin no strict kappa = -1 Causality is proved GloballyHyperbolic and Tarentin in lean-causal's sense (NOTES-3+1 N36 section 6), which germ_exists_piece requires of D. The hypotheses are kappa-free, so the instance is given at kappa = 0 (Minkowski). Reading taken: an instance of the theorem's hypotheses in any kappa suffices; a kappa = -1 instance waits on T-bbs-s6-cbg-causal-inputs."
+ ],
+ "extra_decls": [
+  "GX.SingularChartStructure.IsIso.eqOn_of_isPreconnected",
+  "GX.SingularChartStructure.IsIso.exists_smul_eq_of_isPreconnected",
+  "GX.SingularChartStructure.isIso_chartSmul",
+  "GX.SingularChartStructure.IsIsometricEmbedding.exists_isIso_restrictOpens"
+ ],
+ "kb_proposals": [
+  "A3 at a regular corresponding pair is GX.SingularChartStructure.germExt_regular_future (and _past for duals): any singular (G,X)-structures with IsAnalyticAction and T2 X; it takes the map as an IsIso open partial homeomorphism Psi whose source contains U, and returns one, Phi, with Phi p = q and Phi = psi on Phi.source inter U.",
+  "The identity principle for isomorphisms of singular (G,X)-structures is GX.SingularChartStructure.IsIso.eqOn_of_isPreconnected (preconnected set of the regular part, inside both sources, agreeing near one point); the one-element-of-G reading on a preconnected chart piece is IsIso.exists_smul_eq_of_isPreconnected.",
+  "The map f : W -> N2 of a common sub-extension becomes an IsIso open partial homeomorphism of N1 with source W by IsIsometricEmbedding.exists_isIso_restrictOpens (needs Nonempty W).",
+  "The flat sheet (sheetStructure, sheetCausality = Causal.minkowski 2) is a cheap fully proved instance for theorems carrying lean-causal's causal hypotheses (GH, Tarentin, strong causality, push-up, Zminus = univ, closed J+): rewrite with sheetCausality_eq_minkowski and use the Causal.minkowski_* lemmas."
+ ],
+ "notes": "Imports the strict GX.BBS.GerochRegular, GX.BBS.FlatSheet, GX.BBS.KStructureGlue and lean-causal's Causal.CBG.FromModel (DEC-33: file under scaffold/GXScaffold/Lorentz; causal_import_gate ok). Passes lake env lean -DwarningAsError=true, sets no option; lake build GXScaffold.Lorentz.GermExtRegular ok; elaborates after import GX + Causal.CBG.FromModel and under the whole scaffold root with no clash. Import line appended to scaffold/GXScaffold.lean. The roadmap title names GX/Lorentz/GermExtRegular.lean; per the dispatch the file is in the scaffold and graduates by git mv. Nothing is marked (no ledger label)."
+}
