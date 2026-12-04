@@ -1849,3 +1849,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling (the quotient a free definitional choice, DEC-213); curation: two btz blockers re-pointed
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-ads-cauchy-embedding, T-bbs-kstructure-quotient
+
+## 2026-12-04 14:15 · wave of 2 · T-bbs-ads-cauchy-embedding, T-bbs-kstructure-quotient
+- T-bbs-ads-cauchy-embedding: the first κ = −1 Cauchy embedding, not onto; κ = −1 instances of bbsrem:cauchy_embedding_image_cauchy (at the marking slice only), bbscor:bordgh (S± non-empty), bbslem:causalconvex and bbslem:coincide's printed form, closing the non-vacuity gap the coincide and image-cauchy audits disclosed; audit clean
+- T-bbs-kstructure-quotient: quotients of singular structures by groups of isomorphisms; ũAdS₃ by a deck transformation and a non-free instance; audit clean (two cosmetic notes); the first piece of the btz gluing; the two btz blockers that named it re-pointed at closure
+- lean-gx: 178 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 87d92b61 9d05414f 63335463 (ledgers)
+- wall time: 13:28–14:20; agents in parallel: 2
+- next: the planner (the btz quotient E/⟨γ₀⟩ on the new quotient; the § 6 line-point targets still have no route; § 4–5 needs tools absent from the hub)
