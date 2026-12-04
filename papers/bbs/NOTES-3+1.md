@@ -3412,3 +3412,160 @@ cited input.
 - § 1: `AdSCauchyEmbedding.lean` compiled with the four instances.
 - § 2: `KQuotient.lean` compiled, with the `adsDeck` instance.
 - § 3: a scoping dispatch that finds, or rules out, the surface-topology inputs in mathlib.
+
+## N25 (2026-12-04) — after `AdSCauchyEmbedding` and `KStructureQuotient`: the static BTZ quotient on the new quotient; gluings of κ-structures already have their topology in lean-causal; the § 5 inputs scoped against the pinned mathlib; the classising assembly
+
+*The planner's entry, for roadmap targets T-bbs-ads-btz-quotient (new, ready),
+T-bbs-kstructure-glue (new, ready), T-bbs-classising-assembly (new, ready), T-bbs-ds-isotropic
+(new, planned), and T-bbs-ads-btz-lines, T-bbs-s6-extension, T-bbs-s45-hs-classification
+(refined). **[l]** is a verbatim quote of a strict declaration or docstring of lean-gx or
+lean-causal at the hub's `HEAD` (cb3787cc), with its file and line. **[t]** is a verbatim quote of
+`papers/bbs/legacy/labeled/colI_v1.tex`. **[g]** is a verbatim quote of a register or ledger
+field. **[r]** is the planner's reasoning, checked against the declarations it names but not
+compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** `E/⟨γ₀⟩` has a route: the boost `γ₀` is already in the library and acts on `E` by a
+  shift of a rapidity coordinate **[r]**.
+- **§ 2.** The gluing that `bbsprop:extension2` needs has its topology in lean-causal already
+  (`Causal.Gluing`, its Hausdorff criterion). Only the chart structure is missing **[r]**.
+- **§ 3.** §§ 4–5: the pinned mathlib has none of the inputs. DEC-215 already names them, and
+  the first object to build is the pair of isotropic line fields **[r]**.
+- **§ 4.** The causal half of `bbsprop:classising` in an arbitrary `M` is an assembly of strict
+  lemmas **[r]**.
+- **§ 5.** No new route for the § 6 line-point targets or for `bbslem:CTC` at the vertex **[r]**.
+
+### 1. The static BTZ black hole `E/⟨γ₀⟩`
+
+**[t]** l.1372: « and glue the boundaries $P_{1}$, $P_{2}$ of $W$ by a hyperbolic element
+$\gamma_{0}$ fixing every point in $c$. » l.1380: « Let $E$ be the open domain in $\uAdS_3$,
+intersection between the future of $c$ and the past of $c_{+}$. »
+
+**[l]** `lean-gx/GX/BBS/AdSDomainGeodesic.lean` l.314: « **In the ambient coordinates**
+`π w = (x₀, t, y)`: `E(c̃) = {0 < θ < π, |y₂| < t}`. »
+
+**[l]** `lean-gx/GX/BBS/HSModel.lean` l.794–795: « The boost of rapidity `ζ` along the spatial
+coordinate `i` (lean-causal's `stdBoost`), as an element of `SO₀(1,d)`. »
+`lean-gx/GX/BBS/KappaSuspension.lean` l.842: « `A ↦ diag(1, A)`, `SO₀(1,d) → G_κ`. »
+
+**[l]** `lean-gx/GX/BBS/KStructureQuotient.lean` l.60–61: « Not here (roadmap SCOPE): a
+`Causality` on the quotient, the identification of `ũAdS₃/⟨adsDeck 1⟩` with the quadric `X₋₁`,
+the BTZ instance `E/⟨γ₀⟩`. »
+
+**[r]** The geodesic of record is `c̃ = range adsGeodPt`, `adsGeodPt b = mk 0 (b • eSp 0)`. Its
+projection is `X ∩ span(x₀, y₁)`. The orthogonal plane is `span(t, y₂)`, with one time-like and
+one space-like direction. `γ₀ := kLinGroup (HS.boost 1 ζ)` fixes `x₀` (it is `diag(1, ·)`) and
+`y₁` (the boost acts along index 1 only), so it fixes `c` pointwise. It mixes `t` and `y₂`
+hyperbolically. For `ζ ≠ 0` these are exactly the printed « hyperbolic element[s] fixing every
+point in $c$ » in the identity component. The converse (every such element is a boost) is not
+needed and not asked. On `{0 < θ < π}` the angle is recovered from `(x₀, t)`, so `π` is
+injective on `E`. Its image `{|y₂| < t}` is preserved by every boost of `span(t, y₂)`. On it,
+`ρ = √(t² − y₂²) > 0` and the rapidity `φ = artanh(y₂/t)` are continuous, and `γ₀ⁿ` keeps
+`(x₀, y₁, ρ)` and sends `φ` to `φ + nζ`. Consequences:
+
+- **Freeness.** `γ₀ⁿ x = x` forces `nζ = 0`.
+- **The disc clause.** It holds with `U = {|φ − φ(x)| < |ζ|/2}`.
+- **The separation clause.** An orbit is determined by `(x₀, y₁, φ mod ζ)`.
+
+`E ≅ {(x₀, y₁) | x₀² − y₁² < 1} × ℝ_φ ≅ ℝ³`, so the quotient is `ℝ² × S¹`, the printed « product
+of the annulus by the real line » (l.1385–1386). The target makes that optional. Not part of
+the target: the fundamental domain `W̄ ∖ P₁` (`P₁`, `P₂`, `W` are not built), the singular
+spacetime `ℬ` (no route for the cut-and-paste), and the past component of a BTZ-like point
+(l.1047–1049), which is the same kind of quotient at a point rather than along `c` (a later
+candidate).
+
+### 2. Gluings of singular chart structures
+
+**[t]** l.2707–2708: « Define $\widehat{M}$ as the union of $(\widehat{M}_1, S_1)$ and
+$(\widehat{M}_2, S_2)$, identified along their respective embedded copies of $(M', S')$, through
+$\varphi:=\varphi_2 \circ \varphi_1^{-1}$, equipped with the quotient topology. »
+
+**[g]** `papers/bbs/ledger/ledger.json`, `bbsprop:extension2`, `blocked_on`: « T-bbs-s6-extension
+(planned): the gluing of two singular κ-structures along an open set and its Hausdorffness
+(l.2683–2700), not in the library ».
+
+**[l]** `lean-causal/Causal/Pushout.lean` l.87: « The gluing `(X ⊔ Y)/∼` of `X` and `Y` along `W`
+(`defi:ppcm`), with the quotient topology. » `lean-causal/Causal/GluingHausdorff.lean`
+l.314–315: « **Assertion 1, with no separation hypothesis**: the gluing is Hausdorff iff `X` and
+`Y` are and there is no pair of corresponding boundary points. »
+
+**[r]** The ledger's « not in the library » is true only of the chart structure. The topology
+(the quotient, `ι₁` and `ι₂` open embeddings, Hausdorff iff there is no corresponding boundary
+pair) is strict in lean-causal. The four-case transition argument is strict in lean-gx
+(`GX.GluingTrans.liftPropOn_glueTransition_pair`, for a structure groupoid). What is missing is
+`SingularChartStructure` on `Causal.Gluing j₁ j₂`, under the hypothesis that both `j_i` are
+isomorphisms out of one structure `B` on `W`. That hypothesis is the paper's « embedded copies
+of $(M', S')$ ». The structure is a free definitional choice (DEC-213). The paper's own
+Hausdorffness argument (maximality excludes a corresponding pair, l.2708–2750) stays with
+T-bbs-s6-extension.
+
+### 3. §§ 4–5: the scoping N24 § 3 asked for
+
+**[t]** l.2026–2027: « Future oriented isotropic directions defines two oriented line fields on
+the regular part of $T$, defining two oriented foliations. »
+
+**[g]** `registers/DECISIONS.md`, DEC-215: « Poincaré–Hopf (for the isotropic line fields of a
+de Sitter region), Poincaré–Bendixson (for their leaves) and the classification of compact
+surfaces with boundary are carried as NAMED CITED INPUTS, in an orbit package
+orbit-surface-topology in the sense of DEC-211, imported by lean-gx as declared external
+inputs; none is built in lean-gx ».
+
+**[r]** Search of `lean-gx/.lake/packages/mathlib` (`fabf563a7c`), by name, in `Mathlib/`:
+
+- **Absent.** No match for Poincaré–Hopf. « Bendixson » matches only Cantor–Bendixson
+  (`Topology/Perfect.lean`). There is no winding number, no Jordan curve theorem, no index of a
+  vector or line field, and no classification of surfaces. The only Euler characteristic is the
+  homological one of `Algebra/Homology/EulerCharacteristic.lean`.
+- **Present.** Integral curves of vector fields (`Geometry/Manifold/IntegralCurve/`), the
+  fundamental groupoid, and singular homology with homotopy invariance.
+
+The hub (lean, lean-causal, lean-gx and the other packages) has none of these inputs either. So
+the answer to N24 § 3 is no. DEC-215 already makes the three surface-topology results named
+cited inputs, in an orbit package that does not exist yet. Two inputs fall outside DEC-215:
+
+- **Schlenker's Theorem 1.3** (`bbsthm:converse`, l.1845). This is a named cited input under
+  DEC-213 by the same factorisation ground. Recording it is a delegated DEC row, needed only
+  when that row is attempted.
+- **`bbsprop:hypdegree0`'s length minimisation.** The paper proves it itself, so it is not a
+  cited input.
+
+Every DEC-215 input is stated over a line field or its leaves. So the first object is the
+pair of isotropic line fields of the de Sitter part, which needs nothing absent. At `σ` with
+`minkQ σ > 0`, the future null `n` with `⟨σ, n⟩ = 0` form two rays. They are separated by the
+sign of `det(σ, n, u)`, `u` future time-like. This sign does not depend on `u`, because
+`span(σ, n)` is degenerate and has no time-like vector. It is invariant under `lorentz 2`
+(`det = 1`, future cone preserved). The leaf `{[σ + s n]}` stays in dS² because
+`minkQ(σ + s n) = minkQ σ`. This is T-bbs-ds-isotropic. It is planned, not ready, only to keep
+this plan at three ready targets.
+
+### 4. The classising assembly
+
+**[l]** `lean-gx/GX/BBS/FutPastConverseAll.lean` l.23–25: « per-type clauses (counts,
+connectedness) are stated in the model only (`bbsprop_classising_spacetime`,
+`bbsprop_classising_line`), and no assembly theorem states them in `M`: they reduce to the model
+ones through `futIn_ball_eq_all`. »
+
+**[r]** `futIn_ball_eq_all` writes the local future in `M` as
+`φ.source ∩ φ⁻¹'(suspCone (Δ.hypPart true) ∩ ball ε)`, and `φ` maps it homeomorphically onto
+`suspCone (Δ.hypPart true) ∩ ball ε`. `chron_count_line` and `bbsprop_classising_line` already
+carry such a set through `nonempty_connectedComponents_image_symm`,
+`nonempty_connectedComponents_suspCone_ball_equiv`, `isConnected_suspCone_ball`,
+`hypPart_count` and `bbsprop_classising_futpast`. The assembly is the same chain with `φ.symm` in
+place of `centrePH`. The row stays partial after it, for two reasons: the vertex half for `M`'s
+curves of record (scaffold `InteractionClauseOpen`), and the curation of the link half (OQ-135).
+
+### 5. Not ready
+
+T-bbs-s6-pushup (at line points), T-bbs-s6-line-time, closure edgelessness
+(T-bbs-s6-closure-lemma) and T-bbs-ctc-vertex are unchanged since N24 § 4. Nothing landed near
+a line point or the vertex.
+
+### 6. What would settle this entry
+
+- § 1: `AdSBTZQuotient.lean` compiled, with `IsQuotientAction` and `IsProperlyDiscontinuous` for
+  the action on `E`.
+- § 2: `KStructureGlue.lean` compiled, with both instances (one Hausdorff, one not).
+- § 3: a re-run of the name search on a later mathlib pin, and T-bbs-ds-isotropic compiled.
+- § 4: `ClassisingAssembly.lean` compiled, its clauses matching `bbsprop_classising_line` one by
+  one.

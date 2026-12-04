@@ -1858,3 +1858,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 87d92b61 9d05414f 63335463 (ledgers)
 - wall time: 13:28–14:20; agents in parallel: 2
 - next: the planner (the btz quotient E/⟨γ₀⟩ on the new quotient; the § 6 line-point targets still have no route; § 4–5 needs tools absent from the hub)
+
+## 2026-12-04 14:30 · plan (BBS, eighteenth)
+- planner: ready T-bbs-ads-btz-quotient (the static BTZ quotient E/⟨γ₀⟩ on the new quotient construction), T-bbs-kstructure-glue (a singular chart structure on lean-causal's Gluing, with its Hausdorff criterion: the construction behind bbsprop:extension2), T-bbs-classising-assembly (bbsprop:classising's causal half in an arbitrary M); new planned T-bbs-ds-isotropic (the first piece of §§ 4–5: the isotropic line fields of dS²); btz-lines, s6-extension, s45-hs-classification refined; NOTES N25
+- scoping of §§ 4–5: the pinned mathlib has no Poincaré–Hopf, Poincaré–Bendixson, winding number, Jordan curve or surface classification; DEC-215 already names them as cited inputs (orbit package orbit-surface-topology, not built); Schlenker's Theorem 1.3 a named-input candidate when bbsthm:converse is attempted
+- no delegated ruling; curation: three blockers re-pointed (open_domain_intersection_future, extension2, classising)
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-ads-btz-quotient, T-bbs-kstructure-glue, T-bbs-classising-assembly
