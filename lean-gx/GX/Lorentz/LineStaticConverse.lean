@@ -51,13 +51,13 @@ In the model `e(𝔢(L))` of a time-like `(Γ_p, ℓ(p))`-circle `C`, angle data
 | `≤`: a `c`-Lipschitz graph, `c ≤ 1`; `≪`: `c < 1` | ✓ `staticLe` is one `1`-Lipschitz graph, `staticLt` one `c`-Lipschitz graph with `c < 1` |
 | regular clause through `isIso_regChart` into `ũAdS₃` | ✓ read pointwise (`kle_adsCover_iff`) rather than through `adsCoverCausality_iff_static`, which compares chain relations, not clauses |
 | line clause from devrel (c) | ✓ `devRel_iff_static_of_mem_lineWin` |
-| the line points of the ball read at `(θ_p(s), apex)` | ⚠ carried as `hcos` (`cos θ_p(s) ≥ 0` on the line points of the ball), the hypothesis of `devRel_iff_static_of_mem_lineWin`; dischargeable by the third clause of `exists_lineStatic_radius'` |
+| the line points of the ball read at `(θ_p(s), apex)` | ⚠ carried as `hcos` (`cos θ_p(s) ≥ 0` on the line points of the ball), the hypothesis of `devRel_iff_static_of_mem_lineWin`; dischargeable by the third clause of `exists_lineStatic_radius'`; or derived from `hT` (`cos_lineTheta_nonneg_of_abs_lt_one`, `GX.Lorentz.LineStaticCausalLine`) |
 
 ## SCOPE (disclosed)
 
 * **(a) Not here**: the forward direction (T-bbs-s6-line-static-forward) and the assembly
-  `exists_isoNear_line` (T-bbs-s6-line-time), which needs `hcos`: the radius of
-  `exists_lineStatic_radius'` provides it, the statement of `exists_isoNear_line` does not.
+  `exists_isoNear_line` (T-bbs-s6-line-time, `GX.Lorentz.LineStaticCausalLine`), where `hcos` is
+  derived from `hT` by `cos_lineTheta_nonneg_of_abs_lt_one`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at
 lean-gx's pin, through the strict import.

@@ -9,7 +9,7 @@ Target `T-bbs-s6-line-time` (`roadmap/roadmap.toml`; kind research, paper `bbs`,
 nothing is marked; route `papers/bbs/NOTES-3+1.md` N38 § 5, N37 § 5, N36 § 5; DEC-213, DEC-214).
 Imports the strict `GX.Lorentz.LineStaticChart`, `GX.Lorentz.ConeSliceRegular` and
 `GX.BTZ.Causality` only. **0 `sorry`**, standard axioms only. The whole ball (the line points)
-is `GX.Lorentz.LineStaticCausalLine` (1 `sorry`).
+is `GX.Lorentz.LineStaticCausalLine` (0 `sorry`).
 
 > The same map is a `Causal.ChartIso` from the Causality of record of `e(𝔢(L))` (near the vertex)
 > onto `staticCausality (SphHemiCone α)`. The regular points go through `exists_isIso_adsCover`,
@@ -65,7 +65,7 @@ In the model `e(𝔢(L))` of a time-like `(Γ_p, ℓ(p))`-circle `C`, angle data
 ## SCOPE (disclosed)
 
 * **(a) Regular part only.** The `ChartIso` is that of the chart restricted to `ball ∖ 𝓛`; its
-  extension through the line is `GX.Lorentz.LineStaticCausalLine` (one `sorry`).
+  extension through the line is `GX.Lorentz.LineStaticCausalLine` (no `sorry`).
 * **(b) `TimelikeCausality` is not used in the proofs** (the instance takes `adsTimelikeCausality`);
   the regular points are read through `ũAdS₃`.
 * **(c) Not here.** Push-up and the cone slice at a line point, which follow from the

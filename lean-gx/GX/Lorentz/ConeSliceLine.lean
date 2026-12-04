@@ -32,7 +32,7 @@ DEC-33). **0 `sorry`**, standard axioms only.
   `C` and every `Δ : C.DevData`, an open partial homeomorphism `e(𝔢(L)) → ℝ × H_α`,
   `α = C.coneAngle`, whose source contains the vertex `Susp.O`, and which is a `Causal.ChartIso`
   from every Causality of record onto `Causal.staticCausality H_α`. And its reduction to the
-  line-point agreement alone: `GX.LineStaticAgreement` (the statement of the scaffold's
+  line-point agreement alone: `GX.LineStaticAgreement` (a special case (singular points only) of
   `…PushAngle.exists_isoNear_line`, for every circle) implies it
   (`GX.vertexStaticChartIso_of_lineStaticAgreement`, the regular points being the strict
   `…PushAngle.exists_isoNear_reg`).
@@ -55,18 +55,19 @@ DEC-33). **0 `sorry`**, standard axioms only.
 | the target (roadmap, N39 § 2) | here |
 |---|---|
 | (1) `WeaklyLocallyCompactSpace (SphHemiCone α)` | ✓ every `α > 0` (an instance; locally compact too) |
-| (2) the static chart at the vertex, « for every time-like circle and every `Δ` », vertex in the source, `ChartIso` from every Causality of record | ✓ `VertexStaticChartIso`, verbatim; the vertex is `Susp.O ⊆ e.source`; reduced to the line-point agreement (`LineStaticAgreement`) |
-| (3) both slices at every singular point of a particle structure at κ = −1, every Causality of record | ✓ under (2); every `A : SingularKStructure (−1) M` with `A.IsParticleStructure`, no Hausdorff or countability hypothesis |
-| « Hence `NoCorrSlice causalExtensionTargets past true` for both `past` » | ✓ and the `line = false` form (every point), for every class of particle structures |
-| instance: the vertex of the elliptic model of cone angle `π`, `adsTimelikeCausality` | ✓ under (2) |
+| (2) the static chart at the vertex, « for every time-like circle and every `Δ` », vertex in the source, `ChartIso` from every Causality of record | ✓ `VertexStaticChartIso`, verbatim; the vertex is `Susp.O ⊆ e.source`; reduced to the line-point agreement (`LineStaticAgreement`); proved: `GX.vertexStaticChartIso` |
+| (3) both slices at every singular point of a particle structure at κ = −1, every Causality of record | ✓ under (2), outright in `GX.Lorentz.VertexStaticChart`; every `A : SingularKStructure (−1) M` with `A.IsParticleStructure`, no Hausdorff or countability hypothesis |
+| « Hence `NoCorrSlice causalExtensionTargets past true` for both `past` » | ✓ under (2), outright in `GX.Lorentz.VertexStaticChart`; and the `line = false` form (every point), for every class of particle structures |
+| instance: the vertex of the elliptic model of cone angle `π`, `adsTimelikeCausality` | ✓ under (2), outright in `GX.Lorentz.VertexStaticChart` |
 
 ## SCOPE (disclosed)
 
-* **(a) The hypothesis is not discharged here.** `VertexStaticChartIso` is `T-bbs-s6-line-time`'s
-  to prove (DEC-213, a factorisation, not a reading). `vertexStaticChartIso_of_lineStaticAgreement`
-  reduces it to the one open step, the local agreement of the static chart with the Causality of
-  record at the line points (`GX.Lorentz.LineStaticCausalLine`'s `sorry`, N39 § 1); every
-  other clause (the chart, its source, the regular agreement) is strict.
+* **(a) The hypothesis is discharged in `GX.Lorentz.VertexStaticChart`** (`GX.vertexStaticChartIso`,
+  T-bbs-s6-line-time; DEC-213, a factorisation): `GX.lineStaticAgreement` from
+  `…PushAngle.exists_isoNear_line`; the unconditional forms of § 3–5 are there
+  (`coneSliceFutureAt_particle`, `coneSlicePastAt_particle`, `noCorrSliceLine_causalExtensionTargets`,
+  `noCorrSliceAll_causalExtensionTargets`, `exists_vertexStaticChart_instance`). This file keeps the
+  hypothesis as an argument.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at
 lean-gx's pin, through `GX.Lorentz.LineStaticCausal` and `GX.Lorentz.NoCorresponding`.
@@ -124,7 +125,7 @@ def VertexStaticChartIso : Prop :=
         C'.toPrecausality = (Δ.liftedSusp.kSuspStructure (-1)).precausality →
           Causal.ChartIso C' (Causal.staticCausality (SphHemiCone C.coneAngle)) e
 
-/-- **The line-point agreement of the static chart** (the statement of the scaffold's
+/-- **The line-point agreement of the static chart** (a special case (singular points only) of
 `…PushAngle.exists_isoNear_line`, N39 § 1, for every circle): for every angle data `A` of a
 `(Γ_p, ℓ(p))`-circle and every radius at which the static chart `A.lineStaticChart h hT` is
 defined, every singular point `y` of the ball has an open neighbourhood `O` in the chart source on

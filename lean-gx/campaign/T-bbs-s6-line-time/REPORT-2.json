@@ -1,0 +1,68 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-line-time",
+ "round": 2,
+ "files": [
+  "scaffold/GXScaffold/Lorentz/LineStaticCausalLine.lean",
+  "scaffold/GXScaffold/Lorentz/VertexStaticChart.lean",
+  "scaffold/GXScaffold.lean (one import line added: GXScaffold.Lorentz.VertexStaticChart)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "standard only (propext, Classical.choice, Quot.sound), checked with #print axioms on vertexStaticChartIso, noCorrSliceLine_causalExtensionTargets, exists_lineStaticChartIso, lineStaticTime",
+ "labels": [],
+ "status": "closed",
+ "decls": {
+  "assembly": [
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_isoNear_line",
+   "GX.GammaLinkCircle.DevData.PushAngle.chartIso_lineStaticChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_lineStaticChartIso",
+   "GX.GammaLinkCircle.DevData.PushAngle.lineStaticTime",
+   "GX.GammaLinkCircle.DevData.PushAngle.cos_lineTheta_nonneg_of_abs_lt_one"
+  ],
+  "corollary": [
+   "GX.lineStaticAgreement",
+   "GX.vertexStaticChartIso",
+   "GX.SingularChartStructure.coneSliceFutureAt_particle",
+   "GX.SingularChartStructure.coneSlicePastAt_particle",
+   "GX.SingularChartStructure.noCorrSliceLine_causalExtensionTargets",
+   "GX.SingularChartStructure.noCorrSliceAll_causalExtensionTargets",
+   "GX.exists_vertexStaticChart_instance"
+  ]
+ },
+ "sorries": [],
+ "instance": "GX.exists_vertexStaticChart_instance: the elliptic circle of cone angle π (exists_elliptic_pi), its model at κ = −1 a particle structure, the Causality of record adsTimelikeCausality, the vertex singLine L 0 (a singular point), both cone slices, with no hypothesis (exists_coneSliceLine_instance applied to vertexStaticChartIso). The strict GX.GammaLinkCircle.DevData.exists_lineStaticForward_instance and exists_lineStaticConverse_instance instantiate the two halves. No new hypothesis was added: hcos is derived (cos_lineTheta_nonneg_of_abs_lt_one), not carried.",
+ "hypotheses": [
+  {
+   "target": "exists_isoNear_line at a line point y ∈ sing",
+   "here": "generalised",
+   "note": "the hypothesis y ∈ sing is dropped: the agreement holds at every point y of the ball, on the window lineWin y (π/4); chartIso_lineStaticChart no longer splits on sing (exists_isoNear_reg unused there)"
+  },
+  {
+   "target": "the arc condition hcos (cos θ_p(s) ≥ 0 on the line points of the ball), carried by the forward and converse halves",
+   "here": "derived, not added",
+   "note": "cos_lineTheta_nonneg_of_abs_lt_one: from |T| < 1 on lineCylDom ε. If cos θ(s) < 0 then |u| > 1 for u = s√(−Q(p))/2, and s/|u| is a line point of the ball with cos θ = 0 and |sin θ| = 1, read by pt_sin_lineTheta at T = sin θ, a point of lineCylDom ε with |T| = 1. So no ε restriction is added and LineStaticAgreement (which carries no hcos) is proved as stated"
+  },
+  {
+   "target": "the Causality of record",
+   "here": "carried",
+   "note": "every C' with C'.toPrecausality the precausality of record, as in round 1"
+  }
+ ],
+ "findings": [
+  "The arc condition cos θ ≥ 0 on the line points of the ball, carried by LineStaticDevRel, LineStaticForward and LineStaticConverse as hcos and discharged in round 1 by shrinking ε₀ (exists_lineStatic_radius'), is a consequence of the chart's own hypothesis |T| < 1 on lineCylDom ε (cos_lineTheta_nonneg_of_abs_lt_one). This concerns the library's hypotheses, not a statement of the paper.",
+  "The line-point agreement holds at every point of the ball, not only at the line points: the window lineWin y (π/4) and the two halves need no singularity hypothesis, so exists_isoNear_line is stated for every y in the ball and the regular agreement exists_isoNear_reg is no longer needed for the whole-ball ChartIso.",
+  "N39 § 1's prediction holds as written: the assembly is the conjunction of staticCausality_of_rel_lineWin and static_to_record_lineWin on lineWin y (π/4); no refutation (a chart differing from the frame by SO₀(1,2) ∖ Γ_p) arose."
+ ],
+ "questions": [
+  "Which Causality is 'of record' near the vertex: unchanged from round 1. Reading taken: every C' with C'.toPrecausality equal to the precausality of record of Δ.liftedSusp.kSuspStructure (-1)."
+ ],
+ "extra_decls": [
+  "GX.GammaLinkCircle.DevData.PushAngle.cos_lineTheta_nonneg_of_abs_lt_one"
+ ],
+ "kb_proposals": [
+  "The arc condition hcos (cos θ_p(s) ≥ 0 on the line points of Susp.ball ε) follows from hT (|T| < 1 on lineCylDom ε) by GX.GammaLinkCircle.DevData.PushAngle.cos_lineTheta_nonneg_of_abs_lt_one; a statement over h and hT need not carry hcos.",
+  "GX.vertexStaticChartIso proves GX.VertexStaticChartIso outright; the ConeSliceLine results under that hypothesis have unconditional forms in GXScaffold.Lorentz.VertexStaticChart (coneSliceFutureAt_particle, coneSlicePastAt_particle, noCorrSliceLine_causalExtensionTargets, noCorrSliceAll_causalExtensionTargets)."
+ ],
+ "notes": "Both files pass lake env lean -DwarningAsError=true, no linter option; lake build GXScaffold.Lorentz.LineStaticCausalLine GXScaffold.Lorentz.VertexStaticChart succeeded; lake env lean scaffold/GXScaffold.lean clean; name clash check with import GX plus both bodies clean; causal_import_gate ok (DEC-33). LineStaticCausalLine now imports the strict GX.Lorentz.LineStaticForward and GX.Lorentz.LineStaticConverse only; VertexStaticChart imports GXScaffold.Lorentz.LineStaticCausalLine and the strict GX.Lorentz.ConeSliceLine, so it graduates after (or with) LineStaticCausalLine, whose import becomes GX.Lorentz.LineStaticCausalLine. Signature changes for graduation: exists_isoNear_line lost its hys argument (no caller outside this file). VertexStaticChart.lean has no noncomputable section (theorems only). Stale docstrings in strict files I may not edit, for the master at graduation: GX/Lorentz/LineStaticConverse.lean l.59–60 (says exists_isoNear_line needs hcos and its statement does not provide it; it is now derived from hT), GX/Lorentz/ConeSliceLine.lean SCOPE (a) l.65–69 and the checklist (the hypothesis is now discharged by GX.vertexStaticChartIso)."
+}

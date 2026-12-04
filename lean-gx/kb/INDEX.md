@@ -709,3 +709,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0704](entries/0704-to-prove-the-regular-clause-of-a-curve-g.md) | pattern | To prove the regular clause of a curve given in static coordinates near a regular point of |
 | [0705](entries/0705-a-relation-of-staticcausality-is-witness.md) | pattern | A relation of staticCausality is witnessed by one Lipschitz graph, so the converse of a st |
 | [0706](entries/0706-the-assembly-exists-isonear-line-t-bbs-s.md) | pattern | The assembly exists_isoNear_line (T-bbs-s6-line-time) needs hcos (cos θ_p(s) ≥ 0 on the li |
+| [0707](entries/0707-the-arc-condition-hcos-cos-p-s-0-on-the.md) | pattern | The arc condition hcos (cos θ_p(s) ≥ 0 on the line points of Susp.ball ε) follows from hT  |
+| [0708](entries/0708-gx-vertexstaticchartiso-proves-gx-vertex.md) | pattern | GX.vertexStaticChartIso proves GX.VertexStaticChartIso outright; the ConeSliceLine results |
