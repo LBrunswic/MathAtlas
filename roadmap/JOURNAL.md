@@ -1954,3 +1954,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - curation: extension1 and proof_above_sketchy_example blockers re-pointed
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-extension-chain, T-bbs-s6-geroch-regular, T-bbs-hs-quotient-misner
+
+## 2026-12-04 17:35 · wave of 3 · T-bbs-s6-extension-chain, T-bbs-s6-geroch-regular, T-bbs-hs-quotient-misner
+- T-bbs-s6-extension-chain: the inverse limit of any chain; CountableCofinality ⟺ every chain union second countable; audit minor (fixed)
+- T-bbs-s6-geroch-regular: Geroch for regular κ = −1 structures (and for (G, X)-manifolds with a normed covering); the first IsAnalyticAction instance on G_κ; audit clean
+- T-bbs-hs-quotient-misner: HS quotients; a Misner quotient of dS² on which the CCC lemma fires, showing l.2044's « no CCC » is needed; audit minor (fixed)
+- lean-gx: 196 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's); the gate was read before statuses and push
+- commits: 541bb4e5 caba6d82 d06cda6d a3dc3fcd (ledgers)
+- wall time: 16:45–17:35; agents in parallel: 3
+- next: the planner (T-bbs-s6-line-inextensible, the last piece of the CountableCofinality route; T-bbs-ds-isotropic-total)
