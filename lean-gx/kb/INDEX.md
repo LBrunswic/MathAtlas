@@ -682,3 +682,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0677](entries/0677-a-map-out-of-sphhemicone-is-defined-on-s.md) | pattern | A map out of SphHemiCone α is defined on SphHemiConePoint α and descended through Prod.map |
 | [0678](entries/0678-continuity-at-the-apex-of-h-is-uniform-i.md) | pattern | Continuity at the apex of H_α is uniform in the direction |
 | [0679](entries/0679-the-angle-section-of-every-pushangle-has.md) | pattern | The angle section ψ of every PushAngle has period C.coneAngle (PushAngle.ψ_add_int_iff, ex |
+| [0680](entries/0680-the-subtype-c-restrict-w-tosubtype-inher.md) | pattern | The subtype (C.restrict W).toSubtype inherits Tarentin from the unfolded TarentinOn W and  |
+| [0681](entries/0681-global-hyperbolicity-of-a-causally-conve.md) | pattern | Global hyperbolicity of a causally convex open set needs only the diamonds between its own |
+| [0682](entries/0682-a-static-domain-g-t-f-with-f-g-1-lipschi.md) | pattern | A static domain {-g < t < f} with f, g 1-Lipschitz is causally convex without the positivi |
+| [0683](entries/0683-a3-at-a-corresponding-pair-of-line-point.md) | pattern | A3 at a corresponding pair of line points (kappa = -1, particle structures) is GX.Singular |
+| [0684](entries/0684-to-read-the-line-on-either-side-of-a-ver.md) | pattern | To read the line on either side of a vertex reading phi of x in M, use IsParticleStructure |
+| [0685](entries/0685-when-two-isomorphisms-are-known-to-agree.md) | pattern | When two isomorphisms are known to agree only near singular points, run the identity princ |
+| [0686](entries/0686-to-compare-a-chart-of-e-l-with-ads-stati.md) | pattern | To compare a chart of e(𝔢(L)) with ũAdS₃ statically, build the isomorphism explicitly (GX |
+| [0687](entries/0687-gx-e0-chartiso-of-isonear-gx-e0-isonear.md) | pattern | GX.E0.chartIso_of_isoNear, GX.E0.IsoNear.congr, GX.E0.chartIso_trans (GX/BTZ/Causality.lea |
+| [0688](entries/0688-gx-chartiso-prod-of-dist-eq.md) | pattern | GX.chartIso_prod_of_dist_eq |
+| [0689](entries/0689-a-direction-on-sphhemicone-off-the-apex.md) | pattern | A direction on SphHemiCone off the apex is GX.SphHemiCone.dirOf (continuous off the apex)  |
+| [0690](entries/0690-a-sorry-free-part-of-a-target-can-gradua.md) | pattern | A sorry-free part of a target can graduate if it is split into its own file |

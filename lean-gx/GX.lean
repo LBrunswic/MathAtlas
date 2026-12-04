@@ -219,6 +219,9 @@ import GX.BBS.VertexGermSuspension
 import GX.Lorentz.CauchySlabs
 import GX.BBS.LineGermModel
 import GX.Lorentz.LineStaticChart
+import GX.Lorentz.StaticDomainCausal
+import GX.Lorentz.GermExtLine
+import GX.Lorentz.LineStaticCausal
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

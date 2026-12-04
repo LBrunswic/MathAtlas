@@ -1,0 +1,82 @@
+{
+  "target": "T-bbs-s6-germ-ext-line",
+  "package": "lean-gx",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/GermExtLine.lean",
+    "scaffold/GXScaffold.lean (one import line, after StaticDomainCausal's)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.SingularChartStructure.germExt_line_future",
+    "GX.SingularChartStructure.germExt_line_past",
+    "GX.SingularChartStructure.germExt_line_of_seg",
+    "GX.SingularChartStructure.noCorrGerm_line",
+    "GX.SingularChartStructure.NoCorrInterface.of_lineSlice",
+    "GX.SingularChartStructure.exists_isIso_of_isMax_of_lineSlice",
+    "GX.SingularChartStructure.IsParticleStructure.exists_lineSeg_below",
+    "GX.SingularChartStructure.IsParticleStructure.eventuallyEq_of_isPreconnected",
+    "GX.eq_singLine_zero_of_mem_O",
+    "GX.germExtLine_segment_instance",
+    "GX.noCorrInterface_noSingTargets_of_lineSlice"
+  ],
+  "status": "closed",
+  "statement": {
+    "main": "GX.SingularChartStructure.germExt_line_future: kappa = -1, A1, A2 particle structures, N T2, C.toPrecausality = A1.precausality, and every hypothesis of germExt_regular_future (Psi an IsIso with U in its source, psi = Psi on U, IsCorrPair C D U V psi g, U, V causally convex, D globally hyperbolic and Tarentin, C strongly causal and causally arc-connected, p in C.Zminus, q in D.Zminus, push-up both, closed J+ of points both, T in V with D.Jplus T a neighbourhood of q, Corresponds U psi p q), with p in A1.sing and q in A2.sing: an open partial homeomorphism Phi with p in Phi.source, A1.IsIso A2 Phi, Phi p = q, EqOn Phi psi (Phi.source ∩ U). germExt_line_past: the same for C.dual, D.dual (C still extending A1's precausality).",
+    "interface": "GX.SingularChartStructure.noCorrGerm_line: for every class P inside causalExtensionTargets (DEC-279) with NoCorrCausal P, NoCorrGerm P past true for both past. NoCorrInterface.of_lineSlice: (K) and the slices at line points give NoCorrInterface P. exists_isIso_of_isMax_of_lineSlice: bbsprop:extension2 for DEC-279's class from (K) and the slices at line points."
+  },
+  "hypotheses": [
+    {
+      "target": "the setting of germExt_regular_future",
+      "here": "carried",
+      "note": "every hypothesis named as there; LocallyConnectedSpace M dropped (a particle structure is locally connected)"
+    },
+    {
+      "target": "Causalities extending the precausalities",
+      "here": "weakened",
+      "note": "only C extends A1's precausality (the segment of the line below p is chronal for C); D is any Causality"
+    },
+    {
+      "target": "p, q singular (both, by type agreement)",
+      "here": "carried",
+      "note": "hp, hq; in noCorrGerm_line q singular follows from the field's own hypothesis p ∈ sing ↔ q ∈ sing"
+    },
+    {
+      "target": "discharges NoCorrGerm P past true for DEC-279's class",
+      "here": "carried under (K)",
+      "note": "noCorrGerm_line takes NoCorrCausal P, exactly as NoCorrInterface.of_line does for the regular field: the germ lemma's causal inputs (GH, Tarentin, push-up, closed J±, strong causality) come from (K); arc-connectedness and Z∓ from the class"
+    }
+  ],
+  "instances": [
+    "GX.germExtLine_segment_instance: at the local model e(e(L)) of a time-like line (exists_timelike_line_futpast), A = its kappa-structure at kappa = -1 (a particle structure, GammaLinkCircle.DevData.isParticleStructure), D = adsParticleCausality (extends the precausality, rfl), phi = the identity, x = the vertex singLine L 0 (singular, in Susp.O): every new hypothesis of the file holds and exists_lineSeg_below returns eps > 0 with the line points of proper time in (-eps, 0) chronologically before the vertex and those in (0, eps) after it.",
+    "GX.noCorrInterface_noSingTargets_of_lineSlice: the interface on noSingTargets re-derived through NoCorrInterface.of_lineSlice (germ field at line pairs from noCorrGerm_line under (K), slices at line points vacuous).",
+    "Not instantiated: the whole hypothesis set of germExt_line_future with p, q singular. No kappa = -1 particle Causality with a singular point is proved globally hyperbolic and Tarentin at the pin (N36 § 6, T-bbs-s6-cbg-causal-inputs); the model step has its own instance (lineGerm_model_flip, LineGermModel)."
+  ],
+  "findings": [
+    "The route of N37 § 3 / N38 § 4 compiles as planned: the vertex readings of IsParticleStructure, the segment of the line below p read through lineThetaInv and LineChronal's particle_lt_singLine, exists_lineGerm_model, and the identity principle. No line shift, no static chart, no translation atlas.",
+    "One step the notes leave implicit: Phi = phi2^-1 ∘ F ∘ phi1 is known to agree with Psi only near line points of the segment, which are singular, so the regular identity principle (IsIso.eqOn_of_isPreconnected) does not start there. The proof uses a second piece of germ_exists_piece inside Phi.source: it contains both the point x3 of germ_exists_open_subset_connectedComponentIn and a line point of the segment, hence lies in x3's component of Phi.source ∩ U, and the identity principle with singular points allowed (IsParticleStructure.eventuallyEq_of_isPreconnected, a clopen argument over eventuallyEq_of_mem_closure) carries the agreement over that component.",
+    "With this file, the interface NoCorrInterface of Thm 3.13 reduces, for DEC-279's class, to (K) and the cone slices at line points (NoCorrInterface.of_lineSlice, exists_isIso_of_isMax_of_lineSlice); the germ fields, regular and line, are discharged.",
+    "These are remarks on the route and the campaign notes, not on the paper."
+  ],
+  "questions": [
+    "« discharges NoCorrGerm P past true for DEC-279's class »: read as « for every class P inside DEC-279's satisfying (K) », as NoCorrInterface.of_line does for the regular field. NoCorrGerm's own antecedents do not include the causal inputs (GH, Tarentin, push-up) that the germ lemma (lean-causal's germ_exists_piece, germ_tendsto_of_corresponds) needs, and (K) is a field of the interface anyway."
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.IsParticleStructure.eventuallyEq_of_isPreconnected (identity principle on any preconnected set inside both sources, singular points allowed, particle structures)",
+    "GX.SingularChartStructure.IsParticleStructure.exists_lineSeg_below (the line on both sides of a vertex reading, chronal for every Causality extending the precausality, in proper-time coordinates)",
+    "GX.eq_singLine_zero_of_mem_O",
+    "GX.SingularChartStructure.germExt_line_of_seg (the transport from any preconnected set of line parameters accumulating at 0 and before p)"
+  ],
+  "kb_proposals": [
+    "A3 at a corresponding pair of line points (kappa = -1, particle structures) is GX.SingularChartStructure.germExt_line_future / germExt_line_past (scaffold Lorentz/GermExtLine); the germ field NoCorrGerm P past true is noCorrGerm_line under (K), so for DEC-279's class the interface of Thm 3.13 needs only (K) and the slices at line points (NoCorrInterface.of_lineSlice).",
+    "To read the line on either side of a vertex reading phi of x in M, use IsParticleStructure.exists_lineSeg_below: phi^-1 (singLine L (lineThetaInv p u)) is before x for u in (-eps, 0) and after x for u in (0, eps), for every Causality extending the precausality.",
+    "When two isomorphisms are known to agree only near singular points, run the identity principle as a clopen argument with IsParticleStructure.eventuallyEq_of_isPreconnected (any preconnected set inside both sources); to get a preconnected set joining such a point to the point of germ_exists_open_subset_connectedComponentIn, take a second germ_exists_piece with Q the new map's source."
+  ],
+  "notes": "Builds with -DwarningAsError=true (lake env lean and lake build GXScaffold.Lorentz.GermExtLine), sets no option, imports strict GX modules only (GX.Lorentz.NoCorresponding, GX.BBS.LineGermModel, GX.BBS.LineChronal, GX.BBS.LineAtlas); causal_import_gate ok. Name-clash check: elaborated after `import GX` and through the whole scaffold root (lake env lean scaffold/GXScaffold.lean), both clean. The roadmap title names lean-gx/GX/Lorentz/GermExtLine.lean; the dispatch put the file in the scaffold, ready to graduate by git mv."
+}
