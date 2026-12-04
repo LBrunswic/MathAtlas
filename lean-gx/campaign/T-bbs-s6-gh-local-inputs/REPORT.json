@@ -1,0 +1,69 @@
+{
+ "target": "T-bbs-s6-gh-local-inputs",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/ParticleGHLocal.lean",
+  "scaffold/GXScaffold.lean (one import line added)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.locallyCompactSpace_of_forall_openPartialHomeomorph",
+  "GX.causallyClosedNear_of_chartIso",
+  "GX.staticCausality_causallyClosedNear",
+  "GX.SingularChartStructure.exists_staticChartIso",
+  "GX.SingularChartStructure.locallyCompactSpace_of_isParticleStructure",
+  "GX.SingularChartStructure.metrizableSpace_of_isParticleStructure",
+  "GX.SingularChartStructure.causallyClosedNear_of_isParticleStructure",
+  "GX.SingularChartStructure.locallyCausallyClosed_of_isParticleStructure",
+  "GX.exists_particleGHLocal_instance"
+ ],
+ "status": "closed",
+ "marked": false,
+ "hypotheses": [
+  {
+   "target": "A.IsParticleStructure (kappa = -1), C.toPrecausality = A.precausality",
+   "here": "verbatim",
+   "note": "no T2, countability or Cauchy hypothesis for local compactness or local causal closedness"
+  },
+  {
+   "target": "(1) LocallyCompactSpace M, no T2",
+   "here": "verbatim",
+   "note": "locallyCompactSpace_of_isParticleStructure"
+  },
+  {
+   "target": "(1) MetrizableSpace M with T2Space and SecondCountableTopology",
+   "here": "verbatim",
+   "note": "regular from T2 + local compactness (mathlib instance), then metrizableSpace_of_t3_secondCountable"
+  },
+  {
+   "target": "(2) every x has an open U containing x with closure {z | C.le U z.1 z.2} inter U x U subset {z | C.le U z.1 z.2}",
+   "here": "generalised",
+   "note": "verbatim unfolded LocallyCausallyClosed in locallyCausallyClosed_of_isParticleStructure; causallyClosedNear_of_isParticleStructure gives such U inside every neighbourhood of x"
+  }
+ ],
+ "route": "One factorised chart lemma, exists_staticChartIso: every point of a particle structure at kappa = -1 lies in the source of an OpenPartialHomeomorph into R x X, X a locally compact metric geodesic space (AdSHemi 2 at regular points via exists_isIso_adsCover + ChartIso.trans_isCausalIso with isCausalIso_adsStaticHomeo; SphHemiCone alpha at singular points via IsParticleStructure + vertexStaticChartIso + E0.chartIso_trans), a ChartIso from every Causality of record onto staticCausality X. Local compactness and local causal closedness are read off it through two model-free transfer lemmas. In the static model the closed set is the open vertical diamond {z | d(p2,z2) < eps - |z1 - p1|}, causally convex in R x X by the triangle inequality, so <=_U = <=_top on U x U (le_of_causallyConvexIn), closed by le_top_iff.",
+ "findings": [
+  "No finding about the paper (no printed statement is involved). On the roadmap's route: the causal convexity of the small open diamond needs neither push-up nor E0AbsMax.diamond_eq_of_subset; the triangle inequality on {z | d(p2,z2) < eps - |z1 - p1|} gives it directly from le_top_iff."
+ ],
+ "questions": [],
+ "instances": [
+  "GX.exists_particleGHLocal_instance: the elliptic local model e(e(L)) of cone angle pi at kappa = -1 (exists_elliptic_pi, Delta.isParticleStructure), singular set non-empty (singLine L 0), is locally compact, T2 (t2Space_suspSusp), second countable (secondCountableTopology_geroch_sing), hence metrizable by metrizableSpace_of_isParticleStructure, and adsParticleCausality is locally causally closed in the unfolded form."
+ ],
+ "extra_decls": [
+  "GX.locallyCompactSpace_of_forall_openPartialHomeomorph",
+  "GX.causallyClosedNear_of_chartIso",
+  "GX.staticCausality_causallyClosedNear"
+ ],
+ "kb_proposals": [
+  "Every point of a particle structure at kappa = -1 has a static chart: GX.SingularChartStructure.exists_staticChartIso gives an OpenPartialHomeomorph into R x X (X a locally compact metric geodesic space) that is a ChartIso from every Causality of record onto staticCausality X; read any local property off it instead of splitting regular and singular points again.",
+  "In staticCausality X the open vertical diamond {z | dist p.2 z.2 < z.1 - p.1 + eps and dist p.2 z.2 < p.1 + eps - z.1} is open, lies in ball p eps and is causally convex in the whole space by the triangle inequality alone, so its relation is le_top restricted to it."
+ ],
+ "notes": "Sorry-free, standard axioms, passes lake env lean -DwarningAsError=true, sets no linter option, elaborates after import GX and inside the scaffold root (lake env lean scaffold/GXScaffold.lean clean), causal_import_gate ok. Imports only the strict GX.Lorentz.VertexStaticChart and GX.Lorentz.ConeSliceRegular, so it can graduate to GX/Lorentz/ParticleGHLocal.lean as is. IsCausallyClosedOn and LocallyCausallyClosed are lean-causal scaffold definitions, hence stated unfolded; after T-ett-geroch-engine-strict and the pin bump each statement is the definition by Iff.rfl. Strong causality (global) is not here: T-bbs-s6-cauchy-strongly-causal."
+}
