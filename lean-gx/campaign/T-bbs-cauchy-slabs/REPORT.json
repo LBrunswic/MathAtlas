@@ -1,0 +1,64 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-cauchy-slabs",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/CauchySlabs.lean",
+  "scaffold/GXScaffold.lean (one import line appended: GXScaffold.Lorentz.CauchySlabs)"
+ ],
+ "builds": true,
+ "build_check": "lake build GXScaffold.Lorentz.CauchySlabs ok (only this module rebuilt); lake env lean -DwarningAsError=true on the file ok (no linter option set); elaborated after import GX (no clash) and through the whole scaffold root (lake env lean scaffold/GXScaffold.lean, no output); scripts/causal_import_gate.py ok (DEC-33)",
+ "sorry_count": 0,
+ "axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "labels": [],
+ "decls": [
+  "GX.CauchySlabs.isCompact_Jplus_inter_Jminus",
+  "GX.CauchySlabs.isCompact_Jminus_inter_Jplus",
+  "GX.CauchySlabs.isCompact_slabs",
+  "GX.CauchySlabs.isOpen_Jminus_of_pushUp_of_mem_Zplus",
+  "GX.CauchySlabs.isCompact_slabs_of_pushUp",
+  "GX.CauchySlabs.causalInputs_of_pushUp",
+  "GX.CauchySlabs.staticCausality_fst_lt",
+  "GX.CauchySlabs.staticCausality_nonemptyChronalCones",
+  "GX.CauchySlabs.staticCausality_noPastEndpoint",
+  "GX.CauchySlabs.staticCausality_isCompact_slabs",
+  "GX.CauchySlabs.minkowski_isCompact_slabs",
+  "GX.CauchySlabs.minkowski_isCompact_slabs_slice",
+  "GX.SingularChartStructure.noCorrCausal_of_pushUp"
+ ],
+ "status": "closed",
+ "statement": "In a Causality C on a T2, second countable, locally compact space, globally hyperbolic, Tarentin, causally arc-connected, with a continuous tau strictly increasing along <= between distinct points, NoPastEndpoint and NonemptyChronalCones: for every Cauchy surface T and every x, J+(T) cap J-(x) is compact (given J- of open sets open) and J-(T) cap J+(x) is compact (given J+ of open sets open); isCompact_slabs is the compactness clause of NoCorrCausal verbatim. _of_pushUp: the openness of J-/J+ of open sets replaced by PushUp and Z+ = Z- = M; causalInputs_of_pushUp gives the whole conclusion of (K) for one Causality; noCorrCausal_of_pushUp gives NoCorrCausal P for a class whose members (with D extending B.precausality) carry these hypotheses.",
+ "hypotheses": [
+  {"roadmap": "T2, second countable, locally compact", "here": "carried", "note": "instances"},
+  {"roadmap": "globally hyperbolic, Tarentin, causally arc-connected", "here": "carried", "note": ""},
+  {"roadmap": "continuous tau strictly increasing along <= (distinct ends)", "here": "carried", "note": "forall x y, C.le top x y -> x != y -> tau x < tau y"},
+  {"roadmap": "J- and J+ of open sets open", "here": "carried", "note": "J- for the future slab, J+ for the past slab; each theorem asks only its own; weakened in the _of_pushUp forms to PushUp with Z+ = Z- = M"},
+  {"roadmap": "NoPastEndpoint and NonemptyChronalCones", "here": "carried", "note": "used only for closed J+(T) and J-(T) (sigma_separe_of_nonemptyChronalCones gives both at once); the past slab needs no NoFutureEndpoint"},
+  {"roadmap": "every Cauchy surface T", "here": "carried", "note": "T enters only through IsCauchySurface; no Cauchy surface of record"}
+ ],
+ "route": "As N38 section 2: IsCauchySurface.sigma_separe_of_nonemptyChronalCones (closed J+(T), J-(T)), IsCauchySurface.isAcausal_of_t1_secondCountable, GloballyHyperbolic.isCompact_Jminus_inter_of_isCauchySurface (and its strict past twin isCompact_Jplus_inter_of_isCauchySurface, CBGCompact l.395), CBG.isCompact_Jplus_inter_Jminus_of_isCompact (read on C.dual for the past slab, via dual_tarentin and dual_globallyHyperbolic). The Remarks/SingularRowsDiamond isOpen_Jminus_of_pushUp has no olean at the pin, so its content is re-obtained as LemmaKBare's isOpen_Jplus_of_pushUp on C.dual (isOpen_Jminus_of_pushUp_of_mem_Zplus).",
+ "instances": [
+  "GX.CauchySlabs.staticCausality_isCompact_slabs : for every MetricSpace X with GeodesicSpace X and ProperSpace X, staticCausality X is GloballyHyperbolic, Tarentin, PushUp, and both slabs are compact for every Cauchy surface; every hypothesis of causalInputs_of_pushUp is discharged (tau = Prod.fst, continuous_fst, staticCausality_fst_lt, mem_Zplus/mem_Zminus, staticCausality_noPastEndpoint, staticCausality_nonemptyChronalCones).",
+  "GX.CauchySlabs.minkowski_isCompact_slabs : the same for Minkowski space staticCausality (EuclideanSpace R (Fin 2)), every Cauchy surface.",
+  "GX.CauchySlabs.minkowski_isCompact_slabs_slice : the slice {t = 0} is a Cauchy surface of it (staticCausality.isCauchySurface_slice 0) and its future slabs are compact, so the clause is not vacuous.",
+  "noCorrCausal_of_pushUp's hypothesis on members is, per Causality, exactly the hypothesis list of causalInputs_of_pushUp, instanced by staticCausality_isCompact_slabs; no kappa = -1 member of a class is exhibited here (that is T-bbs-ads-static-domain-member / T-bbs-s6-cbg-causal-inputs)."
+ ],
+ "findings": [
+  "N38 section 2's claim is confirmed as compiled: the compactness clause of NoCorrCausal holds for every Cauchy surface under the named hypotheses, model-free; no Cauchy surface of record is needed. Under push-up with Z+ = Z- = M the openness of J-/J+ of open sets is derived, so (K)'s conclusion follows from GH, Tarentin, push-up, Z+- = M, causal arc-connectedness, a time function, NoPastEndpoint and NonemptyChronalCones on a T2 second countable locally compact space (causalInputs_of_pushUp, noCorrCausal_of_pushUp).",
+  "The roadmap title names the new file lean-gx/GX/Lorentz/CauchySlabs.lean; the dispatch names scaffold/GXScaffold/Lorentz/CauchySlabs.lean. The dispatch was followed; the module graduates to GX.Lorentz.CauchySlabs."
+ ],
+ "questions": [
+  "None on the mathematics. Reading taken for 'tau strictly increasing along <= (distinct ends)': forall x y, C.le top x y -> x != y -> tau x < tau y, the form of the strict lean-causal lemmas."
+ ],
+ "extra_decls": [
+  "GX.CauchySlabs.isOpen_Jminus_of_pushUp_of_mem_Zplus",
+  "GX.CauchySlabs.staticCausality_fst_lt",
+  "GX.CauchySlabs.staticCausality_nonemptyChronalCones",
+  "GX.CauchySlabs.staticCausality_noPastEndpoint"
+ ],
+ "kb_proposals": [
+  "Causal.Remarks.SingularRowsDiamond has no olean at lean-gx's pin; its isOpen_Jminus_of_pushUp is isOpen_Jplus_of_pushUp (Causal/LemmaKBare) applied to C.dual with dual_pushUp.2 and the Opens ⟨W, hW⟩, since C.dual.Zminus = C.Zplus and C.dual.Jplus = C.Jminus definitionally.",
+  "The past slab J-(T) cap J+(x) is CBG.isCompact_Jplus_inter_Jminus_of_isCompact read on C.dual with closedness from the same sigma_separe_of_nonemptyChronalCones call; no NoFutureEndpoint or dual sigma_separe is needed.",
+  "For the static instance, tau = Prod.fst is strictly increasing along <= between distinct points by staticCausality.le_top_iff and staticLe.eq_of_fst_eq; NonemptyChronalCones is witnessed by (t +- 1, x) through mem_Iplus_top / mem_Iminus_top and simp."
+ ],
+ "notes": "One new file, sorry-free, standard axioms. Imports GX.Lorentz.NoCorresponding (strict) and lean-causal modules directly (Causal.CurvesExtendSecondCountable, Causal.CauchySeparation, Causal.Flat.CBGCompact, Causal.Flat.CBG, Causal.LemmaKBare, Causal.PushUp, Causal.Model.StaticCauchy), allowed under GX/Lorentz by DEC-33; the gate passes. Nothing is marked (no ledger label). The import line was appended after GXScaffold.BBS.InteractionClauseOpen in scaffold/GXScaffold.lean."
+}
