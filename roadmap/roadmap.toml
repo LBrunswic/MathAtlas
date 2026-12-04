@@ -6486,13 +6486,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-ads-cover-causality", "T-bbs-s6-cauchy-defs"]
-evidence = "Added 2026-12-04 (planner, fourteenth BBS plan; papers/bbs/NOTES-3+1.md N21 § 2) [r]. The local half of AUDIT-1's route (lean-gx/campaign/T-bbs-s6-coincide/AUDIT-1.json, finding 1, step (i) « C1 space-like in every chart » and step (ii) acausality « through adsSphDist_le_of_isCausalCurve »). Statements: adsCoverStructure.IsSpacelikeSurface {z | z.angle = 0} and adsCoverStructure.IsAcausal of it. Template: GX.sheetStructure_isSpacelikeSurface_slice (CauchySurface.lean § 5). Acausal: along a causal curve of record (adsCoverStructure_isCurve_iff) with both ends at θ = 0, GX.adsSphDist_le_of_isCausalCurve (AdSCoverFutures.lean l.393) and monotone θ force a constant curve. Edgeless: the angle crosses 0 along a curve from I⁻_U(x) to I⁺_U(x) (strict monotonicity of θ along time-like curves). C¹: a chart of the maximal atlas is locally g • adsCover (maximalAtlas_adsCover), y ↦ adsCover (mk 0 y) is C¹ with differential of positive kMetric (−1)-norm (|v|² − ⟨y, v⟩²/(1 + |y|²) in the coordinates N21 § 2 guesses; to be checked against GX.kCircleHomeo), and G₋₁ preserves kMetric. All dependencies are done and the target is specified; kept planned only because this plan readies three lean-gx targets (MAX_PER_PACKAGE = 3), the next plan may ready it as is. Independent of T-bbs-ads-domain-cauchy. Made ready 2026-12-04 (planner, fifteenth BBS plan; papers/bbs/NOTES-3+1.md N22 § 1) [r], the route re-checked against the strict names. Coordinates: kCircleHomeo (AdSCover.lean l.221–228) is (adsRad y · Re u, adsRad y · Im u, y), so π(mk 0 y) = (r, 0, y), r = adsRad y = √(1 + |y|²), and its differential in y is v ↦ (⟨y, v⟩/r, 0, v), of kMetric (−1) (KappaModel.lean l.133: v.1²/κ + minkQ v.2) equal to |v|² − ⟨y, v⟩²/r² > 0 for v ≠ 0, the form N21 § 2 guessed; kGroup preserves kMetric on vectors kPolar-orthogonal to the base point (KappaModel.lean l.264–268), which the differential is (tangent to the quadric). IsSpacelikeC1 (Achronal.lean l.278–287) asks f with f '' D = e(T ∩ V) in every chart of A.atlas, which is the maximal atlas (adsCoverStructure, AdSCoverCausality.lean l.76): f = g • (π ∘ mk 0) on a ball, by maximalAtlas_adsCover. Acausal (IsAchronalFor with IsNontrivialOn, Achronal.lean l.121–126): for a causal curve with θ = 0 at both ends, monotoneOn_angle_sub_adsSphDist (AdSCoverFutures.lean l.351) with base points γ 0 and γ s gives d(Y_{γ0}, Y_{γs}) ≤ θ_s ≤ 0, so γ s = γ 0 (AdSHemi.adsSphDist_eq_zero_iff, AdSCover.ext_iff', as in adsParticleCausality_adsCover_isCausal). Edgeless: γ 0 ∈ pastFor, γ 1 ∈ futFor give θ < 0 and θ > 0 at the ends (angle_lt_of_isCausalCurve_klt, AdSCoverCausality.lean l.181, through adsCoverStructure_isCurve_iff), then the intermediate value theorem. Closed: preimage of {0} by the continuous angle. Independent of T-bbs-s6-restrict-cauchy (disjoint files)."
+evidence = "Closed 2026-12-04 (c66f3803), audit clean: every slice θ = c of ũAdS₃ is a closed, edgeless, acausal space-like surface, C¹ space-like in every chart of the maximal atlas (GX/BBS/AdSSlice.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "c66f3803"
 
 [[target]]
 id = "T-bbs-ads-cauchy-record"
@@ -6517,13 +6518,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-s6-restrict", "T-bbs-s6-cauchy-defs", "T-bbs-s6-cauchy-embedding"]
-evidence = "Added 2026-12-04 (planner, fifteenth BBS plan; papers/bbs/NOTES-3+1.md N22 § 2) [r]. A factorisation: slabStructure_isCauchySurfaceFor_slice (RestrictOpen.lean l.374–429) proves the slab case with nothing slab-specific except its inputs (the sheet's space-like, acausal slice; isLocTrans_kle_zero / _klt_zero; isCauchySurfaceOn_timeSlab), and T-bbs-ads-cauchy-record needs the same at κ = −1, T-bbs-ads-cauchy-embedding on an open of a restriction. Route, each step a strict name: ψ := U.openPartialHomeomorphSubtypeCoe, A.isIso_restrictOpens_incl U (RestrictOpen.lean l.127) and its symm; IsIso.isSpacelikeSurface_image (CauchyEmbedding.lean l.445; closedness of val ⁻¹' S from IsClosed S, the first clause of IsSpacelikeSurface); IsIso.isAchronalFor_image (CauchyEmbedding.lean l.309) with isKInvariant_kle κ; the relational clauses IsAcausal.isAcausal_precausality / isAchronal_precausality (CauchySurface.lean l.192, l.206) with (A.restrictOpens U).sing = ∅; toPrecausality_restrict_toSubtype (RestrictOpen.lean l.220); the Cauchy clause by IsEMorphism.isCauchySurface_iff of isIsometricEmbedding_restrictOpens.isEMorphism, the image opens equal to U (as in l.414–422). Transport: lean-causal's IsEMorphismOn.isCauchySurfaceOn_image_iff (Causal/CauchyExtension.lean l.343 at the pin 51cbb00; the form of the hub's isCauchySurfaceOn_iff_restrict_toSubtype, Causal/ErsEtaleMghd.lean l.148, which is not at the pin), applied to the same IsEMorphism with V := W. Instances: the slab (κ = 0) recovered; the transport at W the sub-slab |t| < 1/2 of the slab (Causal.Flat.isCauchySurfaceOn_timeSlab at (−1/2, 1/2)). No paper label; it serves bbsdef:space_like_surface_cauchy_surface instances. Independent of T-bbs-ads-slice-spacelike (disjoint files)."
+evidence = "Closed 2026-12-04 (989facf1), audit clean: isCauchySurfaceFor_restrictOpens (A.sing ∩ U = ∅, S acausal in U), every κ; transport of IsCauchySurfaceOn along every open W (Subtype.val an IsEMorphism); slab re-derived, sub-slab instance (GX/BBS/RestrictCauchy.lean)."
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "989facf1"
 
 [[target]]
 id = "T-bbs-ads-cauchy-embedding"

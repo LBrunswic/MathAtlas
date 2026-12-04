@@ -1817,3 +1817,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling needed; curation: an image-cauchy note re-pointed
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-ads-slice-spacelike, T-bbs-s6-restrict-cauchy
+
+## 2026-12-04 13:30 · wave of 2 · T-bbs-s6-restrict-cauchy, T-bbs-ads-slice-spacelike
+- T-bbs-s6-restrict-cauchy: a Cauchy surface of an open set with no singular point is one of record of the restriction, every κ (more general than planned); transport along every open W; audit clean
+- T-bbs-ads-slice-spacelike: every slice θ = c of ũAdS₃ is a space-like, acausal surface; audit clean
+- lean-gx: 174 strict files
+- bookkeeping: a zsh quoting slip made the first ledger commit (27c8121d) precede the two Lean commits; the ledgers were rebuilt after them (11c91674); nothing was pushed in between
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 989facf1 c66f3803 11c91674 (ledgers)
+- wall time: 12:48–13:30; agents in parallel: 2
+- next: T-bbs-ads-cauchy-record (its dependencies now done) needs the planner to move it to ready, then T-bbs-ads-cauchy-embedding
