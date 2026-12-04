@@ -6358,13 +6358,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 11
 depends = ["T-bbs-s6-bordgh", "T-bbs-s6-pushup-regular", "T-bbs-s6-pushoff-local", "T-bbs-s6-timelike-causality", "T-bbs-s6-line-time"]
-evidence = "Added 2026-12-04 (planner, twelfth BBS plan; papers/bbs/NOTES-3+1.md N19 § 1). T-bbs-s6-bordgh carries D.LocallyPushUp as a hypothesis; N18 § 3 asks for « The push-up for the § 6 class (from `pushOff` and the stable class), or a counterexample at a singular line ». Route [r]: lean-causal reduces push-up to local push-up on a cover (ArcConnected.lt_of_lt_of_le_of_cover) and to chart isomorphisms (GX.BTZ.LocalModel.pushUpOn_of_chartIso, a template: 𝔼₀ got PushUp this way, e0_pushUp); regular points: a chart onto a convex piece of X_{−1}, where push-up is the strict-cone property of KLt against KLe (the κ-model order); line points: in e(𝔢(L)), L time-like, x ≪ y ≤ z with y on the line, through PushOffLocal's graph chart (klt_pushGr) and TimelikeCausality's lt_right_mem_nhds_of_line. Not ready: neither the regular-chart nor the line step is stated, and whether the regular step holds for the chain Causality in non-convex chart pieces is the first question. Planned after T-bbs-s6-bordgh, which fixes the form of the hypothesis. Re-scoped 2026-12-04 (planner, thirteenth BBS plan; papers/bbs/NOTES-3+1.md N20 § 2–3) [r]: split. The regular points go to T-bbs-ads-cover-static (ready: ũAdS₃ is lean-causal's static spacetime over the gnomonic hemisphere, so it has PushUp) and then T-bbs-s6-pushup-regular (planned: the regular charts lifted to ũAdS₃). This target keeps the singular points. Still planned, because no route is written. What is missing, exactly: (i) the local causal future of a line point, the KLe twin of GX.SingularChartStructure.futIn_ball_eq_all, which covers KLt only (the closed cone over the closure of ℍ⁺ together with the line ray); (ii) J⁺_V(w) ⊆ I⁺_V(w′) for w′ below w on the time-like line, through the centring translations of TimelikeCausality; (iii) the step from these cones, which concern balls at one point, to PushUpOn W, which asks x ≪_U y ≤_U z ⇒ x ≪_U z for every open U ⊆ W and for chains running along or across the line. lean-causal's routes are pushUpOn_of_chartIso (it needs a model with PushUp, and e(𝔢(L)) has none stated) and pushUpOn_of_causallyPlainOn_of_absolutelyMinimalOn (it needs CausallyPlainOn W, a statement over every open U ⊆ W and every set). The first question for this target is which of the two to prove in the vertex model. Refined 2026-12-04 (planner, twenty-ninth BBS plan; papers/bbs/NOTES-3+1.md N36 § 5) [r]: the first question (which of lean-causal's two routes) is answered by the chart route, with the static cone ℝ × H_α as the model that has push-up (lean-causal Causal/Static.lean l.788: « theorem pushUp : (staticCausality X).PushUp := by », every geodesic X) and the static chart of T-bbs-s6-line-time as the chart (pushUpOn_of_chartIso). Global push-up of a member of DEC-279's class (with GX/BBS/PushUpRegular.lean's pushUpOn_regOpens and pushUp_of_locallyPushUp) is an input of the Thm 3.13 interface (T-bbs-s6-cbg-causal-inputs). Still planned, now on T-bbs-s6-line-time. Re-scoped 2026-12-04 (planner, thirty-third BBS plan; papers/bbs/NOTES-3+1.md N40 § 1) [r]: widened to Tarentin, and ready. The static chart at the vertex is a ChartIso outright (GX/Lorentz/VertexStaticChart.lean l.60 vertexStaticChartIso, T-bbs-s6-line-time done ba0541f2), and GX/Lorentz/ConeSliceLine.lean l.196 composes it with the particle chart: « have hΦ := E0.chartIso_trans hφD (he D rfl) ». Push-up crosses a ChartIso (GX/BTZ/LocalModel.lean l.430–432: « theorem pushUpOn_of_chartIso […] (h : Causal.ChartIso C D e) (hD : D.PushUp) : C.PushUpOn (Causal.chartSource e) ») and the static model has it (lean-causal Causal/Static.lean l.788: « theorem pushUp : (staticCausality X).PushUp »). Tarentin is local (≤_W ⊆ ≤_M, so the interior of J_W(p, q) lies in that of J_M(p, q)) and crosses a ChartIso on opens inside its source, as tarentinOn_of_isCausalIso does for a global causal isomorphism. With it, IsParticleStructure.causalInputs_of_levin (GX/Lorentz/CauchySlabsLevin.lean) needs GH only."
+evidence = "GX/Lorentz/ParticleCausalLocal.lean: Tarentin and push-up for every Causality of record of a particle structure; (K) reduces to GH; audit clean"
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "02f638ff"
 
 [[target]]
 id = "T-bbs-s6-line-time"
@@ -7560,13 +7561,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 11
 depends = ["T-bbs-s6-germ-ext-line", "T-bbs-s6-line-time", "T-bbs-ads-static-domain-member"]
-evidence = "Added 2026-12-04 (planner, thirty-third BBS plan; papers/bbs/NOTES-3+1.md N40 § 2) [r]. GX/BBS/ExtensionSeq.lean l.150–152: « def causalExtensionTargets […] fun N _ B D => extensionTargets N B D ∧ D.IsCausal », and GX/BBS/ExtensionOrder.lean l.165–167: « fun N _ B _ => T2Space N ∧ SecondCountableTopology N ∧ B.IsParticleStructure »: no Cauchy surface. GX/Lorentz/NoCorresponding.lean l.217–220: « def NoCorrCausal : Prop := ∀ […] P N B D → D.toPrecausality = B.precausality → D.GloballyHyperbolic ∧ D.Tarentin ∧ D.PushUp ∧ […] ». GX/Lorentz/GermExtLine.lean l.490: « (hK : NoCorrCausal causalExtensionTargets.{u}) ». ũAdS₃ is a member (GX/BBS/ClosureAchronal.lean l.175 adsCoverStructure_isParticleStructure, GX/Lorentz/AdSStaticDomains.lean l.223 adsCoverCausality_isCausal, GX/BBS/AdSCover.lean l.165 T2Space) and its diamonds are those of staticCausality (AdSHemi 2) (lean-causal Causal/Static.lean l.681: « theorem le_top_iff : (staticCausality X).le ⊤ p q ↔ dist p.2 q.2 ≤ q.1 - p.1 »), the open hemisphere: not GH. So (K) over DEC-279's class is false and the extension2 theorems over it are vacuous as stated; N36 § 6's « DEC-279's class carries a Cauchy surface of record » is a slip (the extension carries it, ExtensionFor.isCauchy). Thm 3.13 and NoCorrInterface.of_line apply (K) only to targets of extensions, which carry a Cauchy surface of record. A factorisation, not a reading: DEC-279's class and bbsprop:extension2's statement are unchanged; only the interface's quantifier is restricted. Ready: every lemma it uses is strict."
+evidence = "GX/Lorentz/CauchyClass.lean: (K) refuted on DEC-279's class (ũAdS₃); the Cauchy class (DEC-286); extension2 from (K) on it; audit minor (fixed)"
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "8a050296"
 
 [[target]]
 id = "T-bbs-s6-gh-local-inputs"
@@ -7575,13 +7577,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "ready"
+status = "done"
 owner = "closer"
 priority = 12
 depends = ["T-bbs-s6-line-time", "T-bbs-ads-static-domain-causal"]
-evidence = "Added 2026-12-04 (planner, thirty-third BBS plan; papers/bbs/NOTES-3+1.md N40 § 3) [r]. lean-causal/scaffold/CausalScaffold/GerochEquiv.lean l.587: « variable [SecondCountableTopology M] [LocallyCompactSpace M] [MetrizableSpace M] »; l.695–697: « theorem globallyHyperbolic_of_isCauchySurface_of_isOpen (hC : C.CausallyArcConnected) (hSC : C.StronglyCausal) (hL : C.LocallyCausallyClosed) »; l.116–117: « def LocallyCausallyClosed : Prop := ∀ p : M, ∃ U : Opens M, p ∈ U ∧ C.IsCausallyClosedOn U ». Of the engine's inputs for a member of the Cauchy class, causal arc-connectedness, J^∓ of opens open (GX/Lorentz/CauchySlabs.lean l.123, with push-up) and J^±(S) closed (sigma_separe_of_nonemptyChronalCones) are in the library; local compactness, metrizability and local causal closedness are local and are this target; strong causality is not local (T-bbs-s6-cauchy-strongly-causal). Independent of T-bbs-s6-pushup and T-bbs-s6-k-cauchy-class (it may inline the composite chart). Ready: every lemma it uses is strict."
+evidence = "GX/Lorentz/ParticleGHLocal.lean: local compactness, metrizability, local causal closedness; audit minor (duplicated static-chart lemma, no AdSHemi instance: cleanup)"
 added = "2026-12-04"
 proposed_by = "roadmap-planner"
+commit = "c7c55983"
 
 [[target]]
 id = "T-bbs-s6-cauchy-strongly-causal"

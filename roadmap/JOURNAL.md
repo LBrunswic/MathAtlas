@@ -2163,3 +2163,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - curation: extension2's blocker rewritten accordingly
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-pushup, T-bbs-s6-k-cauchy-class, T-bbs-s6-gh-local-inputs
+
+## 2026-12-05 07:10 · wave of 3 · T-bbs-s6-pushup, T-bbs-s6-gh-local-inputs, T-bbs-s6-k-cauchy-class
+- T-bbs-s6-pushup: Tarentin and push-up for every Causality of record of a particle structure at κ = −1 (local, through the static charts); (K) reduces to global hyperbolicity on T2 second countable members; audit clean
+- T-bbs-s6-gh-local-inputs: local compactness, metrizability, local causal closedness (the Geroch engine's local inputs, unfolded verbatim); audit minor (a static-chart lemma duplicated with ParticleCausalLocal, and no global LocallyCompactSpace instance for AdSHemi 2: left for a cleanup target)
+- T-bbs-s6-k-cauchy-class: (K) refuted on DEC-279's class (ũAdS₃, universe 0); cauchyExtensionTargets (DEC-286) with the transfer of extensions and maximality; bbsprop:extension2 for DEC-279's class from (K) on the Cauchy class alone; audit minor (docstrings fixed by the master); the not_ declarations refute a library interface and are not curated under any label
+- bbsprop:extension2 now rests on global hyperbolicity of the Cauchy class's members: strong causality (no route) and lean-causal's Geroch engine (scaffold; T-ett-geroch-engine-strict awaits the author)
+- lean-gx: 236 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 02f638ff c7c55983 8a050296 159ed3c7 (ledgers last)
+- wall time: 06:15–07:10; agents in parallel: 3
+- next: the planner (strong causality of a Cauchy-class member, T-bbs-s6-cauchy-strongly-causal, owner planner)
