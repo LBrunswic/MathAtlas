@@ -11,7 +11,7 @@ Target `T-bbs-s6-germ-ext-regular` (`roadmap/roadmap.toml`, kind `research`; rou
 its own: nothing is marked. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) stays open: this file
 is the regular case of the step « it is an open subset, hence φ extends » of its Hausdorffness
 argument (l.2716–2718), in the route of record of DEC-283 (Sbierski's Thm 3.13). Line points are
-T-bbs-s6-germ-ext-line. This file lives under `scaffold/GX/Lorentz`, so it imports
+T-bbs-s6-germ-ext-line. This file lives under `GX/Lorentz`, so it imports
 lean-causal's `Causal.CBG.FromModel` directly (DEC-33), for the model-free germ lemmas
 `germ_exists_piece`, `germ_tendsto_of_corresponds`, `germ_exists_open_subset_connectedComponentIn`.
 
