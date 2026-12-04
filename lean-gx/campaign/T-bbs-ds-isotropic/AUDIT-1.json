@@ -1,0 +1,57 @@
+{
+  "target": "T-bbs-ds-isotropic",
+  "auditor_round": 1,
+  "verdict": "major",
+  "labels": [
+    {
+      "label": "BBS:l2026:isotropic-line-fields (pseudo-label, no ledger label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Vector level: Causal.Flat.lorentz 2 is SO0(1,2): it preserves minkQ, maps the future cone into itself and has det 1 (lean-causal Causal/Flat/Form.lean l.132). minkQ = -t^2 + |x|^2, so dS2 = {minkQ > 0} and vol3 is det in the basis (e_t, e_x, e_y). isIsoNull_iff and isoDir_ray_ne give exactly two distinct open rays. vol3_ne_zero_of_isIsoNull and vol3_pos_iff_of_isIsoNull hold for an arbitrary future time-like u. isIsoNull_and_pos_iff identifies the eps-ray. isIsoNull_lorentz_iff and isoDir_lorentz show that SO0(1,2) preserves the rays and their labels, through vol3_lorentz (det = 1). minkQ_add_smul_of_isIsoNull is the leaf clause. All of these are honest.\n\nLine fields: continuousOn_isoField (on dS2), isoField_smul (for every A in SO0(1,2)), isoField_ne (at every point of dS2) and isoField_mem_bdPlus are as claimed; off closedDS the field takes a disclosed junk value. isoLeaf_disjoint_or_eq together with mem_isoLeaf_self and isoLeaf_subset_deSitter is a partition of dS2, and mem_isoLeaf_iff identifies the leaves as the fibres of isoField. The leaves are not single points or all of dS2: isoField restricted to dS2 is iota_{-eps}, which iotaChart makes a trivial bundle with fibre [-1,1].\n\nSingular HS-surface: regDeSitter is chart-independent. mem_regDeSitter_iff quantifies over every chart and also yields that x is not singular, through support_eq. isOpen_regDeSitter is proved. exists_isoPlaque_inter_eq is a genuine compatibility statement. It holds for any two charts e, e' of the atlas and gives an open O, containing x and contained in regDeSitter, on which isoPlaque eps e y ∩ O = isoPlaque eps e' y ∩ O for every y in O. The proof goes through the chart change g in SO0(1,2) and smul_isoLeaf, and it is trivial only when e = e'. One nuance: a 'plaque' here is the whole preimage of the HS2 leaf in e.source, not its connected component through x. Both sides use the same definition, so the agreement is real, but these 'plaques' can be disconnected. exists_isoField_chart_change is correct.\n\nBridge: coe_isoField_eq_iota (isoField eps = iota (-eps) on closedDS) and isoLeaf_eq_leafOver both hold. Since iotaL = iota 1 and iotaR = iota (-1) (PhotonCircles l.843-846), isoField 1 = iota_R, as the docstring says.\n\nLabelling: the paper (l.2026-2031) does not say which foliation is F1 and which is F2. PhotonCircles SCOPE (e) already records that left and right are a convention. The convention here (eps = sign det(sigma, n, u)) is the one the target title prescribes. It is therefore a free notational choice under DEC-213, not a reading of the paper; see the minor finding on the inverted convention.\n\nHypotheses: a 'de Sitter region T of a closed, positive, causal Sigma' is generalised to the regular de Sitter part of an arbitrary SingularHSStructure. That is a weakening, disclosed in the checklist. The file is not marked (no **`...`** occurs anywhere in it), which is correct, because the global foliation of Reg(T) is not assembled (SCOPE (b))."
+    }
+  ],
+  "build": {
+    "ok": false,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "The module builds on its own. `lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSIsotropic.lean` exits 0 and the file sets no option. `taskset -c 0-11 lake build GXScaffold.BBS.HSIsotropic` succeeds. sorry count: 0; the only grep hit is the docstring's '0 `sorry`'. #print axioms gives [propext, Classical.choice, Quot.sound] for all 33 REPORT decls and the 3 instances. DEC-33: scripts/causal_import_gate.py reports ok. No helper is named not_. BUT the scaffold root no longer elaborates: `lake env lean scaffold/GXScaffold.lean` fails with 'import GXScaffold.BBS.HSIsotropic failed, environment already contains GX.vol3_smul_mid from GX.BBS.HSAntipodal'. The same failure occurs with any file that imports both GX.BBS.HSAntipodal and this module, which includes GX.lean after graduation."
+  },
+  "instances_probed": [
+    "regDeSitter_ofHSSurface_hs2_nonempty: the regular de Sitter part of HS2 is nonempty (via HS.piece_nonempty), so the hypotheses of exists_isoPlaque_inter_eq and exists_isoField_chart_change are satisfiable, with A = ofHSSurface (HS 2) and e = e' = refl.",
+    "isIsoNull_instance: IsIsoNull (0,1,0) (1,0,1).",
+    "Every hypothesis of the form eps^2 = 1 is met by one_pow 2 and neg_one_sq.",
+    "The probe files were written under campaign/T-bbs-ds-isotropic/ and deleted."
+  ],
+  "findings": [
+    {
+      "severity": "major",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSIsotropic.lean:118",
+      "what": "Name clash. `GX.vol3_smul_mid` already exists in the strict GX.BBS.HSAntipodal (l.1149, namespace GX, argument order (u v w) (c)), and GX.lean imports that module. The clash is invisible to `lake build GXScaffold.BBS.HSIsotropic`, because that module does not import HSAntipodal. It shows as soon as both are in one environment. Today the scaffold root scaffold/GXScaffold.lean fails to elaborate ('environment already contains GX.vol3_smul_mid'). After the move to GX/BBS/HSIsotropic.lean, GX.lean would fail too. The REPORT's 'Ready to graduate' and the dispatch's 'grep GX/ and scaffold/ for the name' requirement are both contradicted. A full sweep of the file's 63 declaration names against `import GX` found no other clash.",
+      "fix": "Delete the local lemma and import GX.BBS.HSAntipodal to use its `vol3_smul_mid u v w c` (argument order differs: adjust the 4 call sites), or rename the local lemma, e.g. `vol3_smul_mid'` / `isoVol3_smul_mid`. Then re-check `lake env lean scaffold/GXScaffold.lean`, and `import GX` together with the module."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSIsotropic.lean:56-58, 370-373",
+      "what": "eps means opposite things in two strict GX modules. In HSIsotropic, isoField 1 = iota_R. In PhotonCircles, iota 1 = iota_L. Both are free notational choices, since the paper names neither F1/F2 nor left/right, and the docstring discloses the inversion. Still, a later closer combining both APIs can silently swap the foliations.",
+      "fix": "Record the convention as a DEC-213 notational row, or align it with PhotonCircles (label by sign vol3 sigma u n). In either case, put the dictionary eps <-> L/R in the kb entry the REPORT proposes."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-ds-isotropic/REPORT.json research_claims[0].status",
+      "what": "The status is 'closed', but the target asks for 'two chart-independent partitions of the regular de Sitter part into plaques'. What is proved is a partition of each chart's de Sitter part, plus local agreement between charts. The global partition of regDeSitter, i.e. the foliation as an equivalence relation on M, is not assembled. This is disclosed (SCOPE (b), checklist ⚠). Also, a 'plaque' is the whole preimage of the leaf in e.source, not a connected component.",
+      "fix": "Mark the status 'partial', or state in the REPORT that the global foliation is deferred, so the graduation step does not count l.2027's 'defining two oriented foliations' as done."
+    }
+  ],
+  "scope": {
+    "ok": true,
+    "notes": "git status shows the target's own changes only in the dispatched files: scaffold/GXScaffold/BBS/HSIsotropic.lean (new), one import line in scaffold/GXScaffold.lean (the AdSBTZTopology and ExtensionOrder lines are the concurrent closers'), and campaign/T-bbs-ds-isotropic/. The other modified files (restatements registers, roadmap.toml, GX scaffold of other targets) were already modified before this audit and belong to other loops."
+  },
+  "pseudo_label": {
+    "ok": true,
+    "notes": "BBS:l2026:isotropic-line-fields does not occur in papers/bbs/ledger/ledger.json, which contains no 'BBS:'-prefixed label key. In the docstring it is written in single backticks followed by '**not marked**'. The ledger's mark regex tools/ledger.py docstring_label_re (\\*\\*`(prefix:...)`\\*\\*) needs **` immediately before the label, so it matches nothing in this file (checked: no **`...`** occurrence at all). It will not be read as a mark."
+  },
+  "docstring_contract": {
+    "ok": true,
+    "notes": "The docstring has a title, the quoted paper block (l.2026-2027), the Hypothesis checklist, SCOPE (disclosed) with (a)-(c), and the Provenance line, and it carries no mark. The SCOPE claims checked true: PhotonCircles labels by vol3 sigma u n, the instances exist, and Poincare-Hopf is not used."
+  }
+}

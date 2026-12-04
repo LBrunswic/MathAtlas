@@ -1,0 +1,45 @@
+{
+  "target": "T-bbs-ds-isotropic",
+  "auditor_round": 2,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "BBS:l2026:isotropic-line-fields (pseudo-label, no ledger label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "This round re-checks only what changed since AUDIT-1. The faithfulness analysis of AUDIT-1 stands. The file still has 63 declarations, the count AUDIT-1 swept. The only renamed declaration is GX.vol3_smul_mid -> GX.vol3_smul_mid_iso (l.119), with the same statement `vol3 a (k • b) c = k * vol3 a b c`. Its 8 call sites (l.238-281) use the new name. The module docstring carries no mark. Four declaration docstrings (l.232, 371, 404, 559) contain **`...`** spans, but none of them has a `<prefix>:` label, so tools/ledger.py docstring_label_re (\\*\\*`((?:prefixes):...)`\\*\\*) cannot read them as marks. REPORT research_claims[0].status is now 'partial' with marked=false and a partial_reason: the global foliation of A.regDeSitter, as an equivalence relation on M, is deferred. That closes AUDIT-1's minor finding 2. SCOPE (a) now states the dictionary in full: eps is the sign of vol3 sigma n u, the opposite of PhotonCircles' vol3 sigma u n, so isoField 1 = iota_R and isoField (-1) = iota_L. It calls this a free labelling choice under DEC-213. The REPORT's questions[0] and kb_proposals[0] repeat the dictionary. That closes AUDIT-1's minor finding 1, through the disclosure-and-kb branch of its fix."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "No `lake build` was running (pgrep was empty). The olean (14:30:33) was older than the source (14:34:58). `taskset -c 0-11 lake build GXScaffold.BBS.HSIsotropic` exited 0, and the new olean is dated 14:35:41. Afterwards `lake env lean scaffold/GXScaffold.lean` exited 0 with no clash; it imports this module together with the concurrent AdSBTZTopology and ExtensionOrder. `lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSIsotropic.lean` exited 0, and the file sets no option. sorry: 0; the one grep hit is the docstring's '0 `sorry`'. A probe at campaign/T-bbs-ds-isotropic/Probe2.lean (deleted afterwards) did `import GX`, `import GXScaffold` and `import GXScaffold.BBS.HSIsotropic`. It elaborated with no environment clash, and `#check` showed GX.vol3_smul_mid (HSAntipodal, (u v w) (c)) next to GX.vol3_smul_mid_iso. Since the probe imports all of GX, any name in the module that collides with GX would have failed the import. #print axioms gives [propext, Classical.choice, Quot.sound] for each of 16 declarations: isIsoNull_iff, isoDir_ray_ne, isIsoNull_and_pos_iff, isoDir_lorentz, continuousOn_isoField, isoField_smul, isoField_ne, coe_isoField_eq_iota, isoLeaf_disjoint_or_eq, isoLeaf_eq_leafOver, SingularHSStructure.{mem_regDeSitter_iff, isOpen_regDeSitter, exists_isoPlaque_inter_eq, exists_isoField_chart_change, regDeSitter_ofHSSurface_hs2_nonempty}, and vol3_smul_mid_iso."
+  },
+  "findings": [],
+  "resolved": [
+    {
+      "from": "AUDIT-1 major",
+      "what": "The GX.vol3_smul_mid clash with GX.BBS.HSAntipodal",
+      "status": "resolved: the lemma is renamed vol3_smul_mid_iso; the scaffold root elaborates on a fresh olean, and GX + GXScaffold + the module import together"
+    },
+    {
+      "from": "AUDIT-1 minor",
+      "what": "The eps labelling is opposite to PhotonCircles",
+      "status": "resolved: SCOPE (a) states the eps <-> L/R dictionary and DEC-213, and it is repeated in REPORT questions[0] and kb_proposals[0]"
+    },
+    {
+      "from": "AUDIT-1 minor",
+      "what": "The REPORT status was 'closed'",
+      "status": "resolved: status 'partial', with a partial_reason"
+    }
+  ],
+  "scope": {
+    "ok": true,
+    "notes": "`git status --short` in lean-gx shows only scaffold/GXScaffold.lean (the import lines: this target's HSIsotropic line plus the concurrent closers' two lines), the three untracked scaffold modules and campaign directories of this wave, and nothing under GX/ (`git diff --stat -- GX` is empty). The hub-level modified files (restatements registers, roadmap.toml) predate this round and belong to other loops. Limitation: HSIsotropic.lean is untracked, so there is no git diff against the AUDIT-1 version. 'Only the rename changed' rests on the unchanged declaration count (63), the one-line shift of the lemma (l.118 -> l.119, consistent with the longer SCOPE (a)), and the unchanged statements of the 16 probed declarations, which match AUDIT-1's reading. The kernel checks the proofs in any case."
+  },
+  "docstring_contract": {
+    "ok": true,
+    "notes": "Title, quoted paper block (l.2026-2027), main declarations, hypothesis checklist (two ⚠ rows, which match the partial status), SCOPE (disclosed) (a)-(c), and Provenance are all present, with no mark. SCOPE (a) is true: GX.coe_isoField_eq_iota states isoField eps = iota (-eps), and iota 1 = iota_L in PhotonCircles."
+  }
+}

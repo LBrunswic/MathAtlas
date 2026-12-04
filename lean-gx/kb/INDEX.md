@@ -540,3 +540,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0535](entries/0535-gx-singularchartstructure-notmem-sing-of.md) | pattern | GX.SingularChartStructure.notMem_sing_of_mem_source already exists for κ-structures; the ( |
 | [0536](entries/0536-a-local-model-phi-at-a-singular-line-poi.md) | pattern | A local model phi at a singular-line point has U_eps = phi.source ∩ phi^-1{r < eps} open,  |
 | [0537](entries/0537-every-per-type-clause-of-bbsprop-classis.md) | pattern | Every per-type clause of bbsprop:classising follows from the two counts alone (isConnected |
+| [0538](entries/0538-to-build-a-homeomorphism-from-an-orbit-s.md) | pattern | To build a homeomorphism from an orbit space Quotient (MulAction.orbitRel G X) onto Y, lif |
+| [0539](entries/0539-in-a-homeomorph-structure-literal-on-a-s.md) | pattern | In a Homeomorph structure literal on a subtype product, congrArg Prod.snd h inside Prod.ex |
+| [0540](entries/0540-1-1-r-at-this-pin-is-orderisoioonegoneon.md) | pattern | ]-1,1[ ≃ₜ R at this pin is (orderIsoIooNegOneOne ℝ).toHomeomorph.symm; the order topology  |
+| [0541](entries/0541-the-type-of-cauchy-extensions-of-a-marke.md) | pattern | The type of Cauchy extensions of a marked singular kappa-spacetime is GX.SingularChartStru |
+| [0542](entries/0542-isometric-embeddings-and-cauchy-embeddin.md) | pattern | Isometric embeddings and Cauchy embeddings compose (IsIsometricEmbedding.comp, IsCauchyEmb |
+| [0543](entries/0543-local-notation-for-a-projection-term-suc.md) | pattern | Local notation for a projection term such as (adsCoverStructure.restrictOpens U).restrictO |
+| [0544](entries/0544-the-isotropic-line-fields-of-ds2-in-the.md) | pattern | The isotropic line fields of dS2 in the target's form are GX.isoField eps (label = sign of |
+| [0545](entries/0545-for-a-space-like-vector-sigma-that-is-no.md) | pattern | For a space-like vector sigma that is not on HS2, normalise by //sigma.2// (GX.isoNorm_coo |
+| [0546](entries/0546-chart-independence-of-anything-so0-1-2-e.md) | pattern | Chart independence of anything SO0(1,2)-equivariant on a SingularHSStructure goes through  |

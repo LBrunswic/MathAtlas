@@ -178,6 +178,9 @@ import GX.BBS.KStructureQuotient
 import GX.BBS.AdSBTZQuotient
 import GX.BBS.KStructureGlue
 import GX.BBS.ClassisingAssembly
+import GX.BBS.AdSBTZTopology
+import GX.BBS.ExtensionOrder
+import GX.BBS.HSIsotropic
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
