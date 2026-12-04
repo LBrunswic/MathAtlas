@@ -1,0 +1,49 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-classising-assembly",
+  "files": ["scaffold/GXScaffold/BBS/ClassisingAssembly.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsprop:classising",
+      "tex_lines": [531, 546],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.SingularChartStructure.bbsprop_classising_ball",
+        "GX.SingularChartStructure.HasLineType.bbsprop_classising",
+        "GX.SingularChartStructure.chron_count_ball",
+        "GX.SingularChartStructure.ballNbhd_spec"
+      ],
+      "adds": "The causal clauses (l.537-545, l.1043-1060) in an arbitrary singular AdS spacetime M (SingularKStructure (-1) M): for every local model phi at a singular-line point x (x sent to the vertex, every L, light-like parabolic included) with C.HasType t, there is eps0 > 0 such that for every 0 < eps <= eps0, in U_eps = phi.source ∩ phi^-1{r < eps} (open, containing x; the U_eps form a basis at x), I^+_{U_eps}(x) and I^-_{U_eps}(x) have t.futureCount and t.pastCount components and satisfy the six clauses of bbsprop_classising_line one by one, the Misner clause bundled with a closed time-like and a closed causal curve of M in every neighbourhood of x. Also in the line-type form (HasLineType x tau, DEC-254), with the clauses read on tau. Before this, the clauses were stated in the local model only.",
+      "hypotheses": [
+        {"paper": "AdS spacetime (l.533)", "here": "generalised", "note": "every singular kappa-structure at kappa = -1 (DEC-214)"},
+        {"paper": "point of a singular line, of a given type", "here": "as printed", "note": "IsSingLinePointVia through any local model phi, C.HasType t; or HasLineType x tau"},
+        {"paper": "local future/past of x (l.1040-1042)", "here": "reading", "note": "I^±_U(x) for U = U_eps, eps <= eps0, a neighbourhood basis at x (DEC-213 generalisation); the germ, as in FutPastLine SCOPE (a)"}
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": [],
+      "remains_partial_because": [
+        "the vertex half for M's curves of record (scaffold InteractionClauseOpen, T-bbs-vertex-germ-rigidity-general)",
+        "the link half: GXScaffold.BBS.HSClassification's curation (OQ-135, DEC-229), occurrence of the types (DEC-229 (c))",
+        "'bounded by light-like geodesics' (l.1045) and the annulus x R of l.1049-1052 are not formalized"
+      ]
+    }
+  ],
+  "instances": [
+    "GX.exists_timelike_classising_ball: a time-like L at the pole; in the model e(e(L)) at kappa = -1, the vertex x0 is a singular-line point through the identity (GX.GammaLinkCircle.DevData.isSingLinePointVia_vertex), and I^±_{ball eps}(x0) are connected for every small eps",
+    "GX.exists_misner_classising_ball: a Misner L; at the vertex through the identity, I^±_{ball eps}(x0) = ∅ for every small eps and every neighbourhood of x0 contains a closed time-like curve"
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.ballNbhd_spec",
+    "GX.GammaLinkCircle.DevData.isSingLinePointVia_vertex"
+  ],
+  "kb_proposals": [
+    "A local model phi at a singular-line point has U_eps = phi.source ∩ phi^-1{r < eps} open, containing x, equal to phi.symm '' {r < eps} once the ball lies in phi.target, and forming a basis at x (SingularChartStructure.ballNbhd_spec); mathlib's OpenPartialHomeomorph.symm_image_eq_source_inter_preimage turns futIn_ball_eq_all into the phi.symm-image form that nonempty_connectedComponents_image_symm counts.",
+    "Every per-type clause of bbsprop:classising follows from the two counts alone (isConnected_of_equiv_fin_one, eq_empty_of_equiv_fin_zero, not_isPreconnected_of_equiv_fin), so a new setting needs only its count theorem."
+  ],
+  "notes": "One new file, sorry-free, passes lake env lean -DwarningAsError=true, no linter option; imports the strict GX.BBS.FutPastConverseAll, GX.BBS.CTCMisnerLine, GX.BBS.HSClassification only. One import line added to scaffold/GXScaffold.lean after InteractionClauseOpen. lake build GXScaffold.BBS.ClassisingAssembly succeeded without rebuilding GX or mathlib. No new hypothesis or definition introduced. The roadmap title names lean-gx/GX/BBS/ClassisingAssembly.lean; the file is in the scaffold per the dispatch, ready to graduate by git mv."
+}

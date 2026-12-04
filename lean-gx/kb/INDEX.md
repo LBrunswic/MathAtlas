@@ -530,3 +530,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0525](entries/0525-a-quotient-of-a-singularchartstructure-i.md) | pattern | A quotient of a SingularChartStructure is GX.SingularChartStructure.quotient |
 | [0526](entries/0526-multiplicative-acts-on-adscover-d-by-n-z.md) | pattern | Multiplicative ℤ acts on AdSCover d by n • z = adsDeck n z through the global instance GX |
 | [0527](entries/0527-the-binders-of-singularchartstructure-is.md) | pattern | The binders of SingularChartStructure.IsIso's second clause are x, hx ∈ source, x ∉ sing,  |
+| [0528](entries/0528-an-action-that-depends-on-a-parameter-he.md) | pattern | An action that depends on a parameter (here Z acting on E by the boost of rapidity zeta) i |
+| [0529](entries/0529-to-prove-that-a-lift-of-g-in-g-1-is-an-i.md) | pattern | To prove that a lift of g in G_-1 is an isomorphism of adsCoverStructure restricted to an  |
+| [0530](entries/0530-separation-of-orbits-of-a-z-action-by-a.md) | pattern | Separation of orbits of a Z-action by a shift of a real coordinate phi by zeta |
+| [0531](entries/0531-on-the-domain-e-between-c-and-c-the-angl.md) | pattern | On the domain E between c and c_+, the angle is recovered as arccos (x0 / r) because t > 0 |
+| [0532](entries/0532-causal-gluinghausdorff-iscorrespondingbo.md) | pattern | Causal.GluingHausdorff (IsCorrespondingBoundaryPair and the Sbierski criterion) is not rea |
+| [0533](entries/0533-to-glue-two-singular-g-x-chart-structure.md) | pattern | To glue two singular (G, X)-chart structures, use GX.SingularChartStructure.glue with IsIs |
+| [0534](entries/0534-a-chart-of-a-space-z-transported-along-a.md) | pattern | A chart of a space Z transported along an open embedding k  |
+| [0535](entries/0535-gx-singularchartstructure-notmem-sing-of.md) | pattern | GX.SingularChartStructure.notMem_sing_of_mem_source already exists for κ-structures; the ( |
+| [0536](entries/0536-a-local-model-phi-at-a-singular-line-poi.md) | pattern | A local model phi at a singular-line point has U_eps = phi.source ∩ phi^-1{r < eps} open,  |
+| [0537](entries/0537-every-per-type-clause-of-bbsprop-classis.md) | pattern | Every per-type clause of bbsprop:classising follows from the two counts alone (isConnected |
