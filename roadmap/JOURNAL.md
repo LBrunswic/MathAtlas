@@ -1899,3 +1899,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling now; curation updates queued for when the files land
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-extension-zorn, T-bbs-kstructure-family-glue, T-bbs-ads-btz-fundamental
+
+## 2026-12-04 15:45 · wave of 3 · T-bbs-s6-extension-zorn, T-bbs-kstructure-family-glue, T-bbs-ads-btz-fundamental
+- T-bbs-s6-extension-zorn: bbsprop:extension1 under two named hypotheses, together equivalent to the paper's unproved chain bound (l.2672–2673); no instance yet (disclosed; the audit judged it acceptable partial progress, no non-vacuity claim); audit minor (fixed)
+- T-bbs-kstructure-family-glue: gluing a family of singular structures, the sequence case and its ũAdS₃ instance; audit minor (fixed)
+- T-bbs-ads-btz-fundamental: the BTZ fundamental domain W̄ ∖ P₁ and W a component of the cut; finding l.1381 imprecise (closure in E); audit minor (fixed)
+- lean-gx: 187 strict files; the planner's three queued curation blockers applied
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's)
+- commits: 4fcee779 b1105551 d871e826 069c4dbb (ledgers)
+- wall time: 14:55–15:45; agents in parallel: 3
+- next: the planner (T-bbs-s6-extension-seq: SeqBound through the family gluing; T-bbs-ds-isotropic-foliation is fully specified)
