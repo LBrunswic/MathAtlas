@@ -1,0 +1,32 @@
+{
+ "target": "T-bbs-s6-countable-cofinality",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "bbsprop:extension1",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Mark supported in DEC-279's reading. exists_maximal_cauchyEmbedding_causalTargets (CountableCofinality.lean:208-215) carries exactly hM : causalExtensionTargets M A C (T2, second countable, particle structure = 'without interaction', C causal: DEC-279's class, DEC-213's class of record) and hS : A.IsCauchySurfaceFor C S (the marking (M, S), DEC-269 (a)); these are the printed hypotheses under DEC-279, nothing more. The former carried hypothesis hcof : CountableCofinality of exists_maximal_cauchyEmbedding_causal (GX/BBS/ExtensionSeq.lean:311-315) is discharged by countableCofinality_causalExtensionTargets; #check confirms the signature has only hM and hS. Conclusion: a Cauchy embedding (IsCauchyEmbeddingFor, DEC-273 (b)) into a member of the class with (N, i(S)) IsMaximalFor the class (bbsdef:maximal_cauchy_embedding_singular relative to the class, DEC-273 (b)/DEC-279). exists_le_maximal_causalTargets is stronger as claimed: every extension e (not only the identity extension that hM, hS give) lies below an e' that is IsMax, IsMaximalFor the class, and inextensible (every morphism out of it an isometric homeomorphism)."
+  },
+  {
+   "label": "bbsrem:proof_above_sketchy_example",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Mark supported. The remark's one mathematical assertion is that the inverse limit of a chain is naturally a singular AdS spacetime (and, for the proof it repairs, that chains are bounded, l.2672-2674). chainUnion_causalExtensionTargets (l.177-185) states the union with its glued structure and its forced Causality (chainCausality = adsParticleCausality, ExtensionChain.lean:376-377) is in DEC-279's class: Hausdorff, second countable, particle structure, causal; chains_bounded_causal (l.189-192) gives the upper bound of every non-empty chain in ExtensionFor. The reading is faithful and, if anything, stronger than the remark (which does not assert second countability or causality). The universe shift (union in Type (u+1), bound in Type u through chains_bounded_of_seqBound_countableCofinality) is disclosed in SCOPE. The global hyperbolicity of the union is not in chainUnion_causalExtensionTargets itself but is the graduated chainStructure_isCauchySurfaceFor (ExtensionChain.lean:581), cited in the docstring; the remark does not ask for it. The finding 'not straightforward' is worded as an assessment of the proof's effort, not a refutation; it is accurate (second countability of the union is a Geroch theorem)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "node1. pgrep showed no other lake build; `lake build GXScaffold.Lorentz.CountableCofinality` OK (8851 jobs); `lake env lean -DwarningAsError=true` on the file exit 0, no output; no set_option / linter option in the file; the only 'sorry' token is in the docstring ('0 `sorry`'). #print axioms on all 11 new declarations (probe under the campaign dir, deleted): [propext, Classical.choice, Quot.sound] each. The probe imported `GX` together with the module and elaborated: no name clash with strict GX. `lake env lean scaffold/GXScaffold.lean` exit 0: no clash with the scaffold root. Each new name grepped across GX/ and scaffold/: only in this file. No declaration named not_.... scripts/causal_import_gate.py: ok (DEC-33); the file imports strict GX modules only (GX.Lorentz.GerochLines, GX.Lorentz.CauchyComponents, GX.BBS.ExtensionSeq)."
+ },
+ "checks": {
+  "geroch_without_connectedness": "secondCountableTopology_of_isCauchySurface_of_t2Space (l.98-116) carries [T2Space M], hA particle structure, hS for A.adsParticleCausality hA, [SecondCountableTopology S], with no ConnectedSpace: strictly weaker than GerochLines (ii). Per component, exists_component (ParticleComponents.lean:284-290) gives K = connectedComponent x, ConnectedSpace K, T2Space K, (A.restrictOpens K).IsParticleStructure and the Cauchy surface Subtype.val ⁻¹' S for ((A.restrictOpens K).adsParticleCausality _), which is exactly the Causality GerochLines.secondCountableTopology_of_isCauchySurface reads (the particle-structure proofs agree by proof irrelevance; the kernel accepted hAK.secondCountableTopology_of_isCauchySurface (hSK S hS)). The trace is second countable through the inducing map into S (IsInducing.of_comp). The iff form: 'only if' is the subspace instance, 'if' the theorem; no countability asked of S. CauchyComponents (i) needs T1 + locally connected (hA.locallyConnectedSpace) and a second countable Cauchy surface of a Causality: supplied.",
+  "instances": "No new definition and no new hypothesis: every hypothesis is an existing GX notion. adsStaticBase_countableCofinality_geroch_instance discharges § 1's hypotheses on AdsStaticBase with adsStaticBaseSlice (from adsStaticBase_geroch_lines_instance: connected, sing = ∅). adsStaticBase_countableCofinality_instance puts the static base in the class with its slice a Cauchy surface of record, gives CountableCofinality, the class membership of the union of the non-trivial chain adsStepChain, its bound, and the maximal extension. Sufficient: the theorems' hypotheses are satisfiable and the chain instance is non-degenerate. No disconnected or singular instance of § 1 exists in GX; disclosed in SCOPE.",
+  "scope": "git status: the closer's changes are the untracked scaffold/GXScaffold/Lorentz/CountableCofinality.lean, the one import line in scaffold/GXScaffold.lean (diff checked: one line), and the campaign directory. The roadmap.toml diff (status ready -> active for three targets) and the restatements/RESTATED changes predate this audit and belong to the loop, not the closer.",
+  "docstring_contract": "Module docstring has the marked labels with tex lines and verbatim quotes, the main declarations, the hypothesis checklist (the connectedness weakening flagged), SCOPE (DEC-279 reading, universe of the bound, missing disconnected/singular instance, the finding) and provenance. All are true as checked."
+ },
+ "findings": []
+}

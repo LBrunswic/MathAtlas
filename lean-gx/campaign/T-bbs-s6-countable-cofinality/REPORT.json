@@ -1,0 +1,105 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-countable-cofinality",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/CountableCofinality.lean",
+  "scaffold/GXScaffold.lean (one import line added)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "bbsprop:extension1",
+   "tex_lines": [
+    2654,
+    2657
+   ],
+   "status": "closed",
+   "marked": true,
+   "decls": [
+    "GX.SingularChartStructure.exists_maximal_cauchyEmbedding_causalTargets",
+    "GX.SingularChartStructure.ExtensionFor.exists_le_maximal_causalTargets",
+    "GX.SingularChartStructure.ExtensionFor.countableCofinality_causalExtensionTargets",
+    "GX.SingularChartStructure.ExtensionFor.countableCofinality_of_isCausal",
+    "GX.SingularChartStructure.ExtensionFor.chainUnion_secondCountableTopology",
+    "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_of_isCauchySurface_of_t2Space",
+    "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_iff_of_isCauchySurface_of_t2Space"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(M, S) a globally hyperbolic singular AdS spacetime without interaction",
+     "here": "carried",
+     "note": "causalExtensionTargets M A C and A.IsCauchySurfaceFor C S (DEC-279)"
+    },
+    {
+     "paper": "maximal (bbsdef:maximal_cauchy_embedding_singular, l.2650-2652)",
+     "here": "carried",
+     "note": "IsMaximalFor causalExtensionTargets (DEC-279); the bound is moreover inextensible (exists_le_maximal_causalTargets)"
+    },
+    {
+     "paper": "chains bounded (l.2672-2674)",
+     "here": "proved",
+     "note": "CountableCofinality is no longer a hypothesis: proved for every causal class P contained in extensionTargets"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "In the proof, not the statement: the upper bound of a chain at l.2672-2674 needs the inverse limit to be second countable, which is a Geroch theorem (a Hausdorff particle structure with a second countable Cauchy surface is second countable), proved here without connectedness by applying GX/Lorentz/GerochLines.lean to each component and GX/Lorentz/CauchyComponents.lean to the union."
+   ],
+   "questions": [
+    "l.2672-2674 says a chain admits an upper bound « in A » (the chain itself); the inverse limit is in general not a member of the chain. Reading taken: an upper bound in the ordered set of extensions (M-bar), which is what Zorn uses; chains_bounded_causal states that."
+   ]
+  },
+  {
+   "label": "bbsrem:proof_above_sketchy_example",
+   "tex_lines": [
+    2679,
+    2684
+   ],
+   "status": "closed",
+   "marked": true,
+   "decls": [
+    "GX.SingularChartStructure.ExtensionFor.chainUnion_causalExtensionTargets",
+    "GX.SingularChartStructure.ExtensionFor.chains_bounded_causal",
+    "GX.SingularChartStructure.ExtensionFor.chainUnion_secondCountableTopology"
+   ],
+   "hypotheses": [
+    {
+     "paper": "the inverse limit of a chain of extensions",
+     "here": "carried",
+     "note": "chainData/chainStructure/chainCausality of GX/BBS/ExtensionChain.lean, Causality forced (N28 § 1)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2680-2683 calls the verification that the inverse limit is a singular AdS spacetime « straightforward ». The algebraic part (Hausdorff, particle structure, Cauchy surface; GX/BBS/ExtensionChain.lean) is, but the second countability of the inverse limit is not: it rests on a Geroch theorem (GX/BBS/GerochRegular.lean, GX/Lorentz/GerochLines.lean) and a component count (GX/Lorentz/CauchyComponents.lean). This concerns the remark's assessment of effort, not a mathematical assertion."
+   ],
+   "questions": [
+    "The remark asserts a fact without a statement environment. Reading taken (DEC-279's class): « the inverse limit of any chain of extensions is a member of the class (Hausdorff, second countable, particle structure, causal Causality), and every non-empty chain is bounded in the class ». The union lives in Type (u+1), so its membership is stated at that universe; the bound in ExtensionFor (Type u) is obtained through chains_bounded_of_seqBound_countableCofinality."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_of_isCauchySurface_of_t2Space",
+  "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_iff_of_isCauchySurface_of_t2Space",
+  "GX.SingularChartStructure.ExtensionFor.chainUnion_secondCountableTopology",
+  "GX.SingularChartStructure.ExtensionFor.countableCofinality_of_isCausal",
+  "GX.adsStaticBase_countableCofinality_geroch_instance",
+  "GX.adsStaticBase_countableCofinality_instance"
+ ],
+ "instances": [
+  "GX.adsStaticBase_countableCofinality_geroch_instance: the hypotheses of (i) (particle structure, T2, Cauchy slice of record, slice second countable) on AdsStaticBase with adsStaticBaseSlice, and both conclusions re-derived through (i).",
+  "GX.adsStaticBase_countableCofinality_instance: AdsStaticBase in causalExtensionTargets with its slice a Cauchy surface of record; CountableCofinality there; the union of adsStepChain in causalExtensionTargets; adsStepChain bounded; a maximal extension of the static base with no hypothesis carried."
+ ],
+ "kb_proposals": [
+  "Geroch for particle structures holds without connectedness: IsParticleStructure.secondCountableTopology_of_isCauchySurface_of_t2Space (scaffold Lorentz/CountableCofinality) composes exists_component, GerochLines and CauchyComponents; use it rather than the connected form.",
+  "To transport a property from an Opens subtype K to connectedComponent x, destructure K as ⟨K, hKo⟩, simp the coe equation and subst it: the two subtypes are then definitionally equal.",
+  "The trace Subtype.val ⁻¹' S of a second countable S inside a subspace K is second countable by IsInducing.of_comp with Subtype.val ∘ Subtype.val; rewrite the composite by rfl first, or the unifier picks the wrong function."
+ ],
+ "notes": "No new hypothesis or definition is introduced; every hypothesis of the new theorems is an existing GX notion, instantiated in § 4. No instance of § 1 on a disconnected space or with a non-empty singular set (none available in GX; disclosed in SCOPE). bbsprop:extension1 is marked in DEC-279's reading, stated in the docstring. lake build of the module and lake env lean scaffold/GXScaffold.lean both clean; -DwarningAsError=true clean; causal_import_gate ok. The roadmap title names GX/Lorentz/CountableCofinality.lean; per dispatch the file is under scaffold/GXScaffold/Lorentz/ and imports strict GX only, so it graduates as is."
+}
