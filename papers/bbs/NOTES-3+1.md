@@ -6237,3 +6237,276 @@ The split:
   every `s`.
   - *Refuted if* the factor at the poles is not `|c|`.
 - § 5: `LineStaticChart.lean`, then T-bbs-s6-line-time's `ChartIso`.
+
+## N39 (2026-12-04) — after `StaticDomainCausal`, `GermExtLine` and the regular half of `LineStaticCausal`: the line-point agreement of the static chart splits into a developed-value reading (two of its four steps are already in the library) and the two directions of the comparison; the cone slice at a line point cannot start before that agreement, but its transport to members can; Levin's time function at lean-gx's pin removes the time-function and local-compactness inputs of (K), so the member is ready and (K) for DEC-279's class reduces to GH, Tarentin and push-up
+
+*The planner's entry (plan of 2026-12-05, BBS, thirty-second), for T-bbs-s6-line-time (re-scoped to
+the assembly), the new targets T-bbs-s6-line-static-devrel, T-bbs-s6-line-static-forward and
+T-bbs-s6-line-static-converse, T-bbs-ads-static-domain-member and T-bbs-s6-cone-slice-line (refined
+and ready) and T-bbs-s6-cbg-causal-inputs (refreshed). **[l]** quotes a strict declaration of
+lean-gx at the hub's `HEAD` 10af5c65, or of lean-causal at lean-gx's pin 51cbb004 (read in
+`lean-gx/.lake/packages/Causal/lean-causal/`), with file and line. **[a]** quotes a campaign file of
+lean-gx. **[r]** is the planner's reasoning, checked against the declarations it names, not
+compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1. The line points of the static chart.** Of the four steps the closer of T-bbs-s6-line-time
+  lists, step (i) and the curve half of step (iv) are existing lemmas applied with `φ` the
+  identity: `IsIso.isCurve_model_all` and `isCurve_of_model`. Step (ii) is a reading of every
+  developed value. It needs one lemma the library lacks: two charts of the lifted atlas differ by
+  an element of `Γ_p`, not only of `SO₀(1,2)`. Steps (iii) and the graph half of (iv) are the two
+  directions of the comparison. Split:
+  - T-bbs-s6-line-static-devrel (ready): the developed relations at a line point in static
+    coordinates, the curve packaging, and the common window;
+  - T-bbs-s6-line-static-forward (planned on it): curves of record give static curves;
+  - T-bbs-s6-line-static-converse (planned on it): static curves give curves of record;
+  - T-bbs-s6-line-time: the assembly of `exists_isoNear_line` and the graduation of
+    `LineStaticCausalLine` **[r]**.
+- **§ 2. The cone slice at a line point.** It cannot use only the regular `ChartIso` and the KLe
+  at the line. Its conclusion is a Cauchy surface of an open `N ∋ y`, and the relations `≤_N`
+  run through the line. What can start now is its transport to every member of DEC-279's class,
+  over one named hypothesis (the static chart at the vertex is a `ChartIso`), together with
+  `WeaklyLocallyCompactSpace H_α`. T-bbs-s6-cone-slice-line is ready in that form, and line-time
+  discharges the hypothesis **[r]**.
+- **§ 3. The member.** lean-causal at lean-gx's pin has Levin's time function and local
+  compactness from GH and Tarentin, both built. With `Z^±` (no singular point) and causal
+  arc-connectedness (the precausality identity of `RestrictOpen`), every input of
+  `isCompact_slabs_of_pushUp` holds on the static domain of `ũAdS₃`. T-bbs-ads-static-domain-member
+  is ready. It carries the model-free reduction as its first file **[r]**.
+- **§ 4. (K) with singular lines.** By § 3's reduction and `IsParticleStructure.mem_Zminus_inter_Zplus`,
+  (K) for a member of DEC-279's class is GH, Tarentin and push-up. The time function is not an
+  open input any more. GH stays the Geroch (iii)⇒(i) engine, still in lean-causal's scaffold. Tarentin
+  and push-up are local through the two chart isomorphisms **[r]**.
+- **§ 5. Two corrections to N38 § 5**, both from the closer's REPORT, the first worded as its
+  audit asks:
+  - the route through `exists_isIso_adsCover` does not give a static map, because its lift need
+    not preserve the static coordinates;
+  - `TimelikeCausality` does not compare anything with `staticLe` at the line points.
+- Three ready targets in lean-gx, pairwise independent, each in new files:
+  - T-bbs-s6-line-static-devrel;
+  - T-bbs-ads-static-domain-member;
+  - T-bbs-s6-cone-slice-line.
+
+  No reading of the paper is proposed, and no delegated ruling is needed: § 2's hypothesis is a
+  factorisation, discharged by a later target, not a reading. OQ-175 is untouched.
+
+### 1. The line points of the static chart
+
+**[a]** `lean-gx/campaign/T-bbs-s6-line-time/REPORT.json`, sorries[0].obstruction: « Needed: (i)
+that clause carried into this model (germ_independence_all, not packaged for curves); (ii)
+KLe(-1)(lineVal θ, dev z) ⟺ d(apex, x) ≤ t − θ in static coordinates: PROVED in the frame
+(kle_lineVal_iff_static, both orders); what remains is the same for the other chart values g · dev
+z, g ∈ Γ_p, i.e. that Γ_p fixes lineVal; (iii) for two regular parameters near a line parameter, a
+split at the line parameters and the regular result; (iv) conversely, a 1-Lipschitz graph through
+the apex as one curve of record of this model, its regular clause read through isIso_regChart. »
+
+**[a]** `lean-gx/campaign/T-bbs-s6-line-time/AUDIT-1.json`, sorry_file.statement: « The four
+listed steps (carry the clause into this model, Gamma_p-invariance of the comparison, split at line
+parameters, converse construction of a curve of record) look like a correct and complete plan.
+Unproved, so a plausibility judgement only; it does not graduate. »
+
+**[l]** Step (i) exists. `GX/BBS/FutPastConverseAll.lean` l.422–426: « theorem
+SingularChartStructure.IsIso.isCurve_model_all {A : SingularKStructure κ M} {Δ : C.DevData}
+    {φ : OpenPartialHomeomorph M (Susp (BiSusp L))}
+    (hφ : A.IsIso (Δ.liftedSusp.kSuspStructure κ) φ)
+    {R : KAmb 2 → KAmb 2 → Prop} (hR : IsKInvariant κ R) {γ : ℝ → M} (hγ : A.IsCurve R γ)
+    (hS : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ φ.source) : Δ.IsCurve κ R (φ ∘ γ) := by ».
+
+**[l]** Its converse exists. `GX/BBS/FutPast.lean` l.1652–1655: « theorem
+SingularChartStructure.isCurve_of_model {A : SingularKStructure κ M} {Δ : C.DevData}
+    {φ : OpenPartialHomeomorph M (Susp (BiSusp L))} (hφ : A.IsIso (Δ.liftedSusp.kSuspStructure κ) φ)
+    {R : KAmb 2 → KAmb 2 → Prop} (hR : IsKInvariant κ R) {γ : ℝ → Susp (BiSusp L)}
+    (hγ : Δ.IsCurve κ R γ) (hT : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ φ.target) : ».
+
+**[l]** For step (ii). `GX/BBS/FutPastLine.lean` l.111–113: « /-- `Γ_p` fixes the development of
+the singular line. -/
+theorem kLin_lineVal (κ : ℝ) (A : GammaP C.pt) (z : Susp (BiSusp L)) :
+    kLin ((A : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (C.lineVal κ z) = C.lineVal κ z := by ».
+`GX/BBS/FutPast.lean` l.773–777: « /-- **Two charts at a regular point differ by `diag(1, A)`**,
+`A ∈ SO₀(1,2)`. -/
+theorem exists_kLin_of_mem_atlas {κ : ℝ} {e e' : OpenPartialHomeomorph (Susp (BiSusp L)) (kModel κ 2)}
+    (he : e ∈ (Δ.liftedSusp.kSuspStructure κ).atlas) (he' : e' ∈ (Δ.liftedSusp.kSuspStructure κ).atlas)
+    {y : Susp (BiSusp L)} (hy : y ∈ e.source) (hy' : y ∈ e'.source) :
+    ∃ A : Causal.Flat.lorentz 2, (e' y : KAmb 2) = kLin (A : 𝕄 ≃ₗ[ℝ] 𝕄) (e y : KAmb 2) := by ».
+
+**[r]** On step (i). The Causality of record `C'` of `e(𝔢(L))` is generated by
+`(Δ.liftedSusp.kSuspStructure (−1)).IsCurve`. Its clause at a line parameter is read in *some*
+local model. `isCurve_model_all` with `φ` the identity (`isIso_refl`, source `univ`) turns every
+such curve into a model curve `Δ.IsCurve (−1) R`, whose `LineClause` is read in this model
+through `IsDevVal`. `isCurve_of_model` with the identity goes back. Neither direction needs
+`germ_independence_all` again: `isCurve_model_all` already applied it. So step (i) is a packaging
+lemma, `A.IsCurve R γ ↔ Δ.IsCurve κ R γ` for `A` the model's own structure.
+
+**[r]** On step (ii). A developed value of a regular point `z` is `e z` for some chart `e` of the
+lifted atlas (`IsDevVal`, `GX/BBS/FutPast.lean` l.423). `kle_lineVal_iff_static` reads one value,
+the frame value `diag(1, F) π(regChart z)`. The comparison carries over to every other value `q`
+only if `q = kLin g (frame value)` with `g ∈ Γ_p`: then `KLe` is `G_{−1}`-invariant and
+`kLin_lineVal` fixes the line value. `exists_kLin_of_mem_atlas` states the transition only in
+`lorentz 2`. Its proof takes `g` from `Δ.liftedSusp.compatible`, the transition of the circle's
+atlas. That transition lies in `Γ_p`, as in `IPm.lean` l.400's « ∃ A : GammaP C.pt ». The first
+lemma of the target is therefore a `Γ_p` refinement of `exists_kLin_of_mem_atlas`. The frame
+value must then be shown to be one developed value up to `Γ_p`, through `isIso_regChart`'s
+construction from `eventually_kChart_lift`. Two line points are related by `KLe` (resp. `KLt`)
+iff `θ₁ ≤ θ₂` (resp. `<`), for `|θ₂ − θ₁| < π`. This follows from `lineVal_eq_kLin` and
+`klt_cos_sin_iff` (`GX/BBS/LineChronal.lean`).
+
+**[r]** The window. Both directions need a neighbourhood `O` of the line point on which every
+pair satisfies `|t − θ| < π/2`, the hypothesis of `kle_lineVal_iff_static`. One choice is the
+preimage under the static chart of `(θ − η, θ + η) × B(apex, η)`, with `η ≤ π/8`, inside the
+ball. Defining it once, in the developed-value file, lets the two directions state their halves of
+`E0.IsoNear` on the same `O`. The assembly is then the conjunction.
+
+**[r]** The forward direction (steps (iii)). Take a curve of record `γ` in `V ≤ O`, read as a
+model curve.
+- At a regular parameter, the regular `ChartIso` on `V ∖ 𝓛` bounds `d(x(s₁), x(s₂))` by
+  `t(s₂) − t(s₁)`.
+- At a pair with one parameter on the line, the developed-value reading gives the same bound.
+- Two regular parameters with a line parameter between them are split there, and the triangle
+  inequality joins the pieces.
+
+So `t ∘ e ∘ γ` is non-decreasing and `x` is 1-Lipschitz in `t`. A pair with equal `t` is one point.
+The static curve is the graph over `[t_a, t_b]`, defined through the intermediate value theorem.
+For `≪`, a curve lying on the line is a 0-Lipschitz graph. Otherwise a small regular sub-arc is
+`staticLt` by the regular `ChartIso`. `staticLt_of_staticLt_of_staticLe`
+(`lean-causal/Causal/Static.lean` l.546) and its mirror l.637 join it to the rest.
+
+**[r]** The converse direction (step (iv)). Take a `c`-Lipschitz graph in `e(V)`, `c ≤ 1`. Pulled
+back, it is a model curve:
+- its regular clause comes through `isIso_regChart` into `ũAdS₃`, whose static curves are curves
+  of record (`adsCoverCausality_iff_static`);
+- its line clause comes from the developed-value reading, strict when `c < 1`.
+
+`isCurve_of_model` with the identity makes it a curve of record of `V`.
+
+**What would settle § 1.** The three files compiled, and `exists_isoNear_line` proved from them
+with no `sorry`.
+- *Refuted if* a chart of the lifted atlas differs from the frame by an element of
+  `SO₀(1,2) ∖ Γ_p` at some regular point near the line. Then some developed value would not be
+  `KLe`-related to `lineVal`, and the `LineClause` would exclude curves through the line that the
+  static chart counts as causal.
+
+### 2. The cone slice at a line point
+
+**[l]** `GX/Lorentz/CommonSubEnlarge.lean` l.114–117: « def ConeSliceFutureAt (C : Causal.Causality
+M) (y : M) : Prop :=
+  ∀ O : Opens M, y ∈ O → ∃ K : Set M, K ⊆ O ∧ (∀ z ∈ K, z ≠ y ∧ C.le O z y) ∧
+    ∀ V : Set M, IsOpen V → K ⊆ V →
+      ∃ (N : Opens M) (Γ : Set M), y ∈ N ∧ N ≤ O ∧ Γ ⊆ N ∧ Γ ⊆ V ∧ C.IsCauchySurfaceOn N Γ ».
+
+**[l]** `GX/BBS/SingularLines.lean` l.1224–1227: « def SingularChartStructure.IsSingLinePointVia (A
+: SingularKStructure κ M) (x : M) {L : Type}
+    [TopologicalSpace L] {C : GammaLinkCircle L} (Δ : C.DevData) : Prop :=
+  ∃ φ : OpenPartialHomeomorph M (Susp (BiSusp L)), x ∈ φ.source ∧
+    φ x ∈ (Susp.O : Set (Susp (BiSusp L))) ∧ A.IsIso (Δ.liftedSusp.kSuspStructure κ) φ ».
+
+**[l]** `GX/Lorentz/SphericalCone.lean` l.380–381: « theorem isCompact_closedBall_apex [Fact (0 <
+α)] {R : ℝ} (hR : R < π / 2) :
+    IsCompact (closedBall (apex : SphHemiCone α) R) := by ».
+
+**[r]** Task 3's question: can the slice use only the regular `ChartIso` and the KLe at the line?
+No. `ConeSliceFutureAt C' y` at a line point `y` asks for `C'.IsCauchySurfaceOn N Γ` with `y ∈ N`.
+That is a statement about the chain relations `≤_N` on an open set containing line points. The
+regular `ChartIso` says nothing about relations through the line. The KLe reading is about
+developed values, not about chains of curves. The comparison of § 1 is exactly what links the two.
+
+What does not wait is the rest of the target's route.
+- `WeaklyLocallyCompactSpace (SphHemiCone α)`: a point at distance `r < π/2` from the apex lies in
+  the open ball of radius `R ∈ (r, π/2)`, whose closure is compact by `isCompact_closedBall_apex`.
+- The transport to a member. At `y ∈ B.sing`, `IsParticleStructure` gives `IsSingLinePointVia y
+  Δ` with `Q(p) < 0`. `IsIso.chartIso` (`GX/BBS/PushUpRegular.lean` l.131) makes `φ` a `ChartIso`
+  between Causalities of record. `chartIso_trans` composes it with a static chart at the vertex,
+  and `coneSlice_of_chartIso` with `staticCausality_coneSlice` (ConeSliceRegular l.356, l.201)
+  gives both slices.
+
+The one missing fact is a `Prop` hypothesis: for every time-like `(Γ_p, ℓ(p))`-circle, some open
+partial homeomorphism with the vertex in its source is a `ChartIso` from every Causality of record
+onto `staticCausality H_α`. `exists_lineStaticChartIso`'s last clause is that hypothesis once its
+`sorry` is gone, with angle data from `nonempty_pushAngle`. So T-bbs-s6-cone-slice-line is ready
+over the hypothesis. T-bbs-s6-line-time's assembly proves the hypothesis.
+
+**What would settle § 2.** A compiled `GX/Lorentz/ConeSliceLine.lean` giving `NoCorrSlice
+causalExtensionTargets past true` for both `past` from the hypothesis, and line-time's corollary
+discharging it.
+
+### 3. The static domain as a member
+
+**[a]** `lean-gx/campaign/T-bbs-ads-static-domain-causal/AUDIT-1.json`,
+readiness_for_T-bbs-ads-static-domain-member: « The slab clause via
+GX.CauchySlabs.isCompact_slabs_of_pushUp (or causalInputs_of_pushUp) additionally needs, on M =
+↥adsStaticDomain and none of which is proved here: (1) instances T2Space, SecondCountableTopology,
+LocallyCompactSpace for the subtype […]; (2) D.CausallyArcConnected […]; (3) a continuous time
+function, τ = angle ∘ val, strictly increasing along ≤ between distinct points […]; (4) ∀ p, p ∈
+D.Zplus and D.Zminus […]; (5) D.NoPastEndpoint and (6) D.NonemptyChronalCones on the subtype ».
+
+**[l]** `lean-causal/Causal/LevinTimeFunction.lean` l.486–487: « theorem
+locallyCompactSpace_of_globallyHyperbolic [T2Space M] (hT : C.Tarentin)
+    (hG : C.GloballyHyperbolic) : LocallyCompactSpace M := »; l.502–505: « theorem
+exists_timeFunction_of_secondCountable [T2Space M] [SecondCountableTopology M]
+    (hT : C.Tarentin) (hG : C.GloballyHyperbolic) :
+    ∃ τ : M → ℝ, Continuous τ ∧ (∀ x y, C.le ⊤ x y → τ x ≤ τ y) ∧
+      ∀ x y, C.le ⊤ x y → x ≠ y → τ x < τ y := by ». Both are built at the pin (an olean under
+`.lake/build/lib/lean/Causal/`). A `GX/Lorentz` module may import them (DEC-33).
+
+**[l]** `GX/BBS/RestrictOpen.lean` l.220–222: « theorem toPrecausality_restrict_toSubtype {C :
+Causal.Causality M}
+    (hC : C.toPrecausality = A.precausality) :
+    ((C.restrict U).toSubtype).toPrecausality = (A.restrictOpens U).precausality := by ».
+`GX/BBS/CauchyConvex.lean` l.120–121: « theorem causallyArcConnected {A : SingularKStructure κ M}
+{C : Causal.Causality M}
+    (hC : C.toPrecausality = A.precausality) : C.CausallyArcConnected := by ».
+
+**[l]** `GX/BBS/ChronalNeighbours.lean` l.309–310: « `Z⁻ ∩ Z⁺` for every Causality `D` extending
+`A.precausality`. -/
+theorem IsParticleStructure.mem_Zminus_inter_Zplus (hA : A.IsParticleStructure) ».
+
+**[r]** Against the audit's list:
+- (1) T2 and second countability are inherited by a subspace of `AdSCover 2`
+  (`AdSCover.lean` l.165; second countability as in `AdSCauchyRecord.lean`'s `inferInstanceAs`).
+  Local compactness is `locallyCompactSpace_of_globallyHyperbolic`, from the GH and Tarentin of
+  `adsStaticDomain_causalInputs`.
+- (2) The two lemmas above: `toPrecausality_restrict_toSubtype` with `adsCoverCausality`'s
+  precausality of record, then `causallyArcConnected`.
+- (3) Levin's `τ`. No static time has to be transported.
+- (4) `mem_Zplus_of_notMem_sing` and `mem_Zminus_of_notMem_sing` (ChronalNeighbours l.185, l.202),
+  since the restriction has no singular point.
+- (6) From (4), with `U = univ`.
+- (5) From (4): if `J⁻(x) = {x}`, every point of `I⁻(x)` is `x`. So `x ≪ x`, and `I⁻(x) = {x}` is
+  open, while the subtype has no isolated point. Alternatively, `x ≪ x` is excluded directly in a
+  causal `D`. The closer chooses.
+
+The reduction is model-free. On a T2, second countable spacetime, GH, Tarentin, push-up, causal
+arc-connectedness, `Z^±` and no past endpoint give the conclusion of (K): Levin's `τ` and local
+compactness feed `causalInputs_of_pushUp`. It belongs in its own file, so that § 4 reuses it.
+- Membership: `causalExtensionTargets` (T2, second countable,
+  `IsParticleStructure.restrictOpens adsCoverStructure_isParticleStructure`, `D.IsCausal`), the
+  empty singular set and the precausality identity.
+- Non-vacuity: a point of `adsStaticDomain` (the audit's probe `mk_five_fourths_mem_sdiff`).
+
+**What would settle § 3.** A compiled `GX/Lorentz/StaticDomainMember.lean` with a non-empty member
+of `noSingTargets` and `noSingTargets_correspondingSet_eq_empty` applied to it.
+
+### 4. (K) for members with singular lines
+
+**[r]** By § 3's reduction, (K) for a member of DEC-279's class needs four things beyond GH,
+Tarentin and push-up:
+- T2 and second countability, from the class;
+- causal arc-connectedness, from `causallyArcConnected`;
+- `Z^±`, from `mem_Zminus_inter_Zplus`;
+- no past endpoint, from `Z^-` as in § 3.
+
+So T-bbs-s6-cbg-causal-inputs is three statements: GH, Tarentin and push-up for every member. Its
+old « remaining open input », a time function for the class (Geroch (i)⇒(ii)), is Levin's. Each
+statement has its own source:
+- Tarentin is local. At regular points it comes through `ũAdS₃`. At line points it comes through
+  line-time's `ChartIso` and the static `tarentinOn`; `tarentinOn_of_isCausalIso` in
+  `StaticDomainCausal` is the model for the transport.
+- Push-up is T-bbs-s6-pushup.
+- GH from a Cauchy surface is the Geroch (iii)⇒(i) engine. It is sorry-free only in lean-causal's
+  scaffold (`GerochEquiv.lean` l.695), with strong causality and local causal closedness as local
+  inputs.
+
+GH is the one step with no closer-sized route yet. The target stays planner-owned and planned.
+
+**What would settle § 4.** GH, Tarentin and push-up for every member, assembled with § 3's
+reduction into `NoCorrCausal causalExtensionTargets`.

@@ -2117,3 +2117,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 41612d48 b53f4ac1 111310f1 9f33dd07 (ledgers last)
 - wall time: 01:45–02:50; agents in parallel: 3
 - next: the planner (line-time's line-point half, static-domain-member, cone-slice-line, the (K) inputs with singular lines)
+
+## 2026-12-05 03:10 · plan (BBS, thirty-second)
+- planner: N39 (curves of record already move between model and structure; the transitions near the line must lie in Γ_p; the cone slice at line points needs exists_isoNear_line, factorised as a named hypothesis; Levin's time function is at the pin, so the member target and (K) reduce to GH ∧ Tarentin ∧ PushUp); ready T-bbs-s6-line-static-devrel, T-bbs-ads-static-domain-member (CauchySlabsLevin, StaticDomainMember), T-bbs-s6-cone-slice-line (over the named ChartIso hypothesis); planned -line-static-forward, -line-static-converse; line-time re-scoped to the assembly; cbg-causal-inputs refreshed (GH at line points the only step without a route)
+- no delegated ruling
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-line-static-devrel, T-bbs-ads-static-domain-member, T-bbs-s6-cone-slice-line
