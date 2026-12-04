@@ -1,0 +1,98 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-line-cylinder-chart",
+  "files": ["scaffold/GXScaffold/BBS/LineCylinderChart.lean"],
+  "scaffold_root_import": "import GXScaffold.BBS.LineCylinderChart added to scaffold/GXScaffold.lean (after GXScaffold.Lorentz.NoCorresponding)",
+  "builds": true,
+  "build_checks": [
+    "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/LineCylinderChart.lean: clean",
+    "the file re-elaborated under `import GX` (whole strict library) with -DwarningAsError=true: clean, so no name clash",
+    "lake build GXScaffold.BBS.LineCylinderChart: success (8675 jobs, only this module rebuilt)",
+    "lake env lean scaffold/GXScaffold.lean: clean",
+    "scripts/causal_import_gate.py: ok (DEC-33)"
+  ],
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "imports": ["GX.BBS.PushOffLocal", "GX.BBS.LineProperTime"],
+  "labels": [],
+  "research_claims": [
+    {
+      "claim": "(i) every point near the vertex, in e(H^+-) or in the de Sitter annulus, is A.pt x with rho > 0 and |T|, rho controlled by the radius (exists_pt_eq without its suspCone hypothesis)",
+      "status": "closed",
+      "decls": [
+        "GX.GammaLinkCircle.DevData.PushAngle.exists_pt_eq_all",
+        "GX.GammaLinkCircle.DevData.PushAngle.exists_pt_eq_page",
+        "GX.GammaLinkCircle.DevData.PushAngle.exists_pt_eq_window",
+        "GX.GammaLinkCircle.DevData.PushAngle.pt_mem_sing_iff",
+        "GX.GammaLinkCircle.DevData.PushAngle.minkQ_M"
+      ],
+      "note": "Stronger than asked: every point y with r(y)(|kappa| + K) <= 1, singular ones included, is A.pt x with rho >= 0, the same bounds as exists_pt_eq, and rho > 0 iff y is regular. The de Sitter annulus is Q(M) = rho^2 - T^2 > 0 (minkQ_M)."
+    },
+    {
+      "claim": "(ii) A.pt x = A.pt x' iff T = T', rho = rho' and phi, phi' differ by the deck action of the holonomy",
+      "status": "closed",
+      "decls": [
+        "GX.GammaLinkCircle.DevData.PushAngle.pt_eq_pt_iff",
+        "GX.GammaLinkCircle.DevData.PushAngle.eq_of_lam_mul",
+        "GX.GammaLinkCircle.DevData.PushAngle.lam_antitone",
+        "GX.GammaLinkCircle.DevData.PushAngle.page_eq_of_pagePt_eq",
+        "GX.GammaLinkCircle.DevData.PushAngle.vlift_inv"
+      ],
+      "note": "For rho, rho' >= 0: A.pt x = A.pt x' iff T = T', rho = rho' and (rho = 0 or there is n in Z with psi phi' = psi phi + n). It holds for all (T, rho), with no smallness assumption: the factor lam of kStraightInv o pushGr is antitone in Q, so M -> lam M . M is injective on the frame invariants (T, |cz|)."
+    },
+    {
+      "claim": "(iii) the line points near the vertex are the limits rho -> 0, with T a strictly monotone function of the line's proper time theta",
+      "status": "closed",
+      "decls": [
+        "GX.GammaLinkCircle.DevData.PushAngle.pt_sin_lineTheta",
+        "GX.GammaLinkCircle.DevData.PushAngle.exists_singLine_of_abs_le",
+        "GX.GammaLinkCircle.DevData.PushAngle.lineTheta_lt_iff_sin_lt",
+        "GX.GammaLinkCircle.DevData.PushAngle.tendsto_pt_line",
+        "GX.GammaLinkCircle.DevData.PushAngle.ta_lineUnit"
+      ],
+      "note": "Explicitly T = sin(theta_p(s)): A.pt (sin theta_p(s), 0, phi) = singLine L s for every phi, whenever cos theta_p(s) >= 0. For |T| <= 1 the point over (T, 0, phi) is the line point of proper time arcsin T. On the arc cos theta >= 0 inside ]-pi, pi[, theta < theta' iff sin theta < sin theta'."
+    },
+    {
+      "claim": "(iv) a homeomorphism from a neighbourhood of {rho = 0} in the quotient of {(T, rho, phi)} onto a neighbourhood of the vertex, regular points to rho > 0",
+      "status": "closed",
+      "decls": [
+        "GX.GammaLinkCircle.DevData.PushAngle.lineCylDom",
+        "GX.GammaLinkCircle.DevData.PushAngle.lineCylMap",
+        "GX.GammaLinkCircle.DevData.PushAngle.exists_isQuotientMap_lineCylMap",
+        "GX.GammaLinkCircle.DevData.PushAngle.lineCylHomeo",
+        "GX.GammaLinkCircle.DevData.PushAngle.lineCylHomeo_mk",
+        "GX.GammaLinkCircle.DevData.PushAngle.lineCylMap_eq_iff",
+        "GX.GammaLinkCircle.DevData.PushAngle.exists_mem_lineCylDom",
+        "GX.GammaLinkCircle.DevData.PushAngle.isOpen_pt_preimage_ball"
+      ],
+      "note": "The domain is lineCylDom eps = {rho >= 0} meet pt^-1(Susp.ball eps), over every angle phi. It is relatively open in {rho >= 0} and contains {rho >= 0, |T| + rho < delta}. For eps up to some eps0 > 0, lineCylMap eps onto Susp.ball eps is a quotient map, and lineCylHomeo is Quotient (Setoid.ker (lineCylMap eps)) homeomorphic to Susp.ball eps. The kernel relation is (ii)'s (lineCylMap_eq_iff), and pt_mem_sing_iff sends regular points to rho > 0. The quotient property is proved through a compact window: |T| <= 1, 0 <= rho <= K/(|kappa| + K), and one period uIcc 0 phi1 of psi. The pt restricted to that window is a closed map into the Hausdorff e(e(L)), it is already onto the ball, and IsQuotientMap.of_comp then lifts the property to the whole domain."
+    }
+  ],
+  "instances": [
+    "GX.GammaLinkCircle.DevData.exists_lineCyl_instance: the elliptic circle of cone angle pi (exists_elliptic_pi at the pole, time-like), developing data (nonempty_devData) and angle data (nonempty_pushAngle). Its chart is a quotient map for every eps <= eps0, and the regular de Sitter point x = (0, delta/2, 0) (|T| < rho) lies in lineCylDom eps0. No new hypothesis is introduced anywhere: every theorem takes only A : Delta.PushAngle, and where a bound hypothesis hb appears it is the one of exists_pt_eq, discharged by exists_bounds_vlift."
+  ],
+  "extra_decls": [
+    "GX.GammaLinkCircle.DevData.PushAngle.eq_of_lam_mul",
+    "GX.GammaLinkCircle.DevData.PushAngle.lam_antitone",
+    "GX.GammaLinkCircle.DevData.PushAngle.lam_eq_one",
+    "GX.GammaLinkCircle.DevData.PushAngle.page_eq_of_pagePt_eq",
+    "GX.GammaLinkCircle.DevData.PushAngle.vlift_inv",
+    "GX.GammaLinkCircle.DevData.PushAngle.minkQ_pt_neg",
+    "GX.GammaLinkCircle.DevData.PushAngle.ta_lineUnit"
+  ],
+  "findings": [
+    "N37 section 5 is confirmed as stated (refuted-if not met). The restriction of PushOffLocal's exists_pt_eq (GX/BBS/PushOffLocal.lean l.707, hypothesis hy : y in suspCone (hypPart b)) is only used there for the final clause rho < +-T. With the hypothesis dropped, the same proof covers the de Sitter annulus and the line (exists_pt_eq_page, exists_pt_eq_all).",
+    "(ii) needs no smallness: the identification A.pt x = A.pt x' is characterised for all (T, rho) with rho >= 0, not only near the vertex. For rho = 0 the angle is free, which the note's wording ('phi, phi' differ by the deck action') leaves implicit. For rho < 0 the map pt is not a chart (pagePt ignores the sign of beta), so the domain is rho >= 0.",
+    "The relation of (iii) is exact: T = sin theta_p(s) on the arc cos theta_p(s) >= 0. The frame time coordinate of the line's unit vector is 1 (ta_lineUnit), because the frame lies in SO0(1,2) and is orthochronous."
+  ],
+  "questions": [
+    "'phi, phi' differ by the deck action of the holonomy' is read as: the page parameters psi phi, psi phi' differ by an integer (the deck group of E : R -> L acting on s = psi phi). psi is not assumed injective (PushAngle does not say so), so the statement is phrased through psi, not as phi' - phi in (cone angle) Z.",
+    "'a homeomorphism from a neighbourhood of {rho = 0} in the quotient' is read as the homeomorphism Quotient (Setoid.ker lineCylMap) onto Susp.ball eps, over the domain {rho >= 0} meet pt^-1(ball eps). The quotient is not identified with a named space (R x H_alpha, or the cone over L); that identification stays with T-bbs-s6-line-time."
+  ],
+  "kb_proposals": [
+    "PushAngle.pt reaches every point near the vertex, singular ones included (rho = 0), and its fibres are the psi-deck orbits: use LineCylinderChart's exists_pt_eq_all and pt_eq_pt_iff rather than exists_pt_eq, whose suspCone hypothesis only serves its rho < +-T clause.",
+    "A continuous surjection onto a Hausdorff space is a quotient map as soon as its restriction to a compact subset is already onto: use IsClosedMap.restrictPreimage, then IsClosedMap.isQuotientMap, then IsQuotientMap.of_comp. Topology.IsQuotientMap.homeomorph expects the map bundled as a ContinuousMap; pass (f := ⟨g, hg⟩).",
+    "On a time-like line at kappa = -1, the line point of proper time theta with cos theta >= 0 is A.pt (sin theta, 0, phi) for every phi (pt_sin_lineTheta): the graph chart's T coordinate is sin of the proper time."
+  ],
+  "notes": "One new file, 0 sorry, standard axioms, imports strict GX only (PushOffLocal, LineProperTime). Everything lives in namespace GX.GammaLinkCircle.DevData(.PushAngle). The only existing file touched is scaffold/GXScaffold.lean, with one import line. No linter option is set. The docstring lines over 100 characters are in the module docstring only, as in PushOffLocal."
+}

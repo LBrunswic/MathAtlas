@@ -1,0 +1,58 @@
+{
+  "target": "T-bbs-s6-line-cylinder-chart",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [],
+  "research_claims": [
+    {
+      "claim": "(i) every point near the vertex is A.pt x, rho >= 0",
+      "faithful": true,
+      "marked_correctly": true,
+      "decls": ["exists_pt_eq_all", "exists_pt_eq_page", "exists_pt_eq_window", "pt_mem_sing_iff", "minkQ_M"],
+      "notes": "exists_pt_eq_all quantifies over every y : Susp (BiSusp L) with r(y)(|kappa| + K) <= 1. It has no suspCone or regularity hypothesis and concludes A.pt x = y, 0 <= rho, |T| <= r(|kappa|+K), rho <= rK, and (0 < rho iff y is not singular). That is at least the target's (i), which asks only for regular points with rho > 0. The bound hypothesis hb is the one exists_pt_eq already has, and Delta.exists_bounds_vlift discharges it for every frame, so it is not an added restriction. The free kappa in pt_mem_sing_iff and exists_pt_eq_all is harmless: sing_eq shows that the singular set does not depend on kappa. minkQ_M gives Q(M) = -T^2 + rho^2 for rho >= 0, so the de Sitter annulus is |T| < rho, and the frame is the one used by PushAngle.M."
+    },
+    {
+      "claim": "(ii) fibres",
+      "faithful": true,
+      "marked_correctly": true,
+      "decls": ["pt_eq_pt_iff", "eq_of_lam_mul", "lam_antitone", "page_eq_of_pagePt_eq", "vlift_inv"],
+      "notes": "For all x, x' with rho, rho' >= 0 and no smallness assumption: A.pt x = A.pt x' iff T = T', rho = rho' and (rho = 0 or there is n : Z with psi phi' = psi phi + n). Through psi, this is the deck action. pt depends on phi only through s = psi phi (PushOffLocal l.424-435), and Delta.E is 1-periodic with vlift (s + n) = hol^n vlift s (vlift_inv, Delta.periodic.fiber). The relation s -> s + n is therefore exactly the deck group of E : R -> L acting on the page parameter. It is the right formulation because PushAngle does not require psi to be injective. The rho = 0 disjunct, where the angle is free, is the collapse the target names ('rho = 0 collapsed in phi'). My probe on the instance confirmed that both branches are genuine: A.pt (0,0,0) = A.pt (0,0,1), and a regular de Sitter point is identified with (T, rho, phi') for some phi' != phi with psi phi' = psi phi + 1."
+    },
+    {
+      "claim": "(iii) line points, T = sin theta",
+      "faithful": true,
+      "marked_correctly": true,
+      "decls": ["pt_sin_lineTheta", "exists_singLine_of_abs_le", "lineTheta_lt_iff_sin_lt", "tendsto_pt_line", "ta_lineUnit"],
+      "notes": "lineTheta P s = timeSign P * 2 arctan(s sqrt(-Q P)/2), from the strict LineProperTime, with range ]-pi, pi[. pt_sin_lineTheta proves A.pt (sin theta_p(s), 0, phi) = singLine L s for every phi whenever cos theta_p(s) >= 0. The proof goes through ta_lineUnit = 1, which is derived from isFutureTimelike_lineUnit and the frame's isFutureTimelike_iff, so the orthochronous sign is genuinely checked and not assumed: T > 0 is the future half of the line. exists_singLine_of_abs_le covers every |T| <= 1. Combined with exists_pt_eq_all (singular points near the vertex are A.pt (T,0,phi) with |T| < 1), every line point near the vertex lies on the arc cos theta >= 0, so the checklist's 'which contains the line near the vertex' is supported. lineTheta_lt_iff_sin_lt is a lemma about real numbers (sin is strictly increasing on [-pi/2, pi/2]), and together with the two theorems above it gives the strict monotonicity. tendsto_pt_line is just continuity of pt at rho = 0 along rho -> 0+. That is weak but true, and it is what the target asks ('the line points are the limits rho -> 0')."
+    },
+    {
+      "claim": "(iv) the chart",
+      "faithful": true,
+      "marked_correctly": true,
+      "decls": ["lineCylDom", "lineCylMap", "exists_isQuotientMap_lineCylMap", "lineCylHomeo", "lineCylHomeo_mk", "lineCylMap_eq_iff", "exists_mem_lineCylDom", "isOpen_pt_preimage_ball"],
+      "notes": "Susp.ball eps = {r < eps} is an open neighbourhood of the vertex in the whole Susp (BiSusp L), so it contains de Sitter, line and e(H^+-) points alike. lineCylDom eps = {rho >= 0} meet pt^-1(ball eps), over all phi in R. It is saturated for the relation (it is a preimage) and relatively open in {rho >= 0} (isOpen_pt_preimage_ball). It contains {rho >= 0, |T| + rho < delta} (exists_mem_lineCylDom, by PushOffLocal.pt_r_le). The quotient-map argument is sound. Kc = [-1,1] x [0, K/(|kappa|+K)] x uIcc 0 phi1 is compact, and the target is T2 (C.t2Space_susp), so g = pt on Kc is a closed map. IsClosedMap.restrictPreimage gives a closed continuous map g^-1(U) -> U. It is onto U because exists_pt_eq_window puts a preimage of every y in U inside Kc: |T| <= r(|kappa|+K) < 1, rho <= rK <= K/(|kappa|+K), and phi in one psi-period. It is therefore a quotient map, and IsQuotientMap.of_comp through the continuous inclusion g^-1(U) -> lineCylDom transfers this to lineCylMap. lineCylHomeo is the mathlib homeomorphism Quotient (Setoid.ker f) to the codomain of a quotient map. lineCylMap_eq_iff identifies the kernel with (ii)'s relation, and pt_mem_sing_iff sends regular points to rho > 0. For the target's purpose ('PushAngle's (T, rho, phi) chart a whole neighbourhood of the vertex, de Sitter annulus included') this is a genuine chart in the quotient sense: a homeomorphism from (domain)/(ii) onto an open neighbourhood of the vertex. The Lean quotient is of the open saturated domain rather than an open subset of the global quotient of {rho >= 0}. The two topologies agree (an open saturated subset of a quotient), but that is not proved, and SCOPE (a)/(b) disclose the form. Identifying the quotient with R x H_alpha is left to T-bbs-s6-line-time, also disclosed."
+    }
+  ],
+  "instance": {
+    "decl": "GX.GammaLinkCircle.DevData.exists_lineCyl_instance",
+    "ok": true,
+    "notes": "This is the elliptic circle of cone angle pi (exists_elliptic_pi at the pole, Q(p) < 0), with nonempty_devData and nonempty_pushAngle, a quotient chart for every eps <= eps0, and the regular de Sitter point (0, delta/2, 0) in lineCylDom eps0. My probe, written under the campaign directory and since deleted, ran on the same instance and found: (a) the line collapse A.pt (0,0,0) = A.pt (0,0,1); (b) a regular point identified with a distinct angle phi' with psi phi' = psi phi + 1; (c) (0,0,0) singular and in lineCylDom eps0; (d) lineCylHomeo built from hq eps0. No new hypothesis is introduced anywhere."
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "commands": [
+      "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/LineCylinderChart.lean: exit 0, no output",
+      "lake build GXScaffold.BBS.LineCylinderChart (after a one-shot pgrep: no lake build running): Build completed successfully (8675 jobs)",
+      "#print axioms on all 19 declarations named in the REPORT: [propext, Classical.choice, Quot.sound] for each",
+      "the file body under `import GX` with -DwarningAsError=true: exit 0 (no name clash with the strict library)",
+      "lake env lean scaffold/GXScaffold.lean (scaffold root, including NoCorresponding): exit 0",
+      "scripts/causal_import_gate.py: ok (DEC-33)"
+    ],
+    "notes": "The only occurrence of the string 'sorry' is the docstring's '0 `sorry`'. No set_option. The imports are GX.BBS.PushOffLocal and GX.BBS.LineProperTime, both strict, with no direct Causal import. No helper is named not_. A grep of GX/ and scaffold/ for the new names finds nothing outside this file."
+  },
+  "scope": "git status --short: this target contributes only scaffold/GXScaffold/BBS/LineCylinderChart.lean, one import line in scaffold/GXScaffold.lean (the other added line, GXScaffold.Lorentz.NoCorresponding, belongs to the concurrent closer), and campaign/T-bbs-s6-line-cylinder-chart/. The remaining modified paths (papers/*/certificate/restat*, roadmap/roadmap.toml, VertexGermSuspension, Lorentz/, the no-corresponding campaign) belong to other loops and agents.",
+  "docstring_contract": "lean-causal kb/0006 is satisfied: a title sentence; no label, so no mark (correct for a research target); a verbatim quote from papers/bbs/NOTES-3+1.md l.5903-5906 (N37 § 5); a Hypothesis checklist whose rows are all true as checked above; SCOPE (a)-(c), which is accurate; and a Provenance line (fabf563a, v4.31.0, matching lake-manifest.json).",
+  "findings": []
+}
