@@ -2942,3 +2942,147 @@ future side.** Let `U` be open, `S ∩ U` acausal in `U` (for `≤_U`) and a Cau
   § 6 targets. It is T-bbs-s6-chronal-neighbours (ready).
 - *What would settle this section:* `ChronalNeighbours.lean` compiled; then a chronal-extension
   lemma, or `PushUp` of the § 6 class, for the closedness.
+
+## N21 (2026-12-04) — after `Coincide`, `AdSCoverStatic` and `ChronalNeighbours`: a Cauchy surface is closed once curves extend in order (no push-up); the slice θ = 0 of ũAdS₃ in its domain of dependence through a static lemma; push-up at regular points
+
+*The planner's entry, for roadmap targets T-bbs-s6-image-cauchy (re-scoped, made ready),
+T-bbs-s6-pushup-regular (made ready), T-bbs-ads-domain-cauchy (new, ready),
+T-bbs-ads-slice-spacelike (new, planned) and T-bbs-ads-cauchy-record (new, planned).
+**[l]** is a verbatim quote of a strict declaration or docstring of lean-causal at the pin of
+lean-gx (`51cbb004`) or of lean-gx at the hub's `HEAD` (78186138), with its file. **[p]** is a
+verbatim quote of `papers/bbs/legacy/labeled/colI_v1.tex`. **[r]** is the planner's reasoning,
+checked against the declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** The closedness of `i(S′)` in `bbsrem:cauchy_embedding_image_cauchy` does not need
+  push-up. N20 § 5 found the gap: lean-causal's `CurvesExtend` puts the points of a curve on an
+  inextensible one, but says nothing about their order. The Zorn construction that proves it on a
+  T1, second countable space does keep the order. With an *ordered* extension, the classical
+  argument closes: every point of the closure that has chronal neighbours lies on `S` **[r]**.
+- **§ 2.** The κ = −1 Cauchy surface of record (AUDIT-1 of T-bbs-s6-coincide) factors into three
+  pieces. The first is a static lemma: the slice `t = 0` is a Cauchy surface of
+  `{|t| < f(x)}` in `ℝ × X`, for `f` 1-Lipschitz with complete superlevel sets. The second is the
+  space-like slice of ũAdS₃. The third is the assembly on the slab template **[r]**.
+- **§ 3.** Push-up at regular points needs no new idea; the N20 § 2 route stands, and its
+  dependencies are done.
+
+### 1. A Cauchy surface is closed
+
+**[p]** l.2587–2592: « If $i: M \to M'$ is a Cauchy embedding then the image $i(S')$ of any Cauchy
+surface $S'$ of $M$ is also a Cauchy surface in $M'$. […] It follows that the intersection
+$l \cap i(S')$ is non-empty and reduced to a single point: $i(S')$ is a Cauchy surface. »
+
+**[l]** `lean-causal/Causal/CauchyExtension.lean`, the definition `CurvesExtend`:
+« ∀ (c : ℝ → M) (a b : ℝ), a ≤ b → C.CausalCurveOn ⊤ c a b →
+∃ (I : Set ℝ) (c' : ℝ → M), C.Inextensible ⊤ I c' ∧ c '' Icc a b ⊆ c' '' I ».
+
+**[l]** `lean-causal/Causal/CurvesExtendSecondCountable.lean`, docstring of `tailFreeMor`:
+« **The morphisms**: `f : I → I'` strictly monotone, onto a sub-interval, with `c' ∘ f = c`
+(the `reparam` field of `Causality.StrictlyExtends`). »
+
+**[l]** The same file, `exists_tailFree_retraction`, conclusion (excerpt): « `MapsTo ρ I I₀ ∧
+MonotoneOn ρ I ∧ (∀ t ∈ I₀, ρ t = t) ∧ (∀ t ∈ I, c (ρ t) = c t)` ». The proof of
+`exists_inextensible_of_t1_secondCountable` builds the extension as `f ⟨ρ t, _⟩` for a morphism
+`f` into a maximal tail-free curve (`AbstractDev.exists_isMaximal_of_chainsInherit`,
+`tailFreeMor_inextensible_of_isMaximal`, both public).
+
+**[r]**
+- *Ordered extension.* `φ := f ∘ ρ` is monotone on `I`. Its image `f(I₀)` is order-connected,
+  and `γ (φ t) = c t`. So the same proof gives an inextensible `γ` over `J`, together with a
+  monotone `φ : I → J`, `φ '' I` order-connected and `γ ∘ φ = c` on `I`.
+- *Closedness.* Let `D` be causal and causally arc-connected on `N`, T1 and second countable. Let
+  `S` be achronal, acausal and `D.IsCauchySurface S`, and let `p ∈ closure S` with
+  `p ∈ D.Zminus ∩ D.Zplus`. Pick `a ≪ p ≪ b` and a chronal curve `c` over `[0, 2]` from `a`
+  through `p = c 1` to `b`. Extend it in order to `γ`, `φ`. Let `q = γ τ ∈ S`.
+  - (i) If `τ ∈ [φ 0, φ 2]`, then `τ ∈ φ '' [0, 2]`, so `q = c t`. For `t < 1`, `q ≪ p`
+    (`CurveOn.rel_of_lt`), and the open `I⁺(q)` meets `S` near `p`, against achronality. For
+    `t > 1` the argument is dual. Otherwise `q = p`.
+  - (ii) If `τ < φ 0`, then `q ≤ a`. The open `I⁺(a)` contains `p`, so it meets `S` at some `s`.
+    From `q ≤ a ≪ s` we get `q ≤ s`, hence `q = s` (acausal). Then `a ≤ q ≤ a`, so `a = q`
+    (causal), and `q ≪ q`, against achronality.
+  - (iii) If `τ > φ 2`, the argument is dual.
+
+  Hence `p ∈ S`. Push-up is not used; N20 § 5 had it as the alternative route, and it is no
+  longer needed.
+- *The remark.* Every point of a particle structure at κ = −1 is in `Zminus ∩ Zplus`
+  (`IsParticleStructure.mem_Zminus_inter_Zplus`). The image is achronal and acausal by
+  `isCauchySurface_image`, `IsCauchySurface.isAcausal` and `IsIso.isAchronal_image`. So for a
+  `T2`, second countable particle target with `D` causal, `isCauchySurfaceFor_image` holds with
+  neither `hcl` nor `hac`. The `T2`, second countable reading is DEC-274 (a)'s convention.
+  `D` causal is carried, as in `isCauchySurface_image`; the curation's second finding already
+  records that the paper assumes it implicitly.
+
+### 2. The slice θ = 0 of ũAdS₃ in its domain of dependence
+
+**[l]** `lean-causal/Causal/Model/StaticCauchy.lean`, module docstring: « Slices:
+`isCauchyTimeFunction_sub_const` (`t − t₀` is a Cauchy time function, `X` complete) and
+`isCauchySurface_slice` (every slice `{t = t₀}` is a Cauchy surface, `theo:geroch` (ii)⇒(iii)) ».
+
+**[l]** `lean-causal/Causal/Flat/Examples.lean`, docstring of `isCauchySurfaceOn_timeSlab`:
+« **The horizontal slice `t = c` is a Cauchy surface of the slab `{a < t < b}`** (`a < c < b`;
+ETT's `IsCauchySurfaceOn`, every inextensible causal curve of the slab). » Its proof extends a
+curve at an end through `Causality.futureExtensible_of_tendsto_opens` and
+`pastExtensible_of_tendsto_opens` (`Causal/Flat/Cosmological.lean`), which are stated for any
+Causality with closed `J^±(x)`, strongly causal, causally arc-connected and causal.
+
+**[r]**
+- *The static lemma.* Let `X` be a geodesic metric space and `f : X → ℝ` 1-Lipschitz, with
+  `{x | c ≤ f x}` complete for every `c > 0`. Put `U_f := {(t, x) | |t| < f x}`, which is open.
+  Then `{t = 0} ⊆ U_f` is a Cauchy surface of `U_f` for `staticCausality X`.
+  - *Meeting.* Let `γ` be an inextensible causal curve of `U_f` with `t > 0` all along it. The
+    time is monotone along `γ` and `d(x(s), x(s′)) ≤ t(s′) − t(s)` (`staticLe.dist_le`).
+  - So `f(x) − t` does not increase toward the past. The past tail stays in
+    `{f ≥ f(x(s₁)) − t(s₁)}`, a complete set, and the spatial part is Cauchy.
+  - The curve therefore has a past limit inside `U_f`, which contradicts inextensibility. The case
+    `t < 0` is dual. Otherwise `t ∘ γ` vanishes somewhere, by the intermediate value theorem.
+  - *Uniqueness* holds because a relation between two points of the slice forces equality
+    (`staticLe.eq_of_fst_eq`).
+  - Instances: `f ≡ 1` is the slab (cross-check against `isCauchySurfaceOn_timeSlab`), and
+    `f = 1 − |x|` on Euclidean space is the diamond.
+- *ũAdS₃.* Take `X = AdSHemi 2` and `f = π/2 − d(·, of 0)`. Its superlevel sets are closed round
+  balls of radius `< π/2`, bounded in the gnomonic coordinate, hence compact. The domain is
+  `{z | |θ_z| + d(Y_z, pole) < π/2}`, AUDIT-1's.
+- *The transport.* `adsCoverCausality_iff_static` and `Causal.isCausalIso_iff` give
+  `IsCausalIso adsCoverCausality (staticCausality (AdSHemi 2)) adsStaticHomeo`. Then
+  `IsCausalIso.isCauchySurfaceOn_image_iff` carries the slice.
+  `Causal.CausalIsoInvariance` is a lean-causal module that DEC-33's gate allows only under
+  `GX/{BTZ,Lorentz}`, so the file goes to `GX/Lorentz/`.
+  `Causality.isCauchySurfaceOn_iff_restrict_toSubtype` (`Causal.ErsEtaleMghd`) is not at the pin.
+  The assembly uses the slab's route instead (`IsEMorphism.isCauchySurface_iff` of the
+  inclusion).
+- *The space-like slice* (independent of the above). The slice `{θ = 0}` of `adsCoverStructure`
+  must be closed, edgeless (the angle along a curve from `I⁻_U(x)` to `I⁺_U(x)` crosses 0), and
+  acausal for FutPast's curves (`adsSphDist_le_of_isCausalCurve`: `d ≤ Δθ = 0` along a causal
+  curve with both ends on the slice, so the curve is constant).
+  - It must also be `C¹` space-like in every chart of the maximal atlas. A chart is locally
+    `g • π` (`maximalAtlas_adsCover`), and `π(0, y)` is `(√(1+|y|²), 0, y)` up to the convention
+    of `kCircleHomeo`. Its differential `v ↦ (⟨y, v⟩/√(1+|y|²), 0, v)` has `kMetric (−1)`-norm
+    `|v|² − ⟨y, v⟩²/(1+|y|²) > 0` for `v ≠ 0` (Cauchy–Schwarz), and `g` preserves `kMetric`.
+    This is to be checked against the coordinates `GX.kCircleHomeo` actually uses.
+- *The assembly.* It follows `slabStructure_isCauchySurfaceFor_slice`:
+  `IsIso.isSpacelikeSurface_image`, `IsIso.isAchronalFor_image`, the regular relational clauses
+  (`isAcausal_precausality`, `isAchronal_precausality`, `isLocTrans_kle_neg`) and the Cauchy
+  property through the inclusion.
+  - It gives the first κ = −1 term of `IsCauchySurfaceFor` and `IsGloballyHyperbolic`.
+  - It also gives a κ = −1 instance of `IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor`, at
+    `Subtype.val`.
+
+### 3. Push-up at regular points
+
+N20 § 2's route, unchanged; T-bbs-ads-cover-static and T-bbs-ads-cover-causality are done.
+**[l]** `lean-causal/Causal/GXStructure.lean`, docstring of `ChartIso`: « The chart `e` is an
+**isomorphism of topological spacetimes** from its source, with the causality `C`, onto its
+target, with `D` (SCOPE (c)): for every open `U` in the source and all `x, y ∈ U`,
+`x ≤_U y ↔ e x ≤_{e(U)} e y` and `x ≪_U y ↔ e x ≪_{e(U)} e y`. » The `locally` field of
+`GX.SingularChartStructure.IsIso.isEMorphismOn` proves exactly these two iff's on `ψ.source`,
+for `C`, `D` extending the precausalities **[r]**.
+
+### 4. What would settle this entry
+
+- § 1: `CauchyImageClosed.lean` compiled with the ordered extension, the closedness lemma, and
+  `isCauchySurfaceFor_image` without `hcl`/`hac` for particle targets. If the ordered extension
+  fails, look first at whether `f '' I₀` is order-connected.
+- § 2: `StaticDomainCauchy.lean` (the static lemma and its ũAdS₃ transport) and `AdSSlice.lean`
+  compiled, then the assembly.
+- § 3: `PushUpRegular.lean` compiled.

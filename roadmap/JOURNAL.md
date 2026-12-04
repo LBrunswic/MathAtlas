@@ -1793,3 +1793,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 2d3a81ef 707d614d 594c9f3a 856710a7 (ledgers) 058bc22c
 - wall time: 11:38–12:35; agents in parallel: 3
 - next: no BBS closer ready: the planner (a κ = −1 Cauchy surface of record, the AUDIT-1 route of T-bbs-s6-coincide; T-bbs-s6-pushup-regular now that ũAdS₃ has push-up; T-bbs-s6-image-cauchy; T-bbs-s6-pushup at line points)
+
+## 2026-12-04 12:20 · plan (BBS, fourteenth)
+- planner: ready T-bbs-s6-image-cauchy (re-scoped: closedness through an ordered inextensible extension, no push-up), T-bbs-s6-pushup-regular, new T-bbs-ads-domain-cauchy (the slice t = 0 a Cauchy surface of {|t| < f} in a static spacetime, f 1-Lipschitz; ũAdS₃ instance; in GX/Lorentz for the DEC-33 gate); new planned T-bbs-ads-slice-spacelike, T-bbs-ads-cauchy-record (the first κ = −1 Cauchy surface of record, AUDIT-1 of T-bbs-s6-coincide); NOTES N21
+- delegated ruling DEC-278: bbsrem:cauchy_embedding_image_cauchy of record for particle targets at κ = −1, no closedness, acausality or push-up hypothesis
+- curation: the image-cauchy row's blocker re-pointed
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-image-cauchy, T-bbs-s6-pushup-regular, T-bbs-ads-domain-cauchy
