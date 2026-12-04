@@ -1,0 +1,70 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-chronal-neighbours",
+  "files": ["scaffold/GXScaffold/BBS/ChronalNeighbours.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "research_claim": {
+    "source": "papers/bbs/NOTES-3+1.md N20 § 5 (roadmap row T-bbs-s6-chronal-neighbours)",
+    "status": "closed",
+    "statement": "At kappa = -1, every point of a particle structure lies in Zminus ∩ Zplus of every Causality D with D.toPrecausality = A.precausality; corollary: IsCauchyEmbeddingFor.bordgh with hZ discharged for particle-structure targets.",
+    "decls": [
+      "GX.SingularChartStructure.IsParticleStructure.mem_Zminus_inter_Zplus",
+      "GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh_of_isParticleStructure"
+    ],
+    "generalisations": [
+      "Regular points: any singular (-1)-structure, no particle hypothesis (GX.SingularChartStructure.mem_Zplus_of_notMem_sing, mem_Zminus_of_notMem_sing).",
+      "Singular points: any vertex reading IsSingLinePointVia x Δ whose ℍ⁺(𝔢(L)) (resp. ℍ⁻) is non-empty, so any link type with a local future (past), not only time-like ones (GX.SingularChartStructure.IsSingLinePointVia.mem_Zplus, mem_Zminus)."
+    ],
+    "hypotheses": [
+      {"roadmap": "κ = −1", "here": "kept", "note": "the time rotation and futIn_ball_eq_all are κ = −1 tools"},
+      {"roadmap": "particle structure", "here": "kept for the assembly; weakened in the pointwise lemmas", "note": "see generalisations"},
+      {"roadmap": "every Causality C extending A.precausality", "here": "D.toPrecausality = A.precausality", "note": "as printed in the row"},
+      {"roadmap": "corollary: bordgh with hZ dropped", "here": "bordgh_of_isParticleStructure", "note": "the other hypotheses of bordgh are unchanged: T2, second countable, D causal, D.LocallyPushUp"}
+    ]
+  },
+  "decls": [
+    "GX.kRot_exp_apply",
+    "GX.kRot_exp_mem_kModel",
+    "GX.klt_kRot_exp",
+    "GX.exists_small_kRot_angle",
+    "GX.exists_klt_near_right",
+    "GX.exists_klt_near_left",
+    "GX.SingularChartStructure.mem_Zplus_of_notMem_sing",
+    "GX.SingularChartStructure.mem_Zminus_of_notMem_sing",
+    "GX.SingularChartStructure.IsSingLinePointVia.mem_Zplus",
+    "GX.SingularChartStructure.IsSingLinePointVia.mem_Zminus",
+    "GX.GammaLinkCircle.DevData.hypPart_nonempty_of_timelike",
+    "GX.SingularChartStructure.IsParticleStructure.mem_Zminus_inter_Zplus",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh_of_isParticleStructure",
+    "GX.adsCover_mem_Zminus_inter_Zplus",
+    "GX.exists_singular_mem_Zminus_inter_Zplus"
+  ],
+  "instances": [
+    "GX.adsCover_mem_Zminus_inter_Zplus: in ũAdS₃ (adsCoverStructure, a particle structure by GX.adsCoverStructure_isParticleStructure) with its § 6 Causality adsParticleCausality, every point is in Zminus ∩ Zplus.",
+    "GX.exists_singular_mem_Zminus_inter_Zplus: the elliptic local model e(𝔢(L)) of cone angle π (GX.exists_isMassiveParticleStructure), a particle structure with a non-empty singular set at κ = −1; with its § 6 Causality every point, singular points included, is in Zminus ∩ Zplus.",
+    "The only new hypothesis of the corollary (B.IsParticleStructure at κ = −1 in place of hZ) has both instances above. No κ = −1 Cauchy embedding meeting every other hypothesis of bordgh (local push-up) is built here; that belongs to T-bbs-ads-cover-static and T-bbs-s6-pushup."
+  ],
+  "findings": [
+    "No finding on the paper. The hypothesis hZ of GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh (bbscor:bordgh, colI_v1.tex l.2635–2647, ruled reading DEC-276 (a)) holds automatically at κ = −1 when the target is a particle structure, at every point rather than only on i(S). For the § 6 class, the ruled reading needs no chronal-neighbour hypothesis; local push-up is still assumed."
+  ],
+  "questions": [],
+  "route": "As in the roadmap row, with one change at regular points. Instead of the geodesic t ↦ cos t·q + sin t·v, the file uses the AdS time rotation kRot (Circle.exp θ) of the (x₀, t)-plane, already in KappaModel. It gives KLt(−1) a (R_θ a) whenever 0 < sin θ and (1 − cos θ)(a₀² + a_t²) < 2, through klt_neg_one_iff. Its endpoint is joined to a by a chord (hasChords_neg, curveJoin_chord) inside the chart image of the neighbourhood. At singular points the radial curves of futIn_ball_eq_all are used, with the cone over ℍ^±(𝔢(L)) non-empty by hypPart_count (one component each at a time-like p). A single curve of record gives D.lt ⊤ through lt_iff_of_toPrecausality.",
+  "extra_decls": [
+    "GX.exists_klt_near_right",
+    "GX.exists_klt_near_left",
+    "GX.SingularChartStructure.mem_Zplus_of_notMem_sing",
+    "GX.SingularChartStructure.mem_Zminus_of_notMem_sing",
+    "GX.SingularChartStructure.IsSingLinePointVia.mem_Zplus",
+    "GX.SingularChartStructure.IsSingLinePointVia.mem_Zminus",
+    "GX.GammaLinkCircle.DevData.hypPart_nonempty_of_timelike"
+  ],
+  "kb_proposals": [
+    "At κ = −1 every point of a particle structure is in Zminus ∩ Zplus of any Causality extending its precausality (GX.SingularChartStructure.IsParticleStructure.mem_Zminus_inter_Zplus, BBS/ChronalNeighbours). A hypothesis hZ of that form can be discharged in one line.",
+    "Points of X₋₁ chronologically after a near a, arbitrarily close: GX.exists_klt_near_right and exists_klt_near_left, through the AdS time rotation kRot (Circle.exp θ) (GX.kRot_exp_apply gives it in cos/sin coordinates)."
+  ],
+  "notes": "Sorry-free; passes lake env lean -DwarningAsError=true; lake build GXScaffold.BBS.ChronalNeighbours succeeded and rebuilt no GX.* or mathlib module. Imports only strict GX modules (BordGH, ClosureAchronal, FutPastConverseAll, ParticleStructure), so it is ready to graduate to GX/BBS/ChronalNeighbours.lean (the path the roadmap title names). One import line was appended to scaffold/GXScaffold.lean after InteractionClauseOpen."
+}

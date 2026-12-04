@@ -1,0 +1,44 @@
+{
+  "target": "T-bbs-s6-chronal-neighbours",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "(none: research target, no ledger label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Nothing is marked. bbscor:bordgh is mentioned in the docstring only in backticks (it is marked in GX.BBS.BordGH, not here). REPORT labels: [] as dispatched."
+    }
+  ],
+  "statement_checks": [
+    {
+      "decl": "GX.SingularChartStructure.IsParticleStructure.mem_Zminus_inter_Zplus",
+      "faithful": true,
+      "notes": "A : SingularKStructure (-1) M (kappa = -1), hA : A.IsParticleStructure, hD : D.toPrecausality = A.precausality for an arbitrary D : Causal.Causality M, every x : M; conclusion x ∈ D.Zminus ∩ D.Zplus. Zplus/Zminus are lean-causal's own Causal.Causality.Zplus/Zminus (#print: {p | ∀ U ∈ 𝓝 p, (C.Iplus ⊤ {p} ∩ U).Nonempty}, Causal/Properties.lean:137,140), not copies. IsParticleStructure is the existing strict GX predicate (GX.BBS.ParticleStructure), not redefined. The pointwise lemmas behind it are strictly more general (regular points of any singular (-1)-structure; vertex readings with non-empty hypPart, any link type)."
+    },
+    {
+      "decl": "GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh_of_isParticleStructure",
+      "faithful": true,
+      "notes": "Conclusion is the 13-conjunct conclusion of IsCauchyEmbeddingFor.bordgh (BordGH.lean:371) verbatim. Hypotheses: same T2Space N, SecondCountableTopology N, h, hD : D.IsCausal, hpush : D.LocallyPushUp; hZ replaced by hB : B.IsParticleStructure. The only other change is the specialisation kappa = -1 (bordgh is kappa-generic), which the target title fixes and the docstring states. Proof is h.bordgh hD hpush (fun y _ => hB.mem_Zminus_inter_Zplus h.2.2.1 y)."
+    },
+    {
+      "decl": "GX.exists_singular_mem_Zminus_inter_Zplus",
+      "faithful": true,
+      "notes": "Non-vacuous: provides (Δ.liftedSusp.kSuspStructure (-1)).sing.Nonempty (from exists_isMassiveParticleStructure, singular point Susp.mk (BiSusp.north L, 0)) and an actual Causality adsParticleCausality hA whose precausality equals A's, with every x (singular ones included) in Zminus ∩ Zplus. GX.adsCover_mem_Zminus_inter_Zplus gives the regular instance in ũAdS₃."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/ChronalNeighbours.lean: rc 0, no output. taskset -c 0-11 lake build GXScaffold.BBS.ChronalNeighbours: Build completed successfully (8814 jobs). The only textual 'sorry' is in the docstring ('0 sorry'). No set_option. #print axioms on all 15 declarations of the REPORT: [propext, Classical.choice, Quot.sound]; probe written under the campaign directory and deleted."
+  },
+  "other_checks": {
+    "causal_import": "none: imports GX.BBS.BordGH, GX.BBS.ClosureAchronal, GX.BBS.FutPastConverseAll, GX.BBS.ParticleStructure only",
+    "name_clashes": "none: each of the 15 new names occurs only in this file across GX/ and scaffold/ (including the concurrent Coincide.lean and AdSCoverStatic.lean)",
+    "not_prefix": "no declaration starts with not_",
+    "scope": "git diff of lean-gx/scaffold/GXScaffold.lean is exactly one added line (import GXScaffold.BBS.ChronalNeighbours). The other modified paths in git status (papers/*/certificate/restatements.toml, RESTATED.md, restate CHECK files, roadmap/roadmap.toml) and the untracked Coincide.lean/AdSCoverStatic.lean were present at the start of this audit and belong to other loops/closers; nothing attributable to this closer outside its dispatch.",
+    "docstring_contract": "Title, main declarations, Hypothesis checklist and SCOPE (disclosed) present and accurate; Provenance line present. No '>' quote block, consistent with a label-less research target (the row's quoted Zplus definition is cited inline)."
+  },
+  "findings": []
+}
