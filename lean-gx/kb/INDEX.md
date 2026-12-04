@@ -711,3 +711,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0706](entries/0706-the-assembly-exists-isonear-line-t-bbs-s.md) | pattern | The assembly exists_isoNear_line (T-bbs-s6-line-time) needs hcos (cos θ_p(s) ≥ 0 on the li |
 | [0707](entries/0707-the-arc-condition-hcos-cos-p-s-0-on-the.md) | pattern | The arc condition hcos (cos θ_p(s) ≥ 0 on the line points of Susp.ball ε) follows from hT  |
 | [0708](entries/0708-gx-vertexstaticchartiso-proves-gx-vertex.md) | pattern | GX.vertexStaticChartIso proves GX.VertexStaticChartIso outright; the ConeSliceLine results |
+| [0709](entries/0709-tarentin-and-push-up-of-a-causality-of-r.md) | pattern | Tarentin and push-up of a Causality of record of a particle structure at kappa = -1 are pr |
+| [0710](entries/0710-the-unfolded-tarentinon-crosses-a-causal.md) | pattern | The unfolded TarentinOn crosses a Causal.ChartIso on opens inside the source (GX.ParticleC |
+| [0711](entries/0711-at-a-singular-point-of-a-particle-struct.md) | pattern | At a singular point of a particle structure, exists_chartIso_static_of_mem_sing gives one  |
+| [0712](entries/0712-extensionfor-ofmem-re-reads-an-extension.md) | pattern | ExtensionFor.ofMem re-reads an extension in another class with the same data, and IsCommon |
+| [0713](entries/0713-the-interface-s-exists-mor-t2space-needs.md) | pattern | The interface's exists_mor_t2Space needs its class closed under restriction; for a class t |
+| [0714](entries/0714-to-refute-global-hyperbolicity-of-a-stat.md) | pattern | To refute global hyperbolicity of a static Causality ℝ × X with X non-compact of bounded d |
+| [0715](entries/0715-every-point-of-a-particle-structure-at-k.md) | pattern | Every point of a particle structure at kappa = -1 has a static chart |
+| [0716](entries/0716-in-staticcausality-x-the-open-vertical-d.md) | pattern | In staticCausality X the open vertical diamond {z / dist p.2 z.2 < z.1 - p.1 + eps and dis |

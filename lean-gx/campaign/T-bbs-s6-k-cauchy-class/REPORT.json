@@ -1,0 +1,62 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-k-cauchy-class",
+  "files": ["scaffold/GXScaffold/Lorentz/CauchyClass.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.adsCover_causalExtensionTargets",
+    "GX.not_globallyHyperbolic_adsCoverCausality",
+    "GX.SingularChartStructure.not_noCorrCausal_causalExtensionTargets",
+    "GX.SingularChartStructure.cauchyExtensionTargets",
+    "GX.SingularChartStructure.cauchyExtensionTargets_sub",
+    "GX.SingularChartStructure.ExtensionFor.isGloballyHyperbolicFor",
+    "GX.SingularChartStructure.ExtensionFor.toCauchy",
+    "GX.SingularChartStructure.ExtensionFor.toCausal",
+    "GX.SingularChartStructure.ExtensionFor.cauchyOrderIso",
+    "GX.SingularChartStructure.ExtensionFor.cauchyOrderIso_apply",
+    "GX.SingularChartStructure.ExtensionFor.cauchyOrderIso_symm_apply",
+    "GX.SingularChartStructure.ExtensionFor.isMax_toCauchy_iff",
+    "GX.SingularChartStructure.ExtensionFor.isMax_toCausal_iff",
+    "GX.SingularChartStructure.NoCorrSlice.mono",
+    "GX.SingularChartStructure.NoCorrGerm.mono",
+    "GX.SingularChartStructure.NoCorrCausal.mono",
+    "GX.SingularChartStructure.noCorrInterface_cauchyExtensionTargets",
+    "GX.SingularChartStructure.NoCorrInterface.exists_mor_t2Space_of_sub",
+    "GX.SingularChartStructure.exists_isIso_of_isMax_of_cauchy",
+    "GX.SingularChartStructure.exists_isIso_of_isMax_of_cauchy'",
+    "GX.StaticDomainMember.adsStaticDomain_cauchyExtensionTargets",
+    "GX.StaticDomainMember.adsStaticDomain_cauchy_K",
+    "GX.StaticDomainMember.adsStaticDomain_toCauchy_instance"
+  ],
+  "status": "closed (research target, every roadmap item proved; nothing marked: no label of its own, and bbsprop:extension2 still rests on (K) for the Cauchy class)",
+  "marked": false,
+  "findings": [
+    "Roadmap item (1), N40 § 2 confirmed in Lean: (AdSCover 2, adsCoverStructure, adsCoverCausality) is a member of causalExtensionTargets, of record (the precausality identity is rfl), and adsCoverCausality is not globally hyperbolic: through isCausalIso_adsStaticHomeo and Causal.staticCausality.le_top_iff, the diamond J((0, o), (2π, o)) contains {π} × AdSHemi 2 (every hemisphere distance is ≤ π, adsSphDist_le_pi), whose projection would make AdSHemi 2, hence EuclideanSpace ℝ (Fin 2), compact. So NoCorrCausal causalExtensionTargets.{0} is refuted (not_noCorrCausal_causalExtensionTargets), and GermExtLine.exists_isIso_of_isMax_of_lineSlice and NoCorresponding.NoCorrInterface.exists_isIso_of_isMax are vacuous at universe 0 as stated. This is about a hypothesis of the library's interface, not about a printed statement of the paper: bbsprop:extension2 (colI_v1.tex l.2686–2765) is untouched.",
+    "Roadmap items (2) and (3), DEC-286: cauchyExtensionTargets is defined verbatim; the extensions of DEC-279's class and of the Cauchy class are order-isomorphic by the identity on the data (cauchyOrderIso; the Cauchy surface of record is i(S), the third clause of ExtensionFor.isCauchy), so IsMax transfers both ways; and bbsprop:extension2 for DEC-279's class (two maximal extensions isometric over M) follows from NoCorrCausal cauchyExtensionTargets alone (exists_isIso_of_isMax_of_cauchy), the slice fields being proved (VertexStaticChart) and the germ fields following from (K) (noCorrGerm_line with hP the projection).",
+    "Route deviation, disclosed (SCOPE (c)): the roadmap's « NoCorrInterface.exists_isIso_of_isMax on the transferred extensions » does not apply as such, because exists_mor_t2Space needs RestrictClosed of its class and the Cauchy class is not closed under restriction (an open subset of a member need carry no Cauchy surface). The proof instead uses the interface only for Thm 3.13's Hausdorff gluing (NoCorrInterface.t2Space_gluing on the Cauchy-class copies of e₁, e₂, along a maximal common sub-extension taken in DEC-279's class: IsCommonSub sees only the data), and keeps the common sub-extension and the push-out in DEC-279's class, which is closed under both (new general lemma NoCorrInterface.exists_mor_t2Space_of_sub: any class P ⊆ DEC-279's, closed under restriction, whose two targets lie in a class Q ⊆ DEC-279's carrying the interface)."
+  ],
+  "questions": [
+    "Universe (SCOPE (a)): the refutation is of NoCorrCausal causalExtensionTargets.{0}, since AdSCover 2 : Type. At another universe it needs a ULift of ũAdS₃ and the transport of a singular κ-structure (with IsParticleStructure) along a homeomorphism, which the library does not have. Reading taken: the universe-0 refutation suffices to show the (K) hypothesis is vacuous as a class property; the positive results (items 2, 3) are universe-polymorphic."
+  ],
+  "instance": [
+    "GX.StaticDomainMember.adsStaticDomain_cauchyExtensionTargets: the static domain {|θ| + d(Y, Y₀) < π/2} of ũAdS₃ is a member of cauchyExtensionTargets (adsStaticDomain_causalExtensionTargets and the Cauchy surface of record θ = 0, adsStaticDomain_isCauchySurfaceFor_adsSlice).",
+    "GX.StaticDomainMember.adsStaticDomain_cauchy_K: that member, of record, has (K)'s conclusion (GH, Tarentin, push-up, both slabs compact), so (K) on the Cauchy class is not refuted by the static domain the way it is on DEC-279's class by ũAdS₃.",
+    "GX.StaticDomainMember.adsStaticDomain_toCauchy_instance: the base extension of the marked static domain in DEC-279's class, its toCauchy a member of the Cauchy class, toCausal ∘ toCauchy = id by rfl, carrier non-empty.",
+    "The hypothesis NoCorrCausal cauchyExtensionTargets of exists_isIso_of_isMax_of_cauchy has no instance: it is global hyperbolicity of every member of the Cauchy class (N40 § 3), the open step T-bbs-s6-cauchy-strongly-causal and the engine's graduation."
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.NoCorrInterface.exists_mor_t2Space_of_sub",
+    "GX.SingularChartStructure.NoCorrSlice.mono",
+    "GX.SingularChartStructure.NoCorrGerm.mono",
+    "GX.SingularChartStructure.NoCorrCausal.mono"
+  ],
+  "kb_proposals": [
+    "ExtensionFor.ofMem re-reads an extension in another class with the same data, and IsCommonSub, Mor and the preorder see only the data, so a Maximal (IsCommonSub e₁ e₂) W of one class is one of the other by defeq (no rewriting needed).",
+    "The interface's exists_mor_t2Space needs its class closed under restriction; for a class that is not (the Cauchy class), take the common sub-extension in a restriction-closed superclass and use the interface only for t2Space_gluing (NoCorrInterface.exists_mor_t2Space_of_sub).",
+    "To refute global hyperbolicity of a static Causality ℝ × X with X non-compact of bounded diameter D, project the diamond J((0, x), (2D, x)) to X: it contains {D} × X (Causal.staticCausality.le_top_iff), as in GX.not_globallyHyperbolic_adsCoverCausality."
+  ],
+  "notes": "Imports only strict GX modules (GX.Lorentz.GermExtLine, GX.Lorentz.VertexStaticChart, GX.Lorentz.StaticDomainMember); passes lake env lean -DwarningAsError=true, after import GX, and causal_import_gate.py; no linter option set. Ready to graduate as GX/Lorentz/CauchyClass.lean (the roadmap title's path). One import line added at the end of scaffold/GXScaffold.lean."
+}

@@ -230,6 +230,9 @@ import GX.Lorentz.LineStaticForward
 import GX.Lorentz.LineStaticConverse
 import GX.Lorentz.LineStaticCausalLine
 import GX.Lorentz.VertexStaticChart
+import GX.Lorentz.ParticleCausalLocal
+import GX.Lorentz.ParticleGHLocal
+import GX.Lorentz.CauchyClass
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
