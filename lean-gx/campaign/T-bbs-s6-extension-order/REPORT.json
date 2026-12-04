@@ -1,0 +1,82 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-extension-order",
+  "files": [
+    "scaffold/GXScaffold/BBS/ExtensionOrder.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.SingularChartStructure.IsIsometricEmbedding.id",
+    "GX.SingularChartStructure.IsIsometricEmbedding.comp",
+    "GX.SingularChartStructure.isIsometricEmbedding_homeomorph_symm",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.comp",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.id_image",
+    "GX.SingularChartStructure.extensionTargets",
+    "GX.SingularChartStructure.extensionTargets_of_particleTargets",
+    "GX.SingularChartStructure.ExtensionFor",
+    "GX.SingularChartStructure.ExtensionFor.Le",
+    "GX.SingularChartStructure.ExtensionFor.instPreorder",
+    "GX.SingularChartStructure.ExtensionFor.le_def",
+    "GX.SingularChartStructure.ExtensionFor.le_of_isIso",
+    "GX.SingularChartStructure.ExtensionFor.isMax_of_isMaximalFor",
+    "GX.SingularChartStructure.ExtensionClasses",
+    "GX.SingularChartStructure.ExtensionFor.surjective_of_le_of_le",
+    "GX.SingularChartStructure.ExtensionFor.antisymmRel_iff",
+    "GX.SingularChartStructure.ExtensionFor.mk_eq_mk_iff",
+    "GX.SingularChartStructure.ExtensionFor.isMax_iff_isMaximalFor",
+    "GX.SingularChartStructure.isMax_toAntisymmetrization_iff",
+    "GX.SingularChartStructure.ExtensionFor.isMax_mk_iff",
+    "GX.AdsStaticBase",
+    "GX.adsStaticBaseStructure",
+    "GX.adsStaticBaseCausality",
+    "GX.adsStaticBaseSlice",
+    "GX.adsStatic_extensionTargets_sub",
+    "GX.adsStatic_extensionTargets_domain",
+    "GX.adsStaticExtId",
+    "GX.adsStaticExtVal",
+    "GX.adsStaticExtId_lt_adsStaticExtVal",
+    "GX.adsStatic_not_isMaximalFor"
+  ],
+  "status": "closed",
+  "marked": false,
+  "tex_lines": [2660, 2676],
+  "hypotheses": [
+    {"paper": "the set M of Cauchy embeddings (l.2660)", "here": "reading (DEC-213)", "note": "a type ExtensionFor P A C S in Type (u+1): target (N, B, D) in the universe of M, in a class P (the parameter of IsMaximalFor), with IsCauchyEmbeddingFor A B C D i S (so D extends B.precausality)"},
+    {"paper": "targets: singular AdS spacetimes without interaction (l.2656)", "here": "reading (DEC-213)", "note": "every theorem holds for any class P contained in extensionTargets (T2, second countable, IsParticleStructure); the preorder and 'maximal extension => maximal element' hold for every class and every kappa. The printed class plus second countability is inside (extensionTargets_of_particleTargets)."},
+    {"paper": "Lemma coincide gives a partial order (l.2667-2671)", "here": "kappa = -1", "note": "only the class of the larger extension is used (surjective_of_le_of_le)"}
+  ],
+  "instances": [
+    "GX.adsStatic_extensionTargets_sub and GX.adsStatic_extensionTargets_domain: the static sub-domain W and the static domain are in extensionTargets (instance of the class hypothesis hP: extensionTargets itself, with hP := fun _ _ _ _ h => h)",
+    "GX.adsStaticExtId, GX.adsStaticExtVal: two members of ExtensionFor extensionTargets over W marked by the slice theta = 0 (the identity of W; the inclusion into adsStaticDomain)",
+    "GX.adsStaticExtId_lt_adsStaticExtVal: strict inequality (the inclusion is not onto, adsStatic_not_surjective)",
+    "GX.adsStatic_not_isMaximalFor: the marked sub-domain is not maximal for extensionTargets"
+  ],
+  "sorries": [],
+  "findings": [
+    "N26 section 2's route [r] compiles as stated: j' o j and id agree on i1(S), coincide gives equality, surjective_iff gives the isometric homeomorphism. Only the class hypotheses of the larger extension (target of j) are used.",
+    "The paper's two relations agree: AntisymmRel of the preorder is exactly 'an isometric homeomorphism phi : N1 -> N2 with phi o i1 = i2' (l.2665-2667), so the paper's quotient is mathlib's Antisymmetrization and is a partial order (ExtensionFor.antisymmRel_iff, mk_eq_mk_iff).",
+    "The step 'any representant of this maximal element is a maximal extension' (l.2675-2676) needs the coincide lemma a second time, at the new target: a maximal element e and a Cauchy embedding j : N -> N' give e <= e' <= e, and the surjectivity of j comes from coincide on j o j' and id at N'. The paper does not say so; it is a gap in the proof, not the statement. Its converse holds for every class.",
+    "Second countability is part of the coincide lemma of record but not of the DEC-216 reading of '3-manifold' (IsTopologicalManifold has no countability), so the printed target class particleTargets is not contained in extensionTargets; the theorems are stated for any P inside extensionTargets, and particleTargets with second countability is such a P.",
+    "The order does not see the Causalities beyond the Cauchy clause: two extensions with the same (N, B, i) and different D are equivalent."
+  ],
+  "questions": [
+    "Reading taken: the roadmap's instance 'the static pair strictly below the identity of the static domain' is read as: over the base W (the static sub-domain marked by theta = 0), the identity of W lies strictly below the inclusion W -> adsStaticDomain. The identity of the static domain is not an extension of W, so the printed wording is read as this pair.",
+    "Reading taken (DEC-213): the class of record is extensionTargets = T2 + second countable + IsParticleStructure, with every theorem parametrised by a class P inside it; whether the formalization of record should instead use particleTargets plus second countability is open."
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.IsIsometricEmbedding.id",
+    "GX.SingularChartStructure.IsIsometricEmbedding.comp",
+    "GX.SingularChartStructure.IsCauchyEmbeddingFor.comp",
+    "GX.SingularChartStructure.isMax_toAntisymmetrization_iff"
+  ],
+  "kb_proposals": [
+    "The type of Cauchy extensions of a marked singular kappa-spacetime is GX.SingularChartStructure.ExtensionFor P A C S, with a Preorder instance; at kappa = -1 and P inside extensionTargets, AntisymmRel is isometry over M (antisymmRel_iff) and IsMax is IsMaximalFor (isMax_iff_isMaximalFor), so Zorn for T-bbs-s6-extension can run on ExtensionClasses (an Antisymmetrization, a PartialOrder).",
+    "Isometric embeddings and Cauchy embeddings compose (IsIsometricEmbedding.comp, IsCauchyEmbeddingFor.comp, from IsIso.trans); a structure with a [TopologicalSpace] field is built with structure-instance notation, not the anonymous constructor.",
+    "Local notation for a projection term such as (adsCoverStructure.restrictOpens U).restrictOpens W fails quot_precheck; use abbrevs instead."
+  ],
+  "notes": "Research target, no ledger label; nothing marked, bbsprop:extension1 stays open (chain upper bound and Zorn are T-bbs-s6-extension). The file passes lake env lean -DwarningAsError=true, sets no option, imports the strict GX.BBS.Coincide and GX.BBS.AdSCauchyEmbedding only; lake build GXScaffold.BBS.ExtensionOrder succeeded. The roadmap title names GX/BBS/ExtensionOrder.lean as the eventual strict location; the file is written in the scaffold per the dispatch, ready to graduate."
+}

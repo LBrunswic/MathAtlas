@@ -1,0 +1,58 @@
+{
+  "target": "T-bbs-s6-extension-order",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [],
+  "decls_checked": [
+    {
+      "decl": "GX.SingularChartStructure.ExtensionFor / ExtensionFor.Le / ExtensionFor.instPreorder",
+      "faithful": true,
+      "notes": "ExtensionFor P A C S is a structure in Type (u+1): N : Type u with its topology, B, D, i, membership P N B D, and A.IsCauchyEmbeddingFor B C D i S. That matches the docstring. Le (l.208-209) asks for some j : N1 -> N2 with IsCauchyEmbeddingFor B1 B2 D1 D2 j (i1 '' S) and j o i1 = i2. This is the paper's relation at l.2661-2662: a Cauchy embedding (M1, S1) -> (M2, S2) with S1 = i1(S) and i2 = i o i1, where S2 = j(i1(S)) = i2(S). Probe: (e1 <= e2) = ExtensionFor.Le e1 e2 holds by rfl. The Preorder has no hypothesis. Reflexivity is id with IsCauchyEmbeddingFor.id_image. Transitivity composes the witnesses through IsCauchyEmbeddingFor.comp, which comes from IsIsometricEmbedding.comp and IsIso.trans. Both are genuine proofs, and no field is trivialised."
+    },
+    {
+      "decl": "GX.SingularChartStructure.extensionTargets / extensionTargets_of_particleTargets",
+      "faithful": true,
+      "notes": "extensionTargets is T2Space N, SecondCountableTopology N and B.IsParticleStructure. These are the coincide lemma's hypotheses at a target, as the docstring says. extensionTargets_of_particleTargets proves that the printed class (particleTargets) together with second countability lies inside it. The docstring's claim that particleTargets alone is not contained is consistent with the library: IsTopologicalManifold (SingularAdS.lean l.223) carries T2 and charts but no countability."
+    },
+    {
+      "decl": "ExtensionFor.surjective_of_le_of_le / antisymmRel_iff / mk_eq_mk_iff / ExtensionClasses",
+      "faithful": true,
+      "notes": "surjective_of_le_of_le applies the coincide lemma of record (IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor) to j o j' and id on N2, using N2's particle structure, T2 and second countability (T2 gives T1 for the source), and e2.isCauchy.2.2 as the Cauchy surface i2(S). The agreement on i2(S) is derived from j' o i2 = i1 and j o i1 = i2. This is the honest route of N26 section 2. antisymmRel_iff turns the surjection into an isometric homeomorphism with surjective_iff, and its converse is le_of_isIso. Together they say exactly that AntisymmRel is the paper's equivalence of l.2665-2667 (an isometric homeomorphism phi with phi o i1 = i2). ExtensionClasses is definitionally mathlib's Antisymmetrization (ExtensionFor P A C S) (. <= .) (probe: rfl), and PartialOrder (ExtensionClasses P A C S) is found by inferInstance. mk_eq_mk_iff is Quotient.eq composed with antisymmRel_iff."
+    },
+    {
+      "decl": "ExtensionFor.isMax_of_isMaximalFor / isMax_iff_isMaximalFor / isMax_toAntisymmetrization_iff / isMax_mk_iff",
+      "faithful": true,
+      "notes": "The theorems are stated against the library's IsMaximalFor (CauchyEmbedding.lean l.623). That definition quantifies over N : Type u, the same universe as ExtensionFor.N, so the two match. Forward direction: the extension e' := (N, B, D, j o e.i) is built from the arbitrary Cauchy embedding j, and maximality gives e' <= e, so coincide applies at N'. Converse: it holds for every class and every kappa. isMax_toAntisymmetrization_iff is a generic order lemma, and mathlib has no lemma of that name. It is placed in GX.SingularChartStructure, so it cannot clash."
+    },
+    {
+      "decl": "GX.adsStaticExtId / adsStaticExtVal / adsStaticExtId_lt_adsStaticExtVal / adsStatic_not_isMaximalFor / adsStatic_extensionTargets_sub / _domain",
+      "faithful": true,
+      "notes": "Non-vacuous. The class hypothesis is inhabited by two concrete targets: W, and the static domain. Both are T2 and second countable (the topology is inherited from R x E^2) and carry the restricted particle structure. Both elements are built from the strict adsStatic_isCauchyEmbeddingFor. The inequality is strict: the reverse <= would make Subtype.val surjective through surjective_of_le_of_le, which contradicts the strict adsStatic_not_surjective. In the probe, the two elements give distinct classes in ExtensionClasses (proved via mk_eq_mk_iff), and adsStatic_not_isMaximalFor holds. The probe compiled and was deleted."
+    }
+  ],
+  "readings": {
+    "static_pair": "Reading (i) concerns the roadmap's wording of the instance, not the paper, which names no instance. As printed in the roadmap, 'the identity of the static domain' is not an element of ExtensionFor over the marked W. The closer reads it as id_W < (W -> static domain). An instance demonstrates non-vacuity, so choosing it is free. The chosen instance is the natural one and is strict.",
+    "class_of_record": "Reading (ii) is a definitional choice that the delegation covers. The paper names no class for the intermediate targets of its set M (l.2660). Only l.2656 and the definition of maximality (l.2651) point to singular AdS spacetimes without interaction. The roadmap evidence already records this class (particle structures, T2, second countable) as a DEC-213 definitional choice. Parametrising every theorem by an arbitrary P contained in extensionTargets is a generalisation, which the widened delegation prefers. The relation to the printed class is stated and proved in Lean (extensionTargets_of_particleTargets). The closer correctly leaves open, as a question, which class T-bbs-s6-extension should use for Zorn. It matters there and not here, because extensionTargets and particleTargets are not nested in either direction."
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "commands": [
+      "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/ExtensionOrder.lean: rc 0, no output",
+      "taskset -c 0-11 lake build GXScaffold.BBS.ExtensionOrder: Build completed successfully (8831 jobs)",
+      "python3 scripts/causal_import_gate.py: ok (DEC-33)"
+    ],
+    "axioms_detail": "#print axioms on instPreorder, surjective_of_le_of_le, antisymmRel_iff, mk_eq_mk_iff, isMax_of_isMaximalFor, isMax_iff_isMaximalFor, isMax_mk_iff, le_of_isIso, extensionTargets_of_particleTargets, IsCauchyEmbeddingFor.comp, adsStaticExtId_lt_adsStaticExtVal, adsStatic_not_isMaximalFor, adsStatic_extensionTargets_sub and adsStatic_extensionTargets_domain gives [propext, Classical.choice, Quot.sound]. isMax_toAntisymmetrization_iff gives [propext, Quot.sound]. The only occurrence of the word sorry is the docstring's '0 `sorry`'. There is no set_option, no axiom, no admit and no native_decide."
+  },
+  "gate_and_names": {
+    "dec33": "pass: the file imports only the strict GX.BBS.Coincide and GX.BBS.AdSCauchyEmbedding",
+    "clashes": "none. The new names were grepped in GX/, scaffold/ and lean-causal/Causal. The one homonym is Causal.Flat.IsIsometricEmbedding.comp (lean-causal FlatSpacetime.lean l.431), which lives in a different namespace from GX.SingularChartStructure.IsIsometricEmbedding.comp, and no file opens both. The concurrent HSIsotropic.lean and AdSBTZTopology.lean declare none of these names.",
+    "not_helpers": "none. The only not_ name is adsStatic_not_isMaximalFor: a non-maximality fact about an instance, not a helper and not a refutation of a printed statement.",
+    "global_instances": "instPreorder is a global instance, but it is on the new type ExtensionFor P A C S, which has no other order. It is therefore safe: no diamond is possible, and Antisymmetrization picks it up as intended. attribute [instance] ExtensionFor.top is also global. It fires only on types of the form e.N for a term e : ExtensionFor ..., which is the standard bundled-structure pattern, and it is safe."
+  },
+  "scope": "git status --short shows two files and one line under the dispatch: the new lean-gx/scaffold/GXScaffold/BBS/ExtensionOrder.lean, the import line 'import GXScaffold.BBS.ExtensionOrder' in lean-gx/scaffold/GXScaffold.lean, and lean-gx/campaign/T-bbs-s6-extension-order/. The neighbouring AdSBTZTopology import line belongs to the concurrent closer. The other modified paths (restatements registers, RESTATED.md, roadmap.toml, restate CHECK files) were already present in the session's starting snapshot and belong to other loops. Nothing outside the dispatch is attributable to this closer.",
+  "docstring_contract": "Present and accurate: the title sentence; no ** mark, as is correct for a research target, with bbsprop:extension1 said to stay open; the paper's l.2660-2671 quoted verbatim in a > block; the hypothesis checklist (with the package's '✓/⚠ reading' convention, used across GX/BBS); SCOPE, which discloses the chain bound and Zorn, and that the order ignores D beyond the Cauchy clause; Provenance.",
+  "report_wording": "The REPORT's findings do not read as refutations. None of the guarded words appears. The remark on l.2675-2676 is phrased 'a gap in the proof, not the statement' and is accurate: going from a maximal element to surjectivity of an arbitrary Cauchy embedding j uses the coincide lemma again at the new target, as isMax_iff_isMaximalFor's proof shows. The second-countability finding is a statement about definitions (IsTopologicalManifold has no countability), and it checks out.",
+  "findings": []
+}
