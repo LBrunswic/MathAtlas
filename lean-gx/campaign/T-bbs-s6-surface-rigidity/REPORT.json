@@ -1,0 +1,44 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-surface-rigidity",
+  "files": ["scaffold/GXScaffold/BBS/SurfaceRigidity.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": {
+    "linear_algebra": ["GX.kGroup_eq_one_of_fixes", "GX.kGroup_eq_one_of_fixes_pair"],
+    "surface": ["GX.kGroup_eq_one_of_eventuallyEq", "GX.kGroup_eq_one_of_eqOn_surface", "GX.kGroup_eq_one_of_eqOn_spacelike"],
+    "corollary": ["GX.SingularChartStructure.IsIso.eventuallyEq_of_eqOn_spacelikeC1", "GX.SingularChartStructure.IsIsometricEmbedding.eventuallyEq_of_eqOn_spacelikeC1"],
+    "tools": ["GX.kMetricBil", "GX.kMetricBil_apply", "GX.kMetricBil_self", "GX.kMetricBil_comm", "GX.kMetric_add_eq", "GX.kMetricBil_map", "GX.eq_zero_of_kMetricBil_tangent", "GX.kPolar_fderiv_eq_zero_of_eventually"],
+    "instances": ["GX.surfaceRigidity_pair_instance", "GX.surfaceRigidity_sheet_instance", "GX.surfaceRigidity_embedding_instance"],
+    "negative_instances": ["GX.exists_kGroup_ne_one_fix_timelike_line"]
+  },
+  "status": "closed",
+  "statement": "Linear algebra, every kappa and every d: g in kGroup kappa d fixing a point p of X_kappa and a subspace P of T_p X_kappa = ker kPolar kappa p of dimension >= d is 1 (GX.kGroup_eq_one_of_fixes). Surface: g fixing pointwise, near u0, the image of a map f into X_kappa differentiable at u0 with rank fderiv >= d is 1 (any normed domain); the target's form on an open D in R^2 with fderiv injective at some u0 (kGroup_eq_one_of_eqOn_surface) and with fderiv positive definite for kMetric kappa (kGroup_eq_one_of_eqOn_spacelike). Corollary: two isomorphisms / isometric embeddings of singular kappa-structures agreeing on an IsSpacelikeC1 set T agree on a neighbourhood of every regular point of T.",
+  "hypotheses": [
+    {"block": "g in G_kappa = kGroup kappa 2", "here": "weakened", "note": "kGroup kappa d, every d; the time-orientation clause is not used (only the form, metric and det clauses)"},
+    {"block": "f C^1 on open non-empty D in R^2", "here": "weakened", "note": "DifferentiableOn D (surface form); pointwise form needs only DifferentiableAt u0 and the two conditions near u0, any normed domain"},
+    {"block": "differential somewhere injective with space-like image", "here": "weakened", "note": "rank >= d (injective for D in R^2) suffices; the space-like (or time-like, or degenerate) type of the tangent plane is not used"},
+    {"block": "isometric embeddings agreeing on a space-like surface T, at a regular point", "here": "weakened", "note": "T only IsSpacelikeC1 (no closedness, edgelessness or acausality); stated for IsIso on partial homeomorphisms as well"}
+  ],
+  "instances": [
+    "GX.surfaceRigidity_pair_instance (every kappa): p0 = kBase 2, a = (0,(0,e0)), b = (0,(0,e1)) satisfy p0 in X_kappa, kPolar p0 a = kPolar p0 b = 0, LinearIndependent ![a,b] (the hypotheses of kGroup_eq_one_of_fixes_pair).",
+    "GX.surfaceRigidity_sheet_instance (kappa = 0): u -> (1,(0,u)) on D = univ in R^2 is differentiable, lands in kModel 0 2, and its differential is positive definite for kMetric 0 (the hypotheses of kGroup_eq_one_of_eqOn_spacelike).",
+    "GX.surfaceRigidity_embedding_instance (kappa = 0): id is an isometric embedding of sheetStructure, the slice {t = 0} is IsSpacelikeC1 and 0 is a regular point of it (the hypotheses of IsIsometricEmbedding.eventuallyEq_of_eqOn_spacelikeC1, with i1 = i2 = id).",
+    "Negative: GX.exists_kGroup_ne_one_fix_timelike_line: kLin (HS.rot (-id)), the rotation by pi in the spatial plane, is a non-trivial element of kGroup 0 2 fixing pointwise the time-like geodesic t -> (1,(t,0)) of X_0; a rank-one fixed set does not suffice."
+  ],
+  "findings": [
+    "The planner's route (N19 section 4) needed W non-degenerate for kPolar (kappa != 0) and T space-like (kappa = 0). Neither is necessary: working in T_p X_kappa with the polar form kMetricBil of the metric, which G_kappa preserves there and which is non-degenerate on T_p X_kappa for every kappa and every p in X_kappa (eq_zero_of_kMetricBil_tangent), an element of G_kappa fixing p and any tangent hyperplane of T_p X_kappa (space-like, time-like or light-like) is 1. Uniform in kappa, no case split.",
+    "The time-orientation clause of kGroup is not used, as the block predicted; the determinant clause is used (without it a reflection in the normal direction would be a counterexample)."
+  ],
+  "questions": [],
+  "extra_decls": ["GX.kMetricBil", "GX.kMetric_add_eq", "GX.kMetricBil_map", "GX.eq_zero_of_kMetricBil_tangent", "GX.kPolar_fderiv_eq_zero_of_eventually"],
+  "kb_proposals": [
+    "The polar form of kMetric kappa is GX.kMetricBil kappa d (a LinearMap.BilinForm, with GX.kMetric_add_eq for polarisation); G_kappa preserves it on T_p X_kappa (GX.kMetricBil_map) and it is non-degenerate on every T_p X_kappa for every kappa (GX.eq_zero_of_kMetricBil_tangent).",
+    "An element of G_kappa fixing a point p of X_kappa and a hyperplane of T_p X_kappa is 1 (GX.kGroup_eq_one_of_fixes, every kappa and d); for a fixed C^1 surface piece use GX.kGroup_eq_one_of_eqOn_spacelike or the pointwise GX.kGroup_eq_one_of_eventuallyEq.",
+    "Two isometric embeddings of singular kappa-structures agreeing on an IsSpacelikeC1 set agree near each regular point of it: GX.SingularChartStructure.IsIsometricEmbedding.eventuallyEq_of_eqOn_spacelikeC1 (IsIso form: IsIso.eventuallyEq_of_eqOn_spacelikeC1).",
+    "To show det g = 1 forces g = id when g = id + u ⊗ psi, write (g : V →ₗ V) = id + toSpanSingleton u ∘ₗ psi and use GX.det_id_add_comp then LinearMap.det_ring."
+  ],
+  "notes": "The file passes lake env lean -DwarningAsError=true, sets no option, imports only strict GX modules (GX.BBS.CauchyEmbedding, GX.BBS.AdSGeodesics); lake build GXScaffold.BBS.SurfaceRigidity rebuilt only this module. Ready to graduate to GX/BBS/SurfaceRigidity.lean (the target title's path): no new name clashes with GX/ or scaffold/ (checked). bbslem:coincide is not marked (a lemma under it, a research target)."
+}
