@@ -1,0 +1,112 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-line-static-devrel",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/LineStaticDevRel.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "standard only (propext, Classical.choice, Quot.sound) for every declaration of the file (#print axioms after import GX)",
+ "status": "closed",
+ "labels": [],
+ "decls": {
+  "a_curves_of_record": [
+   "GX.GammaLinkCircle.DevData.isCurve_kSuspStructure_iff"
+  ],
+  "b_gammaP_refinement": [
+   "GX.GammaLinkCircle.DevData.liftedAtlas_compatible_gammaP",
+   "GX.GammaLinkCircle.DevData.exists_gammaP_of_mem_atlas",
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_gammaP_regChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.isDevVal_regChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_isDevVal_regChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.notMem_sing_of_mem_regChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_mem_regChart_source"
+  ],
+  "c_developed_relations": [
+   "GX.kle_cos_sin_iff",
+   "GX.klt_adsCoverMap_axis_iff",
+   "GX.klt_adsCoverMap_to_axis_iff",
+   "GX.GammaLinkCircle.DevData.devRel_line_left_iff",
+   "GX.GammaLinkCircle.DevData.devRel_line_right_iff",
+   "GX.GammaLinkCircle.DevData.devRel_line_line_iff",
+   "GX.GammaLinkCircle.DevData.devRel_singLine_singLine_iff",
+   "GX.GammaLinkCircle.DevData.PushAngle.klt_lineVal_iff_static",
+   "GX.GammaLinkCircle.DevData.PushAngle.devRel_singLine_reg_iff",
+   "GX.GammaLinkCircle.DevData.PushAngle.devRel_iff_static"
+  ],
+  "d_common_window": [
+   "GX.GammaLinkCircle.DevData.PushAngle.lineWin",
+   "GX.GammaLinkCircle.DevData.PushAngle.lineWin_subset_ball",
+   "GX.GammaLinkCircle.DevData.PushAngle.mem_lineWin_self",
+   "GX.GammaLinkCircle.DevData.PushAngle.abs_sub_lt_of_mem_lineWin",
+   "GX.GammaLinkCircle.DevData.PushAngle.devRel_iff_static_of_mem_lineWin"
+  ],
+  "instance": [
+   "GX.GammaLinkCircle.DevData.exists_lineStaticDevRel_instance"
+  ]
+ },
+ "hypotheses": [
+  {
+   "target": "(a) A.IsCurve R γ ↔ Δ.IsCurve κ R γ for every invariant R",
+   "here": "carried",
+   "note": "every κ, every R with IsKInvariant κ R; isCurve_model_all and isCurve_of_model at φ = refl (isIso_refl)"
+  },
+  {
+   "target": "(b) two charts of the lifted atlas differ at a regular point by an element of GammaP C.pt",
+   "here": "carried, every κ",
+   "note": "liftedAtlas_compatible_gammaP is the proof of liftedAtlas_compatible with the Γ_p element kept (g = A' * hol^n * A⁻¹); exists_gammaP_of_mem_atlas follows through kConeChart_eventually_eq"
+  },
+  {
+   "target": "(b) the frame value diag(1, F) π(regChart z) is a developed value up to Γ_p",
+   "here": "carried, both directions",
+   "note": "isDevVal_regChart: every developed value of a point of a sector chart is diag(1, g) of the frame value, g ∈ Γ_p (eventually_kChart_lift at the point, the computation of isIso_regChart); exists_isDevVal_regChart: one such translate is a developed value"
+  },
+  {
+   "target": "(c) z regular in the ball, |t(z) − θ_p(s)| < π/2",
+   "here": "carried",
+   "note": "devRel_singLine_reg_iff: the four forms (KLe/KLt, both orders); no arc condition on s"
+  },
+  {
+   "target": "(c) two line points, |θ₂ − θ₁| < π",
+   "here": "carried",
+   "note": "devRel_singLine_singLine_iff, through lineVal_singLine_neg_one, klt_cos_sin_iff and the new kle_cos_sin_iff"
+  },
+  {
+   "target": "(d) η ≤ π/8, window (θ − η, θ + η) × B(apex, η) about a line point",
+   "here": "weakened (assumes less)",
+   "note": "η ≤ π/4 suffices (every pair of the window has |t(b) − t(a)| < 2η ≤ π/2); lineWin y η is defined about every point y of the ball, with B(x(y), η); at a line point x(y) = apex"
+  },
+  {
+   "target": "(d) the line points of the window read at (θ_p(s), apex)",
+   "here": "named hypothesis hcos, always dischargeable",
+   "note": "hcos : ∀ s, singLine s ∈ ball ε → 0 ≤ cos θ_p(s), exactly the third clause of the strict exists_lineStatic_radius' for every ε ≤ ε₀; the instance discharges it that way"
+  }
+ ],
+ "instance": "GX.GammaLinkCircle.DevData.exists_lineStaticDevRel_instance: the elliptic circle of cone angle π (exists_elliptic_pi minkQ_pole_neg), its development data and angle data, [Fact (0 < C.coneAngle)] from A.fact_coneAngle_pos, ε₀ with h, hT and hcos from A.exists_lineStatic_radius' at ε = ε₀, the vertex y = A.pt (0, 0, 0) (a line point, pt_mem_sing_iff), η = π/4, and the regular point b = A.pt (0, ρ/2, 0) of lineWin y (π/4) (pt_notMem_sing; ρ from continuity of A.pt at (0,0,0)): devRel_iff_static_of_mem_lineWin holds for the pair (y, b). Every hypothesis of the file's statements is inhabited there: Fact, h, hT, hcos, η ≤ π/4, two points of the window with one on the line and one regular.",
+ "sorries": [],
+ "findings": [
+  "N39 § 1's « refuted if » (a chart of the lifted atlas differs from the frame by an element of SO₀(1,2) ∖ Γ_p at some regular point near the line) does not occur: exists_gammaP_of_mem_atlas proves that two charts of the lifted atlas differ by an element of Γ_p at every common point, for every κ, not only near the line; and isDevVal_regChart proves every developed value of a regular point of a sector chart is a Γ_p-translate of its frame value.",
+  "The window does not need η ≤ π/8 (N39 § 1, roadmap (d)): η ≤ π/4 is enough for every pair of the window to satisfy |t(b) − t(a)| < π/2. This is a remark on the plan, not on any statement of the paper.",
+  "On a time-like line the developed KLe holds between a line point and itself (θ₁ = θ₂), so the LineClause allows a causal curve to stay at a line point; KLt needs θ₁ < θ₂ strictly."
+ ],
+ "questions": [
+  "What « the frame value is a developed value up to Γ_p » asks (roadmap (b)). Reading taken: both that every developed value is diag(1, g) of the frame value with g ∈ Γ_p (isDevVal_regChart), and that some such translate is a developed value (exists_isDevVal_regChart). The converse (every Γ_p-translate is a developed value) is not stated; DevRel quantifies over the developed values and does not need it.",
+  "Where the window is centred. Reading taken: lineWin y η is defined for every point y of the ball, with the ball B(x(y), η) about the space coordinate of y; for a line point y this is B(apex, η) as the roadmap writes. The two directions use it only at line points."
+ ],
+ "extra_decls": [
+  "GX.kle_cos_sin_iff",
+  "GX.klt_adsCoverMap_axis_iff",
+  "GX.klt_adsCoverMap_to_axis_iff",
+  "GX.GammaLinkCircle.DevData.liftedAtlas_compatible_gammaP",
+  "GX.GammaLinkCircle.DevData.devRel_line_left_iff",
+  "GX.GammaLinkCircle.DevData.devRel_line_right_iff",
+  "GX.GammaLinkCircle.DevData.devRel_line_line_iff"
+ ],
+ "kb_proposals": [
+  "Chart transitions of e(𝔢(L)) are in Γ_p, not only in SO₀(1,2): GX.GammaLinkCircle.DevData.exists_gammaP_of_mem_atlas (every κ); use it with GX.GammaLinkCircle.DevData.kLin_lineVal to move a relation with the developed line from one chart value to another.",
+  "A developed relation between a line point and a point whose developed values are the Γ_p-translates of one value v reduces to one relation with v: GX.GammaLinkCircle.DevData.devRel_line_left_iff / devRel_line_right_iff (the right form needs v ∈ kModel κ 2).",
+  "Near a time-like line at κ = −1, the developed relations of a pair touching the line are the static relations d(x(a), x(b)) ≤ t(b) − t(a) (KLe) and < (KLt): GX.GammaLinkCircle.DevData.PushAngle.devRel_iff_static, and on the window lineWin y η (η ≤ π/4) devRel_iff_static_of_mem_lineWin; its hcos hypothesis is the third clause of exists_lineStatic_radius'.",
+  "The curves of record of e(𝔢(L)) as a singular κ-structure are exactly its model curves: GX.GammaLinkCircle.DevData.isCurve_kSuspStructure_iff (no need to call isCurve_model_all / isCurve_of_model with the identity by hand)."
+ ],
+ "notes": "LineStaticDevRel.lean passes lake env lean -DwarningAsError=true, sets no option, 0 sorry, standard axioms. Imports the strict GX.Lorentz.LineStaticCausal, GX.BBS.FutPastConverseAll, GX.BBS.FutPastLine, GX.BBS.LineChronal only (no scaffold import, no direct Causal import); causal_import_gate ok. Import line added to scaffold/GXScaffold.lean after StaticDomainMember. Name clash check: import GX together with the module, and lake env lean scaffold/GXScaffold.lean, both clean. lake build GXScaffold.Lorentz.LineStaticDevRel built only this module. The roadmap names the file GX/Lorentz/LineStaticDevRel.lean; per the dispatch it is in the scaffold, ready to graduate as is. For the forward and converse targets: devRel_iff_static_of_mem_lineWin together with isCurve_kSuspStructure_iff is the line-parameter clause in static form."
+}
