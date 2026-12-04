@@ -2080,3 +2080,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 51a69381 d0681d43 0233384f 4e827045 (ledgers last)
 - wall time: 22:15–23:10; agents in parallel: 3
 - next: T-bbs-vertex-germ-suspension, T-bbs-s6-line-cylinder-chart (ready), and whatever the spherical cone unblocks
+
+## 2026-12-05 00:20 · wave of 3 · T-bbs-s6-no-corresponding, T-bbs-vertex-germ-suspension, T-bbs-s6-line-cylinder-chart
+- T-bbs-s6-no-corresponding: the DEC-283 route assembled over NoCorrInterface (regular fields discharged): Thm 3.13, T2 gluing, bbsprop:extension2 for DEC-279's class over the interface; only the empty space witnessed (not vacuous); audit minor (docstring and a finding's reason fixed by the master). Audit asks: a closer target for (K) on the static domain of ũAdS₃ (a non-empty member), and (K) for every Cauchy surface in T-bbs-s6-cbg-causal-inputs
+- T-bbs-vertex-germ-suspension: N37 § 3's unscaled claim refuted (a change of lift rescales the radius); corrected: a vertex germ is a rescaled suspension extending globally; audit clean. DEC-285 (delegated): the scaled form is of record. T-bbs-s6-line-germ-model must use exists_global_iso_of_vertex_germ (and ρ = 1 at the poles)
+- T-bbs-s6-line-cylinder-chart: the (T, ρ, φ) chart a whole neighbourhood of the vertex; audit clean
+- lean-gx: 219 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: b8c43104 37c54bb7 4572aa34 4ca5f3a8 (ledgers last)
+- wall time: 23:15–00:20; agents in parallel: 3
+- next: the planner (line-germ-model re-scoped, line-time, the (K) inputs; no ready closer)
