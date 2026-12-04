@@ -1,0 +1,141 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-btz-fundamental",
+  "files": [
+    "scaffold/GXScaffold/BBS/AdSBTZFundamental.lean"
+  ],
+  "edited_files": [
+    "scaffold/GXScaffold.lean (one import line appended after GXScaffold.BBS.KStructureFamilyGlue)"
+  ],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "imports": [
+    "GX.BBS.AdSBTZTopology (strict)"
+  ],
+  "labels": [],
+  "research_claims": [
+    {
+      "claim": "(i) the half-planes P(phi) are the rapidity level sets of E; every time-like totally geodesic plane pi^-1(X cap V) through c~ meets E in exactly one P(phi), and P(phi) lies in it",
+      "status": "closed",
+      "decls": [
+        "GX.adsBTZHalfPlane",
+        "GX.adsBTZPlaneSub",
+        "GX.adsBTZPlaneSub_spec",
+        "GX.adsBTZPlaneSub_inter",
+        "GX.eq_adsBTZPlaneSub",
+        "GX.existsUnique_adsBTZHalfPlane",
+        "GX.isKTimelikeTGPlane_of_meets_adsGeodDomain",
+        "GX.adsBTZHalfPlane_injective",
+        "GX.adsBTZPlaneSub_angle"
+      ],
+      "note": "Stronger than asked: every time-like TG plane through c~ equals V_phi = {t sinh phi = y2 cosh phi} for exactly one phi, and a plane through c~ meeting E at all is time-like (light-like and space-like ones miss E). Fix round: the part 0 < θ < π of π⁻¹(V_φ) equals P(φ) (GX.adsBTZPlaneSub_angle), so P_i is also the lifted plane strictly between the levels of c̃ and c̃₊."
+    },
+    {
+      "claim": "(ii) gamma_0 maps P(phi) onto P(phi + zeta)",
+      "status": "closed",
+      "decls": [
+        "GX.adsBTZMap_image_halfPlane",
+        "GX.adsBTZ_smul_halfPlane"
+      ]
+    },
+    {
+      "claim": "(iii) for zeta > 0, W = E cap {phi1 < phi < phi1 + zeta} is open and connected, its closure in E is {phi1 <= phi <= phi1 + zeta}, W-bar minus P1 = {phi1 < phi <= phi1 + zeta} meets every <gamma_0>-orbit of E exactly once, orbitMk restricted to it is a continuous bijection onto E/<gamma_0>",
+      "status": "closed",
+      "decls": [
+        "GX.adsBTZW",
+        "GX.isOpen_adsBTZW",
+        "GX.isConnected_adsBTZW",
+        "GX.closure_adsBTZW_inter",
+        "GX.closure_adsBTZW_diff",
+        "GX.adsBTZFund",
+        "GX.existsUnique_smul_mem_adsBTZFund",
+        "GX.bijective_adsBTZFund_orbitMk"
+      ]
+    },
+    {
+      "claim": "(iv) W is a connected component of uAdS3 minus (c~ cup c~+ cup P1 cup P2), contained in I+(c~) cap I-(c~+); its frontier in uAdS3 lies in c~ cup c~+ cup P1 cup P2",
+      "status": "closed",
+      "decls": [
+        "GX.adsBTZCut",
+        "GX.adsBTZW_subset_domain",
+        "GX.frontier_adsBTZW_subset",
+        "GX.connectedComponentIn_adsBTZCut",
+        "GX.adsBTZWHull",
+        "GX.adsBTZWHull_diff_subset",
+        "GX.not_isPreconnected_compl_adsBTZCut"
+      ],
+      "note": "The N27 section 3 route holds as written: a frontier point outside E has t = y2 = 0 and theta in {0, pi}, so it lies on c~ or c~+. The component statement is for every point of W and needs no zeta > 0. Fix round (AUDIT-1): « disconnects » is now proved. The witness adsBTZLift ((0,0), φ₁+2ζ) lies in E, off the cut and outside the closure of W, so the complement of the cut is not preconnected (GX.not_isPreconnected_compl_adsBTZCut, ζ > 0)."
+    },
+    {
+      "claim": "all of it in one theorem",
+      "status": "closed",
+      "decls": [
+        "GX.adsBTZFundamental_printed"
+      ]
+    }
+  ],
+  "paper_label_status": {
+    "bbsrem:open_domain_intersection_future": "stays partial: the fundamental-domain sentence (l.1380-1382) is now proved in the reading below; the homeomorphism type of B (S^2 x R, the lines c, c+ adjoined, l.1387-1388) is not built (T-bbs-ads-btz-lines)"
+  },
+  "hypotheses": [
+    {
+      "paper": "c, c+, E (l.1211, l.1380)",
+      "here": "carried",
+      "note": "at the geodesic of record c~ = adsInstLift (DEC-275 (b)), c~+ = adsConjGeod c~, E = adsGeodDomain"
+    },
+    {
+      "paper": "the planes Q_i (l.1210)",
+      "here": "carried",
+      "note": "pi^-1(X cap V), finrank V = 3, IsKTimelikeTGPlane (-1) V, c~ in pi^-1(V)"
+    },
+    {
+      "paper": "zeta (the hyperbolic gamma_0)",
+      "here": "strengthened: ζ > 0 in (iii)-(iv) (checklist row marked ⚠ strengthened)",
+      "note": "zeta < 0 is the same with gamma_0^-1 and the interval ]phi1 + zeta, phi1[; not written (SCOPE (b))"
+    }
+  ],
+  "findings": [
+    "l.1381: the fundamental domain W-bar minus P1 is a subset of E only when W-bar is the closure of W in E. The closure of W in uAdS3 contains the point (0, 0) of c~, which is outside E (GX.adsGeodPt_zero_mem_closure_adsBTZW). This is an imprecision of notation, not a refutation; the closure in E is the reading taken."
+  ],
+  "questions": [
+    "l.1211-1213 « an open domain P_i bounded by c and c+ »: read as P_i = E ∩ π⁻¹(Q_i), the rapidity level set P(φ_i) (N27 § 3). It equals the part 0 < θ < π of π⁻¹(Q_i) (GX.adsBTZPlaneSub_angle). Its frontier inside π⁻¹(Q_i) is not computed.",
+    "l.1381 W-bar: read as the closure of W in E (see findings).",
+    "The sign of zeta: W is taken on the side of increasing rapidity, between P1 = P(phi1) and P2 = gamma_0 P1 = P(phi1 + zeta), zeta > 0. The paper does not fix an orientation; for zeta < 0 the statements hold with gamma_0^-1, not written."
+  ],
+  "instances": [
+    "GX.adsBTZFundamental_instance (zeta = 1, phi1 = 0): adsBTZPlaneSub 0 = adsInstH1 (the plane {y2 = 0}); (adsBTZBase 1).pt in P(0) and adsBTZBase 1 not in adsBTZFund 0 1; ofAdd 1 • adsBTZBase 1 in adsBTZFund 0 1 and on P(0 + 1); adsBTZLift ((0, 0), 1/2) in adsBTZW 0 1 and connectedComponentIn (adsBTZCut 0 1)ᶜ of it equals adsBTZW 0 1",
+    "No new hypothesis-carrying definition: adsBTZPlaneSub phi is shown time-like through c~ for every phi (adsBTZPlaneSub_spec), so the hypotheses of eq_adsBTZPlaneSub and existsUnique_adsBTZHalfPlane are inhabited by V = adsBTZPlaneSub phi, e.g. phi = 0, V = adsInstH1"
+  ],
+  "extra_decls": [
+    "GX.adsBTZ_log_div_eq_iff",
+    "GX.continuousOn_adsRapidity",
+    "GX.adsBTZLift_adsBTZCoord",
+    "GX.starConvex_adsBTZStrip",
+    "GX.adsBTZW_eq_image",
+    "GX.isPreconnected_adsBTZW",
+    "GX.adsBTZ_lt_rapidity_iff",
+    "GX.adsBTZ_rapidity_lt_iff",
+    "GX.finrank_kAmb_two",
+    "GX.adsBTZ_parallel",
+    "GX.adsBTZ_exists_dir",
+    "GX.adsBTZPlaneSub_injective",
+    "GX.adsGeodPt_zero_mem_closure_adsBTZW",
+    "GX.adsBTZFundamental_instance",
+    "GX.not_isPreconnected_compl_adsBTZCut",
+    "GX.adsBTZPlaneSub_angle"
+  ],
+  "kb_proposals": [
+    "The rapidity half-planes of E are GX.adsBTZHalfPlane phi; the time-like totally geodesic planes through c~ are exactly GX.adsBTZPlaneSub phi (GX.eq_adsBTZPlaneSub), the kernel of t sinh phi - y2 cosh phi, finrank 3 by LinearMap.finrank_range_add_finrank_ker.",
+    "To show a subspace V of KAmb 2 containing span(kBase, e1) has all its (t, y2)-parts on one line, prove V = top by Cramer's rule when two parts are independent (GX.adsBTZ_parallel), then contradict finrank V = 3.",
+    "To show an open connected set W is the component of each of its points in F, prove frontier W is disjoint from F and apply IsPreconnected.subset_left_of_subset_union with u = W and v = (closure W)ᶜ (GX.connectedComponentIn_adsBTZCut).",
+    "In Lean 4 Mathlib, s ∩ t \\ u does not parse (∩ and \\ at the same precedence with different associativity); write (s ∩ t) \\ u.",
+    "The strip {x0^2 - y1^2 < 1} is star-convex about 0 (GX.starConvex_adsBTZStrip), which gives its connectedness through StarConvex.isPathConnected without a homeomorphism."
+  ],
+  "notes": "One new file, 0 sorry, standard axioms only, passes lake env lean -DwarningAsError=true. It imports only the strict GX.BBS.AdSBTZTopology and sets no linter option. It elaborates after `import GX` with no name clash, and the whole scaffold root (lake env lean scaffold/GXScaffold.lean) elaborates. lake build GXScaffold.BBS.AdSBTZFundamental succeeded without rebuilding GX or mathlib. The one finding is an imprecision of notation (the closure in W-bar), not a refutation. The S^2 x R half of bbsrem:open_domain_intersection_future stays with T-bbs-ads-btz-lines. Fix round: two theorems added, still 0 sorry, and the file passes -DwarningAsError=true. lake build was not re-run, so the olean of GXScaffold.BBS.AdSBTZFundamental is stale: `lake env lean scaffold/GXScaffold.lean` (clean) read the old olean. The name-clash check of the new content was run separately: a temporary copy importing GX and every other scaffold root module elaborates clean."
+}

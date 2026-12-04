@@ -1,0 +1,41 @@
+{
+  "target": "T-bbs-ads-btz-fundamental",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:open_domain_intersection_future (fundamental-domain sentence, l.1380-1382; data P1, P2, W of l.1211-1219)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No ledger label is marked: the label appears only in backticks, it stays partial because S^2 x R (l.1387-1388) is not built, and REPORT.paper_label_status says so. (i) The half-planes are honest. adsBTZHalfPlane phi is the rapidity level set of E = adsGeodDomain, which is definitionally I+(c~) cap I-(c~+) (AdSDomainGeodesic l.285). eq_adsBTZPlaneSub takes the library's notion of a plane through c~: a Submodule V of KAmb 2 with finrank 3, IsKTimelikeTGPlane (-1) V (AdSGeodesics l.495, it contains a 2-plane on which F is positive definite), and every point of adsInstLift in kSection (-1) V, the form AdSConjugate uses. Its conclusion is that V = V_phi for exactly one phi. existsUnique_adsBTZHalfPlane says E cap pi^-1(V) = P(phi) for exactly one phi, and that equality also gives P(phi) inside the plane. adsBTZPlaneSub_spec proves each V_phi is such a plane, so the hypotheses are inhabited. isKTimelikeTGPlane_of_meets_adsGeodDomain is not vacuous: my probe built V = adsBTZPlaneSub 0, through c~ and meeting E (at adsBTZLift ((0,0),0)), and the lemma does not even need finrank 3. (ii) adsBTZMap_image_halfPlane: adsBTZMap zeta '' P(phi) = P(phi + zeta), with the library's lift of gamma_0, plus the n-fold version on AdSBTZDomain. (iii) existsUnique_smul_mem_adsBTZFund: every point of AdSBTZDomain zeta has exactly one n with n . w in W-bar minus P1. bijective_adsBTZFund_orbitMk: the restriction of orbitMk to it is bijective and continuous onto Orbits (Multiplicative Z) (AdSBTZDomain zeta), the carrier of adsBTZ. This is a continuous bijection, not a homeomorphism, which is all 'fundamental domain' asks. closure_adsBTZW_inter is closure in AdSCover intersected with E, so it is the closure in the subspace E. (iv) frontier_adsBTZW_subset: frontier (in AdSCover 2) of W is inside c~ cup c~+ cup P1 cup P2. connectedComponentIn_adsBTZCut uses mathlib's connectedComponentIn (checked with #check, no GX shadow) on the set (adsBTZCut phi1 zeta)^c, and adsBTZCut is literally adsInstLift cup adsConjGeod adsInstLift cup P(phi1) cup P(phi1+zeta). It holds for every w in W, and W is non-empty for zeta > 0 (the instance). Readings. (a) P_i = E cap pi^-1(Q_i): this reads what the paper says, and it is covered by the delegation (DEC-213, definitional reading). The paper's P_i is the region of Q_i between c~ and c~+ that meets no other component of Q1 cap Q2, i.e. theta in ]0, pi[ on pi^-1(V_phi). There t = r sin theta > 0 forces s > 0 in (t, y2) = s(cosh phi, sinh phi), hence |y2| < t, hence the point is in E (mem_adsGeodDomain_iff_time). So the reading coincides with the printed domain, but that identification is argued here, not proved in Lean; it is disclosed in the checklist and in REPORT.questions. (b) W-bar is the closure in E: this reads the paper. 'A fundamental domain for the action on E' forces W-bar minus P1 to lie in E. adsGeodPt_zero_mem_closure_adsBTZW proves that the closure in uAdS3 contains a point of c~, which is outside E and not in P1. So this is an imprecision of notation, covered by the delegation. The wording in REPORT.findings and in the docstring ('an imprecision of notation, not a refutation') has no strong restate.py trigger: no 'false', 'FALSE' or 'wrong/incorrect as written/printed/stated'. It does match the weak, ungated stem 'refut' (it surfaces under restate.py --all), which is the right class for an imprecision. (c) zeta > 0: a free orientation choice the delegation covers. The paper does not fix the sign of zeta. For zeta < 0 the same statements hold with gamma_0^-1, which generates the same group, and the interval ]phi1+zeta, phi1[. The target block itself scopes (iii)-(iv) to zeta > 0, and SCOPE (b) discloses it."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSBTZFundamental.lean: exit 0, no output, no set_option in the file. lake build GXScaffold.BBS.AdSBTZFundamental: Build completed successfully (8814 jobs). grep sorry: one hit, docstring line 11 ('0 `sorry`'), no sorry term. scripts/sorry_count.py does not list the file. #print axioms gives [propext, Classical.choice, Quot.sound] on adsBTZFundamental_printed, adsBTZFundamental_instance, eq_adsBTZPlaneSub, existsUnique_adsBTZHalfPlane, isKTimelikeTGPlane_of_meets_adsGeodDomain, bijective_adsBTZFund_orbitMk, connectedComponentIn_adsBTZCut, frontier_adsBTZW_subset, adsGeodPt_zero_mem_closure_adsBTZW. The probe was written under the campaign directory and deleted. DEC-33 gate: scripts/causal_import_gate.py prints 'causal_import_gate: ok (DEC-33)'. No name clash: 'import GX' together with 'import GXScaffold.BBS.AdSBTZFundamental' elaborates with exit 0, and so does lake env lean scaffold/GXScaffold.lean (the whole scaffold root). No declaration name starts with not_, and the module imports only the strict GX.BBS.AdSBTZTopology."
+  },
+  "instance": "adsBTZFundamental_instance (zeta = 1, phi1 = 0) elaborates with standard axioms. My probe also checked: V = adsBTZPlaneSub 0 inhabits all hypotheses of eq_adsBTZPlaneSub and isKTimelikeTGPlane_of_meets_adsGeodDomain, including meeting E; adsBTZW 0 1 and adsBTZFund 0 1 are non-empty; adsBTZLift ((0,0),1/2) lies in the complement of adsBTZCut 0 1. Non-vacuous.",
+  "scope": "git status --short shows, from this target, only the new scaffold/GXScaffold/BBS/AdSBTZFundamental.lean, the campaign directory, and one import line in scaffold/GXScaffold.lean. The other two added lines there belong to the concurrent closers. The modified papers/*/certificate/restatements.toml and RESTATED.md files are dated 2026-11-25, which predates this target. roadmap/roadmap.toml only moves three statuses ready -> active, which is the loop's dispatch. Nothing outside the dispatch was touched by the closer.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZFundamental.lean:68",
+      "what": "The checklist ticks '« disconnects »' with ✓, but nothing in Lean proves that the complement of the cut is disconnected. Lean proves only that W is the connected component in that complement of each of its points. Disconnectedness also needs a point of the complement outside W, and that is not stated. The row does say the other component D is not built.",
+      "fix": "Add the one-line witness, e.g. adsBTZLift ((0,0), phi1 + 2*zeta) lies in E, off the cut and outside W, and conclude ¬ IsPreconnected (adsBTZCut phi1 zeta)ᶜ. Alternatively mark the 'disconnects' half ⚠ in the checklist."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZFundamental.lean:65",
+      "what": "Reading (a), P_i = E cap pi^-1(Q_i), is disclosed and correct. The auditor's argument: on pi^-1(V_phi), theta in ]0, pi[ gives t > 0, then |y2| = t|tanh phi| < t, so the point is in E. But Lean does not prove that it equals the printed 'open domain of Q_i bounded by c and c+' (the theta in ]0, pi[ part of pi^-1(Q_i)). The docstring says this frontier is 'not computed'.",
+      "fix": "Optional: prove {w | 0 < w.angle < pi, adsCoverMap w in V_phi} = P(phi), which closes the reading in Lean. Otherwise keep the ⚠ as it stands."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZFundamental.lean:67",
+      "what": "The checklist marks the added hypothesis zeta > 0 with a bare ⚠. kb 0006 (lean-causal) asks for '⚠ strengthened' for an added hypothesis. The content is disclosed and SCOPE (b) is true, so this is wording only.",
+      "fix": "Write '⚠ strengthened: zeta > 0 ...' in that row."
+    }
+  ]
+}

@@ -549,3 +549,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0544](entries/0544-the-isotropic-line-fields-of-ds2-in-the.md) | pattern | The isotropic line fields of dS2 in the target's form are GX.isoField eps (label = sign of |
 | [0545](entries/0545-for-a-space-like-vector-sigma-that-is-no.md) | pattern | For a space-like vector sigma that is not on HS2, normalise by //sigma.2// (GX.isoNorm_coo |
 | [0546](entries/0546-chart-independence-of-anything-so0-1-2-e.md) | pattern | Chart independence of anything SO0(1,2)-equivariant on a SingularHSStructure goes through  |
+| [0547](entries/0547-zorn-for-the-cauchy-extensions-of-a-mark.md) | pattern | Zorn for the Cauchy extensions of a marked singular kappa-spacetime is GX.SingularChartStr |
+| [0548](entries/0548-in-a-second-countable-class-a-chain-of-e.md) | pattern | In a second countable class, a chain of extensions with an upper bound has a countable cof |
+| [0549](entries/0549-singularchartstructure-isisoembedding-ou.md) | pattern | SingularChartStructure.IsIsoEmbedding out of an empty space into a nonempty one is never t |
+| [0550](entries/0550-for-a-sequence-n-n-with-maps-f-n-define.md) | pattern | For a sequence N n with maps f n, define the composites with Nat.leRecOn and identify poin |
+| [0551](entries/0551-gx-singularchartstructure-isisoembedding.md) | pattern | GX.SingularChartStructure.isIsoEmbedding_of_forall, IsIsoEmbedding.comp, IsIsoEmbedding.of |
+| [0552](entries/0552-the-rapidity-half-planes-of-e-are-gx-ads.md) | pattern | The rapidity half-planes of E are GX.adsBTZHalfPlane phi; the time-like totally geodesic p |
+| [0553](entries/0553-to-show-a-subspace-v-of-kamb-2-containin.md) | pattern | To show a subspace V of KAmb 2 containing span(kBase, e1) has all its (t, y2)-parts on one |
+| [0554](entries/0554-to-show-an-open-connected-set-w-is-the-c.md) | pattern | To show an open connected set W is the component of each of its points in F, prove frontie |
+| [0555](entries/0555-in-lean-4-mathlib-s-t-u-does-not-parse-a.md) | pattern | In Lean 4 Mathlib, s ∩ t \ u does not parse (∩ and \ at the same precedence with different |
+| [0556](entries/0556-the-strip-x0-2-y1-2-1-is-star-convex-abo.md) | pattern | The strip {x0^2 - y1^2 < 1} is star-convex about 0 (GX.starConvex_adsBTZStrip), which give |
