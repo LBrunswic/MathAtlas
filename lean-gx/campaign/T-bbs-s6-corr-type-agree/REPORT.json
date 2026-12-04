@@ -1,0 +1,67 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-corr-type-agree",
+  "files": ["scaffold/GXScaffold/Lorentz/CorrTypeAgree.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": {
+    "i_core_model_free": [
+      "GX.mem_of_tendsto_Iminus_of_mem_closure",
+      "GX.corrPair_mem_left_of_mem_closure",
+      "GX.corrPair_mem_right_of_mem_closure"
+    ],
+    "i_structures": [
+      "GX.SingularChartStructure.IsIso.corrPair_mapsTo_sing_inv",
+      "GX.SingularChartStructure.IsIso.corrPair_mapsTo_sing",
+      "GX.SingularChartStructure.IsIso.corrPair_mem_sing_left",
+      "GX.SingularChartStructure.IsIso.corrPair_mem_sing_right"
+    ],
+    "ii_accumulation": [
+      "GX.Iminus_inter_Jplus_subset_of_causallyConvexIn",
+      "GX.SingularChartStructure.IsParticleStructure.exists_segment_below",
+      "GX.SingularChartStructure.IsParticleStructure.mem_closure_sing_inter_Iminus",
+      "GX.SingularChartStructure.IsParticleStructure.exists_segment_below_inter",
+      "GX.SingularChartStructure.IsParticleStructure.mem_closure_sing_inter_Iminus_inter"
+    ],
+    "iii_type_agreement": [
+      "GX.SingularChartStructure.IsIso.corrPair_mem_sing_iff",
+      "GX.SingularChartStructure.IsParticleStructure.corrPair_exists_segment_below"
+    ],
+    "instances": [
+      "GX.timelikeLine_corrType_instance",
+      "GX.exists_particle_segment_below_instance"
+    ]
+  },
+  "status": "closed",
+  "hypotheses": [
+    {"target": "(i) Psi an isomorphism, U in Psi.source, psi = Psi on U", "here": "carried in the IsIso forms; weakened in the core to the matching of a closed S_A and any S_B by psi on U (or g on V)", "note": "only the first clause of IsIso is used"},
+    {"target": "(i) IsCorrPair, Corresponds U psi p q, the inputs of germ_tendsto_of_corresponds for the inverse pair at (q, p)", "here": "carried verbatim"},
+    {"target": "(ii) kappa = -1, B a particle structure, D.toPrecausality = B.precausality", "here": "carried"},
+    {"target": "(ii) D.PushUp", "here": "weakened", "note": "not used: I-(q) inter J+(T) is inside V by causal convexity and openness of I+(y) alone (GX.Iminus_inter_Jplus_subset_of_causallyConvexIn), no K- = I-, no Z-, no first countability"},
+    {"target": "(ii) T in V, D.Jplus T in nhds q, V causally convex", "here": "carried, plus q in closure V", "note": "q in closure V follows from Corresponds (mem_closure_of_corresponds of corresponds_symm) and is discharged so in (iii)"},
+    {"target": "(iii) particle structures at a corresponding pair", "here": "carried with the inputs of germ_tendsto_of_corresponds both ways (both GH, Tarentin, PushUp, closed J+, T2); Z- at p and q discharged by IsParticleStructure.mem_Zminus_inter_Zplus"}
+  ],
+  "instances": [
+    "GX.timelikeLine_corrType_instance: the core (i) at lean-causal's timelikeLine, U = V = iioOne = ]-inf, 1[, psi = g = id, S = {0}, p = q = 1, S_A = S_B = Ici 0; every hypothesis of corrPair_mem_left_of_mem_closure is a Lean term (timelikeLine_isCorrPair_id, timelikeLine_causallyConvexIn_iioOne, timelikeLine_globallyHyperbolic, timelikeLine_tarentin, timelikeLine_mem_Zminus 1, timelikeLine_pushUp, closed J+ = Ici, Jplus {0} = Ici 0 in nhds 1, timelikeLine_corresponds_one), the accumulation 1 in closure (Ico 0 1) included, and the conclusion is obtained from the theorem.",
+    "GX.exists_particle_segment_below_instance: (ii) at the local model e(e(L)) of a time-like line (exists_timelike_line_futpast, Delta.isParticleStructure (-1)), D = adsParticleCausality (hD = rfl), V = univ, T = univ; its singular set is non-empty and every singular point is adherent to the singular points of its chronological past.",
+    "(iii): no instance. It needs global hyperbolicity and the Tarentin property of particle-structure causalities on both sides (inputs of germ_tendsto_of_corresponds); no strict declaration supplies them for adsParticleCausality of e(e(L)) or of an extension. Disclosed in SCOPE (b)."
+  ],
+  "findings": [
+    "NOTES-3+1.md N37 section 4 (the (ii) paragraph) routes the inclusion of the segment in V through K- = I- from push-up and Z-; neither is needed: for y in I-(q) inter J+(T), openness of I+(y) and q in closure V give v in V with y << v, and causal convexity of V puts y in the diamond J(sigma, v) inside V. The push-up hypothesis of the target's (ii) is therefore dropped.",
+    "The target's (ii) silently needs q in closure V (or a correspondence giving it); it is carried as a hypothesis in (ii) and discharged from Corresponds in (iii)."
+  ],
+  "questions": [
+    "The segment of the line below q is read as the inverse line chart sigma of the chosen vertex reading (IsParticleStructure.lineChart) on an interval [tau(q) - eps/2, tau(q)], a chronal curve of every Causality extending A.precausality, continuous, of singular points, ending at q, inside any prescribed neighbourhood. Accumulation is read as membership in the closure."
+  ],
+  "extra_decls": [
+    "GX.Iminus_inter_Jplus_subset_of_causallyConvexIn",
+    "GX.mem_of_tendsto_Iminus_of_mem_closure"
+  ],
+  "kb_proposals": [
+    "For a causally convex V, T inside V and q in closure V, I-(q) inter J+(T) is inside V with no push-up, no Z- and no first countability (GX.Iminus_inter_Jplus_subset_of_causallyConvexIn); prefer it to Kminus_inter_Jplus_subset_of_causallyConvexIn when only chronological pasts are in play.",
+    "The chronal segment of singular points ending at a singular point of a particle structure, inside any neighbourhood, for any Causality extending A.precausality, is GX.SingularChartStructure.IsParticleStructure.exists_segment_below (the inverse chart sigma of lineChart); transport ChronalCurveOn between Causalities with the same precausality by `show Causal.CurveOn D.toPrecausality.lt ...; rw [hD]`."
+  ],
+  "notes": "0 sorry, standard axioms only. Typechecks with -DwarningAsError=true, sets no linter option; elaborated after `import GX` alone (no clash) and through the whole scaffold root; lake build GXScaffold.Lorentz.CorrTypeAgree succeeds; scripts/causal_import_gate.py ok. Imports GX.BBS.ChronalNeighbours, GX.Lorentz.LineInextensible, Causal.CorrespondingPoints, Causal.CBG.FromModel (all transitively in GX). The roadmap title names GX/Lorentz/CorrTypeAgree.lean; per the dispatch the file is in scaffold/GXScaffold/Lorentz/ and is ready to graduate there. No label, nothing marked."
+}
