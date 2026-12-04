@@ -1,0 +1,67 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-kstructure-quotient",
+  "files": ["scaffold/GXScaffold/BBS/KStructureQuotient.lean", "scaffold/GXScaffold.lean (one import line added)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.SingularChartStructure.IsQuotientAction",
+    "GX.SingularChartStructure.IsQuotientAction.smul_mem_sing_iff",
+    "GX.SingularChartStructure.IsQuotientAction.isLocalHomeomorphOn",
+    "GX.SingularChartStructure.IsQuotientAction.hasDecks_compl_sing",
+    "GX.SingularChartStructure.IsQuotientAction.compl_image_sing",
+    "GX.SingularChartStructure.IsQuotientAction.t2Space",
+    "GX.SingularChartStructure.compl_sing_subset_support",
+    "GX.SingularChartStructure.quotient",
+    "GX.SingularChartStructure.quotient_sing",
+    "GX.SingularChartStructure.quotient_atlas",
+    "GX.SingularChartStructure.orbitMk_mem_quotient_sing_iff",
+    "GX.SingularChartStructure.isIso_quotient_of_coe_eq",
+    "GX.SingularChartStructure.exists_isIso_quotient",
+    "GX.SingularChartStructure.exists_isIso_quotient_of_free",
+    "GX.adsDeckMulAction",
+    "GX.adsDeckContinuousConstSMul",
+    "GX.adsDeck_smul_def",
+    "GX.adsDeck_disc",
+    "GX.adsDeck_free",
+    "GX.isProperlyDiscontinuous_adsDeck",
+    "GX.t2Space_adsCoverOrbits",
+    "GX.isQuotientAction_adsCoverStructure",
+    "GX.adsCoverQuotient",
+    "GX.adsCoverQuotient_sing",
+    "GX.exists_isIso_adsCoverQuotient",
+    "GX.signLineChart",
+    "GX.signLineChart_apply",
+    "GX.signLineChart_source",
+    "GX.signLineStructure",
+    "GX.signLine_smul_eq_zero_iff",
+    "GX.isQuotientAction_signLine",
+    "GX.signLineQuotient",
+    "GX.signLineQuotient_sing",
+    "GX.signLine_fixes_zero"
+  ],
+  "status": "closed",
+  "statement": "For Γ acting on M with ContinuousConstSMul, every γ • · an A.IsIso A, the first half of gx's IsProperlyDiscontinuous, and free on A.singᶜ (IsQuotientAction): A.quotient Γ h : SingularChartStructure G X (Orbits Γ M) with sing = orbitMk '' A.sing and atlas = pushAtlas G A.atlas (orbitMk Γ) A.singᶜ; orbitMk preserves and reflects the singular set; every open partial homeomorphism equal to orbitMk is an A.IsIso to the quotient, one exists at every regular point and at every point when the action is free; the orbit space is Hausdorff under IsProperlyDiscontinuous. G, X arbitrary; SingularKStructure κ is an abbreviation, so κ-structures are covered.",
+  "instances": [
+    "GX.isQuotientAction_adsCoverStructure : adsCoverStructure.IsQuotientAction (Multiplicative ℤ) — ũAdS₃ by ⟨adsDeck 1⟩ (n • z = adsDeck n z), κ = −1, sing = ∅; the quotient GX.adsCoverQuotient : SingularKStructure (-1) (Orbits (Multiplicative ℤ) (AdSCover 2)), sing = ∅, Hausdorff (GX.t2Space_adsCoverOrbits, from GX.isProperlyDiscontinuous_adsDeck, both halves), orbitMk a local isomorphism at every point (GX.exists_isIso_adsCoverQuotient).",
+    "GX.isQuotientAction_signLine : signLineStructure.IsQuotientAction ℤˣ — non-free, with a fixed singular point: ℝ singular at 0, single chart id on ℝ ∖ 0 into (G, X) = (ℤˣ, ℝ), Γ = ℤˣ acting by x ↦ ±x; (−1) • 0 = 0 with −1 ≠ 1 (GX.signLine_fixes_zero); the cone quotient GX.signLineQuotient has singular set {[0]} (GX.signLineQuotient_sing)."
+  ],
+  "hypotheses": [
+    {"note": "ContinuousConstSMul Γ M is a typeclass hypothesis: IsIso takes an OpenPartialHomeomorph, so γ • · must be a homeomorphism to be stated as an isomorphism at all. Instances: GX.adsDeckContinuousConstSMul; Units.continuousConstSMul for ℤˣ on ℝ."},
+    {"note": "Freeness asked only on A.singᶜ (DEC-213 generalisation), so cone quotients are included; instance GX.isQuotientAction_signLine."},
+    {"note": "Only the first half of IsProperlyDiscontinuous is used for the structure; the second half (separation) only for Hausdorffness."}
+  ],
+  "findings": [],
+  "questions": [
+    "Definitional choice (DEC-213, free): the paper prints no definition of the quotient of a singular AdS spacetime (it uses one at colI_v1.tex l.1381–1383). The reading taken is gx's push-forward atlas (prop:GXquotient, GX.pushAtlas) read on the regular part, with singular set the image of A.sing. Its atlas is not shown maximal and the quotient structure is not shown unique; for a regular A with the maximal atlas and a free action it is the atlas of GX.gxQuotient's proof (same pushAtlas at W = univ)."
+  ],
+  "extra_decls": [],
+  "kb_proposals": [
+    "A quotient of a SingularChartStructure is GX.SingularChartStructure.quotient: give IsQuotientAction (isIso, disc, free on singᶜ) and the structure, the decks and the support come from GX.Singular.Quotient's pushAtlas lemmas.",
+    "Multiplicative ℤ acts on AdSCover d by n • z = adsDeck n z through the global instance GX.adsDeckMulAction (KStructureQuotient); reuse it instead of declaring another action, and rewrite with GX.adsDeck_smul_def.",
+    "The binders of SingularChartStructure.IsIso's second clause are x, hx ∈ source, x ∉ sing, e, he, x ∈ e.source, e', he', φ x ∈ e'.source: in that order, the chart membership comes before the second chart."
+  ],
+  "notes": "0 sorry, standard axioms, passes lake env lean -DwarningAsError=true and lake build GXScaffold.BBS.KStructureQuotient; no linter option set. Imports only strict GX modules (GX.Singular.Quotient, GX.BBS.AdSCoverCausality). The file declares two global instances (GX.adsDeckMulAction : MulAction (Multiplicative ℤ) (AdSCover d) and its ContinuousConstSMul); no other such instance exists in GX/ or scaffold/ (grep), but a later file declaring another action of Multiplicative ℤ on AdSCover would clash. The roadmap title names lean-gx/GX/BBS/KQuotient.lean; the dispatch's scaffold name KStructureQuotient.lean was used. The note's research Research/ directory convention was overridden by the dispatch's path."
+}
