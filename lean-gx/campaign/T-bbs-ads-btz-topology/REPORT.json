@@ -1,0 +1,44 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-btz-topology",
+  "files": ["scaffold/GXScaffold/BBS/AdSBTZTopology.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.adsBTZStrip", "GX.adsBTZCoord", "GX.adsBTZCoord_mem", "GX.adsBTZCoord_injOn",
+    "GX.adsBTZRho", "GX.adsBTZAmb", "GX.adsBTZLift", "GX.adsBTZLift_spec",
+    "GX.continuous_adsBTZAmb", "GX.continuous_adsBTZLift",
+    "GX.adsBTZDomainHomeo", "GX.adsBTZDomainHomeo_apply", "GX.adsBTZDomainHomeo_smul",
+    "GX.adsBTZOrbitsAux", "GX.adsBTZOrbitsAux_smul", "GX.adsBTZOrbitsFun",
+    "GX.adsBTZOrbitsFun_injective", "GX.adsBTZOrbitsFun_surjective",
+    "GX.continuous_adsBTZOrbitsFun", "GX.isOpenMap_adsBTZOrbitsFun",
+    "GX.adsBTZOrbitsHomeo", "GX.adsBTZOrbitsHomeo_orbitMk", "GX.adsBTZInv_eq_orbitsHomeo",
+    "GX.adsBTZ_sqrt_pos", "GX.adsBTZStrip_div_mem", "GX.adsBTZStrip_mul_mem",
+    "GX.adsBTZStripHomeo", "GX.adsBTZIooHomeo", "GX.adsBTZAnnulusHomeo", "GX.adsBTZPlaneHomeo",
+    "GX.adsBTZTopology_printed", "GX.zero_mem_adsBTZStrip", "GX.adsBTZTopology_instance"
+  ],
+  "claim": {
+    "source": "papers/bbs/legacy/labeled/colI_v1.tex l.1385-1386 (bbsrem:open_domain_intersection_future), NOTES-3+1.md N26 § 3",
+    "status": "closed",
+    "summary": "E = adsGeodDomain is homeomorphic to {x0^2 - y1^2 < 1} x R through (x0, y1, phi), phi = adsRapidity, with gamma0^n acting as translation by n*zeta (every zeta); the orbit space is homeomorphic to {x0^2 - y1^2 < 1} x AddCircle zeta (every zeta), through which adsBTZInv factors (zeta != 0); the strip is ]-1,1[ x R; hence for zeta != 0 the orbit space is homeomorphic to (]-1,1[ x Circle) x R, the printed 'product of the annulus by the real line', and to (R x R) x Circle. Bundled in GX.adsBTZTopology_printed."
+  },
+  "hypotheses": [
+    {"paper": "zeta != 0 (gamma0 hyperbolic)", "here": "weakened", "note": "needed only for AddCircle zeta ≃ₜ Circle; adsBTZDomainHomeo and adsBTZOrbitsHomeo hold for every zeta"}
+  ],
+  "instance": "GX.adsBTZTopology_instance (zeta = 1): the base point (pi/2, 0) of E has coordinates ((0,0), 0), its image by gamma0 has ((0,0), 1), and both map to ((0,0), 0 mod 1) in the strip x R/Z. No new hypothesis is introduced; zeta = 1 instantiates zeta != 0 (one_ne_zero).",
+  "findings": [
+    "l.1385-1386: the printed homeomorphism type of E/<gamma0> is confirmed: E/<gamma0> ≃ₜ (]-1,1[ x S^1) x R (GX.adsBTZAnnulusHomeo), equivalently R^2 x S^1 (GX.adsBTZPlaneHomeo). No defect."
+  ],
+  "questions": [
+    "« the annulus » (l.1385) is not defined; the reading taken is the open annulus ]-1,1[ x S^1 (homeomorphic to {1 < |z| < 2} in C). The closed or half-open annulus would make the claim untrue (E/<gamma0> is a 3-manifold without boundary), so the open reading is the only one under which it holds."
+  ],
+  "extra_decls": ["GX.adsBTZIooHomeo", "GX.adsBTZ_sqrt_pos"],
+  "kb_proposals": [
+    "To build a homeomorphism from an orbit space Quotient (MulAction.orbitRel G X) onto Y, lift an invariant continuous map with Quotient.lift, prove bijectivity by hand, and show openness by rewriting f '' U as (f ∘ mk) '' (mk ⁻¹' U); then Equiv.ofBijective ... |>.toHomeomorphOfContinuousOpen. QuotientAddGroup.isOpenMap_coe and IsOpenMap.prodMap supply the openness of id x (R -> AddCircle T).",
+    "In a Homeomorph structure literal on a subtype product, congrArg Prod.snd h inside Prod.ext_iff with an expected type fails (the expected type is about the subtype product); state congrArg Prod.fst h and congrArg Prod.snd h as separate haves first.",
+    "]-1,1[ ≃ₜ R at this pin is (orderIsoIooNegOneOne ℝ).toHomeomorph.symm; the order topology on Ioo is found by instance search."
+  ],
+  "notes": "The roadmap title names lean-gx/GX/BBS/AdSBTZTopology.lean; per the dispatch the file is in the scaffold (scaffold/GXScaffold/BBS/AdSBTZTopology.lean) and graduates to GX.BBS. It imports only the strict GX.BBS.AdSBTZQuotient, passes lake env lean -DwarningAsError=true, sets no linter option, and lake build GXScaffold.BBS.AdSBTZTopology succeeded (rebuilt nothing upstream). The import line was inserted after GXScaffold.BBS.InteractionClauseOpen, before ExtensionOrder (another closer's). No label is marked: bbsrem:open_domain_intersection_future also asserts the fundamental domain W̄ ∖ P1 and the topology of ℬ, not built. On graduation, the docstring sentence 'imports the strict GX.BBS.AdSBTZQuotient only' stays true; AdSBTZQuotient's SCOPE (b) could then point here."
+}
