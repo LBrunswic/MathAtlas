@@ -2123,3 +2123,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-line-static-devrel, T-bbs-ads-static-domain-member, T-bbs-s6-cone-slice-line
+
+## 2026-12-05 04:20 · wave of 3 · T-bbs-s6-line-static-devrel, T-bbs-ads-static-domain-member, T-bbs-s6-cone-slice-line
+- T-bbs-s6-line-static-devrel: Γ_p chart changes (every κ), the developed relations at a line point read statically on a window; steps (i)–(ii) of exists_isoNear_line; audit minor (docstring and checklist fixed by the master)
+- T-bbs-ads-static-domain-member: (K) from GH, Tarentin, push-up via Levin's time function; the static domain of ũAdS₃ a non-empty member of a class satisfying NoCorrInterface (Thm 3.13 applied, degenerately); finding on N39 § 3; audit minor (helper renamed noIsolatedPoint; NoCorresponding's member notes updated by the master)
+- T-bbs-s6-cone-slice-line: cone slices at line points over VertexStaticChartIso, which the scaffold's exists_isoNear_line implies; audit minor (docstring fixed)
+- gate: a NEW red before the push (papers-check: two curated StaticDomainMember declarations missing their namespace), fixed in b9321bad before statuses and push
+- bbsprop:extension2 for DEC-279's class now rests on (K) for members with singular lines (GH has no route at the pin) and the line-point static chart (forward and converse halves of exists_isoNear_line)
+- lean-gx: 229 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines after the fix: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: 7606c4a3 3a56a65e dd0e5a1b 2f170746 (ledgers) b9321bad (curation fix)
+- wall time: 03:15–04:20; agents in parallel: 3
+- next: T-bbs-s6-line-static-forward, T-bbs-s6-line-static-converse (planned on devrel, now done)
