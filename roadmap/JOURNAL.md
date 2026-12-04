@@ -2017,3 +2017,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling; curation: the extension1 blocker re-pointed
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-geroch-lines, T-bbs-s6-chain-components
+
+## 2026-12-04 19:40 · wave of 2 · T-bbs-s6-geroch-lines, T-bbs-s6-chain-components
+- T-bbs-s6-geroch-lines: A.sing Lindelöf for a Hausdorff particle structure with a Cauchy surface; a connected such M is second countable iff its Cauchy surface is; instance on the static AdS base (sing = ∅; the singular case awaits T-bbs-s6-gh-particle); audit clean
+- T-bbs-s6-chain-components: model-free (T1, locally connected), second countable components and a second countable Cauchy surface give second countability; CountableCofinality iff every component of every chain union is second countable; audit minor (one SCOPE sentence on the circular adsStepChain instance; fixed by the master)
+- curation: bbsprop:extension1 (partial) gains both files; blocker re-pointed at T-bbs-s6-countable-cofinality
+- lean-gx: 207 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's), and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 837a8470 abdfdb1f b9d9e10b (ledgers last)
+- wall time: 18:45–19:40; agents in parallel: 2
+- next: the planner (T-bbs-s6-countable-cofinality is planned: discharge the component hypothesis on chain unions)
