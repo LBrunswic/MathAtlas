@@ -1,0 +1,62 @@
+{
+ "target": "T-bbs-s6-line-static-forward",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "decls_checked": [
+  {
+   "decl": "GX.GammaLinkCircle.DevData.PushAngle.exists_isoNear_line_forward",
+   "faithful": true,
+   "notes": "Compared with #print GX.E0.IsoNear and #check exists_isoNear_line (scaffold LineStaticCausalLine.lean:87). The conclusion is exactly the forward implication of both iffs of IsoNear (le and lt), under the same quantifier shape (forall V <= O, forall a in V, forall b in V), for an open O with y in O and O <= chartSource (lineStaticChart h hT). Same section variables (A, Fact (0 < coneAngle), eps, h, hT), the same hC' (C'.toPrecausality = precausality of record, i.e. every Causality of record, as in exists_isoNear_line and chartIso_lineStaticChart_reg). hys (y on the line) is dropped (generalised to every point of the ball). hcos is the only added hypothesis; it is disclosed in the checklist and the REPORT, was allowed by the dispatch, and is discharged by exists_lineStatic_radius' (instance). A probe confirmed that this forward half plus a converse stated on the same window lineWin y (pi/4) gives E0.IsoNear on that window by a term (anonymous constructor), so the assembly in T-bbs-s6-line-time is a conjunction, provided it obtains hcos."
+  },
+  {
+   "decl": "GX.GammaLinkCircle.DevData.PushAngle.staticCausality_of_rel",
+   "faithful": true,
+   "notes": "Every open V inside Susp.ball eps on which the static times differ by less than pi/2: le and lt forward. This is more general than the target's V <= O_y. The proof inducts on the TransGen chain of curves of record (precausality_le_iff / _lt_iff) and uses the transitivity of staticLe/staticLt."
+  },
+  {
+   "decl": "GX.GammaLinkCircle.DevData.PushAngle.staticCausality_of_rel_lineWin",
+   "faithful": true,
+   "notes": "V <= lineWin y eta with eta <= pi/4, for any y. The time bound comes from abs_sub_lt_of_mem_lineWin (2 eta <= pi/2)."
+  },
+  {
+   "decl": "GX.dist_le_sub_of_forall_right",
+   "faithful": true,
+   "notes": "Model-free continuous induction (IsClosed.Icc_subset_of_forall_exists_gt) on S = {s | d(x s1, x s) <= t s - t s1} intersected with Icc s1 b. Closedness comes from continuity, the step from the local right bound plus the triangle inequality. Sound, and the hypotheses are the natural ones."
+  },
+  {
+   "decl": "GX.exists_staticCurve_of_path",
+   "faithful": true,
+   "notes": "At the pin (lean-causal Causal/Static.lean l.153, l.305, l.310), staticLe U p q is p.1 <= q.1 and the existence of gamma with gamma p.1 = p.2, gamma q.1 = q.2 and StaticCurve 1 U gamma p.1 q.1, where StaticCurve is LipOn L on Icc plus graph membership in U. staticLt is p.1 < q.1 and the same with some L < 1. So le really is « there is a 1-Lipschitz graph ». The construction chooses a preimage by the IVT, and the symmetric Lipschitz bound makes g well defined on fibres of t. Correct."
+  },
+  {
+   "decl": "dist_le_of_isCurve_kle / staticLe_of_isCurve_kle / staticLt_of_isCurve_klt",
+   "faithful": true,
+   "notes": "Line parameter: the line clause of isCurve_kSuspStructure_iff gives DevRel on a right neighbourhood, read statically by devRel_iff_static (with hcos). Regular parameter: exists_reg_nhds, a regular sub-arc curveJoin_reg in V meet regOpens, and chartIso_lineStaticChart_reg. For lt with some regular parameter, a non-trivial regular sub-arc [u, v] is staticLt and is joined on both sides by staticLe (staticLt_of_staticLe_of_staticLt, staticLt_of_staticLt_of_staticLe). For a curve on the line, x = apex throughout, so the curve is a 0-Lipschitz graph (0 < 1); the strict increase t(gamma 0) < t(gamma s') comes from the KLt line clause at parameter 0, and t(gamma s') <= t(gamma 1) from the le bound. All cases are covered."
+  },
+  {
+   "decl": "GX.GammaLinkCircle.DevData.exists_lineStaticForward_instance",
+   "faithful": true,
+   "notes": "Non-vacuous. It uses the elliptic circle of cone angle pi; eps0 > 0, h, hT and hcos all come from exists_lineStatic_radius' at eps0 itself; C' = adsTimelikeCausality with hC' by rfl; y = A.pt (0,0,0) is in the ball and on the line (pt_mem_sing_iff), and y lies in its own window. The axiom probe elaborated it."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "One-shot pgrep showed no lake build running. `taskset -c 0-11 lake build GXScaffold.Lorentz.LineStaticForward` reported 'Build completed successfully (8830 jobs)'. `lake env lean -DwarningAsError=true` on the file gave no output. No set_option, no sorry (the one textual hit is the docstring's '0 `sorry`'). #print axioms gave [propext, Classical.choice, Quot.sound] for all 11 declarations (the 7 REPORT decls plus dist_le_sub_of_forall_right, exists_staticCurve_of_path and the internals). The probe was written under the campaign directory and deleted."
+ },
+ "gates": {
+  "causal_import_gate": "ok (DEC-33)",
+  "name_clash": "none. `import GX` followed by `import GXScaffold.Lorentz.LineStaticForward` elaborates; `lake env lean scaffold/GXScaffold.lean` elaborates with the converse module included (rc 0). A grep of GX/ and scaffold/ finds none of the 11 names outside this file.",
+  "not_helpers": "none",
+  "marks": "no ledger label; the bold declaration names in the docstring carry no 'prefix:label' form, so tools/ledger.py's mark regex does not match them",
+  "docstring_contract": "a hypothesis checklist (hcos flagged as carried) and a SCOPE section (converse and assembly out of scope) are present and accurate. The N39 § 1 quote is verbatim (NOTES-3+1.md l.6360ff)."
+ },
+ "scope": "Within scope. git status shows new files only under lean-gx/scaffold/GXScaffold/Lorentz/LineStaticForward.lean and the campaign directory, and one import line in scaffold/GXScaffold.lean. The second import line there (LineStaticConverse) and LineStaticConverse.lean belong to the concurrent closer. The roadmap.toml and papers/*/certificate restatement edits predate this audit (they were in the session-start snapshot) and are the loop's, not this closer's.",
+ "findings": [],
+ "advisories": [
+  "For T-bbs-s6-line-time: exists_isoNear_line and chartIso_lineStaticChart do not carry hcos, while this forward half (like devRel_iff_static) does. The assembly must obtain hcos, for example by restricting to eps <= eps0 of exists_lineStatic_radius' as exists_lineStaticChartIso does, or by adding hcos to those statements. This is disclosed in the REPORT notes.",
+  "The module docstring's quoted route (N39 § 1) describes splitting at line parameters, but the proof uses a continuous induction instead. The REPORT findings and the Main declarations section say so, so this is not a defect."
+ ]
+}

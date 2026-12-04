@@ -1,0 +1,68 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-line-static-forward",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/LineStaticForward.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "status": "closed",
+ "labels": [],
+ "decls": [
+  "GX.GammaLinkCircle.DevData.PushAngle.staticCausality_of_rel",
+  "GX.GammaLinkCircle.DevData.PushAngle.staticCausality_of_rel_lineWin",
+  "GX.GammaLinkCircle.DevData.PushAngle.exists_isoNear_line_forward",
+  "GX.GammaLinkCircle.DevData.PushAngle.dist_le_of_isCurve_kle",
+  "GX.GammaLinkCircle.DevData.PushAngle.staticLe_of_isCurve_kle",
+  "GX.GammaLinkCircle.DevData.PushAngle.staticLt_of_isCurve_klt",
+  "GX.GammaLinkCircle.DevData.exists_lineStaticForward_instance"
+ ],
+ "hypotheses": [
+  {
+   "target": "every Causality C' of record",
+   "here": "kept",
+   "note": "every C' with C'.toPrecausality = (Δ.liftedSusp.kSuspStructure (-1)).precausality"
+  },
+  {
+   "target": "every open V ≤ O_y, O_y the window of LineStaticDevRel about a line point",
+   "here": "generalised",
+   "note": "staticCausality_of_rel: every open V of Susp.ball ε on which |t(b) − t(a)| < π/2; staticCausality_of_rel_lineWin: every V ≤ lineWin y η, η ≤ π/4, y any point of the ball (a line point or not)"
+  },
+  {
+   "target": "le and lt",
+   "here": "kept",
+   "note": "both"
+  },
+  {
+   "target": "(none in the target)",
+   "here": "added: hcos",
+   "note": "cos θ_p(s) ≥ 0 on the line points of the ball, the third clause of exists_lineStatic_radius', the same hypothesis as devRel_iff_static (dispatch: 'state your half with hcos or derive it'). Not derivable for an arbitrary radius; discharged at every ε ≤ ε₀ of exists_lineStatic_radius' (instance)."
+  }
+ ],
+ "instance": "GX.GammaLinkCircle.DevData.exists_lineStaticForward_instance: the elliptic circle of cone angle π (exists_elliptic_pi minkQ_pole_neg), its development and angle data, [Fact (0 < C.coneAngle)] from A.fact_coneAngle_pos, ε₀ with h, hT and hcos from A.exists_lineStatic_radius' at ε = ε₀, C' = (Δ.liftedSusp.kSuspStructure (-1)).adsTimelikeCausality hA (hC' by rfl), the vertex y = A.pt (0,0,0) (a line point, pt_mem_sing_iff) in its own window lineWin y (π/4); the forward half holds for every V ≤ lineWin y (π/4) and all a, b.",
+ "sorries": [],
+ "findings": [
+  "No paper statement is involved (research target, N39 § 1). The planner's route [r] is confirmed in full, with one simplification: the split at line parameters is replaced by a continuous induction (IsClosed.Icc_subset_of_forall_exists_gt) on the bound d(x(s₁), x(s)) ≤ t(s) − t(s₁), which needs only right neighbourhoods: at a regular parameter a regular sub-arc and chartIso_lineStaticChart_reg on V ⊓ regOpens, at a line parameter the line clause read in the model (isCurve_kSuspStructure_iff) and devRel_iff_static.",
+  "The window is not needed as such: the proof uses only V ⊆ Susp.ball ε and |t(b) − t(a)| < π/2 on V, so the forward half holds on the window lineWin y η about any point y of the ball, a regular point included.",
+  "For ≪ the two cases of the route are both used: a curve with one regular parameter has a non-trivial regular sub-arc, chronological by chartIso_lineStaticChart_reg and joined by staticLt_of_staticLe_of_staticLt and staticLt_of_staticLt_of_staticLe; a curve lying on the line is a 0-Lipschitz graph, its strict time increase taken from the KLt line clause at parameter 0 (devRel_iff_static, KLt form)."
+ ],
+ "questions": [],
+ "extra_decls": [
+  "GX.dist_le_sub_of_forall_right",
+  "GX.exists_staticCurve_of_path",
+  "GX.GammaLinkCircle.DevData.PushAngle.exists_reg_nhds",
+  "GX.GammaLinkCircle.DevData.PushAngle.curveJoin_reg"
+ ],
+ "kb_proposals": [
+  "A local-to-global time bound along a curve (d(x(s), x(s')) ≤ t(s') − t(s)) is a continuous induction with IsClosed.Icc_subset_of_forall_exists_gt over right neighbourhoods; no split at singular parameters is needed.",
+  "GX.exists_staticCurve_of_path turns any continuous path in ℝ × X along which t does not decrease and x is L-Lipschitz in t into a Causal.StaticCurve L over [t(a), t(b)] (intermediate value theorem plus choice); with L = 0 it gives the vertical static curves of ≪ along a line.",
+  "Membership in Causal.chartImage e V is best given by Causal.mem_chartImage_of_mem; an anonymous constructor fails when the target set is an implicit argument."
+ ],
+ "notes": "0 sorry; passes lake env lean -DwarningAsError=true; sets no linter option; imports the strict GX.Lorentz.LineStaticDevRel only; causal_import_gate ok; elaborates after `import GX` and with the whole scaffold root (no name clash). One import line added to scaffold/GXScaffold.lean after LineStaticCausalLine. For T-bbs-s6-line-time: exists_isoNear_line_forward gives O = lineWin y (π/4) with y ∈ O and O ≤ chartSource e at every point of the ball; the converse half should state on the same window so the assembly is the conjunction. exists_isoNear_line does not carry hcos; the assembly must obtain it (exists_lineStaticChartIso already does, from exists_lineStatic_radius'), or add it to exists_isoNear_line and chartIso_lineStaticChart."
+}
