@@ -1,0 +1,105 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-component-count",
+  "files": [
+    "scaffold/GXScaffold/Topology/ComponentCount.lean",
+    "scaffold/GXScaffold.lean (one import line added)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.ComponentCount.ComponentsNhd",
+    "GX.ComponentCount.AtMostOne",
+    "GX.ComponentCount.atMostOne_of_existsUnique",
+    "GX.ComponentCount.discreteTopology_preimage",
+    "GX.ComponentCount.countable_inter",
+    "GX.ComponentCount.countable_components",
+    "GX.ComponentCount.sUnion_components",
+    "GX.ComponentCount.isLindelof",
+    "GX.ComponentCount.countable_of_pairwise_disjoint_inter",
+    "GX.ComponentCount.countable_of_pairwise_disjoint",
+    "GX.ComponentCount.lines",
+    "GX.ComponentCount.axis",
+    "GX.ComponentCount.mem_lines",
+    "GX.ComponentCount.connectedComponentIn_lines",
+    "GX.ComponentCount.lines_h₁",
+    "GX.ComponentCount.lines_h₂",
+    "GX.ComponentCount.lines_h₃",
+    "GX.ComponentCount.lines_conclusions",
+    "GX.ComponentCount.lines_components_infinite",
+    "GX.ComponentCount.strips",
+    "GX.ComponentCount.strips_hypotheses",
+    "GX.ComponentCount.DiscreteLine",
+    "GX.ComponentCount.necessity_exists"
+  ],
+  "status": "closed",
+  "claims": [
+    {
+      "claim": "(i) Subtype.val ⁻¹' T is a discrete subspace of Σ (h₁, h₃)",
+      "status": "closed",
+      "decls": [
+        "GX.ComponentCount.discreteTopology_preimage"
+      ],
+      "hypotheses": "h₁ and only the uniqueness half of h₃ (AtMostOne); no countability of Σ"
+    },
+    {
+      "claim": "(ii) (T ∩ Σ).Countable",
+      "status": "closed",
+      "decls": [
+        "GX.ComponentCount.countable_inter"
+      ],
+      "hypotheses": "SecondCountableTopology Σ, h₁, uniqueness half of h₃"
+    },
+    {
+      "claim": "(iii) the set of components of T is countable",
+      "status": "closed",
+      "decls": [
+        "GX.ComponentCount.countable_components"
+      ],
+      "hypotheses": "SecondCountableTopology Σ, h₁, h₃"
+    },
+    {
+      "claim": "(iv) IsLindelof T",
+      "status": "closed",
+      "decls": [
+        "GX.ComponentCount.isLindelof",
+        "GX.ComponentCount.sUnion_components"
+      ],
+      "hypotheses": "SecondCountableTopology Σ, h₁, h₂, h₃"
+    },
+    {
+      "claim": "(v) pairwise disjoint family with traces open in Σ and nonempty has Countable ι",
+      "status": "closed",
+      "decls": [
+        "GX.ComponentCount.countable_of_pairwise_disjoint",
+        "GX.ComponentCount.countable_of_pairwise_disjoint_inter"
+      ],
+      "hypotheses": "general form: only the traces K i ∩ Σ pairwise disjoint and Σ only separable; the stated form (K pairwise disjoint, Σ second countable) is its corollary"
+    }
+  ],
+  "instances": [
+    "X = ℝ × ℝ, T = GX.ComponentCount.lines = ⋃ n : ℤ, {(n : ℝ)} ×ˢ univ, Σ = GX.ComponentCount.axis = univ ×ˢ {0}: h₁ (GX.ComponentCount.lines_h₁, W the strip |x − p.1| < 1/2), h₂ (lines_h₂), h₃ (lines_h₃, the point (p.1, 0)), SecondCountableTopology axis by instance; conclusions (i)–(iv) in GX.ComponentCount.lines_conclusions; the components are each a vertical line (connectedComponentIn_lines) and infinitely many (lines_components_infinite)",
+    "Necessity of the existence half of h₃ for (iv): X = GX.ComponentCount.DiscreteLine (ℝ with ⊥ topology), T = univ, Σ = ∅: h₁, h₂, AtMostOne and SecondCountableTopology ∅ hold, ¬ IsLindelof univ (GX.ComponentCount.necessity_exists)",
+    "(v): K = GX.ComponentCount.strips, K n = Ioo n (n + 1) ×ˢ univ in ℝ × ℝ (n : ℤ), Σ = axis: pairwise disjoint, traces open in axis and nonempty, and countable_of_pairwise_disjoint returns Countable ℤ (GX.ComponentCount.strips_hypotheses)"
+  ],
+  "findings": [
+    "The note N33 § 2 states the count under « Σ second countable » and h₁–h₃; the Lean proves it with less: (i) needs neither second countability nor the existence half of h₃, (ii) needs only the uniqueness half of h₃, (v) needs only separability of Σ and disjointness of the traces. The note's claim is confirmed, not refuted.",
+    "The note's necessity witness (N33 § 2, last sentence: « satisfy every hypothesis but the last ») is confirmed in Lean: on ℝ with the discrete topology, T = univ, Σ = ∅ satisfy h₁, h₂, the uniqueness half of h₃ and second countability of Σ, and T is not Lindelöf."
+  ],
+  "questions": [
+    "The title of the target names the strict file GX/Topology/ComponentCount.lean while the dispatch names the scaffold file; I wrote the scaffold file (namespace GX.ComponentCount, so graduation to GX/Topology/ComponentCount.lean is a file move with no rename). No clash with any GX.* or GXScaffold.* name was found (elaborated after `import GX` and with the whole scaffold root)."
+  ],
+  "extra_decls": [],
+  "kb_proposals": [
+    "A discrete subspace of a second countable subspace S is countable via separableSpace_iff_countable, which lives in namespace TopologicalSpace (open it); Pairwise.countable_of_isOpen_disjoint gives the count of disjoint open traces directly.",
+    "To identify a component of a union of parallel lines indexed by ℤ, push the component forward by a continuous coordinate and apply Set.Countable.isTotallyDisconnected to the countable range of Int.cast.",
+    "An uncountable discrete space for a necessity witness is a one-line type synonym `def DiscreteLine : Type := ℝ` with `instance : TopologicalSpace DiscreteLine := ⊥`; Cardinal.not_countable_real then closes ¬ IsLindelof univ through isLindelof_iff_countable."
+  ],
+  "notes": "Sorry-free, no linter option, passes `lake env lean -DwarningAsError=true`; imports mathlib only (no Causal, no GX/BBS). Built with `lake build GXScaffold.Topology.ComponentCount`. Import line added after GXScaffold.BBS.InteractionClauseOpen in scaffold/GXScaffold.lean; the other closer's LineInextensible import was not yet present when the scaffold root was elaborated. Name-clash check: the file elaborates after `import GX` with no clash, and the scaffold root elaborated clean with this import before the other closer added `import GXScaffold.Lorentz.LineInextensible`; at the end the root fails only because that module's olean is not yet built (not a clash). Re-run `lake env lean scaffold/GXScaffold.lean` once LineInextensible is built."
+}
