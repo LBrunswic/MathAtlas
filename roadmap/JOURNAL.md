@@ -2002,3 +2002,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-line-inextensible, T-bbs-s6-component-count
+
+## 2026-12-04 19:00 · wave of 2 · T-bbs-s6-line-inextensible, T-bbs-s6-component-count
+- T-bbs-s6-line-inextensible: the singular lines of a Hausdorff particle structure are inextensible chronal curves; components Lindelöf and locally onto; each meets a Cauchy surface once (model-free instance; κ = −1 form has none yet: no globally hyperbolic singular particle structure); audit minor (fixed)
+- T-bbs-s6-component-count: the Lindelöf count as plain topology; audit clean
+- lean-gx: 205 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's); gate read before statuses and push
+- commits: d0427d72 c89cf978 a2f7f3b4 (ledgers)
+- wall time: 18:15–19:00; agents in parallel: 2
+- next: the planner (T-bbs-s6-geroch-lines and T-bbs-s6-countable-cofinality are now assemblies; also a globally hyperbolic singular particle structure, the missing κ = −1 instance)
