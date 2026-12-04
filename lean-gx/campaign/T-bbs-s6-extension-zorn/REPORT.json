@@ -1,0 +1,107 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-extension-zorn",
+ "files": [
+  "scaffold/GXScaffold/BBS/ExtensionZorn.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "research_claims": [
+  {
+   "label": "bbsprop:extension1",
+   "tex_lines": [
+    2654,
+    2676
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.SingularChartStructure.exists_maximal_cauchyEmbedding",
+    "GX.SingularChartStructure.ExtensionFor.exists_le_maximal",
+    "GX.SingularChartStructure.ExtensionFor.exists_isMax",
+    "GX.SingularChartStructure.ExtensionFor.seqBound_and_countableCofinality_iff"
+   ],
+   "hypotheses": [
+    {
+     "paper": "any totally ordered subset admits an upper bound: the inverse limit (l.2672-2673)",
+     "here": "carried",
+     "note": "as two named Props, not axioms: GX.SingularChartStructure.ExtensionFor.SeqBound (every <=-increasing sequence N -> ExtensionFor P A C S has an upper bound) and GX.SingularChartStructure.ExtensionFor.CountableCofinality (every chain has a countable cofinal subset)"
+    },
+    {
+     "paper": "targets: singular AdS spacetimes without interaction",
+     "here": "reading",
+     "note": "any class P contained in extensionTargets (DEC-213, as in ExtensionOrder); (M, A, C) in P and S a Cauchy surface for the printed conclusion"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "decls_by_item": {
+  "(i) extensions as abstract developments, every kappa and class": [
+   "GX.SingularChartStructure.ExtensionFor.Mor",
+   "GX.SingularChartStructure.ExtensionFor.morphismsCompose",
+   "GX.SingularChartStructure.ExtensionFor.extends_iff_le",
+   "GX.SingularChartStructure.ExtensionFor.isMaximal_iff_isMax"
+  ],
+  "(ii) kappa=-1, P in extensionTargets: unique morphisms, rigid endomorphisms, inextensible": [
+   "GX.SingularChartStructure.ExtensionFor.mor_unique",
+   "GX.SingularChartStructure.ExtensionFor.uniqueMorphisms",
+   "GX.SingularChartStructure.ExtensionFor.rigidEndomorphisms",
+   "GX.SingularChartStructure.ExtensionFor.isInextensible_of_isMax",
+   "GX.SingularChartStructure.ExtensionFor.exists_homeomorph_of_isMax"
+  ],
+  "(iii) a bounded chain has a countable cofinal subset": [
+   "GX.SingularChartStructure.ExtensionFor.exists_countable_cofinal_of_bounded",
+   "GX.SingularChartStructure.ExtensionFor.countableCofinality_of_chains_bounded"
+  ],
+  "(iv) Zorn and the theorem": [
+   "GX.SingularChartStructure.ExtensionFor.SeqBound",
+   "GX.SingularChartStructure.ExtensionFor.CountableCofinality",
+   "GX.SingularChartStructure.ExtensionFor.ChainHyp",
+   "GX.SingularChartStructure.ExtensionFor.chainHyp_of_countableCofinality",
+   "GX.SingularChartStructure.ExtensionFor.countableCofinality_iff_chainHyp",
+   "GX.SingularChartStructure.ExtensionFor.exists_isMax",
+   "GX.SingularChartStructure.ExtensionFor.exists_le_maximal",
+   "GX.SingularChartStructure.ExtensionFor.base",
+   "GX.SingularChartStructure.exists_maximal_cauchyEmbedding",
+   "GX.SingularChartStructure.ExtensionFor.chains_bounded_of_seqBound_countableCofinality",
+   "GX.SingularChartStructure.ExtensionFor.seqBound_and_countableCofinality_iff"
+  ],
+  "(v) sufficient conditions and instance": [
+   "GX.SingularChartStructure.ExtensionFor.seqBound_of_isTop",
+   "GX.SingularChartStructure.ExtensionFor.le_base_of_isMaximalFor",
+   "GX.SingularChartStructure.ExtensionFor.countableCofinality_of_isTop",
+   "GX.SingularChartStructure.ExtensionFor.seqBound_countableCofinality_of_isMaximalFor",
+   "GX.adsStatic_exists_maximal_cauchyEmbedding"
+  ]
+ },
+ "instances": [
+  "hP (P inside extensionTargets): P = extensionTargets, the term (fun _ _ _ _ h => h).",
+  "hM and hS: the static base of ExtensionOrder, GX.adsStatic_extensionTargets_sub and GX.adsStatic_isCauchyEmbeddingFor.2.1; GX.adsStatic_exists_maximal_cauchyEmbedding applies the theorem there, leaving exactly SeqBound and CountableCofinality.",
+  "SeqBound and CountableCofinality: no concrete instance. Both follow from a top extension (seqBound_of_isTop, countableCofinality_of_isTop), in particular from a base (M, A, C) in P which is maximal for P (seqBound_countableCofinality_of_isMaximalFor). Obstruction: the library has no IsMaximalFor instance for any marked AdS domain (a maximality theorem: every Cauchy embedding of an explicit marked domain into a Hausdorff, second countable particle structure is onto), and SeqBound in general waits on the family gluing (T-bbs-kstructure-family-glue, T-bbs-s6-extension-seq). The degenerate instance (an empty base) was not attempted: it would make the hypotheses true only because the type of extensions has one class."
+ ],
+ "findings": [
+  "Paper l.2672-2673 (proof of bbsprop:extension1): the upper bound of a chain is asserted (the inverse limit), and bbsrem:proof_above_sketchy_example (l.2679-2684) calls its verification straightforward. The Lean shows that for P inside extensionTargets the chain step is exactly SeqBound plus CountableCofinality: seqBound_and_countableCofinality_iff proves SeqBound and CountableCofinality together equivalent to « every non-empty chain of extensions has an upper bound », the unproved step of l.2672-2673 (direction => for every kappa and class, chains_bounded_of_seqBound_countableCofinality), and countableCofinality_iff_chainHyp identifies CountableCofinality with the chain hypothesis of exists_isMaximal_of_sequences, and that CountableCofinality is necessary for every chain to be bounded in a second countable class (countableCofinality_of_chains_bounded). The paper does not address it; this is a gap in the proof, not the statement (no refutation: no chain of uncountable cofinality is exhibited).",
+  "Zorn holds for every kappa and every class P (exists_isMax): the coincide lemma (kappa = -1, P inside extensionTargets) is used only for inextensibility, for identifying IsMax with IsMaximalFor, and in the bounded-chain step."
+ ],
+ "questions": [
+  "The class of targets: the reading of ExtensionOrder (DEC-213) is kept, any P inside extensionTargets (Hausdorff, second countable, particle structure); the printed class with second countability is one such P (extensionTargets_of_particleTargets).",
+  "SeqBound and CountableCofinality are stated over the type ExtensionFor P A C S with its preorder (not over ExtensionClasses); the two are equivalent through the antisymmetrisation, and AbstractDev runs on the preorder directly."
+ ],
+ "extra_decls": [],
+ "kb_proposals": [
+  "Zorn for the Cauchy extensions of a marked singular kappa-spacetime is GX.SingularChartStructure.ExtensionFor.exists_isMax (every kappa, every class, under SeqBound and CountableCofinality) and exists_le_maximal at kappa = -1; Causal.AbstractDev is reachable from a BBS module through GX.BBS.ExtensionOrder without importing Causal.* (DEC-33).",
+  "In a second countable class, a chain of extensions with an upper bound has a countable cofinal subset (ExtensionFor.exists_countable_cofinal_of_bounded); the proof uses uniqueness of morphisms into the bound (the coincide lemma at the members), not only second countability of the bound, to make the images increase."
+ ],
+ "notes": "N27 section 1 says the bounded-chain argument uses only the second countability of the bound, not the coincide lemma. In the Lean the images g_alpha(N_alpha) increase along the chain only because g_alpha = g_beta o j, which is uniqueness of morphisms into the bound (mor_unique, the coincide lemma at the source member); this is a remark on the planner's [r] reasoning, not on the paper. The roadmap title names lean-gx/GX/BBS/ExtensionZorn.lean; per the dispatch the file is in the scaffold at scaffold/GXScaffold/BBS/ExtensionZorn.lean, sorry-free, passes lake env lean -DwarningAsError=true, elaborates after import GX and with the whole scaffold root, imports only GX.BBS.ExtensionOrder, ready to graduate.",
+ "fix_round": "AUDIT-1: added seqBound_and_countableCofinality_iff and chains_bounded_of_seqBound_countableCofinality (sorry-free); kb proposal wording « uses uniqueness ». Checked with lake env lean -DwarningAsError=true and after import GX; lake build not rerun."
+}
