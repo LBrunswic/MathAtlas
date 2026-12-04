@@ -1,0 +1,79 @@
+{
+ "target": "T-bbs-s6-restrict-cauchy",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "declarations": [
+  {
+   "decl": "GX.SingularChartStructure.isCauchySurfaceFor_restrictOpens",
+   "faithful": true,
+   "notes": "Every kappa, every A, U, C. Hypotheses: [Nonempty U], A.sing ∩ U = ∅, IsLocTrans κ (KLe κ), IsLocTrans κ (KLt κ), C.toPrecausality = A.precausality, S ⊆ U, A.IsSpacelikeSurface S, A.IsAcausalIn U S, C.IsCauchySurfaceOn U S. Conclusion: (A.restrictOpens U).IsCauchySurfaceFor (C.restrict U).toSubtype (val ⁻¹' S), the full six-clause definition of record (CauchySurface.lean l.99: precausality, space-like, A-acausal, C-acausal, C-achronal, C-Cauchy). The two weakenings are genuine generalisations: A.IsAcausalIn U S quantifies over KLe curves with values in U (Achronal.lean l.126, l.257), exactly the curves of the restriction, and is implied by A.IsAcausal S (IsAcausal = IsAcausalIn univ); A.sing ∩ U = ∅ is implied by A.sing = ∅. The restriction's sing being empty is derived (hsing') and its acausality transported via the iso ψ.symm, so no clause is assumed away. Disclosed in checklist and REPORT."
+  },
+  {
+   "decl": "GX.SingularChartStructure.isCauchySurfaceFor_restrictOpens_of_sing_eq_empty",
+   "faithful": true,
+   "notes": "Exactly the target title's hypothesis list and conclusion; one-line corollary of the general lemma."
+  },
+  {
+   "decl": "GX.isEMorphism_restrict_toSubtype_val",
+   "faithful": true,
+   "notes": "Statement is lean-causal's Causal.IsEMorphism (C.restrict U).toSubtype C Subtype.val, for every Causality C and every open U; the structure fields are filled from the definitions, no hypothesis added."
+  },
+  {
+   "decl": "GX.isCauchySurfaceOn_restrict_toSubtype_iff",
+   "faithful": true,
+   "notes": "(C.restrict U).toSubtype.IsCauchySurfaceOn W T ↔ C.IsCauchySurfaceOn (Causal.imageOpens W) (val '' T), every C, U, open W of U, every T (no T ⊆ W). Causal.imageOpens W (lean-causal Morphism.lean l.444) has carrier Subtype.val '' W by definition, so this is the target's 'val '' W'; IsCauchySurfaceOn is lean-causal's (Cauchy.lean l.73). Stronger than the target (no κ-structure, no record hypothesis)."
+  },
+  {
+   "decl": "GX.isCauchySurface_restrict_toSubtype_iff",
+   "faithful": true,
+   "notes": "W = ⊤ case via Causal.imageOpens_top."
+  },
+  {
+   "decl": "GX.slabStructure_isCauchySurfaceFor_slice_of_restrict",
+   "faithful": true,
+   "notes": "Same statement as GX.slabStructure_isCauchySurfaceFor_slice (RestrictOpen.lean l.374), obtained by one application of the main lemma at κ = 0 with every hypothesis instantiated by a named term."
+  },
+  {
+   "decl": "GX.slabCausality_isCauchySurfaceOn_subSlab",
+   "faithful": true,
+   "notes": "Transport instance at W = subSlabOpens with subSlabOpens ≠ ⊤ proved ((3/4,0) in slab, not in sub-slab). Probe confirmed non-vacuity: slabSlice ∩ subSlabOpens is nonempty (the origin)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/RestrictCauchy.lean: rc 0, empty output; no set_option in the file; lake build GXScaffold.BBS.RestrictCauchy: Build completed successfully. #print axioms on the 10 declarations named (all REPORT decls except slice_subset_slabOpens, subSlabOpens defs): [propext, Classical.choice, Quot.sound]. Probe written under the campaign directory and deleted."
+ },
+ "instances": {
+  "probed": [
+   "slabStructure.IsCauchySurfaceFor slabCausality slabSlice (typechecks)",
+   "subSlabOpens ≠ ⊤ (typechecks)",
+   "slabSlice.Nonempty (origin)",
+   "(slabSlice ∩ subSlabOpens).Nonempty (origin)"
+  ],
+  "non_vacuous": true
+ },
+ "imports": {
+  "direct_causal_import": false,
+  "imports": [
+   "GX.BBS.RestrictOpen"
+  ],
+  "causal_import_gate": "ok (DEC-33)"
+ },
+ "names": {
+  "clash_in_GX_or_scaffold": false,
+  "not_prefixed_helpers": 0
+ },
+ "scope": {
+  "ok": true,
+  "notes": "Within the dispatch: new RestrictCauchy.lean, the single import line in scaffold/GXScaffold.lean (diff is exactly that line), REPORT.json. Other dirty paths in git status (restatements registers, roadmap.toml, AdSSlice.lean of the concurrent closer) were present at the start of the audit session and belong to other loops."
+ },
+ "docstring_contract": {
+  "checklist": true,
+  "scope": true,
+  "notes": "Hypothesis checklist and SCOPE (a) reading of imageOpens, (b) route are present and true; the two weakenings are flagged; no label marked, consistent with kind research. Named instance lemmas exist (isLocTrans_kle_zero, _klt_zero, _kle_of_nonpos, _kle_neg; _klt_neg also exists)."
+ },
+ "findings": []
+}

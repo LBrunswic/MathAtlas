@@ -1,0 +1,61 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-restrict-cauchy",
+  "files": ["scaffold/GXScaffold/BBS/RestrictCauchy.lean"],
+  "import_line_added": "scaffold/GXScaffold.lean: import GXScaffold.BBS.RestrictCauchy",
+  "builds": true,
+  "build_check": "lake env lean -DwarningAsError=true clean; lake build GXScaffold.BBS.RestrictCauchy: only this module rebuilt",
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.isEMorphism_restrict_toSubtype_val",
+    "GX.isCauchySurfaceOn_inter_iff",
+    "GX.isCauchySurfaceOn_restrict_toSubtype_iff",
+    "GX.isCauchySurface_restrict_toSubtype_iff",
+    "GX.SingularChartStructure.isCauchySurfaceFor_restrictOpens",
+    "GX.SingularChartStructure.isCauchySurfaceFor_restrictOpens_of_sing_eq_empty",
+    "GX.slice_subset_slabOpens",
+    "GX.slabStructure_isCauchySurfaceFor_slice_of_restrict",
+    "GX.subSlabOpens",
+    "GX.imageOpens_subSlabOpens",
+    "GX.subSlabOpens_ne_top",
+    "GX.slabCausality_isCauchySurfaceOn_subSlab"
+  ],
+  "status": "closed",
+  "statement_vs_target": [
+    {"target": "main lemma (A.sing = ∅, IsLocTrans κ (KLe κ), IsLocTrans κ (KLt κ), C of record, U open nonempty, S ⊆ U, A.IsSpacelikeSurface S, A.IsAcausal S, C.IsCauchySurfaceOn U S ⇒ (A.restrictOpens U).IsCauchySurfaceFor (C.restrict U).toSubtype (val ⁻¹' S))",
+     "here": "GX.SingularChartStructure.isCauchySurfaceFor_restrictOpens_of_sing_eq_empty, exactly the target's form; it is a corollary of the more general isCauchySurfaceFor_restrictOpens, which weakens A.sing = ∅ to A.sing ∩ U = ∅ and A.IsAcausal S to A.IsAcausalIn U S"},
+    {"target": "transport (C.restrict U).toSubtype.IsCauchySurfaceOn W T ↔ C.IsCauchySurfaceOn (val '' W) (val '' T), every open W of U",
+     "here": "GX.isCauchySurfaceOn_restrict_toSubtype_iff, for every Causality C of every space M (no κ-structure, no record hypothesis), every open W of U, every T : Set U with no hypothesis T ⊆ W; the Opens 'val '' W' is lean-causal's Causal.imageOpens W, whose carrier is val '' W by definition"},
+    {"target": "slabStructure_isCauchySurfaceFor_slice re-derived", "here": "GX.slabStructure_isCauchySurfaceFor_slice_of_restrict, same statement, one application of the main lemma at κ = 0"},
+    {"target": "an instance with W ≠ ⊤", "here": "GX.slabCausality_isCauchySurfaceOn_subSlab: slabSlice is a Cauchy surface of the sub-slab {-1/2 < t < 1/2} (GX.subSlabOpens) for slabCausality, and subSlabOpens ≠ ⊤ ((3/4, 0) is in the slab and not in it)"}
+  ],
+  "hypotheses": [
+    {"target": "A.sing = ∅", "here": "weakened", "note": "A.sing ∩ U = ∅ in the general lemma; instance: rfl for sheetStructure (sing = ∅), used in the slab instance"},
+    {"target": "A.IsAcausal S", "here": "weakened", "note": "A.IsAcausalIn U S in the general lemma; instance: sheetStructure_isAcausal_slice.mono_open (subset_univ _)"},
+    {"target": "IsLocTrans κ (KLe κ), IsLocTrans κ (KLt κ)", "here": "carried", "note": "instances isLocTrans_kle_zero / isLocTrans_klt_zero (κ = 0), isLocTrans_kle_neg / isLocTrans_klt_neg (κ < 0), _of_nonpos"},
+    {"target": "C.toPrecausality = A.precausality", "here": "carried", "note": "instance sheetCausality_toPrecausality"},
+    {"target": "U nonempty, S ⊆ U, A.IsSpacelikeSurface S, C.IsCauchySurfaceOn U S", "here": "carried", "note": "instances slabOpens_nonempty, GX.slice_subset_slabOpens, sheetStructure_isSpacelikeSurface_slice, Causal.Flat.isCauchySurfaceOn_timeSlab (-1,1) at c = 0 rewritten by sheetCausality_eq_minkowski"}
+  ],
+  "instances": [
+    "GX.slabStructure_isCauchySurfaceFor_slice_of_restrict (κ = 0, U = slab |t| < 1, S = {t = 0}: every hypothesis of the main lemma instantiated)",
+    "GX.slabCausality_isCauchySurfaceOn_subSlab (transport at W = subSlabOpens ≠ ⊤)"
+  ],
+  "findings": [
+    "The route of N22 § 2 holds as written. One simplification: the Cauchy clause needs neither the κ-structure nor isIsometricEmbedding_restrictOpens. The inclusion is a lean-causal IsEMorphism from (C.restrict U).toSubtype to C for every Causality C (GX.isEMorphism_restrict_toSubtype_val, proved directly from the definitions of restrict and toSubtype). So the transport, and through it the Cauchy clause, holds for every Causality."
+  ],
+  "questions": [
+    "The target writes the Opens 'val '' W' without naming it. The reading taken is lean-causal's Causal.imageOpens W, which is the Opens with carrier Subtype.val '' W; any other choice equals it by SetLike.coe_injective."
+  ],
+  "extra_decls": [
+    "GX.isEMorphism_restrict_toSubtype_val",
+    "GX.isCauchySurfaceOn_inter_iff"
+  ],
+  "kb_proposals": [
+    "Subtype.val is a Causal.IsEMorphism from (C.restrict U).toSubtype to C for every Causality C (GX.isEMorphism_restrict_toSubtype_val), so Cauchy surfaces of every open W of U transport along the inclusion with no κ-structure (GX.isCauchySurfaceOn_restrict_toSubtype_iff), with no hypothesis T ⊆ W.",
+    "A Cauchy surface of record of an open restriction A.restrictOpens U at any κ is one application of GX.SingularChartStructure.isCauchySurfaceFor_restrictOpens: the inputs are A.sing ∩ U = ∅, the two IsLocTrans facts, the record equation, S ⊆ U space-like and acausal in U, and C.IsCauchySurfaceOn U S.",
+    "Causal.imageOpens_top (lean-causal CBG/Pgcd.lean, root namespace Causal) is reachable through GX.BBS.RestrictOpen: imageOpens ⊤ = W; do not re-prove it."
+  ],
+  "notes": "No existing file edited except the one import line in scaffold/GXScaffold.lean (after GXScaffold.BBS.InteractionClauseOpen). The file imports only the strict GX.BBS.RestrictOpen, sets no linter option, and passes lake env lean -DwarningAsError=true. The target's title names lean-gx/GX/BBS/RestrictCauchy.lean as the graduation destination. Nothing in the file depends on the scaffold, so the move is a file move. The slab proof in RestrictOpen.lean l.374–429 can then be replaced by the one-line re-derivation, at graduation time and if the loop chooses."
+}
