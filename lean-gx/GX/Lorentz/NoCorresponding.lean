@@ -49,8 +49,8 @@ under `GX/Lorentz/` (DEC-33): imports the strict `GX.Lorentz.CommonSubEnlarge`,
 * § 4 **instance**: `…noSingTargets` (DEC-279's class, no singular point, carrying (K)),
   **`…noCorrInterface_noSingTargets`** (the interface holds, every regular field discharged),
   `…noSingTargets_correspondingSet_eq_empty` (Thm 3.13 and T2 there),
-  `…noSingTargets_pEmpty` (the only member proved is the empty space; no non-empty member
-  satisfies (K) at the pin).
+  `…noSingTargets_pEmpty` (the empty space, a degenerate member; a non-empty member, the static
+  domain of ũAdS₃, is `GX.noSingTargets_exists_nonempty` in `GX/Lorentz/StaticDomainMember.lean`).
 
 ## Hypothesis checklist (the roadmap block)
 
@@ -74,10 +74,10 @@ under `GX/Lorentz/` (DEC-33): imports the strict `GX.Lorentz.CommonSubEnlarge`,
   T-bbs-s6-germ-ext-line; the cone slice at a line point is T-bbs-s6-cone-slice-line. Hence
   `bbsprop:extension2` is not marked (DEC-283).
 * **(b) The instance.** `noSingTargets` carries (K) in its definition, so the instance shows the
-  regular discharge and the line fields' vacuity, not (K). No non-empty member is proved: no
-  κ = −1 member is shown globally hyperbolic, Tarentin and push-up at the pin (the static domain
-  of `adsStaticCommonSubStep_not_t2Space` has the germs and the slices, not these). The empty
-  space is a member (`noSingTargets_pEmpty`), a degenerate one.
+  regular discharge and the line fields' vacuity, not (K). Here the only member proved is the
+  empty space (`noSingTargets_pEmpty`), a degenerate one; the static domain of ũAdS₃ is a
+  non-empty member, with (K) proved, in `GX/Lorentz/StaticDomainMember.lean`
+  (`adsStaticDomain_noSingTargets`, `noSingTargets_exists_nonempty`).
 * **(c) Finding on the proof, not the statement**: « Up to time reversal » (l.2716) is not free
   here: an extension's Causality must extend its structure's precausality, and the library has
   no time-reversed κ-structure to carry `D.dual` (the class itself is closed under `D ↦ D.dual`).
@@ -566,8 +566,8 @@ theorem noCorrInterface_noSingTargets : NoCorrInterface noSingTargets.{u} := by
     exact hy.elim
 
 /-- **The class `noSingTargets` is inhabited, degenerately**: the empty space, with the empty
-structure and its Causality of record, is a member. No non-empty member is proved here: (K) at
-κ = −1 is open (N36 § 6). -/
+structure and its Causality of record, is a member. A non-empty member (the static domain of
+ũAdS₃) is `GX.noSingTargets_exists_nonempty` in `GX/Lorentz/StaticDomainMember.lean`. -/
 theorem noSingTargets_pEmpty : ∃ (B : SingularKStructure (-1) PEmpty.{u + 1})
     (hB : B.IsParticleStructure), noSingTargets PEmpty.{u + 1} B (B.adsParticleCausality hB) := by
   let B : SingularKStructure (-1) PEmpty.{u + 1} :=

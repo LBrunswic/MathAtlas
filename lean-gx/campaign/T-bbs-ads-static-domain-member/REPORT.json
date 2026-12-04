@@ -1,0 +1,73 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-static-domain-member",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/CauchySlabsLevin.lean",
+    "scaffold/GXScaffold/Lorentz/StaticDomainMember.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.CauchySlabsLevin.nonemptyChronalCones_of_mem_Zplus_Zminus",
+    "GX.CauchySlabsLevin.noPastEndpoint_of_mem_Zminus",
+    "GX.CauchySlabsLevin.noPastEndpoint_of_mem_Zminus_of_chronological",
+    "GX.CauchySlabsLevin.causalInputs_of_levin",
+    "GX.CauchySlabsLevin.causalInputs_of_levin_of_not_isOpen_singleton",
+    "GX.SingularChartStructure.IsParticleStructure.not_isOpen_singleton",
+    "GX.SingularChartStructure.IsParticleStructure.causalInputs_of_levin",
+    "GX.SingularChartStructure.noCorrCausal_of_levin",
+    "GX.CauchySlabsLevin.minkowski_causalInputs_of_levin",
+    "GX.StaticDomainMember.sdB",
+    "GX.StaticDomainMember.sdD",
+    "GX.StaticDomainMember.adsStaticDomain_causalExtensionTargets",
+    "GX.StaticDomainMember.adsStaticDomain_sing_eq_empty",
+    "GX.StaticDomainMember.adsStaticDomain_toPrecausality",
+    "GX.StaticDomainMember.adsStaticDomain_causalInputs_K",
+    "GX.StaticDomainMember.adsStaticDomain_noPastEndpoint_instances",
+    "GX.StaticDomainMember.adsStaticDomain_noSingTargets",
+    "GX.StaticDomainMember.adsStaticDomain_nonempty",
+    "GX.StaticDomainMember.noSingTargets_exists_nonempty",
+    "GX.StaticDomainMember.adsStaticDomain_thm313_instance"
+  ],
+  "status": "closed",
+  "roadmap_parts": [
+    {"part": "(1) model-free reduction", "status": "closed", "decls": ["GX.CauchySlabsLevin.causalInputs_of_levin", "GX.CauchySlabsLevin.causalInputs_of_levin_of_not_isOpen_singleton"], "hypotheses": [
+      {"roadmap": "T2, second countable", "here": "carried"},
+      {"roadmap": "GH, Tarentin, push-up, causally arc-connected, Z+ = Z- = M", "here": "carried"},
+      {"roadmap": "no past endpoint", "here": "carried in causalInputs_of_levin; replaced by 'no point is isolated' in the _of_not_isOpen_singleton variant"},
+      {"roadmap": "local compactness, time function, NonemptyChronalCones", "here": "derived (Levin l.486, l.502; Z+-)"}]},
+    {"part": "(1) corollary: (K) <= GH, Tarentin, push-up for a T2 second countable particle structure and D of record", "status": "closed", "decls": ["GX.SingularChartStructure.IsParticleStructure.causalInputs_of_levin", "GX.SingularChartStructure.noCorrCausal_of_levin"], "hypotheses": [
+      {"roadmap": "no past endpoint", "here": "derived: a T2 particle structure has no isolated point (new lemma IsParticleStructure.not_isOpen_singleton), then Z-"}]},
+    {"part": "(2) the static domain of uAdS3 is a non-empty member of noSingTargets", "status": "closed", "decls": ["GX.StaticDomainMember.adsStaticDomain_noSingTargets", "GX.StaticDomainMember.noSingTargets_exists_nonempty", "GX.StaticDomainMember.adsStaticDomain_thm313_instance"]}
+  ],
+  "findings": [
+    "N39 § 3 (5), second option: « x ≪ x is excluded directly in a causal D » does not hold model-free (a one-point space with ≪ the diagonal is a causal Causality). It is a fault of the planner's reasoning, not of any statement. The file takes the first option (no isolated point) for the corollary and keeps chronology as an explicit hypothesis in noPastEndpoint_of_mem_Zminus_of_chronological; both hypotheses are instantiated at the static domain (adsStaticDomain_noPastEndpoint_instances).",
+    "No isolated point of a T2 particle structure at κ = −1 is new here (IsParticleStructure.not_isOpen_singleton): an isolated point is regular by dense_compl_sing, lies in Z⁺, and a time-like curve of record from it is constant on [0,1] since {x} is clopen, which isNontrivialOn_of_isCurve_klt excludes.",
+    "The roadmap block names the files lean-gx/GX/Lorentz/{CauchySlabsLevin,StaticDomainMember}.lean; per the dispatch they are written in scaffold/GXScaffold/Lorentz/ and graduate there.",
+    "With this file NoCorresponding.lean's SCOPE (b) (« No non-empty member is proved ») and noSingTargets_pEmpty's docstring are out of date: the static domain is a non-empty member of noSingTargets.{0}."
+  ],
+  "questions": [
+    "Universe: noSingTargets is universe-polymorphic; the member lives in Type, so it witnesses noSingTargets.{0} only. Reading taken: the universe-0 witness suffices for non-vacuity; a ULift transport was not attempted.",
+    "« noSingTargets_correspondingSet_eq_empty applies to it »: reading taken, an application with every hypothesis discharged at the member (base extension, W the whole space, maximal trivially). That instance is degenerate (frontier univ = ∅); a non-trivial pair of extensions of the static domain in noSingTargets is not constructed."
+  ],
+  "instances": [
+    "GX.StaticDomainMember.noSingTargets_exists_nonempty : ∃ N _ B D, noSingTargets N B D ∧ D.toPrecausality = B.precausality ∧ Nonempty N (N = ↥adsStaticDomain, point mk (5/4) 0)",
+    "GX.StaticDomainMember.adsStaticDomain_causalInputs_K : the reduction's corollary applied (all hypotheses of IsParticleStructure.causalInputs_of_levin discharged at the static domain)",
+    "GX.StaticDomainMember.adsStaticDomain_noPastEndpoint_instances : instances of the new hypotheses hc (chronology) and hiso (no isolated point)",
+    "GX.CauchySlabsLevin.minkowski_causalInputs_of_levin : the model-free reduction at Minkowski space, no time function supplied"
+  ],
+  "extra_decls": [
+    "GX.CauchySlabsLevin.nonemptyChronalCones_of_mem_Zplus_Zminus",
+    "GX.CauchySlabsLevin.noPastEndpoint_of_mem_Zminus",
+    "GX.CauchySlabsLevin.noPastEndpoint_of_mem_Zminus_of_chronological",
+    "GX.SingularChartStructure.IsParticleStructure.not_isOpen_singleton"
+  ],
+  "kb_proposals": [
+    "For the slab clause of (K) on any T2 second countable particle structure at κ = −1 with D of record, IsParticleStructure.causalInputs_of_levin (GXScaffold/Lorentz/CauchySlabsLevin.lean) needs only GH, Tarentin and push-up: Levin's time function and local compactness come from Causal.LevinTimeFunction, Z± and arc-connectedness from the structure.",
+    "A T2 particle structure at κ = −1 has no isolated point (IsParticleStructure.not_isOpen_singleton); with Z⁻ this gives NoPastEndpoint (noPastEndpoint_of_mem_Zminus). Causality alone does not exclude x ≪ x.",
+    "ExtensionFor.base with W = ⊤ (rangeOpens of id rewritten to ⊤) is the cheapest way to discharge every hypothesis of a theorem quantified over maximal common sub-extensions at a given member."
+  ],
+  "notes": "Both files pass lake env lean -DwarningAsError=true, set no linter option, and lake build GXScaffold.Lorentz.StaticDomainMember succeeded; scaffold/GXScaffold.lean elaborates with them (no name clash); causal_import_gate ok. Import lines added after GXScaffold.Lorentz.ConeSliceLine. StaticDomainMember imports the scaffold CauchySlabsLevin: graduate them together (CauchySlabsLevin first) and rewrite that import to GX.Lorentz.CauchySlabsLevin. No SecondCountableTopology (AdSCover 2) instance is declared (haveI inside proofs)."
+}
