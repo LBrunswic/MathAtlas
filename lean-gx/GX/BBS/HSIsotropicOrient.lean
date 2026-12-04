@@ -51,7 +51,7 @@ charts along the leaf (DEC-280 (b), a definitional choice under DEC-213).
 | « increasing with respect to the time orientation » (l.2041) | ✓ on `HS²`: `isoCurve ε σ` increasing (`dsLe_isoCurve_iff`); on `A`, future arcs are increasing by definition |
 | N29 § 3: « a closed chain of future arcs, one of them non-constant » | ✓ read as a chain `x →* u → v →* x` with `u ≠ v` (`hasCCC_of_isoFutArc_cycle`); a future arc with equal ends is constant in its chart (`dsLe_antisymm` and the injectivity of the chart; argued, not formalized), so this is the non-constant step |
 | « `T` contains no CCC » (l.2044) | ✓ `¬ A.HasCCC` (`GX.SingularHSStructure.HasCCC`, HSCausal) |
-| N29 § 3: « every leaf is totally ordered by its time orientation » | ⚠ partial: antisymmetric and a partial order on every leaf (`isoLeafOrder`); totality is proved on `HS²` only (`isoFutLeafRel_total_ofHSSurface_hs2`; SCOPE (b)) |
+| N29 § 3: « every leaf is totally ordered by its time orientation » | ⚠ partial here: antisymmetric and a partial order on every leaf (`isoLeafOrder`); totality here on `HS²` only (`isoFutLeafRel_total_ofHSSurface_hs2`); totality on every Hausdorff surface is `GX/BBS/HSIsotropicTotal.lean` (SCOPE (b)) |
 
 ## SCOPE (disclosed)
 
@@ -63,8 +63,9 @@ charts along the leaf (DEC-280 (b), a definitional choice under DEC-213).
 * **(b) Not proved: totality on a general leaf.** Two points of one leaf of `A` are joined by a
   zigzag of future arcs; comparing them needs that two future arcs leaving one point are nested
   (forward uniqueness of the leaf), which uses Hausdorff separation of `M` (a
-  `SingularHSStructure` does not carry it) and a continuation argument across charts. Not
-  attempted; the partial order is what antisymmetry gives.
+  `SingularHSStructure` does not carry it) and a continuation argument across charts. Not here:
+  it is proved under `T2Space M` in `GX/BBS/HSIsotropicTotal.lean` (`isoLeafLinearOrder`), with a
+  non-Hausdorff surface where it fails.
 * **(c) Not here.** The extension at degree-2 space-like singular points (l.2027–2028); that every
   leaf is homeomorphic to `ℝ`; Poincaré–Bendixson (l.2044, a named cited input, DEC-215).
 * **(d) Instances.** `HS²` has no CCC (`GX.SingularHSStructure.not_hasCCC_ofHSSurface_hs2`), and

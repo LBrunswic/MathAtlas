@@ -193,6 +193,9 @@ import GX.BBS.HSIsotropicOrient
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient
+import GX.BBS.LineProperTime
+import GX.BBS.GerochSing
+import GX.BBS.HSIsotropicTotal
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

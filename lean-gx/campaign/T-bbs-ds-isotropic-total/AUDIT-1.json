@@ -1,0 +1,41 @@
+{
+  "target": "T-bbs-ds-isotropic-total",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "BBS:l2041:isotropic-total (pseudo-label, research; ledger labels: none)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Not marked: the module docstring has no **`label`** mark, and the REPORT's labels list is empty, as the dispatch requires. (i) isoFutArc_fork and (ii) isoFutArc_join take [T2Space M], ε^2 = 1 and two IsoFutArc hypotheses (both leaving one point, or both ending at one point). They conclude a single IsoFutArc one way or the other, which is stronger than the roadmap's ReflTransGen. Both reduce to IsoStdArc.fork/join through IsoFutArc.exists_isoStdArc, which normalises an arc to s -> e.symm (isoCurve ε σ s) on [0, f b], with σ = e (c a) and f = isoParam σ ∘ e ∘ c, and uses the IVT to cover [0, f b]. The local comparison IsoStdArc.exists_local_compare takes g from eventually_smul_eq_of_mem_gxGroupoid on the chart change, uses smul_isoLeaf and dsLe_smul_iff, and gives the reparametrisation r = isoParam σ₂ ∘ (g • ·) ∘ isoCurve ε σ₁, which is monotone and continuous at s₁. The continuation uses IsClosed.Icc_subset_of_forall_mem_nhdsWithin; join applies it to u ↦ L₁ − u. T2Space is used only at hI₂ (IsCompact.isClosed of the image of the second arc) in fork and in join. The abstract lemmas reflTransGen_comparable_of_fork/_join/_eqvGen are honest: hypotheses are fork/join of single steps for an arbitrary relation, conclusions are comparability for ReflTransGen, and they depend on no axioms. reflTransGen_isoFutArc_total and isoFutLeafRel_total give comparability of any two points y, z of A.isoFolLeaf ε x, through eqvGen_isoFutArc_iff. isoLeafLinearOrder extends HSIsotropicOrient's isoLeafOrder (antisymmetry from ¬HasCCC) with le_total from isoFutLeafRel_total; it is a genuine LinearOrder, with ≤ equal to IsoFutLeafRel by Iff.rfl. Against the paper: l.2041 presupposes an increasing parametrisation c : ℝ → L. The Lean gives the total order on L that this presupposes, not the map c; SCOPE (c) discloses that. T2Space is a hypothesis implicit in the paper (its surfaces are manifolds), and the REPORT's question discloses it."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "Run on node1 2026-12-04. `lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSIsotropicTotal.lean`: exit 0, no output. The file sets no set_option. `taskset -c 0-11 lake build GXScaffold.BBS.HSIsotropicTotal`: Build completed successfully (8814 jobs). `lake env lean scaffold/GXScaffold.lean` (the root now imports GerochSing, HSIsotropicTotal and LineProperTime): exit 0. A probe `import GX` + `import GXScaffold`: exit 0, so there is no name clash. grep counts one `sorry`, the docstring text « 0 `sorry` » at l.9; there is no sorry term. #print axioms on 21 named declarations: the three abstract lemmas use no axioms; exists_local_compare, IsoStdArc.fork/join, isoFutArc_fork/join, reflTransGen_isoFutArc_total, isoFutLeafRel_total, isoLeafLinearOrder(_le_iff), the three HS² instances, the two Misner theorems, hsBranch, hsBranch_leaf_branches, hsBranch_chart_eq and hsBranch_eq_of_reflTransGen use [propext, Classical.choice, Quot.sound]. DEC-33 gate `python3 scripts/causal_import_gate.py`: ok. No declaration is named not_…. The probes were written under the campaign directory and deleted."
+  },
+  "instances": {
+    "hs2": "isoFutLeafRel_total_hs2: T2Space (HS 2) is found by inferInstance. Non-vacuous: isoLeafLinearOrder_hs2_instance exhibits y < z, a strict inequality, on the 1-leaf of isoBasePt, under T2 and not_hasCCC_ofHSSurface_hs2.",
+    "restriction": "isoFutLeafRel_total_restrictTo_hs2 holds for every open U. Auditor probe for a proper open set: hsBranchOpen ≠ ⊤, and its point ⟨isoCurve 1 isoBasePt (-1), _⟩ lies in its own leaf of (ofHSSurface (HS 2)).restrictTo hsBranchOpen, through the chart (refl).subtypeRestr. The leaves of the restriction are therefore non-empty. The probe compiled and was deleted.",
+    "misner": "dsMisnerQuotient_isoFutLeafRel_total holds with T2 from t2Space_dsMisnerOrbits. The surface has a CCC (dsMisnerQuotient_hasCCC_of_loop, checked by probe). dsMisnerQuotient_total_not_antisymm gives x ≠ y on one leaf with x ≤ y ≤ x, so totality holds and antisymmetry does not, as claimed.",
+    "branch": "hsBranch = ofChart (SingularChartStructure.glue …) of two copies of HS² glued along hsBranchOpen = (isoCurve 1 p₀ '' Icc 0 1)ᶜ. The glue is strict, from KStructureGlue, with IsIsoEmbedding through isIso_restrictTo. hsBranch_leaf_branches proves ¬HasCCC (not_hasCCC_of_timeFunction with dsTime ∘ fold, chart-independent by hsBranch_chart_eq) and ¬T2Space. It also gives a, b₁, b₂ with b₁ ≠ b₂ (ι₁_eq_ι₂_iff, since [p₀ + n/2] lies in the segment), both on the leaf of a, and incomparable both ways for ReflTransGen. Incomparability comes from hsBranch_eq_of_reflTransGen: a chain whose ends fold to one point is trivial, by dsLe_antisymm and chart injectivity. ¬T2 is derived by applying the proved reflTransGen_isoFutArc_total to an assumed T2Space HSBranch, which contradicts the incomparability. The derivation is legitimate and not circular."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSIsotropicTotal.lean:56-58",
+      "what": "The hypothesis checklist's left column is « roadmap / N30 § 3 », not the paper's hypotheses (kb 0006 asks for `| paper hypothesis | here |`). The T2Space M row reads « ✓ exactly ». Against the paper this is fine, because BBS's surfaces are manifolds. Against SingularHSStructure, which carries no T2, it is an added hypothesis, and the checklist does not say so. The REPORT's question discloses it.",
+      "fix": "At graduation, word the T2 row as « ✓ carried: BBS surfaces are Hausdorff manifolds; a SingularHSStructure does not carry it, so it is explicit here (necessary: hsBranch_leaf_branches) », or add a paper-hypothesis column."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/GX/BBS/HSIsotropicOrient.lean:54, 63-67 (strict file, outside this dispatch)",
+      "what": "HSIsotropicOrient's checklist row and SCOPE (b) still say that totality is proved on HS² only and is not attempted. This module now proves it on every Hausdorff singular HS-surface. The closer could not edit that file, so this is no fault of the closer, but the strict docstring is stale.",
+      "fix": "When this module graduates, update HSIsotropicOrient's SCOPE (b) to point to isoFutLeafRel_total and isoLeafLinearOrder."
+    }
+  ],
+  "findings_check": "The REPORT asserts no refutation of the paper. It says « Nothing printed is asserted or refuted », and neither the REPORT nor the file contains « false », « incorrect » or « wrong ». « Hausdorff separation is needed » is shown by hsBranch_leaf_branches and is a statement about the formal setting, not the paper, whose surfaces are Hausdorff. « ¬HasCCC needed only for antisymmetry » is shown by the Misner quotient (T2, with a CCC, total, not antisymmetric). It is worded as a property of the formalization, and the paper's l.2044 assumption is kept for (iv). The half-leaf remark concerns the roadmap's suggested construction for (v), not the paper. It is correct: [p₀ + s n] → [n], a null point outside dS², as s → ∞. It is disclosed as argued, not formalized.",
+  "scope": "Within lean-gx, `git status --short` shows the new HSIsotropicTotal.lean, the campaign directory, and the import line `import GXScaffold.BBS.HSIsotropicTotal` in scaffold/GXScaffold.lean. The other two lines in that file, GerochSing and LineProperTime, belong to the concurrent closers. The modified papers/*/certificate/restatements.toml and RESTATED.md files and roadmap/roadmap.toml were already modified at the start of the session and belong to other loops. Nothing else was touched."
+}

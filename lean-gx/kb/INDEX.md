@@ -587,3 +587,16 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0582](entries/0582-to-descend-future-causal-curves-or-orien.md) | pattern | To descend future causal curves or oriented leaf chains along a quotient map, use IsFuture |
 | [0583](entries/0583-a-action-whose-parameter-is-not-in-the-c.md) | pattern | A ℤ-action whose parameter is not in the carrier type (here B_ζ^n on Ω) is set up on a typ |
 | [0584](entries/0584-hasccc-of-isofutarc-cycle-asks-a-single.md) | pattern | hasCCC_of_isoFutArc_cycle asks a single non-constant step; from a TransGen chain x →+ y wi |
+| [0585](entries/0585-at-kappa-1-q-p-0-the-time-oriented-prope.md) | pattern | At kappa = -1, Q(p) < 0, the time-oriented proper time of the singular line of e(e(L)) is  |
+| [0586](entries/0586-centreph-1-c-shifts-the-line-parameter-t.md) | pattern | centrePH (-1) c shifts the line parameter theta by -theta(c) only modulo 2 pi on its sourc |
+| [0587](entries/0587-pagea-is-the-continuous-inverse-of-the-s.md) | pattern | pageA is the continuous inverse of the singular line |
+| [0588](entries/0588-the-chart-change-lemma-of-the-line-devel.md) | pattern | The chart-change lemma of the line development at kappa = -1, in the form of the trans fie |
+| [0589](entries/0589-for-a-vertex-germ-vertex-reading-lineval.md) | pattern | For a vertex germ, vertex_reading_lineVal (FutPastConverse) gives psi(singLine L s) = sing |
+| [0590](entries/0590-a-set-s-whose-points-have-arbitrarily-sm.md) | pattern | A set S whose points have arbitrarily small open neighbourhoods V with V \ S connected has |
+| [0591](entries/0591-lindel-f-plus-locally-second-countable-g.md) | pattern | Lindelöf plus locally second countable gives second countable |
+| [0592](entries/0592-e-l-susp-bisusp-l-is-hausdorff-and-conne.md) | pattern | e(𝔢(L)) = Susp (BiSusp L) is Hausdorff and connected for any GammaLinkCircle |
+| [0593](entries/0593-two-future-isotropic-arcs-leaving-one-po.md) | pattern | Two future isotropic arcs leaving one point of a Hausdorff singular HS-surface are compara |
+| [0594](entries/0594-to-compare-two-future-arcs-first-normali.md) | pattern | To compare two future arcs, first normalise each to a standard arc s -> e.symm (isoCurve e |
+| [0595](entries/0595-a-continuation-argument-along-0-l-is-mat.md) | pattern | A continuation argument along [0, L] is mathlib's IsClosed.Icc_subset_of_forall_mem_nhdsWi |
+| [0596](entries/0596-totality-of-refltransgen-r-on-eqvgen-cla.md) | pattern | Totality of ReflTransGen R on EqvGen classes from fork and join of single steps needs no c |
+| [0597](entries/0597-a-non-hausdorff-singular-hs-surface-is-t.md) | pattern | A non-Hausdorff singular HS-surface is two copies of HS2 glued by SingularChartStructure.g |
