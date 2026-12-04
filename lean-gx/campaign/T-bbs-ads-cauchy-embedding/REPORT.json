@@ -1,0 +1,41 @@
+{
+  "target": "T-bbs-ads-cauchy-embedding",
+  "package": "lean-gx",
+  "files": ["scaffold/GXScaffold/BBS/AdSCauchyEmbedding.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.adsNestedOpens", "GX.mem_adsNestedOpens", "GX.imageOpens_adsNestedOpens", "GX.adsNestedOpens_nonempty",
+    "GX.adsNested_isCauchyEmbeddingFor", "GX.adsNested_range_val", "GX.adsNested_surjective_iff",
+    "GX.adsSlice_zero_subset_adsStaticSubdomain", "GX.adsStatic_isCauchyEmbeddingFor", "GX.adsStatic_not_surjective",
+    "GX.adsNested_isCauchySurfaceFor_image", "GX.adsNested_bordgh", "GX.adsNested_causallyConvexIn_range", "GX.adsNested_eq_val_of_eqOn",
+    "GX.adsStatic_isCauchySurfaceFor_image", "GX.adsStatic_bordgh", "GX.adsStatic_causallyConvexIn_range", "GX.adsStatic_eq_val_of_eqOn"
+  ],
+  "status": "closed",
+  "statement": "For opens V <= U of uAdS3 and c with adsSlice c ⊆ V and the slice Cauchy (adsCoverCausality.IsCauchySurfaceOn) in U and in V, Subtype.val : W -> U (W = val^-1 V, an Opens U) is an IsCauchyEmbeddingFor of (adsCoverStructure.restrictOpens U).restrictOpens W, marked by val^-1 (val^-1 adsSlice c), for ((C_U).restrict W).toSubtype, into adsCoverStructure.restrictOpens U for C_U = (adsCoverCausality.restrict U).toSubtype; onto iff U <= V. Instance U = adsStaticDomain, V = adsStaticSubdomain, c = 0, not onto (mk (5/4) 0).",
+  "instances": [
+    "GX.adsStatic_isCauchyEmbeddingFor: the hypotheses of GX.adsNested_isCauchyEmbeddingFor inhabited by adsStaticSubdomain_le, adsSlice_zero_subset_adsStaticSubdomain, adsCoverCausality_isCauchySurfaceOn_adsStaticDomain, adsCoverCausality_isCauchySurfaceOn_adsStaticSubdomain",
+    "GX.adsStatic_not_surjective: the embedding is not onto",
+    "bbsrem:cauchy_embedding_image_cauchy at kappa = -1: GX.adsStatic_isCauchySurfaceFor_image (isCauchySurfaceFor_image_of_isParticleStructure, hB = IsParticleStructure.restrictOpens adsCoverStructure_isParticleStructure, hcaus = adsCoverCausality_restrict_isCausal)",
+    "bbscor:bordgh at kappa = -1: GX.adsStatic_bordgh (bordgh_of_sing_eq_empty; A_U.sing = ∅ by restrictOpens_sing)",
+    "bbslem:causalconvex at kappa = -1: GX.adsStatic_causallyConvexIn_range (causallyConvexIn_range)",
+    "bbslem:coincide at kappa = -1: GX.adsStatic_eq_val_of_eqOn (IsCauchyEmbeddingFor.eq_of_eqOn, source particle structure = IsParticleStructure.restrictOpens twice); its hypothesis is inhabited by i = Subtype.val (GX.adsStatic_isCauchyEmbeddingFor, EqOn by rfl)"
+  ],
+  "hypotheses": [
+    {"roadmap": "V <= U opens, adsSlice c ⊆ V, slice Cauchy in U and V", "here": "carried as stated (generalisation DEC-213/DEC-214)", "note": "the only nested pair with both Cauchy facts proved in the strict library is the static pair at c = 0"}
+  ],
+  "findings": [],
+  "questions": [
+    "The image instance (bbsrem:cauchy_embedding_image_cauchy) is stated for every Cauchy surface of record S2 of the source; at the static pair it is applied to the marking slice, the only Cauchy surface of record of adsStaticSubdomain proved so far, so the instance's conclusion coincides with the target clause of the embedding. Reading taken: a non-vacuous instance of the hypotheses suffices; a second, distinct S2 would need another Cauchy surface of the sub-domain (none in the strict library)."
+  ],
+  "extra_decls": ["GX.adsNestedOpens", "GX.imageOpens_adsNestedOpens", "GX.adsNested_surjective_iff"],
+  "kb_proposals": [
+    "A nested pair V <= U of opens of a space is read inside U as W := ⟨Subtype.val ⁻¹' V, V.isOpen.preimage continuous_subtype_val⟩; Causal.imageOpens W = V follows from Causal.imageOpens_eq_inf (U := V) rfl and inf_eq_left, which is what isCauchySurfaceOn_restrict_toSubtype_iff needs.",
+    "SecondCountableTopology (AdSCover 2) is not a global instance; obtain it inside a proof by haveI := inferInstanceAs (SecondCountableTopology (ℝ × EuclideanSpace ℝ (Fin 2))) rather than declaring an instance in a new file, and the subtype instances then follow by inferInstance.",
+    "The sing of a twice-restricted adsCoverStructure is ∅ by rw [restrictOpens_sing]; rfl (adsCoverStructure.sing = ∅ is rfl)."
+  ],
+  "notes": "Imports strict GX modules only (GX.BBS.AdSCauchyRecord, GX.BBS.CauchyConvex, GX.BBS.CauchyImageClosed, GX.Lorentz.AdSStaticDomains); no Causal.* import, but the file names Causal.imageOpens, Causal.imageOpens_eq_inf and Causal.Causality through them (as AdSCauchyRecord does). Passes lake env lean -DwarningAsError=true; lake build GXScaffold.BBS.AdSCauchyEmbedding green, no GX module rebuilt. No linter option set. Names grepped against GX/, scaffold/ and lean-causal: no clash. Ready to graduate to GX/BBS/AdSCauchyEmbedding.lean (the roadmap title's path). The roadmap route was followed without deviation; the planner's simplification (isCauchySurfaceFor_restrictOpens_of_sing_eq_empty at A := A_U) held, and the nested-subtype identity imageOpens W = V did not resist."
+}

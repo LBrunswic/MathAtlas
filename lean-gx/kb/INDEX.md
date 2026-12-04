@@ -524,3 +524,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0519](entries/0519-at-1-on-ads-the-hypotheses-hsing-and-hc.md) | pattern | At κ = −1 on ũAdS₃ the hypotheses hsing and hC of isCauchySurfaceFor_restrictOpens_of_sing |
 | [0520](entries/0520-for-any-causality-c-and-open-u-c-restric.md) | pattern | For any Causality C and open U, ((C.restrict U).toSubtype).IsCausal follows from C.IsCausa |
 | [0521](entries/0521-the-static-domains-f-y-of-ads-are-gx-ads.md) | pattern | The static domains {/θ/ < f(Y)} of ũAdS₃ are GX.adsStaticDomainOf f hf; their image under  |
+| [0522](entries/0522-a-nested-pair-v-u-of-opens-of-a-space-is.md) | pattern | A nested pair V <= U of opens of a space is read inside U as W := ⟨Subtype.val ⁻¹' V, V.is |
+| [0523](entries/0523-secondcountabletopology-adscover-2-is-no.md) | pattern | SecondCountableTopology (AdSCover 2) is not a global instance; obtain it inside a proof by |
+| [0524](entries/0524-the-sing-of-a-twice-restricted-adscovers.md) | pattern | The sing of a twice-restricted adsCoverStructure is ∅ by rw [restrictOpens_sing]; rfl (ads |
+| [0525](entries/0525-a-quotient-of-a-singularchartstructure-i.md) | pattern | A quotient of a SingularChartStructure is GX.SingularChartStructure.quotient |
+| [0526](entries/0526-multiplicative-acts-on-adscover-d-by-n-z.md) | pattern | Multiplicative ℤ acts on AdSCover d by n • z = adsDeck n z through the global instance GX |
+| [0527](entries/0527-the-binders-of-singularchartstructure-is.md) | pattern | The binders of SingularChartStructure.IsIso's second clause are x, hx ∈ source, x ∉ sing,  |

@@ -173,6 +173,8 @@ import GX.BBS.RestrictCauchy
 import GX.BBS.AdSSlice
 import GX.BBS.AdSCauchyRecord
 import GX.Lorentz.AdSStaticDomains
+import GX.BBS.AdSCauchyEmbedding
+import GX.BBS.KStructureQuotient
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
