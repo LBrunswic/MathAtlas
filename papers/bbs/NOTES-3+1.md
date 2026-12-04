@@ -4883,3 +4883,156 @@ T-bbs-s6-geroch-lines. Its Causality of record has the Cauchy surface `K ∩ ι(
 - § 2: `ComponentCount.lean` compiled, with its two instances.
 - § 3: settled when T-bbs-s6-countable-cofinality closes. It would be refuted by a component of
   a chain union that misses `ι(i(S))`.
+
+## N34 (2026-12-04) — after `LineInextensible` and `ComponentCount`: the Geroch statement for particle structures is an assembly and is ready; the component step of a chain union is split from it and ready; a globally hyperbolic particle structure with a singular point has no chart route yet
+
+*The planner's entry, for roadmap targets T-bbs-s6-geroch-lines (made ready),
+T-bbs-s6-chain-components (new, ready), T-bbs-s6-countable-cofinality (refined, planned) and
+T-bbs-s6-gh-particle (new, planned, owner planner). **[l]** is a verbatim quote of a strict
+declaration or docstring of lean-gx or lean-causal, with its file and line (lean-causal at
+lean-gx's `Causal` pin 51cbb004). **[r]** is the planner's reasoning, checked against the
+declarations it names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** The three facts N33 § 2 asked of the lines are now strict declarations. So the
+  Geroch statement for a connected Hausdorff particle structure with a second countable Cauchy
+  surface is an assembly. It is ready, in `GX/Lorentz/GerochLines.lean` **[r]**.
+- **§ 2.** The step « a component of the chain union meets the Cauchy surface », the count of the
+  components, and the reduction of `bbsprop:extension1` for DEC-279's class to « every component
+  of every chain union is second countable » need no Geroch input. They go to a new ready target,
+  `GX/Lorentz/CauchyComponents.lean`, stated first for any Causality (DEC-213, generalisation).
+  T-bbs-s6-countable-cofinality keeps only the application of § 1 to each component. The two
+  ready targets are independent and write disjoint new files **[r]**.
+- **§ 3.** A globally hyperbolic particle structure at κ = −1 with a singular point (the caller's
+  question (c)) has no ready piece. The static candidate has routes for its metric and causal
+  halves but none for the vertex reading at a line point. It is recorded as a planned target
+  owned by the planner **[r]**.
+- No reading arises: all new statements are topology or applications of strict declarations,
+  and definitional choices are free (DEC-213). OQ-175 is left to the author.
+
+### 1. The Geroch statement, assembled
+
+**[l]** `lean-gx/GX/Lorentz/LineInextensible.lean` l.262, l.267, l.273:
+« theorem isLindelof_connectedComponentIn [T2Space M] (hA : A.IsParticleStructure) (p : M) : »,
+« theorem exists_isOpen_inter_sing_subset [T2Space M] (hA : A.IsParticleStructure) {p : M} »,
+« theorem existsUnique_mem_component_inter [T2Space M] (hA : A.IsParticleStructure) {Sc : Set M} »
+
+**[l]** `lean-gx/GX/BBS/GerochSing.lean` l.307–309: « theorem IsParticleStructure.secondCountableTopology_of_isLindelof_sing [T2Space M]
+    [ConnectedSpace M] (hA : A.IsParticleStructure) (hL : IsLindelof A.sing) :
+    SecondCountableTopology M := by »
+
+**[r]** `ComponentCount.isLindelof` takes `ComponentsNhd T`, Lindelöf components and
+`∃! x, x ∈ connectedComponentIn T p ∩ S`, with `[SecondCountableTopology S]` on the subspace. At
+`T = A.sing` these are the three declarations above, in that order of use: l.267 (in the form
+`ComponentsNhd`), l.262, l.273. So `IsLindelof A.sing`, and l.307 concludes. The converse is free:
+a subspace of a second countable space is second countable. So the target states the iff for a
+given Cauchy surface. An instance with a singular point needs § 3. Until then the hypotheses are
+instantiated on the regular static base of `ExtensionOrder.lean` § 5, and the conclusion on
+`e(𝔢(L))`.
+
+### 2. The component step, without Geroch
+
+**[l]** `lean-gx/GX/BBS/ParticleComponents.lean` l.241–243: « theorem isCauchySurface_restrict_toSubtype_of_isClosed {K : TopologicalSpace.Opens M}
+    (hK : IsClosed (K : Set M)) {S : Set M} (hS : C.IsCauchySurface S) :
+    ((C.restrict K).toSubtype).IsCauchySurface (Subtype.val ⁻¹' S) := by »
+
+**[l]** `lean-causal/Causal/CauchySeparation.lean` l.93–94: « theorem IsCauchySurface.cover_of_t1_secondCountable [T1Space M] [SecondCountableTopology M]
+    (hS : C.IsCauchySurface S) (x : M) : x ∈ C.Jplus ⊤ S ∪ C.Jminus ⊤ S := by »
+
+**[l]** `lean-causal/Causal/Causality.lean` l.92: « def Jplus (U : Opens M) (A : Set M) : Set M := {y | ∃ x ∈ A, P.le U x y} »
+
+**[l]** `lean-gx/GX/Topology/ComponentCount.lean` l.170–172: « theorem countable_of_pairwise_disjoint {S : Set X} [SecondCountableTopology S] {ι : Type*}
+    {K : ι → Set X} (hd : Pairwise (Disjoint on K))
+    (ho : ∀ i, IsOpen (Subtype.val ⁻¹' K i : Set S)) (hne : ∀ i, (K i ∩ S).Nonempty) : »
+
+**[l]** `lean-gx/GX/BBS/ExtensionChain.lean` l.710–712: « theorem countableCofinality_iff_secondCountable :
+    CountableCofinality P A C S ↔ ∀ (c : Set (ExtensionFor P A C S)) (hc : IsChain (· ≤ ·) c),
+      SecondCountableTopology (chainData hP hc).Glued := by »
+
+**[r]** Take any Causality `C` of a Hausdorff, locally connected `M`, with a Cauchy surface `Σ`
+that is second countable as a subspace, and suppose every component is second countable. A
+component `K` is clopen. By l.241 the restricted Causality has the Cauchy surface
+`Subtype.val ⁻¹' Σ`. `K` is T1, second countable and non-empty, so l.93 puts a point of `K` in
+`J⁺ ∪ J⁻` of that surface. By the definition of `Jplus` (and `Jminus`), the surface is then
+non-empty, i.e. `K` meets `Σ`. The components, indexed by `ConnectedComponents M`, are pairwise
+disjoint, and their traces are open in `Σ`. So l.170 makes them countably many, and mathlib's
+`secondCountableTopology_of_countable_cover` concludes. Nothing here sees a κ-structure.
+`IsParticleStructure.locallyConnectedSpace` (`ParticleComponents.lean` l.157) gives the κ = −1
+form. For a chain, the union's Cauchy surface `ι α₀ ∘ α₀.i '' S` is the image, under the open
+embedding `ι α₀`, of a subset of the second countable `α₀.N`, so it is second countable. Then
+l.710 and `exists_maximal_cauchyEmbedding_causal_of_secondCountable` (l.755) reduce
+`bbsprop:extension1` for DEC-279's class to « every component of every chain union is second
+countable ». What is left for T-bbs-s6-countable-cofinality: for each component `K`,
+`exists_component` makes it a connected Hausdorff particle structure whose Causality of record
+has the Cauchy surface `Subtype.val ⁻¹' Σ`. That surface is second countable as a subspace of
+`Σ`, so § 1 applies.
+
+### 3. A globally hyperbolic particle structure with a singular point
+
+**[l]** `lean-gx/GX/BBS/CauchySurface.lean` l.75: « a globally hyperbolic singular AdS spacetime with a particle (the library has none). »
+
+**[l]** `lean-gx/GX/BBS/GHNonGH.lean` l.76–77: « closed chain of time-like curves through `x`), and the library has no time function on
+  `e(𝔢(L))`; a globally hyperbolic singular AdS spacetime with a particle is not built either »
+
+**[l]** `lean-causal/Causal/Model/Cone.lean` l.10: « # The flat cone `C_α` of angle `α` as a proper geodesic metric space »
+
+**[l]** `lean-gx/GX/Lorentz/StaticDomainCauchy.lean` l.16: « > Let `X` be a geodesic metric space and `f : X → ℝ` 1-Lipschitz, with `{x | c ≤ f x}` complete »
+
+**[l]** `lean-gx/GX/BBS/AdSCoverStatic.lean` l.433: « theorem adsCoverCausality_iff_static (U : TopologicalSpace.Opens (AdSCover 2)) (x y : AdSCover 2) : »
+
+**[r]** *Inside `e(𝔢(L))`.* A Cauchy surface of a domain of the model needs a time function,
+or at least a function that increases along the causal curves of record, which are chains of
+FutPast curves through the vertex. The library has none (l.76–77). T-bbs-s6-line-time (planned)
+would give one near a line point only, and it first has to settle whether its graph-cylinder
+coordinates chart a whole neighbourhood. I found no route that avoids it.
+
+**[r]** *The static particle.* In cylindrical coordinates about a time-like geodesic the AdS
+metric is `−cosh²ρ dt² + dρ² + sinh²ρ dφ²`. With `σ = arctan(sinh ρ)` it equals
+`cosh²ρ (−dt² + dσ² + sin²σ dφ²)`, for `σ ∈ [0, π/2)`. So the AdS massive particle of angle `α`
+is conformal to the static `ℝ × H_α`, where `H_α` is the spherical cone of angle `α` and radius
+`π/2`. At `α = 2π` this is `ũAdS₃ ≅ ℝ × AdSHemi 2` (l.433), and causality is conformally
+invariant. Three pieces follow.
+- (1) `H_α` as a geodesic metric space, as lean-causal builds `C_α` (l.10) but with the spherical
+  law of cosines, so that `f = π/2 − d(·, apex)` meets l.16's hypotheses.
+- Given (1), `isCauchySurfaceOn_staticDomain_self` gives the slice `t = 0` as a Cauchy surface of
+  `{|t| < f}` for `staticCausality H_α`, with no further work.
+- (3) The identification of that Causality with the Causality of record, via
+  `causality_eq_of_toPrecausality_eq`: at regular points the local form of l.433 after a
+  rotation about the pole; at line points through the reading of (2).
+- (2) The structure itself has no written route. It needs a `SingularKStructure (−1)` on the
+  domain that is a particle structure, i.e. at each point of `ℝ × {apex}` a vertex reading into
+  `Susp (BiSusp L)` of the elliptic circle of angle `α`. Such a reading is the exponential at
+  the line point from its link of directions. T-bbs-ads-wedge-chart's step (3) lacks the same
+  thing at a space-like line.
+
+So no piece is made ready: (1) and (3) would be dispatched before it is known whether (2) has a
+route, and (2) might instead go through a family gluing of the translates of `e(𝔢(L))` along
+the line. That alternative needs the translations as isomorphisms of vertex germs (the
+germ-rigidity results); I have not checked it against the strict declarations. Recorded as
+T-bbs-s6-gh-particle, planned, owner planner.
+
+### 4. What remains, with its blockers
+
+- T-bbs-s6-countable-cofinality: on T-bbs-s6-geroch-lines and T-bbs-s6-chain-components (both
+  ready); then T-bbs-s6-extension's CountableCofinality input is discharged.
+- T-bbs-s6-gh-particle: the vertex reading of § 3 (2); it would supply the κ = −1 instances
+  with a singular point that `GerochLines`, `LineInextensible` (iv) and the particle form of
+  `bbslem:coincide` lack.
+- T-bbs-s6-line-time: whether PushOffLocal's coordinates chart a neighbourhood of a line point.
+- T-bbs-ds-isotropic-spacelike: the ε-isotropic points of a degree-2 space-like `L`, not yet read
+  against the strict declarations.
+- T-bbs-ads-wedge-chart: the chart at a point of the glued line (§ 3 (2), space-like).
+
+### 5. What would settle this entry
+
+- § 1: `GerochLines.lean` compiled. It is refuted only if the three declarations' hypotheses
+  differ from `ComponentCount.isLindelof`'s in a way that no rewriting bridges (the closer checks
+  `ComponentsNhd` against l.267's form).
+- § 2: `CauchyComponents.lean` compiled, with its instances. The route fails if
+  `connectedComponent x`, as a subtype, does not carry the restricted Causality in the form
+  l.241 states (an `Opens` coercion to bridge).
+- § 3: a written route for the vertex reading of the static particle, or a construction of the
+  particle spacetime from `e(𝔢(L))` whose charts come with it. It would be refuted by a proof
+  that the Causality of record of a particle structure never has a Cauchy surface meeting the
+  singular set; nothing known suggests one.

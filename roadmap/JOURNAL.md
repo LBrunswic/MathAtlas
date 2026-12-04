@@ -2011,3 +2011,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: d0427d72 c89cf978 a2f7f3b4 (ledgers)
 - wall time: 18:15–19:00; agents in parallel: 2
 - next: the planner (T-bbs-s6-geroch-lines and T-bbs-s6-countable-cofinality are now assemblies; also a globally hyperbolic singular particle structure, the missing κ = −1 instance)
+
+## 2026-12-04 19:05 · plan (BBS, twenty-seventh)
+- planner: ready T-bbs-s6-geroch-lines (A.sing Lindelöf, M second countable: a pure assembly), new ready T-bbs-s6-chain-components (model-free: second countable components plus a second countable Cauchy surface give a second countable space; bbsprop:extension1 for DEC-279's class under « every component of every chain union is second countable »); countable-cofinality refined (the last step); new planned T-bbs-s6-gh-particle (owner planner: a globally hyperbolic singular particle structure at κ = −1; blocked on a vertex reading at a line point of a static cone, shared with the wedge chart); NOTES N34
+- no delegated ruling; curation: the extension1 blocker re-pointed
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-geroch-lines, T-bbs-s6-chain-components
