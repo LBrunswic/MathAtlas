@@ -2090,3 +2090,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: b8c43104 37c54bb7 4572aa34 4ca5f3a8 (ledgers last)
 - wall time: 23:15–00:20; agents in parallel: 3
 - next: the planner (line-germ-model re-scoped, line-time, the (K) inputs; no ready closer)
+
+## 2026-12-05 00:40 · plan (BBS, thirty-first)
+- planner: N38 (the ProperSpace obstruction does not apply to a static domain: diamonds sit in compact superlevel sets; the every-Cauchy-surface compactness chain; « ρ = 1 at the poles » holds only when Q(p′) = Q(p), not needed: the line lemma suffices); ready T-bbs-s6-line-germ-model (re-scoped to the global rescaled suspension), T-bbs-s6-line-static-homeo (topological half of line-time), T-bbs-cauchy-slabs (model-free), T-bbs-ads-static-domain-causal ((K) without ProperSpace); planned T-bbs-ads-static-domain-member (the first non-empty NoCorrInterface member); line-time narrowed to its causal half; cbg-causal-inputs widened to every Cauchy surface; germ-ext-line and cone-slice-line refined
+- no delegated ruling
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-line-germ-model, T-bbs-s6-line-static-homeo, T-bbs-cauchy-slabs (lean-gx cap 3)

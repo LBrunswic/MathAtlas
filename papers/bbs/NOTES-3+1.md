@@ -5936,3 +5936,304 @@ needs neither `H_α` nor lean-causal's static spacetime. T-bbs-s6-line-time keep
   - *Refuted if:* some regular point of the de Sitter annulus, arbitrarily near the vertex, is
     over no `x`. That would contradict the graph chart covering a neighbourhood of `p₀` (the
     inverse `kStraightInv_pushGr`, PushOffLocal l.457).
+
+## N38 (2026-12-04) — after `NoCorresponding`, `VertexGermSuspension` and `LineCylinderChart`: (K) on the static domain needs no `ProperSpace`, only causal convexity and compact superlevel sets; the compactness clause of (K) for every Cauchy surface is model-free from strict lean-causal; the global extension of a vertex germ keeps the whole line with factor `|c|` at the poles, not `1`; the static chart of a line point splits into a homeomorphism and a causal comparison
+
+*The planner's entry (plan of 2026-12-04, BBS, thirty-first), for T-bbs-s6-line-germ-model and
+T-bbs-s6-line-time (re-scoped), T-bbs-s6-cbg-causal-inputs (widened), T-bbs-s6-germ-ext-line and
+T-bbs-s6-cone-slice-line (refined), and the new targets T-bbs-cauchy-slabs,
+T-bbs-ads-static-domain-causal, T-bbs-ads-static-domain-member and T-bbs-s6-line-static-homeo.
+**[l]** quotes a strict declaration of lean-gx at the hub's `HEAD` 3339a3a0, or of lean-causal at
+lean-gx's pin (read in `lean-gx/.lake/packages/Causal/lean-causal/`), with file and line. **[a]**
+quotes a campaign file of lean-gx. **[r]** is the planner's reasoning, checked against the
+declarations it names, not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1. (K) for the static domain of `ũAdS₃`.** The obstruction the audit names is
+  `ProperSpace X` in lean-causal's `staticCausality.globallyHyperbolic`. The static domain does
+  not need it. It is causally convex in `ℝ × X`, and its diamonds lie in
+  `[t(p), t(q)] × ({f ≥ c} ∪ {g ≥ c})` for some `c > 0`. Those superlevel sets are compact for
+  `AdSHemi 2` and for `H_α`. Tarentin and push-up are local, and hold on every open subset of a
+  static spacetime. One target, over every static domain of a geodesic space with compact
+  superlevel sets: **T-bbs-ads-static-domain-causal**, ready. The instances are `ũAdS₃`'s
+  `adsStaticDomain` (through `adsStaticHomeo`) and `H_α`'s **[r]**.
+- **§ 2. « Every Cauchy surface » is model-free.** The compactness of `J⁺(T) ∩ J⁻(x)` for
+  *every* Cauchy surface `T` assembles from four strict lean-causal lemmas, under named
+  hypotheses: global hyperbolicity, Tarentin, causal arc-connectedness, a continuous time
+  function, `J^∓` of open sets open, no past endpoint, and non-empty chronal cones. No
+  Cauchy surface of record is needed. One target, **T-bbs-cauchy-slabs**, ready. Task 3's
+  choice is to **widen** T-bbs-s6-cbg-causal-inputs to every Cauchy surface. Moving (K) onto
+  extensions is not taken: it would put `S` into `NoCorrCausal` for no gain in proof, and it
+  would narrow the interface (generalisation ground) **[r]**.
+- **§ 3. A non-empty member.** With §§ 1–2, the static domain of `ũAdS₃` satisfies the whole of
+  (K). It is then a non-empty member of `noSingTargets`, and the interface is witnessed
+  non-vacuously. That is **T-bbs-ads-static-domain-member**, planned on both targets.
+- **§ 4. The line germ in the model.** `exists_global_iso_of_vertex_germ`'s `Φ` replaces
+  `suspCongr f`. The audit's « `ρ = 1` at the poles » is not right in general. The factor at
+  the north pole is `|c|`, with `c` the constant of `vertex_germ_singLine` and
+  `c² Q(p′) = Q(p)`. It equals `1` exactly when `Q(p′) = Q(p)`. The route does not need `1`: it
+  needs `Φ (singLine L₁ s) = singLine L₂ (c s)` and `θ_{p₂}(c s) = θ_{p₁}(s)` for **every** `s`,
+  which conicality gives from the germ statement near the vertex. `F(vertex) = vertex` then
+  follows from uniqueness of limits in a T2 space: no line shift has to be computed.
+  T-bbs-s6-line-germ-model is ready **[r]**.
+- **§ 5. The static chart of a line point, split.** First, a homeomorphism from a neighbourhood
+  of the vertex onto a neighbourhood of `(0, apex)` in `ℝ × H_α`, line to `ℝ × {apex}`. Its
+  inputs are `lineCylHomeo`, the change to static coordinates and the period of the angle
+  section. That is **T-bbs-s6-line-static-homeo**, ready. Second, the causal comparison: the
+  same map is a `Causal.ChartIso` onto `staticCausality H_α`. That stays T-bbs-s6-line-time,
+  planned on the first. Once the comparison exists, the cone slice at a line point is two
+  strict lemmas of ConeSliceRegular, and push-up is one of lean-causal **[r]**.
+- Four ready targets in lean-gx, pairwise independent, each in its own new file:
+  - T-bbs-s6-line-germ-model;
+  - T-bbs-s6-line-static-homeo;
+  - T-bbs-ads-static-domain-causal;
+  - T-bbs-cauchy-slabs.
+
+  No reading of the paper is proposed. One alignment of plans (§ 2) may be recorded as a
+  delegated ruling. OQ-175 is untouched.
+
+### 1. (K) for the static domain of `ũAdS₃`, without `ProperSpace`
+
+**[a]** `lean-gx/campaign/T-bbs-s6-no-corresponding/AUDIT-1.json`, findings[0].what: « A non-empty
+candidate is one lemma away: the probe shows that the static domain of uAdS3 is in
+causalExtensionTargets with sing = empty, and only (K) is missing. (K) is not in the library:
+Static.globallyHyperbolic needs ProperSpace, AdSHemi is not proper, and there is no Geroch
+(iii)=>(i). »
+
+**[l]** `lean-causal/Causal/Static.lean` l.873: « theorem globallyHyperbolic [ProperSpace X] :
+(staticCausality X).GloballyHyperbolic := by »; l.788 « theorem pushUp : (staticCausality
+X).PushUp := by »; l.848 « theorem tarentin : (staticCausality X).Tarentin := by ».
+
+**[l]** `lean-causal/Causal/CBG/Pgcd.lean` l.136–138: « theorem
+Causality.globallyHyperbolic_toSubtype {M : Type*} [TopologicalSpace M] {C : Causality M}
+    {W : Opens M} (h : C.GloballyHyperbolicOn W) :
+    ((C.restrict W).toSubtype).GloballyHyperbolic := by ». `lean-causal/Causal/CauchyExtension.lean`
+l.73–74: « def GloballyHyperbolicOn (W : Opens M) : Prop :=
+  (∀ ⦃x y : M⦄, C.le W x y → C.le W y x → x = y) ∧ ∀ p q : M, IsCompact (C.diamond W p q) ».
+
+**[l]** `lean-gx/GX/Lorentz/StaticDomainCauchy.lean` l.518–519: « def adsStaticDomain :
+TopologicalSpace.Opens (AdSCover 2) :=
+  ⟨{z | |z.angle| + adsSphDist (adsCentre 0) z < π / 2}, ». `lean-gx/GX/Lorentz/SphericalCone.lean`
+l.380–381: « theorem isCompact_closedBall_apex [Fact (0 < α)] {R : ℝ} (hR : R < π / 2) :
+    IsCompact (closedBall (apex : SphHemiCone α) R) := by ».
+
+**[r]** Let `X` be a geodesic metric space and `f, g` 1-Lipschitz with `0 < f ↔ 0 < g`. Put
+`W = {−g(x) < t < f(x)}`, the domain of `GX.staticDomain g f`. Let `p, q ∈ W`.
+
+- *Causal convexity.* Let `z ∈ J_⊤(p, q)` with `t(z) ≥ 0`. Then
+  `f(x_z) − t_z ≥ f(x_q) − d(x_z, x_q) − t_z ≥ f(x_q) − (t_q − t_z) − t_z = f(x_q) − t_q > 0`.
+  So `f(x_z) > 0`, hence `g(x_z) > 0 ≥ −t_z`, and `z ∈ W`. If `t_z < 0`, the same estimate from
+  `p` gives `g(x_z) + t_z ≥ g(x_p) + t_p > 0`. A causal curve of `ℝ × X` from `p` to `q` stays in
+  `J_⊤(p, q) ⊆ W`. So `J_W(p, q) = J_⊤(p, q)`, which is closed (`isClosed_Jplus_top`,
+  `isClosed_Jminus_top`).
+- *Boundedness.* With `c = min(f(x_q) − t_q, g(x_p) + t_p) > 0`, the same estimate puts
+  `J_W(p, q)` inside `[t_p, t_q] × ({f ≥ c} ∪ {g ≥ c})`. That set is compact when the superlevel
+  sets of `f` and `g` above every `c > 0` are compact. Hence `GloballyHyperbolicOn W`, and the
+  subtype is globally hyperbolic by `globallyHyperbolic_toSubtype`.
+- *Compact, not complete.* The static Cauchy lemma asks only for complete superlevel sets.
+  Compactness is the extra hypothesis here, and it is what replaces `ProperSpace`. For
+  `AdSHemi 2` the superlevel sets of `π/2 − d(·, pole)` are closed round balls of radius
+  `< π/2`. StaticDomainCauchy's proof of `isComplete_superlevel_pole` (l.480) already goes
+  through their compactness. For `H_α` they are `isCompact_closedBall_apex`.
+- *Tarentin, push-up.* Both are local in `ℝ × X`. Push-up is lean-causal's `pushUpOn W` (every
+  `U ≤ W`), read on the subtype. For Tarentin, the small vertical diamond about `x ∈ W` whose ball
+  lies in `W` is a diamond of `W`.
+- *Transport to `ũAdS₃`.* `isCausalIso_adsStaticHomeo` and lean-causal's
+  `IsCausalIso.globallyHyperbolicOn_iff` carry the static facts to
+  `(adsCoverCausality.restrict adsStaticDomain).toSubtype`. StaticDomainCauchy's
+  `adsCoverCausality_isCauchySurfaceOn_adsStaticDomain` already identifies `adsStaticDomain`
+  with `staticDomain _ _` under `adsStaticHomeo`.
+
+**What would settle § 1.** A compiled `GX/Lorentz/StaticDomainCausal.lean`.
+- *Refuted if* a diamond of `W` is not closed in `W`. Causal convexity excludes this.
+
+### 2. The compactness clause for every Cauchy surface, model-free
+
+**[l]** `lean-gx/GX/Lorentz/NoCorresponding.lean` l.217–222: « def NoCorrCausal : Prop := » …
+« D.GloballyHyperbolic ∧ D.Tarentin ∧ D.PushUp ∧ ∀ T : Set N, D.IsCauchySurface T →
+      (∀ x, IsCompact (D.Jplus ⊤ T ∩ D.Jminus ⊤ {x})) ∧
+        ∀ x, IsCompact (D.Jminus ⊤ T ∩ D.Jplus ⊤ {x}) ».
+
+**[a]** `lean-gx/campaign/T-bbs-s6-no-corresponding/AUDIT-1.json`, findings[1].fix: « Either widen
+T-bbs-s6-cbg-causal-inputs to every Cauchy surface (from GH + Tarentin + T Cauchy), or restate (K)
+with the compactness at T = e.i '' S on extensions (ExtensionFor P A C S) rather than on the
+class. Record the choice in the roadmap block. »
+
+**[l]** The four strict pieces at lean-gx's pin:
+- `Causal/CurvesExtendSecondCountable.lean` l.1407–1409: « theorem
+  IsCauchySurface.isAcausal_of_t1_secondCountable [T1Space M] [SecondCountableTopology M]
+      {C : Causality M} {S : Set M} (hS : C.IsCauchySurface S) (hC : C.CausallyArcConnected) :
+      C.IsAcausal S := »;
+- `Causal/CauchySeparation.lean` l.283–286: « theorem
+  IsCauchySurface.sigma_separe_of_nonemptyChronalCones [T2Space M]
+      [SecondCountableTopology M] (hS : C.IsCauchySurface S) (hc : C.IsCausal)
+      (hac : C.CausallyArcConnected) (hJ : C.NoPastEndpoint) (hI : C.NonemptyChronalCones) :
+      IsClosed (C.Jplus ⊤ S) ∧ IsClosed (C.Jminus ⊤ S) ∧ »;
+- `Causal/Flat/CBGCompact.lean` l.384–390: « theorem
+  GloballyHyperbolic.isCompact_Jminus_inter_of_isCauchySurface [T2Space M]
+      [LocallyCompactSpace M] (hT : C.Tarentin) (hG : C.GloballyHyperbolic)
+      (hC : C.CausallyArcConnected) {τ : M → ℝ} (hτc : Continuous τ)
+      (hτ : ∀ x y, C.le ⊤ x y → x ≠ y → τ x < τ y)
+      (hJo : ∀ W : Set M, IsOpen W → IsOpen (C.Jminus ⊤ W)) {S : Set M}
+      (hS : C.IsCauchySurface S) (hac : C.IsAcausal S) (hSp : IsClosed (C.Jplus ⊤ S))
+      (hSm : IsClosed (C.Jminus ⊤ S)) (p : M) : IsCompact (C.Jminus ⊤ {p} ∩ S) := »;
+- `Causal/Flat/CBG.lean` l.426–429: « theorem isCompact_Jplus_inter_Jminus_of_isCompact {M :
+  Type*} [TopologicalSpace M]
+      [T2Space M] {C : Causality M} (hT : C.Tarentin) (hG : C.GloballyHyperbolic) {S : Set M}
+      (hSc : IsClosed (C.Jplus ⊤ S)) {p : M} (hK : IsCompact (C.Jminus ⊤ {p} ∩ S)) :
+      IsCompact (C.Jplus ⊤ S ∩ C.Jminus ⊤ {p}) := ».
+
+**[r]** Chained, these give `NoCorrCausal`'s compactness clause, both orientations (the past one
+by `C.dual`), for **every** Cauchy surface of a spacetime with the following properties:
+- T2, second countable, locally compact;
+- globally hyperbolic, Tarentin, causally arc-connected;
+- a continuous time function;
+- `J^∓` of open sets open;
+- `NoPastEndpoint` and `NonemptyChronalCones`.
+
+The Cauchy surface enters only through `hS`. `SingularRowsDiamond.lean` assembles the same chain
+for `SingularFlatAxioms` (l.140–160). The model-free form is not in the library. It is
+**T-bbs-cauchy-slabs**, new file `GX/Lorentz/CauchySlabs.lean`. Its instance is Minkowski space
+(`staticCausality` over `EuclideanSpace ℝ (Fin 2)`, proper, so `globallyHyperbolic` applies),
+with `τ = t`.
+
+The choice asked by the audit:
+- **Widen** T-bbs-s6-cbg-causal-inputs to every Cauchy surface. Its burden becomes this
+  lemma's hypotheses for DEC-279's class. The Cauchy surface of record is no longer special.
+- Moving (K) onto extensions would make `NoCorrCausal` depend on `(A, C, S)`. It would also make
+  the interface weaker than what the chain proves (generalisation ground). It is not taken.
+
+`NoCorresponding`'s REPORT took the « every Cauchy surface » reading (question 1). This entry
+aligns the plan with it, so no ruling is needed. If the loop wants the reading on record, a
+delegated row would say: « `NoCorrCausal`'s compactness clause holds for every Cauchy surface
+of a member (generalisation); the form at the Cauchy surface of an extension is its
+corollary ».
+
+**What would settle § 2.** A compiled `CauchySlabs.lean`.
+- *Refuted if* a Cauchy surface of a globally hyperbolic, Tarentin, causally arc-connected
+  spacetime with a time function fails to be acausal or to have closed `J^±`. The two strict
+  lemmas above exclude this under their hypotheses.
+
+### 3. A non-empty member of the interface
+
+**[l]** `lean-gx/GX/Lorentz/NoCorresponding.lean` l.545 (`noSingTargets`) and l.571
+(`noSingTargets_pEmpty`, « the only member proved is the empty space »).
+
+**[r]** With §§ 1–2, `(adsCoverStructure.restrictOpens adsStaticDomain,
+(adsCoverCausality.restrict adsStaticDomain).toSubtype)` meets every clause of `noSingTargets`.
+It is in `causalExtensionTargets` with `sing = ∅`, which is the audit's probe, and it has
+(K). The inputs § 2 asks for beyond § 1 are:
+- the time function `z ↦ z.angle`;
+- `J^∓` of open sets open, from the static `isOpen_setOf_staticLt` and push-up;
+- causal arc-connectedness of the subtype;
+- no past endpoint and non-empty chronal cones, which are static and local.
+
+`noSingTargets_correspondingSet_eq_empty` then applies to extensions in that class with
+non-empty carriers. That is **T-bbs-ads-static-domain-member**, new file
+`GX/Lorentz/StaticDomainMember.lean`, planned on §§ 1–2. It is also the sing-free case of
+T-bbs-s6-cbg-causal-inputs.
+
+### 4. The line germ in the model, with the global rescaled suspension
+
+**[l]** `lean-gx/GX/BBS/VertexGermSuspension.lean` l.890–903 (`exists_global_iso_of_vertex_germ`):
+« ∃ (f : BiSusp L ≃ₜ BiSusp L') (Φ : Susp (BiSusp L) ≃ₜ Susp (BiSusp L')), » … « (∀ z, Susp.dir (Φ
+z) = f (Susp.dir z) ∨ z ∈ (Susp.O : Set (Susp (BiSusp L)))) ∧
+      ∀ᶠ z in 𝓝 x₀, ψ z = Φ z ». Its proof takes `Φ` to be
+`(Susp.scaleHomeo hρ ha hlo hhi).trans (suspCongr f)` from `vertex_germ_eq_scaledSusp` (l.825).
+
+**[l]** `lean-gx/GX/BBS/LineProperTime.lean` l.556–566 (`vertex_germ_singLine`): « ∃ c : ℝ, c ≠ 0 ∧ c
+^ 2 * Causal.Flat.minkQ (C'.pt : 𝕄) = Causal.Flat.minkQ (C.pt : 𝕄) ∧
+      ∃ N ∈ 𝓝 x₀, N ⊆ ψ.source ∧ ∀ s, singLine L s ∈ N →
+        ψ (singLine L s) = singLine L' (c * s) ∧
+        lineTheta (C'.pt : 𝕄) (c * s) = lineTheta (C.pt : 𝕄) s ».
+
+**[a]** `lean-gx/campaign/T-bbs-vertex-germ-suspension/AUDIT-1.json`, advice_line_germ_model: « One
+point the consumer will need is not exported: the radial factor equals 1 on the singular rays
+(ρ(pole) = 1). So Φ sends singLine L₁ s to singLine L₂ (±s) with the same parameter. »
+
+**[r]** `singLine L s = [north, s]` for `s > 0` (SingularAdS l.847). The rescaled suspension
+sends it to `[f north, ρ(north) s]`. Near the vertex this equals `singLine L′ (c s)`. Hence:
+- `f north` is `north` if `c > 0` and `south` if `c < 0`;
+- `ρ(north) = |c|`, and likewise at the south pole.
+
+So `ρ` equals `1` at the poles exactly when `Q(p′) = Q(p)`. The audit's claim, which rests on
+« `B p = ±p′` as vectors », holds only then: `B` is Lorentz, so `Q(B p) = Q(p)`. What the route
+needs holds in general. For **every** `s`, `Φ (singLine L₁ s) = singLine L₂ (c s)`, and
+`θ_{p₂}(c s) = θ_{p₁}(s)`. The second identity holds for every `s` because both sides are
+`ε · 2 arctan(·)` of the same argument once the sign is fixed near `0`. This is a short lemma of
+the target, stated from `vertex_germ_eq_scaledSusp`, not from the exported `Φ`, whose radial form
+is hidden.
+
+Two simplifications of N37 § 3's route **[r]**:
+- *`F(vertex) = vertex` without the line shift.* Put `F = centrePH₂⁻¹ ∘ Φ ∘ centrePH₁`. Suppose
+  `F = Ψ₀` on the segment `{singLine L₁ s}` from `s_a` toward `0` (the identity principle on a
+  neighbourhood with connected regular part, `IsIso.exists_isConnected_reg_subset`,
+  RegConnected l.160). Then `Ψ₀ (singLine L₁ s) → vertex₂` by hypothesis, and
+  `F (singLine L₁ s) → F vertex₁` by continuity. Uniqueness of limits in the T2 space
+  `e(𝔢(L₂))` gives `F vertex₁ = vertex₂`. `exists_lineCoord_add` is not needed.
+- *The vertex in `F`'s source.* `centrePH₁` must have the vertex in its source
+  (`singLine_mem_centrePH_source_iff`, true for `|θ(s_a)|` small), and the image of the vertex
+  under `Φ ∘ centrePH₁` must lie in `centrePH₂`'s target. By the line lemma, that image is the line
+  point of proper time `−θ(s_a)`. The condition is again one of
+  `singLine_mem_centrePH_source_iff`, at `c = s_b`, which holds for `|θ(s_a)|, |θ(s_b)|` small.
+
+**What would settle § 4.** A compiled `GX/BBS/LineGermModel.lean`.
+- *Refuted if* `ρ` at a pole differs from `|c|`. Conicality and `vertex_germ_singLine` together
+  exclude this.
+
+### 5. The static chart of a line point: homeomorphism, then causal comparison
+
+**[l]** `lean-gx/GX/BBS/LineCylinderChart.lean`, module doc, SCOPE (a): « The quotient is not
+identified here with `ℝ × H_α` or any named space: that, and the change `sinh ρ_s = ρ`,
+`sin t cosh ρ_s = T` to static coordinates, stay in T-bbs-s6-line-time (N37 § 5). »
+`lean-gx/GX/BBS/HSPositive.lean` l.133 (`GammaLinkCircle.coneAngle`) and l.178–179: « theorem
+GammaLinkCircle.coneAngle_pos_of_timelike (hp : Causal.Flat.minkQ (C.pt : 𝕄) < 0) :
+    0 < C.coneAngle := by ».
+
+**[l]** `lean-gx/GX/Lorentz/ConeSliceRegular.lean` l.201 (`staticCausality_coneSlice`, every metric
+geodesic weakly locally compact `X`) and l.356 « theorem coneSlice_of_chartIso {e :
+OpenPartialHomeomorph M Y} (he : Causal.ChartIso C D e) ».
+
+**[r]** The quadric check. The graph point is `(u, M)` with `u = √(1 + Q M)` and
+`Q(M) = ρ² − T²`. Static coordinates about the line are
+`u = cosh ρ_s cos t`, `T = cosh ρ_s sin t`, `ρ = sinh ρ_s`. Indeed
+`−u² − T² + ρ² = −cosh²ρ_s + sinh²ρ_s = −1`. With `σ = arctan ρ`, the conformal static
+coordinates of N36 § 5 are `(t, σ, φ)`, `t = arcsin(T / √(1 + ρ²))`, on `|t| < π/2`. They are
+continuous in `(T, ρ, φ)`, constant on the fibres of `pt_eq_pt_iff` once the angle section has
+period `α`, and on the line `t` is the proper time (`pt_sin_lineTheta`: `T = sin θ` at `ρ = 0`).
+
+The split:
+- **T-bbs-s6-line-static-homeo**, ready, new file `GX/Lorentz/LineStaticChart.lean` (DEC-33:
+  `SphHemiCone` lives under `GX/Lorentz`). The homeomorphism from `Susp.ball ε` onto an open
+  neighbourhood of `(0, apex)` in `ℝ × H_α` is `lineCylHomeo⁻¹` followed by `(t, σ, φ mod α)`.
+  - Line points go to `ℝ × {apex}`, with `t = θ`.
+  - Regular points go off the apex.
+  - Its first question is the period. For the angle data `A`, `ψ φ′ − ψ φ ∈ ℤ` exactly when
+    `φ′ − φ ∈ α ℤ`, with `α` the cone angle of record, `C.coneAngle` or its relation to the
+    period stated. `nonempty_pushAngle` builds `ψ` as an order isomorphism with
+    `ψ (φ + c′) = ψ φ + 1` (PushOffLocal l.360–364). Which normalisation `coneAngle` carries is
+    to be checked there.
+- **T-bbs-s6-line-time**, planned on it. The same map is a `Causal.ChartIso` from the Causality
+  of record of `e(𝔢(L))` (near the vertex) onto `staticCausality (SphHemiCone α)`. The regular
+  points go through `exists_isIso_adsCover`, `adsCoverCausality_iff_static` and a sector
+  isometry of `H_α` with `AdSHemi 2`. The line points go through `TimelikeCausality`. That is the
+  « refuted if » of N36 § 5.
+- **T-bbs-s6-cone-slice-line** is then `coneSlice_of_chartIso` with `staticCausality_coneSlice`
+  at `X = SphHemiCone α`, plus `WeaklyLocallyCompactSpace (SphHemiCone α)` from
+  `isCompact_closedBall_apex` and local compactness off the apex. **T-bbs-s6-pushup** is
+  `pushUpOn_of_chartIso` with `staticCausality.pushUp`.
+
+**What would settle § 5.** A compiled `LineStaticChart.lean`, then the `ChartIso`.
+- *Refuted if* the period of the angle section is not the cone angle. Then `H_α` would be the
+  wrong space, and the chart would land in `H_{α′}`.
+
+### What would settle this entry
+
+- § 1: `StaticDomainCausal.lean` compiled, with instances at `adsStaticDomain` and `H_α`.
+- § 2: `CauchySlabs.lean` compiled, with the Minkowski instance.
+- § 3: `StaticDomainMember.lean`: a non-empty member of `noSingTargets`.
+- § 4: `LineGermModel.lean`, with the line lemma `Φ (singLine L₁ s) = singLine L₂ (c s)` for
+  every `s`.
+  - *Refuted if* the factor at the poles is not `|c|`.
+- § 5: `LineStaticChart.lean`, then T-bbs-s6-line-time's `ChartIso`.
