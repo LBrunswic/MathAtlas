@@ -703,3 +703,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0698](entries/0698-a-developed-relation-between-a-line-poin.md) | pattern | A developed relation between a line point and a point whose developed values are the Γ_p-t |
 | [0699](entries/0699-near-a-time-like-line-at-1-the-developed.md) | pattern | Near a time-like line at κ = −1, the developed relations of a pair touching the line are t |
 | [0700](entries/0700-the-curves-of-record-of-e-l-as-a-singula.md) | pattern | The curves of record of e(𝔢(L)) as a singular κ-structure are exactly its model curves |
+| [0701](entries/0701-a-local-to-global-time-bound-along-a-cur.md) | pattern | A local-to-global time bound along a curve (d(x(s), x(s')) ≤ t(s') − t(s)) is a continuous |
+| [0702](entries/0702-gx-exists-staticcurve-of-path-turns-any.md) | pattern | GX.exists_staticCurve_of_path turns any continuous path in ℝ × X along which t does not de |
+| [0703](entries/0703-membership-in-causal-chartimage-e-v-is-b.md) | pattern | Membership in Causal.chartImage e V is best given by Causal.mem_chartImage_of_mem; an anon |
+| [0704](entries/0704-to-prove-the-regular-clause-of-a-curve-g.md) | pattern | To prove the regular clause of a curve given in static coordinates near a regular point of |
+| [0705](entries/0705-a-relation-of-staticcausality-is-witness.md) | pattern | A relation of staticCausality is witnessed by one Lipschitz graph, so the converse of a st |
+| [0706](entries/0706-the-assembly-exists-isonear-line-t-bbs-s.md) | pattern | The assembly exists_isoNear_line (T-bbs-s6-line-time) needs hcos (cos θ_p(s) ≥ 0 on the li |

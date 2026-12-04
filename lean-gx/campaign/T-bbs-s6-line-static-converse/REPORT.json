@@ -1,0 +1,83 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-line-static-converse",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/LineStaticConverse.lean"
+ ],
+ "edited": [
+  "scaffold/GXScaffold.lean (one import line, after GXScaffold.Lorentz.LineStaticForward)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "standard only (propext, Classical.choice, Quot.sound): #print axioms after import GX for static_to_record_lineWin and exists_lineStaticConverse_instance",
+ "status": "closed",
+ "labels": [],
+ "decls": {
+  "regular_clause_through_AdS": [
+   "GX.GammaLinkCircle.DevData.PushAngle.adsStaticHomeo_regChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.adsSphDist_regChart",
+   "GX.GammaLinkCircle.DevData.PushAngle.exists_nhds_rel_of_static"
+  ],
+  "pulled_back_graph": [
+   "GX.GammaLinkCircle.DevData.PushAngle.lineStaticGraph",
+   "GX.GammaLinkCircle.DevData.PushAngle.isCurve_lineStaticGraph"
+  ],
+  "converse_half": [
+   "GX.GammaLinkCircle.DevData.PushAngle.le_of_staticLe_lineWin",
+   "GX.GammaLinkCircle.DevData.PushAngle.lt_of_staticLt_lineWin",
+   "GX.GammaLinkCircle.DevData.PushAngle.static_to_record_lineWin"
+  ],
+  "instance": [
+   "GX.GammaLinkCircle.DevData.exists_lineStaticConverse_instance"
+  ]
+ },
+ "hypotheses": [
+  {
+   "target": "the window O_y of LineStaticDevRel",
+   "here": "carried, generalised",
+   "note": "lineWin y η for every η ≤ π/4 and every point y of the ball (a line point among them)"
+  },
+  {
+   "target": "every Causality C' of record, every open V ≤ O_y",
+   "here": "carried",
+   "note": "C'.toPrecausality = (Δ.liftedSusp.kSuspStructure (-1)).precausality; a, b ∈ V as in E0.IsoNear"
+  },
+  {
+   "target": "≤: a c-Lipschitz graph, c ≤ 1; ≪: c < 1",
+   "here": "carried",
+   "note": "staticLe is one 1-Lipschitz graph and staticLt one c-Lipschitz graph with c < 1 (lean-causal's Static.lean), so one pulled-back curve suffices; isCurve_lineStaticGraph takes any c ≤ 1"
+  },
+  {
+   "target": "regular clause through isIso_regChart into ũAdS₃",
+   "here": "carried, by another reading of the same step",
+   "note": "adsCoverCausality_iff_static compares chain relations, not the clause of one curve; the clause is read pointwise: isIso_regChart's chart change, adsCover_rel_iff_chart, then kle_adsCover_iff / klt_adsCover_iff with the hemisphere distance equal to the H_α distance on a sector (adsSphDist_regChart)"
+  },
+  {
+   "target": "line clause from devrel (c)",
+   "here": "carried",
+   "note": "devRel_iff_static_of_mem_lineWin, with window ε = 1 (every pair of lineWin has |Δt| < π/2)"
+  },
+  {
+   "target": "cos θ_p(s) ≥ 0 on the line points of the ball (hcos)",
+   "here": "added hypothesis, the same as LineStaticDevRel's",
+   "note": "needed by devRel_iff_static_of_mem_lineWin (line points read at (θ_p(s), apex)); discharged by the third clause of exists_lineStatic_radius' (the instance does so)"
+  }
+ ],
+ "sorries": [],
+ "findings": [],
+ "questions": [
+  "The roadmap block names the new file lean-gx/GX/Lorentz/LineStaticConverse.lean (strict); the dispatch names scaffold/GXScaffold/Lorentz/LineStaticConverse.lean. I followed the dispatch; the file passes -DwarningAsError=true and imports only the strict GX.Lorentz.LineStaticDevRel, so graduation is a move."
+ ],
+ "instance": "GX.GammaLinkCircle.DevData.exists_lineStaticConverse_instance: the elliptic circle of cone angle π (exists_elliptic_pi), its PushAngle, the radius ε₀ of exists_lineStatic_radius' (h, hT and hcos all from it), C' = adsTimelikeCausality, y = A.pt (0,0,0) (the vertex, a line point), W = lineWin y (π/4); b = e⁻¹(t(y) + r/2, x(y)) for r the radius of a ball about e y inside e(W): b ≠ y, b ∈ W, e y ≪ e b in staticCausality H_π inside e(W) (the vertical segment, Lipschitz constant 0), and the converse half gives C'.lt W y b.",
+ "extra_decls": [
+  "GX.GammaLinkCircle.DevData.PushAngle.adsStaticHomeo_regChart",
+  "GX.GammaLinkCircle.DevData.PushAngle.adsSphDist_regChart",
+  "GX.GammaLinkCircle.DevData.PushAngle.exists_nhds_rel_of_static"
+ ],
+ "kb_proposals": [
+  "To prove the regular clause of a curve given in static coordinates near a regular point of e(𝔢(L)), use PushAngle.exists_nhds_rel_of_static: one chart e₁ and one neighbourhood on which the static inequality gives KLe or KLt of the e₁-values; it packages isIso_regChart's chart change, adsCover_rel_iff_chart and kle_adsCover_iff.",
+  "A relation of staticCausality is witnessed by one Lipschitz graph, so the converse of a static chart comparison needs one curve of record, not a chain: pull the graph back by e.symm with the affine parametrisation (PushAngle.lineStaticGraph) and prove IsCurve clause by clause; a closed set of line parameters, even infinite, costs nothing because the clauses are local.",
+  "The assembly exists_isoNear_line (T-bbs-s6-line-time) needs hcos (cos θ_p(s) ≥ 0 on the line points of the ball) for both halves on lineWin; its current statement does not take it, so either add hcos to it or prove it inside exists_lineStaticChartIso, where exists_lineStatic_radius' provides it."
+ ],
+ "notes": "0 sorry, standard axioms. Elaborates after import GX with -DwarningAsError=true (no name clash), and with every import of scaffold/GXScaffold.lean except GXScaffold.Lorentz.LineStaticForward, whose olean the sibling closer had not built at the time; its declaration names (grep) do not clash with these. scripts/causal_import_gate.py: ok. The forward half (T-bbs-s6-line-static-forward) and this file together give E0.IsoNear C' (staticCausality H_α) e (lineWin y η) under hcos and η ≤ π/4: the conjunction static_to_record_lineWin has exactly IsoNear's quantifier shape."
+}
