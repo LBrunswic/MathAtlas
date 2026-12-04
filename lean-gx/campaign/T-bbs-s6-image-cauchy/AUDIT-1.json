@@ -1,0 +1,47 @@
+{
+  "target": "T-bbs-s6-image-cauchy",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:cauchy_embedding_image_cauchy",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "I read it against colI_v1.tex l.2586-2596 in the reading DEC-278 records. The statement of record is IsCauchyEmbeddingFor.isCauchySurfaceFor_image_of_isParticleStructure (#check). Its hypotheses are: kappa = -1; [T2Space N] [SecondCountableTopology N]; h : A.IsCauchyEmbeddingFor B C D i S, the l.2582 notion under DEC-273 (b); hB : B.IsParticleStructure; hcaus : D.IsCausal; h2 : A.IsCauchySurfaceFor C S2. The conclusion is B.IsCauchySurfaceFor D (i '' S2), the full record form with every clause: D extends B.precausality, the image is a space-like surface, FutPast-acausal, relationally acausal, achronal and lean-causal Cauchy. These are exactly DEC-278's hypotheses. The file assumes no closedness, no acausality and no push-up. The proof builds closedness from isClosed_of_isCauchySurface_of_chronalNeighbours with IsParticleStructure.mem_Zminus_inter_Zplus. It gets relational acausality from IsCauchySurface.isAcausal_of_t1_secondCountable with causallyArcConnected, and achronality from IsIso.isAchronal_image. Then it calls the existing isCauchySurfaceFor_image. Second countability and D.IsCausal are the two hypotheses the paper does not print. The checklist marks both '⚠ strengthened/carried', and DEC-278 rules both into the form of record, as DEC-277 did for bbslem:coincide. The companions are honest. _of_particleTargets drops T2, obtaining it from particleTargets_t2Space. of_isCauchySurfaceFor_of_isParticleStructure covers the sentence 'we can define Cauchy embeddings without reference to the selected Cauchy surface': it returns a Cauchy embedding for every S2. The every-kappa form _of_closure_subset names hZ : closure (i '' S2) ⊆ D.Zminus ∩ D.Zplus, as DEC-278 says. The mark **`bbsrem:cauchy_embedding_image_cauchy`** sits inside the first 4000 characters, with DEC-278 stated. The checklist and SCOPE are present and true. SCOPE discloses that no kappa = -1 Cauchy surface of record exists in the library."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/CauchyImageClosed.lean` exits 0 with no output, and the file sets no options (no set_option). `lake build GXScaffold.BBS.CauchyImageClosed` reports 'Build completed successfully (8819 jobs)'; no other lake build was running beforehand. The only 'sorry' in the file is the docstring's '0 `sorry`'. I ran #print axioms on all 11 declarations of the REPORT: the 4 label decls and the 7 extra_decls, including the ordered extension, the closedness lemmas and the instances. Each gives [propext, Classical.choice, Quot.sound]. The imports are GX.BBS.CauchyConvex, GX.BBS.ChronalNeighbours and GX.BBS.AdSCoverStatic, all strict GX, with no direct Causal.* import. scripts/causal_import_gate.py prints 'causal_import_gate: ok (DEC-33)'. grep -rlw on GX/ and scaffold/ finds none of the 11 names anywhere else. No declaration is named not_*. The probe was written under the campaign directory and deleted; only REPORT.json and this file remain."
+  },
+  "general_tools": {
+    "exists_inextensible_monotone_of_t1_secondCountable": "Honest and faithful to lean-causal. The hypotheses are T1 and second countable M, any Causality C, any open W, and C.CausalCurveIn W I c. The conclusion is a J, an inextensible γ over J in W (Causal.Causality.Inextensible = CausalCurveIn ∧ ¬Extensible), and φ with MonotoneOn φ I, MapsTo φ I J, (φ '' I).OrdConnected and γ ∘ φ = c on I. This strengthens lean-causal's image-inclusion form. φ is only monotone, not strictly monotone, but γ ∘ φ = c forces φ to be non-constant wherever c is. The proof replays lean-causal's Zorn argument with φ = intervalMap f ∘ ρ.",
+    "isClosed_of_isCauchySurface_of_chronalNeighbours": "Honest. The hypotheses are T1 and second countable N, D causal, D causally arc-connected, S achronal, D.IsCauchySurface S, and closure S ⊆ D.Zminus ∩ D.Zplus. Zminus and Zplus are lean-causal's definitions: every neighbourhood of p meets I-(p), respectively I+(p). The conclusion is IsClosed S. Acausality is derived, not assumed (isAcausal_of_t1_secondCountable), and the lemma uses no push-up. The case analysis (q before a, q after b, q on the chronal piece a → p → b) is the route of the roadmap's step (2'), and the kernel checks it."
+  },
+  "non_vacuity": {
+    "kappa_0": "sheetStructure_cauchy_image_closed_instance typechecks. It applies the every-kappa form, with neither carried hypothesis, to the identity of the flat sheet with the slice t = 0 and to the slab inclusion, which is not onto. hZ is discharged by sheetCausality_Zminus_inter_Zplus (minkowski_Zminus = Zplus = univ).",
+    "kappa_minus_1_target": "adsCover_cauchy_image_hypotheses typechecks. ũAdS₃ with its § 6 Causality is T2, second countable (inferInstanceAs on ℝ × ℝ²), a particle structure, causal (the new adsParticleCausality_adsCover_isCausal, proved through adsCoverCausality_le_iff_adsSphDist) and in particleTargets, and every point lies in Z- ∩ Z+. I also probed the marked theorem itself at the target adsCoverStructure.restrictOpens U, for every open U with [SecondCountableTopology U], with IsParticleStructure.restrictOpens. It elaborates for any Cauchy embedding h and any causal D.",
+    "kappa_minus_1_cauchy_embedding": "The library has no kappa = -1 Cauchy embedding, because it has no kappa = -1 IsCauchySurfaceFor term with nonempty M. This is the gap AUDIT-1 of T-bbs-s6-coincide recorded, and SCOPE and the REPORT disclose it here. The hypotheses are jointly satisfiable in principle. Take i the identity (or the inclusion) of the regular domain {|θ| + d(Y, pole) < π/2} of ũAdS₃, with S the slice θ = 0. The concurrent T-bbs-ads-domain-cauchy (scaffold/GXScaffold/Lorentz/StaticDomainCauchy.lean) already proves the lean-causal IsCauchySurfaceOn form of that slice; only the record form (T-bbs-ads-cauchy-record) is missing. That domain is a regular structure, so IsParticleStructure holds vacuously (sing = ∅). It is second countable and Hausdorff, and its Causality is a restriction of adsCoverCausality, which this file proves causal. I found no definitional obstruction. As with bbslem:coincide under DEC-277, the MARK is not shown vacuous, and the missing witness is a library-level gap, not a defect of this statement."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/CauchyImageClosed.lean:69-74 (SCOPE); REPORT.json instances[2]",
+      "what": "No Lean term instantiates the marked kappa = -1 form, because the library has no kappa = -1 Cauchy surface of record. The file and the REPORT disclose this. The hypotheses on the target are inhabited together at ũAdS₃ (adsCover_cauchy_image_hypotheses), and the theorem applies to every second countable restriction adsCoverStructure.restrictOpens U (auditor's probe). The gap is in the library's instances, not in the statement. The precedent is bbslem:coincide under DEC-277.",
+      "fix": "Not a blocker. When T-bbs-ads-domain-cauchy and T-bbs-ads-cauchy-record give a kappa = -1 IsCauchySurfaceFor on adsStaticDomain, instantiate isCauchySurfaceFor_image_of_isParticleStructure at its identity embedding."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/CauchyImageClosed.lean:25,28,208",
+      "what": "Two quote citations are off by one line. In labeled/colI_v1.tex the argument's last sentence is at l.2591 (the docstring says l.2587-2592), and 'Therefore, we can define Cauchy embeddings without reference to the selected Cauchy surface S' is at l.2593-2594 (the docstring and the of_isCauchySurfaceFor_of_isParticleStructure docstring say l.2594-2595).",
+      "fix": "Optional: write l.2587-2591 and l.2593-2594."
+    }
+  ],
+  "checks": {
+    "paper_findings": "The REPORT's one finding is accurate. bbsdef:space_like_surface_cauchy_surface (l.2451) requires a Cauchy surface to be a space-like surface and acausal. The remark's argument (l.2587-2591) proves only that i(S') meets every inextendible causal curve exactly once. It is worded 'a gap in the proof, not the statement' and is not a refutation.",
+    "findings_wording": "grep -iE 'false|wrong|incorrect' finds nothing in REPORT.json or the Lean file. No restatement is seeded.",
+    "scope": "The closer's paths in git status --short are scaffold/GXScaffold/BBS/CauchyImageClosed.lean, campaign/T-bbs-s6-image-cauchy/, and one import line 'import GXScaffold.BBS.CauchyImageClosed' in scaffold/GXScaffold.lean. The neighbouring PushUpRegular import line belongs to the concurrent closer. Nothing under GX/ was modified. The other modified paths (papers/*/certificate restatements and RESTATED.md, the restate CHECK files, roadmap/roadmap.toml, PushUpRegular, Lorentz/) were already in the session-start snapshot or belong to the concurrent loops. Nothing outside the dispatch is attributable to this closer."
+  }
+}

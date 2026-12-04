@@ -504,3 +504,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0499](entries/0499-causal-iscausaliso-causal-iscausaliso-if.md) | pattern | Causal.IsCausalIso, Causal.isCausalIso_iff, Causal.Causality.transport and IsCausalIso.pus |
 | [0500](entries/0500-to-give-a-type-synonym-of-euclideanspace.md) | pattern | To give a type synonym of EuclideanSpace a different metric, use a one-field structure (GX |
 | [0501](entries/0501-the-basis-agreement-argument-of-causal-c.md) | pattern | The basis-agreement argument of Causal.Causality.eq_of_agree_on_basis runs across a homeom |
+| [0502](entries/0502-curvesextend-gives-only-image-inclusion.md) | pattern | CurvesExtend gives only image inclusion; GX.exists_inextensible_monotone_of_t1_secondCount |
+| [0503](entries/0503-an-achronal-cauchy-surface-of-a-causal-c.md) | pattern | An achronal Cauchy surface of a causal, causally arc-connected Causality on a T1 second co |
+| [0504](entries/0504-the-section-6-causality-of-ads-adspartic.md) | pattern | The section 6 Causality of ũAdS₃ (adsParticleCausality adsCoverStructure_isParticleStructu |
+| [0505](entries/0505-adscover-2-has-no-secondcountabletopolog.md) | pattern | AdSCover 2 has no SecondCountableTopology instance in GX; inferInstanceAs (SecondCountable |
+| [0506](entries/0506-an-isomorphism-of-singular-kappa-structu.md) | pattern | An isomorphism of singular kappa-structures is a lean-causal ChartIso for any Causalities  |
+| [0507](entries/0507-a-chart-at-a-regular-point-of-a-singular.md) | pattern | A chart at a regular point of a singular (-1)-structure lifts to an isomorphism onto adsCo |
+| [0508](entries/0508-lean-causal-s-lem-pushup-local-holds-rel.md) | pattern | lean-causal's lem:pushup_local holds relative to an open W (pushUpOn_of_cover) |
+| [0509](entries/0509-in-namespace-gx-iscomplete-resolves-to-g.md) | pattern | In namespace GX, IsComplete resolves to GX.IsComplete (an atlas notion of GX/Singular/Atla |
+| [0510](entries/0510-a-causal-curve-of-an-open-set-w-of-a-sta.md) | pattern | A causal curve of an open set W of a static spacetime extends at an end once its tail has  |
+| [0511](entries/0511-mathlib-at-this-pin-has-no-iscomplete-pr.md) | pattern | mathlib at this pin has no IsComplete.prod; take the two coordinates' limits separately (C |
+| [0512](entries/0512-causal-causalisoinvariance-had-no-olean.md) | pattern | Causal.CausalIsoInvariance had no olean in lean-gx's pinned Causal package; it was built o |

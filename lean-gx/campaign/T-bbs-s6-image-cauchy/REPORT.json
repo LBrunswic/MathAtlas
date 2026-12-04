@@ -1,0 +1,111 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-image-cauchy",
+  "files": [
+    "scaffold/GXScaffold/BBS/CauchyImageClosed.lean"
+  ],
+  "edited": [
+    "scaffold/GXScaffold.lean (one import line, after GXScaffold.BBS.PushUpRegular)"
+  ],
+  "builds": true,
+  "build_check": "lake env lean -DwarningAsError=true passes; lake build GXScaffold.BBS.CauchyImageClosed succeeded (no GX.* or mathlib rebuild)",
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "imports": [
+    "GX.BBS.CauchyConvex",
+    "GX.BBS.ChronalNeighbours",
+    "GX.BBS.AdSCoverStatic"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:cauchy_embedding_image_cauchy",
+      "tex_lines": [
+        2586,
+        2596
+      ],
+      "status": "closed",
+      "marked": true,
+      "ruling": "DEC-278",
+      "decls": [
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.isCauchySurfaceFor_image_of_isParticleStructure",
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.isCauchySurfaceFor_image_of_particleTargets",
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.of_isCauchySurfaceFor_of_isParticleStructure",
+        "GX.SingularChartStructure.IsCauchyEmbeddingFor.isCauchySurfaceFor_image_of_closure_subset"
+      ],
+      "hypotheses": [
+        {
+          "paper": "i a Cauchy embedding",
+          "here": "kept",
+          "note": "A.IsCauchyEmbeddingFor B C D i S (DEC-273 (b))"
+        },
+        {
+          "paper": "M' a singular AdS spacetime of section 6",
+          "here": "kept",
+          "note": "kappa = -1, B.IsParticleStructure (DEC-278); particleTargets form also given; the every-kappa form names closure (i '' S2) ⊆ D.Zminus ∩ D.Zplus"
+        },
+        {
+          "paper": "M' Hausdorff",
+          "here": "kept",
+          "note": "[T2Space N], automatic for particleTargets"
+        },
+        {
+          "paper": "M' second countable (not printed)",
+          "here": "strengthened",
+          "note": "[SecondCountableTopology N], DEC-274 (a)'s convention, ruled into the form of record by DEC-278: it gives inextensible extensions of causal curves"
+        },
+        {
+          "paper": "M' causal (implicit, globally hyperbolic setting)",
+          "here": "carried",
+          "note": "D.IsCausal, as in the existing isCauchySurface_image; ruled into the form of record by DEC-278"
+        },
+        {
+          "paper": "(previously carried) i(S') closed and relationally acausal",
+          "here": "dropped",
+          "note": "closedness from GX.isClosed_of_isCauchySurface_of_chronalNeighbours with IsParticleStructure.mem_Zminus_inter_Zplus; acausality from lean-causal IsCauchySurface.isAcausal_of_t1_secondCountable with GX.SingularChartStructure.causallyArcConnected; no push-up"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "colI_v1.tex l.2587-2591: the argument proves only that every inextendible causal curve meets i(S') exactly once; that i(S') is closed, acausal and achronal (part of being a Cauchy surface) is left implicit. A gap in the proof, not the statement: under DEC-278 all of it is proved here with no further hypothesis (closedness through chronal neighbours of every point of a particle structure, acausality from the Cauchy property and causal arc-connectedness)."
+      ],
+      "questions": [
+        "None open. Reading taken: DEC-278 (T2, second countable particle-structure target at kappa = -1, D causal carried, no closedness/acausality/push-up hypothesis), plus the every-kappa form with the Z-minus/Z-plus hypothesis named, as DEC-278 states."
+      ],
+      "quote_lines": {
+        "argument": [
+          2587,
+          2591
+        ],
+        "therefore_sentence": [
+          2593,
+          2594
+        ]
+      }
+    }
+  ],
+  "extra_decls": [
+    "GX.exists_inextensible_monotone_of_t1_secondCountable",
+    "GX.mem_of_mem_closure_of_isCauchySurface",
+    "GX.isClosed_of_isCauchySurface_of_chronalNeighbours",
+    "GX.sheetCausality_Zminus_inter_Zplus",
+    "GX.sheetStructure_cauchy_image_closed_instance",
+    "GX.adsParticleCausality_adsCover_isCausal",
+    "GX.adsCover_cauchy_image_hypotheses"
+  ],
+  "instances": [
+    "GX.sheetStructure_cauchy_image_closed_instance: the every-kappa form at kappa = 0 with neither carried hypothesis, at the identity Cauchy embedding of the flat sheet (slice t = 0) and at the inclusion of the slab |t| < 1 into the sheet (a Cauchy embedding that is not onto); hZ discharged by GX.sheetCausality_Zminus_inter_Zplus (Causal.minkowski_Zminus/Zplus = univ).",
+    "GX.adsCover_cauchy_image_hypotheses: every hypothesis on the target of the kappa = -1 form at once for ũAdS₃ with its section 6 Causality: T2Space, SecondCountableTopology (inferInstanceAs on ℝ × ℝ²), IsParticleStructure, D.IsCausal (GX.adsParticleCausality_adsCover_isCausal, new), particleTargets, every point in Z- ∩ Z+.",
+    "No kappa = -1 Cauchy embedding instantiates the marked form: ũAdS₃ has no Cauchy surface and the library has no kappa = -1 Cauchy surface of record yet (same gap as GX.BBS.CauchyEmbedding SCOPE (b)); follow-up T-bbs-ads-domain-cauchy (the lean-causal Cauchy form of the slice θ = 0), then T-bbs-ads-cauchy-record."
+  ],
+  "kb_proposals": [
+    "CurvesExtend gives only image inclusion; GX.exists_inextensible_monotone_of_t1_secondCountable gives the ordered form (c = γ ∘ φ on I, φ monotone into J with order-connected image, γ inextensible) on T1 second countable spaces, by replaying lean-causal's Zorn proof with φ = intervalMap f ∘ ρ.",
+    "An achronal Cauchy surface of a causal, causally arc-connected Causality on a T1 second countable space contains every point of its closure lying in Z- ∩ Z+ (GX.mem_of_mem_closure_of_isCauchySurface); no push-up is needed once the inextensible extension is ordered.",
+    "The section 6 Causality of ũAdS₃ (adsParticleCausality adsCoverStructure_isParticleStructure) equals adsCoverCausality by causality_eq_of_toPrecausality_eq with rfl, and is causal by adsCoverCausality_le_iff_adsSphDist (GX.adsParticleCausality_adsCover_isCausal).",
+    "AdSCover 2 has no SecondCountableTopology instance in GX; inferInstanceAs (SecondCountableTopology (ℝ × EuclideanSpace ℝ (Fin 2))) supplies it as a term."
+  ],
+  "notes": "Planner's step (2') was the right route: the ordered extension is enough, and push-up is not used. The relational achronality of the image still goes through IsIso.isAchronal_image (needs D causal and the acausality, both available). The name isClosed_of_isCauchySurface was avoided because GX.E0SpearFamily.isClosed_of_isCauchySurface exists. The import line was added after GXScaffold.BBS.PushUpRegular (the other closer's line, already present). No scratch file remains."
+}
