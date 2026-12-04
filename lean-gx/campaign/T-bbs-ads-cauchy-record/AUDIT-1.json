@@ -1,0 +1,46 @@
+{
+  "target": "T-bbs-ads-cauchy-record",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "research_claim": {
+    "decls": [
+      "GX.adsCoverStructure_isCauchySurfaceFor_restrictOpens_adsSlice",
+      "GX.adsCoverStructure_restrictOpens_isGloballyHyperbolic",
+      "GX.adsSlice_zero_subset_adsStaticDomain",
+      "GX.adsStaticDomain_isCauchySurfaceFor_adsSlice",
+      "GX.adsStaticDomain_isGloballyHyperbolic",
+      "GX.adsCover_restrictOpens_eq_val_of_eqOn_slice",
+      "GX.adsStaticDomain_eq_val_of_eqOn_slice",
+      "GX.adsStaticDomain_coincide_instance"
+    ],
+    "faithful": true,
+    "marked_correctly": true,
+    "notes": "No ledger label and nothing is marked, as the dispatch requires. (1) The general lemma (l.72) concludes GX.SingularChartStructure.IsCauchySurfaceFor (GX/BBS/CauchySurface.lean l.99: C.toPrecausality = A.precausality, IsSpacelikeSurface, A.IsAcausal, C.IsAcausal, C.IsAchronal, C.IsCauchySurface) for adsCoverStructure.restrictOpens U and (adsCoverCausality.restrict U).toSubtype, at kappa = -1. It carries exactly the two hypotheses the roadmap names (adsSlice c ⊆ U and adsCoverCausality.IsCauchySurfaceOn U (adsSlice c)). It is one call of isCauchySurfaceFor_restrictOpens_of_sing_eq_empty (RestrictCauchy.lean l.207); hsing and hC are rfl, hle and hlt are isLocTrans_kle_neg and isLocTrans_klt_neg at -1 < 0, hsp and hac come from AdSSlice, and [Nonempty U] comes from adsSlice_nonempty. The instance adsStaticDomain_isCauchySurfaceFor_adsSlice has no hypothesis: hSU is adsSlice_zero_subset_adsStaticDomain (proved, l.96) and hcs is the strict theorem adsCoverCausality_isCauchySurfaceOn_adsStaticDomain (StaticDomainCauchy.lean l.534, itself without hypotheses; adsSlice 0 is {z | z.angle = 0} by definition). (2) adsStaticDomain_isGloballyHyperbolic is the library's IsGloballyHyperbolic (CauchySurface.lean l.116, ∃ C S, IsCauchySurfaceFor), as #check and #print confirm. The general GH lemma also gives IsGloballyHyperbolicFor. (3) The coincide corollaries apply IsIsometricEmbedding.eq_of_eqOn_isCauchySurfaceFor (Coincide.lean l.338) with i₁ = an arbitrary isometric embedding i, i₂ = Subtype.val (isIsometricEmbedding_restrictOpens), hA = IsParticleStructure.restrictOpens adsCoverStructure_isParticleStructure, and the Cauchy surface of (1). i and heq are arbitrary hypotheses. The target ũAdS₃ is not globally hyperbolic and i is not required to be a Cauchy embedding, so this is a strictly more general use of the lemma than bbslem:coincide (l.2598–2602) and claims no mark. The SecondCountableTopology instance is local (haveI), not global. adsStaticDomain_coincide_instance shows that the hypotheses are met (Subtype.val, EqOn by rfl). Its witness is trivial, which suffices for satisfiability. (4) Non-vacuity probe (written under the campaign directory, compiled, deleted): (Subtype.val ⁻¹' adsSlice 0 : Set adsStaticDomain).Nonempty, witnessed by ⟨mk 0 0, adsSlice_zero_subset_adsStaticDomain (mk_mem_adsSlice 0 0)⟩. And (adsStaticDomain : Set (AdSCover 2)) ≠ Set.univ, because mk 2 0 is not in it: |2| + d ≥ 2 > π/2 by adsSphDist_nonneg and Real.pi_lt_four. Both compiled. The surface is therefore non-empty, and the domain is a proper open set."
+  },
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/AdSCauchyRecord.lean: exit 0, no output; no set_option in the file",
+    "lake_build": "lake build GXScaffold.BBS.AdSCauchyRecord: Build completed successfully (8827 jobs); no concurrent lake build was running",
+    "sorry": "0 sorry terms (the only match of the string is the docstring sentence l.17)",
+    "axioms": "#print axioms on all eight declarations: [propext, Classical.choice, Quot.sound]",
+    "dec33": "scripts/causal_import_gate.py: ok (DEC-33); imports are GX.BBS.{RestrictCauchy, AdSSlice, Coincide, PushUpRegular, ClosureAchronal} and GX.Lorentz.StaticDomainCauchy, with no Causal.* import",
+    "names": "each of the eight names occurs only in this file across GX/ and scaffold/ (including the concurrent scaffold/GXScaffold/Lorentz/); no not_ helper; no instance declaration",
+    "scope": "git diff of scaffold/GXScaffold.lean is the single added line 'import GXScaffold.BBS.AdSCauchyRecord'. The other entries in git status (papers/*/certificate/restat*, roadmap/roadmap.toml, papers/*/certificate/restate/CHECK-*.json, scaffold/GXScaffold/Lorentz/) were already present in the session-start snapshot. They belong to the restate loop, to the orchestrator, and to the concurrent closer of T-bbs-ads-static-domains, not to this closer",
+    "docstring_contract": "Main declarations, a hypothesis checklist, and SCOPE (a) (no Cauchy embedding: ũAdS₃ is not GH, deferred to T-bbs-ads-cauchy-embedding) and (b) (the general lemma carries IsCauchySurfaceOn; only adsStaticDomain at c = 0 is proved) are all present and true; provenance line present"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/AdSCauchyRecord.lean:14",
+      "what": "Informational. The colI_v1.tex line cited for bbsdef:space_like_surface_cauchy_surface is l.2451, but the environment opens at l.2449 and the sentence is l.2450. bbsdef:singular_ads_spacetime_globally is l.2464–2466 (cited l.2465). Both are within the block, and neither is a faithfulness issue.",
+      "fix": "Optionally cite l.2449–2451 and l.2464–2466 at graduation."
+    },
+    {
+      "severity": "minor",
+      "where": "REPORT.json questions[0]",
+      "what": "Informational. The roadmap title names lean-gx/GX/BBS/AdSCauchyRecord.lean, while the dispatch names the scaffold path. The closer followed the dispatch and disclosed it. The file is graduation-ready: namespace GX, strict imports only, passes -DwarningAsError=true.",
+      "fix": "Graduate by a file move when the loop chooses."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-cauchy-record",
+  "files": [
+    "scaffold/GXScaffold/BBS/AdSCauchyRecord.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "research_claim": {
+    "source": "papers/bbs/NOTES-3+1.md N23 § 1 (and N21 § 2, N22 §§ 2-3); roadmap block T-bbs-ads-cauchy-record",
+    "status": "closed",
+    "marked": false,
+    "decls": [
+      "GX.adsCoverStructure_isCauchySurfaceFor_restrictOpens_adsSlice",
+      "GX.adsCoverStructure_restrictOpens_isGloballyHyperbolic",
+      "GX.adsSlice_zero_subset_adsStaticDomain",
+      "GX.adsStaticDomain_isCauchySurfaceFor_adsSlice",
+      "GX.adsStaticDomain_isGloballyHyperbolic",
+      "GX.adsCover_restrictOpens_eq_val_of_eqOn_slice",
+      "GX.adsStaticDomain_eq_val_of_eqOn_slice",
+      "GX.adsStaticDomain_coincide_instance"
+    ],
+    "statement": "For every open U of AdSCover 2 and c with adsSlice c ⊆ U and adsCoverCausality.IsCauchySurfaceOn U (adsSlice c), Subtype.val ⁻¹' adsSlice c is IsCauchySurfaceFor of adsCoverStructure.restrictOpens U for (adsCoverCausality.restrict U).toSubtype, and that structure is IsGloballyHyperbolicFor that Causality and IsGloballyHyperbolic; instance U = adsStaticDomain, c = 0; coincide corollary: an isometric embedding of the restriction into adsCoverStructure agreeing with Subtype.val on the slice is Subtype.val (for every such U, and at the static domain).",
+    "hypotheses": [
+      {
+        "note": "adsSlice c ⊆ U and IsCauchySurfaceOn U (adsSlice c) are carried, as the target states; discharged at U = adsStaticDomain, c = 0 by adsSlice_zero_subset_adsStaticDomain and adsCoverCausality_isCauchySurfaceOn_adsStaticDomain"
+      }
+    ],
+    "sorries": [],
+    "findings": [],
+    "questions": []
+  },
+  "instances": [
+    "GX.adsStaticDomain_isCauchySurfaceFor_adsSlice and GX.adsStaticDomain_isGloballyHyperbolic: U = adsStaticDomain, c = 0, both hypotheses of the general lemma discharged",
+    "GX.adsStaticDomain_coincide_instance: Subtype.val is an isometric embedding of adsCoverStructure.restrictOpens adsStaticDomain into adsCoverStructure agreeing with itself on the slice (the coincide corollary's hypotheses are satisfiable)"
+  ],
+  "extra_decls": [
+    "GX.adsCoverStructure_isCauchySurfaceFor_restrictOpens_adsSlice",
+    "GX.adsCoverStructure_restrictOpens_isGloballyHyperbolic",
+    "GX.adsSlice_zero_subset_adsStaticDomain",
+    "GX.adsStaticDomain_isCauchySurfaceFor_adsSlice",
+    "GX.adsStaticDomain_isGloballyHyperbolic",
+    "GX.adsCover_restrictOpens_eq_val_of_eqOn_slice",
+    "GX.adsStaticDomain_eq_val_of_eqOn_slice",
+    "GX.adsStaticDomain_coincide_instance"
+  ],
+  "findings": [],
+  "questions": [
+    "The roadmap title names the file lean-gx/GX/BBS/AdSCauchyRecord.lean; the dispatch names scaffold/GXScaffold/BBS/AdSCauchyRecord.lean. The dispatch was followed; graduation is a file move (namespace GX, strict imports only, passes -DwarningAsError=true)."
+  ],
+  "kb_proposals": [
+    "SecondCountableTopology (AdSCover 2) is not a global instance; obtain it locally with haveI := inferInstanceAs (SecondCountableTopology (ℝ × EuclideanSpace ℝ (Fin 2))) rather than declaring a global instance in a module that may graduate.",
+    "At κ = −1 on ũAdS₃ the hypotheses hsing and hC of isCauchySurfaceFor_restrictOpens_of_sing_eq_empty are both rfl, so every domain Cauchy result in lean-causal's IsCauchySurfaceOn form becomes a Cauchy surface of record in one call."
+  ],
+  "notes": "Imports only strict GX modules (RestrictCauchy, AdSSlice, Coincide, PushUpRegular, ClosureAchronal, Lorentz.StaticDomainCauchy); causal_import_gate ok. No global instance, no linter option. lake build GXScaffold.BBS.AdSCauchyRecord succeeded. The Cauchy embedding (IsCauchyEmbeddingFor) is not here: ũAdS₃ is not globally hyperbolic, so it stays with T-bbs-ads-cauchy-embedding (SCOPE (a)). Fix round (AUDIT-1, minor): docstring line citations of colI_v1.tex corrected to l.2449–2451 (bbsdef:space_like_surface_cauchy_surface) and l.2464–2466 (bbsdef:singular_ads_spacetime_globally); no Lean change."
+}

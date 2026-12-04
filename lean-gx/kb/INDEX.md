@@ -520,3 +520,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0515](entries/0515-causal-imageopens-top-lean-causal-cbg-pg.md) | pattern | Causal.imageOpens_top (lean-causal CBG/Pgcd.lean, root namespace Causal) is reachable thro |
 | [0516](entries/0516-a-chart-e-of-the-maximal-atlas-of-adscov.md) | pattern | A chart e of the maximal atlas of adsCoverStructure is, near x, g⁻¹ • π |
 | [0517](entries/0517-the-kgroup-clause-p-kmodel-v-kpolar-p-v.md) | pattern | The kGroup clause ∀ p ∈ kModel, ∀ v, kPolar κ p v = 0 → kMetric κ (g v) = kMetric κ v (acc |
+| [0518](entries/0518-secondcountabletopology-adscover-2-is-no.md) | pattern | SecondCountableTopology (AdSCover 2) is not a global instance; obtain it locally with have |
+| [0519](entries/0519-at-1-on-ads-the-hypotheses-hsing-and-hc.md) | pattern | At κ = −1 on ũAdS₃ the hypotheses hsing and hC of isCauchySurfaceFor_restrictOpens_of_sing |
+| [0520](entries/0520-for-any-causality-c-and-open-u-c-restric.md) | pattern | For any Causality C and open U, ((C.restrict U).toSubtype).IsCausal follows from C.IsCausa |
+| [0521](entries/0521-the-static-domains-f-y-of-ads-are-gx-ads.md) | pattern | The static domains {/θ/ < f(Y)} of ũAdS₃ are GX.adsStaticDomainOf f hf; their image under  |
