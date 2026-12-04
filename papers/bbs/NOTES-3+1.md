@@ -3086,3 +3086,105 @@ for `C`, `D` extending the precausalities **[r]**.
 - § 2: `StaticDomainCauchy.lean` (the static lemma and its ũAdS₃ transport) and `AdSSlice.lean`
   compiled, then the assembly.
 - § 3: `PushUpRegular.lean` compiled.
+
+## N22 (2026-12-04) — after `CauchyImageClosed`, `PushUpRegular` and `StaticDomainCauchy`: the space-like slice of ũAdS₃ checked against the coordinates of `kCircleHomeo`; the Cauchy surface of an open restriction factored out of the slab; a κ = −1 Cauchy embedding needs two nested domains, because ũAdS₃ is not globally hyperbolic
+
+*The planner's entry, for roadmap targets T-bbs-ads-slice-spacelike (made ready),
+T-bbs-s6-restrict-cauchy (new, ready), T-bbs-ads-cauchy-record (re-checked, still planned) and
+T-bbs-ads-cauchy-embedding (new, planned). **[l]** is a verbatim quote of a strict declaration or
+docstring of lean-gx at the hub's `HEAD` (dec6f365), or of lean-causal at the pin of lean-gx
+(`51cbb004`), with its file. **[r]** is the planner's reasoning, checked against the declarations it
+names but not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1.** The `C¹` step of N21 § 2 holds in the coordinates the library actually uses. The
+  differential of `y ↦ π(0, y)` has `kMetric (−1)`-norm `|v|² − ⟨y, v⟩²/(1+|y|²)`, as N21 guessed.
+  Acausality and edgelessness reduce to two strict lemmas on the angle **[r]**.
+- **§ 2.** The slab proof of `IsCauchySurfaceFor` uses nothing specific to the slab beyond its
+  inputs. It factors into a lemma for every κ, plus a transport of `IsCauchySurfaceOn` to the opens
+  of a restriction. lean-causal has that transport at the pin, in the `IsEMorphismOn` form **[r]**.
+- **§ 3.** The instances of `isCauchySurfaceFor_image_of_isParticleStructure` and
+  `bordgh_of_sing_eq_empty` that T-bbs-ads-cauchy-record was to give need a globally hyperbolic
+  *target*. ũAdS₃ is not one, so the target must itself be a domain. Two nested static domains
+  provide it **[r]**.
+
+### 1. The space-like slice
+
+**[l]** `lean-gx/GX/BBS/AdSCover.lean`, `kCircleHomeo`, its `toFun`:
+« `toFun c := ⟨(adsRad c.2 * (c.1 : ℂ).re, (adsRad c.2 * (c.1 : ℂ).im, c.2)), by` ».
+
+**[l]** `lean-gx/GX/BBS/KappaModel.lean`: « `def kMetric (κ : ℝ) (v : KAmb d) : ℝ := v.1 ^ 2 / κ + Causal.Flat.minkQ v.2` ».
+
+**[l]** `lean-gx/GX/BBS/Achronal.lean`, docstring of `IsNontrivialOn`: « **A non-trivial curve** on
+`[0, 1]`: not constant there. »
+
+**[r]**
+- *Coordinates.* At `θ = 0` the point is `(r, 0, y)`, `r = adsRad y = √(1+|y|²)`. Its differential
+  in `y` is `v ↦ (⟨y, v⟩/r, 0, v)`. At `κ = −1`, `kMetric` gives `−⟨y, v⟩²/r² + |v|²`, which is
+  `> 0` for `v ≠ 0` (Cauchy–Schwarz, `|y| < r`).
+  - `kGroup` preserves `kMetric` on vectors `kPolar`-orthogonal to the base point
+    (`KappaModel.lean` l.264–268). The differential is such a vector, being tangent to the quadric.
+  - A chart of the maximal atlas is locally `g • π` (`maximalAtlas_adsCover`). So `f := g • (π ∘ mk 0)`
+    on a small ball serves `IsSpacelikeC1` in every chart.
+- *Acausal.* Take a causal curve of record with `θ = 0` at both ends. `monotoneOn_angle_sub_adsSphDist`
+  (`AdSCoverFutures.lean` l.351), based at `γ s` on `[s, 1]`, gives `θ_s ≤ 0`. Based at `γ 0` on
+  `[0, s]`, it gives `d(Y_{γ 0}, Y_{γ s}) ≤ θ_s`. So `θ_s = 0`, `d = 0` and `γ s = γ 0`. The curve
+  is not `IsNontrivialOn`.
+- *Edgeless.* A curve from `pastFor` to `futFor` of `x` (time-like curves) has `θ < 0` at its start
+  and `θ > 0` at its end (`angle_lt_of_isCausalCurve_klt`, through `adsCoverStructure_isCurve_iff`).
+  The intermediate value theorem then gives a crossing of the slice.
+
+### 2. The Cauchy surface of an open restriction
+
+**[l]** `lean-causal/Causal/CauchyExtension.lean` (pin `51cbb00`), docstring of
+`IsEMorphismOn.isCauchySurfaceOn_image_iff`: « **Cauchy surfaces are transported** along a morphism
+injective on `W`: `S ⊆ V` is a Cauchy surface of `V` iff `φ(S)` is a Cauchy surface of `φ(V)`. »
+
+**[r]** `slabStructure_isCauchySurfaceFor_slice` (`RestrictOpen.lean` l.374–429) has five steps:
+- the space-like surface, through `IsIso.isSpacelikeSurface_image`;
+- FutPast's acausality, through `IsIso.isAchronalFor_image`;
+- the relational clauses, through `isAcausal_precausality` / `isAchronal_precausality` and `sing = ∅`;
+- the Causality clause, through `toPrecausality_restrict_toSubtype`;
+- the Cauchy clause, through `IsEMorphism.isCauchySurface_iff` of the inclusion.
+
+Each step is stated for an arbitrary κ, `A`, `C` and `U`. The slab enters only through its inputs.
+The general lemma therefore carries `A.sing = ∅`, `IsLocTrans κ (KLe κ)`, `IsLocTrans κ (KLt κ)`,
+`A.IsSpacelikeSurface S`, `A.IsAcausal S` and `C.IsCauchySurfaceOn U S`.
+
+The transport to an open `W` of `U` is the quoted lemma at `V := W`, applied to the same
+`IsEMorphism`. It is the form of the hub's `isCauchySurfaceOn_iff_restrict_toSubtype`
+(`Causal/ErsEtaleMghd.lean`), which is not at the pin.
+
+### 3. A κ = −1 Cauchy embedding
+
+**[l]** `lean-gx/GX/BBS/PushUpRegular.lean`, SCOPE (c): « No Lean instance yet satisfies every
+hypothesis of `IsCauchyEmbeddingFor.bordgh_of_sing_eq_empty` at κ = −1: `ũAdS₃` is not globally
+hyperbolic, so it carries no Cauchy embedding, and only the new hypothesis `B.sing = ∅` is
+instantiated (`adsCoverStructure`). »
+
+**[l]** `lean-gx/GX/Lorentz/StaticDomainCauchy.lean`:
+« `adsCoverCausality.IsCauchySurfaceOn adsStaticDomain {z | z.angle = 0}` ».
+
+**[r]**
+- *Target.* The record structure on `U = adsStaticDomain` (T-bbs-ads-cauchy-record).
+- *Source.* Its restriction to `W = val ⁻¹' V`, with `V = {|θ| < min 1 (π/2 − d(Y, pole))}`.
+- *The embedding.* `i = Subtype.val : W → U`, an isometric embedding by
+  `isIsometricEmbedding_restrictOpens`.
+- *The function.* `f = min 1 (π/2 − d)` is 1-Lipschitz and positive exactly where `π/2 − d` is.
+  Its superlevel sets are closed balls of radius `< π/2` for `c ≤ 1`, and empty for `c > 1`, so
+  they are complete.
+  - The ũAdS₃ transport in `StaticDomainCauchy` uses `f` only through
+    `isCauchySurfaceOn_staticDomain_self`, so it generalises to this `f` as stated.
+  - § 2's transport then moves the result into the subtype `U`.
+- *Not onto.* `mk (5/4)` of the pole is in `U` (since `5/4 < π/2`) and not in `V`.
+- *Open point.* The causality of `(adsCoverCausality.restrict U).toSubtype` is needed by
+  `bordgh_of_sing_eq_empty` and `causallyConvexIn_range`, from `adsParticleCausality_adsCover_isCausal`.
+  The closer settles it first.
+
+### 4. What would settle this entry
+
+- § 1: `AdSSlice.lean` compiled. If the `C¹` clause fails, look first at the `fderiv` of
+  `π ∘ mk 0` against `kCircleHomeo`'s `adsRad`.
+- § 2: `RestrictCauchy.lean` compiled, with the slab re-derived from it.
+- § 3: `AdSCauchyRecord.lean`, then `AdSCauchyEmbedding.lean`, compiled with the four instances.

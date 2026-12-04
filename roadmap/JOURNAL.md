@@ -1810,3 +1810,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 261b4c64 d4387236 4a5d5f3d c3cd97e2 (ledgers)
 - wall time: 12:10–13:05; agents in parallel: 3
 - next: T-bbs-ads-slice-spacelike (planned, fully specified) and T-bbs-ads-cauchy-record (the first κ = −1 Cauchy surface of record and the instances of coincide, image-cauchy, bordgh_of_sing_eq_empty) need the planner to be made ready; T-bbs-s6-pushup at line points
+
+## 2026-12-04 13:15 · plan (BBS, fifteenth)
+- planner: ready T-bbs-ads-slice-spacelike (the slice θ = 0 of ũAdS₃ space-like and acausal), new ready T-bbs-s6-restrict-cauchy (the slab proof factorised: a Cauchy surface of an open set of a regular structure is one of record of the restriction, every κ); T-bbs-ads-cauchy-record refined (on restrict-cauchy); new planned T-bbs-ads-cauchy-embedding (the first κ = −1 Cauchy embedding not onto, nested static domains; κ = −1 instances of image-cauchy, bordgh, causalconvex, coincide); NOTES N22
+- not ready: T-bbs-ctc-vertex (no trapping clause at ray points), T-bbs-s6-pushup at line points and T-bbs-s6-line-time (open as before); only two slots filled
+- no delegated ruling needed; curation: an image-cauchy note re-pointed
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-ads-slice-spacelike, T-bbs-s6-restrict-cauchy
