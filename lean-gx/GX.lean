@@ -202,6 +202,8 @@ import GX.Lorentz.LineAtlasBridge
 import GX.BBS.ParticleComponents
 import GX.Topology.ComponentCount
 import GX.Lorentz.LineInextensible
+import GX.Lorentz.GerochLines
+import GX.Lorentz.CauchyComponents
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

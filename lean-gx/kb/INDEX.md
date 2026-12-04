@@ -617,3 +617,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0612](entries/0612-a-discrete-subspace-of-a-second-countabl.md) | pattern | A discrete subspace of a second countable subspace S is countable via separableSpace_iff_c |
 | [0613](entries/0613-to-identify-a-component-of-a-union-of-pa.md) | pattern | To identify a component of a union of parallel lines indexed by ℤ, push the component forw |
 | [0614](entries/0614-an-uncountable-discrete-space-for-a-nece.md) | pattern | An uncountable discrete space for a necessity witness is a one-line type synonym `def Disc |
+| [0615](entries/0615-geroch-for-particle-structures-at-kappa.md) | pattern | Geroch for particle structures at kappa = -1 is GX.SingularChartStructure.IsParticleStruct |
+| [0616](entries/0616-every-static-domain-adsstaticdomainof-f.md) | pattern | Every static domain adsStaticDomainOf f with f > 0 is preconnected (GX.isPreconnected_adsS |
+| [0617](entries/0617-a-non-empty-second-countable-clopen-k-of.md) | pattern | A non-empty, second countable clopen K of a T1 space meets every Cauchy surface of every C |
+| [0618](entries/0618-to-count-the-components-of-m-index-them.md) | pattern | To count the components of M, index them by ConnectedComponents M with K q = coe preimage  |
+| [0619](entries/0619-an-empty-space-is-second-countable-by-to.md) | pattern | An empty space is second countable by (TopologicalSpace.isTopologicalBasis_empty.2 hE).sec |
+| [0620](entries/0620-a-subset-of-the-range-of-an-open-embeddi.md) | pattern | A subset of the range of an open embedding of a second countable space is second countable |

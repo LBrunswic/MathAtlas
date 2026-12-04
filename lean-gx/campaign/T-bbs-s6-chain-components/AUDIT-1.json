@@ -1,0 +1,34 @@
+{
+  "target": "T-bbs-s6-chain-components",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "decls_checked": [
+    {"decl": "GX.inter_nonempty_of_isCauchySurface_of_isClosed", "faithful": true, "notes": "Honest: K is an Opens with IsClosed (clopen), [SecondCountableTopology K] and K non-empty; the proof applies isCauchySurface_restrict_toSubtype_of_isClosed (ParticleComponents l.241, any Causality) then lean-causal's cover_of_t1_secondCountable on the subtype K (T1 inherited, second countability is the carried instance), whose J+/J- witness lies in Subtype.val preimage of S. Every hypothesis is used: clopen for the restriction, second countable for cover_of_t1_secondCountable, non-empty for the base point."},
+    {"decl": "GX.secondCountableTopology_of_components_of_isCauchySurface", "faithful": true, "notes": "Any Causal.Causality, lean-causal's IsCauchySurface (= IsCauchySurfaceOn top), [T1Space M] [LocallyConnectedSpace M] [SecondCountableTopology S], every connectedComponent second countable. Local connectedness gives the open (hence clopen) components; S second countable is used by ComponentCount.countable_of_pairwise_disjoint. N34 asks T2; T1 is a disclosed weakening (Lean >= target)."},
+    {"decl": "GX.secondCountableTopology_iff_components_of_isCauchySurface", "faithful": true, "notes": "Genuine iff; converse is the subspace instance."},
+    {"decl": "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_of_components_of_isCauchySurface", "faithful": true, "notes": "(ii): T1 instead of T2 (weakened, disclosed); local connectedness from hA.locallyConnectedSpace; Causality is adsParticleCausality A hA as the target asks."},
+    {"decl": "GX.SingularChartStructure.ExtensionFor.secondCountableTopology_chainSurface", "faithful": true, "notes": "(iii) holds for any chain and any alpha0 in c, any class P contained in extensionTargets; no causality used."},
+    {"decl": "GX.SingularChartStructure.ExtensionFor.isEmpty_chainUnion", "faithful": true, "notes": "Empty chain gives an empty union, via exists_iota."},
+    {"decl": "GX.SingularChartStructure.ExtensionFor.chainUnion_secondCountable_iff_components", "faithful": true, "notes": "Genuine iff for a chain of causal members; the empty union is handled separately; the non-empty case applies (i) at the surface of chainCausality_isCauchySurface."},
+    {"decl": "GX.SingularChartStructure.ExtensionFor.countableCofinality_iff_components", "faithful": true, "notes": "Genuine iff, rewritten through countableCofinality_iff_secondCountable; for every causal class P contained in extensionTargets (a generalisation of causalExtensionTargets)."},
+    {"decl": "GX.SingularChartStructure.exists_maximal_cauchyEmbedding_causal_of_components", "faithful": true, "notes": "Assumes only hM : causalExtensionTargets M A C and hS : A.IsCauchySurfaceFor C S (exactly the hypotheses of exists_maximal_cauchyEmbedding_causal_of_secondCountable and of the upstream theorem) plus h: every component of every chain union of ExtensionFor causalExtensionTargets A C S is second countable. Conclusion identical to the upstream one. bbsprop:extension1 stays partial and unmarked, correctly."}
+  ],
+  "marks": "The module docstring bolds declaration names but carries no label mark; no ledger label is claimed. Correct for a research target.",
+  "instances": {
+    "timelikeLine_secondCountable_of_components": "genuine: lean-causal's timelikeLine on R, S = {0}, all hypotheses of (i) proved and the conclusion derived through (i).",
+    "diagCausality_bool_secondCountable_of_components": "genuine: two components {true}, {false}, S = univ; exercises the countable-cover step with more than one component.",
+    "adsStepChain_components": "circular by construction (components second countable because the union already is, adsStepChain_secondCountable). Acceptable as a non-vacuity witness of the per-chain hypothesis form of chainUnion_secondCountable_iff_components and of (iii), which it instantiates on a real chain of causal extensions. It is not a witness of the hypothesis h of exists_maximal_cauchyEmbedding_causal_of_components, which quantifies over every chain of a given (A, C, S); by countableCofinality_iff_components that hypothesis is equivalent to CountableCofinality causalExtensionTargets A C S, so it is exactly as satisfiable as the open Geroch step and is not vacuous in form, but no (A, C, S) for which it holds is exhibited."
+  },
+  "build": {"ok": true, "sorry": 0, "axioms": "standard",
+    "notes": "lake env lean -DwarningAsError=true on CauchyComponents.lean: exit 0, no output; no set_option in the file. lake build GXScaffold.Lorentz.CauchyComponents GXScaffold.Lorentz.GerochLines: success (source had been touched after the closer's olean; rebuilt). lake env lean scaffold/GXScaffold.lean: exit 0. #print axioms on all twelve REPORT decls: [propext, Classical.choice, Quot.sound]. Probe written under the campaign directory and deleted."},
+  "gates": {
+    "causal_import_gate": "ok (DEC-33)",
+    "name_clash": "none: both modules elaborate in one environment; GerochLines' GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_of_isCauchySurface ([T2Space] [ConnectedSpace]) and this file's ..._of_components_of_isCauchySurface ([T1Space], component hypothesis) coexist. grep -w of every new name over GX/ and scaffold/ finds only this file.",
+    "not_names": "no declaration named not_..."
+  },
+  "scope": "git status: lean-gx/scaffold/GXScaffold.lean (adds the CauchyComponents import, plus the GerochLines import owned by the concurrent closer), lean-gx/scaffold/GXScaffold/Lorentz/ (CauchyComponents.lean, and GerochLines.lean of the concurrent closer), lean-gx/campaign/. The remaining entries (roadmap/roadmap.toml, papers/*/certificate restatement files) belong to other loops and are not this closer's. Nothing outside the dispatch attributable to this closer.",
+  "findings": [
+    {"severity": "minor", "where": "scaffold/GXScaffold/Lorentz/CauchyComponents.lean:65-66 and REPORT.json instances", "what": "SCOPE discloses that adsStepChain's union is already second countable, but neither SCOPE nor the REPORT says plainly that the hypothesis h of exists_maximal_cauchyEmbedding_causal_of_components (every component of every chain union, for a fixed A, C, S) has no instance: adsStepChain witnesses it for one chain only, and the hypothesis is equivalent to CountableCofinality causalExtensionTargets A C S (countableCofinality_iff_components).", "fix": "Add one SCOPE line: the hypothesis of (iv) is equivalent to CountableCofinality and is instantiated only chain by chain (adsStepChain), not for any (A, C, S); its discharge is T-bbs-s6-countable-cofinality."}
+  ]
+}

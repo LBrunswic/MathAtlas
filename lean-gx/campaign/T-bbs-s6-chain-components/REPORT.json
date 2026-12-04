@@ -1,0 +1,47 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-chain-components",
+  "files": ["scaffold/GXScaffold/Lorentz/CauchyComponents.lean"],
+  "edited": ["scaffold/GXScaffold.lean (one import line, GXScaffold.Lorentz.CauchyComponents)"],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.inter_nonempty_of_isCauchySurface_of_isClosed",
+    "GX.secondCountableTopology_of_components_of_isCauchySurface",
+    "GX.secondCountableTopology_iff_components_of_isCauchySurface",
+    "GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_of_components_of_isCauchySurface",
+    "GX.SingularChartStructure.ExtensionFor.secondCountableTopology_chainSurface",
+    "GX.SingularChartStructure.ExtensionFor.isEmpty_chainUnion",
+    "GX.SingularChartStructure.ExtensionFor.chainUnion_secondCountable_iff_components",
+    "GX.SingularChartStructure.ExtensionFor.countableCofinality_iff_components",
+    "GX.SingularChartStructure.exists_maximal_cauchyEmbedding_causal_of_components",
+    "GX.timelikeLine_secondCountable_of_components",
+    "GX.diagCausality_bool_secondCountable_of_components",
+    "GX.adsStepChain_components"
+  ],
+  "claims": [
+    {"item": "(i) model-free", "status": "closed", "decls": ["GX.secondCountableTopology_of_components_of_isCauchySurface", "GX.secondCountableTopology_iff_components_of_isCauchySurface"], "hypotheses": [{"note": "N34 asks T2Space M; T1Space M suffices (only cover_of_t1_secondCountable uses it, on a component): weakened"}, {"note": "LocallyConnectedSpace M, IsCauchySurface S, SecondCountableTopology S, every component second countable: carried; the iff adds the free converse"}]},
+    {"item": "(ii) kappa = -1", "status": "closed", "decls": ["GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_of_components_of_isCauchySurface"], "hypotheses": [{"note": "T1Space M instead of T2Space M (weakened); local connectedness from IsParticleStructure.locallyConnectedSpace"}]},
+    {"item": "(iii) the chain union's Cauchy surface is second countable; the empty chain's union is empty", "status": "closed", "decls": ["GX.SingularChartStructure.ExtensionFor.secondCountableTopology_chainSurface", "GX.SingularChartStructure.ExtensionFor.isEmpty_chainUnion"], "hypotheses": [{"note": "every class P contained in extensionTargets; no causality used"}]},
+    {"item": "(iv) CountableCofinality and bbsprop:extension1 for DEC-279's class under 'every component of every chain union is second countable'", "status": "closed", "decls": ["GX.SingularChartStructure.ExtensionFor.chainUnion_secondCountable_iff_components", "GX.SingularChartStructure.ExtensionFor.countableCofinality_iff_components", "GX.SingularChartStructure.exists_maximal_cauchyEmbedding_causal_of_components"], "hypotheses": [{"note": "CountableCofinality stated as an iff for every class P contained in extensionTargets whose members are causal (weakened from causalExtensionTargets); the maximal-extension theorem is for causalExtensionTargets, as exists_maximal_cauchyEmbedding_causal_of_secondCountable"}]}
+  ],
+  "bbsprop_extension1": "stays partial and unmarked: reduced to 'every component of every chain union is second countable' (the Geroch step, T-bbs-s6-countable-cofinality)",
+  "instances": [
+    "GX.timelikeLine_secondCountable_of_components: lean-causal's timelikeLine on R, Cauchy surface {0}; all hypotheses of (i) and its conclusion",
+    "GX.diagCausality_bool_secondCountable_of_components: GX.diagCausality on Bool, Cauchy surface univ, components {true} and {false} (two components); hypotheses and conclusion of (i)",
+    "GX.adsStepChain_components: on adsStepChain, the union's Cauchy surface is second countable (iii), every component of the union is second countable (the hypothesis of (iv)), and the union's second countability re-derived through chainUnion_secondCountable_iff_components"
+  ],
+  "findings": [],
+  "questions": [],
+  "extra_decls": ["GX.inter_nonempty_of_isCauchySurface_of_isClosed"],
+  "kb_proposals": [
+    "A non-empty, second countable clopen K of a T1 space meets every Cauchy surface of every Causality: restrict through isCauchySurface_restrict_toSubtype_of_isClosed, then cover_of_t1_secondCountable gives a point of J+ or J- of the surface, whose witness lies in the surface (GX.inter_nonempty_of_isCauchySurface_of_isClosed).",
+    "To count the components of M, index them by ConnectedComponents M with K q = coe preimage of {q}; connectedComponents_preimage_singleton and ConnectedComponents.surjective_coe turn each into connectedComponent x, and TopologicalSpace.secondCountableTopology_of_countable_cover (namespaced at this pin) concludes.",
+    "An empty space is second countable by (TopologicalSpace.isTopologicalBasis_empty.2 hE).secondCountableTopology countable_empty; the union of the empty chain is empty by FamilyGlueData.exists_ι.",
+    "A subset of the range of an open embedding of a second countable space is second countable: IsEmbedding.toHomeomorph.symm.secondCountableTopology on the range, then (IsEmbedding.inclusion hsub).isInducing.secondCountableTopology."
+  ],
+  "notes": "0 sorry, standard axioms only; passes lake env lean -DwarningAsError=true; built with lake build GXScaffold.Lorentz.CauchyComponents (no GX or mathlib rebuild); elaborates after import GX and with the whole scaffold root (scaffold/GXScaffold.lean, which also imports GerochLines); causal_import_gate ok. Imports the strict GX.BBS.ExtensionChain, GX.BBS.ParticleComponents, GX.Topology.ComponentCount and Causal.CauchySeparation, Causal.Geroch directly (DEC-33: allowed under scaffold/GXScaffold/Lorentz; on graduation to GX/Lorentz still allowed). Names chosen to avoid GerochLines.lean's GX.SingularChartStructure.IsParticleStructure.secondCountableTopology_of_isCauchySurface / _iff_of_isCauchySurface (the planned (ii) name clashed): mine carry '_of_components_'. The roadmap title places the file under GX/Lorentz; the dispatch placed it in the scaffold, which is what was done. The adsStepChain instance of (iv) is circular by construction (its components are second countable because its union is, adsStepChain_secondCountable); a chain whose union is not already known second countable is not exhibited."
+}
