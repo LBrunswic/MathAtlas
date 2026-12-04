@@ -1,0 +1,67 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ads-static-domain-causal",
+  "files": ["scaffold/GXScaffold/Lorentz/StaticDomainCausal.lean"],
+  "root_import_added": "scaffold/GXScaffold.lean: import GXScaffold.Lorentz.StaticDomainCausal (line 13)",
+  "builds": true,
+  "build_command": "taskset -c 0-11 lake build GXScaffold.Lorentz.StaticDomainCausal (also lake env lean -DwarningAsError=true on the file, after `import GX`, and on scaffold/GXScaffold.lean: all clean)",
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "causal_import_gate": "ok (DEC-33)",
+  "labels": [],
+  "decls": [
+    "GX.StaticDomainCausal.staticDomain_causallyConvexIn",
+    "GX.StaticDomainCausal.staticDomain_diamond_subset",
+    "GX.StaticDomainCausal.isClosed_diamond_staticDomain",
+    "GX.StaticDomainCausal.globallyHyperbolicOn_staticDomain",
+    "GX.StaticDomainCausal.staticDomain_causalInputs",
+    "GX.StaticDomainCausal.adsStaticDomainOf_causalInputs",
+    "GX.StaticDomainCausal.adsStaticDomain_causalInputs",
+    "GX.StaticDomainCausal.sphHemiCone_staticDomain_causalInputs",
+    "GX.StaticDomainCausal.sphHemiCone_pi_staticDomain_causalInputs"
+  ],
+  "status": "closed",
+  "statement_vs_note": [
+    {"note": "X metric Causal.GeodesicSpace", "here": "carried"},
+    {"note": "f, g 1-Lipschitz", "here": "carried (LipschitzWith 1)"},
+    {"note": "0 < f <-> 0 < g", "here": "weakened: dropped. Causal convexity and the diamond bound use only the two Lipschitz estimates f(x_z) - t_z >= f(x_q) - t_q and g(x_z) + t_z >= g(x_p) + t_p, with no case split on the sign of t_z."},
+    {"note": "{f >= c}, {g >= c} compact for c > 0", "here": "carried, and used only for GloballyHyperbolicOn"},
+    {"note": "W causally convex", "here": "CausallyConvexIn W top, no compactness hypothesis"},
+    {"note": "diamonds closed and in [t_p, t_q] x ({f >= c} u {g >= c})", "here": "isClosed_diamond_staticDomain, staticDomain_diamond_subset"},
+    {"note": "GloballyHyperbolicOn W; the subtype GloballyHyperbolic, Tarentin, PushUp", "here": "globallyHyperbolicOn_staticDomain, staticDomain_causalInputs; Tarentin and PushUp hold for the subtype of every open W of a static spacetime (staticCausality_tarentin_toSubtype, staticCausality_pushUp_toSubtype), with no hypothesis on W"},
+    {"note": "instance (i) uAdS3 adsStaticDomain via isCausalIso_adsStaticHomeo", "here": "adsStaticDomain_causalInputs, from adsStaticDomainOf_causalInputs (every 1-Lipschitz f on AdSHemi 2 with compact superlevel sets) and adsStaticDomainOf_pole"},
+    {"note": "instance (ii) static domain of R x H_alpha over pi/2 - d(apex, .)", "here": "sphHemiCone_staticDomain_causalInputs (every alpha > 0), concrete alpha = pi in sphHemiCone_pi_staticDomain_causalInputs"}
+  ],
+  "findings": [
+    "N38 § 1 lists `0 < f <-> 0 < g` among the hypotheses of the static-domain statement and splits causal convexity on the sign of t_z. Neither the hypothesis nor the case split is needed: for z in J(p, q) the two Lipschitz estimates give f(x_z) - t_z >= f(x_q) - t_q > 0 and g(x_z) + t_z >= g(x_p) + t_p > 0 directly. The hypothesis is dropped here (generalisation). It remains needed only in GX.isCauchySurfaceOn_staticDomain (StaticDomainCauchy SCOPE (b)), not for (K).",
+    "The planner's sentence « Tarentin and push-up are local, and hold on every open subset of a static spacetime » is proved as stated: GX.StaticDomainCausal.staticCausality_tarentinOn (the unfolded TarentinOn W, every open W, every metric geodesic X) and staticCausality_pushUp_toSubtype.",
+    "StaticDomainCauchy's AdSHemi.isComplete_superlevel_pole proves compactness and exports completeness only; GX.AdSHemi.isCompact_superlevel_pole re-exports the compactness (same proof, last line changed). Likewise GX.SphHemiCone.isCompact_superlevel_timeBound beside isComplete_superlevel_timeBound."
+  ],
+  "questions": [],
+  "instances": [
+    "Compact superlevel sets (the one new hypothesis of globallyHyperbolicOn_staticDomain / staticDomain_causalInputs / adsStaticDomainOf_causalInputs): `fun _ hc => GX.AdSHemi.isCompact_superlevel_pole hc` (f = pi/2 - d(., of 0) on AdSHemi 2, not a proper space) and `fun _ hc => GX.SphHemiCone.isCompact_superlevel_timeBound hc` (f = pi/2 - rad on H_alpha).",
+    "The unfolded TarentinOn hypothesis of tarentin_restrict_toSubtype: `GX.StaticDomainCausal.staticCausality_tarentinOn W` for every open W of ℝ × X.",
+    "The hypotheses of globallyHyperbolicOn_of_causallyConvexIn (causal, causally arc-connected, W causally convex, diamonds between points of W compact): discharged for the static domain in globallyHyperbolicOn_staticDomain by Causal.staticCausality.isCausal, Causal.staticCausality.causallyArcConnected, staticDomain_causallyConvexIn and staticDomain_diamond_subset.",
+    "Non-emptiness of the instances: GX.SphHemiCone.apex_mem_staticDomain ((0, apex) lies in H_alpha's static domain); for uAdS3 the strict GX.mk_five_fourths_mem_sdiff (AdSStaticDomains) exhibits a point of adsStaticDomain."
+  ],
+  "extra_decls": [
+    "GX.StaticDomainCausal.restrict_toSubtype_le_top_iff",
+    "GX.StaticDomainCausal.restrict_toSubtype_diamond_top",
+    "GX.StaticDomainCausal.tarentin_restrict_toSubtype",
+    "GX.StaticDomainCausal.pushUp_restrict_toSubtype",
+    "GX.StaticDomainCausal.globallyHyperbolicOn_of_causallyConvexIn",
+    "GX.StaticDomainCausal.tarentinOn_of_isCausalIso",
+    "GX.StaticDomainCausal.staticCausality_tarentinOn",
+    "GX.StaticDomainCausal.staticCausality_tarentin_toSubtype",
+    "GX.StaticDomainCausal.staticCausality_pushUp_toSubtype",
+    "GX.StaticDomainCausal.le_add_dist_of_lipschitzWith",
+    "GX.AdSHemi.isCompact_superlevel_pole",
+    "GX.SphHemiCone.isCompact_superlevel_timeBound"
+  ],
+  "kb_proposals": [
+    "The subtype (C.restrict W).toSubtype inherits Tarentin from the unfolded TarentinOn W and push-up from C.PushUpOn W for any Causality (GX.StaticDomainCausal.tarentin_restrict_toSubtype, pushUp_restrict_toSubtype); lean-causal's TarentinOn lives in Causal/ErsUniqueness.lean, which is not built at lean-gx's pin, so state it unfolded rather than importing it.",
+    "Global hyperbolicity of a causally convex open set needs only the diamonds between its own points to be compact (GX.StaticDomainCausal.globallyHyperbolicOn_of_causallyConvexIn), unlike GX.E0AbsMax.globallyHyperbolicOn_of_causallyConvexIn which asks the whole spacetime to be globally hyperbolic; this is what removes ProperSpace for static domains.",
+    "A static domain {-g < t < f} with f, g 1-Lipschitz is causally convex without the positivity clause 0 < f <-> 0 < g; that clause is only for the Cauchy-surface lemma."
+  ],
+  "notes": "Imports strict modules only: GX.Lorentz.AdSStaticDomains, GX.Lorentz.SphericalCone, GX.BTZ.AbsMax (for E0AbsMax.diamond_eq_of_subset and diamond_eq_empty_of_notMem). No linter option set. Helpers live in namespace GX.StaticDomainCausal; the two compactness lemmas in GX.AdSHemi and GX.SphHemiCone (names checked against GX and the scaffold root). The roadmap's title names the new file lean-gx/GX/Lorentz/StaticDomainCausal.lean; per dispatch it is written in the scaffold at scaffold/GXScaffold/Lorentz/StaticDomainCausal.lean, ready to graduate (passes -DwarningAsError=true)."
+}
