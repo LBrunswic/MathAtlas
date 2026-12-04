@@ -1,0 +1,30 @@
+{
+  "target": "T-bbs-s6-line-chronal",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [],
+  "decls_checked": [
+    {"decl": "GX.klt_cos_sin_iff", "faithful": true, "notes": "Honest iff against the library's KLt (-1) (FutPast.lean l.119: -1 < kPolar, kMetric of the tangent part < 0, 0 < kTime). Hypotheses 0 < e.1 and minkQ e = -1 are exactly 'future unit time-like'. Polar term cos d, tangent part sin d (-sin a, cos a e), metric -sin^2 d, kTime (kappa <= 0 branch) sin d * e.1: all checked by hand against kPolar/kMetric/kTime (KappaModel.lean l.122-141). The converse direction is not vacuous: KLt fails when sin (b - a) <= 0 (probed at a = 0, b = -1)."},
+    {"decl": "GX.klt_cos_sin", "faithful": true, "notes": "Exactly the target's (i): 0 < b - a < pi."},
+    {"decl": "GX.GammaLinkCircle.DevData.isCurve_singLine", "faithful": true, "notes": "Gives the library's Delta.IsCurve (-1) (KLt (-1)) (FutPast.lean l.441). Every point is singular (kSuspStructure_sing_eq), so RegClause is discharged vacuously and the only developed value is lineVal (IsDevVal's first disjunct needs a regular point). Locality is right: parWin t eps = Ioo (t - eps) (t + eps) cap Icc 0 1 with eps = pi / (2 (b - a)), so 0 < (b - a)(t2 - t1) < pi and sin is positive. Dropping 'b - a < pi' is a sound generalisation (Lean >= target): the clause is local, and theta o s = id already confines [a, b] to ]-pi, pi[ (lineTheta_mem_Ioo). Only a < b is assumed, equal to the target's 0 < b - a."},
+    {"decl": "GX.SingularChartStructure.isCurve_singLine", "faithful": true, "notes": "Library isCurve_of_model with isKInvariant_klt; yields A.IsCurve (KLt (-1)) in M."},
+    {"decl": "GX.SingularChartStructure.chronalCurveOn_singLine / chronalCurveOn_top_singLine", "faithful": true, "notes": "Conclusion is lean-causal's ChronalCurveOn (Curves.lean l.234, CurveOn C.lt) of A.adsTimelikeCausality hA (TimelikeCausality.lean l.841), over [a, b], for every open W containing the segment; W = top is the target's form. Route IsCurve.curveOn_lt then Causal.CurveOn.comp_affine (k = 1/(b - a)), in place of comp_strictMonoOn; disclosed in the REPORT."},
+    {"decl": "GX.SingularChartStructure.lt_singLine", "faithful": true, "notes": "lt W of the ends via TransGen.single of a CurveJoin of the library's curve relation."},
+    {"decl": "GX.SingularChartStructure.particle_chronalCurveOn_singLine / particle_lt_singLine", "faithful": true, "notes": "adsParticleCausality (ParticleStructure.lean l.265) is adsTimelikeCausality hA.hasTimelikeLines by definition; statements typed against adsParticleCausality."},
+    {"decl": "GX.exists_singLine_chronal", "faithful": true, "notes": "Non-vacuous instance: time-like L from exists_timelike_line_futpast, A the model kSuspStructure (-1) with HasTimelikeLines built from the identity reading, phi = refl, s u = 2 tan (eps_p u / 2) / sqrt(-Q p) on [-1, 1]. Probed independently: singLine L (s 0) lies in Susp.O (the vertex), the ends are distinct and related by lt top."}
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/LineChronal.lean: exit 0, no output; no set_option in the file. lake build GXScaffold.BBS.LineChronal: ok. lake build GXScaffold and lake env lean scaffold/GXScaffold.lean: ok (only the pre-existing tagged sorrys of CauchySpear, SingularCausalityOpen, InteractionClauseOpen), so no name clash with the scaffold root; a probe importing GX together with the module elaborated, so no clash with strict GX. The only 'sorry' token in the file is the docstring's '0 sorry'. #print axioms on all ten REPORT declarations: [propext, Classical.choice, Quot.sound]. Probe written under the campaign directory and deleted."
+  },
+  "gates": {
+    "dec33_causal_import_gate": "ok (scripts/causal_import_gate.py)",
+    "imports": "GX.BBS.LineProperTime, GX.BBS.ParticleStructure only (strict, no direct Causal.* import)",
+    "not_names": "none; the only helper is private affine_mem_Icc_of_lt"
+  },
+  "scope": "Closer's footprint: new scaffold/GXScaffold/BBS/LineChronal.lean, one import line in scaffold/GXScaffold.lean, REPORT.json in the campaign directory. The other dirty paths (LineAtlas, Lorentz bridge, ParticleComponents, their import lines, restatements files dated 2026-11-25, the roadmap status flips) belong to concurrent closers or the loop.",
+  "docstring_contract": "Hypothesis checklist and SCOPE present and true; no ledger label, nothing marked, which is correct for a research target.",
+  "findings": []
+}

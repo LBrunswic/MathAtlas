@@ -1,0 +1,54 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-line-chronal",
+  "files": ["scaffold/GXScaffold/BBS/LineChronal.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.klt_cos_sin_iff",
+    "GX.klt_cos_sin",
+    "GX.GammaLinkCircle.DevData.isCurve_singLine",
+    "GX.SingularChartStructure.isCurve_singLine",
+    "GX.SingularChartStructure.chronalCurveOn_singLine",
+    "GX.SingularChartStructure.chronalCurveOn_top_singLine",
+    "GX.SingularChartStructure.lt_singLine",
+    "GX.SingularChartStructure.particle_chronalCurveOn_singLine",
+    "GX.SingularChartStructure.particle_lt_singLine",
+    "GX.exists_singLine_chronal"
+  ],
+  "claims": [
+    {
+      "claim": "(i) KLt (-1) (cos a, sin a e) (cos b, sin b e) for e future unit time-like and 0 < b - a < pi",
+      "status": "closed",
+      "decls": ["GX.klt_cos_sin", "GX.klt_cos_sin_iff"],
+      "note": "Strengthened to an iff for every a, b: KLt holds iff 0 < sin (b - a). The polar term is cos (b - a); the tangent part is sin (b - a) (-sin a, cos a e), with metric -sin^2 (b - a) and time sin (b - a) e_0."
+    },
+    {
+      "claim": "(ii) in e(E(L)), Q(p) < 0, s continuous on [a, b] with lineTheta p (s u) = u there: t -> singLine L (s (a + (b - a) t)) is Delta.IsCurve (-1) (KLt (-1))",
+      "status": "closed",
+      "decls": ["GX.GammaLinkCircle.DevData.isCurve_singLine"],
+      "note": "Hypotheses: a < b only. No bound b - a < pi is needed, because the line clause is local: the window is shrunk to parameter length pi / (b - a). The hypothesis theta o s = id already forces [a, b] inside ]-pi, pi[."
+    },
+    {
+      "claim": "(iii) in M, A.HasTimelikeLines, A.IsIso ... phi, Q(p) < 0, segment in phi.target: (A.adsTimelikeCausality hA).ChronalCurveOn top (u -> phi.symm (singLine L (s u))) a b, and the same for adsParticleCausality",
+      "status": "closed",
+      "decls": ["GX.SingularChartStructure.isCurve_singLine", "GX.SingularChartStructure.chronalCurveOn_singLine", "GX.SingularChartStructure.chronalCurveOn_top_singLine", "GX.SingularChartStructure.particle_chronalCurveOn_singLine", "GX.SingularChartStructure.lt_singLine", "GX.SingularChartStructure.particle_lt_singLine"],
+      "note": "Proved for every open W that contains the segment; W = top is the target's form. The ends are related by lt W. hA only types the Causality. The route is the one N32 gives: isCurve_of_model, then IsCurve.curveOn_lt. The affine change of parameter uses Causal.CurveOn.comp_affine, not comp_strictMonoOn."
+    }
+  ],
+  "instances": [
+    "GX.exists_singLine_chronal: a time-like L from exists_timelike_line_futpast, A = Delta.liftedSusp.kSuspStructure (-1) with hA built from the identity vertex reading, phi = OpenPartialHomeomorph.refl, and the explicit s u = 2 tan (timeSign p * u / 2) / sqrt (-Q(p)) on [-1, 1]. s is continuous, theta o s = id there, and s 0 = 0, so the segment passes through the vertex. The segment is a ChronalCurveOn top of adsTimelikeCausality, and its two ends are distinct and related by lt top. This instantiates every hypothesis of (ii) and (iii)."
+  ],
+  "findings": [
+    "No paper statement is involved: this is a research target, from N32 section 1 of papers/bbs/NOTES-3+1.md. The [r] claim of N32 section 1 is confirmed in Lean, in a stronger form: (i) holds as an iff for every a, b (0 < sin (b - a)), and (ii) and (iii) need no bound b - a < pi."
+  ],
+  "questions": [],
+  "extra_decls": [],
+  "kb_proposals": [
+    "On the time-like geodesic a -> (cos a, sin a e) of AdS, with e future unit time-like, KLt (-1) holds exactly when 0 < sin (b - a) (GX.klt_cos_sin_iff). Use it to discharge any line clause along a time-like singular line read in proper time.",
+    "To move a CurveOn from [0, 1] to [a, b], use Causal.CurveOn.comp_affine with k = 1/(b - a) and m = -a/(b - a). Rewriting the endpoints k*a + m = 0 fails with a motive error, so go through a helper of the form forall x y, x = 0 -> y = 1 -> CurveOn ... x y, proved by rintro x y rfl rfl."
+  ],
+  "notes": "One new file and one import line. The file defines nothing; GX.BBS.LineAtlas owns theta^-1. It imports only the strict GX.BBS.LineProperTime and GX.BBS.ParticleStructure. It passes lake env lean -DwarningAsError=true, alone and after import GX, and sets no linter option. Its only helper is private (affine_mem_Icc_of_lt). The import line GXScaffold.BBS.LineChronal was appended after GXScaffold.Lorentz.LineAtlasBridge in scaffold/GXScaffold.lean."
+}
