@@ -328,9 +328,9 @@ Formalizing is a proof-reading pass with a machine holding the pen. These are th
 | 0 | **Theorem** — See [beem]<br>`bbsthm:stabletime` — [`colI_v1.tex:2394`](colI_v1.tex#L2394) | cited — `beem` | strict (StableCausality.lean, StableClass.lean) | partial | D |
 | 1 | **Remark**<br>`bbsrem:stablecausal` — [`colI_v1.tex:2402`](colI_v1.tex#L2402) | informal | strict (StableClass.lean) | **yes** | D |
 | 0 | **Lemma**<br>`bbslem:singstable` — [`colI_v1.tex:2422`](colI_v1.tex#L2422) | proved — [`colI_v1.tex:2429`](colI_v1.tex#L2429) | strict (StableClass.lean) | partial | D |
-| 0 | **Definition**<br>`bbsdef:space_like_surface_cauchy_surface` — [`colI_v1.tex:2450`](colI_v1.tex#L2450) | def | strict (CauchySurface.lean) | **yes** | — |
+| 0 | **Definition**<br>`bbsdef:space_like_surface_cauchy_surface` — [`colI_v1.tex:2450`](colI_v1.tex#L2450) | def | strict (CauchySurface.lean, StaticParticleCauchy.lean) | **yes** | — |
 | 0 | **Remark**<br>`bbsrem:ghnongh` — [`colI_v1.tex:2457`](colI_v1.tex#L2457) | informal | strict (GHNonGH.lean) | **yes** | — |
-| 0 | **Definition**<br>`bbsdef:singular_ads_spacetime_globally` — [`colI_v1.tex:2464`](colI_v1.tex#L2464) | def | strict (CauchySurface.lean) | **yes** | — |
+| 0 | **Definition**<br>`bbsdef:singular_ads_spacetime_globally` — [`colI_v1.tex:2464`](colI_v1.tex#L2464) | def | strict (CauchySurface.lean, StaticParticleCauchy.lean) | **yes** | — |
 | 0 | **Remark**<br>`bbsrem:defined_cauchy_surfaces_smooth` — [`colI_v1.tex:2469`](colI_v1.tex#L2469) | informal | — | — | D |
 | 1 | **Proposition**<br>`bbsprop:ghtime` — [`colI_v1.tex:2476`](colI_v1.tex#L2476) | proved — [`colI_v1.tex:2487`](colI_v1.tex#L2487) | strict (ParticleGeroch.lean, ParticleMeasures.lean) | **yes** | D |
 | 2 | **Corollary**<br>`bbscor:splitting` — [`colI_v1.tex:2552`](colI_v1.tex#L2552) | proved — [`colI_v1.tex:2559`](colI_v1.tex#L2559) | — | — | D |
