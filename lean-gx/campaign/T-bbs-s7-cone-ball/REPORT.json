@@ -1,0 +1,63 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-cone-ball",
+  "files": ["scaffold/GXScaffold/Lorentz/HypConeBall.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsdef:singular_spacetime_homeomorphic_neighborhood",
+      "tex_lines": [3019, 3029],
+      "status": "not-attempted",
+      "marked": false,
+      "decls": [],
+      "hypotheses": [],
+      "sorries": [],
+      "findings": ["Contribution only (research target, no label marked): the two-dimensional input of « U is topologically a ball » and « the boundary pieces are spacelike disks » at a point of a particle. Under a compatible metric (IsConeMetric), every cone point x of a hyperbolic cone surface has some R0 > 0 such that every metric ball B(x, R) with 0 < R <= R0 is homeomorphic to C, through one cone chart that maps B(x, R) onto B(apex, R) isometrically (GX.UnorientedHypConeStructure.exists_isConeBallChart, exists_ball_homeomorph_complex). The model fact is GX.HypPlaneCone.polarHomeo : HypPlaneCone alpha ≃ₜ C (alpha > 0), sending B(apex, R) onto the Euclidean disc of radius R. Regular points (T-bbs-s7-regular-ball), the 3-dimensional U ≃ₜ R^3 and the slices remain."],
+      "questions": []
+    },
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "tex_lines": [3031, 3040],
+      "status": "not-attempted",
+      "marked": false,
+      "decls": [],
+      "hypotheses": [],
+      "sorries": [],
+      "findings": ["Contribution only: the fundamental family of cylindrical neighbourhoods (l.3031–3033) needs small discs about a cone point; the discs B(x, R), 0 < R <= R0, provided here form such a family on the surface. Nothing about the open-retract bullet."],
+      "questions": []
+    }
+  ],
+  "instances": [
+    "GX.HypPlaneCone.isConeBallChart_self_one θ : (selfConeStructure θ).IsConeMetric ∧ apex ∈ (selfConeStructure θ).sing ∧ (selfConeStructure θ).IsConeBallChart apex (OpenPartialHomeomorph.refl _) 1, for every θ > 0 (explicit R0 = 1; isConeBallChart_self gives every R0 > 0)",
+    "GX.HypPlaneCone.polarHomeo_pi_mk : polarHomeo (mk ⟨1, (π/2 : AddCircle π), _⟩) = -1 (α = π)",
+    "GX.HypPlaneCone.polarHomeo_two_pi_mk : polarHomeo (mk ⟨1, (π/2 : AddCircle (2π)), _⟩) = Complex.I (α = 2π)"
+  ],
+  "new_definitions": [
+    "GX.HypPlaneCone.polarMap (x ↦ rad x · toCircle (dirOf x)); GX.HypPlaneCone.polarHomeo; GX.HypPlaneCone.ballZeroHomeoComplex; GX.HypPlaneCone.ballApexHomeoComplex; GX.UnorientedHypConeStructure.IsConeBallChart (instance: isConeBallChart_self)"
+  ],
+  "extra_decls": [
+    "GX.HypPlaneCone.polarMap", "GX.HypPlaneCone.norm_polarMap", "GX.HypPlaneCone.rad_apex",
+    "GX.HypPlaneCone.polarMap_apex", "GX.HypPlaneCone.polarMap_mk", "GX.HypPlaneCone.continuous_polarMap",
+    "GX.HypPlaneCone.polarMap_injective", "GX.HypPlaneCone.polarMap_surjective",
+    "GX.HypPlaneCone.isProperMap_polarMap", "GX.HypPlaneCone.polarHomeo", "GX.HypPlaneCone.polarHomeo_apply",
+    "GX.HypPlaneCone.polarHomeo_apex", "GX.HypPlaneCone.norm_polarHomeo", "GX.HypPlaneCone.polarHomeo_image_ball",
+    "GX.HypPlaneCone.ballZeroHomeoComplex", "GX.HypPlaneCone.ballApexHomeoComplex",
+    "GX.UnorientedHypConeStructure.IsConeBallChart", "GX.UnorientedHypConeStructure.exists_isConeBallChart",
+    "GX.UnorientedHypConeStructure.exists_ball_homeomorph_complex",
+    "GX.HypPlaneCone.isConeBallChart_self", "GX.HypPlaneCone.isConeBallChart_self_one",
+    "GX.HypPlaneCone.polarHomeo_pi_mk", "GX.HypPlaneCone.polarHomeo_two_pi_mk"
+  ],
+  "findings": [
+    "N47 § 4 confirmed as stated: at a cone point the first disjunct of IsConeMetric is impossible (support_eq), the cone chart sends the point to the apex (IsIso's first clause), and one chart maps every ball B(x, R), R <= R0, onto B(apex, R). The note's « for δ small » holds with a single chart for all small radii.",
+    "Injectivity and surjectivity of the polar map need only α ≠ 0; continuity holds for every α, and α > 0 enters only through the properness (isCompact_closedBall_apex)."
+  ],
+  "questions": [],
+  "kb_proposals": [
+    "HypPlaneCone α ≃ₜ ℂ is GX.HypPlaneCone.polarHomeo (α > 0), built as a continuous proper bijection through isProperMap_iff_isCompact_preimage and Equiv.toHomeomorphOfContinuousClosed; ‖polarHomeo x‖ = rad x and polarHomeo '' ball apex R = ball 0 R.",
+    "A ball of a normed space onto the space itself: compose Homeomorph.setCongr (univBall_target), (OpenPartialHomeomorph.univBall c r).toHomeomorphSourceTarget.symm, setCongr (univBall_source) and Homeomorph.Set.univ (GX.HypPlaneCone.ballZeroHomeoComplex).",
+    "A cone point of a hyperbolic cone surface with IsConeMetric has a cone-ball chart (GX.UnorientedHypConeStructure.exists_isConeBallChart): reuse it for any local statement at a particle rather than unpacking IsConeMetric again."
+  ],
+  "notes": "Sorry-free, standard axioms; passes lake env lean -DwarningAsError=true; lake build GXScaffold.Lorentz.HypConeBall succeeded; elaborates with import GX and in the whole scaffold root (no name clash); causal_import_gate ok. Imports GX.Lorentz.HypConeSurface plus three mathlib modules only; ready to graduate to GX/Lorentz/HypConeBall.lean. One import line added to scaffold/GXScaffold.lean."
+}
