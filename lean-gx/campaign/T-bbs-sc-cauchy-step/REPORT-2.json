@@ -1,0 +1,92 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-sc-cauchy-step",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/CauchyStrongStep.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.CauchyStrongStep.exists_nhds_not_causallyConvex_of_escape_future",
+    "GX.CauchyStrongStep.exists_nhds_not_causallyConvex_of_escape_past",
+    "GX.CauchyStrongStep.stronglyCausal_fails_of_exists_nhds",
+    "GX.CauchyStrongStep.stronglyCausal_fails_of_escape_future",
+    "GX.CauchyStrongStep.stronglyCausal_fails_of_escape_past",
+    "GX.CauchyStrongStep.notMem_Jminus_of_le_of_ne",
+    "GX.CauchyStrongStep.notMem_Jplus_of_le_of_ne",
+    "GX.CauchyStrongStep.false_of_escape_at_mem",
+    "GX.CauchyStrongStep.mem_Jplus_of_escape_of_notMem_Jminus",
+    "GX.CauchyStrongStep.mem_Jminus_of_escape_of_notMem_Jplus",
+    "GX.CauchyStrongStep.step_future",
+    "GX.CauchyStrongStep.step_past",
+    "GX.CauchyStrongStep.timelikeLine_hypotheses",
+    "GX.CauchyStrongStep.timelikeLine_step_instance",
+    "GX.CauchyStrongStep.totalLine_escape_instance"
+  ],
+  "status": "closed (research target, every roadmap item (a), (b), (c) and their duals proved, 0 sorry; nothing marked: no label of its own)",
+  "marked": false,
+  "hypotheses": [
+    {
+      "roadmap": "(a) T2Space M, C.Tarentin, C.Jplus ⊤ of open sets open, f₀ ≠ y",
+      "here": "carried",
+      "note": "openness asked of every V : Opens M, the form of lean-causal's isOpen_Jplus_of_pushUp and timelikeLine_isOpen_Jplus"
+    },
+    {
+      "roadmap": "escape data (a b e f, e₀ f₀, limits, a n ≤ e n ≤ f n ≤ b n, y ≤ e₀, f₀ ≤ y)",
+      "here": "weakened",
+      "note": "each theorem takes only the part its proof uses (kb/0007): (a) a → y, f → f₀, a n ≤ f n, f₀ ≤ y; its dual b → y, e → e₀, e n ≤ b n, y ≤ e₀; (b) e → e₀, f → f₀, e n ≤ f n, s ≤ e₀, f₀ ≤ s; (c) a → y, f → f₀, a n ≤ f n. The full data supply each (a n ≤ f n by le_trans)."
+    },
+    {
+      "roadmap": "(c) the same hypotheses on S as (b)",
+      "here": "weakened",
+      "note": "C.IsCausal and C.IsAcausal S are not used by (c): only J^±(S) closed and the cover"
+    }
+  ],
+  "findings": [
+    "N41 §§ 3–4 and the J⁺(S) clause of § 5 confirmed in Lean, model-free and sorry-free: (a) an escape at y with f₀ ≠ y makes strong causality fail at f₀ (T2, Tarentin, J⁺ of open sets open), dually at e₀ (J⁻ of open sets open); (b) no escape with e₀ ≠ s ≠ f₀ at a point s of an acausal S whose J^±(S) are closed and cover M (C causal); (c) an escape at y ∉ J⁻(S) has f₀ ∈ J⁺(S), dually y ∉ J⁺(S) gives e₀ ∈ J⁻(S). These are statements of the planner's note, not of the paper; colI_v1.tex l.2493–2494 (bbsprop:ghtime's proof, « since $S$ is achronal, $l$ cannot be periodic ») is only quoted as the global form of (b). Nothing about the paper is changed.",
+    "The proof of (a) uses one point of the Tarentin diamond only (r, with f₀ ∈ interior J(r, r')); r' is not needed beyond membership. (c) uses neither causality nor acausality.",
+    "step_future / step_past package (a) and (c) as the step of N41 § 5 except f₀ ∉ S: that clause needs (b) applied to an escape at f₀ itself (from T-bbs-sc-escape at the scale of the next ball), so it belongs to the assembly T-bbs-s6-cauchy-sc-assembly, as N41 § 5 says (« by § 4, f ∉ S » is § 2 at f, then § 4)."
+  ],
+  "questions": [
+    "Interface with T-bbs-sc-escape: the escape data are taken here as separate hypotheses, not as a bundled structure, so neither file depends on the other's names. Reading taken: the assembly instantiates these hypotheses from the escape file's conclusion; if the escape closer bundles them in a structure, a one-line adapter per theorem is all the assembly needs."
+  ],
+  "instance": [
+    "GX.CauchyStrongStep.timelikeLine_hypotheses: the timelike line with S = {0} is Tarentin, causal, has J^± of open sets open, {0} acausal, J^±({0}) closed and covering ℝ — every hypothesis of (a), (b), (c) but the escape data (it is strongly causal, so it carries no non-degenerate escape).",
+    "GX.CauchyStrongStep.timelikeLine_step_instance: (c) applied on the timelike line to the constant escape data at y = 1 ∉ J⁻({0}) yields 1 ∈ J⁺({0}).",
+    "GX.CauchyStrongStep.totalLine_escape_instance: lean-causal's own Causal.totalLine (Causal/Chains.lean l.660, ofRelation, le U x y ↔ x ∈ U ∧ y ∈ U ∧ True, ≪ empty) is Tarentin with J^± of open sets open, on the T2 space ℝ, and carries escape data at y = 0 with f₀ = 1 ≠ 0 (a = 0, f = 1 constant); (a) then gives a neighbourhood of 1 with no causally convex sub-neighbourhood, and Causal.totalLine is not strongly causal: every hypothesis of (a), the escape data included, is inhabited non-vacuously."
+  ],
+  "extra_decls": [
+    "GX.CauchyStrongStep.stronglyCausal_fails_of_exists_nhds",
+    "GX.CauchyStrongStep.notMem_Jminus_of_le_of_ne",
+    "GX.CauchyStrongStep.notMem_Jplus_of_le_of_ne"
+  ],
+  "kb_proposals": [
+    "The past form of a statement about C.Jplus, C.Tarentin and C.CausallyConvexIn is the same theorem at (C := C.dual), with Causality.dual_tarentin.2 and Causality.dual_causallyConvexIn.2; C.dual.Jplus ⊤ V and C.dual.le are defeq to C.Jminus ⊤ V and the flipped relation, so the hypotheses pass unchanged (GX.CauchyStrongStep.exists_nhds_not_causallyConvex_of_escape_past).",
+    "lean-causal's Causal.totalLine (Causal/Chains.lean l.660: any two points of U related in U, ≪ empty) is a ready non-strongly-causal witness: Tarentin with J^± of open sets open (GX.CauchyStrongStep.totalLine_escape_instance proves both, and its failure of strong causality); grep lean-causal's Chains.lean and GluingModels before defining a toy causality on ℝ.",
+    "timelikeLine_isOpen_Jplus / _Jminus (Causal/LemmaKBare.lean l.597–600) and timelikeLine_sigma_separe_of_nonemptyChronalCones (Causal/CauchySeparation.lean) live in namespace Causal, not Causal.Causality."
+  ],
+  "notes": "Imports only the strict GX.Lorentz.CauchySlabs (lean-causal through it); causal_import_gate ok. Elaborates with -DwarningAsError=true, sets no linter option, builds alone, elaborates after `import GX` with `open Causal` and its own namespace, and the scaffold root (which now imports ParticleLocalSC, CauchyStrongStep and StrongCausalEscape) elaborates clean. No helper starts with not_. Fix round 1 for AUDIT-1 applied.",
+  "fix_round": {
+    "audit": "AUDIT-1",
+    "changes": [
+      "MAJOR fixed: the local definition GX.CauchyStrongStep.totalLine (and totalLine_le_top) is removed; totalLine_escape_instance is now stated and proved about lean-causal's Causal.totalLine (same proof, the relation fact being ⟨trivial, trivial, trivial⟩). With `open Causal GX GX.CauchyStrongStep` after `import GX`, `#check totalLine` resolves to Causal.totalLine without ambiguity.",
+      "The paper quote is cited at colI_v1.tex l.2493–2494 (docstring and report).",
+      "The (c) checklist row reads ⚠ weakened: C.IsCausal and C.IsAcausal S dropped (unused).",
+      "kb_proposal on the witness corrected to point at Causal.totalLine."
+    ],
+    "checks": [
+      "lake env lean -DwarningAsError=true: clean",
+      "pgrep: no other lake build; lake build GXScaffold.Lorentz.CauchyStrongStep: ok",
+      "import GX + open Causal GX GX.CauchyStrongStep: no ambiguity, axioms standard",
+      "scaffold/GXScaffold.lean (now also importing StrongCausalEscape) elaborates clean",
+      "causal_import_gate: ok"
+    ]
+  }
+}

@@ -719,3 +719,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0714](entries/0714-to-refute-global-hyperbolicity-of-a-stat.md) | pattern | To refute global hyperbolicity of a static Causality ℝ × X with X non-compact of bounded d |
 | [0715](entries/0715-every-point-of-a-particle-structure-at-k.md) | pattern | Every point of a particle structure at kappa = -1 has a static chart |
 | [0716](entries/0716-in-staticcausality-x-the-open-vertical-d.md) | pattern | In staticCausality X the open vertical diamond {z / dist p.2 z.2 < z.1 - p.1 + eps and dis |
+| [0717](entries/0717-causal-diamondconfinement-stronglycausal.md) | pattern | Causal.DiamondConfinement (StronglyCausalOn, LocallyStronglyCausal, stronglyCausalOn_top,  |
+| [0718](entries/0718-stronglycausalon-crosses-a-chartiso-on-a.md) | pattern | StronglyCausalOn crosses a ChartIso on any open W inside the chart source by pulling back  |
+| [0719](entries/0719-causal-diamondconfinement-lean-stronglyc.md) | pattern | Causal/DiamondConfinement.lean (StronglyCausalOn) has no olean in lean-gx's .lake at the p |
+| [0720](entries/0720-gx-exists-first-mem-frontier-gives-the-f.md) | pattern | GX.exists_first_mem_frontier gives the first exit of a path from int N through frontier N  |
+| [0721](entries/0721-the-past-form-of-a-statement-about-c-jpl.md) | pattern | The past form of a statement about C.Jplus, C.Tarentin and C.CausallyConvexIn is the same  |
+| [0722](entries/0722-lean-causal-s-causal-totalline-causal-ch.md) | pattern | lean-causal's Causal.totalLine (Causal/Chains.lean l.660 |
+| [0723](entries/0723-timelikeline-isopen-jplus-jminus-causal.md) | pattern | timelikeLine_isOpen_Jplus / _Jminus (Causal/LemmaKBare.lean l.597–600) and timelikeLine_si |
