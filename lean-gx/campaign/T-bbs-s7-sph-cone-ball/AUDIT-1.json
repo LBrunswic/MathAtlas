@@ -1,0 +1,32 @@
+{
+  "target": "T-bbs-s7-sph-cone-ball",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "(research, N48 § 2 local half; no ledger label; roadmap items (1)-(5) and instances)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Read against the roadmap block item by item. (1) polarMap x = (tan (rad x) : ℂ) * toCircle (dirOf x), exactly the roadmap's map; continuous_polarMap, polarMap_injective, polarMap_surjective (need only α ≠ 0, which is weaker than the roadmap's α > 0), isProperMap_polarMap [Fact (0 < α)]. (2) polarHomeo [Fact (0 < α)] : SphHemiCone α ≃ₜ ℂ is Equiv.ofBijective polarMap upgraded by continuity and closedness, so it is the claimed gnomonic homeomorphism and polarHomeo_apply is rfl. It is not degenerate: polarHomeo_two_pi_apex (= 0) and polarHomeo_two_pi_mk (= 1) show two distinct values, and the auditor's probe proved polarHomeo apex ≠ polarHomeo (mk ⟨π/4, 0, _, _⟩) at α = 2π from them. (3) polarHomeo_image_ball holds for -(π/2) < R < π/2, wider than the roadmap's 0 < R < π/2. ball_apex_eq_univ holds for π/2 ≤ R, as the roadmap asks. (4) ballApexHomeoComplex (hR : 0 < R) : ball apex R ≃ₜ ℂ covers both regimes through a dependent if. (5) AdSHemi.ballPoleHomeoComplex and nonempty_ball_pole_homeomorph_complex : 0 < R → Nonempty (ball (AdSHemi.of 0 : AdSHemi 2) R ≃ₜ ℂ) go through sphHemiConeTwoPiIso.symm, an isometry, with sphHemiConeTwoPiIso_apex. rad is dist apex x (SphericalCone.lean l.333), so ball apex R is the rad < R set used. Instances: polarHomeo_pi_apex/_pi_mk at α = π, _two_pi_apex/_two_pi_mk at α = 2π, ballApexHomeoComplex_one (R = 1, disc regime, α = π), ballApexHomeoComplex_two with ball_apex_two_eq_univ (R = 2, univ regime, 1 < π/2 ≤ 2), and ballPoleHomeoComplex_one. All match the roadmap's required instances. No backticked label is marked in the module docstring (the only bold is « **0 `sorry`** »), which is right for a research target. The hypothesis checklist and SCOPE are present and true: injectivity and surjectivity do use only α ≠ 0, and both sides are empty for R ≤ 0. The roadmap names strict path GX/Lorentz/SphConeBall.lean. The dispatch overrides it with the scaffold path, and the docstring states the graduation."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "warningAsError": "`taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/SphConeBall.lean` exits 0 with no output; the file has no set_option, axiom, admit or native_decide",
+    "lake_build": "`lake build GXScaffold.Lorentz.SphConeBall`: Build completed successfully (8882 jobs); no other lake build was running",
+    "sorry_grep": "one textual match, in the docstring « **0 `sorry`** »; zero in code",
+    "axioms": "#print axioms on polarHomeo, polarHomeo_image_ball, ball_apex_eq_univ, ballApexHomeoComplex, nonempty_ball_apex_homeomorph_complex, isProperMap_polarMap, AdSHemi.ballPoleHomeoComplex, AdSHemi.nonempty_ball_pole_homeomorph_complex, AdSHemi.sphHemiConeTwoPiIso_symm_image_ball and the instances: [propext, Classical.choice, Quot.sound] each. The probe was written under the campaign directory and then deleted.",
+    "name_clash": "A probe that imports GX, GXScaffold.Lorentz.SphConeBall and GXScaffold.Lorentz.CylindricalEvery together elaborates the declarations. `lake env lean scaffold/GXScaffold.lean` exits 0. No declaration of the new file is defined elsewhere in GX/ or scaffold/ under the same full name. The probe also opened GX.SphHemiCone, GX.HypPlaneCone and GX.AdSHemi together: typed uses of ballApexHomeoComplex and polarHomeo resolved, while bare `#check @polarHomeo` and `#check @ballApexHomeoComplex` were ambiguous. See the minor finding. ballPoleHomeoComplex is unique. No existing file opens the SphHemiCone namespace.",
+    "causal_import_gate": "ok (DEC-33)",
+    "scope": "The new files are scaffold/GXScaffold/Lorentz/SphConeBall.lean and campaign/T-bbs-s7-sph-cone-ball/. In scaffold/GXScaffold.lean the diff adds exactly one import line for this target, plus the concurrent closer's CylindricalEvery line. git status also shows other modified files: papers/*/certificate/RESTATED.md and restatements.toml, roadmap/roadmap.toml and GX scaffold restate CHECK files. These belong to the /restate loop and the atlas-team loop and are not touched by this target."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/Lorentz/SphConeBall.lean:79-207",
+      "what": "The short names repeat GX.HypPlaneCone's from GX/Lorentz/HypConeBall.lean: polarMap, norm_polarMap, rad_apex, polarMap_apex, polarMap_mk, continuous_polarMap, polarMap_injective, polarMap_surjective, isProperMap_polarMap, polarHomeo and ballApexHomeoComplex. There is no declaration clash, and typed uses resolve. Still, with both namespaces open, a reference that has no expected type is ambiguous, for example `#check @polarHomeo` or a `rw [rad_apex]`/`simp [polarMap_apex]` lemma. The auditor's probe confirmed this. REPORT notes mention only the ballApexHomeoComplex coincidence and say no file opens both namespaces, which is true today.",
+      "fix": "None needed before graduation. A downstream file (e.g. T-bbs-s7-local-cylinder) that opens both namespaces should qualify these names, or the strict version could note the parallel naming in its docstring."
+    }
+  ],
+  "contribution_note": "This target proves for every R > 0 the local disc clause of the general bbsrem:itemize_spacelike_slice_through (N48 § 2): balls about the apex of SphHemiCone α (the image of a line point) and about the pole of AdSHemi 2 (a regular point) are homeomorphic to ℂ. It does not prove the transport through the static charts, balls about non-centred points, or the global push-off half. The REPORT says so correctly."
+}

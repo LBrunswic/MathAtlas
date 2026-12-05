@@ -1,0 +1,70 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-sph-cone-ball",
+  "files": ["scaffold/GXScaffold/Lorentz/SphConeBall.lean"],
+  "edited": ["scaffold/GXScaffold.lean (one import line, after GXScaffold.Lorentz.CylindricalEvery)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "(research, N48 § 2 local half; no ledger label)",
+      "tex_lines": [3019, 3040],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.SphHemiCone.polarMap",
+        "GX.SphHemiCone.norm_polarMap",
+        "GX.SphHemiCone.rad_eq_arctan_norm_polarMap",
+        "GX.SphHemiCone.continuous_polarMap",
+        "GX.SphHemiCone.polarMap_injective",
+        "GX.SphHemiCone.polarMap_surjective",
+        "GX.SphHemiCone.isProperMap_polarMap",
+        "GX.SphHemiCone.polarHomeo",
+        "GX.SphHemiCone.polarHomeo_apex",
+        "GX.SphHemiCone.polarHomeo_image_ball",
+        "GX.SphHemiCone.ball_apex_eq_univ",
+        "GX.SphHemiCone.ballApexHomeoComplex",
+        "GX.SphHemiCone.nonempty_ball_apex_homeomorph_complex",
+        "GX.AdSHemi.sphHemiConeTwoPiIso_symm_image_ball",
+        "GX.AdSHemi.ballPoleHomeoComplex",
+        "GX.AdSHemi.nonempty_ball_pole_homeomorph_complex"
+      ],
+      "hypotheses": [
+        {"paper": "cone angle alpha > 0 (roadmap: [Fact (0 < α)])", "here": "kept for continuity, properness and the homeomorphism; injectivity and surjectivity need only α ≠ 0", "note": "as in HypConeBall"},
+        {"paper": "0 < R < π/2 in (3)", "here": "widened to -(π/2) < R < π/2", "note": "both sides are empty for R ≤ 0"},
+        {"paper": "0 < R in (4), (5)", "here": "same", "note": "both regimes covered: R < π/2 through the disc of radius tan R, R ≥ π/2 through ball = univ"}
+      ],
+      "sorries": [],
+      "findings": [
+        "Contribution to the general form of bbsrem:itemize_spacelike_slice_through (colI_v1.tex l.3031-3040; N48 § 2): the disc clause of IsCylindrical at the image of a line point (ℝ × {apex} in ℝ × SphHemiCone α) and of a regular point sent to the pole of AdSHemi 2 now holds for every radius R > 0, not only for small R: the spherical cone has radius π/2 and its balls of radius ≥ π/2 are the whole cone, itself homeomorphic to ℂ. What remains for T-bbs-s7-local-cylinder is the transport through the static charts (and balls about a non-apex point, if the chart does not centre the point).",
+        "N48 § 2's claims for this target hold as stated ([r] in the note, now proved): no defect of the note was met."
+      ],
+      "questions": [
+        "N48 § 2 says « balls about the apex are discs » without bounding R; the reading taken is every R > 0 (ball ≃ₜ ℂ), with the R ≥ π/2 case being the whole cone."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.SphHemiCone.polarHomeo_pi_apex, GX.SphHemiCone.polarHomeo_two_pi_apex: polarHomeo apex = 0 at α = π and α = 2π",
+    "GX.SphHemiCone.polarHomeo_pi_mk, GX.SphHemiCone.polarHomeo_two_pi_mk: polarHomeo (mk ⟨π/4, 0, _, _⟩) = 1 at α = π and α = 2π (tan (π/4) = 1)",
+    "GX.SphHemiCone.ballApexHomeoComplex_one : ball (apex : SphHemiCone π) 1 ≃ₜ ℂ (the disc regime, 1 < π/2)",
+    "GX.SphHemiCone.ballApexHomeoComplex_two : ball (apex : SphHemiCone (2π)) 2 ≃ₜ ℂ, with GX.SphHemiCone.ball_apex_two_eq_univ (1 < π/2 ≤ 2 and that ball is univ)",
+    "GX.AdSHemi.ballPoleHomeoComplex_one : ball (AdSHemi.of 0 : AdSHemi 2) 1 ≃ₜ ℂ"
+  ],
+  "extra_decls": [
+    "GX.SphHemiCone.rad_mem_Ioo",
+    "GX.SphHemiCone.tan_rad_nonneg",
+    "GX.SphHemiCone.rad_apex",
+    "GX.SphHemiCone.polarMap_apex",
+    "GX.SphHemiCone.polarMap_mk",
+    "GX.SphHemiCone.continuous_tan_rad",
+    "GX.SphHemiCone.polarHomeo_apply",
+    "GX.SphHemiCone.norm_polarHomeo"
+  ],
+  "kb_proposals": [
+    "SphHemiCone α ≃ₜ ℂ is GX.SphHemiCone.polarHomeo (the gnomonic radius tan (rad x)); every ball about its apex, of any radius R > 0, is a disc by GX.SphHemiCone.ballApexHomeoComplex, and balls of radius ≥ π/2 are the whole cone (ball_apex_eq_univ).",
+    "Balls about the pole AdSHemi.of 0 of AdSHemi 2 are discs by GX.AdSHemi.ballPoleHomeoComplex, transported through sphHemiConeTwoPiIso."
+  ],
+  "notes": "Imports only GX.Lorentz.HypConeBall (strict; it reaches LineStaticCausal and SphericalCone). Passes lake env lean -DwarningAsError=true, sets no linter option; elaborates after import GX and within the whole scaffold root (no name clash). causal_import_gate ok. GX.SphHemiCone.ballApexHomeoComplex is distinct from GX.HypPlaneCone.ballApexHomeoComplex (no file opens both namespaces) and from SphCone.homeoComplex. Graduation: git mv to GX/Lorentz/SphConeBall.lean, import in GX.lean. Not proved: that polarHomeo at α = 2π agrees with the gnomonic coordinate of sphHemiConeTwoPiIso off the apex (not needed)."
+}
