@@ -1,0 +1,31 @@
+{
+ "target": "T-bbs-ds-isotropic-apex-leaf",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "BBS:l2027:isotropic-apex-leaf",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Pseudo-label, not marked (no **`label`** form in the docstring); right, since item (iii) (continuity of the extended foliation at the apex, the substance of l.2027-2028) is not built and is disclosed in SCOPE (c). Against the roadmap block, item by item. (1) apexSeg is the block's set verbatim; chart independence is mem_apexSeg_iff (Gamma_p fixes p and keeps isoLeaf); apexSeg_subset gives the union over isoL eps of {[sigma,t] : 0<t<pi}; apexTime_spec/apexSeg_eq give the initial segment 0<t<t*(sigma) for every sigma in isoL eps; apexTime_eq gives t* = pi/2 + arctan lambda, the zero of cos t + lambda sin t (cos_add_mul_sin_pos_iff); lift_coeff_eq gives that lambda is chart-independent. Sign of c: isoL eps = chartFiber[n] union chartFiber[-n] (isoL_eq_union), and a lift over the past point has dirOf = dirOf(-n), so W sigma = b n + lambda p with b < 0 there (exists_eq_isoDir_add_of_dirOf_eq_neg). The block's c > 0 is a slip in the planner's sketch, not a hypothesis of the paper. The Lean assumes no sign and derives b != 0, which is a generalisation (Lean >= block). The closer's treatment is fair and disclosed (SCOPE (a), REPORT hypotheses 'weakened'). (2) Saturation over the same sigma is isoLeafRel_apexSeg; pairwise relatedness over one sigma is isoLeafRel_of_mem_apexRadial; each segment is a whole isoFolLeaf (isoFolLeaf_eq_apexRadial); the union and the count #(isoL eps) are sUnion_apexLeaves and ncard_apexLeaves (via apexRadial_injOn, so the count is genuine, not a ncard-of-infinite artefact). (3) ApexLeafRel is the block's relation verbatim (x = y, or IsoLeafRel, or both in insert apexNorth apexSeg). It is a genuine Equivalence on all of BiSusp L: I checked the transitivity proof case by case. The mixed case IsoLeafRel x y with y in {p-bar} union apexSeg uses that p-bar is not regDeSitter and that apexSeg is saturated. apexSetoid restricts it to the subtype regDeSitter union {apexNorth}. The class of the apex is exactly insert apexNorth apexSeg (apexLeafRel_apexNorth_iff, an iff with no hypothesis). The class of a point of apexSeg is the same set. The class of any other regular de Sitter point is its isoFolLeaf. apexNorth is mk (choice) 0. It equals BiSusp.north L by mk_zero_eq_apexNorth (one rewrite), not stated as a separate lemma, which is harmless. (4) apexClass_of_degree_two takes the block's hypotheses (IsLiftedDev with holonomy delta^2 g, g with a fixed point) and gives sigma_f != sigma_p, isoL eps = {sigma_f, sigma_p}, the apex class = {p-bar} union two disjoint radial segments, each a whole leaf, and leaf count 2. The orientation parts are isoFutArc_of_chartFiber_future (increasing t is future directed over the future point, so that leaf starts at p-bar = [sigma,0]) and isoFutArc_of_chartFiber_past (past directed over the past point, so that leaf ends there). This is a reasonable reading of 'starts/ends at the apex', disclosed in SCOPE (b) and the REPORT questions. Instances: exists_apexClass_degree_two gives the positive and the negative degree-2 circles of exists_spacelike_degree_two_mul (k=1), every Delta, both eps. exists_apexLeaves_degree_four gives degree 4 with four leaves. apexLeaf_instance is at isoBasePt. 'forall Delta' is not vacuous, because GammaLinkCircle.nonempty_devData (strict, HSSuspension.lean l.1105) gives a DevData for every C. No helper is named not_..."
+  }
+ ],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+ "checks": {
+  "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSIsotropicApexLeaf.lean: rc 0, no output; no set_option in the file",
+  "lake_build": "taskset -c 0-11 lake build GXScaffold.BBS.HSIsotropicApexLeaf: Build completed successfully",
+  "sorry": "0 occurrences of the token in code; the only match is the docstring's '0 `sorry`'",
+  "axioms": "#print axioms on all 40 REPORT decls + extra_decls plus isoArc_apexSeg, apexRadial_injOn, mk_zero_eq_apexNorth: every one [propext, Classical.choice, Quot.sound]; probe under the campaign dir, deleted",
+  "dec33": "imports GX.BBS.HSIsotropicApex and GX.BBS.HSIsotropicOrient only; scripts/causal_import_gate.py: ok (DEC-33)",
+  "name_clash": "the file body elaborated after `import GX` (rc 0); `import GX` + this module + GXScaffold.Lorentz.HypConeHS + GXScaffold.Lorentz.HypTriangleDoubleMetric elaborated together (rc 0); `lake env lean scaffold/GXScaffold.lean` rc 0",
+  "scope": "git status: outside the pre-existing papers/*/certificate and roadmap/roadmap.toml modifications (present at session start, not this closer's), only lean-gx/scaffold/GXScaffold.lean (one import line for this module; the two Lorentz lines belong to the concurrent closers), the new file and the campaign directory; the concurrent Lorentz files ignored as instructed"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/HSIsotropicApexLeaf.lean:51",
+   "what": "The hypothesis checklist marks the row 'W sigma = c n + lambda p, c > 0' with a plain check mark ('✓ with c != 0'). The Lean assumes no sign, which is what the 0006 contract calls '⚠ weakened', and the REPORT itself says 'weakened'. The substance is disclosed in SCOPE (a) and is correct.",
+   "fix": "Write '⚠ weakened: no sign assumed; b > 0 over the future point, b < 0 over the past point (SCOPE (a))' in that checklist cell."
+  }
+ ]
+}
