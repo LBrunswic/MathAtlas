@@ -1,0 +1,40 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-ghtime-geroch",
+  "files": ["scaffold/GXScaffold/Lorentz/ParticleGeroch.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.SingularChartStructure.IsParticleStructure.Jminus_ne_singleton",
+    "GX.SingularChartStructure.IsParticleStructure.Jplus_ne_singleton",
+    "GX.SingularChartStructure.IsParticleStructure.exists_cauchyTimeFunction",
+    "GX.exists_particleGeroch_instance"
+  ],
+  "status": "closed",
+  "marked": false,
+  "statement": "For A.IsParticleStructure at kappa = -1 on a T2, second countable M and every Causality of record C with C.GloballyHyperbolic (lean-causal): there is T : M -> R with C.IsCauchyTimeFunction T, T x < T y whenever C.le top x y and x /= y, and C.IsCauchySurface (T^-1 {a}) for every a : R. Exactly the roadmap statement; bbsprop:ghtime (T-bbs-s6-ghtime, needs-ruling) is not marked.",
+  "hypotheses": [
+    {"target": "A.IsParticleStructure at kappa = -1, C of record", "here": "verbatim"},
+    {"target": "M T2, second countable", "here": "verbatim (first countable, Lindelof, R1 by instance)"},
+    {"target": "C.GloballyHyperbolic (lean-causal)", "here": "verbatim; its derivation from the record's GH is T-bbs-s6-cbg-causal-inputs"},
+    {"target": "measures, Borel sigma-algebra", "here": "internal: borel M chosen in the proof, no MeasurableSpace in the statement"},
+    {"target": "J^pm(p) /= {p} via the line (singular) and a timelike curve of the AdS cover (regular)", "here": "proved by another route: Z^pm at every point (mem_Zminus_inter_Zplus) and no isolated point (IsParticleStructure.noIsolatedPoint, T2); uniform in the point, no case split"}
+  ],
+  "instance": "GX.exists_particleGeroch_instance: the static diamond domain M_c about the vertex of e(e(L)), cone angle pi (via exists_staticParticleDomain_instance, which carries diamondDomain_isGHParticle): T2, second countable, singular set non-empty, adsParticleCausality globally hyperbolic, and a Cauchy time function strictly increasing along <= with every level a Cauchy surface. No new definition and no new hypothesis is introduced.",
+  "findings": [],
+  "questions": [
+    "Inherited, not resolved here: the levels are lean-causal Cauchy surfaces (Causality.IsCauchySurface), while colI_v1.tex l.2451 defines Cauchy surfaces as space-like (smooth) surfaces; the reading taken is the lean-causal one, as the roadmap and N43 section 3 state it. Whether it is of record for bbsprop:ghtime (l.2476-2484) is the author's ruling on T-bbs-s6-ghtime."
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.IsParticleStructure.Jminus_ne_singleton",
+    "GX.SingularChartStructure.IsParticleStructure.Jplus_ne_singleton"
+  ],
+  "kb_proposals": [
+    "Geroch's (i)=>(ii) at a T2, second countable particle structure at kappa = -1 with lean-causal GH is GX.SingularChartStructure.IsParticleStructure.exists_cauchyTimeFunction (Cauchy time function, strict along <=, every level a Cauchy surface); only GloballyHyperbolic is still an input.",
+    "J^pm(p) /= {p} at every point of a T2 particle structure for every Causality of record is IsParticleStructure.Jminus_ne_singleton / Jplus_ne_singleton (Z^pm plus noIsolatedPoint); no line or timelike-curve case split is needed.",
+    "GX.E0Spear.isCauchySurface_level is stated for X : Type only although its proof is universe-free; lean-causal's universe-polymorphic Causal.Causality.IsCauchyTimeFunction.isCauchySurface_level lives in Causal.Flat.SplittingFull, whose olean is not built at lean-gx's pin, so ParticleGeroch inlines the argument. A candidate for lean-causal's core (Causal.Geroch) or for generalising the Spear lemma."
+  ],
+  "notes": "Imports GX.Lorentz.ParticleMeasures (strict) and Causal.Geroch (DEC-33, Lorentz module); causal_import_gate ok. Typechecks with -DwarningAsError=true, after import GX (no clash) and through the whole scaffold root. One import line added to scaffold/GXScaffold.lean. The roadmap names GX/Lorentz/ParticleGeroch.lean as the graduation path."
+}

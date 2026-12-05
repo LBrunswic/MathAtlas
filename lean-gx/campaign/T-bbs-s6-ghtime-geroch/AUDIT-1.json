@@ -1,0 +1,28 @@
+{
+  "target": "T-bbs-s6-ghtime-geroch",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "(none: research target; bbsprop:ghtime is needs-ruling on T-bbs-s6-ghtime)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No **`label`** mark in ParticleGeroch.lean (grep '**`' returns 0); bbsprop:ghtime appears only unmarked in backticks, with SCOPE (a) saying it is not marked. papers/bbs/certificate/curation.toml is unmodified (its bbsprop:ghtime row l.389-391 stays blocked_on T-bbs-s6-ghtime). exists_cauchyTimeFunction is exactly the roadmap statement: the hypotheses are [T2Space M], [SecondCountableTopology M], A.IsParticleStructure at kappa = -1, C.toPrecausality = A.precausality (the record identification, not a causal assumption) and C.GloballyHyperbolic, which is the only causal hypothesis. The conclusion is ∃ T, C.IsCauchyTimeFunction T ∧ (∀ x y, C.le ⊤ x y → x ≠ y → T x < T y) ∧ ∀ a, C.IsCauchySurface (T ⁻¹' {a}). #print confirms these are lean-causal's own definitions at pin 51cbb004: IsCauchyTimeFunction = IsTimeFunction ∧ limits ±∞ along every inextensible causal curve on univ; IsCauchySurface = IsCauchySurfaceOn ⊤ (every inextensible causal curve meets S exactly once); GloballyHyperbolic = IsCausal ∧ compact diamonds. #check shows no MeasurableSpace or BorelSpace in the statement: borel M is introduced by letI inside the proof, which is honest. The docstring's > quote matches colI_v1.tex l.2482-2483 verbatim. SCOPE (a) discloses that lean-causal Cauchy surfaces are not the smooth space-like ones of l.2451, and leaves that reading to the author."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "pgrep showed no lake build running. `taskset -c 0-11 lake build GXScaffold.Lorentz.ParticleGeroch` succeeded (8889 jobs). `lake env lean -DwarningAsError=true` on the file printed nothing; the file sets no option. #print axioms on Jminus_ne_singleton, Jplus_ne_singleton, exists_cauchyTimeFunction and exists_particleGeroch_instance gives [propext, Classical.choice, Quot.sound] each. The probe ran from campaign/ and was deleted afterwards."
+  },
+  "checks": {
+    "every_level_step": "Sound. It is GX.E0Spear.isCauchySurface_level (Spear.lean l.2187) inlined line for line, with T renamed tau and hcaus supplied as hSC.isCausal. The steps are: reparametrise the inextensible curve to R (Inextensible.reparam), take the limits ±∞ from IsCauchyTimeFunction, use the intermediate value theorem for existence, and use strict monotonicity along le_of_le for uniqueness. Inlining it is justified: the Spear lemma is stated for X : Type, and M here is Type*. The kernel checks the proof.",
+    "J_ne_singleton": "Sound, and of exactly the type geroch_i_imp_ii asks (∀ p, C.Jminus ⊤ {p} ≠ {p}, and the same for Jplus). Jminus goes through CauchySlabsLevin.noPastEndpoint_of_mem_Zminus ((∀ p, p ∈ C.Zminus) → (∀ x, ¬IsOpen {x}) → NoPastEndpoint), fed by mem_Zminus_inter_Zplus (for every D of record) and IsParticleStructure.noIsolatedPoint [T2Space]. Jplus is direct: Zplus at univ gives y ∈ I+(p); J+(p) = {p} forces y = p and I+(p) = {p}; isOpen_Iplus then contradicts noIsolatedPoint. The route differs from the roadmap's case split (the line at a singular point, a timelike AdS curve at a regular one), and the REPORT discloses that.",
+    "instance": "exists_particleGeroch_instance has the expected type. Its witness is the static diamond domain M_c about the vertex of e(e(L)), cone angle pi, from exists_staticParticleDomain_instance. It carries T2Space, SecondCountableTopology, sing.Nonempty (the singular set is non-empty), adsParticleCausality hB GloballyHyperbolic, and the full conclusion for that causality. So the hypotheses of exists_cauchyTimeFunction are satisfiable with a non-empty singular set, which means the theorem is not vacuous.",
+    "gates_names": "scripts/causal_import_gate.py reports ok (DEC-33). The file elaborates after `import GX` with no clash, and `lake env lean scaffold/GXScaffold.lean` (the whole scaffold root, now importing ParticleGeroch) elaborates cleanly. The existing Jminus_ne_singleton and Jplus_ne_singleton in GX/BTZ/Causality.lean and E0 live in other namespaces and do not clash. There is no not_… declaration.",
+    "scope": "In lean-gx, git status shows only scaffold/GXScaffold.lean (one import line added), scaffold/GXScaffold/Lorentz/ParticleGeroch.lean (new), the campaign directory, and Lorentz/CauchyLocalRegular.lean, which belongs to the concurrent closer. The papers/*/restatements, RESTATED.md and roadmap.toml status changes predate the audit and belong to other loops or to the dispatcher. None of them are in this closer's scope, and none touch bbsprop:ghtime.",
+    "docstring_contract": "lean-causal kb 0006 is met. The title is present, no label is marked, the paper sentence is quoted in a > block, and the hypothesis checklist and SCOPE (disclosed) are present and true. The Provenance line is present."
+  },
+  "findings": []
+}
