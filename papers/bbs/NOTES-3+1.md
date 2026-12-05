@@ -7090,3 +7090,305 @@ The assembly of § 5, `GX/Lorentz/CauchyStronglyCausal.lean`, waits on the pin b
   *Refuted* by a member of the Cauchy class that is not strongly causal. That would also refute
   `bbsdef:singular_ads_spacetime_globally`'s use at l.2465 together with Geroch's (iii)⇒(i).
 - **§ 6:** a compiled `ParticleLocalSC.lean` with the elliptic local model as instance.
+
+## N42 (2026-12-05) — after the static chart of a line point (`LineStaticCausalLine`, `VertexStaticChart`), `ParticleLocalSC` and the chart dedup: three BBS steps that do not wait on the Geroch engine; a static diamond about the vertex of `e(𝔢(L))` is a globally hyperbolic particle structure with a singular line; the closure lemma's edgelessness is the graph argument of l.2338–2361 read in the static chart, with no wedge and no `θ < 2π`; the curves of record of any particle structure cross the static chart both ways
+
+*The planner's entry (plan of 2026-12-05, BBS, thirty-fifth), for T-bbs-s6-gh-particle and
+T-bbs-s6-closure-lemma (re-planned) and the new targets T-bbs-s6-gh-particle-domain,
+T-bbs-s6-closure-graph, T-bbs-s6-particle-static-curves (ready), T-bbs-s6-gh-particle-record
+(planned). **[l]** quotes a strict declaration of lean-gx at the hub's `HEAD` f43aa0a0, or of
+lean-causal at lean-gx's pin 51cbb004 (read in `lean-gx/.lake/packages/Causal/lean-causal/`), with
+file and line; **[p]** quotes the paper (`papers/bbs/legacy/labeled/colI_v1.tex`). **[r]** is the
+planner's reasoning, checked against the declarations it names, not compiled. The brief asked for
+BBS work that does not depend on T-ett-geroch-engine-strict (the author's question); OQ-175 and
+that target are untouched. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1. What the engine blocks.** Only the global theorems of the Cauchy class: strong
+  causality of a member (T-bbs-s6-cauchy-sc-assembly) and GH of a member
+  (T-bbs-s6-cbg-causal-inputs), both through `GerochEquiv`'s chain lemmas. Anything proved on
+  one explicit domain, or locally at a line point, does not wait on it.
+- **§ 2. A GH particle structure with a singular line [r].** The static chart of the vertex sends
+  a ball of `e(𝔢(L))` onto an open set of `ℝ × H_α` containing `(0, apex)`. A small static
+  diamond `D_c = {|t| < c − d(apex, ·)}` lies in that open set. Its preimage `M_c`, with the
+  restricted structure and Causality, is causally isomorphic to `D_c`. So it is globally
+  hyperbolic, Tarentin and push-up, and the slice `t = 0` is a lean-causal Cauchy surface.
+  Its singular set is the segment of the line inside `M_c`, which is non-empty. This is the
+  second candidate of N35 § 4, now without new mathematics. Ready:
+  T-bbs-s6-gh-particle-domain.
+- **§ 3. Its Cauchy surface of record [r].** For `IsCauchySurfaceFor`, the slice must also be a
+  space-like surface of record and acausal for FutPast's curves:
+  - the curve clauses follow from `staticLe_of_isCurve_kle` and the intermediate value theorem;
+  - the `C¹` clause off the line follows from `isIso_regChart` and
+    `adsCoverStructure_isSpacelikeC1_adsSlice`.
+
+  Planned: T-bbs-s6-gh-particle-record, on § 2. It is the first member of the Cauchy class with
+  a singular point.
+- **§ 4. The closure lemma's edgelessness [r].** N17 § 5 asked for a separation statement at a
+  line point and found none. The static chart gives one:
+  - near a line point, `S ∩ M*` is the graph of a 1-Lipschitz function over a punctured ball of
+    `H_α`;
+  - the graph extends over the apex;
+  - every causal curve from `I⁻_U(x)` to `I⁺_U(x)` crosses the extended graph, by the
+    intermediate value theorem.
+
+  The printed wedge (l.2352–2358) is the flat picture of the same cone. In the static form there
+  is no wedge, and `θ < 2π` is not used. The lemma splits into:
+  - a model-free graph lemma (ready: T-bbs-s6-closure-graph);
+  - the curve bridge at every line point of a particle structure (ready:
+    T-bbs-s6-particle-static-curves);
+  - the assembly (T-bbs-s6-closure-lemma, planned on both).
+- **§ 5. Not in reach, with reasons:**
+  - T-bbs-s6-static-maximal: on T-bbs-s6-cauchy, through T-bbs-s6-stable;
+  - T-bbs-s6-stable: the « if » needs the wider-cone Causality near the lines to belong to the
+    class `𝒦`, which is a class axiom, not a chart fact;
+  - T-bbs-s6-cauchy: `bbsprop:ghtime` by Levin needs GH of a member, so the engine;
+  - T-bbs-ads-wedge-chart, T-bbs-ads-btz-lines: the static chart is for time-like lines only;
+  - T-bbs-ctc-vertex-curves, T-bbs-vertex-germ-rigidity-general: `VertexGermSuspension` and
+    `LineGermModel` are about the links `𝔢(L)` of lines, not about a general `Σ′`.
+
+### 1. What the engine blocks
+
+**[l]** `GX/Lorentz/CauchyClass.lean` l.134–136 defines the Cauchy class as
+`causalExtensionTargets N B D ∧ B.IsGloballyHyperbolicFor D`. Its two global open inputs, strong
+causality and GH of every member, are the two targets planned on T-gx-causal-pin-bump-geroch.
+Nothing below quantifies over the class. Each statement is either about one explicit domain
+(§§ 2–3) or local at a point (§ 4), so none of them needs `exists_antitone_chain` or
+`globallyHyperbolic_of_isCauchySurface_of_isOpen`.
+
+### 2. A static diamond about the vertex
+
+**[l]** `GX/Lorentz/LineStaticCausalLine.lean` l.169–175 (docstring of
+`…PushAngle.exists_lineStaticChartIso`):
+
+> for every small `ε > 0`, an open partial homeomorphism
+> `e` with source the ball `Susp.ball ε` about the vertex of `e(𝔢(L))`, onto an open neighbourhood
+> of `(0, apex)` in `ℝ × H_α`, `α = C.coneAngle`, given by the static coordinates; the vertex to
+> `(0, apex)`, the singular points exactly to `ℝ × {apex}`
+
+and its statement ends (l.186–190) with `Causal.ChartIso C' (Causal.staticCausality (SphHemiCone
+C.coneAngle)) e` for every Causality `C'` of record.
+
+**[l]** `GX/Lorentz/StaticDomainCausal.lean` l.286–288 (`staticDomain_causalInputs`):
+
+> **The causal inputs of a static domain**: the subtype
+> `((staticCausality X).restrict W).toSubtype`, `W = {-g(x) < t < f(x)}`, is globally hyperbolic,
+> Tarentin and push-up.
+
+It takes `f`, `g` 1-Lipschitz, with every superlevel set `{c ≤ f}` and `{c ≤ g}` compact for
+`c > 0` (l.289–291).
+
+**[r]** The construction:
+- Take `e` from `exists_lineStaticChartIso`. Its target is open and contains `(0, apex)`, so it
+  contains a product `(−δ, δ) × B(apex, δ)`.
+- For `0 < c ≤ min(δ, π/4)`, put `f = g = c − rad`. It is 1-Lipschitz, by
+  `SphHemiCone.lipschitzWith_timeBound` shifted by a constant. Its superlevel set `{c′ ≤ f}` is
+  the closed ball of radius `c − c′ < π/2` about the apex, which is compact
+  (`SphHemiCone.isCompact_closedBall_apex`).
+- `D_c = staticDomain g f` lies in `(−c, c) × B(apex, c)`, so inside the target.
+- Put `M_c = e.source ∩ e⁻¹(D_c)`, an open set of `Susp (BiSusp L)`.
+- `B := (Δ.liftedSusp.kSuspStructure (−1)).restrictOpens M_c` is a particle structure, by
+  `GammaLinkCircle.DevData.isParticleStructure` (`GX/BBS/ParticleStructure.lean` l.282) and
+  `IsParticleStructure.restrictOpens` (`GX/BBS/RestrictOpen.lean` l.255).
+- Take `D := (C′.restrict M_c).toSubtype`, with `C′` a Causality of record.
+- The chart restricted to `M_c` is a homeomorphism onto `D_c`. The `ChartIso` restricted to the
+  opens of `M_c` is then an `IsCausalIso` of the two subtypes, by lean-causal's
+  `isCausalIso_iff_chartIso` (`Causal/CausalIsoInvariance.lean` l.322) read on the subtype. This
+  restriction lemma is not in the library, and it is the only new general lemma here.
+- So `D` is globally hyperbolic (`IsCausalIso.globallyHyperbolic_iff`, l.396) and causal
+  (`isCausal_iff`, l.377). It is Tarentin and push-up, either through the iso or directly by
+  `GX/Lorentz/ParticleCausalLocal.lean`.
+- The slice `T = {y | (e y).1 = 0}` is a lean-causal Cauchy surface of `D`. It is the transport
+  of `isCauchySurfaceOn_staticDomain_self` (`GX/Lorentz/StaticDomainCauchy.lean` l.408–413).
+  Complete superlevel sets come from compact ones, and `D_c` is symmetric, so `f = g`. The slice
+  is acausal and achronal by `staticCausality_isAcausal_slice` (l.416–418).
+- `B.sing` contains the vertex, since `(e y).2 = apex ↔ y ∈ sing`. So it is non-empty.
+- `M_c` is T2 (`C.t2Space_suspSusp`). It is second countable as a subspace of `Susp (BiSusp L)`,
+  which is second countable by `GammaLinkCircle.DevData.secondCountableTopology_geroch_sing` (`GX/BBS/GerochSing.lean`
+  l.353–355). So
+  `(M_c, B, D)` is in `causalExtensionTargets` (`GX/BBS/ExtensionSeq.lean` l.150–152).
+
+What this instantiates:
+- **[l]** `GX/Lorentz/LineInextensible.lean` l.63–65: « (iv) at `κ = −1` has no non-vacuous
+  instance in the library. Its hypothesis `(A.adsParticleCausality hA).IsCauchySurface Σ` with
+  `A.sing` nonempty asks a globally hyperbolic particle structure with a singular point ».
+- **[l]** `GX/Lorentz/GerochLines.lean` l.64–65: « No instance of the hypotheses with `A.sing`
+  non-empty ».
+
+Both ask lean-causal's `IsCauchySurface` only, which § 2 gives. `M_c` is connected, as the
+preimage of a diamond that is a union of vertical segments over a connected ball. The Causality
+of record there is `adsParticleCausality` (`causality_eq_of_toPrecausality_eq`). Levin's
+reduction `IsParticleStructure.causalInputs_of_levin` (`GX/Lorentz/CauchySlabsLevin.lean`)
+then gives (K)'s data at `M_c`, as `adsStaticDomain_causalInputs_K` does for the regular member
+(`GX/Lorentz/StaticDomainMember.lean` l.102–112).
+
+File, DEC-33 (a Lorentzian module importing lean-causal): `lean-gx/GX/Lorentz/StaticParticleDomain.lean`.
+
+### 3. The Cauchy surface of record of the diamond
+
+**[l]** `GX/BBS/CauchySurface.lean` l.99–101:
+
+> `C.toPrecausality = A.precausality ∧ A.IsSpacelikeSurface S ∧ A.IsAcausal S ∧
+>     C.IsAcausal S ∧ C.IsAchronal S ∧ C.IsCauchySurface S`
+
+and `GX/BBS/Achronal.lean` l.290–291: « `IsClosed S ∧ A.IsEdgeless S ∧ A.IsLocallyAcausal S ∧
+A.IsSpacelikeC1 (S ∩ A.singᶜ)` ».
+
+**[r]** The clauses § 2 does not give:
+- *`A.IsAcausal T` for FutPast's curves.* Take a non-trivial causal curve of record from `T` to
+  `T`. **[l]** `GX/Lorentz/LineStaticForward.lean` l.251–255 (`staticLe_of_isCurve_kle`: « A
+  causal curve of record gives a static causal curve ») makes `t ∘ e ∘ γ` non-decreasing, with
+  `d(x(γ s₁), x(γ s₂)) ≤ t(γ s₂) − t(γ s₁)` (`dist_le_of_isCurve_kle`, l.204–208). With `t = 0`
+  at both ends, `x` is constant too, so `γ` is constant because `e` is injective. Its window
+  hypotheses (`hcos`, `|Δt| < π/2`) hold on `M_c` for `c ≤ π/4`.
+- *Edgeless.* A point of `I⁻_U(y)` has `t < 0`, by the `ChartIso` and `staticLt` against
+  `(0, x(y))`, and dually. The intermediate value theorem on `t ∘ e ∘ γ` then puts a point of
+  `γ` on `T`.
+- *Closed in `M_c`.* It is a preimage of `{t = 0}`.
+- *`C¹` off the line.* **[l]** `GX/Lorentz/LineStaticCausal.lean` l.788–792:
+
+  > **The sector chart is an isomorphism of singular AdS structures** onto its image in `ũAdS₃`
+
+  and `regChart_apply` (l.694–696) sends `z` to `AdSCover.mk (t(z)) (…)`, so `T ∩ source` goes
+  into `adsSlice 0`. **[l]** `GX/BBS/AdSSlice.lean` l.189–194 proves `adsSlice c` space-like
+  `C¹` in every chart of `ũAdS₃`. `IsIso.isSpacelikeC1_image` (`GX/BBS/CauchyEmbedding.lean`
+  l.366) moves the clause along an isomorphism. Here it is used for the inverse of the sector
+  chart, which is an `IsIso` the other way: either a lemma `IsIso.symm` at κ (the HS form exists,
+  `GX/BBS/HSApexDegree.lean` l.96), or the pointwise clause re-proved through `isIso_regChart`'s
+  second field. That is the one step with a choice. Every regular point of the ball lies in a
+  sector chart (`…exists_mem_regChart_source`, `GX/Lorentz/LineStaticDevRel.lean` l.513).
+
+Then `(M_c, B, D)` is in `cauchyExtensionTargets` with `B.sing ≠ ∅`. That is the first singular
+member of the Cauchy class, and the instance T-bbs-s6-cauchy-sc-assembly and
+T-bbs-s6-cbg-causal-inputs will want for their corollaries. File:
+`lean-gx/GX/Lorentz/StaticParticleCauchy.lean`. Planned on § 2's file, which defines `M_c`.
+
+### 4. The closure lemma at a line point
+
+**[p]** l.2338–2340: « In the regular case, closed edgeless locally achronal subsets are embedded
+locally Lipschitz surfaces. More precisely, in the coordinates $(z,t)$ defined in
+section~\ref{sub.localcoord}, they are graphs of $1$-Lipschitz maps defined on $D$. »
+l.2352–2353: « The acausal subset is then the graph of a $1$-Lipschitz map $\varphi$ over the disk
+minus the wedge. » l.2359–2360: « This extension over the entire $D \setminus \{ 0 \}$ is then
+clearly $1$-Lipschitz. It therefore extends to $0$. »
+
+**[l]** `GX/BBS/ClosureAchronal.lean` l.67–68: « **(a) Partial for the row**: the edgelessness of
+the closure (l.2364, and the Lipschitz and Hölder discussion of l.2341–2361 that the paper calls
+its proof) is not proved here. » Its core, `not_lt_of_mem_closure` (l.122–128): no two points of
+`closure S` satisfy `x ≪_U y`, for `S ⊆ M*` achronal inside `U ∩ M*`, every open `U`, every cone
+angle.
+
+**[r] The argument in the static chart.** Take `x ∈ closure S` on a line, and `e` a static chart
+at `x` with `e x = (t₀, apex)` (§ 4b). Let `D_r = {|t − t₀| < r − d(apex, ·)}` lie in its target,
+put `U = e⁻¹(D_r)`, and let `S_r = e(S ∩ U)`.
+- **(L)** For `p, q ∈ S_r`, `|t_p − t_q| ≤ d(x_p, x_q)`. Otherwise `p ≪ q` in `D_r`, because a
+  static diamond is chronologically convex: along the straight static curve, `t_q − t(s) ≥
+  d(x(s), x_q)` and `r − d(apex, ·)` is 1-Lipschitz. The `ChartIso` then gives `≪_U` between two
+  points of `S`, which `not_lt_of_mem_closure` forbids. In particular `S_r` meets each vertical
+  line at most once, so `S_r` is the graph of a 1-Lipschitz `f` over its projection
+  `P ⊆ B(apex, r) ∖ {apex}`.
+- **(O)** `P` is open. At `s ∈ S`, edgelessness in `M*` gives a `U_s` in which every causal curve
+  from `I⁻(s)` to `I⁺(s)` meets `S`. The pulled-back vertical segments over points near `x_s`
+  are such curves, time-like and off the line (§ 4b (iv)).
+- **(C)** `P` is closed in `B(apex, r/2) ∖ {apex}`. By (L) and `(t₀, apex) ∈ closure S_r`,
+  `|f − t₀| ≤ d(apex, ·)`, so over `B(apex, r/2)` the graph stays inside `D_r`. A limit of graph
+  points over a point `p ≠ apex` is a point of `M*` in `closure S`, so it is in `S`, as `S` is
+  closed in `M*`.
+- **(K)** `B(apex, r/2) ∖ {apex}` is connected: it is the image of `(0, r/2) × ℝ/αℤ` in polar
+  coordinates. So `P` is the whole punctured ball, and `f` extends to `f̄` over the apex with
+  `f̄(apex) = t₀`. Then `closure S ∩ e⁻¹(D′)` is the graph of `f̄`, `D′` the diamond over
+  `B(apex, r/2)`.
+- **(E)** The edge condition at `x` in `U′ = e⁻¹(D′)`. A point `p ∈ I⁻_{U′}(x)` has
+  `t_p < t₀ − d(apex, x_p) ≤ f̄(x_p)`. A point of `I⁺` has `t > f̄`. Along a causal curve `γ` of
+  record in `U′` between them, `t − f̄ ∘ x` is continuous and changes sign, so `γ` meets the
+  graph, which is `closure S`.
+
+At regular points of `closure S` (in `S`, as `S` is closed in `M*`) the edge condition of `S` in
+`M*` is the one in `M`, on a neighbourhood inside `M*`. With ClosureAchronal's achronality, the
+closure is closed, edgeless and achronal. Nothing uses `θ < 2π`: the 1-Lipschitz bound is for the
+metric of `H_α`, which is what (L) produces for every `α > 0`. Under DEC-213 (generalisation)
+the statement of record is for `A.IsParticleStructure`, the massive form being a corollary, as
+DEC-267 (a) already did for the achronality half. A DEC row is to be written by the master.
+
+**§ 4a, model-free.** Steps (L)–(K) and the separation in (E), stated for:
+- `X` a metric space, `a ∈ X`, `t₀ ∈ ℝ`, `r > 0`;
+- `S′ ⊆ ℝ × X` a subset of the diamond off the vertical through `a`, relatively closed there;
+- the Lipschitz bound (L) on `S′`, the openness (O) of its projection, `(t₀, a) ∈ closure S′`;
+- the punctured ball `B(a, r/2) ∖ {a}` preconnected.
+
+Conclusion: a 1-Lipschitz `f̄ : X → ℝ` with `f̄ a = t₀`, the graph equality, and the separation
+for every continuous path in the small diamond. Plus the instance for `H_α`:
+`SphHemiCone.isPreconnected_ball_diff_apex`.
+
+File: `lean-gx/GX/Lorentz/StaticGraph.lean`. It imports `GX.Lorentz.SphericalCone` and
+`GX.Lorentz.StaticDomainCausal` for the diamond's chronological convexity. It is model-free, but
+in GX/Lorentz/ by DEC-33, since it states the convexity through lean-causal's
+`staticCausality`.
+
+**§ 4b, the curve bridge.** At every singular point `x` of a particle structure `A` at `κ = −1`,
+put together what exists only in the model `e(𝔢(L))`:
+- **(i)** `e = φ ≫ lineStaticChart`, with `φ` the vertex reading of `x`
+  (`IsSingLinePointVia`, from `hA x hx`), `e x = (t₀, apex)`;
+- **(ii)** the `ChartIso` from every Causality of record on a neighbourhood `U` of `x`;
+- **(iii)** `e⁻¹(ℝ × {apex}) ∩ U = A.sing ∩ U`;
+- **(iv)** every causal curve of record of `A` in an open `V ⊆ U` gives `staticLe` in `e(V)`
+  between any two parameters (`staticLe_of_isCurve_kle` through
+  `SingularChartStructure.IsIso.isCurve_model_all`, `GX/BBS/FutPastConverseAll.lean` l.422);
+- **(v)** every static `c`-Lipschitz graph in `e(V)`, `c ≤ 1`, pulls back to a causal curve of
+  record of `A`, time-like if `c < 1`. **[l]** `GX/Lorentz/LineStaticConverse.lean` l.200–203
+  (`isCurve_lineStaticGraph`): « **A static graph in the image of the window is a curve of
+  record of the model**: causal for `c ≤ 1`, time-like for `c < 1`. » It is carried by
+  `IsIso.isCurve_symm_comp` (`GX/BBS/CauchyEmbedding.lean` l.296);
+- in particular, a vertical segment over a point other than the apex is a time-like curve of
+  record with values in `V ∩ A.regOpens`.
+
+`U` is the preimage of a `lineWin` of radius `η ≤ π/4` (`GX/Lorentz/LineStaticDevRel.lean`
+l.652), shrunk into `φ`'s source. File: `lean-gx/GX/Lorentz/ParticleStaticCurves.lean`.
+
+The assembly, T-bbs-s6-closure-lemma, is then `lean-gx/GX/Lorentz/ClosureEdgeless.lean`. It
+imports both files and `GX.BBS.ClosureAchronal`.
+
+### 5. The other candidates
+
+- **T-bbs-s6-static-maximal.** Its step (2) is MGHD uniqueness for regular κ = −1 structures with
+  Cauchy surface ℍ², through `bbscor:splitting`. That is T-bbs-s6-cauchy, which waits on
+  T-bbs-s6-stable. The static chart does not touch it. Still planned.
+- **T-bbs-s6-stable.** The « if » needs a chronological Causality near the lines dominating
+  `g₀` *in the class `𝒦`* (DEC-270, N16 § 3). The static chart supplies a candidate: the static
+  Causality with cones of slope `λ < 1`, `t₂ − t₁ ≥ λ d`. Whether it lies in `𝒦` is a property
+  of `𝒦`, not of the chart (`GX/BBS/StableClass.lean`). Not made ready.
+- **T-bbs-s6-cauchy.** Its rows are `bbsrem:defined_cauchy_surfaces_smooth`, `bbsprop:ghtime` and
+  `bbscor:splitting`.
+  - `bbsprop:ghtime`'s « GH ⇒ time function » holds at § 2's domain by Levin
+    (`exists_timeFunction_of_secondCountable`).
+  - For a general member it needs GH, so the engine.
+  - « time function ⇒ GH » is false as printed for causalities without a Cauchy surface. That
+    is the paper's own reading, through stable causality, so it stays on T-bbs-s6-stable.
+- **T-bbs-ads-wedge-chart, T-bbs-ads-btz-lines.** Every static-chart declaration assumes a
+  time-like line (`minkQ (C.pt) < 0`, `GX/Lorentz/ConeSliceLine.lean` l.120–121). The tachyon
+  and Misner lines are space-like, and their link has no static coordinates, so no step moves.
+- **T-bbs-ctc-vertex-curves, T-bbs-vertex-germ-rigidity-general.**
+  **[l]** `GX/BBS/VertexGermSuspension.lean` l.4 and its outcome speak of « a vertex germ
+  isomorphism of `e(𝔢(L))` ». `LineGermModel.lean` is likewise about `e(𝔢(L₁))` into
+  `e(𝔢(L₂))`. The sorry of `lean-gx/scaffold/GXScaffold/BBS/InteractionClauseOpen.lean` l.52 is
+  at the vertex of `e(Σ)` for a general `Σ` with `𝒮 = ∅`, an interaction. Its open case is still
+  N14 § 1's: a holonomy fixing a null vector. Not in reach.
+
+### What would settle this entry
+
+- **§ 2:** a compiled `StaticParticleDomain.lean`, with:
+  - `(M_c, B, D) ∈ causalExtensionTargets`;
+  - `B.sing.Nonempty`;
+  - `D.GloballyHyperbolic ∧ D.Tarentin ∧ D.PushUp`;
+  - `D.IsCauchySurface T`;
+  - the instances of LineInextensible (iv) and GerochLines (i)–(iii) at `M_c`.
+
+  *Refuted* if `D_c` cannot be put inside the chart's target, which contradicts the openness of
+  `e.target`.
+- **§ 3:** `B.IsCauchySurfaceFor D T`, hence `(M_c, B, D) ∈ cauchyExtensionTargets`. *Refuted* by
+  a non-trivial causal curve of record from `T` to `T`, which (iv) excludes.
+- **§ 4:** `StaticGraph.lean`, `ParticleStaticCurves.lean`, then `ClosureEdgeless.lean` proving
+  `bbslem:closure_closed_edgeless_achronal` in full, every cone angle. *Refuted* by a particle
+  structure with a closed edgeless achronal `S ⊆ M*` whose closure has an edge point on a line.
+  By (E) that needs `P ≠` the punctured ball, against (K).

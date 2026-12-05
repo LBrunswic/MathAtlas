@@ -2200,3 +2200,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: 806d6e8c 988768d8
 - next: the planner; the strong-causality assembly and global hyperbolicity wait on the author's answer about the Geroch engine (T-ett-geroch-engine-strict)
+
+## 2026-12-05 09:50 · plan (BBS, thirty-fifth)
+- planner: N42. Only the global theorems over the Cauchy class wait on the Geroch engine; one explicit domain or a local statement does not. A GH particle structure with a singular line from the static chart (a small static diamond's preimage in e(𝔢(L))); the closure lemma's edgelessness by the paper's graph argument read in the static chart (θ < 2π unused); not in reach: static-maximal, stable, cauchy (general), the wedge charts (space-like lines), the general vertex germ
+- ready: T-bbs-s6-gh-particle-domain (StaticParticleDomain), T-bbs-s6-closure-graph (StaticGraph, model-free), T-bbs-s6-particle-static-curves (ParticleStaticCurves); planned T-bbs-s6-gh-particle-record (StaticParticleCauchy), the closure lemma routed (ClosureEdgeless)
+- delegated ruling DEC-287: bbslem:closure_closed_edgeless_achronal of record for every particle structure (every cone angle), the massive form a corollary; « closed edgeless subset of M* » as in DEC-267 (c)
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: the three ready targets
