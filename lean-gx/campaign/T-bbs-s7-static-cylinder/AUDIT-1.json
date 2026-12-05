@@ -1,0 +1,47 @@
+{
+  "target": "T-bbs-s7-static-cylinder",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:singular_spacetime_homeomorphic_neighborhood",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Not marked (no **`label`** in the file); REPORT status partial, as the roadmap block requires. Against l.3019-3029 and the roadmap block (a)/(c): the cylinder (s0-d,s0+d) x B(x,d) is open, contains p, forms a basis of nhds p (HasBasis, all d>0); I+(p) and I-(p) are computed for staticCausality; the caps frontier(U) cap I+-(p) = {s0+-d} x B(x,d) = I+-(p) cap {s = s0+-d} are proved, which is the paper's I+-(p) cap S+- = partial+-C; S- subset I-(S+). In M(S), for every Causality C of record (C.toPrecausality = A.fuchsK.precausality), staticCyl_of_record carries every clause (no CompleteSpace), and cylinder_slices_of_record gives S+- Cauchy surfaces of record and IsSpacelikeSurface (whose definition, GX/BBS/Achronal.lean:290, includes IsClosed, so « closed » is carried), disjoint, each homeomorphic to S. CompleteSpace S is added only for the Cauchy clauses, which go beyond the printed « spacelike slices »; disclosed. The ball and disc clauses (l.3023-3024) are left to T-bbs-s7-cone-ball and disclosed in SCOPE. Generalisation to R x X, X any geodesic metric space, is a genuine widening."
+    },
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Not marked; status partial. First bullet: the static cylinders are a neighbourhood basis (nhds_hasBasis_staticCyl), with full cylindricity waiting on the disc clause, disclosed. Second bullet (l.3038, quoted verbatim in three docstrings: « There is an open retract $M'$ of $M$ whose boundary is $S_-\\cup S_+$. »): the refutation is genuine under the standard meaning of « retract » (the image of a continuous self-map fixing it pointwise, GX.IsRetract) and « boundary » as topological frontier: in a T2 space a retract is closed, an open closed set has empty frontier, and S- cup S+ is non-empty. not_isRetract_open_frontier_levels has satisfiable hypotheses (the open slab satisfies them, frontier_openSlab), so it is not vacuous. The reading is fair: an open subset of a manifold has no manifold boundary, so reading « boundary » as manifold boundary does not rescue the clause either. Corrected forms proved: the open slab is open, has frontier S- cup S+, contains the caps in its frontier, is homeomorphic to S x R; its closure is a strong deformation retract via the clamp homotopy. The l.3053 consequence is put « in the proof, not the statement », correctly. See the minor finding on the weak-sense reading of « deformation retract »."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "Rerun on node1: `lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/StaticCylinder.lean` exits 0 with no output; no set_option or linter option in the file; `lake build GXScaffold.Lorentz.StaticCylinder` succeeds (8897 jobs); `scripts/causal_import_gate.py` ok (DEC-33); `lake env lean scaffold/GXScaffold.lean` (the whole scaffold root) is clean, and so is a probe importing both GX and the module. #print axioms on all 31 named declarations: [propext, Classical.choice, Quot.sound] or none (GX.IsRetract). The probe was written under the campaign directory and deleted. Instance probes elaborated: IsStrongDeformationRetract (Icc 0 1 x univ : Set (R x R)) from isStrongDeformationRetract_closedSlab zero_le_one, IsRetract from .isRetract, IsRetract (univ : Set R) by id, and the instance of not_isRetract_open_slab at X = R. The REPORT's HypPlaneCone instances (staticCyl_apex, not_isRetract_open_slab_self, cylinder_of_record_self, the last through selfConeStructure θ, isConeMetric_self and adsParticleCausality_toPrecausality) build."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "campaign/T-bbs-s7-static-cylinder/REPORT.json labels[1].findings[1]; StaticCylinder.lean:40",
+      "what": "The report says l.3053's « open deformation retract » fails like l.3038 because a strong deformation retract is a retract. That holds under the strong (and Hatcher's main) reading. Under the weak sense of a deformation retraction (Hatcher, Ch. 0: a homotopy f_t from id with f_1(M) in M' and f_t(M') in M' for every t), the open slab (s0-d, s0+d) x S is a deformation retract of R x S: clamp into a compact sub-interval. So l.3053 has a fair reading in which it holds. This is in a proof rather than a statement, and the report already words it so, but the author should see the weak reading next to the refutation. It also suggests that the « retract » at l.3038 is a slip of terminology for a homotopy-equivalent open slab, which is correction (i) in the REPORT's question.",
+      "fix": "Add the weak-sense reading to the finding and to the corrected-form question. Optionally prove that the open slab is a weak deformation retract (a one-line variant of isStrongDeformationRetract_closedSlab) for T-bbs-s7-cylindrical."
+    },
+    {
+      "severity": "minor",
+      "where": "StaticCylinder.lean:103-108; REPORT.json kb_proposals[0]",
+      "what": "GX.IsRetract.isClosed proves again what mathlib already has as Function.LeftInverse.isClosed_range (Mathlib/Topology/Separation/Hausdorff.lean:536, docstring « Retract subspaces of Hausdorff spaces are closed »). This is not a name clash: mathlib v4.31.0 defines no topological IsRetract or IsStrongDeformationRetract (only the category-theoretic Retract and RetractArrow), and the names are unused in GX, scaffold, lean-causal and lean. But the kb proposal « Mathlib at this pin has no topological retract » should name the existing lemma.",
+      "fix": "Add the mathlib lemma to the kb proposal and the docstring, or derive IsRetract.isClosed from it."
+    },
+    {
+      "severity": "minor",
+      "where": "StaticCylinder.lean:16,20,23",
+      "what": "The tex line references are off by one to two lines. The quote cited as l.3054-3055 is at l.3053-3054. The remark quote cited as l.3033-3038 is at l.3035-3038. The definition quote cited as l.3020-3028 starts at l.3021 (\\label is l.3019). The quoted text is verbatim.",
+      "fix": "Change the references to l.3053-3054, l.3035-3038 and l.3021-3027."
+    }
+  ],
+  "scope": "git status --short: this target touches only lean-gx/scaffold/GXScaffold/Lorentz/StaticCylinder.lean, the one import line `import GXScaffold.Lorentz.StaticCylinder` in lean-gx/scaffold/GXScaffold.lean (the HypConeBall line beside it is the concurrent closer's), and lean-gx/campaign/T-bbs-s7-static-cylinder/. The other modified paths (papers/*/certificate/restat*, roadmap/roadmap.toml, papers/*/restate/CHECK-*, lean-gx/campaign/T-bbs-s7-cone-ball/, HypConeBall.lean) were already present in the session-start snapshot and belong to other loops and closers.",
+  "docstring_contract": "Title, quotes, the Hypothesis checklist and SCOPE (disclosed) are all present (lean-causal kb 0006, as CAMPAIGN.md:51 directs), plus the provenance line. No label is marked, so the mark rule holds. The SCOPE is true: the ball and disc clauses are deferred, spacelike caps are read as open subsets of a level of record, and the correction is unruled."
+}

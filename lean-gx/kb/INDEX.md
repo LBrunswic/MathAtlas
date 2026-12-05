@@ -794,3 +794,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0789](entries/0789-the-marked-assembly-of-bbslem-spacetime.md) | pattern | The marked assembly of bbslem:spacetime_particle_corresponding_singular is a single conjun |
 | [0790](entries/0790-a-cited-theorem-under-a-delegated-ruling.md) | pattern | A cited theorem under a delegated ruling (DEC-289) is a def of type Prop quantifying over  |
 | [0791](entries/0791-hasapproxmidpoints-and-hopfrinowcohnvoss.md) | pattern | HasApproxMidpoints and HopfRinowCohnVossen are model-free and candidates for lean-causal b |
+| [0792](entries/0792-hypplanecone-is-gx-hypplanecone-polarhom.md) | pattern | HypPlaneCone α ≃ₜ ℂ is GX.HypPlaneCone.polarHomeo (α > 0), built as a continuous proper bi |
+| [0793](entries/0793-a-ball-of-a-normed-space-onto-the-space.md) | pattern | A ball of a normed space onto the space itself |
+| [0794](entries/0794-a-cone-point-of-a-hyperbolic-cone-surfac.md) | pattern | A cone point of a hyperbolic cone surface with IsConeMetric has a cone-ball chart (GX.Unor |
+| [0795](entries/0795-mathlib-at-this-pin-has-no-topological-r.md) | pattern | Mathlib at this pin has no topological retract |
+| [0796](entries/0796-the-static-cylinder-s0-d-s0-d-x-b-x-d-is.md) | pattern | The static cylinder (s0-d, s0+d) x B(x,d) is the max-metric ball of R x X (GX.staticCyl_eq |
+| [0797](entries/0797-every-clause-about-the-causality-of-reco.md) | pattern | Every clause about the Causality of record of M(S) reduces to Causal.staticCausality S by  |

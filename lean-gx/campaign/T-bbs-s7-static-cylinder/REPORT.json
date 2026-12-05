@@ -1,0 +1,62 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-static-cylinder",
+  "files": ["scaffold/GXScaffold/Lorentz/StaticCylinder.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsdef:singular_spacetime_homeomorphic_neighborhood",
+      "tex_lines": [3019, 3029],
+      "status": "partial",
+      "marked": false,
+      "decls": ["GX.staticCyl", "GX.staticCyl_eq_ball", "GX.isOpen_staticCyl", "GX.mem_staticCyl_self", "GX.staticCausality_Iplus_singleton", "GX.staticCausality_Iminus_singleton", "GX.frontier_staticCyl_inter_Iplus", "GX.frontier_staticCyl_inter_Iminus", "GX.staticCausality_level_subset_Iminus_level", "GX.levelHomeomorph", "GX.HypConeStructure.staticCyl_of_record", "GX.HypConeStructure.cylinder_slices_of_record"],
+      "hypotheses": [
+        {"paper": "M a singular spacetime homeomorphic to S x R", "here": "generalised", "note": "R x X, X any geodesic metric space with Causal.staticCausality X; in M(S) for every Causality of record via HypConeStructure.eq_staticCausality (no completeness needed for the cylinder clauses; CompleteSpace S only for the Cauchy-surface clauses, as in isCauchySurfaceFor_level)"},
+        {"paper": "p in M", "here": "carried", "note": "any p, cone-line points included"}
+      ],
+      "sorries": [],
+      "findings": [
+        "Research contribution (no mark, T-bbs-s7-cylindrical assembles): the causal part of the definition at l.3024-3027 holds for the static cylinder U = (s0-d, s0+d) x B(x,d) about any point p = (s0,x) of M(S): frontier(U) cap I+(p) = {s0+d} x B(x,d) = I+(p) cap S+ and dually for the past, with S+- = {s0 +- d} x S disjoint closed space-like Cauchy surfaces of record, each homeomorphic to S, and S- contained in I-(S+). The clauses « U topologically a ball » and « the caps are disks » (l.3023-3024) need B(x,d) homeomorphic to a disc, which is T-bbs-s7-cone-ball, not this file."
+      ],
+      "questions": [
+        "« partial_pm C is a spacelike disk » (l.3024): read here as « an open subset of a level, which is a space-like surface of record »; the disk part is left to T-bbs-s7-cone-ball. The definition of record is T-bbs-s7-cylindrical's choice."
+      ]
+    },
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "tex_lines": [3031, 3040],
+      "status": "partial",
+      "marked": false,
+      "decls": ["GX.nhds_hasBasis_staticCyl", "GX.IsRetract", "GX.IsStrongDeformationRetract", "GX.IsStrongDeformationRetract.isRetract", "GX.IsRetract.isClosed", "GX.not_isRetract_of_isOpen_of_frontier_nonempty", "GX.not_isRetract_open_frontier_levels", "GX.not_isRetract_open_slab", "GX.openSlab", "GX.isOpen_openSlab", "GX.frontier_openSlab", "GX.closure_openSlab", "GX.iooHomeomorphReal", "GX.openSlabHomeomorph", "GX.isStrongDeformationRetract_closedSlab", "GX.HypConeStructure.corrected_slab_of_record"],
+      "hypotheses": [
+        {"paper": "a spacelike slice through p exists", "here": "carried", "note": "in M(S) every level is one (isCauchySurfaceFor_level); the cylinders form a basis of nhds p in R x X for every geodesic metric X, unconditionally"}
+      ],
+      "sorries": [],
+      "findings": [
+        "l.3038, « There is an open retract M' of M whose boundary is S- cup S+ », is refuted: in a Hausdorff space a retract is the fixed set {x | r x = x} of a continuous map, hence closed, so an open retract is clopen and has empty frontier, while S- cup S+ is non-empty. Lean: GX.not_isRetract_of_isOpen_of_frontier_nonempty (any T2 space), GX.not_isRetract_open_frontier_levels (no open M' in R x X with frontier {s=a} cup {s=b}, X non-empty T2), GX.not_isRetract_open_slab, instance GX.HypPlaneCone.not_isRetract_open_slab_self. Every singular AdS spacetime of record is Hausdorff.",
+        "The same holds at l.3053 (« Take an open deformation retract M' subset M with spacelike boundary »), in the proof, not the statement: a strong deformation retract is a retract (GX.IsStrongDeformationRetract.isRetract), so no open one with non-empty frontier exists.",
+        "Corrected form proved (N47 § 3, not ruled): M' = (s0-d, s0+d) x S is open, its frontier is S- cup S+ (Cauchy surfaces of record), it contains the caps partial_pm C in its frontier, it is homeomorphic to S x R, and its closure [s0-d, s0+d] x S is a strong deformation retract of M(S) by the clamp s -> max a (min s b); M' itself is not a retract (GX.HypConeStructure.corrected_slab_of_record). This is what the surgery at l.3053-3058 uses.",
+        "First bullet (l.3035-3036): the static cylinders about p form a basis of nhds p (GX.nhds_hasBasis_staticCyl; the cylinder is the max-metric ball, GX.staticCyl_eq_ball); that they are cylindrical in full waits on the disc clause (T-bbs-s7-cone-ball)."
+      ],
+      "questions": [
+        "Which correction of l.3038 becomes the reading of record: (i) M' the open slab, with « retract » dropped and « M' homeomorphic to S x R » added, (ii) M' the closed slab, a strong deformation retract, with « open » dropped, or both as proved here. The file proves both; no reading is chosen and the label is not marked.",
+        "« boundary » (l.3038) read as the topological frontier, and « retract » as the range of a continuous self-map fixing it pointwise (GX.IsRetract); the refutation holds under any reading in which a retract of a Hausdorff space is closed."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.HypPlaneCone.staticCyl_apex θ : X = HypPlaneCone θ, p = (0, apex), δ = 1, the future cap {1} x ball apex 1 and the past cap {-1} x ball apex 1",
+    "GX.HypPlaneCone.not_isRetract_open_slab_self θ : ¬ IsRetract (openSlab (HypPlaneCone θ) (-1) 1)",
+    "GX.HypPlaneCone.cylinder_of_record_self θ : M(HypPlaneCone θ) through selfConeStructure θ and its § 6 Causality (selfConeStructure θ).fuchsK.adsParticleCausality (selfConeStructure θ).fuchsK_isParticleStructure, a Causality of record (adsParticleCausality_toPrecausality); the caps, the two slices as Cauchy surfaces of record, S- ⊆ I-(S+), the slab ≃ₜ HypPlaneCone θ × ℝ, and the slab not a retract",
+    "New definitions inhabited: GX.isStrongDeformationRetract_closedSlab (hab : a ≤ b) inhabits IsStrongDeformationRetract (Icc a b ×ˢ univ), hence IsRetract by .isRetract; the hypotheses of the M(S) theorems (A.IsConeMetric, hC) are inhabited by isConeMetric_self θ and adsParticleCausality_toPrecausality _ in cylinder_of_record_self"
+  ],
+  "extra_decls": ["GX.IsRetract", "GX.IsStrongDeformationRetract", "GX.IsRetract.isClosed", "GX.not_isRetract_of_isOpen_of_frontier_nonempty", "GX.iooHomeomorphReal", "GX.levelHomeomorph", "GX.openSlabHomeomorph"],
+  "kb_proposals": [
+    "Mathlib at this pin has no topological retract: GX.IsRetract and GX.IsStrongDeformationRetract (GXScaffold.Lorentz.StaticCylinder) are the house definitions, with IsRetract.isClosed in a T2Space.",
+    "The static cylinder (s0-d, s0+d) x B(x,d) is the max-metric ball of R x X (GX.staticCyl_eq_ball, via Real.ball_eq_Ioo and ball_prod_same), so nhds_basis_ball gives the neighbourhood basis for free.",
+    "Every clause about the Causality of record of M(S) reduces to Causal.staticCausality S by subst of HypConeStructure.eq_staticCausality hM hC; prove the clause for staticCausality first."
+  ],
+  "notes": "The file passes lake env lean -DwarningAsError=true, sets no linter option, imports only GX.Lorentz.FuchsianSpacetime (strict), elaborates cleanly after import GX and in the whole scaffold root (lake env lean scaffold/GXScaffold.lean), causal_import_gate ok, lake build GXScaffold.Lorentz.StaticCylinder green. The roadmap block names lean-gx/GX/Lorentz/StaticCylinder.lean; per the dispatch the file is in the scaffold and graduates to strict GX. One import line added after GXScaffold.Lorentz.HypConeBall in scaffold/GXScaffold.lean."
+}
