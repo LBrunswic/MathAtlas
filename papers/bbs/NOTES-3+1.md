@@ -8806,3 +8806,169 @@ statement.
   of record through `p` that has no pair of disjoint push-offs `S±` with `S₋ ⊆ I⁻(S₊)`. That would
   show the Cauchy reading is needed, not just convenient. Or a proof from the splitting.
 - **§ 3, `bbsprop:pp`:** a DEC row on the cited inputs, and a gluing of κ-structures in lean-gx.
+
+## N49 (2026-12-05) — after `CylindricalEvery`, `SphConeBall` and `LocalCylinder`: two BBS routes that wait on no ruling; a closed hyperbolic cone surface is the double of a hyperbolic triangle, built like the spherical one and without gluing metric spaces, and its first piece (the triangle and the isometries of `S_n` the double needs) is ready; at a space-like singular point of degree `2k` each isotropic direction is developed by exactly `k` points of the link, so in degree `2` the isotropic leaf germs at the apex are two, one future and one past
+
+*The planner's entry (plan of 2026-12-05, BBS, forty-second), for the new targets
+T-bbs-hyp-triangle and T-bbs-ds-isotropic-apex-dirs (ready), T-bbs-hyp-triangle-double and
+T-bbs-big-bang-sphere (planned), and the refinement of T-bbs-ds-isotropic-spacelike. **[p]**
+quotes `papers/bbs/legacy/labeled/colI_v1.tex`; **[l]** quotes a strict declaration of lean-gx or
+lean-causal at the hub's `HEAD` d5f6f780, with file and line. **[r]** is the planner's reasoning,
+checked against the declarations it names, not compiled. T-ett-geroch-engine-strict,
+T-bbs-s6-ghtime, T-3p1-theta-graduate and OQ-175 are untouched. No earlier entry is edited.*
+
+### Sources
+
+- [p] l.2231–2233 (`bbsrem:easy_construct_singular_hyperbolic`): « It is easy to construct
+  singular hyperbolic spheres, \textit{i.e.} Big Bang or Big Crunch: take for example the double
+  of a hyperbolic triangle. The existence of interactions of a white hole with black hole is
+  slightly less obvious. »
+- [p] l.2026–2028: « Future oriented isotropic directions defines two oriented line fields on the
+  regular part of $T$, defining two oriented foliations. Since we assume that $\Sigma$ is causal,
+  space-like singularities have degree $2$, and these foliations extend continuously on
+  sigularities (but not differentially) as regular oriented foliations. »
+- [p] l.840: « Finally, observe that the extremities of the arcs $i^\pm(\ell(p))$ are precisely
+  the fixed points of $\Gamma_p$. »
+- [l] `lean-gx/GX/Lorentz/FuchsianSpacetime.lean` l.91: « **A closed cone surface** instance is not
+  built (N45 § 7: it needs a gluing or a cocompact group). »
+- [l] `lean-gx/GX/BBS/HSIsotropicFoliation.lean` l.69–70, SCOPE: « **(b) Not here.** The extension
+  at degree-2 space-like singular points (l.2027–2028) ».
+- [l] `lean-gx/GX/Lorentz/HypConeSurface.lean` l.117–118: « def hypGn : Subgroup (KAmb 2 ≃ₗ[ℝ]
+  KAmb 2) := kGroup (-1) 2 ⊓ MulAction.stabilizer (KAmb 2 ≃ₗ[ℝ] KAmb 2) adsNormalVec »;
+  `FuchsianChart.lean` l.1079: « noncomputable def adsNormalVec : KAmb 2 := (0, (1, 0)) ».
+- [l] `lean-gx/GX/BBS/KappaModel.lean` l.140–141: « def kTime (κ : ℝ) (p v : KAmb d) : ℝ := if κ ≤ 0
+  then p.1 * v.2.1 - v.1 * p.2.1 else v.2.1 »; l.393–394: « theorem kLin_mem_kGroup (κ : ℝ) {A :
+  Causal.Minkowski d ≃ₗ[ℝ] Causal.Minkowski d} (hA : A ∈ Causal.Flat.lorentz d) : kLin A ∈ kGroup κ
+  d »; l.353: « kLin A p = (p.1, A p.2) ».
+- [l] `lean-gx/GX/Spherical/TroyanovTriangle.lean` l.24–25: « The double: `GX.SphTriangle.TriDouble`
+  (`𝕊²` as a space), its fold onto the triangle `GX.SphTriangle.fold`, the cone charts
+  `GX.SphTriangle.Φ` (`C_{θ_i} ⊇ V_i → TriDouble`) ».
+- [l] `lean-gx/GX/BBS/HSSingularities.lean` l.1368: « (`GX.linkCover_add_one`), so one turn of
+  `ℓ(p)` is `δ²` »; l.1391–1392: « theorem linkCover_eq_linkCover_iff (θ : TpHS p ≃ₗ[ℝ] ℂ) {s t :
+  ℝ} : linkCover p θ s = linkCover p θ t ↔ ∃ n : ℤ, t = s + 2 * n ».
+- [l] `lean-gx/GX/BBS/HSRemarkReadings.lean` l.485: « In degree `k ≠ 0`, `D` is onto »
+  (`GammaLinkCircle.IsLiftedDev.range_eq_univ`, l.486).
+- [l] `lean-gx/GX/BBS/PositiveDeflection.lean` l.129–132, `IsLiftedDev.factor_lifts`: « ∃ ρ :
+  GammaP C.pt, ∀ t, linkCover C.pt θ (g t) = ρ • linkCover C.pt θ t ».
+- [l] `lean-gx/GX/BBS/HSIsotropic.lean` l.294–296, `isoDir_lorentz`: « ∃ c : ℝ, 0 < c ∧ (A :
+  Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) (isoDir ε σ) = c • isoDir ε ((A : Causal.Minkowski 2
+  ≃ₗ[ℝ] Causal.Minkowski 2) σ) ».
+- [l] `lean-gx/GX/BBS/IPm.lean` l.2391–2393: « theorem GammaLinkCircle.IsDevAlong.preimage_iPlus (hd
+  : C.IsDevAlong E d) : d ⁻¹' GX.iPlus C.pt = E ⁻¹' C.iPlusL := hd.preimage_eq fun A _ =>
+  smul_mem_iPlus_iff A ».
+
+### Outcome
+
+**§ 0. What is not in reach, unchanged [r].** Every § 6–7 target named in the dispatch was
+re-read against the files landed since N48. § 6 (`T-bbs-s6-stable`'s « if », `T-bbs-s6-cauchy`,
+`T-bbs-s6-static-maximal`, `T-bbs-s6-uniqueness-remark`, `bbscor:splitting`) still waits on the
+engine or on a cone-field Causality (N43 §§ 1, 6). § 3.7 (`T-bbs-ads-wedge-chart`,
+`T-bbs-ads-btz-lines`) still has no chart at a space-like line: every static-chart declaration
+assumes a time-like line, and `LocalCylinder` changes nothing there. `T-bbs-ctc-vertex-curves`
+and `T-bbs-vertex-germ-rigidity-general` keep N14 § 1's open parabolic case. The remaining piece
+of `bbslem:CTC` that the curation names (CTCSingular SCOPE (a): the de Sitter conclusion when the
+curve meets a ray over `𝒮`) needs the trapping of l.1076–1078 read at a ray over a time-like or
+light-like singular point. There the curve of record is read in an arbitrary local model `φ`
+(`SingularChartStructure.IsCurve`, FutPast.lean l.474), while the time function is `Q`
+relative to the vertex of `e(Σ)`. Relating the two needs a line-germ comparison that is not
+written. It is not proposed here. Two routes remain, both new and both free of the author's
+questions.
+
+**§ 1. A closed hyperbolic cone surface: the double of a hyperbolic triangle [r].**
+- The paper names the construction (l.2232). N45 § 7 recorded it as « not cheap », on the ground
+  that it « needs a gluing of metric spaces along geodesic boundaries ». That ground does not hold
+  for the structure of record. `HypConeStructure` is a chart structure, and its metric is a
+  separate datum (`IsConeMetric`, DEC-289). The spherical double `TroyanovTriangle` (and
+  `TroyanovPolygon`) builds the analogous `(SO(3), 𝕊²)` cone sphere from charts alone: `𝕊²` as the
+  double of a disc, a fold, and polar cone charts. Its hyperbolic analogue is the same
+  construction with `S_n`'s upper sheet for `𝕊²`.
+- In the Klein picture the hyperbolic triangle is a Euclidean triangle in the unit disc, so the
+  disc homeomorphism (the gauge rescaling of `TroyanovTriangle`'s `eK`) applies unchanged.
+- The isometries. The double's chart changes are products of two reflections in the sides, as in
+  the spherical case (`R_i σ_{i+2} R_i⁻¹ = ρ`, `R_i σ_{i+1} R_i⁻¹ = rot(2α_i) ρ`, TroyanovTriangle
+  l.51–52, l.507). They must lie in `G_n`. The library has only the rotations `snRot` in `G_n`
+  (HypConeSurface l.601). Every element of `SO₀(1,2)` of the `(x₀, y)`-plane enters `G_n` in one
+  step, as follows.
+  - Let `τ` be the swap `(x₀, (t, y)) ↦ (t, (x₀, y))` of `KAmb 2`, and `A ∈ Causal.Flat.lorentz 2`
+    acting on `(t, y)`. Then `τ ∘ kLin A ∘ τ` acts as `A` on `(x₀, y)` and fixes `t`, hence fixes
+    `adsNormalVec = (0, (1, 0))`.
+  - It is in `kGroup (−1) 2`. `kForm (−1) = x₀² + t² − ‖y‖²` and `kMetric (−1)` are symmetric in
+    `x₀ ↔ t`. The determinant is that of `kLin A`. `τ` reverses `kTime (−1)`:
+    `kTime (τp) (τv) = t v₀ − v_t x₀ = −kTime p v`. So `τ` sends future vectors to past ones,
+    `kLin A` (in `kGroup` by `kLin_mem_kGroup`) keeps the past cone, being linear and keeping the
+    future one, and `τ` brings it back.
+  - So `A ↦ τ (kLin A) τ` is a group morphism `lorentz 2 →* hypGn`, and `snRot c` is its value at
+    `minkSpaceRot` (both fix `x₀` and `t`).
+  - A reflection `σ_n` in a unit space-like `n` preserves `minkQ`, has determinant `−1`, and keeps
+    the future cone: it fixes a future time-like `u ∈ n^⊥`, so `⟨σ_n v, u⟩ = ⟨v, u⟩ < 0`. A product
+    of two such reflections is therefore in `lorentz 2`.
+- The triangle, from its angles `α_i > 0` with `Σ α_i < π`. Take unit space-like normals `n_k`
+  with `⟨n_i, n_j⟩ = −cos α_k`: put `n_1`, `n_2` in the space plane, solve for the space part of
+  `n_3`, and fix its time part from `minkQ n_3 = 1`. Then `t_3² = b² + c² − 1`, positive exactly
+  under the hyperbolic condition. Hence `T = {z ∈ ℍ²₊ : ∀ k, 0 ≤ ⟨n_k, z⟩}`, with vertices
+  `v_i ∈ ℍ²₊` and angle `α_i` at `v_i`. This is the analogue of `exists_sphTriangle`
+  (TroyanovTriangle l.558).
+- This first piece, the group and the triangle, is one dispatch: **T-bbs-hyp-triangle**, ready.
+  The double is the second: **T-bbs-hyp-triangle-double**, planned on it. It is a
+  `HypConeStructure` on a compact T2 space homeomorphic to `𝕊²`, with three cone points of
+  angles `2α_i`. With it, `M(D(T))` is a particle structure with three particles and a singular
+  AdS spacetime (FuchsianParticle `fuchsK_isParticleStructure`, `isSingularAdSSpacetime_fuchsK`).
+  That is the first instance of § 7's lemma with more than one particle, and the first closed one.
+- The cone metric of the double (`IsConeMetric`, geodesic, hence the Cauchy class through
+  `FuchsianSpacetime`) is not asked of the double target; it is a later step.
+- The double also reaches `bbsrem:easy_construct_singular_hyperbolic`'s first sentence once it is
+  read as a singular HS-surface. The upper sheet of `S_n` maps to `ℍ²₊ ⊂ HS²` by `τ`, and a cone
+  point of angle `2α` reads as the apex of `𝔢(L)`, `L` elliptic of that angle
+  (`exists_elliptic_coneAngle`, EllipticAngle). That bridge is **T-bbs-big-bang-sphere**, planned,
+  owner planner. The row's second sentence, the white hole–black hole interaction of l.2233–2253,
+  is a cut-and-glue on the quotient `Σ_m`. It has no route yet, so the row is not marked by these
+  targets alone.
+
+**§ 2. The isotropic directions at a space-like apex [r].**
+- Let `C` be a `(Γ_p, ℓ(p))`-circle at `p ∈ dS²` with an oriented lifted developing pair
+  `C.IsLiftedDev θ E D (δ^{2k} g)`, `k ≥ 1`, `g x₀ = x₀` (degree `2k`).
+  - `D` is onto (`range_eq_univ`), so some `s₀` has `D s₀ = x₀`, and then
+    `D (s₀ + 1) = δ^{2k} (g x₀) = x₀ + 2k` (`GTilde.delta_zpow_apply`).
+  - `D` is an increasing homeomorphism of `[s₀, s₀ + 1)` onto `[x₀, x₀ + 2k)`. That interval holds
+    exactly `k` lifts of every direction of `ℓ(p)` (`linkCover_eq_linkCover_iff`: one turn is `2`).
+  - `E` is a bijection of `[s₀, s₀ + 1)` onto `L` (`IsPeriodicCover`).
+- Read on `L`, this needs a `Γ_p`-invariant set of directions, through `IsDevAlong.preimage_eq` as
+  for `iPlusL`.
+  - Take `isoLinkDirs ε p = {dirOf p (isoDir ε p), dirOf p (−isoDir ε p)}`, the two directions at
+    `p` along the `ε`-isotropic line.
+  - Each of the two points is fixed by every `A ∈ Γ_p`: `isoDir_lorentz` at `σ = p = A p` gives
+    `A (isoDir ε p) = c • isoDir ε p` with `c > 0`, and linearly the same for `−isoDir`. These are
+    the extremities of l.840.
+- Conclusion: `C.isoL ε := {x | chartAt x x ∈ isoLinkDirs ε C.pt}` has exactly `2k` points, `k`
+  developing onto the future direction and `k` onto the past one. In degree `2` there are exactly
+  two, one future and one past. That is item (i) of T-bbs-ds-isotropic-spacelike at the link.
+- Its HS² half: for `0 < t < π/2`, `arcPt p w t ∈ isoLeaf ε p` iff
+  `dirOf p w ∈ isoLinkDirs ε p`.
+  - `arcPt p w t = [cos t · p + sin t · w]`, and `isoLeaf ε p = {[p + s n]}`. So for
+    `w = ±isoDir ε p` the arc is the half-leaf with `s = ± tan t`.
+  - Conversely `tpMk p` of a point of the leaf is a multiple of `tpMk p n`.
+  - So the segments of `𝔢(L)` over the points of `C.isoL ε` develop onto the `ε`-leaf of `p`,
+    and no other segment does.
+- This is **T-bbs-ds-isotropic-apex-dirs**, ready, independent of § 1 (another file, another
+  layer).
+- Left in T-bbs-ds-isotropic-spacelike: (ii) the leaf relation of `𝔢(L)` extended by the apex;
+  (iii) a foliation chart at the apex.
+- (iii) has a route in degree `2`, not written here beyond its idea. In null coordinates `(u, v)`
+  at `p` the holonomy is the boost `(u, v) ↦ (λu, λ⁻¹v)`, which fixes both null lines. Gluing a
+  sector across a space-like ray by it gives the leaf-constant coordinate `v′ = v` before the cut
+  and `λ^{∓1} v` after it. `v′` is continuous and not differentiable at the null line, which is
+  the printed « continuously (but not differentially) ».
+
+### What would settle this entry
+
+- **§ 1, first piece:** `HypTriangle.lean` compiled, with the morphism into `hypGn`, the reflection
+  products in `lorentz 2`, and `exists_hypTriangle` at `α = (π/4, π/4, π/4)`. *Refuted* if
+  `τ ∘ kLin A ∘ τ` failed the time-orientation clause of `kGroup`. That would need a future causal
+  `v` at `p` with `kTime (τp) (τv) ≠ −kTime p v`, against the definition (KappaModel l.140–141).
+- **§ 1, the double:** a `HypConeStructure` on the double with `T2Space`, `CompactSpace` and a
+  homeomorphism to `𝕊²`. *Refuted* if a chart change across a side is not a product of two
+  reflections; the spherical file shows it is (TroyanovTriangle l.51–52).
+- **§ 2:** `HSIsotropicApex.lean` compiled, with `ncard (C.isoL ε) = 2k` at
+  `exists_spacelike_degree_two_mul` (`k = 1`, both signs) and at the `k = 2` cover. *Refuted* by a
+  degree-`2` link with a point developing onto a null direction twice in one period. That would
+  contradict `D (s₀ + 1) = x₀ + 2` with `D` strictly increasing.

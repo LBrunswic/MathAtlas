@@ -2394,3 +2394,8 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 05edd666 1f57c9b0
 - next: plan. Every remaining § 7 target waits on T-3p1-theta-graduate or T-bbs-s6-ghtime; look elsewhere in BBS
+
+## 2026-12-06 · plan (BBS, forty-second)
+- planner: N49. Every remaining § 7 target waits on T-3p1-theta-graduate or T-bbs-s6-ghtime. Ready: T-bbs-hyp-triangle (hyperbolic triangles of every angle sum < π, given by their chart data, toward the double D(T), § 7's first closed instance with three particles) and T-bbs-ds-isotropic-apex-dirs (the isotropic directions at a space-like singular point of degree 2k: 2k of them, k future and k past). Planned: T-bbs-hyp-triangle-double, T-bbs-big-bang-sphere. T-bbs-ds-isotropic-spacelike refined
+- gates: roadmap ✓ (no Lean)
+- next: wave of T-bbs-hyp-triangle and T-bbs-ds-isotropic-apex-dirs
