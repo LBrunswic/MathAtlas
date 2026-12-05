@@ -921,3 +921,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0916](entries/0916-a-homeomorphism-onto-an-open-set-at-an-a.md) | pattern | A homeomorphism onto an open set at an apex needs no invariance of domain |
 | [0917](entries/0917-so-1-2-acts-on-by-increasing-maps-in-the.md) | pattern | SO₀(1,2) acts on ∂ℍ²₊ by increasing maps in the angle chart GX.bdAngle (a G̃ lift) |
 | [0918](entries/0918-exact-hf-comp-hin-against-a-goal-continu.md) | pattern | `exact hF.comp hin` against a goal `Continuous fun z => f z.1 ↑z.2` over a subtype can tim |
+| [0919](entries/0919-the-s-of-exists-cone-lift-satisfies-d-s.md) | pattern | The S of exists_cone_lift satisfies Δ.d (S r) = dirOf p (γ r) by dirOf_arcPt and Δ.dirOf_v |
+| [0920](entries/0920-to-place-a-point-y-of-ds-on-a-leaf-of-p.md) | pattern | To place a point y of dS² on a leaf of p from ŷ = p̂ + a·isoDir e p, use eq_isoCurve_of_ds |
+| [0921](entries/0921-a-continuous-s-with-s-and-f-s-l-gives-f.md) | pattern | A continuous S with S → ±∞ and f ∘ S → l gives f → l at ±∞ (tendsto_atTop_of_tendsto_comp_ |
+| [0922](entries/0922-a-continuous-f-on-a-b-that-near-each-poi.md) | pattern | A continuous f on [a, b] that near each point lies on one of finitely many strictly increa |
+| [0923](entries/0923-gx-exists-strictmono-bdangle-smul-and-gx.md) | pattern | GX.exists_strictMono_bdAngle_smul and GX.exists_bdAngle_isoCurve do not export continuity |
+| [0924](entries/0924-a-local-lift-through-the-angle-chart-bda.md) | pattern | A local lift through the angle chart bdAngle |
+| [0925](entries/0925-isofutarc-hides-its-curve-to-argue-along.md) | pattern | IsoFutArc hides its curve. To argue along a radial segment [sigma, t] of the apex leaf, re |

@@ -1,0 +1,117 @@
+{
+  "target": "T-bbs-ds-apex-chart-orientation",
+  "package": "lean-gx",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSIsotropicApexOrient.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "graduates_to": "GX/BBS/HSIsotropicApexOrient.lean (imports GX.BBS.HSIsotropicApexChart only)",
+  "builds": true,
+  "build_check": [
+    "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSIsotropicApexOrient.lean: clean",
+    "the same file elaborated after `import GX`: clean",
+    "taskset -c 0-11 lake build GXScaffold.BBS.HSIsotropicApexOrient: ok (only this module rebuilt)",
+    "lake env lean scaffold/GXScaffold.lean: clean",
+    "scripts/causal_import_gate.py: ok (DEC-33)"
+  ],
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "BBS:l2027:apex-chart-orientation (pseudo-label, research; no ledger label)",
+      "tex_lines": [
+        2025,
+        2028
+      ],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.GammaLinkCircle.DevData.ApexChartData.apexOrientation",
+        "GX.GammaLinkCircle.DevData.ApexChartData.exists_isOpenEmbedding_orientation",
+        "GX.GammaLinkCircle.DevData.ApexChartData.exists_seam_crossing",
+        "GX.apexOrientation_of_fibres",
+        "GX.apexOrientation_instance"
+      ],
+      "hypotheses": [
+        {
+          "paper": "C.linkType.degree = 2 and h : Delta.ApexChartData (roadmap block)",
+          "here": "weakened",
+          "note": "(1)-(4) use only h.r0 : IsApexRadius eps s0 delta (the IsApexRadius.lift_* lemmas); degree 2 enters only through exists_isOpenEmbedding (the chart U) and the instance"
+        },
+        {
+          "paper": "U the neighbourhood of ApexChartData.exists_isOpenEmbedding",
+          "here": "weakened",
+          "note": "any open U containing pbar inside the tube {ht < delta}; exists_isOpenEmbedding_orientation states it for that U"
+        },
+        {
+          "paper": "(2) future eps-arcs in U' given by the data of IsoFutArc",
+          "here": "carried",
+          "note": "MapsTo c (Icc a b) U'; monotone, strict when c a != c b"
+        },
+        {
+          "paper": "(3) TransGen of such arcs: eps Theta x <= eps Theta y",
+          "here": "carried",
+          "note": "also strict when x != y"
+        },
+        {
+          "paper": "(4) sigma+ / sigma- in the chart fibres of the future / past eps-isotropic directions",
+          "here": "carried",
+          "note": "for every such pair; no degree hypothesis"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "No printed statement is refuted. N54 § 1's settling clause is met: the lift Theta at pbar is built, eps*Theta is monotone along every future eps-arc in U' with no case analysis on the side of the seam, at the degree-2 instance a future arc through the seam point [E s0, t1] has distinct ends with eps*Theta rising strictly through it, and eps*Theta [sigma-, t] < eps*Theta pbar < eps*Theta [sigma+, t'] holds for small t, t' (apexOrientation_instance). This removes SCOPE (c) of HSIsotropicApexChart (« argued, not formalized »).",
+        "The roadmap's route through exists_bdAngle_isoCurve and exists_strictMono_bdAngle_smul needed continuous versions: those strict lemmas give only StrictMono branches, and the gluing argument needs continuous ones. Continuous versions are proved here (exists_continuous_bdAngle_isoCurve, exists_continuous_strictMono_bdAngle_smul, via GTilde.continuous and continuous_isoCurveAngle). The problem is in the strict lemmas' interface, not in any statement.",
+        "IsoFutArc hides its curve, so the radial halves of the apex leaf could not be fed to (2) from isoFutArc_of_chartFiber_future/_past. (4) instead reads the radial segment in the chart directly (mk_eq_isoCurve_of_isoL, copying the hK block of isoFutArc_of_chartFiber_future). The future half has b > 0 and the past half b < 0 in W sigma = b n + a p."
+      ],
+      "questions": [
+        "« regular oriented foliations » through pbar (l.2028): this file reads it as the strict inequalities eps*Theta[sigma-, t] < eps*Theta pbar < eps*Theta[sigma+, t'] for one lift Theta of the first chart factor (N54 § 1's reading, a DEC-213 definitional device). It does not prove that the concatenated apex leaf is one future causal curve through pbar in HSCausal's sense (pbar is not in any chart of suspStructure, so IsoFutArc cannot pass through it).",
+        "(3) is stated for chains of arcs inside U' (the new relation SingularHSStructure.IsoFutArcIn eps U'), not for IsoFutLeafRel, whose arcs may leave U'. This is the roadmap's « each in U' » taken literally."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.apexOrientation_instance: at isoBasePt, a positive and a negative space-like L of degree 2; for every Delta and both eps it gives sigma+ != sigma- in the two chart fibres, ApexChartData, U', Theta with bdAngle o Theta = Phi_1 on U', a seam crossing (IsoFutArcIn eps U' x [E s0, t1], IsoFutArcIn eps U' [E s0, t1] y, IsoFutArcIn eps U' x y, x != y, eps Theta x < eps Theta [E s0, t1] < eps Theta y) and (4).",
+    "GX.SingularHSStructure.exists_isoFutArcIn_through: an instance of the new relation IsoFutArcIn through every regular de Sitter point of an open set, with distinct ends.",
+    "The hypotheses of the IsApexRadius.lift_* lemmas (ContinuousOn Theta V, bdAngle o Theta = periodLabel on V, V in the tube) are realized by ApexChartData.apexOrientation and GX.exists_bdAngle_lift, and at the instance by apexOrientation_instance."
+  ],
+  "extra_decls": [
+    "GX.eventually_eq_of_intCast_of_continuousWithinAt",
+    "GX.eventually_branch_sub",
+    "GX.eventually_nhdsGT_of_nhdsWithin_Icc",
+    "GX.monotoneOn_of_branches",
+    "GX.exists_continuous_strictMono_bdAngle_smul",
+    "GX.continuous_isoCurveAngle",
+    "GX.exists_continuous_bdAngle_isoCurve",
+    "GX.bdAngle_eq_bdAngle_iff",
+    "GX.exists_int_mul_eq",
+    "GX.strictMono_mul_comp",
+    "GX.exists_bdAngle_lift",
+    "GX.SingularHSStructure.IsoFutArcIn",
+    "GX.SingularHSStructure.IsoFutArcIn.isoFutArc",
+    "GX.SingularHSStructure.IsoFutArcIn.mono",
+    "GX.SingularHSStructure.isoFutArcIn_isoCurve",
+    "GX.SingularHSStructure.exists_isoFutArcIn_through",
+    "GX.GammaLinkCircle.DevData.IsApexRadius.lift_monotoneOn",
+    "GX.GammaLinkCircle.DevData.IsApexRadius.lift_monotoneOn_isoFutArc",
+    "GX.GammaLinkCircle.DevData.IsApexRadius.lift_le_of_isoFutArcIn",
+    "GX.GammaLinkCircle.DevData.IsApexRadius.lift_le_of_transGen",
+    "GX.GammaLinkCircle.DevData.mk_eq_isoCurve_of_isoL",
+    "GX.GammaLinkCircle.DevData.IsApexRadius.lift_radial",
+    "GX.GammaLinkCircle.DevData.IsApexRadius.lift_radial_apex",
+    "GX.GammaLinkCircle.DevData.IsApexRadius.lift_apex",
+    "GX.GammaLinkCircle.DevData.IsApexRadius.mk_mem_regDeSitter"
+  ],
+  "kb_proposals": [
+    "A continuous f on [a, b] that near each point lies on one of finitely many strictly increasing continuous branches mod ℤ is monotone. GX.eventually_branch_sub picks the branch through the point (an integer value near an integer value is that value). GX.monotoneOn_of_branches then concludes with IsClosed.Icc_subset_of_forall_mem_nhdsWithin, which needs only the right half of the local property.",
+    "GX.exists_strictMono_bdAngle_smul and GX.exists_bdAngle_isoCurve do not export continuity. Use GX.exists_continuous_strictMono_bdAngle_smul and GX.exists_continuous_bdAngle_isoCurve when a branch must be continuous.",
+    "A local lift through the angle chart bdAngle: GX.exists_bdAngle_lift (a local section of RP1.isLocalHomeomorph_proj composed with rp1ToBdPlus.symm).",
+    "IsoFutArc hides its curve. To argue along a radial segment [sigma, t] of the apex leaf, read it in the chart with GX.GammaLinkCircle.DevData.mk_eq_isoCurve_of_isoL ([sigma, t] = [p + S(t) n], S(t) = b sin t / (cos t + a sin t)). Do not go through isoFutArc_of_chartFiber_future."
+  ],
+  "notes": "The graduating file has no sorry and sets no option. It imports only GX.BBS.HSIsotropicApexChart. The scaffold root carries one import line inserted after the other closer's HSBTZSpiralSense line. To graduate, move the file to GX/BBS/HSIsotropicApexOrient.lean and add `import GX.BBS.HSIsotropicApexOrient` to GX.lean. Nothing references GXScaffold-only modules."
+}

@@ -78,7 +78,8 @@ Throughout `C : GammaLinkCircle L`, `p = C.pt ∈ dS²`, `C.linkType.degree = 2`
   of `𝔢(L)` may leave the tube and come back; inside the chart it is the plaque structure.
 * **(c) Orientation at a seam.** Along a future `ε`-leaf the first factor is `bdAngle ∘ F ∘ G`, `F`
   increasing, `εG` increasing, for one of two `F` (the two sides of the `ε`-seam, where both agree);
-  that they glue into one increasing function across the seam crossing is argued, not formalized.
+  that they glue into one increasing function across the seam crossing is not formalized here: it is
+  `GX.GammaLinkCircle.DevData.ApexChartData.apexOrientation` (`GX.BBS.HSIsotropicApexOrient`).
 * **(d) Not here.** The non-differentiability along the `ε`-leaf of `p` (« but not differentially »);
   the apex `−p̄`; the `(−ε)`-leaves (the same lemma with `−ε`, not stated); the global foliation of a
   singular HS-surface (the chart is in the model `𝔢(L)`, transported by an HS-isomorphism).
