@@ -1,0 +1,99 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-photon-regular-local",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSPhotonRegular.lean",
+  "scaffold/GXScaffold.lean (one import line added)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "(none: BBS § 5 opening, l.1866-1873, research N56 § 1)",
+   "tex_lines": [
+    1866,
+    1873
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.SingularHSStructure.hasRealLineChart_photonPart",
+    "GX.photon_assembly_topology",
+    "GX.photon_assembly_topology_of_isClosed",
+    "GX.SingularHSStructure.photonPart_dichotomy",
+    "GX.SingularHSStructure.photonPart_regular_topology",
+    "GX.SingularHSStructure.photonPart_regular_topology_of_sing_eq_empty",
+    "GX.photonPart_hs2_topology",
+    "GX.hs2_photon_lineChart_explicit"
+   ],
+   "hypotheses": [
+    {
+     "paper": "closed connected positive causal HS-surface (l.1861)",
+     "here": "weakened",
+     "note": "(1) holds in every SingularHSStructure (no T2, no compactness); (3) needs only CompactSpace M and Disjoint photonPart sing"
+    },
+    {
+     "paper": "(2) P closed in a compact T2 space (N56 § 1)",
+     "here": "weakened",
+     "note": "IsCompact P suffices, in any topological space; IsClosed P used only for 'P \\ F closed' and closed components (photon_assembly_topology_of_isClosed, CompactSpace, no T2)"
+    },
+    {
+     "paper": "(2) P \\ F locally connected (N56 § 1)",
+     "here": "weakened",
+     "note": "not assumed; the line charts give relatively open components"
+    },
+    {
+     "paper": "(3) A.sing = ∅",
+     "here": "weakened",
+     "note": "Disjoint A.photonPart A.sing; the A.sing = ∅ form is a corollary"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "N56 § 1 (2) needs neither Hausdorffness nor closedness of P nor local connectedness: with P compact and every point isolated in P or on a line chart, the isolated points are finite, P \\ F is compact and relatively closed in P, and its components are finitely many and relatively open (GX.photon_assembly_topology).",
+    "The paper's l.1866-1867 « in every HS-chart » can be read in one chart at a regular point (GX.SingularHSStructure.mem_photonPart_iff_of_mem_chart_source): chart changes preserve the region."
+   ],
+   "questions": [
+    "N56 § 1 (2) does not say in what sense P \\ F is 'closed': I proved both P \\ F = P ∩ closure (P \\ F) for any P, and IsClosed (P \\ F) when P is closed."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.photonPart_hs2_topology: for SingularHSStructure.ofHSSurface (HS 2), isolatedPts photonPart = ∅, every photon has a line chart, the components are exactly {HS.piece 2 .bdPlus, HS.piece 2 .bdMinus}, ncard = 2.",
+  "GX.hs2_photon_lineChart_explicit: x₀ = (rp1ToBdPlus (RP1.proj 0) : HS 2), U₀ = (HS.piece 2 .bdMinus ∪ {(rp1ToBdPlus (RP1.proj (1/2)) : HS 2)})ᶜ open, x₀ ∈ U₀, f₀ s = (rp1ToBdPlus (RP1.proj (Real.arctan s / π)) : HS 2) an embedding with range f₀ = U₀ ∩ (ofHSSurface (HS 2)).photonPart.",
+  "Hypothesis of (2) (new definitions IsIsolatedPt / HasRealLineChart) instantiated by GX.SingularHSStructure.photonPart_dichotomy at ofHSSurface (HS 2) (sing = ∅ by rfl), CompactSpace (HS 2) by inferInstance."
+ ],
+ "extra_decls": [
+  "GX.IsIsolatedPt",
+  "GX.HasRealLineChart",
+  "GX.isolatedPts",
+  "GX.HasRealLineChart.nonisolated",
+  "GX.isolatedPts_finite",
+  "GX.isolatedPts_eq_inter_closure",
+  "GX.diff_isolatedPts_eq_inter_closure",
+  "GX.finite_connectedComponentIn",
+  "GX.exists_isOpen_inter_eq_connectedComponentIn",
+  "GX.connectedComponentIn_isClosed_of_isClosed",
+  "GX.RP1.injOn_proj_Ioo",
+  "GX.RP1.isOpenEmbedding_proj_comp",
+  "GX.RP1.lineParam",
+  "GX.RP1.isOpenEmbedding_proj_lineParam",
+  "GX.SingularHSStructure.mem_photonPart_iff_of_mem_chart_source",
+  "GX.SingularHSStructure.notMem_sing_of_mem_chart_source",
+  "GX.connectedComponentIn_piece_union",
+  "GX.piece_bdPlus_ne_bdMinus",
+  "GX.isOpenEmbedding_arctan_div_pi"
+ ],
+ "kb_proposals": [
+  "A regular photon has a line chart in every SingularHSStructure: GX.SingularHSStructure.hasRealLineChart_photonPart (HSPhotonRegular); one chart reads the photons, GX.SingularHSStructure.mem_photonPart_iff_of_mem_chart_source.",
+  "RP1.proj composed with any open embedding ℝ → ℝ valued in an interval of length ≤ 1 is an open embedding (GX.RP1.isOpenEmbedding_proj_comp); GX.RP1.lineParam t₀ δ parametrises (t₀ − δ, t₀ + δ) by ℝ through orderIsoIooNegOneOne.",
+  "Compact P with every point isolated or on an embedded line: finitely many isolated points and finitely many relatively open components of the rest, no T2 needed (GX.photon_assembly_topology).",
+  "GX.isClosed_connectedComponentIn_of_isClosed lives in GX.BTZ.LocalModel (imports Causal); HSPhotonRegular repeats it as GX.connectedComponentIn_isClosed_of_isClosed to stay Causal-free."
+ ],
+ "notes": "File is sorry-free, passes lake env lean -DwarningAsError=true, sets no linter option, imports GX.BBS.HSRegions and GX.BBS.PhotonCircles only; causal_import_gate ok; elaborates after `import GX` and in the scaffold root (lake env lean scaffold/GXScaffold.lean). Ready to graduate as GX/BBS/HSPhotonRegular.lean. The duplicate lemma GX.connectedComponentIn_isClosed_of_isClosed (of GX.BTZ.LocalModel's isClosed_connectedComponentIn_of_isClosed) may be folded on graduation if the master prefers."
+}

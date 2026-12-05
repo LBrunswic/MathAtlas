@@ -1,0 +1,27 @@
+{
+ "target": "T-bbs-photon-regular-local",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: BBS § 5 opening, colI_v1.tex l.1866-1873, research N56 § 1)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label exists and none is marked; row status partial, with SCOPE (a) disclosing that 'finite union of circles' (classification of compact 1-manifolds) and the singular photons are not claimed. The > quote matches colI_v1.tex l.1866-1873 verbatim, apart from the dropped line breaks. Roadmap block, item by item. (1) hasRealLineChart_photonPart: for every SingularHSStructure, x not in A.sing and x in A.photonPart gives an open U containing x and an IsEmbedding f : R -> M with range f = U ∩ photonPart. That is the roadmap form exactly, with no T2 or compactness assumption (weakened, so Lean >= paper). HasRealLineChart is not vacuous: it uses IsEmbedding, so U ∩ P is homeomorphic to R, and HasRealLineChart.nonisolated proves that such a point is not isolated. (2) photon_assembly_topology assumes only IsCompact P in an arbitrary space, which is weaker than the roadmap's 'P closed in a compact T2 space'. It concludes: F = isolatedPts P is finite; P \\ F is compact and relatively closed in P; each point of P \\ F has a chart U with U ∩ (P \\ F) = U ∩ P; P \\ F has finitely many components; each component is relatively open. photon_assembly_topology_of_isClosed (CompactSpace, P closed) adds that P \\ F and each component are closed, so each component is open and closed in P \\ F, as the roadmap asks. The roadmap's 'F open in P' is not stated separately. It is equivalent to the stated P \\ F = P ∩ closure(P \\ F), so nothing is lost. No cited input: the proofs are elementary, using compact subcovers (elim_nhds_subcover), mem_closure and isPreconnected_range. No manifold classification or local-connectedness theorem is used. 'Finitely many components' is genuine. The set {connectedComponentIn S x | x ∈ S} is proved finite through a finite subcover by line-chart neighbourhoods, each of whose trace on S lies in a single component. That is the compactness-plus-open-components argument, and the HS² instance confirms it is not vacuous (ncard = 2). (3) photonPart_dichotomy and photonPart_regular_topology: 'A.sing = ∅' is weakened to Disjoint photonPart sing, and the _of_sing_eq_empty corollary gives the roadmap form. Instances: photonPart_hs2_topology (ofHSSurface (HS 2), sing = ∅ by rfl; no isolated point; a line chart everywhere; components exactly {∂H²₊, ∂H²₋}; ncard = 2). hs2_photon_lineChart_explicit (x₀ = rp1ToBdPlus (proj 0), with U₀ and f₀ s = rp1ToBdPlus (proj (arctan s / π)) written out, and range f₀ = U₀ ∩ P proved). Both are genuine and concrete. Every row of the hypothesis checklist is true: each is 'weakened', and Lean assumes less in each case."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSPhotonRegular.lean: rc 0, no output. taskset -c 0-11 lake build GXScaffold.BBS.HSPhotonRegular: completed successfully (8677 jobs). The file has 0 sorry tokens in code; the single grep hit is the docstring phrase '0 `sorry`'. No set_option. Imports: GX.BBS.HSRegions and GX.BBS.PhotonCircles only. scripts/causal_import_gate.py: ok (DEC-33). #print axioms on the 8 REPORT decls plus isolatedPts_finite, finite_connectedComponentIn and connectedComponentIn_isClosed_of_isClosed, after `import GX`: [propext, Classical.choice, Quot.sound] each. The probe was deleted. The file elaborates after `import GX` with no clash. `lake env lean scaffold/GXScaffold.lean`, which includes the concurrent HSPhotonSingular, gives no error. A grep of GX/ and scaffold/ finds no other definition of any new name. No declaration is named not_…"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPhotonRegular.lean:233-243 (SCOPE (b), l.63-64)",
+   "what": "GX.connectedComponentIn_isClosed_of_isClosed duplicates GX.isClosed_connectedComponentIn_of_isClosed (GX/BTZ/LocalModel.lean:4850). The statements are identical up to binder names and the names differ only in word order, so there is no clash. The duplicate is disclosed. Its stated reason, that importing LocalModel 'would bring Causal.* along', is imprecise. DEC-33 permits Causal through strict GX modules, and the import gate would pass. The real cost is a heavy BTZ/Causal import into a light BBS module.",
+   "fix": "On graduation, either move the lemma to a light common GX module and have LocalModel use it, or keep the copy and reword SCOPE (b) to give the import weight as the reason. Optional."
+  }
+ ]
+}
