@@ -2586,3 +2586,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - Later, for the author: x and y of the pospos surgery are light-like singular points of degree 2 (massless particles), while l.2167–2168 prints « positive tachyons ». A restatement question, to raise when piece (c) is split
 - gates: roadmap ✓, registers ✓ (no Lean)
 - next: wave of the three (pospos-regular in the next wave: 3 per package)
+
+## 2026-12-06 · wave of 3 · T-bbs-photon-regular-local, T-bbs-photon-singular-local, T-bbs-pospos-return-map
+- T-bbs-photon-regular-local: closed. Regular photons lie on embedded lines; the compact photon topology lemma needs no cited input. Audit minor
+- T-bbs-photon-singular-local: closed. With no singularity of degree ≥ 4, singular photons are isolated (cuspidal, extreme BTZ-like) or lie on an embedded ℝ (degree 2). Audit clean
+- T-bbs-pospos-return-map: closed. The return map of the surgery: destruction above coth(ζ/4), survival below tanh(ζ/4). Which sign of λ is « negative » (l.2168) is not decided. Audit clean
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 4bbe92a1 899a9882 474e6021 e21dbae7
+- next: T-bbs-photon-global (DEC-295; dependencies done) and T-bbs-pospos-regular (DEC-296)
