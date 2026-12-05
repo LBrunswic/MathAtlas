@@ -1,0 +1,47 @@
+{
+  "target": "T-bbs-pospos-complete",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Row partial, unmarked: correct, since the file proves piece (c2) only and the label also claims the foliations and causality of l.2167-2171. Checked against the roadmap block, clause by clause. completed_spec (any CutChart, L of degree < 4) gives CompactSpace, T2Space, IsSingularHSSurface, sing = {xBar, yBar}, xBar != yBar, IsApexLink xBar C, IsApexLink yBar C.antipode, and no HasHighDegreeAt on sing. pospos_complete (zeta > 0, lambda != 0) ties C to P_lambda: g lifts gammaPar l, (exists y, g y = y), and IsLiftedDev with delta^2 * g. It gives the types .lightlike false true 2 / .lightlike true true 2 iff l < 0, and .lightlike false false 2 / .lightlike true false 2 iff 0 < l, at x and y. It gives all of completed_spec for the explicit posposCut, and the twist with A = PosposGlue.parab l. P versus P^-1: the answer is P. twist proves, in a chart chi' across the open meridian, D.chi z = chi' z where F < F0 and D.chi z = parab l . chi' z where F > F0. I checked this against HSPosposGlue: VMinus = strip (F0 - zeta) F0, VPlus is contained in strip F0 (F0 + zeta), and q = P exactly on VPlus, so the sides agree with DEC-296's convention (identity on V-, P on V+). The instance holds at lambda = +-5 (five_complete_instance via pospos_complete one_pos). CutChart is not vacuous: posposCut builds one from the strict exists_pospos_link / cone_cutChart, and pospos_complete exhibits it. The construction departs from the roadmap (N is glued to M1 directly, not to PosposGlue.Space). This is disclosed in SCOPE (a), the checklist and REPORT questions, and is assessed under findings[0]."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "Auditor reruns on node1. (1) `lake env lean -DwarningAsError=true` on the file: exit 0. (2) `lake build GXScaffold.BBS.HSPosposComplete`: Build completed successfully. (3) The file body elaborated after `import GX` with warningAsError: exit 0, so no name clash with GX. (4) `lake env lean scaffold/GXScaffold.lean`: exit 0. (5) scripts/causal_import_gate.py: ok (DEC-33). The only imports are GX.BBS.HSPosposLink, GX.BBS.PositiveEvery and GX.BBS.HSCausal; there is no Causal.* or GX.Lorentz import and no set_option. The single `sorry` grep hit is the docstring text '0 `sorry`' (l.13). `#print axioms` gives [propext, Classical.choice, Quot.sound] for each of: pospos_complete, five_complete_instance, twist, CutChart.{completed_spec, t2Space, compactSpace, isSingularHSSurface, isApexLink_xBar, isApexLink_yBar, noHighDegree, completed_sing, nonempty_W}, posposCut, SingularHSStructure.IsApexLink.of_isIso, locChart_mem_maxAtlas, vol3_cone, hsTorusY_neg_iff. The probe files were deleted."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSPosposComplete.lean:78-83 (SCOPE (a)), :363 (Space)",
+      "what": "The regular part is not DEC-296's PosposGlue.Space. The completion is M1 glued directly with N (a neighbourhood of the closed meridian in e(L)) along W = N minus the meridian, by pi o chi. No global HS-isomorphism is proved between completed minus {xBar, yBar} and GX.PosposGlue.Space. The relation proved is twist: one cone chart chi' across the open meridian sends it into the leaf, and in that chart the gluing is the identity on F < F0 and parab l on F > F0. That is DEC-296's gluing rule on DEC-296's sides.\n\nAssessment: this is a definitional choice, acceptable under DEC-213 and the widened delegation, and it needs no new author ruling. DEC-296 rules the reading of record of the surgery: cut along the leaf and reglue by the identity on one side and P on the other. twist proves the new object obeys exactly that rule, and the choice is disclosed (SCOPE (a), checklist, REPORT question 1, row partial and unmarked). It is not a different reading of l.2165-2167. It is a second presentation of the same surgery, isomorphic to DEC-296's Space by the map the closer sketches.\n\nThe consequence is practical. The roadmap justified 'No ruling' because the construction keeps DEC-296's Space as the regular part, and that is no longer literally true. T-bbs-pospos-leaf-return proves its return map on PosposGlue.surgered. T-bbs-pospos-surgery depends on both targets, so it cannot transport results between the two surfaces until the isomorphism exists.",
+      "fix": "Either add a follow-up target proving the HS-isomorphism completed minus {xBar, yBar} = PosposGlue.Space, using the closer's sketch (Causal.Gluing.desc with iota2 o chi'^-1 near the leaf and iota1 o pi o q off it), and make T-bbs-pospos-surgery depend on it. Or record the substitution in a delegated DEC row that cites twist. The isomorphism target is preferred."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSPosposComplete.lean:1318",
+      "what": "five_complete_instance drops the parabolic. Its existentials pin only C.pt = xPt and the link types, not that C is the link of P_{+-5}, and they omit the twist. Read alone, it would be met by any light-like degree-2 link at xPt. The genuine lambda = +-5 instance is pospos_complete one_pos at l = +-5, from which it is derived. This is not unfaithful: the roadmap asks only 'Instance: zeta = 1, lambda = 5 and lambda = -5', and pospos_complete covers it.",
+      "fix": "Add (exists g, forall t, linkCover xPt theta (g t) = gammaPar (+-5) . linkCover xPt theta t, plus the IsLiftedDev clause) to each conjunct, or state the instance as `pospos_complete one_pos (by norm_num : (5:R) != 0)`."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSPosposComplete.lean:581",
+      "what": "GX.SingularHSStructure.IsApexLink.of_isIso does not clash by name: elaboration after import GX and with the scaffold root succeeds, and HSPosposLeafReturn.lean declares nothing in GX.SingularHSStructure or GX.PosposComplete. It does generalise the strict GX.SingularHSStructure.IsApexLink.of_isIso_refl (GX/Lorentz/ThierryCrunch.lean:179), which is its special case phi = refl. It duplicates no existing lemma, and the general transport is new.",
+      "fix": "At graduation, consider deriving of_isIso_refl from of_isIso, or cross-reference them in a docstring. Optional."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSPosposComplete.lean:62 (checklist), REPORT.json hypotheses[3]",
+      "what": "The vocabulary is inconsistent. The checklist marks the DEC-296 row '⚠ reading' and the REPORT marks it 'weakened'. In kb 0006, 'weakened' means that the Lean assumes less, but here the Lean constructs a different presentation of the object. The disclosure is complete, so this is cosmetic.",
+      "fix": "Use 'reading (definitional choice)' in both places."
+    }
+  ],
+  "scope": "git status --short shows, besides other loops' paths (papers/*/certificate restatements, roadmap.toml status moves by the loop, HSPosposLeafReturn.lean): lean-gx/scaffold/GXScaffold.lean (diff: exactly one added line `import GXScaffold.BBS.HSPosposComplete`), the new file, and lean-gx/campaign/T-bbs-pospos-complete/. Nothing outside the dispatch.",
+  "other_checks": "No declaration is named not_... (the only hits are not_not.1 at l.484 and l.504). The docstring contract is met: the header names the main declarations, the hypothesis checklist is present, SCOPE (a)-(d) is present and accurate, and provenance is given. The REPORT findings make no refutation claim and use none of the guarded words. The sign derivation is a kernel-checked theorem (twist), and the convention it is checked against (VMinus/VPlus/q in GX/BBS/HSPosposGlue.lean l.403-560) agrees."
+}
