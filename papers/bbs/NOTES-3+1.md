@@ -8438,3 +8438,81 @@ hypothesis, as `extensionTargets` already takes it.
   `(a, b) × V` with `b − a` smaller than the radius keeps them in.
 - **§ 5:** the levels `IsCauchySurfaceFor` under `[CompleteSpace S]`.
 - **§ 6:** the ruling, then the label's statement as an assembly.
+
+## N46 (2026-12-05) — after `FuchsianCausality`: DEC-290's upper field costs no generality; it goes into the definition of record as a field over an unoriented layer, not by restricting the model to the upper sheet
+
+*The planner's entry (plan of 2026-12-05, BBS, thirty-ninth), for the new target
+T-bbs-s7-cone-upper (ready) and the refined T-bbs-s7-fuchsian-levels and
+T-bbs-s7-fuchsian-spacetime (planned). **[l]** quotes a strict declaration of lean-gx at the hub's
+`HEAD` fcb31af0, with file and line; **[d]** quotes `registers/DECISIONS.md`; **[a]** quotes
+`lean-gx/campaign/T-bbs-s7-fuchsian-causality/AUDIT-1.json`. **[r]** is the planner's reasoning,
+checked against the declarations it names, not compiled. T-ett-geroch-engine-strict,
+T-bbs-s6-ghtime and OQ-175 are untouched. No earlier entry is edited.*
+
+### Sources
+
+- [d] DEC-290: « until GX/Lorentz/HypConeSurface.lean carries the field, IsUpper is an explicit
+  hypothesis ».
+- [a] « The only use of IsUpper is in case (i), where hypPlaneInv needs the upper sheet; cases (ii)
+  and (iii) are upper by construction. » and « the strict GX.hypSnConeStructure (both sheets,
+  HypConeSurface l.810) is NOT IsUpper ».
+- [l] `GX/BBS/KappaModel.lean` l.140–144: `def kTime (κ : ℝ) (p v : KAmb d) : ℝ := if κ ≤ 0 then
+  p.1 * v.2.1 - v.1 * p.2.1 else v.2.1` and `def IsKFuture (κ : ℝ) (p v : KAmb d) : Prop :=
+  kMetric κ v ≤ 0 ∧ 0 ≤ kTime κ p v`; l.268, a clause of `kGroup`: `(∀ p ∈ kModel κ d, ∀ v,
+  kPolar κ p v = 0 → IsKFuture κ p v → IsKFuture κ (g p) (g v))`.
+- [l] `GX/Lorentz/HypConeSurface.lean` l.465: `def hypUpper : Set HypSn := {z | 0 < (z : KAmb 2).1}`;
+  l.423, `hypPlaneEmb_fst_pos`.
+
+### Outcome
+
+- **§ 1. `G_n` preserves each sheet of `S_n` [r].** At `x ∈ S_n`, `n` is tangent
+  (`kPolar x n = 0`), and `kTime x n = x₀ · 1 − 0 · x_t = x₀`, with `|x₀| ≥ 1` on `S_n`. For
+  `g ∈ G_n` (`g n = n`), the time clause of `kGroup` sends `IsKFuture x n` to
+  `IsKFuture (g x) n`, so `x₀ > 0 ⇒ (g x)₀ > 0`. Applied to `−n`, which is future at a point of
+  the lower sheet, it sends the lower sheet into itself. This uses `kMetric n ≤ 0` (`n` time-like),
+  which the closer checks. FuchsianCausality.lean's SCOPE already states the conclusion without
+  proving it.
+- **§ 2. The field excludes only time reverses [r].**
+  - The sheet of `e x`, for an atlas chart `e` at a regular point `x`, does not depend on the
+    chart, since chart changes are locally in `G_n` (§ 1). It is locally constant on `S ∖ sing`.
+  - Near a cone point it is the upper sheet: the cone clause `IsIso (hypConeStructure α) φ` makes
+    the atlas charts agree, up to `G_n`, with sector charts, and these are upper
+    (`hypPlaneEmb_fst_pos`).
+  - So a connected `S` with a cone point is upper. This is not built, and the field makes it
+    unnecessary.
+  - A lower structure with no cone point is the flip, by `x ↦ −x` on `S_n`, of an upper structure
+    on the same `S`. The flip commutes with every linear `g`, so the changes of charts are the
+    same elements of `G_n`, and by `isIso_timeFlip_lowerUpper` its `M(S)` is the time reverse.
+  - So DEC-290's field is a normalisation of the time orientation and costs no surface.
+- **§ 3. Field over an unoriented layer, not a restricted model [r].**
+  - Restricting the model to `hypUpper` would retype `HypSn`, `hypPlaneOPH` (then a
+    homeomorphism), the `G_n` action (which needs § 1 as a lemma) and the normal evolution
+    `normalEvol : ℝ × HypSn → kModel (-1) 2`, across four strict files.
+  - It would also make the lower-plane counterexample unstatable as a cone structure.
+  - The field keeps every map. The current structure becomes `UnorientedHypConeStructure`
+    (non-record). `HypConeStructure` extends it by `upper`.
+  - `fuchsK` and the particle results are stated on the unoriented layer, which is more general
+    (DEC-213), and the record structure inherits them by dot notation. `eq_staticCausality` and
+    its corollaries drop `IsUpper` on the record. The lower plane stays as the unoriented
+    counterexample.
+  - The record instance with no cone point is `hypPlaneUpperStructure`, moved from
+    FuchsianCausality.lean. It replaces `hypSnConeStructure`, which charts both sheets.
+- **§ 4. The levels and the label.**
+  - T-bbs-s7-fuchsian-levels now depends on T-bbs-s7-cone-upper, so that FuchsianLevels.lean is
+    written once against the record definition. Its clause « Cauchy for every Causality of
+    record » goes through `eq_staticCausality` (FuchsianCausality.lean l.324). DEC-289 makes its
+    hypotheses `[CompleteSpace S] [Causal.GeodesicSpace S]` of record.
+  - The label's assembly, T-bbs-s7-fuchsian-spacetime, names the landed declarations (l.413,
+    l.419, l.441, l.479 of FuchsianParticle.lean; l.324–372 of FuchsianCausality.lean).
+
+### What would settle this entry
+
+- **§ 1:** a lemma `x ∈ hypUpper → g • x ∈ hypUpper` for `g ∈ hypGn`. *Refuted* if `kMetric (-1) n`
+  is positive, that is if `n` is not time-like, which would contradict the normal evolution's
+  target `{|P_t| < 1}`.
+- **§ 2:** not to be built. *Refuted* by a structure with a cone point and a lower atlas chart
+  meeting the cone chart's source.
+- **§ 3:** T-bbs-s7-cone-upper compiled with:
+  - `eq_staticCausality` free of `IsUpper` on `HypConeStructure`;
+  - `adsParticleCausality_ne_staticCausality_lowerPlane` unchanged on the unoriented layer;
+  - every strict file building.

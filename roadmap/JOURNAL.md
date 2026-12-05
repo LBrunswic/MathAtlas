@@ -2328,3 +2328,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: cc7ad851 35c54bfa
 - next: the planner (the upper field in HypConeSurface, then T-bbs-s7-fuchsian-levels)
+
+## 2026-12-05 23:20 · plan (BBS, thirty-ninth, § 7)
+- planner: N46 (G_n keeps each sheet of S_n; the upper field costs no generality: near cone points charts are upper, and a lower structure with no cone point is the flip of an upper one; a field rather than a restricted model). Ready T-bbs-s7-cone-upper (exclusive: HypConeStructure = UnorientedHypConeStructure + upper, IsUpper a theorem, the causality results drop IsUpper; edits HypConeSurface, FuchsianStructure, FuchsianParticle, FuchsianCausality). T-bbs-s7-fuchsian-levels and -spacetime refined (levels on DEC-289's hypotheses, no ProperSpace)
+- no delegated ruling
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s7-cone-upper (alone in lean-gx)
