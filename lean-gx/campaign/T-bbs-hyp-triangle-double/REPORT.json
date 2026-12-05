@@ -1,0 +1,116 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-hyp-triangle-double",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/HypTriangleDouble.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "tex_lines": [
+        2231,
+        2233
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.exists_hypConeStructure_double",
+        "GX.exists_hypConeStructure_double_pi_div_four",
+        "GX.HypTriangle.HypDouble",
+        "GX.HypTriangle.homeoSph2",
+        "GX.HypTriangle.fold",
+        "GX.HypTriangle.Φ",
+        "GX.HypTriangle.vertex",
+        "GX.HypTriangle.vertex_injective",
+        "GX.HypTriangle.atlas",
+        "GX.HypTriangle.compare_cone",
+        "GX.HypTriangle.compare",
+        "GX.HypTriangle.exists_smul_eq",
+        "GX.HypTriangle.chartStructure",
+        "GX.HypTriangle.isIso_Φ_symm",
+        "GX.HypTriangle.coneStructure",
+        "GX.HypTriangle.coneStructure_sing",
+        "GX.HypTriangle.isConePoint_vertex",
+        "GX.HypTriangle.coneAngle_vertex",
+        "GX.HypTriangle.isSingularAdSSpacetime_fuchsK",
+        "GX.HypTriangle.fuchsK_isParticleStructure",
+        "GX.HypTriangle.fuchsK_isMassiveParticleStructure",
+        "GX.HypTriangle.fuchsK_coneAngle_vertex",
+        "GX.HypTriangle.fuchsK_sing"
+      ],
+      "hypotheses": [
+        {
+          "paper": "a hyperbolic triangle (l.2233, undefined in the text)",
+          "here": "carried",
+          "note": "GX.HypTriangle (DEC-213 definitional choice of T-bbs-hyp-triangle); every angle triple with α_i > 0 and α_0 + α_1 + α_2 < π (exactly the triangles that exist, GX.exists_hypTriangle_iff)."
+        },
+        {
+          "paper": "singular hyperbolic sphere (l.2232)",
+          "here": "reading of record",
+          "note": "a GX.HypConeStructure (DEC-288, DEC-290: charts in the upper sheet of S_n) on a compact Hausdorff space homeomorphic to GX.Sph2, singular exactly at three distinct cone points; the HS-surface reading « Big Bang or Big Crunch » is T-bbs-big-bang-sphere."
+        },
+        {
+          "paper": "the double",
+          "here": "carried",
+          "note": "two copies of T glued along ∂T by the identity, built as 𝕊² = the double of the closed disc (Klein triangle K ≅ disc by GX.HypTriangle.eK); no quotient and no metric gluing."
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "No printed statement is refuted. The first sentence of l.2232 holds in the reading of record for every hyperbolic triangle: the double of the triangle with angles α_i is a hyperbolic cone sphere with exactly three cone points, of angles 2α_i, and no other angle at them (GX.HypTriangle.coneAngle_vertex); the angles reached are exactly the triples θ_i ∈ ]0, 2π[ with θ_0 + θ_1 + θ_2 < 2π, all below 2π, so M(D(t)) is a massive particle structure (GX.HypTriangle.fuchsK_isMassiveParticleStructure).",
+        "This is the first closed instance of § 7 and the first with more than one particle: M(D(t)) is a singular AdS spacetime and a particle structure with the three particles ℝ × {v_i} of cone angles 2α_i (GX.HypTriangle.fuchsK_coneAngle_vertex), which FuchsianSpacetime's SCOPE recorded as not built.",
+        "Contribution to bbsrem:itemize_spacelike_slice_through (l.3031–3040, N48 § 2): none of its forms closes here. Its M(S) forms (GX.itemize_spacelike_slice_through, GX.itemize_spacelike_slice_through_cauchy in GX/Lorentz/CylindricalEvery.lean) take A.IsConeMetric on S, which the target leaves out, so they do not yet apply to D(t). Once the cone metric of the double is built (D(t) compact, hence complete), the Cauchy form applies at every point of M(D(t)) and gives the first instance with compact Cauchy slices S × {s} and three particles. For the general form (the global half of N48 § 2), M(D(t)) is then a natural test spacetime: globally hyperbolic with a compact Cauchy surface through every point, where the push-off S± of a slice can be checked against the splitting. It does not supply the general form."
+      ],
+      "questions": [
+        "« Big Bang or Big Crunch » (l.2232): the structure of record is time-oriented by DEC-290's upper field, so the double here is one of the two, by the orientation of the upper sheet of S_n; which one it is in the HS-surface reading is left to T-bbs-big-bang-sphere (N49 § 1). Reading taken: the hyperbolic cone sphere of record, without naming it Big Bang or Big Crunch."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.exists_hypConeStructure_double_pi_div_four: α = (π/4, π/4, π/4), a compact Hausdorff space ≃ₜ 𝕊² with a HypConeStructure singular exactly at three distinct points, each a cone point of angle π/2 (cone charts onto HypPlaneCone (2 * (π/4))), and M of it a singular AdS spacetime, a particle structure, massive.",
+    "GX.exists_hypConeStructure_double (fun _ => π / 4) (fun _ => by positivity) (by linarith [Real.pi_pos]) is the instance of the hypotheses α_i > 0, Σ α_i < π of the assembly.",
+    "GX.HypTriangle.exists_dev_index y₀ provides, at every point, the side index k required by GX.HypTriangle.compare (hk : height y₀ ≠ 0 ∨ ⟨n_k, fold y₀⟩ = 0); GX.HypTriangle.isConePoint_vertex i is the instance of the hypotheses of GX.HypTriangle.coneAngle_vertex (the cone chart Φ_i⁻¹ of angle 2α_i at v_i)."
+  ],
+  "extra_decls": [
+    "GX.HypTriangle.ex",
+    "GX.HypTriangle.ex_eq",
+    "GX.HypTriangle.norm_mul_ex_re",
+    "GX.HypTriangle.norm_mul_ex_im",
+    "GX.HypTriangle.minkQ_ex",
+    "GX.HypTriangle.minkSpaceRot_ex",
+    "GX.HypTriangle.refl_ex",
+    "GX.HypTriangle.ex_injective",
+    "GX.HypTriangle.exists_ex_eq",
+    "GX.HypTriangle.ex_lin_pos_iff",
+    "GX.HypTriangle.polarHomeo_symm_two_pi",
+    "GX.HypTriangle.polarHomeo_mk_two_pi",
+    "GX.HypTriangle.hypPlaneEmb_mk_eq_snEmb",
+    "GX.HypTriangle.hypSectorChart_eq",
+    "GX.HypTriangle.polarHomeo_eq_of_lift",
+    "GX.HypTriangle.foldAngle_of_mem",
+    "GX.HypTriangle.foldAngle_of_mem_neg",
+    "GX.HypTriangle.kleinOf",
+    "GX.HypTriangle.hypPt_kleinOf",
+    "GX.HypTriangle.kleinOf_hypPt",
+    "GX.HypTriangle.mem_interior_K_iff_pos",
+    "GX.HypTriangle.norm_wK_lt_iff",
+    "GX.HypTriangle.exists_minkB_pos"
+  ],
+  "kb_proposals": [
+    "The double of a hyperbolic triangle is GX.HypTriangle.coneStructure t : HypConeStructure (HypDouble t) (HypDouble t = Sph2); its atlas is every sector chart through a cone chart Φ_i⁻¹, and every chart comparison goes through GX.HypTriangle.compare: near each point an atlas chart is g ∘ devK k with g ∈ SO₀(1,2).",
+    "Polar coordinates of ℍ² about e_t are GX.HypTriangle.ex v, hypPlaneEmb ∘ polarHomeo⁻¹ of HypPlaneCone (2π) read in ℝ^{1,2}: continuity comes free, coordinates through norm_mul_ex_re and norm_mul_ex_im (‖v‖·x = sinh‖v‖·Re v), rotations through minkSpaceRot_ex; this avoids sinh r / r at 0.",
+    "A sector chart of HypPlaneCone α is snEmb (ex (rad x · e^{iψ x})) with ψ the angRep lift (GX.HypTriangle.hypSectorChart_eq); subtracting toIocDiv · α from ψ gives a continuous lift with value in ]−α/2, α/2], on which the folded-angle cases split."
+  ],
+  "notes": "Sorry-free, standard axioms, passes lake env lean -DwarningAsError=true, sets no option; imports strict GX modules only (GX.Lorentz.HypTriangle, GX.Lorentz.FuchsianParticle, GX.Lorentz.HypConeBall, GX.Spherical.TroyanovTriangle). lake build GXScaffold.Lorentz.HypTriangleDouble built only this module. Name-clash check: elaborated after import GX and the whole scaffold root (lake env lean scaffold/GXScaffold.lean), no clash; causal_import_gate ok. All new names are in namespace GX.HypTriangle except GX.exists_hypConeStructure_double and GX.exists_hypConeStructure_double_pi_div_four. The instance GX.HypTriangle.factTwoPiDouble duplicates GX.fact_two_pi_pos of SphericalCone (not imported here); harmless, but graduation may drop it if SphericalCone is imported. Ready to graduate to GX/Lorentz/HypTriangleDouble.lean by git mv (the module name changes from GXScaffold.Lorentz to GX.Lorentz).",
+  "master_notes": [
+    "At graduation the master dropped the local instance factTwoPiDouble: GX.fact_two_pi_pos is reachable through the imports (audit AUDIT-1, finding 1); the file elaborates unchanged."
+  ]
+}

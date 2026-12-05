@@ -824,3 +824,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0819](entries/0819-a-gamma-p-fixed-direction-sigma-is-read.md) | pattern | A Gamma_p-fixed direction sigma is read on a (Gamma_p, l(p))-circle as GX.GammaLinkCircle |
 | [0820](entries/0820-tpmk-is-an-abbrev-for-submodule-quotient.md) | pattern | tpMk is an abbrev for Submodule.Quotient.mk but rw with Submodule.Quotient.mk_smul does no |
 | [0821](entries/0821-gx-arcpt-p-w-t-depends-on-the-lift-w-not.md) | pattern | GX.arcPt p w t depends on the lift w, not only on dirOf p w |
+| [0822](entries/0822-the-double-of-a-hyperbolic-triangle-is-g.md) | pattern | The double of a hyperbolic triangle is GX.HypTriangle.coneStructure t  |
+| [0823](entries/0823-polar-coordinates-of-about-e-t-are-gx-hy.md) | pattern | Polar coordinates of ℍ² about e_t are GX.HypTriangle.ex v, hypPlaneEmb ∘ polarHomeo⁻¹ of H |
+| [0824](entries/0824-a-sector-chart-of-hypplanecone-is-snemb.md) | pattern | A sector chart of HypPlaneCone α is snEmb (ex (rad x · e^{iψ x})) with ψ the angRep lift ( |

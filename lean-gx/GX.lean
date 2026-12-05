@@ -263,6 +263,7 @@ import GX.Lorentz.CylindricalEvery
 import GX.Lorentz.SphConeBall
 import GX.Lorentz.LocalCylinder
 import GX.Lorentz.HypTriangle
+import GX.Lorentz.HypTriangleDouble
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

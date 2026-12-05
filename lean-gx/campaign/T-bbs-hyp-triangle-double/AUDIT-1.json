@@ -1,0 +1,40 @@
+{
+  "target": "T-bbs-hyp-triangle-double",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Not marked (the label is written in plain backticks in the module docstring; the only bold-backtick strings are declaration docstrings about M(D(t))), and the row is reported partial: correct, since the remark's second sentence (white hole / black hole on Sigma_m) and the Big Bang / Big Crunch reading as an HS-surface are not built, both disclosed in SCOPE (b). The first sentence is proved in the reading of record (DEC-288, DEC-290). Checked against the roadmap block: GX.exists_hypConeStructure_double gives, for every alpha with alpha_i > 0 and sum < pi (exactly the angle triples of HypTriangle, GX.exists_hypTriangle_iff), a compact T2 space S with S homeomorphic to GX.Sph2, a GX.HypConeStructure (the structure of record, with the upper field) whose sing is exactly range p for an injective p : Fin 3 -> S, a cone chart onto HypPlaneCone (2 alpha_i) at each p_i, uniqueness of the angle (any cone chart at p_i has angle 2 alpha_i), and M(S) = A.fuchsK a singular AdS spacetime, a particle structure and a massive particle structure; GX.HypTriangle.fuchsK_coneAngle_vertex and fuchsK_sing give the three particles R x {v_i} of cone angle 2 alpha_i (its hypothesis IsSingLinePointVia is satisfiable: FuchsianParticle's exists_isSingLinePointVia, used inside fuchsK_coneAngle). The double is genuine, not degenerate: HypDouble t is Sph2 in R+C, fold y = hypPt (eK^-1 (disc y)) maps each closed hemisphere (height >= 0, height <= 0) bijectively onto T (disc of a hemisphere is the closed unit disc, eK : K -> closed disc, ext_height_disc), the equator lies over the boundary (exists_side_of_height_eq_zero); the cone chart at v_i (chartMap/xv) sends the half Im h >= 0 to the upper copy and Im h < 0 to the lower copy through polarFold (the 2 alpha_i cone folded onto the alpha_i corner); and GX.HypTriangle.compare shows every atlas chart is locally g o devK k with devK k = fold on the upper copy and sigma_k o fold on the lower copy, i.e. the two copies glued along the sides by the identity, developed by reflection across the side. Singular exactly at the vertices: chartStructure.sing = range vertex by definition, support_atlas proves the atlas covers exactly the complement, and since 2 alpha_i < 2 pi and the angle is unique (coneAngle_vertex) the vertices are genuine cone points, not regular points listed as singular. The assembly is an existential over S, so the statement itself does not name the double; the double is the witness (t.coneStructure, with compare/devK as the statement-level evidence). This is not a narrowing: the remark asserts existence (« it is easy to construct »). The instance exists_hypConeStructure_double_pi_div_four is proved and drops only the uniqueness conjunct (see findings)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "Rerun on node1: `lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/HypTriangleDouble.lean` exit 0, no output (a probe copy with a deliberate error appended reported only that error at the end, so the whole file was elaborated); `lake build GXScaffold.Lorentz.HypTriangleDouble` succeeded (8886 jobs, nothing rebuilt upstream); the same file prefixed with `import GX` elaborates with -DwarningAsError=true (no name clash with the strict library); `lake env lean scaffold/GXScaffold.lean` exit 0 (no clash with the scaffold root); scripts/causal_import_gate.py ok (DEC-33); scripts/sorry_count.py lists no sorry in this file (the only textual 'sorry' is the docstring's '0 `sorry`'); no set_option. #print axioms on exists_hypConeStructure_double, exists_hypConeStructure_double_pi_div_four, HypTriangle.coneStructure, coneAngle_vertex, fuchsK_isMassiveParticleStructure, fuchsK_coneAngle_vertex, isSingularAdSSpacetime_fuchsK, fuchsK_isParticleStructure, fuchsK_sing, compare, exists_smul_eq, homeoSph2, vertex_injective, support_atlas: [propext, Classical.choice, Quot.sound] for each. Probes were written under the campaign directory and deleted. No helper or declaration starts with not_."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/Lorentz/HypTriangleDouble.lean:98; REPORT.json notes",
+      "what": "The instance GX.HypTriangle.factTwoPiDouble : Fact (0 < 2 * π) duplicates GX.fact_two_pi_pos (GX/Lorentz/SphericalCone.lean:732). The REPORT says SphericalCone is 'not imported here'; it is, transitively: `#check @GX.fact_two_pi_pos` succeeds after `import GXScaffold.Lorentz.HypTriangleDouble`. No clash (different names, Prop-valued, proof-irrelevant), so it is harmless, but the REPORT's statement is inaccurate and the instance is redundant.",
+      "fix": "Drop factTwoPiDouble at graduation (GX.fact_two_pi_pos is already in scope) and correct the REPORT note."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/Lorentz/HypTriangleDouble.lean:1523-1535",
+      "what": "exists_hypConeStructure_double_pi_div_four discards the angle-uniqueness conjunct of the general assembly (the `-` pattern on h5), so the instance states the cone charts of angle π/2 but not that π/2 is the only angle at each p_i. The general theorem carries it, and the REPORT's description of the instance is still true.",
+      "fix": "Optionally keep the uniqueness conjunct in the instance so that it restates the assembly in full."
+    }
+  ],
+  "checks": {
+    "scope": "git status --short: the only changes attributable to this target are scaffold/GXScaffold/Lorentz/HypTriangleDouble.lean (new), one import line in scaffold/GXScaffold.lean (diff checked: exactly `import GXScaffold.Lorentz.HypTriangleDouble`), and the campaign directory. The other dirty paths (papers/*/certificate/restatements.toml, RESTATED.md, restate/CHECK-*.json, mtime 2026-11-25) predate the dispatch; roadmap/roadmap.toml (planned -> active, 07:59) is the loop's own status move before dispatch.",
+    "docstring_contract": "Title, unmarked label, verbatim quote of l.2232-2233, Hypothesis checklist, SCOPE (disclosed) (a)-(d), Provenance: all present; SCOPE (a) (no cone metric, not asked by the target), (b) (row not marked, second sentence and Big Bang/Crunch reading elsewhere), (c), (d) are true of the file.",
+    "instances": "Genuine: exists_hypConeStructure_double_pi_div_four is a closed theorem from exists_hypConeStructure_double at alpha = pi/4 with positivity and sum 3pi/4 < pi; exists_dev_index provides the side index for compare at every point; isConePoint_vertex discharges the hypotheses of coneAngle_vertex; the IsSingLinePointVia hypothesis of fuchsK_coneAngle_vertex is satisfiable (it is the witness of fuchsK_isParticleStructure).",
+    "cone_angle_finding": "Accurate. The reached angles are theta_i = 2 alpha_i with HypTriangle angles exactly {alpha_i > 0, sum < pi} (exists_hypTriangle_iff), i.e. exactly {theta_i > 0, theta_0 + theta_1 + theta_2 < 2pi}; each theta_i < 2pi (alpha_i < pi is a field), so the clause ']0, 2pi[' is implied and the massive claim holds (fuchsK_isMassiveParticleStructure). The 'exactly' is the composition of exists_hypTriangle_iff with coneAngle_vertex, not one Lean theorem; consistent with Gauss-Bonnet for hyperbolic cone spheres with three cone points (area = sum(2pi - theta_i) - 4pi > 0). No printed statement is claimed refuted, and the guard words are not used.",
+    "itemize_contribution": "The finding that bbsrem:itemize_spacelike_slice_through gains no closed form here (its M(S) forms need IsConeMetric, out of the target) is accurate and correctly phrased."
+  }
+}
