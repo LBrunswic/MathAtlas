@@ -2569,3 +2569,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: c44a744d 10034766 6c33c896
 - next: T-bbs-photon-apex-arcs (its dependency is done)
+
+## 2026-12-06 · wave of 1 · T-bbs-photon-apex-arcs
+- T-bbs-photon-apex-arcs: closed. At a light-like apex of degree k the photon part is p̄ plus k arcs. In degree 2 (the massless particle) it is an interval, so p̄ is a non-isolated photon. Audit clean
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: d4faddbf 596c6b70
+- next: plan
