@@ -7392,3 +7392,345 @@ imports both files and `GX.BBS.ClosureAchronal`.
   `bbslem:closure_closed_edgeless_achronal` in full, every cone angle. *Refuted* by a particle
   structure with a closed edgeless achronal `S ⊆ M*` whose closure has an edge point on a line.
   By (E) that needs `P ≠` the punctured ball, against (K).
+
+## N43 (2026-12-05) — after `StaticParticleDomain`, `StaticParticleCauchy`, `StaticGraph`, `ParticleStaticCurves` and `ClosureEdgeless`: § 6.3's « if » is still out of reach of the static chart (the class axiom stays, and relational domination carries no uniformity towards a line); § 6.4's `bbsprop:ghtime` has an engine-free half, the admissible measures of Geroch's (i)⇒(ii), which lean-causal's static and transfer lemmas give at every strongly causal particle structure; the hypothesis `hreg` of `StaticParticleCauchy` holds at every singular point of every particle structure, so every such point has arbitrarily small neighbourhoods in the Cauchy class; `bbscor:splitting`, `bbsrem:defined_cauchy_surfaces_smooth` and § 7's cylindrical neighbourhoods stay global
+
+*The planner's entry (plan of 2026-12-05, BBS, thirty-sixth), for the new targets
+T-bbs-s6-particle-measures, T-bbs-s6-particle-cauchy-local, T-gx-static-diamond-dedup (ready),
+T-bbs-s6-ghtime-geroch, T-bbs-s6-cauchy-local-regular (planned), T-bbs-s6-ghtime (needs-ruling),
+and the refined T-bbs-s6-stable and T-bbs-s6-cauchy. **[l]** quotes a strict declaration of
+lean-gx at the hub's `HEAD` e8d91625, or of lean-causal at lean-gx's pin 51cbb004 (read in
+`lean-gx/.lake/packages/Causal/lean-causal/`), with file and line; **[p]** quotes the paper
+(`papers/bbs/legacy/labeled/colI_v1.tex`). **[r]** is the planner's reasoning, checked against
+the declarations it names, not compiled. The brief asked for BBS work that does not depend on
+T-ett-geroch-engine-strict; that target and OQ-175 are untouched. No earlier entry is edited.*
+
+### Outcome
+
+- **§ 1. T-bbs-s6-stable stays planned [r].** The static chart gives the paper's `g″` as a
+  relation (the static causality of `H_α` with its metric divided by `L > 1`), and that relation
+  dominates `g₀` near the line. Two steps remain without a route:
+  - membership of that `g″` in the class `𝒦` (DEC-270), which is a class axiom;
+  - « `g′` dominates `g″` on `U` » (l.2436–2438). `g′` lives on `M*`, and the relational
+    `Dominates` gives no uniform cone opening towards the line, so no fixed-slope `g″` is
+    dominated by it.
+
+  Not split.
+- **§ 2. Admissible measures on a particle structure [r].** lean-causal already holds every
+  piece:
+  - the static measure lemmas, for any s-finite `ν` on `X`;
+  - the transfer through a `ChartIso`;
+  - the local-to-global gluing.
+
+  So every T2, second countable, strongly causal particle structure at κ = −1 carries measures
+  admissible in the past and in the future. Ready: T-bbs-s6-particle-measures
+  (`GX/Lorentz/ParticleMeasures.lean`).
+- **§ 3. `bbsprop:ghtime` [r].**
+  - Levin's time function (`exists_timeFunction_of_secondCountable`) is not a Cauchy time
+    function. Geroch's (i)⇒(ii) is one (`geroch_i_imp_ii`), with § 2's measures as its only
+    non-local input.
+  - « GH of record ⇒ lean-causal GH » is the engine's (T-bbs-s6-cbg-causal-inputs).
+  - The engine-free half is planned: T-bbs-s6-ghtime-geroch (`GX/Lorentz/ParticleGeroch.lean`),
+    on § 2. Its instance at the static diamond `M_c` is `bbsprop:ghtime` there, with
+    lean-causal levels.
+  - The row itself (T-bbs-s6-ghtime) needs one reading: levels of record or lean-causal levels.
+    It is a question for the author.
+- **§ 4. Cauchy-class neighbourhoods at every singular point [r].** The one hypothesis of
+  `StaticParticleCauchy`'s general form, `hreg`, holds for the chart of
+  `exists_particleStaticChart`. That chart is `φ ≫ lineStaticChart`, and its time is
+  `regChart`'s angle. So every singular point of every particle structure has arbitrarily small
+  open neighbourhoods `M` that are members of `cauchyExtensionTargets`, with the point on a
+  Cauchy surface of record. Ready: T-bbs-s6-particle-cauchy-local. The regular points need a
+  diamond about any centre of `ℝ × AdSHemi 2`, so that case is planned
+  (T-bbs-s6-cauchy-local-regular).
+- **§ 5. The diamond cleanup.** `sphDiamond α c` is `StaticGraph.staticDiamond apex 0 c`, and
+  `lipschitzWith_sub_rad` is `lipschitzWith_diamondBound` at the apex. Both findings are from
+  the audit of T-bbs-s6-gh-particle-domain. Ready: T-gx-static-diamond-dedup, one file, no
+  statement changed.
+- **§ 6. Not in reach, with reasons:**
+  - `bbscor:splitting`: a global flow tangent to the lines;
+  - `bbsrem:defined_cauchy_surfaces_smooth`: a smoothing;
+  - § 7's `bbsdef:singular_spacetime_homeomorphic_neighborhood`: global slices homeomorphic to
+    `S`, so after `bbscor:splitting`.
+
+### 1. `bbslem:singstable`'s « if » and the static chart
+
+**[p]** l.2433–2438: « On the other hand, using the local models around singular lines,
+it is easy to construct an chronological Lorentzian metric $g''$ on a tubular neighborhood $U$
+of the singular locus of $g_0$ (the fact that $g'$ is chronological implies that
+the singular lines are not periodic). Actually, by reducing the tubular neighborhood $U$
+and modyfing $g''$ therein, one can assume that
+$g'$ dominates $g''$ on $U$. »
+
+**[l]** `GX/BBS/StableCausality.lean` l.119–121:
+
+> `def Dominates (g g' : Causal.Causality M) : Prop :=`
+> `  ∀ x : M, ∀ W ∈ 𝓝 x, ∃ U : Opens M, x ∈ U ∧ (U : Set M) ⊆ W ∧`
+> `    ∀ y z : M, g.le U y z → y ≠ z → g'.lt U y z`
+
+**[r]** What the static chart gives:
+- At a line point, `exists_particleStaticChart` (`GX/Lorentz/ParticleStaticCurves.lean` l.123)
+  identifies `g₀` near `x` with `staticCausality H_α`.
+- Put `g″_L := staticCausality` of `H_α` with its distance divided by `L > 1`, pulled back.
+- For distinct `p ≤ q` in a diamond, `d ≤ Δt` and `Δt > 0`, so `d/L < Δt`. Hence `Dominates g₀
+  g″_L` on the chart, by the chronological convexity of a static diamond
+  (`StaticGraph.staticDomain_lt_iff`). `g″_L` is chronological on the chart because `t` is
+  strictly increasing.
+
+That is the first half of the sentence, a lemma-sized step. The second half is not:
+- `g′` is any chronological Causality on `M*` with `Dominates (g₀|M*) g′`.
+- At a regular point `y` near the line, `Dominates` gives a neighbourhood `U_y` on which `g₀`'s
+  distinct causal pairs are `g′`-chronological. Nothing bounds how fast these neighbourhoods,
+  or the cone opening they encode, shrink as `y` approaches the line.
+- A fixed `L > 1` therefore need not be dominated by `g′` anywhere near the line. The paper's
+  « modifying `g″` » is a pointwise choice of cone between `g₀`'s and `g′`'s. That needs a
+  static causality whose slope varies with the point, which lean-causal does not have, and a
+  quantitative form of domination, which DEC-259 (c)'s relational reading does not carry.
+- The class reading adds membership of `g″` and of the glued `g₁` in `𝒦`. That is DEC-270's
+  axiom, not a chart fact.
+- lean-causal's `GluedCausality` (DEC-167) glues Causalities that agree on overlaps. `g″` and
+  `g′` do not agree on `U ∩ M*`, so the gluing of l.2439–2440 is not an instance of it.
+
+Recommendation: leave T-bbs-s6-stable planned. Its evidence now records these two obstacles. A
+future route is a « cone-field » Causality (static, with slope a continuous function of the
+point), which would also serve `bbsprop:ghtime`'s printed proof. That is a research line of its
+own and is not proposed here.
+
+### 2. Admissible measures on a particle structure
+
+**[l]** `Causal/Model/MeasuresEAlpha.lean` l.30–37 (header):
+
+> * **Every static `ℝ × X`** (`staticCausality X`, `X` a geodesic metric space):
+>   `MinkowskiMeasure`'s reduction verbatim (`static_mesure_dieckmann_of`); the local form of
+>   property 3. (`static_pos_past_inter`, `static_pos_future_inter`: `(J⁻(q) ∖ J⁻(p)) ∩ W` contains a
+>   non-empty open set for every open `W ∋ q`); **null frontiers** by `ConeNull`'s vertical sections:
+>   for `ν` any s-finite measure on `X`, the frontier of any `≪`-past or `≪`-future set, open or not,
+>   is `dt ⊗ ν`-null (`static_prod_frontier_of_past`, `_of_future`); the class result
+>   (`static_admissible_of_equiv`: `X` σ-compact, `ν` positive on open sets, every finite `μ` with
+>   the null sets of `dt ⊗ ν` is admissible in the past and in the future); restriction to a causally
+
+and l.284–289, `static_admissiblePastOn_restrict_of`, whose docstring reads: « a measure
+absolutely continuous w.r.t. `dt ⊗ ν` and positive on non-empty open sets, restricted to a
+causally convex open `V` on which it is finite, is admissible in the past on `V` ».
+
+**[l]** `Causal/MeasureTransfer.lean` l.298–305 (`ChartIso.exists_admissiblePastOn`): from
+`ChartIso C D e`, `C.CausallyArcConnected`, `C.StronglyCausal`, and model neighbourhoods
+`D.CausallyConvexIn U' ⊤` carrying `D.AdmissiblePastOn U' μ`, it gives
+`∃ U : Opens M, p ∈ U ∧ (U : Set M) ⊆ N ∧ U ≤ chartSource e ∧ C.CausallyConvexIn (U : Set M) ⊤ ∧
+… ∃ ν : Measure M, C.AdmissiblePastOn U ν`.
+
+**[l]** `Causal/MeasureLocal.lean` l.194–199 (`exists_admissiblePast_of_local`), under
+`[R1Space M] [LindelofSpace M] [BorelSpace M]`: `(hac : C.CausallyArcConnected)`, `hloc` the
+conclusion above at every `p`, and `(hK : ∀ p q : M, C.le ⊤ q p → C.Kminus ⊤ {q} ⊆ C.Kminus ⊤
+{p})`, give `∃ μ : Measure M, C.AdmissiblePast μ`.
+
+**[l]** `Causal/PushUp.lean` l.274 (`K_monotone`) gives `hK` from `C.IsCausal`, `C.PushUp`, a
+BTZ set `S` and `Z^±` at every point. `GX/BBS/ChronalNeighbours.lean` l.310–311:
+`IsParticleStructure.mem_Zminus_inter_Zplus (hA : A.IsParticleStructure) (hD :
+D.toPrecausality = A.precausality) (x : M) : x ∈ D.Zminus ∩ D.Zplus`.
+
+**[r]** The assembly, with `S = ∅` in `K_monotone` (its BTZ clauses vacuous):
+- **(a) Model.** `X = SphHemiCone α` (singular points) or `AdSHemi 2` (regular points), each a
+  locally compact metric geodesic space (`exists_staticChartIso`,
+  `GX/Lorentz/ParticleGHLocal.lean` l.227), hence σ-compact once second countable.
+  - For `ν`, the cheapest choice is a weighted sum of Dirac masses on a countable dense set. It
+    is finite and positive on open sets. The null-frontier lemma asks only s-finiteness, so it
+    does not need to see Lebesgue measure.
+  - `μ = (dt ⊗ ν).toFinite` restricted to a small static diamond, which is causally convex
+    (`StaticDomainCausal.staticDomain_causallyConvexIn`, `GX/Lorentz/StaticDomainCausal.lean`
+    l.221).
+- **(b) Transfer** at every point through `exists_staticChartIso`'s chart, by
+  `ChartIso.exists_admissiblePastOn` / `…FutureOn` (l.298, l.339). They ask strong causality of
+  `M`, which is the theorem's hypothesis.
+- **(c) Gluing** by `exists_admissiblePast_of_local` / `exists_admissibleFuture_of_local`
+  (l.194, l.267):
+  - `hac` is `GX.SingularChartStructure.causallyArcConnected` (`GX/BBS/CauchyConvex.lean`
+    l.120);
+  - `hK` is `K_monotone` with `S = ∅`, `C.PushUp` from `pushUp_particle`
+    (`GX/Lorentz/ParticleCausalLocal.lean` l.180), `C.IsCausal` from `StronglyCausal.isCausal`
+    (`Causal/StrongCausality.lean` l.58, `T1`);
+  - `R1Space` and `LindelofSpace` from T2 and second countability; `BorelSpace` by
+    `borel M`.
+
+The hypothesis « strongly causal » is the paper's own in ETT's `prop:mesure_admissible` (quoted in
+MeasuresEAlpha's header: « Let $M$ be a strongly causal $\mass{\geq 0}$-manifold. Then $M$ carries
+a measure $\mu_-$ admissible in the past and a measure $\mu_+$ admissible in the future. »). It
+holds at every globally hyperbolic Tarentin member (`GloballyHyperbolic.stronglyCausal`). The
+instance is the static diamond `M_c` (`diamondDomain_isGHParticle`,
+`GX/Lorentz/StaticParticleDomain.lean` l.427). Unlike `E_0`'s BTZ lines (`mesure_unilaterale`),
+particle lines put no obstruction on taking one measure for both directions. Whether one measure
+does both is left to the closer and is not asked.
+
+### 3. `bbsprop:ghtime`: Geroch's (i)⇒(ii) rather than the printed perturbation
+
+**[p]** l.2479–2483 (the commented `%%` lines omitted): « Let $M$ be a singular AdS spacetime
+without interaction and with singular » … « set reduced to massive particles. Assume that $M$ is
+globally hyperbolic. Then $M$ admits a time function $T: M \to \RR$ such that every level
+$T^{-1}(t)$ is a Cauchy surface. »
+
+**[l]** `Causal/Geroch.lean` l.495–501:
+
+> `theorem geroch_i_imp_ii [T2Space M] [FirstCountableTopology M] [BorelSpace M]`
+> `    (hμp : C.AdmissibleFuture μp) (hμm : C.AdmissiblePast μm) (hT : C.Tarentin)`
+> `    (hC : C.CausallyArcConnected) (hJm : ∀ p : M, C.Jminus ⊤ {p} ≠ {p})`
+> `    (hJp : ∀ p : M, C.Jplus ⊤ {p} ≠ {p}) (hG : C.GloballyHyperbolic) :`
+> `    ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y :=`
+
+and l.227–230, `IsCauchyTimeFunction.isCauchySurface`: the level `T ⁻¹' {0}` is a lean-causal
+Cauchy surface under strict monotonicity, arc-connectedness, strong causality and `J^± ≠ {p}`.
+Every level follows by shifting `T`, as `GX/BTZ/Spear.lean` l.2187–2191 already does.
+
+**[l]** `Causal/LevinTimeFunction.lean` l.500–505: Levin's function is « monotone along `≤_M` and
+strictly increasing on `x ≤ y`, `x ≠ y`. No measure is used. ». It has no limits at the ends of
+inextensible curves, so it is not a Cauchy time function, and N42 § 5's « `bbsprop:ghtime` holds
+at § 2's domain by Levin » holds only for the « time function » half.
+
+**[r]** The printed proof perturbs `g₀` to a smooth `g′` (l.2511–2546). The κ-layer carries no
+metric (DEC-262 (b)), and § 1 explains why a relational perturbation has no route. Geroch's
+theorem applied to `g₀` directly needs, at a particle structure, these inputs:
+- Tarentin (`tarentin_particle`);
+- arc-connectedness (as in § 2);
+- `J^±(p) ≠ {p}`. At a singular point, the line itself works: clause (v) of
+  `exists_particleStaticChart` with the constant graph `g ≡ apex`, `c = 0 < 1`, a time-like
+  curve of record. At a regular point, a time-like curve of `ũAdS₃` through `exists_isIso_adsCover`;
+- the measures of § 2;
+- lean-causal GH.
+
+Only the last is not local. It is T-bbs-s6-cbg-causal-inputs (the engine). The rest is
+T-bbs-s6-ghtime-geroch, planned on § 2.
+
+The reading left: the paper's Cauchy surfaces are space-like (l.2451: « A space-like surface $S$
+is a Cauchy surface if it is acausal and intersects every inextendible causal curve in $M$. »),
+read as `IsCauchySurfaceFor` under DEC-269 (a). Geroch's levels are lean-causal Cauchy surfaces,
+not smooth ones. The paper's own remark l.2470–2473 (« We defined Cauchy surfaces as smooth
+objects for further requirements in this paper, » … « i.e. singular spacetimes admitting a
+non-smooth Cauchy surface also admits a smooth one. ») concerns the existence of one smooth
+surface, not the smoothness of every level. So `bbsprop:ghtime` with lean-causal levels is weaker
+than printed. Whether that form is of record, with the smooth levels left to
+`bbsrem:defined_cauchy_surfaces_smooth`, is the author's (T-bbs-s6-ghtime, needs-ruling). The
+instance at `M_c` makes the question concrete. There `t/(c − rad)` is an explicit Cauchy time
+function whose levels `t = λ(c − rad)`, `|λ| < 1`, are 1-Lipschitz graphs with a cone point at the
+apex. A past-inextensible causal curve keeps `c − rad − t` bounded below, so it reaches the lower
+boundary away from the rim. These levels are `C¹` space-like off the line, but they are not
+`adsSlice`s, so their record clause is a new lemma.
+
+### 4. `hreg` at every singular point
+
+**[l]** `GX/Lorentz/StaticParticleCauchy.lean` l.71–73 (SCOPE (c)):
+
+> * **(c) `hreg` in § 2** is a hypothesis of the general form only; at the vertex of `e(𝔢(L))` it is
+>   proved (`exists_mem_regChart_source`, `isIso_regChart`, `regChart_apply`). At a singular point of
+>   an arbitrary particle structure (`exists_particleStaticChart`) it is not supplied here.
+
+and l.231–234, its form: `∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph N (AdSCover
+2), A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧ ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle =
+(e z).1`.
+
+**[l]** `GX/Lorentz/ParticleStaticCurves.lean` l.158–165: the chart is
+`set ls := P.lineStaticChart h hT`, `set W := P.lineWin h hT (φ x) (Real.pi / 4)`,
+`set e := (φ.trans ls).restrOpen s hs`, with `φ` the vertex reading of `x` and
+`s = (φ.source ∩ φ ⁻¹' W) ∩ interior N`.
+
+**[r]** For a regular `y ∈ e.source`:
+- `φ y` is a regular point of `ls.source`, by clause (iii) and the model's `hsing`.
+- `exists_mem_regChart_source` (`GX/Lorentz/LineStaticDevRel.lean` l.513) gives a sector chart
+  `Γ₀ = P.regChart …` with `φ y ∈ Γ₀.source`.
+- `Γ := φ ≫ Γ₀`, restricted to `φ.source`, is an `IsIso` onto `ũAdS₃` (`IsIso.trans`,
+  `GX/BBS/SingularLines.lean` l.1195, with `isIso_regChart` and `φ`'s own `IsIso`).
+- `(Γ z).angle = (ls (φ z)).1 = (e z).1` by `regChart_apply` (`GX/Lorentz/LineStaticCausal.lean`
+  l.694–696). No time shift is needed: `e x = (0, apex)` holds because `ls` sends `Susp.O` to
+  `(0, apex)`.
+
+That is exactly the proof at the vertex (StaticParticleCauchy l.387–397), composed with `φ`. So
+`exists_particleStaticChart` gains a clause (vii), `hreg`. Then:
+- `exists_sphDiamond_subset` (StaticParticleDomain l.298) puts a small `D_c` inside `e.target`;
+- `diamondDomain_cauchyExtensionTargets` (StaticParticleCauchy l.298) applies;
+- `x ∈ T ∩ B.sing` follows from `e x = (0, apex)` and clause (iii).
+
+**Statement of record proposed** (DEC-213, generalisation): for `A.IsParticleStructure` at
+κ = −1, `x ∈ A.sing` and `N ∈ 𝓝 x`, there are an open `M' ⊆ N` with `x ∈ M'` and `T ⊆ M'` with
+`x ∈ T ∩ B.sing` such that, for every Causality `C'` of record, `(M', B, D)` lies in
+`cauchyExtensionTargets` and `B.IsCauchySurfaceFor D T`, where `B = A.restrictOpens M'` and
+`D = (C'.restrict M').toSubtype`.
+- `diamondDomain_isGHParticle` carries `[T2Space N] [SecondCountableTopology N]` as section
+  variables (StaticParticleDomain l.418). The closer may keep them.
+- Deriving both on `M_c` from the homeomorphism onto `D_c ⊆ ℝ × H_α` would drop them. That is
+  preferred if cheap, since a particle structure need not be Hausdorff.
+
+The regular points (T-bbs-s6-cauchy-local-regular, planned):
+- The regular chart of `exists_staticChartIso` is `ψ ≫ adsStaticHomeo` into `ℝ × AdSHemi 2`,
+  whose time is the angle (`adsStaticHomeo_apply`, `GX/BBS/AdSCoverStatic.lean` l.271–272), so
+  `hreg` there is `Γ = ψ`.
+- The point is not at the pole, and the round hemisphere's isometries fix the pole. So the
+  diamond must be `StaticGraph.staticDiamond a t₀ r` about an arbitrary `(t₀, a)`, and the
+  diamond lemmas of StaticParticleDomain §§ 3–4 must hold for any metric geodesic `X` whose
+  small closed balls are compact.
+- That is a generalisation of § 5's file, hence planned after it.
+
+Together the two give a fundamental system of Cauchy-class neighbourhoods at every point, which
+is local global hyperbolicity of record.
+
+### 5. The diamond cleanup
+
+**[l]** `lean-gx/campaign/T-bbs-s6-gh-particle-domain/AUDIT-1.json`, second finding: « Redundancy
+within the wave: sphDiamond α c = GX.StaticGraph.staticDiamond apex 0 c (proved by the audit
+probe). There is no name clash. SphHemiCone.lipschitzWith_sub_rad is lipschitzWith_timeBound
+shifted by a constant (or StaticGraph's lipschitzWith_diamondBound at a = apex). »
+
+**[r]** `SphHemiCone.rad x` is `dist apex x` (`GX/Lorentz/SphericalCone.lean` l.331), so
+`lipschitzWith_sub_rad c` is `StaticGraph.lipschitzWith_diamondBound apex c`
+(`GX/Lorentz/StaticGraph.lean` l.99) up to unfolding `rad`.
+- `staticDiamond apex 0 c` is `staticDomain (c − d) (c − d)` with the same bounds (l.107–109,
+  `r − t₀ = t₀ + r = c`). So defining `sphDiamond α c := StaticGraph.staticDiamond apex 0 c`
+  keeps `mem_sphDiamond` true by `mem_staticDiamond` and `sub_zero`.
+- StaticParticleDomain imports `GX.Lorentz.StaticDomainCausal`, as StaticGraph does, so
+  importing StaticGraph adds no cycle.
+- No statement changes, and StaticParticleCauchy and ClosureEdgeless build unchanged.
+
+The checklist wording (third finding of the same audit) goes with it. The cleanup touches one
+file, so it can share a wave with § 4's target if that target uses `sphDiamond` only through its
+lemmas.
+
+### 6. What stays global
+
+- **`bbscor:splitting`.**
+  - **[p]** l.2562–2565: « Consider also a future oriented time-like vector field $Y$ on a
+    tubular neighborhood $U$ of the singular locus: using a partition of unity as in the proof
+    of Lemma~\ref{le.singstable}, we can construct a smooth time-like vector field $Z = aY + bX$
+    on $M$ tangent to the singular lines. »
+  - **[l]** `Causal/Splitting.lean` l.131 `structure IsCausalFlow (φ : Flow ℝ M)`, the input of
+    `IsCausalFlow.exists_isCauchySplitting` (l.306).
+  - **[r]** The static charts give local flows tangent to the lines (time translation), but not
+    a global flow. Gluing flows needs the partition of unity of vector fields, and the κ-layer
+    has no tangent bundle. Not in reach.
+- **`bbsrem:defined_cauchy_surfaces_smooth`.** A smoothing of a lean-causal Cauchy surface into
+  one of record. No smoothing exists in the hub. Not in reach.
+- **§ 7, `bbsdef:singular_spacetime_homeomorphic_neighborhood`.**
+  - **[p]** l.3020–3025: « Let $M$ be a singular spacetime homeomorphic to $S\times\mathbb R$
+    and let $p\in M$. A neighborhood $U$ of $p$ is said to be {\bf cylindrical} if » … « there
+    are two disjoint closed spacelike slices $S_-, S_+$ homeomorphic to $S$ ».
+  - **[r]** The static chart gives the local cylinder `{|t| < a, rad < r}`, `a < r`, whose lids
+    `∂U ∩ I^±(p)` are the space-like disks `t = ±a`. The slices `S_±` must be global and
+    homeomorphic to `S`, so the definition is about `M ≈ S × ℝ`, which is `bbscor:splitting`.
+    Not in reach. It becomes a candidate when T-bbs-s6-cauchy-local-regular and a splitting
+    exist.
+- **T-bbs-s6-static-maximal**: unchanged (N42 § 5).
+
+### What would settle this entry
+
+- **§ 1:** a relational proof of « `g′` dominates a modified `g″` near the line » from
+  `Dominates (g₀|M*) g′` alone would refute the obstacle. A counterexample is the expected
+  outcome: a `g′` on `M*` whose domination neighbourhoods shrink faster than any fixed-slope
+  static cone near the line.
+- **§ 2:** a compiled `ParticleMeasures.lean`, with `∃ μ, C.AdmissiblePast μ` and
+  `∃ μ, C.AdmissibleFuture μ` for every strongly causal T2 second countable particle structure,
+  and the instance at `M_c`. *Refuted* if `K_monotone`'s `Z^±` clauses fail at a line point,
+  which `mem_Zminus_inter_Zplus` excludes.
+- **§ 3:** `ParticleGeroch.lean`: a strict Cauchy time function for every lean-causal GH particle
+  structure, every level a lean-causal Cauchy surface, and `bbsprop:ghtime` at `M_c`. Then the
+  author's answer on the levels.
+- **§ 4:** `ParticleCauchyLocal.lean`, with Cauchy-class neighbourhoods inside every
+  neighbourhood of every singular point. *Refuted* only if `φ ≫ regChart` is not an `IsIso`,
+  against `IsIso.trans`.
+- **§ 5:** `lake build GX` green with `sphDiamond` defined through `staticDiamond` and
+  `lipschitzWith_sub_rad` gone.

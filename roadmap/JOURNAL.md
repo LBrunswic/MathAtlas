@@ -2226,3 +2226,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: d3d3949e 7457d50f ccd33b3f (ledgers last)
 - wall time: 11:00–12:00; agents in parallel: 2
 - next: the planner (the BBS frontier outside the Geroch engine: § 6.3–6.4 at the static domain, cleanups; the engine question stays with the author)
+
+## 2026-12-05 12:30 · plan (BBS, thirty-sixth)
+- planner: N43. § 6.3's « if » half stays out of reach through the static chart (class membership of g″, uniform cone opening); admissible measures for particle structures from strict lean-causal pieces (the engine-free input of Geroch (i)⇒(ii)); correction to N42 § 5: Levin gives a time function, not a Cauchy time function; hreg at every singular point; splitting and the smoothing remark stay global
+- ready: T-bbs-s6-particle-measures (ParticleMeasures), T-bbs-s6-particle-cauchy-local (ParticleCauchyLocal, a clause added to ParticleStaticCurves), T-gx-static-diamond-dedup (StaticParticleDomain); planned T-bbs-s6-ghtime-geroch, T-bbs-s6-cauchy-local-regular; needs-ruling T-bbs-s6-ghtime (a question for the author: bbsprop:ghtime with levels lean-causal Cauchy surfaces, a weaker form than printed)
+- curation: the blockers of bbsprop:ghtime and bbscor:splitting
+- the dedup edits StaticParticleDomain, which particle-cauchy-local uses: run in a separate wave (it is the master's call)
+- no delegated ruling
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-s6-particle-measures, T-bbs-s6-particle-cauchy-local
