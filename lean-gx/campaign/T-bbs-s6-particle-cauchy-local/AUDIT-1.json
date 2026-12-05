@@ -1,0 +1,72 @@
+{
+  "target": "T-bbs-s6-particle-cauchy-local",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "decls_audited": [
+    {
+      "decl": "GX.exists_particleCauchyLocal",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Matches the roadmap block's (2) at least as strongly. M' : Opens M (so it is open), with (M' : Set M) ⊆ N, a witness hxM : x ∈ M', T : Set M' and ⟨x, hxM⟩ ∈ T ∩ (A.restrictOpens M').sing. The proof gets x ∈ B.sing from restrictOpens_sing and hx, and x ∈ T from (e x).1 = 0. ConnectedSpace M' is an extra conclusion. M', T and the slice are chosen before the quantifier ∀ C', which then gives both cauchyExtensionTargets M' B D and B.IsCauchySurfaceFor D T for every C' with C'.toPrecausality = A.precausality. This is stronger than one surface per Causality. cauchyExtensionTargets unfolds to (T2Space M' ∧ SecondCountableTopology M' ∧ B.IsParticleStructure) ∧ D.IsCausal ∧ B.IsGloballyHyperbolicFor D. The first two clauses are supplied by diamondDomain_t2Space_secondCountable, not assumed, and the rest by hA.restrictOpens, diamondDomain_causal and diamondDomain_isCauchySurfaceFor, none of which carries the ambient instances. « Arbitrarily small » is read as: for every N ∈ 𝓝 x, an open M' ⊆ N. This is the standard reading and the most general one, since N need not be open. No Hausdorff or countability hypothesis is placed on M. The restriction M : Type is disclosed (SCOPE (a)) and is inherited from the strict diamond-domain lemmas (N : Type). The roadmap block does not fix a universe, so this does not narrow the target."
+    },
+    {
+      "decl": "GX.SingularChartStructure.exists_particleStaticChart_reg",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "A textual diff against the strict exists_particleStaticChart (GX/Lorentz/ParticleStaticCurves.lean l.123-148) shows clauses (i)-(vi) verbatim. The only differences are the name and the added clause (vii). (vii) is the hreg hypothesis of diamondDomain_isCauchySurfaceFor, verbatim. Its proof takes Γ = φ.trans (P.regChart …), with y in Γ.source from exists_mem_regChart_source (φ y ∈ Susp.ball ε₀ through lineWin_subset_ball), IsIso from hφ.trans (isIso_regChart …), and the angle identity from regChart_apply, AdSCover.angle_mk and rfl, since e z = ls (φ z) definitionally (restrOpen). The kernel accepts it. The construction repeats the strict proof (about 130 lines), as disclosed in SCOPE (b)."
+    },
+    {
+      "decl": "GX.SphHemiCone.instSigmaCompactSpace",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "A global instance under [Fact (0 < α)]. It is harmless: SigmaCompactSpace is a Prop, so it cannot create a non-defeq instance diamond. Its only effect on resolution is that SecondCountableTopology (SphHemiCone α) and SecondCountableTopology (ℝ × SphHemiCone α) now resolve (metric plus σ-compact), and that is what is wanted. The proof is correct: closed balls of radius π/2 − 1/(n+1) < π/2 are compact by isCompact_closedBall_apex, and every point has rad < π/2 (rad_lt). No GX/ declaration provides it already, and there is no name clash with import GX."
+    },
+    {
+      "decl": "GX.diamondDomain_t2Space_secondCountable",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "It uses e.homeomorphOfImageSubsetSource (chartPreimage_le_chartSource, image_chartPreimage hD), the same homeomorphism as the strict diamondDomain_connectedSpace, so diamondDomain e c ≃ₜ sphDiamond α c ⊆ ℝ × H_α. T2 and second countability then follow by Homeomorph.isEmbedding. There is no hypothesis on N. sphDiamond is used as a set only and is never unfolded."
+    },
+    {
+      "decl": "GX.exists_particleCauchyLocal_instance",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Probed with #print axioms and #check, and the probe was deleted. It is the elliptic circle of cone angle π (exists_elliptic_pi), with x = singLine L 0 ∈ Susp.O singular for Δ.liftedSusp.kSuspStructure (−1), N = univ and D the restriction of adsParticleCausality hA. Every hypothesis is satisfied and the conclusion is inhabited, so the theorem is not vacuous. No new hypothesis is introduced, so no other instance is owed."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/ParticleCauchyLocal.lean`: exit 0, no output. To confirm that it elaborates, a copy with a deliberate error appended reported exactly that one error. I did not rerun `lake build GXScaffold.Lorentz.ParticleCauchyLocal`, because the one-shot pgrep found the other closer's `lake build GXScaffold.Lorentz.ParticleMeasures` running. The olean on disk is dated 01:36, the same as the source. The file sets no set_option and has no sorry, admit, axiom or native_decide. The only `sorry` is the docstring's « 0 `sorry` ». #print axioms on all five declarations: [propext, Classical.choice, Quot.sound]. `import GX` plus this module: clean, no clash. The scaffold root minus ParticleMeasures (still being built) plus `import GX`: clean. scripts/causal_import_gate.py: ok (DEC-33). No declaration starts with not_."
+  },
+  "scope": "git status --short lean-gx shows: M scaffold/GXScaffold.lean (the two import lines; ParticleMeasures's belongs to the other closer), ?? campaign/T-bbs-s6-particle-cauchy-local/, ?? campaign/T-bbs-s6-particle-measures/ (other closer), ?? scaffold/GXScaffold/Lorentz/ (this file and ParticleMeasures). No file under GX/ is modified, so no strict file was edited.",
+  "docstring_contract": "The module docstring has the target, route, DECs, main declarations, hypothesis checklist, SCOPE (a)-(c) and provenance. The checklist rows hold. SCOPE (a) universe and (b) duplication are true and disclosed. Nothing is marked, which is correct since there is no ledger label.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/Lorentz/ParticleCauchyLocal.lean:117-282",
+      "what": "exists_particleStaticChart_reg repeats the whole construction of the strict exists_particleStaticChart (ParticleStaticCurves.lean l.123 ff.) to add clause (vii). This was disclosed (SCOPE (b)) and forced by the dispatch's ban on strict edits.",
+      "fix": "At graduation, fold (vii) into the strict lemma, or keep only _reg and derive the strict lemma from it by dropping (vii). ClosureEdgeless.lean's destructuring pattern then needs one more `-`."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/Lorentz/ParticleCauchyLocal.lean:80 vs lean-gx/scaffold/GXScaffold/Lorentz/ParticleMeasures.lean:141",
+      "what": "Two closers in the same wave each proved σ-compactness of SphHemiCone α under [Fact (0 < α)]: the instance GX.SphHemiCone.instSigmaCompactSpace here, and the theorem SphHemiCone.sigmaCompactSpace in ParticleMeasures. The names differ, so nothing clashes, but the content is duplicated.",
+      "fix": "When both graduate, keep the instance (here, or in GX/Lorentz/SphericalCone.lean next to isCompact_closedBall_apex) and make ParticleMeasures use it."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/Lorentz/ParticleCauchyLocal.lean:296",
+      "what": "M : Type rather than Type*. This is disclosed and inherited from the strict diamond-domain section (N : Type). It is not a narrowing of a printed statement (there is no label), but cauchyExtensionTargets is universe-polymorphic.",
+      "fix": "Optional: generalise the Particle sections of StaticParticleDomain and StaticParticleCauchy to N : Type* when they are next touched, for example in the static-diamond dedup."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/GX/Lorentz/StaticParticleCauchy.lean:293, lean-gx/GX/Lorentz/StaticParticleDomain.lean:418",
+      "what": "The closer's finding holds: the section variables [T2Space N] [SecondCountableTopology N] of diamondDomain_cauchyExtensionTargets and diamondDomain_isGHParticle are unnecessary, since diamondDomain_t2Space_secondCountable gives both on M_c. No action was taken here, correctly, because those files are strict.",
+      "fix": "When the master folds this module into GX, drop those section variables and use diamondDomain_t2Space_secondCountable."
+    }
+  ]
+}

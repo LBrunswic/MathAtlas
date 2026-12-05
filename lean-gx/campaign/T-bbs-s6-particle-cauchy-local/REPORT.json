@@ -1,0 +1,59 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-particle-cauchy-local",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/ParticleCauchyLocal.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.SphHemiCone.instSigmaCompactSpace",
+    "GX.diamondDomain_t2Space_secondCountable",
+    "GX.SingularChartStructure.exists_particleStaticChart_reg",
+    "GX.exists_particleCauchyLocal",
+    "GX.exists_particleCauchyLocal_instance"
+  ],
+  "status": "closed",
+  "statement": "N43 § 4 [r], the roadmap block's (2): for A : SingularKStructure (−1) M a particle structure (M : Type, no Hausdorff or countability hypothesis), x ∈ A.sing and N ∈ 𝓝 x, there are M' : Opens M with M' ⊆ N and x ∈ M', and T ⊆ M' with x ∈ T ∩ (A.restrictOpens M').sing, M' connected, such that for every Causality C' of record (C'.toPrecausality = A.precausality), with B = A.restrictOpens M' and D = (C'.restrict M').toSubtype: cauchyExtensionTargets M' B D and B.IsCauchySurfaceFor D T. The roadmap block's (1), clause (vii) hreg, is GX.SingularChartStructure.exists_particleStaticChart_reg (clauses (i)–(vi) of exists_particleStaticChart verbatim, plus (vii)). Proved in full.",
+  "instances": [
+    "GX.exists_particleCauchyLocal_instance: the elliptic circle of cone angle π (exists_elliptic_pi); x = singLine L 0 ∈ Susp.O, a singular point of the particle structure Δ.liftedSusp.kSuspStructure (−1); N = univ; D the restriction of adsParticleCausality hA; (M', B, D) ∈ cauchyExtensionTargets and B.IsCauchySurfaceFor D T with x ∈ T ∩ B.sing.",
+    "No new hypothesis is introduced: hreg is proved (clause (vii)), and T2Space/SecondCountableTopology are derived on M' (diamondDomain_t2Space_secondCountable) instead of assumed on M."
+  ],
+  "hypotheses": [
+    {
+      "paper": "roadmap: [T2Space M] [SecondCountableTopology M] as in diamondDomain_isGHParticle, or derived on M' (preferred)",
+      "here": "derived: M' = diamondDomain e c is homeomorphic (homeomorphOfImageSubsetSource) to D_c ⊆ ℝ × H_α, and H_α is σ-compact (new instance), hence metrizable second countable",
+      "note": "DEC-213 generalisation; a particle structure need not be Hausdorff"
+    },
+    {
+      "paper": "roadmap (1): clause (vii) added to the strict exists_particleStaticChart",
+      "here": "a new theorem exists_particleStaticChart_reg in the scaffold file, the construction repeated (the strict chart is existential, so (vii) cannot be read off its statement)",
+      "note": "dispatch: no strict file edited; the master may fold it into ParticleStaticCurves and ClosureEdgeless's pattern"
+    },
+    {
+      "paper": "M a type in any universe",
+      "here": "M : Type in exists_particleCauchyLocal",
+      "note": "as every diamond-domain lemma of StaticParticleDomain/StaticParticleCauchy (N : Type); exists_particleStaticChart_reg keeps Type*"
+    }
+  ],
+  "findings": [
+    "N43 § 4's route holds as written: Γ = φ ≫ regChart (exists_mem_regChart_source at φ y, which is in Susp.ball ε₀ through lineWin_subset_ball; IsIso.trans of φ's IsIso with isIso_regChart; regChart_apply and AdSCover.angle_mk give (Γ z).angle = (lineStaticChart (φ z)).1 = (e z).1 by rfl). No time shift is needed.",
+    "The ambient T2Space/SecondCountableTopology of diamondDomain_isGHParticle and diamondDomain_cauchyExtensionTargets are used only through the subtype instances of M_c; both hold on M_c unconditionally, since M_c ≃ₜ D_c ⊆ ℝ × H_α and H_α is σ-compact. The main theorem therefore reassembles cauchyExtensionTargets from diamondDomain_causal and diamondDomain_isCauchySurfaceFor (neither carries those instances) and needs no hypothesis on M. The two strict lemmas could drop the section variables the same way."
+  ],
+  "questions": [
+    "Reading of « arbitrarily small open neighbourhoods »: for every N ∈ 𝓝 x an M' : Opens M with M' ⊆ N (N any neighbourhood, not necessarily open). Reading of « x ∈ T ∩ B.sing »: the point ⟨x, hxM⟩ of the subtype M' lies in T and in (A.restrictOpens M').sing. The extra clause ConnectedSpace M' is a bonus (diamondDomain_connectedSpace), not asked."
+  ],
+  "extra_decls": [
+    "GX.SphHemiCone.instSigmaCompactSpace",
+    "GX.diamondDomain_t2Space_secondCountable"
+  ],
+  "kb_proposals": [
+    "SphHemiCone α (α > 0) is σ-compact (GX.SphHemiCone.instSigmaCompactSpace: closed balls about the apex of radius π/2 − 1/(n+1)), so it and ℝ × SphHemiCone α are second countable by instance; any subset of the static model is then Hausdorff and second countable without ambient hypotheses.",
+    "To get T2Space and SecondCountableTopology on a chart preimage M_c = chartPreimage e V, use e.homeomorphOfImageSubsetSource (chartPreimage_le_chartSource _) (image_chartPreimage hD) and Homeomorph.isEmbedding.t2Space / .secondCountableTopology; the ambient space needs neither.",
+    "The chart of exists_particleStaticChart is existential, so a new clause about it (as hreg) needs the construction repeated: obtain ⟨L, _, C₀, Δ, ⟨φ, …, hφ⟩, hp⟩ := hA x hx, then P.lineStaticChart through φ restricted to lineWin ∩ interior N; exists_particleStaticChart_reg is that construction with (vii), and the strict lemma could be replaced by it."
+  ],
+  "notes": "Clean under lake env lean -DwarningAsError=true, after `import GX` (no clash), and with the whole scaffold root (lake env lean scaffold/GXScaffold.lean). lake build GXScaffold.Lorentz.ParticleCauchyLocal succeeded (8887 jobs, nothing upstream rebuilt). scripts/causal_import_gate.py: ok (DEC-33). Imports only GX.Lorentz.StaticParticleCauchy and GX.Lorentz.ParticleStaticCurves. sphDiamond used only through exists_sphDiamond_subset, zero_apex_mem_sphDiamond and the strict diamond-domain lemmas (homeomorphOfImageSubsetSource takes it as a set, unopened). Adds one global instance (SigmaCompactSpace on SphHemiCone α under Fact (0 < α)). No strict file edited."
+}
