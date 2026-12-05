@@ -2341,3 +2341,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: 18459051 ac1dcfb1
 - next: T-bbs-s7-fuchsian-levels (its dependencies now done)
+
+## 2026-12-06 00:30 · wave of 1 · T-bbs-s7-fuchsian-levels
+- T-bbs-s7-fuchsian-levels: every level of M(S) is a space-like Cauchy surface of record for every Causality of record (S complete geodesic, DEC-289, no ProperSpace); M(S) globally hyperbolic in the BBS sense; at a cone point the level is the rotation-invariant graph τ = arctan(sinh s / cosh r) (DEC-288 (c)); audit minor (a SCOPE sentence added by the master)
+- for the assembly (audit): Cauchy-class membership of M(S) to state; Hopf–Rinow–Cohn-Vossen to name as DEC-289's cited input; the t-levels are the s-levels (DEC-288 (b))
+- lean-gx: 256 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: e847699a 8dda34da
+- next: T-bbs-s7-fuchsian-spacetime, the assembly of bbslem:spacetime_particle_corresponding_singular
