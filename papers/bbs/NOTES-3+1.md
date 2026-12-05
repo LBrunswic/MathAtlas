@@ -9767,3 +9767,151 @@ added to T-bbs-ads-wedge-chart's evidence, and there is no new target.
   `ι_ε p` (then the twist goes on the other quadrant).
 - **§ 8:** the wedge chart giving `c₊` a link that satisfies `IsWedgeLink.spacelike`'s hypotheses,
   then l.1235 a restatement candidate; *refuted* if the removed wedge at `c₊` has no time-like end.
+
+## N54 (2026-12-05) — after `HSLabelPair`, `HSBTZGauge`, `HSTorusModel`, `HSBTZSpiral` and `HSIsotropicApexChart`: two closer steps that wait on no ruling and on each other not at all, the time orientation of the apex chart across its seam and through `p̄` (completing item (iii)), and the sense of the BTZ-like spiral (the two isotropic foliations turn in opposite senses); the photon apex stays planned, and its « circles » input is recommended under DEC-213 as an extension of DEC-215's list; l.1235 and the W4 rows unchanged
+
+*The planner's entry (plan of 2026-12-05, BBS, forty-seventh), for the new targets
+T-bbs-ds-apex-chart-orientation and T-bbs-btz-spiral-sense (ready) and the refinements of
+T-bbs-ds-isotropic-spacelike, T-bbs-photon-apex and T-bbs-orbit-surface-topology. **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex`; **[l]** quotes a strict declaration or docstring of lean-gx at
+the hub's `HEAD` 4cc8dd5f, with file and line; **[d]** quotes `registers/DECISIONS.md`. **[r]** is the
+planner's reasoning; nothing here is compiled. OQ-175, OQ-176, T-ett-geroch-engine-strict,
+T-bbs-s6-ghtime and T-3p1-theta-graduate are untouched. No earlier entry is edited.*
+
+**Correction to N53 § 6 [r].** N53 § 6 put the twist on the `ε`-label (« replaced by `g⁻¹ • ι_ε` »).
+The closer found, and `HSIsotropicApexChart` SCOPE (a) records, that at the `(−ε)`-isotropic seam the
+`ε`-label is constant and the `(−ε)`-label jumps: the twist of record is `ρ` on the `(−ε)`-label over
+the quadrant `[s₀, s₁)`. N53 § 6's « refuted if `g⁻¹` reverses the side » is moot; N53 § 9's
+settling clause for § 6 is met in the corrected form, except the time orientation (§ 1 below).
+
+### Sources
+
+- [p] l.2025–2028: « Future oriented isotropic directions defines two oriented line fields on the
+  regular part of $T$, defining two oriented foliations. Since we assume that $\Sigma$ is causal,
+  space-like singularities have degree $2$, and these foliations extend continuously on
+  sigularities (but not differentially) as regular oriented foliations. » (line breaks of the source
+  dropped)
+- [p] l.2028–2031: « Besides, in the neighborhood of every BTZ-like singularity $x$, the leaves of
+  each of these foliations spiral around $x$. They thus define two singular oriented foliations
+  $\cF_{1}$, $\cF_{2}$, where the singularities are precisely the BTZ-like singularitie,
+  \textit{i.e.} hyperbolic time-like ones, and have degree $+1$. » (line breaks dropped)
+- [p] l.1866–1868: « \textit{Photons:} a photon is a point corresponding in every HS-chart to points
+  in $\partial\HH^2_\pm$. Observe that a photon might be singular, \textit{i.e.} corresponds to a
+  light-like singularity (a massless particle or an extreme BTZ-like singularity). » (line breaks
+  dropped)
+- [l] `lean-gx/GX/BBS/HSIsotropicApexChart.lean` SCOPE (c): « **(c) Orientation at a seam.** Along a
+  future `ε`-leaf the first factor is `bdAngle ∘ F ∘ G`, `F` increasing, `εG` increasing, for one of
+  two `F` (the two sides of the `ε`-seam, where both agree); that they glue into one increasing
+  function across the seam crossing is argued, not formalized. »
+- [l] same file, docstring of `GX.GammaLinkCircle.DevData.IsApexRadius.eventually_periodLabel_isoCurve`
+  (l.1941–1945): « near every regular point `x` of the tube, along the future `ε`-leaf through `x`
+  read in a chart `e`, the `ε`-label is `bdAngle (F (G s))` with `F` strictly increasing and `ε G`
+  strictly increasing, for one of two `F` (the two sides of the seam of the `ε`-label, where they
+  agree). »
+- [l] `lean-gx/GX/BBS/HSBTZSpiral.lean` SCOPE (a): « Which end (the sense of turning) is not
+  determined here. »; SCOPE (b): « The index `+1` of the singular foliations (a winding number) »
+  is « Not here ».
+- [l] `lean-gx/GX/BBS/HSIsotropicApex.lean` l.88–89 (docstring of `GX.isoLinkDirs`): « **The
+  `ε`-isotropic directions at `p`**: the two directions `[± isoDir ε p]` of `ℓ(p)` along the
+  `ε`-isotropic line through `p`. »; l.177, docstring of `GX.disjoint_isoLinkDirs` (l.178): « **The two labels are
+  disjoint.** »
+- [d] DEC-215: « Poincaré–Hopf (for the isotropic line fields of a de Sitter region),
+  Poincaré–Bendixson (for their leaves) and the classification of compact surfaces with boundary are
+  carried as NAMED CITED INPUTS, in an orbit package orbit-surface-topology in the sense of DEC-211,
+  imported by lean-gx as declared external inputs; none is built in lean-gx », and its status
+  column: « delegated (DEC-213): decided by Claude on generality / factorisation /
+  conceptual-distinction grounds; the author may reverse it by a later DEC row ».
+
+### Outcome
+
+**§ 1. The time orientation of the apex chart [r].** `eventually_periodLabel_isoCurve` gives, near each
+point of a future `ε`-leaf, the first factor `Φ₁` of the chart as `bdAngle (F_i (G s))` for `i = 1`
+*or* `2`, pointwise in `s`; the two branches `F₁ ∘ G`, `F₂ ∘ G` (up to `ℤ`, the period of `bdAngle`)
+are both strictly increasing in the direction `ε`. What is missing is a single real-valued function.
+- *A lift at the apex.* `Φ` is continuous with `Φ₁ p̄ = ι_ε p` (`apexLabelPair_apexNorth`); `bdAngle`
+  is `rp1ToBdPlus ∘ RP1.proj` and `RP1.proj` a covering (`GX.RP1.isCoveringMap_proj`,
+  `RP1Circles.lean` l.386), so on the preimage `U′` of a small arc about `ι_ε p` there is a continuous
+  `Θ` with `bdAngle ∘ Θ = Φ₁`.
+- *Along an arc.* On a future arc `c : [a, b] → U′`, `f = ε Θ ∘ c` is continuous and, at every `t`,
+  `f t ∈ (ε F₁ ∘ G + ℤ) ∪ (ε F₂ ∘ G + ℤ)` near `t` (after reparametrising the arc by the leaf
+  parameter, which the `DSLe` clause of `IsoFutArc` makes monotone). Near `t` only the branches
+  through `(t, f t)` come close (the others are a positive distance away, the family being locally
+  finite), each is strictly increasing, so `f` is locally strictly increasing at every point where
+  the leaf parameter moves, hence monotone on `[a, b]`, strictly when `c a ≠ c b`. This is the seam
+  crossing: no case analysis on which side of the seam a point lies.
+- *Through `p̄`.* The class of `p̄` is `{p̄} ∪ apexSeg ε`, its two halves `t ↦ [σ±, t]` over the future
+  and the past `ε`-isotropic points of `L`, future-directed (`isoFutArc_of_chartFiber_future`) and
+  past-directed (`…_past`, `HSIsotropicApexLeaf.lean` l.799, l.831). By the arc step on each half and
+  continuity of `Θ` at `p̄`: `ε Θ [σ₋, t] < ε Θ p̄ < ε Θ [σ₊, t′]` for small `t, t′ > 0`. So the
+  apex leaf is oriented through `p̄`, which is what « regular oriented foliations » (l.2028) adds to
+  the chart.
+- One dispatch: **T-bbs-ds-apex-chart-orientation**, ready. With it, item (iii) of
+  T-bbs-ds-isotropic-spacelike is complete up to « not differentially », which no row needs.
+
+**§ 2. The sense of the spiral [r].** In `exists_cone_lift` the leaf toward `p̄` is
+`γ r = isoCurve ε σ₀ (−κ v(r))`, `v(r) ↗ V = spiralEnd`, and `Δ.d (S r) = dirOf p (γ r)`. Let
+`y = isoCurve ε σ₀ (−κ V)`.
+- `dsGauge p y = 1` (`dsGauge_isoCurve'`, l.196, at `u = −κV`), so `Q(ŷ − p̂) = 0` (`minkQ_dsHat_sub`,
+  l.172) and `B(ŷ − p̂, p̂) = 1 − 1 = 0`: `ŷ − p̂` is a null vector of the Lorentzian plane `p̂^⊥`, a
+  multiple of `isoDir ε p` or of `isoDir (−ε) p`, and nonzero (`isoCurve_ne_of_cone`, l.269).
+- It is not on the `ε`-line: then `y ∈ isoLeaf ε p`, and `σ₀ ∈ isoLeaf ε y` (the leaves are the
+  fibres of `ι_{−ε}`, `mem_isoLeaf_iff_dsLabel`, `HSLabelPair.lean` l.405), so `σ₀ ∈ isoLeaf ε p`
+  and `σ̂₀ − p̂` would be null, while the band makes it `κ`-time-like. So `y` is on the
+  `(−ε)`-isotropic line of `p`, on its `κ` half (the limit of `κ`-time-like `γ̂ − p̂` is `κ`-causal),
+  and `dirOf p y = dirOf p (κ • isoDir (−ε) p)`.
+- Hence `Δ.d (S r) → dirOf p (κ • isoDir (−ε) p)` (`continuousOn_dirOf`, `IPm.lean` l.207, at `y`,
+  `y ≠ ±p`). In the flat picture: in the past cone of a point of `ℝ^{1,1}`, a null line of one family
+  ends, going to the future, on the boundary ray of the other family.
+- *Opposite senses.* If `S → +∞` continuously and `f ∘ S → ℓ`, then `f → ℓ` at `+∞` (every large
+  `x` is `S r` for some large `r`, by intermediate values). The two foliations give limits in
+  `isoLinkDirs (−ε) p` and `isoLinkDirs ε p`, disjoint (`disjoint_isoLinkDirs`), so the lifts for
+  `ε` and for `−ε` cannot run to the same end: **the two isotropic foliations spiral around `p̄` in
+  opposite senses**, whatever the band points. Which end each one takes depends on the orientation
+  of `Δ` and is not a property of the surface; the intrinsic statement is the limit direction.
+- The index `+1` of l.2031 is a winding number and stays with Poincaré–Hopf in orbit-surface-topology;
+  the sense is what an index computation would read off, but not more.
+- One dispatch: **T-bbs-btz-spiral-sense**, ready.
+
+**§ 3. The photon apex and the classification of compact 1-manifolds [r].** No split is ready:
+N53 § 1's local description at a light-like apex is « not sized », and re-reading it against
+`HSClassification.lean` (l.120–160) adds one doubt. The image of a degree-`0` light-like type is
+`iPlus p`, `iMinus p` or `iMinus p \ tangentDirs p`: open sets whose closures meet `tangentDirs p` (the
+extreme BTZ-like images are written with the tangent directions removed). N53 § 1's photon equation
+`tan t = −2B(p, w)/Q(w)` has small positive solutions for directions `w` near a tangent direction on
+the side `B(p, w) < 0`, so whether `p̄` is isolated in the photon part in degree `0` depends on which
+side of `tangentDirs p` the image approaches from, uniformly in `w`. That has to be computed per type
+before a target is written. The question the dispatcher raised: whether « a compact connected
+Hausdorff space locally homeomorphic to `ℝ` is homeomorphic to the circle » may enter as a named
+cited input.
+- It is the one-dimensional case of what DEC-215 already carries (the classification of compact
+  surfaces with boundary), for the same use (reading the shape of the parts of a singular
+  HS-surface), and DEC-215 was itself taken under DEC-213's delegation.
+- **Recommendation**: it falls under the delegation; a DEC row may add it to DEC-215's list in
+  orbit-surface-topology, not built in lean-gx. It changes no target's status today: the photon
+  part's local structure (finitely many components, each locally a point or an arc) comes first, and
+  that is the unsized step above.
+
+**§ 4. What else was looked at [r].**
+- *The torus's regions as annuli* (`HSTorusModel` SCOPE (b); DEC-293 reads « annulus » as homeomorphic
+  to `Circle × ℝ`). The hyperbolic regions are `ℍ²±/⟨B_ζ⟩`, and `(F, x₁)` straightens `ℍ²` (for fixed
+  `x₁`, `x₀² − x₂² = 1 + x₁²`, the ratio given by `F`), so `ℍ²±/⟨B_ζ⟩ ≅ ℝ/2ζℤ × ℝ` should be direct.
+  For `W_I` the boost-invariant transverse coordinate is the cross-ratio of
+  `(ι₁ σ, ι₋₁ σ; n₊, n₋)`, which has a pole where `ι₋₁ σ = n₊`; a chart-free formula is not written.
+  Not proposed this plan.
+- *l.1235 and T-bbs-ads-wedge-chart*: no route for the chart (the exponential from the link of a
+  point of `c̃` to the wedge); unchanged from N53 § 8.
+- *The W4 rows*: unchanged from N53 § 2; the two targets above feed `bbscor:Lclosed` and
+  `bbscor:de_sitter_region_homeomorphic` through orbit-surface-topology, not directly.
+- *T-bbs-pospos-surgery*: still no route for « every leaf of the new foliation … joins the two
+  boundary components ».
+
+**§ 5. What would settle this entry.**
+- **§ 1:** `HSIsotropicApexOrient.lean` compiled with the lift `Θ` at `p̄`, monotone along every
+  future `ε`-arc in `U′`, at an arc crossing the seam `{[E s₀, t]}`, and the strict inequalities
+  through `p̄`. *Refuted* if at the instance a future arc crossing the seam has `ε Θ` decreasing
+  somewhere (then `F₁`, `F₂` are not both increasing, against `exists_strictMono_bdAngle_smul`).
+- **§ 2:** `HSBTZSpiralSense.lean` compiled with `Δ.d ∘ S → dirOf p (κ • isoDir (−ε) p)` and the
+  opposite ends. *Refuted* if `y` lies on the `ε`-line of `p` (then both foliations share a limit
+  direction and may turn the same way).
+- **§ 3:** the degree-`0` side computation per type; a DEC row for the 1-manifold input, if the author
+  or the loop under DEC-213 writes one.

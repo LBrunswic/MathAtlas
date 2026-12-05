@@ -2535,3 +2535,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 26b43703 c2a71e28 65dede2d
 - next: plan
+
+## 2026-12-06 · plan (BBS, forty-seventh)
+- planner: N54. Ready:
+  - T-bbs-ds-apex-chart-orientation: the time orientation across the seam and through p̄, which completes item (iii);
+  - T-bbs-btz-spiral-sense: the limit direction of the spiral; the two foliations turn in opposite senses.
+- T-bbs-photon-apex is not split yet (degree-0 isolation unsized)
+- A proposed delegated input: compact 1-manifolds as a named cited input of orbit-surface-topology (beside DEC-215). Deferred until a target needs it
+- gates: roadmap ✓ (no Lean)
+- next: wave of the two
