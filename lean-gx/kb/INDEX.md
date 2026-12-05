@@ -859,3 +859,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0854](entries/0854-two-links-at-p-bar-of-one-time-like-poin.md) | pattern | Two links at p-bar of one time-like point lie in the same piece |
 | [0855](entries/0855-a-topological-surface-gx-istopologicalsu.md) | pattern | A topological surface (GX.IsTopologicalSurface) is locally connected |
 | [0856](entries/0856-sigma-minus-s-of-a-singularhsstructure-i.md) | pattern | Sigma minus S of a SingularHSStructure is an HS-structure without T2 |
+| [0857](entries/0857-the-cases-of-bbsthm-thierry-are-gx-singu.md) | pattern | The cases of bbsthm:thierry are GX.SingularHSStructure.ThierryRegular, ThierryHoles (DEC-2 |
+| [0858](entries/0858-the-boundary-circles-of-h-2-lie-in-the-c.md) | pattern | The boundary circles of H^2_+- lie in the closure of dS^2 |
+| [0859](entries/0859-h-2-and-ds-2-as-plane-and-annulus.md) | pattern | H^2_+- and dS^2 as plane and annulus |

@@ -1,0 +1,87 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-thierry-cases",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSThierryCases.lean"
+  ],
+  "scaffold_import": "scaffold/GXScaffold.lean: one line, import GXScaffold.BBS.HSThierryCases",
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsthm:thierry",
+      "tex_lines": [
+        2175,
+        2229
+      ],
+      "status": "not-attempted",
+      "marked": false,
+      "decls": [],
+      "contributes": "The four cases as predicates over the regions of GX.BBS.HSRegions, in DEC-293's readings (GX.SingularHSStructure.ThierryRegular, ThierryHoles, ThierryBigBang / IsBigBangCrunch, ThierryWhiteBlack, AtMostOneHypRegion for the first sentence), their pairwise exclusivity for every singular HS-structure (thierry_cases_pairwise_exclusive, not_isBigBangCrunch_true_and_false), the relation of the ruled case (2) to the printed one (thierryHoles_iff, IsBigBangCrunch.thierryHolesPrinted), that case (3) is a singular hyperbolic sphere (IsBigBangCrunch.compl_subset_sing), and HS^2 in case (1) as a singular causal positive HS-sphere with at most one hyperbolic region of each sign (hs2_thierryRegular). The theorem itself (every such surface is in one case) needs bbsprop:hyphyp and the classification of de Sitter regions; not stated as proved, not curated under the label.",
+      "hypotheses": [
+        {
+          "paper": "singular causal positive HS-surface homeomorphic to the sphere",
+          "here": "dropped",
+          "note": "the predicates and their exclusivity hold for every SingularHSStructure; the hypotheses are proved of HS^2 in hs2_thierryRegular"
+        },
+        {
+          "paper": "disk, annulus",
+          "here": "reading (DEC-293)",
+          "note": "GX.IsOpenDisk: open and homeomorphic to EuclideanSpace R (Fin 2); GX.IsOpenAnnulus: open and homeomorphic to Circle x R"
+        },
+        {
+          "paper": "case (2)",
+          "here": "reading (DEC-293)",
+          "note": "with the proof's 'at least one de Sitter region' (l.2219) and one hyperbolic region present; ThierryHoles_iff relates it to the literal ThierryHolesPrinted"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.2184-2185 with l.2177: read literally, case (2) holds of every surface of case (3) (no de Sitter region, no hyperbolic region of one sign, so 'every de Sitter region is ...' is vacuous): GX.SingularHSStructure.IsBigBangCrunch.thierryHolesPrinted. So 'mutually exclusive' needs the proof's clause 'and at least one de Sitter region' (l.2219), as DEC-293 rules; under that reading the four cases are pairwise exclusive for every singular HS-structure (thierry_cases_pairwise_exclusive). This is imprecision in the statement, made definite by DEC-293; that a case-(3) surface exists (the double of a hyperbolic triangle) is T-bbs-thierry-realised.",
+        "l.2188 'which is a singular hyperbolic sphere' is a consequence of the rest of case (3), not an extra condition: with no de Sitter region and one hyperbolic region in all, every point outside the region is singular (IsBigBangCrunch.compl_subset_sing), because the boundary circles of H^2_+- lie in the closure of dS^2 (GX.HS.mem_closure_deSitter_of_notMem_hyp)."
+      ],
+      "questions": [
+        "Case (1) 'an annulus connecting one past hyperbolic region ... to a future hyperbolic region' (l.2181-2182): 'connecting' is read as: the closure of the annulus meets the closure of each disc. Reading taken; an alternative (the frontier of the annulus is the union of the frontiers of the discs) is stronger.",
+        "Case (2) 'a disk with an extreme BTZ-like singularity removed' (l.2185): read as U = D minus {x}, D an open disc, x not in U with a link at p-bar of type extremeBTZ (either sign). Reading taken.",
+        "Case (4) 'contains one past BTZ-like singularity and one future BTZ-like singularity' (l.2191-2192): read as at least one of each (the most inclusive reading, per the widened delegation), past = btzPast or extremeBTZ false, future = btzFuture or extremeBTZ true (l.872-891). 'Exactly one of each' is the other reading; the proof (l.2227-2228) does not decide it.",
+        "Case (2) 'one hyperbolic region present' (DEC-293) is read as at least one hyperbolic region; with the theorem's first sentence (at most one of each sign) it is exactly one.",
+        "Case (3) 'only one hyperbolic region' is read as one region in all (hypRegions b = {V}, hypRegions (!b) empty); b = true (future region) is the Big Bang, b = false the Big Crunch (l.2188-2189)."
+      ]
+    }
+  ],
+  "instances": [
+    "HS^2 itself, GX.SingularHSStructure.ofHSSurface (GX.HS 2): GX.SingularHSStructure.hs2_thierryRegular proves IsSingularHSSurface, HS 2 homeomorphic to Sph2, IsCausal, IsPositive, IsPositiveGlue, AtMostOneHypRegion and ThierryRegular, with U = dS^2, V- = H^2_-, V+ = H^2_+ (instances of GX.IsOpenAnnulus via GX.HS.deSitterHomeomorphAnnulus and of GX.IsOpenDisk via GX.HS.hypPlusHomeomorphPlane / hypMinusHomeomorphPlane).",
+    "Instances of cases (2), (3), (4) are not in this target: T-bbs-thierry-realised (the BTZ-like HS-sphere of GX.BBS.HSBTZSphere, the double of a triangle) and T-bbs-wbh-kite."
+  ],
+  "extra_decls": [
+    "GX.isConnected_of_homeomorph",
+    "GX.HS.hypPlusHomeomorphPlane",
+    "GX.HS.hypMinusHomeomorphPlane",
+    "GX.HS.iooNegOneOneHomeomorph",
+    "GX.HS.deSitterHomeomorphAnnulus",
+    "GX.HS.mem_closure_deSitter_of_norm_snd",
+    "GX.HS.mem_closure_deSitter_of_notMem_hyp",
+    "GX.SingularHSStructure.hypRegions_ofHSSurface_hs2",
+    "GX.SingularHSStructure.dsRegions_ofHSSurface_hs2",
+    "GX.SingularHSStructure.IsBTZLikeAt",
+    "GX.SingularHSStructure.IsExtremeBTZLikeAt",
+    "GX.SingularHSStructure.IsPastBTZLikeAt",
+    "GX.SingularHSStructure.IsFutureBTZLikeAt",
+    "GX.SingularHSStructure.IsHoleRegion",
+    "GX.SingularHSStructure.ThierryHolesPrinted"
+  ],
+  "kb_proposals": [
+    "The cases of bbsthm:thierry are GX.SingularHSStructure.ThierryRegular, ThierryHoles (DEC-293), ThierryBigBang (IsBigBangCrunch b, b = true the Big Bang) and ThierryWhiteBlack, over hypRegions and dsRegions of GX.BBS.HSRegions; discs and annuli are GX.IsOpenDisk and GX.IsOpenAnnulus.",
+    "The boundary circles of H^2_+- lie in the closure of dS^2: GX.HS.mem_closure_deSitter_of_notMem_hyp (any ray with spatial norm 1, GX.HS.mem_closure_deSitter_of_norm_snd); with it a regular point of a singular HS-surface reading in a boundary circle has regular de Sitter points arbitrarily near.",
+    "H^2_+- and dS^2 as plane and annulus: GX.HS.hypPlusHomeomorphPlane, hypMinusHomeomorphPlane (via mathlib Homeomorph.unitBall) and deSitterHomeomorphAnnulus (via GX.circleToPenrose and Homeomorph.unitBall on R)."
+  ],
+  "notes": "The file is sorry-free, passes lake env lean -DwarningAsError=true, sets no linter option, imports strict GX.BBS modules only (HSRegions, HSIsotropicOrient, HolonomyBridge); causal_import_gate ok. Name clashes checked by elaborating the body after import GX and by elaborating scaffold/GXScaffold.lean after the module build. It is ready to graduate to GX/BBS/HSThierryCases.lean. bbsthm:thierry must not be curated as closed from it.",
+  "master_notes": [
+    "Integration (audit AUDIT-1 minor): not_isBigBangCrunch_true_and_false renamed isBigBangCrunch_true_false_exclusive; the case (4) reading is recorded as OQ-176 (exact one of each, before a classification is stated); the finding that « which is a singular hyperbolic sphere » follows from case (3) is narrower than worded: what is proved is that every point outside the hyperbolic region is singular (IsBigBangCrunch.compl_subset_sing), the rest being the reading of remark l.2232 (« singular hyperbolic spheres, i.e. Big Bang or Big Crunch »)."
+  ]
+}
