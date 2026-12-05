@@ -1,0 +1,29 @@
+{
+  "target": "T-bbs-pospos-return-map",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, and the REPORT row is partial: correct, because the remark claims the surgered surface and its foliation, which this file does not build (SCOPE (a)). Checked against the roadmap block. (1) trace_R: tr R = 2cosh(zeta/2) - 2 lambda z0 sinh(zeta/2), with no hypotheses. isHyperbolic_R_iff: hyperbolic iff lambda z0 < tanh(zeta/4) or (tanh(zeta/4))^-1 < lambda z0. It needs only 0 < zeta, takes any z0, and uses the library's PSL2.IsHyperbolic (4 < trSq), RP1Circles l.985. (2) destruction: under 0 < zeta, 0 < z0 and coth(zeta/4) < lambda z0, it proves hyperbolicity and gives z1, z2 with z0 < z1 < e^(zeta/2) z0 < z2 < e^zeta z0. The fixed-point set of R on all of RP1 is exactly {pt z1, pt z2} (a full iff; infinity is handled through eq_inf_or_pt and R_smul_inf_eq_iff). For every w not in E there is n >= 1 with R^n . w in E and m >= 1 with (R^-1)^m . w in E. This is stronger than the block, which asked for z1, z2 in the open interval. (3) survival: under lambda z0 < tanh(zeta/4), hyperbolic, two distinct w1 and w2 with Fix = {w1, w2}, both outside E. The strengthening (no fixed point in E whenever lambda z0 < coth(zeta/4), quad_pos) is sound: f(z) = (1 - e^-zeta) z + lambda (z - z0)(e^-zeta z - z0) is positive for lambda <= 0. For lambda > 0 it uses (z - z0)(z0 - e^-zeta z) <= (1 - q)^2 z0 z on the interval, and it is kernel-checked. The checklist discloses it as weakened. discrim_quad writes coth(zeta/2) as cosh/sinh and assumes only zeta != 0. Matrices and action are the block's and the library's. S = diag(e^-zeta/2, e^zeta/2) and P_lambda = [[1 + lambda z0, -lambda z0^2], [lambda, 1 - lambda z0]], both as printed, and R = P * S. pt z = RP1.mk (z + I) is the line of (z, 1): slLin_apply acts on (re, im) as a column vector, so S sends pt z to pt (e^-zeta z). The action is the library's MulAction SL(2,R) RP1 through RP1.sl_smul_mk. R_smul_pt_eq_iff derives the fixed-point quadratic from that action, so quad is tied to the library convention and not assumed. 'Reaches E' is genuine. E = pt '' Icc z0 (e^zeta z0) is a proper arc: infinity is not in it (inf_notMem_E), and the fixed points of a survival instance are not in it. The conclusion is membership of an iterate with n >= 1. The proof works in the coordinate phi = l_z1 / l_z2, which R multiplies by kappa1/kappa2 with |k| != 1. Outside E, phi lies in (alpha, beta) with alpha > 0, and a power of k pushes it out. Reading R^(-m) as (R^-1)^m is equal in a group and is disclosed. Instances: posposReturn_five_instance is destruction at zeta = z0 = 1, lambda = 5. Its hypothesis coth(1/4) < 5 is proved from e^(1/2) > 3/2, and it gives 1 < z1 < z2 < e, the fixed-point iff, and the orbit of infinity entering E = [1, e] both ways. posposReturn_neg_one_instance is survival at lambda = -1, with -1 < tanh(1/4) proved. Both are genuine Lean terms whose hypotheses are discharged."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard"
+  },
+  "checks": {
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/PosposReturnMap.lean: clean (rc 0)",
+    "lake_build": "lake build GXScaffold.BBS.PosposReturnMap: Build completed successfully (8629 jobs)",
+    "axioms_probe": "#print axioms on isHyperbolic_R_iff, trace_R, destruction, survival, quad_pos, smul_ne_of_mem_E, discrim_quad, posposReturn_five_instance, posposReturn_neg_one_instance, phi_R_smul, eq_inf_or_pt: [propext, Classical.choice, Quot.sound] each. The probe imported GX and the module together and found no name clash. It was written under the campaign directory and deleted.",
+    "scaffold_root": "lake env lean scaffold/GXScaffold.lean: clean",
+    "causal_gate": "scripts/causal_import_gate.py: ok (DEC-33). The file imports GX.BBS.RP1Circles only and sets no option.",
+    "names": "namespace GX.Pospos. grep finds no other Pospos namespace in GX/ or scaffold/. No declaration is named not_.",
+    "scope": "git status: the closer touched only scaffold/GXScaffold/BBS/PosposReturnMap.lean, its one import line in scaffold/GXScaffold.lean, and campaign/T-bbs-pospos-return-map/. The two other new import lines belong to the concurrent closers. The other modified files (restatements, roadmap) were already modified before this audit started and lie outside lean-gx.",
+    "docstring_contract": "The header has the main declarations, the hypothesis checklist (with weakened flagged) and SCOPE (a)-(c), and all of them are true. 0 sorry and standard axioms are as claimed. Provenance is given. No label is bolded."
+  },
+  "findings": []
+}

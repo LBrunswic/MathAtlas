@@ -940,3 +940,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0935](entries/0935-a-regular-point-e-s-t-of-l-is-a-photon-i.md) | pattern | A regular point [E s, t] of 𝔢(L) is a photon iff Q(arcVec p (w s) t) = 0 (GX.GammaLinkCirc |
 | [0936](entries/0936-to-show-a-continuous-injective-arc-into.md) | pattern | To show a continuous injective arc into BiSusp L is an embedding, define it on Icc 0 1 and |
 | [0937](entries/0937-uniform-windows-around-the-zeros-of-a-pe.md) | pattern | Uniform windows around the zeros of a periodic function |
+| [0938](entries/0938-a-regular-photon-has-a-line-chart-in-eve.md) | pattern | A regular photon has a line chart in every SingularHSStructure |
+| [0939](entries/0939-rp1-proj-composed-with-any-open-embeddin.md) | pattern | RP1.proj composed with any open embedding ℝ → ℝ valued in an interval of length ≤ 1 is an  |
+| [0940](entries/0940-compact-p-with-every-point-isolated-or-o.md) | pattern | Compact P with every point isolated or on an embedded line |
+| [0941](entries/0941-gx-isclosed-connectedcomponentin-of-iscl.md) | pattern | GX.isClosed_connectedComponentIn_of_isClosed lives in GX.BTZ.LocalModel (imports Causal);  |
+| [0942](entries/0942-a-point-with-a-link-at-p-bar-is-a-photon.md) | pattern | A point with a link at p-bar is a photon iff Q(C.pt) = 0 |
+| [0943](entries/0943-to-transfer-any-photon-part-statement-th.md) | pattern | To transfer any photon-part statement through the chart phi of a link, use GX.SingularHSSt |
+| [0944](entries/0944-to-shrink-an-embedded-open-interval-psi.md) | pattern | To shrink an embedded open interval psi  |
+| [0945](entries/0945-the-count-of-zeros-of-b-p-w-for-a-trivia.md) | pattern | The count of zeros of B(p, w) for a trivial holonomy delta^k is ncard_zeros_of_lightlike r |
+| [0946](entries/0946-two-nonzero-vectors-give-the-same-point.md) | pattern | Two nonzero vectors give the same point of RP1 iff their cross product vanishes (GX.Pospos |
+| [0947](entries/0947-to-prove-that-a-hyperbolic-element-pushe.md) | pattern | To prove that a hyperbolic element pushes every point of an arc into a set, linearise it |
+| [0948](entries/0948-tanh-zeta-4-1-q-1-q-with-q-e-zeta-2-gx-p.md) | pattern | tanh(zeta/4) = (1 - q)/(1 + q) with q = e^(-zeta/2) (GX.Pospos.tanh_quarter) |

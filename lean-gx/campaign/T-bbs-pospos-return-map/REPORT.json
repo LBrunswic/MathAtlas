@@ -1,0 +1,102 @@
+{
+  "target": "T-bbs-pospos-return-map",
+  "package": "lean-gx",
+  "files": [
+    "scaffold/GXScaffold/BBS/PosposReturnMap.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "graduate": {
+    "from": "scaffold/GXScaffold/BBS/PosposReturnMap.lean",
+    "to": "GX/BBS/PosposReturnMap.lean",
+    "imports": [
+      "GX.BBS.RP1Circles"
+    ]
+  },
+  "builds": true,
+  "build_checks": [
+    "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/PosposReturnMap.lean: clean",
+    "lake build GXScaffold.BBS.PosposReturnMap: ok",
+    "import GX + the module: no name clash",
+    "lake env lean scaffold/GXScaffold.lean: clean",
+    "scripts/causal_import_gate.py: ok (DEC-33)"
+  ],
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "tex_lines": [
+        2160,
+        2171
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.Pospos.isHyperbolic_R_iff",
+        "GX.Pospos.trace_R",
+        "GX.Pospos.destruction",
+        "GX.Pospos.survival",
+        "GX.Pospos.quad_pos",
+        "GX.Pospos.smul_ne_of_mem_E",
+        "GX.Pospos.discrim_quad",
+        "GX.Pospos.posposReturn_five_instance",
+        "GX.Pospos.posposReturn_neg_one_instance"
+      ],
+      "hypotheses": [
+        {
+          "paper": "zeta > 0, z0 > 0 (N56 section 4 data)",
+          "here": "carried",
+          "note": "the trace formula and the hyperbolicity criterion hold for every z0"
+        },
+        {
+          "paper": "lambda z0 > coth(zeta/4) (destruction)",
+          "here": "carried",
+          "note": "coth written (Real.tanh (zeta/4))^-1"
+        },
+        {
+          "paper": "lambda z0 < tanh(zeta/4) (survival)",
+          "here": "carried",
+          "note": "'no fixed point in E' is proved under the weaker lambda z0 < coth(zeta/4) (quad_pos, smul_ne_of_mem_E): weakened"
+        },
+        {
+          "paper": "R_lambda^(-m)",
+          "here": "carried",
+          "note": "read (R_lambda^-1)^m"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "Every claim of N56 section 4 is proved as stated: the trace 2cosh(zeta/2) - 2 lambda z0 sinh(zeta/2), the hyperbolic iff lambda z0 < tanh(zeta/4) or lambda z0 > coth(zeta/4), the discriminant (1 - e^-zeta)^2 (lambda^2 z0^2 - 2 lambda z0 coth(zeta/2) + 1), destruction and survival. Nothing printed in colI_v1.tex is asserted or refuted by this piece.",
+        "Strengthening found along the way: f(z) = (1 - e^-zeta) z + lambda (z - z0)(e^-zeta z - z0) is positive on [z0, e^zeta z0] for every lambda z0 < coth(zeta/4), not only below tanh(zeta/4); so no fixed point of R_lambda lies in E anywhere below the upper threshold (quad_pos).",
+        "The vertex argument of N56 section 4 is not needed: the geometric mean e^(zeta/2) z0 separates the two roots in the destruction regime, since e^(-zeta/2) f(e^(zeta/2) z0) = z0 (1 - q)((1 + q) - lambda z0 (1 - q)), q = e^(-zeta/2), is negative exactly when lambda z0 > coth(zeta/4). destruction records z1 < e^(zeta/2) z0 < z2."
+      ],
+      "questions": [
+        "Which sign of lambda is the printed 'negative way' (l.2168) is not decided here (N56 section 5 (c)); the file states both regimes and takes no reading."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.Pospos.posposReturn_five_instance: zeta = z0 = 1, lambda = 5, from destruction one_pos one_pos coth_quarter_one_lt_five (coth(1/4) < 5 via e^(1/2) > 3/2): R_5 hyperbolic, two fixed points pt z1, pt z2 with 1 < z1 < z2 < e, the orbit of inf enters E = [1, e] forwards and backwards",
+    "GX.Pospos.posposReturn_neg_one_instance: zeta = z0 = 1, lambda = -1, survival one_pos one_pos neg_one_lt_tanh_quarter_one: R_-1 hyperbolic, exactly two fixed points, both outside E"
+  ],
+  "extra_decls": [
+    "GX.Pospos.mk_eq_mk_iff_cross",
+    "GX.Pospos.eq_inf_or_pt",
+    "GX.Pospos.pt_injective",
+    "GX.Pospos.exists_pow_mul_notMem_Ioo",
+    "GX.Pospos.phi_R_smul",
+    "GX.Pospos.kappa_mul_kappa",
+    "GX.Pospos.tanh_quarter",
+    "GX.Pospos.coth_quarter"
+  ],
+  "kb_proposals": [
+    "Two nonzero vectors give the same point of RP1 iff their cross product vanishes (GX.Pospos.mk_eq_mk_iff_cross); every point of RP1 is inf = mk 1 or pt z = mk (z + I) (GX.Pospos.eq_inf_or_pt): the affine coordinate for SL(2,R) computations.",
+    "To prove that a hyperbolic element pushes every point of an arc into a set, linearise it: at two roots r1, r2 of the fixed-point quadratic, the forms l_r(x, y) = x - r y satisfy l_r o g = kappa_r l_r, so phi = l_r1 / l_r2 on RP1 (through RP1.rep) is multiplied by kappa1/kappa2 with no case split (GX.Pospos.phi_R_smul), and |k| != 1 makes k^n x leave any (alpha, beta) with alpha > 0 (GX.Pospos.exists_pow_mul_notMem_Ioo).",
+    "tanh(zeta/4) = (1 - q)/(1 + q) with q = e^(-zeta/2) (GX.Pospos.tanh_quarter): hyperbolic-trace thresholds become rational inequalities in q, closed by lt_div_iff0 and nlinarith."
+  ],
+  "notes": "The file imports GX.BBS.RP1Circles only, sets no option, carries no sorry; it graduates as is by git mv to GX/BBS/PosposReturnMap.lean (change the module path in the scaffold import line). All declarations live in the namespace GX.Pospos (no clash with GX or the scaffold root)."
+}
