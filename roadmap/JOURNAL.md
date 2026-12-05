@@ -2544,3 +2544,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - A proposed delegated input: compact 1-manifolds as a named cited input of orbit-surface-topology (beside DEC-215). Deferred until a target needs it
 - gates: roadmap ✓ (no Lean)
 - next: wave of the two
+
+## 2026-12-06 · wave of 2 · T-bbs-btz-spiral-sense, T-bbs-ds-apex-chart-orientation
+- T-bbs-btz-spiral-sense: closed. The two isotropic foliations spiral around a BTZ-like apex in opposite senses. Audit minor
+- T-bbs-ds-apex-chart-orientation: closed. The apex chart's time orientation holds across the seam and through p̄, which completes item (iii). Audit minor
+- T-bbs-ds-isotropic-spacelike: done (umbrella). The isotropic foliations at a degree-2 space-like apex, l.2027–2028, are proved apart from « not differentially »
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 6f64b00a ad641e6a c6e97871
+- next: plan
