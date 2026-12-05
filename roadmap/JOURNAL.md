@@ -2644,3 +2644,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: a9fe8683 429ccd4f 7d7e1ab3 6386f579
 - next: T-bbs-pospos-causal (dependencies done)
+
+## 2026-12-06 · wave of 1 · T-bbs-pospos-causal
+- T-bbs-pospos-causal: closed. For λ < −tanh(ζ/4), no closed causal curve meets the surgered de Sitter region, on the surgered and the completed surface. This is l.2170–2171's « therefore causal », in the library's λ. bbsrem:pospos curated partial with the whole chain; open: the sign of l.2168 (the author's), « every leaf joins the boundaries », and the other component. Audit minor
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: fe11cd30 9385cb91
+- next: plan
