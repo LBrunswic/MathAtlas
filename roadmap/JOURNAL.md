@@ -2619,3 +2619,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 87044adc bed0999e 978c4c27
 - next: T-bbs-pospos-complete (its dependency is done)
+
+## 2026-12-06 · wave of 2 · T-bbs-pospos-complete, T-bbs-pospos-leaf-return
+- T-bbs-pospos-complete: closed. The surgered torus, completed at x and y, is a compact singular HS-surface with two light-like degree-2 apices, glued by P. It is built by direct gluing; the global isomorphism with DEC-296's PosposGlue.Space is a follow-up for the planner (kb 0962). Audit minor
+- T-bbs-pospos-leaf-return: closed. The return map along future leaves is B_ζ⁻¹P. In the library's frames, destruction holds for parab λ when λ < −tanh(ζ/4); a fact for the author's l.2168 question. Audit clean
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: d0eb63da 0c36ad6c 4bb98aac
+- next: plan (the iso follow-up, then T-bbs-pospos-surgery's assembly (d))
