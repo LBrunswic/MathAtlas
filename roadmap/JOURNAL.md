@@ -2650,3 +2650,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: fe11cd30 9385cb91
 - next: plan
+
+## 2026-12-06 · plan (BBS, fifty-second)
+- planner: N59. Ready:
+  - T-bbs-pospos-survival: a CCC through the cut leaf for λ ≥ −tanh(ζ/4), making « some CCC meets D′ » sharp;
+  - T-bbs-pospos-torus-swap: the involution τ of the torus that swaps the two de Sitter regions.
+- Needs-ruling: T-bbs-pospos-both (surgery in both components). The delegated DEC row is held until the finding behind it is formal: that the printed one-component surgery leaves closed leaves in the other component. A corrected form is ruled on a proved finding
+- gates: roadmap ✓ (no Lean)
+- next: wave of the two

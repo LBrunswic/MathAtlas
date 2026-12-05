@@ -10703,3 +10703,156 @@ l.2170–2171 is stated for the surgered component. »
   in `D′` for `λ < −tanh(ζ/4)`. *Refuted* by a closed causal curve in `D′` in that regime.
 - **§ 4:** the second component of the surgered torus carrying a closed `1`-leaf (it is untouched, so
   `HSTorusModel` (4) restricted to it).
+
+## N59 (2026-12-05) — after `HSLabelCausal`, `PosposConjugacy`, `HSPosposIso` and `HSPosposCausal`: what is left of `bbsrem:pospos`, sized; two closer steps that wait on no ruling and on each other not at all, the closed leaves of the other regime (a fixed point of the return map gives a CCC through the cut leaf: the « positive way » half of l.2167–2169, in `λ`) and the involution of the HS-torus swapping its two de Sitter regions (the printed « two de Sitter regions isometric », and the transport of the surgery to the second region); the surgery in both components waits on one delegated reading; « every leaf joins the two boundary components » has a future half on the cut leaf and no past half yet; the wedge chart's two-dimensional half is already generic
+
+*The planner's entry (plan of 2026-12-05, BBS, fifty-second), for the new targets
+T-bbs-pospos-survival and T-bbs-pospos-torus-swap (ready) and T-bbs-pospos-both (needs-ruling,
+delegated), and the refinement of T-bbs-pospos-surgery and T-bbs-ads-wedge-chart. **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex` (line breaks of the source dropped); **[l]** quotes or names
+a strict declaration of lean-gx at the hub's `HEAD` 19a4b8ed, with file and line; **[a]** quotes
+`lean-gx/campaign/T-bbs-pospos-causal/{REPORT,AUDIT-1}.json`. **[r]** is the planner's reasoning;
+nothing here is compiled. OQ-175, OQ-176, T-ett-geroch-engine-strict, T-bbs-s6-ghtime,
+T-3p1-theta-graduate, l.2028's « not differentially » and the sign of the « negative way » (l.2168)
+are untouched: every statement below is made in the parameter `λ` of `PosposGlue.parab λ`, without
+naming either sign « positive » or « negative ». No earlier entry is edited.*
+
+### Sources
+
+- [p] l.2162–2164: « consider a regular HS-surface made of one annular past hyperbolic region
+  connected to one annular future hyperbolic region by two de Sitter regions isometric to the region
+  $T' = W/\langle\gamma_{0}\rangle$ appearing in the proof of Proposition~\ref{pro.hyphyp}. »
+- [p] l.2167–2169: « The main argument in the proof above is that if this surgery is performed in
+  the positive way, so that $x$ and $y$ become positive tachyons, then the resulting spacetime still
+  admits two CCC, leaves of the foliation $\cF_{2}$. »
+- [p] l.2058 (`bbsprop:hyphyp`): « Let $\Sigma$ be a positive, causal singular HS-surface. »
+- [a] REPORT notes: « Not built: the contrast (a closed 1-leaf in D' for l >= -tanh(zeta/4)) and the
+  whole-surface form with the surgery in both components (N58 sec. 4, a later delegated reading). »
+- [a] AUDIT-1 finding 1 (minor): « region is not shown connected, so it is not shown to be an element
+  of (Surf).dsRegions. »
+- [l] `lean-gx/GX/BBS/HSPosposLeafReturn.lean` l.658 `leafReturn` (conclusion `IsoFutLeafRel 1
+  (ι₂ (ℓV v)) (ι₂ (ℓV (B_ζ⁻¹ P v)))`); its proof ends (l.909–912) `rw [E2] at A1` … `exact
+  SingularHSStructure.isoFutLeafRel_trans A1 (SingularHSStructure.isoFutLeafRel_trans A2 A3)`, where
+  `E2` (l.787) rewrites the end of `A1` to `bandMap … (bandPt …)`, and `bandMap` (l.463) is
+  `Causal.Gluing.ι₁ (j₁ hζ hu₀) (j₂ hζ hu₀ hP) ⟨orbitMk … , …⟩`.
+- [l] `lean-gx/GX/BBS/HSIsotropicOrient.lean` l.748: `theorem hasCCC_of_isoFutLeafRel (h₁ :
+  A.IsoFutLeafRel ε x y) (h₂ : A.IsoFutLeafRel ε y x) (hne : x ≠ y) : A.HasCCC`.
+- [l] `lean-gx/GX/BBS/PosposThreshold.lean` l.476 `survival_orbit` (`l * z₀ ≤ Real.tanh (ζ / 4)` →
+  a fixed point `w ∉ E ζ z₀` of `R ζ z₀ l`); `lean-gx/GX/BBS/PosposReturnMap.lean` l.650 `survival`
+  (`l * z₀ < Real.tanh (ζ / 4)` → two distinct fixed points, both outside `E`).
+- [l] `lean-gx/GX/BBS/HSPosposLeafReturn.lean` l.1211 `leafReturn_frame`: the return label is
+  `(Pospos.R ζ 1 (-l))⁻¹ • frameC • rp1ToBdPlus.symm v`.
+- [l] `lean-gx/GX/BBS/HSModel.lean` l.787: `def rot (R : SpecialOrth (EuclideanSpace ℝ (Fin d))) :
+  Causal.Flat.lorentz d`; `lean-gx/GX/BBS/HSTorusModel.lean` l.213 `hsTorusX σ = (nullDir 1 σ).2 0`,
+  l.937/l.941 `hsTorusWI`/`hsTorusWJ` (`0 < hsTorusX`, `hsTorusX < 0`), l.447 `hsTorusF = log P −
+  log M`.
+- [l] `lean-gx/GX/BBS/HSPosposLink.lean` l.317 `cone_cutChart`; the module docstring (l.42–43) says « The
+  chart part holds for any circle and any `s₀` with `f (D s₀) = D s₀ + 2` ».
+
+### Outcome
+
+**§ 1. The other regime: closed leaves through the cut leaf [r].** For `λ ≥ −tanh(ζ/4)`,
+`survival_orbit` at `R ζ 1 (−λ)` (the frame of `leafReturn_frame`) gives a fixed point `w ∉ E ζ 1`.
+Write `w = frameC • rp1ToBdPlus.symm v`. The return label of `v` is `R⁻¹ w = w`, so
+`B_ζ⁻¹ P v = v` (`frameC` and `rp1ToBdPlus` are bijections). The exit condition of
+`leafReturn_frame` holds: in the frame `P` reads `C B̃ C⁻¹ · R⁻¹` (`frameC_conj_return`, l.977), so
+`frameC • (P v)` is `C B̃ C⁻¹ • w`, and `C B̃ C⁻¹` sends `E ζ 1 = pt '' [1, e^ζ]` onto
+`pt '' [e^{−ζ}, 1]` (`B_ζ` is `z ↦ e^{−ζ} z` in this coordinate, HSPosposGlue's `kLog_mk_im`); `w ∉ E`
+gives the exit condition. So `leafReturn` gives `IsoFutLeafRel 1 p p` for `p = ι₂ (ℓV v)`. That
+relation alone is empty (it holds by reflexivity too); what makes it a CCC is the point `q` at the
+end of the first arc `A1`, which the proof rewrites into `range ι₁` (`E2`, `bandMap`). `p` lies on
+the cut leaf, which is disjoint from `W` (`leaf_disjoint_W`, HSPosposGlue l.426), so `p ∉ range ι₁`
+(`Causal.Gluing.ι₁_eq_ι₂_iff`, lean-causal/Causal/Pushout.lean l.152) and `q ≠ p`. Then
+`hasCCC_of_isoFutLeafRel (p → q) (q → p) (p ≠ q)`. The closer needs `leafReturn` with its midpoint
+exposed: the proof is there (l.658–912), its statement hides `q`. With `survival` (strict inequality)
+there are two such `v`, so two CCCs through two distinct points of the cut leaf. This is the
+« positive way » sentence of l.2167–2169 for the regime `λ > −tanh(ζ/4)`, stated in `λ` (which sign
+is « positive » is the author's), and with `ccc_avoids_region` it gives a sharp dichotomy: some CCC
+meets `D′` iff `λ ≥ −tanh(ζ/4)`. At the threshold itself `R` is parabolic, with one fixed point and
+one CCC. Instance `ζ = 1`, `λ = 1` (`posposThreshold_survival_instance`'s first conjunct is
+`R 1 1 (−1)`). T-bbs-pospos-survival (ready). No ruling: it is stated in `λ`, and the printed
+« leaves of the foliation $\cF_{2}$ » is HSTorusModel SCOPE (a)'s reading (`isoLeaf 1`), already of
+record.
+
+**§ 2. The torus involution [r].** The rotation `R_π = HS.rot (−1)` (`(t, x₁, x₂) ↦ (t, −x₁, −x₂)`,
+`−1 ∈ SO(2)`) lies in `SO₀(1,2)` and conjugates `B_ζ = HS.boost 1 ζ` to `B_{−ζ} = B_ζ⁻¹`, because the
+boost mixes `t` with `x₂` and `R_π` negates `x₂`. So it normalises `⟨B_ζ⟩`, preserves `Ω` (it swaps
+`P` and `M`: `|x₀ ± x₂|` on `ℍ²±`, `1 ± Y` on `dS² ∪ ∂ℍ²±`) and descends to an involution `τ` of
+`Ω/⟨B_ζ⟩` with `τ (n • σ) = n⁻¹ • τ σ` upstairs. In every quotient chart it reads as `R_π`, so it is
+an HS-automorphism of `hsTorusQuotient` (source `univ`). It satisfies `hsTorusX ∘ R_π = −hsTorusX`
+and `hsTorusF ∘ R_π = −hsTorusF` (`ι₁` is equivariant, HSLabelPair's `dsLabel_smul` l.352, and
+`R_π (1, X, Y) = (1, −X, −Y)`). So `τ` swaps `D_I` and `D_J`, fixes each hyperbolic region (`R_π`
+fixes the poles), and sends PosposGlue's closed leaf `K ζ u₀` to the closed leaf over `R_π u₀`,
+whose `X` is negative. What it settles: half of HSTorusModel's ⚠ « isometric to the region `T′` »,
+since `D_J` is now isometric to `D_I = W_I/⟨B_ζ⟩`. What it enables: the second surgery of § 3 is the
+`τ`-transport of the first, so nothing about `X < 0` has to be proved again. T-bbs-pospos-torus-swap
+(ready). No ruling.
+
+**§ 3. Both components [r].** N58 § 4 stands: a CCC lies in the de Sitter part (the proof of
+`ccc_avoids_of_localTime`, HSPosposCausal l.122, covers each point of the curve by `D ∪ D′`), so the
+singly surgered surface is not causal, because its untouched region `regionMinus` still contains the
+`τ`-image of a closed loop. The surface of record for the necessity claim is the torus with the
+surgery `(u₀, P_λ)` in `D_I` and `(R_π u₀, R_π P_λ R_π⁻¹)` in `D_J`. A route that keeps the symmetry
+is a family gluing over `Fin 3` (KStructureFamilyGlue l.277 `familyGlue`, l.411
+`familyGlue_t2Space_iff`, l.309 `isIso_familyGlue_ι`): the torus minus `K ∪ τK`, the strip `V`, and
+the strip `R_π V`, with overlaps `W`, `R_π W` and `∅`. Each pair is PosposGlue's pair or its
+`τ`-transport, restricted to an open set, and `τ` with the swap `1 ↔ 2` of the pieces is an
+automorphism of the result. Causality of the whole surface for `λ < −tanh(ζ/4)` then follows. A CCC
+meets one of the two surgered regions, since the de Sitter part is their union. It stays in that
+region, which is clopen in the de Sitter part. An open sub-surface around the region is
+HS-isomorphic to an open sub-surface of `PosposCausal.Surf`, directly for the first region and
+through `τ` for the second. `isClosedCausalCurve_val` and `isClosedCausalCurve_symm_comp`
+(HSPosposCausal l.1091, l.1146) carry the curve over, and `ccc_avoids_region` refutes it. This needs
+the delegated reading of N58 § 6, sharpened with `τ` (§ 6 below): T-bbs-pospos-both (needs-ruling,
+delegated). Still after it, and not split: the completion at the four apices (HSPosposComplete's
+cut chart twice, by `τ`), the regions (each surgered region an annulus adjacent to an annular
+hyperbolic region, AUDIT-1 finding 1's connectedness included), and the counterexample statement
+itself. That statement is sign-free (∃ a causal singular HS-surface, a de Sitter component that is
+an annulus with no BTZ-like point, adjacent to a hyperbolic region that is not a disk). It does not
+need the sign of l.2168: by `bbsprop:hyphyp` any such surface is non-positive.
+
+**§ 4. « Every leaf joins the two boundary components » [r].** The future half on the cut leaf is
+within reach: for `λ < −tanh(ζ/4)`, `destruction_iff` (PosposThreshold) gives for every `w ∉ E` an
+`n` with `R^n w ∈ E`. Iterating `leafReturn` `n` times brings the future `1`-leaf from `ℓV v` to a
+point whose twisted label `P v_n` lies in the exit arc. There the leaf runs in the band to the photon
+`π(P v_n)` of the future circle, which is a regular photon unless `P v_n` is an end of the exit arc
+(then the leaf ends at an apex). The past half has no such lemma. Going to the past, the leaf leaves
+`W_I` through the removed leaves over `n±` (`ι₁ → n₋`), and where it accumulates in the quotient is
+the collar question of N58 § 5. A time-reversing symmetry would transport the future half, but `−id`
+is not in `SO₀(1,2)` and swaps the labels `ι₁ ↔ ι₋₁`, so it does not preserve the `1`-foliation. Not
+split: a future-only target would not settle the sentence, and the statement of record (ends
+accumulating on the two circles) waits on the collars.
+
+**§ 5. The wedge chart and the W4 rows [r].** `cone_cutChart` is stated for any circle with
+`f (D s₀) = D s₀ + 2`. So the two-dimensional half of the wedge chart, `𝔢(L)` minus a meridian onto
+`HS²` minus a half great circle for the space-like link of a tachyon line, needs no new lemma once
+the space-like link's lifted holonomy is written as `δ² g` with `g` fixing the cut direction. The
+missing piece is three-dimensional: `kConeChart` (SingularAdS.lean l.624) over that cut chart, as a
+chart of `kSuspStructure (−1)` (l.702) with source `e(𝔢(L))` minus the cone over the meridian, then
+matched with AdSTachyonGlue's strip. `kConeChart` takes a `LiftedChart` of a lifted singular
+HS-structure, and `𝔢(L)` has to be presented as one first. Not split: no line of the library yet
+says that `Δ.suspStructure` is a `LiftedSingularHSStructure`. That is the first thing to check when
+T-bbs-ads-wedge-chart is next split. The W4 rows are unchanged since N57 § 8: collars of the photon
+circles, Poincaré–Hopf and Poincaré–Bendixson.
+
+**§ 6. Rulings.** None for the two ready targets. One delegated row for T-bbs-pospos-both, proposed
+text (N58 § 6 with the involution named): « BBS bbsrem:pospos (l.2160–2171), the necessity of
+positivity in bbsprop:hyphyp, under DEC-213: the surface of record is the regular HS-torus
+hsTorusQuotient with DEC-296's parabolic surgery made in each of its two de Sitter components, the
+second being the image of the first under the involution τ of the torus induced by the rotation by π
+of the space plane (so with the parabolic τ P_λ τ⁻¹). The printed surgery in one component leaves
+the other component's closed leaves, so that surface is not causal. The region-level claim of
+l.2170–2171 is stated for each surgered component. This row does not decide which sign of λ is the
+printed « negative way » (l.2168). » The sign of l.2168 stays the author's.
+
+### What would settle this entry
+
+- **§ 1:** `HSPosposSurvival.lean` compiled. For `λ ≥ −tanh(ζ/4)`, a CCC of `PosposCausal.Surf`
+  through a point of the cut leaf; two distinct base points for `λ > −tanh(ζ/4)`; the instance
+  `ζ = 1`, `λ = 1`. *Refuted* if, at a fixed point `v`, every chain of `leafReturn` stays at `p`,
+  which the proof's `E2` already excludes.
+- **§ 2:** `HSTorusSwap.lean` compiled. `τ` is an HS-automorphism and an involution, `τ (D_I) = D_J`,
+  and `τ K(u₀)` is the closed leaf over `R_π u₀` with `X < 0`. *Refuted* if `R_π B_ζ R_π⁻¹ ≠ B_ζ^{±1}`
+  in the library's coordinates (i.e. `HS.boost 1` is not along `x₂`).
+- **§ 3:** a DEC row recording § 6's text; then the doubly surgered surface with no CCC for
+  `λ < −tanh(ζ/4)`.
