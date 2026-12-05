@@ -2182,3 +2182,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-sc-escape, T-bbs-sc-cauchy-step, T-bbs-s6-particle-local-sc
+
+## 2026-12-05 08:50 · wave of 3 · T-bbs-s6-particle-local-sc, T-bbs-sc-escape, T-bbs-sc-cauchy-step
+- T-bbs-s6-particle-local-sc: good open sets at every point of a particle structure (locally strongly causal); audit clean
+- T-bbs-sc-escape: the local criterion and the escape lemma, model-free (N closed or M Hausdorff; the form with neither left open); audit minor (three « verbatim » claims reworded by the master)
+- T-bbs-sc-cauchy-step: propagation of a failure of strong causality, none on the Cauchy surface, the step clause; audit AUDIT-1 major (GX.CauchyStrongStep.totalLine clashed with Causal.totalLine), one fix round (Causal.totalLine used), AUDIT-2 clean
+- the strong-causality assembly (T-bbs-s6-cauchy-sc-assembly) and global hyperbolicity wait on the Geroch engine's graduation in lean-causal (T-ett-geroch-engine-strict, the author's question) and lean-gx's pin bump
+- lean-gx: 239 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 84ad2010 42a2bb2a 6c751597 6d8208fb (ledgers last)
+- wall time: 07:45–08:50; agents in parallel: 3
+- next: T-gx-particle-chart-dedup (exclusive cleanup); then the BBS frontier waits on the author's answer about the Geroch engine
