@@ -2320,3 +2320,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: e8731ef3 2a362dd6
 - next: T-bbs-s7-fuchsian-causality (its dependency now done)
+
+## 2026-12-05 23:00 · wave of 1 · T-bbs-s7-fuchsian-causality
+- T-bbs-s7-fuchsian-causality: every Causality of record of M(S) is the static causality of ℝ × S under IsUpper (charts into the upper sheet), globally hyperbolic for S proper; on the lower sheet M(S) is time-reversed (a Lean counterexample, a fault of the hub's definition of cone surfaces, not of the paper); audit clean
+- DEC-290 (delegated, definitional): hyperbolic cone surfaces of record are time-oriented (upper-sheet charts); the field is to be added to HypConeSurface (a cleanup target via the planner), IsUpper a hypothesis meanwhile
+- lean-gx: 255 strict files
+- gates: lean-gx ✓, roadmap ✓, registers ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: cc7ad851 35c54bfa
+- next: the planner (the upper field in HypConeSurface, then T-bbs-s7-fuchsian-levels)
