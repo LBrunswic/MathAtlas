@@ -2207,3 +2207,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - delegated ruling DEC-287: bbslem:closure_closed_edgeless_achronal of record for every particle structure (every cone angle), the massive form a corollary; « closed edgeless subset of M* » as in DEC-267 (c)
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: the three ready targets
+
+## 2026-12-05 10:55 · wave of 3 · T-bbs-s6-particle-static-curves, T-bbs-s6-closure-graph, T-bbs-s6-gh-particle-domain
+- T-bbs-s6-particle-static-curves: the static chart at every singular point of a particle structure, curves of record both ways; audit clean
+- T-bbs-s6-closure-graph: the model-free graph lemma (the closure is a separating 1-Lipschitz graph near a point; connectedness necessary), chronological convexity of static domains; audit clean
+- T-bbs-s6-gh-particle-domain: a globally hyperbolic particle structure with a singular line (a static diamond's preimage in e(𝔢(L))), the first instances with a singular point of LineInextensible (iv) and GerochLines (i)–(iii); audit minor (two docstring words fixed by the master; the vertex in M_c stated in prose only; sphDiamond overlaps StaticGraph's staticDiamond: a later cleanup)
+- lean-gx: 242 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: f46a4a85 28a3ec01 08f85001 66c9433f (ledgers last)
+- wall time: 09:55–10:55; agents in parallel: 3
+- next: T-bbs-s6-gh-particle-record and T-bbs-s6-closure-lemma (dependencies now done), or the planner
