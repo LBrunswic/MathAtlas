@@ -2454,3 +2454,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 03c7f3be fd843968 5c88f710
 - next: T-bbs-thierry-cases (its dependency is done); then T-bbs-thierry-realised
+
+## 2026-12-06 · wave of 1 · T-bbs-thierry-cases
+- DEC-293 (delegated): the reading of record of bbsthm:thierry's cases. Case (2) takes its proof's « at least one de Sitter region », under which the cases are exclusive
+- T-bbs-thierry-cases: closed. The four cases are predicates over the HSRegions regions and are pairwise exclusive for every singular HS-structure; HS² is in case (1). The printed case (2) holds vacuously of case (3). New OQ-176: case (4) at least one vs exactly one of each, to decide before a classification is stated. Audit minor (a not_ helper renamed)
+- gates: lean-gx ✓, roadmap ✓, registers ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 28dad826 a9956a28 f5b85ac6
+- next: T-bbs-thierry-realised (its dependencies are done)
