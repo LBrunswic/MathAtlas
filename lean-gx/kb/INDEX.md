@@ -862,3 +862,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0857](entries/0857-the-cases-of-bbsthm-thierry-are-gx-singu.md) | pattern | The cases of bbsthm:thierry are GX.SingularHSStructure.ThierryRegular, ThierryHoles (DEC-2 |
 | [0858](entries/0858-the-boundary-circles-of-h-2-lie-in-the-c.md) | pattern | The boundary circles of H^2_+- lie in the closure of dS^2 |
 | [0859](entries/0859-h-2-and-ds-2-as-plane-and-annulus.md) | pattern | H^2_+- and dS^2 as plane and annulus |
+| [0860](entries/0860-the-de-sitter-hyperbolic-parts-of-a-susp.md) | pattern | The de Sitter / hyperbolic parts of a suspension e(L) are computed by reading every cone c |
+| [0861](entries/0861-a-set-of-bisusp-s-cut-out-by-a-height-co.md) | pattern | A set of BiSusp S cut out by a height condition is a disc through BiSusp.homeomorphSph2 an |
+| [0862](entries/0862-the-regions-of-a-part-p-u-v-with-u-v-ope.md) | pattern | The regions of a part P = U ∪ V with U, V open, disjoint and connected are {U, V} (GX.thie |
