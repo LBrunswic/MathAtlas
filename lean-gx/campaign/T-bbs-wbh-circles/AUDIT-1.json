@@ -1,0 +1,44 @@
+{
+  "target": "T-bbs-wbh-circles",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Research step (c1), status partial, unmarked: the docstring has no **`label`** mark and says 'No label is marked here'. Correct, because the second sentence of the remark (l.2233-2253) is not closed. Statements vs the roadmap block: (1) The three vertex circles are built for every DSTriangle (exists_vertexCircle_sameCone, exists_vertexCircle_oppCone, exists_vertexCircle). Each is a (Gamma_{v_i}, l(v_i))-circle with an IsLiftedDev pair, lifted holonomy over rho = g_i or g_i^{-1}, period ends [v_{i+1}] and g_i[v_{i+1}] = [sigma_{i+1} v_{i+1}], and the side i+1 crossed inside the period. In the BTZ case the circle is the quotient of connectedComponentIn {x | x < f x} by exists_gammaLinkCircle_quotient_of_lt_apply, as the block asks. In the tachyon case it is the quotient of R by f = delta^2 g' (range D = univ), i.e. the IsWedgeLink of HSCheminsing. (2) The types are the HSClassification LinkType constructors of record, carried through GammaLinkCircle.HasType (l.166): p = v0 has .btzFuture (I = i^-, l.875-876, the black hole), q' = v2 has .btzPast (l.873-874, the white hole), q = v1 has .spacelike false 2 (degree 2, library-negative flag). They match the kite's causal order q' < q < p (dsKite_isFutureTimelike): both sides past at p, both future at q', opposite at q. dsKite_vtxTan_fst checks this with norm_num. (3) The sign is genuine. The tachyon's IsSpacelikeNegative comes from the strict GammaLinkCircle.IsWedgeLink.spacelike (HSCheminsing l.418), which also supplies the negations of IsSpacelikePositive and IsPositive. IsPositiveGlue then follows from HolonomyBridge l.272 (IsSpacelikeNegative.isPositiveGlue). That is the positivity of record under DEC-250 (b). Because not-IsSpacelikePositive is proved, the negativity is not the vacuous kind that an empty I+ would give. The BTZ links get IsPositive and IsPositiveGlue from btz_isPositive and btz_isPositiveGlue. Reading 'positive mass' as l.906-915 positivity is disclosed in the checklist (as HSCheminsing SCOPE (b), DEC-250 (a)/(b), DEC-258 (a)). (4) Vertex links of the double: NOT proved, and disclosed. SCOPE (a) and (c) state that the developed period is not compared as a set with W union sigma_{i+1} W and that no isomorphism with the link of the double at the vertex is built; both are left to T-bbs-wbh-apex (after T-bbs-wbh-double). The REPORT questions repeat this. The 'doubled wedge' content actually proved is the period's ends, the crossing of the side i+1, and the cone or complement-of-short-wedge location. This is consistent with partial."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard"
+  },
+  "checks": {
+    "lake_build": "taskset -c 0-11 lake build GXScaffold.Lorentz.DSTriangleCircles: Build completed successfully (8888 jobs); no other lake build was running",
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/DSTriangleCircles.lean: rc 0, no output; no set_option in the file",
+    "sorry": "0 sorry tokens in code (the single grep hit is the docstring sentence '0 `sorry`')",
+    "axioms": "#print axioms on 16 declarations (the 12 REPORT decls plus cone_of_noFix, fixed_of_linkCover_eq, eq_vtxDir'_of, vtx_minkB_n_σ_self), elaborated after `import GX`: all [propext, Classical.choice, Quot.sound]. The probe was written under the campaign directory and deleted.",
+    "dec33_gate": "scripts/causal_import_gate.py: ok (DEC-33). Imports are strict GX modules only (GX.Lorentz.DSTriangle, GX.BBS.HSBTZSphere, GX.BBS.HolonomyBridge)",
+    "name_clash": "No clash. The file elaborates together with `import GX`, and `lake env lean scaffold/GXScaffold.lean` (which imports DSTriangleCircles, DSTriangleDouble and ThierryCrunch) gives rc 0 with no output. A grep of GX/ and scaffold/ finds none of the new names (DSCircles.*, fin_ne_add_*, vtxTan, vtxDir, exists_vertexCircle*, dsKite_linkCircle_*, dsKite_vtx*) outside this file. DSTriangleDouble's GX.DSTriangle.minkB_n_σ (DSTriangleDouble.lean l.632, namespace GX.DSTriangle) states the same fact as GX.DSTriangle.vtx_minkB_n_σ_self here (l.149): <n_k, σ_k x> = -<n_k, x>. They have different names, so this is a duplicate, not a clash.",
+    "not_prefix": "No declaration starts with not_. The only `not_` substring is GX.DSCircles.past_not_future (a helper, not a refutation, and not prefixed).",
+    "scope": "git status: the only tracked change attributable to this target is the import line `import GXScaffold.Lorentz.DSTriangleCircles` in lean-gx/scaffold/GXScaffold.lean (the two neighbouring lines belong to the concurrent closers); the untracked files are scaffold/GXScaffold/Lorentz/DSTriangleCircles.lean and campaign/T-bbs-wbh-circles/. No DSTriangleCirclesAux file. The other modified files predate this closer: papers/*/certificate/restatements.toml and RESTATED.md (mtime 11-25), and roadmap/roadmap.toml (the loop's status edits to active).",
+    "docstring_contract": "Title, quoted paper sentences (l.2250-2251, l.915), Hypothesis checklist (with the reading flagged), SCOPE (disclosed) (a)-(c) and Provenance are all present. No ** mark. The claims '0 sorry' and 'standard axioms' are true.",
+    "instances": "Genuine. The hypotheses of exists_vertexCircle_sameCone and exists_vertexCircle_oppCone (the cone equations hK, and vtxDir/vtxDir' membership) are discharged on the strict GX.dsKite by dsKite_vtx_cones, which is proved by norm_num on the explicit time components (-25/32, -4/3; -133/256, 125/128; 20/9, 175/288). The three kite theorems are closed terms. vtxTan, vtxDir and vtxDir' carry no hypothesis. exists_vertexCircle has no hypothesis beyond t : DSTriangle, and the vertex is chosen by vtx_cone_cases."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/Lorentz/DSTriangleCircles.lean:931-1016",
+      "what": "The kite corollaries keep less than the generic theorems prove. dsKite_linkCircle_p and dsKite_linkCircle_q' drop the period ends (linkCover (D s0) = vtxDir, linkCover (D (s0+1)) = g_i * vtxDir, or the reverse) and range D = connectedComponentIn {x | x < f x} (D s0). dsKite_linkCircle_q drops the ends at a and b, a < b < a+1 and g b = a; it keeps only the bare disjunction rho = g or rho = g^-1. The block asks for each L i to develop the doubled wedge on [t0, f t0], so the kite statements alone do not carry that. The generic exists_vertexCircle_sameCone/oppCone do carry it, and a consumer such as T-bbs-wbh-apex can re-invoke them on dsKite.",
+      "fix": "Keep the `hends` disjunction (and, for p and q', the range clause) in the three dsKite_linkCircle_* statements instead of discarding it with `-`."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/Lorentz/DSTriangleCircles.lean:149",
+      "what": "GX.DSTriangle.vtx_minkB_n_σ_self duplicates GX.DSTriangle.minkB_n_σ in the concurrent DSTriangleDouble.lean (l.632). They have the same namespace and the same statement but different names, so there is no clash (the scaffold root elaborates).",
+      "fix": "At graduation, whichever module graduates second should use the other's lemma (or both should move to strict GX/Lorentz/DSTriangle.lean) rather than keep two copies."
+    }
+  ]
+}

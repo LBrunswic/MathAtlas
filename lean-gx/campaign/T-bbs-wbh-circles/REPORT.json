@@ -1,0 +1,112 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-wbh-circles",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/DSTriangleCircles.lean",
+    "scaffold/GXScaffold.lean (one import line: GXScaffold.Lorentz.DSTriangleCircles)"
+  ],
+  "builds": true,
+  "build_notes": "lake env lean -DwarningAsError=true passes with no warning; lake build GXScaffold.Lorentz.DSTriangleCircles ok (no GX.* or mathlib rebuild); elaborated after `import GX` (no clash) and the whole scaffold root `lake env lean scaffold/GXScaffold.lean` clean; scripts/causal_import_gate.py ok. No linter option set. Imports strict GX modules only: GX.Lorentz.DSTriangle, GX.BBS.HSBTZSphere, GX.BBS.HolonomyBridge. No DSTriangleCirclesAux file was needed.",
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "tex_lines": [
+        2233,
+        2253
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.DSTriangle.exists_vertexCircle",
+        "GX.DSTriangle.exists_vertexCircle_sameCone",
+        "GX.DSTriangle.exists_vertexCircle_oppCone",
+        "GX.DSTriangle.vtx_cone_cases",
+        "GX.DSTriangle.vtxDir",
+        "GX.DSTriangle.vtxDir'",
+        "GX.DSTriangle.vtxTan",
+        "GX.dsKite_vtx_cones",
+        "GX.dsKite_vtxTan_fst",
+        "GX.dsKite_linkCircle_p",
+        "GX.dsKite_linkCircle_q'",
+        "GX.dsKite_linkCircle_q"
+      ],
+      "hypotheses": [
+        {
+          "paper": "a BTZ black hole corresponding to p̄ (l.2250)",
+          "here": "carried",
+          "note": "GX.dsKite_linkCircle_p: HasType .btzFuture (l.875–876), IsPositive and IsPositiveGlue"
+        },
+        {
+          "paper": "a white hole corresponding to q̄′ (l.2250–2251)",
+          "here": "carried",
+          "note": "GX.dsKite_linkCircle_q': HasType .btzPast (l.873–874), positive in both readings"
+        },
+        {
+          "paper": "a tachyon of positive mass corresponding to q̄ (l.2251)",
+          "here": "read",
+          "note": "space-like of degree 2 (HasType of the negative space-like type of degree 2 (LinkType.spacelike with the negative flag)), lifted holonomy δ² g′ with g′ hyperbolic with a fixed point; positive of record (IsPositiveGlue, DEC-250 (b)); « positive mass » read as the positivity of l.906–915, as in GX.BBS.HSCheminsing SCOPE (b)"
+        },
+        {
+          "paper": "the link is the doubled wedge glued by g_i (N52 § 1)",
+          "here": "read",
+          "note": "a period runs between [v_{i+1}] and g_i[v_{i+1}] = [σ_{i+1}v_{i+1}], crosses the side i+1, and stays in the time cone (BTZ case) or is the complement of the short wedge of that cone (tachyon case); the developed arc is not compared as a set with W ∪ σ_{i+1}W (SCOPE (a))"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "The tachyon's sign comes out as N52 § 2 predicted: at q the circle is IsSpacelikeNegative in the library convention (g′ x ≤ x on I⁺), hence IsPositiveGlue, and neither IsSpacelikePositive nor IsPositive (GX.dsKite_linkCircle_q). So l.2251, « a tachyon of positive mass corresponding to q̄ », holds in the paper's convention of record (DEC-250 (b)); nothing is recorded against l.2251. This is the same sign as the wedge links of bbsrem:cheminsing (GX.GammaLinkCircle.IsWedgeLink.spacelike): the tachyon of the double is a wedge link of a removed past wedge.",
+        "General fact proved for every de Sitter triangle with time-like sides (GX.DSTriangle.exists_vertexCircle): a vertex whose two sides lie in one time cone gives a BTZ-like link (.btzFuture if past, .btzPast if future), a vertex whose two sides lie in opposite cones gives a degree-2 space-like link that is library-negative and positive of record. In the kite, p and q′ are of the first kind and q of the second (GX.dsKite_vtx_cones, from the time components −25/32, −4/3 at p; 20/9, 175/288 at q′; −133/256, 125/128 at q).",
+        "N52 § 2 suggests a row on l.1235 (c₊ called negative) should follow if the kite's tachyon is IsPositiveGlue. That precondition now holds; the row itself is outside this target and is left to the planner."
+      ],
+      "questions": [
+        "Which lift is the holonomy: the circle is oriented so that its lifted developing map increases, so the lifted holonomy is the lift of g_i or of g_i⁻¹ according to the direction in which the doubled wedge turns in the chosen orientation θ. Reading taken: both alternatives are kept in every statement (ρ = g_i or ρ = g_i⁻¹, with the matching order of the ends [v_{i+1}] and g_i[v_{i+1}]); the gluing by g_i and by g_i⁻¹ is the same identification.",
+        "« Developing the doubled wedge on [t₀, f t₀] » (the target): reading taken, the period's ends are [v_{i+1}] and its mirror, the side i+1 is crossed inside the period, and the period stays in the time cone (BTZ case) or develops the complement [b, a+2] of the short wedge [a, b] of the cone (tachyon case). A set equality with W ∪ σ_{i+1}W is not stated; T-bbs-wbh-apex, which compares the circle with the link of the double, may need it."
+      ]
+    }
+  ],
+  "instances": [
+    "Every hypothesis of the generic theorems is instantiated on GX.dsKite: exists_vertexCircle_sameCone at i = 0 with K = dsPastDirs (dsKite.vRay 0) and at i = 2 with K = dsFutureDirs (dsKite.vRay 2), exists_vertexCircle_oppCone at i = 1 with K = dsPastDirs, K′ = dsFutureDirs; the cone memberships are GX.dsKite_vtx_cones (proved by norm_num on the time components). The resulting circles are GX.dsKite_linkCircle_p, GX.dsKite_linkCircle_q', GX.dsKite_linkCircle_q. dsKite.vRay 0 = isoBasePt is GX.dsKite_vRay_zero (strict DSTriangle).",
+    "The new definitions GX.DSTriangle.vtxTan, vtxDir, vtxDir' carry no hypothesis."
+  ],
+  "extra_decls": [
+    "GX.DSCircles.cone_of_noFix",
+    "GX.DSCircles.link_eq_of_dsProj_eq_smul",
+    "GX.DSCircles.fixed_of_linkCover_eq",
+    "GX.DSCircles.noFix_of_lt",
+    "GX.DSCircles.noFix_of_gt",
+    "GX.DSCircles.exists_zero_Ioo",
+    "GX.DSCircles.lift_inv",
+    "GX.DSCircles.fixed_inv",
+    "GX.DSCircles.past_not_future",
+    "GX.DSTriangle.vtx_dsProj_dirOf",
+    "GX.DSTriangle.vtx_perpLin",
+    "GX.DSTriangle.vtx_tpMk_ne_zero",
+    "GX.DSTriangle.minkQ_vtxTan",
+    "GX.DSTriangle.vtx_dirOf_mem_past",
+    "GX.DSTriangle.vtx_dirOf_mem_future",
+    "GX.DSTriangle.vtx_dirOf_timelike",
+    "GX.DSTriangle.gP_smul_vtxDir",
+    "GX.DSTriangle.gP_smul_vtxDir_ne",
+    "GX.DSTriangle.vtx_gP_ne_one",
+    "GX.DSTriangle.minkB_n_dsProj_vtxDir",
+    "GX.DSTriangle.minkB_n_dsProj_gP_smul_vtxDir",
+    "GX.DSTriangle.eq_vtxDir'_of",
+    "GX.DSTriangle.vtx_eq_zero",
+    "GX.DSTriangle.σ_vtxTan",
+    "GX.DSTriangle.vtx_minkB_n_σ_self"
+  ],
+  "kb_proposals": [
+    "The vertex links of a de Sitter triangle double are GX.DSTriangle.exists_vertexCircle_sameCone (two sides in one time cone: BTZ-like, the fixed-point lift of g_i^{±1}) and GX.DSTriangle.exists_vertexCircle_oppCone (opposite cones: the wedge link of the short wedge between [v_{i+1}] and g_i[v_{i+1}], library-negative tachyon of degree 2); GX.DSTriangle.vtx_cone_cases chooses between them.",
+    "On an interval where the fixed-point lift F of A ≠ 1 has no fixed point, every lifted direction is non-null and stays in the time cone of any one of them (GX.DSCircles.cone_of_noFix); between t₀ and F t₀ there is never a fixed point (GX.DSCircles.noFix_of_lt / noFix_of_gt).",
+    "A lift F with a fixed point and linkCover (F x) = linkCover x has F x = x (GX.DSCircles.fixed_of_linkCover_eq): the bounds x − 1 < F x < x + 1 leave no room for a shift by 2n.",
+    "Inside a proof whose goal mentions a set K : Set (Link (t.vRay i)), `set p := t.vRay i` duplicates K into a shadowed copy and breaks every later use of hK; write t.vRay i in full instead.",
+    "To pass through a direction known only by one linear condition, use the IVT on s ↦ ⟨n, dsProj (linkCover (D s))⟩ over a period and identify the zero by uniqueness in its time cone (GX.DSTriangle.eq_vtxDir'_of), rather than computing angles in linkCover coordinates."
+  ],
+  "notes": "Sorry-free, ready to graduate to GX/Lorentz/DSTriangleCircles.lean (git mv; change the import line in GXScaffold.lean). No label is marked: step (c1) of five (N52 § 1). The tachyon sign is IsSpacelikeNegative (library), so the target does not stop at the sign question. Independent of T-bbs-wbh-double (no import between them)."
+}

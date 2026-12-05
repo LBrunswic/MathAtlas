@@ -874,3 +874,16 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0869](entries/0869-in-a-structure-instance-over-fin-3-fin-c.md) | pattern | In a structure instance over Fin 3, fin_cases leaves ⟨2, _⟩ and (1 + 1) in the goal that n |
 | [0870](entries/0870-the-ray-of-a-nonzero-v-with-q-v-1-has-ds.md) | pattern | The ray of a nonzero v with Q v = 1 has dsHat equal to v (GX.DSTriangle.dsHat_vRay), so DS |
 | [0871](entries/0871-isobasept-is-gx-singularhsstructure-isob.md) | pattern | isoBasePt is GX.SingularHSStructure.isoBasePt (namespace of HSIsotropicFoliation); a bare  |
+| [0872](entries/0872-the-antipodal-singular-hs-structure-is-g.md) | pattern | The antipodal singular HS-structure is GX.SingularHSStructure.neg (Lorentz/ThierryCrunch) |
+| [0873](entries/0873-the-link-at-p-of-a-is-gx-gammalinkcircle.md) | pattern | The link at p̄ of A⁻ is GX.GammaLinkCircle.neg C (point −p, charts followed by GX.linkOpp, |
+| [0874](entries/0874-the-lifted-developing-pair-of-c-neg-is-e.md) | pattern | The lifted developing pair of C.neg is (E(−·), −D(−·) + 1, mirror f⁻¹) through tangentNeg  |
+| [0875](entries/0875-passing-h-neg-a-c-neg-islifteddev-by-dot.md) | pattern | Passing h.neg (a C.neg.IsLiftedDev) by dot notation into IsLiftedDev.linkType_degree or ex |
+| [0876](entries/0876-gx-linktype-ishighdegree-iff-ishighdegre.md) | pattern | GX.LinkType.isHighDegree_iff (IsHighDegree ↔ 4 ≤ degree) already exists in GX.BBS.HSCausal |
+| [0877](entries/0877-the-double-of-a-de-sitter-triangle-is-gx.md) | pattern | The double of a de Sitter triangle is GX.DSTriangle.DSDouble t = Sph2 with fold foldV y =  |
+| [0878](entries/0878-a-side-chart-of-a-double-is-cheapest-bui.md) | pattern | A side chart of a double is cheapest built backwards |
+| [0879](entries/0879-two-distinct-side-charts-of-the-double-n.md) | pattern | Two distinct side charts of the double never meet on the circle s = 0 (height_ne_zero_of_m |
+| [0880](entries/0880-the-vertex-links-of-a-de-sitter-triangle.md) | pattern | The vertex links of a de Sitter triangle double are GX.DSTriangle.exists_vertexCircle_same |
+| [0881](entries/0881-on-an-interval-where-the-fixed-point-lif.md) | pattern | On an interval where the fixed-point lift F of A ≠ 1 has no fixed point, every lifted dire |
+| [0882](entries/0882-a-lift-f-with-a-fixed-point-and-linkcove.md) | pattern | A lift F with a fixed point and linkCover (F x) = linkCover x has F x = x (GX.DSCircles.fi |
+| [0883](entries/0883-inside-a-proof-whose-goal-mentions-a-set.md) | pattern | Inside a proof whose goal mentions a set K  |
+| [0884](entries/0884-to-pass-through-a-direction-known-only-b.md) | pattern | To pass through a direction known only by one linear condition, use the IVT on s ↦ ⟨n, dsP |
