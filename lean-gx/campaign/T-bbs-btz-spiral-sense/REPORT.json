@@ -1,0 +1,91 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-btz-spiral-sense",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSBTZSpiralSense.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "graduates_to": "GX/BBS/HSBTZSpiralSense.lean (imports GX.BBS.HSBTZSpiral only)",
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "(none: research, colI_v1.tex l.2028-2031, N54 § 2)",
+      "tex_lines": [
+        2028,
+        2031
+      ],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.eq_isoCurve_of_dsHat",
+        "GX.false_of_dsHat_sub_eq_isoDir",
+        "GX.spiralLimit",
+        "GX.dirOf_smul_isoDir_mem_isoLinkDirs",
+        "GX.spiralLimit_spec",
+        "GX.tendsto_atTop_of_tendsto_comp_of_continuous",
+        "GX.tendsto_atBot_of_tendsto_comp_of_continuous",
+        "GX.tendsto_atTop_iff_atBot_of_ne",
+        "GX.GammaLinkCircle.DevData.exists_cone_lift_sense",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.exists_leafRay_sense",
+        "GX.GammaLinkCircle.DevData.tendsto_atTop_iff_atBot_of_iso",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.spiral_btzFuture_sense",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.spiral_btzPast_sense",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.spiral_btzFuture_opposite",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.spiral_btzPast_opposite",
+        "GX.btzSpiralSense_instance_btzFuture",
+        "GX.btzSpiralSense_instance_btzPast"
+      ],
+      "hypotheses": [
+        {
+          "paper": "roadmap (1): hypotheses of exists_cone_lift",
+          "here": "same",
+          "note": "spiralLimit_spec needs only p, σ ∈ dS², κ² = ε² = 1 and κ(σ̂ − p̂) future time-like; the developing data are not used in the HS² half"
+        },
+        {
+          "paper": "roadmap (3): f ∘ S → ℓ",
+          "here": "weakened",
+          "note": "any filter l in place of 𝓝 ℓ, f arbitrary (no continuity)"
+        },
+        {
+          "paper": "roadmap (4): opposite senses for the lifts of the ε-leaf from x and of the (−ε)-leaf from x'",
+          "here": "strengthened",
+          "note": "tendsto_atTop_iff_atBot_of_iso holds for ANY continuous lifts S, S' each running to an end with those limit directions, no band hypothesis; the existence form is spiral_btz{Future,Past}_opposite"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "N54 § 2's refutation clause is not met: the end y = isoCurve ε σ₀ (−κ v*) of the ε-leaf is never on the ε-line of p (false_of_dsHat_sub_eq_isoDir), so ŷ − p̂ = κc · isoDir (−ε) p with c > 0 and Δ.d(S r) → dirOf p (κ · isoDir (−ε) p) (κ = −1 at .btzFuture, the past (−ε)-isotropic direction; κ = 1 at .btzPast, the future one).",
+        "The two isotropic foliations spiral around a BTZ-like apex in opposite senses (l.2028–2030 read with N54 § 2): the lift of an ε-leaf and that of a (−ε)-leaf, from any band points, run to opposite ends of ℝ. Which end each takes depends on the orientation of Δ, not on the surface.",
+        "In the proof of (1) the time-orientation of κ(ŷ − p̂) is obtained without a limit argument: the time component of κ(ŷ(v) − p̂) is affine in v with slope −1/√Q(σ₀), positive for v < v*, hence ≥ 0 at v*."
+      ],
+      "questions": [
+        "« Spiral around x » with a sense: the paper names no sense of turning. Reading taken (DEC-213, as in HSBTZSpiral SCOPE (a)): the sense is the end of ℝ to which the lift S of the leaf's point of L runs; the intrinsic content proved is the limit direction and that the two foliations' lifts run to opposite ends. The index +1 (l.2031) is not addressed."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.btzSpiralSense_instance_btzFuture: at isoBasePt, a circle of type .btzFuture; for every Δ and both ε, a band, one point x, the ε-leaf and the (−ε)-leaf from x (chains of future arcs converging to p̄), limit directions in isoLinkDirs (−ε) p₀ and isoLinkDirs ε p₀, lifts running to opposite ends (S → +∞ ∧ S' → −∞, or S → −∞ ∧ S' → +∞).",
+    "GX.btzSpiralSense_instance_btzPast: the same at .btzPast, chains of past arcs."
+  ],
+  "extra_decls": [
+    "GX.tendsto_atTop_of_tendsto_comp_of_continuous",
+    "GX.tendsto_atBot_of_tendsto_comp_of_continuous",
+    "GX.tendsto_atTop_iff_atBot_of_ne",
+    "GX.eq_isoCurve_of_dsHat"
+  ],
+  "kb_proposals": [
+    "The S of exists_cone_lift satisfies Δ.d (S r) = dirOf p (γ r) by dirOf_arcPt and Δ.dirOf_vlift, so a property of the limit direction needs no reproof of the lift; but exists_leafRay is existential, so attaching a new conjunct to its S means re-running its proof (done in exists_leafRay_sense).",
+    "To place a point y of dS² on a leaf of p from ŷ = p̂ + a·isoDir e p, use eq_isoCurve_of_dsHat (y = isoCurve e p (√Q(p) a)) through rayNormalize_raySphere and rayNormalize_smul_of_pos; set √Q(y) as a local before rewriting coe_eq_sqrt_smul_dsHat, else the rewrite enters the square root.",
+    "A continuous S with S → ±∞ and f ∘ S → l gives f → l at ±∞ (tendsto_atTop_of_tendsto_comp_of_continuous, by intermediate values); two such paths with distinct limits of f run to opposite ends (tendsto_atTop_iff_atBot_of_ne)."
+  ],
+  "notes": "0 sorry, no axiom beyond the standard three, no linter option. Checked with -DwarningAsError=true, after `import GX` (no clash), with the whole scaffold root (scaffold/GXScaffold.lean elaborates), causal_import_gate ok, lake build GXScaffold.BBS.HSBTZSpiralSense ok. The file imports GX.BBS.HSBTZSpiral only; graduating it to GX/BBS/HSBTZSpiralSense.lean needs its import line in GX.lean and its removal from GXScaffold.lean. Nothing to mark: the sentence has no label.",
+  "master_notes": [
+    "Integration (audit AUDIT-1 minor): the hypotheses row for roadmap (4) is a weakening (the Lean assumes less), not a strengthening; the dependence of the end on Δ's orientation is argued, not formalized (SCOPE (a) reworded)."
+  ]
+}
