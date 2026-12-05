@@ -9544,3 +9544,226 @@ T-3p1-theta-graduate are untouched. No earlier entry is edited.*
   an HS-isomorphism of apex germs between a BTZ-like and a cuspidal suspension.
 - **§ 4:** both light-like degree-`0` types at both signs, at a point of `∂ℍ²₊` and of `∂ℍ²₋`.
 - **§ 5:** the antipodal double proved `IsBigBangCrunch false`, causal and positive.
+
+## N53 (2026-12-05) — after `HSApexDegreeZero`, `HSCuspExtreme`, the de Sitter double and `ThierryCrunch`: `bbsthm:thierry` and the W4 rows re-read, still no implication of closer size; three pieces that wait on no ruling and on each other not at all, the BTZ-like gauge (the spiral of l.2029–2030), the label pair `dS² ≅ ∂ℍ²₊ × ∂ℍ²₊ ∖ 𝔇` (l.2106) and the regular HS-torus of `bbsrem:pospos`; item (iii) of the isotropic foliations has a route through the label pair; the degree-`0` sign question is moot; l.1235 against `IsWedgeLink.spacelike`
+
+*The planner's entry (plan of 2026-12-05, BBS, forty-sixth), for the new targets T-bbs-btz-gauge,
+T-bbs-ds-label-pair, T-bbs-pospos-torus (ready), T-bbs-btz-spiral, T-bbs-ds-isotropic-apex-chart,
+T-bbs-pospos-surgery, T-bbs-photon-apex (planned), the refinement of T-bbs-ds-isotropic-spacelike,
+T-bbs-s45-hs-classification, T-bbs-orbit-surface-topology and T-bbs-ads-wedge-chart, and
+T-bbs-apex-degree-zero dropped as moot. **[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex`;
+**[l]** quotes a strict declaration or docstring of lean-gx at the hub's `HEAD` a42f3ce9, with file
+and line. **[r]** is the planner's reasoning; nothing here is compiled, and the computations of
+§§ 3–5 were done by hand, not checked by a script. OQ-175, OQ-176, T-ett-geroch-engine-strict,
+T-bbs-s6-ghtime and T-3p1-theta-graduate are untouched. No earlier entry is edited.*
+
+### Sources
+
+- [p] l.2215–2216: « If the future hyperbolic region and the past hyperbolic region is not empty,
+  there must be a de Sitter annulus connecting one past hyperbolic component to a future
+  hyperbolic component. »; l.2223: « It follows that there is only one past hyperbolic component: »
+- [p] l.2029–2031: « Besides, in the neighborhood of every BTZ-like singularity $x$, the leaves of
+  each of these foliations spiral around $x$. They thus define two singular oriented foliations
+  $\cF_{1}$, $\cF_{2}$, where the singularities are precisely the BTZ-like singularitie,
+  \textit{i.e.} hyperbolic time-like ones, and have degree $+1$. » (line breaks of the source
+  dropped)
+- [p] l.2106: « Recall that $\dS^2$ is naturally identified with $\R\PP^1 \times \R\PP^1 \setminus
+  \kD$, where $\kD$ is the diagonal. »
+- [p] l.2127: « Hence the foliation $\cF'_{2}$ admits two compact leaves. »
+- [p] l.2162–2164: « In Proposition~\ref{pro.hyphyp} the positivity hypothesis is necessary.
+  Indeed, consider a regular HS-surface made of one annular past hyperbolic region connected to
+  one annular future hyperbolic region by two de Sitter regions isometric to the region $T' =
+  W/\langle\gamma_{0}\rangle$ appearing in the proof of Proposition~\ref{pro.hyphyp}. »
+- [p] l.2169–2171: « But if the surgery is performed in the negative way, with a sufficiently big
+  parabolic element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
+  foliation $\cF_{2}$ in the new singular surface joins the two boundary components of the de
+  Sitter region, which is therefore causal. »
+- [p] l.1866–1867: « \textit{Photons:} a photon is a point corresponding in every HS-chart to
+  points in $\partial\HH^2_\pm$. Observe that a photon might be singular, »
+- [p] l.1235: « On the other hand, a similar reasoning shows that the space-like singular line
+  $c_+$ is \textit{negative}. »
+- [l] `lean-gx/GX/BBS/HSThierryCases.lean` l.91–93, SCOPE (a): « The theorem itself (that a
+  singular causal positive HS-sphere is in one of the cases, and has at most one hyperbolic
+  region of each sign) is not stated as proved: it needs `bbsprop:hyphyp` and the classification
+  of the de Sitter regions (N51 § 1). »
+- [l] `lean-gx/GX/BBS/HSApexDegreeZero.lean` l.70–72, SCOPE (a): « The sign `G p = p′` is proved
+  for *some* `G ∈ SO₀(1,2)` (`IsApexLink.isIsoMoved`, from the strict LinkDetermines chain), not
+  for the particular `G` of (1); for that `G`, `G p = ±p′` is what (3) gives. »
+- [l] `lean-gx/GX/BBS/PhotonCircles.lean` l.1048–1051 (docstring of `iotaChart`): « `σ ↦ (ι_ε σ,
+  t(σ))` is a homeomorphism `dS² ∪ ∂ℍ²± ≃ₜ ∂ℍ²₊ × [−1, 1]`, so `ι_ε` is the projection of
+  `∂ℍ²₊ × [−1, 1]`: its fibres, the closed leaves, are arcs `t ↦ leafPtHS u t` from `−u ∈ ∂ℍ²₋`
+  (`t = −1`) to `u ∈ ∂ℍ²₊` (`t = 1`) through `dS²` (`|t| < 1`). »
+- [l] `lean-gx/GX/BBS/HSQuotient.lean` l.39–42: « `log v ∘ dsHat` is equivariant with the
+  translation by `ζ` (`GX.DSMisner.logV_smul`), so the action is free and properly discontinuous
+  (`…smul_free`, `…smul_disc`, `…properlyDiscontinuousSMul`, `…isProperlyDiscontinuous`). »
+- [l] `lean-gx/GX/BBS/HSCheminsing.lean` l.414–417 (docstring of
+  `GX.GammaLinkCircle.IsWedgeLink.spacelike`): « at `p ∈ dS²`, a wedge with no direction fixed by
+  `h` and a time-like end gives a space-like singularity of degree `2` which is **negative** in
+  the library's convention (`g < id` on the time-like directions), not positive, and positive in
+  the gluing-map convention. »
+- [l] `lean-gx/GX/BBS/PositiveDeflection.lean` l.73: « **(c) Not claimed.** `c₊`'s negativity
+  (l.1235–1237) is outside the labels' spans. »
+
+### Outcome
+
+**§ 1. `bbsthm:thierry` re-read [r].** No implication is closer-sized; what each suggested
+reduction would need:
+- *At most one hyperbolic region of each sign.* The paper has no separate proof: the first
+  sentence comes out of the case analysis (l.2215–2216, l.2223), which runs through
+  `bbsprop:hyphyp` and the shape of the de Sitter regions. A direct proof would need separation on
+  the sphere (a de Sitter annulus between two regions of one sign disconnects it), that is Jordan or
+  Schoenflies, which neither the pinned mathlib nor the hub has (T-bbs-s45-hs-classification, N25
+  § 3) and which DEC-215's list does not name.
+- *The photon set is a finite union of circles and points* (`HSRegions` SCOPE (b)). There is a
+  local route, below; it gives finitely many components on a compact surface, not circles. That a
+  compact connected component which is locally an arc is a circle is the classification of compact
+  1-manifolds, also absent and also not on DEC-215's list. Local structure at a light-like apex
+  `p̄` of `𝔢(L)`, with `y = cos t · p + sin t · w`:
+  - `Q(y) = sin t (2 cos t · B(p, w) + sin t · Q(w))` since `Q(p) = 0`, so the photons near `p̄` lie
+    over the directions where `tan t = −2B(p, w)/Q(w)` is small and positive, i.e. near the tangent
+    directions (`B(p, w) = 0`, where `Q(w) > 0`), on the side `B(p, w) < 0`;
+  - so each point of `L` developing onto a tangent direction carries one photon arc ending at `p̄`,
+    and there are none in degree `0` (the developed images of the cuspidal and extreme BTZ-like
+    types miss `tangentDirs p`, HSClassification l.142–149) and `2k` in degree `2k` (two tangent
+    directions, each `Γ_p`-fixed, each developed by `k` points:
+    `GX.GammaLinkCircle.IsLiftedDev.ncard_chartFiber`, `lean-gx/GX/BBS/HSIsotropicApex.lean`
+    l.511). A cuspidal or extreme BTZ-like point is then an isolated photon, a light-like point of
+    degree `2` lies on two photon arcs: the paper's « circles and points ».
+  - Not sized: the arc is a graph `t = τ(s)` on one side of the point `s*`, with `τ(s) → 0` as
+    `s → s*`, and the photon set near `p̄` is exactly these graphs. Planned:
+    **T-bbs-photon-apex**.
+- *De Sitter regions are discs or annuli in a restricted setting.* Without Poincaré–Hopf no general
+  route; the restricted instances are the realised cases (N51, N52) and the torus of § 5, whose
+  two de Sitter regions are the annuli `T′` of l.2163–2164.
+
+**§ 2. The W4 rows [r].** Unchanged against N52 § 6, with what is now nearer:
+- `bbscor:de_sitter_region_homeomorphic`: Poincaré–Hopf (DEC-215) over two singular foliations
+  whose singular points are the BTZ-like points with index `+1`. The *spiral* that makes them
+  singular points of index `+1` (l.2029–2031) is § 3; the index itself (a winding number) is not
+  in the library.
+- `bbscor:Lclosed`: Poincaré–Bendixson (DEC-215), the absence of CCC (`HSIsotropicOrient`), and
+  the local behaviour of leaves at the BTZ-like points (§ 3), at degree-`2` space-like points
+  (item (iii), § 6) and at extreme BTZ-like points (not proposed; at a light-like `p` the vector `p`
+  is fixed by `Γ_p` but `B(dsHat y, p)` tends to `0` at `p̄` rather than to `1`, so § 3's gauge has a
+  light-like twin, not sized).
+- `bbsprop:hypdegree0`: length minimisation on cone surfaces, no route.
+- `bbsprop:hyphyp`: `bbsprop:hypdegree0`, `bbscor:Lclosed`, the regularisation surgery and the
+  model `T′ = W/⟨γ₀⟩` (l.2104–2127); the model is § 5, the label pair of l.2106 is § 4.
+- `bbsrem:pospos`: an existence claim; its first sentence's surface is § 5, its surgery is planned
+  (T-bbs-pospos-surgery, no route for « every leaf of the new foliation $\cF_{2}$ … joins the two
+  boundary components »).
+- `bbsrem:theorem_despite_terminology_inspired`: an informal remark; its one mathematical sentence
+  (« in what is called a Big Bang, the spacetime is entirely contained in the future of the
+  singularity ») is about the spacetime `e(Σ)`, § 3.6's local future, not § 5.
+
+**§ 3. The BTZ-like gauge [r].** Let `C` be of type `.btzFuture` (developed image `i⁻(ℓ(p))`,
+`p ∈ dS²`, HSClassification l.138–139) and write `p̂ = dsHat p`, `ŷ = dsHat y` (`Q = 1`).
+- *Invariance.* `Γ_p` fixes the vector `p` (`GammaP`, `lean-gx/GX/BBS/RP1Circles.lean` l.1724) and
+  `dsHat (g • y) = g ŷ` (`dsHat_smul`, `HSCausal.lean` l.179), so `β(y) = B(ŷ, p̂)` is
+  `Γ_p`-invariant. Every chart of `𝔢(L)` at a regular point of small height reads
+  `g • arcPt p (vlift s) t` with `g ∈ Γ_p` (`eventually_chart_lift'`, `HSApexDegree.lean` l.329), so
+  `β` descends to a chart-independent function on the regular points near `p̄`.
+- *It measures the height.* Write `w = (B(p, w)/Q(p)) p + w′` with `w′ ⊥ p`, `Q(w′) < 0` (the
+  direction is time-like). Then `y = a p + b w′` with `a = cos t + sin t · B(p, w)/Q(p)`,
+  `b = sin t`, and `β = a √Q(p) / √(a² Q(p) + b² Q(w′))`, which is `> 1` for `b ≠ 0` and `→ 1` as
+  `t → 0`. Over a period `s ∈ [0, 1]` (compact) the comparison is uniform: `β − 1` and the height
+  `ht` define the same punctured neighbourhoods of `p̄`.
+- *Along a leaf it is affine.* `dsHat (isoCurve ε σ s) = (σ + s n)/√Q(σ)`, `n = isoDir ε σ`
+  (`dsHat_isoCurve`, `HSIsotropicOrient.lean` l.122), so `β` is affine in `s`, of slope
+  `B(n, p̂)/√Q(σ)`. If `ŝ = σ̂ − p̂` is past time-like (the case of every regular point near `p̄`
+  for `.btzFuture`), then `B(n, p̂) = −B(n, ŝ) < 0` (`n` future null, `ŝ` past time-like): `β`
+  decreases strictly along the future leaf and reaches `1` at a finite parameter `s*`, where
+  `ŷ − p̂` becomes null, **not** at `p`. In `𝔢(L)` that is height `0`: the leaf reaches `p̄` while
+  its point in `L` runs to an end of the lifted arc (the direction of `ŷ − p̂` tends to a null
+  direction, an end of `i⁻(ℓ(p))`). That is the printed spiral.
+- `.btzPast` is the same with time reversed (`β` increases along future leaves, the leaf leaves
+  `p̄` in the past).
+- One dispatch for the gauge, its invariance, the uniform comparison and the monotonicity along
+  future arcs: **T-bbs-btz-gauge**, ready. The leaf followed to `p̄` (a parametrised leaf ray
+  through charts, its convergence, its winding) after it: **T-bbs-btz-spiral**, planned.
+
+**§ 4. The label pair [r].** For `σ = (t, x, y)` in `closedDS` with `x² + y² = 1` and
+`s = √(1 − t²)`, `nullDir ε σ = (1, t x + ε s y, t y − ε s x)` (`nullDir`, `lean-gx/GX/BBS/PhotonCircles.lean` l.661–664), i.e.
+`ι_ε σ` is the unit vector `(x, y)` rotated by `−εα`, `α = arccos t ∈ [0, π]`. So:
+- `(ι₁ σ, ι₋₁ σ) = (R_{−α} v, R_{α} v)`, `v = (x, y)`: on `dS²` (`|t| < 1`, `α ∈ (0, π)`) this is
+  a bijection onto the pairs of distinct points of `∂ℍ²₊`, `v` the mid-point and `2α ∈ (0, 2π)` the
+  angle from the first to the second. That is l.2106, in `HS²` and with `∂ℍ²₊` for `ℝP¹`.
+- `σ ↦ −σ` (`α ↦ π − α`, `v ↦ −v`) swaps the two labels; `SO₀(1,2)` acts diagonally
+  (`iota_smul`, PhotonCircles l.859).
+- On the `ε`-leaf over `u` (`leafPtHS ε u t`, `iota_leafPtHS` l.1074) the other label is `u`
+  rotated by `2ε arccos t` (the sign to be fixed by the computation): it turns monotonically as
+  `t` increases, i.e. along the future leaf.
+- One dispatch: **T-bbs-ds-label-pair**, ready.
+
+**§ 5. The regular HS-torus of `bbsrem:pospos` [r].** With `B_ζ = HS.boost 1 ζ` (fixing `e₁`, and
+`n± = [(1, 0, ±1)] ∈ ∂ℍ²₊`):
+- `Ω = HS² ∖ (closure (leafOver 1 n₊) ∪ closure (leafOver 1 n₋))`, the complement of two
+  disjoint closed arcs (`closure_leafOver`, PhotonCircles l.1201), open and `B_ζ`-invariant.
+- `F(σ) = log((x₀ + x₂)/(x₀ − x₂))` on `ℍ²±` (both factors of one sign there) and
+  `F(σ) = F(ι₁ σ)` on `Ω ∩ closedDS` (`ι₁ σ ∉ {n±}`, so `x₀ = 1`, `x₂ ≠ ±1`). The two formulas agree
+  on `∂ℍ²±` (`iota_of_mem_bdPlus` l.895, `iota_of_mem_bdMinus` l.906: `ι₁(−u) = u`, and the ratio
+  is even), so `F` is continuous, and `F(B_ζ σ) = F(σ) + 2ζ` (`dsMisnerV_boost`, HSQuotient l.338,
+  and its twin for `x₀ − x₂`). As `log v ∘ dsHat` for `DSMisner`, this gives a free and properly
+  discontinuous `ℤ`-action, and `F⁻¹[0, 2ζ]` is closed in `HS²` (`F → ±∞` at the removed arcs and
+  at `±n±`), hence compact: the quotient is a closed regular HS-surface.
+- Its parts: `ℍ²±/ℤ` (one hyperbolic region of each sign), and `dS² ∩ Ω` splits into
+  `W_I = {ι₁ σ ∈ I}` and `W_J = {ι₁ σ ∈ J}`, `I, J` the two arcs `x₁ > 0`, `x₁ < 0` of
+  `∂ℍ²₊ ∖ {n±}`: two de Sitter regions, each the `T′ = W/⟨γ₀⟩` of l.2106–2111.
+- The closed leaves: `e₁` lies on `leafOver 1 n₋` (`ι₁ e₁ = (1, 0, −1)`), so it is removed and the
+  `1`-isotropic leaf of `e₁`, `s ↦ [(s, 1, s)]` (`dsMisnerLeaf`, HSQuotient l.583), is cut into
+  two `B_ζ`-invariant halves (`boost_one_smul_dsMisnerLeaf` l.601), one in each of `W_I`, `W_J`;
+  likewise the leaf of `−e₁`. So each de Sitter region carries two closed isotropic leaves, the
+  « two compact leaves » of l.2127, and the torus has CCC (as `dsMisnerQuotient_hasCCC`, l.741).
+- One dispatch: **T-bbs-pospos-torus**, ready. The negative surgery of l.2165–2171 after it:
+  **T-bbs-pospos-surgery**, planned, owner planner, no route for its causality.
+
+**§ 6. Item (iii), the chart at a degree-`2` space-like apex [r].** In degree `2` a period
+`[s₀, s₀ + 1)` of the lifted link develops onto one full turn of directions starting at
+`D s₀ = x₀`, which can be taken to be the future `(−ε)`-isotropic direction (`Γ_p`-fixed;
+exactly one point of `L` develops onto it, `existsUnique_isoL_of_degree_two`,
+`HSIsotropicApex.lean` l.588). On the slit neighbourhood of `p` the pair of § 4 is a chart. Across the
+seam (the `(−ε)`-half-leaf from `p` over `x₀`) the gluing is the holonomy `g ∈ Γ_p`:
+- the `(−ε)`-label is `g`-invariant on the seam (it is `ι_{−ε}`'s value at `p`, fixed by `Γ_p`), so it
+  is continuous as it stands;
+- the `ε`-label is continuous once it is replaced by `g⁻¹ • ι_ε` on the quadrant that follows the
+  seam: on the `ε`-leaf of `p`, where that quadrant meets the one before it, `ι_ε = ι_ε p` is
+  `g`-fixed;
+- the two quadrants adjacent to the seam have `(−ε)`-labels on opposite sides of `ι_{−ε} p`, and
+  `g⁻¹` preserves the side of `ι_ε p`, so the twisted pair is injective.
+- The result, `(twisted ι_ε, ι_{−ε})` into `∂ℍ²₊ × ∂ℍ²₊`, is a homeomorphism of a neighbourhood of
+  `p̄` onto an open set, carrying `ε`-leaves to `{u} × ·`, continuous and not differentiable along
+  the `ε`-leaf of `p` (the printed « continuously (but not differentially) », l.2028).
+- After T-bbs-ds-label-pair: **T-bbs-ds-isotropic-apex-chart**, planned (continuity at `p̄`,
+  through `exists_ht_lt_region`, and the openness of the image are the steps not yet sized).
+
+**§ 7. Degree `0` (T-bbs-apex-degree-zero) [r].** Its two claims are proved:
+- « same piece »: `IsApexLink.region_eq_all`;
+- « `G p = p′` »: `IsApexLink.isIsoMoved`, for some move `B` with `B p₁ = p₂`, with
+  `IsApexLink.linkType_eq` (`HSApexDegreeZero.lean` l.312–333).
+The residue, `G p = p′` for the particular `G` of `exists_conj_hol`, is not canonical (that `G` is
+one reading of the germ isomorphism among those differing by the centraliser) and serves no row.
+Dropped as moot under DEC-213's standing instruction (a definitional choice: « the move » is any
+move).
+
+**§ 8. l.1235 [r].** N52 § 2 asked for a row if the kite's tachyon came out `IsPositiveGlue`; it
+did (`dsKite_linkCircle_q`, `lean-gx/GX/Lorentz/DSTriangleCircles.lean`). `IsWedgeLink.spacelike`
+needs only a time-like end of the removed wedge, future or past. At `c` (l.1218: `W` in the future
+of `c`) and at `c₊` (`W` in the past of `c₊`) the removed wedge is bounded by the traces of the
+time-like planes `P₁`, `P₂`, so both links should be positive of record, and l.1235's « $c_+$ is
+negative » should be false in the convention of record (DEC-250 (b), DEC-258 (a)), as l.1232's « $c$
+is positive » is true. This waits on the wedge chart (the link of `c₊` read in ũAdS₃); it is
+added to T-bbs-ads-wedge-chart's evidence, and there is no new target.
+
+**§ 9. What would settle this entry.**
+- **§ 3:** `HSBTZGauge.lean` compiled with the strict decrease of the gauge along a non-trivial
+  future arc at every point of the band, both `ε`, at the BTZ-like sphere of
+  `exists_btz_hsSphere_isoBasePt`. *Refuted* if a regular point near `p̄` of a `.btzFuture`
+  suspension reads outside the past time-like cone of `p` in some chart.
+- **§ 4:** `HSLabelPair.lean` compiled with the homeomorphism onto the off-diagonal. *Refuted* if two
+  points of `dS²` share both labels (then the off-diagonal must be cut by `σ ↦ −σ`).
+- **§ 5:** `HSTorusModel.lean` compiled with the compact quotient, its two de Sitter regions and
+  its CCC. *Refuted* if `F` is not continuous at a photon of `∂ℍ²₋` (the parity of the ratio).
+- **§ 6:** the twisted pair proved continuous at `p̄` and open; *refuted* if `g⁻¹` reverses the side of
+  `ι_ε p` (then the twist goes on the other quadrant).
+- **§ 8:** the wedge chart giving `c₊` a link that satisfies `IsWedgeLink.spacelike`'s hypotheses,
+  then l.1235 a restatement candidate; *refuted* if the removed wedge at `c₊` has no time-like end.

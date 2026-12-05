@@ -2508,3 +2508,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, registers ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 9c1a6211 b753018f
 - next: plan
+
+## 2026-12-06 · plan (BBS, forty-sixth)
+- planner: N53. No implication of bbsthm:thierry's classification is closer-sized. The missing pieces are Jordan/Schoenflies separation, the classification of compact 1-manifolds and Poincaré–Hopf.
+- Ready:
+  - T-bbs-btz-gauge: the Γ_p-invariant gauge at BTZ-like points, the first step of the spiral, l.2029–2031;
+  - T-bbs-ds-label-pair: dS² ≅ pairs of distinct points of ∂ℍ²₊, l.2106;
+  - T-bbs-pospos-torus: the regular HS-torus of bbsrem:pospos and bbsprop:hyphyp's model.
+- Planned: T-bbs-btz-spiral, T-bbs-ds-isotropic-apex-chart, T-bbs-pospos-surgery, T-bbs-photon-apex
+- T-bbs-apex-degree-zero: done, as its claims were proved by 3b3ea177. The planner had dropped it as moot
+- To check later: l.1235 (c₊ negative), once the wedge chart exists. It is a possible restatement candidate
+- gates: roadmap ✓ (no Lean)
+- next: wave of the three
