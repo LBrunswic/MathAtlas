@@ -2193,3 +2193,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 84ad2010 42a2bb2a 6c751597 6d8208fb (ledgers last)
 - wall time: 07:45–08:50; agents in parallel: 3
 - next: T-gx-particle-chart-dedup (exclusive cleanup); then the BBS frontier waits on the author's answer about the Geroch engine
+
+## 2026-12-05 09:20 · wave of 1 · T-gx-particle-chart-dedup (exclusive cleanup)
+- T-gx-particle-chart-dedup: the duplicated static-chart lemma removed (ParticleCausalLocal reads exists_staticChartIso), AdSHemi's local compactness a global instance; lake build GX green; audit minor (a checklist row and kb 0711 reworded by the master)
+- lean-gx: 239 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: 806d6e8c 988768d8
+- next: the planner; the strong-causality assembly and global hyperbolicity wait on the author's answer about the Geroch engine (T-ett-geroch-engine-strict)
