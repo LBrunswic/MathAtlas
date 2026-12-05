@@ -206,6 +206,7 @@ import GX.BBS.HSBTZSpiralSense
 import GX.BBS.HSIsotropicApexOrient
 import GX.BBS.HSPhotonApexZero
 import GX.BBS.HSTorusAnnuli
+import GX.BBS.HSPhotonApexArcs
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient

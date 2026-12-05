@@ -935,3 +935,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0930](entries/0930-the-image-orbitmk-s-of-an-open-invariant.md) | pattern | The image orbitMk '' S of an open invariant set S of a Multiplicative Z-space with a homeo |
 | [0931](entries/0931-a-boost-invariant-transverse-coordinate.md) | pattern | A boost-invariant transverse coordinate on HS^2 \ boundary is GX.hsTorusTau sigma = x1/sqr |
 | [0932](entries/0932-to-invert-log-1-u-1-u-use-tanh-of-half-o.md) | pattern | To invert log((1+u)/(1-u)) use tanh of half of it (GX.hsTorus_tanh_log) and cosh^2 (1 - ta |
+| [0933](entries/0933-at-a-light-like-p-a-vector-w-with-b-p-w.md) | pattern | At a light-like p, a vector w with B(p,w) = 0 and tpMk p w ≠ 0 has Q(w) = (x₀w₂ − x₁w₁)² > |
+| [0934](entries/0934-b-p-along-a-lift-d-of-the-developing-map.md) | pattern | B(p, ·) along a lift D of the developing map through linkCover is a positive multiple of t |
+| [0935](entries/0935-a-regular-point-e-s-t-of-l-is-a-photon-i.md) | pattern | A regular point [E s, t] of 𝔢(L) is a photon iff Q(arcVec p (w s) t) = 0 (GX.GammaLinkCirc |
+| [0936](entries/0936-to-show-a-continuous-injective-arc-into.md) | pattern | To show a continuous injective arc into BiSusp L is an embedding, define it on Icc 0 1 and |
+| [0937](entries/0937-uniform-windows-around-the-zeros-of-a-pe.md) | pattern | Uniform windows around the zeros of a periodic function |
