@@ -2500,3 +2500,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: ec591705 23778d63 2a9cb0ba
 - next: T-bbs-wbh-realised (its dependency is done), case (4)
+
+## 2026-12-06 · wave of 1 · T-bbs-wbh-realised
+- T-bbs-wbh-realised: closed. The double of every de Sitter triangle with time-like sides is in case (4) of bbsthm:thierry, causal and IsPositiveGlue. On the kite it has a black hole, a white hole and a tachyon of positive mass. All four cases of bbsthm:thierry now have examples. Audit minor (four not_ helpers renamed)
+- DEC-294 (delegated): the statement of record of bbsrem:easy_construct_singular_hyperbolic is its two existence claims, with the printed cut-and-glue read as the double. The row is MARKED
+- T-bbs-wbh-kite: done (umbrella)
+- gates: lean-gx ✓, roadmap ✓, registers ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 9c1a6211 b753018f
+- next: plan
