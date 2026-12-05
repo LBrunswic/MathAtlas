@@ -1,0 +1,68 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-pospos-conjugacy",
+  "files": ["scaffold/GXScaffold/BBS/PosposConjugacy.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "tex_lines": [2168, 2171],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.tendsto_iterate_atTop_of_lt_self",
+        "GX.tendsto_atBot_of_backward_orbit",
+        "GX.exists_homeomorph_conj_add_one",
+        "GX.exists_strictMono_conj_add_one",
+        "GX.conjTranslation_exp_instance",
+        "GX.IsSLLift.lt_self_of_arc",
+        "GX.IsSLLift.exists_apply_eq_of_arc",
+        "GX.IsSLLift.forall_lt_self_iff_arc",
+        "GX.IsSLLift.exists_homeomorph_conj_of_arc",
+        "GX.IsSLLift.lt_add_one_of_apply_eq",
+        "GX.Pospos.exists_isSLLift_R_end",
+        "GX.Pospos.forall_lt_self_iff",
+        "GX.Pospos.exists_conj_translation",
+        "GX.Pospos.exists_conj_translation_iff",
+        "GX.Pospos.posposConjugacy_one_instance",
+        "GX.Pospos.posposConjugacy_survival_instance"
+      ],
+      "hypotheses": [
+        {"paper": "(1) h continuous, strictly increasing, t < h t (roadmap/N58 § 2)", "here": "carried", "note": "the two orbit statements need only continuity and t < h t (weakened)"},
+        {"paper": "(1) 'h is a homeomorphism of R, surjective by IVT and unboundedness' (roadmap [r])", "here": "weakened", "note": "not derivable from the other hypotheses (h = exp); the homeomorphism form GX.exists_homeomorph_conj_add_one assumes h onto, the general form GX.exists_strictMono_conj_add_one gives phi continuous and strictly increasing without it"},
+        {"paper": "(2) a < b, g . proj a = proj b, no fixed point of g outside proj '' [a, b]", "here": "carried", "note": "as a lift f of g with f a = b (which implies the end map); shown equivalent to f > id"},
+        {"paper": "(3) zeta > 0, z0 > 0, tanh(zeta/4) < lambda z0", "here": "carried", "note": "shown necessary and sufficient (forall_lt_self_iff, exists_conj_translation_iff)"}
+      ],
+      "sorries": [],
+      "findings": [
+        "Not about the printed text: the roadmap block of T-bbs-pospos-conjugacy (part (1)) says that a continuous strictly increasing h with t < h t is a homeomorphism of R, surjective by IVT and unboundedness, and that its backward orbit tends to minus infinity. The hypotheses do not give surjectivity: h = exp satisfies them, 0 is not in its range, the point 0 has no backward orbit, and no homeomorphism phi of R satisfies phi(exp t) = phi t + 1 (GX.conjTranslation_exp_instance). The conjugacy itself survives without surjectivity, by a continuous strictly increasing phi that is not onto (GX.exists_strictMono_conj_add_one); every backward orbit that exists tends to minus infinity (GX.tendsto_atBot_of_backward_orbit). For the lifts the target is about, surjectivity holds (IsSLLift.bijective), so (2) and (3) are unaffected.",
+        "Not about the printed text: the roadmap's survival instance says 'no lift of R 1 1 (-1) is fixed-point free'. That overstates: the lift h with h (ptLift e) = ptLift 1 has a fixed point, but the other lift h + 1 satisfies t < h t + 1 for every t and is conjugate to the translation by an increasing homeomorphism (GX.Pospos.posposConjugacy_survival_instance, via GX.IsSLLift.lt_add_one_of_apply_eq). The statement proved is about the lift normalised by h a = b, which is the one N58 § 2 uses (G~ U0 = U1).",
+        "Sharpness: for the normalised lift h of R zeta z0 lambda (h (ptLift (e^zeta z0)) = ptLift z0), the existence of any map phi with phi o h = phi + 1, the existence of an increasing homeomorphism doing so, and t < h t for all t are each equivalent to tanh(zeta/4) < lambda z0 (GX.Pospos.exists_conj_translation_iff, GX.Pospos.forall_lt_self_iff). The lift form (2) is an iff for any g in SL(2,R) and any a < b, with no condition b - a < 1 (GX.IsSLLift.forall_lt_self_iff_arc)."
+      ],
+      "questions": [
+        "Which sign of lambda is the printed 'negative way' (l.2168) is not decided here: every statement is in the parameter lambda, both signs covered (the author's)."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.Pospos.posposConjugacy_one_instance: zeta = z0 = lambda = 1, the lift h of R 1 1 1 with h (ptLift (exp 1)) = ptLift 1, t < h t for all t, and an increasing homeomorphism phi of R with phi (h t) = phi t + 1.",
+    "GX.Pospos.posposConjugacy_survival_instance: zeta = z0 = 1, lambda = -1: the normalised lift exists, has a fixed point and no phi with phi o h = phi + 1; the lift h + 1 is above the identity and conjugate to the translation.",
+    "GX.conjTranslation_exp_instance: h = Real.exp meets the hypotheses of the general form (continuous, strictly increasing, t < exp t), has a continuous strictly increasing conjugacy, and none by a homeomorphism."
+  ],
+  "extra_decls": [
+    "GX.apply_ne_of_conj_add_one",
+    "GX.surjective_of_conj_add_one",
+    "GX.forall_lt_self_of_ne",
+    "GX.IsSLLift.apply_add_intCast",
+    "GX.Pospos.ptLift_exp_mul_lt"
+  ],
+  "kb_proposals": [
+    "A continuous strictly increasing h : R -> R with t < h t is conjugate to t -> t + 1 by a continuous strictly increasing phi (GX.exists_strictMono_conj_add_one), by an increasing homeomorphism when h is onto (GX.exists_homeomorph_conj_add_one, a wrapper of the strict GX.exists_reparam_conj_add_one of QuotientCircle); h need not be onto (exp, GX.conjTranslation_exp_instance).",
+    "To pass from a non-surjective h above the identity to a homeomorphism, replace h on (-inf, 0] by t -> t + h 0: h' t = h (max t 0) + min t 0 is continuous, strictly increasing, onto and equal to h on [0, inf); then phi t = phi'(h^[k] t) - k for any k with h^[k] t >= 0.",
+    "For a lift f of g in SL(2,R) with f a = b, a < b: (forall t, t < f t) iff g fixes no point outside proj '' [a, b] (GX.IsSLLift.forall_lt_self_iff_arc); a lift with a fixed point has t < f t + 1 everywhere (GX.IsSLLift.lt_add_one_of_apply_eq), so another lift is always fixed-point free.",
+    "The normalised lift of the pospos return map is GX.Pospos.exists_isSLLift_R_end; its conjugacy to the translation in the destruction regime is GX.Pospos.exists_conj_translation (with phi t0 = 0 at a chosen t0)."
+  ],
+  "notes": "One file, 0 sorry, standard axioms; passes lake env lean -DwarningAsError=true and lake build GXScaffold.BBS.PosposConjugacy; elaborated after import GX (no clash) and the scaffold root scaffold/GXScaffold.lean elaborates. Imports GX.BBS.PosposThreshold and GX.BBS.QuotientCircle (the roadmap named PosposThreshold only; QuotientCircle is imported to reuse the strict fundamental-domain conjugacy GX.exists_reparam_conj_add_one rather than re-derive it; it is strict, and scripts/causal_import_gate.py passes). One import line added to scaffold/GXScaffold.lean. Graduates as GX/BBS/PosposConjugacy.lean. No label marked."
+}

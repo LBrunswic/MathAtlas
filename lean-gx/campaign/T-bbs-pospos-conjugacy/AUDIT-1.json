@@ -1,0 +1,52 @@
+{
+  "target": "T-bbs-pospos-conjugacy",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked and reported partial, which is right: the file proves piece (ii) of N58 § 2, the real-line conjugacy, and not the surgered surface or its causality (SCOPE (a)). I read it against the roadmap block. (1) Forward orbits tend to +inf (tendsto_iterate_atTop_of_lt_self) and need only continuity and t < h t; that is weakened, and the checklist says so. Every backward orbit that exists tends to -inf (tendsto_atBot_of_backward_orbit). The conjugacy exists_strictMono_conj_add_one gives a continuous, StrictMono phi with phi (h t) = phi t + 1 and no surjectivity assumed, which is exactly the roadmap's conclusion. The construction is sound: h' = h(max t 0) + min t 0 is continuous, strictly increasing, onto, above id and equal to h on [0, inf); then phi = phi' o h^[K t] - K t, and the result does not depend on k (key). exists_homeomorph_conj_add_one adds the onto case, with phi t0 = 0. (2) The Lean takes as hypotheses a lift f of g with f a = b; f a = b implies g . proj a = proj b, as REPORT says. It proves the iff, t < f t for all t <-> no fixed point of g outside proj '' [a, b] (forall_lt_self_iff_arc), and the conjugacy by an increasing homeomorphism (exists_homeomorph_conj_of_arc). That is at least the roadmap's (2), except that the existence of the normalised lift is proved only for R (minor finding 1). (3) The pospos lift exists (exists_isSLLift_R_end). forall_lt_self_iff gives t < h t for all t <-> tanh(zeta/4) < l z0. exists_conj_translation gives the conjugacy, and exists_conj_translation_iff shows it is sharp. This is stronger than the roadmap. Every statement is in l, so the sign of the « negative way » is left undecided, as required. Instances: posposConjugacy_one_instance (zeta = z0 = l = 1) is genuine. It uses exists_isSLLift_R_end and the strict tanh_quarter_one_lt_one, and gives the lift, h > id, and an increasing homeomorphism phi with phi o h = phi + 1. posposConjugacy_survival_instance (l = -1) is also genuine. The normalised lift exists, has a fixed point (via the strict exists_fixed_notMem_E and E_eq_proj_image), and admits no phi at all. IsSLLift (continuous plus proj_apply, RP1Circles l.485) is a real structure, inhabited by exists_isSLLift."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/PosposConjugacy.lean: rc 0, no output. The file sets no linter option.",
+    "lake_build": "taskset -c 0-11 lake build GXScaffold.BBS.PosposConjugacy: Build completed successfully (8633 jobs). No other lake build was running beforehand.",
+    "sorry": "grep finds one occurrence of the word sorry, in the docstring (« 0 `sorry` », l.12), and no sorry term.",
+    "axioms": "#print axioms on all 21 declarations (the 16 the REPORT names and the 5 extra_decls): each gives [propext, Classical.choice, Quot.sound]. The probe was written under the campaign directory and deleted afterwards.",
+    "imports": "Imports GX.BBS.PosposThreshold and GX.BBS.QuotientCircle, both strict and both in GX.lean (l.91 for QuotientCircle). QuotientCircle imports GX.BBS.IPm and GX.Singular.Quotient, with no Causal.*. scripts/causal_import_gate.py: ok (DEC-33). The extra import is disclosed (SCOPE (d), REPORT notes) and serves a purpose: it reuses the strict GX.exists_reparam_conj_add_one. It is fine.",
+    "name_clash": "A probe importing GX, GXScaffold.BBS.PosposConjugacy and every other scaffold-root module except the two concurrent closers' modules elaborates with rc 0. A grep of the new names in GX/ and in scaffold HS*.lean finds no definition elsewhere.",
+    "scope": "git status --short. This target's paths are the new PosposConjugacy.lean, the campaign directory (REPORT.json only) and one import line in scaffold/GXScaffold.lean (the diff also has the concurrent HSLabelCausal line). The other dirty paths (papers/*/certificate restatements, roadmap.toml, HS*.lean, the other campaign directories) predate this audit and belong to other loops or closers.",
+    "not_names": "No declaration in the file starts with not_. The exp counterexample is named conjTranslation_exp_instance.",
+    "wording": "Neither REPORT.json nor the Lean file contains « false », « wrong » or « incorrect ». Both findings open with « Not about the printed text » and use the words « not derivable » and « overstates ».",
+    "docstring_contract": "The hypothesis checklist and the SCOPE section are present and true. « weakened » is used correctly: the Lean assumes less for the orbit statements. SCOPE (c) says nothing printed is asserted or refuted, which is true."
+  },
+  "closer_findings_assessed": [
+    {
+      "finding": "h = exp: the roadmap's « h is a homeomorphism of R, surjective by IVT and unboundedness » is not derivable",
+      "sound": true,
+      "notes": "exp is continuous, StrictMono and satisfies t < exp t (from add_one_le_exp). It is not onto (0 is missing from its range), and the point 0 has no backward orbit. Any phi : R ≃ₜ R with phi o exp = phi + 1 would make exp onto (surjective_of_conj_add_one), so no such homeomorphism exists. All of this is proved in GX.conjTranslation_exp_instance. The roadmap's step fails because 'unbounded' holds above and not below. The finding targets the planner's sketch and not the printed text; the name and the wording are neutral."
+    },
+    {
+      "finding": "survival: only the normalised lift has a fixed point; the lift h + 1 is fixed-point free",
+      "sound": true,
+      "notes": "IsSLLift.lt_add_one_of_apply_eq is correct. If f y = y, then f t >= f(y + floor(t - y)) = y + floor(t - y) > t - 1, using the integer equivariance of a lift (apply_add_intCast). So h + 1 > id, and h + 1 is a lift of the same g (IsSLLift.add_int, RP1Circles). The roadmap's « no lift of R 1 1 (-1) is fixed-point free » therefore overstates. The roadmap's no-phi conclusion holds for the normalised lift h a = b, which is the one N58 § 2 uses."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/PosposConjugacy.lean:293-351",
+      "what": "Roadmap (2) takes g with g . proj a = proj b and speaks of « the lift h of g with h a = b ». The generic lemmas take such a lift as a hypothesis (IsSLLift g f, f a = b). Its existence from the end map is proved only for the pospos map (Pospos.exists_isSLLift_R_end), not for a general g. The fact is three lines long and the REPORT discloses the reformulation, but the generic (2) does not state it.",
+      "fix": "Optionally add IsSLLift.exists_of_smul_proj: g . proj a = proj b -> ∃ f, IsSLLift g f ∧ f a = b. Its proof is the one in exists_isSLLift_R_end."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/PosposConjugacy.lean:439-444",
+      "what": "posposConjugacy_survival_instance concludes about fun t => h t + 1 but does not state that this map is itself an IsSLLift of R 1 1 (-1). That is the fact behind the survival correction (« the other lift »). It holds by IsSLLift.add_int, but the instance does not record it.",
+      "fix": "Optionally add IsSLLift (R 1 1 (-1)) (fun t => h t + 1) to the conclusion (hh.add_int 1, after rewriting the cast)."
+    }
+  ]
+}
