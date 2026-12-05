@@ -750,3 +750,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0745](entries/0745-a-separable-non-empty-metric-space-carri.md) | pattern | A separable non-empty metric space carries an s-finite measure positive on every non-empty |
 | [0746](entries/0746-lean-causal-s-staticcausality-stronglyca.md) | pattern | lean-causal's staticCausality.stronglyCausalOpen (Causal/Model/StaticCauchy.lean) is the c |
 | [0747](entries/0747-exists-staticchartiso-hides-the-model-s.md) | pattern | exists_staticChartIso hides the model's separability; a closer who needs a measure on the  |
+| [0748](entries/0748-geroch-s-i-ii-at-a-t2-second-countable-p.md) | pattern | Geroch's (i)=>(ii) at a T2, second countable particle structure at kappa = -1 with lean-ca |
+| [0749](entries/0749-j-pm-p-p-at-every-point-of-a-t2-particle.md) | pattern | J^pm(p) /= {p} at every point of a T2 particle structure for every Causality of record is  |
+| [0750](entries/0750-gx-e0spear-iscauchysurface-level-is-stat.md) | pattern | GX.E0Spear.isCauchySurface_level is stated for X  |
+| [0751](entries/0751-a-regular-point-needs-no-rotation-onto-t.md) | pattern | A regular point needs no rotation onto the pole |
+| [0752](entries/0752-the-record-clauses-of-a-static-slice-cur.md) | pattern | The record clauses of a static slice (curve to staticLe, acausal, edgeless, C¹ space-like  |
+| [0753](entries/0753-model-free-candidates-for-lean-causal.md) | pattern | Model-free candidates for lean-causal |

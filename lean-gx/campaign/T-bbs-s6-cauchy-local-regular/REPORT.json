@@ -1,0 +1,61 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-cauchy-local-regular",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/CauchyLocalRegular.lean",
+    "scaffold/GXScaffold.lean (one import line added)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.exists_particleCauchyLocal_regular",
+    "GX.exists_particleCauchyLocal_all",
+    "GX.IsCauchyNbhd",
+    "GX.hasBasis_cauchyLocal",
+    "GX.SingularChartStructure.exists_regularStaticChart",
+    "GX.chartDiamond",
+    "GX.chartSlice",
+    "GX.chartDiamond_causal",
+    "GX.chartDiamond_connectedSpace",
+    "GX.chartDiamond_t2Space_secondCountable",
+    "GX.chartPreimage_staticLe_of_isCurve",
+    "GX.isClosed_chartSlice",
+    "GX.chartPreimage_isAcausal_slice",
+    "GX.chartPreimage_isEdgeless_slice",
+    "GX.chartPreimage_isSpacelikeC1_slice",
+    "GX.chartDiamond_isCauchySurfaceFor",
+    "GX.chartDiamond_cauchyExtensionTargets",
+    "GX.exists_particleCauchyLocal_regular_instance",
+    "GX.adsCover_cauchyLocal_instance"
+  ],
+  "status": "closed (research target, no ledger label; N43 § 4's regular-point claim proved as stated, with no hypothesis beyond A.IsParticleStructure at κ = −1)",
+  "statement": "exists_particleCauchyLocal_regular: for A a particle structure at κ = −1 on M : Type (no T2 or countability hypothesis), x ∉ A.sing, N ∈ 𝓝 x: an open M' ⊆ N containing x, connected, with (A.restrictOpens M').sing = ∅, and T ⊆ M' through x such that for every Causality C' with C'.toPrecausality = A.precausality, (M', B, D) ∈ cauchyExtensionTargets and B.IsCauchySurfaceFor D T (B = A.restrictOpens M', D = (C'.restrict M').toSubtype). exists_particleCauchyLocal_all joins it to the strict singular case (x singular for B iff for A); hasBasis_cauchyLocal: (𝓝 x).HasBasis (IsCauchyNbhd A x) id at every point, the local global hyperbolicity of record of N43 § 4.",
+  "instances": [
+    "GX.exists_particleCauchyLocal_regular_instance: the elliptic circle of cone angle π (exists_isMassiveParticleStructure, singular set non-empty), a regular point x (IsParticleStructure.exists_notMem_sing), the Causality of record adsParticleCausality: M', T through x, B.sing = ∅, Cauchy class, Cauchy surface of record.",
+    "GX.adsCover_cauchyLocal_instance: ũAdS₃ (adsCoverStructure_isParticleStructure) at AdSCover.mk 0 0, the HasBasis form.",
+    "New hypotheses of the general § 2 lemmas (any chart e into a static ℝ × X): hiso, hreg with an offset t₀, IsCompact (closedBall a r), D_r(a) ⊆ e.target, SecondCountableTopology X; all supplied by SingularChartStructure.exists_regularStaticChart and exists_staticDiamond_subset (X = AdSHemi 2) inside exists_particleCauchyLocal_regular, so its instance above is an instance of every one."
+  ],
+  "hypotheses": [
+    {"paper": "N43 § 4: hreg with Γ = ψ", "here": "carried with a time offset", "note": "the chart is (ψ ≫ adsStaticHomeo) ≫ staticShift (−θ(ψ x)), so (ψ z).angle = (e z).1 + θ(ψ x); the C¹ clause reads the slice θ = t₀ (adsCoverStructure_isSpacelikeC1_adsSlice t₀). No hypothesis added to the statement."},
+    {"paper": "N43 § 4: the diamond StaticGraph.staticDiamond a t₀ r about an arbitrary centre", "here": "staticDiamond a 0 r after the time translation", "note": "a arbitrary in AdSHemi 2; the time centre is moved to 0 by staticShift (strict, GX/Lorentz/ConeSliceRegular.lean), a causal automorphism, so StaticParticleDomain's symmetric-domain Cauchy lemma applies verbatim."},
+    {"paper": "N43 § 4: any metric geodesic X with compact small closed balls about a", "here": "verbatim (IsCompact (closedBall a r)); SecondCountableTopology X only for the class's T2/second-countable clause", "note": "AdSHemi 2 is separable (AdSHemi.separableSpace), hence second countable."}
+  ],
+  "findings": [],
+  "questions": [],
+  "extra_decls": [
+    "GX.staticDiamond_zero_eq_staticDomain",
+    "GX.zero_mem_staticDiamond",
+    "GX.staticDiamond_subset_ball",
+    "GX.isCompact_superlevel_diamondBound",
+    "GX.exists_staticDiamond_subset",
+    "GX.isPreconnected_staticDiamond"
+  ],
+  "kb_proposals": [
+    "A regular point needs no rotation onto the pole: compose the static chart ψ ≫ adsStaticHomeo with GX.staticShift (−θ(ψ x)) (a causal automorphism, isCausalIso_staticShift, through ChartIso.trans_isCausalIso) to put the point at t = 0, then use the symmetric diamond staticDiamond a 0 r about any a; hreg then holds with Γ = ψ and a constant time offset.",
+    "The record clauses of a static slice (curve to staticLe, acausal, edgeless, C¹ space-like with any offset t₀) hold for the preimage of any open W of the target of any static chart into ℝ × X (GX.chartPreimage_* in GXScaffold/Lorentz/CauchyLocalRegular.lean); StaticParticleCauchy § 2 is their instance at X = SphHemiCone α, W = sphDiamond α c, t₀ = 0, and could be re-derived from them.",
+    "Model-free candidates for lean-causal: GX.isPreconnected_staticDiamond, GX.exists_staticDiamond_subset, GX.isCompact_superlevel_diamondBound and GX.chartDiamond_causal / chartDiamond_t2Space_secondCountable (a ChartIso onto staticCausality X restricted to the preimage of a small diamond is causal, GH, Tarentin, push-up, with the slice t = 0 a Cauchy surface; the preimage inherits T2 and second countability from X)."
+  ],
+  "notes": "0 sorry, standard axioms only. Typechecks with -DwarningAsError=true, sets no linter option; elaborates after `import GX` in place of its two imports, and the whole scaffold root `lake env lean scaffold/GXScaffold.lean` is clean after `lake build GXScaffold.Lorentz.CauchyLocalRegular` (no GX or mathlib module rebuilt). Imports strict GX modules only (GX.Lorentz.ParticleCauchyLocal, GX.Lorentz.ParticleGHLocal); scripts/causal_import_gate.py ok. Name clashes: none (grep of GX/ and scaffold/, plus the `import GX` elaboration). Graduation target per the roadmap block: beside the singular case in GX/Lorentz/ParticleCauchyLocal.lean, or as its own strict module GX/Lorentz/CauchyLocalRegular.lean (it imports ParticleCauchyLocal, so moving it into that file would need its § 4 placed after exists_particleCauchyLocal). The strict StaticParticleDomain §§ 3–4 / StaticParticleCauchy § 2 are left unchanged; § 2 here generalises them rather than editing them."
+}
