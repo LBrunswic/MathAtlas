@@ -777,3 +777,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0772](entries/0772-a-chart-e-of-adscoverstructure-s-atlas-i.md) | pattern | A chart e' of adsCoverStructure's atlas is read through maximalAtlas_adsCover after a chan |
 | [0773](entries/0773-on-hypplanecone-2-a-sector-chart-equals.md) | pattern | On HypPlaneCone (2π) a sector chart equals hypPlaneEmb off the apex (GX.hypSectorChart_two |
 | [0774](entries/0774-for-product-charts-refl-prod-e-an-eventu.md) | pattern | For product charts (refl ℝ).prod e, an eventual identity on S lifts to ℝ × S by (continuou |
+| [0775](entries/0775-the-cone-lines-of-m-s-are-particle-lines.md) | pattern | The cone lines of M(S) are particle lines |
+| [0776](entries/0776-to-read-a-point-of-e-l-far-from-the-vert.md) | pattern | To read a point of e(𝔢(L)) far from the vertex in the line static chart, compose with GX.s |
+| [0777](entries/0777-to-check-an-isiso-into-e-l-at-a-regular.md) | pattern | To check an IsIso into e(𝔢(L)) at a regular point, compose with regChart about the point's |
+| [0778](entries/0778-issingularadsspacetime-s-of-m-s-holds-if.md) | pattern | IsSingularAdSSpacetime (ℝ × S) of M(S) holds iff T2Space S (GX.HypConeStructure.isSingular |
+| [0779](entries/0779-the-cone-angle-of-a-cone-point-of-a-hypc.md) | pattern | The cone angle of a cone point of a HypConeStructure is unique (GX.HypConeStructure.coneAn |

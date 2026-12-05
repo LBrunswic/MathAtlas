@@ -1,0 +1,101 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-fuchsian-particle",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/FuchsianParticle.lean"
+ ],
+ "imports_added": [
+  "scaffold/GXScaffold.lean: import GXScaffold.Lorentz.FuchsianParticle"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.fuchsRad_eq_zero_iff",
+  "GX.fuchsRad_pos",
+  "GX.fuchsSpace_eq_apex_iff",
+  "GX.dirOf_fuchsSpace",
+  "GX.sectorMap_fuchsSpace",
+  "GX.GammaLinkCircle.DevData.PushAngle.fuchsLineChart",
+  "GX.GammaLinkCircle.DevData.PushAngle.fuchsLineChart_apply",
+  "GX.GammaLinkCircle.DevData.PushAngle.mem_fuchsLineChart_source",
+  "GX.GammaLinkCircle.DevData.PushAngle.lineStaticChart_fuchsLineChart",
+  "GX.GammaLinkCircle.DevData.PushAngle.apex_mem_fuchsLineChart_source",
+  "GX.GammaLinkCircle.DevData.PushAngle.fuchsLineChart_mem_sing_iff",
+  "GX.GammaLinkCircle.DevData.PushAngle.adsCover_regChart_fuchsLineChart",
+  "GX.GammaLinkCircle.DevData.PushAngle.isIso_fuchsLineChart",
+  "GX.hypSnSheetPt_mem",
+  "GX.hypSnSheetChart",
+  "GX.hypSn_exists_chart",
+  "GX.realProdPlaneHomeo",
+  "GX.HypConeStructure.exists_isIso_line",
+  "GX.HypConeStructure.exists_isSingLinePointVia",
+  "GX.HypConeStructure.fuchsK_hasTimelikeLines",
+  "GX.HypConeStructure.fuchsK_isParticleStructure",
+  "GX.HypConeStructure.fuchsK_coneAngle",
+  "GX.HypConeStructure.coneAngle_unique",
+  "GX.HypConeStructure.fuchsK_isMassiveParticleStructure_iff",
+  "GX.HypConeStructure.isSingularAdSSpacetime_fuchsK",
+  "GX.HypConeStructure.isSingularAdSSpacetime_fuchsK_iff",
+  "GX.fuchsK_selfConeStructure_particle",
+  "GX.exists_isIso_fuchsLineChart",
+  "GX.fuchsK_hypSn_particle"
+ ],
+ "status": "closed",
+ "statement_vs_target": [
+  "Phi := fuchsChart theta >> T_{-tau0} >> (lineStaticChart)^-1, tau0 = arctan (sinh s0), T = GX.staticShift (existing, GX/Lorentz/ConeSliceRegular.lean): GX.GammaLinkCircle.DevData.PushAngle.fuchsLineChart, with theta = C.coneAngle; (s0, apex) in its source for every eps > 0 (apex_mem_fuchsLineChart_source), sent to the singular line (fuchsLineChart_mem_sing_iff).",
+  "IsIso onto e(e(L)): isIso_fuchsLineChart, by regChart / isIso_regChart, the commutation sphSector o Psi_s = Psi_s o hypSector (GX.sectorMap_fuchsSpace, through GX.dirOf_fuchsSpace), adsRotLift / kRotElt (adsCover_regChart_fuchsLineChart: pi(R(Phi(s,x))) = kRot(-tau0) F(s, x(sectorMap x))), and the change of hyperbolic sector charts in G_n.",
+  "HasTimelikeLines and IsParticleStructure of fuchsKStructure Sigma for every HypConeStructure Sigma (fuchsK_hasTimelikeLines, fuchsK_isParticleStructure via isParticleStructure_iff_hasTimelikeLines); each line of the cone angle of its point: fuchsK_coneAngle (via coneAngle_eq_of_timelike), every vertex reading of (s, p) is time-like of cone angle alpha for any cone chart of angle alpha at p.",
+  "IsSingularAdSSpacetime: isSingularAdSSpacetime_fuchsK under [T2Space S], and isSingularAdSSpacetime_fuchsK_iff (iff T2Space S): the 3-manifold charts are a sheet chart of S_n (GX.hypSnSheetChart) times R at regular points and a chart of e(e(L)) after Phi at cone points; the local models are Delta.liftedSusp with Delta.isLiftedSingularHSSurface.",
+  "Beyond the target: coneAngle_unique (two cone charts at p have the same angle) and fuchsK_isMassiveParticleStructure_iff (massive iff every cone angle < 2 pi)."
+ ],
+ "instances": [
+  "isIso_fuchsLineChart's hypotheses (A : Delta.PushAngle, h : IsQuotientMap (A.lineCylMap eps), hT, [Fact (0 < C.coneAngle)]): GX.exists_isIso_fuchsLineChart theta h_theta s0, for every theta > 0 and every s0, from exists_elliptic_coneAngle minkQ_pole_neg, nonempty_devData, nonempty_pushAngle, exists_lineStatic_radius.",
+  "The HypConeStructure argument A of section 4: HypPlaneCone.selfConeStructure theta for every theta > 0 (GX.fuchsK_selfConeStructure_particle: singular set univ x {apex}, all clauses, cone angle theta, massive iff theta < 2 pi), and hypSnConeStructure (GX.fuchsK_hypSn_particle).",
+  "[T2Space S] of isSingularAdSSpacetime_fuchsK: HypPlaneCone theta and HypSn (metric / subtype), used in both instances; it is necessary by isSingularAdSSpacetime_fuchsK_iff."
+ ],
+ "hypotheses": [
+  {
+   "paper": "S a hyperbolic surface with one cone point p of angle theta (l.2791)",
+   "here": "weakened",
+   "note": "any HypConeStructure S (DEC-288 (a) and further: any cone points, any angles, no metric, no completeness)"
+  },
+  {
+   "paper": "S a surface (Hausdorff)",
+   "here": "carried",
+   "note": "[T2Space S] only for IsSingularAdSSpacetime (the 3-manifold clause), and necessary (isSingularAdSSpacetime_fuchsK_iff); the particle and cone-angle clauses need nothing"
+  },
+  {
+   "paper": "t in (-pi/2, pi/2)",
+   "here": "carried",
+   "note": "time s in R, t = arctan (sinh s) (DEC-288 (b))"
+  }
+ ],
+ "findings": [
+  "None about the paper's statement. In the proof, not the statement: the printed map « a diffeomorphism of $P\\times(-\\pi/2,\\pi/2)$ with an open domain of $\\mathcal P_\\theta$ » (colI_v1.tex l.2833–2837) is proved here only locally, about each (s0, apex), through the window Susp.ball eps of the line static chart and a time translation; the local statement (l.2829–2830, « Since the statement is local ») needs no more."
+ ],
+ "questions": [
+  "« AdS spacetime » (l.2804) needs a Hausdorff S: the hub's HypConeStructure (the definition of record, N45 § 1) carries no separation axiom, and IsSingularAdSSpacetime (ℝ × S) (fuchsK Σ) holds iff T2Space S. Reading taken: « surface » (l.2791) includes Hausdorff, so [T2Space S] is carried as the paper's hypothesis; whether HypConeStructure should include T2Space is a definitional choice left to the loop.",
+  "« The corresponding cone angle is θ » is read as: every vertex reading of every point (s, p) is time-like with C.coneAngle = θ, θ the angle of any cone chart at p (fuchsK_coneAngle); the cone angle of a cone point of S is shown well defined (coneAngle_unique) through the 3-dimensional invariant."
+ ],
+ "extra_decls": [
+  "GX.hypSnSheetChart",
+  "GX.hypSn_exists_chart",
+  "GX.realProdPlaneHomeo",
+  "GX.HypConeStructure.coneAngle_unique",
+  "GX.HypConeStructure.fuchsK_isMassiveParticleStructure_iff"
+ ],
+ "kb_proposals": [
+  "The cone lines of M(S) are particle lines: GX.HypConeStructure.fuchsK_isParticleStructure and fuchsK_hasTimelikeLines for every HypConeStructure, each of the cone angle of its point (fuchsK_coneAngle), through the model chart GX.GammaLinkCircle.DevData.PushAngle.fuchsLineChart = fuchsChart ≫ staticShift (−arctan sinh s₀) ≫ (lineStaticChart)⁻¹ (isIso_fuchsLineChart).",
+  "To read a point of e(𝔢(L)) far from the vertex in the line static chart, compose with GX.staticShift (GX/Lorentz/ConeSliceRegular.lean, a Homeomorph of ℝ × X for a metric X) via toOpenPartialHomeomorph; the window of lineStaticChart is only a neighbourhood of (0, apex).",
+  "To check an IsIso into e(𝔢(L)) at a regular point, compose with regChart about the point's direction, use isIso_regChart's second clause against chartAt (kModel (-1) 2) of the image (in the maximal atlas, hence in gxPullbackAtlas adsCover by maximalAtlas_adsCover), and compute adsCover ∘ regChart explicitly: regChart z is adsStaticHomeo.symm (t, sphHemiConeTwoPiIso (sectorMap …)) by rfl.",
+  "IsSingularAdSSpacetime (ℝ × S) of M(S) holds iff T2Space S (GX.HypConeStructure.isSingularAdSSpacetime_fuchsK_iff); the regular 3-manifold charts use GX.hypSnSheetChart (a sheet of S_n over ℝ²) and GX.realProdPlaneHomeo (ℝ × ℝ² ≃ₜ ℝ³).",
+  "The cone angle of a cone point of a HypConeStructure is unique (GX.HypConeStructure.coneAngle_unique), proved through the 3-dimensional invariant coneAngle_eq_of_timelike, not in dimension 2."
+ ],
+ "notes": "Single new file, sorry-free, passes lake env lean -DwarningAsError=true, sets no linter option; imports the strict GX.Lorentz.FuchsianStructure and GX.BBS.EllipticAngle only (causal_import_gate ok). Elaborated after `import GX` (no name clash) and the scaffold root scaffold/GXScaffold.lean elaborates. lake build GXScaffold.Lorentz.FuchsianParticle rebuilt only this module. Ready to graduate to GX/Lorentz/FuchsianParticle.lean."
+}
