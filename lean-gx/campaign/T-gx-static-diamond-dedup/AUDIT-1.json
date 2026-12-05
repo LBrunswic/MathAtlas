@@ -1,0 +1,42 @@
+{
+  "target": "T-gx-static-diamond-dedup",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "statements": [
+    {"decl": "GX.SingularChartStructure.exists_particleStaticChart", "change": "clause (vii) hreg appended as the last conjunct; hypotheses unchanged", "strengthening": true, "notes": "#check: (i)-(vi) verbatim, then ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph M (AdSCover 2), A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧ ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1, identical to the removed _reg form. Curated in papers/bbs/certificate/curation.toml:314; name kept. Callers (ClosureEdgeless, ParticleStaticCurves instance, ParticleCauchyLocal) build."},
+    {"decl": "GX.diamondDomain_isGHParticle", "change": "section variables [T2Space N] [SecondCountableTopology N] dropped; conclusion unchanged", "strengthening": true, "notes": "#check shows only {N : Type} [TopologicalSpace N] {A} {α} [Fact (0 < α)] {e} and the explicit hypotheses of HEAD."},
+    {"decl": "GX.diamondDomain_lines_instance", "change": "same two instance hypotheses dropped; conclusion unchanged", "strengthening": true, "notes": ""},
+    {"decl": "GX.diamondDomain_cauchyExtensionTargets", "change": "same two instance hypotheses dropped (the only StaticParticleCauchy § 2 theorem after the removed variable line); conclusion unchanged", "strengthening": true, "notes": ""},
+    {"decl": "GX.SingularChartStructure.exists_staticChartIso", "change": "statement identical; proof now derived from exists_separableStaticChartIso", "strengthening": true, "notes": "positional callers in ParticleCausalLocal and ParticleLocalSC untouched and build"},
+    {"decl": "GX.sphDiamond", "change": "definiens now StaticGraph.staticDiamond SphHemiCone.apex 0 c; type unchanged", "strengthening": true, "notes": "mem_sphDiamond keeps its statement (|p.1| < c - p.2.rad); sphDiamond_eq_staticDomain is a proved equality with standard axioms, stating sphDiamond α c = staticDomain (c - dist apex ·) (c - dist apex ·); sound."},
+    {"decl": "GX.diamondDomain_causal", "change": "statement unchanged (docstring only)", "strengthening": true, "notes": ""}
+  ],
+  "removed": {
+    "checked": ["GX.SphHemiCone.lipschitzWith_sub_rad", "GX.SingularChartStructure.exists_particleStaticChart_reg", "GX.SphHemiCone.sigmaCompactSpace", "GX.SphHemiCone.separableSpace"],
+    "uses_in_GX_scaffold_curation": "none (the only hit is the historical mention in ParticleCauchyLocal.lean:54, SCOPE (b), which says the name no longer exists)"
+  },
+  "moved": {
+    "checked": ["GX.SingularChartStructure.exists_separableStaticChartIso (ParticleMeasures -> ParticleGHLocal)", "GX.AdSHemi.separableSpace (ParticleMeasures -> ParticleGHLocal)", "GX.SphHemiCone.instSigmaCompactSpace (ParticleCauchyLocal -> SphericalCone)", "GX.diamondDomain_t2Space_secondCountable (ParticleCauchyLocal -> StaticParticleDomain)"],
+    "notes": "#check of each matches the HEAD source text (binders and order included). One definition each in GX/ and scaffold/: no duplicates and no second SigmaCompactSpace/SeparableSpace instance on SphHemiCone or AdSHemi left behind."
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "pgrep empty before building. `taskset -c 0-11 lake build GX`: Build completed successfully (8996 jobs). `lake build GXScaffold` also succeeds (8826 jobs). `lake env lean -DwarningAsError=true` on the 7 edited files and StaticGraph: no output. The `sorry` tokens in the 7 files are docstring text only ('0 `sorry`'); scripts/sorry_count.py strict 0. scripts/causal_import_gate.py: ok (DEC-33). #print axioms on exists_particleStaticChart, diamondDomain_isGHParticle, diamondDomain_lines_instance, diamondDomain_cauchyExtensionTargets, diamondDomain_t2Space_secondCountable, exists_separableStaticChartIso, exists_staticChartIso, AdSHemi.separableSpace, SphHemiCone.instSigmaCompactSpace, mem_sphDiamond, sphDiamond_eq_staticDomain, diamondDomain_causal and the downstream exists_particleCauchyLocal(_instance), exists_staticParticleDomain_instance, exists_staticParticleCauchy_instance, exists_particleStaticCurves_instance, exists_particleMeasures_instance: [propext, Classical.choice, Quot.sound]. SeparableSpace and SecondCountableTopology (SphHemiCone α) are found by inferInstance. The probe was written under the campaign directory and deleted."
+  },
+  "scope": "Inside lean-gx, git status shows only the 7 edited strict files and the campaign directory; StaticGraph.lean is unchanged. The other dirty paths in the hub (papers/*/certificate/restatements.toml and RESTATED.md, dated 2026-11-25, the CHECK files, and roadmap.toml's ready->active for this target) belong to the restate loop and the master, not to this closer.",
+  "outside_text_naming_removed_decls": [
+    "lean-gx/kb/entries/0744-the-chart-of-exists-particlestaticchart.md:7 (exists_particleStaticChart_reg; the entry is now superseded, as REPORT.json kb_proposals says)",
+    "papers/bbs/NOTES-3+1.md:7447, 7677, 7681, 7736 (lipschitzWith_sub_rad; the notes already describe it as replaced)",
+    "roadmap/roadmap.toml:7805 and 7820 (evidence strings of T-bbs-s6-particle-cauchy-local and this target)",
+    "roadmap/JOURNAL.md, reports/atlas/atlas.html (history, generated)",
+    "earlier campaign REPORT/AUDIT files (historical, not to be edited)",
+    "No papers/*/certificate/curation.toml and no papers/*/ledger file names a removed declaration."
+  ],
+  "findings": [
+    {"severity": "minor", "where": "lean-gx/GX/Lorentz/ParticleCauchyLocal.lean:52", "what": "SCOPE (a) still says '§ 2 keeps `M : Type*`'. Before the edit § 2 was exists_particleStaticChart_reg (M : Type*). That section is gone and § 2 is now the instance, so the sentence names a section that no longer exists.", "fix": "Drop the clause, or say that exists_particleStaticChart (ParticleStaticCurves) keeps `M : Type*`."},
+    {"severity": "minor", "where": "lean-gx/GX/Lorentz/ParticleStaticCurves.lean:82-83", "what": "SCOPE (b) says the statement 'exposes its clauses (i)–(vi)', but it now exposes (i)–(vii). The Main declarations list and the checklist were updated; this sentence was not.", "fix": "Read '(i)–(vii)'."}
+  ]
+}

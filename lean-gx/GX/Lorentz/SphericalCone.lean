@@ -36,7 +36,9 @@ module (the triangle inequality for angles); lean-causal only through them (DEC-
 * **(iii)** `x ↦ π/2 − d(apex, x)` is 1-Lipschitz (`GX.SphHemiCone.lipschitzWith_timeBound`);
   closed balls about the apex of radius `< π/2` are compact
   (`GX.SphHemiCone.isCompact_closedBall_apex`), hence the superlevel sets `{π/2 − d(apex, ·) ≥ c}`,
-  `c > 0`, are complete (`GX.SphHemiCone.isComplete_superlevel_timeBound`).
+  `c > 0`, are complete (`GX.SphHemiCone.isComplete_superlevel_timeBound`), and `H_α` is
+  σ-compact (the instance `GX.SphHemiCone.instSigmaCompactSpace`), so separable and second
+  countable.
 * **(iv)** The slice `t = 0` is a Cauchy surface of `{|t| < π/2 − d(apex, x)}` for
   `Causal.staticCausality (SphHemiCone α)`
   (`GX.SphHemiCone.isCauchySurfaceOn_staticDomain_timeBound`, by
@@ -405,6 +407,21 @@ theorem isComplete_superlevel_timeBound [Fact (0 < α)] {c : ℝ} (hc : 0 < c) :
   simp only [mem_setOf_eq] at hx
   show rad x ≤ π / 2 - c
   linarith
+
+/-- **`H_α` is σ-compact** (`α > 0`): the closed balls about the apex of radius `π/2 − 1/(n+1)`
+are compact (`isCompact_closedBall_apex`) and exhaust it (`rad_lt`); hence, being metric, it is
+separable and second countable. -/
+instance instSigmaCompactSpace [Fact (0 < α)] : SigmaCompactSpace (SphHemiCone α) := by
+  refine ⟨⟨fun n : ℕ => closedBall (apex : SphHemiCone α) (π / 2 - 1 / ((n : ℝ) + 1)),
+    fun n => isCompact_closedBall_apex ?_, ?_⟩⟩
+  · have : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
+    linarith
+  · refine eq_univ_of_forall fun x => mem_iUnion.2 ?_
+    obtain ⟨n, hn⟩ := exists_nat_one_div_lt (sub_pos.2 (rad_lt x))
+    refine ⟨n, ?_⟩
+    rw [mem_closedBall, dist_comm]
+    show rad x ≤ _
+    linarith
 
 
 /-! ## 4. Geodesics -/

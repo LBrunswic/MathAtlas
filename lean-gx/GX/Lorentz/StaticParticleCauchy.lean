@@ -70,7 +70,10 @@ Imports strict GX modules only (lean-causal through them). **0 `sorry`**, standa
   left: `SingularChartStructure.IsIso.symm` is strict for every `(G, X)`.
 * **(c) `hreg` in § 2** is a hypothesis of the general form only; at the vertex of `e(𝔢(L))` it is
   proved (`exists_mem_regChart_source`, `isIso_regChart`, `regChart_apply`). At a singular point of
-  an arbitrary particle structure (`exists_particleStaticChart`) it is not supplied here.
+  an arbitrary particle structure it is clause (vii) of `exists_particleStaticChart`
+  (`GX/Lorentz/ParticleStaticCurves.lean`), consumed by `GX/Lorentz/ParticleCauchyLocal.lean`.
+* **(d) No Hausdorff or countability hypothesis on `N`** in § 2: the diamond domain is T2 and
+  second countable by `diamondDomain_t2Space_secondCountable` (`StaticParticleDomain`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at
 lean-gx's pin, through the strict imports.
@@ -290,8 +293,6 @@ theorem diamondDomain_isCauchySurfaceFor
     diamondDomain_isEdgeless_slice hC' (hiso C' hC') hD, hac.isLocallyAchronalFor,
     diamondDomain_isSpacelikeC1_slice hreg⟩, hac, hacc, hach, hS⟩
 
-variable [T2Space N] [SecondCountableTopology N]
-
 /-- **The diamond domain is a member of the Cauchy class with a singular point** (DEC-286):
 `(M_c, B, D) ∈ cauchyExtensionTargets` for every Causality `C'` of record, the slice `t = 0` a
 Cauchy surface of record, and `B.sing` non-empty. -/
@@ -358,8 +359,6 @@ theorem exists_staticParticleCauchy (A : Δ.PushAngle) :
               (diamondSlice e c) := by
   haveI := C.nonempty
   haveI := A.fact_coneAngle_pos
-  haveI := C.t2Space_suspSusp
-  haveI := Δ.secondCountableTopology_geroch_sing A.minkQ_pt_neg
   obtain ⟨ε₀, hε₀, hgood⟩ := A.exists_lineStatic_radius'
   obtain ⟨h, hT, -⟩ := hgood ε₀ le_rfl
   have hO : singLine L 0 ∈ (Susp.O : Set (Susp (BiSusp L))) := by

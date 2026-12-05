@@ -37,8 +37,11 @@ stated here verbatim, unfolded.
   diamond `{z | d(p₂, z₂) < ε − |z₁ − p₁|}`, causally convex by the triangle inequality) on which
   `≤_U` is closed in `U × U`.
 * § 3 **One static chart at every point** (κ = −1, `A` a particle structure):
-  `GX.SingularChartStructure.exists_staticChartIso` — every `x : M` lies in the source of an open
-  partial homeomorphism `e : M → ℝ × X`, `X` a locally compact metric geodesic space (`AdSHemi 2`
+  `GX.AdSHemi.separableSpace`; `GX.SingularChartStructure.exists_separableStaticChartIso` (the one
+  construction; T-gx-static-diamond-dedup moved it here from `GX.Lorentz.ParticleMeasures`) and
+  its corollary `GX.SingularChartStructure.exists_staticChartIso` — every `x : M` lies in the
+  source of an open partial homeomorphism `e : M → ℝ × X`, `X` a locally compact (and separable)
+  metric geodesic space (`AdSHemi 2`
   at a regular point, through `exists_isIso_adsCover` and `isCausalIso_adsStaticHomeo`;
   `SphHemiCone α` at a singular point, through `IsParticleStructure` and `vertexStaticChartIso`),
   which is a `Causal.ChartIso` from every Causality of record onto `staticCausality X`.
@@ -217,16 +220,24 @@ end Static
 
 /-! ## 3. One static chart at every point of a particle structure -/
 
+/-- **The hemisphere `AdSHemi d` is separable**: the image of `ℝ^d` under the continuous surjection
+`of`. (`SphHemiCone α` is separable by its σ-compactness instance,
+`GX.SphHemiCone.instSigmaCompactSpace`.) -/
+theorem AdSHemi.separableSpace (d : ℕ) : TopologicalSpace.SeparableSpace (AdSHemi d) :=
+  (Function.Surjective.denseRange (f := AdSHemi.of (d := d)) fun y => ⟨y.coord, rfl⟩).separableSpace
+    AdSHemi.continuous_of
+
 namespace SingularChartStructure
 
 variable {M : Type*} [TopologicalSpace M] {A : SingularKStructure (-1) M}
 
-/-- **A static chart at every point of a particle structure** (κ = −1): every `x` lies in the
-source of an open partial homeomorphism `e : M → ℝ × X`, `X` a locally compact metric geodesic
-space, which is a `Causal.ChartIso` from every Causality of record onto `staticCausality X`. -/
-theorem exists_staticChartIso (hA : A.IsParticleStructure) (x : M) :
+/-- **A separable static chart at every point of a particle structure** (κ = −1): every `x` lies
+in the source of an open partial homeomorphism `e : M → ℝ × X`, `X` a locally compact, separable
+metric geodesic space (`SphHemiCone α` or `AdSHemi 2`), which is a `Causal.ChartIso` from every
+Causality of record onto `staticCausality X`. -/
+theorem exists_separableStaticChartIso (hA : A.IsParticleStructure) (x : M) :
     ∃ (X : Type) (_ : MetricSpace X) (_ : Causal.GeodesicSpace X) (_ : LocallyCompactSpace X)
-      (e : OpenPartialHomeomorph M (ℝ × X)), x ∈ e.source ∧
+      (_ : TopologicalSpace.SeparableSpace X) (e : OpenPartialHomeomorph M (ℝ × X)), x ∈ e.source ∧
       ∀ C : Causal.Causality M, C.toPrecausality = A.precausality →
         Causal.ChartIso C (Causal.staticCausality X) e := by
   by_cases hx : x ∈ A.sing
@@ -238,14 +249,26 @@ theorem exists_staticChartIso (hA : A.IsParticleStructure) (x : M) :
       ⟨L, inferInstance, C₀, Δ, OpenPartialHomeomorph.refl _, trivial,
         SingularChartStructure.isIso_refl _, hp'⟩
     refine ⟨SphHemiCone C₀.coneAngle, inferInstance, inferInstance,
-      SphHemiCone.locallyCompactSpace, φ.trans e, ⟨hyφ, hOe hφO⟩, fun C hC => ?_⟩
+      SphHemiCone.locallyCompactSpace, inferInstance, φ.trans e, ⟨hyφ, hOe hφO⟩, fun C hC => ?_⟩
     exact E0.chartIso_trans
       (hφ.chartIso (D := (Δ.liftedSusp.kSuspStructure (-1)).adsTimelikeCausality hTL) hC rfl)
       (he _ rfl)
   · obtain ⟨ψ, hxψ, -, hψ⟩ := exists_isIso_adsCover hx
-    exact ⟨AdSHemi 2, inferInstance, inferInstance, inferInstance,
+    exact ⟨AdSHemi 2, inferInstance, inferInstance, inferInstance, AdSHemi.separableSpace 2,
       ψ.trans adsStaticHomeo.toOpenPartialHomeomorph, by simp [hxψ], fun C hC =>
         ChartIso.trans_isCausalIso (hψ.chartIso hC rfl) isCausalIso_adsStaticHomeo⟩
+
+/-- **A static chart at every point of a particle structure** (κ = −1): every `x` lies in the
+source of an open partial homeomorphism `e : M → ℝ × X`, `X` a locally compact metric geodesic
+space, which is a `Causal.ChartIso` from every Causality of record onto `staticCausality X`
+(`exists_separableStaticChartIso`, its separability forgotten). -/
+theorem exists_staticChartIso (hA : A.IsParticleStructure) (x : M) :
+    ∃ (X : Type) (_ : MetricSpace X) (_ : Causal.GeodesicSpace X) (_ : LocallyCompactSpace X)
+      (e : OpenPartialHomeomorph M (ℝ × X)), x ∈ e.source ∧
+      ∀ C : Causal.Causality M, C.toPrecausality = A.precausality →
+        Causal.ChartIso C (Causal.staticCausality X) e := by
+  obtain ⟨X, i₁, i₂, i₃, -, e, hx, he⟩ := exists_separableStaticChartIso hA x
+  exact ⟨X, i₁, i₂, i₃, e, hx, he⟩
 
 /-! ## 4. The local inputs of the Geroch engine -/
 

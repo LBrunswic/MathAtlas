@@ -45,7 +45,11 @@ only (lean-causal through them, DEC-33). **0 `sorry`**, standard axioms only.
     `u ↦ e⁻¹(t₀ + (t₁ − t₀)u, g(t₀ + (t₁ − t₀)u))` is a causal curve of record of `A` with
     values in `V`, time-like when `c < 1`;
   - **(vi)** the vertical segment over `p ≠ apex`, `[t₀, t₁] × {p} ⊆ e(V)`, pulls back to a
-    time-like curve of record of `A` with values in `V ∩ A.regOpens`.
+    time-like curve of record of `A` with values in `V ∩ A.regOpens`;
+  - **(vii)** (N43 § 4, folded in by T-gx-static-diamond-dedup) every regular `y ∈ e.source` lies
+    in the source of an isomorphism `Γ` onto `ũAdS₃` with `(Γ z).angle = (e z).1` on
+    `Γ.source ∩ e.source` (`Γ = φ ≫ regChart`, through `exists_mem_regChart_source`,
+    `isIso_regChart`, `regChart_apply`).
 * § 3 **Instance.** `GX.exists_particleStaticCurves_instance`: at the vertex of `e(𝔢(L))` for the
   elliptic circle of cone angle `π` (a singular point of a particle structure), the chart sends
   the vertex to `(0, apex)`, is a `ChartIso` from `adsParticleCausality`, and the vertical-segment
@@ -65,6 +69,7 @@ only (lean-causal through them, DEC-33). **0 `sorry`**, standard axioms only.
 | (iv) causal curve of record in `V ⊆ U` ⇒ `staticLe` in `e(V)` between any two parameters | ✓ and the time-like form (`staticLt`, `u < v`) |
 | (v) static `c`-Lipschitz graph in `e(V)`, `c ≤ 1`, pulls back to a causal curve of record, time-like for `c < 1` | ✓ with values in `V` |
 | vertical segment over `p ≠ apex` time-like with values in `V ∩ A.regOpens` | ✓ |
+| (N43 § 4) (vii) `hreg`: a sector chart `Γ = φ ≫ regChart` at every regular point, its angle the static time | ✓ |
 | instance at the vertex of `e(𝔢(L))`, elliptic circle of angle `π` | ✓ `exists_particleStaticCurves_instance` |
 
 ## SCOPE (disclosed)
@@ -75,7 +80,7 @@ only (lean-causal through them, DEC-33). **0 `sorry`**, standard axioms only.
   carries to `staticLe (e(V))`. The statement is the same; the route is shorter. (v) goes through
   `isCurve_lineStaticGraph` and `IsIso.isCurve_symm_comp`, as N42 § 4b says.
 * **(b) Existential chart.** The chart is concrete in the proof; the statement exposes its
-  clauses (i)–(vi), not its formula. Every clause a consumer of N42 § 4 (steps (O), (E)) asks is
+  clauses (i)–(vii), not its formula. Every clause a consumer of N42 § 4 (steps (O), (E)) asks is
   among them.
 * **(c) Not here**: the graph lemma (T-bbs-s6-closure-graph) and the closure lemma's assembly
   (T-bbs-s6-closure-lemma).
@@ -119,7 +124,10 @@ window) with (i) `x ∈ e.source ⊆ N`, `e x = (0, apex)`; (ii) a `ChartIso` fr
 record; (iii) the singular set read as `ℝ × {apex}`; (iv) causal (time-like) curves of record in
 `V ⊆ e.source` give `staticLe` (`staticLt`) in `e(V)`; (v) static `c`-Lipschitz graphs in `e(V)`,
 `c ≤ 1`, pull back to causal curves of record in `V`, time-like for `c < 1`; (vi) vertical
-segments off the apex pull back to time-like curves of record in `V ∩ A.regOpens`. -/
+segments off the apex pull back to time-like curves of record in `V ∩ A.regOpens`; (vii) every
+regular `y ∈ e.source` lies in the source of an isomorphism `Γ` onto `ũAdS₃` whose angle is the
+static time of `e` on `Γ.source ∩ e.source` (`Γ = φ ≫ regChart`; the hypothesis `hreg` of
+`diamondDomain_isCauchySurfaceFor`). -/
 theorem exists_particleStaticChart (hA : A.IsParticleStructure) {x : M} (hx : x ∈ A.sing)
     {N : Set M} (hN : N ∈ 𝓝 x) :
     ∃ (α : ℝ) (_ : Fact (0 < α)) (e : OpenPartialHomeomorph M (ℝ × SphHemiCone α)),
@@ -147,7 +155,10 @@ theorem exists_particleStaticChart (hA : A.IsParticleStructure) {x : M} (hx : x 
         ∀ (p : SphHemiCone α) (t₀ t₁ : ℝ), p ≠ SphHemiCone.apex → t₀ < t₁ →
         (∀ τ ∈ Icc t₀ t₁, (τ, p) ∈ Causal.chartImage e V) →
           A.IsCurve (KLt (-1)) (fun u => e.symm (t₀ + (t₁ - t₀) * u, p)) ∧
-            ∀ u ∈ Icc (0 : ℝ) 1, e.symm (t₀ + (t₁ - t₀) * u, p) ∈ V ⊓ A.regOpens) := by
+            ∀ u ∈ Icc (0 : ℝ) 1, e.symm (t₀ + (t₁ - t₀) * u, p) ∈ V ⊓ A.regOpens) ∧
+      (∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph M (AdSCover 2),
+        A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧
+          ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1) := by
   obtain ⟨L, _, C₀, Δ, ⟨φ, hxφ, hφO, hφ⟩, hp⟩ := hA x hx
   have hp' : Causal.Flat.minkQ (C₀.pt : Causal.Minkowski 2) < 0 := hp
   haveI hα : Fact (0 < C₀.coneAngle) := ⟨C₀.coneAngle_pos_of_timelike hp'⟩
@@ -225,7 +236,22 @@ theorem exists_particleStaticChart (hA : A.IsParticleStructure) {x : M} (hx : x 
       hφ.isCurve_symm_comp hRi hVφ ((Δ.isCurve_kSuspStructure_iff hRi).2 hγ) hmem
     refine ⟨(hR _ (isKInvariant_kle (-1)) hle).1, fun hc1 => (hR _ (isKInvariant_klt (-1))
       (hlt hc1)).1, fun u hu => ((hR _ (isKInvariant_kle (-1)) hle).2 u hu).1⟩
-  refine ⟨C₀.coneAngle, hα, e, hxs, fun y hy => ?_, ?_, hiso, hsing, ?_, ?_, hconv, ?_⟩
+  -- (vii), `hreg`: the sector charts of the model, read through `φ`
+  have hreg : ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph M (AdSCover 2),
+      A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧
+        ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1 := by
+    intro y hy hys
+    obtain ⟨hyφ, hyW⟩ := hsφ y hy
+    have hyb : φ y ∈ (Susp.ball ε₀ : Set (Susp (BiSusp L))) := hWb hyW
+    have hys' : φ y ∉ (Δ.liftedSusp.kSuspStructure (-1)).sing := fun h' => hys ((hφ.1 y hyφ).1 h')
+    obtain ⟨φ₀, δ, hδα, hδ2, hyΓ⟩ := P.exists_mem_regChart_source h hT hyb hys'
+    refine ⟨φ.trans (P.regChart h hT φ₀ δ hδα hδ2), hφ.trans (P.isIso_regChart h hT φ₀ δ hδα hδ2),
+      ⟨hyφ, hyΓ⟩, fun z hz _ => ?_⟩
+    rw [OpenPartialHomeomorph.trans_source] at hz
+    rw [OpenPartialHomeomorph.coe_trans, Function.comp_apply,
+      P.regChart_apply h hT φ₀ δ hδα hδ2 hz.2, AdSCover.angle_mk]
+    rfl
+  refine ⟨C₀.coneAngle, hα, e, hxs, fun y hy => ?_, ?_, hiso, hsing, ?_, ?_, hconv, ?_, hreg⟩
   · rw [hes] at hy; exact interior_subset hy.2
   · rw [happ, hls, P.lineStaticChart_apply h hT (hWb hφxW)]
     exact P.lineStaticHomeo_of_mem_O h hT ⟨φ x, hWb hφxW⟩ hφO
@@ -300,7 +326,7 @@ theorem exists_particleStaticCurves_instance :
     Δ.isParticleStructure (-1) hp
   have hys : singLine L 0 ∈ (Δ.liftedSusp.kSuspStructure (-1)).sing := by
     rw [Δ.kSuspStructure_sing_eq (-1)]; exact ⟨0, rfl⟩
-  obtain ⟨α, hα, e, hxs, -, hex, hiso, -, -, -, -, hvert⟩ :=
+  obtain ⟨α, hα, e, hxs, -, hex, hiso, -, -, -, -, hvert, -⟩ :=
     SingularChartStructure.exists_particleStaticChart hP hys univ_mem
   have hO : singLine L 0 ∈ (Susp.O : Set (Susp (BiSusp L))) := by
     show (singLine L 0).r = 0

@@ -1,0 +1,69 @@
+{
+  "target": "T-gx-static-diamond-dedup",
+  "package": "T-gx-static-diamond-dedup",
+  "files": [
+    "GX/Lorentz/SphericalCone.lean",
+    "GX/Lorentz/StaticParticleDomain.lean",
+    "GX/Lorentz/StaticParticleCauchy.lean",
+    "GX/Lorentz/ParticleGHLocal.lean",
+    "GX/Lorentz/ParticleStaticCurves.lean",
+    "GX/Lorentz/ParticleCauchyLocal.lean",
+    "GX/Lorentz/ParticleMeasures.lean"
+  ],
+  "files_unchanged_but_rechecked": ["GX/Lorentz/StaticGraph.lean", "GX/Lorentz/ClosureEdgeless.lean", "GX/Lorentz/ParticleCausalLocal.lean", "GX/Lorentz/ParticleLocalSC.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "labels": [],
+  "items": {
+    "a": {
+      "status": "done",
+      "what": "StaticParticleDomain now imports GX.Lorentz.StaticGraph (no cycle: StaticGraph imports only StaticDomainCausal). sphDiamond α c is defined as StaticGraph.staticDiamond SphHemiCone.apex 0 c; mem_sphDiamond keeps its statement, re-proved from StaticGraph.mem_staticDiamond (sub_zero, rad unfolds to dist apex). SphHemiCone.lipschitzWith_sub_rad removed; its only use (diamondDomain_causal) reads StaticGraph.lipschitzWith_diamondBound apex c. Because staticDiamond apex 0 c has bounds (c-0)-d and (0+c)-d, which are not syntactically one function, a new equality lemma sphDiamond_eq_staticDomain (D_c = the symmetric static domain of c - dist apex) carries diamondDomain_causal onto staticChartDomain_causalInputs / _isCauchySurface (generalise W, rintro rfl). Checklist row '⚠ weakened (generalised)' now '⚠ weakened'. diamondDomain_causal's docstring had no '0 <' at graduation (already dropped); it now says explicitly that no lower bound on c is assumed."
+    },
+    "b": {
+      "status": "done",
+      "what": "Clause (vii) hreg added as the last conjunct of the strict GX.SingularChartStructure.exists_particleStaticChart (ParticleStaticCurves.lean), proved inside its one construction (exists_mem_regChart_source, isIso_regChart, IsIso.trans, regChart_apply; all already in the import closure, no import added). exists_particleStaticChart_reg removed (its statement was then identical to the strict one); its one use, exists_particleCauchyLocal, now calls exists_particleStaticChart with the same destructuring pattern. ClosureEdgeless.lean builds unchanged (its pattern ends in '-', which absorbs the new conjunct); ParticleStaticCurves' own instance pattern gets one more '-'."
+    },
+    "c": {
+      "status": "done, by the alternative route",
+      "what": "The SeparableSpace clause could NOT be added to exists_staticChartIso itself: its callers ParticleCausalLocal.lean l.155, l.174 and ParticleLocalSC.lean l.169 destructure it positionally and are outside the writable list. Instead the one construction now lives in ParticleGHLocal as GX.SingularChartStructure.exists_separableStaticChartIso (moved from ParticleMeasures, same name and statement), and exists_staticChartIso (same statement) is derived from it in two lines. GX.AdSHemi.separableSpace moved from ParticleMeasures to ParticleGHLocal (same name and statement). ParticleMeasures uses both unchanged through its imports."
+    },
+    "d": {
+      "status": "done",
+      "what": "The instance GX.SphHemiCone.instSigmaCompactSpace moved from ParticleCauchyLocal to SphericalCone.lean (after isComplete_superlevel_timeBound, next to isCompact_closedBall_apex), same name and statement. ParticleMeasures' theorems GX.SphHemiCone.sigmaCompactSpace and GX.SphHemiCone.separableSpace removed: after (c) they had no use (grep of GX/, scaffold/, papers/*/certificate/curation.toml: none); SeparableSpace (SphHemiCone α) is found by instance search."
+    },
+    "e": {
+      "status": "done",
+      "what": "Section variables [T2Space N] [SecondCountableTopology N] dropped in StaticParticleDomain (§ 4) and StaticParticleCauchy (§ 2). They were used only to obtain T2/second countability of the diamond domain, which GX.diamondDomain_t2Space_secondCountable gives with no hypothesis on N; that lemma moved from ParticleCauchyLocal to StaticParticleDomain (same name and statement; it needs the σ-compactness instance, now in SphericalCone). The haveI t2Space_suspSusp / secondCountableTopology_geroch_sing in exists_staticParticleDomain, exists_staticParticleDomain_instance and exists_staticParticleCauchy became unnecessary and were removed."
+    }
+  },
+  "decls_removed": [
+    {"name": "GX.SphHemiCone.lipschitzWith_sub_rad", "file": "StaticParticleDomain", "old": "LipschitzWith 1 fun x : SphHemiCone α => c - SphHemiCone.rad x", "replacement": "GX.StaticGraph.lipschitzWith_diamondBound SphHemiCone.apex c (LipschitzWith 1 fun x => c - dist apex x; rad x = dist apex x by definition)"},
+    {"name": "GX.SingularChartStructure.exists_particleStaticChart_reg", "file": "ParticleCauchyLocal", "old": "clauses (i)-(vi) of exists_particleStaticChart plus (vii) hreg", "replacement": "GX.SingularChartStructure.exists_particleStaticChart, now with the identical statement"},
+    {"name": "GX.SphHemiCone.sigmaCompactSpace", "file": "ParticleMeasures", "old": "(α : ℝ) [Fact (0 < α)] : SigmaCompactSpace (SphHemiCone α)", "replacement": "instance GX.SphHemiCone.instSigmaCompactSpace (SphericalCone)"},
+    {"name": "GX.SphHemiCone.separableSpace", "file": "ParticleMeasures", "old": "(α : ℝ) [Fact (0 < α)] : SeparableSpace (SphHemiCone α)", "replacement": "inferInstance"}
+  ],
+  "decls_moved": [
+    {"name": "GX.SphHemiCone.instSigmaCompactSpace", "from": "ParticleCauchyLocal", "to": "SphericalCone", "statement": "unchanged"},
+    {"name": "GX.diamondDomain_t2Space_secondCountable", "from": "ParticleCauchyLocal", "to": "StaticParticleDomain", "statement": "unchanged (argument order N, inst, α, Fact, e, c, hD as before)"},
+    {"name": "GX.SingularChartStructure.exists_separableStaticChartIso", "from": "ParticleMeasures", "to": "ParticleGHLocal", "statement": "unchanged"},
+    {"name": "GX.AdSHemi.separableSpace", "from": "ParticleMeasures", "to": "ParticleGHLocal", "statement": "unchanged"}
+  ],
+  "decls_changed": [
+    {"name": "GX.sphDiamond", "old": "staticDomain (c - rad) (c - rad)", "new": "StaticGraph.staticDiamond SphHemiCone.apex 0 c (equal as Opens: sphDiamond_eq_staticDomain); type unchanged"},
+    {"name": "GX.SingularChartStructure.exists_particleStaticChart", "old": "clauses (i)-(vi)", "new": "clauses (i)-(vi) and (vii): ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph M (AdSCover 2), A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧ ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1 (strengthened; curated in papers/bbs/certificate/curation.toml, name kept)"},
+    {"name": "GX.SingularChartStructure.exists_staticChartIso", "old": "own construction", "new": "same statement, derived from exists_separableStaticChartIso"},
+    {"name": "GX.diamondDomain_isGHParticle, GX.diamondDomain_lines_instance (StaticParticleDomain), GX.diamondDomain_cauchyExtensionTargets (StaticParticleCauchy)", "old": "[T2Space N] [SecondCountableTopology N]", "new": "those two hypotheses dropped (strengthened)"}
+  ],
+  "decls_added": [
+    {"name": "GX.sphDiamond_eq_staticDomain", "statement": "sphDiamond α c = staticDomain _ _ (StaticGraph.lipschitzWith_diamondBound apex c).continuous (StaticGraph.lipschitzWith_diamondBound apex c).continuous"}
+  ],
+  "build_log": "each of the 7 edited files and StaticGraph, ClosureEdgeless pass `taskset -c 0-11 lake env lean -DwarningAsError=true` with no output; module builds of SphericalCone..ParticleGHLocal, ParticleCausalLocal, StaticGraph, StaticParticleDomain, StaticParticleCauchy, ParticleStaticCurves along the way; final `taskset -c 0-11 lake build GX` (after an empty `pgrep -af \"lake build\"`): Build completed successfully (8996 jobs); scripts/causal_import_gate.py: ok (DEC-33); scripts/sorry_count.py: strict 0 in 246 files.",
+  "axioms": "#print axioms on every changed, moved or added declaration and on the downstream headline instances (exists_particleCauchyLocal, exists_particleMeasures_instance, exists_closureEdgeless_singular_instance, exists_staticParticleDomain_instance): [propext, Classical.choice, Quot.sound] only. The full AxiomSweep (imports GXScaffold) was not run.",
+  "extra_decls": ["GX.sphDiamond_eq_staticDomain"],
+  "kb_proposals": [
+    "kb/entries/0744 (the chart of exists_particleStaticChart is existential, so hreg needed a repeated construction) is superseded: (vii) hreg is now a clause of the strict exists_particleStaticChart, and exists_particleStaticChart_reg no longer exists.",
+    "A positional ∃-statement cannot gain a middle clause without editing every caller that destructures it (anonymous-constructor patterns); a new clause goes LAST, where a caller's trailing '-' absorbs it, or the stronger form is a new name with the old one derived from it (as exists_staticChartIso from exists_separableStaticChartIso).",
+    "SphHemiCone α (α > 0) is σ-compact, separable and second countable by instance (SphericalCone.instSigmaCompactSpace); do not re-prove it."
+  ],
+  "notes": "Prose outside the writable files still names removed declarations and is left for the loop: papers/bbs/NOTES-3+1.md, roadmap/roadmap.toml, roadmap/JOURNAL.md, reports/atlas/atlas.html (exists_particleStaticChart_reg, lipschitzWith_sub_rad, SphHemiCone.sigmaCompactSpace/separableSpace), and lean-gx/kb/entries/0744. The curated name GX.SingularChartStructure.exists_particleStaticChart is kept and only strengthened. The optional audit suggestion to generalise N : Type to Type* in the diamond-domain sections was not done (outside (a)-(e)). The dispatch's preferred form for (c) (the clause added to exists_staticChartIso) was impossible within the writable files; the alternative keeps one construction and every caller unchanged."
+}

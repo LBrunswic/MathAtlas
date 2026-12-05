@@ -29,12 +29,11 @@ $\mu_+$ admissible in the future. » (`ETT.tex:1726–1727`).
   `GX.staticCausality_measuresNear` — every neighbourhood of every point of `ℝ × X` contains an
   open neighbourhood, causally convex in `ℝ × X`, carrying **one** measure admissible in the past
   and in the future on it (`(dt ⊗ ν).toFinite` restricted).
-* § 2 **The two models are separable**: `GX.SphHemiCone.sigmaCompactSpace` (the closed balls
-  about the apex of radius `< π/2` exhaust `H_α`), `GX.SphHemiCone.separableSpace`,
-  `GX.AdSHemi.separableSpace` (the continuous surjection `of` from `ℝ^d`).
-* § 3 **One separable static chart at every point**:
-  `GX.SingularChartStructure.exists_separableStaticChartIso` — `exists_staticChartIso` with the
-  model `X` moreover separable (the same proof, the two models of § 2).
+* §§ 2–3 **The two models are separable, one separable static chart at every point**: read off
+  the strict library (T-gx-static-diamond-dedup): `H_α` σ-compact by the instance
+  `GX.SphHemiCone.instSigmaCompactSpace` (`SphericalCone`), hence separable;
+  `GX.AdSHemi.separableSpace` and `GX.SingularChartStructure.exists_separableStaticChartIso`
+  (`ParticleGHLocal`, the construction of `exists_staticChartIso` with the model separable).
 * § 4 **The measures** (κ = −1, `A.IsParticleStructure`, `C` any Causality of record, strongly
   causal):
   `GX.SingularChartStructure.IsParticleStructure.modelMeasuresLocal` (lean-causal's
@@ -58,7 +57,7 @@ $\mu_+$ admissible in the future. » (`ETT.tex:1726–1727`).
 | `C` strongly causal (DEC-7's `StronglyCausal`) | ✓ carried |
 | `M`'s Borel σ-algebra | ✓ `[MeasurableSpace M] [BorelSpace M]` |
 | (a) `ν` a weighted Dirac sum on a dense sequence, `μ = (dt ⊗ ν).toFinite` on a small causally convex open set | ✓ `denseDiracMeasure` (weights 1: s-finite suffices), `staticCausality_measuresNear`; the open set is lean-causal's `staticCausality.stronglyCausalOpen` rather than a static diamond |
-| (a) `X` σ-compact | ✓ proved for both models (§ 2) |
+| (a) `X` σ-compact | ✓ for both models: separable and locally compact metric (`exists_separableStaticChartIso`), hence σ-compact by instance search |
 | (b) transfer by `ChartIso.exists_admissiblePastOn` / `…FutureOn` | ✓ |
 | (c) gluing by `exists_admissiblePast_of_local` / `…Future…`, `hK` by `K_monotone` with `S = ∅` | ✓ |
 | instance: the static diamond `M_c` | ✓ `exists_particleMeasures_instance` |
@@ -134,68 +133,17 @@ theorem staticCausality_measuresNear [SeparableSpace X] [SigmaCompactSpace X] [M
 
 end Static
 
-/-! ## 2. The two models are separable -/
+/-! ## 2–3. The two models are separable; one separable static chart at every point
 
-/-- **`H_α` is σ-compact**: the closed balls about the apex of radius `π/2 − 1/(n+2)` are compact
-(`isCompact_closedBall_apex`) and exhaust `H_α` (`rad_lt`). -/
-theorem SphHemiCone.sigmaCompactSpace (α : ℝ) [Fact (0 < α)] : SigmaCompactSpace (SphHemiCone α) :=
-  ⟨⟨fun n => Metric.closedBall SphHemiCone.apex (Real.pi / 2 - 1 / ((n : ℝ) + 2)),
-    fun n => SphHemiCone.isCompact_closedBall_apex (by
-      have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
-      linarith),
-    by
-      refine eq_univ_of_forall fun x => mem_iUnion.2 ?_
-      have hx := SphHemiCone.rad_lt x
-      obtain ⟨n, hn⟩ := exists_nat_one_div_lt (sub_pos.2 hx)
-      refine ⟨n, ?_⟩
-      rw [Metric.mem_closedBall, dist_comm]
-      have h2 : 1 / ((n : ℝ) + 2) ≤ 1 / ((n : ℝ) + 1) :=
-        one_div_le_one_div_of_le (by positivity) (by linarith)
-      show SphHemiCone.rad x ≤ _
-      linarith⟩⟩
-
-/-- **`H_α` is separable** (σ-compact metric). -/
-theorem SphHemiCone.separableSpace (α : ℝ) [Fact (0 < α)] : SeparableSpace (SphHemiCone α) := by
-  haveI := SphHemiCone.sigmaCompactSpace α
-  infer_instance
-
-/-- **The hemisphere `AdSHemi d` is separable**: the image of `ℝ^d` under the continuous surjection
-`of`. -/
-theorem AdSHemi.separableSpace (d : ℕ) : SeparableSpace (AdSHemi d) :=
-  (Function.Surjective.denseRange (f := AdSHemi.of (d := d)) fun y => ⟨y.coord, rfl⟩).separableSpace
-    AdSHemi.continuous_of
-
-/-! ## 3. One separable static chart at every point -/
+The σ-compactness of `H_α` is the instance `GX.SphHemiCone.instSigmaCompactSpace`
+(`GX/Lorentz/SphericalCone.lean`), its separability follows by instance search, and the separable
+static chart is `GX.SingularChartStructure.exists_separableStaticChartIso`
+(`GX/Lorentz/ParticleGHLocal.lean`, with `GX.AdSHemi.separableSpace`): one construction, shared
+with `exists_staticChartIso` (T-gx-static-diamond-dedup). -/
 
 namespace SingularChartStructure
 
 variable {M : Type*} [TopologicalSpace M] {A : SingularKStructure (-1) M}
-
-/-- **A separable static chart at every point of a particle structure** (κ = −1):
-`exists_staticChartIso` with the model `X` moreover separable (`SphHemiCone α` or `AdSHemi 2`). -/
-theorem exists_separableStaticChartIso (hA : A.IsParticleStructure) (x : M) :
-    ∃ (X : Type) (_ : MetricSpace X) (_ : Causal.GeodesicSpace X) (_ : LocallyCompactSpace X)
-      (_ : SeparableSpace X) (e : OpenPartialHomeomorph M (ℝ × X)), x ∈ e.source ∧
-      ∀ C : Causal.Causality M, C.toPrecausality = A.precausality →
-        Causal.ChartIso C (Causal.staticCausality X) e := by
-  by_cases hx : x ∈ A.sing
-  · obtain ⟨L, _, C₀, Δ, ⟨φ, hyφ, hφO, hφ⟩, hp⟩ := hA x hx
-    have hp' : Causal.Flat.minkQ (C₀.pt : Causal.Minkowski 2) < 0 := hp
-    haveI : Fact (0 < C₀.coneAngle) := ⟨C₀.coneAngle_pos_of_timelike hp'⟩
-    obtain ⟨e, hOe, he⟩ := vertexStaticChartIso L C₀ Δ hp'
-    have hTL : (Δ.liftedSusp.kSuspStructure (-1)).HasTimelikeLines := fun _ _ =>
-      ⟨L, inferInstance, C₀, Δ, OpenPartialHomeomorph.refl _, trivial,
-        SingularChartStructure.isIso_refl _, hp'⟩
-    refine ⟨SphHemiCone C₀.coneAngle, inferInstance, inferInstance,
-      SphHemiCone.locallyCompactSpace, SphHemiCone.separableSpace _, φ.trans e, ⟨hyφ, hOe hφO⟩,
-      fun C hC => ?_⟩
-    exact E0.chartIso_trans
-      (hφ.chartIso (D := (Δ.liftedSusp.kSuspStructure (-1)).adsTimelikeCausality hTL) hC rfl)
-      (he _ rfl)
-  · obtain ⟨ψ, hxψ, -, hψ⟩ := exists_isIso_adsCover hx
-    exact ⟨AdSHemi 2, inferInstance, inferInstance, inferInstance, AdSHemi.separableSpace 2,
-      ψ.trans adsStaticHomeo.toOpenPartialHomeomorph, by simp [hxψ], fun C hC =>
-        ChartIso.trans_isCausalIso (hψ.chartIso hC rfl) isCausalIso_adsStaticHomeo⟩
 
 /-! ## 4. The measures -/
 
