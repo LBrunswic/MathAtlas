@@ -214,6 +214,8 @@ import GX.BBS.HSPhotonGlobal
 import GX.BBS.HSPosposGlue
 import GX.BBS.PosposThreshold
 import GX.BBS.HSPosposLink
+import GX.BBS.HSPosposComplete
+import GX.BBS.HSPosposLeafReturn
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient

@@ -964,3 +964,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0959](entries/0959-a-chart-of-the-maximal-atlas-of-a-gamma.md) | pattern | A chart of the maximal atlas of a (Gamma_p, l(p))-circle cut open at E s0 is GX.PosposLink |
 | [0960](entries/0960-posposglue-parab-l-fixes-the-vector-of-b.md) | pattern | PosposGlue.parab l fixes the vector of -baseU and equals nullBoost (2 l) there (GX.PosposL |
 | [0961](entries/0961-the-closed-leaf-over-u-in-the-future-bou.md) | pattern | The closed leaf over u in the future boundary is the cone segment at -u in the direction o |
+| [0962](entries/0962-to-add-the-two-apices-of-l-to-a-surface.md) | pattern | To add the two apices of 𝔢(L) to a surface cut along a closed leaf, glue the surface minus |
+| [0963](entries/0963-for-an-open-partial-homeomorphism-into-t.md) | pattern | For an open partial homeomorphism χ into the compact HS 2 with T2 source, χ.symm '' F is c |
+| [0964](entries/0964-a-chart-of-a-p-p-circle-over-any-interva.md) | pattern | A chart of a (Γ_p, ℓ(p))-circle over any interval ]a, b[ with b ≤ a + 1 and D b ≤ D a + 2  |
+| [0965](entries/0965-the-side-of-a-cone-point-in-an-oriented.md) | pattern | The side of a cone point in an oriented frame |
+| [0966](entries/0966-on-ds-with-v-0-y-v-v-1-v-v-0-iff-v-v-thr.md) | pattern | On dS² with v₂ > 0, Y = v₀ v₂ − √(1 − v₀²) v₁ < 0 iff v₀ < v₁, through t/√(1 − t²) = tan ( |
+| [0967](entries/0967-after-obtain-rfl-from-membership-in-a-su.md) | pattern | After obtain ⟨⟨σ, τ⟩, …, rfl⟩ from membership in a suspChart source, the point is BiSusp.m |
+| [0968](entries/0968-along-a-future-1-isotropic-leaf-of-ds2-t.md) | pattern | Along a future 1-isotropic leaf of dS2 the moving label iota_1 turns positively |
+| [0969](entries/0969-index-the-points-of-a-1-leaf-of-ds2-by-t.md) | pattern | Index the points of a 1-leaf of dS2 by the lifted angle of their moving label |
+| [0970](entries/0970-to-put-a-leaf-segment-of-hs2-into-a-glue.md) | pattern | To put a leaf segment of HS2 into a glued or quotient surface, make it a future arc of (of |
+| [0971](entries/0971-inside-namespace-gx-a-bare-parab-resolve.md) | pattern | Inside namespace GX a bare parab resolves to GX.parab (Singular/Quotient, a LinearEquiv of |
+| [0972](entries/0972-hs-boost-1-zeta-spinlorentz-boostsl1-zet.md) | pattern | HS.boost 1 zeta = spinLorentz (boostSL1 zeta), boostSL1 = [[cosh(zeta/2), sinh(zeta/2)], [ |
