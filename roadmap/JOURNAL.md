@@ -2477,3 +2477,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - To watch: the tachyon's sign (positive only as IsPositiveGlue, DEC-250 (b)); a possible slip at l.1235 is recorded only as an observation
 - gates: roadmap ✓ (no Lean)
 - next: wave of T-bbs-wbh-data, T-bbs-apex-degree-zero-holonomy, T-bbs-cusp-extreme-types
+
+## 2026-12-06 · wave of 3 · T-bbs-cusp-extreme-types, T-bbs-apex-degree-zero-holonomy, T-bbs-wbh-data
+- T-bbs-cusp-extreme-types: closed. The cuspidal and extreme BTZ-like types occur at every light-like point, and their suspensions are causal positive HS-spheres. Audit clean
+- T-bbs-apex-degree-zero-holonomy: closed. Two links at p̄ of one point agree in piece and type (through the strict germ theorems), so dsPart's precedence is never used. T-bbs-apex-degree-zero's sign question is answered for some move, so the planner may close or re-scope it. OQ-176 stays OPEN. Audit minor
+- T-bbs-wbh-data: closed. DSTriangle and the kite data, every N52 identity by norm_num. Audit clean
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: f8505ebc 3b3ea177 032ad9a7 7597633c
+- next: T-bbs-thierry-crunch (ready), then T-bbs-wbh-double / -circles and T-bbs-thierry-extreme-realised (their dependencies are done)
