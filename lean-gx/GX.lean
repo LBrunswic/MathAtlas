@@ -221,6 +221,7 @@ import GX.BBS.PosposConjugacy
 import GX.BBS.HSPosposIso
 import GX.BBS.HSPosposCausal
 import GX.BBS.HSTorusSwap
+import GX.BBS.HSPosposSurvival
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient

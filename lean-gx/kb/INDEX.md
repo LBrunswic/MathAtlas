@@ -991,3 +991,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0986](entries/0986-charts-of-posposglue-surgered-read-as-g.md) | pattern | Charts of PosposGlue.surgered read as g • val near every point |
 | [0987](entries/0987-an-hs-isomorphism-defined-everywhere-pul.md) | pattern | An HS-isomorphism defined everywhere pulls CCCs back (GX.PosposCausal.isClosedCausalCurve_ |
 | [0988](entries/0988-the-lift-of-b-zeta-1-u0-lies-over-wpt-ze.md) | pattern | The lift of B_zeta^-1 u0 lies over wPt zeta = [cosh(zeta/2)  |
+| [0989](entries/0989-a-map-of-a-quotient-orbits-g-x-induced-b.md) | pattern | A map of a quotient Orbits G X induced by a twisted-equivariant map f (f (g • x) = phi g • |
+| [0990](entries/0990-hs-rot-of-linearisometryequiv-neg-acts-o.md) | pattern | HS.rot of LinearIsometryEquiv.neg acts on HS2 without rescaling |
+| [0991](entries/0991-the-closed-1-leaves-are-so0-1-2-equivari.md) | pattern | The closed 1-leaves are SO0(1,2)-equivariant |
+| [0992](entries/0992-an-hs-isomorphism-with-source-univ-pushe.md) | pattern | An HS-isomorphism with source univ pushes closed causal curves forward |
+| [0993](entries/0993-in-the-frame-of-gx-pospos-framec-conjuga.md) | pattern | In the frame of GX.Pospos, frameC conjugates the torus boost lift boostSL1 ζ to Pospos.S ζ |
+| [0994](entries/0994-to-get-a-ccc-with-a-prescribed-base-poin.md) | pattern | To get a CCC with a prescribed base point use GX.PosposSurvival.exists_ccc_of_isoFutLeafRe |
+| [0995](entries/0995-an-hs-isomorphism-with-source-univ-pushe.md) | pattern | An HS-isomorphism with source univ pushes CCCs forward (GX.PosposSurvival.isClosedCausalCu |
+| [0996](entries/0996-rerunning-hsposposleafreturn-leafreturn.md) | pattern | Rerunning HSPosposLeafReturn.leafReturn's proof with an existential conclusion exceeds the |
