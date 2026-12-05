@@ -38,26 +38,39 @@ Imports strict GX modules only (lean-causal through them). **0 `sorry`**, standa
   (causal, GH, Tarentin, push-up, compact superlevel sets), `GX.staticChartDomain_isCauchySurface`
   (`f = g` with complete superlevel sets: the slice `t = 0` is a lean-causal Cauchy surface,
   acausal and achronal).
-* **§ 3, the diamond of `ℝ × H_α`.** `GX.sphDiamond α c` (`D_c`, defined as
-  `GX.StaticGraph.staticDiamond apex 0 c`, so the two static diamonds of the library share one
-  API; its bound `c − d(apex, ·)` is 1-Lipschitz by `GX.StaticGraph.lipschitzWith_diamondBound`),
-  `GX.mem_sphDiamond`, `GX.sphDiamond_eq_staticDomain` (the symmetric static domain of
-  `c − rad`), `GX.SphHemiCone.isCompact_superlevel_sub_rad` (`c ≤ π/2`), `GX.zero_apex_mem_sphDiamond`, `GX.sphDiamond_subset_ball`,
-  `GX.exists_sphDiamond_subset` (the roadmap's (1): a small `D_c` lies in every open
-  neighbourhood of `(0, apex)`), `GX.isPreconnected_sphDiamond`.
-* **§ 4, any particle structure with a static chart** (`A : SingularKStructure (−1) N`, `e` a
-  `ChartIso` from every Causality of record onto `staticCausality H_α`, reading the singular points
-  of its source as `ℝ × {apex}`): `GX.diamondDomain e c` (`M_c`), `GX.diamondSlice e c` (`T`),
-  `GX.diamondDomain_causal`, `GX.diamondDomain_connectedSpace`, `GX.diamondDomain_sing_nonempty`,
+* **§ 3, the static diamond about any centre, and `D_c` of `ℝ × H_α`.** For any metric space `X`
+  and `a : X` (T-gx-chart-diamond-dedup moved these here from `GX.Lorentz.CauchyLocalRegular`):
+  `GX.staticDiamond_zero_eq_staticDomain` (`D_r(a) = staticDiamond a 0 r` is the symmetric static
+  domain of `r − d(a, ·)`), `GX.zero_mem_staticDiamond`, `GX.staticDiamond_subset_ball`,
+  `GX.isCompact_superlevel_diamondBound` (a compact `closedBall a r` gives compact superlevel
+  sets), `GX.exists_staticDiamond_subset`, `GX.isPreconnected_staticDiamond` (`X` geodesic).
+  Then `GX.sphDiamond α c` (`D_c`, defined as `GX.StaticGraph.staticDiamond apex 0 c`; its bound
+  `c − d(apex, ·)` is 1-Lipschitz by `GX.StaticGraph.lipschitzWith_diamondBound`),
+  `GX.mem_sphDiamond`, `GX.SphHemiCone.isCompact_superlevel_sub_rad` (`c ≤ π/2`, `π/2`
+  included), and the instances at the apex `GX.sphDiamond_eq_staticDomain`,
+  `GX.zero_apex_mem_sphDiamond`, `GX.sphDiamond_subset_ball`, `GX.exists_sphDiamond_subset` (the
+  roadmap's (1): a small `D_c` lies in every open neighbourhood of `(0, apex)`, `c₀ ≤ π/2`),
+  `GX.isPreconnected_sphDiamond`.
+* **§ 4, the diamond domain of any static chart** (`e : N → ℝ × X` a `ChartIso` onto
+  `staticCausality X`, `X` metric geodesic; moved here from `GX.Lorentz.CauchyLocalRegular`):
+  `GX.chartDiamond e a r = e⁻¹(D_r(a))`, `GX.chartSlice` (the slice `t = 0` of `e⁻¹(W)`),
+  `GX.chartDiamond_causal` (compactness in the **superlevel** form
+  `∀ c' > 0, IsCompact {x | c' ≤ r − d(a, x)}`, not `IsCompact (closedBall a r)`: at `H_α`,
+  `r = π/2`, the closed ball is not compact and the superlevel sets are),
+  `GX.chartDiamond_connectedSpace`, `GX.chartDiamond_t2Space_secondCountable`.
+* **§ 5, any particle structure with a static chart into `ℝ × H_α`** (`A : SingularKStructure (−1)
+  N`, reading the singular points of the source of `e` as `ℝ × {apex}`): `GX.diamondDomain e c`
+  (`M_c = chartDiamond e apex c`), `GX.diamondSlice e c` (`T`), the instances at the apex
+  `GX.diamondDomain_causal`, `GX.diamondDomain_connectedSpace`,
   `GX.diamondDomain_t2Space_secondCountable` (`M_c` is Hausdorff and second countable, being
-  homeomorphic to `D_c`: no hypothesis on `N`),
+  homeomorphic to `D_c`: no hypothesis on `N`), and `GX.diamondDomain_sing_nonempty`,
   **`GX.diamondDomain_isGHParticle`** (the roadmap's (3): `(M_c, B, D) ∈ causalExtensionTargets`,
   `D` of record, `B.sing` non-empty, `D` GH, Tarentin, push-up, `T` a lean-causal Cauchy surface,
   acausal, achronal, and (K)'s conclusion by `IsParticleStructure.causalInputs_of_levin`), and
   **`GX.diamondDomain_lines_instance`** (the roadmap's (4): `T` a Cauchy surface of
   `adsParticleCausality`; the conclusions of `LineInextensible` (iv) and `GerochLines` (i)–(iii)
   at `M_c`, with `B.sing ≠ ∅`).
-* **§ 5, at the vertex of `e(𝔢(L))`.**
+* **§ 6, at the vertex of `e(𝔢(L))`.**
   **`GX.GammaLinkCircle.DevData.PushAngle.exists_staticParticleDomain`** (the target's statement,
   every time-like `L`, every angle data), and the instance
   **`GX.exists_staticParticleDomain_instance`** (the elliptic circle of cone angle `π`: an open `M`
@@ -75,7 +88,7 @@ Imports strict GX modules only (lean-causal through them). **0 `sorry`**, standa
 | (3) `T = {(e y).1 = 0}` a Cauchy surface of `D`, acausal, achronal | ✓ |
 | (4) `LineInextensible` (iv), `GerochLines` (i)–(iii) at `κ = −1`, `sing ≠ ∅` | ✓ `diamondDomain_lines_instance`, `exists_staticParticleDomain_instance` |
 | (4) (K)'s data at `M_c` by `causalInputs_of_levin` | ✓ |
-| the static chart of `exists_lineStaticChartIso` | ⚠ weakened: § 4 takes any chart with the three properties used |
+| the static chart of `exists_lineStaticChartIso` | ⚠ weakened: §§ 4–5 take any chart with the three properties used |
 | `N` T2 and second countable (implicit in « particle structure ») | ⚠ weakened: not assumed; `M_c` inherits both from `D_c` (`diamondDomain_t2Space_secondCountable`) |
 
 ## SCOPE (disclosed)
@@ -241,7 +254,110 @@ theorem staticChartDomain_isCauchySurface (he : Causal.ChartIso C (Causal.static
 
 end StaticChart
 
-/-! ## 3. The static diamond `D_c = {|t| < c − d(apex, x)}` of `ℝ × H_α` -/
+/-! ## 3. The static diamond `D_r(a) = {|t| < r − d(a, x)}` about any centre, and `D_c` of `ℝ × H_α` -/
+
+section StaticDiamond
+
+open Metric
+
+variable {X : Type*} [MetricSpace X]
+
+/-- **The diamond `D_r(a) = {|t| < r − d(a, x)}` is the symmetric static domain of
+`r − d(a, ·)`.** -/
+theorem staticDiamond_zero_eq_staticDomain (a : X) (r : ℝ) :
+    StaticGraph.staticDiamond a 0 r = staticDomain _ _ (StaticGraph.lipschitzWith_diamondBound a r).continuous
+      (StaticGraph.lipschitzWith_diamondBound a r).continuous := by
+  ext p
+  rw [SetLike.mem_coe, SetLike.mem_coe, StaticGraph.mem_staticDiamond, mem_staticDomain_self_iff,
+    sub_zero]
+
+/-- The centre `(0, a)` lies in `D_r(a)` for `r > 0`. -/
+theorem zero_mem_staticDiamond {a : X} {r : ℝ} (hr : 0 < r) :
+    ((0 : ℝ), a) ∈ StaticGraph.staticDiamond a 0 r := by
+  rw [StaticGraph.mem_staticDiamond]
+  simpa using hr
+
+/-- `D_r(a)` lies in the ball of radius `r` about `(0, a)` (product metric). -/
+theorem staticDiamond_subset_ball (a : X) (r : ℝ) :
+    (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) ⊆ ball ((0 : ℝ), a) r := by
+  intro p hp
+  have hp' : |p.1 - 0| < r - dist a p.2 := StaticGraph.mem_staticDiamond.1 hp
+  rw [sub_zero] at hp'
+  have h0 := abs_nonneg p.1
+  have hd := dist_nonneg (x := a) (y := p.2)
+  rw [mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq, sub_zero, dist_comm]
+  exact ⟨by linarith, by linarith⟩
+
+/-- **The superlevel sets of `r − d(a, ·)` are compact** when `closedBall a r` is: the corollary
+that turns the closed-ball form of compactness into the superlevel form the diamond lemmas take. -/
+theorem isCompact_superlevel_diamondBound {a : X} {r : ℝ} (hK : IsCompact (closedBall a r))
+    {c : ℝ} (hc : 0 < c) : IsCompact {x : X | c ≤ r - dist a x} := by
+  refine hK.of_isClosed_subset
+    (isClosed_le continuous_const (continuous_const.sub (continuous_const.dist continuous_id)))
+    fun x hx => ?_
+  simp only [mem_setOf_eq] at hx
+  rw [mem_closedBall, dist_comm]
+  linarith
+
+/-- **A small diamond with a compact closed ball lies in every open neighbourhood of `(0, a)`**
+(`X` weakly locally compact). -/
+theorem exists_staticDiamond_subset [WeaklyLocallyCompactSpace X] {a : X} {V : Set (ℝ × X)}
+    (hV : IsOpen V) (h0 : ((0 : ℝ), a) ∈ V) :
+    ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r, r ≤ r₀ →
+      (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) ⊆ V ∧ IsCompact (closedBall a r) := by
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 hV _ h0
+  obtain ⟨R, hR, hRc⟩ := exists_isCompact_closedBall a
+  refine ⟨min δ R, lt_min hδ hR, fun r hr => ⟨?_, ?_⟩⟩
+  · refine (staticDiamond_subset_ball a r).trans ((Metric.ball_subset_ball ?_).trans hball)
+    exact hr.trans (min_le_left _ _)
+  · exact hRc.of_isClosed_subset isClosed_closedBall
+      (closedBall_subset_closedBall (hr.trans (min_le_right _ _)))
+
+/-- **`D_r(a)` is preconnected** (`X` geodesic): every point is joined to `(0, a)` by a vertical
+segment and a geodesic of the slice `t = 0` from `a`. -/
+theorem isPreconnected_staticDiamond [Causal.GeodesicSpace X] (a : X) (r : ℝ) :
+    IsPreconnected (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) := by
+  refine isPreconnected_of_forall ((0 : ℝ), a) fun p hp => ?_
+  have hp' : |p.1 - 0| < r - dist a p.2 := StaticGraph.mem_staticDiamond.1 hp
+  rw [sub_zero] at hp'
+  obtain ⟨γ, hγ0, hγ1, hγ⟩ := Causal.GeodesicSpace.exists_geodesic a p.2
+  set d := dist a p.2 with hd
+  have hd0 : 0 ≤ d := dist_nonneg
+  have hγc : ContinuousOn γ (Icc 0 1) := by
+    refine (LipschitzOnWith.of_dist_le_mul (K := Real.toNNReal d)
+      fun s hs s' hs' => ?_).continuousOn
+    rw [hγ s hs s' hs', Real.coe_toNNReal _ hd0, Real.dist_eq, mul_comm]
+  have hrad : ∀ s ∈ Icc (0 : ℝ) 1, dist a (γ s) ≤ d := by
+    intro s hs
+    have h := hγ 0 ⟨le_rfl, zero_le_one⟩ s hs
+    rw [hγ0] at h
+    rw [h, zero_sub, abs_neg, abs_of_nonneg hs.1]
+    nlinarith [hs.2]
+  have h1 : IsPreconnected ((fun s => ((0 : ℝ), γ s)) '' Icc 0 1) :=
+    isPreconnected_Icc.image _ (continuousOn_const.prodMk hγc)
+  have h2 : IsPreconnected ((fun s : ℝ => (s * p.1, p.2)) '' Icc 0 1) :=
+    isPreconnected_Icc.image _
+      ((continuous_id.mul continuous_const).prodMk continuous_const).continuousOn
+  have hm0 : ((0 : ℝ), a) ∈ (fun s => ((0 : ℝ), γ s)) '' Icc 0 1 :=
+    ⟨0, ⟨le_rfl, zero_le_one⟩, by simp [hγ0]⟩
+  have hmp : p ∈ (fun s : ℝ => (s * p.1, p.2)) '' Icc 0 1 := ⟨1, ⟨zero_le_one, le_rfl⟩, by simp⟩
+  have hm1 : ((0 : ℝ), p.2) ∈ (fun s => ((0 : ℝ), γ s)) '' Icc 0 1 :=
+    ⟨1, ⟨zero_le_one, le_rfl⟩, by simp [hγ1]⟩
+  have hm2 : ((0 : ℝ), p.2) ∈ (fun s : ℝ => (s * p.1, p.2)) '' Icc 0 1 :=
+    ⟨0, ⟨le_rfl, zero_le_one⟩, by simp⟩
+  refine ⟨_ ∪ _, ?_, Or.inl hm0, Or.inr hmp, h1.union ((0 : ℝ), p.2) hm1 hm2 h2⟩
+  rintro _ (⟨s, hs, rfl⟩ | ⟨s, hs, rfl⟩) <;> refine StaticGraph.mem_staticDiamond.2 ?_
+  · have := hrad s hs
+    have := abs_nonneg p.1
+    simp only [sub_zero, abs_zero]
+    linarith
+  · have : |s * p.1| ≤ |p.1| := by
+      rw [abs_mul, abs_of_nonneg hs.1]
+      nlinarith [abs_nonneg p.1, hs.2]
+    simp only [sub_zero]
+    exact lt_of_le_of_lt this hp'
+
+end StaticDiamond
 
 section Diamond
 
@@ -258,23 +374,21 @@ theorem mem_sphDiamond {c : ℝ} {p : ℝ × SphHemiCone α} :
   rfl
 
 /-- **`D_c` is the symmetric static domain of `c − rad`** (`= c − d(apex, ·)`, 1-Lipschitz by
-`GX.StaticGraph.lipschitzWith_diamondBound`). -/
+`GX.StaticGraph.lipschitzWith_diamondBound`): `staticDiamond_zero_eq_staticDomain` at the apex. -/
 theorem sphDiamond_eq_staticDomain (c : ℝ) :
     sphDiamond α c = staticDomain _ _ (StaticGraph.lipschitzWith_diamondBound
       (SphHemiCone.apex : SphHemiCone α) c).continuous
-      (StaticGraph.lipschitzWith_diamondBound (SphHemiCone.apex : SphHemiCone α) c).continuous := by
-  ext p
-  rw [SetLike.mem_coe, SetLike.mem_coe, mem_sphDiamond, mem_staticDomain_self_iff]
-  rfl
+      (StaticGraph.lipschitzWith_diamondBound (SphHemiCone.apex : SphHemiCone α) c).continuous :=
+  staticDiamond_zero_eq_staticDomain _ c
 
 /-- The vertex `(0, apex)` lies in `D_c` for `c > 0`. -/
 theorem zero_apex_mem_sphDiamond {c : ℝ} (hc : 0 < c) :
-    ((0 : ℝ), (SphHemiCone.apex : SphHemiCone α)) ∈ sphDiamond α c := by
-  rw [mem_sphDiamond]
-  simp only [abs_zero, SphHemiCone.rad, dist_self, sub_zero]
-  exact hc
+    ((0 : ℝ), (SphHemiCone.apex : SphHemiCone α)) ∈ sphDiamond α c :=
+  zero_mem_staticDiamond hc
 
-/-- **The superlevel sets of `c − rad` are compact** for `c ≤ π/2`. -/
+/-- **The superlevel sets of `c − rad` are compact** for `c ≤ π/2` (`c = π/2` included, where
+`closedBall apex (π/2)` is all of `H_α` and is not compact: the reason the diamond lemmas take the
+superlevel form of compactness). -/
 theorem SphHemiCone.isCompact_superlevel_sub_rad [Fact (0 < α)] {c : ℝ} (hc : c ≤ Real.pi / 2)
     {c' : ℝ} (hc' : 0 < c') : IsCompact {x : SphHemiCone α | c' ≤ c - SphHemiCone.rad x} := by
   have h := SphHemiCone.isCompact_superlevel_timeBound (α := α) (c := c' + (Real.pi / 2 - c))
@@ -289,13 +403,8 @@ theorem SphHemiCone.isCompact_superlevel_sub_rad [Fact (0 < α)] {c : ℝ} (hc :
 
 /-- `D_c` lies in the ball of radius `c` about `(0, apex)` (product metric). -/
 theorem sphDiamond_subset_ball (c : ℝ) :
-    (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ Metric.ball (0, SphHemiCone.apex) c := by
-  intro p hp
-  have hp' : |p.1| < c - SphHemiCone.rad p.2 := mem_sphDiamond.1 hp
-  have h0 := abs_nonneg p.1
-  have hr := SphHemiCone.rad_nonneg p.2
-  rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq, sub_zero, dist_comm]
-  exact ⟨by linarith, by unfold SphHemiCone.rad at hp'; linarith⟩
+    (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ Metric.ball (0, SphHemiCone.apex) c :=
+  staticDiamond_subset_ball _ c
 
 /-- **A small diamond lies in every open neighbourhood of `(0, apex)`.** -/
 theorem exists_sphDiamond_subset {V : Set (ℝ × SphHemiCone α)} (hV : IsOpen V)
@@ -306,53 +415,84 @@ theorem exists_sphDiamond_subset {V : Set (ℝ × SphHemiCone α)} (hV : IsOpen 
   refine (sphDiamond_subset_ball c).trans ((Metric.ball_subset_ball ?_).trans hball)
   exact hc.trans (min_le_left _ _)
 
-/-- **`D_c` is preconnected**: every point is joined to `(0, apex)` by a vertical segment and a
-geodesic of the slice `t = 0` through the apex. -/
+/-- **`D_c` is preconnected**: `isPreconnected_staticDiamond` at the apex. -/
 theorem isPreconnected_sphDiamond [Fact (0 < α)] (c : ℝ) :
-    IsPreconnected (sphDiamond α c : Set (ℝ × SphHemiCone α)) := by
-  refine isPreconnected_of_forall ((0 : ℝ), (SphHemiCone.apex : SphHemiCone α)) fun p hp => ?_
-  have hp' : |p.1| < c - SphHemiCone.rad p.2 := mem_sphDiamond.1 hp
-  obtain ⟨γ, hγ0, hγ1, hγ⟩ :=
-    Causal.GeodesicSpace.exists_geodesic (SphHemiCone.apex : SphHemiCone α) p.2
-  set d := dist (SphHemiCone.apex : SphHemiCone α) p.2 with hd
-  have hd0 : 0 ≤ d := dist_nonneg
-  have hγc : ContinuousOn γ (Icc 0 1) := by
-    refine (LipschitzOnWith.of_dist_le_mul (K := Real.toNNReal d)
-      fun s hs s' hs' => ?_).continuousOn
-    rw [hγ s hs s' hs', Real.coe_toNNReal _ hd0, Real.dist_eq, mul_comm]
-  have hrad : ∀ s ∈ Icc (0 : ℝ) 1, SphHemiCone.rad (γ s) ≤ SphHemiCone.rad p.2 := by
-    intro s hs
-    have h := hγ 0 ⟨le_rfl, zero_le_one⟩ s hs
-    rw [hγ0] at h
-    show dist _ _ ≤ d
-    rw [h, zero_sub, abs_neg, abs_of_nonneg hs.1]
-    nlinarith [hs.2]
-  have h1 : IsPreconnected ((fun s => ((0 : ℝ), γ s)) '' Icc 0 1) :=
-    isPreconnected_Icc.image _ (continuousOn_const.prodMk hγc)
-  have h2 : IsPreconnected ((fun s : ℝ => (s * p.1, p.2)) '' Icc 0 1) :=
-    isPreconnected_Icc.image _
-      ((continuous_id.mul continuous_const).prodMk continuous_const).continuousOn
-  have hm0 : ((0 : ℝ), (SphHemiCone.apex : SphHemiCone α)) ∈
-      (fun s => ((0 : ℝ), γ s)) '' Icc 0 1 := ⟨0, ⟨le_rfl, zero_le_one⟩, by simp [hγ0]⟩
-  have hmp : p ∈ (fun s : ℝ => (s * p.1, p.2)) '' Icc 0 1 := ⟨1, ⟨zero_le_one, le_rfl⟩, by simp⟩
-  have hm1 : ((0 : ℝ), p.2) ∈ (fun s => ((0 : ℝ), γ s)) '' Icc 0 1 :=
-    ⟨1, ⟨zero_le_one, le_rfl⟩, by simp [hγ1]⟩
-  have hm2 : ((0 : ℝ), p.2) ∈ (fun s : ℝ => (s * p.1, p.2)) '' Icc 0 1 :=
-    ⟨0, ⟨le_rfl, zero_le_one⟩, by simp⟩
-  refine ⟨_ ∪ _, ?_, Or.inl hm0, Or.inr hmp, h1.union ((0 : ℝ), p.2) hm1 hm2 h2⟩
-  rintro _ (⟨s, hs, rfl⟩ | ⟨s, hs, rfl⟩) <;> refine mem_sphDiamond.2 ?_
-  · have := hrad s hs
-    have := abs_nonneg p.1
-    simp only [abs_zero]
-    linarith
-  · have : |s * p.1| ≤ |p.1| := by
-      rw [abs_mul, abs_of_nonneg hs.1]
-      nlinarith [abs_nonneg p.1, hs.2]
-    exact lt_of_le_of_lt this hp'
+    IsPreconnected (sphDiamond α c : Set (ℝ × SphHemiCone α)) :=
+  isPreconnected_staticDiamond _ c
 
 end Diamond
 
-/-! ## 4. The diamond domain of a static chart of a particle structure -/
+/-! ## 4. The diamond domain of a static chart -/
+
+section Chart
+
+variable {N : Type} [TopologicalSpace N]
+  {X : Type} [MetricSpace X] [Causal.GeodesicSpace X] {e : OpenPartialHomeomorph N (ℝ × X)}
+
+/-- **The diamond domain** `M_r = e⁻¹(D_r(a))` of a static chart `e`. -/
+abbrev chartDiamond (e : OpenPartialHomeomorph N (ℝ × X)) (a : X) (r : ℝ) : Opens N :=
+  chartPreimage e (StaticGraph.staticDiamond a 0 r)
+
+/-- **The slice `t = 0`** of `e⁻¹(W)`. -/
+def chartSlice (e : OpenPartialHomeomorph N (ℝ × X)) (W : Opens (ℝ × X)) :
+    Set (chartPreimage e W) :=
+  {y | (e y).1 = 0}
+
+/-- **The diamond domain is causal, globally hyperbolic, Tarentin and push-up, with the slice
+`t = 0` a lean-causal Cauchy surface, acausal and achronal**, for every Causality `C'` for which
+`e` is a chart isomorphism onto `staticCausality X`; the superlevel sets
+`{x | c' ≤ r − d(a, x)}`, `c' > 0`, compact (from a compact `closedBall a r` by
+`isCompact_superlevel_diamondBound`), `D_r(a)` in the target. -/
+theorem chartDiamond_causal {C' : Causal.Causality N}
+    (he : Causal.ChartIso C' (Causal.staticCausality X) e) {a : X} {r : ℝ}
+    (hK : ∀ c' : ℝ, 0 < c' → IsCompact {x : X | c' ≤ r - dist a x})
+    (hD : (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) ⊆ e.target) :
+    let D := (C'.restrict (chartDiamond e a r)).toSubtype
+    D.IsCausal ∧ D.GloballyHyperbolic ∧ D.Tarentin ∧ D.PushUp ∧
+      D.IsCauchySurface (chartSlice e (StaticGraph.staticDiamond a 0 r)) ∧
+      D.IsAcausal (chartSlice e (StaticGraph.staticDiamond a 0 r)) ∧
+      D.IsAchronal (chartSlice e (StaticGraph.staticDiamond a 0 r)) := by
+  have hf := StaticGraph.lipschitzWith_diamondBound a r
+  have key : ∀ W : Opens (ℝ × X),
+      W = staticDomain _ _ hf.continuous hf.continuous → (W : Set (ℝ × X)) ⊆ e.target →
+      let D := (C'.restrict (chartPreimage e W)).toSubtype
+      D.IsCausal ∧ D.GloballyHyperbolic ∧ D.Tarentin ∧ D.PushUp ∧
+        D.IsCauchySurface (chartSlice e W) ∧ D.IsAcausal (chartSlice e W) ∧
+        D.IsAchronal (chartSlice e W) := by
+    rintro W rfl hW
+    obtain ⟨h1, h2, h3, h4⟩ := staticChartDomain_causalInputs he hf hf hW hK hK
+    obtain ⟨h5, h6, h7⟩ := staticChartDomain_isCauchySurface he hf hW
+      (fun c' h => (hK c' h).isComplete)
+    exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
+  exact key _ (staticDiamond_zero_eq_staticDomain a r) hD
+
+/-- **The diamond domain is connected** (`0 < r`, `D_r(a)` in the target). -/
+theorem chartDiamond_connectedSpace {a : X} {r : ℝ} (hr : 0 < r)
+    (hD : (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) ⊆ e.target) :
+    ConnectedSpace (chartDiamond e a r) := by
+  have hh := e.homeomorphOfImageSubsetSource (s := (chartDiamond e a r : Set N))
+    (t := (StaticGraph.staticDiamond a 0 r : Set (ℝ × X))) (chartPreimage_le_chartSource _)
+    (image_chartPreimage hD)
+  haveI : ConnectedSpace (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) :=
+    isConnected_iff_connectedSpace.1 ⟨⟨_, zero_mem_staticDiamond hr⟩,
+      isPreconnected_staticDiamond a r⟩
+  exact hh.symm.surjective.connectedSpace hh.symm.continuous
+
+omit [Causal.GeodesicSpace X] in
+/-- **The diamond domain is Hausdorff and second countable** (`X` second countable), with no
+hypothesis on `N`: it is homeomorphic to `D_r(a)`. -/
+theorem chartDiamond_t2Space_secondCountable [SecondCountableTopology X] {a : X} {r : ℝ}
+    (hD : (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) ⊆ e.target) :
+    T2Space (chartDiamond e a r) ∧ SecondCountableTopology (chartDiamond e a r) := by
+  have hh := e.homeomorphOfImageSubsetSource (s := (chartDiamond e a r : Set N))
+    (t := (StaticGraph.staticDiamond a 0 r : Set (ℝ × X))) (chartPreimage_le_chartSource _)
+    (image_chartPreimage hD)
+  exact ⟨hh.isEmbedding.t2Space, hh.isEmbedding.secondCountableTopology⟩
+
+end Chart
+
+/-! ## 5. The diamond domain of a static chart of a particle structure: the instance at
+`X = H_α`, `a = apex`, `r = c` -/
 
 section Particle
 
@@ -361,11 +501,12 @@ open SingularChartStructure
 variable {N : Type} [TopologicalSpace N] {A : SingularKStructure (-1) N} {α : ℝ} [Fact (0 < α)]
   {e : OpenPartialHomeomorph N (ℝ × SphHemiCone α)}
 
-/-- **The static diamond domain** `M_c = e⁻¹(D_c)` of a static chart `e`, an open set of `N`. -/
+/-- **The static diamond domain** `M_c = e⁻¹(D_c)` of a static chart `e`, an open set of `N`
+(`= chartDiamond e apex c`). -/
 abbrev diamondDomain (e : OpenPartialHomeomorph N (ℝ × SphHemiCone α)) (c : ℝ) : Opens N :=
   chartPreimage e (sphDiamond α c)
 
-/-- **The slice `t = 0` of the diamond domain.** -/
+/-- **The slice `t = 0` of the diamond domain** (`= chartSlice e (sphDiamond α c)`). -/
 def diamondSlice (e : OpenPartialHomeomorph N (ℝ × SphHemiCone α)) (c : ℝ) :
     Set (diamondDomain e c) :=
   {y | (e y).1 = 0}
@@ -373,41 +514,23 @@ def diamondSlice (e : OpenPartialHomeomorph N (ℝ × SphHemiCone α)) (c : ℝ)
 /-- **The diamond domain is causal, globally hyperbolic, Tarentin and push-up, with the slice
 `t = 0` a lean-causal Cauchy surface, acausal and achronal**, for every Causality `C'` of `N`
 for which `e` is a chart isomorphism onto `staticCausality H_α`; `c ≤ π/2`, `D_c` in the
-target (no lower bound on `c`: for `c ≤ 0`, `D_c` is empty). -/
+target (no lower bound on `c`: for `c ≤ 0`, `D_c` is empty). `chartDiamond_causal` at the apex,
+the superlevel sets from `SphHemiCone.isCompact_superlevel_sub_rad` (so `c = π/2` is covered). -/
 theorem diamondDomain_causal {C' : Causal.Causality N}
     (he : Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e) {c : ℝ}
     (hc : c ≤ Real.pi / 2) (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) :
     let D := (C'.restrict (diamondDomain e c)).toSubtype
     D.IsCausal ∧ D.GloballyHyperbolic ∧ D.Tarentin ∧ D.PushUp ∧
       D.IsCauchySurface (diamondSlice e c) ∧ D.IsAcausal (diamondSlice e c) ∧
-      D.IsAchronal (diamondSlice e c) := by
-  have hf := StaticGraph.lipschitzWith_diamondBound (SphHemiCone.apex : SphHemiCone α) c
-  -- read `D_c` as the symmetric static domain of `c − rad`
-  have key : ∀ W : Opens (ℝ × SphHemiCone α),
-      W = staticDomain _ _ hf.continuous hf.continuous → (W : Set (ℝ × SphHemiCone α)) ⊆ e.target →
-      let D := (C'.restrict (chartPreimage e W)).toSubtype
-      D.IsCausal ∧ D.GloballyHyperbolic ∧ D.Tarentin ∧ D.PushUp ∧
-        D.IsCauchySurface {y | (e y).1 = 0} ∧ D.IsAcausal {y | (e y).1 = 0} ∧
-        D.IsAchronal {y | (e y).1 = 0} := by
-    rintro W rfl hW
-    obtain ⟨h1, h2, h3, h4⟩ := staticChartDomain_causalInputs he hf hf hW
-      (fun _ h => SphHemiCone.isCompact_superlevel_sub_rad hc h)
-      (fun _ h => SphHemiCone.isCompact_superlevel_sub_rad hc h)
-    obtain ⟨h5, h6, h7⟩ := staticChartDomain_isCauchySurface he hf hW
-      (fun _ h => (SphHemiCone.isCompact_superlevel_sub_rad hc h).isComplete)
-    exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
-  exact key _ (sphDiamond_eq_staticDomain c) hD
+      D.IsAchronal (diamondSlice e c) :=
+  chartDiamond_causal he (fun _ h => SphHemiCone.isCompact_superlevel_sub_rad hc h) hD
 
-/-- **The diamond domain is connected** (`0 < c`, `D_c` in the target). -/
+/-- **The diamond domain is connected** (`0 < c`, `D_c` in the target):
+`chartDiamond_connectedSpace` at the apex. -/
 theorem diamondDomain_connectedSpace {c : ℝ} (hc : 0 < c)
     (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) :
-    ConnectedSpace (diamondDomain e c) := by
-  have hh := e.homeomorphOfImageSubsetSource (s := (diamondDomain e c : Set N))
-    (t := (sphDiamond α c : Set (ℝ × SphHemiCone α))) (chartPreimage_le_chartSource _)
-    (image_chartPreimage hD)
-  haveI : ConnectedSpace (sphDiamond α c : Set (ℝ × SphHemiCone α)) :=
-    isConnected_iff_connectedSpace.1 ⟨⟨_, zero_apex_mem_sphDiamond hc⟩, isPreconnected_sphDiamond c⟩
-  exact hh.symm.surjective.connectedSpace hh.symm.continuous
+    ConnectedSpace (diamondDomain e c) :=
+  chartDiamond_connectedSpace hc hD
 
 omit [Fact (0 < α)] in
 /-- **The diamond domain meets the singular set** when `e` reads the singular points of its
@@ -428,14 +551,11 @@ theorem diamondDomain_sing_nonempty
 
 /-- **The diamond domain of a static chart is Hausdorff and second countable**, with no hypothesis
 on the ambient space: it is homeomorphic, through `e`, to `D_c ⊆ ℝ × H_α` (`H_α` σ-compact,
-`SphHemiCone.instSigmaCompactSpace`). -/
+`SphHemiCone.instSigmaCompactSpace`); `chartDiamond_t2Space_secondCountable` at the apex. -/
 theorem diamondDomain_t2Space_secondCountable {c : ℝ}
     (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) :
-    T2Space (diamondDomain e c) ∧ SecondCountableTopology (diamondDomain e c) := by
-  have hh := e.homeomorphOfImageSubsetSource (s := (diamondDomain e c : Set N))
-    (t := (sphDiamond α c : Set (ℝ × SphHemiCone α))) (chartPreimage_le_chartSource _)
-    (image_chartPreimage hD)
-  exact ⟨hh.isEmbedding.t2Space, hh.isEmbedding.secondCountableTopology⟩
+    T2Space (diamondDomain e c) ∧ SecondCountableTopology (diamondDomain e c) :=
+  chartDiamond_t2Space_secondCountable hD
 
 /-- **The diamond domain of a static chart of a particle structure is a globally hyperbolic
 particle structure with a singular point** (N42 § 2): for `B = A.restrictOpens M_c` and every
@@ -514,7 +634,7 @@ theorem diamondDomain_lines_instance (hA : A.IsParticleStructure)
 
 end Particle
 
-/-! ## 5. At the vertex of `e(𝔢(L))` -/
+/-! ## 6. At the vertex of `e(𝔢(L))` -/
 
 /-- `ℝ^{1,2}`. -/
 local notation "𝕄" => Causal.Minkowski 2

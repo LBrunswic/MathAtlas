@@ -24,16 +24,25 @@ Imports strict GX modules only (lean-causal through them). **0 `sorry`**, standa
 * **§ 1, model-free in the structure.** `GX.SingularChartStructure.IsSpacelikeC1.of_local`: the
   `C¹` space-like clause is local (if `S` agrees near each of its points, on an open `O`, with a
   set carrying the clause, `S` carries it), every κ.
-* **§ 2, any particle-type structure with a static chart** (`A : SingularKStructure (−1) N`, `e` a
-  `ChartIso` from every Causality of record onto `staticCausality H_α`, `M_c = diamondDomain e c`,
-  `T = diamondSlice e c` of `GX.Lorentz.StaticParticleDomain`):
-  `GX.diamondDomain_staticLe_of_isCurve` (a causal curve of record of `B = A.restrictOpens M_c` is
-  a static causal curve in `D_c`), `GX.isClosed_diamondSlice`, `GX.diamondDomain_isAcausal_slice`
-  (`B.IsAcausal T`), `GX.diamondDomain_isEdgeless_slice` (`B.IsEdgeless T`, the neighbourhood
-  being all of `M_c`), `GX.diamondDomain_isSpacelikeC1_slice` (`B.IsSpacelikeC1 (T ∩ B.singᶜ)`,
-  given `hreg`: every regular point of `e.source` is in the source of an isomorphism `Γ` onto
-  `ũAdS₃` with `θ ∘ Γ = t ∘ e`), **`GX.diamondDomain_isCauchySurfaceFor`** (`T` a Cauchy surface of
-  record of `B` for `(C'.restrict M_c).toSubtype`, every `C'` of record) and
+* **§ 2, any particle-type structure with a static chart.** First for any chart
+  `e : N → ℝ × X`, `X` metric geodesic, a `ChartIso` from every Causality of record onto
+  `staticCausality X` (T-gx-chart-diamond-dedup moved these here from
+  `GX.Lorentz.CauchyLocalRegular`, same names), with `M_r = chartDiamond e a r` and the slice
+  `chartSlice` of `GX.Lorentz.StaticParticleDomain`: `GX.chartPreimage_staticLe_of_isCurve` (a
+  causal curve of record of `B = A.restrictOpens e⁻¹(W)` is a static causal curve in `W`, any open
+  `W` of the target), `GX.isClosed_chartSlice`, `GX.chartPreimage_isAcausal_slice` (`B.IsAcausal
+  T`), `GX.chartPreimage_isEdgeless_slice` (`B.IsEdgeless T`, the neighbourhood being all of
+  `e⁻¹(W)`), `GX.chartPreimage_isSpacelikeC1_slice` (`B.IsSpacelikeC1 (T ∩ B.singᶜ)`, given
+  `hreg`: every regular point of `e.source` is in the source of an isomorphism `Γ` onto `ũAdS₃`
+  with `θ ∘ Γ = t ∘ e + t₀`), **`GX.chartDiamond_isCauchySurfaceFor`** and
+  **`GX.chartDiamond_cauchyExtensionTargets`** (compactness in the superlevel form
+  `∀ c' > 0, IsCompact {x | c' ≤ r − d(a, x)}`). Then their instances at `X = H_α`, `a = apex`,
+  `r = c` (`M_c = diamondDomain e c`, `T = diamondSlice e c`, `t₀ = 0`, the superlevel sets from
+  `SphHemiCone.isCompact_superlevel_sub_rad`, so `c = π/2` is covered):
+  `GX.diamondDomain_staticLe_of_isCurve`, `GX.isClosed_diamondSlice`,
+  `GX.diamondDomain_isAcausal_slice`, `GX.diamondDomain_isEdgeless_slice`,
+  `GX.diamondDomain_isSpacelikeC1_slice`, **`GX.diamondDomain_isCauchySurfaceFor`** (`T` a Cauchy
+  surface of record of `B` for `(C'.restrict M_c).toSubtype`, every `C'` of record) and
   **`GX.diamondDomain_cauchyExtensionTargets`** (`(M_c, B, D) ∈ cauchyExtensionTargets`,
   `B.sing ≠ ∅`).
 * **§ 3, at the vertex of `e(𝔢(L))`.**
@@ -140,48 +149,48 @@ end SingularChartStructure
 
 /-! ## 2. The diamond domain of a static chart: the Cauchy surface of record -/
 
-section Particle
+section Chart
 
 open SingularChartStructure
 
-variable {N : Type} [TopologicalSpace N] {A : SingularKStructure (-1) N} {α : ℝ} [Fact (0 < α)]
-  {e : OpenPartialHomeomorph N (ℝ × SphHemiCone α)}
+variable {N : Type} [TopologicalSpace N] {A : SingularKStructure (-1) N}
+  {X : Type} [MetricSpace X] [Causal.GeodesicSpace X] {e : OpenPartialHomeomorph N (ℝ × X)}
 
-/-- **A causal curve of record of the diamond domain is a static causal curve** between any two
-parameters `0 ≤ u < v ≤ 1`, read in `D_c`. -/
-theorem diamondDomain_staticLe_of_isCurve {C' : Causal.Causality N}
+/-- **A causal curve of record of `e⁻¹(W)` is a static causal curve** between any two parameters
+`0 ≤ u < v ≤ 1`, read in `W` (any open `W` of the target). -/
+theorem chartPreimage_staticLe_of_isCurve {C' : Causal.Causality N}
     (hC' : C'.toPrecausality = A.precausality)
-    (he : Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e) {c : ℝ}
-    (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) {γ : ℝ → diamondDomain e c}
-    (hγ : (A.restrictOpens (diamondDomain e c)).IsCurve (KLe (-1)) γ) {u v : ℝ} (hu : 0 ≤ u)
+    (he : Causal.ChartIso C' (Causal.staticCausality X) e) {W : Opens (ℝ × X)}
+    (hW : (W : Set (ℝ × X)) ⊆ e.target) {γ : ℝ → chartPreimage e W}
+    (hγ : (A.restrictOpens (chartPreimage e W)).IsCurve (KLe (-1)) γ) {u v : ℝ} (hu : 0 ≤ u)
     (huv : u < v) (hv : v ≤ 1) :
-    Causal.staticLe (sphDiamond α c : Set (ℝ × SphHemiCone α)) (e (γ u)) (e (γ v)) := by
+    Causal.staticLe (W : Set (ℝ × X)) (e (γ u)) (e (γ v)) := by
   have hiso := isCausalIso_restrict_of_chartIso he (chartPreimage_le_chartSource _)
-    (image_chartPreimage hD)
-  have hj : CurveJoin ((A.restrictOpens (diamondDomain e c)).IsCurve (KLe (-1)))
-      (⊤ : Opens (diamondDomain e c)) (γ u) (γ v) :=
+    (image_chartPreimage hW)
+  have hj : CurveJoin ((A.restrictOpens (chartPreimage e W)).IsCurve (KLe (-1)))
+      (⊤ : Opens (chartPreimage e W)) (γ u) (γ v) :=
     ⟨fun r => γ (u + (v - u) * r), hγ.comp_affine hu huv hv, fun _ _ => trivial, by simp,
       by simp⟩
-  have hle : ((C'.restrict (diamondDomain e c)).toSubtype).le ⊤ (γ u) (γ v) := by
-    show ((C'.restrict (diamondDomain e c)).toSubtype).toPrecausality.le _ _ _
+  have hle : ((C'.restrict (chartPreimage e W)).toSubtype).le ⊤ (γ u) (γ v) := by
+    show ((C'.restrict (chartPreimage e W)).toSubtype).toPrecausality.le _ _ _
     rw [toPrecausality_restrict_toSubtype hC']
     exact Relation.TransGen.single hj
   have h2 := hiso.le_top_iff.1 hle
   exact Causal.staticLe.mono h2 (Causal.imageOpens_le _)
 
-omit [Fact (0 < α)] in
-/-- **The slice `t = 0` is closed** in the diamond domain. -/
-theorem isClosed_diamondSlice {c : ℝ} : IsClosed (diamondSlice e c) :=
+omit [Causal.GeodesicSpace X] in
+/-- **The slice `t = 0` is closed** in `e⁻¹(W)`. -/
+theorem isClosed_chartSlice {W : Opens (ℝ × X)} : IsClosed (chartSlice e W) :=
   isClosed_eq (continuous_fst.comp (e.continuousOn.comp_continuous continuous_subtype_val
     fun y => y.2.1)) continuous_const
 
 /-- **The slice `t = 0` is acausal for the causal curves of record** (FutPast's curves of the
 restricted structure): a causal curve of record from the slice to the slice is constant. -/
-theorem diamondDomain_isAcausal_slice {C' : Causal.Causality N}
+theorem chartPreimage_isAcausal_slice {C' : Causal.Causality N}
     (hC' : C'.toPrecausality = A.precausality)
-    (he : Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e) {c : ℝ}
-    (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) :
-    (A.restrictOpens (diamondDomain e c)).IsAcausal (diamondSlice e c) := by
+    (he : Causal.ChartIso C' (Causal.staticCausality X) e) {W : Opens (ℝ × X)}
+    (hW : (W : Set (ℝ × X)) ⊆ e.target) :
+    (A.restrictOpens (chartPreimage e W)).IsAcausal (chartSlice e W) := by
   rintro γ hγ - h0 h1 ⟨s, hs, hne⟩
   apply hne
   have h0' : (e (γ 0)).1 = 0 := h0
@@ -189,33 +198,34 @@ theorem diamondDomain_isAcausal_slice {C' : Causal.Causality N}
   have key : e (γ s) = e (γ 0) := by
     rcases hs.1.eq_or_lt with h | h
     · rw [← h]
-    · have hle0 := diamondDomain_staticLe_of_isCurve hC' he hD hγ le_rfl h hs.2
+    · have hle0 := chartPreimage_staticLe_of_isCurve hC' he hW hγ le_rfl h hs.2
       have ht1 : (e (γ s)).1 ≤ 0 := by
         rcases hs.2.eq_or_lt with h' | h'
         · rw [h']; exact h1'.le
-        · exact (diamondDomain_staticLe_of_isCurve hC' he hD hγ h.le h' le_rfl).1.trans h1'.le
+        · exact (chartPreimage_staticLe_of_isCurve hC' he hW hγ h.le h' le_rfl).1.trans h1'.le
       exact (hle0.eq_of_fst_eq (by linarith [hle0.1])).symm
   exact Subtype.ext (e.injOn (γ s).2.1 (γ 0).2.1 key)
 
-/-- **The slice `t = 0` is edgeless** (`bbsdef:locally_achronal_subset_edgeless`, with `U = M_c`
-at every point): every causal curve of record from the time-like past of a point of the slice to
-its time-like future meets the slice (the intermediate value theorem on `t ∘ e ∘ γ`). -/
-theorem diamondDomain_isEdgeless_slice {C' : Causal.Causality N}
+/-- **The slice `t = 0` is edgeless** (`bbsdef:locally_achronal_subset_edgeless`, with the
+neighbourhood all of `e⁻¹(W)` at every point): every causal curve of record from the time-like
+past of a point of the slice to its time-like future meets the slice (the intermediate value
+theorem on `t ∘ e ∘ γ`). -/
+theorem chartPreimage_isEdgeless_slice {C' : Causal.Causality N}
     (hC' : C'.toPrecausality = A.precausality)
-    (he : Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e) {c : ℝ}
-    (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) :
-    (A.restrictOpens (diamondDomain e c)).IsEdgeless (diamondSlice e c) := by
-  have hac := diamondDomain_isAcausal_slice hC' he hD
+    (he : Causal.ChartIso C' (Causal.staticCausality X) e) {W : Opens (ℝ × X)}
+    (hW : (W : Set (ℝ × X)) ⊆ e.target) :
+    (A.restrictOpens (chartPreimage e W)).IsEdgeless (chartSlice e W) := by
+  have hac := chartPreimage_isAcausal_slice hC' he hW
   refine ⟨IsAchronalFor.isLocallyAchronalFor hac.isAchronal, fun x hx => ⟨univ, univ_mem, ?_⟩⟩
   rintro γ hγ - ⟨δ, hδ, -, hδ0, hδ1⟩ ⟨η, hη, -, hη0, hη1⟩
   have hx' : (e x).1 = 0 := hx
   have ha : (e (γ 0)).1 ≤ 0 := by
-    have := (diamondDomain_staticLe_of_isCurve hC' he hD (hδ.mono fun _ _ h => KLt.kle h) le_rfl
+    have := (chartPreimage_staticLe_of_isCurve hC' he hW (hδ.mono fun _ _ h => KLt.kle h) le_rfl
       zero_lt_one le_rfl).1
     rw [hδ0, hδ1, hx'] at this
     exact this
   have hb : 0 ≤ (e (γ 1)).1 := by
-    have := (diamondDomain_staticLe_of_isCurve hC' he hD (hη.mono fun _ _ h => KLt.kle h) le_rfl
+    have := (chartPreimage_staticLe_of_isCurve hC' he hW (hη.mono fun _ _ h => KLt.kle h) le_rfl
       zero_lt_one le_rfl).1
     rw [hη0, hη1, hx'] at this
     exact this
@@ -225,58 +235,176 @@ theorem diamondDomain_isEdgeless_slice {C' : Causal.Causality N}
   obtain ⟨s, hs, hfs⟩ := intermediate_value_Icc zero_le_one hc ⟨ha, hb⟩
   exact ⟨s, hs, hfs⟩
 
-omit [Fact (0 < α)] in
+omit [Causal.GeodesicSpace X] in
 /-- **The `C¹` space-like clause off the line**: if every regular point of the source of `e` lies
-in the source of an isomorphism `Γ` onto `ũAdS₃` whose time `θ` is the static time `t` of `e`,
-then `(t = 0) ∩ M_c*` is a `C¹` embedded space-like surface (it is read in `Γ` as the slice
-`θ = 0` of `ũAdS₃`, `adsCoverStructure_isSpacelikeC1_adsSlice`, moved by `IsIso.isSpacelikeC1_image`
-along the inverse of `Γ` composed with the inclusion of `M_c`). -/
-theorem diamondDomain_isSpacelikeC1_slice
+in the source of an isomorphism `Γ` onto `ũAdS₃` whose time `θ` is the static time `t` of `e` up
+to a constant `t₀`, then `(t = 0) ∩ (e⁻¹(W))*` is a `C¹` embedded space-like surface (it is read
+in `Γ` as the slice `θ = t₀` of `ũAdS₃`, `adsCoverStructure_isSpacelikeC1_adsSlice`, moved by
+`IsIso.isSpacelikeC1_image` along the inverse of `Γ` composed with the inclusion of `e⁻¹(W)`). -/
+theorem chartPreimage_isSpacelikeC1_slice {t₀ : ℝ}
     (hreg : ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph N (AdSCover 2),
       A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧
-        ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1) {c : ℝ} :
-    (A.restrictOpens (diamondDomain e c)).IsSpacelikeC1
-      (diamondSlice e c ∩ (A.restrictOpens (diamondDomain e c)).singᶜ) := by
+        ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1 + t₀) {W : Opens (ℝ × X)} :
+    (A.restrictOpens (chartPreimage e W)).IsSpacelikeC1
+      (chartSlice e W ∩ (A.restrictOpens (chartPreimage e W)).singᶜ) := by
   apply IsSpacelikeC1.of_local
   rintro y ⟨-, hys⟩
   have hys' : (y : N) ∉ A.sing := hys
   obtain ⟨Γ, hΓ, hyΓ, hang⟩ := hreg y y.2.1 hys'
-  have hι := A.isIso_restrictOpens_incl (diamondDomain e c) ⟨y⟩
-  set Φ := ((diamondDomain e c).openPartialHomeomorphSubtypeCoe ⟨y⟩).trans Γ with hΦdef
-  have hΦ : (A.restrictOpens (diamondDomain e c)).IsIso adsCoverStructure Φ := hι.trans hΓ
+  have hι := A.isIso_restrictOpens_incl (chartPreimage e W) ⟨y⟩
+  set Φ := ((chartPreimage e W).openPartialHomeomorphSubtypeCoe ⟨y⟩).trans Γ with hΦdef
+  have hΦ : (A.restrictOpens (chartPreimage e W)).IsIso adsCoverStructure Φ := hι.trans hΓ
   have hψ := hΦ.symm
   have hΦs : ∀ x, x ∈ Φ.source ↔ (x : N) ∈ Γ.source := by
     intro x
     rw [hΦdef, OpenPartialHomeomorph.trans_source,
       TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_source]
     simp
-  have hΦa : ∀ x ∈ Φ.source, (Φ x).angle = (e x).1 := fun x hx =>
+  have hΦa : ∀ x ∈ Φ.source, (Φ x).angle = (e x).1 + t₀ := fun x hx =>
     hang x ((hΦs x).1 hx) x.2.1
-  have hT' : adsCoverStructure.IsSpacelikeC1 (adsSlice 0 ∩ Φ.symm.source) :=
+  have hT' : adsCoverStructure.IsSpacelikeC1 (adsSlice t₀ ∩ Φ.symm.source) :=
     IsSpacelikeC1.of_local fun z hz => ⟨Φ.symm.source, Φ.symm.open_source, hz.2,
-      adsSlice 0 ∩ adsCoverStructure.singᶜ, adsCoverStructure_isSpacelikeC1_adsSlice 0,
+      adsSlice t₀ ∩ adsCoverStructure.singᶜ, adsCoverStructure_isSpacelikeC1_adsSlice t₀,
       fun w hw => ⟨hw.1.1, by simp⟩, fun w hw => ⟨hw.1.1, hw.2⟩⟩
   have hB1 := hψ.isSpacelikeC1_image inter_subset_right (fun w _ => by simp) hT'
   refine ⟨Φ.source, Φ.open_source, (hΦs y).2 hyΓ, _, hB1, ?_, ?_⟩
   · rintro x ⟨⟨hxT, -⟩, hxΦ⟩
     refine ⟨Φ x, ⟨?_, Φ.map_source hxΦ⟩, Φ.left_inv hxΦ⟩
-    show (Φ x).angle = 0
+    show (Φ x).angle = t₀
     rw [hΦa x hxΦ]
-    exact hxT
+    have hxT' : (e x).1 = 0 := hxT
+    rw [hxT', zero_add]
   · rintro _ ⟨⟨z, ⟨hz0, hzs⟩, rfl⟩, hxΦ⟩
     have hzx : Φ (Φ.symm z) = z := Φ.right_inv hzs
     refine ⟨?_, fun hsing => ?_⟩
     · show (e (Φ.symm z : N)).1 = 0
-      rw [← hΦa _ hxΦ, hzx]
-      exact hz0
+      have h1 := hΦa _ hxΦ
+      rw [hzx] at h1
+      have hz0' : z.angle = t₀ := hz0
+      linarith
     · have := (hψ.1 z hzs).1 hsing
       simp at this
 
 /-- **The slice `t = 0` of the diamond domain is a Cauchy surface of record**
 (`IsCauchySurfaceFor`, DEC-269 (a)), for every Causality `C'` of record: `D` extends the
-precausality of `B = A.restrictOpens M_c`; the slice is closed, edgeless, locally acausal, `C¹`
+precausality of `B = A.restrictOpens M_r`; the slice is closed, edgeless, locally acausal, `C¹`
 space-like off the line, acausal for the curves of record, acausal and achronal for `D`, and a
-lean-causal Cauchy surface of `D`. -/
+lean-causal Cauchy surface of `D`. Compactness in the superlevel form, as `chartDiamond_causal`
+(a compact `closedBall a r` gives it by `isCompact_superlevel_diamondBound`). -/
+theorem chartDiamond_isCauchySurfaceFor
+    (hiso : ∀ C' : Causal.Causality N, C'.toPrecausality = A.precausality →
+      Causal.ChartIso C' (Causal.staticCausality X) e) {t₀ : ℝ}
+    (hreg : ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph N (AdSCover 2),
+      A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧
+        ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1 + t₀) {a : X} {r : ℝ}
+    (hK : ∀ c' : ℝ, 0 < c' → IsCompact {x : X | c' ≤ r - dist a x})
+    (hD : (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) ⊆ e.target)
+    {C' : Causal.Causality N} (hC' : C'.toPrecausality = A.precausality) :
+    (A.restrictOpens (chartDiamond e a r)).IsCauchySurfaceFor
+      ((C'.restrict (chartDiamond e a r)).toSubtype) (chartSlice e (StaticGraph.staticDiamond a 0 r)) := by
+  have hac := chartPreimage_isAcausal_slice hC' (hiso C' hC') hD
+  obtain ⟨-, -, -, -, hS, hacc, hach⟩ := chartDiamond_causal (hiso C' hC') hK hD
+  exact ⟨toPrecausality_restrict_toSubtype hC', ⟨isClosed_chartSlice,
+    chartPreimage_isEdgeless_slice hC' (hiso C' hC') hD, hac.isLocallyAchronalFor,
+    chartPreimage_isSpacelikeC1_slice hreg⟩, hac, hacc, hach, hS⟩
+
+/-- **The diamond domain of any static chart of a particle structure is a member of the Cauchy
+class** (DEC-286), connected, for every Causality `C'` of record, the slice `t = 0` a Cauchy
+surface of record; compactness in the superlevel form, `X` second countable. -/
+theorem chartDiamond_cauchyExtensionTargets [SecondCountableTopology X]
+    (hA : A.IsParticleStructure)
+    (hiso : ∀ C' : Causal.Causality N, C'.toPrecausality = A.precausality →
+      Causal.ChartIso C' (Causal.staticCausality X) e) {t₀ : ℝ}
+    (hreg : ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph N (AdSCover 2),
+      A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧
+        ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1 + t₀) {a : X} {r : ℝ}
+    (hr : 0 < r) (hK : ∀ c' : ℝ, 0 < c' → IsCompact {x : X | c' ≤ r - dist a x})
+    (hD : (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) ⊆ e.target) :
+    ConnectedSpace (chartDiamond e a r) ∧
+      ∀ C' : Causal.Causality N, C'.toPrecausality = A.precausality →
+        cauchyExtensionTargets (chartDiamond e a r) (A.restrictOpens (chartDiamond e a r))
+            ((C'.restrict (chartDiamond e a r)).toSubtype) ∧
+          (A.restrictOpens (chartDiamond e a r)).IsCauchySurfaceFor
+            ((C'.restrict (chartDiamond e a r)).toSubtype)
+            (chartSlice e (StaticGraph.staticDiamond a 0 r)) := by
+  obtain ⟨hT2, hSC⟩ := chartDiamond_t2Space_secondCountable (e := e) hD
+  have hB : (A.restrictOpens (chartDiamond e a r)).IsParticleStructure := hA.restrictOpens
+  refine ⟨chartDiamond_connectedSpace hr hD, fun C' hC' => ?_⟩
+  have hS := chartDiamond_isCauchySurfaceFor hiso hreg hK hD hC'
+  obtain ⟨hcaus, -⟩ := chartDiamond_causal (hiso C' hC') hK hD
+  exact ⟨⟨⟨⟨hT2, hSC, hB⟩, hcaus⟩, _, hS⟩, hS⟩
+
+end Chart
+
+section Particle
+
+open SingularChartStructure
+
+variable {N : Type} [TopologicalSpace N] {A : SingularKStructure (-1) N} {α : ℝ} [Fact (0 < α)]
+  {e : OpenPartialHomeomorph N (ℝ × SphHemiCone α)}
+
+omit [Fact (0 < α)] in
+/-- `hreg` with no time offset is `hreg` with the offset `t₀ = 0`. -/
+private theorem hreg_add_zero
+    (hreg : ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph N (AdSCover 2),
+      A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧
+        ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1) :
+    ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph N (AdSCover 2),
+      A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧
+        ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1 + 0 := fun y hy hys =>
+  (hreg y hy hys).imp fun _ h => ⟨h.1, h.2.1, fun z hz hz' => by rw [add_zero]; exact h.2.2 z hz hz'⟩
+
+/-- **A causal curve of record of the diamond domain is a static causal curve** between any two
+parameters `0 ≤ u < v ≤ 1`, read in `D_c`: `chartPreimage_staticLe_of_isCurve` at `W = D_c`. -/
+theorem diamondDomain_staticLe_of_isCurve {C' : Causal.Causality N}
+    (hC' : C'.toPrecausality = A.precausality)
+    (he : Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e) {c : ℝ}
+    (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) {γ : ℝ → diamondDomain e c}
+    (hγ : (A.restrictOpens (diamondDomain e c)).IsCurve (KLe (-1)) γ) {u v : ℝ} (hu : 0 ≤ u)
+    (huv : u < v) (hv : v ≤ 1) :
+    Causal.staticLe (sphDiamond α c : Set (ℝ × SphHemiCone α)) (e (γ u)) (e (γ v)) :=
+  chartPreimage_staticLe_of_isCurve hC' he hD hγ hu huv hv
+
+omit [Fact (0 < α)] in
+/-- **The slice `t = 0` is closed** in the diamond domain. -/
+theorem isClosed_diamondSlice {c : ℝ} : IsClosed (diamondSlice e c) :=
+  isClosed_chartSlice (W := sphDiamond α c)
+
+/-- **The slice `t = 0` is acausal for the causal curves of record** (FutPast's curves of the
+restricted structure): `chartPreimage_isAcausal_slice` at `W = D_c`. -/
+theorem diamondDomain_isAcausal_slice {C' : Causal.Causality N}
+    (hC' : C'.toPrecausality = A.precausality)
+    (he : Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e) {c : ℝ}
+    (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) :
+    (A.restrictOpens (diamondDomain e c)).IsAcausal (diamondSlice e c) :=
+  chartPreimage_isAcausal_slice hC' he hD
+
+/-- **The slice `t = 0` is edgeless** (`bbsdef:locally_achronal_subset_edgeless`, with `U = M_c`
+at every point): `chartPreimage_isEdgeless_slice` at `W = D_c`. -/
+theorem diamondDomain_isEdgeless_slice {C' : Causal.Causality N}
+    (hC' : C'.toPrecausality = A.precausality)
+    (he : Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e) {c : ℝ}
+    (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) :
+    (A.restrictOpens (diamondDomain e c)).IsEdgeless (diamondSlice e c) :=
+  chartPreimage_isEdgeless_slice hC' he hD
+
+omit [Fact (0 < α)] in
+/-- **The `C¹` space-like clause off the line**: if every regular point of the source of `e` lies
+in the source of an isomorphism `Γ` onto `ũAdS₃` whose time `θ` is the static time `t` of `e`,
+then `(t = 0) ∩ M_c*` is a `C¹` embedded space-like surface: `chartPreimage_isSpacelikeC1_slice`
+at `W = D_c`, `t₀ = 0`. -/
+theorem diamondDomain_isSpacelikeC1_slice
+    (hreg : ∀ y ∈ e.source, y ∉ A.sing → ∃ Γ : OpenPartialHomeomorph N (AdSCover 2),
+      A.IsIso adsCoverStructure Γ ∧ y ∈ Γ.source ∧
+        ∀ z ∈ Γ.source, z ∈ e.source → (Γ z).angle = (e z).1) {c : ℝ} :
+    (A.restrictOpens (diamondDomain e c)).IsSpacelikeC1
+      (diamondSlice e c ∩ (A.restrictOpens (diamondDomain e c)).singᶜ) :=
+  chartPreimage_isSpacelikeC1_slice (hreg_add_zero hreg) (W := sphDiamond α c)
+
+/-- **The slice `t = 0` of the diamond domain is a Cauchy surface of record**
+(`IsCauchySurfaceFor`, DEC-269 (a)), for every Causality `C'` of record:
+`chartDiamond_isCauchySurfaceFor` at `X = H_α`, `a = apex`, `r = c`, `t₀ = 0`, the superlevel
+sets from `SphHemiCone.isCompact_superlevel_sub_rad` (so `c = π/2` is covered). -/
 theorem diamondDomain_isCauchySurfaceFor
     (hiso : ∀ C' : Causal.Causality N, C'.toPrecausality = A.precausality →
       Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e)
@@ -286,16 +414,14 @@ theorem diamondDomain_isCauchySurfaceFor
     (hc : c ≤ Real.pi / 2) (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target)
     {C' : Causal.Causality N} (hC' : C'.toPrecausality = A.precausality) :
     (A.restrictOpens (diamondDomain e c)).IsCauchySurfaceFor
-      ((C'.restrict (diamondDomain e c)).toSubtype) (diamondSlice e c) := by
-  have hac := diamondDomain_isAcausal_slice hC' (hiso C' hC') hD
-  obtain ⟨-, -, -, -, hS, hacc, hach⟩ := diamondDomain_causal (hiso C' hC') hc hD
-  exact ⟨toPrecausality_restrict_toSubtype hC', ⟨isClosed_diamondSlice,
-    diamondDomain_isEdgeless_slice hC' (hiso C' hC') hD, hac.isLocallyAchronalFor,
-    diamondDomain_isSpacelikeC1_slice hreg⟩, hac, hacc, hach, hS⟩
+      ((C'.restrict (diamondDomain e c)).toSubtype) (diamondSlice e c) :=
+  chartDiamond_isCauchySurfaceFor hiso (hreg_add_zero hreg)
+    (fun _ h => SphHemiCone.isCompact_superlevel_sub_rad hc h) hD hC'
 
 /-- **The diamond domain is a member of the Cauchy class with a singular point** (DEC-286):
 `(M_c, B, D) ∈ cauchyExtensionTargets` for every Causality `C'` of record, the slice `t = 0` a
-Cauchy surface of record, and `B.sing` non-empty. -/
+Cauchy surface of record (`chartDiamond_cauchyExtensionTargets` at the apex), and `B.sing`
+non-empty (`diamondDomain_sing_nonempty`). -/
 theorem diamondDomain_cauchyExtensionTargets (hA : A.IsParticleStructure)
     (hiso : ∀ C' : Causal.Causality N, C'.toPrecausality = A.precausality →
       Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e)
@@ -309,11 +435,10 @@ theorem diamondDomain_cauchyExtensionTargets (hA : A.IsParticleStructure)
         cauchyExtensionTargets (diamondDomain e c) (A.restrictOpens (diamondDomain e c))
             ((C'.restrict (diamondDomain e c)).toSubtype) ∧
           (A.restrictOpens (diamondDomain e c)).IsCauchySurfaceFor
-            ((C'.restrict (diamondDomain e c)).toSubtype) (diamondSlice e c) := by
-  obtain ⟨-, -, hne, hrest⟩ := diamondDomain_isGHParticle hA hiso hsing hc0 hc hD
-  refine ⟨hne, fun C' hC' => ?_⟩
-  have hS := diamondDomain_isCauchySurfaceFor hiso hreg hc hD hC'
-  exact ⟨⟨(hrest C' hC').1, _, hS⟩, hS⟩
+            ((C'.restrict (diamondDomain e c)).toSubtype) (diamondSlice e c) :=
+  ⟨diamondDomain_sing_nonempty hsing hc0 hD,
+    (chartDiamond_cauchyExtensionTargets hA hiso (hreg_add_zero hreg) hc0
+      (fun _ h => SphHemiCone.isCompact_superlevel_sub_rad hc h) hD).2⟩
 
 end Particle
 
