@@ -2297,3 +2297,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - delegated rulings: DEC-288 (the three readings of N44 § 3), DEC-289 (« complete » as CompleteSpace plus GeodesicSpace, Hopf–Rinow–Cohn-Vossen a named cited input); T-bbs-s7-fuchsian-spacetime needs-ruling → planned
 - gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
 - next: T-bbs-elliptic-every-angle, T-bbs-s7-cone-surface
+
+## 2026-12-05 20:30 · wave of 2 · T-bbs-elliptic-every-angle, T-bbs-s7-cone-surface
+- T-bbs-elliptic-every-angle: Γ_p at a time-like point contains every rotation; circles of every cone angle θ > 0; e(𝔢(L)) a particle structure of angle θ at every κ, massive iff θ < 2π; kb 0344 superseded; audit clean
+- T-bbs-s7-cone-surface: hyperbolic cone surfaces of record (HypConeStructure: atlas into S_n = n^⊥ ∩ AdS₃, cone charts onto HypPlaneCone α, a compatible metric IsConeMetric separately); instances one cone point and S_n; audit minor (two-sheet caveat and a checklist word fixed by the master)
+- lean-gx: 252 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 77a65f1f 7bfec85f f09e5b01 (ledgers last)
+- wall time: 19:10–20:30; agents in parallel: 2
+- next: T-bbs-s7-fuchsian-kstructure (its dependency now done)
