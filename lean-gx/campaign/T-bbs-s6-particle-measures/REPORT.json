@@ -1,0 +1,67 @@
+{
+ "target": "T-bbs-s6-particle-measures",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/ParticleMeasures.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "labels": [],
+ "status": "closed",
+ "decls": [
+  "GX.denseDiracMeasure",
+  "GX.denseDiracMeasure_sFinite",
+  "GX.denseDiracMeasure_isOpenPosMeasure",
+  "GX.staticCausality_measuresNear",
+  "GX.SphHemiCone.sigmaCompactSpace",
+  "GX.SphHemiCone.separableSpace",
+  "GX.AdSHemi.separableSpace",
+  "GX.SingularChartStructure.exists_separableStaticChartIso",
+  "GX.SingularChartStructure.IsParticleStructure.modelMeasuresLocal",
+  "GX.SingularChartStructure.IsParticleStructure.K_monotone_of_stronglyCausal",
+  "GX.SingularChartStructure.IsParticleStructure.exists_admissiblePast_of_lindelof",
+  "GX.SingularChartStructure.IsParticleStructure.exists_admissibleFuture_of_lindelof",
+  "GX.SingularChartStructure.IsParticleStructure.exists_admissiblePast",
+  "GX.SingularChartStructure.IsParticleStructure.exists_admissibleFuture",
+  "GX.SingularChartStructure.IsParticleStructure.exists_admissible_past_future",
+  "GX.exists_particleMeasures_instance"
+ ],
+ "roadmap_items": {
+  "statement: every T2, second countable, strongly causal particle structure at κ = −1, with its Borel σ-algebra, carries measures admissible in the past and in the future for the Causality of record": "proved: IsParticleStructure.exists_admissiblePast, exists_admissibleFuture, exists_admissible_past_future (every C with C.toPrecausality = A.precausality, C.StronglyCausal)",
+  "(a) model: ν a Dirac sum on a countable dense set, μ = (dt ⊗ ν).toFinite restricted to a small causally convex open set": "proved: denseDiracMeasure (weights 1; s-finite is all the null-frontier lemma asks), staticCausality_measuresNear (one measure both ways in the model); the open set is lean-causal's staticCausality.stronglyCausalOpen rather than a static diamond; X separable and σ-compact proved for both models (SphHemiCone.sigmaCompactSpace, AdSHemi.separableSpace)",
+  "(b) transfer through exists_staticChartIso's chart by ChartIso.exists_admissiblePastOn / FutureOn": "proved: modelMeasuresLocal, through exists_separableStaticChartIso (exists_staticChartIso's proof with separability of the model added, since the existential of the strict lemma hides it)",
+  "(c) gluing by exists_admissiblePast_of_local / Future, hK by K_monotone with S = ∅": "proved: exists_admissiblePast_of_lindelof / Future, K_monotone_of_stronglyCausal"
+ },
+ "hypotheses": [
+  {"roadmap": "T2, second countable", "here": "carried; generalised", "note": "the gluing form takes T2, Lindelöf, first countable (…_of_lindelof); the local form modelMeasuresLocal takes R1Space only"},
+  {"roadmap": "strongly causal", "here": "carried", "note": "DEC-7's StronglyCausal, used by the chart transfer (causal convexity of e⁻¹(U')) and for IsCausal in K_monotone"},
+  {"roadmap": "M's Borel σ-algebra", "here": "carried", "note": "[MeasurableSpace M] [BorelSpace M]"}
+ ],
+ "instances": [
+  "GX.exists_particleMeasures_instance: the static diamond domain M_c about the vertex of e(𝔢(L)), L the elliptic circle of cone angle π (from exists_staticParticleDomain_instance): an open M of Susp (BiSusp L), T2, second countable, the restricted structure a particle structure with non-empty singular set, adsParticleCausality strongly causal (GloballyHyperbolic.stronglyCausal with tarentin_particle), and with letI := borel M a measure admissible in the past and one admissible in the future, as a Lean term",
+  "the new hypotheses of the model lemma staticCausality_measuresNear (SeparableSpace X, SigmaCompactSpace X, Borel) are discharged at both models: SphHemiCone α (Fact (0 < α)) by SphHemiCone.sigmaCompactSpace / separableSpace, AdSHemi d by AdSHemi.separableSpace (σ-compact from local compactness and second countability); used in exists_separableStaticChartIso"
+ ],
+ "findings": [
+  "N43 § 2 [r] is confirmed: every step closes with the strict library, lean-causal at the pin, and two small model facts the note did not list: the separability (hence σ-compactness) of SphHemiCone α and AdSHemi 2, which exists_staticChartIso's existential does not expose. The note's « σ-compact once second countable » is proved per model rather than derived, since second countability of X is not a consequence of M's.",
+  "Causal.MeasureTransfer (and Causal.SFATransfer) had no olean at lean-gx's pin before this target; `lake build Causal.MeasureTransfer` built them from cache in a second. Graduation of this file needs them in the strict build."
+ ],
+ "questions": [
+  "« Measures admissible in the past and in the future » is read as two measures μ₋, μ₊ (prop:mesure_admissible's form). The model lemma gives one measure for both, but the global gluing of lean-causal returns each existentially; whether a single measure does both at a particle structure is not attempted (N43 § 2 leaves it to the closer and does not ask it)."
+ ],
+ "extra_decls": [
+  "GX.denseDiracMeasure",
+  "GX.staticCausality_measuresNear",
+  "GX.SphHemiCone.sigmaCompactSpace",
+  "GX.SphHemiCone.separableSpace",
+  "GX.AdSHemi.separableSpace",
+  "GX.SingularChartStructure.exists_separableStaticChartIso"
+ ],
+ "kb_proposals": [
+  "A separable non-empty metric space carries an s-finite measure positive on every non-empty open set, the Dirac sum on its dense sequence (GX.denseDiracMeasure); with lean-causal's static restriction lemmas this gives admissible measures in every neighbourhood of every static ℝ × X with X separable and σ-compact (GX.staticCausality_measuresNear), a model-free candidate for lean-causal's MeasuresEAlpha.",
+  "lean-causal's staticCausality.stronglyCausalOpen (Causal/Model/StaticCauchy.lean) is the cheapest source of causally convex open neighbourhoods in ℝ × X; no diamond construction is needed.",
+  "exists_staticChartIso hides the model's separability; a closer who needs a measure on the model should use exists_separableStaticChartIso (or add the clause to the strict lemma at graduation)."
+ ],
+ "notes": "Sorry-free, passes `lake env lean -DwarningAsError=true`, no linter option set, one `omit … in` for a lemma that does not use the measurable variables. Builds as GXScaffold.Lorentz.ParticleMeasures; the scaffold root elaborates with it; elaborated after `import GX` with no name clash; causal_import_gate ok. Imports Causal.MeasureTransfer, Causal.Model.MeasuresEAlpha, Causal.Model.StaticCauchy directly (DEC-33, Lorentz directory). The roadmap title names lean-gx/GX/Lorentz/ParticleMeasures.lean; the dispatch put the file in the scaffold, so graduation is a move."
+}

@@ -744,3 +744,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0739](entries/0739-a-single-time-like-curve-of-record-gives.md) | pattern | A single time-like curve of record gives lt ⊤ for adsParticleCausality by Relation.TransGe |
 | [0740](entries/0740-for-pastfor-futfor-single-curves-not-cha.md) | pattern | For pastFor/futFor (single curves, not chains), build the curve from Causal.staticLt_of_ba |
 | [0741](entries/0741-when-mem-closure-image-is-fed-to-closure.md) | pattern | When mem_closure_image is fed to closure_mono with a goal about Subtype.val, give closure_ |
+| [0742](entries/0742-sphhemicone-0-is-compact-gx-sphhemicone.md) | pattern | SphHemiCone α (α > 0) is σ-compact (GX.SphHemiCone.instSigmaCompactSpace |
+| [0743](entries/0743-to-get-t2space-and-secondcountabletopolo.md) | pattern | To get T2Space and SecondCountableTopology on a chart preimage M_c = chartPreimage e V, us |
+| [0744](entries/0744-the-chart-of-exists-particlestaticchart.md) | pattern | The chart of exists_particleStaticChart is existential, so a new clause about it (as hreg) |
+| [0745](entries/0745-a-separable-non-empty-metric-space-carri.md) | pattern | A separable non-empty metric space carries an s-finite measure positive on every non-empty |
+| [0746](entries/0746-lean-causal-s-staticcausality-stronglyca.md) | pattern | lean-causal's staticCausality.stronglyCausalOpen (Causal/Model/StaticCauchy.lean) is the c |
+| [0747](entries/0747-exists-staticchartiso-hides-the-model-s.md) | pattern | exists_staticChartIso hides the model's separability; a closer who needs a measure on the  |

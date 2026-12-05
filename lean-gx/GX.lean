@@ -241,6 +241,8 @@ import GX.Lorentz.StaticGraph
 import GX.Lorentz.StaticParticleDomain
 import GX.Lorentz.StaticParticleCauchy
 import GX.Lorentz.ClosureEdgeless
+import GX.Lorentz.ParticleCauchyLocal
+import GX.Lorentz.ParticleMeasures
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
