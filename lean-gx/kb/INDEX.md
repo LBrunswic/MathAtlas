@@ -928,3 +928,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0923](entries/0923-gx-exists-strictmono-bdangle-smul-and-gx.md) | pattern | GX.exists_strictMono_bdAngle_smul and GX.exists_bdAngle_isoCurve do not export continuity |
 | [0924](entries/0924-a-local-lift-through-the-angle-chart-bda.md) | pattern | A local lift through the angle chart bdAngle |
 | [0925](entries/0925-isofutarc-hides-its-curve-to-argue-along.md) | pattern | IsoFutArc hides its curve. To argue along a radial segment [sigma, t] of the apex leaf, re |
+| [0926](entries/0926-at-a-light-like-p-q-arcvec-p-w-t-sin-t-2.md) | pattern | At a light-like p, Q(arcVec p w t) = sin t (2 cos t B(p,w) + sin t Q(w)) is GX.minkQ_arcVe |
+| [0927](entries/0927-a-ray-is-light-like-iff-it-lies-in-h-h.md) | pattern | A ray is light-like iff it lies in ∂H²₊ ∪ ∂H²₋ |
+| [0928](entries/0928-a-bound-near-both-apices-of-a-suspension.md) | pattern | A bound near both apices of a suspension at once |
+| [0929](entries/0929-transferring-a-property-of-the-regular-p.md) | pattern | Transferring a property of the regular points near p̄ in 𝔢(L) to a point x with IsApexLink |
+| [0930](entries/0930-the-image-orbitmk-s-of-an-open-invariant.md) | pattern | The image orbitMk '' S of an open invariant set S of a Multiplicative Z-space with a homeo |
+| [0931](entries/0931-a-boost-invariant-transverse-coordinate.md) | pattern | A boost-invariant transverse coordinate on HS^2 \ boundary is GX.hsTorusTau sigma = x1/sqr |
+| [0932](entries/0932-to-invert-log-1-u-1-u-use-tanh-of-half-o.md) | pattern | To invert log((1+u)/(1-u)) use tanh of half of it (GX.hsTorus_tanh_log) and cosh^2 (1 - ta |
