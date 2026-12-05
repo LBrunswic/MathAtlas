@@ -1,0 +1,38 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-cusp-extreme-types",
+  "files": ["scaffold/GXScaffold/BBS/HSCuspExtreme.lean", "scaffold/GXScaffold.lean (one import line added)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "research": {
+    "note": "N52 § 4 (papers/bbs/NOTES-3+1.md), every claim proved, 0 sorry. No label is marked (research target; BBS l.880-891 are already curated under bbsprop:classising through HSClassification). Closes HSClassification SCOPE (a) for the cuspidal / extreme BTZ-like types and HSBTZSphere SCOPE (c).",
+    "claims": [
+      {"claim": "(1) for b : Bool and HS.region p = bdPiece b, circles C with C.pt = p of type .cuspidal b and of type .extremeBTZ b",
+       "status": "proved (strengthened: the lifted-circle lemma holds at every light-like p and through every non-tangent direction)",
+       "decls": ["GX.exists_isLiftedDev_mem_image_of_null", "GX.nullPairing_neg_link", "GX.exists_nullPairing_neg", "GX.exists_image_nullPairing_neg", "GX.exists_image_nullPairing_pos", "GX.exists_hasType_cuspidal", "GX.exists_hasType_extremeBTZ", "GX.exists_hasType_cusp_extreme"]},
+      {"claim": "(2) their suspensions: for every C of type .cuspidal b or .extremeBTZ b and every Δ : C.DevData, IsSingularHSSurface, BiSusp L ≃ₜ Sph2, IsPositive and IsPositiveGlue",
+       "status": "proved (strengthened: also IsCausal, sing = {p̄, −p̄}, the link at p̄ is C of type t and the link at −p̄ is C.antipode of type t.antipode)",
+       "decls": ["GX.LinkType.IsCuspExtreme", "GX.LinkType.IsCuspExtreme.antipode", "GX.GammaLinkCircle.cuspExtreme_data", "GX.GammaLinkCircle.cuspExtreme_isPositive", "GX.GammaLinkCircle.cuspExtreme_isPositiveGlue", "GX.GammaLinkCircle.cuspExtreme_isCausalLine", "GX.GammaLinkCircle.DevData.cuspExtreme_hsSphere"]},
+      {"claim": "instance: all four types, at a point of ∂ℍ²₊ (b = true) and at a point of ∂ℍ²₋ (b = false), each with developing data and its sphere",
+       "status": "proved",
+       "decls": ["GX.exists_cuspExtreme_hsSphere", "GX.exists_cuspExtreme_hsSphere_bdPlus_bdMinus"]}
+    ],
+    "route": "As exists_hasType_btz, with A = GammaP.nullBoost hp 1 ≠ 1 (Causal.Flat.nullRot_ne_one through GX), a lift g with a fixed point (exists_lift_fixed), parabolic (isParabolic_iff_ne_one_of_lift). The directions fixed by g are the tangent ones: g t = t gives A • σ = σ, hence σ ∈ tangentDirs p by GammaP.smul_eq_iff_of_null (no new lemma needed). Through σ = dirOf p w₀ with B(p, w₀) < 0 (exists_minkB_neg), resp. its opposite −σ, the quotient of the component of {x < g^{±1} x} through a lift of σ (exists_gammaLinkCircle_quotient_of_lt_apply) has a developed image containing σ; IsLiftedDev.null_degree_zero leaves only {B(p,·) < 0}, resp. {B(p,·) > 0}, which are i⁺(ℓ(p)) / i⁻(ℓ(p)) ∖ T at ∂ℍ²₊ and i⁻(ℓ(p)) / i⁺(ℓ(p)) ∖ T at ∂ℍ²₋ (iPlus_of_bdPlus, lightDomain_hypPlus_eq, lightDomain_deSitter_eq, nullNonneg_sdiff). The type is read directly from PairType; bdPlus_degree_zero_iff / image_clash are not needed. Positivity: library reading by isPositive_of_fixed; the IsPositiveGlue clauses are vacuous (light-like p kills the time-like and space-like clauses; a fixed point of f kills degree ≥ 2 by GTilde.degree_clash). Causality by isCausalLine_iff (neither Misner nor of high degree)."
+  },
+  "instances": [
+    "GX.exists_cuspExtreme_hsSphere_bdPlus_bdMinus : at some p with HS.region p = .bdPlus, circles of type .cuspidal true and .extremeBTZ true, and at some p with HS.region p = .bdMinus, circles of type .cuspidal false and .extremeBTZ false, each with Δ : C.DevData whose suspension is IsSingularHSSurface, ≃ₜ Sph2, IsCausal, IsPositive, IsPositiveGlue, sing = {north, south} (points from HS.piece_nonempty)",
+    "GX.LinkType.IsCuspExtreme (the one new definition, a predicate on LinkType): ⟨true, Or.inl rfl⟩ : (LinkType.cuspidal true).IsCuspExtreme; it is the hypothesis of cuspExtreme_hsSphere, discharged in the instance by ⟨b, ht⟩"
+  ],
+  "findings": [],
+  "questions": [
+    "The extreme BTZ-like image is read as i^∓(ℓ(p)) minus the two tangent directions (PairType of HSClassification, OQ-116 (b)), not the printed closed arc of l.887-888 / l.889-891; this file takes the library's reading and adds nothing to it."
+  ],
+  "extra_decls": ["GX.exists_isLiftedDev_mem_image_of_null", "GX.exists_nullPairing_neg", "GX.nullPairing_neg_link"],
+  "kb_proposals": [
+    "At a light-like p, a degree-0 circle through any non-tangent direction is exists_isLiftedDev_mem_image_of_null (HSCuspExtreme); the fixed directions of a lift of A ≠ 1 in Γ_p are the tangent ones by GammaP.smul_eq_iff_of_null, no separate lemma needed.",
+    "The light-like degree-0 types are read off IsLiftedDev.null_degree_zero (image {B(p,·) < 0} or {B(p,·) > 0}) more directly than through bdPlus_degree_zero_iff; then rewrite iPlus/iMinus with iPlus_of_bdPlus, lightDomain_hypPlus_eq, lightDomain_deSitter_eq, nullNonneg_sdiff."
+  ],
+  "notes": "Elaborates with -DwarningAsError=true, sets no linter option, imports only GX.BBS.HSBTZSphere. lake build GXScaffold.BBS.HSCuspExtreme green (no GX or mathlib rebuild); the file with its import replaced by `import GX` and the whole scaffold root both elaborate (no name clash). scripts/causal_import_gate.py ok. Ready to graduate to GX/BBS/HSCuspExtreme.lean as is. SCOPE (a): the reading of the extreme BTZ-like sphere as bbsthm:thierry case (2)'s second alternative is left to T-bbs-thierry-extreme-realised."
+}
