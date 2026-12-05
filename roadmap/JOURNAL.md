@@ -2349,3 +2349,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: e847699a 8dda34da
 - next: T-bbs-s7-fuchsian-spacetime, the assembly of bbslem:spacetime_particle_corresponding_singular
+
+## 2026-12-05 · wave of 1 · T-bbs-s7-fuchsian-spacetime
+- T-bbs-s7-fuchsian-spacetime: closed 1/1 labels; bbslem:spacetime_particle_corresponding_singular MARKED (DEC-284, DEC-288, DEC-289, DEC-290); audit minor (two docstring wordings, fixed before graduation)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red (/restate's) and test_no_model_in_gates, which reruns it
+- commits: feeb7091 34074245
+- next: no BBS closer ready; plan (§ 7 surgery near a singular line point, static-maximal, what remains outside the Geroch engine)
