@@ -2261,3 +2261,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 6811fae9 97130390 74ee17da (ledgers last) and 49b1e90d (a blocker re-pointed after a refused status)
 - wall time: 14:35–15:40; agents in parallel: 2
 - next: the planner; the remaining BBS global results wait on the author (Geroch engine, ghtime's levels, OQ-175)
+
+## 2026-12-05 16:00 · plan (BBS, thirty-seventh)
+- planner: N44. § 1 the diamond-lemma cleanup and its trap (c = π/2: compactness in the superlevel form); § 2 the § 6.4 definitions are marked but had no κ = −1 instance with a particle (curation); § 3 § 7's first lemma needs no engine: M(S) is conformally the static spacetime ℝ × S, with an explicit chart onto the static cone domain at the cone point (a route: hyperbolic cone, Fuchsian chart, Fuchsian spacetime); § 4 the surgery and the non-uniqueness remark stay out of reach; § 5 the other candidates unchanged
+- ready: T-gx-chart-diamond-dedup (exclusive cleanup), T-bbs-s6-gh-record-instances (master, curation), T-bbs-s7-hyp-cone (HypPlaneCone); planned T-bbs-s7-fuchsian-chart, T-bbs-s7-fuchsian-spacetime (bbslem:spacetime_particle_corresponding_singular)
+- no delegated ruling yet (three readings proposed for the Fuchsian spacetime, to be ruled when it is dispatched)
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-gx-chart-diamond-dedup (alone in lean-gx), T-bbs-s6-gh-record-instances by the master; then T-bbs-s7-hyp-cone

@@ -7734,3 +7734,278 @@ lemmas.
   against `IsIso.trans`.
 - **§ 5:** `lake build GX` green with `sphDiamond` defined through `staticDiamond` and
   `lipschitzWith_sub_rad` gone.
+
+## N44 (2026-12-05) — after `ParticleGeroch` and `CauchyLocalRegular`: the chart-diamond cleanup, with one hypothesis to weaken so that no strict statement is lost; § 7's first lemma, `bbslem:spacetime_particle_corresponding_singular`, is engine-free: `M(S)` is conformally the static spacetime `ℝ × S` over the hyperbolic cone surface, its Fuchsian chart into the static model `ℝ × H_α` is an exact law-of-cosines identity, and its global hyperbolicity is lean-causal's static theorem for a proper `S`; the definitions of record of § 6.4 gain an instance with a particle; what else is open waits on the author or has no route
+
+*The planner's entry (plan of 2026-12-05, BBS, thirty-seventh), for the new targets
+T-gx-chart-diamond-dedup and T-bbs-s7-hyp-cone (ready), T-bbs-s6-gh-record-instances (ready,
+master), T-bbs-s7-fuchsian-chart and T-bbs-s7-fuchsian-spacetime (planned), and the refined
+T-bbs-s6-uniqueness-remark and T-bbs-s6-static-maximal. **[l]** quotes a strict declaration of
+lean-gx at the hub's `HEAD` f1e6c100, or of lean-causal at lean-gx's pin (read in
+`lean-gx/.lake/packages/Causal/lean-causal/`), with file and line; **[p]** quotes the paper
+(`papers/bbs/legacy/labeled/colI_v1.tex`). **[r]** is the planner's reasoning, checked against
+the declarations it names, not compiled. The brief asked for BBS work that does not depend on
+T-ett-geroch-engine-strict, T-bbs-s6-ghtime or OQ-175; those three are untouched. No earlier
+entry is edited.*
+
+### Outcome
+
+- **§ 1. The chart-diamond cleanup [r].** `CauchyLocalRegular` §§ 1–2 generalise
+  `StaticParticleDomain` §§ 3–4 and `StaticParticleCauchy` § 2, as its audit found. The strict
+  singular-case lemmas allow `c = π/2`, where `closedBall apex (π/2)` is all of `H_α` and is not
+  compact. So the general lemmas must take the superlevel form of compactness, not
+  `IsCompact (closedBall a r)`, or the strict statements cannot be re-derived as instances
+  without weakening them. The general lemmas must also move up the import chain, because
+  `CauchyLocalRegular` imports `StaticParticleCauchy` through `ParticleCauchyLocal`. Ready:
+  T-gx-chart-diamond-dedup, exclusive in lean-gx.
+- **§ 2. The definitions of record of § 6.4 [r].** `bbsdef:singular_ads_spacetime_globally`,
+  `bbsdef:space_like_surface_cauchy_surface` and `bbsrem:ghnongh` are closed and marked
+  (DEC-269 (a), DEC-271). Nothing is left to close. Their curated instances are those of the
+  flat sheet at κ = 0. Since T-bbs-s6-gh-particle-record, the definition of record has an
+  instance at κ = −1 with a singular point on the Cauchy surface. Ready:
+  T-bbs-s6-gh-record-instances (master, curation only).
+- **§ 3. `bbslem:spacetime_particle_corresponding_singular` [r].**
+  - `h = −dt² + cos²t μ = cos²t (−ds² + μ)` with `tan t = sinh s`. So `M(S)` is conformal to the
+    static spacetime `ℝ × S` over the hyperbolic cone surface `(S, μ)`. Its causality is
+    lean-causal's `staticCausality S`, which is globally hyperbolic as soon as `S` is proper,
+    with no engine.
+  - At the cone point, the chart into the static model of the particle (`ℝ × H_α`, conformal
+    to AdS over the round hemisphere) is an explicit rotation-equivariant map. It is a causal
+    isomorphism by an exact identity between the hyperbolic and the spherical laws of cosines.
+  - What is missing is the hyperbolic cone `HypPlaneCone α` as a metric space. Ready:
+    T-bbs-s7-hyp-cone. Planned on it: T-bbs-s7-fuchsian-chart, then T-bbs-s7-fuchsian-spacetime
+    (the lemma).
+- **§ 4. The surgery and `bbsrem:uniqueness_maximal_globally_hyperbolic` [r].** These are not in
+  reach. The Fuchsian chart of § 3 is also the paper's normal evolution `n_t` at a point of the
+  ray of `e(Σ)` (l.2856–2858), so the isometry `F` of l.2896–2902 is factorised through it. But
+  the neighbourhood `Ω_ε` (l.2878–2895) is asserted, not built, and the non-uniqueness needs two
+  non-isomorphic maximal extensions, which waits on bbsprop:extension2's assembly and hence on
+  the engine.
+- **§ 5. Not in reach, unchanged, with reasons.** These are T-bbs-s6-static-maximal (§ 5
+  below), § 3.7's wedge charts, T-bbs-s6-stable, bbscor:splitting and
+  bbsrem:defined_cauchy_surfaces_smooth. No ledger row's `blocked_on` names a file that now
+  exists as the missing piece. The files it names are prerequisites, cited as built.
+
+### 1. The chart-diamond cleanup
+
+**[l]** `GX/Lorentz/StaticParticleDomain.lean` l.377–380 (`diamondDomain_causal`):
+
+> `theorem diamondDomain_causal {C' : Causal.Causality N}`
+> `    (he : Causal.ChartIso C' (Causal.staticCausality (SphHemiCone α)) e) {c : ℝ}`
+> `    (hc : c ≤ Real.pi / 2) (hD : (sphDiamond α c : Set (ℝ × SphHemiCone α)) ⊆ e.target) :`
+
+and `GX/Lorentz/CauchyLocalRegular.lean` l.208–212 (`chartDiamond_causal`):
+
+> `theorem chartDiamond_causal {C' : Causal.Causality N}`
+> `    (he : Causal.ChartIso C' (Causal.staticCausality X) e) {a : X} {r : ℝ}`
+> `    (hK : IsCompact (closedBall a r))`
+> `    (hD : (StaticGraph.staticDiamond a 0 r : Set (ℝ × X)) ⊆ e.target) :`
+
+**[l]** `GX/Lorentz/SphericalCone.lean` l.382: `theorem isCompact_closedBall_apex [Fact (0 < α)]
+{R : ℝ} (hR : R < π / 2)`. This is strict: the radius `π/2` is excluded, since `σ < π/2`.
+
+**[l]** `GX/Lorentz/CauchyLocalRegular.lean` l.117–118: `isCompact_superlevel_diamondBound (hK :
+IsCompact (closedBall a r)) {c : ℝ} (hc : 0 < c) : IsCompact {x : X | c ≤ r - dist a x}`. This is
+the only use of `hK` that the audit's reading of § 2 shows. `StaticParticleDomain` l.277–278
+(`SphHemiCone.isCompact_superlevel_sub_rad`, `c ≤ π/2`, `0 < c'`) gives the same superlevel sets
+at `c = π/2`. `StaticDomainCausal` already takes superlevel compactness as its hypothesis
+(l.373, l.386–387: `fun _ hc => …isCompact_superlevel…`).
+
+**[r]** Re-deriving `diamondDomain_causal` at `c = π/2` from `chartDiamond_causal` would need
+`IsCompact (closedBall apex (π/2))`, which is false. So the cleanup does two things:
+- It states the general §§ 1–2 lemmas under `hK' : ∀ c' > 0, IsCompact {x | c' ≤ r − d(a, x)}`.
+  That is a strengthening of the general lemmas. The `closedBall` form is kept as a one-line
+  corollary through `isCompact_superlevel_diamondBound`, so `CauchyLocalRegular` § 4 is
+  unchanged.
+- It derives the strict `sphDiamond` / `diamondDomain` lemmas as instances at `X = SphHemiCone α`,
+  `a = apex`, `r = c`, `hK'` from `isCompact_superlevel_sub_rad`.
+
+Placement. `CauchyLocalRegular` imports `ParticleCauchyLocal`, which imports
+`StaticParticleCauchy`, which imports `StaticParticleDomain`. The general lemmas therefore move
+into the strict files they generalise:
+- § 1 (the diamond about any centre) and the causal, connectedness and T2/countability lemmas of
+  § 2 go into `StaticParticleDomain` §§ 3–4.
+- The slice lemmas, `chartDiamond_isCauchySurfaceFor` and `chartDiamond_cauchyExtensionTargets`
+  go into `StaticParticleCauchy` § 2, under the same names.
+
+`CauchyLocalRegular` keeps §§ 3–5. The strict names that other files use stay, with unchanged
+statements, as instances or abbreviations: `sphDiamond`, `diamondDomain`, `diamondSlice`,
+`exists_sphDiamond_subset`, `zero_apex_mem_sphDiamond`, `diamondDomain_*`. The users are
+`ClosureEdgeless` (l.417–499), `ParticleCauchyLocal` (l.89–105), `ParticleMeasures`,
+`ParticleGeroch` and `StaticParticleCauchy` § 3.
+
+### 2. The definitions of record of § 6.4 have an instance with a particle
+
+**[l]** `papers/bbs/certificate/curation.toml`, row `bbsdef:singular_ads_spacetime_globally`:
+`decls = [ …, "GX.sheetStructure_isGloballyHyperbolic", "GX.sheetStructure_isGloballyHyperbolicFor"]`,
+with the note « instance the slice of the flat sheet, a non-instance ». The flat sheet is κ = 0.
+
+**[l]** `GX/Lorentz/StaticParticleCauchy.lean` l.425 (`exists_staticParticleCauchy_instance`): for
+the elliptic circle of cone angle `π`, `x ∈ T ∩ ((…kSuspStructure (-1)).restrictOpens M).sing ∧
+cauchyExtensionTargets M … ∧ (…).IsCauchySurfaceFor (…) T`. `GX/Lorentz/CauchyLocalRegular.lean`
+l.546: `hasBasis_cauchyLocal`.
+
+**[r]** `IsCauchySurfaceFor` at κ = −1 with a singular point gives `IsGloballyHyperbolicFor` at
+by definition (`GX/BBS/CauchySurface.lean` l.105: `def IsGloballyHyperbolicFor (C : Causal.Causality M) : Prop := ∃ S, A.IsCauchySurfaceFor C S`). So the marked definitions are
+inhabited where the paper uses them: a singular **AdS** spacetime with a particle crossing the
+Cauchy surface. The rows stay closed and marked. Adding the instance declarations is curation, so
+a master target with no Lean.
+
+### 3. `M(S)` is the static spacetime over the hyperbolic cone surface
+
+**[p]** l.2791–2794: « Let $S$ be a hyperbolic surface with one cone point $p$ of angle
+$\theta$.   Denote by $\mu$ the corresponding » … « singular hyperbolic metric on $S$. »;
+l.2796–2799: « Let us consider the Lorentzian metric on $S\times (-\pi/2,\pi/2)$ given by » …
+« h= -{\rm d}t^2\ + \cos^2t \ \mu »; l.2803–2807: « $M(S)$ is an $AdS$ spacetime with a particle
+corresponding to the singular line $\{p\}\times(-\pi/2,\pi/2)$.  The corresponding cone angle is
+$\theta$. Level surfaces $S\times\{t\}$ are orthogonal to the singular locus. »; l.2817:
+« F:S\times (-\pi/2,\pi/2)\ni(x,t)\mapsto \cos t x +\sin t n\in AdS_3\,. »
+
+**[l]** lean-causal `Causal/Static.lean` l.873: `theorem globallyHyperbolic [ProperSpace X] :
+(staticCausality X).GloballyHyperbolic`. `GX/Lorentz/SphericalCone.lean` l.693:
+`isCauchySurfaceOn_staticDomain_timeBound` (the slice `t = 0` is a Cauchy surface of
+`{|t| < π/2 − d(apex, x)}` in `ℝ × H_α`). `GX/Hyperbolic/Plane.lean` l.470: `def hypDist (z w :
+PoincareDisc) : ℝ := dist (toUHP z) (toUHP w)`, with mathlib's `UpperHalfPlane.cosh_dist`
+(used at l.478). `GX/Hyperbolic/Plane.lean` l.2968: `exists_hypGeodesic`.
+
+**[r]** The conformal reading.
+- With `tan t = sinh s` (`s ∈ ℝ`, `cos t = 1/cosh s`, `dt = cos t ds`):
+  `h = cos²t (−ds² + μ)`.
+- Causality is conformally invariant, so the causal structure of `M(S)` is that of the static
+  `ℝ × S` over the metric space `(S, d_μ)`, which is lean-causal's `staticCausality S`.
+- If `S` is complete, it is proper (a complete locally compact length space, by Hopf–Rinow; the
+  hub has this for `(G, X)`-surfaces, `GX/Hyperbolic/Plane.lean`'s
+  `IsHyperbolicMetric.completeSpace_iff`). Then `M(S)` is globally hyperbolic by `Static.lean`
+  l.873, with no Geroch engine. Every level `{s} × S` is a lean-causal Cauchy surface.
+- So `M(S)` is the first **global** member of the Cauchy class with a particle, with a compact
+  Cauchy surface when `S` is closed. Every member so far (static diamonds, local
+  neighbourhoods) has been a small domain.
+
+**[r]** The chart at the cone point. In `ℝ^{2,2}`, take `p = (1, 0, 0)`, `n = (0, 1, 0)` and
+`x = (cosh r, 0, sinh r e^{iφ})` at distance `r` from `p` on the plane `S = n^⊥`.
+- Then `F(x, t) = (cos t cosh r, sin t, cos t sinh r e^{iφ})`.
+- In the static coordinates `(τ, R, φ)` of AdS, `P = (cosh R cos τ, cosh R sin τ, sinh R e^{iφ})`,
+  and in their conformal form `tan σ = sinh R`, this reads:
+  - `tan τ = sinh s / cosh r`,
+  - `tan σ = sinh r / cosh s`,
+  - `φ` unchanged.
+- The map `Ψ : (s, (r, φ)) ↦ (τ, (σ, φ))` commutes with the rotations, so it is defined on the
+  cones of every angle `α`. On the cone the angle `φ ∈ ℝ/αℤ` enters both laws only through
+  `min(δ, π)`.
+
+Exactness of the causal relation. For two points:
+- `⟨P₁, P₂⟩ = −cosh d_hyp / (cosh s₁ cosh s₂) − tanh s₁ tanh s₂`, so `⟨P₁, P₂⟩ ≥ −1` iff
+  `cosh d_hyp ≤ cosh(s₂ − s₁)`, iff `d_hyp ≤ |s₂ − s₁|`.
+- `⟨P₁, P₂⟩ = (−cos Δτ + sin σ₁ sin σ₂ cos δ)/(cos σ₁ cos σ₂)`, so `⟨P₁, P₂⟩ ≥ −1` iff
+  `cos Δτ ≤ cos d_sph`. With `|Δτ| < π` on the domain `{|τ| < π/2 − σ}` and `d_sph ≤ π`, that is
+  iff `d_sph ≤ |Δτ|`.
+
+So `d_hyp ≤ |Δs| ⟺ d_sph ≤ |Δτ|`, with the cosine of `min(δ, π)` on both sides. Across
+`δ ≥ π` both laws give the sum of the radii.
+- The time orientation is kept: `∂_s(sinh s / cosh r) = cosh s / cosh r ≥ |sinh s| sinh r /
+  cosh² r = |∂_r(sinh s / cosh r)|`, so `τ` increases along `staticLe` pairs.
+- `Ψ` is therefore a causal isomorphism `staticCausality (HypPlaneCone α) ≅ (staticCausality
+  (SphHemiCone α)).restrict {|τ| < π/2 − σ}`. The target domain is exactly the one of
+  `isCauchySurfaceOn_staticDomain_timeBound`, and `{s = 0}` goes to `{τ = 0}`.
+- At `α = 2π`, composed with `sphHemiConeTwoPiIso` (SphericalCone l.805) and `adsStaticHomeo`
+  (`GX/BBS/AdSCoverStatic.lean` l.263), it is the paper's `F` onto `adsStaticDomain`
+  (`GX/Lorentz/StaticDomainCauchy.lean` l.518, « the domain of dependence of the slice
+  `θ = 0` »).
+
+The κ-structure of `M(S)`. Its charts are:
+- at a regular point, `F ∘ (id × ψ)` for an isometric chart `ψ` of `S` into `ℍ²`;
+- at `(s, p)`, `lineStaticChart⁻¹ ∘ Ψ_θ ∘ (id × ψ_p)`, for `ψ_p` an isometric chart of a
+  neighbourhood of `p` onto a ball of the cone `HypPlaneCone θ`, and `exists_particleStaticChart`'s
+  chart of `e(𝔢(L))` with `L` elliptic of angle `θ`.
+
+The compatibility on overlaps is the `regChart` computation of N43 § 4 read through `Ψ`. That is
+the part with no written route yet, hence planned and not ready.
+
+What is missing first is the metric space `HypPlaneCone α`: polar coordinates `(r, φ)`, `r ≥ 0`,
+`φ ∈ ℝ/αℤ`, `cosh d = cosh r₁ cosh r₂ − sinh r₁ sinh r₂ cos(min(δ, π))`, the directions of `r = 0`
+identified.
+- No hyperbolic cone exists in the hub. `GX/Singular/Quotient.lean`'s `ConePoint` is flat,
+  `SphHemiCone` is spherical, and `GX.HypCone` (`GX/BBS/HSFutPast.lean` l.207) is an unrelated
+  predicate on `𝕄`, so the name is taken.
+- `SphericalCone.lean` (815 lines, one dispatch) is the template. Its triangle inequality unfolds
+  two sectors onto the sphere. Here they unfold onto `ℍ²`, where mathlib's `UpperHalfPlane`
+  metric (`cosh_dist`) supplies the triangle inequality.
+- The factorised alternative is one cone `KCone κ α` over the three laws of cosines, with
+  `ConePoint` and `SphHemiCone` its cases κ = 0 and κ = 1. That would refactor two strict files,
+  so it is left as a later cleanup.
+
+Readings for the lemma's target (T-bbs-s7-fuchsian-spacetime). All of them are free or delegable
+under DEC-213, and they are proposed, not taken:
+- **(a)** S any complete hyperbolic cone surface, with any discrete set of cone points and any
+  angles (generalisation). The printed « one cone point » is a corollary.
+- **(b)** The time `s ∈ ℝ` in place of `t ∈ (−π/2, π/2)`, a homeomorphism (`t = gd s`).
+- **(c)** « Level surfaces orthogonal to the singular locus ». The κ-layer carries no metric
+  (DEC-262 (b)), so the clause is read as: each level `{s} × S` is a space-like surface of record
+  through the line, a Cauchy surface of record, and in the static chart at a line point the
+  image of `{s = s₀}` is the graph `τ = arctan(sinh s₀ / cosh r)`, symmetric under the rotations
+  about the line. Orthogonality in the smooth sense is that symmetry. A reading of this kind is
+  the master's to take as a delegated ruling or leave.
+
+### 4. The surgery and the non-uniqueness remark
+
+**[p]** l.2856–2858: « The past normal evolution $n_t:D_\epsilon\rightarrow e(\Sigma)$ is
+well-defined for $t\leq\epsilon$. »; l.2878–2880: « Notice that the interaction point is in the
+closure of $U_\epsilon$. It is possible to contruct a neighborhood $\Omega_\epsilon$ of the
+interaction point $p_0$ such that ».
+
+**[r]**
+- At `p_ε` on the ray `r` of `e(Σ)`, off the vertex, `exists_particleStaticChart`
+  (`GX/Lorentz/ParticleStaticCurves.lean` l.131) gives the static chart. The normal evolution of
+  the disk `D_ε` orthogonal to `r` is `Ψ` centred at `p_ε`. So `U_ε`, `Δ_ε` and the isometry `F`
+  of l.2896–2902 are compositions of two static charts with `Ψ`.
+- `Ω_ε` is asserted with no construction. It needs a foliation by achronal disks near the
+  vertex, where no static chart exists. Its route is the research step after `M(S)`.
+- `bbsrem:uniqueness_maximal_globally_hyperbolic`'s first claim needs two non-isomorphic maximal
+  extensions of a common initial datum: `M(S)` and the surgered `M̂`, each extended maximally.
+  That waits on bbsprop:extension2's assembly (T-bbs-s6-extension2), hence on the engine, and on
+  an isomorphism invariant (the number of interactions).
+- T-bbs-s6-uniqueness-remark stays planned. It gains a dependency on
+  T-bbs-s7-fuchsian-spacetime.
+
+### 5. The rest, re-examined
+
+- **T-bbs-s6-static-maximal.** § 3's `Ψ` at `α = 2π` identifies `adsStaticDomain` with the
+  static `ℝ × ℍ²`. That is a clean model for step (2), but step (2) is MGHD uniqueness for a
+  regular target with Cauchy surface `ℍ²`. Without bbscor:splitting (no global flow, N43 § 6)
+  the target's simple connectivity is not available, and the other route is Sbierski's interface
+  (K), which is the engine's. Not in reach. Its evidence is refined.
+- **§ 3.7 (T-bbs-ads-wedge-chart).** The chart at a point of a space-like line has no route
+  (N30 § 4). The static chart is for time-like lines, so it does not help. Unchanged.
+- **T-bbs-s6-stable.** This needs the cone-field Causality of N43 § 1. Unchanged.
+  `bbscor:splitting` and `bbsrem:defined_cauchy_surfaces_smooth`: unchanged (N43 § 6).
+- **Ledger rows.** Every open row of `papers/bbs/ledger/ledger.json` whose `blocked_on` names a
+  Lean file names it as a built prerequisite. Examples are bbsrem:open_domain_intersection_future
+  (AdSBTZQuotient, AdSBTZTopology, AdSBTZFundamental), bbsrem:kind_singularity_appears_several
+  (KStructureQuotient, KStructureGlue, AdSTachyonGlue) and bbsprop:extension2 (CauchyClass,
+  ParticleCausalLocal, ParticleGHLocal, and GerochEquiv in lean-causal's scaffold). None is
+  unblocked by a file built since N43.
+
+What remains of § 6 waits on the author:
+- T-ett-geroch-engine-strict: who graduates the engine. Behind it sit
+  T-gx-causal-pin-bump-geroch, T-bbs-s6-cauchy-sc-assembly, T-bbs-s6-cbg-causal-inputs,
+  T-bbs-s6-extension2 and T-bbs-s6-uniqueness-remark's second half.
+- T-bbs-s6-ghtime: the levels of `bbsprop:ghtime`.
+- OQ-175: bbsrem:stablecausal and the « Therefore » of bbslem:singstable.
+
+Outside these, the engine-free BBS work is § 1's cleanup, § 2's curation and § 3's three steps.
+
+### What would settle this entry
+
+- **§ 1:** `lake build GX` green, with the strict `diamondDomain_*` and `sphDiamond` lemmas
+  derived from the general `chartDiamond_*` ones, no strict statement changed, and
+  `CauchyLocalRegular` without §§ 1–2. *Refuted* if a general lemma's proof uses a closed ball of
+  radius `r` itself, not only superlevel sets at positive levels. In that case `c = π/2` must be
+  kept as a separate case.
+- **§ 2:** the two rows' curated decls including `GX.exists_staticParticleCauchy_instance`, the
+  ledger rebuilt, the badges unchanged.
+- **§ 3:**
+  - `HypPlaneCone.lean`: a geodesic proper metric space, isometric to `ℍ²` at `2π`;
+  - then `Ψ` compiled as a causal isomorphism. *Refuted* if `d_hyp ≤ |Δs|` and `d_sph ≤ |Δτ|`
+    differ at a pair across the apex, which both laws' `min(δ, π)` excludes;
+  - then `M(S)` a particle structure with `staticCausality S` as a Causality of record.
+- **§ 4:** a construction of `Ω_ε`, or a reason it fails near the vertex.
