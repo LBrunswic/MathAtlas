@@ -1,0 +1,53 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-btz-hs-sphere",
+  "files": ["scaffold/GXScaffold/BBS/HSBTZSphere.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsthm:thierry",
+      "tex_lines": [2184, 2185],
+      "status": "not-attempted",
+      "marked": false,
+      "decls": [],
+      "hypotheses": [],
+      "sorries": [],
+      "findings": [],
+      "questions": [],
+      "note": "Research target (papers/bbs/NOTES-3+1.md N51 § 2). No label is marked and nothing is to be curated under bbsthm:thierry: this file is the instance of case (2) that T-bbs-thierry-realised states once the case predicates (de Sitter regions, discs) exist."
+    }
+  ],
+  "research": {
+    "note": "N51 § 2, every claim proved, 0 sorry.",
+    "claims": [
+      {"claim": "(1) at every p in dS2 there are circles C, C' at p with C.HasType .btzPast and C'.HasType .btzFuture (HSClassification SCOPE (a), BTZ-like half)",
+       "status": "proved",
+       "decls": ["GX.exists_isLiftedDev_mem_image", "GX.exists_hasType_btzPast", "GX.exists_hasType_btzFuture", "GX.exists_hasType_btz"]},
+      {"claim": "(2) for every circle C of type btzPast or btzFuture and every Δ : C.DevData: IsSingularHSSurface, BiSusp L ≃ₜ Sph2, IsCausal, IsPositive, sing = {p̄, −p̄}",
+       "status": "proved (strengthened: also IsPositiveGlue, the paper's convention DEC-232; the links at p̄ and −p̄ are C and C.antipode, both of the type of C)",
+       "decls": ["GX.GammaLinkCircle.btz_data", "GX.GammaLinkCircle.btz_isPositive", "GX.GammaLinkCircle.btz_isPositiveGlue", "GX.GammaLinkCircle.btz_isCausalLine", "GX.GammaLinkCircle.DevData.btz_isCausal", "GX.GammaLinkCircle.DevData.btz_isPositive", "GX.GammaLinkCircle.DevData.btz_isPositiveGlue", "GX.GammaLinkCircle.DevData.btz_hsSphere"]},
+      {"claim": "instance at isoBasePt, both types",
+       "status": "proved",
+       "decls": ["GX.exists_btz_hsSphere_isoBasePt"]}
+    ],
+    "route": "Onto (N51's covering argument) is not needed: the circle of Misner's construction through a lift t0 of a future (past) time-like direction σ has a developed image containing σ (t0 lies in the component of {x < f x} that is range ψ); the degree-0 trichotomy IsLiftedDev.spacelike_degree_zero then leaves only I = i⁺(ℓ(p)) (resp. i⁻), since i⁺, i⁻ and the space-like directions are pairwise disjoint at p in dS2. Causality is isCausalLine_iff (btz is neither Misner nor of high degree); positivity is isPositive_of_fixed (HSLinkRemarks) and the same degree clash for IsPositiveGlue."
+  },
+  "instances": [
+    "GX.exists_btz_hsSphere_isoBasePt .btzPast (Or.inl rfl) and GX.exists_btz_hsSphere_isoBasePt .btzFuture (Or.inr rfl): at p₀ = GX.SingularHSStructure.isoBasePt, a circle of each type with developing data Δ, 𝔢(L) a causal singular HS-surface ≃ₜ Sph2, positive in both readings, sing = {north, south}.",
+    "No new definition and no new hypothesis is introduced; the general theorems take only C.HasType .btzPast ∨ C.HasType .btzFuture, inhabited by GX.exists_hasType_btz GX.SingularHSStructure.isoBasePt_mem."
+  ],
+  "findings": [],
+  "questions": [
+    "N51 § 2 says « positive » without naming the reading; both the library's IsPositive and the paper's convention IsPositiveGlue (DEC-232) are proved, so no reading had to be chosen.",
+    "The identification of 𝔢(L), L of type .btzFuture, with the printed Σ_m = U/⟨γ₀⟩ (l.2234–2242) is not formalized (the target discloses it as not asked)."
+  ],
+  "extra_decls": ["GX.exists_isLiftedDev_mem_image"],
+  "kb_proposals": [
+    "To get a degree-0 circle of a prescribed type at p in dS2, run Misner's construction through a lift of a direction of the wanted image (GX.exists_isLiftedDev_mem_image) and let IsLiftedDev.spacelike_degree_zero pick the image; no covering-space argument for ontoness is needed.",
+    "A circle built by exists_gammaLinkCircle_quotient_of_lt_apply should be stated as GammaLinkCircle.mk p cs hcs hL (point p by definition); stating it with C.pt = p makes σ : Link p ill-typed in C's link, and passing hp : p ∈ … to a lemma about C.pt can time out in isDefEq unless (C := ⟨p, cs, hcs, hL⟩) is given explicitly.",
+    "BiSusp.north takes (S) [Nonempty S] only: in a statement write @BiSusp.north L C.nonempty; a haveI inside a parenthesised conjunct does not parse."
+  ],
+  "notes": "Imports strict GX.BBS.HSCausal, GX.BBS.PositiveEvery, GX.BBS.HSIsotropicFoliation only (no Causal.*; causal_import_gate ok). Passes lake env lean -DwarningAsError=true, sets no option, and elaborates after `import GX` with no clash (isoBasePt is GX.SingularHSStructure.isoBasePt). One import line added to scaffold/GXScaffold.lean. Ready to graduate as GX/BBS/HSBTZSphere.lean. HSClassification SCOPE (a) can drop « BTZ-like » from its not-formalized list (cuspidal / extreme BTZ-like remain)."
+}
