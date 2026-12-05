@@ -1,0 +1,67 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-pospos-iso",
+  "files": ["scaffold/GXScaffold/BBS/HSPosposIso.lean"],
+  "graduates_to": "GX/BBS/HSPosposIso.lean",
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "tex_lines": [2160, 2171],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.PosposIso.pospos_complete_iso",
+        "GX.PosposIso.isoMap_spec",
+        "GX.PosposIso.isIso_isoHom",
+        "GX.PosposIso.range_isoMap",
+        "GX.PosposIso.isOpenEmbedding_isoMap",
+        "GX.PosposIso.nonempty_uniformTwist",
+        "GX.PosposIso.five_iso_instance",
+        "GX.PosposIso.uniformTwist_five_instance"
+      ],
+      "hypotheses": [
+        {"paper": "zeta > 0, P parabolic fixing x and y (P = PosposGlue.parab lambda, lambda != 0)", "here": "carried", "note": "pospos_complete_iso, with pospos_complete's existential prefix"},
+        {"paper": "the cut chart and the strip presentation (DEC-296)", "here": "weakened", "note": "the core isoMap_spec takes any CutChart C u0 over any u0 with X u0 > 0, any P fixing u0, and a UniformTwist; the pospos cut chart is shown to carry one (nonempty_uniformTwist)"},
+        {"paper": "new hypothesis UniformTwist D P", "here": "instance", "note": "uniformTwist_five_instance (lambda = 5); nonempty_uniformTwist for every pospos link, used unconditionally in pospos_complete_iso"}
+      ],
+      "sorries": [],
+      "findings": [
+        "Research target, nothing printed is asserted or refuted. N58 section 1 is confirmed: the chart chi' of HSPosposComplete.twist (l.1150-1163) is built from s0 and delta only, so one chart covers the whole open meridian; with it, DEC-296's PosposGlue.Space is HS-isomorphic to the completed surface CutChart.Space minus {xBar, yBar}, by a map restricting to the identity of M1. This closes AUDIT-1 finding 1 of T-bbs-pospos-complete.",
+        "The first return of HSPosposLeafReturn.leafReturn (DEC-296's presentation) now holds on the completed surface (pospos_complete_iso, last clause); at zeta = 1, lambda = 5, v = vFive it holds between two distinct non-apex points (five_iso_instance)."
+      ],
+      "questions": [
+        "Which sign of lambda is the printed negative way (l.2168) is left to the author, as in T-bbs-pospos-complete and T-bbs-pospos-leaf-return; every statement here holds for every lambda != 0."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.PosposIso.uniformTwist_five_instance : exists L, C, D : CutChart C baseU with C.pt = xPt and Nonempty (UniformTwist D (PosposGlue.parab 5))",
+    "GX.PosposIso.five_iso_instance : zeta = 1, lambda = 5: the iso Phi exists (source univ, target {xBar, yBar} complement, IsIso), Phi (iota2 (ellV vFive)) is not an apex, the transported return IsoFutLeafRel 1 holds on the completed surface, and its two ends are distinct"
+  ],
+  "extra_decls": [
+    "GX.PosposIso.isIso_of_eventuallyEq",
+    "GX.PosposIso.isIso_of_mem_suspAtlas",
+    "GX.PosposIso.UniformTwist",
+    "GX.PosposIso.stripMap",
+    "GX.PosposIso.isoMap",
+    "GX.PosposIso.isoHom",
+    "GX.PosposIso.good",
+    "GX.PosposIso.stripMap_eq_of_mem_good",
+    "GX.PosposIso.isoMap_ι₂_of_mem_leaf",
+    "GX.PosposIso.exists_normal",
+    "GX.PosposIso.map_nhds_isoMap",
+    "GX.PosposIso.injective_isoMap",
+    "GX.PosposIso.apexChart_symm_apply",
+    "GX.PosposIso.minkQ_baseU"
+  ],
+  "kb_proposals": [
+    "To prove a map out of a gluing an open embedding, show map f (nhds x) = nhds (f x) at every point (on each piece f is a composite of open embeddings and partial-homeomorphism inverses, then OpenPartialHomeomorph.map_nhds_eq) and injectivity; continuity and IsOpenMap.of_nhds_le both follow (GX.PosposIso.map_nhds_isoMap).",
+    "IsIso is local in the eventual-equality form: it suffices that near each point the map coincides with some HS-isomorphism whose source contains the point (GX.PosposIso.isIso_of_eventuallyEq); no EqOn on the whole source is needed, so no restriction of the local isomorphism.",
+    "A chart chi of Delta.suspAtlas is an HS-isomorphism suspStructure -> ofHSSurface (HS 2) (GX.PosposIso.isIso_of_mem_suspAtlas); chains like apexChart.symm o chi.symm o (V-inclusion) o iota2Hom.symm are isomorphisms by IsIso.trans.",
+    "DEC-296's PosposGlue.Space and HSPosposComplete's CutChart.Space minus {xBar, yBar} are HS-isomorphic by GX.PosposIso.isoMap (identity on M1); results proved on PosposGlue.surgered transfer to the completed surface through IsIso.isoFutLeafRel_map (pospos_complete_iso)."
+  ],
+  "notes": "One file, sorry-free, passes lake env lean -DwarningAsError=true, sets no option, imports only GX.BBS.HSPosposComplete and GX.BBS.HSPosposLeafReturn (no Causal.* import; scripts/causal_import_gate.py ok). lake build GXScaffold.BBS.HSPosposIso succeeded (no GX or mathlib rebuild). Name-clash checks: the file elaborates after import GX, and scaffold/GXScaffold.lean elaborates with the new import line. One import line added to scaffold/GXScaffold.lean (after InteractionClauseOpen). GX.HSIsotropicOrient was not imported directly; IsIso.isoFutLeafRel_map comes through HSPosposLeafReturn."
+}

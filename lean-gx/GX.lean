@@ -216,6 +216,9 @@ import GX.BBS.PosposThreshold
 import GX.BBS.HSPosposLink
 import GX.BBS.HSPosposComplete
 import GX.BBS.HSPosposLeafReturn
+import GX.BBS.HSLabelCausal
+import GX.BBS.PosposConjugacy
+import GX.BBS.HSPosposIso
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient

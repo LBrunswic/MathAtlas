@@ -975,3 +975,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0970](entries/0970-to-put-a-leaf-segment-of-hs2-into-a-glue.md) | pattern | To put a leaf segment of HS2 into a glued or quotient surface, make it a future arc of (of |
 | [0971](entries/0971-inside-namespace-gx-a-bare-parab-resolve.md) | pattern | Inside namespace GX a bare parab resolves to GX.parab (Singular/Quotient, a LinearEquiv of |
 | [0972](entries/0972-hs-boost-1-zeta-spinlorentz-boostsl1-zet.md) | pattern | HS.boost 1 zeta = spinLorentz (boostSL1 zeta), boostSL1 = [[cosh(zeta/2), sinh(zeta/2)], [ |
+| [0973](entries/0973-the-label-arc-of-sigma-in-ds-2-is-gx-dsl.md) | pattern | The label arc of sigma in dS^2 is GX.dsLabelArc sigma = {n in bdPlus / 0 <= minkB (dsHat s |
+| [0974](entries/0974-a-point-of-ds-2-with-lifted-labels-iota.md) | pattern | A point of dS^2 with lifted labels iota_1 = bdPt a, iota_-1 = bdPt b (a < b < a + 1) has c |
+| [0975](entries/0975-a-continuous-strictly-increasing-h.md) | pattern | A continuous strictly increasing h  |
+| [0976](entries/0976-to-pass-from-a-non-surjective-h-above-th.md) | pattern | To pass from a non-surjective h above the identity to a homeomorphism, replace h on (-inf, |
+| [0977](entries/0977-for-a-lift-f-of-g-in-sl-2-r-with-f-a-b-a.md) | pattern | For a lift f of g in SL(2,R) with f a = b, a < b |
+| [0978](entries/0978-the-normalised-lift-of-the-pospos-return.md) | pattern | The normalised lift of the pospos return map is GX.Pospos.exists_isSLLift_R_end; its conju |
+| [0979](entries/0979-to-prove-a-map-out-of-a-gluing-an-open-e.md) | pattern | To prove a map out of a gluing an open embedding, show map f (nhds x) = nhds (f x) at ever |
+| [0980](entries/0980-isiso-is-local-in-the-eventual-equality.md) | pattern | IsIso is local in the eventual-equality form |
+| [0981](entries/0981-a-chart-chi-of-delta-suspatlas-is-an-hs.md) | pattern | A chart chi of Delta.suspAtlas is an HS-isomorphism suspStructure -> ofHSSurface (HS 2) (G |
+| [0982](entries/0982-dec-296-s-posposglue-space-and-hsposposc.md) | pattern | DEC-296's PosposGlue.Space and HSPosposComplete's CutChart.Space minus {xBar, yBar} are HS |
