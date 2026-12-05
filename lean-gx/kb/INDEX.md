@@ -899,3 +899,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0894](entries/0894-to-exclude-closed-causal-curves-on-a-fol.md) | pattern | To exclude closed causal curves on a fold-built double whose side charts read fold on one  |
 | [0895](entries/0895-inside-namespace-gx-a-bare-isfuturetimel.md) | pattern | Inside namespace GX, a bare isFutureTimelike_of_minkB_neg resolves to GX.isFutureTimelike_ |
 | [0896](entries/0896-every-de-sitter-triangle-with-time-like.md) | pattern | Every de Sitter triangle with time-like sides has a top, a bottom and a middle vertex in t |
+| [0897](entries/0897-the-pair-of-isotropic-labels-of-hs-is-gx.md) | pattern | The pair of isotropic labels of HS² is GX.dsLabelHomeo  |
+| [0898](entries/0898-to-identify-a-null-direction-orthogonal.md) | pattern | To identify a null direction orthogonal to a de Sitter point, use eq_smul_nullDir with the |
+| [0899](entries/0899-isoleaf-fixes-the-label-isofield-iota-gx.md) | pattern | isoLeaf ε fixes the (−ε)-label (isoField ε = iota (−ε)); GX.mem_isoLeaf_iff_dsLabel states |
+| [0900](entries/0900-the-btz-like-gauge-of-l-is-gx-gammalinkc.md) | pattern | The BTZ-like gauge of 𝔢(L) is GX.GammaLinkCircle.DevData.btzGauge (β_p read in any chart,  |
+| [0901](entries/0901-to-read-a-point-e-s-t-of-l-in-a-given-ch.md) | pattern | To read a point [E s, t] of 𝔢(L) in a given chart, apply eventually_chart_lift' with X = U |
+| [0902](entries/0902-q-and-b-of-the-arc-vector-cos-t-p-sin-t.md) | pattern | Q and B of the arc vector cos t p + sin t w in closed form |
+| [0903](entries/0903-a-single-long-estimate-proof-can-exceed.md) | pattern | A single long estimate proof can exceed the per-declaration heartbeat budget; split it int |
+| [0904](entries/0904-lies-in-the-closure-of-leafover-1-u-iff.md) | pattern | σ lies in the closure of leafOver 1 u iff σ ∈ HS.closedDS and ι₁ σ = u (GX.mem_closure_lea |
+| [0905](entries/0905-to-prove-a-quotient-compact-when-the-equ.md) | pattern | To prove a quotient compact when the equivariant function F blows up at the boundary of th |
+| [0906](entries/0906-a-region-of-an-hs-quotient-is-the-image.md) | pattern | A region of an HS-quotient is the image of the corresponding piece upstairs (GX.orbitMk_me |
+| [0907](entries/0907-ds-is-parametrised-by-t-leafpt-1-1-cos-s.md) | pattern | dS² is parametrised by (θ, t) ↦ leafPt 1 (1, cos θ, sin θ) t (GX.hsTorusPhi). An ι₁-arc of |

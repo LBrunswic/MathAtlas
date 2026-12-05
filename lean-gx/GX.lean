@@ -197,6 +197,9 @@ import GX.BBS.HSRegions
 import GX.BBS.HSThierryCases
 import GX.BBS.HSCuspExtreme
 import GX.BBS.HSApexDegreeZero
+import GX.BBS.HSLabelPair
+import GX.BBS.HSBTZGauge
+import GX.BBS.HSTorusModel
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient

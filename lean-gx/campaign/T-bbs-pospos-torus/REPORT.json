@@ -1,0 +1,125 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-pospos-torus",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSTorusModel.lean",
+  "scaffold/GXScaffold.lean (one import line, after GXScaffold.BBS.InteractionClauseOpen)"
+ ],
+ "graduate_as": "GX/BBS/HSTorusModel.lean by git mv; its three imports are strict GX modules already",
+ "builds": true,
+ "warning_as_error": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "imports": [
+  "GX.BBS.HSQuotient",
+  "GX.BBS.HSThierryCases",
+  "GX.BBS.HSCausal (all strict)"
+ ],
+ "checks": [
+  "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSTorusModel.lean: clean",
+  "the file's body elaborated after `import GX` alone (-DwarningAsError=true): no name clash",
+  "lake env lean scaffold/GXScaffold.lean after the build: clean (with HSLabelPair and HSBTZGauge present)",
+  "lake build GXScaffold.BBS.HSTorusModel: ok, nothing upstream rebuilt",
+  "scripts/causal_import_gate.py: ok (DEC-33)"
+ ],
+ "labels": [
+  {
+   "label": "bbsrem:pospos (first sentence's surface only; research target, no label of its own)",
+   "tex_lines": [
+    2162,
+    2164
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.hsTorusQuotient_spec",
+    "GX.hsTorusQuotient_one_instance",
+    "GX.hsTorusOmega_eq_compl",
+    "GX.hsTorusF_boost",
+    "GX.hsTorusF_of_minkQ_neg",
+    "GX.hsTorusF_iota",
+    "GX.compactSpace_hsTorusOrbits",
+    "GX.t2Space_hsTorusOrbits",
+    "GX.hsTorusQuotient_sing",
+    "GX.isHSSurface_hsTorusQuotient",
+    "GX.hsTorusQuotient_hypRegions",
+    "GX.hsTorusQuotient_dsRegions",
+    "GX.isClosedCausalCurve_hsTorusLoopI",
+    "GX.isClosedCausalCurve_hsTorusLoopJ",
+    "GX.isClosedCausalCurve_hsTorusLoopI'",
+    "GX.isClosedCausalCurve_hsTorusLoopJ'",
+    "GX.hsTorusQuotient_hasCCC",
+    "GX.hsTorusQuotient_not_isCausal"
+   ],
+   "hypotheses": [
+    {
+     "paper": "a regular HS-surface",
+     "here": "carried",
+     "note": "sing = ∅, T2Space, IsHSSurface of the regular part, and CompactSpace (F⁻¹[0,2ζ] a compact fundamental domain)"
+    },
+    {
+     "paper": "one annular past (future) hyperbolic region",
+     "here": "reading",
+     "note": "exactly one hyperbolic region of each sign, the image of ℍ²±; 'annular' not proved (roadmap: not asked)"
+    },
+    {
+     "paper": "two de Sitter regions",
+     "here": "carried",
+     "note": "exactly two, D_I ≠ D_J, D_I = W_I/ℤ, D_J = W_J/ℤ"
+    },
+    {
+     "paper": "isometric to T′ = W/⟨γ₀⟩",
+     "here": "reading",
+     "note": "D_I is W_I/⟨B_ζ⟩ with W_I = {σ ∈ dS² : ι₁ σ ∈ I}, I an arc between the fixed points n± of γ₀ = B_ζ; the isometry with the T′ of an abstract Σ is not stated"
+    },
+    {
+     "paper": "two compact leaves of F′₂ (l.2127)",
+     "here": "carried",
+     "note": "two disjoint closed causal curves in each de Sitter region, along the 1-isotropic leaves of e₁ and −e₁ (transverse to the fibres of ι₁)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "N53 § 5 [r] is confirmed as computed by hand, with one change of route for compactness: F is written log P − log M with P, M : HS² → [0, ∞) continuous on all of HS² (|x₀ ± x₂| where minkQ ≤ 0, 1 ± Y on dS² ∪ ∂ℍ²± where ι₁σ = (1, X, Y)), P + M > 0 everywhere, so F⁻¹[0, 2ζ] = {M ≤ P ≤ e^{2ζ} M} is closed in HS² and lies in Ω. This replaces the limit argument « F → ±∞ at the removed arcs and at ±n± » of N53 § 5.",
+    "N53 § 5's identification of the closed leaves is confirmed: e₁ lies on the closed leaf over n₋ (X(e₁) = 0, Y = −1), and X([(s, 1, s)]) = 2c²s with c > 0, so the two halves lie in W_I (s > 0) and W_J (s < 0). Likewise −e₁ lies over n₊, and X([(s, −1, −s)]) = −2c²s. The leaf of e₁ and the leaf of −e₁ give two distinct closed causal curves in each region: the boost keeps the sign of x₁.",
+    "Nothing printed is asserted or refuted: the surface of l.2162–2164 exists as described (up to the readings above). The surgery of l.2165–2171 is T-bbs-pospos-surgery."
+   ],
+   "questions": [
+    "Which isotropic foliation is F′₁ (l.2110–2112, leaves accumulating on C, space of leaves = C)? The reading taken: the fibres of ι₁ (GX.leafOver 1). The two compact leaves of F′₂ (l.2127) are then along the library's isoLeaf 1. The other choice is the mirror image (ι₋₁) and gives the same surface.",
+    "γ₀ is read as the boost HS.boost 1 ζ, ζ > 0, which fixes n± = [(1, 0, ±1)]. The paper takes a hyperbolic γ₀ with fixed points the ends of I. Any such γ₀ is conjugate to this one in SO₀(1,2). That conjugation is argued here, not formalized."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.hsTorusQuotient_one_instance (ζ = 1): the point orbitMk [(1,0,0)] is in ℍ²₊(T) and orbitMk [(−1,0,0)] in ℍ²₋(T); orbitMk [(1,1,1)] (GX.hsTorusLeafPt 1 one_ne_zero) is in D_I and orbitMk [(−1,1,−1)] in D_J; the closed causal curves GX.hsTorusLoopI 1, GX.hsTorusLoopJ 1 pass through these two points at r = 0; HasCCC.",
+  "Every new hypothesis-free definition is instantiated: Ω contains HS.pole 2 (GX.pole_mem_hsTorusOmega) and −HS.pole 2 (GX.neg_pole_mem_hsTorusOmega); the domain F⁻¹[0, 2ζ] meets every orbit (GX.HSTorus.exists_smul_mem_domain); W_I and W_J are nonempty (GX.hsTorusLoopI_mem, GX.hsTorusLoopJ_mem). The construction carries one hypothesis, 0 < ζ, with instance one_pos."
+ ],
+ "extra_decls": [
+  "GX.hsTorusW",
+  "GX.hsTorusW_boost",
+  "GX.dsMisnerV_smul",
+  "GX.hsTorusW_smul",
+  "GX.boost_one_snd_zero",
+  "GX.fst_sq_of_minkQ_eq_zero",
+  "GX.abs_dsMisnerV_eq_of_minkQ_eq_zero",
+  "GX.mem_closure_leafOver_iff",
+  "GX.hsTorusPhi",
+  "GX.image_hsTorusPhi_pos",
+  "GX.image_hsTorusPhi_neg",
+  "GX.coe_dsMisnerLeaf",
+  "GX.hsTorusLeaf'",
+  "GX.boost_one_smul_hsTorusLeaf'",
+  "GX.orbitMk_mem_regPiece_hsTorusQuotient_iff"
+ ],
+ "kb_proposals": [
+  "σ lies in the closure of leafOver 1 u iff σ ∈ HS.closedDS and ι₁ σ = u (GX.mem_closure_leafOver_iff). Use it to turn a complement of closed leaves into a condition on ι₁.",
+  "To prove a quotient compact when the equivariant function F blows up at the boundary of the domain, write F = log P − log M with P, M continuous and nonnegative on the whole ambient space and P + M > 0. Then F⁻¹[a, b] = {e^a M ≤ P ≤ e^b M} is closed in the ambient compact space and lies in the domain (GX.hsTorusDomain_subset_omega).",
+  "A region of an HS-quotient is the image of the corresponding piece upstairs (GX.orbitMk_mem_regPiece_hsTorusQuotient_iff): read the piece through the local isomorphism of exists_isIso_quotient_of_free and HS.region_smul.",
+  "dS² is parametrised by (θ, t) ↦ leafPt 1 (1, cos θ, sin θ) t (GX.hsTorusPhi). An ι₁-arc of ∂ℍ²₊ gives a connected rectangle: arcsin of Y recovers θ."
+ ],
+ "notes": "Research target: no label marked; the file is sorry-free and asks to graduate as GX/BBS/HSTorusModel.lean. Not done, as the roadmap says (« not asked »): the regions are not proved homeomorphic to annuli, the quotient is not proved homeomorphic to the torus, and the photon circles of the quotient are not described. The second closed leaf of each region (along −e₁) was cheap and is included."
+}
