@@ -2594,3 +2594,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 4bbe92a1 899a9882 474e6021 e21dbae7
 - next: T-bbs-photon-global (DEC-295; dependencies done) and T-bbs-pospos-regular (DEC-296)
+
+## 2026-12-06 · wave of 2 · T-bbs-photon-global, T-bbs-pospos-regular
+- T-bbs-photon-global: closed. On DEC-295's named cited input, the photon part of a compact singular HS-surface with no singularity of degree ≥ 4 is finitely many isolated points plus finitely many disjoint circles. Audit clean. T-bbs-photon-apex (umbrella) done
+- T-bbs-pospos-regular: closed. The regular part of the surgered torus is a Hausdorff HS-surface under DEC-296. The sign of the « negative way » (l.2168) is still open. Audit minor
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 518f2ad0 36d2804b 5e1bed79
+- next: plan (pospos pieces (c)–(d) are planner-owned)
