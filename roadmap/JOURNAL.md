@@ -2626,3 +2626,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: d0eb63da 0c36ad6c 4bb98aac
 - next: plan (the iso follow-up, then T-bbs-pospos-surgery's assembly (d))
+
+## 2026-12-06 · plan (BBS, fifty-first)
+- planner: N58. Ready:
+  - T-bbs-pospos-iso: PosposGlue.Space ≅ the completed surface minus x̄, ȳ, carrying leafReturn over;
+  - T-bbs-ds-label-causal: the label arc shrinks along causal steps;
+  - T-bbs-pospos-conjugacy: an increasing h > id is conjugate to a translation.
+- Planned: T-bbs-pospos-causal, no CCC in the surgered de Sitter region for λ < −tanh(ζ/4)
+- Finding (N58 § 4): the printed surgery touches one de Sitter component only. The other keeps its closed leaves, so the whole surface is not causal, and is not yet a counterexample to bbsprop:hyphyp. A delegated reading (surgery in both components) is proposed for later and not recorded now
+- gates: roadmap ✓ (no Lean)
+- next: wave of the three

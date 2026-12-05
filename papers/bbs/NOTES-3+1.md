@@ -10552,3 +10552,154 @@ printed word.
   leaf to its image under the return map.
 - **§ 6:** an HS-isomorphism of the surgered region with `d̃S²/⟨γ̃′⟩`, or directly no closed causal
   curve in it for `λz₀ > tanh(ζ/4)`; *refuted* by a closed `1`-leaf there.
+
+## N58 (2026-12-05) — after `PosposThreshold`, `HSPosposLink`, `HSPosposComplete` and `HSPosposLeafReturn`: the two surgered surfaces are one, by a map read off the uniform cut chart (ready); the causality of the surgered de Sitter region has an explicit time function `φ(ũ) − φ(ṽ)`, `φ` conjugating the lifted holonomy to a translation, so (d) splits into two independent pieces of real analysis and `dS²` geometry (ready) and an assembly (planned); the remark's surgery in one region leaves the other region's closed leaves, so the counterexample to `bbsprop:hyphyp` needs the surgery in both
+
+*The planner's entry (plan of 2026-12-05, BBS, fifty-first), for the new targets
+T-bbs-pospos-iso, T-bbs-ds-label-causal and T-bbs-pospos-conjugacy (ready) and T-bbs-pospos-causal
+(planned), and the refinement of T-bbs-pospos-surgery. **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex` (line breaks of the source dropped); **[l]** quotes or names
+a strict declaration of lean-gx at the hub's `HEAD` 13ab9bc3, with file and line; **[a]** quotes
+`lean-gx/campaign/T-bbs-pospos-complete/AUDIT-1.json`. **[r]** is the planner's reasoning; nothing
+here is compiled. OQ-175, OQ-176, T-ett-geroch-engine-strict, T-bbs-s6-ghtime, T-3p1-theta-graduate,
+l.2028's « not differentially » and the sign of the « negative way » (l.2168) are untouched: every
+statement below is made in the parameter `λ` of `PosposGlue.parab λ`, for the regime the library
+proved, without naming either sign « negative ». No earlier entry is edited.*
+
+### Sources
+
+- [p] l.2162–2164: « consider a regular HS-surface made of one annular past hyperbolic region
+  connected to one annular future hyperbolic region by two de Sitter regions isometric to the region
+  $T' = W/\langle\gamma_{0}\rangle$ appearing in the proof of Proposition~\ref{pro.hyphyp}. »
+- [p] l.2168–2171: « But if the surgery is performed in the negative way, with a sufficiently big
+  parabolic element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
+  foliation $\cF_{2}$ in the new singular surface joins the two boundary components of the de Sitter
+  region, which is therefore causal. »
+- [p] l.2058 (`bbsprop:hyphyp`): « Let $\Sigma$ be a positive, causal singular HS-surface. »
+- [a] finding 1: « No global HS-isomorphism is proved between completed minus {xBar, yBar} and
+  GX.PosposGlue.Space. » and its fix: « add a follow-up target proving the HS-isomorphism completed
+  minus {xBar, yBar} = PosposGlue.Space, using the closer's sketch (Causal.Gluing.desc with iota2 o
+  chi'^-1 near the leaf and iota1 o pi o q off it) ».
+- [l] `lean-gx/GX/BBS/HSPosposComplete.lean` l.1150–1163 (in `twist`, l.1134): `obtain ⟨δ, hδ, hδ',
+  hDm, hDp⟩ := exists_delta h s₀` … `set c' := locChart h hab hab' hD with hc'_def` … `set χ' :=
+  Δ.cone c' hc' with hχ'`: the chart `χ'` is built from `s₀` and `δ` only, before `t₀` is used.
+- [l] `lean-gx/GX/BBS/HSCausal.lean` l.162–164: `def DSLe (σ τ : HS 2) : Prop :=` / `σ ∈ HS.piece 2
+  .deSitter ∧ τ ∈ HS.piece 2 .deSitter ∧` / `Causal.Flat.IsFutureCausal (dsHat τ - dsHat σ)`;
+  l.462 `dsTime_mono` (its proof uses `Causal.Flat.minkB_le_zero_of_isFutureCausal`).
+- [l] `lean-gx/GX/BBS/HSLabelPair.lean` l.672–674: at `dsPt35 = [(3/5, 1, 0)]`, `dsLabel 1 … =
+  mink3 1 (3 / 5) (-(4 / 5))` and `dsLabel (-1) … = mink3 1 (3 / 5) (4 / 5)`; l.647–649: at
+  `isoBaseDS = [(0, 1, 0)]` the labels are `mink3 1 0 (-1)` and `mink3 1 0 1`.
+- [l] `lean-gx/GX/BBS/HSPosposLeafReturn.lean` l.977–978: `frameC * ((boostSL1 ζ)⁻¹ * slUpper (-(2 *
+  l))) * frameC⁻¹ = (Pospos.R ζ 1 (-l))⁻¹`.
+- [l] `lean-gx/GX/BBS/PosposThreshold.lean` l.233–238 (`exists_pow_smul_mem_arc`: `hend : g •
+  RP1.proj a = RP1.proj b`, `hfix : ∀ w ∉ RP1.proj '' Icc a b, g • w ≠ w`); l.360–361
+  (`R_smul_ne_of_notMem_E … (hl : Real.tanh (ζ / 4) < l * z₀) {w : RP1} (hw : w ∉ E ζ z₀) : R ζ z₀ l
+  • w ≠ w`).
+
+### Outcome
+
+**§ 1. The two surgered surfaces are one [r].** DEC-296's `PosposGlue.Space` glues `M₁` (the torus
+minus the closed leaf) with the strip `V ⊇ ℓ` along `W = V ∖ ℓ` by `j₁ = π ∘ q` (`q` the identity on
+`V₋`, `P` on `V₊`); `HSPosposComplete`'s `CutChart.Space` glues the same `M₁` with `N ⊇ meridian`
+along `N ∖ meridian` by `π ∘ χ`. The map `Φ : PosposGlue.Space → CutChart.Space` is
+`Causal.Gluing.desc` of `ι₁` on `M₁` and, on `V`, `σ ↦ ι₁ (j₁ σ)` off `ℓ`, `σ ↦ ι₂ (χ'.symm σ)` on
+`ℓ`. The quoted lines show that `twist`'s chart `χ'` does not depend on the meridian point: one cone
+chart over `locChart h` on `]s₀ − δ, s₀ + δ[` has the whole open meridian in its source and sends it
+onto `ℓ` (`range_suspMap_mk`, as in `twist`'s `hz0ℓ`). Near the meridian `twist` says `χ = χ'` on
+`F < F₀` and `χ = P χ'` on `F > F₀`, which is `q ∘ χ'`: so `Φ` agrees with `ι₂ ∘ χ'.symm` on a
+neighbourhood of `ℓ` in `V`, and is continuous and a local HS-isomorphism there; off `ℓ` it is
+`ι₁ ∘ j₁`. Injective (`ι₁` is, and the meridian is not in the gluing domain), with range the complement
+of `{x̄, ȳ}` (a point `ι₂ n`, `n ∈ N`, is `ι₁ (j₁ n)` off the meridian and `Φ (χ' n)` on the open
+meridian). `IsIso` by locality (the ten-line HS form of `isIso_of_locally_eqOn`,
+CommonSubExtension.lean l.156, which is stated for `SingularKStructure`). The consequence that makes
+it worth a dispatch: `leafReturn` transported to the completed surface by `IsIso.isoFutLeafRel_map`
+(HSIsotropicOrient.lean l.471), so the leaf-level results and the singular points live on one
+surface. T-bbs-pospos-iso (ready). No ruling: [a] already judged the presentation a definitional
+choice; this proves the two presentations isomorphic.
+
+**§ 2. Why the surgered region is causal: a time function [r].** N57 § 6 routed (d) through
+`D′ ≅ d̃S²/⟨γ̃′⟩`, a developing map on a glued space. A cheaper object does the same work. In
+`PosposGlue`'s presentation the surgered de Sitter region `D′` is the band `B = {F₀ < F < F₀ + 2ζ}`
+of `W_I` (one chart of `M₁`: `F` depends on `ι₁` only, so `M₁ ∩ W_I` is exactly the band, with no
+wrapping) together with the part of `V` over `W_I`, glued along `V₋ → B` by `B_ζ` (top) and
+`V₊ → B` by `P` (bottom). Write `ũ`, `ṽ` for lifts of the labels `ι₁`, `ι₋₁` to `ℝ`, chosen on `B`
+with `ũ ∈ ]U₀, U₁[` (`U₀` over `u₀`, `U₁ = B̃U₀` over `B_ζ u₀`) and `ṽ ∈ ]ũ, ũ + 1[`, and on `V`
+about `U₀`. Let `G̃ = B̃ ∘ P̃⁻¹` (`P̃` the lift of `P` fixing `U₀`), so `G̃ U₀ = U₁ > U₀`. If `G̃` has
+no fixed point, there is a continuous strictly increasing `φ` with `φ ∘ G̃ = φ + 1` (linear on
+`[U₀, U₁]`, extended along the orbit; the orbit is unbounded both ways because a bounded monotone
+orbit converges to a fixed point, the argument of `PosposThreshold`'s `exists_iterate_mem_Icc_add_one_of_lift`).
+Put `ψ = φ(ũ) − φ(ṽ)` on `B` and `ψ = φ(B̃ũ) − φ(B̃ṽ)` on `V`. On `V₋` this is `ψ_B ∘ B_ζ` by
+definition; on `V₊`, `φ(B̃ t) = φ(G̃ P̃ t) = φ(P̃ t) + 1`, so the two `+1` cancel and it is `ψ_B ∘ P`.
+So `ψ` is one function on `D′`. Along a future causal step of `dS²` the label arc shrinks: `ũ` does
+not decrease and `ṽ` does not increase (§ 3), with equality of both only at the same point. So `ψ` is
+strictly increasing along future causal curves of `D′`, and a closed causal curve in `D′` is
+impossible (the argument of `not_hasCCC_of_timeFunctionOn`, HSCausal.lean l.326, with a function on
+the surface instead of one on `HS²`). The hypothesis « `G̃` has no fixed point » is the destruction
+regime: `G̃` is conjugate (by `P̃` and the lift of `frameC`) to the lift of `Pospos.R ζ 1 (−λ)` that
+sends one end of the lift of `E` to the other (the frameC line above), and that lift has no fixed
+point exactly when `R` has none outside `E` (the end map and strict monotonicity, as in
+`exists_pow_smul_mem_arc`), i.e. for `−λ > tanh(ζ/4)` (`R_smul_ne_of_notMem_E`). Below the threshold
+the fixed point of `R` outside `E` gives a closed `1`-leaf (survival), which is a closed causal curve:
+the dichotomy is sharp at the level of causality too.
+
+So (d)'s causality is three pieces. Two are independent of each other and of § 1:
+- *(i) the label arc shrinks along causal steps* (§ 3): T-bbs-ds-label-causal (ready);
+- *(ii) the conjugacy*: for an increasing homeomorphism `h` of `ℝ` with `h > id`, a continuous
+  strictly increasing `φ` with `φ ∘ h = φ + 1`; and, for the lift `h` of `Pospos.R ζ z₀ λ` with
+  `h(ptLift(e^ζ z₀)) = ptLift z₀`, `h > id` when `λz₀ > tanh(ζ/4)`: T-bbs-pospos-conjugacy (ready);
+- *(iii) the assembly* (`ψ` on `D′`, its monotonicity in every chart, no CCC in `D′`):
+  T-bbs-pospos-causal (planned, after (i) and (ii)).
+
+**§ 3. The label arc [r].** For `σ ∈ dS²` let `A(σ) = {n ∈ ∂ℍ²₊ | 0 ≤ minkB (dsHat σ) n}`. If
+`DSLe σ τ` then `dsHat τ − dsHat σ` is future causal and `n` is future null, so
+`minkB (dsHat τ − dsHat σ) n ≤ 0` (the inequality `dsTime_mono` uses), hence `A(τ) ⊆ A(σ)`. The
+boundary of `A(σ)` in `∂ℍ²₊` is `σ^⊥ ∩ ∂ℍ²₊ = {ι₁ σ, ι₋₁ σ}`, so `A(σ)` is a closed arc between the
+two labels. The check at `isoBaseDS = [(0, 1, 0)]`: `dsHat = (0, 1, 0)`, `A = {cos 2πt ≥ 0} =
+bdPt '' [−1/4, 1/4]`, from `ι₁ = (1, 0, −1) = bdPt(−1/4)` to `ι₋₁ = (1, 0, 1) = bdPt(1/4)`: the arc
+runs positively from `ι₁` to `ι₋₁`. At `dsPt35 = [(3/5, 1, 0)]`: `dsHat = (3/4, 5/4, 0)`,
+`dsHat − (0, 1, 0) = (3/4, 1/4, 0)` is future time-like, so `DSLe isoBaseDS dsPt35`, and
+`A = {cos 2πt ≥ 3/5}`, from `ι₁ = (1, 3/5, −4/5)` to `ι₋₁ = (1, 3/5, 4/5)`, strictly inside: both
+labels moved, `ι₁` forward and `ι₋₁` backward, as N57 § 6 predicted. In lifts: with `ι₁ σ = bdPt a`,
+`ι₋₁ σ = bdPt b`, `a < b < a + 1`, and `DSLe σ τ`, there are `a ≤ a′ < b′ ≤ b` with `ι₁ τ = bdPt a′`,
+`ι₋₁ τ = bdPt b′`; `a = a′ ∧ b = b′` forces `σ = τ` (`dsLabelHomeo` is injective).
+
+**§ 4. One region or both [r].** The remark surgers one de Sitter component `T` (« one of these de
+Sitter components $T$ »). The other component is untouched and keeps its two closed `𝓕₂`-leaves
+(N53 § 5, `HSTorusModel` (4)), which are closed causal curves. So the surface of l.2168–2171 is not
+causal as a whole, and is not a counterexample to `bbsprop:hyphyp`, whose hypothesis is
+« a positive, causal singular HS-surface » (l.2058), until the same surgery is made in the second
+component too. The printed claim itself (« the de Sitter region, which is therefore causal ») is
+about the region, and T-bbs-pospos-causal states it for the region. The whole-surface form is a
+reading: under DEC-213 (generality, programme ambitions) the statement of record of the necessity
+claim is « with the surgery made in each de Sitter component », which costs no new mathematics (the
+second cut is the image of the first under the swap of the two components, if the torus has one, or
+the same construction at a point of `∂ℍ²₊` over `J`). It is not asked now: no ready target depends on
+it. It will be a delegated DEC row when T-bbs-pospos-surgery's remaining piece (the counterexample
+assembled) is split; the text proposed is in this entry's § 6.
+
+**§ 5. Nothing else of closer size [r].** As N57 § 8: the W4 rows wait on the collars of the photon
+circles and on Poincaré–Hopf / Poincaré–Bendixson; the wedge chart reuses T-bbs-pospos-complete's
+pattern one dimension up and is not split; § 6–§ 7 wait on T-bbs-s6-ghtime and
+T-3p1-theta-graduate (the author's). « Every `𝓕₂`-leaf joins the two boundary components » is not
+split either: once (iii) holds, `ψ` is strictly monotone along each `1`-leaf of `D′`, so no leaf is
+closed, but « joins the boundary components » needs the ends of a leaf to accumulate on the photon
+circles, a properness statement that waits on the collars above.
+
+**§ 6. Rulings.** None for the three ready targets (each states the library's regime in `λ` and
+claims no printed word). The sign of l.2168 stays the author's. Proposed text of the later delegated
+row (§ 4), not to be recorded until the counterexample is split: « BBS bbsrem:pospos (l.2160–2171),
+the necessity of positivity in bbsprop:hyphyp: the surface of record is the regular HS-torus with the
+parabolic surgery of DEC-296 made in each of its two de Sitter components (the printed surgery in one
+component leaves the other's closed leaves, so the surface is not causal); the region-level claim of
+l.2170–2171 is stated for the surgered component. »
+
+### What would settle this entry
+
+- **§ 1:** `HSPosposIso.lean` compiled: an HS-isomorphism from `PosposGlue.Space` onto
+  `CutChart.Space ∖ {x̄, ȳ}` restricting to the identity of `M₁`, and `leafReturn` on the completed
+  surface. *Refuted* if `twist`'s chart cannot be taken independent of the meridian point.
+- **§ 2–§ 3:** `HSLabelCausal.lean` (nested label arcs, both instances) and `PosposConjugacy.lean`
+  (`φ`, and `h > id` above `tanh(ζ/4)`) compiled; then `HSPosposCausal.lean`: no closed causal curve
+  in `D′` for `λ < −tanh(ζ/4)`. *Refuted* by a closed causal curve in `D′` in that regime.
+- **§ 4:** the second component of the surgered torus carrying a closed `1`-leaf (it is untouched, so
+  `HSTorusModel` (4) restricted to it).
