@@ -2461,3 +2461,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, registers ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 28dad826 a9956a28 f5b85ac6
 - next: T-bbs-thierry-realised (its dependencies are done)
+
+## 2026-12-06 · wave of 1 · T-bbs-thierry-realised
+- T-bbs-thierry-realised: closed. The double of every hyperbolic triangle is in case (3) as a Big Bang. The BTZ-like HS-sphere of every BTZ-like circle is in case (2): two de Sitter discs, each with one BTZ-like point, and one hyperbolic region. Cases (1), (2) and (3) now each have an example; case (4) is T-bbs-wbh-kite (planner). Audit clean
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: a21dfc63 fb72d93d
+- next: plan (T-bbs-wbh-kite and T-bbs-apex-degree-zero are planner-owned)
