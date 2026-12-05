@@ -1,0 +1,26 @@
+{
+  "target": "T-bbs-ds-label-causal",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "research: N58 § 3 (BBS colI_v1.tex l.2106, l.2134-2141, l.2170-2171)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No label marked (the docstring says so, l.10-11); correct, as this is a research piece, not a label's whole claim. Each roadmap clause is proved as the block and N58 § 3 state it, with no added hypothesis. (1) GX.dsLabelArc_subset_of_dsLe: DSLe σ τ → dsLabelArc τ ⊆ dsLabelArc σ. DSLe is the relation of record (GX/BBS/HSCausal.lean l.162: both in dS², dsHat τ − dsHat σ future causal, where IsFutureCausal v := 0 ≤ v.1 ∧ minkQ v ≤ 0, so zero is included). That makes it causal, not only time-like, and it is weaker than a time-like hypothesis. The definition dsLabelArc σ = {n | 0 ≤ minkB (dsHat σ) n} is N58's A(σ) word for word. Sign checked by hand: B(future causal, future null) ≤ 0 gives B(τ̂,n) ≤ B(σ̂,n). (2) GX.dsLabelArc_eq_image: ι₁ σ = bdPt a, ι₋₁ σ = bdPt b, a < b < a + 1 → dsLabelArc σ = bdPt '' Icc a b. The orientation is the one predicted, not reversed; checked by hand at isoBaseDS: ι₁ = (1,0,−1) = bdPt(−1/4) and the arc is {n₀ ≥ 0}. GX.exists_dsLabel_lift shows that the lift hypotheses hold at every point, so they restrict nothing. (3) GX.exists_dsLabel_lift_of_dsLe gives exactly ∃ a' b', a ≤ a' ∧ a' < b' ∧ b' ≤ b ∧ ι₁ τ = bdPt a' ∧ ι₋₁ τ = bdPt b' ∧ (a' = a ∧ b' = b → σ = τ). Instance: GX.dsLabelArc_isoBaseDS_dsPt35 is genuine. It uses the concrete strict points isoBaseDS = [(0,1,0)] and dsPt35 = [(3/5,1,0)] (HSLabelPair l.643, l.664), proves DSLe isoBaseDS dsPt35 with no hypothesis (dsHat difference (3/4,1/4,0), Q = −1/2 < 0, future time-like), gives both arcs explicitly, and gives the strict chain −1/4 < −arccos(3/5)/2π < arccos(3/5)/2π < 1/4, so both labels move strictly, as the block asks. The SCOPE section (a) disclaims the l.2171 causality itself, and (b) explains why the equality clause needs both labels; both are accurate."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "findings": [],
+  "checks": {
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSLabelCausal.lean: no output, success; no set_option in the file",
+    "lake_build": "taskset -c 0-11 lake build GXScaffold.BBS.HSLabelCausal: Build completed successfully (8838 jobs); no other lake build was running",
+    "sorry": "the only occurrence of the string 'sorry' is in the docstring prose (l.11, « 0 `sorry` »); there is no sorry term",
+    "axioms": "#print axioms on all 18 declarations the REPORT names (13 decls + 5 extra_decls), run in a probe that imports GX and the module (written under the campaign directory, then deleted): each depends on [propext, Classical.choice, Quot.sound] only",
+    "name_clash": "the module elaborates together with `import GX` (the probe), and lake env lean scaffold/GXScaffold.lean exits 0. Greps of GX/, scaffold/ and lean-causal/Causal for the new names find nothing outside this file. No helper is named not_….",
+    "DEC-33": "imports are GX.BBS.HSCausal and GX.BBS.HSPosposLeafReturn only; scripts/causal_import_gate.py: ok. Causal.Flat.* names reach the file through strict GX imports, as allowed",
+    "scope": "git status --short -- lean-gx shows only scaffold/GXScaffold.lean, a single added line `import GXScaffold.BBS.HSLabelCausal`; the new file; and the campaign directory. HSPosposIso.lean and PosposConjugacy.lean belong to the concurrent closers and were ignored. The changes outside lean-gx (restatements, RESTATED.md, roadmap.toml) predate this audit and belong to other loops.",
+    "heavy_import": "GX.BBS.HSPosposLeafReturn is needed only for PosposLeaf.bdPt and its four lemmas (coe_bdPt, bdPt_eq_bdPt_iff, exists_bdPt_eq, eq_of_bdPt_eq). It brings in HSPosposGlue, PosposThreshold and HSBTZSpiral, which are heavier than needed: bdPt := rp1ToBdPlus (RP1.proj t) could be rebuilt from GX.BBS.PhotonCircles together with HSLabelPair. The roadmap block prescribes this import, though, and piece (iii), T-bbs-pospos-causal, needs the same PosposLeaf.bdPt as the leaf-return map. A local duplicate would make the two incompatible. So the import is justified and is not a finding. A later refactor could move bdPt down to PhotonCircles.",
+    "docstring_contract": "the hypothesis checklist (4 rows) and SCOPE (a), (b) are present and true; the provenance line states the mathlib pin and the imports"
+  }
+}

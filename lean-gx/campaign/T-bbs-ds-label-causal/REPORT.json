@@ -1,0 +1,61 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-ds-label-causal",
+  "files": ["scaffold/GXScaffold/BBS/HSLabelCausal.lean"],
+  "scaffold_root_import": "scaffold/GXScaffold.lean: one line `import GXScaffold.BBS.HSLabelCausal` after InteractionClauseOpen",
+  "graduates_to": "GX/BBS/HSLabelCausal.lean (imports GX.BBS.HSCausal, GX.BBS.HSPosposLeafReturn; no Causal.* import)",
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "research: N58 § 3 (BBS colI_v1.tex l.2106, l.2134-2141, l.2170-2171)",
+      "tex_lines": [2106, 2171],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.dsLabelArc",
+        "GX.mem_dsLabelArc_iff",
+        "GX.dsLabel_mem_dsLabelArc",
+        "GX.dsLabelArc_subset_of_dsLe",
+        "GX.coords_of_dsLabel_eq_bdPt",
+        "GX.dsLabelArc_eq_image",
+        "GX.exists_dsLabel_lift",
+        "GX.exists_dsLabel_lift_of_dsLe",
+        "GX.dsLe_isoBaseDS_dsPt35",
+        "GX.isFutureTimelike_dsHat_dsPt35_sub",
+        "GX.dsLabel_isoBaseDS_eq_bdPt",
+        "GX.dsLabel_dsPt35_eq_bdPt",
+        "GX.dsLabelArc_isoBaseDS_dsPt35"
+      ],
+      "hypotheses": [
+        {"paper": "sigma in dS^2", "here": "as stated", "note": "sigma : HS.piece 2 .deSitter"},
+        {"paper": "a causal step of dS^2", "here": "as stated", "note": "DSLe sigma tau (causal, not only time-like)"},
+        {"paper": "iota_1 sigma = bdPt a, iota_-1 sigma = bdPt b, a < b < a + 1", "here": "as stated", "note": "no other hypothesis; such lifts exist for every sigma (GX.exists_dsLabel_lift)"}
+      ],
+      "sorries": [],
+      "findings": [
+        "Orientation (a fact, not a reading): the label arc A(sigma) = {n | 0 <= B(dsHat sigma, n)} runs from iota_1 sigma to iota_-1 sigma in the positive sense, as N58 § 3 predicted: with lifts a < b < a + 1 it is bdPt '' [a, b], and sigma = (cos pi(b - a), cos pi(a + b), sin pi(a + b)) (GX.coords_of_dsLabel_eq_bdPt).",
+        "Along a future causal step of dS^2 the first lifted label does not decrease and the second does not increase, inside the arc of the earlier point, and both stay put only at the same point (GX.exists_dsLabel_lift_of_dsLe); the equality clause needs both labels, since along an isotropic leaf one label is fixed (GX.mem_isoLeaf_iff_dsLabel). This is piece (i) of N58 § 2; it does not by itself prove the causality claimed at l.2170-2171."
+      ],
+      "questions": []
+    }
+  ],
+  "instances": [
+    "GX.dsLabelArc_isoBaseDS_dsPt35 : DSLe isoBaseDS dsPt35, dsLabelArc isoBaseDS = bdPt '' Icc (-1/4) (1/4), dsLabelArc dsPt35 = bdPt '' Icc (-(arccos (3/5))/(2 pi)) (arccos (3/5)/(2 pi)), and -1/4 < -(arccos (3/5))/(2 pi) < arccos (3/5)/(2 pi) < 1/4 (both labels move strictly)",
+    "GX.isFutureTimelike_dsHat_dsPt35_sub : the dsHat difference (3/4, 1/4, 0) is future time-like",
+    "GX.dsLabel_isoBaseDS_eq_bdPt, GX.dsLabel_dsPt35_eq_bdPt : the four labels as bdPt of the stated lifts"
+  ],
+  "extra_decls": [
+    "GX.cos_le_cos_two_pi_iff_exists_int",
+    "GX.exists_bdPt_eq_self",
+    "GX.bdPt_eq_of_coe_eq",
+    "GX.dsHat_isoBaseDS",
+    "GX.dsHat_dsPt35"
+  ],
+  "kb_proposals": [
+    "The label arc of sigma in dS^2 is GX.dsLabelArc sigma = {n in bdPlus | 0 <= minkB (dsHat sigma) n}; with lifted labels a < b < a + 1 it is bdPt '' Icc a b (GX.dsLabelArc_eq_image), and it shrinks along DSLe (GX.dsLabelArc_subset_of_dsLe); the lifted form, first label forward and second backward, is GX.exists_dsLabel_lift_of_dsLe.",
+    "A point of dS^2 with lifted labels iota_1 = bdPt a, iota_-1 = bdPt b (a < b < a + 1) has coordinates (cos pi(b - a), cos pi(a + b), sin pi(a + b)): GX.coords_of_dsLabel_eq_bdPt; every photon is bdPt of some real (GX.exists_bdPt_eq_self)."
+  ],
+  "notes": "0 sorry, standard axioms only; passes lake env lean -DwarningAsError=true with no linter option; lake build GXScaffold.BBS.HSLabelCausal green; elaborates after `import GX` and in the scaffold root; scripts/causal_import_gate.py ok. Names grepped against GX/, scaffold/ and lean-causal: no clash. The helper names use the GX namespace with `open PosposLeaf (bdPt ...)`. No ruling used or needed."
+}
