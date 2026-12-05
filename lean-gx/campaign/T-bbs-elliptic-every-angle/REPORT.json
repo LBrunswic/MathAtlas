@@ -1,0 +1,54 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-elliptic-every-angle",
+  "files": ["scaffold/GXScaffold/BBS/EllipticAngle.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.specialOrthOfCircle",
+    "GX.specialOrthOfCircle_apply",
+    "GX.TFrame.gammaRot",
+    "GX.TFrame.co_gammaRot",
+    "GX.TFrame.cz_eq",
+    "GX.TFrame.ta_gammaRot",
+    "GX.TFrame.cz_gammaRot",
+    "GX.exists_linkCover_add_eq_smul",
+    "GX.exists_elliptic_coneAngle",
+    "GX.exists_elliptic_coneAngle_iff",
+    "GX.exists_isParticleStructure_coneAngle",
+    "GX.exists_isParticleStructure_coneAngle_half_pi",
+    "GX.exists_isParticleStructure_coneAngle_pi",
+    "GX.exists_isParticleStructure_coneAngle_two_pi",
+    "GX.exists_isParticleStructure_coneAngle_five_pi"
+  ],
+  "status": "closed",
+  "marked": false,
+  "statement": "For every time-like p (minkQ p < 0) and every θ > 0: a GammaLinkCircle C with C.pt = p, C.coneAngle = θ, and an oriented θ₀ with a lifted developing pair of lifted holonomy GTilde.rot (2θ) (GX.exists_elliptic_coneAngle); the cone angles realised at a time-like p are exactly the positive reals (GX.exists_elliptic_coneAngle_iff). Corollary, every κ: e(𝔢(L)) is a particle structure, every vertex reading of every singular point is time-like of cone angle θ, and it is a massive particle structure iff θ < 2π (GX.exists_isParticleStructure_coneAngle).",
+  "mechanism": "At a time-like p, a TFrame F (GX.exists_tFrame) gives the rotation ρ_a = A R_a A⁻¹ ∈ Γ_p for every a in the unit circle (GX.TFrame.gammaRot; R_a = HS.rot (specialOrthOfCircle a)), fixing the time coordinate and multiplying the space coordinate by a. Through the oriented θ of GX.TFrame.exists_theta (sign σ = ±1), rotating by exp(iσα) gives linkCover p θ (t + α/π) = ρ • linkCover p θ t (GX.exists_linkCover_add_eq_smul). Then exists_gammaLinkCircle_quotient_of_forall_lt with f = GTilde.rot (2θ) (rot_apply: t + θ/π) and coneAngle_eq + angle_rot give cone angle 2θ/2 = θ (DEC-217). The particle corollary uses DevData.isParticleStructure, isMassiveParticleStructure and IsSingLinePointVia.coneAngle_eq_of_timelike.",
+  "instances": [
+    "GX.exists_isParticleStructure_coneAngle_half_pi κ: cone angle π/2 at the pole (GX.minkQ_pole_neg), particle and massive",
+    "GX.exists_isParticleStructure_coneAngle_pi κ: cone angle π, particle and massive",
+    "GX.exists_isParticleStructure_coneAngle_two_pi κ: cone angle 2π, mass 0, particle, not massive",
+    "GX.exists_isParticleStructure_coneAngle_five_pi κ: cone angle 5π, mass < 0, particle, not massive",
+    "The new definitions carry no hypotheses: GX.specialOrthOfCircle a and GX.TFrame.gammaRot F a for any a : Circle and any F : TFrame p, which exists at every time-like p (GX.exists_tFrame minkQ_pole_neg at the pole)."
+  ],
+  "hypotheses": [
+    {"paper": "every time-like p", "here": "carried", "note": "hp : minkQ p < 0"},
+    {"paper": "every θ > 0", "here": "carried", "note": "necessary: exists_elliptic_coneAngle_iff (coneAngle_pos_of_timelike)"}
+  ],
+  "findings": [
+    "The planner's note N45 § 3 (papers/bbs/NOTES-3+1.md l.8257–8270) is confirmed: the recipe of exists_elliptic_pi generalises verbatim once Γ_p is known to contain the rotation of T_p by every angle, which it does (GX.TFrame.gammaRot). kb/0344's « Γ_p at a time-like point offers only the half-turn » described the library, not Γ_p, and is superseded by this file.",
+    "The equality « massive iff θ < 2π » for e(𝔢(L)) is proved, not only the direction θ < 2π ⇒ massive of GX/BBS/ParticleStructure.lean l.282–292: the converse uses the invariance of the cone angle at a singular point (IsSingLinePointVia.coneAngle_eq_of_timelike)."
+  ],
+  "questions": [
+    "Whether the circle of cone angle 2π built here (ℝ/⟨R̃(4π)⟩ = ℝ/⟨δ²⟩) is isomorphic to the regular circle ℓ(p) is not formalized (argued yes); the instance at 2π records cone angle 2π and mass 0 only, not IsRegular. Reading taken: not needed by the target."
+  ],
+  "extra_decls": ["GX.TFrame.gammaRot", "GX.exists_linkCover_add_eq_smul", "GX.specialOrthOfCircle"],
+  "kb_proposals": [
+    "At a time-like p, Γ_p contains the rotation by every angle: GX.TFrame.gammaRot F a (a : Circle), and on ℓ(p) GX.exists_linkCover_add_eq_smul gives ρ with linkCover p θ (t + α/π) = ρ • linkCover p θ t for one oriented θ and every real α; this supersedes kb/0344.",
+    "A time-like (Γ_p, ℓ(p))-circle of any cone angle θ > 0 is GX.exists_elliptic_coneAngle (lifted holonomy GTilde.rot (2θ)); a particle structure e(𝔢(L)) of cone angle θ at every κ, massive iff θ < 2π, is GX.exists_isParticleStructure_coneAngle."
+  ],
+  "notes": "Research target, no ledger label: nothing marked. Imports the strict GX.BBS.ParticleStructure and GX.BBS.HSPositiveMass only; causal_import_gate ok. Passes lake env lean -DwarningAsError=true; lake build GXScaffold.BBS.EllipticAngle green; elaborated after import GX and with the whole scaffold root (lake env lean scaffold/GXScaffold.lean exit 0), no name clash. Ready to graduate to GX/BBS/EllipticAngle.lean as is (no linter option set)."
+}
