@@ -851,3 +851,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0846](entries/0846-a-singular-hs-structure-with-empty-regde.md) | pattern | A singular HS-structure with empty regDeSitter has no CCC (GX.SingularHSStructure.not_hasC |
 | [0847](entries/0847-mathlib-at-this-pin-has-no-continuity-or.md) | pattern | Mathlib at this pin has no continuity or monotonicity lemma for Real.tanh; GX.continuous_t |
 | [0848](entries/0848-the-cone-angle-of-an-explicit-circle-at.md) | pattern | The cone angle of an explicit circle at the pole is computed with the oriented GX.coneApex |
+| [0849](entries/0849-to-get-a-degree-0-circle-of-a-prescribed.md) | pattern | To get a degree-0 circle of a prescribed type at p in dS2, run Misner's construction throu |
+| [0850](entries/0850-a-circle-built-by-exists-gammalinkcircle.md) | pattern | A circle built by exists_gammaLinkCircle_quotient_of_lt_apply should be stated as GammaLin |
+| [0851](entries/0851-bisusp-north-takes-s-nonempty-s-only.md) | pattern | BiSusp.north takes (S) [Nonempty S] only |
+| [0852](entries/0852-the-regions-of-section-5-of-bbs-for-a-si.md) | pattern | The regions of section 5 of BBS for a singular HS-structure A are GX.SingularHSStructure.h |
+| [0853](entries/0853-near-the-apex-p-bar-of-e-l-the-regular-p.md) | pattern | Near the apex p-bar of e(L), the regular points read in the piece of p when that piece is  |
+| [0854](entries/0854-two-links-at-p-bar-of-one-time-like-poin.md) | pattern | Two links at p-bar of one time-like point lie in the same piece |
+| [0855](entries/0855-a-topological-surface-gx-istopologicalsu.md) | pattern | A topological surface (GX.IsTopologicalSurface) is locally connected |
+| [0856](entries/0856-sigma-minus-s-of-a-singularhsstructure-i.md) | pattern | Sigma minus S of a SingularHSStructure is an HS-structure without T2 |

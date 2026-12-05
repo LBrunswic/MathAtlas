@@ -192,6 +192,8 @@ import GX.BBS.AdSTachyonGlue
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf
+import GX.BBS.HSBTZSphere
+import GX.BBS.HSRegions
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient
