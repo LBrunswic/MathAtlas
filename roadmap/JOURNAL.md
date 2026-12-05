@@ -2493,3 +2493,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 23d4d795 50d003ae ea1f0bfd 5cc6559c
 - next: T-bbs-wbh-apex and T-bbs-thierry-extreme-realised (their dependencies are done)
+
+## 2026-12-06 · wave of 2 · T-bbs-thierry-extreme-realised, T-bbs-wbh-apex
+- T-bbs-thierry-extreme-realised: closed. The suspension of an extreme BTZ-like circle is in case (2) through its second alternative, so case (2) has both alternatives realised. Audit clean
+- T-bbs-wbh-apex: closed. The de Sitter double is a singular HS-surface; the kite has a black hole, a white hole and a tachyon (positive of record) as apices. Audit clean
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: ec591705 23778d63 2a9cb0ba
+- next: T-bbs-wbh-realised (its dependency is done), case (4)
