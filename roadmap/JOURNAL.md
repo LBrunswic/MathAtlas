@@ -2552,3 +2552,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 6f64b00a ad641e6a c6e97871
 - next: plan
+
+## 2026-12-06 · plan (BBS, forty-eighth)
+- planner: N55. Ready:
+  - T-bbs-photon-apex-zero: a light-like apex of degree 0 is an isolated photon;
+  - T-bbs-pospos-torus-annuli: the torus regions are annuli, with the transverse coordinate σ₁/√|Q|.
+- Planned: T-bbs-photon-apex-arcs. T-bbs-pospos-surgery now has a route for causality, but needs gluing for singular HS-structures. No W4 row becomes closer-sized through a named cited input.
+- The planner recommended reading « not differentially » (l.2028) as having no statement of record. That is close to dropping a printed claim, so it is left to the author as a question, not ruled
+- gates: roadmap ✓ (no Lean)
+- next: wave of the two
