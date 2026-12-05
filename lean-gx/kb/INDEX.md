@@ -773,3 +773,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0768](entries/0768-hypplanecone-has-its-own-dirof-sector-se.md) | pattern | HypPlaneCone has its own dirOf, sector, sectorMap, sectorPH (namespace GX.HypPlaneCone, Hy |
 | [0769](entries/0769-changes-of-sector-charts-are-proved-loca.md) | pattern | Changes of sector charts are proved locally constant rotations by the model-free GX.eventu |
 | [0770](entries/0770-a-theorem-name-kpolar-self-already-exist.md) | pattern | A theorem name kPolar_self already exists in GX.BBS.FutPast (kPolar κ a a = kForm κ a); do |
+| [0771](entries/0771-a-total-inverse-into-the-subtype-hypsn-i.md) | pattern | A total inverse into the subtype HypSn is written with a classical dite falling back on a  |
+| [0772](entries/0772-a-chart-e-of-adscoverstructure-s-atlas-i.md) | pattern | A chart e' of adsCoverStructure's atlas is read through maximalAtlas_adsCover after a chan |
+| [0773](entries/0773-on-hypplanecone-2-a-sector-chart-equals.md) | pattern | On HypPlaneCone (2π) a sector chart equals hypPlaneEmb off the apex (GX.hypSectorChart_two |
+| [0774](entries/0774-for-product-charts-refl-prod-e-an-eventu.md) | pattern | For product charts (refl ℝ).prod e, an eventual identity on S lifts to ℝ × S by (continuou |
