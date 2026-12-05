@@ -2217,3 +2217,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: f46a4a85 28a3ec01 08f85001 66c9433f (ledgers last)
 - wall time: 09:55–10:55; agents in parallel: 3
 - next: T-bbs-s6-gh-particle-record and T-bbs-s6-closure-lemma (dependencies now done), or the planner
+
+## 2026-12-05 12:00 · wave of 2 · T-bbs-s6-gh-particle-record, T-bbs-s6-closure-lemma
+- T-bbs-s6-gh-particle-record: the slice of the static diamond domain a Cauchy surface of record; the first member of the Cauchy class with a singular point (the vertex on the slice); audit clean
+- T-bbs-s6-closure-lemma: bbslem:closure_closed_edgeless_achronal closed 1/1, MARKED (DEC-287, DEC-267 (c)), for every particle structure (the massive form a corollary); two findings in the proof (the wedge and θ < 2π unused; the local achronality unused); audit clean, mark supported
+- lean-gx: 244 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: d3d3949e 7457d50f ccd33b3f (ledgers last)
+- wall time: 11:00–12:00; agents in parallel: 2
+- next: the planner (the BBS frontier outside the Geroch engine: § 6.3–6.4 at the static domain, cleanups; the engine question stays with the author)
