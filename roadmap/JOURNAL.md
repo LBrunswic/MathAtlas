@@ -2437,3 +2437,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: a56d7053 a389fa74 cb43290d
 - next: no closer is ready; plan
+
+## 2026-12-06 · plan (BBS, forty-fourth)
+- planner: N51. Neither implication of bbsthm:thierry is closer-sized: both need the orbit package and length minimisation. Its cases can be realised, though, and the first need is a region vocabulary for singular HS-surfaces.
+- Ready:
+  - T-bbs-btz-hs-sphere: BTZ-like circles of both orientations exist; their suspensions are causal, positive HS-spheres.
+  - T-bbs-hs-regions: hyperbolic, de Sitter and photon parts of a singular HS-surface, chart-independent, a partition.
+- Planned: T-bbs-thierry-cases, T-bbs-thierry-realised, T-bbs-wbh-kite (a route for the white hole–black hole sentence: a de Sitter quadrilateral with two BTZ-like points and a tachyon), T-bbs-apex-degree-zero
+- Readings under DEC-213 are disclosed. Case (2) is read with the proof's « at least one de Sitter region » (l.2219); that reading is ruled when the cases target lands
+- gates: roadmap ✓ (no Lean)
+- next: wave of the two

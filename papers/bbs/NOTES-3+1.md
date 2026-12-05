@@ -9111,3 +9111,207 @@ T-bbs-s6-ghtime, T-3p1-theta-graduate and OQ-175 are untouched. No earlier entry
 - **§ 3:** `HSIsotropicApexLeaf.lean` compiled, with the apex class equal to the apex and two
   leaves on both degree-2 instances. *Refuted* by a leaf of the regular part meeting two
   radial segments over distinct isotropic points.
+
+## N51 (2026-12-05) — after `HypTriangleDoubleMetric`, `HypConeHS`, `HypTriangleDoubleCone`, `HypConeHSApex` and `HSIsotropicApexLeaf`: `bbsthm:thierry` is reached from below by its cases, not its proof; two pieces wait on no ruling and on each other not at all, the BTZ-like HS-sphere `𝔢(L)` (the paper's `Σ_m`, the instance of case (2)) and the three regions of § 5's opening; the white hole–black hole sentence has a route, a quadrilateral of `dS²` with two side pairings; item (iii) of the isotropic foliations stays planned
+
+*The planner's entry (plan of 2026-12-05, BBS, forty-fourth), for the new targets
+T-bbs-btz-hs-sphere and T-bbs-hs-regions (ready), T-bbs-thierry-cases, T-bbs-thierry-realised,
+T-bbs-wbh-kite and T-bbs-apex-degree-zero (planned), and the refinements of
+T-bbs-s45-hs-classification and T-bbs-ds-isotropic-spacelike. **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex`; **[l]** quotes a strict declaration or docstring of
+lean-gx at the hub's `HEAD` e7a56fb4, with file and line. **[r]** is the planner's reasoning,
+checked against the declarations it names, not compiled. T-ett-geroch-engine-strict,
+T-bbs-s6-ghtime, T-3p1-theta-graduate and OQ-175 are untouched. No earlier entry is edited.*
+
+### Sources
+
+- [p] l.1875–1877: « \item \textit{Hyperbolic regions:} They are the connected components
+  of  the open subset $\HH^2(\Sigma)$ of $\Sigma$
+  corresponding to the time-like regions $\HH^2_\pm$ of $\HS^2$. »
+- [p] l.1884–1886: « \item \textit{De Sitter regions:} They are the connected components
+  of  the open subset $\dS^2(\Sigma)$ of $\Sigma$
+  corresponding to the time-like regions $\dS^2$ of $\HS^2$. »
+- [p] l.1866–1868: « a photon is a point corresponding in every
+  HS-chart to points in $\partial\HH^2_\pm$. Observe that a photon might be singular,
+  \textit{i.e.} corresponds to a light-like singularity (a massless particle or an extreme
+  BTZ-like singularity). »
+- [p] l.2184–2185 (`bbsthm:thierry` (2)): « \textit{Interaction of black holes or white holes: }
+  There is no past or no future hyperbolic region, and every de Sitter region is a
+  either a disk containing a unique BTZ-like singularity, or a disk with an extreme BTZ-like
+  singularity removed. »
+- [p] l.2219–2220 (its proof): « If there is no future hyperbolic region, but one past hyperbolic
+  region, and at least one de Sitter region,
+  then there cannot be any annular de Sitter component »
+- [p] l.2234: « Consider the HS-surface $\Sigma_{m}$ associated to the BTZ black hole
+  $\mathcal{B}_{m}$. »
+- [p] l.2246–2253: « These rays admit a first intersection point $\bar{q}'$ in the past of
+  $\bar{q}$. […] If $\bar{q}'$ is well-chosen, $l'_{1}$ and $l'_{2}$ have the same proper time.
+  Then we can glue one to the other by a hyperbolic isometry. The resulting spacetime is as
+  required an interaction between a BTZ black hole corresponding to $\bar{p}$ with a white hole
+  corresponding
+  to $\bar{q}'$ - it contains also a tachyon of positive mass corresponding to $\bar{q}$. »
+- [l] `lean-gx/GX/BBS/HSClassification.lean` l.78–80, SCOPE (a): « **(a) Not formalized:** the
+  causal clauses (local futures of `e(Σ)`, § 3.6); that the BTZ-like
+  and cuspidal / extreme BTZ-like types occur (Misner, space-like and light-like do:
+  `exists_hasType_listed`) ».
+- [l] `lean-gx/GX/BBS/HSCausal.lean` l.1200: « **A BTZ-like `𝔢(L)` has no CCC**: `btzTime` is a
+  time function on its de Sitter region. »
+- [l] `lean-gx/GX/BBS/HSApexDegree.lean` l.65–66, SCOPE (a): « The apex reading needs the
+  developing map of `L′` onto `ℝP̃¹` (degree `≠ 0`); in degree
+  `0` the lifted radial segment may leave every compact set of `L̃′`, and `G p = p′` is not
+  proved. »
+- [l] `lean-gx/GX/BBS/PositiveEvery.lean` l.707: « **Two links at `p̄` of one point: one at a
+  time-like point, the other too.** » (`SingularHSStructure.IsApexLink.minkQ_lt_zero`).
+- [l] `lean-gx/GX/BBS/PositiveEvery.lean` l.77: « In degree `0` at a space-like or light-like `p′`
+  every clause is vacuous. »
+
+### Outcome
+
+**§ 1. What the new material unlocks for `bbsthm:thierry` [r].**
+- The theorem's proof needs `bbsprop:hyphyp` and the classification of de Sitter regions, which
+  need Poincaré–Hopf and Poincaré–Bendixson (DEC-215's orbit package, not created) and the
+  length minimisation of `bbsprop:hypdegree0` (not covered by DEC-215, no route). None of that
+  moved. So neither implication of the classification is closer-sized.
+- What moved is the other direction: the cases are realised. Case (3) is the double
+  (`HypConeHSApex`). Case (1) is the regular `HS²` itself: one de Sitter annulus `dS²` between the
+  discs `ℍ²₋` and `ℍ²₊`; it is causal (`not_hasCCC_ofHSSurface_hs2`, HSIsotropicOrient l.524) and
+  positive (`isPositive_ofHSSurface`, HSPositive l.615). Case (2) is `𝔢(L)` for a BTZ-like `L`
+  (§ 2). Case (4) is the white hole–black hole sentence (§ 3).
+- None of these can be *stated* as a case yet. The library has no hyperbolic region, de Sitter
+  region or photon set of a singular HS-surface: only `regDeSitter` (HSIsotropic l.632), the
+  photons of the regular part (`IsPhoton`, PhotonCircles l.1368) and `hsRegion` (l.1353). So the
+  first piece is § 5's opening itself (§ 4 below), then the case predicates, then the instances.
+- The case predicates need two readings, both definitional (DEC-213), none the author's:
+  - « disk », « annulus »: an open region homeomorphic to `ℝ²`, resp. to `Circle × ℝ`; the
+    de Sitter region of case (2) includes its BTZ-like point, which is a point of `dS²(Σ)`.
+  - Case (2) read with the proof's « and at least one de Sitter region » (l.2219), and with one
+    hyperbolic region present. Read literally, (2) holds of a Big Bang (no future or no past
+    region, every one of zero de Sitter regions a disk) and of case (4), so the printed
+    « mutually exclusive » would fail. With the proof's clause it holds.
+
+**§ 2. The BTZ-like HS-sphere [r].**
+- HSClassification SCOPE (a): the BTZ-like types are not known to occur. They are built like
+  Misner (`exists_misner`, HSAntipodal l.1360). Take `p ∈ dS²`, `(A, g)` from
+  `exists_gammaP_lift_fixed` (HSSingularities l.3249; `A ≠ 1`, `g` hyperbolic with a fixed point),
+  and `t₀` with `linkCover p θ t₀ ∈ dsFutureDirs p` (non-empty: `isConnected_dsFutureDirs`, IPm
+  l.893) in place of Misner's space-like direction. Swap `g` for `g⁻¹` if needed so that
+  `t₀ < g t₀`. Then `exists_gammaLinkCircle_quotient_of_lt_apply` (QuotientCircle l.745) gives a
+  circle whose lifted developing map is `ψ`, with range the component `J` of `{x < g x}` at `t₀`.
+- The image of `J` is `dsFutureDirs p = iPlus p` (`iPlus_of_deSitter`, IPm l.2079).
+  - Into: `J` holds no fixed point of `g`, so (`fixed_iff_null`, HSSingularities l.1779) no null
+    direction. The image is connected and meets `dsFutureDirs`, which is clopen in the non-null
+    directions. That is Misner's argument with the other sign.
+  - Onto: the component of `linkCover⁻¹(dsFutureDirs p)` at `t₀` is connected and has no fixed
+    point, so it lies in `J`; it maps onto `dsFutureDirs p`, a connected and simply connected arc
+    over which the covering is trivial.
+- So `C.HasType .btzPast`. With `dsPastDirs` it is `.btzFuture`.
+- Its suspension is the instance of case (2).
+  - `IsSingularHSSurface` (`DevData.isSingularHSSurface`, HSSuspension l.1474) and `≃ₜ 𝕊²`
+    (`suspHomeomorph` l.1430, `hs2HomeomorphSph2`, HSModel l.1397).
+  - No CCC: `not_hasCCC_of_btz` (HSCausal l.1201) with `ε = 1`. Its `hS` holds because
+    `C.iPlusL = univ` (`HasType.iPlusL_iMinusL`, HSClassification l.734).
+  - No singularity of degree `≥ 4`: a link of degree `≥ 4` at either apex would give `C`, or its
+    antipode, that degree (`IsApexLink.degree_eq`, HSApexDegree l.929), against degree `0`.
+  - Positive (`DevData.isPositive_iff`, PositiveEvery l.1065): `C.IsPositive`'s time-like and
+    light-like clauses are vacuous at `p ∈ dS²`. Its space-like clause asks `f = δᵏ g'` with `g'`
+    fixing a point and `k ≥ 2`, which cannot happen when `f` itself fixes a point.
+- This is the paper's `Σ_m` (l.2234–2242) up to time orientation: `U` is a lune from `p` to `−p`,
+  and `𝔢(L)` of `L` of type `.btzFuture` is `(U/⟨γ₀⟩) ∪ {p̄, −p̄}`. That identification is not
+  asked; the target says « the BTZ-like HS-sphere ».
+- That is one dispatch: **T-bbs-btz-hs-sphere**, ready.
+
+**§ 3. The white hole–black hole sentence (l.2233–2253): a quadrilateral [r].**
+- The printed construction is a cut and a glue inside `Σ_m`: two time-like segments `l′₁`, `l′₂`
+  from `q̄` to `q̄′`, the outer part removed, `l′₁` glued to `l′₂` by a hyperbolic isometry.
+- Read in `HS²` it is a polygon with side pairings.
+  - `U` is a lune: every point of `U` lies on an open half great circle from `p` to `−p` inside
+    `U`. So the kept region `R ∋ p̄` cut along the segment `[p̄, q̄]` develops onto a quadrilateral
+    `Q = (p, q, q′, γ₀q)` of `dS²`, all four sides time-like.
+  - The pairings are `γ₀ ∈ Γ_p`, `[p, q] → [p, γ₀q]`, and `h ∈ Γ_{q′}`, `[q′, q] → [q′, γ₀q]`.
+    `h` is the boost fixing `q′` that moves one time-like direction to the other; it maps `q` to
+    `γ₀q` exactly when the two sides have the same proper time, the printed « well-chosen ».
+  - The vertex classes: `{p}` (a BTZ-like link, the wedge at `p` glued by `γ₀`), `{q′}` (a
+    BTZ-like link of the other time orientation, glued by `h`), `{q, γ₀q}` (two wedges glued: the
+    tachyon).
+  - No hyperbolic point: `Q ⊂ dS²`. So the quotient is a sphere in case (4).
+- The quotient of `Q` by its pairings is a singular HS-structure built from charts alone, as
+  `HypTriangleDouble` built the double: interior charts, half-disc charts across a side through
+  the pairing, cone charts at the three vertex classes.
+- Pieces, each later one dispatch: (a) the data `p, q, q′, γ₀, h` with equal proper times,
+  explicit in `HS²`; (b) the quotient space, T2, `≃ₜ 𝕊²`; (c) the singular HS-structure and the
+  three links (two BTZ-like, one space-like of degree `2`); (d) causal and positive (the
+  tachyon's sign, l.2253 « a tachyon of positive mass »).
+- Not split here. **T-bbs-wbh-kite**, planned, owner planner. A notes entry writes (a)–(d)
+  before any of them is ready.
+
+**§ 4. The three regions of § 5's opening [r].**
+- For `A : SingularHSStructure M`, `b : Bool` (`hypPiece b`, HSClassification l.129):
+  - `A.hypPart b`: the regular points read in `hypPiece b` (by one chart, equivalently every
+    chart, `region_eq_hsRegion`, PhotonCircles l.1357), and the singular points with a link at
+    `p̄` (`IsApexLink`, HSPositive l.572) whose point is in `hypPiece b`.
+  - `A.dsPart`: `regDeSitter`, and the singular points with a link at `p̄` at a point of `dS²`.
+  - `A.photonPart`: the rest.
+- Link independence at a time-like singular point: every link at `p̄` is time-like
+  (`IsApexLink.minkQ_lt_zero`, PositiveEvery l.708), on the same side, through the move
+  `B • p′ = p` of `exists_transfer` (PositiveEvery l.336; free at a time-like `p′`) and
+  `HS.region_smul` (HSModel l.489). Hence `hypPart true`, `hypPart false` and `dsPart` are
+  pairwise disjoint.
+- What is not known: whether a degree-`0` singular point could have a space-like link and a
+  light-like one (HSApexDegree SCOPE (a)). The definition takes `dsPart` first, so the three sets
+  partition `M` by construction. That is a definitional choice (DEC-213), disclosed. The question
+  itself is **T-bbs-apex-degree-zero**, planned, owner planner. Its likely route: the holonomy of
+  the punctured germ is conjugated by the move, and hyperbolic and parabolic elements of `Γ_p`
+  are not conjugate.
+- Openness: `hypPart b` and `dsPart` are open. At regular points through the charts and the open
+  pieces. At a singular point, the regular points of `𝔢(L)` near `p̄` read, in the cone charts, as
+  `g • arcPt p w t` with `g ∈ Γ_p` and `t` small (`eventually_chart_lift'`, HSApexDegree l.329).
+  `g` fixes `p`, and `arcPt p w t → p` uniformly over the compact set of directions. So they lie
+  in the open piece of `p`, and an HS-isomorphism of germs moves chart values by elements of
+  `SO₀(1,2)`.
+- The regions are the connected components of `hypPart b` and `dsPart`.
+- Instances: `ofHSSurface (HS 2)` (`hypPart b = HS.piece 2 (hypPiece b)`, `dsPart` the de Sitter
+  piece, `photonPart` the two boundaries); the suspension of a time-like elliptic `L`
+  (`exists_elliptic_coneAngle`, EllipticAngle l.181), with `p̄ ∈ hypPart true` and `−p̄ ∈ hypPart
+  false`; a degree-2 space-like `L` (`exists_spacelike_degree_two_mul`, HSDegree l.1096), with
+  `p̄ ∈ dsPart`.
+- That is one dispatch: **T-bbs-hs-regions**, ready, independent of § 2 (another file, no import
+  between them).
+- After it: **T-bbs-thierry-cases** (planned): the predicates of cases (1)–(4) in the readings of
+  § 1, pairwise exclusive, and `HS²` in case (1). For that, `ℍ²₊ ≃ₜ ℝ²` (the Klein disc) and
+  `dS² ≃ₜ ∂ℍ²₊ × ]−1, 1[` (from `iotaChart`, PhotonCircles l.1052, and `rp1ToBdPlus`).
+- Then **T-bbs-thierry-realised** (planned, in `GX/Lorentz` because the double is there): the
+  double in case (3), and the BTZ-like HS-sphere of § 2 in case (2). Its de Sitter regions are the
+  two cones `{t < t*(x)} ∪ {±p̄}`, discs.
+
+**§ 5. Item (iii) of T-bbs-ds-isotropic-spacelike [r].**
+- No closer-sized route yet. N49 § 2's boost idea, made precise:
+  - On the punctured cone at a degree-2 space-like apex, the developing map covers a punctured
+    disc about `p` once, with one seam ray, chosen space-like, where the null coordinates jump by
+    the boost `(u, v) ↦ (λu, λ⁻¹v)`.
+  - The leaf label `a` is `u` before the seam and `u/λ` after it. Each `ε`-leaf `u = c` meets the
+    seam once, so `a` is constant on the leaves and continuous.
+  - The transverse coordinate must be interpolated, `b = v · λ^{χ}` with `χ` a continuous
+    function of the direction, from `1` after the seam to `0` on the leaf through `p̄`. It is
+    strictly monotone along each leaf, so `(a, b)` is injective.
+- Continuity at `p̄`, openness and the time orientation of DEC-280 (b) are each a real step.
+  Nothing written settles their size. It stays in the planned target, with this sketch.
+
+**§ 6. The rest of BBS [r].** Re-read against N49 § 0: unchanged. `bbsprop:hypdegree0`,
+`bbsprop:hyphyp`, `bbscor:de_sitter_region_homeomorphic`, `bbscor:Lclosed` and `bbsrem:pospos`
+wait on the orbit package or on length minimisation on cone surfaces. § 6 waits on the engine.
+§ 7 waits on T-3p1-theta-graduate and T-bbs-s6-ghtime. § 3.7 has no chart at a space-like line.
+
+### What would settle this entry
+
+- **§ 2:** `HSBTZSphere.lean` compiled, with `HasType .btzPast` and `.btzFuture` at
+  `isoBasePt`, and the suspension a causal, positive singular HS-surface `≃ₜ 𝕊²`. *Refuted* if
+  the component `J` mapped onto a proper sub-arc of `dsFutureDirs p`. That would need a fixed
+  point of `g` over a time-like direction, against `fixed_iff_null`.
+- **§ 3:** a notes entry with the data `(p, q, q′, γ₀, h)` explicit, equal proper times
+  checked. *Refuted* if no boost of `Γ_{q′}` maps `[q′, q]` to `[q′, γ₀q]` for any choice of
+  `q′`. That would contradict the intermediate value theorem along the two printed rays.
+- **§ 4:** `HSRegions.lean` compiled: the three sets pairwise disjoint and covering, `hypPart b`
+  and `dsPart` open, and the three instances. *Refuted* by a time-like singular point with links
+  on both sides, against `exists_transfer` and `HS.region_smul`.
+- **§ 5:** a foliation chart at the apex of `exists_spacelike_degree_two_mul` (`k = 1`), or a
+  proof that `(a, b)` is not open at `p̄`.
