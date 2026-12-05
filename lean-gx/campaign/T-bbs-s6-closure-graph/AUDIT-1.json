@@ -1,0 +1,53 @@
+{
+ "target": "T-bbs-s6-closure-graph",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "decls_checked": [
+  {
+   "decl": "GX.StaticGraph.exists_lipschitz_graph",
+   "faithful": true,
+   "notes": "Hypotheses are N42 § 4a's, one by one: S ⊆ D_r \\ (ℝ×{a}) (hSD); relatively closed there as closure S ∩ (D_r \\ ℝ×{a}) ⊆ S (hSc, equivalent); (L) on S (hL); (O) IsOpen (Prod.snd '' S) (hO); (t₀, a) ∈ closure S (hcl); (K) IsPreconnected (ball a (r/2) \\ {a}) (hK). r > 0 is dropped and derived in the proof from hcl and hSD (hcl gives a point of S, hence of D_r, hence 0 ≤ |t-t₀| < r - d). No extra hypothesis. Conclusions: f 1-Lipschitz, f a = t₀, (1) (fun x => (f x, x)) '' ball a (r/2) = closure S ∩ D′, (2) ∀ p ∈ D′, p ∈ closure S ↔ p.1 = f p.2, (3) every preconnected K ⊆ D′ with a point strictly below and one strictly above the graph meets closure S. (3) is stronger than the path form of N42. Reading of D′ as D_r ∩ (ℝ × B(a, r/2)) (diamondOverHalfBall, disclosed in SCOPE (a) and REPORT questions): it is the right one. Under the symmetric D_{r/2}, the graph of f over all of B(a, r/2) need not lie in D_{r/2} (|f - t₀| may reach d(a,·)), so (1) would fail as an equality over the whole ball; D′ is an open neighbourhood of (t₀, a), it shrinks with r, and it contains D_{r/2}, so (2) and (3) restrict to D_{r/2} and every subset. It is what the assembly's edge condition at (t₀, a) needs: an open neighbourhood U′ = e⁻¹(D′) in which closure S is a graph and every continuous curve in U′ from below to above meets it."
+  },
+  {
+   "decl": "GX.StaticGraph.exists_mem_closure_of_continuousOn",
+   "faithful": true,
+   "notes": "Path form of (3): γ continuous on a preconnected I ⊆ ℝ, values in D′, from {t < f ∘ x} to {t > f ∘ x}, meets closure S. Takes clause (2) of the graph lemma and Continuous f as inputs, so it composes directly."
+  },
+  {
+   "decl": "GX.StaticGraph.lt_of_lt_sub_dist / lt_of_add_dist_lt / lt_of_staticLt",
+   "faithful": true,
+   "notes": "The two ends of (E): p ≪_W (t₀, a) gives d(x_p, a) < t₀ - t_p (staticLt.dist_lt), hence t_p < f(x_p) for every 1-Lipschitz f with f a = t₀; dually above. Strict inequalities, every open W, so D′ (open) can be fed as an Opens in the assembly."
+  },
+  {
+   "decl": "GX.StaticGraph.staticDomain_lt_iff / staticDiamond_lt_iff",
+   "faithful": true,
+   "notes": "Chronological convexity as an iff: for p, q ∈ W = {-g < t < f}, f, g 1-Lipschitz, X geodesic, (staticCausality X).lt W p q ↔ d(x_p, x_q) < t_q - t_p. The forward direction is staticLt.dist_lt; the backward builds the geodesic segment with slope < 1 and checks it stays in W. Generalises target item (i) (diamond) to every static domain; the diamond case is the instance with both bounds c - d(a,·)."
+  },
+  {
+   "decl": "GX.SphHemiCone.isPreconnected_ball_diff_apex",
+   "faithful": true,
+   "notes": "No hypothesis on α or ρ. ρ ≤ 0 gives the empty set; otherwise the punctured ball is written as a union of polarClamp images of Ioc 0 R × univ, R ∈ [m/2, m), m = min ρ (π/2), all through the polar point (m/2, 0). The argument is radial (rad = dist apex), so it holds for small α (narrow cones): the apex neighbourhood is still the image of ]0, R] × ℝ/αℤ, and AddCircle α is path connected for every α. Probed: α = 1/100, ρ = 1 and α = -3, ρ = 5 both elaborate."
+  },
+  {
+   "decl": "GX.StaticGraph.exists_lipschitz_graph_slice",
+   "faithful": true,
+   "notes": "A genuine non-vacuous instance: in ℝ × SphHemiCone α (every α), S = {0} × (B(apex, ρ) \\ {apex}), 0 < ρ, every hypothesis (hSD, hSc, hL, hO, hcl, hK) is proved as a term in the proof and exists_lipschitz_graph is applied to them. Probed at α = 1/100, ρ = 1/10."
+  },
+  {
+   "decl": "GX.StaticGraph.real_halfSlice_needs_preconnected",
+   "faithful": true,
+   "notes": "A genuine necessity witness for (K): in ℝ × ℝ, S = {0} × ]0,1[, a = 0, t₀ = 0, r = 1, the statement exports every other hypothesis as a conjunct (checked: closure S = {0} × [0,1], so the relative closedness in D_1 \\ ℝ×{0} holds), the failure of (K), and that no f has closure S ∩ D′ as its graph over B(0, 1/2) (x = -1/4 would need a closure point with negative coordinate). Not a refutation of a printed statement; correctly not named not_."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/StaticGraph.lean rc 0; no set_option in the file; lake build GXScaffold.Lorentz.StaticGraph green (after a one-shot pgrep: no other lake build); #print axioms on all 13 named decls: [propext, Classical.choice, Quot.sound]; probe elaborated after `import GX` (no clash) and deleted; lake env lean scaffold/GXScaffold.lean (root including ParticleStaticCurves and StaticGraph) rc 0; scripts/causal_import_gate.py ok (DEC-33)."
+ },
+ "names": "No clash: staticDiamond, diamondOverHalfBall, exists_lipschitz_graph, staticDomain_lt_iff, lt_of_staticLt, lt_of_lt_sub_dist, lt_of_add_dist_lt, isPreconnected_ball_diff_apex are new in GX/, scaffold/ and lean-causal (nearest: GX ...PushAngle.lt_of_staticLt_lineWin and Causal exists_lipschitz_graph_of_isAchronal, distinct names and namespaces). No declaration starts with not_.",
+ "docstring": "Module docstring has the hypothesis checklist and SCOPE (a) the reading of D′, (b) no model; every row checked true (r > 0 weakened and derived; (K) carried and shown necessary; generalisations to preconnected K and to every static domain hold as stated). Nothing is marked: bbslem:closure_closed_edgeless_achronal appears only in single backticks, as it must for a research target with no ledger label.",
+ "scope": "git status: the target's files are the new scaffold/GXScaffold/Lorentz/StaticGraph.lean, one import line in scaffold/GXScaffold.lean (the other added line, ParticleStaticCurves, belongs to the sibling closer), and the campaign directory. The other modified paths (papers/*/certificate restatements, roadmap.toml, StaticParticleDomain.lean, the particle-static-curves campaign) were present at the start of the audit and belong to other loops.",
+ "findings": []
+}

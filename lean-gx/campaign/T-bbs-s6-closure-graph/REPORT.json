@@ -1,0 +1,99 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-closure-graph",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/StaticGraph.lean",
+  "scaffold/GXScaffold.lean (one import line added)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.StaticGraph.lipschitzWith_diamondBound",
+  "GX.StaticGraph.staticDiamond",
+  "GX.StaticGraph.mem_staticDiamond",
+  "GX.StaticGraph.staticDomain_lt_iff",
+  "GX.StaticGraph.staticDiamond_lt_iff",
+  "GX.StaticGraph.diamondOverHalfBall",
+  "GX.StaticGraph.isOpen_diamondOverHalfBall",
+  "GX.StaticGraph.exists_lipschitz_graph",
+  "GX.StaticGraph.exists_mem_closure_of_continuousOn",
+  "GX.StaticGraph.lt_of_lt_sub_dist",
+  "GX.StaticGraph.lt_of_add_dist_lt",
+  "GX.StaticGraph.lt_of_staticLt",
+  "GX.SphHemiCone.isPreconnected_ball_diff_apex",
+  "GX.StaticGraph.exists_lipschitz_graph_slice",
+  "GX.StaticGraph.real_halfSlice_needs_preconnected"
+ ],
+ "status": "closed",
+ "hypotheses": [
+  {
+   "note": "X metric space",
+   "here": "carried (MetricSpace); the convexity section also asks Causal.GeodesicSpace X, as staticCausality does"
+  },
+  {
+   "note": "r > 0",
+   "here": "weakened: not assumed, it follows from (t0, a) in closure S'"
+  },
+  {
+   "note": "S' in D_r minus the vertical through a, relatively closed there",
+   "here": "carried, as closure S' ∩ (D_r \\ ℝ×{a}) ⊆ S'"
+  },
+  {
+   "note": "(L) |t_p - t_q| <= d(x_p, x_q) on S'",
+   "here": "carried"
+  },
+  {
+   "note": "(O) projection open",
+   "here": "carried, IsOpen (Prod.snd '' S')"
+  },
+  {
+   "note": "(t0, a) in closure S'",
+   "here": "carried"
+  },
+  {
+   "note": "(K) B(a, r/2) minus a preconnected",
+   "here": "carried, and shown necessary by real_halfSlice_needs_preconnected"
+  },
+  {
+   "note": "separation for continuous paths in D'",
+   "here": "generalised: every preconnected subset of D' with a point below and a point above the graph meets closure S'; the path form is exists_mem_closure_of_continuousOn"
+  },
+  {
+   "note": "(i) chronological convexity of a static diamond",
+   "here": "generalised: every static domain {-g < t < f}, f, g 1-Lipschitz, as an iff (staticDomain_lt_iff); the diamond is staticDiamond_lt_iff"
+  },
+  {
+   "note": "(ii) SphHemiCone.isPreconnected_ball_diff_apex",
+   "here": "every alpha (no 0 < alpha) and every radius"
+  }
+ ],
+ "instances": [
+  "GX.StaticGraph.exists_lipschitz_graph_slice: in ℝ × SphHemiCone α (every α), a = apex, t0 = 0, r = ρ > 0, S' = {0} × (B(apex, ρ) \\ {apex}) satisfies every hypothesis of exists_lipschitz_graph (proved term by term in the proof: hSD, hSc, hL, hO, hcl, hK), with S' non-empty",
+  "GX.StaticGraph.real_halfSlice_needs_preconnected: in ℝ × ℝ, S' = {0} × ]0,1[ satisfies every hypothesis but (K), and no f has closure S' ∩ D' as its graph over B(0, 1/2)"
+ ],
+ "findings": [
+  "No printed statement is refuted. The target names the file lean-gx/GX/Lorentz/StaticGraph.lean; per the dispatch it is written at scaffold/GXScaffold/Lorentz/StaticGraph.lean, sorry-free and warningAsError-clean, ready to graduate to GX/Lorentz/.",
+  "Hypothesis (K) of N42 § 4a cannot be dropped: in ℝ × ℝ the half slice {0} × ]0,1[ meets every other hypothesis and has no graph over B(0, 1/2) (real_halfSlice_needs_preconnected). In H_α it holds for every α and every radius, so θ < 2π is indeed not used, as N42 § 4 says."
+ ],
+ "questions": [
+  "« D′ the diamond over B(a, r/2) » (N42 § 4a) is read as D_r ∩ (ℝ × B(a, r/2)) (diamondOverHalfBall). Under the other reading, the symmetric diamond D_{r/2} = {|t - t0| < r/2 - d(a, ·)}, the graph of f̄ over all of B(a, r/2) is not inside D_{r/2} (|f̄ - t0| can reach d(a, ·)), so « the graph over B(a, r/2) is closure S′ ∩ D′ » only holds under the first reading. D_{r/2} ⊆ D′, so clause (2) of exists_lipschitz_graph (p ∈ D′: p ∈ closure S′ ↔ t_p = f̄(x_p)) and the separation restrict to D_{r/2} and to every subset of D′; the assembly can use either."
+ ],
+ "extra_decls": [
+  "GX.StaticGraph.staticDomain_lt_iff",
+  "GX.SphHemiCone.isPreconnected_ball_diff_apex",
+  "GX.StaticGraph.lipschitzWith_diamondBound"
+ ],
+ "kb_proposals": [
+  "The graph lemma at a line point is GX.StaticGraph.exists_lipschitz_graph: pass (L) to the closure (closure_prod_eq on the closed set {|t_p - t_q| <= d}), define f on the projection of closure S by choice, extend by LipschitzOnWith.extend_real, then IsPreconnected.subset_of_closure_inter_subset on the punctured ball does (C) and (K) at once.",
+  "A static domain {-g < t < f} with f, g 1-Lipschitz is chronologically convex for staticCausality: p ≪_W q iff d(x_p, x_q) < t_q - t_p (GX.StaticGraph.staticDomain_lt_iff, the geodesic segment stays in W).",
+  "Punctured balls about the apex of SphHemiCone α are preconnected for every α and radius (GX.SphHemiCone.isPreconnected_ball_diff_apex): a union over R of polarClamp images of Ioc 0 R × univ, through one common point (isPreconnected_iUnion); AddCircle's PathConnectedSpace instance gives univ preconnected.",
+  "The static diamond D_r about (t0, a) is GX.StaticGraph.staticDiamond a t0 r, a GX.staticDomain with both bounds c - d(a, ·), so every staticDomain lemma applies to it with lipschitzWith_diamondBound."
+ ],
+ "notes": "Sorry-free, axioms standard, -DwarningAsError=true clean, also clean after `import GX` and in the scaffold root (lake env lean scaffold/GXScaffold.lean); lake build GXScaffold.Lorentz.StaticGraph green; scripts/causal_import_gate.py ok. Imports only the strict GX.Lorentz.StaticDomainCausal. Nothing is marked (no ledger label). Model-free general lemma candidates for lean-causal: staticDomain_lt_iff (it only needs Causal.staticCausality and two 1-Lipschitz bounds)."
+}
