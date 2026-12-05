@@ -2283,3 +2283,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: 416f97fa 84eadf7a
 - next: T-bbs-s7-fuchsian-chart (its dependency now done)
+
+## 2026-12-05 18:40 · wave of 1 · T-bbs-s7-fuchsian-chart
+- T-bbs-s7-fuchsian-chart: the Fuchsian chart, a homeomorphism and causal isomorphism from ℝ × HypPlaneCone α onto the static domain over SphHemiCone α (an exact identity between the two laws of cosines); a model-free lemma: a chart of static spacetimes carrying the global relations is a ChartIso; at 2π the paper's F onto adsStaticDomain; audit minor (a « domain of dependence » wording reworded by the master)
+- lean-gx: 250 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: 170344c0 0005f185
+- next: T-bbs-s7-fuchsian-spacetime (bbslem:spacetime_particle_corresponding_singular): it needs a NOTES route for the hyperbolic cone-surface layer and the chart overlaps (planner), and the three readings of N44 to be ruled
