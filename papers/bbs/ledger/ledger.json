@@ -9,7 +9,7 @@
   },
   "lean": {
     "root": "/home/maxbrain/Dropbox/LeanArticles/lean-gx",
-    "git_commit": "fe11cd3"
+    "git_commit": "9e19ddf"
   },
   "statements": [
     {
@@ -2148,7 +2148,9 @@
         "GX/BBS/HSPosposIso.lean",
         "GX/BBS/PosposConjugacy.lean",
         "GX/BBS/HSLabelCausal.lean",
-        "GX/BBS/HSPosposCausal.lean"
+        "GX/BBS/HSPosposCausal.lean",
+        "GX/BBS/HSTorusSwap.lean",
+        "GX/BBS/HSPosposSurvival.lean"
       ],
       "decls": [
         "GX.hsTorusQuotient_spec",
@@ -2156,17 +2158,24 @@
         "GX.PosposIso.pospos_complete_iso",
         "GX.PosposCausal.ccc_avoids_region",
         "GX.PosposCausal.completed_ccc_avoids",
-        "GX.Pospos.destruction_iff"
+        "GX.Pospos.destruction_iff",
+        "GX.TorusSwap.swap_spec",
+        "GX.PosposSurvival.exists_ccc_cutLeaf",
+        "GX.PosposSurvival.exists_two_ccc_cutLeaf",
+        "GX.PosposSurvival.ccc_meets_region_iff",
+        "GX.PosposSurvival.completed_ccc_meets_iff",
+        "GX.PosposSurvival.hasCCC_otherComponent"
       ],
       "lean_stated": "strict",
       "lean_proved": "closed",
       "bucket": "D",
-      "scope_notes": "Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4. atlas-team pospos chain (2026-12-06, N53–N58; DEC-293, DEC-296), partial: the regular HS-torus (hsTorusQuotient: compact, one hyperbolic region of each sign, two de Sitter regions with closed causal curves, every region an annulus); the surgery read as a pair gluing (DEC-296), completed at x and y into a compact singular HS-surface with two light-like degree-2 apices (HSPosposComplete, isomorphic off the apices to DEC-296's surface, HSPosposIso); the return map along future leaves B_ζ⁻¹P, the closed leaves destroyed exactly when λz₀ > tanh(ζ/4) in the return-map frame (PosposThreshold, sharp), i.e. λ < −tanh(ζ/4) for HSPosposGlue's parab λ; then no closed causal curve meets the surgered de Sitter region D′ (ccc_avoids_region), on the completed surface too: l.2170–2171's « which is therefore causal », in the library's λ. Open: which sign of λ is the printed « negative way » (l.2168, the author's); « every leaf of 𝓕₂ joins the two boundary components » (l.2170); the whole surface is not causal, the other de Sitter component keeping its closed leaves (N58 § 4); x and y are light-like degree-2 points, printed « positive tachyons » (l.2167).",
-      "notes": "Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4. atlas-team pospos chain (2026-12-06, N53–N58; DEC-293, DEC-296), partial: the regular HS-torus (hsTorusQuotient: compact, one hyperbolic region of each sign, two de Sitter regions with closed causal curves, every region an annulus); the surgery read as a pair gluing (DEC-296), completed at x and y into a compact singular HS-surface with two light-like degree-2 apices (HSPosposComplete, isomorphic off the apices to DEC-296's surface, HSPosposIso); the return map along future leaves B_ζ⁻¹P, the closed leaves destroyed exactly when λz₀ > tanh(ζ/4) in the return-map frame (PosposThreshold, sharp), i.e. λ < −tanh(ζ/4) for HSPosposGlue's parab λ; then no closed causal curve meets the surgered de Sitter region D′ (ccc_avoids_region), on the completed surface too: l.2170–2171's « which is therefore causal », in the library's λ. Open: which sign of λ is the printed « negative way » (l.2168, the author's); « every leaf of 𝓕₂ joins the two boundary components » (l.2170); the whole surface is not causal, the other de Sitter component keeping its closed leaves (N58 § 4); x and y are light-like degree-2 points, printed « positive tachyons » (l.2167).",
+      "scope_notes": "Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4. atlas-team pospos chain (2026-12-06, N53–N58; DEC-293, DEC-296), partial: the regular HS-torus (hsTorusQuotient: compact, one hyperbolic region of each sign, two de Sitter regions with closed causal curves, every region an annulus); the surgery read as a pair gluing (DEC-296), completed at x and y into a compact singular HS-surface with two light-like degree-2 apices (HSPosposComplete, isomorphic off the apices to DEC-296's surface, HSPosposIso); the return map along future leaves B_ζ⁻¹P, the closed leaves destroyed exactly when λz₀ > tanh(ζ/4) in the return-map frame (PosposThreshold, sharp), i.e. λ < −tanh(ζ/4) for HSPosposGlue's parab λ; then no closed causal curve meets the surgered de Sitter region D′ (ccc_avoids_region), on the completed surface too: l.2170–2171's « which is therefore causal », in the library's λ. T-bbs-pospos-torus-swap (audit clean): R_π induces an HS-automorphism of the torus swapping the two de Sitter regions D_I and D_J, so one surgery covers either component (swap_spec). T-bbs-pospos-survival (audit clean): the dichotomy is sharp, some closed causal curve meets D′ iff λ ≥ −tanh(ζ/4) (ccc_meets_region_iff; on the completed surface for λ ≠ 0), with two curves through distinct points of the cut leaf for λ > −tanh(ζ/4); and for every λ the other component D_J keeps a closed causal curve (hasCCC_otherComponent), so the singly surgered surface is never causal. Open: which sign of λ is the printed « negative way » (l.2168, the author's); « every leaf of 𝓕₂ joins the two boundary components » (l.2170); the whole surface is not causal, the other de Sitter component keeping its closed leaves (N58 § 4); x and y are light-like degree-2 points, printed « positive tachyons » (l.2167).",
+      "notes": "Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4. atlas-team pospos chain (2026-12-06, N53–N58; DEC-293, DEC-296), partial: the regular HS-torus (hsTorusQuotient: compact, one hyperbolic region of each sign, two de Sitter regions with closed causal curves, every region an annulus); the surgery read as a pair gluing (DEC-296), completed at x and y into a compact singular HS-surface with two light-like degree-2 apices (HSPosposComplete, isomorphic off the apices to DEC-296's surface, HSPosposIso); the return map along future leaves B_ζ⁻¹P, the closed leaves destroyed exactly when λz₀ > tanh(ζ/4) in the return-map frame (PosposThreshold, sharp), i.e. λ < −tanh(ζ/4) for HSPosposGlue's parab λ; then no closed causal curve meets the surgered de Sitter region D′ (ccc_avoids_region), on the completed surface too: l.2170–2171's « which is therefore causal », in the library's λ. T-bbs-pospos-torus-swap (audit clean): R_π induces an HS-automorphism of the torus swapping the two de Sitter regions D_I and D_J, so one surgery covers either component (swap_spec). T-bbs-pospos-survival (audit clean): the dichotomy is sharp, some closed causal curve meets D′ iff λ ≥ −tanh(ζ/4) (ccc_meets_region_iff; on the completed surface for λ ≠ 0), with two curves through distinct points of the cut leaf for λ > −tanh(ζ/4); and for every λ the other component D_J keeps a closed causal curve (hasCCC_otherComponent), so the singly surgered surface is never causal. Open: which sign of λ is the printed « negative way » (l.2168, the author's); « every leaf of 𝓕₂ joins the two boundary components » (l.2170); the whole surface is not causal, the other de Sitter component keeping its closed leaves (N58 § 4); x and y are light-like degree-2 points, printed « positive tachyons » (l.2167).",
       "blocked_on": "the author: which sign of λ is the printed « negative way » (l.2168); then « every leaf of 𝓕₂ joins the two boundary components » (l.2170, needs collars of the photon circles); the whole-surface use against bbsprop:hyphyp needs the surgery in both de Sitter components (N58 § 4)",
       "paper_findings": [
         "l.2167 « x and y become positive tachyons »: the link at the surgery photon is light-like of degree 2, never space-like (GX.PosposLink.hasType_spacelike_absurd); a terminology point.",
-        "l.2168 « sufficiently big parabolic element »: the threshold is λz₀ > tanh(ζ/4) in the return-map frame, and it is sharp (GX.Pospos.destruction_iff)."
+        "l.2168 « sufficiently big parabolic element »: the threshold is λz₀ > tanh(ζ/4) in the return-map frame, and it is sharp (GX.Pospos.destruction_iff).",
+        "l.2167–2170: a single surgery leaves the other de Sitter component's closed leaves intact for every λ (GX.PosposSurvival.hasCCC_otherComponent); causality of the whole surface needs the surgery performed in both components."
       ],
       "extra_lean_files": [
         "GX/BBS/HSTorusModel.lean",
@@ -2180,7 +2189,9 @@
         "GX/BBS/HSPosposIso.lean",
         "GX/BBS/PosposConjugacy.lean",
         "GX/BBS/HSLabelCausal.lean",
-        "GX/BBS/HSPosposCausal.lean"
+        "GX/BBS/HSPosposCausal.lean",
+        "GX/BBS/HSTorusSwap.lean",
+        "GX/BBS/HSPosposSurvival.lean"
       ],
       "in_lean_scope": true,
       "stale": false
