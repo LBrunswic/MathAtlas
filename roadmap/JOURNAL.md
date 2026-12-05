@@ -2520,3 +2520,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - To check later: l.1235 (c₊ negative), once the wedge chart exists. It is a possible restatement candidate
 - gates: roadmap ✓ (no Lean)
 - next: wave of the three
+
+## 2026-12-06 · wave of 3 · T-bbs-ds-label-pair, T-bbs-btz-gauge, T-bbs-pospos-torus
+- T-bbs-ds-label-pair: closed. l.2106, dS² ≃ₜ pairs of distinct points of ∂ℍ²₊, holds as printed. Audit clean
+- T-bbs-btz-gauge: closed. The Γ_p-invariant gauge at BTZ-like points is strictly monotone along isotropic leaves. Audit minor (docstring)
+- T-bbs-pospos-torus: closed. The regular HS-torus is a compact quotient with one hyperbolic region of each sign and two de Sitter regions carrying CCCs. Audit minor (checklist)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: c5278873 8a2d42cf 81675782 0b5029d4
+- next: T-bbs-btz-spiral and T-bbs-ds-isotropic-apex-chart (their dependencies are done)
