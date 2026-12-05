@@ -1,0 +1,40 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-cone-surface",
+  "files": ["scaffold/GXScaffold/Lorentz/HypConeSurface.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": {
+    "a_model": ["GX.hypSnSet", "GX.HypSn", "GX.mem_hypSnSet_iff", "GX.hypGn", "GX.mem_hypGn", "GX.hypGn_mem", "GX.instMulActionHypGnHypSn", "GX.instContinuousConstSMulHypGnHypSn", "GX.hypSnDist", "GX.kPolar_adsNormalVec"],
+    "upper_sheet": ["GX.hypPlaneEmb", "GX.kPolar_hypPlaneEmb", "GX.hypSnDist_hypPlaneEmb", "GX.hypPlaneEmb_injective", "GX.continuous_hypPlaneEmb", "GX.hypUpper", "GX.hypPlaneInv", "GX.hypPlaneEmb_hypPlaneInv", "GX.hypPlaneInv_hypPlaneEmb", "GX.continuousOn_hypPlaneInv", "GX.hypPlaneOPH"],
+    "b_sectors": ["GX.HypPlaneConePoint.continuousAt_θ", "GX.HypPlaneConePoint.eq_of_dist_eq_zero_of_r_pos", "GX.HypPlaneCone.dirOf", "GX.HypPlaneCone.continuousAt_dirOf", "GX.HypPlaneCone.sector", "GX.HypPlaneCone.sectorMap", "GX.HypPlaneCone.dist_sectorMap", "GX.HypPlaneCone.sectorPH", "GX.HypPlaneCone.hypSectorChart", "GX.HypPlaneCone.hypSectorChart_source", "GX.HypPlaneCone.hypSnDist_hypSectorChart"],
+    "rotations": ["GX.spaceRot", "GX.minkSpaceRot", "GX.minkSpaceRot_mem_lorentz", "GX.snRot", "GX.snRot_smul_hypPlaneEmb", "GX.HypPlaneCone.hypSectorChart_compat"],
+    "c_model_cone": ["GX.hypConeAtlas", "GX.hypConeStructure", "GX.hypConeStructure_sing"],
+    "d_definition_of_record": ["GX.HypConeStructure", "GX.HypConeStructure.isClosed_sing", "GX.HypConeStructure.source_inter_sing", "GX.HypConeStructure.discreteTopology_sing", "GX.HypConeStructure.IsConeMetric"],
+    "e_instances": ["GX.HypPlaneCone.selfConeStructure", "GX.HypPlaneCone.selfConeStructure_sing", "GX.HypPlaneCone.isConeMetric_self", "GX.hypSnConeStructure", "GX.exists_hypConeStructure_instances"]
+  },
+  "status": "closed (research target: every item (a)-(e) of the target is stated and proved, 0 sorry; nothing marked, no ledger label)",
+  "instances": [
+    "[Fact (0 < α)]: α = π, 2π, 3π (haveI : Fact (0 < π) := ⟨Real.pi_pos⟩; GX.fact_two_pi_pos; ⟨by positivity⟩ for 3π), in GX.exists_hypConeStructure_instances",
+    "GX.HypConeStructure: GX.HypPlaneCone.selfConeStructure α (one cone point, the apex, cone chart OpenPartialHomeomorph.refl) for every α > 0, and GX.hypSnConeStructure (sing = ∅, atlas {refl})",
+    "GX.HypConeStructure.IsConeMetric: GX.HypPlaneCone.isConeMetric_self α (off the apex through a sector chart of the atlas, an isometry onto its image for hypSnDist; at the apex through the identity cone chart)"
+  ],
+  "findings": [],
+  "questions": [
+    "Sign of the distance on S_n: N45 § 1 and the target title write cosh d = −kPolar; in the hub's convention kPolar (−1) p q = p₀q₀ − minkB p_w q_w, and GX.kPolar_hypPlanePt (FuchsianChart l.1111) gives cosh d = +kPolar. Reading taken: hypSnDist x y = arcosh (kPolar (−1) x y), which is the hyperbolic distance on each sheet; across the two sheets kPolar ≤ −1 and hypSnDist is not a distance (it is only read inside one chart).",
+    "IsConeMetric: reading taken, every point x has a neighbourhood V on which dist is the model distance read either in one atlas chart (hypSnDist) or in one IsIso cone chart onto some HypPlaneCone α (the cone chart need not send x to the apex), with no length clause (N45 § 1: GeodesicSpace supplies it where needed).",
+    "The atlas of hypConeStructure α is every sector chart of half-angle δ ≤ min(α/4, π/2), every centre φ₀ (δ ≤ 0 gives an empty chart, harmless); the charts land in the sheet x₀ > 0 of S_n and their direction is φ₀ + u (the template's sectorMap keeps the centre) rather than u = φ − φ₀ as in the target's wording; the two differ by a rotation in G_n, so the structure is the same."
+  ],
+  "extra_decls": ["GX.eventually_eq_of_coe_eq_zero", "GX.HypPlaneConePoint.lipschitzWith_r", "GX.HypPlaneConePoint.sinh_mul_sinh_mul_le", "GX.hypSn_norm_sub_sq", "GX.kPolar_self_of_mem", "GX.det_spaceRot"],
+  "kb_proposals": [
+    "The hyperbolic cone surface of record is GX.HypConeStructure S (GXScaffold/Lorentz/HypConeSurface.lean): a SingularChartStructure hypGn HypSn S with a cone chart onto HypPlaneCone α (IsIso hypConeStructure α, p ↦ apex) at every singular point; the cone points are closed and discrete (discreteTopology_sing), the metric is the separate Prop IsConeMetric.",
+    "HypPlaneCone (2π) is the upper sheet {x₀ > 0} of S_n = n^⊥ ∩ AdS₃ through GX.hypPlaneOPH (source univ, inverse (arcosh x₀, arg y)); its continuity goes through ‖y_x − y_z‖² = (x₀ − z₀)² − 2 + 2⟨x, z⟩ (GX.hypSn_norm_sub_sq) and the inverse's through dist = arcosh ⟨x, z⟩ with continuousOn_arcosh on Ici 1.",
+    "Rotations of the space plane of ℝ^{1,2} are GX.minkSpaceRot a ∈ Causal.Flat.lorentz 2, and GX.snRot c = kLin (minkSpaceRot (Circle.exp c)) lies in G_n = kGroup (−1) 2 ⊓ stab n; it turns hypPlanePt by c (snRot_smul_hypPlaneEmb).",
+    "HypPlaneCone has its own dirOf, sector, sectorMap, sectorPH (namespace GX.HypPlaneCone, HypConeSurface.lean), copies of the SphHemiCone ones; GX.HypPlaneConePoint.continuousAt_θ is the hyperbolic twin of LineStaticChart's (sinh r₁ sinh r₂ (1 − cos δ) ≤ cosh d − 1).",
+    "Changes of sector charts are proved locally constant rotations by the model-free GX.eventually_eq_of_coe_eq_zero (a real function vanishing in ℝ/pℤ is locally constant where continuous), a candidate for lean-causal or mathlib-style general topology.",
+    "A theorem name kPolar_self already exists in GX.BBS.FutPast (kPolar κ a a = kForm κ a); do not redeclare it."
+  ],
+  "notes": "Imports the strict GX.Lorentz.FuchsianChart, GX.Lorentz.LineStaticCausal, GX.BBS.SingularAdS only; passes lake env lean -DwarningAsError=true, sets no option; lake build GXScaffold.Lorentz.HypConeSurface ok; import GX + this module and the whole scaffold root elaborate without clash; causal_import_gate ok. Ready to graduate to GX/Lorentz/HypConeSurface.lean (one import line added in scaffold/GXScaffold.lean after GXScaffold.BBS.EllipticAngle)."
+}

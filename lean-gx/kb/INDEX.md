@@ -765,3 +765,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0760](entries/0760-points-of-hypplanecone-and-sphhemicone-a.md) | pattern | Points of HypPlaneCone and SphHemiCone are equal iff the radii agree and, off the apex, th |
 | [0761](entries/0761-inside-namespace-gx-a-theorem-named-cont.md) | pattern | Inside namespace GX a theorem named Continuous.foo is GX.Continuous.foo and dot notation o |
 | [0762](entries/0762-sphhemicone-continuous-rad-already-exist.md) | pattern | SphHemiCone.continuous_rad already exists (GX/Lorentz/LineStaticCausal.lean l.203); do not |
+| [0763](entries/0763-at-a-time-like-p-p-contains-the-rotation.md) | pattern | At a time-like p, Γ_p contains the rotation by every angle |
+| [0764](entries/0764-a-time-like-p-p-circle-of-any-cone-angle.md) | pattern | A time-like (Γ_p, ℓ(p))-circle of any cone angle θ > 0 is GX.exists_elliptic_coneAngle (li |
+| [0765](entries/0765-the-hyperbolic-cone-surface-of-record-is.md) | pattern | The hyperbolic cone surface of record is GX.HypConeStructure S (GXScaffold/Lorentz/HypCone |
+| [0766](entries/0766-hypplanecone-2-is-the-upper-sheet-x-0-of.md) | pattern | HypPlaneCone (2π) is the upper sheet {x₀ > 0} of S_n = n^⊥ ∩ AdS₃ through GX.hypPlaneOPH ( |
+| [0767](entries/0767-rotations-of-the-space-plane-of-1-2-are.md) | pattern | Rotations of the space plane of ℝ^{1,2} are GX.minkSpaceRot a ∈ Causal.Flat.lorentz 2, and |
+| [0768](entries/0768-hypplanecone-has-its-own-dirof-sector-se.md) | pattern | HypPlaneCone has its own dirOf, sector, sectorMap, sectorPH (namespace GX.HypPlaneCone, Hy |
+| [0769](entries/0769-changes-of-sector-charts-are-proved-loca.md) | pattern | Changes of sector charts are proved locally constant rotations by the model-free GX.eventu |
+| [0770](entries/0770-a-theorem-name-kpolar-self-already-exist.md) | pattern | A theorem name kPolar_self already exists in GX.BBS.FutPast (kPolar κ a a = kForm κ a); do |
