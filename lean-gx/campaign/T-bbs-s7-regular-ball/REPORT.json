@@ -1,0 +1,74 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-regular-ball",
+  "files": ["scaffold/GXScaffold/Lorentz/CylindricalRegular.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsdef:singular_spacetime_homeomorphic_neighborhood",
+      "tex_lines": [3019, 3029],
+      "status": "not-attempted",
+      "marked": false,
+      "decls": [],
+      "hypotheses": [],
+      "sorries": [],
+      "findings": ["Contribution only (research target, no label marked): together with GX.Lorentz.HypConeBall (cone points), the two-dimensional input of « U is topologically a ball » and « the boundary pieces are spacelike disks » now holds at EVERY point of a hyperbolic cone surface of record with a compatible metric: some R0 > 0 has ball x R ≃ₜ ℂ for every R in (0, R0] (GX.HypConeStructure.forall_exists_ball_homeomorph_complex; regular points: GX.HypConeStructure.exists_ball_homeomorph_complex_of_notMem_sing), through one apex-ball chart (GX.HypConeStructure.exists_isApexBallChart) mapping each such ball isometrically onto ball apex R of the model cone (angle 2π at a regular point). The 3-dimensional U ≃ₜ R^3 and the slices remain (T-bbs-s7-static-cylinder, T-bbs-s7-cylindrical)."],
+      "questions": []
+    },
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "tex_lines": [3031, 3040],
+      "status": "not-attempted",
+      "marked": false,
+      "decls": [],
+      "hypotheses": [],
+      "sorries": [],
+      "findings": ["Contribution only: the first bullet (l.3035–3036, cylindrical neighbourhoods form a fundamental family) at a regular point of M(S) needs small discs about a regular point of the surface; they are provided here (one chart for all radii R <= R0). Nothing about the open-retract bullet."],
+      "questions": []
+    }
+  ],
+  "instances": [
+    "GX.exists_ball_homeomorph_complex_regular_instances : every point of hypPlaneUpperStructure (HypPlaneCone (2π), no cone point) is regular with small balls ≃ₜ ℂ; every non-apex point of selfConeStructure θ (θ > 0) likewise; the point mk ⟨1, 0, _⟩ of HypPlaneCone π is not in (selfConeStructure π).sing",
+    "GX.isConeMetric_hypPlaneUpperStructure : hypPlaneUpperStructure.IsConeMetric (the hypothesis IsConeMetric inhabited at the record instance with no cone point; new)",
+    "GX.HypPlaneCone.isApexBallChart_refl α hR₀ : IsApexBallChart apex (OpenPartialHomeomorph.refl _) R₀ for every α > 0, R₀ > 0 (the new definition inhabited)",
+    "GX.hypSnBoost z hz exists for every z ∈ hypUpper; e.g. z = hypPlaneEmb x for any x (hypPlaneEmb_fst_pos x : hypPlaneEmb x ∈ hypUpper)"
+  ],
+  "new_definitions": [
+    "GX.hypSnBoostDir z = (0, y_z); GX.hypSnBoostParam z = 1/(1 + z₀) (no hypothesis)",
+    "GX.hypSnBoost z hz : hypGn (hz : z ∈ hypUpper; instance: hypPlaneEmb_fst_pos)",
+    "GX.hypSnCentre z hz : OpenPartialHomeomorph HypSn (HypPlaneCone (2π)) (same hypothesis)",
+    "GX.IsApexBallChart x χ R₀ (instance: GX.HypPlaneCone.isApexBallChart_refl; every point of a record surface with IsConeMetric has one, GX.HypConeStructure.exists_isApexBallChart)"
+  ],
+  "extra_decls": [
+    "GX.exists_ball_image_eq_ball_of_dist_eq", "GX.hypSnBoostDir", "GX.hypSnBoostParam",
+    "GX.minkQ_hypSnBoostDir", "GX.kTrD_hypSnBoost", "GX.kTrD_hypSnBoost_pos", "GX.hypSnBoost",
+    "GX.hypPlaneEmb_apex_coe", "GX.hypSnBoost_smul_self", "GX.kPolar_hypGn_smul",
+    "GX.hypSnDist_hypGn_smul", "GX.one_le_kPolar_of_mem_hypUpper", "GX.hypSnBoost_smul_mem_hypUpper",
+    "GX.exists_hypGn_smul_eq", "GX.hypSnCentre", "GX.hypSnCentre_apply",
+    "GX.hypUpper_subset_hypSnCentre_source", "GX.hypSnCentre_self", "GX.dist_hypSnCentre",
+    "GX.IsApexBallChart", "GX.IsApexBallChart.ball_homeomorph_complex",
+    "GX.UnorientedHypConeStructure.IsConeBallChart.isApexBallChart",
+    "GX.exists_isApexBallChart_of_upperChart",
+    "GX.HypConeStructure.exists_isApexBallChart_of_notMem_sing",
+    "GX.HypConeStructure.exists_ball_homeomorph_complex_of_notMem_sing",
+    "GX.HypConeStructure.exists_isApexBallChart",
+    "GX.HypConeStructure.forall_exists_ball_homeomorph_complex",
+    "GX.isConeMetric_hypPlaneUpperStructure", "GX.HypPlaneCone.isApexBallChart_refl",
+    "GX.exists_ball_homeomorph_complex_regular_instances"
+  ],
+  "findings": [
+    "N47 § 4 (last item) confirmed as stated, and the roadmap's open check settled: G_n is transitive on the upper sheet hypUpper (GX.exists_hypGn_smul_eq). The element moving z to (1, 0, 0) is the strict translation R_μ of GX.kTrLin (GX.BBS.SingularLines) at κ = −1 along the space-like direction P = (0, y_z) with μ = 1/(1 + z₀); it fixes n because P has no t-component, and lies in kGroup by GX.kTrEquiv_mem_kGroup (D = 2/(1 + z₀) > 0). No new group element had to be built.",
+    "The boost keeps the upper sheet because (g w)₀ = ⟨g z, g w⟩ = ⟨z, w⟩ ≥ 1 for z, w upper; this is where the field upper of HypConeStructure (DEC-290) is used. On the unoriented layer an atlas chart into the lower sheet would need the antipodal map first; not treated.",
+    "The cone-chart disjunct of IsConeMetric at a regular point is reduced to the atlas case by a sector chart, as the roadmap says; both disjuncts are covered, so the result needs only IsConeMetric, with no choice of which disjunct holds.",
+    "Every point (cone or regular) of a hyperbolic cone surface of record with a compatible metric now has small balls ≃ₜ ℂ (GX.HypConeStructure.forall_exists_ball_homeomorph_complex)."
+  ],
+  "questions": [],
+  "kb_proposals": [
+    "G_n is transitive on the upper sheet of S_n: GX.hypSnBoost z hz (the strict translation kTrLin (−1) (0, y_z) (1/(1 + z₀))) sends z to hypPlaneEmb apex, and GX.hypSnCentre z hz is the isometric chart of the upper sheet onto HypPlaneCone (2π) sending z to the apex.",
+    "For a local statement at any point of a hyperbolic cone surface of record with IsConeMetric, use GX.HypConeStructure.exists_isApexBallChart (one chart, x ↦ apex, isometric on ball x R0, balls onto balls) instead of unpacking IsConeMetric.",
+    "A local isometry that is an open partial homeomorphism carries small balls onto balls of the same radius: GX.exists_ball_image_eq_ball_of_dist_eq (general metric spaces)."
+  ],
+  "notes": "Sorry-free, standard axioms only; passes lake env lean -DwarningAsError=true, sets no linter option; elaborates with import GX in place of its first import and in the whole scaffold root (lake env lean scaffold/GXScaffold.lean clean); lake build GXScaffold.Lorentz.CylindricalRegular succeeded (no GX or mathlib rebuild); causal_import_gate ok. Imports the strict GX.Lorentz.HypConeBall and GX.BBS.SingularLines only. One import line appended to scaffold/GXScaffold.lean. The roadmap names the graduated file GX/Lorentz/HypConeBallRegular.lean; the module is self-contained and graduates there by a file move. No name of this file occurs in GX/ or in scaffold/GXScaffold/Lorentz/Cylindrical.lean (the concurrent closer's, as of the end of this run)."
+}

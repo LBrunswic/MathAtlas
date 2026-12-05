@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-s7-regular-ball",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "bbsdef:singular_spacetime_homeomorphic_neighborhood",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Research target, nothing marked: the docstring names the label in plain backticks only (no **`label`** mark), REPORT row not-attempted with a contribution finding. The contribution is as stated: GX.HypConeStructure.forall_exists_ball_homeomorph_complex gives, at every point of a record HypConeStructure with IsConeMetric, some R0 > 0 with Nonempty (ball x R ≃ₜ ℂ) for all R in (0, R0]; this is the two-dimensional input of « U is topologically a ball » / « ∂±C is a spacelike disk » (colI_v1.tex l.3019-3029), not the 3-dimensional cylinder, as SCOPE discloses."
+    },
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Not marked; contribution only (small discs about a regular surface point, one chart for all R <= R0), nothing claimed on the open-retract bullet. Accurate."
+    },
+    {
+      "label": "roadmap block (no ledger label): « For A : HypConeStructure S, [MetricSpace S], A.IsConeMetric, x ∉ A.sing: some R₀ > 0 with ball x R ≃ₜ ℂ for R ∈ (0, R₀] »",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "GX.HypConeStructure.exists_ball_homeomorph_complex_of_notMem_sing (CylindricalRegular.lean:338) has exactly these hypotheses and conclusion (∃ R₀ > 0, ∀ R, 0 < R → R ≤ R₀ → Nonempty (ball x R ≃ₜ ℂ)); no added hypothesis (IsConeMetric used without choosing a disjunct; the field upper is a field of the record structure, not an addition). It is strengthened to every point (forall_exists_ball_homeomorph_complex) and to one apex-ball chart (exists_isApexBallChart). Both instances the block asks for are proved: every point of hypPlaneUpperStructure (with the new isConeMetric_hypPlaneUpperStructure) and every non-apex point of selfConeStructure θ, θ > 0 (exists_ball_homeomorph_complex_regular_instances). Transitivity of G_n on hypUpper (the block's open check) is proved (exists_hypGn_smul_eq)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "Rerun on node1: `lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/CylindricalRegular.lean` exit 0, no output; `lake build GXScaffold.Lorentz.CylindricalRegular` succeeded (8882 jobs); no set_option in the file; the one grep hit for `sorry` is the docstring text « 0 `sorry` ». #print axioms on all 30 extra_decls (probe under the campaign directory, deleted): each [propext, Classical.choice, Quot.sound]. Name clashes: the file body elaborated after `import GX` (+ GX.BBS.SingularLines) with warningAsError, exit 0; `lake env lean scaffold/GXScaffold.lean` (whole scaffold root, including the concurrent Cylindrical, olean current at 06:23) exit 0; a grep of every new name over GX/ and scaffold/ finds no other occurrence. scripts/causal_import_gate.py: ok (DEC-33). Instances: IsApexBallChart inhabited by GX.HypPlaneCone.isApexBallChart_refl; the main theorem's hypotheses at a regular point inhabited by hypPlaneUpperStructure / isConeMetric_hypPlaneUpperStructure / notMem_empty and by selfConeStructure θ / isConeMetric_self at a non-apex point; the auditor's own probe `hypPlaneUpperStructure.exists_isApexBallChart_of_notMem_sing isConeMetric_hypPlaneUpperStructure (Set.notMem_empty _) : ∃ χ R₀, IsApexBallChart apex χ R₀` elaborated. IsApexBallChart is not trivially inhabited: it demands χ x = apex, isometry on ball x R₀ ⊆ χ.source and χ '' ball x R = ball apex R for all R ≤ R₀."
+  },
+  "scope": "git status --short in lean-gx shows only scaffold/GXScaffold.lean (two import lines: this target's GXScaffold.Lorentz.CylindricalRegular and the concurrent closer's GXScaffold.Lorentz.Cylindrical), scaffold/GXScaffold/Lorentz/ (this file plus the concurrent Cylindrical.lean, ignored as instructed) and the two campaign directories. The other modified files of the hub (roadmap/roadmap.toml: the two status flips planned -> active by the master; papers/*/certificate/restatements.toml and RESTATED.md, present before this audit, the bbs one last written 2026-11-25) are not this closer's.",
+  "findings": []
+}
