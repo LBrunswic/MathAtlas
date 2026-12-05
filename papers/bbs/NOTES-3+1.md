@@ -8009,3 +8009,432 @@ Outside these, the engine-free BBS work is § 1's cleanup, § 2's curation and �
     differ at a pair across the apex, which both laws' `min(δ, π)` excludes;
   - then `M(S)` a particle structure with `staticCausality S` as a Causality of record.
 - **§ 4:** a construction of `Ω_ε`, or a reason it fails near the vertex.
+
+## N45 (2026-12-05) — after `HypPlaneCone` and `FuchsianChart`: the route to `bbslem:spacetime_particle_corresponding_singular` under DEC-288; a hyperbolic cone surface of record is a singular `(G_n, S_n)`-structure, `G_n` the stabiliser of the normal `n` in `G₋₁` and `S_n = n^⊥ ∩ AdS₃`, so that the charts of `M(S)` are the normal evolution `F` itself and their changes are linear; the cone points cross into `e(𝔢(L))` through `Ψ_θ`, a time rotation and the line static chart; the Causality of record is `staticCausality S` by agreement on a basis; the hub has elliptic circles of cone angle `π` and `3π` only; « complete » needs a geodesic metric for `staticCausality S` to exist
+
+*The planner's entry (plan of 2026-12-05, BBS, thirty-eighth), for the new targets
+T-bbs-elliptic-every-angle and T-bbs-s7-cone-surface (ready), T-bbs-s7-fuchsian-kstructure,
+T-bbs-s7-fuchsian-particle, T-bbs-s7-fuchsian-causality and T-bbs-s7-fuchsian-levels (planned),
+and the refined T-bbs-s7-fuchsian-spacetime (the label, needs-ruling). **[l]** quotes a strict
+declaration of lean-gx at the hub's `HEAD` 6762c764, or of lean-causal at lean-gx's pin (read in
+`lean-gx/.lake/packages/Causal/lean-causal/`), with file and line; **[p]** quotes the paper
+(`papers/bbs/legacy/labeled/colI_v1.tex`); **[d]** quotes `registers/DECISIONS.md`. **[r]** is the
+planner's reasoning, checked against the declarations it names, not compiled.
+T-ett-geroch-engine-strict, T-bbs-s6-ghtime and OQ-175 are untouched. No earlier entry is
+edited.*
+
+### Outcome
+
+- **§ 1. The cone-surface layer [r].** Of the two options of the brief, an atlas with changes in
+  `PSL₂ℝ` and a metric space locally isometric to cones, the one of record is an atlas, and the
+  metric is a separate compatible datum (the hub's DEC-84 precedent). The model is not `ℍ²` in
+  the upper half-plane but the plane `S_n = n^⊥ ∩ AdS₃ ⊆ ℝ^{2,2}` of FuchsianChart, and the
+  group is the stabiliser `G_n` of `n` in `kGroup (-1) 2`. A cone point is the same pattern as
+  `IsSingLinePointVia`: an `IsIso` onto a neighbourhood of the apex of `HypPlaneCone α`, which
+  carries its own structure of sector charts. Orientation is forced: `kGroup` has determinant 1.
+  Ready: T-bbs-s7-cone-surface.
+- **§ 2. `M(S)` as a singular κ-structure [r].** The charts are `F ∘ (id × e)`. Since
+  `F(s, g x) = g F(s, x)` for `g ∈ G_n`, compatibility is one line, and `F` is a homeomorphism of
+  `ℝ × S_n` onto `{P ∈ AdS₃ : |P_t| < 1}` with an explicit inverse. Planned:
+  T-bbs-s7-fuchsian-kstructure.
+- **§ 3. The cone points [r].** The line static chart covers only a neighbourhood of the vertex,
+  so `(s₀, p)` needs a time rotation (`adsRotLift`). The overlap computation is that `Ψ` commutes
+  with the sector maps of both cones, together with `isIso_regChart` and
+  `adsCoverMap_fuchsAdSChart`. Every cone angle `θ > 0` needs an elliptic circle of cone angle
+  `θ`, which the hub does not have. Ready: T-bbs-elliptic-every-angle. Planned:
+  T-bbs-s7-fuchsian-particle.
+- **§ 4. The Causality of record [r].** The Causality of record is `staticCausality S`. This
+  follows from `eq_of_agree_on_basis` (both sides are absolutely minimal) over boxes inside the
+  charts. Global hyperbolicity holds under `[ProperSpace S]`. Planned:
+  T-bbs-s7-fuchsian-causality.
+- **§ 5. The levels, and DEC-288 (c) [r].**
+  - Every level is a Cauchy surface of `staticCausality S` once `S` is complete. Properness is
+    not needed, by the tail argument of `isCauchySurfaceOn_staticDomain`.
+  - Being a space-like surface of record is an explicit `C¹` computation at regular points. It
+    is not a transport of `adsSlice`: for `s₀ ≠ 0` the level is equidistant, not totally
+    geodesic.
+  - Planned: T-bbs-s7-fuchsian-levels.
+- **§ 6. The label, and the one question [r].** `Causal.staticCausality S` needs
+  `Causal.GeodesicSpace S`. A complete cone surface is geodesic by Hopf–Rinow–Cohn-Vossen, which
+  is not in mathlib at the pin. T-bbs-s7-fuchsian-spacetime is therefore `needs-ruling`, with one
+  question.
+- **§ 7. Instances [r].**
+  - The single cone point is cheap: `HypPlaneCone θ`, every `θ > 0`.
+  - No closed cone surface is cheap. Each needs a gluing or a cocompact group that the hub does
+    not have.
+
+### 1. The hyperbolic cone surface of record
+
+**[p]** l.2791–2794: « Let $S$ be a hyperbolic surface with one cone point $p$ of angle
+$\theta$.   Denote by $\mu$ the corresponding » … « singular hyperbolic metric on $S$. »;
+l.2810–2811: « First we show that $h$ is an $AdS$ metric. The computation is local, so
+we can assume $S=\mathbb H^2$. »
+
+**[d]** DEC-288 (a): « S is any complete hyperbolic cone surface with any discrete set of cone
+points, the printed « one cone point » a corollary (generalisation) ». The author's instruction
+(`.claude/skills/atlas-team/SKILL.md`, « Focus and delegated rulings »): « Definitional
+choices are essentially free since we are building a theory. »
+
+**[l]** `GX/BBS/SingularAdS.lean` l.127–137 (`SingularChartStructure G X M`: `sing`, `atlas`,
+`compatible : ∀ e ∈ atlas, ∀ e' ∈ atlas, e.symm.trans e' ∈ gxGroupoid G X`, `support_eq :
+support atlas = singᶜ`). `GX/BBS/KappaModel.lean` l.264–268:
+
+> `def kGroup (κ : ℝ) (d : ℕ) : Subgroup (KAmb d ≃ₗ[ℝ] KAmb d) where`
+> `  carrier := {g | (∀ p, kForm κ (g p) = kForm κ p) ∧`
+> `    (∀ p ∈ kModel κ d, ∀ v, kPolar κ p v = 0 → kMetric κ (g v) = kMetric κ v) ∧`
+> `    LinearMap.det (g : KAmb d →ₗ[ℝ] KAmb d) = 1 ∧`
+
+`GX/Lorentz/FuchsianChart.lean` l.1075–1079:
+
+> `noncomputable def hypPlanePt (P : HypPlaneConePoint (2 * π)) : KAmb 2 :=`
+> `  (cosh P.r, (0, sinh P.r • Complex.orthonormalBasisOneI.repr (AddCircle.toCircle P.θ : ℂ)))`
+> …
+> `noncomputable def adsNormalVec : KAmb 2 := (0, (1, 0))`
+
+`GX/Hyperbolic/Plane.lean` l.3332–3338 (`structure IsHyperbolicMetric (m : MetricSpace Y) :
+Prop`, with fields `topology_eq`, `length` and `local_isometry : ∀ y : Y, ∃ V ∈ 𝓝 y, ∀ a ∈ V,
+∀ b ∈ V, @dist Y m.toDist a b = hypDist (chartAt PoincareDisc y a) (chartAt PoincareDisc y b)`).
+That is the DEC-84 precedent: the atlas is data and the metric is compatible with it.
+
+**[r]** Of the two options, the atlas carries the κ-structure and the metric carries the
+causality. They meet at one place only: the agreement of § 4.
+- **A metric alone** (« locally isometric to cones ») would make the κ-charts of `M(S)` come
+  from local isometries into `ℍ²`. Their changes are then isometries of `ℍ²`, and turning them
+  into elements of `G₋₁` needs the rigidity of local isometries of `ℍ²` (not in the hub). It
+  also needs an orientation, because an orientation-reversing isometry of `ℍ²`, extended by
+  `n ↦ n`, has determinant `−1` and is not in `kGroup`, l.267.
+- **An atlas alone** has no metric, and `Causal.staticCausality S` needs one.
+
+So the definition of record is data and a compatibility, as in DEC-84:
+
+- **The model.**
+  - `S_n := {x ∈ kModel (-1) 2 | kPolar (-1) x adsNormalVec = 0}`: both sheets of
+    `n^⊥ ∩ AdS₃`. Taking both sheets saves a component argument. The charts land in the sheet
+    of `(1, 0, 0)`, which `hypPlanePt` parametrises.
+  - `G_n := {g ∈ kGroup (-1) 2 | g adsNormalVec = adsNormalVec}`. This is a subgroup of
+    `kGroup`, acting on `S_n` by restriction (`MulAction`, `ContinuousConstSMul`, since it is
+    linear).
+  - The hyperbolic distance on `S_n` is `cosh d(x, y) = −kPolar x y`
+    (`kPolar_hypPlanePt`, FuchsianChart l.1111).
+- **The model cone** `hypConeStructure α : SingularChartStructure G_n S_n (HypPlaneCone α)`,
+  with `sing = {apex}`.
+  - Its atlas is the sector charts `(r, φ) ↦ hypPlanePt (r, φ − φ₀)` on the open sectors
+    `{0 < r, ‖φ − φ₀‖ < δ}`, `δ ≤ min(α/4, π/2)`.
+  - On such a sector the cone distance is the hyperbolic one: the angle difference is `≤ 2δ ≤ π`
+    and `angDist` is the representative difference. So each sector chart is isometric.
+  - The changes are rotations of the `y`-plane fixing `(1,0,0)` and `n`, which lie in `G_n`.
+  - Template: `SphHemiCone.sector`, `sectorMap`, `sectorPH` (`GX/Lorentz/LineStaticCausal.lean`
+    l.216, l.231, l.404, with `angRep` l.90 and `SphHemiCone.dirOf` l.169).
+  - `HypPlaneCone.lean` has no sector chart and no `dirOf` (its 9 occurrences of « sector » are
+    in the triangle inequality and the geodesic).
+- **A hyperbolic cone structure on `S`** `Σ`. It has:
+  - `toStr : SingularChartStructure G_n S_n S`;
+  - `cone : ∀ p ∈ toStr.sing, ∃ α > 0, ∃ φ : OpenPartialHomeomorph S (HypPlaneCone α), p ∈ φ.source ∧ φ p = apex ∧ toStr.IsIso (hypConeStructure α) φ`.
+
+  This is the 2-dimensional analogue of `IsSingLinePointVia` (`GX/BBS/SingularLines.lean`
+  l.1224) and of `IsIso` (`SingularAdS.lean` l.154). The cone points are then closed (`isClosed_sing`, l.148) and
+  discrete (each cone chart's `sing` is one point). A cone point of angle `2π` is a marked point,
+  as on the line of `e(𝔢(L))` (DEC-226 (a)).
+- **A compatible metric** `Σ.IsConeMetric` (a `Prop`, for `[MetricSpace S]`). Every point has a
+  neighbourhood on which the distance is the model distance read in one chart: an atlas chart at
+  a regular point, `φ` at a cone point. No length clause is included; where the causality needs
+  one, `[Causal.GeodesicSpace S]` supplies it, and with the local clause it makes `d` the length
+  metric.
+
+This is more general than the printed « surface with one cone point ». There is no completeness,
+no connectedness, any discrete singular set, any angles, and no metric where none is used. §§ 2–3
+need only `Σ`; §§ 4–5 add the metric. Orientability is not a restriction of record: a
+non-orientable `S` gives an `M(S)` whose charts cannot change in `kGroup` (det 1, l.267), so it
+is not a singular AdS spacetime in the hub's sense (`IsSingularAdSSpacetime`, `SingularAdS.lean`
+l.788) whatever `S` is.
+
+Placement (DEC-33). The file uses `kModel`, `kGroup` (`GX/BBS/KappaModel.lean`, which imports
+`GX.BBS.HSModel` and through it lean-causal) and FuchsianChart. So it goes to
+`lean-gx/GX/Lorentz/HypConeSurface.lean`, beside `HypPlaneCone.lean`, and **not** under
+`GX/Hyperbolic/`, which stays free of lean-causal (DEC-33: « waves 1–4 stay independent of
+it »).
+
+Instances:
+- `HypPlaneCone α`, `α > 0`, with `φ = refl` (the printed one cone point), and its compatible
+  metric;
+- `S_n` itself (no cone point), through the identity chart.
+
+### 2. `M(S)` as a singular κ = −1 structure
+
+**[p]** l.2813–2818: « Let $n$ be the normal direction to $S$ then we can » … « F:S\times
+(-\pi/2,\pi/2)\ni(x,t)\mapsto \cos t x +\sin t n\in AdS_3\,. » … « The map $F$ is a
+diffeomorphism onto an open domain of $AdS_3$ ».
+
+**[l]** `GX/Lorentz/FuchsianChart.lean` l.1124–1130 (`adsCoverMap_fuchsAdSChart`):
+
+> `    adsCoverMap (fuchsAdSChart (s, HypPlaneCone.mk P)) =`
+> `      cos (arctan (sinh s)) • hypPlanePt P + sin (arctan (sinh s)) • adsNormalVec := by`
+
+**[r]** The normal evolution in time `s` (DEC-288 (b)) is
+`F(s, x) = cos(arctan sinh s) • x + sin(arctan sinh s) • n = (x + sinh s • n) / cosh s`.
+- It maps `ℝ × S_n` into `kModel (-1) 2`: `⟨F, F⟩ = (−1 − sinh² s)/cosh² s = −1`.
+- Its image is `{P ∈ AdS₃ : |P_t| < 1}`, where `P_t = P.2.1` is the `n`-coordinate (so
+  `⟨P, n⟩ = −P_t`). The inverse is `s = artanh P_t`, `x = (P − P_t n)/√(1 − P_t²)`, and
+  `⟨x, x⟩ = (−1 + P_t²)/(1 − P_t²) = −1`.
+- So `F` is an `OpenPartialHomeomorph (ℝ × S_n) (kModel (-1) 2)` with source `univ`, and a
+  homeomorphism onto an open set. This is the paper's « diffeomorphism onto an open domain »,
+  read topologically.
+
+`fuchsKStructure Σ : SingularKStructure (-1) (ℝ × S)`:
+- `sing = ℝ ×ˢ Σ.sing`;
+- `atlas = {((refl ℝ).prod e).trans F | e ∈ Σ.atlas}`.
+
+Compatibility: if `e' = g • e` near `x` with `g ∈ G_n`, then
+`F(s, e' y) = F(s, g e y) = g F(s, e y)`, because `g` is linear and `g n = n`. So the change is
+`(g : kGroup (-1) 2)`, near every point, by one `filter_upwards`.
+
+Functoriality, which is what « the computation is local » means in Lean: if
+`ψ : OpenPartialHomeomorph S S'` is a `Σ.toStr.IsIso Σ'.toStr ψ`, then
+`(refl ℝ).prod ψ` is a `(fuchsKStructure Σ).IsIso (fuchsKStructure Σ') _`. Both conditions of
+`IsIso` read through `F` with the same `g`.
+
+The comparison at `2π`, off the apex line, uses the model cone's sector charts `c` of § 1. The
+chart `F ∘ (id × c)` of `fuchsKStructure (hypConeSurface (2π))` and
+`adsCoverMap ∘ fuchsAdSChart ∘ (id × sectorMap)` agree by `adsCoverMap_fuchsAdSChart`. So
+`fuchsAdSChart` restricted to `ℝ × (HypPlaneCone (2π) ∖ {apex})` is an `IsIso` onto
+`adsCoverStructure`. The maximal atlas of `adsCoverStructure` is read through `adsCover`
+(`adsCover_rel_iff_chart`, `GX/BBS/AdSCoverCausality.lean` l.92). One file:
+`lean-gx/GX/Lorentz/FuchsianStructure.lean`.
+
+### 3. The cone points are particles of the printed angle
+
+**[p]** l.2829–2837: « Since the statement is local, it is
+sufficient to prove it for $P$. » … « evolution can be extended to a map on the whole
+$P\times(-\pi/2,\pi/2)$ sending $\{p_0\}\times (-\pi/2,\pi/2)$ onto » … « the singular line. This
+map is a diffeomorphism of $P\times (-\pi/2,\pi/2)$ with an open domain of $\mathcal P_\theta$. »
+
+**[l]** `GX/BBS/SingularCausality.lean` l.1185–1189 (`HasTimelikeLines`):
+
+> `  ∀ x ∈ A.sing, ∃ (L : Type) (_ : TopologicalSpace L) (C : GammaLinkCircle L) (Δ : C.DevData)`
+> `    (φ : OpenPartialHomeomorph M (Susp (BiSusp L))), x ∈ φ.source ∧`
+> `      A.IsIso (Δ.liftedSusp.kSuspStructure κ) φ ∧ Causal.Flat.minkQ ((C.pt : HS 2) : 𝕄) < 0`
+
+with `isParticleStructure_iff_hasTimelikeLines` (`GX/BBS/ParticleStructure.lean` l.234: « an
+open-subset reading at a singular point composes with the centring translation along the line
+into a vertex reading with the same `Δ` »). `GX/Lorentz/LineStaticCausal.lean` l.670–675:
+
+> `def regChart : OpenPartialHomeomorph (Susp (BiSusp L)) (AdSCover 2) :=`
+> `  ((A.lineStaticChart h hT).trans ((OpenPartialHomeomorph.refl ℝ).prod`
+> `    (SphHemiCone.sectorPH C.coneAngle (2 * Real.pi) φ₀ δ hδα hδ2))).trans`
+
+and l.791 (`isIso_regChart : (Δ.liftedSusp.kSuspStructure (-1)).IsIso adsCoverStructure (A.regChart h hT φ₀ δ hδα hδ2)`).
+`GX/BBS/AdSCover.lean` l.471 (`def adsRotLift (α : ℝ) (z : AdSCover d) : AdSCover d := mk (z.angle + α) z.space`)
+and l.483 (`isGXMorphism_adsRotLift`, through `kRotElt α : kGroup (-1) d`).
+`GX/Lorentz/FuchsianChart.lean` l.548–549 (`fuchsMap α p = (fuchsTime p.1 (HypPlaneCone.rad p.2), fuchsSpace p.1 p.2)`).
+
+**[r]** At a cone point `(s₀, p)` of `M(S)`, with `ψ_p` the cone chart of angle `θ`:
+- `(refl ℝ).prod ψ_p` is an `IsIso` onto `fuchsKStructure (hypConeSurface θ)` (§ 2,
+  functoriality). So the model `M(HypPlaneCone θ)` is the only case.
+- In the model, take `Φ := fuchsChart θ ≫ T_{−τ₀} ≫ (lineStaticChart)⁻¹`, restricted to where
+  it is defined. Here `τ₀ = fuchsTime s₀ 0 = arctan(sinh s₀)` and `T_c` is the time translation
+  of `ℝ × SphHemiCone θ`.
+- The translation is needed: `lineStaticChart` has source `Susp.ball ε` (LineStaticCausal
+  l.610), so its target is a window about `(0, apex)` and misses `(τ₀, apex)` for large `|s₀|`.
+- `Φ (s₀, apex)` lies on the line, which `HasTimelikeLines` allows. The centring translation
+  then gives the vertex reading.
+
+`IsIso` of `Φ`. The singular sets match: `fuchsMap_apex` (l.1048), with `rad = 0` iff apex on
+both cones, and clause (iii) of the static chart. At a regular point it is enough to compose with
+`regChart` (an `IsIso` onto `adsCoverStructure`) and check against one chart of each side,
+because `IsIso` composes (`IsIso.trans`, `GX/BBS/SingularLines.lean` l.1195) and the maximal
+atlas is read through `adsCover`:
+- `regChart ∘ Φ = adsStaticHomeo⁻¹ ∘ (id × twoPiIso) ∘ (id × sphSector) ∘ T_{−τ₀} ∘ fuchsMap θ`.
+- The sector maps change only the angle and keep the radius, on both cones
+  (`SphHemiCone.rad_sectorMap`, l.234; the hyperbolic one by § 1's construction). `fuchsMap`
+  acts on the radius and time only and keeps the angle (`fuchsSpace`, l.511, through
+  `fuchsPt`). So `(id × sphSector) ∘ fuchsMap θ = fuchsMap (2π) ∘ (id × hypSector)` on the
+  sector.
+- `T_{−τ₀}` read through `adsStaticHomeo⁻¹` is `adsRotLift (−τ₀)`, whose projection is
+  `kRotElt (−τ₀) ∈ kGroup`.
+- So `adsCover ∘ regChart ∘ Φ = kRot(−τ₀) ∘ F ∘ (id × hypPlanePt ∘ hypSector)`, which is
+  `kRotElt(−τ₀)` times the chart of `M(HypPlaneCone θ)` (§ 2).
+
+The circle. `IsParticleStructure` needs a `GammaLinkCircle` of cone angle `θ` with a time-like
+point, for **every** `θ > 0`. The hub has only:
+- `exists_elliptic_pi` (`GX/BBS/SingularLines.lean` l.1429), with holonomy `δ`;
+- `HSCheminsing.exists_mass_neg` (`3π`, `δ³`).
+
+Their recipe generalises:
+- `GTilde.rot (2θ)` (`GX/BBS/GTilde.lean` l.94, `rot_apply : rot φ t = t + φ / (2 * π)`,
+  `angle_rot`, l.194) satisfies `t < rot(2θ) t`.
+- `linkCover p θ₀ (t + θ/π) = ρ_θ • linkCover p θ₀ t` (`linkCover t = (linkHomeomorph p θ₀).symm (exp(π i t))`,
+  `GX/BBS/HSSingularities.lean` l.1369–1370), where `ρ_θ ∈ Γ_p` is the rotation of `T_p` by
+  `θ`. The half-turn `gammaHalfTurn` (`GX/BBS/IPm.lean` l.1798) is the case `θ = π`.
+- Then `exists_gammaLinkCircle_quotient_of_forall_lt` (`GX/BBS/QuotientCircle.lean` l.765) and
+  `GammaLinkCircle.coneAngle_eq` (`GX/BBS/HSPositive.lean` l.138) give cone angle
+  `angle(rot 2θ)/2 = θ` (DEC-217: a link's angle is twice its cone angle).
+
+That is its own small file, `lean-gx/GX/BBS/EllipticAngle.lean`. It sits beside
+`SingularLines` and needs no Lorentzian import. Ready: T-bbs-elliptic-every-angle.
+
+With that circle, the files are:
+- `lean-gx/GX/Lorentz/FuchsianParticle.lean`: the model is a particle structure of cone angle
+  `θ` along `ℝ × {apex}`; then every `fuchsKStructure Σ` is one, with the cone angle of `Σ` at
+  each line. The cone angle is an invariant of the point by `coneAngle_eq_of_timelike`
+  (ParticleStructure l.136), which is the printed « The corresponding cone angle is $\theta$ ».
+- `IsSingularAdSSpacetime` (`IsTopologicalManifold 3` and the `e(Σ)` reading at singular
+  points) in the same file. Locally `M(S)` is homeomorphic to an open subset of `kModel (-1) 2`
+  (regular points) or of `e(𝔢(L))` (cone points). So no homeomorphism `HypPlaneCone θ ≃ ℝ²` is
+  needed.
+
+### 4. `staticCausality S` is the Causality of record
+
+**[l]** lean-causal `Causal/Flat/IsomCausal.lean` l.123–127:
+
+> `theorem eq_of_agree_on_basis {C₁ C₂ : Causality M} (B : Set (Opens M))`
+> `    (hB : ∀ V : Opens M, ∀ x ∈ V, ∃ O ∈ B, O ≤ V ∧ x ∈ O)`
+> `    (h₁ : ∀ V : Opens M, C₁.AbsolutelyMinimalOn V) (h₂ : ∀ V : Opens M, C₂.AbsolutelyMinimalOn V)`
+> `    (hagree : ∀ O ∈ B, ∀ x y, (C₁.le O x y ↔ C₂.le O x y) ∧ (C₁.lt O x y ↔ C₂.lt O x y)) :`
+
+`GX/BBS/PushUpRegular.lean` l.127–134 (`IsIso.chartIso`: « An isomorphism of singular
+κ-structures is a chart isomorphism (`Causal.ChartIso`, every κ) of any Causalities `C`, `D`
+extending `A.precausality`, `B.precausality` »). `GX/BBS/FlatSheet.lean` l.211
+(`precausality_absolutelyMinimalOn`). lean-causal `Causal/Static.lean` l.648 (`def
+staticCausality [GeodesicSpace X] : Causality (ℝ × X)`), l.770 (`causallyArcConnected`), l.873
+(`theorem globallyHyperbolic [ProperSpace X] : (staticCausality X).GloballyHyperbolic`).
+`GX/Lorentz/FuchsianChart.lean` l.1212 (`chartIso_fuchsAdSChart`), l.1008 (`chartIso_fuchsChart`).
+The same argument already runs for `ũAdS₃` (`adsCoverCausality_iff_static`,
+`GX/BBS/AdSCoverStatic.lean` l.433).
+
+**[r]** For `Σ` with a compatible metric, `[Causal.GeodesicSpace S]` and
+`hA : (fuchsKStructure Σ).IsParticleStructure` (§ 3), the claim is
+`(fuchsKStructure Σ).adsParticleCausality hA = Causal.staticCausality S`.
+- Both sides are absolutely minimal on every open set: `precausality_absolutelyMinimalOn` and
+  `causallyArcConnected.absolutelyMinimalOn`.
+- The basis is the open `O ⊆ (a, b) × V`, with `V` a ball on which the chart at its centre is
+  isometric.
+
+At a regular centre, `Γ := (id × hypPlanePt⁻¹ ∘ e) ≫ fuchsAdSChart`.
+- **κ side:** `Γ` is an `IsIso` onto `adsCoverStructure` (§ 2). `IsIso.chartIso` turns it into
+  a `ChartIso` from the Causality of record onto `adsCoverCausality`.
+- **Static side:** `id × (isometry of V)` is a `ChartIso` of static causalities on
+  `ℝ × V`-boxes, because a curve inside the box is 1-Lipschitz on one side iff on the other.
+  Then `chartIso_fuchsAdSChart` applies.
+- The two `ChartIso`s share their target, so `C₁.le O ↔ C₂.le O`, and the same for `≪`.
+
+At a cone centre, `Γ := (id × ψ_p) ≫ Φ` into `e(𝔢(L))`.
+- **κ side:** `IsIso.chartIso` onto the model's Causality of record.
+- **Static side:** the isometry `ψ_p`, then `chartIso_fuchsChart`, the time translation (a
+  static `ChartIso` by definition), and the `ChartIso` of `lineStaticChart` from every
+  Causality of record. The last must be the one for the **same** chart as § 3's `Φ`, not the
+  existential `VertexStaticChartIso` (`GX/Lorentz/ConeSliceLine.lean` l.118). The lemma behind
+  `vertexStaticChartIso` (`GX/Lorentz/VertexStaticChart.lean` l.60), read for `A.lineStaticChart h hT`,
+  is the one to quote.
+
+Hence:
+- every Causality `C` of record equals `staticCausality S`, since a `Causality` is its
+  precausality together with proofs;
+- `C` is globally hyperbolic under `[ProperSpace S]` by Static.lean l.873;
+- `C.IsCausal` holds, because `staticCausality` is causal (time increases strictly along
+  non-constant causal curves).
+
+The file is `lean-gx/GX/Lorentz/FuchsianCausality.lean`.
+
+### 5. The levels, and DEC-288 (c)
+
+**[d]** DEC-288 (c): « the levels {s = const} are space-like surfaces and Cauchy surfaces of
+record, and in the static chart at a line point they are graphs invariant under the rotations
+about the line ».
+
+**[l]** `GX/BBS/CauchySurface.lean` l.99–101 (`IsCauchySurfaceFor C S : C.toPrecausality =
+A.precausality ∧ A.IsSpacelikeSurface S ∧ A.IsAcausal S ∧ C.IsAcausal S ∧ C.IsAchronal S ∧
+C.IsCauchySurface S`). `GX/BBS/Achronal.lean` l.290–291 (`IsSpacelikeSurface S := IsClosed S ∧
+A.IsEdgeless S ∧ A.IsLocallyAcausal S ∧ A.IsSpacelikeC1 (S ∩ A.singᶜ)`).
+`GX/Lorentz/StaticDomainCauchy.lean` l.304–311 (`isCauchySurfaceOn_staticDomain`: for `f, g`
+1-Lipschitz with complete superlevel sets the slice `{p | p.1 = 0}` is a Cauchy surface of `{-g < t < f}`).
+`GX/BBS/AdSSlice.lean` l.255 (`adsCoverStructure_isSpacelikeSurface_adsSlice`);
+`GX/BBS/CauchyEmbedding.lean` l.445 (`IsIso.isSpacelikeSurface_image`).
+
+**[r]**
+- **Cauchy (lean-causal sense).** Let `γ` be an inextensible causal curve of `staticCausality S`
+  whose time is bounded below. Its space part is 1-Lipschitz in time, so it is Cauchy as the
+  time decreases. If `S` is complete it converges, and the curve extends. That is the tail
+  argument of `isCauchySurfaceOn_staticDomain`, with no domain bound. So the time runs over all
+  of `ℝ`, the intermediate value theorem gives a crossing, and `staticLe.eq_of_fst_eq` gives
+  uniqueness. Only **completeness** is needed, not properness.
+- **Space-like surface of record.**
+  - *Regular part.* `adsSlice` does not transport: for `s₀ ≠ 0` the level
+    `{⟨P, n⟩ = −tanh s₀}` is an equidistant surface of the totally geodesic `S_n`, not a
+    totally geodesic one. The `C¹` clause is explicit instead. Parametrise the sheet by
+    `y ∈ ℝ²` as `(√(1+|y|²), 0, y)`. Then `f(y) = (√(1+|y|²), 0, y)/cosh s₀ + tanh s₀ n`, so
+    `df(v) = (⟨y,v⟩/√(1+|y|²), 0, v)/cosh s₀` and
+    `kMetric (df v) = (|v|² − ⟨y,v⟩²/(1+|y|²))/cosh² s₀ > 0` for `v ≠ 0`.
+  - *Closed, edgeless, locally acausal.* These follow from the static side, where the level is a
+    Cauchy surface of an open set about each point.
+- **The rotation-invariant graph.** In the chart `fuchsChart θ ∘ (id × ψ_p)` the level `s₀` is
+  `{(fuchsTime s₀ (rad x), fuchsSpace s₀ x)}`. Its time depends on `rad` only, so it is the
+  graph of `σ ↦ arctan(sinh s₀ / cosh r(σ))` over the image, invariant under the rotations of
+  `SphHemiCone θ` about the apex, which keep `rad`.
+
+The file is `lean-gx/GX/Lorentz/FuchsianLevels.lean`.
+
+### 6. The label, and the question it leaves
+
+**[l]** `GX/Lorentz/CauchyClass.lean` l.134–136 (`cauchyExtensionTargets N B D :=
+causalExtensionTargets N B D ∧ B.IsGloballyHyperbolicFor D`); `GX/BBS/ExtensionOrder.lean`
+l.165–167 (`extensionTargets … := T2Space N ∧ SecondCountableTopology N ∧ B.IsParticleStructure`).
+lean-causal `Causal/Static.lean` l.114 (`class GeodesicSpace (X : Type u) [PseudoMetricSpace X] : Prop`).
+
+**[r]** The printed lemma has three clauses: an AdS spacetime, a particle along the line, and
+cone angle `θ`. All three hold for **every** hyperbolic cone structure, with no metric (§§ 2–3).
+So they are Lean ≥ paper with no hypothesis.
+
+DEC-288 (c) adds the levels as Cauchy surfaces of record. Those need a Causality, and
+`staticCausality S` needs `[GeodesicSpace S]`. DEC-288 (a) says « complete ». For the length
+metric of a cone surface, completeness implies geodesic and proper by Hopf–Rinow–Cohn-Vossen (a
+complete locally compact length space is proper and geodesic). Neither mathlib at the pin nor
+the hub has it: the hub's Hopf–Rinow is for `(G, X)`-surfaces through developing maps
+(`IsHyperbolicMetric.completeSpace_iff`, `GX/Hyperbolic/Plane.lean` l.4127), with no cone points.
+
+So the label's Cauchy clause can be stated as either:
+- **(i)** `[CompleteSpace S] [Causal.GeodesicSpace S]`, with HRCV as a named cited input
+  relating it to « complete »; or
+- **(ii)** after a build of HRCV for locally compact length spaces, which is a research target
+  of its own (Arzelà–Ascoli and midpoints, a few hundred lines) that nothing in BBS needs
+  otherwise.
+
+That is the one question of T-bbs-s7-fuchsian-spacetime. Membership in the Cauchy class also
+needs `SecondCountableTopology (ℝ × S)`. It follows from `[ProperSpace S]`, or else is taken as a
+hypothesis, as `extensionTargets` already takes it.
+
+### 7. Instances
+
+- **One cone point.**
+  - `HypPlaneCone θ`, every `θ > 0`. It is proper (`instProperSpace`, `HypPlaneCone.lean` l.433)
+    and geodesic (`instGeodesicSpace`, l.675), hence complete.
+  - So `M(HypPlaneCone θ)` is the printed case, with every clause of the label.
+  - The instances `θ = π`, `3π` are cheap. Every `θ` follows once T-bbs-elliptic-every-angle is
+    done.
+- **A closed cone surface.** None is cheap. The double of a hyperbolic triangle of angles
+  `a, b, c` (a sphere with three cone points `2a, 2b, 2c`) needs a gluing of metric spaces along
+  geodesic boundaries. A closed hyperbolic surface needs a cocompact Fuchsian group, and the hub
+  has neither (`grep` finds no cocompact group in `lean-gx/GX`). It is recorded as not cheap,
+  with no target.
+
+### What would settle this entry
+
+- **§ 1:**
+  - `HypConeSurface.lean` compiled: `G_n` acts on `S_n`, the sector charts of `HypPlaneCone α`
+    are compatible with changes in `G_n` and isometric, and `HypPlaneCone α` with `φ = refl` is
+    an instance.
+  - *Refuted* if a change of sector charts is not in `G_n`, for instance if `kGroup`'s
+    time-orientation clause excluded the rotations of the `y`-plane (it should not: they fix the
+    `(x₀, t)`-plane).
+- **§ 2:** `F` an `OpenPartialHomeomorph` with target `{|P_t| < 1}`, and
+  `fuchsKStructure Σ` with linear changes.
+- **§ 3:**
+  - `EllipticAngle.lean`: a time-like circle of every cone angle `θ > 0`.
+  - `FuchsianParticle.lean`: `IsParticleStructure` and `IsSingularAdSSpacetime` of
+    `fuchsKStructure Σ`.
+  - *Refuted* if `Ψ` fails to commute with the sector maps at the representative cut
+    (`angRep`'s interval `[−α/2, α/2)`), which a sector of half-width `≤ α/4` avoids.
+- **§ 4:** `adsParticleCausality hA = staticCausality S` compiled. *Refuted* if the static side
+  of a box at a cone point needs curves leaving the ball where `ψ_p` is isometric; the box
+  `(a, b) × V` with `b − a` smaller than the radius keeps them in.
+- **§ 5:** the levels `IsCauchySurfaceFor` under `[CompleteSpace S]`.
+- **§ 6:** the ruling, then the label's statement as an assembly.

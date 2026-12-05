@@ -2290,3 +2290,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: 170344c0 0005f185
 - next: T-bbs-s7-fuchsian-spacetime (bbslem:spacetime_particle_corresponding_singular): it needs a NOTES route for the hyperbolic cone-surface layer and the chart overlaps (planner), and the three readings of N44 to be ruled
+
+## 2026-12-05 19:10 · plan (BBS, thirty-eighth, § 7)
+- planner: N45, the route of bbslem:spacetime_particle_corresponding_singular: cone surfaces of record by an atlas into the plane S_n = n^⊥ ∩ AdS₃ with cone charts onto HypPlaneCone (the metric a separate datum); M(S) = ℝ × S through the normal evolution F (linear overlaps) and, at cone points, through the Fuchsian chart and the line static chart; its causality the static causality of ℝ × S; levels Cauchy surfaces of record when S is complete; no cheap closed cone surface
+- ready: T-bbs-elliptic-every-angle (EllipticAngle: circles of every cone angle), T-bbs-s7-cone-surface (HypConeSurface); planned -fuchsian-kstructure, -fuchsian-particle, -fuchsian-causality, -fuchsian-levels, and the label assembly -fuchsian-spacetime
+- delegated rulings: DEC-288 (the three readings of N44 § 3), DEC-289 (« complete » as CompleteSpace plus GeodesicSpace, Hopf–Rinow–Cohn-Vossen a named cited input); T-bbs-s7-fuchsian-spacetime needs-ruling → planned
+- gates: roadmap ✓, registers ✓, atlas ✓ (no Lean)
+- next: T-bbs-elliptic-every-angle, T-bbs-s7-cone-surface
