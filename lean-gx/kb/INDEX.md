@@ -791,3 +791,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0786](entries/0786-m-s-is-globally-hyperbolic-in-the-bbs-re.md) | pattern | M(S) is globally hyperbolic in the BBS record sense (IsGloballyHyperbolic) for complete ge |
 | [0787](entries/0787-the-c-space-like-clause-of-a-level-of-m.md) | pattern | The C¹ space-like clause of a level of M(S) needs no time orientation |
 | [0788](entries/0788-sphhemicone-had-no-rotation-about-the-ap.md) | pattern | SphHemiCone α had no rotation about the apex; GX.SphHemiCone.rotate (scaffold Lorentz/Fuch |
+| [0789](entries/0789-the-marked-assembly-of-bbslem-spacetime.md) | pattern | The marked assembly of bbslem:spacetime_particle_corresponding_singular is a single conjun |
+| [0790](entries/0790-a-cited-theorem-under-a-delegated-ruling.md) | pattern | A cited theorem under a delegated ruling (DEC-289) is a def of type Prop quantifying over  |
+| [0791](entries/0791-hasapproxmidpoints-and-hopfrinowcohnvoss.md) | pattern | HasApproxMidpoints and HopfRinowCohnVossen are model-free and candidates for lean-causal b |

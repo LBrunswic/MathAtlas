@@ -1,0 +1,54 @@
+{
+  "target": "T-bbs-s7-fuchsian-spacetime",
+  "package": "lean-gx",
+  "files": ["scaffold/GXScaffold/Lorentz/FuchsianSpacetime.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "warningAsError": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbslem:spacetime_particle_corresponding_singular",
+      "tex_lines": [2790, 2808],
+      "status": "closed",
+      "marked": true,
+      "rulings": ["DEC-284", "DEC-288 (a)-(c)", "DEC-289", "DEC-290"],
+      "decls": ["GX.HypConeStructure.spacetime_particle_corresponding_singular"],
+      "supporting_decls": [
+        "GX.fuchsPrintedTime", "GX.fuchsPrintedTime_mem_Ioo", "GX.fuchsPrintedTime_strictMono", "GX.fuchsPrintedTime_arsinh_tan",
+        "GX.normalEvolPt_eq_printed", "GX.printedLevel_eq",
+        "GX.HasApproxMidpoints", "GX.HopfRinowCohnVossen", "GX.hasApproxMidpoints_of_geodesicSpace", "GX.properSpace_geodesicSpace_of_hrcv",
+        "GX.HypConeStructure.fuchsK_cauchyExtensionTargets", "GX.HypConeStructure.fuchsK_cauchyExtensionTargets_of_proper", "GX.HypConeStructure.fuchsK_cauchyExtensionTargets_of_hrcv",
+        "GX.HypPlaneCone.spacetime_particle_corresponding_singular_self"
+      ],
+      "hypotheses": [
+        {"paper": "S a hyperbolic surface with one cone point p of angle theta (l.2791)", "here": "generalised", "note": "DEC-288 (a): any A : HypConeStructure S of record, any closed discrete set of cone points, any angles > 0; the printed case is the instance HypPlaneCone theta, every theta > 0"},
+        {"paper": "mu the singular hyperbolic metric", "here": "as ruled", "note": "[MetricSpace S] with A.IsConeMetric"},
+        {"paper": "complete (DEC-288 (a))", "here": "as ruled", "note": "DEC-289: [CompleteSpace S] [Causal.GeodesicSpace S]; Hopf-Rinow-Cohn-Vossen the named Prop GX.HopfRinowCohnVossen, a hypothesis of the _of_hrcv forms only, never an axiom, not used by the label's declaration"},
+        {"paper": "time orientation", "here": "as ruled", "note": "DEC-290: the field upper of HypConeStructure, no added hypothesis"},
+        {"paper": "t in (-pi/2, pi/2), h = -dt^2 + cos^2 t mu", "here": "as ruled", "note": "DEC-288 (b): s in R with tan t = sinh s; GX.normalEvolPt_eq_printed proves the normal evolution of record is the printed F(x,t) = cos t x + sin t n at t = arctan(sinh s); GX.printedLevel_eq proves the printed levels {t = t0} are the levels {s = arsinh(tan t0)} (clause 7 of the label)"},
+        {"paper": "AdS spacetime", "here": "exact", "note": "IsSingularAdSSpacetime (R x S) A.fuchsK; Hausdorff from the metric (and necessary: isSingularAdSSpacetime_fuchsK_iff)"},
+        {"paper": "orthogonal to the singular locus", "here": "as ruled", "note": "DEC-288 (c): every level a space-like surface and a Cauchy surface of record for every Causality of record; at a cone point the level read in the static chart of the line lies on the shifted graph tau = arctan(sinh s / cosh r), rotation invariant (GX.mem_fuchsLevelGraph_rotate)"},
+        {"paper": "[ProperSpace S] for lean-causal global hyperbolicity", "here": "only in fuchsK_cauchyExtensionTargets_of_proper", "note": "the label's IsGloballyHyperbolic of record needs completeness only"}
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": [
+        "DEC-288 (c)'s « graphs in the static chart at a line point » is proved at a cone point of a general structure as the inclusion of the level (inside the chart's source) in the shifted graph, as FuchsianLevels.exists_cone_level_graph states; the equality window-and-graph is proved for the model chart only (exists_fuchsLineChart_level). Reading taken: the inclusion with rotation invariance of the graph is the ruled clause. The master may judge whether the equality is required for the mark.",
+        "« complete » under DEC-289's cited input: HopfRinowCohnVossen is stated with « length space » as approximate midpoints (HasApproxMidpoints), which is equivalent to the length-space condition for complete metric spaces (Burago-Burago-Ivanov Thm 2.4.16) but is not the path-length definition. Reading taken: the midpoint form, as BBI's proof of 2.5.28 uses it."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.HypPlaneCone.spacetime_particle_corresponding_singular_self θ (every θ > 0, [Fact (0 < θ)]): isConeMetric_self θ, CompleteSpace, LocallyCompactSpace, HasApproxMidpoints (HypPlaneCone θ) (the cited input's hypotheses), IsSingularAdSSpacetime, IsParticleStructure, sing = univ ×ˢ {apex}, a time-like vertex reading of cone angle θ at every (s, apex), IsGloballyHyperbolic, and membership of (ℝ × HypPlaneCone θ, fuchsK, staticCausality) in cauchyExtensionTargets",
+    "New hypothesis HasApproxMidpoints: inhabited by every geodesic space, GX.hasApproxMidpoints_of_geodesicSpace X (e.g. X = HypPlaneCone θ)",
+    "New hypothesis HopfRinowCohnVossen: a true cited theorem (BBI Thm 2.5.28), not built and not inhabited here by design (DEC-289); it appears only in properSpace_geodesicSpace_of_hrcv and fuchsK_cauchyExtensionTargets_of_hrcv"
+  ],
+  "extra_decls": ["GX.hasApproxMidpoints_of_geodesicSpace", "GX.fuchsPrintedTime_arsinh_tan", "GX.printedLevel_eq"],
+  "kb_proposals": [
+    "The marked assembly of bbslem:spacetime_particle_corresponding_singular is a single conjunction (nine clauses) over HypConeStructure; dot notation from HypConeStructure reaches the UnorientedHypConeStructure lemmas, so assemblies need no explicit toUnorientedHypConeStructure except where a lemma is stated for it with a different A.",
+    "A cited theorem under a delegated ruling (DEC-289) is a def of type Prop quantifying over Type u, carried as a hypothesis only in the bridge forms (…_of_hrcv), so the label's own declaration does not depend on it.",
+    "HasApproxMidpoints and HopfRinowCohnVossen are model-free and candidates for lean-causal beside Causal.GeodesicSpace."
+  ],
+  "notes": "Elaborated with -DwarningAsError=true, after import GX (no clash), and the whole scaffold root elaborates; lake build GXScaffold.Lorentz.FuchsianSpacetime built only this module; scripts/causal_import_gate.py ok. Imports strict GX.Lorentz.FuchsianLevels and GX.Lorentz.CauchyClass only. The roadmap title names the file lean-gx/GX/Lorentz/FuchsianSpacetime.lean; per the dispatch it is written in the scaffold and graduates there. The docstring quotes l.2790-2808 with the display equation (ads:eq) set inline."
+}
