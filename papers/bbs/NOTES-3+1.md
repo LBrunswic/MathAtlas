@@ -8659,3 +8659,150 @@ choices (DEC-213). For a singular κ-spacetime `M` with a Causality `C` of recor
   non-proper `ι'` whose `d` is not injective.
 - **§ 6:** the author's or a delegated DEC row on the corrected second bullet of
   `bbsrem:itemize_spacelike_slice_through`.
+
+## N48 (2026-12-05) — after `Cylindrical` and `HypConeBallRegular`: the statement of record of `bbsrem:itemize_spacelike_slice_through` is the paper's general one, not its `M(S)` case; the `M(S)` case is completed at every point without marking the row; the general form splits into a local half (static cylinders at every point of a particle structure, whose first input is that balls about the apex of `SphHemiCone α` are discs) and a global half (a push-off of the slice, which is § 6.4's splitting and waits on T-bbs-s6-ghtime); the rest of § 7 has no new route
+
+*The planner's entry (plan of 2026-12-05, BBS, forty-first), for the new targets
+T-bbs-s7-itemize-every and T-bbs-s7-sph-cone-ball (ready), T-bbs-s7-local-cylinder,
+T-bbs-s7-cylindrical-general, T-bbs-s7-surgery-cor and T-bbs-s7-pp (planned). **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex`; **[l]** quotes a strict declaration of lean-gx at the
+hub's `HEAD` e283ab2e, with file and line; **[h]** quotes the hub's standing instructions
+(`CLAUDE.md`). **[r]** is the planner's reasoning, checked against the declarations it names, not
+compiled. T-ett-geroch-engine-strict, T-bbs-s6-ghtime, T-3p1-theta-graduate and OQ-175 are
+untouched. No earlier entry is edited.*
+
+### Sources
+
+- [p] l.3020–3021 (`bbsdef:singular_spacetime_homeomorphic_neighborhood`): « Let $M$ be a
+  singular spacetime homeomorphic to $S\times\mathbb R$ and let $p\in M$. »
+- [p] l.3035–3036 (`bbsrem:itemize_spacelike_slice_through`): « If a spacelike slice through $p$
+  exists then cylindrical neighborhoods form a fundamental family of neighborhoods. »
+- [p] l.3043–3047 (`bbscor:hs_sphere_lemma_surgery_key_spacetime`): « Given an $AdS$ spacetime
+  $M$ homeomorphic to $S\times\mathbb R$ containing a particle of angle $\theta$, let us fix a
+  point $p$ on it and suppose that a spacelike slice through $p$ exists. »
+- [p] l.3069–3070 (`bbsprop:example`): « Then a subset of $M$ is obtained by a surgery on a
+  spacetime without interaction. »
+- [p] l.2554–2556 (`bbscor:splitting`): « If $(M, g_0)$ is globally hyperbolic, there is a
+  decomposition $M \approx S \times \RR$ where every level $S \times \{ \ast \}$ is a Cauchy
+  surface, and very vertical line $\{ \ast \} \times \RR$ is a singular line or a time-like line. »
+- [p] l.3196–3199: « In \cite{barbtz1,barbtz2, bks} it is proved that there exists a convex domain
+  $\Omega$ in $\AdS_{3,+}$ invariant under the action of $\pi_1(S)$ and the quotient
+  $M=\Omega/\pi_1(\Sigma)$ is a strongly causal manifold homeomorphic to $S\times\mathbb R$. »
+- [p] l.3262–3263 (proof of `bbsprop:pp`): « By~\cite{bks,bb_hand}, there exists a face $F$ of
+  the past boundary of $K$ that contains $l_2$. »
+- [h] `CLAUDE.md`, « Rules that are gates »: « **Lean ≥ paper, never Lean < paper.** A Lean
+  declaration narrower than the paper statement is never its anchor. »
+- [l] `lean-gx/GX/Lorentz/Cylindrical.lean`, SCOPE: « The remark is proved in `M(S)` only, with its
+  static cylinders and level slices; a general singular spacetime is not treated. »
+- [l] `Cylindrical.lean` l.318, `itemize_spacelike_slice_through_of_forall_ball`, hypothesis
+  « (hball : ∀ x : S, ∃ R₀ > 0, ∀ R, 0 < R → R ≤ R₀ → Nonempty (ball x R ≃ₜ ℂ)) »;
+  `HypConeBallRegular.lean` l.359–360, `forall_exists_ball_homeomorph_complex`: « (x : S) : ∃ R₀ >
+  0, ∀ R, 0 < R → R ≤ R₀ → Nonempty (ball x R ≃ₜ ℂ) ».
+- [l] `lean-gx/GX/Lorentz/ParticleGHLocal.lean` l.234–237 (docstring of
+  `exists_separableStaticChartIso`): « every `x` lies in the source of an open partial
+  homeomorphism `e : M → ℝ × X`, `X` a locally compact, separable metric geodesic space
+  (`SphHemiCone α` or `AdSHemi 2`), which is a `Causal.ChartIso` from every Causality of record
+  onto `staticCausality X`. »
+- [l] `lean-gx/GX/Lorentz/LineStaticChart.lean` l.14: « Line points go to `ℝ × {apex}`, with
+  `t = θ`. »
+- [l] `lean-gx/GX/Lorentz/SphericalCone.lean` l.382: « theorem isCompact_closedBall_apex [Fact (0 <
+  α)] {R : ℝ} (hR : R < π / 2) : IsCompact (closedBall (apex : SphHemiCone α) R) »; l.810:
+  « theorem sphHemiConeTwoPiIso_apex : sphHemiConeTwoPiIso SphHemiCone.apex = AdSHemi.of 0 ».
+- [l] `lean-gx/GX/Lorentz/StaticGraph.lean`, title: « near a point of the vertical line of a static
+  diamond, a closed achronal set with open projection is the graph of a 1-Lipschitz function,
+  extended over the line, which separates the diamond ».
+
+### Outcome
+
+**§ 1. The statement of record is the general one [r].** Decided under the delegation (DEC-213,
+generalisation and programme ambitions); no new reading is taken, since it is the paper's own
+statement.
+- The definition is printed for « a singular spacetime homeomorphic to $S\times\mathbb R$ », and
+  the remark's hypothesis « If a spacelike slice through $p$ exists » is vacuous in `M(S)`, where
+  every point lies on a level. A hypothesis the author would not write for `M(S)` alone shows that
+  the remark is meant for a general `M`.
+- Its two consumers are general: the corollary takes « an $AdS$ spacetime $M$ homeomorphic to
+  $S\times\mathbb R$ containing a particle of angle $\theta$ », and `bbsprop:example` runs the
+  surgery backwards in an arbitrary $\hat M$.
+- Marking the row on the `M(S)` form would anchor it on a narrower declaration, which the hub's
+  rule forbids. The `M(S)` form is therefore an instance, and the row stays partial. The
+  one-line composition the ledger asks for is still worth a declaration. It is the every-point
+  form in `M(S)`, together with its Cauchy-slice reading for complete `S` (Cylindrical's SCOPE:
+  « not built here »): T-bbs-s7-itemize-every.
+- This is a recommendation for the master. The curation's `blocked_on` for the row
+  (« the every-point assembly in M(S) […] one line, to plan ») assumed that the assembly marks the
+  row. Under this section it does not.
+
+**§ 2. The general form: a local half and a global half [r].**
+- *Local half.* At every point `x` of a particle structure at κ = −1, the static charts of
+  `exists_separableStaticChartIso` land in `ℝ × SphHemiCone α` at a line point and in
+  `ℝ × AdSHemi 2` at a regular point. A line point goes to `ℝ × {apex}`; this is to be checked for
+  the vertex static chart that `exists_separableStaticChartIso` composes, since LineStaticChart
+  states it for `lineStaticHomeo`. A regular point can be recentred to `ℝ × {AdSHemi.of 0}` by an
+  isometry of ũAdS₃ (`exists_adsLift`, AdSGeodesics.lean l.940).
+- Through `sphHemiConeTwoPiIso` (an isometry sending the apex to `AdSHemi.of 0`), both cases need
+  only that balls about the apex of `SphHemiCone α` are discs. That is the analogue of
+  `HypConeBall`'s polar homeomorphism, with the radius `tan (rad x)`: the map
+  `x ↦ tan(rad x) · e^{2πi·dirOf x/α}` is a continuous bijection `SphHemiCone α → ℂ`. It is
+  proper because the preimage of the closed disc of radius `ρ` is `closedBall apex (arctan ρ)`,
+  which is compact since `arctan ρ < π/2`. It sends `ball apex R` onto the disc of radius
+  `tan R` for `R < π/2`, and for `R ≥ π/2` the ball is everything, because `rad x < π/2`
+  (`rad_lt`). This is T-bbs-s7-sph-cone-ball, ready, independent of T-bbs-s7-itemize-every.
+- Then small static cylinders in the chart give open `U ∋ x`, `U ≃ₜ ℝ³`, whose caps are discs for
+  the chart's causality. These are « local cylinders »: the futures are `C.Iplus V {x}`, `V` the
+  chart source, not `C.Iplus ⊤ {x}`. One more lemma is needed there. `StaticCylinder` computes the
+  caps for `staticCausality X` over `univ`, while `ChartIso` gives the futures relative to the
+  chart image `W`, so the static futures in `W` must agree with the `univ` formula on a cylinder
+  whose causal diamond lies in `W`. This is T-bbs-s7-local-cylinder, planned on the ball target.
+- *Global half.* The definition of record asks for disjoint space-like surfaces `S₋, S₊ ≃ₜ T`
+  with `S₋ ⊆ I⁻(S₊)` and `I^±(p) ∩ S± = ∂±C`. A local bump of the slice `S₀` cannot supply both,
+  since a local bump up and a local bump down agree with `S₀` off the bump and so meet. `S±` must
+  therefore be global push-offs of `S₀`, which is what a splitting `M ≈ S × ℝ` with space-like
+  levels gives (`bbscor:splitting`, T-bbs-s6-cauchy, which rests on bbsprop:ghtime,
+  T-bbs-s6-ghtime, needs-ruling, the author's).
+- Two further conditions appear. The cap equality is global, so it needs `I⁺(p) ∩ S₀ = ∅`, that
+  is `S₀` achronal, and it needs the global future of `p` to agree near `p` with the chart's.
+  Without strong causality at `p`, points returning arbitrarily close to `p` above `S₀` break that
+  agreement. Both hold when `S₀` is a Cauchy surface of record of a member of the Cauchy class
+  (T-bbs-s6-cauchy-sc-assembly for strong causality).
+- The reading proposed for « a spacelike slice through $p$ » is therefore a Cauchy surface of
+  record through `p` of a globally hyperbolic singular AdS spacetime of record. A weaker form
+  (achronal, strongly causal at `p`, with a global push-off) is to be examined when the target is
+  specified. Near `p`, `S₀` is a 1-Lipschitz graph in the static chart (StaticGraph), and the
+  push-offs are graphs `f ± δχ` there. Whether `C¹` space-likeness of record survives the bump at
+  a line point is open. This is T-bbs-s7-cylindrical-general (planned, planner), and it marks the
+  row.
+
+**§ 3. The rest of § 7, and the other BBS rows [r].**
+- `bbscor:hs_sphere_lemma_surgery_key_spacetime`: rests on `bbslem:surgery_key`
+  (T-bbs-s7-surgery-key, on the author's T-3p1-theta-graduate) and on the general form of § 2. It
+  is planned as T-bbs-s7-surgery-cor. `bbsprop:example` is its converse and comes after it; no
+  target yet.
+- `bbsrem:causally_regular_hs_sphere_containing`: its Lean is the scaffold `TheoremMTheta`, so it
+  waits on T-3p1-theta-graduate. No change.
+- `bbsprop:pp` (§ 7.3): BTZ-type singularities over the convex core of a quotient
+  `Ω/π₁(S)`. Every step is cited: the domain Ω (« In \cite{barbtz1,barbtz2, bks} it is proved »),
+  the face `F` (« By~\cite{bks,bb_hand} »), and the injectivity of the normal evolution
+  (\cite{bb_wick}). The hub has no convex core, no limit set, no dual plane, and no gluing of
+  κ-structures (T-bbs-ads-btz-lines, item (iii)).
+- Under DEC-213 (factorisation, as DEC-215 and DEC-289) the cited existence results become named
+  cited inputs. That is the master's delegated call. Even then, the quotient and the local model
+  `M(γ₁, γ₂)` at a BTZ-type line are missing. T-bbs-s7-pp is planned, owner planner, not
+  closer-sized.
+- § 3.7 (T-bbs-ads-wedge-chart, T-bbs-ads-btz-lines), §§ 4–5 W4 (T-bbs-s45-hs-classification on
+  T-bbs-ds-isotropic and DEC-215's orbit package), T-bbs-ctc-vertex-curves (N13 § 3, two regimes
+  open) and T-bbs-vertex-germ-rigidity-general (N14 § 1, the parabolic case): their evidence names
+  the missing piece in each, and nothing landed since that supplies one. No change.
+
+### What would settle this entry
+
+- **§ 1:** a later DEC row of the author reading the remark as `M(S)`-only. That would let
+  T-bbs-s7-itemize-every mark the row. Otherwise the row is marked only by
+  T-bbs-s7-cylindrical-general.
+- **§ 2, local half:** `SphConeBall.lean` compiled. *Refuted* if `tan ∘ rad` failed to be
+  proper, which would need a closed ball `closedBall apex r` with `r < π/2` to be non-compact;
+  `isCompact_closedBall_apex` says otherwise.
+- **§ 2, global half:** a singular AdS spacetime of record with an achronal space-like surface
+  of record through `p` that has no pair of disjoint push-offs `S±` with `S₋ ⊆ I⁻(S₊)`. That would
+  show the Cauchy reading is needed, not just convenient. Or a proof from the splitting.
+- **§ 3, `bbsprop:pp`:** a DEC row on the cited inputs, and a gluing of κ-structures in lean-gx.

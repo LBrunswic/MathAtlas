@@ -2375,3 +2375,8 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 11e7fa71 209e111f 0e951c84
 - next: plan (the one-line every-point assembly marking the remark; then the § 7 surgery beyond surgery_key, which waits on T-3p1-theta-graduate)
+
+## 2026-12-06 · plan (BBS, forty-first, § 7)
+- planner: N48. The statement of record of bbsrem:itemize_spacelike_slice_through is the general form (DEC-292, delegated); its M(S) form is an instance. The general route needs local cylinders in the static charts and global push-offs of a Cauchy slice (§ 6.4, behind T-bbs-s6-ghtime). Ready: T-bbs-s7-itemize-every (M(S) at every point, the slices Cauchy when S is complete) and T-bbs-s7-sph-cone-ball (SphHemiCone α ≃ₜ ℂ). Planned: T-bbs-s7-local-cylinder, T-bbs-s7-cylindrical-general, T-bbs-s7-surgery-cor, T-bbs-s7-pp
+- gates: roadmap ✓, registers ✓ (no Lean)
+- next: wave of T-bbs-s7-itemize-every and T-bbs-s7-sph-cone-ball
