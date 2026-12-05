@@ -2658,3 +2658,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - Needs-ruling: T-bbs-pospos-both (surgery in both components). The delegated DEC row is held until the finding behind it is formal: that the printed one-component surgery leaves closed leaves in the other component. A corrected form is ruled on a proved finding
 - gates: roadmap ✓ (no Lean)
 - next: wave of the two
+
+## 2026-12-05 21:10 · wave of 2 · T-bbs-pospos-torus-swap, T-bbs-pospos-survival
+- T-bbs-pospos-torus-swap: closed (bbsrem:pospos stays partial); audit clean (round 1). R_pi swaps the two de Sitter regions by an HS-automorphism.
+- T-bbs-pospos-survival: closed (bbsrem:pospos partial); audit clean (round 1). Sharp dichotomy at lambda = -tanh(zeta/4); D_J keeps a CCC for every lambda (hasCCC_otherComponent), the one-component finding T-bbs-pospos-both waits on.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, hub: no new red of this wave (gate-tests and papers-check red only from the bbs restate register, OQ-116/120/131 no longer OPEN, /restate's uncommitted work)
+- commits: ef4d2192 9e19ddf6, ledgers c953448a
+- next: write the delegated DEC for T-bbs-pospos-both (N59 § 6) and move it ready; else plan
