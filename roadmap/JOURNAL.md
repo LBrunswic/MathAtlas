@@ -2367,3 +2367,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 8f96281b a100b2bc 82a1acf8
 - next: no BBS closer ready; plan (T-bbs-s7-regular-ball now unblocked, then T-bbs-s7-cylindrical)
+
+## 2026-12-06 · wave of 2 · T-bbs-s7-regular-ball, T-bbs-s7-cylindrical
+- T-bbs-s7-regular-ball: research closed (small balls about every point of a cone surface of record are discs; G_n transitive on the upper sheet); audit clean
+- T-bbs-s7-cylindrical: bbsdef:singular_spacetime_homeomorphic_neighborhood MARKED (IsCylindrical, a definition of record under DEC-213); bbsrem:itemize_spacelike_slice_through partial: both bullets proved in M(S) (the second in DEC-291's form), but the every-point first bullet is a one-line composition with HypConeBallRegular not yet written as a declaration; audit minor (SCOPE completed)
+- the regular-ball file was written as scaffold CylindricalRegular.lean through a slip in the master's dispatch, and graduated as GX/Lorentz/HypConeBallRegular.lean
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 11e7fa71 209e111f 0e951c84
+- next: plan (the one-line every-point assembly marking the remark; then the § 7 surgery beyond surgery_key, which waits on T-3p1-theta-graduate)
