@@ -1,0 +1,58 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-particle-static-curves",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/ParticleStaticCurves.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.SingularChartStructure.exists_particleStaticChart",
+    "GX.exists_particleStaticCurves_instance",
+    "GX.chartIso_restrOpen"
+  ],
+  "status": "closed",
+  "statement": "For A : SingularKStructure (-1) M with A.IsParticleStructure, x in A.sing and every neighbourhood N of x: a cone angle alpha > 0 and an open partial homeomorphism e : M -> R x H_alpha (the vertex reading phi of hA x hx followed by lineStaticChart, restricted to phi.source ∩ phi^-1(lineWin (phi x) (pi/4)) ∩ interior N) with (i) x in e.source ⊆ N, e x = (0, apex); (ii) ChartIso C (staticCausality H_alpha) e for every C with C.toPrecausality = A.precausality; (iii) (e y).2 = apex iff y in A.sing on e.source; (iv) every causal (time-like) curve of record in an open V ⊆ e.source gives staticLe (staticLt, u < v) in chartImage e V between any two parameters; (v) every static c-Lipschitz graph over [t0,t1] in chartImage e V, c <= 1, t0 < t1, pulls back to a causal curve of record of A with values in V, time-like for c < 1; (vi) a vertical segment over p ≠ apex in chartImage e V pulls back to a time-like curve of record with values in V ⊓ A.regOpens.",
+  "hypotheses": [
+    {
+      "target": "A.IsParticleStructure, x in A.sing, kappa = -1",
+      "here": "verbatim",
+      "note": "no T2, countability or cone-angle hypothesis"
+    },
+    {
+      "target": "U the preimage of lineWin of radius eta <= pi/4 shrunk into phi.source",
+      "here": "generalised",
+      "note": "eta = pi/4, and U also shrunk into any given neighbourhood N; e is restricted to U, so e.source = U"
+    },
+    {
+      "target": "(i) e x = (t0, apex)",
+      "here": "strengthened",
+      "note": "t0 = 0"
+    }
+  ],
+  "instances": [
+    "GX.exists_particleStaticCurves_instance: the elliptic circle of cone angle pi (exists_elliptic_pi), its model e(e(L)) at kappa = -1 (a particle structure by Delta.isParticleStructure), the vertex singLine L 0 (in Susp.O and in the singular set); the chart of exists_particleStaticChart with N = univ sends it to (0, apex), is a ChartIso from adsParticleCausality, and clause (vi) holds at the explicit p = SphHemiCone.mk <min (delta/2) (pi/4), 0, _, _> ≠ apex over [-delta/2, delta/2] (delta a ball radius of e.target about (0, apex)): a time-like curve of record with values in the regular part. So (v) and (vi) are not vacuous."
+  ],
+  "findings": [],
+  "questions": [
+    "The roadmap block and N42 § 4b put the file in GX/Lorentz/ (strict); the dispatch puts it in scaffold/GXScaffold/Lorentz/ to graduate. I followed the dispatch. It passes lake env lean -DwarningAsError=true.",
+    "The statement is existential in e (the chart is concrete in the proof: phi ≫ lineStaticChart restricted to the window), so a consumer sees only the clauses (i)-(vi), not the formula. Reading taken: every clause the closure lemma's steps (O) and (E) use (N42 § 4) is exposed. If the assembly needs e.source to be the full preimage of a static diamond, it can restrict e again with GX.chartIso_restrOpen and the clauses, which are all stated for arbitrary open V ⊆ e.source."
+  ],
+  "route": "(iv) is read off (ii): the sub-arc of gamma on [u,v] is one CurveJoin in V, hence (adsParticleCausality hA).le V, which the ChartIso carries to staticLe (chartImage e V). N42 § 4b routes it through staticLe_of_isCurve_kle and IsIso.isCurve_model_all; same statement, shorter route. (v) goes through isCurve_lineStaticGraph (window lineWin (phi x) (pi/4)), isCurve_kSuspStructure_iff and IsIso.isCurve_symm_comp, as N42 § 4b says. (ii) is E0.chartIso_trans of IsIso.chartIso and chartIso_lineStaticChart, restricted by the new GX.chartIso_restrOpen.",
+  "extra_decls": [
+    "GX.chartIso_restrOpen"
+  ],
+  "kb_proposals": [
+    "A Causal.ChartIso restricted to an open set (OpenPartialHomeomorph.restrOpen) is a Causal.ChartIso: GX.chartIso_restrOpen, proved in two lines from Causal.coe_chartImage_of_le; a candidate for lean-causal next to chartIso_restrOpen_refl in Causal/SFATransfer.lean.",
+    "At a singular point of any particle structure (kappa = -1), GX.SingularChartStructure.exists_particleStaticChart gives a static chart with source inside any neighbourhood, e x = (0, apex), a ChartIso from every Causality of record, the singular set read as R x {apex}, and curves of record crossing it both ways (causal curves to staticLe/staticLt, static c-Lipschitz graphs and vertical segments off the apex to curves of record); use it instead of exists_staticChartIso when curves, not only relations, must cross the chart.",
+    "A causal curve of record with values in V gives staticLe in the chart image directly from the ChartIso: the affine sub-arc gamma(u + (v-u)r) is one CurveJoin (IsCurve.comp_affine, affine_mem_Icc), so the relation of adsParticleCausality holds and the ChartIso transports it; no window or hcos hypothesis is needed for this direction once the ChartIso is in hand."
+  ],
+  "notes": "0 sorry, standard axioms only. Typechecks under -DwarningAsError=true; lake build GXScaffold.Lorentz.ParticleStaticCurves green (rebuilt nothing upstream); scaffold root GXScaffold.lean elaborates with the new import; scripts/causal_import_gate.py ok. Imports only the strict GX.Lorentz.ParticleGHLocal and GX.BBS.CauchyEmbedding. One import line added at the end of scaffold/GXScaffold.lean. New names checked against GX/ and scaffold/: no clash (GX.chartIso_restrOpen differs from lean-causal's Causal.SFATransfer.chartIso_restrOpen_refl and Causal.chartIso_refl_restrOpen)."
+}
