@@ -8972,3 +8972,142 @@ questions.
   `exists_spacelike_degree_two_mul` (`k = 1`, both signs) and at the `k = 2` cover. *Refuted* by a
   degree-`2` link with a point developing onto a null direction twice in one period. That would
   contradict `D (s₀ + 1) = x₀ + 2` with `D` strictly increasing.
+
+## N50 (2026-12-05) — after `HypTriangle`, `HSIsotropicApex` and `HypTriangleDouble`: the distance of the double is explicit and is a cone metric in two steps; a hyperbolic cone structure is a singular HS-structure through the swap `τ`, its cone points being apices of elliptic suspensions in a second step; the leaves ending at a space-like apex are whole leaves of the regular part
+
+*The planner's entry (plan of 2026-12-05, BBS, forty-third), for the new targets
+T-bbs-hyp-double-dist, T-bbs-hyp-cone-hs and T-bbs-ds-isotropic-apex-leaf (ready),
+T-bbs-hyp-double-cone-metric and T-bbs-hyp-cone-hs-apex (planned), and the refinements of
+T-bbs-big-bang-sphere and T-bbs-ds-isotropic-spacelike. **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex`; **[l]** quotes a strict declaration or docstring of
+lean-gx or lean-causal at the hub's `HEAD` 3c0c9d0c, with file and line. **[r]** is the planner's
+reasoning, checked against the declarations it names, not compiled. T-ett-geroch-engine-strict,
+T-bbs-s6-ghtime, T-3p1-theta-graduate and OQ-175 are untouched. No earlier entry is edited.*
+
+### Sources
+
+- [p] l.2187–2189 (`bbsthm:thierry` (3)): « There is no de Sitter region, and only one hyperbolic
+  region, which is a singular hyperbolic sphere - if the time-like region is a future one, the
+  singularity is called a Big Bang; if the time-like region is a past one, the singularity is a
+  Big Crunch. »
+- [p] l.2232–2233: « It is easy to construct singular hyperbolic spheres, \textit{i.e.} Big Bang
+  or Big Crunch: take for example the double of a hyperbolic triangle. »
+- [l] `lean-gx/GX/Lorentz/HypTriangleDouble.lean` l.63–66, SCOPE (a): « **(a) No metric.** The
+  cone metric of the double (`IsConeMetric`, a geodesic distance, hence the Cauchy class of
+  `M(D(t))` through `GX.Lorentz.FuchsianSpacetime` and the `M(S)` forms of
+  `bbsrem:itemize_spacelike_slice_through` in `GX.Lorentz.CylindricalEvery`) is not built »;
+  l.69–70, SCOPE (b): « the reading of « Big Bang or Big Crunch » as an HS-surface (the bridge
+  `S_n ⊃ ℍ²₊ → HS²`) is T-bbs-big-bang-sphere ».
+- [l] `lean-gx/GX/Lorentz/HypConeSurface.lean` l.780–782 (`IsConeMetric`): « every point has a
+  neighbourhood on which the distance is the model distance read in one chart, an atlas chart (the
+  distance `GX.hypSnDist` of `S_n`) or a cone chart (the distance of `HypPlaneCone α`) ».
+- [l] `lean-causal/Causal/Static.lean` l.111–112: « A **geodesic** metric space: any two points
+  `x, y` are joined by a map `g` on `[0, 1]` with `d(g s, g s') = |s − s'| · d(x, y)`. »
+- [l] `lean-gx/GX/Lorentz/FuchsianSpacetime.lean` l.36–37: « « complete » is stated in Lean as
+  [CompleteSpace S] [Causal.GeodesicSpace S] (and [ProperSpace S] where lean-causal's global
+  hyperbolicity is used) ».
+- [l] `lean-gx/GX/BBS/HSSuspension.lean` l.1455–1458 (`IsSingularHSSurface`): « every point of `𝒮`
+  has a neighbourhood HS-isomorphic to an open subset of the suspension `𝔢(L)` of a
+  `(Γ_p, ℓ(p))`-circle `L`. »
+- [l] `lean-gx/GX/BBS/HSIsotropicApex.lean` l.68–69, SCOPE (c): « **(c) Not here.** Items (ii) and
+  (iii) of `T-bbs-ds-isotropic-spacelike`: the leaf relation extended by the apex and a foliation
+  chart at the apex. »
+
+### Outcome
+
+**§ 1. The cone metric of the double [r].**
+- No spherical template. No file of `GX/Spherical` puts a metric on a Troyanov double (the only
+  `dist` there is `S3Model.lean` l.154, an invariance of the round metric). So the metric is new
+  work, not a port.
+- The distance is explicit because `T` is convex. Let `f` be the fold and `d` the hyperbolic
+  distance of `ℍ²₊`.
+  - On one closed sheet the distance is `d(f y, f y')`.
+  - Between the sheets it is `min over e ∈ ∂T of d(f y, f e) + d(f e, f y')`. A path between the
+    sheets crosses `∂T` first at `z₁` and last at `z₂`; folded, its length is at least
+    `d(f y, z₁) + d(z₁, z₂) + d(z₂, f y') ≥ d(f y, z₁) + d(z₁, f y')`, and the right-hand side is
+    realised by two segments, which stay in `T` because `T` is cut out by linear inequalities on
+    the hyperboloid.
+  - `∂T` is the fold of the equator `{height = 0}` of `HypDouble = 𝕊²`, which is compact, so the
+    minimum is attained and continuous in `(y, y')`.
+- The metric axioms are elementary. The triangle inequality splits by the signs of the three
+  heights and uses only the triangle inequality of `ℍ²` and `d ∘ f ≤ dist`.
+- The metric must induce the topology of record. Continuity of the distance on `𝕊² × 𝕊²` plus
+  compactness make the identity a homeomorphism, and `MetricSpace.replaceTopology` keeps the
+  existing topology definitionally, so `coneStructure` needs no transport.
+- Geodesics: one sheet, the hyperboloid arc `(sinh((1−s)D) z + sinh(sD) w)/sinh D`, already in
+  the library for `HypPlaneCone`; across the sheets, two legs through a minimising boundary point.
+  Proper and complete come from compactness.
+- That is one dispatch: **T-bbs-hyp-double-dist**, ready.
+- The local isometry is the second: **T-bbs-hyp-double-cone-metric**, planned on it.
+  - Off the vertices, `compare` already reads every atlas chart as `g ∘ devK k`. What remains is
+    that the distance is `d(devK k ·, devK k ·)` on a small ball: on one sheet by definition,
+    across side `k` by the reflection `σ_k`, which fixes side `k`.
+  - At `v_i` the minimum over the two sides through `v_i` is the law of cosines with angle
+    `θ + θ'` or `2α_i − θ − θ'`, capped at `π` (where the vertex itself is the minimiser,
+    `r + r'`). This is the distance of `HypPlaneCone (2α_i)` in polar coordinates about `v_i`.
+    The library's `hypLaw_add_le` is exactly this unfolding inequality.
+  - Then `FuchsianSpacetime`, `FuchsianCausality` and `CylindricalEvery` apply to `M(D(t))`:
+    compact Cauchy slices, global hyperbolicity, the Cauchy class. That is the first closed
+    member of the Cauchy class with three particles.
+
+**§ 2. The Big Bang sphere: the bridge `S_n → HS²` [r].**
+- `G_n ≅ SO₀(1,2)`. `hypGnOfLorentz` is injective; it is also onto.
+  - An element `g` of `G_n` fixes `n` and keeps the form, so it keeps `n^⊥ = {t = 0}`.
+  - Its restriction there keeps `minkQ` and has determinant `det g = 1`.
+  - It maps a point of the upper sheet to the upper sheet: by `kGroup`'s time clause at
+    `p ∈ S_n` with `v = n`, where `kTime p n = x₀`. So it is orthochronous and lies in
+    `lorentz 2`, and `τ (restriction) τ = g`.
+- `S_n → HS²`, `x ↦ [x₀, y]`, is an equivariant open embedding of both sheets onto
+  `ℍ²₊ ∪ ℍ²₋`. Antipodal points go to opposite rays, so the map is injective on both sheets.
+- So every hyperbolic cone structure gives a singular HS-structure with the same singular set.
+  For a structure of record (upper, DEC-290) every chart value is future time-like. Hence there
+  is no de Sitter point and only the future hyperbolic region: the Big Bang reading of
+  l.2187–2189. This is **T-bbs-hyp-cone-hs**, ready, independent of § 1.
+- The cone points. `IsSingularHSSurface` asks each singular point to be an apex of some `𝔢(L)`.
+  - At the pole `p`, the elliptic circle `L` of cone angle `θ` (`exists_elliptic_coneAngle`) has
+    developing map the covering of `ℓ(p)` and holonomy a rotation.
+  - The polar point `(r, φ)` of `HypPlaneCone θ` goes to `BiSusp.mk (E(ψ φ)) (arctan (tanh r))`.
+    The ray `cosh r · p + sinh r · u` equals `cos t · p + sin t · u` exactly when
+    `tan t = tanh r`, so the sector chart and the cone chart agree up to one element of `Γ_p`.
+  - Then the double is a singular HS-surface homeomorphic to `𝕊²`, three elliptic apices, no de
+    Sitter region: a Big Bang. This is **T-bbs-hyp-cone-hs-apex**, planned on
+    T-bbs-hyp-cone-hs (it is an isomorphism of the structure that target defines).
+  - T-bbs-big-bang-sphere becomes the umbrella of the two. The second sentence of the row
+    (l.2233–2253) still has no route.
+
+**§ 3. The leaves at a space-like apex [r].**
+- Item (ii) of T-bbs-ds-isotropic-spacelike in the model `𝔢(L)`, `p ∈ dS²`.
+  - In a cone chart the point over `σ` at height `t` is `[cos t · p + sin t · W σ]`.
+  - When `σ ∈ isoL ε`, `W σ = c n + λ p` with `c > 0`. Here `λ` does not depend on the chart,
+    since `Γ_p` fixes `p` and scales `n` positively. So the point is
+    `[(cos t + λ sin t) p + c sin t · n]`.
+  - It lies on the `ε`-leaf of `p` for `0 < t < t*`, where `cos t* + λ sin t* = 0`. At `t*` it
+    is the null point `[n]`. Beyond, it is on the leaf of `−p`.
+  - So the regular de Sitter points developing onto the leaf of `p` are `#(isoL ε)` initial
+    segments of radial segments.
+- Each is a whole leaf. An arc from it stays in one chart on the leaf of `p`, so its directions
+  stay in the finite set `isoL ε`. The arc is connected, so it stays over one `σ`.
+- With the apex adjoined to these leaves, the extended relation is an equivalence relation. Its
+  class at the apex is the apex and those leaves: in degree `2`, two leaves, one future and one
+  past. The relation is a definitional choice (DEC-213). This is
+  **T-bbs-ds-isotropic-apex-leaf**, ready, independent of §§ 1–2.
+- Item (iii), the foliation chart, stays in T-bbs-ds-isotropic-spacelike. Its boost route
+  (N49 § 2) needs the cut-and-glue description of degree-2 `𝔢(L)` read against the cone charts,
+  which is not written.
+- T-bbs-ds-isotropic-total is done (9c3654d2). Nothing of it is left.
+
+### What would settle this entry
+
+- **§ 1, first step:** `HypTriangleDoubleMetric.lean` compiled, with `MetricSpace`,
+  `ProperSpace` and `Causal.GeodesicSpace` instances on `t.HypDouble` inducing its topology of
+  record, at `α = (π/4, π/4, π/4)`. *Refuted* by two points on opposite sheets whose distance is
+  not realised through `∂T`. That would need a shortest path crossing `∂T` more than once that is
+  shorter than its folded two-segment replacement, against the folding inequality.
+- **§ 1, second step:** `t.coneStructure.IsConeMetric` compiled. *Refuted* at a vertex if the
+  distance across the two sides were not the cone distance of angle `2α_i`.
+- **§ 2:** `HypConeHS.lean` compiled, with `hypGnOfLorentz` onto and the toHS of the double
+  having an empty `regDeSitter`. *Refuted* by an element of `G_n` exchanging the sheets. That
+  would contradict `kGroup`'s time clause at `v = n`.
+- **§ 3:** `HSIsotropicApexLeaf.lean` compiled, with the apex class equal to the apex and two
+  leaves on both degree-2 instances. *Refuted* by a leaf of the regular part meeting two
+  radial segments over distinct isotropic points.

@@ -2412,3 +2412,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 74797c39 04951a6f
 - next: plan (T-bbs-big-bang-sphere is planner-owned; the cone metric of the double would give compact Cauchy slices)
+
+## 2026-12-06 · plan (BBS, forty-third)
+- planner: N50. Ready:
+  - T-bbs-hyp-double-dist: the explicit distance of the double, complete, proper and geodesic;
+  - T-bbs-hyp-cone-hs: cone surfaces as singular HS-surfaces at regular points, G_n ≃* SO₀(1,2), the regular half of T-bbs-big-bang-sphere;
+  - T-bbs-ds-isotropic-apex-leaf: item (ii) of T-bbs-ds-isotropic-spacelike.
+- Planned: T-bbs-hyp-double-cone-metric (IsConeMetric for the double, then compact Cauchy slices and GH of M(D(t))) and T-bbs-hyp-cone-hs-apex
+- gates: roadmap ✓ (no Lean)
+- next: wave of the three
