@@ -910,3 +910,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0905](entries/0905-to-prove-a-quotient-compact-when-the-equ.md) | pattern | To prove a quotient compact when the equivariant function F blows up at the boundary of th |
 | [0906](entries/0906-a-region-of-an-hs-quotient-is-the-image.md) | pattern | A region of an HS-quotient is the image of the corresponding piece upstairs (GX.orbitMk_me |
 | [0907](entries/0907-ds-is-parametrised-by-t-leafpt-1-1-cos-s.md) | pattern | dS² is parametrised by (θ, t) ↦ leafPt 1 (1, cos θ, sin θ) t (GX.hsTorusPhi). An ι₁-arc of |
+| [0908](entries/0908-for-a-btz-like-circle-the-developing-map.md) | pattern | For a BTZ-like circle the developing map Delta.d is injective and an open embedding (GX.Ga |
+| [0909](entries/0909-height-tending-to-0-in-bisusp-l-is-conve.md) | pattern | Height tending to 0 in BiSusp L is convergence to the apex |
+| [0910](entries/0910-a-curve-read-in-one-chart-as-g-isocurve.md) | pattern | A curve read in one chart as g * isoCurve eps sigma (phi t) with phi monotone is an IsoFut |
+| [0911](entries/0911-composing-continuousat-arcpt-tendsto-com.md) | pattern | Composing (continuousAt_arcPt ...).tendsto.comp with an expected type spelled as arcPt p w |
+| [0912](entries/0912-the-null-frame-p-isodir-p-isodir-p-at-p.md) | pattern | The null frame (p, isoDir ε p, isoDir (−ε) p) at p ∈ dS² is GX.eq_frame_decomp, with the G |
+| [0913](entries/0913-near-p-ds-the-end-of-the-leaf-of-y-lies.md) | pattern | Near p ∈ dS² the end of the ε-leaf of y lies on the side of B(·, p) opposite to the side o |
+| [0914](entries/0914-a-function-on-l-read-over-a-period-s-s-1.md) | pattern | A function on 𝔢(L) read over a period [s₀, s₀ + 1) is continuous on all of BiSusp L when i |
+| [0915](entries/0915-in-degree-2-a-period-starting-at-a-p-fix.md) | pattern | In degree 2 a period starting at a Γ_p-fixed direction develops bijectively onto ℓ(p) |
+| [0916](entries/0916-a-homeomorphism-onto-an-open-set-at-an-a.md) | pattern | A homeomorphism onto an open set at an apex needs no invariance of domain |
+| [0917](entries/0917-so-1-2-acts-on-by-increasing-maps-in-the.md) | pattern | SO₀(1,2) acts on ∂ℍ²₊ by increasing maps in the angle chart GX.bdAngle (a G̃ lift) |
+| [0918](entries/0918-exact-hf-comp-hin-against-a-goal-continu.md) | pattern | `exact hF.comp hin` against a goal `Continuous fun z => f z.1 ↑z.2` over a subtype can tim |

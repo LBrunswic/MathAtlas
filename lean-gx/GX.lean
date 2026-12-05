@@ -200,6 +200,8 @@ import GX.BBS.HSApexDegreeZero
 import GX.BBS.HSLabelPair
 import GX.BBS.HSBTZGauge
 import GX.BBS.HSTorusModel
+import GX.BBS.HSBTZSpiral
+import GX.BBS.HSIsotropicApexChart
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient
