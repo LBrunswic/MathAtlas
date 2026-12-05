@@ -756,3 +756,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0751](entries/0751-a-regular-point-needs-no-rotation-onto-t.md) | pattern | A regular point needs no rotation onto the pole |
 | [0752](entries/0752-the-record-clauses-of-a-static-slice-cur.md) | pattern | The record clauses of a static slice (curve to staticLe, acausal, edgeless, C¹ space-like  |
 | [0753](entries/0753-model-free-candidates-for-lean-causal.md) | pattern | Model-free candidates for lean-causal |
+| [0754](entries/0754-the-hyperbolic-cone-of-angle-is-gx-hyppl.md) | pattern | The hyperbolic cone of angle α is GX.HypPlaneCone α (GXScaffold/Lorentz/HypPlaneCone.lean) |
+| [0755](entries/0755-the-hyperbolic-law-of-cosines-gx-hyplaw.md) | pattern | The hyperbolic law of cosines GX.hypLaw r s a = arcosh(cosh r cosh s − sinh r sinh s cos a |
+| [0756](entries/0756-the-hyperbolic-geodesic-of-a-cone-sector.md) | pattern | The hyperbolic geodesic of a cone sector is the hyperboloid arc (sinh((1−s)D)u + sinh(sD)v |
+| [0757](entries/0757-hypplanecone-2-is-gx-hypplaneconetwopiis.md) | pattern | HypPlaneCone (2π) ≃ᵢ ℍ is GX.hypPlaneConeTwoPiIso (apex ↦ I), inverse through cay, 2·artan |

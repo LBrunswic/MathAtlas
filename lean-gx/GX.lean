@@ -245,6 +245,7 @@ import GX.Lorentz.ParticleCauchyLocal
 import GX.Lorentz.ParticleMeasures
 import GX.Lorentz.ParticleGeroch
 import GX.Lorentz.CauchyLocalRegular
+import GX.Lorentz.HypPlaneCone
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

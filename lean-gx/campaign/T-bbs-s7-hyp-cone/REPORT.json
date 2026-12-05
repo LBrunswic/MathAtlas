@@ -1,0 +1,48 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-hyp-cone",
+  "files": ["scaffold/GXScaffold/Lorentz/HypPlaneCone.lean", "scaffold/GXScaffold.lean (one import line)"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.hypLaw", "GX.one_le_hypLawArg", "GX.cosh_hypLaw", "GX.hypLaw_eq_of_cosh", "GX.hypLaw_mono",
+    "GX.hypLaw_add_le", "GX.hypDiscPt", "GX.cosh_hypDist_hypDiscPt", "GX.hypLaw_eq_hypDist",
+    "GX.sinh_slerp_identity", "GX.hyp_components",
+    "GX.HypPlaneConePoint", "GX.HypPlaneConePoint.instPseudoMetricSpace", "GX.HypPlaneConePoint.dist_of_pi_le",
+    "GX.HypPlaneCone", "GX.HypPlaneCone.instMetricSpace", "GX.HypPlaneCone.apex", "GX.HypPlaneCone.rad_mk",
+    "GX.HypPlaneCone.cosh_dist_mk", "GX.HypPlaneCone.isCompact_closedBall_apex", "GX.HypPlaneCone.instProperSpace",
+    "GX.HypPlaneCone.exists_geodesic_through_apex", "GX.HypPlaneCone.exists_geodesic_arc",
+    "GX.HypPlaneCone.instGeodesicSpace", "GX.HypPlaneCone.globallyHyperbolic",
+    "GX.HypPlaneConePoint.toDisc", "GX.HypPlaneConePoint.hypDist_toDisc", "GX.HypPlaneCone.toUHPMap",
+    "GX.HypPlaneCone.ofUHP", "GX.hypPlaneConeTwoPiIso", "GX.hypPlaneConeTwoPiIso_apex"
+  ],
+  "status": "closed",
+  "items": {
+    "(i) metric space, d = r1 + r2 across delta >= pi, d(apex, x) = r": "proved (HypPlaneConePoint.instPseudoMetricSpace, HypPlaneCone.instMetricSpace, dist_of_pi_le, rad_mk)",
+    "(ii) Causal.GeodesicSpace": "proved for alpha > 0 (instGeodesicSpace): through the apex, or the hyperboloid arc (sinh((1-s)D)u + sinh(sD)v)/sinh D read in polar coordinates",
+    "(iii) proper, staticCausality globally hyperbolic": "proved for alpha > 0 (instProperSpace, globallyHyperbolic via Causal.staticCausality.globallyHyperbolic)",
+    "(iv) HypPlaneCone (2 pi) isometric to H^2": "proved: hypPlaneConeTwoPiIso : HypPlaneCone (2 pi) ≃ᵢ UpperHalfPlane, apex to I; on the disc, hypDist_toDisc"
+  },
+  "hypotheses": [
+    {"note": "alpha > 0 carried as [Fact (0 < α)] for (ii) and (iii) only (compactness of AddCircle α, the half-period bound); the metric space is defined for every alpha"}
+  ],
+  "instances": [
+    "GX.HypPlaneCone.geodesicSpace_pi and GX.HypPlaneCone.globallyHyperbolic_pi (alpha = pi, Fact (0 < π) := ⟨Real.pi_pos⟩)",
+    "GX.HypPlaneCone.geodesicSpace_three_pi and GX.HypPlaneCone.globallyHyperbolic_three_pi (alpha = 3 pi, Fact (0 < 3 * π) := ⟨by positivity⟩)",
+    "GX.hypPlaneConeTwoPiIso (alpha = 2 pi)"
+  ],
+  "findings": [],
+  "questions": [
+    "The definition of record is the distance formula on polar coordinates (DEC-213: a definitional choice), as for GX.Cone and GX.SphHemiCone; that it is the length metric of dr^2 + sinh^2 r dθ^2 is argued in prose, not formalized. The note's formula is taken literally, with angDist = min(‖θ1 − θ2‖, π)."
+  ],
+  "extra_decls": ["GX.hypLaw_add_le", "GX.hypLaw_eq_hypDist", "GX.cosh_hypDist_hypDiscPt", "GX.sinh_slerp_identity", "GX.hyp_components"],
+  "kb_proposals": [
+    "The hyperbolic cone of angle α is GX.HypPlaneCone α (GXScaffold/Lorentz/HypPlaneCone.lean); GX.HypCone is an unrelated predicate on 𝕄. It is proper and geodesic for α > 0, so (Causal.staticCausality (HypPlaneCone α)).GloballyHyperbolic is GX.HypPlaneCone.globallyHyperbolic.",
+    "The hyperbolic law of cosines GX.hypLaw r s a = arcosh(cosh r cosh s − sinh r sinh s cos a) gets its triangle inequality for free from mathlib's metric on ℍ: the disc points tanh(r/2)·u (GX.hypDiscPt) satisfy cosh hypDist = the law (GX.cosh_hypDist_hypDiscPt), and GX.hypLaw_eq_of_cosh turns any cosh identity with a non-negative side into an equality of distances.",
+    "The hyperbolic geodesic of a cone sector is the hyperboloid arc (sinh((1−s)D)u + sinh(sD)v)/sinh D (GX.sinh_slerp_identity, GX.hyp_components); in polar coordinates the radius is arsinh √(A² + B²) (total, no case split) and cosh of it is the first coordinate, the angle arctan(B/A) as in the spherical template.",
+    "HypPlaneCone (2π) ≃ᵢ ℍ is GX.hypPlaneConeTwoPiIso (apex ↦ I), inverse through cay, 2·artanh |z| and arg z."
+  ],
+  "notes": "0 sorry, standard axioms only; passes lake env lean -DwarningAsError=true, sets no linter option; elaborates after `import GX` (no name clash) and with the whole scaffold root; causal_import_gate ok. Imports only strict GX modules (GX.Lorentz.SphericalCone, GX.Hyperbolic.Plane) and three mathlib special-function modules. The factorised κ-cone (N44 § 3) is not built; the file follows the SphericalCone template, so a later cleanup can factor the three cones. Ready to graduate to GX/Lorentz/HypPlaneCone.lean by git mv."
+}
