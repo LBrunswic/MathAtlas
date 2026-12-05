@@ -1,0 +1,29 @@
+{
+ "target": "T-bbs-apex-degree-zero-holonomy",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: research, N52 § 3; BBS l.850-853, HSApexDegree SCOPE (a), HSRegions SCOPE (a))",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No paper label is marked; the docstring carries no **`label`** mark. Roadmap block, item by item. (1) Holonomy relation: IsApexLink.exists_conj_hol gives Delta1, Delta2, G : lorentz 2, m : Z with G * hol1 = hol2^m * G for any two links at p-bar of one point, with no degree hypothesis and without range D0 = univ or phi(north) = north; it is a direct application of the strict DevData.exists_conj_hol_of_isIso (LinkDeterminesTimelike l.166), which already holds for every Delta, Delta', phi. Lean >= roadmap. (2) eq_one_of_apply_eq_self_of_linearIndependent: A in lorentz 2 fixing two linearly independent vectors is 1; read in full, the proof builds a space-like fixed vector u of the plane, normalises it into dS2 and applies the strict eq_one_of_apply_eq_self_of_deSitter; correct. DevData.hol_ne_one_of_degree_eq_zero: degree 0 and not minkQ p < 0 give Delta.hol != 1 for every Delta, which is the roadmap's statement. (3) smul_eq_or_eq_neg_of_conj and IsApexLink.exists_conj_smul_eq_or_eq_neg: G p1 = p2 or -p2 for the G of (1), assuming only that C1 is of degree 0 at a non-time-like point (the roadmap asked for two degree-0 links: weaker hypotheses, fine). IsApexLink.mem_deSitter_iff: p1 in dS2 iff p2 in dS2, every degree. dsPart corollary: IsApexLink.mem_deSitter_of_mem_dsPart and minkQ_ne_zero_of_mem_dsPart: every link at p-bar of a point of dsPart is at a de Sitter point, so none is at a light-like point, with no degree hypothesis (the roadmap asked for degree 0; more inclusive). The proof splits dsPart = regDeSitter U singPiece deSitter and rules out the regular branch with IsApexLink.mem_sing; correct. Extras: isIsoMoved splits on whether both points are null and uses strict isIsoMoved_of_germIso_null_any or isIsoMoved_of_germIso_of_not_null on the germ from germIso_north (built from the strict exists_isIso_north and eq_north_of_ht); sound. region_eq_all is strict region_eq_of_germIso transported to links; sound. linkType_eq is strict IsIsoMoved.linkType_eq; sound. mem_singPiece_iff_forall and disjoint_singPiece follow correctly from region_eq_all. On 'exactly one': LinkType has btzPast and btzFuture as distinct constructors (deriving DecidableEq), linkType is a function, HasType t <-> linkType = t (hasType_iff), and IsIsoVia uses B in lorentz 2 (no time reversal). So linkType_eq does prove that a point with a .btzFuture link at p-bar has no .btzPast link at p-bar. That is exactly the pointwise statement N52 § 1 says « exactly one » would add (NOTES-3+1.md N52, OQ-176 bullet). Strict-lemma claim checked: sign_minkQ_eq_of_germIso (LinkDeterminesTimelike l.389), mem_deSitter_iff_of_germIso (l.434), region_eq_of_germIso (LinkDeterminesOpposite l.393) and isIsoMoved_of_germIso_null_any (l.365) exist in strict GX and state these invariances for apex germs with no degree hypothesis. The report's claim that they already answered the question is accurate. Paper quote l.850-853 is verbatim."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "lake env lean -DwarningAsError=true on the file: rc 0; no set_option. lake build GXScaffold.BBS.HSApexDegreeZero: Build completed successfully. #print axioms on all 17 declarations named in the REPORT: [propext, Classical.choice, Quot.sound] each (the probe was written under the campaign directory and then deleted). The only occurrence of 'sorry' is the docstring sentence l.66. scripts/causal_import_gate.py: ok (DEC-33); imports are GX.BBS.{LinkDeterminesOpposite, HSRegions, HSBTZSphere, LinkTypeMoved} only. Name clash: the file body elaborated after 'import GX' with -DwarningAsError=true (rc 0), and lake env lean scaffold/GXScaffold.lean gave rc 0. No declaration starts with not_."
+ },
+ "instances": "Genuine. exists_btz_dsPart_isoBasePt comes from the strict exists_btz_hsSphere_isoBasePt. It gives a circle at isoBasePt (de Sitter) of degree 0 with hol != 1 for every Delta', and the apex lies in dsPart. It inhabits every hypothesis of exists_conj_smul_eq_or_eq_neg, with h1 = h2 = Delta.isApexLink_north. exists_conj_hol_identity_germ verifies (G, m) = (1, 1) on the identity germ.",
+ "scope": "git status --short under lean-gx: the only change to a tracked file is lean-gx/scaffold/GXScaffold.lean. Its diff adds three import lines; this target's line is 'import GXScaffold.BBS.HSApexDegreeZero', and the other two belong to the concurrent closers. The untracked files are the dispatched file and the campaign directories. The other modified files in the repository (papers/*/certificate/restatements.toml, RESTATED.md, roadmap/roadmap.toml) were already modified in the session-start snapshot and belong to other loops.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-apex-degree-zero-holonomy/REPORT.json findings[1]",
+   "what": "« IsApexLink.linkType_eq ... answers N52 § 1's « exactly one » (OQ-176 reading) » overstates the scope. linkType_eq proves the pointwise fact that N52 § 1 names: no point has both a .btzFuture and a .btzPast link at p-bar. OQ-176 is an OPEN reading question about the statement of bbsthm:thierry case (4), at least one versus exactly one BTZ-like singularity of each orientation on the surface. It remains the author's to rule. The lemma only removes the obstacle to proving an exact-one variant on the realised instance.",
+   "fix": "Word it as « supplies the pointwise ingredient N52 § 1 identifies for an exact-one variant (OQ-176 stays OPEN) »."
+  }
+ ]
+}
