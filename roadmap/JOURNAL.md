@@ -2268,3 +2268,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling yet (three readings proposed for the Fuchsian spacetime, to be ruled when it is dispatched)
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-gx-chart-diamond-dedup (alone in lean-gx), T-bbs-s6-gh-record-instances by the master; then T-bbs-s7-hyp-cone
+
+## 2026-12-05 16:50 · wave of 1 · T-gx-chart-diamond-dedup (+ T-bbs-s6-gh-record-instances by the master)
+- T-bbs-s6-gh-record-instances (master): the § 6.4 definitions curated with their first κ = −1 instance with a particle (87f1269e)
+- T-gx-chart-diamond-dedup: the general static-chart diamond lemmas in StaticParticleDomain/StaticParticleCauchy, the H_α lemmas their instances (compactness of superlevel sets, so c = π/2 stays); no statement weakened; lake build GX green; audit clean
+- lean-gx: 248 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 87f1269e 4175063c ab95f1df
+- next: T-bbs-s7-hyp-cone (§ 7's route, N44 § 3)
