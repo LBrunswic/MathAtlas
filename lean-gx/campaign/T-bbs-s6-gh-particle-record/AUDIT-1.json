@@ -1,0 +1,32 @@
+{
+  "target": "T-bbs-s6-gh-particle-record",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "(none: research target, N42 § 3 [r])",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No ledger label and no mark. The bold-backticked names in the module docstring are declaration names, as in the strict siblings StaticParticleDomain.lean and CauchyClass.lean, not label marks. exists_staticParticleCauchy states what N42 § 3 asks (and its 'What would settle this entry'): for every time-like L, every angle data, the static chart lineStaticChart with source Susp.ball ε and a ChartIso from every Causality of record, some c₀ > 0 and every 0 < c ≤ c₀, D_c ⊆ e.target; every point of Susp.O lies in M_c, on the slice t = 0 and in B.sing; and for every Causality C' of record, (M_c, B, D) ∈ cauchyExtensionTargets and B.IsCauchySurfaceFor D T. No hypothesis beyond the angle data, which N42 § 2/§ 3 already assume. Clause by clause, diamondDomain_isCauchySurfaceFor builds the conjunction of GX/BBS/CauchySurface.lean l.99-101 in full, IsSpacelikeSurface unfolded to its four clauses (Achronal.lean l.290): (i) C.toPrecausality = B.precausality, from toPrecausality_restrict_toSubtype. (ii) IsClosed: the preimage of {t = 0} under the continuous t ∘ e on the subtype M_c, which is closedness in M_c, the ambient space of B. (iii) IsEdgeless of record (IsEdgelessFor with time-like past and future and causal joining curves, l.269), with U = univ (= M_c, a neighbourhood of every point in the subtype): the past curve δ gives t(e(γ 0)) ≤ 0, the future curve η gives 0 ≤ t(e(γ 1)), and the intermediate value theorem applies to t ∘ e ∘ γ on [0, 1]. Sound, and IsEdgeless of record is the reading IsSpacelikeSurface uses. (iv) IsLocallyAcausal, from global acausality. (v) IsSpacelikeC1 (T ∩ B.singᶜ), see below. (vi) B.IsAcausal T for FutPast's causal curves: for s > 0, staticLe(e γ0, e γs) and staticLe(e γs, e γ1) give 0 ≤ t(e γs) ≤ 0, so staticLe.eq_of_fst_eq forces e γs = e γ0, and e is injective on its source, so the curve is constant and not non-trivial. (vii) to (ix) D.IsAcausal, D.IsAchronal and D.IsCauchySurface, from the strict diamondDomain_causal. Membership in cauchyExtensionTargets is ⟨causalExtensionTargets from diamondDomain_isGHParticle, ⟨T, IsCauchySurfaceFor⟩⟩, which is the definition (CauchyClass.lean l.134). For the vertex, lineStaticHomeo_of_mem_O gives e y = (0, apex), so y ∈ M_c (zero_apex_mem_sphDiamond), t = 0, and y ∈ B.sing by hsing (lineStaticHomeo_snd_eq_apex_iff). The hypotheses: hreg is honest. It asks, at each regular point of e.source, an IsIso Γ onto ũAdS₃ with Γ.angle = t ∘ e on the common source. It is used only for the C¹ clause, disclosed in SCOPE (c), and discharged in § 3 by regChart: exists_mem_regChart_source, isIso_regChart, and regChart_apply, which gives regChart z = AdSCover.mk (t(e z)) (...), so angle_mk closes it by rfl. hsing and hiso are the strict StaticParticleDomain hypotheses, also discharged in § 3. IsSpacelikeC1.of_local is a sound general lemma: from S ∩ O ⊆ S' and S' ∩ O ⊆ S, S and S' agree on O, and the proof shrinks V to V ∩ O and D to D ∩ f⁻¹(Ot), Ot inducing e(e.source ∩ O). The C¹ transport composes the subtype inclusion isIso with Γ (IsIso.trans) and inverts it with IsIso.symm, which is strict for every (G, X); adsSlice 0 is {angle = 0}, so Φ maps T ∩ Φ.source into adsSlice 0 ∩ Φ.symm.source and back. The closer's route for the curve clauses is sound: a reparametrised sub-arc (comp_affine) is a single CurveJoin in ⊤, hence D.le ⊤ through the precausality equality, and isCausalIso_restrict_of_chartIso carries it to staticLe on the diamond. The window hypotheses of staticLe_of_isCurve_kle are genuinely unneeded, and the route change is disclosed in SCOPE (a)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard"
+  },
+  "checks": {
+    "lake_env_lean_warningAsError": "rc 0. Elaboration confirmed genuine: a copy with an appended false `example` fails with rc 1",
+    "lake_build_module": "taskset -c 0-11 lake build GXScaffold.Lorentz.StaticParticleCauchy: Build completed successfully (8884 jobs). Run after a one-shot pgrep showed no lake build running; the earlier check had shown the other closer's ClosureEdgeless build, so I waited",
+    "set_option_or_axiom_in_file": "none (grep for set_option, axiom, admit and native_decide is empty)",
+    "sorry_grep": "1 textual hit, the docstring sentence '**0 `sorry`**' (l.20); 0 sorry terms",
+    "print_axioms": "all 10 REPORT declarations: [propext, Classical.choice, Quot.sound]",
+    "instance_probe": "#check exists_staticParticleCauchy_instance elaborates: L, C with coneAngle = π, M, T and a point x over Susp.O with x ∈ T ∩ B.sing, (M, B, D) ∈ cauchyExtensionTargets, and B.IsCauchySurfaceFor D T for D the restriction of adsParticleCausality. Probe deleted",
+    "name_clash": "the file body elaborates after `import GX` with -DwarningAsError=true (rc 0); `lake env lean scaffold/GXScaffold.lean` gives rc 0 with ClosureEdgeless present; grep of GX/ and scaffold/ finds none of the new names elsewhere",
+    "dec33_gate": "scripts/causal_import_gate.py: ok (DEC-33)",
+    "not_helpers": "none",
+    "scope": "This target touched only scaffold/GXScaffold/Lorentz/StaticParticleCauchy.lean, one import line in scaffold/GXScaffold.lean (the other added line belongs to the ClosureEdgeless closer) and its campaign directory. The other modified paths in git status (papers/*/certificate restatements, roadmap.toml) belong to other loops",
+    "docstring_contract": "checklist table and SCOPE present; I checked their entries against the proofs and they hold"
+  },
+  "findings": []
+}

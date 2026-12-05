@@ -1,0 +1,63 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-gh-particle-record",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/StaticParticleCauchy.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [],
+  "decls": [
+    "GX.SingularChartStructure.IsSpacelikeC1.of_local",
+    "GX.diamondDomain_staticLe_of_isCurve",
+    "GX.isClosed_diamondSlice",
+    "GX.diamondDomain_isAcausal_slice",
+    "GX.diamondDomain_isEdgeless_slice",
+    "GX.diamondDomain_isSpacelikeC1_slice",
+    "GX.diamondDomain_isCauchySurfaceFor",
+    "GX.diamondDomain_cauchyExtensionTargets",
+    "GX.GammaLinkCircle.DevData.PushAngle.exists_staticParticleCauchy",
+    "GX.exists_staticParticleCauchy_instance"
+  ],
+  "status": "closed",
+  "statement": "N42 § 3 [r]: the slice t = 0 of the static diamond M_c about the vertex of e(𝔢(L)) (L time-like, every angle data, every 0 < c ≤ c₀) is a Cauchy surface of record (IsCauchySurfaceFor) of B = (Δ.liftedSusp.kSuspStructure (−1)).restrictOpens M_c for D = (C'.restrict M_c).toSubtype, every Causality C' of record, and (M_c, B, D) ∈ cauchyExtensionTargets; the vertex lies in M_c, on the slice, and in B.sing. Proved in full, no added hypothesis.",
+  "instances": [
+    "GX.exists_staticParticleCauchy_instance: the elliptic circle of cone angle π (exists_elliptic_pi); M = diamondDomain (lineStaticChart h hT) c₀, T = diamondSlice, D the restriction of adsParticleCausality; (M, B, D) ∈ cauchyExtensionTargets, B.IsCauchySurfaceFor D T, the vertex singLine L 0 ∈ Susp.O is a point of M in T ∩ B.sing.",
+    "The new hypothesis hreg of the general § 2 theorems (every regular point of e.source in the source of an IsIso Γ onto ũAdS₃ with (Γ z).angle = (e z).1) is instantiated inside exists_staticParticleCauchy at e = A.lineStaticChart h hT, Γ = A.regChart h hT φ₀ δ hδα hδ2 (exists_mem_regChart_source, isIso_regChart, regChart_apply, AdSCover.angle_mk)."
+  ],
+  "hypotheses": [
+    {
+      "paper": "N42 § 3: the static chart of exists_lineStaticChartIso",
+      "here": "same chart (lineStaticChart from exists_lineStatic_radius'); the § 2 theorems are generalised to any chart e with ChartIso from every Causality of record, the singular set read as ℝ × {apex} (for B.sing ≠ ∅ only) and hreg (for the C¹ clause only)",
+      "note": "DEC-213/214 generalisation"
+    },
+    {
+      "paper": "window hypotheses hcos, |Δt| < π/2 of staticLe_of_isCurve_kle",
+      "here": "not needed",
+      "note": "curve clauses read through the Causality of record and the restricted ChartIso"
+    }
+  ],
+  "findings": [
+    "N42 § 3's one « step with a choice » (an IsIso.symm at κ, or the C¹ clause re-proved pointwise) has no choice left: GX.SingularChartStructure.IsIso.symm is already strict for every (G, X) (GX/BBS/FutPastLine.lean l.805), with IsIso.trans (GX/BBS/SingularLines.lean l.1195); the roadmap evidence cites only the HS form (HSApexDegree l.96).",
+    "The curve clauses (A.IsAcausal T and edgelessness) need neither staticLe_of_isCurve_kle nor its window hypotheses: a sub-arc of a causal curve of record is one CurveJoin, hence ≤ in the Causality of record of B, which the ChartIso restricted to M_c (isCausalIso_restrict_of_chartIso) carries to staticLe in D_c. Edgelessness holds with the neighbourhood U = M_c at every point.",
+    "The vertex ∈ M_c, stated in prose only in GX/Lorentz/StaticParticleDomain.lean (SCOPE), is now a Lean clause of exists_staticParticleCauchy: every point of Susp.O lies in M_c, on the slice t = 0, and in B.sing."
+  ],
+  "questions": [
+    "Reading of « edgeless » used: IsEdgeless of record (GX/BBS/Achronal.lean l.269, time-like past/future, causal joining curves); the variant IsEdgelessCausal (causal past/future) would follow by the same argument (not compiled, not stated), since IsSpacelikeSurface asks IsEdgeless."
+  ],
+  "extra_decls": [
+    "GX.SingularChartStructure.IsSpacelikeC1.of_local"
+  ],
+  "kb_proposals": [
+    "IsSpacelikeC1 is local: GX.SingularChartStructure.IsSpacelikeC1.of_local shrinks the parametrisation domain D to D ∩ f⁻¹(Ot), Ot an open of KAmb inducing e(e.source ∩ O); use it to move the C¹ clause through a partial isomorphism whose source covers only part of the surface.",
+    "To transport the C¹ space-like clause from ũAdS₃ to a restricted structure B = A.restrictOpens W, compose isIso_restrictOpens_incl with the chart isomorphism (IsIso.trans) and invert (IsIso.symm, strict for every (G, X)); then IsIso.isSpacelikeC1_image applies to adsSlice c ∩ source.",
+    "Curve clauses of record on a domain with a static ChartIso need no window: a sub-arc is one CurveJoin, hence ≤ for the Causality of record, and the ChartIso restricted to the domain (isCausalIso_restrict_of_chartIso) gives staticLe; staticLe.eq_of_fst_eq then kills curves from a slice to itself."
+  ],
+  "notes": "Imports strict GX modules only (StaticParticleDomain, LineStaticDevRel, CauchyClass, AdSSlice, CauchyEmbedding); passes lake env lean -DwarningAsError=true, lake build GXScaffold.Lorentz.StaticParticleCauchy, elaborates after import GX and in the whole scaffold root; scripts/causal_import_gate.py ok. No linter option set. Ready to graduate to GX/Lorentz/StaticParticleCauchy.lean (DEC-33). Unblocks: instance for T-bbs-s6-cauchy-sc-assembly and T-bbs-s6-cbg-causal-inputs."
+}
