@@ -1,0 +1,131 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-pospos-link",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSPosposLink.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "tex_lines": [
+        2160,
+        2171
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.PosposLink.link_shape",
+        "GX.PosposLink.hasType_true_iff",
+        "GX.PosposLink.hasType_true_iff_mul",
+        "GX.PosposLink.exists_nullBoost_flag",
+        "GX.PosposLink.hasType_iff_vol3",
+        "GX.PosposLink.cut_open_chart",
+        "GX.PosposLink.cone_cutChart",
+        "GX.PosposLink.cutChart_mem_maxAtlas",
+        "GX.PosposLink.suspSeg_cutDir",
+        "GX.PosposLink.gammaPar_eq_nullBoost",
+        "GX.PosposLink.pospos_link",
+        "GX.PosposLink.five_link_instance"
+      ],
+      "hypotheses": [
+        {
+          "paper": "x a photon (light-like), HS.region x = bdPiece b",
+          "here": "carried",
+          "note": "hx, hb"
+        },
+        {
+          "paper": "gamma in Gamma_x, gamma != 1",
+          "here": "carried",
+          "note": "for the flag gamma = nullBoost s, s != 0, which is every gamma != 1 (exists_nullBoost_flag)"
+        },
+        {
+          "paper": "sigma_0 tangent and fixed by gamma",
+          "here": "weakened",
+          "note": "sigma_0 tangent only; every gamma in Gamma_x fixes the tangent directions (smul_eq_of_null)"
+        },
+        {
+          "paper": "L = R/<delta^2 g>",
+          "here": "weakened",
+          "note": "any circle with a lifted developing pair of lifted holonomy delta^2 g; the quotient exists (exists_link)"
+        },
+        {
+          "paper": "theta oriented",
+          "here": "carried",
+          "note": "needed for the types; the fixed-lift and chart statements hold for every theta"
+        },
+        {
+          "paper": "every developing data Delta",
+          "here": "carried",
+          "note": "the cone chart statement is for every Delta"
+        },
+        {
+          "paper": "l.2167 glue back by a parabolic isometry fixing x and y",
+          "here": "carried",
+          "note": "parab l fixes the vectors +-u0 (parab_fix), so it lies in Gamma_x; gammaPar l = nullBoost (2 l)"
+        },
+        {
+          "paper": "positive way / negative way (l.2167-2168)",
+          "here": "weakened",
+          "note": "not read: both signs of lambda stated with the explicit flag"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "Notation in these findings: LL(b, c) is the Lean type .lightlike b c 2 (b: future or past boundary; c: + for the flag forall y, y <= g y, which is library-positive, - for the reverse).",
+        "Flag criterion, both signs (N57 section 3 (2)): with gamma = nullBoost s, s != 0, theta oriented, the link R/<delta^2 g> at a light-like x has type LL(b, +) iff s * x0 > 0 (x0 = +-1 the time coordinate); on the future boundary (b = future) iff s > 0, on the past boundary (b = past) iff s < 0, so the flag depends on b (hasType_true_iff). The underlying criterion is the sign of vol3 x T (gamma T) with T the time unit; vol3 x T (nullBoost s T) = s x0 (vol3_nullBoost).",
+        "At the pospos photon x = -u0 (past boundary), P_lambda = nullBoost (2 lambda) in Gamma_x (gammaPar_eq_nullBoost); the link has type LL(past, +) iff lambda < 0 and LL(past, -) iff lambda > 0; at the antipodal apex y = u0 the type is LL(future, c) with the same flag c (pospos_link). In the library's convention LL(b, +) is library-positive, i.e. negative in the convention of record (DEC-232, kb 0303); no dictionary to the printed positive/negative way is made.",
+        "l.2167 (bbsrem:pospos) says that x and y become positive tachyons; the paper calls tachyons the space-like singularities of degree 2 (l.537, l.1370), whereas the link at the photon x is light-like of degree 2 and never of a space-like type (hasType_spacelike_absurd). This is imprecise terminology, not a refutation: the reading taken is that tachyons at l.2167 means the light-like singularities of degree 2 (l.1407 introduces them as similar to tachyons).",
+        "The cut-open chart (N57 section 3 (3)) holds for any (Gamma_p, l(p))-circle and any s0 with f(D s0) = D s0 + 2, not only at light-like points (cone_cutChart): its cone chart has source BiSusp L minus the closed meridian over E s0 and target HS^2 minus the closed half great circle e(sigma_0). At x = -u0 that half great circle is the closed leaf: e(cutDir u) = closure (leafOver 1 u) for every u in the future boundary (suspSeg_cutDir). N57's refutation clause (target not the complement of closure l) does not occur."
+      ],
+      "questions": [
+        "Which flag is the printed positive way / negative way (l.2167-2168) is left to the author; both are stated (lambda < 0 gives LL(_, +), lambda > 0 gives LL(_, -) at x and y, in HSPosposGlue's frame and with the link's lifted holonomy taken as delta^2 g for the lift of P_lambda itself). Whether the glued link carries the lift of P_lambda or of its inverse depends on the side of the cut glued by P_lambda (N57 section 4) and is not decided here; it flips the flag.",
+        "Reading taken for tachyons at l.2167: light-like singularities of degree 2 (see findings)."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.PosposLink.five_link_instance: lambda = 5 gives a link at x = -baseU of type LL(past, -) with antipode LL(future, -); lambda = -5 gives LL(past, +) with antipode LL(future, +) (opposite flags); for lambda = 5, a developing data Delta and the cut-open chart c, the point yOne = [(1, 0, 1)] (rp1ToBdPlus (RP1.proj (1/4))) is not in closure (leaf baseU) (yOne_notMem), lies in the target of Delta.cone c, and its preimage BiSusp.mk (c.symm (dirOf x yOne)) (projIcc ... arcAngle ...) is in the source, off the meridian over E s0, and maps back to yOne.",
+    "New hypotheses of the chart lemmas, f (D s0) = D s0 + 2: realised at every light-like x by GX.PosposLink.exists_cut (s0 with linkCover (D s0) a tangent direction, f = delta^2 g), hence on the instance above.",
+    "hasType_iff_vol3's hypothesis vol3 x T (gamma T) != 0: realised by gammaPar l, l != 0 (vol3_parab: the value is -2 l), e.g. l = 5."
+  ],
+  "extra_decls": [
+    "GX.PosposLink.flag_of_vol3",
+    "GX.PosposLink.fixed_of_tangent",
+    "GX.PosposLink.isParabolic_of_ne_one",
+    "GX.PosposLink.vol3_nullBoost",
+    "GX.PosposLink.hasType_antipode_iff",
+    "GX.PosposLink.hasType_spacelike_absurd",
+    "GX.PosposLink.exists_link",
+    "GX.PosposLink.exists_cut",
+    "GX.PosposLink.cutChart",
+    "GX.PosposLink.meridian",
+    "GX.PosposLink.image_regSet_compl",
+    "GX.PosposLink.cutDir",
+    "GX.PosposLink.cutDir_mem_tangentDirs",
+    "GX.PosposLink.closure_leaf_eq_image",
+    "GX.PosposLink.parab_apply",
+    "GX.PosposLink.parab_fix",
+    "GX.PosposLink.gammaPar",
+    "GX.PosposLink.vol3_parab",
+    "GX.PosposLink.exists_pospos_link",
+    "GX.PosposLink.fixed_of_linkCover_eq'"
+  ],
+  "kb_proposals": [
+    "The flag of a light-like link of degree 2 is the sign of vol3 x T (gamma T) with T the time unit: GX.PosposLink.hasType_iff_vol3; for nullBoost s it is s * x0 (GX.PosposLink.vol3_nullBoost), so on the future boundary LL(future, +) iff s > 0 and on the past boundary iff s < 0 (GX.PosposLink.hasType_true_iff).",
+    "A chart of the maximal atlas of a (Gamma_p, l(p))-circle cut open at E s0 is GX.PosposLink.cutChart: the open embeddings s -> E s and s -> linkCover (D s) on Ioo s0 (s0 + 1), composed through IsOpenEmbedding.toOpenPartialHomeomorph; it needs only f (D s0) = D s0 + 2, and its cone chart has source the complement of GX.PosposLink.meridian (E s0) and target the complement of suspSeg p sigma0 (GX.PosposLink.cone_cutChart).",
+    "PosposGlue.parab l fixes the vector of -baseU and equals nullBoost (2 l) there (GX.PosposLink.gammaPar_eq_nullBoost); inside namespace GX a bare parab resolves to a different declaration, write PosposGlue.parab.",
+    "The closed leaf over u in the future boundary is the cone segment at -u in the direction of leafNormal 1 u: suspSeg (-u) (cutDir u) = closure (leafOver 1 u) (GX.PosposLink.suspSeg_cutDir), through arcPt (-u) m tau = leafCurve u (-cos tau)."
+  ],
+  "notes": "Sorry-free, standard axioms only; passes lake env lean -DwarningAsError=true, builds with lake build GXScaffold.BBS.HSPosposLink, elaborates after import GX and within the scaffold root, causal_import_gate ok (imports GX.BBS.HSPosposGlue, GX.BBS.BiSuspQuotient, GX.BBS.HSLinkRemarks only). Ready to graduate to GX/BBS/HSPosposLink.lean. The file defines a local instance GX.PosposLink.nonempty_period (Nonempty (Ioo s0 (s0 + 1))) needed by IsOpenEmbedding.toOpenPartialHomeomorph. One import line was added to scaffold/GXScaffold.lean after the PosposThreshold line.",
+  "master_notes": [
+    "Integration (audit AUDIT-1 minor): nonempty_period made a local instance before graduation (it was global, Prop-valued). P versus P⁻¹ only replaces λ by −λ (slUpper_inv), so both readings are covered."
+  ]
+}

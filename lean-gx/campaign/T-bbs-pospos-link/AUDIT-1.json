@@ -1,0 +1,39 @@
+{
+  "target": "T-bbs-pospos-link",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Row partial, label unmarked (no **`bbs...`** mark in the docstring), which is right: the remark claims the surgered surface and its causality, and this file proves only piece (c1). Each roadmap item checked against the Lean. (1) link_shape: with x light-like, region bdPiece b, A in GammaP x (the vector stabiliser), A != 1, theta oriented, g the lift with a fixed point and (E, D) of lifted holonomy delta^2 g, it proves g parabolic, g fixes every lift of every tangent direction (stronger than the roadmap's sigma_0 fixed by gamma), and the type is .lightlike b true 2 or .lightlike b false 2 but not both. hasType_spacelike_absurd rules out every .spacelike c k under hb alone. The types are the HSClassification PairType/HasType of record, and the HasType witnesses are built from the hypotheses, not from a vacuous structure. (2) The flag for both signs: hasType_true_iff (on the future boundary, LL(true,true) iff s > 0; on the past boundary, iff s < 0; the dependence on b is stated), hasType_true_iff_mul (iff 0 < s x0), exists_nullBoost_flag (every A != 1 is a nullBoost s with s != 0), and hasType_iff_vol3 (both directions, for both flags). (3) cut_open_chart / cone_cutChart: a chart in C.maxAtlas with source {E s0}^c and target {sigma0}^c, and for every Delta the cone chart lies in Delta.suspAtlas, with source the complement of the closed meridian and target the complement of suspSeg x sigma0. The generalisation to any circle with f (D s0) = D s0 + 2 is disclosed, and exists_cut realises that hypothesis. (4) pospos_link: x = -baseU, gamma = gammaPar l (PosposGlue.parab l fixes the vector of x: parab_fix), l != 0. It gives both flags at x and the same flag at the antipodal apex C.antipode (LinkType.antipode sends lightlike b s k to lightlike (!b) s k, so the apex sits at y = u0 on the future boundary). The cone-chart target is (closure (leaf baseU))^c through suspSeg_cutDir, proved for every u, so y is the far end of the closed leaf. Instance: five_link_instance, l = 5 and l = -5 with opposite flags at x and at y, built from exists_link and nonempty_devData (a genuine construction, not an assumed one), plus yOne with its preimage off the meridian. On the terminology finding (l.2167 'positive tachyons' against tachyons = space-like of degree 2, l.537/l.1370): the finding is accurate, since hasType_spacelike_absurd proves that the link at x is never space-like. It is worded neutrally as imprecise terminology, and the reading taken is anchored at l.1407. The REPORT findings and questions contain none of the words false, FALSE, wrong or incorrect, so nothing trips restate.py's strong signal. On the P versus P^-1 side: leaving it to T-bbs-pospos-complete is right and it is disclosed (SCOPE (a), questions). It also loses nothing: parab l = spinLorentz (slUpper (-2l)) and slUpper_inv (PSL2NormalForms.lean:378) give P_l^-1 = P_{-l}, and pospos_link covers both signs of l, so the deferred choice only relabels l to -l."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "details": "lake env lean -DwarningAsError=true on the file: exit 0, no output. lake build GXScaffold.BBS.HSPosposLink: success (8830 jobs). The single 'sorry' token in the file is the docstring text '0 `sorry`'. #print axioms on all 33 declarations named in the REPORT (decls, extra_decls, yOne_notMem): each gives [propext, Classical.choice, Quot.sound]. No set_option. Imports are GX.BBS.HSPosposGlue, GX.BBS.BiSuspQuotient and GX.BBS.HSLinkRemarks only, with no Causal.* import, and scripts/causal_import_gate.py reports ok (DEC-33). Name clash: the file body elaborates after 'import GX' with warningAsError (exit 0), and lake env lean scaffold/GXScaffold.lean elaborates the whole scaffold root (exit 0). Neither GX/ nor scaffold/ has another namespace PosposLink or another nonempty_period. No declaration is named not_... Scope: git status in lean-gx shows only the new file, the campaign directory, GXScaffold.lean (two adjacent import lines, this target's HSPosposLink and the parallel closer's PosposThreshold) and the parallel target's files. The other modified paths (papers/*/certificate, roadmap/roadmap.toml) were already modified at session start and belong to other loops. Probes were written under the campaign directory and deleted."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLink.lean:148",
+      "what": "`instance nonempty_period (s₀ : ℝ) : Nonempty (Ioo s₀ (s₀ + 1))` is a global instance, not a local one as REPORT.notes says. It leaks to every importer: a probe that imports only GXScaffold.BBS.HSPosposLink synthesises `Nonempty (Ioo a (a + 1))` for any real a by inferInstance, and the same probe on the file's three imports fails. The instance is Prop-valued, so it cannot cause a diamond or a soundness problem. Still, after graduation it becomes a global instance of GX that nothing outside this file needs, and the REPORT misdescribes it.",
+      "fix": "Declare it `local instance` (or `attribute [local instance]`, or pass it with haveI inside cutChart) before graduation, and correct REPORT.notes."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-pospos-link/REPORT.json findings[3], findings[4]",
+      "what": "The findings contain 'not a refutation' and 'N57's refutation clause', which match restate.py's weak signal (WEAK_TEXT, \\brefut). This is harmless under the default seed, which uses strong signals only, but `restate.py seed --all` would list bbsrem:pospos as a candidate.",
+      "fix": "Optionally reword, for example 'imprecise terminology; the statement stands under the reading taken' and 'the case N57 left open (target not the complement of closure l) does not occur'."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-pospos-link/REPORT.json questions[0]",
+      "what": "The P versus P^-1 question is disclosed, but the REPORT does not say that the answer does not matter for the flag statement: P_l^-1 = P_{-l} (slUpper_inv), and both signs of l are proved.",
+      "fix": "Add one sentence to the question or to SCOPE (a): the side of the cut only replaces l by -l in pospos_link."
+    }
+  ]
+}

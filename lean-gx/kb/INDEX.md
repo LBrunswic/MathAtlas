@@ -958,3 +958,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0953](entries/0953-on-ds-the-torus-coordinates-read-off-the.md) | pattern | On dS² ∪ ∂ℍ²± the torus coordinates read off the ℝP¹ label |
 | [0954](entries/0954-a-map-w-hstorus-given-piecewise-by-group.md) | pattern | A map W → HSTorus ζ given piecewise by group elements on open pieces is best handled throu |
 | [0955](entries/0955-for-the-hausdorff-clause-of-t2space-glue.md) | pattern | For the Hausdorff clause of t2Space_glue_iff when the second piece lives in HS 2 and the f |
+| [0956](entries/0956-to-show-that-every-orbit-of-an-element-o.md) | pattern | To show that every orbit of an element of SL(2,R) outside an arc of RP1 enters the arc, us |
+| [0957](entries/0957-the-affine-point-pt-z-of-gx-pospos-lifts.md) | pattern | The affine point pt z of GX.Pospos lifts to the universal cover RP1.proj at GX.Pospos.ptLi |
+| [0958](entries/0958-the-flag-of-a-light-like-link-of-degree.md) | pattern | The flag of a light-like link of degree 2 is the sign of vol3 x T (gamma T) with T the tim |
+| [0959](entries/0959-a-chart-of-the-maximal-atlas-of-a-gamma.md) | pattern | A chart of the maximal atlas of a (Gamma_p, l(p))-circle cut open at E s0 is GX.PosposLink |
+| [0960](entries/0960-posposglue-parab-l-fixes-the-vector-of-b.md) | pattern | PosposGlue.parab l fixes the vector of -baseU and equals nullBoost (2 l) there (GX.PosposL |
+| [0961](entries/0961-the-closed-leaf-over-u-in-the-future-bou.md) | pattern | The closed leaf over u in the future boundary is the cone segment at -u in the direction o |
