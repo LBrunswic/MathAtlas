@@ -267,6 +267,8 @@ import GX.Lorentz.HypTriangle
 import GX.Lorentz.HypTriangleDouble
 import GX.Lorentz.HypTriangleDoubleMetric
 import GX.Lorentz.HypConeHS
+import GX.Lorentz.HypConeHSApex
+import GX.Lorentz.HypTriangleDoubleCone
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

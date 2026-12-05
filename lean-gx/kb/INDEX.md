@@ -839,3 +839,15 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0834](entries/0834-on-bisusp-l-the-base-point-of-a-regular.md) | pattern | On BiSusp L, the base point of a regular point is constant along an arc of one cone chart  |
 | [0835](entries/0835-the-segment-cos-t-p-sin-t-b-n-a-p-lies-o.md) | pattern | The segment [cos t p + sin t (b n + a p)] lies on the eps-leaf of p exactly for cos t + a  |
 | [0836](entries/0836-gx-gammalinkcircle-apexnorth-is-bisusp-n.md) | pattern | GX.GammaLinkCircle.apexNorth is BiSusp.north without a Nonempty instance argument (it uses |
+| [0837](entries/0837-the-cone-metric-of-record-of-the-double.md) | pattern | The cone metric of record of the double of a hyperbolic triangle is GX.HypTriangle.isConeM |
+| [0838](entries/0838-the-cross-distance-of-the-double-is-boun.md) | pattern | The cross distance of the double is bounded below by an unfolding, GX.HypTriangle.exists_h |
+| [0839](entries/0839-at-a-vertex-v-i-with-i-2-the-reflection.md) | pattern | At a vertex v_i with α_i > π/2 the reflection σ_{i+2} f y' can leave the half-plane of e_{ |
+| [0840](entries/0840-to-get-a-neighbourhood-v-of-x-with-a-pai.md) | pattern | To get a neighbourhood V of x with a pair condition on V × V, prove it eventually at (x, x |
+| [0841](entries/0841-the-distance-of-hypplanecone-in-polar-co.md) | pattern | The distance of HypPlaneCone β in polar coordinates, the apex included, is GX.HypTriangle |
+| [0842](entries/0842-the-polar-formulas-of-the-cone-charts-of.md) | pattern | The polar formulas of the cone charts of the double for every radius, the apex included, a |
+| [0843](entries/0843-a-cone-point-of-angle-theta-is-the-apex.md) | pattern | A cone point of angle theta is the apex of e(L) for the explicit circle GX.coneApexCircle  |
+| [0844](entries/0844-an-hs-isomorphism-needs-only-one-pair-of.md) | pattern | An HS-isomorphism needs only one pair of charts per regular point |
+| [0845](entries/0845-istopologicalsurface-follows-from-t2spac.md) | pattern | IsTopologicalSurface follows from T2Space and, at each point, an open partial homeomorphis |
+| [0846](entries/0846-a-singular-hs-structure-with-empty-regde.md) | pattern | A singular HS-structure with empty regDeSitter has no CCC (GX.SingularHSStructure.not_hasC |
+| [0847](entries/0847-mathlib-at-this-pin-has-no-continuity-or.md) | pattern | Mathlib at this pin has no continuity or monotonicity lemma for Real.tanh; GX.continuous_t |
+| [0848](entries/0848-the-cone-angle-of-an-explicit-circle-at.md) | pattern | The cone angle of an explicit circle at the pole is computed with the oriented GX.coneApex |

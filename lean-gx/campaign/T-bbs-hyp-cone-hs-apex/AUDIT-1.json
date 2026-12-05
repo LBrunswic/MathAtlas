@@ -1,0 +1,40 @@
+{
+ "target": "T-bbs-hyp-cone-hs-apex",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsdef:singular_hs_surface_oriented_surface",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, REPORT status partial, as appropriate for a research use of a definition whose 'oriented surface' reading waits on OQ-104. isSingularHSSurface_toHS proves the strict GX.IsSingularHSSurface for EVERY UnorientedHypConeStructure on a T2 space, which is weaker than the block's 'on a topological surface' hypothesis, so Lean >= block. T2 is needed: GX.IsTopologicalSurface has the field t2Space, and UnorientedHypConeStructure/SingularChartStructure has no separation field. For example, a hyperbolic plane with a doubled point carries such a structure and is not Hausdorff. This necessity is argued in SCOPE (b), not proved in Lean, and that is acceptable. The link choice is legitimate under DEC-213. IsSingularHSSurface (HSSuspension l.1459) is existential in (L, C, Delta), so the explicit circle R/thetaZ at the pole is a valid witness. It is moreover a genuine elliptic (Gamma_p, l(p))-circle: the charts are angle sectors of half-width min(theta/4, pi/2), and the chart changes are rotations about the pole by multiples of theta, which lie in Gamma_p (coneApexChart_compat). Its point is future time-like (coneApexCircle_pt_mem), and coneAngle_coneApexCircle proves its cone angle is theta through the library's GammaLinkCircle.coneAngle_eq with a lifted pair of holonomy GTilde.rot (2 theta). So it is one of the circles exists_elliptic_coneAngle asserts exist. That it is isomorphic to the tent-averaged circle is not needed and is disclosed in SCOPE (a). isIso_coneApexSuspPH is a genuine IsIso. It matches the singular sets (apex <-> ht = 0, and ht = pi is excluded because ht < pi/4), and it reads as the identity element of SO0(1,2) in a sector chart and the cone chart over the same angle (snToHS_hypPlaneEmb_eq_arcPt: tan t = tanh r). hypConeStructure theta is the selfConeStructure of the block: the pi instance typechecks it definitionally."
+  },
+  {
+   "label": "bbsrem:easy_construct_singular_hyperbolic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial: only the first sentence (l.2232) is addressed, and the REPORT says so. HypTriangle.isSingularHSSurface_double holds for every HypTriangle and proves the following: IsSingularHSSurface, HypDouble homeomorphic to Sph2, compact, singular set equal to the range of the vertices, each vertex v_i sent to the apex p-bar of e(R/2alpha_i Z) of cone angle 2alpha_i at a future time-like pole, regDeSitter empty, and every chart value in H2+. These are the block's (3) and case (3) of bbsthm:thierry, read pointwise. The l.2188 reading of 'only one hyperbolic region' (every chart value in H2+, with the connectedness of S2 minus three points not proved) is fair and disclosed in SCOPE (c). The l.2232 reading is also fair: the remark only needs an example of a singular hyperbolic sphere, so the double read as a Big Bang suffices. 'Big Crunch' is covered only by time reversal. isSingularHSSurface_hypPlaneLowerStructure is a plane with no cone point, not a sphere. It is called the 'Big Crunch side' only, which the block's own '(the Big Crunch through hypPlaneLowerStructure or the antipode)' allows, and SCOPE (d) discloses it. bbsthm:thierry is not curated. The block lists isCausal_toHS and isPositive_toHS as optional, and both are correct and non-vacuous. IsCausal is the predicate of record of bbsdef:Hcausal (GX.SingularHSStructure.IsCausal, in its ledger row). The no-CCC half follows from regDeSitter = empty, because a future causal curve reads in DSLe, which asks for de Sitter points. The no-degree->=4 half compares every apex link with the time-like coneApexCircle through IsApexLink.degree_eq. isPositive_toHS assumes cone angles < 2pi over every cone chart. isCausal_isPositive_double discharges that for every triangle (2alpha_i < 2pi), so the hypothesis is satisfiable. Positivity, however, is stated with the library's SingularHSStructure.IsPositive, not with the predicate of record (see the minor finding)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/HypConeHSApex.lean` exits 0. `lake build GXScaffold.Lorentz.HypConeHSApex` reports 'Build completed successfully'. The only 'sorry' in the file is the docstring text '0 `sorry`'. There is no set_option and no axiom. #print axioms on the 29 declarations the REPORT names (decls, extra_decls, instances) gives [propext, Classical.choice, Quot.sound] for each. scripts/causal_import_gate.py reports ok (DEC-33). A probe importing GX together with every import line of scaffold/GXScaffold.lean, HypTriangleDoubleCone included, elaborates with no clash. Both probes were written under the campaign directory and deleted."
+ },
+ "scope": "git status --short shows that the closer touched only scaffold/GXScaffold/Lorentz/HypConeHSApex.lean, one import line in scaffold/GXScaffold.lean and the campaign directory. The second import line (HypTriangleDoubleCone), the roadmap status lines and the restatement registers belong to the concurrent closer and loops.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/HypConeHSApex.lean:1099",
+   "what": "A helper is named not_...: GX.SingularHSStructure.not_hasCCC_of_regDeSitter_eq_empty. It proves a positive implication (empty regDeSitter gives no CCC) and refutes nothing. The dispatch says 'a helper lemma must not start with not_', because tools/restate.py (NEG_PART '^not_') would seed a strong restatement candidate if the declaration were ever listed in a ledger row. HSCausal's own not_hasCCC_of_* names are a precedent, but this file was bound by the dispatch.",
+   "fix": "Before graduation, rename it to e.g. GX.SingularHSStructure.noCCC_of_regDeSitter_eq_empty (grep GX/ and scaffold/ first) and update its one use in isCausal_toHS (l.1142) and the REPORT's extra_decls. Do not curate it under any label meanwhile."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/HypConeHSApex.lean:75, 1153-1176",
+   "what": "Positivity is proved with the library's GX.SingularHSStructure.IsPositive. Under DEC-250 (b) (and DEC-232), the positivity of record for bbsdef:hs_surface_interaction_singular_line, and so the 'positive' of bbsthm:thierry, is GX.SingularHSStructure.IsPositiveGlue. The checklist row 'the hypotheses of bbsthm:thierry (causal, positive) ✓' and the docstring of isPositive_toHS do not say this. The mathematics is unaffected: the witness link coneApexCircle is time-like, where GammaLinkCircle.isPositiveGlue_iff_isPositive_of_timelike makes the two conventions agree, so the record statement follows in one step.",
+   "fix": "Add isPositiveGlue_toHS (and IsPositiveGlue in isCausal_isPositive_double) via isPositiveGlue_iff_isPositive_of_timelike. Alternatively, state in the checklist and the docstring that 'positive' is read through DEC-250 (b)'s bridge."
+  }
+ ]
+}
