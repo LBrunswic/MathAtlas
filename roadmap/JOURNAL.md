@@ -2421,3 +2421,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - Planned: T-bbs-hyp-double-cone-metric (IsConeMetric for the double, then compact Cauchy slices and GH of M(D(t))) and T-bbs-hyp-cone-hs-apex
 - gates: roadmap ✓ (no Lean)
 - next: wave of the three
+
+## 2026-12-06 · wave of 3 · T-bbs-hyp-double-dist, T-bbs-hyp-cone-hs, T-bbs-ds-isotropic-apex-leaf
+- T-bbs-hyp-double-dist: closed. The double carries a complete, proper, geodesic distance with its topology of record. Audit clean
+- T-bbs-hyp-cone-hs: closed. G_n ≃* SO₀(1,2); cone structures become singular HS-structures; the double is a Big Bang at regular points (no de Sitter region; ℍ²₊ in every chart). bbsrem:easy_construct_singular_hyperbolic stays partial. Audit minor (kb 0830)
+- T-bbs-ds-isotropic-apex-leaf: closed. The apex class is the apex plus 2k leaves; the planner's c > 0 slip is fixed by c ≠ 0. Audit minor
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 754ef44e c67437aa 7c3ca31a 8248b909
+- next: T-bbs-hyp-double-cone-metric and T-bbs-hyp-cone-hs-apex (their dependencies are done)
