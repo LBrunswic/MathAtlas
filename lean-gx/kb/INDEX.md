@@ -827,3 +827,15 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0822](entries/0822-the-double-of-a-hyperbolic-triangle-is-g.md) | pattern | The double of a hyperbolic triangle is GX.HypTriangle.coneStructure t  |
 | [0823](entries/0823-polar-coordinates-of-about-e-t-are-gx-hy.md) | pattern | Polar coordinates of ℍ² about e_t are GX.HypTriangle.ex v, hypPlaneEmb ∘ polarHomeo⁻¹ of H |
 | [0824](entries/0824-a-sector-chart-of-hypplanecone-is-snemb.md) | pattern | A sector chart of HypPlaneCone α is snEmb (ex (rad x · e^{iψ x})) with ψ the angRep lift ( |
+| [0825](entries/0825-the-distance-of-the-double-of-a-hyperbol.md) | pattern | The distance of the double of a hyperbolic triangle is GX.HypTriangle.doubleDist (scaffold |
+| [0826](entries/0826-to-show-a-metric-induces-a-given-compact.md) | pattern | To show a metric induces a given compact topology, prove the distance continuous on X x X  |
+| [0827](entries/0827-two-geodesics-through-a-point-m-with-d-x.md) | pattern | Two geodesics through a point m with d(x,m) + d(m,y) = d(x,y) concatenate into a Causal.Ge |
+| [0828](entries/0828-the-hyperbolic-arc-sinh-1-s-d-z-sinh-sd.md) | pattern | The hyperbolic arc (sinh((1-s)D) z + sinh(sD) w)/sinh D in R^{1,2} is GX.HypTriangle.hArc, |
+| [0829](entries/0829-t-continuous-hdist-fold-comp-hf-prodmk-h.md) | pattern | t.continuous_hDist_fold.comp (hf.prodMk hg) as a term times out at whnf; write it as have  |
+| [0830](entries/0830-g-n-is-so0-1-2.md) | pattern | G_n is SO0(1,2) |
+| [0831](entries/0831-the-bridge-s-n-hs-2-is-gx-sntohs-an-open.md) | pattern | The bridge S_n -> HS^2 is GX.snToHS (an open partial homeomorphism GX.snToHSOPH with sourc |
+| [0832](entries/0832-any-singular-g-n-s-n-structure-becomes-a.md) | pattern | Any singular (G_n, S_n)-structure becomes a singular HS-structure by GX.SingularChartStruc |
+| [0833](entries/0833-gx-singularchartstructure-isiso-tohs-iff.md) | pattern | GX.SingularChartStructure.isIso_toHS_iff already contains the transfer of every cone chart |
+| [0834](entries/0834-on-bisusp-l-the-base-point-of-a-regular.md) | pattern | On BiSusp L, the base point of a regular point is constant along an arc of one cone chart  |
+| [0835](entries/0835-the-segment-cos-t-p-sin-t-b-n-a-p-lies-o.md) | pattern | The segment [cos t p + sin t (b n + a p)] lies on the eps-leaf of p exactly for cos t + a  |
+| [0836](entries/0836-gx-gammalinkcircle-apexnorth-is-bisusp-n.md) | pattern | GX.GammaLinkCircle.apexNorth is BiSusp.north without a Nonempty instance argument (it uses |

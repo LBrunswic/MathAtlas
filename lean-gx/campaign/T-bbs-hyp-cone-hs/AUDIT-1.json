@@ -1,0 +1,59 @@
+{
+ "target": "T-bbs-hyp-cone-hs",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsthm:thierry",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked. Row is partial and the reading is disclosed (checklist ⚠ and SCOPE (b)): « only one hyperbolic region » (l.2188) is read pointwise, as every chart value in H2+, and connectedness of the regular part is not proved. No Lean statement claims more than it proves. The declarations do not prove any implication of the theorem, which classifies an arbitrary singular causal positive HS-sphere. They go the other way: a hyperbolic cone structure is turned into a singular HS-structure with no de Sitter point and a single time-like piece, so they illustrate case (3). The pointwise reading is acceptable for an unmarked partial row, but it is a weakening, not a DEC-213 generalisation. Calling the attached declarations 'partial' toward thierry overstates them slightly (minor finding 1)."
+  },
+  {
+   "label": "bbsrem:easy_construct_singular_hyperbolic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked; partial. HypTriangle.coneStructure_toHS holds for every HypTriangle with no added hypothesis. It proves: t.HypDouble ≃ₜ Sph2; sing = range vertex; each vertex is an HS-isomorphic image of the apex of (hypConeStructure (2 α_i)).toHS; regDeSitter empty; every chart value in H2+; the regular part is an HS-surface. The instance exists_bigBang_double_pi_div_four also proves the vertex map injective, so there are three distinct cone points. Disclosed gap (SCOPE (a)): the cone points are not yet apices of e(L), so IsSingularHSSurface is not reached (T-bbs-hyp-cone-hs-apex). The « Big Bang or Big Crunch » reading is fair under DEC-290. Every structure of record is upper, so its toHS is the Big Bang side. The remark only asks for an example (« for example the double »), so a Big Bang double is enough. The Big Crunch side is shown only pointwise, on the unoriented lower plane (hypPlaneLowerStructure_toHS: every chart value in H2-, no de Sitter point). No closed Big Crunch sphere is built, and the REPORT says so."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "Run on node1, from lean-gx/. `lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/HypConeHS.lean` exits 0 with no output. `taskset -c 0-11 lake build GXScaffold.Lorentz.HypConeHS` succeeds (8893 jobs). The file sets no option and has no axiom, admit or native_decide; its only 'sorry' is the word in the docstring. A probe ran `#print axioms` on all 48 declarations the REPORT names: each depends on [propext, Classical.choice, Quot.sound] only. The probe was deleted. scripts/causal_import_gate.py prints 'ok (DEC-33)'. The file, with its imports replaced by `import GX`, elaborates under warningAsError. `lake env lean scaffold/GXScaffold.lean` is clean. No helper or theorem is named not_…."
+ },
+ "statement_checks": {
+  "G_n ≃* SO0(1,2)": "GX.lorentzOfHypGn : hypGn ≃* Causal.Flat.lorentz 2 is the inverse of hypGnOfLorentz. Surjectivity is proved in full (minkQ, det and orthochronous clauses of hypGnLin_mem_lorentz). coe_lorentzOfHypGn identifies it with the restriction to n^⊥.",
+  "snToHS": "isOpenEmbedding_snToHS. range_snToHS = piece hypPlus ∪ piece hypMinus. snToHS_image_hypUpper / hypLower. snToHS_smul gives equivariance through lorentzOfHypGn. Everything holds unconditionally.",
+  "toHS": "SingularChartStructure.toHS is defined for every singular (G_n, S_n)-structure: same sing, atlas the image under e ↦ e.trans snToHSOPH, compatibility proved, support_eq proved. isIso_toHS_iff transfers isomorphisms both ways. regDeSitter_toHS = ∅ on the unoriented layer. isUpper_iff_toHS is an iff. HypConeStructure.toHS_bigBang holds for every structure of record.",
+  "double": "coneStructure_toHS: t.HypDouble ≃ₜ Sph2, plus the facts listed in the label notes.",
+  "instances": "Genuine and hypothesis-free: the π/4 double comes from exists_hypTriangle_pi_div_four, selfConeStructure π uses Fact (0 < π) from pi_pos, and hypPlaneLowerStructure lands in H2-. The new definitions carry no hypotheses."
+ },
+ "scope": "`git status --short` shows the following that may be this closer's: the one-line import in lean-gx/scaffold/GXScaffold.lean (diff checked: only `import GXScaffold.Lorentz.HypConeHS`); the untracked lean-gx/scaffold/GXScaffold/Lorentz/, which holds HypConeHS.lean and the concurrent closer's HypTriangleDoubleMetric.lean; and lean-gx/campaign/T-bbs-hyp-cone-hs/. Every other modified path (roadmap.toml, restatements, RESTATED.md, CHECK files, HSIsotropicApexLeaf.lean) was already in the session-start snapshot or belongs to the concurrent closers. Nothing outside the dispatch is attributable to this target.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "campaign/T-bbs-hyp-cone-hs/REPORT.json labels[0]",
+   "what": "Four declarations are listed under bbsthm:thierry with status 'partial'. They prove the converse: hyperbolic cone structure to an HS-structure with no de Sitter point and a single time-like piece. Thierry's own implication, a classification of an arbitrary singular causal positive HS-sphere, has no formalised part, so the ledger would show progress on it that does not exist. The pointwise reading of « only one hyperbolic region » is disclosed. It is a weakening, not a DEC-213 generalisation.",
+   "fix": "When curating, record these declarations on thierry as a note (an illustration of case (3)) rather than as partial decls. Alternatively, keep them only under bbsrem:easy_construct_singular_hyperbolic."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Lorentz/HypConeHS.lean:461",
+   "what": "GX.rayNormalize_lorentz_smul copies GX.GammaLinkCircle.DevData.rayNormalize_lorentz (GX/BBS/HSCausal.lean:789) proof line for line. The names differ, so there is no clash, only duplication. The REPORT discloses it.",
+   "fix": "At graduation, either import the strict GX.BBS.HSCausal and use the existing lemma, or move one general copy to GX/Suspension or GX/BBS/HSModel and have both use it."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Lorentz/HypConeHS.lean:346,329",
+   "what": "Some very generic names sit at the top of namespace GX: minkQ_et, hsTimelike, hypNormVec, kForm_snEmb, snEmb_add, snEmb_smul. There is no clash today (grep and full elaboration with import GX and the scaffold root). minkQ_et in particular is likely to collide with a future lemma.",
+   "fix": "At graduation, rename minkQ_et to something specific (e.g. minkQ_hypSnBase) or make it private."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-bbs-hyp-cone-hs/REPORT.json extra_decls",
+   "what": "extra_decls leaves out about 25 public declarations of the file. Examples: hypGnRestr, snEmb_hypGnRestr, hypGnRestr_injective, hypSnVec_smul, coe_snToHS, continuous_snToHS, hsToSn_snToHS, snToHS_hsToSn, snToHSOPH_target, hypGnOfLorentz_lorentzOfHypGn, lorentzOfHypGn_hypGnOfLorentz, SingularChartStructure.mem_toHS_atlas, the toHS_sing pair, minkQ_et. They are sorry-free and use the standard axioms, but no name list is complete.",
+   "fix": "Let the graduation step regenerate the declaration list from the environment."
+  }
+ ]
+}
