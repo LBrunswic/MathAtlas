@@ -2387,3 +2387,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 8056661d 7b14862d 97d26060
 - next: T-bbs-s7-local-cylinder (its dependency is done); the general form then waits on § 6.4's push-offs (T-bbs-s6-ghtime, the author's)
+
+## 2026-12-06 · wave of 1 · T-bbs-s7-local-cylinder
+- T-bbs-s7-local-cylinder: research closed. Local cylinders exist at every point of a particle structure at κ = −1: one static chart source and one δ₀ for every Causality of record, caps relative to the chart being discs, forming a fundamental family. Route change at regular points: AdSHemi balls are discs by the convex-body homeomorphism, so no recentring is needed. Audit minor (two helpers in a narrow namespace, kb 0810). Made ready by the master: its dependency was done and the planner's block was complete
+- bbsrem:itemize_spacelike_slice_through stays partial. Its blocker now points at T-bbs-s7-cylindrical-general, whose global half waits on § 6.4's push-offs (T-bbs-s6-ghtime, the author's)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 05edd666 1f57c9b0
+- next: plan. Every remaining § 7 target waits on T-3p1-theta-graduate or T-bbs-s6-ghtime; look elsewhere in BBS
