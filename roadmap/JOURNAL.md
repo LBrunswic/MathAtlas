@@ -2561,3 +2561,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - The planner recommended reading « not differentially » (l.2028) as having no statement of record. That is close to dropping a printed claim, so it is left to the author as a question, not ruled
 - gates: roadmap ✓ (no Lean)
 - next: wave of the two
+
+## 2026-12-06 · wave of 2 · T-bbs-photon-apex-zero, T-bbs-pospos-torus-annuli
+- T-bbs-photon-apex-zero: closed. Degree-0 light-like apices (cuspidal, extreme BTZ-like) are isolated photons, as l.1870–1872 says. Audit minor
+- T-bbs-pospos-torus-annuli: closed. The four regions of the pospos torus are annuli (DEC-293). Audit clean
+- open author question (not ruled): l.2028 « (but not differentially) ». The planner reads it as having no statement of record (differentiability at a singular point is undefined); the author decides whether to drop it
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: c44a744d 10034766 6c33c896
+- next: T-bbs-photon-apex-arcs (its dependency is done)
