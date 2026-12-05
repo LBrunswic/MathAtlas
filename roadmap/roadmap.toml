@@ -8064,3 +8064,79 @@ added = "2026-12-05"
 proposed_by = "roadmap-planner"
 commit = "18459051"
 
+
+# ------------------------------------------------------------------ BBS, fortieth plan (planner, 2026-12-05): § 7's surgery from the cylindrical neighbourhoods of M(S); papers/bbs/NOTES-3+1.md N47
+[[target]]
+id = "T-bbs-s7-cone-ball"
+title = "BBS § 7, research (papers/bbs/NOTES-3+1.md N47 § 4), the topological input of « U is topologically a ball » and « ∂±C is a spacelike disk » (bbsdef:singular_spacetime_homeomorphic_neighborhood, l.3019–3029) at a point of a particle: new file lean-gx/GX/Lorentz/HypConeBall.lean (imports GX.Lorentz.HypConeSurface only). (i) For α > 0, GX.HypPlaneCone.polarHomeo : HypPlaneCone α ≃ₜ ℂ, x ↦ rad x · AddCircle.toCircle (dirOf x) rescaled to period α (or any equivalent normalisation), with polarHomeo apex = 0 and ‖polarHomeo x‖ = rad x. Continuity: off the apex by HypPlaneCone.continuousAt_dirOf (lean-gx/GX/Lorentz/HypConeSurface.lean l.257) and mk_rad_dirOf (l.269), at the apex because the modulus is rad (HypPlaneCone.rad, lean-gx/GX/Lorentz/HypPlaneCone.lean l.375; rad_eq_zero l.382); bijectivity from mk_rad_dirOf, dirOf_mk (HypConeSurface.lean l.253), mk_surjective (HypPlaneCone.lean l.361) and mk_eq_mk_of_r_eq_zero (l.367); the inverse is continuous because the map is proper (the preimage of a closed disc is closedBall apex R, compact by isCompact_closedBall_apex, l.415) or through polarClamp (l.389, continuous_polarClamp l.392), the closer's choice. Template: GX.SphCone.homeoComplex (lean-gx/GX/Spherical/ConeSurface.lean l.441). (ii) polarHomeo '' ball apex R = Metric.ball (0 : ℂ) R, so Nonempty (ball (apex : HypPlaneCone α) R ≃ₜ ℂ) for R > 0 (mathlib Homeomorph.unitBall / OpenPartialHomeomorph.univBall, Mathlib/Analysis/Normed/Module/Ball/Homeomorph.lean). (iii) For [MetricSpace S], A : UnorientedHypConeStructure S (HypConeSurface.lean l.737) with A.IsConeMetric (l.784) and x ∈ A.sing: there is R₀ > 0 such that for every R ∈ (0, R₀] some cone chart φ maps ball x R onto ball apex R (so ball x R ≃ₜ ℂ). IsConeMetric's first disjunct is excluded at x because atlas charts cover exactly singᶜ (SingularChartStructure.support_eq, lean-gx/GX/BBS/SingularAdS.lean l.136); in the second the chart sends x to apex by IsIso's first clause (SingularAdS.lean l.156) and hypConeStructure_sing (HypConeSurface.lean l.726); then OpenPartialHomeomorph.image_mem_nhds and the isometry on V. Instance requirement: the apex of selfConeStructure θ for every θ > 0 (HypConeSurface.lean l.825, isConeMetric_self l.838, selfConeStructure_sing l.834), with an explicit R₀; and polarHomeo at α = π and α = 2π evaluated on one non-apex point. Regular points are T-bbs-s7-regular-ball. No ledger label is marked; no Causal.* import is needed"
+stream = "bbs"
+kind = "research"
+paper = "bbs"
+package = "lean-gx"
+status = "ready"
+owner = "closer"
+priority = 11
+evidence = "Added 2026-12-05 (planner, fortieth BBS plan; papers/bbs/NOTES-3+1.md N47 § 4) [r]. papers/bbs/legacy/labeled/colI_v1.tex l.3021–3023: « A neighborhood $U$ of $p$ is said to be {\\bf cylindrical} if […] $U$ is topologically a ball ». The curation rows bbsdef:singular_spacetime_homeomorphic_neighborhood and bbsrem:itemize_spacelike_slice_through (papers/bbs/certificate/curation.toml) are bucket D, blocked on « no target planned yet for the surgery near a singular line point ». M(S) exists (T-bbs-s7-fuchsian-spacetime done, feeb7091); lean-gx/GX/Lorentz/HypPlaneCone.lean SCOPE: « Not proved here: that a non-apex point has a neighbourhood isometric to a hyperbolic disc », and no HypPlaneCone α ≃ₜ ℂ exists in lean-gx (grep, 2026-12-05). Independent of T-bbs-s7-static-cylinder (different file, no shared import beyond HypConeSurface)."
+added = "2026-12-05"
+proposed_by = "roadmap-planner"
+
+[[target]]
+id = "T-bbs-s7-static-cylinder"
+title = "BBS § 7, research (papers/bbs/NOTES-3+1.md N47 §§ 2–3), the causal part of the cylindrical neighbourhoods and the slab M′ of bbsdef:singular_spacetime_homeomorphic_neighborhood and bbsrem:itemize_spacelike_slice_through (l.3019–3040), new file lean-gx/GX/Lorentz/StaticCylinder.lean (imports GX.Lorentz.FuchsianSpacetime; DEC-33: Causal.* allowed under GX/Lorentz). (a) For [MetricSpace X] [Causal.GeodesicSpace X], C = Causal.staticCausality X (lean-causal/Causal/Static.lean l.648), p = (s₀, x), δ > 0, the cylinder staticCyl p δ = Ioo (s₀ − δ) (s₀ + δ) ×ˢ ball x δ: open, contains p, and the cylinders form a basis of 𝓝 p (Filter.HasBasis); C.Iplus ⊤ {p} = {q | dist x q.2 < q.1 − s₀} (Precausality.Iplus, lean-causal/Causal/Causality.lean l.98; staticLt_univ_iff, Static.lean l.426) and dually for Iminus (l.101); frontier (staticCyl p δ) ∩ C.Iplus ⊤ {p} = {s₀ + δ} ×ˢ ball x δ = C.Iplus ⊤ {p} ∩ {q | q.1 = s₀ + δ}, and the past statement with s₀ − δ; {q | q.1 = s₀ − δ} ⊆ C.Iminus ⊤ {q | q.1 = s₀ + δ}. (b) The printed « open retract » refuted: in a T2Space the range of a continuous retraction is closed ({z | r z = z}), so an open set with nonempty frontier is not a retract (a general lemma), and in particular the open slab Ioo a b ×ˢ univ of ℝ × X (a < b, X nonempty) is not a retract of ℝ × X; corrected form (N47 § 3): the slab is open with frontier {a} × X ∪ {b} × X, homeomorphic to X × ℝ, and its closure Icc a b ×ˢ univ is a retract of ℝ × X by (s, y) ↦ (projIcc a b s, y) (a strong deformation retraction if cheap, else disclosed). (c) In M(S): for A : HypConeStructure S with [MetricSpace S] [CompleteSpace S] [Causal.GeodesicSpace S] and A.IsConeMetric, every statement of (a) holds for every Causality C of record of A.fuchsK (C.toPrecausality = A.fuchsK.precausality) through HypConeStructure.eq_staticCausality (lean-gx/GX/Lorentz/FuchsianCausality.lean l.378), and S± = {s₀ ± δ} × S are space-like Cauchy surfaces of record (isCauchySurfaceFor_level, lean-gx/GX/Lorentz/FuchsianLevels.lean l.318; fuchsK_isSpacelikeSurface_level l.310), disjoint, each homeomorphic to S. Instance requirement: X = HypPlaneCone θ (geodesic and proper, lean-gx/GX/Lorentz/HypPlaneCone.lean l.675, l.433), p = (0, apex), δ = 1, both the frontier identity and the non-retract statement; and M(HypPlaneCone θ) through selfConeStructure θ (HypPlaneCone.fuchsK_selfConeStructure_causality, FuchsianCausality.lean l.413). Name the refutation not_isRetract_… so that tools/restate.py sees it. No ledger label is marked (T-bbs-s7-cylindrical assembles)"
+stream = "bbs"
+kind = "research"
+paper = "bbs"
+package = "lean-gx"
+status = "ready"
+owner = "closer"
+priority = 11
+evidence = "Added 2026-12-05 (planner, fortieth BBS plan; papers/bbs/NOTES-3+1.md N47 §§ 2–3) [r]. papers/bbs/legacy/labeled/colI_v1.tex l.3024–3028: « $\\partial_\\pm C:=\\partial U\\cap I^\\pm(p)$ is a spacelike disk; […] there are two disjoint closed spacelike slices $S_-, S_+$ homeomorphic to $S$ such that $S_-\\subset I^-(S_+)$ and $I^\\pm(p)\\cap S_\\pm= \\partial_\\pm C$ »; l.3038–3039: « There is an open retract $M'$ of $M$ whose boundary is $S_-\\cup S_+$. » lean-causal/Causal/Static.lean l.426, staticLt_univ_iff: « staticLt univ p q ↔ dist p.2 q.2 < q.1 - p.1 ». M(S) and its Causality of record: T-bbs-s7-fuchsian-spacetime (feeb7091). Independent of T-bbs-s7-cone-ball."
+added = "2026-12-05"
+proposed_by = "roadmap-planner"
+
+[[target]]
+id = "T-bbs-s7-regular-ball"
+title = "BBS § 7, research (papers/bbs/NOTES-3+1.md N47 § 4, last item): small metric balls about a regular point of a hyperbolic cone surface of record are discs, new file lean-gx/GX/Lorentz/HypConeBallRegular.lean (imports GX.Lorentz.HypConeBall). For A : HypConeStructure S, [MetricSpace S], A.IsConeMetric, x ∉ A.sing: some R₀ > 0 with ball x R ≃ₜ ℂ for R ∈ (0, R₀]. Case atlas chart (into hypUpper by the field upper, HypConeSurface.lean l.805): an element of hypGn moving e x to the base point (1, 0, 0) and hypPlaneInv (l.490, dist_hypPlaneInv l.524) carry the ball onto ball apex R of HypPlaneCone (2π), a disc by T-bbs-s7-cone-ball; case cone chart at a non-apex point: a sector chart (hypSectorChart l.643, hypSnDist_hypSectorChart l.659) reduces it to the first case. Instance: every point of selfConeStructure θ and of hypPlaneUpperStructure (l.869)"
+stream = "bbs"
+kind = "research"
+paper = "bbs"
+package = "lean-gx"
+status = "planned"
+owner = "closer"
+priority = 12
+depends = ["T-bbs-s7-cone-ball"]
+evidence = "Added 2026-12-05 (planner, fortieth BBS plan; papers/bbs/NOTES-3+1.md N47 § 4) [r]. Needed for the first bullet of bbsrem:itemize_spacelike_slice_through (l.3033–3035, « If a spacelike slice through $p$ exists then cylindrical neighborhoods form a fundamental family of neighborhoods. ») at regular points of M(S); § 7's surgery itself (l.3042–3046, « fix a point $p$ on it », on a particle) needs only cone points. Planned until T-bbs-s7-cone-ball is done; the transitivity of hypGn on hypUpper is to be checked against lean-gx/GX/Lorentz/HypConeSurface.lean by the closer."
+added = "2026-12-05"
+proposed_by = "roadmap-planner"
+
+[[target]]
+id = "T-bbs-s7-cylindrical"
+title = "BBS § 7, bbsdef:singular_spacetime_homeomorphic_neighborhood and bbsrem:itemize_spacelike_slice_through (l.3019–3040), new file lean-gx/GX/Lorentz/Cylindrical.lean: the definition of record IsCylindrical (N47 § 6: for a singular κ-spacetime with a Causality C of record, a base type Σ₀ and p, an open U ∋ p with U ≃ₜ EuclideanSpace ℝ (Fin 3) (the reading of suspHomeoR3, lean-gx/GX/BBS/SingularAdS.lean l.759), ∂±C = frontier U ∩ C.Iplus/Iminus ⊤ {p} homeomorphic to ℂ and contained in a space-like surface of record, and disjoint space-like surfaces of record S± ≃ₜ Σ₀ with S₋ ⊆ C.Iminus ⊤ S₊ and C.Iplus ⊤ {p} ∩ S₊ = ∂₊C, dually); in M(S) (T-bbs-s7-fuchsian-spacetime), at every point of a cone line, the cylinders staticCyl p δ of T-bbs-s7-static-cylinder, δ below T-bbs-s7-cone-ball's R₀, are cylindrical and form a fundamental family; at every point once T-bbs-s7-regular-ball is done; the remark's second bullet in the corrected form (the slab, its closure a retract) beside the refutation. Instance: M(HypPlaneCone θ) at (0, apex)"
+stream = "bbs"
+kind = "close"
+paper = "bbs"
+labels = ["bbsdef:singular_spacetime_homeomorphic_neighborhood", "bbsrem:itemize_spacelike_slice_through"]
+package = "lean-gx"
+status = "planned"
+owner = "closer"
+priority = 12
+depends = ["T-bbs-s7-cone-ball", "T-bbs-s7-static-cylinder"]
+evidence = "Added 2026-12-05 (planner, fortieth BBS plan; papers/bbs/NOTES-3+1.md N47 §§ 3, 6) [r]. The definitional readings (« topologically a ball » as ≃ₜ ℝ³, « spacelike disk » as a disc inside a space-like surface of record, « spacelike slice » as a space-like surface of record) are definitional choices under DEC-213. The second bullet « There is an open retract $M'$ of $M$ whose boundary is $S_-\\cup S_+$ » (l.3038–3039) is false in every Hausdorff spacetime (N47 § 3; refutation in T-bbs-s7-static-cylinder); its corrected form needs a DEC row (delegated under DEC-213 or the author's) before the label is marked; the first bullet and the definition do not. Planned until its two dependencies are done."
+added = "2026-12-05"
+proposed_by = "roadmap-planner"
+
+[[target]]
+id = "T-bbs-s7-surgery-key"
+title = "BBS § 7.2, research, bbslem:surgery_key (l.2950–3012): for a causally regular HS-sphere Σ with only elliptic singularities whose future photon circle C₊ is elliptic of angle θ, the developing map of the de Sitter part D is a homeomorphism onto d̃S² modulo the elliptic element of angle θ, so e(D) = e(Σ) ∖ (I⁺(p₀) ∪ I⁻(p₀)) embeds in 𝒫_θ. Route (N47 § 5): GX.DSAnnulus and GX.DSAnnulus.IsIotaPrime (lean-gx/scaffold/GXScaffold/Interaction/TheoremMTheta.lean l.550; modelAnnulus l.1033) plus the properness of ι′ (not carried by IsIotaPrime: a named hypothesis held by modelAnnulus, or ι′_L built from the strict left isotropic foliation, lean-gx/GX/BBS/HSIsotropicFoliation.lean); then d proper, a local homeomorphism onto a simply connected strip, hence a homeomorphism"
+stream = "bbs"
+kind = "research"
+paper = "bbs"
+labels = ["bbslem:surgery_key"]
+package = "lean-gx"
+status = "planned"
+owner = "planner"
+priority = 13
+depends = ["T-3p1-theta-graduate"]
+evidence = "Added 2026-12-05 (planner, fortieth BBS plan; papers/bbs/NOTES-3+1.md N47 §§ 1, 5) [r]. papers/bbs/legacy/labeled/colI_v1.tex l.3005–3008: « Since the diagram is commutative and the fact that $\\iota_L$ and $\\iota'_L$ are both proper one easily proves that $d$ is proper. » TheoremMTheta.lean SCOPE (c): « Properness and submersion are not used. »; SCOPE (d) lists « Lemma `surgery-key` itself (`d` proper, the embedding in `𝒫_θ`) » as not formalized. The only Lean of the de Sitter annulus is scaffold, whose graduation is the author's (T-3p1-theta-graduate, needs-ruling). bbscor:hs_sphere_lemma_surgery_key_spacetime and bbsprop:example rest on this lemma and on T-bbs-s7-cylindrical."
+added = "2026-12-05"
+proposed_by = "roadmap-planner"

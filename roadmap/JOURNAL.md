@@ -2355,3 +2355,8 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red (/restate's) and test_no_model_in_gates, which reruns it
 - commits: feeb7091 34074245
 - next: no BBS closer ready; plan (§ 7 surgery near a singular line point, static-maximal, what remains outside the Geroch engine)
+
+## 2026-12-06 · plan (BBS, fortieth, § 7 surgery)
+- planner: N47. The cylindrical neighbourhoods of M(S) start the § 7 surgery. The printed « open retract M′ with boundary S₋ ∪ S₊ » cannot hold in a Hausdorff space (the range of a retraction is closed); the proposed form is the open slab with its closure a retract (a ruling is needed only before T-bbs-s7-cylindrical marks). Ready: T-bbs-s7-cone-ball (HypPlaneCone α ≃ₜ ℂ), T-bbs-s7-static-cylinder. Planned: T-bbs-s7-regular-ball, T-bbs-s7-cylindrical, T-bbs-s7-surgery-key (waits on T-3p1-theta-graduate, the author's)
+- gates: roadmap ✓ (no Lean)
+- next: wave of T-bbs-s7-cone-ball and T-bbs-s7-static-cylinder

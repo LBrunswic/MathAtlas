@@ -8516,3 +8516,146 @@ T-bbs-s6-ghtime and OQ-175 are untouched. No earlier entry is edited.*
   - `eq_staticCausality` free of `IsUpper` on `HypConeStructure`;
   - `adsParticleCausality_ne_staticCausality_lowerPlane` unchanged on the unoriented layer;
   - every strict file building.
+
+## N47 (2026-12-05) — after `FuchsianSpacetime`: § 7's surgery begins with cylindrical neighbourhoods of a point on a particle of `M(S)`, which are engine-free; two independent steps (small balls about a cone point are discs; the static cylinder computations), then the definition of record; the printed « open retract » is impossible in a Hausdorff spacetime; Lemma `surgery-key` itself waits on `TheoremMTheta`'s graduation and on a properness that `IsIotaPrime` does not carry
+
+*The planner's entry (plan of 2026-12-05, BBS, fortieth), for the new targets
+T-bbs-s7-cone-ball and T-bbs-s7-static-cylinder (ready), T-bbs-s7-regular-ball,
+T-bbs-s7-cylindrical and T-bbs-s7-surgery-key (planned). **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex`; **[l]** quotes a strict declaration of lean-gx or
+lean-causal at the hub's `HEAD` 5f1370ac, with file and line; **[s]** quotes the scaffold.
+**[r]** is the planner's reasoning, checked against the declarations it names, not compiled.
+T-ett-geroch-engine-strict, T-bbs-s6-ghtime and OQ-175 are untouched. No earlier entry is
+edited.*
+
+### Sources
+
+- [p] l.3019–3029 (`bbsdef:singular_spacetime_homeomorphic_neighborhood`): « Let $M$ be a
+  singular spacetime homeomorphic to $S\times\mathbb R$ and let $p\in M$. A neighborhood $U$ of
+  $p$ is said to be {\bf cylindrical} if […] $U$ is topologically a ball; […]
+  $\partial_\pm C:=\partial U\cap I^\pm(p)$ is a spacelike disk; […] there are two disjoint
+  closed spacelike slices $S_-, S_+$ homeomorphic to $S$ such that $S_-\subset I^-(S_+)$ and
+  $I^\pm(p)\cap S_\pm= \partial_\pm C$. »
+- [p] l.3031–3040 (`bbsrem:itemize_spacelike_slice_through`): « If a spacelike slice through $p$
+  exists then cylindrical neighborhoods form a fundamental family of neighborhoods. » and « There
+  is an open retract $M'$ of $M$ whose boundary is $S_-\cup S_+$. »
+- [p] l.3054–3055: « Take an open deformation retract $M'\subset M$ with spacelike boundary such
+  that $\partial_\pm C\subset\partial M'$. »
+- [p] l.2950–2956 (`bbslem:surgery_key`): « Suppose that the circle of photons $C_+$ bounding the
+  future hyperbolic part of $\Sigma$ carries an elliptic structure of angle $\theta$. Then
+  $e(\Sigma)\setminus (I^+(p_0)\cup I^-(p_0))$ embeds in $\mathcal P_\theta$ ».
+- [p] l.3005–3008: « The map $d|_{\tilde C_+}$ is the developing map for the projective structure
+  of $C_+$. By the hypothesis, we have that $d|_{\tilde C_+}$ is a homeomorphism, so it is proper.
+  Since the diagram is commutative and the fact that $\iota_L$ and $\iota'_L$ are both proper one
+  easily proves that $d$ is proper. »
+- [s] `lean-gx/scaffold/GXScaffold/Interaction/TheoremMTheta.lean`, SCOPE (c): « It holds in the
+  model (`GX.modelAnnulus_isIotaPrime`). » and the sentence before it: « Properness and
+  submersion are not used. »; SCOPE (d): « Lemma `surgery-key` itself (`d` proper, the embedding
+  in `𝒫_θ`) » is listed as not formalized.
+- [l] `lean-gx/GX/Lorentz/HypConeSurface.lean` l.784–789, `IsConeMetric`: « ∀ x : S, ∃ V ∈ 𝓝 x,
+  (∃ e ∈ A.atlas, V ⊆ e.source ∧ ∀ a ∈ V, ∀ b ∈ V, dist a b = hypSnDist (e a) (e b)) ∨ (∃ (α : ℝ)
+  (_ : Fact (0 < α)) (φ : OpenPartialHomeomorph S (HypPlaneCone α)), V ⊆ φ.source ∧
+  A.toSingularChartStructure.IsIso (hypConeStructure α) φ ∧ ∀ a ∈ V, ∀ b ∈ V, dist a b = dist
+  (φ a) (φ b)) »; l.726, `hypConeStructure_sing`: « (hypConeStructure α).sing =
+  {HypPlaneCone.apex} := rfl ».
+- [l] `lean-gx/GX/BBS/SingularAdS.lean` l.136: « support_eq : support atlas = singᶜ »; l.156, the
+  first clause of `IsIso`: « (∀ x ∈ φ.source, φ x ∈ B.sing ↔ x ∈ A.sing) ».
+- [l] `lean-causal/Causal/Static.lean` l.426: « theorem staticLt_univ_iff [GeodesicSpace X] :
+  staticLt univ p q ↔ dist p.2 q.2 < q.1 - p.1 ».
+- [l] `lean-gx/GX/Lorentz/HypPlaneCone.lean` SCOPE: « Not proved here: that a non-apex point has a
+  neighbourhood isometric to a hyperbolic disc. »
+
+### Outcome
+
+**§ 1. Where § 7 can start [r].**
+- Lemma `surgery-key` is HS² geometry: the de Sitter part `D` of `Σ` develops onto the de Sitter
+  part of `Σ_θ`. Its only Lean is `GX.DSAnnulus` in the scaffold module `TheoremMTheta`, whose
+  graduation is the author's question T-3p1-theta-graduate. So it is not a closer target now.
+- `bbscor:hs_sphere_lemma_surgery_key_spacetime` and `bbsprop:example` rest on it.
+- `bbsprop:pp` (l.3243) is not part of the surgery: it is § 7.3's BTZ construction over a convex
+  core (« By~\cite{bks,bb_hand}, there exists a face $F$ of the past boundary of $K$ that
+  contains $l_2$ », l.3264–3265). Its curation note groups it with the surgery by mistake; the
+  master may re-point it.
+- What is engine-free and needs no HS-sphere is the other half of the corollary: the cylindrical
+  neighbourhood of a point `p` on a particle of an AdS spacetime `M ≅ S × ℝ`, and the slab `M'`.
+  `M(S)` (`GX.HypConeStructure.spacetime_particle_corresponding_singular`, FuchsianSpacetime.lean
+  l.207) is the instance of record: every point of a cone line lies on the level `{s₀} × S`,
+  which is a space-like slice of record.
+
+**§ 2. Cylinders in a static spacetime [r].** Let `X` be a geodesic metric space, `C` its static
+causality, `p = (s₀, x)`, `δ > 0`, and `U = (s₀ − δ, s₀ + δ) × B(x, δ)`.
+- By `staticLt_univ_iff`, `I⁺(p) = {(s, y) | d(x, y) < s − s₀}`.
+- `∂U ∩ I⁺(p) = {s₀ + δ} × B(x, δ)`. Indeed a point of `∂U` has `s ≤ s₀ + δ` and
+  `d(x, y) ≤ δ`. If it lies in `I⁺(p)` then `d(x, y) < s − s₀ ≤ δ`, so `y ∈ B(x, δ)`. Being
+  outside `U`, it has `s = s₀ + δ` (`s ≤ s₀ − δ` is excluded by `s > s₀`). Conversely, a point
+  `(s₀ + δ, y)` with `d(x, y) < δ` is a limit of points `(s₀ + δ − ε, y)` of `U`.
+- With `S₊ = {s₀ + δ} × X`, `I⁺(p) ∩ S₊ = {s₀ + δ} × B(x, δ)` by the same formula. The past is
+  the time reverse.
+- `S₋ ⊆ I⁻(S₊)`: `(s₀ − δ, y) ≪ (s₀ + δ, y)` since `0 < 2δ`.
+- The `U` for `δ > 0` form a basis of `𝓝 p` (product of a basis of `ℝ` and the metric balls).
+- Nothing here uses the cone structure. In `M(S)` every Causality of record is
+  `staticCausality S` (`eq_staticCausality`, FuchsianCausality.lean l.378), and the levels are
+  space-like Cauchy surfaces of record (`isCauchySurfaceFor_level`, FuchsianLevels.lean l.318).
+
+**§ 3. The printed « open retract » is impossible [r].**
+- In a Hausdorff space the range of a retraction `r` is `{z | r z = z}`, which is closed. So an
+  open retract is clopen, and an open set whose frontier is non-empty is never a retract.
+- `M'` with boundary `S₋ ∪ S₊ ≠ ∅` is therefore not a retract of `M`. Every singular AdS
+  spacetime of record is Hausdorff.
+- The use at l.3054 needs only that `M'` is open, that its frontier is `S₋ ∪ S₊`, and that
+  `M' ≅ S × ℝ` so that the glued `M̂` is again a product. The reading proposed: the closure
+  `M̄' = [s₀ − δ, s₀ + δ] × S` is a retract of `M` (indeed a strong deformation retract, by the
+  clamp `s ↦ projIcc s`), and `M'` is the open slab, homeomorphic to `S × ℝ`. That is the
+  smallest correction under which the paper's construction goes through.
+- This is a corrected form of a remark. The refutation (`T2Space`, a non-closed open set is not
+  a retract) is pure topology, so it is proved first and the corrected form is recorded by the
+  restatement loop.
+
+**§ 4. Small balls about a cone point are discs [r].**
+- « `U` topologically a ball » and « `∂±C` a disk » need `B(x, δ) ≅ ℝ²` for small `δ`.
+- At a cone point `x`, `IsConeMetric`'s first disjunct is impossible: an atlas chart's source
+  avoids `sing` (`support_eq`). In the second disjunct the cone chart `φ` sends `x` to the apex,
+  because `IsIso` matches the singular sets and `(hypConeStructure α).sing = {apex}`.
+- `φ` is an isometry on a neighbourhood `V` of `x`. For `δ` small, `B(x, δ) ⊆ V` and
+  `B(apex, δ) ⊆ φ(V)`. Then `φ` maps `B(x, δ)` onto `B(apex, δ)`: `d(φ y, apex) = d(y, x)`.
+- In `HypPlaneCone α`, the polar map `x ↦ rad x · e^{2πi·dirOf x/α}` is a continuous bijection
+  onto `ℂ` (continuous off the apex by `continuousAt_dirOf`, and at the apex since its modulus is
+  `rad`). It is proper, because the preimage of a closed disc is a closed ball about the apex,
+  which is compact (`isCompact_closedBall_apex`). So it is a homeomorphism, and it sends
+  `B(apex, δ)` onto the Euclidean disc of radius `δ`, which is homeomorphic to `ℂ`.
+- At a regular point the same holds through the chart into the upper sheet, but it needs balls of
+  `S_n` about an arbitrary point. They are transported to the apex of `HypPlaneCone (2π)` by an
+  element of `G_n` and `hypPlaneInv`. That is a second step, which depends on the first.
+
+**§ 5. Lemma `surgery-key` [r].**
+- After the graduation, the route has one gap. The paper's properness of `d` uses the properness
+  of `ι'_L`, and `IsIotaPrime` names `ι'_L` without it.
+- Two ways close it: a named hypothesis `IsIotaPrime` plus properness (held by the model, which
+  is to be checked), or the construction of `ι'_L` from the strict left isotropic foliation
+  (`GX/BBS/HSIsotropicFoliation.lean`). The second is research.
+- Either way the target waits on T-3p1-theta-graduate.
+
+**§ 6. The definition of record (for T-bbs-s7-cylindrical) [r].** These are definitional
+choices (DEC-213). For a singular κ-spacetime `M` with a Causality `C` of record, a base type
+`Σ₀` and `p ∈ M`, an open `U ∋ p` is **cylindrical** if:
+- `U ≃ₜ ℝ³`, the reading of « topologically a ball » already used for `e(Σ)` (`suspHomeoR3`,
+  SingularAdS.lean l.759);
+- `∂±C := frontier U ∩ C.Iplus/Iminus ⊤ {p}` is `≃ₜ ℂ` and contained in a space-like surface of
+  record. A space-like surface of record is closed (Achronal.lean l.290), so an open disc is a
+  subset of one;
+- there are disjoint `S±`, each a space-like surface of record homeomorphic to `Σ₀`, with
+  `S₋ ⊆ C.Iminus ⊤ S₊` and `C.Iplus ⊤ {p} ∩ S₊ = ∂₊C`, and dually.
+
+### What would settle this entry
+
+- **§ 2:** `StaticCylinder.lean` compiled. *Refuted* if `∂U ∩ I⁺(p)` contained a point of the
+  side `d(x, y) = δ`. That would need `δ < s − s₀ ≤ δ`.
+- **§ 3:** the general lemma compiled, with the slab of `ℝ × X` (`X` non-empty) as instance.
+  *Refuted* only by a non-Hausdorff spacetime of record, which DEC-288 (a) and
+  `isSingularAdSSpacetime_fuchsK_iff` exclude.
+- **§ 4:** `HypConeBall.lean` compiled. *Refuted* if a cone chart of `IsConeMetric` could send a
+  cone point off the apex, which `IsIso`'s first clause forbids.
+- **§ 5:** properness of `ι'` in `modelAnnulus`, or a regular annulus with `IsIotaPrime` and a
+  non-proper `ι'` whose `d` is not injective.
+- **§ 6:** the author's or a delegated DEC row on the corrected second bullet of
+  `bbsrem:itemize_spacelike_slice_through`.
