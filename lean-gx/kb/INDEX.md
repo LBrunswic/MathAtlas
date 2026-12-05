@@ -786,3 +786,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0781](entries/0781-to-prove-two-causalities-equal-it-suffic.md) | pattern | To prove two Causalities equal, it suffices to give near each point one chart E and one mo |
 | [0782](entries/0782-chartiso-staticcausality-of-dist-gx-lore.md) | pattern | chartIso_staticCausality_of_dist (GX/Lorentz/FuchsianChart.lean) makes any chart of static |
 | [0783](entries/0783-at-a-cone-line-use-the-explicit-chart-id.md) | pattern | At a cone line, use the explicit chart (id x phi) >> fuchsLineChart >> lineStaticChart |
+| [0784](entries/0784-every-level-t-c-of-causal-staticcausalit.md) | pattern | Every level {t = c} of Causal.staticCausality X over a complete geodesic metric space X is |
+| [0785](entries/0785-for-a-hypconestructure-with-isconemetric.md) | pattern | For a HypConeStructure with IsConeMetric, (Causal.staticCausality S).toPrecausality = A.fu |
+| [0786](entries/0786-m-s-is-globally-hyperbolic-in-the-bbs-re.md) | pattern | M(S) is globally hyperbolic in the BBS record sense (IsGloballyHyperbolic) for complete ge |
+| [0787](entries/0787-the-c-space-like-clause-of-a-level-of-m.md) | pattern | The C¹ space-like clause of a level of M(S) needs no time orientation |
+| [0788](entries/0788-sphhemicone-had-no-rotation-about-the-ap.md) | pattern | SphHemiCone α had no rotation about the apex; GX.SphHemiCone.rotate (scaffold Lorentz/Fuch |

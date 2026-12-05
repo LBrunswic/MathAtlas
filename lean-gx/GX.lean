@@ -252,6 +252,7 @@ import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle
 import GX.Lorentz.FuchsianCausality
+import GX.Lorentz.FuchsianLevels
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

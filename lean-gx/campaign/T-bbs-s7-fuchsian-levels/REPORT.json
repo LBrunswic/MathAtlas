@@ -1,0 +1,77 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-fuchsian-levels",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/FuchsianLevels.lean",
+    "scaffold/GXScaffold.lean (one import line added)"
+  ],
+  "builds": true,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [],
+  "decls": [
+    "GX.staticCausality_isCauchySurface_level",
+    "GX.kMetric_neg_one_smul",
+    "GX.UnorientedHypConeStructure.fuchsK_isSpacelikeC1_level",
+    "GX.HypConeStructure.toPrecausality_staticCausality",
+    "GX.HypConeStructure.staticLe_of_isCurve",
+    "GX.HypConeStructure.fuchsK_isAcausal_level",
+    "GX.HypConeStructure.fuchsK_isEdgeless_level",
+    "GX.HypConeStructure.fuchsK_isSpacelikeSurface_level",
+    "GX.HypConeStructure.isCauchySurfaceFor_level",
+    "GX.HypConeStructure.isCauchySurfaceFor_level_adsParticleCausality",
+    "GX.HypConeStructure.isGloballyHyperbolic_fuchsK",
+    "GX.fuchsLevelTime",
+    "GX.fuchsLevelTime_fuchsRad",
+    "GX.fuchsLevelTime_eq",
+    "GX.fuchsLevelTime_zero",
+    "GX.fuchsLevelGraph",
+    "GX.fuchsMap_image_level",
+    "GX.SphHemiCone.rotate",
+    "GX.SphHemiCone.rotate_mk",
+    "GX.SphHemiCone.dist_rotate",
+    "GX.SphHemiCone.rad_rotate",
+    "GX.mem_fuchsLevelGraph_rotate",
+    "GX.GammaLinkCircle.DevData.PushAngle.lineStaticChart_fuchsLineChart_level",
+    "GX.GammaLinkCircle.DevData.PushAngle.image_fuchsLineChart_level",
+    "GX.UnorientedHypConeStructure.exists_cone_level_graph",
+    "GX.HypPlaneCone.fuchsK_selfConeStructure_levels",
+    "GX.exists_fuchsLineChart_level"
+  ],
+  "clauses": [
+    {"clause": "(i) every level {s0} x S is a Cauchy surface of Causal.staticCausality S, S complete geodesic, no ProperSpace", "status": "closed", "decls": ["GX.staticCausality_isCauchySurface_level"], "note": "model-free: any metric GeodesicSpace X with CompleteSpace X; the tail argument of isCauchySurfaceOn_staticDomain with K = F = univ"},
+    {"clause": "(ii) IsSpacelikeSurface of record of A.fuchsK, C1 clause by the explicit computation", "status": "closed", "decls": ["GX.HypConeStructure.fuchsK_isSpacelikeSurface_level", "GX.UnorientedHypConeStructure.fuchsK_isSpacelikeC1_level"], "note": "the C1 clause is proved on the unoriented layer (either sheet, every chart of the atlas): f(u) = normalEvolPt s0 (adsCoverMap (mk c' u)), c' in {0, pi} by the sheet of e x, derivative (cosh s0)^-1 * adsSliceDeriv c' u, kMetric = (|v|^2 - <u,v>^2/(1+|u|^2))/cosh^2 s0 > 0; closed/edgeless/locally acausal through toPrecausality_staticCausality and staticLe_of_isCurve (needs IsConeMetric and the record layer)"},
+    {"clause": "(iii) IsCauchySurfaceFor C ({s0} x S) for every Causality C of record, and for adsParticleCausality", "status": "closed", "decls": ["GX.HypConeStructure.isCauchySurfaceFor_level", "GX.HypConeStructure.isCauchySurfaceFor_level_adsParticleCausality", "GX.HypConeStructure.isGloballyHyperbolic_fuchsK"], "note": "through HypConeStructure.eq_staticCausality, no IsUpper hypothesis; corollary: M(S) is IsGloballyHyperbolic (bbsdef:singular_ads_spacetime_globally) for complete geodesic S, no ProperSpace"},
+    {"clause": "(iv) at a cone point, in (id x phi) >> fuchsLineChart then lineStaticChart, the level is the graph tau = arctan(sinh s / cosh r) shifted by tau0, invariant under the rotations of SphHemiCone theta", "status": "closed", "decls": ["GX.fuchsMap_image_level", "GX.mem_fuchsLevelGraph_rotate", "GX.GammaLinkCircle.DevData.PushAngle.lineStaticChart_fuchsLineChart_level", "GX.GammaLinkCircle.DevData.PushAngle.image_fuchsLineChart_level", "GX.UnorientedHypConeStructure.exists_cone_level_graph"], "note": "fuchsLevelTime s sigma = fuchsTime s (arsinh (tan sigma * cosh s)) = arctan(sinh s / sqrt(1 + tan^2 sigma cosh^2 s)), the graph over the static space point (sigma its distance to the apex); the global image of the level under fuchsMap is the whole graph; in the line static chart the image of the level is staticWin eps intersected with the shifted graph; (s0, apex) goes to (0, apex)"}
+  ],
+  "hypotheses": [
+    {"target": "A : HypConeStructure S of record (DEC-290)", "here": "carried for (ii)-(iii); the C1 clause and (iv) on UnorientedHypConeStructure (weakened)"},
+    {"target": "[CompleteSpace S] [Causal.GeodesicSpace S] (DEC-289)", "here": "carried; CompleteSpace only for (i) and (iii); no ProperSpace anywhere"},
+    {"target": "A.IsConeMetric", "here": "carried for (ii)-(iii) (to identify the Causality of record with staticCausality S)"}
+  ],
+  "instances": [
+    "GX.HypPlaneCone.fuchsK_selfConeStructure_levels θ c : for every θ > 0 ([Fact (0 < θ)]) and every level c, the level {p | p.1 = c} of M(HypPlaneCone θ) is IsCauchySurfaceFor the § 6 Causality (selfConeStructure θ).fuchsK.adsParticleCausality (selfConeStructure θ).fuchsK_isParticleStructure, contains the singular point (c, apex), and (selfConeStructure θ).fuchsK.IsGloballyHyperbolic (hypotheses inhabited by isConeMetric_self θ, HypPlaneCone.instProperSpace, instGeodesicSpace)",
+    "GX.exists_fuchsLineChart_level θ hθ s₀ : for every θ > 0 and s₀, a time-like circle of cone angle θ with PushAngle data P, a radius ε > 0 and the hypotheses h, hT, such that P.fuchsLineChart h hT s₀ is an IsIso onto e(𝔢(L)), (s₀, apex) is in its source and goes to (0, SphHemiCone.apex) in the line static chart, and the image of the level s₀ is P.staticWin ε ∩ fuchsLevelGraph θ s₀ (arctan (sinh s₀))"
+  ],
+  "findings": [],
+  "questions": [
+    "Reading of « invariant under the rotations about the line » (DEC-288 (c)): the window staticWin ε of lineStaticChart is not shown rotation invariant, so invariance is proved for the graph set fuchsLevelGraph θ s τ₀ in the whole ℝ × SphHemiCone θ (which is the full image of the level under the global Fuchsian chart, fuchsMap_image_level), and the chart image of the level is stated as window ∩ shifted graph. Reading taken: invariance of the graph, not of its windowed piece.",
+    "Reading of « level surfaces S × {t} »: the levels are taken in the time s of record (DEC-288 (b)); since t = arctan (sinh s) is a strictly increasing bijection ℝ → (−π/2, π/2), the levels {t = const} and {s = const} are the same sets, so no separate statement is made for t."
+  ],
+  "extra_decls": [
+    "GX.staticCausality_isCauchySurface_level",
+    "GX.SphHemiCone.rotate",
+    "GX.SphHemiCone.dist_rotate",
+    "GX.SphHemiCone.rad_rotate",
+    "GX.kMetric_neg_one_smul"
+  ],
+  "kb_proposals": [
+    "Every level {t = c} of Causal.staticCausality X over a complete geodesic metric space X is a lean-causal Cauchy surface with no properness (GX.staticCausality_isCauchySurface_level, scaffold Lorentz/FuchsianLevels): staticCausality_pastExtensible_of_tail and staticCausality_futureExtensible_of_tail with K = F = univ; a candidate for lean-causal's Causal/Static.lean.",
+    "For a HypConeStructure with IsConeMetric, (Causal.staticCausality S).toPrecausality = A.fuchsK.precausality (GX.HypConeStructure.toPrecausality_staticCausality), so a causal curve of record of M(S) is a static causal curve between any two parameters (GX.HypConeStructure.staticLe_of_isCurve): the record curve clauses of any static slice of M(S) follow as in StaticParticleCauchy with the identity chart.",
+    "M(S) is globally hyperbolic in the BBS record sense (IsGloballyHyperbolic) for complete geodesic S with no ProperSpace (GX.HypConeStructure.isGloballyHyperbolic_fuchsK); only lean-causal's GloballyHyperbolic (compact diamonds) needs properness.",
+    "The C¹ space-like clause of a level of M(S) needs no time orientation: in the chart F ∘ (id × e), choose c' in {0, π} by the sheet of e x and use hypSnSheetChart (cos c'), whose inverse is adsCoverMap (mk c' u) as a point of KAmb 2, then hasFDerivAt_adsCoverMap_mk and kMetric_adsSliceDeriv_pos of AdSSlice apply after the factor (cosh s)⁻¹ (kMetric_neg_one_smul).",
+    "SphHemiCone α had no rotation about the apex; GX.SphHemiCone.rotate (scaffold Lorentz/FuchsianLevels) is the lift of (σ, θ) ↦ (σ, θ + a), an isometry keeping rad."
+  ],
+  "notes": "0 sorry, standard axioms only, passes lake env lean -DwarningAsError=true, sets no option. Imports strict modules only (GX.Lorentz.FuchsianCausality, GX.Lorentz.StaticDomainCauchy, GX.BBS.AdSSlice, GX.BBS.CauchySurface); causal_import_gate ok. Elaborated after `import GX` with no clash, and `lake env lean scaffold/GXScaffold.lean` is clean after `lake build GXScaffold.Lorentz.FuchsianLevels` (which rebuilt only that module). Ready to graduate to GX/Lorentz/FuchsianLevels.lean (the roadmap title's path) by git mv plus the import line. No ledger label: nothing is marked."
+}
