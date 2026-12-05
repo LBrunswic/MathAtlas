@@ -2528,3 +2528,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: c5278873 8a2d42cf 81675782 0b5029d4
 - next: T-bbs-btz-spiral and T-bbs-ds-isotropic-apex-chart (their dependencies are done)
+
+## 2026-12-06 · wave of 2 · T-bbs-btz-spiral, T-bbs-ds-isotropic-apex-chart
+- T-bbs-btz-spiral: closed. At a BTZ-like apex every isotropic leaf from the band spirals to p̄: it converges in BiSusp while its lifted point runs to an end of ℝ (l.2029–2030). The index +1 is not formalized. Audit minor
+- T-bbs-ds-isotropic-apex-chart: closed, partial. The foliation chart at a degree-2 space-like apex is continuous, an open embedding, and sends leaves to fibres. The time orientation is pointwise only. The planner's ε/−ε swap is corrected. Audit minor (docstring reworded)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 26b43703 c2a71e28 65dede2d
+- next: plan
