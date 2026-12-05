@@ -2601,3 +2601,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 518f2ad0 36d2804b 5e1bed79
 - next: plan (pospos pieces (c)–(d) are planner-owned)
+
+## 2026-12-06 · plan (BBS, fiftieth)
+- planner: N57. The pospos pieces are stated in λ for both signs, so nothing waits on l.2168's sign. The closed leaves are destroyed exactly when λz₀ > tanh(ζ/4); this sharpens « sufficiently big ».
+- Ready:
+  - T-bbs-pospos-threshold: the exact threshold;
+  - T-bbs-pospos-link: the light-like degree-2 link at x and the cut-open chart.
+- Planned: T-bbs-pospos-complete and T-bbs-pospos-leaf-return
+- Side finding: completing the surgery at x needs P parabolic, as printed; HSPosposGlue's wider P (any element fixing the ray) cannot be completed when P is a boost
+- No W4 row becomes closer-sized
+- gates: roadmap ✓ (no Lean)
+- next: wave of the two

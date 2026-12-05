@@ -10352,3 +10352,203 @@ exists; the collars and the tangential Poincaré–Hopf of N55 § 5 remain.
   `λz₀ > coth(ζ/4)` a fixed point of `R_λ` lies outside `(z₀, e^ζ z₀)`.
 - **§ 5:** the DEC row (b), then `HSPosposGlue.lean` compiled, Hausdorff, with an instance at
   `ζ = z₀ = 1`, `λ = 5`.
+
+## N57 (2026-12-05) — after `HSPhotonRegular`, `HSPhotonSingular`, `HSPhotonGlobal`, `PosposReturnMap` and `HSPosposGlue`: `bbsrem:pospos`'s pieces (c) and (d) sized for both signs of `λ`; the destruction threshold is `tanh(ζ/4)`, not `coth(ζ/4)`, and its proof is one lift argument (ready); the link at the photon `x` is `ℝ/⟨δ² g⟩` with a cut-open chart onto `HS² ∖ closure ℓ`, and `y` is the antipodal apex of the same suspension (ready); the completion and the leaf-level return map planned; the surgered region is `d̃S²/⟨γ̃⟩` with `γ̃` fixed-point free, hence causal; the wedge chart and the W4 rows unchanged
+
+*The planner's entry (plan of 2026-12-05, BBS, fiftieth), for the new targets
+T-bbs-pospos-threshold and T-bbs-pospos-link (ready), T-bbs-pospos-complete and
+T-bbs-pospos-leaf-return (planned), and the refinements of T-bbs-pospos-surgery,
+T-bbs-ads-wedge-chart and T-bbs-s45-hs-classification. **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex` (line breaks of the source dropped); **[l]** quotes or names
+a strict declaration of lean-gx at the hub's `HEAD` 600b69e8, with file and line; **[d]** quotes
+`registers/DECISIONS.md`. **[r]** is the planner's reasoning; nothing here is compiled. The numerical
+check of § 2 was run by the planner in Python (double precision, 300 sample points, at most 3000
+iterations). OQ-175, OQ-176, T-ett-geroch-engine-strict, T-bbs-s6-ghtime, T-3p1-theta-graduate,
+l.2028's « not differentially » and the sign of the « negative way » (l.2168) are untouched: every
+statement below is made for both signs of `λ`. No earlier entry is edited.*
+
+### Sources
+
+- [p] l.2167–2168: « The main argument in the proof above is that if this surgery is performed in
+  the positive way, so that $x$ and $y$ become positive tachyons, then the resulting spacetime still
+  admits two CCC, leaves of the foliation $\cF_{2}$. »
+- [p] l.2168–2171: « But if the surgery is performed in the negative way, with a sufficiently big
+  parabolic element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
+  foliation $\cF_{2}$ in the new singular surface joins the two boundary components of the de Sitter
+  region, which is therefore causal. »
+- [p] l.2136: « We consider the first return $f'$ map from $L'_{1}$ to $L'_{1}$ along future
+  oriented leaves of $\cF'_{2}$: »
+- [p] l.2138: « It admits two fixed points $x_{1} < x_{2} < x_{\infty}$, corresponding to the two
+  compact leaves »
+- [l] `lean-gx/GX/BBS/PosposReturnMap.lean` l.553–554: `theorem destruction {ζ z₀ l : ℝ} (hζ : 0 < ζ)
+  (hz₀ : 0 < z₀)` / `(hl : (Real.tanh (ζ / 4))⁻¹ < l * z₀) :`; l.650: `theorem survival {ζ z₀ l : ℝ}
+  (hζ : 0 < ζ) (hz₀ : 0 < z₀) (hl : l * z₀ < Real.tanh (ζ / 4)) :`; l.57: « **(b) Not decided.**
+  Which sign of `λ` is the printed « negative way » (N56 § 5 (c)). »
+- [l] `lean-gx/GX/BBS/HSPosposGlue.lean` l.95: « **(c) Not here.** The points `x`, `y` and their
+  links; the foliations `𝓕₁`, `𝓕₂` of the surgered » (the item continues on l.96–97).
+- [l] `lean-gx/GX/BBS/RP1Circles.lean` l.1724–1725: `def GammaP : Subgroup (Causal.Flat.lorentz 2)
+  where` / `carrier := {A | (A : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) p = p}`.
+- [l] `lean-gx/GX/BBS/GammaPElements.lean` l.495–496: « at a light-like `p`, an element `ρ ≠ 1` of
+  `Γ_p` fixes a direction iff it is one of the two tangent directions. »
+- [l] `lean-gx/GX/BBS/HSLinkRemarks.lean` l.170–171: `def SourceFirst (x : HS 2) (w : 𝕄) (src :
+  Bool) : Prop :=` / `∀ v : 𝕄, Causal.Flat.minkB (x : 𝕄) v = 0 → vol3 x w v < 0 → (FutureSide w v ↔
+  src = true)`.
+- [l] `lean-gx/GX/BBS/BiSuspQuotient.lean` l.268–270: « **The cone chart of `𝔢(L)` over a chart `c`
+  of the maximal atlas of `L`**, with its canonical lift: a chart of `suspAtlas Δ`
+  (`cone_mem_suspAtlas`). »
+- [l] `lean-gx/GX/BBS/HSSingularities.lean` l.1369–1370: `def linkCover (θ : TpHS p ≃ₗ[ℝ] ℂ) (t :
+  ℝ) : Link p :=` / `(linkHomeomorph p θ).symm (Circle.exp (π * t))` (period `2`); l.1455–1458:
+  `IsLiftedDev` carries `StrictMono D` and `∀ s, D (s + 1) = f (D s)`.
+- [d] DEC-296: « the surgered surface off x and y is read, of record, as the pair gluing
+  (SingularChartStructure.glue through DEC-281's bridge) of the torus minus the closed leaf with a
+  strip about the leaf, along the identity on one side of the leaf and the parabolic P on the other,
+  as DEC-280 (a) read the tachyon of l.1218–1227; x and y are added by links in a later step ».
+- [d] DEC-295 (the 1-manifold input, used in § 8 only as the state of the photon part).
+
+### Outcome
+
+**§ 1. Can (c) and (d) be stated without the sign of l.2168? [r]** Yes. Every piece below is stated
+in the parameter `λ` of the parabolic (`PosposGlue.parab λ`, or `Pospos.P z₀ λ` in the return-map
+frame), for both signs: the link's positivity flag is given as an explicit function of the sign of
+the null rotation (§ 3), the destruction regime as an inequality `λz₀ > tanh(ζ/4)` in the
+return-map frame (§ 2). Which sign the paper calls « negative » is then a dictionary entry the author
+can add afterwards; nothing waits on it. What does need care is the frame: the return map read on
+`HSPosposGlue`'s surface is `B_ζ^{∓1} P^{±1}` up to conjugation (§ 5), so « destruction for
+`λ > 0` in `PosposReturnMap`'s frame » may be destruction for `λ < 0` in `HSPosposGlue`'s; T-bbs-
+pospos-leaf-return fixes that, and only then can the remark's « in the negative way » be compared
+with the library's flag.
+
+**§ 2. The threshold is `tanh(ζ/4)` [r].** `PosposReturnMap` proves destruction for
+`λz₀ > coth(ζ/4)` and survival for `λz₀ < tanh(ζ/4)`. The elliptic range between, and the two
+parabolic values, are covered by one argument that needs no fixed point.
+- *The end map.* `S` sends `e^ζ z₀` to `z₀` and `P_λ` fixes `z₀`, so `R_λ` maps the right end of
+  `E = [z₀, e^ζ z₀]` to its left end, for every `λ`.
+- *The lift.* Take a lift `[α, β]` of `E` in `ℝ` (`β − α < 1`) and the lift `h` of `R_λ` that sends
+  the end of `[α, β]` over `e^ζ z₀` to the end over `z₀`. If `h(x) = x` with `x` over a point of `E`,
+  strict monotonicity of `h` against the end map forces `x` to be both ends: impossible. So a fixed
+  point of `h` lies over a fixed point of `R_λ` outside `E`.
+- *No fixed point outside `E` above `tanh`.* For `λz₀ > tanh(ζ/4)`: `λ > 0`, so `∞` is not fixed; the
+  discriminant `(1 − e^{−ζ})² (λ²z₀² − 2λz₀ coth(ζ/2) + 1)` is negative strictly between `tanh(ζ/4)`
+  and `coth(ζ/4)`; at and above `coth(ζ/4)` the roots of `f` lie in `(z₀, e^ζ z₀)` (the vertex
+  lies there once `λz₀ > 1`, and `f > 0` at both ends). Hence `h` has no fixed point and `h − id`
+  has a constant sign.
+- *Entry.* An orbit of a point of the complement lift that never meets the lift of `E` is monotone
+  (the sign of `h − id`) and bounded (it cannot jump over the lift of `E`: `h` is increasing and
+  maps the ends as above), so it converges, and its limit is a fixed point of `h`: a contradiction.
+  Backwards with `h⁻¹`. So every `w ∉ E` enters `E` in finitely many steps both ways.
+- *Below and at `tanh`.* For `λz₀ < tanh(ζ/4)` survival gives a fixed point outside `E`; at
+  `λz₀ = tanh(ζ/4)` the double root is outside `E` by `quad_pos` (valid below `coth`). A fixed point
+  never enters `E`: a closed leaf survives.
+- *The check* (`ζ = z₀ = 1`, `tanh(1/4) ≈ 0.2449`, `coth(1/4) ≈ 4.083`): for
+  `λ ∈ {0.25, 0.3, 0.5, 1, 2, 3, 4, 4.08, 4.1, 5}` every sample point outside `E` enters `E` both ways
+  (worst `43` steps at `λ = 0.25`, `1` step from `λ = 3` on); for `λ ∈ {0.2, 0.24, −1}` some never do.
+  At `λ = 1` (elliptic, trace `2e^{−1/2}`): `R • ∞ = 2 ∈ [1, e]`, `R⁻¹ • ∞ = 0`, `R⁻² • ∞ = e/2`.
+So the printed « sufficiently big » is, in this frame, exactly `λz₀ > tanh(ζ/4)`; T-bbs-pospos-
+threshold (ready).
+
+**§ 3. The link at `x` and its cut-open chart [r].** The cut of l.2167 is along
+`ℓ = leafOver 1 u₀ ⊂ P(u₀^⊥)`, and `P(u₀^⊥)` is the projective line tangent to the photon circles at
+`u₀` and `−u₀`. So the cut direction `σ₀` at `x = −u₀` is a *tangent* direction, and every
+`γ ∈ Γ_x ∖ {1}` fixes it (GammaPElements l.495–496). That is what makes the surgery well defined at
+`x`, and it settles the shape of the link:
+- the lift `g` of `γ` with a fixed point fixes every lift `t₀` of `σ₀`; `L = ℝ/⟨δ² g⟩` (lifted
+  holonomy `δ² g`, `g` parabolic) has type `.lightlike b _ 2`, the flag being `∀ t, t ≤ g t` or its
+  reverse, i.e. the sign of the null-rotation parameter `s` of `γ = nullBoost s` (in the oriented
+  frame). Both signs occur; which flag is « positive way » is not asked.
+- with `D(s₀) = t₀`, `D` maps `]s₀, s₀ + 1[` onto `]t₀, t₀ + 2[` (`D(s₀ + 1) = g(t₀) + 2`), where
+  `linkCover` (period `2`) is injective: a chart `c` of `L` with source `L ∖ {E s₀}` and target
+  `ℓ(x) ∖ {σ₀}`. The cone chart over `c` (BiSuspQuotient l.268–270) is an HS-chart of `𝔢(L)` whose
+  source is `𝔢(L)` minus the closed meridian over `E s₀` and whose target is `HS²` minus
+  `suspSeg x σ₀`, the closed half great circle from `x` to `−x` in the direction `σ₀`, which is
+  `closure ℓ` (`ℓ ∪ {±u₀}`).
+- `−x = u₀ = y`: the other singular point is the antipodal apex of the same `𝔢(L)`, with link
+  `C.antipode` of type `.lightlike true _ 2`. One suspension carries both.
+- The existing cut-glue link (`IsCutGlueLink`, HSLinkRemarks) is not reused: its side rule
+  `SourceFirst` quantifies over `v ∈ x^⊥` with `vol3 x w v < 0`, and at a light-like `x` with `w`
+  tangent, `x^⊥ = span(x, w)`, so `vol3 x w v = 0` and the rule is vacuous for both values of `src`.
+- `HSPosposGlue` allows any `P` fixing the *ray* of `u₀` (its checklist: « weakened: any
+  `P ∈ SO₀(1,2)` with `P u₀ = u₀` »). A boost fixing that ray scales the vector `u₀` by `e^a ≠ 1`,
+  so it is not in `Γ_x` (the vector stabiliser), nor conjugate into any `Γ_p` (the eigenvalue on the
+  fixed null vector is a conjugacy invariant); such a surgery does not complete to a singular
+  HS-surface at `x`. The completion needs `P` parabolic, as l.2167 prints.
+One dispatch: T-bbs-pospos-link (ready), independent of § 2.
+
+**§ 4. The completion [r].** With § 3, `x` and `y` are added by one pair gluing, as DEC-296 foresaw
+(« x and y are added by links in a later step »): DEC-296's `Space` (regular, the torus minus
+`{x, y}`) glued with an open neighbourhood `N` of the closed meridian of `𝔢(L)` along
+`j₁ : N ∖ {p̄, −p̄} → Space`. Off the meridian `j₁` reads the cut-open chart; across the open meridian
+it reads the chart over `L` minus the direction opposite to `σ₀`, whose chart change with the
+cut-open chart is an element of `Γ_x`, which must be `P` on the side `F > F₀` (this decides whether
+the link's lifted holonomy is `δ² g` for the lift of `P` or of `P⁻¹` in `HSPosposGlue`'s convention).
+Hausdorff by `t2Space_glue_iff` (nets converging to an apex leave every compact of `Space`); compact
+(the image of the torus minus a neighbourhood of `K` and of a compact sub-neighbourhood of the
+meridian). No polar map is needed, unlike `DSTriangleApex`. T-bbs-pospos-complete, planned after
+§ 3; no ruling.
+
+**§ 5. The return map on the surgered surface [r].** By the label pair (`HSLabelPair`), the cut leaf
+is `{dsOfPair 1 (u₀, v)}` and the transverse `1`-leaves are the fibres of `ι₋₁`. Assume `F` increases
+along future `1`-leaves (to be checked: `dsLabel_isoCurve_eq_rot` rotates `ι₁` positively, and
+`F = kLog ∘ Im` of the label increases with the angle on the arc `I`). The future `1`-leaf from
+`dsOfPair 1 (u₀, v)` enters `V₊`, where `ι₂ σ = ι₁ (π (P σ))`; in the torus it continues as the leaf
+with `ι₋₁ = P v`, `F` running over `]F₀, F₀ + 2ζ[`, and comes back to the cut leaf from the side
+`F < F₀` at `dsOfPair 1 (u₀, B_ζ⁻¹ P v)`, provided `P v` is not met by `ι₁` on the way, i.e. `v`
+off `P⁻¹` of the arc from `u₀` to `B_ζ u₀`. So the return map is `B_ζ⁻¹ P` (if `F` decreases:
+`B_ζ P⁻¹`), conjugate by `P` to `P B_ζ⁻¹`, to be matched with `Pospos.R` through `slUpper_conj_eq`.
+The statement is three `IsoFutArc` steps; it is planned (T-bbs-pospos-leaf-return) until the
+direction of `F` is checked, because it decides the sign of `λ` in the conjugate.
+
+**§ 6. Why the surgered region is causal: a model [r].** For `λz₀ > tanh(ζ/4)` (in the return-map
+frame) the surgered de Sitter region `D′` is the band `{F₀ ≤ F ≤ F₀ + 2ζ}` of `W_I` with its two
+boundary leaves glued by `γ′ = B_ζ P` (or its inverse). Developing it band by band along a lift
+`γ̃′` of `γ′` to `ℝP̃¹` normalised by the band (it sends the lift of `u₀` to the lift of `B_ζ u₀`),
+the bands `γ̃′ⁿ Ũ` chain along the orbit of `ũ₀`. By § 2's lift argument `γ̃′` has no fixed point
+exactly above `tanh(ζ/4)`, so the orbit is unbounded both ways and `D′ ≅ d̃S²/⟨γ̃′⟩`, `d̃S²` the
+strip `{ũ < ṽ < ũ + 1}` of `ℝP̃¹ × ℝP̃¹` (ũ, ṽ the lifted labels). Along a future causal curve of
+`dS²` the future footprint on `∂ℍ²₊` shrinks: one label moves forward and the other backward
+(`ũ` up, `ṽ` down, `ṽ − ũ` from `1` at the past boundary to `0` at the future one). A closed causal
+curve of `D′` lifts to a curve from `p̃` to `γ̃′ᵐ p̃`; `m = 0` is impossible (`ṽ − ũ` strictly
+decreases), and for `m ≠ 0` the fixed-point-free `γ̃′ᵐ` moves both labels the same way: impossible.
+So `D′` is causal, every `1`-leaf `{ṽ = c}` runs from the past boundary to the future one, and no leaf
+is closed: the printed conclusion of l.2169–2171. Below `tanh(ζ/4)`, `γ̃′` fixes the lifts of its
+fixed points and `{ṽ = fixed point}` closes up: the two compact leaves of l.2127 survive. This is the
+route for (d) itself, which stays in T-bbs-pospos-surgery (owner planner): the identification
+`D′ ≅ d̃S²/⟨γ̃′⟩` is a developing-map statement on a glued space, larger than one dispatch, and the
+library has no `d̃S²` yet. The remark's « with a sufficiently big parabolic element » is
+`λz₀ > tanh(ζ/4)`, sharp.
+
+**§ 7. The wedge chart (T-bbs-ads-wedge-chart) [r].** §§ 3–4 are the « completion by the chart »
+that N56 § 7 found missing for the wedge, one dimension down: the suspension cut along a meridian is
+identified with the model cut along a half-line by one cone chart over the link minus a point, and
+the completion is a pair gluing along it. For the wedge, the analogue is a κ-suspension chart of
+`e(𝔢(L))` over `𝔢(L)` minus a meridian, i.e. § 3's cut-open chart at a de Sitter point lifted one
+dimension. No split now: it reuses T-bbs-pospos-complete's pattern once that lands. No status change.
+
+**§ 8. The W4 rows after `HSPhotonGlobal` [r].** The photon part of a compact singular HS-surface
+with no singularity of degree `≥ 4` is finitely many points and circles (DEC-295's input). For
+`bbscor:de_sitter_region_homeomorphic` the next missing inputs are a collar of each photon circle (a
+neighbourhood split by the circle into a de Sitter side and a hyperbolic side; the local charts give
+it near each photon, not globally) and Poincaré–Hopf for line fields tangent to the boundary (N55
+§ 5); `bbscor:Lclosed` needs Poincaré–Bendixson on the compactified region; `bbsprop:hyphyp` both,
+and `bbsprop:hypdegree0`. None is one dispatch; T-bbs-s45-hs-classification stays planned.
+`bbsrem:pospos` advances through §§ 2–6. Nothing else in BBS outside the author's questions is
+closer-sized (as N56 § 8).
+
+**§ 9. Rulings.** None needed for the two ready targets (both state both signs and claim no printed
+word). The sign of l.2168 remains the author's question, and is sharpened, not asked: once
+T-bbs-pospos-leaf-return fixes the frame, the « negative way » can be read either as the library's
+light-like flag of § 3 or as the regime of § 2; the author decides whether those coincide with the
+printed word.
+
+### What would settle this entry
+
+- **§ 2:** `PosposThreshold.lean` compiled, with the instance at `λ = 1`. *Refuted* if for some
+  `tanh(ζ/4) < λz₀ ≤ coth(ζ/4)` a point outside `E` never enters `E`.
+- **§ 3:** `HSPosposLink.lean` compiled: type `.lightlike false _ 2` at `x` with both flags realised
+  (`λ = ±5`), the cut-open chart onto `HS 2 ∖ closure (leaf baseU)`. *Refuted* if the chart's target
+  is not the complement of `closure ℓ`.
+- **§ 4:** `HSPosposComplete.lean`: a compact singular HS-surface with `sing = {x, y}` and apex links
+  of degree `2`.
+- **§ 5:** the direction of `F` along future `1`-leaves, then `IsoFutLeafRel` from a point of the cut
+  leaf to its image under the return map.
+- **§ 6:** an HS-isomorphism of the surgered region with `d̃S²/⟨γ̃′⟩`, or directly no closed causal
+  curve in it for `λz₀ > tanh(ζ/4)`; *refuted* by a closed `1`-leaf there.
