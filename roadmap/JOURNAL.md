@@ -2485,3 +2485,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: f8505ebc 3b3ea177 032ad9a7 7597633c
 - next: T-bbs-thierry-crunch (ready), then T-bbs-wbh-double / -circles and T-bbs-thierry-extreme-realised (their dependencies are done)
+
+## 2026-12-06 · wave of 3 · T-bbs-thierry-crunch, T-bbs-wbh-double, T-bbs-wbh-circles
+- T-bbs-thierry-crunch: closed. The antipodal HS-structure makes the double of a hyperbolic triangle a Big Crunch, so case (3) has both its sides. Audit minor
+- T-bbs-wbh-double: closed. The double of a de Sitter triangle is a SingularHSStructure on 𝕊², with dsKiteDouble as instance. Audit minor (a duplicate σ lemma, kb 0880)
+- T-bbs-wbh-circles: closed. The kite's vertex links are a black hole (btzFuture), a white hole (btzPast) and a degree-2 tachyon that is positive of record, as l.2251 says. Nothing recorded against l.2251. Audit minor (kite corollaries drop the period ends, kb 0880)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 23d4d795 50d003ae ea1f0bfd 5cc6559c
+- next: T-bbs-wbh-apex and T-bbs-thierry-extreme-realised (their dependencies are done)
