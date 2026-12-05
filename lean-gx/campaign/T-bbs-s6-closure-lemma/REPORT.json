@@ -1,0 +1,100 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s6-closure-lemma",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/ClosureEdgeless.lean",
+    "scaffold/GXScaffold.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbslem:closure_closed_edgeless_achronal",
+      "tex_lines": [
+        2362,
+        2365
+      ],
+      "status": "closed",
+      "marked": true,
+      "decls": [
+        "GX.SingularChartStructure.closure_isClosed_isEdgeless_isAchronal",
+        "GX.SingularChartStructure.closure_isClosed_isEdgeless_isAchronal_of_massive",
+        "GX.SingularChartStructure.exists_edgeCond_closure_of_mem_sing",
+        "GX.SingularChartStructure.exists_edgeCond_closure_of_notMem_sing",
+        "GX.SingularChartStructure.IsCurveIn",
+        "GX.adsCoverStructure_closure_isEdgeless_slice",
+        "GX.exists_closureEdgeless_singular_instance"
+      ],
+      "hypotheses": [
+        {
+          "paper": "M a singular AdS manifold with only massive particles and no interaction (l.2276-2277)",
+          "here": "weakened",
+          "note": "DEC-287 / DEC-267 (a): A.IsParticleStructure at kappa = -1, every cone angle (theta < 2pi unused); the massive form is the corollary closure_isClosed_isEdgeless_isAchronal_of_massive"
+        },
+        {
+          "paper": "S closed in M*",
+          "here": "reading",
+          "note": "DEC-287: S ⊆ A.regOpens and closure S ∩ A.regOpens ⊆ S"
+        },
+        {
+          "paper": "S edgeless in M*",
+          "here": "reading",
+          "note": "DEC-287 / DEC-267 (c): IsEdgelessFor with the curves of record valued in A.regOpens (IsCurveIn A R A.regOpens) for the achronal, past/future and joining classes; its local-achronality clause is carried but unused"
+        },
+        {
+          "paper": "S achronal in M*",
+          "here": "reading",
+          "note": "DEC-267 (c): A.IsAchronalIn A.regOpens S"
+        },
+        {
+          "paper": "closure S closed, edgeless, achronal in M (conclusion)",
+          "here": "carried",
+          "note": "IsClosed, A.IsEdgeless (definition of record of bbsdef:locally_achronal_subset_edgeless), (A.adsParticleCausality hA).IsAchronal and FutPast's A.IsAchronal"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.2338-2361 (the argument before the lemma): the wedge extension of l.2352-2360 is not needed and theta < 2pi is not used; read in the static chart of a line point (N42 § 4), the closure is locally the graph of a 1-Lipschitz function for the metric of H_alpha over a whole ball about the apex, for every cone angle. This is in the proof, not the statement; DEC-287 already records the generalisation to every particle structure.",
+        "l.2362-2365: the local achronality of S in M* (a clause of « edgeless ») is not used; the achronality of S in M* and the edge condition of S in M* suffice, together with closedness in M*."
+      ],
+      "questions": []
+    }
+  ],
+  "decls": [
+    "GX.SingularChartStructure.closure_isClosed_isEdgeless_isAchronal",
+    "GX.SingularChartStructure.closure_isClosed_isEdgeless_isAchronal_of_massive",
+    "GX.SingularChartStructure.exists_edgeCond_closure_of_mem_sing",
+    "GX.SingularChartStructure.exists_edgeCond_closure_of_notMem_sing",
+    "GX.SingularChartStructure.IsCurveIn",
+    "GX.adsCoverStructure_closure_isEdgeless_slice",
+    "GX.exists_closureEdgeless_singular_instance"
+  ],
+  "status": "closed",
+  "instances": [
+    "GX.adsCoverStructure_closure_isEdgeless_slice: in ũAdS₃ (sing = ∅, a particle structure vacuously) the slice {θ = 0} satisfies every hypothesis (S ⊆ M*, closed in M*, edgeless and achronal in M* for the curves valued in M*) and the conclusion holds.",
+    "GX.exists_closureEdgeless_singular_instance: the elliptic circle of cone angle π; on the static diamond domain M_c = e⁻¹(D_c) about the vertex of e(𝔢(L)) at κ = −1 with B = restrictOpens M_c (a particle structure), S = the regular part of the slice t = 0 satisfies every hypothesis, closure S meets B.sing (the vertex e⁻¹(0, apex)), and the conclusion holds: the singular branch of the proof is exercised.",
+    "IsCurveIn (new definition): instanced by the curves of both instances (the edge-condition clauses are proved for them, with the vertical segments and time-like curves of record valued in the regular part)."
+  ],
+  "findings": [
+    "l.2352-2360: the wedge construction and theta < 2pi are not needed for the lemma (in the proof, not the statement); the static-chart graph argument works for every cone angle (DEC-287).",
+    "l.2362-2365: the local achronality of S in M* is not used by the proof of edgelessness of the closure."
+  ],
+  "questions": [],
+  "extra_decls": [
+    "GX.SingularChartStructure.IsCurveIn",
+    "GX.SingularChartStructure.exists_edgeCond_closure_of_mem_sing",
+    "GX.SingularChartStructure.exists_edgeCond_closure_of_notMem_sing"
+  ],
+  "kb_proposals": [
+    "To transport a lean-causal chronology of a restricted structure to the static time, rewrite the record Causality of A.restrictOpens Mc as ((A.adsParticleCausality hA).restrict Mc).toSubtype with causality_eq_of_toPrecausality_eq and toPrecausality_restrict_toSubtype, then isCausalIso_restrict_of_chartIso and IsCausalIso.lt_top_iff; the result unfolds definitionally to staticLt, whose first field is the strict time inequality.",
+    "A single time-like curve of record gives lt ⊤ for adsParticleCausality by Relation.TransGen.single ⟨γ, hγ, fun _ _ => trivial, rfl, rfl⟩ (definitional through adsParticleCausality_toPrecausality).",
+    "For pastFor/futFor (single curves, not chains), build the curve from Causal.staticLt_of_ball inside the chart image and pull it back with clause (v) of exists_particleStaticChart; a ChartIso only yields TransGen chains.",
+    "When mem_closure_image is fed to closure_mono with a goal about Subtype.val, give closure_mono (s := ...) explicitly, or the elaborator unifies the function with Subtype.val."
+  ],
+  "notes": "All of N42 § 4 assembled; no sorry; elaborates with -DwarningAsError=true after import GX and inside the scaffold root (no name clash). Imports strict GX modules only (GX.BBS.ClosureAchronal, GX.Lorentz.StaticGraph, GX.Lorentz.ParticleStaticCurves, GX.Lorentz.StaticParticleDomain); causal_import_gate ok. The roadmap names the graduated file lean-gx/GX/Lorentz/ClosureEdgeless.lean. Marked under DEC-287 and DEC-267 (a) (c) as the dispatch allows. One import line added to scaffold/GXScaffold.lean after the StaticParticleCauchy line."
+}

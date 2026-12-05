@@ -737,3 +737,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0732](entries/0732-any-property-transported-by-iscausaliso.md) | pattern | Any property transported by IsCausalIso (GH, Tarentin, push-up, causal, Cauchy surfaces, a |
 | [0733](entries/0733-after-intro-d-t-on-a-goal-with-let-d-let.md) | pattern | After `intro D T` on a goal with `let D := …; let T := …`, a later `set W := <subterm> wit |
 | [0734](entries/0734-a-theorem-in-a-section-with-fact-0-that.md) | pattern | A theorem in a section with `[Fact (0 < α)]` that does not use it fails warningAsError (un |
+| [0735](entries/0735-isspacelikec1-is-local.md) | pattern | IsSpacelikeC1 is local |
+| [0736](entries/0736-to-transport-the-c-space-like-clause-fro.md) | pattern | To transport the C¹ space-like clause from ũAdS₃ to a restricted structure B = A.restrictO |
+| [0737](entries/0737-curve-clauses-of-record-on-a-domain-with.md) | pattern | Curve clauses of record on a domain with a static ChartIso need no window |
+| [0738](entries/0738-to-transport-a-lean-causal-chronology-of.md) | pattern | To transport a lean-causal chronology of a restricted structure to the static time, rewrit |
+| [0739](entries/0739-a-single-time-like-curve-of-record-gives.md) | pattern | A single time-like curve of record gives lt ⊤ for adsParticleCausality by Relation.TransGe |
+| [0740](entries/0740-for-pastfor-futfor-single-curves-not-cha.md) | pattern | For pastFor/futFor (single curves, not chains), build the curve from Causal.staticLt_of_ba |
+| [0741](entries/0741-when-mem-closure-image-is-fed-to-closure.md) | pattern | When mem_closure_image is fed to closure_mono with a goal about Subtype.val, give closure_ |
