@@ -2245,3 +2245,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: f097910d 53cdc378 68783f50 (ledgers last)
 - wall time: 12:35–13:40; agents in parallel: 2
 - next: T-gx-static-diamond-dedup (widened, exclusive), then the planner
+
+## 2026-12-05 14:30 · wave of 1 · T-gx-static-diamond-dedup (widened cleanup)
+- T-gx-static-diamond-dedup: one static diamond (sphDiamond = staticDiamond), the regular-chart clause folded into the strict exists_particleStaticChart, one separable chart construction, one σ-compactness instance for SphHemiCone, redundant T2/second-countable hypotheses dropped (three theorems strengthened); no statement weakened; lake build GX green; audit minor (two stale SCOPE lines and kb 0744 fixed by the master)
+- lean-gx: 246 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: b9ba7374 517d04e9
+- next: the planner (remaining engine-free BBS work); open author questions: the Geroch engine's graduation (T-ett-geroch-engine-strict), bbsprop:ghtime's levels (T-bbs-s6-ghtime), OQ-175
