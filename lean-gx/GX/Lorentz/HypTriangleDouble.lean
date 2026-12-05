@@ -60,11 +60,12 @@ surface instance is not built »). **0 `sorry`**, standard axioms only.
 
 ## SCOPE (disclosed)
 
-* **(a) No metric.** The cone metric of the double (`IsConeMetric`, a geodesic distance, hence the
+* **(a) The metric is elsewhere.** This file uses only the topology of `HypDouble` (that of `𝕊²`).
+  The distance of the double, complete, proper and geodesic, is `GX.HypTriangle.instMetricSpaceHypDouble`
+  (`GX.Lorentz.HypTriangleDoubleMetric`, topology of record unchanged); `IsConeMetric`, hence the
   Cauchy class of `M(D(t))` through `GX.Lorentz.FuchsianSpacetime` and the `M(S)` forms of
-  `bbsrem:itemize_spacelike_slice_through` in `GX.Lorentz.CylindricalEvery`) is not built: the
-  target leaves it out. The metric of `HypDouble` as a type is the round one of `𝕊²`, used only
-  for its topology.
+  `bbsrem:itemize_spacelike_slice_through` in `GX.Lorentz.CylindricalEvery`, is
+  T-bbs-hyp-double-cone-metric.
 * **(b) The row is not marked.** Its second sentence (l.2233–2253, the interaction of a white hole
   with a black hole on `Σ_m`) has no route here; the reading of « Big Bang or Big Crunch » as an
   HS-surface (the bridge `S_n ⊃ ℍ²₊ → HS²`) is T-bbs-big-bang-sphere.
