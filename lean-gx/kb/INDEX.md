@@ -713,7 +713,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0708](entries/0708-gx-vertexstaticchartiso-proves-gx-vertex.md) | pattern | GX.vertexStaticChartIso proves GX.VertexStaticChartIso outright; the ConeSliceLine results |
 | [0709](entries/0709-tarentin-and-push-up-of-a-causality-of-r.md) | pattern | Tarentin and push-up of a Causality of record of a particle structure at kappa = -1 are pr |
 | [0710](entries/0710-the-unfolded-tarentinon-crosses-a-causal.md) | pattern | The unfolded TarentinOn crosses a Causal.ChartIso on opens inside the source (GX.ParticleC |
-| [0711](entries/0711-at-a-singular-point-of-a-particle-struct.md) | pattern | At a singular point of a particle structure, exists_chartIso_static_of_mem_sing gives one  |
+| [0711](entries/0711-at-a-singular-point-of-a-particle-struct.md) | pattern | At every point of a particle structure, exists_staticChartIso gives one |
 | [0712](entries/0712-extensionfor-ofmem-re-reads-an-extension.md) | pattern | ExtensionFor.ofMem re-reads an extension in another class with the same data, and IsCommon |
 | [0713](entries/0713-the-interface-s-exists-mor-t2space-needs.md) | pattern | The interface's exists_mor_t2Space needs its class closed under restriction; for a class t |
 | [0714](entries/0714-to-refute-global-hyperbolicity-of-a-stat.md) | pattern | To refute global hyperbolicity of a static Causality ℝ × X with X non-compact of bounded d |

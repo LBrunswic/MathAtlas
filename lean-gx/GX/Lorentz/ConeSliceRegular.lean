@@ -45,7 +45,9 @@ label of its own, nothing is marked. Imports the strict `GX.BBS.PushUpRegular`,
   `coneSliceFuture` read on `(M, C)`) and **`GX.SingularChartStructure.coneSlicePast_of_notMem_sing`**
   (`coneSlicePast` at a regular point, with the additional clause `z ∉ A.sing`). Route:
   `exists_isIso_adsCover`, `IsIso.chartIso`, `isCausalIso_adsStaticHomeo`, then §§ 3–4 in
-  `ℝ × AdSHemi 2` (`GX.AdSHemi.weaklyLocallyCompactSpace`).
+  `ℝ × AdSHemi 2` (`GX.AdSHemi.weaklyLocallyCompactSpace`, a global instance for every `d`
+  (T-gx-particle-chart-dedup), so that `LocallyCompactSpace (AdSHemi d)` is found by
+  `inferInstance` through mathlib's upgrade of weak local compactness in a metric space).
 * § 6 **Instances**: `GX.adsCover_coneSlice_instance` (`ũAdS₃`, every point, both forms) and
   `GX.exists_singular_coneSlice_instance` (a regular point of the elliptic local model `e(𝔢(L))` of
   cone angle `π` at κ = −1, with its § 6 Causality, both forms).
@@ -327,6 +329,12 @@ theorem AdSHemi.weaklyLocallyCompactSpace (d : ℕ) : WeaklyLocallyCompactSpace 
       continuous_invFun := AdSHemi.continuous_of }
   exact e.isClosedEmbedding.weaklyLocallyCompactSpace
 
+attribute [instance] AdSHemi.weaklyLocallyCompactSpace
+
+/-- `LocallyCompactSpace (AdSHemi 2)` is found by instance search (weakly locally compact and
+R1, `AdSHemi 2` being metric). -/
+example : LocallyCompactSpace (GX.AdSHemi 2) := inferInstance
+
 /-! ## 4. Transfer through a chart isomorphism -/
 
 section Transfer
@@ -451,7 +459,6 @@ theorem coneSlice_of_notMem_sing (hC : C.toPrecausality = A.precausality) {y : M
   have hΦ := ChartIso.trans_isCausalIso hψC isCausalIso_adsStaticHomeo
   have hyΦ : y ∈ (ψ.trans adsStaticHomeo.toOpenPartialHomeomorph).source := by
     simp [hyψ]
-  haveI := AdSHemi.weaklyLocallyCompactSpace 2
   obtain ⟨K, hKO, hKrel, hKV⟩ := coneSlice_of_chartIso hΦ hyΦ (s := s)
     (fun O' hO' => staticCausality_coneSlice hs _ O' hO') O hyO
   refine ⟨K, hKO, fun z hz => ?_, hKV⟩

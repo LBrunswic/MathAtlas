@@ -3,6 +3,7 @@ import GX.Lorentz.StaticDomainCausal
 import GX.Lorentz.StaticDomainCauchy
 import GX.BBS.PushUpRegular
 import GX.Lorentz.CauchySlabsLevin
+import GX.Lorentz.ParticleGHLocal
 
 /-!
 # BBS § 6, research: every Causality of record of a particle structure at κ = −1 is Tarentin and has push-up, through the static chart at line points and the ũAdS₃ chart at regular points, with no T2, Cauchy surface or global hyperbolicity
@@ -12,7 +13,8 @@ Target `T-bbs-s6-pushup` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`; 
 marked**. It serves (K), `GX.SingularChartStructure.NoCorrCausal`
 (`GX/Lorentz/NoCorresponding.lean`), and DEC-283's Thm 3.13 route for `bbsprop:extension2`
 (`papers/bbs/legacy/labeled/colI_v1.tex` l.2708–2750). Imports strict `GX` modules only
-(lean-causal through them, DEC-33). **0 `sorry`**, standard axioms only.
+(lean-causal through them, DEC-33), among them `GX.Lorentz.ParticleGHLocal` for its static chart
+at every point (T-gx-particle-chart-dedup). **0 `sorry`**, standard axioms only.
 
 > Both are local, and both cross a `ChartIso`. At a singular point of a particle structure the
 > composite chart `φ ≫ e` of `ConeSliceLine.coneSlice_of_mem_sing` is a `ChartIso` onto
@@ -29,13 +31,15 @@ marked**. It serves (K), `GX.SingularChartStructure.NoCorrCausal`
   a cover by opens each Tarentin as a space makes `C` Tarentin (`le_mono`, `interior_mono`).
 * § 2 `GX.adsCoverCausality_tarentinOn`: every open set of `ũAdS₃` is Tarentin as a space
   (`isCausalIso_adsStaticHomeo`, `staticCausality_tarentinOn`).
-* § 3 **The static chart at a singular point**:
-  `GX.SingularChartStructure.exists_chartIso_static_of_mem_sing` (κ = −1, `A` a particle
-  structure, `y ∈ A.sing`): an `α > 0` and an open partial homeomorphism `Φ : M → ℝ × H_α` with
-  `y ∈ Φ.source`, a `Causal.ChartIso` from **every** Causality of record onto
-  `staticCausality H_α` (one `Φ` for all of them). Factored out of
-  `ConeSliceLine.coneSlice_of_mem_sing` (`IsIso.chartIso`, `E0.chartIso_trans`,
-  `vertexStaticChartIso`).
+* § 3 **The static chart** is not proved here: it is
+  `GX.SingularChartStructure.exists_staticChartIso` (`GX/Lorentz/ParticleGHLocal.lean`; κ = −1,
+  `A` a particle structure, **every** `x : M`): an open partial homeomorphism `Φ : M → ℝ × X`,
+  `X` a locally compact metric geodesic space (`SphHemiCone α` at a singular point, `AdSHemi 2`
+  at a regular one), with `x ∈ Φ.source` and a `Causal.ChartIso` from every Causality of record
+  onto `staticCausality X` (one `Φ` for all of them). The singular-point lemma this file once
+  proved, `exists_chartIso_static_of_mem_sing`, is its singular branch and was removed
+  (T-gx-particle-chart-dedup); § 4 reads every point off the one lemma, since
+  `staticCausality_tarentinOn` and `staticCausality.pushUp` hold for every metric geodesic `X`.
 * § 4 **Tarentin and push-up** (κ = −1, `A.IsParticleStructure`, `C.toPrecausality =
   A.precausality`): `GX.SingularChartStructure.tarentinOn_particle` (every open `W` is Tarentin as
   a space), **`…tarentin_particle`** (`C.Tarentin`), `…locallyPushUp_particle`,
@@ -54,7 +58,7 @@ marked**. It serves (K), `GX.SingularChartStructure.NoCorrCausal`
 
 | the target (roadmap, N40 § 1) | here |
 |---|---|
-| (1) `A.IsParticleStructure`, `C.toPrecausality = A.precausality`, `y ∈ A.sing`; `Φ` into `ℝ × SphHemiCone α`, `0 < α`, `y ∈ Φ.source`, `ChartIso C (staticCausality _) Φ` | ✓; ⚠ strengthened conclusion: one `Φ` for every `C` of record |
+| (1) `A.IsParticleStructure`, `C.toPrecausality = A.precausality`, `y ∈ A.sing`; `Φ` into `ℝ × SphHemiCone α`, `0 < α`, `y ∈ Φ.source`, `ChartIso C (staticCausality _) Φ` | ⚠ replaced (T-gx-particle-chart-dedup): `exists_staticChartIso` (`ParticleGHLocal`) states a static chart into `ℝ × X` for some locally compact metric geodesic `X`, its singular branch being this chart (not stated); ⚠ strengthened: one `Φ` for every `C` of record, and a static chart at every point |
 | (2) Tarentin crosses a `ChartIso` on opens inside the source; a cover by Tarentin opens | ✓ both, model-free |
 | (3) every open set of `ũAdS₃` is Tarentin | ✓ |
 | (4) `C.Tarentin` | ✓ and every open `W` Tarentin as a space |
@@ -139,57 +143,22 @@ namespace SingularChartStructure
 
 variable {M : Type*} [TopologicalSpace M] {A : SingularKStructure (-1) M}
 
-/-- **The static chart at a singular point of a particle structure** (κ = −1): `y` reads at the
-vertex of a time-like `e(𝔢(L))` through an isomorphism `φ` (`IsParticleStructure`), composed with
-the static chart at the vertex (`vertexStaticChartIso`); the composite is a `Causal.ChartIso` from
-every Causality of record onto `staticCausality H_α`, `α` the cone angle. -/
-theorem exists_chartIso_static_of_mem_sing (hA : A.IsParticleStructure) {y : M}
-    (hy : y ∈ A.sing) :
-    ∃ (α : ℝ) (hα : 0 < α),
-      haveI : Fact (0 < α) := ⟨hα⟩
-      ∃ Φ : OpenPartialHomeomorph M (ℝ × SphHemiCone α), y ∈ Φ.source ∧
-        ∀ C : Causal.Causality M, C.toPrecausality = A.precausality →
-          Causal.ChartIso C (Causal.staticCausality (SphHemiCone α)) Φ := by
-  obtain ⟨L, _, C₀, Δ, ⟨φ, hyφ, hφO, hφ⟩, hp⟩ := hA y hy
-  have hp' : Causal.Flat.minkQ (C₀.pt : Causal.Minkowski 2) < 0 := hp
-  haveI : Fact (0 < C₀.coneAngle) := ⟨C₀.coneAngle_pos_of_timelike hp'⟩
-  obtain ⟨e, hOe, he⟩ := vertexStaticChartIso L C₀ Δ hp'
-  have hTL : (Δ.liftedSusp.kSuspStructure (-1)).HasTimelikeLines := fun _ _ =>
-    ⟨L, inferInstance, C₀, Δ, OpenPartialHomeomorph.refl _, trivial,
-      SingularChartStructure.isIso_refl _, hp'⟩
-  refine ⟨C₀.coneAngle, C₀.coneAngle_pos_of_timelike hp', φ.trans e, ⟨hyφ, hOe hφO⟩,
-    fun C hC => ?_⟩
-  exact E0.chartIso_trans (hφ.chartIso hC rfl)
-    (he ((Δ.liftedSusp.kSuspStructure (-1)).adsTimelikeCausality hTL) rfl)
-
 variable {C : Causal.Causality M}
 
 /-- **Every open set of a particle structure is Tarentin as a space** (κ = −1, every Causality of
-record; lean-causal's `TarentinOn W`, unfolded): the static chart at singular points, the `ũAdS₃`
-chart at regular points, restricted to `W`. -/
+record; lean-causal's `TarentinOn W`, unfolded): the static chart at every point
+(`exists_staticChartIso`), restricted to `W`. -/
 theorem tarentinOn_particle (hA : A.IsParticleStructure)
     (hC : C.toPrecausality = A.precausality) (W : TopologicalSpace.Opens M) :
     ∀ x ∈ W, ∀ N ∈ 𝓝 x, ∃ p ∈ N, ∃ q ∈ N, x ∈ C.openDiamond W p q := by
   intro x hxW N hN
-  by_cases hx : x ∈ A.sing
-  · obtain ⟨α, hα, Φ, hxΦ, hΦ⟩ := exists_chartIso_static_of_mem_sing hA hx
-    haveI : Fact (0 < α) := ⟨hα⟩
-    have hT := ParticleCausalLocal.tarentinOn_of_chartIso (hΦ C hC)
-      (W := W ⊓ Causal.chartSource Φ) inf_le_right
-      (StaticDomainCausal.staticCausality_tarentinOn _) x ⟨hxW, hxΦ⟩ N hN
-    obtain ⟨p, hp, q, hq, hxpq⟩ := hT
-    refine ⟨p, hp, q, hq, interior_mono (fun z hz => ?_) hxpq⟩
-    rw [Causal.Causality.mem_diamond] at hz ⊢
-    exact ⟨C.le_mono inf_le_left hz.1, C.le_mono inf_le_left hz.2⟩
-  · obtain ⟨ψ, hxψ, -, hψ⟩ := exists_isIso_adsCover hx
-    have hT := ParticleCausalLocal.tarentinOn_of_chartIso
-      (hψ.chartIso hC (adsCoverStructure.regularCausality_toPrecausality _ _))
-      (W := W ⊓ Causal.chartSource ψ) inf_le_right (adsCoverCausality_tarentinOn _) x
-      ⟨hxW, hxψ⟩ N hN
-    obtain ⟨p, hp, q, hq, hxpq⟩ := hT
-    refine ⟨p, hp, q, hq, interior_mono (fun z hz => ?_) hxpq⟩
-    rw [Causal.Causality.mem_diamond] at hz ⊢
-    exact ⟨C.le_mono inf_le_left hz.1, C.le_mono inf_le_left hz.2⟩
+  obtain ⟨X, _, _, _, Φ, hxΦ, hΦ⟩ := exists_staticChartIso hA x
+  obtain ⟨p, hp, q, hq, hxpq⟩ := ParticleCausalLocal.tarentinOn_of_chartIso (hΦ C hC)
+    (W := W ⊓ Causal.chartSource Φ) inf_le_right
+    (StaticDomainCausal.staticCausality_tarentinOn _) x ⟨hxW, hxΦ⟩ N hN
+  refine ⟨p, hp, q, hq, interior_mono (fun z hz => ?_) hxpq⟩
+  rw [Causal.Causality.mem_diamond] at hz ⊢
+  exact ⟨C.le_mono inf_le_left hz.1, C.le_mono inf_le_left hz.2⟩
 
 /-- **Every Causality of record of a particle structure at κ = −1 is Tarentin.** -/
 theorem tarentin_particle (hA : A.IsParticleStructure)
@@ -197,18 +166,14 @@ theorem tarentin_particle (hA : A.IsParticleStructure)
   exact ParticleCausalLocal.tarentin_of_cover fun x =>
     ⟨⊤, trivial, tarentinOn_particle hA hC ⊤⟩
 
-/-- **Local push-up** (κ = −1): push-up on the source of the static chart at singular points
-(`pushUpOn_of_chartIso`, `staticCausality.pushUp`), on a `ũAdS₃` chart at regular points. -/
+/-- **Local push-up** (κ = −1): push-up on the source of the static chart at every point
+(`exists_staticChartIso`, `pushUpOn_of_chartIso`, `staticCausality.pushUp`). -/
 theorem locallyPushUp_particle (hA : A.IsParticleStructure)
     (hC : C.toPrecausality = A.precausality) : C.LocallyPushUp := by
   intro x
-  by_cases hx : x ∈ A.sing
-  · obtain ⟨α, hα, Φ, hxΦ, hΦ⟩ := exists_chartIso_static_of_mem_sing hA hx
-    haveI : Fact (0 < α) := ⟨hα⟩
-    exact ⟨Causal.chartSource Φ, hxΦ,
-      E0LM.pushUpOn_of_chartIso (hΦ C hC) Causal.staticCausality.pushUp⟩
-  · obtain ⟨W, hxW, -, hW⟩ := exists_pushUpOn_of_notMem_sing (A := A) hx
-    exact ⟨W, hxW, hW C hC⟩
+  obtain ⟨X, _, _, _, Φ, hxΦ, hΦ⟩ := exists_staticChartIso hA x
+  exact ⟨Causal.chartSource Φ, hxΦ,
+    E0LM.pushUpOn_of_chartIso (hΦ C hC) Causal.staticCausality.pushUp⟩
 
 /-- **Every Causality of record of a particle structure at κ = −1 has push-up**
 (`pushUp_of_locallyPushUp`, causal arc-connectedness). -/

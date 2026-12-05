@@ -1,0 +1,34 @@
+{
+  "target": "T-gx-particle-chart-dedup",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "checks": {
+    "removal": "Only GX.SingularChartStructure.exists_chartIso_static_of_mem_sing removed. grep of lean-gx/GX, lean-gx/scaffold, papers/*/certificate/*.toml, lean/, lean-causal/: no Lean use or curation entry remains (the one hit in GX is the docstring sentence recording the removal, ParticleCausalLocal.lean:40). Historical mentions only: campaign/T-bbs-s6-pushup/REPORT.json and AUDIT-1.json, campaign/T-bbs-s6-gh-local-inputs/AUDIT-1.json, roadmap.toml titles, papers/bbs/NOTES-3+1.md:6615, kb entry 0711; no tool reads campaign REPORT decl lists (grep of tools/*.py and lean-gx/scripts).",
+    "statements_unchanged": "Script comparing every theorem/def/instance header (text up to := / where) of git show HEAD:<path> against the working file, for the three files: identical for all 11 remaining decls of ParticleCausalLocal, 9 of ParticleGHLocal, 17 of ConeSliceRegular; variable/namespace/section/open lines identical, the only new scope line being the attribute. #check after the change of tarentinOn_particle, locallyPushUp_particle, exists_staticChartIso matches their HEAD source headers (same binders, same universe-polymorphic M).",
+    "instance": "AdSHemi.weaklyLocallyCompactSpace (d : ℕ) : WeaklyLocallyCompactSpace (AdSHemi d) has no instance arguments, so it cannot loop; WeaklyLocallyCompactSpace is a Prop class, so no data diamond is possible; no other instance of WeaklyLocallyCompactSpace/LocallyCompactSpace on AdSHemi exists in GX or scaffold (AdSHemi: structure in GX/BBS/AdSCoverStatic.lean:90 with instMetricSpace l.112, instGeodesicSpace l.206). The in-file example elaborates; probe also checked LocallyCompactSpace (AdSHemi d) for every d, LocallyCompactSpace (ℝ × AdSHemi 2), and the WeaklyLocallyCompactSpace search under synthInstance.maxHeartbeats 2000.",
+    "haveI_removed": "Both removed haveI (ConeSliceRegular coneSlice_of_notMem_sing, ParticleGHLocal exists_staticChartIso regular branch) were redundant: both files elaborate with -DwarningAsError=true, and no explicit use of AdSHemi.weaklyLocallyCompactSpace remains elsewhere in GX or scaffold.",
+    "dec33": "python3 scripts/causal_import_gate.py: causal_import_gate: ok (DEC-33), rc 0",
+    "scope": "git status --short lean-gx: the three dispatched files (M) and campaign/T-gx-particle-chart-dedup/ (??) only. Audit probe written in the campaign directory and deleted."
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "detail": "pgrep: no other build. taskset -c 0-11 lake build GX: Build completed successfully (8982 jobs), rc 0. taskset -c 0-11 lake env lean -DwarningAsError=true on each of the three files: no output, rc 0; no set_option in any of them. The grep hits for 'sorry' are the docstring phrase '0 `sorry`' (ConeSliceRegular.lean:13, ParticleCausalLocal.lean:17). #print axioms on tarentinOn_particle, tarentin_particle, locallyPushUp_particle, pushUp_particle, causalInputs_restrict_particle, noCorrCausal_of_globallyHyperbolic, exists_particleCausalLocal_instance, exists_staticChartIso, exists_particleGHLocal_instance, AdSHemi.weaklyLocallyCompactSpace, coneSlice_of_notMem_sing, coneSliceFuture_of_notMem_sing, coneSlicePast_of_notMem_sing: [propext, Classical.choice, Quot.sound] each."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/GX/Lorentz/ParticleCausalLocal.lean:61 (hypothesis checklist row (1))",
+      "what": "Row (1) of T-bbs-s6-pushup's checklist (Φ into ℝ × SphHemiCone α with 0 < α at y ∈ A.sing) is now marked ✓ 'through exists_staticChartIso, whose singular branch is exactly this chart'. That holds of the proof, not of the statement: exists_staticChartIso's conclusion hides X existentially (a locally compact metric geodesic X), so the library no longer carries the statement that the chart at a singular point lands in ℝ × SphHemiCone α with 0 < α. Nothing downstream needs it (no label, no use), and the removal was authorized by the roadmap and the dispatch, so this is a wording point, not a faithfulness one.",
+      "fix": "Reword the row: '(1) removed (T-gx-particle-chart-dedup); replaced by exists_staticChartIso, whose statement gives some locally compact metric geodesic X rather than naming SphHemiCone α; § 4 needs only that.'"
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/kb/entries/0711-at-a-singular-point-of-a-particle-struct.md:3,7 and lean-gx/kb/INDEX.md:716",
+      "what": "kb entry 0711 still recommends exists_chartIso_static_of_mem_sing, which no longer exists. Outside the closer's writable files, so not a scope fault; a stale pointer for future closers.",
+      "fix": "At curation, retarget 0711 to GX.SingularChartStructure.exists_staticChartIso (every point, one chart for every Causality of record) and record the new kb proposal of the REPORT (AdSHemi d is LocallyCompactSpace by inferInstance)."
+    }
+  ]
+}

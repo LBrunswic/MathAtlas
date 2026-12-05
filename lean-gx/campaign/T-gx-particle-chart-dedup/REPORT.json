@@ -1,0 +1,31 @@
+{
+  "target": "T-gx-particle-chart-dedup",
+  "package": "T-gx-particle-chart-dedup",
+  "files": ["GX/Lorentz/ParticleCausalLocal.lean", "GX/Lorentz/ParticleGHLocal.lean", "GX/Lorentz/ConeSliceRegular.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "labels": [],
+  "changes": {
+    "GX/Lorentz/ParticleCausalLocal.lean": "Adds `import GX.Lorentz.ParticleGHLocal` (no cycle: ParticleGHLocal imports VertexStaticChart and ConeSliceRegular only). Removes GX.SingularChartStructure.exists_chartIso_static_of_mem_sing (the one removal the dispatch allows; grep of GX/, scaffold/ and papers/*/certificate/curation.toml found its only uses at tarentinOn_particle and locallyPushUp_particle of this file, no curation entry). tarentinOn_particle and locallyPushUp_particle now read every point off GX.SingularChartStructure.exists_staticChartIso (no by_cases on A.sing: StaticDomainCausal.staticCausality_tarentinOn and Causal.staticCausality.pushUp hold for every metric geodesic X); statements unchanged. Module docstring: imports sentence, § 3 entry (now points to exists_staticChartIso and records the removal), hypothesis-checklist row (1), and the two theorem docstrings updated.",
+    "GX/Lorentz/ParticleGHLocal.lean": "Removes the redundant `haveI := AdSHemi.weaklyLocallyCompactSpace 2` in the regular branch of exists_staticChartIso (former l.246); statement unchanged.",
+    "GX/Lorentz/ConeSliceRegular.lean": "`attribute [instance] AdSHemi.weaklyLocallyCompactSpace` right after the theorem (declaration kept as a theorem, name and statement unchanged, so the explicit-argument uses `AdSHemi.weaklyLocallyCompactSpace 2` elsewhere still elaborate), followed by `example : LocallyCompactSpace (GX.AdSHemi 2) := inferInstance`. Removes the redundant haveI in coneSlice_of_notMem_sing (former l.454). Docstring § 5 entry notes the instance."
+  },
+  "decls_removed": ["GX.SingularChartStructure.exists_chartIso_static_of_mem_sing"],
+  "decls_added": [],
+  "instance_registered": {
+    "decl": "GX.AdSHemi.weaklyLocallyCompactSpace",
+    "how": "attribute [instance] GX.AdSHemi.weaklyLocallyCompactSpace (every d : ℕ; Prop-valued class WeaklyLocallyCompactSpace)",
+    "example": "example : LocallyCompactSpace (GX.AdSHemi 2) := inferInstance",
+    "probe": "a probe importing GX also checked `example (d : ℕ) : LocallyCompactSpace (GX.AdSHemi d) := inferInstance` (mathlib's weakly-locally-compact + R1 upgrade); probe deleted"
+  },
+  "build_log": {
+    "pgrep": "one-shot `pgrep -af \"lake build\"`: no other build running",
+    "per_file": "taskset -c 0-11 lake env lean -DwarningAsError=true on each of the three files: no output, rc 0 (no linter option set in any file)",
+    "lake_build_GX": "taskset -c 0-11 lake build GX: Build completed successfully (8982 jobs); rebuilt ConeSliceRegular and its 20 downstream modules (CommonSubEnlarge, LineStaticCausal, NoCorresponding, CauchySlabs, ConeSliceLine, GermExtLine, LineStaticDevRel, CauchySlabsLevin, CauchyStrongStep, LineStaticForward, LineStaticConverse, StaticDomainMember, LineStaticCausalLine, VertexStaticChart, CauchyClass, ParticleGHLocal, ParticleCausalLocal, ParticleLocalSC, StrongCausalEscape, GX), no error, no warning",
+    "causal_import_gate": "python3 scripts/causal_import_gate.py: causal_import_gate: ok (DEC-33)"
+  },
+  "axioms": "#print axioms on tarentinOn_particle, locallyPushUp_particle, tarentin_particle, pushUp_particle, causalInputs_restrict_particle, noCorrCausal_of_globallyHyperbolic, exists_particleCausalLocal_instance, exists_staticChartIso, exists_particleGHLocal_instance, AdSHemi.weaklyLocallyCompactSpace, coneSliceFuture_of_notMem_sing, coneSlicePast_of_notMem_sing: propext, Classical.choice, Quot.sound only. No new axiom.",
+  "extra_decls": [],
+  "kb_proposals": ["LocallyCompactSpace (GX.AdSHemi d) is now found by inferInstance (global instance GX.AdSHemi.weaklyLocallyCompactSpace in GX.Lorentz.ConeSliceRegular); no haveI needed."],
+  "notes": "Kept, though now unused inside ParticleCausalLocal: GX.adsCoverCausality_tarentinOn (public, statement unchanged) and the imports GX.Lorentz.VertexStaticChart etc. (redundant through ParticleGHLocal, harmless). The file title of ParticleCausalLocal still says 'static chart at line points and the ũAdS₃ chart at regular points', which remains true of exists_staticChartIso's two branches. No ledger label: nothing marked."
+}

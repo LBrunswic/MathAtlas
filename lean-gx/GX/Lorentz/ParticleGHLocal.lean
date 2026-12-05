@@ -243,7 +243,6 @@ theorem exists_staticChartIso (hA : A.IsParticleStructure) (x : M) :
       (hφ.chartIso (D := (Δ.liftedSusp.kSuspStructure (-1)).adsTimelikeCausality hTL) hC rfl)
       (he _ rfl)
   · obtain ⟨ψ, hxψ, -, hψ⟩ := exists_isIso_adsCover hx
-    haveI := AdSHemi.weaklyLocallyCompactSpace 2
     exact ⟨AdSHemi 2, inferInstance, inferInstance, inferInstance,
       ψ.trans adsStaticHomeo.toOpenPartialHomeomorph, by simp [hxψ], fun C hC =>
         ChartIso.trans_isCausalIso (hψ.chartIso hC rfl) isCausalIso_adsStaticHomeo⟩
