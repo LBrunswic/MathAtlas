@@ -1,0 +1,64 @@
+{
+ "target": "T-bbs-wbh-realised",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsthm:thierry",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial, as the dispatch requires (research; no curation under the label). Case (4) is checked against l.2191-2192 under DEC-293. GX.DSTriangle.double_thierryWhiteBlack covers every DSTriangle (time-like sides): IsSingularHSSurface; the space is homeomorphic to Sph2; IsCausal (HSCausal, the predicate of record); IsPositiveGlue and IsPositiveGlueEvery (DEC-250 (b)); not IsPositive, disclosed in SCOPE (c), the checklist and the REPORT; AtMostOneHypRegion; ThierryWhiteBlack (HSThierryCases l.264: both hypRegions empty and at least one past and one future BTZ-like point); and the negations of ThierryRegular, ThierryHoles and ThierryBigBang, taken from thierry_cases_pairwise_exclusive. GX.dsKiteDouble_thierryWhiteBlack adds IsFutureBTZLikeAt at vertex 0 (p, the top vertex: both sides in the past, so L = i^-(L), the paper's 'BTZ-like future singularity', l.873-876), IsPastBTZLikeAt at vertex 2 (q'), and the tachyon at vertex 1 (spacelike false 2, IsPositiveGlue, not IsPositive). It also proves that every BTZ-like point lies over p or q'. The theorem's hypotheses (causal, positive, sphere) are proved of the instance, not assumed. 'Exactly one of each' is not claimed: the docstring and REPORT leave OQ-176 open (SCOPE (a)), and the DECISIONS row OQ-176 is untouched. No-CCC proof checked: on a chart window of a future causal curve, c(u) = dsHat(devK k (gamma u)), and rfold k (c u) = dsHat(fold(gamma u)) (rfold_dsHat_devRay). The sign of <n_k, c> is a positive multiple of a continuous function, so a crossing of side k is cut at a zero by the IVT (rfold_step). On each side rfold is the identity or sigma_k, and both preserve future causality (isFutureCausal_minkRefl). A future causal vector with zero time is zero, which gives strictness, and devK is injective on its source, which gives gamma a = gamma b. The time is therefore locally monotone, hence globally monotone (monotone_of_local), and 1-periodic, hence constant; then gamma is locally constant, hence constant on R, which contradicts the CCC's non-constancy. The proof is sound. Causal curves avoid the singular set by the library definition (HSCausal docstring, disclosed there, not by this file).",
+   "status_reported": "partial"
+  },
+  {
+   "label": "bbsrem:easy_construct_singular_hyperbolic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. The second sentence on (l.2233-2251) is realised through the reading of record (the printed quadrilateral read as the double of the triangle (p, q, q'), N52 § 1, DSTriangleDouble SCOPE (b)). The REPORT and SCOPE (b) disclose that the cut-and-glue in Sigma_m is not formalized. The black hole over p, the white hole over q' and the positive-mass tachyon over q (positive in IsPositiveGlue) match l.2250-2251. The first sentence is correctly referred to ThierryRealised/ThierryCrunch.",
+   "status_reported": "partial"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "Rerun on node1. `lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/ThierryWhiteBlack.lean`: exit 0. The same file with `import GX` as its import, under warningAsError: exit 0, so no name clash with GX. `lake env lean scaffold/GXScaffold.lean`: exit 0, so no clash in the scaffold root. `lake build GXScaffold.Lorentz.ThierryWhiteBlack`: completed successfully. `scripts/causal_import_gate.py`: ok (DEC-33). The two occurrences of 'sorry' in the file are both docstring text ('0 `sorry`'); there is no set_option, axiom, admit or native_decide. `#print axioms` on double_thierryWhiteBlack, dsKiteDouble_thierryWhiteBlack, not_isPositive_double, not_hasCCC_double, isCausal_double, fold_time_local, exists_tachyon_double, dsRegions_double and SingularHSStructure.not_isFutureBTZLikeAt_of_degree_two gives [propext, Classical.choice, Quot.sound] for each. The probe file was deleted. The REPORT's decl list matches the file's theorems exactly (none missing, none extra)."
+ },
+ "scope": "git status --short: the closer's footprint is lean-gx/scaffold/GXScaffold/Lorentz/ThierryWhiteBlack.lean (new), one import line in lean-gx/scaffold/GXScaffold.lean (diff: +1 line), and lean-gx/campaign/T-bbs-wbh-realised/. The other dirty paths (papers/*/certificate/restatements.toml, RESTATED.md, restate/CHECK-*.json; roadmap/roadmap.toml status planned->active) were present before this audit and belong to the restate loop and the dispatching loop. They are not the closer's.",
+ "docstring_contract": "kb 0006 (lean-causal/kb/entries/0006): title, no marked label (correct for partial), a verbatim quote of l.2191-2192 and l.2250-2251, a hypothesis checklist with true entries (the positivity row is flagged ⚠ for IsPositive), SCOPE (a)-(d), and provenance. All are present and true. The bold-backticked items in 'Main declarations' are declaration names, not labels.",
+ "instances": "GX.dsKite is a concrete term of the strict library (GX.Lorentz.DSTriangle*), and dsKiteDouble_thierryWhiteBlack is about it, so the general theorem is not vacuous. The file introduces no new definition or hypothesis.",
+ "not_names": [
+  {
+   "name": "GX.DSTriangle.not_isPositive_double",
+   "genuine_refutation": false,
+   "why": "It refutes no printed statement. It confirms l.2251 under DEC-250 (b) and shows only that the library's IsPositive convention fails at the tachyon. Curated under a label, it would seed a false restatement candidate (tools/restate.py NEG_PART '^not_').",
+   "rename": "GX.DSTriangle.noIsPositive_double (or isPositive_double_elim)"
+  },
+  {
+   "name": "GX.SingularHSStructure.not_isFutureBTZLikeAt_of_degree_two",
+   "genuine_refutation": false,
+   "why": "A helper. It also proves the past half (¬ IsPastBTZLikeAt), so the current name is also inaccurate.",
+   "rename": "GX.SingularHSStructure.noBTZLikeAt_of_degree_two (or noFutureBTZLike_of_degree_two if the name must keep the future side; the first is accurate)"
+  },
+  {
+   "name": "GX.DSTriangle.not_hasCCC_double",
+   "genuine_refutation": false,
+   "why": "A positive result (a component of IsCausal), named in the library's not_hasCCC_of_* style (HSCausal). Under the dispatch guard it is still a helper starting with not_.",
+   "rename": "GX.DSTriangle.noCCC_double"
+  },
+  {
+   "name": "GX.DSTriangle.not_hasHighDegreeAt_double",
+   "genuine_refutation": false,
+   "why": "A positive result (the other component of IsCausal), and a helper.",
+   "rename": "GX.DSTriangle.noHighDegreeAt_double"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/ThierryWhiteBlack.lean:241, 288, 439, 506",
+   "what": "Four helper or positive lemmas start with not_ (not_isPositive_double, not_hasHighDegreeAt_double, not_hasCCC_double, SingularHSStructure.not_isFutureBTZLikeAt_of_degree_two), against the dispatch guard « name only genuine refutations not_…; a helper lemma must not start with not_ ». None refutes a printed statement: not_isPositive_double confirms l.2251 under DEC-250 (b). None is in a label's decls today, so restate.py seeds nothing now. If a curator ever lists one under bbsthm:thierry or bbsrem:easy_construct_singular_hyperbolic, the paper gets a spurious strong restatement candidate. not_isFutureBTZLikeAt_of_degree_two also proves ¬ IsPastBTZLikeAt, so its name understates what it proves.",
+   "fix": "Rename before graduation and update the docstring, the REPORT and the in-file references: noIsPositive_double, noHighDegreeAt_double, noCCC_double, SingularHSStructure.noBTZLikeAt_of_degree_two (none of these names exists in GX/ or scaffold/; grep checked)."
+  }
+ ]
+}

@@ -896,3 +896,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0891](entries/0891-to-build-an-hs-chart-at-a-singular-point.md) | pattern | To build an HS-chart at a singular point onto a tube of 𝔢(L), define the inverse map on ℝ  |
 | [0892](entries/0892-devray-k-y-is-defined-at-every-point-of.md) | pattern | devRay k y is defined at every point of the double and chartMap k (devRay k y) = y everywh |
 | [0893](entries/0893-the-kite-double-is-ispositiveglue-but-no.md) | pattern | The kite double is IsPositiveGlue but not IsPositive (GX.dsKiteDouble_isSingularHSSurface) |
+| [0894](entries/0894-to-exclude-closed-causal-curves-on-a-fol.md) | pattern | To exclude closed causal curves on a fold-built double whose side charts read fold on one  |
+| [0895](entries/0895-inside-namespace-gx-a-bare-isfuturetimel.md) | pattern | Inside namespace GX, a bare isFutureTimelike_of_minkB_neg resolves to GX.isFutureTimelike_ |
+| [0896](entries/0896-every-de-sitter-triangle-with-time-like.md) | pattern | Every de Sitter triangle with time-like sides has a top, a bottom and a middle vertex in t |

@@ -281,6 +281,7 @@ import GX.Lorentz.DSTriangle
 import GX.Lorentz.DSTriangleDouble
 import GX.Lorentz.DSTriangleCircles
 import GX.Lorentz.DSTriangleApex
+import GX.Lorentz.ThierryWhiteBlack
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
