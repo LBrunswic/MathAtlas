@@ -2334,3 +2334,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s7-cone-upper (alone in lean-gx)
+
+## 2026-12-05 23:59 · wave of 1 · T-bbs-s7-cone-upper (exclusive)
+- T-bbs-s7-cone-upper: HypConeStructure = UnorientedHypConeStructure + the upper field (DEC-290); IsUpper a theorem; the causality of M(S) is static and GH (S proper) with no extra hypothesis; a record instance on S_n; lower-plane counterexample unchanged on the unoriented layer; no weakening; lake build GX green; audit minor (kb names and a header fixed by the master)
+- lean-gx: 255 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: 18459051 ac1dcfb1
+- next: T-bbs-s7-fuchsian-levels (its dependencies now done)
