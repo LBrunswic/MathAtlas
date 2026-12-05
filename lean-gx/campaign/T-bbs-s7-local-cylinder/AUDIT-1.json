@@ -1,0 +1,39 @@
+{
+  "target": "T-bbs-s7-local-cylinder",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Row partial and unmarked: the module docstring names the label in backticks with no ** mark. The research block is met and goes further. GX.SingularChartStructure.exists_localCylinders gives, for every x of every particle structure at kappa = -1 (no Hausdorff hypothesis), one static chart e with x in e.source and one delta0 > 0, uniform in every Causality C of record. For delta in (0, delta0], U_delta = e.source ∩ e⁻¹' staticCyl (e x) delta is a local cylinder relative to V = chartSource e: open, x in U, U ⊆ V, U ≃ₜ ℝ³, caps frontier U ∩ C.Iplus V {x} and frontier U ∩ C.Iminus V {x} ≃ₜ ℂ. The caps are also computed exactly. (𝓝 x).HasBasis (IsLocalCylinder C V x) id is a fundamental family with one fixed V, which is stronger than letting V vary. The chart is a static chart in the sense of exists_separableStaticChartIso: exists_staticChartIso_disc has the same shape plus a disc clause. At regular points it uses exactly that lemma's chart (exists_isIso_adsCover then adsStaticHomeo). At line points it uses lineStaticChart at the radius of exists_lineStatic_radius', rebuilt so that (e x).2 = apex can be stated. The change of route at regular points (no recentring; a direct ball-disc lemma in AdSHemi 2) is sound. coordHomeo_image_ball_eq rewrites the ball through cos_adsSphDist as the sublevel cos R * r_y * r_v < 1 + <y,v>. For R ≤ π/2 this is convex because adsRad is convex (adsRad_convex_comb) and the right-hand side is affine. It is bounded when |y| < cos R * r_y, and that holds for R ≤ arccos(|y|/r_y)/2. mathlib's exists_homeomorph_image_interior_closure_frontier_eq_unitBall then gives the disc. The change is disclosed in the checklist row ⚠, in REPORT findings and in kb_proposals. Quoted paper text checked against colI_v1.tex l.3019-3036. The local half drops the printed 'spacelike' on the caps and the slices S±; SCOPE discloses both. IsLocalCylinder is a sensible definition: it is IsCylindrical (Cylindrical.lean l.97) with the slice clause removed, with U ⊆ V added and the futures taken relative to V. IsCylindrical.isLocalCylinder_top is true as claimed: at V = ⊤, U ⊆ ⊤ is trivial and the other five clauses are IsCylindrical's first five verbatim. It is proved by projection."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/LocalCylinder.lean: rc 0, no output; no set_option in the file",
+    "lake_build": "taskset -c 0-11 lake build GXScaffold.Lorentz.LocalCylinder: Build completed successfully (8901 jobs), no other lake build running",
+    "sorry_grep": "the only occurrence of 'sorry' is in the docstring line 17 ('0 `sorry`')",
+    "axioms": "#print axioms on all 30 declarations of the REPORT (labels.decls, extra_decls, instances): each [propext, Classical.choice, Quot.sound]; probe written under the campaign directory and deleted",
+    "name_clash": "a probe importing GX and GXScaffold.Lorentz.LocalCylinder elaborates; lake env lean scaffold/GXScaffold.lean rc 0. GX.AdSHemi.exists_ball_homeomorph_complex is distinct from GX.AdSHemi.ballPoleHomeoComplex (SphConeBall.lean l.226), GX.UnorientedHypConeStructure.exists_ball_homeomorph_complex (HypConeBall.lean l.237) and GX.HypConeStructure.{exists_ball_homeomorph_complex_of_notMem_sing, forall_exists_ball_homeomorph_complex} (HypConeBallRegular.lean): those live in different namespaces, and the AdSHemi lemma has no HypConeStructure argument, so dot notation on a HypConeStructure cannot reach it. Every other new name occurs only in this file",
+    "causal_import_gate": "ok (DEC-33)",
+    "non_vacuity": "the window lemma, checked by an audit probe at a proper window W = ball (0, of 0) 1 in ℝ × AdSHemi 2 with ρ = 1: it proves (0, of 0) ≪_W (1/2, of 0) and refutes (0, of 0) ≪_W (0, of 0), so its hypotheses are satisfiable and the iff is not trivially true. exists_localCylinder_instance is at y ∈ (Δ.liftedSusp.kSuspStructure (-1)).sing, with cone angle π and IsParticleStructure, all taken from the strict GX.exists_vertexStaticChart_instance: a genuinely singular point. isLocalCylinder_staticCyl_pole inhabits IsLocalCylinder",
+    "scope": "inside lean-gx, git status shows only M scaffold/GXScaffold.lean (a one-line import, verified by diff), ?? scaffold/GXScaffold/Lorentz/ (LocalCylinder.lean only) and ?? campaign/T-bbs-s7-local-cylinder/. The hub-wide modifications (papers/*/certificate/restatements.toml and RESTATED.md, roadmap/roadmap.toml, lean-gx GXScaffold.lean aside) belong to the /restate and /atlas-team loops and are outside this closer's files",
+    "docstring_contract": "title, quoted paper block, Main declarations, Hypothesis checklist (with ✓ and ⚠ rows) and SCOPE (disclosed) are present and true, and Provenance is given. The label is unmarked, as a partial row requires"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/Lorentz/LocalCylinder.lean:464-476",
+      "what": "GX.AdSHemi.euclideanTwoHomeoComplex (ℝ² ≃ₜ ℂ) and GX.AdSHemi.unitBallHomeoComplex (unit ball of ℝ² ≃ₜ ℂ) have nothing to do with AdSHemi, but they are placed in its namespace. After graduation these generic facts are hard to find and invite a duplicate elsewhere in GX.",
+      "fix": "At graduation, move both to the GX root namespace (or next to the existing ℝ²/ℂ helpers of Cylindrical.lean), after grepping GX/ for an existing equivalent."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/Lorentz/LocalCylinder.lean:592-602",
+      "what": "exists_localCylinders drops the LocallyCompactSpace and SeparableSpace instances on X that exists_staticChartIso_disc provides. Its statement therefore says less about the chart than the block's 'a static chart of exists_separableStaticChartIso'. The cylinders U themselves are unaffected, and so is the label's conclusion.",
+      "fix": "Optional: keep the two instances in the existential of exists_localCylinders, as exists_separableStaticChartIso does, so the chart of record is visibly the one the block names."
+    }
+  ]
+}

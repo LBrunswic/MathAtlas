@@ -811,3 +811,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0806](entries/0806-a-point-of-selfconestructure-off-the-ape.md) | pattern | A point of selfConeStructure θ off the apex is shown off the cone line by rad_eq_zero and  |
 | [0807](entries/0807-sphhemicone-is-gx-sphhemicone-polarhomeo.md) | pattern | SphHemiCone α ≃ₜ ℂ is GX.SphHemiCone.polarHomeo (the gnomonic radius tan (rad x)); every b |
 | [0808](entries/0808-balls-about-the-pole-adshemi-of-0-of-ads.md) | pattern | Balls about the pole AdSHemi.of 0 of AdSHemi 2 are discs by GX.AdSHemi.ballPoleHomeoComple |
+| [0809](entries/0809-the-static-window-lemma-gx-staticcausali.md) | pattern | The static window lemma GX.staticCausality_lt_iff_of_ball_subset (and _past) is model-free |
+| [0810](entries/0810-balls-about-every-point-of-adshemi-2-are.md) | pattern | Balls about every point of AdSHemi 2 are discs for small radius (GX.AdSHemi.exists_ball_ho |
+| [0811](entries/0811-at-a-line-point-of-a-particle-structure.md) | pattern | At a line point of a particle structure, GX.SingularChartStructure.exists_staticChartIso_a |
+| [0812](entries/0812-local-cylinders-relative-to-a-chart-sour.md) | pattern | Local cylinders relative to a chart source are GX.IsLocalCylinder C V x U; through any sta |
+| [0813](entries/0813-the-frontier-of-a-chart-preimage-inside.md) | pattern | The frontier of a chart preimage inside the source needs no Hausdorff hypothesis |
+| [0814](entries/0814-at-this-mathlib-pin-strictantion-has-lt.md) | pattern | At this mathlib pin StrictAntiOn has lt_iff_gt, not lt_iff_lt (Real.strictAntiOn_cos.lt_if |

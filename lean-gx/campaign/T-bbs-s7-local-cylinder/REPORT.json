@@ -1,0 +1,83 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-local-cylinder",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/LocalCylinder.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "tex_lines": [3031, 3040],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.SingularChartStructure.exists_localCylinders",
+        "GX.SingularChartStructure.nhds_hasBasis_isLocalCylinder",
+        "GX.IsLocalCylinder",
+        "GX.SingularChartStructure.IsCylindrical.isLocalCylinder_top"
+      ],
+      "hypotheses": [
+        {"paper": "M a singular spacetime homeomorphic to S x R", "here": "weakened", "note": "any particle structure at kappa = -1 (A.IsParticleStructure), no Hausdorff, no product structure, no global hyperbolicity"},
+        {"paper": "a spacelike slice through p exists", "here": "weakened", "note": "not used by the local half"},
+        {"paper": "partial_pm C := partial U cap I^pm(p)", "here": "reading", "note": "futures relative to the chart source V (C.Iplus V {x}), as the target specifies; the passage to C.Iplus top {x} is the global half"}
+      ],
+      "sorries": [],
+      "findings": [
+        "Contribution to the general form of bbsrem:itemize_spacelike_slice_through (colI_v1.tex l.3035-3036; N48 section 2): its local half is proved at every point x of every particle structure at kappa = -1, for every Causality of record: one chart source V containing x and delta0 > 0 such that the chart preimage U_delta of the static cylinder of radius delta <= delta0 is open, x in U_delta inside V, U_delta homeomorphic to R^3, and its caps frontier U_delta cap C.Iplus V {x}, frontier U_delta cap C.Iminus V {x} are discs, equal to the chart preimages of {s0 +- delta} x B(e x, delta); these local cylinders form a fundamental family at x (GX.SingularChartStructure.exists_localCylinders). What the row still needs is the global half: the caps for the futures relative to the whole spacetime, and the slices S+-, which is T-bbs-s7-cylindrical-general.",
+        "Check 1 of the roadmap block settled: the vertex static chart composed by exists_separableStaticChartIso is lineStaticChart at the radius of exists_lineStatic_radius' (ConeSliceLine.lean vertexStaticChartIso_of_lineStaticAgreement), and it sends every point of Susp.O to (0, apex) (lineStaticChart_apply, LineStaticCausal.lean l.646; lineStaticHomeo_of_mem_O, LineStaticChart.lean l.583). Since the chart of exists_separableStaticChartIso is existential, the construction is repeated with the clause added: GX.exists_vertexStaticChartIso_apex and GX.SingularChartStructure.exists_staticChartIso_apex_of_mem_sing ((e x).2 = apex at a line point).",
+        "Check 2 of the roadmap block, route changed (disclosed): no recentring of a regular point by an isometry of the universal cover of AdS3 is needed. Balls of radius R in (0, R0] about every point y of AdSHemi 2 are discs (GX.AdSHemi.exists_ball_homeomorph_complex, R0 = arccos(|y|/sqrt(1+|y|^2))/2): the gnomonic image of the ball is the sublevel cos R * r_y * sqrt(1+|v|^2) < 1 + <y, v>, a bounded open convex set of R^2, hence homeomorphic to the unit ball by mathlib's exists_homeomorph_image_interior_closure_frontier_eq_unitBall. The regular branch therefore uses the chart of exists_isIso_adsCover followed by adsStaticHomeo, unchanged.",
+        "The window lemma is model-free: for any metric geodesic space X and any open W of R x X with ball p rho inside W, p <<_W q iff d(p.2, q.2) < q.1 - p.1 whenever q.1 - p.1 < rho, and the past analogue (GX.staticCausality_lt_iff_of_ball_subset, GX.staticCausality_lt_iff_of_ball_subset_past); hence the caps of a static cylinder computed in W are the global ones when ball p (2 delta) lies in W (GX.frontier_staticCyl_inter_Iplus_of_ball_subset, ..._Iminus_...).",
+        "No Hausdorff hypothesis on M is used: the frontier of the chart preimage is read inside the open chart source (frontier_inter_open_inter with OpenPartialHomeomorph.preimage_frontier), and the relative futures C.Iplus V {x} lie in V."
+      ],
+      "questions": [
+        "« cylindrical neighborhoods form a fundamental family » for local cylinders: read with one fixed chart source V for the whole family, (nhds x).HasBasis (IsLocalCylinder C V x) id, which is stronger than letting V vary with U; the same V serves every Causality of record.",
+        "« topologically a ball » read U homeomorphic to EuclideanSpace R (Fin 3), and « disk » read homeomorphic to C, as in GX.SingularChartStructure.IsCylindrical (Cylindrical.lean).",
+        "« spacelike » of the caps is not treated in the local half; the caps are the chart preimages of open pieces of the levels {t = s0 +- delta}, as the cap equalities state."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.staticCausality_lt_iff_of_ball_subset",
+    "GX.staticCausality_lt_iff_of_ball_subset_past",
+    "GX.abs_fst_sub_le_of_mem_frontier_staticCyl",
+    "GX.frontier_staticCyl_inter_Iplus_of_ball_subset",
+    "GX.frontier_staticCyl_inter_Iminus_of_ball_subset",
+    "GX.isLocalCylinder_staticCyl",
+    "GX.sourcePreimageHomeo",
+    "GX.isLocalCylinder_chart",
+    "GX.exists_chart_radius",
+    "GX.nhds_hasBasis_isLocalCylinder_of_forall",
+    "GX.nhds_hasBasis_isLocalCylinder_chart",
+    "GX.AdSHemi.coordHomeo",
+    "GX.AdSHemi.coordHomeo_image_ball",
+    "GX.AdSHemi.adsRad_convex_comb",
+    "GX.AdSHemi.coordHomeo_image_ball_eq",
+    "GX.AdSHemi.convex_coord_ball",
+    "GX.AdSHemi.isBounded_coord_ball",
+    "GX.AdSHemi.euclideanTwoHomeoComplex",
+    "GX.AdSHemi.unitBallHomeoComplex",
+    "GX.AdSHemi.exists_ball_homeomorph_complex",
+    "GX.exists_vertexStaticChartIso_apex",
+    "GX.SingularChartStructure.exists_staticChartIso_apex_of_mem_sing",
+    "GX.SingularChartStructure.exists_staticChartIso_disc"
+  ],
+  "instances": [
+    "GX.AdSHemi.isLocalCylinder_staticCyl_pole : IsLocalCylinder (staticCausality (AdSHemi 2)) top (0, AdSHemi.of 0) (staticCyl (0, AdSHemi.of 0) 1) (the definition inhabited; hypothesis hW of isLocalCylinder_staticCyl at W = top, hB by AdSHemi.ballPoleHomeoComplex one_pos)",
+    "GX.AdSHemi.exists_ball_homeomorph_complex_instance (the disc hypothesis hball at the point of gnomonic coordinate (1, 0), off the pole)",
+    "GX.exists_localCylinder_instance (the vertex of the elliptic model of cone angle pi, a singular point of a particle structure with its Causality of record: a fundamental family of local cylinders; from exists_vertexStaticChart_instance)",
+    "hball at a line point: the term ⟨1, one_pos, fun R hR _ => ⟨SphHemiCone.ballApexHomeoComplex hR⟩⟩ (inside exists_staticChartIso_disc); hsub (ball (e x) (2 delta) inside e.target) is produced by exists_chart_radius; the hypotheses R <= pi/2 and |y| < cos R * r_y of convex_coord_ball / isBounded_coord_ball are discharged inside AdSHemi.exists_ball_homeomorph_complex"
+  ],
+  "kb_proposals": [
+    "The static window lemma GX.staticCausality_lt_iff_of_ball_subset (and _past) is model-free, any metric geodesic X and any open W containing ball p rho; a candidate for lean-causal's Causal/Static.lean beside staticLt_of_ball.",
+    "Balls about every point of AdSHemi 2 are discs for small radius (GX.AdSHemi.exists_ball_homeomorph_complex): the gnomonic image is a bounded open convex set and mathlib's exists_homeomorph_image_interior_closure_frontier_eq_unitBall does the rest; no recentring by an isometry of the universal cover of AdS3 is needed.",
+    "At a line point of a particle structure, GX.SingularChartStructure.exists_staticChartIso_apex_of_mem_sing gives a static chart with (e x).2 = apex; exists_staticChartIso_disc gives at every point a static chart with small discs about (e x).2.",
+    "Local cylinders relative to a chart source are GX.IsLocalCylinder C V x U; through any static ChartIso, GX.isLocalCylinder_chart computes the caps as chart preimages of {s0 +- delta} x B(e x, delta) once ball (e x) (2 delta) lies in the target.",
+    "The frontier of a chart preimage inside the source needs no Hausdorff hypothesis: frontier_inter_open_inter with OpenPartialHomeomorph.preimage_frontier.",
+    "At this mathlib pin StrictAntiOn has lt_iff_gt, not lt_iff_lt (Real.strictAntiOn_cos.lt_iff_gt)."
+  ],
+  "notes": "0 sorry, standard axioms only; passes lake env lean -DwarningAsError=true, sets no linter option, imports only strict GX modules (Cylindrical, SphConeBall, ParticleGHLocal, VertexStaticChart, LineStaticCausalLine) and Mathlib.Analysis.Convex.GaugeRescale, so it graduates to GX/Lorentz/LocalCylinder.lean as is. Elaborated after `import GX` and with the whole scaffold root: no name clash. lake build GXScaffold.Lorentz.LocalCylinder succeeded without rebuilding GX or mathlib; causal_import_gate ok. No label is marked (research target)."
+}
