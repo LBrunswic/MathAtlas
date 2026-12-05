@@ -1,0 +1,45 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-s7-itemize-every",
+  "files": ["scaffold/GXScaffold/Lorentz/CylindricalEvery.lean"],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "tex_lines": [3031, 3040],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.HypConeStructure.itemize_spacelike_slice_through",
+        "GX.HypConeStructure.nhds_hasBasis_isCylindrical_forall",
+        "GX.HypConeStructure.itemize_spacelike_slice_through_cauchy",
+        "GX.HypPlaneCone.itemize_spacelike_slice_through_offApex"
+      ],
+      "hypotheses": [
+        {"paper": "M a singular spacetime homeomorphic to S x R (l.3020)", "here": "specialised", "note": "M = M(S) = R x S over a hyperbolic cone surface of record with a compatible metric; by DEC-292 the statement of record is the general one, of which this is an instance (T-bbs-s7-cylindrical-general); hence partial, not marked"},
+        {"paper": "a spacelike slice through p exists (l.3035)", "here": "carried", "note": "the level {q.1 = p.1}: space-like of record in (a), a Cauchy surface of record in (c)"},
+        {"paper": "fundamental family of cylindrical neighbourhoods", "here": "carried", "note": "(N p).HasBasis (IsCylindrical ...) id at every point, no disc hypothesis (discs by forall_exists_ball_homeomorph_complex)"},
+        {"paper": "open retract M' with boundary S- u S+ (l.3038)", "here": "form of record DEC-291", "note": "open slab, homeomorphic to S x R, frontier S- u S+ containing the caps, closure a strong deformation retract, slab a weak deformation retract and not a retract; the printed form is refuted in strict (GX.not_isRetract_open_frontier_levels)"},
+        {"paper": "S complete", "here": "weakened in (a), (b); carried in (c)", "note": "completeness only makes the slices Cauchy surfaces of record"}
+      ],
+      "sorries": [],
+      "findings": [
+        "No new finding about the paper. The first bullet (l.3035-3036) holds at every point of M(S), with the static cylinders staticCyl p delta, delta in (0, R0], as cylindrical neighbourhoods of record; the second bullet (l.3038) holds in its DEC-291 form only, the printed open retract being already refuted in strict (GX.not_isRetract_open_frontier_levels), re-exhibited here as the conjunct not IsRetract in itemize_spacelike_slice_through_cauchy."
+      ],
+      "questions": [
+        "Reading taken for (c): « a spacelike slice through p » as a Cauchy surface of record through p (N48 section 2's proposed reading); in M(S) with S complete it is the level {q.1 = p.1}, and both S- and S+ are Cauchy surfaces of record. In (a) and (b) the weaker reading (a space-like surface of record) is used, needing no completeness. Neither reading marks the row, which waits on the general statement of record (DEC-292)."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.HypPlaneCone.itemize_spacelike_slice_through_offApex θ (for any θ with [Fact (0 < θ)]): in M(HypPlaneCone θ) with A = selfConeStructure θ, C = A.fuchsK.adsParticleCausality A.fuchsK_isParticleStructure, at p = ((0 : ℝ), mk ⟨1, 0, zero_le_one⟩): p ∉ A.fuchsK.sing (off the cone line), (b) holds, the level through p is a Cauchy surface of record, and for δ in (0, R0] staticCyl p δ is cylindrical with both slices Cauchy surfaces of record (CompleteSpace from instProperSpace). The hypotheses hM, hC are discharged by isConeMetric_self θ and adsParticleCausality_toPrecausality."
+  ],
+  "extra_decls": [],
+  "kb_proposals": [
+    "The every-point form of the cylindrical neighbourhoods of M(S) needs no disc hypothesis: compose the _of_ball / _of_forall_ball statements of GX.Lorentz.Cylindrical with HypConeStructure.forall_exists_ball_homeomorph_complex, and add cylinder_slices_of_record / corrected_slab_of_record for the Cauchy-slice reading under CompleteSpace S.",
+    "A point of selfConeStructure θ off the apex is shown off the cone line by rad_eq_zero and rad_mk (the point mk ⟨1, 0, zero_le_one⟩ has radius 1); fuchsK.sing unfolds definitionally to univ ×ˢ A.sing."
+  ],
+  "notes": "New definitions: none; new hypotheses: none (hM, hC are those of the strict Cylindrical/StaticCylinder statements). Checks: lake env lean -DwarningAsError=true on the file is clean; lake build GXScaffold.Lorentz.CylindricalEvery succeeded with no GX/mathlib rebuild; elaborated after `import GX` and through scaffold/GXScaffold.lean with no name clash; scripts/causal_import_gate.py ok. Imports only strict GX modules (GX.Lorentz.Cylindrical, GX.Lorentz.HypConeBallRegular). One import line added to scaffold/GXScaffold.lean after GXScaffold.BBS.InteractionClauseOpen. Lines over 100 characters remain only in the module title and the hypothesis table, as in the strict Cylindrical.lean. The docstring states that the M(S) form is an instance of the general statement of record (DEC-292) and does not mark the row; the curation's blocked_on for the row (which assumed marking) is for the master to update."
+}

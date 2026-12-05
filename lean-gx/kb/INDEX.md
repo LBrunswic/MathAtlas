@@ -807,3 +807,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0802](entries/0802-a-weak-deformation-retract-hatcher-ch-0.md) | pattern | A weak deformation retract (Hatcher Ch. 0) is GX.IsWeakDeformationRetract; the open slab ( |
 | [0803](entries/0803-is-gx-realprodcomplexhomeor3-continuousl.md) | pattern | ℝ × ℂ ≃ₜ ℝ³ is GX.realProdComplexHomeoR3 (ContinuousLinearEquiv.ofFinrankEq with Complex.f |
 | [0804](entries/0804-do-not-project-an-existential-with-2-2-i.md) | pattern | Do not project an existential with .2.2 in a term proof of a Prop conjunction |
+| [0805](entries/0805-the-every-point-form-of-the-cylindrical.md) | pattern | The every-point form of the cylindrical neighbourhoods of M(S) needs no disc hypothesis |
+| [0806](entries/0806-a-point-of-selfconestructure-off-the-ape.md) | pattern | A point of selfConeStructure θ off the apex is shown off the cone line by rad_eq_zero and  |
+| [0807](entries/0807-sphhemicone-is-gx-sphhemicone-polarhomeo.md) | pattern | SphHemiCone α ≃ₜ ℂ is GX.SphHemiCone.polarHomeo (the gnomonic radius tan (rad x)); every b |
+| [0808](entries/0808-balls-about-the-pole-adshemi-of-0-of-ads.md) | pattern | Balls about the pole AdSHemi.of 0 of AdSHemi 2 are discs by GX.AdSHemi.ballPoleHomeoComple |
