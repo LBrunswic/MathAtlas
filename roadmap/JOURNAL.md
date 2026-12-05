@@ -2406,3 +2406,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 77f8a6ab 73b6f568 e320e45c
 - next: T-bbs-hyp-triangle-double (its dependency is done)
+
+## 2026-12-06 · wave of 1 · T-bbs-hyp-triangle-double
+- T-bbs-hyp-triangle-double: closed. The double of every hyperbolic triangle is a HypConeStructure of record on a compact space ≃ₜ 𝕊², with three cone points of angles 2αᵢ. M(D(t)) is a singular AdS spacetime with three massive particles: § 7's first closed instance, and its first with more than one particle. bbsrem:easy_construct_singular_hyperbolic stays partial, blocked on T-bbs-big-bang-sphere (and its second sentence has no route). Audit minor (duplicate Fact instance dropped at graduation)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 74797c39 04951a6f
+- next: plan (T-bbs-big-bang-sphere is planner-owned; the cone metric of the double would give compact Cauchy slices)
