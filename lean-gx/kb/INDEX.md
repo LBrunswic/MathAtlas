@@ -951,3 +951,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0946](entries/0946-two-nonzero-vectors-give-the-same-point.md) | pattern | Two nonzero vectors give the same point of RP1 iff their cross product vanishes (GX.Pospos |
 | [0947](entries/0947-to-prove-that-a-hyperbolic-element-pushe.md) | pattern | To prove that a hyperbolic element pushes every point of an arc into a set, linearise it |
 | [0948](entries/0948-tanh-zeta-4-1-q-1-q-with-q-e-zeta-2-gx-p.md) | pattern | tanh(zeta/4) = (1 - q)/(1 + q) with q = e^(-zeta/2) (GX.Pospos.tanh_quarter) |
+| [0949](entries/0949-a-component-k-of-a-set-locally-a-line-is.md) | pattern | A component K of a set locally a line is locally homeomorphic to R as a subspace |
+| [0950](entries/0950-a-named-cited-input-over-all-types-gx-co.md) | pattern | A named cited input over all types (GX.CompactOneManifoldInput) is stated universe-polymor |
+| [0951](entries/0951-set-mem-diff-and-set-diff-empty-are-depr.md) | pattern | Set.mem_diff and Set.diff_empty are deprecated at this pin |
+| [0952](entries/0952-to-show-that-an-element-of-so0-1-2-fixin.md) | pattern | To show that an element of SO0(1,2) fixing a photon keeps the side of it on ∂ℍ²₊, go to ℝP |
+| [0953](entries/0953-on-ds-the-torus-coordinates-read-off-the.md) | pattern | On dS² ∪ ∂ℍ²± the torus coordinates read off the ℝP¹ label |
+| [0954](entries/0954-a-map-w-hstorus-given-piecewise-by-group.md) | pattern | A map W → HSTorus ζ given piecewise by group elements on open pieces is best handled throu |
+| [0955](entries/0955-for-the-hausdorff-clause-of-t2space-glue.md) | pattern | For the Hausdorff clause of t2Space_glue_iff when the second piece lives in HS 2 and the f |

@@ -1,0 +1,33 @@
+{
+  "target": "T-bbs-pospos-regular",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Status partial, not marked (no **`bbsrem:pospos`** in the module docstring), which is right: the remark claims the surgered surface with x, y and its causality (T-bbs-pospos-surgery). Against the roadmap block under DEC-296, every clause is there. (1) M1 = (K)^c in Orbits (Multiplicative Z) (HSTorus zeta), with K the image of closure(leafOver 1 u0), compact and therefore closed (isCompact_K, isClosed_K under t2Space_hsTorusOrbits); A1 = (hsTorusQuotient hzeta).toChart.restrictOpens M1 goes through DEC-281's bridge. (2) The strip V = V- u leaf u V+ is open by the side lemma (isOpen_VSet). J = {|F - F0| < zeta} has pairwise disjoint translates, since the deck shift in F is 2 zeta (HSTorus.logF_smul). V+ is shrunk by intersecting with P^{-1} of the strip. j1 (pi on V-, pi o P on V+, through q) and j2 = opensIncl are both IsIsoEmbedding (isIsoEmbedding_j1 by of_comp + isIsoEmbedding_of_forall + exists_isIso_hsTorusQuotient; isIsoEmbedding_j2 by isIsoEmbedding_opensIncl). glued is literally SingularChartStructure.glue of the two embeddings; surgered = SingularHSStructure.ofChart glued (the DEC-281 bridge); sing = empty; isHSSurface_surgered comes from isHSSurface_reg with the proved T2 instance. t2Space is genuine: it applies the (<-) direction of SingularChartStructure.t2Space_glue_iff, an iff whose third clause (no x in frontier(range j1), y in frontier(range j2) with every pair of neighbourhoods meeting through some w) is discharged by an actual separation argument. y lies on the leaf; pi y and pi(P y) are both in K; T2 separation in the torus orbit space is pulled back to HS2 through HSTorus.val and P; the case split on V+ concludes. The conclusions are unrestricted. The P hypothesis is weakened from 'P != 1 parabolic fixing x and y' to 'any P in SO0(1,2) with P u0 = u0' (P(-u0) = -u0 is proved, smul_neg_u0). This is a genuine generalisation (Lean assumes less; parabolics are covered, e.g. parab l for every l, parab_smul_baseU). It is disclosed as 'weakened' in the docstring checklist and in REPORT.json. It is not vacuous: the instance supplies a parabolic with P sigma1 != sigma1, sigma1 in V+, so the twist is non-trivial. The frame reading of the instance is fair. slUpper_conj_eq is checked: C*[[1,-2l],[0,1]] = [[1,-1-2l],[1,1-2l]] = [[1+l,-l],[l,1-l]]*C, which is N56 section 4's P_lambda at z0 = 1. kLog_mk_im gives e^F = ((a+b)/(a-b))^2, so z = (a-b)/(a+b) is the coordinate in which the deck shift 2 zeta of F is z -> e^{-zeta} z. The one unformalized identity (spinLorentz(C^-1 S C) = HS.boost 1 zeta) is disclosed in SCOPE (b) and in the REPORT's questions, as is the open sign of lambda. The general theorem holds for every P fixing u0, so the frame affects only which parabolic the instance names, not the construction. I checked the instance numerically: sigma1 has label [1 : 1/100], F ~ 0.040 in (0,1); P5 sigma1 has label [9/10 : 1/100], F ~ 0.044 in (0,1); both have X > 0."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSPosposGlue.lean: exit 0, no output; no set_option in the file",
+    "lake_build": "taskset -c 0-11 lake build GXScaffold.BBS.HSPosposGlue: Build completed successfully (no concurrent lake build at the time)",
+    "sorry": "one textual occurrence, in the module docstring ('0 `sorry`'); no sorry term",
+    "axioms": "#print axioms on all 22 REPORT decls: [propext, Classical.choice, Quot.sound] for each; the probe was written under the campaign directory and deleted",
+    "DEC-33": "imports GX.BBS.HSTorusAnnuli and GX.BBS.KStructureFamilyGlue only (strict GX); scripts/causal_import_gate.py: ok",
+    "name_clash": "a probe importing GX together with GXScaffold.BBS.HSPosposGlue elaborates; a probe importing GXScaffold.BBS.HSPhotonGlobal (olean newer than its source), GXScaffold.BBS.HSPosposGlue and GXScaffold elaborates; every declaration is in namespace GX.PosposGlue, which no other file in GX/ or scaffold/ opens; both probes were deleted",
+    "not_helpers": "no declaration named not_...",
+    "scope": "git status: in lean-gx, the new HSPosposGlue.lean, the campaign directory, and two import lines in scaffold/GXScaffold.lean (one per concurrent closer, as dispatched). The other modified paths (roadmap.toml status ready->active; papers/*/certificate/restat*) belong to the loop and the restate loop, not to this closer",
+    "docstring_contract": "hypothesis checklist and SCOPE (a)-(d) are present; the checklist uses 'weakened' for P (kb 0006 vocabulary) and its entries match the Lean"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSPosposGlue.lean:1135-1137 (docstring of five_instance)",
+      "what": "The docstring ends 'and its class is not that of π σ₁', which suggests ι₂ σ₁ ≠ ι₁ (π σ₁). The conjunction proves only the torus-level inequality orbitMk (P σ₁) ≠ orbitMk σ₁, already stated in the docstring's previous clause. The glued-space inequality follows in one line from ι₂_ne_ι₁_of_VPlus with parab_five_smul_σ₁_ne, but five_instance does not state it.",
+      "fix": "Add the conjunct ι₂_ne_ι₁_of_VPlus one_pos hsTorusX_baseU (parab_smul_baseU 5) σ₁_mem_VPlus parab_five_smul_σ₁_ne to five_instance, or drop the last clause of the docstring."
+    }
+  ]
+}

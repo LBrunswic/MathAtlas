@@ -210,6 +210,8 @@ import GX.BBS.HSPhotonApexArcs
 import GX.BBS.HSPhotonRegular
 import GX.BBS.HSPhotonSingular
 import GX.BBS.PosposReturnMap
+import GX.BBS.HSPhotonGlobal
+import GX.BBS.HSPosposGlue
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient
