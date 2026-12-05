@@ -1,0 +1,106 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-fuchsian-chart",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/FuchsianChart.lean",
+  "scaffold/GXScaffold.lean (one import line added)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.fuchsChart",
+  "GX.chartIso_fuchsChart",
+  "GX.isCausalIso_fuchsChart",
+  "GX.cos_sphLaw_fuchs_sub",
+  "GX.hypLaw_le_iff_sphLaw_fuchs",
+  "GX.hypLaw_lt_iff_sphLaw_fuchs",
+  "GX.dist_le_iff_fuchsMap",
+  "GX.dist_lt_iff_fuchsMap",
+  "GX.image_fuchsChart",
+  "GX.fuchsChart_preimage_slice",
+  "GX.fuchsChart_image_slice",
+  "GX.fuchsMap_apex",
+  "GX.fuchsAdSChart",
+  "GX.image_fuchsAdSChart",
+  "GX.chartIso_fuchsAdSChart",
+  "GX.adsCoverMap_fuchsAdSChart",
+  "GX.hypPlanePt_mem",
+  "GX.kPolar_hypPlanePt_adsNormalVec",
+  "GX.kPolar_hypPlanePt",
+  "GX.chartIso_fuchsChart_pi",
+  "GX.chartIso_fuchsChart_three_pi",
+  "GX.fuchs_instance"
+ ],
+ "status": "closed",
+ "statement_map": [
+  {
+   "roadmap": "Psi_alpha : R x HypPlaneCone alpha -> R x SphHemiCone alpha, tan tau = sinh s / cosh r, tan sigma = sinh r / cosh s, phi unchanged",
+   "here": "GX.fuchsMap / GX.fuchsChart (well defined at the apex through GX.fuchsSpace)"
+  },
+  {
+   "roadmap": "a homeomorphism onto the static domain {|tau| < pi/2 - sigma}",
+   "here": "GX.fuchsChart : OpenPartialHomeomorph, source univ, target GX.fuchsDomain alpha (the staticDomain of isCauchySurfaceOn_staticDomain_timeBound); GX.image_fuchsChart; inverse GX.fuchsInvMap (sinh s = sin tau / W, sinh r = sin sigma / W, W = sqrt(cos^2 sigma - sin^2 tau))"
+  },
+  {
+   "roadmap": "a causal isomorphism from staticCausality (HypPlaneCone alpha) onto the restriction of staticCausality (SphHemiCone alpha) to it",
+   "here": "GX.chartIso_fuchsChart (Causal.ChartIso, every open set, both relations) and GX.isCausalIso_fuchsChart (Causal.IsCausalIso onto (staticCausality H_alpha).restrict (fuchsDomain alpha), on subtypes); hypothesis [Fact (0 < alpha)] only (the geodesic-space instances)"
+  },
+  {
+   "roadmap": "the exact identity d_hyp <= |Delta s| <=> d_sph <= |Delta tau|, both laws through min(delta, pi), including the strict form",
+   "here": "GX.cos_sphLaw_fuchs_sub: cos d_sph - cos Delta tau = (cosh Delta s - cosh d_hyp)/(K1 K2), any angle; oriented forms GX.hypLaw_le_iff_sphLaw_fuchs and GX.hypLaw_lt_iff_sphLaw_fuchs (d_hyp <= s2 - s1 iff d_sph <= tau2 - tau1; same with <)"
+  },
+  {
+   "roadmap": "the slice s = 0 onto tau = 0",
+   "here": "GX.fuchsChart_preimage_slice, GX.fuchsChart_image_slice (image is the whole slice {tau = 0} of R x H_alpha)"
+  },
+  {
+   "roadmap": "at alpha = 2pi, composed with sphHemiConeTwoPiIso and adsStaticHomeo, the paper's normal evolution F onto adsStaticDomain",
+   "here": "GX.fuchsAdSChart; GX.image_fuchsAdSChart (image = adsStaticDomain); GX.chartIso_fuchsAdSChart (ChartIso onto adsCoverCausality); GX.adsCoverMap_fuchsAdSChart (in R^{2,2}: pi(Psi(s, x)) = cos t x + sin t n, t = arctan(sinh s)); x(r, theta) on AdS_3 cap n-perp (GX.hypPlanePt_mem, GX.kPolar_hypPlanePt_adsNormalVec) and isometric (GX.kPolar_hypPlanePt)"
+  }
+ ],
+ "instances": [
+  "GX.chartIso_fuchsChart_pi : the chart at alpha = pi (Fact (0 < pi) from pi_pos)",
+  "GX.chartIso_fuchsChart_three_pi : the chart at alpha = 3pi",
+  "GX.chartIso_fuchsAdSChart : alpha = 2pi, into the universal cover of AdS_3",
+  "GX.fuchs_instance : s1 = 0, s2 = 2, r = 1, angle pi/2: hypLaw 1 1 (pi/2) <= 2 and the corresponding sphLaw <= tau2 - tau1",
+  "the hypotheses of GX.chartIso_staticCausality_of_dist are inhabited by GX.fuchsChart (GX.dist_le_iff_fuchsMap, GX.dist_lt_iff_fuchsMap); those of GX.staticLe_image / GX.staticLt_image by fuchsMap on univ and by (fuchsChart alpha).symm on the domain"
+ ],
+ "findings": [
+  "No printed statement is refuted. The planner's identity (N44 section 3) is confirmed in a sharper form: cos d_sph - cos(tau2 - tau1) = (cosh(s2 - s1) - cosh d_hyp)/(K1 K2) with K_i = sqrt(1 + sinh^2 s_i + sinh^2 r_i), and K is the same normaliser for (cos tau, sin tau) and (cos sigma, sin sigma): cos tau = cosh r/K, sin tau = sinh s/K, cos sigma = cosh s/K, sin sigma = sinh r/K.",
+  "The paper's l.2817-2818 (F is a diffeomorphism onto an open domain of AdS_3) leaves the domain unnamed; lifted to the universal cover it is exactly adsStaticDomain = {|theta| + d(Y, Y0) < pi/2}, the domain of dependence of the slice theta = 0 (GX.image_fuchsAdSChart). This is a precision of the statement, not a correction."
+ ],
+ "questions": [
+  "Reading of 'causal isomorphism onto the restriction': taken as a Causal.ChartIso with source all of R x HypPlaneCone alpha and target the static domain (every open set, both relations), plus the subtype form Causal.IsCausalIso onto (staticCausality H_alpha).restrict (fuchsDomain alpha) (GX.isCausalIso_fuchsChart).",
+  "The time is s in R, not the paper's t in (-pi/2, pi/2); t = arctan(sinh s) (reading (b) of N44 section 3), used explicitly in GX.adsCoverMap_fuchsAdSChart.",
+  "At alpha = 2pi the paper's S is parametrised by x(r, theta) = (cosh r, 0, sinh r e^{i theta}) (an isometric parametrisation by HypPlaneCone (2pi), GX.kPolar_hypPlanePt); it is not composed with GX.hypPlaneConeTwoPiIso, and surjectivity of x onto S is not stated."
+ ],
+ "extra_decls": [
+  "GX.staticLe_image",
+  "GX.staticLt_image",
+  "GX.chartIso_staticCausality_of_dist",
+  "GX.HypPlaneCone.mk_eq_mk_iff_polar",
+  "GX.SphHemiCone.mk_eq_mk_iff_polar",
+  "GX.eq_of_angDist_eq_zero",
+  "GX.HypPlaneCone.continuous_rad",
+  "GX.sin_le_sin_of_add_le",
+  "GX.sin_le_sin_of_neg_le_add",
+  "GX.abs_arctan",
+  "GX.cos_arctan_div",
+  "GX.sin_arctan_div",
+  "GX.inner_repr_toCircle"
+ ],
+ "kb_proposals": [
+  "A map of static spacetimes over geodesic spaces that carries both global relations (d <= Delta t and d < Delta t, both ways on its source) is a Causal.ChartIso: GX.chartIso_staticCausality_of_dist in GXScaffold/Lorentz/FuchsianChart.lean, model-free, a candidate for lean-causal (with GX.staticLe_image and GX.staticLt_image).",
+  "Continuity of a map between two separation-quotient cones is easiest through continuous_iff_continuous_dist: write the distance of the images as a continuous function of the coordinates (here arccos or arcosh of a law-of-cosines identity) and never touch the quotient.",
+  "Points of HypPlaneCone and SphHemiCone are equal iff the radii agree and, off the apex, the directions agree: HypPlaneCone.mk_eq_mk_iff_polar, SphHemiCone.mk_eq_mk_iff_polar; this makes lifts through the separation quotient one-liners.",
+  "Inside namespace GX a theorem named Continuous.foo is GX.Continuous.foo and dot notation on a Continuous term does not find it; name compositional continuity lemmas continuous_foo_comp instead.",
+  "SphHemiCone.continuous_rad already exists (GX/Lorentz/LineStaticCausal.lean l.203); do not redeclare it in a module that may share an import closure with it."
+ ],
+ "notes": "0 sorry, standard axioms only; passes lake env lean -DwarningAsError=true, sets no option; lake build GXScaffold.Lorentz.FuchsianChart green; elaborates after import GX and inside the whole scaffold root; scripts/causal_import_gate.py ok. Imports only strict modules: GX.Lorentz.HypPlaneCone, GX.Lorentz.ConeSliceRegular (ChartIso.trans_isCausalIso), GX.Lorentz.StaticParticleDomain (isCausalIso_restrict_of_chartIso). Ready to graduate to GX/Lorentz/FuchsianChart.lean as is."
+}

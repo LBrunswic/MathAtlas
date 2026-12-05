@@ -760,3 +760,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0755](entries/0755-the-hyperbolic-law-of-cosines-gx-hyplaw.md) | pattern | The hyperbolic law of cosines GX.hypLaw r s a = arcosh(cosh r cosh s − sinh r sinh s cos a |
 | [0756](entries/0756-the-hyperbolic-geodesic-of-a-cone-sector.md) | pattern | The hyperbolic geodesic of a cone sector is the hyperboloid arc (sinh((1−s)D)u + sinh(sD)v |
 | [0757](entries/0757-hypplanecone-2-is-gx-hypplaneconetwopiis.md) | pattern | HypPlaneCone (2π) ≃ᵢ ℍ is GX.hypPlaneConeTwoPiIso (apex ↦ I), inverse through cay, 2·artan |
+| [0758](entries/0758-a-map-of-static-spacetimes-over-geodesic.md) | pattern | A map of static spacetimes over geodesic spaces that carries both global relations (d <= D |
+| [0759](entries/0759-continuity-of-a-map-between-two-separati.md) | pattern | Continuity of a map between two separation-quotient cones is easiest through continuous_if |
+| [0760](entries/0760-points-of-hypplanecone-and-sphhemicone-a.md) | pattern | Points of HypPlaneCone and SphHemiCone are equal iff the radii agree and, off the apex, th |
+| [0761](entries/0761-inside-namespace-gx-a-theorem-named-cont.md) | pattern | Inside namespace GX a theorem named Continuous.foo is GX.Continuous.foo and dot notation o |
+| [0762](entries/0762-sphhemicone-continuous-rad-already-exist.md) | pattern | SphHemiCone.continuous_rad already exists (GX/Lorentz/LineStaticCausal.lean l.203); do not |
