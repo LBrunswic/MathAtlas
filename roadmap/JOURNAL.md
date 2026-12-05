@@ -2380,3 +2380,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - planner: N48. The statement of record of bbsrem:itemize_spacelike_slice_through is the general form (DEC-292, delegated); its M(S) form is an instance. The general route needs local cylinders in the static charts and global push-offs of a Cauchy slice (§ 6.4, behind T-bbs-s6-ghtime). Ready: T-bbs-s7-itemize-every (M(S) at every point, the slices Cauchy when S is complete) and T-bbs-s7-sph-cone-ball (SphHemiCone α ≃ₜ ℂ). Planned: T-bbs-s7-local-cylinder, T-bbs-s7-cylindrical-general, T-bbs-s7-surgery-cor, T-bbs-s7-pp
 - gates: roadmap ✓, registers ✓ (no Lean)
 - next: wave of T-bbs-s7-itemize-every and T-bbs-s7-sph-cone-ball
+
+## 2026-12-06 · wave of 2 · T-bbs-s7-itemize-every, T-bbs-s7-sph-cone-ball
+- T-bbs-s7-itemize-every: closed. bbsrem:itemize_spacelike_slice_through holds in M(S) at every point, with Cauchy slices when S is complete. The row stays partial under DEC-292 (the general form is the statement of record). Audit clean
+- T-bbs-s7-sph-cone-ball: research closed (SphHemiCone α ≃ₜ ℂ; balls about the apex and about the AdSHemi pole are discs). Audit minor: its short names repeat HypPlaneCone's (kb 0807)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 8056661d 7b14862d 97d26060
+- next: T-bbs-s7-local-cylinder (its dependency is done); the general form then waits on § 6.4's push-offs (T-bbs-s6-ghtime, the author's)
