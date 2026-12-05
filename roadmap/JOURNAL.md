@@ -2447,3 +2447,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - Readings under DEC-213 are disclosed. Case (2) is read with the proof's « at least one de Sitter region » (l.2219); that reading is ruled when the cases target lands
 - gates: roadmap ✓ (no Lean)
 - next: wave of the two
+
+## 2026-12-06 · wave of 2 · T-bbs-btz-hs-sphere, T-bbs-hs-regions
+- T-bbs-btz-hs-sphere: closed. BTZ-like circles of both orientations exist, and their suspensions are causal positive HS-spheres. Audit clean
+- T-bbs-hs-regions: closed. The hyperbolic, de Sitter and photon parts of every singular HS-structure form a chart-independent partition; the parts are open, and the regions are their connected components. Audit minor (checklist row)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 03c7f3be fd843968 5c88f710
+- next: T-bbs-thierry-cases (its dependency is done); then T-bbs-thierry-realised
