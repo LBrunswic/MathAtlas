@@ -2174,3 +2174,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 02f638ff c7c55983 8a050296 159ed3c7 (ledgers last)
 - wall time: 06:15–07:10; agents in parallel: 3
 - next: the planner (strong causality of a Cauchy-class member, T-bbs-s6-cauchy-strongly-causal, owner planner)
+
+## 2026-12-05 07:40 · plan (BBS, thirty-fourth)
+- planner: N41, a route to strong causality for members of the Cauchy class without limit curves: escape at a fixed scale (§ 2), propagation by Tarentin (§ 3), none on the surface (§ 4), off the surface through the engine's chain with a predicate (§ 5), good local opens at every particle point (§ 6); GH without the engine re-examined and not proposed (§ 7)
+- ready: T-bbs-sc-escape (StrongCausalEscape), T-bbs-sc-cauchy-step (CauchyStrongStep), T-bbs-s6-particle-local-sc (ParticleLocalSC), T-gx-particle-chart-dedup (exclusive cleanup: one static-chart lemma, a global AdSHemi instance); planned T-bbs-s6-cauchy-sc-assembly (needs the strict engine and the pin bump)
+- question for the author, with T-ett-geroch-engine-strict: should the engine's graduation include the predicate form of exists_antitone_chain, and the model-free strong-causality theorem live in lean-causal?
+- no delegated ruling
+- gates: roadmap ✓, atlas ✓ (no Lean)
+- next: T-bbs-sc-escape, T-bbs-sc-cauchy-step, T-bbs-s6-particle-local-sc

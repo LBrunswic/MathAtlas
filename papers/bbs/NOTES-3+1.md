@@ -6770,3 +6770,323 @@ strong causality.
 
 **What would settle § 4.** A DEC row naming the loop. Then the strict file in lean-causal, and
 lean-gx green at the new pin.
+
+## N41 (2026-12-04) — after `ParticleCausalLocal`, `ParticleGHLocal` and `CauchyClass`: strong causality of a member of the Cauchy class has a route without limit curves; a failure of strong causality escapes every compact neighbourhood that lies in a locally strongly causal, causally closed open set, the escape propagates along the failure to the past (Tarentin, push-up), it cannot occur on the Cauchy surface, and the engine's chain machinery, read with « strong causality fails » as its property, carries it to the surface; the static chart gives every point such an open set; GH directly, without the engine, is still not worth writing
+
+*The planner's entry (plan of 2026-12-05, BBS, thirty-fourth), for T-bbs-s6-cauchy-strongly-causal
+(routed), the new targets T-bbs-sc-escape, T-bbs-sc-cauchy-step and T-bbs-s6-particle-local-sc
+(ready), T-bbs-s6-cauchy-sc-assembly (planned) and the cleanup T-gx-particle-chart-dedup (ready,
+exclusive). **[l]** quotes a strict declaration of lean-gx at the hub's `HEAD` eada711f, or of
+lean-causal at lean-gx's pin 51cbb004 (read in `lean-gx/.lake/packages/Causal/lean-causal/`), with
+file and line; **[s]** quotes lean-causal's scaffold at `HEAD`
+(`lean-causal/scaffold/CausalScaffold/GerochEquiv.lean`); **[p]** quotes the paper
+(`papers/bbs/legacy/labeled/colI_v1.tex`). **[r]** is the planner's reasoning, checked against
+the declarations it names, not compiled. No earlier entry is edited.*
+
+### Outcome
+
+- **Searched, nothing to reuse.** No theorem of lean-causal (pin and `HEAD`, strict and scaffold)
+  or of lean-gx concludes `StronglyCausal` from a Cauchy surface. The strict conclusions of
+  `StronglyCausal` are: the static model, the timelike line, Galileo for `n = 0`, invariance under
+  causal isomorphisms, and the lifting theorems of `Causal/StrongCausalityLifts.lean` (pin) and
+  `Causal/StrongCausalityLiftsCurves.lean` (`HEAD` only). A lift needs a monotone map to a strongly
+  causal space whose preimages form a neighbourhood basis. A time function into `ℝ` is not such a
+  map, and none is at hand before GH anyway.
+- **§ 1. Where the engine uses strong causality.** In two places only. (a) `exists_isOpen` turns
+  local causal closedness of `≤_U` into closedness of the global `≤` near each point. (b)
+  `tendsto_of_mapClusterPt_of_chain` makes a decreasing chain converge to its cluster points.
+  Strong causality is global. The four inputs below replace it, and each is local or is a property
+  of record.
+- **§ 2. Escape at a fixed scale [r].** Take `W` open, with `≤_W` closed in `W × W` and
+  `StronglyCausalOn W`. If strong causality fails at `y ∈ W`, it fails at the scale of every
+  compact `N ⊆ W` with `y ∈ int N`. There are `a_n, b_n → y` with a causal curve from `a_n` to
+  `b_n` that leaves `N`. Its first exit `e_n` and last re-entry `f_n` lie on `∂N`, and a
+  subsequence converges to `e, f ∈ ∂N`. Local closedness then gives `y ≤ e` and `f ≤ y`.
+- **§ 3. Propagation [r].** With Tarentin and `J^±` of open sets open, strong causality also
+  fails at `f`, and dually at `e`.
+- **§ 4. Not on the surface [r].** At a point `s` of an acausal `S` with `J^±(S)` closed,
+  `e ∈ J⁺(S) ∖ S` and `f ∈ J⁻(S) ∖ S`. So `e_n ≤ f_n` joins `J⁺(S) ∖ J⁻(S)` to
+  `J⁻(S) ∖ J⁺(S)`, which acausality forbids. Strong causality holds at every point of `S`.
+- **§ 5. Off the surface [r].** Let `P` be the failure set, and take `y ∈ P ∩ (J⁺(S) ∖ S)`.
+  § 2 and § 3 give `f ∈ P ∩ J⁺(S)` on `∂N` with `f ≤ y`, and § 4 puts `f` off `S`. That is a step
+  of the engine's `exists_antitone_chain`, with the closure condition replaced by a hereditary
+  predicate on balls. The chain has no limit. `exists_inextensible_above_chain` lays an
+  inextensible causal curve above it, and that curve meets `S` above a chain point of
+  `J⁺(S) ∖ S`, against acausality. The past side is the dual. So `P = ∅`.
+- **§ 6. The BBS input [r].** At every point of a particle structure there are arbitrarily small
+  such `W`:
+  - `exists_staticChartIso` gives a static chart;
+  - a vertical diamond is causally convex (`staticCausality_causallyClosedNear`);
+  - the static model is strongly causal (`staticCausality.stronglyCausal`), and `StronglyCausalOn`
+    crosses a `ChartIso`.
+- **§ 7. GH without the engine.** Still no. § 5 already needs the engine's chain lemmas, so the
+  strong-causality route waits on the same graduation and pin bump as GH. Proving GH in lean-gx
+  would rewrite the rest of the engine.
+- **Classical routes, why not.** Each of the three named in the brief fails here:
+  - A time function from the Cauchy surface, by Geroch's splitting, needs a causal flow.
+    lean-causal's `SingularSplitting` takes one as a hypothesis, and none is built for particle
+    structures. The paper's own proof of `bbsprop:ghtime` perturbs smooth metrics, which the
+    Causality framework has no counterpart for.
+  - The domain-of-dependence proof uses limit curves.
+  - The route taken here is the third: local strong causality from the static charts, plus a
+    global no-almost-closed-curve argument that uses the engine's chain in place of limit curves.
+- **Targets:**
+  - ready: T-bbs-sc-escape (§ 2, model-free), T-bbs-sc-cauchy-step (§§ 3–4 and the `J⁺(S)` clause
+    of § 5, model-free), T-bbs-s6-particle-local-sc (§ 6);
+  - ready, exclusive: T-gx-particle-chart-dedup (the audit's cleanup);
+  - planned: T-bbs-s6-cauchy-sc-assembly (§ 5), on the three and on T-gx-causal-pin-bump-geroch.
+
+  No reading of the paper is proposed. OQ-175 and T-ett-geroch-engine-strict are untouched.
+
+### 1. Where the engine uses strong causality
+
+**[l]** lean-causal `Causal/Properties.lean` l.105–106: « def StronglyCausal : Prop :=
+  ∀ (p : M), ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧ C.CausallyConvexIn V ⊤ »; l.99–100: « def
+CausallyConvexIn (V : Set M) (U : Opens M) : Prop :=
+  V ⊆ U ∧ ∀ p ∈ V, ∀ q ∈ V, C.diamond U p q ⊆ V ».
+
+**[s]** l.159–161: « theorem LocallyCausallyClosed.exists_isOpen (hL : C.LocallyCausallyClosed)
+    (hSC : C.StronglyCausal) (hC : C.CausallyArcConnected) {N : Set M} (hN : N ∈ 𝓝 p) : »;
+l.571–572: « theorem tendsto_of_mapClusterPt_of_chain (hSC : C.StronglyCausal) {z : ℕ → M}
+    (hz : ∀ k, C.le ⊤ (z (k + 1)) (z k)) {y : M} (hy : MapClusterPt y atTop z) : ». Every other
+`hSC` of the section `Engine` is passed on to these two, or is `hSC.isCausal`.
+
+**[r]** So the engine wants « `≤_M` closed near every point » (`hloc` in
+`not_pastUnboundedAt_of_isCauchySurface`, l.600–605). Under causal arc-connectedness and local
+compactness, that is equivalent to strong causality. One direction is `exists_isOpen`. For the
+other:
+- take a compact `K` near `p` on which `≤_M` is closed, and `W` open with `p ∈ W ⊆ K`;
+- if no neighbourhood `V` of `p` has its hull `J⁺(V) ∩ J⁻(V)` inside `W`, take curves from
+  `a_V ∈ V` through a point outside `W` back to `b_V ∈ V`;
+- their first exits `e_V` from `W` cluster at some `e ∈ ∂W`;
+- closedness on `K` gives `p ≤ e ≤ p`, so `e = p` by causality, which is impossible.
+
+Nothing is gained by trading one hypothesis for the other: closedness of `≤_M` near `p` is
+exactly the global information that strong causality carries. The rest of this entry proves
+strong causality itself.
+
+### 2. Escape at a fixed scale
+
+**[l]** lean-causal `Causal/DiamondConfinement.lean` l.371–372: « def StronglyCausalOn (W : Opens
+M) : Prop :=
+  ∀ p ∈ W, ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧ C.CausallyConvexIn V W »; `Causal/ArcConnected.lean`
+l.127–130: « def CausallyArcConnectedOn (W : Opens M) : Prop :=
+  ∀ U : Opens M, U ≤ W → ∀ p q : M,
+    (C.le U p q ↔ ∃ c : ℝ → M, C.CausalCurveOn U c 0 1 ∧ c 0 = p ∧ c 1 = q) ∧ »;
+`Causal/Inextensible.lean` l.626–628: « theorem le_of_causallyConvexIn (hC :
+C.CausallyArcConnected) {V : Set M} {N : Opens M}
+    (hV : C.CausallyConvexIn V ⊤) (hVN : V ⊆ N) {x y : M} (hx : x ∈ V) (hy : y ∈ V)
+    (hxy : C.le ⊤ x y) : C.le N x y := by » (its proof reads a curve lying in `N` as one of `N`).
+
+**[r]** Call an open `W` *good* if `closure {z | C.le W z.1 z.2} ∩ W ×ˢ W ⊆ {z | C.le W z.1 z.2}`
+(the unfolded `IsCausallyClosedOn W`) and `C.StronglyCausalOn W`. Let `C` be causally
+arc-connected.
+
+*(2a) The local criterion.* Let `W` be good, `N ⊆ W` and `y ∈ W`. Suppose some `V₀ ∈ 𝓝 y` has
+`J_M(a, b) ⊆ N` for all `a, b ∈ V₀`. Then strong causality holds at `y`. Proof:
+- Given `U ∈ 𝓝 y`, `StronglyCausalOn W` gives `V' ∈ 𝓝 y`, `V' ⊆ U ∩ V₀`, causally convex in `W`.
+- Take `x, z ∈ V'` and `u ∈ J_M(x, z)`. The curves `x → u → z` stay in `J_M(x, z) ⊆ N ⊆ W`,
+  because every point `v` on them has `x ≤ v ≤ z`.
+- So `x ≤_W u ≤_W z`, hence `u ∈ V'`, and `V'` is causally convex in `M`.
+
+The failure is therefore witnessed at the scale of `N`, whatever the size of the neighbourhood
+`U₀` that witnessed it.
+
+*(2b) The escape.* Assume `M` first countable, `W` good, `N ⊆ W` compact, `y ∈ int N`, and strong
+causality failing at `y`. By (2a), for `V_n` a basis at `y` inside `int N`, there are
+`a_n, b_n ∈ V_n` and `c_n ∈ J_M(a_n, b_n) ∖ N`. Follow a curve from `a_n` to `c_n`:
+- its first parameter on `∂N` gives `e_n`, with `a_n ≤_W e_n` (the arc up to it lies in `N`) and
+  `e_n ≤ c_n`;
+- following a curve from `c_n` to `b_n`, the last parameter on `∂N` gives `f_n`, with `c_n ≤ f_n`
+  and `f_n ≤_W b_n`.
+
+`∂N` is compact, so a subsequence has `e_n → e`, `f_n → f` in `∂N`. Local closedness on `W` gives
+`y ≤_W e` and `f ≤_W y`, hence `y ≤ e` and `f ≤ y` with `e ≠ y ≠ f`, and `a_n ≤ e_n ≤ f_n ≤ b_n`.
+The data `(a_n, b_n, e_n, f_n, e, f)` is the **escape at `y` through `N`**. The engine's
+`exists_mem_frontier_of_le_of_notMem` (**[s]** l.219) finds a frontier point without the arc in
+`N`. The first-exit form here needs the infimum of the exit parameters.
+
+### 3. Propagation
+
+**[l]** lean-causal `Causal/Properties.lean` l.116–117: « def Tarentin : Prop :=
+  ∀ (x : M), ∀ U ∈ 𝓝 x, ∃ p ∈ U, ∃ q ∈ U, x ∈ C.openDiamond ⊤ p q »; l.80: « def openDiamond (U
+: Opens M) (p q : M) : Set M := interior (C.diamond U p q) ». `Causal/LemmaKBare.lean` l.287–288:
+« theorem isOpen_Jplus_of_pushUp (hpush : C.PushUp) (hZm : ∀ p : M, p ∈ C.Zminus) (V : Opens M) :
+    IsOpen (C.Jplus ⊤ V) := by »; `GX/Lorentz/CauchySlabs.lean` l.123–124: « theorem
+isOpen_Jminus_of_pushUp_of_mem_Zplus (hP : C.PushUp) (hZ : ∀ p, p ∈ C.Zplus)
+    {W : Set M} (hW : IsOpen W) : IsOpen (C.Jminus ⊤ W) := ».
+
+**[r]** Assume `M` is T2, `C` is Tarentin, `J⁺` of open sets is open, and there is an escape at
+`y` with `f ≠ y`. Then strong causality fails at `f`. Proof:
+- Take disjoint opens `O_f ∋ f` and `O_y ∋ y`, and any `V ∈ 𝓝 f` with `V ⊆ O_f`.
+- Tarentin gives `r, r' ∈ V` with `f ∈ O := interior J(r, r')`.
+- `J⁺(O)` is open, contains `y` (since `f ≤ y`), and lies in `J⁺(r)`.
+- So for large `n`: `a_n ∈ J⁺(O)`, `a_n ∈ O_y`, hence `a_n ∉ V`; and `f_n ∈ V`.
+- Then `r ≤ a_n ≤ f_n` with `r, f_n ∈ V` and `a_n ∉ V`, so `V` is not causally convex.
+
+Since `V` was arbitrary, `O_f` witnesses the failure at `f`. The dual, with `J⁻` of open sets open
+and `e`, gives failure at `e`. A Lorentzian reader recognises the classical fact that the failure
+set of strong causality is a union of null geodesics, inextensible in both directions (Hawking and
+Ellis, Prop. 6.4.6, not archived and not quoted). Here only one frontier point at each scale is
+needed, never a curve.
+
+### 4. Not on the surface
+
+**[l]** lean-causal `Causal/CauchyExtension.lean` l.77: « def IsAcausal (S : Set M) : Prop := ∀ x
+∈ S, ∀ y ∈ S, C.le ⊤ x y → x = y ». `Causal/CauchySeparation.lean` l.93:
+« theorem IsCauchySurface.cover_of_t1_secondCountable [T1Space M] [SecondCountableTopology M] »,
+l.283: « theorem IsCauchySurface.sigma_separe_of_nonemptyChronalCones [T2Space M] ».
+`GX/BBS/CauchySurface.lean`, `IsCauchySurfaceFor` carries « `C.IsAcausal S ∧` ».
+
+**[r]** Let `C` be causal, `S` acausal, `J^±(S)` closed and `M = J⁺(S) ∪ J⁻(S)`. Suppose there is
+an escape at `s ∈ S` with `e ≠ s ≠ f`. Then:
+- `J⁺(S) ∩ J⁻(S) = S`: from `σ ≤ x ≤ σ'` acausality gives `σ = σ'`, then causality `x = σ`.
+- `s ≤ e` with `e ≠ s` puts `e ∈ J⁺(S) ∖ S`, so `e ∉ J⁻(S)`. Likewise `f ∈ J⁻(S)`, `f ∉ J⁺(S)`.
+- Both sets are closed, so for large `n`: `e_n ∉ J⁻(S)`, hence `e_n ∈ J⁺(S)`; and `f_n ∉ J⁺(S)`,
+  hence `f_n ∈ J⁻(S)`.
+- Then `σ ≤ e_n ≤ f_n ≤ σ'` with `σ, σ' ∈ S`. So `σ = σ'` and `e_n = σ ∈ J⁻(S)`, a contradiction.
+
+With § 2 at a good `W ∋ s`, strong causality holds at every point of `S`. This is the content of
+the paper's « since $S$ is achronal, $l$ cannot be periodic » (**[p]** l.2494), made local.
+
+### 5. Off the surface: the engine's chain
+
+**[s]** l.366–371: « theorem exists_antitone_chain [MetrizableSpace M] {R : Set (M × M)}
+    (hloc : ∀ p : M, ∃ K ∈ 𝓝 p, IsCompact K ∧ closure R ∩ (K ×ˢ K) ⊆ R) {P : Set M}
+    (hstep : ∀ y ∈ P, ∀ N : Set M, IsCompact N → y ∈ interior N → closure R ∩ (N ×ˢ N) ⊆ R →
+      ∃ z ∈ frontier N, (z, y) ∈ R ∧ z ∈ P) {x : M} (hx : x ∈ P) : »; l.530–533: « theorem
+exists_inextensible_above_chain [T1Space M] [SecondCountableTopology M]
+    (hC : C.CausallyArcConnected) (hcaus : C.IsCausal) {z : ℕ → M}
+    (hz : ∀ k, C.le ⊤ (z (k + 1)) (z k)) (hne : ∀ k, z (k + 1) ≠ z k)
+    (hlim : ∀ y, ¬ Tendsto z atTop (𝓝 y)) : ». lean-causal `Causal/Cauchy.lean` l.73–74: « def
+IsCauchySurfaceOn (W : Opens M) (S : Set M) : Prop :=
+  ∀ (I : Set ℝ) (c : ℝ → M), C.Inextensible W I c → ∃! x, x ∈ c '' I ∩ S ».
+
+**[r]** `exists_antitone_chain` uses `hloc` only through the predicate
+`g a s := IsCompact (closedBall a s) ∧ closure R ∩ (closedBall a s ×ˢ closedBall a s) ⊆ R`. The
+proof needs two facts about `g`:
+- it is hereditary under inclusion of balls (`hmono`);
+- it holds at some radius at every point (`hpos`).
+
+The **predicate form** asks those two facts of any `g`, and the same proof goes through. Take
+`g a s := IsCompact (closedBall a s) ∧ ∃ W good, closedBall a s ⊆ W`. Hereditary is trivial.
+`hpos` comes from local compactness and one good `W` at each point.
+
+Now let `P = {y | strong causality fails at y} ∩ (J⁺(S) ∖ S)`. The step at `y ∈ P`, `N` an
+admissible ball:
+- the escape (§ 2) gives `f ∈ ∂N` with `f ≤ y`, `f ≠ y`;
+- by § 3, strong causality fails at `f`;
+- `a_n → y` and `J⁺(S) ∖ S = M ∖ J⁻(S)` is open, so for large `n`, `a_n ∈ J⁺(S)`, hence
+  `f_n ∈ J⁺(S)` and `f ∈ J⁺(S)` (closed);
+- by § 4, `f ∉ S`.
+
+So `f ∈ P`. The chain `z_k ∈ P` decreases strictly and has no limit.
+`exists_inextensible_above_chain` gives an inextensible `G` with every point above some `z_k`.
+`G` meets `S` at `w`, so `z_k ≤ w` for some `k`. But `σ ≤ z_k ≤ w` with `σ, w ∈ S` forces
+`z_k = w ∈ S`, a contradiction. Hence no point of `J⁺(S) ∖ S` fails. The dual covers
+`J⁻(S) ∖ S`, using:
+- `dual_isCauchySurfaceOn`, lean-causal `Causal/CauchyDual.lean` l.73;
+- `dual_stronglyCausal`, `Causal/Properties.lean` l.195;
+- `dual_stronglyCausalOn`, `Causal/DiamondConfinement.lean` l.396.
+
+With § 4 and the cover, the theorem follows.
+
+*Theorem (model-free, [r]).* Assume:
+- `M` is T2, second countable, locally compact and metrizable;
+- `C` is causal, causally arc-connected and Tarentin;
+- `J^±` of open sets are open;
+- every point has a good open `W`;
+- `S` is an acausal Cauchy surface with `J^±(S)` closed.
+
+Then `C.StronglyCausal`.
+
+It strengthens the engine: the engine's `hSC` is replaced by local hypotheses and Tarentin. Its
+natural home is lean-causal, beside the engine. **Sanity check** against the library's
+counterexamples:
+- The loop fan (`Causal/GHWithoutTarentin.lean`) is GH with a time function and not strongly
+  causal. It is not Tarentin, and `≤_W` is not closed near the origin: the tents' initial arcs
+  converge to a vertical arc on which the origin lies on no arc.
+- Chronological Minkowski space is not locally causally closed
+  (`chronoMinkowski_not_locallyCausallyClosed`, cited in **[s]** l.48).
+
+Neither is a counterexample.
+
+### 6. The BBS input: good open sets at every point
+
+**[l]** `GX/Lorentz/ParticleGHLocal.lean` l.227–231: « theorem exists_staticChartIso (hA :
+A.IsParticleStructure) (x : M) :
+    ∃ (X : Type) (_ : MetricSpace X) (_ : Causal.GeodesicSpace X) (_ : LocallyCompactSpace X)
+      (e : OpenPartialHomeomorph M (ℝ × X)), x ∈ e.source ∧
+      ∀ C : Causal.Causality M, C.toPrecausality = A.precausality →
+        Causal.ChartIso C (Causal.staticCausality X) e := by »; l.270–271, `causallyClosedNear_of_
+isParticleStructure`, which gives every neighbourhood an open `U` with `≤_U` closed. lean-causal
+`Causal/Static.lean` l.862: « theorem stronglyCausal : (staticCausality X).StronglyCausal := by »;
+`Causal/DiamondConfinement.lean` l.380: « theorem stronglyCausalOn_top : C.StronglyCausalOn ⊤ ↔
+C.StronglyCausal := », l.385, `StronglyCausalOn.mono`.
+
+**[r]** In `ℝ × X` every open set is `StronglyCausalOn`: take `stronglyCausal`, then
+`stronglyCausalOn_top`, then `mono`. A `ChartIso` carries `StronglyCausalOn` from
+`chartImage e V` back to any open `V ≤ chartSource e`. Pull back a causally convex `V'` as
+`e⁻¹(V') ∩ V`: a `W`-diamond maps into the image's diamond. This is
+`tarentinOn_of_chartIso`'s pattern (`GX/Lorentz/ParticleCausalLocal.lean` l.93).
+
+Apply `causallyClosedNear_of_isParticleStructure` to `N ∩ e.source`. The open `U` it returns lies
+in the chart's source, so it is good. Every point of a particle structure at κ = −1 therefore has
+arbitrarily small good open sets, for every Causality of record, with no T2, countability or
+Cauchy hypothesis. In passing this proves lean-causal's `LocallyStronglyCausal` for particle
+structures.
+
+**The member's inputs to the theorem of § 5**, with their sources:
+
+| input | source |
+|---|---|
+| T2, second countable | the class |
+| locally compact | `ParticleGHLocal.locallyCompactSpace_of_isParticleStructure` |
+| metrizable | `ParticleGHLocal.metrizableSpace_of_isParticleStructure` |
+| causal | the class |
+| causally arc-connected | `GX/BBS/CauchyConvex.lean` l.120 |
+| Tarentin, push-up | `ParticleCausalLocal`; `J^±` of open sets open with `Z^±` (`IsParticleStructure.mem_Zminus_inter_Zplus`) |
+| `S` | the Cauchy surface of record, acausal by `IsCauchySurfaceFor` |
+| `J^±(S)` closed | `sigma_separe_of_nonemptyChronalCones` |
+| good open sets | § 6 |
+
+### 7. GH directly, without the engine
+
+**[r]** N40 § 3 judged a lean-gx proof of GH from compact diamonds a duplicate of the engine. With
+strong causality routed, the engine's remaining content is:
+- `not_pastUnboundedAt_of_isCauchySurface`;
+- `isClosed_Jplus_singleton_of_isCauchySurface`;
+- the step lemmas, about l.191–715 of **[s]**.
+
+Its chain lemmas are also what § 5 uses. So the strong-causality assembly and GH wait on the same
+graduation (T-ett-geroch-engine-strict, the author's question) and the same pin bump
+(T-gx-causal-pin-bump-geroch). A second GH proof in lean-gx would rewrite those 500 lines and
+gain nothing on the critical path. Not proposed.
+
+The model-free pieces of §§ 2–4 do not need the engine (their imports are strict at the pin), so
+they can be written now:
+- T-bbs-sc-escape: `GX/Lorentz/StrongCausalEscape.lean`;
+- T-bbs-sc-cauchy-step: `GX/Lorentz/CauchyStrongStep.lean`, which takes the escape data as
+  explicit hypotheses, so it is independent of the first;
+- T-bbs-s6-particle-local-sc: `GX/Lorentz/ParticleLocalSC.lean`.
+
+The assembly of § 5, `GX/Lorentz/CauchyStronglyCausal.lean`, waits on the pin bump.
+
+### What would settle this entry
+
+- **§ 2:** a compiled `StrongCausalEscape.lean`, with:
+  - (2a) `stronglyCausalAt_of_forall_diamond_subset`;
+  - (2b) the escape, for every compact `N` inside a good `W`.
+
+  *Refuted* if (2a) fails. That needs a curve between two points of `V₀` that is not a curve of
+  `W` although it lies in `N ⊆ W`, which `CausallyArcConnectedOn` (every `U ≤ ⊤`) excludes.
+- **§ 3:** propagation compiled. *Refuted* by a T2 Tarentin space with `J⁺` of opens open where an
+  escape's `f` keeps strong causality.
+- **§ 4:** the contradiction compiled. *Refuted* by an escape at a point of an acausal surface
+  whose `J^±` are closed and cover `M`.
+- **§ 5:** the theorem compiled after the pin bump, and its corollary
+  `StronglyCausal D` for every member of `cauchyExtensionTargets`. Then T-bbs-s6-cbg-causal-inputs
+  is the engine applied, and `bbsprop:extension2` for DEC-279's class has no research step left.
+  *Refuted* by a member of the Cauchy class that is not strongly causal. That would also refute
+  `bbsdef:singular_ads_spacetime_globally`'s use at l.2465 together with Geroch's (iii)⇒(i).
+- **§ 6:** a compiled `ParticleLocalSC.lean` with the elliptic local model as instance.
