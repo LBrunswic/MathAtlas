@@ -2360,3 +2360,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - planner: N47. The cylindrical neighbourhoods of M(S) start the § 7 surgery. The printed « open retract M′ with boundary S₋ ∪ S₊ » cannot hold in a Hausdorff space (the range of a retraction is closed); the proposed form is the open slab with its closure a retract (a ruling is needed only before T-bbs-s7-cylindrical marks). Ready: T-bbs-s7-cone-ball (HypPlaneCone α ≃ₜ ℂ), T-bbs-s7-static-cylinder. Planned: T-bbs-s7-regular-ball, T-bbs-s7-cylindrical, T-bbs-s7-surgery-key (waits on T-3p1-theta-graduate, the author's)
 - gates: roadmap ✓ (no Lean)
 - next: wave of T-bbs-s7-cone-ball and T-bbs-s7-static-cylinder
+
+## 2026-12-06 · wave of 2 · T-bbs-s7-cone-ball, T-bbs-s7-static-cylinder
+- T-bbs-s7-cone-ball: research closed (HypPlaneCone α ≃ₜ ℂ; small balls about a cone point are discs); audit clean
+- T-bbs-s7-static-cylinder: research closed (static cylinders of M(S) with the causal clauses of l.3024–3027; the printed « open retract » of l.3038 refuted, form of record DEC-291, delegated, proved); audit minor, fixed before graduation. bbsdef:singular_spacetime_homeomorphic_neighborhood and bbsrem:itemize_spacelike_slice_through curated partial, blocked on T-bbs-s7-cylindrical; the refutation is added to T-restate-held-curation (/restate holds papers/bbs)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 8f96281b a100b2bc 82a1acf8
+- next: no BBS closer ready; plan (T-bbs-s7-regular-ball now unblocked, then T-bbs-s7-cylindrical)
