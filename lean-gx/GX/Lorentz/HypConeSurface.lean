@@ -3,13 +3,16 @@ import GX.Lorentz.LineStaticCausal
 import GX.BBS.SingularAdS
 
 /-!
-# BBS § 7.1, the hyperbolic cone surface of record: a singular `(G_n, S_n)`-structure, `S_n = n^⊥ ∩ AdS₃` and `G_n` the stabiliser of `n` in `G₋₁`, whose singular points have cone charts onto the model cone `HypPlaneCone α`, with a compatible metric
+# BBS § 7.1, the hyperbolic cone surface of record: a singular `(G_n, S_n)`-structure, `S_n = n^⊥ ∩ AdS₃` and `G_n` the stabiliser of `n` in `G₋₁`, whose singular points have cone charts onto the model cone `HypPlaneCone α` and whose charts land in the upper sheet of `S_n`, with a compatible metric
 
 Target `T-bbs-s7-cone-surface` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`; route
 `papers/bbs/NOTES-3+1.md` N45 § 1, N44 § 3; DEC-213, DEC-214, DEC-288 (a)). No ledger label of
 `colI_v1.tex` is certified here and nothing is marked: this is the surface layer of
 `bbslem:spacetime_particle_corresponding_singular` (l.2791–2820), under the reading of record
 DEC-288 (a) (« S is any complete hyperbolic cone surface with any discrete set of cone points »).
+Refactored by target `T-bbs-s7-cone-upper` (N46 § 3, DEC-290: « the hyperbolic cone surfaces of
+record are time-oriented: their charts land in the upper sheet hypUpper = {x₀ > 0} »): the
+unoriented layer `GX.UnorientedHypConeStructure` and the field `upper` of the definition of record.
 **0 `sorry`**, standard axioms only.
 
 > Let $S$ be a hyperbolic surface with one cone point $p$ of angle $\theta$. Denote by $\mu$ the
@@ -39,15 +42,23 @@ DEC-288 (a) (« S is any complete hyperbolic cone surface with any discrete set 
   multiples of `α` (`GX.HypPlaneCone.hypSectorChart_compat`).
 * **(c) The model cone** `GX.hypConeStructure α : SingularChartStructure G_n S_n (HypPlaneCone α)`,
   `sing = {apex}` (`GX.hypConeStructure_sing`), atlas `GX.hypConeAtlas α`.
-* **(d) The definition of record** `GX.HypConeStructure S` (a singular `(G_n, S_n)`-structure and
-  a cone chart at every singular point); the cone points are closed
-  (`GX.HypConeStructure.isClosed_sing`) and discrete (`GX.HypConeStructure.discreteTopology_sing`;
-  a cone chart meets the singular set in its centre only, `…source_inter_sing`); the compatible
-  metric `GX.HypConeStructure.IsConeMetric` (locally the model distance in an atlas chart or in a
-  cone chart).
+* **(d) The unoriented layer** `GX.UnorientedHypConeStructure S` (a singular `(G_n, S_n)`-structure
+  and a cone chart at every singular point, charts in either sheet; non-record); the cone points
+  are closed (`GX.UnorientedHypConeStructure.isClosed_sing`) and discrete
+  (`GX.UnorientedHypConeStructure.discreteTopology_sing`; a cone chart meets the singular set in its
+  centre only, `…source_inter_sing`); the compatible metric `GX.UnorientedHypConeStructure.IsConeMetric`
+  (locally the model distance in an atlas chart or in a cone chart); the time orientation
+  `GX.UnorientedHypConeStructure.IsUpper` (every atlas chart in the upper sheet).
+* **The definition of record** `GX.HypConeStructure S` (DEC-290): an unoriented structure with the
+  field `upper` (every atlas chart lands in `GX.hypUpper`); `GX.HypConeStructure.isUpper`. Every
+  result on the unoriented layer applies to it by inheritance (`A.IsConeMetric`, `A.sing`, …).
 * **(e) Instances** — `GX.HypPlaneCone.selfConeStructure α` (one cone point, the apex, cone chart
-  the identity) with its metric compatible (`GX.HypPlaneCone.isConeMetric_self`: sector charts off
-  the apex); `GX.hypSnConeStructure` (`S_n`, no cone point); at `α = π, 2π, 3π`:
+  the identity; upper through the sector charts, `GX.hypPlaneEmb_fst_pos`) with its metric
+  compatible (`GX.HypPlaneCone.isConeMetric_self`: sector charts off the apex); with no cone point,
+  `GX.hypPlaneUpperStructure` (`HypPlaneCone (2π)`, the chart `hypPlaneOPH` onto the upper sheet) and
+  `GX.hypSnUpperStructure` (`S_n`, both sheets charted onto the upper one: the identity on
+  `GX.hypUpper`, the antipodal map `GX.hypSnNeg` on `GX.hypLower`); `GX.hypSnConeStructure` (`S_n`,
+  the identity chart on both sheets) is unoriented only; at `α = π, 2π, 3π`:
   `GX.exists_hypConeStructure_instances`.
 
 ## Hypothesis checklist
@@ -59,10 +70,13 @@ DEC-288 (a) (« S is any complete hyperbolic cone surface with any discrete set 
 | the metric `μ` | ✓ a compatible datum `IsConeMetric` for `[MetricSpace S]` (DEC-84 pattern), not a field |
 | sector charts with `δ ≤ min(α/4, π/2)`, isometric | ✓ |
 | chart changes in `G_n` | ✓ rotations of the space plane, `det = 1`, time orientation kept |
+| « $S$ » is modelled on one sheet of $S_n$ (N45 § 1, DEC-290) | ✓ the field `upper` of `HypConeStructure`: every atlas chart lands in `hypUpper`; the unoriented layer keeps both sheets |
 
 ## SCOPE (disclosed)
 
-* **(0) Two sheets.** `hypSnDist = arcosh kPolar` is the hyperbolic distance on each sheet of `S_n`
+* **(0) Two sheets.** The structures of record chart into the upper sheet only (the field
+  `upper`); `GX.UnorientedHypConeStructure` admits both, and `GX.hypSnConeStructure` uses both.
+  `hypSnDist = arcosh kPolar` is the hyperbolic distance on each sheet of `S_n`
   only: across the sheets it is not a distance (it vanishes at `(1,0,0)`, `(−1,0,0)`). `HypSn` also
   carries the ambient subtype metric, which is not this distance: a compatible metric is always the
   datum of `IsConeMetric`, never `HypSn`'s ambient one.
@@ -714,20 +728,22 @@ theorem hypConeStructure_sing (α : ℝ) [Fact (0 < α)] :
 
 /-! ## 7. Hyperbolic cone structures: the definition of record -/
 
-/-- **A hyperbolic cone structure** on `S` (the definition of record, N45 § 1): a singular
+/-- **An unoriented hyperbolic cone structure** on `S` (N45 § 1, non-record): a singular
 `(G_n, S_n)`-structure whose every singular point `p` has a cone chart, an isomorphism `φ` of a
 neighbourhood of `p` onto an open set of the model cone `HypPlaneCone α` (`α > 0`, the cone angle)
-with `p ↦ apex` (the 2-dimensional `IsSingLinePointVia`). -/
-structure HypConeStructure (S : Type*) [TopologicalSpace S] extends
+with `p ↦ apex` (the 2-dimensional `IsSingLinePointVia`). Its atlas charts may land in either sheet
+of `S_n`; the definition of record, `GX.HypConeStructure`, adds that they land in the upper one
+(DEC-290). -/
+structure UnorientedHypConeStructure (S : Type*) [TopologicalSpace S] extends
     SingularChartStructure hypGn HypSn S where
   /-- every singular point is a cone point -/
   cone : ∀ p ∈ sing, ∃ (α : ℝ) (_ : Fact (0 < α)) (φ : OpenPartialHomeomorph S (HypPlaneCone α)),
     p ∈ φ.source ∧ φ p = HypPlaneCone.apex ∧
       toSingularChartStructure.IsIso (hypConeStructure α) φ
 
-namespace HypConeStructure
+namespace UnorientedHypConeStructure
 
-variable {S : Type*} [TopologicalSpace S] (A : HypConeStructure S)
+variable {S : Type*} [TopologicalSpace S] (A : UnorientedHypConeStructure S)
 
 /-- **The cone points are closed.** -/
 theorem isClosed_sing : IsClosed A.sing := A.toSingularChartStructure.isClosed_sing
@@ -765,12 +781,35 @@ theorem discreteTopology_sing : DiscreteTopology A.sing := by
 /-- **A compatible metric** (the DEC-84 pattern): every point has a neighbourhood on which the
 distance is the model distance read in one chart, an atlas chart (the distance `GX.hypSnDist` of
 `S_n`) or a cone chart (the distance of `HypPlaneCone α`). -/
-def IsConeMetric {S : Type*} [MetricSpace S] (A : HypConeStructure S) : Prop :=
+def IsConeMetric {S : Type*} [MetricSpace S] (A : UnorientedHypConeStructure S) : Prop :=
   ∀ x : S, ∃ V ∈ 𝓝 x,
     (∃ e ∈ A.atlas, V ⊆ e.source ∧ ∀ a ∈ V, ∀ b ∈ V, dist a b = hypSnDist (e a) (e b)) ∨
     (∃ (α : ℝ) (_ : Fact (0 < α)) (φ : OpenPartialHomeomorph S (HypPlaneCone α)),
       V ⊆ φ.source ∧ A.toSingularChartStructure.IsIso (hypConeStructure α) φ ∧
         ∀ a ∈ V, ∀ b ∈ V, dist a b = dist (φ a) (φ b))
+
+/-- **Upper (time-oriented)**: every atlas chart lands in the upper sheet `{x₀ > 0}` of `S_n`. On
+that sheet the normal `n` is future (`kTime p n = x₀`); on the lower sheet it is past. -/
+def IsUpper : Prop := ∀ e ∈ A.atlas, ∀ x ∈ e.source, e x ∈ hypUpper
+
+end UnorientedHypConeStructure
+
+/-- **A hyperbolic cone structure** on `S` (the definition of record, N45 § 1, DEC-290): an
+unoriented hyperbolic cone structure (`GX.UnorientedHypConeStructure`: a singular
+`(G_n, S_n)`-structure with a cone chart onto `HypPlaneCone α` at every singular point) whose atlas
+charts land in the upper sheet `GX.hypUpper = {x₀ > 0}` of `S_n` (time-oriented: the normal
+evolution runs to the future). -/
+structure HypConeStructure (S : Type*) [TopologicalSpace S] extends
+    UnorientedHypConeStructure S where
+  /-- every atlas chart lands in the upper sheet (DEC-290) -/
+  upper : ∀ e ∈ atlas, ∀ x ∈ e.source, e x ∈ hypUpper
+
+namespace HypConeStructure
+
+variable {S : Type*} [TopologicalSpace S] (A : HypConeStructure S)
+
+/-- **A hyperbolic cone structure of record is upper** (the field `upper`). -/
+theorem isUpper : A.IsUpper := A.upper
 
 end HypConeStructure
 
@@ -781,11 +820,16 @@ namespace HypPlaneCone
 variable (α : ℝ) [Fact (0 < α)]
 
 /-- **The model cone is a hyperbolic cone structure** with one cone point, the apex, of angle `α`
-(the cone chart the identity): the printed « one cone point ». -/
+(the cone chart the identity): the printed « one cone point ». It is upper: its sector charts land
+in the upper sheet (`GX.hypPlaneEmb_fst_pos`). -/
 def selfConeStructure : HypConeStructure (HypPlaneCone α) where
   toSingularChartStructure := hypConeStructure α
   cone p hp := ⟨α, inferInstance, OpenPartialHomeomorph.refl _, mem_univ p, hp,
     (hypConeStructure α).isIso_refl⟩
+  upper := by
+    rintro _ ⟨φ₀, δ, h1, h2, rfl⟩ x -
+    rw [hypSectorChart_apply]
+    exact hypPlaneEmb_fst_pos _
 
 theorem selfConeStructure_sing : (selfConeStructure α).sing = {apex} := rfl
 
@@ -806,8 +850,10 @@ theorem isConeMetric_self : (selfConeStructure α).IsConeMetric := by
 
 end HypPlaneCone
 
-/-- **`S_n` with no cone point**: the identity chart. -/
-def hypSnConeStructure : HypConeStructure HypSn where
+/-- **`S_n` with no cone point, unoriented**: the identity chart, on both sheets. It is not upper
+(a point of the lower sheet is its own image); the record instances on `S_n` and on the upper
+sheet are `GX.hypSnUpperStructure` and `GX.hypPlaneUpperStructure`. -/
+def hypSnConeStructure : UnorientedHypConeStructure HypSn where
   sing := ∅
   atlas := {OpenPartialHomeomorph.refl HypSn}
   compatible e he e' he' := by
@@ -817,6 +863,105 @@ def hypSnConeStructure : HypConeStructure HypSn where
       ⟨1, Eventually.of_forall fun z => (one_smul hypGn z).symm⟩
   support_eq := by simp [support]
   cone _ h := absurd h (notMem_empty _)
+
+/-- **The upper plane**: `HypPlaneCone (2π)` with no cone point, the one chart `hypPlaneOPH`
+onto the upper sheet; a hyperbolic cone structure of record. -/
+def hypPlaneUpperStructure : HypConeStructure (HypPlaneCone (2 * π)) where
+  sing := ∅
+  atlas := {hypPlaneOPH}
+  compatible e he e' he' := by
+    rw [mem_singleton_iff] at he he'
+    subst he he'
+    exact symm_trans_mem_gxGroupoid fun _ _ =>
+      ⟨1, Eventually.of_forall fun z => (one_smul hypGn _).symm⟩
+  support_eq := by simp [support, hypPlaneOPH]
+  cone _ h := absurd h (notMem_empty _)
+  upper := by
+    rintro e he x -
+    rw [show e = hypPlaneOPH from he]
+    exact hypPlaneEmb_fst_pos x
+
+/-- `S_n` is symmetric: `x ∈ S_n → −x ∈ S_n`. -/
+theorem neg_mem_hypSnSet {x : KAmb 2} (hx : x ∈ hypSnSet) : -x ∈ hypSnSet := by
+  rw [mem_hypSnSet_iff] at hx ⊢
+  refine ⟨?_, ?_⟩
+  · show -x.2.1 = 0
+    rw [hx.1, neg_zero]
+  · show (-x.1) ^ 2 - ‖-x.2.2‖ ^ 2 = 1
+    rw [neg_sq, norm_neg]
+    exact hx.2
+
+/-- The antipodal map `z ↦ −z` of `S_n`, exchanging its two sheets. -/
+def hypSnNeg : HypSn ≃ₜ HypSn where
+  toFun z := ⟨-(z : KAmb 2), neg_mem_hypSnSet z.2⟩
+  invFun z := ⟨-(z : KAmb 2), neg_mem_hypSnSet z.2⟩
+  left_inv _ := Subtype.ext (neg_neg _)
+  right_inv _ := Subtype.ext (neg_neg _)
+  continuous_toFun := (continuous_subtype_val.neg).subtype_mk _
+  continuous_invFun := (continuous_subtype_val.neg).subtype_mk _
+
+/-- The lower sheet `{x₀ < 0}` of `S_n`, an open set. -/
+def hypLower : Set HypSn := {z | (z : KAmb 2).1 < 0}
+
+theorem isOpen_hypLower : IsOpen hypLower :=
+  isOpen_lt (continuous_fst.comp continuous_subtype_val) continuous_const
+
+/-- `S_n` is the union of its two sheets: `x₀² = 1 + ‖y‖² ≥ 1`. -/
+theorem mem_hypUpper_or_mem_hypLower (z : HypSn) : z ∈ hypUpper ∨ z ∈ hypLower := by
+  obtain ⟨-, h1⟩ := mem_hypSnSet_iff.1 z.2
+  rcases lt_trichotomy (z : KAmb 2).1 0 with h | h | h
+  · exact Or.inr h
+  · exfalso; rw [h] at h1; nlinarith [sq_nonneg ‖(z : KAmb 2).2.2‖]
+  · exact Or.inl h
+
+/-- The upper chart of `S_n`: the identity on the upper sheet. -/
+def hypSnUpperChart : OpenPartialHomeomorph HypSn HypSn :=
+  (OpenPartialHomeomorph.refl HypSn).restrOpen hypUpper isOpen_hypUpper
+
+/-- The lower chart of `S_n`: the antipodal map on the lower sheet, onto the upper sheet. -/
+def hypSnLowerChart : OpenPartialHomeomorph HypSn HypSn :=
+  hypSnNeg.toOpenPartialHomeomorph.restrOpen hypLower isOpen_hypLower
+
+theorem hypSnUpperChart_source : hypSnUpperChart.source = hypUpper := by
+  simp [hypSnUpperChart]
+
+theorem hypSnLowerChart_source : hypSnLowerChart.source = hypLower := by
+  simp [hypSnLowerChart]
+
+/-- **`S_n` with no cone point, as a structure of record**: both sheets, each charted onto the upper
+sheet (the identity on the upper sheet, the antipodal map on the lower one). -/
+def hypSnUpperStructure : HypConeStructure HypSn where
+  sing := ∅
+  atlas := {hypSnUpperChart, hypSnLowerChart}
+  compatible e he e' he' := by
+    refine symm_trans_mem_gxGroupoid fun x hx => ?_
+    have hU := hypSnUpperChart_source
+    have hL := hypSnLowerChart_source
+    rcases he with rfl | rfl <;> rcases he' with rfl | rfl
+    · exact ⟨1, Eventually.of_forall fun z => (one_smul hypGn _).symm⟩
+    · rw [hU, hL] at hx
+      have h1 : 0 < (x : KAmb 2).1 := hx.1
+      have h2 : (x : KAmb 2).1 < 0 := hx.2
+      linarith
+    · rw [hU, hL] at hx
+      have h1 : (x : KAmb 2).1 < 0 := hx.1
+      have h2 : 0 < (x : KAmb 2).1 := hx.2
+      linarith
+    · exact ⟨1, Eventually.of_forall fun z => (one_smul hypGn _).symm⟩
+  support_eq := by
+    ext z
+    simp only [support, mem_iUnion, compl_empty, mem_univ, iff_true, exists_prop]
+    rcases mem_hypUpper_or_mem_hypLower z with h | h
+    · exact ⟨hypSnUpperChart, Or.inl rfl, by rw [hypSnUpperChart_source]; exact h⟩
+    · exact ⟨hypSnLowerChart, Or.inr rfl, by rw [hypSnLowerChart_source]; exact h⟩
+  cone _ h := absurd h (notMem_empty _)
+  upper := by
+    rintro e (rfl | rfl) x hx
+    · rw [hypSnUpperChart_source] at hx; exact hx
+    · rw [hypSnLowerChart_source] at hx
+      show 0 < -(x : KAmb 2).1
+      have : (x : KAmb 2).1 < 0 := hx
+      linarith
 
 /-- The instances, at the angles `π`, `2π`, `3π`: each model cone is a hyperbolic cone structure
 with one cone point and a compatible metric. -/
@@ -832,6 +977,6 @@ theorem exists_hypConeStructure_instances :
   exact ⟨⟨_, HypPlaneCone.selfConeStructure_sing π, HypPlaneCone.isConeMetric_self π⟩,
     ⟨_, HypPlaneCone.selfConeStructure_sing (2 * π), HypPlaneCone.isConeMetric_self (2 * π)⟩,
     ⟨_, HypPlaneCone.selfConeStructure_sing (3 * π), HypPlaneCone.isConeMetric_self (3 * π)⟩,
-    ⟨hypSnConeStructure, rfl⟩⟩
+    ⟨hypSnUpperStructure, rfl⟩⟩
 
 end GX

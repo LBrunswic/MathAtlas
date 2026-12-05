@@ -8,7 +8,9 @@ Target `T-bbs-s7-fuchsian-kstructure` (`roadmap/roadmap.toml`, kind `research`, 
 `colI_v1.tex` is certified here and nothing is marked: this is the κ-layer of
 `bbslem:spacetime_particle_corresponding_singular` (l.2802–2807), the first step of its proof
 (l.2809–2819) under the readings of record DEC-288 (a) (any hyperbolic cone surface) and (b) (the
-time `s ∈ ℝ`, `tan t = sinh s`). **0 `sorry`**, standard axioms only.
+time `s ∈ ℝ`, `tan t = sinh s`). Refactored by `T-bbs-s7-cone-upper` (DEC-290, N46 § 3): `fuchsK`
+and its results are stated on the unoriented layer `GX.UnorientedHypConeStructure`, so they apply to
+the structures of record by inheritance. **0 `sorry`**, standard axioms only.
 
 > First we show that $h$ is an $AdS$ metric. The computation is local, so we can assume
 > $S=\mathbb H^2$. Thus we can identify $S$ to a geodesic plane in $AdS_3$. […] Let $n$ be the
@@ -29,26 +31,27 @@ time `s ∈ ℝ`, `tan t = sinh s`). **0 `sorry`**, standard axioms only.
   `GX.hypGnToK : G_n →* G₋₁`.
 * **`M(S)`**: `GX.fuchsKStructure A : SingularKStructure (−1) (ℝ × S)` for **every** singular
   `(G_n, S_n)`-structure `A` on `S`, singular set `univ ×ˢ A.sing`, atlas the charts
-  `GX.fuchsKChart e = F ∘ (id × e)`, `e ∈ A.atlas`; for a hyperbolic cone structure,
-  `GX.HypConeStructure.fuchsK`.
+  `GX.fuchsKChart e = F ∘ (id × e)`, `e ∈ A.atlas`; for a hyperbolic cone structure, unoriented
+  or of record, `GX.UnorientedHypConeStructure.fuchsK` (`A.fuchsK`).
 * **Functoriality** `GX.isIso_fuchsKStructure_prod`: an `IsIso ψ` of `(G_n, S_n)`-structures gives
   the `IsIso (id × ψ)` of the κ-structures (« the computation is local »). At a cone point the line
   `ℝ × {p}` is read in the model `M(HypPlaneCone α)` on the apex line
-  (`GX.HypConeStructure.exists_isIso_cone`).
+  (`GX.UnorientedHypConeStructure.exists_isIso_cone`).
 * **At `2π`, off the apex line** (`GX.isIso_fuchsAdSChartReg`): `GX.fuchsAdSChartReg`, the
   restriction of `GX.fuchsAdSChart` to `ℝ × (HypPlaneCone (2π) ∖ apex)`, is an `IsIso` of
   `M(HypPlaneCone (2π))` onto `adsCoverStructure`; read in `AdS₃` it is `F`
   (`GX.adsCover_fuchsAdSChart`), and the sector charts are the embedding `GX.hypPlaneEmb`
   (`GX.hypSectorChart_two_pi`).
 * **Instances**: `M(HypPlaneCone α)`, every `α > 0` (`GX.fuchsK_selfConeStructure`, singular along
-  the apex line); `M(S_n)` with no singular point and `F` itself a chart (`GX.fuchsK_hypSn`);
-  `α = π, 2π, 3π` (`GX.exists_fuchsK_instances`).
+  the apex line); with no singular point, `M(S_n)` of record (`GX.fuchsK_hypSnUpper`), of the upper
+  plane (`GX.fuchsK_hypPlaneUpper`), and of the unoriented `S_n` with `F` itself a chart
+  (`GX.fuchsK_hypSn`); `α = π, 2π, 3π` and `S_n` of record (`GX.exists_fuchsK_instances`).
 
 ## Hypothesis checklist
 
 | the paper / the target (N45 § 2) | here |
 |---|---|
-| « $S$ a hyperbolic surface with one cone point » (l.2791) | ⚠ weakened (generalised, DEC-288 (a)): any singular `(G_n, S_n)`-structure; no metric, completeness or cone clause is used by the κ-structure |
+| « $S$ a hyperbolic surface with one cone point » (l.2791) | ⚠ weakened (generalised, DEC-288 (a)): any singular `(G_n, S_n)`-structure; no metric, completeness or cone clause is used by the κ-structure, and no time orientation (`UnorientedHypConeStructure`; the record's `upper` field is not used) |
 | `t ∈ (−π/2, π/2)` | ✓ the time `s ∈ ℝ`, `t = arctan (sinh s)` (DEC-288 (b)); the printed form is `normalEvolPt_eq_cos_sin` |
 | « $F$ is a diffeomorphism onto an open domain » (l.2818) | ⚠ reading: a homeomorphism onto the open set `{|P_t| < 1}`, read topologically (N45 § 2); smoothness is not stated |
 | « the computation is local, so we can assume $S = \mathbb H^2$ » (l.2810–2811) | ✓ functoriality in `IsIso`, at every point (`isIso_fuchsKStructure_prod`) |
@@ -62,7 +65,8 @@ time `s ∈ ℝ`, `tan t = sinh s`). **0 `sorry`**, standard axioms only.
   pull-back of the metric (`h = cos² t (−ds² + μ)`, l.2818–2819: the library has no Lorentzian
   metric, DEC-262 (b)).
 * **Both sheets.** `S_n` has two sheets and `F` is defined on both; the image `{|P_t| < 1}` is
-  likewise two-sheeted in `x₀`. The charts of a hyperbolic cone structure may land in either sheet.
+  likewise two-sheeted in `x₀`. The charts of an unoriented hyperbolic cone structure may land in
+  either sheet; those of a structure of record land in the upper one (DEC-290).
 * `HypSn` carries the ambient subtype topology, which is the one used here; its ambient metric is
   never used.
 
@@ -378,18 +382,19 @@ theorem isIso_fuchsKStructure_prod {A : SingularChartStructure hypGn HypSn S}
 
 /-! ## 4. Hyperbolic cone structures: `M(S)`, and its cone points read in the model -/
 
-namespace HypConeStructure
+namespace UnorientedHypConeStructure
 
-/-- **`M(S)` of a hyperbolic cone structure** `Σ` on `S`. -/
-def fuchsK (A : HypConeStructure S) : SingularKStructure (-1) (ℝ × S) :=
+/-- **`M(S)` of a hyperbolic cone structure** `Σ` on `S`, unoriented or of record (by
+inheritance, `A.fuchsK` for `A : HypConeStructure S`). -/
+def fuchsK (A : UnorientedHypConeStructure S) : SingularKStructure (-1) (ℝ × S) :=
   fuchsKStructure A.toSingularChartStructure
 
-theorem fuchsK_sing (A : HypConeStructure S) : A.fuchsK.sing = univ ×ˢ A.sing := rfl
+theorem fuchsK_sing (A : UnorientedHypConeStructure S) : A.fuchsK.sing = univ ×ˢ A.sing := rfl
 
 /-- **The cone lines of `M(S)` are read in the model `M(HypPlaneCone α)`**: at a cone point `p` of
 angle `α`, `id × φ` is an isomorphism of `M(S)` onto an open set of `M(HypPlaneCone α)` sending the
 line `ℝ × {p}` onto the apex line. -/
-theorem exists_isIso_cone (A : HypConeStructure S) {p : S} (hp : p ∈ A.sing) :
+theorem exists_isIso_cone (A : UnorientedHypConeStructure S) {p : S} (hp : p ∈ A.sing) :
     ∃ (α : ℝ) (_ : Fact (0 < α)) (φ : OpenPartialHomeomorph S (HypPlaneCone α)),
       (∀ s : ℝ, (s, p) ∈ ((OpenPartialHomeomorph.refl ℝ).prod φ).source ∧
         ((OpenPartialHomeomorph.refl ℝ).prod φ) (s, p) = (s, HypPlaneCone.apex)) ∧
@@ -400,7 +405,7 @@ theorem exists_isIso_cone (A : HypConeStructure S) {p : S} (hp : p ∈ A.sing) :
   · rw [OpenPartialHomeomorph.prod_source]; exact ⟨trivial, hpφ⟩
   · simp only [OpenPartialHomeomorph.prod_apply, OpenPartialHomeomorph.refl_apply, id_eq, hφp]
 
-end HypConeStructure
+end UnorientedHypConeStructure
 
 /-! ## 5. At `2π`, off the apex line, `M(HypPlaneCone (2π))` is `ũAdS₃` through `fuchsAdSChart` -/
 
@@ -468,7 +473,7 @@ theorem fuchsKStructure_hypConeStructure_sing (α : ℝ) [Fact (0 < α)] :
     (fuchsKStructure (hypConeStructure α)).sing = univ ×ˢ {HypPlaneCone.apex} := rfl
 
 /-- **`M(HypPlaneCone α)` of the model's self structure**, every `α > 0`: singular along the apex
-line, which is read in the model by the identity (`HypConeStructure.exists_isIso_cone`). -/
+line, which is read in the model by the identity (`UnorientedHypConeStructure.exists_isIso_cone`). -/
 theorem fuchsK_selfConeStructure (α : ℝ) [Fact (0 < α)] :
     (HypPlaneCone.selfConeStructure α).fuchsK.sing = univ ×ˢ {HypPlaneCone.apex} ∧
       ∃ (β : ℝ) (_ : Fact (0 < β)) (φ : OpenPartialHomeomorph (HypPlaneCone α) (HypPlaneCone β)),
@@ -479,14 +484,31 @@ theorem fuchsK_selfConeStructure (α : ℝ) [Fact (0 < α)] :
     (HypPlaneCone.selfConeStructure α).exists_isIso_cone (p := HypPlaneCone.apex) rfl
   exact ⟨β, hβ, φ, h⟩
 
-/-- **`M(S_n)`**: no singular point, and the normal evolution itself is a chart. -/
+/-- **`M(S_n)`, unoriented**: no singular point, and the normal evolution itself is a chart. -/
 theorem fuchsK_hypSn :
     hypSnConeStructure.fuchsK.sing = ∅ ∧ fuchsKChart (OpenPartialHomeomorph.refl HypSn) ∈
       hypSnConeStructure.fuchsK.atlas := by
-  refine ⟨by simp [HypConeStructure.fuchsK_sing, hypSnConeStructure], ?_⟩
+  refine ⟨by simp [UnorientedHypConeStructure.fuchsK_sing, hypSnConeStructure], ?_⟩
   exact ⟨_, rfl, rfl⟩
 
-/-- The instances at the angles `π`, `2π`, `3π`, and `M(S_n)`. -/
+/-- **`M(S_n)` of record**: no singular point, and the normal evolution, on the upper sheet and
+composed with the antipodal map on the lower sheet, gives the two charts. -/
+theorem fuchsK_hypSnUpper :
+    hypSnUpperStructure.fuchsK.sing = ∅ ∧ fuchsKChart hypSnUpperChart ∈
+      hypSnUpperStructure.fuchsK.atlas ∧
+      fuchsKChart hypSnLowerChart ∈ hypSnUpperStructure.fuchsK.atlas := by
+  refine ⟨by simp [UnorientedHypConeStructure.fuchsK_sing, hypSnUpperStructure], ?_, ?_⟩
+  · exact ⟨_, Or.inl rfl, rfl⟩
+  · exact ⟨_, Or.inr rfl, rfl⟩
+
+/-- **`M(upper plane)`**: no singular point, and `F ∘ (id × hypPlaneOPH)` is a chart. -/
+theorem fuchsK_hypPlaneUpper :
+    hypPlaneUpperStructure.fuchsK.sing = ∅ ∧ fuchsKChart hypPlaneOPH ∈
+      hypPlaneUpperStructure.fuchsK.atlas := by
+  refine ⟨by simp [UnorientedHypConeStructure.fuchsK_sing, hypPlaneUpperStructure], ?_⟩
+  exact ⟨_, rfl, rfl⟩
+
+/-- The instances at the angles `π`, `2π`, `3π`, and `M(S_n)` (of record). -/
 theorem exists_fuchsK_instances :
     (∃ A : HypConeStructure (HypPlaneCone π), A.fuchsK.sing = univ ×ˢ {HypPlaneCone.apex}) ∧
     (∃ A : HypConeStructure (HypPlaneCone (2 * π)),
@@ -497,6 +519,6 @@ theorem exists_fuchsK_instances :
   haveI : Fact (0 < π) := ⟨pi_pos⟩
   haveI : Fact (0 < 3 * π) := ⟨by positivity⟩
   exact ⟨⟨_, (fuchsK_selfConeStructure π).1⟩, ⟨_, (fuchsK_selfConeStructure (2 * π)).1⟩,
-    ⟨_, (fuchsK_selfConeStructure (3 * π)).1⟩, ⟨_, fuchsK_hypSn.1⟩⟩
+    ⟨_, (fuchsK_selfConeStructure (3 * π)).1⟩, ⟨_, fuchsK_hypSnUpper.1⟩⟩
 
 end GX

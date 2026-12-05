@@ -9,7 +9,10 @@ Target `T-bbs-s7-fuchsian-particle` (`roadmap/roadmap.toml`, kind `research`, pa
 `colI_v1.tex` is certified here and nothing is marked: this is the particle clause and the cone
 angle clause of `bbslem:spacetime_particle_corresponding_singular` (l.2803–2808), the second step
 of its proof (l.2822–2840), under the readings of record DEC-288 (a) (any hyperbolic cone surface)
-and (b) (the time `s ∈ ℝ`, `tan t = sinh s`). **0 `sorry`**, standard axioms only.
+and (b) (the time `s ∈ ℝ`, `tan t = sinh s`). Refactored by `T-bbs-s7-cone-upper` (DEC-290, N46
+§ 3): the results of § 4 use no time orientation and are stated on the unoriented layer
+`GX.UnorientedHypConeStructure`, so they apply to the structures of record by inheritance.
+**0 `sorry`**, standard axioms only.
 
 > $M(S)$ is an $AdS$ spacetime with a particle corresponding to the
 > singular line $\{p\}\times(-\pi/2,\pi/2)$.  The corresponding cone
@@ -31,8 +34,8 @@ and (b) (the time `s ∈ ℝ`, `tan t = sinh s`). **0 `sorry`**, standard axioms
   read in `AdS₃` after the sector chart `regChart` it is `kRot(−τ₀) ∘ F ∘ (id × x ∘ hypSector)`
   (`…adsCover_regChart_fuchsLineChart`); hence **`…PushAngle.isIso_fuchsLineChart`**: an
   isomorphism of `M(HypPlaneCone θ)` onto an open set of `e(𝔢(L))`.
-* **Every `M(S)`** (§ 4), `A : HypConeStructure S`:
-  `GX.HypConeStructure.exists_isIso_line` (the open reading of `(s, p)`, `p` of angle `α`, with
+* **Every `M(S)`** (§ 4), `A : UnorientedHypConeStructure S` (every `A : HypConeStructure S` by
+  inheritance): `GX.UnorientedHypConeStructure.exists_isIso_line` (the open reading of `(s, p)`, `p` of angle `α`, with
   `C.coneAngle = α`, through `GX.exists_elliptic_coneAngle`), `…exists_isSingLinePointVia` (the
   vertex reading, by the centring translation), **`…fuchsK_hasTimelikeLines`**,
   **`…fuchsK_isParticleStructure`**, **`…fuchsK_coneAngle`** (every vertex reading of `(s, p)` is
@@ -42,7 +45,9 @@ and (b) (the time `s ∈ ℝ`, `tan t = sinh s`). **0 `sorry`**, standard axioms
   (Hausdorff is necessary). The 3-manifold charts: `GX.hypSnSheetChart` (a sheet of `S_n` over
   `ℝ²`) at the regular points, a chart of `e(𝔢(L))` at the cone points.
 * **Instances** (§ 5): `GX.fuchsK_selfConeStructure_particle` (`M(HypPlaneCone θ)`, every `θ > 0`:
-  all the clauses, cone angle `θ`, massive iff `θ < 2π`), `GX.fuchsK_hypSn_particle` (`M(S_n)`),
+  all the clauses, cone angle `θ`, massive iff `θ < 2π`), `GX.fuchsK_hypSnUpper_particle` (`M(S_n)` of
+  record), `GX.fuchsK_hypPlaneUpper_particle` (the upper plane), `GX.fuchsK_hypSn_particle` (the
+  unoriented `S_n`),
   `GX.exists_isIso_fuchsLineChart` (the hypotheses `A`, `h`, `hT` of the model chart inhabited for
   every `θ > 0` and `s₀`).
 
@@ -50,7 +55,7 @@ and (b) (the time `s ∈ ℝ`, `tan t = sinh s`). **0 `sorry`**, standard axioms
 
 | the paper / the target (N45 § 3) | here |
 |---|---|
-| « $S$ a hyperbolic surface with one cone point $p$ of angle $\theta$ » (l.2791) | ⚠ weakened (generalised, DEC-288 (a)): any `HypConeStructure S`, any set of cone points, any angles, no metric, no completeness |
+| « $S$ a hyperbolic surface with one cone point $p$ of angle $\theta$ » (l.2791) | ⚠ weakened (generalised, DEC-288 (a)): any `UnorientedHypConeStructure S` (no time orientation; every `HypConeStructure S` of record by inheritance), any set of cone points, any angles, no metric, no completeness |
 | « a surface » (Hausdorff) | ✓ carried as `[T2Space S]` for the 3-manifold clause only, and necessary (`isSingularAdSSpacetime_fuchsK_iff`); the particle and cone-angle clauses need nothing |
 | « a particle corresponding to the singular line » | ✓ `IsParticleStructure` (every point of every cone line read at the vertex of a time-like `e(𝔢(L))`) |
 | « the corresponding cone angle is $\theta$ » | ✓ every vertex reading of `(s, p)` has cone angle `θ` (`coneAngle_eq_of_timelike`) |
@@ -66,7 +71,7 @@ and (b) (the time `s ∈ ℝ`, `tan t = sinh s`). **0 `sorry`**, standard axioms
 * **Not here.** The levels « orthogonal to the singular locus » (DEC-288 (c);
   T-bbs-s7-fuchsian-levels), the Causality of record (T-bbs-s7-fuchsian-causality), the metric
   `h` (l.2818–2819; the library has no Lorentzian metric, DEC-262 (b)).
-* The cone angle of a cone point of `S` is not part of `HypConeStructure`; it is shown well defined
+* The cone angle of a cone point of `S` is not part of `UnorientedHypConeStructure`; it is shown well defined
   here (`coneAngle_unique`) through the 3-dimensional invariant, not by a 2-dimensional argument.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at
@@ -350,9 +355,9 @@ def realProdPlaneHomeo : ℝ × EuclideanSpace ℝ (Fin 2) ≃ₜ EuclideanSpace
 
 /-! ## 4. Every `M(S)` is a singular AdS spacetime and a particle structure of the cone angles of `S` -/
 
-namespace HypConeStructure
+namespace UnorientedHypConeStructure
 
-variable {S : Type*} [TopologicalSpace S] (A : HypConeStructure S)
+variable {S : Type*} [TopologicalSpace S] (A : UnorientedHypConeStructure S)
 
 /-- **The open reading of a cone line**: at a cone point `p` of angle `α` (any cone chart `φ`), for
 every time `s`, `(s, p)` has a neighbourhood isomorphic to an open set of `e(𝔢(L))` for a
@@ -481,7 +486,7 @@ theorem isSingularAdSSpacetime_fuchsK_iff : IsSingularAdSSpacetime (ℝ × S) A.
   haveI := hM.1.t2Space
   exact (isEmbedding_prodMkRight (0 : ℝ)).t2Space
 
-end HypConeStructure
+end UnorientedHypConeStructure
 
 /-! ## 5. Instances -/
 
@@ -544,12 +549,28 @@ theorem exists_isIso_fuchsLineChart (θ : ℝ) (hθ : 0 < θ) (s₀ : ℝ) :
   exact ⟨L, inferInstance, C, Δ, P, inferInstance, hca, hp, ε₀, hε₀, h, hT, hsrc,
     (P.fuchsLineChart_mem_sing_iff h hT s₀ (-1) hsrc).2 rfl, P.isIso_fuchsLineChart h hT s₀⟩
 
-/-- `M(S_n)`, no cone point: `AdS₃ ∩ {|P_t| < 1}`, a singular AdS spacetime and (vacuously) a
-particle structure. -/
+/-- `M(S_n)` of the unoriented `S_n` (both sheets, the identity chart), no cone point:
+`AdS₃ ∩ {|P_t| < 1}`, a singular AdS spacetime and (vacuously) a particle structure. -/
 theorem fuchsK_hypSn_particle :
     IsSingularAdSSpacetime (ℝ × HypSn) hypSnConeStructure.fuchsK ∧
       hypSnConeStructure.fuchsK.IsParticleStructure := by
   exact ⟨hypSnConeStructure.isSingularAdSSpacetime_fuchsK,
     hypSnConeStructure.fuchsK_isParticleStructure⟩
+
+/-- `M(S_n)` of record (`GX.hypSnUpperStructure`), no cone point: a singular AdS spacetime and
+(vacuously) a particle structure. -/
+theorem fuchsK_hypSnUpper_particle :
+    IsSingularAdSSpacetime (ℝ × HypSn) hypSnUpperStructure.fuchsK ∧
+      hypSnUpperStructure.fuchsK.IsParticleStructure :=
+  ⟨hypSnUpperStructure.isSingularAdSSpacetime_fuchsK,
+    hypSnUpperStructure.fuchsK_isParticleStructure⟩
+
+/-- `M(upper plane)` (`GX.hypPlaneUpperStructure`, of record), no cone point: a singular AdS
+spacetime and (vacuously) a particle structure. -/
+theorem fuchsK_hypPlaneUpper_particle :
+    IsSingularAdSSpacetime (ℝ × HypPlaneCone (2 * π)) hypPlaneUpperStructure.fuchsK ∧
+      hypPlaneUpperStructure.fuchsK.IsParticleStructure :=
+  ⟨hypPlaneUpperStructure.isSingularAdSSpacetime_fuchsK,
+    hypPlaneUpperStructure.fuchsK_isParticleStructure⟩
 
 end GX

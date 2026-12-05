@@ -3,14 +3,17 @@ import GX.Lorentz.VertexStaticChart
 import GX.Lorentz.ParticleStaticCurves
 
 /-!
-# BBS § 7.1, the Causality of record of `M(S)` is the static causality of `ℝ × S`: for a hyperbolic cone structure `Σ` on `S` with a compatible geodesic metric whose charts land in the upper sheet of `S_n`, every Causality extending the precausality of record of `M(S)` is `Causal.staticCausality S`, hence causal, and globally hyperbolic for a proper `S`; the upper clause cannot be dropped
+# BBS § 7.1, the Causality of record of `M(S)` is the static causality of `ℝ × S`: for a hyperbolic cone structure `Σ` on `S` (of record, so its charts land in the upper sheet of `S_n`) with a compatible geodesic metric, every Causality extending the precausality of record of `M(S)` is `Causal.staticCausality S`, hence causal, and globally hyperbolic for a proper `S`; on the unoriented layer the upper clause cannot be dropped
 
 Target `T-bbs-s7-fuchsian-causality` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`; route
 `papers/bbs/NOTES-3+1.md` N45 § 4; DEC-213, DEC-214, DEC-288 (a)–(b), DEC-289). No ledger label of
 `colI_v1.tex` is certified here and nothing is marked: this is the identification of the Causality
 of record of `M(S)` that DEC-288 (b) reads as « the causality of M(S) is the static causality of
 ℝ × S », a step of `bbslem:spacetime_particle_corresponding_singular` (l.2802–2840) under the
-readings of record. **0 `sorry`**, standard axioms only.
+readings of record. Refactored by `T-bbs-s7-cone-upper` (DEC-290, N46 § 3): the definition of
+record `GX.HypConeStructure` carries the field `upper`, so the identification holds with no added
+hypothesis; the forms with `IsUpper` are kept on the unoriented layer (`…_of_isUpper`).
+**0 `sorry`**, standard axioms only.
 
 > (b) the time s ∈ ℝ replaces t ∈ (−π/2, π/2) through tan t = sinh s, the metric
 > h = −dt² + cos²t μ being cos²t(−ds² + μ), so the causality of M(S) is the static causality of
@@ -22,9 +25,10 @@ readings of record. **0 `sorry`**, standard axioms only.
 
 ## Main declarations
 
-* **Time orientation** (§ 1): `GX.HypConeStructure.IsUpper` — every atlas chart lands in the upper
-  sheet `hypUpper = {x₀ > 0}` of `S_n`. On that sheet the normal `n` is future (`kTime p n = x₀`);
-  on the lower sheet it is past.
+* **Time orientation** (§ 1, in `GX.Lorentz.HypConeSurface`): `GX.UnorientedHypConeStructure.IsUpper`
+  — every atlas chart lands in the upper sheet `hypUpper = {x₀ > 0}` of `S_n`; it holds for every
+  structure of record (`GX.HypConeStructure.isUpper`, the field `upper`). On that sheet the normal
+  `n` is future (`kTime p n = x₀`); on the lower sheet it is past.
 * **The local agreement** (§ 2): `…agree_of_regReading` — at a regular point, read by a chart `χ`
   isometric onto the upper sheet and compatible with the atlas, the chart
   `Γ = (id × hypPlaneInv ∘ χ) ≫ fuchsAdSChart` is an `IsIso` of `M(S)` onto `ũAdS₃` (κ side,
@@ -35,19 +39,24 @@ readings of record. **0 `sorry`**, standard axioms only.
   on the κ side `IsIso.chartIso` of `Φ` then `…PushAngle.chartIso_lineStaticChart`; on the static
   side it is the shifted Fuchsian chart `(τ − τ₀, Ψ_θ)` (`lineStaticChart_fuchsLineChart`), a
   `ChartIso` by `dist_le_iff_fuchsMap`, `dist_lt_iff_fuchsMap` and the isometry of `φ`.
-  `…exists_agree_nhds` assembles the three readings of `IsConeMetric` (atlas chart, cone chart at a
-  cone point, cone chart at a regular point through a sector chart).
+  `…exists_agree_nhds_of_isUpper` assembles the three readings of `IsConeMetric` (atlas chart,
+  cone chart at a cone point, cone chart at a regular point through a sector chart). These three are
+  on the unoriented layer `GX.UnorientedHypConeStructure`.
 * **The identification** (§ 2): **`GX.HypConeStructure.eq_staticCausality`** (every Causality of
   record is `Causal.staticCausality S`, by `Causal.Causality.eq_of_agree_on_basis`, both sides
   causally arc-connected), `…adsParticleCausality_fuchsK` (the § 6 Causality), `…isCausal_of_record`,
-  `…globallyHyperbolic_of_record` (`[ProperSpace S]`, DEC-289).
+  `…globallyHyperbolic_of_record` (`[ProperSpace S]`, DEC-289), `…exists_agree_nhds`; no `IsUpper`
+  hypothesis (the field of record). On the unoriented layer, with `IsUpper`:
+  `GX.UnorientedHypConeStructure.eq_staticCausality_of_isUpper`, `…adsParticleCausality_fuchsK_of_isUpper`,
+  `…isCausal_of_record_of_isUpper`, `…globallyHyperbolic_of_record_of_isUpper`.
 * **Instances** (§ 3): `GX.HypPlaneCone.isUpper_self`, and
   `GX.HypPlaneCone.fuchsK_selfConeStructure_causality`: `M(HypPlaneCone θ)`, every `θ > 0` (the
   printed one cone point), has § 6 Causality `staticCausality (HypPlaneCone θ)`, causal and
-  globally hyperbolic. `GX.hypPlaneUpperStructure` (no cone point) is upper with a compatible metric.
-* **The upper clause cannot be dropped** (§ 4): `GX.hypPlaneLowerStructure`, `HypPlaneCone (2π)`
-  charted onto the lower sheet by `−hypPlaneOPH`, has a compatible geodesic metric and is not
-  upper; the time flip `(s, x) ↦ (−s, x)` is an `IsIso` onto `M(upper plane)` through `−1 ∈ G₋₁`
+  globally hyperbolic. `GX.hypPlaneUpperStructure` (no cone point, of record, in
+  `GX.Lorentz.HypConeSurface`) is upper with a compatible metric.
+* **On the unoriented layer the upper clause cannot be dropped** (§ 4): `GX.hypPlaneLowerStructure`,
+  `HypPlaneCone (2π)` charted onto the lower sheet by `−hypPlaneOPH`, an unoriented hyperbolic cone
+  structure and not one of record, has a compatible geodesic metric and is not upper; the time flip `(s, x) ↦ (−s, x)` is an `IsIso` onto `M(upper plane)` through `−1 ∈ G₋₁`
   (`GX.isIso_timeFlip_lowerUpper`), and
   `GX.adsParticleCausality_ne_staticCausality_lowerPlane`: its § 6 Causality is not
   `staticCausality`.
@@ -56,23 +65,24 @@ readings of record. **0 `sorry`**, standard axioms only.
 
 | N45 § 4 / the target | here |
 |---|---|
-| `Σ` a hyperbolic cone structure, any cone points and angles (DEC-288 (a)) | ✓ any `HypConeStructure S` |
+| `Σ` a hyperbolic cone structure, any cone points and angles (DEC-288 (a)) | ✓ any `HypConeStructure S` (of record, DEC-290) |
 | « with a compatible metric » | ✓ `[MetricSpace S]`, `A.IsConeMetric` |
 | `[Causal.GeodesicSpace S]`, no completeness | ✓ verbatim; completeness is not used by the identification |
 | `hA : (fuchsKStructure Σ).IsParticleStructure` | ✓ any `hA` (and, more generally, every Causality `C` with `C.toPrecausality` the precausality of record) |
-| (none) | ⚠ added: `A.IsUpper` (every chart in the upper sheet); necessary, `adsParticleCausality_ne_staticCausality_lowerPlane` |
+| the surface's time orientation (DEC-290) | ✓ by the field `upper` of `HypConeStructure` (no added hypothesis); on the unoriented layer `A.IsUpper` is a hypothesis of the `…_of_isUpper` forms, and necessary there (`adsParticleCausality_ne_staticCausality_lowerPlane`) |
 | globally hyperbolic under `[ProperSpace S]` | ✓ `globallyHyperbolic_of_record` |
 | causal | ✓ `isCausal_of_record` |
 | instance `M(HypPlaneCone θ)` | ✓ every `θ > 0` |
 
 ## SCOPE (disclosed)
 
-* **The upper clause.** `HypConeStructure` admits charts onto either sheet of `S_n`; on the lower
-  sheet the normal evolution runs to the past, so `M(S)` there is the time reverse of `ℝ × S`.
-  The changes of charts lie in `G_n`, which preserves each sheet (time orientation), and the sector
-  charts of the model cone land in the upper sheet; so near every cone point every chart is upper,
-  and on a connected `S` with a cone point `IsUpper` holds (not proved here). A structure with
-  lower charts only gives the time reverse (only the inequality is proved here).
+* **The upper clause.** `UnorientedHypConeStructure` admits charts onto either sheet of `S_n`; on
+  the lower sheet the normal evolution runs to the past, so `M(S)` there is the time reverse of
+  `ℝ × S`. The definition of record `HypConeStructure` excludes this by its field `upper`
+  (DEC-290). That the field costs no generality is not proved here (N46 § 2, [r]): the changes of
+  charts lie in `G_n`, which preserves each sheet, and the sector charts of the model cone land in
+  the upper sheet, so near every cone point every chart is upper; a cone-point-free structure with
+  lower charts gives the time reverse (only the inequality is proved here).
 * **Not here.** The levels (T-bbs-s7-fuchsian-levels) and the assembly of the label
   (T-bbs-s7-fuchsian-spacetime).
 
@@ -87,23 +97,16 @@ open Set Filter Topology Real NNReal
 
 namespace GX
 
-/-! ## 1. The time orientation of a hyperbolic cone structure -/
+/-! ## 1. The time orientation of a hyperbolic cone structure
 
-namespace HypConeStructure
-
-variable {S : Type*} [TopologicalSpace S] (A : HypConeStructure S)
-
-/-- **Upper (time-oriented) hyperbolic cone structure**: every atlas chart lands in the upper sheet
-`{x₀ > 0}` of `S_n`. -/
-def IsUpper : Prop := ∀ e ∈ A.atlas, ∀ x ∈ e.source, e x ∈ hypUpper
-
-end HypConeStructure
+`GX.UnorientedHypConeStructure.IsUpper` and the field `GX.HypConeStructure.upper` are in
+`GX.Lorentz.HypConeSurface` (DEC-290); `GX.HypConeStructure.isUpper` reads the field. -/
 
 /-! ## 2. The local agreement -/
 
-namespace HypConeStructure
+namespace UnorientedHypConeStructure
 
-variable {S : Type*} [MetricSpace S] [Causal.GeodesicSpace S] (A : HypConeStructure S)
+variable {S : Type*} [MetricSpace S] [Causal.GeodesicSpace S] (A : UnorientedHypConeStructure S)
 
 /-- **The local agreement at a regular point.** -/
 theorem agree_of_regReading {C : Causal.Causality (ℝ × S)}
@@ -253,8 +256,9 @@ theorem exists_agree_of_coneReading {C : Causal.Causality (ℝ × S)}
   rw [hφp]
   exact P.apex_mem_fuchsLineChart_source h hT s₀ hε₀
 
-/-- **Near every point of `M(S)`, the two Causalities agree on every open subset.** -/
-theorem exists_agree_nhds (hM : A.IsConeMetric) (hU : A.IsUpper) {C : Causal.Causality (ℝ × S)}
+/-- **Near every point of `M(S)`, the two Causalities agree on every open subset** (an
+unoriented structure, upper). -/
+theorem exists_agree_nhds_of_isUpper (hM : A.IsConeMetric) (hU : A.IsUpper) {C : Causal.Causality (ℝ × S)}
     (hC : C.toPrecausality = A.fuchsK.precausality) (x : ℝ × S) :
     ∃ O : TopologicalSpace.Opens (ℝ × S), x ∈ O ∧ ∀ O' : TopologicalSpace.Opens (ℝ × S),
       O' ≤ O → ∀ a b : ℝ × S, (C.le O' a b ↔ (Causal.staticCausality S).le O' a b) ∧
@@ -318,40 +322,80 @@ theorem exists_agree_nhds (hM : A.IsConeMetric) (hU : A.IsUpper) {C : Causal.Cau
         exact hiso.2 y hy.2.1 hyreg e₁ he₁ hy₁ c hcmem
           (by rw [hc, HypPlaneCone.hypSectorChart_source]; exact hy.2.2)
 
-/-- **The Causality of record of `M(S)` is the static causality of `ℝ × S`**: for a hyperbolic
-cone structure `Σ` on `S` with a compatible metric which is geodesic, and upper, every Causality
-extending the precausality of record of `M(S)` is `Causal.staticCausality S`. -/
-theorem eq_staticCausality (hM : A.IsConeMetric) (hU : A.IsUpper) {C : Causal.Causality (ℝ × S)}
-    (hC : C.toPrecausality = A.fuchsK.precausality) : C = Causal.staticCausality S := by
+/-- **The Causality of record of `M(S)` is the static causality of `ℝ × S`**, for an unoriented
+hyperbolic cone structure `Σ` on `S` with a compatible metric which is geodesic, and upper: every
+Causality extending the precausality of record of `M(S)` is `Causal.staticCausality S`. -/
+theorem eq_staticCausality_of_isUpper (hM : A.IsConeMetric) (hU : A.IsUpper)
+    {C : Causal.Causality (ℝ × S)} (hC : C.toPrecausality = A.fuchsK.precausality) :
+    C = Causal.staticCausality S := by
   refine Causal.Causality.eq_of_agree_on_basis
     {O | ∀ a b, (C.le O a b ↔ (Causal.staticCausality S).le O a b) ∧
       (C.lt O a b ↔ (Causal.staticCausality S).lt O a b)} (fun V x hx => ?_)
     (fun W => ((SingularChartStructure.causallyArcConnected hC).mono le_top).absolutelyMinimalOn)
     (fun W => (Causal.staticCausality.causallyArcConnected.mono le_top).absolutelyMinimalOn)
     (fun O hO a b => hO a b)
-  obtain ⟨O, hxO, hO⟩ := A.exists_agree_nhds hM hU hC x
+  obtain ⟨O, hxO, hO⟩ := A.exists_agree_nhds_of_isUpper hM hU hC x
   exact ⟨V ⊓ O, hO _ inf_le_right, inf_le_left, ⟨hx, hxO⟩⟩
 
-/-- **The § 6 Causality of `M(S)` is `staticCausality S`.** -/
-theorem adsParticleCausality_fuchsK (hM : A.IsConeMetric) (hU : A.IsUpper)
+/-- **The § 6 Causality of `M(S)` is `staticCausality S`** (unoriented, upper). -/
+theorem adsParticleCausality_fuchsK_of_isUpper (hM : A.IsConeMetric) (hU : A.IsUpper)
     (hA : A.fuchsK.IsParticleStructure) :
     A.fuchsK.adsParticleCausality hA = Causal.staticCausality S :=
-  A.eq_staticCausality hM hU (A.fuchsK.adsParticleCausality_toPrecausality hA)
+  A.eq_staticCausality_of_isUpper hM hU (A.fuchsK.adsParticleCausality_toPrecausality hA)
+
+/-- **Every Causality of record of `M(S)` is causal** (unoriented, upper). -/
+theorem isCausal_of_record_of_isUpper (hM : A.IsConeMetric) (hU : A.IsUpper)
+    {C : Causal.Causality (ℝ × S)} (hC : C.toPrecausality = A.fuchsK.precausality) :
+    C.IsCausal := by
+  rw [A.eq_staticCausality_of_isUpper hM hU hC]
+  exact Causal.staticCausality.isCausal
+
+/-- **Every Causality of record of `M(S)` is globally hyperbolic** for a proper `S` (unoriented,
+upper; DEC-289). -/
+theorem globallyHyperbolic_of_record_of_isUpper [ProperSpace S] (hM : A.IsConeMetric)
+    (hU : A.IsUpper) {C : Causal.Causality (ℝ × S)}
+    (hC : C.toPrecausality = A.fuchsK.precausality) : C.GloballyHyperbolic := by
+  rw [A.eq_staticCausality_of_isUpper hM hU hC]
+  exact Causal.staticCausality.globallyHyperbolic
+
+end UnorientedHypConeStructure
+
+namespace HypConeStructure
+
+variable {S : Type*} [MetricSpace S] [Causal.GeodesicSpace S] (A : HypConeStructure S)
+
+/-- **Near every point of `M(S)`, the two Causalities agree on every open subset.** -/
+theorem exists_agree_nhds (hM : A.IsConeMetric) {C : Causal.Causality (ℝ × S)}
+    (hC : C.toPrecausality = A.fuchsK.precausality) (x : ℝ × S) :
+    ∃ O : TopologicalSpace.Opens (ℝ × S), x ∈ O ∧ ∀ O' : TopologicalSpace.Opens (ℝ × S),
+      O' ≤ O → ∀ a b : ℝ × S, (C.le O' a b ↔ (Causal.staticCausality S).le O' a b) ∧
+        (C.lt O' a b ↔ (Causal.staticCausality S).lt O' a b) :=
+  A.toUnorientedHypConeStructure.exists_agree_nhds_of_isUpper hM A.isUpper hC x
+
+/-- **The Causality of record of `M(S)` is the static causality of `ℝ × S`**: for a hyperbolic
+cone structure `Σ` on `S` (of record, so upper) with a compatible metric which is geodesic, every
+Causality extending the precausality of record of `M(S)` is `Causal.staticCausality S`. -/
+theorem eq_staticCausality (hM : A.IsConeMetric) {C : Causal.Causality (ℝ × S)}
+    (hC : C.toPrecausality = A.fuchsK.precausality) : C = Causal.staticCausality S :=
+  A.toUnorientedHypConeStructure.eq_staticCausality_of_isUpper hM A.isUpper hC
+
+/-- **The § 6 Causality of `M(S)` is `staticCausality S`.** -/
+theorem adsParticleCausality_fuchsK (hM : A.IsConeMetric) (hA : A.fuchsK.IsParticleStructure) :
+    A.fuchsK.adsParticleCausality hA = Causal.staticCausality S :=
+  A.toUnorientedHypConeStructure.adsParticleCausality_fuchsK_of_isUpper hM A.isUpper hA
 
 /-- **Every Causality of record of `M(S)` is causal.** -/
-theorem isCausal_of_record (hM : A.IsConeMetric) (hU : A.IsUpper) {C : Causal.Causality (ℝ × S)}
-    (hC : C.toPrecausality = A.fuchsK.precausality) : C.IsCausal := by
-  rw [A.eq_staticCausality hM hU hC]
-  exact Causal.staticCausality.isCausal
+theorem isCausal_of_record (hM : A.IsConeMetric) {C : Causal.Causality (ℝ × S)}
+    (hC : C.toPrecausality = A.fuchsK.precausality) : C.IsCausal :=
+  A.toUnorientedHypConeStructure.isCausal_of_record_of_isUpper hM A.isUpper hC
 
 /-- **Every Causality of record of `M(S)` is globally hyperbolic** for a proper `S` (DEC-289:
 « complete » read as `[CompleteSpace S] [Causal.GeodesicSpace S]`, with `[ProperSpace S]` where
 lean-causal's global hyperbolicity is used; `ProperSpace` implies `CompleteSpace`). -/
-theorem globallyHyperbolic_of_record [ProperSpace S] (hM : A.IsConeMetric) (hU : A.IsUpper)
+theorem globallyHyperbolic_of_record [ProperSpace S] (hM : A.IsConeMetric)
     {C : Causal.Causality (ℝ × S)} (hC : C.toPrecausality = A.fuchsK.precausality) :
-    C.GloballyHyperbolic := by
-  rw [A.eq_staticCausality hM hU hC]
-  exact Causal.staticCausality.globallyHyperbolic
+    C.GloballyHyperbolic :=
+  A.toUnorientedHypConeStructure.globallyHyperbolic_of_record_of_isUpper hM A.isUpper hC
 
 end HypConeStructure
 
@@ -361,11 +405,8 @@ namespace HypPlaneCone
 
 variable (θ : ℝ) [Fact (0 < θ)]
 
-/-- **The model cone is upper**: its sector charts land in the upper sheet. -/
-theorem isUpper_self : (selfConeStructure θ).IsUpper := by
-  rintro _ ⟨φ₀, δ, h1, h2, rfl⟩ x -
-  rw [hypSectorChart_apply]
-  exact hypPlaneEmb_fst_pos _
+/-- **The model cone is upper**: its sector charts land in the upper sheet (the field of record). -/
+theorem isUpper_self : (selfConeStructure θ).IsUpper := (selfConeStructure θ).isUpper
 
 /-- **Instance: `M(HypPlaneCone θ)`, every `θ > 0`**, the printed one cone point: its § 6
 Causality is `staticCausality (HypPlaneCone θ)`, causal and globally hyperbolic. -/
@@ -375,54 +416,23 @@ theorem fuchsK_selfConeStructure_causality (hA : (selfConeStructure θ).fuchsK.I
       ((selfConeStructure θ).fuchsK.adsParticleCausality hA).IsCausal ∧
       ((selfConeStructure θ).fuchsK.adsParticleCausality hA).GloballyHyperbolic := by
   have hC := (selfConeStructure θ).fuchsK.adsParticleCausality_toPrecausality hA
-  exact ⟨(selfConeStructure θ).adsParticleCausality_fuchsK (isConeMetric_self θ) (isUpper_self θ) hA,
-    (selfConeStructure θ).isCausal_of_record (isConeMetric_self θ) (isUpper_self θ) hC,
-    (selfConeStructure θ).globallyHyperbolic_of_record (isConeMetric_self θ) (isUpper_self θ) hC⟩
+  exact ⟨(selfConeStructure θ).adsParticleCausality_fuchsK (isConeMetric_self θ) hA,
+    (selfConeStructure θ).isCausal_of_record (isConeMetric_self θ) hC,
+    (selfConeStructure θ).globallyHyperbolic_of_record (isConeMetric_self θ) hC⟩
 
 end HypPlaneCone
 
-/-! ## 4. The upper clause cannot be dropped -/
-
-/-- `S_n` is symmetric: `x ∈ S_n → −x ∈ S_n`. -/
-theorem neg_mem_hypSnSet {x : KAmb 2} (hx : x ∈ hypSnSet) : -x ∈ hypSnSet := by
-  rw [mem_hypSnSet_iff] at hx ⊢
-  refine ⟨?_, ?_⟩
-  · show -x.2.1 = 0
-    rw [hx.1, neg_zero]
-  · show (-x.1) ^ 2 - ‖-x.2.2‖ ^ 2 = 1
-    rw [neg_sq, norm_neg]
-    exact hx.2
-
-/-- The antipodal map `z ↦ −z` of `S_n`, exchanging its two sheets. -/
-def hypSnNeg : HypSn ≃ₜ HypSn where
-  toFun z := ⟨-(z : KAmb 2), neg_mem_hypSnSet z.2⟩
-  invFun z := ⟨-(z : KAmb 2), neg_mem_hypSnSet z.2⟩
-  left_inv _ := Subtype.ext (neg_neg _)
-  right_inv _ := Subtype.ext (neg_neg _)
-  continuous_toFun := (continuous_subtype_val.neg).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.neg).subtype_mk _
+/-! ## 4. The upper clause cannot be dropped (on the unoriented layer) -/
 
 /-- The antipodal map is an isometry of `S_n`. -/
 theorem hypSnDist_hypSnNeg (x y : HypSn) : hypSnDist (hypSnNeg x) (hypSnNeg y) = hypSnDist x y := by
   show arcosh (kPolar (-1) (-(x : KAmb 2)) (-(y : KAmb 2))) = arcosh (kPolar (-1) (x : KAmb 2) y)
   rw [kPolar_neg_right, kPolar_comm, kPolar_neg_right, neg_neg, kPolar_comm]
 
-/-- **The upper plane**: `HypPlaneCone (2π)` with no cone point, the one chart `hypPlaneOPH`
-onto the upper sheet. -/
-def hypPlaneUpperStructure : HypConeStructure (HypPlaneCone (2 * π)) where
-  sing := ∅
-  atlas := {hypPlaneOPH}
-  compatible e he e' he' := by
-    rw [mem_singleton_iff] at he he'
-    subst he he'
-    exact symm_trans_mem_gxGroupoid fun _ _ =>
-      ⟨1, Eventually.of_forall fun z => (one_smul hypGn _).symm⟩
-  support_eq := by simp [support, hypPlaneOPH]
-  cone _ h := absurd h (notMem_empty _)
-
 /-- **The lower plane**: `HypPlaneCone (2π)` with no cone point, the one chart `−hypPlaneOPH`
-onto the lower sheet. -/
-def hypPlaneLowerStructure : HypConeStructure (HypPlaneCone (2 * π)) where
+onto the lower sheet; an unoriented hyperbolic cone structure, **not a structure of record** (its
+chart lands in the lower sheet, `hypPlaneLowerStructure_not_isUpper`). -/
+def hypPlaneLowerStructure : UnorientedHypConeStructure (HypPlaneCone (2 * π)) where
   sing := ∅
   atlas := {hypPlaneOPH.trans hypSnNeg.toOpenPartialHomeomorph}
   compatible e he e' he' := by
@@ -433,11 +443,9 @@ def hypPlaneLowerStructure : HypConeStructure (HypPlaneCone (2 * π)) where
   support_eq := by simp [support, hypPlaneOPH]
   cone _ h := absurd h (notMem_empty _)
 
-/-- Instance of `IsUpper` with no cone point. -/
-theorem hypPlaneUpperStructure_isUpper : hypPlaneUpperStructure.IsUpper := by
-  rintro e he x -
-  rw [show e = hypPlaneOPH from he]
-  exact hypPlaneEmb_fst_pos x
+/-- Instance of `IsUpper` with no cone point (the field of record). -/
+theorem hypPlaneUpperStructure_isUpper : hypPlaneUpperStructure.IsUpper :=
+  hypPlaneUpperStructure.isUpper
 
 /-- The metric of `HypPlaneCone (2π)` is compatible with the upper plane. -/
 theorem hypPlaneUpperStructure_isConeMetric : hypPlaneUpperStructure.IsConeMetric := fun _ =>
@@ -487,7 +495,7 @@ theorem adsParticleCausality_ne_staticCausality_lowerPlane :
   refine ⟨hypPlaneLowerStructure_isConeMetric, hypPlaneLowerStructure_not_isUpper, fun hA heq => ?_⟩
   have hB := hypPlaneUpperStructure.fuchsK_isParticleStructure
   have hUp := hypPlaneUpperStructure.adsParticleCausality_fuchsK
-    hypPlaneUpperStructure_isConeMetric hypPlaneUpperStructure_isUpper hB
+    hypPlaneUpperStructure_isConeMetric hB
   have hν := isIso_timeFlip_lowerUpper.chartIso
     (C := hypPlaneLowerStructure.fuchsK.adsParticleCausality hA)
     (D := hypPlaneUpperStructure.fuchsK.adsParticleCausality hB) rfl rfl

@@ -780,8 +780,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0775](entries/0775-the-cone-lines-of-m-s-are-particle-lines.md) | pattern | The cone lines of M(S) are particle lines |
 | [0776](entries/0776-to-read-a-point-of-e-l-far-from-the-vert.md) | pattern | To read a point of e(𝔢(L)) far from the vertex in the line static chart, compose with GX.s |
 | [0777](entries/0777-to-check-an-isiso-into-e-l-at-a-regular.md) | pattern | To check an IsIso into e(𝔢(L)) at a regular point, compose with regChart about the point's |
-| [0778](entries/0778-issingularadsspacetime-s-of-m-s-holds-if.md) | pattern | IsSingularAdSSpacetime (ℝ × S) of M(S) holds iff T2Space S (GX.HypConeStructure.isSingular |
-| [0779](entries/0779-the-cone-angle-of-a-cone-point-of-a-hypc.md) | pattern | The cone angle of a cone point of a HypConeStructure is unique (GX.HypConeStructure.coneAn |
+| [0778](entries/0778-issingularadsspacetime-s-of-m-s-holds-if.md) | pattern | IsSingularAdSSpacetime (ℝ × S) of M(S) holds iff T2Space S (GX.UnorientedHypConeStructure.isSingular |
+| [0779](entries/0779-the-cone-angle-of-a-cone-point-of-a-hypc.md) | pattern | The cone angle of a cone point of a HypConeStructure is unique (GX.UnorientedHypConeStructure.coneAn |
 | [0780](entries/0780-on-the-lower-sheet-of-s-n-the-normal-n-i.md) | pattern | On the lower sheet of S_n the normal n is past-directed (kTime p n = x0), so a HypConeStru |
 | [0781](entries/0781-to-prove-two-causalities-equal-it-suffic.md) | pattern | To prove two Causalities equal, it suffices to give near each point one chart E and one mo |
 | [0782](entries/0782-chartiso-staticcausality-of-dist-gx-lore.md) | pattern | chartIso_staticCausality_of_dist (GX/Lorentz/FuchsianChart.lean) makes any chart of static |
