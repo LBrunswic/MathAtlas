@@ -1,0 +1,101 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-wbh-double",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/DSTriangleDouble.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "tex_lines": [
+        2233,
+        2253
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.DSTriangle.kx",
+        "GX.DSTriangle.affOf",
+        "GX.DSTriangle.K",
+        "GX.DSTriangle.isCompact_K",
+        "GX.DSTriangle.interior_K_nonempty",
+        "GX.DSTriangle.eK",
+        "GX.DSTriangle.norm_eK_lt_iff",
+        "GX.DSTriangle.norm_eK_eq_one_iff",
+        "GX.DSTriangle.DSDouble",
+        "GX.DSTriangle.homeoSph2",
+        "GX.DSTriangle.height",
+        "GX.DSTriangle.disc",
+        "GX.DSTriangle.foldV",
+        "GX.DSTriangle.fold",
+        "GX.DSTriangle.fold_mem_T",
+        "GX.DSTriangle.continuous_fold",
+        "GX.DSTriangle.ext_height_disc",
+        "GX.DSTriangle.height_eq_zero_iff",
+        "GX.DSTriangle.vertex",
+        "GX.DSTriangle.fold_vertex",
+        "GX.DSTriangle.vertex_injective",
+        "GX.DSTriangle.eq_vertex_iff",
+        "GX.DSTriangle.U",
+        "GX.DSTriangle.exists_mem_U_iff",
+        "GX.DSTriangle.rfold",
+        "GX.DSTriangle.chartPH",
+        "GX.DSTriangle.devK",
+        "GX.DSTriangle.devK_source",
+        "GX.DSTriangle.devK_apply",
+        "GX.DSTriangle.devK_eq_fold",
+        "GX.DSTriangle.chg",
+        "GX.DSTriangle.devK_eq_of_height_nonneg",
+        "GX.DSTriangle.devK_eq_of_height_neg",
+        "GX.DSTriangle.height_ne_zero_of_mem_U",
+        "GX.DSTriangle.exists_chartChange",
+        "GX.DSTriangle.dsDoubleStructure",
+        "GX.DSTriangle.ncard_dsDoubleStructure_sing",
+        "GX.DSTriangle.dsDoubleStructure_chart_mem_deSitter",
+        "GX.DSTriangle.dsDoubleStructure_regDeSitter",
+        "GX.DSTriangle.exists_dsDoubleStructure",
+        "GX.dsKiteDouble",
+        "GX.dsKiteDouble_spec"
+      ],
+      "hypotheses": [
+        {
+          "paper": "« If q̄′ is well-chosen ... glue one to the other by a hyperbolic isometry » (l.2250)",
+          "here": "reading",
+          "note": "read through N52 § 1 [r] as the double of the de Sitter triangle T = (p, q, q′); the double is built for every GX.DSTriangle, the quadrilateral and its two side pairings are not (SCOPE (b))"
+        }
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": [
+        "Step (b) only: the target builds the double as a SingularHSStructure with sing = the three vertices. Whether each vertex is singular in the strong sense (no HS-chart extends across it) and the types of the links (black hole at p, white hole at q′, tachyon at q) are left to T-bbs-wbh-circles / T-bbs-wbh-apex; the structure here takes sing as its datum, as SingularHSStructure allows."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.dsKiteDouble : SingularHSStructure GX.dsKite.DSDouble := GX.dsKite.dsDoubleStructure, with GX.dsKiteDouble_spec: sing = range dsKite.vertex, sing.ncard = 3, dsKite.fold (dsKite.vertex 0) = SingularHSStructure.isoBasePt, regDeSitter = singᶜ",
+    "GX.DSTriangle.exists_dsDoubleStructure dsKite (the assembly at the kite: DSDouble ≃ₜ Sph2, compact, T2, structure with three singular points and every chart value in dS²)"
+  ],
+  "extra_decls": [
+    "GX.DSTriangle.linRaySmul_ray",
+    "GX.DSTriangle.hs_eq_of_eq_smul",
+    "GX.DSTriangle.ray",
+    "GX.DSTriangle.minkB_n_σ",
+    "GX.DSTriangle.continuous_σ",
+    "GX.DSTriangle.continuous_minkB_fix",
+    "GX.DSTriangle.μ_mul_x_le",
+    "GX.DSTriangle.affOf_mem_K"
+  ],
+  "kb_proposals": [
+    "The double of a de Sitter triangle is GX.DSTriangle.DSDouble t = Sph2 with fold foldV y = kx (eK⁻¹ (disc y)) in the affine chart x = 1, and its singular HS-structure is GX.DSTriangle.dsDoubleStructure t (sing = range vertex, atlas = range devK, three side charts); the kite instance is GX.dsKiteDouble.",
+    "A side chart of a double is cheapest built backwards: an inverse chart HS² → double through the unfolding rfold k z (z on ⟨n_k, z⟩ ≥ 0, σ_k z below), made an OpenPartialHomeomorph by isOpenMap_restrict_of_isCompact on a compact K_k ⊂ HS², and the chart is its symm; devK_apply then gives the forward formula (ray of fold on the upper copy, of σ_k fold on the lower).",
+    "Two distinct side charts of the double never meet on the circle s = 0 (height_ne_zero_of_mem_U), so their change is locally constant: 1 on the upper copy, σ_l σ_k on the lower; no vertex chart is needed for a SingularHSStructure."
+  ],
+  "notes": "Single sorry-free file, passes lake env lean -DwarningAsError=true, sets no linter option, imports strict GX modules only (GX.Lorentz.DSTriangle, GX.Spherical.TroyanovTriangle, GX.BBS.HSIsotropic; HypTriangleDouble was not needed). Ready to graduate as GX/Lorentz/DSTriangleDouble.lean. No name clash with import GX (elaborated with import GX) nor with the two concurrent closers' files (DSTriangleCircles, ThierryCrunch: no common declaration name). One import line added to scaffold/GXScaffold.lean. No label is marked (research target)."
+}
