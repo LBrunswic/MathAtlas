@@ -2612,3 +2612,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - No W4 row becomes closer-sized
 - gates: roadmap ✓ (no Lean)
 - next: wave of the two
+
+## 2026-12-06 · wave of 2 · T-bbs-pospos-threshold, T-bbs-pospos-link
+- T-bbs-pospos-threshold: closed. The closed leaves die exactly when λz₀ > tanh(ζ/4), and the bound is sharp. Audit clean
+- T-bbs-pospos-link: closed. The link at the pospos photon is light-like of degree 2, its flag set by the sign of λ, with the cut-open cone chart. Audit minor (local instance)
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: 87044adc bed0999e 978c4c27
+- next: T-bbs-pospos-complete (its dependency is done)
