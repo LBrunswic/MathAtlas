@@ -1,0 +1,86 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-photon-apex-zero",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSPhotonApexZero.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "(none: research, colI_v1.tex l.1866-1873, the § 5 opening has no \\label)",
+   "tex_lines": [
+    1866,
+    1873
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.minkQ_arcVec_of_null",
+    "GX.HS.minkQ_eq_zero_iff_mem_bd",
+    "GX.minkQ_arcPt_ne_zero_of_null",
+    "GX.GammaLinkCircle.DevData.exists_ht_minkQ_ne_zero",
+    "GX.GammaLinkCircle.DevData.photonPart_isolated",
+    "GX.GammaLinkCircle.DevData.notMem_tangentDirs_of_cuspExtreme",
+    "GX.GammaLinkCircle.DevData.cuspExtreme_photon_isolated",
+    "GX.SingularHSStructure.IsApexLink.photon_isolated_of_cuspExtreme",
+    "GX.exists_cuspExtreme_photon_isolated",
+    "GX.exists_isApexLink_cuspExtreme"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Q(p) = 0 and the developed directions avoid tangentDirs p (N55 § 1)",
+     "here": "carried in (2), (4); proved for every Delta of a cuspidal / extreme BTZ-like circle, (3)",
+     "note": "notMem_tangentDirs_of_cuspExtreme"
+    },
+    {
+     "paper": "regular point of height < delta",
+     "here": "carried, and beyond",
+     "note": "also height > pi - delta: the apex -p̄ is handled by the same estimate through sin(pi - t) = sin t, not through C.antipode"
+    },
+    {
+     "paper": "e q not in ∂H²±",
+     "here": "carried",
+     "note": "stated as Q(e q) ≠ 0, equivalent by HS.minkQ_eq_zero_iff_mem_bd"
+    },
+    {
+     "paper": "Sigma closed connected positive causal HS-surface (l.1863)",
+     "here": "weakened",
+     "note": "not used; (4') holds in every SingularHSStructure"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "N55 § 1's estimate holds as planned: for Q(p) = 0 and a developing map avoiding tangentDirs p, Q(arcVec p w t) = sin t (2 cos t B(p,w) + sin t Q(w)) and, with |B(p, vlift s)| >= c > 0 and |Q(vlift s)| <= K on the period [0,1], every regular point with sin(ht) < min(1/2, c/(K+1)) is read off ∂H²± in every chart. The refutation condition of the roadmap block (a regular point of small height over [0,1] reading in ∂H²±) does not occur.",
+    "Beyond the dispatch: the isolation transfers to every singular HS-structure (IsApexLink.photon_isolated_of_cuspExtreme): a point with a link at p̄ of type .cuspidal b or .extremeBTZ b is a photon isolated in the photon part. This is the « isolated points (extreme BTZ-like singularities or cuspidal singularities) » of l.1870-1872, pointwise; finiteness of these points and the circles are not claimed.",
+    "l.1868's « a massless particle » is, by bbsrem:photon (l.1457-1458), a light-like singularity of degree >= 1 (degree 2 there), not one of the isolated points of l.1871-1872; this file does not treat it (T-bbs-photon-apex-arcs)."
+   ],
+   "questions": [
+    "N55 § 1 places the photon at p̄ 'isolated' in the photon part of 𝔢(L); the reading taken is the neighbourhood form: some U ∈ 𝓝 x with U ∩ photonPart = {x} (equivalently x is an isolated point of the subspace photonPart)."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.exists_cuspExtreme_photon_isolated b (b = true: a point of ∂H²₊; b = false: of ∂H²₋): for each of .cuspidal b, .extremeBTZ b, a circle C at p and Δ with IsSingularHSSurface, its height δ (the estimate of (2)) and p̄, −p̄ isolated photons; through GX.exists_cuspExtreme_hsSphere.",
+  "GX.exists_isApexLink_cuspExtreme b t: the hypotheses of IsApexLink.photon_isolated_of_cuspExtreme (IsApexLink north C, t.IsCuspExtreme, C.HasType t) inhabited for the four types, with the isolation at north.",
+  "The hypotheses (hp, hT) of exists_ht_minkQ_ne_zero / photonPart_isolated are inhabited by cuspExtreme_data and notMem_tangentDirs_of_cuspExtreme on those circles (used in cuspExtreme_photon_isolated)."
+ ],
+ "extra_decls": [
+  "GX.minkQ_arcVec_of_null",
+  "GX.HS.minkQ_eq_zero_iff_mem_bd",
+  "GX.minkQ_arcPt_ne_zero_of_null"
+ ],
+ "kb_proposals": [
+  "At a light-like p, Q(arcVec p w t) = sin t (2 cos t B(p,w) + sin t Q(w)) is GX.minkQ_arcVec_of_null (scaffold BBS/HSPhotonApexZero), and GX.minkQ_arcPt_ne_zero_of_null turns |B| >= c, |Q| <= K into a non-light-like arcPt for sin t < min(1/2, c/(K+1)).",
+  "A ray is light-like iff it lies in ∂H²₊ ∪ ∂H²₋: GX.HS.minkQ_eq_zero_iff_mem_bd; with HS.smul_mem_piece_iff it moves Q ≠ 0 through any g in the Lorentz group without tracking the positive normalisation factor.",
+  "A bound near both apices of a suspension at once: use sin(ht) small rather than ht small; sin(π − t) = sin t (Real.sin_pi_sub) avoids passing to C.antipode.",
+  "Transferring a property of the regular points near p̄ in 𝔢(L) to a point x with IsApexLink x C follows HSRegions.exists_isOpen_of_mem_singPiece verbatim: U = φ.source ∩ φ⁻¹{ht < δ}, singular points of U are x, regular ones compare charts through hφ.2."
+ ],
+ "notes": "One new file, sorry-free, -DwarningAsError=true clean, no linter option, imports GX.BBS.HSCuspExtreme and GX.BBS.HSApexDegreeZero only; causal_import_gate ok; elaborates after `import GX` (no name clash) and the scaffold root elaborates; `lake build GXScaffold.BBS.HSPhotonApexZero` built without rebuilding GX. Ready to graduate as GX/BBS/HSPhotonApexZero.lean (change the namespace-free module path only)."
+}

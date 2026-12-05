@@ -1,0 +1,29 @@
+{
+ "target": "T-bbs-photon-apex-zero",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none: colI_v1.tex l.1866-1873, the § 5 opening carries no \\label; research row)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label marked (none exists), correct. Against the roadmap block item by item: (1) GX.minkQ_arcVec_of_null is exactly Q(arcVec p w t) = sin t (2 cos t B(p,w) + sin t Q(w)) under Q(p) = 0, no extra hypothesis. (2) GX.GammaLinkCircle.DevData.exists_ht_minkQ_ne_zero: hypotheses Q(C.pt) = 0 and ∀ s, Δ.d s ∉ tangentDirs C.pt, exactly the block's; conclusion δ ∈ (0, π) with Q(e q) ≠ 0 for every non-pole q with ht q < δ, for every e ∈ Δ.suspAtlas with q ∈ e.source; it is stronger than asked (also ht q > π − δ). Q(e q) ≠ 0 is equivalent to e q ∉ ∂ℍ²₊ ∪ ∂ℍ²₋ by HS.minkQ_eq_zero_iff_mem_bd (proved both ways in the file). (3) DevData.notMem_tangentDirs_of_cuspExtreme: for every C.HasType t with t.IsCuspExtreme (= ∃ b, t = .cuspidal b ∨ t = .extremeBTZ b, the four types), every Δ, every s, as asked. (4) DevData.photonPart_isolated / cuspExtreme_photon_isolated: ∃ U ∈ 𝓝 north, U ∩ photonPart = {north}, and the same at south; photonPart is HSRegions' part of record ((hypPart true ∪ hypPart false ∪ dsPart)ᶜ, GX/BBS/HSRegions.lean l.159), and the conclusion contains north ∈ photonPart (so p̄, −p̄ are photons). (4') SingularHSStructure.IsApexLink.photon_isolated_of_cuspExtreme: in any SingularHSStructure, a point x with IsApexLink x C (GX/BBS/HSPositive.lean l.572: a local HS-isomorphism onto 𝔢(L) sending x to p̄) and C.HasType t, t.IsCuspExtreme, has U ∈ 𝓝 x with U ∩ A.photonPart = {x}: this is the general transfer and is the pointwise content of « isolated points (extreme BTZ-like singularities or cuspidal singularities) » of l.1870-1872; it does not assume the closed connected positive causal hypothesis of l.1863 (correctly disclosed as weakened). Reading of « isolated »: the neighbourhood form U ∩ P = {x} is the standard definition of an isolated point of the subspace P together with x ∈ P; fair and not weakened. Scope note (b) on the massless particle: accurate in substance (bbsrem:photon l.1458-1460 calls degree-2 light-like singularities massless particles; they are not among the isolated points of l.1871-1872 and are left to T-bbs-photon-apex-arcs), but see the minor finding on the non-isolation being asserted rather than proved."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSPhotonApexZero.lean: exit 0, no output; no set_option in the file. taskset -c 0-11 lake build GXScaffold.BBS.HSPhotonApexZero: Build completed successfully (8682 jobs). lake env lean scaffold/GXScaffold.lean: exit 0. Probe `import GX` + `import GXScaffold.BBS.HSPhotonApexZero` elaborated (no name clash with GX) and #print axioms on all ten declarations of the REPORT gave [propext, Classical.choice, Quot.sound]; probe deleted. grep sorry: one hit, the docstring phrase « 0 `sorry` » (l.23), no sorry term. Imports: GX.BBS.HSCuspExtreme and GX.BBS.HSApexDegreeZero only, no Causal.* import; scripts/causal_import_gate.py: ok (DEC-33). No declaration named not_…."
+ },
+ "instances": "Genuine. GX.exists_cuspExtreme_photon_isolated b runs through the strict GX.exists_cuspExtreme_hsSphere b (HSCuspExtreme.lean l.324), which produces, for each of .cuspidal b and .extremeBTZ b at a point p with HS.region p = bdPiece b, an actual circle with developing data whose suspension is a singular HS-sphere (also causal and positive there); the conclusions (δ, isolation at north and south) are derived on it, not assumed. GX.exists_isApexLink_cuspExtreme inhabits the hypotheses of (4') (IsApexLink north C, IsCuspExtreme, HasType) for all four types. The hypotheses hp, hT of (2)/(4) are discharged by cuspExtreme_data and notMem_tangentDirs_of_cuspExtreme on those circles.",
+ "scope": "git status --short: the closer's footprint is the untracked lean-gx/scaffold/GXScaffold/BBS/HSPhotonApexZero.lean, lean-gx/campaign/T-bbs-photon-apex-zero/, and a one-line diff in lean-gx/scaffold/GXScaffold.lean (+import GXScaffold.BBS.HSPhotonApexZero). The other modified paths (papers/*/certificate/restatements.toml, RESTATED.md, restate CHECK files, roadmap/roadmap.toml) were already present in the session-start snapshot and belong to other loops; HSTorusAnnuli.lean is the concurrent closer's and was ignored.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPhotonApexZero.lean:77-79",
+   "what": "SCOPE (b) says the massless particle « is not isolated in 𝒫 (N55 § 1, the arcs) » as a fact. Nothing in the library proves it: N55 § 1 gives it as a proof plan for T-bbs-photon-apex-arcs (planned). It also widens bbsrem:photon's « degree 2 » to « degree ≥ 1 » in the same sentence. The scope boundary itself is right.",
+   "fix": "Write « is expected not to be isolated in 𝒫 (N55 § 1, planned in T-bbs-photon-apex-arcs) », and say « degree 2 (bbsrem:photon) » or mark the ≥ 1 as the planner's reading."
+  }
+ ]
+}
