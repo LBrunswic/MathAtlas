@@ -1,0 +1,28 @@
+{
+  "target": "T-bbs-photon-global",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "(none) BBS § 5 opening, colI_v1.tex l.1866-1873 (research, N56 § 3)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Paper: for a closed connected positive causal HS-surface, the photon set P is the disjoint union of finitely many isolated points (extreme BTZ-like or cuspidal) and a compact embedded 1-manifold, i.e. a finite union of circles. Lean photonPart_global (l.279): [CompactSpace M], IsSingularHSSurface M A, hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x, hI : CompactOneManifoldInput.{u}; concludes isolatedPts P finite, nonisolatedComponents P finite, P = F ∪ ⋃₀ 𝒞, F disjoint from ⋃₀ 𝒞, 𝒞 pairwise disjoint, every isolated photon singular with every link at p̄ cuspidal or extreme BTZ-like, every C ∈ 𝒞 closed in M, open in P and ≃ₜ Circle. Every conclusion of the sentence is there. Hypotheses: compactness kept; connectedness and positivity dropped (weakened, disclosed); causality weakened to its first clause restricted to photons. IsCausal (GX/BBS/HSCausal.lean l.275) is (∀ x ∈ A.sing, ¬ A.HasHighDegreeAt x) ∧ ¬ A.HasCCC, so hhd is implied by IsCausal.1 (photonPart_global_of_isCausal proves it with fun x hx _ => hc.1 x hx). The only addition is the named cited input of DEC-295, an explicit Prop hypothesis, disclosed in the docstrings of CompactOneManifoldInput, global_of_dichotomy, photonPart_global, photonPart_global_of_isCausal and in SCOPE (c); the declarations that do not rest on it (photonPart_isolated_or_line, isolatedPts_photonPart_cuspExtreme, global_topology_of_dichotomy, photonPart_global_topology, connectedComponentIn_locally_real, instances) are said to need no input. #print confirms CompactOneManifoldInput.{u} : Prop := ∀ (X : Type u) [TopologicalSpace X] [T2Space X] [CompactSpace X] [ConnectedSpace X], (∀ x, ∃ U, IsOpen U ∧ x ∈ U ∧ Nonempty (U ≃ₜ ℝ)) → Nonempty (X ≃ₜ Circle), verbatim the roadmap/DEC-295 form; Circle is mathlib's root Circle (no GX.Circle exists). The input is a true theorem (compact Hausdorff + finitely many line charts gives second countability; classification of compact connected 1-manifolds), so assuming it is not inconsistent. Reading of « embedded » as topological (closed in M, homeomorphic to Circle as a subspace, open in P) is fair: the paper names no regularity and HS-surfaces carry only a topological/(G,X) structure at singular points; disclosed in SCOPE (b) and the REPORT question. No label is marked; the § 5 opening has no \\label, consistent."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "lake_build": "taskset -c 0-11 lake build GXScaffold.BBS.HSPhotonGlobal: Build completed successfully (8687 jobs), no other lake build running beforehand",
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSPhotonGlobal.lean: exit 0, no output",
+    "sorry_grep": "1 textual hit, in the module docstring (« 0 `sorry` »); no sorry term",
+    "axiom_keyword": "no `axiom` declaration, no set_option, no import Causal.*",
+    "print_axioms": "all 13 REPORT declarations: [propext, Classical.choice, Quot.sound]; probe written under the campaign directory with `import GX` first (name-clash check against all of GX) and deleted",
+    "scaffold_root": "lake env lean scaffold/GXScaffold.lean: exit 0 (no clash with the scaffold root)",
+    "causal_import_gate": "scripts/causal_import_gate.py: ok (DEC-33)",
+    "scope": "git status: the closer's files are the new HSPhotonGlobal.lean, the campaign directory and the one-line import in scaffold/GXScaffold.lean (diff +1 line). The other modified paths (papers/*/certificate/restatements.toml and RESTATED.md, roadmap/roadmap.toml status flips ready->active) predate the closer's files or belong to the restate and atlas-team loops; none is the closer's.",
+    "names": "no declaration named not_…; the new names (CompactOneManifoldInput, nonisolatedComponents, connectedComponentIn_locally_real, global_topology_of_dichotomy, global_of_dichotomy, photonPart_global*, circle_locally_real, photonPart_isolated_or_line, isolatedPts_photonPart_cuspExtreme) occur nowhere else under GX/ or scaffold/",
+    "instances": "photonPart_global_hs2: HS 2 discharges every hypothesis of photonPart_global except the input, F = ∅, two components each ≃ₜ Circle proved directly (rp1ToBdPlus/Minus). photonPart_global_cuspidal b: BiSusp L compact singular HS-surface with no high-degree photon and north/south isolated photons, from exists_cuspExtreme_photon_isolated. circle_locally_real: Circle compact, connected, T2, each point with an open neighbourhood ≃ₜ ℝ via RP1.isOpenEmbedding_proj_lineParam; the antecedent of the input is satisfiable. All genuine Lean terms.",
+    "docstring_contract": "module docstring has the main declarations, a hypothesis checklist (weakened rows marked ⚠, matching the Lean) and a SCOPE (disclosed) section (a)-(c), all true on reading the code"
+  },
+  "findings": []
+}

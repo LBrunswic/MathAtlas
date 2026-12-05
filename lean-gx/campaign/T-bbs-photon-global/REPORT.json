@@ -1,0 +1,66 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-photon-global",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSPhotonGlobal.lean",
+    "scaffold/GXScaffold.lean (one import line: GXScaffold.BBS.HSPhotonGlobal)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": "standard only (propext, Classical.choice, Quot.sound) for every main declaration; GX.CompactOneManifoldInput is a def : Prop carried as an explicit hypothesis, never an axiom (DEC-295)",
+  "labels": [
+    {
+      "label": "(none) BBS § 5 opening, colI_v1.tex l.1866-1873 (research, N56 § 3)",
+      "tex_lines": [1866, 1873],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.CompactOneManifoldInput",
+        "GX.IsSingularHSSurface.photonPart_global",
+        "GX.IsSingularHSSurface.photonPart_global_of_isCausal",
+        "GX.IsSingularHSSurface.photonPart_global_topology",
+        "GX.IsSingularHSSurface.photonPart_isolated_or_line",
+        "GX.IsSingularHSSurface.isolatedPts_photonPart_cuspExtreme",
+        "GX.global_topology_of_dichotomy",
+        "GX.global_of_dichotomy",
+        "GX.nonisolatedComponents",
+        "GX.connectedComponentIn_locally_real",
+        "GX.photonPart_global_hs2",
+        "GX.photonPart_global_cuspidal",
+        "GX.circle_locally_real"
+      ],
+      "hypotheses": [
+        {"paper": "closed connected positive causal HS-surface (l.1861)", "here": "weakened", "note": "a compact singular HS-surface (IsSingularHSSurface + CompactSpace); connectedness and positivity not used"},
+        {"paper": "causal (bbsdef:Hcausal)", "here": "weakened", "note": "only: no singular photon of degree >= 4; the CCC clause is not used; photonPart_global_of_isCausal is the causal form"},
+        {"paper": "the classification of compact connected 1-manifolds (implicit in « i.e. a finite union of circles »)", "here": "named cited input", "note": "GX.CompactOneManifoldInput, explicit hypothesis of photonPart_global, DEC-295; everything else (finiteness, disjointness, closed/open in P, each component compact connected T2 and locally R, the isolated points cuspidal or extreme BTZ-like) is proved without it in photonPart_global_topology and isolatedPts_photonPart_cuspExtreme"}
+      ],
+      "sorries": [],
+      "findings": [
+        "The parenthesis of l.1870-1871 holds in the strong form: in a singular HS-surface with no singular photon of degree >= 4, every isolated photon is singular and every link at p-bar of it is cuspidal or extreme BTZ-like (no compactness, no input).",
+        "The statement of l.1866-1873 needs neither connectedness nor positivity nor the CCC clause of causality (l.1861, l.1116): compactness and « no singular photon of degree >= 4 » suffice.",
+        "Everything in the statement except « each component is a circle » is proved without any cited input; the input is used only to turn each compact connected Hausdorff locally-R component into a circle."
+      ],
+      "questions": [
+        "« compact embedded one dimensional manifold » (l.1872): read topologically, each component closed in the surface and homeomorphic to Circle as a subspace, and open in the photon part; no regularity of the embedding is claimed (the paper does not specify one)."
+      ],
+      "instances": [
+        "GX.photonPart_global_hs2: HS 2 is compact, a singular HS-surface (ofHSSurface), with no singular photon; F = ∅, components exactly {∂H²₊, ∂H²₋}, ncard 2, each ≃ₜ Circle without the input (RP1 = Circle).",
+        "GX.photonPart_global_cuspidal b: for each b, a circle L of type .cuspidal b with developing data Δ; BiSusp L compact, IsSingularHSSurface (BiSusp L) Δ.suspStructure, no singular photon of degree >= 4, north (p̄) and south (−p̄) in isolatedPts of the photon part.",
+        "GX.circle_locally_real: Circle is compact, connected, T2 and locally homeomorphic to R, so the antecedent of GX.CompactOneManifoldInput is satisfiable (the input is not vacuous)."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.nonisolatedComponents",
+    "GX.connectedComponentIn_locally_real",
+    "GX.global_topology_of_dichotomy",
+    "GX.global_of_dichotomy",
+    "GX.circle_locally_real"
+  ],
+  "kb_proposals": [
+    "A component K of a set locally a line is locally homeomorphic to R as a subspace: codRestrict the line chart into K (IsEmbedding.codRestrict), then Homeomorph.setCongr with IsEmbedding.toHomeomorph (GX.connectedComponentIn_locally_real).",
+    "A named cited input over all types (GX.CompactOneManifoldInput) is stated universe-polymorphic and the theorem using it fixes the surface type at the same universe (M : Type u, hI : CompactOneManifoldInput.{u}), so it applies to subtypes of M.",
+    "Set.mem_diff and Set.diff_empty are deprecated at this pin: use Set.mem_sdiff (qualified, Filter.mem_sdiff makes the bare name ambiguous) and Set.sdiff_empty."
+  ],
+  "notes": "Sorry-free, warningAsError-clean, no linter option, imports only the strict GX.BBS.HSPhotonRegular and GX.BBS.HSPhotonSingular (no Causal.*; causal_import_gate ok). Name clashes checked by elaborating the file after `import GX` and by elaborating scaffold/GXScaffold.lean after the build. Ready to graduate to GX/BBS/HSPhotonGlobal.lean. No label is marked (the § 5 opening has none); the main theorem rests on the named cited input GX.CompactOneManifoldInput (DEC-295), as said in its docstring."
+}
