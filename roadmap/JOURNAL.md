@@ -2665,3 +2665,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓, hub: no new red of this wave (gate-tests and papers-check red only from the bbs restate register, OQ-116/120/131 no longer OPEN, /restate's uncommitted work)
 - commits: ef4d2192 9e19ddf6, ledgers c953448a
 - next: write the delegated DEC for T-bbs-pospos-both (N59 § 6) and move it ready; else plan
+
+## 2026-12-05 21:30 · plan (BBS, fifty-third)
+- DEC-297 (delegated, DEC-213): the necessity surface of bbsrem:pospos has the surgery in both de Sitter components (tau-transport); justified by hasCCC_otherComponent; the l.2168 sign stays the author's. T-bbs-pospos-both ready (6e42eb99).
+- planner: N60. Ready:
+  - T-bbs-pospos-both, refined: the N59 Fin 3 route is replaced by a tau-double of the singly surgered surface, a two-piece gluing;
+  - T-bbs-pospos-regions: the surgered region is connected, the rest are annuli;
+  - T-bbs-pospos-leaf-future: future leaves from the cut leaf reach a photon.
+- Planned: leaf-past, both-causal, both-complete, both-regions; T-bbs-pospos-counterexample (planner).
+- gates: roadmap ✓ (no Lean), atlas ✓
+- next: wave of the three (lean-gx)
