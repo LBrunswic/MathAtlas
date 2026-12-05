@@ -2235,3 +2235,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no delegated ruling
 - gates: roadmap ✓, atlas ✓ (no Lean)
 - next: T-bbs-s6-particle-measures, T-bbs-s6-particle-cauchy-local
+
+## 2026-12-05 13:40 · wave of 2 · T-bbs-s6-particle-cauchy-local, T-bbs-s6-particle-measures
+- T-bbs-s6-particle-cauchy-local: every singular point of every particle structure has arbitrarily small connected neighbourhoods in the Cauchy class with the point on a Cauchy surface of record (no T2 or countability on M); hreg at every singular point; audit minor
+- T-bbs-s6-particle-measures: measures admissible in the past and in the future for T2, second countable, strongly causal particle structures (the engine-free input of Geroch (i)⇒(ii)); audit minor
+- duplications to fold in T-gx-static-diamond-dedup: exists_particleStaticChart_reg vs the strict exists_particleStaticChart (fold clause (vii) in); exists_separableStaticChartIso vs exists_staticChartIso (add the separability clause); SphHemiCone σ-compactness proved twice (instSigmaCompactSpace, sigmaCompactSpace); the redundant T2/second-countable section variables of StaticParticleDomain/StaticParticleCauchy
+- lean-gx: 246 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: f097910d 53cdc378 68783f50 (ledgers last)
+- wall time: 12:35–13:40; agents in parallel: 2
+- next: T-gx-static-diamond-dedup (widened, exclusive), then the planner
