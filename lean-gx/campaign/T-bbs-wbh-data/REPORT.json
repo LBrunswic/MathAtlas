@@ -1,0 +1,57 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-wbh-data",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/DSTriangle.lean",
+    "scaffold/GXScaffold.lean (one import line: GXScaffold.Lorentz.DSTriangle)"
+  ],
+  "builds": true,
+  "build_notes": "lake env lean -DwarningAsError=true passes with no warning; lake build GXScaffold.Lorentz.DSTriangle ok; elaborated after `import GX` (no clash) and the whole scaffold root `lake env lean scaffold/GXScaffold.lean` clean; scripts/causal_import_gate.py ok. No linter option set. Imports strict GX modules only: GX.Lorentz.HypTriangle, GX.BBS.HSCausal, GX.BBS.HSIsotropicFoliation.",
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "tex_lines": [2233, 2253],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.DSTriangle", "GX.DSTriangle.T", "GX.DSTriangle.σ", "GX.DSTriangle.g", "GX.DSTriangle.gP", "GX.DSTriangle.vRay",
+        "GX.DSTriangle.eq_sum", "GX.DSTriangle.sq_sum_μ_le", "GX.DSTriangle.minkQ_pos_of_mem_T", "GX.DSTriangle.x_pos_of_mem_T",
+        "GX.DSTriangle.minkQ_v_sub_v_neg", "GX.DSTriangle.σ_side", "GX.DSTriangle.σ_v", "GX.DSTriangle.σ_n",
+        "GX.DSTriangle.g_v", "GX.DSTriangle.g_mem_gammaP", "GX.DSTriangle.g_ne_one", "GX.DSTriangle.dsHat_vRay",
+        "GX.DSTriangle.dsLe_vRay_iff",
+        "GX.dsKite", "GX.dsKite_minkB_n_v", "GX.dsKite_gram", "GX.dsKite_minkB_v_v", "GX.dsKite_minkB_v_v_cosh",
+        "GX.dsKite_t_sub", "GX.dsKite_isFutureTimelike", "GX.dsKite_dsLe", "GX.dsKite_vRay_zero", "GX.dsKite_g_zero",
+        "GX.dsKite_σ_one_v_one", "GX.dsKiteH", "GX.dsKiteH_spec", "GX.dsKite_vol3"
+      ],
+      "hypotheses": [
+        {"paper": "q̄′ well-chosen so that l′1, l′2 have the same proper time (l.2250)", "here": "read", "note": "through N52 § 1: the quadrilateral is the double of T = (p, q, q′); the data are GX.dsKite. This file is step (a) only; the double, the links and the realisation are later targets."}
+      ],
+      "sorries": [],
+      "findings": [
+        "Every exact identity of N52 § 1 checks by norm_num: unit vertices and normals; ⟨n_j, v_i⟩ = 0 (j ≠ i); ⟨n_i, v_i⟩ = 1, 7/32, 7/18; Gram −25/24, 5/3, −5/4; ⟨p,q⟩ = 5/4 = cosh log 2, ⟨q,q′⟩ = 25/24 = cosh log(4/3), ⟨p,q′⟩ = 5/3 = cosh log 3; t-differences 25/32, 53/96, 4/3; σ1σ2 = HS.boost 1 (log (16/9)) with cosh = 337/288, sinh = 175/288; σ1 q = γ0 q = (−25/32, 5/4, −7/32); σ1σ0 fixes q′ and maps q to γ0 q. No identity of the planner failed.",
+        "In addition: vol3 (n 0) (n 1) (n 2) = 7/24 for dsKite (positive, the opposite sign of GX.HypTriangle.orient's convention); recorded for T-bbs-wbh-double, which may need a frame orientation."
+      ],
+      "questions": [
+        "The target and N52 give no printed definition of a de Sitter triangle (the paper never states one). Reading taken (DEC-213, definitional choice): vertices data on {Q = 1} with 0 < x, inward unit normals with ⟨n_j, v_i⟩ = 0 (j ≠ i), ⟨n_i, v_i⟩ > 0, and 1 < ⟨v_i, v_j⟩ for every ordered pair i ≠ j; no orientation field (SCOPE (b)). The cone T is {z : ∀ k, ⟨n_k, z⟩ ≥ 0}; T ∖ {0} ⊂ dS² and ⊂ {x > 0} are theorems."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.dsKite : GX.DSTriangle — v = (mink3 0 1 0, mink3 (−25/32) (5/4) (7/32), mink3 (−4/3) (5/3) 0), n = (mink3 (−5/4) 1 (−5/4), mink3 0 0 1, mink3 (7/24) 0 (−25/24)); every field by norm_num (the structure has no other hypothesis)."
+  ],
+  "extra_decls": [
+    "GX.DSTriangle.nCoord", "GX.DSTriangle.nCoord_injective", "GX.DSTriangle.eq_zero_of_minkB_n",
+    "GX.DSTriangle.v_eq_of_vRay_eq", "GX.DSTriangle.coe_vRay", "GX.DSTriangle.vRay_mem_deSitter",
+    "GX.DSTriangle.σ_apply", "GX.DSTriangle.σ_σ", "GX.DSTriangle.minkB_σ", "GX.DSTriangle.g_apply",
+    "GX.dsKiteV", "GX.dsKiteN", "GX.dsKite_n", "GX.dsKite_v"
+  ],
+  "kb_proposals": [
+    "A de Sitter triangle with time-like sides is GX.DSTriangle (scaffold Lorentz/DSTriangle, to graduate); its cone is spanned by the vertices through the injectivity of z ↦ (⟨n_j, z⟩)_j (GX.DSTriangle.nCoord_injective, by finrank), which needs no frame at a vertex.",
+    "In a structure instance over Fin 3, fin_cases leaves ⟨2, _⟩ and (1 + 1) in the goal that norm_num does not reduce under ![…]; match the field on literals (| 0 | 1 | 2 => …) with @[simp] rfl lemmas for each entry, and give `show` the reduced index for fields stated at i + 1, i + 2.",
+    "The ray of a nonzero v with Q v = 1 has dsHat equal to v (GX.DSTriangle.dsHat_vRay), so DSLe of two such rays is IsFutureCausal of the difference of the vectors (GX.DSTriangle.dsLe_vRay_iff).",
+    "isoBasePt is GX.SingularHSStructure.isoBasePt (namespace of HSIsotropicFoliation); a bare isoBasePt in a statement becomes an auto-bound variable."
+  ],
+  "notes": "Sorry-free, ready to graduate to GX/Lorentz/DSTriangle.lean (git mv; change the import line in GXScaffold.lean). No DSTriangleAux file was needed. No label is marked: step (a) of five (N52 § 1)."
+}

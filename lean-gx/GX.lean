@@ -195,6 +195,8 @@ import GX.BBS.HSIsotropicApexLeaf
 import GX.BBS.HSBTZSphere
 import GX.BBS.HSRegions
 import GX.BBS.HSThierryCases
+import GX.BBS.HSCuspExtreme
+import GX.BBS.HSApexDegreeZero
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient
@@ -273,6 +275,7 @@ import GX.Lorentz.HypConeHS
 import GX.Lorentz.HypConeHSApex
 import GX.Lorentz.HypTriangleDoubleCone
 import GX.Lorentz.ThierryRealised
+import GX.Lorentz.DSTriangle
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

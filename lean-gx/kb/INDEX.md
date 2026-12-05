@@ -865,3 +865,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0860](entries/0860-the-de-sitter-hyperbolic-parts-of-a-susp.md) | pattern | The de Sitter / hyperbolic parts of a suspension e(L) are computed by reading every cone c |
 | [0861](entries/0861-a-set-of-bisusp-s-cut-out-by-a-height-co.md) | pattern | A set of BiSusp S cut out by a height condition is a disc through BiSusp.homeomorphSph2 an |
 | [0862](entries/0862-the-regions-of-a-part-p-u-v-with-u-v-ope.md) | pattern | The regions of a part P = U ∪ V with U, V open, disjoint and connected are {U, V} (GX.thie |
+| [0863](entries/0863-at-a-light-like-p-a-degree-0-circle-thro.md) | pattern | At a light-like p, a degree-0 circle through any non-tangent direction is exists_isLiftedD |
+| [0864](entries/0864-the-light-like-degree-0-types-are-read-o.md) | pattern | The light-like degree-0 types are read off IsLiftedDev.null_degree_zero (image {B(p,·) < 0 |
+| [0865](entries/0865-two-links-at-p-bar-of-one-point-are-isom.md) | pattern | Two links at p-bar of one point are isomorphic through a move and have the same piece and  |
+| [0866](entries/0866-an-element-of-so0-1-2-fixing-two-linearl.md) | pattern | An element of SO0(1,2) fixing two linearly independent vectors is 1 |
+| [0867](entries/0867-a-circle-of-degree-0-at-a-non-time-like.md) | pattern | A circle of degree 0 at a non-time-like point has Delta.hol != 1 for every developing data |
+| [0868](entries/0868-a-de-sitter-triangle-with-time-like-side.md) | pattern | A de Sitter triangle with time-like sides is GX.DSTriangle (scaffold Lorentz/DSTriangle, t |
+| [0869](entries/0869-in-a-structure-instance-over-fin-3-fin-c.md) | pattern | In a structure instance over Fin 3, fin_cases leaves ⟨2, _⟩ and (1 + 1) in the goal that n |
+| [0870](entries/0870-the-ray-of-a-nonzero-v-with-q-v-1-has-ds.md) | pattern | The ray of a nonzero v with Q v = 1 has dsHat equal to v (GX.DSTriangle.dsHat_vRay), so DS |
+| [0871](entries/0871-isobasept-is-gx-singularhsstructure-isob.md) | pattern | isoBasePt is GX.SingularHSStructure.isoBasePt (namespace of HSIsotropicFoliation); a bare  |
