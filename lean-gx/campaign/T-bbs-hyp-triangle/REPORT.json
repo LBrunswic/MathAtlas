@@ -1,0 +1,105 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-hyp-triangle",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/HypTriangle.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "tex_lines": [
+        2231,
+        2233
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.HypTriangle",
+        "GX.exists_hypTriangle_iff",
+        "GX.exists_hypTriangle",
+        "GX.HypTriangle.angle_sum_lt_pi",
+        "GX.hypGnOfLorentz",
+        "GX.hypGnOfLorentz_minkSpaceRot",
+        "GX.hypGnOfLorentz_smul_mem_hypUpper",
+        "GX.hypGnOfLorentz_smul_hypSnPt",
+        "GX.minkRefl",
+        "GX.minkRefl_mul_mem_lorentz",
+        "GX.det_minkRefl",
+        "GX.HypTriangle.R_mem",
+        "GX.HypTriangle.R_et",
+        "GX.HypTriangle.R_σ_add_two",
+        "GX.HypTriangle.σ_σ_R",
+        "GX.HypTriangle.σ_mul_σ",
+        "GX.HypTriangle.hypGnOfLorentz_σ_mul_σ",
+        "GX.HypTriangle.isCompact_T",
+        "GX.HypTriangle.eq_sum",
+        "GX.HypTriangle.convex_K",
+        "GX.HypTriangle.isCompact_K",
+        "GX.HypTriangle.K_subset_ball",
+        "GX.HypTriangle.interior_K_nonempty",
+        "GX.HypTriangle.eK",
+        "GX.HypTriangle.eK_image_K",
+        "GX.HypTriangle.T_eq_image"
+      ],
+      "hypotheses": [
+        {
+          "paper": "a hyperbolic triangle (l.2233, undefined in the text)",
+          "here": "definitional choice (DEC-213)",
+          "note": "GX.HypTriangle: inward unit normals with Gram -cos α, vertices as data (future unit time-like, orthogonal to the two adjacent sides, on the inner side of the opposite one), α_i in ]0, π[, and the orientation field vol3 (n 0) (n 1) (n 2) < 0 (the analogue of det_pos in GX.SphTriangle). The angle sum < π is a theorem, not a field."
+        }
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": [
+        "The text does not say what a hyperbolic triangle is. Reading taken: a compact geodesic triangle in the upper sheet of the hyperboloid, given by its normals and vertices; the vertices are part of the data and fixed by the fields. The mirror triangle meets every field except orient, so orient fixes the orientation only."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.exists_hypTriangle_pi_div_four : ∃ t : GX.HypTriangle, t.α = fun _ => π / 4",
+    "GX.exists_hypTriangle_two_three_seven : ∃ t : GX.HypTriangle, t.α = ![π / 2, π / 3, π / 7]",
+    "GX.exists_hypTriangle α hpos hsum: for every α with 0 < α i and α 0 + α 1 + α 2 < π (explicit normals n_0 = e_x, n_1 = (0, -cos α_2, sin α_2), n_2 = (t_3, -cos α_1, p), and explicit vertices)"
+  ],
+  "extra_decls": [
+    "GX.kSwap",
+    "GX.kSwapConj",
+    "GX.kSwapConj_mem_kGroup",
+    "GX.kTime_kSwap",
+    "GX.snEmb",
+    "GX.hypSnPt",
+    "GX.hypGnOfLorentz_injective",
+    "GX.reflAxis",
+    "GX.isFutureCausal_minkRefl",
+    "GX.minkB_minkRefl",
+    "GX.minkRefl_map",
+    "GX.vol3_sq_eq_neg_gram",
+    "GX.vol3_comb_left",
+    "GX.vol3_comb_mid",
+    "GX.vol3_cyc",
+    "GX.IsOrthoFrame2.toLin",
+    "GX.IsOrthoFrame2.toLin_mem_lorentz",
+    "GX.IsOrthoFrame2.vol3_sq",
+    "GX.IsOrthoFrame2.vol3_eq_one",
+    "GX.minkSpaceRot_mink3",
+    "GX.minkRefl_comp_minkRefl_ey",
+    "GX.kleinPt",
+    "GX.hypPt",
+    "GX.HypTriangle.sin_mul_sin_lt",
+    "GX.hypTriangle_angles_of_pi_le"
+  ],
+  "kb_proposals": [
+    "SO₀(1,2) enters G_n in one step: GX.hypGnOfLorentz : lorentz 2 →* hypGn, A ↦ τ ∘ kLin A ∘ τ with τ = GX.kSwap swapping x₀ and t; it extends snRot (hypGnOfLorentz_minkSpaceRot), keeps hypUpper, and acts as A on ℍ² through GX.hypSnPt.",
+    "An orthonormal frame (a, e₁, e₂) of Minkowski 2 with a future and vol3 a e₁ e₂ > 0 is an element of SO₀(1,2): GX.IsOrthoFrame2.toLin and toLin_mem_lorentz (vol3² = 1 from GX.vol3_sq_eq_neg_gram, then mem_lorentz_of_future and det_eq_vol3).",
+    "The hyperbolic triangle GX.HypTriangle mirrors GX.SphTriangle: R_σ_add_two, σ_σ_R and the Klein picture K, eK are the hyperbolic versions of TroyanovTriangle's, ready for the double (T-bbs-hyp-triangle-double).",
+    "Inside namespace GX, a bare minkQ resolves to GX.minkQ on ℝ × ℂ (Singular/Quotient), not Causal.Flat.minkQ, even under open Causal.Flat: write Causal.Flat.minkQ in full."
+  ],
+  "notes": "0 sorry, standard axioms (checked with #print axioms on a copy that imports GX, which also rules out name clashes with GX); the whole scaffold root elaborates; causal_import_gate ok. -DwarningAsError=true passes with no linter option set. Imports only strict modules: GX.Lorentz.HypConeSurface, GX.BBS.PhotonCircles, GX.BTZ.Holonomy, plus Mathlib.Analysis.Convex.GaugeRescale. Graduation target: GX/Lorentz/HypTriangle.lean. Some generic lemmas (minkQ_mink3_ey, minkQ_mink3_side, continuous_minkB_left) sit in namespace GX.HypTriangle."
+}

@@ -817,3 +817,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0812](entries/0812-local-cylinders-relative-to-a-chart-sour.md) | pattern | Local cylinders relative to a chart source are GX.IsLocalCylinder C V x U; through any sta |
 | [0813](entries/0813-the-frontier-of-a-chart-preimage-inside.md) | pattern | The frontier of a chart preimage inside the source needs no Hausdorff hypothesis |
 | [0814](entries/0814-at-this-mathlib-pin-strictantion-has-lt.md) | pattern | At this mathlib pin StrictAntiOn has lt_iff_gt, not lt_iff_lt (Real.strictAntiOn_cos.lt_if |
+| [0815](entries/0815-so-1-2-enters-g-n-in-one-step.md) | pattern | SO₀(1,2) enters G_n in one step |
+| [0816](entries/0816-an-orthonormal-frame-a-e-e-of-minkowski.md) | pattern | An orthonormal frame (a, e₁, e₂) of Minkowski 2 with a future and vol3 a e₁ e₂ > 0 is an e |
+| [0817](entries/0817-the-hyperbolic-triangle-gx-hyptriangle-m.md) | pattern | The hyperbolic triangle GX.HypTriangle mirrors GX.SphTriangle |
+| [0818](entries/0818-inside-namespace-gx-a-bare-minkq-resolve.md) | pattern | Inside namespace GX, a bare minkQ resolves to GX.minkQ on ℝ × ℂ (Singular/Quotient), not C |
+| [0819](entries/0819-a-gamma-p-fixed-direction-sigma-is-read.md) | pattern | A Gamma_p-fixed direction sigma is read on a (Gamma_p, l(p))-circle as GX.GammaLinkCircle |
+| [0820](entries/0820-tpmk-is-an-abbrev-for-submodule-quotient.md) | pattern | tpMk is an abbrev for Submodule.Quotient.mk but rw with Submodule.Quotient.mk_smul does no |
+| [0821](entries/0821-gx-arcpt-p-w-t-depends-on-the-lift-w-not.md) | pattern | GX.arcPt p w t depends on the lift w, not only on dirOf p w |
