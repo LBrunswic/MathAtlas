@@ -1,0 +1,79 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-pospos-threshold",
+  "files": [
+    "scaffold/GXScaffold/BBS/PosposThreshold.lean",
+    "scaffold/GXScaffold.lean (one import line: GXScaffold.BBS.PosposThreshold)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "tex_lines": [2167, 2171],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.Pospos.destruction_iff",
+        "GX.Pospos.destruction_sharp",
+        "GX.Pospos.exists_fixed_notMem_E_iff",
+        "GX.Pospos.survival_orbit",
+        "GX.Pospos.R_smul_pt_exp_mul",
+        "GX.exists_pow_smul_mem_arc",
+        "GX.Pospos.posposThreshold_one_instance",
+        "GX.Pospos.posposThreshold_survival_instance"
+      ],
+      "hypotheses": [
+        {"paper": "zeta > 0, z0 > 0 (return-map frame, N57 section 2)", "here": "carried", "note": "the end map R_smul_pt_exp_mul holds for every zeta, z0, lambda (weakened)"},
+        {"paper": "« sufficiently big parabolic element » (l.2169), read lambda*z0 > tanh(zeta/4)", "here": "carried", "note": "and shown necessary: destruction_iff is an iff"},
+        {"paper": "roadmap: a lift [alpha, beta] of E with beta - alpha < 1", "here": "weakened", "note": "GX.exists_pow_smul_mem_arc assumes only alpha < beta; beta - alpha < 1 holds for E anyway (GX.Pospos.ptLift_sub_lt_one)"},
+        {"paper": "« R^{-m} »", "here": "carried", "note": "read (R_lambda⁻¹)^m, as GX.Pospos.destruction"}
+      ],
+      "sorries": [],
+      "findings": [
+        "Research claim of N57 section 2 confirmed in Lean, no counterexample: in the return-map frame of GX.BBS.PosposReturnMap, every point of RP1 outside E = pt '' [z0, e^zeta z0] enters E under a positive power of R_lambda and of R_lambda⁻¹ if and only if lambda*z0 > tanh(zeta/4) (GX.Pospos.destruction_iff); below or at the threshold a fixed point outside E survives (GX.Pospos.survival_orbit), above it R_lambda has no fixed point outside E (GX.Pospos.exists_fixed_notMem_E_iff). The elliptic range tanh(zeta/4) < lambda*z0 < coth(zeta/4) and both parabolic values, open in PosposReturnMap, are covered.",
+        "The lift argument is general: GX.exists_pow_smul_mem_arc holds for any g in SL(2,R) and any arc proj '' [a, b] (a < b) whose end proj a g sends to proj b, with no fixed point of g outside the arc; it needs no case split on the type of g and no bound b - a < 1.",
+        "The bbsrem:pospos sentence « with a sufficiently big parabolic element » (l.2168–2169) is, in this frame, exactly lambda*z0 > tanh(zeta/4), sharp; the paper gives no threshold, so nothing printed is asserted or refuted here."
+      ],
+      "questions": [
+        "Which sign of lambda is the printed « negative way » (l.2168) is not decided: every statement is made in lambda for both signs (for lambda <= 0 survival always holds, as lambda*z0 <= 0 < tanh(zeta/4)). Matching it requires the frame of T-bbs-pospos-leaf-return (N57 section 5).",
+        "« the closed leaves of F2 in T are destroyed » is read on the return map as: no point outside E has an orbit avoiding E, forwards and backwards (the conclusion of GX.Pospos.destruction); the leaf-level reading on the surgered surface is not built here."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.Pospos.posposThreshold_one_instance: zeta = z0 = 1, lambda = 1 (tanh(1/4) < 1 < coth(1/4), R elliptic with trace 2e^{-1/2}): R • inf = pt 2 ∈ E 1 1, R⁻¹ • inf = pt 0 ∉ E 1 1, (R⁻¹)^2 • inf = pt (e/2) ∈ E 1 1, and every w ∉ E 1 1 enters E both ways",
+    "GX.Pospos.posposThreshold_survival_instance: zeta = z0 = 1, lambda = -1 and lambda = 0: a fixed point outside E whose orbits under R^n and (R⁻¹)^n never meet E",
+    "The hypotheses of GX.exists_pow_smul_mem_arc are instantiated in GX.Pospos.destruction_sharp at g = R zeta z0 lambda, a = ptLift (e^zeta z0), b = ptLift z0 (end map R_smul_pt_exp_mul, no fixed point R_smul_ne_of_notMem_E)"
+  ],
+  "extra_decls": [
+    "GX.exists_iterate_mem_Icc_add_one_of_lift",
+    "GX.exists_iterate_mem_Icc_of_lift",
+    "GX.exists_pow_smul_mem_arc",
+    "GX.RP1.proj_notMem_image_Icc",
+    "GX.RP1.exists_mem_Ioo_proj_eq",
+    "GX.IsSLLift.proj_iterate",
+    "GX.Pospos.ptLift",
+    "GX.Pospos.proj_ptLift",
+    "GX.Pospos.continuous_ptLift",
+    "GX.Pospos.ptLift_strictAnti",
+    "GX.Pospos.ptLift_sub_lt_one",
+    "GX.Pospos.E_eq_proj_image",
+    "GX.Pospos.tanh_quarter_pos",
+    "GX.Pospos.discrim_quad_neg",
+    "GX.Pospos.R_smul_ne_of_notMem_E",
+    "GX.Pospos.exists_fixed_notMem_E",
+    "GX.Pospos.pow_smul_eq_of_smul_eq",
+    "GX.Pospos.tanh_quarter_one_lt_one",
+    "GX.Pospos.one_lt_coth_quarter_one",
+    "GX.Pospos.R_one_smul_inf",
+    "GX.Pospos.R_one_smul_pt_zero",
+    "GX.Pospos.R_one_smul_pt_exp_div_two"
+  ],
+  "kb_proposals": [
+    "To show that every orbit of an element of SL(2,R) outside an arc of RP1 enters the arc, use GX.exists_pow_smul_mem_arc: it needs only the end map (g sends one end of the arc to the other) and no fixed point outside the arc, with no case split on elliptic, parabolic or hyperbolic.",
+    "The affine point pt z of GX.Pospos lifts to the universal cover RP1.proj at GX.Pospos.ptLift z = 1/2 - arctan z / pi (GX.Pospos.proj_ptLift), strictly decreasing in z, so an affine interval [z0, z1] lifts to [ptLift z1, ptLift z0] (GX.Pospos.E_eq_proj_image)."
+  ],
+  "notes": "Sorry-free, warningAsError clean, no linter option, imports only GX.BBS.PosposReturnMap (causal_import_gate ok). Elaborated after `import GX` and as part of scaffold/GXScaffold.lean with no name clash. lake build GXScaffold.BBS.PosposThreshold succeeded without rebuilding GX.* . Ready to graduate to strict GX/BBS/PosposThreshold.lean. No label is marked."
+}
