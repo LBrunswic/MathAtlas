@@ -2252,3 +2252,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: b9ba7374 517d04e9
 - next: the planner (remaining engine-free BBS work); open author questions: the Geroch engine's graduation (T-ett-geroch-engine-strict), bbsprop:ghtime's levels (T-bbs-s6-ghtime), OQ-175
+
+## 2026-12-05 15:40 · wave of 2 · T-bbs-s6-ghtime-geroch, T-bbs-s6-cauchy-local-regular
+- T-bbs-s6-ghtime-geroch: Geroch (i)⇒(ii) at T2 second countable particle structures: lean-causal GH gives a Cauchy time function whose levels are lean-causal Cauchy surfaces; bbsprop:ghtime not marked (the author's question on its levels, T-bbs-s6-ghtime); audit clean
+- T-bbs-s6-cauchy-local-regular: Cauchy-class neighbourhoods at regular points too; every point of a particle structure has a neighbourhood basis in the Cauchy class (local global hyperbolicity of record); audit minor (its general static-chart diamond lemmas duplicate StaticParticleDomain/StaticParticleCauchy: a cleanup)
+- lean-gx: 248 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
+- commits: 6811fae9 97130390 74ee17da (ledgers last) and 49b1e90d (a blocker re-pointed after a refused status)
+- wall time: 14:35–15:40; agents in parallel: 2
+- next: the planner; the remaining BBS global results wait on the author (Geroch engine, ghtime's levels, OQ-175)
