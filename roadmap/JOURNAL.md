@@ -2306,3 +2306,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 77a65f1f 7bfec85f f09e5b01 (ledgers last)
 - wall time: 19:10–20:30; agents in parallel: 2
 - next: T-bbs-s7-fuchsian-kstructure (its dependency now done)
+
+## 2026-12-05 21:20 · wave of 1 · T-bbs-s7-fuchsian-kstructure
+- T-bbs-s7-fuchsian-kstructure: the normal evolution F a homeomorphism onto {|P_t| < 1} ⊆ AdS₃ commuting with G_n; M(S) a singular κ = −1 structure on ℝ × S for every singular (G_n, S_n)-structure; at 2π isomorphic off the apex line to an open set of ũAdS₃; audit clean (one title wording adjusted by the master)
+- lean-gx: 253 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: 0e834283 313b2698
+- next: T-bbs-s7-fuchsian-particle (its dependencies now done)
