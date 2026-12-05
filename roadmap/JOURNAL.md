@@ -2636,3 +2636,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - Finding (N58 § 4): the printed surgery touches one de Sitter component only. The other keeps its closed leaves, so the whole surface is not causal, and is not yet a counterexample to bbsprop:hyphyp. A delegated reading (surgery in both components) is proposed for later and not recorded now
 - gates: roadmap ✓ (no Lean)
 - next: wave of the three
+
+## 2026-12-06 · wave of 3 · T-bbs-ds-label-causal, T-bbs-pospos-conjugacy, T-bbs-pospos-iso
+- T-bbs-ds-label-causal: closed. The label arc shrinks along causal steps. Audit clean
+- T-bbs-pospos-conjugacy: closed. A lift above the identity is conjugate to a translation; for the pospos return map this holds iff λz₀ > tanh(ζ/4). Audit minor
+- T-bbs-pospos-iso: closed. DEC-296's surgered surface is the completed surface minus its apices, and leafReturn carries over. Audit clean
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: a9fe8683 429ccd4f 7d7e1ab3 6386f579
+- next: T-bbs-pospos-causal (dependencies done)
