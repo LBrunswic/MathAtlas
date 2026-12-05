@@ -2313,3 +2313,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
 - commits: 0e834283 313b2698
 - next: T-bbs-s7-fuchsian-particle (its dependencies now done)
+
+## 2026-12-05 22:10 · wave of 1 · T-bbs-s7-fuchsian-particle
+- T-bbs-s7-fuchsian-particle: M(S) a particle structure for every hyperbolic cone structure, the cone angle of each line the printed one (well defined), a singular AdS spacetime iff S is Hausdorff, massive iff every cone angle < 2π; audit minor (a heading and a docstring fixed by the master; the auditor recommends keeping T2 off HypConeStructure, as on chart structures)
+- lean-gx: 254 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: e8731ef3 2a362dd6
+- next: T-bbs-s7-fuchsian-causality (its dependency now done)
