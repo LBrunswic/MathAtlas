@@ -1,0 +1,62 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-thierry-extreme-realised",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/ThierryExtreme.lean",
+    "scaffold/GXScaffold.lean (one import line added: GXScaffold.Lorentz.ThierryExtreme)"
+  ],
+  "graduation": "scaffold/GXScaffold/Lorentz/ThierryExtreme.lean -> GX/Lorentz/ThierryExtreme.lean (module GX.Lorentz.ThierryExtreme); 0 sorry, passes lake env lean -DwarningAsError=true, sets no option, imports strict GX modules only (GX.Lorentz.ThierryRealised, GX.BBS.HSCuspExtreme, GX.BBS.HSApexDegreeZero); no Aux file was needed",
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "bbsthm:thierry (2), second alternative (research, N52 § 4; no label marked, not to be curated under bbsthm:thierry)",
+      "tex_lines": [2184, 2185],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.GammaLinkCircle.DevData.extreme_thierryHoles",
+        "GX.exists_extreme_thierryHoles",
+        "GX.exists_extreme_thierryHoles_bdPlus"
+      ],
+      "hypotheses": [
+        {"paper": "singular causal positive HS-surface homeomorphic to the sphere (l.2176)", "here": "proved, not assumed", "note": "IsSingularHSSurface, BiSusp L ≃ₜ Sph2, IsCausal, IsPositive and IsPositiveGlue, from the strict GX.GammaLinkCircle.DevData.cuspExtreme_hsSphere"},
+        {"paper": "(2) no past or no future hyperbolic region; disk with an extreme BTZ-like singularity removed", "here": "DEC-293 reading (ThierryHoles, IsHoleRegion second alternative)", "note": "one hyperbolic region of sign !b, none of sign b, exactly one de Sitter region U with p̄ ∉ U, insert p̄ U an open disc (IsOpenDisk), p̄ IsExtremeBTZLikeAt"},
+        {"paper": "every developing data (N52 § 4)", "here": "proved for every Δ : C.DevData", "note": "the developed image {B(p,·) > 0} is read on L through a Γ_p-invariant set, so it holds for every developing map"}
+      ],
+      "sorries": [],
+      "findings": [
+        "N52 § 4 is confirmed as stated for both signs: for a circle of type .extremeBTZ b at p ∈ ∂ℍ²_b and every developing data, 𝔢(L) is in case (2), second alternative, of bbsthm:thierry (l.2184–2185) under DEC-293. dS²(Σ) is the punctured cone {0 < t′ < π/2} about p̄, connected, with p̄ ∉ dS²(Σ) and dS²(Σ) ∪ {p̄} an open disc; ℍ²_{!b}(Σ) = {π/2 < t′ < π} is one connected region (past for the future extreme BTZ-like singularity at ∂ℍ²₊, as N52 § 4 predicts); ℍ²_b(Σ) = ∅.",
+        "Both apices p̄ and −p̄ are photons (in no region): every link at either is at a light-like point (HSApexDegreeZero's mem_singPiece_iff_forall). So the « removed » extreme BTZ-like point of l.2185 is not in its de Sitter region, which matches the printed wording « a disk with an extreme BTZ-like singularity removed » literally.",
+        "The crossing angle of N52 § 4 (tan t = −2B(p, w)/Q(w), depending on the direction) is normalised to π/2 for every direction by the null lift u = B(p,w)⁻¹ w − Q(w)/(2B(p,w)²) p (B(p,u) = 1, Q(u) = 0), where the point at angle t has Q = sin 2t; this is the light-like analogue of ThierryRealised's orthonormal lift (thierryU)."
+      ],
+      "questions": [
+        "The target asks « causal (a time function on the regular part ...) ». The reading taken: causal is the library's SingularHSStructure.IsCausal, already proved for these suspensions by the strict cuspExtreme_hsSphere; no time function is built (SCOPE (c)). If the author wants a time function as btzTime was for the BTZ-like sphere, that is further work, not needed for IsCausal.",
+        "The de Sitter region U is shown connected with insert p̄ U an open disc (what IsHoleRegion asks); that U is an annulus (≃ₜ Circle × ℝ), which N52 § 4 says in passing, is not claimed (SCOPE (b)). Likewise the past hyperbolic region is shown connected, not a disc."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.exists_extreme_thierryHoles b (each b : Bool): a point p with HS.region p = bdPiece b (HS.piece_nonempty), the circle of GX.exists_hasType_extremeBTZ at p (T-bbs-cusp-extreme-types), developing data from nonempty_devData, and its suspension in case (2), second alternative",
+    "GX.exists_extreme_thierryHoles_bdPlus: the target's instance requirement, the extreme BTZ-like future circle at a point of ∂ℍ²₊, with hypRegions true = ∅ and one past hyperbolic region",
+    "No new definition carries a hypothesis: GX.extremeU is a plain formula; the hypotheses of region_arcPt_extreme (Q(p) = 0, cond b p (−p) future causal, B(p,u) = 1, Q(u) = 0) are inhabited by the instance through GX.GammaLinkCircle.extremeBTZ_pt and GX.minkB_extremeU / GX.minkQ_extremeU applied to Δ.vlift s (exists_extreme_reparam)"
+  ],
+  "extra_decls": [
+    "GX.extremeU", "GX.minkB_extremeU", "GX.minkQ_extremeU", "GX.arcPt_eq_extremeU",
+    "GX.extreme_cos_mul_sin_pos_iff", "GX.extreme_cos_mul_sin_neg_iff", "GX.region_arcPt_extreme",
+    "GX.BiSusp.isOpenDisk_ht_lt_pi_div_two", "GX.BiSusp.isConnected_ht_Ioo",
+    "GX.SingularHSStructure.IsApexLink.mem_photonPart_of_null",
+    "GX.GammaLinkCircle.extremeBTZ_pt",
+    "GX.GammaLinkCircle.DevData.minkB_vlift_pos_of_extremeBTZ",
+    "GX.GammaLinkCircle.DevData.exists_extreme_reparam",
+    "GX.GammaLinkCircle.DevData.apices_mem_photonPart",
+    "GX.GammaLinkCircle.DevData.exists_extreme_parts"
+  ],
+  "kb_proposals": [
+    "At a light-like p the orthonormal lift thierryU (B/Q(p)) degenerates; the null lift extremeU p w = B(p,w)⁻¹ w − Q(w)/(2B(p,w)²) p has B(p,·) = 1 and Q = 0, so the segment's point at angle t has Q = sin 2t and arcPt_eq_arcPt_suspAngle reparametrises with a = B(p,w), b = Q(w)/(2B(p,w)) (GX.Lorentz.ThierryExtreme).",
+    "A property of the developed image that is Γ_p-invariant (for instance {B(p,·) > 0} for the extreme BTZ-like type) passes from the HasType witness to every DevData through IsDevAlong.preimage_eq and the surjectivity of the periodic cover: it is a property of the circle, not of the developing map (GX.GammaLinkCircle.DevData.minkB_vlift_pos_of_extremeBTZ).",
+    "A point with a link at p̄ at a light-like point is a photon: GX.SingularHSStructure.IsApexLink.mem_photonPart_of_null (via mem_singPiece_iff_forall of HSApexDegreeZero)."
+  ],
+  "notes": "Closes ThierryRealised SCOPE (c)'s first sentence and HSCuspExtreme SCOPE (a). Name-clash checked by elaborating the file after import GX (with -DwarningAsError=true) and lake env lean scaffold/GXScaffold.lean after lake build GXScaffold.Lorentz.ThierryExtreme (both clean). causal_import_gate: ok. The file does not import or touch T-bbs-wbh-apex's DSTriangleApex* files."
+}
