@@ -1,0 +1,90 @@
+{
+ "target": "T-bbs-s6-gh-particle-domain",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/StaticParticleDomain.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.chartPreimage",
+  "GX.chartPreimage_le_chartSource",
+  "GX.image_chartPreimage",
+  "GX.isCausalIso_restrict_of_chartIso",
+  "GX.staticChartDomain_causalInputs",
+  "GX.staticChartDomain_isCauchySurface",
+  "GX.SphHemiCone.lipschitzWith_sub_rad",
+  "GX.sphDiamond",
+  "GX.mem_sphDiamond",
+  "GX.zero_apex_mem_sphDiamond",
+  "GX.SphHemiCone.isCompact_superlevel_sub_rad",
+  "GX.sphDiamond_subset_ball",
+  "GX.exists_sphDiamond_subset",
+  "GX.isPreconnected_sphDiamond",
+  "GX.diamondDomain",
+  "GX.diamondSlice",
+  "GX.diamondDomain_causal",
+  "GX.diamondDomain_connectedSpace",
+  "GX.diamondDomain_sing_nonempty",
+  "GX.diamondDomain_isGHParticle",
+  "GX.diamondDomain_lines_instance",
+  "GX.GammaLinkCircle.DevData.PushAngle.exists_staticParticleDomain",
+  "GX.exists_staticParticleDomain_instance"
+ ],
+ "status": "closed",
+ "roadmap_items": {
+  "(1) small diamond in e.target, M_c = e.source ∩ e⁻¹ D_c": "proved: exists_sphDiamond_subset (every 0 < c ≤ c₀, c₀ ≤ π/2), diamondDomain = chartPreimage e (sphDiamond α c)",
+  "(2) ChartIso restricted to an open W ≤ chartSource e is an IsCausalIso of the subtypes": "proved model-free: isCausalIso_restrict_of_chartIso (onto any open V with e '' W = V, along homeomorphOfImageSubsetSource)",
+  "(3) causalExtensionTargets, B.sing nonempty, D GH/Tarentin/PushUp, T Cauchy, acausal, achronal": "proved for every Causality C′ of record: diamondDomain_isGHParticle; and at e(𝔢(L)) for every angle data: exists_staticParticleDomain",
+  "(4) LineInextensible (iv), GerochLines (i)–(iii) at κ = −1 with non-empty sing; (K) data by causalInputs_of_levin": "proved: diamondDomain_lines_instance, (K) in diamondDomain_isGHParticle, concrete instance exists_staticParticleDomain_instance"
+ },
+ "hypotheses": [
+  {
+   "roadmap": "the static chart e of exists_lineStaticChartIso",
+   "here": "generalised",
+   "note": "§ 4 takes any T2, second countable N, any particle structure A at κ = −1 and any chart e onto ℝ × H_α that is a ChartIso from every Causality of record and reads its singular points as ℝ × {apex}; exists_lineStaticChartIso supplies these at e(𝔢(L))"
+  },
+  {
+   "roadmap": "the diamond D_c = staticDomain (c − rad) (c − rad)",
+   "here": "generalised in § 2",
+   "note": "staticChartDomain_causalInputs / _isCauchySurface hold for every static domain {−g < t < f}, f, g 1-Lipschitz with compact (resp. complete) superlevel sets, over every geodesic metric space X, inside the target of a static ChartIso"
+  },
+  {
+   "roadmap": "c small",
+   "here": "0 < c ≤ c₀ with c₀ ≤ π/2",
+   "note": "N42 § 2 proposes c ≤ min(δ, π/4); π/2 suffices for the compactness of the superlevel sets of c − rad"
+  }
+ ],
+ "instances": [
+  "GX.exists_staticParticleDomain_instance: elliptic circle of cone angle π (exists_elliptic_pi minkQ_pole_neg, nonempty_devData, nonempty_pushAngle); an open M of Susp (BiSusp L) with T2, second countable, connected, B.sing nonempty, B.adsParticleCausality globally hyperbolic with lean-causal Cauchy surface T, each component of B.sing meeting T exactly once, B.sing Lindelöf: the hypotheses of LineInextensible (iv) and GerochLines (i)–(iii) with a non-empty singular set, as a Lean term",
+  "GX.GammaLinkCircle.DevData.PushAngle.exists_staticParticleDomain discharges the hypotheses hiso, hsing, hD of § 4 for every angle data of every time-like line (from exists_lineStaticChartIso and exists_sphDiamond_subset)"
+ ],
+ "findings": [
+  "N42 § 2 [r] is confirmed as stated: every step closes with the strict library and one new model-free lemma (the restriction of a ChartIso to an open set of its source). The bound c ≤ min(δ, π/4) of the note can be relaxed to c ≤ min(δ, π/2) for § 2; π/4 is used only by § 3's curve window, which is not this target."
+ ],
+ "questions": [
+  "« A Causality of record » is read as every C′ : Causality with C′.toPrecausality = (Δ.liftedSusp.kSuspStructure (−1)).precausality (as exists_lineStaticChartIso does); D = (C′.restrict M_c).toSubtype. All of them coincide with adsParticleCausality by causality_eq_of_toPrecausality_eq, so the reading is not a choice of substance.",
+  "The slice T is read on the subtype: T = {y : M_c | (e y).1 = 0} (diamondSlice); lean-causal's IsCauchySurface for D, not BBS's IsCauchySurfaceFor (that is T-bbs-s6-gh-particle-record)."
+ ],
+ "extra_decls": [
+  "GX.isCausalIso_restrict_of_chartIso",
+  "GX.chartPreimage",
+  "GX.image_chartPreimage",
+  "GX.staticChartDomain_causalInputs",
+  "GX.staticChartDomain_isCauchySurface"
+ ],
+ "kb_proposals": [
+  "A Causal.ChartIso C D e restricted to an open W ≤ chartSource e is a Causal.IsCausalIso of (C.restrict W).toSubtype onto (D.restrict V).toSubtype for any open V with e '' W = V, along e.homeomorphOfImageSubsetSource (GX.isCausalIso_restrict_of_chartIso); it is model-free and a candidate for lean-causal next to isCausalIso_iff_chartIso. Its key step is imageOpens (h.opensCongr U) = chartImage e (imageOpens U).",
+  "Any property transported by IsCausalIso (GH, Tarentin, push-up, causal, Cauchy surfaces, acausal/achronal sets) now passes from a static domain of ℝ × X to its preimage under a static chart in one line: staticChartDomain_causalInputs and staticChartDomain_isCauchySurface; the diamond about the vertex is GX.sphDiamond.",
+  "After `intro D T` on a goal with `let D := …; let T := …`, a later `set W := <subterm> with h` abstracts D and T into opaque locals and breaks every defeq with their bodies; name the subterm with `have`/`let` or not at all.",
+  "A theorem in a section with `[Fact (0 < α)]` that does not use it fails warningAsError (unusedSectionVars); write `omit [Fact (0 < α)] in` before its docstring."
+ ],
+ "notes": "Imports strict GX modules only (lean-causal through them); causal_import_gate ok; builds with lake build GXScaffold.Lorentz.StaticParticleDomain and with -DwarningAsError=true; elaborates after `import GX` and in the whole scaffold root without a name clash. No linter option set. Nothing is marked: no ledger label."
+}

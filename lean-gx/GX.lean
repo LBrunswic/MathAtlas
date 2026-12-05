@@ -236,6 +236,9 @@ import GX.Lorentz.CauchyClass
 import GX.Lorentz.ParticleLocalSC
 import GX.Lorentz.CauchyStrongStep
 import GX.Lorentz.StrongCausalEscape
+import GX.Lorentz.ParticleStaticCurves
+import GX.Lorentz.StaticGraph
+import GX.Lorentz.StaticParticleDomain
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

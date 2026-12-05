@@ -726,3 +726,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0721](entries/0721-the-past-form-of-a-statement-about-c-jpl.md) | pattern | The past form of a statement about C.Jplus, C.Tarentin and C.CausallyConvexIn is the same  |
 | [0722](entries/0722-lean-causal-s-causal-totalline-causal-ch.md) | pattern | lean-causal's Causal.totalLine (Causal/Chains.lean l.660 |
 | [0723](entries/0723-timelikeline-isopen-jplus-jminus-causal.md) | pattern | timelikeLine_isOpen_Jplus / _Jminus (Causal/LemmaKBare.lean l.597–600) and timelikeLine_si |
+| [0724](entries/0724-a-causal-chartiso-restricted-to-an-open.md) | pattern | A Causal.ChartIso restricted to an open set (OpenPartialHomeomorph.restrOpen) is a Causal |
+| [0725](entries/0725-at-a-singular-point-of-any-particle-stru.md) | pattern | At a singular point of any particle structure (kappa = -1), GX.SingularChartStructure.exis |
+| [0726](entries/0726-a-causal-curve-of-record-with-values-in.md) | pattern | A causal curve of record with values in V gives staticLe in the chart image directly from  |
+| [0727](entries/0727-the-graph-lemma-at-a-line-point-is-gx-st.md) | pattern | The graph lemma at a line point is GX.StaticGraph.exists_lipschitz_graph |
+| [0728](entries/0728-a-static-domain-g-t-f-with-f-g-1-lipschi.md) | pattern | A static domain {-g < t < f} with f, g 1-Lipschitz is chronologically convex for staticCau |
+| [0729](entries/0729-punctured-balls-about-the-apex-of-sphhem.md) | pattern | Punctured balls about the apex of SphHemiCone α are preconnected for every α and radius (G |
+| [0730](entries/0730-the-static-diamond-d-r-about-t0-a-is-gx.md) | pattern | The static diamond D_r about (t0, a) is GX.StaticGraph.staticDiamond a t0 r, a GX.staticDo |
+| [0731](entries/0731-a-causal-chartiso-c-d-e-restricted-to-an.md) | pattern | A Causal.ChartIso C D e restricted to an open W ≤ chartSource e is a Causal.IsCausalIso of |
+| [0732](entries/0732-any-property-transported-by-iscausaliso.md) | pattern | Any property transported by IsCausalIso (GH, Tarentin, push-up, causal, Cauchy surfaces, a |
+| [0733](entries/0733-after-intro-d-t-on-a-goal-with-let-d-let.md) | pattern | After `intro D T` on a goal with `let D := …; let T := …`, a later `set W := <subterm> wit |
+| [0734](entries/0734-a-theorem-in-a-section-with-fact-0-that.md) | pattern | A theorem in a section with `[Fact (0 < α)]` that does not use it fails warningAsError (un |
