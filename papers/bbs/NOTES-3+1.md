@@ -10129,3 +10129,226 @@ above. Nothing else is closer-sized.
   fixed point outside `E`.
 - **§ 6:** the vertex chart of `e(𝔢(L))` matched with `AdSTachyonGlue`'s pieces near a point of `c̃`;
   *refuted* if the rapidity strips are not radial at `O`.
+
+## N56 (2026-12-05) — after `HSPhotonApexZero`, `HSTorusAnnuli` and `HSPhotonApexArcs`: the photon part of a compact singular HS-surface split into three, two of them ready (the regular photons with the topology of the assembly; the singular photons of degree `0` and `2` through their links) and the global « circles and points » waiting on one delegated DEC row for the 1-manifold input; `bbsrem:pospos`'s surgery split, its return-map lemma ready (explicit thresholds `tanh(ζ/4)`, `coth(ζ/4)`) and its regular part waiting on one delegated reading; the wedge chart's radial check passes, the chart itself still has no closer-sized first piece
+
+*The planner's entry (plan of 2026-12-05, BBS, forty-ninth), for the new targets
+T-bbs-photon-regular-local, T-bbs-photon-singular-local and T-bbs-pospos-return-map (ready),
+T-bbs-photon-global and T-bbs-pospos-regular (needs-ruling, both delegated under DEC-213), and the
+refinements of T-bbs-photon-apex, T-bbs-pospos-surgery, T-bbs-ads-wedge-chart and
+T-bbs-orbit-surface-topology. **[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex` (line breaks of
+the source dropped); **[l]** quotes or names a strict declaration of lean-gx at the hub's `HEAD`
+e0e9da64, with file and line; **[d]** quotes `registers/DECISIONS.md`. **[r]** is the planner's
+reasoning; nothing here is compiled. The algebra of § 4 was done by hand and checked against N55 § 3's
+numerical values (`ζ = z₀ = 1`: `λ = 5` gives `1.328`, `2.046`). OQ-175, OQ-176,
+T-ett-geroch-engine-strict, T-bbs-s6-ghtime, T-3p1-theta-graduate and l.2028's « not
+differentially » are untouched. No earlier entry is edited.*
+
+### Sources
+
+- [p] l.1861: « In all this {section} $\Sigma$ denotes a closed (compact without boundary) connected
+  positive causal HS-surface. »
+- [p] l.1866–1868: « \item \textit{Photons:} a photon is a point corresponding in every HS-chart to
+  points in $\partial\HH^2_\pm$. Observe that a photon might be singular, \textit{i.e.} corresponds to
+  a light-like singularity (a massless particle or an extreme BTZ-like singularity). »
+- [p] l.1116 (`bbsdef:Hcausal`): « A singular HS-surface is causal if it admits no singularity of
+  degree $\geq 4$ and no CCC. »
+- [p] l.2165–2167: « Pick up a photon $x$ in the past boundary of one of these de Sitter components
+  $T$, and let $L$ be the leaf of $\cF_{1}$ accumulating in the past to $x$. Then $L$ accumulates in
+  the future to a point $y$ in the future boundary component. Cut along $L$, and glue back by a
+  parabolic isometry fixing $x$ and $y$. »
+- [p] l.2167–2168: « if this surgery is performed in the positive way, so that $x$ and $y$ become
+  positive tachyons, then the resulting spacetime still admits two CCC, leaves of the foliation
+  $\cF_{2}$. »
+- [p] l.2168–2171: « But if the surgery is performed in the negative way, with a sufficiently big
+  parabolic element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
+  foliation $\cF_{2}$ in the new singular surface joins the two boundary components of the de Sitter
+  region, which is therefore causal. »
+- [p] l.1228–1229: « Clearly, these singular lines are space-like singularities, isometric to the
+  singularities associated to a space-like $(\Gamma_p, \ell(p))$-circle $L$ of degree two. »
+- [l] `lean-gx/GX/BBS/HSCausal.lean` l.219–223: `LinkType.IsHighDegree` is `4 ≤ k` at
+  `.spacelike _ k`, `.lightlike _ _ k`, `.trivialHolonomy k`, and `False` otherwise; l.275:
+  `def IsCausal : Prop := (∀ x ∈ A.sing, ¬ A.HasHighDegreeAt x) ∧ ¬ A.HasCCC`.
+- [l] `lean-gx/GX/BBS/HSPhotonApexArcs.lean`, SCOPE (b) of the module docstring: « The transfer of
+  the arc picture (4)(d) and of the interval (6) to an arbitrary singular HS-structure through a link
+  `IsApexLink` is not formalized; only the non-isolation (7) is. » SCOPE (d): « The global statement
+  (« a finite union of circles and points », T-bbs-photon-apex) is not claimed. »
+- [l] `lean-gx/GX/BBS/HSClassification.lean` l.971: « At a non-time-like `p`, the regular link
+  `ℓ(p)` has type `trivialHolonomy 2`. » (docstring of `GX.hasType_regular`, l.972).
+- [l] `lean-gx/GX/BBS/HSSingularities.lean` l.1455–1458: `GammaLinkCircle.IsLiftedDev` carries
+  `StrictMono D` and `∀ s, D (s + 1) = f (D s)`.
+- [l] `lean-gx/GX/BBS/HSQuotient.lean` l.22: « **(i) The bridge.** `GX.SingularHSStructure.toChart`,
+  `GX.SingularHSStructure.ofChart`, mutually » (the docstring item continues on l.23).
+- [l] `lean-gx/GX/BBS/AdSBTZQuotient.lean` l.279–280: `adsRapidity w = Real.log (((adsCoverMap
+  w).2.1 + w.space 1) / ((adsCoverMap w).2.1 - w.space 1)) / 2`; `lean-gx/GX/BBS/AdSGeodesics.lean`
+  l.1005: `def adsInstP : Submodule ℝ (KAmb 2) := kSpan ((0 : ℝ), eSp 0)`.
+- [d] DEC-281: « the quotient of a singular HS-structure by a group of HS-isomorphisms is
+  SingularChartStructure.quotient (GX/BBS/KStructureQuotient.lean) through the field-for-field
+  identification of SingularHSStructure M with SingularChartStructure (lorentz 2) (HS 2) M, so the
+  (G, X) quotient, pair and family gluings apply to HS-structures unchanged ».
+- [d] DEC-215: « Poincaré–Hopf (for the isotropic line fields of a de Sitter region),
+  Poincaré–Bendixson (for their leaves) and the classification of compact surfaces with boundary are
+  carried as NAMED CITED INPUTS ».
+- [d] DEC-216: « « topological surface » = Hausdorff and locally homeomorphic to ℝ² »
+  (`GX.IsTopologicalSurface`, `lean-gx/GX/BBS/HSModel.lean` l.1428, field `t2Space`).
+
+### Outcome
+
+**§ 1. The regular photons, and the topology of the assembly [r].** At a regular photon `x` a chart
+`e` of `A` reads the photon part as `e⁻¹(∂ℍ²₊ ∪ ∂ℍ²₋)` (`mem_photonPart_iff_of_notMem_sing`,
+HSRegions.lean l.322). `∂ℍ²₊` and `∂ℍ²₋` are disjoint and closed in `HS 2`, each `≃ₜ ℝP¹`
+(`rp1ToBdPlus`, `rp1ToBdMinus`, PhotonCircles.lean l.387, l.602), and `RP1.proj` is injective and
+open on an interval of length `< 1`: so `x` has an open neighbourhood whose photon part is an embedded
+`ℝ`. The topology of the global statement needs no input up to the last step: let `P` be closed in a
+compact Hausdorff `X`, every point of `P` isolated in `P` or with an open `U` such that `U ∩ P` is the
+range of an embedding of `ℝ`. A point of an embedded open interval is not isolated, so the isolated
+points `F` form an open subset of `P` which is also closed in `P` (a limit of isolated points has no
+interval neighbourhood, and is not isolated either), hence compact and discrete: finite. `P ∖ F` is
+compact, locally `ℝ`, locally connected, so its components are open and finitely many. One dispatch:
+**T-bbs-photon-regular-local**, ready, with HS² as instance (photon part `∂ℍ²₊ ∪ ∂ℍ²₋`,
+`photonPart_ofHSSurface_hs2`, HSRegions.lean l.608: no isolated point, two components).
+
+**§ 2. The singular photons [r].** A singular photon `x` of a singular HS-surface has a link `C` at
+`p̄` (`hasApexLinks`, HSRegions.lean l.625) with `C.pt` light-like (`photon_sing_lightlike`, l.637).
+The light-like types are `.cuspidal b`, `.extremeBTZ b`, `.lightlike b c k` and `.trivialHolonomy k`
+(PairType, HSClassification.lean l.134: the other types have `C.pt` time-like or de Sitter).
+- `.lightlike b c k`: `k` is even and `≥ 2` (`HasType.degree_even`, l.711).
+- `.trivialHolonomy k`: `D` is strictly increasing and `D (s + 1) = D s + k`, so `k ≥ 1`;
+  `IsLiftedDev.even_of_nonneg` (HSSingularities.lean l.2478) with `g = 1` makes `k` even.
+- So with no singularity of degree `≥ 4` (the first clause of `IsCausal`, which is all the global
+  statement needs; the CCC clause is not used) the type is one of `.cuspidal b`, `.extremeBTZ b`
+  (isolated: `IsApexLink.photon_isolated_of_cuspExtreme`, HSPhotonApexZero.lean l.340),
+  `.lightlike b c 2` or `.trivialHolonomy 2`. In both degree-`2` cases `B(p, w(·))` has two zeros in a
+  period: the first by `ncard_zeros_of_lightlike` (HSPhotonApexArcs.lean l.878), the second by the
+  same count with `g = 1` (`IsLiftedDev.ncard_chartFiber`, HSIsotropicApex.lean l.511, asks only for a
+  fixed point of `g`). Then `photon_interval_of_ncard_two` (l.949) gives an embedded `]−1, 1[` through
+  `p̄` equal to the photon part near `p̄`.
+- What is missing is the transfer through `φ` (HSPhotonApexArcs SCOPE (b)), and both halves of it
+  are in the library's own proofs: regular points as in `IsApexLink.photon_not_isolated_of_lightlike`
+  (l.1095; the chart change is in `SO₀(1,2)`, which preserves `∂ℍ²±`), and on `{ht < δ}` the only
+  singular point is `x ↦ p̄`, as in `IsApexLink.photon_isolated_of_cuspExtreme`.
+- `.trivialHolonomy 2` at a light-like `p` is the type of the regular link `ℓ(p)` (`hasType_regular`):
+  a point declared singular with a regular link. It has to be covered, since nothing in
+  `IsSingularHSSurface` forbids it; it gives the interval, as it should.
+One dispatch: **T-bbs-photon-singular-local**, ready; independent of § 1 (its conclusion is stated in
+the explicit form, no definition shared).
+
+**§ 3. The global statement, and the input it needs [r].** With § 1 and § 2, the photon part `𝒫` of a
+compact singular HS-surface with no singularity of degree `≥ 4` is closed (`isClosed_photonPart`,
+HSRegions.lean l.474), so § 1's topology applies: `𝒫 = F ⊔ N`, `F` finite, `N` with finitely many
+components, each compact, connected, Hausdorff (DEC-216) and locally `ℝ`. « Circles » is then the
+classification of compact connected 1-manifolds, which is not in mathlib and which DEC-215's list does
+not name. As N54 § 3 recommended, it is carried as a named cited input in the form of
+`GX.BTZLine.CountableLinesInput` (GX/BTZ/RichardsSplit.lean): a hypothesis `Prop`, never an axiom,
+universe-polymorphic, `GX.CompactOneManifoldInput.{u} : Prop := ∀ (X : Type u) [TopologicalSpace X]
+[T2Space X] [CompactSpace X] [ConnectedSpace X], (∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ Nonempty
+(U ≃ₜ ℝ)) → Nonempty (X ≃ₜ Circle)`. It is true (compactness gives second countability, and
+`ConnectedSpace` gives non-emptiness). It is a factorised proof in DEC-213's sense (a result of a
+theory the hub does not cover, carried as a named cited input), so the ruling is delegated; the DEC row
+is § 6 (a). The assembly is then one short file: **T-bbs-photon-global**, needs-ruling on that row
+and planned after § 1 and § 2. The hypothesis is weaker than the paper's (no positivity, no
+connectedness, no CCC clause), which `Lean ≥ paper` allows.
+
+**§ 4. `bbsrem:pospos`, the return map [r].** N55 § 3's lemma has explicit thresholds. In the affine
+coordinate `z` of `ℝP¹` (`RP1.mk (z + i)`), `S = diag(e^{−ζ/2}, e^{ζ/2})` acts by `z ↦ e^{−ζ} z`, and
+the parabolic fixing `z₀` with `w ↦ w + λ` in `w = 1/(z − z₀)` is
+`P_λ = [[1 + λz₀, −λz₀²], [λ, 1 − λz₀]]` (determinant `1`, trace `2`). Write `a = e^{−ζ}`.
+- `tr(P_λ S) = 2 cosh(ζ/2) − 2λz₀ sinh(ζ/2)`; so `R_λ = P_λ S` is hyperbolic iff `λz₀ < tanh(ζ/4)`
+  (trace `> 2`) or `λz₀ > coth(ζ/4)` (trace `< −2`), elliptic strictly between. At `ζ = z₀ = 1`:
+  `tanh(1/4) ≈ 0.245`, `coth(1/4) ≈ 4.08`, matching N55 § 3's « from about `λ = 0.3` to about
+  `λ = 4` ».
+- The finite fixed points solve `f(z) = λa z² + ((1 − a) − λz₀(1 + a)) z + λz₀² = 0` (for `λ ≠ 0`
+  the point `∞` is not fixed: `R_λ(∞) = (1 + λz₀)/λ`). `f(z₀) = (1 − a) z₀ > 0` and
+  `f(e^ζ z₀) = (e^ζ − 1) z₀ > 0` for every `λ`; the discriminant is
+  `(1 − a)² (λ²z₀² − 2λz₀ coth(ζ/2) + 1)`, whose roots in `λz₀` are `tanh(ζ/4)`, `coth(ζ/4)`.
+- *Destruction*, `λz₀ > coth(ζ/4)`: `λ > 0`, two real roots, and the vertex
+  `z* = z₀(1 + a)/(2a) − (1 − a)/(2λa)` lies in `(z₀, e^ζ z₀)` (since `λz₀ > 1` and `λ > 0`); with `f > 0`
+  at both ends, both fixed points lie in the open interval. A hyperbolic orbit converges to the
+  attracting fixed point forwards and to the repelling one backwards, so every point of `ℝP¹ ∖ E`
+  enters `E = [z₀, e^ζ z₀]` in finitely many steps both ways.
+- *Survival*, `λz₀ < tanh(ζ/4)`: for `λ < 0`, `f` is concave and positive at both ends of `E`, so
+  both roots lie outside `E`; for `0 < λz₀ < tanh(ζ/4) < 1` the vertex is `< z₀` and `f` increases on
+  `E`, so both roots are `< z₀`; for `λ = 0`, `R = S` fixes `0` and `∞`.
+- The check: `ζ = z₀ = 1`, `λ = 5`: `1.8394 z² − 6.2073 z + 5 = 0`, roots `1.328` and `2.046`, both
+  in `(1, e)`.
+One dispatch, pure `SL(2, ℝ)` on `ℝP¹`: **T-bbs-pospos-return-map**, ready. Which sign of `λ` is
+the printed « negative way » is not decided here (§ 5).
+
+**§ 5. `bbsrem:pospos`, the surgered surface [r].** N55 § 3 found that `SingularHSStructure` is not a
+`SingularChartStructure`, so `KStructureGlue` would not apply; that was wrong: DEC-281 identifies them
+field for field and HSQuotient.lean (l.108, l.117) carries the bridge, so the pair gluing
+`SingularChartStructure.glue` (KStructureGlue.lean l.284) and its Hausdorff criterion
+`t2Space_glue_iff` (l.454) apply to HS-structures unchanged. No gluing infrastructure is missing.
+- *(a) The regular part.* `u₀` in the arc `I`, `ℓ` the open leaf `leafOver 1 u₀ ∩ dS²` from
+  `x = −u₀` to `y = u₀`, `P ≠ 1` in `SO₀(1,2)` fixing `u₀`. `M₁` = the torus minus the image `K` of
+  `closure ℓ` (compact, so closed). The strip `V = {σ ∈ dS² : ι₁ σ ∈ J}`, `J` a short arc of `I`
+  about `u₀`, and `V ∖ ℓ = V₋ ⊔ V₊` by the side of `ι₁ σ`; `P` fixes `u₀` and preserves the
+  orientation of `ℝP¹`, so it maps a short right-hand arc at `u₀` into `J` on the same side, and
+  `ι₁ (P σ) = P (ι₁ σ)` (`iota_smul`, PhotonCircles.lean l.859). `j₂` the inclusion `V ∖ ℓ → V`,
+  `j₁ = π` on `V₋` and `π ∘ P` on `V₊` (with `V₊` shrunk). Hausdorff: a sequence of `V ∖ ℓ`
+  converging in `V` to a point of `ℓ` has `j₁`-images converging to a point of `K`, which is not in
+  `M₁` (`P ℓ = ℓ`). This is « cut along `L`, and glue back by `P` » read as a pair gluing, the reading
+  DEC-280 (a) took for the tachyon of l.1218–1227; for this remark it has no row, so the target waits
+  on one delegated DEC row (§ 6 (b)): **T-bbs-pospos-regular**, needs-ruling.
+- *(c) The points `x`, `y`.* Going once around `x` in the surgered surface the holonomy is the regular
+  one composed with `P`, so the link at `x` has a lifted holonomy `δ² g` with `g` parabolic: type
+  `.lightlike b c 2` (a massless particle), never a tachyon (`x ∈ ∂ℍ²₋` is light-like, and a tachyon
+  is a space-like singularity). The printed « positive tachyons » (l.2167–2168) is therefore a
+  misnomer, and « positive » can be read through `LinkType.lightlike`'s own `positive` flag
+  (`∀ x, x ≤ g x`, HSClassification.lean l.156–159), which then fixes which sign of `λ` is the
+  « negative way ». That reading replaces a printed word, so it is a restatement question when (c) is
+  split; it is not asked now. Planned inside T-bbs-pospos-surgery, with (d) the assembly (the return
+  map of § 4 read on the surgered surface; the hyperbolic regions annuli).
+
+**§ 6. Recommended DEC rows (under DEC-213).**
+- (a) « BBS § 5 opening (l.1866–1868, « the photons a finite union of circles and points »;
+  T-bbs-photon-global): the classification of compact connected 1-manifolds (a compact connected
+  Hausdorff space every point of which has an open neighbourhood homeomorphic to ℝ is homeomorphic to
+  the circle) is carried as a NAMED CITED INPUT, the hypothesis GX.CompactOneManifoldInput of lean-gx,
+  never an axiom (as GX.BTZLine.CountableLinesInput, GX/BTZ/RichardsSplit.lean), added to DEC-215's
+  list and moved into orbit-surface-topology when that package exists; a statement resting on it is
+  reported as resting on a cited input. Delegated (DEC-213): a factorised proof. »
+- (b) « BBS bbsrem:pospos (l.2165–2167, « Cut along $L$, and glue back by a parabolic isometry fixing
+  $x$ and $y$ »; T-bbs-pospos-regular): the surgered surface off x and y is read, of record, as the
+  pair gluing (SingularChartStructure.glue through DEC-281's bridge) of the torus minus the closed leaf
+  with a strip about the leaf, along the identity on one side of the leaf and the parabolic P on the
+  other, as DEC-280 (a) read the tachyon of l.1218–1227; x and y are added by links in a later step.
+  Delegated (DEC-213): one parametrised construction. »
+
+**§ 7. The wedge chart (T-bbs-ads-wedge-chart) [r].** N55 § 6 asked whether the rapidity strips are
+radial at a point `O` of `c̃`. They are, for every geodesic from `O`: `c̃` lies over the plane
+`adsInstP` (AdSGeodesics.lean l.1005) on which both linear forms `t ± y₂` of `adsRapidity`
+(AdSBTZQuotient.lean l.279–280, `t = (adsCoverMap w).2.1`, `y₂ = w.space 1`) vanish, and a geodesic
+from `O` in the ambient space is `a(s) O + b(s) v`, so `(t + y₂)/(t − y₂)` is constant along it
+(`= (t + y₂)(v)/(t − y₂)(v)`). So `E` near `O` is the cone over the lune of directions whose normal
+part is future time-like, with the rapidity as the lune's angle; `γ₀` acts on that lune as the boost
+of the normal plane. The route of N55 § 6 stands. What is still not sized is the chart itself: an
+isomorphism from a vertex neighbourhood of `e(𝔢(L))` (with its singular line) onto a neighbourhood of
+`O` in a completed space that does not yet exist. The natural order is to *define* the completion by
+the chart (glue AdSTachyonGlue's space with a neighbourhood of the singular line of `e(𝔢(L))` along
+an isomorphism of their regular parts), which needs that isomorphism first, between the regular part
+of `e(𝔢(L))` near the vertex and the strip-glued wedge near `O`: two gluings matched piece by piece
+through the κ-suspension's charts. That is not one dispatch, and no smaller piece is useful alone (the
+radial lemma above is a few lines inside it). No status change.
+
+**§ 8. Anything else in BBS [r].** Re-read at e0e9da64 against the ledger's open rows: the W4 rows
+(`bbsthm:converse`, `bbsprop:hypdegree0`, `bbscor:de_sitter_region_homeomorphic`, `bbscor:Lclosed`,
+`bbsprop:hyphyp`, `bbsthm:thierry`) are as N55 § 5 left them; § 6 and § 7 wait on the author's
+targets named in the preamble; T-bbs-vertex-germ-rigidity-general, T-bbs-ctc-vertex-curves and
+T-bbs-hcausal-sphere still have no written route. Nothing else is closer-sized. Once § 3 is in,
+`bbscor:de_sitter_region_homeomorphic`'s first missing input (the photon part as circles and points)
+exists; the collars and the tangential Poincaré–Hopf of N55 § 5 remain.
+
+**§ 9. What would settle this entry.**
+- **§ 1:** `HSPhotonRegular.lean` compiled, with HS²'s photon part shown to have two components and
+  no isolated point. *Refuted* if a regular photon has no interval neighbourhood in some chart.
+- **§ 2:** `HSPhotonSingular.lean` compiled, with the four light-like types of degree `≤ 2` covered
+  and the three instances. *Refuted* if a `.trivialHolonomy k` circle at a light-like point has odd
+  `k` or `k ≤ 0`.
+- **§ 3:** the DEC row (a), then `HSPhotonGlobal.lean` with HS² (two circles) and a cuspidal
+  `𝔢(L)` (`p̄`, `−p̄` isolated). *Refuted* if a compact singular HS-surface with no singularity of
+  degree `≥ 4` has a photon part with infinitely many isolated points.
+- **§ 4:** `PosposReturnMap.lean` compiled with both thresholds; *refuted* if for some
+  `λz₀ > coth(ζ/4)` a fixed point of `R_λ` lies outside `(z₀, e^ζ z₀)`.
+- **§ 5:** the DEC row (b), then `HSPosposGlue.lean` compiled, Hausdorff, with an instance at
+  `ζ = z₀ = 1`, `λ = 5`.

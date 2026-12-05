@@ -2575,3 +2575,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: d4faddbf 596c6b70
 - next: plan
+
+## 2026-12-06 · plan (BBS, forty-ninth) and DEC-295, DEC-296
+- planner: N56. Ready:
+  - T-bbs-photon-regular-local: regular photons are locally ℝ, plus the compact topology lemma;
+  - T-bbs-photon-singular-local: the singular photons under « no degree ≥ 4 »;
+  - T-bbs-pospos-return-map: the SL(2,ℝ) return map of the surgery.
+- DEC-295 (delegated, factorisation): the compact 1-manifold classification is a named cited input (GX.CompactOneManifoldInput), never an axiom. T-bbs-photon-global is planned after the two local targets
+- DEC-296 (delegated): the pospos surgery off x and y is read as a pair gluing through DEC-281's bridge. T-bbs-pospos-regular ready
+- Later, for the author: x and y of the pospos surgery are light-like singular points of degree 2 (massless particles), while l.2167–2168 prints « positive tachyons ». A restatement question, to raise when piece (c) is split
+- gates: roadmap ✓, registers ✓ (no Lean)
+- next: wave of the three (pospos-regular in the next wave: 3 per package)
