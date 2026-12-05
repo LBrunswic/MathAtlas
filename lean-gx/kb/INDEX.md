@@ -985,3 +985,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0980](entries/0980-isiso-is-local-in-the-eventual-equality.md) | pattern | IsIso is local in the eventual-equality form |
 | [0981](entries/0981-a-chart-chi-of-delta-suspatlas-is-an-hs.md) | pattern | A chart chi of Delta.suspAtlas is an HS-isomorphism suspStructure -> ofHSSurface (HS 2) (G |
 | [0982](entries/0982-dec-296-s-posposglue-space-and-hsposposc.md) | pattern | DEC-296's PosposGlue.Space and HSPosposComplete's CutChart.Space minus {xBar, yBar} are HS |
+| [0983](entries/0983-a-local-time-function-on-an-open-region.md) | pattern | A local time function on an open region D that is closed in the de Sitter part excludes ev |
+| [0984](entries/0984-over-x-0-the-lifted-1-label-of-sigma-is.md) | pattern | Over X > 0 the lifted 1-label of sigma is arg(lab sigma)/(2 pi) in ]-1/4, 1/4[ (GX.PosposC |
+| [0985](entries/0985-to-define-a-function-on-a-causal-gluing.md) | pattern | To define a function on a Causal.Gluing use Causal.Gluing.desc with the agreement on W; GX |
+| [0986](entries/0986-charts-of-posposglue-surgered-read-as-g.md) | pattern | Charts of PosposGlue.surgered read as g • val near every point |
+| [0987](entries/0987-an-hs-isomorphism-defined-everywhere-pul.md) | pattern | An HS-isomorphism defined everywhere pulls CCCs back (GX.PosposCausal.isClosedCausalCurve_ |
+| [0988](entries/0988-the-lift-of-b-zeta-1-u0-lies-over-wpt-ze.md) | pattern | The lift of B_zeta^-1 u0 lies over wPt zeta = [cosh(zeta/2)  |

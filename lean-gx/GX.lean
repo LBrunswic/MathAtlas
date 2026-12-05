@@ -219,6 +219,7 @@ import GX.BBS.HSPosposLeafReturn
 import GX.BBS.HSLabelCausal
 import GX.BBS.PosposConjugacy
 import GX.BBS.HSPosposIso
+import GX.BBS.HSPosposCausal
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
 import GX.BBS.HSQuotient
