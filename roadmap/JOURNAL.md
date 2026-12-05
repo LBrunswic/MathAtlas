@@ -2429,3 +2429,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: 754ef44e c67437aa 7c3ca31a 8248b909
 - next: T-bbs-hyp-double-cone-metric and T-bbs-hyp-cone-hs-apex (their dependencies are done)
+
+## 2026-12-06 · wave of 2 · T-bbs-hyp-double-cone-metric, T-bbs-hyp-cone-hs-apex
+- T-bbs-hyp-double-cone-metric: closed. The double's distance is a cone metric of record. M(D(t)) is globally hyperbolic and in the Cauchy class, every level is a compact Cauchy surface ≃ 𝕊², and every point has a basis of cylindrical neighbourhoods: § 7's first compact instance. Audit clean
+- T-bbs-hyp-cone-hs-apex: closed. Cone points are apices of 𝔢(ℝ/θℤ), and every hyperbolic cone structure on a T2 space is a causal singular HS-surface. The double is a Big Bang, causal and positive. Audit minor (one not_ helper renamed; DEC-250 (b) cited)
+- T-bbs-big-bang-sphere: done as an umbrella. The first sentence of bbsrem:easy_construct_singular_hyperbolic is proved; only its second sentence (no route) remains
+- gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
+- commits: a56d7053 a389fa74 cb43290d
+- next: no closer is ready; plan
