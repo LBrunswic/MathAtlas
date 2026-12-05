@@ -1,0 +1,105 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-btz-gauge",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSBTZGauge.lean",
+    "scaffold/GXScaffold.lean (one import line)"
+  ],
+  "graduate_to": "GX/BBS/HSBTZGauge.lean",
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "labels": [
+    {
+      "label": "BBS:l2029:btz-gauge (research, no ledger label)",
+      "tex_lines": [2029, 2031],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.dsGauge",
+        "GX.dsGauge_smul",
+        "GX.dsGauge_isoCurve",
+        "GX.dsGauge_isoCurve_strict",
+        "GX.arcPt_gauge",
+        "GX.exists_arcPt_gauge",
+        "GX.GammaLinkCircle.DevData.btzGauge",
+        "GX.GammaLinkCircle.DevData.btzGauge_eq_of_mem",
+        "GX.GammaLinkCircle.DevData.btzGauge_mk",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand",
+        "GX.GammaLinkCircle.DevData.exists_isGaugeBand",
+        "GX.GammaLinkCircle.DevData.exists_isGaugeBand_of_iMinusL",
+        "GX.GammaLinkCircle.DevData.exists_isGaugeBand_of_iPlusL",
+        "GX.GammaLinkCircle.DevData.exists_isGaugeBand_btzFuture",
+        "GX.GammaLinkCircle.DevData.exists_isGaugeBand_btzPast",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.lt_on_arc",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.lt_of_isoFutArc",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.btzGauge_lt_of_isoFutArc",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.lt_btzGauge_of_isoFutArc",
+        "GX.GammaLinkCircle.DevData.IsGaugeBand.exists_isoFutArc",
+        "GX.btzGauge_instance_btzFuture",
+        "GX.btzGauge_instance_btzPast"
+      ],
+      "hypotheses": [
+        {"paper": "p in dS^2, beta_p(y) = B(dsHat y, dsHat p), Gamma_p-invariant (block (1))", "here": "carried", "note": "invariance holds for every y (both sides 0 off dS^2)"},
+        {"paper": "y = arcPt p w t, dsProj p w past (future) time-like, 0 < t small: y in dS^2, dsHat y - dsHat p past (future) time-like, beta > 1", "here": "carried", "note": "kappa-parametrised (kappa = -1 past, kappa = 1 future; 'past time-like v' is IsFutureTimelike (-v) as in GX.dsPastDirs)"},
+        {"paper": "beta affine along isoCurve, strictly decreasing (increasing) when sigma-hat - p-hat past (future) time-like", "here": "carried", "note": "dsGauge_isoCurve (slope B(n, p-hat)/sqrt Q(sigma)), dsGauge_isoCurve_strict"},
+        {"paper": "C.pt in dS^2 and C.iMinusL = univ or C.iPlusL = univ; every Delta", "here": "carried", "note": "the core exists_isGaugeBand needs only that every developed direction Delta.d s is kappa-time-like; the types .btzFuture/.btzPast are derived through HasType.iPlusL_iMinusL"},
+        {"paper": "monotone along every IsoFutArc inside the band", "here": "strengthened (assumes less)", "note": "lt_on_arc: the arc need only START in the band; strict monotonicity holds between any two distinct points of it"}
+      ],
+      "sorries": [],
+      "findings": [
+        "N53 § 3 is confirmed as planned: no regular point near p-bar of a .btzFuture suspension reads outside the past time-like cone of p in any chart (IsGaugeBand.read), so the refutation condition of N53 § 9 does not occur.",
+        "In the proof route of N53 § 3, not the statement: the gauge's monotonicity along a leaf does not need the arc to stay in the band; the sign of the slope B(n, p-hat) is read at the arc's initial point and is constant along the whole null line (the leaf in a chart is one affine line in R^{1,2})."
+      ],
+      "questions": [
+        "The gauge at the two apices, where no chart reads it: set to 1 (its limit at p-bar, lt_one_add); a definitional choice under the delegation, recorded in SCOPE (a).",
+        "'Monotone along every IsoFutArc inside the band' read as: strictly monotone between any two distinct points of a future arc whose initial point lies in the band (lt_on_arc), which contains the printed reading."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.btzGauge_instance_btzFuture: at isoBasePt, a .btzFuture circle; for every Delta and every eps with eps^2 = 1: its suspension is a causal singular HS-sphere, a band t0 with IsGaugeBand Delta (-1) t0, points x, y of the band, y != x, IsoFutArc eps x y, btzGauge y < btzGauge x",
+    "GX.btzGauge_instance_btzPast: the same with .btzPast, IsGaugeBand Delta 1 t0, btzGauge x < btzGauge y",
+    "GX.btzGauge_instance_eps: (1:R)^2 = 1 and (-1:R)^2 = 1 (both eps); kappa = -1 and kappa = 1 are the two instances of the kappa hypothesis kappa^2 = 1 used above"
+  ],
+  "extra_decls": [
+    "GX.minkQ_perpLin",
+    "GX.minkB_perpLin_self",
+    "GX.arcLam",
+    "GX.arcPerpQ",
+    "GX.minkQ_arcVec",
+    "GX.minkB_arcVec",
+    "GX.minkB_isoDir_dsHat",
+    "GX.isFutureTimelike_smul_pos",
+    "GX.isFutureTimelike_perpLin_of_dirOf",
+    "GX.gammaP_apply_dsHat",
+    "GX.isFutureTimelike_smul_dsHat_sub",
+    "GX.gaugeT0",
+    "GX.gaugeT0_pos",
+    "GX.gaugeT0_le_half",
+    "GX.gauge_bounds_real",
+    "GX.gauge_lower_real",
+    "GX.gauge_upper_real",
+    "GX.exists_pos_le_of_periodic",
+    "GX.GammaLinkCircle.DevData.exists_eq_smul_arcPt",
+    "GX.GammaLinkCircle.DevData.mk_notMem_sing",
+    "GX.GammaLinkCircle.DevData.exists_eq_mk",
+    "GX.GammaLinkCircle.DevData.arcLam_vlift_add_one",
+    "GX.GammaLinkCircle.DevData.arcPerpQ_vlift_add_one",
+    "GX.GammaLinkCircle.DevData.continuous_arcLam_vlift",
+    "GX.GammaLinkCircle.DevData.continuous_arcPerpQ_vlift",
+    "GX.GammaLinkCircle.DevData.isFutureTimelike_perpLin_vlift",
+    "GX.GammaLinkCircle.DevData.band_point",
+    "GX.GammaLinkCircle.DevData.band_rep",
+    "GX.GammaLinkCircle.DevData.band_ht_lt",
+    "GX.GammaLinkCircle.DevData.band_lt_one_add",
+    "GX.GammaLinkCircle.DevData.IsGaugeBand.exists_mem"
+  ],
+  "kb_proposals": [
+    "The BTZ-like gauge of 𝔢(L) is GX.GammaLinkCircle.DevData.btzGauge (β_p read in any chart, btzGauge_eq_of_mem); its band of small height is IsGaugeBand Δ κ t₀ (κ = −1 for .btzFuture, κ = 1 for .btzPast), built by exists_isGaugeBand_btzFuture / _btzPast.",
+    "To read a point [E s, t] of 𝔢(L) in a given chart, apply eventually_chart_lift' with X = Unit (GX.GammaLinkCircle.DevData.exists_eq_smul_arcPt).",
+    "Q and B of the arc vector cos t p + sin t w in closed form: GX.minkQ_arcVec, GX.minkB_arcVec, with λ = GX.arcLam p w and Q(w′) = GX.arcPerpQ p w; both are Γ_p-invariant along a developing lift, hence 1-periodic.",
+    "A single long estimate proof can exceed the per-declaration heartbeat budget; split it into lemmas (band_point, band_ht_lt, band_lt_one_add) rather than raising maxHeartbeats."
+  ],
+  "notes": "0 sorry, warningAsError clean, no linter option set. Imports GX.BBS.HSBTZSphere, GX.BBS.HSApexDegree, GX.BBS.HSIsotropicOrient only; causal_import_gate ok. Name clashes checked by elaborating the file after `import GX` and by elaborating scaffold/GXScaffold.lean after the build. The module path GXScaffold.BBS.HSBTZGauge maps to the roadmap's strict path GX/BBS/HSBTZGauge.lean (the roadmap title also names GX.BBS.HSRegions, which is not needed and not imported)."
+}

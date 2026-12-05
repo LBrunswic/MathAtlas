@@ -1,0 +1,35 @@
+{
+  "target": "T-bbs-btz-gauge",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "BBS:l2029:btz-gauge (research, l.2029-2031 of colI_v1.tex; no ledger label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "No label is marked, which is correct: the sentence has no label, and the spiral itself is T-bbs-btz-spiral. Roadmap block (1): dsGauge p y = minkB (dsHat y) (dsHat p); dsGauge_smul gives Gamma_p-invariance for every y (both sides 0 off dS^2). exists_arcPt_gauge: for a lift w of a kappa-time-like direction (kappa=-1 is dsPastDirs, kappa=1 is dsFutureDirs), there is t1>0 such that for 0<t<t1 the point is in dS^2, kappa(y^-p^) is future time-like, and beta>1. dsGauge_isoCurve: beta is affine along isoCurve for every s. dsGauge_isoCurve_strict: kappa*beta is strictly increasing when kappa(sigma^-p^) is future time-like, so beta decreases on the past side and increases on the future side. Block (2): btzGauge reads chartFor at regular points and is 1 at the apices. btzGauge_eq_of_mem gives chart independence for every e in suspStructure.atlas (through suspAtlas_eventually_eq_smul and dsGauge_smul), and btzGauge_mk gives the closed form at [E s, t]. IsGaugeBand has t0 in ]0, pi/2[; regDeSitter; read in every chart; one_lt; ht_lt (for every delta there is an eta, uniform over the band); and lt_one_add (gauge to 1 as ht to 0, uniform). So the comparison is uniform in both directions. The band is discharged by exists_isGaugeBand (needs only C.pt in dS^2 and every Delta.d s kappa-time-like), _of_iMinusL/_of_iPlusL (the block's hypotheses as stated) and _btzFuture/_btzPast (types through HasType.iPlusL_iMinusL; .btzFuture maps to iMinusL = univ and kappa = -1, consistent with l.872-876). IsGaugeBand is not vacuous: exists_mem gives a point [E 0, t0/2] in the band, and every field has content at that point. Block (3): lt_on_arc is sound. Its hypotheses hl and hle are exactly IsoFutArc's fields with base point c a. The sign of the slope B(isoDir, p^) is read from hb.read at the arc's initial chart image e(c a), which is in dS^2 (from regDeSitter and mem_regDeSitter_iff). The gauge is affine along the whole null line with that one slope (dsGauge_isoCurve holds for all s). So strict monotonicity between any two distinct points of the arc follows even if the arc leaves the band. This contains the printed reading 'inside the band' (it assumes less). Directions: btzGauge_lt_of_isoFutArc (.btzFuture, kappa=-1) decreases and lt_btzGauge_of_isoFutArc (.btzPast, kappa=1) increases. exists_isoFutArc gives, for every x in the band and each eps, a future arc to some y != x in the band. Apex value 1: a fair definitional choice. No statement depends on it (every band statement has 0 < ht x), and 1 is the limit at p-bar (one_lt together with lt_one_add). See the minor finding on the other apex."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "Ran `lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSBTZGauge.lean`: exit 0, no output. Ran `taskset -c 0-11 lake build GXScaffold.BBS.HSBTZGauge`: 'Build completed successfully (8667 jobs)'. The file sets no set_option or linter option. Its two occurrences of 'sorry' are docstring text ('0 `sorry`'). I ran #print axioms on 19 declarations, including every principal the REPORT names and both instances. Each gives [propext, Classical.choice, Quot.sound]. The probe was written under campaign/ and deleted. The imports are GX.BBS.HSBTZSphere, GX.BBS.HSApexDegree and GX.BBS.HSIsotropicOrient only, and scripts/causal_import_gate.py reports 'ok (DEC-33)'. Name clashes: the file body elaborates after `import GX` (exit 0), and `lake env lean scaffold/GXScaffold.lean` elaborates with HSTorusModel and HSLabelPair imported beside it (exit 0). The only grep hit for a same-named declaration is exists_eq_mk, which is GX.GXGlue.exists_eq_mk in KappaSuspension, a different namespace from GX.GammaLinkCircle.DevData.exists_eq_mk. No declaration is named not_*."
+  },
+  "instances": "btzGauge_instance_btzFuture and btzGauge_instance_btzPast are genuine. Each takes C from exists_hasType_btzFuture/btzPast at isoBasePt_mem and builds a causal singular HS-sphere suspension (btz_hsSphere) and a band. Each gives a point x of the band (exists_mem), a y != x in the band with IsoFutArc eps x y (exists_isoFutArc), and the strict gauge inequality in the right direction. 'For every Delta' is not vacuous, because GammaLinkCircle.nonempty_devData (HSSuspension.lean l.1105) is unconditional. Both eps values are covered by the hypothesis eps^2 = 1 (btzGauge_instance_eps).",
+  "scope": "Within lean-gx, the only changes are the new HSBTZGauge.lean, the campaign directory and one import line in scaffold/GXScaffold.lean. The other two import lines there, and HSLabelPair.lean and HSTorusModel.lean, belong to the concurrent closers. The other modified files in the hub predate this closer and belong to other loops: roadmap.toml (status flips by the loop) and papers/*/certificate/restatements.toml and RESTATED.md (mtime 2026-11-25).",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSBTZGauge.lean:70",
+      "what": "The checklist row for 'monotone along every IsoFutArc inside the band' reads '✓ strengthened: the arc need only start in the band'. In the docstring contract (lean-causal kb 0006), 'strengthened' means the Lean assumes MORE, which is a finding. Here the Lean assumes less, which the contract calls '⚠ weakened'. The REPORT also writes 'strengthened (assumes less)'. The mathematics is right; only the term is inverted, and a ledger reader could take the row for an added hypothesis.",
+      "fix": "Write '⚠ weakened (assumes less): the arc need only start in the band (lt_on_arc)' in the checklist row and in the REPORT hypothesis row."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSBTZGauge.lean:76-77,414-416",
+      "what": "btzGauge is set to 1 at both apices. SCOPE (a) justifies this as 'its limit at p-bar'. That is true at p-bar, but at the other apex -p-bar the regular values tend to B(-p^, p^) = -1, so the value 1 there is purely conventional and makes btzGauge discontinuous at -p-bar. No theorem depends on that value, and SCOPE (b) says -p-bar is not treated, but the convention is not disclosed as such.",
+      "fix": "In SCOPE (a), add that at -p-bar the value 1 is a bare convention (the limit there is -1), or choose -1 there."
+    }
+  ]
+}
