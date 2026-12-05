@@ -9315,3 +9315,232 @@ wait on the orbit package or on length minimisation on cone surfaces. § 6 waits
   on both sides, against `exists_transfer` and `HS.region_smul`.
 - **§ 5:** a foliation chart at the apex of `exists_spacelike_degree_two_mul` (`k = 1`), or a
   proof that `(a, b)` is not open at `p̄`.
+
+## N52 (2026-12-05) — after `HSBTZSphere`, `HSRegions`, `HSThierryCases` and `ThierryRealised`: the white hole–black hole quadrilateral is the double of a de Sitter triangle with three time-like sides, so case (4) needs no quotient and its data are rational; its tachyon is positive only in the paper's convention; the degree-`0` question of `HSApexDegree` SCOPE (a) has a holonomy route that does not need the apex reading; the cuspidal and extreme BTZ-like types are built like the BTZ-like ones; the Big Crunch is the antipode of the Big Bang
+
+*The planner's entry (plan of 2026-12-05, BBS, forty-fifth), for the new targets T-bbs-wbh-data,
+T-bbs-cusp-extreme-types, T-bbs-thierry-crunch (ready), T-bbs-wbh-double, T-bbs-wbh-circles,
+T-bbs-wbh-apex, T-bbs-wbh-realised, T-bbs-thierry-extreme-realised (planned), and the refinement
+of T-bbs-wbh-kite (split) and T-bbs-apex-degree-zero (its closer-sized part split off as
+T-bbs-apex-degree-zero-holonomy, ready). **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex`; **[l]** quotes a strict declaration or docstring of
+lean-gx at the hub's `HEAD` 8e11520a, with file and line. **[r]** is the planner's reasoning; the
+numbers of § 1 were checked in exact rational arithmetic (a throwaway script, not kept), nothing
+here is compiled. OQ-175, OQ-176, T-ett-geroch-engine-strict, T-bbs-s6-ghtime and
+T-3p1-theta-graduate are untouched. No earlier entry is edited.*
+
+### Sources
+
+- [p] l.2246–2251: « These rays admit a first intersection point $\bar{q}'$ in the past of
+  $\bar{q}$. Let $l'_{1}$, $l'_{2}$ be the subintervalls in respectively $l_{1}$, $l_{2}$ with
+  extremities $\bar{q}$, $\bar{q}'$: their union is a circle disconnecting the singular point
+  $\bar{p}$ from the boundary of the de Sitter component. Remove the component of
+  $\Sigma \setminus (l'_1 \cup l'_2)$ adjacent to this boundary. If $\bar{q}'$ is well-chosen,
+  $l'_{1}$ and $l'_{2}$ have the same proper time. Then we can glue one to the other by a
+  hyperbolic isometry. The resulting spacetime is as required an interaction between a BTZ black
+  hole corresponding to $\bar{p}$ with a white hole corresponding to $\bar{q}'$ - it contains also
+  a tachyon of positive mass corresponding to $\bar{q}$. » (line breaks of the source dropped)
+- [p] l.1218–1220: « One of these components, denoted $W$, is contained in the future of $c$ and
+  the past of $c_+$. Let $D$ be the other component, containing the future of $c_+$ and the past
+  of $c$. Consider the closure of $D$, and »
+- [p] l.1235: « On the other hand, a similar reasoning shows that the space-like singular line
+  $c_+$ is \textit{negative}. »
+- [p] l.915: « In other words, the singularity is positive if and only if for every $x$ in $I^+$
+  we have $gx \geq x$. »
+- [p] l.884: « If $I=i^+(\ell(p))$, then $L=i^+(L)$ and $i^-(L)=\emptyset$. The singularity is
+  then called a \textit{future cuspidal singularity}. »; l.887–888: « If $I=i^-(\ell(p))$, then
+  $L=i^-(L)$ and $i^+(L)=\emptyset$. The singularity is then called a \textit{extreme BTZ-like
+  future singularity}. »
+- [l] `lean-gx/GX/BBS/HSThierryCases.lean` l.262–263: « **Case (4), a white hole with a black
+  hole** (l.2191–2192): no hyperbolic region, a past and a future BTZ-like singularity, extreme or
+  not (at least one of each: the inclusive reading). »
+- [l] `lean-gx/GX/Lorentz/ThierryRealised.lean` l.105–108, SCOPE (c): « The second alternative of
+  case (2) (a disc with an extreme BTZ-like point removed) is not realised here: the extreme
+  BTZ-like types are not shown to occur (`GX.BBS.HSBTZSphere` SCOPE (c)). The Big Crunch side of
+  case (3) (a double charted in `ℍ²₋`) is not built (`GX.Lorentz.HypConeHSApex` SCOPE (d)). »
+- [l] `lean-gx/GX/BBS/HSClassification.lean` l.78–79, SCOPE (a): « **(a) Not formalized:** the
+  causal clauses (local futures of `e(Σ)`, § 3.6); that the BTZ-like and cuspidal / extreme
+  BTZ-like types occur »
+- [l] `lean-gx/GX/BBS/HSApexDegree.lean` l.65–66, SCOPE (a): « The apex reading needs the
+  developing map of `L′` onto `ℝP̃¹` (degree `≠ 0`); in degree `0` the lifted radial segment may
+  leave every compact set of `L̃′`, and `G p = p′` is not proved. »; its proof of `apex_reading`
+  (l.561) uses the hypothesis `hD₀u : range D₀ = univ` only after the comment of l.677, « -- 7. the
+  radial segment over `s = 0`: `G C.pt = C.pt′` »; steps 1–5 (l.570–676) end with « -- 5. one
+  reading on the connected sheet » (l.657).
+- [l] `lean-gx/GX/BBS/HSRegions.lean` l.75–78, SCOPE (a): « A singular point is in `dsPart` as soon
+  as one link at `p̄` is at a point of `dS²`. Whether a degree-`0` point could also have a link at
+  a light-like point is not known »
+- [l] `lean-gx/GX/BBS/HolonomyBridge.lean` l.271: « A library-negative tachyon is positive in the
+  paper's convention. » (`GX.GammaLinkCircle.IsSpacelikeNegative.isPositiveGlue`, l.272)
+
+### Outcome
+
+**§ 1. The quadrilateral is a double [r].**
+- N51 § 3 read the construction as a quadrilateral `Q = (p, q, q′, γ₀q)` of `dS²` with the side
+  pairings `γ₀ ∈ Γ_p` and `h ∈ Γ_{q′}`. Take the reflection `s` of `ℝ^{1,2}` that fixes `p` and
+  `q′` and swaps `q` with `γ₀q` (it exists once `q′` is chosen on the axis of symmetry, which is
+  also what makes the two glued sides of equal proper time, the printed « well-chosen »). Then
+  `Q = T ∪ s T` with `T = (p, q, q′)`, and with `σ_e` the reflection in the side `e` of `T`:
+  `γ₀ = s ∘ σ_{[p,q]}` and `h = s ∘ σ_{[q′,q]}`, while `s = σ_{[p,q′]}`. Read through `s` on the
+  second half, the three side pairings become « glue each side of `T` to itself »: `Q/⟨γ₀, h⟩` is
+  the double of `T`.
+- So case (4) is built exactly like `HypTriangleDouble`: a sphere `Sph2` with a fold onto `T`, no
+  quotient and no gluing of spaces. What changes is the model: `T` is a projective triangle of
+  `dS²` with three time-like sides, the reflections are `minkRefl` in space-like unit normals
+  (`lean-gx/GX/Lorentz/HypTriangle.lean` l.245, and `minkRefl_mul_mem_lorentz` l.362 for the chart
+  changes), and the Klein disc is replaced by the affine chart `x = 1`.
+- **Explicit data** (coordinates `mink3 t x y`, `lean-gx/GX/BBS/PhotonCircles.lean` l.143, `minkQ`
+  of signature `(−, +, +)`):
+  - vertices `v₀ = p = (0, 1, 0)` (`isoBasePt`), `v₁ = q = (−25/32, 5/4, 7/32)`,
+    `v₂ = q′ = (−4/3, 5/3, 0)`, each with `minkQ = 1`;
+  - inward unit normals (side `i` opposite `v_i`): `n₀ = (−5/4, 1, −5/4)`, `n₁ = (0, 0, 1)`,
+    `n₂ = (7/24, 0, −25/24)`, each with `minkQ = 1`; `B(n_j, v_i) = 0` for `j ≠ i`, and
+    `B(n₀, v₀) = 1`, `B(n₁, v₁) = 7/32`, `B(n₂, v₂) = 7/18`;
+  - Gram at the vertices: `B(n₁, n₂) = −25/24` at `p`, `B(n₂, n₀) = 5/3` at `q`,
+    `B(n₀, n₁) = −5/4` at `q′`;
+  - the sides are time-like: `B(p, q) = 5/4`, `B(q, q′) = 25/24`, `B(p, q′) = 5/3` (proper times
+    `log 2`, `log (4/3)`, `log 3`), and since every `B(v_i, v_j) ≥ 1`, every non-zero non-negative
+    combination of the `v_i` has `minkQ > 0`: `T ⊂ dS²`, and `T` lies in `{x > 0}`;
+  - the causal order: the `t`-coordinates of `p − q`, `q − q′`, `p − q′` are `25/32`, `53/96`,
+    `4/3`, all positive, so `q′ ≺ q ≺ p` (`DSLe`, `lean-gx/GX/BBS/HSCausal.lean` l.162);
+  - `γ₀ = σ₁σ₂` is the boost `HS.boost 1 (log (16/9))` (`lean-gx/GX/BBS/HSModel.lean` l.796:
+    matrix columns `(337/288, 0, 175/288)`, `(0, 1, 0)`, `(175/288, 0, 337/288)`), it fixes `p`,
+    and `γ₀ q = σ₁ q = (−25/32, 5/4, −7/32)`; `h = σ₁σ₀` fixes `q′` and `h q = γ₀ q`.
+- **The vertex types (prediction).** At `p` the wedge of `T` is a wedge of past time-like
+  directions (both other vertices are in the past of `p`), glued by `γ₀`: a BTZ-like future
+  singularity, `.btzFuture`, the printed black hole. At `q′` it is a wedge of future time-like
+  directions: `.btzPast`, the printed white hole. At `q` the wedge runs from the future direction
+  towards `p` to the past direction towards `q′` through space-like directions; doubled, it
+  crosses the four null directions once each: a space-like link of degree `2`, the printed
+  tachyon. The sign of the Gram entry tells them apart (`< −1` at the BTZ-like vertices, `> 1` at
+  the tachyon).
+- **OQ-176 [r].** The realisation needs only « at least one of each » (`ThierryWhiteBlack`), so it
+  does not wait on OQ-176. It has exactly one point with a BTZ-like link of each orientation as
+  far as the three vertices go (the tachyon's links have degree `2`, so no BTZ-like link there:
+  `IsApexLink.degree_eq`, `lean-gx/GX/BBS/HSApexDegree.lean` l.929; regular points have no apex
+  link: `IsApexLink.mem_sing`, `lean-gx/GX/BBS/HSRegions.lean` l.191). What « exactly one » would
+  add is that `p̄` has no `.btzPast` link and `q̄′` no `.btzFuture` link, a statement about two
+  degree-`0` links at one point, which is § 3's territory and not proved by it. So the instance
+  stands under both readings once § 3's sign question is settled; the target asks « at least
+  one » and states « exactly one » only if it comes free.
+- **The split** (each one dispatch, in `lean-gx/GX/Lorentz`, GX modules only, DEC-33):
+  - (a) **T-bbs-wbh-data**, ready: the structure of a de Sitter triangle with time-like sides,
+    the reflections, the vertex holonomies in `Γ_{v_i}`, `T ⊂ dS²`, the kite reading, the
+    instance above.
+  - (b) **T-bbs-wbh-double**, after (a): the double `Sph2` with its fold onto `T`, the three side
+    charts (`fold` on the upper sheet, `σ_k ∘ fold` on the lower, on
+    `U_k = {B(n_{k+1}, fold) > 0, B(n_{k+2}, fold) > 0}`), the singular HS-structure with
+    `sing` the three vertices. Unlike `HypTriangleDouble`, no vertex chart is needed for the
+    structure: three side charts cover the regular part, and their changes are `1` on the upper
+    sheet and `σ_lσ_k` on the lower one.
+  - (c1) **T-bbs-wbh-circles**, after (a), beside (b): the three `(Γ_{v_i}, ℓ(v_i))`-circles,
+    each the quotient of the doubled wedge by `g_i = σ_{i+1}σ_{i+2}`, with their types and signs.
+  - (c2) **T-bbs-wbh-apex**, after (b) and (c1): the polar maps at the vertices, `IsApexLink`,
+    `IsSingularHSSurface`.
+  - (d) **T-bbs-wbh-realised**, after (c2): case (4), causal, positive of record.
+
+**§ 2. The tachyon is positive in the paper's convention only [r].**
+- Doubling a convex wedge gives less than a full turn: the developed image of one period of the
+  link at `q̄` is a full turn minus the past wedge between the directions towards `q′` and towards
+  `γ₀⁻¹q′`. With `f = δ² g` the lifted holonomy (`D(s + 1) = f(D s)`, `D` increasing), this says
+  `g x₀ < x₀` at the start `x₀` of the period. A boost of `Γ_q` moves the future and the past arcs
+  of `ℓ(q)` in the same direction (its four fixed null directions alternate attracting and
+  repelling, and the two time-like arcs are opposite). So `g x < x` on `I⁺`: the library's
+  `IsPositive` fails, the link is `IsSpacelikeNegative`, hence `IsPositiveGlue`
+  (`HolonomyBridge.lean` l.272), the positivity of record (DEC-250 (b)). That matches l.2251,
+  « a tachyon of positive mass ».
+- The same computation applies to every wedge link with a removed time-like wedge, future or
+  past. The line `c` of l.1218–1220 (removed wedge in its future) and the line `c₊` (removed wedge
+  in its past, l.1219) are both deficits, so both should have one sign; l.1235 calls `c₊`
+  negative. This is an observation, not a target: § 3.7 has no chart at a space-like line, and the
+  wedge-link reading of DEC-258 (a) is stated for the removed wedge `[a, b]` without asking where
+  it lies. If T-bbs-wbh-circles finds the kite's tachyon `IsPositiveGlue`, a row on l.1235 should
+  follow.
+
+**§ 3. Degree `0` (T-bbs-apex-degree-zero) [r].**
+- The question: can a degree-`0` singular point have a link at `p̄` at a point of `dS²` and another
+  at a light-like point? The apex reading cannot be used, but its first five steps can: on the
+  lifted punctured cone `ℝ × ℝ` an HS-isomorphism of apex germs reads as one `G ∈ SO₀(1,2)`
+  (`apex_reading` l.570–676 never uses `hD₀u`).
+- Periodicity then gives the holonomies: the point `(s + 1, r)` of the sheet is the point
+  `(s, r)`, so its lift in the covering of `𝔢(L′)` moves by an integer `m`, and
+  `G ∘ Δ.hol = Δ′.hol^m ∘ G` on an open set of `HS²` (`vlift_add_one`,
+  `lean-gx/GX/BBS/HSSuspension.lean` l.1099), hence as elements (`isAnalyticAction_hs`,
+  `lean-gx/GX/BBS/HSModel.lean` l.301).
+- `G Δ.hol G⁻¹ = Δ′.hol^m` fixes `G p` and `p′`. A non-trivial element of `SO₀(1,2)` fixes no
+  2-plane pointwise (it would fix the plane and act with determinant `1` on the quotient line; the
+  form forces the translation part into `P ∩ P^⊥`, and then to `0`). So if `G p ≠ ±p′`, then
+  `Δ.hol = 1`, which a degree-`0` circle excludes (its lifted holonomy has a fixed point and is not
+  `1`, so it is not a deck translation of `linkCover`).
+- Hence `G p = ±p′`: the two links are both at points of `dS²` or both at light-like points. In
+  particular `dsPart`'s precedence in `HSRegions` is a theorem. Whether `G p = p′` (and so whether
+  a `.btzFuture` point can have a `.btzPast` link) still needs the radial segment; it is not asked.
+- One dispatch: **T-bbs-apex-degree-zero-holonomy**, ready; the sign of `G p` stays in
+  T-bbs-apex-degree-zero, planned.
+
+**§ 4. Cuspidal and extreme BTZ-like types [r].**
+- They are built like `exists_hasType_btz` (`lean-gx/GX/BBS/HSBTZSphere.lean` l.182), at a
+  light-like `p`:
+  - take `A = GammaP.nullBoost hp 1 ≠ 1` (`lean-gx/GX/BBS/HSDegree.lean` l.309) and a lift `g` with
+    a fixed point (`exists_lift_fixed`, l.1045), parabolic (`isParabolic_iff_ne_one_of_lift`,
+    l.841);
+  - take a lift `t₀` of a direction in `iPlus p` (resp. `iMinus p ∖ tangentDirs p`), not fixed by
+    `g`, and swap `g` for `g⁻¹` so that `t₀ < g t₀`;
+  - apply `exists_gammaLinkCircle_quotient_of_lt_apply` (`lean-gx/GX/BBS/QuotientCircle.lean`
+    l.745);
+  - the degree-`0` light-like trichotomy (`bdPlus_degree_zero_iff`,
+    `lean-gx/GX/BBS/HSClassification.lean` l.350, and `bdMinus_degree_zero_iff` l.365) then reads
+    off the type from the arc containing `t₀`.
+- Their suspensions: a singular HS-surface `≃ₜ 𝕊²` (`DevData.isSingularHSSurface`), positive in
+  both readings (degree `0` light-like: every clause vacuous; `isPositive_of_fixed`,
+  `lean-gx/GX/BBS/HSLinkRemarks.lean` l.1024). That is **T-bbs-cusp-extreme-types**, ready.
+- After it, the suspension of an extreme BTZ-like circle should be case (2)'s second alternative:
+  - near `p̄` the segments leave `p ∈ ∂ℍ²₊` into `dS²` (directions in `i⁻`), cross the light
+    cone once, and reach `−p̄`, a cusp (l.941: « if $\bar{p}$ is a future cuspidal singularity,
+    then $-\bar{p}$ is a past extreme BTZ-like singularity », read backwards);
+  - so one de Sitter region, an annulus about the photon `p̄`, which with `p̄` is a disc
+    (`IsHoleRegion`'s second alternative), and one past hyperbolic region.
+  - Causality needs a time function as `btzTime` was for the BTZ-like sphere; the crossing angle
+    depends on the direction (`tan t = −2B(p, w)/Q(w)`), to be normalised as
+    `exists_thierry_reparam` did.
+- **T-bbs-thierry-extreme-realised**, planned, after T-bbs-cusp-extreme-types.
+
+**§ 5. The Big Crunch [r].**
+- `−1` is central in `GL(ℝ³)`, so composing every chart of a singular HS-structure with
+  `negHomeomorph` (`lean-gx/GX/BBS/HSModel.lean` l.627) leaves every chart change unchanged: the
+  antipodal structure `A⁻` (same space, same singular set).
+- It swaps `hypPart true` and `hypPart false` (`neg_mem_hypMinus_iff`, l.493), fixes `dsPart`,
+  reverses causal curves (`dsHat (−σ) = −dsHat σ`, so a CCC of `A⁻` reversed in time is one of
+  `A`), and keeps degrees.
+- A link `C` of `x` for `A` gives a link of `x` for `A⁻` with point `−p` and developing lift
+  `−vlift`. This is not `GammaLinkCircle.antipode` (`lean-gx/GX/BBS/HSAntipodal.lean` l.237), which
+  keeps `vlift` and is the link at `−p̄` through the flip. It is that circle composed with the
+  antipodal map of the link, so it reverses the time orientation of the link (`.timelike b a ↦
+  .timelike (!b) a`, `.btzPast ↔ .btzFuture`).
+- The double's links are time-like elliptic, and the cone angle is unchanged, so `A⁻` of the double
+  is a causal positive singular HS-sphere in case (3) with `b = false`: a Big Crunch. That closes
+  `ThierryRealised` SCOPE (c)'s Big Crunch sentence and `HypConeHSApex` SCOPE (d).
+- **T-bbs-thierry-crunch**, ready. It is independent of §§ 1–4: another file, and nothing
+  imported between them.
+
+**§ 6. The rest of BBS [r].** Re-read against N51 § 6: unchanged.
+- `bbsprop:hypdegree0`, `bbsprop:hyphyp`, `bbscor:de_sitter_region_homeomorphic`, `bbscor:Lclosed`
+  and `bbsrem:pospos` wait on the orbit package or on length minimisation on cone surfaces.
+- Item (iii) of T-bbs-ds-isotropic-spacelike keeps N51 § 5's sketch and no route.
+- § 6 waits on the engine (T-ett-geroch-engine-strict, T-bbs-s6-ghtime), and § 7 on
+  T-3p1-theta-graduate.
+- Outside the author's questions, the closer-sized work is §§ 1–5.
+
+### What would settle this entry
+
+- **§ 1:** `DSTriangle.lean` compiled with the instance of § 1, every identity by `norm_num`.
+  *Refuted* if `σ₁σ₂ ≠ HS.boost 1 (log (16/9))` (a sign convention of `stdBoost` other than the
+  one `boost_apply_timeUnit`, `lean-gx/GX/BBS/HSModel.lean` l.799, states); the data would then be
+  re-signed, not the route.
+- **§ 2:** T-bbs-wbh-circles proving the tachyon link `IsSpacelikeNegative`. *Refuted* if it is
+  `IsSpacelikePositive`: then l.2251 is false in the convention of record and a restatement
+  candidate, and the realisation of case (4) would be positive only in the library's sense.
+- **§ 3:** `HSApexDegreeZero.lean` compiled with `G p = ±p′` for two degree-`0` links. *Refuted* by
+  an HS-isomorphism of apex germs between a BTZ-like and a cuspidal suspension.
+- **§ 4:** both light-like degree-`0` types at both signs, at a point of `∂ℍ²₊` and of `∂ℍ²₋`.
+- **§ 5:** the antipodal double proved `IsBigBangCrunch false`, causal and positive.

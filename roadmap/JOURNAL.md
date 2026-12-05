@@ -2467,3 +2467,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓; hub FAIL lines: only the known papers/bbs restate red and test_no_model_in_gates, which reruns it
 - commits: a21dfc63 fb72d93d
 - next: plan (T-bbs-wbh-kite and T-bbs-apex-degree-zero are planner-owned)
+
+## 2026-12-06 · plan (BBS, forty-fifth)
+- planner: N52. The white hole–black hole quadrilateral is the double of a de Sitter triangle, with exact rational data. It splits into T-bbs-wbh-data (ready), then -double, -circles, -apex and -realised. The case (4) realisation needs only « at least one of each » and does not wait on OQ-176
+- Ready:
+  - T-bbs-apex-degree-zero-holonomy: two degree-0 links at one point are both space-like or both light-like;
+  - T-bbs-cusp-extreme-types: cuspidal and extreme BTZ-like types occur;
+  - T-bbs-thierry-crunch: the Big Crunch side of case (3). It waits for the next wave: at most 3 per package
+- To watch: the tachyon's sign (positive only as IsPositiveGlue, DEC-250 (b)); a possible slip at l.1235 is recorded only as an observation
+- gates: roadmap ✓ (no Lean)
+- next: wave of T-bbs-wbh-data, T-bbs-apex-degree-zero-holonomy, T-bbs-cusp-extreme-types
