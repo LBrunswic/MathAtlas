@@ -276,9 +276,11 @@ import GX.Lorentz.HypConeHSApex
 import GX.Lorentz.HypTriangleDoubleCone
 import GX.Lorentz.ThierryRealised
 import GX.Lorentz.ThierryCrunch
+import GX.Lorentz.ThierryExtreme
 import GX.Lorentz.DSTriangle
 import GX.Lorentz.DSTriangleDouble
 import GX.Lorentz.DSTriangleCircles
+import GX.Lorentz.DSTriangleApex
 import GX.Lorentz.StaticDomainCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

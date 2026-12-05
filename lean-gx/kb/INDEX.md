@@ -887,3 +887,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0882](entries/0882-a-lift-f-with-a-fixed-point-and-linkcove.md) | pattern | A lift F with a fixed point and linkCover (F x) = linkCover x has F x = x (GX.DSCircles.fi |
 | [0883](entries/0883-inside-a-proof-whose-goal-mentions-a-set.md) | pattern | Inside a proof whose goal mentions a set K  |
 | [0884](entries/0884-to-pass-through-a-direction-known-only-b.md) | pattern | To pass through a direction known only by one linear condition, use the IVT on s ↦ ⟨n, dsP |
+| [0885](entries/0885-at-a-light-like-p-the-orthonormal-lift-t.md) | pattern | At a light-like p the orthonormal lift thierryU (B/Q(p)) degenerates; the null lift extrem |
+| [0886](entries/0886-a-property-of-the-developed-image-that-i.md) | pattern | A property of the developed image that is Γ_p-invariant (for instance {B(p,·) > 0} for the |
+| [0887](entries/0887-a-point-with-a-link-at-p-at-a-light-like.md) | pattern | A point with a link at p̄ at a light-like point is a photon |
+| [0888](entries/0888-a-vertex-of-the-de-sitter-double-is-an-a.md) | pattern | A vertex of the de Sitter double is an apex through GX.DSApex.VertexPeriod.isApexLink |
+| [0889](entries/0889-the-doubled-wedge-at-v-i-is-fv-0-for-fv.md) | pattern | The doubled wedge at v_i is {Fv ≥ 0} for Fv u = ⟨n_{i+2}, rfold_{i+1} (dsProj u)⟩ |
+| [0890](entries/0890-developing-data-with-a-prescribed-coveri.md) | pattern | Developing data with a prescribed covering, developing map and holonomy |
+| [0891](entries/0891-to-build-an-hs-chart-at-a-singular-point.md) | pattern | To build an HS-chart at a singular point onto a tube of 𝔢(L), define the inverse map on ℝ  |
+| [0892](entries/0892-devray-k-y-is-defined-at-every-point-of.md) | pattern | devRay k y is defined at every point of the double and chartMap k (devRay k y) = y everywh |
+| [0893](entries/0893-the-kite-double-is-ispositiveglue-but-no.md) | pattern | The kite double is IsPositiveGlue but not IsPositive (GX.dsKiteDouble_isSingularHSSurface) |

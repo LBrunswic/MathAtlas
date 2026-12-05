@@ -1,0 +1,154 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-wbh-apex",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/DSTriangleApex.lean",
+    "scaffold/GXScaffold.lean (one import line: GXScaffold.Lorentz.DSTriangleApex)"
+  ],
+  "builds": true,
+  "build_notes": "lake env lean -DwarningAsError=true passes with no warning; lake build GXScaffold.Lorentz.DSTriangleApex ok (only this module rebuilt, no GX.* or mathlib rebuild); elaborated after `import GX` (no clash) and the whole scaffold root `lake env lean scaffold/GXScaffold.lean` clean; scripts/causal_import_gate.py ok. No linter option set. Imports strict GX modules only: GX.Lorentz.DSTriangleDouble, GX.Lorentz.DSTriangleCircles, GX.Lorentz.HypConeHSApex, GX.BBS.SuspIndependence, GX.BBS.HSFutPast, GX.BBS.BiSuspQuotient, GX.BBS.HSThierryCases, GX.BBS.PositiveEvery. No DSTriangleApexAux file was needed. Does not import ThierryExtreme.",
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "tex_lines": [
+        2233,
+        2253
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.DSApex.VertexPeriod.isApexLink",
+        "GX.DSApex.VertexPeriod.isIso_apexChart",
+        "GX.DSApex.VertexPeriod.apexChart_polar",
+        "GX.DSApex.apexChart",
+        "GX.DSTriangle.exists_isApexLink_sameCone",
+        "GX.DSTriangle.exists_isApexLink_oppCone",
+        "GX.DSTriangle.exists_isApexLink",
+        "GX.DSTriangle.isSingularHSSurface_double",
+        "GX.dsKiteDouble_isApexLink_p",
+        "GX.dsKiteDouble_isApexLink_q'",
+        "GX.dsKiteDouble_isApexLink_q",
+        "GX.dsKiteDouble_isSingularHSSurface"
+      ],
+      "hypotheses": [
+        {
+          "paper": "a BTZ black hole corresponding to p̄ (l.2250)",
+          "here": "carried",
+          "note": "GX.dsKiteDouble_isSingularHSSurface: IsFutureBTZLikeAt (dsKite.vertex 0), through an apex link of type .btzFuture (GX.dsKiteDouble_isApexLink_p)"
+        },
+        {
+          "paper": "a white hole corresponding to q̄′ (l.2250–2251)",
+          "here": "carried",
+          "note": "IsPastBTZLikeAt (dsKite.vertex 2), apex link of type .btzPast (GX.dsKiteDouble_isApexLink_q')"
+        },
+        {
+          "paper": "a tachyon of positive mass corresponding to q̄ (l.2251)",
+          "here": "read",
+          "note": "apex link of type .spacelike false 2, IsSpacelikeNegative, IsPositiveGlue (positivity of record, DEC-250 (b)), not IsPositive; the structure is IsPositiveGlue and not IsPositive (GX.dsKiteDouble_isSingularHSSurface)"
+        },
+        {
+          "paper": "« glue one to the other by a hyperbolic isometry » (l.2250)",
+          "here": "read",
+          "note": "the double of the de Sitter triangle (N52 § 1 [r], T-bbs-wbh-double); the quadrilateral and its side pairings are not built (SCOPE (b))"
+        }
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": [
+        "The radial coordinate of the polar chart: the target describes the polar map as y ↦ [direction of devK y from v_i read in L, arc angle from v_i]. Reading taken: the arc angle is the one of 𝔢(L)'s own height, measured against the equivariant lift Δ.vlift of the developing data (arcPt, arcAngle), which is what Δ.suspStructure's charts use; it is not an intrinsic Lorentzian distance (none exists across the null directions of the tachyon's period). The chart is an HS-isomorphism for this Δ and transports to every other Δ (isApexLink_iff_forall_devData). GX.DSApex.VertexPeriod.apexChart_polar states the reading.",
+        "« Exactly one » BTZ-like link of each orientation (N52 § 1, OQ-176) is not addressed: the kite statement asserts « at least one » (IsFutureBTZLikeAt over p, IsPastBTZLikeAt over q′), as T-bbs-wbh-realised asks."
+      ]
+    },
+    {
+      "label": "bbsdef:singular_hs_surface_oriented_surface",
+      "tex_lines": [
+        948,
+        953
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.DSTriangle.isSingularHSSurface_double",
+        "GX.dsKiteDouble_isSingularHSSurface"
+      ],
+      "hypotheses": [
+        {
+          "paper": "an oriented surface (l.949)",
+          "here": "read",
+          "note": "the strict GX.IsTopologicalSurface (OQ-104); « oriented » is not a field"
+        },
+        {
+          "paper": "every p in 𝒮 admits a neighborhood HS-isomorphic to an open subset of 𝔢(L) (l.951–952)",
+          "here": "carried",
+          "note": "the polar chart GX.DSApex.apexChart, onto the tube {ht < ε} about p̄, the vertex to p̄"
+        }
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": []
+    }
+  ],
+  "instances": [
+    "GX.dsKite_vertexPeriod i (every i : Fin 3): ∃ L, cs, hcs, hL, Δ, s₀, ε, O with DSApex.VertexPeriod dsKite i Δ s₀ ∧ DSApex.GoodRadius dsKite i Δ s₀ ε ∧ DSApex.GoodNbhd Δ s₀ ε O — an instance of every new hypothesis structure at each vertex of the kite (more generally GX.DSTriangle.exists_vertexPeriod_at t i for every triangle, GX.DSApex.exists_goodRadius, GX.DSApex.exists_goodNbhd).",
+    "GX.dsKiteDouble_isSingularHSSurface: the kite double dsKiteDouble is a singular HS-surface ≃ₜ 𝕊², three singular points, IsFutureBTZLikeAt (vertex 0), IsPastBTZLikeAt (vertex 2), IsPositiveGlue, ¬ IsPositive.",
+    "New definitions without hypotheses: GX.DSApex.Fw, Fv, clampε, polarInv, apexInv, nbhdN, tubeV; apexPH and apexChart take the three structures above, instantiated as just said."
+  ],
+  "extra_decls": [
+    "GX.DSApex.exists_devData",
+    "GX.DSApex.Fw",
+    "GX.DSApex.Fv",
+    "GX.DSApex.eq_of_Fv_eq_zero",
+    "GX.DSApex.exists_Fv_neg",
+    "GX.DSApex.Fv_vtxDir",
+    "GX.DSApex.Fv_gP_vtxDir",
+    "GX.DSApex.Fv_vtxDir'_pos",
+    "GX.DSApex.Fv_dirOf",
+    "GX.DSApex.period_spec",
+    "GX.DSApex.VertexPeriod",
+    "GX.DSApex.exists_vertexPeriod",
+    "GX.DSTriangle.exists_vertexPeriod_at",
+    "GX.DSApex.GoodRadius",
+    "GX.DSApex.exists_goodRadius",
+    "GX.DSApex.exists_eps",
+    "GX.DSApex.GoodNbhd",
+    "GX.DSApex.exists_goodNbhd",
+    "GX.DSApex.chartMap_congr",
+    "GX.DSApex.chartMap_vRay",
+    "GX.DSApex.devRay_chartMap",
+    "GX.DSApex.chartMap_devRay",
+    "GX.DSApex.mem_U_chartMap",
+    "GX.DSApex.height_chartMap_nonneg",
+    "GX.DSApex.height_chartMap_neg",
+    "GX.DSApex.devK_chartMap",
+    "GX.DSApex.devK_chartMap_of_nonneg",
+    "GX.DSApex.chg_mul_g",
+    "GX.DSApex.VertexPeriod.chartMap_seam",
+    "GX.DSApex.polarInv",
+    "GX.DSApex.VertexPeriod.continuous_polarInv",
+    "GX.DSApex.isQuotientMap_mkE",
+    "GX.DSApex.eventually_mkE",
+    "GX.DSApex.exists_suspChart_at",
+    "GX.DSApex.apexInv",
+    "GX.DSApex.VertexPeriod.injOn_apexInv",
+    "GX.DSApex.VertexPeriod.exists_preimage",
+    "GX.DSApex.apexPH",
+    "GX.DSApex.VertexPeriod.isOpenMap_apexInv",
+    "GX.DSApex.rfold_arcVec",
+    "GX.DSApex.arcPt_coords"
+  ],
+  "kb_proposals": [
+    "A vertex of the de Sitter double is an apex through GX.DSApex.VertexPeriod.isApexLink: build developing data from the lifted pair of exists_vertexCircle_sameCone / _oppCone with GX.DSApex.exists_vertexPeriod (it reverses Δ by DevData.rev when the holonomy is g_i⁻¹, so the period always starts at [v_{i+1}] with holonomy g_i); the per-vertex results are GX.DSTriangle.exists_isApexLink_sameCone / _oppCone / exists_isApexLink, and GX.DSTriangle.isSingularHSSurface_double for every triangle.",
+    "The doubled wedge at v_i is {Fv ≥ 0} for Fv u = ⟨n_{i+2}, rfold_{i+1} (dsProj u)⟩: its only zeros are [v_{i+1}] and g_i[v_{i+1}] (GX.DSApex.eq_of_Fv_eq_zero), and a period of the vertex link sweeps exactly this set (GX.DSApex.period_spec), which closes DSTriangleCircles SCOPE (a).",
+    "Developing data with a prescribed covering, developing map and holonomy: GX.DSApex.exists_devData (the tent average of nonempty_devData, with E, d, ρ as inputs).",
+    "To build an HS-chart at a singular point onto a tube of 𝔢(L), define the inverse map on ℝ × ℝ with Int.fract and a clamped radius (ContinuousOn.comp_fract handles the seam), descend it through the quotient map (s, τ) ↦ [E s, τ] (GX.DSApex.isQuotientMap_mkE), and get openness from isOpenMap_restrict_of_isCompact on {ht ≤ ε} once the image of {ht < ε} is shown to be an explicit open set; the HS-iso is then checked on ℝ × [0, π] through GX.DSApex.eventually_mkE and a local cone chart GX.DSApex.exists_suspChart_at.",
+    "devRay k y is defined at every point of the double and chartMap k (devRay k y) = y everywhere (GX.DSApex.chartMap_devRay), not only on U_k; devRay k ∘ chartMap k is the identity on the upper copy and over the open triangle (GX.DSApex.devRay_chartMap).",
+    "The kite double is IsPositiveGlue but not IsPositive (GX.dsKiteDouble_isSingularHSSurface): the tachyon at q is library-negative and positivity is the same through every apex link (SingularHSStructure.IsApexLink.isPositive)."
+  ],
+  "notes": "Sorry-free single file, ready to graduate as GX/Lorentz/DSTriangleApex.lean (git mv; change the import line in GXScaffold.lean). No label is marked (research target, step (c2) of five, N52 § 1). Everything the target asks closes: IsApexLink at all three vertices (generic triangle, not only the BTZ-like vertices), IsSingularHSSurface, finite singular set, and the kite instance. Nothing is recorded against the paper. The polar map of the target is GX.DSApex.apexChart (stated in polar form by apexChart_polar); its radial coordinate is the arc angle against Δ.vlift (question 1). Not touched: ThierryExtreme* files of the concurrent closer."
+}

@@ -1,0 +1,37 @@
+{
+  "target": "T-bbs-wbh-apex",
+  "auditor_round": 1,
+  "verdict": "clean",
+  "labels": [
+    {
+      "label": "bbsrem:easy_construct_singular_hyperbolic",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, status partial, as it should be: research step (c2), and the quadrilateral and its side pairings are not built (SCOPE (b), disclosed). What the roadmap block asks is proved. (1) IsApexLink at every vertex of every de Sitter triangle: GX.DSTriangle.exists_isApexLink, through vtx_cone_cases, covering all four cone cases. It is the predicate of record, GX.SingularHSStructure.IsApexLink (HSPositive.lean l.572: an IsIso onto an open subset of 𝔢(L) with ht (φ x) = 0). (2) The apex chart is genuine: apexChart = apexPH.symm, an OpenPartialHomeomorph built by ofContinuousOpenRestrict from an InjOn on {ht ≤ ε}, IsOpenMap by compactness, with target nbhdN, an open set containing the vertex. isIso_apexChart proves the strict SingularHSStructure.IsIso: poles correspond to the vertices, and the charts agree up to one Lorentz element near every regular point. ht of the vertex's image is 0. (3) Kite: dsKite is (p, q, q') = vertices (0, 1, 2) (DSTriangle.lean l.341). dsKite_vtx_cones puts p in past/past, q' in future/future and q in past/future. dsKiteDouble_isApexLink_p is .btzFuture (black hole), _q' is .btzPast (white hole), and _q is .spacelike false 2, IsSpacelikeNegative, IsPositiveGlue, ¬IsPositive (tachyon). dsKiteDouble_isSingularHSSurface gives IsFutureBTZLikeAt (vertex 0) and IsPastBTZLikeAt (vertex 2), both of record in HSThierryCases.lean l.213-224. « Positive mass » is read as IsPositiveGlue (DEC-250 (b)) and not IsPositive; this is disclosed in the docstring and the REPORT. (4) Radial coordinate: apexChart_polar states that y maps to BiSusp.mk (Δ.E s) τ with devRay (i+1) y = arcPt v_i (Δ.vlift s) τ, dirOf = Δ.d s and arcAngle = τ off the vertex. The roadmap block itself names arcPt (HSSuspension l.464) as the arc angle, and 𝔢(L)'s suspension charts read height through the same lift Δ.vlift, so the reading is forced by the target's own structure. It is disclosed as SCOPE (a) and REPORT question 1, and it is fair."
+    },
+    {
+      "label": "bbsdef:singular_hs_surface_oriented_surface",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, status partial. GX.DSTriangle.isSingularHSSurface_double proves the strict GX.IsSingularHSSurface (HSSuspension.lean l.1459): IsTopologicalSurface, DiscreteTopology of sing, and an IsIso chart into 𝔢(L) at every singular point. It also proves HasApexLinks, IsPositiveGlue, IsPositiveGlueEvery and sing.Finite (sing = range t.vertex, DSTriangleDouble l.1073), for every triangle. For the kite, it adds ≃ₜ Sph2 and ncard sing = 3. « Oriented » is not a field (OQ-104); this is disclosed in SCOPE (c)."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard"
+  },
+  "checks": {
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/DSTriangleApex.lean: exit 0, no output. The file sets no set_option.",
+    "lake_build": "taskset -c 0-11 lake build GXScaffold.Lorentz.DSTriangleApex: Build completed successfully. No other lake build was running beforehand.",
+    "sorry": "grep finds 1 occurrence, in the module docstring (« 0 `sorry` »). There are 0 in code.",
+    "axioms": "#print axioms, run after `import GX` + the module, on 20 declarations: every named decl of both labels plus period_spec, exists_devData, exists_goodRadius, exists_goodNbhd, eq_of_Fv_eq_zero, exists_vertexPeriod, exists_vertexPeriod_at, dsKite_vertexPeriod. Each gives exactly [propext, Classical.choice, Quot.sound]. The probe was deleted.",
+    "name_clash": "No clash after `import GX` (the probe elaborated cleanly). `lake env lean scaffold/GXScaffold.lean` (which imports ThierryExtreme and DSTriangleApex together) gives exit 0, no output.",
+    "dec33": "scripts/causal_import_gate.py: ok (DEC-33). All imports are strict GX.* modules.",
+    "not_names": "No declaration starts with not_. The helper GX.DSApex.int_not_mem_Ioo only contains the substring.",
+    "scope": "git status: the closer's changes are DSTriangleApex.lean, the campaign directory and one import line in scaffold/GXScaffold.lean (the other added line, ThierryExtreme, belongs to the concurrent closer). The other modified paths are not the closer's: roadmap/roadmap.toml (planned→active, the loop's dispatch) and papers/*/certificate/restat* (the restate loop; mtimes predate the target).",
+    "instances": "Each new hypothesis structure has a genuine Lean instance. VertexPeriod: GX.DSTriangle.exists_vertexPeriod_at, every vertex of every triangle, from exists_vertexCircle_sameCone/_oppCone with their period ends. GoodRadius: exists_goodRadius, for every Δ, s₀. GoodNbhd: exists_goodNbhd, from any GoodRadius. Kite instance of all three at once: GX.dsKite_vertexPeriod i. DSTriangle is inhabited by dsKite. None of the structures is vacuous; VertexPeriod.isApexLink consumes them, and exists_isApexLink discharges them unconditionally.",
+    "period_spec": "Sound. It proves InjOn on [s₀, s₀+1], Fv > 0 on the open period, and every u with Fv u ≥ 0 reached on the closed period. The ends have Fv = 0 (Fv_vtxDir, Fv_gP_vtxDir), and eq_of_Fv_eq_zero shows these are the only zeros. Together these give image = {Fv ≥ 0} exactly, the closed doubled wedge W ∪ σ_{i+1} W, although the equality is not written as a single set equation."
+  },
+  "findings": []
+}
