@@ -1,0 +1,42 @@
+{
+ "target": "T-bbs-s7-fuchsian-causality",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "decls_checked": [
+  {
+   "decl": "GX.HypConeStructure.eq_staticCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Hypotheses exactly [MetricSpace S] [Causal.GeodesicSpace S], A.IsConeMetric, A.IsUpper, and any C : Causal.Causality (R x S) with C.toPrecausality = A.fuchsK.precausality; conclusion C = Causal.staticCausality S (equality of Causality structures, not an agreement on some opens). This is stronger than the target's adsParticleCausality form (every Causality of record, not only the section 6 one). The route is Causal.Causality.eq_of_agree_on_basis (signature checked: basis covering, AbsolutelyMinimalOn for both sides on every open, agreement of le and lt on the basis); the basis is the set of opens on which the two agree, covered by exists_agree_nhds. The three readings of IsConeMetric are all handled: (i) an atlas chart at a regular point, agree_of_regReading with the atlas compatibility giving a G_n element locally; (ii) a cone chart at a cone point, exists_agree_of_coneReading through the same lineStaticChart that Phi is built from (PushAngle.chartIso_lineStaticChart at the radius actually used, not the existential VertexStaticChartIso, as the target required); (iii) a cone chart at a regular point, composed with a sector chart of hypConeStructure alpha (upper by hypPlaneEmb_fst_pos), the compatibility with atlas charts coming from hiso.2. The only use of IsUpper is in case (i), where hypPlaneInv needs the upper sheet; cases (ii) and (iii) are upper by construction. Completeness is indeed not needed: staticCausality needs only GeodesicSpace, and absolute minimality comes from causallyArcConnected on both sides (SingularChartStructure.causallyArcConnected for the record side). IsUpper is an added hypothesis, disclosed in the checklist (warning row), in SCOPE and in REPORT (status partial). No label is marked, and none is claimed."
+  },
+  {
+   "decl": "GX.HypConeStructure.adsParticleCausality_fuchsK / isCausal_of_record / globallyHyperbolic_of_record",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Direct corollaries. For any hA, adsParticleCausality_fuchsK uses adsParticleCausality_toPrecausality. globallyHyperbolic_of_record concludes C.GloballyHyperbolic with C : Causal.Causality (R x S), i.e. lean-causal's own Causal.Causality.GloballyHyperbolic (checked by #check), under [ProperSpace S] as DEC-289 provides."
+  },
+  {
+   "decl": "GX.adsParticleCausality_ne_staticCausality_lowerPlane",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Genuine and non-vacuous. hypPlaneLowerStructure is a real HypConeStructure: one chart -hypPlaneOPH, empty singular set, compatible metric, so the hypotheses other than IsUpper hold. The universally quantified hA is inhabited by the unconditional fuchsK_isParticleStructure (FuchsianParticle l.413); the probe instantiated it. The mechanism is sound: on S_n (x_1 = 0), kTime p n = p_0 * 1 - n_0 * p_1 = p_0, which is negative on the lower sheet. normalEvolPt(-s, x) = -normalEvolPt(s, -x), so the time flip is an IsIso into M(upper plane) through kNegOne in kGroup(-1) 2. Pulling back the upper identification gives a static pair (0,a) <= (1,a) whose image (0,a), (-1,a) would need dist 0 <= -1. Only the inequality is proved, not the equality with the time-reversed static causality; SCOPE and REPORT both say so. The docstring and REPORT word it as a property of the hub's definition of record (HypConeStructure admits lower-sheet charts), not of the paper, whose S is time-oriented. The finding avoids the restate trigger words. The _ne_ name is fine: it is not a refutation of a printed statement, and the name does not start with not_. It is not attached to any label and must never be curated under one."
+  },
+  {
+   "decl": "GX.HypConeStructure.IsUpper and instances",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The definition is honest: forall e in A.atlas, forall x in e.source, e x in hypUpper, where hypUpper = {z : HypSn | 0 < z_0} (HypConeSurface l.465). Atlas charts only: cone charts land in HypPlaneCone, whose sector charts are upper. Instances were probed and the probe deleted. isUpper_self theta with isConeMetric_self theta gives the cone-point case. At theta = 1, (fuchsK_selfConeStructure_causality 1 _).1 elaborates with ProperSpace and GeodesicSpace instances found. hypPlaneUpperStructure_isUpper is the no-cone-point case. hypPlaneLowerStructure_not_isUpper is the failing structure; its name starts with hypPlane..., not not_. The probe also showed that the strict GX.hypSnConeStructure (both sheets, HypConeSurface l.810) is NOT IsUpper: a point of the lower sheet gives 1 < 0. So that strict instance of record lies outside eq_staticCausality."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/FuchsianCausality.lean: no output. lake build GXScaffold.Lorentz.FuchsianCausality: success (one-shot pgrep: no other lake build). The word sorry occurs once, in the docstring ('0 `sorry`'). No set_option. #print axioms on all 20 named decls: [propext, Classical.choice, Quot.sound]. The probe (import GX plus the module) elaborated with no name clash. lake env lean scaffold/GXScaffold.lean exit 0. scripts/causal_import_gate.py: ok (DEC-33). The file imports only strict GX modules."
+ },
+ "scope": "git status --short: within lean-gx only lean-gx/scaffold/GXScaffold.lean (+1 import line, verified by diff), lean-gx/scaffold/GXScaffold/Lorentz/ (the one file) and the campaign directory. The other modified paths (papers/*/certificate/restatements.toml and RESTATED.md, restate CHECK files, roadmap/roadmap.toml) belong to the /restate loop and the coordinator, not to this closer.",
+ "docstring_contract": "Module docstring has the target, DEC refs, the quoted readings, Main declarations, a Hypothesis checklist with the added IsUpper flagged with a warning sign, SCOPE (disclosed) with the upper clause and what is not done, and Provenance. All statements in it match the Lean. The SCOPE claims that are not proved are labelled 'not proved here': that IsUpper holds on a connected S with a cone point, and that the lower structure is the time reverse. The first claim is mathematically right: G_n fixes n and preserves IsKFuture, so it preserves each sheet, and sector charts are upper.",
+ "question_recommendation": "Make the definition time-oriented, i.e. make HypConeStructure carry upper charts, rather than keep IsUpper as a standing hypothesis. Do it as its own target touching the strict HypConeSurface, before T-bbs-s7-fuchsian-spacetime assembles the label. Reasons. (1) The paper's S is a hyperbolic surface, modelled on one sheet: N45 itself says 'the charts land in the sheet of (1,0,0)'. Allowing both sheets is an artefact meant to save a component argument, and this target shows the artefact is not harmless: it lets M(S) be time-reversed. (2) With IsUpper as a hypothesis, every later causal result (T-bbs-s7-fuchsian-levels, the Cauchy surfaces, and T-bbs-s7-fuchsian-spacetime) inherits a clause the paper does not print. Under the Lean >= paper rule the label would then stay partial, or each target would need a separate argument that the clause loses nothing. (3) The cost is small. Either add a field upper : forall e in atlas, forall x in e.source, e x in hypUpper (IsUpper becomes A.upper, and the proofs here are unchanged, as the REPORT notes), or restrict the model to hypUpper. Strict hypSnConeStructure then needs replacing, e.g. by hypPlaneUpperStructure, which already exists here, or by a restriction to the upper sheet; it is not upper today (probed). Interim alternative, if the strict module is not to be reopened: prove a normalisation lemma A -> A+ (negate the lower charts; this stays compatible because G_n is linear and preserves sheets) with the same cone points and metric. Then IsUpper is without loss of generality, and the label's assembly can discharge it. Either way it is a definitional choice under the delegated rulings (DEC-213 widened); record it as a DEC row.",
+ "findings": []
+}

@@ -1,0 +1,96 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-fuchsian-causality",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/FuchsianCausality.lean",
+  "scaffold/GXScaffold.lean (one import line)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.HypConeStructure.IsUpper",
+  "GX.HypConeStructure.agree_of_regReading",
+  "GX.HypConeStructure.exists_agree_of_coneReading",
+  "GX.HypConeStructure.exists_agree_nhds",
+  "GX.HypConeStructure.eq_staticCausality",
+  "GX.HypConeStructure.adsParticleCausality_fuchsK",
+  "GX.HypConeStructure.isCausal_of_record",
+  "GX.HypConeStructure.globallyHyperbolic_of_record",
+  "GX.HypPlaneCone.isUpper_self",
+  "GX.HypPlaneCone.fuchsK_selfConeStructure_causality",
+  "GX.neg_mem_hypSnSet",
+  "GX.hypSnNeg",
+  "GX.hypSnDist_hypSnNeg",
+  "GX.hypPlaneUpperStructure",
+  "GX.hypPlaneLowerStructure",
+  "GX.hypPlaneUpperStructure_isUpper",
+  "GX.hypPlaneUpperStructure_isConeMetric",
+  "GX.hypPlaneLowerStructure_isConeMetric",
+  "GX.hypPlaneLowerStructure_not_isUpper",
+  "GX.isIso_timeFlip_lowerUpper",
+  "GX.adsParticleCausality_ne_staticCausality_lowerPlane"
+ ],
+ "status": "partial",
+ "hypotheses": [
+  {
+   "target": "Sigma a hyperbolic cone structure (DEC-288 (a))",
+   "here": "verbatim",
+   "note": "any HypConeStructure S, any cone points and angles"
+  },
+  {
+   "target": "a compatible metric",
+   "here": "verbatim",
+   "note": "[MetricSpace S], A.IsConeMetric"
+  },
+  {
+   "target": "[Causal.GeodesicSpace S], no completeness",
+   "here": "verbatim",
+   "note": "completeness is not used by the identification"
+  },
+  {
+   "target": "hA : IsParticleStructure",
+   "here": "generalised",
+   "note": "every Causality C with C.toPrecausality = A.fuchsK.precausality (eq_staticCausality); the adsParticleCausality form for any hA"
+  },
+  {
+   "target": "(none)",
+   "here": "added",
+   "note": "A.IsUpper: every atlas chart lands in the upper sheet {x0 > 0} of S_n; necessary (adsParticleCausality_ne_staticCausality_lowerPlane)"
+  },
+  {
+   "target": "globally hyperbolic under [ProperSpace S]",
+   "here": "verbatim",
+   "note": "globallyHyperbolic_of_record (DEC-289)"
+  }
+ ],
+ "findings": [
+  "The claim of N45 § 4 (the target's statement, (fuchsKStructure Sigma).adsParticleCausality hA = staticCausality S for every Sigma with a compatible geodesic metric) fails as stated for the definition of record HypConeStructure (GX/Lorentz/HypConeSurface.lean l.721), which admits atlas charts onto the lower sheet {x0 < 0} of S_n: there kTime p n = x0 < 0 (GX/BBS/KappaModel.lean l.140), so the normal evolution F (GX/Lorentz/FuchsianStructure.lean l.82) runs to the past and M(S) is the time reverse of R x S. Lean counterexample GX.adsParticleCausality_ne_staticCausality_lowerPlane: HypPlaneCone (2 pi) charted by -hypPlaneOPH, compatible geodesic metric, not upper, and its § 6 Causality differs from staticCausality (via the time flip (s,x) -> (-s,x), an IsIso onto the upper plane through -1 in G_-1). This concerns the definition of record, not the paper: the printed S is a time-oriented geodesic plane of AdS_3, i.e. the upper sheet. Example of the same artefact already in the strict library: hypSnConeStructure (HypConeSurface.lean l.810) uses both sheets.",
+  "The strongest form proved: under A.IsUpper (every atlas chart in the upper sheet), every Causality of record of M(S) is Causal.staticCausality S (GX.HypConeStructure.eq_staticCausality), with no completeness, no T2 beyond the metric, any discrete set of cone points and any angles; causal (isCausal_of_record) and, for [ProperSpace S], globally hyperbolic (globallyHyperbolic_of_record). IsUpper is automatic near every cone point (sector charts land in the upper sheet and G_n preserves each sheet, being time-orientation preserving and fixing n), hence on every connected S with a cone point; that implication is not formalized here."
+ ],
+ "questions": [
+  "Whether HypConeStructure (the definition of record, N45 § 1) should carry the time orientation, i.e. charts into the upper sheet only (equivalently G_n acting on the upper sheet hypUpper rather than on both sheets of S_n). Reading taken here: the definition is left as it is and IsUpper is an explicit hypothesis of the identification; a ruling either way does not change the proofs (with an upper-only definition IsUpper becomes a field)."
+ ],
+ "instances": [
+  "GX.HypPlaneCone.isUpper_self θ and GX.HypPlaneCone.isConeMetric_self θ: the hypotheses (IsConeMetric, IsUpper, GeodesicSpace, ProperSpace) for M(HypPlaneCone θ), every θ > 0 with Fact (0 < θ); conclusion GX.HypPlaneCone.fuchsK_selfConeStructure_causality θ (HypPlaneCone.selfConeStructure θ).fuchsK_isParticleStructure",
+  "GX.hypPlaneUpperStructure_isUpper and GX.hypPlaneUpperStructure_isConeMetric: no cone point, HypPlaneCone (2 pi) on the upper sheet",
+  "GX.hypPlaneLowerStructure_isConeMetric with GX.hypPlaneLowerStructure_not_isUpper: the hypothesis IsUpper fails, and so does the conclusion"
+ ],
+ "extra_decls": [
+  "GX.hypSnNeg",
+  "GX.hypSnDist_hypSnNeg",
+  "GX.neg_mem_hypSnSet"
+ ],
+ "kb_proposals": [
+  "On the lower sheet of S_n the normal n is past-directed (kTime p n = x0), so a HypConeStructure with lower charts gives a time-reversed M(S); every causal statement about M(S) needs HypConeStructure.IsUpper or a time-oriented definition.",
+  "To prove two Causalities equal, it suffices to give near each point one chart E and one model Causality D such that both are Causal.ChartIso onto D through E: Causal.ChartIso.agree then Causal.Causality.eq_of_agree_on_basis with the basis of opens on which they agree; both sides absolutely minimal through causallyArcConnected.",
+  "chartIso_staticCausality_of_dist (GX/Lorentz/FuchsianChart.lean) makes any chart of static spacetimes that preserves the two relations d <= dt and d < dt pairwise on its source a ChartIso; a local isometry of the base, times the identity of the time, restricted to the isometric set, is one. This makes the static side of an agreement a one-line computation.",
+  "At a cone line, use the explicit chart (id x phi) >> fuchsLineChart >> lineStaticChart: on the static side it is the shifted Fuchsian chart (lineStaticChart_fuchsLineChart), and on the κ side it is IsIso.chartIso composed (E0.chartIso_trans) with PushAngle.chartIso_lineStaticChart, which holds at every admissible radius, not only the existential VertexStaticChartIso."
+ ],
+ "notes": "The file imports only strict GX modules (FuchsianParticle, VertexStaticChart, ParticleStaticCurves); causal_import_gate ok. It passes lake env lean -DwarningAsError=true, elaborates after `import GX` with no clash, and the scaffold root GXScaffold.lean elaborates with it. No set_option. The target's title names lean-gx/GX/Lorentz/FuchsianCausality.lean; the file is in the scaffold for graduation. Status partial because of the added hypothesis IsUpper, which the counterexample shows to be needed for the definition of record."
+}
