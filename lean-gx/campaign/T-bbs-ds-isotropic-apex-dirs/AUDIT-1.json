@@ -1,0 +1,30 @@
+{
+ "target": "T-bbs-ds-isotropic-apex-dirs",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "BBS:l2027:isotropic-apex-dirs (pseudo-label; research, no ledger row)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked, and no ledger label exists, so there is no mark to check. Roadmap block item (1): isoLinkDirs defined as in the block; two points (ncard_isoLinkDirs), disjoint from the other label (disjoint_isoLinkDirs), fixed by every A in Gamma_p (smul_eq_of_mem_isoLinkDirs), all under p in dS^2 and eps^2 = 1, the block's hypotheses. In addition, isoLinkDirs_union_eq_fixedPoints proves the four directions are exactly the fixed points of Gamma_p (l.840). The block's HS^2 iff ('for 0 < t < pi/2 and tpMk p w != 0, arcPt p w t in isoLeaf eps p iff dirOf p w in isoLinkDirs eps p') was checked against the definitions: arcVec p w t = cos t p + sin t w (HSSuspension l.460) depends on the lift w, while dirOf depends only on w mod R p. The counterexample exists_lift_arcPt_not_mem_isoLeaf is genuine. w = n - (cot t + 1) p with n = isoDir eps p has tpMk w = tpMk n != 0 and an isotropic direction, and arcVec = sin t (n - p). Its ray is not of the form [p + s n] because minkB p (n - p) = -minkQ p < 0 while minkB p (p + s n) = minkQ p > 0, which is what the kernel-checked proof uses. Hypotheses: p in dS^2, eps^2 = 1, 0 < t < pi/2, all satisfiable (isoBasePt). The correction is fair. It concerns a planner/note claim (N49 section 2, roadmap block), not a printed statement. The N49 derivation itself only treats the orthogonal lifts w = +-isoDir, and the closer proves (a) the iff for the lift w perpendicular to p on (0, pi/2), (b) the forward implication for every lift on (0, pi), (c) the iff for every lift eventually as t -> 0+. This is the strongest true family, and the REPORT calls it 'imprecise', not 'false'. Item (2): isoL is the block's definition (chartAt x x in isoLinkDirs eps C.pt, the iPlusL template). It is chart-independent across the maximal atlas (mem_isoL_iff_of_mem_maximalAtlas, under dS^2 and eps^2 = 1 through Gamma_p-invariance) and pulled back by developing maps (IsDevAlong.preimage_isoLinkDirs: d^-1 isoLinkDirs = E^-1 isoL, the block's form). chartFiber sigma is chart-independent when sigma is Gamma_p-fixed, which is the hypothesis of every theorem about it. Item (3): ncard_isoL proves (C.isoL eps).ncard = 2k from exactly the block's hypotheses: C.pt in dS^2, eps^2 = 1, IsLiftedDev theta E D (delta^(2k) * g), 1 <= k, exists x, g x = x. The ncard is a genuine count, since it equals k >= 1 on each finite part. The k/k split is ncard_isoL_future and ncard_isoL_past, stated via chart values. That matches the block's 'linkCover C.pt theta (D s) = ...' phrasing through hd.preimage_chartFiber, which the count proof uses (hkey). Degree 2 is existsUnique_isoL_of_degree_two. The named factor_lifts route was not needed (disclosed). The REPORT's 'contribution' finding is accurate."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSIsotropicApex.lean: rc 0, no output. lake build GXScaffold.BBS.HSIsotropicApex: success (8645 jobs). #print axioms on all 36 declarations named in REPORT (decls + extra_decls): each [propext, Classical.choice, Quot.sound]; probe written under the campaign directory and deleted. Name clash: the file elaborated with 'import GX' prepended (warningAsError, rc 0), and lake env lean scaffold/GXScaffold.lean gave rc 0; grep finds isoLinkDirs/chartFiber/tpMk_smul' only in this file. scripts/causal_import_gate.py: ok (DEC-33). Imports GX.BBS.HSIsotropicFoliation, GX.BBS.HSRemarkReadings, GX.BBS.HSDegree only, no Causal.* import (Causal.Minkowski/Causal.Flat names are reached through strict GX). No set_option. No declaration named not_*."
+ },
+ "scope": "git status: the closer's paths are the new scaffold/GXScaffold/BBS/HSIsotropicApex.lean, one added import line in scaffold/GXScaffold.lean (the diff is that single line), and campaign/T-bbs-ds-isotropic-apex-dirs/. The other entries come from other actors: scaffold/GXScaffold/Lorentz/ is T-bbs-hyp-triangle's; roadmap/roadmap.toml holds two ready->active status flips, which the loop makes on dispatch; and the papers/*/certificate/restate* and RESTATED.md edits come from the restate loop (restatements.toml mtimes predate this target).",
+ "restate_wording": "REPORT findings contain none of 'false', 'FALSE', or 'wrong/incorrect as written/printed/stated' (the only match is the JSON boolean \"marked\": false). The arc claim is called 'imprecise' and 'a note claim, not a printed statement'.",
+ "instances": "Genuine. isoLinkDirs_instance applies ncard_isoLinkDirs at isoBasePt with isoBasePt_mem, eps = 1 and eps = -1. exists_isoL_ncard_two and exists_isoL_ncard_four apply ncard_isoL to the lifted developing pairs from exists_spacelike_degree_two_mul (k = 1, both signs; k = 2), so the IsLiftedDev / fixed-point hypotheses of the count are inhabited. exists_isoL_ncard_regular does the same with exists_kfold_cover_regular, g = 1. Every hypothesis of the count theorem is therefore shown satisfiable.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BBS/HSIsotropicApex.lean:33-35",
+   "what": "The module docstring says chartFiber and isoL are 'both chart-independent'. For chartFiber C sigma this holds only for a Gamma_p-fixed sigma (mem_chartFiber_iff_of_mem_maximalAtlas carries hσ). For a general sigma the definition depends on the chosen chartAt.",
+   "fix": "Write 'chartFiber C σ is chart-independent for a Γ_p-fixed σ, and isoL at p ∈ dS² is chart-independent', or add the qualifier in the chartFiber def docstring."
+  }
+ ]
+}
