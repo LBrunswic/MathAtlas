@@ -1,0 +1,82 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-photon-singular-local",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSPhotonSingular.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "(none) BBS § 5 opening, l.1866-1873 (research, N56 § 2)",
+      "tex_lines": [
+        1866,
+        1873
+      ],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "GX.IsSingularHSSurface.photon_sing_local",
+        "GX.IsSingularHSSurface.photon_sing_local_of_isCausal",
+        "GX.SingularHSStructure.IsApexLink.photon_sing_local",
+        "GX.SingularHSStructure.IsApexLink.photon_types",
+        "GX.SingularHSStructure.IsApexLink.photon_interval_of_lightlike_two",
+        "GX.SingularHSStructure.IsApexLink.photon_interval_of_trivialHolonomy_two",
+        "GX.SingularHSStructure.photon_transfer_iff",
+        "GX.SingularHSStructure.photon_transfer_image",
+        "GX.SingularHSStructure.photon_interval_transfer",
+        "GX.SingularHSStructure.IsApexLink.mem_photonPart_iff_minkQ",
+        "GX.GammaLinkCircle.DevData.ncard_zeros_of_trivialHolonomy",
+        "GX.GammaLinkCircle.DevData.photon_interval_of_trivialHolonomy_two"
+      ],
+      "hypotheses": [
+        {
+          "paper": "Sigma a closed connected positive causal HS-surface (l.1861)",
+          "here": "weakened",
+          "note": "IsSingularHSSurface only; no compactness, connectedness, positivity. IsApexLink.photon_sing_local needs only one link at p-bar in a SingularHSStructure."
+        },
+        {
+          "paper": "causal (bbsdef:Hcausal, l.1116)",
+          "here": "weakened",
+          "note": "only the first clause at x, not A.HasHighDegreeAt x; the CCC clause is not used"
+        },
+        {
+          "paper": "x a singular photon",
+          "here": "carried",
+          "note": "x in A.sing and A.photonPart"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "N56 § 2 is confirmed as stated: at a singular photon with no singularity of degree >= 4, the link type is one of .cuspidal b, .extremeBTZ b, .lightlike b c 2, .trivialHolonomy 2 (IsApexLink.photon_types). The first two give an isolated photon, the last two an open neighbourhood whose photon part is an embedded R through x. N56 § 9's refutation condition (a .trivialHolonomy k circle at a light-like point with k odd or k <= 0) does not occur: HasType.trivialHolonomy_two_le (strict, HSFutPast) gives k even and k >= 2.",
+        "The l.1866-1868 parenthesis (a singular photon is a massless particle or an extreme BTZ-like singularity) leaves out two light-like singularities that the local picture also covers: cuspidal singularities (named by the paper itself at l.1872 among the isolated photons) and the trivial holonomy delta^2 at a light-like point, i.e. a point declared singular whose link is the regular link (hasType_regular). The latter is not excluded by IsSingularHSSurface, and it sits on an embedded line of photons, like a massless particle. This is a reading of the definitions, not a refutation of a printed statement."
+      ],
+      "questions": [
+        "Is a point declared singular whose link at p-bar is the regular link l(p) (type .trivialHolonomy 2) a singularity in the paper's sense? IsSingularHSSurface allows it. Reading taken: it is covered and falls in the second alternative, so the statement holds either way."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GX.SingularHSStructure.IsApexLink.mem_photonPart_iff_minkQ",
+    "GX.SingularHSStructure.photon_transfer_iff",
+    "GX.SingularHSStructure.photon_interval_transfer",
+    "GX.GammaLinkCircle.DevData.ncard_zeros_of_trivialHolonomy"
+  ],
+  "instances": [
+    "GX.exists_massless_photon_sing_local b c: the apex p-bar of the suspension of a .lightlike b c 2 circle (from exists_massless_photon_interval) satisfies IsSingularHSSurface, p-bar in sing and in the photon part, no singularity of degree >= 4, and the second alternative.",
+    "GX.exists_cuspExtreme_photon_sing_local b t (t = .cuspidal b or .extremeBTZ b): the same hypotheses at p-bar (from exists_isApexLink_cuspExtreme), first alternative.",
+    "GX.exists_regular_photon_sing_local: a point p of the light-like boundary piece bdPlus (HS.piece_nonempty), the regular link GammaLinkCircle.regular p of type .trivialHolonomy 2 (hasType_regular), and for every developing data the same hypotheses at p-bar, second alternative."
+  ],
+  "kb_proposals": [
+    "A point with a link at p-bar is a photon iff Q(C.pt) = 0: GX.SingularHSStructure.IsApexLink.mem_photonPart_iff_minkQ (both directions; the existing IsApexLink.mem_photonPart_of_null in GX/Lorentz/ThierryExtreme gives only one).",
+    "To transfer any photon-part statement through the chart phi of a link, use GX.SingularHSStructure.photon_transfer_iff (pointwise, for ht (phi y) < pi) or photon_transfer_image; to transfer an embedded interval through p-bar to an embedding of R through x with range U ∩ photonPart, use photon_interval_transfer.",
+    "To shrink an embedded open interval psi : Ioo (-1) 1 -> X to an open neighbourhood U with U ∩ P exactly a reparametrised range, cut {|v| < a} by an open set O with psi ⁻¹' O = {|v| < a} (hpsi.isInducing.isOpen_iff) and parametrise by orderIsoIooNegOneOne shifted so that 0 maps to 0 (the iso is irreducible, so e 0 = 0 is not available).",
+    "The count of zeros of B(p, w) for a trivial holonomy delta^k is ncard_zeros_of_lightlike run with g = 1: GX.GammaLinkCircle.DevData.ncard_zeros_of_trivialHolonomy; HasType.trivialHolonomy_two_le (HSFutPast) gives k even and >= 2."
+  ],
+  "notes": "One file, sorry-free, passes lake env lean -DwarningAsError=true, sets no linter option, imports strict GX.BBS.HSPhotonApexArcs and GX.BBS.HSFutPast only; causal_import_gate ok; lake build GXScaffold.BBS.HSPhotonSingular green; elaborates after import GX and inside the whole scaffold root (lake env lean scaffold/GXScaffold.lean clean). One import line added to scaffold/GXScaffold.lean. Graduates to GX/BBS/HSPhotonSingular.lean as is. The second alternative carries f 0 = x in addition to the dispatch's explicit form (stronger)."
+}
