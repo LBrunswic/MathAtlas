@@ -1,0 +1,35 @@
+{
+  "target": "T-bbs-btz-spiral",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "BBS:l2029:btz-spiral (research, no ledger label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked (correct: the sentence of l.2029-2031 carries no label). Read against the roadmap block. (i) Leaf ray: spiral_btzFuture_Ico / spiral_btzPast_Ico give, for every C of type .btzFuture/.btzPast, every Delta, every band IsGaugeBand (-1)/(1) t0, every eps with eps^2 = 1 and every x with 0 < ht x < t0, a c with ContinuousOn c (Ico 0 1), c 0 = x, IsoFutLeafRel eps (c tau1) (c tau2) for tau1 <= tau2 < 1 (reversed for .btzPast, i.e. a chain of past arcs), Tendsto c (nhdsWithin 1 (Iio 1)) (nhds C.apexNorth), and S with c tau = BiSusp.mk (Delta.E (S tau)) t, 0 < t, and Tendsto S (nhds[<] 1) atTop or atBot. The R-parametrised forms spiral_btzFuture/Past add continuity of c and S on all of R, local single IsoFutArc's, the gauge strictly decreasing to 1, height to 0. Band existence is the strict exists_isGaugeBand_btzFuture/Past, so taking the band as a hypothesis is the 'neighbourhood' of the sentence, not an added assumption; IsGaugeBand is the strict HSBTZGauge structure, unchanged. (ii) Convergence to p-bar is genuine in BiSusp's topology: tendsto_apexNorth_of_ht transports through the Homeomorph BiSusp.homeomorphSph2 phi (BiSusp L =~ Sph2), computing dist^2 to the pole as 2 - 2 cos t and pulling back by H.symm; apexNorth is BiSusp.mk _ 0. (iii) 'Runs to an end of R' is genuine: Tendsto S atTop atTop or Tendsto S atTop atBot (not merely unbounded), obtained from |S| -> infinity plus continuity (tendsto_atTop_or_atBot_of_abs, IVT); S is a genuine lift of the L-coordinate since c r = mk (Delta.E (S r)) t with 0 < t < pi and Delta.E the periodic covering. (iv) The two new hypotheses hdir, hsurj of the kappa-core exists_leafRay are discharged from C.HasType by dirs_btzFuture / dirs_btzPast (through iPlusL_iMinusL, Delta.dev.preimage_iMinus/iPlus and mem_range_d_of_hasType via HasType.pairType); the public spiral theorems carry only hC, hb, heps, hx0, hx1. (v) The finding that the developed image does not converge to p is sound: the chart reading is isoCurve eps sigma0 (-kappa * spiralParam V r) -> isoCurve eps sigma0 (-kappa V), and isoCurve_ne_of_cone proves isoCurve eps sigma u != p for every u when kappa(sigma-hat - p-hat) is future time-like (sigma-hat - p-hat would be a multiple of a null vector, contradicting Q < 0); it is a remark on the route, not a refutation of the paper, and no restate trigger word is used. Disclosed and acceptable: existence of a spiralling leaf from each x rather than 'every leaf' (the block asks for 'a continuous leaf ray c from x'; uniqueness is SCOPE (b)); the index +1 and the global foliations F1, F2 not asked; the sense of turning left open."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSBTZSpiral.lean: exit 0, no output. taskset -c 0-11 lake build GXScaffold.BBS.HSBTZSpiral: Build completed successfully (8671 jobs), after a one-shot pgrep showed no other lake build. The two 'sorry' tokens in the file are in the docstring ('0 `sorry`'). No set_option. Imports: GX.BBS.HSBTZGauge, GX.BBS.HSIsotropicApexLeaf, GX.BBS.LinkDeterminesDescent only; scripts/causal_import_gate.py: ok (DEC-33). #print axioms (probe under the campaign directory, deleted) on spiral_btzFuture(_Ico), spiral_btzPast(_Ico), exists_leafRay, btzSpiral_instance_btzFuture/Past, dirs_btzFuture/Past, isoCurve_ne_of_cone, tendsto_apexNorth_of_ht: [propext, Classical.choice, Quot.sound]. The probe imported GX and the module together without clash; lake env lean scaffold/GXScaffold.lean (whole scaffold root): exit 0, no output. No declared name of the file is declared in GX/, scaffold/ (other files) or the concurrent HSIsotropicApexChart.lean. No declaration is named not_..."
+  },
+  "scope": "git status --short lean-gx: M scaffold/GXScaffold.lean (one added line, import GXScaffold.BBS.HSBTZSpiral), ?? campaign/T-bbs-btz-spiral/, ?? scaffold/GXScaffold/BBS/HSBTZSpiral.lean, and the concurrent closer's HSIsotropicApexChart.lean (ignored as instructed). The other modified files of the hub (papers/*/certificate/restatements.toml, RESTATED.md, roadmap/roadmap.toml) belong to other loops (restate, the dispatching loop), not to this closer.",
+  "instances": "btzSpiral_instance_btzFuture / _btzPast are genuine: at p0 = isoBasePt they produce L, C with C.pt = isoBasePt and C.HasType .btzFuture/.btzPast (strict exists_hasType_btzFuture/Past), and for every Delta : C.DevData and both eps the HS-sphere facts, a band t0 (exists_isGaugeBand_*), a point x of it (IsGaugeBand.exists_mem), and the spiralling leaf. C.DevData is nonempty by the library's C.nonempty_devData, so the universal over Delta is not vacuous (the instance does not restate that nonemptiness).",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSBTZSpiral.lean:1168-1201",
+      "what": "The [0,1) forms (the roadmap's form) state the chain of arcs only as the endpoint relation IsoFutLeafRel eps (c tau1) (c tau2), whose witnessing arcs (IsoFutArc's existential curve) are not tied to c itself; they drop the local clause of the R-forms (near every parameter a single IsoFutArc between any two points of c). This is the library's convention for 'chain of future arcs' and the R-forms carry the stronger local statement, so it is not a narrowing of the block, but the 'every compact piece a chain' reading rests on that convention.",
+      "fix": "Optional: carry the local IsoFutArc clause through ray_Ico into the _Ico forms (unitToRay is a local homeomorphism of [0,1) onto [0, infinity)), or say in the docstring that the R-forms are the stronger statement."
+    },
+    {
+      "severity": "minor",
+      "where": "scaffold/GXScaffold/BBS/HSBTZSpiral.lean:1068-1112",
+      "what": "The instances quantify over every Delta : C.DevData without exhibiting one; their non-vacuity relies on GammaLinkCircle.nonempty_devData outside the statement.",
+      "fix": "Optional: add Nonempty C.DevData (from C.nonempty_devData) to the instance conclusion."
+    }
+  ]
+}
