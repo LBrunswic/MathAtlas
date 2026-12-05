@@ -800,3 +800,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0795](entries/0795-mathlib-at-this-pin-has-no-topological-r.md) | pattern | Mathlib at this pin has no topological retract |
 | [0796](entries/0796-the-static-cylinder-s0-d-s0-d-x-b-x-d-is.md) | pattern | The static cylinder (s0-d, s0+d) x B(x,d) is the max-metric ball of R x X (GX.staticCyl_eq |
 | [0797](entries/0797-every-clause-about-the-causality-of-reco.md) | pattern | Every clause about the Causality of record of M(S) reduces to Causal.staticCausality S by  |
+| [0798](entries/0798-g-n-is-transitive-on-the-upper-sheet-of.md) | pattern | G_n is transitive on the upper sheet of S_n |
+| [0799](entries/0799-for-a-local-statement-at-any-point-of-a.md) | pattern | For a local statement at any point of a hyperbolic cone surface of record with IsConeMetri |
+| [0800](entries/0800-a-local-isometry-that-is-an-open-partial.md) | pattern | A local isometry that is an open partial homeomorphism carries small balls onto balls of t |
+| [0801](entries/0801-the-definition-of-record-of-a-cylindrica.md) | pattern | The definition of record of a cylindrical neighbourhood is GX.SingularChartStructure.IsCyl |
+| [0802](entries/0802-a-weak-deformation-retract-hatcher-ch-0.md) | pattern | A weak deformation retract (Hatcher Ch. 0) is GX.IsWeakDeformationRetract; the open slab ( |
+| [0803](entries/0803-is-gx-realprodcomplexhomeor3-continuousl.md) | pattern | ℝ × ℂ ≃ₜ ℝ³ is GX.realProdComplexHomeoR3 (ContinuousLinearEquiv.ofFinrankEq with Complex.f |
+| [0804](entries/0804-do-not-project-an-existential-with-2-2-i.md) | pattern | Do not project an existential with .2.2 in a term proof of a Prop conjunction |

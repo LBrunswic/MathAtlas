@@ -1,0 +1,133 @@
+{
+  "target": "T-bbs-s7-cylindrical",
+  "package": "lean-gx",
+  "files": [
+    "scaffold/GXScaffold/Lorentz/Cylindrical.lean",
+    "scaffold/GXScaffold.lean (one import line: GXScaffold.Lorentz.Cylindrical)"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsdef:singular_spacetime_homeomorphic_neighborhood",
+      "tex_lines": [
+        3019,
+        3029
+      ],
+      "status": "closed",
+      "marked": true,
+      "decls": [
+        "GX.SingularChartStructure.IsCylindrical",
+        "GX.SingularChartStructure.IsCylindrical.caps_spacelike_disc",
+        "GX.SingularChartStructure.IsCylindrical.mem_nhds",
+        "GX.HypConeStructure.isCylindrical_staticCyl",
+        "GX.HypPlaneCone.isCylindrical_self"
+      ],
+      "hypotheses": [
+        {
+          "paper": "M a singular spacetime homeomorphic to S × ℝ",
+          "here": "weakened",
+          "note": "the definition is stated for any singular κ-structure A on M, any Causality C and a base type T; no homeomorphism M ≃ₜ T × ℝ is required. In M(S) = ℝ × S, C any Causality of record."
+        },
+        {
+          "paper": "a neighborhood U of p",
+          "here": "reading",
+          "note": "U open with p ∈ U; ∂U read as frontier U"
+        },
+        {
+          "paper": "U topologically a ball",
+          "here": "reading",
+          "note": "U ≃ₜ EuclideanSpace ℝ (Fin 3), the reading of GX.suspHomeoR3"
+        },
+        {
+          "paper": "∂±C a spacelike disk",
+          "here": "reading",
+          "note": "∂±C ≃ₜ ℂ, contained in a space-like surface of record (derived from I±(p) ∩ S± = ∂±C: caps_spacelike_disc)"
+        },
+        {
+          "paper": "two disjoint closed spacelike slices S± homeomorphic to S, S₋ ⊂ I⁻(S₊), I±(p) ∩ S± = ∂±C",
+          "here": "carried",
+          "note": "space-like surfaces of record (IsSpacelikeSurface, closed by definition), ≃ₜ T, C.Iminus ⊤ S₊"
+        }
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": [
+        "« spacelike slice » is read as a space-like surface of record (IsSpacelikeSurface), not as a Cauchy surface of record: the more inclusive reading (DEC-213). In M(S) the slices used are the levels, which are also Cauchy surfaces of record when S is complete (GX.HypConeStructure.cylinder_slices_of_record), so the stronger reading holds for the cylinders of record too.",
+        "« neighborhood » is read as an open neighbourhood, so that ∂U = frontier U and « topologically a ball » ≃ₜ ℝ³ concern the same set."
+      ]
+    },
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "tex_lines": [
+        3031,
+        3040
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.HypConeStructure.nhds_hasBasis_isCylindrical",
+        "GX.HypConeStructure.nhds_hasBasis_isCylindrical_of_mem_sing",
+        "GX.HypConeStructure.corrected_slab",
+        "GX.HypConeStructure.itemize_spacelike_slice_through_of_ball",
+        "GX.HypConeStructure.itemize_spacelike_slice_through_of_mem_sing",
+        "GX.HypConeStructure.itemize_spacelike_slice_through_of_forall_ball",
+        "GX.IsWeakDeformationRetract",
+        "GX.isWeakDeformationRetract_openSlab",
+        "GX.IsStrongDeformationRetract.isWeakDeformationRetract"
+      ],
+      "hypotheses": [
+        {
+          "paper": "a spacelike slice through p exists",
+          "here": "carried",
+          "note": "in M(S) it holds at every p: the level {s = p.1} (fuchsK_isSpacelikeSurface_level), stated as a clause of the conclusion"
+        },
+        {
+          "paper": "(implicit) small balls about p.2 are discs",
+          "here": "added at regular points",
+          "note": "hx : ∃ R₀ > 0, ∀ R, 0 < R → R ≤ R₀ → Nonempty (ball p.2 R ≃ₜ ℂ), the factorisation of this wave; discharged at every point of a cone line by GX.UnorientedHypConeStructure.exists_ball_homeomorph_complex (strict); instance GX.HypPlaneCone.ball_apex_disc θ (R₀ = 1, ballApexHomeoComplex)"
+        },
+        {
+          "paper": "S complete (context of M(S))",
+          "here": "weakened",
+          "note": "not used"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.3038 « There is an open retract $M'$ of $M$ whose boundary is $S_-\\cup S_+$ » is refuted in every Hausdorff spacetime (a retract of a T2 space is closed; GX.not_isRetract_open_frontier_levels, strict, from T-bbs-s7-static-cylinder; not re-proved here). The form of record DEC-291 is proved at every point of M(S) and every δ > 0 (GX.HypConeStructure.corrected_slab): the open slab between S₋ and S₊ is open, ≃ₜ S × ℝ, with frontier S₋ ∪ S₊ containing ∂±C, its closure a strong deformation retract, and the open slab a deformation retract in the weak sense of Hatcher Ch. 0 (GX.isWeakDeformationRetract_openSlab, by the straight-line homotopy to the middle level)."
+      ],
+      "questions": [
+        "« fundamental family » is proved with the static cylinders of record staticCyl p δ, δ ∈ (0, R₀]; nothing is claimed of other cylindrical neighbourhoods (they need not exist beyond these, and the remark does not ask for them).",
+        "The second bullet is read as a statement about the slices S± of a given cylinder of record (S± = {s = p.1 ± δ}); the printed bullet does not say which S±, and these are the ones l.3053–3058 use."
+      ]
+    }
+  ],
+  "status_note": "bbsrem:itemize_spacelike_slice_through is partial only because the first bullet at a regular point rests on the disc hypothesis. Against the current CylindricalRegular.lean of T-bbs-s7-regular-ball (GX.HypConeStructure.forall_exists_ball_homeomorph_complex A hM : ∀ x, ∃ R₀ > 0, …), the every-point form is the one-line assembly A.itemize_spacelike_slice_through_of_forall_ball hM hC (A.forall_exists_ball_homeomorph_complex hM), checked to elaborate in a throwaway file importing both modules (not written into either). After both graduate the remark can be marked under DEC-291.",
+  "instances": [
+    "GX.HypPlaneCone.isCylindrical_self θ: in M(HypPlaneCone θ) at (0, apex), with C = adsParticleCausality, staticCyl (0, apex) 1 is cylindrical and cylindrical neighbourhoods form a fundamental family",
+    "GX.HypPlaneCone.ball_apex_disc θ: the disc hypothesis at the apex with R₀ = 1",
+    "GX.HypPlaneCone.isWeakDeformationRetract_openSlab_self θ: (−1, 1) × HypPlaneCone θ is a weak deformation retract",
+    "hC: A.fuchsK.adsParticleCausality_toPrecausality _ ; hM: GX.HypPlaneCone.isConeMetric_self θ"
+  ],
+  "extra_decls": [
+    "GX.realProdComplexHomeoR3",
+    "GX.staticCylHomeoR3",
+    "GX.levelSetHomeo",
+    "GX.IsWeakDeformationRetract",
+    "GX.IsStrongDeformationRetract.isWeakDeformationRetract",
+    "GX.isWeakDeformationRetract_openSlab"
+  ],
+  "kb_proposals": [
+    "The definition of record of a cylindrical neighbourhood is GX.SingularChartStructure.IsCylindrical A C T p U (any κ, any Causality, a base type T); in M(S) the static cylinders over a disc are cylindrical by GX.HypConeStructure.isCylindrical_staticCyl, and the every-point fundamental family is itemize_spacelike_slice_through_of_forall_ball fed with the disc hypothesis at every point.",
+    "A weak deformation retract (Hatcher Ch. 0) is GX.IsWeakDeformationRetract; the open slab (a, b) × X is one by the straight-line homotopy to the middle level, so l.3053's « open deformation retract » holds in the weak sense.",
+    "ℝ × ℂ ≃ₜ ℝ³ is GX.realProdComplexHomeoR3 (ContinuousLinearEquiv.ofFinrankEq with Complex.finrank_real_complex), and a static cylinder over a disc is ≃ₜ ℝ³ by GX.staticCylHomeoR3.",
+    "Do not project an existential with .2.2 in a term proof of a Prop conjunction: the elaborator accepts it but the kernel rejects it (invalid projection); destructure with obtain."
+  ],
+  "notes": "Sorry-free, standard axioms; passes lake env lean -DwarningAsError=true; lake build GXScaffold.Lorentz.Cylindrical green; lake env lean scaffold/GXScaffold.lean and an import GX + this module check are clean (no name clash, including with the concurrent CylindricalRegular.lean); scripts/causal_import_gate.py ok. Imports only strict GX.Lorentz.StaticCylinder and GX.Lorentz.HypConeBall. No linter option set. The concurrent closer's file is named CylindricalRegular.lean (not HypConeBallRegular*.lean as the dispatch says); it shares the Cylindrical* prefix of this target's file glob, and was not touched."
+}

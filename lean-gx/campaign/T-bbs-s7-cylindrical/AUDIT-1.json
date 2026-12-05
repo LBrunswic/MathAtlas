@@ -1,0 +1,48 @@
+{
+  "target": "T-bbs-s7-cylindrical",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsdef:singular_spacetime_homeomorphic_neighborhood",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "IsCylindrical (Cylindrical.lean:94-102) carries every printed clause: U open with p in U (an open reading of 'neighborhood', so that frontier U is the printed boundary; a neighbourhood homeomorphic to R^3 in a 3-manifold is open anyway by invariance of domain); U homeomorphic to EuclideanSpace R (Fin 3) ('topologically a ball', the open ball, as suspHomeoR3 reads it); the caps frontier U intersected with C.Iplus/Iminus top {p} are each homeomorphic to C ('disk'); Sm, Sp are disjoint IsSpacelikeSurface (closed by definition, GX/BBS/Achronal.lean:290), each homeomorphic to T, with Sm a subset of C.Iminus top Sp, and I+(p) meets Sp in the plus cap, I-(p) meets Sm in the minus cap. 'Spacelike' for the caps follows from those equalities and is proved: caps_spacelike_disc shows each cap is a disc inside a closed space-like surface of record. The ambient 'M homeomorphic to S x R' is dropped from the definition: T is a free base type, constrained only through S+- homeomorphic to T. This is a more inclusive definition and is disclosed. 'Spacelike slice' is read as a space-like surface of record, not as a Cauchy surface (see the minor finding). This is a free definitional choice under DEC-213, and the docstring quotes the printed text beside it and states the relation. The instance HypPlaneCone.isCylindrical_self is genuine and non-vacuous: in M(HypPlaneCone theta), at (0, apex) (a cone point), with C = adsParticleCausality, staticCyl _ 1 satisfies IsCylindrical through the strict ballApexHomeoComplex, selfConeStructure and isConeMetric_self, and the fundamental family holds there. The mark is justified."
+    },
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked and reported partial, which is accurate. First bullet: the slice through p is proved, not assumed (the level {s = p.1}, fuchsK_isSpacelikeSurface_level). The fundamental family is (nhds p).HasBasis (IsCylindrical ...) id, exactly 'fundamental family'. It is proved at every point of a cone line (exists_ball_homeomorph_complex, strict) and at a regular point under the disc hypothesis, the factorisation the dispatch prescribes. I checked that the assembly with CylindricalRegular's forall_exists_ball_homeomorph_complex elaborates in a throwaway probe, since deleted. Second bullet: corrected_slab (Cylindrical.lean:232-257) proves exactly DEC-291's form of record, and more. The open slab between S- = {s = p.1 - delta} and S+ = {s = p.1 + delta} (the slices of the cylinder) is open and homeomorphic to S x R. Its frontier equals S- union S+ and contains both caps. Its closure is the closed slab and is a strong deformation retract. The open slab is a weak deformation retract. S+- are also proved to be space-like surfaces. This holds for every delta > 0 and every p, and completeness of S is not used (more general than corrected_slab_of_record). IsWeakDeformationRetract (l.130-132) is Hatcher's Ch. 0 definition verbatim: a homotopy f_t from f_0 = id with f_1(X) contained in A and f_t(A) contained in A for all t. It is not vacuous. I proved in a probe that it fails for the empty set in R and for {true} in Bool (connectedness), and it holds for the open slab by a straight-line homotopy. The printed 'open retract' is left to the strict refutation not_isRetract_open_frontier_levels, which I checked: it is genuine (a retract of a T2 space is closed; an open set with nonempty frontier is not closed)."
+    }
+  ],
+  "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+  "checks": {
+    "warningAsError": "lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/Cylindrical.lean: exit 0, no output; no set_option in the file",
+    "lake_build": "taskset -c 0-11 lake build GXScaffold.Lorentz.Cylindrical: Build completed successfully (8899 jobs)",
+    "axioms": "#print axioms on all 17 named declarations: [propext, Classical.choice, Quot.sound] for each (probe under the campaign directory, deleted)",
+    "name_clash": "probe importing GX + GXScaffold.Lorentz.Cylindrical + GXScaffold.Lorentz.CylindricalRegular elaborates; lake env lean scaffold/GXScaffold.lean exit 0; grep finds no other definition of the new names in GX/ or scaffold/",
+    "causal_import_gate": "ok (DEC-33)",
+    "scope": "git status: the target touched only scaffold/GXScaffold/Lorentz/Cylindrical.lean, one import line in scaffold/GXScaffold.lean (the other added line, CylindricalRegular, belongs to the concurrent target) and campaign/T-bbs-s7-cylindrical/. The other modified paths (papers/*/certificate/restat*, roadmap.toml) predate this session and belong to other loops"
+  },
+  "readings": {
+    "spacelike_slice": "fair under DEC-213: a space-like surface of record (closed, edgeless, locally acausal, C^1 space-like on M*) is the more inclusive reading. In M(S) with S complete the levels used are also Cauchy surfaces of record (cylinder_slices_of_record). Only the docstring states that, not a Lean term (minor finding 2)",
+    "neighbourhood": "fair: open neighbourhood, so frontier U is the printed boundary. A neighbourhood homeomorphic to R^3 inside a topological 3-manifold is open anyway",
+    "fundamental_family": "fair: HasBasis (IsCylindrical ...) id is the definition of a fundamental family. Realising it by the static cylinders alone suffices",
+    "second_bullet_S_pm": "fair: the printed bullet leaves S+- unbound. Reading them as the slices of a given cylinder of record matches l.3053-3058 and DEC-291's wording. The Lean does not cover the slices of an arbitrary IsCylindrical U, which is disclosed as a question"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "campaign/T-bbs-s7-cylindrical/REPORT.json status_note; Cylindrical.lean:69-75 (SCOPE)",
+      "what": "The status_note says the remark is partial 'only because' the regular-point disc hypothesis is open. The remark is also proved only in M(S) = R x S (the target's scope, N47), not in a general singular spacetime homeomorphic to S x R. Its fundamental family consists of static cylinders, and its second bullet concerns the S+- of a static cylinder. The checklist discloses the M(S) restriction, but neither SCOPE nor the status_note does.",
+      "fix": "Add one SCOPE line: the remark is proved in M(S) (the target's scope), for the static cylinders and their slices. Drop the word 'only' from the status_note, or qualify it."
+    },
+    {
+      "severity": "minor",
+      "where": "Cylindrical.lean:63 (checklist row « closed spacelike slices »)",
+      "what": "The relation to the stronger Cauchy-slice reading of 'spacelike slice' is stated only in prose. Under that reading the fundamental family for complete S needs cylinder_slices_of_record composed with nhds_hasBasis_isCylindrical, and that composition is not built. This is not a faithfulness failure, because the reading is a free definitional choice and is disclosed as a question.",
+      "fix": "Optional: a corollary that, for [CompleteSpace S], gives the cylinders of record with Cauchy slices of record, so that the relation is a Lean term."
+    }
+  ]
+}
