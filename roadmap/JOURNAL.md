@@ -2276,3 +2276,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it; gate read before statuses and push
 - commits: 87f1269e 4175063c ab95f1df
 - next: T-bbs-s7-hyp-cone (§ 7's route, N44 § 3)
+
+## 2026-12-05 17:30 · wave of 1 · T-bbs-s7-hyp-cone
+- T-bbs-s7-hyp-cone: the hyperbolic cone of angle α (HypPlaneCone), a proper geodesic metric space, its static spacetime globally hyperbolic, isometric to ℍ at 2π; audit clean
+- lean-gx: 249 strict files
+- gates: lean-gx ✓, roadmap ✓, atlas ✓; hub FAIL lines: only the known papers/bbs restate (/restate's) and test_no_model_in_gates which reruns it
+- commits: 416f97fa 84eadf7a
+- next: T-bbs-s7-fuchsian-chart (its dependency now done)
