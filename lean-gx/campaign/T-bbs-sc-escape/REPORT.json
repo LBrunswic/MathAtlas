@@ -1,0 +1,68 @@
+{
+ "target": "T-bbs-sc-escape",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/StrongCausalEscape.lean",
+  "scaffold/GXScaffold.lean (one import line added)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "decls": [
+  "GX.exists_first_mem_frontier",
+  "GX.stronglyCausalAt_of_forall_diamond_subset_opens",
+  "GX.stronglyCausalAt_of_forall_diamond_subset",
+  "GX.exists_escape_of_not_stronglyCausalAt",
+  "GX.exists_escape_of_not_stronglyCausalAt_of_t2",
+  "GX.staticCausality_escape_instance",
+  "GX.staticCausality_escape_instance_fin1"
+ ],
+ "status": "closed",
+ "marked": false,
+ "hypotheses": [
+  {
+   "target": "(a) C causally arc-connected, C.StronglyCausalOn W, N subset W, y in W, V0 in nhds y, C.diamond top a b subset N for a b in V0",
+   "here": "weakened",
+   "note": "stronglyCausalAt_of_forall_diamond_subset carries the roadmap's form verbatim; the _opens form needs the diamonds only inside W; causal closedness of W is not used in (a)"
+  },
+  {
+   "target": "(b) M first countable, W good (unfolded IsCausallyClosedOn W and StronglyCausalOn W), N subset W compact, y in interior N, strong causality failing at y",
+   "here": "verbatim in the T2Space form; strengthened (IsClosed N added) in the model-free form",
+   "note": "exists_escape_of_not_stronglyCausalAt_of_t2 adds T2Space M, under which compact N is closed; the model-free exists_escape_of_not_stronglyCausalAt asks IsClosed N instead of T2. The first exit point lies in closure N, and the arc up to it must lie in W for a n <=_W e n"
+  },
+  {
+   "target": "(b) conclusion: a, b -> y; e -> e0, f -> f0 in frontier N; the five relations; y <= e0, f0 <= y",
+   "here": "generalised",
+   "note": "also y <=_W e0, f0 <=_W y, e0 != y, f0 != y"
+  },
+  {
+   "target": "StronglyCausalOn W",
+   "here": "verbatim, unfolded",
+   "note": "Causal/DiamondConfinement.lean is strict at the pin but not built in lean-gx's .lake (no olean); its body is stated verbatim, identical to GX.E0AbsMax.StronglyCausalOn; Iff.rfl to both"
+  }
+ ],
+ "route": "(a): StronglyCausalOn W at y inside U cap V0 gives V' causally convex in W; for p q in V' and u in J_M(p,q), the curves p -> u and u -> q have every point in J_M(p,q) subset W, so they restrict to curves of W (CurveOn.restrict), u in J_W(p,q) subset V'. (b): contrapositive of (a) with V0 = B n cap int N along an antitone basis B gives a n, b n in B n cap int N and c n in J_M(a n, b n) outside N; exists_first_mem_frontier (inf of the closed set of parameters outside int N, closure_Ico and ContinuousWithinAt.mem_closure_image) gives the first exit e n on a curve a n -> c n and, on the reversed curve c n -> b n, the last re-entry f n, with the arcs in closure N = N subset W; IsCompact.tendsto_subseq twice; frontier closed; the unfolded IsCausallyClosedOn W at (y, e0) and (f0, y). No limit curves.",
+ "findings": [
+  "No finding about the paper (research target, no printed statement). On the note N41 section 2: as written for a general topological M, 'N subset W compact' needs N closed (or M Hausdorff) for the first exit point, which lies in closure N, to lie in W; under T2Space M (the setting of every BBS application) the roadmap's statement is proved verbatim. Whether the T2-free form with N only compact holds is left open.",
+  "On the note N41 section 2a: the causal closedness of W is not used, and N may be W itself (stronglyCausalAt_of_forall_diamond_subset_opens)."
+ ],
+ "questions": [
+  "Strong causality at y is read as the body of Causal.Causality.StronglyCausal at the point y (neighbourhoods not necessarily open, DEC-7); its failure is the negation of that body."
+ ],
+ "instances": [
+  "GX.staticCausality_escape_instance (any proper metric geodesic X) and GX.staticCausality_escape_instance_fin1 (X = EuclideanSpace R (Fin 1)): at every p of R x X, the open vertical diamond W of staticCausality_causallyClosedNear has <=_W closed in W x W and StronglyCausalOn W (from Causal.staticCausality.stronglyCausal), staticCausality is causally arc-connected, N = closedBall p (eps/2) subset W is compact and closed with p in interior N, a V0 in nhds p has all its diamonds in N, and (a)'s conclusion (strong causality at p) is derived from stronglyCausalAt_of_forall_diamond_subset. The failure hypothesis of (b) has no witness together with the others (the static model is strongly causal; the loop fan of Causal/GHWithoutTarentin.lean is not locally causally closed at its origin); disclosed in SCOPE (b): the escape is a step of a proof by contradiction."
+ ],
+ "extra_decls": [
+  "GX.exists_first_mem_frontier"
+ ],
+ "kb_proposals": [
+  "Causal/DiamondConfinement.lean (StronglyCausalOn) has no olean in lean-gx's .lake at the pin, so a lean-gx module cannot import it without triggering a build of a lean-causal module; state StronglyCausalOn unfolded (identical to GX.E0AbsMax.StronglyCausalOn).",
+  "GX.exists_first_mem_frontier gives the first exit of a path from int N through frontier N with the arc before it in closure N; the last re-entry is the same lemma on t -> gamma (1 - t), and CurveOn.restrict then reads the arc as a curve of any open W containing closure N."
+ ],
+ "notes": "Sorry-free, warningAsError clean, no linter option, builds alone (lake build GXScaffold.Lorentz.StrongCausalEscape built only this module). Imports only the strict GX.Lorentz.ParticleGHLocal; causal_import_gate ok. Name-clash check: the file elaborates after `import GX` and the whole scaffold root elaborates. Ready to graduate to GX/Lorentz/StrongCausalEscape.lean as is."
+}
