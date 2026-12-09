@@ -16,3 +16,4 @@ import EGF.SphereDense
 import EGF.DefEGF
 import EGF.FamiliesOfRecord
 import EGF.CorrectionWitnesses
+import EGF.SpectralGapSO3

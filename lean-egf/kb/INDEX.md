@@ -40,3 +40,9 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0031](entries/0031-def-egf-of-record.md) | convention | def:egf of record is EGF.IsEGFErgodic; invariance under quasi-measure-preserving generators |
 | [0032](entries/0032-cheap-witnesses-circle-atoms.md) | pattern | Cheap witnesses on the circle and on atoms |
 | [0033](entries/0033-pin-pitfalls-tori-sphere-def.md) | pitfall | Pitfalls at this pin from the tori, sphere-density and def:egf targets (symmDiff precedence) |
+| [0034](entries/0034-double-cover-su2-so3.md) | pattern | The double cover SU(2) → SO(3) by explicit quadratic formulas; its kernel and surjectivity |
+| [0035](entries/0035-density-lift-central-cover.md) | pattern | Density lifts through a finite central cover by connectedness (no −1 among the generators) |
+| [0036](entries/0036-spectral-gap-transfer.md) | pattern | Transferring a one-sided spectral gap from SU(2) to S² through the Haar pushforward |
+| [0037](entries/0037-algebraic-real-to-complex.md) | pitfall | Algebraic numbers: real IsAlgebraic ℤ to complex IsAlgebraic ℚ; a `convert` instance trap |
+| [0038](entries/0038-pin-pitfalls-spectral-gap-so3.md) | pitfall | Pitfalls at this pin from the SO(3) spectral-gap target (integral_finsetSum, Haar maps) |
+| [0039](entries/0039-scaffold-name-clash-sweep.md) | pitfall | Scaffold modules can clash with the strict library at graduation; sweep their axioms by hand |
