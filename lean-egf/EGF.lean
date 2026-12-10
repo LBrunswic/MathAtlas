@@ -28,3 +28,4 @@ import EGF.SpectralGap.Relations
 import EGF.LossLandscape
 import EGF.SpectralGap.TorusDomination
 import EGF.SpectralGap.Certificates
+import EGF.SpectralGap.CitedBourgainGamburdNorm

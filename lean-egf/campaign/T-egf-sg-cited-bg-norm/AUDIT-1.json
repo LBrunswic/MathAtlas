@@ -1,0 +1,68 @@
+{
+ "target": "T-egf-sg-cited-bg-norm",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Row partial, unmarked (no ** mark in the module docstring), as claimed. Against main.tex:830-833: d = 3 only (S^2, SO(3)); entries IsAlgebraic Z as l.828; Dense (Subgroup.closure (range Phi)) in SO 3; symmetry exactly as printed (forall i exists j, Phi j = (Phi i)^-1); constant weights 1/p; 'spectral gap' read as N2, HasNormGap (markovOp0 R (1/p) (rotSphere o Phi)) on the real L2_0(sphereVolume 3), the paper's transfer operator having the same norm; Theorem 1 of bourgain2012spectral assumed as a named Prop (only its SU(2) instance used). Every restriction is disclosed in the checklist, SCOPE and the REPORT's hypotheses table. The transfer is sound and Lean-checked: ||P0||^2 = ||P0* P0|| (normGap_markovOp0_iff) with P0* P0 the uniform average of Phi_i Phi_j^-1 (differenceMoves (i,j) x = Phi_i(Phi_j^-1 x)), Theorem 1 at SU(2) applied to the p^2 differences through the existing hasBGSpectralGap_sphere_three_of_su2. Differences dense: proved for every symmetric dense family in a connected group (dense_closure_mul_inv_of_symm; SO(3) connected as the continuous image of SU(2)); independently, for so3Witness the differences contain rotZ(2a), rotX(2a) with a = arccos(3/5) and a/pi irrational, and W6 contains so3Witness's generators. Pairs are excluded: a pair's differences {1, AB^-1, BA^-1} generate a cyclic group with abelian closure, never dense in SO(3), consistent with norm_markovOp0_two_rotations_eq_one (strict RefuteSpherePlane). Witnesses (non-vacuity): so3Witness, w6, vGates satisfy all hypotheses of hasNormGap_sphere_three (algebraic, dense, inverse-closed, all proved); su2Witness satisfies those of BourgainGamburdNorm. Docstring contract (kb 0006/0015): title, label at char 367, paper sentences quoted verbatim, checklist with correct carried/weakened/strengthened semantics, SCOPE at 4215 and Provenance at 6426 (inside 8000); SCOPE true."
+  }
+ ],
+ "named_props": [
+  {
+   "decl": "EGF.BourgainGamburdNorm",
+   "tier": "[V]",
+   "faithful": true,
+   "notes": "Condition by condition against references/egf-spectral-gap/text/bourgain2012spectral.txt l.3338-3359 and 3449-3467: d >= 2 (abstract: SU(d), d >= 2); g_1..g_k algebraic elements = IsAlgebraic Q of every complex entry (as BourgainGamburdTheorem1); 'Zariski dense in G' carried as topological density in SU(d), the source's own footnote 1 (true: closed subgroups of a compact Lie group are real algebraic); nu = (2k)^-1 sum (dirac g_j + dirac g_j^-1), symmetric, exactly (10.1); f * nu (x) = integral f(xy) dnu(y), the right convolution of (10.19) and of rho_g f(x) = f(xg), the other convention agreeing for symmetric nu (integral_mul_inv_bgMeasure); f in L2_0 as MemLp f 2 and integral f = 0 under the Haar probability; exists eps > 0 per family; any k (k >= 1 forced by density; the source's 'we may assume k = 2' is a reduction inside the proof, not a restriction). Not stronger than the source. A def : Prop, not an axiom; used only as a hypothesis."
+  },
+  {
+   "decl": "EGF.BourgainGamburdNormSU2",
+   "tier": "[V]",
+   "faithful": true,
+   "notes": "Literally the d = 2 instance; proved equivalent to BourgainGamburdSU2 with no extra hypothesis (SU(2) connected is strict instConnectedSpaceSU2)."
+  },
+  {
+   "decl": "EGF.LPSVGates",
+   "tier": "[S] (docstring), should read [S], [D]",
+   "faithful": true,
+   "notes": "||P0(vGates)|| <= sqrt5/3 on the real L2_0(S^2). Follows from gamburd1999spectra Remark 1.2 as quoted (||z_q(pi_N)|| <= 2 sqrt q, all N >= 1, q = 5, six elements, normalized 2sqrt5/6 = sqrt5/3) once L2_0(S^2) is decomposed into the H_l (spin 2l), a [D] step. vGates are the right rotations: q = 1+2i has cos(phi/2) = 1/sqrt5, so cos phi = 2/5 - 1 = -3/5, sin phi = 4/5 (checked by hand; W6 with cos 3/5 is a different family). Upper bound, not the roadmap's equality: correct. See finding 2 on the flag."
+  },
+  {
+   "decl": "EGF.LPSFloor",
+   "tier": "[S]",
+   "faithful": true,
+   "notes": "parzanchevski2017super l.2074 quotes LPS86 Thm 1.3 as 'for any symmetric set S' of PU(2) of size k, max Spec T_S'|L2_0(PU(2)) >= 2sqrt(k-1)/k'. Lean: injective, inverse-closed g : Fin k -> SO 3, right translations x -> x g_i^-1 (the note's T_{S,a} convention), uniform weights, norm on the real L2_0(soHaar 3). Reading 'max Spec' as the norm is the weaker reading (T self-adjoint). Not stronger than the quote."
+  },
+  {
+   "decl": "EGF.LPSFloorSphere",
+   "tier": "[S] and [D]",
+   "faithful": false,
+   "notes": "Stronger than its quoted source (S^2 instead of PU(2)), as the closer states; the roadmap asked for exactly this form. Disclosed and flagged. True as mathematics (Peter-Weyl gives ||T|L2_0(SO(3))|| = ||T|L2_0(S^2)||; the trace/Kesten argument on the H_l also gives it directly), so it is not a vacuous hypothesis. Used only by norm_vGates_of_lps. See finding 1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Rerun on node1: `PATH=$HOME/.elan/bin:$PATH flock /tmp/lean-egf-build.lock lake build EGFScaffold.SpectralGap.CitedBourgainGamburdNorm` reports Build completed successfully (3211 jobs), nothing rebuilt (olean 11:21:00 is newer than the final source edit at 11:20:43; the REPORT was written at 11:20:28, but its 61-name list matches the final file exactly). `lake env lean -DwarningAsError=true` on the file: exit 0, no output. The one textual `sorry` is the docstring heading 'What is proved (no `sorry`)'; tools/ledger.py strips comments and counts 0. A /tmp probe importing EGF and the module ran `#print axioms` on all 61 declarations: all 61 give exactly [propext, Classical.choice, Quot.sound]. No `axiom`, `set_option`, `native_decide`, `implemented_by` or `unsafe` in the file. The probe directory is deleted. Name clash: none of the 61 names is declared in lean-egf/EGF/** (including EGF/SpectralGap/Certificates.lean, which graduated at 11:27 during this audit) or in scaffold BurgerTorus.lean. `import EGF` + `import EGF.SpectralGap.Certificates` + this module elaborate together. No strict instance of IsMulRightInvariant/IsInvInvariant for suHaar or ConnectedSpace (SO 3) exists (SphereFamilies' SU instances are TopologicalGroup, CompactSpace, MeasurableSpace, BorelSpace, IsHaarMeasure, IsProbabilityMeasure; SpectralGapSO3 has only instConnectedSpaceSU2)."
+ },
+ "converse_hypothesis": "hconn : forall d, 2 <= d -> ConnectedSpace (SU d), in bourgainGamburdNorm_iff_theorem1 only (normBound_of_theorem1 takes the instance at one d). Named in the signature, docstring, SCOPE and REPORT other_hypotheses; true (SU(d) is connected); absent from Mathlib at fabf563a: the only connectedness result for unitary groups is Unitary.instLocPathConnectedSpace (Mathlib/Analysis/CStarAlgebra/Unitary/Connected.lean:329, local path connectedness of unitary A); nothing on Matrix.unitaryGroup or specialUnitaryGroup. The d = 2 equivalence needs no hypothesis.",
+ "scope": "git status: the closer's paths are lean-egf/campaign/T-egf-sg-cited-bg-norm/ and scaffold/EGFScaffold/SpectralGap/CitedBourgainGamburdNorm.lean. The other changed paths predate the closer's window (papers/*/certificate restatements 2026-11-25, roadmap/roadmap.toml 2026-12-05, references/egf-spectral-gap 2026-12-10 01:32-01:56) or belong to other closers (Certificates.lean, BurgerTorus.lean, campaign/T-egf-sg-certificates). lean-egf/EGF/** and scaffold/EGFScaffold.lean are untouched. Clean.",
+ "corrections_bearing": "No overclaim. C-32 (applied, v2 a9c3b9d) quotes Theorem 1 one-sided as its authors state it and rests Theorem 3.6 on ergodicity; C-32's record already allows 'the d = 3 sentence can return as a strengthening entry of its own', and the one-sided d = 3 form was already proved (EGF.spectralGapSphereReformulation_three). The new norm gap therefore changes neither the refutation nor the corrected text. It only upgrades such a future entry to the two-sided reading, which is what the REPORT's conditional 'would let' says. C-30 (applied, with C-79) states a criterion. so3Witness and W6 are instances of it under Theorem 1 (isSummablyL2Mixing_sphere_three, existence only), but no v2 sentence claims summable mixing for a sphere family, so this is an application, not a bearing on the correction. The REPORT writes no corrections entry, which is right.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/CitedBourgainGamburdNorm.lean:1025-1034 (LPSFloorSphere), used at :1050-1059 (norm_vGates_of_lps)",
+   "what": "LPSFloorSphere is stronger than its quoted source. parzanchevski2017super's quote of LPS86 Thm 1.3 is on L2_0(PU(2)); the S^2 form adds the Peter-Weyl identification, a [D] step, as a cited input. The roadmap's common rule says a [D] item is a proof obligation, never a cited input. Mitigations: the deviation is disclosed (flagged [S] and [D] in the docstring, SCOPE and REPORT); the faithful LPSFloor is stated beside it; the roadmap's own spec asked for the S^2 form; the Prop is true mathematics; only norm_vGates_of_lps uses it. The docstring's 'Stronger than LPSFloor (L2_0(S^2) is a smaller invariant subspace of L2_0(SO(3)))' is loose: LPSFloor uses right translations x -> x s^-1, while S^2 functions pulled back to SO(3) carry the left action. The comparison holds only through f -> f o inv, with S symmetric.",
+   "fix": "State in norm_vGates_of_lps's docstring (and wherever the estimator reports sqrt5/3) that the lower half rests on [S] plus an unformalized [D] step. Say 'through f -> f o inv' in the comparison sentence. When Peter-Weyl or the S^2 polynomial-block route exists, derive LPSFloorSphere from LPSFloor and drop it as a named Prop."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/CitedBourgainGamburdNorm.lean:1000-1007 (LPSVGates docstring); REPORT.json named_props LPSVGates 'tier'",
+   "what": "LPSVGates is flagged '[S]' only, though its own docstring says the S^2 form passes through the [D] decomposition L2_0(S^2) = sum of H_l (Peter-Weyl, not formalized). The source states per-block bounds ||z_5(pi_N)|| <= 2 sqrt5, and an operator norm on L2_0(S^2) needs that decomposition. Flagging is therefore inconsistent with LPSFloorSphere's '[S] and [D]'. The statement itself is faithful and true: it is an upper bound, weaker in content than the all-N source.",
+   "fix": "Flag it '[S], [D]' in the docstring's first line and in the REPORT tier (the body already explains why)."
+  }
+ ]
+}

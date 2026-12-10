@@ -62,3 +62,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0053](entries/0053-loss-landscape-rays.md) | pattern | The KL-weakFM loss along rays from the zero flow; derivatives for eq15, squared, alg1; the mass symmetry |
 | [0054](entries/0054-torus-domination.md) | pattern | Translations never increase ‖P₀ⁿ‖; one-sided gap at b = 0 ⇒ norm gap for every b (symmetric families) |
 | [0055](entries/0055-certificates-sides.md) | pattern | Certificates and the side each bounds; the decidable LDLᵀ checkers; ‖P₀‖ ≥ 7/8 for the minimal four moves |
+| [0056](entries/0056-norm-gap-from-one-sided.md) | pattern | Norm gap on S² from one-sided BG at SU(2) via the difference family; cited Props, [S]/[D] tiers |
