@@ -1,0 +1,210 @@
+{
+ "target": "T-egf-sg-refute-torus",
+ "package": "T-egf-sg-refute-torus",
+ "files": [
+  "scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean"
+ ],
+ "builds": true,
+ "build_checks": [
+  "PATH=$HOME/.elan/bin:$PATH taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean : no output, exit 0",
+  "flock /tmp/lean-egf-build.lock lake build EGFScaffold.SpectralGap.RefuteTorus : built this module only (5.1 s)",
+  "axiom sweep by hand (/tmp/rt/Sweep.lean: import EGF + import EGFScaffold.SpectralGap.RefuteTorus, #print axioms of all 57 public declarations): each depends on exactly [propext, Classical.choice, Quot.sound]; the import of EGF (which now includes EGF.SpectralGap.Bridges and EGF.SpectralGap.RefuteSpherePlane) together with the module compiles, so no name clashes"
+ ],
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "tex_lines": [
+    810,
+    818
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.TorusFamilyNoGap",
+    "EGF.NoGapInAnyNotion",
+    "EGF.torusFamilyNoGap_of_not_hasKazhdanPair",
+    "EGF.spectralRadius_markovOp₀_eq_one_of_torusFamilyNoGap",
+    "EGF.not_hasSpectralGap_of_torusFamilyNoGap",
+    "EGF.not_hasKazhdanPair_of_fixed_frequency",
+    "EGF.torusFamilyNoGap_of_fixed_frequency",
+    "EGF.not_hasKazhdanPair_of_infinite_orbit",
+    "EGF.torusFamilyNoGap_of_infinite_orbit",
+    "EGF.torusFamilyNoGap_of_noPeriodicVector",
+    "EGF.exists_fixed_markovOp₀_of_invariant_character",
+    "EGF.norm_markovOp₀_eq_one_of_two_moves",
+    "EGF.torusFamilyNoGap_translations",
+    "EGF.shearPM",
+    "EGF.torusFamilyNoGap_shearPM",
+    "EGF.exists_fixed_markovOp₀_shearPM_zero",
+    "EGF.catPM",
+    "EGF.torusFamilyNoGap_catPM",
+    "EGF.isGroupErgodic_catPM",
+    "EGF.quarterShifts",
+    "EGF.quarter4_noGap",
+    "EGF.norm_markovOp₀_twoMoves_eq_one",
+    "EGF.not_hasNormGap_twoMoves",
+    "EGF.NormGapReadingL818",
+    "EGF.not_normGapReadingL818"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(ii) l.815: a non-trivial H-invariant factor torus on which the projection of H is amenable",
+     "here": "strengthened",
+     "note": "the factor tori the moves exhibit: a frequency k != 0 fixed by every (A_i)^T (the factor x -> <k,x>, trivial projection), or linear parts in {B, B^-1} with an infinite B^T-orbit (projection cyclic). (ii) itself is not formalized for these families (lean-egf proves amenability only for finite groups; <T>, <C> are infinite cyclic). Instances of the direction (ii) => (i) only; Theorem 5 itself stays the named Prop EGF.BekkaGuivarchTheorem5 (EGF/TorusFamilies.lean)"
+    },
+    {
+     "paper": "(i) l.814: the action has no spectral gap",
+     "here": "carried",
+     "note": "group form: ¬ EGF.HasSpectralGap volume (torusAffineGroup A b hA) for every family without gap (EGF.not_hasSpectralGap_of_torusFamilyNoGap, through Bridges' EGF.hasSpectralGap_torusAffineGroup_iff, p >= 1); and operator form: no Kazhdan pair (N5) for the generators' Koopman operators on the real and complex L^2_0; for every constant weights alpha_i >= 0 summing to 1, no N1, N2, N3 and Gelfand radius 1 for P_0, over R and C (spectral radius 1 over C); the raw EGF.HasBGSpectralGap of EGF.torusUniformKernel fails"
+    },
+    {
+     "paper": "l.818: alpha^i = 1/p",
+     "here": "weakened",
+     "note": "any constant weights alpha_i >= 0 with sum 1; state-dependent alpha^i(s) not covered"
+    },
+    {
+     "paper": "roadmap (1): weights alpha_0, alpha_1 > 0",
+     "here": "weakened",
+     "note": "alpha_i >= 0 suffices (P f = (sum alpha) U_0 f on the witness)"
+    },
+    {
+     "paper": "roadmap (1): any dimension",
+     "here": "strengthened",
+     "note": "added 0 < d, named hd: on T^0 the space L^2_0 is {0} and ||P_0|| = 0, so the roadmap's (1) is false at d = 0 (trivially; not formalized)"
+    },
+    {
+     "paper": "roadmap (3): the families {A} and {A, A^-1}",
+     "here": "weakened",
+     "note": "any p >= 1 moves whose linear parts are each B or B^-1, untied translations; the hypothesis is on one k only (its B^T-orbit infinite); NoPeriodicVector B is the corollary EGF.torusFamilyNoGap_of_noPeriodicVector (d >= 1)"
+    },
+    {
+     "paper": "roadmap (2), (3): any family of moves",
+     "here": "strengthened",
+     "note": "added p >= 1, named hp, in EGF.torusFamilyNoGap_of_not_hasKazhdanPair (RefuteTorus.lean:319), EGF.torusFamilyNoGap_of_fixed_frequency (:406), EGF.torusFamilyNoGap_of_infinite_orbit (:591) and EGF.torusFamilyNoGap_of_noPeriodicVector: at p = 0 the uniform kernel is the zero kernel, which has HasBGSpectralGap with c = 0, so the raw conjunct of TorusFamilyNoGap fails (the operator conjuncts need sum alpha = 1 anyway). Necessary (checked by AUDIT-1)"
+    },
+    {
+     "paper": "translations",
+     "here": "carried",
+     "note": "every b : Fin p -> T^d, untied; the ablation's trained translations are covered"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "main.tex:818 ('any pi induced by equation (forward_policy) has spectral gap if alpha^i = 1/p' once the group violates (ii)), read with 'spectral gap' as a norm bound ||P_0|| < 1 on L^2_0, is false for the two moves {S, T} of C-56 (EGF.twoMoves), whose group SL_2(Z) violates (ii): ||P_0|| = 1 on L^2_0(T^2) for every translations and every weights alpha_i >= 0 summing to 1, over R and C (EGF.norm_markovOp₀_twoMoves_eq_one, EGF.not_hasNormGap_twoMoves). Mechanism, proved in general (EGF.norm_markovOp₀_eq_one_of_two_moves): Psi = Phi_1 o Phi_0^-1 = (x -> Mx + c), M = A_1 A_0^-1, has Psi^n = id when M^n = 1 and det(M - 1) != 0 (here M = T S^-1 of order 3, det(M - 1) = 3), so any Psi-invariant f in L^2_0 has f o Phi_1 = f o Phi_0 and ||P_0 f|| = ||f||. The printed-reading Prop EGF.NormGapReadingL818 is refuted in Lean conditionally on <S,T> violating (ii) (EGF.not_normGapReadingL818; non-amenability of SL_2(Z) is not formalized in lean-egf). What ST2 refutes is the norm bound only: the passage of l.818 to the kernel needs more than (ii) for a norm bound ||P_0|| < 1. The two-sided bound that C-28 (a), C-30 and C-79 mean, the spectral radius (Gelfand radius) < 1, is not refuted and is expected to hold for ST2 (conze2013ergodicity Cor. 3.12; SYNTHESIS Q1: ||P_0|| = 1, r(P_0) < 1); the one-sided reading is not refuted either (Burger). l.820 asks inverse-stability, which {S, T} lacks; v2 makes no norm-based claim (C-30, C-79). No correction waits.",
+    "main.tex:810-817 (Theorem 5, cited): its direction (ii) => (i) is instanced, with (ii) not formalized for these families (lean-egf proves amenability only for finite groups; <T> and <C> are infinite cyclic): no gap is proved, in operator form, for every translations, on families for which (ii) holds mathematically (amenable linear part): translation-only families, {T^+-1}, {C^+-1} (ergodic all the same: EGF.isGroupErgodic_catPM), Quarter4 and T2-zero. No correction."
+   ],
+   "questions": [
+    "Reading taken for 'no gap': no gap in every notion of EGF.SpectralGap.Operators (N1 one-sided, N2 norm, N3 power contraction, Gelfand radius, N5 Kazhdan pair), over R and over C, for every constant weights alpha_i >= 0 summing to 1, plus the raw EGF.HasBGSpectralGap of the uniform kernel (EGF.TorusFamilyNoGap). The ablation's policies have a softmax head alpha^i(s) depending on the state; nothing here (or in the literature, SYNTHESIS 'not settled' 5) covers state-dependent weights. Reading for T-egf-ablation-generators-gaps: the covariate is the gap of the constant-weight operator, in particular the uniform one.",
+    "Reading taken at main.tex:818: 'has spectral gap' in the norm sense for EGF.NormGapReadingL818 only (a Prop kept beside its conditional refutation). The paper does not fix the notion; in the one-sided and radius senses l.818 is not refuted here.",
+    "Reading taken for the ablation's families: S, T, C are EGF.matS, EGF.matT, EGF.catMat; moves x -> A x + b on UnitAddTorus (Fin 2) (R^2/Z^2); Quarter4's shifts are EGF.quarterShifts = (1/4,1/4), (-1/4,-1/4), (1/2,0), (0,1/2) with linear part 1; T2-zero is EGF.shearPM at b = 0; Tr4, Tr8, Tr16 are EGF.torusFamilyNoGap_translations at d = 2, p = 4, 8, 16 (any b). If families.csv records other matrices or an orientation convention for the moves (x -> b + A x versus x -> A(x + b)), the statements still apply since they hold for every b.",
+    "Added hypothesis 0 < d in (1) and in the generic instances (named hd); the roadmap's (1) omitted it. Is a dimension-0 counterexample wanted in Lean? (Trivial: L^2_0(T^0) = 0.)"
+   ]
+  }
+ ],
+ "families": {
+  "Tr4, Tr8, Tr16 (translations only, any b, also every p >= 1 and every d >= 1)": {
+   "result": "exact: no gap in any notion or form, every b, every constant weights",
+   "decl": "EGF.torusFamilyNoGap_translations",
+   "where": "scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean:905",
+   "mechanism": "every frequency is fixed by the identity: U_i e_{mk} = e_k(b_i)^m e_{mk}, a common m brings every phase near 1 (EGF.exists_pow_near_one)"
+  },
+  "T2 = {T^+-1}, any b": {
+   "result": "exact: no gap in any notion or form",
+   "decl": "EGF.torusFamilyNoGap_shearPM",
+   "where": "scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean:924",
+   "mechanism": "(0, 1) fixed by T^T and (T^-1)^T"
+  },
+  "T2-zero = {T^+-1}, b = 0": {
+   "result": "exact: no gap (EGF.torusFamilyNoGap_shearPM 0), and P_0 fixes a non-zero vector of the real and complex L^2_0 for every weights summing to 1 (e_{(0,1)} invariant)",
+   "decl": "EGF.exists_fixed_markovOp₀_shearPM_zero",
+   "where": "scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean:938"
+  },
+  "Cat2 = {C^+-1}, any b": {
+   "result": "exact: no gap in any notion or form; the group is ergodic",
+   "decl": "EGF.torusFamilyNoGap_catPM, EGF.isGroupErgodic_catPM",
+   "where": "scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean:967, :983",
+   "mechanism": "windows sum_{j<=N} e_{(C^T)^j (m k)} along the infinite orbit of k = (1, 0) (C has no periodic integer vector)"
+  },
+  "Quarter4 (frozen shifts)": {
+   "result": "exact: no gap in any notion or form, and P_0 fixes a non-zero vector over R and C (e_{(4,0)} invariant)",
+   "decl": "EGF.quarter4_noGap",
+   "where": "scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean:998"
+  },
+  "ST2 = {S, T}, any b": {
+   "result": "exact: ||P_0|| = 1 on L^2_0 over R and C for every b and every weights alpha_i >= 0 with sum 1 (no norm gap N2). Not proved here: its one-sided gap (T-egf-sg-burger-torus) and spectral radius < 1 (conze2013ergodicity Cor. 3.12, T-egf-sg-cited-cg)",
+   "decl": "EGF.norm_markovOp₀_twoMoves_eq_one, EGF.not_hasNormGap_twoMoves",
+   "where": "scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean:857, :872"
+  },
+  "general forms": {
+   "fixed frequency": "EGF.torusFamilyNoGap_of_fixed_frequency (scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean:406)",
+   "linear parts in {B, B^-1}, infinite orbit": "EGF.torusFamilyNoGap_of_infinite_orbit (:591), EGF.torusFamilyNoGap_of_noPeriodicVector (:601); any p >= 1 moves",
+   "invariant character": "EGF.exists_fixed_markovOp₀_of_invariant_character (:621)",
+   "two moves, A_1 A_0^-1 periodic": "EGF.norm_markovOp₀_eq_one_of_two_moves (:808)",
+   "spectral radius over C exactly 1 for every no-gap family": "EGF.spectralRadius_markovOp₀_eq_one_of_torusFamilyNoGap (:342)",
+   "item (i) of Theorem 5 in group form for every no-gap family": "EGF.not_hasSpectralGap_of_torusFamilyNoGap (:362): applies to Tr4/8/16, T2, T2-zero, Cat2, Quarter4"
+  },
+  "not covered": "families with finite linear orbits and no common fixed frequency other than via (1) (e.g. {S^+-1} with translations: S has order 4 and fixes no frequency) are not covered by (2)-(4); not an ablation family. Item (5) (a single ergodic map, or an amenable group, never has a gap: schmidt1981amenability, bekka2015spectral) is docstring only, as the roadmap asks: no Rokhlin lemma at the pin."
+ },
+ "extra_decls": [
+  "EGF.NoGapInAnyNotion",
+  "EGF.noGapInAnyNotion_avgOp_of_not_hasKazhdanPair",
+  "EGF.one_le_norm_avgOp_of_apply_eq",
+  "EGF.reLp_sub",
+  "EGF.imLp_sub",
+  "EGF.koopman_reLp",
+  "EGF.koopman_imLp",
+  "EGF.not_hasKazhdanPair_koopman₀_real",
+  "EGF.exists_fixed_real_of_complex",
+  "EGF.torusCharLp",
+  "EGF.coeFn_torusCharLp",
+  "EGF.mFourier_nsmul_apply",
+  "EGF.integral_mFourier_volume",
+  "EGF.inner_torusCharLp",
+  "EGF.norm_torusCharLp",
+  "EGF.torusCharLp_mem_L2Zero",
+  "EGF.koopman_torusCharLp",
+  "EGF.koopman_torusCharLp_eq_self",
+  "EGF.exists_pow_near_one_of_fintype",
+  "EGF.torusWindowLp",
+  "EGF.injective_orbit_transpose",
+  "EGF.sq_norm_torusWindowLp",
+  "EGF.sq_norm_koopman_torusWindowLp_sub_le",
+  "EGF.torusLin_add",
+  "EGF.torusLin_zero",
+  "EGF.iterate_torusAffine",
+  "EGF.sum_range_pow_eq_zero",
+  "EGF.exists_invariant_set_of_iterate_eq_id",
+  "EGF.exists_fixed_L2Zero_of_invariant_set",
+  "EGF.matT_mul_matS_inv",
+  "EGF.isUnit_det_one_fam",
+  "EGF.isUnit_det_shearPM",
+  "EGF.isUnit_det_catPM"
+ ],
+ "kb_proposals": [
+  "No Kazhdan pair is the master obstruction: ¬ HasKazhdanPair of the generators' Koopman operators kills N1, N2, N3 and the Gelfand radius of every average with weights >= 0 summing to 1 (strict: EGF.noGap_avgOp_of_not_hasKazhdanPair; named bundle EGF.NoGapInAnyNotion); prove ¬ HasKazhdanPair over ℂ with characters, then transfer to ℝ (EGF.not_hasKazhdanPair_koopman₀_real), to the raw HasBGSpectralGap (EGF.hasBGSpectralGap_torusUniformKernel_iff) and to the group form ¬ HasSpectralGap (EGF.hasSpectralGap_torusAffineGroup_iff, EGF.not_hasSpectralGap_of_torusFamilyNoGap).",
+  "Complex to real in L²: use Bridges' EGF.reLp / EGF.imLp (Complex.reCLM.compLp; linear by map_sub (compLpₗ 2 μ), EGF.reLp_sub) and EGF.norm_sq_eq_reLp_add_imLp; the Koopman operator commutes with them (EGF.koopman_reLp: Lp.ext + ae_eq_comp). Defects add up too, so an almost fixed complex vector with κ/p gives a real one with κ (p = card ι), and a fixed complex vector gives a fixed real one (Re or Im is non-zero).",
+  "Torus characters in L²(volume) without the haarAddCircle local instance: torusCharLp k := ContinuousMap.toLp 2 volume ℂ (mFourier k); ∫ e_k = 0 for k ≠ 0 by translation invariance (integral_add_right_eq_self, IsAddRightInvariant volume is an instance) at a point from (EGF.ae_mFourier_ne_one).exists; then ⟪e_k, e_l⟫ = δ by RCLike.inner_apply, mFourier_neg, mFourier_add (namespace UnitAddTorus); U(e_k) = e_k(b) • e_{Aᵀk} (EGF.koopman_torusCharLp).",
+  "The window for cyclic families: f = ∑_{j≤N} e_{(Bᵀ)ʲk} has ‖f‖² = N + 1 and ⟪Uf, f⟫ = ∑_{j<N} conj(e_{(Bᵀ)ʲk}(s)), so ‖Uf − f‖² ≤ 2 + 2∑|e(s) − 1|; a move with linear part B⁻¹ moves f as much as the inverse map x ↦ Bx − Bb (unitarity), and one simultaneous approximation (EGF.exists_pow_near_one over Fin p × Fin N, EGF.exists_pow_near_one_of_fintype) handles every move at once: no phase bookkeeping. Expand one side of an inner product with nth_rw 1, then sum_inner / inner_sum and Finset.sum_ite_eq.",
+  "An exact ‖P₀‖ = 1 witness without Fourier: if Ψ = Φ₁ ∘ Φ₀⁻¹ has Ψⁿ = id, the union of the n preimages of a thin slab {x | x₀ ∈ closedBall 0 (1/(4n))} (measurePreserving_eval + AddCircle.volume_closedBall) is Ψ-invariant with measure in (0, 1), and 1_E − μ(E) is a fixed vector of L²₀ over any RCLike 𝕜 (EGF.exists_fixed_L2Zero_of_invariant_set). This avoids choosing a frequency with a free orbit.",
+  "Pitfalls at this pin: `rcases h with rfl | rfl` on `L = B` with both local substitutes B away (state the B⁻¹ case in terms of B); `norm_markovOp₀_le_one _ hα0 hα1` with the hΦ argument left to unification timed out (200000 heartbeats) inside a conjunction proof: pass hΦ explicitly; simp turns mFourier at rational shifts into Complex.exp (2πi·…), close with Complex.exp_int_mul_two_pi_mul_I after a `show … = ((n : ℤ) : ℂ) * (2 * π * I)` rewrite; `(T * S) x` is `T (S x)` by `change`, ContinuousLinearMap.coe_mul is deprecated."
+ ],
+ "notes": "Single new file scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean (1027 lines), module EGFScaffold.SpectralGap.RefuteTorus, namespace EGF, imports EGF.SpectralGap.Bridges, EGF.SpectralGap.RefuteSpherePlane and EGF.FamiliesOfRecord. Not added to the scaffold root, so scripts/AxiomSweep.lean does not see it (kb 0039): swept by hand. After fix round 2 the generic layer, the complex/real parts and the raw/operator bridge come from the strict siblings; the remaining copies are none (two private helpers have no counterpart). Docstring offsets: label at char 274, SCOPE at 4904, Provenance at 6138 (< 8000, kb 0015). Corrections entries this anchors (none written): C-28 (a) (EGF.norm_markovOp₀_twoMoves_eq_one, EGF.NormGapReadingL818, EGF.not_normGapReadingL818: the norm bound fails for ST2, the radius bound is not refuted), C-30 and C-79 (for every no-gap family the Gelfand radius over R and C and the spectral radius over C are exactly 1, EGF.spectralRadius_markovOp₀_eq_one_of_torusFamilyNoGap). For T-egf-ablation-generators-gaps the per-family table is under 'families' with file:line; every result holds for every translations, for the constant-weight operator.",
+ "fix_rounds": [
+  {
+   "round": 1,
+   "source": "AUDIT-1 (minor)",
+   "changes": "Disclosure and wording only, no statement or proof changed: hp : 0 < p named in the docstring checklist and in labels[0].hypotheses, row (3) says p >= 1; checklist (ii) marked '⚠ strengthened', (i) marked as the operator form with the group form through Bridges' hasSpectralGap_iff_hasKazhdanPair; findings 1 and 2 reworded (norm bound refuted, radius bound not; Theorem 5 instanced, (ii) not formalized). Docstring offsets after the fix: SCOPE at 4687, Provenance at 5973 (< 8000)."
+  },
+  {
+   "round": 2,
+   "source": "coordinator: de-duplication after Bridges and RefuteSpherePlane graduated (lean-egf 512c3341)",
+   "changes": "Imports EGF.SpectralGap.Bridges and EGF.SpectralGap.RefuteSpherePlane (plus EGF.FamiliesOfRecord). Removed as copies: the private helpers exists_almost_fixed, not_hasKazhdanPair_of_almost_fixed, avgOp_sub_eq, norm_avgOp_sub_le, norm_pow_sub_le, integrable_sq_norm_L2 (now not_hasKazhdanPair_iff_almostInvariant and noGap_avgOp_of_not_hasKazhdanPair); the public not_hasOneSidedGap_avgOp_of_not_hasKazhdanPair, not_spectralRadiusLt_avgOp_of_not_hasKazhdanPair, gelfandRadius_eq_one_of_not_spectralRadiusLt (subsumed by noGap_avgOp_of_not_hasKazhdanPair); realPartLp, imagPartLp, coeFn_realPartLp, coeFn_imagPartLp, sq_norm_eq_realPartLp_add_imagPartLp, realPartLp_mem_L2Zero, imagPartLp_mem_L2Zero (now Bridges' reLp, imLp, coeFn_reLp, coeFn_imLp, norm_sq_eq_reLp_add_imLp, reLp_mem_L2Zero, imLp_mem_L2Zero); sq_norm_L2_eq_integral (unused after the change); hasOneSidedGap_of_hasBGSpectralGap_egfUniform (the raw conjunct now uses (hasBGSpectralGap_torusUniformKernel_iff A hA b).1). Kept, re-derived: NoGapInAnyNotion (the named bundle used by TorusFamilyNoGap, unchanged meaning) and noGapInAnyNotion_avgOp_of_not_hasKazhdanPair (now a projection of noGap_avgOp_of_not_hasKazhdanPair); spectralRadius_markovOp₀_eq_one_of_torusFamilyNoGap (same statement, now from noGap_avgOp_of_not_hasKazhdanPair). Renamed to the reLp vocabulary, same statements: realPartLp_sub -> reLp_sub, imagPartLp_sub -> imLp_sub, koopman_realPartLp -> koopman_reLp, koopman_imagPartLp -> koopman_imLp (Bridges has no Koopman form, only reLp_markovOp). Added (optional item 5): not_hasSpectralGap_of_torusFamilyNoGap, item (i) of Theorem 5 in its exact group form, ¬ EGF.HasSpectralGap volume (torusAffineGroup A b hA), from Bridges' hasSpectralGap_torusAffineGroup_iff. No other statement changed. Private helpers left: avgOp_apply_eq_self, exists_shift_of_pm (no counterpart in the siblings). 1027 lines, 57 public declarations, 0 sorry."
+  }
+ ]
+}

@@ -56,3 +56,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0047](entries/0047-complexify-l2-finite-witnesses.md) | pattern | Complexification of L² by hand (reLp, imLp); finite witnesses on ZMod 3 |
 | [0048](entries/0048-refutation-pattern-no-kazhdan.md) | pattern | Refutations: no Kazhdan pair kills N1–N5; realToL2; fixed vectors in odd SO(n); Fubini on EuclideanSpace |
 | [0049](entries/0049-pin-pitfalls-spectral-gap-2.md) | pitfall | Timeouts with operators on L2Zero; the ∫ binder; deprecated finset_sum lemmas |
+| [0050](entries/0050-torus-refutations.md) | pattern | Refutations on tori: fixed frequency, infinite orbit, invariant character, the slab witness for two moves |
