@@ -60,3 +60,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0051](entries/0051-torus-fourier-api.md) | pattern | Torus Fourier basis on the global volume; L²₀ ≅ ℓ²(ℤᵈ∖0); affine moves as phase × permutation; rational test polynomials |
 | [0052](entries/0052-relations-difference-words-cesaro.md) | pattern | P*P and Pᵐ as Markov operators; self-adjoint ‖Tⁿ‖ = ‖T‖ⁿ; the Cesàro bound 2/(n(1−c)); the lazy chain |
 | [0053](entries/0053-loss-landscape-rays.md) | pattern | The KL-weakFM loss along rays from the zero flow; derivatives for eq15, squared, alg1; the mass symmetry |
+| [0054](entries/0054-torus-domination.md) | pattern | Translations never increase ‖P₀ⁿ‖; one-sided gap at b = 0 ⇒ norm gap for every b (symmetric families) |

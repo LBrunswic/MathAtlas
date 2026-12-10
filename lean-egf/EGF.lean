@@ -26,3 +26,4 @@ import EGF.SpectralGap.RefuteTorus
 import EGF.SpectralGap.TorusFourier
 import EGF.SpectralGap.Relations
 import EGF.LossLandscape
+import EGF.SpectralGap.TorusDomination
