@@ -12,3 +12,8 @@ lead), 1208 verified quotes.
   (`mathlib-inventory.md`).
 - `INDEX.md` and `refs.bib` are generated (`kb.py render`).
 - PDFs are not committed (see `.gitignore`).
+
+Round 4 (2026-12-10, DEC-305 (1), T-egf-alpha-litreview) extends the KB to state-dependent weights
+αᵢ(x): 16 more papers read (55 in all), 1726 verified quotes. SYNTHESIS.md's last section answers
+Q5–Q8 and ends with **"For the α Lean plan"**; `rounds/round-4-plan.md`, `round-4-summary.md`,
+`round-4-keypoints.md` and `reader-brief-r4.md` hold the round.

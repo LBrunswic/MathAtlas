@@ -1,5 +1,9 @@
 # Synthesis — spectral gaps of EGF generator families, for a Lean estimator
 
+> **Round 4** (2026-12-10, DEC-305 (1)) adds the section "Q5–Q8 — state-dependent weights αᵢ(x)"
+> at the end: 16 more papers read and 1726/1726 quotes verified over the KB. The sections below it are
+> unchanged.
+
 Commissioned by DEC-298 (3) and DEC-299 (2026-12-09). Three rounds, 39 papers read (plus one
 unresolvable letter read as a lead), 1208/1208 quotes verified. Every statement cites keys and carries:
 - a **claim grade**:
@@ -498,3 +502,424 @@ Lean, not literature facts. Named Props are hypotheses, never axioms (DEC-141 / 
 4. B12–B13: the block and test-function checkers, then the S² polynomial blocks for the V-gates and
    the ±π/4 family, upper-bound side.
 5. C1–C3 as named Props for the ineffective existence results.
+
+---
+
+## Q5–Q8 — state-dependent weights αᵢ(x) (round 4, DEC-305 (1))
+
+Round 4 read 16 papers (T1 ×4, T2 ×10, T3 ×2) and verified 518 quotes. Plan, summary and saturation
+check: `rounds/round-4-plan.md` and `rounds/round-4-summary.md`. Grades and confidences as above. A `[D]`
+is a derivation by a reader or the reviewer. Several of this section's results are `[D]`, because the
+literature does not treat the setting.
+
+**Notation.**
+- The operator: P_α f(x) = Σᵢ αᵢ(x) f(Φᵢx), with Φᵢ invertible and λ-preserving, αᵢ > 0 measurable,
+  and Σᵢ αᵢ = 1.
+- Its transfer operator on densities: L_α h = Σᵢ (αᵢh)∘Φᵢ⁻¹. L_α is the L²(λ)-adjoint of P_α, and
+  ∫L_α h dλ = ∫h dλ.
+- S_α := L_α 1 = Σᵢ αᵢ∘Φᵢ⁻¹.
+- λ̂ = hλ is an invariant probability, i.e. L_α h = h.
+- w is a constant probability vector and P_w its operator, with ρ_w := ‖P_w|L²₀(λ)‖.
+- δ := Σᵢ ‖αᵢ − wᵢ‖_∞, and c := infᵢ,ₓ αᵢ(x)/wᵢ.
+
+### The dictionary (confidence high)
+
+- **P_α is the environment-viewed-from-the-particle chain** of a random walk on Γ = ⟨Φᵢ⟩ whose jump
+  law at the environment x is (αᵢ(x))ᵢ.
+  - For Γ = ℤ (Φ₁ = T, Φ₂ = T⁻¹) this is the classical random walk in a dynamically defined
+    environment `[V conze2000marches §1; dolgopyat2019invariant §1.1; czudek2025simple (3)]`.
+  - Its reversible subclass is the random conductance model `[V biskup2011recent Lemma 2.1]`.
+- **It is also an IFS with place-dependent probabilities whose maps are isometries**, so average
+  contraction fails `[V barnsley1988invariant; diaconis1999iterated; szarek2003invariant]`.
+- **The two literatures answer different questions.** The environment-chain literature works for
+  isometries but almost only for Γ = ℤ or ℤ^d translations, which are amenable and have no gap
+  (SYNTHESIS Q2). The IFS literature works for any maps but needs contraction.
+- **conze2013ergodicity's Open Question 3 had been answered for Γ = ℤ** by the same authors in 2000
+  `[V conze2000marches]`. For non-abelian Γ, which includes EGF's affine families of 𝕋² and rotation
+  families of S², no source was found.
+
+### Q5 — invariant measures
+
+**Invariance of λ (F2), confidence high.**
+- The density of λP_α with respect to λ is S_α = Σᵢ αᵢ∘Φᵢ⁻¹. So λ is invariant iff S_α = 1 a.e.
+  - `[V conze2000marches (3.1.1) with β = 1; dolgopyat2019invariant (1.1) with ρ ≡ 1, Lemma 2.3]` for
+    two maps.
+  - `[P bahsoun2005position Lemma 3.1(iii) specialised to unit Jacobians; barnsley1988invariant
+    Lemma 4.2]` in general.
+- Weights alone move λ̂ away from λ: an identity and a translation with weights ≥ 1/3 have invariant
+  density (2/3, 4/3) `[V bahsoun2005position Example 5.1]`.
+- In lean-egf, `Landscape.transfer_constTrue` (EGF/LossLandscape.lean:2563) is a two-move instance
+  with S_α(true) = 2 = p‖1‖_∞. The general bound is λP_α ≤ pλ (`IsEGFPolicy.bind_le_smul`, :1172).
+
+**Existence of some invariant probability, confidence high.**
+- On a compact X with continuous Φᵢ and αᵢ (a softmax head), P_α is Feller, so an invariant
+  probability exists (Markov–Kakutani / Krylov–Bogolyubov).
+  `[V conze2000marches §2.1; czudek2025simple §1.1; barnsley1988invariant p. 370; szarek2003invariant
+  Thm 5.1]`
+- It may be singular or atomic.
+- **Pure types.** The λ-absolutely-continuous and λ-singular parts of an invariant probability are
+  each invariant. So an absolutely continuous invariant probability exists as soon as some invariant
+  probability has a non-zero λ-a.c. part.
+  `[P barnsley1988invariant Thm 1.2(b), applied with m = λ because the Φᵢ map null sets to null sets;
+  reader]`
+- Mathlib has no Krylov–Bogolyubov for kernels at the pin.
+
+**Absolute continuity, the crux.**
+
+| setting | result | grade | confidence |
+|---|---|---|---|
+| Γ = ℤ (moves T^{±1}), T ergodic, p, q > 0 (dolgopyat2019invariant: ε ≤ p ≤ 1 − ε) | λ̂ ~ λ exists iff a **drift** condition holds (Σₖ∫hₖ^{±1}dλ < ∞, forcing ∫log(p/q) ≠ 0), or, in the **centred** case, the multiplicative cohomological equation h = φ∘T/φ has an integrable solution φ > 0. Explicit density in the drift case: dλ̂/dλ ∝ p⁻¹Σₙ Πₖ₌₁ⁿ (q/p)(Tᵏx). | `[V conze2000marches Thm 3.1(2); dolgopyat2019invariant Thm 5.4, 5.5, Cor. 6.5, §6.2.2 (Alili; Kaloshin–Sinai credited)]` | high |
+| same, T uniquely ergodic, p continuous, drift | a unique invariant probability, absolutely continuous, with a **continuous** density, hence m ≤ dλ̂/dλ ≤ M | `[V conze2000marches Thm 3.6(1); dolgopyat2019invariant §6.2.3]`; the bounds `[D]` | high |
+| same, centred | without the cohomological equation "the invariant density simply does not exist" | `[V dolgopyat2019invariant Rem. 1.1(d)]` | high |
+| symmetric family, α in **conductance form** αᵢ = cᵢ/Σⱼcⱼ with c_ī∘Φᵢ = cᵢ | λ̂ = (Σc/∫Σc)λ is reversible; with a ≤ cᵢ ≤ A, dλ̂/dλ ∈ [a/A, A/a]. This is exactly the reversible subclass (if the family is free a.e.); a generic softmax head is not in it. | `[V biskup2011recent Lemma 2.1]` for ℤ^d; EGF form `[D biskup2011recent note]` | medium |
+| **λ-preserving α** (S_α = 1) | λ̂ = λ | F2 | high |
+| **near-constant α**: ρ_w < 1 and δ < 1 − ρ_w | λ̂ = hλ ~ λ exists, unique among a.c. probabilities, with ‖h − 1‖_{L²(λ)} ≤ δ/(1 − ρ_w − δ) | `[D]` (below; the rudolf2018perturbation reader and the reviewer derived it independently) | medium |
+| non-abelian Γ, α bounded below, far from constant | **no source** | — | — |
+
+**The near-constant theorem `[D]`.**
+- *Step 1.* ‖L_α − L_w‖_{L²(λ)} ≤ δ, since each Φᵢ⁻¹ is λ-preserving. Both operators preserve
+  L²₀(λ), and ‖L_w|L²₀‖ = ρ_w by adjunction, so ‖L_α|L²₀(λ)‖ ≤ ρ_w + δ < 1.
+- *Step 2.* e := S_α − 1 ∈ L²₀(λ) with ‖e‖₂ ≤ δ. Put g := Σₙ (L_α|L²₀)ⁿ e. Then h := 1 + g solves
+  L_α h = h.
+- *Step 3.* h ≥ 0, because h = lim L_αⁿ1 in L².
+- *Step 4.* With αᵢ > 0 and λ ergodic under Γ, the set {h > 0} is Γ-invariant, hence conull.
+- *Consequence.* For every φ ∈ L²(λ), L_αⁿφ → (∫φ dλ)·h at rate (ρ_w + δ)ⁿ in L²(λ).
+- **What it needs and what it lacks.** It needs no bound on dλ̂/dλ. It gives no L^∞ bound either:
+  atomic kernels have no L^∞ gap.
+- **What it settles for v2.** v2's def:summably_mixing weights γₙ by λ̂, so this theorem gives it
+  only when h ∈ L^∞.
+
+**Uniqueness and equivalence, confidence high.**
+- An absolutely continuous invariant probability is unique, equivalent to λ, and the stationary
+  chain is ergodic (Kozlov) `[V dolgopyat2019invariant §1.1; conze2000marches Prop. 2.3]`.
+- For general Γ the same argument works when every αᵢ > 0 and the action is ergodic `[D]`.
+  - *Proof.* λ̂(Z) = 0 for Z = {h = 0} gives αᵢ(x)1_Z(Φᵢx) = 0 λ̂-a.e., so {h > 0} ⊂ Φᵢ⁻¹{h > 0} a.e.
+    Measure preservation makes this an a.e. equality, and ergodicity makes {h > 0} conull.
+  - This is what turns any λ̂ ≪ λ into the hypothesis of lean-egf's `universal_iff_ergodic`
+    (UniversalityErgodic.lean:1633), with F3.
+- **Uniqueness among all invariant probabilities fails for EGF's torus families.**
+  - Every finite Γ-orbit carries an atomic invariant probability, whatever the weights. For linear
+    moves δ₀ is invariant, and rational points with rational translations have finite orbits `[D]`.
+    Theorem 2.9 of barnsley1988invariant excludes atoms only when all word-images are distinct
+    `[P barnsley1988invariant note]`.
+  - Continuity of the weights does not exclude atoms even on the circle: Brémont's continuous h has
+    an atomic invariant probability at every rational point `[V conze2000marches §4, Rem. 4]`.
+  - C^s weights do exclude atoms on 𝕋^d translations `[V czudek2025simple Thm 1(3)]`.
+
+**Counterexamples with weights bounded below.**
+
+| counterexample | source | confidence |
+|---|---|---|
+| p = 2/3 on [0, ½) and 1/3 on [½, 1), moves x ± θ: λ̂ is **singular for every irrational θ** | `[V conze2000marches §5.3]` | high |
+| analytic p = ½ + t sin 2πx (0 < t < ½), for Liouville-type θ: singular λ̂ | `[V conze2000marches §5.2]` | high |
+| analytic symmetric p on 𝕋^d, d ≥ 2, rationally independent translations: at least two ergodic stationary measures, hence at least one singular atomless one | `[V czudek2025simple Thm 1(2)]`; the singular conclusion `[D]` (Kozlov) | high / medium |
+| i.i.d. environments, E log(p/q) = 0: no absolutely continuous invariant probability | `[V conze2000marches Cor. 3.4]` | high |
+
+- *Consequence for v2.* For EGF's translation-only families, a smooth softmax policy (any p ∈ (0,1)
+  is a two-logit softmax) can have **no** finite invariant measure equivalent to λ. Theorem B.1
+  (v2 l.880) then does not apply.
+- Theorem B.1 and the paragraph at l.240 state that existence as a hypothesis or a definition, so no
+  printed statement is shown wrong (no `found` entry from round 4). A remark in the new iteration
+  could say that positive weights do not supply λ̂ `[V conze2000marches]`.
+
+### Q6 — gaps relative to λ̂
+
+**Nothing published.**
+- No source gives an L² gap, norm or spectral-radius bound for P_α with non-constant weights in the
+  isometric setting.
+- For the reversible conductance model, the link between the walk's spectrum and the environment
+  chain's is posed as an open problem `[V biskup2011recent Problem 2.18]`.
+- boulanger2022dirichlet's "gap ⇔ non-amenable" theorem for a position-dependent kernel does not
+  transfer. Its kernel is symmetric and absolutely continuous on a cover, and its proof uses
+  p^{∗2} ≥ c·1_B `[V/P boulanger2022dirichlet]`.
+- Everything below is therefore the comparison and Dirichlet-form toolkit (`[V]`) applied by
+  derivation (`[D]`).
+
+**F4, the two identities.** For any P_α-invariant λ̂ and real f:
+- Re⟨(I − P_α)f, f⟩_λ̂ = ½∫Σᵢαᵢ|f∘Φᵢ − f|² dλ̂;
+- ‖f‖² − ‖P_αf‖² = ½∫Σᵢⱼαᵢαⱼ|f∘Φᵢ − f∘Φⱼ|² dλ̂.
+
+Sources:
+- the Dirichlet form of a non-reversible chain is that of (P + P*)/2, and Mihail's identity is
+  var ϕ − var Pϕ `[V dyer2006markov]`, on finite spaces;
+- the additive half in abstract form `[V choi2017metropolis Ex. 3.3]`;
+- the general-space proof is integral algebra plus invariance of λ̂ `[D]`.
+
+Confidence high. Neither identity needs reversibility.
+
+**F5, the comparison.**
+- *What is sourced.* Dirichlet forms compare for chains with different stationary laws and without
+  reversibility `[V dyer2006markov Thm 1, Remark after Thm 8: "an extra factor arises to account for
+  the difference between varπ ϕ and varπ′ ϕ"]`. The factor itself is not written there.
+- *The derivation `[D]`*, with length-1 paths: E_α ≥ c·m·E_w and var_λ̂ ≤ M·var_λ. This gives:
+  - **one-sided gap(P_α; λ̂) ≥ (c·m/M)·gap(P_w; λ)**;
+  - through F4's second identity, **1 − ‖P_α|L²₀(λ̂)‖² ≥ (c²·m/M)(1 − ‖P_w|L²₀(λ)‖²)**;
+  - with the sharper constant (inf ραᵢ/wᵢ)/(sup ρ) for ρ = dλ̂/dλ `[P dyer2006markov note]`.
+- Confidence medium: the framework is high, the constants are elementary.
+
+**Better constants in three classes `[D]`.**
+1. **λ-preserving α** (S_α = 1).
+   - Then β := (α − cw)/(1 − c) is also λ-preserving, so P_β is an L²(λ) contraction
+     (Cauchy–Schwarz and S_β = 1), and P_α = cP_w + (1 − c)P_β (F1).
+   - Hence:
+     - one-sided gap ≥ c·gap(P_w);
+     - **1 − ‖P_α|L²₀(λ)‖ ≥ c(1 − ‖P_w|L²₀(λ)‖)** (linear in c, better than F5's c²);
+     - **‖P_α^m|L²₀(λ)‖ ≤ 1 − c^m(1 − ‖P_w^m|L²₀(λ)‖)**, so power contractions transfer, which
+       settles non-symmetric families such as {S, T}.
+   - F1 alone `[V dyer2006markov Obs. 13]` has the special case w = δ_id.
+2. **Conductance class** (symmetric family, cᵢ ∈ [a, A]).
+   - E_α = (1/2Z)∫Σcᵢ|∇ᵢf|² dλ and ⟨(I + P_α)f, f⟩_λ̂ = (1/2Z)∫Σcᵢ|f∘Φᵢ + f|² dλ.
+   - Both compare with the uniform operator P_u, factor a·p/Z, against ‖f‖²_λ̂ ≤ (pA/Z)‖f‖²_λ.
+   - Hence **‖P_α|L²₀(λ̂)‖ ≤ 1 − (a/A)(1 − ‖P_u|L²₀(λ)‖)**: two-sided, and P_α is self-adjoint, so
+     norm, radius and C-30 coincide `[D biskup2011recent note; reviewer]`.
+   - For a softmax head with edge-symmetric logits (sᵢ = s_ī∘Φᵢ, |sᵢ| ≤ B), a/A = e^{−2B}.
+3. **Symmetric families, non-reversible α.**
+   - Peskun's ordering gives one-sided gap(P_α; λ̂) ≥ gap(M₁; λ̂). M₁ is the reversible chain with
+     conductances min{ραᵢ, (ρα_ī)∘Φᵢ} `[D choi2017metropolis note]`.
+   - This still needs ρ = dλ̂/dλ.
+   - For non-symmetric families (e.g. {S, T}) the minimum vanishes and the comparison is empty.
+
+**Perturbation.**
+- The published perturbation theories need Wasserstein contraction (τ < 1), a V-norm or uniform
+  ergodicity `[V rudolf2018perturbation]`. All three fail: τ(P_αⁿ) ≥ 1 for isometries `[D
+  rudolf2018perturbation note]`, and atomic kernels are not uniformly ergodic.
+- The L²(λ) theorem of Q5 is the usable form `[D]`.
+- A Keller–Liverani step would also give a spectral gap of P_α itself on L²(λ) for small δ `[D
+  rudolf2018perturbation note (3)]`, with a resolvent constant.
+
+**What a one-sided gap buys, non-reversible case** (confirms round 1, Q1):
+- continuous-time L² decay e^{−2λ₁t} `[V dyer2006markov Thm 22]`;
+- in discrete time nothing: the directed 3-cycle has λ₁ > 0 and never converges
+  `[V dyer2006markov]`.
+
+**A contested source.** choi2017metropolis equates its spectral right gap with the gap of
+(P + P*)/2. That is false for non-normal P.
+- On Choi's own Example 5.1 the two are 1.5 and 1.25: (P + P*)/2 has spectrum {1, −0.25, −0.75}
+  on ℓ²(π), while P has eigenvalues 1 and (−1 ± i)/2. The reader computed this and the reviewer
+  recomputed it.
+- Its comparison lemmas hold for the Dirichlet (numerical-range) gap only. `[C: choi2017metropolis vs
+  chatterjee2025spectral]`, T3.
+
+**The 𝕋² instance** (EGF's minimal four moves S^{±1}, T^{±1}, every translation). lean-egf proves
+‖P_u|L²₀‖ ≤ 1 − 23/2640 (`EGF.minimalMoves_normGap`, EGF/SpectralGap/BurgerTorus.lean:1158). Hence
+`[D]`:
+- **near-constant**: δ = Σᵢ‖αᵢ − ¼‖_∞ < 23/2640 ≈ 1/114.8 gives λ̂ ~ λ, ‖h − 1‖₂ ≤ δ/(23/2640 − δ),
+  and L²(λ)-decay at rate 1 − 23/2640 + δ;
+- **λ-preserving** with αᵢ ≥ a: 1 − ‖P_α|L²₀(λ)‖ ≥ 4a·23/2640 = 23a/660;
+- **conductance class** with symmetric translations (b_ī = −A_i⁻¹bᵢ) and logits |sᵢ| ≤ B:
+  ‖P_α|L²₀(λ̂)‖ ≤ 1 − e^{−2B}·23/2640.
+
+### Q7 — ergodicity and convergence without a gap
+
+**Which theory survives isometries.**
+
+| theory | what it needs of the weights | of the maps | for EGF | source |
+|---|---|---|---|---|
+| place-dependent IFS (BDEG, Stenflo, Szarek Ch. 6) | Dini (Hölder, Lipschitz) modulus; pᵢ ≥ δ or overlap | contraction on average | **fails**: no λ-preserving family contracts on average, with any weights `[D szarek2003invariant note, proof via D(x) = ∫d(x,y)dλ]` | `[V barnsley1988invariant Abstract, §2A; szarek2003invariant Lemma 6.2.2, Thm 6.3.3; diaconis1999iterated Thm 5.1, Ex. 6.1–6.2]` |
+| Fortet–Mourier nonexpansive operators | — | nonexpansive (constant weights + isometries: yes, Lemma 6.2.1; place-dependent: only via contraction) | constant weights only | `[V szarek2003invariant]` |
+| position-dependent random maps (a.c.i.m. via Lasota–Yorke on BV) | BV / piecewise C¹ | expansion on average, Σpₖ/\|τₖ′\| < 1 | **fails**: the sum is 1 for unit Jacobians; quasi-compactness on BV gives nothing | `[V/P bahsoun2005position]` |
+| Wasserstein / V-norm perturbation | — | τ(P) < 1, drift | **fails** (τ ≥ 1) | `[V rudolf2018perturbation; D note]` |
+| Doeblin, Harris, φ-irreducibility, TV | — | an absolutely continuous component | **fails**: Kⁿ(x,·) is finitely supported | `[D]` |
+| environment chain, Γ = ℤ on the circle | log(p/(q∘T)) of **bounded variation** | an irrational rotation | uniqueness + uniform Cesàro convergence; λ̂ singular in the centred non-coboundary case | `[V conze2000marches Thm 5.6, Cor. 5.8]` |
+| environment chain, Γ = ℤ, uniquely ergodic T | continuous, elliptic, with drift | any uniquely ergodic homeomorphism | unique λ̂ ~ λ with continuous density | `[V dolgopyat2019invariant §6.2.3; conze2000marches Thm 3.6(1)]` |
+| translations of 𝕋^d, d ≥ 2 | analytic is **not** enough for uniqueness; C^s gives atomless and mixing ergodic components; asymmetry gives unique ergodicity (Kaloshin–Sinai) | translations | | `[V czudek2025simple Thm 1(2)–(3)]`; Kaloshin–Sinai `[S czudek2025simple]` |
+| minimal circle IFS, constant weights | constant pᵢ > 0 | minimality (homeomorphisms) | uniqueness, including isometries; the method needs constant weights | `[V gelfert2017random Cor. 2]` |
+
+- **What a softmax head buys.** On a compact space it is smooth and bounded below, so it meets every
+  *weight* condition in the table (Dini, Hölder, BV, positivity, ellipticity). It is the *maps* that
+  fail the IFS and random-map hypotheses. Confidence high.
+- **What the weight conditions alone do not buy.** Even for Γ = ℤ, regularity plus positivity of the
+  weights never gives an absolutely continuous λ̂. The drift/cohomology dichotomy decides, and
+  analytic weights can give singular or several invariant measures (Q5 counterexamples). Confidence
+  high.
+- **Ergodicity (F3) is the robust part.** Positive weights make the kernel ergodic for λ and for any
+  λ̂ ~ λ `[V conze2000marches Prop. 2.3; dolgopyat2019invariant §1.1 (Kozlov)]`. lean-egf already
+  proves it: `IsEGFPolicy.isKernelErgodic_iff`, DefEGF.lean:227, and `isKernelErgodic_congr`.
+- **Convergence without a gap.** Once λ̂ ~ λ exists, Cesàro convergence in L²(λ̂) holds (von Neumann;
+  for Γ = ℤ also a.e. `[V conze2000marches Prop. 2.3]`). lean-egf has it for any kernel leaving a
+  finite λ invariant, position-dependent weights included: `EGF.SpectralGap.Relations`, with
+  `norm_transferOp₀_le_one`, `integral_cesaro_transfer_sq_le` and `exists_poisson_transferOp₀`.
+  Rates need a gap.
+
+### Q8 — formal proof
+
+- **Nothing in any prover treats Markov operators with place-dependent weights**, their invariant
+  measures, or Dirichlet-form comparison (plan row 13; degenne2025markov).
+- **Mathlib at the pin.**
+  - From degenne2025markov `[V]`: `ProbabilityTheory.Kernel`, `IsMarkovKernel`, `Kernel.comp`,
+    `Measure.bind`, `Measure.withDensity`, `Kernel.withDensity`, `Kernel.rnDeriv`, kernel `+` and `≤`.
+  - From the Mathlib source:
+    - `Kernel.Invariant κ μ := μ.bind κ = μ` (Mathlib/Probability/Kernel/Invariance.lean:39);
+    - `Kernel.IsReversible` with `IsReversible.invariant`;
+    - `Kernel.IsIrreducible` (Kernel/Irreducible.lean).
+  - Caveats from the degenne2025markov note:
+    - `Kernel` has no ℝ≥0∞ scalar action;
+    - `Kernel.withDensity` silently returns 0 for a non-measurable density;
+    - no kernel acts as an operator on `Lp`.
+- **lean-egf.**
+  - `egfKernel` (EGF/Defs.lean:201) and `IsEGFPolicy.bind_eq_sum_map` (EGF/InflowNonsingular.lean:91).
+  - `Markov.densityActionL2` (EGF/UniversalityErgodic.lean:749), a contraction of L²(ν) for any
+    kernel leaving ν invariant.
+  - `transferOp₀` and the Relations results above.
+  - `Landscape.transfer_constTrue`.
+- **Other provers.** Formal developments with constant kernels were screened in and not read:
+  Isabelle/HOL (holzl2016markov), a Lean MALA spectral gap (qin2026spectral), Lean Perron–Frobenius
+  (cipollina2025formalized) and a Reservoir package (anon2026markovsemigroups, unresolved).
+
+### F1–F6
+
+| fact | status | grade | sources |
+|---|---|---|---|
+| **F1** P_α = cP_w + (1−c)P_β | true (an identity). It gives gap bounds only when the operators share an invariant measure, i.e. for λ-preserving α (then constants c, linear). Kernel form: pointwise on measures, or via `Kernel.withDensity` | `[D]`; special case w = δ_id `[V dyer2006markov Obs. 13]` | — |
+| **F2** λ invariant ⇔ S_α = 1 a.e. | **confirmed**; the ZMod 3 witness is valid (on ZMod 3 with moves ±1, λ is invariant iff p is constant) | `[V conze2000marches (3.1.1); dolgopyat2019invariant (1.1)]`, `[P bahsoun2005position, barnsley1988invariant]` | high |
+| **F3** ergodicity transfers to λ̂ ~ λ | **confirmed**; plus Kozlov: an a.c. λ̂ is automatically ~ λ, unique and ergodic | `[V conze2000marches Prop. 2.3; dolgopyat2019invariant §1.1; biskup2011recent Prop. 2.3]`; general Γ `[D]` | high |
+| **F4** the two identities | **confirmed**; no reversibility needed | `[V dyer2006markov (Mihail); choi2017metropolis Ex. 3.3]` + `[D]` for general spaces | high |
+| **F5** c·m/M, c²·m/M | **framework confirmed, constants derived**; sharper in the λ-preserving (c, linear) and conductance (a/A, two-sided) classes | `[V dyer2006markov Thm 1, remark after Thm 8]` + `[D]` | medium |
+| **F6** a lower bound buys ergodicity, not density bounds | **confirmed and sharpened**: weights bounded below (even analytic) can give a singular λ̂ or several invariant measures; density bounds come from drift + unique ergodicity (Γ = ℤ), from the conductance form, or from near-constancy (L² only) | `[V conze2000marches §5.2–5.3; czudek2025simple Thm 1(2); dolgopyat2019invariant Rem. 1.1(d), §6.2.3]` + `[D]` | high |
+
+### What the literature does not settle (α)
+
+1. **Non-abelian Γ.**
+   - Existence of λ̂ ~ λ for weights bounded below but far from constant, on EGF's 𝕋² affine and S²
+     rotation families, is open: no source.
+   - No counterexample exists there either: every singular example read is for Γ = ℤ or ℤ^d
+     translations.
+2. **L^∞ bounds on dλ̂/dλ** outside the reversible class and the Γ = ℤ drift case. The near-constant
+   theorem gives only L². v2's λ̂-weighted γₙ needs L^∞.
+3. **An L² gap for P_α on L²₀(λ̂)** outside the three `[D]` classes. Even the reversible conductance
+   model leaves the environment chain's spectral side open `[V biskup2011recent Problem 2.18]`.
+4. **Primary texts unread:**
+   - Kaloshin–Sinai (asymmetric ⇒ unique ergodicity on any 𝕋^d), Sinai 1999 and Kozlov 1985, all `[S]`;
+   - Diaconis–Saloff-Coste 1993 and Fill 1991, reached through dyer2006markov;
+   - Stenflo's surveys and Hennion 1993.
+5. Whether **smooth** weights on a translation family can make λ̂ singular for **Diophantine**
+   angles. For the circle, Sinai's smooth-density result `[S]` says no in the centred case.
+6. The six chain candidates tagged `r4-chain: relevant` are unread, among them mixing rates on the
+   circle (czudek2024central) and equicontinuous operators (hille2016existence).
+
+### For the α Lean plan
+
+Items marked `[D]` are proof obligations, not literature facts. Named Props are hypotheses, never
+axioms. File homes and labels are the planner's (T-egf-alpha-lean-plan).
+
+**A. Definitions.**
+1. **`weightPushSum Φ α : X → ℝ := Σᵢ αᵢ ∘ (Φ i).symm`**, i.e. S_α = L_α 1, for `Φ : Fin p → X ≃ᵐ X`.
+2. **`IsLambdaPreserving λ Φ α : Prop := weightPushSum Φ α =ᵐ[λ] 1`**: the doubly stochastic class.
+3. **`markovOpW λ Φ α : Lp ℝ 2 λ →L[ℝ] Lp ℝ 2 λ`**, the Koopman form Σᵢ M_{αᵢ}∘koopman(Φᵢ), with
+   M_{αᵢ} multiplication by a bounded measurable function.
+   - Bound: ‖·‖ ≤ ‖S_α‖_∞^{1/2} ≤ √p.
+   - Its adjoint is the transfer operator `transferW` (L_α h = Σ (αᵢh)∘Φᵢ⁻¹).
+   - With λ-preserving α it maps `L2Zero` to itself and is a contraction.
+   - For an invariant λ̂ ≠ λ, use `Markov.densityActionL2 (egfKernel …) λ̂ hinv` (the adjoint on
+     L²(λ̂)) and Bridges' `transferOp₀`.
+   - Whether Mathlib has an L^∞-module structure on `Lp` for M_{αᵢ} is a mathlib-scout question.
+4. **`IsConductanceFamily bar Φ c`** for an involution `bar : Fin p → Fin p` with
+   `Φ (bar i) = (Φ i).symm`, `cᵢ > 0` and `c (bar i) ∘ Φ i = c i`.
+   - Derived weights `condWeights c i := c i / Σⱼ c j`.
+   - Derived measure `condMeasure c := λ.withDensity (Σⱼ c j / ∫ Σⱼ c j)`.
+5. **`dirForm Φ α λ̂ f := ½∫Σᵢ αᵢ (f∘Φᵢ − f)² dλ̂`** and
+   **`varForm Φ α λ̂ f := ½∫Σᵢⱼ αᵢαⱼ (f∘Φᵢ − f∘Φⱼ)² dλ̂`**, as finite sums of integrals. Avoid
+   kernels-as-operators.
+
+**B. Theorems provable from Mathlib and lean-egf now.**
+1. **F2.** `bind_egfKernel = λ.withDensity (ofReal ∘ weightPushSum Φ α)`, from
+   `IsEGFPolicy.bind_eq_sum_map` with `MeasurePreserving.map_eq` / `withDensity` under a measurable
+   equivalence. Hence `Kernel.Invariant (egfKernel …) λ ↔ IsLambdaPreserving λ Φ α`.
+   - Witness: ZMod 3, moves ±1, non-constant p. λ is not invariant, and the invariant probability is
+     explicit.
+2. **Duality.** ∫(L_α h)f dλ = ∫h(P_α f) dλ (`MeasurePreserving.integral_comp`). Hence λ̂ = hλ is
+   invariant iff L_α h = h `[P bahsoun2005position Lemma 3.1(iii)]`.
+3. **F1** as a pointwise identity of measures, `egfKernel Φ α x = c • egfKernel Φ w x + (1−c) •
+   egfKernel Φ β x`, or with `Kernel.withDensity`. Also `IsLambdaPreserving α → IsLambdaPreserving β`.
+4. **λ-preserving comparisons `[D]`.** P_β is a contraction of L²(λ) (Cauchy–Schwarz plus
+   S_β = 1). Then, with lean-egf's `OneSidedGap`, `NormGap` and `PowContraction`:
+   - `OneSidedGap (P_w) g → OneSidedGap (P_α) (1 − c(1−g))`;
+   - `NormGap (P_w) ρ → NormGap (P_α) (cρ + 1 − c)`;
+   - `PowContraction (P_w) m θ → PowContraction (P_α) m (1 − c^m(1−θ))`.
+
+   The 𝕋² corollary, from `minimalMoves_normGap`: αᵢ ≥ a λ-preserving ⇒ 1 − ‖P_α|L²₀‖ ≥ 23a/660.
+5. **F4.** Both identities for any invariant λ̂: integral algebra, Σαᵢ = 1, and invariance applied to
+   f and f².
+6. **F5 `[D]`**: one-sided gap(P_α; λ̂) ≥ (c·m/M)·gap(P_w; λ) and the squared-norm form with c²m/M,
+   from B5, `integral_mono` and the variance bound var_λ̂ ≤ M·var_λ.
+7. **Equivalence (Kozlov-type, general Γ) `[D]`.** λ̂ ≪ λ invariant, αᵢ > 0 and the moves ergodic
+   imply λ ≪ λ̂. Combined with F3, any absolutely continuous invariant λ̂ feeds
+   `universal_iff_ergodic`.
+8. **Conductance class `[D]`.**
+   - Reversibility of `condMeasure` (change of variables), hence `Kernel.Invariant` and
+     `Kernel.IsReversible`.
+   - The density bounds [a/A, A/a].
+   - **‖P_α|L²₀(λ̂)‖ ≤ 1 − (a/A)(1 − ‖P_u|L²₀(λ)‖)**.
+   - The 𝕋² corollary 1 − e^{−2B}·23/2640 for edge-symmetric logits and symmetric translations.
+9. **Near-constant theorem `[D]`.**
+   - ‖L_α − L_w‖ ≤ δ and ‖L_α|L²₀(λ)‖ ≤ ρ_w + δ.
+   - Existence of h by a Neumann series (`NormedRing.summable_geometric_of_norm_lt_one`, or
+     `ContractingWith.fixedPoint`), with ‖h − 1‖₂ ≤ δ/(1 − ρ_w − δ).
+   - h ≥ 0 (limit of L_αⁿ1), λ̂ ~ λ (B7), and L²(λ)-decay at rate ρ_w + δ.
+   - The 𝕋² corollary: δ < 23/2640.
+10. **Refutations `[D]`.**
+    - (a) No λ-preserving family contracts on average: no continuous r with r(t) < t satisfies
+      Σαᵢ(x)d(Φᵢx, Φᵢy) ≤ r(d(x, y)) when λ is not a Dirac mass `[szarek2003invariant note]`. Uses
+      `IsCompact.exists_isMinOn` and `MeasurePreserving.integral_comp`.
+    - (b) `¬ Kernel.IsIrreducible (egfKernel …) λ` for an atomless λ, because orbits are countable.
+    - (c) `Kernel.Invariant (egfKernel …) (Measure.dirac 0)` for linear torus moves, so uniqueness
+      among all probabilities fails.
+    - (d) The ZMod 3 witness of B1.
+    - (e) The directed 3-cycle: a one-sided gap without convergence. lean-egf's ZMod 3 rotation in
+      Bridges already plays this role.
+11. **Peskun for symmetric families `[D choi2017metropolis note]`**: dirForm(P_α) ≥ dirForm(M₁) with
+    conductances min{ραᵢ, (ρα_ī)∘Φᵢ}. Needs a.e. freeness.
+
+**C. Named cited Props (exact statements).** Each has hypotheses on Γ = ℤ, and none touches EGF's
+non-abelian families.
+1. **`ConzeGuivarchThm31`** `[V conze2000marches Thm 3.1(2)]`.
+   - Hypotheses: (X, µ) a probability space, T an invertible µ-preserving ergodic map, p, q
+     measurable, p + q = 1, p, q > 0. Put h := p/(q∘T) and let hₖ be its multiplicative cocycle.
+   - Conclusion: a P-invariant probability equivalent to µ exists iff one of:
+     - (i) Σₖ∫hₖ dµ < ∞;
+     - (ii) Σₖ∫hₖ⁻¹ dµ < ∞;
+     - (iii) h = (φ∘T)/φ with φ > 0 µ-integrable.
+2. **`ConzeGuivarchCor58`** `[V conze2000marches Cor. 5.8]`.
+   - Hypotheses: T = R_θ an irrational rotation of 𝕋¹, h of bounded variation.
+   - Conclusion: Pν = ν has a unique solution, which is non-atomic, and Cesàro means converge
+     uniformly on C(𝕋¹).
+   - Moreover, if ∫log h = 0 and h is not a λ-integrable coboundary, ν ⊥ λ.
+3. **`ConzeGuivarchSingularExample`** `[V conze2000marches §5.3]`: for p = 2/3·1_{[0,½)} +
+   1/3·1_{[½,1)} and every irrational θ, the invariant probability is singular. This is the
+   refutation witness that positive weights do not give λ̂ ~ λ (v2 Theorem B.1's hypothesis).
+4. **`DolgopyatGoldsheidUniquelyErgodic`** `[V dolgopyat2019invariant §6.2.3, m = 1]`.
+   - Hypotheses: X compact metric, T a uniquely ergodic homeomorphism, p continuous with
+     ε ≤ p ≤ 1 − ε, and ∫log(p/q) dµ ≠ 0.
+   - Conclusion: an invariant density exists and is continuous.
+5. **`CzudekNonUniqueness`** `[V czudek2025simple Thm 1(2)]`: for every d ≥ 2 there are α ∈ 𝕋^d with
+   1, α₁, …, α_d rationally independent and an analytic symmetric p : 𝕋^d → (0, 1) with at least two
+   ergodic stationary measures. It is a witness only.
+6. **Not recommended:** Kaloshin–Sinai and Sinai 1999 (`[S]`, primary texts unread); Kozlov's
+   uniqueness (B7 proves the general version).
+
+**D. Comparison constants.**
+
+| class | hypothesis | conclusion | grade |
+|---|---|---|---|
+| λ-preserving, αᵢ ≥ c·wᵢ | S_α = 1 | one-sided ≥ c·gap₁(P_w); 1 − ‖P_α‖ ≥ c(1 − ‖P_w‖); ‖P_α^m‖ ≤ 1 − c^m(1 − ‖P_w^m‖), on L²₀(λ) | `[D]` |
+| general, invariant λ̂ with mλ ≤ λ̂ ≤ Mλ, αᵢ ≥ c·wᵢ | — | one-sided ≥ (cm/M)·gap₁(P_w); 1 − ‖P_α‖² ≥ (c²m/M)(1 − ‖P_w‖²), on L²₀(λ̂) | `[V]` framework, `[D]` constants |
+| conductance, cᵢ ∈ [a, A], symmetric family | — | dλ̂/dλ ∈ [a/A, A/a]; ‖P_α|L²₀(λ̂)‖ ≤ 1 − (a/A)(1 − ‖P_u|L²₀(λ)‖) | `[V]` λ̂, `[D]` gap |
+| near-constant | ρ_w + δ < 1 | ‖L_α|L²₀(λ)‖ ≤ ρ_w + δ; ‖dλ̂/dλ − 1‖₂ ≤ δ/(1 − ρ_w − δ) | `[D]` |
+| 𝕋², S^{±1}, T^{±1}, every translation | ρ_u ≤ 1 − 23/2640 (lean-egf) | δ < 23/2640; λ-preserving: gap ≥ 23a/660; conductance with logits in [−B, B]: ‖P_α‖ ≤ 1 − e^{−2B}·23/2640 | `[D]` |
+
+**E. Suggested order.**
+1. A1–A2, B1–B3: F2, the duality and F1, with the ZMod 3 and refutation witnesses B10.
+2. A3, B4: the λ-preserving class, which reuses every round-1–3 gap as is. This is the cheapest
+   route to "gap for state-dependent α".
+3. A5, B5–B7: F4, F5 and equivalence.
+4. A4, B8: the conductance class. This is the one design in which a trained head has an explicit λ̂
+   and a certified gap.
+5. B9: the near-constant theorem with the 𝕋² constant.
+6. C3–C5 as cited witnesses; C1–C2 only if a Γ = ℤ statement is wanted.
+
+**F. What stays open for Lean.** These have no literature to formalize:
+- λ̂ for weights far from constant on non-abelian Γ;
+- L^∞ density bounds;
+- a gap on L²₀(λ̂) outside the three classes.
+
+A Lean target there would be research, not formalization.

@@ -162,6 +162,7 @@ The rest of the paper uses (SG) to prove a CLT, a local limit theorem, recurrenc
 - [[parzanchevski2017super]]: an explicit non-normal family of rotations with r(P|L²₀) < 1 but ‖P|L²₀‖ = 1. This illustrates why (SG) is stated as a spectral radius. Consistent.
 - [[schmidt1981amenability]]: gap ⇒ strong ergodicity but not conversely, matching CG's "(SG) ⇒ strong ergodicity". Consistent.
 - Internal: the paper says "d ≥ 3" in §2 and "d ≥ 2" in §4.4 for SU(d) (see Limitations).
+- [[conze2000marches]] (round 4): the same authors had already treated Open Question 3 for Γ = ℤ (moves T, T⁻¹ with weights p, q > 0) in 2000. An invariant probability equivalent to λ exists iff a drift summability condition holds or, in the centred case, a cohomological equation has an integrable solution, and it can be singular even for analytic p bounded below. This paper does not cite it. For non-abelian Γ the question stays open (round 4).
 
 ## Open questions
 - **An effective Cor. 3.12.** Given a Kazhdan constant κ for ({g_i}, ρ₀) and a word-length bound expressing each g_i through (supp µ)^m, bound r(P|L²₀) explicitly. A reader's sketch to verify: if e ∈ supp µ^m with mass w > 0 and (supp µ)^m generates Γ with bounded word length L, then P^m = wI + (1 − w)Q has a one-sided bound derived from κ/L, and the lazy bound gives ‖P^m|L²₀‖ < 1 explicitly.
