@@ -1,0 +1,192 @@
+{
+ "package": "T-egf-sg-r6-dense",
+ "target": "T-egf-sg-r6-dense",
+ "files": [
+  "scaffold/EGFScaffold/SpectralGap/R6Dense.lean"
+ ],
+ "module": "EGFScaffold.SpectralGap.R6Dense",
+ "imports": [
+  "EGF.SpectralGapSO3",
+  "EGF.SphereDense",
+  "EGF.SphereFamilies",
+  "EGF.SpectralGap.RefuteSpherePlane",
+  "EGF.SpectralGap.CitedBourgainGamburdNorm"
+ ],
+ "builds": true,
+ "build_checks": "lake env lean (also -DwarningAsError=true): no error, no warning; flock /tmp/lean-egf-build.lock lake build EGFScaffold.SpectralGap.R6Dense: built, nothing upstream rebuilt",
+ "sorry_count": 0,
+ "axioms": {
+  "sweep": "/tmp/r6dense/Sweep.lean: import EGF + import EGFScaffold.SpectralGap.R6Dense, #print axioms on all 48 declarations of the file",
+  "result": "all 48 depend on exactly [propext, Classical.choice, Quot.sound]; the joint import compiles, so no name clashes with the strict library"
+ },
+ "labels": [
+  {
+   "label": "theo:universality_sphere",
+   "tex_lines": [
+    305,
+    308
+   ],
+   "other_lines_used": {
+    "496": "the six pi/4 rotations of the S^2 experiments",
+    "828": "algebraic",
+    "832-833": "the cited spectral-gap reformulation (gap consequences)",
+    "836": "the technical condition"
+   },
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.r6",
+    "EGF.r3",
+    "EGF.exists_irrational_rotX_mul_rotY",
+    "EGF.dense_closure_rotX_rotY_pi_div_four",
+    "EGF.r6_dense",
+    "EGF.r3_dense",
+    "EGF.closure_range_r3",
+    "EGF.r6_inv",
+    "EGF.not_r3_inv",
+    "EGF.r6_algebraic",
+    "EGF.r3_algebraic",
+    "EGF.isPrintedSphereCondition_r6",
+    "EGF.isKernelErgodic_r6",
+    "EGF.isKernelErgodic_r3",
+    "EGF.universality_sphere_r6",
+    "EGF.universality_sphere_r3",
+    "EGF.universality_sphere_of_record_r6",
+    "EGF.universality_sphere_r6_l2",
+    "EGF.universality_sphere_r3_l2",
+    "EGF.not_isUniversalFamilyEps_constSphericalModelAt_r6",
+    "EGF.hasBGSpectralGap_r6",
+    "EGF.hasBGSpectralGap_r3",
+    "EGF.hasNormGap_r6",
+    "EGF.hasNormGap_r6_of_norm",
+    "EGF.isSummablyL2Mixing_r6",
+    "EGF.spectralRadiusLt_r6",
+    "EGF.r3_differences_dense",
+    "EGF.hasNormGap_r3",
+    "EGF.spectralRadiusLt_r3"
+   ],
+   "hypotheses": [
+    {
+     "paper": "main.tex:836 'stable by inverse' at R6",
+     "here": "proved",
+     "note": "EGF.r6_inv"
+    },
+    {
+     "paper": "main.tex:836 'the group generated ... is dense in SO(d,R)' at R6 (SO(3) for S^2, C-32's index)",
+     "here": "proved, no hypothesis",
+     "note": "EGF.r6_dense, in the exact hypothesis shape of EGF.hasBGSpectralGap_sphere_three and EGF.hasNormGap_sphere_three: Dense ((Subgroup.closure (Set.range r6) : Subgroup (SO 3)) : Set (SO 3)). R_x(pi/4), R_y(pi/4) alone already suffice (EGF.dense_closure_rotX_rotY_pi_div_four)"
+    },
+    {
+     "paper": "main.tex:828/836 algebraic coefficients at R6",
+     "here": "proved",
+     "note": "entries 0, 1, +-sqrt2/2 (EGF.r6_algebraic, via Real.isAlgebraic_cos_rat_mul_pi); EGF.isPrintedSphereCondition_r6 packages the three clauses"
+    },
+    {
+     "paper": "main.tex:305 conclusion 'universal EGF family'",
+     "here": "strengthened (inherited)",
+     "note": "only in the corrected form of record: IsRichSphericalModel r6 F (C-31) is a hypothesis of universality_sphere_r6 / universality_sphere_of_record_r6, as in EGF.universality_sphere; non-vacuous at the L2 model (universality_sphere_r6_l2). The printed form is refuted at R6 (not_isUniversalFamilyEps_constSphericalModelAt_r6)"
+    },
+    {
+     "paper": "main.tex:833 'has a spectral gap' (the route of l.836)",
+     "here": "strengthened",
+     "note": "BourgainGamburdTheorem1 (or BourgainGamburdNorm), DEC-187 named Props, are hypotheses of every gap statement and never proved; one-sided HasBGSpectralGap and two-sided N2 HasNormGap on the real L2_0(sigma), constant weights 1/p, existence only"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "main.tex:496 with l.303, l.307 and l.836: the experiments' own family R6 (a rotation of angle pi/4 about each axis and its inverse) meets the whole technical condition of l.836: stable under inverse, entries algebraic (0, 1, +-sqrt2/2), and dense in SO(3). The paper uses but never states or proves the density; it is proved here with no hypothesis (EGF.r6_dense). So the corrected Theorem 3.6 (C-28, C-31, C-49: families rich at R6) covers the S^2 experiments (EGF.universality_sphere_r6, EGF.universality_sphere_of_record_r6), the uniform EGF kernel of R6 is ergodic (EGF.isKernelErgodic_r6), and under Bourgain-Gamburd's Theorem 1 (named Prop) it has the one-sided and the norm gap, summable L2 mixing and Gelfand radius < 1 (EGF.hasBGSpectralGap_r6, EGF.hasNormGap_r6, EGF.isSummablyL2Mixing_r6, EGF.spectralRadiusLt_r6).",
+    "main.tex:305 with l.836 (C-31) at the paper's own family: the printed Theorem 3.6 fails at R6. R6 meets l.836 (EGF.isPrintedSphereCondition_r6), yet the constant-heads model at R6 is not epsilon-universal (EGF.not_isUniversalFamilyEps_constSphericalModelAt_r6). An instance of C-31 at l.496's family; no new entry.",
+    "main.tex:496 and l.308 (p = 4, 'two generators and their inverse'): two of the six rotations already suffice. R_x(pi/4) and R_y(pi/4) generate a dense subgroup of SO(3) (EGF.dense_closure_rotX_rotY_pi_div_four), so {R_x(pi/4)^+-1, R_y(pi/4)^+-1} is a p = 4 family meeting l.836 with algebraic entries. R3 (the three without inverses, the ablation's family) generates the same group as R6 (EGF.closure_range_r3).",
+    "main.tex:496: every generator of R6 has finite order 8 (angle pi/4, a rational multiple of pi), but R_x(pi/4) R_y(pi/4) has infinite order. Its trace is sqrt2 + 1/2, so its angle theta has cos theta = sqrt2/2 - 1/4, and theta/pi is irrational because 2 cos theta = sqrt2 - 1/2 is not an algebraic integer (EGF.exists_irrational_rotX_mul_rotY). Relevant to the ablation's angle-type comparison (R6 against W6): the generators' rational angles do not keep the group from being dense.",
+    "main.tex:832-833 (the hypothesis 'for all i there is j with Phi_i^{-1} = Phi_j'): R3 is not stable under inverse (EGF.not_r3_inv), so it is outside the printed reformulation. Yet under Theorem 1 alone it has the two-sided norm gap, through the density of its differences Phi_i Phi_j^{-1} (EGF.r3_differences_dense, EGF.hasNormGap_r3), and hence Gelfand radius < 1 (EGF.spectralRadiusLt_r3). No Benoist-de Saxce Prop is needed for R3, although the roadmap's family mapping planned to use one."
+   ],
+   "questions": [
+    "main.tex:496 'a rotation of angle pi/4 around each of the three axes plus their respective inverse': the axes are read as the coordinate axes of R^3, and the rotations as right-handed, with the matrices of rotX and rotZ (EGF/SphereDense.lean) and of rotY (EGF/SpectralGap/RefuteSpherePlane.lean, the ablation code's sign). EGF.r6 is in the ablation's order x, x^-1, y, y^-1, z, z^-1. Neither the handedness nor the order changes the set or the generated subgroup, so density, inverse-stability and algebraicity do not depend on this reading. The uniform kernel does not depend on the order either.",
+    "'has a spectral gap' (main.tex:833): the existing readings are kept, not new ones. The one-sided form is Bourgain-Gamburd's HasBGSpectralGap; the two-sided form is N2, the norm of P_0 = markovOp_0 on the real L2_0(sigma), with constant weights 1/p, as in EGF.SpectralGap.CitedBourgainGamburdNorm.",
+    "R3 is the ablation's family (configs/ablation_generators_sphere.toml), not the paper's. Its statements are given because the roadmap asks for r3_dense. Whether they belong to the paper's ledger row is the author's call."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "EGF.SO.coe_inv",
+  "EGF.conj_apply_two_two",
+  "EGF.mulVec_col_two_of_eq_conj_rotZ",
+  "EGF.exists_conj_rotZ",
+  "EGF.trace_conj_rotZ",
+  "EGF.irrational_of_not_isIntegral_two_mul_cos",
+  "EGF.not_isIntegral_sqrt_two_sub_half",
+  "EGF.rotX_eq_conj_rotZ",
+  "EGF.eq_top_of_rotZ_mem",
+  "EGF.eq_top_of_conj_rotZ_mem_of_entry",
+  "EGF.eq_top_of_conj_rotZ_mem",
+  "EGF.conj_rotZ_mem_topologicalClosure",
+  "EGF.dense_of_conj_rotZ_mem",
+  "EGF.dense_of_not_isIntegral_trace",
+  "EGF.rotY_add",
+  "EGF.trace_rotX_mul_rotY_pi_div_four",
+  "EGF.coe_rotX_mul_rotY_neg_pi_div_four",
+  "EGF.coe_rotY_mul_rotZ_neg_pi_div_four",
+  "EGF.sq_conj_rotY_mul_rotZ_apply_two_two_le"
+ ],
+ "all_decls": [
+  "EGF.SO.coe_inv",
+  "EGF.conj_apply_two_two",
+  "EGF.mulVec_col_two_of_eq_conj_rotZ",
+  "EGF.exists_conj_rotZ",
+  "EGF.trace_conj_rotZ",
+  "EGF.irrational_of_not_isIntegral_two_mul_cos",
+  "EGF.not_isIntegral_sqrt_two_sub_half",
+  "EGF.rotX_eq_conj_rotZ",
+  "EGF.eq_top_of_rotZ_mem",
+  "EGF.eq_top_of_conj_rotZ_mem_of_entry",
+  "EGF.eq_top_of_conj_rotZ_mem",
+  "EGF.conj_rotZ_mem_topologicalClosure",
+  "EGF.dense_of_conj_rotZ_mem",
+  "EGF.dense_of_not_isIntegral_trace",
+  "EGF.rotY_add",
+  "EGF.r6",
+  "EGF.r3",
+  "EGF.trace_rotX_mul_rotY_pi_div_four",
+  "EGF.exists_irrational_rotX_mul_rotY",
+  "EGF.dense_closure_rotX_rotY_pi_div_four",
+  "EGF.r6_dense",
+  "EGF.closure_range_r3",
+  "EGF.r3_dense",
+  "EGF.r6_inv",
+  "EGF.not_r3_inv",
+  "EGF.r6_algebraic",
+  "EGF.r3_algebraic",
+  "EGF.isPrintedSphereCondition_r6",
+  "EGF.coe_rotX_mul_rotY_neg_pi_div_four",
+  "EGF.coe_rotY_mul_rotZ_neg_pi_div_four",
+  "EGF.sq_conj_rotY_mul_rotZ_apply_two_two_le",
+  "EGF.r3_differences_dense",
+  "EGF.isKernelErgodic_r6",
+  "EGF.isKernelErgodic_r3",
+  "EGF.universality_sphere_r6",
+  "EGF.universality_sphere_r3",
+  "EGF.universality_sphere_of_record_r6",
+  "EGF.universality_sphere_r6_l2",
+  "EGF.universality_sphere_r3_l2",
+  "EGF.not_isUniversalFamilyEps_constSphericalModelAt_r6",
+  "EGF.hasBGSpectralGap_r6",
+  "EGF.hasBGSpectralGap_r3",
+  "EGF.hasNormGap_r6",
+  "EGF.hasNormGap_r6_of_norm",
+  "EGF.isSummablyL2Mixing_r6",
+  "EGF.spectralRadiusLt_r6",
+  "EGF.hasNormGap_r3",
+  "EGF.spectralRadiusLt_r3"
+ ],
+ "corrections_anchored": [
+  "C-31 (adopted): a further instance at the paper's own S^2 family, EGF.not_isUniversalFamilyEps_constSphericalModelAt_r6 (no new entry)",
+  "C-28 / C-49 (density form of the corrected Theorem 3.6): now instantiated at the experiments' family l.496, EGF.universality_sphere_r6 and EGF.universality_sphere_of_record_r6 (no new entry)",
+  "No corrections entry is written; none waits on this target (no v2 sentence claims the density; v2 l.354 states the condition, l.581 the six rotations, per the roadmap)"
+ ],
+ "kb_proposals": [
+  "Density in SO(3) with no second explicit axis: a subgroup that contains R_x(pi/2), R_y(pi/2) and some M with tr M - 1 not an algebraic integer is dense (EGF.dense_of_not_isIntegral_trace). The pieces: every rotation is k R_z(theta) k^-1 (EGF.exists_conj_rotZ), its trace is 1 + 2 cos theta (EGF.trace_conj_rotZ), and Niven's integrality half (Real.isIntegral_two_mul_cos_rat_mul_pi) covers algebraic, non-rational cosines (EGF.irrational_of_not_isIntegral_two_mul_cos). A subgroup containing every R_z(t) and one gamma with gamma_22^2 <= 1/2 is SO(3), closed or not (EGF.eq_top_of_rotZ_mem).",
+  "Non-symmetric families: hasNormGap_sphere_three_of_dense_differences needs the differences Phi_i Phi_j^-1 to be dense. Get that from EGF.eq_top_of_conj_rotZ_mem_of_entry with one irrational difference and one difference g satisfying <u, g u>^2 <= 1/2 for its axis u. Compute u from the fixed-vector equations (EGF.mulVec_col_two_of_eq_conj_rotZ). Template: EGF.r3_differences_dense.",
+  "Pitfall: `set K := (k : Matrix ..)` does not capture `↑k i j` terms that a later simp produces, and linear_combination then sees mismatched atoms. Use `generalize (k : Matrix (Fin 3) (Fin 3) ℝ) i j = u at h ⊢` (and `generalize Real.sqrt 2 = r`) before linear_combination or nlinarith. IsIntegral.exists_int_iff_exists_rat (Mathlib/NumberTheory/Niven.lean) turns a rational algebraic integer into an integer."
+ ],
+ "notes": "Route differs from the roadmap's (3). The roadmap conjugates the axis by R_z(pi/4). Here the axis u of R_x(pi/4) R_y(pi/4) is not needed explicitly. The quarter turns R_x(pi/2), R_y(pi/2) (squares of generators) move u by angles of cosine u_0^2 and u_1^2, one of which is at most 1/2. EGF.eq_top_of_rotZ_mem then closes with so3_euler and the identity R_x(t) = R_z(pi/2) R_x(pi/2) R_z(t) R_x(pi/2)^-1 R_z(pi/2)^-1. For the record, the angle between u ∝ (1, 1, sqrt2 - 1) and R_z(pi/4) u is about 43 degrees. Reuse: rotY, coe_rotY (RefuteSpherePlane) and rotY_neg' (CitedBourgainGamburdNorm, now strict) are imported; no rotY is redeclared; rotY_add is new here. axisZ, oct6, unitZ and sphereLinear were not needed. Duplicate definitions: the in-progress scaffold file scaffold/EGFScaffold/SpectralGap/SphereTests.lean (another closer) declares EGF.r6Rot and EGF.r3Rot with literally the same bodies as EGF.r6 and EGF.r3 here. There is no name clash, but at graduation one pair should become the other (e.g. r6Rot := r6, equal by rfl). Gap statements: hasNormGap_r6 / isSummablyL2Mixing_r6 / spectralRadiusLt_r6 use the strict EGF.SpectralGap.CitedBourgainGamburdNorm (hasNormGap_sphere_three, symmetric-dense shape). hasNormGap_r3 uses hasNormGap_sphere_three_of_dense_differences with EGF.r3_differences_dense. Not provided: summable L2 mixing for R3 (the strict isSummablyL2Mixing_sphere_three needs symmetry; it would follow from hasNormGap_r3 by the proof pattern of that theorem); no number for any gap (Bourgain-Gamburd is ineffective); BenoistDeSaxceSO3 does not exist at this pin. For T-egf-ablation-generators-gaps: R6 and R3 move from 'no statement' to density, ergodicity and epsilon-universality (unconditional), and to the existence of one-sided and norm gaps under BourgainGamburdTheorem1. The file passes -DwarningAsError=true."
+}

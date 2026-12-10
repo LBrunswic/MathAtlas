@@ -29,3 +29,4 @@ import EGF.LossLandscape
 import EGF.SpectralGap.TorusDomination
 import EGF.SpectralGap.Certificates
 import EGF.SpectralGap.CitedBourgainGamburdNorm
+import EGF.SpectralGap.R6Dense
