@@ -70,3 +70,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0061](entries/0061-alpha-invariance.md) | pattern | State-dependent weights: S_α, L_α, F2 (λ invariant iff S_α = 1 a.e.), iterates without invariance, the AlphaCycle3 witness |
 | [0062](entries/0062-bds-symmetric-prop.md) | pattern | A cited Prop is an instance of what the source proves: BdS symmetric, the m-word reduction, Remark 1, the BG route on S² |
 | [0063](entries/0063-alpha-kozlov.md) | pattern | Kozlov for EGF policies: invariant λ̂ ≪ λ equivalent, unique, ergodic; B.1 from λ̂ ≪ λ; pure types under Barnsley's hypothesis |
+| [0064](entries/0064-alpha-lambda-preserving.md) | pattern | λ-preserving state-dependent weights: the split c π_w + (1 − c) π_β, gaps linear in c, C-30's criterion for α(x) |

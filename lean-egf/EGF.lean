@@ -36,3 +36,4 @@ import EGF.SpectralGap.EstimatorTorus
 import EGF.SpectralGap.CitedBenoistDeSaxce
 import EGF.Alpha.Invariance
 import EGF.Alpha.Kozlov
+import EGF.Alpha.LambdaPreserving
