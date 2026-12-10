@@ -20,3 +20,5 @@ import EGF.SpectralGapSO3
 import EGF.SpectralGap.Operators
 import EGF.SpectralGap.BurgerCones
 import EGF.SpectralGap.SphereMoments
+import EGF.SpectralGap.Bridges
+import EGF.SpectralGap.RefuteSpherePlane

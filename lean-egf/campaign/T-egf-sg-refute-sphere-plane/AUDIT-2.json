@@ -1,0 +1,71 @@
+{
+ "target": "T-egf-sg-refute-sphere-plane",
+ "package": "lean-egf",
+ "auditor_round": 2,
+ "file": "scaffold/EGFScaffold/SpectralGap/RefuteSpherePlane.lean",
+ "verdict": "minor",
+ "summary": "The fix round fixes all four AUDIT-1 findings, the major one included. REPORT.json no longer claims ||P0|| = 1 for position-dependent weights. Every ablation row says the runs use the learned position-dependent softmax head, and configs/ablation_generators_sphere.toml:53 confirms that. Every 'no gap' claim is qualified to N1-N5, with N6 unformalized and only N1 for position-dependent weights. The checklist now uses kb 0006's markers, and the master added the rotY dependency to the roadmap. The code is unchanged: with comments stripped, the current file is byte-identical to the audited version (1024 non-blank code lines, same sha256). The module builds, has 0 sorry and uses only the standard axioms (96/96), and nothing outside the target's two paths changed. What remains is wording and bookkeeping: two two-rotation docstrings still say 'any weights' without 'constant', so the fix_round change log overstates; one checklist cell states the unformalized two-cap fact as 'is false'; the REPORT's line count is stale; and the covered_by lists for Oct6/AxisZ are incomplete. None of this is false mathematics.",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Still unmarked: the module docstring has no ``**`label`**``, and the label line `main.tex:830` sits at char 220. The status not-attempted is unchanged. The statements are AUDIT-1's, untouched (see code_identity), so AUDIT-1's faithfulness reading of items (1)-(4) stands. The docstrings now describe what those statements prove, weights included. (a) Every operator statement (markovOp, markovOp0, avgOp) takes constant alpha : iota -> R. The checklist marks that as the single '⚠ strengthened' row (l.36), and SCOPE l.51-52 discloses it. (b) The raw statements take measurable alpha_i(x). For two rotations they give only the isometric mean-zero test function (l.936-941: ||P|| >= 1, no norm gap, explicitly 'Not ||P|| = 1'). For the controls and for R^n they give only N1 (l.51, l.578-580, l.1259-1263). (c) The '⚠ weakened (assumes less)' rows (l.30, 31, 33, 35) are true generalizations: SO(n) with n odd, S^{n-1} with n odd, any rotations about one axis with any constant weights, R^n with n >= 1. Row (2) is '✓ carried' with constant weights, which is what the roadmap's item (2) states (markovOp0 with alpha0, alpha1 >= 0 summing to 1). Row 37 ('⚠ replaced', the test function) is a proof device, not a hypothesis, and was already accepted in AUDIT-1. Docstring contract (kb 0006/0015): title, label line, verbatim quotes, checklist, '## SCOPE (disclosed)' at char 3453 and 'Provenance: mathlib' at char 7130, both under 8000."
+  }
+ ],
+ "audit1_followup": [
+  {
+   "audit1": "major (REPORT.json: ||P0|| = 1 claimed for position-dependent weights; 'uniform weights 1/2 as run'; Haar2 'every weights')",
+   "status": "fixed",
+   "evidence": "findings[1] (REPORT l.253) now reads '||P0|| = 1 for constant weights >= 0 summing to 1, uniform or not. For position-dependent weights the same f is an isometric mean-zero test function ... It does not give = 1: sigma is not invariant, and ||P|| there can exceed 1, up to sqrt 2'. The so3Pair row (l.97) says 'exact for constant weights ... The ablation runs use the learned position-dependent softmax head (configs/ablation_generators_sphere.toml:53). For those weights only the isometric mean-zero test function is proved'. The Haar2 row (l.105) says 'every constant weights ... For the learned position-dependent head of the runs, only ||P|| >= 1 and no N2'. Deliverable (2) (l.50) and C-79 in corrections_anchorable ('The same holds for position-dependent weights, where ||T|| >= 1', meaning N = 1 never suffices) are correct. The C-79 sentence also holds for the transfer operator: QPQf = f o a for the witness. The AxisZ, Oct6 and R^2 rows name the learned head. No remaining claim of = 1 for non-constant weights (searched with a regex over the whole REPORT). The sqrt 2 claim is true: Jensen gives ||Pf||^2 <= sum_i ||f o Phi_i||^2 = 2||f||^2. AUDIT-1's two-cap weights alpha0 = 1_{a^{-1}S} are measurable and attain it, with Pf of mean zero when S and ab^{-1}S are disjoint (rechecked)."
+  },
+  {
+   "audit1": "minor ('no gap in any notion'; 'the route of l.273-274 cannot reach this family')",
+   "status": "fixed",
+   "evidence": "findings[0] (l.252) reads 'no gap in any notion N1-N5 on L^2(R^2) ... N6 is not formalized. So the spectral-gap route of main.tex:273-274 cannot reach this family in the one-sided reading for any weights, nor in any reading N1-N5 for constant weights ... Position-dependent weights are not covered in readings N2-N5'. That is AUDIT-1's suggested qualification. The family rows and the docstrings of noGap_axisZ (l.682), noGap_oct6 (l.836), noGap_markovOp_translations (l.1346), noGap_sphere_of_invariant (l.560) and the section header (l.93) say N1-N5 and N6 not formalized. For the controls the weights are constant (noGap_rotZ_family and noGap_sphere_of_invariant), and position-dependent weights get N1 only. Leftover wording: see minor finding 1 (l.173 'every gap notion', and the title)."
+  },
+  {
+   "audit1": "minor (checklist markers inverted)",
+   "status": "fixed",
+   "evidence": "The generalizations are now '⚠ weakened (assumes less)' (l.30, 31, 33, 35). The one '⚠ strengthened' row is l.36: constant weights in every operator statement, with the raw ones taking measurable alpha_i(x). That follows kb 0006 (lean-causal/kb/entries/0006-docstring-contract.md)."
+  },
+  {
+   "audit1": "minor (rotY declared twice by T-egf-sg-r6-dense)",
+   "status": "fixed (by the master, roadmap)",
+   "evidence": "papers/egf/programme/roadmap.toml, T-egf-sg-r6-dense: depends = [\"T-egf-sg-refute-sphere-plane\"], status planned. Its evidence ends 'reuse its rotY after it graduates instead of declaring another' (commit 3ffb7df0)."
+  }
+ ],
+ "code_identity": "The audited version was recovered from /tmp/rsp/before_fix1.lean, the closer's copy taken at 02:23:24, one minute after AUDIT-1. It matches AUDIT-1's account exactly: checklist rows at l.30/31/33/35 marked '⚠ strengthened', rotY at l.724, 'Covers the ablation's so3Pair and Haar2' at l.910-911, '## SCOPE' at char 3013, 96 declarations. The plain diff touches only module-docstring lines (30-36, 50-51, 60-63, 72), the section header at l.90/93, and theorem docstrings (l.557-561, 598-602, 679-682, 833-836, 910-915, 935-941, 1340-1346). I stripped /- ... -/ and -- comments and dropped blank lines: both versions then have 1024 lines, identical, with the same sha256 prefix 3e9bfacfb984b612. The declaration set equals REPORT labels[0].decls (96 = 96), and every EGF.* name the REPORT mentions exists in the file or, for hasBGSpectralGap_so3Pair, in EGF/SpectralGapSO3.lean:721.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "commands": [
+   "PATH=$HOME/.elan/bin:$PATH flock /tmp/lean-egf-build.lock taskset -c 0-11 lake build EGFScaffold.SpectralGap.RefuteSpherePlane: Build completed successfully (3208 jobs), exit 0",
+   "flock ... lake env lean -DwarningAsError=true scaffold/EGFScaffold/SpectralGap/RefuteSpherePlane.lean: exit 0, no output",
+   "grep -w sorry: 1 hit, l.41, the SCOPE sentence 'No `sorry`'; no admit, axiom, native_decide, implemented_by or extern in the code",
+   "/tmp/rsp-audit2/Probe.lean (import EGF + the module; #print axioms on all 96 declarations): 96 x [propext, Classical.choice, Quot.sound]; the joint import with EGF typechecks",
+   "/tmp/rsp-audit2/Inst.lean: noGap_sphere_of_invariant at oct6 with any constant weights, not_hasBGSpectralGap_egfKernel_sphere_of_invariant at oct6 and axisZ with measurable position-dependent weights, and exists_isometric_testFn_egfKernel_two_rotations at so3Pair all typecheck: the REPORT's Oct6/AxisZ rows hold by instantiation. Probe directory deleted afterwards."
+  ]
+ },
+ "scope": "git status --short is unchanged from the session's starting snapshot. The files under the hub modified since AUDIT-1 (02:22:22) are this target's REPORT.json and RefuteSpherePlane.lean; the sibling closers' Bridges.lean, RefuteTorus.lean and their campaign files; and papers/egf/programme/roadmap.toml, the master's committed edit, clean in git. Nothing attributable to this closer lies outside its two paths: no EGF/**, lakefile, scaffold root, kb or paper edit.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/RefuteSpherePlane.lean:876, :903-904, :173, :31, :5; REPORT.json:315 (fix_round.changes[1])",
+   "what": "Residual docstring wording after the fix; nothing in it is false mathematics. (a) :903-904 (norm_markovOp0_two_rotations_eq_one_of_odd) still says 'any weights alpha0, alpha1 >= 0 summing to 1 (uniform or not)', and :876 (abs_add_le_...) says 'any real weights'. Both statements take constant alpha : Fin 2 -> R, so they are true, but they lack the word 'constant' that the fix round added at :912-915. That makes fix_round.changes[1]'s 'The two-rotation docstrings say constant weights' true of one docstring out of three. (b) :173 'Almost invariant vectors kill every gap notion' (the enumeration after it is N1-N4); the section header above it was changed to 'every notion N1-N5'. The module title :5 keeps the roadmap's unqualified 'no gap'. (c) :31 says that for position-dependent weights '`= 1` is false there'. That is true as a denial of the universal claim, but the counterexample is AUDIT-1's informal two-cap argument and is not formalized. In the checklist, which the ledger reads, ':62 ||P|| can exceed 1' is the exact form.",
+   "fix": "Docstrings only. ':876 any real constant weights'. ':903 any constant weights alpha0, alpha1 >= 0'. ':173 kill every gap notion N1-N5 (N6 not formalized)'. ':31 = 1 can fail there (sigma is not invariant; AUDIT-1's two-cap example, not formalized)'. Optionally qualify the title as '... no gap (N1-N5) ...'. Then make fix_round.changes[1] match."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-sg-refute-sphere-plane/REPORT.json:8 (\"lines\"), :309 (notes), :108-122 (families AxisZ, Oct6, covered_by)",
+   "what": "Bookkeeping. (a) \"lines\": 1391 and notes 'One file, 1391 lines' are stale: the fix round added docstring lines, and the file now has 1397. (b) The Oct6 row claims 'exact for constant weights (uniform 1/6 included)' and the raw N1 'for any measurable position-dependent weights'. Its covered_by lists only EGF.noGap_oct6, which is the uniform 1/6 case. Likewise the AxisZ row's raw N1 cites the general theorem in its text but not in covered_by. Both claims are true by one-line instantiation (checked in /tmp: noGap_sphere_of_invariant and not_hasBGSpectralGap_egfKernel_sphere_of_invariant with octPoly_rotSphere_oct6, or with rotLIE_axisZ_unitZ), but no named declaration covers them.",
+   "fix": "Set \"lines\": 1397 and the notes count. Add EGF.noGap_sphere_of_invariant and EGF.not_hasBGSpectralGap_egfKernel_sphere_of_invariant to the Oct6 covered_by, and the latter to AxisZ's, each with '(instantiated with octPoly / unitZ)'. Or state the constant-weight and raw Oct6 instances as one-line corollaries."
+  }
+ ],
+ "report_checks": {
+  "ablation_weights": "configs/ablation_generators_sphere.toml:53: weights = 'alpha(s): the learned softmax head (state-dependent, main.tex:219)'. Only [moves] varies between arms, so so3Pair, Haar2, AxisZ and Oct6 all run the learned head. configs/ablations_r2.toml trains an alpha MLP with 8 trainable translations. The REPORT's rows now say so.",
+  "findings_true": "Finding 1 (R^2) is true as now scoped. Finding 2 is true, with the position-dependent clause corrected. The sqrt 2 bound is sharp for measurable weights.",
+  "fix_round_entry": "Present (REPORT.fix_round, round 1). It is accurate except for the 'two-rotation docstrings' sentence (minor finding 1)."
+ }
+}

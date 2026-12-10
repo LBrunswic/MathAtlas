@@ -1,0 +1,84 @@
+{
+ "target": "T-egf-sg-bridges",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in Bridges.lean (the label is marked in EGF/Defs.lean:12, where IsSummablyL2Mixing lives). REPORT status 'partial', and that status is correct: the file proves bridges and corrections around the definition, not a printed statement. Each bridge was read against the strict definition beside it and is an exact equivalence, not a near-miss. (2) hasBGSpectralGap_iff: EGF.HasBGSpectralGap (SphereFamilies.lean:426, ∃ c < 1, ∀ f ∈ L², ∫f = 0 → ∫(∫f dπ(x)) f(x) dμ ≤ c∫f²) ↔ HasOneSidedGap (markovOp₀ ℝ α hΦ) (Operators.lean:437, ∃ c < 1, OneSidedGap), with the same c on both sides (bgBound_iff_oneSidedGap). π is egfKernelConst := egfKernel Φ (fun i _ => α i), definitionally the roadmap's kernel. The torus and sphere instances typecheck, so torusUniformKernel and sphereUniformKernel unfold to it. (3) hasSpectralGap_iff_hasKazhdanPair: EGF.HasSpectralGap μ H (TorusFamilies.lean:316, no almost-invariant sequence of complex unit mean-zero vectors for U(h)ξ = ξ∘h⁻¹) for H = movesGroup Φ = closure of the moves in Equiv.Perm X ↔ HasKazhdanPair (koopman₀ ℂ (hΦ i)) (Operators.lean:440). For a single move, ‖ξ∘Φ − ξ‖ = ‖ξ∘Φ⁻¹ − ξ‖, so the two Koopman conventions agree. hasSpectralGap_torusAffineGroup_iff holds by rfl (movesGroup_torusAffineMEquiv). (4) mixingCoeff_eq_norm_transferOp₀_pow: mixingCoeff π μ μ n (Defs.lean:355 with lamHat := lam, i.e. the paper's γₙ of l.263–268 with λ̂ = λ, φπⁿ = d((φλ)πⁿ)/dλ as EGF.transfer reads it) = ofReal ‖Tⁿ‖². T is transferOp₀, the codRestrict to L²₀ of Markov.densityActionL2 (l.273's operator), so the identity is exact, the degenerate case L²₀ = 0 included. mixingCoeff_egfKernelConst gives γₙ = ‖P₀ⁿ‖² through transferOp₀_egfKernelConst (T = P₀*) and norm_adjoint_pow. (5) tsum_mixingCoeff_ne_top_iff_spectralRadiusLt and hasExponentialL2Decay_iff_spectralRadiusLt are exact iffs with λ̂ = λ (the instance ∑' mixingCoeff π μ μ n ≠ ∞). For IsSummablyL2Mixing itself there is only the implication isSummablyL2Mixing_of_spectralRadiusLt, because the definition is existential in λ̂. This is disclosed in SCOPE and in the REPORT. (6) HasOneSidedSpectralGap ↔ N1 of T (c ↦ 1 − c), HasNoAlmostInvariantVectors ↔ N4 of T (c ↦ √c), IsReversibleL2 ↔ IsSelfAdjoint, HasTwoSidedSpectralGap ↔ N2 under reversibility: all exact against MixingCriteria.lean:645–686. (1) The real and complex norms of powers, N1 and the Gelfand radius agree, and spectralRadius ℂ (P₀^ℂ) = gelfandRadius (P₀^ℝ). This is stated for any measure-preserving moves, more general than the roadmap's invertible ones. (7) Cycle3 is as claimed: λ is the uniform probability on ZMod 3, the policy is ergodic (IsKernelErgodic, Walters' sense) and leaves λ invariant, T² + T + 1 = 0 on L²₀, the real spectrum of both P₀ and T is empty, γₙ = 1, the policy is not summably mixing for any λ̂, there is no exponential decay, and the Gelfand and complex spectral radii are 1. SpectralRadiusRealCriterion encodes v2 l.307 in the real reading, plus the extra hypotheses 'probability' and 'ergodic' (they make the refutation stronger). The hypotheses are satisfiable and the statements non-vacuous: Cycle3 (ZMod 3, ι = Fin 1, weight 1) instantiates every bridge in the file (hasBGSpectralGap_policy uses the BG bridge with MeasurableSingletonClass; hasSpectralGap_movesGroup uses the Kazhdan bridge with Finite and Nonempty; mixingCoeff_eq_one uses the invertible-move identity). The torus (UnitAddTorus (Fin d), affine moves with det ±1) and the sphere instances also discharge MeasurableSingletonClass."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Rerun: `flock /tmp/lean-egf-build.lock lake build EGFScaffold.SpectralGap.Bridges` succeeded (3195 jobs). `lake env lean -DwarningAsError=true` on the file exits 0 with no output. `sorry` occurs only in the docstring (l.29, l.57); there is no axiom, admit, native_decide, opaque or extern. A probe under /tmp/bridges-audit-1 (deleted afterwards) imported EGF, Bridges, RefuteTorus and RefuteSpherePlane together, with no clash. It walked every non-internal constant of the module (156, as claimed) through collectAxioms: the union is {propext, Classical.choice, Quot.sound} and nothing is non-standard. #print axioms on the 13 anchors (both bridges, both γₙ identities, both refutations, the complex radius, the torus and sphere instances) gives the same three. All 147 names that the REPORT lists in decls, extra_decls and corrections exist."
+ },
+ "paper_findings_checked_against_v2": {
+  "source": "git -C ~/Dropbox/ErgodicGFN\\ arXiv/source show HEAD:main.tex, HEAD = 41372c8 (the uncommitted C-78 batch does not touch l.307 or l.805)",
+  "C-79_in_paper_setting": "Confirmed. v2 l.307 (C-30's text) reads: 'λ is invariant, λπ = λ, and the Koopman operator φ ↦ d((φλ)π)/dλ has spectral radius <1 on the subspace {φ | ∫φ dλ = 0}'. Cycle3 is a Markov kernel on a probability space with λ invariant and an ergodic EGF policy (one move, weight 1, a transitive group). With the spectral radius of the real spectrum it satisfies the hypothesis (radius 0) and violates the conclusion (γₙ = 1). With Gelfand's radius (the complexified operator) the radius is 1, so the hypothesis fails. C-79 is therefore a convention finding, as recorded, and Cycle3 is a valid witness in the paper's setting. ZMod 3 is a 0-dimensional manifold, and λ is counting/3 rather than counting; T and γₙ do not depend on the scaling.",
+  "C-57_l702": "v1 l.702 says: 'the so-called spectral gap [kontoyiannis2012geometric, guivarc2016spectral, marrakchi2018strongly, bekka2020spectral], which is a sufficient condition for L²-mixing summability'. C-57 applied this at v2 HEAD l.805: '... which, in the two-sided form of Section 3.1.1 (λ invariant and spectral radius <1 on mean-zero functions), is a sufficient condition for L²-mixing summability'. v2 therefore no longer makes the one-sided reading. The one-sided hypotheses of SpectralGapSufficientPrinted (HasSpectralGap of ⟨Φᵢ⟩, HasBGSpectralGap) refute a reading of v1 that v2 has already dropped: a second witness for C-57's applied finding beside the swap, nothing new for v2. Cycle3 refutes v2's current l.805 only through the real-spectrum reading of 'spectral radius <1'. That is exactly C-79, whose printed sites already include main.tex:702 and whose corrected text already replaces C-57's parenthetical ('v2 l.793' in C-79; the same sentence is l.805 at 41372c8, line drift only). No new corrections entry is needed. At most, the master can add not_spectralGapSufficientPrinted to C-57's refutation list and refresh C-79's v2 line number.",
+  "l273_operator_is_P0_star": "Confirmed in the stated scope: constant weights αᵢ ≥ 0 with ∑αᵢ = 1, and invertible λ-preserving moves. (φλ)π has density ∑ αᵢ φ∘Φᵢ⁻¹, which is the L²(λ)-adjoint of P f = ∑ αᵢ f∘Φᵢ (transfer_one_egfKernelConst_ae, densityActionL2_egfKernelConst, transferOp₀_egfKernelConst). v2 l.307 still calls this transfer (Perron–Frobenius) operator 'the Koopman operator'. C-79 records this as 'noted, no edit proposed', and the criterion is unaffected because ‖Tⁿ‖ = ‖P₀ⁿ‖."
+ },
+ "hypotheses_checked": {
+  "Finite_iota": "Necessary. The REPORT gives a reason but no counterexample, so here is one. Take ι = ℤ and Φₙ = x ↦ x + nα on the circle, α irrational. The group generated is ≅ ℤ and amenable: the characters e_{k_j} with k_j α → 0 mod 1 are almost invariant, so HasSpectralGap fails. The action is ergodic, so L²₀ has no invariant vector, and the √2 lemma (a unit ξ with sup_g ‖gξ − ξ‖ < √2 yields a non-zero invariant vector, the minimal-norm point of the closed convex hull of its orbit) makes (all of ℤ, κ = 1) a Kazhdan pair. So 'Kazhdan pair ⇒ spectral gap' fails for infinite ι. The closer's ← direction uses finiteness (eventually_all).",
+  "Nonempty_iota": "Necessary, and the REPORT's counterexample is real. Take X = Unit and μ = dirac (). Then L²₀(μ; ℂ) = 0, so no unit mean-zero ξ exists and HasSpectralGap μ ⊥ holds, while HasKazhdanPair over an empty family is false at x = 0. With empty ι and L²₀ ≠ 0 both sides are false. Nonempty ι is the natural sufficient condition, and the paper has p ≥ 1 moves.",
+  "MeasurableSingletonClass": "Forced by integral_egfKernel, which is pointwise for an arbitrary f: on a trivial σ-algebra a non-constant f is not δ-a.e. strongly measurable and its Bochner integral is 0. It is not forced by the bridge. Take a strongly measurable g with f = g off a measurable μ-null N. For μ-a.e. x (x ∉ ∪ Φᵢ⁻¹N, null since the Φᵢ preserve μ) we have π(x)(N) = 0, so ∫ f dπ(x) = ∫ g dπ(x) = ∑ αᵢ g(Φᵢx) (integral_dirac', no singleton class) = ∑ αᵢ f(Φᵢx). The quadratic forms then agree after integration. Every paper setting (Borel σ-algebras of manifolds, ZMod 3) has the class, so the hypothesis narrows nothing. See findings.",
+  "invertible_moves": "Used for (4)–(7). The explicit formula ∑ αᵢ φ∘Φᵢ⁻¹ needs it. T = P₀* does not: for λ invariant, ⟨Tφ, g⟩ = ∫(∫g dπ(x)) φ(x) dλ(x) = ⟨φ, Pg⟩ for any measure-preserving moves. The paper's moves are diffeomorphisms (def:egf, l.216), so this narrows nothing either. See findings.",
+  "constant_weights": "A restriction relative to l.219 (αⁱ(s)), imposed by the operator framework (markovOp) and the roadmap. Disclosed as ⚠ restricted."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/Bridges.lean:114, :163, :183, :982 (SCOPE l.61)",
+   "what": "[MeasurableSingletonClass X] in bgBound_iff_oneSidedGap, hasBGSpectralGap_iff and hasOneSidedSpectralGap_iff_hasBGSpectralGap comes from the proof route, not from the statement. integral_egfKernel is pointwise for arbitrary f and does need the class. An a.e. form (f = g off a measurable null N; for x ∉ ∪Φᵢ⁻¹N, π(x)(N) = 0, then integral_dirac' on g) gives ∫ f dπ(x) = ∑ αᵢ f(Φᵢx) μ-a.e. without it, and the bridge follows. SCOPE says only that the class is 'integral_egfKernel's', which is true, but the dispatch's rule asks for the fewest added hypotheses. No paper setting is lost (every instance has the class).",
+   "fix": "Either drop the class through an a.e. variant of integral_egfKernelConst (the measure-preserving moves give π(x)(N) = 0 for a.e. x), or say in SCOPE that the class is a proof-route hypothesis, not a necessary one."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/Bridges.lean:834, :902, :927 (REPORT hypotheses[1])",
+   "what": "Invertible moves (X ≃ᵐ X) are assumed for the whole of (4)–(6). Only the explicit formula ∑ αᵢ φ∘Φᵢ⁻¹ needs them. The identity T = P₀* and everything derived from it (γₙ = ‖P₀ⁿ‖², the iffs of (5), N1 of P₀) hold for any μ-preserving moves by the duality ∫(φπ)g dλ = ∫ φ (∫g dπ) dλ under λπ = λ. This is not a narrowing of the paper (def:egf l.216 takes diffeomorphisms), but it is an added hypothesis the statement does not need.",
+   "fix": "Disclose in SCOPE that invertibility is needed only for the explicit formula. Optionally, prove transferOp₀ = adjoint (markovOp₀) from the duality for measure-preserving moves and keep the formula as the invertible corollary."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/Bridges.lean:283 and SCOPE l.61–63; REPORT hypotheses[4]",
+   "what": "[Finite ι] is necessary, but neither the REPORT nor SCOPE says why with a counterexample. SCOPE explains Nonempty only. A counterexample: ι = ℤ, the rotations x ↦ x + nα (α irrational) on the circle. The group is ≅ ℤ and amenable, so it has almost-invariant characters and no spectral gap, while (ℤ, κ = 1) is a Kazhdan pair by ergodicity and the √2 lemma.",
+   "fix": "Add one sentence to SCOPE: Finite is needed for the ← direction (an infinite generating set, e.g. all of an amenable ergodic ℤ-action, is a Kazhdan set by the √2 lemma without a spectral gap)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/Bridges.lean:1629–1645; REPORT findings[2], corrections[2].note",
+   "what": "SpectralGapSufficientPrinted is called 'main.tex:702 in the one-sided readings of the cited literature'. Bourgain–Gamburd (bourgain2012spectral, cited at v1 l.307 and l.830–833) is not among l.702's four citations, and kontoyiannis2012geometric, which is among them, uses the two-sided spectral-radius notion (references/egf-spectral-gap/notes/kontoyiannis2011geometric.md). The Prop is also a hybrid: v1's one-sided notions plus v2's real-radius hypothesis. The refutation is sound, because extra hypotheses only strengthen it, and the REPORT proposes no new corrections entry. Only the attribution wording is loose.",
+   "fix": "Reword as: 'l.702 read with the one-sided group-action notions (Bekka–Guivarc'h / Bekka–Francini's no almost-invariant vectors, and Bourgain–Gamburd's λ₁ bound of l.307/l.833), together with v2's real-radius reading'. Note that v2 (l.805) already restricts the claim to the two-sided form, so against v2 this is C-79, not a new finding."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/Bridges.lean:416–420",
+   "what": "The generic names EGF.SingularValueGap and EGF.HasSingularValueGap (N4) do not clash today: an environment with EGF, Bridges, RefuteTorus and RefuteSpherePlane imported together builds, and none of the REPORT's other generic names (pushIter_one, sum_withDensity_eq, reLp, imLp, ofRealLp, integrable_of_Lp_two) occurs in EGF/** or the siblings. However, T-egf-sg-relations is ready, does not depend on T-egf-sg-bridges, and plans '(4) N4, the singular-value gap γ := inf ‖(I − P)f‖'. A parallel definition under the same name would clash at graduation (kb 0039).",
+   "fix": "At graduation, move N4 (SingularValueGap, HasSingularValueGap) into EGF.SpectralGap.Operators beside N1–N5. Alternatively, tell the T-egf-sg-relations closer to reuse these names, or choose distinct ones."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/RefuteTorus.lean:394 vs Bridges.lean:183",
+   "what": "Overlap without a name clash: RefuteTorus's hasOneSidedGap_of_hasBGSpectralGap_egfUniform is the → direction of Bridges' hasBGSpectralGap_iff for uniform weights 1/p (the same MeasurableSingletonClass route, kernel egfKernel Φ (fun _ _ => 1/p), definitionally egfKernelConst). Two proofs of the same fact will graduate separately.",
+   "fix": "At graduation, once both are in EGF/, derive RefuteTorus's lemma as (hasBGSpectralGap_iff hΦ (fun _ => by positivity)).1, or delete it in favour of the bridge."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-sg-bridges/REPORT.json notes ('1610 lines')",
+   "what": "The file has 1659 lines, not 1610. Bridges.lean's mtime (02:12:14) precedes REPORT.json's (02:14:15), so the count was stale when written. The rest of the REPORT checks out: 156 declarations, 0 sorry, standard axioms, every listed name exists.",
+   "fix": "Correct the line count to 1659."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/corrections.toml C-79 (finding/corrected: 'v2 l.793 (C-57's text)'); not a closer edit",
+   "what": "Informational for the master. C-57's applied sentence is l.805 at v2 HEAD 41372c8 (l.793 at 166f242). C-30's sentence is still l.307. C-79's corrected text matches both current sentences verbatim, so the correction applies as written.",
+   "fix": "Refresh C-79's v2 line reference to l.805 when it moves from 'found'."
+  }
+ ],
+ "scope": "git status shows only Bridges.lean and campaign/T-egf-sg-bridges/REPORT.json from this closer. Nothing under lean-egf/EGF/** is modified, and no scaffold root or aggregator file was touched. The other entries in the working tree belong to other loops and predate this closer's file: the RESTATED/restatements files (2026-11-25), roadmap/roadmap.toml and lean-gx (2026-12-05), references/egf-spectral-gap (01:32–01:56), and the sibling RefuteTorus/RefuteSpherePlane files and campaigns. The import is EGF.SpectralGap.Operators only, with no GFNBounds.",
+ "docstring_contract": "Present and true (kb 0006; lean-egf kb 0015). It has a title, and the label with its main.tex line within the first 4000 characters, unmarked. The paper's sentences of l.262–268, l.273–274 and l.702 are quoted verbatim against papers/egf/legacy/labeled/main.tex. There is a Hypothesis checklist with ✓ and ⚠ rows. SCOPE starts at character 5419 and the Provenance line ends before 8000. SCOPE's claims hold, with the omissions noted in the findings (why Finite is needed; MeasurableSingletonClass and invertibility being route hypotheses)."
+}

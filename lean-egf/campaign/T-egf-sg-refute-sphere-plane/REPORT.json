@@ -1,0 +1,320 @@
+{
+ "package": "T-egf-sg-refute-sphere-plane",
+ "target": "T-egf-sg-refute-sphere-plane",
+ "files": [
+  "scaffold/EGFScaffold/SpectralGap/RefuteSpherePlane.lean"
+ ],
+ "module": "EGFScaffold.SpectralGap.RefuteSpherePlane",
+ "lines": 1391,
+ "builds": true,
+ "build_command": "flock /tmp/lean-egf-build.lock lake build EGFScaffold.SpectralGap.RefuteSpherePlane (taskset -c 0-11): success, only this module built, nothing upstream rebuilt; `lake env lean -DwarningAsError=true` on the file: no warning, no linter message",
+ "sorry_count": 0,
+ "axioms": {
+  "method": "#print axioms on all 96 declarations of the module, in /tmp/rsp/sweep.lean importing EGF and EGFScaffold.SpectralGap.RefuteSpherePlane together (run from lean-egf with lake env lean); scripts/AxiomSweep.lean does not reach this module (kb 0039)",
+  "declarations_swept": 96,
+  "all": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "outside_standard": []
+ },
+ "name_clash_check": "every declaration name grepped (whole word) in lean-egf/EGF/** and in the sibling scaffold files SpectralGap/Bridges.lean and SpectralGap/RefuteTorus.lean as they stood at report time: none; `import EGF` + this module typecheck together. The siblings are still being written: recheck at graduation (generic names: not_hasKazhdanPair_iff_almostInvariant, not_hasKazhdanPair_of_fixed, noGap_avgOp_of_not_hasKazhdanPair, realToL2, integral_euclidean_prod, opNorm_le_one_of_norm_apply_eq, nonempty_of_sum_weights_eq_one)",
+ "imports": [
+  "EGF.SpectralGap.Operators",
+  "EGF.SpectralGapSO3"
+ ],
+ "deliverables": [
+  {
+   "item": "(1) exists_fixed_unit_vector: every A ∈ SO 3 fixes a unit vector",
+   "status": "closed",
+   "decls": [
+    "EGF.exists_fixed_unit_vector",
+    "EGF.det_sub_one_eq_zero_of_odd"
+   ],
+   "note": "strengthened to SO(n), n odd: A − 1 = A(1 − A)ᵀ gives det(A − 1) = det(1 − A) = (−1)ⁿ det(A − 1); Matrix.exists_mulVec_eq_zero_iff"
+  },
+  {
+   "item": "(2) norm_markovOp₀_two_rotations_eq_one: any a, b ∈ SO 3, α₀, α₁ ≥ 0 summing to 1, ‖P₀‖ = 1 on L²₀(sphereVolume 3)",
+   "status": "closed",
+   "decls": [
+    "EGF.norm_markovOp₀_two_rotations_eq_one",
+    "EGF.norm_markovOp₀_two_rotations_eq_one_of_odd",
+    "EGF.abs_add_le_norm_markovOp₀_two_rotations",
+    "EGF.exists_sphereLinear_comp_eq",
+    "EGF.not_hasNormGap_two_rotations",
+    "EGF.norm_markovOp₀_so3Pair_eq_one",
+    "EGF.exists_isometric_testFn_egfKernel_two_rotations",
+    "EGF.integral_sphereLinear"
+   ],
+   "note": "over 𝕜 = ℝ and ℂ, constant weights; for S^{n−1}, n odd; ‖P₀‖ ≥ |α₀ + α₁| for any real constant weights. For measurable position-dependent weights the raw form gives only an isometric mean-zero test function (∫ f dπ(x) = f(ax), ∫(Pf)² = ∫f²): ‖P‖ ≥ 1, no norm gap. It does not give ‖P‖ = 1, since σ is not invariant and ‖P‖ can exceed 1 (AUDIT-1). Closes the SCOPE item of EGF/SpectralGapSO3.lean ('‖P‖ = 1 on L²₀(σ) for every family with p = 2 (AUDIT-1; not formalized)') for constant weights."
+  },
+  {
+   "item": "(3) the non-ergodic controls AxisZ and Oct6: ¬ HasBGSpectralGap (sphereUniformKernel …) σ, ‖P₀‖ = 1, no N1–N5",
+   "status": "closed",
+   "decls": [
+    "EGF.noGap_axisZ",
+    "EGF.noGap_rotZ_family",
+    "EGF.axisZ",
+    "EGF.noGap_oct6",
+    "EGF.oct6",
+    "EGF.rotY",
+    "EGF.octPoly",
+    "EGF.octPoly_rotSphere_oct6",
+    "EGF.octPoly_nonconst",
+    "EGF.noGap_sphere_of_invariant",
+    "EGF.not_hasBGSpectralGap_egfKernel_sphere_of_invariant",
+    "EGF.not_hasBGSpectralGap_sphereUniformKernel_of_invariant"
+   ],
+   "note": "each theorem gives: ¬ HasBGSpectralGap of the uniform kernel, ¬ HasKazhdanPair (N5), ‖P₀ᵐ‖ = 1 for all m, ¬ HasOneSidedGap (N1), ¬ HasNormGap (N2), ¬ HasPowContraction and ¬ SpectralRadiusLt _ 1 (N3), Gelfand radius 1, and N4 inline (∀ δ > 0, ∃ f ≠ 0, ‖f − P₀f‖ < δ‖f‖). Oct6's invariant is g = x₀²x₁²x₂² minus its mean, no moment used (g(e₀) = 0, g(2/3, 2/3, 1/3) = 16/729). Generalized (assumes less): any rotations about one axis with any constant weights; any continuous non-constant invariant function on any S^{n−1}. Raw form (N1 only) for every EGF kernel with measurable weights. N6 is not formalized."
+  },
+  {
+   "item": "(4) ℝ² translations: ¬ HasBGSpectralGap raw (infinite μ) and sup over unit f of Re⟪Pf, f⟫ = 1",
+   "status": "closed",
+   "decls": [
+    "EGF.not_hasBGSpectralGap_translations",
+    "EGF.not_hasBGSpectralGap_paper_plane_family",
+    "EGF.noGap_markovOp_translations",
+    "EGF.exists_almostInvariant_translations",
+    "EGF.planeTestFn",
+    "EGF.integral_planeTestFn_add_mul",
+    "EGF.integral_boxFn_shift_mul",
+    "EGF.integral_boxDipole_add_mul",
+    "EGF.integral_euclidean_prod",
+    "EGF.sum_mul_ge_of_weights"
+   ],
+   "note": "for ℝⁿ, n ≥ 1 ([NeZero n]). Raw: any p translations, any measurable weights αᵢ(x) ≥ 0 summing to 1 (the paper's softmax head), via the pointwise AM–GM bound sum_mul_ge_of_weights. Raw form gives N1 only. Operator form (constant weights α ≥ 0, ∑ = 1, the added hypothesis) on L²(ℝⁿ; 𝕜): ¬ HasKazhdanPair, ‖Pᵐ‖ = 1, no N1, N2, N3, Gelfand radius 1, N4, and IsLUB {Re⟪Pf, f⟫ : ‖f‖ = 1} 1. The roadmap's test function 1_Q − 1_{Q+(3R,0)} is replaced by φ(x₀)∏_{i≠0}1_{[0,R]}(xᵢ), φ = 1_{[0,R]} − 1_{[2R,3R]} (= 1_Q − 1_{Q+(2R,0)} at n = 2), a product so that Fubini gives ∫F(x+b)F(x) = 2∏(R − |bᵢ|) for |bᵢ| ≤ R."
+  }
+ ],
+ "families": [
+  {
+   "family": "so3Pair",
+   "covered_by": [
+    "EGF.norm_markovOp₀_so3Pair_eq_one",
+    "EGF.norm_markovOp₀_two_rotations_eq_one",
+    "EGF.not_hasNormGap_two_rotations"
+   ],
+   "result": "exact for constant weights: ‖P₀‖ = 1 on L²₀(σ), over ℝ and ℂ, for uniform weights 1/2 (the cited theorems' αⁱ = 1/p) and for every constant weights ≥ 0 summing to 1; no norm gap (N2). The ablation runs use the learned position-dependent softmax head (configs/ablation_generators_sphere.toml:53). For those weights only the isometric mean-zero test function is proved (EGF.exists_isometric_testFn_egfKernel_two_rotations): ‖P‖ ≥ 1, no N2; ‖P‖ can exceed 1 there. Not decided here: the one-sided gap (exists under BourgainGamburdTheorem1 for uniform weights, EGF.hasBGSpectralGap_so3Pair) and the spectral radius (N3)."
+  },
+  {
+   "family": "Haar2",
+   "covered_by": [
+    "EGF.norm_markovOp₀_two_rotations_eq_one",
+    "EGF.exists_isometric_testFn_egfKernel_two_rotations"
+   ],
+   "result": "exact for constant weights: ‖P₀‖ = 1 for every pair of SO(3) and every constant weights ≥ 0 summing to 1. For the learned position-dependent head of the runs, only ‖P‖ ≥ 1 and no N2 (the isometric test function). The theorems hold for the exact rotations that the committed floating-point matrices round; nothing is claimed of the floats themselves (orthogonal only to 1e-9). N1 and N3 are not decided."
+  },
+  {
+   "family": "AxisZ",
+   "covered_by": [
+    "EGF.noGap_axisZ",
+    "EGF.noGap_rotZ_family"
+   ],
+   "result": "exact for constant weights (uniform 1/2 included): no gap in N1–N5 (N6 not formalized), ‖P₀ᵐ‖ = 1 for all m. For any measurable position-dependent weights, including the learned head of the runs: the raw HasBGSpectralGap (N1) is false (EGF.not_hasBGSpectralGap_egfKernel_sphere_of_invariant, F = x₂ minus its mean). N2–N5 are not formalized for position-dependent weights."
+  },
+  {
+   "family": "Oct6",
+   "covered_by": [
+    "EGF.noGap_oct6"
+   ],
+   "result": "exact for constant weights (uniform 1/6 included): no gap in N1–N5 (N6 not formalized), ‖P₀ᵐ‖ = 1 for all m (x₀²x₁²x₂² minus its mean is invariant). For any measurable position-dependent weights, including the learned head: the raw HasBGSpectralGap (N1) is false. N2–N5 are not formalized for position-dependent weights."
+  },
+  {
+   "family": "ℝ² translations (family (c); the paper's 8 translations, main.tex:1210–1211)",
+   "covered_by": [
+    "EGF.not_hasBGSpectralGap_paper_plane_family",
+    "EGF.not_hasBGSpectralGap_translations",
+    "EGF.noGap_markovOp_translations"
+   ],
+   "result": "for any translation vectors (trained or not). Any measurable position-dependent weights (the paper's and the ablation's softmax head): no one-sided gap, raw N1 (EGF.not_hasBGSpectralGap_paper_plane_family). Constant weights ≥ 0 summing to 1: no gap in N1–N5 on L²(ℝⁿ) and sup Re⟪Pf, f⟫ = 1. N6 is not formalized; N2–N5 are not formalized for position-dependent weights."
+  },
+  {
+   "family": "Haar4, Haar12, R6, R3, W6, so3Witness",
+   "covered_by": [],
+   "result": "not addressed by this target (p ≥ 3 or inverse-stable families; the degree-one witness does not apply)."
+  }
+ ],
+ "labels": [
+  {
+   "label": "theo:spectral_gap_sphere",
+   "tex_lines": [
+    830,
+    831,
+    832,
+    833,
+    834,
+    1210,
+    1211
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "decls": [
+    "EGF.abs_add_le_norm_markovOp₀_two_rotations",
+    "EGF.axisZ",
+    "EGF.boxDipole",
+    "EGF.boxFn",
+    "EGF.boxFn_add_mul",
+    "EGF.coeFn_realToL2",
+    "EGF.coe_rotY",
+    "EGF.continuous_octPoly",
+    "EGF.continuous_sphereLinear",
+    "EGF.det_sub_one_eq_zero_of_odd",
+    "EGF.exists_almostInvariant_translations",
+    "EGF.exists_fixed_unit_vector",
+    "EGF.exists_isometric_testFn_egfKernel_two_rotations",
+    "EGF.exists_meanZero_invariant_sphere",
+    "EGF.exists_sphereLinear_comp_eq",
+    "EGF.inner_realToL2",
+    "EGF.integrable_boxFn",
+    "EGF.integrable_boxFn_add_mul",
+    "EGF.integrable_euclidean_prod",
+    "EGF.integrable_planeFactor_add_mul",
+    "EGF.integrable_planeTestFn_add_mul",
+    "EGF.integral_boxDipole",
+    "EGF.integral_boxDipole_add_mul",
+    "EGF.integral_boxFn_shift_mul",
+    "EGF.integral_euclidean_prod",
+    "EGF.integral_planeTestFn",
+    "EGF.integral_planeTestFn_add_mul",
+    "EGF.integral_realToL2",
+    "EGF.integral_sphereLinear",
+    "EGF.integral_sq_pos_sphere_of_continuous",
+    "EGF.isLUB_re_inner_avgOp_of_not_hasKazhdanPair",
+    "EGF.koopman_realToL2",
+    "EGF.measurable_boxDipole",
+    "EGF.measurable_boxFn",
+    "EGF.measurable_planeFactor",
+    "EGF.measurable_planeTestFn",
+    "EGF.memLp_boxFn",
+    "EGF.memLp_planeFactor",
+    "EGF.memLp_planeTestFn",
+    "EGF.memLp_two_sphere_of_continuous",
+    "EGF.ne_zero_of_almostInvariant",
+    "EGF.noGap_avgOp_of_not_hasKazhdanPair",
+    "EGF.noGap_axisZ",
+    "EGF.noGap_markovOp₀_of_invariant",
+    "EGF.noGap_markovOp_translations",
+    "EGF.noGap_oct6",
+    "EGF.noGap_rotZ_family",
+    "EGF.noGap_sphere_of_invariant",
+    "EGF.nonempty_of_sum_weights_eq_one",
+    "EGF.norm_avgOp_apply_sub_le",
+    "EGF.norm_avgOp_pow_apply_sub_le",
+    "EGF.norm_markovOp₀_so3Pair_eq_one",
+    "EGF.norm_markovOp₀_two_rotations_eq_one",
+    "EGF.norm_markovOp₀_two_rotations_eq_one_of_odd",
+    "EGF.norm_realToL2_sq",
+    "EGF.not_hasBGSpectralGap_egfKernel_of_invariant",
+    "EGF.not_hasBGSpectralGap_egfKernel_sphere_of_invariant",
+    "EGF.not_hasBGSpectralGap_paper_plane_family",
+    "EGF.not_hasBGSpectralGap_sphereUniformKernel_of_invariant",
+    "EGF.not_hasBGSpectralGap_translations",
+    "EGF.not_hasKazhdanPair_iff_almostInvariant",
+    "EGF.not_hasKazhdanPair_koopman₀_of_invariant",
+    "EGF.not_hasKazhdanPair_of_fixed",
+    "EGF.not_hasNormGap_two_rotations",
+    "EGF.oct6",
+    "EGF.octPoly",
+    "EGF.octPoly_nonconst",
+    "EGF.octPoly_rotSphere_oct6",
+    "EGF.octPoly_rotSphere_of_cos_eq_zero",
+    "EGF.opNorm_le_one_of_norm_apply_eq",
+    "EGF.planeFactor",
+    "EGF.planeTestFn",
+    "EGF.planeTestFn_add_mul",
+    "EGF.realToL2",
+    "EGF.realToL2_congr",
+    "EGF.realToL2_mem_L2Zero",
+    "EGF.realToL2_sub",
+    "EGF.rotLIE_axisZ_unitZ",
+    "EGF.rotLIE_inv_apply",
+    "EGF.rotLIE_mul",
+    "EGF.rotLIE_one",
+    "EGF.rotLIE_rotZ_unitZ",
+    "EGF.rotLIE_symm_apply",
+    "EGF.rotSphere_rotX_coord",
+    "EGF.rotSphere_rotY_coord",
+    "EGF.rotSphere_rotZ_coord",
+    "EGF.rotY",
+    "EGF.rotY_mem",
+    "EGF.sphereLinear",
+    "EGF.sphereLinear_invariant_of_fixed",
+    "EGF.sphereLinear_nonconst",
+    "EGF.sphereLinear_rotSphere",
+    "EGF.sphereLinear_self_ne_zero",
+    "EGF.sum_mul_ge_of_weights",
+    "EGF.unitZ",
+    "EGF.unitZ_ne_zero"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "main.tex:1210–1211: the paper's ℝ² experiments use 8 translations only. For any translation vectors and any softmax weights αᵢ(x), the EGF kernel has no one-sided spectral gap in the raw form (N1, EGF.not_hasBGSpectralGap_paper_plane_family). With constant weights it has no gap in any notion N1–N5 on L²(ℝ²) (EGF.noGap_markovOp_translations); N6 is not formalized. So the spectral-gap route of main.tex:273–274 cannot reach this family in the one-sided reading for any weights, nor in any reading N1–N5 for constant weights. The infinite Lebesgue measure is a separate obstacle. Position-dependent weights are not covered in readings N2–N5.",
+    "main.tex:830–833 and the audit witness of EGF/SpectralGapSO3.lean: for two rotations a, b and Pf = α₀ f∘a + α₁ f∘b, the witness f = ⟨·, u⟩ needs u fixed by ab⁻¹ (equivalently by ba⁻¹, its inverse, as the audit wrote); a fixed vector of a⁻¹b does not work in general. For constant weights Pf = (α₀ + α₁) f∘a, so ‖P₀‖ ≥ |α₀ + α₁|, and ‖P₀‖ = 1 for constant weights ≥ 0 summing to 1, uniform or not. For position-dependent weights the same f is an isometric mean-zero test function (∫(Pf)² = ∫f²), which gives ‖P‖ ≥ 1 on mean-zero functions and no norm gap. It does not give = 1: σ is not invariant, and ‖P‖ there can exceed 1, up to √2 (AUDIT-1's two-cap counterexample). f has mean zero on every sphere by the antipodal symmetry."
+   ],
+   "questions": [
+    "'Any weights' in (4): read as weights αᵢ ≥ 0 summing to 1 (constant in the operator statements, measurable position-dependent in the raw ones). With weights not summing to 1 the statement can fail (all weights 0 give P = 0, which has HasBGSpectralGap with c = 0), and egfKernel truncates negative weights to 0.",
+    "'L²₀' for the infinite Lebesgue measure: read as L²(ℝⁿ) itself in the operator statements (bekka2016spectral setting (A)); the raw HasBGSpectralGap keeps its mean-zero restriction, and the test functions have mean zero.",
+    "'No notion N1–N5': N1 read as OneSidedGap (operator) and HasBGSpectralGap (raw); N3 as both HasPowContraction and SpectralRadiusLt _ 1 (Gelfand radius); N4, which has no operator-level definition in lean-egf yet (T-egf-sg-relations), is stated inline as ∀ δ > 0, ∃ f ≠ 0, ‖f − Pf‖ < δ‖f‖. N6 is not formalized.",
+    "Oct6: read from configs/ablation_generators_sphere.toml (axes x, y, z, angle 90°, with inverses, in the order x, x⁻¹, y, y⁻¹, z, z⁻¹), with rotY's sign from src/egf_repro/moves.py rotation('y', t) = [[c, 0, s], [0, 1, 0], [−s, 0, c]]. The invariant g does not depend on order or signs.",
+    "Two rotations: proved for S^{n−1} with n odd (the dispatch asks S²); for n even the degree-one witness can fail and the question is left open."
+   ],
+   "note": "By the roadmap's design this target proves no assertion of main.tex:830–833: AxisZ and Oct6 are not dense, the two-rotation norm leaves the one-sided reading untouched, and no pair meets the printed hypotheses on SO(3) (inverse-stable pairs generate a cyclic or dihedral group; a remark, not formalized). Every deliverable is closed with 0 sorry (see 'deliverables'). The label's row is unchanged by this file."
+  }
+ ],
+ "corrections_anchorable": [
+  "C-79 (found): EGF.norm_markovOp₀_so3Pair_eq_one and EGF.norm_markovOp₀_two_rotations_eq_one show that for every two-rotation family on S² with constant weights (C-56's so3Pair included), ‖T‖ = 1 on mean-zero functions. So in C-79's wording 'some power T^N has norm < 1', N = 1 never suffices for such families. The same holds for position-dependent weights, where ‖T‖ ≥ 1. This is a supporting witness; I wrote no corrections entry.",
+  "C-56 (applied): consistent with its text (two rotations suffice for universality on S², which needs only density), which claims no gap; these theorems show that a norm gap is never available for two rotations. Nothing to change."
+ ],
+ "extra_decls": [
+  "EGF.not_hasKazhdanPair_iff_almostInvariant",
+  "EGF.not_hasKazhdanPair_of_fixed",
+  "EGF.noGap_avgOp_of_not_hasKazhdanPair",
+  "EGF.isLUB_re_inner_avgOp_of_not_hasKazhdanPair",
+  "EGF.norm_avgOp_apply_sub_le",
+  "EGF.norm_avgOp_pow_apply_sub_le",
+  "EGF.realToL2",
+  "EGF.inner_realToL2",
+  "EGF.norm_realToL2_sq",
+  "EGF.koopman_realToL2",
+  "EGF.realToL2_sub",
+  "EGF.realToL2_mem_L2Zero",
+  "EGF.noGap_markovOp₀_of_invariant",
+  "EGF.not_hasBGSpectralGap_egfKernel_of_invariant",
+  "EGF.rotLIE_mul",
+  "EGF.rotLIE_inv_apply",
+  "EGF.rotLIE_symm_apply",
+  "EGF.exists_fixed_unit_vector",
+  "EGF.integral_sphereLinear",
+  "EGF.integral_sq_pos_sphere_of_continuous",
+  "EGF.memLp_two_sphere_of_continuous",
+  "EGF.rotY",
+  "EGF.rotSphere_rotX_coord",
+  "EGF.rotSphere_rotY_coord",
+  "EGF.rotSphere_rotZ_coord",
+  "EGF.integral_euclidean_prod",
+  "EGF.integrable_euclidean_prod",
+  "EGF.integral_boxFn_shift_mul",
+  "EGF.sum_mul_ge_of_weights",
+  "EGF.exists_almostInvariant_translations"
+ ],
+ "kb_proposals": [
+  "Refutations: produce ¬ HasKazhdanPair (a fixed vector by not_hasKazhdanPair_of_fixed, or almost invariant test functions), then read off every notion at once with EGF.noGap_avgOp_of_not_hasKazhdanPair (‖Pᵐ‖ = 1, no N1, N2, N3, Gelfand radius 1, N4) and isLUB_re_inner_avgOp_of_not_hasKazhdanPair; markovOp and markovOp₀ are avgOp by definition, so the abstract lemmas apply by `exact`.",
+  "Real L² functions as 𝕜-valued classes: EGF.realToL2 with inner_realToL2 (⟪F, G⟫ = ∫ F G), norm_realToL2_sq, koopman_realToL2, realToL2_sub, realToL2_mem_L2Zero turn a raw-function computation into an operator statement over ℝ or ℂ.",
+  "A raw HasBGSpectralGap refutation with position-dependent weights reduces to ∫(F∘τᵢ − F)² ≤ η∫F² through the pointwise AM–GM bound EGF.sum_mul_ge_of_weights; with an invariant F it is integral_congr_ae alone, with no integrability (not_hasBGSpectralGap_egfKernel_of_invariant).",
+  "SO(n), n odd: EGF.exists_fixed_unit_vector (det(A − 1) = 0, Matrix.exists_mulVec_eq_zero_iff). Mean zero of ⟨x, u⟩ on S^{n−1}: the antipodal map is LinearIsometryEquiv.neg ℝ in measurePreserving_rotation_sphere. ∫F² > 0 for a continuous F ≠ 0 somewhere on a sphere: Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero with HasCompactSupport.of_compactSpace.",
+  "Fubini for products on EuclideanSpace: EGF.integral_euclidean_prod / integrable_euclidean_prod; when the factor is a lambda, rw fails on the higher-order pattern ∏ g i (x i): use (integral_euclidean_prod (fun i t => …)).trans. Real.volume_real_Icc and Set.Icc_inter_Icc compute ∫ 1_{[0,R]}(t + c) 1_{[0,R]}(t + d) = (R − |c − d|)₊ with no hypothesis on R.",
+  "Pitfalls at this pin: the ∫ binder absorbs - and + (parenthesize (∫ x, f x) - 2 * (∫ x, g x)); integral_add on hf.sub hg fails to unify with a lambda (state the lambda's integrability as a `have`, kb 0038); simp on an equation between products of rotated coordinates can leave `True ∨ …` that ring cannot close: prove coordinate lemmas (rotSphere_rotX_coord, …) first, then linear_combination; integrable_finset_sum and integral_finset_sum are deprecated for integrable_finsetSum, integral_finsetSum."
+ ],
+ "notes": "One file, 1391 lines, 96 declarations, 0 sorry, no named Prop, no hypothesis beyond the families' own. The label is unmarked (status not-attempted, as the sibling T-egf-sg-sphere-moments): the deliverables are refutations for the ablation's families, not the printed statement. New definitions the later targets may reuse: EGF.rotY (T-egf-sg-r6-dense plans 'a rotY': this one has the ablation code's sign), EGF.axisZ, EGF.oct6, EGF.unitZ, EGF.sphereLinear, EGF.realToL2. The siblings Bridges.lean and RefuteTorus.lean were still being written when the clash check ran; recheck names at graduation (kb 0039). No existing file was edited.",
+ "fix_round": {
+  "round": 1,
+  "audit": "AUDIT-1.json (verdict major)",
+  "changes": [
+   "major: findings[1], the so3Pair and Haar2 rows and deliverable (2) no longer claim ‖P₀‖ = 1 for position-dependent weights. They now say: = 1 for constant weights; ‖P‖ ≥ 1, no norm gap, for position-dependent weights. The ablation rows state that the runs use the learned position-dependent head.",
+   "minor: 'no gap in any notion' is qualified as N1–N5, N6 not formalized, and N1 only for position-dependent weights. This applies to findings[0], the family rows, and the docstrings of noGap_axisZ, noGap_oct6, noGap_markovOp_translations, noGap_sphere_of_invariant and the section header. The two-rotation docstrings say 'constant weights', and the raw two-rotation docstring says 'not ‖P‖ = 1'.",
+   "minor: the Hypothesis checklist uses kb 0006's markers. Generalizations are '⚠ weakened (assumes less)'. Constant weights in the operator statements are the one '⚠ strengthened' row. The SCOPE adds the position-dependent caveat.",
+   "only docstrings changed in the Lean file; statements and proofs are identical (checked by diffing the file with comments stripped); rebuilt under the lock, 0 sorry, -DwarningAsError=true clean"
+  ]
+ }
+}

@@ -52,3 +52,7 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0043](entries/0043-sphere-integration-gaussian.md) | pattern | Polar coordinates on EuclideanSpace and Gaussian moments without integrability |
 | [0044](entries/0044-computable-polynomials-decide.md) | pitfall | MvPolynomial is noncomputable: list presentations, decide +kernel, #guard; MvPolynomial pitfalls |
 | [0045](entries/0045-pin-pitfalls-spectral-gap.md) | pitfall | Deprecated continuous-linear-map lemmas, linear_combination's import, push_neg, the section linter |
+| [0046](entries/0046-transfer-operator-bridges.md) | pattern | The transfer operator on L²₀; bridges from HasBGSpectralGap, HasSpectralGap and γₙ to the operator notions |
+| [0047](entries/0047-complexify-l2-finite-witnesses.md) | pattern | Complexification of L² by hand (reLp, imLp); finite witnesses on ZMod 3 |
+| [0048](entries/0048-refutation-pattern-no-kazhdan.md) | pattern | Refutations: no Kazhdan pair kills N1–N5; realToL2; fixed vectors in odd SO(n); Fubini on EuclideanSpace |
+| [0049](entries/0049-pin-pitfalls-spectral-gap-2.md) | pitfall | Timeouts with operators on L2Zero; the ∫ binder; deprecated finset_sum lemmas |
