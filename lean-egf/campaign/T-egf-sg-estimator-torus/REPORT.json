@@ -1,0 +1,453 @@
+{
+ "package": "T-egf-sg-estimator-torus",
+ "target": "T-egf-sg-estimator-torus",
+ "files": [
+  "scaffold/EGFScaffold/SpectralGap/EstimatorTorus.lean"
+ ],
+ "data_files": [
+  "campaign/T-egf-sg-estimator-torus/families.csv"
+ ],
+ "builds": true,
+ "build_checks": {
+  "lake_build": "flock /tmp/lean-egf-build.lock taskset -c 0-11 lake build EGFScaffold.SpectralGap.EstimatorTorus: Build completed successfully (about 2 min 10 s; the 15 kernel-checked reports with their test polynomials dominate); no EGF.* or mathlib module rebuilt",
+  "warningAsError": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/EGFScaffold/SpectralGap/EstimatorTorus.lean: exit 0, no warning (the #eval lines print info messages only)",
+  "axiom_sweep": "by hand under /tmp (/tmp/estt/Axioms2.lean): import EGF and EGFScaffold.SpectralGap.EstimatorTorus together, Lean.collectAxioms on every non-internal constant of the module (364 declarations): only propext, Classical.choice, Quot.sound (some use fewer); no sorryAx, no Lean.ofReduceBool (no native_decide anywhere: every check is decide +kernel)",
+  "name_clash": "none: the module compiles together with `import EGF` (which now includes EGF.SpectralGap.SphereTests), and a textual grep of every new name against EGF/** finds none (the only textual hit, isUnit_det, is EGF.CatFixed.isUnit_det against EGF.TorusFamily.isUnit_det)"
+ },
+ "sorry_count": 0,
+ "named_props": [],
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "design": {
+  "data": "EGF.TorusFamily d p: linear parts A : Fin p -> Matrix (Fin d) (Fin d) Z and constant rational weights w : Fin p -> Q; translations are not data. Checked validity EGF.TorusFamily.valid (det A_i = +-1 through the computable Laplace determinant EGF.torusDetZ = Matrix.det, w_i > 0, sum w_i = 1); checked symmetry EGF.TorusFamily.symmetric sigma (an involution with A_(sigma i) A_i = 1, w_(sigma i) = w_i). The operator EGF.TorusFamily.op F hF b = markovOp0 C (w) (x -> A_i x + b_i) on L2_0(T^d; C); the kernel EGF.TorusFamily.kernel F hF b = egfKernelConst (w) of the same moves.",
+  "result_type": "EGF.TorusReport (deriving DecidableEq, Repr): valid, symmetric, oneSidedLower, normLower : Option Q (gap gamma, every translation), powLower : Option (N x Q) (||P_b^m||^2 <= 1 - gamma, every translation), normUpperAt0, oneSidedUpperAt0, spectralUpperAt0 : Option Q (upper bounds on the gap at b = 0, the last for symmetric families only), noGap, normOne, frozenFixed : Bool (exact refutations). EGF.TorusReport.Sound F hF C R states every field as a Prop on the library's notions (OneSidedGap, NormGap, ||P^m||, SpectralRadiusLt, TorusFamilyNoGap, ||P|| = 1, fixed vectors).",
+  "estimator": "EGF.estimateTorus F C (computable, #eval prints the report); soundness EGF.estimateTorus_sound : (estimateTorus F C).Sound F hF C for every valid family and every certificates; per family a theorem `_report : estimateTorus F C = {...}` by decide +kernel and a theorem `_bounds`/`_noGap` derived from the two.",
+  "certificates": {
+   "(1) blocks (lower, N1 every b; N2 every b if symmetric)": "EGF.GapBlock.burger m m' word (four words whose linear products are burgerLin m m' = lo(-m), up(-m'), lo m, up m') and EGF.GapBlock.minimal slot (four moves with linear parts S, S^-1, T, T^-1); each block gives eta ||f||^2 <= sum_j C_j ||U_j f - f||^2 for every translation (EGF.GapBlock.sound; eta = 204/1189 <= 3 - 2 sqrt 2 for Burger, 23/330 for minimal); a list of blocks adds (EGF.blocks_sound); gamma = kappa * sum eta / 2 with kappa = min_j w_j / C_j (EGF.blocksGamma, EGF.blocksGamma_sound); symmetric: EGF.TorusFamily.normGap_of_lowerGamma via EGF.normGap_of_oneSidedGap_zero.",
+   "(2) subfamily": "subsumed: a block on a subset of the moves has cost 0 on the others, which gives the subfamily bound (m12: 23/7920 = the triangle-inequality value (1 - 1/3) + (1/3)(1 - 23/2640)); the roadmap's SubfamilyCert with an externally certified constant c is not implemented.",
+   "(3) power word (lower, N3 every b)": "EGF.PowCert p: m, the inverses of the moves (checked inv_i * A_i = 1) and blocks for the difference family of the words of length m (letters (v, w), linear parts M_v M_w^-1, weights prod w_(v k) prod w_(w k)); EGF.TorusFamily.powGamma_sound: ||P_b^m||^2 <= 1 - gamma for every b (EGF.wordEquiv_torusAffine_zero, EGF.differenceMoves_wordEquiv_torusAffine_zero, markovOp0_congr, EGF.powContraction_markovOp0_iff, EGF.powContraction_of_powContraction_zero).",
+   "(4) refutations (exact)": "EGF.TorusFamily.fixedFreqCheck (k != 0 fixed by every A_i^T; TorusFamilyNoGap every b), EGF.TorusFamily.windowCheck (linear parts in {B, B^-1}, B >= 0 with row sums >= 2, k >= 0, k != 0: an infinite B^T-orbit by EGF.transpose_pow_mulVec_growth; TorusFamilyNoGap every b), EGF.TorusFamily.cyclicCheck (p = 2, (A_1 A_0^-1)^n = 1, det(A_1 A_0^-1 - 1) != 0; ||P_b|| = 1 every b), EGF.TorusFamily.invCharCheck (frozen rational translations q and k with A_i^T k = k and <k, q_i> in Z; a non-zero fixed vector of P at those translations, over C and R, through EGF.mFourier_ratShifts_eq_one). The roadmap's 'rational trigonometric polynomial invariant under every move' is implemented for a single character e_k.",
+   "(5) test function (upper, at b = 0)": "EGF.TorusFamily.testFnValue (a list of (frequency, rational coefficient), c_0 = 0, sum c_k^2 > 0): v = torusRatForm / torusRatNormSq; EGF.TorusFamily.testFnValue_sound: v <= ||P_0||, no OneSidedGap P_0 c for c < v, and for a symmetric linear part no SpectralRadiusLt P_0 r for r <= v. Not on N3 (no test of P^m)."
+  },
+  "paper_facing": "EGF.TorusReport.Sound.paperFacing: a normLower or a powLower (m >= 1) with gamma > 0 gives, for every b, SpectralRadiusLt (F.op hF b) 1, IsSummablyL2Mixing and HasExponentialL2Decay of F.kernel hF b (main.tex:262, :273). EGF.TorusFamily.uniformKernel_gaps: for uniform weights 1/p a norm gap for every b gives HasBGSpectralGap, HasSpectralGap of torusAffineGroup, HasTwoSidedSpectralGap, HasOneSidedSpectralGap, gamma_n <= c^(2n), IsSummablyL2Mixing and HasExponentialL2Decay of torusUniformKernel F.A b. EGF.TorusFamily.kernel_eq_torusUniformKernel identifies the two kernels for uniform weights."
+ },
+ "families": [
+  {
+   "family": "ST4",
+   "data": "EGF.ablST4 (= EGF.minimalMoves, EGF.ablST4_A), weights 1/4",
+   "translations": "trainable: every b",
+   "N1_lower": "23/2640",
+   "N2_lower": "23/2640",
+   "N3_lower": "from N2 (m = 1)",
+   "upper_at_b0": "321/8296 (N1, N2, Gelfand radius; P_0 self-adjoint)",
+   "exact": null,
+   "theorems": [
+    "EGF.ablST4_bounds",
+    "EGF.ablST4_paper",
+    "EGF.ablST4_report"
+   ]
+  },
+  {
+   "family": "ST2",
+   "data": "EGF.ablST2 (= EGF.twoMoves, EGF.ablST2_A), weights 1/2",
+   "translations": "trainable: every b",
+   "N1_lower": "51/68962",
+   "N2_lower": "none: ||P_b|| = 1 exactly for every b (no norm gap exists)",
+   "N3_lower": "m = 2: ||P_b^2||^2 <= 1 - 51/38048 (PowContraction P_b 2 sqrt(1 - 51/38048)); Gelfand radius < 1; summable L2-mixing and exponential decay",
+   "upper_at_b0": "321/8296 (N1 only; P_0 not self-adjoint)",
+   "exact": "||P_b|| = 1 for every b",
+   "theorems": [
+    "EGF.ablST2_bounds",
+    "EGF.ablST2_paper",
+    "EGF.twoMoves_summablyMixing",
+    "EGF.ablST2_report"
+   ]
+  },
+  {
+   "family": "TU4",
+   "data": "EGF.ablTU4 (= EGF.burgerMoves 1 1, EGF.ablTU4_A), weights 1/4",
+   "translations": "trainable: every b",
+   "N1_lower": "51/2378",
+   "N2_lower": "51/2378",
+   "N3_lower": "from N2",
+   "upper_at_b0": "202/2367 (N1, N2, radius)",
+   "exact": null,
+   "theorems": [
+    "EGF.ablTU4_bounds",
+    "EGF.ablTU4_paper",
+    "EGF.ablTU4_report"
+   ]
+  },
+  {
+   "family": "Sanov4",
+   "data": "EGF.ablSanov4 (= EGF.burgerMoves 2 2, EGF.ablSanov4_A), weights 1/4",
+   "translations": "trainable: every b",
+   "N1_lower": "51/2378",
+   "N2_lower": "51/2378",
+   "N3_lower": "from N2",
+   "upper_at_b0": "218/1029 (N1, N2, radius)",
+   "exact": null,
+   "theorems": [
+    "EGF.ablSanov4_bounds",
+    "EGF.ablSanov4_paper",
+    "EGF.ablSanov4_report"
+   ]
+  },
+  {
+   "family": "ST8",
+   "data": "EGF.ablST8, weights 1/8",
+   "translations": "trainable: every b",
+   "N1_lower": "51/4756",
+   "N2_lower": "51/4756",
+   "N3_lower": "from N2",
+   "upper_at_b0": "1055/10272 (N1, N2, radius)",
+   "exact": null,
+   "theorems": [
+    "EGF.ablST8_bounds",
+    "EGF.ablST8_paper",
+    "EGF.ablST8_report"
+   ]
+  },
+  {
+   "family": "ST16",
+   "data": "EGF.ablST16, weights 1/16",
+   "translations": "trainable: every b",
+   "N1_lower": "51/9512",
+   "N2_lower": "51/9512",
+   "N3_lower": "from N2",
+   "upper_at_b0": "943/9724 (N1, N2, radius)",
+   "exact": null,
+   "theorems": [
+    "EGF.ablST16_bounds",
+    "EGF.ablST16_paper",
+    "EGF.ablST16_report"
+   ]
+  },
+  {
+   "family": "m12",
+   "data": "EGF.ablM12 (= EGF.rlMoves12, EGF.ablM12_A), weights 1/12",
+   "translations": "trainable: every b (the eight translations included)",
+   "N1_lower": "23/7920",
+   "N2_lower": "23/7920",
+   "N3_lower": "from N2",
+   "upper_at_b0": "107/8296 (N1, N2, radius)",
+   "exact": null,
+   "theorems": [
+    "EGF.ablM12_bounds",
+    "EGF.ablM12_paper",
+    "EGF.ablM12_report"
+   ]
+  },
+  {
+   "family": "Tr4",
+   "data": "EGF.ablTr 4, weights 1/4",
+   "translations": "trainable: every b",
+   "N1_lower": "none: there is no gap",
+   "N2_lower": "none",
+   "N3_lower": "none",
+   "upper_at_b0": "gap = 0",
+   "exact": "TorusFamilyNoGap (no gap in any notion, any weights) and ||P_b|| = 1, every b",
+   "theorems": [
+    "EGF.ablTr4_noGap",
+    "EGF.ablTr4_report"
+   ]
+  },
+  {
+   "family": "Tr8",
+   "data": "EGF.ablTr 8, weights 1/8",
+   "translations": "trainable: every b",
+   "N1_lower": "none: there is no gap",
+   "N2_lower": "none",
+   "N3_lower": "none",
+   "upper_at_b0": "gap = 0",
+   "exact": "TorusFamilyNoGap and ||P_b|| = 1, every b",
+   "theorems": [
+    "EGF.ablTr8_noGap",
+    "EGF.ablTr8_report"
+   ]
+  },
+  {
+   "family": "Tr16",
+   "data": "EGF.ablTr 16, weights 1/16",
+   "translations": "trainable: every b",
+   "N1_lower": "none: there is no gap",
+   "N2_lower": "none",
+   "N3_lower": "none",
+   "upper_at_b0": "gap = 0",
+   "exact": "TorusFamilyNoGap and ||P_b|| = 1, every b",
+   "theorems": [
+    "EGF.ablTr16_noGap",
+    "EGF.ablTr16_report"
+   ]
+  },
+  {
+   "family": "T2",
+   "data": "EGF.ablT2 (= EGF.shearPM, EGF.ablT2_A), weights 1/2",
+   "translations": "trainable: every b",
+   "N1_lower": "none: there is no gap",
+   "N2_lower": "none",
+   "N3_lower": "none",
+   "upper_at_b0": "gap = 0",
+   "exact": "TorusFamilyNoGap and ||P_b|| = 1, every b",
+   "theorems": [
+    "EGF.ablT2_noGap",
+    "EGF.ablT2_report"
+   ]
+  },
+  {
+   "family": "Cat2",
+   "data": "EGF.ablCat2 (= EGF.catPM, EGF.ablCat2_A), weights 1/2",
+   "translations": "trainable: every b",
+   "N1_lower": "none: there is no gap",
+   "N2_lower": "none",
+   "N3_lower": "none",
+   "upper_at_b0": "gap = 0",
+   "exact": "TorusFamilyNoGap and ||P_b|| = 1, every b (ergodic all the same)",
+   "theorems": [
+    "EGF.ablCat2_noGap",
+    "EGF.ablCat2_report"
+   ]
+  },
+  {
+   "family": "ST4-zero",
+   "data": "EGF.ablST4 at b = 0",
+   "translations": "zero",
+   "N1_lower": "23/2640",
+   "N2_lower": "23/2640",
+   "N3_lower": "from N2",
+   "upper_at_b0": "321/8296: two-sided bracket 23/2640 <= 1 - ||P_0|| <= 321/8296 (||P_0|| is also the Gelfand radius, P_0 self-adjoint)",
+   "exact": null,
+   "theorems": [
+    "EGF.ablST4Zero_bracket",
+    "EGF.ablST4_bounds"
+   ]
+  },
+  {
+   "family": "Quarter4",
+   "data": "EGF.ablTr 4 at EGF.quarterShifts (EGF.ablQuarter4_shifts)",
+   "translations": "frozen (1/4, 1/4), (-1/4, -1/4), (1/2, 0), (0, 1/2)",
+   "N1_lower": "none: there is no gap",
+   "N2_lower": "none",
+   "N3_lower": "none",
+   "upper_at_b0": "gap = 0",
+   "exact": "TorusFamilyNoGap; ||P|| = 1; eigenvalue 1 at the frozen translations (e_(4,0) invariant)",
+   "theorems": [
+    "EGF.ablQuarter4_noGap",
+    "EGF.ablQuarter4_report"
+   ]
+  },
+  {
+   "family": "T2-zero",
+   "data": "EGF.ablT2 at b = 0",
+   "translations": "zero",
+   "N1_lower": "none: there is no gap",
+   "N2_lower": "none",
+   "N3_lower": "none",
+   "upper_at_b0": "gap = 0",
+   "exact": "TorusFamilyNoGap; ||P_0|| = 1; eigenvalue 1 at b = 0 (e_(0,1) invariant)",
+   "theorems": [
+    "EGF.ablT2Zero_noGap",
+    "EGF.ablT2Zero_report"
+   ]
+  },
+  {
+   "family": "{(ST)^+-1, T^+-1} (beyond the ablation)",
+   "data": "EGF.ablSTT, weights 1/4",
+   "translations": "every b",
+   "N1_lower": "17/2378",
+   "N2_lower": "17/2378",
+   "N3_lower": "from N2",
+   "upper_at_b0": "135/2852 (N1, N2, radius)",
+   "exact": null,
+   "theorems": [
+    "EGF.ablSTT_bounds",
+    "EGF.ablSTT_paper",
+    "EGF.ablSTT_report"
+   ]
+  },
+  {
+   "family": "RL family (main.tex:440, C-34's 12-move reading)",
+   "data": "EGF.rlMoves12 = EGF.ablM12.A (EGF.ablM12_A)",
+   "translations": "every b",
+   "N1_lower": "23/7920",
+   "N2_lower": "23/7920",
+   "N3_lower": "from N2",
+   "upper_at_b0": "107/8296",
+   "exact": null,
+   "theorems": [
+    "EGF.ablM12_bounds",
+    "EGF.ablM12_paper"
+   ]
+  }
+ ],
+ "sides": "Every value is a gap gamma. Lower (N1 OneSidedGap (P_b) (1 - gamma), N2 NormGap (P_b) (1 - gamma), N3 ||P_b^m||^2 <= 1 - gamma) hold for every translation b; upper (1 - gamma <= ||P_0||, no OneSidedGap P_0 c for c < 1 - gamma, and for symmetric linear parts no SpectralRadiusLt P_0 r for r <= 1 - gamma) hold at b = 0 and therefore bound the translation-uniform gap (sup_b ||P_b|| = ||P_0||, EGF.iSup_norm_markovOp0_torusAffine); exact: TorusFamilyNoGap, ||P_b|| = 1, fixed vectors. Constant weights (uniform 1/p for the ablation) throughout.",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "tex_lines": [
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "decls": [
+    "EGF.TorusFamily",
+    "EGF.TorusFamily.valid",
+    "EGF.TorusFamily.symmetric",
+    "EGF.TorusFamily.op",
+    "EGF.TorusFamily.kernel",
+    "EGF.GapBlock",
+    "EGF.GapBlock.sound",
+    "EGF.blocksGamma",
+    "EGF.blocksGamma_sound",
+    "EGF.PowCert",
+    "EGF.CyclicCert",
+    "EGF.WindowCert",
+    "EGF.InvCharCert",
+    "EGF.TorusCerts",
+    "EGF.TorusReport",
+    "EGF.TorusReport.Sound",
+    "EGF.estimateTorus",
+    "EGF.estimateTorus_sound",
+    "EGF.TorusReport.Sound.paperFacing",
+    "EGF.TorusFamily.uniformKernel_gaps",
+    "EGF.TorusFamily.lowerGamma_sound",
+    "EGF.TorusFamily.normGap_of_lowerGamma",
+    "EGF.TorusFamily.powGamma_sound",
+    "EGF.TorusFamily.fixedFreqCheck_sound",
+    "EGF.TorusFamily.windowCheck_sound",
+    "EGF.TorusFamily.cyclicCheck_sound",
+    "EGF.TorusFamily.invCharCheck_sound",
+    "EGF.TorusFamily.testFnValue_sound",
+    "EGF.ablST4_bounds",
+    "EGF.ablST4Zero_bracket",
+    "EGF.ablST2_bounds",
+    "EGF.ablST2_paper",
+    "EGF.twoMoves_summablyMixing",
+    "EGF.ablTU4_bounds",
+    "EGF.ablSanov4_bounds",
+    "EGF.ablST8_bounds",
+    "EGF.ablST16_bounds",
+    "EGF.ablM12_bounds",
+    "EGF.ablTr4_noGap",
+    "EGF.ablTr8_noGap",
+    "EGF.ablTr16_noGap",
+    "EGF.ablT2_noGap",
+    "EGF.ablCat2_noGap",
+    "EGF.ablQuarter4_noGap",
+    "EGF.ablT2Zero_noGap",
+    "EGF.ablSTT_bounds"
+   ],
+   "hypotheses": [
+    {
+     "paper": "H a countable subgroup of Aff(T^d) (l.812)",
+     "here": "strengthened",
+     "note": "narrower scope: the group generated by the p moves given as data; lower bounds on T^2 only (d = 2); refutations and test functions on every T^d"
+    },
+    {
+     "paper": "alpha^i = 1/p (l.818)",
+     "here": "weakened",
+     "note": "any constant rational weights w_i > 0 summing to 1 for every certificate; strengthened: constant weights only (the ablation's learned state-dependent alpha^i(s) are not covered); EGF.TorusFamily.uniformKernel_gaps and the ablation instances use 1/p"
+    },
+    {
+     "paper": "'has spectral gap' (l.818), (i) (l.814)",
+     "here": "carried",
+     "note": "in named notions: N1 OneSidedGap, N2 NormGap, N3 ||P^m||, Gelfand radius SpectralRadiusLt; for 1/p every notion of EGF.torusUniformKernel_gaps_of_normGap, Bekka-Guivarc'h's HasSpectralGap included"
+    },
+    {
+     "paper": "translations (l.283, l.288)",
+     "here": "carried",
+     "note": "every translation for every lower bound and refutation; b = 0 for test functions (also a bound on the translation-uniform gap); the frozen rational translations for the invariant character"
+    },
+    {
+     "paper": "roadmap (1): one-sided gap >= w_min/(128 L^2)",
+     "here": "weakened",
+     "note": "replaced by the sum form gamma = kappa * sum eta / 2 (kappa = min_j w_j / C_j); it dominates w_min (204/1189)/(8 L^2) >= w_min/(128 L^2) because C_j <= 4 L^2 (a remark, not formalized)"
+    },
+    {
+     "paper": "roadmap (2): SubfamilyCert with an externally certified c",
+     "here": "weakened",
+     "note": "subsumed by blocks on a subset of the moves; the external-c triangle form is not implemented"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No correction of the paper. main.tex:810-817 (Theorem 5 of bekka2015spectral) is untouched, so the label stays not-attempted and unmarked, as in EGF.SpectralGap.BurgerTorus; status refers to the printed theorem.",
+    "main.tex:818-820 (strengthening, not a correction): the inverse-stability of l.820 is not needed for the conclusion in C-30's notion. For the two moves {S, T} (EGF.twoMoves, not inverse-closed) with alpha^i = 1/2, for every choice of the two translations, ||P_b^2||^2 <= 1 - 51/38048 on L2_0, so the Gelfand radius is < 1 and the uniform kernel is summably L2-mixing with exponential decay (EGF.twoMoves_summablyMixing, EGF.ablST2_paper), although ||P_b|| = 1 (EGF.ablST2_bounds, EGF.norm_markovOp0_twoMoves_eq_one). No cited theorem: this makes the Conze-Guivarc'h existence of T-egf-sg-cited-cg unnecessary for ST2 and settles, with an explicit constant, what EGF.SpectralGap.RefuteTorus left open ('ST2's one-sided gap and spectral radius < 1 are not proved here').",
+    "main.tex:818 made effective for the generators ablation's 15 T^2 families with constant weights 1/p: explicit lower bounds for every translation (ST4 23/2640, TU4 and Sanov4 51/2378, ST8 51/4756, ST16 51/9512, m12 23/7920, ST2 51/68962 in N1 and N3 at m = 2), exact refutations for Tr4, Tr8, Tr16, T2, Cat2, Quarter4, T2-zero, and test-function upper bounds at b = 0. A confirmation, effective where the paper cites Theorem 5.",
+    "Roadmap (not the paper): every planned constant of T-egf-ablation-generators-gaps is exceeded: ST4 1/4608 -> 23/2640; ST2 about 1/12544 -> 51/68962 (N1) and the conditional 'if a PowWordCert is found' is found at m = 2; TU4 and Sanov4 1/512 -> 51/2378; ST8 1/1024 -> 51/4756; ST16 1/2048 -> 51/9512; m12 1/13824 -> 23/7920. The planned constants follow by monotonicity (not stated as theorems)."
+   ],
+   "questions": [
+    "Weights: the ablation trains state-dependent weights alpha^i(s) (learned softmax), which no certificate here covers (SYNTHESIS 'What the literature does not settle' 5). Reading taken: the families are instantiated with the constant uniform weights 1/p of main.tex:818; the experimenter should label the gap columns 'for constant weights 1/p'.",
+    "Frozen arms: ST4-zero, T2-zero and Quarter4 are read as the data of ST4, T2 and Tr4 at b = 0 or at the frozen translations; Quarter4's translations are taken as the exact rationals (1/4, 1/4), (-1/4, -1/4), (1/2, 0), (0, 1/2) (EGF.quarterShifts), which the harness's floats represent exactly.",
+    "Notion of the N3 field: the roadmap's powLower (m, gamma) is read as ||P_b^m||^2 <= 1 - gamma (the square comes from the difference family, ||P^m||^2 = ||(P^m)* P^m||); PowContraction P_b m sqrt(1 - gamma) is derived (EGF.TorusFamily.norm_pow_le_sqrt).",
+    "Upper bounds: the roadmap's normUpperAt0/oneSidedUpperAt0 are read as upper bounds on the gap at b = 0, which also bound the translation-uniform gap; no upper bound at the trained translations is claimed (SYNTHESIS Q4).",
+    "SubfamilyCert: read as subsumed by blocks on a subset of the moves (same value for m12); whether the author wants the external-c triangle form (e.g. to combine a cited bound such as pardo2018cone's under named Props) is left open."
+   ]
+  }
+ ],
+ "not_proved": [
+  "Theorem 5 of bekka2015spectral (main.tex:810-817): not attempted (cited; EGF.BekkaGuivarchTheorem5 stays a named Prop).",
+  "Lower bounds on T^d for d >= 3 (property (T) certificates need a star on MonoidAlgebra; SYNTHESIS M5; T-egf-sg-cited-kesten).",
+  "State-dependent weights alpha^i(s): no L2 theory (SYNTHESIS 'What the literature does not settle' 5).",
+  "Upper bounds at non-zero (trained, real) translations: the phases e^{2 pi i <k, b>} need interval arithmetic (SYNTHESIS Q4).",
+  "Upper bounds on N3 for non-symmetric families (test functions of P^m, roadmap (5) 'the same with the word family'): not implemented; for symmetric families ||P_0^m|| = ||P_0||^m (EGF.norm_pow_of_isSelfAdjoint) but this is not wired into the report.",
+  "The roadmap's SubfamilyCert with an externally certified constant: not implemented (blocks subsume the ablation's use).",
+  "The comparison 'sum-form constant >= w_min/(128 L^2)' with the roadmap's word constant: a remark, not formalized.",
+  "Better constants: the certificates give what they give (e.g. Kesten's sqrt 3/2 for Sanov4 and pardo2018cone's 0.98249 for ST4 are cited values, not used); the test polynomials (72 terms at most) leave the upper side loose (Sanov4 218/1029 vs the Kesten gap about 0.134)."
+ ],
+ "extra_decls": [
+  "EGF.torusDetZ",
+  "EGF.torusDetZ_eq_det",
+  "EGF.list_sum_sq_le_length_mul",
+  "EGF.list_sum_map_eq_sum_count",
+  "EGF.koopman₀_torusAffine_congr",
+  "EGF.burgerEtaQ_le",
+  "EGF.blocks_sound",
+  "EGF.torusWordLin",
+  "EGF.torusWordInv",
+  "EGF.torusDiffLin",
+  "EGF.torusDiffWeight",
+  "EGF.torusWordInv_eq",
+  "EGF.isUnit_det_torusWordLin",
+  "EGF.wordEquiv_torusAffine_zero",
+  "EGF.wordEquiv_symm_torusAffine_zero",
+  "EGF.differenceMoves_wordEquiv_torusAffine_zero",
+  "EGF.torusDiffWeight_cast",
+  "EGF.sum_torusDiffWeight",
+  "EGF.mFourier_ratShifts_eq_one",
+  "EGF.transpose_pow_mulVec_growth",
+  "EGF.ratCast_le_one",
+  "EGF.TorusFamily.norm_op_eq_one_of_noGap",
+  "EGF.TorusFamily.summablyMixing_of_norm_pow_le",
+  "EGF.TorusFamily.norm_pow_le_sqrt",
+  "EGF.TorusFamily.kernel_eq_torusUniformKernel",
+  "EGF.TorusReport.Sound.noGap_normOne",
+  "EGF.ablST4_A",
+  "EGF.ablST2_A",
+  "EGF.ablTU4_A",
+  "EGF.ablSanov4_A",
+  "EGF.ablT2_A",
+  "EGF.ablCat2_A",
+  "EGF.ablM12_A",
+  "EGF.ablQuarter4_shifts"
+ ],
+ "kb_proposals": [
+  "The estimator pattern (EGFScaffold.SpectralGap.EstimatorTorus): a structure of candidate certificates, a Bool checker per certificate, a report structure deriving DecidableEq and Repr, a Sound predicate stating every field as a Prop, one soundness theorem for all families, and per instance `report = {...} := by decide +kernel` followed by `rw [report] at (sound ...)`; read the numbers off with `have := h _ rfl b; norm_num at this ⊢`. Kernel evaluation of 2x2 integer matrix words, Laplace determinants, rational arithmetic and decided `∀ j : Fintype` checks is instant; `torusRatForm` on an s-term test polynomial is O(p s^2) list lookups, about 10-15 s at s = 72: keep supports below about 80.",
+  "Burger sum form with costs: for words w_k with linear products burgerLin m m', (3 - 2 sqrt 2)||f||^2 <= sum_k ||U_{w_k} f - f||^2 <= sum_j C_j eps_j^2 with C_j = sum_k |w_k| #{j in w_k} (Cauchy-Schwarz per word: EGF.list_sum_sq_le_length_mul; counts: EGF.list_sum_map_eq_sum_count from Finset.sum_list_map_count), so gamma = min_j(w_j/C_j)(3 - 2 sqrt 2)/2; this beats the Kazhdan-form w(3 - 2 sqrt 2)/(8L^2) whenever max C < 4L^2, and blocks on disjoint letters add their eta.",
+  "Power-word certificates on T^2: at b = 0 a word of linear moves is linear (EGF.wordEquiv_torusAffine_zero) and the difference family of the words is x -> M_v M_w^-1 x (EGF.differenceMoves_wordEquiv_torusAffine_zero, inverses as data checked by B i * A i = 1); markovOp0_congr moves a block certificate onto powContraction_markovOp0_iff, and TorusDomination (5) (powContraction_of_powContraction_zero) carries N3 from b = 0 to every b. For {S, T}: m = 2 and the Burger block (4, 4) on 16 differences (letters ((0,0),(0,1)) etc.) give ||P_b^2||^2 <= 1 - 51/38048 for every b.",
+  "Pitfalls at this pin: the convergents of sqrt 2 alternate (1393/985 < sqrt 2 < 3363/2378; use the upper one for 3 - 2 sqrt 2 >= 204/1189); `rfl` against a noncomputable matrix inverse (rlMoves12's matS⁻¹) can elaborate and then time out in the kernel: unfold and rw [matS_inv, matT_inv] first; `split_ifs at h` fails on `match some x with ...` until `simp only at h` reduces it; Matrix.isUnit_det_of_right_inverse and Matrix.inv_eq_left_inv turn given inverses into Lean's ⁻¹; Function.Involutive.toPerm s h gives the permutation the domination lemma wants, with hσA accepted by defeq.",
+  "Rational translations: mFourier k (fun j => ((q j : ℝ) : UnitAddCircle)) = 1 when sum_j k_j q_j has denominator 1 (EGF.mFourier_ratShifts_eq_one: AddCircle.coe_zsmul, map_sum of QuotientAddGroup.mk' (zmultiples 1), Rat.coe_int_num_of_den_eq_one, AddCircle.coe_eq_zero_iff); with exists_fixed_markovOp0_of_invariant_character it decides the frozen-translation controls."
+ ],
+ "notes": "One new scaffold file, sorry-free, no named Prop, no native_decide. The #eval lines print the 15 reports during the build (info messages, not warnings). The kernel checks of the reports cost about 2 minutes in total (the test polynomials). The family docstrings and the module table are the values the experimenter reads for T-egf-ablation-generators-gaps; families.csv in this directory repeats them with decimals, sides, notions and declarations. EGF.SpectralGap.SphereTests (graduated meanwhile) was imported together with this module in the axiom sweep: no name clash. Nothing ported from GFNBounds; no corrections entry written."
+}
