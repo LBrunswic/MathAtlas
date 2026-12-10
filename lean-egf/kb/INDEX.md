@@ -69,3 +69,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0060](entries/0060-estimator-torus.md) | pattern | The executable torus estimator: decide +kernel certificates, Burger sum form, power words for {S, T}, rational shifts |
 | [0061](entries/0061-alpha-invariance.md) | pattern | State-dependent weights: S_α, L_α, F2 (λ invariant iff S_α = 1 a.e.), iterates without invariance, the AlphaCycle3 witness |
 | [0062](entries/0062-bds-symmetric-prop.md) | pattern | A cited Prop is an instance of what the source proves: BdS symmetric, the m-word reduction, Remark 1, the BG route on S² |
+| [0063](entries/0063-alpha-kozlov.md) | pattern | Kozlov for EGF policies: invariant λ̂ ≪ λ equivalent, unique, ergodic; B.1 from λ̂ ≪ λ; pure types under Barnsley's hypothesis |
