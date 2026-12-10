@@ -33,4 +33,5 @@ import EGF.SpectralGap.R6Dense
 import EGF.SpectralGap.BurgerTorus
 import EGF.SpectralGap.SphereTests
 import EGF.SpectralGap.EstimatorTorus
+import EGF.SpectralGap.CitedBenoistDeSaxce
 import EGF.Alpha.Invariance
