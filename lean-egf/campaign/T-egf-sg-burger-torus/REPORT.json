@@ -1,0 +1,238 @@
+{
+ "package": "T-egf-sg-burger-torus",
+ "target": "T-egf-sg-burger-torus",
+ "files": [
+  "scaffold/EGFScaffold/SpectralGap/BurgerTorus.lean"
+ ],
+ "builds": true,
+ "build_checks": {
+  "lake_build": "flock /tmp/lean-egf-build.lock taskset -c 0-11 lake build EGFScaffold.SpectralGap.BurgerTorus: success, only the new module rebuilt (16 s)",
+  "warningAsError": "lake env lean -DwarningAsError=true scaffold/EGFScaffold/SpectralGap/BurgerTorus.lean: exit 0",
+  "name_clash": "each of the 93 new names grepped (-w) in lean-egf/EGF/**: none found; /tmp file importing EGF (with the graduated Certificates and CitedBourgainGamburdNorm) and EGFScaffold.SpectralGap.BurgerTorus elaborates",
+  "imports": [
+   "EGF.SpectralGap.BurgerCones",
+   "EGF.SpectralGap.TorusDomination (which imports TorusFourier, Relations, Bridges, Operators)"
+  ]
+ },
+ "sorry_count": 0,
+ "named_props": 0,
+ "axioms": "all 93 declarations swept by hand (#print axioms, /tmp, import EGF + the module): every one depends on a subset of [propext, Classical.choice, Quot.sound]; the definitions burgerHalfSet, minimalBurgerWord use [propext] only, burgerFreq, burgerMoves, burgerLin [propext, Quot.sound]",
+ "constants": {
+  "convention": "uniform weights 1/4 unless said; every translation b in every statement; N1 = OneSidedGap (Re<Pf,f> <= c||f||^2), N2 = NormGap (||P_b|L2_0|| <= c), N5 = IsKazhdanPair; the gap is 1 - c",
+  "burger_family (burgerMoves m m' = up m^{+-1}, lo m'^{+-1}, any m, m' >= 1; unit shears {T^{+-1}, U^{+-1}} = burgerMoves 1 1, Sanov's shears by 2 = burgerMoves 2 2, T^{+-4}, U^{+-4} = burgerMoves 4 4)": {
+   "sum_of_squares": "sum_i ||U_i f - f||^2 >= (3 - 2 sqrt 2) ||f||^2 (EGF.burgerMoves_sum_sq_ge)",
+   "kazhdan_N5": "(sqrt 2 - 1)/2 ~ 0.2071 (EGF.burgerMoves_isKazhdanPair); roadmap 1/8 as a corollary (EGF.burgerMoves_isKazhdanPair_eighth)",
+   "one_sided_N1": "gap (3 - 2 sqrt 2)/8 ~ 0.02145 ~ 1/46.6 (EGF.burgerMoves_oneSidedGap); rational 1/48 (EGF.burgerMoves_oneSidedGap_rat); any constant weights alpha_i >= w summing to 1: w(3 - 2 sqrt 2)/2 (EGF.burgerMoves_oneSidedGap_of_le)",
+   "norm_N2": "gap (3 - 2 sqrt 2)/8 for every b, uniform weights 1/4 only (EGF.burgerMoves_normGap, domination)",
+   "planned": "roadmap 1/512 and addendum 1/128 hold for N1 and N2 (EGF.burgerMoves_planned): true and weaker"
+  },
+  "minimal_four_moves (EGF.minimalMoves = S, S^-1, T, T^-1)": {
+   "sum_of_squares": "23 ||f||^2 <= 330 sum_j ||U_j f - f||^2 (EGF.minimalMoves_sum_sq_ge, rotation route); word route ||f||^2 <= 24 sum_j (EGF.minimalMoves_sum_sq_ge_word)",
+   "kazhdan_N5": "1/8 (EGF.minimalMoves_isKazhdanPair); roadmap 1/24 as a corollary",
+   "one_sided_N1": "gap 23/2640 ~ 0.008712 ~ 1/114.8 (EGF.minimalMoves_oneSidedGap)",
+   "norm_N2": "gap 23/2640 for every b (EGF.minimalMoves_normGap)",
+   "paper_facing": "for every b, uniform weights 1/4, c = 1 - 23/2640: real NormGap, SpectralRadiusLt _ 1, HasPowContraction, the Bourgain-Gamburd bound with c and HasBGSpectralGap, HasSpectralGap volume (torusAffineGroup minimalMoves b _), HasTwoSidedSpectralGap, HasOneSidedSpectralGap, mixingCoeff n <= ofReal (c^(2n)), IsSummablyL2Mixing, HasExponentialL2Decay (EGF.minimalMoves_gaps); the same bundle for the Burger families with c = 1 - (3 - 2 sqrt 2)/8 (EGF.burgerMoves_gaps). HasNoAlmostInvariantVectors is not stated.",
+   "planned": "roadmap 1/4608 and addendum 1/512 hold for N1 and N2, Kazhdan 1/24 (EGF.minimalMoves_planned): true and weaker",
+   "bracket": "with EGF.SpectralGap.Certificates (EGF.not_oneSidedGap_minimalMoves_seven_eighths: no one-sided gap c < 7/8 at b = 0, the eight-neighbour test polynomial), the true one-sided gap of the minimal moves at b = 0 lies in [23/2640, 1/8]; not combined in this file (Certificates is not among the dispatch's imports)"
+  },
+  "word_certificate (any family on T^2 whose words of length <= L give the four shears burgerLin m m' = lo(-m), up(-m'), lo m, up m', m, m' >= 1; constant weights alpha_j >= w >= 0 summing to 1)": {
+   "kazhdan_N5": "(sqrt 2 - 1)/(2L) (EGF.burgerTorus_word_isKazhdanPair)",
+   "one_sided_N1": "gap w(3 - 2 sqrt 2)/(8 L^2) (EGF.burgerTorus_word_oneSidedGap), rational w/(48 L^2) (EGF.burgerTorus_word_oneSidedGap_rat)",
+   "norm_N2": "same gap for every b when a permutation sigma pairs each linear part with its inverse, alpha_{sigma j} = alpha_j (EGF.burgerTorus_word_normGap)",
+   "planned": "roadmap 1/(8L) and w/(128 L^2) (EGF.burgerTorus_word_planned): true and weaker"
+  },
+  "the_argument": "(1) quadratic Claim 2: for any L2 classes f, h and frequencies Y, nu_f(Y) - nu_h(Y) <= nu_f(Y)/s + (s-1)||h - f||^2 for every s >= 1 (pointwise |a|^2 - |b|^2 <= |a|^2/s + (s-1)|b-a|^2, summed; no Cauchy-Schwarz). (2) burger_sum_defects at (m', m) (the moves' frequency maps are burgerShears m' m): ||f||^2 <= sum of the four defects, each <= nu(Y_i)/s_i + (s_i - 1) delta_i^2, nu(AB) + nu(CD) = ||f||^2. (3) s = 2 + sqrt 2 gives sum delta_i^2 >= (3 - 2 sqrt 2)||f||^2 (equality case nu(AB) = nu(CD), delta_i = (sqrt 2 - 1)||f||/2: this constant is the best the sum form with the quadratic Claim 2 gives); Re<Pf,f> = ||f||^2 - (1/8) sum delta_i^2 (Rayleigh-Kazhdan, Operators) gives (3 - 2 sqrt 2)/8. (4) Minimal moves: up(+-1) = S^{-+1} lo(-+1) S^{+-1} and S(A u B) = C u D, S^-1(C u D) = A u B make the two conjugated defects telescope: ||f||^2 <= 2 D_{T^-1} + 2 D_T + E_{S^-1}(Z) + E_S(Z'), Z = lo(-1)(C u D), Z' = lo 1 (A u B), nu(Z) = nu(CD) - D_T, nu(Z') = nu(AB) - D_{T^-1}; parameters s = 55/13 for the T-defects and 7 for the S-defects give 23||f||^2 <= 330 sum eps_j^2, gap 23/2640. The addendum's 1/128 and 1/512 came from the sum form with the linear Claim 2 (each defect <= 2 delta_i) and Cauchy-Schwarz; the quadratic form keeps the -delta^2 term and the free parameter per slot."
+ },
+ "roadmap_items": {
+  "(1) Claim 2": "nu_f probability on Z^2 \\ {0} for unit f in L2_0: EGF.torusFourierMass_isProbability; nu_{f o Phi}(B) = nu_f(A^-T B): EGF.burgerMass_koopman_torusAffine; |nu_f(A^-T B) - nu_f(B)| <= 2||f|| ||f o Phi - f|| (= 2||f o Phi - f|| for unit f): EGF.abs_burgerMass_koopman_sub_le; the quadratic form used downstream: EGF.burgerMass_sub_le, EGF.burgerMass_sub_image_le",
+  "(2) burger_isKazhdanPair": "EGF.burgerMoves_isKazhdanPair ((sqrt 2 - 1)/2), EGF.burgerMoves_isKazhdanPair_eighth (1/8); 'a set closed under inverse-transpose' not needed",
+  "(3) burger_word_isKazhdanPair": "EGF.burgerTorus_word_isKazhdanPair ((sqrt 2 - 1)/(2L)); 1/(8L) in EGF.burgerTorus_word_planned",
+  "(4) the constants": "EGF.burgerMoves_oneSidedGap(_rat), EGF.burgerMoves_normGap, EGF.burgerMoves_planned; EGF.minimalMoves_oneSidedGap, EGF.minimalMoves_normGap, EGF.minimalMoves_planned (words U = S T^-1 S^-1, U^-1 = S T S^-1 checked: EGF.burgerWordLinear_minimalBurgerWord, order of composition U_Phi U_Psi = U_{Psi o Phi} respected: burgerWordLinear [j1..jn] = A_jn ... A_j1)",
+  "(5) paper-facing": "EGF.minimalMoves_gaps, EGF.burgerMoves_gaps, generic EGF.torusUniformKernel_gaps_of_normGap (any d, p, from a complex NormGap at one translation): real NormGap, SpectralRadiusLt _ 1, HasPowContraction, BG bound and HasBGSpectralGap, HasSpectralGap of the group, HasTwoSidedSpectralGap, HasOneSidedSpectralGap, gamma_n <= c^(2n), IsSummablyL2Mixing, HasExponentialL2Decay; not HasNoAlmostInvariantVectors",
+  "(6) general theorem the estimator calls": "EGF.burgerTorus_word_oneSidedGap (w(3 - 2 sqrt 2)/(8L^2)), _rat (w/(48L^2)), EGF.burgerTorus_word_normGap (symmetric family)"
+ },
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "tex_lines": [
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "decls": [],
+   "hypotheses": [
+    {
+     "paper": "T^d with Lebesgue measure (l.812)",
+     "here": "strengthened",
+     "note": "narrower scope: d = 2 only (the roadmap's T^2), global volume"
+    },
+    {
+     "paper": "Phi_i affine, any translations",
+     "here": "carried",
+     "note": "every statement holds for every translation b"
+    },
+    {
+     "paper": "alpha^i = 1/p (l.818)",
+     "here": "carried",
+     "note": "uniform weights 1/4 (= 1/p) for both paper-facing bundles, the Burger norm gap and every minimalMoves_* theorem; weakened (assumes less), N1 only: the Burger family's one-sided gap (burgerMoves_oneSidedGap_of_le) and the word certificate's one-sided gap take any constant weights >= w summing to 1; the word certificate's norm gap (burgerTorus_word_normGap) also needs weights invariant under the pairing sigma; strengthened: constant weights only (position-dependent alpha^i(s) not covered)"
+    },
+    {
+     "paper": "the group violates (ii) (l.818)",
+     "here": "strengthened",
+     "note": "narrower scope: named families (minimal four moves, Burger shear families) or families whose words give the four shears; no group-theoretic criterion, no countable H in general"
+    },
+    {
+     "paper": "roadmap (2): m, m' >= 1; a set closed under inverse-transpose",
+     "here": "weakened",
+     "note": "m, m' >= 1 carried; closure under inverse-transpose not used (each frequency slot is matched to a move, at (m', m))"
+    },
+    {
+     "paper": "roadmap (4)-(6): NormGap for a symmetric linear family",
+     "here": "carried",
+     "note": "a permutation sigma with A_{sigma i} A_i = 1 and equal weights"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No correction of the paper: main.tex:810-817 (Bekka-Guivarc'h's Theorem 5, both directions) is untouched, so the label stays not-attempted and unmarked; status refers to the printed theorem.",
+    "main.tex:818 (with l.293, l.493, l.1022): for EGF's minimal four moves {S^{+-1}, T^{+-1}} with alpha^i = 1/4, the conclusion 'has spectral gap' holds for every choice of the four translations, with no citation, in these notions (EGF.minimalMoves_gaps and, over C, EGF.minimalMoves_oneSidedGap / _normGap / _isKazhdanPair): one-sided gap N1 and norm gap N2 >= 23/2640 (||P_b|L2_0|| <= 1 - 23/2640, complex and real), Kazhdan constant 1/8 (N5), SpectralRadiusLt _ 1 and HasPowContraction (N3, the C-79 criterion), the Bourgain-Gamburd bound with c and HasBGSpectralGap, Bekka-Guivarc'h's HasSpectralGap of the generated affine group, HasTwoSidedSpectralGap, HasOneSidedSpectralGap (the notion of main.tex:273), gamma_n <= (1 - 23/2640)^(2n), IsSummablyL2Mixing and HasExponentialL2Decay. HasNoAlmostInvariantVectors is not stated. A confirmation, effective where the paper cites Theorem 5.",
+    "The same notions for the Burger shear families (unit shears, Sanov's shears by 2, any m, m' >= 1), uniform weights 1/4, with gap (3 - 2 sqrt 2)/8 ~ 1/46.6 (EGF.burgerMoves_gaps).",
+    "Roadmap and SYNTHESIS (B11, the [P] reader's derivation in the shalom1999bounded note; not the paper): the planned constants 1/512 (unit shears) and 1/4608 (minimal moves), and the cone-lemma auditor's 1/128 and 1/512, are true but not the best this route gives: (3 - 2 sqrt 2)/8 ~ 1/46.6 and 23/2640 ~ 1/114.8 are proved; Kazhdan constants (sqrt 2 - 1)/2 and 1/8 against the planned 1/8 and 1/24. Corrections register: no entry (nothing in the paper is wrong)."
+   ],
+   "questions": [
+    "Strengthening, not a correction (DEC-141 does not cover it, OQ-85's precedent): v2 main.tex l.785 of the dispatch (l.806 of the current working copy ~/Dropbox/ErgodicGFN arXiv/source/main.tex; v1 main.tex:698) says 'further theory is needed to easily enforce L^2-mixing summability in higher dimension'. On T^2 the minimal four moves are summably L2-mixing with an explicit rate gamma_n <= (1 - 23/2640)^(2n) for every translation (EGF.minimalMoves_gaps). Reading taken: the sentence is about d >= 3 ('in higher dimension'), so nothing in it is false; whether v2 should mention the explicit T^2 rate (e.g. beside the tori universality theorem) is the author's call. No corrections entry written.",
+    "Shalom's 'moved by' (Claim 2) is read as the loss nu(Y) - nu(gY), with gY the image {g k | k in Y}; the sum form uses losses only. The printed two-sided form |nu_f(A^-T B) - nu_f(B)| <= 2||f o Phi - f|| for unit f is also proved (EGF.abs_burgerMass_koopman_sub_le).",
+    "'Uniform weights' of the named families is read as alpha_i = 1/4 (= 1/p, p = 4, as torusUniformKernel); the Burger family and word theorems are stated for any constant weights >= w, which includes 1/p."
+   ],
+   "decls_note": "None of this file's declarations anchors theo:spectral_gap_tori: each is a special case narrower than Theorem 5 (d = 2, named families or families whose words give the shears, constant weights, only the 'spectral gap' side for these H). The label's map stays the named Prop EGF.BekkaGuivarchTheorem5 / EGF.spectral_gap_tori in EGF/TorusFamilies.lean. The declarations below are recorded under instances_l818."
+  }
+ ],
+ "not_proved": [
+  "Bekka-Guivarc'h's Theorem 5 (l.810-817), either direction, for a general countable H or d != 2: out of this target's scope (the label stays a named Prop in EGF/TorusFamilies.lean).",
+  "Optimality: the constants are lower bounds on the gaps from this method; no upper bound is proved here (EGF.not_oneSidedGap_minimalMoves_seven_eighths in EGF.SpectralGap.Certificates caps the minimal moves' one-sided gap at b = 0 by 1/8). 3 - 2 sqrt 2 is the best the sum form with the quadratic Claim 2 gives (equality configuration in the docstring), a remark, not formalized.",
+  "Position-dependent weights alpha^i(s): not covered (every statement has constant weights).",
+  "Burger families with negative m or m' (the same sets of moves as with |m|, |m'|): not stated separately."
+ ],
+ "extra_decls": [
+  "EGF.torusFourierMass",
+  "EGF.torusFourierMass_nonneg",
+  "EGF.hasSum_torusFourierMass",
+  "EGF.summable_torusFourierMass",
+  "EGF.burgerMass_image_perm",
+  "EGF.burgerTorus_sq_sub_sq_le",
+  "EGF.burgerMulVecPerm",
+  "EGF.coe_burgerMulVecPerm",
+  "EGF.burgerMass_torusFourierMass_le",
+  "EGF.burgerMass_image_eq_of_norm",
+  "EGF.burgerMass_sub_image_le",
+  "EGF.burgerMass_sub_le_two_mul",
+  "EGF.burgerHalfSet",
+  "EGF.burgerFreq",
+  "EGF.det_burgerFreq",
+  "EGF.isUnit_det_burgerFreq",
+  "EGF.burgerTorus_real_sqrt_two",
+  "EGF.one_sixth_le_three_sub_two_sqrt_two",
+  "EGF.three_sub_two_sqrt_two_eq",
+  "EGF.transpose_shearUp",
+  "EGF.transpose_shearLo",
+  "EGF.inv_transpose_shearUp",
+  "EGF.inv_transpose_shearLo",
+  "EGF.isUnit_det_burgerMoves",
+  "EGF.burgerMoves_one_one",
+  "EGF.burgerMoves_two_two",
+  "EGF.burgerMovesSlot",
+  "EGF.inv_transpose_burgerMoves_slot",
+  "EGF.burgerPairing",
+  "EGF.burgerMoves_pairing",
+  "EGF.burgerTorus_koopman_sum_sq_ge",
+  "EGF.burgerMoves_isKazhdanPair_eighth",
+  "EGF.burgerTorus_sum_quarter",
+  "EGF.burgerMoves_gap_nonneg",
+  "EGF.burgerWordLinear",
+  "EGF.burgerWordFreq",
+  "EGF.burgerWordFreq_eq",
+  "EGF.burgerWordOp",
+  "EGF.burgerWordOp_nil",
+  "EGF.burgerWordOp_cons",
+  "EGF.norm_mFourierCoeff_burgerWordOp",
+  "EGF.norm_burgerWordOp_sub_le",
+  "EGF.burgerLin",
+  "EGF.inv_transpose_burgerLin",
+  "EGF.nonempty_of_burgerWordLinear",
+  "EGF.minimalBurgerWord",
+  "EGF.burgerWordLinear_minimalBurgerWord",
+  "EGF.minimalBurgerWord_length",
+  "EGF.matS_image_burgerAB",
+  "EGF.matS_inv_image_burgerCD",
+  "EGF.shearUp_one_eq_conj",
+  "EGF.shearUp_neg_one_eq_conj",
+  "EGF.image_mulVec_mul_mul",
+  "EGF.inv_transpose_matS",
+  "EGF.inv_transpose_matS_inv",
+  "EGF.inv_transpose_matT",
+  "EGF.inv_transpose_matT_inv",
+  "EGF.minimalMoves_pairing",
+  "EGF.burgerTorus_uniformWeight_nonneg",
+  "EGF.burgerTorus_sum_uniformWeight",
+  "EGF.measurePreserving_torusAffineMEquiv",
+  "EGF.torusUniformKernel_eq_egfKernelConst",
+  "EGF.burgerTorus_uniformWeight_four"
+ ],
+ "kb_proposals": [
+  "Burger on T^2 (EGFScaffold.SpectralGap.BurgerTorus, graduating as EGF.SpectralGap.BurgerTorus): use the QUADRATIC Claim 2, not Cauchy-Schwarz: pointwise |a|^2 - |b|^2 <= |a|^2/s + (s - 1)|b - a|^2 (EGF.burgerTorus_sq_sub_sq_le), summed over a set of frequencies (EGF.burgerMass_sub_le), keeps the -delta^2 term and a free parameter per defect; with burger_sum_defects this is EGF.burgerTorus_certificate (an exists p q, p + q = ||f||^2, forall s_i >= 1 inequality), and every constant downstream is real arithmetic (linarith/nlinarith with s chosen): 3 - 2 sqrt 2 at s = 2 + sqrt 2 (Burger family, gap (3 - 2 sqrt 2)/8), 23/330 for the minimal moves.",
+  "Minimal moves {S^{+-1}, T^{+-1}}: conjugation beats words. up(+-1) = S^{-+1} lo(-+1) S^{+-1} with S(A u B) = C u D (EGF.matS_image_burgerAB, by omega after a mulVec simp) makes the two up-defects telescope into the lo-defects plus two S-defects (gap 23/2640); the word route (S T S^-1, length 3, triangle inequality) gives only 1/192 with the same certificate. Frequency maps: (A^-1)^T is S for S, S^-1 for S^-1, lo(-1) for T, lo 1 for T^-1 (EGF.inv_transpose_matS, ...).",
+  "Words of moves: EGF.burgerWordOp hA b w = (w.map U).prod with burgerWordOp_cons, and EGF.burgerWordLinear A [j1..jn] = A_jn ... A_j1 (U_Phi U_Psi = U_{Psi o Phi}); the modulus transport ||(U_w f)^(k)|| = ||f^(burgerWordFreq A w k)|| needs no translation bookkeeping (EGF.norm_mFourierCoeff_burgerWordOp), and burgerWordFreq = (burgerWordLinear^-1)^T needs no invertibility (Matrix.mul_inv_rev is unconditional).",
+  "Paper-facing bundle from one complex NormGap at a translation b (any d, p): EGF.torusUniformKernel_gaps_of_normGap. torusUniformKernel A b is rfl-equal to egfKernelConst (1/p) of the moves as torusAffineMEquiv (EGF.torusUniformKernel_eq_egfKernelConst), and markovOp0 R alpha of the MeasurableEquiv moves is rfl-equal to that of torusAffine, so Bridges' Fin p -> X ≃ᵐ X lemmas (isSummablyL2Mixing_of_powContraction, transferOp0_egfKernelConst, mixingCoeff_egfKernelConst) apply on the torus; HasTwoSidedSpectralGap without reversibility: forall_meanZero_iff + |<Tx,x>| <= ||T|| ||x||^2 with T = adjoint of markovOp0 (ContinuousLinearMap.adjoint.norm_map).",
+  "Pitfalls at this pin: have h := lemma ... with an implicit L2 class left to unification (burgerMass_sub_image_le's f) times out at whnf: pass (f := F); rw [torusUniformKernel_eq_egfKernelConst] needs hA explicit (else a side goal); rw [pow_mul, sq, sq, ← mul_pow] on ||P^n||^2 <= c^(2n) timed out at isDefEq: use calc with pow_le_pow_left0 (norm_nonneg (T ^ n)); ||(x : Lp)|| = ||x|| for x in L2Zero is rfl where rw [Submodule.coe_norm] sometimes fails to find the pattern; simp leaves ![a,b,c,d] 2 unreduced (Matrix.cons_val_two does not fire): state the instance with its explicit type, the elaborator reduces it; Real.one_lt_sqrt_two exists in Mathlib; ring proves (x/L)^2/2 = x^2/(8 L^2)-type identities with L possibly 0 (inverse as an atom)."
+ ],
+ "notes": "Self-contained scaffold module EGFScaffold.SpectralGap.BurgerTorus (namespace EGF), 1368 lines, 93 declarations, no sorry, no named Prop, one `set_option maxHeartbeats 400000 in` (torusUniformKernel_gaps_of_normGap), imports EGF.SpectralGap.BurgerCones and EGF.SpectralGap.TorusDomination only. Graduation: a file move to EGF/SpectralGap/BurgerTorus.lean (module EGF.SpectralGap.BurgerTorus) plus the import in EGF.lean; no name clash with EGF/** as of 2026-12-10 (Certificates and CitedBourgainGamburdNorm included). The paper is unaffected (no corrections entry): the label theo:spectral_gap_tori stays unmarked; the strengthening question (v2 l.785/806, summable mixing with explicit rate on T^2) is for the author. The constants exceed the plan's and the addendum's; the plan's are kept as corollaries (*_planned) for traceability. The dispatch's T-egf-sg-burger-cones caveat is respected: the moves' frequency maps are burgerShears m' m, so EGF.burgerMoves_sum_sq_ge applies the cone lemma at (m', m) (burgerMovesSlot).",
+ "instances_l818": {
+  "note": "instances of the main.tex:818 sentence ('any pi ... has spectral gap if alpha^i = 1/p') for named families on T^2; not anchors of theo:spectral_gap_tori (special cases, Lean < paper)",
+  "decls": [
+   "EGF.burgerMass_sub_le",
+   "EGF.burgerMass_koopman_torusAffine",
+   "EGF.abs_burgerMass_koopman_sub_le",
+   "EGF.torusFourierMass_isProbability",
+   "EGF.burgerTorus_certificate",
+   "EGF.burgerTorus_certificate₀",
+   "EGF.burgerTorus_sum_sq_ge",
+   "EGF.burgerTorus_exists_ge",
+   "EGF.burgerMoves",
+   "EGF.burgerMoves_sum_sq_ge",
+   "EGF.burgerMoves_isKazhdanPair",
+   "EGF.burgerMoves_oneSidedGap_of_le",
+   "EGF.burgerMoves_oneSidedGap",
+   "EGF.burgerMoves_oneSidedGap_rat",
+   "EGF.burgerMoves_normGap",
+   "EGF.burgerMoves_planned",
+   "EGF.burgerMoves_gaps",
+   "EGF.burgerTorus_word_isKazhdanPair",
+   "EGF.burgerTorus_word_oneSidedGap",
+   "EGF.burgerTorus_word_oneSidedGap_rat",
+   "EGF.burgerTorus_word_normGap",
+   "EGF.burgerTorus_word_planned",
+   "EGF.minimalMoves_sum_sq_ge",
+   "EGF.minimalMoves_sum_sq_ge_word",
+   "EGF.minimalMoves_isKazhdanPair",
+   "EGF.minimalMoves_oneSidedGap",
+   "EGF.minimalMoves_normGap",
+   "EGF.minimalMoves_planned",
+   "EGF.minimalMoves_gaps",
+   "EGF.torusUniformKernel_gaps_of_normGap"
+  ]
+ },
+ "audit_fixes": [
+  "AUDIT-1 finding 1: the docstring (l.8-10, the Paper-facing bullet, the bundle docstrings) and the REPORT finding now list the notions stated instead of 'every gap notion'; three one-line conjuncts added to torusUniformKernel_gaps_of_normGap, minimalMoves_gaps and burgerMoves_gaps: SpectralRadiusLt (real P_b|L2_0) 1, HasPowContraction, HasOneSidedSpectralGap (via EGF.hasOneSidedSpectralGap_iff_hasBGSpectralGap). The generic bundle needed `set_option maxHeartbeats 400000 in` (the declaration's total budget; no proof line was otherwise changed). HasNoAlmostInvariantVectors stays out of the list (not stated).",
+  "AUDIT-1 finding 2: checklist row alpha^i = 1/p and REPORT hypotheses[2] now say: any weights >= w for N1 only; the word norm gap also needs sigma-invariant weights; the Burger norm gap, both bundles and every minimalMoves_* theorem are for uniform 1/4 only.",
+  "AUDIT-1 finding 3: labels[0].decls emptied (with decls_note); the 30 declarations moved to instances_l818 as instances of main.tex:818, not anchors. Status not-attempted, unmarked, unchanged.",
+  "Notes for master: 'max/Cauchy-Schwarz route' in constants.the_argument corrected to the linear Claim 2 (each defect <= 2 delta_i) with Cauchy-Schwarz."
+ ]
+}

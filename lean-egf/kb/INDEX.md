@@ -64,3 +64,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0055](entries/0055-certificates-sides.md) | pattern | Certificates and the side each bounds; the decidable LDLᵀ checkers; ‖P₀‖ ≥ 7/8 for the minimal four moves |
 | [0056](entries/0056-norm-gap-from-one-sided.md) | pattern | Norm gap on S² from one-sided BG at SU(2) via the difference family; cited Props, [S]/[D] tiers |
 | [0057](entries/0057-dense-rotations-niven.md) | pattern | Density in SO(3) from quarter turns and a non-integral trace; the R6 and R3 families |
+| [0058](entries/0058-burger-torus-constants.md) | pattern | Explicit T² gaps: (3−2√2)/8 for Burger families, 23/2640 for {S^±1, T^±1}, every translation |
