@@ -146,6 +146,7 @@ For a finite-state chain with stationary µ > 0, Chatterjee defines the spectral
 - [[bekka2015spectral]]: the reviewer's EGF family {S, T} on T² has ‖P|L²₀‖ = 1 while r(P|L²₀) < 1. This is an infinite-dimensional instance of the hierarchy above: one-sided gap ⇒ γ > 0 ⇐ r < 1, with the norm failing. Consistent.
 - With [[conze2013ergodicity]]: CG's Cor. 3.12 says that for group actions the gap between "γ > 0" (≡ no almost-invariant vectors) and r < 1 is exactly an aperiodicity condition. Chatterjee's rotation example is the finite instance, with support in a coset of the kernel of a character. The two are consistent.
 - [[choi2017metropolis]] (round 4): Choi equates his spectral right gap with the gap of (P + P*)/2. Chatterjee's Thm 1.3 keeps γ, γ_A and the spectrum apart, and the round-4 reader found a counterexample on Choi's own Example 5.1. Choi's comparison lemmas are correct for the numerical-range gap γ_A only. Consistent with this note.
+- [[montenegro2006mathematical]] (round 5) confirms that a one-sided gap alone does not bound discrete-time mixing: its Example 6.12 (deterministic rotation of the n-cycle) has λ > 0 and PP* = I, and holding probability α gives λ_{PP*} ≥ 2αλ (2.12), the lazy-chain route already in lean-egf.
 
 ## Open questions
 - An infinite-dimensional version of Thm 1.2 / Lemma 3.1 for P = π(µ) on L²₀: the Cesàro bound transfers (see Lean (3)). Do the lower bounds (1.3)–(1.4), which show that τ is the *right* time scale, also transfer?

@@ -1,5 +1,9 @@
 # Synthesis — spectral gaps of EGF generator families, for a Lean estimator
 
+> **Round 5** (2026-12-10, DEC-305 (2)) adds the section "Q9–Q11 — quantitative convergence from
+> explicit gaps" at the end: 15 more papers read and 2311/2311 quotes verified over the KB. It ends with
+> "For the quantitative Lean plan". The sections above it are unchanged.
+>
 > **Round 4** (2026-12-10, DEC-305 (1)) adds the section "Q5–Q8 — state-dependent weights αᵢ(x)"
 > at the end: 16 more papers read and 1726/1726 quotes verified over the KB. The sections below it are
 > unchanged.
@@ -921,5 +925,454 @@ non-abelian families.
 - λ̂ for weights far from constant on non-abelian Γ;
 - L^∞ density bounds;
 - a gap on L²₀(λ̂) outside the three classes.
+
+A Lean target there would be research, not formalization.
+
+---
+
+## Q9–Q11 — quantitative convergence from explicit gaps (round 5, DEC-305 (2))
+
+Round 5 read 15 papers (T1 ×3, T2 ×8, T3 ×4) and verified 585 quotes. The plan, summary,
+saturation check and reader brief are `rounds/round-5-plan.md`, `round-5-summary.md` and
+`reader-brief-r5.md`. The Mathlib facts are in `rounds/mathlib-inventory.md`, round-5 section.
+Grades and confidences are as above. A `[D]` is a derivation by a reader or the reviewer: a proof
+obligation, never a cited input.
+
+**Notation.**
+- (S, λ) is a probability space and π a Markov kernel with λπ = λ. For EGF,
+  π(x, ·) = Σᵢ αᵢ δ_{Φᵢx}, an **atomic** kernel.
+- L h = d((hλ)π)/dλ is the transfer operator on densities, and L₀ = L|L²₀(λ). For λ-preserving
+  invertible moves, ‖L₀ⁿ‖ = ‖P₀ⁿ‖.
+- A power contraction is ‖L₀^{N₀}‖ ≤ c < 1.
+- φ := f_init − f_term, with F_init = f_init λ and F_term = f_term λ probabilities and f_term ≤ M.
+- G := Σₙ L₀ⁿ is the Green operator on L²₀(λ), and B̂ := Σₙ ‖Lⁿ − Π‖ the GFNBounds constant.
+- On 𝕋² (minimal four moves, uniform weights, every translation), lean-egf proves
+  c = 1 − 23/2640 = 2617/2640 with N₀ = 1 (`EGF.minimalMoves_gaps`). This supersedes the roadmap's
+  1 − 1/4608.
+
+### Q9 — from a gap to the length of trajectories
+
+**The dictionary: flow matching is the conservation equation of a stopping rule.** Confidence high.
+- For any stopping rule from σ to τ, the occupation (exit-frequency) measure x, with
+  x(A) = E #{t < τ : X_t ∈ A}, satisfies **σ + xπ = τ + x**, and the mean length is x(S).
+  - Finite chains: `[V levin2008markov Lemma 10.5; beveridge2010exit (1.4), credited to Pitman 1977]`.
+  - A continuous non-acyclic GFlowNet: `[V korolev2026stop Prop. 3.3]`.
+- This is EGF's flow matching F_init + F_out π = F_term + F_out, with F_out = x. Theorem 2.1's
+  E τ ≤ F_out(S)/F_init(S) + 1 is the mean-length identity, up to the "+1" that counts the initial
+  state.
+  - An **identity** on finite graphs `[V morozov2025revisiting Prop. 3.12]` and for
+    occupation-measure flows `[V korolev2026stop Prop. 3.5]`.
+  - An **inequality** on general measurable spaces `[V brunswic2024theory; brunswic2026universality
+    Thm 1]`, which is lean-egf's `EGF.sampling_theorem`.
+  - **An identity for EGF once π is λ-ergodic** `[D brunswic2026universality note]`. The part D of
+    F_term + F_out that the sampler never traverses satisfies Dπ = D and D ≪ λ, so D = cλ. It vanishes
+    where f_term > 0, hence D = 0.
+- EGF's stop probability f_term/(f_term + f_out) is the Markovian rule that realises prescribed exit
+  frequencies. Expected visits are x + τ, and each visit ends in an exit or a halt
+  `[D beveridge2010exit note]`.
+- Conversely, any non-negative solution of the conservation equation is realised by some rule
+  `[V beveridge2010exit §1.2]` (finite chains). In general state space, Rost's filling scheme
+  realises a stopped law by a stopping time `[V rost1971markoff Satz 2a]`. The filling identity is the
+  conservation equation `[D rost1971markoff note]`.
+
+**What an L² gap gives.** Confidence high.
+- **TV from an L² density, no reversibility (V1).**
+  - The bound: ‖μPⁿ − π‖_TV ≤ ½‖P|L²₀‖ⁿ √χ²(μ‖π).
+  - Sources:
+    - montenegro2006mathematical (2.11): Var(kₙ) ≤ (1 − λ_{PP*})ⁿ Var(k₀) from any initial density,
+      by Mihail's identity "as formulated by Fill", with 1 − λ_{PP*} = ‖P|L²₀‖² (Remarks 2.17, 2.19)
+      `[V]`;
+    - paulin2012concentration, the proof of (3.10), applying Fill 1991 Thm 2.7 to (P*)ᵏPᵏ for every k
+      `[V]`;
+    - rudolf2012explicit Prop. 3.12 `[V]`;
+    - roberts1997geometric Thm 2 (ii) ⇒ (iii) `[V]` (round 1).
+  - The proofs use only that P* is the L²(λ) adjoint with P1 = 1 and λP = λ. No irreducibility and
+    no π_min enter, so the bound holds for EGF's atomic kernels `[D montenegro2006mathematical
+    note]`.
+  - In lean-egf's ½-free `tvMass`: **tvMass(F_init πⁿ, F_term πⁿ) ≤ ‖L₀ⁿ‖·‖φ‖₂ ≤ c^{⌊n/N₀⌋}‖φ‖₂**.
+- **L^p rates for p < ∞.** ‖Lⁿ − Π‖_{p→p} ≤ 2^{2/p}β^{2n(p−1)/p} for p ∈ (1, 2), and
+  ≤ 2^{2(p−1)/p}β^{2n/p} for p ∈ [2, ∞), with β = ‖L₀‖, by Riesz–Thorin `[V rudolf2012explicit Prop.
+  3.17]`. So initial densities in L^p, p > 1, suffice for exponential TV decay `[D]`. Mathlib has no
+  Riesz–Thorin.
+- **The L² Green operator.**
+  - Under a power contraction, B̂ ≤ N₀/(1 − c): for n ≥ 1, Lⁿ − Π = (L − Π)ⁿ, then a geometric sum
+    `[D brunswic2026universality note]`. Paulin's proof of (3.19) has the same bound,
+    Σᵢ‖(P − π)ⁱ‖ ≤ k/(1 − √(1 − γ((P*)ᵏPᵏ))) `[P]`.
+  - **𝕋²: B̂ ≤ 2640/23 ≈ 114.8** `[D]`.
+  - On finite graphs, B̂ is the least coercivity constant in ‖h − Πh‖ ≤ B̂‖(I − P)h‖
+    `[V brunswic2026universality Thm 33]`. In general B̂ ≤ Σ‖Pⁿ − Π‖ (Thm 19 = GFNBounds
+    `lem_sigma_mixing`) `[V]`.
+  - (I − L₀)⁻¹ exists with norm ≤ 1/(1 − c) under a **one-sided** gap alone, by Lax–Milgram. lean-egf
+    has it (`OneSidedGap.exists_inverse_one_sub`, `exists_poisson_transferOp₀`). The Neumann series
+    Σ L₀ⁿ needs a norm or power contraction.
+
+**What an L² gap does not give: the L^∞ side.** Confidence medium. The finite-chain facts are high,
+and the EGF transcriptions are `[D]` by two readers independently, checked in outline by the
+reviewer.
+- **Exact rules are a sup-norm problem.**
+  - Two rules from σ to τ have exit frequencies differing by a multiple of the stationary law, and a
+    rule is mean-optimal iff it has a halting state, where x vanishes `[V beveridge2010exit (1.5),
+    (1.6); levin2008markov Thm 24.14]`.
+  - The access time is H(σ, τ) = max_j(H(σ, j) − H(τ, j)) `[V beveridge2010exit (1.16)]`, which is
+    the infimum over transporting stopping times of E τ `[V choi2018hitting Thm 1.1]`. On the complete
+    graph it is n·max_j(ν_j − µ_j), a sup-norm quantity even under the best possible gap `[V
+    choi2018hitting]`.
+  - For a fixed kernel de-biased by stopping, the minimal mean length is the sup-type density ratio
+    n*_Q `[V korolev2026stop Thm 3.6, Cor. 3.7]`. That source is T3, and its uniform-ergodicity
+    hypothesis fails for EGF.
+  - Reader's form: H(σ, τ) = max_k ((τ − σ)Z)_k/π_k, with Z the fundamental matrix `[D]`.
+- **EGF transcription** `[D]`:
+  - for ergodic π with an L² gap, every finite outflow solving flow matching has density Gφ + const;
+  - an exact outflow exists iff ess inf Gφ > −∞;
+  - the minimal mass is ‖(Gφ)⁻‖_∞, so the minimal exact E τ is 1 + ‖(Gφ)⁻‖_∞ (F_init(S) = 1).
+- **For EGF the L^∞ side fails.**
+  - ‖Pⁿ − Π‖_{L^∞→L^∞} = 2·ess sup_x ‖πⁿ(x, ·) − λ‖_TV `[V rudolf2012explicit Prop. 3.23]`. That is
+    2 for every n, on L^∞ and on L¹, when πⁿ(x, ·) is atomic and λ non-atomic `[D]`.
+  - brunswic2026universality's exact join shifts the Green image by its sup norm under summable
+    L^∞ mixing `[V Thm 21]`. No finite λ-preserving family has that `[D]`.
+  - A clipped ramp f = max(0, n − d), with d a word distance to a small ball, gives
+    ‖(I − L)f‖_∞ ≤ 1 while ‖f − Πf‖_∞ grows with n. So I − L has no bounded inverse on L^∞₀(λ)
+    `[D, after brunswic2026universality Thm 72]`.
+  - The closed-graph theorem then gives a **bounded f_init, with uniform target, that admits no
+    exact finite outflow on 𝕋²**, although the L² gap holds `[D, non-constructive]`.
+  - Rost's criterion is met for any two laws of an ergodic family, because excessive functions are
+    constant. So an exact stopping time always exists, but **its mean can be infinite** `[V
+    rost1971markoff Satz 2, 2a; D reduction]`.
+  - The literature's own L² counterexample is the doubling graph `[V brunswic2026universality Thm 76]`:
+    B̂ = ∞ in every L^p while backward trajectories have finite mean, and exact flow matching with
+    L² outflows fails for some densities.
+- **Consequence.** The ε-truncated `EGF.tvMass_construction` is necessary, not a convenience.
+  This confirms correction C-18: v2 states ε-universality, l.264 and l.280. No printed statement is
+  shown wrong, so there is no new `found` entry.
+
+**The quantitative construction (V2–V4).**
+- `tvMass_construction` with R = (T+1)M·λ has outflow mass (T+1)M and defect ≤
+  tvMass(F_init π^{T+1}, F_term π^{T+1}). With V1 and Theorem 2.1:
+  - **T + 1 = N₀⌈log(‖φ‖₂/ε)/log(1/c)⌉ ⇒ δF_init(S) + δF_term(S) ≤ ε and E τ ≤ M(T+1) + 1**
+    `[D]`. This composes V1 `[V]` with lean-egf's theorems. No source writes it, and
+    brunswic2026universality's Thm 20 is the same truncated-Neumann-plus-clipping construction
+    without the log formula `[V/P]`.
+  - With the identity above, the bound is attained for this construction: it is tight, not slack
+    `[D]`.
+- **Truncation (V4):** P(τ > t_max) ≤ E τ/t_max, by Markov's inequality on lean-egf's
+  `lintegral_stopTime` `[D]`. So t_max ≥ (M(T+1) + 1)/ε costs at most ε more in TV.
+  - No source gives a geometric tail for a generative-flow sampler's τ.
+  - korolev2026stop truncates rollouts at N_max without analysis `[P]`.
+
+| 𝕋², minimal four moves, every translation | value | grade |
+|---|---|---|
+| c = ‖P₀‖ | ≤ 2617/2640 (1 − c = 23/2640 ≈ 0.00871) | lean-egf, proved |
+| 1/(1 − c), and B̂ | 2640/23 ≈ 114.78 | `[D]` |
+| T + 1 | ⌈log(‖φ‖₂/ε)/log(2640/2617)⌉ ≤ ⌈(2640/23)·log(‖φ‖₂/ε)⌉ | `[D]` |
+| ‖φ‖₂ when f_init = 1 | ≤ √(M − 1) (∫f_term² ≤ M) | `[D]` |
+| example: f_init = 1, M = 10, ε = 0.01 | T + 1 = 652, E τ ≤ 6521, t_max ≈ 6.5·10⁵ for a further 0.01 | `[D]`, computed |
+
+**Lower bounds and optimality (V5).** Confidence low. The question is open.
+- With π = Π, i.i.d. resampling from λ (a perfect gap), the minimal exact E τ is
+  ess sup(f_term − f_init)⁺, the rejection-sampling constant. So V2's factor M is unavoidable, and
+  log(1/ε)/(1 − c) is what a slow chain adds `[D rost1971markoff and beveridge2010exit notes]`.
+- Any exact stationary time costs at least the Cesàro mixing profile: t‖ν_xᵗ − π‖_TV ≤ E_xτ for every
+  t, with no reversibility `[V levin2008markov Thm 6.19 proof]`. That is from points, and vacuous for
+  EGF.
+- Reversible chains: t_stop ≤ 8t_mix, so exact sampling costs no log(1/ε) `[V levin2008markov Lemma
+  24.7]`.
+- Non-reversible chains: t_stop can be far larger than t_mix (the greasy ladder, t_mix = O(1), t_stop
+  ≈ n) `[V levin2008markov Ex. 24.20]`.
+- An eigenvalue λ gives t_mix(ε) ≥ (1/(1 − |λ|) − 1)log(1/(2ε)) `[V/P levin2008markov Thm 12.5;
+  montenegro2006mathematical Thm 5.9]`. That is from points, and transfers to L² starts only with a
+  bounded eigenfunction `[D]`.
+- **A one-sided gap suffices for the ε-approximate bound** `[D]`. Stopping after an independent
+  Poisson(t) number of steps is a randomised rule with E τ = t. Continuous-time decay e^{−t(1−c)}
+  holds under a one-sided gap `[V montenegro2006mathematical Cor. 2.6]`, so E τ ≈
+  log(‖φ‖₂/ε)/(1 − c) needs only `HasBGSpectralGap`.
+  - Whether `tvMass_construction` reweights this way is open.
+  - lean-egf's lazy chain gives the discrete version: ‖(I + L₀)/2‖ ≤ √((1 + c)/2), so T ≈
+    4log(‖φ‖₂/ε)/(1 − c) `[D]`.
+- A one-sided gap alone never bounds discrete-time mixing: a deterministic rotation has λ > 0 and
+  PP* = I `[V montenegro2006mathematical Ex. 6.12]`. This agrees with dyer2006markov and
+  chatterjee2025spectral.
+
+**What carries over from finite-chain mixing theory.** Confidence high.
+- Every TV mixing-time theorem from points pays log(1/π_min), including LPW Thms 12.4, 17.10, 12.21
+  and Montenegro–Tetali Cors 2.6/2.14. Each is vacuous for atomic kernels on a non-atomic λ.
+- What survives:
+  - the L² operator identities (Mihail, (2.11), (2.12), Remarks 2.17 and 2.19);
+  - the conservation equation;
+  - the argument of Thm 6.19;
+  - the minimality argument of Thm 24.14, with "kernel of P − I is one-dimensional" read as
+    ergodicity in L¹.
+
+  `[V/D levin2008markov, montenegro2006mathematical notes]`.
+
+### Q10 — sample complexity
+
+**What Algorithm 1 estimates** (v2 l.463–482).
+- Its loss is an average over **2B i.i.d. paths** run to t_max, each state weighted by a product p_t
+  of continuation probabilities, plus a κ batch for −E_κ log f̂_term.
+- Each path functional Y = Σ_{t≤t_max} p_t δf_init(s_t) lies in [0, t_max‖δf_init‖_∞].
+- So **plain i.i.d. Hoeffding applies**: P(|Ȳ − EY| ≥ η) ≤ 2exp(−4Bη²/(t_max‖δf_init‖_∞)²) `[D]`.
+  - It is in Mathlib by composing `hasSubgaussianMGF_of_mem_Icc` (SubGaussian.lean:860) and
+    `HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun` (:780) over `Measure.pi` with `iIndepFun_pi`.
+  - The fan2018hoeffding and lei2026stable readers reached the same conclusion: Algorithm 1's
+    estimate needs no Markov structure `[D]`.
+- The κ batch is the same, given a ≤ f̂_term ≤ b on the batch `[D]`.
+
+**Markov-chain concentration under an L² gap, for one long path or for the variance of Y.**
+Confidence high: T1 and two T2 agree on the factor and on non-reversibility being harmless under a
+norm gap.
+- **Hoeffding, general state space, not reversible** `[V fan2018hoeffding Thms 2.1, 2.3, 6.2]`:
+  - the variance proxy is **α(λ) = (1 + λ)/(1 − λ)** times Σ(bᵢ − aᵢ)²/4, under the absolute gap
+    λ = ‖P|L²₀‖, and α is the smallest possible coefficient (the León–Perron chain);
+  - a non-stationary start with dν/dπ ∈ L^p costs a factor ‖dν/dπ‖_p and q = p/(p − 1) in the
+    exponent;
+  - Thm 2.2 needs only the right gap λ_r, which is lean-egf's `HasBGSpectralGap` constant `[D]`;
+  - v4 justifies its power step by a lemma for normal operators. The step holds because the operator
+    preserves positivity `[D audit]`. The JMLR version cites the Berger–Pearcy inequality instead.
+- **Bernstein, pseudo-spectral gap** `[V paulin2012concentration]`:
+  - γ_ps = max_k γ((P*)ᵏPᵏ)/k, and Var_π Σf(Xᵢ) ≤ 4nV_f/γ_ps;
+  - v5 corrects the published general-state proofs after Fan–Jiang–Sun's critique;
+  - under a power contraction, **γ_ps ≥ (1 − c²)/N₀** `[D]`.
+- **MSE with burn-in** `[V rudolf2012explicit Thm 3.41]`:
+  - e_ν(S_{n,n₀}, f)² ≤ 2‖f‖²/(n(1 − β)) + 64‖f‖²_∞β^{n₀}‖dν/dπ − 1‖₂/(n²(1 − β)²) at p = ∞;
+  - "reversibility is not needed" `[V]`;
+  - a sharper variance factor (1 + β)/(1 − β) `[D]`.
+- **Not applicable to EGF.** Minorization- and uniform-ergodicity-based bounds (Glynn–Ormoneit;
+  Douc et al.) are named in fan2018hoeffding as the alternative route `[V]`, and fail for atomic
+  kernels `[D]`.
+- **𝕋²** `[D]`:
+  - α(c) = 5257/23 ≈ 228.57;
+  - 1/γ_ps ≤ 57.64;
+  - Fan's Thm 6.2 at p = ∞ from a density ≤ M gives P(|mean − λf| > ε) ≤
+    2M·exp(−2nε²/(α(b − a)²)), so n ≈ 114.3·(b − a)²·log(2M/δ)/ε²;
+  - Rudolf's bound gives MSE ≤ 229.6/n + O(n⁻²) after a burn-in of about 476–631 steps for M = 2–16.
+- **Open: the killed chain.** No source covers Σ_{t<τ} g(X_t) with the random horizon τ and the
+  state-dependent weights p_t of the sampler `[V absence; rudolf2012explicit, fan2018hoeffding,
+  paulin2012concentration notes]`.
+
+**From loss to sampling error.** Confidence medium; the sources are T3.
+- KL-weakFM: TV ≤ √(½(L − H)) + min(1, ‖dν_B/dν_T‖_{q*}(L − H)) `[P brunswic2026universality]`.
+  A statistical error δ in the estimated loss therefore costs about √δ in TV, so an ε in TV needs
+  δ ≈ ε², and B ≍ (t_max‖δf_init‖_∞)²·log(1/δ′)/ε⁴ paths `[D]`.
+- With minibatches, coverage (‖dν_B/dν_T‖) defeats the certificate: 0 of 16 sampled configurations
+  certify `[V brunswic2026universality exp23]`.
+- lei2026stable `[V]`:
+  - a uniform trajectory-balance loss ≤ c² gives TV ≤ 1 − e^{−2c};
+  - its finite-sample certificate is an order-statistics bound from exact target samples, with rate
+    1/m;
+  - neither applies to an empirical-mean loss such as KL-weakFM `[D]`;
+  - per-transition (DB/FM) bounds scale with the maximal trajectory length, and are vacuous for
+    non-acyclic flows `[V]`.
+
+**GFlowNet convergence.**
+- The follow-up's rate g''(1)w_min/B̂² is the linearised rate for **ratio** losses (FM/DB) with a
+  frozen backward policy. The full dynamics give ϱ/2 on **finite** graphs only `[V
+  brunswic2026universality §5]`.
+- There is no rate for the KL-weakFM difference loss EGF trains, and the frozen-kernel reading does
+  not transfer to a free outflow `[D]`.
+- Minimising expected trajectory length ⇔ minimising total flow, on finite graphs with P_B > 0
+  `[V morozov2025revisiting]`.
+- No source read gives a sample-complexity theorem for GFlowNet training. hu2026understanding and
+  yu2025secrets are deferred.
+- The statistical rate of the cross-entropy term was not reached; wong1995probability is deferred.
+
+### Q11 — formal proof
+
+- **Mathlib at the pin** (`rounds/mathlib-inventory.md`, round 5).
+  - Present:
+    - Markov (`meas_ge_le_lintegral_div`, Markov.lean:104) and Chebyshev
+      (`meas_ge_le_variance_div_sq`, Variance.lean:399);
+    - sub-Gaussian MGFs, Hoeffding's lemma and Hoeffding's inequality (SubGaussian.lean :606, :860,
+      :780) and Azuma–Hoeffding (:932);
+    - Chernoff via mgf (Moments/Basic.lean:429);
+    - strong law, qualitative;
+    - stopping times with `WithTop` values and optional stopping for bounded times;
+    - Ionescu-Tulcea (`Kernel.traj`, `Kernel.trajMeasure`);
+    - kernel powers;
+    - Neumann series (`Units.oneSub`, `geom_series_eq_inverse`, `tsum_geometric_le_of_norm_lt_one`);
+    - `ContractingWith` a-priori bounds;
+    - L^p monotonicity on a probability space (CompareExp.lean:97).
+  - Absent:
+    - Bernstein, Bennett, McDiarmid, Efron–Stein;
+    - any Markov-chain concentration;
+    - Wald's identity and unbounded optional stopping;
+    - a time-homogeneous chain object;
+    - a TV distance and Pinsker (the hub has both);
+    - Riesz–Thorin;
+    - L^p contraction of a kernel;
+    - mixing times.
+- **The hub.**
+  - lean-egf: `tvMass`, `tvDist`, `sampling_theorem`, `main_quantitative_sampling`,
+    `tvMass_construction`, `lintegral_stopTime` (E τ = Σ P(τ > n)), `pushIter`, `minimalMoves_gaps`,
+    and the one-sided-gap Poisson and Cesàro results of `EGF.SpectralGap.Relations`.
+  - GFNBounds (copied, never imported, OQ-1): `Mixing.S`, `Mixing.B`, `lem_sigma_mixing`.
+- **Other systems.**
+  - AI4SLT, in Lean 4 (about 30k lines): Efron–Stein, Gaussian Poincaré and log-Sobolev, Gaussian
+    Lipschitz concentration, covering numbers and Dudley, for **independent** data only, with its own
+    `IsSubGaussianProcess`. It has no Hoeffding or Bernstein for sums `[V zhang2026ai4slt]`. Its "first
+    Dudley in Lean 4" claim is contested by sonoda2025lean's abstract (unread).
+  - The only formal Markov-chain concentration found is Isabelle's expander-walk Chernoff bound on
+    finite regular graphs `[V karayel2025derandomization]`.
+  - brunswic2026universality's Lean development (GFNBounds) has no stochastic process: visit counts
+    are solutions of linear systems `[V]`.
+
+### V1–V5
+
+| case | status | grade | sources |
+|---|---|---|---|
+| **V1** tvMass ≤ ‖φ‖₂ c^{⌊n/N₀⌋} | **confirmed**, no reversibility, carries to atomic kernels | `[V]` + `[D]` transfer | montenegro2006mathematical (2.11), Rem. 2.17/2.19; paulin2012concentration (3.10) via Fill; rudolf2012explicit Prop. 3.12; roberts1997geometric Thm 2 |
+| **V2** E τ ≤ M(T+1)+1, T+1 = N₀⌈log(‖φ‖₂/ε)/log(1/c)⌉ | **structurally confirmed, formula derived**; tight for the construction | `[V]` identity, `[D]` formula | levin2008markov Lemma 10.5; brunswic2026universality Thms 1, 20; morozov2025revisiting Prop. 3.12 |
+| **V3** 𝕋² numbers | **derived** at c = 1 − 23/2640 (not 1 − 1/4608) | `[D]` | the table above |
+| **V4** P(τ > t_max) ≤ E τ/t_max | **trivially true**; no sharper tail in any source | `[D]` | — |
+| **V5** is O(log(1/ε)/gap) the right order? | **open**; M unavoidable; exact rules cost an L^∞ quantity, possibly infinite for EGF | `[V]` finite chains, `[D]` EGF | beveridge2010exit, levin2008markov Ch. 24, choi2018hitting, korolev2026stop |
+
+### What the literature does not settle (quantitative)
+
+1. **An L^∞ bound on Gφ for EGF**, or an explicit φ with ess inf Gφ = −∞ on 𝕋².
+   - The non-existence of exact outflows for some bounded f_init is `[D, non-constructive]`.
+   - A reader conjectures a log(1/dist) singularity of Gφ at finite invariant orbits, such as the
+     fixed point 0 of linear SL₂(ℤ) moves `[D, heuristic]`.
+2. **Lower bounds on E τ for ε-approximate rules from L² densities.** Every published lower bound
+   starts from points, or is for exact rules.
+3. **A tail bound for the sampler's τ** better than Markov's inequality.
+4. **Concentration for the killed chain** Σ_{t<τ} p_t g(s_t), and the variance of Algorithm 1's path
+   functional in terms of the gap.
+5. **A rate for KL-weakFM training**, and the statistical rate of its cross-entropy term.
+6. **Primary texts unread:**
+   - Lovász–Winkler STOC '95 (no open copy);
+   - Pitman 1977 (not found);
+   - Fill 1991 (Project Euclid refused);
+   - Rost 1976 and Baxter–Chacon on the mean of filling-scheme times.
+
+### For the quantitative Lean plan
+
+Items marked `[D]` are proof obligations, not literature facts. Named Props are hypotheses, never
+axioms. GFNBounds is copied, never imported (OQ-1). File homes and labels are the planner's
+(T-egf-quant-torus, T-egf-quant-lean-plan). The results belong to the new iteration, not to v2
+(DEC-303).
+
+**A. Definitions.**
+1. **`greenOp₀`**: the Green operator on L²₀(λ), (I − L₀)⁻¹.
+   - lean-egf has it under a one-sided gap: `OneSidedGap.exists_inverse_one_sub`,
+     EGF/SpectralGap/Relations.lean:835.
+   - Under PowContraction it equals Σₙ L₀ⁿ (`geom_series_eq_inverse`, Analysis/SpecificLimits/
+     Normed.lean:339, applied to L₀^{N₀} blockwise).
+2. **`occupation F Finit`**: the sampler's exit-frequency measure, A ↦ E #{t < τ : s_t ∈ A}, on
+   `GenerativeFlow.pathLaw` (EGF/Sampling.lean:825). lean-egf's `occ` / `stopped` (Sampling.lean,
+   `chainLaw_eq`) may already be it; check before defining.
+3. **`truncatedOutflow π T Finit Fterm M`**: the outflow of `tvMass_construction` with
+   R = ((T+1)M)•λ, named so that its mass (T+1)M is a lemma.
+
+**B. Theorems provable now.**
+1. **V1** `[V montenegro2006mathematical, paulin2012concentration]`:
+   tvMass(pushIter π n Finit, pushIter π n Fterm) ≤ ‖(transferOp₀)ⁿ‖·‖f_init − f_term‖₂.
+   - Steps:
+     - `EGF.transfer` (EGF/Defs.lean:346) for densities;
+     - `tvDist_withDensity` (EGF/SamplingCorollaries.lean:494) for tvMass as ∫|·|;
+     - L¹ ≤ L² by `eLpNorm_le_eLpNorm_of_exponent_le` (MeasureTheory/Function/LpSeminorm/
+       CompareExp.lean:97).
+   - With PowContraction N₀ c: ≤ c^{⌊n/N₀⌋}‖φ‖₂.
+2. **Quantitative universality (V2)** `[D]`. For PowContraction N₀ c and f_term ≤ M, with
+   T + 1 := N₀⌈log(‖φ‖₂/ε)/log(1/c)⌉, the truncated outflow gives:
+   - δF_init(S) + δF_term(S) ≤ ε;
+   - E τ ≤ M(T+1) + 1, through `EGF.tvMass_construction` (EGF/Universality.lean:273), B1 and
+     `EGF.sampling_theorem` (EGF/Sampling.lean:1636) for the virtual flow.
+
+   This is T-egf-quant-torus (1)–(3) as planned.
+3. **The 𝕋² instance (V3)** `[D]`. From `EGF.minimalMoves_gaps` (EGF/SpectralGap/BurgerTorus.lean:1314):
+   - N₀ = 1, c = 2617/2640;
+   - T + 1 ≤ ⌈(2640/23)·log(‖φ‖₂/ε)⌉, using log(1/c) ≥ 1 − c;
+   - E τ ≤ M⌈(2640/23)log(‖φ‖₂/ε)⌉ + 1, for every translation and with no cited Prop;
+   - with f_init = 1, ‖φ‖₂ ≤ √(M − 1).
+
+   **Replace 4608 by 2640/23** in T-egf-quant-torus (4) and (5).
+4. **Green bound** `[D]`. Σₙ‖Lⁿ − Π‖ ≤ N₀/(1 − c) under PowContraction with ‖L‖ ≤ 1. For n ≥ 1,
+   Lⁿ − Π = (L − Π)ⁿ; then `norm_pow_le'` and `tsum_geometric_le_of_norm_lt_one` (Normed.lean:293).
+   - So the copied GFNBounds `Mixing.B` ≤ 2640/23 on 𝕋².
+   - Under a one-sided gap only: ‖(I − L₀)⁻¹‖ ≤ 1/(1 − c), already in lean-egf.
+5. **Truncation (V4)** `[D]`.
+   - P(τ > t) ≤ E τ / t: `meas_ge_le_lintegral_div` (MeasureTheory/Integral/Lebesgue/Markov.lean:104)
+     on the cast of `stopTime`, with `lintegral_stopTime` (Sampling.lean:1379).
+   - Then tvDist(law of s_{τ∧t_max}, law of s_τ) ≤ P(τ > t_max), using `tvDist_eq_iSup`
+     (Sampling.lean:506).
+6. **Exit-frequency structure** `[V finite: beveridge2010exit (1.5), levin2008markov Thm 24.14; D
+   general]`. If π is λ-ergodic with an L² gap, two outflows ≪ λ flow-matching the same
+   (F_init, F_term) differ by a multiple of λ. The L¹ fixed points of the transfer operator are
+   constants, by truncation and the L² gap.
+   - Corollaries: the identity **E τ = 1 + F_out(S)/F_init(S)**; and "an exact outflow exists iff
+     ess inf Gφ > −∞, with minimal mass ‖(Gφ)⁻‖_∞".
+   - Ergodicity of EGF kernels is already proved (`IsEGFPolicy.isKernelErgodic_iff`, DefEGF.lean:227).
+7. **No L^∞ rate, and no bounded L^∞ Green operator** `[D; V rudolf2012explicit Prop. 3.23]`. Take a
+   finite family of continuous λ-preserving maps, with λ non-atomic of full support.
+   - (a) ‖(Pⁿ − Π)1_A‖_∞ ≥ 1 − kⁿλ(B) on a small ball B: no L^∞ rate.
+   - (b) The clipped ramp: I − L has no bounded inverse on L^∞₀.
+   - (c) Optional, needs Mathlib's closed-graph theorem (name to be found by a mathlib-scout):
+     a bounded f_init with the uniform target admits no exact finite outflow.
+
+   A refutation-type statement, in the style of round 1's B8.
+8. **Sample complexity of Algorithm 1's estimate** `[D]`. With Y ∈ [0, t_max‖δf_init‖_∞] i.i.d. over
+   2B paths: P(|Ȳ − EY| ≥ η) ≤ 2exp(−4Bη²/(t_max‖δf_init‖_∞)²).
+   - Proof: `hasSubgaussianMGF_of_mem_Icc` (Probability/Moments/SubGaussian.lean:860), then
+     `HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun` (:780) over `Measure.pi` with `iIndepFun_pi`
+     (Probability/Independence/Basic.lean:892), plus the negated tail.
+   - The κ-batch term is the same, given bounds on log f̂_term. All Mathlib; no Markov structure.
+9. **MSE of a path average, one long chain** `[V rudolf2012explicit Thm 3.41; D sharpened form,
+   rudolf2012explicit note]`:
+   E_ν|n⁻¹Σ_{j≤n} f(X_{j+n₀}) − λf|² ≤ (1+β)‖g‖₂²/(n(1−β)) + (1+β)β^{n₀+1}‖g‖_∞‖g‖₂‖dν/dλ − 1‖₂/(n²(1−β)²).
+   - Proof needs only L² operator norms, Cauchy–Schwarz and geometric sums.
+   - Tails by `meas_ge_le_variance_div_sq`.
+   - The path measure is the `Kernel.trajMeasure` pattern of `GenerativeFlow.pathLaw`.
+
+**C. Named cited Props (exact statements).**
+1. **`FanJiangSunHoeffding`** `[V fan2018hoeffding Thms 2.1, 2.3, 6.2; T2, JMLR 2021]`.
+   - Hypotheses:
+     - X standard Borel and P a Markov kernel with invariant probability π;
+     - λ := ‖P|L²₀(π)‖ < 1;
+     - fᵢ : X → [aᵢ, bᵢ] measurable;
+     - X₀ ∼ ν with dν/dπ ∈ L^p(π), p ∈ (1, ∞], q = p/(p − 1).
+   - Conclusion: E_ν exp(tΣᵢ(fᵢ(Xᵢ) − πfᵢ)) ≤ ‖dν/dπ‖_p·exp((t²/2)·q·α(λ)·Σᵢ(bᵢ − aᵢ)²/4), with
+     α(λ) = (1 + λ)/(1 − λ).
+   - Variant (Thm 2.2): a single f, with the right gap λ_r in place of λ.
+   - State it as `HasSubgaussianMGF` after the change of measure. Its proof (León–Perron
+     extremality, Weyl's theorem) is not in Mathlib.
+   - Record the reader's audit of the power step.
+2. **`PaulinPseudoGapBernstein`** `[V paulin2012concentration, v5]`, optional.
+   - Var_π Σ f(Xᵢ) ≤ 4nV_f/γ_ps is pure L². Prove it as a B item rather than carry it.
+   - Carry only the Bernstein tail (3.25) if wanted.
+   - The bound γ_ps ≥ (1 − c²)/N₀ is a `[D]` lemma.
+3. **Not recommended:**
+   - a Lovász–Winkler access-time Prop (finite chains only; B6 is the general statement);
+   - Rost's Satz 2a (qualitative, no mean);
+   - Riesz–Thorin L^p rates (`[V rudolf2012explicit Prop. 3.17]`; stay in L², which is all B1–B9
+     need);
+   - korolev2026stop's Thm 3.6 (uniform ergodicity, T3).
+
+**D. Constants for the 𝕋² targets** (minimal four moves, every translation; all `[D]` from
+lean-egf's c = 2617/2640).
+
+| quantity | value |
+|---|---|
+| 1 − c | 23/2640 ≈ 0.008712 |
+| B̂ ≤ 1/(1 − c) | 2640/23 ≈ 114.78 |
+| 1/log(1/c) | ≈ 114.28 |
+| T + 1 for error ε | ⌈log(‖φ‖₂/ε)/log(2640/2617)⌉ ≤ ⌈(2640/23)log(‖φ‖₂/ε)⌉ |
+| E τ | ≤ M(T + 1) + 1 |
+| α(c) = (1 + c)/(1 − c) | 5257/23 ≈ 228.57 |
+| γ_ps ≥ 1 − c² | ≈ 0.01735 (1/γ_ps ≤ 57.64) |
+| path-average samples (Fan, p = ∞) | n ≈ 114.3·(b − a)²·log(2M/δ)/ε² |
+
+**E. Suggested order.**
+1. B1, B2, B3: T-egf-quant-torus (1)–(4), constants updated to 2640/23.
+2. B4, B5: T-egf-quant-torus (5)–(6).
+3. B8: the estimate of Algorithm 1's loss. All Mathlib; the first sample-complexity target.
+4. B6: the identity E τ = 1 + F_out(S)/F_init(S) and the minimal-outflow characterisation.
+5. B7 (a)–(b): the L^∞ refutations; (c) last.
+6. B9, then C1 if log(1/δ) tails along one path are wanted.
+
+**F. What stays open for Lean.** These have no literature to formalize:
+- an L^∞ bound for Gφ on 𝕋², or an explicit φ without an exact outflow;
+- lower bounds on E τ from L² densities;
+- tails of τ;
+- concentration for the killed chain;
+- a rate for KL-weakFM training.
 
 A Lean target there would be research, not formalization.

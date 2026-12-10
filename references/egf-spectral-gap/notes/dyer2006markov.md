@@ -150,6 +150,7 @@ An expository catalogue of the Diaconis–Saloff-Coste (DSC) comparison method o
 - [[conze2013ergodicity]]: that note's reader identity Re⟨Pf, f⟩ = ‖f‖² − ½Σαᵢ‖f∘Φᵢ − f‖² (constant weights) is Dyer's E_M specialised to EGF. Consistent.
 - [[choi2017metropolis]] (round 4): Choi uses the same two reversibilizations (P + P*)/2 and PP* (via Fill). Choi's γ((P + P*)/2) is Dyer's λ₁. See that note for Choi's misstatement that the spectral right gap equals it.
 - [[biskup2011recent]] (round 4): in the reversible conductance subclass, the length-1 comparison has a better constant than F5's c·m/M (see that note). Consistent with the remark above that the sharp DSC constant is inf ραᵢ/wᵢ over sup ρ.
+- [[montenegro2006mathematical]] (round 5) restates Mihail's identity (its Lemma 2.13, "as formulated by Fill") and the multiplicative reversibilization PP* for discrete time, the additive one for continuous time, in agreement with this note; [[levin2008markov]] Lemma 10.5 gives the occupation-measure (conservation) equation that round 5 identifies with EGF's flow matching.
 
 ## Open questions
 - What is the exact published form of the different-π comparison in DSC 1993 [5] (constants a, A in "Ẽ ≤ A·E and π̃ ≥ a·π")? This survey only announces "an extra factor".

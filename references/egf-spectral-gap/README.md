@@ -17,3 +17,10 @@ Round 4 (2026-12-10, DEC-305 (1), T-egf-alpha-litreview) extends the KB to state
 αᵢ(x): 16 more papers read (55 in all), 1726 verified quotes. SYNTHESIS.md's last section answers
 Q5–Q8 and ends with **"For the α Lean plan"**; `rounds/round-4-plan.md`, `round-4-summary.md`,
 `round-4-keypoints.md` and `reader-brief-r4.md` hold the round.
+
+Round 5 (2026-12-10, DEC-305 (2), T-egf-quant-litreview) extends the KB to quantitative convergence:
+trajectory length, Green operators, mixing of non-reversible chains from L² densities, Markov-chain
+concentration, and the formal assets for sample-complexity bounds. 15 more papers were read (70 in
+all) and 2311 quotes verified. SYNTHESIS.md's last section answers Q9–Q11 and ends with **"For the
+quantitative Lean plan"**. `rounds/round-5-plan.md`, `round-5-summary.md` and `reader-brief-r5.md`
+hold the round, and `rounds/mathlib-inventory.md` has a round-5 section.

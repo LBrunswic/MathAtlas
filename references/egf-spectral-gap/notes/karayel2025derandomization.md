@@ -90,6 +90,7 @@ The paper presents an Isabelle/HOL library of "pseudorandom objects" (k-independ
 
 ## Contradictions and tensions
 - [[hoory2006expander]]: this paper's prose describes the MGG family as unit shears plus pure unit translations, while HLW §8 (which the formal proof is said to follow) uses shears by 2 composed with unit shifts, and HLW §2.2's Margulis graph uses unit shears with +1 shifts. The same constant 5√2/8 is attached to these different families. To resolve, read the AFP `Expander_Graphs_MGG` definition. Mirrored in [[hoory2006expander]].
+- [[fan2018hoeffding]] (round 5): the general-state, non-reversible Hoeffding bound with variance proxy (1+λ)/(1−λ)·Σ(bᵢ − aᵢ)²/4 under the absolute L² gap is the general-space counterpart of this AFP entry's expander-walk Chernoff bound (finite regular graphs, λ_a). Neither is in Mathlib at the pin (rounds/mathlib-inventory.md, round-5 section).
 
 ## Open questions
 - Which exact 8-regular graph does `Expander_Graphs_MGG` define, and does its proof follow HLW's partial order verbatim? HLW's order fails for unit shears; see [[hoory2006expander]].

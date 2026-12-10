@@ -96,6 +96,7 @@ The paper asks whether the Hilbert space L²(π) is the right place to do spectr
 - **Cross-paper inference with [[roberts1997geometric]]** (neither paper states it). RR show, by Cauchy–Schwarz and without reversibility, that Proposition 1 conditions (V-uniform ergodicity with V ∈ L²) imply Theorem 2(iii), i.e. TV-geometric convergence from every L² initial law. KM's Theorem 1.4 chain is geometrically ergodic, so it satisfies RR's Theorem 2(iii), yet it has no L² gap and hence no norm gap. So RR's step (iii) ⇒ (ii) genuinely requires self-adjointness.
 - [[benoist2014spectral]] and [[bekka2015spectral]] also use the spectral-radius meaning (r(T_µ|L²₀) < 1). The latter shows an EGF family ({S, T} on T²) where it holds while the norm equals 1, so "L² gap" in KM's sense is the right target for C-30, not the norm. Consistent.
 - [[chatterjee2025spectral]] §1.9 restates this paper's definition and agrees that it implies geometric ergodicity. No disagreement.
+- [[rudolf2012explicit]] (round 5) Prop. 3.23: ‖Pⁿ − S‖_{L^∞→L^∞} = 2·ess sup of the TV distance from points, so an atomic kernel on a non-atomic space has ‖Pⁿ − S‖ = 2 on L^∞ (and on L¹) for every n while an L² gap holds — the L^∞ face of the V-uniform vs L² distinction drawn here. [[brunswic2026universality]] and [[korolev2026stop]] show that this L^∞ side is what exact flow matching needs.
 
 ## Open questions
 - Can the resolvent constant b_ρ be bounded explicitly for P = Σα_i (Koopman operator of Φ_i)? Pseudospectral bounds would make the L² gap quantitative for non-normal P.

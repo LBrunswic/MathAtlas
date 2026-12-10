@@ -81,3 +81,64 @@ the Mathlib root unless prefixed `lean-egf/`. Line numbers are as found (± a fe
 7. Numerics: no float/interval integration with tactics.
 8. No Kazhdan/(T)/expander/amenability notions; SL₂(ℤ) = ⟨S, T⟩ exists.
 9. Markov kernels as L² operators absent: use the finite sum-of-compositions form.
+
+---
+
+## Round 5 (2026-12-10): concentration, stopping times, Markov chains, Neumann series
+
+Read-only search of the same pin (`fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`, confirmed by
+`git rev-parse HEAD`) and of the hub (`lean-egf/EGF/`, `lean/GFNBounds/`), 2026-12-10, by a
+mathlib-scout agent for round 5 (Q11). Every name was read in the source. The master re-checked
+`HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun` (SubGaussian.lean:780, inside
+`namespace HasSubgaussianMGF` from :615), `hasSubgaussianMGF_of_mem_Icc` (:860),
+`meas_ge_le_variance_div_sq` (Variance.lean:399) and `lintegral_stopTime` (lean-egf
+EGF/Sampling.lean:1379). Mathlib paths are relative to the Mathlib root.
+
+### 1. Markov, Chebyshev, variance
+- `MeasureTheory.meas_ge_le_lintegral_div` — `Mathlib/MeasureTheory/Integral/Lebesgue/Markov.lean:104`: μ{ε ≤ f} ≤ (∫⁻ f)/ε for `f : α → ℝ≥0∞` AE-measurable, ε ≠ 0, ∞. `mul_meas_ge_le_lintegral₀` (:50), `mul_meas_ge_le_lintegral` (:57).
+- `MeasureTheory.mul_meas_ge_le_integral_of_nonneg` — `Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:1119` (the bare `mul_meas_ge_le_integral` does not exist at the pin).
+- `MeasureTheory.mul_meas_ge_le_pow_eLpNorm` — `Mathlib/MeasureTheory/Function/LpSeminorm/ChebyshevMarkov.lean:33` (variants :45, :52).
+- `ProbabilityTheory.meas_ge_le_variance_div_sq` — `Mathlib/Probability/Moments/Variance.lean:399`: μ{c ≤ |X − E X|} ≤ Var X / c², `MemLp X 2`, `IsFiniteMeasure`. `meas_ge_le_evariance_div_sq` (:382).
+- `evariance` (:58), `variance` (:64); `IndepFun.variance_add` (:408), `IndepFun.variance_sum` (:424, pairwise independence), `variance_sum_pi` (:449), `variance_sum'` (:287), `variance_const_mul` (:205), `variance_le_sq_of_bounded` (:501). Var of an i.i.d. average is not packaged.
+
+### 2. Sub-Gaussian MGFs, Hoeffding, Chernoff (`Mathlib/Probability/Moments/SubGaussian.lean`)
+- `ProbabilityTheory.HasSubgaussianMGF X c μ` (:606): exp(tX) integrable for all t, mgf X μ t ≤ exp(c t²/2). Kernel version :142.
+- `HasSubgaussianMGF.measure_ge_le` (:704): μ.real{ε ≤ X} ≤ exp(−ε²/(2c)) (one-sided; `HasSubgaussianMGF.neg` :646 for the other tail).
+- Hoeffding's lemma: `hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero` (:842); `hasSubgaussianMGF_of_mem_Icc` (:860): X ∈ [a, b] a.e. ⇒ X − E X has constant ((b − a)/2)².
+- Hoeffding's inequality: `HasSubgaussianMGF.sum_of_iIndepFun` (:768); `HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun` (:780): μ.real{ε ≤ Σᵢ∈s Xᵢ} ≤ exp(−ε²/(2Σ cᵢ)); `measure_sum_range_ge_le_of_iIndepFun` (:787). Bounded i.i.d. Hoeffding exp(−2ε²/(n(b − a)²)) = the composition of :860 and :780 (no single lemma).
+- Products: `iIndepFun_pi` (`Probability/Independence/Basic.lean:892`), `iIndepFun_infinitePi` (`Probability/Independence/InfinitePi.lean:127`); `HasSubgaussianMGF.of_map` (:649), `congr_identDistrib` (:669).
+- Azuma–Hoeffding: `HasCondSubgaussianMGF` (:549); `measure_sum_ge_le_of_hasCondSubgaussianMGF` (:932), `[StandardBorelSpace Ω]`, adapted Y, conditional sub-Gaussian increments.
+- Chernoff via mgf (`Mathlib/Probability/Moments/Basic.lean`): `measure_ge_le_exp_mul_mgf` (:429), `measure_le_le_exp_mul_mgf` (:451), `measure_ge_le_exp_cgf` (:461), `iIndepFun.mgf_sum` (:378), `iIndepFun.cgf_sum` (:393).
+
+### 3. Laws of large numbers, i.i.d. products
+- `ProbabilityTheory.strong_law_ae` (`Mathlib/Probability/StrongLaw.lean:788`, pairwise independent, identically distributed, Banach-valued); `strong_law_ae_real` (:598); `strong_law_Lp` (:832). No weak law by name; no rate.
+- CLT: `ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum` (`Mathlib/Probability/CentralLimitTheorem.lean:79`), qualitative, no Berry–Esseen.
+- `iIndepFun` (`Independence/Basic.lean:136`), `IdentDistrib` (`IdentDistrib.lean:71`), `Measure.pi` (`MeasureTheory/Constructions/Pi.lean:212`), `Measure.infinitePi` (`Probability/ProductMeasure.lean:356`), `infinitePi_eq_pi` (:510).
+
+### 4. Stopping times, martingales
+- `MeasureTheory.IsStoppingTime` (`Mathlib/Probability/Process/Stopping.lean:75`), τ : Ω → WithTop ι; `stoppedValue` (:788), `stoppedProcess` (:824), `IsStoppingTime.min/.max/.add` (:362, :351, :421), `integrable_stoppedValue` (:1187).
+- `Martingale`, `Submartingale`, `Supermartingale` (`Probability/Martingale/Basic.lean:53, 65, 59`).
+- Optional stopping, **bounded times only**: `Submartingale.expected_stoppedValue_mono` (`Probability/Martingale/OptionalStopping.lean:43`); `stoppedValue_min_ae_eq_condExp` (`OptionalSampling.lean:195`); Doob's maximal inequality `maximal_ineq` (`OptionalStopping.lean:154`).
+- Hitting times `hittingBtwn` (`Probability/Process/HittingTime.lean:56`), `hittingAfter` (:65) and their stopping-time lemmas (:401, :417).
+- P(τ > t) ≤ E τ / t: no stopping-time lemma; apply `meas_ge_le_lintegral_div` to the cast of τ. E τ = Σ P(τ > n): absent from Mathlib, present in the hub as `lintegral_stopTime` (lean-egf EGF/Sampling.lean:1379).
+
+### 5. Markov chains, kernels, TV
+- Ionescu-Tulcea: `Kernel.partialTraj` (`Probability/Kernel/IonescuTulcea/PartialTraj.lean:102`), `partialTraj_comp_partialTraj` (:185), `Kernel.traj` (`.../Traj.lean:518`), `Kernel.trajMeasure` (:762), `condExp_traj` (:719), `condDistrib_trajMeasure` (:787). Kernels are history-dependent; a time-homogeneous chain is the pattern of lean-egf `GenerativeFlow.pathLaw` (EGF/Sampling.lean:825).
+- Iterated kernels: `Monoid (Kernel α α)` (`Probability/Kernel/Composition/Comp.lean:237`), `Kernel.pow_add` (:249), `pow_add_apply_eq_lintegral` (:253), `pow_succ_apply_eq_lintegral` (:259).
+- `Kernel.Invariant` (`Probability/Kernel/Invariance.lean:39`), `Kernel.IsReversible` (:60), `IsReversible.invariant` (:65), `Kernel.IsIrreducible` (`Kernel/Irreducible.lean:56`).
+- Mean ergodic theorem for Hilbert contractions (`Analysis/InnerProductSpace/MeanErgodic.lean:89`); no pointwise ergodic theorem, no ergodic theorem for chains.
+- **Absent**: a TV distance on measures (only `VectorMeasure.variation`), Pinsker, mixing times, spectral-gap or rate theorems for kernels.
+
+### 6. Operator side
+- Neumann series in a complete normed ring: `HasSummableGeomSeries` (`Analysis/SpecificLimits/Normed.lean:268`), `geom_series_mul_neg` (:312), `geom_series_eq_inverse` (:339), `Units.oneSub` (:331), `isUnit_one_sub_of_norm_lt_one` (:352), `tsum_geometric_le_of_norm_lt_one` (:293: ‖Σ xⁿ‖ ≤ ‖1‖ − 1 + (1 − ‖x‖)⁻¹, so (1 − ‖x‖)⁻¹ for operators via `NormOneClass`, `Analysis/Normed/Operator/Basic.lean:329`); `NormedRing.inverse_one_sub` (`Analysis/Normed/Ring/Units.lean:98`), `inverse_one_sub_nth_order'` (:112). No direct lemma ‖(1 − x)⁻¹‖ ≤ (1 − ‖x‖)⁻¹.
+- `ContractingWith` (`Topology/MetricSpace/Contracting.lean:37`), `fixedPoint` (:272), `dist_fixedPoint_le` (:284), `apriori_dist_iterate_fixedPoint_le` (:293), `fixedPoint_lipschitz_in_map` (:307).
+- `eLpNorm_le_eLpNorm_of_exponent_le` (`MeasureTheory/Function/LpSeminorm/CompareExp.lean:97`, probability space), `MemLp.mono_exponent` (:116); `eLpNorm_comp_measurePreserving` (`LpSeminorm/Basic.lean:867`), `Lp.norm_compMeasurePreserving` (`LpSpace/Basic.lean:572`).
+- **Absent**: Riesz–Thorin, Marcinkiewicz (only the three-lines theorem, `Analysis/Complex/Hadamard.lean`), L^p contraction of a Markov kernel (use Jensen, `ConvexOn.map_integral_le`, `Analysis/Convex/Integral.lean:199`).
+
+### 7. In the hub
+- lean-egf: `EGF.tvMass` (EGF/Universality.lean:104), `EGF.tvDist` (EGF/Sampling.lean:486), `tvDist_eq_iSup` (:506), `tvDist_triangle` (EGF/SamplingCorollaries.lean:178), `tvDist_withDensity` (:494) and a copied Pinsker; `EGF.pushIter` (EGF/Defs.lean:340); `EGF.sampling_theorem` (EGF/Sampling.lean:1636); `EGF.main_quantitative_sampling` (:1678); `EGF.tvMass_construction` (EGF/Universality.lean:273) and `tvMass_construction_cesaro` (EGF/UniversalityErgodic.lean:1234); `GenerativeFlow.pathLaw` (EGF/Sampling.lean:825), `stopTime` (:1072), `expectedTau` (:557), `lintegral_stopTime` (:1379); `EGF.minimalMoves_normGap` (EGF/SpectralGap/BurgerTorus.lean:1158), `EGF.minimalMoves_gaps` (:1314); `OneSidedGap` (EGF/SpectralGap/Operators.lean:425), `NormGap` (:460); in EGF/SpectralGap/Relations.lean `norm_cesaro_le` (:804), `OneSidedGap.exists_inverse_one_sub` (:835, ‖(I − T)⁻¹‖ ≤ 1/(1 − c)), `OneSidedGap.existsUnique_poisson` (:894), `integral_cesaro_transfer_sq_le` (:1133), `exists_poisson_transferOp₀` (:1199).
+- GFNBounds: `GFNBounds.Core.Mixing.S` (lean/GFNBounds/Core/Mixing.lean:138), `Mixing.B` (:123), `Mixing.beta` (:119); `GFNBounds.Core.lem_sigma_mixing` (lean/GFNBounds/Core/SigmaMixing.lean:510); finite-state `sampling_theorem` (lean/GFNBounds/Core/Sampling.lean:484) and general (lean/GFNBounds/Core/SamplingGeneral.lean:646).
+
+### Round-5 summary
+- **Reusable now**: i.i.d. Hoeffding (by composition), Azuma–Hoeffding, Chernoff, Chebyshev, Markov; path measures (`Kernel.trajMeasure`); stopping times with bounded optional stopping; Neumann series and contraction fixed points; L^p monotonicity on a probability space; the hub's TV, sampling, truncated-Neumann and one-sided-gap Poisson results.
+- **Absent at the pin**: Bernstein, Bennett, McDiarmid, Efron–Stein; any Markov-chain concentration; Wald's identity; optional stopping for unbounded times; a time-homogeneous chain object and the Markov property for one kernel; TV distance and Pinsker (the hub has both); Riesz–Thorin; L^p contraction of a kernel; mixing times.
