@@ -1,0 +1,11 @@
+---
+id: 0051
+title: The torus Fourier API on the global volume, and computable trigonometric test polynomials
+kind: pattern
+created: 2026-12-10
+---
+Found by T-egf-sg-torus-fourier (EGF/SpectralGap/TorusFourier.lean) and its audit. Convention: Mathlib's inner product is conjugate-linear in the first slot, so ⟪P₀g, g⟫ = Σ αᵢ Σ conj(c_k) c(Aᵢᵀk) (the conjugate of the roadmap's printed form); markovOp₀ is the operator on L²₀ for any translations.
+- Fourier on L2(T^d, volume) with the global volume: EGF.torusFourierBasis (HilbertBasis.mkOfOrthogonalEqBot of EGF.torusCharLp; completeness from EGF.ae_eq_const_of_mFourierCoeff_eq_zero), coordinates = mFourierCoeff (EGF.torusFourierBasis_repr); Parseval EGF.hasSum_norm_sq_mFourierCoeff (lp.hasSum_norm at p = 2, then simp only [ENNReal.toReal_ofNat, Real.rpow_two, LinearIsometryEquiv.norm_map]) and EGF.hasSum_inner_mFourierCoeff (HilbertBasis.hasSum_inner_mul_inner); L2_0 ~= l2(Z^d \ {0}) is EGF.torusFourierEquiv₀ = torusFourierBasis₀.repr. Mathlib's mFourierBasis is on another Lp type (local Haar measure, kb 0026): never mix them.
+- Coefficients of Lp classes without integrals: rewrite f^(k) as <e_k, f> (EGF.inner_torusCharLp_left), then inner_sum / inner_smul_right give linearity (EGF.mFourierCoeff_Lp_add/sub/smul) and the Markov formula; for f o torusAffine A b use EGF.torusAffineMEquiv with MeasurePreserving.integral_comp' (no integrability hypothesis at all, EGF.mFourierCoeff_comp_torusAffine).
+- Pin pitfalls (Fourier/trig target): hasSum_sum_of_ne_finset_zero inside `have := ...` is stuck on SummationFilter.LeAtTop ?m (give the HasSum type); avgOp's cast ((alpha i : R) : C) through RCLike and the statement's (alpha i : C) are defeq but not syntactic (close with rfl after rw); Finsupp.single/onFinset/mapRange are noncomputable (Classical.decEq), so build computable rational coefficients by a structure literal over a list (EGF.torusCoeffsOfList), and evaluate with decide +kernel; EGF.minimalMoves is noncomputable (integer matrix inverse): compute with EGF.minimalMovesExplicit and rewrite by EGF.minimalMovesExplicit_eq.
+- State zero-translation lemmas with {b} (hb : forall i, b i = 0) rather than b = 0: they then apply to fun _ => 0 and to (0 : iota -> T^d) alike; instantiate with (b := fun _ => 0) (fun _ => rfl).
