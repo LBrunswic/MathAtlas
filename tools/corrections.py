@@ -285,6 +285,13 @@ def set_status(text, cid, status, commit=None, review=None):
     return "\n".join(lines)
 
 
+def tex_escape(text):
+    """Escape the characters TeX treats specially, so that a summary in plain text compiles as text."""
+    rep = {"\\": "\\textbackslash{}", "&": "\\&", "%": "\\%", "$": "\\$", "#": "\\#", "_": "\\_",
+           "{": "\\{", "}": "\\}", "~": "\\textasciitilde{}", "^": "\\textasciicircum{}"}
+    return "".join(rep.get(ch, ch) for ch in text)
+
+
 def errata(data, fmt="md"):
     rows = [c for c in data.get("correction", []) if rank(c.get("status")) >= rank("applied")
             and not as_list(c.get("superseded_by"))]
@@ -293,7 +300,7 @@ def errata(data, fmt="md"):
     for c in rows:
         where = c.get("where") or c.get("label") or as_list(c["printed"])[0]
         if fmt == "tex":
-            out.append("\\item \\textbf{%s.} %s" % (where, c["summary"]))
+            out.append("\\item \\textbf{%s.} %s" % (tex_escape(where), tex_escape(c["summary"])))
         else:
             out.append("- **%s** (%s): %s" % (where, ", ".join(as_list(c["printed"])), c["summary"]))
     if fmt == "tex":

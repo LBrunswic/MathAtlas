@@ -67,6 +67,16 @@ class CorrectionsRules(unittest.TestCase):
         self.assertFalse(cr.closed({"id": "C-4", "status": "proved"}, {}))
         self.assertTrue(cr.closed({"id": "C-5", "status": "applied"}, {}))
 
+    def test_errata_tex_escapes_special_characters(self):
+        base = next(c for c in self.data["correction"] if c.get("summary"))
+        e = dict(base, status="applied", where="Eq. (15)_x", summary="f_in* << lambda, 50% & #1, x^2 ~ {a}")
+        tex = cr.errata({"correction": [e]}, fmt="tex")
+        for raw in ("f_in", "50%", "& #", "x^2", "~ {a}"):
+            self.assertNotIn(raw, tex)
+        self.assertIn("f\\_in*", tex)
+        self.assertIn("50\\%", tex)
+        self.assertIn("\\textasciicircum{}", tex)
+
     def test_errata_omits_a_superseded_entry(self):
         e = dict(next(c for c in self.data["correction"] if c.get("summary")), status="applied")
         self.assertIn(e["summary"], cr.errata({"correction": [e]}))
