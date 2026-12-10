@@ -1,0 +1,58 @@
+{
+  "target": "T-egf-sg-operators",
+  "package": "T-egf-sg-operators",
+  "auditor_round": 1,
+  "round": 1,
+  "file": "scaffold/EGFScaffold/SpectralGap/Operators.lean",
+  "verdict": "minor",
+  "summary": "Read-only audit on node1 (2026-12-10). Checked against the roadmap block of T-egf-sg-operators (its evidence is the specification), SYNTHESIS.md 'For the Lean plan' A and B, the paper's block for def:summably_mixing (main.tex:262-268) and the remark at main.tex:273-274 (also :219, :221, :702, :818, :820, :832-833), the ledger row, corrections C-30, C-57 and C-79, lean-egf/docs/CAMPAIGN.md, and kb 0006 and 0015. Every definition is the intended notion, and every roadmap statement (1)-(8) is proved in the form asked or a stronger one. Each of the five departures is justified; the counterexamples given for (1), (2) and (4) were re-checked in Lean. Every hypothesis family is satisfiable, with witnesses instantiated in Lean. The build, sorry count and axioms are as claimed. There is no GFNBounds import, no name clash, and no edit outside the allowed files. The C-30 (-1) and C-79 (rotation) refutations are correct, and the REPORT does not overclaim on real versus complex spectral radius. Three minor points, all wording or optional generality; none touches a statement's faithfulness.",
+  "labels": [
+    {
+      "label": "def:summably_mixing",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "The label is unmarked (written `def:summably_mixing` at main.tex:262, char 347, without the ** mark). REPORT status is partial, marked false. That is consistent: the file proves no printed statement (the label is marked and closed in EGF/Defs.lean, per the ledger row) and supplies the operator-level notions. The definitions match the specification. (a) L2Zero 𝕜 μ = (𝕜 ∙ Lp.const 2 μ 1)ᗮ, the orthogonal complement of the constants; mem_L2Zero_iff is exactly ∫ f dμ = 0; complete. μ is finite, which weakens the probability hypothesis. (b) koopman = (Lp.compMeasurePreservingₗᵢ 𝕜 Φ hΦ).toContinuousLinearMap, U_Φ f =ᵐ f ∘ Φ. koopman_comp is the roadmap's form, koopman (hΨ.comp hΦ) = koopman hΦ ∘L koopman hΨ (U_Φ U_Ψ = U_{Ψ∘Φ}). That is the right-action order x Φ_{i1} Φ_{i2} of main.tex:221, and markovOp = Σ αᵢ U_{Φᵢ} is P f(x) = Σ αᵢ f(Φᵢ x) (coeFn_markovOp). The paper's φ ↦ d((φλ)π)/dλ is P*, Σ αᵢ φ∘Φᵢ⁻¹ for invertible λ-preserving moves, as disclosed. (c) OneSidedGap T c := ∀ x, Re⟪Tx, x⟫ ≤ c‖x‖². Applied to markovOp₀ ℝ, it is literally EGF.HasBGSpectralGap's integrand ∫ (∫ f dπ(x)) f(x) dμ ≤ c ∫ f², because ∫ f dπ(x) = Σ αᵢ f(Φᵢ x) by integral_egfKernel and the real L² inner product is ∫ g f. Agreement is therefore up to the MemLp-to-Lp identification of T-egf-sg-bridges (2). It also matches MixingCriteria's HasOneSidedSpectralGap through the adjoint (oneSidedGap_adjoint_iff). (d) NormGap T c := ‖T‖ ≤ c, used on markovOp₀, i.e. the norm on L²₀. (e) PowContraction T m c := ‖T^m‖ ≤ c, exactly the roadmap's form; c < 1 and 0 < m sit in HasPowContraction. (f) gelfandRadius = ⨅_k ‖T^(k+1)‖₊^(1/(k+1)) in ℝ≥0∞, the inf form, which equals the limit by Fekete. It equals spectralRadius ℂ over ℂ (proved) and bounds spectralRadius 𝕜 above over any field (proved, E complete). SpectralRadiusLt T r ↔ gelfandRadius T < ofReal r for every real r (proved). (g) IsKazhdanPair U κ := ∀ x, ∃ i, κ‖x‖ ≤ ‖Uᵢx − x‖, the standard (S, κ) Kazhdan pair (bekka2016spectral Def. 3.1). It is false for an empty index set, an edge case that is irrelevant here. Departures: (1) the conjunct 0 < r is needed and is the right fix: T = 0, r = −1 satisfies the roadmap's form (‖0²‖ = 0 < (−1)² = 1) but its Gelfand radius 0 is not < −1, checked in Lean; for r > 0 the two forms agree. (2) κ ≥ 0 is needed: for κ = −1 the identities on ℝ form a Kazhdan pair, and the conclusion OneSidedGap 1 (1 − a·κ²/2) fails for a = 1, checked in Lean. It is not avoidable short of changing the conclusion to (max κ 0)². (3) Fintype ι instead of Fin p, and a permutation instead of an involution, are generalizations; the involution form is kept as a corollary. (4) [Nonempty ι] is needed (ι = Empty: the conclusion ∃ i is false while V = 1, the empty word, satisfies the hypothesis for κ ≤ 0; checked in Lean). [Finite ι] is not needed (minor finding 1). (5) The three Mathlib imports are needed (Gelfand's formula, spectralRadius_eq_nnnorm, cube roots of unity) and break no layering rule. Over the roadmap the file adds the generality of B3's identity (any sign of α; isometric only at x), B6 with 0 ≤ C and 0 < ρ, and spectralRadiusLt_iff_complex without 0 < r."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "command": "PATH=$HOME/.elan/bin:$PATH flock /tmp/lean-egf-build.lock taskset -c 0-11 lake build EGFScaffold.SpectralGap.Operators (from lean-egf/): 'Build completed successfully'. Also `lake env lean -DwarningAsError=true scaffold/EGFScaffold/SpectralGap/Operators.lean`: no output, exit 0.",
+    "sorry": 0,
+    "sorry_note": "grep finds the word 'sorry' only twice, both in docstrings (lines 31, 59); no sorry, admit, axiom, native_decide or opaque in code.",
+    "axioms": "standard",
+    "axioms_detail": "Probe under /tmp (deleted afterwards) importing EGF and EGFScaffold.SpectralGap.Operators together, enumerating every constant of the module from the environment: 124 constants (the 110 declarations the REPORT names plus 14 auxiliaries such as eq_1, match_1 and congr_simp). 123 depend on [propext, Classical.choice, Quot.sound]; EGF.pow_three_eq_one_of_sq_add_self_add_one depends on [propext] only. No sorryAx. All 110 names the REPORT lists exist."
+  },
+  "witnesses": {
+    "symmetric_family_and_weights": "Checked in Lean. X = UnitAddCircle with its Haar probability (IsFiniteMeasure); e = ![MeasurableEquiv.addLeft a, MeasurableEquiv.addLeft (−a)], measure-preserving (measurePreserving_add_left); σ = Equiv.swap 0 1, satisfying e (σ i) x = (e i).symm x; α = 1/2, 1/2 (0 < α, Σ α = 1, α ∘ σ = α). isSelfAdjoint_markovOp₀ holds over ℝ, isSelfAdjoint_markovOp₀_of_involutive over ℂ, and hasOneSidedGap_markovOp₀_iff instantiates. Translation by a ≠ 0 makes this non-trivial.",
+    "kazhdan": "Checked in Lean. U = (−1 on ℝ), κ = 2 is a Kazhdan pair; IsKazhdanPair.oneSidedGap_avgOp applies with a = 1, giving c = −1.",
+    "c79_hypothesis": "T² + T + 1 = 0 on a nontrivial real space is satisfied by the file's rotThird (rotThird_sq_add_self_add_one), so spectralRadius_real_eq_zero_of_sq_add_self_add_one and not_spectralRadiusLt_one_of_pow_eq_one are not vacuous.",
+    "finite_measure": "Every finite measure qualifies; the Haar probability on the circle, above, is one."
+  },
+  "claims_checked": {
+    "C-30_via_minus_one": "True. −1 on ℝ is self-adjoint, ‖−1‖ = 1, Re⟨−x, x⟩ = −‖x‖² (OneSidedGap with c = −1 < 1) and (−1)² = 1, so no power contracts. OneSidedGapCriterion is correctly refuted, at operator level, as the REPORT says. It is the swap of two points restricted to L²₀.",
+    "C-79_via_rotation": "True. Multiplication by ω = e^{2πi/3} on ℂ as a real Hilbert space satisfies R² + R + 1 = 0. spectrum.subset_polynomial_aeval then gives spectrum ℝ R = ∅ (t² + t + 1 > 0), hence spectralRadius ℝ R = 0; ‖R^k‖ = 1, so gelfandRadius R = 1. RealSpectralRadiusCriterion (with ‖T‖ ≤ 1 included) is correctly refuted.",
+    "real_vs_complex": "No overclaim. Proved: spectralRadius 𝕜 ≤ gelfandRadius over any nontrivially normed field with E complete; equality over ℂ; for self-adjoint T over ℝ or ℂ, Gelfand radius < r ⇔ spectralRadius 𝕜 T < r ⇔ 0 < r ∧ ‖T‖ < r (Mathlib's spectralRadius_eq_nnnorm is stated for RCLike 𝕜). 'Over ℝ, the spectral radius of the complexified operator' is stated as not formalized in the SCOPE, the gelfandRadius docstring and the REPORT. That Mathlib lacks complexification is true at this pin (Rayleigh.lean:180 and Adjoint.lean:421 carry it as a TODO)."
+  },
+  "scope": "Clean. In lean-egf the only changes are untracked: scaffold/EGFScaffold/SpectralGap/ and campaign dirs. This closer's files are Operators.lean (mtime 2026-12-10 01:16) and campaign/T-egf-sg-operators/REPORT.json; BurgerCones.lean, SphereMoments.lean and their campaign dirs belong to the sibling closers. No tracked file under lean-egf/ or papers/egf/programme/ is modified (git diff --stat empty there); the scaffold root, the lakefile and corrections.toml are untouched. The other entries of git status (papers/*/certificate restate files, roadmap/roadmap.toml, lean-gx) carry mtimes of 2026-11-25 and 2026-12-05, before this closer, and belong to other loops.",
+  "graduation": "No GFNBounds import: imports are EGF.MixingCriteria, EGF.SphereFamilies and three Mathlib modules, and the lakefile requires only mathlib. No name clash: the probe imported `EGF` (EGF.lean imports every EGF/*.lean) together with the module without error, and the declarations of the siblings SphereMoments.lean (47) and BurgerCones.lean (93), all in namespace EGF, share no name with this module. No EGF/SpectralGap.lean or EGF/SpectralGap/ exists yet. The docstring contract (kb 0006) is met: title; label with its main.tex line at char 347; the paper's sentences quoted as printed (l.262-268 with an ellipsis for the display, l.273-274, l.219); Hypothesis checklist at char 3802; SCOPE at char 4862, within kb 0015's 8000; provenance line. The checklist's '⚠ restricted' is not kb 0006's word but is already used in the strict library (EGF/SpectralGapSO3.lean:45). Per kb 0015 the master must add the module to the scaffold root or sweep it by hand at graduation (the REPORT says AxiomSweep does not reach it).",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/Operators.lean:786 (IsKazhdanPair.of_words); REPORT.json notes, departure (4)",
+      "what": "The REPORT says the word-length transfer 'needs [Finite ι] [Nonempty ι]', but its counterexample justifies only [Nonempty ι]. [Finite ι] is superfluous. The auditor proved the same statement without it (no sorry, standard axioms): for a non-empty word, take the letter of w with the largest displacement (w.toFinset.exists_max_image); for the empty word, κ‖x‖ ≤ 0 and Nonempty supplies the index. This does not narrow the evidence, which indexes by Fin p, so it does not affect faithfulness.",
+      "fix": "Drop [Finite ι], maximizing over the letters of w, or reword the REPORT to 'needs [Nonempty ι]'. Optionally weaken hU to contractions (‖U i y‖ ≤ ‖y‖); only that direction is used."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/Operators.lean:42 (module docstring, 'What is proved' table)",
+      "what": "The row credits 'equal ... for self-adjoint T over ℝ' to spectralRadiusLt_iff_of_isSelfAdjoint, which states Gelfand radius < r ⇔ 0 < r ∧ ‖T‖ < r. The equality with spectralRadius 𝕜 T is spectralRadiusLt_iff_spectralRadius_lt_of_isSelfAdjoint. Both are proved, so nothing is overclaimed; the citation points at the wrong lemma.",
+      "fix": "Add spectralRadiusLt_iff_spectralRadius_lt_of_isSelfAdjoint to that row."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-egf/campaign/T-egf-sg-operators/REPORT.json notes, departure (2)",
+      "what": "'the conclusion fails for U = identities' holds only for a > 0 and E nontrivial: with a = 0 the conclusion OneSidedGap 1 1 is true. The counterexample is real under those conditions (checked: E = ℝ, κ = −1, a = 1). The departure stands.",
+      "fix": "Say 'fails for U = identities, a > 0, E ≠ 0' (for instance the min form with positive weights)."
+    }
+  ]
+}

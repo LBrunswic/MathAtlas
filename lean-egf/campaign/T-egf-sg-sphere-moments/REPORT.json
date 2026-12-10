@@ -1,0 +1,273 @@
+{
+ "package": "T-egf-sg-sphere-moments",
+ "target": "T-egf-sg-sphere-moments",
+ "files": [
+  "scaffold/EGFScaffold/SpectralGap/SphereMoments.lean"
+ ],
+ "module": "EGFScaffold.SpectralGap.SphereMoments",
+ "lines": 514,
+ "builds": true,
+ "build_command": "flock /tmp/lean-egf-build.lock lake build EGFScaffold.SpectralGap.SphereMoments (under taskset -c 0-11): success, nothing upstream rebuilt; the file also typechecks with -DwarningAsError=true (no warning, no linter message)",
+ "sorry_count": 0,
+ "axioms": {
+  "method": "#print axioms on every one of the 47 declarations (46 theorems/defs plus the @[simp] EGF.sphereMean_zero) of the module, in a scratch file /tmp/sgsm/sweep.lean that imports EGF and EGFScaffold.SpectralGap.SphereMoments together (run from lean-egf with lake env lean); that file compiles, so no name clashes with the strict library. scripts/AxiomSweep.lean does not reach this module (kb 0039).",
+  "declarations_swept": 47,
+  "outside_standard": [],
+  "all": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "main": {
+   "EGF.sphereMoment": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.integral_monomial_sphere": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.integral_monomial_sphereVolume": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.integral_even_monomial_sphere": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereVolume_three_univ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereProb_three": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereMean": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.integral_eval_map_sphere": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereMean_spec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.rotPoly": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.eval_rotPoly": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereMean_rotPoly": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereMean_rotPoly_of_mem_SO": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereMean_sum_sq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereMean_X_zero_pow_four": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereMean_termsPoly": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.integral_prod_pow_sphereVolume_mul": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "EGF.sphereVolume_real_univ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "note": "decide +kernel (the checks) adds no axiom: no native_decide, no Lean.ofReduceBool"
+ },
+ "name_clash_check": "every declaration name grepped (whole word) in lean-egf/EGF/**: none found; none in the sibling scaffold modules SpectralGap/Operators.lean and SpectralGap/BurgerCones.lean; `import EGF` + this module typecheck together",
+ "deliverables": [
+  {
+   "item": "(1) sphereVolume_three_univ : sphereVolume 3 univ = ENNReal.ofReal (4 * π)",
+   "status": "closed",
+   "decls": [
+    "EGF.sphereVolume_three_univ",
+    "EGF.sphereVolume_real_univ"
+   ],
+   "note": "derived from the Gaussian route at a = b = c = 0, not from toSphere_apply_univ and volume_ball as the roadmap planned; sphereVolume_real_univ gives every S^{n-1}: σ(S^{n-1}) = 2π^{n/2}/Γ(n/2)"
+  },
+  {
+   "item": "(2) integral_monomial_sphere : ∫ x 0^a x 1^b x 2^c ∂σ̄ = sphereMoment a b c, σ̄ = (4π)⁻¹ • sphereVolume 3, sphereMoment computable",
+   "status": "closed",
+   "decls": [
+    "EGF.sphereMoment",
+    "EGF.sphereProb",
+    "EGF.isProbabilityMeasure_sphereProb",
+    "EGF.sphereProb_three",
+    "EGF.integral_monomial_sphere",
+    "EGF.integral_monomial_sphereVolume",
+    "EGF.integral_even_monomial_sphere"
+   ],
+   "note": "for all a, b, c (odd exponents give 0); the proof is the planned one: Fubini for the Gaussian on EuclideanSpace (integral_fintype_prod_eq_prod), polar coordinates (measurePreserving_homeomorphUnitSphereProd, volumeIoiPow), Real.Gamma_nat_add_half, integral_rpow_mul_exp_neg_rpow (MeasureTheory/Integral/Gamma.lean:25, used in place of integral_rpow_mul_exp_neg_mul_Ioi), integral_comp_abs for even moments, integral_neg_eq_self for odd ones. No integrability side condition arises anywhere (integral_prod_mul and MeasurePreserving.integral_comp are unconditional). The general S^{n-1} identity (∫ ∏ x_i^{α_i} dσ)·Γ((|α|+n)/2)/2 = ∏ ∫_ℝ t^{α_i} e^{-t²} is proved on the way (integral_prod_pow_sphereVolume_mul)."
+  },
+  {
+   "item": "(3) sphereMean : MvPolynomial (Fin 3) ℚ → ℚ with sphereMean_spec; the same over any field K with K →+* ℝ",
+   "status": "closed",
+   "decls": [
+    "EGF.sphereMean",
+    "EGF.sphereMean_spec",
+    "EGF.integral_eval_map_sphere",
+    "EGF.sphereMeanLinear",
+    "EGF.sphereMean_monomial",
+    "EGF.sphereMean_add",
+    "EGF.sphereMean_smul",
+    "EGF.sphereMean_C_mul",
+    "EGF.sphereMean_monomial_xyz",
+    "EGF.sphereMeanTerms",
+    "EGF.termsPoly",
+    "EGF.sphereMean_termsPoly"
+   ],
+   "note": "sphereMean is one definition over any field K (p.sum fun s c => c * (sphereMoment (s 0) (s 1) (s 2) : K)), compiled (computable); integral_eval_map_sphere holds for every ring hom f : K →+* ℝ, no CharZero or other hypothesis; sphereMean_spec is the case K = ℚ, f = Rat.castHom ℝ. Evaluation: see the questions (MvPolynomial values cannot be built by #eval), hence the list presentation sphereMeanTerms with its adequacy theorem sphereMean_termsPoly."
+  },
+  {
+   "item": "(4) rotPoly R p := bind₁ (fun i => ∑ j, C (R i j) * X j) p with eval (rotPoly R p) x = eval p (R x)",
+   "status": "closed",
+   "decls": [
+    "EGF.rotPoly",
+    "EGF.eval_rotPoly",
+    "EGF.eval_map_rotPoly"
+   ],
+   "note": "for any commutative semiring K and any Fin n; eval_map_rotPoly also commutes with a change of coefficients f : K →+* L"
+  },
+  {
+   "item": "(5) checks: sphereMean (X0²+X1²+X2²) = 1, sphereMean (X0⁴) = 1/5, invariance sphereMean (rotPoly R p) = sphereMean p for R ∈ SO(3) with entries in K",
+   "status": "closed",
+   "decls": [
+    "EGF.sphereMean_sum_sq",
+    "EGF.sphereMean_X_zero_pow_four",
+    "EGF.sphereMean_rotPoly",
+    "EGF.sphereMean_rotPoly_of_mem_SO",
+    "EGF.orthLIE",
+    "EGF.integral_comp_orthLIE_sphereProb",
+    "EGF.rot345",
+    "EGF.rot345_mem_SO",
+    "EGF.sphereMean_rotPoly_rot345"
+   ],
+   "note": "the invariance holds for R.map f ∈ O(3) (weaker than SO(3)); non-vacuous at the rational rotation rot345 (cos 3/5, sin 4/5 about z), with E[(3x/5 − 4y/5)⁴] = 1/5 checked twice: by the theorem (sphereMean_rotPoly_rot345) and by the hand expansion evaluated with decide +kernel. Eleven moments of degree ≤ 6 checked against the hand computation by decide +kernel (1, 1/3, 1/3, 1/5, 1/15, 1/7, 1/35, 1/105, and three odd cases 0), E[(x²+y²+z²)²] = 1 on the list presentation by decide +kernel, and two #guard (compiled evaluation). #eval run in the scratch file: sphereMoment 4 2 2 = 1/315, the (x²+y²+z²)² list = 1, [E[x^0], E[x²], E[x⁴], E[x⁶]] = [1, 1/3, 1/5, 1/7]."
+  }
+ ],
+ "labels": [
+  {
+   "label": "theo:spectral_gap_sphere",
+   "tex_lines": [
+    830,
+    832,
+    833
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "decls": [
+    "EGF.sphereMoment",
+    "EGF.sphereProb",
+    "EGF.integral_monomial_sphere",
+    "EGF.sphereMean",
+    "EGF.integral_eval_map_sphere",
+    "EGF.sphereMean_spec",
+    "EGF.rotPoly",
+    "EGF.eval_rotPoly",
+    "EGF.sphereMean_rotPoly"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "By the roadmap's design this target proves no assertion of main.tex:830-833: it is the exact quadrature (rational moments, the mean of a polynomial, rotation invariance) on which the S² test functions and polynomial blocks of later targets (T-egf-sg-sphere-tests and its successors) rest. Every deliverable of the target is closed with 0 sorry (see 'deliverables'). The label's row is unchanged by this file; listing these decls under it is the loop's choice."
+  }
+ ],
+ "hypothesis_checklist": [
+  {
+   "statement": "the uniform measure on S² (SYNTHESIS D)",
+   "here": "kept",
+   "note": "sphereProb 3 = (ofReal (4π))⁻¹ • sphereVolume 3, sphereVolume = volume.toSphere (EGF/SphereFamilies.lean:115); a probability (isProbabilityMeasure_sphereProb, every n ≥ 1)"
+  },
+  {
+   "statement": "exponents 2a, 2b, 2c (SYNTHESIS D)",
+   "here": "weakened",
+   "note": "any a, b, c: odd exponents give 0 (integral_monomial_sphere); the printed even form is integral_even_monomial_sphere"
+  },
+  {
+   "statement": "sphereMean on rational polynomials (roadmap (3))",
+   "here": "weakened",
+   "note": "any field K with a ring hom f : K →+* ℝ"
+  },
+  {
+   "statement": "R ∈ SO(3) with entries in K (roadmap (5))",
+   "here": "weakened",
+   "note": "R.map f ∈ O(3) (sphereMean_rotPoly); SO(3) is sphereMean_rotPoly_of_mem_SO"
+  }
+ ],
+ "findings": [],
+ "corrections_anchorable": "none: the formula is classical and is not printed in main.tex; no corrections entry (found, proposed or adopted) rests on it. It is infrastructure for the S² side of the spectral-gap programme (upper bounds on the gap by test functions and the rational polynomial blocks), which C-30/C-32-type entries may later cite through T-egf-sg-sphere-tests.",
+ "questions": [
+  "The review's formula prints (2a−1)!! for a = 0, i.e. (−1)!!. Reading taken: (−1)!! = 1 (the standard convention, and the one that makes E[1] = 1 and E[x²] = 1/3), implemented as (a − 1)‼ with ℕ truncated subtraction, (0 − 1)‼ = 0‼ = 1.",
+  "The roadmap asks for 'a computable sphereMean on rational polynomials'. Mathlib's MvPolynomial is noncomputable (AddMonoidAlgebra.semiring), so no concrete polynomial (not even X 0) can be built by #eval, whatever sphereMean is. Reading taken: sphereMean is a computable (compiled) definition on MvPolynomial, and evaluation runs on the list presentation sphereMeanTerms (terms ((a, b, c), q)), joined to it by the adequacy theorem sphereMean_termsPoly (jeong2026formalizing's reflection pattern, §4). rotPoly (bind₁) is noncomputable, and no computable rotation of term lists is provided: whether the block computations of later targets should carry a computable polynomial arithmetic of their own (lists, or a HashMap keyed by exponents), with adequacy theorems to rotPoly, is the planner's choice.",
+  "'R in SO(3) with entries in K' (roadmap (5)) is read as R : Matrix (Fin 3) (Fin 3) K whose image R.map f under the given ring hom f : K →+* ℝ is in SO(3) (in fact O(3) suffices). For K = ℚ(√2) the hypothesis depends on the chosen real embedding f; the theorem holds for whichever f makes R.map f orthogonal."
+ ],
+ "extra_decls": [
+  "EGF.gaussMoment",
+  "EGF.gaussMoment_of_odd",
+  "EGF.gaussMoment_two_mul",
+  "EGF.gaussMoment_zero",
+  "EGF.integral_Ioi_pow_mul_exp_neg_sq",
+  "EGF.integral_volumeIoiPow",
+  "EGF.integral_euclidean_eq_sphere_prod",
+  "EGF.integral_prod_pow_mul_exp_neg_norm_sq",
+  "EGF.integral_prod_pow_sphereVolume_mul",
+  "EGF.sphereVolume_real_univ",
+  "EGF.sphereProb",
+  "EGF.isProbabilityMeasure_sphereProb",
+  "EGF.integrable_sphereProb_of_continuous",
+  "EGF.continuous_sphere_coord",
+  "EGF.orthLIE",
+  "EGF.ofLp_orthLIE",
+  "EGF.integral_comp_orthLIE_sphereProb",
+  "EGF.eval_map_rotPoly",
+  "EGF.sphereMean_eq_sum",
+  "EGF.sphereMean_zero"
+ ],
+ "kb_proposals": [
+  "Polar coordinates on EuclideanSpace ℝ (Fin n): EGF.integral_euclidean_eq_sphere_prod (∫ g = ∫ g(r•u) d(sphereVolume n × volumeIoiPow (n−1)), [NeZero n] for NoAtoms) from Measure.measurePreserving_homeomorphUnitSphereProd + MeasurePreserving.integral_comp + integral_subtype_comap + restrict_compl_singleton (root namespace, not Measure.); rewrite finrank by finrank_euclideanSpace_fin. EGF.integral_volumeIoiPow turns ∫ ∂volumeIoiPow n into ∫ in Ioi 0, r^n * g r (the last step of Mathlib's integral_fun_norm_addHaar).",
+  "Gaussian moments need no integrability: odd by integral_neg_eq_self, even by integral_comp_abs, the half-line by integral_rpow_mul_exp_neg_rpow (p = 2) after simp only [Real.rpow_natCast, Real.rpow_two]; integral_prod_mul and MeasurePreserving.integral_comp are unconditional. Fubini on EuclideanSpace: (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp ι).integral_comp', then rw [volume_pi] and `exact integral_fintype_prod_eq_prod (fun i t => …)` (rw fails on the higher-order pattern ∏ i, ?f i (x i)). EGF.integral_prod_pow_sphereVolume_mul gives every monomial integral on every S^{n−1}, and the area 2π^{n/2}/Γ(n/2) at α = 0.",
+  "Computation at this pin: MvPolynomial is noncomputable (AddMonoidAlgebra.semiring), so #eval needs a list presentation plus an adequacy theorem (EGF.sphereMeanTerms, EGF.sphereMean_termsPoly). On ℚ, plain `decide` gets stuck on Rat.mul and `rfl` fails with Mathlib imported: use `decide +kernel` (no extra axiom) for checks, and `#guard` for compiled evaluation that prints nothing on success.",
+  "MvPolynomial pitfalls: Finsupp.sum_smul_index does not apply to MvPolynomial's smul (instance mismatch): prove linearity by MvPolynomial.induction_on' (monomial / add). eval of bind₁: eval₂Hom_bind₁ then simp only [coe_eval₂Hom]; eval_rotPoly is the RingHom.id case of eval_map_rotPoly (simpa). An orthogonal matrix gives a LinearIsometryEquiv as rotLIE does (EGF.orthLIE: Unitary.linearIsometryEquiv ⟨toEuclideanCLM A, Unitary.map_mem _ hA⟩), and ofLp of its value is A *ᵥ ofLp x by rfl.",
+  "To rewrite π as √π² in a goal containing √π, `set t := √Real.pi` first: rw would also rewrite the π under the square root."
+ ],
+ "notes": "All five deliverables of the roadmap block are closed, 0 sorry, standard axioms only, 47 declarations, 514 lines. The module imports EGF.SpectralGapSO3 as planned (it uses only EGF.SphereFamilies: RoundSphere, sphereVolume, sphereMap, sphereHomeo, measurePreserving_rotation_sphere, sphereVolume_univ_ne_zero). New directory scaffold/EGFScaffold/SpectralGap/ was created by mkdir for the file (the sibling closers write there too). The roadmap's Mathlib file:line references were checked at fabf563a and are all accurate; two planned lemmas were not needed (toSphere_apply_univ with EuclideanSpace.volume_ball: the area comes out of the Gaussian route; integral_rpow_mul_exp_neg_mul_Ioi: replaced by integral_rpow_mul_exp_neg_rpow). The file contains thirteen `example`s (eleven moments, E[(x²+y²+z²)²] = 1, the hand expansion of E[(3x/5 − 4y/5)⁴]) and two `#guard`s (silent on success); they pass under -DwarningAsError=true. The anonymous-instance pitfall is avoided: the probability instance is named EGF.isProbabilityMeasure_sphereProb. No status changed, no file outside the dispatch written, no git command run."
+}

@@ -46,3 +46,9 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0037](entries/0037-algebraic-real-to-complex.md) | pitfall | Algebraic numbers: real IsAlgebraic ℤ to complex IsAlgebraic ℚ; a `convert` instance trap |
 | [0038](entries/0038-pin-pitfalls-spectral-gap-so3.md) | pitfall | Pitfalls at this pin from the SO(3) spectral-gap target (integral_finsetSum, Haar maps) |
 | [0039](entries/0039-scaffold-name-clash-sweep.md) | pitfall | Scaffold modules can clash with the strict library at graduation; sweep their axioms by hand |
+| [0040](entries/0040-spectral-gap-operator-api.md) | pattern | L²₀, Koopman and Markov averages as operators; the integral-free adjoint of a Koopman operator |
+| [0041](entries/0041-gelfand-radius-real-spectrum.md) | pattern | The Gelfand radius as a number; an empty real spectrum and its witness (C-79) |
+| [0042](entries/0042-burger-cone-lemma-usage.md) | pattern | Burger's cone lemma: the sum form downstream, shear images, the (m', m) swap, SL₂(ℤ) names |
+| [0043](entries/0043-sphere-integration-gaussian.md) | pattern | Polar coordinates on EuclideanSpace and Gaussian moments without integrability |
+| [0044](entries/0044-computable-polynomials-decide.md) | pitfall | MvPolynomial is noncomputable: list presentations, decide +kernel, #guard; MvPolynomial pitfalls |
+| [0045](entries/0045-pin-pitfalls-spectral-gap.md) | pitfall | Deprecated continuous-linear-map lemmas, linear_combination's import, push_neg, the section linter |

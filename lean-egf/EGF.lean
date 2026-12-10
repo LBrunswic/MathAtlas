@@ -17,3 +17,6 @@ import EGF.DefEGF
 import EGF.FamiliesOfRecord
 import EGF.CorrectionWitnesses
 import EGF.SpectralGapSO3
+import EGF.SpectralGap.Operators
+import EGF.SpectralGap.BurgerCones
+import EGF.SpectralGap.SphereMoments
