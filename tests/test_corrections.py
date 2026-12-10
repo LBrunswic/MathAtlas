@@ -77,6 +77,17 @@ class CorrectionsRules(unittest.TestCase):
         self.assertIn("50\\%", tex)
         self.assertIn("\\textasciicircum{}", tex)
 
+    def test_errata_since_lists_only_the_given_commits(self):
+        base = next(c for c in self.data["correction"] if c.get("summary"))
+        a = dict(base, id="C-9101", status="applied", v2_commit="aaaa111", summary="first change")
+        b = dict(base, id="C-9102", status="applied", v2_commit="bbbb222", summary="second change")
+        both = {"correction": [a, b]}
+        self.assertIn("first change", cr.errata(both))
+        only = cr.errata(both, commits=["bbbb222cafe"])
+        self.assertIn("second change", only)
+        self.assertNotIn("first change", only)
+        self.assertEqual(cr.errata(both, commits=[]), "")
+
     def test_errata_omits_a_superseded_entry(self):
         e = dict(next(c for c in self.data["correction"] if c.get("summary")), status="applied")
         self.assertIn(e["summary"], cr.errata({"correction": [e]}))

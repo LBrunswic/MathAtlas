@@ -4,7 +4,7 @@ what replaces it, and how far the replacement has got. Kept by /egf-programme (p
 
     python3 tools/corrections.py check [--file F] [--v2 DIR]   every rule below; exit 1 on a violation
     python3 tools/corrections.py status [--file F]             one line per entry, grouped by status
-    python3 tools/corrections.py errata [--file F] [--format md|tex]
+    python3 tools/corrections.py errata [--file F] [--format md|tex] [--since SHA]  (only the changes applied after SHA)
                                                                the "Changes from v1" list (applied and reviewed entries)
     python3 tools/corrections.py set ID STATUS [--file F] [--commit SHA] [--review TEXT]
                                                                move one entry, in place; refuses an edit that breaks a rule
@@ -292,9 +292,14 @@ def tex_escape(text):
     return "".join(rep.get(ch, ch) for ch in text)
 
 
-def errata(data, fmt="md"):
+def errata(data, fmt="md", commits=None):
+    """The applied, not superseded entries; with `commits` (v2 commit ids, any prefix), only those
+    applied by one of them (`errata --since SHA`: the changes after an uploaded version)."""
     rows = [c for c in data.get("correction", []) if rank(c.get("status")) >= rank("applied")
             and not as_list(c.get("superseded_by"))]
+    if commits is not None:
+        rows = [c for c in rows if c.get("v2_commit") and any(x.startswith(str(c["v2_commit"])) or str(c["v2_commit"]).startswith(x)
+                                                          for x in commits)]
     rows.sort(key=lambda c: int(re.sub(r"\D", "", as_list(c["printed"])[0].split(":")[1]) or 0))
     out = []
     for c in rows:
@@ -347,7 +352,13 @@ def main(argv):
         return
     if cmd == "errata":
         fmt = argv[argv.index("--format") + 1] if "--format" in argv else "md"
-        print(errata(data, fmt))
+        commits = None
+        if "--since" in argv:
+            since = argv[argv.index("--since") + 1]
+            out = subprocess.run(["git", "-C", V2, "log", "--format=%H", "%s..HEAD" % since],
+                                 capture_output=True, text=True, check=True).stdout
+            commits = [h for h in out.split()]
+        print(errata(data, fmt, commits))
         return
     if cmd == "set":
         cid, status = argv[1], argv[2]
