@@ -524,13 +524,14 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:spectral_gap_tori"]
-status = "active"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-egf-sg-burger-cones", "T-egf-sg-torus-fourier", "T-egf-sg-torus-domination", "T-egf-sg-bridges"]
 evidence = "Added by the planning run of 2026-12-10 (T-egf-spectral-gap-lean-plan, DEC-299), from references/egf-spectral-gap/SYNTHESIS.md, 'For the Lean plan' B11 and E ('checkBurgerCones': 'explicit N1 on T²', 'lower bound (one-sided ⇒ two-sided by domination)'), and 'Suggested first targets' 3 ('an explicit gap for the minimal four moves without any cited Prop'). New file lean-egf/scaffold/EGFScaffold/SpectralGap/BurgerTorus.lean; imports EGF.SpectralGap.BurgerCones, .TorusDomination, .Bridges. Statements: (1) Claim 2: for a unit f ∈ L2Zero ℂ on 𝕋², ν_f k := ‖f̂ k‖ ^ 2 is a probability on ℤ² ∖ {0} (Parseval, T-egf-sg-torus-fourier), ν_{f ∘ Φ}(B) = ν_f(A⁻ᵀ B) for Φ = torusAffine A b, and |ν_f(A⁻ᵀ B) − ν_f(B)| ≤ 2 ‖f ∘ Φ − f‖ (|‖P_B u‖² − ‖P_B v‖²| ≤ ‖u − v‖ (‖u‖ + ‖v‖), P_B the Fourier projection on B); (2) burger_isKazhdanPair : for m, m' ≥ 1, the four affine moves with linear parts up m, (up m)⁻¹, lo m', (lo m')⁻¹ (a set closed under inverse-transpose) and any translations form IsKazhdanPair (koopman₀ …) (1/8) on L2Zero ℂ (by contradiction with burger_lemma, T-egf-sg-burger-cones); (3) burger_word_isKazhdanPair : if each of the four shears is the linear part of a composition of at most L moves of a family (a word w : List (Fin p) with wordLinear A w = the shear; translations change only phases), the family's moves form a Kazhdan pair with constant 1/(8 L), for every translation (the word-length transfer of T-egf-sg-operators (7)); (4) the constants, for every translation b: unit shears {T^{±1}, U^{±1}} (U = !![1, 0; 1, 1]) and shears by 2 (Sanov4) with uniform weights: OneSidedGap (1 − 1/512) and, by T-egf-sg-torus-domination (4), NormGap (1 − 1/512); EGF's minimal four moves (EGF.minimalMoves, EGF/ToriMinimal.lean:804): U = S T⁻¹ S⁻¹ and U⁻¹ = S T S⁻¹, words of length 3 (check the order of composition against U_Φ U_Ψ = U_{Ψ∘Φ}), so κ = 1/24, OneSidedGap (1 − 1/4608) and NormGap (1 − 1/4608); (5) paper-facing consequences for every b: HasBGSpectralGap (torusUniformKernel minimalMoves b) volume with the explicit c = 1 − 1/4608; HasSpectralGap volume (the group of the moves) (Bekka-Guivarc'h's notion, EGF/TorusFamilies.lean:316: an effective, unconditional instance of their Theorem 5, :481); HasTwoSidedSpectralGap; PowContraction 1 (1 − 1/4608), hence IsSummablyL2Mixing (torusUniformKernel minimalMoves b) volume and HasExponentialL2Decay with ρ = (1 − 1/4608)² (T-egf-sg-bridges (5)); the same for the unit shears and Sanov4 with 1/512; (6) the general theorem the estimator calls: a family whose linear parts give the four shears (by some m, m' ≥ 1) as words of length ≤ L, with minimal weight w: OneSidedGap (1 − w / (128 L²)) for every b, and NormGap with the same constant when the linear family is symmetric. Reuse: matS, matT, matS_inv, matT_inv, minimalMoves, isUnit_det_minimalMoves (EGF/ToriMinimal.lean:417, :420, :446, :450, :804, :807), torusUniformKernel (EGF/TorusFamilies.lean:796), torusAffineGroup (:274), isGroupErgodic_minimalMoves (EGF/FamiliesOfRecord.lean:394). Literature: shalom1999bounded [V] Theorem 2.1 (Burger, re-proved: (F, 1/10) for SL₂(ℤ) ⋉ ℤ²), Lemma 2.2, and the proof's Claim 2 ('|μ_v(gB) − μ_v(B)| ≤ 2ε for g ∈ {T^±, S^±}'); the transfer to the compact-translation pair SL₂(ℤ) ⋉ 𝕋², whose dual is the lattice ℤ², the constants 1/8, 1/512, 1/24, 1/4608 and the words U = S T⁻¹ S⁻¹ are the reader's derivation [P] in the shalom1999bounded note (SYNTHESIS Q2: 'low–medium (elementary, unreviewed transfer)'): a proof obligation here, which may fail and be reported; hoory2006expander [V] (its open question: an explicit bound for unit shears and for {S, T}, the §8 partial order failing for unit shears); bekka2015spectral [V] Remark 34 (Theorem 5's proof is not effective). Corrections: none waits; if it closes, a strengthening entry becomes possible (the minimal four moves are summably L²-mixing with an explicit rate for every translation, against v2 l.785, 'further theory is needed to easily enforce L²-mixing summability'): a strengthening, not covered by DEC-141 (OQ-85's precedent), so an author question then, not now. Labels: theo:spectral_gap_tori. Size: about 550-850 lines. Common to the spectral-gap targets: namespace EGF; the docstring contract of lean-causal kb 0006 (labels with main.tex lines, the paper's sentences, Hypothesis checklist, SCOPE in the first 8000 characters, kb 0015); a later target imports the graduated module EGF.SpectralGap.<Name> of the targets it depends on; grep EGF/ for every new name and sweep the axioms of the new module by hand (kb 0039); Mathlib file:line at the pin fabf563a, checked against references/egf-spectral-gap/rounds/mathlib-inventory.md; literature: the key, then the [V] item of references/egf-spectral-gap/notes/<key>.md (a [D] or [P] item is a proof obligation here, never a cited input; named Props are hypotheses, never axioms, DEC-187 practice). From T-egf-sg-burger-cones (closed 2026-12-10, AUDIT-1 minor): use `burger_sum_defects` (the sum form), not the max form. The closer derived and its auditor re-derived (an argument, not yet proved) that the sum form gives a one-sided gap >= 1/128 for the unit shears instead of 1/512, and >= 1/512 for {S^+-1, T^+-1} instead of 1/4608 (L = S T^-1 S^-1, L^-1 = S T S^-1, triangle inequality over the words: 1 <= 4(a_S + a_S' + a_T + a_T')). The image pairing matches Claim 2 (nu_{f o Phi}(B) = nu_f(A^-T B)). But the moves' frequency maps are `burgerShears m' m` (m and m' swapped, verified in the auditor's probe), so apply the cone lemmas at (m', m); 'a set closed under inverse-transpose' holds only when |m| = |m'| (unit shears, Sanov4, T^+-4 and U^+-4 are unaffected). Still to prove here: Claim 2 with the image pairing, Parseval on UnitAddTorus (Fin 2), the Koopman-Fourier action, and Re<Uf,f> = ||f||^2 - (1/2)||Uf - f||^2 (EGF.SpectralGap.Operators has the Rayleigh-Kazhdan identity)."
 added = "2026-12-10"
 proposed_by = "egf-planner (planning run of 2026-12-10: T-egf-spectral-gap-lean-plan, DEC-299)"
+commit = "3d1fd41e"
 
 
 [[target]]
@@ -589,7 +590,7 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:spectral_gap_tori"]
-status = "planned"
+status = "ready"
 owner = "closer"
 priority = 9
 depends = ["T-egf-sg-bridges", "T-egf-sg-burger-torus", "T-egf-sg-refute-torus"]
@@ -654,7 +655,7 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:spectral_gap_tori"]
-status = "planned"
+status = "ready"
 owner = "closer"
 priority = 9
 depends = ["T-egf-sg-burger-torus", "T-egf-sg-refute-torus", "T-egf-sg-relations", "T-egf-sg-certificates"]
@@ -1288,7 +1289,7 @@ id = "T-egf-repro-report-ablations"
 title = "Reproduction report, Appendix E: the size ablations (depth 2x32 to 6x32; star, four circles, two spirals 2x32 to 9x64, on R^2) from T-egf-repro-ablations' finished runs, as a section of the reproduction report"
 stream = "repro"
 kind = "repro"
-status = "planned"
+status = "ready"
 owner = "experimenter"
 priority = 8
 depends = ["T-egf-repro-ablations", "T-egf-repro-report"]
