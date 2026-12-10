@@ -24,3 +24,4 @@ import EGF.SpectralGap.Bridges
 import EGF.SpectralGap.RefuteSpherePlane
 import EGF.SpectralGap.RefuteTorus
 import EGF.SpectralGap.TorusFourier
+import EGF.SpectralGap.Relations

@@ -58,3 +58,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0049](entries/0049-pin-pitfalls-spectral-gap-2.md) | pitfall | Timeouts with operators on L2Zero; the ∫ binder; deprecated finset_sum lemmas |
 | [0050](entries/0050-torus-refutations.md) | pattern | Refutations on tori: fixed frequency, infinite orbit, invariant character, the slab witness for two moves |
 | [0051](entries/0051-torus-fourier-api.md) | pattern | Torus Fourier basis on the global volume; L²₀ ≅ ℓ²(ℤᵈ∖0); affine moves as phase × permutation; rational test polynomials |
+| [0052](entries/0052-relations-difference-words-cesaro.md) | pattern | P*P and Pᵐ as Markov operators; self-adjoint ‖Tⁿ‖ = ‖T‖ⁿ; the Cesàro bound 2/(n(1−c)); the lazy chain |
