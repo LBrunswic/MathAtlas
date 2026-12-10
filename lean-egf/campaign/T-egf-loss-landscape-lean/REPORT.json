@@ -1,0 +1,379 @@
+{
+ "package": "T-egf-loss-landscape-lean",
+ "target": "T-egf-loss-landscape-lean",
+ "files": [
+  "scaffold/EGFScaffold/LossLandscape.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": {
+  "method": "flock /tmp/lean-egf-build.lock lake build EGFScaffold.LossLandscape (only this module compiled), then from lean-egf `lake env lean` on two scratch files under /tmp/ll: Sweep.lean (`import EGF` + `import EGFScaffold.LossLandscape`, one #print axioms per named declaration, 99) and Sweep2.lean (same imports, an #eval walking every non-internal constant of the module through Lean.collectAxioms, 115 constants incl. structure projections and auxiliary definitions). Importing EGF together with the module is also the kb 0039 clash check.",
+  "declarations_swept": 115,
+  "outside_standard": [],
+  "result": "Every declaration depends on exactly [propext, Classical.choice, Quot.sound]. No sorryAx, no Lean.ofReduceBool, no other axiom."
+ },
+ "gate": "Not run (never make -C lean-egf check). The module builds alone under the shared lock, typechecks with -DwarningAsError=true (no warning, no deprecated name, no unused hypothesis), and typechecks together with `import EGF` (the root, RefuteTorus included). No top-level name of the module occurs in EGF/** or in the sibling scaffold files SpectralGap/Relations.lean and SpectralGap/TorusFourier.lean as they stand on disk (EGF.IsRay.loss_eq vs EGF.SwapM.loss_eq: different namespaces).",
+ "labels": [
+  {
+   "label": "cor:pinsker_negative_control",
+   "tex_lines": [
+    362,
+    366,
+    374,
+    395,
+    400,
+    407
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.zeroFlow_loss",
+    "EGF.zeroFlow_klwfmLoss",
+    "EGF.zeroFlow_outflowReg",
+    "EGF.IsRay",
+    "EGF.rayFlow",
+    "EGF.isRay_rayFlow",
+    "EGF.IsRay.deltaFinit_ae_eq_zero_iff",
+    "EGF.penaltyFree_iff_le_ratio",
+    "EGF.penaltyFree_mono",
+    "EGF.IsRay.loss_eq_of_penaltyFree",
+    "EGF.IsRay.integral_deltaFinit_pos",
+    "EGF.penaltyFree_of_le",
+    "EGF.penaltyFree_of_abs_le",
+    "EGF.IsRay.hasDerivWithinAt_loss",
+    "EGF.IsRay.hasDerivWithinAt_loss_of_le",
+    "EGF.integral_transfer_mul_eq_kernelIntegral",
+    "EGF.hasDerivWithinAt_rayFlow_loss",
+    "EGF.hasDerivWithinAt_rayFlow_loss_of_le",
+    "EGF.IsRay.outflowReg_props",
+    "EGF.IsRay.convexOn_loss",
+    "EGF.exists_rayFlow_deriv_neg_iff",
+    "EGF.hasDerivWithinAt_rayFlow_escape",
+    "EGF.IsRay.loss_ge_supportLine",
+    "EGF.IsRay.localMin_iff",
+    "EGF.IsRay.zeroFlow_le_of_deriv_nonneg",
+    "EGF.rayFlow_zeroFlow_le_of_kernelIntegral_le",
+    "EGF.ae_eq_const_of_harmonic",
+    "EGF.ae_eq_const_of_kernelIntegral_le",
+    "EGF.ae_eq_const_of_le_kernelIntegral",
+    "EGF.kernelIntegral_le_iff_eq_normalize",
+    "EGF.exists_rayFlow_deriv_neg_of_ne",
+    "EGF.zeroFlow_not_localMin_of_ne",
+    "EGF.loss_ge_zeroFlow_sub",
+    "EGF.zeroFlow_le_loss_of_normalize",
+    "EGF.zeroFlow_le_loss_of_normalize_of_pos",
+    "EGF.rayFlow_deriv_nonneg_of_normalize",
+    "EGF.rayFlow_penaltyZ_eq_zero",
+    "EGF.IsRay.algFactors_tendsto",
+    "EGF.klwfmLossAlg1Real_eq_mul",
+    "EGF.GenerativeFlow.smulOutflow",
+    "EGF.loss_smulOutflow",
+    "EGF.algFactors_smulOutflow",
+    "EGF.defectDensity_smulOutflow",
+    "EGF.Landscape.bool_exists_deriv_neg",
+    "EGF.Landscape.bool_not_localMin",
+    "EGF.Landscape.bool_zeroFlow_min",
+    "EGF.Landscape.transfer_constTrue",
+    "EGF.klwfmLossSqReal",
+    "EGF.klwfmLossAlg1Real",
+    "EGF.outflowReg",
+    "EGF.kernelIntegral",
+    "EGF.ratioDensity",
+    "EGF.IsEGFPolicy.bind_le_smul",
+    "EGF.transfer_le_of_bind_le"
+   ],
+   "hypotheses": [
+    {
+     "paper": "THEORY.md: (S, lambda) a measure space, moves lambda-preserving bijections, pi(x) = sum alpha_i(x) delta_{Phi_i x}",
+     "here": "weakened",
+     "note": "lambda sigma-finite; the forward results take any Markov pi with lambda pi <= C lambda (EGF policies of lambda-preserving moves: C = p, EGF.IsEGFPolicy.bind_le_smul); the generic ones take any family with IsRay (f_out = eps u, f_in = eps v lambda-a.e.)."
+    },
+    {
+     "paper": "g >= 0 bounded",
+     "here": "carried",
+     "note": "measurable, 0 <= g <= G, and g in L1(lambda), which makes F_eps = <pi, (eps g) lambda> a generative flow (finite outflow); automatic when lambda is finite, as it is when f_init >= c (EGF.isFiniteMeasure_of_le_dens)."
+    },
+    {
+     "paper": "f_init >= c > 0 (statements 1-5)",
+     "here": "carried",
+     "note": "lambda-a.e.; statement 1 needs no hypothesis at all."
+    },
+    {
+     "paper": "f_init vanishing on a set Z, kappa(Z) = 0 (statement 9)",
+     "here": "strengthened",
+     "note": "f_init = 0 or f_init >= c lambda-a.e. (bounded below off Z); kappa(Z) = 0 as f_init > 0 kappa-a.e. Satisfied by THEORY's R^2 setting (F_init uniform on a square). A convenience, not the minimal hypothesis: the first-order formulas need only f_init >= c kappa-a.e. (with nu finite and |D| <= M, the off-Z penalty is at most eps M nu{0 < f_init < eps M} = o(eps)); not weakened here. THEORY 9's formula itself presupposes int |Dg|/f_init dkappa < infinity, which kappa(Z) = 0 alone does not give."
+    },
+    {
+     "paper": "nu a measure, 'for every nu' (statements 1, 2)",
+     "here": "strengthened",
+     "note": "nu << lambda on rays (the densities are lambda-a.e. objects, so int delta f_init dnu is otherwise version-dependent); nu finite where integrability is needed (3, 4, 5(a), 9). Statement 1 holds for every nu; 5(c) uses lambda <= N nu instead."
+    },
+    {
+     "paper": "L0 = -E_kappa log f_init finite",
+     "here": "strengthened",
+     "note": "presupposed as log f_init in L1(kappa) (THEORY's instances have f_init constant)."
+    },
+    {
+     "paper": "5(b): invariant mu equivalent to lambda, h in L1(mu), mu-ergodic",
+     "here": "carried",
+     "note": "mu.bind pi = mu, mu << lambda << mu, IsKernelErgodic pi mu (Walters' invariant sets), Integrable h mu."
+    },
+    {
+     "paper": "5(c): b >= ||dlambda/dnu||_inf / F_init(S)",
+     "here": "carried",
+     "note": "lambda <= N nu and N/F_init(S) <= b; weakened to 0 <= b when f_init > 0 lambda-a.e. (EGF.zeroFlow_le_loss_of_normalize_of_pos)."
+    },
+    {
+     "paper": "7(a): phi -> 0",
+     "here": "strengthened",
+     "note": "along sequences eps_n -> 0+, at points with u > 0 (forward factor) or v > 0 (reversed factor): Lean's division by 0."
+    },
+    {
+     "paper": "14: the mass symmetry",
+     "here": "strengthened",
+     "note": "the loss finite at the mass-1 point (LossFinite), kappa a probability (for the constant -log M)."
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No finding about the paper: nothing in main.tex:362-425 (Eq. (15), Corollary 3.10, Algorithm 1, the discussion) is contradicted; the file formalizes THEORY.md, not a printed statement, and the label stays as it is (marked in EGF/SamplingCorollaries.lean). No corrections entry.",
+    "About THEORY.md statement 5(c) (not the paper): its threshold b >= ||dlambda/dnu||_inf/F_init(S) is not needed in its own setting f_init >= c > 0. For kappa = F_init/F_init(S) every flow with F_out, F_in << lambda and a finite loss satisfies L(F) >= L0 + b int delta f_init dnu - F_init(S)^-1 int_{f_init = 0} delta f_init dlambda (EGF.loss_ge_zeroFlow_sub), so when f_init > 0 lambda-a.e. the zero flow is a global minimizer for every b >= 0, with no condition on nu (EGF.zeroFlow_le_loss_of_normalize_of_pos). The threshold matters only where f_init vanishes on a set of positive measure (statement 9, where THEORY's LP check 9d found it sharp).",
+    "About the roadmap's plan (its item (2), the parenthetical 'transfer g <= ||g||_inf for an EGF policy of lambda-preserving moves'): false for state-dependent weights. EGF.Landscape.transfer_constTrue: on Bool with the counting measure, the measure-preserving moves id and not with weights 1_{true}, 1_{false} give the policy s -> delta_true and T1(true) = 2. The bound that holds is Tg <= p ||g||_inf (EGF.IsEGFPolicy.bind_le_smul, EGF.transfer_le_of_bind_le); THEORY.md itself only uses ||Tg||_inf and is unaffected.",
+    "Not a strengthening of THEORY: EGF.IsRay.loss_ge_supportLine (L(F_eps) >= L(F_0) + eps L'(0+) for every eps >= 0, EReal Eq. (15), b >= 0) gives, for Eq. (15), the whole-ray minimality that THEORY 5(a) states ('the minimum along every ray') and that THEORY derives for 9 from statement 4's convexity on [0, inf), without that EReal convexity (Lean has 4 only on [0, eps1])."
+   ],
+   "questions": [
+    "nu << lambda: the reading taken is that the training measure does not charge lambda-null sets (THEORY's nu is uniform or a buffer law of states with densities). Without it int delta f_init dnu depends on the version of the Radon-Nikodym derivatives and statement 2's 'for every nu' is not meaningful in Lean. Statement 1 needs no such hypothesis.",
+    "Statement 9 read with f_init bounded below off its zero set Z (f_init = 0 or >= c lambda-a.e.), the reading of 'a compact F_init' as a uniform density on its support (egf_repro's R^2 setup). Whether THEORY 9 is meant for densities decaying to 0 at the boundary of Z is left open; the derivative then needs a dominated-convergence argument not done here.",
+    "'Local minimum' is read along rays (one-sided, eps >= 0), as THEORY does: flow space has no topology in the library. The global statements (5(c), and along a ray in 5(a)) use the EReal loss klwfmLoss (top off LossFinite); the derivative and local statements use klwfmLossReal, which agrees with it near the zero flow (EGF.IsRay.lossFinite_small).",
+    "The squared and Algorithm 1 forms are defined with the exact measure nu in place of the path expectation (main.tex:407) and of the buffer's weighted average (main.tex:395); likewise R = int f_out^2 dnu is THEORY.md section 0's exact-nu form (v2 l.529) of main.tex:443 (equ:RL_reg, R = E_s sum_t (f_out*)^2(s_t), a path expectation), which main.tex:493 uses in IL. These are THEORY's forms 'squared', 'alg1' and R, not the Monte-Carlo estimators.",
+    "The reversed parameterization (f_in = eps g with beta fixed, f_out = eps T^beta g) is read as a ray with u = T^beta g, v = g (the induced alpha is homogeneous of degree 0 in g, so the policy is fixed along the ray). Its GenerativeFlow is not constructed; the generic IsRay theorems and EGF.ae_eq_const_of_le_kernelIntegral are the reversed statements once it is."
+   ]
+  }
+ ],
+ "theory_statements": [
+  {
+   "statement": "1",
+   "status": "proved",
+   "decls": [
+    "EGF.zeroFlow_loss",
+    "EGF.zeroFlow_klwfmLoss",
+    "EGF.zeroFlow_outflowReg"
+   ],
+   "note": "At any flow with F_out = 0 (any policy): delta f_init = 0 and f_hat = f_init everywhere; eq15 and squared = L0 = -int log f_init dkappa, alg1 = b L0, for every b, nu, kappa (no hypothesis). R(0) = 0 needs nu << lambda (f_out = 0 only lambda-a.e.). The numeric values (L0 = 0 on T^2, log 4pi on S^2) are not formalized."
+  },
+  {
+   "statement": "2",
+   "status": "proved",
+   "decls": [
+    "EGF.IsRay.deltaFinit_ae_eq_zero_iff",
+    "EGF.penaltyFree_iff_le_ratio",
+    "EGF.penaltyFree_mono",
+    "EGF.IsRay.loss_eq_of_penaltyFree",
+    "EGF.IsRay.integral_deltaFinit_pos",
+    "EGF.penaltyFree_of_le",
+    "EGF.penaltyFree_of_abs_le"
+   ],
+   "note": "(a) on a ray, delta f_init = 0 lambda-a.e. iff f_init + eps D >= 0 lambda-a.e. iff eps <= f_init/(-D) a.e. on {D < 0} (THEORY's exact threshold eps* = inf_{D<0} f_init/(-D), read as an essential infimum; eps* is not defined as a number); the set of such eps is [0, eps*] (penaltyFree_mono); there L + rR = -int log(f_init + eps D) dkappa + r eps^2 int u^2 dnu for eq15 and squared, for every b, and alg1 is b times the CE plus rR; sharpness: past the threshold int delta f_init dnu > 0 when lambda << nu. (b) eps* >= c/||u|| when v >= 0 (forward u = g; reversed u = T^beta g), eps* >= c/||D|| >= c/(||Tg|| + ||g||). Hypothesis nu << lambda added (reading, see questions)."
+  },
+  {
+   "statement": "3",
+   "status": "partial",
+   "decls": [
+    "EGF.IsRay.hasDerivWithinAt_loss_of_le",
+    "EGF.IsRay.hasDerivWithinAt_loss",
+    "EGF.integral_transfer_mul_eq_kernelIntegral",
+    "EGF.hasDerivWithinAt_rayFlow_loss_of_le",
+    "EGF.hasDerivWithinAt_rayFlow_loss",
+    "EGF.integral_div_dens_eq"
+   ],
+   "note": "HasDerivWithinAt (Ici 0) at 0 with value -int D/f_init dkappa (any ray, f_init >= c), and for the forward ray -int g (K h - h) dlambda through the duality int (Tg) h dlambda = int g (K h) dlambda, proved with no invariance of lambda (only lambda pi <= C lambda for finiteness). Proof by an explicit quadratic remainder |log(1+t) - t| <= 2t^2, not dominated convergence. The reversed form -int g (h - K^beta h) dlambda is not stated: the reversed ray (backward kernel) is not constructed here; the generic IsRay theorem gives -int (g - T^beta g)/f dkappa once it is, and the same duality lemma applied to the backward kernel converts it. Added presuppositions: log f_init in L1(kappa) (L0 finite), nu finite and nu << lambda. Status partial: the reversed formula -int g (h - K^beta h) dlambda is not stated (only the generic IsRay form and the forward one)."
+  },
+  {
+   "statement": "4",
+   "status": "partial",
+   "decls": [
+    "EGF.IsRay.convexOn_loss",
+    "EGF.IsRay.outflowReg_props"
+   ],
+   "note": "Convex on [0, eps1] for the three forms (b >= 0) whenever f_init + eps1 D >= eta > 0 kappa-a.e. (this allows the penalty to be active, i.e. eps1 beyond eps*, as long as the CE stays finite; with f_init >= c it covers every eps1 < eps*); R is convex on [0, inf). Not proved: the extended-real convexity on all of [0, inf) (needs convexity of an EReal-valued function, the CE being +inf past the point where kappa charges {f_hat = 0}). 4b (the implemented -log(relu + 1e-10)) is about the code, not for Lean."
+  },
+  {
+   "statement": "5(a)",
+   "status": "partial",
+   "decls": [
+    "EGF.exists_rayFlow_deriv_neg_iff",
+    "EGF.hasDerivWithinAt_rayFlow_escape",
+    "EGF.IsRay.localMin_iff",
+    "EGF.IsRay.loss_ge_supportLine",
+    "EGF.IsRay.zeroFlow_le_of_deriv_nonneg",
+    "EGF.rayFlow_zeroFlow_le_of_kernelIntegral_le",
+    "EGF.not_localMin_of_hasDerivWithinAt_neg"
+   ],
+   "note": "Some bounded g >= 0 has a negative right derivative iff lambda{K h > h} > 0 (f_init >= c, forward, every b); g = 1_{Kh>h} has slope -int (Kh - h)^+ dlambda; if Kh <= h a.e. the zero flow is the minimum along every forward ray, globally on [0, inf) (as THEORY 5(a) states; the supporting line L(F_eps) >= L0 + eps L'(0+) holds for all eps >= 0 in EReal). Status partial: the escape iff and slope cover forward rays and Eq. (15) only (the per-direction criterion IsRay.localMin_iff covers the three forms on any ray); the reversed instance and the KKT reading are not formalized."
+  },
+  {
+   "statement": "5(b)",
+   "status": "partial",
+   "decls": [
+    "EGF.ae_eq_const_of_harmonic",
+    "EGF.ae_eq_const_of_kernelIntegral_le",
+    "EGF.ae_eq_const_of_le_kernelIntegral",
+    "EGF.kernelIntegral_le_iff_eq_normalize",
+    "EGF.exists_rayFlow_deriv_neg_of_ne",
+    "EGF.zeroFlow_not_localMin_of_ne"
+   ],
+   "note": "With an invariant mu ~ lambda, h in L1(mu), pi mu-ergodic (Walters' invariant sets, IsKernelErgodic): K h <= h mu-a.e. forces h constant, as does h <= K h (the reversed sign, for the backward kernel); hence (f_init >= c, lambda pi <= C lambda) K h <= h lambda-a.e. iff kappa = F_init/F_init(S), and kappa != F_init/F_init(S) gives a descent ray and points below L(F_0) at arbitrarily small eps. Exactly THEORY's hypotheses; lambda need not be invariant. On a finite space THEORY's maximum-principle remark is not formalized. Status partial: for the backward kernel (reversed parameterization) only the core lemma EGF.ae_eq_const_of_le_kernelIntegral exists, not the iff with kappa = F_init/F_init(S) nor the descent conclusion."
+  },
+  {
+   "statement": "5(c)",
+   "status": "proved",
+   "decls": [
+    "EGF.loss_ge_zeroFlow_sub",
+    "EGF.zeroFlow_le_loss_of_normalize",
+    "EGF.zeroFlow_le_loss_of_normalize_of_pos"
+   ],
+   "note": "kappa = F_init/F_init(S), lambda <= N nu, b >= N/F_init(S): the zero flow minimizes the EReal Eq. (15) loss over every flow (any policy) with F_out, F_in << lambda; finite entropy of F_init presupposed. Proof by the tangent of log and mass conservation (loss_ge_zeroFlow_sub: L(F) >= L0 + b int delta dnu - F_init(S)^-1 int_Z delta dlambda), not Jensen and not integral_ftermHatDensity_eq (which needs F_init a probability). Strengthening: when f_init > 0 lambda-a.e. (THEORY 5(c)'s own setting) every b >= 0 works (finding)."
+  },
+  {
+   "statement": "5(d)",
+   "status": "partial",
+   "decls": [
+    "EGF.Landscape.bool_exists_deriv_neg",
+    "EGF.Landscape.bool_not_localMin",
+    "EGF.Landscape.bool_zeroFlow_min"
+   ],
+   "note": "The planned Bool witnesses: counting measure, swap policy, F_init uniform, kappa = delta_true (a negative right derivative; not a local minimum along a ray, every hypothesis of zeroFlow_not_localMin_of_ne verified, including ergodicity and the invariant mu); kappa = F_init (global minimizer for every b >= 0). The policy-free floor (greedy/boundary policies, Delta_forward, Delta_reversed) is not formalized."
+  },
+  {
+   "statement": "6",
+   "status": "not-attempted",
+   "decls": [],
+   "note": "Not among the Lean candidates of statement 16 (second order, the (eps, u) Hessian needs a policy parameterization)."
+  },
+  {
+   "statement": "7(a)",
+   "status": "proved",
+   "decls": [
+    "EGF.IsRay.algFactors_tendsto"
+   ],
+   "note": "Along any sequence eps_n decreasing to 0, lambda-a.e. where f_init > 0: algForwardFactor -> 0 where u > 0, algBackwardFactorReversed (THEORY's 'corrected' factor) -> 0 where v > 0, algBackwardFactor (THEORY's 'printed', main.tex:400) is eventually 1. Sequences because the density identities hold a.e. for each eps separately; u, v > 0 because Lean's (1 + a/0)^-1 = 1 (x/0 = 0) is junk at f_out = 0 (exp heads have f_out, f_in > 0). Consequently p_t -> 0 for t >= 2 on the forward buffer; the path products themselves are not formalized."
+  },
+  {
+   "statement": "7(b), 7(c)",
+   "status": "not-attempted",
+   "decls": [],
+   "note": "Not in the candidate list: nu_hat(0+) and the estimate's gradient need the path measures of Algorithm 1's buffer (OQ-83's reading), not in the library."
+  },
+  {
+   "statement": "8",
+   "status": "proved",
+   "decls": [
+    "EGF.klwfmLossAlg1Real_eq_mul"
+   ],
+   "note": "alg1(b) + rR = b (eq15(1/b) + (r/b) R) on every flow, b != 0. The Adam remark is not for Lean. 'delta^2 = O(eps^2)' is the squared part of integral_max_neg_eq_of_small (eps^2 int_Z (D^-)^2 dnu near the zero flow)."
+  },
+  {
+   "statement": "9",
+   "status": "partial",
+   "decls": [
+    "EGF.IsRay.hasDerivWithinAt_loss",
+    "EGF.IsRay.localMin_iff",
+    "EGF.rayFlow_penaltyZ_eq_zero",
+    "EGF.rayFlow_deriv_nonneg_of_normalize"
+   ],
+   "note": "Right derivatives b P - A (eq15), -A (squared), P - b A (alg1) with P = int_Z D^- dnu and A = int D/f dkappa (= int g D*h dlambda forward); per-direction criterion: the zero flow is a ray-local minimum iff the derivative is >= 0, for each form (and then a global one along the ray, eq15); forward g vanishing on Z escapes the penalty (P = 0); b*_all <= ||dlambda/dnu||_inf/F_init(S) for kappa = F_init/F_init(S). Added hypothesis: f_init = 0 or f_init >= c lambda-a.e. (f_init bounded below off Z, true for the uniform compact F_init of R^2); a convenience, not minimal: f_init >= c kappa-a.e. suffices for the first-order formulas (off-Z penalty o(eps)), not done here; THEORY 9's formula presupposes int |Dg|/f dkappa < infinity. Not formalized: the LP for b*_all beyond its bound, its value infinity for structured kappa (only the escape of g vanishing on Z), the blindness of nu_hat(0+) on Z."
+  },
+  {
+   "statement": "10, 11, 12, 13, 15",
+   "status": "not-attempted",
+   "decls": [],
+   "note": "Not for Lean (statement 16): parameter space, numerics, measurements, predictions."
+  },
+  {
+   "statement": "14",
+   "status": "proved",
+   "decls": [
+    "EGF.loss_smulOutflow",
+    "EGF.algFactors_smulOutflow",
+    "EGF.defectDensity_smulOutflow",
+    "EGF.GenerativeFlow.smulOutflow"
+   ],
+   "note": "Mass M at (M F, b, r) equals mass 1 at (F, Mb, M^2 r) for eq15, (F, M^2 b, M^2 r) for squared, M times (F, b/M, Mr) for alg1, up to the constant -log M (resp. -b log M), kappa a probability and the loss finite at the mass-1 point (added: log(M * 0) is junk otherwise); the three factors are homogeneous of degree 0. These are identities of exact (flow-space) losses; that the estimate's parameter gradients coincide (THEORY's 'training is identical') follows for any parameterization mapping phi to phi/M but the estimate itself is not formalized."
+  },
+  {
+   "statement": "16",
+   "status": "summary",
+   "decls": [],
+   "note": "Every row of the table is covered as above, partially for 3 and 5(a)-(b) (forward rays; reversed forms and KKT missing), 4 (interval form), 5(d) (witnesses only) and 9 (bound and escape, not the LP)."
+  }
+ ],
+ "corrections": [],
+ "extra_decls": [
+  "EGF.zeroFlow_defectDensity",
+  "EGF.rayFlow_zero_outflow",
+  "EGF.IsRay.defect_ae",
+  "EGF.IsRay.loss_eq",
+  "EGF.transfer_nonneg_ae",
+  "EGF.abs_log_one_add_sub_le",
+  "EGF.hasDerivWithinAt_Ici_of_sq_bound",
+  "EGF.integral_max_neg_eq_of_small",
+  "EGF.integral_max_neg_ge",
+  "EGF.ce_small",
+  "EGF.ce_tangent_le",
+  "EGF.hasDerivWithinAt_of_affine_add",
+  "EGF.integral_log_max_zero_mul",
+  "EGF.not_localMin_of_hasDerivWithinAt_neg",
+  "EGF.IsRay.lossFinite_zero",
+  "EGF.IsRay.tangent_small",
+  "EGF.transfer_ae_eq_rnDeriv",
+  "EGF.bind_mono_left",
+  "EGF.bind_withDensity_le",
+  "EGF.measurable_ratioDensity",
+  "EGF.ratioDensity_nonneg",
+  "EGF.integrable_ratioDensity",
+  "EGF.lintegral_kernel_ofReal_ne_top",
+  "EGF.integrable_mul_kernelIntegral",
+  "EGF.integral_div_dens_eq",
+  "EGF.isFiniteMeasure_of_le_dens",
+  "EGF.setIntegral_zeroSet_eq_zero",
+  "EGF.measurableSet_escape",
+  "EGF.kernelIntegral_eq_toReal",
+  "EGF.ae_dens_pos_normalize",
+  "EGF.integrable_deltaFinitDensity",
+  "EGF.IsRay.lossFinite_small",
+  "EGF.inflowAC_rayFlow",
+  "EGF.inv_one_add_div_eq",
+  "EGF.dens_smul_ae",
+  "EGF.inflow_smulOutflow",
+  "EGF.max_zero_mul_eq",
+  "EGF.Landscape.dens_unif",
+  "EGF.Landscape.count_bind_swap",
+  "EGF.Landscape.count_ac_coinLam",
+  "EGF.Landscape.isKernelErgodic_swap_count",
+  "EGF.Landscape.dirac_true_ne_normalize_unif",
+  "EGF.Landscape.constTrue",
+  "EGF.Landscape.isEGFPolicy_constTrue",
+  "EGF.Landscape.measurePreserving_not_count"
+ ],
+ "kb_proposals": [
+  "Rays: state flow-space results for an abstract EGF.IsRay lam F u v (f_out = eps u, f_in = eps v lambda-a.e. for eps >= 0) and instantiate with EGF.rayFlow (EGF.isRay_rayFlow, no << needed since densities are rnDerivs); the a.e. identities are per eps, so limits in eps go through sequences and ae_all_iff (EGF.IsRay.algFactors_tendsto).",
+  "First order without dominated convergence: a quadratic remainder on [0, eps0] gives HasDerivWithinAt on Ici 0 (EGF.hasDerivWithinAt_Ici_of_sq_bound, EGF.hasDerivWithinAt_of_affine_add for L = p eps + q eps^2 + r phi(eps)); |log(1+t) - t| <= 2t^2 for |t| <= 1/2 (EGF.abs_log_one_add_sub_le); HasDerivWithinAt.limsup_slope_le turns a negative derivative into points below L(0) (EGF.not_localMin_of_hasDerivWithinAt_neg); (uniqueDiffWithinAt_Ici 0).eq_deriv identifies two derivatives.",
+  "The tangent of log replaces Jensen for the KL-weakFM loss: log y <= log x + (y - x)/x kappa-a.e. (EGF.ce_tangent_le) gives the supporting line on a whole ray and the global minimality at kappa = F_init/F_init(S) with mass conservation int (f_in - f_out) dlambda = 0 (EGF.loss_ge_zeroFlow_sub); integrals against normalize Finit via integral_smul_measure + integral_rnDeriv_smul, integrability via integrable_rnDeriv_smul_iff.",
+  "Duality of the transfer and the Koopman operator without invariance, by lintegrals: lintegral_rnDeriv_mul + Measure.lintegral_bind + lintegral_withDensity_eq_lintegral_mul, then integral_toReal on both sides (EGF.integral_transfer_mul_eq_kernelIntegral); lambda pi <= C lambda gives the a.e. finiteness and the sigma-finiteness of (g lambda) pi (EGF.bind_withDensity_le; a SigmaFinite instance for (x : ENNReal) • lambda comes from rw [← ENNReal.coe_toNNReal hx, ← ENNReal.smul_def]). For an EGF policy of lambda-preserving moves C = p (EGF.IsEGFPolicy.bind_le_smul), not 1.",
+  "Harmonic functions of an ergodic kernel are constant, in [0, inf]: with mu invariant, a superharmonic or subharmonic H with finite integral is harmonic (ae_eq_of_ae_le_of_lintegral_le), (H - t) is subharmonic hence harmonic, min(n (H - t), 1) superharmonic hence harmonic, lintegral_iSup gives pi(x, {H > t}) = 1_{H > t}(x), then the rational separating family (EGF.ae_eq_const_of_harmonic; for densities the strict library has EGF.Markov.ae_eq_const_of_densityAction_eq).",
+  "Pitfalls at this pin: hκ.ae_le h loses the EventuallyEq type (annotate `have h' : f =ᵐ[κ] g := hκ.ae_le h` before .mono); max 0 (M * e) = M * max 0 e is not a direct rewrite of mul_max_of_nonneg (write a two-line lemma, EGF.max_zero_mul_eq); (1 + a/b)^-1 = b/(a + b) by one_add_div + inv_div, not field_simp; .congr_deriv (by ring) and rw-then-ring fail while coefficients are metavariables (give p, q, r explicitly); `(2 : ℝ≥0∞) •` and `(2 : ℝ≥0) •` on measures differ (ENNReal.smul_def + norm_num); λ cannot appear in hypothesis names (hlamμ, hμlam)."
+ ],
+ "notes": "2582 lines (the plan said 400-700: every candidate of THEORY statement 16 is covered, each for three loss forms where THEORY states three, plus the generic IsRay layer that serves both parameterizations). Imports EGF.Loss and EGF.MixingCriteria only (strict, unchanged); nothing ported from GFNBounds; the rational separating family in EGF.ae_eq_const_of_harmonic is copied from EGF.Markov.ae_eq_const_of_densityAction_eq (EGF/UniversalityErgodic.lean). The label cor:pinsker_negative_control is not marked (already marked in the strict tree); status 'partial' as for the spectral-gap targets, since the file proves THEORY.md's statements about the loss of Eq. (15), not the printed corollary. Docstring: label at char 155, SCOPE (char 5145) and Provenance (char 6123) inside the first 8000 characters. At graduation, generic top-level names worth a glance for future clashes: EGF.abs_log_one_add_sub_le, EGF.hasDerivWithinAt_Ici_of_sq_bound, EGF.hasDerivWithinAt_of_affine_add, EGF.bind_mono_left, EGF.bind_withDensity_le, EGF.inv_one_add_div_eq, EGF.max_zero_mul_eq, EGF.dens_smul_ae, EGF.integrable_deltaFinitDensity, EGF.ce_small, EGF.ce_tangent_le, EGF.kernelIntegral, EGF.ratioDensity, EGF.outflowReg. The v2 working copy needs no correction from this target; THEORY.md's optional remarks (the zero flow is never mentioned; R also pulls toward it) are unchanged by the Lean.",
+ "fix_round": {
+  "round": 1,
+  "audit": "AUDIT-1.json (minor)",
+  "changes": [
+   "outflowReg docstring and REPORT question 4: R cited as main.tex:443 (equ:RL_reg), used in IL at main.tex:493; the Lean R is THEORY's exact-nu form of it.",
+   "theory_statements 3, 5(a), 5(b): status partial, with the missing parts named (reversed forms, 5(a)'s KKT reading, conclusions for forward rays and Eq. (15) only).",
+   "The 'stronger than THEORY 5(a)/9' finding removed and reworded; the 5(a) note no longer calls it stronger.",
+   "Statement 9: the module checklist and SCOPE and the REPORT now say f_init = 0 or >= c lambda-a.e. is a convenience (f_init >= c kappa-a.e. suffices for the first order) and that THEORY 9's formula presupposes int |Dg|/f dkappa < infinity; the Lean is not weakened.",
+   "Unused [IsFiniteMeasure νtrain] dropped from EGF.loss_smulOutflow."
+  ],
+  "checks": "lake build EGFScaffold.LossLandscape under the shared lock: only this module; -DwarningAsError=true passes; 0 sorry; collectAxioms sweep with import EGF: 115 constants, all within [propext, Classical.choice, Quot.sound]."
+ }
+}

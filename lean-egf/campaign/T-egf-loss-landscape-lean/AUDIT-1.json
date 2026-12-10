@@ -1,0 +1,90 @@
+{
+ "target": "T-egf-loss-landscape-lean",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file": "scaffold/EGFScaffold/LossLandscape.lean",
+ "spec": "egf-reproduction 409d109, results/T-egf-loss-landscape-theory/THEORY.md, statement 16 (THEORY.md unchanged since 409d109)",
+ "labels": [
+  {
+   "label": "cor:pinsker_negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked at char 156 with main.tex:374; status partial. The file proves THEORY.md's statements about the loss of Eq. (15), not the printed corollary, which stays marked in the strict tree (EGF/SamplingCorollaries.lean); this is disclosed. No corrections entry is anchored, and none was due. Against THEORY.md, every statement differs only where the REPORT says it does. The exceptions are the inaccuracies listed under findings, all in prose: the REPORT's statuses, one of its remarks, and one def docstring."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "PATH=$HOME/.elan/bin:$PATH flock /tmp/lean-egf-build.lock taskset -c 0-11 lake build EGFScaffold.LossLandscape: 'Build completed successfully'. lake env lean -DwarningAsError=true on the file: exit 0, no output. grep: no sorry/admit/axiom/native_decide outside the docstring. Probe /tmp/ll_audit/Axioms.lean (import EGF, EGFScaffold.LossLandscape, SpectralGap.Relations, SpectralGap.TorusFourier): #print axioms on all 99 named declarations gives exactly [propext, Classical.choice, Quot.sound] (99/99). A collectAxioms sweep over all 159 constants of the module, auxiliaries included, finds 0 with any other axiom. The 99 names in the file and the 99 the REPORT names are the same set."
+ },
+ "checks": {
+  "loss_forms": "Eq. (15) is the strict EGF.klwfmLossReal / klwfmLoss of EGF.Loss itself. klwfmLossSqReal = b*int delta^2 dnu - int log fhat dkappa and klwfmLossAlg1Real = int delta dnu - b*int log fhat dkappa are THEORY.md's 'squared' and 'alg1' rows exactly (THEORY section 0 defines all forms with nu 'a measure on S'), so the exact nu is THEORY's own definition, not a reading the closer added. Every form uses deltaFinitDensity = max 0 (-(f_init + f_in - f_out)), the corrected sign (C-1). outflowReg = int f_out^2 dnu is THEORY's R. The def docstrings say these are THEORY's forms with nu in place of the path expectation or buffer. For R, though, the docstring wrongly says 'not in main.tex' (finding 1).",
+  "statement_by_statement": {
+   "1": "zeroFlow_loss: no hypothesis, every b, nu and kappa. R(0)=0 needs nu << lambda, because Mathlib's rnDeriv_zero is only lambda-a.e. Faithful.",
+   "2": "deltaFinit_ae_eq_zero_iff + penaltyFree_iff_le_ratio: the exact threshold, read as an essential infimum. penaltyFree_mono; loss_eq_of_penaltyFree, b-free for eq15 and squared, alg1 = b*CE, plus r eps^2 int u^2. Sharpness under lambda << nu. 2(b) through penaltyFree_of_le and penaltyFree_of_abs_le. Faithful, and more general than THEORY (no f_init >= c needed in 2(a)).",
+   "3": "Generic IsRay derivative and the forward -int g (Kh - h) dlambda, with a duality that uses no invariance (lambda pi <= C lambda only). The reversed form -int g (h - K^beta h) dlambda is not stated (disclosed).",
+   "4": "Convex on [0, eps1] whenever f + eps1 D >= eta > 0 kappa-a.e. The docstring's claim that this covers every eps1 < eps* is true: eta = c(1 - eps1/eps*) works. The EReal convexity on [0, inf) is missing; partial, disclosed.",
+   "5(a)": "Forward rays, Eq. (15): exists_rayFlow_deriv_neg_iff, the escape slope -int (Kh-h)^+ dlambda, and global minimality along a ray when Kh <= h. The KKT reading and the reversed instance are not formalized (disclosed in the notes and SCOPE, but the status says 'proved': finding 2).",
+   "5(b)": "THEORY's own hypotheses (invariant mu ~ lambda, h in L1(mu), IsKernelErgodic pi mu), plus lambda pi <= C lambda for the converse. Kh <= h a.e. iff kappa = F_init/F_init(S). The reversed sign appears only as the core lemma ae_eq_const_of_le_kernelIntegral.",
+   "5(c)": "zeroFlow_le_loss_of_normalize is THEORY's threshold form, and it needs no f_init >= c. zeroFlow_le_loss_of_normalize_of_pos is the strengthening. The presupposition F_out, F_in << lambda is stated in the docstring and is needed: a singular F_out with an absolutely continuous F_in would lower the cross-entropy.",
+   "5(d)": "Only the Bool witnesses, which is what THEORY 16's row asks for. bool_zeroFlow_min is stronger than planned: a minimizer over every flow, not only along rays.",
+   "7(a)": "Along sequences eps_n -> 0+, lambda-a.e. where f_init > 0. The forward factor -> 0 where u > 0, the reversed one -> 0 where v > 0, the main.tex:400 factor is eventually 1. Disclosed.",
+   "8": "klwfmLossAlg1Real_eq_mul, with R, for b != 0. Faithful.",
+   "9": "First-order formulas bP - A, -A and P - bA. A per-direction iff for each form (b >= 0). The escape of g vanishing on Z. The bound b*_all <= N/F_init(S). The LP and the blindness of nu_hat(0+) are not formalized (disclosed). The hypothesis f = 0 or f >= c is not minimal (finding 4).",
+   "14": "Identities of the exact losses with the table's exponents: eq15 (Mb, M^2 r), squared (M^2 b, M^2 r), alg1 M*(b/M, Mr), each up to -log M (resp. -b log M). The three factors are homogeneous of degree 0. Checked by hand against THEORY's table."
+  },
+  "added_hypotheses_and_witnesses": {
+   "nu << lambda": "Forced. The integrands are pointwise functions built from Mathlib rnDeriv representatives, which are fixed only lambda-a.e. (Mathlib's rnDeriv_zero is itself only =ae). So int delta dnu for a nu charging lambda-null sets depends on an unspecified representative, and in THEORY's flow space it is undefined. Every nu THEORY uses (uniform, nu_hat(0+) = (F_init/F_init(S) + kappa)/2, buffer laws with densities) satisfies it, statement 1 holds without it, and 5(c) does not use it. Witness: nu = lambda = count on Bool (Landscape.bool_* and the probe).",
+   "L0 finite (log f_init in L1(kappa))": "Needed for the real-valued statements; THEORY presupposes it (statement 9: 'otherwise L0 = +inf'). Witness: Bool, F_init uniform (Integrable.of_finite, used in bool_exists_deriv_neg).",
+   "f_init = 0 or >= c lambda-a.e. (statement 9)": "Satisfiable with Z nonempty. Probe: Bool, count, F_init = kappa = dirac true, Z = {false} of count 1, every hypothesis of hasDerivWithinAt_rayFlow_loss discharged for g = 1 and the swap policy. Not the smallest; see finding 4.",
+   "u > 0 / v > 0 (statement 7(a))": "Forced by the strict library's algForwardFactor = (1 + fhat/f_out)^-1, whose Lean value at f_out = 0 is the junk 1 where THEORY's f_out/(f_out + fhat) is 0. Witness: rayFlow with g = 1 (u = 1 > 0).",
+   "LossFinite at the mass-1 point (statement 14)": "Needed for the real-valued identity (log(M fhat) = log M + log fhat, integrability). Probe: LossFinite count count Null.flow unif unif. Note that [IsFiniteMeasure nu] in loss_smulOutflow is unused (finding 5).",
+   "lambda pi <= C lambda (setting)": "A weakening of THEORY's lambda-preserving moves: C = p for EGF policies (IsEGFPolicy.bind_le_smul). Witness: the Bool swap, C = 1.",
+   "lambda <= N nu, N/F_init(S) <= b (5(c))": "THEORY's own threshold. Probe: Bool, N = 1, b = 1, F_init uniform, zeroFlow_le_loss_of_normalize instantiated.",
+   "5(b): mu invariant, mu ~ lambda, IsKernelErgodic, h in L1(mu)": "THEORY's own hypotheses. Witness: Landscape.bool_not_localMin (count, swap) discharges them all.",
+   "probe": "/tmp/ll_audit/Witness.lean typechecked against the built module, then deleted."
+  },
+  "findings_of_the_closer": {
+   "5(c) threshold unnecessary when f_init > 0 a.e.": "TRUE. loss_ge_zeroFlow_sub is correct: the tangent of log gives CE >= L0 - F_init(S)^-1 int_{Z^c} (f_in - f_out) dlambda; mass conservation turns this into -F_init(S)^-1 int_Z (f_out - f_in), and that term is bounded by int_Z delta. With lambda(Z) = 0 the extra term vanishes. Underneath: if f_init > 0 lambda-a.e. then kappa = F_init/F_init(S) ~ lambda, so a finite loss (fhat > 0 kappa-a.e.) forces f_init + f_in - f_out > 0 lambda-a.e., hence delta f_init = 0 lambda-a.e. On the finite-loss region the penalty vanishes identically, b never enters, and Gibbs (int fhat = F_init(S)) gives L >= L0 for every b >= 0. So THEORY.md 5(c) is not false. Its threshold b >= ||dlambda/dnu||_inf/F_init(S) is superfluous in its own setting (the section header 'f_init >= c > 0' covers statements 1-6), and it is vacuous whenever nu does not dominate lambda. What THEORY overstates is the role of b: global minimality at kappa = F_init/F_init(S) holds for every b > 0 the paper allows, and the threshold is an artifact of the bound delta <= ||dlambda/dnu||_inf int delta dnu. It matters only where f_init vanishes on a set of positive lambda-measure, which is statement 9, where THEORY's LP check found it sharp; Lean's rayFlow_deriv_nonneg_of_normalize agrees. The b >= 1 + ||dlambda/dnu_train|| of statement 7(b) is the sampling-error threshold of C-35/C-58 and is unaffected.",
+   "roadmap 'transfer g <= ||g||_inf' false for state-dependent weights": "TRUE. Landscape.transfer_constTrue: moves id and not, both preserving count, weights 1_{true} and 1_{false}, give the policy s -> dirac true with T1(true) = 2. The finding also holds with strictly positive weights: weights 1 - eta give T1(true) = 2 - 2 eta > 1. It concerns the roadmap's parenthetical, not the paper. THEORY 2(b) only uses ||Tg||_inf.",
+   "supporting line along the whole ray": "TRUE as a Lean result (IsRay.loss_ge_supportLine, Eq. (15), EReal, b >= 0). The REPORT calls it 'stronger than THEORY 5(a)/9 as stated', which is inaccurate (finding 3)."
+  },
+  "names": "No top-level name of the module occurs in EGF/**, SpectralGap/Relations.lean, SpectralGap/TorusFourier.lean or Basic.lean, by a grep of every short name. The one shared short name, loss_eq, lives in different namespaces (EGF.IsRay.loss_eq vs EGF.SwapM.loss_eq). The probe importing EGF, the module and both siblings together elaborates. The generic names the REPORT lists have no Mathlib counterpart either.",
+  "scope": "git status: the closer's only artifacts are lean-egf/scaffold/EGFScaffold/LossLandscape.lean and lean-egf/campaign/T-egf-loss-landscape-lean/ (both untracked). No tracked file under lean-egf/ is modified, the scaffold root EGFScaffold.lean is untouched, and egf-reproduction's results/T-egf-loss-landscape-theory/ is clean. The other modified or untracked paths (lean-gx, papers/*/certificate, references/egf-spectral-gap, roadmap/roadmap.toml's bbs rows, the sibling SpectralGap closers) belong to other loops.",
+  "docstring_contract": "Title present. The label is unmarked at char 156 with main.tex:374. The quotes of main.tex:362-366, :395 and :407 are verbatim; the multline of Eq. (15) is joined on one line. The hypothesis checklist uses ✓ and ⚠, and the SCOPE (char 5077) and Provenance (char 5765) sit inside 8000 characters (kb 0015). The SCOPE is true. The checklist is true: the presuppositions F_out, F_in << lambda (5(c)) and kappa a probability appear only in the theorem docstrings, which is acceptable. GFNBounds is not imported (imports: EGF.Loss, EGF.MixingCriteria)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "LossLandscape.lean:96 (outflowReg docstring); REPORT.json labels[0].questions[3]",
+   "what": "Both say R = int f_out^2 dnu is 'not in main.tex'. That is false: main.tex:443 (equ:RL_reg) defines R = E_s sum_t (f_out*)^2(s_t), and main.tex:493 trains the IL EGF 'together with a regularization R as in the RL setting'. The Lean R is THEORY's exact-nu form of that path expectation, just as klwfmLossSqReal is for main.tex:407. The dispatch's point, that R is THEORY's form and not main.tex's, is stated, but the parenthetical misreports the paper.",
+   "fix": "Replace 'not in main.tex' with: 'main.tex:443 (equ:RL_reg) as a path expectation, used in IL at main.tex:493; here the exact nu in place of the path expectation, THEORY.md section 0 (v2 l.529)'."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json theory_statements: statements 3, 5(a), 5(b)",
+   "what": "These statuses say 'proved', but the closer's own notes and SCOPE say parts are missing. Statement 3: the reversed formula -int g (h - K^beta h) dlambda is not stated. Statement 5(a): the escape iff and slope cover forward rays and Eq. (15) only, and the KKT reading is not formalized. Statement 5(b): for the backward kernel only the core lemma (ae_eq_const_of_le_kernelIntegral) exists, not the iff or the descent conclusion. Everything is disclosed, so nothing is hidden, but the statuses overstate.",
+   "fix": "Mark 3, 5(a) and 5(b) 'partial', or write 'proved (forward, Eq. (15))', and list the reversed and KKT parts as not formalized."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json labels[0].findings[3]; theory_statements 5(a) note ('stronger than THEORY's local statement')",
+   "what": "The whole-ray supporting line is presented as stronger than THEORY 5(a)/9 'as stated'. But THEORY 5(a) already says that with drive 0 'the zero flow is the minimum along every ray' (not a local claim). For statement 9, THEORY 4's convexity on [0, inf) already turns 'local along g' into 'global along g'. The Lean result proves, for Eq. (15), what THEORY derives from 4, which Lean has only on [0, eps1]. It is not a strengthening of THEORY. This is a remark about THEORY, not the paper, so nothing would reach the author as an erratum.",
+   "fix": "Reword: 'IsRay.loss_ge_supportLine gives the whole-ray minimality that THEORY derives from 4's convexity, for Eq. (15), without the EReal convexity on [0, inf)'."
+  },
+  {
+   "severity": "minor",
+   "where": "LossLandscape.lean:630 (IsRay.hasDerivWithinAt_loss; likewise :967, :1026, :1072, :1116, :2106, :2159); checklist line 52",
+   "what": "The statement 9 hypothesis 'f_init = 0 or f_init >= c lambda-a.e.' is disclosed, but it is not the smallest one. The first-order formulas bP - A, -A and P - bA need only f_init >= c kappa-a.e. for the cross-entropy, together with nu finite and |D| <= M already assumed. Off Z the penalty satisfies 0 <= (f + eps D)^- <= eps M 1_{0 < f < eps M}, so its integral is at most eps M nu{0 < f < eps M} = o(eps). THEORY's R^2 instance (uniform F_init on a square) satisfies the closer's form, so no statement becomes vacuous. A precision for THEORY itself, not the closer: '9 assumes kappa(Z) = 0' alone does not make A(g) = int Dg/f dkappa finite, so its formula also presupposes some lower bound or integrability of 1/f on supp kappa.",
+   "fix": "Optional: weaken hfc to f_init >= c kappa-a.e. and bound the off-Z penalty by the o(eps) estimate. Otherwise keep it and say in the checklist that it is a convenience, not the minimal hypothesis."
+  },
+  {
+   "severity": "minor",
+   "where": "LossLandscape.lean:2328 (loss_smulOutflow)",
+   "what": "The instance [IsFiniteMeasure νtrain] is unused. A copy without it typechecks (probe /tmp/ll_audit/NoFinNu.lean, deleted). It is harmless, since nu_train is a training distribution, but it is an extra hypothesis under the fewest-hypotheses rule.",
+   "fix": "Drop the instance argument from loss_smulOutflow."
+  }
+ ],
+ "notes": "No major finding. The Lean statements are THEORY.md's, hypothesis by hypothesis, and differ only where the REPORT and the checklist say: nu << lambda (forced by working with lambda-a.e. densities), L0 finite, f_init bounded below off Z (statement 9), u > 0 or v > 0 and sequences (7(a)), LossFinite at the mass-1 point (14), statement 4 on [0, eps1] only, and the reversed parameterization through IsRay and one core lemma. Each added hypothesis has a witness: the file's Bool witnesses and a probe. All three findings of the closer are true. On 5(c): THEORY.md is correct but not sharp. In its own setting f_init >= c > 0, every finite-loss flow at kappa = F_init/F_init(S) has delta f_init = 0 lambda-a.e., so the zero flow is a global minimizer for every b >= 0, and the threshold matters only where f_init vanishes on a lambda-positive set. Build, sorry (0) and axioms (standard, 99/99 named and 159/159 constants) are as claimed; there are no name clashes and nothing was touched outside the two allowed paths. Probes were written under /tmp/ll_audit (Axioms.lean, Witness.lean, NoFinNu.lean) and deleted afterwards."
+}
