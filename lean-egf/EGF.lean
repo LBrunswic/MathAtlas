@@ -31,3 +31,4 @@ import EGF.SpectralGap.Certificates
 import EGF.SpectralGap.CitedBourgainGamburdNorm
 import EGF.SpectralGap.R6Dense
 import EGF.SpectralGap.BurgerTorus
+import EGF.SpectralGap.SphereTests
