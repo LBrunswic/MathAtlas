@@ -175,61 +175,108 @@ finding = "[strong: FALSE, false as written] ETT.tex:1256–1267 with 1301–130
 
 [[entry]]
 label = "defi:causal_Ealpha"
-status = "found"
+status = "dismissed"
 printed = "ETT.tex:1335-1342"
 printed_sha256 = "06f39c1a9953196c6bff2efe62955677feb69fdfece6fb153d85f830c76617d6"
-finding = "[strong: refuting declaration] l.1327-1329 gives the metric -dt^2+dr^2+r^2 dtheta^2 for every alpha without saying that theta runs over R/alphaZ: the angle alpha enters only through the period of theta, which the sentence should state ('theta in R/alpha Z').; For alpha > 0, E_alpha = R x C_alpha with C_alpha the Euclidean cone over the circle of len"
+finding = "Detector hit on a not_ declaration only. The findings are wording notes outside the span (θ ∈ ℝ/αℤ at l.1327–1329; sing(E_{2π}) = ∅ under DEC-25, l.1332) and missing citations (brunswic2021cauchy prop:isom, Cor. 1.5); every sentence of the definition is confirmed."
 refutation = ["Causal.BPrimeEAlpha.not_isAEChart_conjE"]
+reason = "Detector false positive: BPrimeEAlpha.not_isAEChart_conjE is OQ-82 evidence (the reflection θ ↦ −θ of E_κ is not an a.e. isomorphism chart under SO₀(1,2) ⋉ ℝ³, ruled by DEC-152), not a defect of the definition. Each sentence holds at every E≥0-manifold (EModelsBPrime.causal_Ealpha_manifolds): the curve-defined relations form a causality, the causality inducing that of E_α in every chart exists and is unique (unique among absolutely minimal causalities, which under DEC-167 is every causality), I^±(x) is open and empty at BTZ points (causal_Ealpha_e0_Iminus_eq_empty), and for α > 0 the line is locally chronal (causal_Ealpha_lt_singLine, SFAMassiveLine.sing_locallyChronal). The other notes are wording outside the span (the period of θ, l.1327–1329; E_{2π} regular, l.1332, no argument affected) or missing references."
 
 [[entry]]
 label = "defi:causal_E0"
-status = "found"
+status = "checked"
+kind = "false"
 printed = "ETT.tex:1344-1356"
 printed_sha256 = "20089a74bb237102ca02ee28febd01b881b768f08bb4ff43b659a502fdd01747"
-finding = '''
-[strong: FALSE, refuting declaration] DEC-64 (2026-11-02), the l.1351 'verify' answered: the sentence I^+(p) = J^+(p) \ sing_0 is FALSE in E_0 (gx review of the CBG geometry interface, C1; by hand, not formalized: the library has no E_0). For the metric −2dτdr + dr² + r²dθ² a future causal vector has r' ≥ 0 and 2τ'r' ≥ r'² + r²θ'², s
+finding = "The last sentence, I⁺(p) = J⁺(p) ∖ sing₀(E₀), is false at every BTZ point (DEC-64): the radial null ray from p lies in J⁺(p) ∖ sing₀ and not in I⁺(p). The true form removes the null cone, I⁺(p) = Int J⁺(p) ∖ sing₀; 'in particular … strongly tarentin in the future' does not follow from the past facts displayed."
+refutation = ["Causal.E0.not_btzIplusAsPrinted", "Causal.E0.Iplus_ne_Jplus_diff"]
+anchor = ["Causal.E0.causal_E0", "Causal.SFAManifolds.singularFlatAxioms", "Causal.Causality.SingularFlatAxioms.not_pastDistinguishing"]
+basis = ["DEC-25", "DEC-64", "DEC-150", "DEC-151", "DEC-152", "DEC-167"]
+rewritten = '''
+Here $\mass{0}$ carries the extreme BTZ metric $-2\,\d\tau\,\d\r+\d\r^2+\r^2\d\theta^2$ and the causality of Definition~\ref{defi:causal_Ealpha}, and a BTZ point is a point of $\sing_0$. For $\alpha=0$ the singular line is lightlike: locally causal, but not locally chronal. That is, for every $p\in\sing(\mass{0})$ and every open $W\subset\mass{0}$, every segment $\{\r=0,~a\leq\tau-\tau(p)\leq b\}$ of the singular line contained in $W$, parametrised by $\tau$, is a future causal curve of $W$, and none with $a<b$ is a future chronological curve of $W$. More precisely \cite[Section~1.2]{brunswic2021cauchy}, for a singular point $p\in \sing(\mass{0})$,
+$$I^-_\U(p)=\emptyset \ \text{ for every open } \U\subset\mass{0} \qquad\text{and}\qquad J^-(p)=\{\r=0,~\tau\leq \tau(p)\},$$
+that is, the causal past of $p$ is exactly the singular half-line below $p$. Moreover a BTZ point is strongly tarentin in the future but not in the past, and $\mass{0}$ is not past distinguishing: there are $x\neq y$ in $\mass{0}$ with $I^-(x)=I^-(y)$. More generally, let $M$ be a (Hausdorff, second countable) $\mass{\geq0}$-manifold endowed with an absolutely minimal causality such that every point of $M$ lies in the domain of a chart of its $\mass{\geq0}$-structure which is an isomorphism of topological spacetimes onto its image; if $M$ has at least one BTZ point, then $M$ is not past distinguishing.
+
+The chronological future of a BTZ point $p$ of $\mass{0}$ is
+$$I^+(p)=\mathrm{Int}\left(J^+(p)\right)\setminus \sing_0\left(\mass{0}\right),$$
+and $I^+(p)\neq J^+(p)\setminus \sing_0\left(\mass{0}\right)$: not every non-BTZ point of the causal future of $p$ lies in its chronological future. What holds between two BTZ points is the following: if $p,p'\in\sing_0(\mass{0})$, $p\leq p'$ and $p\neq p'$, then $J^+(p')\setminus\sing_0(\mass{0})\subset I^+(p)$. Finally, for every BTZ point $p$ of $\mass{0}$:
+\begin{enumerate}[label=(\alph*)]
+\item there is a sequence $(p_n)$ converging to $p$ with $p_n\leq p$ and $p_n\neq p$ for every $n$; and every $x\leq p$ with $x\neq p$ lies in the interior, relative to $J^-(p)$, of $J^-(p_0)$ for some non-decreasing sequence $(p_n)$ converging to $p$ with $p\in\mathrm{Int}\left(J^+(p_n)\right)$ for every $n$;
+\item there is an open set $\U\ni p$ such that every $q\leq_\U p$ is a BTZ point;
+\item the connected component of $\sing_0(\mass{0})$ containing $p$ is $\gamma(\RR)$ for an inextensible causal curve $\gamma:\RR\to\mass{0}$ with $\gamma(0)=p$, which is a closed embedding if $\mass{0}$ is causal.
+\end{enumerate}
 '''
-refutation = ["Causal.E0.not_chronalCurveOn_axisLine", "Causal.E0.not_pastDistinguishing", "Causal.Causality.SingularFlatAxioms.not_pastDistinguishing", "Causal.E0.not_btzIplusAsPrinted"]
+changes = ["~ reading: E₀ carries the extreme BTZ metric −2dτdr + dr² + r²dθ² (DEC-150; the metric printed at l.1329–1330 makes the line timelike); BTZ point = point of sing₀, 'lightlike' = locally causal and not locally chronal along the line, 'past distinguishing' = I⁻(x) = I⁻(y) ⇒ x = y, 'extreme BTZ white hole' = BTZ point (DEC-151)", "~ conclusion: I⁻(p) = ∅ is stated in every open U (I⁻_U(p) = ∅), as the anchor proves", "~ conclusion: 'In particular' becomes 'Moreover': strong tarentinness in the future does not follow from the past facts displayed (it needs the shape of I⁺(p))", "+ hypothesis: the E≥0-manifold sentence is stated for M Hausdorff and second countable (a topological spacetime, def:category_topological_spacetimes) with an absolutely minimal causality (DEC-167) and an isomorphic chart at each point, which the causality of defi:causal_Ealpha is; Isom(E^{1,2}) = SO₀(1,2) ⋉ ℝ³ (DEC-152), E≥0-manifolds read as DEC-25", "- conclusion: I⁺(p) = reg(J⁺(p)) = J⁺(p) ∖ sing₀(E₀) is false at every BTZ point (DEC-64; Causal.E0.not_btzIplusAsPrinted, Causal.E0.Iplus_ne_Jplus_diff: the radial null ray)", "+ conclusion: its strongest true form I⁺(p) = Int(J⁺(p)) ∖ sing₀(E₀), and the inequality with the printed form", "+ conclusion: DEC-64's corrected form between two BTZ points, J⁺(p′) ∖ sing₀ ⊂ I⁺(p) for p ≤ p′, p ≠ p′, which is what prop:K_monotone and prop:K_densite_sing use", "+ conclusion (a)–(c): the remaining causal facts of a BTZ point the anchor proves at E₀ (the approach from below used by prop:K_calcul (c), J⁻ local to the line, the line as an inextensible causal curve)"]
+check = "CHECK-defi_causal_E0-1.json"
 
 [[entry]]
 label = "cexemple:misner_tarentin"
-status = "found"
+status = "checked"
+kind = "imprecise"
 printed = "ETT.tex:1368-1372"
 printed_sha256 = "abe006a1076a15b42ac6006d8bfd507332f7ef86cff05f09749b5a0ce3476a39"
-finding = "[strong: refuting declaration] ETT.tex:1370-1371: 'a singular point has no past. Hence M is not tarentin' is not a valid inference by itself. Tarentin at x gives p ≤ x ≤ q near x with x ∈ Int J(p,q); with no past p = x, so only J^+(x) ∈ 𝓝 x follows, a contradiction only if the causal future of the Misner singular point is not a neighbourhood of it,"
-refutation = ["Causal.Causality.not_tarentin_of_no_past", "Causal.Causality.not_tarentin_of_Jminus_eq"]
+finding = "'A singular point has no past. Hence M is not tarentin' is not a valid inference: with no past, tarentin at x only forces J⁺(x) to be a neighbourhood of x. The conclusion needs that the causal future of the singular point is not a neighbourhood of it, which the paper does not say."
+anchor = ["Causal.Causality.not_tarentin_of_no_past"]
+rewritten = '''
+Let $M$ be a topological spacetime and let $x\in M$ have no past near it: some neighbourhood $N$ of $x$ contains no point $p\neq x$ with $p\leq x$. If moreover $J^+(x)$ is not a neighbourhood of $x$, then $M$ is not tarentin.
+
+In particular, consider a singular $\mass{}$-manifold $M$ containing a Misner singularity, as constructed in \cite{thesis}, with its causality extended to all of $M$. If a singular point $x$ of $M$ has no past near it and its causal future $J^+(x)$ is not a neighbourhood of $x$, then $M$ is not tarentin.
+'''
+changes = ["+ hypothesis: J⁺(x) is not a neighbourhood of x; without it 'no past' does not exclude tarentin (Causal.no_past_not_enough: a causal, tarentin causality on ℝ whose origin has J⁻(0) = {0}, non-local; a local planar example is argued by hand in the ledger)", "~ hypothesis: 'a singular point has no past' read locally (some neighbourhood of x contains no p ≠ x with p ≤ x); the global reading J⁻(x) = {x} implies it (Causal.Causality.not_tarentin_of_Jminus_eq)", "~ conclusion: the mechanism is stated for any topological spacetime and point x, and the Misner case as its instance; the Misner construction of [thesis] is not formalized, so its facts (the causality extends to M, a singular point has no past) become hypotheses of the instance rather than assertions"]
+check = "CHECK-cexemple_misner_tarentin-1.json"
 
 [[entry]]
 label = "rem:pushup"
-status = "found"
+status = "checked"
+kind = "false"
 printed = "ETT.tex:1374-1380"
 printed_sha256 = "6a3c8e7616044a217529dc01fa89a221332a5004cf0f257480ac57ec73976ed2"
-finding = "[strong: refuting declaration] The wording finding of WP-9 applies verbatim to E_alpha: the concatenation itself is not chronological; its end points are joined by a chronological curve in the same open set (Static.staticLt_of_staticLt_of_staticLe).; l.1375-1376 'the concatenation of a future causal curve with a future chronological one is future ch"
-refutation = ["Causal.ModelRowsE0.pushup_concat_counterexample"]
+finding = "The first sentence is false for the concatenated curve itself: in E₀ an axis segment ending at a BTZ point followed by a chronological curve is causal and not chronological (and a chronological curve followed by a null segment is not chronological). What holds is that its end points are joined by a chronological curve in the same open set, which is what the displayed inclusions and defi:pushup need."
+refutation = ["Causal.ModelRowsE0.pushup_concat_counterexample", "Causal.ModelRowsE0.e0_concat_not_chronal"]
+anchor = ["Causal.ModelRowsE0.pushup", "Causal.ModelRowsE0.e0_concat_not_chronal"]
+basis = ["DEC-6", "DEC-150", "DEC-151"]
+rewritten = '''
+In the model spaces $\mass{\kappa}$, $\kappa\geq0$, the end points of the concatenation of a future causal curve with a future chronological one in an open set $\U$, in either order, are joined by a future chronological curve in $\U$: for every open $\U\subset\mass{\kappa}$ and all $x,y,z$, if $x\ll_\U y\leq_\U z$ or $x\leq_\U y\ll_\U z$, then $x\ll_\U z$. The concatenation itself need not be chronological: in $\mass{0}$, let $p$ be a BTZ point and $\U$ an open set containing the segment $\{\r=0,~\tau(p)-1\leq\tau\leq\tau(p)\}$ of the singular line; then this segment, parametrised by $\tau$, followed by any future chronological curve of $\U$ issued from $p$, is a future causal curve of $\U$ which is not chronological. In terms of sets, for every open $\U\subset\mass{\kappa}$ and every $x\in\U$,
+$$J^+_\U(I^+_\U(x))\subset I^+_\U(x)\quad\text{and}\quad I^+_\U(J^+_\U(x))\subset I^+_\U(x),$$
+and symmetrically in the past. Hence the model spaces, and each of their open subsets, have the push-up property of Definition \ref{defi:pushup}.
+'''
+changes = ["~ conclusion: 'the concatenation … is future chronological' becomes 'its end points are joined by a future chronological curve in the same open set' (x ≪_U y ≤_U z or x ≤_U y ≪_U z ⇒ x ≪_U z); the literal sentence is refuted at E₀ (Causal.ModelRowsE0.pushup_concat_counterexample, e0_concat_not_chronal)", "+ conclusion: the counterexample sentence at E₀, which excludes the refuting instance; curves and concatenation as DEC-6 reads them, E₀ and BTZ points as DEC-150, DEC-151", "~ notation: the inclusions are written in every open U (J⁺_U, I⁺_U), as 'this holds in every open subset' and defi:pushup ask; 'Equivalently' becomes 'In terms of sets'", "+ conclusion: push-up holds for each open subset of a model space seen as a spacetime, as the anchor proves"]
+check = "CHECK-rem_pushup-1.json"
 
 [[entry]]
 label = "cor:massA_causalite"
-status = "found"
+status = "dismissed"
 printed = "ETT.tex:1396-1397"
 printed_sha256 = "8149fad01688c43e86625797b0fb95ffbeb5126326f91a09f1d69cbd4c022d21"
-finding = "[strong: refuting declaration] ETT.tex:1400-1405: the proof checks absolute minimality of the models (cor:model_minimal) and Baire, but prop:GX_sing_espace_temps_topo asks causal arc-connectedness of X and of each X_α ((a), (b)) — the premise of cor:model_minimal, not its conclusion — and the second half of (b) (the causality of X_α extends that of"
+finding = "Detector hit on a not_ declaration only. The findings concern the proof (l.1399–1406): it checks absolute minimality and Baire, not causal arc-connectedness of the models, hreg or (b′), and cites no prop:isom. The statement holds at every E≥0-manifold."
 refutation = ["Causal.BPrimeE0.not_isAEChart_conjE0"]
+reason = "Detector false positive: BPrimeE0.not_isAEChart_conjE0 is OQ-82 evidence (the reflection of E₀ is not an a.e. isomorphism chart under SO₀(1,2) ⋉ ℝ³, ruled by DEC-152), not a refutation of the corollary. The ledger's findings are about the proof (hypotheses (a), (b) second half, (b′) of prop:GX_sing_espace_temps_topo unchecked, Baire unused: a missing citation of brunswic2021cauchy prop:isom). The statement holds as printed at every E≥0-manifold with no hypothesis added (EModelsBPrime.massA_causalite_models, forall_exists_massA_models), « natural » being the unique absolutely minimal causality making every chart an isomorphism, as DEC-167 reads uniqueness."
 
 [[entry]]
 label = "def:singular_spacetime"
-status = "found"
+status = "dismissed"
 printed = "ETT.tex:1500-1507"
 printed_sha256 = "75e249b6652c925ee81ef52253aaccc03fcf9af5a73006ea06edc37d1b3569e5"
-finding = "[strong: refuting declaration] ETT.tex:1331-1333 writes sing(E_alpha) for the singular line and reg(E_alpha) for its complement, an (Isom(E),E)-manifold. Read through DEC-25, sing(E_0) is the singular locus of the singular (G,X)-structure only if the (Isom(E),E)-structure does not extend across the line. That holds: the holonomy of a loop about the"
+finding = "Detector hit on a counterexample declaration only. It refutes a roadmap lemma, not the definition; the findings are a missing argument at l.1331–1333 (true: sing(E₀) is the singular locus) and an unused 'connected'."
 refutation = ["Causal.AESupportCounterexample.counterexample"]
+reason = "Detector false positive: AESupportCounterexample.counterexample refutes a model-free lemma stated as [r] in the evidence of the roadmap target T-ett-e0-gx-structure (a chart of a maximal a.e. atlas generated by chart isomorphisms need not be one), not anything the paper states. The ledger's findings on this row are a missing argument at l.1331–1333, whose claim is confirmed (the holonomy about E₀'s axis is parabolic, so sing(E₀) is the singular locus: E0GX.reg_eq, sing_eq), and the remark that 'connected' is never used (SFAManifolds.singularFlatAxioms holds connected or not); the ledger concludes that the definition may stay as it is."
 
 [[entry]]
 label = "rem:singular_flat_spacetime_therefore"
-status = "found"
+status = "checked"
+kind = "false"
 printed = "ETT.tex:1508-1511"
 printed_sha256 = "a5bae71f99f5d5dcc303672f36108e9e41b50f514590f7b894ad05f7d7139e2f"
-finding = "[strong: refuting declaration] The reason for DEC-18. As printed (no strong causality), the remark overclaims: theo:geroch asks local causal convexity and a pair of admissible measures, and prop:mesure_admissible gives the measures only for strongly causal M; nothing in Section 3 makes a singular flat spacetime strongly causal (l.1216 reads 'locally"
-refutation = ["Causal.Causality.SingularFlatAxioms.not_open_subset_singleton"]
+finding = "Without strong causality the remark overclaims: Geroch's Theorem asks local causal convexity and a pair of admissible measures, which prop:mesure_admissible gives only for strongly causal M, and nothing makes a singular flat spacetime strongly causal (DEC-18). 'Differential manifold' is not formalized."
+refutation_note = "By hand (ledger, the reason for DEC-18), not formalized: for α > 0, E_α modulo a translation along its singular line is a connected singular flat spacetime with non-empty singular locus whose singular line closes into a closed timelike curve; it is totally vicious (J⁻(q) = M for every q), carries no measure admissible in the past, and so fails the hypotheses of theo:geroch."
+anchor = ["Causal.SFAManifolds.geroch_hypotheses"]
+basis = ["DEC-7", "DEC-18", "DEC-25", "DEC-150", "DEC-151", "DEC-152", "DEC-167"]
+reading = "Geroch's 'locally causally convex' (theo:geroch, l.1258) is read as strong causality (Definition def:strongly_causal_spacetime, with DEC-7's neighbourhoods), as the Lean of theo:geroch reads it; no DEC row rules that identification."
+rewritten = '''
+Let $M$ be a strongly causal singular flat spacetime or, more generally, a strongly causal $\mass{\geq0}$-manifold, connected or not, endowed with an absolutely minimal causality such that every point of $M$ lies in the domain of a chart of its $\mass{\geq0}$-structure which is an isomorphism of topological spacetimes onto its image (the causality of Corollary~\ref{cor:massA_causalite} is of this kind). Then $M$ is metrizable and locally compact, tarentin, causally arc-connected and strongly causal, $J^-(p)\neq\{p\}$ and $J^+(p)\neq\{p\}$ for every $p\in M$, and $M$ carries a Borel measure $\mu_+$ admissible in the future and a Borel measure $\mu_-$ admissible in the past. These are the hypotheses of Geroch's Theorem~\ref{theo:geroch}, local causal convexity being read as strong causality.
+'''
+changes = ["+ hypothesis: M strongly causal (DEC-18, strong causality as DEC-7 rules it); without it the remark fails on E_α modulo a translation along its singular line (refutation_note)", "~ hypothesis: 'singular flat spacetime' widened to every E≥0-manifold, connected or not, with an absolutely minimal causality (DEC-167) and an isomorphic chart at each point (E≥0-manifolds read as DEC-25; E₀ as DEC-150, DEC-151; Isom(E^{1,2}) = SO₀(1,2) ⋉ ℝ³, DEC-152); Hausdorff and second countable come with 'topological spacetime' (def:category_topological_spacetimes)", "~ conclusion: 'all the hypotheses of Geroch's Theorem' spelled out one by one; the pair of measures is Borel; local causal convexity is given as strong causality (reading)", "- conclusion: 'a differential manifold' is dropped: the library has no differentiable structure, so it is not part of the anchor"]
+check = "CHECK-rem_singular_flat_spacetime_therefore-1.json"
 
 [[entry]]
 label = "prop:K_calcul"
@@ -242,11 +289,12 @@ finding = '''
 
 [[entry]]
 label = "rem:mesure_unilaterale"
-status = "found"
+status = "dismissed"
 printed = "ETT.tex:1713-1724"
 printed_sha256 = "9584364b75001cc58472f55ca975d5df0f8eeb83cf9ed1bd84b6e5e0ec65d445"
-finding = "[strong: refuting declaration] ETT.tex:1716, « Let M be a causal E≥0-manifold »: the conclusion does not need « causal ». Read property 3 of defi:mesure_dieckmann with p < q meaning p ≤ q and p ≠ q, as the paper uses it at l.1275. Then a causality carrying a measure admissible in the past, or in the future, is causal: for x ≤ y ≤ x with x ≠ y the se"
+finding = "Detector hit on not_ declarations only. They prove the remark's own conclusion; the finding is that its hypothesis « causal » is not needed, and the ledger notes the word may stay."
 refutation = ["Causal.Causality.SingularFlatAxioms.not_admissible_both_of_le", "Causal.SingularRowsGeroch.not_admissible_both_of_le"]
+reason = "Detector false positive: the not_admissible_both_of_le declarations prove the remark's own negative claim (no measure admissible in the past and in the future at once), at every Hausdorff E≥0-manifold with a BTZ point q and a point p ≤ q, p ≠ q (SingularRowsGeroch.not_admissible_both_of_le, mesure_unilaterale). The finding says the Lean is stronger than the remark (« causal » is not needed, a measure admissible in the past already forces causality, isCausal_of_admissiblePast); the remark's computation uses causality for J⁻(q) ∖ J⁻(p) = ]p, q], so the printed statement, with its hypothesis, is true as written."
 
 [[entry]]
 label = "theo:geroch_sing"
