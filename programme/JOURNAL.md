@@ -1673,3 +1673,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
   - OQ-145 with lean-gx, held by /atlas-team (the tamifying localisations);
   - four research targets with no construction: T-abs-minimal-not-arc-connected, T-abs-cauchy-inclusion-convex, T-abs-minimality-subset, T-abs-inextensible-nested-mono; and the umbrella T-lad-consequences.
 - Optional, for the master if wanted, needing no ruling: a comments-only keeper target naming §9 and the separation in the ladder (the closer's REPORT lists the passages); wiring dual_rule_coverage.py into lean-causal's audit target (+75 s).
+
+## 2026-12-22 · idle · waiting on rulings
+- Precondition 3 first failed on the dead loops' leftovers (/restate 11-25, /atlas-team 12-05, /egf-programme 12-11); at the author's request they were finished, audited, graduated and merged (723ba636..754ceffc, pushed), and the tree is clean.
+- No DEC row since 2026-11-28 touches the programme (DEC-236..306 are BBS, Benzécri, EGF). `wave` is empty: 198 done, 39 planned, 3 needs-ruling, 2 blocked, 0 ready. A planning run would only re-confirm the 11-28 finding.
+- Blocked on: OQ-95/96 (the gluing field), OQ-97 (the SingularFlatAxioms hoist), OQ-100 (the Lorentzian package's name), OQ-145 (with lean-gx), and three needs-ruling targets with no OQ row (C⁰ metrics, Lipschitz metrics, the c-ext-connexe scaffold sorry). DEC-213's standing delegation was applied to BBS only; this loop may not write a DEC row.
+- ladder: 432/432 pairs classified; binders unchanged; gates: hub all green after the merge.
+- The loop stops.
