@@ -1691,3 +1691,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - The author ruled OQ-95: the sheaf gluing on every open set (DEC-308). No Lean in this step.
 - T-abs-gluing-design stays planned: its question on the non-gluing objects is OQ-96, still open, and OQ-107/108 bear on it. The refactor (retype, field, ladder reading, binders) waits behind it.
 - next: T-pkg-smooth-lorentz (master); on OQ-96, the gluing design
+
+## 2026-12-22 · ruling DEC-309 · T-abs-gluing-design ready
+- The author ruled OQ-96 (a): the objects that do not glue are restated as statements about precausalities (DEC-309). No Lean in this step.
+- T-abs-gluing-design moved planned → ready. OQ-107 and OQ-108 stay open; they concern ETT rows.
+- In roadmap/roadmap.toml, T-ett-gluing-curation and T-gx-causal-gluing-bump moved blocked → planned (their questions are ruled); both wait on T-abs-gluing-field.
+- next: T-abs-gluing-design and T-pkg-smooth-lorentz (master), then T-abs-gluing-retype
