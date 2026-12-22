@@ -341,3 +341,19 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - ledger: 14/16 rows closed (bucket A), unchanged; the three results recorded in notes, not as anchors.
 - gates: lean-egf ✓ (5255 declarations, 43 modules, 0 sorry), egf roadmap ✓; ledgers 8a44b71c 8e519d91
 - not touched: T-egf-repro-report-ablations stays active (experimenter; egf-reproduction's tree is clean, nothing to merge).
+
+## 2026-12-22 23:30 · wave of 4 · T-egf-quant-estimate, T-egf-alpha-dirichlet, T-egf-alpha-near-constant, T-egf-repro-report-ablations
+- rulings since the last entry: DEC-307 to DEC-313 concern ETT and the Lorentz package, not EGF
+- T-egf-quant-estimate (close): graduated as EGF.Quant.Estimate. Algorithm 1's loss estimate is unbiased for the truncated occupation, Hoeffding sample sizes, the estimated loss controls the sampling error. AUDIT-1 major: the closer claimed the planned batch size (8) refuted, which is true only for a bound centred at the loss; fixed, the planned (8) proved; AUDIT-2 clean. The planned real-valued truncation bias (5) is false when E tau is infinite (refuted, corrected form proved)
+- T-egf-alpha-dirichlet (close): graduated as EGF.Alpha.Dirichlet, AUDIT-1 minor, fixed. The Dirichlet and Mihail identities relative to any invariant measure, the gap comparison c m/M, mixing with a rate. It proves C-30's bounded-density remark for the operator relative to lambda (anchor added; the applied text unchanged)
+- T-egf-alpha-near-constant (close): graduated as EGF.Alpha.NearConstant, AUDIT-1 minor, fixed. rho + delta < 1 gives the invariant density, uniqueness, decay and, for positive weights, universality; positivity is needed (a ZMod 3 counterexample)
+- T-egf-repro-report-ablations (repro): done, LBrunswic/egf-reproduction 79c8208 (pushed, CPU only). 0 of 57 pictures reproduced, but our exact target drawn the same way also matches 0 of 57; of 22 caption readings 5 reproduced, 13 same direction and unresolved, 4 opposite and unresolved. Section 11 reworded to DEC-303
+- for the planner: the two-spirals caption (v2 l.1584) says training becomes less stable « as shown by the 9x64 experiment », but its own 9x64 panel shows no visible break (picture TV 0.167 against a yardstick of 0.170), unlike the star's and four circles'; no corrections entry covers it (C-45 and C-76 are wording)
+- corrections: 0 found, 2 proved, 1 adopted, 77 applied, 0 reviewed; 3 superseded (the three not applied are the superseded ones)
+- ledger: 14/16 rows closed (bucket A), unchanged; the results are recorded in notes, not as anchors
+- v2: c48e1dd, unchanged; repro: 79c8208
+- gates: lean-egf ✓ (5681 declarations, 46 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: make check green
+- commits: 0acbf56d ff85b369 6f29e158 fded464c 892a3109 00d932bb 840e6580 (hub) · none (v2) · 26db9c5 5f66930 341bbc3 79c8208 (repro)
+- asks: OQ-178 (the two strengthenings in v2); the v3 review (git diff camera-ready..HEAD, or the c48e1dd package)
+- not dispatched: T-egf-ablation-loss-buffer, the GPU being held by a vLLM process (23 of 24 GB)
+- next: T-egf-ablation-loss-buffer, T-egf-sg-gabber-galil, T-egf-sg-estimator-sphere, T-egf-quant-linfty
