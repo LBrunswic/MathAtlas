@@ -1010,3 +1010,4 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1005](entries/1005-to-get-a-limit-at-the-diagonal-for-the-i.md) | pattern | To get a limit at the diagonal for the inverse of the label pair, write labelPairVec (bdPt |
 | [1006](entries/1006-to-reuse-leafreturn-s-first-arc-without.md) | pattern | To reuse leafReturn's first arc without its exit hypothesis, apply the side lemma a second |
 | [1007](entries/1007-confine-a-ccc-to-one-of-two-disjoint-ope.md) | pattern | Confine a CCC to one of two disjoint open sets with ccc_mem_or_of_cover |
+| [1008](entries/1008-for-the-past-end-of-a-1-leaf-over-bdpt-u.md) | pattern | For the past end of a 1-leaf over bdPt α, use the constant label bdPt (α + 1) |
