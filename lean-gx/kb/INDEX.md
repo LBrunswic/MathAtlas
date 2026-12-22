@@ -1009,3 +1009,4 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1004](entries/1004-in-a-theorem-whose-statement-does-not-me.md) | pattern | In a theorem whose statement does not mention a section variable such as hζ, a term-mode p |
 | [1005](entries/1005-to-get-a-limit-at-the-diagonal-for-the-i.md) | pattern | To get a limit at the diagonal for the inverse of the label pair, write labelPairVec (bdPt |
 | [1006](entries/1006-to-reuse-leafreturn-s-first-arc-without.md) | pattern | To reuse leafReturn's first arc without its exit hypothesis, apply the side lemma a second |
+| [1007](entries/1007-confine-a-ccc-to-one-of-two-disjoint-ope.md) | pattern | Confine a CCC to one of two disjoint open sets with ccc_mem_or_of_cover |
