@@ -5,10 +5,46 @@
 
 [[entry]]
 label = "bzthm:intro_B"
-status = "found"
+status = "checked"
+kind = "false"
 printed = "benzecri1960_ch1.tex:86-105"
 printed_sha256 = "6d2aa431ac52abee05ec61540c6a6c3e914aae21818826e03b1a6f4b8c9e65f8"
-finding = "[strong: false as written] Sentence 3 of résumé B (benzecri1960_ch1.tex l.96–98) is false as printed in dimension 0: « Le revêtement universel d'une variété localement affine compacte, considérée comme ouvert étalé au-dessus de l'espace affin, a une projection non bornée ». A compact locally affine"
+finding = "Sentence 3 is false in dimension 0: a compact locally affine 0-manifold is finite, its universal cover is a point, and every part of ℝ⁰ is bounded, so no projection is unbounded. Sentences 1–2 hold in every dimension, sentence 3 for n ≥ 1 (DEC-177)."
+refutation = ["Benzecri.resultBTroisiemePrinted_iff", "Benzecri.resultB_isBounded_dim_zero"]
+anchor = ["Benzecri.theoremB"]
+basis = ["DEC-177"]
+reading = "« compacte » is taken to include « séparée » (Bourbaki's convention of the period); the rewrite states the Hausdorff hypothesis explicitly, as the Lean assumes it."
+rewritten = '''
+Dans ce résumé, $V$ désigne une variété compacte et séparée, $W$ son revêtement universel; les
+poches sont prises au sens des définitions 1 et 1$'$ du chapitre 2, la cote pouvant être constante.
+
+Si $V$ est localement affine (resp. projective) de dimension $n$ et si $W$ possède une poche
+$(P, \varphi, z)$ [resp. $(P, \mathring{H}, \varphi, z)$], il existe une carte compatible
+$\tilde{\varphi}$ de $W$ tout entier sur un ouvert de l'espace affin $\R^n$ (resp. de la sphère
+projective $S(n)$), induisant $\varphi$ sur $P$ : $W$ s'identifie ainsi à un ouvert. Si cette poche
+est une coque, $\tilde{\varphi}(W)$ est un convexe de $\R^n$ (resp. une partie convexe stricte de
+$S(n)$); dans le cas affin, si c'est une coque stricte, $\tilde{\varphi}(W)$ ne contient aucune
+droite de $\R^n$ (\textit{cf.} chap. 2, \S\,3, théorème).
+
+Si $V$ est localement projective de dimension $n$ et si $W$ possède une coque stricte
+$(P, \mathring{H}, \varphi, z)$, il existe un corps convexe $K$ de $S(n)$ et une carte compatible de
+$W$ tout entier sur l'intérieur de $K$, induisant $\varphi$ sur $P$. Si $W$, considéré comme ouvert
+étalé, a une projection $p$ sur la sphère projective $S(n)$ (compatible avec la structure
+projective) telle que la fermeture de $p(W)$ soit incluse dans un hémisphère ouvert, il existe un
+corps convexe $K$ de $S(n)$ tel que $p$ soit une carte compatible de $W$ sur l'intérieur de $K$
+(\textit{cf.} chap. 2, \S\,3, théorème et prop. 2).
+
+Si $V$ est localement affine de dimension $n\geq 1$, $W$ possède une projection sur l'espace affin
+$\R^n$ compatible avec la structure affine ($W$ est un ouvert étalé au-dessus de l'espace affin),
+et toute telle projection est non bornée (\textit{cf.} chap. 2, \S\,3 : la proposition 1 énonce un
+résultat plus fort).
+
+Poche, coque, coque stricte, sont définis au chapitre 2, paragraphe 1, définitions 1, 2, 3.
+Corps convexe est défini au \bzcf{chapitre 1, paragraphe 1, définition
+11}{\ref{bzdef:c1s1d11_corps_convexe}}.
+'''
+changes = ["+ hypothesis: sentence 3 for n ≥ 1 (DEC-177); for n = 0 the universal cover is a point and every projection to ℝ⁰ is bounded (the refutation)", "+ hypothesis: V séparée stated explicitly (reading); V need not be connected or second countable, the universal cover being taken at a base point", "~ conclusion: « s'identifie à un ouvert (resp. un convexe) » made explicit: a compatible chart of all of W onto an open set, inducing φ on P, whose image is convex for a shell", "+ conclusion: for a projective shell the image is moreover a strict convex part of S(n) (chap. 1, déf. 9); for an affine strict shell it contains no line (both proved by the anchor)", "~ conclusion: sentence 2 made explicit: the identifying chart induces φ on P for a strict shell, and is p itself for a projection whose image has closure in an open hemisphere", "~ conclusion: sentence 3 made explicit: W has a projection to ℝⁿ, and every one is unbounded", "~ notation: pockets taken in the printed Déf. 1/1′, the cote possibly constant; the anchor covers them, so a fortiori the pockets of the corrected definitions (DEC-178)", "- the closing gloss « Sans répéter ces définitions, disons qu'un ouvert étalé … » is dropped: it is explanatory, not formalised"]
+check = "CHECK-bzthm_intro_B-1.json"
 
 [[entry]]
 label = "bzdef:c1s1d8_partie_convexe"
@@ -238,30 +274,79 @@ reason = "The refuting declaration concerns a radius r = 0, which is not a radiu
 
 [[entry]]
 label = "bzprop:c2s2p6_ligne_brisee_poche"
-status = "found"
+status = "checked"
+kind = "false"
 printed = "benzecri1960_ch2.tex:437-443"
 printed_sha256 = "5fc14c26dfe4c5deb2db5818eda4ef1c89d8ebf428af105b0d262edb1b21108f"
-finding = "[strong: false as written] Prop. 6 (l.437–443) is false as printed, and so is property 7° (l.253–256), which is its case p = 1. Déf. 1′ (l.119–145) admits a pocket whose cote is identically 0: condition a (inf 0, bounded by 1) holds, and the strict library already r"
+finding = "False under the printed Déf. 1′, which admits a cote z ≡ 0: for the pocket (ℝⁿ, H₀, j, 0), n ≥ 1, the conclusion z(φ(B)) < K^p z(φ(A)) reads 0 < 0. It holds for a non-constant cote, which DEC-178 adds to Déf. 1′."
+refutation = ["Benzecri.ligneBriseePochePrinted_iff", "Benzecri.exists_isPocheProj_cote_zero"]
+anchor = ["Benzecri.IsPocheProjNC.ligne_brisee_poche"]
+basis = ["DEC-178"]
+rewritten = '''
+Soit $V$ une variété localement projective, possédant une poche $(P, \mathring{H}, \varphi, z)$
+dont la cote $z$ est non constante. Soient $A$ et $B$ deux points de $V$, $L$ une ligne brisée
+joignant $A$ à $B$, et formée de $p$ segments tous majorés dans $V$ par $k=\log K$. Supposons que
+$A\in P$; $z(\varphi(A))<1/K^p$ : alors $B$ est aussi dans $P$, ainsi que $L$, et l'on a
+\[ z(\varphi(B))<K^p\,z(\varphi(A)). \]
+'''
+changes = ["+ hypothesis: the cote z is non-constant, as the corrected Déf. 1′ requires (DEC-178); for the pocket (ℝⁿ, H₀, j, 0) of cote 0 the conclusion reads 0 < 0 (the refutation)", "~ note: V need not be Hausdorff, connected or second countable, and K is any real number (the printed context has K > 1)"]
+check = "CHECK-bzprop_c2s2p6_ligne_brisee_poche-1.json"
 
 [[entry]]
 label = "bzprop:c2s2p7_compact_dans_poche"
-status = "found"
+status = "dismissed"
 printed = "benzecri1960_ch2.tex:451-457"
 printed_sha256 = "b0cbf7bced23826658f378bfe62c9ddf9f13fcab1b87c589ce698a4d747c844b"
-finding = "[strong: false as written] Prop. 7 uses only « B ∈ P » from Prop. 6 (l.479). So the Prop. 6 finding (false as printed for a pocket of cote z ≡ 0, T-bz-c2-lignes) does not reach Prop. 7. The corrected IsPocheProj.ligne_brisee_poche gives B ∈ P for every pocket."
+finding = "The detector matched « false as printed » in a note about Prop. 6, not Prop. 7. Prop. 7 uses only « B ∈ P » from Prop. 6, which holds for every pocket; the other notes concern steps of the proof."
+reason = "The « false as printed » finding is about Prop. 6 (the cote z ≡ 0), which Prop. 7 does not inherit: it uses only B ∈ P, true for every pocket. Prop. 7 holds as printed in every dimension (compactDansPochePrinted, for every pocket of the printed Déf. 1′); the remaining notes concern proof steps (l.466–468, l.477–479)."
 
 [[entry]]
 label = "bzthm:c2s3t1_poche_balayable"
-status = "found"
+status = "checked"
+kind = "underspecified"
 printed = "benzecri1960_ch2.tex:517-533"
 printed_sha256 = "81857d59b1c0c77a40d2c00d6d74b2160d340860444be018754519cd9f125468"
-finding = "[strong: refuting declaration] 1°c, the full form (statement l.523–524; proof l.585–590), not proved for a non-constant cote and not refuted. The proof says at l.588 « on peut construire dans D ∩ φ̃(V) une ligne brisée allant de φ̃(M) à φ̃(N) ». That presumes D ∩ φ̃(V) connected, which the paper does not prove. The forward reference after the exampl"
-refutation = ["Benzecri.not_cote_eq_zero_of_ne_univ_proj"]
+finding = "1°'s « P n'est autre que l'image réciproque par φ̃ de l'ensemble des points de H̊ où z<1 » is not proved: the proof (l.588) presumes D ∩ φ̃(V) connected. It holds iff D ∩ φ̃(V) is connected; the component form of l.184–186 holds always and is the statement of record (DEC-181)."
+anchor = ["Benzecri.theoreme_poche_balayable"]
+basis = ["DEC-181", "DEC-120"]
+rewritten = '''
+Soit $V$ une variété localement projective connexe balayable. Soit $(P, \mathring{H}, \varphi, z)$
+une poche de $V$ (la cote $z$ pouvant ici être constante). Notons $D$ l'ensemble des points de
+$\mathring{H}$ où $z<1$.
+
+1\textsuperscript{o} Il existe une carte compatible $\tilde{\varphi}$ de $V$ tout entier sur un
+ouvert de $S(n)$, induisant $\varphi$ sur $P$. Pour tout point $M$ de $P$, $P$ n'est autre que la
+composante connexe de $M$ dans l'image réciproque $\tilde{\varphi}^{-1}(D)$. De plus,
+$P=\tilde{\varphi}^{-1}(D\cap\tilde{\varphi}(V))$ si et seulement si $D\cap\tilde{\varphi}(V)$ est
+connexe.
+
+2\textsuperscript{o} Si $P$ est simplement connexe, il en est de même de $V$.
+
+3\textsuperscript{o} Si $(P, \mathring{H}, \varphi, z)$ est une coque, $\tilde{\varphi}(V)$ est une
+partie convexe de $S(n)$.
+
+4\textsuperscript{o} Si $(P, \mathring{H}, \varphi, z)$ est une coque stricte,
+$\tilde{\varphi}(V)$ est l'intérieur d'un corps convexe de $S(n)$.
+'''
+changes = ["~ reading: 1°'s second sentence in the component form of l.184–186, the statement of record (DEC-181): P is the connected component in φ̃⁻¹(D) of each of its points; the full form P = φ̃⁻¹(D ∩ φ̃(V)) is unproved for a non-shell pocket in dimension n ≥ 2 (OQ-79)", "+ conclusion: the full form holds if and only if D ∩ φ̃(V) is connected (the connectedness the printed proof presumes at l.588); this set contains φ(P), so it is nonempty", "~ notation: D, the set of points of H̊ where z < 1, named in the statement (the proof's l.585–586)", "~ conclusion: 3°'s « un convexe » written « une partie convexe de S(n) » (chap. 1, déf. 8, union reading DEC-120); the parenthesis « i. e. si … est une coque » folded into the hypothesis", "~ note: the anchor needs V only connected (not Hausdorff nor second countable), and covers pockets of constant cote as well as those of the corrected Déf. 1′ (DEC-178); its marked form for the paper's manifolds is the component-form theorem of record (theoremeComposantePrinted)"]
+check = "CHECK-bzthm_c2s3t1_poche_balayable-1.json"
 
 [[entry]]
 label = "bzprop:c2s3p1_projection_non_bornee"
-status = "found"
+status = "checked"
+kind = "false"
 printed = "benzecri1960_ch2.tex:648-654"
 printed_sha256 = "f4e6695535d1d66814511a28ad37bb346d8f48119e1b1e1807439cf26f1426bb"
-finding = "[strong: false as written, refuting declaration] Prop. 1 (l.648–654) is false as printed in dimension 0. Take V = ℝ⁰ (a point), p = id, E = K = ℝ⁰: every hypothesis holds, and no N has p(N) ∉ ℝ⁰. The theorem projectionNonBorneePrinted_iff shows that the printed form ProjectionNonBorneePr"
-refutation = ["Benzecri.not_isBounded_range_of_isBalayable"]
+finding = "False in dimension 0: V = ℝ⁰ (a point), p = id, E = K = ℝ⁰ satisfy every hypothesis, and no N has p(N) ∉ ℝ⁰. It holds for every n ≥ 1 (DEC-177)."
+refutation = ["Benzecri.projectionNonBorneePrinted_iff"]
+anchor = ["Benzecri.projection_non_bornee"]
+basis = ["DEC-177", "DEC-128"]
+rewritten = '''
+Soit $V$ une variété localement affine balayable de dimension $n\geq 1$, munie d'une projection
+$p$ sur $\R^n$ compatible avec la structure affine ($V$ est un ouvert étalé au-dessus de $\R^n$).
+Soit $E$ un domaine générateur compact de $V$; soit $K$ un compact de $\R^n$. Il existe un segment
+$(M, N)$ de $V$, tel que
+\[ M\in E, \qquad p(N)\notin K. \]
+'''
+changes = ["+ hypothesis: n ≥ 1 (DEC-177); for n = 0, V = ℝ⁰ satisfies every hypothesis and the conclusion fails (the refutation)", "~ note: V nonempty is the standing reading of « variété » (DEC-128), which the anchor assumes; V need not be Hausdorff, connected or second countable; E is a generating domain for the whole group of affine automorphisms, which already makes V balayable"]
+check = "CHECK-bzprop_c2s3p1_projection_non_bornee-1.json"
