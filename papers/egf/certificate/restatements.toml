@@ -169,16 +169,37 @@ check = "CHECK-theo_backward_policy-1.json"
 
 [[entry]]
 label = "theo:universality_true"
-status = "found"
+status = "checked"
+kind = "underspecified"
 printed = "main.tex:775-776"
 printed_sha256 = "499a0432e4034220f79e98bbbf277ab570d53e064413c195ce2c08d890e01835"
-finding = "[strong: refuting declaration] main.tex:775: summable L2-mixing is not needed. For a Markov kernel with a finite invariant measure lambda-hat equivalent to lambda, the conclusion holds if and only if the kernel is ergodic for lambda-hat (EGF.universality_of_ergodic: Cesaro-weighted Neumann series and von Neumann's mean ergodic theorem; EGF.universal"
-refutation = ["EGF.not_universal_of_not_ergodic", "EGF.not_theorem34GroupReading", "EGF.not_theoremB1GroupReading", "EGF.not_isSummablyL2Mixing_torus_translation"]
+finding = "'Ergodic on (S, lambda)' is defined nowhere for a Markov kernel, lambda's finiteness is left to l.161, and the printed theorem is true only under DEC-145's reading of def:summably_mixing for lambda-hat != lambda. Summable mixing is not needed: for a finite invariant lambda-hat ~ lambda the conclusion holds iff the kernel is ergodic for lambda-hat, the form DEC-144 restates."
+anchor = ["EGF.universal_iff_ergodic"]
+basis = ["DEC-144", "DEC-145", "DEC-141"]
+correction = "C-29"
+rewritten = '''
+Let $(\Statespace,\lambda)$ be a measured space with $\lambda$ finite and let $\ForwardPolicyStar$ be a Markov kernel acting on $\Statespace$ which admits a finite invariant measure $\widehat\lambda$ ($\widehat\lambda\ForwardPolicyStar=\widehat\lambda$) equivalent to $\lambda$ ($\widehat\lambda\ll\lambda$ and $\lambda\ll\widehat\lambda$). Then the following are equivalent:
+\begin{enumerate}
+    \item[(i)] for any probability distributions $\Finit,\Fterm \ll \lambda$ and any $\varepsilon>0$, there exists a bounded $\foutstar\in L^2(\lambda)$ with $\foutstar\geq0$ such that the generative flow $(\ForwardPolicyStar,\foutstar)$ (with star outflow $\foutstar\lambda$) from $\Finit$ to $\Fterm$ is such that $\delta\Finit(\Statespace)+\delta\Fterm(\Statespace)<\varepsilon$;
+    \item[(ii)] $\ForwardPolicyStar$ is ergodic for $\widehat\lambda$: every measurable $A\subset\Statespace$ with $\ForwardPolicyStar(x\rightarrow A)=\mathbf 1_A(x)$ for $\widehat\lambda$-almost every $x$ satisfies $\widehat\lambda(A)=0$ or $\widehat\lambda(\Statespace\setminus A)=0$.
+\end{enumerate}
+'''
+changes = ["~ hypothesis: 'ergodic on (S, lambda) with summable L2-mixing coefficients' replaced by 'admits a finite invariant measure lambda-hat equivalent to lambda' (DEC-144, ruling OQ-85; C-29), with ergodicity for lambda-hat moved into the equivalence; summable L2-mixing (def:summably_mixing, DEC-145's reading) is not needed, and the printed mixing form stays certified separately (EGF.main_universality)", "+ conclusion: the converse, ergodicity for lambda-hat is necessary (DEC-144; EGF.not_universal_of_not_ergodic gives a sharper form, a pair with bounded densities and delta F_init(S) + delta F_term(S) >= 2 for every outflow, not stated here); the theorem is now an iff", "~ notation: ergodicity of a Markov kernel defined in Walters' sense by invariant sets (C-50, DEC-141), not the ergodicity of def:egf; it depends on lambda-hat only through its null sets, so 'for lambda-hat' and 'for lambda' agree", "+ hypothesis: lambda finite, the standing background measure (l.161), made explicit; lambda-hat finite (C-29's added hypothesis; under summable mixing lambda-hat is finite unless lambda is trivial, EGF.trivial_of_lamHat_univ_eq_top)", "- hypothesis: the Polish structure and the L2(lambda) densities of F_init and F_term are dropped (Lean >= paper; C-23, superseded by C-29)", "~ conclusion: f_out is in addition non-negative and bounded (stronger)"]
+check = "CHECK-theo_universality_true-1.json"
 
 [[entry]]
 label = "theo:spectral_gap_sphere"
-status = "found"
+status = "checked"
+kind = "false"
 printed = "main.tex:830-834"
 printed_sha256 = "43b45940d371dbcb8f0f89f2464ccfaa23d6c8f180062aa12b07ca51affe06d0"
-finding = "[strong: false as written, refuting declaration] main.tex:830-833 is false as printed for SO(2) (C-32): the rotation of cosine 3/5 and its inverse have rational entries, generate a dense subgroup of SO(2) (arccos(3/5)/(2π) is irrational by Niven's theorem) and form a set stable under"
-refutation = ["EGF.not_spectralGapSphereReformulation_two", "EGF.not_hasBGSpectralGap_sphere_two"]
+finding = "The SO(d) 'reformulation' is not Theorem 1 of Bourgain-Gamburd, which is about SU(d) acting on itself, and it is false for SO(2): the rotation of cosine 3/5 and its inverse have rational entries, generate a dense subgroup and are stable under inverse, while the uniform kernel on S^1 has no spectral gap."
+refutation = ["EGF.not_spectralGapSphereReformulation_two", "EGF.so2Witness"]
+anchor = ["EGF.BourgainGamburdTheorem1"]
+basis = ["DEC-141", "DEC-187"]
+correction = "C-32"
+rewritten = '''
+Let $d\geq 2$ and let $g_1,\dots,g_k\in\mathrm{SU}(d)$ have algebraic entries (complex numbers $x\in\mathbb C$ with $P(x)=0$ for some non-zero $P\in\mathbb Z[X]$) and generate a dense subgroup of $\mathrm{SU}(d)$. Let $m$ be the Haar probability measure of $\mathrm{SU}(d)$ and let $z$ be the operator $zf(x)=\sum_{j=1}^k\left(f(g_j x)+f(g_j^{-1}x)\right)$ on $L^2(\mathrm{SU}(d),m)$. Then there is $c<2k$ such that $\mathrm{Re}\int z f\,\overline{f}\,dm\leq c\int |f|^2\,dm$ for every complex-valued $f\in L^2(\mathrm{SU}(d),m)$ with $\int f\,dm=0$.
+'''
+changes = ["~ statement: the SO(d) 'reformulation' is replaced by Theorem 1 of bourgain2012spectral as its authors state it, for SU(d), d >= 2, acting on itself (DEC-141, DEC-187: a cited result, quoted faithfully; C-32); the theorem's title becomes 'Theorem 1 of \\citet{bourgain2012spectral}'", "- conclusion: the spectral gap of the EGF kernel on the sphere; the SO(d) analogue is false for d = 2 (EGF.not_spectralGapSphereReformulation_two at the rotation of cosine 3/5 and its inverse, EGF.so2Witness), which the SU(d) statement does not cover; C-32 adds this failure as a remark after the theorem", "~ hypothesis: stability under inverse and the uniform weights alpha^i = 1/p disappear, the Hecke operator z summing over g_j and g_j^{-1}; the gap is one-sided, an upper bound c < 2k on Re<zf, f> on mean-zero f", "~ notation: algebraic entries are complex algebraic numbers, not the real ones of l.828, under which no matrix of SU(d) with real entries generates a dense subgroup (C-32, CHECK-1 of T-egf-correct-families); density is topological, equivalent to Bourgain-Gamburd's Zariski density (their footnote 1)", "~ scope: the theorem is cited, not proved in Lean; the Lean states it faithfully as a named hypothesis whose premises are satisfiable (EGF.bourgainGamburd_hypotheses_witness) and whose conclusion is not trivial (EGF.bourgainGamburd_fails_trivial); Theorem 3.6 no longer uses it (C-29, C-49)"]
+check = "CHECK-theo_spectral_gap_sphere-1.json"
