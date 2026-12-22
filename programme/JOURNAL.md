@@ -1680,3 +1680,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - Blocked on: OQ-95/96 (the gluing field), OQ-97 (the SingularFlatAxioms hoist), OQ-100 (the Lorentzian package's name), OQ-145 (with lean-gx), and three needs-ruling targets with no OQ row (C⁰ metrics, Lipschitz metrics, the c-ext-connexe scaffold sorry). DEC-213's standing delegation was applied to BBS only; this loop may not write a DEC row.
 - ladder: 432/432 pairs classified; binders unchanged; gates: hub all green after the merge.
 - The loop stops.
+
+## 2026-12-22 · ruling DEC-307 · T-pkg-smooth-lorentz ready
+- The author ruled OQ-100: the Lorentzian package is named `Lorentz` (DEC-307; directory `lean-lorentz`). T-pkg-smooth-lorentz moved blocked → ready. No Lean in this step.
+- Still open: OQ-95, OQ-96, OQ-97, OQ-145, and the three needs-ruling targets with no OQ row (C⁰ metrics, Lipschitz metrics, the c-ext-connexe scaffold sorry); the author asked for the details of each.
+- gates: registers ✓, roadmap ✓, tests ✓ (172), blueprint rebuilt, hub: all gates green, no new red
+- next: T-pkg-smooth-lorentz (master), then T-lor-metric-causality and T-lor-exp-convex
