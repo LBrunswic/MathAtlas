@@ -1,0 +1,120 @@
+{
+ "package": "T-egf-quant-estimate",
+ "target": "T-egf-quant-estimate",
+ "round": 1,
+ "auditor_round": 1,
+ "file": "scaffold/EGFScaffold/Quant/Estimate.lean",
+ "verdict": "major",
+ "summary": "All nine statements were read against the roadmap and the constants agree. Algorithm 1's indices, weights, t_max range and C-38 backward factor are right. The refutation of (5) is genuine; that of (8) is not a refutation of the planned form.",
+ "labels": [
+  {
+   "label": "cor:pinsker_negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial, correctly: marked in EGF/SamplingCorollaries.lean:13. No statement here claims the corollary."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "warningAsError": "clean",
+  "sorry": 0,
+  "axioms": "standard",
+  "declarations_checked": 90
+ },
+ "scope": "git status shows only the dispatched file, the campaign directory and EGFScaffold/Alpha (other closers).",
+ "checks": {
+  "constants": "(1) 2exp(-2t^2/sum(b-a)^2); (2); (6) 2exp(-2(B1+B2)eta^2/(b tmax K)^2), 4B at B1=B2=B; (7) log(a'/a); (8) 4 eta^2 and 2 eta^2 with log(4/delta), union of two events of mass delta/2: all correct.",
+  "definitions": "(omega n).1 is s_{n+1}; range n gives the states before it; range tmax gives t = 1..tmax; flagPath's n <= stopIndex is t <= tau. Backward: reversed flow from kappa toward F_init + delta F_init, factor f_in/(f_init + delta f_init + f_in), equal to (1 + f-hat_init/f_in)^-1 where f_in > 0; extra hypotheses (backward policy, f-hat_term > 0 kappa-a.e.) are in its docstring.",
+  "refutation_5": "TruncationBiasPlanned is the planned form read in real integrals. The counterexample satisfies 0 <= g <= K; it uses the Bochner convention, disclosed. E(tau) < infinity cannot be dropped, and the [0, infinity] form has no hypothesis.",
+  "no_bias_term_9": "Correct: loss_controls_sampling takes any nu_train with lambda <= N nu_train, and bounds the untruncated sampler; b m >= b >= 1 + N because m >= 1.",
+  "satisfiable_9": "Yes, by the kernel-checked application at the Bool instance."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:1563-1583 (KappaBatchSizePlanned, not_kappaBatchSizePlanned); also :49, :59, :1507; lean-egf/campaign/T-egf-quant-estimate/REPORT.json plan_deviations (8) and hypotheses entry 5",
+   "what": "False finding about the plan. Statement (8) of the roadmap is centred at E L-hat: '|L-hat - E L-hat| <= 2 eta with probability >= 1 - delta'. KappaBatchSizePlanned is a different statement: the kappa batch alone, centred at E_kappa log f, with failure delta/2. For m = 0 the empty mean 0 is its own expectation, so the planned (8) is not refuted. The auditor proved it in a deleted probe from this file's own lemmas, for every m including 0, under the planned hypotheses, for any coupling P (axioms standard). Planned (7) is also true at m = 0: its right side is 2 there. So 'two planned forms need a hypothesis', 'planned form kept beside its refutation' and '(needed: not_kappaBatchSizePlanned)' are untrue for (8). What is true: m > 0 is needed once E L-hat is replaced by the loss b m E_nu g - E_kappa log f, as klwfmEstimate_confidence does and as (9) requires. The theorems are correct; the claim is not.",
+   "fix": "Rename the Prop and its refutation (e.g. KappaBatchSizeAtLoss, not_kappaBatchSizeAtLoss) and say that m > 0 is needed for the centre E_kappa log f (the loss), not for the planned centre E L-hat. Correct lines 49, 59, 1507, 1563, 1570-1571 ('one planned form', (5)) and the REPORT. Optionally add the planned form centred at E L-hat for all m."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:1462-1485",
+   "what": "The instance is genuine but its statement does not show it. The proof applies algorithm1_controls_sampling, so every hypothesis is discharged, with delta f_init(false) = 1/2. But the statement says only that some probability P satisfies the bound: it does not state P's marginals, lambda <= N nu_train, or the range of f-hat_term. The conclusion is also trivial there: L-hat >= -log(3/2), so N(L-hat + 2 eta - H) >= 4(2 - 0.41) > 1, the min is 1 and TV <= 1 always. And t_max = 1 makes every weight p_1 = 1, so the weights and transitions are never exercised. REPORT says the bound is not shown tight; the docstring says nothing.",
+   "fix": "State the hypotheses as conjuncts, as Null.loss_controls_sampling_inhabited (EGF/Loss.lean:499) does: the two marginals, count <= 4 nu_train, the K bound, the f-hat_term range, the two sample sizes. Say in the docstring that the bound is trivial at these values and t_max = 1; an instance at t_max = 2 would be better."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:60, :1150-1154, :1342-1346",
+   "what": "lambda <= N nu_train with nu_train a probability forces lambda finite with lambda(S) <= N, while the variables announce [SigmaFinite lam]. The assumption is honest (it is C-35's) and satisfiable, but this consequence is not disclosed, nor that N, hence b and the sample size, depends on t_max and on the flow.",
+   "fix": "Add to the checklist row and SCOPE: 'forces lambda(S) <= N; N depends on t_max and on the flow'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:56, :58",
+   "what": "The checklist understates two added hypotheses. delta f_init <= K (nu_train-a.e.) is marked with a check, though the paper assumes no bound. 0 < a <= f-hat_term <= a' is attributed to (7) only, though (8) and (9) use it.",
+   "fix": "Mark the K bound as added, for (3), (5), (6), (8), (9); write (7)-(9) in the a, a' row."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:18, :21, :55, :234, :640, :661, :1342",
+   "what": "Wrong main.tex lines. The buffer step is l.392 (391 is \\REPEAT); the loss display is l.393-396, its formula l.395 (392 is the buffer step, 393 is 'Minimization step of'). The quoted sentences are verbatim, and the v2 lines at c48e1dd (452-486, 463, 468-471) and main.tex:399, 400, 362-366, 374-378 are right.",
+   "fix": "391 -> 392; 392-395 -> 393-396; 393 -> 395 in weakFMEstimate's docstring."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:391, 398, 417, 430, 498 and :1241-1249",
+   "what": "Length: no lemma of EGF/ (Quant/Stopping, Quant/Universality, Sampling, Loss) or Mathlib was found re-proved under another name. Two repetitions: the measurability of the product of cont is proved inline in several proofs, and finit_add_inferenceDefect_add_inflow is the inline hV of reverse_isFlowMatching_iff (EGF/Loss.lean:1174-1180).",
+   "fix": "One lemma measurable_prod_cont; cite the Loss.lean lines at finit_add_inferenceDefect_add_inflow. Not blocking."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Loss.lean:71-73 (master session, outside the closer's scope)",
+   "what": "After graduation, Loss.lean's SCOPE ('Not proved: ... Algorithm 1's Monte-Carlo estimator as an estimator of E_nu_train delta f_init') becomes stale: integral_weakFMEstimate proves it.",
+   "fix": "Point that line to EGF.Quant.Estimate at graduation."
+  }
+ ],
+ "issues": [
+  {
+   "severity": "major",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:1563-1583 (KappaBatchSizePlanned, not_kappaBatchSizePlanned); also :49, :59, :1507; lean-egf/campaign/T-egf-quant-estimate/REPORT.json plan_deviations (8) and hypotheses entry 5",
+   "problem": "False finding about the plan. Statement (8) of the roadmap is centred at E L-hat: '|L-hat - E L-hat| <= 2 eta with probability >= 1 - delta'. KappaBatchSizePlanned is a different statement: the kappa batch alone, centred at E_kappa log f, with failure delta/2. For m = 0 the empty mean 0 is its own expectation, so the planned (8) is not refuted. The auditor proved it in a deleted probe from this file's own lemmas, for every m including 0, under the planned hypotheses, for any coupling P (axioms standard). Planned (7) is also true at m = 0: its right side is 2 there. So 'two planned forms need a hypothesis', 'planned form kept beside its refutation' and '(needed: not_kappaBatchSizePlanned)' are untrue for (8). What is true: m > 0 is needed once E L-hat is replaced by the loss b m E_nu g - E_kappa log f, as klwfmEstimate_confidence does and as (9) requires. The theorems are correct; the claim is not.",
+   "fix": "Rename the Prop and its refutation (e.g. KappaBatchSizeAtLoss, not_kappaBatchSizeAtLoss) and say that m > 0 is needed for the centre E_kappa log f (the loss), not for the planned centre E L-hat. Correct lines 49, 59, 1507, 1563, 1570-1571 ('one planned form', (5)) and the REPORT. Optionally add the planned form centred at E L-hat for all m."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:1462-1485",
+   "problem": "The instance is genuine but its statement does not show it. The proof applies algorithm1_controls_sampling, so every hypothesis is discharged, with delta f_init(false) = 1/2. But the statement says only that some probability P satisfies the bound: it does not state P's marginals, lambda <= N nu_train, or the range of f-hat_term. The conclusion is also trivial there: L-hat >= -log(3/2), so N(L-hat + 2 eta - H) >= 4(2 - 0.41) > 1, the min is 1 and TV <= 1 always. And t_max = 1 makes every weight p_1 = 1, so the weights and transitions are never exercised. REPORT says the bound is not shown tight; the docstring says nothing.",
+   "fix": "State the hypotheses as conjuncts, as Null.loss_controls_sampling_inhabited (EGF/Loss.lean:499) does: the two marginals, count <= 4 nu_train, the K bound, the f-hat_term range, the two sample sizes. Say in the docstring that the bound is trivial at these values and t_max = 1; an instance at t_max = 2 would be better."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:60, :1150-1154, :1342-1346",
+   "problem": "lambda <= N nu_train with nu_train a probability forces lambda finite with lambda(S) <= N, while the variables announce [SigmaFinite lam]. The assumption is honest (it is C-35's) and satisfiable, but this consequence is not disclosed, nor that N, hence b and the sample size, depends on t_max and on the flow.",
+   "fix": "Add to the checklist row and SCOPE: 'forces lambda(S) <= N; N depends on t_max and on the flow'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:56, :58",
+   "problem": "The checklist understates two added hypotheses. delta f_init <= K (nu_train-a.e.) is marked with a check, though the paper assumes no bound. 0 < a <= f-hat_term <= a' is attributed to (7) only, though (8) and (9) use it.",
+   "fix": "Mark the K bound as added, for (3), (5), (6), (8), (9); write (7)-(9) in the a, a' row."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:18, :21, :55, :234, :640, :661, :1342",
+   "problem": "Wrong main.tex lines. The buffer step is l.392 (391 is \\REPEAT); the loss display is l.393-396, its formula l.395 (392 is the buffer step, 393 is 'Minimization step of'). The quoted sentences are verbatim, and the v2 lines at c48e1dd (452-486, 463, 468-471) and main.tex:399, 400, 362-366, 374-378 are right.",
+   "fix": "391 -> 392; 392-395 -> 393-396; 393 -> 395 in weakFMEstimate's docstring."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Estimate.lean:391, 398, 417, 430, 498 and :1241-1249",
+   "problem": "Length: no lemma of EGF/ (Quant/Stopping, Quant/Universality, Sampling, Loss) or Mathlib was found re-proved under another name. Two repetitions: the measurability of the product of cont is proved inline in several proofs, and finit_add_inferenceDefect_add_inflow is the inline hV of reverse_isFlowMatching_iff (EGF/Loss.lean:1174-1180).",
+   "fix": "One lemma measurable_prod_cont; cite the Loss.lean lines at finit_add_inferenceDefect_add_inflow. Not blocking."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Loss.lean:71-73 (master session, outside the closer's scope)",
+   "problem": "After graduation, Loss.lean's SCOPE ('Not proved: ... Algorithm 1's Monte-Carlo estimator as an estimator of E_nu_train delta f_init') becomes stale: integral_weakFMEstimate proves it.",
+   "fix": "Point that line to EGF.Quant.Estimate at graduation."
+  }
+ ]
+}

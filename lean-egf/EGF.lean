@@ -36,7 +36,10 @@ import EGF.SpectralGap.EstimatorTorus
 import EGF.SpectralGap.CitedConzeGuivarch
 import EGF.Quant.Universality
 import EGF.Quant.Stopping
+import EGF.Quant.Estimate
 import EGF.SpectralGap.CitedBenoistDeSaxce
 import EGF.Alpha.Invariance
 import EGF.Alpha.Kozlov
 import EGF.Alpha.LambdaPreserving
+import EGF.Alpha.Dirichlet
+import EGF.Alpha.NearConstant

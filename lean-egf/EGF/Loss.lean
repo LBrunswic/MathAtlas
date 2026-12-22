@@ -69,8 +69,9 @@ OQ-83; that the reversed sampler is the time reversal of the forward paths is no
 `reverse_sampling_posterior`, `reverse_cont_ae_eq`, `algBackwardFactorReversed_eq`,
 `printed_reverse_not_isFlowMatching`); the EGF forms with nonsingular moves (`*_nonsingular`).
 Not proved: that the reversed sampler's path law is the time reversal of the forward one (only
-flow matching, its terminal and its continuation are); Algorithm 1's Monte-Carlo estimator as an
-estimator of `E_{ν_train} δf_init`; the squared penalty of `main.tex:407` (C-35).
+flow matching, its terminal and its continuation are); the squared penalty of `main.tex:407`
+(C-35). Algorithm 1's Monte-Carlo estimator of `E_{ν_train} δf_init` is in
+`EGF/Quant/Estimate.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

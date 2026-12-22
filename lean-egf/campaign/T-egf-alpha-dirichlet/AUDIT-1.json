@@ -1,0 +1,62 @@
+{
+ "target": "T-egf-alpha-dirichlet",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_sha256": "3961fe1cb8d4fc982fc8a1095d8d086c4da860f94726a127be22c7e0d6a1bad1",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in the docstring and partial in the REPORT, rightly: the file proves sufficient conditions. The conclusion is the package's certified IsSummablyL2Mixing (EGF/Defs.lean:360), H in L2(lambda), integral against lambda-hat."
+  }
+ ],
+ "planned_statements": {
+  "(0)": "As planned. kernelOpL2 is the adjoint of the transfer by definition; the content is coeFn_kernelOpL2 (f -> int f dpi, the Markov direction) and adjoint_transferOp0 (the restriction to L2_0). Finite invariant nu only.",
+  "(1)-(2)": "dirForm and varForm are the plan's forms verbatim, the factor 1/2 and the full double sum over i, j included. Integrability of both integrands and of each term of the identities is proved for f in L2(nu) (integrable_dirForm, integrable_varForm), so no Bochner integral is a junk 0. Any measurable moves, any finite invariant nu: true, by ae_forall_of_ae.",
+  "(3)": "1-(c m/M)(1-g) and sqrt(1-(c^2 m/M)(1-r^2)) recomputed: E_alpha >= c m E_w, Mihail's form >= c^2 m, ||x||^2 <= M ||y||^2. Every real g, r is allowed; for g > 1 or r^2 > 1 the bound is the trivial one; M <= 0 forces nu = 0. Sharp form with kappa: true, and the bounds on lambda-hat stay hypotheses.",
+  "(4)": "M^2 C^2 r^(2n)/m recomputed: transfer rel. lambda = rho T^n(phi/rho), rho^2 <= M^2, ||phi/rho||^2 <= 1/m. Relative to lambda: M ||A^n||^2.",
+  "(5)": "(M^2/m)(1-(c^2 m/M)(1-r^2))^n recomputed; the base is >= 0 when lambda != 0 (c <= 1, m <= M), and gamma_n = 0 when lambda = 0."
+ },
+ "c30": "C-30's corrected text fixes the operator (relative to lambda, on int phi dlambda = 0), so its remark, read with it, is isSummablyL2Mixing_of_invariant_density_le: proved, with only lambda-hat <= M lambda and lambda << lambda-hat. isSummablyL2Mixing_of_invariant_bounds is the reading with the operator relative to lambda-hat and both bounds: proved. Not every reading follows: operator relative to lambda-hat with only the upper bound is false (finding 1).",
+ "instance": "Recomputed: lambda-hat = (5,7,6)/18 is invariant, density (5/6,7/6,1), m = 5/6, M = 7/6, c = 1/2, 13/28, 97/112, 49/30. True values: ||T||^2 = 0.4454, sup <Tx,x>/||x||^2 = -0.3536, both within the bounds.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build EGFScaffold.Alpha.Dirichlet; lake env lean -DwarningAsError=true, no output; collectAxioms on the 137 constants of the module with import EGF alongside (no name clash); every declaration named in the REPORT exists. Probe deleted."
+ },
+ "scope": "Clean: the closer's files only. The Quant and NearConstant files and the roadmap/roadmap.toml edit belong to other agents (the latter appeared during the audit and holds BBS targets).",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-alpha-dirichlet/REPORT.json:167 (questions); lean-egf/scaffold/EGFScaffold/Alpha/Dirichlet.lean:26-27, 41-42",
+   "what": "The REPORT says 'both readings are proved' of C-30's remark, but there are two choices (which operator; upper bound only or both bounds) and one combination is false: operator relative to lambda-hat, density only bounded above. Paper argument, not in Lean: states o, y_k, z_k; o stays with probability 1/2 and goes to y_k with q_k; y_k -> z_k -> o; lambda-hat = (1, q_k, q_k), density 1 except rho(y_k) = 1/k, lambda = lambda-hat/rho (finite for q_k ~ 2^-k). T has Gelfand radius < 1 on L2_0(lambda-hat) (P^3 >= (1/8) delta_o, then interpolation), while gamma_1 >= about 1/rho(y_k), so gamma_1 = infinity; lambda-hat is the only invariant measure up to scale. Numerically, K = 4, 8, 16, 24 levels give gamma_1 = 3.9, 8.0, 16.0, 24.0 with ||T^24|| = 3.2e-4 throughout.",
+   "fix": "Reword the question: C-30's text fixes the operator relative to lambda, for which the upper bound suffices (_density_le); relative to lambda-hat the lower bound m is needed (_invariant_bounds). Say so in the docstring's (4), and cite _density_le as the anchor of the remark if C-30 is updated."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/Dirichlet.lean:1593-1613",
+   "what": "DirichletZMod3.witness's docstring says 'every hypothesis of (3)-(5) holds', but the statement omits 0 <= w, sum w = 1, OneSidedGap P_w (-1/2) with its conclusion OneSidedGap T (13/28), and the Gelfand radius < 1 of (4); ergodicity, a conclusion of (5), is absent too. All are proved in separate lemmas of the namespace (w_nonneg, w_sum, oneSidedGap_markovOp0, oneSidedGap_transferOp0, exists_paperOp, mixing_universal), except the radius of T, which follows from normGap_transferOp0.",
+   "fix": "Add these conjuncts to witness, or restrict the docstring to what it bundles and name the other lemmas."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/Dirichlet.lean:50",
+   "what": "'the paper's volume may be infinite, :246' cites the wrong line: main.tex:246 is the subsection heading 'Universality From Ergodicity'. R^d with Lebesgue measure is at :225, and :155 speaks of 'a natural finite background measure'. REPORT.json:144 repeats it, as does the graduated EGF/Alpha/LambdaPreserving.lean:49 (not this closer's).",
+   "fix": "Cite :225, and mention :155."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/Dirichlet.lean:52; lean-egf/campaign/T-egf-alpha-dirichlet/REPORT.json:151-155",
+   "what": "The Phi_i row does not say that lambda-preservation in (3), (5) is an added hypothesis: the paper's moves are diffeomorphisms (:217), not lambda-preserving. The docstring gives no mark for it and the REPORT files the row as 'weakened'. It is the plan's setting, and is stated, so not hidden.",
+   "fix": "Write 'strengthened: lambda-preserving; weakened: not assumed invertible' in both."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/Dirichlet.lean:581-584",
+   "what": "dirichlet_ac_lam re-proves Mathlib's Measure.absolutelyContinuous_of_le_smul (MeasureTheory/Measure/AbsolutelyContinuous.lean:158).",
+   "fix": "Use the Mathlib lemma as its proof, or drop the lemma."
+  }
+ ]
+}

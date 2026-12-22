@@ -74,3 +74,6 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0065](entries/0065-sg-cited-cg.md) | pattern | Conze–Guivarc'h Cor. 3.12 proved: Gelfand radius < 1 iff no almost-invariant vectors and no eigencharacter constant on the moves |
 | [0066](entries/0066-quant-torus.md) | pattern | Quantitative universality from an explicit gap: truncated outflows, TV from an L² density, the T² constants, the Green operator |
 | [0067](entries/0067-quant-stopping.md) | pattern | The sampler's length exactly: E tau + D(S) = F_out(S)/F_init(S) + 1, equality under ergodicity, truncation at t |
+| [0068](entries/0068-quant-estimate.md) | pattern | Sample sizes for Algorithm 1's loss estimate: Hoeffding on path functionals, unbiased for the truncated occupation |
+| [0069](entries/0069-alpha-dirichlet.md) | pattern | Dirichlet and variance forms relative to an invariant measure, gap comparison c m/M, and mixing from a bounded density |
+| [0070](entries/0070-alpha-near-constant.md) | pattern | Near-constant weights: rho + delta < 1 gives the invariant density by a Neumann series, uniqueness, decay and universality |

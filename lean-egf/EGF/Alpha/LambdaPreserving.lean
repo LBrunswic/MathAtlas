@@ -46,7 +46,7 @@ Notation (SYNTHESIS Q5–Q8): `π_α` the EGF policy `x ↦ ∑ᵢ αᵢ(x) δ_{
 
 | paper | here |
 |---|---|
-| `π` Markov on `(𝒮, λ)` (`:262`) | ⚠ strengthened: an EGF policy of `λ`-preserving moves (`IsEGFPolicy`, C-27) with `[IsMarkovKernel π]` (implied by it); `λ` finite, where the paper's volume may be infinite (`:246`) (σ-finite for (2), any measure for (1)) |
+| `π` Markov on `(𝒮, λ)` (`:262`) | ⚠ strengthened: an EGF policy of `λ`-preserving moves (`IsEGFPolicy`, C-27) with `[IsMarkovKernel π]` (implied by it); `λ` finite, where the paper's volume may be infinite (`:225`, Lebesgue measure on ℝ^d) (σ-finite for (2), any measure for (1)) |
 | `λ̂` invariant, `λ̂ ~ λ` (`:262`) | ✓ produced with `λ̂ = λ`, from `λπ = λ` (or `S_α = 1` a.e., equivalent for σ-finite `λ`) |
 | `Φᵢ` diffeomorphisms (`:217`) | ⚠ strengthened: measurable equivalences preserving `λ` (the torus and sphere setting, `:284`, `:303`); (1) needs only measurable maps |
 | a spectral gap of `φ ↦ d((φλ)π)/dλ` (`:273`) | ⚠ weakened: derived, not assumed: (5) gives it for `T_α` from a gap of the constant-weight `P_w` (`OneSidedGap`, `NormGap`, `PowContraction`, Gelfand radius `< 1`) when `αᵢ ≥ c wᵢ`, `c ∈ [0, 1]`; (6)–(7) need `c > 0` and a power contraction (C-30), not a one-sided gap |
