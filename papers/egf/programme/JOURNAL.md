@@ -332,3 +332,12 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - commits: 5677152d 27269f73 0d65d192 e38634ad and the list above (hub) · ce54a97..c48e1dd (v2) · e1ded25..51a6fe8 (repro)
 - asks: OQ-178 (strengthenings: the minimal moves with an explicit rate for every translation; the Cesàro rate and the lazy policy); the v3 review (git diff camera-ready..HEAD, or the c48e1dd package); the pointer to the private LBrunswic/egf-reproduction in v2 before any upload
 - next: running: T-egf-repro-reversed (GPU), T-egf-sg-cited-bds (fix round), T-egf-alpha-invariance, T-egf-alpha-kozlov, T-egf-quant-litreview (round 5); then T-egf-ablation-loss-buffer (experimenter), T-egf-alpha-preserving, the tori closers (gabber-galil, cited-cg, cited-kesten)
+
+## 2026-12-22 · merge of interrupted work · T-egf-sg-cited-cg, T-egf-quant-torus, T-egf-quant-stopping
+- The /egf-programme sessions of 2026-12-11 died before integrating; their files sat uncommitted and unleased. Merged at the author's request from an /ett-programme session.
+- T-egf-sg-cited-cg (close): REPORT of 12-11, audited today, minor (one checklist row reworded). Conze-Guivarc'h's Corollary 3.12 proved, not cited; l.818 in C-30's reading for every constant positive weight vector under hBG, and for {S, T} with no cited Prop. Graduated 6de0448e.
+- T-egf-quant-torus (close): file finished today (deprecations, a heartbeat timeout, a positivity goal), audited minor, three wording rows fixed. TV <= epsilon, the T^2 constants 2640/23 and 8/(3 - 2 sqrt 2) with no cited Prop, the Green operator. Graduated 6de0448e.
+- T-egf-quant-stopping (close): the ten tagged sorrys proved today, audited minor (two local re-proofs replaced by Quant.Universality's lemmas). main.tex:187 is exactly E tau + D(S) = F_out(S)/F_init(S) + 1; equality under ergodicity; truncation within E tau/(t + 1). Graduated 4375add0.
+- ledger: 14/16 rows closed (bucket A), unchanged; the three results recorded in notes, not as anchors.
+- gates: lean-egf ✓ (5255 declarations, 43 modules, 0 sorry), egf roadmap ✓; ledgers 8a44b71c 8e519d91
+- not touched: T-egf-repro-report-ablations stays active (experimenter; egf-reproduction's tree is clean, nothing to merge).
