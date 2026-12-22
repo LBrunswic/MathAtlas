@@ -1,0 +1,39 @@
+{
+  "target": "T-egf-quant-stopping",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "theo:sampling_theorem",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, row partial, both disclosed in the SCOPE and the REPORT. The label is already certified by EGF.sampling_theorem (EGF/Sampling.lean:1636, marked). sampling_theorem_exact (Stopping.lean:324) has exactly the hypotheses of EGF.sampling_theorem (F, Finit and Fterm finite, Fterm != 0, flow matching), with no addition. Its first conjunct is EGF.sampling_theorem's conclusion copied token for token: F_init(S) = F_term(S); the lintegral of stopTime is <= F_out(S)/F_init(S) + 1; tau < inf a.s.; the law of s_tau is normalize Fterm. That matches main.tex:180-188 clause by clause. The second conjunct is the defect identity E(tau) + D(S) = F_out(S)/F_init(S) + 1. D = (F_init(S))^-1 (F_term + F_out) - Q is truncated measure subtraction, but occupation_add_untraversed proves Q + D = H from Q <= H, so the identity is exact and not vacuous: D(S) = 1 on the Bool flow. sampling_theorem_ergodic adds exactly the five named hypotheses of (4) (lamHat finite, lamHat.bind pi = lamHat, IsKernelErgodic, F_term << lamHat, F_out << lamHat); the checklist discloses them. The five Bool facts (5) are concrete. pi = Kernel.id, F_init = F_term = delta_true, F_out = delta_false is flow matching, and E(tau) = 1 is proved from the identity (D{false} = 1, since Q{false} = 0 by induction on occ) together with E(tau) >= tailProb 0 = 1. Each of ergodicity_needed, outflow_ac_needed and fterm_ac_needed exhibits a finite pi-invariant lamHat that satisfies every hypothesis of (4) but the named one, which it refutes, and proves the path-space identity false (1 != 2). IsKernelErgodic (EGF/UniversalityErgodic.lean:767) is Walters' invariant-set definition and is not trivial; ergodicity_needed refutes it with A = {true}. The c in (7) is c : R>=0 (Stopping.lean:388), which implies the roadmap's c : R>=0inf by coercion, so it is at least the roadmap's form. The torus instance is inhabited: StoppingTorus.lintegral_stopTime_eq_two."
+    },
+    {
+      "label": "theo:negative_control",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, row partial. main_quantitative_sampling_truncated (Stopping.lean:923) has exactly EGF.main_quantitative_sampling's hypotheses (F, Finit and Fterm finite, Finit != 0). Its first conjunct is that theorem's conclusion verbatim, which carries main.tex:323-326. The truncated forms come on top. truncatedSample t is s_{min(tau,t)} for t >= 1. In pathLaw, omega n = (s_{n+1}, b_n), so the index is min(stopIndex, t-1). It returns s_t on {tau > t} (truncatedSample_eq_of_lt) and s_tau on {tau <= t} (truncatedSample_eq_sampledState). At t = 0 it returns s_1 (there is no s_0); the docstring and the REPORT question disclose this, and the t = 0 bounds hold. /(t+1) is the roadmap's /t or better. P(tau > t) = P(tau >= t+1) <= E(tau)/(t+1) is Markov's inequality, correctly stated in measure_lt_stopTime_le for any path measure. This is strictly stronger for t >= 1, and at t = 0 the roadmap's E(tau)/0 = inf in R>=0inf is trivial. The two TV bounds chain tvDist_truncatedSample_le (maps that agree off {tau > t}) with the printed bounds through tvDist_triangle; there is no hidden hypothesis."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "cd lean-egf && taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/EGFScaffold/Quant/Stopping.lean: exit 0, no output. The file has no `sorry` token: its one match of the string `sorry` is the docstring heading 'What is proved (no `sorry`)'. #print axioms ran on all 55 declarations the REPORT names, from a scratch copy in the auditor's scratchpad (deleted afterwards): each depends on exactly [propext, Classical.choice, Quot.sound]. No lake build was run, per the dispatch. git status --short shows only lean-egf/campaign/T-egf-quant-stopping/, lean-egf/scaffold/EGFScaffold/Quant/ (Stopping.lean only) and papers/egf/programme/roadmap.toml. The roadmap.toml change is the master's status edits on other targets (active -> done), not the closer's, so there is no scope breach."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-egf/scaffold/EGFScaffold/Quant/Stopping.lean:739-749",
+      "what": "StoppingTorus.isMarkovKernel_minimalMoves (a global instance) and StoppingTorus.bind_volume re-prove EGF.isMarkovKernel_torusUniformKernel and EGF.bind_torusUniformKernel (EGF/Quant/Universality.lean:547, :553). The local instance is the p = 4 case of the general one, and bind_volume has the same proof term as bind_torusUniformKernel isUnit_det_minimalMoves b. The REPORT gives the reason as 'EGF.Quant.Universality is staged but has no olean'. That is now stale: it graduated in 6de0448e and .lake/build/lib/lean/EGF/Quant/Universality.olean exists. Nothing breaks either way, because the names differ and a second instance of a Prop class is harmless. But a downstream module that imports both gets two instance paths for the same goal, plus a duplicate theorem that the double DAG will count as a separate node.",
+      "fix": "Before graduation: add `import EGF.Quant.Universality`, delete both local declarations, and in isFlowMatching (:767) and minimalMoves_lintegral_stopTime_eq (:787) use `bind_torusUniformKernel isUnit_det_minimalMoves b`. The instance then comes from Universality. Rebuild with -DwarningAsError=true, and drop the two names from the REPORT's decls. A mechanical change; no re-audit of the statements is needed."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-egf/campaign/T-egf-quant-stopping/REPORT.json build_checks.name_clashes, kb_proposals[2]",
+      "what": "The REPORT says EGF/Quant/Universality.lean has no olean, and kb proposal 3 says a scaffold file cannot import it. Both are stale since 6de0448e.",
+      "fix": "Drop kb proposal 3, or reword it as a general note about staged modules. Update name_clashes when the duplicates are removed."
+    }
+  ]
+}

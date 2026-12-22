@@ -73,3 +73,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0064](entries/0064-alpha-lambda-preserving.md) | pattern | λ-preserving state-dependent weights: the split c π_w + (1 − c) π_β, gaps linear in c, C-30's criterion for α(x) |
 | [0065](entries/0065-sg-cited-cg.md) | pattern | Conze–Guivarc'h Cor. 3.12 proved: Gelfand radius < 1 iff no almost-invariant vectors and no eigencharacter constant on the moves |
 | [0066](entries/0066-quant-torus.md) | pattern | Quantitative universality from an explicit gap: truncated outflows, TV from an L² density, the T² constants, the Green operator |
+| [0067](entries/0067-quant-stopping.md) | pattern | The sampler's length exactly: E tau + D(S) = F_out(S)/F_init(S) + 1, equality under ergodicity, truncation at t |

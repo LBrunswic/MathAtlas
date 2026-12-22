@@ -1,0 +1,159 @@
+{
+  "package": "T-egf-quant-stopping",
+  "target": "T-egf-quant-stopping",
+  "files": [
+    "scaffold/EGFScaffold/Quant/Stopping.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "build_checks": {
+    "lake_build": "not run, by dispatch (other closers check lean-egf files concurrently); the module is not yet built",
+    "warningAsError": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/EGFScaffold/Quant/Stopping.lean: clean (no warning, no error), after the AUDIT-1 fix round (import EGF.Quant.Universality added)",
+    "axioms": "#print axioms on all 53 declarations of the file (scratch copy with the prints appended, outside the repository): every one depends exactly on [propext, Classical.choice, Quot.sound]; no sorryAx, no native_decide, no named Prop",
+    "name_clashes": "grep of every new name against EGF/** (EGF/Quant/Universality.lean included) and scaffold/EGFScaffold/**: none; the file imports EGF.Quant.Universality (graduated, 6de0448e) and uses its EGF.isMarkovKernel_torusUniformKernel and bind_torusUniformKernel, so the joint import compiles",
+    "size": "962 lines"
+  },
+  "labels": [
+    {
+      "label": "theo:sampling_theorem",
+      "tex_lines": [
+        178,
+        190
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "EGF.exists_eq_smul_of_bind_eq_of_isKernelErgodic",
+        "EGF.GenerativeFlow.step_sum",
+        "EGF.GenerativeFlow.occupation_eq_add_step",
+        "EGF.GenerativeFlow.untraversed",
+        "EGF.GenerativeFlow.occupation_le_smul_stopBase",
+        "EGF.GenerativeFlow.isFiniteMeasure_smul_stopBase",
+        "EGF.GenerativeFlow.isFiniteMeasure_untraversed",
+        "EGF.GenerativeFlow.occupation_add_untraversed",
+        "EGF.GenerativeFlow.step_untraversed",
+        "EGF.GenerativeFlow.ae_stop_untraversed",
+        "EGF.GenerativeFlow.ae_cont_untraversed",
+        "EGF.GenerativeFlow.bind_untraversed",
+        "EGF.GenerativeFlow.expectedTau_add_untraversed",
+        "EGF.GenerativeFlow.untraversed_eq_zero_of_isKernelErgodic",
+        "EGF.GenerativeFlow.occupation_eq_of_isKernelErgodic",
+        "EGF.GenerativeFlow.expectedTau_eq_of_isKernelErgodic",
+        "EGF.GenerativeFlow.lintegral_stopTime_eq_of_isKernelErgodic",
+        "EGF.GenerativeFlow.lintegral_visits",
+        "EGF.GenerativeFlow.lintegral_visits_eq_of_isKernelErgodic",
+        "EGF.sampling_theorem_exact",
+        "EGF.sampling_theorem_ergodic",
+        "EGF.bind_add_eq_of_isFlowMatching",
+        "EGF.outflow_eq_add_smul_of_isFlowMatching",
+        "EGF.outflow_univ_le_iff_essInf_eq_zero",
+        "EGF.div_add_one_le_div_add_one_iff",
+        "EGF.expectedTau_le_iff_essInf_eq_zero",
+        "EGF.StoppingBool.flow",
+        "EGF.StoppingBool.bind_id",
+        "EGF.StoppingBool.isFlowMatching",
+        "EGF.StoppingBool.occ_false",
+        "EGF.StoppingBool.outflow_univ_div",
+        "EGF.StoppingBool.expectedTau_eq_one",
+        "EGF.StoppingBool.lintegral_stopTime_eq_one",
+        "EGF.StoppingBool.lintegral_stopTime_ne",
+        "EGF.StoppingBool.isKernelErgodic_dirac",
+        "EGF.StoppingBool.ergodicity_needed",
+        "EGF.StoppingBool.outflow_ac_needed",
+        "EGF.StoppingBool.fterm_ac_needed",
+        "EGF.IsEGFErgodic.lintegral_stopTime_eq",
+        "EGF.StoppingTorus.isKernelErgodic",
+        "EGF.StoppingTorus.flow",
+        "EGF.StoppingTorus.isFlowMatching",
+        "EGF.minimalMoves_lintegral_stopTime_eq",
+        "EGF.StoppingTorus.lintegral_stopTime_eq_two"
+      ],
+      "hypotheses": [
+        {
+          "paper": "F_init, F_term unnormalized, F_term != 0, flow matching (main.tex:180-184)",
+          "here": "carried",
+          "note": "finite measures on any measurable space; sampling_theorem_exact contains EGF.sampling_theorem verbatim with no added hypothesis"
+        },
+        {
+          "paper": "(no paper statement) the identity E(tau) = F_out(S)/F_init(S) + 1",
+          "here": "added",
+          "note": "lamHat finite, lamHat.bind pi = lamHat, IsKernelErgodic pi lamHat, F_term << lamHat, F_out << lamHat; each needed (StoppingBool.ergodicity_needed, outflow_ac_needed, fterm_ac_needed)"
+        },
+        {
+          "paper": "(no paper statement) uniqueness of exact outflows, least E(tau)",
+          "here": "added",
+          "note": "lamHat finite, invariant, ergodic, lamHat != 0, outflows << lamHat"
+        },
+        {
+          "paper": "(no paper statement) EGF instances",
+          "here": "added",
+          "note": "IsEGFErgodic with positive weights and a finite invariant lamHat with the null sets of lam; on T^2 with the minimal four moves only F_term, F_out << volume"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "main.tex:187: E(tau) <= F_out(S)/F_init(S) + 1 is exactly E(tau) + D(S) = F_out(S)/F_init(S) + 1, where D = (F_term + F_out)/F_init(S) - Q is the part of the flow the sampler never traverses (Q the expected-visit measure): D is a finite pi-invariant measure carried by {stop = 0} (EGF.GenerativeFlow.expectedTau_add_untraversed, sampling_theorem_exact). No hypothesis beyond the printed ones.",
+        "Under ergodicity of pi for a finite invariant lamHat dominating F_term + F_out, D = 0: E(tau) = F_out(S)/F_init(S) + 1 exactly and the expected number of visits to A is (F_term(A) + F_out(A))/F_init(S) (sampling_theorem_ergodic); this holds for every flow-matching outflow << volume of the minimal four moves on T^2, any translations, no cited Prop (minimalMoves_lintegral_stopTime_eq).",
+        "The inequality of main.tex:187 can be strict, and each added hypothesis of the identity is needed: on Bool, pi = id, F_init = F_term = delta_true, F_out = delta_false is flow matching with E(tau) = 1 < 2 (EGF.StoppingBool.*). Not a correction: the printed inequality is true.",
+        "Exact outflows for a fixed policy and (F_init, F_term) are unique up to adding c * lamHat (c >= 0 real) under ergodicity; the least mass, equivalently the least E(tau), is attained iff ess inf dF_out/dlamHat = 0 (outflow_eq_add_smul_of_isFlowMatching, outflow_univ_le_iff_essInf_eq_zero, expectedTau_le_iff_essInf_eq_zero)."
+      ],
+      "questions": [
+        "The label is already certified in EGF/Sampling.lean (EGF.sampling_theorem). sampling_theorem_exact contains the printed statement verbatim, with no sorry and no added hypothesis, so it could carry the mark; the file leaves both labels unmarked (as the prior session's SCOPE decided) since they are the strengthenings' labels, not new anchors. Reading taken: unmarked; whether sampling_theorem_exact becomes an anchor is the loop's call."
+      ]
+    },
+    {
+      "label": "theo:negative_control",
+      "tex_lines": [
+        321,
+        328
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "EGF.truncatedSample",
+        "EGF.measurable_truncatedSample",
+        "EGF.truncatedSample_eq_sampledState",
+        "EGF.truncatedSample_eq_of_lt",
+        "EGF.measure_lt_stopTime_le",
+        "EGF.tvDist_map_le_of_eqOn_compl",
+        "EGF.tvDist_truncatedSample_le",
+        "EGF.sampling_theorem_truncated",
+        "EGF.main_quantitative_sampling_truncated"
+      ],
+      "hypotheses": [
+        {
+          "paper": "F_init != 0 (main.tex:323)",
+          "here": "carried",
+          "note": "main_quantitative_sampling_truncated contains EGF.main_quantitative_sampling verbatim; truncation adds no hypothesis"
+        },
+        {
+          "paper": "(roadmap) P(tau > t) <= E(tau)/t",
+          "here": "strengthened",
+          "note": "P(tau > t) <= E(tau)/(t+1) for every t >= 0 (Markov's inequality on tau >= t+1)"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "Theorem 3.7 (main.tex:321-328) for the sampler stopped at min(tau, t): TV(s_{tau and t} || F^_term/F^_term(S)) <= deltaF_init(S)/F^_term(S) + ((F^_term(S) + F_out(S))/F_init(S))/(t+1), with no flow matching (main_quantitative_sampling_truncated); under flow matching, TV(s_{tau and t} || F_term/F_term(S)) <= (F_out(S)/F_init(S) + 1)/(t+1) (sampling_theorem_truncated). The cost of truncation is TV(s_{tau and t}, s_tau) <= P(tau > t) for any path measure (tvDist_truncatedSample_le)."
+      ],
+      "questions": [
+        "truncatedSample t at t = 0 returns s_1 (the index min(stopIndex, t-1) with natural subtraction); for t >= 1 it is s_{min(tau,t)}. Reading taken: the t = 0 sampler is the one-step sampler, and the bounds hold for every t including 0."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "EGF.exists_eq_smul_of_bind_eq_of_isKernelErgodic",
+    "EGF.GenerativeFlow.step_sum",
+    "EGF.GenerativeFlow.occupation_eq_add_step",
+    "EGF.bind_add_eq_of_isFlowMatching",
+    "EGF.div_add_one_le_div_add_one_iff",
+    "EGF.measure_lt_stopTime_le",
+    "EGF.tvDist_map_le_of_eqOn_compl"
+  ],
+  "kb_proposals": [
+    "To get E(tau) of an explicit sampler without computing cont pointwise, use the defect identity expectedTau + D(S) = F_out(S)/F_init(S) + 1 with a lower bound on D (a set the occupation never reaches) and E(tau) >= tailProb 0 = 1 (StoppingBool.expectedTau_eq_one).",
+    "MeasureTheory.ae_smul_measure_iff needs an IsDomain scalar ring, so not ENNReal: use (Measure.absolutelyContinuous_smul hc).ae_le instead.",
+    "EGF.Quant.Universality (graduated 6de0448e) provides isMarkovKernel_torusUniformKernel and bind_torusUniformKernel for the torus kernels: import it rather than re-proving them."
+  ],
+  "notes": "All ten-odd stated sorries of the prior session are closed, and the items the docstring announced but had not stated were added and proved: (5) StoppingBool, (6) IsEGFErgodic.lintegral_stopTime_eq / minimalMoves_lintegral_stopTime_eq / StoppingTorus, (7) uniqueness and the ess-inf characterization, (8) the two truncated assembly theorems, and the assembly theorems sampling_theorem_exact / sampling_theorem_ergodic. The uniqueness constant is c : NNReal (stronger than the roadmap's c : ENNReal). No corrections entry (the printed statements are true). The module has not been lake-built (dispatch); imports are EGF.Sampling, EGF.SamplingCorollaries, EGF.UniversalityErgodic, EGF.DefEGF, EGF.SpectralGap.BurgerTorus, EGF.Quant.Universality, all graduated and built. AUDIT-1 fix round: the local copies StoppingTorus.isMarkovKernel_minimalMoves and StoppingTorus.bind_volume were deleted in favour of EGF.Quant.Universality's lemmas."
+}

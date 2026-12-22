@@ -35,6 +35,7 @@ import EGF.SpectralGap.SphereTests
 import EGF.SpectralGap.EstimatorTorus
 import EGF.SpectralGap.CitedConzeGuivarch
 import EGF.Quant.Universality
+import EGF.Quant.Stopping
 import EGF.SpectralGap.CitedBenoistDeSaxce
 import EGF.Alpha.Invariance
 import EGF.Alpha.Kozlov
