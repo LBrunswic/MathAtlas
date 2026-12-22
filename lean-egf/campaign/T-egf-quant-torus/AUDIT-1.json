@@ -1,0 +1,39 @@
+{
+  "target": "T-egf-quant-torus",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "theo:universality_true",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Partial and unmarked, as it should be: the docstring header says 'not marked' and the label stays certified by EGF.main_universality (the ledger row: strict, bucket A). The file is a quantitative form, not an anchor. Each hypothesis added against main.tex:775 is disclosed in both the REPORT hypotheses list and the docstring checklist: lambda a probability, lambda pi = lambda in place of ergodicity, an explicit rate (gamma_n <= C rho^n with lambda-hat = lambda, or PowContraction N0 c), F_term <= M lambda, phi in L2(lambda). The two readings in the REPORT's questions are disclosed in the docstring (the checklist row on summability; SCOPE on meanProj at p = 2). (1) The 𝕋² constants. minimalMoves_quantitative_universality, burgerMoves_quantitative_universality and minimalMoves_B_le take every translation b : Fin 4 → UnitAddTorus (Fin 2) and carry no Prop hypothesis. Invariance comes from bind_torusUniformKernel and the rate from the ninth conjunct of EGF.minimalMoves_gaps / EGF.burgerMoves_gaps (graduated, EGF/SpectralGap/BurgerTorus.lean:1314, :1339). #print axioms gives the standard three for all 48 declarations. 2640/23 = 1/(1 − 2617/2640) and 8/(3 − 2√2) = 8(3 + 2√2) are both exact. (2) TV <= eps rather than 2 eps is proved: conjunct 6 of quantitative_universality_of_tvMass_le. It uses the equal masses of the two defects (virtualInit_univ, so each defect is <= eps/2), then the triangle through normalize(F-hat_term). The kernel checks it. (3) Provenance. meanProj copies GFNBounds.Core.meanProj (lean/GFNBounds/Core/Flow.lean:216, line checked) at p = 2, with the mean taken as the inner product with 1 in place of integralCLM. meanProj_apply has the same normal form as GFNBounds' meanProj_apply (:220). Mixing.beta and Mixing.B match lean/GFNBounds/Core/Mixing.lean:119 and :123 verbatim. Nothing is imported from GFNBounds. (4) A concrete instance shows the hypotheses can all hold together. In a scratch copy of the file I compiled `EGF.minimalMoves_quantitative_uniform_two (fun _ => 0) volume hle 1 79 (by norm_num)` with hle : volume ≤ 2 • volume on 𝕋² (translation 0, F_term = Haar, k = 1, T = 79); it elaborates, and the scratch file was deleted. In the general theorems the hypotheses are lambda pi = lambda, F_term <= M lambda, phi in L2 and the rate, and on 𝕋² each is discharged with no cited Prop. Non-uniform F_term, for example density 2 on a half-torus, satisfy hM with M = 2. The arithmetic was checked: (2640/23) log 2 ≈ 79.56 <= 80, and sqrt(M − 1) = 1 at M = 2."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "On node1: `taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/EGFScaffold/Quant/Universality.lean` exits 0 with no output (6 s wall). `lake build` was not run, per the dispatch. The only 'sorry' in the file is the word in the SCOPE prose (line 73). #print axioms on all 48 declarations, in a scratchpad copy of the file deleted afterwards: 48 of 48 depend on exactly [propext, Classical.choice, Quot.sound]. Scope: git status shows nothing from this target outside lean-egf/scaffold/EGFScaffold/Quant/ and lean-egf/campaign/T-egf-quant-torus/. The other entries (papers/bbs/ledger/*, roadmap/roadmap.toml, the other campaign and scaffold directories) belong to other loops or closers."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-egf/scaffold/EGFScaffold/Quant/Universality.lean:66 (checklist, conclusion row); REPORT.json hypotheses[4]",
+      "what": "The paper's conclusion asks for f_out in L2(lambda). In general (F_init ≪ lambda, phi in L2) the file proves only F_out ≪ lambda and the mass (T+1)M. A bounded, hence L2, density is proved only under the extra hypothesis F_init <= K lambda (truncatedOutflow_le_smul). The REPORT mentions this in passing ('density bounded when F_init's is'). The docstring row marks the conclusion '✓' and the REPORT tags it 'strengthened', which overstates it. The claim is true mathematically: f_init = phi + f_term is in L2 and L is bounded on L2 when lambda pi = lambda. But it is not proved here.",
+      "fix": "Either change the checklist row to '⚠ f_out ∈ L²(λ) proved only when F_init ≤ Kλ (truncatedOutflow_le_smul); in general F_out ≪ λ', or prove MemLp 2 of (truncatedOutflow …).rnDeriv lam from hL2 and hM."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-egf/scaffold/EGFScaffold/Quant/Universality.lean:62; REPORT.json hypotheses[0]",
+      "what": "The '(S, lambda) a measured Polish space' row is tagged 'weakened', but it also adds a hypothesis: lambda must be a probability, where the paper allows any (σ-finite) measure. The note discloses this, so only the tag is wrong.",
+      "fix": "Tag the row '⚠ changed' (Polish structure dropped, λ a probability added)."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-egf/scaffold/EGFScaffold/Quant/Universality.lean:568-597, 611-638",
+      "what": "The 𝕋² corollaries drop some of the general theorem's conclusions. minimalMoves_quantitative_universality omits the a.s.-termination conjunct. burgerMoves_quantitative_universality also omits F_out ≪ λ and the mass. Its docstring says 'the same with …', and the REPORT findings imply the full set. Nothing false is claimed, because the conclusions that are kept are a subset.",
+      "fix": "Keep the dropped conjuncts (h.2.2.2.1 and h.1, h.2.1 are at hand), or say in the docstrings which conclusions are kept."
+    }
+  ]
+}

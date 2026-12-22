@@ -1,0 +1,128 @@
+{
+  "package": "T-egf-quant-torus",
+  "target": "T-egf-quant-torus",
+  "files": [
+    "scaffold/EGFScaffold/Quant/Universality.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "build_checks": {
+    "typecheck": "PATH=$HOME/.elan/bin:$PATH taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/EGFScaffold/Quant/Universality.lean: clean (no warning, no error). lake build NOT run, per the dispatch (other closers check lean-egf concurrently); the master's lake build EGFScaffold.Quant.Universality remains to do.",
+    "resume": "The predecessor's 1086-line file failed from line 795 on (deprecations ContinuousLinearMap.smul_apply/sub_apply/one_apply/sum_apply as errors under warningAsError; norm_nonneg elaborated against SeminormedAddGroup.toNorm where the goal has ContinuousLinearMap.hasOpNorm on CLMs of the submodule L2Zero, three places; a whnf heartbeat timeout in norm_sub_meanProj_le_B_mul from norm_sum_le on the operator sum, replaced by a vector-wise bound through opNorm_le_bound; a positivity goal with a metavariable in minimalMoves_B_le). Lines 1-780 compiled unchanged; no statement was changed, one helper EGF.Mixing.beta_nonneg added. No maxHeartbeats raised.",
+    "axioms": "#print axioms on all 48 declarations of the file, in a scratch copy importing the root module EGF (every graduated module) together with the file's own imports: every one depends exactly on [propext, Classical.choice, Quot.sound]; no sorryAx, no native_decide, no named Prop.",
+    "name_clashes": "grep of every new name against EGF/** and scaffold/EGFScaffold/**: none; the joint import with `import EGF` compiles (kb 0039).",
+    "size": "1100 lines",
+    "audit_fix_1": "AUDIT-1 (minor) fixed, docstrings and REPORT only, no statement change: checklist row (S, lambda) tagged changed; new checklist row f_out in L2(lambda) tagged weakened (only F_out << lambda in general, bounded density under F_init <= K lambda); the T^2 corollaries' docstrings list exactly the conjuncts they keep. Re-checked with lake env lean -DwarningAsError=true: clean."
+  },
+  "labels": [
+    {
+      "label": "theo:universality_true",
+      "tex_lines": [
+        775,
+        776
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "EGF.truncatedOutflow",
+        "EGF.truncatedFlow",
+        "EGF.truncatedOutflow_ac",
+        "EGF.truncatedOutflow_univ",
+        "EGF.truncatedOutflow_le_smul",
+        "EGF.errors_truncatedOutflow_le",
+        "EGF.densityDiff",
+        "EGF.tvMass_pushIter_le_sqrt_mixingCoeff",
+        "EGF.tvMass_pushIter_le_norm_transferOp₀_pow",
+        "EGF.tvMass_pushIter_le_of_powContraction",
+        "EGF.tvMass_pushIter_le_of_decay",
+        "EGF.quantitative_universality_of_tvMass_le",
+        "EGF.quantitative_universality_of_decay",
+        "EGF.quantitative_universality_of_powContraction",
+        "EGF.minimalMoves_mixingCoeff_le",
+        "EGF.minimalMoves_quantitative_universality",
+        "EGF.burgerMoves_quantitative_universality",
+        "EGF.eLpNorm_densityDiff_self_le",
+        "EGF.minimalMoves_quantitative_uniform_two",
+        "EGF.meanProj",
+        "EGF.Mixing.beta",
+        "EGF.Mixing.B",
+        "EGF.beta_eq_norm_transferOp₀_pow",
+        "EGF.summable_beta_of_powContraction",
+        "EGF.B_le_of_powContraction",
+        "EGF.norm_sub_meanProj_le_B_mul",
+        "EGF.norm_sub_meanProj_le_of_oneSidedGap",
+        "EGF.minimalMoves_B_le"
+      ],
+      "hypotheses": [
+        {
+          "paper": "(S, lambda) a measured Polish space",
+          "here": "changed",
+          "note": "Polish structure dropped (any measurable space); lambda a probability added (normalises the outflow mass (T+1)M)"
+        },
+        {
+          "paper": "pi ergodic on (S, lambda)",
+          "here": "changed",
+          "note": "lambda pi = lambda (invariance) and an explicit rate in place of ergodicity; V1 (tvMass_pushIter_le_sqrt_mixingCoeff) needs only lambda pi << lambda"
+        },
+        {
+          "paper": "summable L2-mixing coefficients",
+          "here": "strengthened",
+          "note": "gamma_n <= C rho^n with 0 < rho < 1 (main.tex:274's exponential convergence) or PowContraction N0 c (c < 1) of the paper's operator on L2_0(lambda); on T^2 discharged with no cited Prop (EGF.minimalMoves_gaps, EGF.burgerMoves_gaps)"
+        },
+        {
+          "paper": "F_init, F_term << lambda with densities in L2(lambda)",
+          "here": "added",
+          "note": "F_term <= M lambda (bounded terminal density; M is the lift's price and enters E tau); F_init << lambda and phi = dF_init/dlambda - dF_term/dlambda in L2(lambda)"
+        },
+        {
+          "paper": "conclusion: deltaF_init(S) + deltaF_term(S) < epsilon",
+          "here": "strengthened",
+          "note": "<= epsilon at an explicit T (the strict < epsilon by applying it at epsilon/2), plus the outflow's mass exactly (T+1)M and the sampler: a.s. termination, E tau <= 1 + epsilon/2 + (T+1)M, TV(s_tau, F_term) <= epsilon"
+        },
+        {
+          "paper": "conclusion: f_out in L2(lambda)",
+          "here": "weakened",
+          "note": "in general only F_out << lambda (truncatedOutflow_ac); a bounded, hence L2(lambda), density is proved only under the extra hypothesis F_init <= K lambda (truncatedOutflow_le_smul). True in general (f_init = phi + f_term in L2, L bounded on L2) but not proved here"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "Quantitative Theorem B.1 (main.tex:775-776) under a rate: with gamma_n <= C rho^n the truncated Neumann outflow F_out = sum_{t<=T} F_init pi^t + ((T+1)M lambda - sum_{t<=T} F_term pi^t) achieves defect <= epsilon as soon as T+1 >= log(sqrt C ||phi||_2/epsilon)/log(1/sqrt rho), and the sampler run from F_init has E tau <= 1 + epsilon/2 + (T+1)M and TV(s_tau, F_term) <= epsilon (EGF.quantitative_universality_of_decay). The TV bound is epsilon rather than the planner's 2 epsilon, because the two defects have equal mass (virtualInit_univ), so each is <= epsilon/2.",
+        "V1 (EGF.tvMass_pushIter_le_sqrt_mixingCoeff): ||F_init pi^n - F_term pi^n||_TV <= sqrt(gamma_n) ||phi||_{L2(lambda)} with gamma_n the paper's own mixing coefficient (def:summably_mixing, lambda-hat = lambda), no reversibility, only lambda pi << lambda: it holds for EGF's atomic kernels.",
+        "main.tex:698 (v2 l.806) says 'further theory is needed to easily enforce L2-mixing summability'; on T^2 with EGF's minimal four moves {S^{+-1}, T^{+-1}}, uniform weights and every translation, it is now explicit with no cited Prop: T+1 >= (2640/23) log(||phi||_2/epsilon) (2640/23 ~ 114.8) suffices (EGF.minimalMoves_quantitative_universality: F_out << lambda, mass, defect, E tau and TV kept; a.s. termination not restated); for the unit shears and the shears by 2, T+1 >= 8/(3-2 sqrt 2) log(||phi||_2/epsilon) (~ 46.6) (EGF.burgerMoves_quantitative_universality: defect, E tau and TV only; F_out << lambda, the mass and a.s. termination not restated). Numerical instance: uniform start, F_term <= 2 lambda, epsilon = 2^-k: T+1 = 80k, E tau <= 1 + 2^-(k+1) + 160k (EGF.minimalMoves_quantitative_uniform_two).",
+        "The coercivity constant B-hat = sum_n ||L^n - Pi|| of the follow-up (GFNBounds lem_sigma_mixing) is <= N0/(1-c) under PowContraction N0 c, and <= 2640/23 for the minimal four moves on T^2, every translation; the coercivity ||h - Pi h|| <= B-hat ||(I - L)h|| is proved here from the Neumann series (EGF.norm_sub_meanProj_le_B_mul), and the one-sided-gap form ||h - Pi h|| <= ||(I-L)h||/(1-c) needs no summability (EGF.norm_sub_meanProj_le_of_oneSidedGap)."
+      ],
+      "questions": [
+        "main.tex:273-274 'spectral gap ... convergence is exponential' is not quantified; reading taken: either gamma_n <= C rho^n (rho < 1) for the paper's mixing coefficient with lambda-hat = lambda, or PowContraction N0 c (c < 1) of the operator on L2_0(lambda); both are stated, and on T^2 both are discharged.",
+        "GFNBounds' meanProj is the Lp mean projection with a Hoelder-bounded integral functional; the copy here is its p = 2 case with the mean written as the inner product with 1 (the orthogonal projection on constants). Reading taken: B-hat is the p = 2 constant, which is the one lem_sigma_mixing uses on L2."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "EGF.isFiniteMeasure_truncatedOutflow",
+    "EGF.pushIter_ac_of_bind_ac",
+    "EGF.sum_pushIter_le_smul",
+    "EGF.sq_rpow_half",
+    "EGF.ofReal_rpow_half",
+    "EGF.mul_pow_le_of_log_div_le",
+    "EGF.log_div_log_le_of_div_sub_le",
+    "EGF.isMarkovKernel_torusUniformKernel",
+    "EGF.bind_torusUniformKernel",
+    "EGF.meanProj_apply",
+    "EGF.inner_const_one_self",
+    "EGF.sub_meanProj_mem_L2Zero",
+    "EGF.meanProj_eq_zero_of_mem",
+    "EGF.norm_sub_meanProj_le_norm",
+    "EGF.Mixing.beta_nonneg",
+    "EGF.densityActionL2_const_one",
+    "EGF.densityActionL2_meanProj",
+    "EGF.densityActionL2_pow_meanProj",
+    "EGF.coe_transferOp₀_pow_apply",
+    "EGF.summable_pow_div_and_tsum_le"
+  ],
+  "kb_proposals": [
+    "On CLMs of a submodule such as L2Zero, `norm_nonneg _` and `norm_sum_le` unify SeminormedAddGroup.toNorm against ContinuousLinearMap.hasOpNorm slowly or not at all (type mismatch, whnf timeouts): use `by positivity`, a `show ‖T ^ n‖ ≤ c from hc` ascription, and bound sums vector-wise through opNorm_le_bound.",
+    "At mathlib fabf563a ContinuousLinearMap.{smul,sub,sum}_apply are deprecated to the root smul_apply/sub_apply/sum_apply and one_apply to one_apply_eq_self; warningAsError turns them into errors."
+  ],
+  "notes": "Item (6) of the target (truncation at t_max) moved to T-egf-quant-stopping by the planner's refinement (g); not in this file. The label is not marked: theo:universality_true is certified in its printed form by EGF.main_universality, and this file is the quantitative form for the new iteration (DEC-303, DEC-305 (2)); it anchors no corrections entry. The file defines EGF.Mixing.beta/B and EGF.meanProj copied from GFNBounds with provenance comments, never importing it (OQ-1). Not built with lake build (dispatch); the master should run taskset -c 0-11 lake build EGFScaffold.Quant.Universality before graduation. Size 1100 lines against the planned 700-850."
+}
