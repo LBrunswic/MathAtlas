@@ -1,0 +1,115 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-pospos-leaf-future",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSPosposLeafEnds.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "tex_lines": [
+        2169,
+        2171
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.PosposLeafEnds.labelSeq",
+        "GX.PosposLeafEnds.iterate_leafReturn",
+        "GX.PosposLeafEnds.mem_exitArc_parab_iff",
+        "GX.PosposLeafEnds.frameC_labelSeq",
+        "GX.PosposLeafEnds.exists_first_exit",
+        "GX.PosposLeafEnds.coe_pairPt_eq",
+        "GX.PosposLeafEnds.tendsto_pairVec",
+        "GX.PosposLeafEnds.tendsto_pairPt",
+        "GX.PosposLeafEnds.photon_end",
+        "GX.PosposLeafEnds.photon_end_mem_closure",
+        "GX.PosposLeafEnds.leafEnds_future",
+        "GX.PosposLeafEnds.survival_never_exits",
+        "GX.PosposLeafEnds.leafEnd_one_instance",
+        "GX.PosposLeafEnds.iterate_one_instance"
+      ],
+      "hypotheses": [
+        {
+          "paper": "the surgered surface of l.2165-2168 ('glue back by a parabolic isometry')",
+          "here": "carried",
+          "note": "DEC-296's surface GX.PosposCausal.Surf hζ l (u0 = baseU = [1:0], P = PosposGlue.parab l). (1) and (3) are proved more generally, for any u0 with hsTorusX u0 > 0 and any P fixing u0, on PosposGlue.surgered; this is a stronger statement"
+        },
+        {
+          "paper": "'the surgery is performed in the negative way, with a sufficiently big parabolic element' (l.2168-2169)",
+          "here": "reading",
+          "note": "stated in λ: the regime of (2) and (4) is l < -tanh(ζ/4) (destruction_sharp at -l, z0 = 1). Which sign is the printed 'negative way' is not decided"
+        },
+        {
+          "paper": "'every leaf of the new foliation F_2 ... joins the two boundary components' (l.2170-2171), its future half on the cut leaf",
+          "here": "reading",
+          "note": "leaves of F_2 are the future 1-isotropic leaves, 'reaches' is IsoFutLeafRel 1 (as HSPosposLeafReturn SCOPE (a)); 'ends at the photon q' is read as: a leaf ray in range ι1 (off the cut leaf), monotone for IsoFutLeafRel, converging to q (photon_end; leafEnds_future and the instance carry the closure form photon_end_mem_closure only, AUDIT-1), with q in (Surf).regPiece .bdPlus. That q is the only accumulation point and that the leaf meets the cut leaf nowhere between returns are not stated (file SCOPE (a), (b))"
+        },
+        {
+          "paper": "roadmap (2): 'v ≠ baseU'",
+          "here": "dropped",
+          "note": "exists_first_exit holds for every v"
+        },
+        {
+          "paper": "roadmap (3): 'P v in exitArc minus its two ends baseU and B_ζ baseU'",
+          "here": "carried",
+          "note": "only P v ≠ B_ζ u0 is assumed: P v ≠ u0 follows from v ≠ u0 (twisted_ne_u₀)"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "No finding on the paper. Fact of the library's frame (not a reading), for roadmap (2): the exit condition for a label v is R_{-λ}^{-1} (frameC v) ∈ E ζ 1 (GX.PosposLeafEnds.mem_exitArc_parab_iff), not frameC v ∈ E ζ 1 as the roadmap wrote; 'w ∈ E' is the exit condition one step earlier, for the label whose return label is v. They agree at a fixed point (exit_of_fixed). destruction_sharp's backward clause then gives the first exit for every v when λ < -tanh(ζ/4).",
+        "On the cut leaf, the exit arc's end u0 is never reached by a twisted label (twisted_ne_u₀), so the only alternative to the photon end in (4) is P_λ v_n = B_ζ u0 (the leaf then runs to an apex, not treated here).",
+        "The new lemma (roadmap (3)): for t in ]α-1, α[, pairPt (bdPt t) (bdPt α) is the normalisation of pairVec α t = (cos π(α-t), cos π(α+t), sin π(α+t)) (coe_pairPt_eq). That vector is continuous and equals bdPt α at t = α, so the inverse of the label pair extends continuously to the diagonal from below (tendsto_pairVec, tendsto_pairPt)."
+      ],
+      "questions": [
+        "Which sign of λ is the printed 'negative way' (l.2168) is the author's to decide. Every statement here is in λ; the destruction regime is λ < -tanh(ζ/4).",
+        "'Joins the two boundary components' (l.2170-2171) is read on the cut leaf as 'the future leaf accumulates on a photon of the future photon circle regPiece .bdPlus'. The region's boundary circles are not identified, and the past half is T-bbs-pospos-leaf-past. Reading taken: the future accumulation point only."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.PosposLeafEnds.leafEnd_one_instance (ζ = 1, λ = -1, with -1 < -tanh(1/4) proved): v = [1:1] (vLeafEnd, ≠ baseU), P_{-1} v = [3:1], which is pt(1/2) in the frame, lies on the exit arc pt''[e^{-1}, 1] and is not its end pt(e^{-1}) = C B_1 u0. The first exit is n = 0, the photon q = bandMap (bandPt h) is in (Surf one_pos (-1)).regPiece .bdPlus, and a future leaf ray from ι2 (ℓV v) in range i₁ tends to q.",
+    "GX.PosposLeafEnds.iterate_one_instance (ζ = 1, P = parab 5, v = [10:1]): the hypothesis of (1) holds with n = 1, so ι2 (ℓV v) reaches ι2 (ℓV v_1).",
+    "GX.PosposLeafEnds.survival_never_exits is itself existential: for every λ ≥ -tanh(ζ/4) it exhibits the fixed label with its CCC."
+  ],
+  "extra_decls": [
+    "GX.PosposLeafEnds.mem_regPiece_of_isIso",
+    "GX.PosposLeafEnds.labelSeq_zero",
+    "GX.PosposLeafEnds.labelSeq_succ",
+    "GX.PosposLeafEnds.ℓV_congr",
+    "GX.PosposLeafEnds.cutLeaf_rel_refl",
+    "GX.PosposLeafEnds.pairVec",
+    "GX.PosposLeafEnds.pairVec_ne_zero",
+    "GX.PosposLeafEnds.labelPairVec_bdPt",
+    "GX.PosposLeafEnds.bandMap_congr",
+    "GX.PosposLeafEnds.leaf_to_band",
+    "GX.PosposLeafEnds.rel_band_leaf",
+    "GX.PosposLeafEnds.bandExt",
+    "GX.PosposLeafEnds.bandExt_of_mem",
+    "GX.PosposLeafEnds.isOpen_inBand",
+    "GX.PosposLeafEnds.continuous_bandMap",
+    "GX.PosposLeafEnds.continuousAt_bandExt",
+    "GX.PosposLeafEnds.twisted_ne_u₀",
+    "GX.PosposLeafEnds.vLeafEnd",
+    "GX.PosposLeafEnds.vLeafEnd_vec_ne",
+    "GX.PosposLeafEnds.vLeafEnd_ne",
+    "GX.PosposLeafEnds.three_one_ne",
+    "GX.PosposLeafEnds.parab_neg_one_smul_vLeafEnd",
+    "GX.PosposLeafEnds.frameC_smul_three_one",
+    "GX.PosposLeafEnds.frameC_smul_boost_baseU",
+    "GX.PosposLeafEnds.vLeafEnd_exit"
+  ],
+  "kb_proposals": [
+    "To get a limit at the diagonal for the inverse of the label pair, write labelPairVec (bdPt t, bdPt α) as (2 sin π(α-t)) • v(t) with v continuous and nonvanishing, then use rayNormalize_smul_of_pos and continuousAt_rayNormalize. The normalised point is then a continuous function of t through t = α.",
+    "To reuse leafReturn's first arc without its exit hypothesis, apply the side lemma a second time with ζ' = min ζ (F(β) - F0). That keeps the twisted label strictly below the target label β."
+  ],
+  "notes": "Resumed session: the previous closer wrote scaffold/GXScaffold/BBS/HSPosposLeafEnds.lean (namespace GX.PosposLeafEnds, imports GX.BBS.HSPosposSurvival only, no Causal.* import) and died before the report. This session checked that it passes `lake env lean -DwarningAsError=true` cleanly (no output), that it elaborates cleanly after `import GX` (no name clash), and that all 17 main declarations rely on the standard axioms only (scratch copy with #print axioms). It has 0 sorry. One edit to the docstring: the checklist rows marked '⚠ weakened' meant 'hypothesis dropped, so the statement is stronger', and now say so. No lake build was run. The import line in scaffold/GXScaffold.lean is not added; the master wires it. The roadmap names lean-gx/GX/BBS/HSPosposLeafEnds.lean as the destination, so graduation is a git mv."
+}

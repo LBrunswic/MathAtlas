@@ -1,0 +1,98 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-pospos-regions",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSPosposRegions.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "tex_lines": [
+        2170,
+        2171
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.PosposRegions.dsPart_eq",
+        "GX.PosposRegions.isConnected_region",
+        "GX.PosposRegions.region_eq",
+        "GX.PosposRegions.regionMinus_eq",
+        "GX.PosposRegions.isConnected_regionMinus",
+        "GX.PosposRegions.regionMinusAnnulus",
+        "GX.PosposRegions.regionMinusAddCircle",
+        "GX.PosposRegions.dsRegions_eq",
+        "GX.PosposRegions.hypPart_eq",
+        "GX.PosposRegions.hypRegions_eq",
+        "GX.PosposRegions.hypAnnulus",
+        "GX.PosposRegions.hypAddCircle",
+        "GX.PosposRegions.regions_spec",
+        "GX.PosposRegions.regions_one_instance"
+      ],
+      "hypotheses": [
+        {
+          "paper": "the surgered surface of l.2165-2167",
+          "here": "carried",
+          "note": "DEC-296's surface GX.PosposCausal.Surf hζ l (PosposGlue.surgered at u0 = [1:0], P = PosposGlue.parab l), as in T-bbs-pospos-causal; every ζ > 0 and every l, no hypothesis on the sign of l (l.2168 untouched)"
+        },
+        {
+          "paper": "'the de Sitter region' (l.2171), with its 'two boundary components'",
+          "here": "reading",
+          "note": "the surgered de Sitter region is GX.PosposCausal.region (N58 sec. 2); this file proves it is a de Sitter region of record (an element of (Surf).dsRegions, connected) and that the other one is regionMinus; the boundary components are not identified (SCOPE (b))"
+        },
+        {
+          "paper": "roadmap: 'homeomorphic to AddCircle (2ζ) × ℝ'",
+          "here": "carried",
+          "note": "regionMinusAddCircle, hypAddCircle; also the Circle × ℝ forms of record (DEC-293) regionMinusAnnulus, hypAnnulus"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "No finding on the paper. The surgered surface of bbsrem:pospos (DEC-296 reading, l.2165-2167) has exactly two de Sitter regions, the surgered D' (connected, GX.PosposRegions.isConnected_region) and the untouched D_J (an annulus), and exactly one hyperbolic region of each sign, the torus's, an annulus; so the singular 'the de Sitter region' of l.2171 names an element of dsRegions of record. This answers AUDIT-1 finding 1 of T-bbs-pospos-causal."
+      ],
+      "questions": [
+        "Which sign of λ is the printed 'negative way' (l.2168) stays the author's; nothing here depends on it (every statement holds for every λ).",
+        "The 'two boundary components of the de Sitter region' (l.2170-2171) are not identified here: the photon part of the surgered surface is not described. Reading taken: none; the target asks only the regions."
+      ]
+    }
+  ],
+  "instances": [
+    "GX.PosposRegions.regions_one_instance (ζ = 1, λ = -1): (Surf one_pos (-1)).dsRegions = {region, regionMinus}; i₂ ⟨leafPt0 baseU, _⟩ ∈ region (the point of the cut leaf at height 0); i₁ ⟨hsTorusLoopJ 1 0, hsTorusWJ_subset_M₁ one_pos (hsTorusLoopJ_mem 0)⟩ ∈ regionMinus; region ≠ regionMinus",
+    "No new hypothesis is introduced: every theorem is stated for all ζ > 0 and all λ, so the instance is the specialisation above."
+  ],
+  "extra_decls": [
+    "GX.PosposRegions.i₁_mem_regPiece_iff",
+    "GX.PosposRegions.i₂_mem_regPiece_iff",
+    "GX.PosposRegions.singPiece_eq",
+    "GX.PosposRegions.dsPart_eq_regPiece",
+    "GX.PosposRegions.bandPart",
+    "GX.PosposRegions.bandDS_eq",
+    "GX.PosposRegions.isPreconnected_bandDS",
+    "GX.PosposRegions.bandPart_eq",
+    "GX.PosposRegions.isPreconnected_bandPart",
+    "GX.PosposRegions.j₁_mem_bandPart",
+    "GX.PosposRegions.i₂_mem_of_mem_W",
+    "GX.PosposRegions.leaf_mem_closure",
+    "GX.PosposRegions.range_i₂_subset_closure",
+    "GX.PosposRegions.imageHomeo",
+    "GX.PosposRegions.isConnected_image",
+    "GX.PosposRegions.of_mem_K",
+    "GX.PosposRegions.hsTorusWJ_subset_M₁",
+    "GX.PosposRegions.hypPart_subset_M₁",
+    "GX.PosposRegions.isConnected_hypPart"
+  ],
+  "kb_proposals": [
+    "To show a union R = A ∪ B connected when B lies in the closure of a connected A, use IsPreconnected.subset_closure; for a point of a subtype V, closure_subtype turns membership in a closure into membership in the ambient closure of the image, where an explicit continuous curve (here hsDSPt true (-t, τ0), t ↓ 0) gives it.",
+    "The (F, τ) coordinates of W_I and W_J (hsTorusDSHomeo b, inverse hsDSPt b) give connectedness of any F-band as the image of an interval times ℝ, with no new topology.",
+    "In the surgered surface, the piece of a point is read off its representative: i₁_mem_regPiece_iff and i₂_mem_regPiece_iff (GX.PosposRegions) reduce every part (dsPart, hypPart) to sets of the torus and of V; ι₁ '' (Subtype.val ⁻¹' H) ≃ₜ H for H off K (imageHomeo) transports the torus's annuli.",
+    "In a rintro/obtain on a set-membership hypothesis you still need later, destructure `id h`, not `h`: obtain on h clears it."
+  ],
+  "notes": "New file only: scaffold/GXScaffold/BBS/HSPosposRegions.lean (namespace GX.PosposRegions), imports GX.BBS.HSPosposCausal and GX.BBS.HSTorusAnnuli, no Causal.* import (causal_import_gate ok). One import line added to scaffold/GXScaffold.lean (after GXScaffold.BBS.InteractionClauseOpen). Passes lake env lean -DwarningAsError=true, sets no linter option; elaborates after `import GX` with no name clash; `lake build GXScaffold.BBS.HSPosposRegions` built only this module; `lake env lean scaffold/GXScaffold.lean` clean at the time of the check (the two concurrent closers had not yet added their import lines). 0 sorry, standard axioms only. Ready to graduate to GX/BBS/HSPosposRegions.lean by git mv. The route follows N60 sec. 2 with one precision: the closure step for the cut leaf uses the curve (F, τ) = (-t, τ0) in the coordinates of hsTorusDSHomeo true rather than a boost family (no continuity-in-rapidity lemma exists for HS.boost)."
+}

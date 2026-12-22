@@ -999,3 +999,13 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0994](entries/0994-to-get-a-ccc-with-a-prescribed-base-poin.md) | pattern | To get a CCC with a prescribed base point use GX.PosposSurvival.exists_ccc_of_isoFutLeafRe |
 | [0995](entries/0995-an-hs-isomorphism-with-source-univ-pushe.md) | pattern | An HS-isomorphism with source univ pushes CCCs forward (GX.PosposSurvival.isClosedCausalCu |
 | [0996](entries/0996-rerunning-hsposposleafreturn-leafreturn.md) | pattern | Rerunning HSPosposLeafReturn.leafReturn's proof with an existential conclusion exceeds the |
+| [0997](entries/0997-to-show-a-union-r-a-b-connected-when-b-l.md) | pattern | To show a union R = A ∪ B connected when B lies in the closure of a connected A, use IsPre |
+| [0998](entries/0998-the-f-coordinates-of-w-i-and-w-j-hstorus.md) | pattern | The (F, τ) coordinates of W_I and W_J (hsTorusDSHomeo b, inverse hsDSPt b) give connectedn |
+| [0999](entries/0999-in-the-surgered-surface-the-piece-of-a-p.md) | pattern | In the surgered surface, the piece of a point is read off its representative: i₁_mem_regPi |
+| [1000](entries/1000-in-a-rintro-obtain-on-a-set-membership-h.md) | pattern | In a rintro/obtain on a set-membership hypothesis you still need later, destructure `id h` |
+| [1001](entries/1001-to-glue-an-open-set-to-itself-along-an-e.md) | pattern | To glue an open set to itself along an embedded open set by an involution, use GX.TauDoubl |
+| [1002](entries/1002-dec-297-s-surface-is-gx-posposboth-s-the.md) | pattern | DEC-297's surface is GX.PosposBoth.S₂, the τ-double of PosposCausal.Sp minus i₁ '' τK over |
+| [1003](entries/1003-the-sign-bookkeeping-of-the-double-is-gx.md) | pattern | The sign bookkeeping of the τ-double is GX.PosposBoth.OverPos / OverNeg (a class with a re |
+| [1004](entries/1004-in-a-theorem-whose-statement-does-not-me.md) | pattern | In a theorem whose statement does not mention a section variable such as hζ, a term-mode p |
+| [1005](entries/1005-to-get-a-limit-at-the-diagonal-for-the-i.md) | pattern | To get a limit at the diagonal for the inverse of the label pair, write labelPairVec (bdPt |
+| [1006](entries/1006-to-reuse-leafreturn-s-first-arc-without.md) | pattern | To reuse leafReturn's first arc without its exit hypothesis, apply the side lemma a second |

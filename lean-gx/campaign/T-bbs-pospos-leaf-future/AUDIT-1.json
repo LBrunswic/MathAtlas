@@ -1,0 +1,27 @@
+{
+  "target": "T-bbs-pospos-leaf-future",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Research target, row partial, nothing marked. No backtick-bold label in the module docstring; the docstring says 'No label is marked' and lists what bbsrem:pospos claims beyond this file. Checked against colI_v1.tex l.2160-2171 and the roadmap block (1)-(5). (1) iterate_leafReturn: the roadmap's statement for any u0 with hsTorusX u0 > 0 and any P fixing u0. baseU and parab l satisfy both (hsTorusX_baseU, parab_smul_baseU), so it is a real generalisation. (2) exists_first_exit: holds for every v and gives the first n by Nat.find, so it is stronger than the roadmap's version with v != baseU. (3) photon_end: assumes v != u0, P v in exitArc and P v != B_zeta u0. P v != u0 is derived (twisted_ne_u0), so this is the roadmap's (3), generalised to any u0 and P. q = bandMap (bandPt h) is definitionally i1 of the orbit class (bandMap_bandPt_eq, rfl). photon_end_mem_closure gives the roadmap's 'every neighbourhood' form, and photon_end gives more (a monotone ray in range i1 converging to q). (4) leafEnds_future matches the roadmap's either/or: the u0 end is excluded, so only B_zeta u0 remains. (5) survival_never_exits is existential, with a CCC. The instance is concrete and non-vacuous. leafEnd_one_instance proves -1 < -tanh(1/4), and v = [1:1] != baseU. P_{-1} v = [3:1] = C^{-1} pt(1/2) lies in pt''[e^{-1},1] because e^{-1} < 1/2 (exp_neg_one_lt_half), and it is not the end pt(e^{-1}) (pt_injective). So the first exit is n = 0 and photon_end applies with a < b. The ray c t is the band image of pairPt points of dS^2, not the boundary photon q, so the Tendsto statement is not trivially met. The closer's finding on roadmap (2) is TRUE. mem_exitArc_parab_iff is proved, from P_l = C^{-1} S R_{-l}^{-1} C (frameC_mul_slUpper) and S sending pt''[1,e^zeta] onto pt''[e^{-zeta},1]. And the roadmap's condition 'w in E zeta 1' is not equivalent to it. At the instance's v = [1:1], w = frameC [1:1] = [0 : sqrt 2] = pt 0, which is not in E 1 1 = pt''[1,e], yet P_{-1} v is on the exit arc. The roadmap told the closer to state such a frame fact, and the closer classifies it as a frame fact, not a paper error. The checklist rows that now read 'stronger' or 'generalised' ((1), (2), (3)) are accurate: in each, a hypothesis of the roadmap was dropped or generalised, and none was added. The reading of 'joins the two boundary components' (future accumulation on a photon of regPiece .bdPlus, cut leaf only, past half and boundary circles not identified) is disclosed as a reading in REPORT hypotheses/questions and in SCOPE (a)-(c), and the row is partial."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSPosposLeafEnds.lean` exits 0 with no output (7.5 s). The one grep hit for 'sorry' is docstring prose (l.12, '0 `sorry`'). I ran #print axioms on a scratch copy in the session scratchpad, since deleted, covering the 14 REPORT decls and leaf_to_band, rel_band_leaf, mem_regPiece_of_isIso, twisted_ne_u0 and vLeafEnd_exit. Every one gives [propext, Classical.choice, Quot.sound]. Scope: git status for this target shows only the new scaffold file and this campaign directory. The modified lean-gx/scaffold/GXScaffold.lean adds the imports of HSPosposRegions and HSPosposBoth, which belong to other targets; this file's import is not added there."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafEnds.lean:697-700, 812-814; docstring l.48-50; REPORT hypotheses[2]",
+      "what": "leafEnds_future and leafEnd_one_instance drop photon_end's monotonicity clause (c t ->+ c t' for t <= t'), using the pattern `hc, -, hT`. Yet the docstring's (4) says the leaf runs to q 'as in (3)', and the REPORT's reading of 'ends at the photon q' includes 'monotone for IsoFutLeafRel'. The assembled and instance statements are weaker than the reading the REPORT describes. They still meet the roadmap's (4), which only asks for accumulation.",
+      "fix": "Carry the monotone clause into leafEnds_future and leafEnd_one_instance: it is already available from photon_end, and in the assembly the first conjunct only needs the transitivity step. Alternatively, reword docstring (4) and the REPORT note so that the monotone ray is claimed for photon_end only."
+    }
+  ]
+}

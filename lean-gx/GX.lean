@@ -220,6 +220,9 @@ import GX.BBS.HSLabelCausal
 import GX.BBS.PosposConjugacy
 import GX.BBS.HSPosposIso
 import GX.BBS.HSPosposCausal
+import GX.BBS.HSPosposRegions
+import GX.BBS.HSPosposBoth
+import GX.BBS.HSPosposLeafEnds
 import GX.BBS.HSTorusSwap
 import GX.BBS.HSPosposSurvival
 import GX.BBS.GerochRegular

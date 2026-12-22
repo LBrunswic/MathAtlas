@@ -1,0 +1,33 @@
+{
+ "target": "T-bbs-pospos-both",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Research target, row partial, no mark: the module docstring writes `bbsrem:pospos` with no ** mark (grep finds no **`bbsrem:pospos`**), and SCOPE (b) says what the remark claims that the file does not prove: causality of the surgered surface, the closed F2 leaves of the positive surgery, every F2 leaf joining the two boundary components, the necessity claim of bbsprop:hyphyp. Faithfulness to DEC-297 checked by reading the construction. S2 = Causal.Gluing k (k ∘ σ), with O = Sp minus i1 '' τK, k = i1 ∘ incl : M0 -> O, M0 = (K ∪ τK)ᶜ, σ = swap on M0. Copy 1's torus point m is identified with copy 2's torus point swap m. So copy 2's cut leaf, which borders copy 2's torus points near K, sits next to copy 1's torus near τK, and copy 2 leaves out i1 '' τK, which corresponds to K and is already cut out of copy 1. The surface is therefore torus minus (K ∪ τK), plus the strip at K glued by P_λ, plus the strip at τK. faithful_spec/decomposition prove the three-piece disjoint decomposition. strip_one proves the first strip is glued by P_λ. strip_two proves the second is R_π V glued by R_π P_λ R_π⁻¹ = τ P_λ τ⁻¹, which is DEC-297's surface. both_spec, read conclusion by conclusion, matches the roadmap's items (2)-(4) and (6): k and k∘σ are embeddings of structures; T2 and sing = ∅; T is an IsIso with source univ, an involution with T ∘ ι1 = ι2, and τ on the torus part; DI and DJ are open, disjoint, with T '' DI = DJ, DI nonempty; and the de Sitter cover holds for every atlas chart of S2. data_spec matches item (1). The only hypotheses are 0 < ζ and an arbitrary λ. The REPORT marks the l.2168 sign as weakened (not used, holds for every λ), which is correct: the Lean assumes less. TauDouble.double_spec (the generic form) has satisfiable hypotheses, and they are instantiated (isIsoEmbedding_k, isIsoEmbedding_σ, σ_σ, separation). Required instance: both_one_instance at ζ = 1, λ = -1 and λ = 1, built from one_instance_at. It is a closed statement about the concrete S2 with no hypotheses: T2, sing = ∅, T∘T = id, T '' DI = DJ and T '' DJ = DI, DI and DJ disjoint, and ∃ p ∈ DI with T p ∈ DJ. The witness p comes from region_nonempty (a concrete point i2 of leafPt0 on the cut leaf), so the instance is present and not vacuous. region is PosposCausal.region: the strip plus the band of dS² ∩ {X > 0}, which is the D' of DEC-296."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSPosposBoth.lean` exits 0 with no output. The only `sorry` in the file is the word in the docstring (l.12). #print axioms was run on a scratchpad copy with probes appended, since deleted. both_spec, faithful_spec, data_spec, strip_one, strip_two, both_one_instance, TauDouble.double_spec, cover_DI_DJ, t2Space_S₂, S₂, Tsym, DI and DJ all depend only on [propext, Classical.choice, Quot.sound]. As instructed, lake build was not run."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold.lean:13-14",
+   "what": "The working-tree diff of the scaffold root adds two import lines, GXScaffold.BBS.HSPosposRegions and GXScaffold.BBS.HSPosposBoth, but the REPORT claims one. The HSPosposRegions line belongs to the sibling target T-bbs-pospos-regions (its own campaign directory and file are also untracked), so it is not this closer's edit, but the two targets share one modified file.",
+   "fix": "When this leftover work is merged, commit the scaffold root together with both modules (or stage only the HSPosposBoth line with this target), so that no committed import points at a file that has not been committed."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposBoth.lean:66-75",
+   "what": "The hypothesis checklist writes a bare ✓ where kb 0006 (lean-causal) asks for `✓ carried`, and on the sign row it writes 'not decided' where kb 0006 asks for `⚠ weakened` (the REPORT does use 'weakened'). Cosmetic: the content is true.",
+   "fix": "Optional: write '✓ carried' and '⚠ weakened (not used: every λ)' at graduation."
+  }
+ ]
+}
