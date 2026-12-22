@@ -11079,3 +11079,153 @@ author's.
   `B_ζ w ∉ exitArc` fails to be `leafReturn` read backwards.
 - **§ 5:** the wedge chart's next split writes `dγ₀` at a point of `c̃` as the holonomy of the wedge
   link.
+
+## N61 (2026-12-22) — after `HSPosposBoth`, `HSPosposRegions` and `HSPosposLeafEnds`: the four pieces N60 left waiting are ready, two of them with a corrected step (the past exit condition, the neighbourhood that separates the completed double); « every leaf » reduces to the leaves through the cut leaf; the « in other words » of `bbsdef:Hcausal` is false for closed surfaces and for HS-spheres, by the quotient of the HS-torus by its own involution; the regular part of `ℬ` compared with `E/⟨γ₀⟩`
+
+*The planner's entry (plan of 2026-12-22, BBS, fifty-fourth), for T-bbs-pospos-both-causal,
+T-bbs-pospos-both-regions, T-bbs-pospos-both-complete and T-bbs-pospos-leaf-past (refined, ready),
+the new targets T-bbs-pospos-leaf-cover, T-bbs-hcausal-pillow and T-bbs-ads-btz-regular-part
+(ready), T-bbs-pospos-leaf-every, T-bbs-pospos-both-assembly, T-bbs-hcausal-pillow-sphere and
+T-bbs-ads-btz-space (planned), and the refinement of T-bbs-hcausal-sphere. **[p]** quotes
+`papers/bbs/legacy/labeled/colI_v1.tex` (line breaks of the source dropped); **[l]** quotes or names
+a strict declaration of lean-gx at the hub's `HEAD` fded464c; **[d]** quotes
+`registers/DECISIONS.md`. **[r]** is the planner's reasoning; nothing here is compiled. OQ-175,
+OQ-176, the sign of the « negative way » (l.2168), the « positive tachyons » and « not
+differentially » (l.2028) are untouched. No earlier entry is edited; § 1 corrects N60 § 3 and § 4
+completes N60 § 1.*
+
+### Sources
+
+- [p] l.2169–2171: « every leaf of the new foliation $\cF_{2}$ in the new singular surface joins the
+  two boundary components of the de Sitter region, which is therefore causal. »
+- [p] l.1120–1125: « In other words, a singular HS-surface is causal if the following singularity
+  types are excluded: » « space-like or light-like singularities of degree $\geq 4$, » « Misner
+  singularities. »
+- [p] l.1382–1383: « In other words, the regular part of $\mathcal{B}$ is isometric to the quotient
+  $E/\langle\gamma_{0}\rangle$. »
+- [p] l.1387–1388: « this follows that $\mathcal{B}$ is homeomorphic to the product of a 2-sphere
+  with the real line in which $c_+$ and $c$ can be naturally considered respectively as the future
+  singularity and the past singularity. »
+- [d] DEC-231: « (e) the « in other words » of bbsdef:Hcausal is the statement for SINGULAR LINES
+  (isCausalLine_iff): a singular line is causal iff its link's suspension is; the version for closed
+  HS-surfaces and HS-spheres is a distinct statement, recorded as an open target. »
+- [l] `GX/BBS/HSPosposLeafEnds.lean` l.203 `mem_exitArc_parab_iff`: `P_λ u ∈ exitArc ζ baseU ↔
+  (R ζ 1 (−λ))⁻¹ • frameC • u ∈ E ζ 1`; l.314 `coe_pairPt_eq`, for `t ∈ Ioo (α − 1) α`; l.282
+  `pairVec_ne_zero`, for all `t`.
+- [l] `GX/BBS/HSPosposBoth.lean` l.214 `TauDouble.t2Space`, whose hypotheses are an open
+  `N ⊇ frontier (range k)` with `k w ∈ N → k (σ w) ∉ N`, for any Hausdorff `Y`.
+- [l] `GX/BBS/HSTorusModel.lean` l.1465 `hsTorusQuotient_spec`: compact, Hausdorff, `sing = ∅`, …,
+  `HasCCC ∧ ¬ IsCausal`. `GX/BBS/HSTorusSwap.lean` l.516 `swap_spec`.
+- [l] `GX/BBS/HSCausal.lean`, checklist: « closed surfaces undecided, an open target ».
+- [l] `GX/BBS/AdSTachyonGlue.lean`, module docstring: « the regular part of `ℬ`; its comparison with
+  `adsBTZ` is not asked ».
+
+### Outcome
+
+**§ 1. The past half: the exit condition is at the label itself [r].** Write `B = B_ζ`. The backward
+step is `w ↦ P⁻¹ B w`, and it is `leafReturn` at `P⁻¹ B w`, so it is defined while `B w ∉ exitArc`.
+Put `u = P⁻¹ B w` in `mem_exitArc_parab_iff`: `B w ∈ exitArc` iff `R⁻¹ C P⁻¹ B w ∈ E`. Since
+`C B⁻¹ P C⁻¹ = R⁻¹` (`frameC_conj_return`), `R⁻¹ C P⁻¹ B w = C w`. So the step is blocked exactly when
+`C w ∈ E ζ 1`. N60 § 3 wrote « while `R w′ ∉ E` », one step late. This is the mirror of the correction
+that T-bbs-pospos-leaf-future made for the future half, where the condition is `R⁻¹ C v ∈ E`.
+
+Destruction still holds: `C (P⁻¹B)ⁿ v = Rⁿ C v`, and the `R` clause of `destruction_sharp` gives the
+first `n`, which is `0` when `C v ∈ E`. Checked numerically at `ζ = 1`, `λ = −1` on 20000 labels. An
+instance with one real step: `v = [1 : −1]`, `C v = ∞ ∉ E 1 1`, then `P⁻¹Bv = [3 : −1]`, whose frame
+label is `2 ∈ [1, e]`.
+
+At the exit, the leaf over `B w = bdPt α` comes from the photon `−(B w)` of `∂ℍ²₋`. No new limit is to
+be computed: `pairVec α t = (cos π(α−t), cos π(α+t), sin π(α+t))` is continuous on `ℝ` and equals
+`−bdPt α` at `t = α − 1`. The exceptional end is `B w = u₀`. The end `B u₀` of the arc is excluded by
+`w ≠ u₀`; for the future half it was the other way round.
+
+**§ 2. The causality of `S₂` [r].** As N60 § 1. The converse needs one more line than its scope said:
+`exists_ccc_cutLeaf` gives `γ 0 ∈ region`, and the whole curve stays in `region` by the clopen
+argument, after which it lies in `O` and lifts.
+
+**§ 3. The regions of `S₂` [r].** The torus's hyperbolic part lies in `M₀` (it misses `K`, and `τ`
+preserves it), and `τ` sends it to itself, so the two copies share one hyperbolic region of each
+sign. « Adjacent » (l.2059) has no definition in the library. The target proves the checkable fact
+instead: the closures of `D′_I` and of the hyperbolic region of each sign share a regular photon,
+explicitly the classes of `B_{ζ/2} u₀` and of `−B_{ζ/2} u₀`.
+
+**§ 4. The completed double [r].** `Φ` is not needed to define it: `Φ ∘ i₁ = D.ι₁`, so
+`k_Y = D.ι₁` on `M₀`, for any cut chart `D`. The separation needs care. The neighbourhood `D.N` of the
+closed meridian that `HSPosposComplete` uses is cut out by the band `|F − F₀| < ζ`. That band contains
+hyperbolic points, and `τ` maps it to itself (`F ∘ R_π = −F`, `F₀ = 0`). So `k w` and `k (τ w)` can
+both lie in `D.N`, and it does not separate. A smaller neighbourhood does: `K` and `τK` are disjoint
+compacts, so there is an open `U ⊇ K` with `U ∩ τU = ∅`. The set `{m ∉ U}` is compact inside `M₁`, so
+its image is closed, and `N` = the complement of that image is open, contains the meridian, and meets
+the torus part only over `U`. The same `U` gives compactness: `C₀ = D.Space ∖ D.ι₁(τU)` is compact and
+the two copies of it cover the double.
+
+**§ 5. « Every leaf » [r].** The two halves start from a point of the cut leaf, so they say nothing of
+a leaf that misses it. None does. A point of `region` off the cut leaf is `pairPt (bdPt t) (bdPt β)`
+over the band, with `t₀ < t < t₂` (the angles of `u₀` and `B u₀`, both in `]−1/4, 1/4[`) and
+`t < β < t + 1`. If `β ≤ t₂`, then `β − 1 < t₀` and the past leaf reaches `t₀`. If `β > t₂`, the future
+leaf reaches `t₂`. Either way it meets the cut leaf (T-bbs-pospos-leaf-cover, for every `λ`). With the
+two halves this gives the printed sentence for every leaf, except that the leaves whose last label is
+an end of the arc run to the apices `x̄`, `ȳ` (T-bbs-pospos-leaf-every). The collars of the photon
+circles (N58 § 5) are not needed.
+
+**§ 6. The « in other words » of `bbsdef:Hcausal` is false for closed surfaces and for spheres [r].**
+*Closed surfaces.* The regular HS-torus is compact, has no singular point, so none of an excluded
+type, and has a closed causal curve. This is strict already (`hsTorusQuotient_spec`).
+
+*Spheres.* Let `S = (Ω/⟨B_ζ⟩)/τ`, with `τ` the involution induced by `R_π`. A fixed class `[σ]` has
+`R_π σ = B_ζⁿ σ`. On `dS² ∪ ∂ℍ²±` this gives `X(σ) = 0`, which `Ω` excludes. So `σ` is time-like, and
+`B_{nζ/2} σ = ± pole`. Hence `τ` has exactly four fixed points, the classes of `± pole` and
+`± B_{ζ/2} pole`. Near each of them `τ` is a rotation by `π`, so `S` is a singular HS-surface with four
+cone points of angle `π`. `0 = 2χ(S) − 4` gives `χ(S) = 2`: `S` is a sphere. Its singular points are
+time-like, so no excluded type occurs, and it is positive, since `π < 2π`. But `τ` exchanges the two
+de Sitter regions, so one of them, `D_I`, embeds in `S` with its closed causal curves. So `S` is an
+HS-sphere, positive, with no singularity of an excluded type, and not causal.
+
+What `S` is: two particles of cone angle `π` in each hyperbolic disc, whose total holonomy is the
+hyperbolic `B_ζ` (the product of two half-turns). Its regions are those of case (1) of `bbsthm:thierry`,
+one hyperbolic disc of each sign and one de Sitter annulus. It contradicts neither `bbsthm:thierry` nor
+`bbsprop:hyphyp`, which assume causality; it shows that this assumption is not a condition on the
+singularity types. The statement of record, for singular lines, is unchanged (DEC-231 (e)).
+T-bbs-hcausal-pillow proves everything but `S ≃ₜ 𝕊²`, which is T-bbs-hcausal-pillow-sphere.
+
+**§ 7. What the counterexample to `bbsprop:hyphyp` still needs.** The facts about `S̄₂` are one closer
+target, T-bbs-pospos-both-assembly. The statement of record needs three definitional choices, proposed
+here [r] and not decided:
+- « adjacent to a hyperbolic region `H` along a circle of photons `C` » (l.2059): `C` is a connected
+  component of `photonPart`, homeomorphic to `Circle`, contained in `closure T ∩ closure H`. In `S̄₂`
+  the photon circles contain the light-like apices, and `photonPart` includes them.
+- « the completion `H̄` » (l.2060): the `H̄` of l.1941–1942, `H` with the cuspidal singularities of its
+  closure; in `S̄₂` it is `H`.
+- « homeomorphic to the disk »: homeomorphic to `ℝ²` (`GX.IsOpenDisk`, DEC-293).
+
+**§ 8. `ℬ` [r].** Both sides of l.1382–1383 are strict: `(adsTachyonW φ₁ hδ h2δ).glued` and `adsBTZ`.
+The comparison is the map induced by `w ↦ [w]` on `W` and on the strip. It is compatible because the
+gluing map is `γ₀` below `P₁` and the identity above, and bijective because the rapidities of `W` and
+of the strip meet modulo `ζ` exactly on the overlap when `2δ ≤ ζ`. The sentence of l.1387–1388 is
+topological. As a statement about the quotient space of the closure of `W` in `ũAdS₃`, it does not need
+the charts at `c`, `c₊`: `(u, y, φ) ∈ [−1, 1] × ℝ × [φ₁, φ₁ + ζ]` maps properly onto that closure and
+onto `𝕊² × ℝ` with the same fibres.
+
+**§ 9. Targets re-read and not moved.** T-bbs-ads-wedge-chart (the holonomy of `dγ₀` at a point of `c̃`
+is not written), T-bbs-s6-stable (no member of `𝒦` near the lines with a form the push-off reads;
+DEC-307 and DEC-310 only give the metrics a home), T-bbs-s45-hs-classification and
+T-bbs-orbit-surface-topology (collars, Poincaré–Hopf with tangency at the boundary, Poincaré–Bendixson),
+T-bbs-ctc-vertex-curves and T-bbs-vertex-germ-rigidity-general (open mathematics). T-bbs-layer-home is
+an umbrella; its two real blockers are now among its dependencies.
+
+**§ 10. Rulings.** None is needed for the seven ready targets. To be settled under DEC-213 before their
+targets move: the three choices of § 7, and, for T-bbs-ads-btz-space, that the space `ℬ` of record for
+l.1387–1388 is the topological quotient of the closure of `W` by `p ∼ γ₀ p` on `P₁`, an extension of
+DEC-280 (a) to the two lines.
+
+### What would settle this entry
+
+- **§ 1:** `HSPosposLeafPast.lean` compiled, with the instance `v = [1 : −1]`.
+- **§§ 2–4:** `HSPosposBothCausal.lean`, `HSPosposBothRegions.lean`, `HSPosposBothComplete.lean`
+  compiled. § 4 is *refuted* if a point of the closed meridian lies in the closure of the image of
+  `{m ∉ U}`.
+- **§ 5:** `HSPosposLeafCover.lean` compiled. *Refuted* by a point of `region` whose leaf never meets
+  the cut leaf.
+- **§ 6:** `HSTorusPillow.lean` compiled, then the homeomorphism with `𝕊²`. *Refuted* if `τ` has a
+  fixed point other than the four, or if the loop in `D_I` becomes constant in `S`.
+- **§ 8:** `AdSBTZRegularPart.lean` compiled, with the instance `φ₁ = 0`, `ζ = 1`, `δ = 1/2`.

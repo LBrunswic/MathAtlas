@@ -2684,3 +2684,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - bbsrem:pospos stays partial; the sign of l.2168 is the author's. The three bbs restatement entries blocked on OQ-116/120/131 (ruled since) were reverted to found for /restate.
 - gates: lean-gx ✓, roadmap ✓; commits d35a77c5 b3a495cf (+ statuses)
 - next: T-bbs-pospos-both-causal, -both-complete, -both-regions, -leaf-past, as `wave` gives them.
+
+## 2026-12-22 23:21 · plan (BBS, fifty-fourth)
+- planner: N61. Ready, seven closers in lean-gx:
+  - T-bbs-pospos-both-causal, -both-complete, -both-regions, -leaf-past, refined against the graduated Lean. Corrected: leaf-past's exit condition is at the label itself (N60 was one step late); D.N does not separate the completed double, a smaller neighbourhood does;
+  - T-bbs-pospos-leaf-cover: every leaf of the region meets the cut leaf;
+  - T-bbs-hcausal-pillow: the torus modulo its involution, a candidate refutation of bbsdef:Hcausal's « in other words » for HS-spheres (on paper only so far);
+  - T-bbs-ads-btz-regular-part: the glued W is E/⟨γ₀⟩.
+- Planned: leaf-every, both-assembly, hcausal-pillow-sphere, ads-btz-space.
+- DEC-314 (readings for the counterexample to bbsprop:hyphyp) and DEC-315 (the space ℬ), delegated.
+- To curate at the next integration: bbsrem:pospos's blocked_on is stale (surgery in both components done, photon collars not needed).
+- gates: roadmap ✓, registers ✓ (no Lean), atlas ✓; the full hub gate was not run
+- next: `roadmap.py wave --owner closer`: both-causal, hcausal-pillow, leaf-past (without --owner, five master and builder targets fill the wave and only one closer is chosen)
