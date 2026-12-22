@@ -1,0 +1,44 @@
+{
+ "target": "T-bbs-hcausal-pillow",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsdef:Hcausal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The refutation is genuine for closed (compact) surfaces. Unmarked, status partial, the definition GX.SingularHSStructure.IsCausal and the strict library untouched. (1) Notions: S satisfies GX.IsSingularHSSurface in full (Hausdorff surface, discrete sing, local model e(L) at each singular point); the paper's class (l.949-952) adds only « oriented », which is not a Lean field and is not stated for S, but holds: chart changes are in SO_0(1,2), which preserves the orientation of HS^2 (l.621-623, « Hence any HS-surface is oriented »), swap is induced by rotPi in SO_0(1,2), and adding four points to an oriented surface keeps it orientable. Not a gap in the mathematics; a disclosure point (finding 1). (2) IsExcluded is l.1123-1124; not_isExcluded_of_isIso quantifies over every circle L, developing data and local isomorphism, at either apex, and also excludes delta^k, k >= 4; every link at p-bar has type .timelike b pi (linkType_of_isApexLink). It is not « one good link exists ». (3) loop is IsClosedCausalCurve of the quotient structure itself (pillow hζ, atlas pushAtlas of the marked torus along orbitMk): future causal in charts, period 1, not constant (injOn_DI); it avoids the four points (checked separately through IsFutureCausalCurve.notMem_sing). (4) fixedSet_eq is a set equality on the whole torus, for every real ζ; ncard 4 for ζ > 0; pillow is the DEC-281 quotient by {1, swap}, free off the four points, two-to-one near them; cone angle pi, no link regular. (5) pillow_one_instance is concrete at ζ = 1, as documented."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/HSTorusPillowApex.lean:45 and :52-62; lean-gx/campaign/T-bbs-hcausal-pillow/REPORT.json findings[0], questions[1]",
+   "what": "Orientation is not disclosed where the refutation is. The printed class (l.949) is « an oriented surface »; the checklist row « a singular HS-surface (l.1120) » is ticked « in full » and the Apex SCOPE is silent, while only the first file's SCOPE (b) says that S oriented is not stated. REPORT says « no reading was needed for the refutation », and the finding meant for the author does not mention it. The refutation stands (orientation follows from the SO_0(1,2)-atlas, l.621-623), but that step is argued, not formalized.",
+   "fix": "Add to the Apex checklist/SCOPE and to findings[0]: orientation of S is not formalized; it follows from the SO_0(1,2)-valued atlas (l.621-623; swap is induced by rotPi in SO_0(1,2)) and extends over the four points. Replace the last clause of questions[1] accordingly."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-hcausal-pillow/REPORT.json findings[0]; lean-gx/scaffold/GXScaffold/Lorentz/HSTorusPillowApex.lean:54-60",
+   "what": "The finding for the author does not say that the case of HS-spheres is open here. l.1109-1112 introduces the definition for « HS-surfaces ... corresponding to singular points », and l.963-964 makes the links of points of a singular AdS manifold homeomorphic to the 2-sphere, so an author can answer that the sentence was meant for spheres. Only the REPORT's notes and the Lean SCOPE (b) say that S homeomorphic to S^2 is not proved. No declaration or docstring claims « HS-sphere ».",
+   "fix": "Append to findings[0]: « that S is a sphere is not proved (T-bbs-hcausal-pillow-sphere); for HS-spheres, the links of l.963-964 and l.1109-1112, nothing is claimed yet ». Cite these lines in SCOPE (b)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/HSTorusPillowApex.lean:55-56; lean-gx/campaign/T-bbs-hcausal-pillow/REPORT.json findings[1]",
+   "what": "« The regular HS-torus already refutes it (GX.hsTorusQuotient_spec) »: the cited declaration gives compact, Hausdorff, sing = empty, HasCCC and not IsCausal, but not GX.IsSingularHSSurface for the torus, and no declaration in GX or the scaffold does. The claim is true (the auditor proved the missing statement in a few lines from isTopologicalSurface_of_forall_chart and hsTorusQuotient_sing), but the citation does not carry it.",
+   "fix": "Add isSingularHSSurface_hsTorusQuotient to HSTorusPillow.lean and cite it beside hsTorusQuotient_spec, or write that this last step is immediate and not stated."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-hcausal-pillow/REPORT.json findings[0], sentence « Causality of a surface is not a condition on its singularity types alone »",
+   "what": "This is a gloss that no cited declaration states: what is proved is that excluding the listed types does not imply causality. The gloss needs two surfaces with the same types, one causal and one not (true with no singular point, HS^2 against the torus; not shown for the types of S).",
+   "fix": "Replace by « excluding the listed singularity types does not make a surface causal », or cite the pair HS^2 / regular torus."
+  }
+ ]
+}

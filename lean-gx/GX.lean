@@ -313,5 +313,7 @@ import GX.Lorentz.DSTriangleCircles
 import GX.Lorentz.DSTriangleApex
 import GX.Lorentz.ThierryWhiteBlack
 import GX.Lorentz.StaticDomainCauchy
+import GX.Lorentz.HSTorusPillow
+import GX.Lorentz.HSTorusPillowApex
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

@@ -93,7 +93,7 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
 | « CCC » (l.1116) | ⚠ reading (SCOPE (a), (b)): a closed future causal curve of the regular de Sitter region, causal in the hyperboloid model of `dS²` |
 | « a singularity of degree `≥ 4` » (l.1116) | ✓ (DEC-231 (c)) a point of `𝒮` with some link at `p̄` of degree `≥ 4` (space-like, light-like, or trivial holonomy `δᵏ`); then every link at `p̄` is (`HasHighDegreeAt.forall`) |
 | « the suspension `𝔢(L)` of the associated circle » (l.1117) | ⚠ for every developing data `Δ` (SCOPE (d)); for some: `isCausalLine_iff_exists` |
-| « in other words » (l.1120–1125) | ✓ for singular lines (DEC-231 (e)): `isCausalLine_iff`, both directions proved (the apex degree through HSApexDegree); ✗ read for arbitrary non-compact singular HS-surfaces (`exists_isSingularHSSurface_sing_empty_hasCCC`, a finding; closed surfaces undecided, an open target) |
+| « in other words » (l.1120–1125) | ✓ for singular lines (DEC-231 (e)): `isCausalLine_iff`, both directions proved (the apex degree through HSApexDegree); ✗ read for arbitrary non-compact singular HS-surfaces (`exists_isSingularHSSurface_sing_empty_hasCCC`, a finding) and for closed ones (GX.Lorentz.HSTorusPillowApex, a finding; HS-spheres an open target) |
 | « Misner singularities » (l.1124) | ✓ `C.linkType = .misner` (HSClassification) |
 | the CTC of a Misner bigon (l.1059–1063) | ✓ `hasCCC_of_misner` (a CCC; that it is time-like is not stated) |
 
@@ -124,8 +124,9 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
   HS-surface (l.948–952 asks no compactness), « in other words » fails: the regular part of a Misner
   `𝔢(L)` is an HS-surface without singularities which has a CCC
   (`exists_isSingularHSSurface_sing_empty_hasCCC`). The example is the Misner neighbourhood with its
-  singular point cut out; whether the sentence holds for closed surfaces or HS-spheres (l.780,
-  l.1862) is not decided here (DEC-231 (e): a distinct statement, an open target). The reading of
+  singular point cut out. For closed surfaces, positive ones included, the sentence fails too
+  (`GX.Lorentz.HSTorusPillowApex`); for HS-spheres (l.780, l.1862) it is not decided (DEC-231 (e): a
+  distinct statement, an open target). The reading of
   record is the singular-line form (DEC-231 (e); the definition's second sentence, the context of
   l.1109–1112): it is `isCausalLine_iff`, proved in both directions (`not_hasCCC_of_deSitter`,
   T-bbs-hcausal-tachyons; `not_hasHighDegreeAt`, T-bbs-hcausal-apex-degree).
