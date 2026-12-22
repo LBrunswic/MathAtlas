@@ -2696,3 +2696,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - To curate at the next integration: bbsrem:pospos's blocked_on is stale (surgery in both components done, photon collars not needed).
 - gates: roadmap ✓, registers ✓ (no Lean), atlas ✓; the full hub gate was not run
 - next: `roadmap.py wave --owner closer`: both-causal, hcausal-pillow, leaf-past (without --owner, five master and builder targets fill the wave and only one closer is chosen)
+
+## 2026-12-22 23:54 · wave of 3 · T-bbs-pospos-both-causal, T-bbs-pospos-leaf-past, T-bbs-hcausal-pillow
+- T-bbs-pospos-both-causal: closed (bbsrem:pospos stays partial); audit minor (round 1), fixed. DEC-297's S₂ is causal iff λ < −tanh(ζ/4); otherwise a CCC in each surgered region. The CCCs are not shown to be leaves of 𝓕₂.
+- T-bbs-pospos-leaf-past: closed (bbsrem:pospos stays partial); audit minor (round 1), fixed. The past half for the leaves through the cut leaf, by N61's corrected exit condition.
+- T-bbs-hcausal-pillow: closed; audit minor (round 1), fixed. FINDING: the « in other words » of bbsdef:Hcausal (l.1120–1125) is false for closed surfaces, connected and positive ones included. Orientation (l.949) is argued, not formalized; HS-spheres are not claimed (T-bbs-hcausal-pillow-sphere). Registered as found for /restate, so T-restate-held-curation no longer has bbsdef:Hcausal to seed.
+- Citation: the « negative way » is on l.2169, not l.2168; fixed in the strict docstrings and the curation. DEC-297, DEC-314 and N61 keep l.2168 (append-only records).
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, hub: all green (make rc 0)
+- commits: a95958d2 (citations) 64195f6f dfbfe5c9 6affa0a1, ledgers ac0d2d14
+- wall time: 23:23–23:54; agents in parallel: 3
+- next: `wave --owner closer`: both-complete, both-regions, then leaf-cover or ads-btz-regular-part
