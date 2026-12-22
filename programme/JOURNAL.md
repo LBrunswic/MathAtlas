@@ -1686,3 +1686,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - Still open: OQ-95, OQ-96, OQ-97, OQ-145, and the three needs-ruling targets with no OQ row (C⁰ metrics, Lipschitz metrics, the c-ext-connexe scaffold sorry); the author asked for the details of each.
 - gates: registers ✓, roadmap ✓, tests ✓ (172), blueprint rebuilt, hub: all gates green, no new red
 - next: T-pkg-smooth-lorentz (master), then T-lor-metric-causality and T-lor-exp-convex
+
+## 2026-12-22 · ruling DEC-308 · the gluing field is hereditary
+- The author ruled OQ-95: the sheaf gluing on every open set (DEC-308). No Lean in this step.
+- T-abs-gluing-design stays planned: its question on the non-gluing objects is OQ-96, still open, and OQ-107/108 bear on it. The refactor (retype, field, ladder reading, binders) waits behind it.
+- next: T-pkg-smooth-lorentz (master); on OQ-96, the gluing design
