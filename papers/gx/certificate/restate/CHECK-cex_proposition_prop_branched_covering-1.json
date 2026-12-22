@@ -1,0 +1,47 @@
+{
+ "label": "cex:proposition_prop_branched_covering",
+ "round": 1,
+ "anchor": [
+  "GX.cex_branched_covering_composition",
+  "GX.cexS_not_isSkeletal",
+  "GX.dense_qDisc_image_cexS"
+ ],
+ "rewritten_sha256": "d6bab4dc48e75a5ced5cca32c0cdeff3743ce8fbed167ed788691d56e2acf515",
+ "verdict": "faithful",
+ "hypotheses": [
+  {
+   "lean": "hd : IsDenseFamilyY₀ r θ (cexY₀ = {0<r, 0<θ<1}); hr : ∀ n, 0 < r n",
+   "rewrite": "(r_n,θ_n) dense in Y₀ = {r>0, θ∈]0,1[}",
+   "ok": true
+  },
+  {
+   "lean": "cexS_not_isSkeletal: apex ∈ closure S, apex ∉ S, ¬IsSkeletal S",
+   "rewrite": "S not skeletal (apex in closure, not in S)",
+   "ok": true
+  },
+  {
+   "lean": "IsSkeletal (insert apex S) ∧ SLSC (S'ᶜ) ∧ S'ᶜ nonempty",
+   "rewrite": "S' skeletal, Y∖S' non-empty and slsc",
+   "ok": true
+  },
+  {
+   "lean": "∀ y₀ ∉ S': IsBranchedCovering base, branchingLocus = S', q '' branchingLocus = insert 0 (q '' S) ≠ q '' S, IsBranchedCovering qDisc, ¬IsBranchedCovering (qDisc ∘ base)",
+   "rewrite": "for any base point: p branched covering with Y∖ord_p Y = S', q(Y∖ord_p Y)=q(S)∪{0} ≠ q(S), q (α=1, (r,θ)↦re^{2iπθ}) branched covering, q∘p not a branched covering",
+   "ok": true
+  },
+  {
+   "lean": "dense_qDisc_image_cexS",
+   "rewrite": "q(S) dense in Z",
+   "ok": true
+  }
+ ],
+ "conclusion_ok": true,
+ "refutation_answered": true,
+ "findings": [
+  {
+   "severity": "minor",
+   "what": "Point 6: the last sentence chains 'q(S) dense; hence q(Y∖ord_p Y) not skeletal, and q∘p is not a branched covering'. The non-skeletality follows (q(S)∪{0} is countable and dense, hence not closed), and q∘p not a branched covering is proved directly, but read as an inference it goes through the printed (i)⇒(ii) of prop:branched_covering_composition, which the register itself shows false; the corrected proposition needs the closure (here all of Z).",
+   "fix": "Justify through the closure: the closure of q(Y∖ord_p(Y)) is Z, which is not skeletal (and Z₁ = ∅ is trivially slsc), or state that q∘p is not a branched covering without 'hence'."
+  }
+ ]
+}
