@@ -14,7 +14,7 @@ surgered surface, which this file does not build. 0 `sorry`, standard axioms onl
 > But if the surgery is performed in the negative way, with a sufficiently big parabolic
 > element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
 > foliation $\cF_{2}$ in the new singular surface joins the two boundary components of the de
-> Sitter region, which is therefore causal. (l.2168–2171)
+> Sitter region, which is therefore causal. (l.2169–2171)
 
 ## Main declarations
 
@@ -55,7 +55,7 @@ Data as `GX.BBS.PosposReturnMap`: `ζ > 0`, `z₀ > 0`, `λ ∈ ℝ`, `GX.Pospos
 
 * **(a) Not here.** The surgered surface, its foliation `𝓕₂` and the reading of the return map on
   it (T-bbs-pospos-leaf-return), and the causality of the surgered region (N57 § 6).
-* **(b) Not decided.** Which sign of `λ` is the printed « negative way » (l.2168): every statement
+* **(b) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169): every statement
   is in `λ`, both signs covered (for `λ ≤ 0` survival always holds).
 * **(c) Nothing printed is asserted or refuted**: « sufficiently big » is read, in this frame, as
   `λz₀ > tanh(ζ/4)`, and proved sharp.

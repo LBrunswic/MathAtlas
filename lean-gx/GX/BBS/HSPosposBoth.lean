@@ -71,7 +71,7 @@ first under the involution τ of the torus induced by the rotation by π of the 
 | Hausdorff (a surface) | ✓ `t2Space_S₂` |
 | `T` an HS-automorphism, `T ∘ T = id`, `T ∘ ι₁ = ι₂`, `τ` on the torus part | ✓ `isIso_Tsym`, `both_spec` |
 | `D′_I`, `D′_J = T '' D′_I` open, disjoint, covering the de Sitter part | ✓ `isOpen_DI`, `isOpen_DJ`, `disjoint_DI_DJ`, `Tsym_image_DI`, `cover_DI_DJ` |
-| the sign of the « negative way » (l.2168) | not decided: every statement holds for every `λ` |
+| the sign of the « negative way » (l.2169) | not decided: every statement holds for every `λ` |
 | generic form for any `Y` (recommended) | ✓ `TauDouble.double_spec`, hypotheses an embedding of structures `k`, an involution `σ` which is one, the separation property; instance: `PosposBoth.isIsoEmbedding_k`, `PosposBoth.isIsoEmbedding_σ`, `PosposBoth.σ_σ`, `PosposBoth.separation` |
 
 ## SCOPE (disclosed)

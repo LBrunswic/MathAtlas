@@ -50,7 +50,7 @@ claims no printed sentence. 0 `sorry`, standard axioms only.
 
 | roadmap (T-bbs-pospos-regions) / N60 § 2 | here |
 |---|---|
-| `Surf hζ λ`, every `ζ > 0`, every `λ` | ✓ no hypothesis on `λ`; the sign of l.2168 is not used |
+| `Surf hζ λ`, every `ζ > 0`, every `λ` | ✓ no hypothesis on `λ`; the sign of l.2169 is not used |
 | (1) `(Surf).dsPart = region ∪ regionMinus` | ✓ `dsPart_eq` |
 | (2) `region` connected; `region = ι₁(band part) ∪ ι₂(ℓ)` | ✓ `isConnected_region`, `region_eq` |
 | (3) `regionMinus = ι₁ '' (orbitMk '' W_J)`, an annulus, connected | ✓ `regionMinus_eq` (as `ι₁ '' (val ⁻¹' D_J)`: `ι₁` is defined on `M₁`), `regionMinusAnnulus`, `isConnected_regionMinus` |
@@ -63,7 +63,7 @@ claims no printed sentence. 0 `sorry`, standard axioms only.
 
 * **(a) Not here** (roadmap block): that `D′` is itself an annulus (a mapping torus of `P_λ` on the
   cut leaf; N60 § 2 writes no route); the doubly surgered surface of DEC-297
-  (T-bbs-pospos-both-regions); which sign of `λ` is the printed « negative way » (l.2168).
+  (T-bbs-pospos-both-regions); which sign of `λ` is the printed « negative way » (l.2169).
 * **(b) « The two boundary components of the de Sitter region »** (l.2170–2171) are not identified:
   the photon part of the surgered surface is not described here.
 * **(c) Nothing printed is asserted or refuted.**

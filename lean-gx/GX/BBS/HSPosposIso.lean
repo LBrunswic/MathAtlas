@@ -58,7 +58,7 @@ surgered surface and its causality, not this identification. 0 `sorry`, standard
 | `ζ > 0`, `λ ≠ 0`, the link data and cut chart of `pospos_complete` | ✓ `pospos_complete_iso` (the core `isoMap_spec` takes any `CutChart` over any `u₀` with `X u₀ > 0` and any `P` fixing `u₀` with a uniform twist: ⚠ weakened) |
 | `leafReturn` transported, `P = parab λ` | ✓ in `pospos_complete_iso` |
 | instance `ζ = 1`, `λ = 5`, `v = vFive`, `Φ (ι₂ (ℓV vFive)) ∉ {x̄, ȳ}` | ✓ `five_iso_instance` |
-| the sign of the printed « negative way » | not decided (l.2168, the author's) |
+| the sign of the printed « negative way » | not decided (l.2169, the author's) |
 
 ## SCOPE (disclosed)
 
@@ -66,7 +66,7 @@ surgered surface and its causality, not this identification. 0 `sorry`, standard
   it asserts nothing printed. The definitional choice of T-bbs-pospos-complete SCOPE (a) stands, now
   with the isomorphism to DEC-296's `Space` proved.
 * **(b) Not here.** The foliations and causality of the completed surface beyond the transported
-  return; which sign of `λ` is the printed « negative way » (l.2168).
+  return; which sign of `λ` is the printed « negative way » (l.2169).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `IsOpenMap.of_nhds_le`, `IsOpenEmbedding.of_continuous_injective_isOpenMap`,

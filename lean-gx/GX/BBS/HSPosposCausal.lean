@@ -7,7 +7,7 @@ import GX.BBS.HSPosposIso
 
 Research target `T-bbs-pospos-causal` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N58 § 2,
 piece (iii) of T-bbs-pospos-surgery's (d)): the causality claim of `bbsrem:pospos`
-(`papers/bbs/legacy/labeled/colI_v1.tex` l.2168–2171), for the surgered surface of DEC-296
+(`papers/bbs/legacy/labeled/colI_v1.tex` l.2169–2171), for the surgered surface of DEC-296
 (`GX.PosposGlue.surgered` at `u₀ = [1 : 0]`, `P = PosposGlue.parab λ`). **No label is marked**:
 `bbsrem:pospos` also claims the necessity of positivity in `bbsprop:hyphyp`, the CCCs of the
 positive surgery and that every leaf of `𝓕₂` joins the two boundary components, none of which this
@@ -16,7 +16,7 @@ file proves. 0 `sorry`, standard axioms only.
 > But if the surgery is performed in the negative way, with a sufficiently big parabolic element,
 > the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new foliation
 > $\cF_{2}$ in the new singular surface joins the two boundary components of the de Sitter region,
-> which is therefore causal. (l.2168–2171)
+> which is therefore causal. (l.2169–2171)
 
 ## Main declarations (namespace `GX.PosposCausal`)
 
@@ -87,7 +87,7 @@ file proves. 0 `sorry`, standard axioms only.
 * **(b) Readings.** « Causal » for a region is `bbsdef:Hcausal` for the open sub-surface
   (`restrictTo`): no singular point (`surgered` is regular) and no CCC; the headline is stronger
   (no CCC of the whole surface passes through `D′`). Which sign of `λ` is the printed « negative
-  way » (l.2168) is not decided: everything is stated in `λ`, for the regime `λ < −tanh(ζ/4)` of
+  way » (l.2169) is not decided: everything is stated in `λ`, for the regime `λ < −tanh(ζ/4)` of
   `PosposThreshold`/`HSPosposLeafReturn` SCOPE (b).
 * **(c) Not here.** That every leaf of `𝓕₂` joins the two boundary components (a properness
   statement, N58 § 5); the closed `1`-leaf below the threshold; the necessity claim of

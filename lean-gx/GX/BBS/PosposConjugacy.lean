@@ -6,7 +6,7 @@ import GX.BBS.QuotientCircle
 
 Research target `T-bbs-pospos-conjugacy` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`
 N58 § 2, piece (ii) of the causality of the surgered de Sitter region of `bbsrem:pospos`,
-`papers/bbs/legacy/labeled/colI_v1.tex` l.2168–2171). No label is marked: `bbsrem:pospos`
+`papers/bbs/legacy/labeled/colI_v1.tex` l.2169–2171). No label is marked: `bbsrem:pospos`
 (unmarked) claims the surgered surface and the causality of its de Sitter region, which this
 file does not build; it proves the real-line conjugacy that the time function `φ(ũ) − φ(ṽ)` of
 N58 § 2 needs. 0 `sorry`, standard axioms only.
@@ -14,7 +14,7 @@ N58 § 2 needs. 0 `sorry`, standard axioms only.
 > But if the surgery is performed in the negative way, with a sufficiently big parabolic
 > element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
 > foliation $\cF_{2}$ in the new singular surface joins the two boundary components of the de
-> Sitter region, which is therefore causal. (l.2168–2171)
+> Sitter region, which is therefore causal. (l.2169–2171)
 
 ## Main declarations
 
@@ -59,7 +59,7 @@ N58 § 2 needs. 0 `sorry`, standard axioms only.
 
 * **(a) Not here.** The surgered region, the time function `ψ = φ(ũ) − φ(ṽ)` and its monotonicity
   (T-bbs-pospos-causal), the label arc (T-bbs-ds-label-causal).
-* **(b) Not decided.** Which sign of `λ` is the printed « negative way » (l.2168): every statement
+* **(b) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169): every statement
   is in `λ`.
 * **(c) Nothing printed is asserted or refuted.**
 * **(d) Imports.** `GX.BBS.QuotientCircle` is imported besides `GX.BBS.PosposThreshold`, to reuse

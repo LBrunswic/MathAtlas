@@ -9,12 +9,12 @@ N60 § 3, N59 § 4): the future half, on the cut leaf, of the sentence of `bbsre
 (`GX.PosposCausal.Surf hζ λ`, `u₀ = baseU = [1 : 0]`, `P = PosposGlue.parab λ`). **No label is
 marked**: `bbsrem:pospos` claims much more (the past half, the two boundary components, the
 causality, the necessity of positivity in `bbsprop:hyphyp`), and which sign of `λ` is the printed
-« negative way » (l.2168) is not decided here. 0 `sorry`, standard axioms only.
+« negative way » (l.2169) is not decided here. 0 `sorry`, standard axioms only.
 
 > But if the surgery is performed in the negative way, with a sufficiently big parabolic
 > element, the closed leaves of $\cF_{2}$ in $T$ are destroyed, and every leaf of the new
 > foliation $\cF_{2}$ in the new singular surface joins the two boundary components of the de
-> Sitter region, which is therefore causal. (l.2168–2171)
+> Sitter region, which is therefore causal. (l.2169–2171)
 
 ## Main declarations
 
@@ -75,7 +75,7 @@ Namespace `GX.PosposLeafEnds`. `v_n = (B_ζ⁻¹ P)ⁿ v` is `GX.PosposLeafEnds.
 | (4) either the photon end, or some `P_λ v_n` is an end of the exit arc | ✓ `leafEnds_future`, with the first `n`; the end can only be `B_ζ u₀` |
 | (5) `λ ≥ −tanh(ζ/4)`: the fixed label never reaches the exit arc | ✓ `survival_never_exits`, with the CCC through `ℓpt v` |
 | instance `ζ = 1`, `λ = −1`, one explicit `v` with its photon end `q ∈ regPiece .bdPlus` | ✓ `leafEnd_one_instance`, `v = [1 : 1]` |
-| state in `λ`, do not decide the sign of l.2168 | ✓ not decided |
+| state in `λ`, do not decide the sign of l.2169 | ✓ not decided |
 
 ## SCOPE (disclosed)
 
@@ -93,7 +93,7 @@ Namespace `GX.PosposLeafEnds`. `v_n = (B_ζ⁻¹ P)ⁿ v` is `GX.PosposLeafEnds.
 * **(c) Not here.** The past half (T-bbs-pospos-leaf-past), the ends at the apices, the doubly
   surgered surface (T-bbs-pospos-both), « joins the two boundary components » as printed (the
   region's boundary circles), the causality.
-* **(d) Not decided.** Which sign of `λ` is the printed « negative way » (l.2168): every statement is
+* **(d) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169): every statement is
   in `λ`; the regime of (4) is `λ < −tanh(ζ/4)`.
 * **(e) Nothing printed is asserted or refuted.**
 
