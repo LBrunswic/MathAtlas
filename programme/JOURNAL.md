@@ -1697,3 +1697,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - T-abs-gluing-design moved planned → ready. OQ-107 and OQ-108 stay open; they concern ETT rows.
 - In roadmap/roadmap.toml, T-ett-gluing-curation and T-gx-causal-gluing-bump moved blocked → planned (their questions are ruled); both wait on T-abs-gluing-field.
 - next: T-abs-gluing-design and T-pkg-smooth-lorentz (master), then T-abs-gluing-retype
+
+## 2026-12-22 · rulings DEC-310 to DEC-313 · three targets ready
+- The author ruled: C⁰ and Lipschitz metrics live in the package Lorentz, on manifolds (DEC-310); OQ-97 (b) (DEC-311); OQ-145, the amended lift (DEC-312); OQ-107 (b) (DEC-313). No Lean in this step.
+- T-abs-hoist-cbg-geometry moved blocked → ready. T-loc-c0-metric-causality and T-loc-lipschitz-plain moved needs-ruling → planned, behind T-pkg-smooth-lorentz and T-lor-metric-causality; the package's design carries the metric's regularity.
+- The two tamifying targets (BTZ, E_α) lose their open question; the next planning run rescopes and promotes them.
+- Still open for the programme: OQ-108 (Galileo), and T-abs-scaffold-c-ext-connexe (with OQ-94).
+- next: T-abs-gluing-design, T-pkg-smooth-lorentz (master), T-abs-hoist-cbg-geometry (closer)
