@@ -2675,3 +2675,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - Planned: leaf-past, both-causal, both-complete, both-regions; T-bbs-pospos-counterexample (planner).
 - gates: roadmap ✓ (no Lean), atlas ✓
 - next: wave of the three (lean-gx)
+
+## 2026-12-22 · merge of interrupted work · T-bbs-pospos-regions, T-bbs-pospos-both, T-bbs-pospos-leaf-future
+- The /atlas-team sessions of 2026-12-05 died before integrating; their files sat uncommitted and unleased. Merged at the author's request from an /ett-programme session.
+- T-bbs-pospos-regions: audit clean (AUDIT-1 of 12-05). The de Sitter regions of DEC-296's surface are region and regionMinus (dsRegions_eq). Graduated.
+- T-bbs-pospos-both: audited today, minor (checklist wording). DEC-297's τ-double S₂, Hausdorff, regular, an involution exchanging D′_I and D′_J. Graduated.
+- T-bbs-pospos-leaf-future: the file needed no fixes; REPORT written and audited today, minor (the monotone ray is claimed for photon_end only; docstring and REPORT reworded). The roadmap's exit condition was one step early in the library's frame (mem_exitArc_parab_iff). Graduated.
+- bbsrem:pospos stays partial; the sign of l.2168 is the author's. The three bbs restatement entries blocked on OQ-116/120/131 (ruled since) were reverted to found for /restate.
+- gates: lean-gx ✓, roadmap ✓; commits d35a77c5 b3a495cf (+ statuses)
+- next: T-bbs-pospos-both-causal, -both-complete, -both-regions, -leaf-past, as `wave` gives them.
