@@ -1871,3 +1871,16 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - closed statements: sbierski-mghd 7 of 19, sbierski-schwarzschild 9 of 30, ers-predictability 2 of 32
 - ladder: 474/474 pairs. gates: lean-causal ✓ (21032), lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
 - next: the pin of lean-lorentz; T-loc-quasilinear-slice, T-lor-linear-wave-uniqueness, T-loc-vacuum-definitions, T-abs-gluing-pre-planes, T-lad-record-cbg-restart
+
+## 2026-12-23 · wave of 8 · T-lor-linear-wave-uniqueness, T-loc-quasilinear-slice, T-loc-quasilinear-local-development, T-loc-quasilinear-achronal-overlap, T-loc-quasilinear-uniqueness, T-loc-vacuum-definitions, T-abs-gluing-pre-planes, T-lad-record-cbg-restart, T-lad-record-ers-union
+- T-lor-linear-wave-uniqueness (layer 3): uniqueness across a spacelike hypersurface for linear and quasilinear wave equations, by a Carleman estimate. ERS cite it; nothing is cited here. False across a null hypersurface (example).
+- T-loc-quasilinear-slice, -local-development, -achronal-overlap, -uniqueness (layer 3): ERS 1802.03020 Prop 4.63, Thm 4.64, Remark 4.67, Cors 4.68, 4.69, 4.71, Lemma 4.72, Cor 4.73, as printed, marked, with no cited hypothesis and no open question behind them. Two developments over a spiral domain show that connectedness cannot be dropped from Thm 4.64.
+- Remark 4.74 stays partial: its theorem is proved, but « improve » is a reading (OQ-190); the audit removed the mark its author had proposed.
+- T-loc-vacuum-definitions (layer 3): Sbierski 1309.7591 Defs 2.1 to 2.4 and 3.5 as printed, marked; Remark 2.5 partial (OQ-191).
+- T-abs-gluing-pre-planes (layer 1, exclusive): group 4 of 6. Two ladder targets: six consequences recorded.
+- lean-lorentz pinned at the lean-causal of its hoisted modules.
+- four modules were written by auditors and read by others before any mark. Several remarks on the papers were withdrawn as unfair.
+- closed statements: sbierski-mghd 12 of 19, sbierski-schwarzschild 9 of 30, ers-predictability 10 of 32
+- ladder: 474/474 pairs, 166 consequences. gates: lean-causal ✓ (21096), lean-lorentz ✓ (4962), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
+- asked of the author: OQ-186, 188, 189, 190, 191, and the graduation of the Geroch engine
+- next: a planning run
