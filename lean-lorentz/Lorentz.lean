@@ -34,3 +34,4 @@ import Lorentz.Ricci
 import Lorentz.SecondFundamentalForm
 import Lorentz.InitialData
 import Lorentz.CommonDevelopments
+import Lorentz.Constraints

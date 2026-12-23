@@ -1,0 +1,156 @@
+{
+ "target": "T-lor-constraints",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/Constraints.lean",
+  "scaffold/LorentzScaffold/Constraints/Calculus.lean",
+  "scaffold/LorentzScaffold/Constraints/GaussCodazzi.lean",
+  "scaffold/LorentzScaffold/Constraints/Tensor.lean",
+  "scaffold/LorentzScaffold/Constraints/Hypersurface.lean",
+  "scaffold/LorentzScaffold/Constraints/Development.lean",
+  "scaffold/LorentzScaffold/Constraints/Examples.lean",
+  "campaign/T-lor-constraints/Probe.lean",
+  "campaign/T-lor-constraints/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.Constraints; every file also passes lake env lean -DwarningAsError=true",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound for the 24 declarations of Probe.lean (probe.log)",
+ "labels": [],
+ "conventions": {
+  "printed": "Maximal_GHD2.tex:353-358: \\bar R - |\\bar k|^2 + (tr \\bar k)^2 = 0 (:355); \\bar\\nabla^i \\bar k_{ij} - \\bar\\nabla_j tr \\bar k = 0 (:356)",
+  "scalar curvature": "R = b^{ij} Ric_{ij}, Ric(v,w) = tr(u -> R(u,v)w), R(u,v)w = nabla_u nabla_v w - nabla_v nabla_u w - nabla_[u,v] w (Lorentz/Ricci/Curvature). The paper gives no convention. Test: hyperboloid_scalarCurvature gives -d(d-1), which fixes the sign: with the other one the hyperboloid's data (d >= 2) would fail the first equation.",
+  "k": "the package's k(v,w) = g(nabla_v N, w). The equations are invariant under k -> -k: InitialData.satisfiesVacuumConstraints_neg_iff",
+  "contractions": "formTrace b T = b^{ij}T_{ij}; formNormSq b T = b^{il}b^{jm}T_{ij}T_{lm}; divergence contracts the derivative with the first index (k is symmetric)",
+  "signature": "(-,+,...,+)"
+ },
+ "items": [
+  {
+   "item": "(1) scalar curvature, trace, norm, divergence, d tr of (g,k) and the predicate",
+   "status": "closed",
+   "decls": [
+    "Lorentz.InitialData.scalarCurvature",
+    "Lorentz.InitialData.trace",
+    "Lorentz.InitialData.normSq",
+    "Lorentz.InitialData.divergence",
+    "Lorentz.InitialData.dTrace",
+    "Lorentz.InitialData.SatisfiesVacuumConstraints",
+    "Lorentz.InitialData.scalarCurvature_eq_chart",
+    "Lorentz.InitialData.trace_eq_chart",
+    "Lorentz.InitialData.normSq_eq_chart",
+    "Lorentz.InitialData.divergence_eq_chart",
+    "Lorentz.InitialData.dTrace_eq_chart",
+    "Lorentz.InitialData.dTrace_apply",
+    "Lorentz.InitialData.satisfiesVacuumConstraints_iff_chart",
+    "Lorentz.InitialData.SatisfiesVacuumConstraints.congr",
+    "Lorentz.InitialData.neg",
+    "Lorentz.InitialData.satisfiesVacuumConstraints_neg_iff"
+   ],
+   "hypotheses": [],
+   "note": "trace and norm are algebraic on T_x; scalar curvature and divergence are computed in the preferred chart at x and proved equal to their value in every chart of the smooth maximal atlas. dTrace is mfderiv of the trace, equal to tr(nabla_w k)."
+  },
+  {
+   "item": "(2) Theorem 2.6 as named propositions, Theorems 2.7 and 2.8 from them",
+   "status": "closed, conditional on the cited Theorem 2.6",
+   "decls": [
+    "Lorentz.VacuumDevelopmentExists",
+    "Lorentz.VacuumLocalTheory",
+    "Lorentz.vacuumLocalTheory_iff",
+    "Lorentz.vacuum_constraints_exists_isMaximalGHD",
+    "Lorentz.VacuumLocalTheory.exists_isMaximalGHD",
+    "Lorentz.VacuumLocalTheory.exists_common_extension"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Theorem 2.6 (:403), Choquet-Bruhat 1952",
+     "here": "named hypothesis, cited",
+     "note": "VacuumDevelopmentExists is the first half; the second is the existing VacuumCommonDevelopment. VacuumLocalTheory is the whole theorem, on data satisfying the constraints; for 1 <= d and d+1 = dim E it is equivalent to the conjunction of the two."
+    },
+    {
+     "paper": "connected manifold",
+     "here": "carried",
+     "note": "T2Space, SecondCountableTopology, ConnectedSpace on Sig. T2 cannot be dropped from the cited proposition: Sig embeds in a Hausdorff M. Second countability would follow by hand from the metric and connectedness; it is asked, not derived."
+    },
+    {
+     "paper": "d >= 1, dimension d+1",
+     "here": "carried",
+     "note": "1 <= finrank K and finrank K + 1 = finrank E are hypotheses of the theorems and antecedents inside the two propositions."
+    }
+   ]
+  },
+  {
+   "item": "(3) examples both ways",
+   "status": "closed",
+   "decls": [
+    "Lorentz.flatData_satisfiesVacuumConstraints",
+    "Lorentz.hyperboloidData",
+    "Lorentz.hyperboloidData_second",
+    "Lorentz.hyperboloidData_satisfiesVacuumConstraints",
+    "Lorentz.hyperboloid_scalarCurvature",
+    "Lorentz.flatDataWith_satisfies_iff",
+    "Lorentz.umbilicData_satisfies_iff",
+    "Lorentz.umbilicData_not_isGHD",
+    "Lorentz.shearData_hamiltonian",
+    "Lorentz.shearData_not_satisfies"
+   ],
+   "hypotheses": [],
+   "note": "(F, <.,.>, c<.,.>) satisfies the constraints iff c = 0 or d <= 1 (first equation fails). k = <a,x> b tensor b, a orthogonal to b, both nonzero: the first equation holds and the second fails."
+  },
+  {
+   "item": "(4) Gauss and Codazzi; data with a vacuum GHD satisfy the constraints",
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsNormalAlong.covHess_eq",
+    "Lorentz.IsNormalAlong.deriv_normal_eq",
+    "Lorentz.IsNormalAlong.curvature_eq",
+    "Lorentz.IsNormalAlong.ricci_normal_eq",
+    "Lorentz.IsNormalAlong.trace_ricci_eq",
+    "Lorentz.Metric.IsSpacelikeHypersurface.initialData_gauss",
+    "Lorentz.Metric.IsSpacelikeHypersurface.initialData_codazzi",
+    "Lorentz.Metric.IsSpacelikeHypersurface.satisfiesVacuumConstraints_initialData",
+    "Lorentz.IsGHD.satisfiesVacuumConstraints"
+   ],
+   "hypotheses": [
+    {
+     "paper": "embedding onto a Cauchy surface",
+     "here": "weakened",
+     "note": "an injective smooth spacelike immersion of codimension 1; the time orientation enters by the unit normal only"
+    }
+   ],
+   "note": "For every smooth g: R - |k|^2 + (tr k)^2 = tr(iota^* Ric) + Ric(N,N), and div k(w) - d(tr k)(w) = Ric(d iota w, N). Proved in charts by differentiating Gauss's formula, without Gaussian coordinates. The uncontracted equations (curvature_eq) are stated in coordinates only, not as tensors on Sig."
+  }
+ ],
+ "extra_decls": [
+  "Lorentz.raise",
+  "Lorentz.formTrace",
+  "Lorentz.formNormSq",
+  "Lorentz.covDerivForm",
+  "Lorentz.scalarCurvIn",
+  "Lorentz.divIn",
+  "Lorentz.hasFDerivAt_formTrace",
+  "Lorentz.formTrace_pullback",
+  "Lorentz.formNormSq_pullback",
+  "Lorentz.covDerivForm_pullback",
+  "Lorentz.scalarCurvIn_pullback",
+  "Lorentz.divIn_pullback",
+  "Lorentz.formIn",
+  "Lorentz.contDiffAt_formIn",
+  "Lorentz.formIn_eventuallyEq",
+  "Lorentz.trace_eq_add"
+ ],
+ "findings": [
+  "Not an error of the paper: Maximal_GHD2.tex:354-358 gives no convention for the sign of the curvature, nor for that of k. The second does not matter; the first is the usual one (Ric positive on round spheres).",
+  "The remark « by hand » in the docstring of Lorentz.CommonDevelopment (Lorentz/InitialData.lean:175-178) and in its checklist (:45) is now a theorem: IsGHD.satisfiesVacuumConstraints, vacuumLocalTheory_iff (d >= 1).",
+  "Texts to update at graduation: Lorentz/InitialData.lean:43-45, :54-55, :80-81, :177-178; Lorentz/SecondFundamentalForm/Uniqueness.lean:25-26 (« Neither is in the package »); Lorentz/VacuumRestart/LocalUniqueness.lean:28, :36; kb 0035, last item."
+ ],
+ "questions": [
+  "OQ-186 stays open. The hypothesis on given data of Theorem 2.8 can now be replaced by the printed Theorem 2.6 (VacuumLocalTheory); whether that is the form of record is the author's."
+ ],
+ "kb_proposals": [
+  "The constraint equations: InitialData.SatisfiesVacuumConstraints; in a chart, satisfiesVacuumConstraints_iff_chart; on a flat space, flatDataWith_satisfies_iff; from a vacuum development, IsGHD.satisfiesVacuumConstraints. Replaces the last item of 0035.",
+  "To cite Theorem 2.6 of Sbierski as printed use VacuumLocalTheory E K; vacuumLocalTheory_iff splits it into VacuumDevelopmentExists and VacuumCommonDevelopment.",
+  "Submanifold equations: work in charts with IsNormalAlong B f n z (Gauss's formula covHess_eq, Weingarten deriv_normal_eq, curvature_eq); Metric.IsSpacelikeHypersurface.isNormalAlong gives it at each point. No Gaussian coordinates are needed.",
+  "A field of bilinear forms on a manifold with no signature (a Riemannian metric, k): formIn T e, contDiffAt_formIn, formIn_eventuallyEq, the analogues of Metric.coordIn. On T_x use formAt T x: TangentSpace has no norm instance, and formTrace needs one."
+ ],
+ "notes": "Development.lean is stated with the spacetimes and Sig in the universe of E; Hypersurface.lean with M and Sig in one universe, as InitialData.lean. No existing file was edited. The hyperboloid's data are not shown to have a development (that would need its Cauchy development, the interior of the future cone)."
+}

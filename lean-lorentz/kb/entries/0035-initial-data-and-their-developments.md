@@ -9,4 +9,4 @@ created: 2026-12-23
 - From one development on, dataClass P D is the jetClass of that development (dataClass_eq_jetClass): prove a statement for a first jet, then carry it with IsGHD.sameJet and IsGHD.of_sameJet.
 - An open set of M that is a development, read as a manifold: isGHD_restrict. That it is connected: IsTimelikeCauchyOn.connectedSpace.
 - dim K + 1 = dim E is part of IsGHD: take it from isSpacelikeHypersurface.finrank_add_one, and the finite dimension of K from finiteDimensional_model; do not ask them.
-- The constraint equations are not defined. « Given initial data there exists a GHD » is not a statement of the package: a theorem that needs a development takes one as hypothesis and says so.
+- « Given initial data there exists a GHD » is VacuumDevelopmentExists E K, for data with InitialData.SatisfiesVacuumConstraints (entry 0036). A theorem on given data that needs only their development takes that development as hypothesis and says so.

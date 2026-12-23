@@ -170,8 +170,10 @@ The second fundamental form is `Metric.IsSpacelikeHypersurface.secondFundamental
 Initial data are `InitialData K Sig`, with no spacetime (`Lorentz/InitialData.lean`), and a development of them is `IsGHD D s ι`, on the
 manifold `M` itself; Hausdorff and connected stay instance arguments. The cited hypothesis of a vacuum theorem on data is
 `VacuumCommonDevelopment E K`, Theorem 2.6 of Sbierski, second half, as printed; it is equivalent to `VacuumLocalUniqueness`
-(`vacuumCommonDevelopment_iff`). The constraint equations are not defined, so the first half of Theorem 2.6 has no statement in the package:
-a theorem that needs a development takes one.
+(`vacuumCommonDevelopment_iff`). The constraint equations are a predicate on data, `InitialData.SatisfiesVacuumConstraints`
+(`Lorentz/Constraints/`), not a field of `InitialData`. Theorem 2.6 as printed, both halves, for data that satisfy them, is `VacuumLocalTheory E K`;
+it is `VacuumDevelopmentExists E K ∧ VacuumCommonDevelopment E K` (`vacuumLocalTheory_iff`), since the data of a vacuum development satisfy
+the constraints. Tensor fields on `Sig` are read in charts by `formIn`, and the scalar curvature is `ḡ^{ij} Ric_{ij}`, positive on round spheres.
 
 A common development of two developments of the same data is an open set of the first with its map, `IsCommonGHD`
 (`Lorentz/CommonDevelopments.lean`), Sbierski's Def 2.4; the maximal one is the one that contains the others.

@@ -40,9 +40,9 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 |---|---|
 | `Ric(g) = 0` | ✓ carried: `IsRicciFlat` |
 | Theorem 2.6, second half (Choquet-Bruhat) | ⚠ `VacuumCommonDevelopment E K`, a named hypothesis, cited |
-| Theorem 2.6, first half: the data have a GHD | ⚠ a hypothesis of Theorem 2.8, on the given data only |
+| Theorem 2.6, first half: the data have a GHD | ⚠ a hypothesis of Theorem 2.8, on the given data only; from the printed statement in `Lorentz/Constraints/Development.lean` |
 | `ḡ` Riemannian, `k̄` symmetric, smooth | ✓ carried, in `InitialData` |
-| the constraint equations | ⚠ weakened: not asked. By hand, data with a vacuum development satisfy them (Gauss, Codazzi) |
+| the constraint equations | ⚠ weakened: not asked. Data with a vacuum development satisfy them, `IsGHD.satisfiesVacuumConstraints` (`Lorentz/Constraints/`) |
 | `ι^* g = ḡ`, `ι^* k = k̄`, for the future normal | ✓ carried; `k(v, w) = g(∇_v N, w)`, the paper gives no sign |
 | `ι` an embedding, `ι(M̄)` a Cauchy surface | ✓ carried; for the inextendible piecewise smooth timelike curves |
 | `M`, `M̄` connected; `M` Hausdorff, time oriented | ✓ carried; second countability is derived |
@@ -52,11 +52,11 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 ## SCOPE (disclosed)
 
 * **Theorem 2.6 is cited, both halves.** For data satisfying the constraints its first half gives the development that Theorem 2.8
-  takes as a hypothesis. The constraint equations are not defined in the package.
+  takes as a hypothesis. The constraint equations, Theorem 2.6 as printed (`VacuumLocalTheory`) and Theorem 2.8 from it are in
+  `Lorentz/Constraints/`.
 * `IsGHD` does not contain « Hausdorff » and « connected », which are instance arguments of the theorems.
 * The spacetimes and `Sig` are in the universe of `E`.
-* Whether this is the form of record is OQ-186, open. As written on 2026-12-23 it asks about local uniqueness, the second half of
-  Theorem 2.6, and not about the first half, which Theorem 2.8 also takes as a hypothesis. OQ-183 (an embedding, or a unique one) does not matter here: the maps are unique
+* Whether this is the form of record is OQ-186, open. OQ-183 (an embedding, or a unique one) does not matter here: the maps are unique
   (`IsMaximalGHD.isUniversalIn`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -77,7 +77,8 @@ universe u v w
 
 /-! ### Initial data -/
 
-/-- **Initial data** `(Sig, ḡ, k̄)` (Sbierski 1309.7591, `Maximal_GHD2.tex:353–358`), the constraint equations apart: a smooth
+/-- **Initial data** `(Sig, ḡ, k̄)` (Sbierski 1309.7591, `Maximal_GHD2.tex:353–358`), the constraint equations apart, which are
+`InitialData.SatisfiesVacuumConstraints` (`Lorentz/Constraints/Tensor.lean`): a smooth
 Riemannian metric and a smooth symmetric 2-covariant tensor field on the manifold `Sig`, modelled on `K`. No spacetime enters. -/
 structure InitialData (K : Type w) [NormedAddCommGroup K] [NormedSpace ℝ K] (Sig : Type v) [TopologicalSpace Sig]
     [ChartedSpace K Sig] [IsManifold 𝓘(ℝ, K) 1 Sig] where
@@ -175,7 +176,7 @@ variable (E K) in
 /-- **Theorem 2.6 of Sbierski, second half, as printed** (`Maximal_GHD2.tex:403–408`; Choquet-Bruhat 1952), for a class `P` of
 metrics: « for any two GHDs of the same initial data, there exists a CGHD », a development of which both are extensions. The
 constraint equations and `d ≥ 1` are not asked; for `Ric = 0` and `d ≥ 1` this adds nothing, since the data of a vacuum
-development satisfy the constraints (by hand). A proposition, not a theorem of this library. -/
+development satisfy the constraints (`vacuumLocalTheory_iff`, `Lorentz/Constraints/Development.lean`). A proposition, not a theorem of this library. -/
 def CommonDevelopment (P : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M],
     Metric E M → Prop) : Prop :=
   ∀ {Sig : Type u} [TopologicalSpace Sig] [ChartedSpace K Sig] [IsManifold 𝓘(ℝ, K) 1 Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig]

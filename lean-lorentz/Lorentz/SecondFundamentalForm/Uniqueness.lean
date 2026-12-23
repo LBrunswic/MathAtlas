@@ -23,7 +23,7 @@ marked. Source: Sbierski 1309.7591, Thm 2.6 (`Maximal_GHD2.tex:403–408`):
    same (`sameDataAt_of_isMorOn` for the inclusion), and one needs that `A` is connected, and that `GloballyHyperbolicOn A` and `IsTimelikeCauchyOn A` pass to the manifold `A`: `isGHD_restrict` and
    `CommonDevelopment.localUniqueness`, in `Lorentz/InitialData.lean`.
 3. Initial data satisfy the constraint equations. For the data induced by a vacuum metric they follow from the equations of Gauss and
-   Codazzi. Neither is in the package; a form of Thm 2.6 that does not ask the constraints does not need them.
+   Codazzi: `Metric.IsSpacelikeHypersurface.satisfiesVacuumConstraints_initialData` (`Lorentz/Constraints/Hypersurface.lean`).
 4. The conclusion here is weaker than a CGHD: a morphism near each point. Nothing is needed.
 
 That the metrics have the same data, which was in the step 2 by hand of `Lorentz/VacuumRestart/LocalUniqueness.lean`, is now proved, and so is

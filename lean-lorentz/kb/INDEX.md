@@ -41,3 +41,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0033](entries/0033-the-two-notions-of-cauchy-surface.md) | pattern | The two notions of Cauchy surface, and when they agree |
 | [0034](entries/0034-the-second-fundamental-form.md) | pattern | The second fundamental form, and the data `(ḡ, k̄)` |
 | [0035](entries/0035-initial-data-and-their-developments.md) | pattern | Initial data and their developments |
+| [0036](entries/0036-the-constraint-equations.md) | pattern | The constraint equations, and the equations of Gauss and Codazzi |

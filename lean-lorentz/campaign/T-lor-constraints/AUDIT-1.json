@@ -1,0 +1,361 @@
+{
+ "target": "T-lor-constraints",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The constraint equations are the printed ones, Theorem 2.6 is stated as printed, and Theorems 2.7 and 2.8 follow from it as printed. The findings are missing sections of the docstring contract and texts that graduation makes stale.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the seven files and on Probe.lean; its output is identical to probe.log (24 declarations). No lake build."
+ },
+ "checks": {
+  "1_tensors": "By an independent computation in Lean (independent_check, no sorry, standard axioms), for ḡ = dr² + a(r)²dx² + b(r)²dy² and k̄ = p dr² + q a²dx² + s b²dy², all functions of r arbitrary: R̄ = -2(a''/a + b''/b + a'b'/(ab)); tr k̄ = p + q + s; |k̄|² = p² + q² + s²; div k̄ = (p' + (p-q)a'/a + (p-s)b'/b) dr. These are the textbook values. The round S³ (a = cos, b = sin) has R̄ = 6 = d(d-1), so the sign is the usual one. For the slice t = t₀ of -dt² + a²dx² + b²dy² + c²dz², by hand from these: ḡ is flat, k̄ has eigenvalues a'/a, b'/b, c'/c, constant on the slice, so the second equation holds and the first says that the sum of the products of two of them is 0; for Kasner it is ((Σp)² - Σp²)/t² = 0. Independence of the chart: scalarCurvature_eq_chart, divergence_eq_chart, dTrace_eq_chart in every chart of the smooth maximal atlas, trace_eq_chart and normSq_eq_chart in every C¹ chart. SatisfiesVacuumConstraints is the printed pair (:355, :356), the second on every vector.",
+  "2_theorem_2_6": "VacuumDevelopmentExists and VacuumLocalTheory read against :353-367 and :403-406: smooth ḡ positive definite, k̄ symmetric, constraints, Sig connected Hausdorff second countable, dimension d ≥ 1; the development smooth, connected, Hausdorff, time oriented, Ric = 0, of dimension d+1, with ι a smooth embedding onto a Cauchy surface of the whole M. Nothing is stronger than the cited theorem: it needs neither compactness nor completeness of Sig, since the development is made of small ones glued along Sig (from memory; Choquet-Bruhat 1952 is local, the global form is the one Sbierski prints and attributes to her). A Cauchy surface of the whole development is part of his Def 2.1. Small d, by hand: for d = 1 the constraints hold for every k̄, and -dt² + (1 + t k)²dx² near t = 0, k = k(x) the eigenvalue, is a flat development, also on a circle, so the proposition is true; for d = 2 vacuum is flat and it is the fundamental theorem of hypersurfaces; for d = 0 it is empty by its antecedent. So it is not contradictory. Universes: Sig, M, E in one universe, K in any; no loss, M can be taken inside Sig × ℝ.",
+  "3_theorems": "vacuumLocalTheory_iff: right, for d ≥ 1 and d + 1 = dim E; the passage from the printed theorem to VacuumCommonDevelopment uses that the data of a vacuum development satisfy the constraints and derives Hausdorff and second countable for Sig. VacuumLocalTheory.exists_isMaximalGHD: its hypotheses are Theorem 2.6 as printed, d ≥ 1, dim E = d + 1, and initial data as printed; its conclusion is the printed one, strengthened: the isometry preserves the time orientation, commutes with the embeddings and is unique. VacuumLocalTheory.exists_common_extension: the printed Theorem 2.7; the constraints and dim E = d + 1 are derived. So yes: given Theorem 2.6 exactly as printed, they are the printed theorems, in the readings disclosed (Cauchy surface of the timelike curves; spacetimes in one universe).",
+  "4_gauss_codazzi": "R̄ - |k̄|² + (tr k̄)² = tr_ḡ(ι^*Ric) + Ric(N,N) = R + 2 Ric(N,N), and div k̄ - d tr k̄ = Ric(·, N): signs and factors right. Not vacuum, both sides computed apart: g = e^{2tx}(-dt² + dx² + dy²), slice t = 0, where ḡ is flat and k̄ = x ḡ, N = ∂_t. Left sides by hand: 0 - 2x² + 4x² = 2x², and dx - 2dx = -dx. Right sides in Lean from the Christoffel map: 2x² and Ric(∂_x, N) = -1 (gauss_rhs, codazzi_rhs).",
+  "5_examples": "Right. The hyperboloid has k̄ = ḡ and R̄ = -d(d-1); (F, ⟨,⟩, c⟨,⟩) fails the first equation for c ≠ 0, d ≥ 2; ⟨a,x⟩ b♭⊗b♭ with a ⟂ b has |k̄|² = (tr k̄)² and fails the second only, since div k̄ = 0 and d tr k̄ = |b|² a♭.",
+  "6_scope": "git status: nothing of this target outside its files. No declaration duplicates a strict one.",
+  "7_simulation": "On a copy outside the repository: edits, move, graduation. Every old occurs once, in order. The seven modules, the root Lorentz.lean and the three edited strict files compile with -DwarningAsError=true; the two .toml files parse; the row of OQ-186 keeps its number of columns. tools/ledger_curate.py and tools/binder.py were not run."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Constraints/Calculus.lean, GaussCodazzi.lean, Examples.lean",
+   "what": "The docstring contract asks a hypothesis checklist and a SCOPE; these three files have neither.",
+   "fix": "Added (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Constraints/Tensor.lean, Hypersurface.lean",
+   "what": "No SCOPE section.",
+   "fix": "Added (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/InitialData.lean, SecondFundamentalForm/Uniqueness.lean, VacuumRestart/LocalUniqueness.lean; README.md, docs/DESIGN.md, kb 0035",
+   "what": "They say that the constraint equations are not defined, or that a step is by hand.",
+   "fix": "Replaced (graduation)."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/certificate, rows mghdthm:LocalTheory, CommonExtension, MGHD, the definition of a GHD; registers/DECISIONS.md, OQ-186",
+   "what": "The same, in the rows and in the evidence of the open question.",
+   "fix": "Replaced (graduation). No ruling is written."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Constraints/Calculus.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/",
+   "new": "## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| `ḡ` positive definite | ⚠ weakened: nondegenerate |\n| `ḡ`, `k̄` smooth | ⚠ weakened: `B` of class C² (C¹ for `d tr k`), `k` differentiable, at the point |\n\n## SCOPE (disclosed)\n\n* Where `b` is degenerate `raise` is `0`, and where `B` is not of class C² `scalarCurvIn` is a junk value.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Constraints/GaussCodazzi.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/",
+   "new": "## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| `g` Lorentzian, the hypersurface spacelike | ⚠ weakened: `B` and `f^* B` nondegenerate, `B(n, n) = -1` |\n| `g`, `ι` smooth | ⚠ weakened: `B` of class C², `f` of class C³, `n` of class C¹, at the point |\n| codimension one | ✓ carried |\n\n## SCOPE (disclosed)\n\n* The equations before contraction, `curvature_eq`, are in coordinates only: no tensor on a hypersurface is defined for them.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Constraints/Tensor.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/",
+   "new": "## SCOPE (disclosed)\n\n* `scalarCurvature`, `divergence` and `dTrace` are meant on a manifold of class C^∞ with `K` of finite dimension, as in the theorems on\n  charts.\n* No connection is defined on `Sig`: `∇̄` is written with the Christoffel map of a chart.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Constraints/Hypersurface.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/",
+   "new": "## SCOPE (disclosed)\n\n* Only the contracted equations are stated on `Sig`. Those before contraction are in coordinates, `IsNormalAlong.curvature_eq`.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Constraints/Examples.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/",
+   "new": "## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| none printed: these are instances | `F` a Euclidean space of finite dimension `d`, `d = 0` included unless it is said |\n\n## SCOPE (disclosed)\n\n* The data of the hyperboloid are not shown to have a globally hyperbolic development.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/Constraints.lean",
+   "old": "import LorentzScaffold.Constraints.Calculus\n",
+   "new": "import Lorentz.Constraints.Calculus\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints.lean",
+   "old": "import LorentzScaffold.Constraints.GaussCodazzi\n",
+   "new": "import Lorentz.Constraints.GaussCodazzi\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints.lean",
+   "old": "import LorentzScaffold.Constraints.Tensor\n",
+   "new": "import Lorentz.Constraints.Tensor\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints.lean",
+   "old": "import LorentzScaffold.Constraints.Hypersurface\n",
+   "new": "import Lorentz.Constraints.Hypersurface\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints.lean",
+   "old": "import LorentzScaffold.Constraints.Development\n",
+   "new": "import Lorentz.Constraints.Development\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints.lean",
+   "old": "import LorentzScaffold.Constraints.Examples\n",
+   "new": "import Lorentz.Constraints.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/GaussCodazzi.lean",
+   "old": "import LorentzScaffold.Constraints.Calculus\n",
+   "new": "import Lorentz.Constraints.Calculus\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Tensor.lean",
+   "old": "import LorentzScaffold.Constraints.Calculus\n",
+   "new": "import Lorentz.Constraints.Calculus\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Hypersurface.lean",
+   "old": "import LorentzScaffold.Constraints.GaussCodazzi\n",
+   "new": "import Lorentz.Constraints.GaussCodazzi\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Hypersurface.lean",
+   "old": "import LorentzScaffold.Constraints.Tensor\n",
+   "new": "import Lorentz.Constraints.Tensor\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+   "old": "import LorentzScaffold.Constraints.Hypersurface\n",
+   "new": "import Lorentz.Constraints.Hypersurface\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Examples.lean",
+   "old": "import LorentzScaffold.Constraints.Development\n",
+   "new": "import Lorentz.Constraints.Development\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.CommonDevelopments\n",
+   "new": "import Lorentz.CommonDevelopments\nimport Lorentz.Constraints\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "| Theorem 2.6, first half: the data have a GHD | ⚠ a hypothesis of Theorem 2.8, on the given data only |",
+   "new": "| Theorem 2.6, first half: the data have a GHD | ⚠ a hypothesis of Theorem 2.8, on the given data only; from the printed statement in `Lorentz/Constraints/Development.lean` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "⚠ weakened: not asked. By hand, data with a vacuum development satisfy them (Gauss, Codazzi) |",
+   "new": "⚠ weakened: not asked. Data with a vacuum development satisfy them, `IsGHD.satisfiesVacuumConstraints` (`Lorentz/Constraints/`) |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "For data satisfying the constraints its first half gives the development that Theorem 2.8\n  takes as a hypothesis. The constraint equations are not defined in the package.",
+   "new": "For data satisfying the constraints its first half gives the development that Theorem 2.8\n  takes as a hypothesis. The constraint equations, Theorem 2.6 as printed (`VacuumLocalTheory`) and Theorem 2.8 from it are in\n  `Lorentz/Constraints/`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "As written on 2026-12-23 it asks about local uniqueness, the second half of\n  Theorem 2.6, and not about the first half, which Theorem 2.8 also takes as a hypothesis. OQ-183",
+   "new": "OQ-183"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "(Sbierski 1309.7591, `Maximal_GHD2.tex:353–358`), the constraint equations apart: a smooth",
+   "new": "(Sbierski 1309.7591, `Maximal_GHD2.tex:353–358`), the constraint equations apart, which are\n`InitialData.SatisfiesVacuumConstraints` (`Lorentz/Constraints/Tensor.lean`): a smooth"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "since the data of a vacuum\ndevelopment satisfy the constraints (by hand). A proposition,",
+   "new": "since the data of a vacuum\ndevelopment satisfy the constraints (`vacuumLocalTheory_iff`, `Lorentz/Constraints/Development.lean`). A proposition,"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SecondFundamentalForm/Uniqueness.lean",
+   "old": "For the data induced by a vacuum metric they follow from the equations of Gauss and\n   Codazzi. Neither is in the package; a form of Thm 2.6 that does not ask the constraints does not need them.",
+   "new": "For the data induced by a vacuum metric they follow from the equations of Gauss and\n   Codazzi: `Metric.IsSpacelikeHypersurface.satisfiesVacuumConstraints_initialData` (`Lorentz/Constraints/Hypersurface.lean`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "(`Lorentz/InitialData.lean`), but for the constraint\nequations, which are not defined in the package:",
+   "new": "(`Lorentz/InitialData.lean`), with\n`vacuumLocalTheory_iff` for the constraint equations (`Lorentz/Constraints/Development.lean`):"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "`(ḡ, k̄)` satisfies the\n   constraint equations, by those of Gauss and Codazzi, since the metrics are vacuum.",
+   "new": "`(ḡ, k̄)` satisfies the\n   constraint equations, by those of Gauss and Codazzi, since the metrics are vacuum: `IsGHD.satisfiesVacuumConstraints`."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.InitialData` | initial data `(ḡ, k̄)` on a manifold (without the constraint equations),",
+   "new": "| `Lorentz.InitialData` | initial data `(ḡ, k̄)` on a manifold (the constraint equations are in `Lorentz.Constraints.*`),"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": " points (Sbierski 1309.7591, Theorems 3.4, 3.6, 3.13), for `Ric = 0`, under the uniqueness half of Theorem 2.6, cited |\n",
+   "new": " points (Sbierski 1309.7591, Theorems 3.4, 3.6, 3.13), for `Ric = 0`, under the uniqueness half of Theorem 2.6, cited |\n| `Lorentz.Constraints.*` | the vacuum constraint equations of initial data `(ḡ, k̄)`: scalar curvature, trace, norm, divergence, in any chart; the contracted equations of Gauss and Codazzi for any smooth metric, so the data of a vacuum development satisfy the constraints; Sbierski 1309.7591, Theorem 2.6 as printed, a cited proposition (`VacuumLocalTheory`), and Theorems 2.7 and 2.8 as printed from it; the hyperboloid, `R̄ = -d(d-1)`, and data that fail each equation |\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "The constraint equations are not defined, so the first half of Theorem 2.6 has no statement in the package:\na theorem that needs a development takes one.",
+   "new": "The constraint equations are a predicate on data, `InitialData.SatisfiesVacuumConstraints`\n(`Lorentz/Constraints/`), not a field of `InitialData`. Theorem 2.6 as printed, both halves, for data that satisfy them, is `VacuumLocalTheory E K`;\nit is `VacuumDevelopmentExists E K ∧ VacuumCommonDevelopment E K` (`vacuumLocalTheory_iff`), since the data of a vacuum development satisfy\nthe constraints. Tensor fields on `Sig` are read in charts by `formIn`, and the scalar curvature is `ḡ^{ij} Ric_{ij}`, positive on round spheres."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| Initial data and their developments |\n",
+   "new": "| Initial data and their developments |\n| [0036](entries/0036-the-constraint-equations.md) | pattern | The constraint equations, and the equations of Gauss and Codazzi |\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0035-initial-data-and-their-developments.md",
+   "old": "- The constraint equations are not defined. « Given initial data there exists a GHD » is not a statement of the package: a theorem that needs a development takes one as hypothesis and says so.",
+   "new": "- « Given initial data there exists a GHD » is VacuumDevelopmentExists E K, for data with InitialData.SatisfiesVacuumConstraints (entry 0036). A theorem on given data that needs only their development takes that development as hypothesis and says so."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.VacuumCommonDevelopment\", \"Lorentz.vacuumCommonDevelopment_iff\", \"Lorentz.commonDevelopment_iff_localUniqueness\", \"Lorentz.dataLocalUniqueness_jetClass\", \"Lorentz.jetClass_eq_germClass\", \"Causal.CBG.Dev.self\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"Causal/CBG/Geometry.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (",
+   "new": "decls = [\"Lorentz.VacuumLocalTheory\", \"Lorentz.vacuumLocalTheory_iff\", \"Lorentz.VacuumDevelopmentExists\", \"Lorentz.VacuumCommonDevelopment\", \"Lorentz.vacuumCommonDevelopment_iff\", \"Lorentz.commonDevelopment_iff_localUniqueness\", \"Lorentz.dataLocalUniqueness_jetClass\", \"Lorentz.jetClass_eq_germClass\", \"Causal.CBG.Dev.self\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/Constraints/Development.lean\", \"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"Causal/CBG/Geometry.lean\"]\nlean_proved_override = \"none\"\nbucket = \"D\"\nnotes = \"Unmarked, stated and not proved, being cited ("
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "The first half is cited and not stated in Lean: the constraint equations are not defined.",
+   "new": "The whole theorem as printed, both halves, for data that satisfy the constraint equations, is the proposition Lorentz.VacuumLocalTheory (T-lor-constraints), stated and not proved: the paper cites it, and so does Lean, hence lean_proved none. It is equivalent to the conjunction of its halves, Lorentz.VacuumDevelopmentExists and Lorentz.VacuumCommonDevelopment (Lorentz.vacuumLocalTheory_iff)."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.IsGHD\", \"Lorentz.InitialData\", \"Lorentz.TimeOrientation.IsDevelopmentOf\", \"Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm\", \"Causal.CBG.Dev\", \"Causal.IsCauchyEmbedding\"]\nextra_lean_files = [",
+   "new": "decls = [\"Lorentz.IsGHD\", \"Lorentz.InitialData.SatisfiesVacuumConstraints\", \"Lorentz.IsGHD.satisfiesVacuumConstraints\", \"Lorentz.InitialData\", \"Lorentz.TimeOrientation.IsDevelopmentOf\", \"Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm\", \"Causal.CBG.Dev\", \"Causal.IsCauchyEmbedding\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/Constraints/Tensor.lean\", \"../lean-lorentz/Lorentz/Constraints/Development.lean\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "it leaves out Hausdorff and connected, which are arguments of the theorems, and the constraint equations. So no mark.",
+   "new": "it leaves out Hausdorff and connected, which are arguments of the theorems, and the constraint equations, which are the predicate Lorentz.InitialData.SatisfiesVacuumConstraints and hold for the data of any vacuum development (Lorentz.IsGHD.satisfiesVacuumConstraints). So no mark."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.vacuum_ghd_exists_common_extension\", \"Lorentz.ghd_exists_common_extension\", \"Lorentz.vacuum_paperDev_exists_common_extension\", \"Lorentz.vacuum_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [",
+   "new": "decls = [\"Lorentz.VacuumLocalTheory.exists_common_extension\", \"Lorentz.vacuum_ghd_exists_common_extension\", \"Lorentz.ghd_exists_common_extension\", \"Lorentz.vacuum_paperDev_exists_common_extension\", \"Lorentz.vacuum_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/Constraints/Development.lean\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Lorentz.vacuum_ghd_exists_common_extension is the printed statement under one named hypothesis, Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, as printed, cited.",
+   "new": "Lorentz.vacuum_ghd_exists_common_extension is the printed statement under one named hypothesis, Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, as printed, cited; Lorentz.VacuumLocalTheory.exists_common_extension, the same from Thm 2.6 as printed (T-lor-constraints)."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.vacuum_ghd_exists_isMaximalGHD\", \"Lorentz.ghd_exists_isMaximalGHD\", \"Lorentz.minkowski_isMaximalGHD\", \"Lorentz.vacuum_paperDev_exists_maximal\", \"Lorentz.vacuum_exists_isUniversal\", \"Lorentz.classDev_exists_isUniversal\", \"Lorentz.jetClass_exists_isUniversalIn\", \"Lorentz.classDev_isUniversal_iff\", \"Lorentz.flat_exists_isUniversal\", \"Lorentz.minkowskiHalfSpace_isUniversal\", \"Causal.CBG.cbg\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.mcghd_cocycle\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.ManyPiece.globallyHyperbolic\", \"Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.CBG.Dev.isUniversal_of_small\"]\nextra_lean_files = [",
+   "new": "decls = [\"Lorentz.VacuumLocalTheory.exists_isMaximalGHD\", \"Lorentz.vacuum_ghd_exists_isMaximalGHD\", \"Lorentz.ghd_exists_isMaximalGHD\", \"Lorentz.minkowski_isMaximalGHD\", \"Lorentz.vacuum_paperDev_exists_maximal\", \"Lorentz.vacuum_exists_isUniversal\", \"Lorentz.classDev_exists_isUniversal\", \"Lorentz.jetClass_exists_isUniversalIn\", \"Lorentz.classDev_isUniversal_iff\", \"Lorentz.flat_exists_isUniversal\", \"Lorentz.minkowskiHalfSpace_isUniversal\", \"Causal.CBG.cbg\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.mcghd_cocycle\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.ManyPiece.globallyHyperbolic\", \"Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.CBG.Dev.isUniversal_of_small\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/Constraints/Development.lean\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "which is Thm 2.6, first half, for data satisfying the constraint equations (not defined in Lean).",
+   "new": "which is Thm 2.6, first half, for data satisfying the constraint equations. Lorentz.VacuumLocalTheory.exists_isMaximalGHD (T-lor-constraints) is the printed statement, for all data that satisfy the constraint equations, under one named hypothesis, Thm 2.6 as printed, cited."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Missing for a mark: the ruling OQ-186, which would have to cover the second hypothesis too.",
+   "new": "Missing for a mark: the ruling OQ-186, on Thm 2.6 as the cited hypothesis."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "The theorem itself stays cited; its first half has no statement in Lean, the constraint equations not being defined.",
+   "new": "The theorem itself stays cited; as printed, for data that satisfy the constraint equations, it is the proposition Lorentz.VacuumLocalTheory, equivalent to the conjunction of its halves (Lorentz.vacuumLocalTheory_iff)."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Lorentz.vacuumCommonDevelopment_iff\", \"Lorentz.dataClass_dataLocalUniqueness\"]",
+   "new": "\"Lorentz.vacuumCommonDevelopment_iff\", \"Lorentz.vacuumLocalTheory_iff\", \"Lorentz.dataClass_dataLocalUniqueness\"]"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "Lorentz.vacuum_ghd_exists_common_extension, under Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited (unmarked, OQ-186).",
+   "new": "Lorentz.vacuum_ghd_exists_common_extension, under Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited, and Lorentz.VacuumLocalTheory.exists_common_extension, from Thm 2.6 as printed (unmarked, OQ-186)."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Lorentz.vacuum_ghd_exists_common_extension\", ",
+   "new": "\"Lorentz.vacuum_ghd_exists_common_extension\", \"Lorentz.VacuumLocalTheory.exists_common_extension\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "Lorentz.vacuum_ghd_exists_isMaximalGHD, for data that have a development, under Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited (partial, unmarked, OQ-186).",
+   "new": "Lorentz.VacuumLocalTheory.exists_isMaximalGHD, for all data that satisfy the constraint equations, from Thm 2.6 as printed, cited (unmarked, OQ-186); Lorentz.vacuum_ghd_exists_isMaximalGHD, for data that have a development, from its second half."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Lorentz.vacuum_ghd_exists_isMaximalGHD\", ",
+   "new": "\"Lorentz.vacuum_ghd_exists_isMaximalGHD\", \"Lorentz.VacuumLocalTheory.exists_isMaximalGHD\", "
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "The constraint equations are not defined in Lean. A ruling should say whether that hypothesis is accepted too, for mghdthm:MGHD.",
+   "new": "Evidence of 2026-12-23 (T-lor-constraints), proved in Lean: the constraint equations are defined, and the data of every vacuum development satisfy them (`Lorentz.IsGHD.satisfiesVacuumConstraints`). Thm 2.6 as printed, both halves, for data that satisfy them, is one named proposition, `Lorentz.VacuumLocalTheory`, cited, and Thms 2.7 and 2.8 as printed follow from it (`Lorentz.VacuumLocalTheory.exists_common_extension`, `Lorentz.VacuumLocalTheory.exists_isMaximalGHD`), with no other hypothesis on the data. A ruling should say whether this proposition, cited, is accepted as the hypothesis of the marks."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0036-the-constraint-equations.md",
+   "when": "graduation",
+   "content": "---\nid: 0036\ntitle: \"The constraint equations, and the equations of Gauss and Codazzi\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Vacuum initial data are an InitialData K Sig with SatisfiesVacuumConstraints. In charts: satisfiesVacuumConstraints_iff_chart. On a flat space: flatDataWith_satisfies_iff. From a vacuum development: IsGHD.satisfiesVacuumConstraints. The sign of k does not matter: satisfiesVacuumConstraints_neg_iff.\n- To cite Theorem 2.6 of Sbierski as printed, take VacuumLocalTheory E K. vacuumLocalTheory_iff splits it into VacuumDevelopmentExists and VacuumCommonDevelopment, for d ≥ 1.\n- Equations of a hypersurface: work in charts with IsNormalAlong B f n z, and covHess_eq (Gauss's formula), deriv_normal_eq (Weingarten), curvature_eq. Metric.IsSpacelikeHypersurface.isNormalAlong gives the hypothesis at each point. No Gaussian coordinates are needed.\n- A field of bilinear forms with no signature: formIn T e, with contDiffAt_formIn and formIn_eventuallyEq, the analogues of Metric.coordIn. On T_x use formAt T x: TangentSpace has no norm instance, and formTrace needs one.\n- To compute a trace for a given form, find the raised endomorphism with eq_raise, then take LinearMap.trace.\n- Test curvature with a slice whose data are known on both sides: hyperboloid_scalarCurvature fixes the sign of the scalar curvature.\n"
+  }
+ ],
+ "marks_if_ruled": {
+  "applied": false,
+  "condition": "The author rules OQ-186 yes: Theorem 2.6 of Sbierski, as printed, is accepted as a named, cited hypothesis (DEC-162's pattern). Write the number of the ruling for DEC-NNN. This replaces the entries of T-loc-vacuum-initial-data/AUDIT-1.json for the first two rows; OQ-184 is not needed.",
+  "rows": [
+   {
+    "label": "mghdthm:MGHD",
+    "deserved": true,
+    "declaration": "Lorentz.VacuumLocalTheory.exists_isMaximalGHD",
+    "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+    "missing": "nothing but the ruling",
+    "header": "* **`mghdthm:MGHD`** — Theorem 2.8, `Maximal_GHD2.tex:417–420`: `Lorentz.VacuumLocalTheory.exists_isMaximalGHD`, under\n  `VacuumLocalTheory`, Theorem 2.6 as printed, cited (DEC-NNN).\n\nThe quotation of Theorem 2.8 is already in the module docstring."
+   },
+   {
+    "label": "mghdthm:CommonExtension",
+    "deserved": true,
+    "declaration": "Lorentz.VacuumLocalTheory.exists_common_extension",
+    "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+    "missing": "nothing but the ruling. Lorentz.vacuum_ghd_exists_common_extension is slightly stronger (the second half only, d = 0 allowed) and would do; this one has the same hypothesis as Theorem 2.8, and it is the printed one.",
+    "header": "* **`mghdthm:CommonExtension`** — Theorem 2.7, `Maximal_GHD2.tex:411–414`: `Lorentz.VacuumLocalTheory.exists_common_extension`, under\n  `VacuumLocalTheory`, Theorem 2.6 as printed, cited (DEC-NNN).\n\n> Given two GHDs $M$ and $M'$ of the same initial data, there exists a GHD $\\tilde{M}$ that is an extension of $M$ and\n> $M'$. (Thm 2.7)"
+   },
+   {
+    "label": "mghdthm:LocalTheory",
+    "deserved": false,
+    "declaration": "Lorentz.VacuumLocalTheory, a proposition",
+    "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+    "missing": "a proof, which is not planned: the paper cites the theorem",
+    "header": null,
+    "status": "nl_status cited, lean_stated strict, lean_proved none, no mark, whatever the ruling. The change of lean_proved from partial to none is in graduation: what Lean proves there is equivalences between forms of the statement, not a part of the theorem."
+   },
+   {
+    "label": "mghdthm:ExMCGHD, mghdthm:NotMCGHD, mghdthm:TNDVersion",
+    "deserved": true,
+    "declaration": "Lorentz.vacuum_exists_maximal_isCommonGHD, Lorentz.vacuum_isCommonGHD_exists_larger, Lorentz.vacuum_isCommonGHD_not_corresponds",
+    "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+    "missing": "nothing but the ruling; not audited again here",
+    "header": "The blocks of T-loc-vacuum-initial-data/AUDIT-1.json, marks_if_ruled, unchanged. Their hypothesis VacuumCommonDevelopment is implied by VacuumLocalTheory for d ≥ 1 (vacuumLocalTheory_iff)."
+   }
+  ],
+  "replacements": [
+   {
+    "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+    "old": "part 5. No label is marked. Source: Sbierski,\narXiv:1309.7591,",
+    "new": "part 5. Two labels are marked (DEC-NNN):\n\n* **`mghdthm:MGHD`** — Theorem 2.8, `Maximal_GHD2.tex:417–420`: `Lorentz.VacuumLocalTheory.exists_isMaximalGHD`, under\n  `VacuumLocalTheory`, Theorem 2.6 as printed, cited (DEC-NNN).\n* **`mghdthm:CommonExtension`** — Theorem 2.7, `Maximal_GHD2.tex:411–414`: `Lorentz.VacuumLocalTheory.exists_common_extension`, under\n  `VacuumLocalTheory`, Theorem 2.6 as printed, cited (DEC-NNN).\n\n> Given two GHDs $M$ and $M'$ of the same initial data, there exists a GHD $\\tilde{M}$ that is an extension of $M$ and\n> $M'$. (Thm 2.7)\n\nSource: Sbierski, arXiv:1309.7591,"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+    "old": "* Whether these are the forms of record is OQ-186, open.",
+    "new": "* Theorem 2.6 is a hypothesis, cited (DEC-NNN)."
+   }
+  ],
+  "with_the_marks": "In the curation rows remove lean_proved_override, set the bucket, and replace « Unmarked, partial » and « Missing for a mark ». Both marks fall within the first 4000 characters of the file (checked on the copy)."
+ },
+ "for_the_author": "OQ-186. A yes accepts one cited hypothesis: Sbierski's Theorem 2.6 (Choquet-Bruhat), as printed. In Lean it is a proposition, VacuumLocalTheory: smooth data (ḡ, k̄) on a connected manifold of dimension d ≥ 1 that satisfy the constraint equations have a globally hyperbolic vacuum development, and any two have a common one. From it alone, Theorems 2.7 and 2.8 are proved as printed; Theorems 3.4, 3.6 and 3.13 need its second half only. Yes would mark these five. Theorem 2.6 stays cited, unmarked. Two readings: a Cauchy surface is met once by every inextendible piecewise smooth timelike curve; k(v, w) = g(∇_v N, w), a sign the paper does not give and on which the constraints do not depend.",
+ "independent_check": {
+  "what": "The computations of checks 1 and 4, run by the auditor; not for the library.",
+  "content": "import LorentzScaffold.Constraints\nimport Lorentz.Geodesic.Conformal\nopen Lorentz Set Topology Filter ContinuousLinearMap\nopen scoped ContDiff\nset_option maxSynthPendingDepth 3\nnoncomputable section\nabbrev V := ℝ × ℝ × ℝ\ndef e0 : V →L[ℝ] ℝ := fst ℝ ℝ _\ndef e1 : V →L[ℝ] ℝ := (fst ℝ ℝ _) ∘L (snd ℝ ℝ _)\ndef e2 : V →L[ℝ] ℝ := (snd ℝ ℝ _) ∘L (snd ℝ ℝ _)\n@[simp] lemma e0a (v : V) : e0 v = v.1 := rfl\n@[simp] lemma e1a (v : V) : e1 v = v.2.1 := rfl\n@[simp] lemma e2a (v : V) : e2 v = v.2.2 := rfl\ndef tt (φ ψ : V →L[ℝ] ℝ) : V →L[ℝ] V →L[ℝ] ℝ := φ.smulRight ψ\ndef T (φ ψ : V →L[ℝ] ℝ) (u : V) : V →L[ℝ] V →L[ℝ] V := φ.smulRight (ψ.smulRight u)\n@[simp] lemma tta (φ ψ v w) : tt φ ψ v w = φ v * ψ w := rfl\n@[simp] lemma Ta (φ ψ u v w) : T φ ψ u v w = φ v • ψ w • u := rfl\n/-- diagonal form -/\ndef dg (p q r : ℝ) : V →L[ℝ] V →L[ℝ] ℝ := p • tt e0 e0 + q • tt e1 e1 + r • tt e2 e2\n@[simp] lemma dga (p q r v w) : dg p q r v w = p * (v.1 * w.1) + q * (v.2.1 * w.2.1) + r * (v.2.2 * w.2.2) := rfl\n\nlemma inv {p q r : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) : (dg p q r).IsInvertible := by\n  have hinj : Function.Injective ((dg p q r : V →L[ℝ] V →L[ℝ] ℝ) : V →ₗ[ℝ] (V →L[ℝ] ℝ)) := by\n    refine (injective_iff_map_eq_zero _).2 fun v hv ↦ ?_\n    have k := fun w ↦ congrArg (fun L : V →L[ℝ] ℝ ↦ L w) hv\n    have k0 := k (1,0,0); have k1 := k (0,1,0); have k2 := k (0,0,1)\n    simp [hp, hq, hr] at k0 k1 k2\n    ext <;> simp_all\n  have hd : Module.finrank ℝ V = Module.finrank ℝ (V →L[ℝ] ℝ) := by\n    rw [← (LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := V) (F' := ℝ)).finrank_eq]\n    exact (Subspace.dual_finrank_eq (K := ℝ) (V := V)).symm\n  exact ⟨(LinearEquiv.ofInjectiveOfFinrankEq _ hinj hd).toContinuousLinearEquiv, by ext <;> rfl⟩\n\nlemma tr3 (A : V →ₗ[ℝ] V) : LinearMap.trace ℝ V A = (A (1,0,0)).1 + (A (0,1,0)).2.1 + (A (0,0,1)).2.2 := by\n  let b : Module.Basis (Fin 1 ⊕ Fin 1 ⊕ Fin 1) ℝ V :=\n    (Module.Basis.singleton (Fin 1) ℝ).prod ((Module.Basis.singleton (Fin 1) ℝ).prod (Module.Basis.singleton (Fin 1) ℝ))\n  rw [LinearMap.trace_eq_matrix_trace ℝ b, Matrix.trace]\n  simp [b, LinearMap.toMatrix_apply, Module.Basis.prod_apply, add_assoc]\n  rfl\n\nlemma rs {p q r : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) (S : V →L[ℝ] V →L[ℝ] ℝ) (v : V) :\n    raise (dg p q r) S v = (S v (1,0,0) / p, S v (0,1,0) / q, S v (0,0,1) / r) := by\n  refine (eq_raise (inv hp hq hr) fun w ↦ ?_).symm\n  have : w = w.1 • ((1,0,0) : V) + w.2.1 • ((0,1,0) : V) + w.2.2 • ((0,0,1) : V) := by ext <;> simp\n  conv_rhs => rw [this]\n  simp only [map_add, map_smul, smul_eq_mul, dga]\n  field_simp\n\n/-- tr = Σ T_ii / b_i -/\nlemma trc {p q r : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) (S : V →L[ℝ] V →L[ℝ] ℝ) :\n    formTrace (dg p q r) S = S (1,0,0) (1,0,0) / p + S (0,1,0) (0,1,0) / q + S (0,0,1) (0,0,1) / r := by\n  rw [formTrace, tr3]; simp only [coe_coe, rs hp hq hr]\n\n/-- |T|² of a diagonal T = Σ (T_ii/b_i)² -/\nlemma nsq {p q r : ℝ} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0) (S : V →L[ℝ] V →L[ℝ] ℝ) :\n    formNormSq (dg p q r) S = S (1,0,0) (1,0,0)^2 / p^2 + S (0,1,0) (0,1,0)^2 / q^2 + S (0,0,1) (0,0,1)^2 / r^2\n     + (S (1,0,0) (0,1,0)^2 + S (0,1,0) (1,0,0)^2) / (p*q) + (S (1,0,0) (0,0,1)^2 + S (0,0,1) (1,0,0)^2) / (p*r)\n     + (S (0,1,0) (0,0,1)^2 + S (0,0,1) (0,1,0)^2) / (q*r) := by\n  have x : ∀ (a b c : ℝ), ((a,b,c) : V) = a • ((1,0,0) : V) + b • ((0,1,0) : V) + c • ((0,0,1) : V) := by intros; ext <;> simp\n  rw [formNormSq, tr3]\n  simp only [LinearMap.comp_apply, coe_coe, rs hp hq hr, flip_apply]\n  simp only [x (_ / _) (_ / _) (_ / _), map_add, map_smul, add_apply, smul_apply, smul_eq_mul]\n  field_simp; ring\n\n/-- h = dr² + a(r)² dx² + b(r)² dy² -/\ndef H (a b : ℝ → ℝ) (y : V) : V →L[ℝ] V →L[ℝ] ℝ := dg 1 (a y.1 ^ 2) (b y.1 ^ 2)\n/-- k = p dr² + q a² dx² + s b² dy² -/\ndef Kk (a b p q s : ℝ → ℝ) (y : V) : V →L[ℝ] V →L[ℝ] ℝ := dg (p y.1) (q y.1 * a y.1 ^ 2) (s y.1 * b y.1 ^ 2)\ndef Tx : V →L[ℝ] V →L[ℝ] V := T e0 e1 (0,1,0) + T e1 e0 (0,1,0)\ndef Ty : V →L[ℝ] V →L[ℝ] V := T e0 e2 (0,0,1) + T e2 e0 (0,0,1)\ndef G (a a' b b' : ℝ → ℝ) (y : V) : V →L[ℝ] V →L[ℝ] V :=\n  (-(a y.1 * a' y.1)) • T e1 e1 (1,0,0) + (-(b y.1 * b' y.1)) • T e2 e2 (1,0,0) + (a' y.1 / a y.1) • Tx + (b' y.1 / b y.1) • Ty\n\nlemma lift {f : ℝ → ℝ} {f' : ℝ} {y : V} (h : HasDerivAt f f' y.1) : HasFDerivAt (fun z : V ↦ f z.1) (f' • e0) y := by\n  have := h.hasFDerivAt.comp y (e0.hasFDerivAt (x := y))\n  refine this.congr_fderiv ?_\n  ext <;> simp [mul_comm]\nlemma dgd {f g h : V → ℝ} {f' g' h' : V →L[ℝ] ℝ} {y : V} (hf : HasFDerivAt f f' y) (hg : HasFDerivAt g g' y) (hh : HasFDerivAt h h' y) :\n   HasFDerivAt (fun z ↦ dg (f z) (g z) (h z)) (f'.smulRight (tt e0 e0) + g'.smulRight (tt e1 e1) + h'.smulRight (tt e2 e2)) y :=\n  ((hf.smul_const _).add (hg.smul_const _)).add (hh.smul_const _)\n\nvariable {a a' b b' p q s : ℝ → ℝ} {y : V}\nlemma chr (h1 : a y.1 ≠ 0) (h2 : b y.1 ≠ 0) (d1 : HasDerivAt a (a' y.1) y.1) (d2 : HasDerivAt b (b' y.1) y.1) :\n    christoffel (H a b) y = G a a' b b' y := by\n  have hB : HasFDerivAt (H a b) _ y := dgd (hasFDerivAt_const 1 y) (lift (d1.pow 2)) (lift (d2.pow 2))\n  refine ContinuousLinearMap.ext fun v ↦ ContinuousLinearMap.ext fun w ↦ Eq.symm ?_\n  refine (eq_christoffel_iff (inv one_ne_zero (pow_ne_zero 2 h1) (pow_ne_zero 2 h2)) v w _).2 fun u ↦ ?_\n  rw [hB.fderiv]\n  simp [H, G, Tx, Ty]\n  field_simp\n  ring\n\n/-- R̄ = -2 (a''/a + b''/b + a' b'/(a b)). -/\ntheorem scal {a₂ b₂ : ℝ} (h1 : ∀ᶠ t in 𝓝 y.1, a t ≠ 0) (h2 : ∀ᶠ t in 𝓝 y.1, b t ≠ 0)\n    (d1 : ∀ᶠ t in 𝓝 y.1, HasDerivAt a (a' t) t) (d2 : ∀ᶠ t in 𝓝 y.1, HasDerivAt b (b' t) t)\n    (x1 : HasDerivAt a' a₂ y.1) (x2 : HasDerivAt b' b₂ y.1) :\n    scalarCurvIn (H a b) y = -2 * (a₂ / a y.1 + b₂ / b y.1 + a' y.1 * b' y.1 / (a y.1 * b y.1)) := by\n  have hc : Tendsto (fun z : V ↦ z.1) (𝓝 y) (𝓝 y.1) := continuous_fst.continuousAt\n  have hG : christoffel (H a b) =ᶠ[𝓝 y] G a a' b b' := by\n    filter_upwards [hc.eventually h1, hc.eventually h2, hc.eventually d1, hc.eventually d2] with z z1 z2 z3 z4 using chr z1 z2 z3 z4\n  have n1 := h1.self_of_nhds\n  have n2 := h2.self_of_nhds\n  have f1 := d1.self_of_nhds\n  have f2 := d2.self_of_nhds\n  have hGd : HasFDerivAt (G a a' b b') _ y :=\n    ((((lift (f1.mul x1).neg).smul_const (T e1 e1 (1,0,0))).add ((lift (f2.mul x2).neg).smul_const (T e2 e2 (1,0,0)))).add\n      ((lift (x1.div f1 n1)).smul_const Tx)).add ((lift (x2.div f2 n2)).smul_const Ty)\n  rw [scalarCurvIn, H, trc one_ne_zero (pow_ne_zero 2 n1) (pow_ne_zero 2 n2)]\n  simp only [LinearMap.toContinuousBilinearMap_apply, ricciTrace_apply, tr3, ricciEndo_apply]\n  change _ = _\n  have hR : curvature (christoffel fun y ↦ H a b y) y = curvature (G a a' b b') y := curvature_congr hG\n  simp only [show (christoffel (H a b)) = christoffel fun y ↦ H a b y from rfl, hR, curvature_apply, hGd.fderiv]\n  simp [G, Tx, Ty]\n  field_simp\n  ring\n\n/-- S³ in Hopf coordinates: R̄ = 6 = d(d-1). -/\ntheorem sphere (hs : Real.sin y.1 ≠ 0) (hc : Real.cos y.1 ≠ 0) : scalarCurvIn (H Real.cos Real.sin) y = 6 := by\n  rw [scal (a' := fun t ↦ - Real.sin t) (b' := Real.cos) (Real.continuous_cos.continuousAt.eventually_ne hc)\n    (Real.continuous_sin.continuousAt.eventually_ne hs) (.of_forall Real.hasDerivAt_cos) (.of_forall Real.hasDerivAt_sin)\n    (Real.hasDerivAt_sin _).neg (Real.hasDerivAt_cos _)]\n  field_simp; norm_num\n\n/-- tr k = p + q + s, |k|² = p² + q² + s². -/\ntheorem trk (n1 : a y.1 ≠ 0) (n2 : b y.1 ≠ 0) : formTrace (H a b y) (Kk a b p q s y) = p y.1 + q y.1 + s y.1 := by\n  rw [H, trc one_ne_zero (pow_ne_zero 2 n1) (pow_ne_zero 2 n2)]; simp [Kk]; field_simp\ntheorem nk (n1 : a y.1 ≠ 0) (n2 : b y.1 ≠ 0) : formNormSq (H a b y) (Kk a b p q s y) = p y.1^2 + q y.1^2 + s y.1^2 := by\n  rw [H, nsq one_ne_zero (pow_ne_zero 2 n1) (pow_ne_zero 2 n2)]; simp [Kk]; field_simp\n\n/-- div k = (p' + (p-q) a'/a + (p-s) b'/b) dr. -/\ntheorem dv {p' q' s' : ℝ} (n1 : a y.1 ≠ 0) (n2 : b y.1 ≠ 0) (d1 : HasDerivAt a (a' y.1) y.1) (d2 : HasDerivAt b (b' y.1) y.1)\n    (dp : HasDerivAt p p' y.1) (dq : HasDerivAt q q' y.1) (ds : HasDerivAt s s' y.1) (w : V) :\n    divIn (H a b) (Kk a b p q s) y w = (p' + (p y.1 - q y.1) * (a' y.1 / a y.1) + (p y.1 - s y.1) * (b' y.1 / b y.1)) * w.1 := by\n  have hk : HasFDerivAt (Kk a b p q s) _ y := dgd (lift dp) (lift (dq.mul (d1.pow 2))) (lift (ds.mul (d2.pow 2)))\n  rw [divIn_apply, H, trc one_ne_zero (pow_ne_zero 2 n1) (pow_ne_zero 2 n2)]\n  simp only [show (christoffel fun y ↦ H a b y) = christoffel (H a b) from rfl, covDerivSlot_apply, covDerivForm_apply, hk.fderiv, chr n1 n2 d1 d2]\n  simp [Kk, G, Tx, Ty]\n  field_simp\n#print axioms scal\n#print axioms sphere\n#print axioms trk\n#print axioms nk\n#print axioms dv\n\n/-! Codazzi, not vacuum: g = e^{2tx}(-dt²+dx²+dy²) at t = 0. Slice: ḡ flat, k = x ḡ, div k - d tr k = dx - 2dx = -dx. -/\ndef eta : V →L[ℝ] V →L[ℝ] ℝ := dg (-1) 1 1\ndef f (y : V) : ℝ := y.1 * y.2.1\ndef A : V →L[ℝ] V →L[ℝ] V := (e0.smulRight (.id ℝ V)).flip + e0.smulRight (.id ℝ V) - ((smulRightL ℝ V V).flip (-1,0,0)) ∘L eta\ndef A' : V →L[ℝ] V →L[ℝ] V := (e1.smulRight (.id ℝ V)).flip + e1.smulRight (.id ℝ V) - ((smulRightL ℝ V V).flip (0,1,0)) ∘L eta\nlemma Aa (v w) : A v w = w.1 • v + v.1 • w - eta v w • (-1,0,0) := rfl\nlemma A'a (v w) : A' v w = w.2.1 • v + v.2.1 • w - eta v w • (0,1,0) := rfl\nlemma cc : christoffel (fun z ↦ Real.exp (2 * f z) • eta) = fun y ↦ y.2.1 • A + y.1 • A' := by\n  funext y\n  have hf : HasFDerivAt f (y.1 • e1 + y.2.1 • e0) y := (e0.hasFDerivAt (x := y)).mul (e1.hasFDerivAt (x := y))\n  have hi : eta.IsInvertible := inv (by norm_num) one_ne_zero one_ne_zero\n  have hg : eta.inverse (y.1 • e1 + y.2.1 • e0) = (-y.2.1, y.1, 0) := by\n    refine hi.injective ?_\n    rw [hi.self_apply_inverse]\n    ext <;> simp [eta]\n  refine ContinuousLinearMap.ext fun v ↦ ContinuousLinearMap.ext fun w ↦ ?_\n  rw [christoffel_conformal hi hf.differentiableAt, hf.fderiv, hg]\n  simp only [add_apply, smul_apply, Aa, A'a]\n  ext <;> simp [eta] <;> ring\n/-- Ric(∂_x, N) = -1 at t = 0, with N = ∂_t. The slice has k = x (dx²+dy²): div k - d tr k = (1 - 2) dx. -/\ntheorem codazzi_rhs (x z : ℝ) : ricciTrace (curvature (christoffel (fun z ↦ Real.exp (2 * f z) • eta)) (0,x,z)) (0,1,0) (1,0,0) = -1 := by\n  have h : HasFDerivAt (fun y : V ↦ y.2.1 • A + y.1 • A') _ (0,x,z) := ((e1.hasFDerivAt (x := (0,x,z))).smul_const A).add ((e0.hasFDerivAt (x := (0,x,z))).smul_const A')\n  rw [cc, ricciTrace_apply, tr3]\n  simp only [ricciEndo_apply, curvature_apply, h.fderiv]\n  simp [Aa, A'a, eta]\n/-- Gauss at the same point: R̄ - |k|² + (tr k)² = 0 - 2x² + 4x² = 2x² = tr(ι^*Ric) + Ric(N,N). -/\ntheorem gauss_rhs (x z : ℝ) : let R := ricciTrace (curvature (christoffel (fun z ↦ Real.exp (2 * f z) • eta)) (0,x,z));\n    R (0,1,0) (0,1,0) + R (0,0,1) (0,0,1) + R (1,0,0) (1,0,0) = 2 * x^2 := by\n  have h : HasFDerivAt (fun y : V ↦ y.2.1 • A + y.1 • A') _ (0,x,z) := ((e1.hasFDerivAt (x := (0,x,z))).smul_const A).add ((e0.hasFDerivAt (x := (0,x,z))).smul_const A')\n  rw [cc]\n  simp only [ricciTrace_apply, tr3, ricciEndo_apply, curvature_apply, h.fderiv]\n  simp [Aa, A'a, eta]\n  ring\n#print axioms codazzi_rhs\n#print axioms gauss_rhs\n"
+ },
+ "graduation_notes": [
+  "Order: edits; move Constraints.lean and Constraints/ to Lorentz/; graduation; the new kb entry.",
+  "After it: tools/ledger_curate.py --paper papers/sbierski-mghd, the ledger rebuild, tools/binder.py check, tools/registers.py check.",
+  "The entry for registers/DECISIONS.md adds evidence to the open row OQ-186 and rephrases its last question; it rules nothing."
+ ]
+}

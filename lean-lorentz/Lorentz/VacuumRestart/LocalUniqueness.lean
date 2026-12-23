@@ -25,15 +25,15 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 ## What supplies the hypothesis, and with which argument
 
 For the metrics with `Ric = 0` it follows from Thm 2.6, due to Choquet-Bruhat (1952) and cited here, not proved. The
-argument from Thm 2.6 as printed is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`), but for the constraint
-equations, which are not defined in the package:
+argument from Thm 2.6 as printed is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`), with
+`vacuumLocalTheory_iff` for the constraint equations (`Lorentz/Constraints/Development.lean`):
 
 1. `A ⊆ M` and `B ⊆ N`, with the restricted metrics, are vacuum, globally hyperbolic, and have the Cauchy surface `Sig`;
    they are connected, since `Sig` is and every point is on a timelike curve that meets it, hence second countable
    (Geroch, `Metric.secondCountableTopology`). So is `Sig`, embedded in `A`.
 2. They are developments of the same data `(ḡ, k̄)`. This step is in Lean, `FirstJetAgree.sameDataAt`
    (`Lorentz/SecondFundamentalForm/Natural.lean`), and so is its converse, `exists_firstJetAgree_of_sameData_of_connected`. `(ḡ, k̄)` satisfies the
-   constraint equations, by those of Gauss and Codazzi, since the metrics are vacuum.
+   constraint equations, by those of Gauss and Codazzi, since the metrics are vacuum: `IsGHD.satisfiesVacuumConstraints`.
 3. The common development of Thm 2.6 is an open `O ⊇ ι(Sig)` of `A` with a morphism `f` on it, `f ∘ ι = φ ∘ ι`. The
    conclusion below asks less: one `O` near each point, no Cauchy property, no injectivity.
 
