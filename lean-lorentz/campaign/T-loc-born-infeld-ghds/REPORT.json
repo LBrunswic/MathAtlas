@@ -1,0 +1,181 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-born-infeld-ghds",
+ "files": [
+  "scaffold/LorentzScaffold/BornInfeldGHDs.lean",
+  "scaffold/LorentzScaffold/BornInfeldGHDs/PastSets.lean",
+  "scaffold/LorentzScaffold/BornInfeldGHDs/Development.lean",
+  "scaffold/LorentzScaffold/BornInfeldGHDs/Regions.lean",
+  "scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+  "scaffold/LorentzScaffold/BornInfeldGHDs/Etale.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-born-infeld-ghds/Probe.lean",
+  "campaign/T-loc-born-infeld-ghds/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms of 16 declarations in Probe.lean, the two candidates included: propext, Classical.choice, Quot.sound",
+ "labels": [
+  {
+   "label": "ersthm:ThmNonUniqueness",
+   "tex_lines": [
+    560,
+    562
+   ],
+   "status": "closed",
+   "marked": true,
+   "mark_candidate": "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45",
+   "printed": {
+    "ghd_02_19.tex:560-562": "\\begin{theorem}\\label{ersthm:ThmNonUniqueness} \\label{ThmNonUniqueness}\nFor the equation \\eqref{Eqc1} there exist two GHDs $\\Phi_a : U_a \\to \\R$ and $\\Phi_b : U_b \\to \\R$  of the same initial data posed on $\\{x^0=0\\}$ such that there exists an $x \\in U_a \\cap U_b$ with $\\Phi_a(x) \\neq \\Phi_b(x)$.\n\\end{theorem}"
+   },
+   "at_least_the_printed_statement": {
+    "For the equation (3.40)": "IsSolution (biForm 1) 0, the package's equation (4.61) for the metric (3.9) with c = 1; equivalent to (3.40) written out by isSolution_biForm_iff_expanded, and ers_theorem_3_45_expanded states the theorem with it",
+    "there exist two GHDs Phi_a : U_a -> R and Phi_b : U_b -> R": "exists Ua, Ub, Phia, Phib with D.IsGHD Ua Phia and D.IsGHD Ub Phib (WaveData.IsGHD: smooth hyperbolic solution on an open set that contains S, with the data on S, globally hyperbolic, S met once by every inextendible timelike curve, piecewise smooth), and both domains connected (:100)",
+    "of the same initial data": "one D : WaveData (biForm 1), the value f0 and the one-form alpha0 along S; ers_theorem_3_45_expanded also says Phia = Phib and dPhia = dPhib on S",
+    "posed on {x0 = 0}": "D.surface = {x | x.1 = 0}",
+    "there exists an x in U_a cap U_b with Phi_a(x) != Phi_b(x)": "exists x in Ua inf Ub, Phia x != Phib x"
+   },
+   "decls": [
+    "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45",
+    "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_expanded",
+    "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_construction",
+    "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_construction_zero",
+    "Lorentz.Quasilinear.BornInfeld.isGHD_facts",
+    "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_not_isConnected"
+   ],
+   "hypotheses": [
+    {
+     "paper": "none: an existence statement",
+     "here": "none",
+     "note": "no named hypothesis, no cited result"
+    },
+    {
+     "paper": "in the proof: a > 1 constant",
+     "here": "carried",
+     "note": "the construction holds for every a > 1; the theorem takes a = 2"
+    },
+    {
+     "paper": "in the proof: c = 1",
+     "here": "weakened",
+     "note": "the construction holds for every c > 0"
+    },
+    {
+     "paper": "in the proof: rho_0 large, T large",
+     "here": "carried",
+     "note": "every rho_0 >= r_0 + int phi'^2; every T > max(rho_0, r_0, int phi'^2 - eta_min)"
+    },
+    {
+     "paper": "hyperbolic solutions have a connected domain (:100)",
+     "here": "carried",
+     "note": "not a clause of IsGHD; in the conclusion of the theorem and of both constructions, and a consequence for any GHD (isGHD_facts)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "True as printed.",
+    "The step 'It is easy to convince oneself' (:679, :685) is right, checked by hand before the Lean. For c = 1 the past of a point is towards larger rho and smaller sigma, and V_a, V_b are past sets. {eta < eta_min}, {sigma < -r_0}, {rho > rho_0}, {rho > r_0} are; a point of the small piece of V_a moved to the past stays in the piece until rho = rho_c, and is then in {eta < eta_min}, eta being strictly increasing in sigma; the same for V_b with sigma = sigma_c. An open past set of the plane that contains a Cauchy surface of the plane is globally hyperbolic with that Cauchy surface.",
+    "Omission in the proof, not an error: that the two developments are 'of the same initial data' (:561) is not argued. One sentence does it: a point x with x0 = -T has a preimage in V_a and one in V_b; they are the same point, since the whole curve x0 o Psi = -T is in V_a and in V_b and Psi is injective on each. Then Phi and dPhi, given by (3.21) and (3.26), agree at x. Proved in IsGHDRegion.exists_two_developments.",
+    "Typo at :450, repeated at :632 and :645: 'Phi_1'(rho)^2 Phi_2'(sigma)^2 = a^2 e^{-r^2}' should read Phi_1'(rho) Phi_2'(sigma) = a^2 e^{-r^2}; the product of the squares is a^4 e^{-2 r^2}. Instance: a = 2 at the origin, 16 against 4 (Probe.lean). (3.42) and the value of r_0 are those of the corrected formula, so nothing after it changes.",
+    "Sign slip at :645: F 'can decrease by at most 2 r_0 (1 - a^4)' and 'F(rho_0) - F(r_0) > 2 r_0 (1 - a^4)': 1 - a^4 is negative, so the second inequality asks nothing and the conclusion of :646-648 does not follow from it as written. Both should read a^4 - 1. The step is true, and shorter without derivatives: rho - int phi'^2 <= F(rho; eta) <= rho, so any rho_0 >= r_0 + int phi'^2 works.",
+    "Slip at :638 and in the caption at :636: 'for each xi in (xi_1, xi_2)' should read (xi_2, xi_1). F decreases on (rho_enter, rho_leave), so xi_1 = F(rho_enter) > xi_2 = F(rho_leave), and (xi_1, xi_2) is empty as written. Nothing else changes.",
+    "No finding, a remark: Step 4 (:702-723) can be shorter: at every x = Psi(p) = Psi(q) with p in V_a, q in V_b, p != q, (3.34) says that one of p, q has both coordinates larger, and Phi = phi(rho) + phi(sigma) with phi strictly increasing, so Phi_a(x) != Phi_b(x) there. The blow-up of the gradient, Lemma 3.25, is not needed. The paper's argument is correct as well."
+   ],
+   "questions": [
+    "'Cauchy surface' is not defined in the paper. IsGHD reads it by the inextendible timelike curves, piecewise smooth; isGHD_facts and ers_theorem_3_45_not_isConnected give ETT's notion for the same developments. No open question remains. The theorem asserts existence, and the reading by piecewise smooth curves is the strongest of the three by timelike curves: a curve without corners is one of them, so S is met exactly once by it too (AUDIT-1)."
+   ]
+  },
+  {
+   "label": "ersrem:emphasise_two_ghds_constructed",
+   "tex_lines": [
+    728,
+    730
+   ],
+   "status": "closed",
+   "marked": true,
+   "mark_candidate": "Lorentz.Quasilinear.BornInfeld.ers_remark_smooth",
+   "printed": {
+    "ghd_02_19.tex:728-730": "\\begin{remark}\\label{ersrem:emphasise_two_ghds_constructed}\nWe emphasise that the two GHDs constructed in the proof of Theorem \\ref{ThmNonUniqueness} are \\emph{smooth}. Hence, the non-uniqueness mechanism exhibited does not stem from a loss of regularity of the solution.\n\\end{remark}"
+   },
+   "at_least_the_printed_statement": {
+    "the two GHDs constructed in the proof of Theorem 3.45": "the explicit ones: phi' = a e^{-x^2}, every a > 1, U_a = Psi(V_a), U_b = Psi(V_b) with V_a, V_b as printed (:659-661, :682-684), Phi_a, Phi_b given by (3.21), data on {x0 = -T}, every T large",
+    "are smooth": "ContDiffOn R infinity on Ua and on Ub, which are connected; the data are smooth too",
+    "Hence, the non-uniqueness mechanism exhibited does not stem from a loss of regularity": "the same statement contains that both are GHDs of one datum and differ at a point of the overlap; the sentence itself is a comment"
+   },
+   "decls": [
+    "Lorentz.Quasilinear.BornInfeld.ers_remark_smooth",
+    "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_construction"
+   ],
+   "hypotheses": [
+    {
+     "paper": "a > 1",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "(rho_c, sigma_c) the point of contact",
+     "here": "carried",
+     "note": "IsContact: the strict minimum of eta on the circle; it exists (IsBump.exists_isContact) and is unique (IsContact.unique)"
+    },
+    {
+     "paper": "rho_0 > 2 r_0 large",
+     "here": "weakened",
+     "note": "rho_0 >= r_0 + int phi'^2, without 2 r_0"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "True as printed. The smoothness is a clause of the definition of a GHD (:115, :814)."
+   ],
+   "questions": []
+  }
+ ],
+ "instances": [
+  "The two theorems with a mark candidate have no hypothesis left once a = 2: Probe.lean exhibits the contact point p and rho_0 for a = 2, with 0 < rho_c < r_0, -r_0 < sigma_c < 0, rho_0 > 2 r_0.",
+  "The general lemma: Lorentz.instance_past, V = {t < 1} union {t < x} in the Minkowski plane, S = {t = 0}, for both notions.",
+  "Causal.ers_theorem_3_45_etale: instance_ers_theorem_3_45_etale, every hypothesis proved, A the component of U_a cap U_b that contains S.",
+  "ERS Corollary 4.68 with u_2 a GHD: ers_theorem_3_45_not_isConnected, through WaveData.ers_corollary_4_68 (not through Causal.Causality.ers_corollary_4_68_of_isCauchySurfaceOn_secondCountable_noArc itself, which the roadmap's note names)."
+ ],
+ "ladder": {
+  "provides": "curve_nested",
+  "holds": true,
+  "decl": "Lorentz.Quasilinear.BornInfeld.isGHD_facts",
+  "statement": "for every GHD (U, Phi) of data on a connected S, c > 0, time-oriented to increasing x0: Causal.Causality.CurveNestedOn sigma.ambientCausality (minkowskiTime R).causality U, the ladder's definition with W = U; ers_theorem_3_45_not_isConnected gives it for the two developments of the theorem",
+  "note": "It is Lorentz.Quasilinear.curveNestedOn_minkowski applied to the subluminal biForm c. Both developments have it, their overlap is not connected and they differ: curve_nested gives neither connected overlaps nor uniqueness."
+ },
+ "extra_decls": [
+  "Lorentz.minkowskiTime_globallyHyperbolicOn_of_past",
+  "Lorentz.minkowskiTime_isCauchySurfaceOn_of_past",
+  "Lorentz.minkowskiTime_isTimelikeCauchyOn_of_past",
+  "Lorentz.minkowskiTime_causallyConvexIn_of_past",
+  "Lorentz.exists_isPastEnd_le_of_bddBelow",
+  "Lorentz.Quasilinear.BornInfeld.IsProfile.surjective_hodograph",
+  "Lorentz.Quasilinear.BornInfeld.IsProfile.isCauchySurface_level",
+  "Lorentz.Quasilinear.BornInfeld.IsGHDRegion",
+  "Lorentz.Quasilinear.BornInfeld.IsGHDRegion.globallyHyperbolic",
+  "Lorentz.Quasilinear.BornInfeld.IsGHDRegion.exists_two_developments",
+  "Lorentz.Quasilinear.BornInfeld.IsGHDRegion.exists_two_developments_ne",
+  "Lorentz.Quasilinear.BornInfeld.IsGHDRegion.shift",
+  "Lorentz.Quasilinear.BornInfeld.hodographSolution_ne",
+  "Lorentz.Quasilinear.BornInfeld.sliceData",
+  "Lorentz.Quasilinear.BornInfeld.IsBump",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_isContact",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_crossing",
+  "Lorentz.Quasilinear.waveCausality_causalityFollowsLt",
+  "Lorentz.Quasilinear.WaveData.ers_theorem_3_45_etale"
+ ],
+ "not_proved": [
+  "Remark 3.56 (:731-733), maximal developments and the infinite family, and Remark 3.57 (:734-736), compact support: other targets.",
+  "In minkowskiTime_isTimelikeCauchyOn_of_past the space is Minkowski's; no form for a general globally hyperbolic spacetime.",
+  "That a non-empty past set of Minkowski space is connected is proved in the plane (IsPastRegion.isPreconnected), by hand only in general.",
+  "The numerical section 3.5.1 (:460-554), whose regions V_a, V_b are other ones."
+ ],
+ "findings": [],
+ "kb_proposals": [
+  "An open past set of Minkowski space containing a Cauchy surface of the whole space: minkowskiTime_globallyHyperbolicOn_of_past, minkowskiTime_isCauchySurfaceOn_of_past, minkowskiTime_isTimelikeCauchyOn_of_past. An inextendible timelike curve of V with an end point on the frontier need not extend as a piecewise C^n curve; use the compact slabs of S instead of an extension.",
+  "A Born-Infeld GHD on {x0 = t}, c > 0: IsGHDRegion Phi1 Phi2 t V (past set of the plane (rho, sigma), Psi injective, Jacobian not 1, contains x0 o Psi = t). Two such regions give two GHDs of the same data (IsGHDRegion.exists_two_developments); they differ at every point with distinct preimages when the profiles are increasing (hodographSolution_ne). Move t to 0 by IsGHDRegion.shift.",
+  "The proof of Theorem 3.45 for another profile phi: prove IsBump phi r; then V_a, V_b, their injectivity and the crossing are IsBump.isGHDRegion_regionA, isGHDRegion_regionB, exists_crossing. phi increasing is used in the last step only (hodographSolution_ne).",
+  "Two GHDs of any subluminal smooth equation that differ feed Causal.ers_theorem_3_45_etale: WaveData.ers_theorem_3_45_etale."
+ ],
+ "notes": "The two labels are marked in Theorems.lean (AUDIT-1). Etale.lean imports Causal.ErsEtaleMghd: its olean and that of Causal.ErsEtaleGluing, at the pinned revision, were not built before and were built in .lake/packages/Causal by the build of this module; the other files do not need them. The lemmas of Regions.lean are stated for IsBump, not for the Gaussian, as T-loc-born-infeld-compact-data asks. A profile with a negative bump is not increasing, so for that target the last step needs phi increasing between the two preimages only, which hodographSolution_ne does not say. IsProfile.isCauchySurface_level repeats the part c > 0 of the proof of ers_lemma_3_39, which does not use Phi1'^2 Phi2'^2 < 1; IsProfile.surjective_hodograph the surjectivity half of bijective_hodograph. The master may factor them."
+}

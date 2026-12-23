@@ -1,0 +1,431 @@
+{
+ "target": "T-loc-born-infeld-ghds",
+ "auditor_round": 1,
+ "verdict": "major",
+ "verdict_note": "The mathematics is right and complete. The verdict is for the marked statement, which did not say that the domains are connected (:100); `edits` puts this in, and the marks. After `edits`: clean, both rows to be marked. The edits contain Lean by the auditor (below).",
+ "verdict_per_row": {
+  "ersthm:ThmNonUniqueness": "mark, after edits",
+  "ersrem:emphasise_two_ghds_constructed": "mark, after edits"
+ },
+ "labels": [
+  {
+   "label": "ersthm:ThmNonUniqueness",
+   "statement": "Theorem 3.45",
+   "tex_lines": [
+    560,
+    562
+   ],
+   "declaration": "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "faithful": true,
+   "marked_correctly": false,
+   "recommendation": "mark (the edits do it)",
+   "clauses": {
+    "equation (3.40)": "IsSolution (biForm 1) 0; written out with the printed signs in ers_theorem_3_45_expanded, compared term by term with :441, with 1 - Φ_t² + Φ_x² > 0",
+    "initial data": "one WaveData: f₀ and the one-form α₀ along S, compatible, S spacelike, smooth (:814)",
+    "posed on {x⁰ = 0}": "D.surface = {x | x.1 = 0}",
+    "GHD": "IsGHD: smooth hyperbolic solution on an open U ⊇ S with the data, globally hyperbolic with Cauchy surface S (:115, :814). Connected domain (:100): was missing from the marked statement, true and derivable (isGHD_facts); now in the conclusion",
+    "x ∈ U_a ∩ U_b, Φ_a(x) ≠ Φ_b(x)": "the last clause",
+    "hypotheses": "none, and nothing cited"
+   }
+  },
+  {
+   "label": "ersrem:emphasise_two_ghds_constructed",
+   "statement": "Remark 3.55",
+   "tex_lines": [
+    728,
+    730
+   ],
+   "declaration": "Lorentz.Quasilinear.BornInfeld.ers_remark_smooth",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "faithful": true,
+   "marked_correctly": false,
+   "recommendation": "mark (the edits do it)",
+   "clauses": {
+    "the two GHDs constructed in the proof": "the paper's: φ' = a e^{-x²}, V_a and V_b as printed (:660, :683), data on x⁰ = -T, every a > 1, every T large. ρ₀ ≥ r₀ + ∫φ'² in place of 'ρ₀ > 2r₀ large enough': contains the paper's choices of ρ₀ that are large enough in this sense",
+    "smooth": "C^∞ on U_a and U_b (footnote of :98), and the data",
+    "Hence …": "a comment; its content, two smooth GHDs of one datum that differ, is in the statement",
+    "hypotheses": "a > 1, contact point, ρ₀; satisfiable (IsBump.exists_isContact; Probe.lean for a = 2)"
+   }
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the six files as handed over, exit 0; Probe.lean: propext, Classical.choice, Quot.sound on 16 declarations. After edits, new_files and graduation, in a private copy, the six files compile under their new names with -DwarningAsError=true, and Probe.lean again. No lake build, no git write."
+ },
+ "checks": {
+  "1_cauchy_surface": "No OQ row is needed. The reading is that of the marked Theorem 4.64 (inextendible timelike curves, piecewise smooth). For an existence statement it is the strongest of the readings by timelike curves: a curve without corners is one of these curves, so S is met exactly once by it. ETT's notion holds as well (isGHD_facts). The marks depend on neither OQ-114 nor OQ-184.",
+  "2_past_sets_by_hand": "c = 1: ∂_ρ is past-directed, ∂_σ future-directed (Lemma 3.29), so J⁻(ρ, σ) = {ρ' ≥ ρ, σ' ≤ σ}. η = σ + ∫_ρ^∞ φ'² decreases to the past, so {η < η_min} is a past set; {σ < -r₀}, {ρ > ρ₀}, {ρ > r₀} are too. V_a, small piece (0 < ρ < ρ_c, σ < σ_c < 0, r > r₀): to the past ρ and |σ| grow, so r > r₀ and σ < σ_c stay; it can only leave through ρ ≥ ρ_c, where η(ρ, σ) < η(ρ_c, σ_c) = η_min. V_b, small piece (σ_c < σ < 0, ρ > ρ_c, r > r₀): while σ > σ_c, same argument for r and ρ; for σ ≤ σ_c, η < η_min since ρ > ρ_c.",
+  "3_cauchy_by_hand": "2 x⁰∘Ψ = σ - ρ + I₁(ρ) + I₂(σ), with 0 ≤ I₁, I₂ ≤ C₀ = ∫φ'²; it is strictly increasing along future causal curves and differs from σ - ρ by at most 2C₀, so each inextensible causal curve of the plane meets x⁰∘Ψ = -T exactly once. It is in V_a: if ρ ≤ ρ₀ then σ ≤ ρ₀ - 2T < -r₀. In V_b: if ρ ≤ r₀ then η = ρ - 2T - I₂ ≤ r₀ - 2T < η_min. An inextendible curve of the past set V that misses S would have an end point: to the past, below its points, so in V; to the future, if it stays below S, in the compact slab, so in J⁻(S) ⊆ V.",
+  "4_regions": "regionA, regionB agree with (3.54) and :683, set by set. Injectivity: at most one point on each level set of η outside the circle on one side, and for ρ > ρ₀ by F(ρ) > ρ₀ - ∫φ'² ≥ r₀.",
+  "5_general_lemma": "PastSets: hypotheses V open, past, S ⊆ V, S Cauchy for the whole space; both notions; true and not vacuous. instance_past is a proper instance: V is not the plane and has points of arbitrarily large time.",
+  "6_curve_nested": "isGHD_facts concludes the ladder's definition, Causal.Causality.CurveNestedOn, with the causality of g(Φ, dΦ) read in the plane, minkowskiTime's, and W = U. It is a real instance.",
+  "7_overlap": "U_a ∩ U_b not connected agrees with Theorem 4.64 (the two solutions agree on the component that contains S, and x is not in it), with Corollary 4.68 and with :531 (stated there for the numerical example). It is obtained from Corollary 4.68, not from the geometry.",
+  "8_duplicates": "exists_isPastEnd_of_bddBelow repeated the 17-line proof of Lorentz.Quasilinear.exists_isPastEnd_of_bddBelow under the same short name: factored in the edits. IsProfile.isCauchySurface_level (the part c > 0 of ers_lemma_3_39) and IsProfile.surjective_hodograph (half of bijective_hodograph): leave them now. To factor them is to edit two marked strict files for about 30 lines; do it when one of these files is next opened. waveCausality_causalityFollowsLt has no duplicate.",
+  "9_etale": "Etale.lean needs Causal.ErsEtaleMghd and ErsEtaleGluing. Both are at the pinned Causal and their oleans are built in .lake/packages/Causal; both are named strict modules, and causal_import_gate.py accepts them. The other files do not need them.",
+  "10_paper_findings": "All concern the proof; none touches the statements. Right: the same data are not argued (an omission, worded so now); the squares (:450, :645, and :632, not listed); the sign (:645). Not a finding: the shorter Step 4. Missed by the closer: (ξ₁, ξ₂) at :636 and :638 is empty as written, ξ₁ being the local maximum and ξ₂ the local minimum. '(3.44)' in the REPORT was (3.42).",
+  "11_scope": "git status: the six files and the campaign directory; the other modified and untracked files are other targets'."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean, ers_theorem_3_45",
+   "what": "The paper's GHD has a connected domain (:100, :115). The statement proposed for the mark did not say it; SCOPE disclosed it.",
+   "fix": "IsConnected Ua ∧ IsConnected Ub in the conclusion, also of ers_remark_smooth (edits)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean, header",
+   "what": "Labels not marked; the reading of « Cauchy surface » left as a question though it is settled.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/PastSets.lean:66",
+   "what": "Duplicate of Lorentz.Quasilinear.exists_isPastEnd_of_bddBelow, same short name.",
+   "fix": "derived from it and renamed exists_isPastEnd_le_of_bddBelow (edits)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json, Probe.lean",
+   "what": "Wrong numbers ((3.44) for (3.42), :447 for :450), :632 not listed, a remark given as a finding, the slip at :638 missed.",
+   "fix": "edits"
+  }
+ ],
+ "lean_by_the_auditor": [
+  "The two IsConnected clauses in Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45 and ers_remark_smooth, and the four proofs adapted (terms already proved by the closer).",
+  "Lorentz.exists_isPastEnd_le_of_bddBelow: the first half of the closer's proof replaced by one use of the strict lemma."
+ ],
+ "order": "After SecondBianchi has graduated (INDEX line 0049 must be there): edits; new_files; graduation.replacements; move BornInfeldGHDs.lean and BornInfeldGHDs/ to lean-lorentz/Lorentz/; tools/binder.py check; tools/ledger_curate.py --paper papers/ers-predictability.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "`papers/ers-predictability/legacy/orig/ghd_02_19.tex`. The candidates for a mark are in the target's `REPORT.json`.\n",
+   "new": "`papers/ers-predictability/legacy/labeled/ghd_02_19.tex` (same line numbers as `legacy/orig`).\n\n* **`ersthm:ThmNonUniqueness`** — Theorem 3.45, `:560–562`: `Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45`.\n* **`ersrem:emphasise_two_ghds_constructed`** — Remark 3.55, `:728–730`: `Lorentz.Quasilinear.BornInfeld.ers_remark_smooth`.\n",
+   "severity": "major",
+   "what": "the two marks"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "> (Remark, `:728–730`)",
+   "new": "> (Remark 3.55, `:728–730`)",
+   "severity": "minor",
+   "what": "number of the remark"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "* `ers_remark_smooth`: the remark, for the developments of the construction.\n",
+   "new": "* `ers_remark_smooth`: the remark, for the developments of the construction: they are of class `C^∞`, and so are the data, and they differ. This is the first sentence of the\n  remark and what the second (« Hence ») infers from it.\n",
+   "severity": "minor",
+   "what": "what of the remark is covered"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "| a GHD (`:115`, `:814`) | ✓ `WaveData.IsGHD`: a smooth hyperbolic solution on an open `U ⊇ S`, with the data on `S`, globally hyperbolic with Cauchy surface `S` |\n",
+   "new": "| a GHD (`:115`, `:814`) | ✓ `WaveData.IsGHD`: a smooth hyperbolic solution on an open `U ⊇ S`, with the data on `S`, globally hyperbolic with Cauchy surface `S` |\n| the domain of a hyperbolic solution is connected (`:100`) | ✓ `IsConnected`, in the conclusions; not a clause of `IsGHD` |\n",
+   "severity": "minor",
+   "what": "the connected domain, a clause of the paper's definition of a GHD"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "* « Cauchy surface » is read in `IsGHD` by the inextendible timelike curves, piecewise smooth. `isGHD_facts` gives ETT's notion.\n* `:100` asks the domain of a hyperbolic solution to be connected. That is not a clause of `IsGHD`; it is in the conclusion of `ers_theorem_3_45_construction` and of `isGHD_facts`.\n",
+   "new": "* « Cauchy surface », not defined in the paper, is read in `IsGHD` by the inextendible timelike curves, piecewise smooth, as for Theorem 4.64. The theorem asserts existence, so this\n  is the strong reading: each inextendible timelike curve without corners is one of these curves. The two developments also have `S` as a Cauchy surface in ETT's sense, for all the\n  inextensible causal curves (`isGHD_facts`, `ers_theorem_3_45_not_isConnected`). The theorem depends on none of these choices.\n* The domain of any GHD for `c > 0`, `S` connected, is connected (`isGHD_facts`).\n",
+   "severity": "minor",
+   "what": "the reading of Cauchy surface settles nothing open; all the notions hold"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "same initial data on `{x⁰ = 0}`, and a point `x ∈ U_a ∩ U_b` with `Φ_a(x) ≠ Φ_b(x)`. -/\ntheorem ers_theorem_3_45 : ∃ (D : WaveData (biForm 1) ℝ ℝ) (Ua Ub : Opens (ℝ × ℝ)) (Φa Φb : ℝ × ℝ → ℝ), D.surface = {x | x.1 = 0} ∧\n    D.IsGHD",
+   "new": "same initial data on `{x⁰ = 0}`, on connected domains, and a point `x ∈ U_a ∩ U_b` with `Φ_a(x) ≠ Φ_b(x)`. -/\ntheorem ers_theorem_3_45 : ∃ (D : WaveData (biForm 1) ℝ ℝ) (Ua Ub : Opens (ℝ × ℝ)) (Φa Φb : ℝ × ℝ → ℝ), D.surface = {x | x.1 = 0} ∧\n    IsConnected (Ua : Set (ℝ × ℝ)) ∧ IsConnected (Ub : Set (ℝ × ℝ)) ∧\n    D.IsGHD",
+   "severity": "major",
+   "what": "connected domains (:100) in the conclusion of the marked theorem"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "  obtain ⟨D, Ua, Ub, h1, -, -, -, -, h2, h3, h4⟩ := h (T₀ + 1) (lt_add_one _)\n  exact ⟨D, Ua, Ub, _, _, h1, h2, h3, h4⟩\n",
+   "new": "  obtain ⟨D, Ua, Ub, h1, -, -, h⟩ := h (T₀ + 1) (lt_add_one _)\n  exact ⟨D, Ua, Ub, _, _, h1, h⟩\n",
+   "severity": "minor",
+   "what": "its proof"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "        (Ub : Set (ℝ × ℝ)) = hodographPt (gaussProfile a) (gaussProfile a) '' regionB (gaussProfile a) (bumpRadius a) p ∧\n        (D.IsGHD",
+   "new": "        (Ub : Set (ℝ × ℝ)) = hodographPt (gaussProfile a) (gaussProfile a) '' regionB (gaussProfile a) (bumpRadius a) p ∧\n        IsConnected (Ua : Set (ℝ × ℝ)) ∧ IsConnected (Ub : Set (ℝ × ℝ)) ∧\n        (D.IsGHD",
+   "severity": "minor",
+   "what": "the same clause in the remark"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "  obtain ⟨D, Ua, Ub, h1, h2, h3, -, -, h4, h5, h6⟩ := h T hT\n  exact ⟨D, Ua, Ub, h1, h2, h3, ⟨h4,",
+   "new": "  obtain ⟨D, Ua, Ub, h1, h2, h3, ca, cb, h4, h5, h6⟩ := h T hT\n  exact ⟨D, Ua, Ub, h1, h2, h3, ca, cb, ⟨h4,",
+   "severity": "minor",
+   "what": "its proof"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "  obtain ⟨D, Ua, Ub, Φa, Φb, hS, ha, hb, hx⟩ := ers_theorem_3_45\n  refine ⟨D, Ua, Ub, Φa, Φb, ha, hb, hx, fun",
+   "new": "  obtain ⟨D, Ua, Ub, Φa, Φb, hS, -, -, ha, hb, hx⟩ := ers_theorem_3_45\n  refine ⟨D, Ua, Ub, Φa, Φb, ha, hb, hx, fun",
+   "severity": "minor",
+   "what": "consumer"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+   "old": "  obtain ⟨D, Ua, Ub, Φa, Φb, hS, ha, hb, hx⟩ := ers_theorem_3_45\n",
+   "new": "  obtain ⟨D, Ua, Ub, Φa, Φb, hS, -, -, ha, hb, hx⟩ := ers_theorem_3_45\n",
+   "severity": "minor",
+   "what": "consumer"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Etale.lean",
+   "old": "obtain ⟨D, Ua, Ub, Φa, Φb, hS, ha, hb, x, hx, hne⟩ := ers_theorem_3_45",
+   "new": "obtain ⟨D, Ua, Ub, Φa, Φb, hS, -, -, ha, hb, x, hx, hne⟩ := ers_theorem_3_45",
+   "severity": "minor",
+   "what": "consumer"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/PastSets.lean",
+   "old": "/-- A curve of Minkowski space along which `‖Δx‖ ≤ Δt`, with `t` bounded below, has a past end point, below each of its points. -/\ntheorem exists_isPastEnd_of_bddBelow {I : Set ℝ} {c : ℝ → ℝ × F} (hI : I.Nonempty)\n    (hc : ∀ s ∈ I, ∀ t ∈ I, s ≤ t → ‖(c t).2 - (c s).2‖ ≤ (c t).1 - (c s).1) {B : ℝ} (hB : ∀ t ∈ I, B ≤ (c t).1) :\n    ∃ y : ℝ × F, IsPastEnd I c y ∧ ∀ t ∈ I, ‖(c t).2 - y.2‖ ≤ (c t).1 - y.1 := by\n  obtain ⟨y, -, hend⟩ := exists_isFutureEnd_of_bddAbove (I := -I) (B := -B)\n    (c := fun t ↦ (-(c (-t)).1, (c (-t)).2)) (by obtain ⟨t, ht⟩ := hI; exact ⟨-t, by simpa using ht⟩)\n    (fun s hs t ht hst ↦ by\n      have h1 := hc (-t) ht (-s) hs (by linarith)\n      rw [norm_sub_rev] at h1\n      change ‖(c (-t)).2 - (c (-s)).2‖ ≤ -(c (-t)).1 - -(c (-s)).1\n      linarith) (fun t ht ↦ neg_le_neg (hB (-t) ht))\n  have hend' : IsPastEnd I c (-y.1, y.2) := by\n    rw [← isFutureEnd_neg]\n    intro O hO\n    have hcont : Continuous fun z : ℝ × F ↦ (-z.1, z.2) := by fun_prop\n    obtain ⟨t, ht, h1⟩ := hend _ (hcont.continuousAt.preimage_mem_nhds hO)\n    exact ⟨t, ht, fun s hs hts ↦ by simpa using h1 s hs hts⟩\n  refine ⟨_, hend', fun t ht ↦ ?_⟩\n",
+   "new": "/-- The past end point of a curve along which `‖Δx‖ ≤ Δt`, `t` bounded below (`Quasilinear.exists_isPastEnd_of_bddBelow`), is in the past of each of its points. -/\ntheorem exists_isPastEnd_le_of_bddBelow {I : Set ℝ} {c : ℝ → ℝ × F} (hI : I.Nonempty)\n    (hc : ∀ s ∈ I, ∀ t ∈ I, s ≤ t → ‖(c t).2 - (c s).2‖ ≤ (c t).1 - (c s).1) {B : ℝ} (hB : ∀ t ∈ I, B ≤ (c t).1) :\n    ∃ y : ℝ × F, IsPastEnd I c y ∧ ∀ t ∈ I, ‖(c t).2 - y.2‖ ≤ (c t).1 - y.1 := by\n  obtain ⟨y, -, hend'⟩ := Quasilinear.exists_isPastEnd_of_bddBelow F hI hc hB\n  refine ⟨y, hend', fun t ht ↦ ?_⟩\n",
+   "severity": "minor",
+   "what": "the lemma repeated the proof of Lorentz.Quasilinear.exists_isPastEnd_of_bddBelow and had its short name: derived from it, renamed"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/PastSets.lean",
+   "old": ":= exists_isPastEnd_of_bddBelow hc.nonempty hnorm hB'",
+   "new": ":= exists_isPastEnd_le_of_bddBelow hc.nonempty hnorm hB'",
+   "severity": "minor",
+   "what": "its use"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "\"label\": \"ersthm:ThmNonUniqueness\",\n   \"tex_lines\": [\n    560,\n    562\n   ],\n   \"status\": \"closed\",\n   \"marked\": false",
+   "new": "\"label\": \"ersthm:ThmNonUniqueness\",\n   \"tex_lines\": [\n    560,\n    562\n   ],\n   \"status\": \"closed\",\n   \"marked\": true",
+   "severity": "minor",
+   "what": "marked"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "\"label\": \"ersrem:emphasise_two_ghds_constructed\",\n   \"tex_lines\": [\n    728,\n    730\n   ],\n   \"status\": \"closed\",\n   \"marked\": false",
+   "new": "\"label\": \"ersrem:emphasise_two_ghds_constructed\",\n   \"tex_lines\": [\n    728,\n    730\n   ],\n   \"status\": \"closed\",\n   \"marked\": true",
+   "severity": "minor",
+   "what": "marked"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "with the data on S, globally hyperbolic, S met once by every inextendible timelike curve, piecewise smooth)",
+   "new": "with the data on S, globally hyperbolic, S met once by every inextendible timelike curve, piecewise smooth), and both domains connected (:100)",
+   "severity": "minor",
+   "what": "the added clause"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "not a clause of IsGHD; in the conclusion of both constructions, and a consequence for any GHD (isGHD_facts)",
+   "new": "not a clause of IsGHD; in the conclusion of the theorem and of both constructions, and a consequence for any GHD (isGHD_facts)",
+   "severity": "minor",
+   "what": "the added clause"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "'Of the same initial data' (:561) is not argued in the proof. It needs a sentence:",
+   "new": "Omission in the proof, not an error: that the two developments are 'of the same initial data' (:561) is not argued. One sentence does it:",
+   "severity": "minor",
+   "what": "wording"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "Typo at :450 and :645: 'Phi_1'",
+   "new": "Typo at :450, repeated at :632 and :645: 'Phi_1'",
+   "severity": "minor",
+   "what": "the third place"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "(3.44) and the value of r_0 are those of the corrected formula",
+   "new": "(3.42) and the value of r_0 are those of the corrected formula",
+   "severity": "minor",
+   "what": "(3.42) is the display after :450; (3.44) is in the numerical section"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "Sign at :645: F 'can decrease",
+   "new": "Sign slip at :645: F 'can decrease",
+   "severity": "minor",
+   "what": "wording"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "Step 4 (:702-723) can be shorter:",
+   "new": "Slip at :638 and in the caption at :636: 'for each xi in (xi_1, xi_2)' should read (xi_2, xi_1). F decreases on (rho_enter, rho_leave), so xi_1 = F(rho_enter) > xi_2 = F(rho_leave), and (xi_1, xi_2) is empty as written. Nothing else changes.\",\n    \"No finding, a remark: Step 4 (:702-723) can be shorter:",
+   "severity": "minor",
+   "what": "a slip that the closer did not list; Step 4 is no finding on the paper"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "The reading by timelike curves without corners is not stated.",
+   "new": "No open question remains. The theorem asserts existence, and the reading by piecewise smooth curves is the strongest of the three by timelike curves: a curve without corners is one of them, so S is met exactly once by it too (AUDIT-1).",
+   "severity": "minor",
+   "what": "answered"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "are smooth\": \"ContDiffOn R infinity on Ua and on Ub; the data are smooth too",
+   "new": "are smooth\": \"ContDiffOn R infinity on Ua and on Ub, which are connected; the data are smooth too",
+   "severity": "minor",
+   "what": "the added clause"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "\"Lorentz.exists_isPastEnd_of_bddBelow\"",
+   "new": "\"Lorentz.exists_isPastEnd_le_of_bddBelow\"",
+   "severity": "minor",
+   "what": "renamed"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/REPORT.json",
+   "old": "No label is marked in the files; the two mark candidates are above. The labels are named in no docstring as marks.",
+   "new": "The two labels are marked in Theorems.lean (AUDIT-1).",
+   "severity": "minor",
+   "what": "marked"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/Probe.lean",
+   "old": "a² e^{-r²} (:447) is false",
+   "new": "a² e^{-r²} (:450) is false",
+   "severity": "minor",
+   "what": "line number"
+  }
+ ],
+ "graduation": {
+  "notes": "Paths are those before the move. probe.log is to be made again: 16 declarations. The binder has no number of rows to change; its header comment is updated in two places.",
+  "replacements": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.PastSets\n",
+    "new": "import Lorentz.BornInfeldGHDs.PastSets\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.Development\n",
+    "new": "import Lorentz.BornInfeldGHDs.Development\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.Regions\n",
+    "new": "import Lorentz.BornInfeldGHDs.Regions\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.Theorems\n",
+    "new": "import Lorentz.BornInfeldGHDs.Theorems\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.Etale\n",
+    "new": "import Lorentz.BornInfeldGHDs.Etale\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Development.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.PastSets\n",
+    "new": "import Lorentz.BornInfeldGHDs.PastSets\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Regions.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.Development\n",
+    "new": "import Lorentz.BornInfeldGHDs.Development\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Theorems.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.Regions\n",
+    "new": "import Lorentz.BornInfeldGHDs.Regions\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldGHDs/Etale.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs.Theorems\n",
+    "new": "import Lorentz.BornInfeldGHDs.Theorems\n"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-born-infeld-ghds/Probe.lean",
+    "old": "import LorentzScaffold.BornInfeldGHDs",
+    "new": "import Lorentz.BornInfeldGHDs"
+   },
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.QuasilinearUniqueness.Examples\n",
+    "new": "import Lorentz.QuasilinearUniqueness.Examples\nimport Lorentz.BornInfeldGHDs\n"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "level sets that are Cauchy surfaces of Minkowski space |\n",
+    "new": "level sets that are Cauchy surfaces of Minkowski space |\n| `Lorentz.BornInfeldGHDs.*` | ERS 1802.03020, Theorem 3.45 and Remark 3.55 as printed: two globally hyperbolic developments of the same smooth data on `{x⁰ = 0}` for the Born–Infeld equation, `c = 1`, that differ at a point of `U_a ∩ U_b`; the paper's construction with its regions `V_a`, `V_b`, for every `a > 1` and `c > 0`; `U_a ∩ U_b` is not connected; the two developments glued along the component that contains `S` (`Causal.ers_theorem_3_45_etale`). General: an open past set of Minkowski space that contains a Cauchy surface of the space is globally hyperbolic with this Cauchy surface; past sets of the plane `(ρ, σ)` give developments (`IsGHDRegion`) |\n"
+   },
+   {
+    "file": "lean-lorentz/docs/DESIGN.md",
+    "old": "metric of class C^n whose timelike cones contain the causal cones of `g` is causal.\n",
+    "new": "metric of class C^n whose timelike cones contain the causal cones of `g` is causal.\nIts developments for `c > 0` (`Lorentz/BornInfeldGHDs/`) are images of open past sets of the plane `(ρ, σ)` on which `Ψ` is injective (`IsGHDRegion`): two regions that contain the\ncurve `x⁰ ∘ Ψ = t` give two developments of the same data on `{x⁰ = t}`. The regions of Theorem 3.45 are built for any profile with the properties `IsBump`, not for the Gaussian only.\n"
+   },
+   {
+    "file": "lean-lorentz/kb/INDEX.md",
+    "old": "| [0049](entries/0049-the-second-bianchi-identity.md) | pattern | The second Bianchi identity, and the curvature in a frame |\n",
+    "new": "| [0049](entries/0049-the-second-bianchi-identity.md) | pattern | The second Bianchi identity, and the curvature in a frame |\n| [0050](entries/0050-two-developments-from-past-sets.md) | pattern | Past sets of Minkowski space, and two developments of the same data for the Born–Infeld equation |\n"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "T-loc-born-infeld-ghds the two developments of Thm 3.45, and",
+    "new": "T-loc-born-infeld-ghds (done: Lorentz.BornInfeldGHDs) the two developments of Thm 3.45, and"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "layer 3: Thm\n#   3.45's two GHDs, T-loc-born-infeld-ghds).",
+    "new": "layer 3: Thm\n#   3.45's two GHDs, in Lean: Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_not_isConnected,\n#   T-loc-born-infeld-ghds, done)."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "The row's statement, the existence of two Born–Infeld GHDs, stays layer 3 (T-loc-born-infeld-ghds), and the global hyperbolicity of E is not concluded.\"",
+    "new": "The row's statement, the existence of two Born–Infeld GHDs, is layer 3 and in Lean (T-loc-born-infeld-ghds, done): Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45, on which the label is marked; its two developments are fed to Causal.ers_theorem_3_45_etale with every hypothesis proved (Lorentz.Quasilinear.BornInfeld.instance_ers_theorem_3_45_etale). curve_nested holds for both (Lorentz.Quasilinear.BornInfeld.isGHD_facts) and their overlap is not connected (Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_not_isConnected). The global hyperbolicity of E is not concluded.\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\"]",
+    "new": "by = [\"Lorentz.Quasilinear.BornInfeld.isGHD_facts\", \"Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_not_isConnected\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\"]"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-born-infeld-ghds\", ",
+    "new": "by = [\"Lorentz.Quasilinear.BornInfeld.isGHD_facts\", "
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-born-infeld-ghds\"]",
+    "new": "by = [\"Lorentz.Quasilinear.BornInfeld.ers_remark_smooth\"]"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "so the row is a clause of Thm 3.45's target. Layer 1 as Thm 3.45",
+    "new": "so the row is a clause of Thm 3.45's target. In Lean (T-loc-born-infeld-ghds, done), for the developments of the construction, every a > 1: Lorentz.Quasilinear.BornInfeld.ers_remark_smooth, on which the label is marked. Layer 1 as Thm 3.45"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "(the two GHDs of Thm 3.45 stay with T-loc-born-infeld-ghds)",
+    "new": "(the two GHDs of Thm 3.45 are another: Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_not_isConnected)"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "[[row]]\nlabel = \"ersrem:note_two_ghds_constructed\"\n",
+    "new": "[[row]]\nlabel = \"ersthm:ThmNonUniqueness\"\ndecls = [\"Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45\", \"Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_construction\", \"Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_construction_zero\", \"Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_expanded\", \"Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_not_isConnected\", \"Lorentz.Quasilinear.BornInfeld.isGHD_facts\", \"Lorentz.Quasilinear.BornInfeld.IsGHDRegion.exists_two_developments\", \"Lorentz.minkowskiTime_isTimelikeCauchyOn_of_past\", \"Lorentz.Quasilinear.BornInfeld.instance_ers_theorem_3_45_etale\", \"Causal.ers_theorem_3_45_etale\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz: ers_theorem_3_45, no hypothesis, nothing cited. The domains are connected (l.100). The paper's construction, data on x^0 = -T, regions V_a and V_b as printed, is ers_theorem_3_45_construction, for every a > 1 and c > 0. « Cauchy surface », not defined in the paper, holds in every reading in use: inextendible timelike curves, piecewise smooth, so also those without corners, and inextensible causal curves; the mark depends on neither OQ-114 nor OQ-184, nor on any other open question. Causal.ers_theorem_3_45_etale is a consequence of the conclusion, not the anchor. T-loc-born-infeld-ghds, 2026-12-23; AUDIT-1.\"\npaper_findings = [\"Omission in the proof, not an error: that the two developments have the same initial data is not argued. A point of x^0 = -T has one preimage under Ψ in V_a and one in V_b; they are the same point, because the whole curve x^0 ∘ Ψ = -T is in both regions and Ψ is injective on each. So Φ and dΦ agree there (proved in Lean).\", \"Typo, l.450, l.632, l.645: Φ_1'(ρ)^2 Φ_2'(σ)^2 = a^2 e^{-r^2} should read Φ_1'(ρ) Φ_2'(σ) = a^2 e^{-r^2}; the product of the squares is a^4 e^{-2r^2}. The display after l.450 and r_0 are those of the corrected formula.\", \"Slip, l.636, l.638: the interval (ξ_1, ξ_2) should be (ξ_2, ξ_1): F decreases from ξ_1 = F(ρ_enter) to ξ_2 = F(ρ_leave).\", \"Sign slip, l.645: 2r_0(1 - a^4) should be 2r_0(a^4 - 1), twice; 1 - a^4 is negative, and the inequality as written does not give l.647. The step is true with the corrected sign; also for any ρ_0 ≥ r_0 + ∫ φ'^2, since ρ - ∫ φ'^2 ≤ F(ρ; η) ≤ ρ (proved in Lean).\"]\n\n[[row]]\nlabel = \"ersrem:emphasise_two_ghds_constructed\"\ndecls = [\"Lorentz.Quasilinear.BornInfeld.ers_remark_smooth\", \"Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_construction\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz: ers_remark_smooth, for the two developments of the paper's construction, every a > 1, ρ_0 and T large, data on x^0 = -T: both are C^∞, the data too, and they differ at a point of U_a ∩ U_b. The second sentence (« Hence ») is a comment on this. The smoothness is a clause of the definition of a GHD (l.115, l.814). It depends on no open question. T-loc-born-infeld-ghds, 2026-12-23; AUDIT-1.\"\n\n[[row]]\nlabel = \"ersrem:note_two_ghds_constructed\"\n"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "An instance with two such GHDs is in Lean (spiral_instance_corollary_4_68; not the paper's Theorem 3.45).",
+    "new": "Two instances with such GHDs are in Lean: spiral_instance_corollary_4_68, and the paper's Theorem 3.45, Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_not_isConnected."
+   }
+  ]
+ },
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0050-two-developments-from-past-sets.md",
+   "content": "---\nid: 0050\ntitle: \"Past sets of Minkowski space, and two developments of the same data for the Born–Infeld equation\"\nkind: pattern\ncreated: 2026-12-23\n---\n- An open past set `V` of Minkowski space is globally hyperbolic (`minkowskiTime_globallyHyperbolicOn_of_past`). A Cauchy surface of the whole space contained in `V` is one of `V`, for both notions: `minkowskiTime_isCauchySurfaceOn_of_past` (inextensible causal curves), `minkowskiTime_isTimelikeCauchyOn_of_past` (inextendible timelike curves).\n- Do not extend an inextendible timelike curve of `V` beyond its end point on the frontier of `V`: the velocity may have no limit there, and the curve with its end point need not be piecewise C^n. Use the compact slabs `J⁺(p) ∩ J⁻(S)` instead.\n- For `c > 0` the past of a point of the plane `(ρ, σ)` is towards larger `ρ` and smaller `σ`. `IsGHDRegion Φ₁ Φ₂ t V`: a past set that contains the curve `x⁰ ∘ Ψ = t`, on which `Ψ` is injective with Jacobian `≠ 0`. Two of them give two globally hyperbolic developments of the same data on `{x⁰ = t}` (`IsGHDRegion.exists_two_developments`); `IsGHDRegion.shift` moves `t` to `0`.\n- Two such solutions differ at every point with distinct preimages in the two regions, when both profiles are strictly increasing (`hodographSolution_ne`). No gradient is needed.\n- Another profile `φ` for Theorem 3.45: prove `IsBump φ r`; then `IsBump.isGHDRegion_regionA`, `isGHDRegion_regionB`, `exists_crossing`. `φ` increasing is used by `hodographSolution_ne` only.\n- For any GHD with `c > 0` and `S` connected, `isGHD_facts` has the ladder's `curve_nested`, both notions of Cauchy surface and the connected domain. Two GHDs of a smooth subluminal equation that differ feed `Causal.ers_theorem_3_45_etale` through `WaveData.ers_theorem_3_45_etale`.\n"
+  }
+ ]
+}

@@ -41,6 +41,7 @@ import Lorentz.SubluminalUniqueness
 import Lorentz.QuasilinearLocal
 import Lorentz.QuasilinearUniqueness
 import Lorentz.QuasilinearUniqueness.Examples
+import Lorentz.BornInfeldGHDs
 import Lorentz.NoUGHD
 import Lorentz.NoUGHDLine
 import Lorentz.VacuumGeometry
