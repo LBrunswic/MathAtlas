@@ -31,7 +31,7 @@ Theorem 4.64, Remark 4.67 and Corollaries 4.68, 4.69, 4.71 are in `Lorentz.Quasi
 
 ## SCOPE (disclosed)
 
-* Theorem 4.82 is not here: its restart `hstep` is T-loc-quasilinear-glued-restart.
+* Theorem 4.82 is not here: as printed it is in `Lorentz.GluedRestart`.
 * `DS_p` depends on `u₁`, one given solution near `p`, as in the paper, where `W_p ⊆ U₁ ∩ U₂`. That a solution exists is not proved.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

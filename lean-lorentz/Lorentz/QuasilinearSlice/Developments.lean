@@ -32,7 +32,7 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
 | « standard literature methods » (`:843`) | ⚠ named: `UniqueNear g F`, uniqueness near one point of a spacelike hypersurface; proved for `g` and `F` smooth, see `Smooth` |
 | `S` achronal for Minkowski (4.73) | ⚠ strengthened: acausal (OQ-41 (c), DEC-161) |
 | 4.79, 4.80 | ⚠ named: `hex`, `hDm`, `hG`, `hlocal`, as in `Lorentz.QuasilinearEquation.Theorems` |
-| 4.82 | ⚠ named: `honesided`, `hG`, `hlocal`, `hstep`; `hcau`, a causality for each solution |
+| 4.82 | ⚠ named: `honesided`, `hG`, `hlocal`, `hstep`; `hcau`, a causality for each solution. As printed, nothing named: `Lorentz.GluedRestart` |
 
 ## SCOPE (disclosed)
 
@@ -242,7 +242,7 @@ end Two
 /-- **ERS Theorem 4.82 for the solutions of (4.61) with initial data**, `Lorentz.Quasilinear.ers_theorem_4_82` with the restart and the frontier
 of Theorem 4.64 proved. `cau u` is on `U` the causality of `g(u, du)` when `u` solves on `U`. What is left: `honesided`, (4.83); `hG`, an open set with
 a Cauchy surface is globally hyperbolic; `hlocal`, Prop 4.63 in the component of `U₁ ∩ U₂` that contains `S`; `hstep`, the restart in `U₂` for the
-glued solution (T-loc-quasilinear-glued-restart). -/
+glued solution. The theorem as printed, for two developments and without `cau`, is `WaveData.ers_theorem_4_82_printed` (`Lorentz.GluedRestart`). -/
 theorem ers_theorem_4_82_of_uniqueNear [PreconnectedSpace Sig] (hU : UniqueNear g F)
     {cau : (V → ℝ) → Causal.Causality V} (hcau : ∀ U u, D.Solves F U u → IsCausalityOf g (cau u) u U)
     {s₀ : V} (hs₀ : s₀ ∈ D.surface) (hmax : Causal.IsMaximalDevelopment (D.Solves F) cau D.surface U₁ u₁)

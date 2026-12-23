@@ -141,6 +141,11 @@ and Cauchy surfaces by timelike curves: no acausality of `S`, no ETT curve and n
 (`Lorentz/TimelikeLines/`, `Lorentz/AchronalOverlap/`). A second metric that bounds the light cones is a `Metric E W` on an open `W` that contains
 both domains; the comparison of cones is asked on `U₂` only.
 
+A maximal development is `WaveData.IsMaximalGHD` (ERS `:1094`), over the domains, not over a causality `cau` for all functions: Theorem 4.82 is for two
+developments (`Lorentz/GluedRestart.lean`). To enlarge a development inside a larger one use `Causal.Causality.exists_enlargement`, then
+`WaveData.IsGHD.sup`, which asks nothing of the time orientations. (4.83) with its chart is `PrintedBoundaryAt`; proofs use its topological content,
+`Causal.Causality.OneSidedAt`.
+
 The Born–Infeld scalar of ERS § 3 (`Lorentz/BornInfeld/`) is this equation for `g = biForm c`, `F = 0`, on `ℝ × ℝ`, in the coordinates `(x⁰, x¹)`. `c` is a parameter,
 `c ≠ 0`, with `m = -c (dx⁰)² + c (dx¹)²` as in the paper: for `c < 0` the time of `m` is `x¹`, and `m` is not the package's `minkowskiForm`. The null coordinates
 `(ξ, η)` and `(ρ, σ)` are pairs of `ℝ × ℝ`; `inMink` reads a set of the `(ξ, η)` plane in `(x⁰, x¹)`. Nothing is cited.

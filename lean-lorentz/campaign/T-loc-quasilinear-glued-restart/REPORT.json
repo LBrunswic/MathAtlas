@@ -1,0 +1,123 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-quasilinear-glued-restart",
+ "files": [
+  "scaffold/LorentzScaffold/GluedRestart.lean",
+  "scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+  "scaffold/LorentzScaffold/GluedRestart/Examples.lean",
+  "campaign/T-loc-quasilinear-glued-restart/Probe.lean",
+  "campaign/T-loc-quasilinear-glued-restart/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.GluedRestart LorentzScaffold.GluedRestart.Examples (no warning); the three files also pass lake env lean -DwarningAsError=true",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound for the 15 declarations of Probe.lean (probe.log)",
+ "labels": [
+  {
+   "label": "ersthm:ThmNotBlocking",
+   "tex_lines": [
+    1100,
+    1107
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_a_mark": "Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed; no cited hypothesis, no existence theorem. Not marked in any file, as dispatched. Needs an audit.",
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed",
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_oneSidedBoundary",
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_propertyTimelike",
+    "Lorentz.Quasilinear.WaveData.exists_extension",
+    "Lorentz.Quasilinear.WaveData.IsMaximalGHD",
+    "Lorentz.Quasilinear.WaveData.isMaximalGHD_iff_not_extendible",
+    "Lorentz.Quasilinear.PrintedBoundaryAt.oneSidedAt",
+    "Lorentz.Quasilinear.instance_ers_theorem_4_82_printed"
+   ],
+   "clause_by_clause": [
+    {
+     "clause": "equation (4.61), :812: g smooth Lorentz metric valued, F smooth, F(0,0) = 0",
+     "lean": "hg, hF : ContDiff ℝ ∞; Lorentzian along the solutions only (IsSolution.lorentz); F(0,0) = 0 not asked",
+     "verdict": "weaker hypothesis"
+    },
+    {
+     "clause": "given initial data on a connected hypersurface S of R^{d+1}, :814",
+     "lean": "D : WaveData g K Sig, [PreconnectedSpace Sig]; space ℝ × EuclideanSpace ℝ (Fin d), any d; S embedded, without boundary, possibly empty",
+     "verdict": "the paper's, in the package's reading of « hypersurface »"
+    },
+    {
+     "clause": "u_1 : U_1 → R is a MGHD, :1094: a GHD such that no GHD u_2 : U_2 → R of the same data has U_1 ⊊ U_2",
+     "lean": "D.IsMaximalGHD F U₁ u₁",
+     "verdict": "the paper's. The dispatch and :117 say « no GHD extends it strictly », with u' = u on U: equivalent for connected S, isMaximalGHD_iff_not_extendible"
+    },
+    {
+     "clause": "(4.83) for every p in ∂U_1 ∖ ∂S, :1104",
+     "lean": "∀ p ∈ frontier U₁ \\ (closure S \\ S), PrintedBoundaryAt U₁ p; the exact conclusion of ers_lemma_4_86_printed (C^∞ chart onto the open cube, f continuous, graph = ∂U₁, below in U₁, above outside)",
+     "verdict": "the paper's. With ∂S = closure S, the boundary in R^{d+1}, the hypothesis is the same, S being in the open U₁"
+    },
+    {
+     "clause": "any other GHD u : U → R satisfies U ⊆ U_1 and u_1|_U = u",
+     "lean": "∀ U u, D.IsGHD F U u → U ≤ U₁ ∧ EqOn u₁ u U",
+     "verdict": "the paper's"
+    },
+    {
+     "clause": "u_1 : U_1 → R is the unique MGHD",
+     "lean": "∀ U u, D.IsMaximalGHD F U u → U = U₁ ∧ EqOn u₁ u U",
+     "verdict": "the paper's"
+    }
+   ],
+   "hypotheses": [
+    {
+     "paper": "domains connected (:100)",
+     "here": "not asked",
+     "note": "a GHD of data on a connected S has a connected domain: Lorentz.Quasilinear.WaveData.IsGHD.isPreconnected_domain"
+    },
+    {
+     "paper": "time orientation",
+     "here": "none prescribed, as in the paper",
+     "note": "two GHDs of the same data may carry opposite time orientations; WaveData.IsGHD.sup reverses one where needed, S being connected"
+    },
+    {
+     "paper": "« Cauchy hypersurface », not defined in the paper",
+     "here": "IsGHD's: met in exactly one point by every inextendible timelike curve, piecewise smooth",
+     "note": "agrees in a GHD with ETT's notion by causal curves (WaveData.isTimelikeCauchyOn_iff)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The printed statement is true as it stands, connected domains and time orientation included; nothing was corrected.",
+    "Precision, not an error, ghd_02_19.tex:1137-1138. « after making V smaller if necessary, V ⊆ U_2 » and then « the region below the graph of f in the chart ψ lies in A »: this needs the smaller V to have a connected trace on U_1, which an arbitrary smaller neighbourhood need not have; a small box around ψ(q) in the chart has it. Proved: PrintedBoundaryAt.oneSidedAt.",
+    "A remark on the Lean proof, not on the paper, :1134-1138. The slice Σ and its domain of dependence are not needed: A has an enlargement in U_2 near the point p with (4.85) itself. As in the paper, no uniqueness theorem for the equation is used after Theorem 4.64.",
+    "Slip of wording, :1118: « A point in the boundary of ∂A » should read « A point in ∂A »."
+   ],
+   "questions": []
+  }
+ ],
+ "composition_with_lemma_4_86": "Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_propertyTimelike: MGHD, S ⊆ {x⁰ = 0}, (4.87) give the conclusion. It is ers_theorem_4_82_printed applied to ers_lemma_4_86_printed, with no intermediate lemma. S open in {x⁰ = 0} is not asked.",
+ "instance": {
+  "decl": "Lorentz.Quasilinear.instance_ers_theorem_4_82_printed",
+  "what": "ℝ^{d+1}, d ≥ 1; g(u) = -(1 + u²) dt² + |dx|², not constant (wideG_ne), F = 0; zero data on the open unit ball S of {t = 0}; u₁ = 0 on U₁ = {|x| + |t| < 1}. Proved together: MGHD; (4.83) on ∂U₁ ∖ ∂S, by Lemma 4.86; (1, 0) ∈ ∂U₁ ∖ ∂S; the conclusion for every GHD.",
+  "why_maximal": "wideData_le_cone: the cones of g(u) contain Minkowski's for every u, so the lines of slope < 1 through a point of a GHD meet S",
+  "limits": "The solution is u = 0, for which g(u) is Minkowski's metric. The conclusion U ⊆ U₁ is also given directly by wideData_le_cone: the instance shows that the hypotheses hold together, not that the theorem is needed there.",
+  "extension_exercised": "Lorentz.Quasilinear.instance_exists_extension: exists_extension at the non-maximal GHD {|x| + |t| < 1, t < 1/2}, against the double cone"
+ },
+ "not_proved": [
+  "that a MGHD exists for given data (T-loc-quasilinear-existence, T-loc-quasilinear-mughd): the theorem takes one",
+  "that (4.83) cannot be dropped: ERS Theorem 3.45 (Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45) is the paper's evidence; the deduction is not written",
+  "the forms Causal.GluedRestartAt and Causal.ers_theorem_4_82_solution_of_restarts (…_isCausal): not used and not instantiated, so OQ-156 and OQ-157 are untouched"
+ ],
+ "extra_decls": [
+  "Causal.Causality.exists_enlargement",
+  "Lorentz.Quasilinear.exists_timeOrientation_sup",
+  "Lorentz.Quasilinear.WaveData.IsGHD.sup",
+  "Lorentz.Quasilinear.WaveData.IsGHD.surface_nonempty",
+  "Lorentz.Quasilinear.wideData_isGHD",
+  "Lorentz.Quasilinear.wideData_le_cone",
+  "Lorentz.Quasilinear.wideData_isMaximalGHD"
+ ],
+ "kb_proposals": [
+  "To enlarge a development A inside a larger one near a frontier point, with no metric and no slice: Causal.Causality.exists_enlargement gives a point p first, then an enlargement in every neighbourhood of p. A slice (exists_isSlice) is needed only when a second solution has to be compared across it.",
+  "The union of two GHDs of one function u is a GHD when their intersection is: WaveData.IsGHD.sup. Time orientations need not agree; IsGHD.ambient reads each piece with any orientation of the union, so only the existence of one on the union has to be proved (exists_timeOrientation_sup).",
+  "A maximal GHD with a one-line proof: a metric whose cones contain Minkowski's for all values of u, S ⊆ {t = 0}; SlopeTimelike.line_mem bounds every GHD of the data (wideData_le_cone).",
+  "(4.83) in proofs: PrintedBoundaryAt.oneSidedAt, then inter_subset_connectedComponentIn."
+ ],
+ "notes": "Extension.lean imports Lorentz.QuasilinearLocal.Theorems, Lorentz.QuasilinearUniqueness, Lorentz.StructureGlue.Descent; GluedRestart.lean adds Lorentz.QuasilinearNesting. At graduation the imports LorentzScaffold.GluedRestart* change to the new names, and so does the mention of LorentzScaffold.GluedRestart.Examples in the docstring of GluedRestart.lean. The name WaveData.IsMaximalGHD is new; T-loc-quasilinear-mughd may want it. Lorentz.IsMaximalGHD is that of the vacuum equations. The docstrings of Lorentz/QuasilinearLocal/Theorems.lean (« Theorem 4.82 is not here: its restart hstep is T-loc-quasilinear-glued-restart ») and Lorentz/QuasilinearSlice/Developments.lean name this target as open."
+}

@@ -1,0 +1,339 @@
+{
+ "target": "T-loc-quasilinear-glued-restart",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "ersthm:ThmNotBlocking",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommendation": "Mark, on Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed; bucket A.",
+   "mark_header": "* **`ersthm:ThmNotBlocking`** — Theorem 4.82, `:1100–1107`, proof `:1114–1139`: `Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed`.",
+   "notes": "Hypotheses: data on a connected S, u1 a MGHD in the sense of :1094, (4.83) at every point of ∂U1 minus ∂S, g and F smooth. Conclusions: every GHD (U, u) has U ⊆ U1 and u1 = u on U; every MGHD is (U1, u1). Both as printed. No existence is claimed. No cited hypothesis."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the three files; Probe.lean gives probe.log; the edited files compiled in order in a temporary directory, oleans there, deleted. No package build."
+ },
+ "checks": {
+  "boundary_condition": "PrintedBoundaryAt is (4.83): for p, an ε > 0, a C^∞ chart ψ of an open V ∋ p onto the open cube, f continuous on (-ε, ε)^d with values in (-ε, ε); graph = ∂U1 ∩ V; below in U1, above outside. All of these are asked for each p, ε depending on p, as printed. ∂S = closure S minus S and ∂S = closure S give the same set of points p, S being in the open U1 (checked in Lean, in a probe). A chart that is only a homeomorphism would be a weaker hypothesis; the proof covers it.",
+  "maximal": ":1094 (no GHD with U1 ⊊ U2) is the definition taken; :117 (no strictly larger GHD that extends u1) is equivalent for a connected S, proved by Theorem 4.64 on U1 ∩ U' = U1, which is connected.",
+  "connected_and_smooth": ":100 asks connected domains and smooth solutions. Smooth: IsSolution, on the whole larger domain. Connected: follows from S connected; there was no declaration for it, now there is.",
+  "proof_by_hand": "Correct. A = component of U1 ∩ U2 through S is the greatest common GHD. ∂A ∩ U2 is not empty, U2 being connected and not in U1, and lies in ∂U1. p in it with (4.85); p is not in closure S, S being closed in U2. By (4.83) p has a neighbourhood N ⊆ U2 with N ∩ U1 connected: a box around ψ(p) of height r, on which |f - f(q)| < r, and the part below the graph is the image of (0,1) x ball. N meets A, so N ∩ U1 ⊆ A. O with A ⊊ O ⊆ A ∪ N, S Cauchy in O: then U1 ∩ O = A. The glued function solves, being local; U1, O and U1 ∩ O are globally hyperbolic with Cauchy surface S for it, so is the union (globallyHyperbolicOn_sup), for a time orientation of the union, one of the two being reversed if needed, U1 ∩ O being connected. Timelike curves and ETT's causal curves give the same Cauchy surfaces in a GHD. O is not in U1, else O = A. p is chosen before N, as is needed.",
+  "instance": "Recomputed: cones of g(u) contain Minkowski's, so a line of slope < 1 through a point of a GHD is timelike and meets S: |x| + |t| ≤ 1, and < 1 as the domain is open. {|x| + |t| < 1} is causally convex and u = 0 a GHD on it, so maximal. (4.83) by Lemma 4.86; (1, 0) is in ∂U1 minus ∂S. Every hypothesis is discharged.",
+  "instance_is_it_degenerate": "Yes, disclosed. u = 0 is forced: the zero function has the data, and Theorem 4.64 or Corollary 4.71 applies, ∂_0 being timelike for every g(u) (checked). So the conclusion does not need Theorem 4.82. An instance where it says something not evident needs an equation with no field (4.62), so that 4.71 and 4.77 do not apply, while (4.87) holds along u1 only: for example cones that tilt with u, and an explicit u1 on the domain of dependence of a ball. (4.83) is then Lemma 4.86; the work is maximality, which by isMaximalGHD_iff_not_extendible need only be shown against GHDs that extend u1: the null cone from ∂S is known on the closure of U1. Not easy, not written, and not needed for the mark.",
+  "composition": "ers_theorem_4_82_of_propertyTimelike is the theorem applied to the exact conclusion of ers_lemma_4_86_printed. Good.",
+  "paper_findings": "Two are fair: the precision on :1137, reworded, and the slip at :1118. The « simplification » is a remark on the Lean proof, not a finding, and wrongly suggested that the paper uses a uniqueness theorem after 4.64.",
+  "open_questions": "Independent of OQ-156 and OQ-157: neither Causal.GluedRestartAt nor an abstract cau occurs. OQ-41 (e) makes no difference either. OQ-114 and OQ-184: no, S is spacelike and the domains globally hyperbolic (WaveData.isTimelikeCauchyOn_iff).",
+  "duplicates": "exists_timeOrientation_sup is a case of the strict exists_timeOrientation_of_orientationsAgree (by reading; not derived in Lean), now disclosed. No other.",
+  "scope": "git status: this target's files only, in lean-lorentz, beside those of T-loc-c0-extension."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "The mark block. The two quotations that follow are exact and stay.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "The claim had no declaration behind it, only the same three lines in several proofs. Now a lemma (see lean_by_auditor).",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "The paper has two definitions.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "« Chart » could be read as a homeomorphism, which is a weaker hypothesis; the proof covers it. Not said.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "The independence of the open questions is a reason for the mark. The limit of the instance was said in Examples only.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "Uses the new lemma.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "Uses the new lemma.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "Uses the new lemma.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "what": "Uses the new lemma.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "what": "Lists the new lemma.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "what": "New lemma, by the auditor.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "what": "Uses the new lemma.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "what": "Listed as a difference, but the paper uses no uniqueness there either: u₃ is u₂ on DΣ_V, by definition.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "what": "No SCOPE; the overlap with the strict descent theorem was not said, here or in the REPORT.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Examples.lean",
+   "what": "No checklist (docstring contract); the limits of the instance said in full.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/REPORT.json",
+   "what": "« must » is too strong: a box is one good choice.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/REPORT.json",
+   "what": "It is not a finding on the paper.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/REPORT.json",
+   "what": "The paper uses none either.",
+   "fix": "the edit of the same file and text in `edits`"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/REPORT.json",
+   "what": "Follows the new lemma.",
+   "fix": "the edit of the same file and text in `edits`"
+  }
+ ],
+ "lean_by_auditor": "WaveData.IsGHD.isPreconnected_domain (Extension.lean), six lines, taken from the closer's own proofs, and its use in IsGHD.sup, isMaximalGHD_iff_not_extendible and ers_theorem_4_82_of_oneSidedBoundary. No statement is changed.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "model `quasilinear`). **No label is marked**: the row\n`ersthm:ThmNotBlocking` is proposed for a mark in the target's `REPORT.json`.\nSource: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`, `:1100–1107`, proof `:1114–1139`.\n",
+   "new": "model `quasilinear`).\nSource: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`.\n\n* **`ersthm:ThmNotBlocking`** — Theorem 4.82, `:1100–1107`, proof `:1114–1139`: `Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "| a connected domain (`:100`) | not asked; it follows from `S` connected |",
+   "new": "| a connected domain (`:100`) | not asked; it follows from `S` connected: `WaveData.IsGHD.isPreconnected_domain` |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "| MGHD (`:1094`) | ✓ `IsMaximalGHD` |",
+   "new": "| MGHD (`:1094`) | ✓ `IsMaximalGHD`; the definition of `:117`, « not extendible », is equivalent, `isMaximalGHD_iff_not_extendible` |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "| ✓ `PrintedBoundaryAt`, a C^∞ chart, the conclusion of `ers_lemma_4_86_printed` |",
+   "new": "| ✓ `PrintedBoundaryAt`, a C^∞ chart onto the open cube, the conclusion of `ers_lemma_4_86_printed`. The proof uses no smoothness of the chart: `ers_theorem_4_82_of_oneSidedBoundary` covers a chart that is only a homeomorphism |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "* Instances with every hypothesis proved: `LorentzScaffold.GluedRestart.Examples`.",
+   "new": "* It rests on neither OQ-156 nor OQ-157: they are about the forms over an abstract solution predicate, with `Causal.GluedRestartAt`, which are not used.\n* Instances with every hypothesis proved: `LorentzScaffold.GluedRestart.Examples`. There the conclusion is also clear without the theorem."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "  haveI := FiniteDimensional.proper ℝ V\n  refine ⟨fun h ↦ ⟨h.1, fun ⟨U', u', h1, h2, _⟩",
+   "new": "  refine ⟨fun h ↦ ⟨h.1, fun ⟨U', u', h1, h2, _⟩"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "  obtain ⟨-, -, k, σ, -, -⟩ := id h.1\n  have hc := Causal.Causality.isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable D.isPreconnected_surface h.1.2.1\n    (h.1.ambient hg σ le_rfl).2\n  have key := ers_theorem_4_64 hg hF h.1 h1 (by rwa [e])\n",
+   "new": "  have key := ers_theorem_4_64 hg hF h.1 h1 (by rw [e]; exact h.1.isPreconnected_domain hg)\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "  haveI := FiniteDimensional.proper ℝ V\n  have key : ∀ (U : Opens V) (u : V → ℝ), D.IsGHD F U u → U ≤ U₁",
+   "new": "  have key : ∀ (U : Opens V) (u : V → ℝ), D.IsGHD F U u → U ≤ U₁"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+   "old": "    obtain ⟨-, -, k, σ, -, -⟩ := id h\n    have hc := Causal.Causality.isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable D.isPreconnected_surface h.2.1\n      (h.ambient hg σ le_rfl).2\n    have key := ers_theorem_4_64 hg hF h₁.1 h (by rwa [e])\n",
+   "new": "    have key := ers_theorem_4_64 hg hF h₁.1 h (by rw [e]; exact h.isPreconnected_domain hg)\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "old": "* `WaveData.IsGHD.sup`: if",
+   "new": "* `WaveData.IsGHD.isPreconnected_domain`: the domain of a GHD of data on a connected `S` is connected.\n* `WaveData.IsGHD.sup`: if"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "old": "/-- **Two GHDs `(U, u)` and `(W, u)` of the same data",
+   "new": "/-- **The domain of a GHD of data on a connected `S` is connected**, as the paper asks of every solution (`ghd_02_19.tex:100`). -/\ntheorem IsGHD.isPreconnected_domain (h : D.IsGHD F U u) : IsPreconnected (U : Set V) := by\n  haveI := FiniteDimensional.proper ℝ V\n  obtain ⟨-, -, k, σ, -, -⟩ := id h\n  exact Causal.Causality.isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable D.isPreconnected_surface h.2.1\n    (h.ambient hg σ le_rfl).2\n\n/-- **Two GHDs `(U, u)` and `(W, u)` of the same data"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "old": "  have hconn : IsPreconnected ((U ⊓ W : Opens V) : Set V) :=\n    Causal.Causality.isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable D.isPreconnected_surface h₁₂.2.1\n      (h₁₂.ambient hg σ inf_le_left).2\n",
+   "new": "  have hconn : IsPreconnected ((U ⊓ W : Opens V) : Set V) := h₁₂.isPreconnected_domain hg\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "old": "An enlargement of `A` in `U₂` exists near the point `p` with (4.85) itself. No\n  uniqueness for the equation is used after Theorem 4.64, so nothing has to be known on a spacelike hypersurface.\n",
+   "new": "An enlargement of `A` in `U₂` exists near the point `p` with (4.85) itself. As in\n  the paper, no uniqueness for the equation is used after Theorem 4.64.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Extension.lean",
+   "old": "from `U₁ ∩ V' = A`.\n",
+   "new": "from `U₁ ∩ V' = A`.\n\n## SCOPE (disclosed)\n\n* `exists_timeOrientation_sup` is the case of two open sets of `V` of the descent of time orientations,\n  `TimeOrientation.exists_timeOrientation_of_orientationsAgree` (`Lorentz.StructureGlue.Descent`), proved directly.\n* `exists_extension` is not the restart `Causal.GluedRestartAt` of lean-causal's Theorem 4.82: it gives one `O` near one point, for two GHDs.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Examples.lean",
+   "old": "## SCOPE (disclosed)\n\n* The solution is `u = 0`, for which `g(u)` is Minkowski's metric. `g` is not constant: `wideG_ne`.\n* In the instance the conclusion of 4.82 also follows from `wideData_le_cone` and Theorem 4.64.",
+   "new": "## Hypothesis checklist\n\n| theorem | here |\n|---|---|\n| all hypotheses of `ers_theorem_4_82_printed`, of `ers_theorem_4_82_of_propertyTimelike` and of `exists_extension` | ✓ proved, none assumed |\n\n## SCOPE (disclosed)\n\n* The solution is `u = 0`, for which `g(u)` is Minkowski's metric, and by uniqueness every GHD of these data is `0`. `g` is not constant: `wideG_ne`.\n* In the instance the conclusion of 4.82 also follows from `wideData_le_cone` and Theorem 4.64, or from Corollary 4.71, `∂₀` being timelike for every `g(u)`."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/REPORT.json",
+   "old": "this needs the smaller V to have a connected trace on U_1, so it must be shrunk to a small box around ψ(q), not to an arbitrary neighbourhood.",
+   "new": "this needs the smaller V to have a connected trace on U_1, which an arbitrary smaller neighbourhood need not have; a small box around ψ(q) in the chart has it."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/REPORT.json",
+   "old": "Simplification, :1134-1138.",
+   "new": "A remark on the Lean proof, not on the paper, :1134-1138."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/REPORT.json",
+   "old": "No uniqueness theorem for the equation is used after Theorem 4.64.",
+   "new": "As in the paper, no uniqueness theorem for the equation is used after Theorem 4.64."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/REPORT.json",
+   "old": "\"note\": \"a GHD of data on a connected S has a connected domain; proved where used\"",
+   "new": "\"note\": \"a GHD of data on a connected S has a connected domain: Lorentz.Quasilinear.WaveData.IsGHD.isPreconnected_domain\""
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0053-enlarging-a-development.md",
+   "content": "---\nid: 0053\ntitle: \"Enlarging a development, the union of two, and maximal developments\"\nkind: pattern\ncreated: 2026-12-23\n---\n- To enlarge a development `A` inside a larger one near its frontier, with no metric and no slice of your own: `Causal.Causality.exists_enlargement` (`Lorentz/GluedRestart/Extension.lean`). It gives the point `p` first, then an enlargement in every neighbourhood of `p`; so choose the neighbourhood after `p`.\n- The union of two GHDs of one function `u` is a GHD when their intersection is one: `WaveData.IsGHD.sup`. The time orientations need not agree. For two functions that agree on the overlap, glue first (`Causal.glueSolutions`, `IsGHD.congr`).\n- The domain of a GHD of data on a connected `S` is connected: `WaveData.IsGHD.isPreconnected_domain`.\n- (4.83) in a proof: `PrintedBoundaryAt.oneSidedAt` gives small neighbourhoods with a connected trace on `U₁`; then `Causal.Causality.inter_subset_connectedComponentIn` puts the trace in the component of the overlap. Shrinking a neighbourhood does not keep the trace connected.\n- A maximal GHD with a short proof: a metric whose cones contain Minkowski's for all values of `u`, and `S ⊆ {t = 0}`; `SlopeTimelike.line_mem` bounds every GHD of the data (`wideData_le_cone`). Its limit: such an equation has a field (4.62), so Corollary 4.71 already gives uniqueness.\n- Not to be confused: `Lorentz.Quasilinear.WaveData.IsMaximalGHD` (ERS, domains in one `ℝ^{d+1}`), `Lorentz.IsMaximalGHD` (Sbierski, up to isometry), `WaveData.IsUGHD` and `IsUniqueGHD` (ERS `:1053`).\n"
+  }
+ ],
+ "graduation": {
+  "notes": "Order: edits; graduation.replacements; move GluedRestart.lean and GluedRestart/ to lean-lorentz/Lorentz/; new_files; then ledger_curate, tools/binder.py check, restate. After T-loc-c0-extension: the kb line is anchored on its line 0052. Simulated on a copy after the lists of T-loc-c0-extension/AUDIT-1.json: each old occurs once, binder.py check passes for ers-predictability and sbierski-schwarzschild, binder and curation parse. The gate and the ledger build were not run. The mark rests on edited text and a new lemma: a second reading first, by the hub's habit.",
+  "replacements": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+    "old": "import LorentzScaffold.GluedRestart.Extension\n",
+    "new": "import Lorentz.GluedRestart.Extension\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart.lean",
+    "old": "`LorentzScaffold.GluedRestart.Examples`",
+    "new": "`Lorentz.GluedRestart.Examples`"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/GluedRestart/Examples.lean",
+    "old": "import LorentzScaffold.GluedRestart\n",
+    "new": "import Lorentz.GluedRestart\n"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-glued-restart/Probe.lean",
+    "old": "import LorentzScaffold.GluedRestart.Examples\n",
+    "new": "import Lorentz.GluedRestart.Examples\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.QuasilinearUniqueness.Examples\n",
+    "new": "import Lorentz.QuasilinearUniqueness.Examples\nimport Lorentz.GluedRestart\nimport Lorentz.GluedRestart.Examples\n"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "| `Lorentz.NoUGHDFlat`, `.*` |",
+    "new": "| `Lorentz.GluedRestart`, `.*` | ERS 1802.03020, Theorem 4.82 as printed, nothing cited: a maximal globally hyperbolic development whose domain lies on one side of its boundary, (4.83), contains every other one; with Lemma 4.86, for data on `{x⁰ = 0}` with (4.87); the paper's two definitions of « maximal » agree; the union of two globally hyperbolic developments of one function, when their intersection is one; an enlargement of a development near a frontier point, without a metric; an instance with every hypothesis proved |\n| `Lorentz.NoUGHDFlat`, `.*` |"
+   },
+   {
+    "file": "lean-lorentz/docs/DESIGN.md",
+    "old": "both domains; the comparison of cones is asked on `U₂` only.\n",
+    "new": "both domains; the comparison of cones is asked on `U₂` only.\n\nA maximal development is `WaveData.IsMaximalGHD` (ERS `:1094`), over the domains, not over a causality `cau` for all functions: Theorem 4.82 is for two\ndevelopments (`Lorentz/GluedRestart.lean`). To enlarge a development inside a larger one use `Causal.Causality.exists_enlargement`, then\n`WaveData.IsGHD.sup`, which asks nothing of the time orientations. (4.83) with its chart is `PrintedBoundaryAt`; proofs use its topological content,\n`Causal.Causality.OneSidedAt`.\n"
+   },
+   {
+    "file": "lean-lorentz/kb/INDEX.md",
+    "old": "| [0052](entries/0052-manifolds-without-time-orientation.md) | pattern | Lorentzian manifolds without a time orientation, extensions, and Cauchy hypersurfaces as Sbierski defines them |",
+    "new": "| [0052](entries/0052-manifolds-without-time-orientation.md) | pattern | Lorentzian manifolds without a time orientation, extensions, and Cauchy hypersurfaces as Sbierski defines them |\n| [0053](entries/0053-enlarging-a-development.md) | pattern | Enlarging a development, the union of two, and maximal developments |"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/QuasilinearLocal/Theorems.lean",
+    "old": "* Theorem 4.82 is not here: its restart `hstep` is T-loc-quasilinear-glued-restart.",
+    "new": "* Theorem 4.82 is not here: as printed it is in `Lorentz.GluedRestart`."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/QuasilinearSlice/Developments.lean",
+    "old": "| ⚠ named: `honesided`, `hG`, `hlocal`, `hstep`; `hcau`, a causality for each solution |",
+    "new": "| ⚠ named: `honesided`, `hG`, `hlocal`, `hstep`; `hcau`, a causality for each solution. As printed, nothing named: `Lorentz.GluedRestart` |"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/QuasilinearSlice/Developments.lean",
+    "old": "glued solution (T-loc-quasilinear-glued-restart). -/",
+    "new": "glued solution. The theorem as printed, for two developments and without `cau`, is `WaveData.ers_theorem_4_82_printed` (`Lorentz.GluedRestart`). -/"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "(T-loc-quasilinear-local-development, done), GluedRestartAt T-loc-quasilinear-glued-restart's. OQ-41 (e)",
+    "new": "(T-loc-quasilinear-local-development, done). GluedRestartAt is not instantiated at the model: the printed theorem is proved without it (T-loc-quasilinear-glued-restart, done). OQ-41 (e)"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "T-loc-quasilinear-glued-restart (split off T-loc-quasilinear-slice, 2026-12-23) states the restart in the GluedRestartAt shape (Steps 3–4 in U₂, DΣ_V, U₁ ∪ DΣ_V Cauchy for g(u₃)) and supplies SolutionRestricts at the model (u₂ solves on DΣ_V ⊆ U₂), a PDE fact named as DEC-162 has them.",
+    "new": "T-loc-quasilinear-glued-restart (split off T-loc-quasilinear-slice, 2026-12-23; done) proves the restart for two developments, not in the GluedRestartAt shape: Lorentz.Quasilinear.WaveData.exists_extension gives an O ⊆ U₂, which in the proof is A enlarged near one point of ∂A ∩ U₂ by Causal.Causality.exists_enlargement, and U₁ ∪ O globally hyperbolic by Lorentz.Quasilinear.WaveData.IsGHD.sup; that u₂ solves on O ⊆ U₂ is proved (WaveData.solves_solutionRestricts)."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "2026-12-23 (planning run after the wave of 8): T-loc-quasilinear-glued-restart is ready; its step (1) is Lorentz.Quasilinear.WaveData.ers_theorem_4_64_component_smooth.",
+    "new": "It is done, nothing cited, and the label is marked on it: Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed (Lorentz.GluedRestart), with (4.83) as printed; with Lemma 4.86, Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_propertyTimelike. The forms in ett are the layer-1 argument and siblings."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "\"T-loc-quasilinear-glued-restart\", \"Lorentz.Quasilinear.IsCausalityOf.frontierStaysIn_component\"",
+    "new": "\"Lorentz.Quasilinear.WaveData.exists_extension\", \"Lorentz.Quasilinear.PrintedBoundaryAt.oneSidedAt\", \"Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed\", \"Lorentz.Quasilinear.IsCausalityOf.frontierStaysIn_component\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "label = \"ersthm:ThmNotBlocking\"\ndecls = [\"Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_prop_4_63\", \"Causal.Causality.ers_theorem_4_82\", \"Causal.Causality.ers_theorem_4_82_of_oneSidedBoundary\", \"Causal.Causality.ers_theorem_4_82_of_sliceRestart\", \"Causal.Causality.ers_theorem_4_82_of_globallyHyperbolicOn\", \"Causal.Causality.frontier_connectedComponentIn_inter\", \"Causal.Causality.exists_spacelike_boundary_point\", \"Causal.Causality.ers_theorem_4_82_of_isCauchySurfaceOn_secondCountable\", \"Causal.ers_theorem_4_82_solution_of_restarts\", \"Causal.ers_theorem_4_82_solution_of_restarts_isCausal\", \"Causal.ers_theorem_4_82_restart\", \"Causal.ers_theorem_4_82_solution\", \"Causal.ers_theorem_4_82_solution_unique\", \"Causal.ers_theorem_4_82_solution_of_globallyHyperbolicOn\", \"Causal.ers_theorem_4_82_solution_of_ers_theorem_4_64\", \"Causal.ers_theorem_4_82_solution_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearSlice/Smooth.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/LadderLocal.lean\", \"Causal/NestedCausalities.lean\", \"Causal/Ers482Solution.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: one_sided_boundary, slice_restart, local_uniqueness. For the solutions of (4.61) with initial data, g and F smooth (T-loc-quasilinear-slice, 2026-12-23): Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_prop_4_63. Theorem 4.64 in the component through S is proved but for hlocal, Prop 4.63 in that component, which Lorentz.Quasilinear.WaveData.localUniqueness and the union of the DS_p give (not yet applied there); left: (4.83) in its topological form, global hyperbolicity of the developments, a causality for each solution, and the restart in U_2 for the glued solution (GluedRestartAt). Readings open: OQ-41, OQ-52, OQ-57, OQ-73. Second countable forms (T-abs-ers-4-64-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T1/T2, second countable background, hacausal/hsplit traded for S Cauchy in a causally arc-connected U₁ where not discharged (Causal.Ers464SecondCountable); still partial, the other localisation hypotheses named. Solution form (T-abs-ers-4-82-solution-form, 2026-11-27, audit round 1): over sol, cau as Thms 4.79 and 4.80, the restart slice_restart with the geometric Q Causal.GluedRestartAt. Forms of record: the uniform forms Causal.ers_theorem_4_82_solution_of_restarts and _of_restarts_isCausal (the restart asked of every pair of developments, naming no maximal development) and the restart step at any development Causal.ers_theorem_4_82_restart. The paper's shape is Causal.ers_theorem_4_82_solution: the MGHD in ERS's l. 117 sense (identified with l. 1094 at :1094), every development contained and agreeing, the unique MGHD (…_unique). Remark 4.67's variation is named (hagree) or derived from Thm 4.64 for (U₁, A) (…_of_ers_theorem_4_64, …_secondCountable). Still unmarked, partial: the equation is abstract (SolutionRestricts new), a GHD is read 'S Cauchy' (DEC-162), and the edge hypotheses one_sided_boundary and slice_restart and the GH side conditions are named. Witness Causal.Ers482Witness: the restart step exercised at the non-maximal ]-1/2, 1/2[ in ]-1, 1[ (p = ±1/2). At the maximal U₁ the fixed-U₁ hstep is equivalent to the conclusion given the rest (…_hstep_iff). Separation (T-abs-ers-4-82-restart-separation, 2026-11-28): the uniform restart hrestart is not implied by the conclusion and the other hypotheses of the uniform forms. Causal.Ers482Separation.restart_separation states, at sol82, a solution-dependent causality, S = {0}, U₁ = ]-1, 1[, u₁ = id: all sixteen other hypotheses, the conclusion, and ¬ hrestart, failing at a non-maximal pair. The model lacks CausalityFollows (not assumed by the forms). The paper's shape ers_theorem_4_82_solution applies to it. Evidence for OQ-156.\"",
+    "new": "label = \"ersthm:ThmNotBlocking\"\ndecls = [\"Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed\", \"Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_oneSidedBoundary\", \"Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_propertyTimelike\", \"Lorentz.Quasilinear.WaveData.exists_extension\", \"Lorentz.Quasilinear.WaveData.IsMaximalGHD\", \"Lorentz.Quasilinear.WaveData.isMaximalGHD_iff_not_extendible\", \"Lorentz.Quasilinear.PrintedBoundaryAt.oneSidedAt\", \"Lorentz.Quasilinear.instance_ers_theorem_4_82_printed\", \"Lorentz.Quasilinear.WaveData.ers_theorem_4_82_of_prop_4_63\", \"Causal.Causality.ers_theorem_4_82\", \"Causal.Causality.ers_theorem_4_82_of_oneSidedBoundary\", \"Causal.Causality.ers_theorem_4_82_of_sliceRestart\", \"Causal.Causality.ers_theorem_4_82_of_globallyHyperbolicOn\", \"Causal.Causality.frontier_connectedComponentIn_inter\", \"Causal.Causality.exists_spacelike_boundary_point\", \"Causal.Causality.ers_theorem_4_82_of_isCauchySurfaceOn_secondCountable\", \"Causal.ers_theorem_4_82_solution_of_restarts\", \"Causal.ers_theorem_4_82_solution_of_restarts_isCausal\", \"Causal.ers_theorem_4_82_restart\", \"Causal.ers_theorem_4_82_solution\", \"Causal.ers_theorem_4_82_solution_unique\", \"Causal.ers_theorem_4_82_solution_of_globallyHyperbolicOn\", \"Causal.ers_theorem_4_82_solution_of_ers_theorem_4_64\", \"Causal.ers_theorem_4_82_solution_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/GluedRestart/Extension.lean\", \"../lean-lorentz/Lorentz/GluedRestart/Examples.lean\", \"../lean-lorentz/Lorentz/QuasilinearSlice/Smooth.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/LadderLocal.lean\", \"Causal/NestedCausalities.lean\", \"Causal/Ers482Solution.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-quasilinear-glued-restart, 2026-12-23; AUDIT-1): Lorentz.Quasilinear.WaveData.ers_theorem_4_82_printed, in the paper's notions (l.814, l.1094), g and F smooth, S connected, (4.83) with its chart as printed; nothing cited. That an MGHD exists is not said: the theorem takes one, as in the paper. The two definitions of maximal, l.117 and l.1094, agree for a connected S (isMaximalGHD_iff_not_extendible). With Lemma 4.86: ers_theorem_4_82_of_propertyTimelike. The mark depends on none of OQ-41 (e), OQ-156, OQ-157: the two readings of ∂S give the same hypothesis, and the forms over an abstract solution predicate with Causal.GluedRestartAt are not used. Instance, every hypothesis proved: g(u) = -(1 + u²) dt² + |dx|², zero data on the open unit ball; all developments are u = 0 there and the conclusion is clear without the theorem. The Causal.* names and ers_theorem_4_82_of_prop_4_63 are the layer-1 argument and narrower forms, not anchors; the evidence on the uniform restart (Causal.Ers482Separation) is in the binder.\"\npaper_findings = [\"Precision, not an error: l.1137, « after making V smaller if necessary » must keep « the region below the graph of f lies in A » (l.1138), so the smaller V must still have a connected trace on U_1; a small box around ψ(q) in the chart has it.\", \"Slip of wording: l.1118, « A point in the boundary of ∂A » reads « A point in ∂A ».\"]"
+   }
+  ]
+ }
+}
