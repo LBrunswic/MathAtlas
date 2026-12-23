@@ -68,6 +68,7 @@ import Lorentz.C0Extension
 import Lorentz.C0ConeSandwich
 import Lorentz.FlowChart
 import Lorentz.Schwarzschild
+import Lorentz.InteriorReach
 import Lorentz.TimelikeDiameter
 import Lorentz.ChartDiameter
 import Lorentz.SpacelikeDiameter

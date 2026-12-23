@@ -1,0 +1,114 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-interior-reach",
+ "files": [
+  "scaffold/LorentzScaffold/InteriorReach.lean",
+  "scaffold/LorentzScaffold/InteriorReach/SphereDistance.lean",
+  "scaffold/LorentzScaffold/InteriorReach/Reach.lean",
+  "scaffold/LorentzScaffold/InteriorReach/Cauchy.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-interior-reach/Probe.lean",
+  "campaign/T-loc-schw-interior-reach/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 22 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [
+  {
+   "label": "schwlem:BoundsOnReach",
+   "tex_lines": [
+    1457,
+    1472
+   ],
+   "status": "closed",
+   "marked": true,
+   "decls": [
+    "Lorentz.Schwarzschild.sbierski_lemma_6_2",
+    "Lorentz.Schwarzschild.int_exists_reach_lt",
+    "Lorentz.Schwarzschild.int_exists_tendsto",
+    "Lorentz.Schwarzschild.int_velocity_bounds"
+   ],
+   "hypotheses": [
+    {
+     "paper": "sigma : ]-r_0, 0[ -> M_int future directed timelike, r = -s",
+     "here": "carried, piecewise smooth (Defs 2.1, 2.2); weakened to two points x <= y in int_exists_reach_lt"
+    },
+    {
+     "paper": "d_{S^{d-1}}",
+     "here": "pathEDist of the round metric, the infimum of the lengths of piecewise smooth curves, proved equal to the angle"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "mark": "CANDIDATE: Lorentz.Schwarzschild.sbierski_lemma_6_2 is the printed statement, with one r~_0 for all curves. It depends on no open question: Lemma 6.2 speaks of timelike curves only, and OQ-114 (the notion of Cauchy hypersurface of Def 2.12) does not enter."
+  }
+ ],
+ "statements": [
+  {
+   "what": "angle <= length on the sphere: C^1 curves of the unit sphere of an inner product space; piecewise C^m curves of S^n for the round metric; for n >= 1 the distance of the round metric is the angle",
+   "decls": [
+    "Lorentz.angle_le_integral_norm_derivWithin",
+    "Lorentz.angle_le_of_norm_derivWithin_le",
+    "Lorentz.WarpedProduct.ofReal_angle_le_arcLength",
+    "Lorentz.WarpedProduct.pathEDist_roundSpeed",
+    "Lorentz.norm_sub_le_angle"
+   ]
+  },
+  {
+   "what": "(BoundTVel), (BoundAngVel) as printed",
+   "decls": [
+    "Lorentz.Schwarzschild.int_velocity_bounds"
+   ]
+  },
+  {
+   "what": "x <=_U y in M_int gives angle(w(x), w(y)) <= Theta(r(x)) - Theta(r(y)), Theta(r) = (2/(d-2)) arcsin((r/r_+)^{(d-2)/2}); so the angle is < pi/(d-2), never pi",
+   "decls": [
+    "Lorentz.Schwarzschild.angleReach",
+    "Lorentz.Schwarzschild.hasDerivAt_angleReach",
+    "Lorentz.Schwarzschild.int_angle_le",
+    "Lorentz.Schwarzschild.int_angle_lt_pi",
+    "Lorentz.Schwarzschild.int_ne_neg"
+   ]
+  },
+  {
+   "what": ":1453: {r = r_0} is a smooth embedded spacelike hypersurface and a Cauchy hypersurface of M_int in the sense of Def 2.12, and a Cauchy surface in ETT's sense; M_int is globally hyperbolic in both senses (provides globally_hyperbolic: intTime_globallyHyperbolic)",
+   "decls": [
+    "Lorentz.Schwarzschild.radLevel",
+    "Lorentz.Schwarzschild.isSpacelikeHypersurface_radLevel",
+    "Lorentz.Schwarzschild.int_isCauchySurface",
+    "Lorentz.Schwarzschild.int_isCauchyHypersurface",
+    "Lorentz.Schwarzschild.int_hasCauchyHypersurface",
+    "Lorentz.Schwarzschild.intTime_globallyHyperbolic"
+   ]
+  }
+ ],
+ "open_questions": "OQ-114: not needed for Lemma 6.2. For {r = r_0} both notions are proved directly, so the sentence of :1453 holds in either reading.",
+ "instances": [
+  "Lorentz.Schwarzschild.int_instance_five"
+ ],
+ "findings": [
+  "Observation, nothing wrong in print (:1513-1517). (Asump), that the spherical part of gamma_i avoids -omega_1, is asked for r_0 close to 0, and the general case is left to a perturbation argument. It holds in the whole interior: the integral of (BoundAngVel) over ]0, r_+[ is pi/(d-2) <= pi, and is not reached since r < r_+ (int_ne_neg). So no perturbation is needed: the proof given under (Asump) covers the general case.",
+  "Precision, not an error (:1453). The sentence names the monotony of r and (BoundTVel). That a curve which does not cross {r = r_0} has an end point in M_int also uses the bound on the spherical part, (BoundAngVel), printed below it. The statement is true, and proved."
+ ],
+ "not_proved": [
+  "the change of parameter to -r (:1453): not needed here; see notes",
+  "global hyperbolicity of {r < r~} and of the set N of Theorem 4.11, Step 2",
+  "uniqueness of shortest curves on the sphere"
+ ],
+ "consumers_need": {
+  "T-loc-schw-interior-one-connected (Prop 6.5)": "int_ne_neg removes (Asump) as a hypothesis, or Lorentz.WarpedProduct.timelikeHomotopic_circle straightens the spherical part with no hypothesis. Left: the common parametrisation of two curves by r, with corners (Time.lean of ExteriorOneConnected, scaffold: exists_inverse_time and timelikeHomotopic_comp_time, applied to an affine function of -r), then the convex combination by int_isTimelikeSegment_iff.",
+  "Theorem 4.11, Step 1.1": ":1740 and the choice of t_0, t_1 (:1577): int_abs_le_of_le and int_isCauchyHypersurface. Left: the chart avoiding S_aux and (PastPreserving).",
+  "Theorem 4.11, Step 1.3": "Step 1.3.1 needs closed <= and J+(I+) = I+: from intTime_globallyHyperbolic (Lorentz.TimeOrientation.isClosed_le_of_globallyHyperbolic) and the push-up of interior_spacetime. Left: Step 1.3.2, the compactness of the closure of K.",
+  "Theorem 4.11, Step 1.5": "(ChoiceMu) is int_exists_reach_lt, for all points of I+(gamma(-mu)) at once; (ChooseRotation) is exists_rotation_sph. Left: a distance on M_int and the assembly.",
+  "Theorem 4.11, Step 2": "Left: N globally hyperbolic with the Cauchy hypersurfaces Sigma and Sigma_n (graphs over t), the induced metric and its lengths; the diameter bound.",
+  "Theorem 4.11, Step 3": "Each sigma_x meets {r = r_1} exactly once: int_isCauchyHypersurface. Left: the flow charts."
+ },
+ "kb_proposals": [
+  "The distance of the round sphere is the angle: WarpedProduct.pathEDist_roundSpeed; to bound the angle along a curve use angle_le_of_norm_derivWithin_le with a primitive S of the bound, no integral.",
+  "Global hyperbolicity and Cauchy surfaces of a warped product over a line: HasBoundedFibres (NoUGHDFlat.Bounded) with base lineTime.restrict of an interval, f = the other coordinates in a normed space, and phi a primitive of the speed bounds; the fibre need only be closed in the normed space.",
+  "In M_int causally related points are at an angle < pi/(d-2) (int_angle_lt_pi): never antipodal."
+ ],
+ "notes": "schwlem:BoundsOnReach is marked in Reach.lean (AUDIT-1). No named hypothesis. ExteriorOneConnected/Time.lean was read and is neither imported nor copied. Built with lake build LorentzScaffold.InteriorReach."
+}

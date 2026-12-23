@@ -1,0 +1,199 @@
+{
+ "target": "T-loc-schw-interior-reach",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "schwlem:BoundsOnReach",
+   "faithful": true,
+   "marked_correctly": true,
+   "verdict": "mark",
+   "anchor": "Lorentz.Schwarzschild.sbierski_lemma_6_2",
+   "notes": "Clause by clause: 0 < r_0 < (2m)^{1/(d-2)}, written as printed; every eps > 0; r~_0 in ]0, r_0[ chosen before the curve; sigma over ]-r_0, 0[, future-directed and timelike in the certified Definitions 2.1, 2.2, piecewise smooth, with r(sigma(s)) = -s; all -r~_0 <= s, s' < 0; d_{S^{d-1}} the infimum of the lengths of piecewise smooth curves for the round metric; |sigma_t(s) - sigma_t(s')| < eps. d >= 3 and m > 0 are the paper's (:638). Nothing added. The mark was not in the closer's files: edits."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true on the 4 files and on the 3 edited copies; Probe.lean reproduces probe.log"
+ },
+ "checks": {
+  "bounds": "From 0 > |D| t'^2 - 1/|D| + r^2 |w'|^2 at dr = -1: |t'| < 1/|D| = r^{d-2}/(2m - r^{d-2}), |w'| < 1/(r sqrt|D|) = r^{d/2-2}/(2m - r^{d-2})^{1/2}. As printed. d = 3: r^{-1/2}(2m-r)^{-1/2}, primitive 2 arcsin sqrt(r/2m), total pi. d = 4: (2m-r^2)^{-1/2}, primitive arcsin(r/r_+), r_+^2 = 2m, total pi/2. Both are angleReach, whose derivative is 1/(r sqrt|D|).",
+  "sphere distance": "Lower bound: the angle is a distance, and chord <= angle <= length on small pieces (clock). Upper bound: a great circle arc of length arccos<p,q>, for antipodal points too (phi = pi, any direction). n = 1: arcs of the circle, distance at most pi, right. n = 0 excluded, rightly: two points not joined.",
+  "Cauchy surfaces": "The interior lies over the interval ]-r_+, 0[ of -r. Along <=, (t, theta) moves by at most the increase of r*_int - Theta, finite at each r in ]0, r_+[. A causal curve without extension has -r unbounded in the interval at both ends: r -> 0 to the future, r -> r_+ to the past, else its other coordinates would stay in a compact set and it would have an end point. So it meets {r = r_0}, once since r is strictly monotone. Definition 2.12 follows for the smooth embedded hypersurface (t, theta) -> (t, r_0, theta), for timelike curves in both directions (isMetOnce_iff_forall_timelike).",
+  "globally hyperbolic": "ETT's sense, causal with compact diamonds, equal to O'Neill's for this metric (globallyHyperbolic_iff_oNeill); and the paper's, by int_hasCauchyHypersurface. provides globally_hyperbolic: intTime_globallyHyperbolic.",
+  "remark on (Asump)": "True, d = 3 included, where the total is pi and is not reached. gamma_i(r) and gamma_i(r_1) are related, so the image avoids -omega_1 for every r_0 < r_+. The rest of the proof does not use r_0 small. Reworded as an observation.",
+  "remark on :1453": "True and minor. Reworded; the closer mentioned a second way, by strong causality, that the author does not need.",
+  "OQ-114": "Not used by the lemma. The Cauchy surface is proved in both senses, so no reading is chosen; schwdef:cauchy_hypersurface stays unmarked.",
+  "duplicates": "None. int_exists_abs_t_lt (Joining) is used, not repeated. angle_le_of_clocked (SphereHomotopy) is used. lineTime_restrict_* complete WarpedProduct.Static, where only causality was proved; they may move there one day. No full name occurs in Lorentz/ or in the two other Schwarzschild scaffolds.",
+  "instance": "d = 4, m = 1/2, r_+ = 1, {r = 1/2}. Right."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/Cauchy.lean:133",
+   "what": "The docstring bounds the move of (t, theta) by « r*_int + Theta ». The function is r*_int - Theta (r*_int is negative and Theta positive; both terms increase along <=).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/SphereDistance.lean:12",
+   "what": "« it is attained by an arc of a great circle »: in the proof, not in a statement.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/Reach.lean:8",
+   "what": "« No label is marked; schwlem:BoundsOnReach is sbierski_lemma_6_2 », and the quotation of the lemma is a paraphrase with « […] ».",
+   "fix": "edits: mark block and the verbatim statement"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-interior-reach/REPORT.json",
+   "what": "Both remarks on the text reworded: the first as an observation, the second without the alternative proof.",
+   "fix": "edits; the same wording in the curation and the binder"
+  }
+ ],
+ "lean_written_by_auditor": [],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/Reach.lean",
+   "old": "§ 6 (`InexSchwarzschild2.tex`). **No label is marked** in this file; `schwlem:BoundsOnReach` is `sbierski_lemma_6_2`.\n",
+   "new": "§ 6\n(`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`).\n\n* **`schwlem:BoundsOnReach`** — Lemma 6.2, `:1457–1472`: `Lorentz.Schwarzschild.sbierski_lemma_6_2`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/Reach.lean",
+   "old": "> Let `0 < r_0 < (2m)^{1/(d-2)}`. For every `ε > 0` we can find `0 < r̃_0 < r_0` such that for any future directed timelike curve `σ : (-r_0, 0) → M_int`, `σ(s) = (σ_t(s), -s, σ_ω(s))`, […] the\n> following holds: `d_{S^{d-1}}(σ_ω(s), σ_ω(s')) < ε` and `|σ_t(s) - σ_t(s')| < ε` for all `-r̃_0 ≤ s, s' < 0`. (`:1457–1472`)\n",
+   "new": "> Let $0<r_0< (2m)^{\\frac{1}{d-2}}$. For every $\\varepsilon >0$ we can find $0<\\tilde{r}_0 < r_0 $ such that for any future directed timelike curve\n> $\\sigma : (-r_0,0) \\to \\Mint$, \\begin{equation*} \\sigma(s) = \\big(\\sigma_t(s), -s, \\sigma_{\\omega}(s)\\big) \\;, \\end{equation*} where $\\sigma_{\\omega}$ is the canonical\n> projection of $\\sigma$ on the sphere $\\Sd$, the following holds: \\begin{equation*} d_{\\Sd}\\big(\\sigma_{\\omega}(s), \\sigma_{\\omega}(s') \\big) < \\varepsilon \\end{equation*}\n> and \\begin{equation*} |\\sigma_t(s) - \\sigma_t(s')| < \\varepsilon \\end{equation*} for all  $-\\tilde{r}_0 \\leq s,s' <0$.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/Reach.lean",
+   "old": "| `d_{S^{d-1}}` | ✓",
+   "new": "| `r̃₀` depends on `r₀` and `ε` only | ✓ one `r̃₀` for all curves `σ` and all `s`, `s'` |\n| `d_{S^{d-1}}` | ✓"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/SphereDistance.lean",
+   "old": "the infimum of the lengths of the piecewise smooth curves from `p` to `q` is the angle; it is attained by an arc of a great circle.",
+   "new": "the infimum of the lengths of the piecewise smooth curves from `p` to `q` is the angle, antipodal points included. (The proof uses an arc of a great circle, which has this\n  length; the statement does not say so.)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/Cauchy.lean",
+   "old": "along `x ≤ y`, `(t, θ)` moves by at most `(r^*_int + Θ)`, a function of `r`. -/",
+   "new": "along `x ≤ y`, `(t, θ)` moves by at most the increase of `r^*_int - Θ`, a\nfunction of `r` that increases when `r` decreases. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach.lean",
+   "old": "**No label is marked.**",
+   "new": "Marked: `schwlem:BoundsOnReach`, Lemma 6.2, in `Reach`."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-reach/REPORT.json",
+   "old": "\":1513-1517, a simplification, nothing wrong in print: (Asump), that the spherical part of a curve avoids the antipode of its end, is asked there for r_0 close to 0, and the general case is left to a perturbation argument. It holds in the whole interior: integrating (BoundAngVel) from 0 to r_+ gives pi/(d-2) <= pi, and the angle along a causal curve is strictly smaller (int_ne_neg). So the printed proof of Proposition 6.5 is already the general one.\"",
+   "new": "\"Observation, nothing wrong in print (:1513-1517). (Asump), that the spherical part of gamma_i avoids -omega_1, is asked for r_0 close to 0, and the general case is left to a perturbation argument. It holds in the whole interior: the integral of (BoundAngVel) over ]0, r_+[ is pi/(d-2) <= pi, and is not reached since r < r_+ (int_ne_neg). So no perturbation is needed: the proof given under (Asump) covers the general case.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-reach/REPORT.json",
+   "old": "\":1453, precision: r monotone and (BoundTVel) give a limit of (t, r) for a curve that would not cross {r = r_0}; for a limit in M_int one also needs the spherical part, by (BoundAngVel), or by compactness of the sphere and strong causality. Implicit in print; the statement is true and proved.\"",
+   "new": "\"Precision, not an error (:1453). The sentence names the monotony of r and (BoundTVel). That a curve which does not cross {r = r_0} has an end point in M_int also uses the bound on the spherical part, (BoundAngVel), printed below it. The statement is true, and proved.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-reach/REPORT.json",
+   "old": "\"marked\": false,",
+   "new": "\"marked\": true,"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-reach/REPORT.json",
+   "old": "\"notes\": \"No mark in the files.",
+   "new": "\"notes\": \"schwlem:BoundsOnReach is marked in Reach.lean (AUDIT-1)."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0071-reach-of-causal-curves-and-the-angle.md",
+   "content": "---\nid: 0071\ntitle: \"The distance of the round sphere, the reach of causal curves, and global hyperbolicity over a line\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The distance of the round metric of `S^n`, `n ≥ 1`, is the angle: `WarpedProduct.pathEDist_roundSpeed`. For one curve: `ofReal_angle_le_arcLength`, or without the metric `angle_le_integral_norm_derivWithin`. If the speed is at most `S'` with `S` known, use `angle_le_of_norm_derivWithin_le`: no integral to compute.\n- In the Schwarzschild interior `x ≤ y` gives `angle ≤ Θ(r(x)) - Θ(r(y))`, `Θ = angleReach`, and `|Δt| ≤ r^*_int(r(y)) - r^*_int(r(x))` (`int_angle_le`, `int_abs_le_of_le`). State such bounds for `≤`, then read them on curves; no parametrisation by `r` is needed.\n- Causally related points of the interior are at an angle `< π/(d-2)`, never antipodal (`int_angle_lt_pi`, `int_ne_neg`).\n- Global hyperbolicity of a spacetime over a line: `HasBoundedFibres` with base `lineTime.restrict J`, `J` an open interval, the other coordinates as a closed embedding in a normed space, and for `φ` a function of the time that dominates their change. Then `globallyHyperbolic` and `isCauchySurface`, with `lineTime_restrict_isCauchySurface`. The fibre need not be Euclidean, only closed in a normed space.\n- From ETT's Cauchy surface to Definition 2.12: `TimeOrientation.isCauchyHypersurface_of_isCauchySurface`, once the surface is a smooth embedded hypersurface.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach.lean",
+   "old": "import LorentzScaffold.InteriorReach.SphereDistance\n",
+   "new": "import Lorentz.InteriorReach.SphereDistance\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach.lean",
+   "old": "import LorentzScaffold.InteriorReach.Reach\n",
+   "new": "import Lorentz.InteriorReach.Reach\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach.lean",
+   "old": "import LorentzScaffold.InteriorReach.Cauchy\n",
+   "new": "import Lorentz.InteriorReach.Cauchy\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/Reach.lean",
+   "old": "import LorentzScaffold.InteriorReach.SphereDistance\n",
+   "new": "import Lorentz.InteriorReach.SphereDistance\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorReach/Cauchy.lean",
+   "old": "import LorentzScaffold.InteriorReach.Reach\n",
+   "new": "import Lorentz.InteriorReach.Reach\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-reach/Probe.lean",
+   "old": "import LorentzScaffold.InteriorReach\n",
+   "new": "import Lorentz.InteriorReach\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.Schwarzschild\n",
+   "new": "import Lorentz.Schwarzschild\nimport Lorentz.InteriorReach\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` |",
+   "new": "| `Lorentz.InteriorReach.*` | Sbierski 1507.00601, Lemma 6.2 as printed: near `r = 0` a timelike curve of the Schwarzschild interior moves by less than `ε` in `t` and on the sphere; along `≤` the angle is `< π/(d-2)`; the interior is globally hyperbolic and `{r = r₀}` is a Cauchy hypersurface, for ETT's causal curves and in the sense of Definition 2.12; the distance of the round metric of `Sⁿ`, `n ≥ 1`, is the angle; an open interval of the line with `-ds²` |\n| `Lorentz.OpenFields` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "extension is not there.\n",
+   "new": "extension is not there. The interior is globally hyperbolic (`intTime_globallyHyperbolic`, `Lorentz/InteriorReach/`): it lies over the line of the time function `-r`, and\n`(t, θ)` moves along `≤` by at most a function of `r`, so `HasBoundedFibres` applies as for a product with a Euclidean space.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0067](entries/0067-timelike-homotopies-in-warped-products.md) | pattern | Timelike homotopies in warped products: clocks, great circles, and the line in place of the sphere |\n",
+   "new": "| [0067](entries/0067-timelike-homotopies-in-warped-products.md) | pattern | Timelike homotopies in warped products: clocks, great circles, and the line in place of the sphere |\n| [0071](entries/0071-reach-of-causal-curves-and-the-angle.md) | pattern | The distance of the round sphere, the reach of causal curves, and global hyperbolicity over a line |\n"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"\n",
+   "new": "[[row]]\nlabel = \"schwlem:BoundsOnReach\"\ndecls = [\"Lorentz.Schwarzschild.sbierski_lemma_6_2\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_exists_tendsto\", \"Lorentz.Schwarzschild.int_velocity_bounds\", \"Lorentz.WarpedProduct.pathEDist_roundSpeed\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-schw-interior-reach, 2026-12-23; AUDIT-1): Lorentz.Schwarzschild.sbierski_lemma_6_2, for every d ≥ 3 and m > 0 and the timelike curves of Defs 2.1 and 2.2, with one r̃₀ for all curves and all s, s'. The distance on the sphere is the infimum of the lengths for the round metric, proved equal to the angle. No hypothesis added, no open question: OQ-114 is about Cauchy hypersurfaces, which the lemma does not name. int_exists_reach_lt is the same for two points x ≤ y; int_exists_tendsto the remark after the lemma; int_velocity_bounds the two bounds of the proof.\"\npaper_findings = [\"Precision, not an error: l.1453, « this observation, together with the bound (BoundTVel) »: that {r = r₀} is a Cauchy hypersurface also uses the bound on the spherical part, (BoundAngVel), printed below it. The statement is proved (Lorentz.Schwarzschild.int_isCauchyHypersurface, T-loc-schw-interior-reach).\"]\n\n[[row]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"\n"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwlem:BoundsOnReach\"\nett = [\"Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset\", \"Causal.Causality.ChronallySeparatedOn\", \"Causal.Causality.schw_def_2_14_iff\"]\nlocalisation = []\nnote = \"Lemma 6.2 (:1457–1496): near r = 0, a future timelike curve of M_int moves little in t and on S^{d−1} (integrable bounds, d ≥ 3). Metric (coordinate estimates). Its roles: Prop 6.5's assumption (:1517), consumed by Thm 4.11's confinement in its curve form (Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset, no arc-connectedness needed there), and Thm 4.11 Step 1.5's timelike separation (:1808; Causal.Causality.ChronallySeparatedOn and its reformulation schw_def_2_14_iff, Causal.SchwCausalLemmas).\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = []\nby = [\"T-loc-schw-interior-reach\"]",
+   "new": "label = \"schwlem:BoundsOnReach\"\nfindings = [\"Precision, not an error: l.1453, « this observation, together with the bound (BoundTVel) »: that {r = r₀} is a Cauchy hypersurface also uses the bound on the spherical part, (BoundAngVel), printed below it. The statement is proved (Lorentz.Schwarzschild.int_isCauchyHypersurface, T-loc-schw-interior-reach).\"]\nett = [\"Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset\", \"Causal.Causality.ChronallySeparatedOn\", \"Causal.Causality.schw_def_2_14_iff\"]\nlocalisation = []\nnote = \"Lemma 6.2 (:1457–1496): near r = 0, a future timelike curve of M_int moves little in t and on S^{d−1} (integrable bounds, d ≥ 3). Metric (coordinate estimates). Its roles: Prop 6.5's assumption (:1517), consumed by Thm 4.11's confinement in its curve form (Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset, no arc-connectedness needed there), and Thm 4.11 Step 1.5's timelike separation (:1808; Causal.Causality.ChronallySeparatedOn and its reformulation schw_def_2_14_iff, Causal.SchwCausalLemmas). In Lean, and the label is marked on it: Lorentz.Schwarzschild.sbierski_lemma_6_2 (T-loc-schw-interior-reach); with it the sentence of :1453, {r = r₀} a Cauchy hypersurface (int_isCauchyHypersurface, int_isCauchySurface) and the interior globally hyperbolic (intTime_globallyHyperbolic).\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = []\nby = [\"Lorentz.Schwarzschild.sbierski_lemma_6_2\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_isCauchyHypersurface\", \"Lorentz.Schwarzschild.intTime_globallyHyperbolic\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "findings = [\"The statement prints (M_ext, g_ext) where M_int is meant (the proof and its use at :1623 are about M_int).\", \"Precision, not an error: l.1526 has the parameter f = ∫|ω̇|/∫|ω̇| of Prop 4.12, Step 2.3: C¹ and not always piecewise smooth, 0/0 where ω is at rest near r₁; harmless, see schwprop:ExtFutCon (T-lor-warped-sphere-homotopy).\"]",
+   "new": "findings = [\"The statement prints (M_ext, g_ext) where M_int is meant (the proof and its use at :1623 are about M_int).\", \"Precision, not an error: l.1526 has the parameter f = ∫|ω̇|/∫|ω̇| of Prop 4.12, Step 2.3: C¹ and not always piecewise smooth, 0/0 where ω is at rest near r₁; harmless, see schwprop:ExtFutCon (T-lor-warped-sphere-homotopy).\", \"Observation, nothing wrong in print: (Asump) (l.1513–1515) holds in the whole interior, for every d ≥ 3. The integral of (BoundAngVel) over ]0, r₊[ is π/(d−2) ≤ π and is not reached, since r < r₊. So the proof given under (Asump) covers the general case, and the perturbation argument of l.1517 is not needed (Lorentz.Schwarzschild.int_ne_neg, T-loc-schw-interior-reach).\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Sbierski's uses: the hypersurfaces {r = r₀} of M_int (§6, :1453) and",
+   "new": "Sbierski's uses: the hypersurfaces {r = r₀} of M_int (§6, :1453; in Lean in both senses, Lorentz.Schwarzschild.int_isCauchyHypersurface, int_isCauchySurface) and"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n",
+   "new": "by = [\"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_isCauchyHypersurface\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n"
+  }
+ ],
+ "notes": [
+  "Anchors: Lorentz.lean `import Lorentz.Schwarzschild`, README the row of Lorentz.OpenFields, DESIGN the paragraph on the Schwarzschild regions, kb index the row of 0067, curation the row of schwthm:connected_globally_hyperbolic_lorentzian. None is an anchor of T-loc-schw-exterior-one-connected/AUDIT-1 or T-loc-schw-exterior-divergence/AUDIT-1. In the binder the rows BoundsOnReach, IntFutCon, cauchy_hypersurface and Inex. Simulated on the tree as it is and after both lists.",
+  "The line of 0071 in the kb index lands after 0067; reorder if wanted.",
+  "The rows schwthm:MainThm and its twin keep the target id T-loc-schw-interior-reach in `by`: their lists are replaced whole by the graduation of T-loc-schw-exterior-divergence."
+ ]
+}
