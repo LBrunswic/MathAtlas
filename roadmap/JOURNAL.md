@@ -2806,3 +2806,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 0c71f031 b3b743bd b3d30e83, ledgers 25244f1c
 - wall time: 03:47–04:55; agents in parallel: 3
 - next: `wave --owner closer`: thierry-assembly, pospos-leaf-closure; then plan
+
+## 2026-12-23 05:59 · wave of 3 · T-bbs-thierry-assembly, T-bbs-pospos-leaf-closure, T-bbs-ads-general-geodesic
+- T-bbs-thierry-assembly: closed as an implication (bbsthm:thierry is not proved and stays unmarked, DEC-318); audit minor (round 1), clean (round 2). What is left of the theorem is its three inputs: bbscor:de_sitter_region_homeomorphic, bbsprop:hyphyp, bbscor:Lclosed.
+- T-bbs-pospos-leaf-closure: closed (bbsrem:pospos stays partial); audit minor (round 1), minor (round 2: two sentences of the REPORT only, applied verbatim). A leaf exceptional on both sides exists at λ = −coth(ζ/2).
+- T-bbs-ads-general-geodesic: closed (bbsrem:open_domain_intersection_future stays partial); audit minor (round 1), clean (round 2). The « up to an isometry the library does not provide » of DEC-275 (b) is lifted for the data; the statements on ℬ are T-bbs-ads-general-btz.
+- For the next plan: AUDIT-1 of T-bbs-pospos-leaf-closure, master_text.roadmap_general, is a sentence to append to the evidence of T-bbs-pospos-general.
+- Remarks on the text for the author: l.1206–1207 (the indexation depends on the orientation of c; no consequence below), l.2216–2217 (a cusp in H̄), l.2036–2038 (a disc or a sphere without BTZ-like point).
+- A closer's hung shell held the hand-back of T-bbs-pospos-leaf-closure for 18 minutes; it could have overwritten the file, which the closer had made read-only.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, hub: red twice on five papers built from lean-causal (ett, barbot, ers-predictability, sbierski-mghd, sbierski-schwarzschild), and on gate-tests, which runs the same check: their ledgers record 9afc6f0a and /ett-programme committed 0b91b915 (one design note) at 05:46, during the first run. Not from this wave, whose commits touch no lean-causal path; reported to that loop. Everything else green
+- commits: 2c50955a f8c8a015 8ed4e37f, ledgers 2ddadcf2
+- wall time: 05:00–05:59; agents in parallel: 3
+- next: plan (fifty-seventh BBS plan): split T-bbs-pospos-general, promote the AdS targets
