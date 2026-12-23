@@ -1852,3 +1852,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - ladder: 474/474 pairs. gates: lean-causal ✓, lean-lorentz ✓ (3618 strict declarations), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
 - asked of the author: OQ-186 (vacuum as the Ricci-flat class, Theorem 2.6 cited)
 - next: T-lor-constraints; a planning run
+
+## 2026-12-23 · T-lor-constraints, and a planning run
+- T-lor-constraints (layer 3): the constraint equations of (ḡ, k̄); data induced by a Ricci-flat metric satisfy them; Sbierski's Theorem 2.6 stated as printed (a proposition, cited, never asserted), and his Theorems 2.7 and 2.8 from it alone. Audit: minor, fixed; every tensor recomputed.
+- planning: 17 targets added, 3 dropped (settled by the day's results), 26 rescoped or reordered (324 in all). sbierski-mghd: six partial rows need only printed definitions (T-loc-vacuum-definitions); five wait on OQ-186. ers-predictability: a path with no cited hypothesis for 4.63 to 4.74 and 4.82, if the energy estimate of T-lor-linear-wave-uniqueness succeeds. sbierski-schwarzschild: nine candidates from T-loc-c0-timelike-curves.
+- error of the master: registers/DECISIONS.md was edited while /atlas-team held its lease (the refusal was not checked by the script); the edit was undone at once and is in no commit. Two OQ rows and the new evidence of OQ-186 wait for the lease.
+- binders: ers-predictability 28, 27, 6; sbierski-mghd 19, 19, 14; sbierski-schwarzschild 30, 30, 4
+- wave of 6 started: T-loc-quasilinear-equation, T-loc-quasilinear-frontier, T-loc-c0-timelike-curves, T-abs-ers-union-gh, T-abs-geroch-engine, T-abs-lorentz-modelfree-hoist
