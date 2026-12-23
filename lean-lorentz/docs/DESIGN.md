@@ -209,7 +209,11 @@ causally convex open set where `S ∩ L` is the Cauchy surface (`Causal.Causalit
 A UGHD of ERS (`ghd_02_19.tex:1053`) is `Quasilinear.WaveData.IsUniqueGHD`, for any equation; `IsUGHD` is its case on `ℝ × X`. `WaveData` does not ask `S` to be closed or
 achronal, so a negative statement on developments must say what its `S` is: for an `S` that winds round, uniqueness fails already for the linear wave equation (ERS `:930`).
 `Lorentz/NoUGHD.lean` is of that kind; `Lorentz/NoUGHDLine.lean`, with `S` a closed straight line in the plane, is the scenario of Conjecture 4.81, and
-`Lorentz/NoUGHDFlat.lean` is its product with `ℝ^{d-1}`. A product of Lorentzian manifolds is stated by its two projections (`TimeOrientation.IsProductWith`), not on `M × F`.
+`Lorentz/NoUGHDFlat.lean` is its product with `ℝ^{d-1}`. A product with a Euclidean space is stated by its two projections (`TimeOrientation.IsProductWith`), not on `M × F`.
+
+A warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives the product the charts of
+`E × E'`. Its causal facts are proved for `TimeOrientation.IsWarpedProductWith`, by the two projections; `IsProductWith` is its case `r = 1`, `F` Euclidean, and has the results on global
+hyperbolicity. For two vector spaces the product charts are not those of `E × E'` by definition: use the projections there.
 
 For first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on
 `{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product

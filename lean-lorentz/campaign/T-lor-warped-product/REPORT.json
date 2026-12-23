@@ -1,0 +1,168 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-warped-product",
+ "files": [
+  "scaffold/LorentzScaffold/WarpedProduct.lean",
+  "scaffold/LorentzScaffold/WarpedProduct/Manifold.lean",
+  "scaffold/LorentzScaffold/WarpedProduct/Metric.lean",
+  "scaffold/LorentzScaffold/WarpedProduct/Projection.lean",
+  "scaffold/LorentzScaffold/WarpedProduct/Product.lean",
+  "scaffold/LorentzScaffold/WarpedProduct/Sphere.lean",
+  "scaffold/LorentzScaffold/WarpedProduct/Static.lean",
+  "scaffold/LorentzScaffold/WarpedProduct/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-lor-warped-product/Probe.lean",
+  "campaign/T-lor-warped-product/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 33 declarations (Probe.lean, probe.log): propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "statements": [
+  {
+   "what": "g_B + r^2 h as a Lorentz.Metric on B x F, with the time orientation (T, 0)",
+   "decls": [
+    "Lorentz.WarpedProduct.warpedMetric",
+    "Lorentz.WarpedProduct.warpedTime",
+    "Lorentz.WarpedProduct.warpedMetric_val"
+   ],
+   "hypotheses": "B, F C^1 manifolds; g_B a Lorentz.Metric; h : mathlib's ContMDiffRiemannianMetric on F of any class C^n, n = 0 included; r : B -> R continuous, 0 < r"
+  },
+  {
+   "what": "regularity transfer",
+   "decls": [
+    "Lorentz.WarpedProduct.warpedMetric_isCkMetric",
+    "Lorentz.WarpedProduct.warpedMetric_isLocallyLipschitz",
+    "Lorentz.WarpedProduct.formIn_warpField"
+   ],
+   "hypotheses": "C^m: g_B, h, r C^m, any m (the analytic class included). Locally Lipschitz: B, F C^2, g_B, h, r locally Lipschitz in the charts (IsLocallyLipschitzForm, IsLocallyLipschitzInCharts; the latter follows from C^1, or from LocallyLipschitzOn on an open set of a vector space). Continuous data: by construction. One direction only"
+  },
+  {
+   "what": "future causal and future timelike vectors: (a, b) is future causal iff a is and r^2 h(b,b) <= -g_B(a,a); timelike with <",
+   "decls": [
+    "Lorentz.TimeOrientation.IsWarpedProductWith.isFutureCausal_iff",
+    "Lorentz.TimeOrientation.IsWarpedProductWith.isFutureTimelike_iff",
+    "Lorentz.WarpedProduct.isFutureCausal_iff",
+    "Lorentz.WarpedProduct.isFutureTimelike_iff"
+   ],
+   "hypotheses": "none beyond the structure"
+  },
+  {
+   "what": "x <=_U y and x <<_U y project to B, on every open U, into any open V containing the projection of U; the projection of a (piecewise C^n) timelike curve is one, also for Sbierski's Definition 2.2",
+   "decls": [
+    "Lorentz.TimeOrientation.IsWarpedProductWith.le_fst",
+    "Lorentz.TimeOrientation.IsWarpedProductWith.lt_fst",
+    "Lorentz.WarpedProduct.le_fst",
+    "Lorentz.WarpedProduct.lt_fst",
+    "Lorentz.WarpedProduct.le_fst_top",
+    "Lorentz.WarpedProduct.lt_fst_top",
+    "Lorentz.WarpedProduct.isPiecewiseTimelike_fst",
+    "Lorentz.WarpedProduct.isFutureDirectedCurve_fst"
+   ],
+   "hypotheses": "none beyond the structure"
+  },
+  {
+   "what": "slices B x {q}: isometric; causal and timelike arcs and piecewise C^m timelike curves are those of B; the relations of B lift, and between points of one slice they are those of B",
+   "decls": [
+    "Lorentz.WarpedProduct.isIsometricMap_slice",
+    "Lorentz.WarpedProduct.isArc_causal_slice_iff",
+    "Lorentz.WarpedProduct.isArc_timelike_slice_iff",
+    "Lorentz.WarpedProduct.isPiecewiseTimelike_slice_iff",
+    "Lorentz.WarpedProduct.isFutureDirectedCurve_slice_iff",
+    "Lorentz.WarpedProduct.le_slice",
+    "Lorentz.WarpedProduct.lt_slice",
+    "Lorentz.WarpedProduct.le_slice_iff",
+    "Lorentz.WarpedProduct.lt_slice_iff"
+   ],
+   "hypotheses": "the lifts hold in any open U containing V x {q}; the equivalences in V x F"
+  },
+  {
+   "what": "generalisation of IsProductWith: a manifold N, with any charts, that is B x F by two projections",
+   "decls": [
+    "Lorentz.TimeOrientation.IsWarpedProductWith",
+    "Lorentz.TimeOrientation.IsProductWith.isWarpedProductWith",
+    "Lorentz.WarpedProduct.warpedTime_isWarpedProductWith"
+   ],
+   "hypotheses": ""
+  },
+  {
+   "what": "the round metric of the unit sphere of a Euclidean space of dimension n + 1, analytic, and its invariance under linear isometries",
+   "decls": [
+    "Lorentz.WarpedProduct.roundMetric",
+    "Lorentz.WarpedProduct.isCkForm_roundMetric",
+    "Lorentz.WarpedProduct.isLocallyLipschitzForm_roundMetric",
+    "Lorentz.WarpedProduct.roundMetric_sphereMap"
+   ],
+   "hypotheses": "[Fact (finrank V = n + 1)], mathlib's; S^{d-1}: V = EuclideanSpace R (Fin d), n = d - 1"
+  },
+  {
+   "what": "-dt^2 + a(t)^2 h on J x F, J open in R; the static case -dt^2 + h on R x F, with its future vectors and: a C^1 curve of F of speed < 1 in the time gives a future timelike arc",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwMetric",
+    "Lorentz.WarpedProduct.flrwTime",
+    "Lorentz.WarpedProduct.flrwTime_isFutureCausal_iff",
+    "Lorentz.WarpedProduct.staticMetric",
+    "Lorentz.WarpedProduct.staticTime",
+    "Lorentz.WarpedProduct.staticTime_isFutureTimelike_iff",
+    "Lorentz.WarpedProduct.staticTime_isArc_timelike",
+    "Lorentz.WarpedProduct.staticTime_isArc_causal"
+   ],
+   "hypotheses": "a continuous and positive on J"
+  },
+  {
+   "what": "not asked: B causal implies the warped product causal; products of isometries; conformal warped products; images of curves and relations by any map that sends future cones into future cones",
+   "decls": [
+    "Lorentz.WarpedProduct.isCausal",
+    "Lorentz.WarpedProduct.eq_of_le_of_fst_eq",
+    "Lorentz.WarpedProduct.isIsometricMap_prodMap",
+    "Lorentz.WarpedProduct.isConformalTo_warpedMetric",
+    "Lorentz.TimeOrientation.le_map_of_cones",
+    "Lorentz.TimeOrientation.lt_map_of_cones"
+   ],
+   "hypotheses": ""
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.WarpedProduct.schwSphere_instance",
+   "what": "the exterior of Schwarzschild over S^2 (d = 3), m = 1: smooth, push-up, (0,3,q) << (1,3,q) for every q, and (1,5,q') never in the causal future of (0,3,q)"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.dustTime_instance",
+   "what": "-dt^2 + t^{4/3} round on ]0,oo[ x S^n, every n: C^k for every k, causal, observers at rest, distinct points of one time unrelated"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.kinkScale_instance",
+   "what": "-dt^2 + (1+|t|)^2 round on R x S^n: locally Lipschitz with a scale factor not differentiable at 0; push-up and causally plain"
+  }
+ ],
+ "not_proved": [
+  "the converse of the regularity transfer (the data as regular as the metric); so that the metric of kinkScale_instance is not C^1 is not proved (for n = 0 it is false: the fibre is two points)",
+  "global hyperbolicity of a warped product with a fibre that is not Euclidean, or r not 1",
+  "the exterior for d >= 4 (D(r) = 1 - 2m/r^{d-2}) and the interior as instances",
+  "the converse of staticTime_isArc_timelike: a timelike arc reparametrised by its time"
+ ],
+ "consumers_need": {
+  "T-loc-schw-regions": "the plane metric for D(r) = 1 - 2m/r^{d-2} on R x ]r_+, oo[ (time d/dt) and on R x ]0, r_+[ (time -d/dr); then warpedMetric with roundMetric (EuclideanSpace R (Fin d)) (d-1), under Fact (finrank = (d-1)+1). Regularity, projections and slices are then immediate, and isIsometricMap_prodMap gives the translations of t and, with roundMetric_sphereMap, the rotations; that these preserve the time orientation is left to state. The small rotation that sends one of two points at distance < eta to the other (:1800-1803) is not here. r decreasing along timelike curves is a statement on the plane, carried up by isFutureDirectedCurve_fst.",
+  "T-loc-schwarzschild-model": "the Kruskal plane H; the maximal spacetime is then warpedMetric over it. The case split of Thm 4.9: isFutureDirectedCurve_fst sends the timelike curves of H x S^{d-1} to those of H; the compactness of the sphere for the limit point remains. M_ext and M_int embed by the product of an isometry of the planes and the identity; isIsometricMap_prodMap is for maps of B x F to itself, so the version between two bases has to be stated (same proof).",
+  "T-loc-schw-exterior-optical": "staticMetric and staticTime_isArc_timelike, isConformalTo_warpedMetric. The optical form uses N = ]r_+, oo[ x S^{d-1} as fibre, so R x (]r_+, oo[ x S^{d-1}) against (R x ]r_+, oo[) x S^{d-1}: the associativity isometry, and the Riemannian metric D^{-2} dr^2 + (r^2/D) round on N, are not here. Homotopies through timelike curves are not here.",
+  "T-loc-flrw-causal": "flrwMetric with F the sphere. Not here: conformal time, the bound int h-speed <= int dt/a along causal curves, the diameter pi of the round metric, global hyperbolicity."
+ },
+ "extra_decls": [
+  "Lorentz.WarpedProduct.contMDiffAt_form_iff",
+  "Lorentz.WarpedProduct.isCkForm_innerPull",
+  "Lorentz.WarpedProduct.velocity_prodMk",
+  "Lorentz.WarpedProduct.continuous_field_iff",
+  "Lorentz.TimeOrientation.not_transGen_causalStep_self"
+ ],
+ "findings": [],
+ "questions": [],
+ "kb_proposals": [
+  "Products of manifolds: open scoped Lorentz.WarpedProduct gives ChartedSpace (E x E') (B x F). Scoped and of low priority, because for two vector spaces E x E' has its own charts: a differential with values in E x E' as a vector space uses hasMFDerivAt_prodMk_space, with values in B x F hasMFDerivAt_prodMk.",
+  "Build a metric on a product by its coefficients: formIn (Constraints.Tensor) in the product chart is sumForm (coefficients of g_B) (r^2 coefficients of h), and contMDiffAt_form_iff turns C^m of the section into C^m of formIn; C^m, Lipschitz and continuity all follow from one formula. It answers 0051's remark that ModelProd and E x F do not mix.",
+  "To show that a relation projects or lifts, no isometry is needed: TimeOrientation.le_map_of_cones, lt_map_of_cones, IsPiecewiseTimelike.map_of_cones ask that the differential send future cones into future cones.",
+  "Pitfalls: with `open ContDiff`, omega is a token and cannot name a point of the sphere; `diffAt V K f x` and `formAt` keep a TangentSpace out of statements where NormedAddCommGroup is searched; `contDiff_gram.comp` times out, use contDiff_gram_right."
+ ],
+ "notes": "No mark, no label, no kernel hypothesis. The instances chartedSpaceProd and isManifoldProd are scoped in Lorentz.WarpedProduct. IsWarpedProductWith contains IsProductWith (r = 1, F Euclidean), whose file is untouched. The declarations outside the namespace WarpedProduct are Lorentz.TimeOrientation.{le_map_of_cones, lt_map_of_cones, IsTimelikeSegment.map_of_cones, IsPiecewiseTimelike.map_of_cones, IsFutureDirectedCurve.map_of_cones, not_transGen_causalStep_self, IsWarpedProductWith.*, IsProductWith.isWarpedProductWith}; no clash found in Lorentz/ or the scaffold. During the work another session rebuilt Lorentz.* (T-loc-minkowski-timelike-diameter); this module was built after that."
+}

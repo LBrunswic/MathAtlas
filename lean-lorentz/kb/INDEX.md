@@ -62,3 +62,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0054](entries/0054-near-minkowskian-charts.md) | pattern | Near-Minkowskian charts of a continuous metric, the cone sandwich, and extending a curve past its end |
 | [0055](entries/0055-lengths-and-distance.md) | pattern | Lorentzian length, distance and timelike diameter of a continuous metric |
 | [0056](entries/0056-vacuum-metrics-in-normal-coordinates.md) | pattern | Vacuum metrics in normal coordinates: the reduced system and uniqueness |
+| [0057](entries/0057-warped-products.md) | pattern | Warped products `g_B + r² h`, the product manifold, and the round sphere |

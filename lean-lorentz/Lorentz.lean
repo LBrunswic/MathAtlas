@@ -47,6 +47,7 @@ import Lorentz.BornInfeldGHDs
 import Lorentz.NoUGHD
 import Lorentz.NoUGHDLine
 import Lorentz.NoUGHDFlat
+import Lorentz.WarpedProduct
 import Lorentz.VacuumGeometry
 import Lorentz.Ricci
 import Lorentz.SecondFundamentalForm

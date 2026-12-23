@@ -1,0 +1,212 @@
+{
+ "target": "T-lor-warped-product",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "marks": "No label is marked and no row is proposed for a mark: confirmed. The target serves T-loc-schw-regions, T-loc-schw-exterior-optical, T-lor-warped-sphere-homotopy, T-loc-flrw-causal.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true on the 8 files and on the 5 edited copies; Probe.lean re-run, output equal to probe.log"
+ },
+ "checks": {
+  "objects": "warpedMetric: g_B(a,a') + r(b)^2 h(b,b'), symmetric, signature vector (t,0); continuous by construction. warpedTime: the field (T,0), timelike and continuous. Both are the usual ones.",
+  "regularity": "C^m of g_B, h and r gives C^m, every m including omega; locally Lipschitz likewise on C^2 manifolds, the class of the package; no index lost. One direction only, disclosed.",
+  "cones": "By hand: (a,b) future causal means g_B(a,a) + r^2 h(b,b) <= 0 and g_B(T,a) < 0; the second gives a != 0, the first g_B(a,a) <= 0. The converse is immediate. The same with < for timelike. Agrees with isFutureCausal_iff, isFutureTimelike_iff. In IsWarpedProductWith the field of N only has to project to a future vector.",
+  "curves": "<=_U and <<_U go to any open V containing the projection of U; piecewise C^n timelike curves and IsFutureDirectedCurve (Definitions 2.1, 2.2, piecewise smooth for n = infinity; lines 235-246 of InexSchwarzschild2.tex) project. Slices: the same two relations, C^1 arcs and piecewise curves; the paper's own curves were missing on slices, added in edits.",
+  "IsWarpedProductWith": "IsProductWith is the case r = 1, F Euclidean, field by field (IsProductWith.isWarpedProductWith). No merge: IsProductWith carries the global hyperbolicity results, which need the norm of F, and is used in strict files. IsProductWith.cone is one half of isFutureCausal_iff; harmless. le_map_of_cones and lt_map_of_cones contain le_map, lt_map of IsometricEmbedding and BornInfeldCausal.Conformal, which stay.",
+  "round metric": "roundMetric q v w = <d(incl) v, d(incl) w> by rfl, the induced metric; analytic; n = 0 (two points, zero form) and n = 1 instantiated.",
+  "instances of classes": "With the scope open: R x R and (R x R) x R keep the charts of the vector space, ModelProd keeps mathlib's, (R x R) x F gets the product charts. No clash with import Lorentz. Without the scope the theorems apply, but the product charts are not found. Trap, found by test: staticMetric h with F = R has not the type Metric (R x R) (R x R); now in SCOPE.",
+  "Schwarzschild": "-(1-2m/r) dt^2 + (1-2m/r)^{-1} dr^2 + r^2 gamma on {r > 0, r > 2m} x S^2, d/dt future: the paper's exterior for d = 3 (lines 643-654). For m >= 0, |dr/dt| <= 1 - 2m/r <= 1. m = 1: (0,3,q) << (1,3,q); from (0,3) to (1,5) |dr| = 2 > dt = 1, unrelated. Right.",
+  "FLRW": "(t^{2/3})^2 = t^{4/3}; distinct points of one time unrelated; 1 + |t| Lipschitz and not differentiable at 0. Right.",
+  "hypotheses": "satisfiable: the three instances have none left, the general sphere dimension included.",
+  "clashes": "Lorentz.ChartDependence.lineMetric is also -dt^2 on R, private to an example; no clash."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Projection.lean:13",
+   "what": "The docstring says that the characterisation is the step gamma_u' > 0, gamma_v' > 0 of Theorem 4.9. It is only the reduction to the plane; the signs in the Kruskal plane are not proved here.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Sphere.lean:18",
+   "what": "The paper (1800-1803) sends one point to the other by a rotation; the docstring says that the two are exchanged. The same in REPORT.json.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Examples.lean:18",
+   "what": "« Not C¹ is not proved » for a statement over every n: for n = 0 the metric is -dt² and is C¹. And the name dustTime suggests a dust solution, which t^{2/3} over a sphere is not.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Manifold.lean:17",
+   "what": "SCOPE does not say what the two atlases cost a consumer: with a vector space fibre over a vector space, warpedMetric does not have the expected type. Nor that the namespace must not be opened (names of mathlib).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Product.lean:165",
+   "what": "Curves of Definitions 2.1 and 2.2 project, but no statement says that those of a slice are those of B.",
+   "fix": "edits: isFutureDirectedCurve_slice_iff, written by the auditor"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.WarpedProduct.isFutureDirectedCurve_slice_iff"
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Manifold.lean",
+   "old": "  one instance only.\n",
+   "new": "  one instance only.\n* So `warpedMetric` and what is built on it, stated for a general `F` and applied to a vector space `F`, `B` a vector space too, carry the product charts, and are not of the type `Metric (E × E') (E × E')`\n  that Lean finds there. For such a fibre use `TimeOrientation.IsWarpedProductWith`, where `N` has any charts.\n* Open the scope only (`open scoped`), not the namespace: `contMDiff_fst`, `mfderiv_fst`, … have the names of mathlib's.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Projection.lean",
+   "old": "  particular `a ≠ 0`. This is the step `γ̇_u > 0`, `γ̇_v > 0` of Sbierski 1507.00601, proof of Theorem 4.9 (`InexSchwarzschild2.tex:797–813`), for any base.",
+   "new": "  particular `a ≠ 0`. In Sbierski 1507.00601, proof of Theorem 4.9 (`InexSchwarzschild2.tex:800`), it reduces `γ̇_u > 0`, `γ̇_v > 0` to the same signs for a future timelike vector of the\n  Kruskal plane; that plane is not here."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Sphere.lean",
+   "old": "* That two points of the sphere at distance `< η` are exchanged by a rotation that moves no point by more than `η` (Sbierski 1507.00601, `InexSchwarzschild2.tex:1801`) is not here, nor\n  is the distance of the round metric.",
+   "new": "* That of two points of the sphere at distance `< η` one is sent to the other by a rotation that moves every point by less than `η` (Sbierski 1507.00601,\n  `InexSchwarzschild2.tex:1800–1803`) is not here, nor is the distance of the round metric.\n* `n = 0` is included: the sphere is two points, and the metric is the zero form on tangent spaces `0`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Examples.lean",
+   "old": "* That the metric of `kinkScale_instance` is not C¹ is not proved.",
+   "new": "* That the metric of `kinkScale_instance` is not C¹ is not proved. For `n = 0` it is false: the fibre is two points, and the metric is `-dt²`.\n* `dustTime`: `t^{2/3}` is the scale factor of dust for flat space sections of dimension 3. Over the sphere it is an FLRW metric, and no matter model is claimed."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Product.lean",
+   "old": "`isPiecewiseTimelike_slice_iff`; `le_slice`, `lt_slice` (the relations",
+   "new": "`isPiecewiseTimelike_slice_iff`,\n  `isFutureDirectedCurve_slice_iff`; `le_slice`, `lt_slice` (the relations"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Product.lean",
+   "old": "/-- The relation `≤_V` of `B` lifts to the slice `B × {q}`,",
+   "new": "/-- **The same for the future-directed timelike curves of Sbierski's Definitions 2.1 and 2.2.** -/\ntheorem isFutureDirectedCurve_slice_iff (q : F) {m : ℕ∞ω} (hm : m ≠ 0) {I : Set ℝ} {γ : ℝ → B} :\n    (warpedTime h hr hr0 τ).IsFutureDirectedCurve m I (fun t ↦ (γ t, q)) ↔ τ.IsFutureDirectedCurve m I γ := by\n  rw [TimeOrientation.isFutureDirectedCurve_iff hm, TimeOrientation.isFutureDirectedCurve_iff hm, isPiecewiseTimelike_slice_iff q hm]\n\n/-- The relation `≤_V` of `B` lifts to the slice `B × {q}`,"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-product/REPORT.json",
+   "old": "so that the metric of kinkScale_instance is not C^1 is not proved\"",
+   "new": "so that the metric of kinkScale_instance is not C^1 is not proved (for n = 0 it is false: the fibre is two points)\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-product/REPORT.json",
+   "old": "The small rotation exchanging two points at distance < eta (:1801)",
+   "new": "The small rotation that sends one of two points at distance < eta to the other (:1800-1803)"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-product/REPORT.json",
+   "old": "    \"Lorentz.WarpedProduct.isPiecewiseTimelike_slice_iff\",\n",
+   "new": "    \"Lorentz.WarpedProduct.isPiecewiseTimelike_slice_iff\",\n    \"Lorentz.WarpedProduct.isFutureDirectedCurve_slice_iff\",\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-product/Probe.lean",
+   "old": "#print axioms WarpedProduct.le_slice_iff\n",
+   "new": "#print axioms WarpedProduct.isFutureDirectedCurve_slice_iff\n#print axioms WarpedProduct.le_slice_iff\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-product/REPORT.json",
+   "old": "on 32 declarations",
+   "new": "on 33 declarations"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-product/probe.log",
+   "old": "'Lorentz.WarpedProduct.le_slice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "new": "'Lorentz.WarpedProduct.isFutureDirectedCurve_slice_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Lorentz.WarpedProduct.le_slice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0057-warped-products.md",
+   "content": "---\nid: 0057\ntitle: \"Warped products `g_B + r² h`, the product manifold, and the round sphere\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `open scoped Lorentz.WarpedProduct` gives `ChartedSpace (E × E') (B × F)`; mathlib's instance has the model `ModelProd E E'`, and the two do not meet. Do not `open` the namespace: `contMDiff_fst`, `mfderiv_fst` are mathlib's names too. A differential with values in `E × E'` as a vector space uses `hasMFDerivAt_prodMk_space`, with values in `B × F` `hasMFDerivAt_prodMk`.\n- If `B` and `F` are both vector spaces, `warpedMetric` has the product charts, and Lean expects those of the vector space: a type mismatch. Use `TimeOrientation.IsWarpedProductWith τN τB π p r h`, where `N` has any charts; `IsProductWith.isWarpedProductWith` gives it for a Euclidean fibre.\n- `(a, b)` is future causal iff `a` is and `r² h(b, b) ≤ -g_B(a, a)`. So `≤`, `≪` and timelike curves project to `B`; a non-relation in `B` gives one in `B × F`, a relation in `B` lifts to every slice `B × {q}`.\n- To show that a map sends `≤` to `≤` no isometry is needed: `TimeOrientation.le_map_of_cones`, `lt_map_of_cones`, `IsPiecewiseTimelike.map_of_cones` ask that the differential send future vectors to future vectors.\n- Regularity of a metric on a product: by its coefficients. `formIn` in a product chart is `sumForm (g_B part) (r² • h part)` (`formIn_warpField`), and `contMDiffAt_form_iff` passes between C^m of the section and C^m of `formIn`.\n- `roundMetric V n` needs `[Fact (finrank ℝ V = n + 1)]`; for `S^{d-1}`, `V = EuclideanSpace ℝ (Fin d)`, `n = d - 1`. `n = 0` is allowed: two points, and a statement « for every `n` » must hold there.\n- Global hyperbolicity is known for a Euclidean fibre and `r = 1` only (0051).\n- Pitfalls: with `open ContDiff`, `ω` is a token and cannot name a point of the sphere. `diffAt V K f x` and `formAt` keep a `TangentSpace` out of statements where `NormedAddCommGroup` is searched. `contDiff_gram.comp` times out: use `contDiff_gram_right`.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct.lean",
+   "old": "import LorentzScaffold.WarpedProduct.Examples\n",
+   "new": "import Lorentz.WarpedProduct.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Examples.lean",
+   "old": "import LorentzScaffold.WarpedProduct.Static\n",
+   "new": "import Lorentz.WarpedProduct.Static\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Examples.lean",
+   "old": "import LorentzScaffold.WarpedProduct.Sphere\n",
+   "new": "import Lorentz.WarpedProduct.Sphere\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Metric.lean",
+   "old": "import LorentzScaffold.WarpedProduct.Manifold\n",
+   "new": "import Lorentz.WarpedProduct.Manifold\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Product.lean",
+   "old": "import LorentzScaffold.WarpedProduct.Metric\n",
+   "new": "import Lorentz.WarpedProduct.Metric\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Product.lean",
+   "old": "import LorentzScaffold.WarpedProduct.Projection\n",
+   "new": "import Lorentz.WarpedProduct.Projection\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Static.lean",
+   "old": "import LorentzScaffold.WarpedProduct.Product\n",
+   "new": "import Lorentz.WarpedProduct.Product\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Sphere.lean",
+   "old": "import LorentzScaffold.WarpedProduct.Metric\n",
+   "new": "import Lorentz.WarpedProduct.Metric\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WarpedProduct/Product.lean",
+   "old": "`LorentzScaffold.WarpedProduct.Projection` hold",
+   "new": "`Lorentz.WarpedProduct.Projection` hold"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-product/Probe.lean",
+   "old": "import LorentzScaffold.WarpedProduct\n",
+   "new": "import Lorentz.WarpedProduct\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.NoUGHDFlat\n",
+   "new": "import Lorentz.NoUGHDFlat\nimport Lorentz.WarpedProduct\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "\n\n## Conventions",
+   "new": "\n| `Lorentz.WarpedProduct`, `.*` | `g_B + r² h` on `B × F`, with the time orientation of `B`, of class C^m, locally Lipschitz or continuous when `g_B`, `h`, `r` are; its future causal and timelike vectors; `≤`, `≪` and the timelike curves project to `B`, those of a slice `B × {q}` are those of `B`; causal when `B` is; the round metric of `Sⁿ`, analytic, and its rotations; `-dt² + a(t)² h` and `-dt² + h`; instances: the Schwarzschild exterior over `S²`, FLRW metrics over `Sⁿ`; a product given by its two projections, `TimeOrientation.IsWarpedProductWith` |\n\n## Conventions"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "A product of Lorentzian manifolds is stated by its two projections (`TimeOrientation.IsProductWith`), not on `M × F`.",
+   "new": "A product with a Euclidean space is stated by its two projections (`TimeOrientation.IsProductWith`), not on `M × F`.\n\nA warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives the product the charts of\n`E × E'`. Its causal facts are proved for `TimeOrientation.IsWarpedProductWith`, by the two projections; `IsProductWith` is its case `r = 1`, `F` Euclidean, and has the results on global\nhyperbolicity. For two vector spaces the product charts are not those of `E × E'` by definition: use the projections there."
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0051-products-with-a-euclidean-space.md",
+   "old": "use `euclProdTime_facts`.\n",
+   "new": "use `euclProdTime_facts`. For a fibre that is a manifold, or a warping function, see 0057.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0056](entries/0056-vacuum-metrics-in-normal-coordinates.md) | pattern | Vacuum metrics in normal coordinates: the reduced system and uniqueness |\n",
+   "new": "| [0056](entries/0056-vacuum-metrics-in-normal-coordinates.md) | pattern | Vacuum metrics in normal coordinates: the reduced system and uniqueness |\n| [0057](entries/0057-warped-products.md) | pattern | Warped products `g_B + r² h`, the product manifold, and the round sphere |\n"
+  }
+ ],
+ "notes": [
+  "Apply edits, then new_files, then graduation, in order; each old occurs once in the text at that point. Paths are those before the move; the files then move from scaffold/LorentzScaffold/ to Lorentz/.",
+  "graduation is written against the working tree in which 0056 and Lorentz.VacuumReduced are already present (README, Lorentz.lean, DESIGN.md, kb/INDEX.md uncommitted at the time).",
+  "No binder or curation edit: the binder of sbierski-schwarzschild names the target only in a comment and states nothing that changes; the rows wait for T-loc-schw-regions.",
+  "A theorem was added, so Product.lean has to be rebuilt before Probe.lean is run again."
+ ]
+}
