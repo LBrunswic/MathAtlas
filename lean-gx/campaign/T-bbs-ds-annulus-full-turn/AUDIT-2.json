@@ -1,0 +1,117 @@
+{
+ "target": "T-bbs-ds-annulus-full-turn",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "further_round_needed": false,
+ "sha256": {
+  "HSAnnulusFullTurn.lean": "9c8d477070945c5fcf3094ac576bbf3d2b383ccb82c4146cf5a24f982f2d6a24"
+ },
+ "labels": [
+  {
+   "label": "bbsprop:hyphyp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, rightly. The Lean file and REPORT.json need no change; both minor findings are in the integration."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true, exit 0 and no output, on the file and on its copy renamed GX; #print axioms on every theorem, def and structure: propext, Classical.choice, Quot.sound. No lake build."
+ },
+ "checks": {
+  "1_lean": "not_circleOfDegreeZero_of_sing: M Hausdorff, Z ≃ₜ Circle, Z ∩ 𝒮 ≠ ∅; no hypothesis on the surface is needed, A.sing being closed for every SingularHSStructure. Z ∖ 𝒮 would be compact, so open and closed in the connected Z. The docstring says this. The changed sentences are true.",
+  "2_report": "True. The declarations it names exist; lake_build says which version was built.",
+  "3_curation": "Both rows read as a whole in the dry run. Row bbsprop:hyphyp: the notes follow each other without contradiction, but decls has a refuting name (first finding). Row bbsprop:hypdegree0: right, no signal in restate.py.",
+  "3_restate": "signals() on the dry-run row bbsprop:hyphyp: strong, « refuting declaration », because of not_degreeZero_of_adjacent; the row has no entry in restatements.toml, so the gate would fail. Without that name: weak, as today. The note may keep the name: only decls is read by NEG_PART.",
+  "3_other": "PhotonCircles.lean SCOPE (b) reads right in place. kb 1092–1094 and their INDEX lines are right, with one « Found by » each. GX.lean: the import comes after HSRegionShapes. Every Lean name cited in the rows, the kb entries and the roadmap blocks was elaborated against the renamed module.",
+  "3_roadmap": "T-bbs-ds-annulus-full-turn: right. T-bbs-hypdegree0: the conclusion was well defined but the hypotheses joining Z to H, and which of the two conditions of the title goes with which conclusion, were not written (second finding)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json master_text.2_row_hyphyp.decls_add; dry16 curation.toml, row bbsprop:hyphyp",
+   "what": "not_degreeZero_of_adjacent begins with not_, so tools/restate.py counts the row as refuted and demands an entry in restatements.toml. It refutes nothing.",
+   "fix": "master_text.2_row_hyphyp.decls_add of this file: three names, without it."
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json master_text.6_roadmap[1]; dry16 roadmap.toml, evidence of T-bbs-hypdegree0",
+   "what": "Not yet a complete statement: Z ⊆ closure H is missing, the cone-angle hypothesis is only in the title, and « weaker form » does not say under which hypothesis (H̄ or H not a disc).",
+   "fix": "master_text.6_roadmap[1] of this file, same old text. On a tree where the round 1 text is already applied, use dry_run_fix."
+  }
+ ],
+ "dry_run_fix": {
+  "file": "roadmap/roadmap.toml",
+  "old": "Conclusion to state, for a circle Z of photons without singular point: GX.AnnulusFullTurn.CircleOfDegreeZero A Z (weaker form, enough for bbsprop:hyphyp when closure T has no singular point, by not_degreeZero_of_adjacent); for the printed form, moreover, that a lifted holonomy of Z is hyperbolic (GX.GTilde.IsHyperbolic). Do not state it so for a circle through a light-like singularity: the predicate is then false (not_circleOfDegreeZero_of_sing), for instance on the completed double S̄₂, where H̄ is not a disc. The paper allows such circles (l.1896, l.1943); for them the structure from the hyperbolic side (l.1898–1905) has to be defined first, as a second step.\"",
+  "new": "Statement to size, first step: A a compact singular HS-surface, H ∈ A.hypRegions b, every singular point of H of cone angle less than 2π, Z a component of A.photonPart homeomorphic to the circle, without singular point, Z ⊆ closure H. (i) If H̄ (GX.HyphypNonPositive.hypCompletion A H) is not homeomorphic to the plane, GX.AnnulusFullTurn.CircleOfDegreeZero A Z, and every lifted holonomy of Z is hyperbolic (GX.GTilde.IsHyperbolic): the printed conclusion, for such Z. (ii) If H is not homeomorphic to the plane, CircleOfDegreeZero A Z. « Of degree 0 » in (i) is enough for bbsprop:hyphyp when closure T has no singular point, by not_degreeZero_of_adjacent; the bound on the cone angles is then a hypothesis there too, part of positivity in both conventions. Second step, circles through a light-like singularity, which the paper allows (l.1896, l.1943): CircleOfDegreeZero is false for them (not_circleOfDegreeZero_of_sing), for instance on the completed double S̄₂, where H̄ is not a disc, so the structure from the hyperbolic side (l.1898–1905) has to be defined first.\""
+ },
+ "master_text_note": "Complete, same keys as in AUDIT-1.json and replacing it: only 2_row_hyphyp.decls_add and 6_roadmap[1].new differ. integ16.py reads AUDIT-1 by default (MT(t, n=1)); call MT('T-bbs-ds-annulus-full-turn', 2) in turn, k_turn and road.",
+ "master_text": {
+  "1_note_hyphyp": "T-bbs-ds-annulus-full-turn (2026-12-23), partial, the de Sitter half for a region without singular point in its closure: on a compact singular HS-surface, let T be a de Sitter region that contains no closed causal curve and whose closure contains no singular point, and Z a component of the photons in the frontier of T that is a circle. Then every developing map of the ℝP¹-structure that the HS-charts give on Z (the hub's reading of the structure from the hyperbolic side, l.1903–1905), lifted to the universal covers, is onto, so Z is not of degree 0 (full_turn, not_degreeZero_of_adjacent). The proof uses neither the regularization (l.2074–2096), nor the quotient W/⟨γ₀⟩ (l.2110–2116), nor the first return map (l.2136–2146), and no positivity. The hypothesis on closed causal curves is used: it fails on the regular HS-torus, where the conclusion fails (no_ccc_needed_torus). Both alternatives of the proposition put a singular point in the closure of T, so for such T the proposition says that H̄ is a disc; that would follow from bbsprop:hypdegree0, in the weaker form « if H̄ is not a disc, C is of degree 0 » and for circles without singular point, which is not proved in Lean. Regions with a singular point in their closure are not treated (GX/BBS/HSAnnulusFullTurn.lean).",
+  "2_row_hyphyp": {
+   "blocked_on": {
+    "old": "the past circle is not of degree 0 when the closure of T has no singular point (T-bbs-ds-annulus-full-turn, planned); no target yet when it has some (the regularizations of l.2074–2094 are not in Lean).",
+    "new": "that C is not of degree 0 is proved when the closure of T has no singular point (GX/BBS/HSAnnulusFullTurn.lean), with no target yet when it has some (the regularizations of l.2074–2096 are not in Lean)."
+   },
+   "extra_lean_files_add": [
+    "GX/BBS/HSAnnulusFullTurn.lean"
+   ],
+   "decls_add": [
+    "GX.AnnulusFullTurn.full_turn",
+    "GX.AnnulusFullTurn.leaf_turn",
+    "GX.AnnulusFullTurn.no_ccc_needed_torus"
+   ],
+   "lean_proved_override": "unchanged (partial)",
+   "paper_findings": "none to add"
+  },
+  "3_row_hypdegree0": {
+   "blocked_on": {
+    "old": "for a circle of photons without singular point, the ℝP¹-structure from the HS-charts (GX/BBS/PhotonCircles.lean)",
+    "new": "for a circle of photons without singular point, the ℝP¹-structure from the HS-charts (GX/BBS/PhotonCircles.lean) and « of degree 0 » for it (GX.AnnulusFullTurn.CircleOfDegreeZero, GX/BBS/HSAnnulusFullTurn.lean). For a circle with light-like singularities, which the proposition allows, the structure from the hyperbolic side is not defined in Lean"
+   },
+   "notes": "nothing to add",
+   "decls": "nothing to add"
+  },
+  "4_kb": [
+   {
+    "title": "« Of degree 0 » for a circle of photons is AnnulusFullTurn.CircleOfDegreeZero, for circles without singular point only",
+    "body": "IsDegreeZero L: a lifted holonomy of the ℝP¹-circle L has a fixed point; isDegreeZero_iff (h : IsDevPair E D) : IsDegreeZero L ↔ ¬ Surjective D, for any developing pair, no orientation. Elliptic circles and trivial holonomy in PSL(2,ℝ) are not of degree 0. For a component Z of the photons of a singular HS-surface use CircleOfDegreeZero A Z and circleOfDegreeZero_iff. It asks that Z ∖ 𝒮 be a circle, so it is false when Z passes through a singular point (not_circleOfDegreeZero_of_sing): do not state bbsprop:hypdegree0 with it without Z ∩ A.sing = ∅."
+   },
+   {
+    "title": "A developing pair of a circle of photons of a singular HS-surface is checked chart by chart: AnnulusFullTurn.isDev_iff",
+    "body": "isPhotonCircle: a component of the photons, homeomorphic to Circle and without singular point, is a GX.IsPhotonCircle of Σ ∖ 𝒮 (regSet A Z). isDev_iff then turns IsDev A Z E D into: E a periodic covering, D continuous, and in every e ∈ A.atlas, near every a, e (E a') = G • rp1ToBd b (proj (D a')) for some G in SO₀(1,2). On the regular HS-torus TorusAdjacent.chart_reading gives G. If closure T has no singular point, the component of the photons through a point of closure T stays in closure T (component_subset_closure), with no hypothesis on the degrees elsewhere in Σ."
+   },
+   {
+    "title": "To develop along a leaf without a universal cover of T: one group element at each point, locally constant (AnnulusFullTurn.Reads)",
+    "body": "Reads A T E D η e p a G: for q ∈ T near p whose future η-half-leaf ends at E a', a' near a, G sends D a' to the end of the η-leaf of e q in dS². Existence (exists_reads) by transport along the leaf from the photon; uniqueness (Fibred.reads_unique) from the fibration of T by the ends. So « the same G serves both foliations » is a locally constant property along the leaf, true near the photon: Fibred.exists_readsBoth. For the past circle apply it to the antipodal structure (signed A b)."
+   }
+  ],
+  "5_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/PhotonCircles.lean",
+    "where": "SCOPE (b)",
+    "old": "of `𝒫` homeomorphic to the circle, since `𝒫` is locally a circle by the charts built here; that\n  equivalence is not formalized.",
+    "new": "of `𝒫` homeomorphic to the circle, since `𝒫` is locally a circle by the charts built here. One\n  direction is `GX.AnnulusFullTurn.isPhotonCircle`: a component of the photons of a singular HS-surface,\n  homeomorphic to the circle and without singular point, is a circle of photons of `Σ ∖ 𝒮`. The converse is\n  not formalized."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "where": "T-bbs-ds-annulus-full-turn, evidence",
+    "old": "The structure on Z has to be set up (none in the library; RP1Circles.lean has the circles). With T-bbs-hypdegree0 it gives bbsprop:hyphyp for such T.\"",
+    "new": "The structure on Z is that of GX/BBS/PhotonCircles.lean (IsPhotonCircle.rp1ChartedSpace), used on Σ ∖ 𝒮. With T-bbs-hypdegree0 it gives bbsprop:hyphyp for such T. Result (2026-12-23; GX/BBS/HSAnnulusFullTurn.lean): proved for both signs, Z ≃ₜ Circle being a hypothesis (full_turn, leaf_turn); in the form of the proposition, not_degreeZero_of_adjacent; on the regular HS-torus every other hypothesis holds and the conclusion fails (no_ccc_needed_torus). Both alternatives of bbsprop:hyphyp put a singular point in closure T, so for such T the proposition says that H̄ is a disc.\""
+   },
+   {
+    "where": "T-bbs-hypdegree0, evidence",
+    "old": "The word « degree 0 » is needed on a circle of photons from the hyperbolic side (l.1903–1905).\"",
+    "new": "Statement to size, first step: A a compact singular HS-surface, H ∈ A.hypRegions b, every singular point of H of cone angle less than 2π, Z a component of A.photonPart homeomorphic to the circle, without singular point, Z ⊆ closure H. (i) If H̄ (GX.HyphypNonPositive.hypCompletion A H) is not homeomorphic to the plane, GX.AnnulusFullTurn.CircleOfDegreeZero A Z, and every lifted holonomy of Z is hyperbolic (GX.GTilde.IsHyperbolic): the printed conclusion, for such Z. (ii) If H is not homeomorphic to the plane, CircleOfDegreeZero A Z. « Of degree 0 » in (i) is enough for bbsprop:hyphyp when closure T has no singular point, by not_degreeZero_of_adjacent; the bound on the cone angles is then a hypothesis there too, part of positivity in both conventions. Second step, circles through a light-like singularity, which the paper allows (l.1896, l.1943): CircleOfDegreeZero is false for them (not_circleOfDegreeZero_of_sing), for instance on the completed double S̄₂, where H̄ is not a disc, so the structure from the hyperbolic side (l.1898–1905) has to be defined first.\""
+   },
+   {
+    "where": "T-bbs-hypdegree0, depends",
+    "old": "depends = [\"T-bbs-photon-sides\"]\nevidence = \"Added 2026-12-23 (planner, fifty-seventh BBS plan; papers/bbs/NOTES-3+1.md N64 § 4) [r]. The one part of (I2)",
+    "new": "depends = [\"T-bbs-photon-sides\", \"T-bbs-ds-annulus-full-turn\"]\nevidence = \"Added 2026-12-23 (planner, fifty-seventh BBS plan; papers/bbs/NOTES-3+1.md N64 § 4) [r]. The one part of (I2)"
+   }
+  ]
+ }
+}

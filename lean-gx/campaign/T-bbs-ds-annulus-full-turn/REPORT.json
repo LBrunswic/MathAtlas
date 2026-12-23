@@ -1,0 +1,158 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ds-annulus-full-turn",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSAnnulusFullTurn.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": "9c8d477070945c5fcf3094ac576bbf3d2b383ccb82c4146cf5a24f982f2d6a24",
+ "axioms": "propext, Classical.choice, Quot.sound at most, checked with #print axioms on every theorem, def and structure of the file",
+ "checks": {
+  "typecheck": "taskset -c 0-11 lake env lean -DwarningAsError=true, from lean-gx: exit 0, no output",
+  "renamed_copy": "GXScaffold replaced by GX and the bare GX dropped from the `open` line: exit 0, no output",
+  "lake_build": "lake build GXScaffold.BBS.HSAnnulusFullTurn completed (8977 jobs, only this module built) on the version before audit round 1, sha256 a973091f…; not rerun after the edits, as instructed"
+ },
+ "labels": [
+  {
+   "label": "bbsprop:hyphyp",
+   "tex_lines": [
+    2056,
+    2148
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GXScaffold.AnnulusFullTurn.full_turn",
+    "GXScaffold.AnnulusFullTurn.leaf_turn",
+    "GXScaffold.AnnulusFullTurn.not_degreeZero_of_adjacent",
+    "GXScaffold.AnnulusFullTurn.holonomy_of_circle",
+    "GXScaffold.AnnulusFullTurn.CircleOfDegreeZero",
+    "GXScaffold.AnnulusFullTurn.IsDegreeZero",
+    "GXScaffold.AnnulusFullTurn.IsDev",
+    "GXScaffold.AnnulusFullTurn.no_ccc_needed_torus",
+    "GXScaffold.AnnulusFullTurn.not_circleOfDegreeZero_of_sing"
+   ],
+   "hypotheses": [
+    {
+     "paper": "closed causal HS-surface (l.1862, l.2058)",
+     "here": "weakened",
+     "note": "compact singular HS-surface; no closed causal curve contained in T only; no hypothesis on the degrees of the singular points of Σ, also those of degree >= 4 elsewhere"
+    },
+    {
+     "paper": "connected, positive",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "(none)",
+     "here": "added",
+     "note": "closure T has no singular point: the case treated by this target (in the roadmap's title)"
+    },
+    {
+     "paper": "H̄ not homeomorphic to the disk",
+     "here": "not used",
+     "note": "the theorem is the de Sitter half: it says that Z is not of degree 0; bbsprop:hypdegree0 would say that it is"
+    },
+    {
+     "paper": "C a circle of photons",
+     "here": "carried",
+     "note": "Z is the component of the photons through one regular photon of frontier T, and Z homeomorphic to Circle is a hypothesis. That a component is a circle follows from the cited input CompactOneManifoldInput (DEC-295), not used here"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "scope_items": [
+  {
+   "title": "D is onto",
+   "status": "proved, for every periodic covering E : ℝ → Z and every continuous lift D of a developing map along E, no orientation asked; such a pair exists",
+   "decl": "GXScaffold.AnnulusFullTurn.full_turn"
+  },
+  {
+   "title": "(the charts of A along Z)",
+   "status": "proved in both directions: developing pairs are exactly the pairs read in the charts of A by elements of SO₀(1,2)",
+   "decl": "GXScaffold.AnnulusFullTurn.isDev_iff"
+  },
+  {
+   "title": "So Z is not of degree 0",
+   "status": "proved, with the hub's lifted holonomy",
+   "decl": "GXScaffold.AnnulusFullTurn.full_turn, GXScaffold.AnnulusFullTurn.isDegreeZero_iff, GXScaffold.AnnulusFullTurn.holonomy_of_circle",
+   "note": "The hub had no predicate « ℝP¹-circle of degree 0 », only the decomposition f = δᵏ g of the lifted holonomy (l.739–740). IsDegreeZero: a lifted holonomy has a fixed point, i.e. k = 0 (isDegreeZero_iff_factor). isDegreeZero_iff: equivalent to « D not onto », for any developing pair. exists_Ioo_of_fixed: then f is parabolic or hyperbolic and the developed image is ]x₀, x₁[ between two fixed points (l.705–710)."
+  },
+  {
+   "title": "The same for the future circle",
+   "status": "proved, one statement with the sign b",
+   "decl": "GXScaffold.AnnulusFullTurn.full_turn"
+  },
+  {
+   "title": "evidence: D(b) runs over a full turn, from D(a) to D(a) ± 1",
+   "status": "proved, with the sign",
+   "decl": "GXScaffold.AnnulusFullTurn.leaf_turn"
+  },
+  {
+   "title": "instance HS²",
+   "status": "proved, both circles",
+   "decl": "GXScaffold.AnnulusFullTurn.instance_hs2"
+  },
+  {
+   "title": "(more than asked) instance with singular points in Σ",
+   "status": "proved: suspension of an elliptic circle of any cone angle θ > 0, every de Sitter region, both signs; Z is proved to be a circle",
+   "decl": "GXScaffold.AnnulusFullTurn.instance_elliptic"
+  },
+  {
+   "title": "the region D_I of the regular HS-torus, where D is not onto and closed causal curves exist",
+   "status": "proved for every ζ > 0 and both signs: all the other hypotheses hold, no developing pair is onto, one has its values in ]−1/4, 1/4[, Z is of degree 0",
+   "decl": "GXScaffold.AnnulusFullTurn.no_ccc_needed_torus"
+  }
+ ],
+ "for_T-bbs-hypdegree0": "For a circle Z without singular point, state its conclusion as CircleOfDegreeZero A Z (hyperbolic of degree 0 implies it). For a circle through a light-like singularity this predicate is false by definition (not_circleOfDegreeZero_of_sing): the structure from the hyperbolic side has then to be defined first. With not_degreeZero_of_adjacent (hypotheses: Σ compact, T ∈ dsRegions, closure T without singular point, no closed causal curve in T, IsAdjacentAlong A T H Z) the contradiction is immediate. The structure is the one of the charts of A at the points of Z, which is the hub's reading of the structure from the hyperbolic side.",
+ "extra_decls": [
+  "GXScaffold.AnnulusFullTurn.IsDevPair.exists_eq",
+  "GXScaffold.AnnulusFullTurn.IsDevPair.surjective_iff",
+  "GXScaffold.AnnulusFullTurn.isPhotonCircle",
+  "GXScaffold.AnnulusFullTurn.fibred",
+  "GXScaffold.AnnulusFullTurn.component_subset_closure",
+  "GXScaffold.AnnulusFullTurn.component_subset_regPiece",
+  "GXScaffold.AnnulusFullTurn.chart_core",
+  "GXScaffold.AnnulusFullTurn.strictMono_of_right",
+  "GXScaffold.AnnulusFullTurn.isCircle_component",
+  "GXScaffold.AnnulusFullTurn.isCircle_range",
+  "GXScaffold.AnnulusFullTurn.not_circleOfDegreeZero_of_sing"
+ ],
+ "kb_proposals": [
+  {
+   "title": "« Of degree 0 » for a circle of photons is AnnulusFullTurn.CircleOfDegreeZero, for circles without singular point only",
+   "body": "IsDegreeZero L: a lifted holonomy of the ℝP¹-circle L has a fixed point; isDegreeZero_iff (h : IsDevPair E D) : IsDegreeZero L ↔ ¬ Surjective D, for any developing pair, no orientation. Elliptic circles and trivial holonomy in PSL(2,ℝ) are not of degree 0. For a component Z of the photons of a singular HS-surface use CircleOfDegreeZero A Z and circleOfDegreeZero_iff. It asks that Z ∖ 𝒮 be a circle, so it is false when Z passes through a singular point (not_circleOfDegreeZero_of_sing): do not state bbsprop:hypdegree0 with it without Z ∩ A.sing = ∅."
+  },
+  {
+   "title": "A developing pair of a circle of photons of a singular HS-surface is checked chart by chart: AnnulusFullTurn.isDev_iff",
+   "body": "isPhotonCircle: a component of the photons, homeomorphic to Circle and without singular point, is a GX.IsPhotonCircle of Σ ∖ 𝒮 (regSet A Z). isDev_iff then turns IsDev A Z E D into: E a periodic covering, D continuous, and in every e ∈ A.atlas, near every a, e (E a') = G • rp1ToBd b (proj (D a')) for some G in SO₀(1,2). On the regular HS-torus TorusAdjacent.chart_reading gives G. If closure T has no singular point, the component of the photons through a point of closure T stays in closure T (component_subset_closure), with no hypothesis on the degrees elsewhere in Σ."
+  },
+  {
+   "title": "To develop along a leaf without a universal cover of T: one group element at each point, locally constant (AnnulusFullTurn.Reads)",
+   "body": "Reads A T E D η e p a G: for q ∈ T near p whose future η-half-leaf ends at E a', a' near a, G sends D a' to the end of the η-leaf of e q in dS². Existence (exists_reads) by transport along the leaf from the photon; uniqueness (Fibred.reads_unique) from the fibration of T by the ends. So « the same G serves both foliations » is a locally constant property along the leaf, true near the photon: Fibred.exists_readsBoth. For the past circle apply it to the antipodal structure (signed A b)."
+  },
+  {
+   "title": "A region with regular closure needs no hypothesis on the degrees elsewhere in Σ",
+   "body": "PhotonSides.photon_sides and sides_of_isPreconnected ask the degree at the points of Z only. component_subset_closure: the component of the photons through a point of closure T stays in closure T when closure T has no singular point, so it has none. RegionAnnulus.regionOver_of_adjacent asks the degrees of all the photons of Σ."
+  }
+ ],
+ "strict_docstrings_out_of_date": [
+  {
+   "file": "GX/BBS/PhotonCircles.lean",
+   "where": "SCOPE (b)",
+   "old": "of `𝒫` homeomorphic to the circle, since `𝒫` is locally a circle by the charts built here; that\n  equivalence is not formalized.",
+   "new": "of `𝒫` homeomorphic to the circle, since `𝒫` is locally a circle by the charts built here. One\n  direction is `GX.AnnulusFullTurn.isPhotonCircle`: a component of the photons of a singular HS-surface,\n  homeomorphic to the circle and without singular point, is a circle of photons of `Σ ∖ 𝒮`. The converse is\n  not formalized."
+  }
+ ],
+ "notes": [
+  "The evidence's « the structure on Z has to be set up (none in the library) » is out of date: PhotonCircles has it; what was missing was its use on the regular part of a SingularHSStructure (isPhotonCircle, isDev_iff).",
+  "Not proved: the structure from the de Sitter side as a second structure and its equality with the first (l.1907–1923); the universal cover of T and its developing map (l.2107); that a component of the photons is a circle without hypothesis; regions with a singular point in their closure.",
+  "OQ-179, OQ-176 and the sign of l.2168–2169 are not touched: positivity is not used.",
+  "int_eq_zero_of_abs, acot and strictMono_of_right are small general lemmas in the namespace AnnulusFullTurn. A strict declaration instance_hs2 also exists in GX.RegionAnnulus, which is opened in the file; the renamed copy compiles.",
+  "Audit round 1 (AUDIT-1.json): its seven file_edits and its report edit are applied; kb_proposals are the audit's texts, plus the one on the degrees. CircleOfDegreeZero is for circles without singular point only (not_circleOfDegreeZero_of_sing)."
+ ]
+}

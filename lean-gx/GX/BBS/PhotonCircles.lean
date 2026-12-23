@@ -100,8 +100,10 @@ below, **none marked** (the master records research results). 0 `sorry`.
   identification of `∂ℍ²₊` with `ℝP¹` is not proved.
 * **(b) Circle of photons.** The reading is `GX.IsPhotonCircle`: a set of photons, open in the set
   `𝒫` of photons, homeomorphic to the circle. For a Hausdorff `M` this is a connected component
-  of `𝒫` homeomorphic to the circle, since `𝒫` is locally a circle by the charts built here; that
-  equivalence is not formalized. *Regular* (no light-like singularity on `C`) is read by taking
+  of `𝒫` homeomorphic to the circle, since `𝒫` is locally a circle by the charts built here. One
+  direction is `GX.AnnulusFullTurn.isPhotonCircle`: a component of the photons of a singular HS-surface,
+  homeomorphic to the circle and without singular point, is a circle of photons of `Σ ∖ 𝒮`. The converse is
+  not formalized. *Regular* (no light-like singularity on `C`) is read by taking
   `M` non-singular. For a singular HS-surface `Σ`, take `M = Reg Σ`, which contains `C`.
 * **(c) The hyperbolic side.** BBS obtain the structure from `C` as the conformal boundary of
   `A_H` (l.1898–1905). Here it comes from the charts (the planner's scope (2)). Near a photon a

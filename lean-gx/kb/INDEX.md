@@ -1094,3 +1094,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1089](entries/1089-no-de-sitter-region-lies-between-two-iso.md) | pattern | No de Sitter region lies between two isolated ends: RegionShapes.exists_regionOver gives the component of photons |
 | [1090](entries/1090-continue-a-function-that-is-locally-b-v.md) | pattern | Continue a function that is locally B(σ̂, v) along the leaves: RegionShapes.exists_gauge, with uniqueness gauge_congr |
 | [1091](entries/1091-around-an-apex-of-degree-0-a-local-gauge.md) | pattern | Around an apex of degree 0 a local gauge has one vector, a multiple of p: RegionShapes.not_down_near |
+| [1092](entries/1092-of-degree-0-for-a-circle-of-photons-is-a.md) | pattern | « Of degree 0 » for a circle of photons is AnnulusFullTurn.CircleOfDegreeZero, for circles without singular point only |
+| [1093](entries/1093-a-developing-pair-of-a-circle-of-photons.md) | pattern | A developing pair of a circle of photons of a singular HS-surface is checked chart by chart: AnnulusFullTurn.isDev_iff |
+| [1094](entries/1094-to-develop-along-a-leaf-without-a-univer.md) | pattern | To develop along a leaf without a universal cover of T: one group element at each point, locally constant (AnnulusFullTurn.Reads) |
