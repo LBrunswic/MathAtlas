@@ -1,0 +1,84 @@
+{
+  "target": "T-bbs-leaf-sink-btz",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbscor:Lclosed",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Partial and unmarked, as dispatched. (a) sink_btzFuture and sink_btzPast are part (1) of the block term by term; the hypotheses are T2Space M, A.IsApexLink x C, C.HasType .btzFuture (.btzPast), ε ^ 2 = 1, and nothing else. The direction is right: .btzFuture is I = i⁻(ℓ(p)) (LinkType, PairType; TeX l.875-876), the regular points near x are in the past of p, and the future half-leaves end at x. (b) futureEnd_of_sink, notMem_closure_past_of_sink and their duals take the conclusion of (1) written out; x ∉ A.regDeSitter is derived, with V = A.regDeSitter and q = x. Compiled in scratch: the current first conjunct of LeafSinkExtreme.futureSink / pastSink feeds them unchanged; the current LeafSinkLight.future_sink has one more conjunct (z = x ∨ z ∈ A.regPiece .bdPlus) inside the existential, so it needs a one-line projection. (c) (3) gives: a limit set that contains a BTZ-like point is that point, with the sign of l.2048-2049. It does not give that a non-empty limit set contains a BTZ-like point. (d) No strict duplicate of IsLeafRay: IsRay asks for the affine parameter; exists_leafRay is a theorem, not a predicate. (e) The instances state every hypothesis of (1)-(3) and a regular p with FutureEnd (PastEnd) at x, at both singular points, for ε = 1 and ε = -1 and every Δ, with Nonempty C.DevData."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0 on the file, and on a copy renamed GXScaffold → GX with `open GX` dropped. #print axioms on all 36 declarations of the copy: propext, Classical.choice, Quot.sound."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafSink.lean:66-69",
+      "what": "SCOPE (a) says « Nothing here says that a half-leaf accumulates at a BTZ-like point ». False: exists_futureEnd_btzFuture and exists_pastEnd_btzPast say it of every BTZ-like point, and futureEnd_near_btzFuture of the half-leaf of every regular de Sitter point near x. What is not said is that a given half-leaf does. The light-like points of the circles of photons are at l.2051, not l.2052.",
+      "fix": "old: « * **(a) Not the corollary.** Nothing here says that a half-leaf accumulates at a BTZ-like point or at a\n  photon: the hypothesis of (3) is that `x` is in its closure. The light-like points and the extreme\n  BTZ-like points (l.2052), and the space-like points of degree `2`, through which the paper continues\n  the leaves (l.2027–2028) while `A.IsoFutLeafRel` stops, are not treated. »  new: « * **(a) Not the corollary.** The hypothesis of (3) is that `x` is in the closure of the half-leaf. Some\n  half-leaf accumulates at every BTZ-like point (`exists_futureEnd_btzFuture`, `exists_pastEnd_btzPast`),\n  but it is not proved that a half-leaf with a non-empty limit set accumulates at a BTZ-like point, nor\n  that one with an empty limit set accumulates at a photon. The light-like points and the extreme\n  BTZ-like points (l.2051–2052), and the space-like points of degree `2`, through which the paper\n  continues the leaves (l.2027–2028) while `A.IsoFutLeafRel` stops, are not treated. »"
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafSink.lean:347-349",
+      "what": "The docstring of IsLeafRay does not name the strict GX.LeafEndsRegular.IsRay, the closest notion, nor say how it differs. The parallel files define two more such rays (LeafSinkExtreme.LeafRay, LeafSinkLight.ReadsLeaf), each with its own lemma that a convergent ray is the half-leaf; to be compared by the master before the three files are graduated.",
+      "fix": "old: « (`κ = 1`) order. No condition on the parameter. -/ »  new: « (`κ = 1`) order. No condition on the parameter, where `GX.LeafEndsRegular.IsRay` asks for the affine\nparameter of `isoCurve`. -/ »"
+    },
+    {
+      "severity": "minor",
+      "where": "master's note for bbscor:Lclosed, papers/bbs/certificate/curation.toml (proposed text)",
+      "what": "« It is not said that a half-leaf accumulates at every BTZ-like point » is false: exists_futureEnd_btzFuture and exists_pastEnd_btzPast prove exactly that. « This is the first alternative of l.2048–2049 » claims too much: that a non-empty limit set contains a BTZ-like point is not proved. « singular HS-surface » is more than the Lean assumes: any singular HS-structure on a Hausdorff space.",
+      "fix": "master_text.curation_note"
+    }
+  ],
+  "scope": "git status in lean-gx shows, for this target, only scaffold/GXScaffold/BBS/HSLeafSink.lean and campaign/T-bbs-leaf-sink-btz/. The files of the two sister targets and those of lean-causal and lean-lorentz are attributed to other work, as the dispatch says.",
+  "master_text": {
+    "curation_note": "T-bbs-leaf-sink-btz (2026-12-23), partial: for a singular HS-structure on a Hausdorff space, at a point x whose link is of type future BTZ-like, and for either isotropic foliation, the future half-leaf of every regular de Sitter point near x converges to x (futureEnd_near_btzFuture); every future half-leaf of the regular de Sitter part that has x in its closure converges to x and has no other limit point (futureEnd_of_mem_closure_btzFuture, limitSet_eq_btzFuture); no past half-leaf has x in its closure (notMem_closure_past_btzFuture). The same holds with past and future exchanged at a past BTZ-like point. So a limit set that contains a BTZ-like point is that point, with the sign of l.2048–2049. That a non-empty limit set contains a BTZ-like point, which the first alternative also asserts, is not proved. Every BTZ-like point is the end of some half-leaf (exists_futureEnd_btzFuture, exists_pastEnd_btzPast); which half-leaves end at one is not determined. The proof separates a local property at x from the general argument that deduces the end of the half-leaf from it (futureEnd_of_sink) (GX/BBS/HSLeafSink.lean).",
+    "decls_to_add": [
+      "GX.LeafSink.futureEnd_near_btzFuture",
+      "GX.LeafSink.pastEnd_near_btzPast",
+      "GX.LeafSink.futureEnd_of_mem_closure_btzFuture",
+      "GX.LeafSink.notMem_closure_past_btzFuture",
+      "GX.LeafSink.pastEnd_of_mem_closure_btzPast",
+      "GX.LeafSink.notMem_closure_future_btzPast",
+      "GX.LeafSink.limitSet_eq_btzFuture",
+      "GX.LeafSink.limitSet_eq_btzPast"
+    ],
+    "extra_lean_files_to_add": [
+      "GX/BBS/HSLeafSink.lean"
+    ],
+    "blocked_on_edit": {
+      "old": "the BTZ-like and extreme BTZ-like points",
+      "new": "the extreme BTZ-like points",
+      "note": "This target removes only « the BTZ-like and ». The final « No target yet » is out of date for reasons outside this target: T-bbs-leaf-ends-no-tachyon and T-bbs-leaf-ends-general are on the roadmap."
+    },
+    "kb_entries": [
+      {
+        "title": "The end of a half-leaf that accumulates at x: prove the sink property at x, then LeafSink.futureEnd_of_sink",
+        "body": "Found by T-bbs-leaf-sink-btz. To show that a future half-leaf with x in its closure converges to x, and that no past half-leaf has x in its closure, prove only the local property: for every V ∈ 𝓝 x, ∀ᶠ q in 𝓝 x, q ∈ A.regDeSitter → ∃ z ∈ V, z ∉ A.regDeSitter ∧ FutureEnd A ε q z ∧ {w | A.IsoFutLeafRel ε q w} ⊆ V. Then apply GX.LeafSink.futureEnd_of_sink and notMem_closure_past_of_sink (for the past: pastEnd_of_sink, notMem_closure_future_of_sink). The end z may differ from x, x ∉ A.regDeSitter follows from the property, and neither compactness nor causality is used. The step from q back to p is GX.LeafSink.futureEnd_of_rel: if p →⁺ q and the future half-leaf of q converges to z ∉ A.regDeSitter, so does that of p (T2Space)."
+      },
+      {
+        "title": "A leaf ray with an arbitrary parameter is the half-leaf of its origin: LeafSink.IsLeafRay.futureEnd",
+        "body": "Found by T-bbs-leaf-sink-btz. GX.LeafEndsRegular.IsRay asks for the affine parameter of isoCurve; the spiral at a BTZ-like point, parametrised through spiralParam, does not have it. GX.LeafSink.IsLeafRay asks only that c is continuous and injective on [0, ∞[ and that near each s one chart reads it on one leaf, in the order DSLe. If such a future ray (κ = −1) converges outside A.regDeSitter, it is the whole future half-leaf of c 0 (IsLeafRay.futureEnd, T2Space). For a past ray (κ = 1) use IsLeafRay.antipodal. IsLeafRay.map carries a ray contained in the source of an HS-isomorphism, where IsIso.isoFutLeafRel_map asks for source = univ."
+      },
+      {
+        "title": "IsoFutArc hides its curve: to compute a half-leaf, keep the chart reading of the ray",
+        "body": "Found by T-bbs-leaf-sink-btz. IsGaugeBand.exists_leafRay gives an IsoFutArc between nearby points of the ray c, but not that the points of that arc are on c, so it does not show that the half-leaf is the ray. GX.LeafSink.exists_isLeafRay_susp repeats the construction (exists_cone_lift, exists_chart_ray) and keeps e (c t) ∈ isoLeaf ε (e (c s)); use it, or exists_isLeafRay_near for a point of M linked to the circle."
+      }
+    ],
+    "strict_docstrings": [
+      {
+        "file": "lean-gx/GX/BBS/HSLeafEndsRegular.lean",
+        "where": "SCOPE (a), l.73; sentence shared with the two sister targets, this is the part of T-bbs-leaf-sink-btz only",
+        "old": "  the BTZ-like points (the first alternative of l.2048–2049, not reached here), and the space-like\n",
+        "new": "  the BTZ-like points (the first alternative of l.2048–2049, not reached here; for a half-leaf with such\n  a point in its closure see `GX.BBS.HSLeafSink`), and the space-like\n"
+      }
+    ],
+    "strict_docstrings_unchanged": "GX/BBS/HSBTZSpiral.lean SCOPE (b), GX/BBS/HSLeafNotTrapped.lean SCOPE (a) and GX/BBS/HSThierryAssembly.lean (I3) speak of what is in their own file or of the implication from the text, and stay true."
+  }
+}

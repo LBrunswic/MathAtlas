@@ -1,0 +1,138 @@
+{
+ "target": "T-bbs-leaf-sink-btz",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "verdict_scope": "The target itself (Lean file, REPORT.json, its part of row bbscor:Lclosed, GX.lean) is clean and can graduate. The minor findings are all in the integration texts: one kb duplicate, four of the 24 stale-row texts, and two places of DEC-320.",
+ "further_round_needed": false,
+ "further_round_note": "None is needed if the replacements are applied verbatim.",
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked. The two docstring replacements of round 1 are applied verbatim; undoing them gives a file of the round-1 size (51010 bytes; round 1 recorded no hash). The statements were checked in round 1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafSink.lean",
+  "sha256": "de374b04500f69f55aa81546ae80d4dc5d2532f649d9d76e38d7734cdc944b52",
+  "notes": "-DwarningAsError=true: exit 0 on the file and on the renamed copy; #print axioms on its 36 declarations: propext, Classical.choice, Quot.sound."
+ },
+ "report_json": "true; unchanged since round 1",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "dry13 lean-gx/kb/entries/1064, 1067",
+   "what": "Entries 1064 and 1067 say the same thing about IsLeafRay, and 1067 opens with « Found by » twice: strip() in integ13.py does not match « Found by T-… and T-… ». One should go.",
+   "fix": "master_text.replacements, id kb"
+  },
+  {
+   "severity": "minor",
+   "where": "STALE-ROWS, bbslem:surgery_key blocked_on",
+   "what": "« the annulus and ι′_L it starts from are in scaffold »: ι′_L is not constructed there. It is a named hypothesis, IsIotaPrime, without properness, and holds in the model (TheoremMTheta.lean, SCOPE (c), (d)).",
+   "fix": "master_text.replacements, id surgery_key"
+  },
+  {
+   "severity": "minor",
+   "where": "STALE-ROWS, bbsprop:pp blocked_on",
+   "what": "The text says that the local model at the BTZ-type lines is not built. A model of that kind, ℬ of § 3.7 with its line charts, is strict, as the new text of bbsrem:kind_singularity_appears_several says. What is missing is the quotient with its rays and the comparison with M(γ₁, γ₂).",
+   "fix": "master_text.replacements, id pp"
+  },
+  {
+   "severity": "minor",
+   "where": "STALE-ROWS, bbsrem:uniqueness_maximal_globally_hyperbolic blocked_on",
+   "what": "The old text said « after bbsprop:extension2 ». The new one drops it, and the target depends on T-bbs-s6-extension2 (planned).",
+   "fix": "master_text.replacements, id uniqueness"
+  },
+  {
+   "severity": "minor",
+   "where": "STALE-ROWS, bbsdef:maximal_cauchy_embedding_singular notes",
+   "what": "True, but it drops that CauchyEmbedding.lean is instantiated at κ = 0 only, and does not say that the new instance is for DEC-279's class, not for IsMaximalCauchy.",
+   "fix": "master_text.replacements, id maximal"
+  },
+  {
+   "severity": "minor",
+   "where": "dry13 registers/DECISIONS.md, DEC-320 (a)",
+   "what": "(a) relies on a homeomorphism of the regular parts that is not in the library: it is asked of T-bbs-ads-tachyon-space (ready). (b) says what is still to be proved; (a) does not.",
+   "fix": "master_text.replacements, id dec320_a"
+  },
+  {
+   "severity": "minor",
+   "where": "dry13 registers/DECISIONS.md, DEC-320, erratum",
+   "what": "The erratum is incomplete. « § 4 » in the same heading is wrong too: DEC-280 (b) is about l.2026, l.2041 and l.2044, which are in § 5.3 (section 5 starts at l.1859, its third subsection at l.2019). « § 3.6 » to § 3.7 is right (l.1135).",
+   "fix": "master_text.replacements, id dec320_erratum"
+  }
+ ],
+ "checked": {
+  "row_bbscor_Lclosed": "the note, the 8 decls and the file of this target are in the dry-run row as written in AUDIT-1",
+  "GX.lean": "HSLeafSink after HSThierryAssembly and before HSLeafSinkExtreme, which imports it: right",
+  "kb_1063_1065": "as in AUDIT-1; INDEX lines right",
+  "stale_rows": "the dry-run curation.toml equals the hub's with the 24 pairs applied, and differs further in row bbscor:Lclosed only; 20 of the 24 can stay as they are",
+  "DEC-320": "otherwise a definitional ruling, consistent with DEC-280 (a), DEC-315, DEC-317 and DEC-319; it makes no claim on which sign or type the text means, and leaves OQ-179 open; no stray bar"
+ },
+ "scope": "for this target only HSLeafSink.lean and the campaign directory are touched in lean-gx",
+ "master_text": {
+  "replacements": [
+   {
+    "id": "kb",
+    "file": "lean-gx/kb/entries/1064-*.md, body",
+    "action": "replace the body of 1064 by `new`; drop 1067, whose content is merged here; the entries after it move down by one (1068–1071 become 1067–1070; no entry of this wave cites these numbers)",
+    "new": "Found by T-bbs-leaf-sink-btz; shared with T-bbs-leaf-sink-extreme. GX.LeafEndsRegular.IsRay asks for the affine parameter of a leaf arc, so a leaf reparametrised from [0, v*[ to [0, ∞[ (spiralParam) is not one. GX.LeafSink.IsLeafRay A κ ε c asks only that c is continuous and injective on [0, ∞[ and that near each s one chart reads it on one ε-leaf, in the order DSLe: increasing for κ = −1, decreasing for κ = 1. To get it with κ = −1 from a path read as g · isoCurve ε σ (v t), v strictly increasing, use GX.LeafSinkExtreme.isLeafRay_of_read; a gauge strictly monotone along the leaf gives the injectivity. If such a future ray converges outside A.regDeSitter and M is Hausdorff, it is the whole future half-leaf of c 0: IsLeafRay.futureEnd gives FutureEnd, and IsLeafRay.mem_image_of_rel that the half-leaf is contained in the ray. For a past ray (κ = 1) use IsLeafRay.antipodal. IsLeafRay.map carries a ray contained in the source of an HS-isomorphism, where IsIso.isoFutLeafRel_map asks for source = univ."
+   },
+   {
+    "id": "surgery_key",
+    "row": "bbslem:surgery_key",
+    "field": "blocked_on",
+    "old": "the annulus and ι′_L it starts from are in scaffold GXScaffold.Interaction.TheoremMTheta, whose graduation is the author's (T-3p1-theta-graduate, needs-ruling)",
+    "new": "the annulus it starts from is GX.DSAnnulus in scaffold GXScaffold.Interaction.TheoremMTheta, whose graduation is the author's (T-3p1-theta-graduate, needs-ruling); ι′_L is there a named hypothesis (IsIotaPrime), without its properness, verified in the model only and not constructed from the foliation"
+   },
+   {
+    "id": "pp",
+    "row": "bbsprop:pp",
+    "field": "blocked_on",
+    "old": "the quotient and the local model at its BTZ-type lines are not built",
+    "new": "the quotient with its rays adjoined, and the isometry near them with M(γ₁, γ₂) (l.3287–3293), are not in Lean; a model of this kind is, ℬ of § 3.7 with the charts along its two lines (GX/BBS/AdSBTZLineChart.lean, GX/BBS/AdSBTZSingular.lean)"
+   },
+   {
+    "id": "uniqueness",
+    "row": "bbsrem:uniqueness_maximal_globally_hyperbolic",
+    "field": "blocked_on",
+    "old": "(T-bbs-s7-surgery-key, T-bbs-s7-surgery-cor, planned); the second paragraph",
+    "new": "(T-bbs-s7-surgery-key, T-bbs-s7-surgery-cor, planned), and it needs two maximal extensions shown non-isomorphic, after bbsprop:extension2 (T-bbs-s6-extension2, planned); the second paragraph"
+   },
+   {
+    "id": "maximal",
+    "row": "bbsdef:maximal_cauchy_embedding_singular",
+    "field": "notes",
+    "old": "has a maximal extension in DEC-279's class (adsStaticBase_countableCofinality_instance, GX/Lorentz/CountableCofinality.lean); marked under DEC-273 (b).",
+    "new": "has a maximal extension in DEC-279's class (adsStaticBase_countableCofinality_instance, GX/Lorentz/CountableCofinality.lean), which is an instance of IsMaximalFor for that class and not of IsMaximalCauchy; GX/BBS/CauchyEmbedding.lean itself has an instance of a Cauchy embedding at κ = 0 only; marked under DEC-273 (b)."
+   },
+   {
+    "id": "dec320_a",
+    "file": "registers/DECISIONS.md, row DEC-320",
+    "old": "the analogue for D of GX.adsBTZSpaceRegularHomeo; the types",
+    "new": "the analogue for D of GX.adsBTZSpaceRegularHomeo, to be proved in T-bbs-ads-tachyon-space; the types"
+   },
+   {
+    "id": "dec320_erratum",
+    "file": "registers/DECISIONS.md, row DEC-320",
+    "old": "the « § 3.6 » in the heading of DEC-280 reads § 3.7",
+    "new": "the « § 3.6 and § 4 » in the heading of DEC-280 reads « § 3.7 and § 5.3 » ((a) is about l.1218–1227 and (b) about l.2026–2044)"
+   }
+  ],
+  "optional": {
+   "why": "« not ruled » is untrue since DEC-284 in four more rows, where the sentence stands in the middle of the notes. STALE-ROWS.json changed only rows in which it is the last sentence. Not required for this integration.",
+   "rows": [
+    "bbslem:spacetime_particle_corresponding_singular",
+    "bbsrem:causally_regular_hs_sphere_containing",
+    "bbsdef:singular_spacetime_homeomorphic_neighborhood",
+    "bbsrem:itemize_spacelike_slice_through"
+   ],
+   "old": "REVIEW §A reads §7 as out of the flat scope; not ruled.",
+   "new": "REVIEW §A read §7 as out of the flat scope; DEC-284 puts it in the programme's scope."
+  }
+ }
+}

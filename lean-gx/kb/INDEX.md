@@ -1065,3 +1065,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1060](entries/1060-isiso-isofutleafrel-map-goes-one-way-on.md) | pattern | IsIso.isoFutLeafRel_map goes one way; on a leaf without closed causal curve, totality gives the converse |
 | [1061](entries/1061-an-isometry-of-ads-commutes-with-adsnegl.md) | pattern | An isometry of ũAdS₃ commutes with adsNegLift, by uniqueness of the first conjugate point |
 | [1062](entries/1062-state-a-bbs-3-7-result-for-a-general-c-a.md) | pattern | State a BBS § 3.7 result for a general c and γ₀: AdSBTZData, exists_normal, then rewrite with the image lemmas |
+| [1063](entries/1063-the-end-of-a-half-leaf-that-accumulates.md) | pattern | The end of a half-leaf that accumulates at x: prove the sink property at x, then LeafSink.futureEnd_of_sink |
+| [1064](entries/1064-a-leaf-ray-with-an-arbitrary-parameter-i.md) | pattern | A leaf ray with an arbitrary parameter is the half-leaf of its origin: LeafSink.IsLeafRay.futureEnd |
+| [1065](entries/1065-isofutarc-hides-its-curve-to-compute-a-h.md) | pattern | IsoFutArc hides its curve: to compute a half-leaf, keep the chart reading of the ray |

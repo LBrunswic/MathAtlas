@@ -1,0 +1,118 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-leaf-sink-btz",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSLeafSink.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbscor:Lclosed",
+      "tex_lines": [
+        2046,
+        2053
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GXScaffold.LeafSink.sink_btzFuture",
+        "GXScaffold.LeafSink.sink_btzPast",
+        "GXScaffold.LeafSink.futureEnd_near_btzFuture",
+        "GXScaffold.LeafSink.pastEnd_near_btzPast",
+        "GXScaffold.LeafSink.futureEnd_of_sink",
+        "GXScaffold.LeafSink.notMem_closure_past_of_sink",
+        "GXScaffold.LeafSink.pastEnd_of_sink",
+        "GXScaffold.LeafSink.notMem_closure_future_of_sink",
+        "GXScaffold.LeafSink.notMem_regDeSitter_of_sink",
+        "GXScaffold.LeafSink.futureEnd_of_mem_closure_btzFuture",
+        "GXScaffold.LeafSink.notMem_closure_past_btzFuture",
+        "GXScaffold.LeafSink.pastEnd_of_mem_closure_btzPast",
+        "GXScaffold.LeafSink.notMem_closure_future_btzPast",
+        "GXScaffold.LeafSink.limitSet_eq_btzFuture",
+        "GXScaffold.LeafSink.limitSet_eq_btzPast",
+        "GXScaffold.LeafSink.exists_futureEnd_btzFuture",
+        "GXScaffold.LeafSink.exists_pastEnd_btzPast",
+        "GXScaffold.LeafSink.leafSink_instance_btzFuture",
+        "GXScaffold.LeafSink.leafSink_instance_btzPast"
+      ],
+      "hypotheses": [
+        {
+          "paper": "roadmap: A : SingularHSStructure M, M Hausdorff",
+          "here": "carried",
+          "note": "T1Space only in notMem_closure_past_of_sink and notMem_closure_future_of_sink. M is not asked to be compact, nor A to be a singular HS-surface."
+        },
+        {
+          "paper": "roadmap: x with a link of type .btzFuture (.btzPast)",
+          "here": "carried",
+          "note": "A.IsApexLink x C, C.HasType .btzFuture (.btzPast)"
+        },
+        {
+          "paper": "roadmap (1): exists z in V outside A.regDeSitter",
+          "here": "strengthened conclusion",
+          "note": "z = x (futureEnd_near_btzFuture, pastEnd_near_btzPast); sink_btzFuture and sink_btzPast are the form of the roadmap."
+        },
+        {
+          "paper": "roadmap (2): x not in A.regDeSitter",
+          "here": "weakened",
+          "note": "Not a hypothesis: it follows from the sink property, A.regDeSitter being open (notMem_regDeSitter_of_sink)."
+        },
+        {
+          "paper": "l.2044 no CCC in T; l.1862 closed, connected, positive, causal",
+          "here": "weakened",
+          "note": "not used"
+        }
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": []
+    }
+  ],
+  "extra_decls": [
+    "GXScaffold.LeafSink.rightOpen_future",
+    "GXScaffold.LeafSink.futureEnd_of_isoFutArc",
+    "GXScaffold.LeafSink.futureEnd_of_rel",
+    "GXScaffold.LeafSink.pastEnd_eq",
+    "GXScaffold.LeafSink.sink_antipodal",
+    "GXScaffold.LeafSink.IsLeafRay",
+    "GXScaffold.LeafSink.IsLeafRay.mem",
+    "GXScaffold.LeafSink.IsLeafRay.map",
+    "GXScaffold.LeafSink.IsLeafRay.antipodal",
+    "GXScaffold.LeafSink.IsLeafRay.mono",
+    "GXScaffold.LeafSink.IsLeafRay.exists_isoStdArc",
+    "GXScaffold.LeafSink.IsLeafRay.mem_image_of_rel",
+    "GXScaffold.LeafSink.IsLeafRay.futureEnd",
+    "GXScaffold.LeafSink.exists_isLeafRay_susp",
+    "GXScaffold.LeafSink.exists_isLeafRay_near",
+    "GXScaffold.LeafSink.mem_closure_regDeSitter",
+    "GXScaffold.LeafSink.notMem_regDeSitter_of_isApexLink"
+  ],
+  "kb_proposals": [
+    {
+      "title": "A leaf ray with an arbitrary parameter is the half-leaf of its origin: LeafSink.IsLeafRay.futureEnd",
+      "body": "GX.LeafEndsRegular.IsRay asks for the affine parameter of isoCurve, up to a constant, in one chart near each s; a ray that reaches its limit at a finite affine parameter v* (the spiral at a BTZ-like point, reparametrised by spiralParam) is not one. IsLeafRay asks only that near each s one chart reads c on one leaf, in the order DSLe, and that c is injective. A standard arc inside the image comes from the intermediate value theorem for t ↦ isoParam (e (c s)) (e (c t)); then RightOpen.stable applies. With κ = 1 it is a past ray, and IsLeafRay.antipodal turns it into a future ray of antipodal A for −ε. IsLeafRay.map carries it through an HS-isomorphism defined on a part of the surface only, where IsIso.isoFutLeafRel_map asks for source = univ."
+    },
+    {
+      "title": "Prolong a convergent half-leaf backwards without its ray: LeafSink.futureEnd_of_rel",
+      "body": "If p →⁺ q and FutureEnd A ε q z with z ∉ A.regDeSitter, then FutureEnd A ε p z (T2Space, no causality). Only the abstract convergence of the half-leaf of q is used: the future of a point of the added standard arc is the rest of the arc and the half-leaf of q (RightOpen.stable), and a point of a convergent half-leaf is on no cycle (ConvergesTo.eq_of_cycle)."
+    },
+    {
+      "title": "Keep the chart reading of a leaf ray: IsoFutArc hides its curve, so exists_leafRay is not enough to compute a half-leaf",
+      "body": "IsGaugeBand.exists_leafRay gives local IsoFutArc's between the points of c, not that the points of these arcs are on c. LeafSink.exists_isLeafRay_susp repeats its construction (exists_cone_lift, exists_chart_ray) and keeps e (c t) ∈ isoLeaf ε (e (c s))."
+    },
+    {
+      "title": "Keep a ray under a height by its gauge: use ht_lt at a level inside the band",
+      "body": "IsGaugeBand.ht_lt needs ht < t₀ already. For a ray with decreasing gauge, starting under δ₃ ≤ t₀/2 with gauge < 1 + η: if the height ever reached δ₃, the intermediate value theorem gives a point at height exactly δ₃, in the band, with gauge < 1 + η, hence height < δ₃ (LeafSink.exists_isLeafRay_near)."
+    }
+  ],
+  "stale_strict_docstrings": [
+    "GX/BBS/HSLeafEndsRegular.lean, SCOPE (a): 'What is left of bbscor:Lclosed: the half-leaves with a singular point in their closure', with 'the BTZ-like points (the first alternative of l.2048–2049, not reached here)'. After graduation a half-leaf with a BTZ-like point in its closure is settled by GX.BBS.HSLeafSink. The parallel targets T-bbs-leaf-sink-lightlike and T-bbs-leaf-sink-extreme touch the same sentence.",
+    "GX/BBS/HSBTZSpiral.lean, SCOPE (b): 'Not here … the apex −p̄; that the leaf through x is unique'. Still true of that file; a pointer to GX.BBS.HSLeafSink could be added (both apices, and the half-leaf is exactly the ray)."
+  ],
+  "notes": "The scope is proved as written; nothing in it was found false. The hypothesis of part (2) is written out, without a predicate, exactly as the conclusion of sink_btzFuture / sink_btzPast, so the theorems of T-bbs-leaf-sink-lightlike and T-bbs-leaf-sink-extreme feed futureEnd_of_sink, notMem_closure_past_of_sink, pastEnd_of_sink, notMem_closure_future_of_sink if they conclude in this form. These four do not ask x ∉ A.regDeSitter. Instances: a circle of each BTZ-like type at isoBasePt, Nonempty C.DevData, every Δ, ε = 1 and ε = −1, both singular points p̄ and −p̄ (the second through the link C.antipode, of the same type): the link, the sink property, a regular point whose half-leaf converges there with the point in its closure, and (3) for every p. New definition: the structure IsLeafRay. New imports: GX.BBS.HSBTZSpiral, GX.BBS.HSLeafEndsRegular, GX.Lorentz.ThierryCrunch (the last for dsLe_neg_iff only). A copy renamed GXScaffold → GX, with 'open GX' dropped, compiles with -DwarningAsError=true; #print axioms on the copy, for the two instances, sink_btzFuture, sink_btzPast, limitSet_eq_btzFuture, limitSet_eq_btzPast, pastEnd_of_sink, notMem_closure_future_of_sink: the three standard axioms. OQ-179, OQ-176 and the sign of l.2168–2169 are not touched: positivity is not used."
+}
