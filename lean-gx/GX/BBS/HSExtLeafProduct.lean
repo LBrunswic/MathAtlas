@@ -98,9 +98,11 @@ the regular part that end at `z`, which are on one leaf (`GX.RegionAnnulus.ends_
 
 * **(a) Not `bbscor:de_sitter_region_homeomorphic`.** Only the regions beside a component of the non-isolated photons are treated, except in `subsingleton_btz` and `extEndsAt_btz`; the hypothesis that `T`
   contains no closed extended `ε`-leaf is added (it follows from the others if every point of `T ∩ S₂` is positive in the convention of record and has a link of non-trivial holonomy: `GX.TachyonCycle.extRegionOver_of_positive`); the Misner points, and the points of `T` over `dS²` of a degree
-  other than `2` that are not BTZ-like, are excluded by hypothesis; and when `T` has a BTZ-like point what is proved is that `T°` is an annulus, not that `T` is a disc.
-* **(b) The circle.** That `Z` is homeomorphic to `Circle` is a hypothesis of `annulus`. It is proved for `instance_hsPt`; for the suspensions it is not proved here.
-* **(c) The other end.** The end of the sign other than `b` is not described: nothing is said of its component when it is a photon.
+  other than `2` that are not BTZ-like, are excluded by hypothesis (this holds on a singular HS-surface if `T` contains no closed causal curve and no point of `T ∩ 𝒮` has degree `≥ 4`: `GX.MisnerNear.sing_of_region`); and when `T` has a BTZ-like point what is proved here is that `T°` is an annulus. (Under (H), if `Z` is a circle, `T` is then an open disc: `GX.RegionShapesTachyon.shape_of_adjacent`; the regions beside no such component:
+  `GX.RegionShapesTachyon.dsShape`.)
+* **(b) The circle.** That `Z` is homeomorphic to `Circle` is a hypothesis of `annulus`. It is proved for `instance_hsPt`; for the suspensions it is not proved here: for a circle over a point of `dS²` of degree `2` and the region that contains the north apex, `GX.TurnTachyon.exists_circle_of_hypotheses` gives, for each `Z` with `Hypotheses A T Z b`, one homeomorphic to `Circle` with the same `T` and `b`.
+* **(c) The other end.** The end of the sign other than `b` is not described: nothing is said of its component when it is a photon. (Under (H) it is one BTZ-like or extreme BTZ-like point, the end of all of `T°`, or on a component of the non-isolated photons over which `T` is fibred too:
+  `GX.RegionShapesTachyon.end_cases`.)
 * **(d) `Ψ`** is not unique, and depends on `ε`; no relation between those of the two foliations is stated. Only the first component of `Ψ` is given by the leaves.
 * **(e) Extended leaves.** `⇝` is a definition of the library after l.2027–2028. `S₂` contains the regular points declared singular (type `.trivialHolonomy 2`), as in
   `instance_hsPt`. « But not differentially » (l.2028) is not treated.

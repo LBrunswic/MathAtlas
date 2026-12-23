@@ -75,7 +75,9 @@ sign `b` is a point with a link at `p̄` of type BTZ-like of sign `b` (`.btzFutu
   space-like of degree `2` (l.2027–2028), of trivial holonomy, or a Misner point, which the paper excludes by causality
   (l.1116–1125). (For a `T` beside a component of the non-isolated photons, on a compact `Σ` no photon of which has degree `≥ 4`, every singular point of `T` being BTZ-like or over
   `dS²` of degree `2`: if `T` contains neither a closed causal curve nor a closed extended `ε`-leaf, `T` minus its BTZ-like point, if any, is the product of this component and a line,
-  `GX.ExtLeafProduct.extRegionOver`; that `T` is a disc when it has a BTZ-like point is not stated there.) For the class the sphere does not occur. The circles rest on `CompactOneManifoldInput` or on a hypothesis.
+  `GX.ExtLeafProduct.extRegionOver`. For any `T` on a compact `Σ`, every singular point of `T` being BTZ-like or over `dS²` of degree `2`: if `T` contains neither a closed causal curve nor a closed extended
+  `ε`-leaf, for one `ε`, and if, when no end of `T` is BTZ-like or extreme BTZ-like, no photon has degree `≥ 4` and the components of the non-isolated photons in `frontier T` are circles, `T` is an annulus, a disc or a sphere, with
+  `0`, `1`, `2` BTZ-like points: `GX.RegionShapesTachyon.dsShape`.) For the class the sphere does not occur. The circles rest on `CompactOneManifoldInput` or on a hypothesis.
 * **(b) Case (4) of the theorem.** `not_whiteBlack` is no counterexample to the printed case (4) (l.2191–2192): the paper allows
   tachyons, and its example has one (l.2251). It says that a compact surface without closed causal curve in that case has a
   singular point in `dS²(Σ)` that is not BTZ-like, if no photon has degree `≥ 4`. The index formula (l.2031) allows a sphere

@@ -95,7 +95,7 @@ is that of the leaf, whose vector `Pⁿ` fixes; so does `G` (`eq_self_of_three`)
   chain from `y` to `y`, `q′` may be `q`, see (b), and this gives none). For this it is convenient to end the chain at a point a little before `y` on its leaf, with `exists_transport`, and not at `y`.
 * **(d) Signs (OQ-179).** Both conventions are in the statement, side by side. If points of both signs are met the product may be `1`, `> 1` or `< 1`, and nothing is stated but the product.
 * **(e) The factors.** `PassFactor A x` is a set of numbers: that the factor depends only on `x` is not stated. Nor is the position on the leaf: `GX.TachyonPassage.exists_passBy` gives, for one point of `S₂`, a point `σ` of
-  the leaf strictly after `e y` with `G₋ σ = G₊ σ` strictly before `e′ y′`; nothing of this is stated here for a chain. T-bbs-ds-turn-tachyon needs it.
+  the leaf strictly after `e y` with `G₋ σ = G₊ σ` strictly before `e′ y′`; nothing of this is stated here for a chain. For a chain all of whose points are positive of record, the position of `G₊` against `G₋` on the leaf, before `e y` and from `e′ y′` on, is `GX.TurnTachyon.exists_transport_spreads`.
 * **(f) `S₂` contains regular points declared singular** (type `.trivialHolonomy 2`), not singularities in the sense of l.893–915; they are met with factor `1`. The signs and the types do not depend on the link
   (`GX.SingularHSStructure.IsApexLink.linkType_eq`, `…isPositiveGlue`, `…isPositive`).
 * **(g) What the instances do not show.** No surface is given here with a chain through two points of non-trivial holonomy, nor with a closed chain through one: the strict inequalities `m < p`, `p < m` of

@@ -77,9 +77,9 @@ past, half-leaf of `p` converges to `z`.
   leaves through the first (l.2027–2028), while `A.IsoFutLeafRel` stops there, so `btz_needed` is not a counterexample
   to the corollary. For the leaves continued through the points over `dS²` of degree `2`, those with trivial holonomy included,
   `GX.LeafEndsGeneral.leaf_ends` is the statement for a `T` that contains no closed causal curve and, for the `ε`
-  considered, no closed continued leaf, and whose other singular points are BTZ-like. The paper excludes the Misner points by causality (l.1116–1125); that a Misner point gives a
-  closed causal curve is in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`),
-  so that `T` has none is part of the hypothesis here. *For a region as in `leaf_ends`*: that `Z ≃ₜ Circle` in
+  considered, no closed continued leaf, and whose other singular points are BTZ-like. The paper excludes the Misner points by causality (l.1116–1125); that every neighbourhood of a Misner point contains a
+  closed causal curve is `GX.MisnerNear.exists_ccc_near`, so on a singular HS-surface a `T` that contains no closed causal curve has no Misner point, and if moreover no point of `T ∩ 𝒮` has degree `≥ 4`,
+  every point of `T ∩ 𝒮` is BTZ-like or over `dS²` of degree `2` (`GX.MisnerNear.sing_of_region`). *For a region as in `leaf_ends`*: that `Z ≃ₜ Circle` in
   `boundary_component` rests on `CompactOneManifoldInput` (DEC-295) and on the degrees; without the input
   `Z` is a component of the non-isolated photons, and `GX.IsSingularHSSurface.photonPart_global_topology` says
   that it is a compact connected 1-manifold; and (c), (d).

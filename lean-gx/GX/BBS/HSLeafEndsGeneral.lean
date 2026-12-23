@@ -113,9 +113,8 @@ fold (`GX.DSTriangle.fold_time_local`) is continuous, the apices included, and i
   curve is `GX.SingularHSStructure.IsClosedCausalCurve`, which does not pass through the points of `𝒮` (OQ-139
   (a), as taken by DEC-231); whether « CCC » at l.2044 includes the leaves closed through a space-like
   singularity is not decided here (N64 § 6 (b)).
-* **(b) The points of `T ∩ 𝒮`.** The Misner points are excluded by hypothesis: that one gives a closed causal
-  curve is in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`). So are the points
-  over `dS²` of a degree other than `2` that are not BTZ-like. `S₂` contains the regular points declared singular (type `.trivialHolonomy 2`),
+* **(b) The points of `T ∩ 𝒮`.** The Misner points, and the points over `dS²` of a degree other than `2` that are not BTZ-like, are excluded by hypothesis. On a singular HS-surface this
+  hypothesis holds for every `T ∈ A.dsRegions` that contains no closed causal curve, if no point of `T ∩ 𝒮` has degree `≥ 4`: `GX.MisnerNear.sing_of_region`, and `GX.MisnerNear.leaf_ends_of_region` for `leaf_ends`. `S₂` contains the regular points declared singular (type `.trivialHolonomy 2`),
   which are not in the paper's list (l.855–922).
 * **(c) What `parabolic_no_end` shows.** The surface satisfies (H) but for compactness and for the closed
   extended `1`-leaf, and is positive in the convention of record; the two half-leaves of one regular point

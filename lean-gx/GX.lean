@@ -349,6 +349,9 @@ import GX.BBS.HSExtLeafProduct
 import GX.BBS.HSTachyonCycle
 import GX.BBS.HSSideLocal
 import GX.BBS.AdSBTZMetric
+import GX.BBS.HSMisnerNear
+import GX.BBS.HSRegionShapesTachyon
+import GX.BBS.HSTurnTachyon
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle

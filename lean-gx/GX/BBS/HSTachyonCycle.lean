@@ -70,7 +70,7 @@ leaf are `−t² · (positive)`. This contradicts `m < p`. In a region `T`, whic
 
 ## SCOPE (disclosed)
 
-* **(a) Not `bbscor:Lclosed`.** `leaf_ends_of_positive` supposes that every singular point of `T` is BTZ-like or in `S₂`: that causality excludes the others, the Misner points among them, is not proved here. It supposes that no point of `T ∩ S₂` has
+* **(a) Not `bbscor:Lclosed`.** `leaf_ends_of_positive` supposes that every singular point of `T` is BTZ-like or in `S₂`. On a singular HS-surface this holds if `T` contains no closed causal curve and no point of `T ∩ 𝒮` has degree `≥ 4` (`GX.MisnerNear.sing_of_region`); for a causal surface see `GX.MisnerNear.limitSets_of_isCausal`. The theorem also supposes that no point of `T ∩ S₂` has
   trivial holonomy (b), and positivity in the convention of record (c). The rest is as in `GX.BBS.HSLeafEndsGeneral`, SCOPE (d)–(f).
 * **(b) Trivial holonomy.** `S₂` contains the regular points declared singular, of type `.trivialHolonomy 2`, which are not in the paper's list (l.855–922). If all the points of `S₂` on a closed continued leaf are such, nothing is
   proved here. `parabolic_instance`: `GX.LeafExtended.Parabolic.surf` is positive of record, has no closed causal curve, and has a region with a closed extended `1`-leaf; its one point of `S₂` has trivial holonomy. It is not

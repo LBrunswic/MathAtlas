@@ -83,8 +83,8 @@ every de Sitter region (SCOPE (a)). 0 `sorry`, standard axioms only.
   continued leaf), and that such a region contains no closed continued leaf. For a
   region all of whose singular points are BTZ-like the assembly, that is, that each half-leaf does end at
   one of the points above, is `GX.LeafEndsNoTachyon.leaf_ends`. The circle of (d) is
-  `GX.LeafEndsNoTachyon.boundary_component`, under its hypotheses. That causality excludes a Misner
-  point is proved in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`).
+  `GX.LeafEndsNoTachyon.boundary_component`, under its hypotheses. Every neighbourhood of a Misner point contains a closed causal
+  curve (`GX.MisnerNear.exists_ccc_near`), so a de Sitter region of a singular HS-surface, which is open, has no Misner point if it contains no closed causal curve.
 * **(b) Half-leaves.** The statements are about the two half-leaves of each point `p`, not about a
   parametrisation of the whole leaf by `ℝ`.
 * **(c) Limit sets.** `limitSet` is taken in `Σ` along the order of the half-leaf; l.2042–2043 use

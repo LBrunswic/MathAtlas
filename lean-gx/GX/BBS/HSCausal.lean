@@ -95,7 +95,7 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
 | « the suspension `𝔢(L)` of the associated circle » (l.1117) | ⚠ for every developing data `Δ` (SCOPE (d)); for some: `isCausalLine_iff_exists` |
 | « in other words » (l.1120–1125) | ✓ for singular lines (DEC-231 (e)): `isCausalLine_iff`, both directions proved (the apex degree through HSApexDegree); ✗ read for arbitrary non-compact singular HS-surfaces (`exists_isSingularHSSurface_sing_empty_hasCCC`, a finding) and for closed ones (GX.Lorentz.HSTorusPillowApex, a finding), HS-spheres included (GX.Lorentz.HSTorusPillowSphere) |
 | « Misner singularities » (l.1124) | ✓ `C.linkType = .misner` (HSClassification) |
-| the CTC of a Misner bigon (l.1059–1063) | ✓ `hasCCC_of_misner` (a CCC; that it is time-like is not stated) |
+| the CTC of a Misner bigon (l.1059–1063) | ✓ `hasCCC_of_misner` (a CCC; it is time-like: `hasCTC_of_misner`, in `GX.BBS.CTCVertex`) |
 
 ## SCOPE (disclosed)
 
@@ -133,9 +133,9 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
   Space-like and light-like circles of degree `≥ 4` and trivial holonomies `δᵏ`, `k ≥ 4`, have no
   CCC either (`hasCCC_iff_misner`: only Misner `𝔢(L)` have one): for them only the degree clause
   makes `𝔢(L)` non-causal.
-* **(f) Not formalized:** that the Misner curve is time-like; that a Misner singular point of a
-  general `Σ` has CCCs in every neighbourhood (l.1059–1060; it needs the curves at heights
-  `→ 0`, `cos τ p̂ + sin τ û(s)`); the AdS side (`bbslem:CTC`, `e(Σ)`, l.1066–1101).
+* **(f) Not in this file:** that the Misner curve is time-like (`GX.GammaLinkCircle.DevData.hasCTC_of_misner`); that every neighbourhood of a
+  Misner point of a singular HS-structure contains a closed time-like curve (l.1059–1060; `GX.MisnerNear.exists_ctc_near`); the AdS side
+  (`bbslem:CTC`, `e(Σ)`, l.1066–1101; in part in `GX.BBS.CTCVertex` and `GX.BBS.CTCOnlyIf`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `ca2ad78`
 through `GX.BBS.IPm`.

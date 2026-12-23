@@ -90,8 +90,7 @@ a Misner `𝔢(L)`) and `GX.BBS.HSPositiveMass` (the charts of `𝔢(L)` on the 
   the apices; at a non-time-like `p`, `isOpen_hypPart`), now proved for every `p` in
   `GX.BBS.TimelikeCausality` (`isOpen_hypPart_all`, which supersedes `isOpen_hypPart`); « bounded by light-like geodesics »; the
   BTZ-like past component « isometric to the quotient of the past of a point in `AdS₃` [...]
-  annulus × ℝ » (l.1049–1052); the `k/2`-branched covers of l.544 (HSDegree builds them); that a
-  Misner neighbourhood has CCCs in every neighbourhood (HSCausal SCOPE (f)).
+  annulus × ℝ » (l.1049–1052); the `k/2`-branched covers of l.544 (HSDegree builds them). (Every neighbourhood of a Misner point contains a closed causal curve: `GX.MisnerNear.exists_ccc_near`.)
 * **(c) Developing data.** `𝔢(L)` is built from developing data `Δ` (HSSuspension SCOPE (b));
   every count is proved for every `Δ`.
 * **(d) Light-like `p` (DEC-218 (b)).** The count reads the sides of `p` as `{B(p, ·) < 0}` and
