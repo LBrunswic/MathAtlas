@@ -1928,3 +1928,15 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-lorentz strict ✓ (7852), binder ✓, roadmaps ✓; lean-causal is open for T-abs-gluing-field; hub: to be run when it closes, and before the push
 - asked of the author: OQ-192 first; OQ-188 and OQ-186 (one kind of question: a cited existence theorem as the hypothesis of a mark); OQ-114, 189, 190, 191; the graduation of the Geroch engine
 - next: T-loc-quasilinear-existence, T-loc-quasilinear-umghd, T-loc-c0-flow-chart, T-abs-gluing-field with T-lad-gluing-reading
+
+## 2026-12-23 · wave of 15 · T-abs-gluing-field, T-lad-gluing-reading; T-loc-quasilinear-existence, -umghd; T-loc-c0-flow-chart, T-loc-spacelike-diameter-finite, T-loc-schw-regions, T-lor-warped-sphere-homotopy, T-loc-schw-exterior-divergence, -one-connected, -inextendible, T-loc-schw-interior-reach, -one-connected, -infinite-diameter
+- T-abs-gluing-field, T-lad-gluing-reading (layer 1, exclusive): DEC-167 is carried out. Every causality glues on every open set (DEC-308); 27 objects that do not are precausalities, their theorems kept (DEC-309); no theorem about spacetimes is lost, checked name by name. In the ladder absolutely_minimal is a fact: 23 counterexamples leave, 26 pairs are implied, causally_plain → causally_arc_connected is open again (argued false by hand). causal_ladder uses the fact.
+- papers/ett: cexemple:point_transparent loses its mark, partial. Uniqueness in prop:GX_espace_temps_topo, the second sentence of ex:open_subset and prop:Cauchy_pgcd hold as printed; the first two can be closed and marked after an audit.
+- T-loc-quasilinear-existence, -umghd (layer 3): ERS Theorems 4.75, 4.77, 4.79 and 4.80 from the cited local existence, unmarked (OQ-188). Remark 4.78 needs a precision, not a correction (OQ-194).
+- Sbierski 1507.00601 (layer 3), marked, nothing cited: Proposition 2.8, Definition 5.2, Theorem 5.3 and its twin, Propositions 4.12, 4.14 and 6.5, Lemma 6.2, Theorem 4.10. Step 2 of Theorem 4.11 is proved. Definition 5.1 waits on OQ-114 with Definition 2.12.
+- several remarks on the paper were withdrawn by audits as unfair, among them « Theorem 5.3 is false in one reading »: the paper's proof fixes the reading.
+- commits of this loop reach main also when /atlas-team pushes; earlier messages to the author that they were on node1 only were wrong.
+- closed statements: sbierski-mghd 16 of 19, sbierski-schwarzschild 23 of 30, ers-predictability 22 of 32
+- ladder: 474/474 pairs, 89 counterexamples, 166 consequences. gates: lean-causal ✓ (20466), lean-lorentz strict ✓ (9449), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-188, 186, 194, 114; the wording of ETT, OQ-195, 196, 197; 189, 190, 191; the graduation of the Geroch engine
+- next: T-loc-schw-interior-compact, T-loc-schwarzschild-plane (audit), then T-loc-schw-interior-chart, T-loc-schw-interior-spacelike-diameter, T-loc-schw-c0-inextendible (Theorem 4.9); a planning run
