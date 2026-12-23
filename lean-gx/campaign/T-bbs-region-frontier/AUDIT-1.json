@@ -1,0 +1,63 @@
+{
+ "target": "T-bbs-region-frontier",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsprop:hyphyp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial: right. The files prove facts used in l.2066-2070, not the proposition. Disc, annulus, adjacency and completion are the readings of DEC-293 and DEC-314. Every deviation from the paper is a weaker hypothesis, or an alternative kept in the conclusion and disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Both files typecheck with -DwarningAsError=true (taskset -c 0-11 lake env lean; no lake build, as dispatched). HSRegionFrontier was checked against a fresh olean of EndsFrontier. Axioms collected over all 107 constants of the two modules, and #print axioms on every declaration the REPORT names: propext, Classical.choice, Quot.sound only. 95 theorems and definitions, as the REPORT says."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-region-frontier/REPORT.json (findings[0]); lean-gx/scaffold/GXScaffold/BBS/HSRegionFrontier.lean:62-65",
+   "what": "The finding on l.2068 is true as mathematics and is worded as a missing step, not a refutation. But it does not mention the earlier text that bears on the case frontier T = C. L.1898-1908 takes a closed annulus A around C with A \\ C made of one hyperbolic side A_H and one de Sitter side A_S. If frontier T = C, then T minus that collar is compact, so T has one end, and it is not an annulus. L.1888-1890 also gives the closure of T a boundary made of circles and points. So the paper has the ingredient, asserted without proof, and only omits the deduction. Sent as it is, the finding would tell the author that nothing on the page excludes the case.",
+   "fix": "Reword: « l.2068 uses without saying so that the two ends of T do not both reach C; this follows from the collar of l.1898-1908 (one de Sitter side), which the paper asserts without proof ». Cite l.1888-1890 and l.1898-1908 in SCOPE (a)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-region-frontier/REPORT.json (questions[0], last sentence)",
+   "what": "« It is a connected component of the frontier exactly when the two ends are disjoint » is false in the « only if » direction. In onePoint_ends_equal both ends are {∞}, which is the whole frontier, so the end is a component of the frontier and the ends are not disjoint (compiled in a scratch file). The Lean docstring is right: EndsFrontier SCOPE (b) says « a second connected component ».",
+   "fix": "« It is a second connected component of the frontier exactly when the two ends are disjoint »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSRegionFrontier.lean:546-554",
+   "what": "btz_disk_frontier: the docstring says T is adjacent to « its hyperbolic region H », but the statement does not say that H is a hyperbolic region. IsAdjacentAlong does not contain it, so H is an arbitrary set with Z in its closure. The same omission was found by AUDIT-1 of T-bbs-pospos-counterexample in exists_extreme_hyphyp.",
+   "fix": "Add H ∈ Δ.suspStructure.hypRegions ε to the conclusion; btz_hyphyp gives hypRegions ε = {H}, now discarded in the obtain pattern."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSRegionFrontier.lean:562-575",
+   "what": "extreme_ends: the docstring says « its one de Sitter region T » and « its one hyperbolic region H »; the statement gives membership only, not uniqueness. Both facts are available in the proof (hT : dsRegions = {T}, hH : hypRegions (!b) = {H}).",
+   "fix": "State dsRegions = {T} and hypRegions (!b) = {H}, with hypRegions b = ∅, or write « a » for « its one »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSRegionFrontier.lean:56, 331-366",
+   "what": "Checklist row « adjacent to a hyperbolic region H » is marked ✓ (carried), but frontier_dsRegion_disk_eq, dsRegion_other_boundary and dsRegion_ends_eq_pair do not assume that H (H₁, H₂) is a hyperbolic region; the first applies with H := T (compiled). The hypothesis is weakened, which is harmless, but the row and the REPORT say « carried ».",
+   "fix": "Mark the row ⚠ weakened: H is any set in the corollaries on T, and a hyperbolic region in the corollaries on H̄."
+  }
+ ],
+ "remarks": [
+  "(a) U ≠ whole space needs no hypothesis: a compact closure with U ≃ₜ ℝ² forces it, and non-emptiness of the frontier is in the conclusion (IsConnected).",
+  "(b) annulusEnds_eq shows that any one homeomorphism gives the pair, through exists_annulusEnd_eq (a homeomorphism permutes the ends). onePoint_ends_equal and exists_ends_meet_ne are genuine: both spaces are compact and Hausdorff, the annuli are open, the ends are equal in the first and meet without being equal in the second.",
+  "(c) dsPart and hypPart contain the singular points with a link at a point of dS² or ℍ²±; an isolated photon is in photonPart and can be in a frontier, as extreme_ends shows with p̄. No compactness is used for frontier ⊆ photonPart. « One component » and « at most two » are stated with componentsMeeting and encard ≤ 2.",
+  "(d) The hypotheses of frontier_hypCompletion_disk_eq hold together: extreme_ends has them with H̄ ≠ H. dsRegion_ends_eq_pair and the second alternative of dsRegion_other_boundary have HS² (hs2_deSitter, hs2_adjacent).",
+  "(e) For T-bbs-thierry-assembly: the exclusion of frontier T = C does not follow from clauses (1)-(3) of T-bbs-photon-sides as titled (« exactly one region »); it needs the local statement, one germ of dS²(Σ) at a point of C. The scaffold has it (germs_of_photon, OneGerm, no singularity of degree ≥ 4). The step was checked in a scratch file: one germ of U at x forbids that both ends of an annulus U contain x. If frontier T = C, the two ends are closed and cover the connected C, so they meet. T-bbs-photon-sides was still in progress when this was read.",
+  "(f) exists_suspension_types gives circles of both types for each sign, so btz_disk_frontier and extreme_ends are not vacuous; extreme_ends has annulusEnds T = {Z, {p̄}} and p̄ ∉ Z.",
+  "(g) GX.PosposBothAssembly.IsAdjacentAlong.subset_photonPart (HSRegionFrontier l.326) clashes with nothing in strict GX or in the other scaffold files read, and _root_ makes it immune to the namespace change at graduation. Harmless; its natural place is beside the structure.",
+  "No name clash: the environment with all of strict GX was searched for each constant with GXScaffold replaced by GX, and for the flattened names. EndsFrontier imports Mathlib only.",
+  "Scope: in lean-gx the target touches only its two files and its campaign directory. The other modified or untracked files belong to the targets and loops the dispatch names.",
+  "Quotations and line numbers of both docstrings checked against colI_v1.tex (l.1862, 1941-1942, 2036, 2058-2059, 2066-2070): correct. The docstring contract is followed."
+ ]
+}

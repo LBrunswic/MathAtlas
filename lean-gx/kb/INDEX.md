@@ -1039,3 +1039,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1034](entries/1034-singularhsstructure-isiso-image-isofolle.md) | pattern | SingularHSStructure.IsIso.image_isoFolLeaf asks for target = univ |
 | [1035](entries/1035-the-largest-label-of-a-compact-leaf-on-a.md) | pattern | The largest label of a compact leaf on a section with an increasing return map is fixed |
 | [1036](entries/1036-put-a-singular-structure-on-a-completed.md) | pattern | Put a singular structure on a completed space with SingularChartStructure.carry |
+| [1037](entries/1037-a-directed-intersection-of-compact-conne.md) | pattern | A directed intersection of compact connected sets of a Hausdorff space is connected |
+| [1038](entries/1038-annulusends-u-a-b-does-not-depend-on-the.md) | pattern | annulusEnds U = {A, B} does not depend on the homeomorphism, but A and B may be equal |

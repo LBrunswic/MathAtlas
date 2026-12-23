@@ -1,0 +1,82 @@
+{
+ "target": "T-bbs-region-frontier",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsprop:hyphyp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial: right. The Lean files and the REPORT are clean after the fixes. The two findings below are on the coordinator's ledger text only."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Both files typecheck with -DwarningAsError=true, HSRegionFrontier against a fresh olean of EndsFrontier; no lake build. Axioms over all 107 constants: propext, Classical.choice, Quot.sound. No clash with strict GX, for the names with GXScaffold replaced by GX and for the flattened ones."
+ },
+ "audit_1": [
+  {
+   "finding": 1,
+   "fixed": true,
+   "notes": "REPORT findings[0] and SCOPE (a) cite the collar of l.1898-1908 (A_H at l.1900, A_S at l.1907), say it is asserted without proof, and give the deduction: frontier T = C would leave T one end. Right against l.1884-1925. That l.1888-1890 does not count the circles is also right, and more exact than AUDIT-1, which gave the passage as a further reason."
+  },
+  {
+   "finding": 2,
+   "fixed": true,
+   "notes": "« a second connected component »: true (components_frontier_annulus)."
+  },
+  {
+   "finding": 3,
+   "fixed": true,
+   "notes": "btz_disk_frontier: new last conjunct hypRegions ε = {H}, taken from btz_hyphyp; the docstring says the same."
+  },
+  {
+   "finding": 4,
+   "fixed": true,
+   "notes": "extreme_ends: new last conjuncts dsRegions = {T}, hypRegions (!b) = {H}, hypRegions b = ∅, so « its one » is now stated, over both signs."
+  },
+  {
+   "finding": 5,
+   "fixed": true,
+   "notes": "Checklist row and REPORT row say weakened, and separate the corollaries on T from those on H̄."
+  }
+ ],
+ "diff": "Compared line by line with the text read in round 1: EndsFrontier.lean is identical; HSRegionFrontier.lean differs only in the five fixes (checklist row, SCOPE (a), the docstring and last conjunct of btz_disk_frontier, the last conjuncts of extreme_ends). No name and no hypothesis changed.",
+ "ledger_text": [
+  {
+   "item": "(a)",
+   "ok": true,
+   "notes": "Each clause is stated: IsRegion.frontier_subset, IsRegion.disk, IsRegion.annulus with annulusEnds, components_frontier_annulus. When the ends are disjoint they are the two components of frontier T, and C, a component of the photon part inside frontier T, is one of them. The two paths exist only after graduation; extra_lean_files of the row needs both."
+  },
+  {
+   "item": "(b)",
+   "ok": false,
+   "replace_by": "l.2068 « Let C′ be the other connected boundary component of T »: that the two ends of the annulus T do not both reach C is not argued there; it follows from the collar of C of l.1898–1908, itself asserted without proof. An omitted deduction, not an error. Read off the text, not formalized: the Lean keeps the case frontier T = C as an alternative (GX.RegionFrontier.dsRegion_other_boundary)."
+  },
+  {
+   "item": "(c)",
+   "ok": false,
+   "replace_by": "T-bbs-region-frontier (2026-12-23): two facts the printed proof (l.2214–2229) uses without stating them, the connected frontier of a disc region and the two ends of an annulus region; see bbsprop:hyphyp. The theorem is not proved."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml (proposed text (b), bbsprop:hyphyp paper_findings)",
+   "what": "True against the TeX, but « it follows » does not say that the deduction is not in the Lean. Neither the collar nor the exclusion is proved in this target, and dsRegion_other_boundary keeps the case. The finding already in that row marks its informal part « not formalized ».",
+   "fix": "l.2068 « Let C′ be the other connected boundary component of T »: that the two ends of the annulus T do not both reach C is not argued there; it follows from the collar of C of l.1898–1908, itself asserted without proof. An omitted deduction, not an error. Read off the text, not formalized: the Lean keeps the case frontier T = C as an alternative (GX.RegionFrontier.dsRegion_other_boundary)."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml (proposed text (c), bbsthm:thierry notes)",
+   "what": "« an input of the printed proof » reads as if l.2214-2229 invoked the fact. The proof never states it: it passes from annuli and closed discs to the count of the hyperbolic regions (l.2215-2222). The row has no other sentence saying that the theorem is not proved.",
+   "fix": "T-bbs-region-frontier (2026-12-23): two facts the printed proof (l.2214–2229) uses without stating them, the connected frontier of a disc region and the two ends of an annulus region; see bbsprop:hyphyp. The theorem is not proved."
+  }
+ ],
+ "remarks": [
+  "If HSAnnulusSides proves the exclusion, the last sentence of (b) must be updated in the same commit.",
+  "Seen in passing, not part of this target: nl_reason of the row bbsthm:thierry gives its proof environment at l.2212; it begins at l.2214."
+ ]
+}

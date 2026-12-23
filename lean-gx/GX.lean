@@ -2,6 +2,7 @@ import GX.Basic
 import GX.Topology.Portly
 import GX.Topology.PortlyExamples
 import GX.Topology.AnnulusDisk
+import GX.Topology.EndsFrontier
 import GX.Topology.UniversalCover
 import GX.Structure.Basic
 import GX.Structure.Developing
@@ -232,6 +233,7 @@ import GX.BBS.HSPosposBothComplete
 import GX.BBS.HSPosposBothRegions
 import GX.BBS.HSPosposBothAssembly
 import GX.BBS.HSHyphypNonPositive
+import GX.BBS.HSRegionFrontier
 import GX.BBS.HSPosposLeafEnds
 import GX.BBS.HSPosposLeafPast
 import GX.BBS.HSPosposLeafCover
