@@ -73,7 +73,8 @@ causality (layer 1); the rows need the `C⁰` model's layer 3 to become the pape
   extension at the future end), stated in the open `W = ι(N)` of `M̃` with the relations of `C` at
   the open subsets of `W` (kb/0001; Rem 2.3: `ι(N)` is a spacetime in its own right). Sbierski's
   Def 2.10 (a *continuous* extension to `I ∪ {b}`) is also given, in `W` and in `N`; it implies
-  ETT's (`futureInextensible_of_not_continuousExtension`; the converse is Rem 2.11's failure).
+  ETT's (`futureInextensible_of_not_continuousExtension`). The converse is not claimed: Rem 2.11, on extensions by
+  timelike curves, is no counterexample to it (its curve extends as a causal curve).
 * **The direction of the leaving curve**: Lemma 2.17 gives a curve of `C` or of `C.dual`
   (`exists_leaving_of_isOpenEmbedding`); Sbierski's "otherwise reverse the time orientation" is
   `D = C.dual`, and the conclusion is `D.FutureInextensible`; for `D = C.dual` it is
