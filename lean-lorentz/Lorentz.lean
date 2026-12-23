@@ -44,6 +44,7 @@ import Lorentz.QuasilinearUniqueness.Examples
 import Lorentz.GluedRestart
 import Lorentz.GluedRestart.Examples
 import Lorentz.HypersurfaceDevelopment
+import Lorentz.SubluminalMughd
 import Lorentz.BornInfeldGHDs
 import Lorentz.NoUGHD
 import Lorentz.NoUGHDLine
