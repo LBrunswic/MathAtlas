@@ -1,0 +1,197 @@
+{
+ "target": "T-abs-minimality-subset",
+ "auditor_round": 1,
+ "verdict": "major on one finding of REPORT.json, which is false and is withdrawn here; minor on the module, whose Lean is right",
+ "labels": [
+  {
+   "label": "rem:minimalite_non_hereditaire",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. The theorems carry a hypothesis on M which the paper does not have, disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lean with warnings as errors on the closer's file, then in a copy on the edited and moved file and on TransparentLine.lean; Axioms.lean with its three examples (Euclidean spaces, Hausdorff manifolds). No package build."
+ },
+ "checks": {
+  "line": "By hand. Transitive: nothing goes from an irrational to a rational. On ℝ, for a cover, W and a jump x → y, ]0, max(x, y)] ⊂ W: a member O contains ]-δ, δ[; go from x to a rational a < min(δ, max(x, y)) along [a, x] or [x, a] in W, jump from a to an irrational b < min(δ, max(x, y)) inside W ∩ O ⊃ ]0, max(a, b)], go to y. The two walks subdivide by a Lebesgue number, the subdivision points taken in the track, which is dense. 0 need not be in W. On ]0, +∞[ the sets ]t, +∞[, t > 0, contain no ]0, m], so no step of a chain jumps, while 1 ≤ √2.",
+  "general": "U₀ is a component of U whose closure leaves U; it is open by local connectedness. Two disjoint tracks meet every non-empty open subset of U₀: local pairs from the rational and irrational values of a non-constant real function (a Urysohn function, on the range of a path in the locally path-connected case), then Zorn. 𝒟 is the family of connected open D ⊂ U₀ in which the path ends, or, in the second case, which are relatively closed near a boundary point outside U. A member of a cover of M around that point contains a smaller D; a point of U is separated from it by Hausdorff, or regularity.",
+  "hypotheses": "Local connectedness: used for U₀ and for the chains. Hausdorff: separation of a point of U from the end of the path; it cannot be dropped (Sierpiński space). T1 and completely regular: the Urysohn function and closed neighbourhoods. None is claimed necessary; Hausdorff locally connected spaces outside both classes are left open, and said so.",
+  "iff_forms": "Exactly the subset reading with the clopen half of the strict library. « For every P absolutely minimal on M, P is so on U » iff U clopen.",
+  "counterexample": "{0} ∪ {1/(n+1)}: every point has clopen neighbourhoods K as small as wanted. The cover {K, complement of K} of M shows that a relation from x ∈ K in V is a relation in V ∩ K, so in V ∩ O for any O ⊃ K. Hence every open U inherits. U = M minus 0 is not closed.",
+  "sierpinski": "{True} is open, not closed, one point: every precausality is absolutely minimal on it.",
+  "remark": "Three sentences. (1) Restriction commutes with generation: in the strict library. (2) « Quantifying over arbitrarily fine covers of U this forces … U clopen »: right, for M Hausdorff, as a statement on covers; it was not in Lean and is now. (3) « Hereditary only for clopen subsets »: false for one precausality, meaningless for causalities, which inherit always (DEC-308); in the subset reading of DEC-172, true on Hausdorff locally path-connected spaces and false in general, inside the paper's own class of spaces.",
+  "words": "« precausality » throughout; ETT-layer imports only (Causal.NoGluing.Basic and mathlib).",
+  "duplicates": "None. absolutelyMinimalOn_of_set_subsingleton is about U, Precausality.absolutelyMinimalOn_of_subsingleton about M."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "REPORT.json, findings, 2",
+   "what": "« the inference from covers to U clopen cannot be valid as written: it uses nothing about M, and its conclusion fails on {0} ∪ {1/(n+1)} ». False: for Hausdorff M, if every cover of U is reachable then U is clopen; on that space some covers of U are out of reach. What fails is the passage from covers to precausalities. It would have gone to the author.",
+   "fix": "withdrawn; proved in Lean (forall_cover_refined_iff_isClopen), and the paper finding in ett_curation says it correctly"
+  },
+  {
+   "severity": "minor",
+   "where": "MinimalitySubset.lean, SCOPE",
+   "what": "« The paper's argument is not followed: it exhibits no precausality »: hid that its sentence on covers is right",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "MinimalitySubset.lean, module docstring",
+   "what": "did not say that the counter-example is in the paper's class of spaces, nor recall the two other readings of the sentence",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "README.md, row of Causal.TransparentLine",
+   "what": "still showed cexemple:point_transparent as marked there",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_the_auditor": [
+  "Causal.forall_cover_refined_iff_isClopen (in edits; to be read by someone else before graduation)"
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/MinimalitySubset.lean",
+   "old": "ETT-layer imports\nonly. Not marked: `rem:minimalite_non_hereditaire` — `ETT.tex:485`.",
+   "new": "ETT-layer imports\nonly. Not marked: `rem:minimalite_non_hereditaire` — `ETT.tex:485`, whose last sentence needs a\nhypothesis on `M` which the paper does not name."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/MinimalitySubset.lean",
+   "old": "* **The line**, `U = ]0, +∞[` —",
+   "new": "* **The covers** — on a Hausdorff `M`, every open cover of `U` is refined by the trace of an open cover\n  of `M` iff `U` is clopen (`forall_cover_refined_iff_isClopen`): the sentence « quantifying over\n  arbitrarily fine covers […] `U` clopen ». It does not give the last sentence, which is about\n  precausalities: on `{0} ∪ {1/(n+1)}` some covers of `U` are out of reach, and every\n  absolutely minimal precausality is so on `U` all the same.\n* **The line**, `U = ]0, +∞[` —"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/MinimalitySubset.lean",
+   "old": "* **It is false in general** — when the clopen sets are a basis of the topology, every open subset\n  inherits",
+   "new": "* **It is false in general**, for second countable Hausdorff spaces too, the class of the paper\n  (`ETT.tex:255`) — when the clopen sets are a basis of the topology, every open subset inherits\n "
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/MinimalitySubset.lean",
+   "old": "locally connected; false for an arbitrary space |",
+   "new": "locally connected; false for a second countable, compact, Hausdorff `M` |\n| \"the covers of `U` reachable from covers of `M`\" | ✓ `M` Hausdorff, as every topological spacetime |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/MinimalitySubset.lean",
+   "old": "* The paper's argument is not followed: it exhibits no precausality.",
+   "new": "* The paper passes from the covers to the precausalities with no argument. That step fails\n  on `{0} ∪ {1/(n+1)}`; on the spaces of the two theorems `twoTrack` supplies it.\n* For one precausality the last sentence is false (`timelikeLine_rules_out_per_precausality_reading`),\n  and a causality is absolutely minimal on every open subset (DEC-308): the sentence is about all the\n  precausalities of `M` at once."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/MinimalitySubset.lean",
+   "old": "/-! ### The two-track precausality -/\n",
+   "new": "/-! ### The covers -/\n\n/-- **The covers of `U` reachable from covers of `M`** (`rem:minimalite_non_hereditaire`,\n`ETT.tex:486`): on a Hausdorff space, every open cover of the open `U` is refined by the trace on `U`\nof an open cover of `M` if and only if `U` is clopen. This is about covers only, and holds with no\nconnectedness. The empty members of the trace refine nothing and are left out. -/\ntheorem forall_cover_refined_iff_isClopen [T2Space M] (U : Opens M) :\n    (∀ S : Set (Opens M), (∀ x ∈ U, ∃ O ∈ S, x ∈ O) →\n      ∃ T : Set (Opens M), (∀ x : M, ∃ O ∈ T, x ∈ O) ∧\n        ∀ O ∈ T, ((O ⊓ U : Opens M) : Set M).Nonempty → ∃ N ∈ S, O ⊓ U ≤ N) ↔\n      IsClopen (U : Set M) := by\n  constructor\n  · refine fun h => ⟨isClosed_of_closure_subset fun p hp => ?_, U.isOpen⟩\n    by_contra hpU\n    obtain ⟨T, hT, hTS⟩ := h {N : Opens M | ∃ G : Set M, IsOpen G ∧ p ∈ G ∧ Disjoint (N : Set M) G}\n      fun x hx => by\n        obtain ⟨N, G, hN, hG, hxN, hpG, hd⟩ :=\n          t2_separation (show x ≠ p from fun h => hpU (h ▸ hx))\n        exact ⟨⟨N, hN⟩, ⟨G, hG, hpG, hd⟩, hxN⟩\n    obtain ⟨O, hO, hpO⟩ := hT p\n    obtain ⟨N, ⟨G, hG, hpG, hd⟩, hN⟩ := hTS O hO (mem_closure_iff.1 hp O O.isOpen hpO)\n    obtain ⟨z, ⟨hzO, hzG⟩, hzU⟩ := mem_closure_iff.1 hp _ (O.isOpen.inter hG) ⟨hpO, hpG⟩\n    exact disjoint_left.1 hd (hN ⟨hzO, hzU⟩) hzG\n  · intro hU S hS\n    refine ⟨insert ⟨(U : Set M)ᶜ, hU.compl.isOpen⟩ S, fun x => ?_, ?_⟩\n    · by_cases hx : x ∈ U\n      · obtain ⟨O, hO, hxO⟩ := hS x hx\n        exact ⟨O, mem_insert_of_mem _ hO, hxO⟩\n      · exact ⟨_, mem_insert _ _, hx⟩\n    · rintro O (rfl | hO) ⟨z, hzO, hzU⟩\n      · exact (hzO hzU).elim\n      · exact ⟨O, hO, inf_le_left⟩\n\n/-! ### The two-track precausality -/\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0382-a-clopen-basis-makes-every-open-subset-inherit.md",
+   "content": "---\nid: 0382\ntitle: \"Absolute minimality passes to every open subset under a clopen basis, only to the clopen ones on a Hausdorff, locally path-connected space\"\nkind: fact\ncreated: 2026-12-23\n---\n`Causal.NoGluing.MinimalitySubset`, for precausalities (a causality is absolutely minimal on every open set).\n\n- `M` Hausdorff and locally path-connected: an open `U` inherits from every precausality iff it is clopen. The witness\n  for a non-closed `U` is `twoTrack`: two disjoint dense tracks in a component of `U`, and a one-way jump allowed only\n  in an open set which contains a member of a family `𝒟`. Every cover of `M` has a member that contains one; some cover\n  of `U` has none that does. Use it when a boundary point has `U` on one side only (`]0, +∞[`), where the\n  transparent-point line does not apply.\n- A clopen basis: every open `U` inherits, closed or not. Test a claim about covers on `{0} ∪ {1/(n+1)}` first.\n\nTwo sentences are easily confused. « Every cover of `U` is refined by the trace of a cover of `M` iff `U` is clopen »\nis true on every Hausdorff `M` (`forall_cover_refined_iff_isClopen`). That a cover of `U` is out of reach does not make\na precausality fail on `U`.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/MinimalitySubset.lean",
+   "to": "lean-causal/Causal/NoGluing/MinimalitySubset.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal/TransparentLine.lean",
+   "old": "it is not stated: the paper's sentence \"quantifying over arbitrarily fine covers this forces\n  `Ū ∩ (M ∖ U) = ∅`\" is a heuristic, not a proof, and the transparent-point construction needs a\n  boundary point of `U` with points of `U` on both sides (it does not apply to `U = ]0,+∞[`).\n  This reading is a question for the author.",
+   "new": "it is decided in\n  `Causal.NoGluing.MinimalitySubset` (DEC-172): true when `M` is Hausdorff and locally path-connected,\n  `ℝ` and `]0,+∞[` included, false for some second countable Hausdorff `M`. The paper's sentence\n  \"quantifying over arbitrarily fine covers this forces `Ū ∩ (M ∖ U) = ∅`\" is there too, as a\n  statement about covers. The hypothesis on `M` is a question for the author."
+  },
+  {
+   "file": "lean-causal/Causal/TransparentLine.lean",
+   "old": "The\nintended, subset, reading is not addressed. -/",
+   "new": "The\nsubset reading is in `Causal.NoGluing.MinimalitySubset`. -/"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.NoGluing.Measures\n",
+   "new": "import Causal.NoGluing.Measures\nimport Causal.NoGluing.MinimalitySubset\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.NoGluing.*` (34), `Causal.Model.UnionTimelikeLineTop` |",
+   "new": "| `Causal.NoGluing.*` (35), `Causal.Model.UnionTimelikeLineTop` |"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.NoGluing.*` (35), `Causal.Model.UnionTimelikeLineTop` | — | ETT programme, layer 1 (T-abs-gluing-retype, T-abs-gluing-field; DEC-167, DEC-309): the objects that do not glue, precausalities with an open chronology (`Precausality.OpenChronology`), and what is proved of them, in the namespace `Causal`: the nine lines (gated, jump, global, pointed ×2, transparent, order, `timelikeLineTop`, `deuxPushup`), the chains, Galileo, the arcs, the punctured plane, `ofRelation`, the enlargements, the Dens witnesses; the predicates copied at `Precausality` with their bridges `…_iff_toPrecausality`; `NoGluing.ChronalNeighboursOn`, `NoGluing.SierpinskiPullback` and the model module `UnionTimelikeLineTop` are T-abs-gluing-witnesses'; nothing marked; 2026-12-23 |\n",
+   "new": "| `Causal.NoGluing.*` (35), `Causal.Model.UnionTimelikeLineTop` | — | ETT programme, layer 1 (T-abs-gluing-retype, T-abs-gluing-field; DEC-167, DEC-309): the objects that do not glue, precausalities with an open chronology (`Precausality.OpenChronology`), and what is proved of them, in the namespace `Causal`: the nine lines (gated, jump, global, pointed ×2, transparent, order, `timelikeLineTop`, `deuxPushup`), the chains, Galileo, the arcs, the punctured plane, `ofRelation`, the enlargements, the Dens witnesses; the predicates copied at `Precausality` with their bridges `…_iff_toPrecausality`; `NoGluing.ChronalNeighboursOn`, `NoGluing.SierpinskiPullback` and the model module `UnionTimelikeLineTop` are T-abs-gluing-witnesses'; nothing marked; 2026-12-23 |\n| `Causal.NoGluing.MinimalitySubset` | — | ETT programme, layer 1 (T-abs-minimality-subset; DEC-172): which open `U` inherit the absolute minimality of every precausality. On a Hausdorff, locally path-connected `M`, exactly the clopen ones (`forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected`; also T1, completely regular, locally connected), by the two-track precausality `twoTrack`, on `ℝ` and `]0, +∞[` `twoTrackLine`; not in general (`exists_not_isClosed_forall_absolutelyMinimalOn`: `{0} ∪ {1/(n+1)}`). The covers of `U` reachable from covers of `M`: `forall_cover_refined_iff_isClopen`. Cites, unmarked: `rem:minimalite_non_hereditaire`; 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.TransparentLine` | `cexemple:point_transparent` | `rem:minimalite_non_hereditaire` partial (OQ-15) |",
+   "new": "| `Causal.TransparentLine` | — | `rem:minimalite_non_hereditaire` partial: generation commutes with restriction, clopen subsets inherit; the last sentence is in `NoGluing.MinimalitySubset`, the line of `cexemple:point_transparent` in `NoGluing.TransparentLine` |"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0381](entries/0381-plainness-is-local-k-equals-i-is-not.md) | fact | Causal plainness is local, `K⁻(x) = I⁻(x)` is not: it depends on the whole past of `x` |\n",
+   "new": "| [0381](entries/0381-plainness-is-local-k-equals-i-is-not.md) | fact | Causal plainness is local, `K⁻(x) = I⁻(x)` is not: it depends on the whole past of `x` |\n| [0382](entries/0382-a-clopen-basis-makes-every-open-subset-inherit.md) | fact | Absolute minimality passes to every open subset under a clopen basis, only to the clopen ones on a Hausdorff, locally path-connected space |\n"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "label = \"rem:minimalite_non_hereditaire\"\nextra_lean_files = [\"Causal/TransparentLine.lean\", \"Causal/Galileo.lean\", \"Causal/LinesReachable.lean\", \"Causal/GluingCausality.lean\", \"Causal/NoGluing/TransparentLine.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.generated_restrict_le\", \"Causal.generated_restrict_lt\", \"Causal.Precausality.AbsolutelyMinimalOn.of_isClosed\", \"Causal.Precausality.AbsolutelyMinimal.absolutelyMinimalOn_of_isClopen\", \"Causal.timelikeLine_rules_out_per_precausality_reading\"]\nbucket = \"C\"\nsize = \"M\"\nblocked_on = \"the open problem of DEC-172 (OQ-15), about precausalities: whether every non-clopen open U admits an absolutely minimal precausality not absolutely minimal on U\"\n",
+   "new": "label = \"rem:minimalite_non_hereditaire\"\nextra_lean_files = [\"Causal/TransparentLine.lean\", \"Causal/Galileo.lean\", \"Causal/LinesReachable.lean\", \"Causal/GluingCausality.lean\", \"Causal/NoGluing/TransparentLine.lean\", \"Causal/NoGluing/MinimalitySubset.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.generated_restrict_le\", \"Causal.generated_restrict_lt\", \"Causal.Precausality.AbsolutelyMinimalOn.of_isClosed\", \"Causal.Precausality.AbsolutelyMinimal.absolutelyMinimalOn_of_isClopen\", \"Causal.timelikeLine_rules_out_per_precausality_reading\", \"Causal.forall_cover_refined_iff_isClopen\", \"Causal.forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected\", \"Causal.forall_absolutelyMinimalOn_iff_isClopen_of_t35\", \"Causal.exists_absolutelyMinimal_not_on_of_locPathConnected\", \"Causal.exists_absolutelyMinimal_not_on_of_t35\", \"Causal.twoTrackLine\", \"Causal.twoTrackLine_absolutelyMinimal\", \"Causal.twoTrackLine_not_absolutelyMinimalOn\", \"Causal.Precausality.AbsolutelyMinimal.absolutelyMinimalOn_of_clopen_basis\", \"Causal.exists_not_isClosed_forall_absolutelyMinimalOn\"]\nbucket = \"D\"\nblocked_on = \"the hypothesis on M, which is the author's: the last sentence, read on all precausalities (DEC-172), is true for M Hausdorff and locally path-connected and false for some second countable Hausdorff M. Every sentence is proved under that hypothesis\"\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "the subset reading is open, even for ℝ and ]0,+∞[. WP-2, audited.",
+   "new": "the subset reading is decided (T-abs-minimality-subset, 2026-12-23, audit AUDIT-1, Causal/NoGluing/MinimalitySubset.lean): on a Hausdorff, locally path-connected M an open U inherits the absolute minimality of every precausality iff it is clopen (forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected; the same for T1, completely regular, locally connected), ℝ and ]0,+∞[ included (twoTrackLine); on {0} ∪ {1/(n+1)}, compact, second countable and Hausdorff, a non-closed open subset inherits from all (exists_not_isClosed_forall_absolutelyMinimalOn). The sentence on covers is forall_cover_refined_iff_isClopen, for M Hausdorff. WP-2, audited."
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"ETT.tex:486, 'quantifying over arbitrarily fine covers of U this forces closure(U) ∩ (M∖U) = ∅' is an argument sketch: no precausality is exhibited, and the transparent-point construction of cexemple:point_transparent needs a boundary point of U with points of U on both sides (it does not apply to U = ]0,+∞[ ⊂ ℝ). Proved: restriction commutes with generation; clopen ⇒ hereditary. The per-precausality",
+   "new": "\"ETT.tex:486, « Absolute minimality is hereditary only for clopen subsets », read on all precausalities of M at once (DEC-172), is false as printed for some topological spaces, second countable, compact and Hausdorff: in M = {0} ∪ {1/(n+1)} ⊂ ℝ the open subset M ∖ {0} is not closed and inherits the absolute minimality of every precausality (Causal.exists_not_isClosed_forall_absolutelyMinimalOn). It is true for M Hausdorff and locally path-connected, manifolds in particular (Causal.forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected).\", \"ETT.tex:486, 'quantifying over arbitrarily fine covers of U this forces closure(U) ∩ (M∖U) = ∅' is right as a statement on covers, for M Hausdorff: every open cover of U is refined by the trace of an open cover of M iff U is clopen (Causal.forall_cover_refined_iff_isClopen). The last sentence does not follow from it: that some cover of U is out of reach does not give a precausality which fails on U. The transparent-point construction of cexemple:point_transparent needs a boundary point of U with points of U on both sides; for U = ]0,+∞[ ⊂ ℝ the example is Causal.twoTrackLine. The per-precausality"
+  }
+ ],
+ "ladder_edits": [
+  {
+   "file": "programme/ladder.toml",
+   "old": "# An open problem at this node, no pair of the ladder (DEC-172, OQ-15): the subset reading of\n# rem:minimalite_non_hereditaire (ETT.tex, after cexemple:point_transparent). It is about\n# precausalities, since every open subset of a causality is absolutely minimal. For M a topological\n# space and U an open set of M that is not clopen, is there a precausality on M that is absolutely\n# minimal and not absolutely minimal on U (Causal.Precausality.AbsolutelyMinimal and\n# Causal.Precausality.AbsolutelyMinimalOn)? Open even for M = ℝ. In Lean:\n# * a clopen U never has one (Causal.Precausality.AbsolutelyMinimal.absolutelyMinimalOn_of_isClopen);\n# * M = ℝ, U = ℝ ∖ {0} has one, the transparent-point line (Causal.transparentLine_absolutelyMinimal,\n#   Causal.transparentLine_not_absolutelyMinimalOn, Causal/NoGluing/TransparentLine.lean). It does not\n#   glue (Causal.transparentLine_not_glues).\n# The first open case is M = ℝ, U = ]0, ∞[, whose boundary point has U on one side only:\n# T-abs-minimality-subset. It joins no two ids, so it is a comment and no [[open]] entry.\n",
+   "new": "# A question at this node, no pair of the ladder (DEC-172, OQ-15), answered by T-abs-minimality-subset\n# (2026-12-23): the subset reading of rem:minimalite_non_hereditaire (ETT.tex, after\n# cexemple:point_transparent). It is about precausalities, since every open subset of a causality is\n# absolutely minimal. For M a topological space and U an open set of M that is not clopen, is there a\n# precausality on M that is absolutely minimal and not absolutely minimal on U\n# (Causal.Precausality.AbsolutelyMinimal and Causal.Precausality.AbsolutelyMinimalOn)? In Lean:\n# * a clopen U never has one (Causal.Precausality.AbsolutelyMinimal.absolutelyMinimalOn_of_isClopen);\n# * yes for M Hausdorff and locally path-connected, or T1, completely regular and locally connected\n#   (Causal.forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected, ..._of_t35,\n#   Causal/NoGluing/MinimalitySubset.lean); for M = ℝ and U = ]0, ∞[ it is Causal.twoTrackLine, for\n#   U = ℝ ∖ {0} also the transparent-point line (Causal/NoGluing/TransparentLine.lean);\n# * no in general: M = {0} ∪ {1/(n+1)}, compact, Hausdorff and second countable, U = M minus 0\n#   (Causal.exists_not_isClosed_forall_absolutelyMinimalOn).\n# It joins no two ids, so it is a comment and no [[open]] entry.\n"
+  }
+ ],
+ "oq": {
+  "text": "ETT rem:minimalite_non_hereditaire (ETT.tex:485-487; T-abs-minimality-subset), « Absolute minimality is hereditary only for clopen subsets », in the reading of DEC-172: an open U of M inherits the absolute minimality of every precausality of M only if U is clopen. It is now decided. True for M Hausdorff and locally path-connected, so for manifolds, ℝ and ]0, +∞[ included (`Causal.forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected`). False for some second countable, compact, Hausdorff M: on {0} ∪ {1/(n+1)} the complement of 0 is not closed and inherits from every precausality (`Causal.exists_not_isClosed_forall_absolutelyMinimalOn`). The sentence before it, on covers, is right for every Hausdorff M (`Causal.forall_cover_refined_iff_isClopen`), but the last one does not follow from it. Does the remark (a) name the hypothesis: « if M is Hausdorff and locally path-connected, a manifold for instance, an open subset inherits the absolute minimality of every precausality on M if and only if it is clopen », with or without the counter-example; (b) keep the sentence on covers and drop the last one; or (c) go, with the passage, if OQ-196 is answered (c)? Recommended: (a) with one line for the counter-example. To be answered together with OQ-196, on the lines just above: its answer (a) says « precausality » in the whole passage, this one adds the hypothesis on M; the row can then be closed.",
+  "blocks": "rem:minimalite_non_hereditaire: its mark and its restatement",
+  "with_": "OQ-196",
+  "dec_check": "None settles it. DEC-172 rules the reading and records the problem as open; DEC-308 and DEC-309 put the passage among precausalities; OQ-196 (open) asks about the words of l.470-483, not about the hypothesis on M. DEC-154 is a precedent: a hypothesis added to a statement on absolute minimality by the author."
+ },
+ "curated_row": "Stays partial, bucket D instead of C: no open mathematics is left, only the wording. With answer (a) it can be marked, by a row audit, on forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected, forall_cover_refined_iff_isClopen, generated_restrict_le and generated_restrict_lt.",
+ "restatement": {
+  "needed_in_the_same_commit": "python3 tools/restate.py seed ett: the row becomes a strong candidate and the gate fails without an entry. Simulated: one entry added, then all rules hold.",
+  "entry": {
+   "label": "rem:minimalite_non_hereditaire",
+   "kind": "false",
+   "status": "found; blocked once the question has a number",
+   "refutation": [
+    "Causal.exists_not_isClosed_forall_absolutelyMinimalOn"
+   ],
+   "anchor": [
+    "Causal.generated_restrict_le",
+    "Causal.generated_restrict_lt",
+    "Causal.forall_cover_refined_iff_isClopen",
+    "Causal.forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected"
+   ],
+   "basis": [
+    "DEC-172",
+    "DEC-308",
+    "DEC-309"
+   ],
+   "rewritten_last_sentences": "For $M$ Hausdorff, every open cover of $\\U$ is refined by the trace of an open cover of $M$ if and only if $\\U$ is clopen. If moreover $M$ is locally path-connected, a manifold for instance, an open subset inherits the absolute minimality of every precausality on $M$ if and only if it is clopen. Local path-connectedness cannot be dropped: in $\\{0\\}\\cup\\{1/n~|~n\\geq 1\\}\\subset\\RR$ every open subset inherits it."
+  }
+ },
+ "order": "edits; moves; new_files; graduation; ett_curation with ledger_curate and restate seed; ladder_edits. Paths in edits are those before the move. ett_curation was written on the live curation.toml, in which the edits of T-abs-local-plainness are already applied. kb 0382 is placed after the 0380 line of the index.",
+ "simulation": "On a copy: ledger_curate applies, the ledger check passes, no status changes intended (the row stays partial), restate check passes after the seed, ladder.py check gives the same counts as before.",
+ "not_run": "lake build, axiom sweep, kb check. TransparentLine.lean is imported by many modules: its docstring edit rebuilds them."
+}

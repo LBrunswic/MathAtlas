@@ -387,6 +387,7 @@ import Causal.NoGluing.GateLine
 import Causal.NoGluing.GlobalLine
 import Causal.NoGluing.JumpLine
 import Causal.NoGluing.Measures
+import Causal.NoGluing.MinimalitySubset
 import Causal.NoGluing.Morphisms
 import Causal.NoGluing.OrderLine
 import Causal.NoGluing.PointedLine

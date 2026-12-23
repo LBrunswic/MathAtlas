@@ -59,10 +59,11 @@ precausality and no causality (DEC-167); its assertions are proved in `Causal.No
   (`ETT.tex:491`); it is ruled out formally by the timelike line, absolutely minimal on
   `]0,+∞[` (`timelikeLine_rules_out_per_precausality_reading`). The fair reading is the subset
   one (`U` open and non-clopen ⇒ some absolutely minimal precausality on `M` restricts to a
-  non-absolutely-minimal one on `U`); it is not stated: the paper's sentence "quantifying over arbitrarily fine covers this forces
-  `Ū ∩ (M ∖ U) = ∅`" is a heuristic, not a proof, and the transparent-point construction needs a
-  boundary point of `U` with points of `U` on both sides (it does not apply to `U = ]0,+∞[`).
-  This reading is a question for the author.
+  non-absolutely-minimal one on `U`); it is decided in
+  `Causal.NoGluing.MinimalitySubset` (DEC-172): true when `M` is Hausdorff and locally path-connected,
+  `ℝ` and `]0,+∞[` included, false for some second countable Hausdorff `M`. The paper's sentence
+  "quantifying over arbitrarily fine covers this forces `Ū ∩ (M ∖ U) = ∅`" is there too, as a
+  statement about covers. The hypothesis on `M` is a question for the author.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -209,7 +210,7 @@ end NonHereditary
 `rem:minimalite_non_hereditaire` ("`P|_U` absolutely minimal ⇒ `U` clopen"), which is not the
 paper's intent (it would contradict `lem:precausalite_restriction_minimale`): the timelike line
 is absolutely minimal, and so is its restriction to `]0,+∞[`, which is not clopen in `ℝ`. The
-intended, subset, reading is not addressed. -/
+subset reading is in `Causal.NoGluing.MinimalitySubset`. -/
 theorem timelikeLine_rules_out_per_precausality_reading :
     timelikeLine.AbsolutelyMinimal ∧
       ∃ U : Opens ℝ, timelikeLine.AbsolutelyMinimalOn U ∧ ¬ IsClopen (U : Set ℝ) := by

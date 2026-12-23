@@ -387,3 +387,4 @@ rediscover. One fact per entry.
 | [0379](entries/0379-rational-jumps-along-leaves.md) | pattern | Relations without curves: rational jumps along leaves keep a causality gluing, plain and strongly causal |
 | [0380](entries/0380-local-causal-closedness-through-charts.md) | fact | Local causal closedness of E≥0-manifolds comes from the models, through charts, with no global hypothesis |
 | [0381](entries/0381-plainness-is-local-k-equals-i-is-not.md) | fact | Causal plainness is local, `K⁻(x) = I⁻(x)` is not: it depends on the whole past of `x` |
+| [0382](entries/0382-a-clopen-basis-makes-every-open-subset-inherit.md) | fact | Absolute minimality passes to every open subset under a clopen basis, only to the clopen ones on a Hausdorff, locally path-connected space |
