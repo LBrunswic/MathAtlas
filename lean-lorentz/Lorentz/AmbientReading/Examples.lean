@@ -278,21 +278,6 @@ theorem band_isCauchyLocalDevelopment [FiniteDimensional ℝ F] {a b : ℝ} (ha 
 
 /-! ### Theorem 4.64 -/
 
-/-- When `W` itself is a common development of `W` and `U₂`, the three edge hypotheses of Theorem 4.64 hold: the
-restart is `W`. -/
-theorem _root_.Causal.Causality.IsCommonDevelopment.edge {M : Type u} [TopologicalSpace M] {C : Causal.Causality M}
-    {S : Set M} {W U₂ : Opens M} {agree : Opens M → Prop} (h : C.IsCommonDevelopment S W U₂ agree W) :
-    (∃ O, C.IsCommonDevelopment S W U₂ agree O) ∧
-    (∀ O, C.IsCommonDevelopment S W U₂ agree O → C.FrontierStaysIn W S O ((W ⊓ U₂ : Opens M) : Set M)) ∧
-    ∀ O, C.IsCommonDevelopment S W U₂ agree O → C.SliceRestart W S O ((W ⊓ U₂ : Opens M) : Set M)
-      fun _ ↦ ∃ O', C.IsCommonDevelopment S W U₂ agree O' ∧ O < O' := by
-  refine ⟨⟨W, h⟩, fun O _ q _ ↦ ⟨fun _ x hx ↦ h.le ?_, fun _ x hx ↦ h.le ?_⟩, fun O hO p hp _ ↦
-    ⟨W, h, lt_of_le_of_ne (hO.le.trans inf_le_left) ?_⟩⟩
-  · obtain ⟨⟨⟨_, _, hx⟩, _⟩, _⟩ := hx; exact C.le_mem_left hx
-  · obtain ⟨⟨⟨_, _, hx⟩, _⟩, _⟩ := hx; exact C.le_mem_right hx
-  · rintro rfl
-    exact (O.isOpen.frontier_eq ▸ hp.1).2 hp.2.1
-
 /-- `t` clamped to `[-1, 1]`: equal to `u = t` on the band `{-1 < t < 1}`, not on the space. -/
 def clampU (x : ℝ × F) : ℝ := max (-1) (min x.1 1)
 

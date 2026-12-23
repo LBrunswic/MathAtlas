@@ -9,8 +9,8 @@ velocity `w x y` of the geodesic from `x` to `y` (O'Neill Ch. 14,
 Lemma 2; the hub has no copy of the book, the number is from memory).
 Programme target `T-lor-exp-convex`. No label.
 
-* `ConvexCausality.Abstract`: model-free. A causal causality with a closed `≤` is strongly causal, and its
-  inextensible curves are eventually outside every compact set.
+* Used from lean-causal, `Causal.StrongCausalityCriteria`: a causal causality with a closed `≤` is strongly causal,
+  and its inextensible curves are eventually outside every compact set.
 * `ConvexCausality.Relations`: `≪_V` and `≤_V` by `w`; `≤_V` closed in `V × V`; the spacetime `V` causal,
   strongly causal, without causal end point; short geodesics as timelike arcs, continuous in their ends; the
   hypotheses of T-abs-inextensible-nested-local; a C² metric is locally strongly causal.

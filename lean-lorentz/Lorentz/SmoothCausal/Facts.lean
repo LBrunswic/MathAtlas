@@ -1,13 +1,15 @@
 import Lorentz.SmoothCausal.TimelikeSlabs
 import Causal.CauchySliceCausal
+import Causal.CBG.A2Facts
 
 /-!
 # The causal facts of `Causal.CBG.Geometry` for the metrics of the package
 
 Target T-loc-smooth-causal-ladder (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). **No label is marked.**
 
-1. `Causal.CBG.A2Facts C sing₀`: the bodies of the fields A2 of `Causal.CBG.Geometry` for one causality (DEC-311: the
-   eight consumed facts, the time function, the two slabs). `Causal.CBG.kSide_empty`: the `K`-calculus `KSide C S ∅`
+1. Used from lean-causal (module `Causal.CBG.A2Facts`): `Causal.CBG.A2Facts C sing₀`, the bodies of the fields A2 of
+   `Causal.CBG.Geometry` for one causality (DEC-311: the eight consumed facts, the time function, the two slabs), and
+   `Causal.CBG.kSide_empty`, the `K`-calculus `KSide C S ∅`
    from global hyperbolicity, push-up and chronal neighbours.
 2. **A locally Lipschitz metric and ETT's Cauchy surfaces**, `sing₀ = ∅`:
    `TimeOrientation.causality_a2Facts` (`Metric.IsCkMetric.a2Facts` for a C¹ metric); `causality_compactSlabs`,
@@ -30,9 +32,8 @@ Target T-loc-smooth-causal-ladder (`programme/roadmap.toml`; layer 3, model `smo
 ## SCOPE (disclosed)
 
 * No `Causal.CBG.Geometry` is built here: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in
-  `Lorentz/VacuumRestart/`, the assembly in `Lorentz/VacuumGeometry/Geometry.lean` (`classGeometry`). `A2Facts` is not used by lean-causal;
-  that a `Geometry` gives it for each of its structures is checked in
-  `campaign/T-loc-smooth-causal-ladder/Probe.lean`.
+  `Lorentz/VacuumRestart/`, the assembly in `Lorentz/VacuumGeometry/Geometry.lean` (`classGeometry`). That a
+  `Geometry` gives `A2Facts` for each of its structures is `Causal.CBG.Geometry.a2Facts`.
 * The twelfth field A2, `secondCountable_of_cauchy`, is `Lorentz.TimeOrientation.secondCountable_of_cauchy`, for a C²
   metric. For a C¹ or Lipschitz one it is open here.
 * The fields of `Geometry` name `IsCauchySurface`, ETT's; so does part 2.
@@ -50,50 +51,6 @@ open scoped Manifold ContDiff
 noncomputable section
 
 universe u v
-
-/-! ## 1. Model-free: the facts as one structure, and the `K`-calculus without singular point -/
-
-namespace Causal.CBG
-
-/-- **The facts A2 of `Causal.CBG.Geometry`, for one causality** `C` with singular set `sing₀`: the bodies of
-the eleven fields A2 of `Geometry` on a second countable `M`, in their order (`secondCountable_of_cauchy`,
-the twelfth, is empty there). In a `Geometry` each is asked of the globally hyperbolic structures only. -/
-structure A2Facts {M : Type u} [TopologicalSpace M] (C : Causality M) (sing₀ : Set M) : Prop where
-  causallyArcConnected : C.CausallyArcConnected
-  tarentin : C.Tarentin
-  pushUp : C.PushUp
-  stronglyTarentinFuture : C.StronglyTarentinFuture
-  stronglyTarentinPast : C.StronglyTarentinPastOff sing₀
-  chronalPastEmpty : C.ChronalPastEmptyOn sing₀
-  kPast : C.KPastOn sing₀
-  kPastDense : C.KPastDenseOn sing₀
-  timeFunction : ∃ T : M → ℝ, Continuous T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y
-  isCompact_Jplus_inter_Jminus : ∀ S : Set M, C.IsCauchySurface S → ∀ p : M,
-    IsCompact (C.Jplus ⊤ S ∩ C.Jminus ⊤ {p})
-  isCompact_Jminus_inter_Jplus : ∀ S : Set M, C.IsCauchySurface S → ∀ p : M,
-    IsCompact (C.Jminus ⊤ S ∩ C.Jplus ⊤ {p})
-
-/-- **The `K`-calculus of a spacetime without singular point**: globally hyperbolic, push-up, chronal
-neighbours. `S` is any set such that `J⁺(S)` is a neighbourhood of the points of `J⁺(S) ∖ S` and the slabs
-`J⁺(S) ∩ J⁻(x)` are compact. -/
-theorem kSide_empty {M : Type u} [TopologicalSpace M] [T2Space M] [FirstCountableTopology M]
-    {C : Causality M} (hG : C.GloballyHyperbolic) (hP : C.PushUp) (hN : C.ChronalNeighbours)
-    {S : Set M} (hsep : ∀ y ∈ C.Jplus ⊤ S \ S, C.Jplus ⊤ S ∈ 𝓝 y)
-    (hK : ∀ x, IsCompact (C.Jplus ⊤ S ∩ C.Jminus ⊤ {x})) : KSide C S ∅ where
-  pushUp := hP
-  causal := hG.1
-  isClosed_Jplus := hG.isClosed_Jplus_singleton hN.tarentin
-  isClosed_Jminus := hG.isClosed_Jminus_singleton hN.tarentin
-  Kminus_reg x _ := hP.Kminus_eq_Iminus (hN.1.mem_Zminus x)
-  mem_Zminus x _ := hN.1.mem_Zminus x
-  Kminus_sing _ hx := hx.elim
-  Iminus_sing _ hx := hx.elim
-  dense x := Causality.KPastDenseOn.Jminus_subset_closure_Kminus (S := (∅ : Set M))
-    (fun _ h ↦ h.elim) hP (fun y _ ↦ hN.1.mem_Zminus y) (fun _ h ↦ h.elim) x
-  separates := hsep
-  isCompact := hK
-
-end Causal.CBG
 
 namespace Lorentz
 
@@ -128,20 +85,9 @@ theorem causality_compactSlabs_opens {W : Opens M} (hG : τ.causality.GloballyHy
 /-- **The facts A2 of `Causal.CBG.Geometry` hold for a globally hyperbolic locally Lipschitz metric, with an
 empty singular set.** A C¹ metric is locally Lipschitz: `Metric.IsCkMetric.a2Facts`. -/
 theorem causality_a2Facts (hG : τ.causality.GloballyHyperbolic) :
-    Causal.CBG.A2Facts τ.causality ∅ where
-  causallyArcConnected := τ.causality_causallyArcConnected
-  tarentin := τ.causality_tarentin
-  pushUp := τ.causality_pushUp hg
-  stronglyTarentinFuture := τ.causality_stronglyTarentinFuture
-  stronglyTarentinPast := τ.causality_stronglyTarentinPastOff ∅
-  chronalPastEmpty := τ.causality_chronalPastEmptyOn
-  kPast := τ.causality_kPastOn
-  kPastDense := τ.causality_kPastDenseOn
-  timeFunction := hasTimeFunction_of_globallyHyperbolic hG
-  isCompact_Jplus_inter_Jminus S hS p := by
-    rw [inter_comm]; exact (τ.causality_compactSlabs hg hG hS p).1
-  isCompact_Jminus_inter_Jplus S hS p := by
-    rw [inter_comm]; exact (τ.causality_compactSlabs hg hG hS p).2
+    Causal.CBG.A2Facts τ.causality ∅ :=
+  Causal.CBG.a2Facts_empty hG τ.causality_causallyArcConnected (τ.causality_pushUp hg)
+    τ.causality_chronalNeighbours
 
 /-- **The `K`-calculus of a locally Lipschitz metric, to the future of a Cauchy surface (ETT's)**, with no
 singular point. -/

@@ -1,6 +1,6 @@
 import Lorentz.SmoothCausal.Facts
 import Lorentz.QuasilinearNesting
-import Lorentz.AmbientReading.Abstract
+import Causal.OpenSetDictionary
 
 /-!
 # A metric on an open `W`, read in the ambient space: the properties the ERS theorems ask
@@ -9,7 +9,7 @@ Programme target T-loc-quasilinear-reading (`programme/roadmap.toml`; layer 3, m
 `causally_arc_connected`, `tarentin`, `absolutely_minimal`). **No label is marked.**
 
 `σ` is a time orientation of a metric `k` on an open `W ⊆ M`, and `σ.ambientCausality`
-(`Lorentz.QuasilinearNesting`) its causality read in `M`. The dictionary is `Lorentz.AmbientReading.Abstract`;
+(`Lorentz.QuasilinearNesting`) its causality read in `M`. The dictionary is `Causal.OpenSetDictionary`;
 the properties of the spacetime `W` are the package's.
 
 | property, for `σ.ambientCausality` | metric |

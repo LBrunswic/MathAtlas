@@ -2,6 +2,7 @@ import Lorentz.Hypersurface.TimeLevel
 import Lorentz.Hypersurface.TimelikeCauchy
 import Lorentz.ExtendIsometry.Examples
 import Causal.CorrespondingSpacelike
+import Causal.PastSeparation
 
 /-!
 # The spacelike slice at a boundary point with (3.10)
@@ -14,7 +15,7 @@ Thm 4.64, Step 4. Geometry only: no field equation, no morphism.
 `U` is an open set of the globally hyperbolic `M`, `S ⊆ U` a Cauchy surface of both, and `p ∈ ∂U ∩ J⁺(S)` satisfies
 (3.10): `J⁻(p) ∩ ∂U ∩ J⁺(S) ⊆ {p}`.
 
-1. **For a causality `C`, an ambient open set `A` and a function `f`** (namespace `Causal.Causality`; no metric):
+1. **For a causality `C`, an ambient open set `A` and a function `f`** (lean-causal, `Causal.PastSeparation`; no metric):
    `IsPastSeparation C V q f`, what is used of `τ_q`; `slabOutside`, the set `J⁻_A(q) ∩ Uᶜ ∩ J⁺_A(S)`;
    `IsPastSeparation.exists_level`: **`f` has a maximum on it at a point `r₀ ∈ ∂U`, and in `J⁺_A(S)` the level
    through `r₀` is in `closure U`, the points above it in `U`**; `IsPastSeparation.diff_subset`: (3.10) at the points
@@ -47,8 +48,7 @@ Thm 4.64, Step 4. Geometry only: no field equation, no morphism.
   `diff_subset` hold on `J⁺(S) ∩ W`, which adds points of `S` only.
 * The restart on the slice is in `Lorentz/VacuumRestart/`. The enlargement of `U` with the Cauchy surface `S` is
   `causality_slice_future` and `IsTimelikeCauchyOn.slice_future` (`Lorentz/SmoothCausal/`).
-* Part 1 uses no metric. It is here because the pinned lean-causal does not move during this wave; it can move there
-  unchanged.
+* The abstract argument of part 1 is in lean-causal (`Causal.PastSeparation`); here are the metrics that satisfy it.
 
 ## What the source leaves unsaid
 
@@ -66,129 +66,6 @@ open scoped Manifold ContDiff
 
 noncomputable section
 
-/-! ## 1. The choice of the level, for a causality and an open set -/
-
-namespace Causal.Causality
-
-universe u
-
-variable {M : Type u} [TopologicalSpace M] {C : Causality M} {A V : Opens M} {U S : Set M} {q r r₀ : M}
-  {f : M → ℝ}
-
-/-- `f` **behaves on `V` as the time separation to `q`**: continuous, positive exactly on `I⁻_V(q)`, and
-strictly decreasing there along `≤_V` and along `≪_V`. -/
-structure IsPastSeparation (C : Causality M) (V : Opens M) (q : M) (f : M → ℝ) : Prop where
-  continuousOn : ContinuousOn f V
-  pos_iff : ∀ r, 0 < f r ↔ C.lt V r q
-  lt_of_le : ∀ ⦃r r'⦄, C.le V r r' → C.lt V r' q → r ≠ r' → f r' < f r
-  lt_of_lt : ∀ ⦃r r'⦄, C.lt V r r' → C.lt V r' q → f r' < f r
-
-/-- **The points of the slab outside `U` below `q`**, `J⁻_A(q) ∩ Uᶜ ∩ J⁺_A(S)`: the set of Sbierski's
-Lemma 3.11. -/
-def slabOutside (C : Causality M) (A : Opens M) (U S : Set M) (q : M) : Set M :=
-  C.Jminus A {q} ∩ Uᶜ ∩ C.Jplus A S
-
-theorem mem_slabOutside : r ∈ C.slabOutside A U S q ↔ C.le A r q ∧ r ∉ U ∧ r ∈ C.Jplus A S := by
-  simp [slabOutside, and_assoc]
-
-namespace IsPastSeparation
-
-/-- **A point of `J⁺_A(S)` outside `U` where `f` is at least its maximum on the slab outside `U` is in
-`closure U`**: otherwise a little to its past `f` would be larger, still in `J⁺_A(S)` and outside `U`. -/
-theorem mem_closure (hf : C.IsPastSeparation V q f) (hP : C.ChronalPastNeighbours) (hVA : V ≤ A)
-    (hSU : S ⊆ U) (hsep : ∀ y ∈ V, y ∈ C.Jplus A S \ S → C.Jplus A S ∈ 𝓝 y)
-    (hmax : ∀ x ∈ C.slabOutside A U S q, f x ≤ f r₀) (hrU : r ∉ U) (hrS : r ∈ C.Jplus A S)
-    (hpos : 0 < f r) (hle : f r₀ ≤ f r) : r ∈ closure U := by
-  by_contra hn
-  have hrq : C.lt V r q := (hf.pos_iff r).1 hpos
-  have hN : (closure U)ᶜ ∩ C.Jplus A S ∩ V ∈ 𝓝 r :=
-    inter_mem (inter_mem (isClosed_closure.isOpen_compl.mem_nhds hn)
-      (hsep r (C.lt_mem_left hrq) ⟨hrS, fun h ↦ hrU (hSU h)⟩)) (V.isOpen.mem_nhds (C.lt_mem_left hrq))
-  obtain ⟨r₁, h1, h2⟩ := hP ⟨interior _, isOpen_interior⟩ r (mem_interior_iff_mem_nhds.2 hN)
-  have h2 : C.lt ⟨_, isOpen_interior⟩ r₁ r := h2
-  obtain ⟨⟨h3, h4⟩, -⟩ := interior_subset h1
-  have h5 : C.lt V r₁ r := C.lt_mono (fun _ hx ↦ (interior_subset hx).2) h2
-  have h6 := hf.lt_of_lt h5 hrq
-  exact absurd (hmax r₁ (mem_slabOutside.2 ⟨C.le_mono hVA (C.le_of_lt (C.lt_trans h5 hrq)),
-    fun h ↦ h3 (subset_closure h), h4⟩)) (not_le.2 (hle.trans_lt h6))
-
-/-- **The choice of the level** (Sbierski, Thm 3.6, l. 681–691; ERS, Thm 4.64, Step 4). `K = J⁻_A(q) ∩ Uᶜ ∩
-J⁺_A(S)` is compact, lies in `V`, and contains a point `p ≪_V q`; `S ⊆ U`; `J⁺_A(S)` is a neighbourhood of its points in
-`V ∖ S`; `C` has chronal past neighbours. Then the separation has a maximum `f r₀ > 0`
-on `K`, at a point `r₀` of the frontier of `U`; in `J⁺_A(S)` the level `{f = f r₀}` is in `closure U`, and the
-points above the level are in `U`. -/
-theorem exists_level (hf : C.IsPastSeparation V q f) (hP : C.ChronalPastNeighbours) (hVA : V ≤ A)
-    (hSU : S ⊆ U) (hsep : ∀ y ∈ V, y ∈ C.Jplus A S \ S → C.Jplus A S ∈ 𝓝 y)
-    (hK : IsCompact (C.slabOutside A U S q)) (hKV : C.slabOutside A U S q ⊆ V) {p : M}
-    (hpU : p ∉ U) (hpS : p ∈ C.Jplus A S) (hpq : C.lt V p q) :
-    ∃ r₀ ∈ C.slabOutside A U S q, r₀ ∈ frontier U ∧ 0 < f r₀ ∧
-      (∀ x ∈ C.slabOutside A U S q, f x ≤ f r₀) ∧
-      (∀ r ∈ C.Jplus A S, f r = f r₀ → r ∈ closure U) ∧
-      ∀ r ∈ C.Jplus A S, f r₀ < f r → r ∈ U := by
-  have hpK : p ∈ C.slabOutside A U S q :=
-    mem_slabOutside.2 ⟨C.le_mono hVA (C.le_of_lt hpq), hpU, hpS⟩
-  obtain ⟨r₀, h1, h2⟩ := hK.exists_isMaxOn ⟨p, hpK⟩ (hf.continuousOn.mono hKV)
-  have hmax : ∀ x ∈ C.slabOutside A U S q, f x ≤ f r₀ := fun x hx ↦ h2 hx
-  have h3 : 0 < f r₀ := ((hf.pos_iff p).2 hpq).trans_le (hmax p hpK)
-  obtain ⟨-, h4, h5⟩ := mem_slabOutside.1 h1
-  refine ⟨r₀, h1, ⟨hf.mem_closure hP hVA hSU hsep hmax h4 h5 h3 le_rfl, fun h ↦ h4 (interior_subset h)⟩,
-    h3, hmax, fun r hr he ↦ ?_, fun r hr hlt ↦ ?_⟩
-  · by_cases hrU : r ∈ U
-    · exact subset_closure hrU
-    · exact hf.mem_closure hP hVA hSU hsep hmax hrU hr (h3.trans_eq he.symm) he.ge
-  · by_contra hrU
-    exact absurd (hmax r (mem_slabOutside.2 ⟨C.le_mono hVA (C.le_of_lt ((hf.pos_iff r).1 (h3.trans hlt))),
-      hrU, hr⟩)) (not_le.2 hlt)
-
-/-- **ETT's form of (3.10) at every point of the level**: `J⁺_A(S) ∩ J⁻_A(r) ∖ {r} ⊆ U`, if `≤_A` is `≤_V`
-between the points of a set `W` that contains the slab outside `U` below `q`. -/
-theorem diff_subset (hf : C.IsPastSeparation V q f) (hVA : V ≤ A) {W : Set M}
-    (hKW : C.slabOutside A U S q ⊆ W) (hW : ∀ x ∈ W, ∀ y ∈ W, C.le A x y → C.le V x y)
-    (hmax : ∀ x ∈ C.slabOutside A U S q, f x ≤ f r₀) (hrW : r ∈ W) (hpos : 0 < f r) (hle : f r₀ ≤ f r) :
-    (C.Jplus A S ∩ C.Jminus A {r}) \ {r} ⊆ U := by
-  rintro x ⟨⟨hxS, hxr⟩, hne⟩
-  by_contra hxU
-  have hxr : C.le A x r := Precausality.mem_Jminus_singleton.1 hxr
-  have hrq := (hf.pos_iff r).1 hpos
-  have hxK : x ∈ C.slabOutside A U S q :=
-    mem_slabOutside.2 ⟨C.le_trans hxr (C.le_mono hVA (C.le_of_lt hrq)), hxU, hxS⟩
-  exact absurd (hmax x hxK) (not_le.2 (hle.trans_lt
-    (hf.lt_of_le (hW x (hKW hxK) r hrW hxr) hrq hne)))
-
-/-- The levels `{f = c}`, `c > 0`, are acausal in `V`. -/
-theorem isAcausalOn (hf : C.IsPastSeparation V q f) {c : ℝ} (hc : 0 < c) :
-    C.IsAcausalOn V {r | f r = c} := by
-  intro x hx y hy hxy
-  by_contra hne
-  exact (hf.lt_of_le hxy ((hf.pos_iff y).1 (hc.trans_eq (Eq.symm hy))) hne).ne (Eq.trans hy (Eq.symm hx))
-
-end IsPastSeparation
-
-/-- ETT's form of (3.10) gives Sbierski's, and ERS's `IsSpacelikeBoundaryPoint`, at a frontier point of the open
-set `U` that is in `J⁺_A(S)`. `U` is not asked to be causally convex; `spacelike_iff` is the equivalence, for `U` causally convex. -/
-theorem isSpacelikeBoundaryPoint_of_diff_subset (hU : IsOpen U)
-    (h : (C.Jplus A S ∩ C.Jminus A {r}) \ {r} ⊆ U) (hr : r ∈ frontier U) (hrS : r ∈ C.Jplus A S) :
-    C.Jminus A {r} ∩ frontier U ∩ C.Jplus A S ⊆ {r} ∧ C.IsSpacelikeBoundaryPoint A S (frontier U) r := by
-  have h1 : C.Jminus A {r} ∩ frontier U ∩ C.Jplus A S ⊆ {r} := by
-    rintro x ⟨⟨hx1, hx2⟩, hx3⟩
-    by_contra hne
-    rw [hU.frontier_eq] at hx2
-    exact hx2.2 (h ⟨⟨hx3, hx1⟩, hne⟩)
-  refine ⟨h1, .inl (h1.antisymm ?_)⟩
-  rintro _ rfl
-  exact ⟨⟨Precausality.mem_Jminus_singleton.2 (C.le_refl (C.le_mem_right hrS.choose_spec.2)), hr⟩, hrS⟩
-
-/-- `J⁺(S) ∖ S ⊆ I⁺(S)`, when `J⁺(S)` is a neighbourhood of the points of `J⁺(S) ∖ S`. -/
-theorem Jplus_diff_subset_Iplus (hPU : C.PushUp) (hP : C.ChronalPastNeighbours)
-    (hsep : ∀ y ∈ C.Jplus ⊤ S \ S, C.Jplus ⊤ S ∈ 𝓝 y) : C.Jplus ⊤ S \ S ⊆ C.Iplus ⊤ S := by
-  intro y hy
-  obtain ⟨z, h1, h2⟩ := hP ⟨interior _, isOpen_interior⟩ y (mem_interior_iff_mem_nhds.2 (hsep y hy))
-  have h2 : C.lt ⟨_, isOpen_interior⟩ z y := h2
-  obtain ⟨s, hs, hsz⟩ := interior_subset h1
-  exact ⟨s, hs, (pushUp_iff.1 hPU ⊤).2 hsz (C.lt_mono le_top h2)⟩
-
-end Causal.Causality
-
 namespace Lorentz
 
 universe u v w
@@ -197,7 +74,9 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]
   {g : Metric E M}
 
-/-- **The time separation of a convex set is a past separation** in the sense of part 1. -/
+/-! ## 1. The time separation of a convex set is a past separation -/
+
+/-- **The time separation of a convex set is a past separation** in the sense of `Causal.PastSeparation`. -/
 theorem Metric.IsConvexNormal.isPastSeparation [g.IsStrong] [T2Space M] [IsManifold 𝓘(ℝ, E) 3 M]
     {τ : TimeOrientation g} {m : ℕ∞ω} (hm : m ≠ 0) {V : Opens M} {w : ∀ x : M, M → TangentSpace 𝓘(ℝ, E) x}
     (h : g.IsConvexNormal m V w) (hg : g.IsCkMetric 2) {q : M} (hq : q ∈ V) :

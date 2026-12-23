@@ -5,6 +5,7 @@ import Causal.CurvesExtendSecondCountable
 import Causal.Geroch
 import Causal.LevinTimeFunction
 import Causal.StronglyTarentin
+import Causal.StrongCausalityCriteria
 
 /-!
 # Global hyperbolicity of a continuous Lorentzian metric, and the A2 facts of the CBG geometry
@@ -83,77 +84,6 @@ open scoped Manifold ContDiff
 noncomputable section
 
 universe u v
-
-/-! ## Model-free lemmas -/
-
-namespace Causal.Causality
-
-variable {X : Type u} [TopologicalSpace X] {C : Causality X}
-
-/-- **O'Neill's strong causality is ETT's**: it is enough that the diamonds with vertices in `V`
-stay in `U`, `V` itself not being asked causally convex. The union of those diamonds is. -/
-theorem stronglyCausal_iff_diamond_subset : C.StronglyCausal ↔
-    ∀ p : X, ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧ ∀ a ∈ V, ∀ b ∈ V, C.diamond ⊤ a b ⊆ U := by
-  refine ⟨fun h p U hU ↦ ?_, fun h p U hU ↦ ?_⟩
-  · obtain ⟨V, hV, hVU, hc⟩ := h p U hU
-    exact ⟨V, hV, hVU, fun a ha b hb ↦ (hc.2 a ha b hb).trans hVU⟩
-  · obtain ⟨V, hV, -, hc⟩ := h p U hU
-    refine ⟨{z | ∃ a ∈ V, ∃ b ∈ V, z ∈ C.diamond ⊤ a b}, ?_, ?_, fun _ _ ↦ trivial, ?_⟩
-    · exact Filter.mem_of_superset hV fun x hx ↦
-        ⟨x, hx, x, hx, mem_diamond.2 ⟨C.le_refl trivial, C.le_refl trivial⟩⟩
-    · rintro z ⟨a, ha, b, hb, hz⟩
-      exact hc a ha b hb hz
-    · rintro x ⟨a, ha, b', _, hx⟩ y ⟨a', _, b, hb, hy⟩ z hz
-      rw [mem_diamond] at hx hy hz
-      exact ⟨a, ha, b, hb, mem_diamond.2 ⟨C.le_trans hx.1 hz.1, C.le_trans hz.2 hy.2⟩⟩
-
-/-- **The same with curves**, in a causally arc-connected space: every causal curve with end points
-in `V` stays in `U`. This is O'Neill's wording. -/
-theorem CausallyArcConnected.stronglyCausal_iff_curve (hC : C.CausallyArcConnected) :
-    C.StronglyCausal ↔ ∀ p : X, ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧ ∀ c : ℝ → X,
-      C.CausalCurveOn ⊤ c 0 1 → c 0 ∈ V → c 1 ∈ V → ∀ t ∈ Icc (0 : ℝ) 1, c t ∈ U := by
-  rw [stronglyCausal_iff_diamond_subset]
-  refine forall₃_congr fun p U _ ↦ exists_congr fun V ↦ and_congr_right fun _ ↦
-    and_congr_right fun _ ↦ ⟨fun h c hc h0 h1 t ht ↦ ?_, fun h a ha b hb z hz ↦ ?_⟩
-  · exact h _ h0 _ h1 (mem_diamond.2 ⟨hc.le_of_le le_rfl ht.1 ht.2, hc.le_of_le ht.1 ht.2 le_rfl⟩)
-  · rw [mem_diamond] at hz
-    obtain ⟨c₁, hc₁, h0, h1⟩ := (hC ⊤ le_rfl a z).1.1 hz.1
-    obtain ⟨c₂, hc₂, h0', h1'⟩ := (hC ⊤ le_rfl z b).1.1 hz.2
-    -- `c₁` over `[0, 1]`, then `c₂` over `[1, 2]`, brought back over `[0, 1]`: `z` is at `1 / 2`
-    have h₂ : CurveOn C.le ⊤ (fun t ↦ c₂ (1 * t + (-1))) 1 2 :=
-      CurveOn.comp_affine one_pos (by norm_num; exact hc₂)
-    have h₃ := CurveOn.concat C.isRelFamily_le hc₁ h₂ zero_le_one one_le_two
-      (by simp [h1, h0'])
-    have h₄ := CurveOn.comp_affine (k := 2) (m := 0) (a' := 0) (b' := 1) two_pos
-      (by norm_num; exact h₃)
-    have h₅ := h _ h₄ (by simpa [h0] using ha) (by norm_num; rwa [h1']) (1 / 2)
-      ⟨by norm_num, by norm_num⟩
-    norm_num at h₅
-    rwa [h1] at h₅
-
-/-- A space whose causality is causal has compact diamonds as soon as those of the pairs `p < q` are
-compact: the others are empty or a point. -/
-theorem isCompact_diamond_of_lt (hC : C.IsCausal)
-    (h : ∀ p q : X, C.le ⊤ p q → p ≠ q → IsCompact (C.diamond ⊤ p q)) (p q : X) :
-    IsCompact (C.diamond ⊤ p q) := by
-  by_cases hpq : C.le ⊤ p q
-  · by_cases hne : p = q
-    · subst hne
-      have : C.diamond ⊤ p p = {p} := by
-        ext z
-        rw [mem_diamond, mem_singleton_iff]
-        exact ⟨fun hz ↦ hC hz.2 hz.1, fun hz ↦ by rw [hz]; exact ⟨hpq, hpq⟩⟩
-      rw [this]
-      exact isCompact_singleton
-    · exact h p q hpq hne
-  · have : C.diamond ⊤ p q = ∅ := by
-      ext z
-      rw [mem_diamond]
-      exact ⟨fun hz ↦ hpq (C.le_trans hz.1 hz.2), False.elim⟩
-    rw [this]
-    exact isCompact_empty
-
-end Causal.Causality
 
 namespace Lorentz
 

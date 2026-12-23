@@ -1,6 +1,6 @@
 import Lorentz.SmoothCausal
 import Lorentz.Hypersurface
-import Lorentz.ConvexCausality.Abstract
+import Causal.StrongCausalityCriteria
 import Lorentz.TimelikeLines.Append
 import Lorentz.VacuumRestart.LocalUniqueness
 import Lorentz.AmbientReading.Metric

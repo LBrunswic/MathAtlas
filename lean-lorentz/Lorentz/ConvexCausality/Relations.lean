@@ -1,5 +1,6 @@
 import Lorentz.GaussLemma
-import Lorentz.ConvexCausality.Abstract
+import Lorentz.GloballyHyperbolic
+import Causal.StrongCausalityCriteria
 
 /-!
 # The causality of a convex neighbourhood
