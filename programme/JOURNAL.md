@@ -1918,3 +1918,13 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (21211), lean-lorentz strict ✓ (6938), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
 - asked of the author: unchanged, OQ-192 first
 - next: T-abs-gluing-field alone in lean-causal, with T-lad-gluing-reading; active in lean-lorentz: T-loc-vacuum-reduced-system, T-loc-minkowski-timelike-diameter, T-lor-warped-product
+
+## 2026-12-23 · wave of 9 · T-loc-minkowski-timelike-diameter, T-loc-c0-chart-diameter, T-loc-minkowski-c0-inextendible, T-loc-vacuum-reduced-system, T-loc-vacuum-local-uniqueness, T-lor-warped-product, T-loc-minkowski-hypersurface-development, T-loc-quasilinear-mughd; T-abs-gluing-field under way
+- T-loc-vacuum-reduced-system, -local-uniqueness (layer 3): the uniqueness half of Sbierski 1309.7591 Theorem 2.6 (Choquet-Bruhat) is proved, by the curvature in a parallel frame along the normal geodesics, a symmetric hyperbolic system coupled with transport equations. Two independent proofs of the last step. Theorems 2.7, 3.4, 3.6 and 3.13 are marked, nothing cited. Theorem 2.6 stays partial and Theorem 2.8 waits on OQ-186, for existence only.
+- T-loc-minkowski-timelike-diameter, -c0-chart-diameter, -minkowski-c0-inextendible (layer 3): Sbierski 1507.00601 Definition 2.9 and Theorem 3.1, marked, nothing cited: Minkowski space of dimension d + 1 ≥ 2 has no C⁰-extension. The general form planned in the roadmap was false (divergence of the distance from one starting point only); the audit gave the counterexample and the right form.
+- T-loc-minkowski-hypersurface-development, T-loc-quasilinear-mughd (layer 3): ERS Theorems 4.79 and 4.80 for data that have a development, unmarked. What is left is Theorem 4.75, the paper's own, from the cited local existence (OQ-188): written by an auditor, being redone by a closer.
+- T-lor-warped-product (layer 3): g_B + r² h, the round sphere, static and FLRW metrics, the Schwarzschild exterior over S².
+- closed statements: sbierski-mghd 16 of 19, sbierski-schwarzschild 14 of 30, ers-predictability 22 of 32
+- gates: lean-lorentz strict ✓ (7852), binder ✓, roadmaps ✓; lean-causal is open for T-abs-gluing-field; hub: to be run when it closes, and before the push
+- asked of the author: OQ-192 first; OQ-188 and OQ-186 (one kind of question: a cited existence theorem as the hypothesis of a mark); OQ-114, 189, 190, 191; the graduation of the Geroch engine
+- next: T-loc-quasilinear-existence, T-loc-quasilinear-umghd, T-loc-c0-flow-chart, T-abs-gluing-field with T-lad-gluing-reading
