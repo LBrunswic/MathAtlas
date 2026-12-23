@@ -1,0 +1,57 @@
+{
+ "target": "T-bbs-pospos-counterexample",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsprop:hyphyp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial: right, since the proposition is not proved. HyphypHyps is l.1862 with l.2058-2060 minus « positive » : singular HS-surface, compact, Hausdorff, connected, causal (degree clause and no CCC, l.1116), T in dsRegions, H in hypRegions b, adjacency as DEC-314 (a), completion as l.1941-1942 (cuspidal points of either sign in closure H). HyphypConcl is the weak reading (inclusive or, either sign of extreme BTZ-like point, frontier T). Its failure is strong: no point of the whole surface has a link of BTZ-like or extreme BTZ-like type, so both alternatives fail in any reading of « disk », « boundary » or « exactly one », and wherever a BTZ-like point would be allowed to lie (T, its closure, a completion). All clauses are on one (M, A), for every adjacent (T, H, C), and every T is adjacent to every H."
+  },
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial: right. The file asserts neither « necessary » nor « false as printed »; both conditionals are stated with OQ-179. SCOPE (b) discloses that the surgery is in both de Sitter components (the remark does one). Instance zeta = 1, lambda = -1 is concrete (exists_conclusionFails_one)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Both files typecheck with -DwarningAsError=true (taskset -c 0-11 lake env lean); no lake build was run, as dispatched. #print axioms on every def, structure and theorem of the two files: propext, Classical.choice, Quot.sound."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Topology/AnnulusDisk.lean:2",
+   "what": "GX/Topology is in the general tier (ARCHITECTURE.md §1, tools/import_tiers.toml) and GX.BBS in the global one; `import GX.BBS.HSThierryCases` is an upward import (tools/import_gate.py report lists it under GX -> BBS). No strict GX/Topology file imports GX.BBS today. The REPORT notes the import but not that it breaks the rule. The gate is report-only for now, so nothing turns red.",
+   "fix": "Before graduation move not_isOpenDisk_of_isOpenAnnulus and not_isOpenDisk_deSitter, the only declarations that need IsOpenDisk, IsOpenAnnulus or HS, to HSHyphypNonPositive.lean (or HSThierryCases), drop the import, and adjust the docstring. The headline uses only not_plane_of_annulus, which needs neither."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypNonPositive.lean:796-804",
+   "what": "exists_extreme_hyphyp's docstring says « has an adjacent pair satisfying the conclusion », but the statement omits T ∈ dsRegions and H ∈ hypRegions (!b). IsAdjacentAlong does not contain them, so the instance as stated is about arbitrary sets T, H. The proof has both facts and discards them (`-, -`).",
+   "fix": "Add the two memberships to the statement."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypNonPositive.lean:509-518, 634-650",
+   "what": "Docstring claims the declarations do not state: btz_hyphyp, « its one hyperbolic region H, an annulus », « the de Sitter disc about p̄ », « whose one BTZ-like point is p̄ » (the statement gives existential T, H and ∃! x only); extreme_hyphyp, « the one de Sitter region », « the one hyperbolic region ». They are true inside the proofs.",
+   "fix": "Add the facts to the statements, or say in the docstrings that they come from the proof."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypNonPositive.lean:59-84",
+   "what": "Two facts a hostile reader will look for are not disclosed here. (1) Every circle C of adjacency on S̄₂ passes through one light-like singular point of degree 2 (Assembled.adjacent). This is allowed by the paper (l.1868, l.1896, l.2074-2075: « every light-like singularity in C ») and by DEC-314 (a), but the checklist cites only the DEC number. (2) « oriented » (l.949) has no checklist row; it enters through the SO₀(1,2)-atlas off the singular set.",
+   "fix": "One SCOPE line for (1), one checklist row for (2)."
+  }
+ ],
+ "remarks": [
+  "Literal reading, checked: IsPositive is what l.893-901, l.915 and l.917-921 say. IsLiftedDev has D strictly increasing and D(s+1) = f(D s), which is the generator of l.733-740; f = δ^k g with k >= 2; the clause is x <= g x. The choice of orientation of the RP^1-circle does not matter: conjugating by x -> -x and passing to the increasing generator turns g into x -> -g^{-1}(-x), which satisfies the same inequality. The choice of apex does not matter either: GammaLinkCircle.IsPositive.antipode and .of_antipode (GX/BBS/PositiveEvery.lean:854, 926), as l.938-939 requires. So the conditional sentence « it would be a counterexample to l.2058-2062 as printed » is justified as a conditional.",
+  "Evidence for OQ-179, no decision taken. The printed proof uses the sign of light-like and space-like positivity in one step, l.2132-2145: T comes from T' by positive surgeries along future oriented half-leaves, hence f(x) <= f'(x), hence f(x_2) <= x_2. Since f'(x) < x between x_1 and x_2, a deviation to the past cannot destroy the fixed points and a large one to the future can. On S̄₂ the closed curves are destroyed for λ < -tanh(ζ/4) (Assembled.isCausal_iff), so the past direction is λ > 0, which is IsPositiveGlue (Assembled.isPositiveGlue_iff). The step is true for IsPositiveGlue and fails for IsPositive. The remark l.2167-2171 (positive way keeps the CCC, negative way destroys them) is coherent with the same convention only.",
+  "The same convention is given by l.1286-1293 (a future curve ending at x on the cut continues from γx, positive iff γx is in the past of x), which is the rule that yields f <= f'; by l.1446-1447 with that rule; by l.1303-1309 for r future oriented (γ glues the future copy into the past copy, positive iff γy is in the future, so the leaf continues from γ^{-1}y in the past); and by the worked example l.1228-1233 (the « holonomy » sends Q_1 onto Q_2, i.e. is the gluing map). Against it stands only the literal definition, l.893-901, l.915, l.919-921 with the generator of l.733-740.",
+  "Other uses of positivity, convention-free: cone angles < 2π in the proof of bbsprop:hypdegree0 (l.1962-1963, l.1985-2001), called at l.2098; l.2022-2024 restates positivity as degree 2 and positive."
+ ]
+}

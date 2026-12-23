@@ -1032,3 +1032,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1027](entries/1027-to-map-into-adsbtzspace-go-through-adsbt.md) | pattern | To map into AdSBTZSpace go through adsBTZClass, not a representative in W̄ |
 | [1028](entries/1028-a-map-from-a-a-1-0-is-a-quotient-map-by.md) | pattern | A map from [a, a+1] × [0, π] × ℝ₊ is a quotient map by composing with r • v(s, t), v ≠ 0 |
 | [1029](entries/1029-for-the-structure-on-combine-linehomeo-r.md) | pattern | For the structure on ℬ combine lineHomeo_reads_kConeChart, exists_isIso_adsBTZ and isIso_adsBTZRegularHomeo |
+| [1030](entries/1030-an-annulus-is-not-a-disc-by-lifting-thro.md) | pattern | An annulus is not a disc by lifting through Circle.exp: AnnulusDisk.no_circle_retraction |
+| [1031](entries/1031-bisusp-s-off-its-apices-is-the-open-embe.md) | pattern | BiSusp S off its apices is the open embedding regMap of S × ]0, π[ |
+| [1032](entries/1032-the-suspension-of-a-btz-like-circle-is-t.md) | pattern | The suspension of a BTZ-like circle is the cheapest positive test surface for bbsprop:hyphyp |
