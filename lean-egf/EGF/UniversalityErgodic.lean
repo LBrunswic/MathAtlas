@@ -67,8 +67,8 @@ taken: "ergodic" is Walters' invariant sets for the kernel (`IsKernelErgodic`), 
 invariant `λ̂` of `def:summably_mixing`, which under `λ̂ ~ λ` is the same as relative to `λ`.
 Necessity needs no invariant measure; sufficiency assumes the invariant `λ̂ ~ λ` finite (an
 infinite `λ̂` with summable mixing forces a trivial `λ`, `EGF.trivial_of_lamHat_univ_eq_top`, but
-whether finiteness can be dropped under ergodicity alone is not settled here). No theorem of this
-file assumes mixing except `isKernelErgodic_of_tendsto` and `isKernelErgodic_of_isSummablyL2Mixing`,
+under ergodicity alone finiteness cannot be dropped, even for a σ-finite `λ̂`:
+`EGF.not_universalityErgodicSigmaFinite`, `EGF/Alpha/Liouville.lean`). No theorem of this file assumes mixing except `isKernelErgodic_of_tendsto` and `isKernelErgodic_of_isSummablyL2Mixing`,
 which read `def:summably_mixing` as `EGF.Defs` does; the others do not depend on OQ-47. The
 `Markov.*` block ports GFNBounds' density action (wave 0: copied, not imported; each ported
 declaration names its source); four of its lemmas are original

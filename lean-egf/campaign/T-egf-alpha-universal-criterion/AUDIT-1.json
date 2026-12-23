@@ -1,0 +1,111 @@
+{
+ "target": "T-egf-alpha-universal-criterion",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial, as it should be: the file characterizes the conclusion. IsUniversalPolicy is the library's (EGF/UniversalFamily.lean:113). universal_iff_superharmonic_const assumes only IsFiniteMeasure lam and IsMarkovKernel. Both directions checked by hand, λπ not ≪ λ included: g is then free on the λ-null set charged by λπ, which makes every leaking policy with a non-trivial λ non-universal, as it is."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build of the module succeeded; lake env lean -DwarningAsError=true clean; axioms of every declaration of the module collected, 53 theorems and defs and one instance; the module loads beside `import EGF`."
+ },
+ "checks": [
+  "Numerics: 1500 random chains on 1 to 5 states (reducible, transient, λ-null states). Universal by LP = Liouville by LP = (one state in the support, or support closed and strongly connected): 0 disagreements. Among the non-universal chains with λπ ≪ λ the largest least error is 2 every time.",
+  "λ-null state n, a → b/2 + n/2, b → a: the pair (a, b) has least error 1, so the policy is not universal; g(n) = -1, g(a) = 0, g(b) = 1 is superharmonic. two_sub_le_errors_of_not_universal rightly assumes λπ ≪ λ.",
+  "Degenerate cases proved in a probe from the criterion: λ = 0 and λ a Dirac mass (measurable singletons), every Markov π: universal.",
+  "Errors are the two masses added, not halved; 2 is the bound at the zero outflow. v2's ≥ 2 converse is g = 1_{A^c} in two_mul_integral_sub_le_errors.",
+  "UniversalityErgodicSigmaFinite is the direct half of v2's B.1 with σ-finite in place of finite; λ is finite in it, and count.toFinite in the refutation.",
+  "Half-circle: consistent with halfCircle_limits; Theorem B.1's hypothesis fails, its conclusion holds.",
+  "No (L¹)* = L^∞ found in Mathlib at the pin by grep; Function/Holder.lean has only the pairing lpPairing, not its surjectivity.",
+  "Docstring: quote verbatim, main.tex:775 right, SCOPE and Provenance within 8000 characters (Provenance at 5370).",
+  "Scope: git status shows nothing of the closer's outside its two paths."
+ ],
+ "stale_lines": [
+  {
+   "where": "EGF/Alpha/Limits.lean:58-60",
+   "confirmed": true,
+   "replace": "(3) refutes its **hypothesis** for a policy bounded below, not its conclusion: whether the half-circle policy is universal (`IsUniversalPolicy`) is not decided here.",
+   "by": "(3) refutes its **hypothesis** for a policy bounded below, not its conclusion: the half-circle policy is universal for every irrational `θ` (`EGF.isUniversalPolicy_halfCirclePolicy`, `EGF/Alpha/Liouville.lean`)."
+  },
+  {
+   "where": "EGF/UniversalityErgodic.lean:68-70",
+   "confirmed": true,
+   "replace": "whether finiteness can be dropped under ergodicity alone is not settled here)",
+   "by": "under ergodicity alone finiteness cannot be dropped, even for a σ-finite `λ̂`: `EGF.not_universalityErgodicSigmaFinite`, `EGF/Alpha/Liouville.lean`)"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "scaffold/EGFScaffold/Alpha/Liouville.lean:757-828",
+   "what": "isLiouvillePolicy_of_isKernelErgodic re-proves a library theorem: EGF.ae_eq_const_of_kernelIntegral_le (EGF/LossLandscape.lean:1726) gives it, applied to g + C, and is already in the import closure. The statement is right; the 60-line proof is a duplicate, and the REPORT does not disclose it.",
+   "fix": "Replace the proof by (checked, compiles as is):\n  rintro g ⟨hg, ⟨C, hC⟩, hsup⟩\n  have hi : ∀ (μ : Measure S) [IsFiniteMeasure μ], Integrable g μ := fun μ _ =>\n    integrable_of_measurable_of_abs_le hg hC\n  obtain ⟨a, ha⟩ := ae_eq_const_of_kernelIntegral_le π lamHat hinv herg (h := fun x => g x + C)\n    (hg.add_const C) (fun x => by have := (abs_le.1 (hC x)).1; simp only [Pi.zero_apply]; linarith)\n    ((hi lamHat).add (integrable_const C)) (by\n      filter_upwards [hac.ae_le hsup] with x hx\n      rw [kernelIntegral, integral_add (hi _) (integrable_const C)]\n      simpa using hx)\n  exact ⟨a - C, by filter_upwards [hac'.ae_le ha] with x hx; linarith⟩\nand the docstring at 754-756 by: « **Under a finite invariant `λ̂ ~ λ`, ergodicity gives the Liouville property**: `EGF.ae_eq_const_of_kernelIntegral_le` applied to `g + C ≥ 0`. »"
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "scaffold/EGFScaffold/Alpha/Liouville.lean:23 (and REPORT findings[0])",
+   "what": "Theorem B.1 is at l.903 at c48e1dd; l.904 is its line at dd23fb9, the current head of the v2 working copy.",
+   "fix": "« v2 (l.904 at `dd23fb9`, C-29) », or l.903 at c48e1dd; the same in REPORT."
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "scaffold/EGFScaffold/Alpha/Liouville.lean:40",
+   "what": "The table row says « one automorphism or translation of 𝕋ᵈ with its inverse, any measurable softmax head », without the hypothesis the theorems carry (NoPeriodicVector A; e_k(b) ≠ 1 for k ≠ 0). As written it includes the identity, for which it is false.",
+   "fix": "« (5) one automorphism without periodic integer vector, or one ergodic translation, of `𝕋ᵈ` with its inverse, any measurable softmax head »"
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "scaffold/EGFScaffold/Alpha/Liouville.lean:194-196",
+   "what": "The docstring of exists_blocking_pair says the two probabilities are « carried by these sets »; the conclusion does not state it.",
+   "fix": "« Then two probabilities `≪ λ` with bounded densities have `2 (v − u) ≤ …` for every finite outflow `F_out ≪ λ` » (or add the two a.e. memberships to the conclusion)."
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "scaffold/EGFScaffold/Alpha/Liouville.lean:225-226",
+   "what": "« every level strictly between them (in both senses) is exceeded on a non-null set » is unclear and is not the conclusion as stated.",
+   "fix": "« … has essential bounds `m < M`: `m ≤ g ≤ M` a.e., and for every `η > 0` neither `{g ≤ m + η}` nor `{M − η ≤ g}` is null. »"
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "scaffold/EGFScaffold/Alpha/Liouville.lean:1036-1038",
+   "what": "The docstring gives p, the absorbing set {0, 1} and « each weight vanishes somewhere »; the statement gives only the existence of some EGF policy on stepMoves that is not universal. The construction is right (0 → 1, 1 → 0, 2 → 0).",
+   "fix": "Begin « … cannot be dropped: some EGF policy with moves `T, T⁻¹`, `T` the ergodic shift of `ZMod 3`, is not universal. Witness (in the proof): `p = 0` at `1` and `1` elsewhere, `{0, 1}` absorbing. »"
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "scaffold/EGFScaffold/Alpha/Liouville.lean:57-58",
+   "what": "« The planned hypothesis `λπ ≪ λ` of (2) » refers to a plan the reader does not have.",
+   "fix": "« The hypothesis `λπ ≪ λ` is not needed in (2); it is assumed only where … »"
+  },
+  {
+   "severity": "minor",
+   "scope": "notes",
+   "where": "papers/egf/certificate/curation.toml:11 (theo:universality_true)",
+   "what": "The half-circle sentence omits « θ irrational », carried by EGF.isUniversalPolicy_halfCirclePolicy, and gives no declaration for the absence of an equivalent invariant measure. For θ = 0 Lebesgue measure is invariant (EGF.halfCircle_irrational_needed) and the policy is the identity, so not universal.",
+   "fix": "Replace « The half-circle policy of T-egf-alpha-limits, which has no finite invariant measure equivalent to lambda, is universal (EGF.isUniversalPolicy_halfCirclePolicy). So this theorem's hypothesis is sufficient and not necessary; a sigma-finite invariant measure in its place does not suffice (EGF.not_universalityErgodicSigmaFinite). » by « For every irrational theta the half-circle policy of T-egf-alpha-limits is universal, though it has no finite invariant measure equivalent to lambda and is not summably mixing (EGF.halfCircle_universal_without_invariant). So the hypothesis of this theorem, as printed and as restated in v2, is sufficient and not necessary. In v2's form, finite cannot be weakened to sigma-finite: a kernel ergodic for a sigma-finite invariant measure equivalent to lambda need not be universal (EGF.not_universalityErgodicSigmaFinite, the shift of Z). »"
+  },
+  {
+   "severity": "minor",
+   "scope": "notes",
+   "where": "papers/egf/certificate/curation.toml:11 (theo:universality_true)",
+   "what": "The T-egf-alpha-limits passage of the same note still says « Whether this policy is universal is not decided, and nothing printed is refuted. », which the new passage contradicts.",
+   "fix": "« It is universal (T-egf-alpha-universal-criterion below); nothing printed is refuted. »"
+  }
+ ]
+}

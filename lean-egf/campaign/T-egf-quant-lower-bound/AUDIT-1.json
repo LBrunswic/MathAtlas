@@ -1,0 +1,74 @@
+{
+ "target": "T-egf-quant-lower-bound",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:sampling_theorem",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial, both disclosed: the label is certified in EGF/Sampling.lean and this file adds unprinted lower bounds. Every planned item (1)-(5) is stated at least as strongly as planned; (4) with a/A instead of (a/A)^2, (2) with an extra q/2."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean with -DwarningAsError=true: exit 0; lake build EGFScaffold.Quant.LowerBound: ok, nothing upstream rebuilt. collectAxioms over all 127 constants of the module: propext, Classical.choice, Quot.sound. Probe deleted."
+ },
+ "checks": {
+  "inequality": "By hand: with n = floor(q/kappa), sum_{N<=n}(q - N kappa) - q/2 - q^2/(2 kappa) = (q - n kappa)((n+1) kappa - q)/(2 kappa) >= 0, equality iff q/kappa is an integer. kappa > 1, q = 0, kappa = 0 and tau infinite are covered. Independent script, 60000 random chains on 2 to 7 points: least E tau / bound = 1.000 for lambda-preserving and for stationary non-uniform lambda, 1.0008 for (4), 1.000 for the series of (5), 2.23 for its logarithmic form, 1.000 for the step budget; (2) applied outside its hypothesis falls to 0.855 (conductance) and 0.650 (any weights).",
+  "instances": "Rotation: E tau = (M+1)/2 for M = 1, 2, 3, 7, 50. ZMod 3: 5/3 for t = 0 and exactly 11/6 for conductances 4, 1, 4, against 2.",
+  "numbers": "5.3955, 2.94525, 2.37, 6521.005 and the ratio 1208.6 recomputed. The side_by_side theorems carry their hypotheses as conjuncts and bound the same flow on both sides.",
+  "quantifiers": "nu_M depends on d and M only, before the flow, the stopping density and epsilon; F_init = lambda on the torus, any F_init with normalized density <= K in factor_M_unavoidable; M real; at epsilon = 1 the bounds are 0. The budget hypotheses are met by HasQuantRate.budget.",
+  "roadmap_remark": "The closer is right: the graduated bound is M K log(||phi||/epsilon) and ||phi|| = sqrt(M - 1) at nu_M, so the ratio carries log M, which 'log(1/epsilon)/gap' omits. It is a remark on the upper bound proved, not on the optimal length.",
+  "reproofs": "None that matters: sum_range_cast is a real form of Finset.sum_range_id_mul_two, lintegral_add_one_eq_tsum generalizes the first half of lintegral_stopTime (EGF/Sampling.lean:1378). No name clash with EGF/ or the scaffold.",
+  "scope": "Only the Lean file and the campaign directory are the closer's. curation.toml and roadmap.toml changes are the master's."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LowerBound.lean:57-59",
+   "what": "SCOPE: 'nothing says which is closer to the true length'. The two columns bound different things (left: every flow within epsilon; right: one constructed, lifted flow), and for the uniform row something is known. The flow of minimalMoves_worked is flow matching from F_init-hat to F_term-hat, so the graduated EGF.GenerativeFlow.lintegral_stopTime_eq_of_isKernelErgodic gives expected length summed over F_init-hat = 6520 + F_init-hat(S) >= 6521; and F_init-hat = lambda + (nu pi^652 - lambda)^+ <= 10 lambda, so E tau >= 652.1 for that flow (hand argument, not in Lean), far above 5.3955.",
+   "fix": "Replace 'The two sides of the table are far apart (a factor `≈ 1.2·10³` for uniform weights) and nothing says which is closer to the true length.' by 'The two sides of the table are far apart (a factor `≈ 1.2·10³` for uniform weights): the left one holds for every flow of the class within `ε` of the target, the right one is for one constructed flow. The least `𝔼τ` over all outflows is not determined here.'"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LowerBound.lean:1207-1208",
+   "what": "HasQuantRate.two_sided: 'no flow with policy π, whatever its outflow and stopping density, beats the left side' omits the hypothesis of the first conjunct, TV(s_tau, nu_M) <= epsilon, and the start F_init = lambda. A flow that stops at once has E tau = 1 and beats the left side for large M. The remark on the ratio is not a clause of the theorem and needs epsilon fixed below 1 and M large.",
+   "fix": "Replace 'and no flow with policy `π`, whatever its outflow and stopping density, beats the left side. The ratio of the two sides is of order `K log(√(M − 1)/ε)`: `log M` is part of it.' by 'and no flow with policy `π` run from `λ` that is within `ε` of `ν_M`, whatever its outflow and stopping density, beats the left side. Remark (not a clause): for `ε < 1` fixed and `M → ∞` the ratio of the two sides is of order `K log(√(M − 1)/ε)`: `log M` is part of it.'"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LowerBound.lean:597-602",
+   "what": "factor_M_unavoidable: the bold heading says the factor M is unavoidable 'for all policies', but the third bullet (lambda pi <= Lambda lambda) gives only a bound of order log M; the conductance bullet omits three hypotheses of the statement (lambda finite, moves lambda-preserving, closed under inversion with c edge-symmetric).",
+   "fix": "Heading: '**The factor `M = 1/λ(B)` is unavoidable for `λ`-preserving and conductance policies, and `log M` for the others; one target for all.**' Second bullet: '* conductance weights, `λ` finite, moves `λ`-preserving and closed under inversion, `c` edge-symmetric, `0 < a ≤ cᵢ ≤ A`: `𝔼τ ≥ (a/A)(1 − ε)² M/(2K) + (1 − ε)/2`;'"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LowerBound.lean:1047",
+   "what": "torus_factor_M_unavoidable: same heading issue; the third bullet is logarithmic in M.",
+   "fix": "Replace '**The factor `M` is unavoidable on `𝕋^d`, in numbers.**' by '**The factor `M` is unavoidable on `𝕋^d` for `λ`-preserving and edge-symmetric policies, in numbers; any weights: `log M`.**'"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LowerBound.lean:17 and :48; REPORT.json labels[0].hypotheses[0]",
+   "what": "Line numbers: the quoted sentence begins at main.tex:180 (the constraint is l.183, the conclusion l.185-187), and the hypotheses are l.180-184, not 182-186.",
+   "fix": "Line 17: '(`main.tex:180–188`)'. Line 48: '(`:180–184`)'. REPORT: 'flow matching (main.tex:180-184)'."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json deviations_from_plan[3]",
+   "what": "'Also E tau >= q(n-1) when kappa L^n <= q' omits L >= 2, a hypothesis of lintegral_stopTime_ge_log.",
+   "fix": "'Also E tau >= q(n-1) when L >= 2 and kappa L^n <= q.'"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml, row theo:sampling_theorem, note 'T-egf-quant-lower-bound (2026-12-23'",
+   "what": "Missing hypotheses: the conductance clause omits lambda finite, moves lambda-preserving and closed under inversion, edge-symmetry and a > 0; the logarithmic clause omits that the moves preserve lambda and q >= 2 K lambda(B) > 0, and does not give the bound. 'Every lambda-preserving policy within epsilon': it is the sample, not the policy, that is within epsilon. 'So the factor M is needed' needs epsilon < 1 fixed and is torus_budget_not_isLittleO, not cited. 0 < lambda(B) < infinity is not a hypothesis of lintegral_stopTime_ge.",
+   "fix": "Replace the whole note by: T-egf-quant-lower-bound (2026-12-23; EGF/Quant/LowerBound.lean), not an anchor, no cited Prop: lower bounds on the expected sampling time. F_init is finite and non-zero with F_init/F_init(S) <= K lambda, B is measurable, q = P(s_tau in B); the outflow and the stopping density are arbitrary. If the policy satisfies lambda pi <= lambda: E tau >= q^2/(2 K lambda(B)) + q/2 (EGF.GenerativeFlow.lintegral_stopTime_ge). For lambda finite and conductance weights c_i/sum_j c_j, c edge-symmetric with 0 < a <= c_i <= A, on lambda-preserving moves closed under inversion: E tau >= (a/A) q^2/(2 K lambda(B)) + q/2 (EGF.IsEGFPolicy.lintegral_stopTime_ge_conductance). For arbitrary weights on p >= 2 lambda-preserving moves only a logarithmic bound is proved: E tau >= (q/2)(floor(log_p(q/(2 K lambda(B)))) + 1) when q >= 2 K lambda(B) > 0 (EGF.IsEGFPolicy.lintegral_stopTime_ge_logb). On T^d, for every real M >= 1, there is one target nu_M, of density at most M, such that every flow with lambda pi <= lambda, started from F_init = lambda, whose sample is within epsilon in [0, 1] of nu_M in total variation has E tau >= (1 - epsilon)^2 M/2 + (1 - epsilon)/2 (EGF.torus_factor_M_unavoidable). So for such a policy and a fixed epsilon < 1, no length budget valid for all targets of density at most M is o(M) (EGF.torus_budget_not_isLittleO): the factor M of the upper bounds is needed. Whether their logarithmic and gap factors are needed is not settled."
+  }
+ ]
+}

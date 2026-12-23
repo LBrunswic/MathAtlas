@@ -81,7 +81,7 @@ statement carries a gap or a named `Prop` as a hypothesis; the `Prop`s give `∃
 the library proves no unconditional gap for any of these families. `λ = sphereProb n`, the uniform probability; the
 gap is stated for `sphereVolume n`, as in the library (`powContraction_transferOp₀_smul`). R6's
 hypothesis is a cited theorem, never an axiom. The Haar families are the exact rounded ones.
-**Left out**: Kesten's constants (T-egf-sg-cited-kesten has not graduated), so nothing on `𝕋^d`,
+**Left out**: Kesten's constants (`EGF.SpectralGap.CitedKesten`, conditional), so nothing on `𝕋^d`,
 `d ≥ 3`; the V-gates' `√5/3` (cited `[S]`); learned weights.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target

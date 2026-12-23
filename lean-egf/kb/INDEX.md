@@ -88,3 +88,6 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0079](entries/0079-sg-cited-kesten.md) | pattern | Norms on the torus from the regular representation, under named cited Props; a published theorem refuted by a finite certificate |
 | [0080](entries/0080-quant-mse.md) | pattern | Path averages along one chain: exact variance through the transfer, burn-in error, pseudo-spectral gap, Hoeffding under a cited Prop |
 | [0081](entries/0081-quant-alpha.md) | pattern | Quantitative universality for state-dependent weights: change of reference measure (r, D, K), three classes at the minimal four moves |
+| [0082](entries/0082-sg-four-moves-sharp.md) | pattern | The minimal four moves' gap pinned to within 0.0004: weights by cell above, the Stern-Brocot tree below; the unit shears exactly |
+| [0083](entries/0083-alpha-universal-criterion.md) | pattern | Universality is a Liouville property: bounded superharmonic functions constant, no invariant measure needed |
+| [0084](entries/0084-quant-lower-bound.md) | pattern | Lower bounds on the expected sampling time: the factor M is needed, log M for arbitrary weights |

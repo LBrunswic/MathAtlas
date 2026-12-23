@@ -1,0 +1,83 @@
+{
+ "target": "T-egf-sg-four-moves-sharp",
+ "package": "T-egf-sg-four-moves-sharp",
+ "auditor_round": 1,
+ "round": 1,
+ "file": "scaffold/EGFScaffold/SpectralGap/FourMovesSharp.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "summary": "Every statement holds as claimed; no major finding. Three docstring wordings to fix in the file. The curation note is exact.",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, reported partial, correctly: Theorem 5 is not proved. Effective norm bounds for two families on T^2, constant uniform weights. Quotes verbatim, lines 810-817, 811, 812-815, 818 right."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "warnings": 0,
+  "axioms": "standard",
+  "declarations_probed": 78
+ },
+ "checks": [
+  "(1) Weight table rebuilt from A^{-T} of S^+-1, T^+-1, exact rationals, |x|,|y| <= 150: product relation holds on every edge; row sums (cells in the coordinates (z1, z0)) 92593/94400 at |x|>|y|>0, 57437/58560 at |y|>|x|>0, 2771/2880 on |x|=|y|, 49/50 at y=0, 233/240 at x=0. Each weight depends on the cell only. The REPORT is right that the roadmap exchanges the two generic cells; the constant is unaffected.",
+  "(1) Every b, uniform weights 1/4. minimalMoves_gaps_sharp has the conjuncts of minimalMoves_gaps with the new constant; mixing exponent 2n right.",
+  "(2) Unit shears, same box, powers of sqrt 2 kept exact: product relation holds; row sums (1+2 sqrt 2)/4 on both open cells, 0.92498 on the diagonals, 15/16 on the axes. Every b.",
+  "(3) Lower bound from M+2 levels, quotient >= L M/(M+2). Norm, one-sided constant and Gelfand radius at b = 0, and the supremum over b, all follow with no added hypothesis.",
+  "(4) Two-type value at (25,27) is 0.98053099 > 0.98053; the supremum over (a,b) is (1+sqrt 2+|(1-sqrt 2, 4+sqrt 2)|)/8 = 0.98053108. Independent eigenvalue of the section of P_0 on the Stern-Brocot tree with the axes, functions of (|z0|,|z1|): 0.978178 at 19 levels; a fit L - c/(N+d)^2 on 12, 15, 18 levels gives 0.98062 (floating point), inside the bracket. The same fit gives 0.95691 for the unit shears, whose exact value is 0.95711.",
+  "weightedAMGM_tsum_le: alpha >= 0, alpha invariant under a permutation sigma, W > 0, product relation, a square-summable; no pairing of the maps used. normGap_of_frequencyWeights adds the pairing A_{sigma i} A_i = 1 and concludes max c 0. Hypotheses satisfied by both families.",
+  "Consistency: 1807/94400 = 0.019142 lies in [23/2640, 321/8296]; (3-2 sqrt 2)/4 = 0.042893 lies in [51/2378, 202/2367] and is below 1 - sqrt 3/2; 0.980858 < 0.9824815, and 0.98053 < 0.9824815, so no conflict with the Pardo bound under BekkaTorusRegular.",
+  "No name clash with EGF/ or the scaffold. Scope: no tracked lean-egf file modified; the curation.toml note is the master's."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/FourMovesSharp.lean:4",
+   "what": "The title's 'with equality at zero translations' can be read of both bounds. Equality is proved for the unit shears only.",
+   "fix": "End the title: '..., and `‖P_b‖ ≤ (1 + 2√2)/4` for the unit shears, an equality for the unit shears at zero translations'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/FourMovesSharp.lean:26",
+   "what": "The row for normGap_of_frequencyWeights omits two hypotheses: moves paired with their inverses, and non-negative constant weights equal within a pair.",
+   "fix": "'the method, on `𝕋^d`, for moves paired with their inverses and constant weights `αᵢ ≥ 0` equal within each pair: positive weights on the frequencies, ...'"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/FourMovesSharp.lean:966",
+   "what": "The docstring of exists_test_minimalMoves states no bound.",
+   "fix": "'**The two-type test vectors**: `M + 3` levels give a nonzero `f` with `Re⟪P₀f, f⟫ ≥ L (M/(M + x)) ‖f‖²`, `L = (α² + (4 + √2)αβ + √2β²)/(4(α² + β²))`, `x = 2 + 2β²/(α² + β²)`.'"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/FourMovesSharp.lean:58-59",
+   "what": "SCOPE does not say that four lemmas generalise graduated ones: weightedAMGM_tsum_le (gabberGalilTorus_sum_le), re_inner_markovOp_zero_of_real (re_inner_markovOp_burgerMoves_zero), exists_test_of_seq (exists_test_burgerMoves_of_lt), TorusFamily.op_eq_of_uniform (TorusFamily.norm_op_eq_burgerMoves).",
+   "fix": "Add one sentence naming the four pairs. No proof to change."
+  }
+ ],
+ "after_graduation": [
+  {
+   "where": "lean-egf/kb/entries/0058-burger-torus-constants.md:7",
+   "status": "stale",
+   "what": "'the true value between that and about 0.023'",
+   "fix": "'superseded: the gap is at least 1807/94400 ≈ 0.01914 for every translation, and below 0.01947 at zero translations (EGF.SpectralGap.FourMovesSharp); the unit shears have norm exactly (1 + 2√2)/4 at zero translations'"
+  },
+  {
+   "where": "lean-egf/EGF/Quant/Families.lean:84",
+   "status": "stale, from an earlier target",
+   "what": "'T-egf-sg-cited-kesten has not graduated'",
+   "fix": "'Kesten's constants (`EGF.SpectralGap.CitedKesten`, conditional)'"
+  },
+  {
+   "where": "BurgerTorus.lean:67, EstimatorTorus.lean:78 and :81, CitedKesten.lean:1026, Alpha/Torus.lean:43, Quant/Families.lean:76, Quant/Alpha.lean:64, Quant/Universality.lean:51, Quant/LInfty.lean:41, Quant/PathAverage.lean:42",
+   "status": "still true, pointer optional",
+   "what": "quote 23/2640, 51/2378 or 0.9824815 as the constant of that file",
+   "fix": "see the hand-back report"
+  }
+ ],
+ "oq_178_a": "The proposed sentence is what minimalMoves_normGap_sharp and minimalMoves_gaps_sharp prove, for every translation. 'Between 0.01914 and 0.01947' is proved for the gap at zero translations and for the best translation-uniform gap; at a given b != 0 only the lower end is proved. The replacement should also retire the row's 'capping it at 1/8'."
+}

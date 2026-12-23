@@ -1,0 +1,42 @@
+{
+ "target": "T-egf-quant-lower-bound",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "theo:sampling_theorem",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial, disclosed. Statements unchanged since AUDIT-1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true: exit 0. The file was compiled to a temporary olean and compared with the olean built during round 1, before the edits: 127 constants each, same hash over all names, types and values. So no statement or proof changed and the axiom check of AUDIT-1 carries over."
+ },
+ "round_1": "All six file findings and the curation note are applied. The note is the replacement text of AUDIT-1 verbatim, once, in row theo:sampling_theorem.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LowerBound.lean:29",
+   "what": "Row (3) omits t >= 1, a hypothesis (ht) of le_of_tvDist_truncatedSample. It is needed: truncatedSample 0 is s_1, so at t = 0 the bound can fail.",
+   "fix": "Replace '(`t ≥ (ν(B) − ε)/κ`)' by '(`t ≥ (ν(B) − ε)/κ`, for `t ≥ 1`)'."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LowerBound.lean:52",
+   "what": "Checklist row (5) omits the conditions of lintegral_stopTime_ge_logb: p >= 2 and q >= 2 kappa > 0.",
+   "fix": "Replace '`Λ ≥ 2` in the logarithmic form (none on `Λ` in the series)' by '`Λ ≥ 2` in the logarithmic form (none on `Λ` in the series), with `p ≥ 2` and `q ≥ 2κ > 0` in `lintegral_stopTime_ge_logb`'."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LowerBound.lean:60",
+   "what": "SCOPE: the remark on the ratio lacks the condition now stated in HasQuantRate.two_sided. AUDIT-1 finding 2 gave the replacement for the declaration docstring only.",
+   "fix": "Replace 'For a policy of rate `K` the ratio of the two sides at `ν_M` is of order' by 'For a `λ`-preserving policy of rate `K`, `ε < 1` fixed and `M → ∞`, the ratio of the two sides at `ν_M` is of order'."
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "package": "T-egf-quant-lower-bound",
+ "target": "T-egf-quant-lower-bound",
+ "files": [
+  "scaffold/EGFScaffold/Quant/LowerBound.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "theo:sampling_theorem",
+   "tex_lines": [
+    179,
+    190
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.pushIter_le_pow_smul",
+    "EGF.GenerativeFlow.pathLaw_visit_le",
+    "EGF.GenerativeFlow.sampled_le_tail",
+    "EGF.GenerativeFlow.lintegral_stopTime_ge",
+    "EGF.GenerativeFlow.lintegral_stopTime_ge_of_visits",
+    "EGF.GenerativeFlow.lintegral_stopTime_ge_of_tvDist",
+    "EGF.GenerativeFlow.outflow_ge_of_isFlowMatching",
+    "EGF.GenerativeFlow.le_of_tvDist_truncatedSample",
+    "EGF.IsEGFPolicy.lintegral_stopTime_ge_conductance",
+    "EGF.GenerativeFlow.lintegral_stopTime_ge_series",
+    "EGF.GenerativeFlow.lintegral_stopTime_ge_log",
+    "EGF.IsEGFPolicy.lintegral_stopTime_ge_logb",
+    "EGF.factor_M_unavoidable",
+    "EGF.torus_factor_M_unavoidable",
+    "EGF.torus_step_budget_ge",
+    "EGF.torus_budget_ge",
+    "EGF.torus_budget_not_isLittleO",
+    "EGF.HasQuantRate.budget",
+    "EGF.HasQuantRate.two_sided",
+    "EGF.minimalMoves_two_sided",
+    "EGF.minimalMoves_side_by_side",
+    "EGF.preserving_side_by_side",
+    "EGF.edgeLogits_side_by_side",
+    "EGF.minimalMoves_anyWeights",
+    "EGF.LowerBoundRotation.lintegral_stopTime_eq",
+    "EGF.LowerBoundSteer.steer",
+    "EGF.LowerBoundSteer.conductance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "flow matching (main.tex:180-184)",
+     "here": "dropped",
+     "note": "kept only in outflow_ge_of_isFlowMatching; elsewhere any flow, any stopping density, F_init finite and non-zero"
+    },
+    {
+     "paper": "none (planned: lambda-preserving policy)",
+     "here": "added, weakened from the plan",
+     "note": "lam.bind pi <= lam, any measure lam, any Markov kernel; needed: LowerBoundSteer.steer"
+    },
+    {
+     "paper": "none (planned: F_init <= K lam)",
+     "here": "added",
+     "note": "stated on F_init/F_init(S)"
+    },
+    {
+     "paper": "none (planned: conductance class)",
+     "here": "added",
+     "note": "lam finite, lam-preserving moves closed under inversion, edge-symmetric 0 < a <= c_i <= A"
+    },
+    {
+     "paper": "none (planned: p >= 2 invertible moves)",
+     "here": "added, weakened from the plan",
+     "note": "lam-preserving measurable maps, no inverse; or lam pi <= L lam with L >= 2 (no condition on L in the series form)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No finding about the printed text: the bound of main.tex:187 is not contradicted, no corrections entry."
+   ],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "EGF.measure_sampled_le",
+  "EGF.lintegral_add_one_eq_tsum",
+  "EGF.sum_tsub_le_lintegral",
+  "EGF.sq_div_add_half_le_tsum",
+  "EGF.sq_div_le_lintegral",
+  "EGF.log_le_of_series",
+  "EGF.pow_floor_logb_le",
+  "EGF.normalize_eq_self",
+  "EGF.tsub_le_of_tvDist_le",
+  "EGF.GenerativeFlow.pathLaw_state",
+  "EGF.GenerativeFlow.visits_le",
+  "EGF.GenerativeFlow.visits_le_of_dominated",
+  "EGF.GenerativeFlow.truncatedSample_le_of_visits",
+  "EGF.IsEGFPolicy.visits_le_conductance",
+  "EGF.IsEGFPolicy.bind_le_of_weightPushSum_le",
+  "EGF.isFlowMatching_of_singleton",
+  "EGF.torusTarget_spec"
+ ],
+ "deviations_from_plan": [
+  "(2) proved with an extra + q/2: E tau >= q^2/(2 kappa) + q/2. This is an equality for the rotation of M points, every M >= 1 (E tau = (M+1)/2). Holds for any random index, not only stopping times.",
+  "(3) worked value 5.3955 at M = 10, eps = 1/100, instead of 4.9.",
+  "(4) factor a/A instead of (a/A)^2, i.e. exp(-2B) instead of exp(-4B): the normalization of lamHat cancels between F_init <= K lam and lamHat(B). Some factor < 1 is needed (LowerBoundSteer.conductance: E tau <= 11/6 < 2).",
+  "(5) the planned logarithmic bound is proved; the series form behind it is stronger and is attained on ZMod 3 (LowerBoundSteer.steer: 5/3). Also E tau >= q(n-1) when L >= 2 and kappa L^n <= q.",
+  "The plan's sentence 'the order M is right up to the factor log(1/eps)/gap' is not what the graduated upper bound gives at the hard target: it carries log(||phi||/eps) with ||phi|| <= sqrt(M-1), so the ratio is of order K log(sqrt(M-1)/eps), log M included (HasQuantRate.two_sided). This is a remark in the roadmap, not a planned theorem, so no Prop and refutation is recorded."
+ ],
+ "side_by_side_T2": {
+  "data": "minimal four moves, F_init = lam, target torusTarget 2 10 = 10 1_band lam, eps = 1/100",
+  "uniform": [
+   "5.3955",
+   "6521.005"
+  ],
+  "preserving_nonconstant_a_1_8": [
+   "5.3955",
+   "13071.005"
+  ],
+  "edge_symmetric_A_over_a_2": [
+   "2.94525",
+   "27721.005"
+  ],
+  "any_weights": [
+   "2.37",
+   null
+  ],
+  "step_budget_at_TV_2_100_uniform": [
+   "t >= 10",
+   "t = 652100 suffices"
+  ]
+ },
+ "checks": "Before the proofs, 30000 random chains on 2 to 6 points (plain Python, not kept): smallest ratio E tau / bound = 1.000 for (2), (4) with the ratio max/min of sum c, and the series of (5); (2) used on conductance weights gives 0.84 and on any weights 0.71, so it fails there.",
+ "kb_proposals": [
+  "Lower bounds on E tau: a uniform bound kappa on the visits (mu0 pi^n)(B) gives q^2/(2 kappa) + q/2 for any random time (EGF.sq_div_le_lintegral); torusTarget d M is the hard target; ZMod 3 with moves x +- 1 and weights up t is a one-parameter family of exact flows"
+ ],
+ "notes": "status is partial because theo:sampling_theorem itself is certified in EGF/Sampling.lean and this file adds unprinted lower bounds; everything planned is proved. Imports EGF.* and Mathlib only. The axiom list was collected over all 127 constants of the built module. Open, not claimed: whether a/A is the best factor in (4), whether log M is attained for large M in (5), whether the gap, log(1/eps) or log M factors of the upper bounds are needed."
+}

@@ -75,10 +75,10 @@ the kernel re-checks every one (`_report` by `decide +kernel`). Nothing ported f
 
 | family | N1 lower, every `b` | N2 lower, every `b` | N3 lower, every `b` | upper at `b = 0` | exact | theorems |
 |---|---|---|---|---|---|---|
-| ST4 | 23/2640 | 23/2640 | | 321/8296 (N1, N2, radius) | | `ablST4_bounds`, `ablST4_paper` |
+| ST4 | 23/2640 | 23/2640 | | 321/8296 (N1, N2, radius) | | `ablST4_bounds`, `ablST4_paper`; sharper: `ablST4_sharp` |
 | ST4-zero | | at `b = 0`: `23/2640 ≤ 1 − ‖P₀‖` | | `1 − ‖P₀‖ ≤ 321/8296` | | `ablST4Zero_bracket` |
 | ST2 | 51/68962 | none: `‖P_b‖ = 1` | `m = 2`, 51/38048 | 321/8296 (N1) | `‖P_b‖ = 1` | `ablST2_bounds`, `ablST2_paper`, `twoMoves_summablyMixing` |
-| TU4 | 51/2378 | 51/2378 | | 202/2367 | | `ablTU4_bounds`, `ablTU4_paper` |
+| TU4 | 51/2378 | 51/2378 | | 202/2367 | | `ablTU4_bounds`, `ablTU4_paper`; exact at `b = 0`, `(3 − 2√2)/4`: `ablTU4_sharp` |
 | Sanov4 | 51/2378 | 51/2378 | | 218/1029 | | `ablSanov4_bounds`, `ablSanov4_paper` |
 | ST8 | 51/4756 | 51/4756 | | 1055/10272 | | `ablST8_bounds`, `ablST8_paper` |
 | ST16 | 51/9512 | 51/9512 | | 943/9724 | | `ablST16_bounds`, `ablST16_paper` |

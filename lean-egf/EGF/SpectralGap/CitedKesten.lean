@@ -1025,7 +1025,8 @@ theorem norm_markovOp₀_minimalMoves_le_rho (hB : BekkaTorusRegular)
 
 /-- **(5) `‖P_b‖ < 0.9824815`** for EGF's four moves `{S^{±1}, T^{±1}}`, uniform weights `1/4`,
 every translation `b`, on `L²₀(𝕋²)`: `¾ · 0.976642 + ¼ = 0.9824815`. Conditional on
-`BekkaTorusRegular` and `PardoPSL2Bound`. -/
+`BekkaTorusRegular` and `PardoPSL2Bound`. Superseded without hypotheses by
+`EGF.minimalMoves_normGap_sharp` (`92593/94400`). -/
 theorem norm_markovOp₀_minimalMoves_lt (hB : BekkaTorusRegular) (hP : PardoPSL2Bound)
     (b : Fin 4 → UnitAddTorus (Fin 2)) :
     ‖markovOp₀ ℂ (fun _ : Fin 4 => (1 / 4 : ℝ)) (fun i => measurePreserving_torusAffine

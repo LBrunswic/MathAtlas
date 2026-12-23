@@ -64,7 +64,8 @@ Constants below: uniform weights `1/4`, **every translation `b`**; one-sided gap
 
 `theo:spectral_gap_tori` is unmarked: Theorem 5 (both directions, any countable `H`, any `d`) is
 not proved; `:818`'s conclusion is proved for the named families only. Weights are constant.
-The constants are what the method proves, not the gaps' values: the roadmap's `1/512`, `1/4608`
+The constants are what the method proves, not the gaps' values. Sharper for the minimal moves and the
+unit shears: `EGF.SpectralGap.FourMovesSharp` (`1807/94400`, `(3 − 2√2)/4`). The roadmap's `1/512`, `1/4608`
 and the addendum's `1/128`, `1/512` hold and are weaker (`_planned`); `3 − 2√2` (parameter
 `s = 2 + √2`) is the best the sum form with the quadratic Claim 2 gives (equality at
 `ν(A ∪ B) = ν(C ∪ D)`, `εᵢ = (√2 − 1)‖f‖/2`: a remark, not formalized); upper bounds on the gaps
