@@ -1842,20 +1842,21 @@ id = "T-egf-alpha-head-pilot"
 title = "CPU pilot: a softmax head with edge-symmetric logits (explicit invariant measure, certified gap) against the ordinary head and uniform weights, small networks on 𝕋²"
 stream = "repro"
 kind = "repro"
-status = "active"
+status = "done"
 owner = "experimenter"
 priority = 7
 depends = ["T-egf-alpha-conductance", "T-egf-alpha-torus", "T-egf-quant-alpha", "T-egf-ablation-generators-gaps"]
 evidence = "Added by the planning run of 2026-12-23 (DEC-303, DEC-305: a new experiment, not a reproduction of a figure). CPU only (scripts/guard.py without --gpu), so it does not wait for the GPU. QUESTION: what does putting the policy in the certified class cost or gain, at equal size, in exact TV, 𝔼τ and training stability? A pilot is meaningful for this PAIRED comparison (same seeds, sizes and steps, exact TV on a grid) and not for absolute quality: it does not compare with Table nll or the 4x128 results. HEAD (new option model.alpha.head = edge_symmetric, reusing the alpha MLP q): s_i(x) = ½ (u_i(x) + u_{bar i}(Φ_i x)), u = B tanh(q/B), α = softmax(s); then s_i(x) = s_{bar i}(Φ_i x) and |s| ≤ B, the hypotheses of EGF.Alpha.Conductance; it needs Φ_{bar i} = Φ_i⁻¹ exactly, so tie_inverse = true in ALL arms. Unit tests before any run: the edge symmetry; h ∝ Σ_i exp(s_i) invariant on the grid (transfer residual); the closed-form inflow with the new head. The head re-evaluates q at Φ_i x: measure its cost per step first. ARMS, forward parameterization: free softmax; edge-symmetric with B = 0.5, 2 and 8 (certified factor e^{−2B}: 0.37, 0.018, 1e−7, so the B = 8 certificate is empty in practice: say so); uniform weights α = 1/4 (f_out* alone trained). BASE: minimal four moves, targets checkerboard and two spirals, nets 2x64, periodic encoding, B = 128 paths per direction, t_max 20, kappa batch 512, b 10, R 0.01, 10000 steps, lr 1e-3, 3 seeds: 30 runs. MEASURED by the planner on node1 at load 32 to 40 (4 threads): 39 ms a step for the free head at this size, so about 6.5 min a run; the paper-size base (4x128, B 256, t_max 50) took 1.5 s a step on 8 threads, about 8.5 h a run, so it is out of reach on CPU. The cost of the edge-symmetric head is not measured. If the queue would exceed 8 h, drop the two-spirals target first, then a seed. At most 8 threads in all: other loops build Lean here. GATE, fixed in the config before the queue: the free head must reach exact TV ≤ 0.30 on the checkerboard for 2 of 3 seeds (the 4x128 base: 0.097 ± 0.034); otherwise double the steps once, else stop and report that the size is too small. REPORT: exact TV, NLL, 𝔼τ and F_out*(S), truncated fraction, transient collapses, per arm with paired differences; the realised logit range and the certified gap with its declaration (EGF.Alpha.Torus: 23/2640 · e^{−2B}; T-egf-sg-four-moves-sharp's constant if graduated); 𝔼τ beside the certified upper bound, which concerns a constructed flow of the same policy and NOT the trained f_out*: never read it as a guarantee on the trained sampler. No significance claim from 3 seeds beyond the paired differences. results/T-egf-alpha-head-pilot/, REPORT.md generated from CSVs. The GPU version is T-egf-alpha-head. INTERIM (planning run of 2026-12-23, 08:15; read from the runs' eval.json, no reading): exact TV on the checkerboard, seeds 0 and 1: free 0.166, 0.170; edge-symmetric B = 0.5: 0.149, 0.403; B = 2: 0.183, 0.195; B = 8: 0.145, 0.221; uniform 0.480, 0.472; free, seed 2: 0.184. Seed 2 of the other arms is still to run. RESULT (2026-12-23, egf-reproduction 0f064b6, results/T-egf-alpha-head-pilot/REPORT.md; queue ended 11:46 UTC, 20 of 30 runs, two-spirals seeds 1 and 2 dropped by the 8 h rule). Gate passed. Checkerboard, 3 seeds, verdicts of the committed rule, head minus free: exact TV and NLL no difference beyond seed noise for B = 0.5, 2, 8 (TV 0.238, 0.170, 0.173 against 0.173); E tau lower for B = 0.5 (-0.262), noise for B = 2, higher for B = 8 (+0.042); uniform weights worse in TV (0.472) and NLL. B = 2 reached TV 0.30 later in all three seeds. B = 0.5 seed 1 (TV 0.403) stayed near the zero flow until about step 9000 and was still improving at the end: seen after the fact, cause not identified. Not shown: equivalence (paired sd in TV 0.04 to 0.145), significance, anything at 4x128; two spirals has one seed and no verdict. The spectral gap was not measured."
 added = "2026-12-23"
 proposed_by = "egf-planner (planning run of 2026-12-23)"
+commit = "c43f06be"
 
 [[target]]
 id = "T-egf-alpha-policy-diagnostic"
 title = "What trained policies look like (CPU, checkpoints only, no training): invariant density, distance to the three certified classes, spectral gap on a grid, and 𝔼τ against the lower bounds, for the finished 𝕋² and S² runs"
 stream = "repro"
 kind = "repro"
-status = "planned"
+status = "active"
 owner = "experimenter"
 priority = 8
 depends = ["T-egf-quant-lower-bound", "T-egf-alpha-head-pilot"]
@@ -1996,7 +1997,7 @@ id = "T-egf-alpha-source-head-pilot"
 title = "CPU pilot: the reversed parameterization with a uniform backward policy (one scalar network) against uniform forward weights and the free head, on targets of growing concentration M on 𝕋²: does 𝔼τ grow like M for uniform forward weights only?"
 stream = "repro"
 kind = "repro"
-status = "planned"
+status = "ready"
 owner = "experimenter"
 priority = 8
 depends = ["T-egf-alpha-head-pilot", "T-egf-quant-source-head", "T-egf-quant-uniform-cost"]
