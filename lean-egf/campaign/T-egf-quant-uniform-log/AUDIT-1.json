@@ -1,0 +1,242 @@
+{
+ "target": "T-egf-quant-uniform-log",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:sampling_theorem",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, as it must be: the printed theorem is certified in EGF/Sampling.lean and none of this is printed. All main statements read against their elaborated form; docstrings match except as listed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true: rc 0, no output, 14 s. #print axioms on the 39 declarations of REPORT.items and 3 more: 42 of 42 give propext, Classical.choice, Quot.sound. The word sorry occurs once, in the docstring heading."
+ },
+ "checks": {
+  "least_time": "leastTime (EGF/Quant/UniformCost.lean:1228) is the infimum of E tau over every GenerativeFlow (Markov policy, finite outflow) with the given policy and every measure F_term, subject to TV(s_tau, nu) <= eps; only the ratio F_out/(F_term + F_out) enters, so all measurable stopping probabilities are reached. For eps > 0 the set is not empty and has a member of finite E tau: leastTime_shearKernel_le exhibits the flow of hasQuantSampler_clipped_uniform. Hence the limit statement is not trivial. The Theta statement uses toReal and is safe for the same reason.",
+  "exact_sampling": "Which notion: the lower-bound statements concern exact SAMPLING (law of s_tau = target), with flow matching not assumed; the state-dependent flow is both exactly flow matching and exactly sampling, and square_table says so. The implication 'exact => E tau = infinity' is true, but its hypothesis is unsatisfiable. By hand, not in Lean: let s be the stopping probability, P the (self-adjoint, lambda-preserving, ergodic, with a gap) transfer, q the density of the occupation measure, v = (1 - s)q, nu = M 1_B, and suppose s_tau has law nu. (a) s is not a.e. 0 (else the sample is the initial state, of law lambda), so by ergodicity tau < infinity a.s. and s q = nu. (b) q = 1 + Pv; on {q = infinity} s = 0 and v = infinity, so this set contains its images by all the moves, hence is null or full, and full would give s = 0 a.e.; so q, v are finite a.e. and v = phi + Pv with phi = 1 - nu. (c) Let h in L^2_0 solve h - Ph = phi. For the hitting time T_K of {h < -K}, optional stopping at T_K wedge n and v >= 0 give v(x) >= h(x) + K P_x(T_K <= n) - E_x|h(X_n)|1{T_K > n}. If {h < -K} is not null, T_K < infinity a.s. and the last term tends to 0 in L^1(lambda) (the h(X_n) have one law), so v >= h + K a.e. If h were not essentially bounded below this holds for every K and v = infinity, against (b). So h >= -K for some K, and (h + K) lambda is a finite, exactly flow-matching outflow: it samples nu exactly with E tau < infinity, against square_uniform_leastTime. So for M > 9.0527... no flow with this policy samples the target exactly, in any mean time. The Lean content is not empty: its contrapositive (no flow with finite E tau is exact) has satisfiable hypotheses. Only the wording 'have infinite E tau when exact' misleads. Consistent with EGF/Quant/Exact.lean (Rost's exact rule is not a stationary stopping probability).",
+  "threshold": "log 2/(4g) = 9.052725; log 2/g = 36.2109 < 36.24 = 4 * 9.06. Asymptotic ratio of the slopes 9.0527: right.",
+  "scales": "Leaving probability <= 1/4 per step (weight 1/4 on one shear), so at least 4 steps per halving. Monte Carlo at eta = 1/2: mean exit time from scale k = 0, 10, 20, 40 is 14.9, 172, 331, 646, i.e. 15.8 steps per scale; at eta = 1/10, 71 per scale against the 20 of the bound. The bound is true and not sharp.",
+  "two_sided": "On a grid of M and eps in both ranges, corners included: lower formula/(M log(1/eps)) >= 0.0602 (claimed 1/20), upper formula/(M log(1/eps)) <= 28.53 (claimed 33).",
+  "numbers": "k = 155, a = 1/50, n = 5942 (needs 5940.64), log10(1/eps) needed 99.80: 290.97. k = 7, a = 1/7, n = 702 (needs 701.72): 2184.37. Upper: ceil(686.67) = 687, 73185.89. 33.129, 2229.51 and 16.34 are the graduated values, at the same data.",
+  "crossover": "At M = 10: square_lintegral_stopTime_ge_scales is negative at 10^-51 (-1.5), 31.1 at 10^-57, 34.2 at 10^-57.5; square_dual_bound with N, k, a optimized is 30.2 at 10^-29 and 36.3 at 10^-30, and already 174 at 10^-51. So 10^-51 is right for neither. Remark, no change needed: square_dual_bound would give about 505 instead of 290 (k = 155, N = 5678) and about 3482 instead of 2184 (k = 11, N = 608).",
+  "table": "square_table: same four moves, zero translations, source volume, squareTarget 10, TV = half the L^1 norm in all lines; eps = 1/100, 10^-100 and equality of laws are visibly distinct.",
+  "lazy": "1/(2 eta) on both sides, for M >= 10 and eps <= (2 eta/M)^100 or M >= 20 and eps <= (2 eta/M)^12; the range of eps shrinks with eta, disclosed. gap in [2 eta g, 2 eta] gives g/gap <= 1/(2 eta) <= 1/gap, so the order is M log(1/eps)/gap with constants g/20 and 33: the claim that 1/gap is needed along the family is supported by both sides.",
+  "source_head": "SourceHead.lean:56 needs no change: its row gives upper bounds for one flow at eps = 1/100, 2229.51 and 257993, which this file does not alter; lines 60-66 stay true as well.",
+  "curation": "The REPORT note stands verbatim once in the row and the two replaced sentences are applied once each. After graduation references/egf-spectral-gap/SYNTHESIS.md:1229 (V5, open) may be updated by the master; not part of this target.",
+  "scope": "git status: in lean-egf only the two dispatched Quant targets (scaffold files and campaign directories); EGF/, kb/ and docs unchanged; other untracked files are in lean-gx and lean-lorentz, other loops' work."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean:68-71",
+   "what": "The numerical crossover 10^-51 is wrong: about 10^-57 for the _scales form, about 10^-30 for square_dual_bound. Also in REPORT.limits.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean",
+     "lines": "69-72",
+     "old": "threshold the bound is useful only for very small `ε`: at `M = 10` it exceeds the graduated `33.129`\nonly for `ε` about `10⁻⁵¹` and below (numerically), and at `ε = 1/100` the graduated bound is the\none in the table. The two eventual slopes are a factor `(M − 1)(2 log 2)/(2g(4M − log 2/g))`\napart, `≈ 9.05` as `M → ∞`; the limit",
+     "new": "threshold the bound is useful only for very small `ε`: at `M = 10` (numerically, not proved) the\nform `square_lintegral_stopTime_ge_scales` exceeds the graduated `33.129` only for `ε` about `10⁻⁵⁷`\nand below, and `square_dual_bound`, with `N`, `k`, `a` optimized, for `ε` about `10⁻³⁰` and below;\nat `ε = 1/100` the graduated bound is the one in the table. The two\neventual slopes are a factor `(M − 1)(2 log 2)/(2g(4M − log 2/g))` apart, `≈ 9.05` as `M → ∞`; the\nlimit"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "124",
+     "old": "At M = 10 the new bound exceeds 33.129 only for eps around 10^-51 and below (numerical evaluation of the formula, not proved)",
+     "new": "At M = 10 square_lintegral_stopTime_ge_scales exceeds 33.129 only for eps around 10^-57 and below, square_dual_bound with N, k, a optimized for eps around 10^-30 and below (numerical evaluation of the formulas, not proved)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean:49, 1810, 1926; curation note",
+   "what": "'Every exact flow has E tau = infinity' has an unsatisfiable hypothesis (checks.exact_sampling), and the prose suggests that such flows exist. State it as non-existence with finite E tau, and disclose.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean",
+     "lines": "67-69",
+     "old": "time\nspent in the square with the `L²` mixing time, and is not claimed to be sharp). At `M` close to the\n",
+     "new": "time\nspent in the square with the `L²` mixing time, and is not claimed to be sharp). The statements on\nexact sampling (law of `s_τ` equal to the target) say that no flow with this policy and `𝔼τ < ∞`\ndoes it; they do not say that one with `𝔼τ = ∞` exists. By hand, not in Lean, none does\n(`campaign/T-egf-quant-uniform-log/AUDIT-1.json`, `checks.exact_sampling`). At `M` close to the\n"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean",
+     "lines": "49",
+     "old": "| `10` | `0` | **`∞`** | — | 16.34, exact |",
+     "new": "| `10` | `0` | **`∞`** (no flow with `𝔼τ < ∞` is exact) | — | 16.34, exact |"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean",
+     "lines": "1810",
+     "old": "* every flow with this policy that samples the target exactly has `𝔼τ = ∞`;",
+     "new": "* no flow with this policy and `𝔼τ < ∞` samples the target exactly (stated: exact ⟹ `𝔼τ = ∞`);"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean",
+     "lines": "1926-1927",
+     "old": "target, `𝔼τ ≥ 290` within `10⁻¹⁰⁰`, `𝔼τ = ∞` if the sample is exact; one such flow is within\n  `1/100` with `𝔼τ ≤ 2229.51`.",
+     "new": "target, `𝔼τ ≥ 290` within `10⁻¹⁰⁰`, and none with `𝔼τ < ∞` samples it exactly (stated:\n  exact ⟹ `𝔼τ = ∞`); one such flow is within `1/100` with `𝔼τ ≤ 2229.51`."
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "103",
+     "old": "and every flow with this policy that samples the target exactly has E tau = infinity (EGF.square_uniform_leastTime)",
+     "new": "and no flow with this policy and finite E tau samples the target exactly (EGF.square_uniform_leastTime)"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "103",
+     "old": ">= 290 within 10^-100, and have infinite E tau when exact (EGF.square_table)",
+     "new": ">= 290 within 10^-100, and are never exact with finite E tau (EGF.square_table)"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "134",
+     "old": "and every flow with this policy that samples the target exactly has E tau = infinity (EGF.square_uniform_leastTime)",
+     "new": "and no flow with this policy and finite E tau samples the target exactly (EGF.square_uniform_leastTime)"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "134",
+     "old": ">= 290 within 10^-100, and have infinite E tau when exact (EGF.square_table)",
+     "new": ">= 290 within 10^-100, and are never exact with finite E tau (EGF.square_table)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json plan_checked, kb_proposals[1]",
+   "what": "'4 steps per scale on average' is a lower count, not the average (about 16). Also UniformLog.lean:36: which of T^{+-1} stays in the square depends on the point.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "114",
+     "old": "so each scale lasts 4 steps on average, not 1.",
+     "new": "so the bound counts 4 steps per scale, not 1 (a lower count: about 16 in simulation)."
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "131",
+     "old": "therefore leaves a scale (halving of the square) only after 4 steps on average.",
+     "new": "therefore needs at least 4 steps on average to leave a scale (halving of the square); about 16 in simulation."
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean",
+     "lines": "36",
+     "old": "(planned `k + 1`: here one of `T^{±1}` never leaves a square)",
+     "new": "(planned `k + 1`; here, at each point of a square, one of `T^{±1}` stays in it)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml row theo:sampling_theorem",
+   "what": "'both bounds' is ambiguous after the instances and the table, and M >= 10, resp. M >= 20 are missing.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "103",
+     "old": "both bounds are multiplied by 1/(2 eta), for epsilon <= (2 eta/M)^100, resp. (2 eta/M)^12 (EGF",
+     "new": "the two bounds M log(1/epsilon)/20 and 33 M log(1/epsilon) are multiplied by 1/(2 eta), if M >= 10 and epsilon <= (2 eta/M)^100, or M >= 20 and epsilon <= (2 eta/M)^12 (EGF"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "134",
+     "old": "both bounds are multiplied by 1/(2 eta), for epsilon <= (2 eta/M)^100, resp. (2 eta/M)^12 (EGF",
+     "new": "the two bounds M log(1/epsilon)/20 and 33 M log(1/epsilon) are multiplied by 1/(2 eta), if M >= 10 and epsilon <= (2 eta/M)^100, or M >= 20 and epsilon <= (2 eta/M)^12 (EGF"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml row theo:sampling_theorem; UniformLog.lean:24",
+   "what": "g is a certified lower bound of the gap, not the gap; the note later uses both.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "103",
+     "old": "g = 1807/94400 the certified spectral gap.",
+     "new": "g = 1807/94400 a certified lower bound of the spectral gap at uniform weights."
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "134",
+     "old": "g = 1807/94400 the certified spectral gap.",
+     "new": "g = 1807/94400 a certified lower bound of the spectral gap at uniform weights."
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean",
+     "lines": "24",
+     "old": "Notation: `g = 1807/94400`, the certified gap at uniform weights; `L₀` the transfer on `L²₀(λ)`;",
+     "new": "Notation: `g = 1807/94400`, a certified lower bound of the gap at uniform weights; `L₀` the transfer\non `L²₀(λ)`;"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json kb_proposals[0]",
+   "what": "The bound is not 'the integral of min(w,W)': the terms 1/(1-b), W eps and the factor (1-b)W are missing.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "130",
+     "old": "so Dynkin's inequality bounds E tau from below by the integral of min(w,W) against the target law (EGF",
+     "new": "so, for F_init = lam, b < 1 and a sample within eps of nu in total variation, Dynkin's inequality gives (1-b)W(E tau - 1) >= int min(w,W) dnu - 1/(1-b) - W eps (EGF"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json graduated_docstring_edits[1]",
+   "what": "First new line is 101 columns.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "158",
+     "old": "is not settled here (for the square at\\nzero translations see `EGF.square_uniform_two_sided`, `EGF.leastTime_shearKernel_two_sided`,\\n",
+     "new": "is not settled here (for the square\\nat zero translations see `EGF.square_uniform_two_sided`, `EGF.leastTime_shearKernel_two_sided`,\\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean:1557",
+   "what": "Stale comment: the code proves 23/10 and 299/100.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean",
+     "lines": "1557",
+     "old": "  -- `m ≥ 2.07` in the first range, `m ≥ 2.77` in the second",
+     "new": "  -- `m ≥ 2.3` in the first range, `m ≥ 2.99` in the second"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json instance.main",
+   "what": "The flux bound at 10^-100 is 33.85; 33.9 rounds a lower bound up.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/REPORT.json",
+     "lines": "119",
+     "old": "(graduated flux bound there: 33.9)",
+     "new": "(graduated flux bound there: 33.85)"
+    }
+   ]
+  }
+ ],
+ "edits_checked": "Every old string matches exactly once; REPORT.json and curation.toml still parse and the note stays verbatim in the row; the edited Lean file typechecks with warnings as errors."
+}

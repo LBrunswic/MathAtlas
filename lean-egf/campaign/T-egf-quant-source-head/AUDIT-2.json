@@ -1,0 +1,70 @@
+{
+ "target": "T-egf-quant-source-head",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "file_verdict": "clean",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:backward_policy",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, as in round 1. No Lean statement changed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the edited file: clean. #print axioms was run in round 1; the edits since are to docstrings only."
+ },
+ "checks": {
+  "edits": "Every AUDIT-1 edit to SourceHead.lean and REPORT.json is present once, verbatim; the edited passages reread in place are true.",
+  "curation": "papers/egf/certificate/curation.toml, row theo:backward_policy: the note is the REPORT text with the tag '2026-12-23; ' and is true. Against HEAD the file differs only by this text appended to that row's notes. In the gap clause lambda finite is not said but follows from V >= m > 0 with V PV integrable. The note names EGF/Quant/SourceHead.lean, a path that exists only after graduation: commit them together.",
+  "held_edits": "Not applied, as announced; each old text matches once. Wording: F1, F2."
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "where": "REPORT.json docstring_edits_proposed[1] (held edit to EGF/Quant/ExactSteering.lean)",
+   "what": "Still the first wording, 'the inverse moves are used (with an error eps they are, ...)', which says the opposite of what is meant. The replacement in AUDIT-1 (F4) was not copied into the REPORT, and AUDIT-1 gave no edit of the REPORT for it.",
+   "fix": "Put the AUDIT-1 replacement in the REPORT, so that the text applied at graduation is the audited one.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "docstring_edits_proposed[1].old",
+     "old": "\"old\": \"Four independent translations (inverses not tied) are not covered: the inverse moves are\\nused.\"",
+     "new": "\"old\": \"Four independent translations (inverses not tied) are not covered: the inverse moves are\\nused. The equality\""
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "docstring_edits_proposed[1].new",
+     "old": "\"new\": \"Four independent translations (inverses not tied) are not covered: the inverse moves are\\nused (with an error `ε` they are, `EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).\"",
+     "new": "\"new\": \"Four independent translations (inverses not tied) are not covered: the inverse moves are\\nused. From `F_init = λ`, and with an error `ε`, they are covered by another flow\\n(`EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).\\nThe equality\""
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "where": "REPORT.json docstring_edits_proposed[0] (held edit to EGF/Quant/LowerBound.lean)",
+   "what": "The sentence is true, but applied as written it leaves a line of 135 columns, since the replaced text is followed by more on the same line. AUDIT-1 wrongly said it could be applied as written.",
+   "fix": "Take the rest of the sentence into the edit and wrap. No change of wording.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "docstring_edits_proposed[0].old",
+     "old": "\"old\": \"with another constant (`EGF.minimalMoves_three_lengths`,\\n`EGF/Quant/ExactSteering.lean`).\"",
+     "new": "\"old\": \"with another constant (`EGF.minimalMoves_three_lengths`,\\n`EGF/Quant/ExactSteering.lean`). `ν_M` is one bad target: smaller times for other targets `≤ Mλ`\\nare not excluded. Nothing is ported from GFNBounds.\""
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "docstring_edits_proposed[0].new",
+     "old": "\"new\": \"with another constant (`EGF.minimalMoves_three_lengths`,\\n`EGF/Quant/ExactSteering.lean`), and at every translation, with an error `ε`\\n(`EGF.minimalMoves_sourceHead_two_sided`, `EGF/Quant/SourceHead.lean`).\"",
+     "new": "\"new\": \"with another constant (`EGF.minimalMoves_three_lengths`,\\n`EGF/Quant/ExactSteering.lean`), and at every translation, with an error `ε`\\n(`EGF.minimalMoves_sourceHead_two_sided`, `EGF/Quant/SourceHead.lean`).\\n`ν_M` is one bad target: smaller times for other targets `≤ Mλ` are not excluded.\\nNothing is ported from GFNBounds.\""
+    }
+   ]
+  }
+ ]
+}

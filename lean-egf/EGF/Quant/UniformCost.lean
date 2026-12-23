@@ -72,7 +72,9 @@ square is not determined. (2) concerns zero translations and one target: nothing
 square at other translations. Only `θ ≤ 1/8` is proved, not equality. `worstTime` is a supremum over
 targets, its lower bound the graduated band target's. The order in `M` is settled on `𝕋^d`, from
 `F_init = λ`, for a fixed policy with `λπ = λ` and a norm gap and a fixed `ε`, not for every policy
-with a rate (`HasQuantRate`); the dependence on `ε` and on `g` is not: the constant of (3) contains
+with a rate (`HasQuantRate`); the dependence on `ε` and on `g` is not settled here (for the square
+at zero translations see `EGF.square_uniform_two_sided`, `EGF.leastTime_shearKernel_two_sided`,
+`EGF/Quant/UniformLog.lean`): the constant of (3) contains
 `log(1/(εg))/(2g)`, so for bounded `M` and `g → 0` it is not better than the graduated rate
 `M log(‖φ‖₂/ε)/g`. The splits `(222, 230.5)` and `(240, 255.3)` are chosen near the optimum of the
 bound, not of `𝔼τ`. Nothing is ported from GFNBounds.

@@ -1070,7 +1070,8 @@ reviewer.
 | ‖φ‖₂ when f_init = 1 | ≤ √(M − 1) (∫f_term² ≤ M) | `[D]` |
 | example: f_init = 1, M = 10, ε = 0.01 | T + 1 = 652, E τ ≤ 6521, t_max ≈ 6.5·10⁵ for a further 0.01 | `[D]`, computed |
 
-**Lower bounds and optimality (V5).** Confidence low. The question is open.
+**Lower bounds and optimality (V5).** Confidence low. The question is open in general; one case is
+settled since (the row V5 of the table V1–V5).
 - With π = Π, i.i.d. resampling from λ (a perfect gap), the minimal exact E τ is
   ess sup(f_term − f_init)⁺, the rejection-sampling constant. So V2's factor M is unavoidable, and
   log(1/ε)/(1 − c) is what a slow chain adds `[D rost1971markoff and beveridge2010exit notes]`.
@@ -1226,12 +1227,15 @@ norm gap.
 | **V2** E τ ≤ M(T+1)+1, T+1 = N₀⌈log(‖φ‖₂/ε)/log(1/c)⌉ | **structurally confirmed, formula derived**; tight for the construction | `[V]` identity, `[D]` formula | levin2008markov Lemma 10.5; brunswic2026universality Thms 1, 20; morozov2025revisiting Prop. 3.12 |
 | **V3** 𝕋² numbers | **derived** at c = 1 − 23/2640 (not 1 − 1/4608) | `[D]` | the table above |
 | **V4** P(τ > t_max) ≤ E τ/t_max | **trivially true**; no sharper tail in any source | `[D]` | — |
-| **V5** is O(log(1/ε)/gap) the right order? | **open**; M unavoidable; exact rules cost an L^∞ quantity, possibly infinite for EGF | `[V]` finite chains, `[D]` EGF | beveridge2010exit, levin2008markov Ch. 24, choi2018hitting, korolev2026stop |
+| **V5** is O(log(1/ε)/gap) the right order? | **settled in one case** (2026-12-23, `EGF/Quant/UniformLog.lean`): for the minimal four moves of 𝕋² at zero translations, uniform weights, F_init = λ and the uniform law on the centred square of density M, the least 𝔼τ within ε is of order M log(1/ε) on both sides, for M ≥ 10 and ε ≤ M^(−100) or M ≥ 20 and ε ≤ M^(−12) (`EGF.square_uniform_two_sided`), and with weights η/2 on each of T^{±1}, (1 − η)/2 on each of S^{±1}, 0 < η ≤ 1/2, both sides gain the factor 1/(2η), which is of the order of 1/gap, for M ≥ 10 and ε ≤ (2η/M)^100 or M ≥ 20 and ε ≤ (2η/M)^12 (`EGF.leastTime_shearKernel_two_sided`); **open** for other targets, translations and policies; M unavoidable; exact rules cost an L^∞ quantity, possibly infinite for EGF | `[V]` finite chains, `[D]` EGF | beveridge2010exit, levin2008markov Ch. 24, choi2018hitting, korolev2026stop |
 
 ### What the literature does not settle (quantitative)
 
 1. **An L^∞ bound on Gφ for EGF**, or an explicit φ with ess inf Gφ = −∞ on 𝕋².
    - The non-existence of exact outflows for some bounded f_init is `[D, non-constructive]`.
+   - Since then (2026-12-23) φ = 1 − M 1_B, B the centred square of density M ≥ 9.06, is explicit for the
+     minimal four moves at uniform weights and zero translations: if ess inf Gφ > −∞, (Gφ + a)λ would be
+     a finite exact outflow (`EGF/Quant/Exact.lean`), against `EGF.square_uniform_leastTime` `[D]`.
    - A reader conjectures a log(1/dist) singularity of Gφ at finite invariant orbits, such as the
      fixed point 0 of linear SL₂(ℤ) moves `[D, heuristic]`.
 2. **Lower bounds on E τ for ε-approximate rules from L² densities.** Every published lower bound

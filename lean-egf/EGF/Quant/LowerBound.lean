@@ -68,11 +68,15 @@ all outflows is not determined here. For a `λ`-preserving policy of rate `K`, `
 `K log(√(M − 1)/ε)`, so the upper bound of a rate is `M log M` in `M`, not `M`. That
 `log M` is not needed on `𝕋^d` from `F_init = λ`, for a fixed policy with `λπ = λ` and a norm gap of
 the transfer on `L²₀(λ)`, and a fixed `ε` (`EGF.worstTime_isTheta`, `EGF/Quant/UniformCost.lean`);
-whether the gap or `log(1/ε)` is needed is not settled here. Nor is it whether `a/A` is the best
-factor in (4). The order `log M` of (5) is attained for the minimal four moves of `𝕋²` at paired
+whether the gap or `log(1/ε)` is needed is not settled here: for the minimal four moves at zero
+translations and one explicit target of density `M ≥ 9.06`, `log(1/ε)` is needed, and `1/gap` along
+one family of weights (`EGF.square_uniform_leastTime`, `EGF.leastTime_shearKernel_two_sided`,
+`EGF/Quant/UniformLog.lean`). Nor is it settled whether `a/A` is the best factor in (4). The order `log M` of (5) is attained for the minimal four moves of `𝕋²` at paired
 translations, with another constant (`EGF.minimalMoves_three_lengths`,
-`EGF/Quant/ExactSteering.lean`). `ν_M` is one bad target: smaller times for other targets `≤ Mλ`
-are not excluded. Nothing is ported from GFNBounds.
+`EGF/Quant/ExactSteering.lean`), and at every translation, with an error `ε`
+(`EGF.minimalMoves_sourceHead_two_sided`, `EGF/Quant/SourceHead.lean`).
+`ν_M` is one bad target: smaller times for other targets `≤ Mλ` are not excluded.
+Nothing is ported from GFNBounds.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-quant-lower-bound` (`papers/egf/programme/roadmap.toml`).

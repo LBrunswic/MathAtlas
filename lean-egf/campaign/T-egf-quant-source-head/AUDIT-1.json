@@ -1,0 +1,177 @@
+{
+ "target": "T-egf-quant-source-head",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:backward_policy",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Reported partial and unmarked, correctly: special case |J| = 1 and constant backward weights; the added hypotheses are in the checklist. The quote matches main.tex:733-739."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true, taskset -c 0-5: clean. #print axioms on the 72 declarations of the REPORT, in a temporary copy importing EGF: propext, Classical.choice, Quot.sound only. Not run: lake build (dispatch)."
+ },
+ "checks": {
+  "1_statements": "Elaborated types read. No unsatisfiable hypothesis; sourceHead_instance supplies all those of isQuantSampler_sourceFlow at one f, with f lambda = squareTarget 10. eq_sourceFlow_of_isBackwardPolicy: true as described in the file. One conclusion can be empty: F1.",
+  "2_error_split": "tvDist = tvMass/2 (Sampling.lean:486). IsQuantSampler (Families.lean:112), IsQuantSampler.lintegral_stopTime_le and virtualTerm are the graduated ones, the same as in minimalMoves_worked_clipped. The lower bounds use the same tvDist, for every stopping measure. Total defect <= eps gives TV <= eps and E tau <= 1 + eps/2 + a + T. One convention throughout.",
+  "3_numbers": "log(300)/(1807/94400) = 297.97 and log(sqrt(999)*100)/(1807/94400) = 420.99, so the closed form gives 298 and 421. Directly from r = 92593/94400: 295.11 and 416.95, so T = 296 and 417, and 1 + 0.005 + 0.001 + T = 297.006 and 418.006. The gap is minimalMoves_normGap_real (ExactSteering.lean:1273), from minimalMoves_gaps_sharp (FourMovesSharp.lean:365); its only argument is an arbitrary b : Fin 4 -> T^2, so four independent translations are included.",
+  "4_inverse_moves": "True. (3)-(5) have no hypothesis of closure. exact_steering needs the permutation sigma, and the torus bounds of ExactSteering.lean on E tau need IsPairedTranslation. minimalMoves_free_softmax_isUniversalFamily leaves b free in the family and is obtained from b = 0; it does not cover a given independent b.",
+  "5_comparisons": "M = 1000: 490.545 on torusTarget 2 1000 (volume.bind policy <= volume) and 3913.97 on squareTarget 1000 (uniform weights, b = 0), each against 418.01 on the same target, from F_init = volume, at eps = 1/100. M = 10: 33.129 is a lower bound for uniform weights on the square at b = 0, 2229.51 an upper bound at every b; the file claims no separation there. 257993 is 1.01 + 258.25*999 rounded up.",
+  "6_general_source": "Correct, except for the stated length: F6 and follow_up.",
+  "7_notes": "F1, F2, F4-F7; the other sentences are true. kb_proposals[2] and the LowerBound edit need no change.",
+  "8_scope": "git status: under lean-egf only scaffold/EGFScaffold/Quant/ (this file and UniformLog.lean of the other closer) and this campaign directory. The modified files are in lean-causal, of another loop."
+ },
+ "follow_up": {
+  "statement": "lam a probability; Phi_i measurable bijections preserving lam; w_i >= 0 of sum 1; P u = sum_i w_i u o Phi_i with |P| <= 1 - g on L2_0(lam), g > 0; f0, f1 measurable, 0 <= f0 <= M0, 0 <= f1 <= M1, both of integral 1; a >= 0; eps >= 0; psi = f1 - f0; T with (1 - g)^T |psi|_2 <= eps; V = a + T M0 + sum_{t<T} P^t psi. Then a <= V <= a + T (M0 + M1); the source-head flow of V has outflow mass exactly a + T M0, and f0 + V - PV - f1 = -P^T psi, so its total defect from f0 lam to f1 lam is <= eps: IsQuantSampler F lam (f0 lam) (f1 lam) eps (a + T M0), and E tau <= 1 + eps/2 + a + T M0. As |psi|_2 <= sqrt(M0-1) + sqrt(M1-1), for eps > 0 and M0 + M1 > 2, T = max(0, ceil(log((sqrt(M0-1) + sqrt(M1-1))/eps)/g)) suffices.",
+  "corollary": "Under the same gap, IsUniversalFamilyEps lam (sourceHeadFamily lam w Phi) (take a = 1; replace the densities by versions bounded everywhere, exists_bounded_density).",
+  "proof": "P^t psi >= -M0 since P keeps bounds, so V >= a. V - PV = psi - P^T psi by telescoping. P^t psi has integral 0, so V has integral a + T M0. L1 <= L2 on a probability, then the gap. At f0 = 1, M0 = 1 it is the V of this file.",
+  "checked": "By hand, and on 500 random weighted permutation families of 3 to 20 states, the inflow recomputed from the forward weights: identities to 2e-13, V >= a in every case. Not proved in Lean."
+ },
+ "notes_to_master": [
+  "When T-egf-quant-uniform-log closes, reread the first row of the table 'Against the other constructions' (2229.51, 257993): these are the graduated upper bounds of today."
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "where": "SourceHead.lean:40, 421-425 (sourceFlow_reversible); REPORT curation_note_proposed",
+   "what": "Integrability of V*PV is missing from the prose. The theorem assumes only V integrable (IsSourceHead) and V > 0, and condMeasure divides by the Bochner integral of V*PV, which Lean sets to 0 when V*PV is not integrable. Then condMeasure = 0 and the reversibility and invariance conclusions are trivial. Instance: (0,1) with Lebesgue measure, one move Phi = id, bar = id, V(x) = x^(-1/2): V is integrable, V*PV = 1/x is not. Checked by a Lean probe (not kept): condMeasure lam c = 0 whenever the sum of c is not integrable. So 'reversible for V PV lambda normalized' is not a true sentence for every admissible V. Not vacuous where it is used: bounded V on a finite lambda (normGap_sourceHead, sourceFlow_universalPolicy, minimalMoves_sourceHead_reversible).",
+   "fix": "State the condition in the table, in the docstring and in the note. No change of the Lean statement is needed.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHead.lean",
+     "lines": "40",
+     "old": "(2) (S), (I), `V > 0`: reversible for `λ̂ ∝ V · PV · λ`;",
+     "new": "(2) (S), (I), `V > 0`: reversible for `λ̂ ∝ V · PV · λ`, which has content if `V · PV` is `λ`-integrable (`V` bounded and `λ` finite suffice; otherwise `λ̂ = 0` in the Lean);"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHead.lean",
+     "lines": "421-422",
+     "old": "(`condMeasure`): it is the policy of the conductances `wᵢ V(x) V(Φᵢ x)`. -/",
+     "new": "(`condMeasure`): it is the policy of the conductances `wᵢ V(x) V(Φᵢ x)`. If `V · PV` is not\n`λ`-integrable, the integral is `0` by convention, `λ̂ = 0`, and the last two claims are empty. -/"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "200",
+     "old": "and V > 0, the policy is reversible for V PV lambda normalized,",
+     "new": "and V > 0 with V PV integrable, the policy is reversible for V PV lambda normalized,"
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "where": "SourceHead.lean:63-66",
+   "what": "The list 'What this file adds', set against the potential flow of ExactSteering.lean, contains 'one scalar function replaces the p weights and f_out'. The potential flow has that too: J_i = w_i (u - u o Phi_i)^+ gives its weights and its outflow from the one function u. Also 'is shorter' compares two upper bounds (16.34 and 297.01, 111.7 and 418.01); no lower bound on E tau of the source-head flow above 16.34 or 111.7 is proved.",
+   "fix": "Drop the item and speak of bounds.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHead.lean",
+     "lines": "63-66",
+     "old": "At paired translations the potential flow is shorter and exact. What\nthis file adds: no inverse move is used, so four independent translations are covered; one scalar\nfunction replaces the `p` weights and `f_out`; the backward policy is fixed; the weights are\nbounded below, and continuous when `f` is.",
+     "new": "At paired translations the potential flow is exact, with a smaller\nproved bound, and it too is given by one scalar function. What this file adds: the forward policy\nneeds no inverse move, so four independent translations are covered; the backward policy is fixed;\nfor `a > 0` the weights are bounded below, and they are continuous when `f` is."
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "130",
+     "old": "At paired translations exact steering is better at both M (16.34 and 111.7, no error).",
+     "new": "At paired translations exact steering has the smaller proved upper bound at both M (16.34 and 111.7, no error)."
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "where": "SourceHead.lean:464-465 (sourceFlow_universalPolicy)",
+   "what": "The gloss of IsUniversalPolicy is not the definition: it asks for every pair of probabilities << lambda (no bound on the densities) and total defect < eps for every eps > 0. The docstring says bounded densities and omits eps, so it reads as exact matching.",
+   "fix": "State the definition.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHead.lean",
+     "lines": "464-465",
+     "old": "universal for `λ` (every\npair of bounded densities, by some outflow, `IsUniversalPolicy`) and ergodic. -/",
+     "new": "universal for `λ` (every\npair of probabilities `≪ λ`, within any `ε > 0`, by some bounded outflow density:\n`IsUniversalPolicy`) and ergodic. -/"
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "where": "REPORT.json docstring_edits_proposed[1] (EGF/Quant/ExactSteering.lean:81-82)",
+   "what": "'the inverse moves are used (with an error eps they are, ...)' parses as 'with an error the inverse moves are used', the opposite of what is meant. It also omits that only the source lambda is treated. The old text matches once.",
+   "fix": "Apply the replacement below (rewrapped, to stay within 100 columns) in place of the proposed new text. The other proposed edit (LowerBound.lean:72-74) is true, matches once and can be applied as written, once the file is graduated.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/ExactSteering.lean",
+     "lines": "81-82",
+     "old": "Four independent translations (inverses not tied) are not covered: the inverse moves are\nused. The equality",
+     "new": "Four independent translations (inverses not tied) are not covered: the inverse moves are\nused. From `F_init = λ`, and with an error `ε`, they are covered by another flow\n(`EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).\nThe equality"
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "where": "REPORT.json findings[0] and curation_note_proposed",
+   "what": "Uniqueness is overstated. eq_sourceFlow_of_isBackwardPolicy determines F_out and the policy kernel from F_in = V lambda and the backward policy; it says nothing on the weights alpha_i (with Phi_1 = Phi_2 the same kernel has other weights). 'exactly those with alpha_i = ...' and 'the only such flow' do not say this.",
+   "fix": "Name what is determined, and by what.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "127",
+     "old": "are exactly those with alpha_i(x) = w_i V(Phi_i x)/sum_j w_j V(Phi_j x) and f_out = sum_j w_j V(Phi_j x) (",
+     "new": "include the one with alpha_i(x) = w_i V(Phi_i x)/sum_j w_j V(Phi_j x) and f_out = sum_j w_j V(Phi_j x), and star inflow V lambda with the backward policy sum_i w_i delta_{Phi_i^-1} determines F_out and the policy, not the weights ("
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "200",
+     "old": "and it is the only such flow up to F_out-null sets on each measurable set (",
+     "new": "and any flow with star inflow V lambda and backward policy sum_i w_i delta_{Phi_i^-1} has the same outflow and, up to F_out-null sets on each measurable set, the same policy ("
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "where": "REPORT.json findings[4] (general F_init, by hand)",
+   "what": "The construction is correct (see follow_up), but 'at a length linear in M0 and logarithmic in M1' is not: T itself depends on M0 through |f_term - f_init|_2, so the bound is M0 times log of (sqrt(M0-1) + sqrt(M1-1))/eps, over g.",
+   "fix": "Correct the length before it becomes a target.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "131",
+     "old": "at a length linear in M0 and logarithmic in M1.",
+     "new": "at a length <= 1 + eps/2 + a + T M0, T = ceil(log((sqrt(M0-1) + sqrt(M1-1))/eps)/g), so of order M0 log(M0 + M1) for fixed eps and g."
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "where": "REPORT.json kb_proposals[0] and [1]",
+   "what": "[0]: the printed backward weights are w_i only where V > 0, and V must be measurable and integrable for the flow to exist. [1]: V = a + sum_{t<T} P^t f does not solve V - PV = f - 1; it gives f - P^T f.",
+   "fix": "Add the conditions.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "182",
+     "old": "and a function V >= 0, the edge flow J_i(x) = w_i V(Phi_i x) has star inflow density V and backward weights w_i, with",
+     "new": "and a measurable lambda-integrable V >= 0, the edge flow J_i(x) = w_i V(Phi_i x) has star inflow density V and backward weights w_i where V > 0, with"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head/REPORT.json",
+     "lines": "183",
+     "old": "so V = a + sum_{t<T} P^t f is non-negative with mass a + T (",
+     "new": "so V = a + sum_{t<T} P^t f, for which V - PV = f - P^T f, is non-negative with mass a + T ("
+    }
+   ]
+  }
+ ]
+}

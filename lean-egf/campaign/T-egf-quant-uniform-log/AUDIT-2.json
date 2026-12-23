@@ -1,0 +1,56 @@
+{
+ "target": "T-egf-quant-uniform-log",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "file_verdict": "clean",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:sampling_theorem",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked. Statements unchanged since AUDIT-1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true: rc 0, no output. Axioms were probed in AUDIT-1; the AUDIT-1 edits touch only docstrings and one comment, so the probe was not rerun."
+ },
+ "checks": {
+  "edits": "All AUDIT-1 edits are present: each old string 0 times, each new string once. No non-table line of UniformLog.lean exceeds 100 columns. The curation note equals REPORT.curation_note, once in the row.",
+  "graduated_docstring_edits": "Both true, each old string matches once in EGF/, new lines at most 99 and 98 columns.",
+  "held_synthesis": "Both old strings match once; the ranges and declaration names are right and the row stays one table row. One wording to fix (findings)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-uniform-log/HELD-SYNTHESIS.json:5",
+   "what": "eta is not introduced and the draft does not say which moves carry eta/2 (exchanging them gives another family); the range for this family, smaller than the one just stated, is missing.",
+   "fix": "apply the edit",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-log/HELD-SYNTHESIS.json",
+     "lines": "5",
+     "old": "and 1/gap is needed along the family of weights η/2, (1 − η)/2 (`EGF.leastTime_shearKernel_two_sided`)",
+     "new": "and with weights η/2 on each of T^{±1}, (1 − η)/2 on each of S^{±1}, 0 < η ≤ 1/2, both sides gain the factor 1/(2η), which is of the order of 1/gap, for M ≥ 10 and ε ≤ (2η/M)^100 or M ≥ 20 and ε ≤ (2η/M)^12 (`EGF.leastTime_shearKernel_two_sided`)"
+    }
+   ]
+  }
+ ],
+ "optional": [
+  {
+   "where": "references/egf-spectral-gap/SYNTHESIS.md, 'What the literature does not settle (quantitative)', item 1",
+   "what": "The item asks for an explicit phi with ess inf G phi = -infinity on T^2. This target supplies one, by combining graduated Lean statements with square_uniform_leastTime (the combination itself is not stated in Lean). The item stays true, as it is about the literature.",
+   "edits": [
+    {
+     "file": "references/egf-spectral-gap/SYNTHESIS.md",
+     "lines": "1234",
+     "old": "   - The non-existence of exact outflows for some bounded f_init is `[D, non-constructive]`.",
+     "new": "   - The non-existence of exact outflows for some bounded f_init is `[D, non-constructive]`.\n   - Since then (2026-12-23) φ = 1 − M 1_B, B the centred square of density M ≥ 9.06, is explicit for the\n     minimal four moves at uniform weights and zero translations: if ess inf Gφ > −∞, (Gφ + a)λ would be\n     a finite exact outflow (`EGF/Quant/Exact.lean`), against `EGF.square_uniform_leastTime` `[D]`."
+    }
+   ]
+  }
+ ]
+}

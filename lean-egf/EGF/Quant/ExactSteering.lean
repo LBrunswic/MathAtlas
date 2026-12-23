@@ -79,7 +79,9 @@ source densities joined exactly to `λ` form a countable union of compact subset
 by Baire misses some density `≤ 2`; so no such family, nor a countable union of them, is universal
 as printed. The `ε`-form is stable: edge flows `Kᵢ` in place of `Jᵢ` give errors `≤ 2 ∑ᵢ ‖Jᵢ −
 Kᵢ‖₁`. Four independent translations (inverses not tied) are not covered: the inverse moves are
-used. The equality for `𝔼τ` is proved for the potential flow, only `≤` for the softmax one. Without
+used. From `F_init = λ`, and with an error `ε`, they are covered by another flow
+(`EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).
+The equality for `𝔼τ` is proved for the potential flow, only `≤` for the softmax one. Without
 a gap, "for all bounded densities" fails for translations; some pairs still have exact flows
 (marks2017borel). Not claimed: the least `𝔼τ`; that a gap is necessary.
 

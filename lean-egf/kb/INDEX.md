@@ -99,3 +99,5 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0090](entries/0090-alpha-torus-sink.md) | pattern | A floor on the weights is not enough on T^2: the torus sink at a common fixed point, drift in [0, infinity] |
 | [0091](entries/0091-quant-uniform-cost.md) | pattern | The cost of lambda-preserving weights: entry flux below, the clipped Green solution above, no log M |
 | [0092](entries/0092-quant-exact-steering.md) | pattern | Exact flow matching with state-dependent weights: edge flows, stopping by descent, duality with characters |
+| [0093](entries/0093-quant-source-head.md) | pattern | A constant backward policy: one scalar function V, defect linear in V, log M instead of M |
+| [0094](entries/0094-quant-uniform-log.md) | pattern | Lower bounds on E tau by a clipped dual function: uniform weights need M log(1/epsilon) for a centred square |

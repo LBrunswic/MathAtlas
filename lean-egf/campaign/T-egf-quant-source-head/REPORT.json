@@ -1,0 +1,202 @@
+{
+ "package": "T-egf-quant-source-head",
+ "target": "T-egf-quant-source-head",
+ "files": [
+  "scaffold/EGFScaffold/Quant/SourceHead.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "build_checks": {
+  "warningAsError": "lake env lean -DwarningAsError=true on the file: clean",
+  "lake_build": "not run (dispatch: another closer works in the package)",
+  "axioms": "#print axioms on all 72 declarations, in a temporary copy that also imports EGF: [propext, Classical.choice, Quot.sound] only",
+  "name_clashes": "grep of the 72 names against EGF/** and scaffold/**: none; the file elaborates beside `import EGF`"
+ },
+ "labels": [
+  {
+   "label": "theo:backward_policy",
+   "tex_lines": [
+    733,
+    739
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.headAvg",
+    "EGF.sourceEdge",
+    "EGF.sourceWeights",
+    "EGF.headAvg_nonneg",
+    "EGF.le_headAvg",
+    "EGF.headAvg_le",
+    "EGF.headAvg_pos",
+    "EGF.sourceWeights_eq",
+    "EGF.sourceWeights_uniform_eq_softmax",
+    "EGF.sourceWeights_eq_softmax",
+    "EGF.le_sourceWeights",
+    "EGF.continuous_headAvg",
+    "EGF.continuous_sourceWeights",
+    "EGF.IsSourceHead",
+    "EGF.measurable_headAvg",
+    "EGF.IsSourceHead.of_bounds",
+    "EGF.isEdgeFlow_sourceEdge",
+    "EGF.integral_headAvg",
+    "EGF.sourceFlow",
+    "EGF.sourceFlow_outflow",
+    "EGF.isEGFPolicy_sourceFlow",
+    "EGF.sourceFlow_outflow_univ",
+    "EGF.sourceWeights_mul_headAvg",
+    "EGF.inflowTerm_source",
+    "EGF.inflowDensity_source",
+    "EGF.backwardWeight_source",
+    "EGF.inflow_sourceFlow",
+    "EGF.constBackward",
+    "EGF.isBackwardPolicy_sourceFlow",
+    "EGF.eq_sourceFlow_of_isBackwardPolicy",
+    "EGF.isFlowMatching_sourceFlow_iff",
+    "EGF.sourceCond",
+    "EGF.sum_sourceCond",
+    "EGF.isConductanceFamily_source",
+    "EGF.condWeights_source",
+    "EGF.sourceFlow_reversible",
+    "EGF.normGap_sourceHead",
+    "EGF.sourceFlow_universalPolicy",
+    "EGF.headIter",
+    "EGF.seriesHead",
+    "EGF.headIter_succ",
+    "EGF.headIter_mem",
+    "EGF.seriesHead_mem",
+    "EGF.add_headAvg_seriesHead",
+    "EGF.continuous_seriesHead",
+    "EGF.measurable_headIter",
+    "EGF.measurable_seriesHead",
+    "EGF.isSourceHead_seriesHead",
+    "EGF.integral_seriesHead",
+    "EGF.withDensity_spec",
+    "EGF.lintegral_abs_headIter_sub_one_le",
+    "EGF.isQuantSampler_sourceFlow",
+    "EGF.exists_bounded_density",
+    "EGF.sourceHead_steps",
+    "EGF.sourceHead_steering",
+    "EGF.sourceHeadFamily",
+    "EGF.sourceFlow_mem_family",
+    "EGF.eq_sourceFlow_of_mem",
+    "EGF.isBackwardPolicy_of_mem_family",
+    "EGF.sourceHeadFamily_subset_softmaxL2Family",
+    "EGF.sourceHeadFamily_eps_universal_from",
+    "EGF.torus_sourceHead",
+    "EGF.torus_sourceHeadFamily_subset",
+    "EGF.minimalSourceHeads",
+    "EGF.minimalMoves_sourceHead",
+    "EGF.sourceHead_counts",
+    "EGF.minimalMoves_sourceHead_numbers",
+    "EGF.sourceHead_thousand",
+    "EGF.minimalMoves_sourceHead_two_sided",
+    "EGF.minimalMoves_sourceHead_continuous",
+    "EGF.minimalMoves_sourceHead_reversible",
+    "EGF.sourceHead_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "differential manifold, diffeomorphisms",
+     "here": "weakened",
+     "note": "measurable space, measurable bijections with measurable inverse"
+    },
+    {
+     "paper": "lambda << Lebesgue",
+     "here": "strengthened",
+     "note": "the moves preserve lambda, so |J| = 1; needed for the formula to read f_in = V"
+    },
+    {
+     "paper": "forward weights alpha given, beta computed",
+     "here": "changed",
+     "note": "beta = w constant (w_i >= 0, sum 1) and f_in = V given (measurable, >= 0, integrable), alpha computed"
+    },
+    {
+     "paper": "(none)",
+     "here": "added",
+     "note": "(3), (5): lambda a probability, the norm gap |P| <= 1 - g < 1 on L2_0(lambda) for P u = sum_i w_i u o Phi_i, F_init = lambda, F_term <= M lambda. The gap is discharged for the minimal four moves of T^2 at every translation (g = 1807/94400)"
+    },
+    {
+     "paper": "(none)",
+     "here": "added",
+     "note": "(2) only: moves closed under inversion by an involution bar with w_{bar i} = w_i, V > 0; for the gap 0 < m <= V <= m'"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Of main.tex:735-737, read backwards: with lambda-preserving moves, the flows whose backward weights are constants w_i and whose star inflow density is V include the one with alpha_i(x) = w_i V(Phi_i x)/sum_j w_j V(Phi_j x) and f_out = sum_j w_j V(Phi_j x), and star inflow V lambda with the backward policy sum_i w_i delta_{Phi_i^-1} determines F_out and the policy, not the weights (EGF.backwardWeight_source, EGF.isBackwardPolicy_sourceFlow; converse, up to F_out-null sets on each measurable set, EGF.eq_sourceFlow_of_isBackwardPolicy). For uniform w this is the softmax of log V at the destinations. No printed statement is contradicted.",
+    "The roadmap's hypotheses 'moves closed under inversion, w_{bar i} = w_i > 0' are NOT needed for (1), (3), (4), (5), only for reversibility (2). Hence log M is reached at EVERY translation of the minimal four moves, four independent ones included, which the potential flow of ExactSteering.lean does not cover.",
+    "Lengths, minimal four moves, every translation, source lambda, TV <= 1/100: E tau <= 297.01 for a probability nu <= 10 lambda (T = 296) and <= 418.01 for nu <= 1000 lambda (T = 417); the closed form T = ceil(log(sqrt(M-1)/eps)/g) gives the planned 298 and 421. The error term is eps/2, not the planned 2 eps, and eps <= sqrt(M-1) is not needed.",
+    "Separation from uniform forward weights is proved at M = 1000 only (EGF.sourceHead_thousand): 418.01 against >= 490.5 for every lambda-preserving policy on torusTarget 2 1000, and against >= 3913.97 for uniform weights on the centred square at zero translations. At M = 10 the graduated lower bound for the square is 33.129, below 297.01: only the upper bounds 297.01 and 2229.51 compare. At paired translations exact steering has the smaller proved upper bound at both M (16.34 and 111.7, no error).",
+    "ROADMAP BLOCK, a correction by hand, not in the Lean (the dispatch excludes it): the block says that for a general F_init the defect F_init - u_T does not vanish. That is true of V = a + sum_{t<T} P^t f_term, not of the class. For F_init = f_init lambda with f_init <= M0, take psi = f_term - f_init >= -M0 and V = a + T M0 + sum_{t<T} P^t psi >= a: the defect f_init + V - PV - f_term is -P^T psi, of L1 norm <= c^T |psi|_2, and F_out has mass a + T M0. So the family would be eps-universal for every pair of bounded densities under the norm gap, at a length <= 1 + eps/2 + a + T M0, T = ceil(log((sqrt(M0-1) + sqrt(M1-1))/eps)/g), so of order M0 log(M0 + M1) for fixed eps and g. Checked on 300 random permutation families (the identity to 1e-9 and V >= a), not proved in Lean. A candidate small target."
+   ],
+   "questions": [
+    "Whether v2 should mention the constant-backward-policy class is the author's; no reading was taken."
+   ]
+  }
+ ],
+ "corrections_anchored": [],
+ "plan_map": {
+  "(1)": [
+   "EGF.sourceFlow",
+   "EGF.inflow_sourceFlow",
+   "EGF.inflowDensity_source",
+   "EGF.backwardWeight_source",
+   "EGF.isBackwardPolicy_sourceFlow",
+   "EGF.eq_sourceFlow_of_isBackwardPolicy",
+   "EGF.isFlowMatching_sourceFlow_iff"
+  ],
+  "(2)": [
+   "EGF.sourceFlow_reversible",
+   "EGF.normGap_sourceHead",
+   "EGF.sourceFlow_universalPolicy",
+   "EGF.minimalMoves_sourceHead_reversible"
+  ],
+  "(3)": [
+   "EGF.isQuantSampler_sourceFlow",
+   "EGF.sourceHead_steps",
+   "EGF.sourceHead_steering",
+   "EGF.minimalMoves_sourceHead_continuous"
+  ],
+  "(4)": [
+   "EGF.torus_sourceHead",
+   "EGF.minimalMoves_sourceHead",
+   "EGF.minimalMoves_sourceHead_numbers",
+   "EGF.sourceHead_thousand",
+   "EGF.minimalMoves_sourceHead_two_sided"
+  ],
+  "(5)": [
+   "EGF.sourceHeadFamily",
+   "EGF.sourceHeadFamily_eps_universal_from",
+   "EGF.sourceHeadFamily_subset_softmaxL2Family"
+  ]
+ },
+ "instance": "EGF.sourceHead_instance: every hypothesis of the principal theorem EGF.isQuantSampler_sourceFlow at T^2, minimal four moves, any translation b, w = 1/4, r = 92593/94400, f = 10 on the centred square of area 1/10 and 0 elsewhere, M = 10, a = 1/1000, T = 296, eps = 1/100; f lambda = squareTarget 10.",
+ "extra_decls": [
+  "EGF.exists_bounded_density",
+  "EGF.withDensity_spec",
+  "EGF.lintegral_abs_headIter_sub_one_le",
+  "EGF.integral_headAvg"
+ ],
+ "kb_proposals": [
+  "Constant backward policy (EGF/Quant/SourceHead.lean): for lambda-preserving bijections Phi_i, constants w_i >= 0 of sum 1 and a measurable lambda-integrable V >= 0, the edge flow J_i(x) = w_i V(Phi_i x) has star inflow density V and backward weights w_i where V > 0, with no closure of the moves under inversion (EGF.sourceFlow, EGF.isBackwardPolicy_sourceFlow). Its flow-matching defect is linear in V: f_init + V - PV - f_term, PV = sum_i w_i V o Phi_i.",
+  "Why log M and not M: let P u = sum_i w_i u o Phi_i average over lambda-preserving moves, f a probability density <= M, F_init = lambda. A uniform FORWARD policy needs f_out - P*f_out = 1 - f (P* the adjoint of P), and 1 - f is only bounded below by 1 - M; a constant BACKWARD policy needs V - PV = f - 1, bounded below by -1, so V = a + sum_{t<T} P^t f, for which V - PV = f - P^T f, is non-negative with mass a + T (EGF.isQuantSampler_sourceFlow).",
+  "Averages as functions: iterate u -> sum_i w_i u(Phi_i x) on everywhere-defined functions (EGF.headIter), where bounds and continuity are pointwise, and pass to L2_0 only for the decay, by an induction identifying P^t(f - 1) with the operator power a.e. (EGF.lintegral_abs_headIter_sub_one_le). Replace the density of nu <= M lambda first by one with values in [0, M] everywhere (EGF.exists_bounded_density)."
+ ],
+ "docstring_edits_proposed": [
+  {
+   "file": "EGF/Quant/LowerBound.lean",
+   "where": "SCOPE, lines 72-74",
+   "old": "with another constant (`EGF.minimalMoves_three_lengths`,\n`EGF/Quant/ExactSteering.lean`). `ν_M` is one bad target: smaller times for other targets `≤ Mλ`\nare not excluded. Nothing is ported from GFNBounds.",
+   "new": "with another constant (`EGF.minimalMoves_three_lengths`,\n`EGF/Quant/ExactSteering.lean`), and at every translation, with an error `ε`\n(`EGF.minimalMoves_sourceHead_two_sided`, `EGF/Quant/SourceHead.lean`).\n`ν_M` is one bad target: smaller times for other targets `≤ Mλ` are not excluded.\nNothing is ported from GFNBounds."
+  },
+  {
+   "file": "EGF/Quant/ExactSteering.lean",
+   "where": "SCOPE, lines 81-82",
+   "old": "Four independent translations (inverses not tied) are not covered: the inverse moves are\nused. The equality",
+   "new": "Four independent translations (inverses not tied) are not covered: the inverse moves are\nused. From `F_init = λ`, and with an error `ε`, they are covered by another flow\n(`EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).\nThe equality"
+  }
+ ],
+ "curation_note_proposed": "T-egf-quant-source-head (EGF/Quant/SourceHead.lean): the special case of a constant backward policy, the label's mark untouched. For lambda-preserving measurable bijections Phi_i, constants w_i >= 0 of sum 1 and V >= 0 measurable and integrable, the flow with weights w_i V(Phi_i x)/PV(x), PV = sum_i w_i V o Phi_i, and outflow PV lambda has printed star-inflow density V and printed backward weights w_i where V > 0 (EGF.inflowDensity_source, EGF.backwardWeight_source, EGF.isBackwardPolicy_sourceFlow), and any flow with star inflow V lambda and backward policy sum_i w_i delta_{Phi_i^-1} has the same outflow and, up to F_out-null sets on each measurable set, the same policy (EGF.eq_sourceFlow_of_isBackwardPolicy). If the moves are closed under inversion with equal weights and V > 0 with V PV integrable, the policy is reversible for V PV lambda normalized, and if 0 < m <= V <= m' its transfer has norm <= 1 - (m/m')^2 (1 - r) when |P| <= r on L2_0(lambda) (EGF.sourceFlow_reversible, EGF.normGap_sourceHead). If lambda is a probability, |P| <= 1 - g, g > 0, then for every probability nu <= M lambda, eps > 0 and a >= 0 some such V, a <= V <= a + TM, T = ceil(log(sqrt(M-1)/eps)/g), gives from F_init = lambda a sampler within TV eps of nu with E tau <= 1 + eps/2 + a + T (EGF.sourceHead_steering). On T^2, minimal four moves, every translation, eps = 1/100: E tau <= 297.01 at M = 10 and 418.01 at M = 1000 (EGF.minimalMoves_sourceHead_numbers); at M = 1000 lambda-preserving policies need 490.5 on the band target, uniform weights 3913.97 on the centred square at zero translations (EGF.sourceHead_thousand). Only the source lambda is treated; V depends on the target; nothing on training; no corrections entry.",
+ "notes": "Imports EGF.BackwardPolicy, EGF.Alpha.Conductance, EGF.Quant.{SharpConstants, UniformCost, ExactSteering}; nothing ported from GFNBounds. Prior work for (1) on finite graphs is cited in SCOPE from SYNTHESIS.md Q12(c). V = a + sum P^t f with a = 0 is allowed in the principal theorem; the family and the softmax form need a > 0."
+}

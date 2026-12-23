@@ -1,0 +1,162 @@
+{
+ "package": "T-egf-quant-uniform-log",
+ "target": "T-egf-quant-uniform-log",
+ "files": [
+  "scaffold/EGFScaffold/Quant/UniformLog.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "typecheck": "taskset -c 6-11 lake env lean -DwarningAsError=true scaffold/EGFScaffold/Quant/UniformLog.lean: no output, rc 0. No lake build was run (another closer in the package).",
+ "items": {
+  "(1) dual bound": [
+   "EGF.GenerativeFlow.lintegral_sampledState_le",
+   "EGF.lintegral_le_add_tvDist",
+   "EGF.kernelIter",
+   "EGF.resolventFun",
+   "EGF.resolventFun_eq",
+   "EGF.lintegral_min_resolventFun_le",
+   "EGF.lintegral_resolventFun",
+   "EGF.GenerativeFlow.dual_bound"
+  ],
+  "(2) head and tail, any policy with a gap": [
+   "EGF.exists_centred_density",
+   "EGF.le_lintegral_pushIter_add",
+   "EGF.lintegral_min_resolventFun_ge",
+   "EGF.GenerativeFlow.dual_bound_of_gap"
+  ],
+  "(2) the square": [
+   "EGF.subSquare",
+   "EGF.norm_add_or_sub_le",
+   "EGF.SquareStep",
+   "EGF.occupation_square_ge",
+   "EGF.square_dual_bound",
+   "EGF.square_dual_bound'",
+   "EGF.squareStep_shearKernel"
+  ],
+  "(3) conclusion, uniform weights": [
+   "EGF.exists_scale_bound",
+   "EGF.square_lintegral_stopTime_ge_log",
+   "EGF.square_lintegral_stopTime_ge_scales",
+   "EGF.square_uniform_leastTime",
+   "EGF.square_uniform_two_sided"
+  ],
+  "(optional) lazy walk": [
+   "EGF.shearKernel",
+   "EGF.shearKernel_half",
+   "EGF.normGap_shearKernel",
+   "EGF.gap_shearKernel_le",
+   "EGF.shearKernel_lintegral_stopTime_ge",
+   "EGF.shearKernel_eventually_ge",
+   "EGF.shearKernel_eventually_le",
+   "EGF.leastTime_shearKernel_le",
+   "EGF.leastTime_shearKernel_two_sided",
+   "EGF.shearKernel_tendsto_top",
+   "EGF.shearKernel_exact_eq_top",
+   "EGF.shearKernel_isTheta"
+  ],
+  "(4) table and instances": [
+   "EGF.square_ten_tiny",
+   "EGF.square_hundred_two_sided",
+   "EGF.square_table"
+  ]
+ },
+ "labels": [
+  {
+   "label": "theo:sampling_theorem",
+   "tex_lines": [
+    179,
+    188
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.square_lintegral_stopTime_ge_log",
+    "EGF.square_uniform_leastTime",
+    "EGF.square_uniform_two_sided",
+    "EGF.square_table"
+   ],
+   "hypotheses": [
+    {
+     "paper": "flow matching",
+     "here": "weakened",
+     "note": "dropped in the lower bounds: any outflow, any stopping density"
+    },
+    {
+     "paper": "(none)",
+     "here": "strengthened",
+     "note": "dual_bound: F_init = lam a probability, lam pi = lam, pi Markov; dual_bound_of_gap adds a norm gap of the transfer on L2_0(lam)"
+    },
+    {
+     "paper": "(none)",
+     "here": "strengthened",
+     "note": "square: minimal four moves, zero translations, weights uniform (or (1-eta)/2, eta/2 with 0 < eta <= 1/2), F_init = lam, target lam(.|centred square of density M)"
+    },
+    {
+     "paper": "(none)",
+     "here": "strengthened",
+     "note": "limits and exact impossibility: M >= 9.06 (sharper: log 2/g < 4M, g = 1807/94400); two-sided order: M >= 10 and eps <= M^-100, or M >= 20 and eps <= M^-12"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "corrections": [],
+ "plan_checked": {
+  "(1) clipping step": "true as planned; formalized with w = v + 1/(1-beta) >= 0 clipped at W = D' + 1/(1-beta): pi(w^W) <= w^W + (1-beta)W, and (1-beta)W = 1 + (1-beta)D'. Symmetry is not needed, only lam pi = lam.",
+  "(2) head/tail split": "true. No pointwise bound on the tail is used: the split is made on the set where w <= W, with a one-sided L2 correlation bound for the target restricted to it.",
+  "(2) count": "improved: for every x in a square one of T x, T^-1 x stays in it (one of |x+y|, |x-y| is <= max(|x|,|y|) on the circle), so the bound counts 4 steps per scale, not 1 (a lower count: about 16 in simulation).",
+  "(3) threshold": "M >= 37 replaced by M > log 2/(4g) = 9.0527..., so M = 10 is covered. The planned 2(E tau - 1) becomes (1+a)(E tau - 1), a in (0,1] free, which gives the slope (4M - log 2/g)/(2 log 2) in log(1/eps) in the limit.",
+  "(4)": "33.129 and 2229.51 from EGF.square_side_by_side, both at M = 10, eps = 1/100, zero translations; 16.34 from EGF.minimalMoves_exact_steering_numbers at b = 0, M = 10, exact (no eps). Same source and target in all lines."
+ },
+ "instance": {
+  "main": "EGF.square_ten_tiny: M = 10, eps = 10^-100, E tau >= 290 (graduated flux bound there: 33.85)",
+  "two_sided": "EGF.square_hundred_two_sided: M = 100, eps = 10^-10, 2184 <= leastTime <= 73186 (flux bound there: 393.5)",
+  "hypotheses_met_by_a_flow": "the upper half of square_hundred_two_sided is a finite infimum, so a flow with this policy within eps exists there; for M = 10 use leastTime_shearKernel_le"
+ },
+ "limits": [
+  "At M = 10 square_lintegral_stopTime_ge_scales exceeds 33.129 only for eps around 10^-57 and below, square_dual_bound with N, k, a optimized for eps around 10^-30 and below (numerical evaluation of the formulas, not proved); it does not improve the eps = 1/100 line of the table.",
+  "The two asymptotic slopes differ by a factor about 9.05 for M large, more near the threshold.",
+  "M in (1, 9.05]: open. Other translations: open.",
+  "1/gap is shown needed only along the family eta -> 0."
+ ],
+ "kb_proposals": [
+  "Lower bounds on E tau by duality: for a Markov kernel pi with lam pi = lam and f >= 0 with integral 1 for lam, clip w = sum_t b^t pi^t f at a level W: pi(min(w,W)) <= min(w,W) + (1-b)W everywhere, so, for F_init = lam, b < 1 and a sample within eps of nu in total variation, Dynkin's inequality gives (1-b)W(E tau - 1) >= int min(w,W) dnu - 1/(1-b) - W eps (EGF.GenerativeFlow.dual_bound, EGF.GenerativeFlow.dual_bound_of_gap in EGF/Quant/UniformLog.lean).",
+  "On the circle one of |x+y|, |x-y| is at most max(|x|,|y|) (EGF.norm_add_or_sub_le), so for every point of a centred square of T^2 one of the shears (x+y, y), (x-y, y) keeps it in the square; the uniform walk on S^{+-1}, T^{+-1} therefore needs at least 4 steps on average to leave a scale (halving of the square); about 16 in simulation.",
+  "ENNReal and Lean time: keep operator statements on L2Zero in lemmas over a general measure space, and pure real arithmetic in a lemma without measures; the same proofs inline on UnitAddTorus time out at whnf (EGF.norm_markovOp₀_shearWeights_le, EGF.shear_arith in EGF/Quant/UniformLog.lean)."
+ ],
+ "curation_note": "T-egf-quant-uniform-log (2026-12-23; EGF/Quant/UniformLog.lean), not an anchor, no cited Prop: uniform weights need log(1/epsilon), with the factor M, for one explicit pair. Data: the four moves S^{+-1}, T^{+-1} of SL_2(Z) on T^2 (EGF.minimalMoves), uniform weights 1/4, zero translations, F_init = lambda, target the uniform law on the centred square of density M, g = 1807/94400 a certified lower bound of the spectral gap at uniform weights. Every flow with this policy, whatever its outflow and stopping density, whose sample is within epsilon in (0, 1] of the target in total variation has E tau >= (M - 9.06)(2 log(1/epsilon) - 4 log M - 17) - 48 log M - 159, M >= 1 (EGF.square_lintegral_stopTime_ge_log). For M >= 9.06 fixed the least E tau within epsilon tends to infinity and is of order log(1/epsilon) as epsilon -> 0, and no flow with this policy and finite E tau samples the target exactly (EGF.square_uniform_leastTime). If M >= 10 and epsilon <= M^-100, or M >= 20 and epsilon <= M^-12, the least E tau lies between M log(1/epsilon)/20 and 33 M log(1/epsilon) (EGF.square_uniform_two_sided); outside these ranges the two-sided order is not claimed. Instances: M = 10, epsilon = 10^-100: E tau >= 290 (EGF.square_ten_tiny); M = 100, epsilon = 10^-10: the least E tau is between 2184 and 73186 (EGF.square_hundred_two_sided). At M = 10, on the same moves, source and target, state-dependent weights give one flow that samples the target exactly with E tau <= 16.34, while uniform weights need E tau >= 33.129 within 1/100, >= 290 within 10^-100, and are never exact with finite E tau (EGF.square_table). With weight eta/2 on each of T^{+-1} and (1 - eta)/2 on each of S^{+-1}, 0 < eta <= 1/2, the two bounds M log(1/epsilon)/20 and 33 M log(1/epsilon) are multiplied by 1/(2 eta), if M >= 10 and epsilon <= (2 eta/M)^100, or M >= 20 and epsilon <= (2 eta/M)^12 (EGF.leastTime_shearKernel_two_sided), and the spectral gap lies between 2 eta g and 2 eta (EGF.normGap_shearKernel, EGF.gap_shearKernel_le): along this family the factor 1/gap is needed too. Not claimed: other translations, other targets, other lambda-preserving weights, M <= 9.05, or a sharp constant.",
+ "curation_edits": [
+  {
+   "row": "theo:sampling_theorem",
+   "field": "notes",
+   "old": "Whether their log(1/epsilon) and gap factors are needed is not settled; for their log M see T-egf-quant-uniform-cost below.",
+   "new": "For their log M see T-egf-quant-uniform-cost below, for their log(1/epsilon) and gap factors T-egf-quant-uniform-log."
+  },
+  {
+   "row": "theo:sampling_theorem",
+   "field": "notes",
+   "old": "Whether the gap and log(1/epsilon) factors are needed is not settled.",
+   "new": "For the gap and log(1/epsilon) factors see T-egf-quant-uniform-log."
+  }
+ ],
+ "graduated_docstring_edits": [
+  {
+   "file": "lean-egf/EGF/Quant/LowerBound.lean",
+   "old": "whether the gap or `log(1/ε)` is needed is not settled here. Nor is it whether `a/A` is the best\nfactor in (4).",
+   "new": "whether the gap or `log(1/ε)` is needed is not settled here: for the minimal four moves at zero\ntranslations and one explicit target of density `M ≥ 9.06`, `log(1/ε)` is needed, and `1/gap` along\none family of weights (`EGF.square_uniform_leastTime`, `EGF.leastTime_shearKernel_two_sided`,\n`EGF/Quant/UniformLog.lean`). Nor is it settled whether `a/A` is the best factor in (4)."
+  },
+  {
+   "file": "lean-egf/EGF/Quant/UniformCost.lean",
+   "old": "with a rate (`HasQuantRate`); the dependence on `ε` and on `g` is not: the constant of (3) contains",
+   "new": "with a rate (`HasQuantRate`); the dependence on `ε` and on `g` is not settled here (for the square\nat zero translations see `EGF.square_uniform_two_sided`, `EGF.leastTime_shearKernel_two_sided`,\n`EGF/Quant/UniformLog.lean`): the constant of (3) contains"
+  }
+ ],
+ "notes": "Imports EGF.Quant.UniformCost, EGF.Quant.ExactSteering, EGF.Alpha.TorusSink. No declaration name found in EGF/ or the scaffold clashes. Nothing ported from GFNBounds. Statements at general eta are for shearKernel eta, equal to torusUniformKernel minimalMoves 0 at eta = 1/2 (EGF.shearKernel_half)."
+}

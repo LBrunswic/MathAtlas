@@ -65,3 +65,5 @@ import EGF.Quant.LowerBound
 import EGF.Alpha.TorusSink
 import EGF.Quant.UniformCost
 import EGF.Quant.ExactSteering
+import EGF.Quant.SourceHead
+import EGF.Quant.UniformLog
