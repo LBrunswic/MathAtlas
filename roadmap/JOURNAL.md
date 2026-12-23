@@ -2818,3 +2818,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 2c50955a f8c8a015 8ed4e37f, ledgers 2ddadcf2
 - wall time: 05:00–05:59; agents in parallel: 3
 - next: plan (fifty-seventh BBS plan): split T-bbs-pospos-general, promote the AdS targets
+
+## 2026-12-23 06:14 · plan (BBS, fifty-seventh)
+- called by rule 2: no ready closer target. Note N64 of papers/bbs/NOTES-3+1.md; 16 targets added, six closers ready.
+- bbsthm:thierry: its input (I3) reduces to one local property (« sink ») at three kinds of singular points; (I1) would follow from (I3) by a fibration over a circle, without the index formula; (I2) for a region without singular point in its closure needs bbsprop:hypdegree0, of which nothing is in the hub. All of it is the planner's reasoning, not compiled.
+- corrects N63 § 4: bbscor:Lclosed is not a local matter when T has space-like points of degree 2 (a leaf closed through one). Argued, not proved: T-bbs-lclosed-tachyon-cycle.
+- T-bbs-pospos-general split in three; T-bbs-ads-tachyon-space promoted.
+- rulings proposed and not yet taken: N64 § 6 (a) (tachyon spacetime, ℬ for the general data), needed by no ready target, and (b) (closed leaves through a space-like point).
+- stale prose in the bbs curation, to correct with the next integration: bbsprop:hypdegree0, bbscor:de_sitter_region_homeomorphic, bbsthm:converse, bbsrem:theorem_despite_terminology_inspired, bbscor:Lclosed, bbsrem:kind_singularity_appears_several, bbsprop:hyphyp.
+- atlas: the Lean overlay of bbs, btz, gx refreshed at 8ed4e37f.
+- gates: roadmap ✓, papers-check ✓, atlas ✓ (no Lean changed)
+- next: wave 10: T-bbs-leaf-sink-btz, T-bbs-leaf-sink-lightlike, T-bbs-leaf-sink-extreme

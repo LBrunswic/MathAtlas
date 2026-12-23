@@ -11664,3 +11664,185 @@ dispatched; they stay planned so that the wave stays on `bbsthm:thierry` and `bb
 - **§ 4:** `HSLeafNotTrapped.lean` compiled. *Refuted* by a Hausdorff singular HS-surface without CCC
   that contains a compact set of regular de Sitter points stable under the future `1`-leaves.
 - **§ 5:** `AdSGeneralGeodesic.lean` compiled, with `adsBTZGamma (−1)` conjugate to `adsBTZGamma 1`.
+
+## N64 (2026-12-23) — after `HSThierryAssembly`, `HSPosposLeafClosure` and `AdSGeneralGeodesic`: the ends of the leaves at the three singular kinds of end are one property, a sink, proved three times independently (ready); `bbscor:Lclosed` with space-like points of degree 2 is not a local matter, as N63 § 4 said: a leaf closed through a tachyon is no closed causal curve of record, and the corollary then needs positivity of record or that such leaves be excluded; the shapes of the de Sitter regions follow from the ends by a fibration over a circle, BTZ-like points included, without the index formula; the de Sitter half of `bbsprop:hyphyp` for a region without singular point needs neither regularisation nor positivity, and what is left is `bbsprop:hypdegree0`
+
+*The planner's entry (plan of 2026-12-23, BBS, fifty-seventh). Ready: T-bbs-leaf-sink-btz,
+T-bbs-leaf-sink-lightlike, T-bbs-leaf-sink-extreme, T-bbs-line-foliation, T-bbs-apex-flow-box (new) and
+T-bbs-ads-tachyon-space (as N63 wrote it). Planned, new: T-bbs-leaf-ends-no-tachyon,
+T-bbs-ds-region-annulus, T-bbs-ds-region-shapes, T-bbs-leaf-trapped-extended,
+T-bbs-tachyon-cycle-positive, T-bbs-lclosed-tachyon-cycle, T-bbs-leaf-ends-general,
+T-bbs-ds-annulus-full-turn, T-bbs-hypdegree0, T-bbs-pospos-other-component, T-bbs-pospos-gamma-general.
+**[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex` (line breaks of the source dropped); **[l]** names a
+strict declaration of lean-gx at the hub's `HEAD` 1eba32e7. **[r]** is the planner's reasoning; nothing here
+is compiled. OQ-175, OQ-176, OQ-179 and the sign of l.2168–2169 are untouched. No earlier entry is edited;
+§ 2 corrects N63 §§ 1 and 4, § 3 completes N63 § 4.*
+
+### Sources
+
+- [p] l.2022–2024: « We recall that $\Sigma$ is assumed to be positive, \textit{i.e.} that all non-time-like
+  singularities of non-vanishing degree have degree $2$ and are positive. This last feature will be
+  essential in our study (cf. Remark~\ref{rk:pospos}). »
+- [p] l.2027–2028: « Since we assume that $\Sigma$ is causal, space-like singularities have degree $2$, and
+  these foliations extend continuously on sigularities (but not differentially) as regular oriented
+  foliations. »
+- [p] l.2044: « By assumption, $T$ contains no CCC. Hence, according to Poincar\'e-Bendixson Theorem: »
+- [p] l.1032–1033, of singular AdS manifolds: « Hence, we can extend the notion of causal curves, allowing
+  them to cross an interaction or a space-like singular line, or to go for a while along a time-like or a
+  light-like singular line. »
+- [p] l.2142–2144: « since all light-like singularities and tachyons in $T \cup C$ are positive,
+  \textit{the deviation of $f$ with respect to $f'$ is in the past direction,} »
+- [p] l.2108–2109: « Besides, as affine lines, they are complete affine lines, meaning that they still
+  develop onto the entire geodesic »
+- OQ-139 (a), as taken by DEC-231: « Causal curves of a singular HS-surface live in the regular de Sitter
+  region and do not pass through singular points (l.1032–1033 concerns AdS, not Σ). »
+- [l] `GX.LeafEndsRegular` (`FutureEnd`, `ConvergesTo`, `futureEnd_of_mem_closure`, `notMem_closure_past`),
+  `GX.LeafNotTrapped` (`closure_halfLeaf_meets_of_region`, `exists_recurrent`, `exists_flowBox`),
+  `GX.GammaLinkCircle.DevData.IsGaugeBand.spiral_btzFuture`, `…apexChart`, `…ApexChartData.apexOrientation`,
+  `GX.PhotonSides.photonB_pos_of_extremeBTZ`, `GX.ThierryAssembly` (`DSShapes`, `HyphypHolds`, `DSEnds`).
+
+### Outcome
+
+**§ 1. One property for three kinds of end [r].** The two local lemmas at a regular photon `y` (a future
+half-leaf that accumulates at `y` converges to it; a past one does not accumulate there) use one fact:
+
+> *(sink)* for every `V ∈ 𝓝 x`, every regular de Sitter point `q` near `x` has a future half-leaf contained
+> in `V` which converges to a point `z ∈ V` outside `A.regDeSitter`.
+
+If `x` is in the closure of the future half-leaf of `p`, some such `q` is on it, the half-leaf converges to
+`z`, its closure adds only `z`, so `x = z`. If `x` is in the closure of a past half-leaf of `p`, take
+`V = {p}ᶜ`: `p` would be on a half-leaf contained in `V`. The proof is that of the strict
+lemmas. The property holds at three kinds of points; the past is dual.
+
+| point | why | `z` |
+|---|---|---|
+| type `.btzFuture` | the spiral: the gauge `B(ŷ, p̂)` decreases to `1` along every leaf | `x` |
+| light-like at `∂ℍ²₊`, degree `≥ 1` | the arc `[σ + s n]` stays near `p` and turns by less than a half-turn around it, so it lifts to `𝔢(L)` | `x` or a regular photon |
+| `.extremeBTZ true` | the light-like gauge `B(ŷ, p)`, invariant by `Γ_p` as `p` is fixed, decreases to `0` at a finite parameter; it bounds the height, since `B(p, w)` has a positive minimum on a period | `x` |
+
+In the third line, `β(y)² = sin t · B(p,w)² / (2 cos t B(p,w) + sin t Q(w))` for `y = [cos t p + sin t w]`.
+Nothing uses the sign of the light-like point: OQ-179 does not matter. For a region whose singular points
+are all BTZ-like this gives the corollary (T-bbs-leaf-ends-no-tachyon), hence (I3) for such regions.
+
+**§ 2. Through a space-like point of degree 2 [r].** *Correction of N63 § 4.* « What is left of
+`bbscor:Lclosed` is local » is wrong when `T` has such points, and N63 § 1's « Positivity is needed only to
+have (I2) » is wrong for the same reason: (I3) uses it too, or an extended notion of closed causal curve.
+
+*The obstruction.* Continue the leaves through the tachyons, as l.2027–2028. The proof of N63 § 4 then has
+one more case: the return is exactly `w = z′`, a closed leaf through a singular point `x`. That is not a
+closed causal curve of record (OQ-139 (a)), and it need not have one near it. Let `h` be the return map on a
+`(−ε)`-arc through a point `y₀` of such a leaf. `h(v) ≤ v` gives a closed causal curve, so without one
+`h(v) > v` for `v ≠ y₀` near `y₀`: the cycle attracts from the past side and repels on the future side. Then
+leaves spiral to it, and their limit set is neither empty nor a BTZ-like singularity.
+
+*It occurs.* In `D_I = W/⟨B_ζ⟩`, with the label `z` of the cut leaf `{z₁ = 1}`, the return map is
+`z ↦ e^{−ζ} z`. Put a tachyon at the point `z = 0`, on the attracting closed leaf, by cutting along the
+future half-leaf from it; the gluing fixes the labels `0` and `1`. The new return map is unchanged for
+`z ∈ ]0, 1[`, which is the past of `z = 0`, and is `m e^{−ζ} z / (1 + (m − 1) e^{−ζ} z)` in its future. For
+`m ≥ e^ζ` its only fixed point is `z = 0`, and it moves every other point where it is defined to the future.
+(By hand: the other fixed point of the Möbius map is `(m − e^ζ)/(m − 1)`, in `[0, 1[`. Checked numerically
+at `ζ = 1` for `m = 1.01 e` and `5`; for `m = 0.99 e` it fails near `0`.) The same surgery in `D_J` should
+give a closed causal surface; that no closed causal curve exists there is argued, not proved.
+
+*Why it is not a counterexample in the convention of record.* The deviation is to the future: the tachyon is
+negative of record, and `IsPositive` read literally. A record-positive one deviates to the past
+(l.2142–2144), so the multipliers satisfy `μ₊ < μ₋`, while the absence of closed causal curves needs
+`μ₋ ≤ 1 ≤ μ₊`. So:
+
+| hypothesis on `T`, no closed causal curve of record | the corollary with tachyons |
+|---|---|
+| positive in the convention of record | holds (expected; T-bbs-tachyon-cycle-positive) |
+| no leaf closed through a tachyon either (l.1032–1033 read on `Σ`) | holds (expected; T-bbs-leaf-ends-general) |
+| neither | fails on the surface above (T-bbs-lclosed-tachyon-cycle) |
+
+This agrees with l.2022–2024, and adds a passage to the evidence of OQ-179: under the literal reading, with
+curves that avoid the singular points, `bbscor:Lclosed` is false as `bbsprop:hyphyp` is. Not to be reported
+as a fact before it is compiled.
+
+*Steps.* The flow box at the apex (T-bbs-apex-flow-box, ready): two coordinates, one constant along each
+foliation, both increasing to the future. It gives the passage beside `x`: from `(a, 0)` to `(a′, b)`,
+`b > 0`, by a regular causal chain. With it the recurrence proof gives: closed causal curve, or closed leaf
+through a tachyon (T-bbs-leaf-trapped-extended).
+
+**§ 3. The shapes (I1) without the index formula [r].** N63 § 4 kept the regions with a BTZ-like point as
+« the true remainder ». They are not harder. Remove from `T` its BTZ-like points; what remains, `T°`, is
+connected. Being a leaf whose past end is `e`, for a circle `e = Z`, an extreme point or a `.btzPast` point,
+is an open condition by the sink property, so there is one past end for all of `T°`, and one future end.
+
+- `e` a circle: the leaves are in bijection with its points, also at a light-like point of degree 2.
+- `e` an isolated point: the leaves are in bijection with the closed curve `{gauge = c}` around it, which
+  each leaf crosses once, the gauge being strictly monotone.
+
+So `T°` is foliated by oriented lines with leaf space a circle, hence `T° ≃ₜ Circle × ℝ`
+(T-bbs-line-foliation, ready, pure topology), and each BTZ-like point fills one end: no such point, an
+annulus; one, a disc; two, the sphere, one past and one future. That is `DSShapes`, with (I3) as its input and
+not the other way round. DEC-215's two cited theorems, Poincaré–Bendixson and Poincaré–Hopf, would both be
+unnecessary. With tachyons the same holds for the continued leaves, the boxes at the apices being those of § 2.
+
+*The topological lemma.* The openness of the order on the fibre product is a hypothesis; on a surface it is
+`flow_near`. The function increasing along the leaves is a sum of the ramps of countably many boxes, cut off
+by functions of the leaf. No complete flow is needed.
+
+**§ 4. (I2) in the convention of record [r].** What holds of `bbsprop:hyphyp` without any convention: the
+case where `closure T` has no singular point. Let `Z` be the past circle, `D : ℝ → ℝ` its developing map,
+lifted. Follow the `ε`-leaf from `e(a)`; the `(−ε)`-leaves that cross it start on `Z` too, at `e(b)`, and
+their label `D(b)` runs over a whole turn, because the `ε`-leaf is a whole leaf of `dS²` (l.2108–2109). So
+`D` is onto, and `Z` is not of degree `0` (T-bbs-ds-annulus-full-turn). If `H̄` is not a disc,
+`bbsprop:hypdegree0` says that it is. No regularisation, no return map, no quotient `W/⟨γ₀⟩`. In the regular
+torus `D` is not onto, and closed causal curves exist: the hypothesis is used.
+
+Positivity enters `bbsprop:hyphyp` at three places: the cone angles in `bbsprop:hypdegree0` (the time-like
+clause, the same in both conventions), the light-like points on `C`, where the two structures of
+l.1923–1926 differ by parabolics, and the tachyons in `T`. The last two are planned in the convention of
+record only, once the regular case is in; no target yet.
+
+*`bbsprop:hypdegree0`* has nothing in the hub (T-bbs-hypdegree0, planner). Only « of degree `0` » is used. If
+that is proved when `H`, and not `H̄`, is not a disc, then in case (1) of `bbsthm:thierry` a cusp in `H̄` is
+impossible, and the printed case (1) (l.2181–2182) follows, not only the one for `H̄`.
+
+*What separates the hub from `bbsthm:thierry`, in the order of work.*
+
+| step | targets | convention |
+|---|---|---|
+| (I3), no tachyon | the three sinks (ready), T-bbs-leaf-ends-no-tachyon | none |
+| (I1), no tachyon | T-bbs-line-foliation (ready), T-bbs-ds-region-annulus, T-bbs-ds-region-shapes | none |
+| (I3) and (I1), tachyons | T-bbs-apex-flow-box (ready), T-bbs-leaf-trapped-extended, T-bbs-tachyon-cycle-positive, T-bbs-leaf-ends-general | of record |
+| (I2), `closure T` regular | T-bbs-ds-annulus-full-turn, T-bbs-hypdegree0 | cone angles only |
+| (I2), in general | not planned | of record |
+
+**§ 5. The other targets [r].** *`bbsrem:pospos`.* T-bbs-pospos-general is split in three. Part (3), the
+model for every hyperbolic `γ₀`, is small and also serves the printed proof of `bbsprop:hyphyp`; parts (1) and
+(2) transport known facts by `Θ` and by the involution. None adds a fact; each is worth a dispatch only when
+nothing on `bbsthm:thierry` is ready. After them the row waits on the author only.
+
+*AdS.* T-bbs-ads-tachyon-space is ready. The singular structure of `ℬ` for the general data is transported in
+one step, by `carry` along `Normal.spaceHomeo`; what has to be proved is that it does not depend on the
+normal form. The source for T-bbs-ads-btz-metric is Phys. Rev. Lett. 69 (1992) 1849, arXiv:hep-th/9204099.
+
+**§ 6. Choices for the master or the author.** None for the six ready targets.
+- **(a)** For T-bbs-ads-tachyon-singular and T-bbs-ads-general-btz, a delegated row extending DEC-280 (a),
+  DEC-315 and DEC-317: *the space of the tachyon spacetime (l.1220–1223) is the quotient of the closure of `D`
+  in `ũAdS₃` by `p ∼ γ₀ p` on `P₁`; its singular AdS structure of record has singular set `c ∪ c₊` and, off
+  it, the charts of the glued `D` (`GX.adsTachyonD`) carried by the homeomorphism of the regular parts; the
+  types of the points of `c` and `c₊` are read on their links, and both conventions of sign are stated. For
+  the general data of `GX.AdSBTZData` the structure of record on `ℬ` is the one whose singular set is
+  `c ∪ c₊` and for which the class map of `E` is locally an isomorphism.* Grounds: definitional, and one
+  construction for `W` and `D`.
+- **(b)** For T-bbs-leaf-ends-general, a delegated row: *two notions are defined, the closed causal curves of
+  the regular part (OQ-139 (a), of record) and the closed leaves continued through space-like points of degree
+  2 (l.2027–2028). `bbscor:Lclosed` is proved with « no curve of either kind », and separately, for
+  `IsPositiveGlue`, with the first alone.* Ground: a conceptual distinction. It can wait for the two targets
+  before it.
+- **For the author, once T-bbs-lclosed-tachyon-cycle is compiled:** whether « CCC » at l.2044 includes a
+  closed leaf through a tachyon. Not to be asked before.
+
+### What would settle this entry
+
+- **§ 1:** the three files compiled. *Refuted* by a point of one of the three kinds near which a future
+  half-leaf leaves a small neighbourhood.
+- **§ 2:** `HSLeafExtended.lean` compiled, and the surface of T-bbs-lclosed-tachyon-cycle. The obstruction is
+  *refuted* if that surface has a closed causal curve for every `m ≥ e^ζ`.
+- **§ 3:** `LineFoliation.lean`, then `HSRegionShapes.lean`. *Refuted* by a de Sitter region of a compact
+  causal singular HS-surface, without tachyon, that is none of the three shapes.
+- **§ 4:** `HSAnnulusFullTurn.lean` compiled. *Refuted* by a region without singular point in its closure and
+  without closed causal curve whose past circle has degree `0`.
