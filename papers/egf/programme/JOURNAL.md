@@ -418,3 +418,20 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178; the v3 review; whether to tell pardo2018cone's author about Theorem B.3
 - not dispatched: T-egf-ablation-loss-buffer, the GPU still held by a vLLM process
 - next: a planning run: no ready Lean target is left
+
+## 2026-12-23 03:25 · planning run, then wave of 5 · T-egf-alpha-universal-criterion, T-egf-sg-four-moves-sharp, T-egf-quant-lower-bound, T-egf-correct-series-caption; T-egf-alpha-head-pilot running
+- rulings since the last entry: DEC-319 concerns BBS, not EGF
+- planning run: 18 targets added (Lean, a re-audit in four passes of the 39 packages graduated on a minor audit, a corrector batch, the v3 package, four experiments), C-81 and C-82 found
+- T-egf-alpha-universal-criterion (close): graduated as EGF.Alpha.Liouville, AUDIT-3 clean. For lambda finite and any Markov kernel, universal iff every bounded superharmonic function is a.e. constant; no invariant measure is needed. The half-circle policy of T-egf-alpha-limits is universal for every irrational angle, so Theorem B.1's hypothesis is sufficient and not necessary; finite cannot be weakened to sigma-finite. Checked against a linear program on 1500 random chains
+- T-egf-sg-four-moves-sharp (close): graduated as EGF.SpectralGap.FourMovesSharp, AUDIT-2 clean. The minimal four moves: norm at most 92593/94400 at every translation with no cited Prop (gap at least 1807/94400, against 23/2640), above 0.98053 at zero translations; the unit shears exactly (1 + 2 sqrt 2)/4 there. It beats the conditional bound through pardo2018cone
+- T-egf-quant-lower-bound (close): graduated as EGF.Quant.LowerBound, AUDIT-3 clean. E tau at least q^2/(2 K lambda(B)) + q/2 for lambda-preserving policies; the factor M of the upper bounds is needed; only log M for arbitrary weights. At the worked numbers 5.4 against 6521: far apart, and the auditor's hand argument (not in Lean) gives at least 652 for the constructed flow itself
+- T-egf-correct-series-caption (correct): C-81 adopted (DEC-141) and applied at two places, CHECK-1 minor (the register's summary lacked lambda invariant, fixed), v2 dd23fb9. C-82 not adopted: no ruling covers it, OQ-182
+- T-egf-alpha-head-pilot (repro, CPU): active, its agent at work
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9 (C-81), after the package of c48e1dd; repro: 1b68e58
+- gates: lean-egf ✓ (7707 declarations, 60 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 build ✓, papers/egf ✓; hub: RED on papers/ett's ledger (and gate-tests, which re-runs papers-check): lean-causal is being worked on under the live /ett-programme lease; not reverted
+- commits: fdf6b228 c60a43cc 1256c256 b418bec8 954223e1 a578c814 (hub, and the planning commit) · dd23fb9 (v2)
+- asks: OQ-178 (its figure is now 1807/94400; the auditor confirmed a sentence for v2), OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182, to be built once)
+- next: T-egf-alpha-not-universal, T-egf-sg-torus-dim, T-egf-reaudit-marked
