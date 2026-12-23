@@ -87,8 +87,8 @@ Namespace `GX.PosposLeafEnds`. `v_n = (B_ζ⁻¹ P)ⁿ v` is `GX.PosposLeafEnds.
   nowhere between two consecutive returns is not stated (as there), and neither is that the maximal
   leaf through `ℓpt v` consists of this chain only.
 * **(b) The end.** `q` is an accumulation point of the future leaf (the limit of a monotone leaf ray);
-  that `q` is not itself on the leaf, and that the leaf has no other accumulation point, are not
-  stated. When `P_λ v_n = B_ζ u₀` the leaf runs to an apex of the completed surface; that case is not
+  that `q` is not itself on the leaf, and that the leaf has no other accumulation point than its two ends,
+  are not stated here (`GX.PosposLeafClosure.leaf_closure`). When `P_λ v_n = B_ζ u₀` the leaf runs to an apex of the completed surface; that case is not
   treated here.
 * **(c) Not here.** The past half (T-bbs-pospos-leaf-past), the ends at the apices, the doubly
   surgered surface (T-bbs-pospos-both), « joins the two boundary components » as printed (the

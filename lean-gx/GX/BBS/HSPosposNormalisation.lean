@@ -93,7 +93,7 @@ the past boundary of the component `D_I` and every parabolic fixing it.
 * **(e) Not here.** « Positive tachyons » (l.2168): the type of the
   link at `x̄`, the link at `ȳ` as its antipode, and both signs of positivity are in
   `GX.PosposSingleAssembly.Single`, at `baseU` and `parab λ`; the accumulation of the leaf of the torus at `[−u]` and `[u]` only (l.2166) is
-  `GX.TorusAdjacent.closure_leafT`; `D` as an annulus; the continuity of the rays; the necessity of positivity (l.2162).
+  `GX.TorusAdjacent.closure_leafT`; `D` as an annulus; the continuous rays and the closure of the leaves (`GX.PosposLeafClosure.dsBand_leaf_closure`); the necessity of positivity (l.2162).
   On a completed surface at `(u, P)`: the threshold, the causality and the two closed leaves (strict at
   `baseU`: `completed_ccc_meets_iff`, `completed_ccc_avoids`, `completed_exists_two_closed_leaves`). The
   closed causal curve of the other component (`hasCCC_otherComponent`, at `baseU`).

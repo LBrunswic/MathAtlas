@@ -1,0 +1,189 @@
+{
+ "target": "T-bbs-pospos-leaf-closure",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited": {
+  "file": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafClosure.lean",
+  "sha256": "2aa10ad346bcf8a0a33466f53d82fd3b5abd29b1f8aad50e6557c281877fba80"
+ },
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, as it must be. The clause l.2170-2171 is stated in lambda, for the leaves of the surgered region, in the frame of DEC-316. The sign of l.2168-2169 and OQ-179 are decided nowhere."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the file, exit 0; the same on the copy with GXScaffold replaced by GX and `open GX` dropped, no diagnostic; #print axioms on 14 declarations of that copy: propext, Classical.choice, Quot.sound only; every declaration named in REPORT.json resolves in it. No lake build."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafClosure.lean:29-31",
+   "what": "The past half-leaf is not parametrised increasingly: in PastEnd (ConvergesTo for the reversed relation) c s' is before c s for s <= s', so the parametrisation goes to the past. The declarations are right, the sentence is not.",
+   "fix": {
+    "old": "point of the leaf the past half-leaf has a continuous increasing parametrisation by `[0, ∞[` which\n  converges to `q₀`, the future one to `q₁`, and to no other point",
+    "new": "point of the leaf the past half-leaf has a continuous parametrisation by `[0, ∞[`, going to the past, which\n  converges to `q₀`, the future one, going to the future, to `q₁`, and to no other point"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafClosure.lean:68",
+   "what": "The roadmap block does not ask for every (u, P): the row attributes to it a clause that comes from l.2165 and l.2167.",
+   "fix": {
+    "old": "| every `(u, P)` (optional) | ✓ `dsBand_leaf_closure`; `P` parabolic is a hypothesis, as in l.2167 |",
+    "new": "| not in the roadmap block: any photon `x = [−u]` of the past boundary of `D_I` (l.2165), any parabolic `P` fixing it (l.2167) | ✓ `dsBand_leaf_closure`; `P` parabolic is a hypothesis |"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafClosure.lean:76-77",
+   "what": "Not disclosed: the rays c of FutRay and PastRay (region_leaf_every, JoinsCircles) are not shown continuous, and cannot be, since those structures admit discontinuous c. What is proved is that each half-leaf has a continuous parametrisation, and that a photon reached by a ray of FutRay or PastRay is the same end (ends_eq). ends_eq does not speak of the rays to the apices.",
+   "fix": {
+    "old": "  de Sitter points only.\n",
+    "new": "  de Sitter points only. **The rays** of `pastEnd`, `futureEnd` are continuous parametrisations built here.\n  The families `c` of `GX.PosposLeafEvery.FutRay`, `PastRay` are not shown continuous (those structures\n  admit discontinuous ones); `ends_eq` says that a photon which such a family reaches is the same end.\n"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafClosure.lean:78-80",
+   "what": "The clauses of Single that dsBand_leaf_closure does not restate at (u, P) are not named; a reader could take the two circles, their adjacency and the positivity as stated there.",
+   "fix": {
+    "old": "as in `GX.PosposNormalisation` SCOPE (c); `circS` is its pair of circles, the frontier of the image of\n  `dsBand`.",
+    "new": "as in `GX.PosposNormalisation` SCOPE (c); `circS` is its pair of circles, the frontier of the image of\n  `dsBand`. The other clauses of `Single` (the regions and their adjacency along these circles, the\n  positivity, the compact leaves) are not restated at `(u, P)`: T-bbs-pospos-general."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafClosure.lean:677-678",
+   "what": "The theorem is for two points of one leaf contained in the region, not for two points of the region.",
+   "fix": {
+    "old": "/-- On the region, `Φ` carries the oriented leaf relation to that of the completed surface, in both\ndirections. -/",
+    "new": "/-- For two points of one leaf contained in the region, `Φ` carries the oriented leaf relation to that of\nthe completed surface, in both directions (`λ < −tanh(ζ/4)`). -/"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafClosure.lean:1107",
+   "what": "both_closure_one_instance does not state that the leaf is exceptional; it states the two ends.",
+   "fix": {
+    "old": "/-- **Instance** `ζ = 1`, `λ = −coth(1/2)`: a leaf exceptional on both sides, closure `x̄` and `ȳ`. -/",
+    "new": "/-- **Instance** `ζ = 1`, `λ = −coth(1/2)`, of `both_closure`: a leaf whose two ends are `x̄` and `ȳ`. -/"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-pospos-leaf-closure/REPORT.json: still_open_in_the_row[1]",
+   "what": "T-bbs-pospos-general does not list the closure of the leaves (its evidence excludes this target), so nothing is subtracted from it that way. What dsBand_leaf_closure does give of its part (1) is the completed surface at (u, P), its Phi with the formula on the torus piece, sing, the type of the link and frontier_region; the rest of Single stays.",
+   "fix": {
+    "old": "what T-bbs-pospos-general lists, except the closure of the leaves at every (u, P), done here",
+    "new": "what T-bbs-pospos-general lists. Of its part (1), dsBand_leaf_closure states at every (u, P) the completed surface (built at baseU), Φ with its formula on the torus piece, the singular set, the type of the link and the frontier of dsBand; the other clauses of Single remain, and parts (2) and (3) are untouched"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-pospos-leaf-closure/REPORT.json: suggested_docstring_updates[0]",
+   "what": "The continuity of the c of FutRay and PastRay is not proved in this file.",
+   "fix": {
+    "old": "SCOPE (a) (continuity of c), (c)",
+    "new": "SCOPE (a) (continuous parametrisations of the half-leaves with the same photon ends; the c of FutRay and PastRay are not shown continuous), (c)"
+   }
+  }
+ ],
+ "checks": {
+  "a": "leaf_closure: hypotheses are Single, lambda < -tanh(zeta/4), p in region, and a D over a link at xPt; no hidden one. pospos_single_assembly gives D and Phi for lambda != 0, which the threshold implies. Each clause of the block is a field of LeafClosure or one of the four clauses beside it. Uniqueness is over pairs on the two circles, which contain the block's candidates.",
+  "b": "In the frame where u0 is 1 and B_zeta is z -> e^zeta z, the parabolics fixing 1 translate w = 1/(z-1); from e^-zeta to e^zeta the translation is (e^zeta+1)/(e^zeta-1) = coth(zeta/2), and the threshold of closed leaves is tanh(zeta/4) by the same computation. So lambda = -coth(zeta/2) < -1 < -tanh(zeta/4). parab_lamBoth and lamBoth_lt agree.",
+  "c": "closure_surgered adds the preimage of {q0, q1}; empty for the doubly exceptional leaf, whence IsClosed in both_closure.",
+  "d": "dsBand_leaf_closure: the surface is described by the link type, IsSingularHSSurface, sing, source and target, IsIso, the formula of Phi on the torus piece, and the frontier. The link's holonomy is not tied to P, disclosed through HSPosposNormalisation SCOPE (c). It gives part of T-bbs-pospos-general (1), not the rest of Single, nor (2), (3).",
+  "e": "ends_eq uses the strict ComesFrom and RunsTo unchanged; it covers photons, the apices being covered by the two iff of leaf_closure. rel_image_iff is right for two points of one leaf.",
+  "f": "Applied in a scratch file: pospos_leaf_closure at zeta = 1, lambda = -1, and dsBand_leaf_closure at uHalf, PHalf(-1) with the hypotheses of dsBand_leaf_closure_instance. Both typecheck.",
+  "h": "Quotations and line numbers of the TeX agree with colI_v1.tex.",
+  "scope": "git status: the closer's file and campaign directory; the other untracked files belong to the two other targets of the wave."
+ },
+ "master_text": {
+  "note": "T-bbs-pospos-leaf-closure (2026-12-23, audit minor, wording and disclosures; fixed): for λ < −tanh(ζ/4), on the completed surface of T-bbs-pospos-single-completed, the closure of every leaf of 𝓕₂ in the surgered region is the leaf and two points, one on the past boundary circle and one on the future one (x̄ and ȳ allowed, DEC-316), and no other pair of points of the two circles has this property. It is a closed arc: the image of [0,1] by a homeomorphism, increasing in time on ]0,1[, which is sent onto the leaf. From every point of the leaf the past and the future half-leaf have continuous parametrisations by [0,∞[, which converge to the first and to the second of the two points (leaf_closure; GX/BBS/HSPosposLeafClosure.lean). At λ = −coth(ζ/2) there is a leaf whose two ends are the two singular points x̄ and ȳ (both_closure). The same description of the closure holds for the surgery at every photon x = [−u] of the past boundary of D_I, X(u) > 0, and every parabolic P fixing u, when lam u P < −tanh(ζ/4), on the completed surface built at baseU and read through Θ⁻¹ (dsBand_leaf_closure). Which sign of λ is the printed « negative way » (l.2169) is not decided.",
+  "note_corrections": [
+   "« on the completed surface … and is a closed arc: the image of [0,1] by a homeomorphism, increasing in time between the two ends »: true; the order is stated on ]0,1[ only, now said.",
+   "« the limits of the past and the future rays from every point of the leaf, and these rays are continuous »: the rays of the strict files (FutRay, PastRay, JoinsCircles) are not shown continuous; the half-leaves have continuous parametrisations. Reworded.",
+   "« one leaf ends at both singular points »: existence is stated, not uniqueness; now « there is a leaf ».",
+   "« at every photon u of the past boundary of D_I »: false as written; u is a photon of ∂ℍ²₊, and the photon of the past boundary is x = [−u]. Corrected, and the completed surface (built at baseU, read through Θ⁻¹) is named.",
+   "« Which sign of λ … is not decided »: true, kept."
+  ],
+  "blocked_on": "the author: which sign of λ is the printed « positive way » (l.2168) and which the « negative way » (l.2169); which convention of positivity is meant in l.2162 (OQ-179). Lean, T-bbs-pospos-general: the clauses of HSPosposSingleAssembly's completed surface at an arbitrary photon and parabolic (HSPosposNormalisation has the reduction for the surgered surface; on a completed surface built at baseU, the ends and the closure of the leaves and the frontier of the surgered region are done, HSPosposLeafClosure; the regions and their adjacency, the positivity and the compact leaves are not), the surgery made in D_J, and a γ₀ other than B_ζ",
+  "extra_lean_files": [
+   "GX/BBS/HSPosposLeafClosure.lean"
+  ],
+  "decls": [
+   "GX.PosposLeafClosure.leaf_closure",
+   "GX.PosposLeafClosure.pospos_leaf_closure",
+   "GX.PosposLeafClosure.both_closure",
+   "GX.PosposLeafClosure.dsBand_leaf_closure"
+  ],
+  "kb_entries": [
+   {
+    "title": "Parametrise a whole leaf by its time function: PosposLeafClosure.exists_arc",
+    "kind": "pattern",
+    "body": "Found by T-bbs-pospos-leaf-closure. exists_arc needs no chart and no parametrisation of the leaf. Input: ψ : M → ℝ continuous and injective on L, any two points of L in a compact connected subset of L, Φ : M → Y continuous into a T1 space, and two points q₀, q₁ off Φ(L) such that every neighbourhood of q₀ (of q₁) contains Φ w for all w ∈ L with ψ w small (large) enough. Output: a continuous e : ℝ → Y with e 0 = q₀, e 1 = q₁, and e = Φ ∘ g on ]0, 1[, g onto L and increasing for ψ. It does not say that e is injective on [0, 1]: for that use Φ injective and q₀ ≠ q₁, as in leaf_closure. LeafArc then gives the closure, the homeomorphism from [0, 1] and the two half-leaves."
+   },
+   {
+    "title": "From a limit along one ray to the limit of the whole half-leaf: tail_of_ray, or futureEnd_of_mem_closure at a regular photon",
+    "kind": "pattern",
+    "body": "Found by T-bbs-pospos-leaf-closure. An increasing ray c with Φ ∘ c → y does not by itself say that the half-leaf converges to y. If c is continuous and y is not in the range of the continuous Φ, use GX.PosposLeafClosure.tail_of_ray: it asks that the order be transitive and total above the base point, that each order interval from it lie in a compact set, and that an order interval between two points of a connected set K of the region lie in K. If y is a regular photon in the closure of the half-leaf, no continuity is needed: GX.LeafEndsRegular.futureEnd_of_mem_closure (pastEnd_of_mem_closure), then ConvergesTo.eventually. The first is for the apices x̄, ȳ, the second for the regular photons."
+   },
+   {
+    "title": "IsIso.isoFutLeafRel_map goes one way; on a leaf without closed causal curve, totality gives the converse",
+    "kind": "pattern",
+    "body": "Found by T-bbs-pospos-leaf-closure. For an HS-isomorphism Φ of a surface onto an open part of another one, IsIso.isoFutLeafRel_map gives x →⁺ y ⟹ Φ x →⁺ Φ y. For the converse, take x and y on one leaf: isoFutLeafRel_total gives x →⁺ y or y →⁺ x. In the second case, with x ≠ y, the images form a cycle, which is a closed causal curve through Φ x (GX.PosposSurvival.exists_ccc_of_isoFutLeafRel); it is excluded when no closed causal curve meets the image of the region (Single.ccc_avoids, λ < −tanh(ζ/4)). Model: GX.PosposLeafClosure.rel_image_iff."
+   }
+  ],
+  "strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/HSPosposLeafEvery.lean",
+    "lines": "82",
+    "old": "  `→⁺`; that `c` is continuous is not required by `FutRay` and `PastRay`, nor stated.",
+    "new": "  `→⁺`; that `c` is continuous is not required by `FutRay` and `PastRay`, nor stated. Continuous\n  parametrisations of the two half-leaves, with the same photon ends, are in\n  `GX.PosposLeafClosure.leaf_closure` and `GX.PosposLeafClosure.ends_eq`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSPosposLeafEvery.lean",
+    "lines": "88",
+    "old": "  may be exceptional on both; whether it is for some `λ` is not stated); on the completed surface",
+    "new": "  may be exceptional on both: one is at `λ = −coth(ζ/2)`, `GX.PosposLeafClosure.exists_both_exceptional`); on the completed surface"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSPosposLeafEvery.lean",
+    "lines": "92",
+    "old": "* **(d) Not here.** That a leaf has no other accumulation point; the other de Sitter region; the doubly",
+    "new": "* **(d) Not here.** That a leaf has no other accumulation point (`GX.PosposLeafClosure.leaf_closure`, on the\n  completed surface and on the surgered one); the other de Sitter region; the doubly"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSPosposSingleAssembly.lean",
+    "lines": "85-87",
+    "old": "That the two rays of\n  `JoinsCircles` are continuous, and that the closure of the leaf is the leaf and its two ends, is\n  T-bbs-pospos-leaf-closure. The surgery",
+    "new": "The two families of\n  `JoinsCircles` are not shown continuous; that the two half-leaves have continuous parametrisations with\n  one limit each, on the two circles, and that the closure of the leaf is the leaf and its two ends, a\n  closed arc, is `GX.PosposLeafClosure.leaf_closure`. The surgery"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSPosposNormalisation.lean",
+    "lines": "96",
+    "old": "`D` as an annulus; the continuity of the rays; the necessity",
+    "new": "`D` as an annulus; the continuous rays and the closure of the leaves (`GX.PosposLeafClosure.dsBand_leaf_closure`); the necessity"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSPosposLeafEnds.lean",
+    "lines": "90-91",
+    "old": "  that `q` is not itself on the leaf, and that the leaf has no other accumulation point, are not\n  stated. When",
+    "new": "  that `q` is not itself on the leaf, and that the leaf has no other accumulation point than its two ends,\n  are not stated here (`GX.PosposLeafClosure.leaf_closure`). When"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSPosposLeafPast.lean",
+    "lines": "80-81",
+    "old": "that `q` is not on the leaf, and that\n  the leaf has no other accumulation point, are not stated. When",
+    "new": "that `q` is not on the leaf, and that\n  the leaf has no other accumulation point than its two ends, are not stated here\n  (`GX.PosposLeafClosure.leaf_closure`). When"
+   }
+  ],
+  "roadmap_general": "T-bbs-pospos-general, sentence to append to its evidence: « Of (1), GX.PosposLeafClosure.dsBand_leaf_closure states at every (u, P) the completed surface through Φ ∘ Θ⁻¹ with its formula, the singular set, the type of the link, the frontier of dsBand and the closure of the leaves; the regions, the adjacency, the positivity and the compact leaves remain. »"
+ }
+}

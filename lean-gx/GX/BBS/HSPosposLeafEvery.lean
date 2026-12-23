@@ -79,17 +79,20 @@ leaf with fixed label `ι₋₁ = v ≠ u₀`; `→⁺` is `IsoFutLeafRel 1`; `b
 * **(a) Readings.** As `GX.BBS.HSPosposLeafEnds` SCOPE (a): the leaves of `𝓕₂` are the `1`-isotropic
   leaves, and « the future leaf from `x` reaches `y` » is `IsoFutLeafRel 1 x y`. « Every leaf » is read
   pointwise: every point of the region. A ray is a family of points of the leaf, increasing for
-  `→⁺`; that `c` is continuous is not required by `FutRay` and `PastRay`, nor stated.
+  `→⁺`; that `c` is continuous is not required by `FutRay` and `PastRay`, nor stated. Continuous
+  parametrisations of the two half-leaves, with the same photon ends, are in
+  `GX.PosposLeafClosure.leaf_closure` and `GX.PosposLeafClosure.ends_eq`.
 * **(b) « Passes a cut-leaf point »** is a statement on the leaf of `p`, in either order: when `p` lies
   beyond the last meeting with the cut leaf, the exceptional point `ℓpt w` is before `p` in the
   future case (after `p` in the past case). The ray of (3) starts from `p` in both cases.
 * **(c) The printed sentence.** On the surgered surface without `x̄`, `ȳ`, it holds for the leaves
   exceptional on neither side, and `exists_exceptional` gives leaves with no photon end on one side (one leaf
-  may be exceptional on both; whether it is for some `λ` is not stated); on the completed surface these end at the singular points `x̄`, `ȳ`. « The two boundary components » are
+  may be exceptional on both: one is at `λ = −coth(ζ/2)`, `GX.PosposLeafClosure.exists_both_exceptional`); on the completed surface these end at the singular points `x̄`, `ȳ`. « The two boundary components » are
   identified as two circles, one through `x̄` and one through `ȳ`, in
   `GX.PosposSingleAssembly.Single.frontier_region`, and the ends of the leaves are placed on them in
   `GX.PosposSingleAssembly.Single.leaf_joins_circles`, not here; DEC-316 counts `x̄` and `ȳ` in them: the ends are points of `regPiece .bdMinus`, `regPiece .bdPlus`, or an apex.
-* **(d) Not here.** That a leaf has no other accumulation point; the other de Sitter region; the doubly
+* **(d) Not here.** That a leaf has no other accumulation point (`GX.PosposLeafClosure.leaf_closure`, on the
+  completed surface and on the surgered one); the other de Sitter region; the doubly
   surgered surface; the causality (`GX.PosposCausal.isCausal_region`).
 * **(e) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169).
 

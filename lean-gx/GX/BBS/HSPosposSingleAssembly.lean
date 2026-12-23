@@ -82,9 +82,10 @@ other claims (SCOPE (e)). 0 `sorry`, standard axioms only.
   has no singular point.
 * **(e) Not here.** « Every leaf […] in the new singular surface » (l.2170–2171) is read as every
   leaf of the surgered region: the other region keeps a closed causal curve
-  (`GX.PosposSurvival.hasCCC_otherComponent`, on the surgered surface). That the two rays of
-  `JoinsCircles` are continuous, and that the closure of the leaf is the leaf and its two ends, is
-  T-bbs-pospos-leaf-closure. The surgery made in `D_J`. That `Φ (D′)` is an annulus. The causality
+  (`GX.PosposSurvival.hasCCC_otherComponent`, on the surgered surface). The two families of
+  `JoinsCircles` are not shown continuous; that the two half-leaves have continuous parametrisations with
+  one limit each, on the two circles, and that the closure of the leaf is the leaf and its two ends, a
+  closed arc, is `GX.PosposLeafClosure.leaf_closure`. The surgery made in `D_J`. That `Φ (D′)` is an annulus. The causality
   of the completed surface as a whole. Two cut charts are not compared.
 * **(f) Nothing printed is asserted or refuted.**
 

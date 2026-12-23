@@ -78,7 +78,8 @@ leaf with `ι₋₁ = w` read in the surgered surface, `C = frameC`, and `v_{-n}
   the leaf meets the cut leaf nowhere between two consecutive returns, and that the maximal leaf
   through `ℓpt v` consists of this chain only, are not stated.
 * **(c) The end.** `q` is a limit of the leaf towards the past; that `q` is not on the leaf, and that
-  the leaf has no other accumulation point, are not stated. When `B v_{-n} = u₀` nothing is said
+  the leaf has no other accumulation point than its two ends, are not stated here
+  (`GX.PosposLeafClosure.leaf_closure`). When `B v_{-n} = u₀` nothing is said
   beyond that equality (the end at an apex of the completed surface is not treated).
 * **(d) Not here.** « joins the two boundary components » as printed (the boundary circles of the
   region are not identified: the ends are photons of `regPiece .bdMinus` and `regPiece .bdPlus`), the
