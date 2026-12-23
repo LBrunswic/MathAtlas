@@ -80,3 +80,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0072](entries/0072-extensions-of-a-spacetime-and-curves-through-the-horizon.md) | pattern | Extensions of a spacetime: to prove one, to exclude one, and the Schwarzschild exterior through its horizon |
 | [0073](entries/0073-cauchy-surfaces-of-open-subsets-and-graphs.md) | pattern | Cauchy surfaces of an open subset, graphs in the Schwarzschild interior, lower bounds of lengths in a hypersurface |
 | [0074](entries/0074-the-maximal-schwarzschild-spacetime.md) | pattern | The maximal Schwarzschild spacetime: its regions, its isometries, and the ends of its timelike curves |
+| [0075](entries/0075-from-an-extension-to-a-region-of-the-spacetime.md) | pattern | From an extension of a spacetime to one of a region: composition, the end of a curve, the direction of time |

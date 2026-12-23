@@ -1,0 +1,154 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-c0-inextendible",
+ "files": [
+  "scaffold/LorentzScaffold/MaximalInextendible.lean",
+  "scaffold/LorentzScaffold/MaximalInextendible/Extensions.lean",
+  "scaffold/LorentzScaffold/MaximalInextendible/Theorem.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-c0-inextendible/Probe.lean",
+  "campaign/T-loc-schw-c0-inextendible/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on the 9 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [
+  {
+   "label": "schwthm:MainThm",
+   "tex_lines": [
+    778,
+    781
+   ],
+   "status": "partial",
+   "marked": false,
+   "mark_candidate": false,
+   "decls": [
+    "Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior",
+    "Lorentz.Schwarzschild.max_isCkInextendible_zero_of_interior"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Theorem 4.11 (proved in the paper)",
+     "here": "added",
+     "note": "h11 : forall (E M : Type) ... (g), InteriorNotExtends d m g, the printed statement of 4.11"
+    },
+    {
+     "paper": "d >= 3, m > 0",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "analytic g_max",
+     "here": "C^infinity",
+     "note": "the definition of M_max in Kruskal"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "schwthm:dimensional_maximal_analytic_schwarzschild",
+   "tex_lines": [
+    96,
+    98
+   ],
+   "status": "partial",
+   "marked": false,
+   "mark_candidate": false,
+   "decls": [
+    "Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior",
+    "Lorentz.Schwarzschild.max_isCkInextendible_zero_of_interior"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Theorem 4.11 (proved in the paper)",
+     "here": "added",
+     "note": "h11 : forall (E M : Type) ... (g), InteriorNotExtends d m g, the printed statement of 4.11"
+    },
+    {
+     "paper": "d >= 3, m > 0",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "analytic g_max",
+     "here": "C^infinity",
+     "note": "the definition of M_max in Kruskal"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "future_mark": "When Theorem 4.11 is a theorem T of the form of sbierski_theorem_4_10, sbierski_theorem_4_9 := sbierski_theorem_4_9_of_interior d m hc fun _ _ _ _ _ _ _ g => T g, for every c >= 0, d >= 3, m > 0. It is then the declaration to mark for schwthm:MainThm, and for its twin of the introduction. Probe.lean checks this line with T written out as a hypothesis. No open question is touched: IsCkExtension asks no time orientation of the larger manifold.",
+ "statements": [
+  {
+   "what": "Theorem 4.9, with the setting of Def 2.15 beside it, from Theorem 4.11",
+   "decls": [
+    "Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior",
+    "Lorentz.Schwarzschild.max_isCkInextendible_zero_of_interior"
+   ]
+  },
+  {
+   "what": "for one larger manifold (M, g): 4.11 for (M, g) gives that (M, g) is not a C^0-extension of M_max",
+   "decls": [
+    "Lorentz.Schwarzschild.max_not_isCkExtension_of_interiorNotExtends"
+   ]
+  },
+  {
+   "what": "no C^k-extension in any universe, 4.11 being asked in Type only",
+   "decls": [
+    "Lorentz.Schwarzschild.max_not_isCkExtension_of_interior"
+   ]
+  },
+  {
+   "what": "general: extensions compose; the end of a timelike curve in the image of a smaller spacetime, over [-1,0) again; reversal of the time orientation on the left",
+   "decls": [
+    "Lorentz.TimeOrientation.IsCkExtension.trans",
+    "Lorentz.TimeOrientation.IsCkExtension.exists_lift_end",
+    "Lorentz.TimeOrientation.PreservesTimeOrientation.reverse_left"
+   ]
+  }
+ ],
+ "printed_steps": [
+  {
+   "step": ":798, Lemma 2.17, gamma future inextendible",
+   "here": "IsCkExtension.exists_leaving_lift"
+  },
+  {
+   "step": ":798, without loss of generality future directed",
+   "here": "(iota o R, R o gamma), R = maxNeg; IsCkExtension.comp_isometry, maxNeg_reverses, reverse_left"
+  },
+  {
+   "step": ":800-805, three cases",
+   "here": "max_cases"
+  },
+  {
+   "step": ":809, regions I and IV, v^* -> infinity, against Theorem 4.10",
+   "here": "exterior_case (private), once for both regions, with v or u for the coordinate; maxExt_isCkExtension, swapExt_isCkExtension, vStar_maxExt, exterior_not_extends"
+  },
+  {
+   "step": ":811, region II, r -> 0, against Theorem 4.11",
+   "here": "maxInt_isCkExtension, h11"
+  }
+ ],
+ "auditor_text": {
+  "checked": "redone by hand against :797-813 and compiled: right. Nothing false found.",
+  "changed": [
+   "regions I and IV are one lemma",
+   "the general lemmas are in a file of their own",
+   "4.11 asked in Type is enough for every universe (IsCkInextendible.not_isCkExtension)",
+   "the statement with the setting beside it"
+  ]
+ },
+ "not_proved": [
+  "Theorem 4.11"
+ ],
+ "kb_proposals": [
+  "Compose extensions of Definition 2.15 by IsCkExtension.trans; to apply a theorem on curves over [-1,0) to the end of a curve, IsCkExtension.exists_lift_end."
+ ],
+ "notes": "Imports LorentzScaffold.Kruskal, which becomes Lorentz.Kruskal at its graduation."
+}
