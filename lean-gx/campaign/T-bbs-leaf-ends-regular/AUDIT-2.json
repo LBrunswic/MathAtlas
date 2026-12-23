@@ -1,0 +1,60 @@
+{
+ "target": "T-bbs-leaf-ends-regular",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. Round 1's major finding is resolved: REPORT.json findings[0] reads as proposed and agrees with l.1907–1912, l.2044 and l.2146–2148. Against the text audited in round 1, the Lean file differs only in the opening of SCOPE (a)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafEndsRegular.lean:69-73",
+   "what": "With the new opening (the wording proposed in AUDIT-1), « these are, in `T`: the BTZ-like points … » no longer has an antecedent: it reads as « the half-leaves and the circle are ». Docstring only.",
+   "fix": "* **(a) What is left of `bbscor:Lclosed`**: the half-leaves with a singular point in their closure\n  (the others are done, `futureEnd_of_leaf`, `pastEnd_of_leaf`), and the circle of (d). For\n  `Σ` positive and causal (l.1862), by the paper's own lists (l.1866–1890, l.2027–2032), the singular\n  points in question are, in `T`:"
+  }
+ ],
+ "master_text": {
+  "verdict": "minor",
+  "row": "bbscor:Lclosed after wave8-ends.diff: clean. notes, blocked_on, paper_findings, decls and extra_lean_files are consistent with each other and with the Lean, and nothing in it is out of date once the file is graduated to GX/BBS/HSLeafEndsRegular.lean. Optional: add GX.LeafEndsRegular.futureEnd_of_leaf and GX.LeafEndsRegular.pastEnd_of_leaf to decls, since the note cites them for more than leaf_ends says.",
+  "kb": [
+   {
+    "entry": 1,
+    "ok": false,
+    "severity": "minor",
+    "what": "« exactly »: RightOpen.stable gives one inclusion only.",
+    "fix": "To bound a future half-leaf {w | A.IsoFutLeafRel ε p w} from above, use RightOpen.stable (ε² = 1): a set that contains, from each of its points, a future leaf arc of positive length, and that contains the regular de Sitter points of its closure, is stable under A.IsoFutLeafRel ε. With p in the set, the half-leaf is in it; the other inclusion is separate (for a ray, IsRay.mono). No CCC hypothesis, no separation axiom."
+   },
+   {
+    "entry": 2,
+    "ok": false,
+    "severity": "minor",
+    "what": "iota_of_mem_bdPlus is only the value at the boundary; the limit is eventually_isoField_mem, for σ in dS². s ≥ 0 and σ ∈ dS² are missing.",
+    "fix": "Near a point y of ∂ℍ²₊ the future arc isoCurve ε σ s, s ≥ 0, of a point σ of dS² stays near y (eventually_isoCurve_mem): it is the ray of a convex combination of σ and n = isoField ε σ (isoCurve_eq_convex), and isoField ε σ → y as σ → y in dS² (eventually_isoField_mem, from continuous_iota and iota_of_mem_bdPlus)."
+   },
+   {
+    "entry": 3,
+    "ok": false,
+    "severity": "minor",
+    "what": "The antipodal structure changes the boundary and the direction together. As worded, the entry also promises the past half-leaves at ∂ℍ²₊, which notMem_closure_past proves directly.",
+    "fix": "antipodal A with −ε exchanges ∂ℍ²₊ and ∂ℍ²₋ and also future and past half-leaves (isoFutLeafRel_antipodal, regPiece_bdPlus_antipodal; ε² = 1). So a statement on future half-leaves at ∂ℍ²₊ gives the one on past half-leaves at ∂ℍ²₋ (pastEnd_of_mem_closure), and one on past half-leaves at ∂ℍ²₊ gives the one on future half-leaves at ∂ℍ²₋ (notMem_closure_future). It does not pass from future to past at the same boundary: notMem_closure_past has its own proof."
+   },
+   {
+    "entry": 4,
+    "ok": false,
+    "severity": "minor",
+    "what": "Two hypotheses of IsRay.injOn are missing: M Hausdorff, and the limit not a regular de Sitter point. The second is what the contradiction rests on.",
+    "fix": "On a Hausdorff surface a leaf ray (IsRay) that converges to a point which is not a regular de Sitter point, a photon for instance, is injective, without any causality hypothesis (IsRay.injOn): a repeated point makes a compact stable arc of regular de Sitter points, which would contain the limit."
+   }
+  ]
+ }
+}

@@ -1048,3 +1048,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1043](entries/1043-recurrence-without-poincar-bendixson-lea.md) | pattern | Recurrence without Poincaré–Bendixson: LeafNotTrapped.exists_recurrent |
 | [1044](entries/1044-get-an-1-example-from-an-1-one-with-the.md) | pattern | Get an ε = −1 example from an ε = 1 one with the antipodal structure |
 | [1045](entries/1045-localise-a-ccc-in-an-open-u-by-applying.md) | pattern | Localise a CCC in an open U by applying the theorem to A.restrictTo U |
+| [1046](entries/1046-bound-a-future-half-leaf-from-above-with.md) | pattern | Bound a future half-leaf from above with RightOpen.stable |
+| [1047](entries/1047-near-a-point-y-of-the-future-arc-of-a-de.md) | pattern | Near a point y of ∂ℍ²₊ the future arc of a de Sitter point stays near y |
+| [1048](entries/1048-antipodal-a-with-exchanges-and-and-also.md) | pattern | antipodal A with −ε exchanges ∂ℍ²₊ and ∂ℍ²₋ and also future and past half-leaves |
+| [1049](entries/1049-a-leaf-ray-that-converges-to-a-photon-is.md) | pattern | A leaf ray that converges to a photon is injective without any causality hypothesis |

@@ -1,0 +1,45 @@
+{
+ "target": "T-bbs-leaf-ends-regular",
+ "auditor_round": 1,
+ "verdict": "major",
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "leaf_ends, limitSets: hypotheses and conclusion as announced, every p in T, both ε. ConvergesTo: c([0,∞[) is the whole half-leaf, order iff (so injective, no early stop), continuous, c → z. limitSet = {z} in Σ, disjoint from T. DSEndsAt is the per-region clause of DSEnds in the block of T-bbs-thierry-assembly. HS² (both ε), the elliptic suspension (every θ > 0; closure T misses the apices because ℍ²±(Σ) is open; no CCC by not_hasCCC_of_timelike) and the torus D_I (ε = 1, only the CCC clause fails, both conclusions fail) are right. Not the label: singular points in the closure, and « circle ». Unmarked, partial: correct."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true, exit 0; the 54 theorems, defs and structures checked by #print axioms; the file also compiles with namespace GXScaffold renamed to GX (no clash with its imports)"
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-gx/campaign/T-bbs-leaf-ends-regular/REPORT.json: labels[0].findings[0] (and master text (3))",
+   "what": "The finding says that l.2050–2052 need « a local argument at the photons that is not in the text ». The text has it, elsewhere: l.1907–1912 assert that near a circle of photons C each leaf of either foliation has its extremity on C and that this identifies the leaf space with C (the content of exists_ray_near, asserted, not proved); l.2146–2148 argue that a future leaf cannot accumulate on the past circle C, « since future oriented leaves near C exit from C, intersect a space-like loop, and cannot go back because of orientation considerations » (the content of notMem_closure_future). True is only that l.2044 cites neither, that the first is stated without proof and that the second comes after the corollary. As worded it would go to the author as a false fact. No Lean file repeats it.",
+   "fix": "l.2044: the Poincaré–Bendixson theorem is the only reason given for the corollary. The second sentence (l.2050–2052) also needs the behaviour of the leaves near the photons: near a circle of photons every leaf has one end on it, which l.1907–1912 state without proof, and a future half-leaf does not come back to the past circle, which is argued only later, at l.2146–2148. Neither is cited at l.2044. Both are proved at the regular photons (GX.LeafEndsRegular.exists_ray_near, notMem_closure_future). A missing reference in the argument, not an error in the statement."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafEndsRegular.lean:69",
+   "what": "SCOPE (a) opens « What is left of bbscor:Lclosed: the regions with a singular point in their closure ». Two imprecisions: « in a circle of photons » (l.2051) is also left, disclosed only in (d); and in those regions the half-leaves whose own closure has no singular point are done (futureEnd_of_leaf, pastEnd_of_leaf).",
+   "fix": "* **(a) What is left of `bbscor:Lclosed`**: the half-leaves with a singular point in their closure (the others are done, `futureEnd_of_leaf`, `pastEnd_of_leaf`), and the circle of (d). For"
+  },
+  {
+   "severity": "minor",
+   "where": "master text (1), curation row bbscor:Lclosed, notes",
+   "what": "« This is the corollary for such a T » is too strong: that the photon lies « in a circle of photons » (l.2051) is not stated. « the regions with a singular point in their closure are not treated » is too weak: futureEnd_of_leaf, pastEnd_of_leaf. The last sentence of the existing note (« The corollary itself is not proved: that a half-leaf has only one limit point, … are not in Lean ») becomes false once the new note is appended.",
+   "fix": "Replace the last sentence of the existing note by: « In that file nothing is said of the number of limit points, of their type or of their sign. » Then append: « T-bbs-leaf-ends-regular (2026-12-23), partial: on a compact singular HS-surface, for a de Sitter region T whose closure has no singular point and which contains no closed causal curve, and for either isotropic foliation, the future half-leaf of every point of T converges to exactly one point, a regular photon of ∂ℍ²₊(Σ) on the frontier of T, and the past one to exactly one point, a regular photon of ∂ℍ²₋(Σ) there (leaf_ends); no point of T is a limit point of either half-leaf (limitSets) (GX/BBS/HSLeafEndsRegular.lean). For such a T this is the corollary, except that the component of the photons through the limit point is not stated to be a circle. If the closure of T has a singular point, the same is proved for each half-leaf whose own closure has none (futureEnd_of_leaf, pastEnd_of_leaf); the other half-leaves are not treated. »"
+  },
+  {
+   "severity": "minor",
+   "where": "master text (2), curation row bbscor:Lclosed, blocked_on",
+   "what": "The target is done after this, and the row does not name the trivial-holonomy points nor the circle.",
+   "fix": "the half-leaves with a singular point in their closure: the light-like points of degree 2, the BTZ-like and extreme BTZ-like points, the passage of a leaf through a space-like point of degree 2 (N63 § 4), and the points of 𝒮 with trivial holonomy, which the library allows; and that the photon component through the limit point is a circle (IsSingularHSSurface.photonPart_global, under its hypotheses). No target yet"
+  }
+ ]
+}

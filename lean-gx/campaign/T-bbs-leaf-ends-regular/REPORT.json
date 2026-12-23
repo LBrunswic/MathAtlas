@@ -1,0 +1,109 @@
+{
+  "package": "lean-gx",
+  "target": "T-bbs-leaf-ends-regular",
+  "files": [
+    "scaffold/GXScaffold/BBS/HSLeafEndsRegular.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "labels": [
+    {
+      "label": "bbscor:Lclosed",
+      "tex_lines": [
+        2041,
+        2053
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GXScaffold.LeafEndsRegular.leaf_ends",
+        "GXScaffold.LeafEndsRegular.limitSets",
+        "GXScaffold.LeafEndsRegular.futureEnd_of_leaf",
+        "GXScaffold.LeafEndsRegular.pastEnd_of_leaf",
+        "GXScaffold.LeafEndsRegular.frontier_meets_both",
+        "GXScaffold.LeafEndsRegular.dsEndsAt",
+        "GXScaffold.LeafEndsRegular.exists_ray_near",
+        "GXScaffold.LeafEndsRegular.futureEnd_of_mem_closure",
+        "GXScaffold.LeafEndsRegular.pastEnd_of_mem_closure",
+        "GXScaffold.LeafEndsRegular.notMem_closure_future",
+        "GXScaffold.LeafEndsRegular.notMem_closure_past",
+        "GXScaffold.LeafEndsRegular.leaf_ends_hs2",
+        "GXScaffold.LeafEndsRegular.leaf_ends_hs2_instance",
+        "GXScaffold.LeafEndsRegular.leaf_ends_elliptic",
+        "GXScaffold.LeafEndsRegular.no_ccc_needed_torus"
+      ],
+      "hypotheses": [
+        {
+          "paper": "roadmap: A a compact singular HS-surface",
+          "here": "carried",
+          "note": "CompactSpace M, IsSingularHSSurface M A (which gives Hausdorff and locally connected)"
+        },
+        {
+          "paper": "roadmap: ¬ A.HasCCC; l.2044 'T contains no CCC'",
+          "here": "weakened",
+          "note": "no closed causal curve contained in T, as in l.2044. Not droppable: no_ccc_needed_torus"
+        },
+        {
+          "paper": "roadmap: T ∈ A.dsRegions",
+          "here": "carried",
+          "note": ""
+        },
+        {
+          "paper": "roadmap: closure T ∩ A.sing = ∅",
+          "here": "carried",
+          "note": "In leaf_ends, limitSets, frontier_meets_both, dsEndsAt. Weakened to the closure of the one half-leaf, with p regular, in futureEnd_of_leaf and pastEnd_of_leaf. Not a hypothesis of the paper: this is why the label is partial"
+        },
+        {
+          "paper": "both foliations F_1, F_2",
+          "here": "carried",
+          "note": "ε ^ 2 = 1"
+        },
+        {
+          "paper": "l.1862: connected, positive, causal",
+          "here": "weakened",
+          "note": "connectedness, positivity and the clause of bbsdef:Hcausal on degrees are not used"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "l.2044: the Poincaré–Bendixson theorem is the only reason given for the corollary. The second sentence (l.2050–2052) also needs the behaviour of the leaves near the photons: near a circle of photons every leaf has one end on it, which l.1907–1912 state without proof, and a future half-leaf does not come back to the past circle, which is argued only later, at l.2146–2148. Neither is cited at l.2044. Both are proved at the regular photons (GX.LeafEndsRegular.exists_ray_near, notMem_closure_future). A missing reference in the argument, not an error in the statement.",
+        "l.2042-2043 (already reported by T-bbs-leaf-not-trapped): (t_n) is only said to be decreasing, respectively increasing; that it tends to -∞, respectively +∞, is meant and not said."
+      ],
+      "questions": [
+        "Reading of 'the leaf accumulates in the future direction to … a point' (l.2050-2052): taken as convergence, the strongest reading. The half-leaf is parametrised by [0, ∞[ with the leaf order equal to the order of the parameter, and the parametrisation tends to the point. Consequences proved: the closure adds exactly this point, the limit set is this point, the point is unique."
+      ]
+    }
+  ],
+  "extra_decls": [
+    "GXScaffold.LeafEndsRegular.RightOpen.stable",
+    "GXScaffold.LeafEndsRegular.IsRay.mem_image_of_rel",
+    "GXScaffold.LeafEndsRegular.IsRay.injOn",
+    "GXScaffold.LeafEndsRegular.IsRay.exists_of_rel",
+    "GXScaffold.LeafEndsRegular.closure_image_Ici_subset",
+    "GXScaffold.LeafEndsRegular.tendsto_isoCurve_atTop",
+    "GXScaffold.LeafEndsRegular.eventually_isoCurve_mem",
+    "GXScaffold.LeafEndsRegular.exists_isoCurve_add",
+    "GXScaffold.LeafEndsRegular.isoFutLeafRel_antipodal",
+    "GXScaffold.LeafEndsRegular.regPiece_bdPlus_antipodal",
+    "GXScaffold.LeafEndsRegular.closure_inter_sing_of_hyp",
+    "GXScaffold.LeafEndsRegular.dsRegions_nonempty_of_hyp",
+    "GXScaffold.LeafEndsRegular.ConvergesTo.closure_eq",
+    "GXScaffold.LeafEndsRegular.ConvergesTo.limitSet_eq",
+    "GXScaffold.LeafEndsRegular.ConvergesTo.eventually",
+    "GXScaffold.LeafEndsRegular.ConvergesTo.unique",
+    "GXScaffold.LeafEndsRegular.hsTorus_isoFutArc",
+    "GXScaffold.LeafEndsRegular.hsTorus_cycle"
+  ],
+  "kb_proposals": [
+    "To compute a future half-leaf {w | A.IsoFutLeafRel ε p w} exactly, use RightOpen.stable: a set from each point of which a leaf arc of positive length stays inside, and closed at the regular de Sitter points, is stable. It replaces fork arguments and needs no CCC hypothesis.",
+    "Near a point y of ∂ℍ²₊ the future arc [σ + s n] stays near y because it is, up to a positive factor, a convex combination of σ and n = isoField ε σ, and isoField ε σ → y (iota_of_mem_bdPlus).",
+    "Statements at ∂ℍ²₋ and for past half-leaves follow from those at ∂ℍ²₊ for future ones by antipodal A and -ε (isoFutLeafRel_antipodal, regPiece_bdPlus_antipodal).",
+    "A convergent leaf ray is injective without any causality hypothesis: a repeated point makes a compact stable arc, which would contain the limit."
+  ],
+  "notes": "No label is marked. The argument of the block (N63 § 4) was checked and has no gap. At a regular photon y of ∂ℍ²₊ both the 1-arc and the (-1)-arc of a de Sitter point near y stay in any given neighbourhood of y, a chart source for instance, and end on ∂ℍ²₊(Σ) (exists_ray_near). A future half-leaf does not accumulate at a regular photon of ∂ℍ²₋(Σ) (notMem_closure_future); the step 'p is on the short past arc of q' is IsRay.mem_image_of_rel, the past half-leaf of q being exactly the short arc. Hausdorff separation is used there; compactness and the absence of CCC are used only to find a limit point (closure_halfLeaf_meets_of_region). Instances: HS² with T = dS², both ε; the suspension of an elliptic circle of any cone angle θ > 0 at a point of ℍ²₊, every de Sitter region, both ε (a surface with two singular points, off the closure of T). The regular HS-torus is excluded because D_I contains a closed causal curve: no_ccc_needed_torus proves that every other hypothesis holds for D_I and that at some p in D_I neither 1-half-leaf converges to any point (ε = 1 only). DSEndsAt is a definition of this file: the predicate DSEnds of T-bbs-thierry-assembly is not in the library; its per-region clause was written from the roadmap title. Left for bbscor:Lclosed: singular points in the closure of T (BTZ-like; space-like of degree 2, with the passage of the leaf; light-like of degree 2; extreme BTZ-like; points of A.sing with trivial holonomy). Not stated here: that the component of the photon part through the limit is a circle (IsSingularHSSurface.photonPart_global, under its own hypotheses). #print axioms: for leaf_ends, limitSets, futureEnd_of_leaf, pastEnd_of_leaf, frontier_meets_both, dsEndsAt, exists_ray_near, leaf_ends_hs2, leaf_ends_elliptic, no_ccc_needed_torus: [propext, Classical.choice, Quot.sound]; over the 54 theorems, definitions and structures of the file nothing else appears. New import with respect to HSLeafNotTrapped: GX.Lorentz.HSTorusPillowApex, only for isSingularHSSurface_hsTorusQuotient in no_ccc_needed_torus. After audit round 1: findings[0] corrected, the text having both local arguments elsewhere (l.1907–1912, l.2146–2148)."
+}
