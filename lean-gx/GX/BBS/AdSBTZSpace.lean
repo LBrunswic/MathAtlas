@@ -75,9 +75,11 @@ l.1375–1376 before the gluing; and no point of `W̄` is in `I⁺(c̃₊)` or i
   homeomorphisms; the isometry of the glued `W` with `E/⟨γ₀⟩` is
   `GX.isIso_adsBTZRegularHomeo` (`GX.BBS.AdSBTZRegularPart`).
 * **(b)** The identification with the metric of Bañados–Teitelboim–Zanelli (l.1383–1384).
-* **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)); no
-  transport to a general space-like geodesic `c` is stated.
-* **(d)** `ζ < 0` (the same with `γ₀⁻¹`) is not stated.
+* **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The space `ℬ` of a
+  general space-like geodesic `c` and of every isometry `γ₀ ≠ id` fixing it pointwise is homeomorphic to some
+  `AdSBTZSpace φ₁ ζ`, `ζ > 0`, the lines going to the lines (`GX.adsGeneralData_printed`,
+  `GX.BBS.AdSGeneralGeodesic`); `S² × ℝ` is not restated for it.
+* **(d)** `ζ < 0` is not stated here; it is a case of (c) (`GX.adsGeneralData_instance_neg` for `ζ = −1`).
 * **(e)** The independence of `φ₁` is at a fixed `ζ`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;

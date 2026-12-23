@@ -62,15 +62,16 @@ ledger label). No label is marked.
 | « the first conjugate point `p⁺` of `p` in the future » (l.467) | ✓ at every `z`: `adsNegLift z`, `z ≪ adsNegLift z`, the only conjugate point every other one in `J⁺(z)` is chronologically after (`isAdsFirstConj_iff`) |
 | « any other point in the future of `p` and conjugate to `p` lies in the future of `p⁺` » (l.467–468) | ✓ at every `z`, `J⁺_U` for every open `U`, conclusion `≪_⊤` (`adsConj_future`) |
 | « the set comprising first conjugate points in the future of points in `c` … `c₊` » (l.485) | ✓ DEC-273 (a): `adsConjGeod c̃ = adsNegLift '' c̃` = that set (`adsConjGeod_eq_firstConj`) |
-| « is a space-like geodesic » (l.485) | ⚠ in the quadric: `π '' c̃₊ = −π '' c̃ ⊆ X ∩ P`, the antipodal branch of the same space-like geodesic; in `ũAdS` the image of `c̃` by the isometry `adsNegLift` (`isGXMorphism_adsNegLift`); no notion of geodesic of `ũAdS` is defined (SCOPE (a)) |
-| « contained in the chart `𝒜₁` » (l.486) | ⚠ normalised: the paper's `𝒜₀ = 𝒜(p)` is centred at a point `p` of `c`; here the charts are the `𝒜_n` of `p̃₀`, and `c̃ ⊆ 𝒜_n ⇒ c̃₊ ⊆ 𝒜_{n+1}`, every `n`; the paper's case is this one up to an isometry of `G₋₁` carrying `p` to `p₀`, not provided (SCOPE (d)); some space-like geodesics, e.g. the lifts of `X ∩ adsInstPerp`, lie in no `𝒜_n` of `p̃₀` |
+| « is a space-like geodesic » (l.485) | ⚠ in the quadric: `π '' c̃₊ = −π '' c̃ ⊆ X ∩ P`, the antipodal branch of the same space-like geodesic; in `ũAdS` the image of `c̃` by the isometry `adsNegLift` (`isGXMorphism_adsNegLift`); in `ũAdS₃` itself: `GX.IsAdsSpacelikeGeod.adsConjGeod` (`GX.BBS.AdSGeneralGeodesic`; SCOPE (a)) |
+| « contained in the chart `𝒜₁` » (l.486) | ⚠ normalised: the paper's `𝒜₀ = 𝒜(p)` is centred at a point `p` of `c`; here the charts are the `𝒜_n` of `p̃₀`, and `c̃ ⊆ 𝒜_n ⇒ c̃₊ ⊆ 𝒜_{n+1}`, every `n`; the paper's case is this one up to an isometry of `G₋₁` carrying `p` to `p₀`, given by `GX.adsGeneralGeodesic_printed` (`GX.BBS.AdSGeneralGeodesic`) and not used here (SCOPE (d)); some space-like geodesics, e.g. the lifts of `X ∩ adsInstPerp`, lie in no `𝒜_n` of `p̃₀` |
 | « Every time-like 2-plane containing `c` contains also `c₊`, and vice versa » (l.486–487) | ✓ for every subspace `V`, time-like or not: `c̃ ⊆ π⁻¹(X ∩ V) ↔ c̃₊ ⊆ π⁻¹(X ∩ V)`; a plane of `ũAdS` read as the full preimage `π⁻¹(X ∩ V)` (SCOPE (b)) |
-| `c₊` a component of `Q₁ ∩ Q₂` (l.1210–1213) | ✗ not here (T-bbs-ads-btz-lines) |
+| `c₊` a component of `Q₁ ∩ Q₂` (l.1210–1213) | ✗ not here; `GX.AdSBTZData.P₁_spec` (`GX.BBS.AdSGeneralGeodesic`) |
 
 ## SCOPE (disclosed)
 
-* **(a) Geodesics of `ũAdS`.** The library defines geodesics in the quadric only (DEC-263 (b),
-  `IsKGeodesic`); « `c₊` is a space-like geodesic » is proved as « `π '' c̃₊` lies in the same
+* **(a) Geodesics of `ũAdS`.** Only the geodesics of the quadric are used here (DEC-263 (b),
+  `IsKGeodesic`; the space-like geodesics of `ũAdS₃` are `GX.IsAdsSpacelikeGeod`,
+  `GX.BBS.AdSGeneralGeodesic`); « `c₊` is a space-like geodesic » is proved as « `π '' c̃₊` lies in the same
   space-like geodesic `X ∩ P` as `π '' c̃` » and « `c̃₊` is the image of `c̃` by the isometry
   `adsNegLift` ».
 * **(b) Planes of `ũAdS`.** A totally geodesic plane of `ũAdS` is read as `π⁻¹(X ∩ V)`; its
@@ -78,8 +79,9 @@ ledger label). No label is marked.
 * **(c) `d`.** The curve and the conjugate points are at every `d`; the Causality statements at
   `d = 2` (`adsCoverCausality`).
 * **(d) The chart normalisation.** `adsConjGeod_subset_adsChart` is stated for the charts `𝒜_n` of
-  `p̃₀`, not for the chart `𝒜(p)` centred at a point of `c`; the transport by a lifted isometry
-  (`exists_adsLift`) is not proved here.
+  `p̃₀`, not for the chart `𝒜(p)` centred at a point of `c`. An isometry carrying `(p̃₀, c̃)` to `(p, c)`, for every
+  space-like geodesic `c` and `p ∈ c`, is `GX.adsGeneralGeodesic_printed` (`GX.BBS.AdSGeneralGeodesic`); the
+  inclusion for `𝒜(p)` is not stated.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through
 `GX.BBS.HSModel`.

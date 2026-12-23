@@ -48,7 +48,7 @@ only; imports the strict `GX.BBS.AdSBTZQuotient` only.
 * **(a) Not here**: the fundamental domain `W̄ ∖ P₁`, the singular spacetime `ℬ` and its
   homeomorphism type « product of a 2-sphere with the real line » (l.1387–1388).
 * **(b)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)), as in
-  `GX.BBS.AdSBTZQuotient`.
+  `GX.BBS.AdSBTZQuotient` (SCOPE (c) there).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `AddCircle.homeomorphCircle`,
 `orderIsoIooNegOneOne`, `QuotientAddGroup.isOpenMap_coe`, `Equiv.toHomeomorphOfContinuousOpen`.

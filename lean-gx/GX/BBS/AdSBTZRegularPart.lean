@@ -77,8 +77,9 @@ the two spaces.
   (`adsGeodPt_zero_mem_closure_adsBTZW`), which are not in the regular part.
 * **(c)** `ζ > 0`, as in `adsTachyonW`: `W` lies between `P₁ = P(φ₁)` and `P₂ = γ₀ P₁ = P(φ₁ + ζ)`.
 * **(d)** The isomorphisms of the independence statement are between gluings with the same `ζ`.
-* **(e) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)); no
-  transport to a general space-like geodesic `c` is stated.
+* **(e) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data of a
+  general space-like geodesic `c` are carried to those of record by an isometry (`GX.adsGeneralData_printed`,
+  `GX.BBS.AdSGeneralGeodesic`); the isomorphism of this file is not transported.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `isOpenMap_quotient_mk'_mul`; lean-causal's `Causal.Gluing` through the strict

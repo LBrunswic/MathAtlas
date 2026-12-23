@@ -59,7 +59,7 @@ imports the strict `GX.BBS.AdSCoverFutures` (with `AdSConjugate`, `AdSGeodesics`
 | BBS | here |
 |---|---|
 | `ũAdS₃`, its causality | ✓ `AdSCover 2`, `adsCoverCausality` (DEC-213) |
-| « a space-like geodesic `c` », « an affine chart `𝒜₀` centered at a point in `c` » (l.481–483) | ⚠ normalised (DEC-275 (b)): `c̃ = adsInstLift`, through `p̃₀`, in the charts `𝒜_n` of `p̃₀`; the general `c` is this one up to an isometry of `G₋₁` carrying `(p, c)` to `(p₀, c)`, which the library does not provide (SCOPE (a)) |
+| « a space-like geodesic `c` », « an affine chart `𝒜₀` centered at a point in `c` » (l.481–483) | ⚠ normalised (DEC-275 (b)): `c̃ = adsInstLift`, through `p̃₀`, in the charts `𝒜_n` of `p̃₀`; the general `c` is this one up to an isometry of `G₋₁` carrying `(p, c)` to `(p₀, c)`, given by `GX.adsGeneralGeodesic_printed` (`GX.BBS.AdSGeneralGeodesic`) and not used here (SCOPE (a)) |
 | `c₊`, first conjugate points in the future of points of `c` (l.485) | ✓ `adsConjGeod c̃` (DEC-273 (a); `adsConjGeod_eq_firstConj`, AdSConjugate) |
 | « the future of `c` », « the past of `c₊` » (l.487) | ⚠ reading: `I⁺_⊤(c̃)`, `I⁻_⊤(c̃₊)` (chronological; « open domain », l.1379), as `adsDomainE` (AdSCoverFutures) |
 | « a wedge between two light-like half-planes both containing `c` in their boundary » (l.489) | ✓ `π(E ∩ 𝒜₀) = X ∩ {x₀ > 0} ∩ {t − y₂ > 0} ∩ {t + y₂ > 0}`, the half-spaces bounded by the light-like totally geodesic planes `X ∩ H_{±1}`, whose edge in `{x₀ > 0}` is `π(c̃)`; a wedge read as this intersection of two half-spaces (SCOPE (b)) |
@@ -70,7 +70,9 @@ imports the strict `GX.BBS.AdSCoverFutures` (with `AdSConjugate`, `AdSGeodesics`
 ## SCOPE (disclosed)
 
 * **(a) The normalisation.** Everything is at `c̃ = adsInstLift` (DEC-275 (b)), as AdSConjugate
-  SCOPE (d) and AdSCoverFutures SCOPE (c); no transport to an arbitrary space-like geodesic.
+  SCOPE (d) and AdSCoverFutures SCOPE (c). For an arbitrary space-like geodesic `c`, some isometry of `ũAdS₃`
+  carries `c̃`, `c̃₊`, `E(c̃)` to `c`, `c₊`, `I⁺(c) ∩ I⁻(c₊)` (`GX.adsGeneralGeodesic_printed`,
+  `GX.BBS.AdSGeneralGeodesic`); the decomposition of l.487–491 is not restated there.
 * **(b) Wedges and half-planes.** A wedge is read as the intersection of the two open
   half-spaces `{t ∓ y₂ > 0}` with the half `±x₀ > 0` of the quadric; its light-like
   half-planes are the pieces `t = ±y₂ ≥ 0` of `X ∩ H_{±1}`; the topological frontier of the

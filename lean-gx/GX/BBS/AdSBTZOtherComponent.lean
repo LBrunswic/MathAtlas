@@ -61,7 +61,9 @@ homeomorphism type of `ℬ`, not built here). 0 `sorry`, standard axioms only; i
 
 * **(a) Not here**: the gluing of `D̄` along `P₁ ~ P₂` into the tachyon spacetime (l.1222–1227),
   not asked; the homeomorphism type of `ℬ`.
-* **(b)** `ζ > 0`; everything at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).
+* **(b)** `ζ > 0`; everything at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The two components for a
+  general `c` and `γ₀`: `GX.AdSBTZData.isComponent_W_iff`, `GX.AdSBTZData.isComponent_other`
+  (`GX.BBS.AdSGeneralGeodesic`).
 * **(c)** The equality `I⁺(c̃₊) ∪ I⁻(c̃) = D` is not claimed and does not hold: `D` also contains
   the points of `E` outside `W̄`, and `E` misses `I⁺(c̃₊) ∪ I⁻(c̃)`
   (`GX.adsGeodDomain_disjoint_iplus_iminus`); the point `((0, 0), 2)` lies in `D` and not in

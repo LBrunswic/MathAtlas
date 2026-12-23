@@ -101,7 +101,8 @@ label is marked.
   of `p` in `𝒜_0` and in `ũAdS`) is not formalized. Geodesics, totally geodesic planes and the
   lifts of isometries in general are T-bbs-ads-geodesics, so l.452–455 (which geodesics lie in
   one `𝒜_n`, which meet them all) is not formalized, and the conjugate-point statements are
-  proved at `p̃₀` only (no homogeneity of `ũAdS` under lifted isometries).
+  proved at `p̃₀` only (the homogeneity of `ũAdS₃` under lifted isometries is `GX.exists_kGroup_kBase` with
+  `GX.exists_isAdsLift`, `GX.BBS.AdSGeneralGeodesic`, not used here).
 * **(d) κ.** The construction is at `κ = −1` (DEC-214's AdS instance); for `κ < 0` the same map
   with `t` rescaled by `√(−κ)` covers `X_κ`, not stated.
 

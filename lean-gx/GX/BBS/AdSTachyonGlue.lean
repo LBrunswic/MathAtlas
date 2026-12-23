@@ -65,7 +65,9 @@ part of the construction of the tachyon of § 3.7; the singular lines `c`, `c₊
   them (roadmap: not asked); a `Causality` on the glued space.
 * **(b)** The faces of the picture are `P(φ₁ + a)`, `P(φ₁ + b)`; for `D` they are `P₁`, `P₂`
   (`adsTachyonD_closed`); the lines `c̃`, `c̃₊ ⊆ D̄` are not in the domain of the picture.
-* **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).
+* **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`,
+  `D` of every space-like geodesic are carried to those of record by an isometry (`GX.adsGeneralData_printed`,
+  `GX.BBS.AdSGeneralGeodesic`); the glued spaces are not transported.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `IsOpenEmbedding.of_continuous_injective_isOpenMap`, `isQuotientMap_iff`, `t2_separation`; lean-causal's

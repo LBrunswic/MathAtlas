@@ -1,0 +1,281 @@
+{
+ "target": "T-bbs-ads-general-geodesic",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:open_domain_intersection_future",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial: correct. (a) Item (1) is adsGeneralGeodesic_printed: every P with finrank 2 and IsKSpacelikePlane, every point z over the section, so every component; ≪_U and ≤_U for every open U; all of it for one φ, with moreover φ p̃₀ = z. Item (2) is exists_conj_adsBTZGamma: every γ ≠ 1 fixing the section pointwise; ζ > 0 is unique among all the pairs (g, φ) with φ(c̃) the component of z. The theorem fixes z before ζ; that ζ does not depend on the component is not stated, and is true (checked in scratch through the trace 2 + 2 cosh ζ of γ), so nothing is lost. The g of (2) is one of those of (1), not the g chosen in (1), which is what the block says (« a g as in (1) »). Item (3) is adsGeneralData_printed: ∃! ζ, 0 < ζ ∧ ∀ φ₁, ∃ (g, φ); the isometry depends on φ₁. No hypothesis beyond the fields of AdSBTZData. (b) IsAdsLift is a homeomorphism over an element of kGroup (−1) 2 (F preserved, det 1, time orientation preserved). IsAdsSpacelikeGeod is proved equivalent to the ranges of the continuous lifts of cosh s p + sinh s v, s ∈ ℝ, both ways. AdSBTZData: the field γ is determined by γ₀ (IsAdsLift.gElt_unique), a redundancy without effect; no field is stronger than the text. IsKTimelikeTGPlane with finrank 3 is the time-like condition of l.418–426: a 3-plane containing a positive definite 2-plane of the form of signature (2,2) has signature (2,1). « Hyperbolic » is weakened to « ≠ id », and Isom₀ is said to be a reading. P₂ = E ∩ γ₀Q₁ = γ₀P₁ is proved. (c) isComponent_W_iff, isComponent_other, P₁_spec (component of Q₁ ∖ Q₂, closure P₁ ∪ c ∪ c₊, c and c₊ components of Q₁ ∩ Q₂) and existsUnique_adsBTZData say what is claimed; the statements for P₂ follow with swap_spec, as the checklist says. (d) Normal and spaceHomeo are usable by T-bbs-ads-general-btz: spaceHomeo_mk, the images of the lines, γ₀_apply and IsAdsLift.isIso are there. SCOPE (a) says truly that no singular structure is transported. (e) preserves_adsInstLift and adsBTZGamma_neg_conj say what is claimed on ζ < 0 and the orientation of c. (f) The instances are concrete: {(0, b e₂)} with Q₁ = {y₁ = 0} and the boost of rapidity 1 of (t, y₁); c̃ with V₀ and γ_{−1}, where P₂ = P(−1) and W = W(−1, 1) are computed. In both ζ = 1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0, no message. The same text with its two imports replaced by `import GX` compiles too, so no name clash with the strict library. #print axioms on 23 declarations (the three main theorems, the characterisations of the geodesics and of the data, swap_spec, adsIndexation_sign, the instances): propext, Classical.choice, Quot.sound. Every declaration named in REPORT.json exists. The only « sorry » in the file is the word in the header. No lake build was run. Graduation is a move: the imports are GX.BBS.AdSBTZSpace and GX.BBS.HSTorusSwap, both strict. The private adsBTZGamma_apply_kBase repeats GX.adsBTZGamma_kBase, which is in GX.BBS.AdSBTZLineChart; it is private and says so, so it can stay (importing AdSBTZLineChart for one line is not worth it)."
+ },
+ "finding_check": {
+  "tex": "l.1201–1207",
+  "verdict": "right on the literal reading; harmless; the step from the determinants to the loops is argued",
+  "by_hand": "With ũAdS₃ oriented, an orientation of c orients the normal plane, hence 𝒫 and the loops (l.1201–1202). In the normal plane at p₀, with coordinates (t, y₂), a counterclockwise turn for c directed by e₁ meets the future cone at the direction (1, 1) of H₁, then the time-like directions in decreasing rapidity, and leaves at (1, −1), of H₋₁. For −e₁ every sense is reversed. So L₁ = H_ε, and the first of the two time-like planes is the one of larger rapidity for ε = 1, of smaller rapidity for ε = −1. The past cone gives the same order, as l.1205–1206 says. l.1207 is therefore not true of the indices.",
+  "readings": "The sentence is true (i) of the unordered pairs, (ii) of the matching between the indices of the L_i and those of the Q_i, since 1 and 2 are exchanged for both, (iii) of the glued spacetime, by swap_spec. Nothing else in the text fixes a reading: the other occurrences of the indices (l.1230–1237, l.1245, l.1284–1293) use the choice already made. In particular no orientation-free rule can exist: the lift of ρ keeps the orientation, the time orientation and c, and exchanges H₁ and H₋₁. The same holds with the unordered pair {Q₁, Q₂} given: γ_{a+b}ρ exchanges V_a and V_b as well as H₁ and H₋₁ (checked in scratch, standard axioms; not in the file).",
+  "lean": "adsIndexation_sign: two values of vol3, −ε sinh(ψ − φ) and ε s. exists_isAdsLift_adsRhoGamma: the isometry. swap_spec: the exchange of the indices. The orientation of 𝒫, the loops and « enters through » are not formalized.",
+  "l1229_1237": "Not affected by this slip: when c is reversed, the orientation of L, L₁ ↔ L₂, Q₁ ↔ Q₂ and the holonomy (Q₁ to Q₂) are reversed together, so the argument reads word for word the same (argued). The library agrees on the sign: a space-like type keeps its sign from p̄ to −p̄ (GX.GammaLinkCircle.HasType.antipode). « Not affected » is not « correct »: that l.1233 and l.1235 hold together is contested in N63 § 3 and is under OQ-179."
+ },
+ "scope": {
+  "ok": true,
+  "notes": "git status --short shows the dispatched Lean file and this directory; the other untracked paths are the two other targets of the wave, as the dispatch says."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralGeodesic.lean:58 and :2026",
+   "what": "The two docstrings give as the content of GX.adsIndexation_sign a sentence on counterclockwise loops (« the light-like plane through which a counterclockwise loop enters … is H_ε: reversing the orientation of c̃ exchanges L₁ and L₂ »). The theorem states two determinants at p₀. SCOPE (d) says that the loops are not formalized, the two docstrings do not.",
+   "fix": "Replacements in master_text.file_docstrings (lines 58, 88, 2026)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralGeodesic.lean:2059",
+   "what": "GX.AdSBTZData.swap_spec is presented as « what does not depend on the orientation of c ». No orientation occurs in it: it is the exchange of the indices 1 and 2 with γ₀ ↦ γ₀⁻¹. That reversing c amounts to this exchange is argued.",
+   "fix": "Replacement in master_text.file_docstrings (line 2059)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralGeodesic.lean:2313",
+   "what": "The docstring of GX.adsGeneralData_instance_neg says that the datum is the image of the data of record (0, 1) « by the lift of ρ ». The statement gives Nonempty (D.Normal φ₁ 1) for every φ₁ and does not name ρ; the lift of ρ is in the proof.",
+   "fix": "Replacement in master_text.file_docstrings (line 2313)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ads-general-geodesic/REPORT.json: findings[0]",
+   "what": "The finding is right, but it says « is false as printed: reversing the orientation of c exchanges L1 and L2 » and then « Lean: … » without saying that this step is argued, and it leaves out the reading under which the sentence is true (it does so only under questions). « False as printed » in a paper_finding would also make tools/restate.py register bbsrem:open_domain_intersection_future as a refuted statement, which it is not: the sentence is outside the label.",
+   "fix": "Use master_text.paper_finding, which avoids that phrase."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ads-general-geodesic/REPORT.json: notes",
+   "what": "The list of the files with a « no transport to a general c » note is not exact. AdSBTZQuotient, AdSBTZFundamental, AdSBTZOtherComponent and AdSTachyonGlue only say « everything is at the geodesic of record », which stays true. Sentences that do become false are not listed: AdSBTZQuotient:57 (« not proved »), AdSConjugate:65 and :72 (« no notion of geodesic of ũAdS »), AdSCover:104 (« no homogeneity »).",
+   "fix": "Use master_text.strict_docstrings."
+  }
+ ],
+ "master_text": {
+  "note_on_the_proposed_sentences": [
+   "« the normalisation of DEC-275 (b) is lifted »: too strong without « for the data »; the statements on ℬ are still at the geodesic of record.",
+   "« a component of the preimage of a plane section »: the 2-plane has to be space-like.",
+   "« one isometry … for exactly one ζ > 0 and any φ₁ »: the isometry depends on φ₁, ζ does not.",
+   "« every time-like totally geodesic plane Q₁ containing c and every isometry γ₀ ≠ id (the lift of an element of kGroup (−1) 2) fixing every point of c »: exact.",
+   "« to c, c₊, P₁, P₂ = γ₀P₁, W and D »: exact; E can be added.",
+   "« induces a homeomorphism of the glued spaces carrying the lines to the lines (Normal.spaceHomeo) »: exact; « of the spaces ℬ » is better, « glued » being used in the row for adsTachyonW. The full name is GX.AdSBTZData.Normal.spaceHomeo.",
+   "« The singular AdS structure is not transported there »: exact."
+  ],
+  "curation_row": "bbsrem:open_domain_intersection_future",
+  "note": "T-bbs-ads-general-geodesic (2026-12-23, audit minor, wording; fixed): the normalisation of DEC-275 (b) is lifted for the data of l.1370–1372, not yet for the statements on ℬ. A space-like geodesic c of ũAdS₃ is a component of the preimage of X₋₁ ∩ P, P a space-like 2-plane; equivalently the range of a continuous lift of a complete unit-speed space-like geodesic (isAdsSpacelikeGeod_iff_exists_curve). For every such c, every time-like totally geodesic plane Q₁ containing c and every isometry γ₀ ≠ id of ũAdS₃ (the lift of an element of kGroup (−1) 2) fixing every point of c, there is exactly one ζ > 0 such that, for every φ₁, some isometry of ũAdS₃ (depending on φ₁) carries c̃, c̃₊, E(c̃), P(φ₁), P(φ₁ + ζ), W and D of record to c, c₊, E, P₁ = E ∩ Q₁, P₂ = γ₀P₁, W and D, and intertwines the lift of adsBTZGamma ζ with γ₀ on E ∪ c ∪ c₊; it induces a homeomorphism of the space of record AdSBTZSpace φ₁ ζ onto the space ℬ of the data, carrying the lines to the lines (adsGeneralData_printed, AdSBTZData.Normal.spaceHomeo; GX/BBS/AdSGeneralGeodesic.lean). The case ζ < 0 is included. For two distinct time-like planes Q₁, Q₂ containing c, exactly one isometry γ₀ fixes c pointwise and takes Q₁ to Q₂ (existsUnique_adsBTZData). The singular AdS structure, the quotient E/⟨γ₀⟩, the fundamental domain and S² × ℝ are not restated for the general data.",
+  "blocked_on": "the comparison with the metric of [BTZ] (l.1383–1384; T-bbs-ads-btz-metric); the statements on E/⟨γ₀⟩, on the fundamental domain and on ℬ with its singular structure for a general space-like geodesic c and a general γ₀ (T-bbs-ads-general-btz): they are proved at the geodesic of record (DEC-275 (b)), on ℬ for ζ > 0, and the general data and the space ℬ are carried to those of record by an isometry (GX/BBS/AdSGeneralGeodesic.lean); the singular structure is GX/BBS/AdSBTZSingular.lean, ℬ ≅ S² × ℝ GX/BBS/AdSBTZSpace.lean, the regular part GX/BBS/AdSBTZRegularPart.lean",
+  "extra_lean_files_add": [
+   "GX/BBS/AdSGeneralGeodesic.lean"
+  ],
+  "decls_add": [
+   "GX.IsAdsSpacelikeGeod",
+   "GX.isAdsSpacelikeGeod_iff_exists_curve",
+   "GX.adsGeneralGeodesic_printed",
+   "GX.exists_conj_adsBTZGamma",
+   "GX.AdSBTZData",
+   "GX.existsUnique_adsBTZData",
+   "GX.AdSBTZData.isComponent_W_iff",
+   "GX.AdSBTZData.isComponent_other",
+   "GX.AdSBTZData.P₁_spec",
+   "GX.adsGeneralData_printed",
+   "GX.AdSBTZData.Normal.spaceHomeo",
+   "GX.AdSBTZData.swap_spec",
+   "GX.adsGeneralData_instance_e2",
+   "GX.adsGeneralData_instance_neg"
+  ],
+  "paper_finding": {
+   "add": true,
+   "row": "bbsrem:open_domain_intersection_future",
+   "why": "The passage has no label of its own; this remark uses « the same data » (l.1370), its row already has findings on the unlabelled text before it (l.1375–1376), and its Lean file has the declarations cited. The text avoids « false as printed », which tools/restate.py would read as a refutation of the labelled statement.",
+   "text": "l.1206–1207 (§ 3.7, unlabelled text, on the data used again at l.1370): « this indexation does not depend on the orientation on c selected initially ». Read on the indices themselves, this does not hold. The orientation of ũAdS₃ being fixed, reversing c reverses the orientation of 𝒫 (l.1201–1202), hence the counterclockwise loops, so it exchanges L₁ and L₂, and Q₁ and Q₂ (argued: the loops are not formalized). Proved in Lean: at p₀, for the geodesic of record directed by ε e₁, the two determinants that order the planes change sign with ε (GX.adsIndexation_sign); and some isometry of ũAdS₃, the lift of an element of kGroup (−1) 2 and so preserving orientation and time orientation, preserves c, reverses it and exchanges the two light-like planes containing it (GX.exists_isAdsLift_adsRhoGamma). Hence no rule that uses only c and the two orientations of ũAdS₃ can tell L₁ from L₂. What does not depend on the orientation of c: the unordered pairs {L₁, L₂}, {Q₁, Q₂} and which L_i is next to which Q_i (argued), and the construction: (c, Q₂, γ₀⁻¹) has the same c₊, E, cut, W and D as (c, Q₁, γ₀), and the same glued pairs of points (proved: GX.AdSBTZData.swap_spec). The slip has no consequence for l.1229–1237: the orientation of the circle L, the indices and the direction of the holonomy are all reversed together (argued). This does not say that the signs printed at l.1233 and l.1235 are right, which is a separate question (OQ-179). Suggested text: « Reversing the orientation of c exchanges the indices 1 and 2; this does not affect the construction below. »"
+  },
+  "kb_proposals": [
+   "An isometry of ũAdS₃ (GX.IsAdsLift g φ, φ a homeomorphism lifting g ∈ kGroup (−1) 2) commutes with adsNegLift: adsNegLift z is the only first conjugate point of z in the future (GX.isAdsFirstConj_iff), and a lift preserves the conjugate points, ≪ and ≤ (GX.IsAdsLift.adsNegLift_comm). No deck-group bookkeeping is needed.",
+   "To state a BBS § 3.7 result for a general space-like geodesic c and a general γ₀, take D : GX.AdSBTZData, then obtain ⟨ζ, hζ, hN⟩ := D.exists_normal and ⟨N⟩ := hN φ₁, and rewrite D.c, D.W, … with ← N.image_c, ← N.image_W, …; on ℬ use N.spaceHomeo (a homeomorphism only: the singular structure is not transported there). To compute ζ for a concrete γ use GX.AdSBTZData.Normal.cosh_zeta."
+  ],
+  "file_docstrings": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralGeodesic.lean",
+    "line": 58,
+    "old": "* **The indexation of l.1201–1207** (`GX.adsIndexation_sign`): the light-like plane through which a\n  counterclockwise loop enters the future of `c̃` is `H₁` for one orientation of `c̃` and `H₋₁` for the other. What\n  does not depend on the orientation: `(c, Q₂, γ₀⁻¹)` has the same `c₊`, `E`, cut, `W`, `D` and the same pairs\n  `p ∼ γ₀ p` (**`GX.AdSBTZData.swap_spec`**).",
+    "new": "* **The indexation of l.1201–1207.** `GX.adsIndexation_sign` computes, at `p₀`, two orientation determinants of the\n  normal plane of `c̃` directed by `ε e₁`; both change sign with `ε`. It follows (argued, SCOPE (d)) that the\n  light-like plane through which a counterclockwise loop enters the future of `c̃` is `H₁` for one orientation of\n  `c̃` and `H₋₁` for the other: reversing `c` exchanges the indices 1 and 2. This exchange does not change the\n  construction: `(c, Q₂, γ₀⁻¹)` has the same `c₊`, `E`, cut, `W`, `D` and the same pairs `p ∼ γ₀ p`\n  (**`GX.AdSBTZData.swap_spec`**)."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralGeodesic.lean",
+    "line": 88,
+    "old": "* **(d)** `adsIndexation_sign` is the computation at `p₀`; the counterclockwise loops of l.1203 are not formalized.",
+    "new": "* **(d)** `adsIndexation_sign` is the computation at `p₀`, for the geodesic of record; the orientation of `𝒫`, the\n  counterclockwise loops of l.1202–1205 and « enters through » are not formalized, so what is said of them is\n  argued from the two signs."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralGeodesic.lean",
+    "line": 2026,
+    "old": "time-like direction `(1, 0)` it is `ε s`. So the light-like plane through which a counterclockwise loop\nenters the future of `c̃` is `H_ε`: reversing the orientation of `c̃` exchanges `L₁` and `L₂`, and the order\nof `Q₁`, `Q₂`. -/",
+    "new": "time-like direction `(1, 0)` it is `ε s`. The theorem is these two values. Argued from them, the loops being\nnot formalized: the light-like plane through which a counterclockwise loop enters the future of `c̃` is `H_ε`,\nso reversing the orientation of `c̃` exchanges `L₁` and `L₂`, and the order of `Q₁`, `Q₂`. -/"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralGeodesic.lean",
+    "line": 2059,
+    "old": "/-- **What does not depend on the orientation of `c`**: exchanging `Q₁` and `Q₂` and replacing `γ₀` by\n`γ₀⁻¹` keeps `c₊`, `E`, the cut, `W`, `D` and the identified pairs of points. -/",
+    "new": "/-- **Exchanging the indices 1 and 2**: exchanging `Q₁` and `Q₂` and replacing `γ₀` by `γ₀⁻¹` exchanges `P₁`\nand `P₂` and keeps `c₊`, `E`, the cut, `W`, `D` and the identified pairs of points. (Reversing the orientation of\n`c` has this effect on the indexation of l.1203–1205; that is argued, no orientation occurs in the statement.) -/"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralGeodesic.lean",
+    "line": 2313,
+    "old": "`γ = γ_{−1}`: its `P₂` is `P(−1)` and its `W` is `W(−1, 1) = {−1 < φ < 0}`; it is the image of the data of record\n`(0, 1)` by the lift of `ρ`, so its `ζ` is `1`. -/",
+    "new": "`γ = γ_{−1}`: its `P₂` is `P(−1)`, its `W` is `W(−1, 1) = {−1 < φ < 0}`, and its `ζ` is `1`: it is the image of the\ndata of record `(φ₁, 1)` by an isometry, for every `φ₁` (for `φ₁ = 0` the proof uses the lift of `ρ`). -/"
+   }
+  ],
+  "strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/AdSDomainGeodesic.lean",
+    "line": 62,
+    "why": "false after graduation",
+    "old": "carrying `(p, c)` to `(p₀, c)`, which the library does not provide (SCOPE (a)) |",
+    "new": "carrying `(p, c)` to `(p₀, c)`, given by `GX.adsGeneralGeodesic_printed` (`GX.BBS.AdSGeneralGeodesic`) and not used here (SCOPE (a)) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSDomainGeodesic.lean",
+    "line": 72,
+    "why": "out of date",
+    "old": "* **(a) The normalisation.** Everything is at `c̃ = adsInstLift` (DEC-275 (b)), as AdSConjugate\n  SCOPE (d) and AdSCoverFutures SCOPE (c); no transport to an arbitrary space-like geodesic.",
+    "new": "* **(a) The normalisation.** Everything is at `c̃ = adsInstLift` (DEC-275 (b)), as AdSConjugate\n  SCOPE (d) and AdSCoverFutures SCOPE (c). For an arbitrary space-like geodesic `c`, some isometry of `ũAdS₃`\n  carries `c̃`, `c̃₊`, `E(c̃)` to `c`, `c₊`, `I⁺(c) ∩ I⁻(c₊)` (`GX.adsGeneralGeodesic_printed`,\n  `GX.BBS.AdSGeneralGeodesic`); the decomposition of l.487–491 is not restated there."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSConjugate.lean",
+    "line": 65,
+    "why": "false after graduation",
+    "old": "no notion of geodesic of `ũAdS` is defined (SCOPE (a)) |",
+    "new": "in `ũAdS₃` itself: `GX.IsAdsSpacelikeGeod.adsConjGeod` (`GX.BBS.AdSGeneralGeodesic`; SCOPE (a)) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSConjugate.lean",
+    "line": 66,
+    "why": "false after graduation",
+    "old": "carrying `p` to `p₀`, not provided (SCOPE (d));",
+    "new": "carrying `p` to `p₀`, given by `GX.adsGeneralGeodesic_printed` (`GX.BBS.AdSGeneralGeodesic`) and not used here (SCOPE (d));"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSConjugate.lean",
+    "line": 68,
+    "why": "out of date",
+    "old": "| ✗ not here (T-bbs-ads-btz-lines) |",
+    "new": "| ✗ not here; `GX.AdSBTZData.P₁_spec` (`GX.BBS.AdSGeneralGeodesic`) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSConjugate.lean",
+    "line": 72,
+    "why": "false after graduation",
+    "old": "* **(a) Geodesics of `ũAdS`.** The library defines geodesics in the quadric only (DEC-263 (b),\n  `IsKGeodesic`); « `c₊` is a space-like geodesic » is proved as « `π '' c̃₊` lies in the same",
+    "new": "* **(a) Geodesics of `ũAdS`.** Only the geodesics of the quadric are used here (DEC-263 (b),\n  `IsKGeodesic`; the space-like geodesics of `ũAdS₃` are `GX.IsAdsSpacelikeGeod`,\n  `GX.BBS.AdSGeneralGeodesic`); « `c₊` is a space-like geodesic » is proved as « `π '' c̃₊` lies in the same"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSConjugate.lean",
+    "line": 80,
+    "why": "out of date",
+    "old": "* **(d) The chart normalisation.** `adsConjGeod_subset_adsChart` is stated for the charts `𝒜_n` of\n  `p̃₀`, not for the chart `𝒜(p)` centred at a point of `c`; the transport by a lifted isometry\n  (`exists_adsLift`) is not proved here.",
+    "new": "* **(d) The chart normalisation.** `adsConjGeod_subset_adsChart` is stated for the charts `𝒜_n` of\n  `p̃₀`, not for the chart `𝒜(p)` centred at a point of `c`. An isometry carrying `(p̃₀, c̃)` to `(p, c)`, for every\n  space-like geodesic `c` and `p ∈ c`, is `GX.adsGeneralGeodesic_printed` (`GX.BBS.AdSGeneralGeodesic`); the\n  inclusion for `𝒜(p)` is not stated."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSCover.lean",
+    "line": 104,
+    "why": "false after graduation (d = 2)",
+    "old": "  proved at `p̃₀` only (no homogeneity of `ũAdS` under lifted isometries).",
+    "new": "  proved at `p̃₀` only (the homogeneity of `ũAdS₃` under lifted isometries is `GX.exists_kGroup_kBase` with\n  `GX.exists_isAdsLift`, `GX.BBS.AdSGeneralGeodesic`, not used here)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZQuotient.lean",
+    "line": 57,
+    "why": "false after graduation",
+    "old": "The converse (every such element is one of these) is not needed and not proved |",
+    "new": "The converse, not needed here: every element of `G₋₁` fixing `c` pointwise is one of these, `ζ = 0` for the identity (`GX.exists_adsBTZGamma_of_fix`, `GX.BBS.AdSGeneralGeodesic`) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZQuotient.lean",
+    "line": 72,
+    "why": "pointer",
+    "old": "* **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).",
+    "new": "* **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). An isometry\n  carries `c̃`, `E`, `γ₀` to every space-like geodesic `c`, its `E` and every isometry `≠ id` fixing `c` pointwise\n  (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the quotient is not transported."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZFundamental.lean",
+    "line": 68,
+    "why": "out of date",
+    "old": "its frontier inside `π⁻¹(Q_i)` is not computed |",
+    "new": "its closure in `ũAdS₃` is `P(φ_i) ∪ c̃ ∪ c̃₊` (`GX.closure_adsBTZHalfPlane`, `GX.BBS.AdSGeneralGeodesic`) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZFundamental.lean",
+    "line": 81,
+    "why": "pointer",
+    "old": "* **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).",
+    "new": "* **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`\n  of every space-like geodesic, and the case `ζ < 0`, are carried to those of record by an isometry\n  (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the fundamental domain is not transported."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZOtherComponent.lean",
+    "line": 64,
+    "why": "pointer",
+    "old": "* **(b)** `ζ > 0`; everything at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).",
+    "new": "* **(b)** `ζ > 0`; everything at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The two components for a\n  general `c` and `γ₀`: `GX.AdSBTZData.isComponent_W_iff`, `GX.AdSBTZData.isComponent_other`\n  (`GX.BBS.AdSGeneralGeodesic`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZTopology.lean",
+    "line": 50,
+    "why": "pointer, optional",
+    "old": "* **(b)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)), as in\n  `GX.BBS.AdSBTZQuotient`.",
+    "new": "* **(b)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)), as in\n  `GX.BBS.AdSBTZQuotient` (SCOPE (c) there)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSTachyonGlue.lean",
+    "line": 68,
+    "why": "pointer",
+    "old": "* **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).",
+    "new": "* **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`,\n  `D` of every space-like geodesic are carried to those of record by an isometry (`GX.adsGeneralData_printed`,\n  `GX.BBS.AdSGeneralGeodesic`); the glued spaces are not transported."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZRegularPart.lean",
+    "line": 80,
+    "why": "out of date",
+    "old": "* **(e) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)); no\n  transport to a general space-like geodesic `c` is stated.",
+    "new": "* **(e) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data of a\n  general space-like geodesic `c` are carried to those of record by an isometry (`GX.adsGeneralData_printed`,\n  `GX.BBS.AdSGeneralGeodesic`); the isomorphism of this file is not transported."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZSpace.lean",
+    "line": 78,
+    "why": "out of date",
+    "old": "* **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)); no\n  transport to a general space-like geodesic `c` is stated.\n* **(d)** `ζ < 0` (the same with `γ₀⁻¹`) is not stated.",
+    "new": "* **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The space `ℬ` of a\n  general space-like geodesic `c` and of every isometry `γ₀ ≠ id` fixing it pointwise is homeomorphic to some\n  `AdSBTZSpace φ₁ ζ`, `ζ > 0`, the lines going to the lines (`GX.adsGeneralData_printed`,\n  `GX.BBS.AdSGeneralGeodesic`); `S² × ℝ` is not restated for it.\n* **(d)** `ζ < 0` is not stated here; it is a case of (c) (`GX.adsGeneralData_instance_neg` for `ζ = −1`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZLineChart.lean",
+    "line": 99,
+    "why": "out of date",
+    "old": "* **(b) Normalisation.** Everything is at the space-like geodesic of record `c̃ = adsInstLift`\n  (DEC-275 (b)); no transport to a general space-like geodesic `c` is stated.\n* **(c)** `ζ < 0` (the same with `γ₀⁻¹`) is not stated.",
+    "new": "* **(b) Normalisation.** Everything is at the space-like geodesic of record `c̃ = adsInstLift`\n  (DEC-275 (b)). The space `ℬ` of a general space-like geodesic `c` is homeomorphic to that of record, the lines\n  going to the lines (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the charts of this file are not\n  transported.\n* **(c)** `ζ < 0` is not stated here; its data are a case of (b)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZSingular.lean",
+    "line": 97,
+    "why": "out of date",
+    "old": "* **(a) Normalisation.** Everything is at the space-like geodesic of record `c̃ = adsInstLift`\n  (DEC-275 (b)); no transport to a general space-like geodesic `c` is stated.",
+    "new": "* **(a) Normalisation.** Everything is at the space-like geodesic of record `c̃ = adsInstLift`\n  (DEC-275 (b)). The space `ℬ` of a general space-like geodesic `c` is homeomorphic to that of record, the lines\n  going to the lines (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the singular structure of this file\n  is not transported (`T-bbs-ads-general-btz`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZSingular.lean",
+    "line": 101,
+    "why": "out of date",
+    "old": "* **(c)** `ζ < 0` (the same with `γ₀⁻¹`) is not stated.",
+    "new": "* **(c)** `ζ < 0` is not stated here; its data are a case of (a)."
+   }
+  ],
+  "strict_docstrings_note": "Line numbers are those of the files as they are now; in a file with several edits, apply them from the bottom up. AdSCoverFutures.lean:90 and AdSCover.lean:86 stay true (the transport of those statements to an arbitrary centre is still not proved) and need no change."
+ }
+}

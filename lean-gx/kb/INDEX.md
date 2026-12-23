@@ -1063,3 +1063,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1058](entries/1058-parametrise-a-whole-leaf-by-its-time-fun.md) | pattern | Parametrise a whole leaf by its time function: PosposLeafClosure.exists_arc |
 | [1059](entries/1059-from-a-limit-along-one-ray-to-the-limit.md) | pattern | From a limit along one ray to the limit of the whole half-leaf: tail_of_ray, or futureEnd_of_mem_closure at a regular photon |
 | [1060](entries/1060-isiso-isofutleafrel-map-goes-one-way-on.md) | pattern | IsIso.isoFutLeafRel_map goes one way; on a leaf without closed causal curve, totality gives the converse |
+| [1061](entries/1061-an-isometry-of-ads-commutes-with-adsnegl.md) | pattern | An isometry of ũAdS₃ commutes with adsNegLift, by uniqueness of the first conjugate point |
+| [1062](entries/1062-state-a-bbs-3-7-result-for-a-general-c-a.md) | pattern | State a BBS § 3.7 result for a general c and γ₀: AdSBTZData, exists_normal, then rewrite with the image lemmas |

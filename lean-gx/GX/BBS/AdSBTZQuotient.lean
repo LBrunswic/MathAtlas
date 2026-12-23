@@ -54,7 +54,7 @@ standard axioms only; imports the strict `GX.BBS.KStructureQuotient`, `GX.BBS.Ad
 
 | BBS / roadmap | here |
 |---|---|
-| « a hyperbolic element `γ₀` fixing every point in `c` » (l.1372) | ⚠ reading (roadmap, no reading): every boost `diag(1, B_ζ)` of `span(t, y₂)`, `ζ ≠ 0`; its block `B_ζ` is hyperbolic (`Causal.Flat.IsHyperbolic` on `Minkowski 2`), `γ₀` is its transfer `diag(1, B_ζ)` to `G₋₁`, and `γ₀` fixes `c` pointwise. The converse (every such element is one of these) is not needed and not proved |
+| « a hyperbolic element `γ₀` fixing every point in `c` » (l.1372) | ⚠ reading (roadmap, no reading): every boost `diag(1, B_ζ)` of `span(t, y₂)`, `ζ ≠ 0`; its block `B_ζ` is hyperbolic (`Causal.Flat.IsHyperbolic` on `Minkowski 2`), `γ₀` is its transfer `diag(1, B_ζ)` to `G₋₁`, and `γ₀` fixes `c` pointwise. The converse, not needed here: every element of `G₋₁` fixing `c` pointwise is one of these, `ζ = 0` for the identity (`GX.exists_adsBTZGamma_of_fix`, `GX.BBS.AdSGeneralGeodesic`) |
 | `c`, `c₊`, `E` (l.1380) | ✓ the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)), `E = adsGeodDomain` of `T-bbs-ads-btz-domain` |
 | « the action on `E` of `⟨γ₀⟩` » (l.1381) | ✓ `γ₀ ∈ G₋₁` acts on `X₋₁`; on `E ⊆ ũAdS₃` it acts through the unique lift preserving `E` (`eq_adsBTZMap_of_adsCover_eq`), `ℤ ∋ n ↦ γ₀ⁿ` |
 | the quotient `E/⟨γ₀⟩` (l.1383) | ✓ `SingularChartStructure.quotient` of `T-bbs-kstructure-quotient` (DEC-213), whose hypotheses are proved here, `ζ ≠ 0` |
@@ -69,7 +69,9 @@ standard axioms only; imports the strict `GX.BBS.KStructureQuotient`, `GX.BBS.Ad
 * **(b) Not here** (`GX.BBS.AdSBTZTopology`): « homeomorphic to the product of the annulus by the real line »
   (l.1385–1386). The invariants `(x₀, y₁, φ)` identify `E` with `{x₀² − y₁² < 1} × ℝ` and the
   quotient with `{x₀² − y₁² < 1} × S¹`; the homeomorphism is not built here.
-* **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).
+* **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). An isometry
+  carries `c̃`, `E`, `γ₀` to every space-like geodesic `c`, its `E` and every isometry `≠ id` fixing `c` pointwise
+  (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the quotient is not transported.
 * **(d) The instance.** `AdSBTZDomain ζ` is a type synonym so that the `ℤ`-action, which depends on
   `ζ`, is an instance on a type of its own: it never meets `adsDeckMulAction` on `AdSCover d`.
 

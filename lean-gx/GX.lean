@@ -248,6 +248,7 @@ import GX.BBS.HSPosposClosedLeaves
 import GX.BBS.HSPosposNormalisation
 import GX.BBS.HSTorusAdjacent
 import GX.BBS.HSPosposSingleAssembly
+import GX.BBS.AdSGeneralGeodesic
 import GX.BBS.HSPosposLeafClosure
 import GX.BBS.HSThierryAssembly
 import GX.BBS.HSLeafNotTrapped

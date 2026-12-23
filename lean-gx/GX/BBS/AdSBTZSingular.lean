@@ -95,10 +95,12 @@ on the links, and the futures are proved from them and from `E = I⁺(c̃) ∩ I
 ## SCOPE (disclosed)
 
 * **(a) Normalisation.** Everything is at the space-like geodesic of record `c̃ = adsInstLift`
-  (DEC-275 (b)); no transport to a general space-like geodesic `c` is stated.
+  (DEC-275 (b)). The space `ℬ` of a general space-like geodesic `c` is homeomorphic to that of record, the lines
+  going to the lines (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the singular structure of this file
+  is not transported (`T-bbs-ads-general-btz`).
 * **(b) Not here**: that `E/⟨γ₀⟩` is « precisely a static BTZ black-hole as first introduced by »
   [BTZ] (l.1383–1384), a comparison with the metric of that paper.
-* **(c)** `ζ < 0` (the same with `γ₀⁻¹`) is not stated.
+* **(c)** `ζ < 0` is not stated here; its data are a case of (a).
 * **(d)** The causal relations of `ℬ` are a `Causal.Precausality`; that they form a
   `Causal.Causality` (open `I^±_U`) is not proved.
 * **(e)** The readings of « 3-manifold », « AdS-isomorphic », `e(Σ)` are those of

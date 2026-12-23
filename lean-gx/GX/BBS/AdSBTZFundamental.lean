@@ -65,7 +65,7 @@ imports the strict `GX.BBS.AdSBTZTopology` only.
 |---|---|
 | `c`, `c₊`, `E` (l.1211, l.1380) | ✓ the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)), `c̃₊ = adsConjGeod c̃`, `E = adsGeodDomain`, as in `GX.BBS.AdSBTZQuotient` |
 | the planes `Q_i` (l.1210) | ✓ time-like totally geodesic planes through `c̃`: `π⁻¹(X ∩ V)`, `finrank V = 3`, `IsKTimelikeTGPlane (-1) V`, `c̃ ⊆ π⁻¹(V)` (AdSConjugate's reading of planes of `ũAdS₃`) |
-| « an open domain `P_i` bounded by `c` and `c₊` » (l.1211–1213) | ⚠ reading (N27 § 3): `P_i = E ∩ π⁻¹(Q_i)`, the rapidity level set `P(φ_i)`; it is also the part `0 < θ < π` of `π⁻¹(Q_i)`, the lifted plane strictly between the levels of `c̃` and `c̃₊` (`GX.adsBTZPlaneSub_angle`); its frontier inside `π⁻¹(Q_i)` is not computed |
+| « an open domain `P_i` bounded by `c` and `c₊` » (l.1211–1213) | ⚠ reading (N27 § 3): `P_i = E ∩ π⁻¹(Q_i)`, the rapidity level set `P(φ_i)`; it is also the part `0 < θ < π` of `π⁻¹(Q_i)`, the lifted plane strictly between the levels of `c̃` and `c̃₊` (`GX.adsBTZPlaneSub_angle`); its closure in `ũAdS₃` is `P(φ_i) ∪ c̃ ∪ c̃₊` (`GX.closure_adsBTZHalfPlane`, `GX.BBS.AdSGeneralGeodesic`) |
 | `P₂ = γ₀ P₁` (the gluing, l.1372) | ✓ `P₂ = P(φ₁ + ζ) = γ₀ P(φ₁)` |
 | `ζ` | ⚠ strengthened: `ζ > 0` for (iii)–(iv) (`W` lies between `P₁` and `γ₀ P₁` on the side of increasing rapidity); `ζ < 0` is the same with `γ₀⁻¹`, not stated (SCOPE (b)) |
 | « disconnects », « one of these components, `W` » (l.1216–1218) | ✓ the complement of the cut is not preconnected (`GX.not_isPreconnected_compl_adsBTZCut`, witness `((0, 0), φ₁ + 2ζ)` off the cut and outside `W̄`); `W` is a connected component of it, inside `I⁺(c̃) ∩ I⁻(c̃₊)`; the other component `D` is not built |
@@ -78,7 +78,9 @@ imports the strict `GX.BBS.AdSBTZTopology` only.
   type `S² × ℝ` (l.1387–1388), which stay with T-bbs-ads-btz-lines; the component `D`.
 * **(b)** `ζ > 0` in (iii)–(iv); at `ζ < 0` the rapidity interval is `]φ₁ + ζ, φ₁[` and the
   statements are the same up to `γ₀ ↦ γ₀⁻¹`, not written.
-* **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).
+* **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`
+  of every space-like geodesic, and the case `ζ < 0`, are carried to those of record by an isometry
+  (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the fundamental domain is not transported.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `existsUnique_add_zsmul_mem_Ioc`, `StarConvex.isPathConnected`,
