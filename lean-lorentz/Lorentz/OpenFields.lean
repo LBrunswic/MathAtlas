@@ -53,9 +53,8 @@ Instances: the `(t, r)` plane of the Schwarzschild exterior, `-(1 - 2m/r) dt² +
 * `schwMetric` is the two-dimensional metric of the plane `(t, r)`, not the spacetime of dimension
   `d + 1`; that its relations are those of the spacetime restricted to that plane is not claimed.
 * A causality of the manifold `W` is not extended to a causality of `M` here. lean-causal's
-  `Causal.LocalCausality.extend` does it from a `LocalCausality W`, but the bridge from a
-  `Causal.Causality` of the manifold `W` to a `LocalCausality W` is **missing**, here and in the
-  pin. It is being added to lean-causal, as `Causal.LocalCausality.ofOpens`. A comparison on `W` of
+  `Causal.LocalCausality.ofOpens` makes a `LocalCausality W` of a `Causal.Causality` of the
+  manifold `W`, and `Causal.LocalCausality.extend` one of `M`; they are not applied here. A comparison on `W` of
   two metrics given on different open sets needs it (T-loc-quasilinear-nesting).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

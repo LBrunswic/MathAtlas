@@ -2,6 +2,7 @@ import Lorentz.Curves
 import Lorentz.Minkowski
 import Causal.ArcConnected
 import Causal.GluingCausality
+import Causal.GluingCurves
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
@@ -51,8 +52,6 @@ light cone: `x ≤ y` gives `‖y.2 - x.2‖ ≤ y.1 - x.1`, strictly for `≪`
   proved is that such a curve gives the relation, not that it is piecewise C¹.
 * The comparison of `minkowskiTime.causality` with `Causal.minkowski` is not made here
   (T-lor-minkowski-comparison): the relations are shown to stay in the light cone, not to fill it.
-* `glues_of_curves` is a local copy of a lemma planned for lean-causal
-  (`lean-causal/docs/GLUING-DESIGN.md`, § 4).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -516,28 +515,13 @@ end Curves
 
 end TimeOrientation
 
-/-- A precausality whose two relations are realised by curves over `[0, 1]` on every open set glues.
-A local copy, on the precausality, of `Causal.Causality.CausallyArcConnectedOn.absolutelyMinimalOn`
-(`lean-causal/docs/GLUING-DESIGN.md`, § 4, step 1), to be dropped when the pin has it. -/
-theorem glues_of_curves {X : Type*} [TopologicalSpace X] {Q : Causal.Precausality X}
-    (hle : ∀ (U : Opens X) (x y : X), Q.le U x y →
-      ∃ c : ℝ → X, Causal.CurveOn Q.le U c 0 1 ∧ c 0 = x ∧ c 1 = y)
-    (hlt : ∀ (U : Opens X) (x y : X), Q.lt U x y →
-      ∃ c : ℝ → X, Causal.CurveOn Q.lt U c 0 1 ∧ c 0 = x ∧ c 1 = y) : Q.Glues := by
-  intro W S hS V hV x y
-  refine ⟨fun hxy ↦ ?_, fun hxy ↦ ?_⟩
-  · obtain ⟨c, hc, rfl, rfl⟩ := hle V x y hxy
-    exact hc.transGen_link S (fun t ht ↦ hS _ (hV (hc.mem t ht))) le_rfl zero_lt_one le_rfl
-  · obtain ⟨c, hc, rfl, rfl⟩ := hlt V x y hxy
-    exact hc.transGen_link S (fun t ht ↦ hS _ (hV (hc.mem t ht))) le_rfl zero_lt_one le_rfl
-
 namespace TimeOrientation
 
 variable {g : Metric E M} (τ : TimeOrientation g)
 
 /-- **The precausality of a continuous Lorentzian metric glues on every open set.** -/
 theorem precausality_glues : τ.precausality.Glues :=
-  glues_of_curves (fun U x y ↦ (τ.le_iff_exists_curveOn U x y).1)
+  τ.precausality.glues_of_curves (fun U x y ↦ (τ.le_iff_exists_curveOn U x y).1)
     fun U x y ↦ (τ.lt_iff_exists_curveOn U x y).1
 
 /-- **The causality of a time-oriented Lorentzian metric**, continuous or better. -/

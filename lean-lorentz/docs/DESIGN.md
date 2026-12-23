@@ -66,8 +66,7 @@ continuous metric:
 2. A C¹ causal arc is an ETT causal curve, so `≤` is realised by causal curves and the causality is
    causally arc-connected. It then glues on every open set. This is proved for `τ.precausality`
    (`precausality_glues`), not for the `Causality` built from it: when DEC-308's field lands, the proof
-   of gluing is an input of that `Causality`. `Lorentz.glues_of_curves` is a local copy of
-   `Causal.Precausality.glues_of_curves`, to drop when the pin moves.
+   of gluing is an input of that `Causality` (`Causal.Precausality.glues_of_curves`).
 3. `minkowskiTime F` should give lean-causal's `Causal.minkowski`, up to a causal isomorphism
    (T-lor-minkowski-comparison). Its relations stay in the light cone (`minkowskiTime_norm_le_of_le`).
 
