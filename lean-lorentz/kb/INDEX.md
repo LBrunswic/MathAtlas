@@ -46,3 +46,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0038](entries/0038-two-metrics-that-agree-on-an-open-set.md) | pattern | Two metrics that agree on an open set, and curves in its frontier |
 | [0039](entries/0039-the-quasilinear-equation.md) | pattern | The quasilinear equation, its data and its developments |
 | [0040](entries/0040-the-printed-definitions-of-developments.md) | pattern | Sbierski's printed definitions of developments, bundled |
+| [0041](entries/0041-uniqueness-for-wave-equations.md) | pattern | Uniqueness for wave equations, and energy estimates without slices |

@@ -1,0 +1,294 @@
+{
+ "target": "T-lor-linear-wave-uniqueness",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The mathematics is right and the kernel accepts it with standard axioms. smoothUniqueNear proves the strict proposition SmoothUniqueNear V with no hypothesis. The findings are in docstrings and in REPORT.json. No major finding.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the five files, exit 0; Probe.lean gives probe.log exactly (15 declarations). No lake build."
+ },
+ "checks": {
+  "1_linear_theorem": "True as stated. linearWave_eventuallyEq_zero: b is covariant (C¹ and symmetric near x₀, Lorentzian at x₀, so Lorentzian near x₀ by continuity); the operator is formTrace (b x) (D²w) = b^{ij} ∂_i∂_j w with b^{ij} the inverse. _of_basis takes the contravariant b^{ij} itself, its signature stated on covectors. « Timelike » is the same in both: b n = dφ gives b(n,n) = b⁻¹(dφ,dφ) = dφ(n) < 0, signature (-,+,…,+). The conclusion is on both sides of {φ = 0}: one side is proved and applied to φ and -φ. The data are asked near x₀ only. Every hypothesis is used (the unusedVariables linter is on with warnings as errors). Compared with the classical theorem (energy estimate; Sogge, from memory): same regularity of b (C¹; Lipschitz would do), B and c only bounded near x₀, φ C¹ instead of C², no uniform neighbourhood in the statement. Not vacuous: see 5. The timelike gradient cannot be replaced by a null one: characteristic_cube.",
+  "2_carleman": "Re-derived by hand. J = e^{-λs}(2(Xu) G du - (G(du,du) + u²)X), X constant. div J = e^{-λs}[-λ Q + 2(Xu) G^{ij}∂_i∂_j u + 2(Xu) ∂_iG^{ij}u_j - (∂_X G)(du,du) - 2u Xu], Q = 2(Xu) G(ds,du) - (G(du,du) + u²) ds(X); the terms D²u(X, G du) cancel by the symmetry of D²u and G. This is traceL_fderiv_current. With X = G ds, N = G(ds,ds) < 0 and du = α ds + β, β ⟂ ds: Q = α²N² - N G(β,β) - N u² > 0, which is current_pos and eventually_coercive. Then, pointwise on the support, e^{λδ} div J ≤ |E| 1_supp - e^{λ(δ-s)}(|du|² + u²) for λ ≥ (M + |X|² + |C| + 1)/c: where s < δ by the inequality, where s ≥ δ because the weight is ≤ 1 and the operator is bounded by E on the compact support. The integral of div J is 0, so the weighted integral stays bounded as λ → ∞, while it grows at least linearly if u(x) ≠ 0 with s(x) < δ. The extension by zero is C² because D²w = c dφ⊗dφ on {φ = 0} and c G(dφ,dφ) = 0. On the support of the cut-off extension φ ≥ 0, so s = φ + |x - x₀|² ≥ δ where the cut-off is not 1. The key lemmas say this.",
+  "3_inequality": "eventuallyEq_zero_of_abs_formTrace_le and WaveUniqueness.eventuallyEq_zero_of_abs_trace_le: C has no sign condition (a negative C only strengthens the hypothesis); C is a constant near x₀, not a function. The linear theorem follows with C = |B(x₀)| + |c(x₀)| + 2.",
+  "4_quasilinear": "UniqueNear and SmoothUniqueNear are the definitions of the strict Lorentz/QuasilinearEquation/Equation.lean; checked by applying smoothUniqueNear to the definition written out. With w = u₁ - u₂: g₁^{-1}·D²w = F₁ - F₂ - (g₁^{-1} - g₂^{-1})·D²u₂, g_i = g(u_i, du_i); the values (u_i, du_i) agree at x₀, where g₁ is Lorentzian, so g^{-1} (C¹ there) and F are Lipschitz near the common value, and D²u₂ is bounded near x₀. So |g₁^{-1}·D²w| ≤ C(|dw| + |w|), and the metric of the estimate is g(u₁, du₁), whose gradient UniqueNear uses. Against :836-845: the proof cites one DS_p for all solutions, globally hyperbolic with Cauchy surface S_p. The Lean statement gives equality near each point, for two given solutions. REPORT's finding on :843 is right. It is a gap between the citation and UniqueNear, not an error in the paper.",
+  "5_examples": "characteristic_cube: D²(φ³) = 6φ dφ⊗dφ, trace 6φ b(n,n) = 0: right, and it vanishes near no point of {φ = 0}. not_uniqueness_of_null_gradient carries n ≠ 0, so it does not hold for the trivial reason n = 0. variable_speed and semilinear are right. The null case is refuted; a spacelike gradient is neither refuted nor discussed. not_uniqueNear_sqrt is consistent: with uniqueNear it proves that (a, p) ↦ -12|a|^{1/2} is not locally Lipschitz (compiled). An instance, compiled by the auditor with standard axioms, outside the repository: on the convex W = ]-3,3[ × ]-1,1[, u₁ = f(t + x) with f = expNegInvGlue(· - 1), and u₂ = 0, are two different solutions of the wave equation with the same data on {t = 0} ∩ W, and agree near 0. A second one: Minkowski's operator with B = (x, 1), c = t, data on the tilted line t = x/2.",
+  "6_texts": "No duplicate of mathlib or of a strict declaration; WaveUniqueness.traceL is the map that Lorentz/Constraints/Calculus.lean:231 has inline, as REPORT says. No namespace clash. No label marked. See the findings for the texts.",
+  "7_ers_rows": "Gain: a hypothesis UniqueNear g F is discharged for the paper's g and F, so it is no longer a cited fact. No row changes status now. Still missing: hlocal (Prop 4.63: globally hyperbolic neighbourhoods inside the set where the solutions agree; T-loc-quasilinear-local-development, planned) and hstep (T-loc-quasilinear-slice, being written: its scaffold takes UniqueNear g F as hypothesis in Restart, Ers and Developments, so smoothUniqueNear applies as it is). Local existence (Thm 4.75, and through hex 4.79 and 4.80), hDm and hG are not touched. The evidence of the target, « with it those rows carry no cited hypothesis », holds only with the two sibling targets.",
+  "8_scope": "Nothing of this target outside its files. The change of programme/ladder.toml seen at the start is of another agent.",
+  "9_simulation": "On a copy outside the repository: edits, graduation, move. Each old occurs once, in order. The five modules at their new places, and the three edited strict files, compile with -DwarningAsError=true. tools/binder.py check ers-predictability passes on the copy. The .toml and .json files parse. tools/ledger_curate.py and the ledger build were not run."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Carleman.lean:9, Local.lean:7",
+   "what": "The docstring contract asks a hypothesis checklist and a SCOPE; both files have neither. Examples.lean has no SCOPE.",
+   "fix": "Added (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Local.lean:20",
+   "what": "« where the cut-off is not constant, s ≥ δ > 0 » is false where φ < 0; it holds on the support of the extended function, which is what the proof uses.",
+   "fix": "Rephrased (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean:34",
+   "what": "« The neighbourhood on which w = 0 depends on w »: it may depend; and the SCOPE does not say that the global hyperbolicity of DS_p is not stated, nor that uniqueNear compares C^∞ solutions.",
+   "fix": "Rephrased (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean:56, :83, :179",
+   "what": "Three docstrings leave out hypotheses: b symmetric near x₀, φ(x₀) = 0 and φ C¹, the inequality only near x₀.",
+   "fix": "Completed (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, extra_decls and notes",
+   "what": "Six declarations are not listed (traceL_apply, traceL_eq_sum, current, indicator_eventuallyEq, current_pos, eventually_pos_imp_eq_zero). The README row does not say that SmoothUniqueNear is asserted nowhere: it calls it a proposition.",
+   "fix": "Corrected (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/QuasilinearEquation.lean, QuasilinearEquation/Equation.lean, Examples.lean; README.md; docs/DESIGN.md §7; kb/0039; papers/ers-predictability/certificate",
+   "what": "They call local uniqueness cited, or asserted nowhere: stale once this target is strict.",
+   "fix": "Replaced (graduation)."
+  }
+ ],
+ "how_to_apply": "1. edits. 2. graduation, whose import renames are at the paths before the move. 3. Move WaveUniqueness.lean and WaveUniqueness/ to lean-lorentz/Lorentz/. 4. new_files. Then tools/ledger_curate.py --paper papers/ers-predictability, the ledger build, tools/binder.py check.",
+ "notes": [
+  "programme/ladder.toml, the note of the edge hypothesis local_uniqueness, says « Layer 3 on a fixed background: T-loc-quasilinear-slice »; the supplier is T-loc-quasilinear-local-development. The file belongs to the ladder keeper: no edit is given.",
+  "lean-lorentz/scaffold/LorentzScaffold/QuasilinearSlice/Restart.lean:44 and Developments.lean:115 call UniqueNear cited. After graduation its closer can add the forms for smooth g and F by smoothUniqueNear and correct these sentences.",
+  "Theorems.lean:44 of Lorentz/QuasilinearEquation stays true: it speaks of uniqueness on the whole overlap, which is not in Lean."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Carleman.lean",
+   "old": "estimate for a first order multiplier; it uses no integral over a level set of `s`, no differentiation under the integral, no Grönwall.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/",
+   "new": "estimate for a first order multiplier; it uses no integral over a level set of `s`, no differentiation under the integral, no Grönwall.\n\n## Hypothesis checklist (`eq_zero_of_lt`)\n\n| energy estimate | here |\n|---|---|\n| `G^{ij}` C¹ and symmetric, `u` C² with compact support | ✓ carried; `G` and `s` on an open `U` that contains the support |\n| `ds` and the multiplier `X` timelike, `G` Lorentzian | ⚠ weakened: only the coercivity `hpos` of the current; near a point it is `eventually_coercive` of `WaveUniqueness.Local` |\n| a second order equation for `u` | ⚠ weakened: a bound of `G^{ij} ∂_i ∂_j u` by `u` and `du`, where `s < δ` |\n\n## SCOPE (disclosed)\n\n* The estimate itself, with its constants, is inside the proof of `eq_zero_of_lt`; only its consequence is stated.\n* `u` is a real function; `X` is a constant field; finite dimension.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Local.lean",
+   "old": "Euclidean norm: where the cut-off is not constant, `s ≥ δ > 0`. Then the same with `-φ`. No change of coordinates.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/",
+   "new": "Euclidean norm: on the support of the extension `φ ≥ 0`, so `s ≥ δ > 0` at its points where the cut-off is not constant. Then the same with\n`-φ`. No change of coordinates.\n\n## Hypothesis checklist (`eventuallyEq_zero_of_abs_trace_le`)\n\n| uniqueness for `G^{ij} ∂_i ∂_j w + B^i ∂_i w + c w = 0` | here |\n|---|---|\n| `G^{ij}` C¹, symmetric, Lorentzian | ⚠ weakened: C¹ and symmetric near `x₀`; the signature at `x₀` only, as `htime` and `hL` |\n| `w` of class C² | ✓ carried, near `x₀` |\n| the equation, `B` and `c` bounded | ⚠ weakened: `|G^{ij} ∂_i ∂_j w| ≤ C (|dw| + |w|)` near `x₀` |\n| `φ` of class C², `dφ` timelike at `x₀` | ⚠ weakened: `φ` C¹ near `x₀`; `dφ` timelike ✓ carried |\n\n## SCOPE (disclosed)\n\n* The neighbourhood of `x₀` on which `w = 0` may depend on `w`: no uniform one is stated.\n* `w` is a real function; finite dimension.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean",
+   "old": "* **`Quasilinear.smoothUniqueNear`**: `SmoothUniqueNear V`, the proposition that `Lorentz.QuasilinearEquation.Equation` states and does\n  not assert.\n",
+   "new": "* **`Quasilinear.smoothUniqueNear`**: `SmoothUniqueNear V`, the proposition stated in `Lorentz.QuasilinearEquation.Equation`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean",
+   "old": "* The neighbourhood on which `w = 0` depends on `w`, as in `UniqueNear`. The paper cites one neighbourhood `DS_p` for all solutions.\n",
+   "new": "* The neighbourhood on which `w = 0` may depend on `w`, as in `UniqueNear`: no uniform one is stated. The paper cites one neighbourhood `DS_p`\n  for all solutions, globally hyperbolic with Cauchy surface `S_p`; neither is stated here. So this is not Prop. 4.63.\n* In `uniqueNear` the two solutions are C^∞, as in `IsSolution`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean",
+   "old": "for a differential inequality**, `b` a C¹ field of forms on `V`, Lorentzian at `x₀`. -/",
+   "new": "for a differential inequality**, `b` a C¹ field of symmetric forms on `V` near `x₀`,\nLorentzian at `x₀`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean",
+   "old": "`w`, C² near `x₀`, solves\n`b^{ij} ∂_i ∂_j w + B^i ∂_i w + c w = 0`, `b` a C¹ field of forms, Lorentzian at `x₀`, `B` and `c` continuous at `x₀`; `w = 0` and `dw = 0` on `{φ = 0}`,\nand the `b`-gradient `n` of `φ` at `x₀` is timelike. Then `w = 0` near `x₀`. -/",
+   "new": "Near `x₀`, `w` is C² and solves\n`b^{ij} ∂_i ∂_j w + B^i ∂_i w + c w = 0`, `b` is a C¹ field of symmetric forms, `φ` is C¹, and `w = 0`, `dw = 0` on `{φ = 0}`. At `x₀`, `φ = 0`, `b` is\nLorentzian, `B` and `c` are continuous, and the `b`-gradient `n` of `φ` is timelike. Then `w = 0` near `x₀`, on both sides of `{φ = 0}`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean",
+   "old": "difference `w` of two solutions satisfies `|g^{μν}(u₁, du₁) ∂_μ ∂_ν w| ≤ C (|dw| + |w|)`. -/",
+   "new": "difference `w` of two solutions satisfies `|g^{μν}(u₁, du₁) ∂_μ ∂_ν w| ≤ C (|dw| + |w|)` near `x₀`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Examples.lean",
+   "old": "an application with coefficients that are not constant, `-∂_t² w + a(t, x) ∂_x² w = 0`.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/",
+   "new": "an application with coefficients that are not constant, `-∂_t² w + a(t, x) ∂_x² w = 0`.\n\n## SCOPE (disclosed)\n\n* The counterexamples have a null gradient. A hypersurface with a spacelike gradient is not treated: nothing is claimed there.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-linear-wave-uniqueness/REPORT.json",
+   "old": "  \"WaveUniqueness.traceL\",\n",
+   "new": "  \"WaveUniqueness.traceL\",\n  \"WaveUniqueness.traceL_apply\",\n  \"WaveUniqueness.traceL_eq_sum\",\n  \"WaveUniqueness.current\",\n  \"WaveUniqueness.indicator_eventuallyEq\",\n  \"WaveUniqueness.current_pos\",\n  \"WaveUniqueness.eventually_pos_imp_eq_zero\",\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-linear-wave-uniqueness/REPORT.json",
+   "old": "and the README row say that SmoothUniqueNear is asserted nowhere, and Linear.lean says that Equation.lean does not assert it;",
+   "new": "say that SmoothUniqueNear is asserted nowhere, and the README row calls it a proposition;"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness.lean",
+   "old": "import LorentzScaffold.WaveUniqueness.Examples\n",
+   "new": "import Lorentz.WaveUniqueness.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Local.lean",
+   "old": "import LorentzScaffold.WaveUniqueness.Carleman\n",
+   "new": "import Lorentz.WaveUniqueness.Carleman\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean",
+   "old": "import LorentzScaffold.WaveUniqueness.Local\n",
+   "new": "import Lorentz.WaveUniqueness.Local\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Examples.lean",
+   "old": "import LorentzScaffold.WaveUniqueness.Linear\n",
+   "new": "import Lorentz.WaveUniqueness.Linear\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/WaveUniqueness/Linear.lean",
+   "old": "needed: `LorentzScaffold.WaveUniqueness.Examples`",
+   "new": "needed: `Lorentz.WaveUniqueness.Examples`"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.QuasilinearEquation\n",
+   "new": "import Lorentz.QuasilinearEquation\nimport Lorentz.WaveUniqueness\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearEquation/Equation.lean",
+   "old": "* `Quasilinear.UniqueNear g F`: uniqueness across a spacelike hypersurface, **a proposition, asserted nowhere**;\n  `uniqueNear_iff_hasGradient`: with `Lorentz.Metric.HasGradient`. `Quasilinear.SmoothUniqueNear V`: the theorem that the paper\n  cites, near one point, for all smooth `g` and `F`; asserted nowhere either.\n",
+   "new": "* `Quasilinear.UniqueNear g F`: uniqueness across a spacelike hypersurface, **a proposition**, true for `g` C¹ and `F` locally Lipschitz\n  (`Quasilinear.uniqueNear`, `Lorentz.WaveUniqueness.Linear`); `uniqueNear_iff_hasGradient`: with `Lorentz.Metric.HasGradient`.\n  `Quasilinear.SmoothUniqueNear V`: the theorem that the paper cites, near one point, for all smooth `g` and `F`; proved there,\n  `Quasilinear.smoothUniqueNear`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearEquation/Equation.lean",
+   "old": "(`not_uniqueNear_sqrt`). The cited theorem is `SmoothUniqueNear V`: `UniqueNear g F` for all smooth `g`, `F`.\n",
+   "new": "(`not_uniqueNear_sqrt`). The theorem that the paper cites is `SmoothUniqueNear V`: `UniqueNear g F` for all smooth `g`, `F`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearEquation/Equation.lean",
+   "old": "a proposition about `(g, F)`; it is not asserted here.** Two",
+   "new": "a proposition about `(g, F)`**, proved for `g` C¹ and `F` locally\nLipschitz in `Lorentz.WaveUniqueness.Linear` (`uniqueNear`). Two"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearEquation/Equation.lean",
+   "old": "**in its form near one point, a closed\nproposition, not asserted here**: `UniqueNear g F`",
+   "new": "**in its form near one point**, a closed\nproposition, proved in `Lorentz.WaveUniqueness.Linear` (`smoothUniqueNear`): `UniqueNear g F`"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearEquation.lean",
+   "old": "`UniqueNear`, and the cited theorem,\n  `SmoothUniqueNear`: propositions.\n",
+   "new": "`UniqueNear`, and the theorem that the paper cites,\n  `SmoothUniqueNear`: propositions, proved in `Lorentz.WaveUniqueness`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearEquation/Examples.lean",
+   "old": "`hlocal` and `hstep` need uniqueness for the wave equation, which\n  is not proved here; of the hypotheses only `hex` is proved, for the data of 3.",
+   "new": "`hlocal` and `hstep` need uniqueness for the wave equation. Near a\n  point it is `Quasilinear.smoothUniqueNear` (`Lorentz.WaveUniqueness`), from which they are not derived here; of the hypotheses only `hex` is\n  proved, for the data of 3."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearEquation/Examples.lean",
+   "old": "So the smoothness of `F` has to be a hypothesis where `UniqueNear` is proved. -/",
+   "new": "So a regularity of `F` is a hypothesis where `UniqueNear` is proved: `F` is locally\nLipschitz in `Quasilinear.uniqueNear` (`Lorentz.WaveUniqueness.Linear`), and this one is not. -/"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "local uniqueness across a spacelike hypersurface, `UniqueNear`, `SmoothUniqueNear`, propositions |",
+   "new": "local uniqueness across a spacelike hypersurface, `UniqueNear`, `SmoothUniqueNear`, propositions, proved in `Lorentz.WaveUniqueness` |\n| `Lorentz.WaveUniqueness.*` | uniqueness across a spacelike hypersurface for `b^{ij} ∂_i ∂_j w + B^i ∂_i w + c w = 0`, `b` C¹, and for the inequality that bounds `b^{ij} ∂_i ∂_j w` by `w` and `dw`, by a weighted energy estimate; so for two solutions of (4.61) of ERS 1802.03020, `g` C¹ and `F` locally Lipschitz: `Quasilinear.uniqueNear`, `Quasilinear.smoothUniqueNear`; near a point, not yet Proposition 4.63; on a characteristic hypersurface it fails |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "Choquet-Bruhat's local well-posedness, energy estimates and the vacuum equations' analysis are named\nhypotheses, not proofs (DEC-162).",
+   "new": "Choquet-Bruhat's local well-posedness, local existence for (4.61) and the vacuum equations' analysis are named\nhypotheses, not proofs (DEC-162)."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "For (4.61) the cited fact is `Quasilinear.UniqueNear g F`, for the equation at hand, or `Quasilinear.SmoothUniqueNear V`, the same for all\nsmooth `g` and `F`. A theorem takes the first, which is weaker; for `F` only continuous it can be false (`not_uniqueNear_sqrt`).\n",
+   "new": "For (4.61) local uniqueness is not cited: it is a theorem near one point (`Lorentz/WaveUniqueness/`), `Quasilinear.uniqueNear` for `g` C¹ and\n`F` locally Lipschitz, `Quasilinear.smoothUniqueNear V` for all smooth `g` and `F`. The estimate has the weight `e^{-λs}` and a cut-off, and\nintegrates a divergence over the whole space: no slices, no Grönwall. A theorem on one equation may still take `Quasilinear.UniqueNear g F`,\nwhich is weaker than `SmoothUniqueNear V`; for `F` only continuous it can be false (`not_uniqueNear_sqrt`). The step from there to a common\nglobally hyperbolic development, ERS Prop. 4.63, is geometry. The theorem is for one real unknown, so it says nothing on the vacuum equations.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0039-the-quasilinear-equation.md",
+   "old": "- Local uniqueness: a theorem takes `UniqueNear g F`; the cited theorem is `SmoothUniqueNear V`. Do not state `UniqueNear` without a regularity of `F` as true: `not_uniqueNear_sqrt`.",
+   "new": "- Local uniqueness near a point is a theorem (entry 0041): `Quasilinear.uniqueNear` for `g` C¹ and `F` locally Lipschitz, `Quasilinear.smoothUniqueNear V` for all smooth `g`, `F`. It is false for some continuous `F`: `not_uniqueNear_sqrt`."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0040](entries/0040-the-printed-definitions-of-developments.md) | pattern | Sbierski's printed definitions of developments, bundled |",
+   "new": "| [0040](entries/0040-the-printed-definitions-of-developments.md) | pattern | Sbierski's printed definitions of developments, bundled |\n| [0041](entries/0041-uniqueness-for-wave-equations.md) | pattern | Uniqueness for wave equations, and energy estimates without slices |"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and under the first two T-lor-linear-wave-uniqueness, the energy estimate; their inputs",
+   "new": "and under the first two the energy estimate, in Lean:\n# Lorentz.Quasilinear.smoothUniqueNear, Lorentz.WaveUniqueness (T-lor-linear-wave-uniqueness, done); their inputs"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "proved at the quasilinear entry by T-loc-quasilinear-slice (the energy estimates cited), DEC-147's package.",
+   "new": "to be proved at the quasilinear entry by T-loc-quasilinear-local-development, in DEC-147's package. The PDE fact itself is in Lean since 2026-12-23, near one point: Lorentz.Quasilinear.smoothUniqueNear (T-lor-linear-wave-uniqueness), so no energy estimate is cited; the globally hyperbolic DS_p is what is left."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "note = \"Thm 4.64 (ghd_02_19.tex:858, proof 865–912), Causal.ErsUniqueness (T-abs-ers-thm-4-64, 56ccff0), unmarked. Step 1 the maximal common development V₀ as a union (isCommonDevelopment_maxCommonDevelopment; S Cauchy, GH not concluded); Step 2 a frontier point with (4.65) in U₁ (exists_isSpacelikeBoundaryPoint through exists_spacelike_boundary_point: null geodesics replaced by a minimal point of a compact set, exists_minimal_of_isCompact_on), in U₂ by FrontierStaysIn; Steps 3–5 + Prop 4.63 the restart (SliceRestart; Step 3 is Sbierski's Lemma 3.11). One causality (OQ-57 (a), DEC-162); U₁ ∩ U₂ preconnected. DEC-162's reading, u₁ a GHD read 'S Cauchy in U₁': the forms of record are Causal.Ers464WithoutArc's (T-abs-ers-4-64-without-arc, 959b867b; rebound 2026-11-27), on a T2, second countable background: ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc with its _maxCommonDevelopment_ and _of_localUniqueness_ forms, Step 1 being isCommonDevelopment_maxCommonDevelopment_of_isCauchySurfaceOn_secondCountable (S Cauchy in V₀ from S Cauchy in U₁, no acausality). They trade the original's `hacausal` (IsAcausalOn U₁ S) and `hsplit` (SplitBy U₁ S) for `hC₁ : IsCauchySurfaceOn U₁ S` alone, the splitting coming from splitBy_of_t1_secondCountable. The trade forms of Causal.Ers464SecondCountable (T-abs-ers-4-64-second-countable, c178342: ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable and its two forms) add `harc : CausallyArcConnectedOn U₁` to derive the acausality (IsCauchySurfaceOn.isAcausalOn_of_t1_secondCountable) and follow from the _noArc forms by forgetting it, so they are named here, not in `ett`, as the ladder re-pointed its entries (T-lad-record-ers-cauchy-forms, b315ee6b). The original ers_theorem_4_64 (U₁'s Cauchy property read as IsAcausalOn, SplitBy and CompactSlabs; no curve hypothesis) stays, a sibling. GH and tarentin are of g(u₁) on U₁ (GloballyHyperbolicOn, TarentinOn); CompactSlabs is the quasilinear model's. V₀ is GH by IsCommonDevelopment.globallyHyperbolicOn_secondCountable (S Cauchy in U₁, U₁ causally arc-connected): the row's one use of causally_arc_connected, for Step 1's 'common globally hyperbolic development' as printed (:868); the conclusion needs none. Rebound 2026-11-23 (T-bind-curves-ers-4-64, DEC-190): curves_extend leaves the row and its quasilinear entry; the `hext` form IsCommonDevelopment.globallyHyperbolicOn is named here, not in `ett`. Whether the trade forms needed harc was T-abs-ers-4-64-without-arc's question, answered: no step uses the acausality of S in U₁. Witnesses (kb/0011), on the timelike line with U₁ = ℝ, U₂ = ]-1, 1[, S = {0}, unless said. Of ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc and its _maxCommonDevelopment_ form: Causal.timelikeLine_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc (its first two conjuncts, through Causal.ErsNoArcWitness.conclusions). On the densCausality of Causal.CBG.SubExtensionAbstract, not causally arc-connected, where the trade forms do not apply: Causal.densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc. That one does not glue (DEC-167); a causality that glues takes its place, the timelike line without the chronology of 0: Causal.puncturedChronology_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc (9afc6f0a). Of the _of_localUniqueness_ `_noArc` form: Causal.ErsNoArcWitness.corollaries (its first conjunct). Of the T2 form ers_theorem_4_64_of_localUniqueness: Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness (Causal.ErsWitnesses, T-abs-ers-4-64-local-uniqueness-witness, 96d0e572). Of the trade forms: Causal.timelikeLine_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable of ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable, and Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable of its _of_localUniqueness_ form (Causal.ErsWitnesses, the same target). Its _maxCommonDevelopment_ form has no instance by name. It follows from its `_noArc` form by forgetting harc, and harc holds on the line (Causal.timelikeLine_causallyArcConnected). Of the original ers_theorem_4_64: Causal.timelikeLine_ers_theorem_4_64_Ioo. 2026-12-23 (planning run after the wave of 7): the printed statement, for GHDs with Cauchy surfaces by timelike curves and no orientation prescribed, is T-loc-quasilinear-uniqueness; Lorentz.Quasilinear in AmbientReading/Ers.lean has it with the edge hypotheses named.\"\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"globally_hyperbolic\", \"tarentin\", \"causally_arc_connected\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "note = \"Thm 4.64 (ghd_02_19.tex:858, proof 865–912), Causal.ErsUniqueness (T-abs-ers-thm-4-64, 56ccff0), unmarked. Step 1 the maximal common development V₀ as a union (isCommonDevelopment_maxCommonDevelopment; S Cauchy, GH not concluded); Step 2 a frontier point with (4.65) in U₁ (exists_isSpacelikeBoundaryPoint through exists_spacelike_boundary_point: null geodesics replaced by a minimal point of a compact set, exists_minimal_of_isCompact_on), in U₂ by FrontierStaysIn; Steps 3–5 + Prop 4.63 the restart (SliceRestart; Step 3 is Sbierski's Lemma 3.11). One causality (OQ-57 (a), DEC-162); U₁ ∩ U₂ preconnected. DEC-162's reading, u₁ a GHD read 'S Cauchy in U₁': the forms of record are Causal.Ers464WithoutArc's (T-abs-ers-4-64-without-arc, 959b867b; rebound 2026-11-27), on a T2, second countable background: ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc with its _maxCommonDevelopment_ and _of_localUniqueness_ forms, Step 1 being isCommonDevelopment_maxCommonDevelopment_of_isCauchySurfaceOn_secondCountable (S Cauchy in V₀ from S Cauchy in U₁, no acausality). They trade the original's `hacausal` (IsAcausalOn U₁ S) and `hsplit` (SplitBy U₁ S) for `hC₁ : IsCauchySurfaceOn U₁ S` alone, the splitting coming from splitBy_of_t1_secondCountable. The trade forms of Causal.Ers464SecondCountable (T-abs-ers-4-64-second-countable, c178342: ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable and its two forms) add `harc : CausallyArcConnectedOn U₁` to derive the acausality (IsCauchySurfaceOn.isAcausalOn_of_t1_secondCountable) and follow from the _noArc forms by forgetting it, so they are named here, not in `ett`, as the ladder re-pointed its entries (T-lad-record-ers-cauchy-forms, b315ee6b). The original ers_theorem_4_64 (U₁'s Cauchy property read as IsAcausalOn, SplitBy and CompactSlabs; no curve hypothesis) stays, a sibling. GH and tarentin are of g(u₁) on U₁ (GloballyHyperbolicOn, TarentinOn); CompactSlabs is the quasilinear model's. V₀ is GH by IsCommonDevelopment.globallyHyperbolicOn_secondCountable (S Cauchy in U₁, U₁ causally arc-connected): the row's one use of causally_arc_connected, for Step 1's 'common globally hyperbolic development' as printed (:868); the conclusion needs none. Rebound 2026-11-23 (T-bind-curves-ers-4-64, DEC-190): curves_extend leaves the row and its quasilinear entry; the `hext` form IsCommonDevelopment.globallyHyperbolicOn is named here, not in `ett`. Whether the trade forms needed harc was T-abs-ers-4-64-without-arc's question, answered: no step uses the acausality of S in U₁. Witnesses (kb/0011), on the timelike line with U₁ = ℝ, U₂ = ]-1, 1[, S = {0}, unless said. Of ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc and its _maxCommonDevelopment_ form: Causal.timelikeLine_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc (its first two conjuncts, through Causal.ErsNoArcWitness.conclusions). On the densCausality of Causal.CBG.SubExtensionAbstract, not causally arc-connected, where the trade forms do not apply: Causal.densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc. That one does not glue (DEC-167); a causality that glues takes its place, the timelike line without the chronology of 0: Causal.puncturedChronology_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc (9afc6f0a). Of the _of_localUniqueness_ `_noArc` form: Causal.ErsNoArcWitness.corollaries (its first conjunct). Of the T2 form ers_theorem_4_64_of_localUniqueness: Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness (Causal.ErsWitnesses, T-abs-ers-4-64-local-uniqueness-witness, 96d0e572). Of the trade forms: Causal.timelikeLine_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable of ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable, and Causal.timelikeLine_ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable of its _of_localUniqueness_ form (Causal.ErsWitnesses, the same target). Its _maxCommonDevelopment_ form has no instance by name. It follows from its `_noArc` form by forgetting harc, and harc holds on the line (Causal.timelikeLine_causallyArcConnected). Of the original ers_theorem_4_64: Causal.timelikeLine_ers_theorem_4_64_Ioo. 2026-12-23 (planning run after the wave of 7): the printed statement, for GHDs with Cauchy surfaces by timelike curves and no orientation prescribed, is T-loc-quasilinear-uniqueness; Lorentz.Quasilinear in AmbientReading/Ers.lean has it with the edge hypotheses named.\"\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"globally_hyperbolic\", \"tarentin\", \"causally_arc_connected\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "note = \"Cor 4.68 (ghd_02_19.tex:921): the contrapositive of 4.64 — disagreement forces a disconnected (not even preconnected) overlap, the only mechanism of non-uniqueness (cf. Thm 3.45); the _eqOn forms for two functions as printed. Forms of record (DEC-162; Causal.Ers464WithoutArc, T-abs-ers-4-64-without-arc, 959b867b): ers_corollary_4_68_of_isCauchySurfaceOn_secondCountable_noArc and its _eqOn_ form, hacausal and hsplit traded for S Cauchy in U₁ with no causal arc-connectedness, so causally_arc_connected, which the trade forms added on 2026-11-23, leaves the row (rebound 2026-11-27). The trade forms (Causal.Ers464SecondCountable: ers_corollary_4_68_of_isCauchySurfaceOn_secondCountable, its _eqOn_ form, with harc) follow from them and are named here, not in `ett`. The originals ers_corollary_4_68, ers_corollary_4_68_eqOn (no curve hypothesis) stay, siblings. Witnesses (Causal.ErsWitnesses, T-abs-ers-witnesses, 913bbbf2): Causal.timelikeLine_ers_corollary_4_68, timelikeLine_ers_corollary_4_68_eqOn and their _of_isCauchySurfaceOn_secondCountable and _noArc forms, on the timelike line with U₂ = ]-1, 1[ ∪ ]2, 3[. They exist because the Lean forms ask nothing of U₂ but hlocal, hstay, hstep, not that u₂ be a development (Causal.ErsWitness.not_isCauchySurfaceOn_disU₂: that U₂ is a development for no causality). In the paper's reading (u₂ a GHD) 4.68 has no instance on ℝ: Causal.Causality.real_ers_corollary_4_68_agree (two developments of a preconnected S meet in a preconnected set, real_isPreconnected_inf_of_isCauchySurfaceOn, so the solutions agree). Argued (the module's SCOPE), none either with one flat causality on 1+1 Minkowski; the paper's own example (:930) winds around an annulus (d ≥ 2). A paper-faithful witness needs a non-flat causality or two causalities, layer 3: the two GHDs of Thm 3.45 (a note in T-loc-born-infeld-ghds). Rebound 2026-11-28 (T-bind-ers-etale-gluing): on the Einstein-style gluing (T-abs-ers-etale-gluing), Causal.EtaleGluing.not_isPreconnected_inter is the corollary's shape with 'the gluing along A is Hausdorff' as its input, over any space. If the solutions agree on a non-empty open A, differ at a point of U₁ ∩ U₂, and the gluing along A is Hausdorff, then U₁ ∩ U₂ is not preconnected. Its topological core is Causal.EtaleGluing.eq_inter_of_t2Space: a Hausdorff gluing along a non-empty open A over a preconnected overlap has A = U₁ ∩ U₂. It is a sibling, not a form of record: its input is what Thm 4.64's argument proves, and the forms of record stay the causal ers_corollary_4_68 forms above. Rebound 2026-11-28 (T-bind-ers-etale-mghd, after T-abs-ers-etale-mghd, faadae8d): on the étale development, Causal.ers_corollary_4_68_etale (Causal.ErsEtaleMghd) asks one development (U₁, u₁) and a common development A closed in U₁ ∩ U₂, and concludes that U₁ ∩ U₂ is not preconnected where u₁ ≠ u₂ at a point of the overlap. It is a sibling of not_isPreconnected_inter, not a form of record, for the same reason: its input, that A may be taken closed in U₁ ∩ U₂, is Thm 4.64 with :850. `ett` is unchanged. 2026-12-23 (planning run after the wave of 7): the printed statement, for GHDs with Cauchy surfaces by timelike curves and no orientation prescribed, is T-loc-quasilinear-uniqueness; Lorentz.Quasilinear in AmbientReading/Ers.lean has it with the edge hypotheses named.\"\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "note = \"Cor 4.68 (ghd_02_19.tex:921): the contrapositive of 4.64 — disagreement forces a disconnected (not even preconnected) overlap, the only mechanism of non-uniqueness (cf. Thm 3.45); the _eqOn forms for two functions as printed. Forms of record (DEC-162; Causal.Ers464WithoutArc, T-abs-ers-4-64-without-arc, 959b867b): ers_corollary_4_68_of_isCauchySurfaceOn_secondCountable_noArc and its _eqOn_ form, hacausal and hsplit traded for S Cauchy in U₁ with no causal arc-connectedness, so causally_arc_connected, which the trade forms added on 2026-11-23, leaves the row (rebound 2026-11-27). The trade forms (Causal.Ers464SecondCountable: ers_corollary_4_68_of_isCauchySurfaceOn_secondCountable, its _eqOn_ form, with harc) follow from them and are named here, not in `ett`. The originals ers_corollary_4_68, ers_corollary_4_68_eqOn (no curve hypothesis) stay, siblings. Witnesses (Causal.ErsWitnesses, T-abs-ers-witnesses, 913bbbf2): Causal.timelikeLine_ers_corollary_4_68, timelikeLine_ers_corollary_4_68_eqOn and their _of_isCauchySurfaceOn_secondCountable and _noArc forms, on the timelike line with U₂ = ]-1, 1[ ∪ ]2, 3[. They exist because the Lean forms ask nothing of U₂ but hlocal, hstay, hstep, not that u₂ be a development (Causal.ErsWitness.not_isCauchySurfaceOn_disU₂: that U₂ is a development for no causality). In the paper's reading (u₂ a GHD) 4.68 has no instance on ℝ: Causal.Causality.real_ers_corollary_4_68_agree (two developments of a preconnected S meet in a preconnected set, real_isPreconnected_inf_of_isCauchySurfaceOn, so the solutions agree). Argued (the module's SCOPE), none either with one flat causality on 1+1 Minkowski; the paper's own example (:930) winds around an annulus (d ≥ 2). A paper-faithful witness needs a non-flat causality or two causalities, layer 3: the two GHDs of Thm 3.45 (a note in T-loc-born-infeld-ghds). Rebound 2026-11-28 (T-bind-ers-etale-gluing): on the Einstein-style gluing (T-abs-ers-etale-gluing), Causal.EtaleGluing.not_isPreconnected_inter is the corollary's shape with 'the gluing along A is Hausdorff' as its input, over any space. If the solutions agree on a non-empty open A, differ at a point of U₁ ∩ U₂, and the gluing along A is Hausdorff, then U₁ ∩ U₂ is not preconnected. Its topological core is Causal.EtaleGluing.eq_inter_of_t2Space: a Hausdorff gluing along a non-empty open A over a preconnected overlap has A = U₁ ∩ U₂. It is a sibling, not a form of record: its input is what Thm 4.64's argument proves, and the forms of record stay the causal ers_corollary_4_68 forms above. Rebound 2026-11-28 (T-bind-ers-etale-mghd, after T-abs-ers-etale-mghd, faadae8d): on the étale development, Causal.ers_corollary_4_68_etale (Causal.ErsEtaleMghd) asks one development (U₁, u₁) and a common development A closed in U₁ ∩ U₂, and concludes that U₁ ∩ U₂ is not preconnected where u₁ ≠ u₂ at a point of the overlap. It is a sibling of not_isPreconnected_inter, not a form of record, for the same reason: its input, that A may be taken closed in U₁ ∩ U₂, is Thm 4.64 with :850. `ett` is unchanged. 2026-12-23 (planning run after the wave of 7): the printed statement, for GHDs with Cauchy surfaces by timelike curves and no orientation prescribed, is T-loc-quasilinear-uniqueness; Lorentz.Quasilinear in AmbientReading/Ers.lean has it with the edge hypotheses named.\"\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "proves = [\"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "proves = [\"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "by = [\"Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal\", \"Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "by = [\"Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal\", \"Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_absolutelyMinimalOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_absolutelyMinimalOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "note = \"Thm 4.79 (ghd_02_19.tex:1055), Causal.ErsMughd (T-abs-ers-mughd), unmarked. The MUGHD is the union of all UGHDs, glued by ers_remark_4_78 under subluminality (S acausal in the union for g(v)); non-empty by IsDevelopment.exists_isMDevelopment_le (D_m(S) ∩ U₁) and IsMDevelopment.isUniqueDevelopment (4.73). ers_theorem_4_77_greatest is not used: it is about one causality and all S-Cauchy opens, with no solution. ERS's appeal to Remark 4.67 for pairs of UGHDs (:1063) is valid (their overlap is connected, by Lemma 4.72's argument) but not checked in the paper; the Lean route bypasses it. Rebound 2026-11-23 (T-bind-curves-corollaries, DEC-190): ers_theorem_4_79_secondCountable (Causal.ErsSecondCountable) is ers_theorem_4_79 less `hmext` and `hthrough` on a Hausdorff, second countable background, with IsMDevelopment.isUniqueDevelopment_secondCountable for the non-emptiness, so curves_extend leaves the row and its Minkowski entry; ers_theorem_4_79_of_exists takes no curve hypothesis. 2026-12-23 (planning run after the wave of 7): hDm has a target, T-loc-minkowski-hypersurface-development (small pieces near each point of S; O'Neill 14.38 and 14.43 are not needed); hcau, hfollow, hinext, hloc, hglue are discharged for the solutions of the equation, sol = WaveData.Solves F and cau = waveCausality (Lorentz.QuasilinearEquation, T-loc-quasilinear-equation): Lorentz.Quasilinear.WaveData.ers_theorem_4_79, and in the paper's notions, hstay discharged too, ers_theorem_4_79_printed_of_restart; hG with T-abs-geroch-engine; the printed theorem is T-loc-quasilinear-mughd.\"\n[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\", \"Lorentz.Quasilinear.minkowskiTime_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"inextensible_nested\", \"causally_arc_connected\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"Lorentz.Quasilinear.inextensibleNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "note = \"Thm 4.79 (ghd_02_19.tex:1055), Causal.ErsMughd (T-abs-ers-mughd), unmarked. The MUGHD is the union of all UGHDs, glued by ers_remark_4_78 under subluminality (S acausal in the union for g(v)); non-empty by IsDevelopment.exists_isMDevelopment_le (D_m(S) ∩ U₁) and IsMDevelopment.isUniqueDevelopment (4.73). ers_theorem_4_77_greatest is not used: it is about one causality and all S-Cauchy opens, with no solution. ERS's appeal to Remark 4.67 for pairs of UGHDs (:1063) is valid (their overlap is connected, by Lemma 4.72's argument) but not checked in the paper; the Lean route bypasses it. Rebound 2026-11-23 (T-bind-curves-corollaries, DEC-190): ers_theorem_4_79_secondCountable (Causal.ErsSecondCountable) is ers_theorem_4_79 less `hmext` and `hthrough` on a Hausdorff, second countable background, with IsMDevelopment.isUniqueDevelopment_secondCountable for the non-emptiness, so curves_extend leaves the row and its Minkowski entry; ers_theorem_4_79_of_exists takes no curve hypothesis. 2026-12-23 (planning run after the wave of 7): hDm has a target, T-loc-minkowski-hypersurface-development (small pieces near each point of S; O'Neill 14.38 and 14.43 are not needed); hcau, hfollow, hinext, hloc, hglue are discharged for the solutions of the equation, sol = WaveData.Solves F and cau = waveCausality (Lorentz.QuasilinearEquation, T-loc-quasilinear-equation): Lorentz.Quasilinear.WaveData.ers_theorem_4_79, and in the paper's notions, hstay discharged too, ers_theorem_4_79_printed_of_restart; hG with T-abs-geroch-engine; the printed theorem is T-loc-quasilinear-mughd.\"\n[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\", \"Lorentz.Quasilinear.minkowskiTime_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"inextensible_nested\", \"causally_arc_connected\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"Lorentz.Quasilinear.inextensibleNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"Lorentz.Quasilinear.inextensibleNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\"",
+   "new": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"Lorentz.Quasilinear.inextensibleNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-lor-linear-wave-uniqueness\"",
+   "new": "\"Lorentz.Quasilinear.smoothUniqueNear\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "Open localisation: local_uniqueness (curves_extend discharged on ETT's spacetimes, Causal.Causality.curvesExtendOn_of_t1_secondCountable).",
+   "new": "Open localisation: local_uniqueness (curves_extend discharged on ETT's spacetimes, Causal.Causality.curvesExtendOn_of_t1_secondCountable). The PDE fact that the proof cites (:843, Sogge) is proved near one point since 2026-12-23 (T-lor-linear-wave-uniqueness): Lorentz.Quasilinear.smoothUniqueNear, two solutions of (4.61) with the same data on a spacelike hypersurface agree near each of its points. A globally hyperbolic DS_p inside that set, hence the common development, is not in Lean (T-loc-quasilinear-local-development)."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "Lorentz.Quasilinear.ers_theorem_4_64_of_restart and Lorentz.Quasilinear.ers_theorem_4_64_of_restart_timelike keep two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5.",
+   "new": "Lorentz.Quasilinear.ers_theorem_4_64_of_restart and Lorentz.Quasilinear.ers_theorem_4_64_of_restart_timelike keep two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5. The PDE fact behind both is proved near one point (Lorentz.Quasilinear.smoothUniqueNear, 2026-12-23); neither hypothesis is derived from it yet."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0041-uniqueness-for-wave-equations.md",
+   "when": "graduation",
+   "content": "---\nid: 0041\ntitle: \"Uniqueness for wave equations, and energy estimates without slices\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Two solutions of (4.61) with the same data on a spacelike `{f = 0}` agree near each of its points: `Quasilinear.smoothUniqueNear V` (smooth `g`, `F`), `Quasilinear.uniqueNear` (`g` C¹, `F` locally Lipschitz). It discharges a hypothesis `UniqueNear g F`. The neighbourhood may depend on the two solutions, and nothing says that it is globally hyperbolic.\n- One linear equation: `linearWave_eventuallyEq_zero` (`b` covariant, `formTrace`), `linearWave_eventuallyEq_zero_of_basis` (`b^{ij}` given). For a difference of two solutions use the inequality `eventuallyEq_zero_of_abs_formTrace_le`: there are no linear coefficients to construct.\n- The gradient has to be timelike: `characteristic_cube`, `not_uniqueness_of_null_gradient`.\n- An energy estimate without slices: a current with the weight `e^{-λs}`, a cut-off, the integral of a divergence over the whole space is 0 (`WaveUniqueness.integral_traceL_fderiv_eq_zero`), then `λ → ∞` (`WaveUniqueness.eq_zero_of_lt`). No divergence theorem on a domain, no coarea formula, no Grönwall.\n- Second derivatives on a level set where `dw = 0`: `WaveUniqueness.fderiv_fderiv_eq_zero`, by Lagrange multipliers applied to a constant function; no implicit function theorem.\n"
+  }
+ ]
+}

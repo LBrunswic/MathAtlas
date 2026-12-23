@@ -18,8 +18,9 @@ Programme target T-loc-quasilinear-equation (`programme/roadmap.toml`; layer 3, 
 ## SCOPE (disclosed)
 
 * 4 is an ordinary differential equation, `u'' = 0`; there the hypotheses of the theorems hold for an elementary reason. (The MUGHD is
-  the whole line, which is not stated.) In dimension `1 + d`, `d ≥ 1`, `hlocal` and `hstep` need uniqueness for the wave equation, which
-  is not proved here; of the hypotheses only `hex` is proved, for the data of 3. That they are consistent for the wave equation is argued in
+  the whole line, which is not stated.) In dimension `1 + d`, `d ≥ 1`, `hlocal` and `hstep` need uniqueness for the wave equation. Near a
+  point it is `Quasilinear.smoothUniqueNear` (`Lorentz.WaveUniqueness`), from which they are not derived here; of the hypotheses only `hex` is
+  proved, for the data of 3. That they are consistent for the wave equation is argued in
   the SCOPE of `Theorems`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -119,7 +120,8 @@ theorem sq_not_isSolution {U : Opens (ℝ × X)} (hU : (U : Set (ℝ × X)).None
   norm_num at h2
 
 /-- **`UniqueNear` is not true for every continuous `F`**: for `m^{μν} ∂_μ ∂_ν u = -12 |u|^{1/2}` the smooth solutions `0`
-and `t⁴` have the same data on `{t = 0}`. So the smoothness of `F` has to be a hypothesis where `UniqueNear` is proved. -/
+and `t⁴` have the same data on `{t = 0}`. So a regularity of `F` is a hypothesis where `UniqueNear` is proved: `F` is locally
+Lipschitz in `Quasilinear.uniqueNear` (`Lorentz.WaveUniqueness.Linear`), and this one is not. -/
 theorem not_uniqueNear_sqrt : ¬ UniqueNear (waveG X) (fun a _ ↦ -12 * √|a|) := fun H ↦ by
   have d1 : ∀ s : ℝ, HasDerivAt (fun s : ℝ ↦ s ^ 4) (4 * s ^ 3) s := fun s ↦ by simpa using hasDerivAt_pow 4 s
   have d2 : ∀ s : ℝ, HasDerivAt (fun s : ℝ ↦ 4 * s ^ 3) (12 * s ^ 2) s := fun s ↦ by

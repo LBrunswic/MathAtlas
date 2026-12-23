@@ -1,0 +1,114 @@
+{
+ "target": "T-lor-linear-wave-uniqueness",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/WaveUniqueness.lean",
+  "scaffold/LorentzScaffold/WaveUniqueness/Carleman.lean",
+  "scaffold/LorentzScaffold/WaveUniqueness/Local.lean",
+  "scaffold/LorentzScaffold/WaveUniqueness/Linear.lean",
+  "scaffold/LorentzScaffold/WaveUniqueness/Examples.lean",
+  "campaign/T-lor-linear-wave-uniqueness/Probe.lean",
+  "campaign/T-lor-linear-wave-uniqueness/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock lake build LorentzScaffold.WaveUniqueness; every file also passes lake env lean -DwarningAsError=true",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound for the 15 declarations of Probe.lean (probe.log)",
+ "labels": [],
+ "items": [
+  {
+   "item": "(1) the linear theorem",
+   "status": "closed",
+   "decls": [
+    "Lorentz.linearWave_eventuallyEq_zero",
+    "Lorentz.linearWave_eventuallyEq_zero_of_basis",
+    "Lorentz.eventuallyEq_zero_of_abs_formTrace_le",
+    "WaveUniqueness.eventuallyEq_zero_of_abs_trace_le"
+   ],
+   "statement": "w C^2 near x0, b^{ij} d_i d_j w + B^i d_i w + c w = 0 near x0, w = 0 and dw = 0 on {phi = 0} near x0, phi(x0) = 0, the b-gradient n of phi at x0 has b(n,n) < 0: w = 0 near x0. V a real normed space of finite dimension. Three forms: b covariant with formTrace; b^{ij} given in any basis; the inequality |b^{ij} d_i d_j w| <= C(|dw| + |w|).",
+   "hypotheses": [
+    {
+     "paper": "b a C^1 field of Lorentzian forms",
+     "here": "weakened",
+     "note": "C^1 and symmetric near x0, Lorentzian at x0"
+    },
+    {
+     "paper": "B, c continuous",
+     "here": "weakened",
+     "note": "continuous at x0; no B, c in the inequality form"
+    },
+    {
+     "paper": "phi of class C^2",
+     "here": "weakened",
+     "note": "C^1 near x0"
+    },
+    {
+     "paper": "b-timelike gradient at x0",
+     "here": "carried",
+     "note": "needed: not_uniqueness_of_null_gradient"
+    }
+   ]
+  },
+  {
+   "item": "(2) SmoothUniqueNear V, UniqueNear g F",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.smoothUniqueNear",
+    "Lorentz.Quasilinear.uniqueNear"
+   ],
+   "statement": "SmoothUniqueNear V for every real normed V of finite dimension, no hypothesis. UniqueNear g F for g of class C^1 and F locally Lipschitz.",
+   "hypotheses": []
+  },
+  {
+   "item": "the test of the evidence: the timelike hypothesis is needed",
+   "status": "closed",
+   "decls": [
+    "Lorentz.characteristic_cube",
+    "Lorentz.not_uniqueness_of_null_gradient"
+   ],
+   "statement": "for any Lorentzian form b and null n != 0, phi = b(n,.), w = phi^3 solves, has no data on {phi = 0} and vanishes near no point of {phi = 0}; so the statement with b(n,n) = 0, n != 0 in place of b(n,n) < 0 is false for the wave equation of R x R"
+  },
+  {
+   "item": "applications",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.semilinear_eventuallyEq_zero",
+    "Lorentz.variable_speed_eventuallyEq_zero"
+   ],
+   "statement": "m^{mu nu} d_mu d_nu u = F(u,du), F smooth, F(0,0) = 0; -d_t^2 w + a(t,x) d_x^2 w = 0, a C^1 with a(x0) > 0"
+  }
+ ],
+ "proof": "Not the five steps of the evidence. Steps (1), (2), (5) are kept (extension by zero, s = phi + |x - x0|^2, the same with -phi). Steps (3), (4) are replaced: no coordinates (s, y), no integral over a slice, no Gronwall. The energy current J with the weight e^{-lambda s} and a cut-off is a C^1 field with compact support on V, so its divergence has integral 0; ds(J) >= c(|du|^2 + u^2) near x0 with the multiplier X = gradient of phi at x0; lambda -> infinity (a Carleman estimate). For (2), no integrals over the segment between the two solutions: g^{-1} and F are Lipschitz near the common value at x0, and the inequality form of (1) applies.",
+ "findings": [
+  "No gap was found in the sketch; its steps (3)-(4) were not formalized, so they stay checked by hand only.",
+  "What the proof of ERS Prop 4.63 (ghd_02_19.tex:843) cites is more than UniqueNear: one neighbourhood DS_p for all solutions, globally hyperbolic with Cauchy surface S_p. Here the neighbourhood depends on the two solutions. That is enough to compare two given developments.",
+  "The ERS theorems of Lorentz.QuasilinearFrontier.Ers and Lorentz.QuasilinearEquation.{Frontier,Theorems} do not take UniqueNear. They take hlocal (a common development on which u1 = u2) and the restart hstep. smoothUniqueNear gives the equality near each point of S; a globally hyperbolic neighbourhood of S inside that set, and the slice for the restart, are still to be supplied. Until then the rows keep hlocal and hstep, contrary to what the evidence may suggest."
+ ],
+ "questions": [],
+ "extra_decls": [
+  "WaveUniqueness.integral_traceL_fderiv_eq_zero",
+  "WaveUniqueness.traceL",
+  "WaveUniqueness.traceL_apply",
+  "WaveUniqueness.traceL_eq_sum",
+  "WaveUniqueness.current",
+  "WaveUniqueness.indicator_eventuallyEq",
+  "WaveUniqueness.current_pos",
+  "WaveUniqueness.eventually_pos_imp_eq_zero",
+  "WaveUniqueness.traceL_smulRight",
+  "WaveUniqueness.traceL_fderiv_current",
+  "WaveUniqueness.eq_zero_of_lt",
+  "WaveUniqueness.fderiv_fderiv_eq_zero",
+  "WaveUniqueness.continuousOn_indicator_pos",
+  "WaveUniqueness.hasFDerivAt_indicator_pos",
+  "WaveUniqueness.contDiffOn_two_indicator_pos",
+  "WaveUniqueness.eventually_coercive",
+  "WaveUniqueness.eventually_lower_order_le",
+  "Lorentz.formTrace_eq_traceL"
+ ],
+ "kb_proposals": [
+  "Local uniqueness is a theorem: Quasilinear.smoothUniqueNear V, Quasilinear.uniqueNear (g C^1, F locally Lipschitz). For a difference of two solutions use the inequality form eventuallyEq_zero_of_abs_formTrace_le: no linear coefficients to construct.",
+  "Energy estimates without slices: weight e^{-lambda s}, cut-off, integral of a divergence = 0 (WaveUniqueness.integral_traceL_fderiv_eq_zero), lambda -> infinity. No divergence theorem on a domain, no coarea, no Gronwall.",
+  "D^2 w = 0 on a level set where dw = 0: apply IsLocalExtrOn.exists_multipliers_of_hasStrictFDerivAt_1d to the constant function; no implicit function theorem."
+ ],
+ "notes": "Carleman.lean and Local.lean import mathlib only. Linear.lean imports Lorentz.QuasilinearEquation.Equation, Examples.lean imports Lorentz.QuasilinearEquation.Examples. On graduation: the docstrings of Lorentz/QuasilinearEquation/Equation.lean, Lorentz/QuasilinearEquation.lean say that SmoothUniqueNear is asserted nowhere, and the README row calls it a proposition; kb/0039 calls it the cited theorem. Lorentz/Constraints/Calculus.lean:231 has the continuous trace inline; WaveUniqueness.traceL is the same map with a name. No file carries a mark."
+}

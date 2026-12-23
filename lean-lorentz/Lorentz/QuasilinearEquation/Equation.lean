@@ -14,9 +14,10 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
 * `formTrace_eq_sum`: `Lorentz.formTrace b T` is `∑ b^{ij} T_{ij}` in any basis, `b^{ij}` the inverse matrix.
 * `Quasilinear.IsSolution g F U u`; `isSolution_iff_coordinates`: it is (4.61) as printed, in the coordinates of any basis.
   `IsSolution.congr`, `.mono`, `.sSup`: it is local.
-* `Quasilinear.UniqueNear g F`: uniqueness across a spacelike hypersurface, **a proposition, asserted nowhere**;
-  `uniqueNear_iff_hasGradient`: with `Lorentz.Metric.HasGradient`. `Quasilinear.SmoothUniqueNear V`: the theorem that the paper
-  cites, near one point, for all smooth `g` and `F`; asserted nowhere either.
+* `Quasilinear.UniqueNear g F`: uniqueness across a spacelike hypersurface, **a proposition**, true for `g` C¹ and `F` locally Lipschitz
+  (`Quasilinear.uniqueNear`, `Lorentz.WaveUniqueness.Linear`); `uniqueNear_iff_hasGradient`: with `Lorentz.Metric.HasGradient`.
+  `Quasilinear.SmoothUniqueNear V`: the theorem that the paper cites, near one point, for all smooth `g` and `F`; proved there,
+  `Quasilinear.smoothUniqueNear`.
 
 ## Hypothesis checklist
 
@@ -38,7 +39,7 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
   not Lorentzian. For an equation given by `g^{μν}`, hyperbolic along its solutions only (footnote at `:812`), one takes a
   smooth `g_{μν}` that is the inverse near the values of the solutions.
 * `UniqueNear g F` has no smoothness of `g` and `F` inside. For some `(g, F)` with `F` only continuous it is false
-  (`not_uniqueNear_sqrt`). The cited theorem is `SmoothUniqueNear V`: `UniqueNear g F` for all smooth `g`, `F`.
+  (`not_uniqueNear_sqrt`). The theorem that the paper cites is `SmoothUniqueNear V`: `UniqueNear g F` for all smooth `g`, `F`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -174,7 +175,8 @@ theorem IsSolution.sSup {𝒰 : Set (Opens V)} (h : ∀ U ∈ 𝒰, IsSolution g
 
 /-! ### Uniqueness across a spacelike hypersurface -/
 
-/-- **Local uniqueness across a spacelike hypersurface, a proposition about `(g, F)`; it is not asserted here.** Two
+/-- **Local uniqueness across a spacelike hypersurface, a proposition about `(g, F)`**, proved for `g` C¹ and `F` locally
+Lipschitz in `Lorentz.WaveUniqueness.Linear` (`uniqueNear`). Two
 solutions `u₁`, `u₂` on an open `W`, equal with their differentials on `{f = 0} ∩ W`, `f` smooth on `W`, are equal near
 every `x₀ ∈ W` with `f(x₀) = 0` at which the gradient `w` of `f` for `g(u₁, du₁)` is timelike. For `g` and `F` smooth it is
 the pointwise form of what the proof of ERS Prop. 4.63 cites (`ghd_02_19.tex:843`, Sogge). It fails for some continuous `F`
@@ -184,8 +186,8 @@ def UniqueNear (g : ℝ → (V →L[ℝ] ℝ) → V →L[ℝ] V →L[ℝ] ℝ) (
     (∀ x ∈ W, f x = 0 → u₁ x = u₂ x ∧ fderiv ℝ u₁ x = fderiv ℝ u₂ x) →
     ∀ x₀ ∈ W, f x₀ = 0 → (∃ w, field g u₁ x₀ w w < 0 ∧ field g u₁ x₀ w = fderiv ℝ f x₀) → u₁ =ᶠ[𝓝 x₀] u₂
 
-/-- **The local uniqueness theorem that the proof of ERS Prop. 4.63 cites** (`ghd_02_19.tex:843`, Sogge), **in its form near one point, a closed
-proposition, not asserted here**: `UniqueNear g F` for every smooth `g` and `F`, `V` of finite dimension. The paper cites more: one
+/-- **The local uniqueness theorem that the proof of ERS Prop. 4.63 cites** (`ghd_02_19.tex:843`, Sogge), **in its form near one point**, a closed
+proposition, proved in `Lorentz.WaveUniqueness.Linear` (`smoothUniqueNear`): `UniqueNear g F` for every smooth `g` and `F`, `V` of finite dimension. The paper cites more: one
 neighbourhood `DS_p` of a piece of `S`, globally hyperbolic, on which any two solutions with the data agree. Here the neighbourhood of
 `x₀` may depend on the two solutions; for two given developments, as in Prop. 4.63, that is what is needed. The difference
 `w = u₁ - u₂` of two solutions solves near `x₀` a linear wave equation for the metric `g(u₁, du₁)`, with smooth coefficients and

@@ -159,15 +159,18 @@ gives `≪_U` (`lt_of_corner`), by the Gauss lemma and push-up. Conjugate points
 
 ## 7. What stays cited
 
-Choquet-Bruhat's local well-posedness, energy estimates and the vacuum equations' analysis are named
+Choquet-Bruhat's local well-posedness, local existence for (4.61) and the vacuum equations' analysis are named
 hypotheses, not proofs (DEC-162). A cited fact is a structure or a predicate whose docstring gives
 the source, and the module that uses it says so in its SCOPE. Local well-posedness enters the restart
 (`Lorentz/VacuumRestart/`) as `LocalUniqueness E K P`, on a class `P` of metrics: two metrics of the class with the same
 first jet along a spacelike hypersurface, through a diffeomorphism, are isometric near each of its points. It is a theorem for the flat
 metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.
 
-For (4.61) the cited fact is `Quasilinear.UniqueNear g F`, for the equation at hand, or `Quasilinear.SmoothUniqueNear V`, the same for all
-smooth `g` and `F`. A theorem takes the first, which is weaker; for `F` only continuous it can be false (`not_uniqueNear_sqrt`).
+For (4.61) local uniqueness is not cited: it is a theorem near one point (`Lorentz/WaveUniqueness/`), `Quasilinear.uniqueNear` for `g` C¹ and
+`F` locally Lipschitz, `Quasilinear.smoothUniqueNear V` for all smooth `g` and `F`. The estimate has the weight `e^{-λs}` and a cut-off, and
+integrates a divergence over the whole space: no slices, no Grönwall. A theorem on one equation may still take `Quasilinear.UniqueNear g F`,
+which is weaker than `SmoothUniqueNear V`; for `F` only continuous it can be false (`not_uniqueNear_sqrt`). The step from there to a common
+globally hyperbolic development, ERS Prop. 4.63, is geometry. The theorem is for one real unknown, so it says nothing on the vacuum equations.
 
 A class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has
 `LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8
