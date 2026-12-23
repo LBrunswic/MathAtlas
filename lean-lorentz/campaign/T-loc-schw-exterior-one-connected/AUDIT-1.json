@@ -1,0 +1,270 @@
+{
+ "target": "T-loc-schw-exterior-one-connected",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Proposition 4.12 is proved as printed, for every d ≥ 3 and m > 0, and can be marked. The replacement of Cartan–Hadamard by the convexity of r D^{−1/2} in r* is right, down to the horizon. Minor: the one new « precision » on the paper is withdrawn, three files lack the checklist and SCOPE, one docstring promises more than its theorem. For the plans: Theorem 4.10 and Proposition 6.5 are both proved in Lean below, from what exists.",
+ "labels": [
+  {
+   "label": "schwprop:ExtFutCon",
+   "tex_lines": [
+    830,
+    833
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.Schwarzschild.exterior_isFutureOneConnected",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Theorem.lean",
+   "notes": [
+    "Def 2.13 (2) as printed: any p, q, any two future directed timelike curves over [0, 1] from p to q; a continuous Γ on the square, each Γ(u, ·) a future directed timelike curve with the same ends, Γ(0, ·) and Γ(1, ·) the given curves. Past directed curves are not in the definition.",
+    "(M_ext, g_ext) and its orientation by ∂_t are those of § 4.1 (audited in T-loc-schw-regions).",
+    "The class: k : ℕ∞, k ≠ 0, for the curves and for the slices alike. The mark is for k = ∞, the piecewise smooth curves of Def 2.1; the other k are extra, each with its own class of slices. Analytic excluded, disclosed.",
+    "Not proved, and said so: that a curve is homotopic to the shortest one (Step 2), an auxiliary claim."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the five files and Probe.lean: exit 0; 39 axiom lines, all [propext, Classical.choice, Quot.sound]. No sorry, axiom or native_decide. `import Lorentz` with the module, and the module with LorentzScaffold.SchwarzschildDivergence: no name clash. The four patched files compile, with the scaffold import names."
+ },
+ "checks": {
+  "convexity_by_hand": "dρ = dr/D, s = √D, rD′ = (d − 2)(1 − s²). f = r/s: df/dρ = D·(1/s − rD′/(2s³)) = s − (d − 2)(1 − s²)/(2s) = (d/2)s − (d/2 − 1)/s. d = 3: (3/2)s − 1/(2s). d = 4: 2s − 1/s. Increasing in s for d ≥ 2, s increases with r and r with ρ, for all ρ ∈ ℝ: f convex, the horizon ρ → −∞ included (slope → −∞, f → ∞). At r → ∞ the slope → 1. −f″/f = −(D′/4r)(dD + d − 2) = DD″/2 − D′²/4: K_F of :978, and D″ = −(d − 1)D′/r.",
+  "cone": "D⁻¹g = −dt² + dρ² + f²dφ². From t_i′² > ρ_i′² + f(ρ_i)²φ′², Cauchy–Schwarz gives the same for the combination with (1 − u)f(ρ₀) + u f(ρ₁) ≥ f((1 − u)ρ₀ + uρ₁); |φ′| is used, so its sign is free. t′ > 0 kept.",
+  "slices": "Both curves have the same φ(s), and s is common: on a common piece all is C^k, one-sided at the ends; corners stay corners. At s = 0, 1 the two curves agree, so the ends are fixed. Continuity in (u, s) is that of the coordinates.",
+  "angles": "timelikeHomotopic_of_line lands on the angle φ₁ ∈ [0, π] of the two end points, whatever the curves did: turns are undone in the sphere, S^{d−1}, d − 1 ≥ 2, being simply connected. φ₁ = 0: both have φ = 0, since φ increases from 0 to 0. φ₁ = π: the same arc is used for both curves. So a full turn, 2π, is an instance of φ₁ = 0 (exterior_turn_homotopic_rest).",
+  "change_of_time": "G_u(t) = (1 − u)t + u h(t) maps [0, 1] onto itself, rate ≥ min(1, κ), fixes 0 and 1; c ∘ G_u is timelike, the velocity being multiplied by a one-sided derivative ≥ min(1, κ). A piece of c ∘ h is found by the intermediate value theorem on each side of each time. Right.",
+  "inverse": "θ/φ₁ has rate ≥ κ > 0, so on a closed piece the one-sided derivatives are ≥ κ, also at its ends; h is Lipschitz, h′ = 1/θ′(h), and C^k by induction. The rate of h is ≥ 1/C, C a Lipschitz bound of θ on [0, 1]. Right; this is where φ₁ > 0 is used.",
+  "instance": "T = 2πf + 1 > |2π| f: timelike. Through −θ at half time, so the curves differ. Right.",
+  "precision_853_876": "Not worth recording. The author writes « by slight abuse of notation » when he passes to the parameter t; that two parametrisations of one curve are timelike homotopic is immediate. Withdrawn. The slip in the ends at :876 is already in the binder.",
+  "duplicates": "None in Lorentz/ or in the other scaffolds: the only change of time before was affine. cone_convex replaces the sqrt_cone_convex of an earlier plan.",
+  "scope": "git status: this target's own files; the other untracked files belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-exterior-one-connected/REPORT.json, finding on :853–876",
+   "what": "Not a finding for the author.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Time.lean, Radius.lean, Examples.lean",
+   "what": "No hypothesis checklist, no SCOPE.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Examples.lean",
+   "what": "The header says « in a time T > 2π r D^{−1/2} », as if for every such T; the theorem gives some T.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Theorem.lean",
+   "what": "« r* is known to be of class C^∞ only »: it is analytic, as the paper says; and the angular part is not only a reordering of the printed steps.",
+   "fix": "edits."
+  }
+ ],
+ "plan_review": {
+  "T-loc-schw-exterior-inextendible": {
+   "row": "schwthm:Exterior, Theorem 4.10, :785–788",
+   "verdict": "Nothing is missing. The proof is one application, compiled below: Lorentz.Schwarzschild.exterior_not_extends.",
+   "steps": [
+    "γ : [−1, 0) → M_ext timelike, of no given direction, as printed. v* → ∞ forces it to be future directed: isFutureDirectedCurve_of_vStar (SchwarzschildDivergence).",
+    "d(γ(r), γ(s)) → ∞ for every r ∈ [−1, 0): tendsto_lorentzDist_exterior_Ico (SchwarzschildDivergence). This is the form with every starting point that the general theorem needs.",
+    "exterior_isFutureOneConnected, k = ∞.",
+    "TimeOrientation.IsCkExtension.not_extends_of_tendsto_lorentzDist, k = 0: a C⁰-extension of Def 2.15, M̃ with no time orientation. OQ-115 is not involved."
+   ],
+   "depends_on": "The graduation of T-loc-schw-exterior-divergence, under audit elsewhere; its statements were used, not audited here.",
+   "left": "Module docstring, the printed statement as « there is no extension and no curve such that » if wished (it is the negation of an existential, one line), the mark, an instance (the observer at rest: v* → ∞, not extendible). c ≥ 0 is the zero of r*: any one does, state it for c > r₊ and for (RStar), d = 3, as tendsto_lorentzDist_exterior_three does."
+  },
+  "T-loc-schw-interior-one-connected": {
+   "row": "schwprop:IntFutCon, Proposition 6.5, :1500–1555",
+   "verdict": "The closer's plan is right, and done below: Lorentz.Schwarzschild.interior_isFutureOneConnected, by isFutureOneConnected_of_line, which needs no condition on the angles.",
+   "steps": [
+    "In (t, r, φ): r′ < 0 and |D|t′² + r²φ′² < |D|⁻¹r′² (isTimelikeSegment_intLine_iff).",
+    "r decreases at a rate ≥ κ > 0 on [0, 1]: a continuous negative derivative on each closed piece, interval_induction (exists_rate_intLine).",
+    "Change of time to r(s) = r(p) − (r(p) − r(q))s: exists_inverse_time, timelikeHomotopic_comp_time.",
+    "Same r(s), hence the same r′ and D: convex combinations of t and φ, by the convexity of x², as printed at :1540–1553 (timelikeHomotopic_of_radius_eq). (Asump) and Lemma 6.2 are not used."
+   ],
+   "left": "{r < r̃} as a spacetime, which the roadmap title asks beside the row: every timelike curve from p stays in {r ≤ r(p)}, so the homotopy does; TimeOrientation.restrict_isFutureDirectedCurve_iff brings it to the open subset. Not written. Then docstring, instance, mark. The statement prints (M_ext, g_ext) for the interior: already in the binder."
+  },
+  "other": "T-loc-schw-exterior-optical (ready) is no longer needed by Prop 4.12, nor by Theorem 4.10. What it would still give is for FLRW: the planner may re-scope it or lower it."
+ },
+ "lean_for_the_plan": {
+  "status": "Written by the auditor. Compiled with lake env lean -DwarningAsError=true, standard axioms. Not part of this graduation: for the closers of the two targets, who read the statements and add the module docstrings. After graduation LorentzScaffold.ExteriorOneConnected and LorentzScaffold.SchwarzschildDivergence become Lorentz.*.",
+  "files": [
+   {
+    "proposed": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible.lean",
+    "decls": [
+     "Lorentz.Schwarzschild.exterior_not_extends"
+    ],
+    "content": "import LorentzScaffold.ExteriorOneConnected\nimport LorentzScaffold.SchwarzschildDivergence\nimport Lorentz.MinkowskiInextendible\nopen Set Filter Topology\nopen scoped Manifold ContDiff Lorentz.WarpedProduct Lorentz.Schwarzschild\nnoncomputable section\nnamespace Lorentz.Schwarzschild\nuniverse u v\nvariable {d : ℕ} {m : ℝ} [hd : Fact (3 ≤ d)] [hm : Fact (0 < m)]\n\n/-- **Sbierski 1507.00601, Theorem 4.10**, for a C^k-extension `ι : M_ext → M̃`, `k ≥ 0`, of Definition 2.15: no timelike curve `γ : [-1, 0) → M_ext` with `v^*(γ(s)) → ∞` as `s → 0` is such that\n`ι ∘ γ` extends to `[-1, 0]` as a timelike curve. -/\ntheorem exterior_not_extends {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n    {g : Metric E M} {k : ℕ∞} {ι : Exterior d m → M} (h : (extTime d m).IsCkExtension g k ι) {c : ℝ} (hc : 0 ≤ c) {γ : ℝ → Exterior d m}\n    (hγ : (extMetric d m).IsPiecewiseTimelikeCurve ∞ (Ico (-1) 0) γ) (hv : Tendsto (fun s ↦ vStar d m c (γ s).1.1) (𝓝[<] 0) atTop) :\n    ¬ ∃ γ' : ℝ → M, g.IsPiecewiseTimelikeCurve ∞ (Icc (-1) 0) γ' ∧ EqOn γ' (fun s ↦ ι (γ s)) (Ico (-1) 0) := by\n  have h0 : ∀ᶠ s : ℝ in 𝓝[<] 0, s ∈ Ico (-1 : ℝ) 0 := Ico_mem_nhdsLT (by norm_num)\n  have h1 : (extTime d m).IsFutureDirectedCurve ∞ (Ico (-1) 0) γ :=\n    isFutureDirectedCurve_of_vStar (by simp) hc hγ (isLeast_Ico (by norm_num)) fun V ↦ (h0.and (hv.eventually_gt_atTop V)).exists\n  exact h.not_extends_of_tendsto_lorentzDist (exterior_isFutureOneConnected (k := ⊤) (by simp)) h1 (tendsto_lorentzDist_exterior_Ico (by simp) hc h1 hv)\nend Lorentz.Schwarzschild\n#print axioms Lorentz.Schwarzschild.exterior_not_extends\n"
+   },
+   {
+    "proposed": "lean-lorentz/scaffold/LorentzScaffold/InteriorOneConnected.lean",
+    "decls": [
+     "Lorentz.Schwarzschild.isTimelikeSegment_intLine_iff",
+     "Lorentz.Schwarzschild.exists_rate_intLine",
+     "Lorentz.Schwarzschild.timelikeHomotopic_of_radius_eq",
+     "Lorentz.Schwarzschild.intLine_isFutureOneConnected",
+     "Lorentz.Schwarzschild.interior_isFutureOneConnected"
+    ],
+    "content": "import LorentzScaffold.ExteriorOneConnected\nopen Bundle Set Topology TopologicalSpace Filter Module Function\nopen scoped Manifold ContDiff Lorentz.WarpedProduct Lorentz.Schwarzschild\nset_option maxSynthPendingDepth 3\nnoncomputable section\nnamespace Lorentz.Schwarzschild\nvariable (d : ℕ) (m : ℝ) [hd : Fact (3 ≤ d)] [hm : Fact (0 < m)]\n\n/-- The time orientation by `-∂_r` of the metric `-D dt² + D⁻¹ dr² + r² dφ²` on `(ℝ × ]0, r₊[) × ℝ`. -/\nabbrev intLineTime : TimeOrientation\n    (WarpedProduct.warpedMetric (intPlaneMetric d m) WarpedProduct.flatLine (fun p ↦ p.1.2) (continuous_snd.comp continuous_subtype_val) fun p ↦ p.2.1) :=\n  WarpedProduct.warpedTime WarpedProduct.flatLine (continuous_snd.comp continuous_subtype_val) (fun p ↦ p.2.1) (intPlaneTime d m)\n\nvariable {d m} {k : ℕ∞} {a b : ℝ}\n\n/-- The future timelike segments in the coordinates `t`, `r`, `φ`: `r′ < 0` and `|D| t′² + r² φ′² < |D|⁻¹ r′²`. -/\ntheorem isTimelikeSegment_intLine_iff (hk : k ≠ 0) (hab : a < b) {c : ℝ → intPlane d m × ℝ} : (intLineTime d m).IsTimelikeSegment k c a b ↔\n    (ContDiffOn ℝ k (fun s ↦ (c s).1.1.1) (Icc a b) ∧ ContDiffOn ℝ k (fun s ↦ (c s).1.1.2) (Icc a b) ∧ ContDiffOn ℝ k (fun s ↦ (c s).2) (Icc a b)) ∧\n      ∀ s ∈ Icc a b, derivWithin (fun s ↦ (c s).1.1.2) (Icc a b) s < 0 ∧\n        -D d m (c s).1.1.2 * derivWithin (fun s ↦ (c s).1.1.1) (Icc a b) s ^ 2 + (c s).1.1.2 ^ 2 * derivWithin (fun s ↦ (c s).2) (Icc a b) s ^ 2 <\n          -(D d m (c s).1.1.2)⁻¹ * derivWithin (fun s ↦ (c s).1.1.2) (Icc a b) s ^ 2 := by\n  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk\n  refine (WarpedProduct.isTimelikeSegment_line_iff (β := fun s ↦ (c s).1) (θ := fun s ↦ (c s).2) hk' hab).trans ?_\n  have hpl : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) k (fun s ↦ (c s).1) (Icc a b) ↔ ContDiffOn ℝ k (fun s ↦ (c s).1.1.1) (Icc a b) ∧ ContDiffOn ℝ k (fun s ↦ (c s).1.1.2) (Icc a b) := by\n    rw [← contMDiffOn_curve_opens_iff, contMDiffOn_iff_contDiffOn]\n    exact ⟨fun h ↦ ⟨contDiff_fst.comp_contDiffOn h, contDiff_snd.comp_contDiffOn h⟩, fun h ↦ h.1.prodMk h.2⟩\n  rw [TimeOrientation.IsTimelikeSegment, hpl]\n  have key : ContDiffOn ℝ k (fun s ↦ (c s).1.1.1) (Icc a b) → ContDiffOn ℝ k (fun s ↦ (c s).1.1.2) (Icc a b) → ∀ s ∈ Icc a b,\n      (Metric.velocityOn (E := ℝ × ℝ) (fun s ↦ (c s).1) (Icc a b) s : ℝ × ℝ) =\n        (derivWithin (fun s ↦ (c s).1.1.1) (Icc a b) s, derivWithin (fun s ↦ (c s).1.1.2) (Icc a b) s) := fun h1 h2 s hs ↦ by\n    refine (Metric.velocityOn_opens (E := ℝ × ℝ) (c := fun s ↦ (c s).1) (J := Icc a b) (t := s)).symm.trans ?_\n    refine (velocityOn_eq_derivWithin _ _ _).trans ?_\n    exact ((h1.differentiableOn hk' s hs).hasDerivWithinAt.prodMk (h2.differentiableOn hk' s hs).hasDerivWithinAt).derivWithin (uniqueDiffOn_Icc hab s hs)\n  have eq : ContDiffOn ℝ k (fun s ↦ (c s).1.1.1) (Icc a b) → ContDiffOn ℝ k (fun s ↦ (c s).1.1.2) (Icc a b) → ∀ s ∈ Icc a b,\n      ((intPlaneTime d m).IsFutureTimelike (Metric.velocityOn (E := ℝ × ℝ) (fun s ↦ (c s).1) (Icc a b) s) ∧\n        (c s).1.1.2 ^ 2 * derivWithin (fun s ↦ (c s).2) (Icc a b) s ^ 2 < -(intPlaneMetric d m).form (c s).1\n          (Metric.velocityOn (E := ℝ × ℝ) (fun s ↦ (c s).1) (Icc a b) s) (Metric.velocityOn (E := ℝ × ℝ) (fun s ↦ (c s).1) (Icc a b) s) ↔\n        derivWithin (fun s ↦ (c s).1.1.2) (Icc a b) s < 0 ∧\n        -D d m (c s).1.1.2 * derivWithin (fun s ↦ (c s).1.1.1) (Icc a b) s ^ 2 + (c s).1.1.2 ^ 2 * derivWithin (fun s ↦ (c s).2) (Icc a b) s ^ 2 <\n          -(D d m (c s).1.1.2)⁻¹ * derivWithin (fun s ↦ (c s).1.1.2) (Icc a b) s ^ 2) := fun h1 h2 s hs ↦ by\n    refine Iff.trans (iff_of_eq (congrArg (fun v : ℝ × ℝ ↦ (intPlaneTime d m).IsFutureTimelike (x := (c s).1) v ∧\n      (c s).1.1.2 ^ 2 * derivWithin (fun s ↦ (c s).2) (Icc a b) s ^ 2 < -(intPlaneMetric d m).form (c s).1 v v) (key h1 h2 s hs))) ?_\n    rw [intPlaneTime_isFutureTimelike_iff]\n    change _ ∧ _ < -planeForm d m (c s).1.1 _ _ ↔ _\n    rw [planeForm_apply]\n    have h0 : 0 ≤ (c s).1.1.2 ^ 2 * derivWithin (fun s ↦ (c s).2) (Icc a b) s ^ 2 := by positivity\n    constructor\n    · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h1, by nlinarith⟩\n    · rintro ⟨h1, h2⟩; exact ⟨⟨h1, by linarith⟩, by nlinarith⟩\n  constructor\n  · rintro ⟨⟨⟨h1, h2⟩, h3⟩, h4, h5⟩\n    exact ⟨⟨h1, h2, h4⟩, fun s hs ↦ (eq h1 h2 s hs).1 ⟨h3 s hs, h5 s hs⟩⟩\n  · rintro ⟨⟨h1, h2, h4⟩, h5⟩\n    exact ⟨⟨⟨h1, h2⟩, fun s hs ↦ ((eq h1 h2 s hs).2 (h5 s hs)).1⟩, h4, fun s hs ↦ ((eq h1 h2 s hs).2 (h5 s hs)).2⟩\n\n/-- Along a future timelike curve of the interior `r` decreases at a rate bounded below. -/\ntheorem exists_rate_intLine (hk : k ≠ 0) {c : ℝ → intPlane d m × ℝ} (hc : (intLineTime d m).IsPiecewiseTimelike k (Icc 0 1) c) :\n    ∃ κ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → κ * (t - s) ≤ (c s).1.1.2 - (c t).1.1.2 := by\n  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk\n  let Q : ℝ → ℝ → Prop := fun x y ↦ ∃ κ > 0, ∀ s ∈ Icc x y, ∀ t ∈ Icc x y, s ≤ t → κ * (t - s) ≤ (c s).1.1.2 - (c t).1.1.2\n  have key : ∀ x y, x < y → (intLineTime d m).IsTimelikeSegment k c x y → Q x y := fun x y hxy h ↦ by\n    obtain ⟨⟨-, h2, -⟩, h4⟩ := (isTimelikeSegment_intLine_iff hk hxy).1 h\n    have h5 : ContinuousOn (derivWithin (fun s ↦ (c s).1.1.2) (Icc x y)) (Icc x y) :=\n      (h2.continuousOn_derivWithin (uniqueDiffOn_Icc hxy) (ENat.one_le_iff_ne_zero_withTop.2 hk'))\n    obtain ⟨z, hz, hmax⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.2 hxy.le) h5\n    refine ⟨-derivWithin (fun s ↦ (c s).1.1.2) (Icc x y) z, neg_pos.2 (h4 z hz).1, fun s hs t ht hst ↦ ?_⟩\n    have h6 := (convex_Icc x y).mul_sub_le_image_sub_of_le_deriv (f := fun s ↦ -(c s).1.1.2) h2.continuousOn.neg\n      ((h2.differentiableOn hk').neg.mono interior_subset) (C := -derivWithin (fun s ↦ (c s).1.1.2) (Icc x y) z) (fun w hw ↦ by\n        have hw' := interior_subset hw\n        have h7 := ((h2.differentiableOn hk' w hw').hasDerivWithinAt.hasDerivAt (mem_interior_iff_mem_nhds.1 hw)).fun_neg\n        rw [h7.deriv]\n        exact neg_le_neg (hmax hw')) s hs t ht hst\n    linarith\n  refine interval_induction (Q := Q) zero_lt_one ?_ (fun t ht ↦ ?_) fun t ht ↦ ?_\n  · rintro x y z - hxy hyz - ⟨κ, h1, h2⟩ ⟨κ', h1', h2'⟩\n    refine ⟨min κ κ', lt_min h1 h1', fun s hs t ht hst ↦ ?_⟩\n    have e1 := fun {w : ℝ} (hw : 0 ≤ w) ↦ mul_le_mul_of_nonneg_right (min_le_left κ κ') hw\n    have e2 := fun {w : ℝ} (hw : 0 ≤ w) ↦ mul_le_mul_of_nonneg_right (min_le_right κ κ') hw\n    rcases le_total t y with h | h\n    · exact (e1 (sub_nonneg.2 hst)).trans (h2 s ⟨hs.1, hst.trans h⟩ t ⟨ht.1, h⟩ hst)\n    · rcases le_total y s with h' | h'\n      · exact (e2 (sub_nonneg.2 hst)).trans (h2' s ⟨h', hs.2⟩ t ⟨h, ht.2⟩ hst)\n      · linarith [h2 s ⟨hs.1, h'⟩ y ⟨hxy.le, le_rfl⟩ h', h2' y ⟨le_rfl, hyz.le⟩ t ⟨h, ht.2⟩ h, e1 (sub_nonneg.2 h'), e2 (sub_nonneg.2 h)]\n  · obtain ⟨x, hx, h1⟩ := hc.left t (Ioc_subset_Icc_self ht) 0 (by simp) ht.1\n    exact ⟨x, hx, fun y hy ↦ key _ _ hy.2 (h1.mono hk' hy.1 hy.2 le_rfl)⟩\n  · obtain ⟨x, hx, h1⟩ := hc.right t (Ico_subset_Icc_self ht) 1 (by simp) ht.2\n    exact ⟨x, hx, fun y hy ↦ key _ _ hy.1 (h1.mono hk' le_rfl hy.1 hy.2)⟩\n\n/-- Two future-directed timelike curves with the same ends and the same `r(s)` are timelike homotopic, by convex combinations of `t` and `φ`. -/\ntheorem timelikeHomotopic_of_radius_eq (hk : k ≠ 0) {c₀ c₁ : ℝ → intPlane d m × ℝ} (h0 : (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) c₀)\n    (h1 : (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) c₁) (ha : c₀ 0 = c₁ 0) (hb : c₀ 1 = c₁ 1) (hr : ∀ s ∈ Icc (0 : ℝ) 1, (c₀ s).1.1.2 = (c₁ s).1.1.2) :\n    (intLineTime d m).TimelikeHomotopic k c₀ c₁ := by\n  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk\n  have h0' := (TimeOrientation.isFutureDirectedCurve_iff hk').1 h0\n  have h1' := ((TimeOrientation.isFutureDirectedCurve_iff hk').1 h1).2\n  let G : ℝ → ℝ → intPlane d m × ℝ := fun u s ↦\n    (⟨((1 - u) * (c₀ s).1.1.1 + u * (c₁ s).1.1.1, (c₀ s).1.1.2), intPlane_inv (c₀ s).1.2 _⟩, (1 - u) * (c₀ s).2 + u * (c₁ s).2)\n  have hseg : ∀ u ∈ Icc (0 : ℝ) 1, ∀ {x y : ℝ}, x < y → Icc x y ⊆ Icc 0 1 → (intLineTime d m).IsTimelikeSegment k c₀ x y → (intLineTime d m).IsTimelikeSegment k c₁ x y →\n      (intLineTime d m).IsTimelikeSegment k (G u) x y := fun u hu x y hxy hsub k0 k1 ↦ by\n    obtain ⟨⟨a1, a2, a3⟩, a4⟩ := (isTimelikeSegment_intLine_iff hk hxy).1 k0\n    obtain ⟨⟨b1, b2, b3⟩, b4⟩ := (isTimelikeSegment_intLine_iff hk hxy).1 k1\n    have hc : ∀ {A B : ℝ → ℝ}, ContDiffOn ℝ k A (Icc x y) → ContDiffOn ℝ k B (Icc x y) → ContDiffOn ℝ k (fun s ↦ (1 - u) * A s + u * B s) (Icc x y) ∧\n        ∀ s ∈ Icc x y, derivWithin (fun s ↦ (1 - u) * A s + u * B s) (Icc x y) s = (1 - u) * derivWithin A (Icc x y) s + u * derivWithin B (Icc x y) s := fun hA hB ↦\n      ⟨(contDiffOn_const.mul hA).add (contDiffOn_const.mul hB), fun s hs ↦ (((hA.differentiableOn hk' s hs).hasDerivWithinAt.const_mul (1 - u)).add\n        ((hB.differentiableOn hk' s hs).hasDerivWithinAt.const_mul u)).derivWithin (uniqueDiffOn_Icc hxy s hs)⟩\n    refine (isTimelikeSegment_intLine_iff hk hxy).2 ⟨⟨(hc a1 b1).1, a2, (hc a3 b3).1⟩, fun s hs ↦ ⟨(a4 s hs).1, ?_⟩⟩\n    have e2 : derivWithin (fun s ↦ (c₁ s).1.1.2) (Icc x y) s = derivWithin (fun s ↦ (c₀ s).1.1.2) (Icc x y) s :=\n      derivWithin_congr (fun z hz ↦ (hr z (hsub hz)).symm) (hr s (hsub hs)).symm\n    have c1 := (a4 s hs).2\n    have c2 := (b4 s hs).2\n    rw [e2, ← hr s (hsub hs)] at c2\n    change -D d m (c₀ s).1.1.2 * derivWithin (fun s ↦ (1 - u) * (c₀ s).1.1.1 + u * (c₁ s).1.1.1) (Icc x y) s ^ 2 +\n      (c₀ s).1.1.2 ^ 2 * derivWithin (fun s ↦ (1 - u) * (c₀ s).2 + u * (c₁ s).2) (Icc x y) s ^ 2 < -(D d m (c₀ s).1.1.2)⁻¹ * derivWithin (fun s ↦ (c₀ s).1.1.2) (Icc x y) s ^ 2\n    rw [(hc a1 b1).2 s hs, (hc a3 b3).2 s hs]\n    have hD := neg_pos.2 (D_neg (c₀ s).1.2.1 (c₀ s).1.2.2)\n    have hv := sub_nonneg.2 hu.2\n    have sqc : ∀ p q : ℝ, ((1 - u) * p + u * q) ^ 2 ≤ (1 - u) * p ^ 2 + u * q ^ 2 := fun p q ↦ by nlinarith [mul_nonneg (mul_nonneg hv hu.1) (sq_nonneg (p - q))]\n    have g1 := mul_le_mul_of_nonneg_left (sqc (derivWithin (fun s ↦ (c₀ s).1.1.1) (Icc x y) s) (derivWithin (fun s ↦ (c₁ s).1.1.1) (Icc x y) s)) hD.le\n    have g2 := mul_le_mul_of_nonneg_left (sqc (derivWithin (fun s ↦ (c₀ s).2) (Icc x y) s) (derivWithin (fun s ↦ (c₁ s).2) (Icc x y) s)) (sq_nonneg (c₀ s).1.1.2)\n    rcases hu.1.eq_or_lt with rfl | hu0\n    · simpa using c1\n    · nlinarith [mul_lt_mul_of_pos_left c2 hu0, mul_le_mul_of_nonneg_left c1.le hv]\n  have hcurve : ∀ u ∈ Icc (0 : ℝ) 1, (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) (G u) := fun u hu ↦ by\n    refine (TimeOrientation.isFutureDirectedCurve_iff hk').2 ⟨h0'.1, ordConnected_Icc, fun t ht r hr hrt ↦ ?_, fun t ht r hr hrt ↦ ?_⟩\n    · obtain ⟨x, hx, k0⟩ := h0'.2.left t ht r hr hrt\n      obtain ⟨y, hy, k1⟩ := h1'.left t ht r hr hrt\n      have h3 : max x y < t := max_lt hx.2 hy.2\n      exact ⟨max x y, ⟨hx.1.trans (le_max_left _ _), h3⟩, hseg u hu h3 (Icc_subset_Icc (hr.1.trans (hx.1.trans (le_max_left _ _))) ht.2)\n        (k0.mono hk' (le_max_left _ _) h3 le_rfl) (k1.mono hk' (le_max_right _ _) h3 le_rfl)⟩\n    · obtain ⟨x, hx, k0⟩ := h0'.2.right t ht r hr hrt\n      obtain ⟨y, hy, k1⟩ := h1'.right t ht r hr hrt\n      have h3 : t < min x y := lt_min hx.1 hy.1\n      exact ⟨min x y, ⟨h3, (min_le_left _ _).trans hx.2⟩, hseg u hu h3 (Icc_subset_Icc ht.1 ((min_le_left _ _).trans (hx.2.trans hr.2)))\n        (k0.mono hk' le_rfl h3 (min_le_left _ _)) (k1.mono hk' le_rfl h3 (min_le_right _ _))⟩\n  have hend : ∀ (u s : ℝ), c₀ s = c₁ s → G u s = c₀ s := fun u s h ↦\n    Prod.ext (Subtype.ext (Prod.ext (by change (1 - u) * _ + u * _ = _; rw [← h]; ring) rfl)) (by change (1 - u) * _ + u * _ = _; rw [← h]; ring)\n  refine ⟨h0, h1, ha, hb, G, ?_, hcurve, fun u _ ↦ hend u 0 ha, fun u _ ↦ hend u 1 hb, fun s _ ↦ ?_, fun s hs ↦ ?_⟩\n  · have hc0 : ContinuousOn (fun z : ℝ × ℝ ↦ c₀ z.2) (Icc 0 1 ×ˢ Icc 0 1) := (h0'.2.continuousOn hk').comp continuousOn_snd fun z hz ↦ hz.2\n    have hc1 : ContinuousOn (fun z : ℝ × ℝ ↦ c₁ z.2) (Icc 0 1 ×ˢ Icc 0 1) := (h1'.continuousOn hk').comp continuousOn_snd fun z hz ↦ hz.2\n    have ct : Continuous fun x : intPlane d m × ℝ ↦ x.1.1.1 := continuous_fst.comp (continuous_subtype_val.comp continuous_fst)\n    have cr : Continuous fun x : intPlane d m × ℝ ↦ x.1.1.2 := continuous_snd.comp (continuous_subtype_val.comp continuous_fst)\n    have hu : ContinuousOn (fun z : ℝ × ℝ ↦ z.1) (Icc 0 1 ×ˢ Icc 0 1) := continuousOn_fst\n    refine ContinuousOn.prodMk ((IsEmbedding.subtypeVal.continuousOn_iff).2 (ContinuousOn.prodMk ?_ (cr.comp_continuousOn hc0))) ?_\n    · exact ((continuousOn_const.sub hu).mul (ct.comp_continuousOn hc0)).add (hu.mul (ct.comp_continuousOn hc1))\n    · exact ((continuousOn_const.sub hu).mul (continuous_snd.comp_continuousOn hc0)).add (hu.mul (continuous_snd.comp_continuousOn hc1))\n  · exact Prod.ext (Subtype.ext (Prod.ext (by change (1 - 0) * _ + 0 * _ = _; ring) rfl)) (by change (1 - 0) * _ + 0 * _ = _; ring)\n  · exact Prod.ext (Subtype.ext (Prod.ext (by change (1 - 1) * _ + 1 * _ = _; ring) (hr s hs))) (by change (1 - 1) * _ + 1 * _ = _; ring)\n\n/-- `((ℝ × ]0, r₊[) × ℝ, -D dt² + D⁻¹ dr² + r² dφ²)` is future one-connected. -/\ntheorem intLine_isFutureOneConnected (hk : k ≠ 0) : (intLineTime d m).IsFutureOneConnected k := by\n  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk\n  rintro p q c₀ c₁ h0 h0p h0q h1 h1p h1q\n  have i0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp\n  have i1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp\n  -- each curve can be given `r(s) = r(p) - (r(p) - r(q)) s`\n  have key : ∀ c : ℝ → intPlane d m × ℝ, (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) c → c 0 = p → c 1 = q →\n      ∃ c', (intLineTime d m).TimelikeHomotopic k c c' ∧ ∀ s ∈ Icc (0 : ℝ) 1, (c' s).1.1.2 = p.1.1.2 - (p.1.1.2 - q.1.1.2) * s := by\n    rintro c hc rfl rfl\n    obtain ⟨κ, hκ0, hκ⟩ := exists_rate_intLine hk ((TimeOrientation.isFutureDirectedCurve_iff hk').1 hc).2\n    have hL : 0 < (c 0).1.1.2 - (c 1).1.1.2 := by have := hκ 0 i0 1 i1 zero_le_one; linarith\n    set L := (c 0).1.1.2 - (c 1).1.1.2 with hLd\n    have hsm : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) k fun x : intPlane d m × ℝ ↦ ((c 0).1.1.2 - x.1.1.2) / L :=\n      (contMDiff_iff_contDiff.2 (by fun_prop : ContDiff ℝ k fun z : ℝ × ℝ ↦ ((c 0).1.1.2 - z.2) / L)).comp (contMDiff_subtype_val.comp WarpedProduct.contMDiff_fst)\n    have hpw : IsPiecewiseContMDiff ℝ k (Icc 0 1) fun s ↦ ((c 0).1.1.2 - (c s).1.1.2) / L :=\n      ((TimeOrientation.isFutureDirectedCurve_iff hk').1 hc).2.isPiecewiseContMDiff.map_contMDiffOn (U := univ) hsm.contMDiffOn (mapsTo_univ _ _)\n    obtain ⟨σ, s1, s2, s3, s4, κ', hκ', s5⟩ := exists_inverse_time hk hpw (div_pos hκ0 hL) (fun s hs t ht hst ↦ by\n      have := hκ s hs t ht hst\n      rw [← sub_div, div_mul_eq_mul_div, div_le_div_iff_of_pos_right hL]; linarith) (by simp) (div_self hL.ne')\n    refine ⟨fun s ↦ c (σ s), TimeOrientation.timelikeHomotopic_comp_time hk' hc s1 hκ' s5 s2 s3, fun s hs ↦ ?_⟩\n    have := (div_eq_iff hL.ne').1 (s4 s hs).2\n    linarith\n  obtain ⟨c₀', k0, l0⟩ := key c₀ h0 h0p h0q\n  obtain ⟨c₁', k1, l1⟩ := key c₁ h1 h1p h1q\n  have h2 := timelikeHomotopic_of_radius_eq hk k0.2.1 k1.2.1 (k0.2.2.1.symm.trans ((h0p.trans h1p.symm).trans k1.2.2.1))\n    (k0.2.2.2.1.symm.trans ((h0q.trans h1q.symm).trans k1.2.2.2.1)) fun s hs ↦ by rw [l0 s hs, l1 s hs]\n  exact (k0.trans h2).trans k1.symm\n\n/-- **Sbierski 1507.00601, Proposition 6.5**, printed `(M_ext, g_ext)` for `(M_int, g_int)`: the interior of the Schwarzschild spacetime is future one-connected. -/\ntheorem interior_isFutureOneConnected (hk : k ≠ 0) : (intTime d m).IsFutureOneConnected k :=\n  WarpedProduct.isFutureOneConnected_of_line (by have := hd.out; omega) (by exact_mod_cast hk) (intLine_isFutureOneConnected hk)\nend Lorentz.Schwarzschild\n#print axioms Lorentz.Schwarzschild.interior_isFutureOneConnected\n"
+   }
+  ]
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Time.lean",
+   "old": "class C^k, `k` a natural number or `∞`.\n\nProvenance",
+   "new": "class C^k, `k` a natural number or `∞`.\n\n## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| the metric continuous, the spacetime time-oriented | ✓ carried; no separation axiom, no dimension |\n| the curve over `[0, 1]`, piecewise of class C^n, `n ≠ 0` | ✓ carried |\n| the change of time piecewise smooth, with positive one-sided derivatives | ✓ carried as a lower bound on its rate, the same for the whole segment |\n\n## SCOPE (disclosed)\n\n* Changes of time of `[0, 1]` onto itself only. That positive one-sided derivatives give such a lower bound is not stated.\n* The inverse is not treated for the analytic class.\n\nProvenance",
+   "why": "The docstring contract asks for a checklist and a SCOPE."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Radius.lean",
+   "old": "the cone `t′ > 0`, `ρ′² + F² < t′²` is convex.\n\nProvenance",
+   "new": "the cone `t′ > 0`, `ρ′² + F² < t′²` is convex.\n\n## Hypothesis checklist\n\n| paper hypothesis | here |\n|---|---|\n| `d ≥ 3`, `m > 0` | ✓ carried, `[Fact (3 ≤ d)]`, `[Fact (0 < m)]` |\n\n## SCOPE (disclosed)\n\n* The curvature is not defined here; the link with `K_F` is by hand: `-f″/f = D D″/2 - D′²/4`.\n* The zero of `r^*` at `r₊ + 1` is a choice; another one translates `ρ`.\n\nProvenance",
+   "why": "The docstring contract asks for a checklist and a SCOPE."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Examples.lean",
+   "old": "`exterior_turn_homotopic_rest`: at any radius `r > r₊`, in a time `T > 2π r D(r)^{-1/2}`, the curve that makes one full turn along a great circle through `θ` and the observer at rest at `θ` are future-directed\ntimelike curves with the same ends; they are different, and timelike homotopic. Every `d ≥ 3` and `m > 0`.\n",
+   "new": "`exterior_turn_homotopic_rest`: at any radius `r > r₊`, for some time `T > 0`, a curve that makes one full turn along a great circle through `θ` and the observer at rest at `θ` are future-directed\ntimelike curves with the same ends; they are different, and timelike homotopic. Every `d ≥ 3` and `m > 0`.\n\n## Hypothesis checklist\n\n| hypothesis tested | here |\n|---|---|\n| two future-directed timelike curves with the same ends | ✓ the turn and the observer at rest |\n\n## SCOPE (disclosed)\n\n* The proof takes `T = 2π r D(r)^{-1/2} + 1`; the statement only says that there is a `T`. The two curves are smooth, without corners.\n",
+   "why": "The theorem gives some T, not every T above the bound; and the contract."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Theorem.lean",
+   "old": "The angular part is the printed one up to the order of the steps (`Lorentz.SphereHomotopy`, Steps 2.1–2.4).",
+   "new": "The angular part follows Steps 2.1–2.4 (`Lorentz.SphereHomotopy`), with another parameter along the arcs.",
+   "why": "« up to the order of the steps » is not quite so: the paper's parameter is replaced there."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Theorem.lean",
+   "old": "* The analytic class `k = ω` is not here: `r^*` is known to be of class C^∞ only.",
+   "new": "* The analytic class `k = ω` is not here. (`r^*` is analytic, `:732`; in the package it is shown to be of class C^∞.)",
+   "why": "The paper says, rightly, that r^* is analytic."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-one-connected/REPORT.json",
+   "old": "\"findings\": [\n    \"Precision on the write-up, not on the statement (:853-856, « reparametrised by the t-coordinate, i.e., by slight abuse of notation », and :876): Definition 2.13 compares two given curves over [0,1], so one also has to go back from the curves parametrised by t to the given ones. It is immediate, and is proved here for every spacetime: c and c o h are timelike homotopic for a change of time h (timelikeHomotopic_comp_time).\"\n   ]",
+   "new": "\"findings\": []",
+   "why": "Withdrawn: the paper says « by slight abuse of notation » at the very place, and going back to the given parameter is immediate. Nothing to tell the author; the slip in the ends at :876 is already recorded."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0070-changes-of-time-and-convex-combinations.md",
+   "content": "---\nid: 0070\ntitle: \"Homotopies of timelike curves by a change of time and convex combinations; the Schwarzschild exterior in the tortoise coordinate\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Change the parameter of a timelike curve: `TimeOrientation.timelikeHomotopic_comp_time`, any spacetime. Give a lower bound on the rate, `κ (t - s) ≤ h t - h s`, not on the derivative. To take a component as parameter: `exists_inverse_time` on the normalised component.\n- To show that a spacetime is future one-connected: give both curves the same clock component, then take convex combinations of the others, on common pieces (scheme of `timelikeHomotopic_of_snd_eq`). It needs the cone convex in the remaining coordinates.\n- Exterior, `(t, ρ, φ)`, `ρ = r^*(r)`: `radius`, `ofTort`, `isTimelikeSegment_ofTort_iff`: `ρ′² + (f φ′)² < t′²`; clock φ, or φ = 0; `f = optRadius` is convex (`convexOn_optRadius`), and `cone_convex` does the algebra. Interior: clock r, and the convexity of x² is enough.\n- From `B × S^n` to `B × ℝ`: `WarpedProduct.timelikeHomotopic_of_line` gives an angle that increases at a rate ≥ κ φ; `isFutureOneConnected_of_line` if the line case is known for all curves.\n- With `[Fact (0 < m)]` give `(d := d) (m := m)` to the lemmas on `rPlus`: the instance is stuck on a metavariable otherwise.\n",
+   "why": "kb 0070."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected.lean",
+   "old": "import LorentzScaffold.ExteriorOneConnected.Examples\n",
+   "new": "import Lorentz.ExteriorOneConnected.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Theorem.lean",
+   "old": "import LorentzScaffold.ExteriorOneConnected.Time\n",
+   "new": "import Lorentz.ExteriorOneConnected.Time\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Theorem.lean",
+   "old": "import LorentzScaffold.ExteriorOneConnected.Radius\n",
+   "new": "import Lorentz.ExteriorOneConnected.Radius\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Examples.lean",
+   "old": "import LorentzScaffold.ExteriorOneConnected.Theorem\n",
+   "new": "import Lorentz.ExteriorOneConnected.Theorem\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected.lean",
+   "old": "model `schwarzschild`). **No label is marked.**",
+   "new": "model `schwarzschild`). Marked: Proposition 4.12, in\n`ExteriorOneConnected.Theorem`.",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorOneConnected/Theorem.lean",
+   "old": "part 3. Source: Sbierski, arXiv 1507.00601, Proposition 4.12,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:830–997`:\n",
+   "new": "part 3. Certified:\n\n* **`schwprop:ExtFutCon`** — Sbierski, arXiv 1507.00601, Proposition 4.12, `papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:830–833`, proof `:838–997`:\n  `Lorentz.Schwarzschild.exterior_isFutureOneConnected`.\n",
+   "why": "The mark."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.SphereHomotopy\n",
+   "new": "import Lorentz.SphereHomotopy\nimport Lorentz.ExteriorOneConnected\n",
+   "why": "Import, beside SphereHomotopy."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SphereHomotopy.lean",
+   "old": "neither Proposition is proved here.",
+   "new": "neither Proposition is proved here; the first is in `Lorentz.ExteriorOneConnected`.",
+   "why": "Pointer."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.SphereHomotopy.*` |",
+   "new": "| `Lorentz.ExteriorOneConnected.*` | Sbierski 1507.00601, Proposition 4.12: the Schwarzschild exterior is future one-connected, every `d ≥ 3`; a change of time is a timelike homotopy, in any spacetime, and its inverse; the radius as a smooth function of the tortoise coordinate, with `r D^{-1/2}` convex in it |\n| `Lorentz.SphereHomotopy.*` |",
+   "why": "Module table."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "(`Lorentz/SphereHomotopy/`, `IsClocked`, `exists_clock`): the bound is on differences, not on a derivative, so corners at moving times cost nothing.",
+   "new": "(`Lorentz/SphereHomotopy/`, `IsClocked`, `exists_clock`): the bound is on differences, not on a derivative, so corners at moving times cost nothing.\n\nTo compare two timelike curves up to homotopy, give them a common component by a change of time (`TimeOrientation.timelikeHomotopic_comp_time`, `exists_inverse_time`), then\ntake convex combinations of the others in coordinates where the cone is convex (`Lorentz/ExteriorOneConnected/`). No geodesic, no curvature.",
+   "why": "After the paragraph on clocks."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0068](entries/0068-lengths-of-a-degenerate-metric.md) | pattern | Lengths and diameters for a degenerate metric, Cauchy hypersurfaces of a continuous metric, orbits on a manifold |",
+   "new": "| [0068](entries/0068-lengths-of-a-degenerate-metric.md) | pattern | Lengths and diameters for a degenerate metric, Cauchy hypersurfaces of a continuous metric, orbits on a manifold |\n| [0070](entries/0070-changes-of-time-and-convex-combinations.md) | pattern | Homotopies of timelike curves by a change of time and convex combinations; the Schwarzschild exterior in the tortoise coordinate |",
+   "why": "If the row 0069 is there, put this one after it."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwprop:FlowChart\"\n",
+   "new": "[[row]]\nlabel = \"schwprop:ExtFutCon\"\ndecls = [\"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.timelikeHomotopic_planeLine\", \"Lorentz.Schwarzschild.convexOn_optRadius\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-schw-exterior-one-connected, 2026-12-23; AUDIT-1): Lorentz.Schwarzschild.exterior_isFutureOneConnected, every d ≥ 3 and m > 0, in the sense of Def 2.13; the paper's curves are k = ∞. Steps 2.1–2.4 are Lorentz.WarpedProduct.timelikeHomotopic_of_line. Step 2.5 has another proof, with no geodesic: the sign of the curvature is the convexity of r D^{-1/2} in r*, and convex combinations do the rest. That every curve is homotopic to the shortest one, an auxiliary claim of the printed proof, is not in Lean.\"\npaper_findings = [\":876 writes γ₀(0) = γ₁(0) and γ₀(1) = γ₁(1) for curves γᵢ over [t₀, t₁]: γᵢ(t₀), γᵢ(t₁) are meant, and the homotopy is over [0, 1] × [t₀, t₁] (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).\", \"Precision, not an error: Steps 2.3 and 2.4 (l.941, l.965) take f = ∫|ω̇|/∫|ω̇| as parameter. It is C¹ on each smooth piece, but need not be piecewise smooth where ω̇ vanishes, so the curves of the homotopy are piecewise C¹, where (i), l.869, and Def 2.13 say piecewise smooth. The argument stands with piecewise C¹ curves, or with √(|ω̇|² + η²), η small, in place of |ω̇|; this also avoids the 0/0 at l.965 when the curve is at rest near T, where any value of f will do (Lorentz.exists_printed_slice_not_piecewise, T-lor-warped-sphere-homotopy).\", \"Slips: l.930, γ̄^(2)(εδ/2) = ω₀ is meant for the component on the sphere; l.924, the distance of ω₀ and γ̄_ω(0) is that of S^{d−1}, not of M̄_ext (T-lor-warped-sphere-homotopy).\"]\n\n[[row]]\nlabel = \"schwprop:FlowChart\"\n",
+   "why": "New row, marked; the findings are those of the binder."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "does it by convex combinations, without Cartan–Hadamard. The printed proposition is about",
+   "new": "does it by convex combinations, without Cartan–Hadamard. In Lean as printed since 2026-12-23: Lorentz.Schwarzschild.exterior_isFutureOneConnected; marked (T-loc-schw-exterior-one-connected). The printed proposition is about",
+   "why": "Row Prop 4.12."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-loc-schw-exterior-one-connected\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\"",
+   "new": "\"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\"",
+   "why": "Row Prop 4.12: the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "al (same audit).\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\"",
+   "new": "al (same audit).\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\"",
+   "why": "schwarzschild list of label = \"schwthm:dimensional_maximal_analytic_schwarzschild\": the target is done. The text stops before the id of the divergence target."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\"",
+   "new": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\"",
+   "why": "schwarzschild list of label = \"schwthm:MainThm\": the target is done. The text stops before the id of the divergence target."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\"",
+   "new": "by = [\"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\"",
+   "why": "schwarzschild list of label = \"schwthm:Exterior\": the target is done. The text stops before the id of the divergence target."
+  }
+ ],
+ "lean_written_by_the_auditor": "None in this target. For the next two, the files under lean_for_the_plan: Theorem 4.10 and Proposition 6.5.",
+ "notes": "Apply edits, new_files, graduation in this order; each `old` occurs once at its turn (simulated), and the TOML files parse afterwards. No `old` contains the id of the divergence target; but if its graduation rewrites the same `by` lists of the binder (Theorem 4.10, MainThm and its twin) as whole lines, simulate again: only the id T-loc-schw-exterior-one-connected is to be replaced. The kb index is anchored on the row 0068; 0070 goes after 0069. Not run: make check, the binder, ledger, curation and restate tools, a build after the move."
+}

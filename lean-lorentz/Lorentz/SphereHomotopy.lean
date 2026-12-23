@@ -4,7 +4,7 @@ import Lorentz.SphereHomotopy.Examples
 # Timelike homotopies in `B × S^{d-1}`, `d ≥ 3`, with the metric `g_B + r² γ`
 
 Programme target T-lor-warped-sphere-homotopy (`programme/roadmap.toml`; layer 3, model `smooth-lorentz`). **No label is marked.** The common part of the proofs of Propositions 4.12 and 6.5 of
-Sbierski 1507.00601 (Steps 2.1–2.4, `InexSchwarzschild2.tex:892–970`, and `:1519–1537`); neither Proposition is proved here.
+Sbierski 1507.00601 (Steps 2.1–2.4, `InexSchwarzschild2.tex:892–970`, and `:1519–1537`); neither Proposition is proved here; the first is in `Lorentz.ExteriorOneConnected`.
 
 | file | what |
 |---|---|

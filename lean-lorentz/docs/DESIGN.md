@@ -243,6 +243,9 @@ A warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lor
 hyperbolicity. For two vector spaces the product charts are not those of `E × E'` by definition: use the projections there. A homotopy of timelike curves of `B × Sⁿ` keeps the curve of `B` and moves the other part under a clock
 (`Lorentz/SphereHomotopy/`, `IsClocked`, `exists_clock`): the bound is on differences, not on a derivative, so corners at moving times cost nothing.
 
+To compare two timelike curves up to homotopy, give them a common component by a change of time (`TimeOrientation.timelikeHomotopic_comp_time`, `exists_inverse_time`), then
+take convex combinations of the others in coordinates where the cone is convex (`Lorentz/ExteriorOneConnected/`). No geodesic, no curvature.
+
 For first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on
 `{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product
 and no basis is fixed. It serves the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like

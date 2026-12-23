@@ -1,0 +1,166 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-exterior-one-connected",
+ "files": [
+  "scaffold/LorentzScaffold/ExteriorOneConnected.lean",
+  "scaffold/LorentzScaffold/ExteriorOneConnected/Time.lean",
+  "scaffold/LorentzScaffold/ExteriorOneConnected/Radius.lean",
+  "scaffold/LorentzScaffold/ExteriorOneConnected/Theorem.lean",
+  "scaffold/LorentzScaffold/ExteriorOneConnected/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-exterior-one-connected/Probe.lean",
+  "campaign/T-loc-schw-exterior-one-connected/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on the 39 declarations (Probe.lean, probe.log): propext, Classical.choice, Quot.sound",
+ "labels": [
+  {
+   "label": "schwprop:ExtFutCon",
+   "tex_lines": [
+    830,
+    833
+   ],
+   "status": "closed",
+   "marked": false,
+   "mark_candidate": true,
+   "decls": [
+    "Lorentz.Schwarzschild.exterior_isFutureOneConnected"
+   ],
+   "hypotheses": [
+    {
+     "paper": "d >= 3, m > 0",
+     "here": "carried",
+     "note": "[Fact (3 <= d)], [Fact (0 < m)]"
+    },
+    {
+     "paper": "piecewise smooth curves",
+     "here": "weakened",
+     "note": "piecewise C^k, k : N-infinity, k != 0; k = infinity is the paper's"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "open_question": "none known. The definitions used are those of record: Def 2.13 is TimeOrientation.IsFutureOneConnected (certified), (M_ext, g_ext) with its orientation is Schwarzschild.Exterior, extMetric, extTime (4.1, no ledger row)."
+  }
+ ],
+ "statements": [
+  {
+   "what": "Proposition 4.12, every d >= 3 and m > 0",
+   "decls": [
+    "Lorentz.Schwarzschild.exterior_isFutureOneConnected"
+   ],
+   "hypotheses": "none beyond d >= 3, m > 0, k != 0"
+  },
+  {
+   "what": "the same for h_ext = D^{-1} g_ext, the form in which the paper proves it",
+   "decls": [
+    "Lorentz.Schwarzschild.optMetric_isFutureOneConnected"
+   ],
+   "hypotheses": "the same"
+  },
+  {
+   "what": "dimension 2+1 (Step 2.5): curves of (R x ]r+,oo[) x R with -D dt^2 + D^{-1} dr^2 + r^2 dphi^2, same ends, angle from 0 to phi >= 0 at a rate >= kappa phi",
+   "decls": [
+    "Lorentz.Schwarzschild.timelikeHomotopic_planeLine",
+    "Lorentz.Schwarzschild.timelikeHomotopic_of_snd_eq",
+    "Lorentz.Schwarzschild.exists_timelikeHomotopic_param",
+    "Lorentz.Schwarzschild.isTimelikeSegment_ofTort_iff"
+   ],
+   "hypotheses": "as said; full future one-connectedness of this spacetime is not stated"
+  },
+  {
+   "what": "In any time-oriented Lorentzian manifold with a continuous metric, c and c o h are timelike homotopic with fixed ends, h piecewise C^n, h(0)=0, h(1)=1, h(t)-h(s) >= kappa (t-s), kappa > 0",
+   "decls": [
+    "Lorentz.TimeOrientation.timelikeHomotopic_comp_time",
+    "Lorentz.TimeOrientation.IsPiecewiseTimelike.comp_time"
+   ],
+   "hypotheses": "n != 0, analytic included"
+  },
+  {
+   "what": "The inverse of such a change of time is one",
+   "decls": [
+    "Lorentz.exists_inverse_time"
+   ],
+   "hypotheses": "class C^k, k a natural number or infinity"
+  },
+  {
+   "what": "radius: inverse of the tortoise coordinate, smooth, r' = D; f = r D^{-1/2} is convex in it on all of R",
+   "decls": [
+    "Lorentz.Schwarzschild.hasDerivAt_radius",
+    "Lorentz.Schwarzschild.contDiff_radius",
+    "Lorentz.Schwarzschild.hasDerivAt_optRadius",
+    "Lorentz.Schwarzschild.convexOn_optRadius"
+   ],
+   "hypotheses": "d >= 3, m > 0"
+  },
+  {
+   "what": "the cone t > 0, v^2 + F^2 < t^2 under convex combinations",
+   "decls": [
+    "Lorentz.cone_convex"
+   ],
+   "hypotheses": "0 <= H <= aF + bG"
+  }
+ ],
+ "hand_check": "rD' = (d-2)(1-D). With s = sqrt D, df/drho = D df/dr = s - (d-2)(1-s^2)/(2s) = (d/2)s - (d/2-1)/s, which increases with s for d >= 2; s increases with r, r with rho. So f is convex on all of R, to the horizon (s -> 0, df/drho -> -infinity for d >= 3). -f''/f = -(D'/(4r))(dD + d-2) = DD''/2 - D'^2/4, the K_F of :979; D', D'' of :981 are right.",
+ "printed_steps": [
+  {
+   "step": "conformal reduction (:845-850)",
+   "here": "not used; optMetric_isFutureOneConnected follows from the result"
+  },
+  {
+   "step": "parametrisation by t (:853-864)",
+   "here": "not used; the parameter is the angle"
+  },
+  {
+   "step": "Steps 2.1-2.4",
+   "here": "Lorentz.SphereHomotopy (timelikeHomotopic_of_line)"
+  },
+  {
+   "step": "Step 2.5: completeness, universal cover, Cartan-Hadamard, contraction to the unique shortest curve",
+   "here": "replaced. In (t, rho, phi) both curves get the same phi(s) = phi_1 s (phi_1 > 0: by a change of time; phi_1 = 0: phi = 0 already), then convex combinations of t and rho. Convexity of f is the printed sign of the curvature. No geodesic, no completeness, no shortest curve; so the sentence of Step 2, that a curve is homotopic to THE shortest one, is not proved here (it is not in the Proposition)"
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.Schwarzschild.exterior_turn_homotopic_rest",
+   "what": "at any radius r > r+: a full turn along a great circle, in a time T > 2 pi r D^{-1/2}, and the observer at rest are different curves with the same ends, and timelike homotopic; every d >= 3, m > 0"
+  }
+ ],
+ "not_proved": [
+  "ETT's future one-connectedness, for chronal curves (T-lor-chronal-polygons)",
+  "that a curve is homotopic to the shortest one (Step 2)",
+  "future one-connectedness of the 2+1 spacetime for arbitrary end angles",
+  "the class k = omega"
+ ],
+ "interior_needs": {
+  "ready": [
+   "isFutureOneConnected_of_line / timelikeHomotopic_of_line over intPlaneTime (no (Asump))",
+   "timelikeHomotopic_comp_time, exists_inverse_time",
+   "cone_convex (with F = r|phi'| at fixed r)",
+   "the scheme of timelikeHomotopic_of_snd_eq"
+  ],
+  "to_write": [
+   "a rate for r: along a future timelike curve over [0,1], r(s) - r(t) >= kappa (t-s) with kappa > 0 (r' < 0 on closed pieces, compactness; interval_induction)",
+   "so both curves can be given r(s) = (1-s) r_0 + s r_1 by a change of time",
+   "the segment criterion in (t, r, phi): r' < 0 and |D| t'^2 + r^2 phi'^2 < r'^2/|D|, from extPlane's analogue for intPlane",
+   "convex combinations of (t, phi) at the same r: only convexity of the square, no tortoise coordinate"
+  ],
+  "size": "smaller than the exterior; the same argument gives {r < r~}, since r is not changed"
+ },
+ "extra_decls": [
+  "Lorentz.le_deriv_of_rate",
+  "Lorentz.contDiffOn_inverse_time",
+  "Lorentz.IsPiecewiseContMDiff.exists_rate_le",
+  "Lorentz.Schwarzschild.tort",
+  "Lorentz.Schwarzschild.contDiffOn_tort"
+ ],
+ "kb_proposals": [
+  "Change the parameter of a timelike curve: TimeOrientation.timelikeHomotopic_comp_time, with a lower bound on the rate of h, not on its derivative; exists_inverse_time to take a component as parameter.",
+  "Schwarzschild exterior in (t, rho, phi): radius (inverse of r^*), ofTort, isTimelikeSegment_ofTort_iff: rho'^2 + (f phi')^2 < t'^2, f = optRadius convex (convexOn_optRadius). Two curves with the same phi(s) are joined by convex combinations.",
+  "In statements with [Fact (0 < m)] give (d := d) (m := m) to the lemmas on rPlus: the instance is stuck on a metavariable otherwise."
+ ],
+ "notes": "The three lemmas of the plan (AUDIT-1 of T-lor-warped-sphere-homotopy) were redone: cone_convex has no square root, convexOn_optRadius is for the actual inverse of rStar. The normalisation of r^* (zero at r+ + 1) is a choice and does not appear in the theorem."
+}
