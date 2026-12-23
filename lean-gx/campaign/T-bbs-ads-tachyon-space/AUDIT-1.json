@@ -1,0 +1,200 @@
+{
+ "target": "T-bbs-ads-tachyon-space",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited_file": {
+  "path": "lean-gx/scaffold/GXScaffold/BBS/AdSTachyonSpace.lean",
+  "sha256": "d311500f9ee646cc62e088c04831a450be00e6689cbc7480765d2d43d62b27a2"
+ },
+ "labels": [],
+ "clauses": [
+  {
+   "clause": "closure of D",
+   "ok": true,
+   "notes": "closure_adsBTZOther_eq, closure in ũAdS₃, set equality, every φ₁, ζ > 0."
+  },
+  {
+   "clause": "the space is the quotient of l.1220–1223",
+   "ok": true,
+   "notes": "AdSTachyonSpace is Quot, with the quotient topology, of the subtype closure (adsBTZOther φ₁ ζ) by x ∈ P₁ ∧ y = adsBTZMap ζ x: DEC-320 (a) word for word. On P₁ the map is the lift adsBoost ζ of γ_ζ, which fixes c̃ and c̃₊ pointwise and maps P₁ onto P₂ (clause 2 of adsTachyonSpace_printed)."
+  },
+  {
+   "clause": "classes",
+   "ok": true,
+   "notes": "mk_eq_mk_iff and its three corollaries; no identification on the lines (mk_eq_mk_iff_of_mem_line). The refutations named in the evidence do not occur."
+  },
+  {
+   "clause": "Hausdorff, locally compact",
+   "ok": true,
+   "notes": "t2Space, locallyCompactSpace; the only hypothesis is ζ > 0."
+  },
+  {
+   "clause": "lines embedded, closed, disjoint",
+   "ok": true,
+   "notes": "isClosedEmbedding_pastPt, isClosedEmbedding_futurePt, range_pastPt, range_futurePt, disjoint_lines."
+  },
+  {
+   "clause": "regular homeomorphism",
+   "ok": true,
+   "notes": "adsTachyonSpaceRegularHomeo, from the complement of the lines onto the whole of (adsTachyonD φ₁ hζ hδ).Space, [p] ↦ picture p for every p in the domain of the picture, for every δ > 0. It is what DEC-320 (a) names, the analogue of adsBTZSpaceRegularHomeo."
+  },
+  {
+   "clause": "independence of δ, up to isomorphism",
+   "ok": true,
+   "notes": "Proved as stated: IsIso of the two glued structures, on a homeomorphism (source univ), both singular sets empty; at φ₁′ = φ₁ the map is picture p ↦ picture′ p."
+  },
+  {
+   "clause": "independence of φ₁",
+   "ok": true,
+   "notes": "adsTachyonSpace_independence: at one ζ, a homeomorphism 𝒯(φ₁) ≃ₜ 𝒯(φ₁′), [p] ↦ [σ p], and an isomorphism of the glued structures from (φ₁, δ) to (φ₁′, δ′), with one σ, the lift of γ_{φ₁′ − φ₁} fixing both lines. It says nothing of ζ varying (SCOPE (c)). The compatibility off the lines is a separate theorem, adsTachyonSpaceRegularHomeo_change."
+  },
+  {
+   "clause": "adsBoost",
+   "ok": true,
+   "notes": "No duplicate. The strict library has the existence of lifts (exists_isAdsLift) and the lemmas IsAdsLift.fix_adsInstLift, IsAdsLift.eq_adsBTZMap, all used here, but no named homeomorphism; adsBTZMap is a map of record on E ∪ c̃ ∪ c̃₊ only. The relation (adsBoost_eq) is right."
+  },
+  {
+   "clause": "instance",
+   "ok": true,
+   "notes": "φ₁ = 0, ζ = 1, δ = 1, δ′ = 1/2 instantiate every hypothesis at once. Explicit points on c̃, c̃₊, P₁, P₂ and in D ∖ E. In scratch: for every φ₁ and ζ > 0 the gluing identifies two distinct points, and adsTachyonSpaceChange φ₁ φ₁ is the identity."
+  },
+  {
+   "clause": "SCOPE and signs",
+   "ok": true,
+   "notes": "Nothing is asserted of the type or the sign of the lines, in the file or in REPORT.json; OQ-179, l.1233 and l.1235 are untouched. That 𝒯 is not shown to be a manifold at the lines is disclosed. Two wordings to repair: see findings."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0, no message. #print axioms on the 67 declarations of REPORT.json (names GXScaffold → GX): propext, Classical.choice, Quot.sound only. The copy with GXScaffold → GX and `open GX` dropped compiles with the file's own import, and with `import GX` added: no clash with the strict library. No clash of full names by grep with the other scaffold files. Every GX. name cited in a docstring exists. No lake build was run. Scratch files were outside the repository."
+ },
+ "scope": {
+  "ok": true,
+  "notes": "Only the dispatched Lean file and the campaign directory belong to this target. HSRegionAnnulus.lean, HSLeafExtended.lean and the lean-causal, lean-egf and lean-lorentz paths are other targets' or other loops' work."
+ },
+ "finding_check": "REPORT.json reports no error in the paper; that is right for what is stated here. A disagreement on signs (N63 § 3) is not claimed, as it should not be.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSTachyonSpace.lean:74",
+   "what": "SCOPE (a) cites l.1229–1237 for the type and sign of the lines. The type is stated from l.1228 (« Clearly, these singular lines are space-like singularities »).",
+   "fix": "master_text.lean_file[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSTachyonSpace.lean:80",
+   "what": "SCOPE (d): the relative clause « which « the resulting spacetime » (l.1223) contains » attaches to the two lines, so the disclosure does not say that the paper's sentence includes the manifold claim.",
+   "fix": "master_text.lean_file[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ads-tachyon-space/REPORT.json: strict_docstrings_out_of_date[2]",
+   "what": "The replacement says the complement of the lines « is » d.Space; the declaration gives a homeomorphism.",
+   "fix": "master_text.4_strict_docstrings[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ads-tachyon-space/REPORT.json: kb_proposals[2]",
+   "what": "« So a structure on 𝒯 defined with one δ is the one defined with any other » is stated by no declaration, and at most holds up to isomorphism.",
+   "fix": "master_text.3_kb[2]"
+  }
+ ],
+ "master_text": {
+  "1_note": {
+   "answer": "No row of curation.toml names T-bbs-ads-tachyon-regular, adsTachyonD or the space. GX/BBS/AdSTachyonGlue.lean is named once, in the blocked_on of bbsrem:kind_singularity_appears_several; the component D is in the notes of bbsrem:open_domain_intersection_future, which is about W and ℬ. The note goes to bbsrem:positive_negative (l.1240), the remark about « the singular spacetime defined by our cut-and-paste surgery », whose triage note reads « tachyons: AdS construction ». Two corrections to the text proposed: δ is the half-width of the strip, not its width; the isomorphism also covers φ₁.",
+   "pairs": [
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "line": 139,
+     "old": "positive and negative tachyon instances at every point of dS²; marked.\"",
+     "new": "positive and negative tachyon instances at every point of dS²; marked. T-bbs-ads-tachyon-space (2026-12-23), beyond the remark's certificate, which is on the link: the space of the tachyon spacetime of l.1220–1226, at the geodesic of record and for every φ₁ and ζ > 0. The quotient of the closure of D in ũAdS₃ by p ∼ γ₀ p on P₁ is Hausdorff and locally compact; the two lines c and c₊ are closed, disjoint and embedded in it; their complement is homeomorphic to the glued D by the map of its picture, for every half-width δ > 0 of the strip, and the glued structures for two choices of (φ₁, δ) at one ζ are isomorphic (adsTachyonSpace_printed, adsTachyonSpace_independence; GX/BBS/AdSTachyonSpace.lean). A singular structure on this space, the type of the lines and their sign are not stated (DEC-320 (a); T-bbs-ads-tachyon-line, T-bbs-ads-tachyon-singular).\"",
+     "row": "bbsrem:positive_negative",
+     "field": "notes"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "line": 179,
+     "old": "D and W glued along γ₀ off the lines (GX/BBS/AdSTachyonGlue.lean), and ℬ with its two BTZ-like lines",
+     "new": "D and W glued along γ₀ off the lines (GX/BBS/AdSTachyonGlue.lean), the space of the tachyon spacetime with its two lines, as a topological space (GX/BBS/AdSTachyonSpace.lean), and ℬ with its two BTZ-like lines",
+     "row": "bbsrem:kind_singularity_appears_several",
+     "field": "blocked_on"
+    }
+   ]
+  },
+  "2_fields": "decls: none added to any row. extra_lean_files: none changed; no label is certified, wholly or in part, by this file. blocked_on: only the list of what the library has, in bbsrem:kind_singularity_appears_several (second pair above); what blocks the row is unchanged. No status, mark or paper_findings changes.",
+  "3_kb": [
+   {
+    "title": "Outside E ∪ c̃ ∪ c̃₊ use GX.adsBoost ζ, not adsBTZMap ζ, for the gluing isometry of ũAdS₃",
+    "kind": "pattern",
+    "body": "Found by T-bbs-ads-tachyon-space. adsBTZMap c is defined through adsLiftE and is a map of record on E ∪ c̃ ∪ c̃₊ only. D is not contained in E, so the transport of D or of its closure needs GX.adsBoost c: a homeomorphism of ũAdS₃, the lift of adsBTZGamma c fixing c̃ pointwise (isAdsLift_adsBoost), equal to adsBTZMap c on E ∪ c̃ ∪ c̃₊ (adsBoost_eq) and the identity on both lines (adsBoost_line). It maps P(φ) onto P(φ + c), W(φ₁) onto W(φ₁ + c), and D(φ₁) onto D(φ₁ + c) for ζ > 0 (adsBoost_image_halfPlane, adsBoost_image_W, adsBoost_image_other)."
+   },
+   {
+    "title": "Hausdorff and locally compact quotients: prove the class map proper",
+    "kind": "pattern",
+    "body": "Found by T-bbs-ads-tachyon-space. If the class map of a quotient of a locally compact Hausdorff space is closed with finite classes, isProperMap_iff_isClosedMap_and_compact_fibers makes it proper; GX.t2Space_of_isProperMap_surjective and GX.weaklyLocallyCompactSpace_of_isProperMap_surjective conclude, and LocallyCompactSpace follows by infer_instance once T2Space is in scope. For a gluing of two closed faces by a global homeomorphism σ with σ(face₁) = face₂, the faces meeting only in fixed points of σ, the saturation of a closed F is F ∪ σ(F ∩ face₁) ∪ σ⁻¹(F ∩ face₂), which is closed (AdSTachyonSpace.isClosedMap_mk)."
+   },
+   {
+    "title": "Change of (φ₁, δ) in the glued D, at one ζ: GX.isIso_adsTachyonRegularChange",
+    "kind": "pattern",
+    "body": "Found by T-bbs-ads-tachyon-space. adsTachyonRegularChange φ₁ φ₁′ hζ hδ hδ′ takes picture p to picture′ (σ p), σ = adsBoost (φ₁′ − φ₁), and is an isomorphism of the glued structures of adsTachyonD (isIso_adsTachyonRegularChange); at φ₁′ = φ₁ it takes picture p to picture′ p (adsTachyonRegularChange_picture_self). It corresponds to adsTachyonSpaceChange on 𝒯 under the homeomorphisms off the lines (adsTachyonSpaceRegularHomeo_change). The proof is local: ι₁ on D, ι₂ on the common part |φ − φ₁| < min δ δ′ of the strips, then SingularChartStructure.isIso_of_eventually_eq."
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/AdSBTZOtherComponent.lean",
+    "line": 62,
+    "old": "* **(a) Not here**: the gluing of `D̄` along `P₁ ~ P₂` into the tachyon spacetime (l.1222–1227),\n  not asked; the homeomorphism type of `ℬ`.",
+    "new": "* **(a) Not here**: the gluing of `D̄` along `P₁ ~ P₂` into the tachyon spacetime (l.1220–1226;\n  `GX.BBS.AdSTachyonGlue`, `GX.BBS.AdSTachyonSpace`); the homeomorphism type of `ℬ` (`GX.BBS.AdSBTZSpace`).",
+    "verdict": "the REPORT's text, unchanged"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSTachyonGlue.lean",
+    "line": 12,
+    "old": "part of the construction of the tachyon of § 3.7; the singular lines `c`, `c₊` are not built).",
+    "new": "part of the construction of the tachyon of § 3.7; the lines `c`, `c₊` are not built here: the space that\ncontains them is `GX.AdSTachyonSpace`, `GX.BBS.AdSTachyonSpace`).",
+    "verdict": "the REPORT's text, unchanged"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSTachyonGlue.lean",
+    "line": 64,
+    "old": "* **(a) Not here**: the singular lines `c`, `c₊` and a chart of the tachyon spacetime at a point of\n  them (roadmap: not asked); a `Causality` on the glued space.",
+    "new": "* **(a) Not here**: the lines `c`, `c₊` (the space `GX.AdSTachyonSpace` of `GX.BBS.AdSTachyonSpace` contains them,\n  and the complement of the lines in it is homeomorphic to `(GX.adsTachyonD φ₁ hζ hδ).Space`,\n  `GX.adsTachyonSpaceRegularHomeo`); a chart of the tachyon spacetime at a point of them; a `Causality` on the\n  glued space.",
+    "verdict": "corrected: the REPORT's text says the complement « is » d.Space; it is homeomorphic to it"
+   }
+  ],
+  "5_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "line": 9411,
+    "old": "After it, ask the author which of l.1232–1233 and l.1235 is to be corrected.\"",
+    "new": "After it, ask the author which of l.1232–1233 and l.1235 is to be corrected. Refined 2026-12-23 (T-bbs-ads-tachyon-space done) [l]: GX/BBS/AdSTachyonSpace.lean gives the space 𝒯 = GX.AdSTachyonSpace φ₁ ζ, Hausdorff and locally compact, its class map proper (AdSTachyonSpace.isProperMap_mk) with the classes known (mk_eq_mk_iff); D̄ = D ∪ P₁ ∪ P₂ ∪ c̃ ∪ c̃₊ (closure_adsBTZOther_eq); the lines as closed embeddings b ↦ [(0, b e₁)] and b ↦ [(π, b e₁)] (isClosedEmbedding_pastPt, isClosedEmbedding_futurePt); and γ₀ as a homeomorphism of ũAdS₃ fixing both lines pointwise (adsBoost ζ, adsBoost_line), to be used in place of adsBTZMap ζ outside E ∪ c̃ ∪ c̃₊. What is left is the chart along each line, the link and its two signs.\"",
+    "target": "T-bbs-ads-tachyon-line",
+    "field": "evidence"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "line": 9426,
+    "old": "Until a DEC row is written the target does not move.\"",
+    "new": "That row is DEC-320 (a) (2026-12-23), so the target now waits only for T-bbs-ads-tachyon-line. Refined 2026-12-23 (T-bbs-ads-tachyon-space done) [l]: the homeomorphism of the regular parts that DEC-320 (a) names is GX.adsTachyonSpaceRegularHomeo (GX/BBS/AdSTachyonSpace.lean), [p] ↦ picture p, for every δ > 0; the charts are to be carried by it with SingularChartStructure.carry. For two choices of (φ₁, δ) at one ζ the glued structures are isomorphic (isIso_adsTachyonRegularChange), compatibly with these homeomorphisms (adsTachyonSpaceRegularHomeo_change); that the carried structure on 𝒯 does not depend on δ, up to the identity of 𝒯 being an isomorphism, follows from the two at φ₁′ = φ₁ and is to be stated there.\"",
+    "target": "T-bbs-ads-tachyon-singular",
+    "field": "evidence"
+   }
+  ],
+  "lean_file": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSTachyonSpace.lean",
+    "line": 74,
+    "old": "sign of the two lines (l.1229–1237), a causality on `𝒯`.",
+    "new": "sign of the two lines (l.1228–1237), a causality on `𝒯`."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSTachyonSpace.lean",
+    "line": 80,
+    "old": "* **(d)** `𝒯` is not proved to be a manifold at the points of the two lines, which « the resulting spacetime »\n  (l.1223) contains (a singular AdS spacetime is a 3-manifold, l.958). Its homeomorphism type is not determined; l.1216–1227 does not state one.",
+    "new": "* **(d)** That `𝒯` is a manifold near the points of the two lines is not proved. The paper's « resulting spacetime »\n  (l.1223) includes it, a singular AdS spacetime being a 3-manifold (l.958). The homeomorphism type of `𝒯` is not\n  determined; l.1216–1227 does not state one."
+   }
+  ]
+ }
+}

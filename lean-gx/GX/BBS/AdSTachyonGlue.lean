@@ -9,7 +9,8 @@ import GX.BBS.AdSBTZQuotient
 Target `T-bbs-ads-tachyon-regular` (`roadmap/roadmap.toml`, kind `research`, no ledger label of
 its own; route `papers/bbs/NOTES-3+1.md` N29 § 2; DEC-213, DEC-214, DEC-275 (b), DEC-280 (a)).
 Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1218–1227. No label is marked (the sentence is
-part of the construction of the tachyon of § 3.7; the singular lines `c`, `c₊` are not built).
+part of the construction of the tachyon of § 3.7; the lines `c`, `c₊` are not built here: the space that
+contains them is `GX.AdSTachyonSpace`, `GX.BBS.AdSTachyonSpace`).
 
 > Let $D$ be the other component, containing the future of $c_+$ and the past of $c$. Consider
 > the closure of $D$, and glue $P_1$ to $P_2$ by a hyperbolic isometry of $\uAdS_3$ fixing every
@@ -61,8 +62,10 @@ part of the construction of the tachyon of § 3.7; the singular lines `c`, `c₊
 
 ## SCOPE (disclosed)
 
-* **(a) Not here**: the singular lines `c`, `c₊` and a chart of the tachyon spacetime at a point of
-  them (roadmap: not asked); a `Causality` on the glued space.
+* **(a) Not here**: the lines `c`, `c₊` (the space `GX.AdSTachyonSpace` of `GX.BBS.AdSTachyonSpace` contains them,
+  and the complement of the lines in it is homeomorphic to `(GX.adsTachyonD φ₁ hζ hδ).Space`,
+  `GX.adsTachyonSpaceRegularHomeo`); a chart of the tachyon spacetime at a point of them; a `Causality` on the
+  glued space.
 * **(b)** The faces of the picture are `P(φ₁ + a)`, `P(φ₁ + b)`; for `D` they are `P₁`, `P₂`
   (`adsTachyonD_closed`); the lines `c̃`, `c̃₊ ⊆ D̄` are not in the domain of the picture.
 * **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`,

@@ -1082,3 +1082,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1077](entries/1077-an-oriented-foliation-by-lines-over-a-me.md) | pattern | An oriented foliation by lines over a metrizable leaf space is a product: GX.LineFoliation.exists_homeomorph, connected fibres required |
 | [1078](entries/1078-the-order-of-the-leaves-is-open-in-the-f.md) | pattern | The order of the leaves is open in the fibre product when the fibres are connected and Hausdorff: GX.LineFoliation.isOpenOrder_of_t2 |
 | [1079](entries/1079-ds-in-the-coordinates-end-of-the-future.md) | pattern | dS² in the coordinates (end of the future ε-leaf, time): GX.LineFoliation.DS.chart |
+| [1080](entries/1080-outside-e-c-c-use-gx-adsboost-not-adsbtz.md) | pattern | Outside E ∪ c̃ ∪ c̃₊ use GX.adsBoost ζ, not adsBTZMap ζ, for the gluing isometry of ũAdS₃ |
+| [1081](entries/1081-hausdorff-and-locally-compact-quotients.md) | pattern | Hausdorff and locally compact quotients: prove the class map proper |
+| [1082](entries/1082-change-of-in-the-glued-d-at-one-gx-isiso.md) | pattern | Change of (φ₁, δ) in the glued D, at one ζ: GX.isIso_adsTachyonRegularChange |
