@@ -15,3 +15,6 @@ import Lorentz.ConvexNbhd
 import Lorentz.GaussLemma
 import Lorentz.ConvexCausality
 import Lorentz.IsometryRigid
+import Lorentz.TimeSeparation
+import Lorentz.ExtendIsometry
+import Lorentz.Hypersurface

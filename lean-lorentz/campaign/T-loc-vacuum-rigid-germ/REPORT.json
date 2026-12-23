@@ -1,0 +1,174 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-vacuum-rigid-germ",
+ "files": [
+  "Lorentz/ExtendIsometry.lean",
+  "Lorentz/ExtendIsometry/Geodesics.lean",
+  "Lorentz/ExtendIsometry/Local.lean",
+  "Lorentz/ExtendIsometry/Jets.lean",
+  "Lorentz/ExtendIsometry/Global.lean",
+  "Lorentz/ExtendIsometry/TimelikeCurves.lean",
+  "Lorentz/ExtendIsometry/MaximalGeodesic.lean",
+  "Lorentz/ExtendIsometry/TimelikeCauchy.lean",
+  "Lorentz/ExtendIsometry/Main.lean",
+  "Lorentz/ExtendIsometry/Examples.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (#print axioms on sbierski_lemma_3_8, exists_extension_of_class, exists_local_extension); lake build Lorentz.ExtendIsometry prints no warning",
+ "labels": [
+  {
+   "label": "mghdlem:ExtendIso",
+   "tex_lines": [
+    585,
+    611
+   ],
+   "status": "closed",
+   "marked": true,
+   "decls": [
+    "Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_lemma_3_8",
+    "Lorentz.TimeOrientation.IsCommonDevelopment.correspondingSet_eq",
+    "Lorentz.TimeOrientation.IsCommonDevelopment.exists_local_extension",
+    "Lorentz.TimeOrientation.IsCommonDevelopment.exists_extension_of_class"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M, M' globally hyperbolic (Def 2.1)",
+     "here": "carried",
+     "note": "Causal.Causality.GloballyHyperbolic; equal to O'Neill's by TimeOrientation.globallyHyperbolic_iff"
+    },
+    {
+     "paper": "iota(Mbar) a Cauchy surface of M and of U, iota'(Mbar) = psi(iota(Mbar)) one of M'",
+     "here": "carried",
+     "note": "every inextendible future-directed timelike curve, piecewise smooth, meets S in exactly one point (IsTimelikeCauchyOn infinity), the notion used at l.502 and l.767. It is implied by ETT's IsCauchySurface (isTimelikeCauchyOn_of_isCauchySurfaceOn), so the theorem does not wait on OQ-114 or OQ-184"
+    },
+    {
+     "paper": "U globally hyperbolic",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "vacuum equations, data (gbar, kbar), iota a smooth embedding",
+     "here": "weakened",
+     "note": "not used: S is any set"
+    },
+    {
+     "paper": "psi a time orientation preserving isometric embedding on U",
+     "here": "carried",
+     "note": "IsMorOn on U and injective on U"
+    },
+    {
+     "paper": "smooth (l.340)",
+     "here": "carried",
+     "note": "weakened in exists_extension_of_class: metrics C^n on C^(n+1) manifolds, m + 1 <= n, psi C^l with l >= 2 and l >= m; extension C^m, derivatives of the metric up to m - 1"
+    },
+    {
+     "paper": "both of dimension d+1 (l.343)",
+     "here": "carried",
+     "note": "finrank E = finrank E', finite"
+    },
+    {
+     "paper": "Hausdorff",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "connected, second countable, d >= 1",
+     "here": "weakened",
+     "note": "not used"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.595: W in I^+(gamma(-eps)) does not by itself make the geodesics of V from gamma(-eps) to W timelike; take W small enough, or W in I^+(gamma(-eps), V). A precision, not an error. The Lean takes the second.",
+    "l.606: psi_hat = psi on W cap U « since the exponential map commutes with isometries ». psi is defined on U only, so this needs the geodesic from gamma(-eps) to q in W cap U to stay in U. It does, since it is causal and U is causally convex, a consequence of the common Cauchy surface; the paper does not say it. The same fact is used at l.610 for q in the boundary.",
+    "l.587: the statement says « extends smoothly » only. l.637 cites the lemma for « psi extends to an isometric embedding on U cup C ». Injectivity on U cup C, and that the extension is isometric at the points of U cup C, are true and are in the Lean statement; the lemma could state them. That the inverse is continuous on the image is not in the Lean statement."
+   ],
+   "questions": [
+    "« Extends smoothly to U cup C »: U cup C is in general not a manifold with boundary, since dU need not be smooth. Reading taken, the strongest local one: near each point of U cup C the extension is the restriction of a smooth map of an open set, here a diffeomorphism onto an open set. The weaker mathlib form ContMDiffOn on U cup C is stated too."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "item": "C open in dU",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_lemma_3_8"
+   ]
+  },
+  {
+   "item": "local extension psi_hat = exp o dpsi o exp^-1, base point gamma(-eps) in U, both time directions",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_extension_of_lt",
+    "Lorentz.TimeOrientation.exists_extension",
+    "Lorentz.TimeOrientation.IsCommonDevelopment.exists_local_extension"
+   ]
+  },
+  {
+   "item": "extension to U cup C, injective, smooth",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_extension_correspondingSet",
+    "Lorentz.TimeOrientation.tendsto_of_corresponds"
+   ]
+  },
+  {
+   "item": "phi^* g' = g with derivatives on closure U",
+   "status": "closed, for every order up to m - 1",
+   "decls": [
+    "Lorentz.Metric.IsIsometricOn.iteratedFDeriv_pullCoordIn_eq",
+    "Lorentz.eq_and_fderiv_eq_of_iteratedFDeriv_eq",
+    "Lorentz.Metric.val_mfderiv_eq_of_pullCoordIn_eq"
+   ]
+  },
+  {
+   "item": "compactness of slabs",
+   "status": "not needed",
+   "decls": [],
+   "note": "Prop 3.7 (i) => (ii) is used in its form from ladder properties, Causal.CBG.IsCorrPair.tendsto_comp_of_chronalCurveOn_ladder, without KSide. No dependency on T-abs-compact-slabs."
+  },
+  {
+   "item": "instance: half-plane t < a of the Minkowski plane and a boost",
+   "status": "closed",
+   "decls": [
+    "Lorentz.boost_halfSpace_isCommonDevelopment",
+    "Lorentz.boost_halfSpace_correspondingSet",
+    "Lorentz.boost_halfSpace_extension",
+    "Lorentz.isTimelikeCauchyOn_halfSpace"
+   ]
+  }
+ ],
+ "extra_decls": [
+  "Lorentz.Metric.IsGeodesicOn.restrict",
+  "Lorentz.Metric.IsIsometricOn.isGeodesicOn_comp",
+  "Lorentz.Metric.IsIsometricOn.exp_mfderiv",
+  "Lorentz.Metric.IsConvexNormal.eq_of_exp_mem",
+  "Lorentz.Metric.isGeodesicOn_geodesicTimes",
+  "Lorentz.Metric.not_isFutureEnd_geodesicTimes",
+  "Lorentz.Metric.not_isPastEnd_geodesicTimes",
+  "Lorentz.TimeOrientation.isTimelikeSegment_of_isGeodesicOn",
+  "Lorentz.TimeOrientation.exists_isPiecewiseTimelike_of_lt",
+  "Lorentz.TimeOrientation.exists_isInextendibleTimelike_through",
+  "Lorentz.TimeOrientation.exists_isInextendibleTimelike_of_lt_of_lt",
+  "Lorentz.TimeOrientation.IsInextendibleTimelike.inextensible",
+  "Lorentz.TimeOrientation.isTimelikeCauchyOn_of_isCauchySurfaceOn",
+  "Lorentz.TimeOrientation.IsInextendibleTimelike.component",
+  "Lorentz.TimeOrientation.IsTimelikeCauchyOn.causallyConvexIn",
+  "Lorentz.TimeOrientation.IsTimelikeCauchyOn.exists_lt_or_lt",
+  "Lorentz.TimeOrientation.IsTimelikeCauchyOn.image",
+  "Lorentz.TimeOrientation.IsMorOn.isCorrPair",
+  "Lorentz.TimeOrientation.IsMorOn.reverse",
+  "Lorentz.Metric.pullCoordIn",
+  "Lorentz.Metric.contDiffAt_pullCoordIn",
+  "Causal.CBG.Corresponds.eq_of_tendsto"
+ ],
+ "kb_proposals": [
+  "Cauchy surfaces as the papers use them: TimeOrientation.IsTimelikeCauchyOn n W S, for inextendible timelike curves piecewise C^n. ETT's imply it; causal convexity of a common development follows from it (IsTimelikeCauchyOn.causallyConvexIn), without curves_extend or second countability.",
+  "The maximal geodesic: Metric.geodesicTimes g x v and t -> exp (t v) on it; no end point in finite dimension. A piecewise geodesic inextendible timelike curve through x << y << z: exists_isInextendibleTimelike_of_lt_of_lt.",
+  "A map isometric on an open set only: IsIsometricOn.isGeodesicOn_comp, exp_mfderiv; a geodesic of N in W is one of the manifold W: IsGeodesicOn.restrict.",
+  "The pull-back of a metric by a map in a chart: Metric.pullCoordIn; equality of all derivatives on the closure of an open set: iteratedFDeriv_eq_of_mem_closure."
+ ],
+ "notes": "For T-loc-vacuum-restart: psi_hat is the phi of sbierski_lemma_3_8, and eq_and_fderiv_eq_of_iteratedFDeriv_eq gives value and first derivative of the coefficients on closure U. The hypothesis structure IsCommonDevelopment is new; it is not an instance of Causal.CBG.CGHDData, which needs a Geometry. No Causal module was built: Causal.CBG.Corresponding, imported by Global.lean, was already built in the pin. Not shown: that phi may fail to be isometric beyond closure U (the example in the evidence of T-abs-cbg-restart-field). The hub has no copy of O'Neill: his numbers (Ch. 14 Def. 28, Ch. 5 Lemma 8) are from memory, as the docstrings say. At graduation Lorentz.ExtendIsometry.* imports become Lorentz.ExtendIsometry.*."
+}

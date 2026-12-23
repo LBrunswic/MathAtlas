@@ -1,0 +1,51 @@
+{
+ "target": "T-lor-hypersurfaces",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "mghdcor:welldefined",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "KEEP THE MARK, at eq_of_eqOn_isTimelikeCauchyOn_opens (maps U_i -> M', as printed) and eqOn_inf_of_eqOn_isTimelikeCauchyOn. Sigma is Cauchy in M, U_1, U_2 for the inextendible piecewise C^infinity timelike curves, the reading that asks least: O'Neill's, the causal one and ETT's all imply it, so OQ-184 and OQ-114 do not matter. Tested curves: no end point in W on either side, one-sided nonzero timelike velocities at breaks, one point of the image rather than one time: no curve beyond the paper's. psi_i: 'time orientation preserving isometric immersions' is printed in the statement (l.454); IsMorOn is that, C^2, immersion derived. Agreement on Sigma only. Same dimension: convention of l.343, disclosed. M causal: weaker than globally hyperbolic. U_i globally hyperbolic, connectedness, second countability, Sigma spacelike: not used, and said so. Conclusion: equality at every point of U_1 cap U_2, as printed. The other direction, m > infinity (analytic curves), is excluded by the type of m."
+  },
+  {
+   "label": "mghddef:globally_hyperbolic_development_ghd",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Vocabulary only; unmarked, partial."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean with warningAsError on LevelSet, Rigid, LocallyAcausal, Cauchy, TimelikeCauchy, TimeLevel, Examples and Probe.lean: exit 0. Linear and Basic are unchanged since round 1. Axioms collected on all 444 constants of the LorentzScaffold modules imported."
+ },
+ "checks": {
+  "proof": "HasNoTimelikeTangent is the right property and is not vacuous (a timelike line fails it). exists_isArc_notMem gives an arc of class C^m, as the prolongation needs. IsTimelikeCauchyOn.hasNoTimelikeTangent: the three positions of the meeting point are treated. Different times s_1, s_2: same side of 0, the shorter piece lies in both U_i; opposite sides, x is on S by causality; both correct.",
+  "acausality_warning": "Respected. isAcausal_of_isCauchySurface appears only in Cauchy.lean for ETT's notion. The timelike proof uses eq_of_lt_of_lt, two chronal steps through a third point, which null pieces do not contradict.",
+  "round_1_findings": "All seven applied: LevelSet sign, no definition attributed to the paper, checklist row, REPORT findings reworded, exists_isAcausalOn_range, kink_cauchy with minkowski_eq_of_eqOn_kink (for the m = infinity timelike notion), TimeLevel.lean.",
+  "probe": "Valid: SurfaceRigid of the pin, and the smooth case m = n = k = infinity from GloballyHyperbolic."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/Hypersurface/TimelikeCauchy.lean, checklist row '`M` globally hyperbolic', and SCOPE",
+   "what": "IsCausal is about the relation <= of piecewise C^1 curves; the paper's global hyperbolicity gives it for piecewise smooth ones. That the two agree for a smooth metric is cited in GloballyHyperbolic.lean and docs/DESIGN.md section 4, not proved, and this marked file does not say so. It does not affect the mark: only the absence of closed timelike curves is used, and << is realised by piecewise C^m timelike curves (exists_isPiecewiseTimelike_of_lt).",
+   "fix": "Either add the SCOPE line, or remove the point: replace hcaus by '∀ x, ¬ τN.causality.lt ⊤ x x' (no closed timelike curve) in the Timelike section. The patch (lean_patch) typechecks; the ETT corollaries then use not_lt_self_of_isCausal (lean_lemma, typechecked)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/Hypersurface.lean, line on Hypersurface.Examples",
+   "what": "The kinked Cauchy surface is not listed.",
+   "fix": "Add 'and a Cauchy surface that is not smooth'."
+  }
+ ],
+ "graduation": [
+  "TimelikeCauchy.lean imports ExtendIsometry.MaximalGeodesic and TimeLevel.lean imports TimeSeparation: the three targets graduate together, or those two first.",
+  "Curation row mghdcor:welldefined: from partial to certified, anchor eq_of_eqOn_isTimelikeCauchyOn_opens."
+ ],
+ "lean_patch": "--- scaffold/LorentzScaffold/Hypersurface/TimelikeCauchy.lean\t2026-12-23 08:00:28.747712774 +0000\n+++ /tmp/aud2/X.lean\t2026-12-23 08:03:35.339166678 +0000\n@@ -170,21 +170,18 @@\n \n /-- Two points of a Cauchy surface are not in the relation `≪ ≪` through a third one, unless all are equal. -/\n theorem IsTimelikeCauchyOn.eq_of_lt_of_lt (hS : τN.IsTimelikeCauchyOn m ⊤ S)\n-    (hcaus : τN.causality.IsCausal) {x y z : N} (hx : x ∈ S) (hz : z ∈ S)\n+    (hcaus : ∀ x, ¬ τN.causality.lt ⊤ x x) {x y z : N} (hx : x ∈ S) (hz : z ∈ S)\n     (hxy : τN.causality.lt ⊤ x y) (hyz : τN.causality.lt ⊤ y z) : x = y ∧ y = z := by\n   obtain ⟨I, c, hc, t₁, ht₁, t₂, -, t₃, ht₃, -, -, rfl, -, rfl⟩ :=\n     exists_isInextendibleTimelike_of_lt_of_lt hm hmn hk hg hxy hyz\n   obtain ⟨w, -, hw⟩ := hS I c hc\n   have h1 : c t₁ = c t₃ := (hw _ ⟨mem_image_of_mem c ht₁, hx⟩).trans\n     (hw _ ⟨mem_image_of_mem c ht₃, hz⟩).symm\n-  have h2 := τN.causality.le_of_lt hxy\n-  have h3 := τN.causality.le_of_lt hyz\n-  have h4 : c t₁ = y := hcaus h2 (by rw [h1]; exact h3)\n-  exact ⟨h4, h4.symm.trans h1⟩\n+  exact (hcaus (c t₁) (hxy.trans (h1 ▸ hyz))).elim\n \n /-- **A Cauchy surface, in the sense of the timelike curves, has no timelike tangent.** -/\n theorem IsTimelikeCauchyOn.hasNoTimelikeTangent (hS : τN.IsTimelikeCauchyOn m ⊤ S)\n-    (hcaus : τN.causality.IsCausal) {p : N} (hp : p ∈ S) : gN.HasNoTimelikeTangent S p := by\n+    (hcaus : ∀ x, ¬ τN.causality.lt ⊤ x x) {p : N} (hp : p ∈ S) : gN.HasNoTimelikeTangent S p := by\n   have hm0 : (m : ℕ∞ω) ≠ 0 := by exact_mod_cast hm\n   haveI : IsManifold 𝓘(ℝ, E) (m : ℕ∞ω) N := .of_le (le_self_add.trans (hmn.trans (le_self_add.trans hk)))\n   refine hasNoTimelikeTangent_of_forall_arc (τN := τN) m hp fun a b γ hap hpb hγ hγm ↦ ?_\n@@ -207,7 +204,7 @@\n /-- **Every point of `U₁ ∩ U₂` is joined to `S` in `U₁ ∩ U₂`**, for `S` a Cauchy surface of `N`, `U₁`, `U₂`. -/\n theorem IsTimelikeCauchyOn.exists_mem_connectedComponentIn_inf {U₁ U₂ : Opens N}\n     (hS : τN.IsTimelikeCauchyOn m ⊤ S) (hS₁ : τN.IsTimelikeCauchyOn m U₁ S)\n-    (hS₂ : τN.IsTimelikeCauchyOn m U₂ S) (hcaus : τN.causality.IsCausal) {x : N}\n+    (hS₂ : τN.IsTimelikeCauchyOn m U₂ S) (hcaus : ∀ x, ¬ τN.causality.lt ⊤ x x) {x : N}\n     (hx : x ∈ U₁ ⊓ U₂) : ∃ z ∈ S, z ∈ connectedComponentIn ((U₁ ⊓ U₂ : Opens N) : Set N) x := by\n   have hm0 : (m : ℕ∞ω) ≠ 0 := by exact_mod_cast hm\n   obtain ⟨I, c, hc, h0, rfl⟩ := exists_isInextendibleTimelike_through hm hmn hk hg τN x\n@@ -231,11 +228,14 @@\n   -- if the two times are on the two sides of `0`, `x` is in `S`\n   have opp : ∀ s ∈ I, ∀ s' ∈ I, c s = c s' → c s ∈ S → s ≤ 0 → 0 ≤ s' → c 0 ∈ S := by\n     intro s hs s' hs' he hsS h3 h4\n-    have h5 := (hc.causalCurveIn hm0 hc.mapsTo hc.nonempty).le_of_le hs h0 h3\n-    have h6 := (hc.causalCurveIn hm0 hc.mapsTo hc.nonempty).le_of_le h0 hs' h4\n+    rcases h3.eq_or_lt with rfl | h3\n+    · exact hsS\n+    rcases h4.eq_or_lt with rfl | h4\n+    · rw [← he]; exact hsS\n+    have h5 := hc.lt_of_lt hm0 hc.mapsTo hs h0 h3\n+    have h6 := hc.lt_of_lt hm0 hc.mapsTo h0 hs' h4\n     rw [← he] at h6\n-    rw [← hcaus h5 h6]\n-    exact hsS\n+    exact (hcaus _ (h5.trans h6)).elim\n   have hself : c 0 ∈ S → ∃ z ∈ S, z ∈ connectedComponentIn ((U₁ ⊓ U₂ : Opens N) : Set N) (c 0) :=\n     fun h ↦ ⟨_, h, mem_connectedComponentIn hx⟩\n   rcases le_total s₁ 0 with h3 | h3 <;> rcases le_total s₂ 0 with h4 | h4\n@@ -265,7 +265,7 @@\n \n variable {m : ℕ∞} (hm : m ≠ 0) {n k : ℕ∞ω} (hmn : (m : ℕ∞ω) + 1 ≤ n) (hk : n + 1 ≤ k)\n   [IsManifold 𝓘(ℝ, E) k N] [IsManifold 𝓘(ℝ, E') 3 M] (hgN : gN.IsCkMetric n) (hgM : gM.IsCkMetric 2)\n-  (hl : 2 ≤ l) (hcaus : τN.causality.IsCausal) (hS : τN.IsTimelikeCauchyOn m ⊤ S)\n+  (hl : 2 ≤ l) (hcaus : ∀ x, ¬ τN.causality.lt ⊤ x x) (hS : τN.IsTimelikeCauchyOn m ⊤ S)\n include hdim hm hmn hk hgN hgM hl hcaus hS\n \n /-- Two C² morphisms that agree on a Cauchy surface `S` agree on every connected open set meeting `S`\n@@ -334,44 +334,7 @@\n \n end Timelike\n \n",
+ "lean_lemma": "import LorentzScaffold.Hypersurface\nopen Set Topology TopologicalSpace\nopen scoped Manifold ContDiff\nnamespace Lorentz\nuniverse u v\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  {N : Type v} [TopologicalSpace N] [T2Space N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) 1 N]\n  [IsManifold 𝓘(ℝ, E) 3 N] {g : Metric E N} {τ : TimeOrientation g}\n\ntheorem TimeOrientation.not_lt_self_of_isCausal (hg : g.IsCkMetric 2) (hc : τ.causality.IsCausal) (x : N) :\n    ¬ τ.causality.lt ⊤ x x := fun h ↦ by\n  obtain ⟨a, b, c, hab, h1, -, ha, hb⟩ :=\n    TimeOrientation.exists_isPiecewiseTimelike_of_lt (m := 1) one_ne_zero (n := 2) (by norm_num) (k := 3)\n      (by norm_num) hg h\n  have hcst : EqOn c (fun _ ↦ x) (Icc a b) := fun t ht ↦ by\n    have hc1 := h1.causalCurveIn one_ne_zero (W := ⊤) (fun _ _ ↦ trivial) ⟨a, left_mem_Icc.2 hab.le⟩\n    have h2 := hc1.le_of_le (left_mem_Icc.2 hab.le) ht ht.1\n    have h3 := hc1.le_of_le ht (right_mem_Icc.2 hab.le) ht.2\n    rw [ha] at h2; rw [hb] at h3\n    exact (hc h2 h3).symm\n  obtain ⟨b', hb', hs⟩ := h1.right a (left_mem_Icc.2 hab.le) b (right_mem_Icc.2 hab.le) hab\n  have h0 : a ∈ Icc a b' := left_mem_Icc.2 hb'.1.le\n  have h4 := hs.2 a h0\n  have h5 : mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c (Icc a b') a = 0 := by\n    have hE : EqOn c (fun _ ↦ x) (Icc a b') := hcst.mono (Icc_subset_Icc le_rfl hb'.2)\n    exact (mfderivWithin_congr hE (hE h0)).trans mfderivWithin_const\n  refine h4.1.isCausalVector.1 ?_\n  change mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c (Icc a b') a 1 = 0\n  exact (congrArg (fun L : ℝ →L[ℝ] E ↦ L 1) h5).trans rfl\nend Lorentz\n#print axioms Lorentz.TimeOrientation.not_lt_self_of_isCausal\n"
+}

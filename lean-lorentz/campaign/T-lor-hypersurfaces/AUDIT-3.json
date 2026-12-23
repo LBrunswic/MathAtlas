@@ -1,0 +1,103 @@
+{
+ "target": "T-lor-hypersurfaces",
+ "covers": [
+  "T-lor-hypersurfaces",
+  "T-loc-vacuum-rigid-germ",
+  "T-lor-time-separation"
+ ],
+ "auditor_round": 3,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "mghdcor:welldefined",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Keep the mark."
+  },
+  {
+   "label": "mghdlem:ExtendIso",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Keep the mark."
+  }
+ ],
+ "build": {
+  "ok": null,
+  "sorry": 0,
+  "axioms": "not rerun",
+  "notes": "Text audit: no build and no axiom check in this round; the coordinator reports the package gate green. No 'sorry' and no 'LorentzScaffold' in Lorentz/."
+ },
+ "checked_true": [
+  "Hypersurface/TimelikeCauchy.lean SCOPE, the IsCausal item: true and complete (that only the absence of closed timelike curves is used was checked in Lean in round 2). Hypersurface.lean, Examples line.",
+  "ExtendIsometry AUDIT-1: every fix to a file applied (Main checklist and SCOPE, isometry on phi.source cap closure U, trailing space; TimelikeCurves header and docstring; REPORT findings on l.595, l.606). Line numbers 473, 502, 699, 767 are right.",
+  "curation.toml mghdcor:welldefined: every sentence of notes and paper_findings. mghdlem:ExtendIso: findings 1 and 2 (the Lean takes W in I^+(x0, V0), Local.lean:263).",
+  "docs/DESIGN.md section 6; kb 0020; README row Lorentz.ExtendIsometry.",
+  "TimeSeparation AUDIT-1: the seven findings are applied, with le_top_iff_le_of_diamond_subset, mem_closure_of_isMaxOn, contMDiffOn_succ_pastTimeSep and the reworded REPORT findings."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md:37",
+   "what": "False as written: the time reflection of Minkowski space and the identity agree on {t = 0} (timeReflection_isometry_eqOn_ne).",
+   "replace": "two isometric immersions of globally hyperbolic open sets that agree on the Cauchy surface agree on the intersection",
+   "fix": "two time-orientation-preserving isometric immersions, of two open sets with the same Cauchy surface as the spacetime, that agree on it agree on the intersection"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md:35",
+   "what": "The sign of 'the unit tangent' is undetermined: the gradient is +w r q / tau_q(r), future-directed. The arcs are those of V from r to q.",
+   "replace": "C^m where timelike, gradient minus the unit tangent, 0 on the light cone; at least the length of every causal C¹ arc",
+   "fix": "C^{m+1} on the chronological past of q (C² for a C² metric), with gradient the unit initial velocity of the geodesic from r to q; 0 on the light cone; the greatest length of the causal C¹ arcs of the set from r to q; acausal level sets"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/ExtendIsometry/Main.lean, SCOPE, after the item on the Cauchy surface",
+   "what": "The same disclosure as in Hypersurface/TimelikeCauchy.lean; missing in the other marked file, whose proof uses global hyperbolicity (compact diamonds, strong causality). It does not remove the mark.",
+   "replace": null,
+   "fix": "* `GloballyHyperbolic` is for the piecewise C¹ causal curves; the paper's is for piecewise smooth ones. That the two\n  agree for a smooth metric is cited, not proved (`Lorentz.GloballyHyperbolic`)."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/certificate/curation.toml, mghdlem:ExtendIso, paper_findings[2]",
+   "what": "Nothing is claimed at the points of the boundary outside C: the isometry is on phi.source cap closure U, which lies in U cup C. Same change in REPORT.json of T-loc-vacuum-rigid-germ ('phi^* g' = g on closure U').",
+   "replace": "Injectivity there and the isometry on the closure of U are in the Lean statement; that the inverse is continuous on the image is not.",
+   "fix": "Injectivity on U with C, and that the extension is isometric at the points of U with C, are in the Lean statement; that the inverse is continuous on the image is not."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/certificate/curation.toml, mghdlem:ExtendIso, notes",
+   "what": "'there too' points to the layer-1 names, which use A3; the failure of A3 is not proved in Lean.",
+   "replace": "derive a stronger, isometric extension from the axiom A3, which smooth metrics without equation do not satisfy; they are the abstract use, not the anchor. The first clause, C open in the boundary of U, is proved there too, from the metric; it is false as pure topology (OQ-40).",
+   "fix": "derive a stronger extension, a morphism on a neighbourhood, from the axiom A3, which smooth metrics without equation do not satisfy in general (argued, not in Lean); they are the abstract use, not the anchor. The first clause, C open in the boundary of U, is part of sbierski_lemma_3_8, proved from the metric; it is false as pure topology (OQ-40)."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/certificate/binder.toml, mghdlem:ExtendIso, note",
+   "what": "The Lean gives the isometry, with all derivatives, at the points of the closure too.",
+   "replace": "by a diffeomorphism ψ̂ near p that is isometric on U only",
+   "fix": "by a diffeomorphism ψ̂ near p that is isometric at the points of the closure of U only"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/certificate/binder.toml, mghdcor:welldefined, end of note",
+   "what": "The note describes only the layer-1 route and says nothing of the new declaration.",
+   "replace": null,
+   "fix": " Since 2026-12-23 the smooth-vacuum entry also names Cor 3.2 as printed, Lorentz.TimeOrientation.eq_of_eqOn_isTimelikeCauchyOn_opens (T-lor-hypersurfaces), for Cauchy surfaces by timelike curves: it contains the first-order step along Σ, which `rigid` does not give, and does not use that U₁ ∩ U₂ is connected."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/kb/entries/0019",
+   "what": "For v = 0 the curve is constant and has end points; the statement says piecewise C^m, not geodesic.",
+   "replace": "no end point in finite dimension. A piecewise geodesic inextendible timelike curve through x << y << z:",
+   "fix": "no end point for v ≠ 0, in finite dimension. A piecewise C^m inextendible timelike curve through x << y << z:"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/kb/entries/0021",
+   "what": "Checked in Lean; the graduated files use the second form.",
+   "replace": "`mfderiv ... u < 0` has no LT instance, and a type ascription does not help.",
+   "fix": "`mfderiv ... u < 0` has no LT instance, and a type ascription does not help; `(0 : ℝ) < mfderiv ... u` does elaborate (Hypersurface/LevelSet)."
+  }
+ ],
+ "optional": "TimeSeparation/Level.lean, SCOPE, first item: after 'no definition of a hypersurface is made or used' add 'here; `Lorentz.Hypersurface.TimeLevel` makes it a spacelike hypersurface (`tauLevel`)'."
+}

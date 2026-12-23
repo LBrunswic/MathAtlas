@@ -1,0 +1,71 @@
+{
+ "target": "T-loc-vacuum-rigid-germ",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "mghdlem:ExtendIso",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "KEEP THE MARK. Fields of IsCommonDevelopment against Def 2.1, 2.2, 2.4 (l.360-386): isMorOn and injOn are the time-orientation-preserving isometric embedding; globallyHyperbolic(') is in Def 2.1; S in U, S Cauchy in N and in U, psi(S) Cauchy in M are Def 2.1(3) for the three GHDs, with iota' = psi o iota. No field is added. The Cauchy notion counts only inextendible piecewise smooth TIMELIKE curves, so it is implied by O'Neill's notion, by the one with piecewise smooth causal curves and by ETT's (isTimelikeCauchyOn_of_isCauchySurfaceOn): the theorem holds whichever way OQ-114 and OQ-184 are ruled. Global hyperbolicity of U, the vacuum equations, the data, connectedness, second countability and d >= 1 are not used. Conclusion: C open in dU; Psi = psi on U, smooth on U cup C as a local restriction of smooth diffeomorphisms of open sets, the strongest reading of 'extends smoothly'; injectivity and the jets are extra."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "taskset -c 0-11 lake env lean on the 10 files: exit 0, no output. No lake build was run (dispatch). #print axioms on 17 declarations, all of labels[0].decls and items' main ones included: propext, Classical.choice, Quot.sound. causal_import_gate ok. git status: nothing of this target outside its files and campaign directory."
+ },
+ "checks": {
+  "correspondingSet": "Corresponds U psi p q: for all O in N(p), O' in N(q) there is x in U with x in O and psi x in O'. This is Def 3.5 verbatim (l.527-533). correspondingSet asks q in M; correspondingSet_eq proves it equal to the set with q in the frontier of psi(U).",
+  "main_theorem": "Quantifiers right. Psi is one global function; phi depends on p in U cup C. The jets are stated in every chart of the smooth maximal atlas, for every order, at every x in source(phi) cap closure U, so at every boundary point in the source. True: phi = psi on the open source(phi) cap U, whose closure contains x, and both coefficient functions are smooth near e x. pullCoordIn is a genuine derivative there, phi being smooth on its source. At boundary points outside C nothing is claimed.",
+  "cauchy_curves": "IsInextendibleTimelike is not too large a class: breaks are locally finite in I (O'Neill's convention), a one-point or closed-ended interval has an end point in W and is excluded, past-directed curves are the same ones reversed. 'Exactly one' is about points, which on a causal spacetime is about times.",
+  "reusable_lemmas": "ETT Cauchy implies timelike Cauchy: right direction, no converse claimed (SCOPE says so). IsTimelikeCauchyOn.causallyConvexIn is true for any set S, N causal. The maximal geodesic of v != 0 has no end point in finite dimension: hypotheses present. No false comparison found.",
+  "instance": "Half-plane t < a, boost b^2 - s^2 = 1, b > 0, a > 0: every field is proved (S from minkowskiTime_isCauchySurface, U from isTimelikeCauchyOn_halfSpace, psi(S) by image), the metrics are smooth, C is the whole line t = a and Psi is the boost on t <= a. Not vacuous; s != 0 allowed.",
+  "welldefined_without_OQ_184": "Yes, Cor 3.2 can be stated with IsTimelikeCauchyOn infinity for M, U_1, U_2 and marked without OQ-184. ETT's notion enters Hypersurface/Cauchy.lean in three places. (1) curvesExtend for the long arc gamma: a new lemma is needed, that a timelike segment lies on an inextendible timelike curve. The proof of exists_isInextendibleTimelike_of_lt_of_lt is that glueing with exists_glue and maximal geodesics, but its statement gives only the three points; the arc must be given as an IsTimelikeSegment of class m, not C^1. (2) isAcausal_of_isCauchySurface: false for this notion (null pieces). Achronality is enough and follows from exists_isInextendibleTimelike_of_lt_of_lt or the lemma of (1): hap and hpb come from timelike arcs, so with push-up a wrong order gives sigma << p or p << sigma in S. (3) isCauchySurfaceOn_inf_of_secondCountable: replace by the maximal timelike geodesic c through x in U_1 cap U_2. Its components in U_1 and in U_2 (IsInextendibleTimelike.component) each meet S, at the same time, since c meets S in one point and N is causal; the segment from x to it lies in U_1 cap U_2 and Lemma 3.1 ends the proof. Second countability is then not needed; the regularity becomes the one here (C^n metrics, m + 1 <= n), harmless for the smooth paper. Work of one closer's round, in a file that imports ExtendIsometry.MaximalGeodesic; graduate ExtendIsometry first."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ExtendIsometry/Main.lean:30; ExtendIsometry/TimelikeCurves.lean:9-12, 238-240; REPORT.json labels[0].hypotheses[1]",
+   "what": "The files present the timelike notion as Sbierski's definition. The paper defines no Cauchy surface: Def 2.1 (l.365) only uses the word, footnotes refer to O'Neill Ch. 14, and the proofs use inextendible timelike curves (l.473, 502, 699, 767). The reading is right but is not disclosed as one.",
+   "fix": "Add to Main's SCOPE: 'The paper gives no definition of a Cauchy surface; its proofs count inextendible timelike curves (l.502, 767), as O'Neill does. The hypothesis here is implied by the notions with timelike curves, with causal curves, and ETT's.' Replace 'the notion that asks least' by 'the weakest of these notions'."
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md:520 (OQ-184), not the closer's file",
+   "what": "The row says that Def 2.1 defines a Cauchy surface by inextendible piecewise smooth CAUSAL curves. The paper says no such thing. The question as put to the author rests on a misquotation; it is the same question as OQ-114.",
+   "fix": "The master corrects the row's premise, and records that ExtendIso does not depend on it."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json labels[0].findings[0] (l.595)",
+   "what": "Too strong for the author. W is a SMALL neighbourhood of p, and exp^-1_{gamma(-eps)}(p) is timelike, so for W small enough exp^-1(W) is timelike by continuity. The printed condition W in I^+(gamma(-eps)) alone does not give it, but the proof is not wrong.",
+   "fix": "'l.595: W in I^+(gamma(-eps)) does not by itself make the geodesics of V from gamma(-eps) to W timelike; take W small enough, or W in I^+(gamma(-eps), V). A precision, not an error.'"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json labels[0].findings[2] (l.587, l.637)",
+   "what": "l.637 says 'isometric embedding on U cup C'. The Lean gives a smooth injective map, locally the restriction of diffeomorphisms, isometric on closure U. That it is a homeomorphism onto its image is not stated in Lean, and the finding does not say so. (l.637 only uses that null geodesics go to null geodesics.)",
+   "fix": "Add 'that the inverse is continuous on the image is not in the Lean statement'. The finding on l.606 is fair as written; call it an omitted step."
+  },
+  {
+   "severity": "minor",
+   "where": "ExtendIsometry/Main.lean:46",
+   "what": "'phi is isometric on closure U only. Beyond, it need not be': phi is isometric on source(phi) cap closure U, and the failure beyond is not proved in Lean (Examples.lean:23-24 says so).",
+   "fix": "'phi is shown isometric on phi.source cap closure U only; beyond, it need not be (not proved here).'"
+  },
+  {
+   "severity": "minor",
+   "where": "ExtendIsometry/Main.lean:258",
+   "what": "Trailing space.",
+   "fix": "Remove it."
+  }
+ ],
+ "graduation": [
+  "Move ExtendIsometry.lean and ExtendIsometry/ together; imports LorentzScaffold.ExtendIsometry.* become Lorentz.ExtendIsometry.*; then make -C lean-lorentz check (strict, warningAsError), not run here.",
+  "README row for Lorentz.ExtendIsometry.*; the kb entries proposed.",
+  "Binder row mghdlem:ExtendIso, smooth-vacuum: add Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_lemma_3_8 to `by`; `proves` stays [] (A3 is not proved, rightly).",
+  "Rebuild the sbierski-mghd ledger; the mark is within the first 4000 characters of Main.lean, the only marked file."
+ ]
+}

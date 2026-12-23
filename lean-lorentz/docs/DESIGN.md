@@ -114,8 +114,10 @@ convex set `V` (`Lorentz/ConvexCausality/`): `x ≪_V y` iff `w x y` is future t
 it is future causal; `≤_V` is closed, `V` is strongly causal, and lenses |t| < a − c|x|² in a chart give
 arbitrarily small neighbourhoods both convex and globally hyperbolic (a chart ball need not be). Rigidity
 (`Lorentz/IsometryRigid/`): C² isometric maps that agree to first order at a point agree, and
-`TimeOrientation.IsMorOn n W f` is the morphism of the smooth geometries of `Causal.CBG`. What remains: the
-time separation (T-lor-time-separation) and null geodesics (T-lor-null-geodesics).
+`TimeOrientation.IsMorOn n W f` is the morphism of the smooth geometries of `Causal.CBG`. The time
+separation of a convex set (`Lorentz/TimeSeparation/`): `τ.pastTimeSep V w q`. Lemma 3.8 (`Lorentz/ExtendIsometry/`)
+and Corollary 3.2 (`Lorentz/Hypersurface/`) are stated for `IsTimelikeCauchyOn`, Cauchy surfaces met once by
+the inextendible timelike curves, which ETT's satisfy. What remains: null geodesics (T-lor-null-geodesics).
 
 ## 7. What stays cited
 

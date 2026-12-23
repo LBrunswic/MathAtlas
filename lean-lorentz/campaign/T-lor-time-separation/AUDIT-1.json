@@ -1,0 +1,56 @@
+{
+ "target": "T-lor-time-separation",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean on Basic, Level, Length, Examples: exit 0, no warning. Axioms collected on all 90 constants of the five modules."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/TimeSeparation/Level.lean:37,40,77",
+   "what": "Two rows of the use table are served in V only. (3.10) at r0 and the acausality of S are about <=_M; eq_of_le_of_isMaxOn and isAcausalOn_level are about <=_V. The bridge lt_top_iff_lt_of_diamond_subset is for << only.",
+   "fix": "Add the <= form after line 94 (typechecked by the audit) and cite it in both rows:\ntheorem TimeOrientation.le_top_iff_le_of_diamond_subset {g : Metric E M} (τ : TimeOrientation g)\n    {W V : Opens M} (hWV : W ≤ V)\n    (hW : ∀ a ∈ W, ∀ b ∈ W, τ.causality.diamond ⊤ a b ⊆ (W : Set M)) {r q : M} (hr : r ∈ W) (hq : q ∈ W) :\n    τ.causality.le ⊤ r q ↔ τ.causality.le V r q := by\n  refine ⟨fun h ↦ ?_, fun h ↦ τ.causality.le_mono le_top h⟩\n  obtain ⟨c, hc, rfl, rfl⟩ := (τ.le_iff_exists_curveOn ⊤ r q).1 h\n  have hc' : τ.causality.CausalCurveOn ⊤ c 0 1 := hc\n  have h2 := hc.restrict le_rfl le_rfl le_top fun t ht ↦\n    hW _ hr _ hq (Causal.Causality.mem_diamond.2\n      ⟨hc'.le_of_le le_rfl ht.1 ht.2, hc'.le_of_le ht.1 ht.2 le_rfl⟩)\n  exact τ.causality.le_mono hWV ((τ.le_iff_exists_curveOn W _ _).2 ⟨c, h2, rfl, rfl⟩)"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-lor-time-separation/REPORT.json:152 (finding on Maximal_GHD2.tex:682)",
+   "what": "The gap is real, but the reason given is circular: 'r_0 is in the boundary of U' is what the step proves.",
+   "fix": "Replace by: r_0 is not in U, which contains iota(M), and r_0 is in J+(iota(M)), so r_0 is in J+(iota(M)) minus iota(M), a point where J+(iota(M)) is a neighbourhood (clause `separates` of KSide, hypothesis hsep of Causal.Causality.exists_lt_Jminus_compl_subset). ERS avoid the gap by taking W inside I+(S)."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-lor-time-separation/REPORT.json:150 (finding on ghd_02_19.tex:909)",
+   "what": "Overstated. Step 5 uses D_1 for g(u_1) and D_2 for g(u_2), and Cor. 46 serves both. tau_q is that of g(u_1), so isAcausalOn_level gives the acausality for g(u_1) only; u_1 and u_2 need not agree off the closure of V_0.",
+   "fix": "Restrict the finding to g(u_1). For g(u_2), T-loc-quasilinear-slice needs another lemma: a spacelike hypersurface is acausal in a small enough neighbourhood of each of its points. Same remark for psi(S) in M' in Sbierski's proof. Do not send the finding to the authors as it stands."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-lor-time-separation/REPORT.json:151 (finding on Maximal_GHD2.tex:699)",
+   "what": "Fair as an omission, not as an error: an embedded spacelike hypersurface is a Cauchy surface of some neighbourhood of it, with no global acausality.",
+   "fix": "Say 'not said', and that nothing is wrong."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/TimeSeparation/Level.lean:28-40",
+   "what": "The table has no row for 'S is contained in the closure of U' (Maximal_GHD2.tex:693), and notMem_interior_of_isMaxOn leaves the work to the consumer.",
+   "fix": "Optional lemma, typechecked by the audit; with A = U and P = W inter interior J+(S) (inter I-(q) if K is cut by J-(q)) it gives both r_0 in the frontier of U and S inside the closure of U:\ntheorem mem_closure_of_isMaxOn (hm : m ≠ 0) (h : g.IsConvexNormal m V w) (hg : g.IsCkMetric 2)\n    {K A P : Set M} (hmax : IsMaxOn (τ.pastTimeSep V w q) K r) (hrq : τ.causality.lt V r q)\n    (hP : IsOpen P) (hrP : r ∈ P) (hK : Aᶜ ∩ P ⊆ K) : r ∈ closure A := by\n  by_contra hn\n  refine h.notMem_interior_of_isMaxOn hm hg hmax hrq (mem_interior.2\n    ⟨(closure A)ᶜ ∩ P, ?_, isClosed_closure.isOpen_compl.inter hP, hn, hrP⟩)\n  exact fun x hx ↦ hK ⟨fun hxA ↦ hx.1 (subset_closure hxA), hx.2⟩"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/TimeSeparation/Basic.lean:32, Level.lean:53",
+   "what": "The value of m is not said. exists_isConvexNormal asks m + 1 <= n, so a C^2 metric gives m = 1 and a level set stated as C^1, too little for a second fundamental form.",
+   "fix": "Say it in both SCOPE sections. By hand, not in Lean: d tau_q = g(w r q, .)/tau_q is C^m for g of class C^(m+1), so tau_q is C^(m+1) there, C^2 for a C^2 metric. State it if T-loc-vacuum-restart needs k_S below smooth."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/TimeSeparation/Length.lean:25-28",
+   "what": "ERS take the supremum over timelike curves; the Lean set is over causal arcs. Not disclosed. The value is the same, since the maximum is attained by a timelike geodesic.",
+   "fix": "One line in SCOPE."
+  }
+ ]
+}

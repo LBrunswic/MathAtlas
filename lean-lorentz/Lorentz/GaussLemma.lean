@@ -26,7 +26,7 @@ For a C² Lorentzian metric on a C³ Hausdorff manifold.
 
 Target T-lor-gauss-lemma of `programme/roadmap.toml`: no paper, no label. Not here: the causality of a
 convex neighbourhood in both of its points (`Lorentz.ConvexCausality`) and the time separation
-(T-lor-time-separation).
+(`Lorentz.TimeSeparation`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

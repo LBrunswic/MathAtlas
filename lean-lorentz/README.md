@@ -32,6 +32,9 @@ protocol) before writing a file.
 | `Lorentz.GaussLemma.*` | the Gauss lemma on the whole domain of `exp`, which is open; normal neighbourhoods (`Metric.IsNormalNbhd`), the radial function, and `≪`, `≤` from the centre |
 | `Lorentz.ConvexCausality.*` | `≪` and `≤` in a convex set read off the geodesic between two points; closed `≤`, strongly causal; arbitrarily small convex globally hyperbolic neighbourhoods |
 | `Lorentz.IsometryRigid.*` | Sbierski 1309.7591 Lemma 3.1: C² isometric maps of a connected manifold that agree to first order at a point agree; `TimeOrientation.IsMorOn`, the morphisms of `Causal.CBG.Geometry`, their laws and `rigid` |
+| `Lorentz.TimeSeparation.*` | the time separation τ_q(r) in a convex set: C^{m+1} on the chronological past of q (C² for a C² metric), with gradient the unit initial velocity of the geodesic from r to q; 0 on the light cone; the greatest length of the causal C¹ arcs of the set from r to q; acausal level sets |
+| `Lorentz.ExtendIsometry.*` | Sbierski 1309.7591 Lemma 3.8: an isometric embedding of a common development extends smoothly to the corresponding boundary points; inextendible timelike curves and `IsTimelikeCauchyOn`; the maximal geodesic |
+| `Lorentz.Hypersurface.*` | spacelike hypersurfaces: unit normal, level sets, locally acausal; Sbierski Corollary 3.2: two time-orientation-preserving isometric immersions, of two open sets with the same Cauchy surface as the spacetime, that agree on it agree on the intersection |
 
 ## Conventions
 
