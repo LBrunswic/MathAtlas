@@ -79,7 +79,7 @@ The declarations:
 * The paper gives no definition of a Cauchy surface; its proofs count inextendible timelike curves (`:473`, `:502`, `:699`, `:767`), here
   **piecewise** smooth, as in Cor 3.2 and Lemma 3.8. If only curves without corners were counted, the condition would ask less; that it is the
   same is not proved.
-* Nothing here uses Theorem 2.6, so nothing depends on OQ-186. Nor on OQ-184: `isGHD_iff_causal`.
+* Nothing here uses Theorem 2.6. Nor does anything depend on OQ-184: `isGHD_iff_causal`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

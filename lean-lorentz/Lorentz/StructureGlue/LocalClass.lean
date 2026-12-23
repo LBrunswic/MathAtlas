@@ -6,8 +6,8 @@ import Lorentz.StructureGlue.Structure
 Target T-lor-structure-glue (`programme/roadmap.toml`). No label is marked.
 
 `IsLocalClass k n P`: the property `P` of metrics modelled on `E` is local and kept by isometries. The Ricci-flat
-metrics are one (`isLocalClass_isRicciFlat`, `Lorentz/Ricci/Class.lean`); OQ-186, whether and how the vacuum equation
-enters the structures, is open, and nothing here decides it.
+metrics are one (`isLocalClass_isRicciFlat`, `Lorentz/Ricci/Class.lean`); the structures of a class are
+`LorentzStructure.InClass`, and `Lorentz.classPreGeometry` for `Causal.CBG`.
 
 * `IsLocalClass.of_cover`, `LorentzStructure.InClass.of_cover`: a metric covered by isometric open embeddings
   of metrics of the class is in the class. It holds for **every** such metric, not only for the one that

@@ -57,6 +57,7 @@ import Lorentz.CommonDevelopments
 import Lorentz.Constraints
 import Lorentz.SecondBianchi
 import Lorentz.VacuumReduced
+import Lorentz.VacuumUniqueness
 import Lorentz.PrintedDefinitions
 import Lorentz.C0Curves
 import Lorentz.C0Extension

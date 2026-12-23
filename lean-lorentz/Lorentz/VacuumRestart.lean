@@ -10,7 +10,8 @@ import Lorentz.VacuumRestart.Examples
 # The restart at a corresponding boundary point, for a class of metrics with local uniqueness
 
 Target T-loc-vacuum-restart (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). No label is marked in these files.
-Sbierski (arXiv:1309.7591), Thm 3.6, with Thm 2.6 as a named hypothesis on a class of metrics.
+Sbierski (arXiv:1309.7591), Thm 3.6, with Thm 2.6 as a named hypothesis on a class of metrics; for `Ric = 0` it is proved in
+`Lorentz/VacuumUniqueness/Local.lean`.
 
 | module | what |
 |---|---|

@@ -34,7 +34,7 @@ The union of all the common developments is the maximal one, as in the paper; no
 |---|---|
 | two GHDs of the same initial data | ✓ carried: `IsGHD D`, connected, Hausdorff; the checklist of `InitialData` applies |
 | `Ric(g) = 0` | ✓ carried: `IsRicciFlat` |
-| Theorem 2.6, second half (Choquet-Bruhat) | ⚠ `VacuumCommonDevelopment E K`, a named hypothesis, cited |
+| Theorem 2.6, second half (Choquet-Bruhat) | `VacuumCommonDevelopment E K`, a hypothesis here, proved in `Lorentz/VacuumUniqueness/Local.lean` |
 | `U` a CGHD, a subset of `M` (Def 2.4) | ✓ carried, `IsCommonGHD` |
 | « `U` is an extension of `V` » | strengthened in the existence: `V ⊆ U`, and the map of `V` is the restriction of `ψ`; as printed in the uniqueness |
 | « unique » | ✓ the same open set, and the same map on it |
@@ -46,7 +46,7 @@ The union of all the common developments is the maximal one, as in the paper; no
 * « `U` is the MCGHD » is, in Theorems 3.6 and 3.13, « `U` contains every common development ». It is the same as the printed « `U` is an
   extension of every common development », by `IsCommonGHD.le_of_isMor`.
 * `M₁`, `M₂` and `Sig` are in the universe of `E`.
-* Whether this is the form of record is OQ-186, open.
+* The theorems on the printed definitions, without the hypothesis, are in `Lorentz/VacuumUniqueness/Theorems.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -298,7 +298,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {U : Opens M₁} {ψ : M₁ → M₂}
 
 /-- **Existence of the maximal common globally hyperbolic development** (Sbierski 1309.7591, Theorem 3.4,
-`Maximal_GHD2.tex:485`), in vacuum, for the data `D = (Sig, ḡ, k̄)`. The hypothesis `huniq` is Theorem 2.6, second half, cited. -/
+`Maximal_GHD2.tex:485`), in vacuum, for the data `D = (Sig, ḡ, k̄)`. The hypothesis `huniq`, Theorem 2.6, second half, is `vacuumCommonDevelopment`. -/
 theorem vacuum_exists_maximal_isCommonGHD (huniq : VacuumCommonDevelopment E K) (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂) :
     ∃ (U : Opens M₁) (ψ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ ∧
       (∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ → V ≤ U ∧ EqOn χ ψ V) ∧
@@ -310,8 +310,8 @@ theorem vacuum_exists_maximal_isCommonGHD (huniq : VacuumCommonDevelopment E K) 
 
 omit [IsManifold 𝓘(ℝ, K) ∞ Sig] in
 /-- **Theorem 3.6** (Sbierski 1309.7591, `Maximal_GHD2.tex:537`), in vacuum, for the data `D = (Sig, ḡ, k̄)`: a common development
-with corresponding boundary points has a strictly larger one, so it is not the maximal one. `huniq` is Theorem 2.6, second half,
-cited. -/
+with corresponding boundary points has a strictly larger one, so it is not the maximal one. `huniq`, Theorem 2.6, second half, is
+`vacuumCommonDevelopment`. -/
 theorem vacuum_isCommonGHD_exists_larger (huniq : VacuumCommonDevelopment E K) (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂)
     (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ)
     (hc : ∃ p ∈ frontier (U : Set M₁), ∃ q ∈ frontier (ψ '' U), Corresponds (U : Set M₁) ψ p q) :
@@ -321,7 +321,7 @@ theorem vacuum_isCommonGHD_exists_larger (huniq : VacuumCommonDevelopment E K) (
 
 omit [IsManifold 𝓘(ℝ, K) ∞ Sig] in
 /-- **Theorem 3.13** (Sbierski 1309.7591, `Maximal_GHD2.tex:708`), in vacuum, for the data `D = (Sig, ḡ, k̄)`: the maximal common
-development has no corresponding boundary points. `huniq` is Theorem 2.6, second half, cited. -/
+development has no corresponding boundary points. `huniq`, Theorem 2.6, second half, is `vacuumCommonDevelopment`. -/
 theorem vacuum_isCommonGHD_not_corresponds (huniq : VacuumCommonDevelopment E K) (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂)
     (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ)
     (hmax : ∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ → V ≤ U) :
@@ -338,7 +338,7 @@ variable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDi
 
 /-- **An instance of the hypotheses of Theorem 3.6 on `U`**, with `minkowski_halfSpace_corresponds`: the half-space `{t < a}`, `a > 0`,
 with the identity, is a common development of Minkowski space and itself, for the flat data. Theorem 2.6 is not used here; the
-conclusion of Theorem 3.6 needs it. -/
+conclusion of Theorem 3.6 needs it: `minkowskiGHD_halfSpace_exists_larger`. -/
 theorem minkowski_halfSpace_isCommonGHD {a : ℝ} (ha : 0 < a) :
     IsCommonGHD F (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F)) (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F))
       (halfSpace F a) id where

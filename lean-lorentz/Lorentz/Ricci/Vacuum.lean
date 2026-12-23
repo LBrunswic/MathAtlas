@@ -11,9 +11,9 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 
 The theorems of `Lorentz/VacuumGeometry` for the class `Ric = 0`. Two of the three hypotheses on the class are proved
 (`isLocalClass_isRicciFlat`, `passesToOpens_isRicciFlat`). **The third, `VacuumLocalUniqueness E K`, is a hypothesis of every
-theorem below that needs it.** For `d ≥ 1` it is a consequence of Theorem 2.6, the local uniqueness theorem of Choquet-Bruhat (1952):
-cited, not proved. The argument from Theorem 2.6 is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`); there are
-also the theorems for data `(ḡ, k̄)`.
+theorem below that needs it.** It is a theorem, for `E` of finite dimension: `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`), in a module that
+imports this one; there `huniq := vacuumLocalUniqueness` removes it. It is the content of Theorem 2.6, second half (Choquet-Bruhat 1952). The theorems for data
+`(ḡ, k̄)` are in `Lorentz/InitialData.lean`.
 
 * `VacuumLocalUniqueness E K`: local uniqueness for the Ricci-flat metrics, a proposition.
 * `vacuumPreGeometry E`: the smooth time-oriented Ricci-flat spacetimes modelled on `E`; `vacuumGeometry`: their
@@ -23,7 +23,7 @@ also the theorems for data `(ḡ, k̄)`.
   on a hypersurface.**
 * `vacuum_paperDev_exists_common_extension`, `vacuum_paperDev_exists_maximal`: the same with the Cauchy surfaces of the paper's proofs,
   by timelike curves (`VacuumGeometry/TimelikeData`).
-* `minkowski_vacuum_isUniversal`: an instance, under `VacuumLocalUniqueness`. Minkowski space is the maximal vacuum development of the half-space `{t < a}`, `a > 0`.
+* `minkowski_vacuum_isUniversal`: an instance, under `VacuumLocalUniqueness`; without it, `minkowski_vacuum_isUniversal_of_uniqueness`. Minkowski space is the maximal vacuum development of the half-space `{t < a}`, `a > 0`.
 
 ## Hypothesis checklist
 
@@ -31,17 +31,17 @@ also the theorems for data `(ḡ, k̄)`.
 |---|---|
 | `Ric(g) = 0` | ✓ carried: `IsRicciFlat` |
 | smooth, connected, time oriented | ✓ carried |
-| Theorem 2.6, local uniqueness | ⚠ `VacuumLocalUniqueness E K`, a named hypothesis |
+| Theorem 2.6, local uniqueness | `VacuumLocalUniqueness E K`, a hypothesis here, proved in `Lorentz/VacuumUniqueness/Local.lean` |
 | Theorem 2.6, existence of a GHD | ⚠ not used: `M₀`, or `N₀`, is given |
 | initial data `(M̄, ḡ, k̄)` | ⚠ replaced by a vacuum spacetime `M₀`, or by the first jet of a development `N₀`; with them, `Lorentz/InitialData.lean` |
-| dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`; `d = 0` is not excluded, and Theorem 2.6 does not cover it: there local uniqueness is by proper time, by hand |
+| dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`; `d = 0` is not excluded |
 | `ι(M̄)` a Cauchy surface | ✓ by timelike curves in `vacuum_paperDev_*`; ETT's in the others, the same for a spacelike hypersurface (`CauchyNotions`) |
 
 ## SCOPE (disclosed)
 
 * These are not Theorems 2.7 and 2.8 as printed; what separates them is in the SCOPE of `VacuumGeometry/Maximal` and
   `VacuumGeometry/JetData`, the class of the Ricci-flat metrics excepted. The Cauchy surface of `M₀` is ETT's (OQ-184).
-* Whether `LocalUniqueness` is the form of record of the cited theorem is OQ-186, open; nothing here decides it.
+* Nothing is cited: the hypothesis `huniq` is a theorem downstream.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -64,10 +64,9 @@ theorem passesToOpens_isRicciFlat {E : Type u} [NormedAddCommGroup E] [NormedSpa
   haveI : IsManifold 𝓘(ℝ, E) 3 M := .of_le hk
   exact h.restrict W
 
-/-- **Local uniqueness for the vacuum equation `Ric = 0`**, for spacetimes modelled on `E` and hypersurfaces modelled on `K`. This is a
-proposition, not a theorem of this library. For hypersurfaces of dimension at least 1 it is a consequence of Sbierski's Theorem 2.6,
-second half, the theorem of Choquet-Bruhat (1952), **cited, not proved**; the argument is
-`vacuumCommonDevelopment_iff` (`Lorentz/InitialData.lean`). -/
+/-- **Local uniqueness for the vacuum equation `Ric = 0`**, for spacetimes modelled on `E` and hypersurfaces modelled on `K`: a proposition, proved for `E` of
+finite dimension in `Lorentz/VacuumUniqueness/Local.lean` (`vacuumLocalUniqueness`). It is equivalent to Sbierski's Theorem 2.6, second half, due to
+Choquet-Bruhat (1952): `vacuumCommonDevelopment_iff` (`Lorentz/InitialData.lean`). -/
 def VacuumLocalUniqueness (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Type w) [NormedAddCommGroup K] [NormedSpace ℝ K] : Prop :=
   LocalUniqueness.{u, u, w} E K (fun M _ _ _ g ↦ IsRicciFlat M g)
@@ -86,7 +85,7 @@ private theorem isLocalClass_vacuum : IsLocalClass.{u, u} (E := E) ∞ ∞ (fun 
 private theorem passesToOpens_vacuum : PassesToOpens.{u, u} (E := E) ∞ ∞ (fun M _ _ _ g ↦ IsRicciFlat M g) :=
   passesToOpens_isRicciFlat (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)
 
-/-- **The `Causal.CBG.Geometry` of the vacuum spacetimes**, under local uniqueness, which is cited. -/
+/-- **The `Causal.CBG.Geometry` of the vacuum spacetimes**, under local uniqueness, which is `vacuumLocalUniqueness`. -/
 def vacuumGeometry (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E) : Geometry.{u} :=
   classGeometry isLocalClass_vacuum passesToOpens_vacuum huniq hK
 
@@ -95,7 +94,7 @@ section Spacetime
 variable {M₀ : Type u} [TopologicalSpace M₀] [T2Space M₀] [ConnectedSpace M₀] {s₀ : (vacuumPreGeometry E).Str M₀}
 
 /-- **Theorem 2.7 over a vacuum spacetime**: two globally hyperbolic vacuum developments of `M₀` have a common extension. The local
-uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/
+uniqueness `huniq` (Choquet-Bruhat) is `vacuumLocalUniqueness`. -/
 theorem vacuum_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)
     (N₁ N₂ : Dev (vacuumPreGeometry E) s₀) :
     ∃ (Q : Dev (vacuumPreGeometry E) s₀) (f₁ : N₁.carrier → Q.carrier) (f₂ : N₂.carrier → Q.carrier),
@@ -104,7 +103,7 @@ theorem vacuum_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK :
 
 /-- **Theorem 2.8 over a vacuum spacetime**: a connected Hausdorff globally hyperbolic vacuum spacetime `M₀` with a Cauchy surface has
 a maximal globally hyperbolic vacuum development, an extension of every other, unique up to a unique isometry commuting with
-the maps from `M₀`. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/
+the maps from `M₀`. The local uniqueness `huniq` (Choquet-Bruhat) is `vacuumLocalUniqueness`. -/
 theorem vacuum_exists_isUniversal (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)
     (hG : ((vacuumPreGeometry E).causality s₀).GloballyHyperbolic) {S : Set M₀}
     (hS : ((vacuumPreGeometry E).causality s₀).IsCauchySurface S) :
@@ -122,7 +121,7 @@ variable {Sig : Type u} [TopologicalSpace Sig] [ConnectedSpace Sig] [ChartedSpac
   {N₀ : DataDev (vacuumPreGeometry E) Sig}
 
 /-- **Theorem 2.7 for a first jet, in vacuum**: two vacuum developments of `Sig` with the first jet of `N₀` have a common extension
-with this first jet. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/
+with this first jet. The local uniqueness `huniq` (Choquet-Bruhat) is `vacuumLocalUniqueness`. -/
 theorem vacuum_jetClass_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)
     (h₀ : IsSmoothSpacelikeDev K N₀) {N₁ N₂ : DataDev (vacuumPreGeometry E) Sig} (h₁ : N₁ ∈ jetClass N₀)
     (h₂ : N₂ ∈ jetClass N₀) :
@@ -132,7 +131,7 @@ theorem vacuum_jetClass_exists_common_extension (huniq : VacuumLocalUniqueness E
 
 /-- **Theorem 2.8 for a first jet, in vacuum**: among the vacuum developments of `Sig` with the first jet of `N₀` one is an extension of
 every other, unique up to a unique isometry commuting with the maps from `Sig`. `N₀` is given; the existence of a first
-development for data `(ḡ, k̄)` is the other half of Theorem 2.6. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/
+development for data `(ḡ, k̄)` is the other half of Theorem 2.6. The local uniqueness `huniq` (Choquet-Bruhat) is `vacuumLocalUniqueness`. -/
 theorem vacuum_jetClass_exists_isUniversalIn (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)
     (h₀ : IsSmoothSpacelikeDev K N₀) :
     ∃ Q : DataDev (vacuumPreGeometry E) Sig, Q.IsUniversalIn (jetClass N₀) ∧
@@ -142,7 +141,7 @@ theorem vacuum_jetClass_exists_isUniversalIn (huniq : VacuumLocalUniqueness E K)
   jetClass_exists_isUniversalIn isLocalClass_vacuum passesToOpens_vacuum huniq hK h₀
 
 /-- **Theorem 2.7 in vacuum, with the Cauchy surfaces of the paper's proofs**, by timelike curves: two globally hyperbolic vacuum
-developments of `Sig` with the same first jet have a common extension. The local uniqueness `huniq` is a hypothesis, cited. -/
+developments of `Sig` with the same first jet have a common extension. The local uniqueness `huniq` is `vacuumLocalUniqueness`. -/
 theorem vacuum_paperDev_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)
     {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [ConnectedSpace M₁] [TopologicalSpace M₂] [T2Space M₂]
     [ConnectedSpace M₂] {s₁ : (vacuumPreGeometry E).Str M₁} {s₂ : (vacuumPreGeometry E).Str M₂} {ι₁ : Sig → M₁} {ι₂ : Sig → M₂}
@@ -155,7 +154,7 @@ theorem vacuum_paperDev_exists_common_extension (huniq : VacuumLocalUniqueness E
 
 /-- **Theorem 2.8 in vacuum, with the Cauchy surfaces of the paper's proofs**, by timelike curves: among the globally hyperbolic
 vacuum developments of `Sig` with the first jet of `(M₀, s₀, ι₀)` one is an extension of every other, by a unique map. The local
-uniqueness `huniq` is a hypothesis, cited. -/
+uniqueness `huniq` is `vacuumLocalUniqueness`. -/
 theorem vacuum_paperDev_exists_maximal (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)
     {M₀ : Type u} [TopologicalSpace M₀] [T2Space M₀] [ConnectedSpace M₀] {s₀ : (vacuumPreGeometry E).Str M₀} {ι₀ : Sig → M₀}
     (h₀ : IsPaperDev K s₀ ι₀) :
@@ -190,7 +189,7 @@ def minkowskiVacuumDev {W : Opens (ℝ × F)} (hW : (minkowskiTime F).causality.
   isMor := (minkowskiOpenDev hW hSW).isMor
 
 /-- **An instance**: Minkowski space is the maximal vacuum development of the half-space `{t < a}`, `a > 0`: not only among the flat
-ones (`minkowskiHalfSpace_isUniversal`). Local uniqueness in vacuum is a hypothesis, cited. -/
+ones (`minkowskiHalfSpace_isUniversal`). Local uniqueness in vacuum is a hypothesis here, proved downstream (`minkowski_vacuum_isUniversal_of_uniqueness`). -/
 theorem minkowski_vacuum_isUniversal (huniq : VacuumLocalUniqueness (ℝ × F) F) {a : ℝ} (ha : 0 < a) :
     ∃ hS : {z : ℝ × F | z.1 = 0} ⊆ halfSpace F a,
       (minkowskiVacuumDev (halfSpace_causallyConvexIn a) hS).IsUniversal := by

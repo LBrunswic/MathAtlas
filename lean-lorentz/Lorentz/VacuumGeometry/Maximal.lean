@@ -62,7 +62,7 @@ rigidity, since two such maps agree on the image of `M₀`.
   use the inextendible timelike curves, which asks less of the surface (`nullStep_not_isCauchySurface`). For a
   spacelike hypersurface, as `ι(M̄)` is in Def 2.1, the two agree (`Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff`). Here
   the Cauchy surface of `M₀` is any set. OQ-184 is open.
-* `LocalUniqueness` is a hypothesis; whether its form is that of record for vacuum is OQ-186, open. It is proved for the flat
+* `LocalUniqueness` is a hypothesis. It is proved for `Ric = 0` (`vacuumLocalUniqueness`, `Lorentz/VacuumUniqueness/Local.lean`) and for the flat
   metrics (`localUniqueness_flat`); the theorems without it are in `VacuumGeometry/Flat`.
 * The developments are the smooth ones, in the universe of `M₀`.
 

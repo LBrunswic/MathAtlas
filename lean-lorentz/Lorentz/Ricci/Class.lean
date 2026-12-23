@@ -16,10 +16,8 @@ Target T-lor-ricci (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). N
   metrics in it and a metric that is not.
 * `isRicciFlat_of_isLocallyIsometricTo`: a metric locally isometric to a Ricci-flat one of the same dimension is Ricci-flat.
 
-**What is not proved.** That this class has local uniqueness (`LocalUniqueness` for this `P`) is a consequence of Sbierski 1309.7591,
-Thm 2.6, the theorem of Choquet-Bruhat (1952). The theorem is cited, not proved; the argument from it is
-`CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`). Whether a
-theorem that takes it as a hypothesis is the form of record for vacuum is OQ-186, open; nothing here decides it.
+**What is not here.** That this class has local uniqueness (`LocalUniqueness` for this `P`; Sbierski 1309.7591, Thm 2.6, second half, due to
+Choquet-Bruhat, 1952) is `vacuumLocalUniqueness`, `Lorentz/VacuumUniqueness/Local.lean`.
 
 ## Hypothesis checklist
 

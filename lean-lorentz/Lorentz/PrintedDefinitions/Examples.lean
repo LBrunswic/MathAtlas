@@ -11,7 +11,7 @@ Source: Sbierski, arXiv:1309.7591, `papers/sbierski-mghd/legacy/orig/Maximal_GHD
 * `minkowskiGHD_halfSpace_isCGHDIn`: the half-space `{t < a}`, `a > 0`, is a CGHD of Minkowski space and itself (Def 2.4), and
   `minkowskiGHD_halfSpace_corresponding`: every `(a, x)` corresponds to itself (Def 3.5). `minkowskiGHD_halfSpace_not_isMCGHD`: it is not the
   maximal one, which is `⊤` (`GHD.isMCGHD_self`); no hypothesis.
-* `minkowskiGHD_isMGHD`: Minkowski space is the maximal GHD of the flat data, under Theorem 2.6, cited.
+* `minkowskiGHD_isMGHD`: Minkowski space is the maximal GHD of the flat data, under Theorem 2.6; without it, `minkowskiGHD_isMGHD_of_uniqueness`.
 * `not_descends_without_data`: **the isometries of GHDs must commute with the embeddings of the data**. `{t < 1}` and `{t < 2}` are GHDs of the flat
   data, isometric by a translation; `{t < 1}` is an extension of itself and not of `{t < 2}`.
 
@@ -93,7 +93,8 @@ theorem minkowskiGHD_halfSpace_not_isMCGHD (a : ℝ) :
   have h2 : ((a, 0) : ℝ × F) ∈ halfSpace F a := h1 (show ((a, 0) : ℝ × F) ∈ (⊤ : Opens (ℝ × F)) from trivial)
   exact lt_irrefl a h2
 
-/-- **Minkowski space is the maximal GHD of the flat data**, under Theorem 2.6, cited. -/
+/-- **Minkowski space is the maximal GHD of the flat data**, under Theorem 2.6. With nothing cited: `minkowskiGHD_isMGHD_of_uniqueness`
+(`Lorentz/VacuumUniqueness/Examples.lean`). -/
 theorem minkowskiGHD_isMGHD (h : VacuumLocalTheory (ℝ × F) F) : (minkowskiGHD F hd).IsMGHD := fun M ↦
   GHD.isExtension_iff_isExtensionOf.2
     ((minkowski_isMaximalGHD (h.vacuumCommonDevelopment (minkowskiGHD F hd))).2 M.carrier M.str M.emb M.isGHD)

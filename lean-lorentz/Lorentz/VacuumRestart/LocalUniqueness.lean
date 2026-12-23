@@ -24,8 +24,8 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 
 ## What supplies the hypothesis, and with which argument
 
-For the metrics with `Ric = 0` it follows from Thm 2.6, due to Choquet-Bruhat (1952) and cited here, not proved. The
-argument from Thm 2.6 as printed is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`), with
+For the metrics with `Ric = 0` it is a theorem, `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`), proved without Thm 2.6. It is
+equivalent to the second half of Thm 2.6, due to Choquet-Bruhat (1952); the argument from Thm 2.6 as printed is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`), with
 `vacuumLocalTheory_iff` for the constraint equations (`Lorentz/Constraints/Development.lean`):
 
 1. `A ⊆ M` and `B ⊆ N`, with the restricted metrics, are vacuum, globally hyperbolic, and have the Cauchy surface `Sig`;
@@ -37,7 +37,7 @@ argument from Thm 2.6 as printed is in Lean, `CommonDevelopment.localUniqueness`
 3. The common development of Thm 2.6 is an open `O ⊇ ι(Sig)` of `A` with a morphism `f` on it, `f ∘ ι = φ ∘ ι`. The
    conclusion below asks less: one `O` near each point, no Cauchy property, no injectivity.
 
-Whether this is the form of record for the marks of Thms 3.6, 3.13 and 2.7 is OQ-186, open; nothing here decides it.
+Thms 3.6, 3.13 and 2.7 in vacuum, with no such hypothesis, are in `Lorentz/VacuumUniqueness/Theorems.lean`.
 
 **In dimension two it is false for the class of all smooth metrics** (`not_localUniqueness_all`, `VacuumRestart/Examples`).
 In every dimension it is a theorem for the flat ones (`localUniqueness_flat`, `VacuumRestart/Flat`).
@@ -50,14 +50,14 @@ In every dimension it is a theorem for the flat ones (`localUniqueness_flat`, `V
 | two GHDs of the same data `(ḡ, k̄)` | open sets `A`, `B` that are developments of the hypersurface, and first jets that agree along it |
 | `M̄` connected | ✓ carried |
 | a CGHD exists | ⚠ weakened: a morphism near each point of the hypersurface, equal to `φ` on it |
-| dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`, part of `IsSpacelikeHypersurface`; `d = 0` is not excluded, and is not covered by Thm 2.6. There all metrics are locally isometric, by proper time (by hand) |
+| dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`, part of `IsSpacelikeHypersurface`; `d = 0` is not excluded, and is not covered by Thm 2.6 |
 | existence of a GHD | not asked, not used in the proof of Thm 3.6 |
 
 ## SCOPE (disclosed)
 
 * `P` speaks of metrics on types of one universe, so `M` and `N` are in one universe.
 * The Ricci-flat metrics are a class `P` of the package, `IsRicciFlat` (`Lorentz/Ricci/Class.lean`). That they have local uniqueness
-  is the argument above, from Thm 2.6, cited.
+  is `vacuumLocalUniqueness`, for `E` of finite dimension.
 * The equivalent hypothesis on the data `(ḡ, k̄)`, with no `φ`, is `LocalUniquenessOfData` (`Lorentz/SecondFundamentalForm/Uniqueness.lean`).
 * `IsDevelopmentOf` asks the Cauchy surface for the piecewise smooth timelike curves and `GloballyHyperbolicOn` for the
   piecewise C¹ causal curves; for a smooth metric these are the paper's (`Lorentz.SmoothCausal.SmoothCurves`).
@@ -119,9 +119,8 @@ The open sets `A ⊆ M` and `B ⊆ N` are globally hyperbolic developments of `�
 open sets that identifies the two metrics to first order along `ι(Sig)`. **Then near each point of `ι(Sig)` there is an
 isometry `f`, preserving the time orientation, with `f = φ` on `ι(Sig)`.**
 
-For the metrics with `Ric = 0` this is a consequence of Sbierski's Thm 2.6 (`Maximal_GHD2.tex:403–408`), the local uniqueness
-theorem of Choquet-Bruhat (1952), **cited, not proved here**. The argument is in the module docstring: the first jets give the
-same `(ḡ, k̄)`. It is **false for the class of all smooth metrics** in dimension two (`not_localUniqueness_all`), and proved for the flat
+For the metrics with `Ric = 0` this is a theorem, `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`); it is equivalent to the second half of
+Sbierski's Thm 2.6 (`Maximal_GHD2.tex:403–408`), due to Choquet-Bruhat (1952). It is **false for the class of all smooth metrics** in dimension two (`not_localUniqueness_all`), and proved for the flat
 ones (`localUniqueness_flat`). -/
 def LocalUniqueness (P : ∀ (M : Type v) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M],
     Metric E M → Prop) : Prop :=

@@ -16,7 +16,8 @@ arXiv:1309.7591, `papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`: Theorems 2
 * `IsGHD.satisfiesVacuumConstraints`: **data with a vacuum development satisfy the constraint equations.**
 * `VacuumDevelopmentExists E K`: **Theorem 2.6, first half, as printed**: data that satisfy the constraints have a vacuum development.
   A proposition, cited, never asserted.
-* `VacuumLocalTheory E K`: **Theorem 2.6 as printed**, both halves, for data that satisfy the constraints. A proposition, cited.
+* `VacuumLocalTheory E K`: **Theorem 2.6 as printed**, both halves, for data that satisfy the constraints. A proposition. Its second half is a theorem, so it is
+  equivalent to `VacuumDevelopmentExists E K`: `vacuumLocalTheory_iff_exists` (`Lorentz/VacuumUniqueness/Local.lean`).
 * `vacuumLocalTheory_iff`: it is `VacuumDevelopmentExists E K ∧ VacuumCommonDevelopment E K`: that `VacuumCommonDevelopment` does
   not ask the constraint equations adds nothing.
 * `vacuum_constraints_exists_isMaximalGHD`: **Theorem 2.8 as printed**, for all data that satisfy the constraints, from the two halves;
@@ -26,7 +27,7 @@ arXiv:1309.7591, `papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`: Theorems 2
 
 | paper | here |
 |---|---|
-| Theorem 2.6 (Choquet-Bruhat 1952) | ⚠ a named hypothesis, cited |
+| Theorem 2.6 (Choquet-Bruhat 1952) | ⚠ a named hypothesis; the first half cited, the second proved downstream |
 | the constraint equations | ✓ carried: `InitialData.SatisfiesVacuumConstraints` |
 | `M̄` a connected manifold | ✓ carried: Hausdorff, second countable, connected |
 | dimension `d + 1`, `d ≥ 1` | ✓ carried |
@@ -37,7 +38,7 @@ arXiv:1309.7591, `papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`: Theorems 2
 * `M̄` second countable is asked, as part of « manifold ». By hand it follows from the others, a connected Riemannian manifold being
   metrizable.
 * The spacetimes and `M̄` are in the universe of `E`.
-* Whether these are the forms of record is OQ-186, open.
+* Whether Theorem 2.6, first half, cited, is accepted as the hypothesis of a mark of Theorem 2.8 is OQ-186, open.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -81,7 +82,7 @@ def VacuumDevelopmentExists : Prop :=
     ∃ (M : Type u) (_ : TopologicalSpace M) (_ : T2Space M) (_ : ConnectedSpace M) (s : (vacuumPreGeometry E).Str M)
       (ι : Sig → M), IsGHD D s ι
 
-/-- **Theorem 2.6 of Sbierski, as printed** (`Maximal_GHD2.tex:403`; Choquet-Bruhat 1952), **cited, not proved**: « given initial data for
+/-- **Theorem 2.6 of Sbierski, as printed** (`Maximal_GHD2.tex:403`; Choquet-Bruhat 1952), **its first half cited, not proved**: « given initial data for
 the vacuum Einstein equations, there exists a GHD, and for any two GHDs of the same initial data, there exists a CGHD ». The initial data
 satisfy the constraint equations. -/
 def VacuumLocalTheory : Prop :=
@@ -122,7 +123,7 @@ variable [ConnectedSpace Sig]
 /-- **Existence of the maximal globally hyperbolic development** (Sbierski 1309.7591, Theorem 2.8, `Maximal_GHD2.tex:417`), **as printed**:
 initial data `(Sig, ḡ, k̄)` that satisfy the vacuum constraint equations, on a connected manifold of dimension `d ≥ 1`, have a globally
 hyperbolic vacuum development that is an extension of any other, unique up to an isometry commuting with the embeddings of `Sig`, itself
-unique. The two hypotheses `hex` and `huniq` are the two halves of Theorem 2.6 (Choquet-Bruhat), cited. -/
+unique. The two hypotheses `hex` and `huniq` are the two halves of Theorem 2.6 (Choquet-Bruhat): the first cited, the second `vacuumCommonDevelopment`. -/
 theorem vacuum_constraints_exists_isMaximalGHD [T2Space Sig] [SecondCountableTopology Sig] (hd : 1 ≤ finrank ℝ K)
     (hK : finrank ℝ K + 1 = finrank ℝ E) (hex : VacuumDevelopmentExists E K) (huniq : VacuumCommonDevelopment E K)
     (hD : D.SatisfiesVacuumConstraints) :

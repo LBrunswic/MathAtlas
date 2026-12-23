@@ -50,7 +50,7 @@ would state each causal lemma several times.
   C^k, a metric of class C^n and a time orientation: the `Str M` of `Causal.CBG.Geometry`. It is used only
   where the atlas is not given, as in transport and gluing; other theorems keep the atlas as an instance. Smooth
   is `k = n = ∞`, and the theorems ask `n + 1 ≤ k`. Nothing is asked of the topology of `M`, and no field
-  equation is in it (OQ-186). A property of metrics that is local and kept by isometries (`IsLocalClass`)
+  equation is in it: a class of metrics is a predicate on it, `LorentzStructure.InClass`. A property of metrics that is local and kept by isometries (`IsLocalClass`)
   passes to transported and glued structures. Structures glue on a Hausdorff preconnected space for `n ≥ 2` in
   finite dimension: the metric first, then second countability by Geroch's theorem, then the time orientation
   by a partition of unity.
@@ -194,12 +194,12 @@ gives `≪_U` (`lt_of_corner`), by the Gauss lemma and push-up. Conjugate points
 
 ## 7. What stays cited
 
-Choquet-Bruhat's local well-posedness, local existence for (4.61) and the vacuum equations' analysis are named
-hypotheses, not proofs (DEC-162). A cited fact is a structure or a predicate whose docstring gives
+The existence of a vacuum development of data that satisfy the constraints (Choquet-Bruhat) and local existence for (4.61) are named
+hypotheses, not proofs (DEC-162); uniqueness is proved for both equations. A cited fact is a structure or a predicate whose docstring gives
 the source, and the module that uses it says so in its SCOPE. Local well-posedness enters the restart
 (`Lorentz/VacuumRestart/`) as `LocalUniqueness E K P`, on a class `P` of metrics: two metrics of the class with the same
 first jet along a spacelike hypersurface, through a diffeomorphism, are isometric near each of its points. It is a theorem for the flat
-metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.
+metrics (`localUniqueness_flat`) and for the Ricci-flat ones (`vacuumLocalUniqueness`, `Lorentz/VacuumUniqueness/`).
 
 For (4.61) local uniqueness is not cited: it is a theorem near one point (`Lorentz/WaveUniqueness/`), `Quasilinear.uniqueNear` for `g` C¹ and
 `F` locally Lipschitz, `Quasilinear.smoothUniqueNear V` for all smooth `g` and `F`. The estimate has the weight `e^{-λs}` and a cut-off, and
@@ -227,7 +227,8 @@ and no basis is fixed. It serves the vacuum equations in a frame parallel along 
 system coupled with transport equations for the frame and its connection (`eventuallyEq_zero_maxwell`). That system is `reduced_system`
 (`Lorentz/VacuumReduced/`), for a metric `-dt² + h(t, y)`, `IsGaussianForm`; a smooth metric has this form in the coordinates of the normal exponential
 map (`isGaussianForm_normalExpIn`), and there two Ricci-flat metrics with the same `(ḡ, k̄)` are equal (`pullField_normalExpIn_eventuallyEq`). No gauge
-is solved for and no constraint equation is used. `VacuumLocalUniqueness` stays cited until the isometry between the manifolds is written from it.
+is solved for and no constraint equation is used. The isometry `exp(s N) ↦ exp(s N')` between the manifolds, `VacuumLocalUniqueness` and the
+second half of Sbierski's Theorem 2.6 are in `Lorentz/VacuumUniqueness/Local.lean`. What stays cited for the vacuum equation is existence, `VacuumDevelopmentExists`.
 
 A class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has
 `LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8
@@ -241,7 +242,7 @@ infinite dimension; `Metric.dchart_riemann` and `Metric.ricci_eq_curvatureIn` gi
 fields is defined in general; `covDeriv_intertwine` carries the formula through a change of chart or of frame. Signs:
 `R(u, v)w = ∇_u∇_v w - ∇_v∇_u w - ∇_[u,v] w`, `Ric(v, w) = tr (u ↦ R(u, v)w)`, signature `(-, +, …, +)`, so de Sitter space has
 `Ric = c g` with `c > 0`. `IsLocalClass` and `PassesToOpens` are proved for it; its `LocalUniqueness`,
-`VacuumLocalUniqueness` (`Lorentz/Ricci/Vacuum.lean`), is a hypothesis, cited.
+`VacuumLocalUniqueness` (`Lorentz/Ricci/Vacuum.lean`), is a hypothesis there and a theorem in `Lorentz/VacuumUniqueness/`, which imports it.
 
 The second fundamental form is `Metric.IsSpacelikeHypersurface.secondFundamentalForm` (`Lorentz/SecondFundamentalForm/`), a bilinear form on
 `T_x S`. **Sign: `k(v, w) = g(∇_v N, dι w)`, `N` the future unit normal**, so `k > 0` where the hypersurface expands to the future; Sbierski
@@ -250,8 +251,8 @@ The second fundamental form is `Metric.IsSpacelikeHypersurface.secondFundamental
 (`sameData_iff_exists_firstJetAgree`).
 
 Initial data are `InitialData K Sig`, with no spacetime (`Lorentz/InitialData.lean`), and a development of them is `IsGHD D s ι`, on the
-manifold `M` itself; Hausdorff and connected stay instance arguments. The cited hypothesis of a vacuum theorem on data is
-`VacuumCommonDevelopment E K`, Theorem 2.6 of Sbierski, second half, as printed; it is equivalent to `VacuumLocalUniqueness`
+manifold `M` itself; Hausdorff and connected stay instance arguments. The uniqueness hypothesis of a vacuum theorem on data is
+`VacuumCommonDevelopment E K`, discharged by `vacuumCommonDevelopment`: Theorem 2.6 of Sbierski, second half, as printed; it is equivalent to `VacuumLocalUniqueness`
 (`vacuumCommonDevelopment_iff`). The constraint equations are a predicate on data, `InitialData.SatisfiesVacuumConstraints`
 (`Lorentz/Constraints/`), not a field of `InitialData`. Theorem 2.6 as printed, both halves, for data that satisfy them, is `VacuumLocalTheory E K`;
 it is `VacuumDevelopmentExists E K ∧ VacuumCommonDevelopment E K` (`vacuumLocalTheory_iff`), since the data of a vacuum development satisfy

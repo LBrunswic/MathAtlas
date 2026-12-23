@@ -65,3 +65,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0057](entries/0057-warped-products.md) | pattern | Warped products `g_B + r² h`, the product manifold, and the round sphere |
 | [0058](entries/0058-lengths-in-a-near-minkowskian-chart.md) | pattern | Lengths in a near-Minkowskian chart, the diameter of a diamond, and curves through an isometric map |
 | [0059](entries/0059-neighbourhoods-of-an-acausal-hypersurface.md) | pattern | Globally hyperbolic neighbourhoods of an acausal hypersurface, and unions of developments |
+| [0060](entries/0060-uniqueness-for-the-vacuum-equations.md) | pattern | Uniqueness for the vacuum equations: what replaces the cited Theorem 2.6 |

@@ -36,8 +36,9 @@ Source: Sbierski, arXiv:1309.7591, `papers/sbierski-mghd/legacy/orig/Maximal_GHD
 * **That the isometry class of a GHD is a proper class is not stated**: in type theory `GHD E D` is in the universe above that of the
   spacetimes, but that a class is not in bijection with a set would need many distinct types of one size, and Lean does not decide whether
   two types of the same size are equal.
-  So the label of the remark is not marked. Everything else it claims is proved here, but for one sentence that needs Theorem 2.6, on the
-  uniqueness « in the strict meaning »: `VacuumLocalTheory.existsUnique_isometryClass`.
+  So the label of the remark is not marked. Everything else it claims is proved here, but for one sentence, on the
+  uniqueness « in the strict meaning »: `GHD.existsUnique_isometryClass_of_ghd` (`Lorentz/VacuumUniqueness/Theorems.lean`), for data that have a development, with
+  nothing cited; `VacuumLocalTheory.existsUnique_isometryClass`, for all data, from Theorem 2.6.
 * « The symmetry is broken in Def 2.4 » is in the types: `IsCGHDIn M M' U` asks `U : Opens M`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

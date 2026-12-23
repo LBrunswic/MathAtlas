@@ -15,7 +15,9 @@ marked. Source: Sbierski 1309.7591, Thm 2.6 (`Maximal_GHD2.tex:403–408`):
 * `localUniquenessOfData_flat`: it holds for the flat metrics: two flat developments of the same `(ḡ, k̄)` are isometric near
   each point of the hypersurface, by an isometry that commutes with the embeddings.
 
-## What remains between Thm 2.6 as printed and `LocalUniquenessOfData` for `P` = vacuum
+## From Thm 2.6 as printed to `LocalUniquenessOfData` for `P` = vacuum
+
+For the vacuum equation `LocalUniquenessOfData` is proved directly, `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`). From Thm 2.6 it follows thus:
 
 1. Nothing for the class: it is `IsRicciFlat`, and it passes to open subsets (`passesToOpens_isRicciFlat`, `Lorentz/Ricci/`).
 2. Def. 2.1 asks that `M` itself is the development, connected, and here it is the
@@ -66,8 +68,8 @@ variable (E K) in
 connected, with **the same induced metric and the same second fundamental form** for the future unit normals. Then near each
 point of `ι(Sig)` there is an isometry `f`, preserving the time orientation, with `f ∘ ι = ι'`.
 
-For `Ric = 0` it is a consequence of Sbierski's Thm 2.6 (Choquet-Bruhat 1952), cited, not proved here. Equivalent to `LocalUniqueness`
-(`localUniqueness_iff_ofData`). -/
+For `Ric = 0` it is a theorem, `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`), and the content of Sbierski's Thm 2.6, second half
+(Choquet-Bruhat 1952). Equivalent to `LocalUniqueness` (`localUniqueness_iff_ofData`). -/
 def LocalUniquenessOfData (P : ∀ (M : Type v) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M],
     Metric E M → Prop) : Prop :=
   ∀ {M N Sig : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]

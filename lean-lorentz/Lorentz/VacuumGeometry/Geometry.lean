@@ -35,13 +35,13 @@ Target T-loc-vacuum-geometry (`programme/roadmap.toml`; layer 3, model `smooth-v
 | « connected and time oriented » (l.343) | the time orientation is in the structure; connectedness is asked where `Causal.CBG` asks it |
 | dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`, both finite; `d = 0` is not excluded |
 | `Ric(g) = 0` (l.345) | replaced by the class `P`. For other equations « exactly the same proof applies », « as long as a local existence and uniqueness statement holds » (l.345) |
-| Theorem 2.6, local uniqueness | named hypothesis `LocalUniqueness E K P`, which for `Ric = 0` is a consequence of it |
+| Theorem 2.6, local uniqueness | named hypothesis `LocalUniqueness E K P`, which for `Ric = 0` is a theorem, `vacuumLocalUniqueness` |
 | a vacuum metric is vacuum on an open subset (used at l.501) | named hypothesis `PassesToOpens` |
 
 ## SCOPE (disclosed)
 
 * `P` is an arbitrary class with these properties. The class of the Ricci-flat metrics is `IsRicciFlat`, and its geometry is
-  `vacuumGeometry` (`Lorentz/Ricci/`), under `LocalUniqueness`: Theorem 2.6 is cited, not proved. Whether `LocalUniqueness` is the form of record is OQ-186, open.
+  `vacuumGeometry` (`Lorentz/Ricci/`), under `LocalUniqueness`, which is `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`).
 * The model space `E` and the spacetimes are in one universe, as `Causal.CBG.PreGeometry` asks.
 * A structure carries an atlas, not a maximal one (`Lorentz/StructureGlue/Structure`); morphisms do not see the difference.
 * For the class of all smooth metrics in dimension two `LocalUniqueness` is false (`not_localUniqueness_all`): this file

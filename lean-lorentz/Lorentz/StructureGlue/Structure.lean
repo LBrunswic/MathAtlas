@@ -33,7 +33,7 @@ time orientation.
   nonempty. `Causal.CBG.Geometry` puts these on the spaces, field by field.
 * **`man1` is redundant** when `1 ≤ k`. It is a field, as in `campaign/T-loc-vacuum-rigid/Probe.lean`, because
   the type of `g` needs it and `k` is a variable. It is a proposition, so it adds no data.
-* **No field equation.** Whether a class of metrics is part of the structure is OQ-186; see `LocalClass.lean`.
+* **No field equation.** A class of metrics is not part of the structure: it is a predicate on it, `InClass`, in `LocalClass.lean`.
 
 ## Hypothesis checklist
 

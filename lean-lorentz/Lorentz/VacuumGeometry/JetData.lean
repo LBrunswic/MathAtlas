@@ -54,7 +54,7 @@ of `N₀` along `ι₀(Sig)`.
 
 * **What is missing to Theorems 2.7 and 2.8 as printed** (for the Ricci-flat metrics see `Lorentz/Ricci/Vacuum.lean`): the
   statement for given `(ḡ, k̄)`, which is in `Lorentz/InitialData.lean`. « The same `(ḡ, k̄)` » is `SameFirstJet` (`sameData_iff_exists_firstJetAgree`,
-  `Lorentz/SecondFundamentalForm/Converse.lean`). And a first development of `(ḡ, k̄)`, Theorem 2.6, cited. The Cauchy surfaces are not missing: for a spacelike hypersurface ETT's are
+  `Lorentz/SecondFundamentalForm/Converse.lean`). And, for Theorem 2.8, a first development of `(ḡ, k̄)`, Theorem 2.6, first half, cited. The Cauchy surfaces are not missing: for a spacelike hypersurface ETT's are
   those of the timelike curves (`Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff`), the curves being piecewise smooth.
 * In Lean the class is shown to separate two first fundamental forms. That it separates two second fundamental forms is not
   tested by an example; it is in the definition, `FirstJetAgree.fderiv_eq`.

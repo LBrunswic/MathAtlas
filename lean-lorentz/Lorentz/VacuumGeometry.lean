@@ -14,7 +14,7 @@ import Lorentz.VacuumGeometry.TimelikeData
 Target T-loc-vacuum-geometry (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). No label is marked in these files.
 Sbierski (arXiv:1309.7591), Theorems 2.7 and 2.8, from the abstract theorem `Causal.CBG.cbg`, for a class `P` of smooth
 Lorentzian metrics that is local, kept by isometries, passes to open subsets, and has local uniqueness (a named hypothesis,
-which for `Ric = 0` is a consequence of Theorem 2.6).
+which for `Ric = 0` is a theorem, `vacuumLocalUniqueness`).
 
 | module | what |
 |---|---|
@@ -31,7 +31,7 @@ which for `Ric = 0` is a consequence of Theorem 2.6).
 The theorems for the class `Ric = 0` are in `Lorentz/Ricci/Vacuum.lean`.
 
 What separates these from the printed theorems: the data `(ḡ, k̄)`, with which they are in
-`Lorentz/InitialData.lean`, and Theorem 2.6, cited.
+`Lorentz/InitialData.lean`, and, for Theorem 2.8, the first half of Theorem 2.6, cited.
 The Cauchy surfaces are ETT's; `TimelikeData` has those of the paper's proofs, by timelike curves. See the SCOPE of `Maximal` and of `JetData`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

@@ -27,7 +27,7 @@ Target T-loc-vacuum-reduced-system (`programme/roadmap.toml`; layer 3, model `sm
 ## SCOPE (disclosed)
 
 * The conclusion is an equality of fields of forms on `ℝ × F`, near one point. The isometry between open sets of `M` and `N`, which `VacuumLocalUniqueness`
-  asks, is not constructed here.
+  asks, is in `Lorentz/VacuumUniqueness/Local.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

@@ -33,7 +33,7 @@ all derivatives at the points of `closure U`; the slice `S'` is a level of the t
 |---|---|
 | `M`, `M'` GHDs of the same data, `U` a CGHD | ✓ `IsCommonDevelopment`: smooth, time oriented, globally hyperbolic, `S` a Cauchy surface of `M` and `U`, `ψ(S)` one of `M'`, `ψ` an injective morphism |
 | the vacuum equation | replaced by a class `P` of metrics |
-| Thm 2.6, cited | ⚠ replaced by the named hypothesis `LocalUniqueness E K P` |
+| Thm 2.6 | ⚠ replaced by the named hypothesis `LocalUniqueness E K P`; for `Ric = 0` a theorem, `vacuumLocalUniqueness` |
 | corresponding boundary points `p ∈ ∂U`, `p' ∈ ∂ψ(U)` | ✓ carried |
 | the same dimension | ✓ carried: both modelled on `E`, of finite dimension; `dim K + 1 = dim E`, which only names a model for the slices |
 | `M`, `M'` connected, Hausdorff | ✓ carried; second countable is not asked, except in the ETT forms (`M` only) |

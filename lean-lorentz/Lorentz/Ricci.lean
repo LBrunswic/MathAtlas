@@ -17,7 +17,7 @@ Target T-lor-ricci (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). N
 | `Ricci/Class` | `IsRicciFlat`, a class of metrics; it is an `IsLocalClass` and passes to open subsets |
 | `Ricci/Examples` | Minkowski space and the flat metrics are Ricci-flat; `e^{x²} (-dt² + dx²)` is not |
 | `Ricci/Kasner` | Kasner's metrics in dimension 4: the Ricci tensor for all exponents; one that is Ricci-flat and not flat |
-| `Ricci/Vacuum` | the common extension and the maximal development of `Lorentz/VacuumGeometry` for `Ric = 0`; local uniqueness is a hypothesis, cited |
+| `Ricci/Vacuum` | the common extension and the maximal development of `Lorentz/VacuumGeometry` for `Ric = 0`; local uniqueness is a hypothesis, proved in `Lorentz/VacuumUniqueness/Local.lean` |
 
 Conventions: `R(u, v)w = ∇_u∇_v w - ∇_v∇_u w - ∇_[u,v] w`, `Ric(v, w) = tr (u ↦ R(u, v)w)`, signature `(-, +, …, +)`; those of
 Misner–Thorne–Wheeler, from memory.
@@ -30,8 +30,8 @@ Misner–Thorne–Wheeler, from memory.
 
 ## SCOPE (disclosed)
 
-That the class of the Ricci-flat metrics has local uniqueness is a consequence of the theorem of Choquet-Bruhat (1952), which is cited,
-not proved. OQ-186 is open and nothing here decides it. Schwarzschild's metric is not treated.
+That the class of the Ricci-flat metrics has local uniqueness (Choquet-Bruhat 1952) is not here: `vacuumLocalUniqueness`,
+`Lorentz/VacuumUniqueness/Local.lean`. Schwarzschild's metric is not treated.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

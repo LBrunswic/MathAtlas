@@ -1,0 +1,889 @@
+{
+ "target": "T-loc-vacuum-local-uniqueness",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The four rows deserve the mark: each Lean theorem is the printed statement on the printed definitions, with no hypothesis added and nothing cited. The findings are in texts only.",
+ "labels": [
+  {
+   "label": "mghdthm:CommonExtension",
+   "verdict": "mark",
+   "declaration": "Lorentz.GHD.exists_isExtension",
+   "faithful": true,
+   "marked_correctly": "not marked yet; the mark is in graduation",
+   "statement": "∀ M M' : GHD E D, ∃ N : GHD E D, N.IsExtension M ∧ N.IsExtension M'",
+   "notes": "N is a GHD of the same data D."
+  },
+  {
+   "label": "mghdthm:ExMCGHD",
+   "verdict": "mark",
+   "declaration": "Lorentz.GHD.existsUnique_isMCGHD",
+   "faithful": true,
+   "marked_correctly": "not marked yet; the mark is in graduation",
+   "statement": "∀ M M' : GHD E D, ∃! U : Opens M, M.IsMCGHD M' U",
+   "notes": "IsMCGHD: a CGHD of Def 2.4 of which every other CGHD of Def 2.4 is a sub-development, « U is an extension of V » being Def 2.2 for (U, g|_U, ι) and (V, g|_V, ι)."
+  },
+  {
+   "label": "mghdthm:NotMCGHD",
+   "verdict": "mark",
+   "declaration": "Lorentz.GHD.IsCGHDIn.exists_larger",
+   "faithful": true,
+   "marked_correctly": "not marked yet; the mark is in graduation",
+   "statement": "M.IsCGHDIn M' U → (∃ p p', corresponding) → (∃ U' CGHD, U < U' ∧ U' extension of U) ∧ ¬ M.IsMCGHD M' U",
+   "notes": "Both sentences of the theorem, « in particular » included."
+  },
+  {
+   "label": "mghdthm:TNDVersion",
+   "verdict": "mark",
+   "declaration": "Lorentz.GHD.IsMCGHD.not_corresponding",
+   "faithful": true,
+   "marked_correctly": "not marked yet; the mark is in graduation",
+   "statement": "M.IsMCGHD M' U → ∀ p p', ¬ corresponding",
+   "notes": ""
+  },
+  {
+   "label": "mghdthm:LocalTheory",
+   "verdict": "partial, no mark",
+   "declaration": "Lorentz.GHD.exists_isCGHD, Lorentz.vacuumCommonDevelopment",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The second half is proved, the first is not. lean_proved partial is right."
+  },
+  {
+   "label": "mghdthm:MGHD",
+   "verdict": "partial, no mark",
+   "declaration": "Lorentz.VacuumDevelopmentExists.exists_isMGHD",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Rests on the first half of Theorem 2.6, cited: OQ-186."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the four files; Probe.lean gives probe.log exactly: 56 declarations on propext, Classical.choice, Quot.sound. #print axioms run again on the four theorems on the graduated copy: the same three. No package build."
+ },
+ "checks": {
+  "1_chain": "The kernel checks every step, and the final statements do not mention the intermediate notions, so only GHD, VacuumData and Defs 2.2-3.5 bear on the marks. Read to the bottom: Metric (symmetric, signature (-,+,...,+), continuous; C^∞ by IsCkMetric), TimeOrientation (a continuous timelike field), IsRicciFlat (g C² and Ric = 0, the tensor checked in the audit of T-lor-ricci), IsDevelopmentOf (smooth topological embedding, ι^* g positive definite, codimension 1, globally hyperbolic, met exactly once by each inextendible timelike curve), secondFundamentalForm (-g(N, ∇dι), N the future unit normal), the constraint equations (audit of T-lor-constraints). The intermediate names are honest. SameDataAt: ι^*g and k at one point, both equal. IsGaussianForm: B symmetric and B(∂_t, v) = -v_t near (0,y₀), positive on K at (0,y₀): no more. eventuallyEq_of_slice: two C³ Ricci-flat such metrics with B and ∂_t B equal on the slice are equal near the point; no hidden bound or existence. IsParallelFrame: its existence is proved (exists_isParallelFrame). VacuumLocalUniqueness and VacuumCommonDevelopment are propositions, LocalUniqueness and CommonDevelopment for P = IsRicciFlat; the first asks more hypotheses of the data than the proof uses (causality, connectedness), so it is weaker than what is proved, exists_isometry_of_sameDataAt. vacuumLocalUniqueness needs E of finite dimension, disclosed. Not circular: Local.lean imports Constraints/Development, which only states propositions, and VacuumReduced, which cites nothing.",
+  "2_printed_theorems": "Dimension: the paper has d + 1, d ≥ 1 (l.343), not 3 + 1; VacuumData.one_le_finrank and GHD.finrank_add_one. Connected and time oriented (l.343), smooth (l.340): carried. Hausdorff and second countable: part of « manifold »; Hausdorff asked, second countable asked of M̄ and proved for M. Globally hyperbolic: O'Neill's, by isGHD_iff_printed. Initial data: Riemannian, connected, symmetric k̄, the two constraint equations. Universes: M̄, M, M' in one universe, the model of M̄ in any; Theorem 2.7 gives N in the same one; nothing is lost. Uniqueness: Theorem 3.4 is strict, as an open subset of M; the other three have none. Isometry classes do not enter these four. Strict theorems used: vacuum_ghd_exists_common_extension, vacuum_exists_maximal_isCommonGHD, vacuum_isCommonGHD_exists_larger, each with one hypothesis VacuumCommonDevelopment E K, discharged by vacuumCommonDevelopment; the statements of the four have no Prop hypothesis but the printed ones (#check). Not vacuous: Minkowski space, and the two Kasner developments.",
+  "3_open_questions": "OQ-186: its second part, whether a cited hypothesis may stand, does not touch the four rows: nothing is cited. Its first part, the Ricci-flat metrics as « a class of metrics », was a reading of the abstract Causal.CBG.Geometry; the printed theorems have Ric(g) = 0 itself as a clause of Def 2.1, and that definition is marked. So it does not touch them either. OQ-184: not touched. The statements use the timelike notion of the paper's proofs, and ETT's gives the same GHDs (isGHD_iff_causal, proved). The residue named in OQ-184, curves without corners only, is a reading of Def 2.1, already marked with piecewise smooth curves, which the paper uses in Cor 3.2 and Lemma 3.8; by hand the two give the same surfaces, for corners are locally finite and can be rounded off a closed set. OQ-183 is about Theorem 2.8. OQ-40 is ruled. OQ-114 is another paper. No other open row names these labels.",
+  "5_kasner": "Recomputed by hand. N = ∂_s at s = 0, k = ½ ∂_s g = p dx² + q dy² + r dz², ḡ flat; constraints: 0 - (p²+q²+r²) + (p+q+r)² = 0, k̄ constant. Riemann: R(∂_s,∂_x)∂_s = p(p-1)∂_x, not 0 for p = 2/3. Cones at y = 0, c = ρ/Λ: |s| < c and |e^s - 1| < c. The point s = log(1+c) is in the first and not in the second; s = -c is in the second and not in the first. An extension over the data between two open developments of one spacetime is the inclusion (le_of_isMorOn, by rigidity), so neither is an extension of the other. Every hypothesis of Theorem 2.7 holds, and the conclusion is not trivial.",
+  "6_theorem_3_4": "The note is right but it is not a finding on the paper: l.397 chooses Def 2.4 for CGHD before Theorem 3.4 is stated, and with it « unique » is right as printed. It goes in the row as a remark, not in paper_findings, and not to the author.",
+  "7_edits": "All 149 old strings occur once, also in order. 124 are kept, five of them with « marked » added. 23 are replaced: the edits of the four curation rows, 94 to 116, by one edit per row, whole, with the mark. 69 is replaced: it changed one of four texts that use OQ-186 for « no field equation »; all four are changed now, plus Basic.lean. 148 is in ladder_edit. After them no text of lean-lorentz, and no row of the binder or the curation of sbierski-mghd, says that uniqueness is cited (grep).",
+  "8_misc": "No maxHeartbeats and no maxRecDepth in the target. In what it stands on, one: 400000 at Lorentz/VacuumReduced/Uniqueness.lean:198, twice the default, not a concern. No duplicate declaration.",
+  "9_simulation": "On a copy outside the repository: edits, graduation in order, move. The four modules, the root Lorentz.lean and the 25 other edited strict modules compile with -DwarningAsError=true; the .toml files parse; the four marks are within the first 4000 characters of Theorems.lean. tools/ledger_curate.py, tools/binder.py and tools/registers.py were not run."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness/Examples.lean (header, instance_two_thirds), Theorems.lean (consequences_of_not_isExtension)",
+   "what": "« isometric to neither » is said without « over the data ». GHD.IsIsometric asks that the isometry commute with the embeddings; that the spacetimes are not isometric at all is not proved.",
+   "fix": "Said (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-vacuum-local-uniqueness/REPORT.json, mghdthm:ExMCGHD, findings; printed_statements",
+   "what": "A « precision » on Theorem 3.4 that the paper itself makes at l.397.",
+   "fix": "Removed from the findings, kept as a remark (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-vacuum-local-uniqueness/REPORT.json, edit 69",
+   "what": "It turned « OQ-186 is open and nothing here decides it » into an assertion in one file and left the same reference in three others.",
+   "fix": "Five factual sentences (graduation)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-vacuum-local-uniqueness/REPORT.json, edits 94 to 116",
+   "what": "They leave the four rows « Unmarked, partial » with notes of three layers of history.",
+   "fix": "Whole rows, closed and marked (graduation)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness.lean",
+   "what": "Two developments « of Kasner's data »: they are the data on a small cube of the slice.",
+   "fix": "Said (edits)."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness/Theorems.lean",
+   "old": "they have a common extension `N`, isometric to neither, and their MCGHD",
+   "new": "they have a common extension `N`, isometric to neither as a development\nof the data (`GHD.IsIsometric`), and their MCGHD"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness/Examples.lean",
+   "old": "gives a common extension, isometric to neither.",
+   "new": "gives a common extension, isometric to neither as a development of the data."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness/Examples.lean",
+   "old": "have a common extension, isometric to neither. -/",
+   "new": "have a common extension, isometric to neither\nby an isometry that commutes with the embeddings of the data (`GHD.IsIsometric`). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness.lean",
+   "old": "two developments of Kasner's data, neither an extension of the other;",
+   "new": "two developments of Kasner's data on a cube, neither an extension of the other;"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-local-uniqueness/REPORT.json",
+   "old": "\"Precision, not an error: l.487, « a unique CGHD » is strict only with the CGHDs of Def 2.4, open subsets of M, which l.397 chooses for the paper. With those of Def 2.3 it holds up to isometry only (exists_maximal_isCGHD).\"",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-local-uniqueness/REPORT.json",
+   "old": "The one precision is on « unique » in 3.4, above.",
+   "new": "« Unique » in 3.4 is right as printed: l.397 chooses the CGHDs of Def 2.4, open subsets of M. With those of Def 2.3 it would be unique up to isometry (exists_maximal_isCGHD); this is a remark, not a finding."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0060-uniqueness-for-the-vacuum-equations.md",
+   "content": "---\nid: 0060\ntitle: \"Uniqueness for the vacuum equations: what replaces the cited Theorem 2.6\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Uniqueness for `Ric = 0` is a theorem, for `E` of finite dimension: give `vacuumLocalUniqueness` where a theorem asks `VacuumLocalUniqueness E K`, `vacuumCommonDevelopment hK` where it asks `VacuumCommonDevelopment E K`. Both are in `Lorentz/VacuumUniqueness/Local.lean`, which imports the modules that state the propositions: the hypothesis can be removed downstream only.\n- On the printed definitions use `GHD.exists_isExtension` (Theorem 2.7), `GHD.existsUnique_isMCGHD` (3.4), `GHD.IsCGHDIn.exists_larger` (3.6), `GHD.IsMCGHD.not_corresponding` (3.13). They are marked and cite nothing.\n- What stays cited is existence only, `VacuumDevelopmentExists E K`. Theorem 2.8 needs it: `VacuumDevelopmentExists.exists_isMGHD`; for data that have a development, `GHD.exists_isMGHD` cites nothing.\n- Near one point, with no causality and no connectedness: `Metric.IsSpacelikeHypersurface.exists_isometry_of_sameDataAt`. `f ∘ ι = ι'` holds near the point; on all of `ι⁻¹(O)` it is proved for `ι` inducing (`exists_isometry_of_sameDataAt_of_isInducing`).\n- To show that a map is isometric from two parametrisations with the same pulled-back metric: `Metric.val_mfderiv_of_pullField_eq`.\n- `GHD.IsIsometric` asks that the isometry commute with the embeddings of the data. « Not isometric » in this sense does not say that the two spacetimes are not isometric.\n- Two developments of the same data, neither inside the other: `exists_doubleCone` in two charts with the same zero slice. To compare two open developments in one spacetime: `TimeOrientation.IsDevelopmentOf.le_of_isMorOn`.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness.lean",
+   "old": "import LorentzScaffold.VacuumUniqueness.Local\n",
+   "new": "import Lorentz.VacuumUniqueness.Local\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness.lean",
+   "old": "import LorentzScaffold.VacuumUniqueness.Theorems\n",
+   "new": "import Lorentz.VacuumUniqueness.Theorems\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness.lean",
+   "old": "import LorentzScaffold.VacuumUniqueness.Examples\n",
+   "new": "import Lorentz.VacuumUniqueness.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness/Theorems.lean",
+   "old": "import LorentzScaffold.VacuumUniqueness.Local\n",
+   "new": "import Lorentz.VacuumUniqueness.Local\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness/Examples.lean",
+   "old": "import LorentzScaffold.VacuumUniqueness.Theorems\n",
+   "new": "import Lorentz.VacuumUniqueness.Theorems\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-local-uniqueness/Probe.lean",
+   "old": "import LorentzScaffold.VacuumUniqueness\n",
+   "new": "import Lorentz.VacuumUniqueness\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness/Theorems.lean",
+   "old": "part 3. No label is marked.\nSource: Sbierski, arXiv:1309.7591, `papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`: Theorems 2.6 (`:403`), 2.7 (`:411`), 2.8 (`:417`),\n3.4 (`:485`), 3.6 (`:537`), 3.13 (`:708`).\n",
+   "new": "part 3. Certified, with nothing cited (Sbierski, *On the existence\nof a maximal Cauchy development*, arXiv:1309.7591, `papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`):\n\n* **`mghdthm:CommonExtension`** — Theorem 2.7, `:411–414`: `Lorentz.GHD.exists_isExtension`.\n* **`mghdthm:ExMCGHD`** — Theorem 3.4, `:485–490`: `Lorentz.GHD.existsUnique_isMCGHD`.\n* **`mghdthm:NotMCGHD`** — Theorem 3.6, `:537–540`: `Lorentz.GHD.IsCGHDIn.exists_larger`.\n* **`mghdthm:TNDVersion`** — Theorem 3.13, `:708–711`: `Lorentz.GHD.IsMCGHD.not_corresponding`.\n\nNot certified here: Theorems 2.6 (`:403`), whose first half is not proved, and 2.8 (`:417`), which needs it.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness/Theorems.lean",
+   "old": "> $V$ is another CGHD of $M$ and $M'$, then $U$ is an extension of $V$. (Thm 3.4)",
+   "new": "> $V$ is another CGHD of $M$ and $M'$, then $U$ is an extension of $V$. We call $U$ the \\emph{maximal common globally\n> hyperbolic development (MCGHD) of $M$ and $M'$}. (Thm 3.4)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumUniqueness.lean",
+   "old": "model `smooth-vacuum`). No label is marked. Source: Sbierski,",
+   "new": "model `smooth-vacuum`). Marked: Theorems 2.7, 3.4, 3.6 and 3.13, in `Theorems`. Source: Sbierski,"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.VacuumReduced\n",
+   "new": "import Lorentz.VacuumReduced\nimport Lorentz.VacuumUniqueness\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "theorem below that needs it.** For `d ≥ 1` it is a consequence of Theorem 2.6, the local uniqueness theorem of Choquet-Bruhat (1952):\ncited, not proved. The argument from Theorem 2.6 is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`); there are\nalso the theorems for data `(ḡ, k̄)`.\n",
+   "new": "theorem below that needs it.** It is a theorem, for `E` of finite dimension: `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`), in a module that\nimports this one; there `huniq := vacuumLocalUniqueness` removes it. It is the content of Theorem 2.6, second half (Choquet-Bruhat 1952). The theorems for data\n`(ḡ, k̄)` are in `Lorentz/InitialData.lean`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "* `minkowski_vacuum_isUniversal`: an instance, under `VacuumLocalUniqueness`.",
+   "new": "* `minkowski_vacuum_isUniversal`: an instance, under `VacuumLocalUniqueness`; without it, `minkowski_vacuum_isUniversal_of_uniqueness`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "| Theorem 2.6, local uniqueness | ⚠ `VacuumLocalUniqueness E K`, a named hypothesis |",
+   "new": "| Theorem 2.6, local uniqueness | `VacuumLocalUniqueness E K`, a hypothesis here, proved in `Lorentz/VacuumUniqueness/Local.lean` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "| `dim K + 1 = dim E`; `d = 0` is not excluded, and Theorem 2.6 does not cover it: there local uniqueness is by proper time, by hand |",
+   "new": "| `dim K + 1 = dim E`; `d = 0` is not excluded |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "* Whether `LocalUniqueness` is the form of record of the cited theorem is OQ-186, open; nothing here decides it.\n",
+   "new": "* Nothing is cited: the hypothesis `huniq` is a theorem downstream.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "/-- **Local uniqueness for the vacuum equation `Ric = 0`**, for spacetimes modelled on `E` and hypersurfaces modelled on `K`. This is a\nproposition, not a theorem of this library. For hypersurfaces of dimension at least 1 it is a consequence of Sbierski's Theorem 2.6,\nsecond half, the theorem of Choquet-Bruhat (1952), **cited, not proved**; the argument is\n`vacuumCommonDevelopment_iff` (`Lorentz/InitialData.lean`). -/",
+   "new": "/-- **Local uniqueness for the vacuum equation `Ric = 0`**, for spacetimes modelled on `E` and hypersurfaces modelled on `K`: a proposition, proved for `E` of\nfinite dimension in `Lorentz/VacuumUniqueness/Local.lean` (`vacuumLocalUniqueness`). It is equivalent to Sbierski's Theorem 2.6, second half, due to\nChoquet-Bruhat (1952): `vacuumCommonDevelopment_iff` (`Lorentz/InitialData.lean`). -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "/-- **The `Causal.CBG.Geometry` of the vacuum spacetimes**, under local uniqueness, which is cited. -/",
+   "new": "/-- **The `Causal.CBG.Geometry` of the vacuum spacetimes**, under local uniqueness, which is `vacuumLocalUniqueness`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "have a common extension. The local\nuniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_exists_common_extension",
+   "new": "have a common extension. The local\nuniqueness `huniq` (Choquet-Bruhat) is `vacuumLocalUniqueness`. -/\ntheorem vacuum_exists_common_extension"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "the maps from `M₀`. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/",
+   "new": "the maps from `M₀`. The local uniqueness `huniq` (Choquet-Bruhat) is `vacuumLocalUniqueness`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "with this first jet. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/",
+   "new": "with this first jet. The local uniqueness `huniq` (Choquet-Bruhat) is `vacuumLocalUniqueness`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "development for data `(ḡ, k̄)` is the other half of Theorem 2.6. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/",
+   "new": "development for data `(ḡ, k̄)` is the other half of Theorem 2.6. The local uniqueness `huniq` (Choquet-Bruhat) is `vacuumLocalUniqueness`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "with the same first jet have a common extension. The local uniqueness `huniq` is a hypothesis, cited. -/",
+   "new": "with the same first jet have a common extension. The local uniqueness `huniq` is `vacuumLocalUniqueness`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "by a unique map. The local\nuniqueness `huniq` is a hypothesis, cited. -/",
+   "new": "by a unique map. The local\nuniqueness `huniq` is `vacuumLocalUniqueness`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "ones (`minkowskiHalfSpace_isUniversal`). Local uniqueness in vacuum is a hypothesis, cited. -/",
+   "new": "ones (`minkowskiHalfSpace_isUniversal`). Local uniqueness in vacuum is a hypothesis here, proved downstream (`minkowski_vacuum_isUniversal_of_uniqueness`). -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "for `Ric = 0`; local uniqueness is a hypothesis, cited |",
+   "new": "for `Ric = 0`; local uniqueness is a hypothesis, proved in `Lorentz/VacuumUniqueness/Local.lean` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "That the class of the Ricci-flat metrics has local uniqueness is a consequence of the theorem of Choquet-Bruhat (1952), which is cited,\nnot proved. OQ-186 is open and nothing here decides it. Schwarzschild's metric is not treated.",
+   "new": "That the class of the Ricci-flat metrics has local uniqueness (Choquet-Bruhat 1952) is not here: `vacuumLocalUniqueness`,\n`Lorentz/VacuumUniqueness/Local.lean`. Schwarzschild's metric is not treated."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Class.lean",
+   "old": "**What is not proved.** That this class has local uniqueness (`LocalUniqueness` for this `P`) is a consequence of Sbierski 1309.7591,\nThm 2.6, the theorem of Choquet-Bruhat (1952). The theorem is cited, not proved; the argument from it is\n`CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`). Whether a\ntheorem that takes it as a hypothesis is the form of record for vacuum is OQ-186, open; nothing here decides it.\n",
+   "new": "**What is not here.** That this class has local uniqueness (`LocalUniqueness` for this `P`; Sbierski 1309.7591, Thm 2.6, second half, due to\nChoquet-Bruhat, 1952) is `vacuumLocalUniqueness`, `Lorentz/VacuumUniqueness/Local.lean`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "  `Ric = 0`. `commonDevelopment_iff_localUniqueness`: it is equivalent to `LocalUniqueness E K P`, the hypothesis of the restart.\n",
+   "new": "  `Ric = 0`, a theorem, `vacuumCommonDevelopment` (`Lorentz/VacuumUniqueness/Local.lean`). `commonDevelopment_iff_localUniqueness`: it is equivalent to\n  `LocalUniqueness E K P`, the hypothesis of the restart.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "| Theorem 2.6, second half (Choquet-Bruhat) | ⚠ `VacuumCommonDevelopment E K`, a named hypothesis, cited |",
+   "new": "| Theorem 2.6, second half (Choquet-Bruhat) | `VacuumCommonDevelopment E K`, a hypothesis here, proved in `Lorentz/VacuumUniqueness/Local.lean` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "| ⚠ `d = 0` is not excluded: for `d = 0` the hypothesis is not Theorem 2.6 (by hand it is true, by proper time) |",
+   "new": "| ⚠ `d = 0` is not excluded |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "* **Theorem 2.6 is cited, both halves.** For data satisfying the constraints its first half gives the development that Theorem 2.8\n  takes as a hypothesis.",
+   "new": "* **Theorem 2.6 is a hypothesis here.** Its second half is proved in `Lorentz/VacuumUniqueness/`; its first half is cited: for data satisfying the constraints\n  it gives the development that Theorem 2.8 takes as a hypothesis."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "* Whether this is the form of record is OQ-186, open. OQ-183 (an embedding, or a unique one) does not matter here: the maps are unique\n",
+   "new": "* OQ-183 (an embedding, or a unique one) does not matter here: the maps are unique\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "development satisfy the constraints (`vacuumLocalTheory_iff`, `Lorentz/Constraints/Development.lean`). A proposition, not a theorem of this library. -/",
+   "new": "development satisfy the constraints (`vacuumLocalTheory_iff`, `Lorentz/Constraints/Development.lean`). A proposition; for `Ric = 0` it is a theorem,\n`vacuumCommonDevelopment`, and for the flat metrics `commonDevelopment_flat`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "/-- **The cited hypothesis, in its two forms**:",
+   "new": "/-- **The hypothesis, in its two forms**:"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "/-- **Theorem 2.6 of Sbierski, second half, for the vacuum equation `Ric = 0`** (Choquet-Bruhat 1952), **cited, not proved**: any two\nglobally hyperbolic vacuum developments of the same initial data `(ḡ, k̄)` have a common one. The only cited hypothesis of\n`vacuum_ghd_exists_common_extension`; `vacuum_ghd_exists_isMaximalGHD` has one more, a development of its data. -/",
+   "new": "/-- **Theorem 2.6 of Sbierski, second half, for the vacuum equation `Ric = 0`** (Choquet-Bruhat 1952): any two globally hyperbolic vacuum developments of the\nsame initial data `(ḡ, k̄)` have a common one. A proposition, proved downstream: `vacuumCommonDevelopment` (`Lorentz/VacuumUniqueness/Local.lean`). -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "/-- The cited hypothesis is equivalent to `VacuumLocalUniqueness`, the one of `Ricci/Vacuum`. -/",
+   "new": "/-- `VacuumCommonDevelopment` is equivalent to `VacuumLocalUniqueness`, the hypothesis of `Ricci/Vacuum`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "there is one that is an extension of both. The hypothesis `huniq` is\nTheorem 2.6, second half (Choquet-Bruhat), cited. -/",
+   "new": "there is one that is an extension of both. The hypothesis `huniq`,\nTheorem 2.6, second half (Choquet-Bruhat), is `vacuumCommonDevelopment`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "itself unique. The two halves of Theorem 2.6 are hypotheses, cited: `huniq`, for\nall data, and `h₁`, the existence of one development, for `D` only. -/",
+   "new": "itself unique. The two halves of Theorem 2.6 are hypotheses: `huniq`, for\nall data, which is `vacuumCommonDevelopment`, and `h₁`, the existence of one development, for `D` only. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InitialData.lean",
+   "old": "of the flat data, under Theorem 2.6.** -/",
+   "new": "of the flat data, under Theorem 2.6, second half.** Without\nhypothesis, on the printed definitions: `minkowskiGHD_isMGHD_of_uniqueness`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+   "old": "| Theorem 2.6, second half (Choquet-Bruhat) | ⚠ `VacuumCommonDevelopment E K`, a named hypothesis, cited |",
+   "new": "| Theorem 2.6, second half (Choquet-Bruhat) | `VacuumCommonDevelopment E K`, a hypothesis here, proved in `Lorentz/VacuumUniqueness/Local.lean` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+   "old": "* Whether this is the form of record is OQ-186, open.\n",
+   "new": "* The theorems on the printed definitions, without the hypothesis, are in `Lorentz/VacuumUniqueness/Theorems.lean`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+   "old": "The hypothesis `huniq` is Theorem 2.6, second half, cited. -/",
+   "new": "The hypothesis `huniq`, Theorem 2.6, second half, is `vacuumCommonDevelopment`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+   "old": "so it is not the maximal one. `huniq` is Theorem 2.6, second half,\ncited. -/",
+   "new": "so it is not the maximal one. `huniq`, Theorem 2.6, second half, is\n`vacuumCommonDevelopment`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+   "old": "development has no corresponding boundary points. `huniq` is Theorem 2.6, second half, cited. -/",
+   "new": "development has no corresponding boundary points. `huniq`, Theorem 2.6, second half, is `vacuumCommonDevelopment`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+   "old": "conclusion of Theorem 3.6 needs it. -/",
+   "new": "conclusion of Theorem 3.6 needs it: `minkowskiGHD_halfSpace_exists_larger`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "For the metrics with `Ric = 0` it follows from Thm 2.6, due to Choquet-Bruhat (1952) and cited here, not proved. The\nargument from Thm 2.6 as printed is in Lean,",
+   "new": "For the metrics with `Ric = 0` it is a theorem, `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`), proved without Thm 2.6. It is\nequivalent to the second half of Thm 2.6, due to Choquet-Bruhat (1952); the argument from Thm 2.6 as printed is in Lean,"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "Whether this is the form of record for the marks of Thms 3.6, 3.13 and 2.7 is OQ-186, open; nothing here decides it.\n",
+   "new": "Thms 3.6, 3.13 and 2.7 in vacuum, with no such hypothesis, are in `Lorentz/VacuumUniqueness/Theorems.lean`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "and is not covered by Thm 2.6. There all metrics are locally isometric, by proper time (by hand) |",
+   "new": "and is not covered by Thm 2.6 |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "That they have local uniqueness\n  is the argument above, from Thm 2.6, cited.\n",
+   "new": "That they have local uniqueness\n  is `vacuumLocalUniqueness`, for `E` of finite dimension.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "For the metrics with `Ric = 0` this is a consequence of Sbierski's Thm 2.6 (`Maximal_GHD2.tex:403–408`), the local uniqueness\ntheorem of Choquet-Bruhat (1952), **cited, not proved here**. The argument is in the module docstring: the first jets give the\nsame `(ḡ, k̄)`. It is",
+   "new": "For the metrics with `Ric = 0` this is a theorem, `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`); it is equivalent to the second half of\nSbierski's Thm 2.6 (`Maximal_GHD2.tex:403–408`), due to Choquet-Bruhat (1952). It is"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/Restart.lean",
+   "old": "| Thm 2.6, cited | ⚠ replaced by the named hypothesis `LocalUniqueness E K P` |",
+   "new": "| Thm 2.6 | ⚠ replaced by the named hypothesis `LocalUniqueness E K P`; for `Ric = 0` a theorem, `vacuumLocalUniqueness` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart.lean",
+   "old": "with Thm 2.6 as a named hypothesis on a class of metrics.",
+   "new": "with Thm 2.6 as a named hypothesis on a class of metrics; for `Ric = 0` it is proved in\n`Lorentz/VacuumUniqueness/Local.lean`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SecondFundamentalForm/Uniqueness.lean",
+   "old": "## What remains between Thm 2.6 as printed and `LocalUniquenessOfData` for `P` = vacuum\n",
+   "new": "## From Thm 2.6 as printed to `LocalUniquenessOfData` for `P` = vacuum\n\nFor the vacuum equation `LocalUniquenessOfData` is proved directly, `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`). From Thm 2.6 it follows thus:\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SecondFundamentalForm/Uniqueness.lean",
+   "old": "For `Ric = 0` it is a consequence of Sbierski's Thm 2.6 (Choquet-Bruhat 1952), cited, not proved here. Equivalent to `LocalUniqueness`\n(`localUniqueness_iff_ofData`). -/",
+   "new": "For `Ric = 0` it is a theorem, `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`), and the content of Sbierski's Thm 2.6, second half\n(Choquet-Bruhat 1952). Equivalent to `LocalUniqueness` (`localUniqueness_iff_ofData`). -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints.lean",
+   "old": "| Theorem 2.6 as printed, a cited proposition; Theorems 2.7 and 2.8 as printed from it |",
+   "new": "| Theorem 2.6 as printed, a proposition; Theorems 2.7 and 2.8 as printed from it |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints.lean",
+   "old": "* Theorem 2.6 (Choquet-Bruhat 1952) is cited, not proved. OQ-186 is open and nothing here decides it.\n",
+   "new": "* Theorem 2.6 (Choquet-Bruhat 1952) is not proved here. Its second half is proved in `Lorentz/VacuumUniqueness/`; its first half, existence, is cited.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+   "old": "* `VacuumLocalTheory E K`: **Theorem 2.6 as printed**, both halves, for data that satisfy the constraints. A proposition, cited.\n",
+   "new": "* `VacuumLocalTheory E K`: **Theorem 2.6 as printed**, both halves, for data that satisfy the constraints. A proposition. Its second half is a theorem, so it is\n  equivalent to `VacuumDevelopmentExists E K`: `vacuumLocalTheory_iff_exists` (`Lorentz/VacuumUniqueness/Local.lean`).\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+   "old": "| Theorem 2.6 (Choquet-Bruhat 1952) | ⚠ a named hypothesis, cited |",
+   "new": "| Theorem 2.6 (Choquet-Bruhat 1952) | ⚠ a named hypothesis; the first half cited, the second proved downstream |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+   "old": "* Whether these are the forms of record is OQ-186, open.\n",
+   "new": "* Whether Theorem 2.6, first half, cited, is accepted as the hypothesis of a mark of Theorem 2.8 is OQ-186, open.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+   "old": "(`Maximal_GHD2.tex:403`; Choquet-Bruhat 1952), **cited, not proved**: « given initial data for\nthe vacuum Einstein equations, there exists a GHD, and",
+   "new": "(`Maximal_GHD2.tex:403`; Choquet-Bruhat 1952), **its first half cited, not proved**: « given initial data for\nthe vacuum Einstein equations, there exists a GHD, and"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Constraints/Development.lean",
+   "old": "unique. The two hypotheses `hex` and `huniq` are the two halves of Theorem 2.6 (Choquet-Bruhat), cited. -/",
+   "new": "unique. The two hypotheses `hex` and `huniq` are the two halves of Theorem 2.6 (Choquet-Bruhat): the first cited, the second `vacuumCommonDevelopment`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean",
+   "old": "* `vacuumLocalTheory_iff_ghd`: **Theorem 2.6 on the printed definitions** is `VacuumLocalTheory E K`; a proposition, cited.\n",
+   "new": "* `vacuumLocalTheory_iff_ghd`: **Theorem 2.6 on the printed definitions** is `VacuumLocalTheory E K`; a proposition, whose first half is cited. Its second half is\n  proved in `Lorentz/VacuumUniqueness/`, and there Theorems 2.7, 3.4, 3.6 and 3.13 have no cited hypothesis (`GHD.exists_isExtension`, `GHD.existsUnique_isMCGHD`,\n  `GHD.IsCGHDIn.exists_larger`, `GHD.IsMCGHD.not_corresponding`).\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean",
+   "old": "| Theorem 2.6 (Choquet-Bruhat 1952) | ⚠ `VacuumLocalTheory E K`, a named hypothesis, cited; as printed |",
+   "new": "| Theorem 2.6 (Choquet-Bruhat 1952) | ⚠ `VacuumLocalTheory E K`, a named hypothesis, as printed; only its first half is cited |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean",
+   "old": "* Whether Theorem 2.6, cited, is accepted as the hypothesis of the marks is OQ-186, open.\n",
+   "new": "* Whether Theorem 2.6, first half, cited, is accepted as the hypothesis of a mark of Theorem 2.8 is OQ-186, open. The other theorems do not depend on it.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean",
+   "old": "Theorem 2.7, `Maximal_GHD2.tex:411`), from Theorem 2.6, cited. -/",
+   "new": "Theorem 2.7, `Maximal_GHD2.tex:411`), from Theorem 2.6. With no hypothesis: `GHD.exists_isExtension`. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean",
+   "old": "Theorem 3.4, `Maximal_GHD2.tex:485`), from Theorem 2.6,\ncited: there is a unique",
+   "new": "Theorem 3.4, `Maximal_GHD2.tex:485`), from Theorem 2.6\n(with no hypothesis: `GHD.existsUnique_isMCGHD`): there is a unique"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean",
+   "old": "`Maximal_GHD2.tex:537`), from Theorem 2.6, cited: if a CGHD",
+   "new": "`Maximal_GHD2.tex:537`), from Theorem 2.6 (with no hypothesis: `GHD.IsCGHDIn.exists_larger`): if a CGHD"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean",
+   "old": "`Maximal_GHD2.tex:708`), from Theorem 2.6, cited: the MCGHD of `M` and `M'` has no corresponding boundary\npoints. -/",
+   "new": "`Maximal_GHD2.tex:708`), from Theorem 2.6 (with no hypothesis: `GHD.IsMCGHD.not_corresponding`): the MCGHD of `M` and `M'`\nhas no corresponding boundary points. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Examples.lean",
+   "old": "* `minkowskiGHD_isMGHD`: Minkowski space is the maximal GHD of the flat data, under Theorem 2.6, cited.\n",
+   "new": "* `minkowskiGHD_isMGHD`: Minkowski space is the maximal GHD of the flat data, under Theorem 2.6; without it, `minkowskiGHD_isMGHD_of_uniqueness`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Examples.lean",
+   "old": "/-- **Minkowski space is the maximal GHD of the flat data**, under Theorem 2.6, cited. -/",
+   "new": "/-- **Minkowski space is the maximal GHD of the flat data**, under Theorem 2.6. With nothing cited: `minkowskiGHD_isMGHD_of_uniqueness`\n(`Lorentz/VacuumUniqueness/Examples.lean`). -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Remark.lean",
+   "old": "but for one sentence that needs Theorem 2.6, on the\n  uniqueness « in the strict meaning »: `VacuumLocalTheory.existsUnique_isometryClass`.",
+   "new": "but for one sentence, on the\n  uniqueness « in the strict meaning »: `GHD.existsUnique_isometryClass_of_ghd` (`Lorentz/VacuumUniqueness/Theorems.lean`), for data that have a development, with\n  nothing cited; `VacuumLocalTheory.existsUnique_isometryClass`, for all data, from Theorem 2.6."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions.lean",
+   "old": "on these definitions, from Theorem 2.6 as printed, cited.",
+   "new": "on these definitions, from Theorem 2.6 as printed; without this hypothesis, but for\n  Theorem 2.8, in `Lorentz/VacuumUniqueness/Theorems.lean`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "which for `Ric = 0` is a consequence of Theorem 2.6).",
+   "new": "which for `Ric = 0` is a theorem, `vacuumLocalUniqueness`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "`Lorentz/InitialData.lean`, and Theorem 2.6, cited.",
+   "new": "`Lorentz/InitialData.lean`, and, for Theorem 2.8, the first half of Theorem 2.6, cited."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Geometry.lean",
+   "old": "| named hypothesis `LocalUniqueness E K P`, which for `Ric = 0` is a consequence of it |",
+   "new": "| named hypothesis `LocalUniqueness E K P`, which for `Ric = 0` is a theorem, `vacuumLocalUniqueness` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Geometry.lean",
+   "old": "under `LocalUniqueness`: Theorem 2.6 is cited, not proved. Whether `LocalUniqueness` is the form of record is OQ-186, open.",
+   "new": "under `LocalUniqueness`, which is `vacuumLocalUniqueness` (`Lorentz/VacuumUniqueness/Local.lean`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/JetData.lean",
+   "old": "And a first development of `(ḡ, k̄)`, Theorem 2.6, cited.",
+   "new": "And, for Theorem 2.8, a first development of `(ḡ, k̄)`, Theorem 2.6, first half, cited."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean",
+   "old": "* `LocalUniqueness` is a hypothesis; whether its form is that of record for vacuum is OQ-186, open. It is proved for the flat\n  metrics (`localUniqueness_flat`);",
+   "new": "* `LocalUniqueness` is a hypothesis. It is proved for `Ric = 0` (`vacuumLocalUniqueness`, `Lorentz/VacuumUniqueness/Local.lean`) and for the flat\n  metrics (`localUniqueness_flat`);"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumReduced.lean",
+   "old": "* `VacuumLocalUniqueness` is not proved: the isometry between open sets of the two manifolds is not constructed.\n",
+   "new": "* The isometry between open sets of the two manifolds, and `VacuumLocalUniqueness`, are in `Lorentz/VacuumUniqueness/Local.lean`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumReduced/NormalCoordinates.lean",
+   "old": "The isometry between open sets of `M` and `N`, which `VacuumLocalUniqueness`\n  asks, is not constructed here.",
+   "new": "The isometry between open sets of `M` and `N`, which `VacuumLocalUniqueness`\n  asks, is in `Lorentz/VacuumUniqueness/Local.lean`."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "for the Ricci-flat metrics it is Theorem 2.6, cited; for the flat ones it is proved;",
+   "new": "for the Ricci-flat metrics it is proved in `Lorentz.VacuumUniqueness.*`, for the flat ones here;"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "where local uniqueness (Choquet-Bruhat, cited) is the only hypothesis left on the class |",
+   "new": "where local uniqueness is the only hypothesis left on the class; it is proved in `Lorentz.VacuumUniqueness.*` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "the hypothesis is the uniqueness half of Theorem 2.6 (Choquet-Bruhat), cited, as printed, and equivalent to `LocalUniqueness`;",
+   "new": "the hypothesis is the uniqueness half of Theorem 2.6 (Choquet-Bruhat), as printed, equivalent to `LocalUniqueness`, and proved in `Lorentz.VacuumUniqueness.*`;"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "for `Ric = 0`, under the uniqueness half of Theorem 2.6, cited |",
+   "new": "for `Ric = 0`, under the uniqueness half of Theorem 2.6, proved in `Lorentz.VacuumUniqueness.*` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Theorem 2.6 as printed, a cited proposition (`VacuumLocalTheory`),",
+   "new": "Theorem 2.6 as printed, a proposition whose first half, existence, is cited (`VacuumLocalTheory`),"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Theorems 2.7, 2.8, 3.4, 3.6, 3.13 on these definitions, under Theorem 2.6 as printed, cited |",
+   "new": "Theorems 2.7, 2.8, 3.4, 3.6, 3.13 on these definitions, under Theorem 2.6 as printed; without this hypothesis, but for 2.8, in `Lorentz.VacuumUniqueness.*` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "no isometry between manifolds yet; Kasner's metric in proper time as a test |\n",
+   "new": "the isometry is in `Lorentz.VacuumUniqueness.*`; Kasner's metric in proper time as a test |\n| `Lorentz.VacuumUniqueness.*` | uniqueness for the vacuum equations, nothing cited: two smooth Ricci-flat metrics with the same `(ḡ, k̄)` near a point of a spacelike hypersurface are isometric near it, and conversely; Sbierski 1309.7591, Theorem 2.6, second half (Choquet-Bruhat), `vacuumCommonDevelopment`, and Theorems 2.7, 3.4, 3.6, 3.13 as printed, marked; Theorem 2.8 for data that have a development, the existence of one staying cited; two developments of Kasner's data on a cube, neither an extension of the other; Minkowski space is the maximal vacuum development of the flat data |\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "Choquet-Bruhat's local well-posedness, local existence for (4.61) and the vacuum equations' analysis are named\nhypotheses, not proofs (DEC-162).",
+   "new": "The existence of a vacuum development of data that satisfy the constraints (Choquet-Bruhat) and local existence for (4.61) are named\nhypotheses, not proofs (DEC-162); uniqueness is proved for both equations."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.",
+   "new": "metrics (`localUniqueness_flat`) and for the Ricci-flat ones (`vacuumLocalUniqueness`, `Lorentz/VacuumUniqueness/`)."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "`VacuumLocalUniqueness` stays cited until the isometry between the manifolds is written from it.",
+   "new": "The isometry `exp(s N) ↦ exp(s N')` between the manifolds, `VacuumLocalUniqueness` and the\nsecond half of Sbierski's Theorem 2.6 are in `Lorentz/VacuumUniqueness/Local.lean`. What stays cited for the vacuum equation is existence, `VacuumDevelopmentExists`."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "`VacuumLocalUniqueness` (`Lorentz/Ricci/Vacuum.lean`), is a hypothesis, cited.",
+   "new": "`VacuumLocalUniqueness` (`Lorentz/Ricci/Vacuum.lean`), is a hypothesis there and a theorem in `Lorentz/VacuumUniqueness/`, which imports it."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "The cited hypothesis of a vacuum theorem on data is\n`VacuumCommonDevelopment E K`,",
+   "new": "The uniqueness hypothesis of a vacuum theorem on data is\n`VacuumCommonDevelopment E K`, discharged by `vacuumCommonDevelopment`:"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0032-the-ricci-tensor.md",
+   "old": "Local uniqueness stays a hypothesis, VacuumLocalUniqueness.",
+   "new": "Its local uniqueness, VacuumLocalUniqueness, is vacuumLocalUniqueness (Lorentz/VacuumUniqueness/Local.lean)."
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0032-the-ricci-tensor.md",
+   "old": "each under VacuumLocalUniqueness.",
+   "new": "each under VacuumLocalUniqueness: give it vacuumLocalUniqueness."
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0035-initial-data-and-their-developments.md",
+   "old": "- The cited hypothesis of a vacuum theorem on data is VacuumCommonDevelopment E K, Theorem 2.6 of Sbierski, second half, as printed. It is equivalent",
+   "new": "- The uniqueness hypothesis of a vacuum theorem on data is VacuumCommonDevelopment E K, Theorem 2.6 of Sbierski, second half, as printed; it is a theorem, vacuumCommonDevelopment hK. It is equivalent"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0036-the-constraint-equations.md",
+   "old": "- To cite Theorem 2.6 of Sbierski as printed, take VacuumLocalTheory E K. vacuumLocalTheory_iff splits it into VacuumDevelopmentExists and VacuumCommonDevelopment, for d ≥ 1.",
+   "new": "- To cite the existence half of Theorem 2.6 of Sbierski, take VacuumDevelopmentExists E K; the other half is proved (vacuumLocalTheory_iff_exists). Both, as printed, are VacuumLocalTheory E K, for d ≥ 1."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.VacuumLocalTheory\", ",
+   "new": "decls = [\"Lorentz.VacuumLocalTheory\", \"Lorentz.vacuumCommonDevelopment\", \"Lorentz.GHD.exists_isCGHD\", \"Lorentz.vacuumLocalTheory_iff_exists\", \"Lorentz.vacuumLocalUniqueness\", \"Lorentz.Metric.IsSpacelikeHypersurface.exists_isometry_of_sameDataAt\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "extra_lean_files = [\"../lean-lorentz/Lorentz/Constraints/D",
+   "new": "extra_lean_files = [\"../lean-lorentz/Lorentz/VacuumUniqueness/Local.lean\", \"../lean-lorentz/Lorentz/VacuumUniqueness/Theorems.lean\", \"../lean-lorentz/Lorentz/Constraints/D"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "lean_proved_override = \"none\"",
+   "new": "lean_proved_override = \"partial\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "notes = \"Unmarked, stated and not proved, being cited (T-cur-sbierski-layer1, 2026-11-21): its ETT",
+   "new": "notes = \"Unmarked, partial: the second half is proved, the first half, existence, is stated and cited (T-loc-vacuum-local-uniqueness, 2026-12-23). « For any two GHDs of the same initial data, there exists a CGHD » is Lorentz.GHD.exists_isCGHD, on the printed definitions, and Lorentz.vacuumCommonDevelopment, with nothing cited; so the theorem is equivalent to its first half, Lorentz.VacuumDevelopmentExists (Lorentz.vacuumLocalTheory_iff_exists). Its ETT"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "is the proposition Lorentz.VacuumCommonDevelopment (T-loc-vacuum-initial-data), cited, not proved, and equivalent to",
+   "new": "is the proposition Lorentz.VacuumCommonDevelopment (T-loc-vacuum-initial-data), equivalent to"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "is the proposition Lorentz.VacuumLocalTheory (T-lor-constraints), stated and not proved: the paper cites it, and so does Lean, hence lean_proved none.",
+   "new": "is the proposition Lorentz.VacuumLocalTheory (T-lor-constraints), not proved."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.VacuumLocalTheory.ghd_exists_isM",
+   "new": "decls = [\"Lorentz.VacuumDevelopmentExists.exists_isMGHD\", \"Lorentz.GHD.exists_isMGHD\", \"Lorentz.VacuumLocalTheory.ghd_exists_isM"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "\"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/Constraints/Development.lean\", \"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/B",
+   "new": "\"../lean-lorentz/Lorentz/VacuumUniqueness/Theorems.lean\", \"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/Constraints/Development.lean\", \"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/B"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "(Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). For Ric = 0: Lorentz.vacuum_exists_i",
+   "new": "(Lorentz.LocalUniqueness, a named hypothesis, proved for Ric = 0, Lorentz.vacuumLocalUniqueness, and for the flat metrics, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). For Ric = 0: Lorentz.vacuum_exists_i"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "local uniqueness is the only hypothesis left on the class. For the data (ḡ, k̄) (T-loc-vacuum-initial-data): Lorentz.vacuum_ghd_exists_i",
+   "new": "local uniqueness, a hypothesis there, is Lorentz.vacuumLocalUniqueness. For the data (ḡ, k̄) (T-loc-vacuum-initial-data): Lorentz.vacuum_ghd_exists_i"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "under two hypotheses: Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited, and one development",
+   "new": "under two hypotheses: Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, now a theorem (Lorentz.vacuumCommonDevelopment), and one development"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "under one named hypothesis, Thm 2.6 as printed, cited. Its",
+   "new": "under one named hypothesis, Thm 2.6 as printed. Its"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Missing for a mark: the ruling OQ-186, on Thm 2.6 as the cited hypothesis.",
+   "new": "Missing for a mark: the first half of Thm 2.6, the existence of a development, the only thing cited (T-loc-vacuum-local-uniqueness, 2026-12-23): a proof, or the ruling OQ-186 on it as the hypothesis."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "from Thm 2.6 as printed, cited; this is the declaration to mark if OQ-186 is ruled yes.\"\n\n[[row]]\nlabel = \"mghdl",
+   "new": "from Thm 2.6 as printed; Lorentz.VacuumDevelopmentExists.exists_isMGHD, from its first half only, the declaration to mark if OQ-186 is ruled yes; Lorentz.GHD.exists_isMGHD, with nothing cited, for initial data that have a development.\"\n\n[[row]]\nlabel = \"mghdl"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.GHD.i",
+   "new": "decls = [\"Lorentz.GHD.existsUnique_isometryClass_of_ghd\", \"Lorentz.GHD.i"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "\"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"C",
+   "new": "\"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/VacuumUniqueness/Theorems.lean\", \"C"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "The uniqueness of the MGHD on classes needs Thm 2.6, cited (existsUnique_isometryClass).",
+   "new": "The uniqueness of the MGHD on classes, for initial data that have a development: Lorentz.GHD.existsUnique_isometryClass_of_ghd, nothing cited (T-loc-vacuum-local-uniqueness); for all data, from Thm 2.6 (existsUnique_isometryClass)."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "hypothesis (Lorentz.LocalUniqueness): for Ric = 0 it is Thm 2.6, cited; for flat metrics a theorem\n# (Lorentz.localUniqueness_flat). So `proves` slice_restart, at smooth-vacuum, is under that hypothesis, and the\n# class",
+   "new": "hypothesis (Lorentz.LocalUniqueness), a theorem for Ric = 0 (Lorentz.vacuumLocalUniqueness; T-loc-vacuum-local-uniqueness,\n# 2026-12-23) and for flat metrics (Lorentz.localUniqueness_flat). So `proves` slice_restart, at smooth-vacuum, cites nothing; the\n# class"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "in Lean only for\n# data given by a first jet (Lorentz.dataLocalUniqueness_jetClass), and the smooth-vacuum entries that prove it name\n# their target, T-loc-vacuum-local-uniqueness (2026-12-23), since when no row has an `open_localisation`.",
+   "new": "in Lean for\n# the vacuum developments of given data (ḡ, k̄) (Lorentz.vacuum_dataLocalUniqueness; T-loc-vacuum-local-uniqueness, 2026-12-23) and for\n# data given by a first jet (Lorentz.dataLocalUniqueness_jetClass); no row has an `open_localisation`."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 2.6 (Maximal_GHD2.tex:403), cited. It is",
+   "new": "note = \"Thm 2.6 (Maximal_GHD2.tex:403); its second half proved, its first half, existence, cited. It is"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "The theorem itself stays cited; as printed,",
+   "new": "As printed,"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, cited until now. It has a target, T-loc-vacuum-local-uniqueness: in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by the energy estimate of Lorentz.WaveUniqueness, with no existence theorem and no gauge to solve for (argued, not in Lean). The first half, existence, has no target.",
+   "new": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, proved since 2026-12-23 (Lorentz.vacuumCommonDevelopment, Lorentz.vacuum_dataLocalUniqueness; T-loc-vacuum-local-uniqueness): in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by an energy estimate, with no existence theorem and no gauge to solve for. The first half, existence, stays cited and has no target; the theorem is equivalent to it (Lorentz.vacuumLocalTheory_iff_exists)."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"T-loc-vacuum-local-uniqueness\"]\n\n",
+   "new": "\"Lorentz.vacuumLocalUniqueness\", \"Lorentz.vacuumCommonDevelopment\", \"Lorentz.vacuum_dataLocalUniqueness\", \"Lorentz.GHD.exists_isCGHD\"]\n\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, cited until now. It has a target, T-loc-vacuum-local-uniqueness: in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by the energy estimate of Lorentz.WaveUniqueness, with no existence theorem and no gauge to solve for (argued, not in Lean). With it the row, as printed, cites nothing. In open_localisation until 2026-12-23, with this reason: data_local_uniqueness is the ladder's edge hypothesis (Causal.CBG.DataLocalUniqueness; T-lad-development-nodes, 98df92a9); in Lean only for data given by a first jet along the hypersurface, under Lorentz.LocalUniqueness (Lorentz.dataLocalUniqueness_jetClass; with no hypothesis for the flat metrics). S",
+   "new": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, proved since 2026-12-23 (Lorentz.vacuumCommonDevelopment, Lorentz.vacuum_dataLocalUniqueness; T-loc-vacuum-local-uniqueness): in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by an energy estimate, with no existence theorem and no gauge to solve for. As printed, nothing cited, marked: Lorentz.GHD.exists_isExtension. In open_localisation until 2026-12-23, with this reason: data_local_uniqueness is the ladder's edge hypothesis (Causal.CBG.DataLocalUniqueness; T-lad-development-nodes, 98df92a9); in Lean only for data given by a first jet along the hypersurface, under Lorentz.LocalUniqueness (Lorentz.dataLocalUniqueness_jetClass; with no hypothesis for the flat metrics). S"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "under Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited, and Lorentz.VacuumLocalTheory.exists_common_extension, from Thm 2.6 as printed (unmarked, OQ-186).",
+   "new": "under Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, a theorem, and Lorentz.VacuumLocalTheory.exists_common_extension, from Thm 2.6 as printed."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": " Smooth-vacuum cites it (Thm 2.6).\"",
+   "new": "\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"T-loc-vacuum-local-uniqueness\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\",",
+   "new": "\"Lorentz.GHD.exists_isExtension\", \"Lorentz.vacuum_dataLocalUniqueness\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\","
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, cited until now. It has a target, T-loc-vacuum-local-uniqueness: in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by the energy estimate of Lorentz.WaveUniqueness, with no existence theorem and no gauge to solve for (argued, not in Lean). The first half, t",
+   "new": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, proved since 2026-12-23 (Lorentz.vacuumCommonDevelopment, Lorentz.vacuum_dataLocalUniqueness; T-loc-vacuum-local-uniqueness): in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by an energy estimate, with no existence theorem and no gauge to solve for. So Thm 2.8 follows from the first half of Thm 2.6 alone (Lorentz.VacuumDevelopmentExists.exists_isMGHD). The first half, t"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "from Thm 2.6 as printed, cited (unmarked, OQ-186);",
+   "new": "from Thm 2.6 as printed, whose first half is cited (unmarked, OQ-186);"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"T-loc-vacuum-local-uniqueness\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flatG",
+   "new": "\"Lorentz.VacuumDevelopmentExists.exists_isMGHD\", \"Lorentz.GHD.exists_isMGHD\", \"Lorentz.vacuum_dataLocalUniqueness\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flatG"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, cited until now. It has a target, T-loc-vacuum-local-uniqueness: in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by the energy estimate of Lorentz.WaveUniqueness, with no existence theorem and no gauge to solve for (argued, not in Lean). With it the row, as printed, cites nothing. In open_localisation until 2026-12-23, with this reason: data_local_uniqueness is the ladder's edge hypothesis (Causal.CBG.DataLocalUniqueness; T-lad-development-nodes, 98df92a9); in Lean only for data given by a first jet along the hypersurface, under Lorentz.LocalUniqueness (Lorentz.dataLocalUniqueness_jetClass; with no hypothesis for the flat metrics). I",
+   "new": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, proved since 2026-12-23 (Lorentz.vacuumCommonDevelopment, Lorentz.vacuum_dataLocalUniqueness; T-loc-vacuum-local-uniqueness): in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by an energy estimate, with no existence theorem and no gauge to solve for. As printed, nothing cited, marked: Lorentz.GHD.existsUnique_isMCGHD. In open_localisation until 2026-12-23, with this reason: data_local_uniqueness is the ladder's edge hypothesis (Causal.CBG.DataLocalUniqueness; T-lad-development-nodes, 98df92a9); in Lean only for data given by a first jet along the hypersurface, under Lorentz.LocalUniqueness (Lorentz.dataLocalUniqueness_jetClass; with no hypothesis for the flat metrics). I"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"T-loc-vacuum-local-uniqueness\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"c",
+   "new": "\"Lorentz.GHD.existsUnique_isMCGHD\", \"Lorentz.vacuum_dataLocalUniqueness\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"c"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, cited until now. It has a target, T-loc-vacuum-local-uniqueness: in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by the energy estimate of Lorentz.WaveUniqueness, with no existence theorem and no gauge to solve for (argued, not in Lean). With it the row, as printed, cites nothing.\"\n[[bind.geometric]]\nmodel = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"s",
+   "new": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, proved since 2026-12-23 (Lorentz.vacuumCommonDevelopment, Lorentz.vacuum_dataLocalUniqueness; T-loc-vacuum-local-uniqueness): in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by an energy estimate, with no existence theorem and no gauge to solve for. As printed, nothing cited, marked: Lorentz.GHD.IsCGHDIn.exists_larger.\"\n[[bind.geometric]]\nmodel = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"s"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "For P = Ricci-flat the hypothesis is equivalent to Thm 2.6, second half, cited (Lorentz.vacuumCommonDevelopment_iff); OQ-186 asks whether this is the form of record;",
+   "new": "For P = Ricci-flat the hypothesis is equivalent to Thm 2.6, second half (Lorentz.vacuumCommonDevelopment_iff), and is a theorem (Lorentz.vacuumLocalUniqueness);"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, cited until now. It has a target, T-loc-vacuum-local-uniqueness: in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by the energy estimate of Lorentz.WaveUniqueness, with no existence theorem and no gauge to solve for (argued, not in Lean). With it the row, as printed, cites nothing.\"\n[[bind.geometric]]\nmodel = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"r",
+   "new": "data_local_uniqueness at smooth-vacuum is the second half of Thm 2.6, proved since 2026-12-23 (Lorentz.vacuumCommonDevelopment, Lorentz.vacuum_dataLocalUniqueness; T-loc-vacuum-local-uniqueness): in a frame parallel along the normal geodesics the vacuum equation is a system of transport equations and a symmetric hyperbolic one for the curvature, and uniqueness follows by an energy estimate, with no existence theorem and no gauge to solve for. As printed, nothing cited, marked: Lorentz.GHD.IsMCGHD.not_corresponding.\"\n[[bind.geometric]]\nmodel = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"r"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"T-loc-vacuum-local-uniqueness\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"g",
+   "new": "\"Lorentz.vacuumLocalUniqueness\", \"Lorentz.GHD.IsCGHDIn.exists_larger\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"g"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"T-loc-vacuum-local-uniqueness\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\"]",
+   "new": "\"Lorentz.vacuumLocalUniqueness\", \"Lorentz.GHD.IsMCGHD.not_corresponding\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\"]"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/StructureGlue/LocalClass.lean",
+   "old": "OQ-186, whether and how the vacuum equation\nenters the structures, is open, and nothing here decides it.",
+   "new": "the structures of a class are\n`LorentzStructure.InClass`, and `Lorentz.classPreGeometry` for `Causal.CBG`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/StructureGlue/Structure.lean",
+   "old": "* **No field equation.** Whether a class of metrics is part of the structure is OQ-186; see `LocalClass.lean`.",
+   "new": "* **No field equation.** A class of metrics is not part of the structure: it is a predicate on it, `InClass`, in `LocalClass.lean`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/IsometryRigid/Morphism.lean",
+   "old": "without a field equation (OQ-186).",
+   "new": "without a field equation."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "no field\n  equation is in it (OQ-186). A property",
+   "new": "no field\n  equation is in it: a class of metrics is a predicate on it, `LorentzStructure.InClass`. A property"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PrintedDefinitions/Basic.lean",
+   "old": "* Nothing here uses Theorem 2.6, so nothing depends on OQ-186. Nor on OQ-184: `isGHD_iff_causal`.",
+   "new": "* Nothing here uses Theorem 2.6. Nor does anything depend on OQ-184: `isGHD_iff_causal`."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:CommonExtension\"\ndecls = [\"Lorentz.VacuumLocalTheory.ghd_exists_isExtension\", \"Lorentz.VacuumLocalTheory.exists_common_extension\", \"Lorentz.vacuum_ghd_exists_common_extension\", \"Lorentz.ghd_exists_common_extension\", \"Lorentz.vacuum_paperDev_exists_common_extension\", \"Lorentz.vacuum_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/Constraints/Development.lean\", \"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Ppcm.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 (T-loc-vacuum-geometry, lean-lorentz): Lorentz.classDev_exists_common_extension: two developments of one spacetime M₀, not of data (ḡ, k̄), have a common extension, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). For Ric = 0: Lorentz.vacuum_exists_common_extension, over a spacetime, Lorentz.vacuum_jetClass_exists_common_extension, for a first jet, and Lorentz.vacuum_paperDev_exists_common_extension, the same with the Cauchy surfaces of the paper's proofs, by timelike curves; local uniqueness is the only hypothesis left on the class. For the data (ḡ, k̄) (T-loc-vacuum-initial-data): Lorentz.vacuum_ghd_exists_common_extension is the printed statement under one named hypothesis, Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, as printed, cited; Lorentz.VacuumLocalTheory.exists_common_extension, the same from Thm 2.6 as printed (T-lor-constraints). Its Cauchy surfaces are those of the inextendible timelike curves, so OQ-184 does not matter. Missing for a mark: the ruling OQ-186. On the definitions as printed (T-loc-vacuum-definitions): Lorentz.VacuumLocalTheory.ghd_exists_isExtension, from Thm 2.6 as printed, cited; this is the declaration to mark if OQ-186 is ruled yes.\"\n",
+   "new": "label = \"mghdthm:CommonExtension\"\ndecls = [\"Lorentz.GHD.exists_isExtension\", \"Lorentz.VacuumLocalTheory.ghd_exists_isExtension\", \"Lorentz.VacuumLocalTheory.exists_common_extension\", \"Lorentz.vacuum_ghd_exists_common_extension\", \"Lorentz.ghd_exists_common_extension\", \"Lorentz.vacuum_paperDev_exists_common_extension\", \"Lorentz.vacuum_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumUniqueness/Local.lean\", \"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/Constraints/Development.lean\", \"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Ppcm.lean\", \"Causal/GluingHausdorff.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-vacuum-local-uniqueness, 2026-12-23; AUDIT-1): Lorentz.GHD.exists_isExtension, on the definitions as printed: two GHDs M, M' of the same initial data (Lorentz.VacuumData, any d ≥ 1) have a common extension N, a GHD of these data. The Cauchy surfaces are those of Def 2.1, for the inextendible piecewise smooth timelike curves; ETT's give the same developments (Lorentz.isGHD_iff_causal), so OQ-184 does not matter. Ric(g) = 0 is a clause of the definition (Lorentz.GHD.isRicciFlat) and nothing is cited, so OQ-186 does not matter. With a hypothesis, now a theorem (Lorentz.vacuumCommonDevelopment, Thm 2.6, second half): Lorentz.vacuum_ghd_exists_common_extension, and from Thm 2.6 as printed Lorentz.VacuumLocalTheory.ghd_exists_isExtension and exists_common_extension. Other forms: over a spacetime in place of data, for a class of metrics with local uniqueness, Lorentz.classDev_exists_common_extension; for data given by a first jet, Lorentz.jetClass_exists_common_extension; for the flat metrics, Lorentz.flat_exists_common_extension. Layer 1: the ETT argument, over a Causal.CBG.Geometry, with the localisation properties as hypotheses (the binder's ett names).\"\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:ExMCGHD\"\ndecls = [\"Lorentz.VacuumLocalTheory.ghd_existsUnique_isMCGHD\", \"Lorentz.vacuum_exists_maximal_isCommonGHD\", \"Lorentz.exists_maximal_isCommonGHD\", \"Causal.CBG.exists_mcghd\", \"Causal.CBG.mcghd_unique\", \"Causal.CBG.cauchy_pgcd_geometry\", \"Causal.isCauchyInclusion_iSup\", \"Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn\", \"Causal.Causality.inextensible_ordConnectedComponent_of_le\", \"Causal.isCauchyInclusion_iSup_of_secondCountable\", \"Causal.isCauchyInclusion_sSup_of_secondCountable\", \"Causal.isCauchyInclusion_iSup_of_common_of_secondCountable\", \"Causal.Causality.isCauchySurfaceOn_iSup_of_secondCountable\", \"Causal.IsCauchyInclusion.causallyConvexIn_of_secondCountable\", \"Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn_of_secondCountable\", \"Causal.timelikeLine_cExtConnexe_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/CausalConvex.lean\", \"Causal/CBG/Pgcd.lean\", \"Causal/CExtConnexeSecondCountable.lean\", \"Causal/CurveComponents.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: data_local_uniqueness. Second countable forms (T-abs-c-ext-connexe-second-countable, 2026-11-22, DEC-190): hDext / hext discharged on second countable spaces (Causal.CExtConnexeSecondCountable). In vacuum, for the data (ḡ, k̄): Lorentz.vacuum_exists_maximal_isCommonGHD, the printed statement under one named hypothesis, Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited, which gives the first common development. Missing for a mark: the ruling OQ-186. On the definitions as printed (T-loc-vacuum-definitions): Lorentz.VacuumLocalTheory.ghd_existsUnique_isMCGHD, from Thm 2.6 as printed, cited; this is the declaration to mark if OQ-186 is ruled yes.\"\n",
+   "new": "label = \"mghdthm:ExMCGHD\"\ndecls = [\"Lorentz.GHD.existsUnique_isMCGHD\", \"Lorentz.GHD.exists_maximal_isCGHD\", \"Lorentz.VacuumLocalTheory.ghd_existsUnique_isMCGHD\", \"Lorentz.vacuum_exists_maximal_isCommonGHD\", \"Lorentz.exists_maximal_isCommonGHD\", \"Causal.CBG.exists_mcghd\", \"Causal.CBG.mcghd_unique\", \"Causal.CBG.cauchy_pgcd_geometry\", \"Causal.isCauchyInclusion_iSup\", \"Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn\", \"Causal.Causality.inextensible_ordConnectedComponent_of_le\", \"Causal.isCauchyInclusion_iSup_of_secondCountable\", \"Causal.isCauchyInclusion_sSup_of_secondCountable\", \"Causal.isCauchyInclusion_iSup_of_common_of_secondCountable\", \"Causal.Causality.isCauchySurfaceOn_iSup_of_secondCountable\", \"Causal.IsCauchyInclusion.causallyConvexIn_of_secondCountable\", \"Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn_of_secondCountable\", \"Causal.timelikeLine_cExtConnexe_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumUniqueness/Local.lean\", \"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/CausalConvex.lean\", \"Causal/CBG/Pgcd.lean\", \"Causal/CExtConnexeSecondCountable.lean\", \"Causal/CurveComponents.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-vacuum-local-uniqueness, 2026-12-23; AUDIT-1): Lorentz.GHD.existsUnique_isMCGHD, on the definitions as printed: exactly one CGHD U ⊆ M of M and M' is an extension of every other. CGHD is Def 2.4, the paper's choice (l.397), for which « unique » is strict; with Def 2.3, unique up to isometry, Lorentz.GHD.exists_maximal_isCGHD. The Cauchy surfaces are those of Def 2.1, for the inextendible piecewise smooth timelike curves; ETT's give the same developments (Lorentz.isGHD_iff_causal), so OQ-184 does not matter. Ric(g) = 0 is a clause of the definition (Lorentz.GHD.isRicciFlat) and nothing is cited, so OQ-186 does not matter. With a hypothesis, now a theorem (Lorentz.vacuumCommonDevelopment, Thm 2.6, second half): Lorentz.vacuum_exists_maximal_isCommonGHD, and from Thm 2.6 as printed Lorentz.VacuumLocalTheory.ghd_existsUnique_isMCGHD. Layer 1: the ETT argument, over a Causal.CBG.Geometry, with the localisation properties as hypotheses (the binder's ett names). Second countable forms (T-abs-c-ext-connexe-second-countable, 2026-11-22, DEC-190): hDext / hext discharged on second countable spaces (Causal.CExtConnexeSecondCountable).\"\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:NotMCGHD\"\ndecls = [\"Lorentz.VacuumLocalTheory.isCGHDIn_exists_larger\", \"Lorentz.vacuum_isCommonGHD_exists_larger\", \"Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6\", \"Lorentz.LocalUniqueness\", \"Lorentz.sbierski_theorem_3_6_flat\", \"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/Corresponding.lean\", \"Causal/CBG/NoCorresponding.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/Restart.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/Examples.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-loc-vacuum-restart, 2026-12-23; AUDIT-1). Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6 has the hypotheses and every conclusion of the printed theorem, for smooth metrics of a class P in place of the vacuum equation, under one added named hypothesis, Lorentz.LocalUniqueness for P. For the Ricci-flat metrics that hypothesis is equivalent to Thm 2.6, second half (Choquet-Bruhat, cited), as printed (Lorentz.vacuumCommonDevelopment_iff). It is a theorem for the flat metrics, so Lorentz.sbierski_theorem_3_6_flat has no such hypothesis. The Ricci-flat metrics are such a class P but for that hypothesis (Lorentz.isLocalClass_isRicciFlat, T-lor-ricci). For the data (ḡ, k̄) in vacuum: Lorentz.vacuum_isCommonGHD_exists_larger, under Lorentz.VacuumCommonDevelopment. Missing for a mark: the ruling on the form of record. Cauchy surfaces are sets met in exactly one point by every inextendible piecewise smooth timelike curve (what the paper's proofs use; it gives no definition; ETT's have the property), so OQ-184 does not matter here. The Causal.* names are the layer-1 argument, over a Geometry whose fields are the restart. Readings open: OQ-186. On the definitions as printed (T-loc-vacuum-definitions): Lorentz.VacuumLocalTheory.isCGHDIn_exists_larger, from Thm 2.6 as printed, cited; this is the declaration to mark if OQ-186 is ruled yes.\"\n",
+   "new": "label = \"mghdthm:NotMCGHD\"\ndecls = [\"Lorentz.GHD.IsCGHDIn.exists_larger\", \"Lorentz.VacuumLocalTheory.isCGHDIn_exists_larger\", \"Lorentz.vacuum_isCommonGHD_exists_larger\", \"Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6\", \"Lorentz.LocalUniqueness\", \"Lorentz.sbierski_theorem_3_6_flat\", \"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumUniqueness/Local.lean\", \"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/Corresponding.lean\", \"Causal/CBG/NoCorresponding.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/Restart.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/Examples.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-vacuum-local-uniqueness, 2026-12-23; AUDIT-1): Lorentz.GHD.IsCGHDIn.exists_larger, on the definitions as printed: a CGHD U ⊆ M with corresponding boundary points (Def 3.5) is strictly contained in a CGHD U', an extension of U, and is not the MCGHD. The Cauchy surfaces are those of Def 2.1, for the inextendible piecewise smooth timelike curves; ETT's give the same developments (Lorentz.isGHD_iff_causal), so OQ-184 does not matter. Ric(g) = 0 is a clause of the definition (Lorentz.GHD.isRicciFlat) and nothing is cited, so OQ-186 does not matter. With a hypothesis, now a theorem (Lorentz.vacuumCommonDevelopment, Thm 2.6, second half): Lorentz.vacuum_isCommonGHD_exists_larger, and from Thm 2.6 as printed Lorentz.VacuumLocalTheory.isCGHDIn_exists_larger. For smooth metrics of a class P with Lorentz.LocalUniqueness (a theorem for Ric = 0, Lorentz.vacuumLocalUniqueness, and for the flat metrics): Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6, Lorentz.sbierski_theorem_3_6_flat. Layer 1: the ETT argument, over a Causal.CBG.Geometry, with the localisation properties as hypotheses (the binder's ett names).\"\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:TNDVersion\"\nnl_status_override = \"proved\"\nnl_reason = \"argued in the sentence before it (l.706): Theorem NotMCGHD by the tertium non datur, applied to the MCGHD of ExMCGHD; the dependency on mghdthm:NotMCGHD is that sentence's \\\\ref, outside the statement, so the ledger does not draw it\"\ndecls = [\"Lorentz.VacuumLocalTheory.isMCGHD_not_corresponding\", \"Lorentz.vacuum_isCommonGHD_not_corresponds\", \"Causal.CBG.correspondingSet_mcghd_eq_empty\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). The smooth-vacuum layer 3 is built in part (lean-lorentz; the binder says which properties). In vacuum, for the data (ḡ, k̄): Lorentz.vacuum_isCommonGHD_not_corresponds, the printed statement under one named hypothesis, Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited. Missing for a mark: the ruling OQ-186. On the definitions as printed (T-loc-vacuum-definitions): Lorentz.VacuumLocalTheory.isMCGHD_not_corresponding, from Thm 2.6 as printed, cited; this is the declaration to mark if OQ-186 is ruled yes.\"\n",
+   "new": "label = \"mghdthm:TNDVersion\"\nnl_status_override = \"proved\"\nnl_reason = \"argued in the sentence before it (l.706): Theorem NotMCGHD by the tertium non datur, applied to the MCGHD of ExMCGHD; the dependency on mghdthm:NotMCGHD is that sentence's \\\\ref, outside the statement, so the ledger does not draw it\"\ndecls = [\"Lorentz.GHD.IsMCGHD.not_corresponding\", \"Lorentz.VacuumLocalTheory.isMCGHD_not_corresponding\", \"Lorentz.vacuum_isCommonGHD_not_corresponds\", \"Causal.CBG.correspondingSet_mcghd_eq_empty\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumUniqueness/Local.lean\", \"../lean-lorentz/Lorentz/PrintedDefinitions/Theorems.lean\", \"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/GluingHausdorff.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-vacuum-local-uniqueness, 2026-12-23; AUDIT-1): Lorentz.GHD.IsMCGHD.not_corresponding, on the definitions as printed: the MCGHD of M and M' has no corresponding boundary points (Def 3.5). The Cauchy surfaces are those of Def 2.1, for the inextendible piecewise smooth timelike curves; ETT's give the same developments (Lorentz.isGHD_iff_causal), so OQ-184 does not matter. Ric(g) = 0 is a clause of the definition (Lorentz.GHD.isRicciFlat) and nothing is cited, so OQ-186 does not matter. With a hypothesis, now a theorem (Lorentz.vacuumCommonDevelopment, Thm 2.6, second half): Lorentz.vacuum_isCommonGHD_not_corresponds, and from Thm 2.6 as printed Lorentz.VacuumLocalTheory.isMCGHD_not_corresponding. Layer 1: the ETT argument, over a Causal.CBG.Geometry, with the localisation properties as hypotheses (the binder's ett names).\"\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0058](entries/0058-lengths-in-a-near-minkowskian-chart.md) | pattern | Lengths in a near-Minkowskian chart, the diameter of a diamond, and curves through an isometric map |\n",
+   "new": "| [0058](entries/0058-lengths-in-a-near-minkowskian-chart.md) | pattern | Lengths in a near-Minkowskian chart, the diameter of a diamond, and curves through an isometric map |\n| [0060](entries/0060-uniqueness-for-the-vacuum-equations.md) | pattern | Uniqueness for the vacuum equations: what replaces the cited Theorem 2.6 |\n"
+  }
+ ],
+ "graduation_notes": [
+  "Apply edits, then graduation in order, then move VacuumUniqueness.lean and VacuumUniqueness/ to lean-lorentz/Lorentz/. probe.log is to be made again after the move.",
+  "The line of kb/INDEX.md is put after 0058. If 0059 is already there, move it after that line.",
+  "Then tools/ledger_curate.py --paper papers/sbierski-mghd, the ledger rebuild, tools/binder.py check."
+ ],
+ "ladder_edit": {
+  "file": "programme/ladder.toml",
+  "old": "Layer 3: no model in Lean supplies it for a class given by data; for the vacuum equations it is Choquet-Bruhat's theorem, cited.",
+  "new": "Layer 3: the vacuum developments of given data (ḡ, k̄) have it (Choquet-Bruhat's theorem, second half of Thm 2.6): Lorentz.vacuum_dataLocalUniqueness (lean-lorentz, T-loc-vacuum-local-uniqueness)."
+ },
+ "for_the_registers": {
+  "note": "Evidence for the open row OQ-186, and its last sentence and « blocks » column narrowed; no ruling. OQ-188's sentence « The same answer would serve OQ-186 » still holds, now for local existence in both.",
+  "edits": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "A ruling should say whether this proposition, cited, is accepted as the hypothesis of the marks.",
+    "new": "Evidence of 2026-12-23 (T-loc-vacuum-local-uniqueness), proved in Lean: the second half of Thm 2.6 (`Lorentz.vacuumCommonDevelopment`), with nothing cited, so Thm 2.6 is equivalent to its first half, the existence of a development (`Lorentz.vacuumLocalTheory_iff_exists`). Thms 2.7, 3.4, 3.6 and 3.13 as printed follow with no cited hypothesis (`Lorentz.GHD.exists_isExtension`, `Lorentz.GHD.existsUnique_isMCGHD`, `Lorentz.GHD.IsCGHDIn.exists_larger`, `Lorentz.GHD.IsMCGHD.not_corresponding`). Their statements have Ric(g) = 0 as a clause of Def 2.1 (`Lorentz.GHD.isRicciFlat`), not a class of metrics, so neither part of this question touches their marks. What is left of it is Thm 2.8, mghdthm:MGHD, from the first half of Thm 2.6 only (`Lorentz.VacuumDevelopmentExists.exists_isMGHD`): is the existence of a development for all data that satisfy the constraint equations, cited, accepted as the hypothesis of that mark?"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "the marks of mghdthm:ExMCGHD-type rows in papers/sbierski-mghd (no target blocked)",
+    "new": "the mark of mghdthm:MGHD in papers/sbierski-mghd (no target blocked)"
+   }
+  ]
+ },
+ "lean_written_by_the_auditor": "None. The edits change docstrings and headers only."
+}

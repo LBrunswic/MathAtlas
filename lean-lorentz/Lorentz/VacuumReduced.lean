@@ -24,7 +24,7 @@ T-loc-vacuum-local-uniqueness, the uniqueness half of Sbierski 1309.7591, Theore
 ## SCOPE (disclosed)
 
 * Uniqueness only, near one point; no existence theorem, no domain of dependence, no cosmological constant.
-* `VacuumLocalUniqueness` is not proved: the isometry between open sets of the two manifolds is not constructed.
+* The isometry between open sets of the two manifolds, and `VacuumLocalUniqueness`, are in `Lorentz/VacuumUniqueness/Local.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

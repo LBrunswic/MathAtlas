@@ -24,7 +24,8 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
   spacetime. `Metric.IsSpacelikeHypersurface.initialData`: those induced on a hypersurface.
 * `IsGHD D s ι`: `(M, s, ι)` is a globally hyperbolic development of `D`, Def 2.1. `IsExtensionOf`: Def 2.2. `IsMaximalGHD`.
 * `CommonDevelopment E K P`: **Theorem 2.6, second half, as printed**, for a class `P` of metrics; `VacuumCommonDevelopment E K` for
-  `Ric = 0`. `commonDevelopment_iff_localUniqueness`: it is equivalent to `LocalUniqueness E K P`, the hypothesis of the restart.
+  `Ric = 0`, a theorem, `vacuumCommonDevelopment` (`Lorentz/VacuumUniqueness/Local.lean`). `commonDevelopment_iff_localUniqueness`: it is equivalent to
+  `LocalUniqueness E K P`, the hypothesis of the restart.
 * `vacuum_ghd_exists_common_extension`: **Theorem 2.7.** `vacuum_ghd_exists_isMaximalGHD`: **Theorem 2.8, for data that have a
   development.** `ghd_exists_common_extension`, `ghd_exists_isMaximalGHD`: the same for a class `P`.
 * `dataClass_eq_jetClass`: the class of the developments of `D` is the class of the first jet of any one of them.
@@ -39,24 +40,24 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 | paper | here |
 |---|---|
 | `Ric(g) = 0` | ✓ carried: `IsRicciFlat` |
-| Theorem 2.6, second half (Choquet-Bruhat) | ⚠ `VacuumCommonDevelopment E K`, a named hypothesis, cited |
+| Theorem 2.6, second half (Choquet-Bruhat) | `VacuumCommonDevelopment E K`, a hypothesis here, proved in `Lorentz/VacuumUniqueness/Local.lean` |
 | Theorem 2.6, first half: the data have a GHD | ⚠ a hypothesis of Theorem 2.8, on the given data only; from the printed statement in `Lorentz/Constraints/Development.lean` |
 | `ḡ` Riemannian, `k̄` symmetric, smooth | ✓ carried, in `InitialData` |
 | the constraint equations | ⚠ weakened: not asked. Data with a vacuum development satisfy them, `IsGHD.satisfiesVacuumConstraints` (`Lorentz/Constraints/`) |
 | `ι^* g = ḡ`, `ι^* k = k̄`, for the future normal | ✓ carried; `k(v, w) = g(∇_v N, w)`, the paper gives no sign |
 | `ι` an embedding, `ι(M̄)` a Cauchy surface | ✓ carried; for the inextendible piecewise smooth timelike curves |
 | `M`, `M̄` connected; `M` Hausdorff, time oriented | ✓ carried; second countability is derived |
-| dimension `d + 1`, `d ≥ 1` | ⚠ `d = 0` is not excluded: for `d = 0` the hypothesis is not Theorem 2.6 (by hand it is true, by proper time) |
+| dimension `d + 1`, `d ≥ 1` | ⚠ `d = 0` is not excluded |
 | « unique up to isometry » | ✓ the isometry preserves the time orientation, commutes with the embeddings, and is unique |
 
 ## SCOPE (disclosed)
 
-* **Theorem 2.6 is cited, both halves.** For data satisfying the constraints its first half gives the development that Theorem 2.8
-  takes as a hypothesis. The constraint equations, Theorem 2.6 as printed (`VacuumLocalTheory`) and Theorem 2.8 from it are in
+* **Theorem 2.6 is a hypothesis here.** Its second half is proved in `Lorentz/VacuumUniqueness/`; its first half is cited: for data satisfying the constraints
+  it gives the development that Theorem 2.8 takes as a hypothesis. The constraint equations, Theorem 2.6 as printed (`VacuumLocalTheory`) and Theorem 2.8 from it are in
   `Lorentz/Constraints/`.
 * `IsGHD` does not contain « Hausdorff » and « connected », which are instance arguments of the theorems.
 * The spacetimes and `Sig` are in the universe of `E`.
-* Whether this is the form of record is OQ-186, open. OQ-183 (an embedding, or a unique one) does not matter here: the maps are unique
+* OQ-183 (an embedding, or a unique one) does not matter here: the maps are unique
   (`IsMaximalGHD.isUniversalIn`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -176,7 +177,8 @@ variable (E K) in
 /-- **Theorem 2.6 of Sbierski, second half, as printed** (`Maximal_GHD2.tex:403–408`; Choquet-Bruhat 1952), for a class `P` of
 metrics: « for any two GHDs of the same initial data, there exists a CGHD », a development of which both are extensions. The
 constraint equations and `d ≥ 1` are not asked; for `Ric = 0` and `d ≥ 1` this adds nothing, since the data of a vacuum
-development satisfy the constraints (`vacuumLocalTheory_iff`, `Lorentz/Constraints/Development.lean`). A proposition, not a theorem of this library. -/
+development satisfy the constraints (`vacuumLocalTheory_iff`, `Lorentz/Constraints/Development.lean`). A proposition; for `Ric = 0` it is a theorem,
+`vacuumCommonDevelopment`, and for the flat metrics `commonDevelopment_flat`. -/
 def CommonDevelopment (P : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M],
     Metric E M → Prop) : Prop :=
   ∀ {Sig : Type u} [TopologicalSpace Sig] [ChartedSpace K Sig] [IsManifold 𝓘(ℝ, K) 1 Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig]
@@ -317,7 +319,7 @@ theorem LocalUniqueness.commonDevelopment (hloc : IsLocalClass.{u, u} ∞ ∞ P)
     ⟨f₁, a₁.1, DataDev.IsMorphism.injective (𝔊 := classGeometry hloc hopen huniq hK) a₁, a₁.2⟩,
     ⟨f₂, a₂.1, DataDev.IsMorphism.injective (𝔊 := classGeometry hloc hopen huniq hK) a₂, a₂.2⟩⟩
 
-/-- **The cited hypothesis, in its two forms**: Theorem 2.6, second half, as printed, on `(ḡ, k̄)`, and `LocalUniqueness`, near one
+/-- **The hypothesis, in its two forms**: Theorem 2.6, second half, as printed, on `(ḡ, k̄)`, and `LocalUniqueness`, near one
 point and on the first jets. -/
 theorem commonDevelopment_iff_localUniqueness (hloc : IsLocalClass.{u, u} ∞ ∞ P) (hopen : PassesToOpens.{u, u} ∞ ∞ P)
     (hK : finrank ℝ K + 1 = finrank ℝ E) : CommonDevelopment.{u, w} E K P ↔ LocalUniqueness.{u, u, w} E K P :=
@@ -407,9 +409,8 @@ section Vacuum
 
 variable (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] (K : Type w) [NormedAddCommGroup K] [NormedSpace ℝ K]
 
-/-- **Theorem 2.6 of Sbierski, second half, for the vacuum equation `Ric = 0`** (Choquet-Bruhat 1952), **cited, not proved**: any two
-globally hyperbolic vacuum developments of the same initial data `(ḡ, k̄)` have a common one. The only cited hypothesis of
-`vacuum_ghd_exists_common_extension`; `vacuum_ghd_exists_isMaximalGHD` has one more, a development of its data. -/
+/-- **Theorem 2.6 of Sbierski, second half, for the vacuum equation `Ric = 0`** (Choquet-Bruhat 1952): any two globally hyperbolic vacuum developments of the
+same initial data `(ḡ, k̄)` have a common one. A proposition, proved downstream: `vacuumCommonDevelopment` (`Lorentz/VacuumUniqueness/Local.lean`). -/
 def VacuumCommonDevelopment : Prop := CommonDevelopment.{u, w} E K (fun M _ _ _ g ↦ IsRicciFlat M g)
 
 variable {E K}
@@ -421,7 +422,7 @@ private theorem hlocV : IsLocalClass.{u, u} (E := E) ∞ ∞ (fun M _ _ _ g ↦ 
 private theorem hopenV : PassesToOpens.{u, u} (E := E) ∞ ∞ (fun M _ _ _ g ↦ IsRicciFlat M g) :=
   passesToOpens_isRicciFlat (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)
 
-/-- The cited hypothesis is equivalent to `VacuumLocalUniqueness`, the one of `Ricci/Vacuum`. -/
+/-- `VacuumCommonDevelopment` is equivalent to `VacuumLocalUniqueness`, the hypothesis of `Ricci/Vacuum`. -/
 theorem vacuumCommonDevelopment_iff [FiniteDimensional ℝ K] (hK : finrank ℝ K + 1 = finrank ℝ E) :
     VacuumCommonDevelopment E K ↔ VacuumLocalUniqueness E K :=
   commonDevelopment_iff_localUniqueness hlocV hopenV hK
@@ -432,8 +433,8 @@ variable {Sig : Type u} [TopologicalSpace Sig] [ChartedSpace K Sig] [IsManifold 
   {s₁ : (vacuumPreGeometry E).Str M₁} {s₂ : (vacuumPreGeometry E).Str M₂} {ι₁ : Sig → M₁} {ι₂ : Sig → M₂}
 
 /-- **Global uniqueness** (Sbierski 1309.7591, Theorem 2.7, `Maximal_GHD2.tex:411`): given two globally hyperbolic vacuum
-developments of the same initial data `D = (Sig, ḡ, k̄)`, there is one that is an extension of both. The hypothesis `huniq` is
-Theorem 2.6, second half (Choquet-Bruhat), cited. -/
+developments of the same initial data `D = (Sig, ḡ, k̄)`, there is one that is an extension of both. The hypothesis `huniq`,
+Theorem 2.6, second half (Choquet-Bruhat), is `vacuumCommonDevelopment`. -/
 theorem vacuum_ghd_exists_common_extension (huniq : VacuumCommonDevelopment E K) (h₁ : IsGHD D s₁ ι₁)
     (h₂ : IsGHD D s₂ ι₂) :
     ∃ (Q : Type u) (_ : TopologicalSpace Q) (_ : T2Space Q) (_ : ConnectedSpace Q) (_ : SecondCountableTopology Q)
@@ -442,8 +443,8 @@ theorem vacuum_ghd_exists_common_extension (huniq : VacuumCommonDevelopment E K)
 
 /-- **Existence of the maximal globally hyperbolic development** (Sbierski 1309.7591, Theorem 2.8, `Maximal_GHD2.tex:417`): initial
 data `D = (Sig, ḡ, k̄)` that have a globally hyperbolic vacuum development have one that is an extension of any other, unique up to
-an isometry commuting with the embeddings of `Sig`, itself unique. The two halves of Theorem 2.6 are hypotheses, cited: `huniq`, for
-all data, and `h₁`, the existence of one development, for `D` only. -/
+an isometry commuting with the embeddings of `Sig`, itself unique. The two halves of Theorem 2.6 are hypotheses: `huniq`, for
+all data, which is `vacuumCommonDevelopment`, and `h₁`, the existence of one development, for `D` only. -/
 theorem vacuum_ghd_exists_isMaximalGHD (huniq : VacuumCommonDevelopment E K) (h₁ : IsGHD D s₁ ι₁) :
     ∃ (Q : Type u) (_ : TopologicalSpace Q) (_ : T2Space Q) (_ : ConnectedSpace Q) (_ : SecondCountableTopology Q)
       (t : (vacuumPreGeometry E).Str Q) (κ : Sig → Q), IsMaximalGHD D t κ ∧
@@ -488,7 +489,8 @@ theorem minkowski_not_isGHD {D : InitialData F F} {x v w : F} (hD : D.second x v
     ¬ IsGHD D (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F)) := fun h ↦
   hD ((h.second_eq x v w).symm.trans ((minkowski_isGHD F).second_eq x v w))
 
-/-- **Minkowski space is the maximal globally hyperbolic vacuum development of the flat data, under Theorem 2.6.** -/
+/-- **Minkowski space is the maximal globally hyperbolic vacuum development of the flat data, under Theorem 2.6, second half.** Without
+hypothesis, on the printed definitions: `minkowskiGHD_isMGHD_of_uniqueness`. -/
 theorem minkowski_isMaximalGHD (huniq : VacuumCommonDevelopment (ℝ × F) F) :
     IsMaximalGHD (flatData F) (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F)) := by
   have h := minkowski_isGHD F

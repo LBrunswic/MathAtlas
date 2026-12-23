@@ -56,7 +56,7 @@ derivative is C^n (`n = ∞`, `ω` included).
   last step checked in Lean by the audit).
 * The type of structures of `Causal.CBG.PreGeometry.Str` is not defined here: the statements take the charted
   space, the metric and the time orientation as variables. It is `LorentzStructure`
-  (`Lorentz/StructureGlue/Structure.lean`), without a field equation (OQ-186).
+  (`Lorentz/StructureGlue/Structure.lean`), without a field equation.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
