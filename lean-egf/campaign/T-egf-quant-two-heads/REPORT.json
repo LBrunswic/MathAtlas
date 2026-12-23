@@ -1,0 +1,242 @@
+{
+ "package": "T-egf-quant-two-heads",
+ "target": "T-egf-quant-two-heads",
+ "files": [
+  "scaffold/EGFScaffold/Quant/TwoHeads.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "build_checks": {
+  "warningAsError": "lake env lean -DwarningAsError=true on the file: clean",
+  "lake_build": "not run (dispatch: two other closers work in the package)",
+  "axioms": "#print axioms on all 84 declarations, in a temporary copy that also imports EGF: [propext, Classical.choice, Quot.sound] only",
+  "name_clashes": "grep of the 84 names against EGF/** and scaffold/** (the two concurrent scaffold files as they stood then): none",
+  "construction_check": "before formalizing: 279 random weighted permutation families of 3 to 19 states, inverses not included: the round contracts by sqrt(2) rho, the iteration reaches the exact divergence (1e-10), the mass bound of (4) holds (largest ratio mass/bound 0.94); the four numbers of (6a) recomputed: 147.42, 269.26, 293.85, 537.52"
+ },
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "tex_lines": [
+    249,
+    252
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.backwardWeight_twoHead",
+    "EGF.coverMoves_twoHead",
+    "EGF.edgeDiv_twoHeadEdge",
+    "EGF.exact_twoHead",
+    "EGF.exact_twoHead_of_bounded",
+    "EGF.exists_isTwoHead_of_bounded",
+    "EGF.exists_isTwoHead_of_L2",
+    "EGF.exists_mem_twoHeadFamily",
+    "EGF.exists_pair_L2",
+    "EGF.exists_pair_L2_of_ge",
+    "EGF.inflowDensity_twoHead",
+    "EGF.inflowTerm_twoHead",
+    "EGF.isEdgeFlow_twoHeadEdge",
+    "EGF.isEGFPolicy_twoHeadFlow",
+    "EGF.isFlowMatching_twoHeadFlow_iff",
+    "EGF.isQuantSampler_edgeFlow",
+    "EGF.isQuantSampler_twoHead",
+    "EGF.IsTwoHead",
+    "EGF.isUniversalFamily_twoHeadFamily",
+    "EGF.minimalMoves_twoHead",
+    "EGF.minimalMoves_twoHead_log",
+    "EGF.minimalMoves_twoHead_numbers",
+    "EGF.norm_round_le",
+    "EGF.so3Pair_twoHead_of_bourgainGamburd",
+    "EGF.sum_twoHeadEdge",
+    "EGF.torus_twoHead",
+    "EGF.torusTwoHeads",
+    "EGF.twoHead_bound_nonneg",
+    "EGF.twoHead_counts",
+    "EGF.twoHeadEdge",
+    "EGF.twoHeadFamily",
+    "EGF.twoHeadFamily_exact_of_bounded",
+    "EGF.twoHeadFamily_exact_of_normGap",
+    "EGF.twoHeadFamily_log_length",
+    "EGF.twoHeadFamily_subset_softmaxL2Family",
+    "EGF.twoHeadFlow",
+    "EGF.twoHeadFlow_outflow",
+    "EGF.twoHeadFlow_outflow_univ",
+    "EGF.twoHead_instance",
+    "EGF.twoHead_log_counts",
+    "EGF.twoHeadWeights",
+    "EGF.twoHeadWeights_eq",
+    "EGF.twoHeadWeights_eq_softmax",
+    "EGF.twoHeadWeights_zero_left",
+    "EGF.twoHeadWeights_zero_right",
+    "EGF.twoMoves_counts",
+    "EGF.twoMoves_powContraction_real",
+    "EGF.twoMoves_twoHead",
+    "EGF.twoMoves_twoHead_number"
+   ],
+   "hypotheses": [
+    {
+     "paper": "any two distributions << lambda with bounded density",
+     "here": "reading",
+     "note": "probabilities (C-19, DEC-141); exact flow matching as printed (EGF.IsUniversalFamily)"
+    },
+    {
+     "paper": "a family of generative flows on a state space (S, lambda)",
+     "here": "strengthened",
+     "note": "lambda a probability; finitely many invertible measurable lambda-preserving moves, no closure under inversion; measurable heads, outflow densities in L2(lambda)"
+    },
+    {
+     "paper": "(none)",
+     "here": "added",
+     "note": "some power of P u = sum_i w_i u o Phi_i, w_i >= 0 constants of sum 1, is a strict contraction of the mean-zero L2 functions (HasPowContraction (markovOp0)). Discharged on T^2 for the minimal four moves and for {S, T} at every translation, and on T^d, d >= 2, for coverMoves; on S^2 only under the named Prop BourgainGamburdTheorem1"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "main.tex:249-252: with measurable state-dependent heads the exact form of the definition holds without inverse moves, as soon as some power of the constant-weight operator contracts the mean-zero L2 functions (EGF.isUniversalFamily_twoHeadFamily). No printed statement is contradicted and no planned statement was found false; no corrections entry. C-18's refutations concern one fixed policy, or countably many pairs (constant weights, translations), and stand.",
+    "The planner's constants hold: 147.5, 269.3, 293.9, 537.6 for the minimal four moves, with heads U bounded below by a positive constant. Not planned, added: an explicit logarithmic form uniform in the translation, E tau <= 54.3 + max(0, (94400/1807) log(2.06 sqrt(M - 1))) from lambda (EGF.minimalMoves_twoHead_log), and a number for {S, T}: 8441 from lambda at M = 10, large because the certified contraction |P^4| <= 1 - 51/38048 is weak.",
+    "The epsilon form (7) needs no gap hypothesis: the first round alone has total defect <= |P^k| sqrt(M0 - 1) + |P^l| sqrt(M1 - 1) for every k, l (EGF.isQuantSampler_twoHead). It is epsilon-flow matching, not exact.",
+    "Compared with EGF.exact_steering, neither theorem contains the other: that one needs the moves closed under inversion and a one-sided gap only; this one needs no inverses but a two-sided contraction of a power (the swap on two points has a one-sided gap and no contracting power; by hand)."
+   ],
+   "questions": []
+  }
+ ],
+ "corrections_anchored": [],
+ "cited_props": {
+  "none": [
+   "EGF.minimalMoves_twoHead",
+   "EGF.minimalMoves_twoHead_numbers",
+   "EGF.minimalMoves_twoHead_log",
+   "EGF.twoMoves_twoHead",
+   "EGF.twoMoves_twoHead_number",
+   "EGF.coverMoves_twoHead",
+   "EGF.torus_twoHead (the contraction is a hypothesis)"
+  ],
+  "EGF.BourgainGamburdTheorem1": [
+   "EGF.so3Pair_twoHead_of_bourgainGamburd"
+  ]
+ },
+ "plan_map": {
+  "(1)": [
+   "EGF.twoHeadEdge",
+   "EGF.edgeDiv_twoHeadEdge",
+   "EGF.twoHeadFlow",
+   "EGF.twoHeadFlow_outflow",
+   "EGF.isFlowMatching_twoHeadFlow_iff",
+   "EGF.twoHeadWeights_zero_left",
+   "EGF.twoHeadWeights_zero_right"
+  ],
+  "(2)": [
+   "EGF.norm_round_le"
+  ],
+  "(3)": [
+   "EGF.exists_pair_of_round",
+   "EGF.exists_pair_L2",
+   "EGF.exact_twoHead"
+  ],
+  "(4)": [
+   "EGF.exists_first_round",
+   "EGF.exact_twoHead_of_bounded",
+   "EGF.twoHeadFamily_exact_of_bounded",
+   "EGF.twoHeadFamily_log_length"
+  ],
+  "(5)": [
+   "EGF.twoHeadFamily",
+   "EGF.exists_softmax_of_edgeFlow",
+   "EGF.twoHeadFamily_subset_softmaxL2Family",
+   "EGF.isUniversalFamily_twoHeadFamily"
+  ],
+  "(6)": [
+   "EGF.minimalMoves_twoHead",
+   "EGF.minimalMoves_twoHead_numbers",
+   "EGF.minimalMoves_twoHead_log",
+   "EGF.twoMoves_twoHead",
+   "EGF.twoMoves_twoHead_number",
+   "EGF.torus_twoHead",
+   "EGF.coverMoves_twoHead",
+   "EGF.so3Pair_twoHead_of_bourgainGamburd"
+  ],
+  "(7)": [
+   "EGF.isQuantSampler_edgeFlow",
+   "EGF.isQuantSampler_twoHead",
+   "EGF.inflowDensity_twoHead",
+   "EGF.backwardWeight_twoHead"
+  ]
+ },
+ "instance": "EGF.twoHead_instance: every hypothesis of EGF.exact_twoHead and EGF.exact_twoHead_of_bounded at T^2, minimal four moves, any translation b, w = 1/4, T = 56, rho = (92593/94400)^56, F_init = squareTarget 10, F_term = torusTarget 2 10, M0 = M1 = 10. EGF.exists_not_isPairedTranslation: some b are outside ExactSteering.lean.",
+ "extra_decls": [
+  "EGF.coeFn_markovOp_real",
+  "EGF.coe_markovOp₀_pow",
+  "EGF.exists_centred",
+  "EGF.exists_first_round",
+  "EGF.exists_nat_add_one_sub_pow_le",
+  "EGF.exists_nonneg_rep",
+  "EGF.exists_not_isPairedTranslation",
+  "EGF.exists_pair_of_round",
+  "EGF.exists_powContraction_sqrt_two",
+  "EGF.exists_softmax_of_edgeFlow",
+  "EGF.GenerativeFlow.IsFlowMatching.sampling_prob",
+  "EGF.hasPowContraction_smul",
+  "EGF.headAvg_congr_ae",
+  "EGF.markovOp_nonneg",
+  "EGF.markovOp_pow_add_const",
+  "EGF.markovOp_pow_const",
+  "EGF.meanL",
+  "EGF.meanL_apply",
+  "EGF.meanL_le_norm",
+  "EGF.meanL_markovOp",
+  "EGF.meanL_orbitSum",
+  "EGF.meanL_pow",
+  "EGF.measurePreserving_symm",
+  "EGF.memLp_headAvg",
+  "EGF.negPart_nonneg'",
+  "EGF.NormGap.powContraction_pow",
+  "EGF.norm_markovOp₀_symm_pow",
+  "EGF.norm_posPart_add_negPart",
+  "EGF.norm_sq_posPart_add_norm_sq_negPart",
+  "EGF.orbitSum",
+  "EGF.orbitSum_nonneg",
+  "EGF.orbitSum_sub",
+  "EGF.posPart_nonneg'",
+  "EGF.posPart_sub_negPart",
+  "EGF.powContraction_four_mul"
+ ],
+ "kb_proposals": [
+  "Exact flows without inverse moves (EGF/Quant/TwoHeads.lean): for lambda-preserving bijections Phi_i, constants w_i >= 0 of sum 1, P u = sum_i w_i u o Phi_i and its adjoint P*, the edge flow J_i(x) = w_i (U(x) + V(Phi_i x)), U, V >= 0, has divergence (U - P*U) - (V - PV) (EGF.edgeDiv_twoHeadEdge). To solve it for a mean-zero phi, put phi^+ in U and phi^- in V: with U = sum_{t<T} P*^t phi^+, V = sum_{t<T} P^t phi^- the residual is P*^T phi^+ - P^T phi^-, where the equal means of phi^+ and phi^- cancel, so its L2 norm is <= sqrt(2) |P^T| |phi|, the norm of P^T taken on mean-zero functions; iterate, with T such that sqrt(2) |P^T| < 1 (EGF.exact_twoHead); such a T exists as soon as some power of P is a strict contraction there (EGF.exists_powContraction_sqrt_two), and |P| < 1 is not needed.",
+  "Positivity through an infinite iteration: run it in Lp R 2 lam, whose order makes tsum_nonneg and Lp.posPart / Lp.negPart available; identify the limit equation by HasSum.mapL and a telescoping sum, bound the total mass with the mean as a continuous linear form (EGF.meanL), and only at the end choose representatives non-negative everywhere (EGF.exists_nonneg_rep).",
+  "Numbers from a bound c^n with n in the hundreds: put the arithmetic in a lemma on reals (EGF.twoHead_counts, EGF.twoMoves_counts), bound each power by a decimal with norm_num, under set_option exponentiation.threshold when n > 256, and let the statement on UnitAddTorus only apply it; the same steps inline time out at whnf."
+ ],
+ "docstring_edits_proposed": [
+  {
+   "file": "EGF/Quant/ExactSteering.lean",
+   "where": "SCOPE, lines 81-83",
+   "old": "Four independent translations (inverses not tied) are not covered: the inverse moves are\nused. From `F_init = λ`, and with an error `ε`, they are covered by another flow\n(`EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).\n",
+   "new": "Four independent translations (inverses not tied) are not covered by this flow: the inverse\nmoves are used. They are covered by two others: exactly, between any two bounded densities, by two\nscalar functions (`EGF.minimalMoves_twoHead`, `EGF/Quant/TwoHeads.lean`), and from `F_init = λ`,\nwith an error `ε`, by one (`EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).\n"
+  },
+  {
+   "file": "EGF/Quant/SourceHead.lean",
+   "where": "module docstring, table of the constructions, after line 58",
+   "old": "| `16.34` | `111.7` | paired `b` |\n",
+   "new": "| `16.34` | `111.7` | paired `b` |\n| two scalar functions (`EGF.minimalMoves_twoHead_numbers`), exact | `147.5` | `269.3` | any `b` |\n"
+  },
+  {
+   "file": "EGF/Quant/SourceHead.lean",
+   "where": "SCOPE, lines 84-86",
+   "old": "`isFlowMatching_sourceFlow_iff` says when it holds. The gap of (2) is tiny for concentrated targets\n",
+   "new": "`isFlowMatching_sourceFlow_iff` says when it holds. With two scalar functions it holds between any\ntwo bounded densities, if some power of `P` contracts `L²₀(λ)` (`EGF/Quant/TwoHeads.lean`).\nThe gap of (2) is tiny for concentrated targets\n"
+  },
+  {
+   "file": "EGF/Quant/Exact.lean",
+   "where": "SCOPE, line 63",
+   "old": "weights it holds for these moves at paired translations (`EGF/Quant/ExactSteering.lean`). (4) is non-constructive: no `f_init` is exhibited. The refuted families use one policy\n",
+   "new": "weights it holds for these moves, at paired translations by `EGF/Quant/ExactSteering.lean` and at\nevery translation by `EGF/Quant/TwoHeads.lean`. (4) is non-constructive: no `f_init` is exhibited.\nThe refuted families use one policy\n"
+  },
+  {
+   "file": "EGF/Quant/LowerBound.lean",
+   "where": "SCOPE, lines 76-77",
+   "old": "`EGF/Quant/ExactSteering.lean`), and at every translation, with an error `ε`\n(`EGF.minimalMoves_sourceHead_two_sided`, `EGF/Quant/SourceHead.lean`).\n",
+   "new": "`EGF/Quant/ExactSteering.lean`), and at every translation, with an error `ε`\n(`EGF.minimalMoves_sourceHead_two_sided`, `EGF/Quant/SourceHead.lean`) or exactly\n(`EGF.minimalMoves_twoHead_log`, `EGF/Quant/TwoHeads.lean`).\n"
+  }
+ ],
+ "curation_note_proposed": "T-egf-quant-two-heads (EGF/Quant/TwoHeads.lean), not an anchor: the printed, exact Definition 3.2, its distributions read as probabilities (C-19), holds for measurable heads without inverse moves. Let lambda be a probability, Phi_i finitely many measurable, invertible lambda-preserving moves, w_i >= 0 constants of sum 1, Pu = sum_i w_i u o Phi_i, P* its adjoint (the moves Phi_i^-1). For U, V >= 0 measurable in L2(lambda), the flow with weights w_i (U(x) + V(Phi_i x))/(U + PV)(x) (w_i where the denominator is 0) and outflow (U + PV) lambda is exactly flow matching between finite F_init, F_term << lambda iff (U - P*U) - (V - PV) = dF_init/d lambda - dF_term/d lambda a.e. (EGF.isFlowMatching_twoHeadFlow_iff). If |P^T| <= rho on mean-zero L2 functions with sqrt(2) rho < 1, and F_init, F_term have equal mass and phi = dF_init/d lambda - dF_term/d lambda in L2, such U, V exist with outflow mass <= T |phi|_2/(1 - sqrt(2) rho) (EGF.exact_twoHead); for probabilities F_init <= M0 lambda, F_term <= M1 lambda and any k, l, exact sampling with E tau <= 1 + k + l + T (|P^k| sqrt(M0 - 1) + |P^l| sqrt(M1 - 1))/(1 - sqrt(2) rho) (EGF.exact_twoHead_of_bounded). Hence, as soon as some power of P is a strict contraction of the mean-zero L2 functions, the family of these flows with U bounded below by a positive constant, and the softmax family of the moves (measurable logits, outflow densities in L2+), are universal in the exact sense of the print (EGF.isUniversalFamily_twoHeadFamily); in the first family with E tau <= C + K log(M0 M1), C and K independent of the pair (EGF.twoHeadFamily_log_length). On T^2, with no cited theorem assumed: the minimal four moves at every translation, four independent ones included, where uniform weights are epsilon-universal and not exact (EGF.minimalMoves_twoHead), E tau <= 147.5 from lambda to a probability nu <= 10 lambda and <= 269.3 to nu <= 1000 lambda (EGF.minimalMoves_twoHead_numbers); the two moves {S, T} without inverses at every translation, although |P| = 1 (EGF.twoMoves_twoHead). On T^d, d >= 2, the minimal moves on covering pairs of coordinates (EGF.coverMoves_twoHead). On S^2, two rotations without inverses, conditional on the named Prop BourgainGamburdTheorem1 (EGF.so3Pair_twoHead_of_bourgainGamburd). U, V are measurable, not shown bounded or continuous, and depend on the pair; nothing on training; at paired translations EGF.exact_steering has smaller proved bounds. C-18's refutations concern one fixed policy, or countably many pairs (constant weights, translations), and its epsilon-form stays true; no corrections entry; no literature check, no novelty claimed.",
+ "notes": "Imports EGF.Quant.ExactSteering, EGF.Quant.SourceHead, EGF.SpectralGap.EstimatorTorus, EGF.SpectralGap.CitedBenoistDeSaxce; nothing ported from GFNBounds. The scaffold files FiniteParameters.lean and SourceHeadGeneral.lean of the concurrent targets were not imported: the comparison with the general source head (item (5) of T-egf-quant-source-head-general) is left to the master. The two-head flow of exact_twoHead_of_bounded depends on k, l, T; the least E tau is not determined."
+}

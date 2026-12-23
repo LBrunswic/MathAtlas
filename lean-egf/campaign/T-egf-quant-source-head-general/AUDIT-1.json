@@ -1,0 +1,192 @@
+{
+ "target": "T-egf-quant-source-head-general",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:backward_policy",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Reported partial and unmarked, correctly: the special case |J| = 1 and constant backward weights; added hypotheses in the checklist. The quote matches main.tex:733-735."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true, taskset -c 12-17: exit 0. #print axioms on the 38 declarations of the REPORT (all and only those of the file), in a copy importing EGF, passed on standard input: propext, Classical.choice, Quot.sound only. No name clash with EGF/** or scaffold/**. No lake build (dispatch). The file with the edits below applied also typechecks."
+ },
+ "checks": {
+  "1_statements": "Statements read against the prose; elaborated types printed for sourceHead_pair_steering, minimalSourceHeads_outflow_two_sided and torus_outflow_ge_of_backward: sqrt(M - 1) is real, not truncated, subtraction. No unsatisfiable hypothesis: sourceHead_pair_instance supplies those of the principal theorem at one pair, for every b. M0 = M1 = 1: the logarithm is log 0 = 0, T = 0, and the defect bound is 0. a = 0: allowed; where PV = 0 the weights are w_i; with T = 0 the outflow is 0. V PV integrability belongs to the reversibility of SourceHead.lean and is not used here.",
+  "2_reversal": "reverse (Loss.lean:1156) is (B, F_in). inflow B F_in = F_out (IsBackwardPolicy.inflow_inflow), so the reversed initial error is the original terminal error and conversely: the signed defect changes sign, the total is equal. The masses agree by bind_univ. constBackward is a Markov kernel at every point, V = 0 included, and preserves lambda exactly (bind_constBackward).",
+  "3a_log": "square_uniform_two_sided (UniformLog.lean:1850), ranges M0 >= 10, eps <= M0^-100 or M0 >= 20, eps <= M0^-12, is transferred with the same ranges at zero translations, where reversedTranslation 0 = 0. The upper side in the same ranges is minimalMoves_sourceHead_pair: see F4.",
+  "3b_not_universal": "minimalMoves_exists_source_without_exact_outflow (Exact.lean:1009) holds for every translation and every finite outflow; it is applied at reversedTranslation b with delta = 1. constBackward_minimalMoves identifies the reversed policy, for uniform backward weights 1/4, those of minimalSourceHeads. The target has density in [0, 2] and the source is lambda, so both are admissible in IsUniversalFamily. Consistent with isUniversalFamily_softmaxL2Family: that family is larger (free state-dependent weights), needs paired moves, and its exact flows have other backward policies.",
+  "4_conventions": "tvDist = tvMass/2 (Sampling.lean:486). Both the constructed flows and the lower bounds are stated with total defect = tvMass <= eps; isQuantSampler_of_errors_le turns it into tvDist <= eps (not eps/2, so the lower bounds lose a little and stay valid) and E tau <= F_out(X) + 1 + eps/2, which is the - 1 - eps/2 subtracted. The square bound has + 1 built in, hence only - eps/2.",
+  "5_numbers": "(92593/94400)^417 sqrt(999) = 0.0099897 and ^416: 0.010185, so T = 417 and 417000.001. ^331 * 6 = 0.0099952 and ^330: 0.010190, so T = 331, 3310.001, and + 1.005 = 3311.006. 489.54 >= 489.5; 3912.973 >= 3912.9. All recomputed and correct. The closed form of T gives 421 and 335.",
+  "6_notes": "F4-F7; the other sentences are true. The three docstring edits: each old matches once, new lines <= 100 columns.",
+  "7_scope": "git status: under lean-egf only scaffold/EGFScaffold/Quant/ (this file, and TwoHeads.lean and FiniteParameters.lean of the other closers) and this campaign directory; the other changes are in lean-causal, lean-lorentz and programme/ladder.toml, of other loops. TwoHeads.lean is not cited in the file."
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean:36-37",
+   "what": "Two table rows omit the range of eps and are false outside it. Row 36, M0 >= 1, eps = 3: V = 0 has total defect <= 2 and F_out = 0, while the printed bound is 2 M0 - 7/2 > 0 for M0 >= 2. Row 37 at M0 = 1, eps = 1: V = 0 has defect 0 and F_out = 0, the printed bound is 3. The theorems and their docstrings have the ranges (0 <= eps <= 1; 0 <= eps <= 1 - 1/M0).",
+   "fix": "State the ranges in the rows.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean",
+     "lines": "36",
+     "old": "any `λ`-preserving backward policy, so any source head, any translation: `F_out(𝕋^d) ≥",
+     "new": "any `λ`-preserving Markov backward policy, so any source head, any translation, `M₀ ≥ 1`, `0 ≤ ε ≤ 1`: `F_out(𝕋^d) ≥"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean",
+     "lines": "37",
+     "old": "source `squareTarget M₀`: `F_out(𝕋²) ≥ 4M₀(1 − ε − 1/M₀)² + (1 − ε − 1/M₀)/2 − ε/2`; and",
+     "new": "source `squareTarget M₀`, target `λ`: `F_out(𝕋²) ≥ 4M₀(1 − ε − 1/M₀)² + (1 − ε − 1/M₀)/2 − ε/2` for `M₀ ≥ 1`, `0 ≤ ε ≤ 1 − 1/M₀`; and"
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean:35",
+   "what": "The row for leastTime_backward_le drops the hypothesis that F_init and F_term are probabilities, which the theorem has.",
+   "fix": "Add it.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean",
+     "lines": "35",
+     "old": "so the least `𝔼τ` of `B` from `F_term` to within `ε` of `F_init` is",
+     "new": "so, between probabilities, the least `𝔼τ` of `B` from `F_term` to within `ε` of `F_init` is"
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean:40",
+   "what": "417000.001 is proved for the band source only (sourceHead_pair_thousand); the row does not say for which source it suffices.",
+   "fix": "Name the source.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean",
+     "lines": "40",
+     "old": "an outflow mass `417000.001` suffices, `489.5` (band)",
+     "new": "an outflow mass `417000.001` suffices (band, every translation), `489.5` (band)"
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean:60-61 and REPORT.json findings[1], findings[2]",
+   "what": "'The order M0 log(1/eps) is matched' is true, but no declaration states both sides for the square and the text does not say where the upper side comes from. It is minimalMoves_sourceHead_pair at squareTarget M0 with M1 = 1: T <= 1 + (94400/1807)(1 + 1/24) log(1/eps) when eps <= M0^-12 (1 + 1/200 when eps <= M0^-100), so the mass is <= a + M0 (1 + 54.42 log(1/eps)), in the same range as the lower bound. The REPORT's second finding also omits the source, the target and the range of eps of its bound.",
+   "fix": "Cite the upper side and the range; complete the finding.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SourceHeadGeneral.lean",
+     "lines": "61",
+     "old": "not match; for the square and tiny `ε` the order `M₀ log(1/ε)` is matched, not the constant.",
+     "new": "not match; for the square at zero translations, in the ranges of `square_sourceFlow_outflow_ge_log`,\nthe order `M₀ log(1/ε)` is that of the upper bound (`minimalMoves_sourceHead_pair`); the constants\ndiffer."
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "89",
+     "old": "- 1 - eps/2 on F_out(X) holds on T^d for every generative flow with a lambda-preserving",
+     "new": "- 1 - eps/2 on F_out(X), 0 <= eps <= 1, holds on T^d for every generative flow of total defect <= eps from torusTarget d M0, M0 >= 1, to lambda with a lambda-preserving"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "90",
+     "old": "so there the order M0 log(1/eps) of the upper bound is attained, not its constant (EGF.square_sourceFlow_outflow_ge_log)",
+     "new": "so there the order M0 log(1/eps) of the upper bound (EGF.minimalMoves_sourceHead_pair at squareTarget M0, M1 = 1) is attained, not its constant (EGF.square_sourceFlow_outflow_ge_log)"
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json: curation_note_proposed",
+   "what": "Six places are incomplete: (a) the weights where PV = 0 (possible at a = 0); (b) 'the family' is not defined; (c) the T^d and square bounds do not repeat 'total defect <= eps' nor M0 >= 1; (d) the logarithmic bound needs eps > 0; (e) 417000.001 is given without its moves, and it does not follow from the T of the note, which is 421 at M0 = 1000, eps = 1/100: the theorem uses T = 417, checked directly from (92593/94400)^T sqrt(999) <= 1/100; (f) 'total defect' is not defined.",
+   "fix": "The edits.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "164",
+     "old": "with weights w_i V(Phi_i x)/PV(x) and outflow (PV) lambda, of outflow mass exactly a + T M0, of total defect <= eps from",
+     "new": "with weights w_i V(Phi_i x)/PV(x) (w_i where PV = 0) and outflow (PV) lambda, of outflow mass exactly a + T M0, of total defect (initial plus terminal error) <= eps from"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "164",
+     "old": "so under the gap the family is IsUniversalFamilyEps",
+     "new": "so under the gap the source-head family (V bounded, and bounded below by a positive constant) is IsUniversalFamilyEps"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "164",
+     "old": "to lambda, 0 <= eps <= 1, any flow with a lambda-preserving Markov backward policy has",
+     "new": "to lambda, M0 >= 1, 0 <= eps <= 1, any flow of total defect <= eps with a lambda-preserving Markov backward policy has"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "164",
+     "old": "(a centred square of measure 1/M0) to lambda, F_out(X) >=",
+     "new": "(a centred square of measure 1/M0) to lambda, total defect <= eps gives F_out(X) >="
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "164",
+     "old": "when M0 >= 20 and eps <= M0^-12 (EGF",
+     "new": "when M0 >= 20 and 0 < eps <= M0^-12 (EGF"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "164",
+     "old": "At M0 = 1000, eps = 1/100, target lambda: mass 417000.001 suffices from the band,",
+     "new": "At M0 = 1000, eps = 1/100, target lambda, minimal four moves, backward weights 1/4: mass 417000.001 suffices from the band at every translation (T = 417, checked directly from (92593/94400)^T sqrt(999) <= 1/100; the closed form gives 421),"
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json: kb_proposals[1]",
+   "what": "The hypotheses f1 >= 0 bounded, integrals 1 and a >= 0 are missing, and 'the factor M0 is needed' is proved on T^d only, up to a constant.",
+   "fix": "The edits.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "141",
+     "old": "densities f0 <= M0 and f1, psi = f1 - f0 >= -M0,",
+     "new": "densities 0 <= f0 <= M0 and 0 <= f1 <= M1 of integral 1, a >= 0, psi = f1 - f0 >= -M0,"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "141",
+     "old": "The factor M0 is needed: a lambda-preserving",
+     "new": "On T^d a mass of order M0 is needed from some sources (EGF.torus_outflow_ge_of_backward): a lambda-preserving"
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json: docstring_edits_proposed[0]",
+   "what": "'of that order at least' can be read as the order of the length, M0 log; torus_sourceFlow_outflow_ge gives order M0, on T^d.",
+   "fix": "Say so. The new line has 82 columns.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-source-head-general/REPORT.json",
+     "lines": "149",
+     "old": "the outflow mass from some sources is of that order at least",
+     "new": "on `𝕋^d` the outflow mass from some sources is of order `M₀` at least"
+    }
+   ]
+  }
+ ]
+}

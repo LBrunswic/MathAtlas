@@ -72,15 +72,20 @@ statement is contradicted: `minimalMoves_eps_universal_not_exact` and `EGF/Quant
 refute the printed form for **constant** weights. Here the weights depend on the state and on the
 pair `(f_init, f_term)`; they are measurable, not shown continuous, and in the potential flow they
 vanish on some edges. The softmax logits are bounded below, not shown bounded above. No claim that
-training finds them. **Exactness here uses all measurable heads.** By hand, not proved here: if `λ`
-has no atoms and finitely many real parameters give the edge flows `αᵢ f_out` continuously in
-`L¹(λ)` (on `𝕋^d`: heads continuous in parameters and state, moves fixed or translations free), the
-source densities joined exactly to `λ` form a countable union of compact subsets of `L¹(λ)`, which
-by Baire misses some density `≤ 2`; so no such family, nor a countable union of them, is universal
-as printed. The `ε`-form is stable: edge flows `Kᵢ` in place of `Jᵢ` give errors `≤ 2 ∑ᵢ ‖Jᵢ −
-Kᵢ‖₁`. Four independent translations (inverses not tied) are not covered: the inverse moves are
-used. From `F_init = λ`, and with an error `ε`, they are covered by another flow
-(`EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).
+training finds them. **Exactness here uses all measurable heads.** Finitely many real
+parameters (all of `ℝⁿ`, or a σ-compact set) are not enough:
+on `𝕋^d`, `d ≥ 1`, with moves `x ↦ Aᵢx + bᵢ`, `det Aᵢ = ±1`, if the edge
+flows `αᵢ f_out` are continuous from the parameters to `L¹(λ)` with its norm, and the translations
+(fixed or trainable) are continuous too, then for every `δ > 0` some continuous source density
+within `δ` of `1` is joined exactly to `λ` by no flow of the family, nor of a countable union of
+such families (`EGF.exists_continuous_source_missed`, `EGF/Quant/FiniteParameters.lean`); so none is
+universal as printed.
+The `ε`-form is stable: edge flows `Kᵢ` in place of `Jᵢ` give errors `≤ 2 ∑ᵢ ‖Jᵢ −
+Kᵢ‖₁`. Four independent translations (inverses not tied) are not covered by this flow: the inverse
+moves are used. They are covered by two others, between any two bounded densities: exactly, by two
+scalar functions (`EGF.minimalMoves_twoHead`, `EGF/Quant/TwoHeads.lean`), and with an error `ε`, by
+one (`EGF.minimalMoves_sourceHead_pair`, `EGF/Quant/SourceHeadGeneral.lean`; from `F_init = λ`,
+`EGF.minimalMoves_sourceHead`, `EGF/Quant/SourceHead.lean`).
 The equality for `𝔼τ` is proved for the potential flow, only `≤` for the softmax one. Without
 a gap, "for all bounded densities" fails for translations; some pairs still have exact flows
 (marks2017borel). Not claimed: the least `𝔼τ`; that a gap is necessary.
@@ -1307,7 +1312,10 @@ theorem minimalMoves_softmax_exact_uniform_not (b : Fin 4 → UnitAddTorus (Fin 
 /-- **The measurable form of the paper's affine toroidal family** (`main.tex:288`: free
 translations, a softmax head, a scalar head) for the minimal four moves is universal in the sense
 of Definition 3.2 as printed. "Measurable form": all measurable logits and all `f_out ≥ 0` in
-`L²(λ)`, none claimed continuous; not a model with finitely many parameters (SCOPE). -/
+`L²(λ)`, none claimed continuous. No family with finitely many real parameters (all of `ℝⁿ`, or
+a σ-compact set), translations and edge flows `αᵢ f_out` continuous in them (in the norm of
+`L¹(λ)`), is universal in that sense
+(`EGF.not_isUniversalFamily_of_finiteParameters`, `EGF/Quant/FiniteParameters.lean`). -/
 theorem minimalMoves_free_softmax_isUniversalFamily :
     IsUniversalFamily volume (affineToroidalFamily minimalMoves (softmaxToroidalModelFree 2 4)) :=
   (minimalMoves_softmax_exact_uniform_not 0 fun i => by

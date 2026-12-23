@@ -67,3 +67,6 @@ import EGF.Quant.UniformCost
 import EGF.Quant.ExactSteering
 import EGF.Quant.SourceHead
 import EGF.Quant.UniformLog
+import EGF.Quant.SourceHeadGeneral
+import EGF.Quant.FiniteParameters
+import EGF.Quant.TwoHeads

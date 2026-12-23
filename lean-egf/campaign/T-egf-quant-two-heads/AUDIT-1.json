@@ -1,0 +1,166 @@
+{
+ "target": "T-egf-quant-two-heads",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial, as it should be: the form of record is epsilon-universality (C-18). The Lean conclusion is the printed exact Definition 3.2 read with probabilities (EGF.IsUniversalFamily), for families of measurable L2 heads under a contracting power; both restrictions are disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard: propext, Classical.choice, Quot.sound on all 84 declarations",
+  "how": "lake env lean -DwarningAsError=true on the file, exit 0, no output; axioms by a temporary probe in the campaign directory that also imported EGF (no name clash), deleted. No lake build (dispatch)."
+ },
+ "checks": {
+  "1_statements": "Read against the definitions they use. No vacuous hypothesis: every hypothesis of exact_twoHead and exact_twoHead_of_bounded holds at twoHead_instance; HasPowContraction is discharged for minimalMoves, twoMoves and coverMoves at every translation. isQuantSampler_twoHead needs no gap; its error is small only if the powers are, as said. Equal mass in exact_twoHead is necessary. exists_not_isPairedTranslation: statement right, docstring F1.",
+  "2_iteration": "Re-derived. e+ and e- have equal means m when e has mean 0, so P*^T e+ - P^T e- = P*^T(e+ - m) - P^T(e- - m), of norm <= rho(|e+| + |e-|) <= sqrt(2) rho |e|. e_(n+1) = R(e_n), |e_n| <= q^n |phi|; U and V are the L2 sums of non-negative terms, one pair; the partial divergences telescope to phi - e_n, and P, P* are continuous, so (U - P*U) - (V - PV) = phi exactly. Mass per round T |e_n|_1 <= T |e_n|_2. Simulation, 371 random weighted permutation families without inverses imposed: contraction ratio at most 0.80 of the bound, mass at most 0.76 of the bound, U, V >= 0, divergence error 2e-11, law of the stopped chain equal to the target to 3e-13, E tau <= 1 + mass in every case.",
+  "3_policy": "Where U + PV = 0 the weights are the constants w_i (edgeWeights), a set of outflow measure 0. The flow of exact_twoHead need not lie in twoHeadFamily, which asks U >= eta > 0; exists_mem_twoHeadFamily adds eta to U (a circulation, since P* fixes constants), mass + eta. Softmax: for w_i > 0 as a subfamily; for w_i >= 0 through eta/p on every J_i (exists_softmax_of_edgeFlow), strictly positive weights. No absorption hypothesis is needed: sampling_theorem gives tau < infinity a.s. from exact flow matching, F_term nonzero and finite outflow; the bound on E tau is finite.",
+  "4_two_moves": "ablST2_paper (EstimatorTorus.lean:1715) at every b, no cited Prop: |P_b^2| <= sqrt(1 - 51/38048), carried from C to R by norm_markovOp0_pow_complex. norm = 1 is norm_markovOp0_twoMoves_eq_one. 1 + 4*1364 + 3200*3*g^1364/(1 - sqrt(2) g^800) + 1/10 = 8440.63 with g = 1 - 51/38048, so 8441 holds.",
+  "5_consistency": {
+   "exact_universality_fails": "One fixed resampling policy on Bool with countably many outflows; here the policy varies with the pair.",
+   "minimalMoves_eps_universal_not_exact": "Uniform weights only, the case V = 0 of the family; minimalMoves_twoHead states both facts side by side.",
+   "minimalMoves_countable_eps_universal_not_exact": "Countably many constant weights and translations; two-head weights depend on the state and form an uncountable family.",
+   "translations_not_isUniversalFamily": "Translations of T^d are isometries with characters as eigenfunctions, so no power of P contracts L2_0 and the hypothesis here fails.",
+   "SourceHeadGeneral.lean": "Its non-exact family is U = 0, one function solving V - PV = f_term - f_init, which needs a Green solution bounded below; the second function removes that constraint.",
+   "FiniteParameters.lean": "It needs a sigma-compact parameter space; all pairs (U, V) in the L2 cone are not one for the norm of L2."
+  },
+  "6_numbers": "Recomputed without the eta = 1/100: 147.425, 269.261, 293.849, 537.521; with it all four stated bounds hold. (k, T) = (95, 56) and (217, 56) are optimal over integers for this formula from lambda. Logarithmic form: 56/(1 - sqrt(2) c^56) = 2.0580/g <= 2.06/g; 1 + 1 + 1/g + 1/100 = 54.252 <= 54.3; 1 + 2(1 + 1/g) + 1/100 = 107.493 <= 107.5. Uniformity in the translation is proved: b is universally quantified and the constants are literals.",
+  "7_sphere": "Conditional on BourgainGamburdTheorem1 in the theorem name, docstring, both tables and the note. The named Prop concerns the symmetric Hecke operator of generators of a dense subgroup of SU(d); the library passes from it to so3Pair through the words w w'^-1 of length 2 (spectralRadiusLt_so3Pair, powContraction_sphere_three_of_dense_words), so the absence of inverses is covered. The pass to the probability measure is hasPowContraction_smul.",
+  "8_notes": "Curation note: placed text equals REPORT.json's with the date tag; true except F2, F3. kb proposals: F4; the claim that the inline arithmetic times out was not tested. MERGED-DOCSTRINGS.json was audited in place of REPORT.json's five edits, as the coordinator asked: each old matches once in order, no new prose line over 100 columns, every cited declaration exists with the stated content, every sibling edit is present verbatim or merged without loss. The two merged paragraphs read correctly and call no settled case open; F5 and F6 are missing hypotheses in sentences that come from the siblings. compose12.py still reports its two collisions on the three separate sets, which the merged list replaces.",
+  "9_scope": "git status shows, for lean-egf and papers/egf, only the three Quant scaffold files, their campaign directories and curation.toml (master). Other changes are in lean-causal, lean-gx, lean-lorentz and programme/, the paths of other loops."
+ },
+ "merged_docstrings_verdict": "minor (F5, F6)",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/TwoHeads.lean exists_not_isPairedTranslation (docstring)",
+   "what": "The docstring says b_1 = (1/2, 0). In the proof c is the constant function 1/2 on Fin 2, so the translation is b_1 = (1/2, 1/2). The statement (an unpaired b exists) is right.",
+   "fix": "Correct the coordinates.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/TwoHeads.lean",
+     "old": "`b₁ = (1/2, 0)`, the others `0`. -/",
+     "new": "`b₁ = (1/2, 1/2)`, the others `0`. -/",
+     "lines": "1273"
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/TwoHeads.lean SCOPE; REPORT.json findings and curation note; curation.toml row def:universal_family",
+   "what": "'C-18's refutations concern a fixed policy' is not true of all three declarations registered in corrections.toml: EGF.minimalMoves_countable_eps_universal_not_exact refutes a family with countably many policies (constant weights, translations). The conclusion (no contradiction) stands, since all of them have constant weights.",
+   "fix": "Name both cases.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/TwoHeads.lean",
+     "old": "concern a **fixed** policy and stand. `U, V` are measurable, in `L²(λ)`, not shown bounded or\ncontinuous, and depend on the pair (and on `k, l, T`); nothing says that training finds them, nor\nthat",
+     "new": "concern one fixed policy, or countably many pairs (constant weights, translations), and stand.\n`U, V` are measurable, in `L²(λ)`, not shown bounded or continuous, and depend on the pair (and on\n`k, l, T`); nothing says that training finds them, nor\nthat",
+     "lines": "77"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-two-heads/REPORT.json",
+     "old": "C-18's refutations concern a fixed policy and stand.",
+     "new": "C-18's refutations concern one fixed policy, or countably many pairs (constant weights, translations), and stand.",
+     "lines": "95"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-two-heads/REPORT.json",
+     "old": "C-18's refutations concern a fixed policy and its epsilon-form",
+     "new": "C-18's refutations concern one fixed policy, or countably many pairs (constant weights, translations), and its epsilon-form",
+     "lines": "240"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "C-18's refutations concern a fixed policy and its epsilon-form",
+     "new": "C-18's refutations concern one fixed policy, or countably many pairs (constant weights, translations), and its epsilon-form",
+     "lines": "35"
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "where": "curation note, REPORT.json and curation.toml",
+   "what": "The sentence attaches the logarithmic length to both families. EGF.twoHeadFamily_log_length states it for the two-head family only, and that family is shown to lie in the softmax family only when all w_i > 0, while the note allows w_i >= 0.",
+   "fix": "Attach the bound to the first family.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-two-heads/REPORT.json",
+     "old": "(EGF.isUniversalFamily_twoHeadFamily), with E tau <= C + K log(M0 M1), C and K independent of the pair (EGF.twoHeadFamily_log_length)",
+     "new": "(EGF.isUniversalFamily_twoHeadFamily); in the first family with E tau <= C + K log(M0 M1), C and K independent of the pair (EGF.twoHeadFamily_log_length)",
+     "lines": "240"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "(EGF.isUniversalFamily_twoHeadFamily), with E tau <= C + K log(M0 M1), C and K independent of the pair (EGF.twoHeadFamily_log_length)",
+     "new": "(EGF.isUniversalFamily_twoHeadFamily); in the first family with E tau <= C + K log(M0 M1), C and K independent of the pair (EGF.twoHeadFamily_log_length)",
+     "lines": "35"
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "where": "REPORT.json kb_proposals[0]",
+   "what": "T is not defined and the condition under which the iteration converges is missing: it needs sqrt(2) |P^T| < 1, not only |P^T| < 1.",
+   "fix": "State it.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-two-heads/REPORT.json",
+     "old": "iterate (EGF.exact_twoHead). |P| < 1 is not needed, only that a power contracts.",
+     "new": "iterate, with T such that sqrt(2) |P^T| < 1 (EGF.exact_twoHead); such a T exists as soon as some power of P is a strict contraction there (EGF.exists_powContraction_sqrt_two), and |P| < 1 is not needed.",
+     "lines": "204"
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-two-heads/MERGED-DOCSTRINGS.json entry 0 (SourceHead.lean SCOPE)",
+   "what": "'the outflow mass from some sources is of order M0 at least' omits the target and the error: EGF.torus_sourceFlow_outflow_ge is for target lambda and total defect <= eps, eps in [0, 1], and its bound (1 - eps)^2 M0/2 + (1 - eps)/2 - 1 - eps/2 is empty at eps = 1.",
+   "fix": "State both.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-two-heads/MERGED-DOCSTRINGS.json",
+     "old": "source density; on `𝕋^d` the outflow mass from some sources is of order `M₀` at least\\n(`EGF.torus_sourceFlow_outflow_ge`). The",
+     "new": "source density; on `𝕋^d`, from some sources to within a fixed total defect `ε < 1` of `λ`, the\\noutflow mass is of order `M₀` at least\\n(`EGF.torus_sourceFlow_outflow_ge`). The",
+     "lines": "5"
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-two-heads/MERGED-DOCSTRINGS.json entries 2 and 3 (ExactSteering.lean SCOPE and minimalMoves_free_softmax_isUniversalFamily)",
+   "what": "The parameter space must be sigma-compact (SigmaCompactSpace in both cited theorems). 'Finitely many real parameters' covers R^n and its closed or open subsets, but not every subset: the irrationals, a subset of R, map continuously onto every non-empty Polish space (by hand), so the hypothesis cannot be dropped.",
+   "fix": "State the hypothesis.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-two-heads/MERGED-DOCSTRINGS.json",
+     "old": "Finitely many real\\nparameters are not enough: on",
+     "new": "Finitely many real\\nparameters (all of `ℝⁿ`, or a σ-compact set) are not enough:\\non",
+     "lines": "15"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-two-heads/MERGED-DOCSTRINGS.json",
+     "old": "No family with finitely many real parameters, translations and\\nedge flows `αᵢ f_out` continuous in them (in the norm of `L¹(λ)`), is universal in that sense",
+     "new": "No family with finitely many real parameters (all of `ℝⁿ`, or\\na σ-compact set), translations and edge flows `αᵢ f_out` continuous in them (in the norm of\\n`L¹(λ)`), is universal in that sense",
+     "lines": "20"
+    }
+   ]
+  }
+ ],
+ "remarks": [
+  "For the master, no edit required by this target: the exact-steering part of the same curation row still says 'by hand, not in Lean' of models with finitely many real parameters. On T^d this is now EGF.exists_continuous_source_missed (T-egf-quant-finite-parameters); the general atomless space stays by hand."
+ ],
+ "edits_checked": "Every old matches exactly once in its file; applied together to copies, REPORT.json and MERGED-DOCSTRINGS.json parse, curation.toml parses, the note and its placed copy agree, the merged list still applies in order, no new line over 100 columns, and the edited TwoHeads.lean typechecks with warnings as errors."
+}

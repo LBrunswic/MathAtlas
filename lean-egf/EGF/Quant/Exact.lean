@@ -60,7 +60,9 @@ The label is not marked: it is certified in `EGF/UniversalFamily.lean` in its co
 record (C-18, `ε`-universality), which this file confirms: with uniform weights the exact form fails
 on `𝕋²`, for bounded densities, the uniform target and an explicit `L²` gap
 (`EGF.exact_universality_fails` is the witness on `Bool`). With all measurable state-dependent
-weights it holds for these moves at paired translations (`EGF/Quant/ExactSteering.lean`). (4) is non-constructive: no `f_init` is exhibited. The refuted families use one policy
+weights it holds for these moves, at paired translations by `EGF/Quant/ExactSteering.lean` and at
+every translation by `EGF/Quant/TwoHeads.lean`. (4) is non-constructive: no `f_init` is exhibited.
+The refuted families use one policy
 (uniform weights, fixed translations), since `f_init` depends on the policy. Families with countably
 many constant positive weights and translations are refuted, with one `f_init`, in
 `EGF/Quant/ExactGeneric.lean`; the family with free translations is not. An

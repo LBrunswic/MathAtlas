@@ -1,0 +1,206 @@
+{
+ "target": "T-egf-quant-finite-parameters",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Reported partial and unmarked, correctly: negative results on the exact form of Definition 3.2 only; the epsilon form of record is said to be untouched in SCOPE, the note and the finding. The three quotes match main.tex:288, 291, 250-251."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true, taskset -c 6-11: exit 0. #print axioms on the 65 named declarations of the file (the 64 of the REPORT and the instance completeSpace_contSources), in a copy importing EGF, on standard input: propext, Classical.choice, Quot.sound only. No name clash with EGF/** nor with TwoHeads.lean and SourceHeadGeneral.lean. The file with all the edits below applied typechecks. No lake build (dispatch)."
+ },
+ "checks": {
+  "1_statements": "Elaborated types printed for the eight main statements; they say what the prose says. No unsatisfiable hypothesis: (H1) is proved for trigModel at every d, p >= 1 and degree and for one hidden layer; d >= 1 is needed and stated. p = 0 is excluded by the sum of the weights. (0) takes any index type, no topology; its hypothesis is on the edges.",
+  "2_baire": "Right space: the Baire space is contSources d delta (g continuous, g >= 0, |g - 1| <= delta, integral 1) with the uniform distance, proved closed in C(T^d), complete and non-empty. The matched sources lie in countably many preimages of compact sets of L1(lambda), closed by continuity of C(T^d) -> L1, with empty interior by the recentred cosine perturbations. Norm continuity into L1 is thus enough for a continuous missed source. The statement is 'meagre in contSources'; the word residual is claimed nowhere in the file or the REPORT.",
+  "3_matched": "IsFlowMatching is F_init + F_out pi = F_term + F_out, the constraint of main.tex:183, equality of measures, F_out finite by the structure GenerativeFlow; exactly Definition 3.2 with probabilities (C-19). In the model F_out = f^+ lambda with f^+ integrable. Consistent with the universality of all measurable heads: that family's logits are arbitrary measurable functions, so it satisfies neither the hypothesis of (0) nor that of (2).",
+  "4_trig": "The translations are parameters (theta.1 : Fin 4 -> T^2, independent); all degrees at once by the countable union; (H1) through (C1). epsilon-universal is IsUniversalFamilyEps, total defect < epsilon, from universality_tori_of_record at b = 0; 'every flow an EGF' is IsEGFErgodic for every degree and every parameter, the group being ergodic at every translation. trig_all_moves: one source for all p >= 1, matrices and degrees.",
+  "5_networks": "(C1) => (H1), (C2) => (H1) and networkModel are right. Rechecked: raw coordinates are measurable, bounded, discontinuous at the cut, and covered through (C2), the Koopman continuity taking care of trainable translations. In Lean: one hidden layer, any continuous activation, both encodings; by hand: continuity of ReLU, tanh, SiLU (typechecked by the auditor in a probe), deeper networks, the fixed hash. The claim on hard thresholds and trainable hashes is too broad: F2.",
+  "6_paper": "v1 l.433 = v2 l.522: tanh MLPs. No line of v1 or v2 states the activation of the scalar output; v2 l.524 says the encoding on T^2 is not recorded; the reported runs parameterized f_in and the backward policy (C-78). The finding is a true conditional statement, not a false finding; its conditions and the reversed case must be stated: F1. It is already covered by C-18 (exact against epsilon); no new entry.",
+  "7_edits": "Each old of the two docstring edits matches once in ExactSteering.lean. No overlap with the edit of T-egf-quant-source-head-general to that file (lines 82-83 against 75-80 and 1310); all orders of application give the same text. One new line exceeds 100 columns: F7.",
+  "8_scope": "Under lean-egf only scaffold/EGFScaffold/Quant/ (three files, three closers) and the campaign directories are new. papers/egf/certificate/curation.toml became modified during this audit, in the row theo:backward_policy, so not by this closer; the other changes are in lean-causal, lean-lorentz, lean-gx and programme/ladder.toml."
+ },
+ "c18_extension": {
+  "accurate": true,
+  "add_to_refutation": [
+   "EGF.minimalMoves_trig_eps_universal_not_exact",
+   "EGF.not_isUniversalFamily_of_finiteParameters",
+   "EGF.not_isUniversalFamily_of_stateContinuous"
+  ],
+  "sentence": "The exact form also fails for state-dependent softmax heads: on T^d, d >= 1, no countable union of affine toroidal families with moves of det = +-1, sigma-compact parameters and a divergence norm-continuous in L1(lambda), and no family whose edge flows are continuous in the state, is universal as printed, while on T^2 trigonometric heads on the minimal four moves are epsilon-universal and not universal as printed.",
+  "when": "after graduation: tools/corrections.py reads declarations of the strict library only"
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean:87-91; REPORT.json findings, notes",
+   "what": "The text never says what the paper's own networks satisfy. main.tex:433 (v2 l.522) gives two tanh MLPs, one for f_out and one for alpha; no line of v1 or v2 gives the activation of the scalar output, and v2 l.524 says the input encoding on T^2 is not recorded. The finding quotes l.433 with a condition on f_out but does not say that the paper leaves it open, nor the condition on the encoding. Moreover the reported runs on T^2 parameterized f_in and the backward policy (C-78, v2 l.522 and l.1026), which no declaration here treats. By hand (checked by the auditor): the reversed flow R = (backward policy, F_in) is an affine toroidal flow on the inverse moves, and F matches f0 lambda to f1 lambda iff R matches f1 lambda to f0 lambda, so (2) applied to R gives a continuous g with lambda to g lambda matched by no F: not universal as printed either. Also not visible: which network claims are in Lean and which by hand.",
+   "fix": "Say so in SCOPE and in the finding.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean",
+     "old": "*Not covered*: heads discontinuous in the parameters (argmax, hard thresholds, a trainable hash) and\ninfinite-dimensional heads. In floating-point arithmetic the family is finite and the statement\ntrivial. (2) needs some continuity in `θ`: by hand, not proved here, the pairs of bounded densities\non `𝕋²` have the cardinality of `ℝ`, so a discontinuous parameterization by `ℝ` of exact softmax\nflows (`minimalMoves_free_softmax_isUniversalFamily`) is universal as printed. Whether the family\nwith free translations, uniform weights and all `f_out` in the `L²` cone is universal as printed\nstays open (`EGF/Quant/ExactGeneric.lean`): its parameters are not σ-compact. (C1) and (C2) are\nsufficient for (H1), not shown necessary.",
+     "new": "*In Lean and by hand.* In Lean: (C1) and (C2) give (H1); (H1) for `networkModel`; the trigonometric\nfamily; one hidden layer. By hand: ReLU, tanh, SiLU and softplus are continuous, a deeper network of\nsuch layers is jointly continuous in its weights and its input, and a fixed hash with finitely many\nvalues is a measurable bounded encoding (its trainable table is then part of the weights).\n\n*The paper's networks* (`main.tex:433`): two `tanh` networks, for `f_out` and for `α`. The paper\nstates neither the activation of the scalar output nor the encoding of the state; (2) applies if\nthe first is continuous and the second fixed, measurable and bounded. The runs reported on `𝕋²`\nparameterized `f_in` and the backward policy instead (C-78). By hand, not proved here: under the\nsame hypotheses (2) applies to the reversed flow, on the inverse moves, and the pair missed by the\nfamily is `λ` to `g λ`.\n\n*Not covered*: infinite-dimensional heads, and heads that at some `θ₀` are discontinuous in the\nparameters on a set of states of positive measure, as `1{θ₁x₀ + θ₂ > 0}` at `θ₀ = 0` and hashes or\n`argmax` with such ties (an `argmax` policy has zero weights, which `AffineToroidalModel` excludes).\nA threshold `1{x₀ < θ}` alone does satisfy (C2). In floating-point arithmetic the family is finite\nand the statement trivial. (2) needs some continuity in `θ`: by hand, not proved here, the pairs of\nbounded densities on `𝕋²`, up to null sets, have the cardinality of `ℝ`, so a discontinuous\nparameterization by `ℝ` of exact softmax flows\n(`minimalMoves_free_softmax_isUniversalFamily`) is universal as printed. Whether the family with\nfree translations, uniform weights and all `f_out` in the `L²` cone is universal as printed stays\nopen (`EGF/Quant/ExactGeneric.lean`): the cone is not σ-compact for the norm of `L²`. (C1) and (C2)\nare sufficient for (H1), not shown necessary.",
+     "lines": "87-94"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "(tanh networks, l.433, if f_out is a continuous function of the last layer)",
+     "new": "(this covers the tanh networks of l.433 if the activation of the scalar output is continuous and the encoding of the state fixed, measurable and bounded; the paper states neither. The runs reported on T^2 parameterized f_in and the backward policy, C-78: by hand, not in Lean, the same statement then holds for the reversed flow, and the missed pair is lambda to g lambda)",
+     "lines": "114"
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean:87; REPORT.json notes",
+   "what": "'Not covered: heads discontinuous in the parameters (argmax, hard thresholds, a trainable hash)' is false in general. (C2) asks, for each theta_0, continuity at theta_0 for almost every state only: f = 1{x_0 < theta} satisfies it, since the exceptional set {x_0 = theta_0} is null. What fails is a tie on a set of positive measure, 1{theta_1 x_0 + theta_2 > 0} at theta = 0. 'A trainable hash' is ambiguous: a trainable table on a fixed hash is covered. An argmax policy has zero weights and is not an AffineToroidalModel at all.",
+   "fix": "The SCOPE edit is in F1; here the REPORT note.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "a trainable hash, argmax or hard thresholds in the parameters are not.",
+     "new": "a trainable table on a fixed hash is covered too. A threshold 1{x_0 < theta} satisfies (C2); heads that at some theta_0 are discontinuous in the parameters on a set of states of positive measure (1{theta_1 x_0 + theta_2 > 0} at 0) do not, and an argmax policy has zero weights, which AffineToroidalModel excludes.",
+     "lines": "165"
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean:40-42",
+   "what": "The perturbations g + s cos(2 pi k x_0) are not sources near a g that touches 0 or 1 +- delta. The proof (l.500) uses (1 - t) g + t + s cos(2 pi k x_0), as the docstring of isNowhereDense_contSources_of_isCompact says.",
+   "fix": "Print the functions used.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean",
+     "old": "around any\n  source there are `g + s cos(2πk x₀)`, `k ≥ 1`, at mutual `L¹` distance `≥ s/2`. Baire concludes,\n  in the complete space `contSources d δ` (uniform distance). The missed source is continuous.",
+     "new": "around any\n  source `g` there are the sources `(1 − t) g + t + s cos(2πk x₀)`, `k ≥ 1`, `t` and `s > 0` small,\n  at mutual `L¹` distance `≥ s/2`. Baire concludes, in the complete space `contSources d δ`\n  (uniform distance). The missed source is continuous.",
+     "lines": "40-42"
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean:68 and 93",
+   "what": "'Not an L2 cone of heads' and 'its parameters are not sigma-compact' depend on the topology: the cone is sigma-compact for the weak topology of L2 (bounded closed convex sets are weakly compact). What fails there is norm continuity of D. The statement is right for the norm.",
+   "fix": "Name the norm (line 93 is in the edit of F1).",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean",
+     "old": "**Not** an `L²` cone of heads (`l2ToroidalModel`,",
+     "new": "**Not** an `L²` cone of heads with its norm (`l2ToroidalModel`,",
+     "lines": "68"
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean:999-1000",
+   "what": "'x -> S^{+-1}x + b, T^{+-1}x + b' reads as one common translation. The parameters are four independent translations (trigModel: b theta = theta.1 : Fin 4 -> T^2).",
+   "fix": "Index the translations.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/FiniteParameters.lean",
+     "old": "the minimal four\nmoves `x ↦ S^{±1}x + b, T^{±1}x + b`, trainable translations, softmax and exponential heads of real\ntrigonometric polynomials,",
+     "new": "the minimal four\nmoves `x ↦ Aᵢx + bᵢ`, `Aᵢ = S^{±1}, T^{±1}`, the four translations `bᵢ` independent and trainable,\nsoftmax and exponential heads of real trigonometric polynomials,",
+     "lines": "999-1001"
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "where": "REPORT.json curation_note, kb_proposals[0], kb_proposals[1]",
+   "what": "Curation note, (2): the measurability of the edges, part of (H1), is missing; the continuity of the translations is stated for the first sufficient condition only and is needed for both; the network clause omits the hypotheses on the parameters. kb 1 omits d >= 1 and delta > 0 (false at d = 0 or delta = 0) and that the perturbations must be recentred to stay densities. kb 2 omits the first countable parameters and the domination, without which the statement is false.",
+   "fix": "Complete them.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "If the parameter space is sigma-compact and theta -> (outflow density minus inflow density)",
+     "new": "If the edges are measurable, the parameter space is sigma-compact and theta -> (outflow density minus inflow density)",
+     "lines": "152"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "The continuity holds when the edges are jointly continuous and theta -> b_i(theta) continuous, or, theta in a first countable space, when the edges are continuous in theta for a.e. state and locally dominated by an integrable function, with no continuity in the state; it is proved for networks with jointly continuous logits and f_out on any measurable bounded encoding of the state",
+     "new": "The continuity holds when theta -> b_i(theta) is continuous and either the edges are jointly continuous in (theta, x), or theta lives in a first countable space and the edges are measurable, continuous in theta for a.e. state and, near each theta, dominated by an integrable function, with no continuity in the state; it is proved for networks with finitely many real weights and trainable translations whose logits and f_out are jointly continuous in the weights and the encoded state, on any measurable bounded encoding",
+     "lines": "152"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "Counting parameters against exact universality: let T^d be the torus with Lebesgue measure lambda and",
+     "new": "Counting parameters against exact universality: let T^d, d >= 1, be the torus with Lebesgue measure lambda, delta > 0 and",
+     "lines": "148"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "a compact set of L1 cannot contain g + s cos(2 pi k x_0) for all k >= 1, which are s/2 apart in L1",
+     "new": "a compact set of L1 cannot contain (1 - t) g + t + s cos(2 pi k x_0) for all k >= 1 (densities near g for small t and s > 0), which are at least s/2 apart in L1",
+     "lines": "148"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "by dominated convergence (continuity in theta for a.e. x, no continuity in x)",
+     "new": "by dominated convergence (Theta first countable, continuity in theta for a.e. x, a local integrable bound; no continuity in x)",
+     "lines": "149"
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "where": "REPORT.json docstring_edits (EGF/Quant/ExactSteering.lean)",
+   "what": "Edit 1 leaves a line of 104 columns (its last line, 'universal as printed. The', is followed by the rest of the old line) and does not say that the statement is for affine moves of det +-1, nor that the translations must be continuous in the parameters. Edit 2: 'with finitely many parameters, continuously, it is false' does not say what is continuous nor into which space. Both olds match once. The edit of T-egf-quant-source-head-general to the same file (lines 82-83) does not overlap edit 1 (lines 75-80) or edit 2 (line 1310): applied in all six orders the result is the same.",
+   "fix": "Replace the two new texts.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "**Exactness here uses all measurable heads.** Finitely many real\\nparameters are not enough: on `𝕋^d`, `d ≥ 1`, if they give the edge flows `αᵢ f_out` continuously in\\n`L¹(λ)` (translations fixed or trainable), then for every `δ > 0` some continuous source density\\nwithin `δ` of `1` is joined exactly to `λ` by no flow of the family, nor of a countable union of\\nsuch families (`EGF.exists_continuous_source_missed`, `EGF/Quant/FiniteParameters.lean`); so none is\\nuniversal as printed. The",
+     "new": "**Exactness here uses all measurable heads.** Finitely many real\\nparameters are not enough: on `𝕋^d`, `d ≥ 1`, with moves `x ↦ Aᵢx + bᵢ`, `det Aᵢ = ±1`, if the edge\\nflows `αᵢ f_out` are continuous from the parameters to `L¹(λ)` with its norm, and the translations\\n(fixed or trainable) are continuous too, then for every `δ > 0` some continuous source density\\nwithin `δ` of `1` is joined exactly to `λ` by no flow of the family, nor of a countable union of\\nsuch families (`EGF.exists_continuous_source_missed`, `EGF/Quant/FiniteParameters.lean`); so none is\\nuniversal as printed.\\nThe",
+     "lines": "157"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "none claimed continuous; with finitely many parameters, continuously, it is false\\n(`EGF.not_isUniversalFamily_of_finiteParameters`, `EGF/Quant/FiniteParameters.lean`). -/",
+     "new": "none claimed continuous. No family with finitely many real parameters, translations and\\nedge flows `αᵢ f_out` continuous in them (in the norm of `L¹(λ)`), is universal in that sense\\n(`EGF.not_isUniversalFamily_of_finiteParameters`, `EGF/Quant/FiniteParameters.lean`). -/",
+     "lines": "162"
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "where": "REPORT.json corrections_bearing, build_checks",
+   "what": "C-18: exists_continuous_source_missed is accurate but its conclusion does not mention universality; the refutation of the printed definition is its corollary not_isUniversalFamily_of_finiteParameters. The axioms line says only unnamed instances are left out; the named instance EGF.completeSpace_contSources is not listed either (its axioms are standard).",
+   "fix": "Name the corollary; correct the count.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "EGF.minimalMoves_trig_eps_universal_not_exact, EGF.exists_continuous_source_missed, EGF.not_isUniversalFamily_of_stateContinuous. No new corrections entry",
+     "new": "EGF.minimalMoves_trig_eps_universal_not_exact, EGF.not_isUniversalFamily_of_finiteParameters, EGF.not_isUniversalFamily_of_stateContinuous. No new corrections entry",
+     "lines": "127"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-finite-parameters/REPORT.json",
+     "old": "(the unnamed instances not listed)",
+     "new": "(the instances not listed)",
+     "lines": "11"
+    }
+   ]
+  }
+ ],
+ "edits_note": "`old` and `new` for REPORT.json are raw file text (JSON escapes as in the file). All edits are mutually compatible; they were applied together in memory, the Lean text typechecked and the JSON parsed. F1 contains the SCOPE edits of F2 and F4 (lines 87-94)."
+}

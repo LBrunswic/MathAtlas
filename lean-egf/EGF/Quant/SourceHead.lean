@@ -56,6 +56,7 @@ measurable, `≥ 0`, `λ`-integrable (`IsSourceHead`). (N) `λ` a probability an
 | uniform forward weights (`EGF.minimalMoves_worked_clipped`, `EGF.minimalMoves_linear`) | `2229.51` | `257993` | any `b` |
 | this file | `297.01` | `418.01` | any `b` |
 | potential flow (`EGF.minimalMoves_exact_steering_numbers`), exact, no `ε` | `16.34` | `111.7` | paired `b` |
+| two scalar functions (`EGF.minimalMoves_twoHead_numbers`), exact | `147.5` | `269.3` | any `b` |
 
 At `M = 1000` the separation is proved: every `λ`-preserving policy needs `𝔼τ ≥ 490.5` on
 `torusTarget 2 1000`, and uniform forward weights at zero translations need `𝔼τ ≥ 3913.97` on the
@@ -80,9 +81,18 @@ for `a > 0` the weights are bounded below, and they are continuous when `f` is.
 Not marked: the printed theorem is certified in `EGF/BackwardPolicy.lean`; this file studies its
 special case of constant `β`. No printed statement is contradicted; no corrections entry. `V`
 depends on the target, through its density `f` and `T` averages of it; nothing says that training
-finds it. Only `F_init = λ` is treated in (3)–(5): no statement here for another source (not
-`IsUniversalFamilyEps`). The flows of (3) have an error `ε`: exactness is not claimed, and
-`isFlowMatching_sourceFlow_iff` says when it holds. The gap of (2) is tiny for concentrated targets
+finds it. Only `F_init = λ` is treated in (3)–(5). Any source of bounded density, with
+`IsUniversalFamilyEps`, is in `EGF/Quant/SourceHeadGeneral.lean`
+(`EGF.sourceHeadFamily_isUniversalFamilyEps`), at a length with a factor `M₀`, the bound on the
+source density; on `𝕋^d`, from some sources to within a fixed total defect `ε < 1` of `λ`, the
+outflow mass is of order `M₀` at least
+(`EGF.torus_sourceFlow_outflow_ge`). The flows of (3) have an error `ε`: exactness is not claimed,
+`isFlowMatching_sourceFlow_iff` says when it holds, and for the minimal four moves the family is
+not exactly universal, at any translation
+(`EGF.minimalSourceHeads_eps_universal_not_exact`). With two
+scalar functions exactness holds between any two bounded densities, if some power of `P` contracts
+`L²₀(λ)` (`EGF.isUniversalFamily_twoHeadFamily`, `EGF/Quant/TwoHeads.lean`).
+The gap of (2) is tiny for concentrated targets
 (for `V` as in (3), `m/m' ≥ a/(a + TM)` is all that is proved) and is **not** what (3) uses. The
 lower bounds hold for the stated policies and targets only; the least `𝔼τ` is not determined, and
 the two logarithmic constants of `minimalMoves_sourceHead_two_sided` differ. `S²` is not treated: no
@@ -839,8 +849,9 @@ theorem sourceHeadFamily_subset_softmaxL2Family [IsFiniteMeasure lam] (hw : ∀ 
 include hΦ in
 /-- **(5) `ε`-universal from the source `λ`**: under a norm gap `‖P‖ ≤ r < 1` on `L²₀(λ)`, for every
 probability `ν ≤ Mλ` and `ε > 0` the family contains a flow of total defect `< ε` from
-`F_init = λ` to `F_term = ν`. Only this source: `IsUniversalFamilyEps` asks for every `F_init` of
-bounded density and is not claimed. -/
+`F_init = λ` to `F_term = ν`. Only this source; every `F_init` of bounded density
+(`IsUniversalFamilyEps`) is `EGF.sourceHeadFamily_isUniversalFamilyEps`,
+`EGF/Quant/SourceHeadGeneral.lean`. -/
 theorem sourceHeadFamily_eps_universal_from (hw0 : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1) {r : ℝ}
     (hr1 : r < 1) (hr : NormGap (markovOp₀ ℝ w hΦ) r) {ν : Measure X} [IsProbabilityMeasure ν]
     {M : ℝ≥0} (hν : ν ≤ (M : ℝ≥0∞) • lam) {ε : ℝ≥0∞} (hε : 0 < ε) :

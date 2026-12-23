@@ -101,3 +101,6 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0092](entries/0092-quant-exact-steering.md) | pattern | Exact flow matching with state-dependent weights: edge flows, stopping by descent, duality with characters |
 | [0093](entries/0093-quant-source-head.md) | pattern | A constant backward policy: one scalar function V, defect linear in V, log M instead of M |
 | [0094](entries/0094-quant-uniform-log.md) | pattern | Lower bounds on E tau by a clipped dual function: uniform weights need M log(1/epsilon) for a centred square |
+| [0095](entries/0095-quant-source-head-general.md) | pattern | One scalar function from a general source: epsilon-universal, the factor M_0 by time reversal |
+| [0096](entries/0096-quant-finite-parameters.md) | pattern | Families with finitely many continuous parameters are not exactly universal: Baire among continuous sources |
+| [0097](entries/0097-quant-two-heads.md) | pattern | Two scalar functions give exact flows without inverse moves: iterate on the residual |

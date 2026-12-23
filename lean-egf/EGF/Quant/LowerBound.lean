@@ -74,7 +74,8 @@ one family of weights (`EGF.square_uniform_leastTime`, `EGF.leastTime_shearKerne
 `EGF/Quant/UniformLog.lean`). Nor is it settled whether `a/A` is the best factor in (4). The order `log M` of (5) is attained for the minimal four moves of `𝕋²` at paired
 translations, with another constant (`EGF.minimalMoves_three_lengths`,
 `EGF/Quant/ExactSteering.lean`), and at every translation, with an error `ε`
-(`EGF.minimalMoves_sourceHead_two_sided`, `EGF/Quant/SourceHead.lean`).
+(`EGF.minimalMoves_sourceHead_two_sided`, `EGF/Quant/SourceHead.lean`) or exactly
+(`EGF.minimalMoves_twoHead_log`, `EGF/Quant/TwoHeads.lean`).
 `ν_M` is one bad target: smaller times for other targets `≤ Mλ` are not excluded.
 Nothing is ported from GFNBounds.
 
