@@ -534,3 +534,18 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, whether to exempt the two cited rows from 'every ledger row closed'
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
 - next: T-egf-reaudit-rest; the pilot's report; a literature check of the two-head construction before any claim about it
+
+## 2026-12-23 09:46 · wave of 1 · T-egf-reaudit-rest; T-egf-alpha-head-pilot running
+- rulings since the last entry: none about EGF
+- T-egf-reaudit-rest (master): alpha-invariance, alpha-kozlov, loss-landscape-lean, sg-burger-cones, sg-certificates, sg-cited-bg-norm, sg-cited-cg, sg-estimator-torus, sg-r6-dense, sg-refute-sphere-plane, sg-refute-torus, sg-sphere-moments, sg-sphere-tests, sg-torus-fourier, spectral-gap-so3: no wrong theorem, no misquoted cited theorem, 61 wording edits, every last audit clean. Every file graduated on an audit with findings has now been re-audited
+- false sentences found: C-79's finding and SYNTHESIS (not every pair of rotations of S^2 has Gelfand radius < 1; C-79's corrected text does not use it), kb 0053 (kappa = F_init/F_init(S) was missing), the eigencharacter criterion ('non-trivial' was missing)
+- by-product: burger_real_coneUnion_iff, the cone-union form of Burger's lemma on R^2 holds iff |m m'| >= 1; source and proof in T-egf-sg-burger-cones/AUDIT-3 (followup), written by the auditor, so it needs a target and another auditor
+- T-egf-alpha-head-pilot (repro, CPU): checkerboard complete, exact TV, seeds 0, 1, 2: free 0.166, 0.170, 0.184; edge-symmetric B = 0.5: 0.149, 0.403, 0.163; B = 2: 0.183, 0.195, 0.132; B = 8: 0.145, 0.221, 0.154; uniform 0.480, 0.472, 0.466. The verdict is the pre-registered rule's, not taken here; spirals running
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: a1c112b
+- gates: lean-egf ✓ (0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub at e1a23b58: RED on papers/ers-predictability, papers/ett, papers/sbierski-mghd, papers/sbierski-schwarzschild (and gate-tests, which re-runs papers-check): the live /ett-programme loop's integration of lean-causal and lean-lorentz, not reverted. Pushed up to e1a23b58
+- commits: 5a2cd83b 9484300d 09fc9072 e1a23b58 (hub)
+- asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, whether to exempt the two cited rows
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
+- next: a planning run (the cone-union lemma; a literature check of the two-head construction)
