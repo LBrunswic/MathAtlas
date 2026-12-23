@@ -1,0 +1,114 @@
+# The representation of Lorentzian manifolds
+
+The design of T-pkg-smooth-lorentz. Rulings: DEC-147 (a package on mathlib's manifolds), DEC-307
+(its name), DEC-310 (C⁰ and Lipschitz metrics live here too), DEC-162 (ERS's PDE facts are named
+hypotheses), DEC-168 (plainness is to be proved for Lipschitz metrics), DEC-308 (gluing on every
+open set). The definitions below are in the strict library and compile.
+
+## 1. What the package is for
+
+It is layer 3 of the ETT programme. lean-causal's abstract theorems take causal properties as
+hypotheses. This package proves those properties for the causality of a Lorentzian metric, as
+instances of the ladder's own definitions. A theorem of causality theory that needs no metric
+belongs in lean-causal.
+
+## 2. One type of metric, regularity as a hypothesis
+
+`Lorentz.Metric E M` (`Lorentz/Metric.lean`) is a **continuous** field of symmetric bilinear forms
+of signature `(-, +, …, +)` on a manifold `M` modelled on `E`. Regularity is a proposition on it:
+
+| class | hypothesis | used by |
+|---|---|---|
+| C⁰ | none | Sbierski's extensions; the openness of `≪` |
+| C^{0,1} | `g.IsLocallyLipschitz`, on a C² manifold | causal plainness (Chruściel–Grant, Th. 1.20) |
+| C^n | `g.IsCkMetric n` on a C^{n+1} manifold | geodesics (n ≥ 2 suffices for uniqueness) |
+| smooth | `g.IsCkMetric ∞` | exponential map, ERS, vacuum developments |
+
+A theorem is stated at the weakest regularity its proof uses. One type means that a C⁰ extension of
+a smooth spacetime and the spacetime itself have the same causality by definition, so an isometric
+embedding compares two terms of one type. Separate types per regularity would need coercions and
+would state each causal lemma several times.
+
+- **Manifold.** `ChartedSpace E M`, `IsManifold 𝓘(ℝ, E) 1 M`, no boundary. `E` is a real normed
+  space; a theorem that needs `[FiniteDimensional ℝ E]`, `[T2Space M]` or
+  `[SecondCountableTopology M]` asks for it. ETT's spacetimes have all three.
+- **Signature.** Some `t` has `g(t, t) < 0`, and `g` is positive on the nonzero vectors orthogonal
+  to `t`. Every timelike vector then has this property (`Metric.IsTimelike.pos_of_orthogonal`), so a
+  causal vector is never orthogonal to the orienting field (`TimeOrientation.val_field_ne_zero`).
+- **Lipschitz metrics need a C² manifold** (C^{1,1} would do). The coefficients change by the
+  derivative of the change of charts, which on a C¹ manifold is only continuous, so the property
+  would depend on the chart. Two early lemmas are owed: independence of the chart, and
+  `IsCkMetric 1 → IsLocallyLipschitz`.
+- **Continuity** is stated as mathlib does for Riemannian metrics, as a section of the bundle of
+  bilinear forms (compare `Bundle.ContMDiffRiemannianMetric`).
+- **Time orientation.** `TimeOrientation g` carries a continuous timelike field. Two orientations
+  with the same future cones give the same relations; the equality of cones, not of fields, is
+  what a comparison of two orientations should ask.
+- **Instance.** `Lorentz.minkowski F` on `ℝ × F`, analytic, oriented by `∂_t`, so none of the
+  structures is empty.
+
+## 3. The causality
+
+`TimeOrientation.precausality` (`Lorentz/Curves.lean`): `x ≪_U y` when a nonempty chain of C¹
+future-directed timelike arcs of `U` goes from `x` to `y`; `x ≤_U y` when `x = y` or a chain of
+causal arcs does. A chain of C¹ arcs is a piecewise C¹ curve. Taking `Relation.TransGen` of one-arc
+steps makes concatenation, and so transitivity, free, and no theorem handles a partition of
+`[a, b]`. Axioms (a), (b) and (c) are proved.
+
+**T-lor-metric-causality** makes it a `Causal.Causality`:
+
+1. `≪_U` is open, for a continuous metric: in a chart near the end point, a cone narrower than the
+   metric's holds on a neighbourhood, so the last arc can be replaced by one ending at any near
+   point. No exponential map is used.
+2. A C¹ causal arc is an ETT causal curve, so `≤` is realised by causal curves and the causality is
+   causally arc-connected. It then glues on every open set. State this for `τ.precausality`, not for
+   the `Causality` built from it: when DEC-308's field lands, the proof of gluing is an input of that
+   `Causality` (`Precausality.glues_of_curves`, `lean-causal/docs/GLUING-DESIGN.md` § 4, step 1). That lemma is
+   in no library yet, so the target proves it locally unless the pin has moved past that step.
+3. `minkowskiTime F` gives lean-causal's `Causal.minkowski`, up to a causal isomorphism.
+
+## 4. Which causal curves, below smooth regularity
+
+For a smooth metric, piecewise C¹ causal curves and locally Lipschitz ones give the same `≤`. For a
+metric that is only continuous or Lipschitz, Chruściel and Grant use locally Lipschitz curves, and
+the equality of the two relations is not proved here.
+
+- `≪` is defined with piecewise C¹ timelike curves at every regularity. Sbierski's Definitions 2.1
+  and 2.2 take piecewise smooth ones; he remarks that smoothing gives the same `≪`, and that the
+  argument fails for causal curves. The remark is cited, not proved.
+- `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
+  unaffected.
+- **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and
+  causal plainness for Lipschitz metrics on ℝ^{1+n} (`Causal.LipschitzMetric.{causality, pushUp,
+  causallyPlain}`, `Causal/PlainnessModels/`, DEC-168), with `≤` by Lipschitz paths and `≪` by C¹
+  timelike ones. The two `≤` need not be proved equal: the C¹ one is contained in the Lipschitz one
+  with the same `≪`, and both properties pass to a smaller `≤`. What remains is the passage from
+  charts to the manifold: that model is global on ℝ^{1+n}, and extending a chart's metric to
+  it is argued there, not formalised.
+
+## 5. The quasilinear setting (ERS)
+
+A metric field `g(u, du)` on an open subset `U` of `E = ℝ^{d+1}` is a `Metric E U`, with mathlib's
+manifold structure on `U : TopologicalSpace.Opens E`. A constructor from a function on `U` valued in
+bilinear forms is the first lemma that setting needs. ERS compares developments inside one ambient
+`ℝ^{d+1}`, so relations are read on open sets of one `M` wherever possible.
+
+## 6. Geodesics and the exponential map
+
+T-lor-exp-convex: geodesics as integral curves of the geodesic spray (mathlib's integral curves of
+C¹ vector fields), `exp` a local diffeomorphism at 0 by the inverse function theorem, convex normal
+neighbourhoods, the Gauss lemma. It needs the Christoffel symbols in a chart, so `g.IsCkMetric 2`
+at least. It is likely more than one target; the planner splits it.
+
+## 7. What stays cited
+
+Choquet-Bruhat's local well-posedness, energy estimates and the vacuum equations' analysis are named
+hypotheses, not proofs (DEC-162). A cited fact is a structure or a predicate whose docstring gives
+the source, and the module that uses it says so in its SCOPE.
+
+## 8. Imports and place
+
+Mathlib, and named strict `Causal.*` modules of the pinned lean-causal; never the root `Causal`,
+never `CausalScaffold.*`, no other hub package (`scripts/causal_import_gate.py`). ARCHITECTURE.md
+§ 6 leaves open whether smooth Lorentzian manifolds end in Wave or in a part of Lorentzian that Wave
+imports. A package of its own prejudges neither.

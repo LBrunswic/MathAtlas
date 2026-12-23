@@ -1,0 +1,37 @@
+name = "Lorentz"
+defaultTargets = ["Lorentz"]
+
+# Lorentzian manifolds on mathlib's manifolds: metrics of any regularity from C⁰ to smooth, time
+# orientations, the causality of their curves, exponential maps (DEC-147, DEC-307, DEC-310).
+# It is layer 3 of the ETT programme: it proves the localisation properties that lean-causal's
+# abstract theorems take as hypotheses. A package of its own at the hub's pin, laid out so that
+# moving it into lean/ (DEC-158) is a file move. Design: docs/DESIGN.md.
+#
+# Mathlib at the hub's pin (hub.toml): tag v4.31.0, frozen by lake-manifest.json to fabf563a7c95.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.31.0"
+
+# The ETT library (lean-causal), PINNED by commit of the hub repository and cloned into
+# .lake/packages/Causal, as lean-gx does. Bump deliberately: edit `rev`, then `lake update Causal`
+# only. Import named strict `Causal.*` modules, never `Causal` (the root) and never
+# `CausalScaffold.*` (scripts/causal_import_gate.py).
+[[require]]
+name = "Causal"
+git = "/home/maxbrain/Dropbox/LeanArticles"
+rev = "32ed80d4a018722d7151f108efcbe483fd6b833c"
+subDir = "lean-causal"
+
+# The STRICT library. `sorry` is a compile error here: warningAsError.
+[[lean_lib]]
+name = "Lorentz"
+globs = ["Lorentz.*"]
+leanOptions = { warningAsError = true }
+
+# The SCAFFOLD library. `sorry` is permitted and tagged `SORRY(<label>): <obstruction>`. Not a
+# default target, and never imported by `Lorentz`: graduation is a file move.
+[[lean_lib]]
+name = "LorentzScaffold"
+srcDir = "scaffold"
+globs = ["LorentzScaffold.*"]

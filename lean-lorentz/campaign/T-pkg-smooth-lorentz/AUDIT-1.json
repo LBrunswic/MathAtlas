@@ -1,0 +1,118 @@
+{
+ "target": "T-pkg-smooth-lorentz",
+ "also_covers": "T-abs-gluing-design (lean-causal/docs/GLUING-DESIGN.md)",
+ "auditor_round": 1,
+ "verdict": "major",
+ "verdict_by_part": {
+  "T-pkg-smooth-lorentz": "major: one definition needs its manifold regularity; the rest is sound",
+  "T-abs-gluing-design": "blocker: the field step cannot be carried out as written"
+ },
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "no lake build rerun; probes elaborated on the existing oleans, AxiomSweep run (154 strict declarations in 4 modules), causal_import_gate and sorry_count run"
+ },
+ "checks": {
+  "proved_in_scratch": [
+   "every timelike vector has the signature property; a causal v has g(T,v) ≠ 0",
+   "no metric at a point of a 0-dimensional manifold (dimension 1 gives signature (-), the orthogonality clause being vacuous)",
+   "contMDiff_zero gives Continuous of the section",
+   "a constant curve is no causal arc",
+   "on ℝ × ℝ: (0,0) ≪_⊤ (1,0), and not (1,0) ≪_⊤ (0,0)",
+   "Precausality-level lemma: joining curves imply gluing on every open set"
+  ],
+  "argued": [
+   "IsCkMetric n on a C^{n+1} manifold is the right regularity",
+   "velocity: mfderivWithin on Icc 0 1 is one-sided at 0 and 1, and IsArc's C¹ hypothesis excludes its junk value",
+   "g(T,v) < 0 is the future cone for signature (-,+,…,+)",
+   "≪ is open for C⁰ metrics: keep the last arc on [0,s] and add a chart segment to the near point; same at the first arc",
+   "C¹ arcs are CurveOn curves for ≤ and, timelike, for ≪, so arc-connectedness holds",
+   "minkowskiTime at F = EuclideanSpace ℝ (Fin n) has the relations of Causal.minkowski n",
+   "AbsolutelyMinimalOn, Glues and dual_absolutelyMinimalOn can move to Causality.lean without a cycle"
+  ],
+  "pin": "lean-causal 32ed80d4 (2026-11-28), an ancestor of HEAD, matches the manifest and the clone; mathlib fabf563a is the hub's pin"
+ },
+ "scope": "lean-lorentz/ is untracked, hub.toml adds its .lake; other changes in the tree belong to other work",
+ "findings": [
+  {
+   "severity": "blocker",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §4 step 2.2 and §5 (lean-lorentz); lean-lorentz/docs/DESIGN.md §3 item 2",
+   "what": "The field cannot be filled as written. (i) Import cycle: Causal.GluingModels.* and Causal.GluingGeneric.* import the modules whose sites they must fill (GluingModels/ModelStatic imports Causal.Static, where staticCausality is defined; GluingGeneric/Basic imports TransparentLine, hence Lines). (ii) Circularity: CausallyArcConnected.absolutelyMinimalOn_all (Causal/GXStructure.lean:492) and forall_of_causallyArcConnected take D : Causality. After step 2 D already carries the field, so they cannot construct it; the 'one line' for lean-lorentz fails for the same reason. roadmap T-abs-gluing-design says such a site is 'rebuilt from its precausality, defined first'; the note drops this.",
+   "fix": "Add a non-exclusive step before the field: upstream (importing Curves/ArcConnected's CurveOn part, not GXStructure) prove at Precausality level that curves give gluing: (∀ U p q, P.le U p q → ∃ c, CurveOn P.le U c 0 1 ∧ c 0 = p ∧ c 1 = q) and the same for lt imply P.Glues. The auditor compiled this against the library (4 lines per half, CurveOn.transGen_link, standard axioms). At each site define the Precausality first and move its gluing proof, restated on it, into or above the defining module; restate the GluingGeneric constructor lemmas on Precausality. Correct both 'one line' sentences to name the new lemma."
+  },
+  {
+   "severity": "major",
+   "where": "lean-lorentz/Lorentz/Metric.lean:76-84 (coord, IsLocallyLipschitz); docs/DESIGN.md §2 table",
+   "what": "IsLocallyLipschitz has no stated manifold regularity and is not intrinsic on a C¹ manifold: the metric's coefficients change by Dφ, which is only continuous. Example (argued): on ℝ with g = -dx², Φ(x) = x + x|x|^{1/2} is a C¹ diffeomorphism; with chartAt 0 = id the coefficient is constant, with chartAt 0 = Φ it is -(1+(3/2)|x|^{1/2})^{-2}, not Lipschitz at 0. Same metric, same maximal C¹ atlas, different answers. On a C² (or C^{1,1}) manifold it is correct: chart targets are open, so the neighbourhood s can be shrunk and the junk of coord outside the target is harmless.",
+   "fix": "State in the docstring and the table 'on a C² manifold (C^{1,1} suffices)', and require [IsManifold 𝓘(ℝ, E) 2 M] in the def or in every theorem using it. Early lemmas to list: independence of the chart on a C² manifold, and IsCkMetric 1 → IsLocallyLipschitz."
+  },
+  {
+   "severity": "major",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §2 (predicates, 'the bridge is compulsory')",
+   "what": "The copied predicates are described as defs over J± and I± with Iff.rfl bridges. The theorems on the 28 objects need more. isCauchyEmbedding_dens_big and not_cauchyPgcdAbstract use IsCauchyEmbedding, IsEMorphismOn, CommonSubExtension; others use StrongMorphism (IsTimeFunctionOrder) and CausalCurveIn. These are structures. A copied structure is not definitionally equal to the original, so Iff.rfl fails (checked on a copy of IsRelFamily). CauchyPgcdAbstract also quantifies over all causalities: its refutation by the Dens witnesses must become a statement quantifying over precausalities with OpenChronology, and says nothing about the new Causality.",
+   "fix": "For structures, allow a bridge proved by ⟨fun h => ⟨..⟩, fun h => ⟨..⟩⟩, or generalise the structure to Precausality. List the predicates each NoGluing part needs, and treat the Dens part (a restated CauchyPgcdAbstract included) as its own target, saying whether the claim for gluing causalities is then open or settled elsewhere."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §3",
+   "what": "The 28 are correct and complete for the inventory (table and REPORT agree, one by one), and no non-gluing object was found among the later ones by reading. But the inventory dates from b107106 (2026-11-22) and is called authoritative: symmRationalLine, scaledFan, rayCircle, galileoCurve, cau82, cauSep, InextensibleNestedBasics.diag, ErsEtaleMghd.gluedCausality, spaceCylinder and LipschitzMetric.causality came later. The last has gluing proved on M only (PlainnessModels/Lorentzian.lean:185).",
+   "fix": "Say the inventory is of b107106, list these sites, and have the field's closer supply the hereditary proof for LipschitzMetric.causality (it is in fact arc-connected by paths, or repeat the subdivision proof on W)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §3, 'Constructors that do not always glue'",
+   "what": "spokesCausality A (Causal/KBorelien.lean:268) takes any set A; gluing is proved for A a cone only, as the models REPORT says. It is missing from the list.",
+   "fix": "Add it: the def takes the cone hypothesis, or its general form becomes a precausality."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §4 (steps 1 and 2.3)",
+   "what": "'Every cited full name keeps resolving' has exceptions the note itself creates: Causality.ofRelation and Causality.topEnlarge, with their lemmas, move to Precausality; GluedCausality.toCausality and .glues disappear or change meaning when GluedCausality is an abbreviation, and GluingCausality.lean uses toCausality in many statements. The naming rule does not cover nested namespaces (Causal.GluingModels.pointedLine_not_minimal, cited in ladder comments).",
+   "fix": "State the rule as 'insert NoGluing after Causal, keep the rest', list the exceptions with their citations (only a ladder comment, near ladder.toml:2529, was found for ofRelation; none for topEnlarge), and say GluingCausality.lean is rewritten."
+  },
+  {
+   "severity": "minor",
+   "where": "programme/roadmap.toml T-lad-gluing-reading; GLUING-DESIGN §4 step 3",
+   "what": "The roadmap's count of non-gluing [[fails]] entries (20, then 21) is stale. Today 24 name such witnesses: jumpLine 8, gateLine 7, globalLine 3, densCausality 2, deux_pushup 2, deuxPushup 1, Galileo 1. Simulated with ladder.py matrix (24 removed, the fact added, the implied [[open]] causally_plain → locally_push_up removed): exactly three pairs reopen, causally_compact, causally_plain and globally_hyperbolic → causally_arc_connected. The note's 'three pairs' is right.",
+   "fix": "Name the three pairs and the 24 entries in the note or the target."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §1, §5; programme/roadmap.toml T-abs-gluing-field",
+   "what": "OQ-155 (Galileo's curve form, Causal.galileoCurve, extending OQ-108) is not mentioned. 'The CBG hoist lands before step 2' is not in T-abs-gluing-field's depends.",
+   "fix": "Cite OQ-155 beside OQ-108, and add T-abs-hoist-cbg-geometry to depends."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/Curves.lean:9-13; docs/DESIGN.md §4",
+   "what": "'These are the relations of … Sbierski's Definitions 2.1 and 2.2' is not exact. Def. 2.1 (InexSchwarzschild2.tex:236) takes piecewise SMOOTH timelike curves, and Def. 2.2 defines only ≪. He remarks (:252) that lower regularity gives the same ≪ by smoothing, and that this fails for causal curves. O'Neill's curves are piecewise smooth too.",
+   "fix": "Say: ≪ is his up to the smoothing remark (:252), cited and not proved here; ≤ is this package's, equal to O'Neill's for smooth metrics (cited)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/docs/DESIGN.md §4, third bullet",
+   "what": "It misses what the pinned lean-causal has: Causal.LipschitzMetric.{causality, pushUp, causallyPlain} and IsLipschitzLorentzian (Causal/PlainnessModels, DEC-168), with ≤ by Lipschitz paths and ≪ by C¹ timelike ones. The closer also need not prove the two ≤ equal: plainness and push-up pass to a smaller ≤ with the same ≪, since int J₁ ⊆ int J₂ ⊆ cl I.",
+   "fix": "Cite these modules, and give the route: C¹ ≤ is contained in Lipschitz ≤ in a chart, so plainness and push-up descend. Causal.LipschitzMetric is global on ℝ^{1+n}; its chart-to-global retraction is argued there, not formalised."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/Metric.lean:10-11, SCOPE; docs/DESIGN.md §2",
+   "what": "The header says E is finite-dimensional; the code and DESIGN do not assume it. SCOPE and DESIGN leave 'every timelike vector has the signature property' as a lemma to prove; it is true and short.",
+   "fix": "Correct the header. Add the lemma (B(t,v)u − B(t,u)v is orthogonal to t; proved by the auditor for Metric in any dimension) and its corollary g(T,v) ≠ 0 for v causal, which justifies IsFutureCausal."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scripts/causal_import_gate.py:27",
+   "what": "The gate fails on Causal, CausalScaffold.*, GX.*, 'import all' and a strict import of LorentzScaffold (tested on a copy). It passes ' import Causal' (leading space), 'meta import Causal', and a second import on the same line; ALLOWED 'Lorentz' is a bare prefix. No fixture makes it fail in selftest.",
+   "fix": "Match every import token (^\\s*(?:public\\s+|meta\\s+)*import\\s+(?:all\\s+)?, and all matches on a line), test 'Lorentz' or 'Lorentz.' exactly, and add a fixture."
+  },
+  {
+   "severity": "minor",
+   "where": "tools/status_report.py:28",
+   "what": "The target asks for registration where lean-causal and lean-gx are. hub.toml and the Dropbox attribute are done and import_gate.py finds the package by itself; status_report's PACKAGES omits it.",
+   "fix": "Add lean-lorentz: Lorentz, or record that it is left out on purpose."
+  }
+ ]
+}

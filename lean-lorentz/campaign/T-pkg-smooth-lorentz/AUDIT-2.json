@@ -1,0 +1,117 @@
+{
+ "target": "T-pkg-smooth-lorentz",
+ "also_covers": "T-abs-gluing-design (lean-causal/docs/GLUING-DESIGN.md)",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "verdict_by_part": {
+  "T-pkg-smooth-lorentz": "clean but for one sentence of DESIGN.md",
+  "T-abs-gluing-design": "minor: the four-step order can be carried out once findings 1-5 are written in"
+ },
+ "labels": [],
+ "previous_findings": [
+  {
+   "issue": "gluing: field filled from importing modules, circularly",
+   "status": "fixed; residual detail in findings 1-3"
+  },
+  {
+   "issue": "IsLocallyLipschitz on a C¹ manifold",
+   "status": "fixed"
+  },
+  {
+   "issue": "Iff.rfl bridges for structures; CauchyPgcdAbstract",
+   "status": "fixed; naming residual in finding 4"
+  },
+  {
+   "issue": "inventory date and later sites",
+   "status": "fixed"
+  },
+  {
+   "issue": "spokesCausality",
+   "status": "fixed"
+  },
+  {
+   "issue": "names that do not survive",
+   "status": "fixed"
+  },
+  {
+   "issue": "24 ladder entries, three reopened pairs",
+   "status": "fixed"
+  },
+  {
+   "issue": "OQ-155; depends on the CBG hoist",
+   "status": "fixed in the note; the roadmap's depends is left to the planning run"
+  },
+  {
+   "issue": "Sbierski's and O'Neill's definitions",
+   "status": "fixed"
+  },
+  {
+   "issue": "PlainnessModels and descent to a smaller ≤",
+   "status": "fixed"
+  },
+  {
+   "issue": "finite-dimension header; orthogonality lemma",
+   "status": "fixed"
+  },
+  {
+   "issue": "import gate",
+   "status": "fixed"
+  },
+  {
+   "issue": "status_report",
+   "status": "declined with a reason: PACKAGES omits other packages too; accepted"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake build not rerun; Metric.lean and Curves.lean re-elaborated with warnings as errors, AxiomSweep run (158 strict declarations); the gate's 4 tests pass"
+ },
+ "feasibility": {
+  "method": "scratch files in /tmp, plain lean on the existing lean-causal oleans; nothing written there",
+  "lines": "timelike, lightlike and spacelike precausalities with their gluing proofs compile importing only Causal.Minimal, Causal.GlobalHyperbolicity, Causal.ArcConnected and mathlib, none of which imports Causal.Lines",
+  "static": "staticPre with its gluing proof through glues_of_curves compiles from the graph lemmas of Static.lean restated on staticPre; (staticCausality X).toPrecausality = staticPre X by rfl. Static can import the new module: it already reaches ArcConnected through Chains and Morphism",
+  "field": "a copy of Causality with the field, and its dual, compile",
+  "not_tested": "the other sites; E0 was read only: its curve lemmas are stated on causality and must be restated on the precausality"
+ },
+ "scope": "read-only but for this file",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §4 step 1, item 2 and its acceptance",
+   "what": "Causality.dual (Causal/Causality.lean) cannot have its gluing lemma 'in a module the site's own module imports or is': AbsolutelyMinimalOn and dual_absolutelyMinimalOn are still in Causal/Generated.lean, which imports Causality.lean, until step 3.1. It is the one such site found; generated, Lines and Static are above the definition.",
+   "fix": "Do step 3.1's move of AbsolutelyMinimalOn, Glues and dual_absolutelyMinimalOn at the start of step 1. It changes no name and needs no field. Step 3.1 then only adds the field."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §4 step 1, acceptance",
+   "what": "'Every site in it has fooPre_glues' cannot hold for the 28 objects, for constructors that glue under a hypothesis (arcCausality, spokesCausality, generated, chartedCausality), or for sites obtained by Classical.choose (flatCausality). 'No statement changes' also leaves open when arcCausality and spokesCausality take their hypothesis.",
+   "fix": "Exempt the 28; ask a conditional lemma of conditional constructors; let chosen sites inherit from the constructor. Put the signature changes in step 3."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §3 (LocalCausality) against §4 step 3",
+   "what": "§3 gives LocalCausality a hereditary field, but no step adds it or fills its sites: Causality.restrict (Causal/Local.lean:134), LocalCausality.diagonal (Causal/Morphism.lean:408), pushLocal, chartLocal and others. Without it LocalCausality.extend cannot fill Causality's field.",
+   "fix": "Name it in step 3.1, on toLocalPrecausality.extend, and list the LocalCausality sites in step 1. restrict needs absolutelyMinimalOn_congr or the like moved from GluingGeneric/Basic to Local."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §4 step 3.3",
+   "what": "Dropping the namespace NoGluing collides with names that stay: StrongMorphism, IsEMorphismOn, IsCauchyEmbedding, CommonSubExtension and CauchyPgcdAbstract are Causal.X, not Causal.Causality.X, so a copy Causal.NoGluing.X becomes Causal.X again.",
+   "fix": "Declare every copied predicate in Causal.Precausality from the start (Causal.Precausality.StrongMorphism, …), which also gives P.PushUp its dot notation. Give the restated CauchyPgcdAbstract a new name. Only restated objects and theorems live in NoGluing."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md §4, first sentence, and step 1",
+   "what": "'Independent of each other' is true of the content, but step 1 is exclusive in lean-causal, so step 2 cannot run beside it.",
+   "fix": "Say: in either order, not at the same time. Import only Causal/ArcConnected.lean as a whole module; Lean has no import of a part. That is harmless: it does not reach Lines."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/docs/DESIGN.md §3 item 2",
+   "what": "Precausality.glues_of_curves is cited as if available; it exists in neither the live library nor the pinned lean-causal (32ed80d4).",
+   "fix": "Say T-lor-metric-causality proves it locally from the pinned CurveOn.transGen_link, or waits for a pin bump after step 1."
+  }
+ ]
+}
