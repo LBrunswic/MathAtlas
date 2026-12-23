@@ -24,7 +24,8 @@ causality (layer 1); the rows need the `C⁰` model's layer 3 to become the pape
   `chronallySeparatedOn_iff_of_coe_eq` (any open `V = W ∖ K`); its `⇐` needs nothing
   (`chronallySeparatedOn_of_Iplus_Iminus`), its `⇒` causal arc-connectedness of `W ∖ K`
   (`Iplus_Iminus_of_chronallySeparatedOn`), which cannot be dropped
-  (`allRelated_chronallySeparated_not_iff`).
+  (`allRelated_chronallySeparated_not_iff`; for a causality that glues,
+  `puncturedChronology_chronallySeparated_not_iff`, `Causal.PuncturedChronologyClaims`).
 * The inextensibility step of `schwthm:MinkInex` (`InexSchwarzschild2.tex:485`, Thm 3.1 Step 1:
   "and hence it is future inextendible in M_Mink") and of `schwthm:MainThm` (`:798`, the proof of
   Thm 4.9): `exists_leaving_futureInextensible_of_isOpenEmbedding` (Lemma 2.17's curve, for `D = C`

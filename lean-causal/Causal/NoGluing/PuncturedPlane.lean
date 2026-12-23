@@ -39,8 +39,9 @@ with `NoGluing` after `Causal`.
 ## SCOPE (disclosed)
 
 * **`hypothesis_a_needed` says nothing about causalities that glue.** The remark's sentence is about
-  topological spacetimes. The causality of the monotone curves of `ℝ² ∖ {0}`, which glues, has by
-  hand the same relations in `M`, which are all that the statement reads; this is not formalized.
+  topological spacetimes. The causality of the monotone curves of `ℝ² ∖ {0}`, which glues, has the
+  same relations in `M`, which are all that the statement reads:
+  `puncturedPlaneCurve_hypothesis_a_needed` (`Causal.PuncturedPlaneCurve`).
 * The plane itself (`PuncturedPlane`, `R`, `S`, `exists_shift`, `xm`, `xp`, `tendsto_shift`) names no
   causality and is used from `Causal.LinesReachable`.
 * `Causal.GluingModels.puncturedPlane_not_minimal` and `Causal.puncturedPlane_not_absolutelyMinimal`

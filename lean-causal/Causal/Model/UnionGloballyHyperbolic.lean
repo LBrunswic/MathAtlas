@@ -25,8 +25,9 @@ a model module (it imports `Causal.Flat.*` and `Causal.Model.*`); no ETT-layer m
 * In `timeCylinder_union_counterexample`, that `S` is not a Cauchy surface of `U₁ ∩ U₂` is deduced from
   the theorem itself.
 * `timelikeLineTop` does not glue. When gluing becomes a field of `Causality` (DEC-167,
-  `docs/GLUING-DESIGN.md`, step 3) it is a precausality only, and
-  `timelikeLineTop_union_counterexample` is to be restated about precausalities or removed.
+  `docs/GLUING-DESIGN.md`, step 3) it is a precausality only.
+  `timelikeLineTop_le_iff` and `timelikeLineTop_union_counterexample` are restated about precausalities,
+  under the same names in `NoGluing`, in `Causal.Model.UnionTimelikeLineTop`.
 * The instance of Theorem 4.75 has the data of `timelikeLine_ers_theorem_4_75`: one patch is `ℝ`
   itself. No `sorry`.
 

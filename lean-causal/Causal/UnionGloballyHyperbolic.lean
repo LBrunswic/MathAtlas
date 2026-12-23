@@ -58,7 +58,7 @@ model, no metric). **No label is marked.** Source: Eperon–Reall–Sbierski, ar
 | Hausdorff, second countable | ✓ carried |
 | each `U i` globally hyperbolic, causally arc-connected, push-up, chronal neighbours | ✓ carried |
 | `S` a Cauchy surface of each `U i` and each `U i ∩ U j` | ✓ carried; `S ⊆ U i` is not asked |
-| (not in the title) | ⚠ strengthened: the union is absolutely minimal, that is `C` glues on it. `CausallyArcConnected`, on `M` or on the union, implies it. It cannot be dropped: `timelikeLineTop_union_counterexample` |
+| (not in the title) | ⚠ strengthened: the union is absolutely minimal, that is `C` glues on it. `CausallyArcConnected`, on `M` or on the union, implies it. It cannot be dropped: `timelikeLineTop_union_counterexample`; for precausalities, `NoGluing.timelikeLineTop_union_counterexample` |
 
 | Theorem 4.77 | here |
 |---|---|

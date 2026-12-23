@@ -38,7 +38,8 @@ metric notion. It restates, for the precausality `NoGluing.orderLine` (defined i
   `orderLine` from the harc forms of `Causal.StrongCausalityLiftsCurves`, to show that they reach
   beyond causal arc-connectedness. Those theorems stay on `Causality`, so here strong causality is
   proved directly, and the statement no longer shows that the harc forms are strictly more general
-  for causalities.
+  for causalities. `puncturedChronology_strongCausalityLift_of_le_realised`
+  (`Causal.PuncturedChronologyClaims`) shows it, for a causality that glues.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

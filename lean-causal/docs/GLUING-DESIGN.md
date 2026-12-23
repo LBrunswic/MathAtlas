@@ -12,7 +12,7 @@ small spaces (T-abs-gluing-pre-lines; the same), its fourth, the 12 planes, arcs
 their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
 the two refutations of `CauchyPgcdAbstract`. New construction sites since the inventory:
 `connectedLinearCausality`, `allRelatedCausality`, `twoWayFibres`, `pathRelated`, `arcCausality γ hγ`,
-`galileoPoint`, `longCausality`, `pointCausality`, `puncturedChronology`, `twoWayLine`; each has its gluing proof on its
+`galileoPoint`, `longCausality`, `pointCausality`, `puncturedChronology`, `twoWayLine`, `puncturedPlaneCurve`; each has its gluing proof on its
 precausality. Two results changed what gluing means for the library: on a Hausdorff second countable space a
 globally hyperbolic open set that glues realises `≤` by causal curves (`Causal.GluedArcs`), and
 `CauchyPgcdAbstract` holds for causalities that glue, under second countability (`Causal.GluedPgcd`).
@@ -219,9 +219,12 @@ non-gluing half is split, and the gluing half is stated on `Causality` (`deux_pu
 restated theorem says no less than the old one. Until step 3 an `example` proves
 `oldObject.toPrecausality = NoGluing.object`.
 
-**Before step 3**, T-abs-gluing-witnesses gives gluing witnesses to three claims that would otherwise rest on a
-precausality only: `Causal.hypothesis_a_needed`, the ⇒ half of Sbierski's Def 2.14, and the hypothesis
-`harc` of `StrongCausalityLiftsCurves`.
+**Before step 3**, T-abs-gluing-witnesses gave witnesses that glue to three claims that would otherwise rest
+on a precausality only: `Causal.puncturedPlaneCurve_hypothesis_a_needed` for `Causal.hypothesis_a_needed`,
+`Causal.puncturedChronology_chronallySeparated_not_iff` for the ⇒ half of Sbierski's Def 2.14, and
+`Causal.puncturedChronology_strongCausalityLift_of_le_realised` for the hypothesis `harc` of
+`StrongCausalityLiftsCurves`. It adds one construction site, `puncturedPlaneCurve`, with
+`puncturedPlaneCurvePre_glues`.
 
 **Step 3: the field (T-abs-gluing-field).** Atomic and exclusive, after steps 1 and 2 and after
 T-abs-hoist-cbg-geometry, which edits the CBG structures.
@@ -236,7 +239,8 @@ T-abs-hoist-cbg-geometry, which edits the CBG structures.
    full names then resolve again, now to statements about precausalities. The four scaffold files
    `CausalScaffold/NoGluing/Agreement*.lean` go too: two private helpers there (`ofOpen`,
    `forall_precausality`) make a causality of any precausality with an open chronology, which the field
-   forbids. Three theorems outside the tables of step 2 are restated on precausalities as well (DEC-309):
+   forbids. Three theorems outside the tables of step 2 are restated on precausalities as well (DEC-309), in
+   `Causal/Model/UnionTimelikeLineTop.lean` and `Causal/NoGluing/SierpinskiPullback.lean`; the old ones go:
    `timelikeLineTop_le_iff` and `timelikeLineTop_union_counterexample`
    (`Causal/Model/UnionGloballyHyperbolic.lean`, later than step 2), and
    `sierpinski_pullback_not_absolutelyMinimal` (`Causal/GluingGeneric/Pullback.lean`), whose map is not open.

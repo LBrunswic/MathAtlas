@@ -41,8 +41,9 @@ development on a circle) and Sbierski's 1507.00601 Def 2.14 and Step 1 of Thm 3.
 
 * `circle_line` and `allRelated_chronallySeparated_not_iff` are about precausalities. The circle has
   a version on a causality, `NoGluing.LineDevelopment.pathRelated_circle_line`
-  (`NoGluing.ChainsPathRelated`). For the second the question is open here: whether the reformulation of
-  Def 2.14 needs causal arc-connectedness **of a causality** is not settled by this witness.
+  (`NoGluing.ChainsPathRelated`). For the second, `puncturedChronology_chronallySeparated_not_iff`
+  (`Causal.PuncturedChronologyClaims`) shows that the reformulation of Def 2.14 needs causal
+  arc-connectedness of a causality that glues, too.
 * When the field `glues` exists, `allRelatedCausality` takes `allRelated_glues` for it.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

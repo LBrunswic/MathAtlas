@@ -32,7 +32,8 @@ Cited, unmarked: `ex:open_subset` — `ETT.tex:259`, `prop:GX_espace_temps_topo`
   pullback of a hereditarily minimal causality (the library's `sierpinskiCausality` of
   `Causal.ChronalNeighbourBridge`; every precausality on Sierpiński space is hereditarily minimal,
   `Precausality.absolutelyMinimalOn_prop`) is not absolutely minimal
-  (`sierpinski_pullback_not_absolutelyMinimal`).
+  (`sierpinski_pullback_not_absolutelyMinimal`; as a statement about the precausality
+  `Precausality.pullback`, `NoGluing.sierpinski_pullback_not_absolutelyMinimal`).
 * **Transport by a homeomorphism / causal isomorphism**: both forms, both directions
   (`IsCausalIso.absolutelyMinimalOn_all_iff`, `Causality.transport_absolutelyMinimalOn_all_iff`,
   `Causality.transport_absolutelyMinimal_iff`; the M-only one for `IsCausalIso` is the library's

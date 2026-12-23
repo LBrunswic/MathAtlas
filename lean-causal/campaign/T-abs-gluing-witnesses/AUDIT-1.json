@@ -1,0 +1,345 @@
+{
+ "target": "T-abs-gluing-witnesses",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-gluing-witnesses/1-hypothesis_a_needed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "byCurves glues by glues_of_curves, since a curve for r is a curve for 'joined by a curve for r'. Checked by hand: ≪ in M is the strict product order (a relay point off the segment when it meets 0), and ≤ in M is the product order less the two pairs of null rays through the puncture (one of the two paths by a horizontal and a vertical segment avoids 0). The nine conjuncts are those of the old theorem, by one proposition AClaim holding of both objects; Glues is a tenth."
+  },
+  {
+   "label": "T-abs-gluing-witnesses/2-schw_def_2_14",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The witness glues and is not causally arc-connected. No chronal curve joins -1 and 1, so the separation holds for want of curves; the failing conclusion, 1 ∈ I⁺(-1, ℝ ∖ K), is a real relation. That is the mechanism of the claim, not a vacuous statement."
+  },
+  {
+   "label": "T-abs-gluing-witnesses/3-harc",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal arc-connectedness gives harc (exists_causalCurveOn_top); puncturedChronology has harc and is not causally arc-connected. So harc is strictly weaker, for a causality that glues."
+  },
+  {
+   "label": "T-abs-gluing-witnesses/4-ChronalNeighboursOn",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Word for word the definition of Causal.CompactSlabs; the bridge is Iff.rfl."
+  },
+  {
+   "label": "T-abs-gluing-witnesses/5-timelikeLineTop",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The old statements on the precausality, with OpenChronology added; the probe derives each old one."
+  },
+  {
+   "label": "T-abs-gluing-witnesses/6-sierpinski",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The old two conjuncts, plus OpenChronology and that the map is not open; the probe derives the old one."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The six scaffold files and Probe.lean pass `lake env lean -DwarningAsError=true`; the probe's output is probe.log. The graduated layout was rehearsed on copies in /tmp: the five moved modules, Causal.lean, the eight other Lean modules edited, LinesReachable and the probe compile there. No package build was run."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/GluingWitnesses/PuncturedChronologyClaims.lean, SCOPE",
+   "what": "It says some chronal curves of the old witness meet {0}. Every one from -1 to 1 does, and that is the contrast to state.",
+   "fix": "in edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/README.md, rows of SchwCausalLemmas and StrongCausalityLiftsCurves",
+   "what": "The REPORT's edits miss them: both rows still give only the witness that does not glue.",
+   "fix": "in graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md; kb/0375",
+   "what": "The list of new construction sites lacks puncturedPlaneCurve, and kb/0375 does not know CurveOn.curveOn_joined.",
+   "fix": "in graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "It imports the scaffold names, which the moves remove.",
+   "fix": "in graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "PuncturedPlaneCurve.lean, section ByCurves",
+   "what": "byCurves, curveOn_joined and curveOn_restrict_iff hold on any space but live in the module of one example. Not a duplicate; a better home is Causal.GluingCurves, which cannot import the restated predicates before step 3.",
+   "fix": "none now; for step 3 or a later hoist"
+  }
+ ],
+ "checks": {
+  "byCurves_glues": "True for every precausality on every space, with no hypothesis. hc.rel gives the parameter interval that stays in N, and the restriction, run over [0, 1], gives the relation. Openness of ≪ and ≪ ⊆ ≤ are not claimed in general; the witness proves them.",
+  "layer": "ladder.model_path is None for the four ETT modules and the root. UnionTimelikeLineTop reaches a model through Causal.Model.UnionGloballyHyperbolic and goes under Causal/Model.",
+  "import_of_the_union_module": "Acceptable for step 3. It takes halfLines and three lemmas from there, all about the timelike line, which stays. No cycle, and once the two old theorems are deleted there and NoGluing is dropped, no name collides.",
+  "duplicates": "The four _of_agree lemmas repeat, for precausalities, those of Causal.NestedCausalities on causalities; that is the rule of the design for copied predicates. No other duplicate found.",
+  "edits": "The 25 edits of the REPORT each occur once and are true. Twenty are in graduation, two are deferred, three are in ett_curation. The ladder edit changes a comment only.",
+  "LinesReachable": "Leave its two edits to step 3. They would rebuild 348 of the 432 modules for a docstring about puncturedPlane, which step 3 deletes while it rebuilds everything. The other Lean edits rebuild 28 modules in all."
+ },
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GluingWitnesses/PuncturedChronologyClaims.lean",
+   "old": "In the first of\n  these `K` is `{0}`, which some chronal curves meet; here no chronal curve joins the two points.",
+   "new": "In the first of\n  these `K` is `{0}`, which every chronal curve from `-1` to `1` meets; here there is no such curve,\n  so the separation holds with nothing to check, and `K` may be empty."
+  }
+ ],
+ "graduation": {
+  "note": "In this order: edits, then moves, then deletes, then graduation.edits. Each old occurs once at its turn.",
+  "moves": [
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/GluingWitnesses/ChronalNeighboursOn.lean",
+    "to": "lean-causal/Causal/NoGluing/ChronalNeighboursOn.lean"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/GluingWitnesses/SierpinskiPullback.lean",
+    "to": "lean-causal/Causal/NoGluing/SierpinskiPullback.lean"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/GluingWitnesses/PuncturedPlaneCurve.lean",
+    "to": "lean-causal/Causal/PuncturedPlaneCurve.lean"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/GluingWitnesses/PuncturedChronologyClaims.lean",
+    "to": "lean-causal/Causal/PuncturedChronologyClaims.lean"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/GluingWitnesses/UnionTimelikeLineTop.lean",
+    "to": "lean-causal/Causal/Model/UnionTimelikeLineTop.lean"
+   }
+  ],
+  "deletes": [
+   "lean-causal/scaffold/CausalScaffold/GluingWitnesses.lean"
+  ],
+  "edits": [
+   {
+    "file": "lean-causal/Causal/Model/UnionTimelikeLineTop.lean",
+    "old": "import CausalScaffold.GluingWitnesses.ChronalNeighboursOn",
+    "new": "import Causal.NoGluing.ChronalNeighboursOn"
+   },
+   {
+    "file": "lean-causal/Causal.lean",
+    "old": "import Causal.NoGluing.Curves\n",
+    "new": "import Causal.NoGluing.Curves\nimport Causal.NoGluing.ChronalNeighboursOn\n"
+   },
+   {
+    "file": "lean-causal/Causal.lean",
+    "old": "import Causal.NoGluing.PuncturedPlane\n",
+    "new": "import Causal.NoGluing.PuncturedPlane\nimport Causal.NoGluing.SierpinskiPullback\n"
+   },
+   {
+    "file": "lean-causal/Causal.lean",
+    "old": "import Causal.PuncturedChronology\n",
+    "new": "import Causal.PuncturedChronology\nimport Causal.PuncturedChronologyClaims\nimport Causal.PuncturedPlaneCurve\n"
+   },
+   {
+    "file": "lean-causal/Causal.lean",
+    "old": "import Causal.Model.UnionGloballyHyperbolic\n",
+    "new": "import Causal.Model.UnionGloballyHyperbolic\nimport Causal.Model.UnionTimelikeLineTop\n"
+   },
+   {
+    "file": "lean-causal/campaign/T-abs-gluing-witnesses/Probe.lean",
+    "old": "import CausalScaffold.GluingWitnesses\nimport CausalScaffold.GluingWitnesses.UnionTimelikeLineTop\n",
+    "new": "import Causal.Model.UnionTimelikeLineTop\nimport Causal.NoGluing.ChronalNeighboursOn\nimport Causal.NoGluing.SierpinskiPullback\nimport Causal.PuncturedChronologyClaims\nimport Causal.PuncturedPlaneCurve\n"
+   },
+   {
+    "file": "lean-causal/campaign/T-abs-gluing-witnesses/Probe.lean",
+    "old": "    (`CausalScaffold.GluingWitnesses).isPrefixOf m",
+    "new": "    [`Causal.Model.UnionTimelikeLineTop, `Causal.NoGluing.ChronalNeighboursOn, `Causal.NoGluing.SierpinskiPullback,\n      `Causal.PuncturedChronologyClaims, `Causal.PuncturedPlaneCurve].contains m"
+   },
+   {
+    "file": "lean-causal/Causal/NoGluing/PuncturedPlane.lean",
+    "old": "* **`hypothesis_a_needed` says nothing about causalities that glue.** The remark's sentence is about\n  topological spacetimes. The causality of the monotone curves of `ℝ² ∖ {0}`, which glues, has by\n  hand the same relations in `M`, which are all that the statement reads; this is not formalized.\n",
+    "new": "* **`hypothesis_a_needed` says nothing about causalities that glue.** The remark's sentence is about\n  topological spacetimes. The causality of the monotone curves of `ℝ² ∖ {0}`, which glues, has the\n  same relations in `M`, which are all that the statement reads:\n  `puncturedPlaneCurve_hypothesis_a_needed` (`Causal.PuncturedPlaneCurve`).\n"
+   },
+   {
+    "file": "lean-causal/Causal/SchwCausalLemmas.lean",
+    "old": "  (`allRelated_chronallySeparated_not_iff`).\n",
+    "new": "  (`allRelated_chronallySeparated_not_iff`; for a causality that glues,\n  `puncturedChronology_chronallySeparated_not_iff`, `Causal.PuncturedChronologyClaims`).\n"
+   },
+   {
+    "file": "lean-causal/Causal/NoGluing/ChainsAllRelated.lean",
+    "old": "(`NoGluing.ChainsPathRelated`). For the second the question is open here: whether the reformulation of\n  Def 2.14 needs causal arc-connectedness **of a causality** is not settled by this witness.\n",
+    "new": "(`NoGluing.ChainsPathRelated`). For the second, `puncturedChronology_chronallySeparated_not_iff`\n  (`Causal.PuncturedChronologyClaims`) shows that the reformulation of Def 2.14 needs causal\n  arc-connectedness of a causality that glues, too.\n"
+   },
+   {
+    "file": "lean-causal/Causal/StrongCausalityLiftsCurves.lean",
+    "old": "  forms give its strong causality. It is not absolutely minimal: no-gluing reading only.\n",
+    "new": "  forms give its strong causality. It is not absolutely minimal: no-gluing reading only. For a\n  causality that glues: `puncturedChronology_strongCausalityLift_of_le_realised`\n  (`Causal.PuncturedChronologyClaims`).\n"
+   },
+   {
+    "file": "lean-causal/Causal/StrongCausalityLiftsCurves.lean",
+    "old": "Whether `harc` is strictly weaker than arc-connectedness under gluing is\n  not treated (`orderLine` does not glue).\n",
+    "new": "That `harc` is strictly weaker than arc-connectedness under gluing is\n  `Causal.PuncturedChronologyClaims` (`orderLine` does not glue).\n"
+   },
+   {
+    "file": "lean-causal/Causal/StrongCausalityLiftsCurves.lean",
+    "old": "(`GluingModels.orderLine_not_minimal`): a witness of the no-gluing reading only. -/",
+    "new": "(`GluingModels.orderLine_not_minimal`): a witness of the no-gluing reading only. The one that glues is\n`puncturedChronology_strongCausalityLift_of_le_realised` (`Causal.PuncturedChronologyClaims`). -/"
+   },
+   {
+    "file": "lean-causal/Causal/NoGluing/OrderLine.lean",
+    "old": "  proved directly, and the statement no longer shows that the harc forms are strictly more general\n  for causalities.\n",
+    "new": "  proved directly, and the statement no longer shows that the harc forms are strictly more general\n  for causalities. `puncturedChronology_strongCausalityLift_of_le_realised`\n  (`Causal.PuncturedChronologyClaims`) shows it, for a causality that glues.\n"
+   },
+   {
+    "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+    "old": "it is a precausality only, and\n  `timelikeLineTop_union_counterexample` is to be restated about precausalities or removed.\n",
+    "new": "it is a precausality only.\n  `timelikeLineTop_le_iff` and `timelikeLineTop_union_counterexample` are restated about precausalities,\n  under the same names in `NoGluing`, in `Causal.Model.UnionTimelikeLineTop`.\n"
+   },
+   {
+    "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+    "old": "It cannot be dropped: `timelikeLineTop_union_counterexample` |",
+    "new": "It cannot be dropped: `timelikeLineTop_union_counterexample`; for precausalities, `NoGluing.timelikeLineTop_union_counterexample` |"
+   },
+   {
+    "file": "lean-causal/Causal/GluingGeneric/Pullback.lean",
+    "old": "  (`sierpinski_pullback_not_absolutelyMinimal`).\n",
+    "new": "  (`sierpinski_pullback_not_absolutelyMinimal`; as a statement about the precausality\n  `Precausality.pullback`, `NoGluing.sierpinski_pullback_not_absolutelyMinimal`).\n"
+   },
+   {
+    "file": "lean-causal/README.md",
+    "old": "it decides all 22 causality nodes of the ladder; 2026-12-23 |\n",
+    "new": "it decides all 22 causality nodes of the ladder; 2026-12-23 |\n| `Causal.PuncturedPlaneCurve`, `Causal.PuncturedChronologyClaims` | — | ETT programme, layer 1 (T-abs-gluing-witnesses, DEC-167): witnesses that glue for three claims whose first witnesses do not. `puncturedPlaneCurve`, ℝ² ∖ {0} with the causality of its monotone curves: hypothesis (a) of `prop:K_plongement_ordre` cannot be dropped (`puncturedPlaneCurve_hypothesis_a_needed`; cites, unmarked: `rem:K_plongement_hypotheses`). `puncturedChronology`: Sbierski 1507.00601 Def 2.14's reformulation needs causal arc-connectedness (`puncturedChronology_chronallySeparated_not_iff`), and `harc` is strictly weaker than it (`puncturedChronology_strongCausalityLift_of_le_realised`). Also `Precausality.byCurves`, the precausality of the curves of any precausality, which always glues; nothing marked; 2026-12-23 |\n"
+   },
+   {
+    "file": "lean-causal/README.md",
+    "old": "| `Causal.NoGluing.*` (32) |",
+    "new": "| `Causal.NoGluing.*` (34), `Causal.Model.UnionTimelikeLineTop` |"
+   },
+   {
+    "file": "lean-causal/README.md",
+    "old": "`CausalScaffold.NoGluing.Agreement*` prove the old statements from the new ones until then;",
+    "new": "`NoGluing.ChronalNeighboursOn`, `NoGluing.SierpinskiPullback` and the model module `UnionTimelikeLineTop` are T-abs-gluing-witnesses'; `CausalScaffold.NoGluing.Agreement*` prove the old statements from the new ones until then;"
+   },
+   {
+    "file": "lean-causal/docs/GLUING-DESIGN.md",
+    "old": "**Before step 3**, T-abs-gluing-witnesses gives gluing witnesses to three claims that would otherwise rest on a\nprecausality only: `Causal.hypothesis_a_needed`, the ⇒ half of Sbierski's Def 2.14, and the hypothesis\n`harc` of `StrongCausalityLiftsCurves`.\n\n",
+    "new": "**Before step 3**, T-abs-gluing-witnesses gave witnesses that glue to three claims that would otherwise rest\non a precausality only: `Causal.puncturedPlaneCurve_hypothesis_a_needed` for `Causal.hypothesis_a_needed`,\n`Causal.puncturedChronology_chronallySeparated_not_iff` for the ⇒ half of Sbierski's Def 2.14, and\n`Causal.puncturedChronology_strongCausalityLift_of_le_realised` for the hypothesis `harc` of\n`StrongCausalityLiftsCurves`. It adds one construction site, `puncturedPlaneCurve`, with\n`puncturedPlaneCurvePre_glues`.\n\n"
+   },
+   {
+    "file": "lean-causal/docs/GLUING-DESIGN.md",
+    "old": "Three theorems outside the tables of step 2 are restated on precausalities as well (DEC-309):",
+    "new": "Three theorems outside the tables of step 2 are restated on precausalities as well (DEC-309), in\n   `Causal/Model/UnionTimelikeLineTop.lean` and `Causal/NoGluing/SierpinskiPullback.lean`; the old ones go:"
+   },
+   {
+    "file": "lean-causal/kb/entries/0269-chronally-separated.md",
+    "old": "(`allRelated_chronallySeparated_not_iff` refutes it otherwise)",
+    "new": "(`allRelated_chronallySeparated_not_iff` refutes it otherwise; for a causality that glues, `puncturedChronology_chronallySeparated_not_iff`)"
+   },
+   {
+    "file": "lean-causal/kb/entries/0364-union-of-developments-is-globally-hyperbolic.md",
+    "old": "that of the pieces does not: `timelikeLineTop_union_counterexample`.",
+    "new": "that of the pieces does not: `NoGluing.timelikeLineTop_union_counterexample`, a precausality."
+   },
+   {
+    "file": "lean-causal/kb/entries/0233-gluing-pullback-open.md",
+    "old": "(`sierpinski_pullback_not_absolutelyMinimal`)",
+    "new": "(`sierpinski_pullback_not_absolutelyMinimal`; on precausalities, the same name in `NoGluing`)"
+   },
+   {
+    "file": "programme/ladder.toml",
+    "old": "#   Causal.timelikeLineTop_union_counterexample (no gluing) and",
+    "new": "#   Causal.timelikeLineTop_union_counterexample (no gluing; as a precausality,\n#   Causal.NoGluing.timelikeLineTop_union_counterexample) and"
+   },
+   {
+    "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+    "old": "Causal.NoGluing.allRelated_chronallySeparated_not_iff; a witness that glues is T-abs-gluing-witnesses')",
+    "new": "Causal.NoGluing.allRelated_chronallySeparated_not_iff; for a causality that glues, Causal.puncturedChronology_chronallySeparated_not_iff, on ℝ)"
+   },
+   {
+    "file": "lean-causal/README.md",
+    "old": "`⇒` needs `W ∖ K` causally arc-connected, `allRelated_chronallySeparated_not_iff`)",
+    "new": "`⇒` needs `W ∖ K` causally arc-connected, `allRelated_chronallySeparated_not_iff`, and with gluing `puncturedChronology_chronallySeparated_not_iff`)"
+   },
+   {
+    "file": "lean-causal/README.md",
+    "old": "harc strictly weaker without gluing (`orderLine_strongCausalityLift_of_le_realised`)",
+    "new": "harc strictly weaker, without gluing (`orderLine_strongCausalityLift_of_le_realised`) and with it (`puncturedChronology_strongCausalityLift_of_le_realised`)"
+   },
+   {
+    "file": "lean-causal/docs/GLUING-DESIGN.md",
+    "old": "`puncturedChronology`, `twoWayLine`; each has its gluing proof on its",
+    "new": "`puncturedChronology`, `twoWayLine`, `puncturedPlaneCurve`; each has its gluing proof on its"
+   },
+   {
+    "file": "lean-causal/kb/entries/0375-curves-for-a-local-relation.md",
+    "old": "  `curveOn_clt`, `Causal.curveOn_galileoCurveLt`.\n",
+    "new": "  `curveOn_clt`, `Causal.curveOn_galileoCurveLt`. When the relation is \"joined by a curve for `r` over `[0, 1]`\", it is\n  proved once: `CurveOn.curveOn_joined` (`Causal.PuncturedPlaneCurve`).\n"
+   },
+   {
+    "file": "lean-causal/kb/INDEX.md",
+    "old": "| [0375](entries/0375-curves-for-a-local-relation.md) | pitfall | A curve for a local relation is not yet a curve for the relation it defines |",
+    "new": "| [0375](entries/0375-curves-for-a-local-relation.md) | pitfall | A curve for a local relation is not yet a curve for the relation it defines |\n| [0376](entries/0376-the-precausality-of-the-curves.md) | pattern | The precausality of the curves of a precausality always glues |\n| [0377](entries/0377-the-chronal-half-fails-alone.md) | fact | Under gluing, the chronal half of causal arc-connectedness can fail alone: puncturedChronology |"
+   }
+  ]
+ },
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0376-the-precausality-of-the-curves.md",
+   "content": "---\nid: 0376\ntitle: \"The precausality of the curves of a precausality always glues\"\nkind: pattern\ncreated: 2026-12-23\n---\nTo replace a causality that does not glue by one that does, take `Precausality.byCurves` (`Causal.PuncturedPlaneCurve`):\n`x ≤_U y`, `x ≪_U y` when a curve of `P` in `U` over `[0, 1]` joins them.\n\n- It glues and is causally arc-connected for every `P` (`byCurves_glues`, `byCurves_causallyArcConnected`), and its\n  relations are relations of `P`. Openness of `≪` and `≪ ⊆ ≤` remain to be proved.\n- It may be smaller than `P` in `M`: compute its relations there (`puncturedPlaneCurve_le_top_iff`).\n- A claim that reads only the relations of `M` passes to any causality with the same ones: rewrite `Jplus ⊤`, `Jminus ⊤`,\n  then `Kplus ⊤`, `Kminus ⊤` (`puncturedPlaneCurve_hypothesis_a_needed`).\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0377-the-chronal-half-fails-alone.md",
+   "content": "---\nid: 0377\ntitle: \"Under gluing, the chronal half of causal arc-connectedness can fail alone: puncturedChronology\"\nkind: fact\ncreated: 2026-12-23\n---\n`puncturedChronology` glues, its `≤` and causal curves are the timelike line's, and no chronal curve goes from `-1` to `1`\nalthough `-1 ≪ 1`.\n\n- So it refutes, among causalities that glue, claims that drop only the chronal half: the `⇒` half of\n  `schw_def_2_14_iff` (`puncturedChronology_chronallySeparated_not_iff`).\n- It shows that `harc` (`≤` at `⊤` realised by causal curves) is strictly weaker than causal arc-connectedness\n  (`puncturedChronology_strongCausalityLift_of_le_realised`).\n"
+  }
+ ],
+ "ett_curation": {
+  "note": "papers/ett belongs to the other loop. Row rem:K_plongement_hypotheses, which is and stays partial. Apply after the graduation, then ledger_curate.py and the ledger build.",
+  "edits": [
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "\"Causal.hypothesis_a_needed\", \"Causal.spacelikeLine_Kminus\"",
+    "new": "\"Causal.hypothesis_a_needed\", \"Causal.puncturedPlaneCurve\", \"Causal.puncturedPlaneCurve_glues\", \"Causal.puncturedPlaneCurve_hypothesis_a_needed\", \"Causal.spacelikeLine_Kminus\""
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "label = \"rem:K_plongement_hypotheses\"\nextra_lean_files = [\"Causal/TransparentLine.lean\", \"Causal/Galileo.lean\", \"Causal/LinesReachable.lean\", ",
+    "new": "label = \"rem:K_plongement_hypotheses\"\nextra_lean_files = [\"Causal/TransparentLine.lean\", \"Causal/Galileo.lean\", \"Causal/LinesReachable.lean\", \"Causal/PuncturedPlaneCurve.lean\", "
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "'Neither hypothesis can be dispensed with' is certified by two counterexamples; 'around which",
+    "new": "'Neither hypothesis can be dispensed with' is certified by two counterexamples; for (a) the first one, puncturedPlane, does not glue, and puncturedPlaneCurve_hypothesis_a_needed (T-abs-gluing-witnesses) is one for a causality that glues (DEC-167); 'around which"
+   }
+  ]
+ },
+ "deferred_to_step3": {
+  "why": "see checks.LinesReachable; their texts must be re-read then, since hypothesis_a_needed will speak of the precausality",
+  "edits": [
+   {
+    "file": "lean-causal/Causal/LinesReachable.lean",
+    "old": "  (`hypothesis_a_needed`). (b) is needed: on the spacelike line `M` is causal, (a) holds,",
+    "new": "  (`hypothesis_a_needed`; for a causality that glues, `puncturedPlaneCurve_hypothesis_a_needed`,\n  `Causal.PuncturedPlaneCurve`). (b) is needed: on the spacelike line `M` is causal, (a) holds,"
+   },
+   {
+    "file": "lean-causal/Causal/LinesReachable.lean",
+    "old": "  two causalities agree on `U = M`.\n",
+    "new": "  two causalities agree on `U = M`. It does not glue. The causality of the monotone curves of the\n  plane, `puncturedPlaneCurve` (`Causal.PuncturedPlaneCurve`), glues and has the same relations in `M`.\n"
+   }
+  ]
+ },
+ "step3": {
+  "can_start": true,
+  "after": "this graduation, a green gate and the ett_curation edits, or a note to the other loop that they are owed",
+  "for_the_dispatch": [
+   "Recount first with scratch/Sites.lean of T-abs-gluing-pre-flat plus the five new imports: 104 strict sites are expected, the new one being puncturedPlaneCurve, with glues := puncturedPlaneCurvePre_glues.",
+   "Conditional constructors: Causality.pullback takes an open map, arcCausality continuous arcs, spokesCausality c • z ∈ A for z ∈ A, 0 < c ≤ 1.",
+   "Delete with the old objects timelikeLineTop_le_iff, timelikeLineTop_union_counterexample (Causal.Model.UnionGloballyHyperbolic) and sierpinski_pullback_not_absolutelyMinimal (Causal.GluingGeneric.Pullback). Keep halfLines, iSup_halfLines, halfLines_ne_top, halfLines_isCauchySurfaceOn, sierpinskiMap, continuous_sierpinskiMap, not_isOpenMap_sierpinskiMap, Precausality.absolutelyMinimalOn_prop, and in LinesReachable PuncturedPlane with R, S, S_trans, not_both_zero, isOpen_S_right, isOpen_S_left, xm, xp.",
+   "Drop the namespace NoGluing also in Causal/Model/UnionTimelikeLineTop.lean and in the references of Causal/PuncturedPlaneCurve.lean, both outside Causal/NoGluing.",
+   "Texts that spell NoGluing and go stale with it: programme/ladder.toml, the binders of ers-predictability and sbierski-schwarzschild, lean-causal/README.md, kb/0233, 0352, 0364, 0371, and docs/GLUING-DESIGN.md.",
+   "The citations of hypothesis_a_needed, allRelated_chronallySeparated_not_iff and orderLine_strongCausalityLift_of_le_realised change meaning, from causalities to precausalities. For causalities cite the three theorems of this target.",
+   "Apply deferred_to_step3, re-read for the new meaning.",
+   "Optional: move CurveOn.curveOn_joined and Precausality.byCurves to Causal.GluingCurves."
+  ]
+ }
+}

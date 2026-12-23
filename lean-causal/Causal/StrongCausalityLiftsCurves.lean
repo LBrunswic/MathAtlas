@@ -34,7 +34,9 @@ and `le_top_map_of_curves` (`Causal.StrongCausalityLifts`) take it.
   `not_stronglyCausal_lift_of_curves` (the printed form refuted) does not read as their negation.
 * **Strictly weaker than arc-connectedness**: `orderLine_strongCausalityLift_of_le_realised`.
   `orderLine` is not causally arc-connected, meets `harc` and the other hypotheses, and the harc
-  forms give its strong causality. It is not absolutely minimal: no-gluing reading only.
+  forms give its strong causality. It is not absolutely minimal: no-gluing reading only. For a
+  causality that glues: `puncturedChronology_strongCausalityLift_of_le_realised`
+  (`Causal.PuncturedChronologyClaims`).
 * **The glued refutation** `not_stronglyCausal_lift_of_curves_glued`, one statement: inside the
   negated `∀`, `∀ W, AbsolutelyMinimalOn W` for `N`, `M`, `X` (hereditary gluing, DEC-167; it
   implies the whole-space form `AbsolutelyMinimal` by `GluingModels.absolutelyMinimal_of_forall`), `Continuous p`,
@@ -56,8 +58,8 @@ and `le_top_map_of_curves` (`Causal.StrongCausalityLifts`) take it.
 * The harc forms are the amendment of OQ-145, not the printed form, which is false
   (`not_stronglyCausal_lift_of_curves`; here also under gluing and continuity).
 * The witness `N` is not causal and not tarentin: the refutation says nothing about a causal
-  or tarentin `N`. Whether `harc` is strictly weaker than arc-connectedness under gluing is
-  not treated (`orderLine` does not glue).
+  or tarentin `N`. That `harc` is strictly weaker than arc-connectedness under gluing is
+  `Causal.PuncturedChronologyClaims` (`orderLine` does not glue).
 * Layer 1: the four imports are ETT-layer (`tools/ladder.py` `model_path`, kb/0247).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -248,7 +250,8 @@ order of `ℝ` restricted to each open set) is not causally arc-connected, but i
 realised by causal curves. `id` into the timelike line sends its causal curves to causal curves,
 and the basis holds with the components in `ℝ`. So `stronglyCausal_lift_self_of_le_realised` and
 `stronglyCausalOpen_lift_of_le_realised` give its strong causality in both forms. It is not
-absolutely minimal (`GluingModels.orderLine_not_minimal`): a witness of the no-gluing reading only. -/
+absolutely minimal (`GluingModels.orderLine_not_minimal`): a witness of the no-gluing reading only. The one that glues is
+`puncturedChronology_strongCausalityLift_of_le_realised` (`Causal.PuncturedChronologyClaims`). -/
 theorem orderLine_strongCausalityLift_of_le_realised :
     ¬ orderLine.CausallyArcConnected ∧
       (∀ a z : ℝ, orderLine.le ⊤ a z →

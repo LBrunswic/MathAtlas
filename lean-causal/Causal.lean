@@ -379,6 +379,7 @@ import Causal.LocalOfOpens
 import Causal.NestedPushUp
 import Causal.NoGluing.Basic
 import Causal.NoGluing.Curves
+import Causal.NoGluing.ChronalNeighboursOn
 import Causal.NoGluing.DeuxPushup
 import Causal.NoGluing.GateLine
 import Causal.NoGluing.GlobalLine
@@ -405,6 +406,7 @@ import Causal.NoGluing.DensSeparates
 import Causal.NoGluing.Galileo
 import Causal.NoGluing.GalileoCurveForm
 import Causal.NoGluing.PuncturedPlane
+import Causal.NoGluing.SierpinskiPullback
 import Causal.NoGluing.TarentinLines
 import Causal.NoGluing.TopEnlarge
 import Causal.NoGluing.TopEnlargeE0
@@ -413,6 +415,8 @@ import Causal.GluedArcs
 import Causal.GluedPgcd
 import Causal.LongRayPgcd
 import Causal.PuncturedChronology
+import Causal.PuncturedChronologyClaims
+import Causal.PuncturedPlaneCurve
 import Causal.ChainsOrderCompact
 import Causal.CompactSlabsBase
 import Causal.CompactSlabs
@@ -421,6 +425,7 @@ import Causal.Model.CompactSlabs
 import Causal.Model.CauchySliceCausal
 import Causal.UnionGloballyHyperbolic
 import Causal.Model.UnionGloballyHyperbolic
+import Causal.Model.UnionTimelikeLineTop
 import Causal.OpenSetDictionary
 import Causal.PastSeparation
 import Causal.CBG.A2Facts
