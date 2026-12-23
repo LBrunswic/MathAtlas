@@ -1787,3 +1787,16 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - sbierski-schwarzschild's ledger reads lean-lorentz as a second Lean root.
 - binders: ers-predictability 28, 27, 0; sbierski-mghd 19, 19, 5; sbierski-schwarzschild 30, 30, 4
 - wave of 4 started: T-abs-cbg-glue-hausdorff (exclusive, lean-causal), T-loc-vacuum-rigid-germ, T-lor-hypersurfaces, T-lor-time-separation
+
+## 2026-12-23 · wave of 4 · T-abs-cbg-glue-hausdorff, T-loc-vacuum-rigid-germ, T-lor-hypersurfaces, T-lor-time-separation
+- T-abs-cbg-glue-hausdorff (layer 1, exclusive): CBG's field glue is asked of Hausdorff, preconnected glued spaces only.
+- T-lor-time-separation (layer 3): the time separation of a convex set, its gradient, its values on the light cone; the greatest length of the causal C¹ arcs.
+- T-loc-vacuum-rigid-germ (layer 3): Sbierski 1309.7591 Lemma 3.8, marked. The vacuum equations are not used. The extension is isometric at the points of the closure of U in the domain of the local diffeomorphism, not on a neighbourhood, so A3 does not follow.
+- T-lor-hypersurfaces (layer 3): spacelike hypersurfaces; Sbierski's Corollary 3.2, marked, for Cauchy surfaces met once by every inextendible timelike curve. It needs neither a spacelike Σ nor the connectedness of U₁ ∩ U₂.
+- OQ-184 corrected: Sbierski gives no definition of a Cauchy surface; his proofs use timelike curves. Neither mark depends on the answer.
+- audits: three rounds on the last target; the third read the master's notes, README and binder text and corrected nine sentences, one of them false (the README's Cor 3.2 without the time orientation).
+- papers/sbierski-mghd: 3 of 19 statements closed (1 before). binders: ers-predictability 28, 27, 0; sbierski-mghd 19, 19, 6; sbierski-schwarzschild 30, 30, 4
+- ladder: 474/474 pairs, unchanged
+- gates: lean-lorentz ✓ (2057 strict declarations), ladder ✓, binder ✓, roadmaps ✓, tests ✓, hub: no new red
+- commits: 7c1ac0b1 33fcf903 cb119a11
+- next: T-abs-compact-slabs, T-abs-cauchy-slice-causal, T-lad-record-punctured-chronology, T-loc-vacuum-slice, T-lor-second-countable, T-loc-quasilinear-nesting
