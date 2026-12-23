@@ -3000,3 +3000,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 185d049d, ledgers bdd32ba6
 - wall time: 17:52–18:36; agents in parallel: 3
 - next: T-bbs-hyphyp-tachyon, T-bbs-s7-particle-printed, T-bbs-ads-photon-data
+
+## 2026-12-23 19:16 · wave of 3 · T-bbs-hyphyp-tachyon, T-bbs-s7-particle-printed, T-bbs-ads-photon-data
+- T-bbs-hyphyp-tachyon: closed; audit minor (round 1, exact pairs applied; the row rewritten as a whole and read by the master). In the convention of record no proof is missing for bbsprop:hyphyp; the row waits on OQ-179 only. The auditor compiled T-bbs-thierry-tachyon (probe_thierry in its AUDIT-1.json), to be audited in that target's file.
+- T-bbs-s7-particle-printed: closed; two independent audits (minor, clean). bbslem:spacetime_particle_corresponding_singular goes to bucket A under DEC-326: closure of bbs 34 of 68.
+- T-bbs-ads-photon-data: closed; audit minor (round 1, exact pairs applied). Findings on the wording of l.1412–1426, checked by the master against the TeX: « containing the future of c » comes from a version, commented out at l.1410–1411, with a line c₋ in the past of c.
+- ruling (delegated): DEC-326.
+- new target: T-bbs-compact-one-manifold, to prove the cited input of DEC-295, on which bbscor:de_sitter_region_homeomorphic, bbscor:Lclosed and bbsthm:thierry rest.
+- promoted: T-bbs-thierry-tachyon, T-bbs-ads-photon-lines, T-bbs-compact-one-manifold.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: papers-check RED on papers/ett (ledger.json not what build would write; /ett-programme was editing lean-causal), and gate-tests RED (test_no_model_in_gates runs the whole gate).
+- commits: 8c95803d, ledgers abc67dcb
+- wall time: 18:38–19:16; agents in parallel: 3
+- next: T-bbs-thierry-tachyon, T-bbs-compact-one-manifold, T-bbs-ads-photon-lines; then a planning run
