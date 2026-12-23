@@ -62,3 +62,6 @@ import EGF.Alpha.NotUniversal
 import EGF.Alpha.DensityTails
 import EGF.Quant.SharpConstants
 import EGF.Quant.LowerBound
+import EGF.Alpha.TorusSink
+import EGF.Quant.UniformCost
+import EGF.Quant.ExactSteering

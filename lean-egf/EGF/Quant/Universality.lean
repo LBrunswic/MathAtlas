@@ -62,7 +62,7 @@ For `λ` a probability, `π` a Markov kernel with `λπ = λ`, `F_init`, `F_term
 | `(𝒮, λ)` a measured Polish space | ⚠ changed: the Polish structure is dropped (any measurable space), and `λ` a probability is added (the normalisation of the mass `(T+1)M`) |
 | `π` Markov, ergodic on `(𝒮, λ)` | ⚠ changed: `λπ = λ` (Walters' ergodicity contains it, `EGF/Universality.lean` finding 2); ergodicity is not assumed, the rate replaces it |
 | summable `L²`-mixing coefficients | ⚠ strengthened to an explicit rate, as `main.tex:274` announces: `γₙ ≤ Cρⁿ` (`0 < ρ < 1`) with `λ̂ = λ`, or `PowContraction N₀ c` of the paper's operator on `L²₀(λ)`; V1 itself assumes nothing on `γₙ` |
-| `F_init, F_term ≪ λ` probabilities with `L²(λ)` densities | ✓ `F_init ≪ λ`; ⚠ `F_term ≤ Mλ` (bounded density, `M` the price of the lift, unavoidable, SYNTHESIS V5); `φ ∈ L²(λ)` |
+| `F_init, F_term ≪ λ` probabilities with `L²(λ)` densities | ✓ `F_init ≪ λ`; ⚠ `F_term ≤ Mλ` (bounded density, `M` the price of the lift, unavoidable from `F_init = λ` for `λ`-preserving policies and, up to the factor `a/A`, for conductances in `[a, A]`: `EGF.factor_M_unavoidable`, SYNTHESIS V5); `φ ∈ L²(λ)` |
 | conclusion `δF_init(𝒮) + δF_term(𝒮) < ε` | ✓ `≤ ε` at an explicit `T` (the strict `< ε` at `ε/2`), plus the outflow's mass and the sampler's `𝔼τ` and `TV(s_τ, F_term)` |
 | conclusion `f_out ∈ L²(λ)` | ⚠ weakened: in general only `F_out ≪ λ` (`truncatedOutflow_ac`); a bounded, hence `L²(λ)`, density is proved only under the extra hypothesis `F_init ≤ Kλ` (`truncatedOutflow_le_smul`) |
 

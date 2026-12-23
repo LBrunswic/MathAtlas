@@ -1,0 +1,157 @@
+{
+ "target": "T-egf-quant-exact-steering",
+ "auditor_round": 3,
+ "auditor": "B, re-audit after the merge",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. The checklist now discloses the probability reading (C-19) and the restriction to all measurable heads with (S), (G)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard, on all 90 declarations",
+  "how": "lake env lean -DwarningAsError=true on the file: rc 0; axioms by a private probe; the file with the edits below typechecks too"
+ },
+ "checks": {
+  "finite_parameter_qualification": "Correct and marked by hand in the docstring, REPORT and note; two places drop or blur the continuity hypothesis (edits below). The theorem docstrings point to SCOPE.",
+  "full_read": "Module docstring and note read once in full after the merge: only the points below.",
+  "table": "Rows reworded by audit A agree with the statements of exists_softmax_exact, softmax_steering_of_bounded and torus_exact_steering.",
+  "held_edits": "The edits of AUDIT-2 to EGF/ and kb stay as proposed."
+ },
+ "finite_parameter_statement": {
+  "status": "by hand, not in Lean; nothing found in the library that states it",
+  "setting": "(X, lambda) a probability space. Theta a sigma-compact topological space. For theta in Theta a generative flow F_theta = (pi_theta, F_out,theta) with F_out,theta << lambda and F_out,theta pi_theta << lambda (automatic for an EGF policy with nonsingular moves). D(theta) := dF_out,theta/dlambda - d(F_out,theta pi_theta)/dlambda in L1(lambda), so F_theta is flow matching from f_init lambda to f_term lambda iff D(theta) = f_init - f_term in L1(lambda).",
+  "hypotheses": [
+   "(H1) D : Theta -> L1(lambda) is continuous for the NORM topology of L1. The weak topology is not enough for this proof: the set Y below is weakly compact.",
+   "(H2) Theta is sigma-compact: R^N; R^N x (T^d)^p; a countable disjoint union of such spaces (all architectures). An L2 ball or cone of heads is not.",
+   "(H3) oscillation: there are c > 0 and measurable r_k (k in N) with |r_k| <= 1, int r_k dlambda = 0 and ||r_j - r_k||_1 >= c for j != k. True when lambda has no atoms (independent fair signs, c = 1); on T^d, d >= 1, take r_k = cos(2 pi (k+1) x_0), c = 1/2, since int (r_j - r_k)^2 = 1 and |r_j - r_k| <= 2 (integral_cosWave, integral_cosWave_mul, abs_cosWave_le_one of ExactSteering.lean). EGF.HasSmallSets is not enough: for a purely atomic lambda on N, Y is compact in L1."
+  ],
+  "space": "For 0 < delta: Y = {f in L1(lambda) | f >= 0 and |f - 1| <= delta a.e., int f = 1}, with the L1 distance: non-empty (contains 1), closed in L1, hence complete. This is the space of sources; the space of pairs is not needed, one target is fixed (the slice f_term = 1). For pairs, use countably many targets.",
+  "theorem": "Under (H1)-(H3), for every countable set T of densities f_term in L1(lambda), the set {f in Y | some theta and some f_term in T with F_theta flow matching from f lambda to f_term lambda} is a countable union of compact sets with empty interior in Y, hence meagre in Y. So some f in Y is joined to no f_term in T by any F_theta.",
+  "corollary": "With T = {1}: {F_theta | theta in Theta} is not universal as printed (not EGF.IsUniversalFamily lambda), the source having density <= 1 + delta and the target being lambda. No symmetry, gap, ergodicity or softmax is used. EGF.IsUniversalFamilyEps is not excluded.",
+  "proof": [
+   "Theta = union of compact K_n; S_n = f_term + D(K_n) is compact, so closed, in L1; the set of the theorem is the union over n and f_term in T of S_n and Y.",
+   "Suppose S_n contains Y intersected with the ball B(f_0, rho), f_0 in Y. Take t in (0, 1) and s in (0, min(t, t delta)] with t delta + s < rho; f_1 = (1 - t) f_0 + t, g_k = f_1 + s r_k.",
+   "g_k >= t - s >= 0; |g_k - 1| <= (1 - t) delta + s <= delta; int g_k = 1; ||g_k - f_0||_1 <= t delta + s < rho. So g_k is in S_n, while ||g_j - g_k||_1 >= s c for j != k: no Cauchy subsequence, against compactness.",
+   "Baire in the complete space Y concludes."
+  ],
+  "how_to_get_H1": [
+   "(a) fixed invertible lambda-preserving moves, EGF policies, J_i(theta) = alpha_theta,i f_theta: D = sum_i (J_i - J_i o Phi_i^-1), ||D(theta) - D(theta')||_1 <= 2 sum_i ||J_i(theta) - J_i(theta')||_1; continuity of theta -> J_i(theta) in L1 suffices.",
+   "(b) moves A_i x + b_i(theta) of T^d, det A_i = +-1, theta -> b_i(theta) continuous: moreover J o Phi_theta^-1 is jointly continuous in (J, theta) in L1, by strong continuity of the Koopman operators (Continuous.compMeasurePreservingLp, used in ExactGeneric.lean).",
+   "(c) theta -> J_i(theta) is continuous in L1 when (theta, x) -> alpha_theta,i(x) and f_theta(x) are continuous on Theta x T^d (compact state space: uniform convergence in x). More generally, Theta first countable, continuity in theta for a.e. x and a local integrable bound (dominated convergence): this covers networks fed a discontinuous coordinate on T^d."
+  ],
+  "needed": "Continuity cannot be dropped: classes of pairs of bounded densities on T^2 have the cardinality of R, so some (discontinuous) map of R onto the pairs, composed with a choice of exact softmax flows (isUniversalFamily_softmaxL2Family), is universal as printed.",
+  "suggested_lean": {
+   "module": "EGFScaffold/Quant/FiniteParameter.lean",
+   "plan": [
+    "def HasL1Oscillations lam; discharge on UnitAddTorus (Fin d), d >= 1, by cosWave",
+    "reuse sourceDensities and its Baire setting (ExactGeneric.lean) only for the pattern: its distance is L-infinity, here it must be L1",
+    "abstract theorem isMeagre_sources_of_sigmaCompact; corollary not_isUniversalFamily_of_sigmaCompact_continuous",
+    "torus corollary for an AffineToroidalModel with a sigma-compact topology on its parameters and jointly continuous alpha, f, b"
+   ]
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean Prior work",
+   "what": "The merge left the two sources twice (morozov2025revisiting Prop. 3.12, campbell2024generative Prop. 3.3) and an overlong line.",
+   "fix": "Keep one copy.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "old": "**Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q12). The policy is the *electric walk*\nof finite graphs (kelner2010electric), used for generation by kolesov2026electric (Def. 3.1,\nCor. 3.3); shaul2025flow has the formula in continuous time. Flows on measure spaces:\nlovasz2021flows (Thm 4.11, 4.17). Least length as a transport cost, finite graphs:\nmaksimov2026your (Thm 3.2), morozov2026learning. The failure for `T^{±1}`, `T` ergodic,\nis read off a statement on coboundaries: adams2017joint (Remark 9.8). Mean length as total flow:\nmorozov2025revisiting (Prop. 3.12). Adding a circulation: campbell2024generative (Prop. 3.3). Cutting the Neumann series, as in the logarithmic bound:\nschild2018localization (Ex. 1.2). Mean length as total flow: morozov2025revisiting (Prop. 3.12),\nschild2018localization (§1). A circulation added to make all weights positive:\ncampbell2024generative (Prop. 3.3). Not found in the literature round of 2026-12-23: the bound\n`1 + ‖φ‖₂/√(2g)` (an elementary combination of known steps), its form on measure-preserving\nfamilies, exact universality on `𝕋²` with constants.",
+     "new": "**Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q12). The policy is the *electric walk*\nof finite graphs (kelner2010electric), used for generation by kolesov2026electric (Def. 3.1, Cor.\n3.3); shaul2025flow has the formula in continuous time. Flows on measure spaces: lovasz2021flows\n(Thm 4.11, 4.17). Least length as a transport cost, finite graphs: maksimov2026your (Thm 3.2),\nmorozov2026learning. The failure for `T^{±1}`, `T` ergodic, is read off a statement on coboundaries:\nadams2017joint (Remark 9.8). Cutting the Neumann series, as in the logarithmic bound:\nschild2018localization (Ex. 1.2). Mean length as total flow: morozov2025revisiting (Prop. 3.12),\nschild2018localization (§1). A circulation added to make all weights positive:\ncampbell2024generative (Prop. 3.3). Not found in the literature round of 2026-12-23: the bound `1 +\n‖φ‖₂/√(2g)` (an elementary combination of known steps), its form on measure-preserving families,\nexact universality on `𝕋²` with constants.",
+     "lines": "86-97"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean SCOPE",
+   "what": "The finite-parameter passage is right and marked as argued by hand; one line is overlong after the merge, and 'a network' should say what is continuous.",
+   "fix": "Rewrap and name the continuity.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "old": "Not marked: the form of record is `ε`-universality (C-18), true and untouched. No graduated\nstatement is contradicted: `minimalMoves_eps_universal_not_exact` and `EGF/Quant/ExactGeneric.lean`\nrefute the printed form for **constant** weights. Here the weights depend on the state and on the\npair `(f_init, f_term)`; they are measurable, not shown continuous, and in the potential flow they\nvanish on some edges. The softmax logits are bounded below, not shown bounded above. No claim that\ntraining finds them. **Exactness here uses all measurable heads.** By hand, not proved here: if `λ`\nhas no atoms and finitely many real parameters give the edge flows `αᵢ f_out` continuously in\n`L¹(λ)` (a network on `𝕋^d`, moves fixed or translations free), the source densities joined exactly\nto `λ` form a countable union of compact subsets of `L¹(λ)`, which by Baire misses some density\n`≤ 2`; so no such family, nor a countable union of them, is universal as printed. The `ε`-form is\nstable: edge flows `Kᵢ` in place of `Jᵢ` give errors `≤ 2 ∑ᵢ ‖Jᵢ − Kᵢ‖₁`. Four independent\ntranslations (inverses not tied) are not covered: the inverse moves are used. The equality for `𝔼τ` is proved for the\npotential flow, only `≤` for the softmax one. Without a gap, \"for all bounded densities\" fails for\ntranslations; some pairs still have exact flows (marks2017borel). Not claimed: the least `𝔼τ`; that\na gap is necessary.",
+     "new": "Not marked: the form of record is `ε`-universality (C-18), true and untouched. No graduated\nstatement is contradicted: `minimalMoves_eps_universal_not_exact` and `EGF/Quant/ExactGeneric.lean`\nrefute the printed form for **constant** weights. Here the weights depend on the state and on the\npair `(f_init, f_term)`; they are measurable, not shown continuous, and in the potential flow they\nvanish on some edges. The softmax logits are bounded below, not shown bounded above. No claim that\ntraining finds them. **Exactness here uses all measurable heads.** By hand, not proved here: if `λ`\nhas no atoms and finitely many real parameters give the edge flows `αᵢ f_out` continuously in\n`L¹(λ)` (on `𝕋^d`: heads continuous in parameters and state, moves fixed or translations free), the\nsource densities joined exactly to `λ` form a countable union of compact subsets of `L¹(λ)`, which\nby Baire misses some density `≤ 2`; so no such family, nor a countable union of them, is universal\nas printed. The `ε`-form is stable: edge flows `Kᵢ` in place of `Jᵢ` give errors `≤ 2 ∑ᵢ ‖Jᵢ −\nKᵢ‖₁`. Four independent translations (inverses not tied) are not covered: the inverse moves are\nused. The equality for `𝔼τ` is proved for the potential flow, only `≤` for the softmax one. Without\na gap, \"for all bounded densities\" fails for translations; some pairs still have exact flows\n(marks2017borel). Not claimed: the least `𝔼τ`; that a gap is necessary.",
+     "lines": "70-84"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json findings[0], findings[1]",
+   "what": "Without continuity in the parameters the claim is false (a discontinuous parametrization by one real number reaches every pair, by cardinality). The first finding says 'continuous into L1' without saying what is; the second drops continuity.",
+   "fix": "State it.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json",
+     "old": "a model with finitely many real parameters, continuous into L1, is never universal",
+     "new": "a model with finitely many real parameters, whose edge flows alpha_i f_out depend continuously on them in L1(lambda), is never universal",
+     "lines": "142"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json",
+     "old": "for finitely many parameters it cannot (by hand).",
+     "new": "for models continuous in L1 in finitely many real parameters it cannot (by hand).",
+     "lines": "143"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json decls, extra_decls, build_checks",
+   "what": "The REPORT still lists EGF.IsEGFPolicy.integral_eq_sum, which the module no longer declares (90 declarations), and counts 91.",
+   "fix": "Remove it and correct the counts.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json",
+     "old": "    \"EGF.IsEGFPolicy.integral_eq_sum\",\n    \"EGF.lintegral_stopTime_eq_of_descent\",\n    \"EGF.lintegral_stopTime_potentialFlow\"",
+     "new": "    \"EGF.lintegral_stopTime_eq_of_descent\",\n    \"EGF.lintegral_stopTime_potentialFlow\"",
+     "lines": "54-56"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json",
+     "old": "  \"EGF.IsEGFPolicy.integral_eq_sum\",\n  \"EGF.lintegral_stopTime_eq_of_descent\",\n  \"EGF.IsEGFPolicy.integral_sub_le_outflow\"",
+     "new": "  \"EGF.lintegral_stopTime_eq_of_descent\",\n  \"EGF.IsEGFPolicy.integral_sub_le_outflow\"",
+     "lines": "223-225"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json",
+     "old": "on all 91 declarations",
+     "new": "on all 90 declarations",
+     "lines": "12"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json",
+     "old": "grep of the 91 names",
+     "new": "grep of the 90 names",
+     "lines": "13"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml (row def:universal_family, notes)",
+   "what": "'continuous into L1' does not say what is continuous, and 'never exact' is short for the universality.",
+   "fix": "Reword.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "a model with finitely many real parameters, continuous into L1, is never exact on an atomless space,",
+     "new": "a model with finitely many real parameters, whose edge flows alpha_i f_out depend continuously on them in L1(lambda), is never universal in the exact sense on an atomless space,",
+     "lines": "35"
+    }
+   ]
+  }
+ ]
+}

@@ -60,8 +60,11 @@ measure named, is one ergodic for a finite invariant measure equivalent to `λ` 
 « ergodic for `λ` », v2 l.292 would be false. `𝒮` is compact, metrizable and totally disconnected:
 it is not a manifold, the `Φⱼ` are homeomorphisms and not diffeomorphisms.
 For diffeomorphisms of a connected manifold, in particular affine moves of `𝕋ᵈ` or rotations of
-`𝕊ᵈ` with three moves or more, whether continuous weights bounded below suffice stays open here. The
-value `1/6` is the supremum of the lower bounds `(1 − q)/4` this example reaches; nothing is claimed
+`𝕊ᵈ` with three moves or more, whether continuous weights bounded below suffice stays open here.
+Measurable ones do not suffice for the minimal four moves of `𝕋²` at translations with a common
+fixed point, for every floor `< 1/11` (`EGF.torus_weights_bounded_below_not_universal`,
+`EGF/Alpha/TorusSink.lean`). The value `1/6` is the supremum of the lower bounds `(1 − q)/4` this
+example reaches; nothing is claimed
 for `1/6 ≤ a`, nor for this policy when `q ≤ 1/3`. The errors are bounded below for every
 finite outflow, `≪ λ` or not; those of `IsUniversalPolicy` have bounded densities.
 

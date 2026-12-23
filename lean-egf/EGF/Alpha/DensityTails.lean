@@ -67,8 +67,10 @@ kept. For weights only bounded below, no
 high tail better than Markov's is proved for an integrable `h`; for a non-integrable `h` the
 high tail is new, but no such `h` is exhibited. In Lean `h^{−q}` is `0` where `h = 0`, for `q ≠ 0`:
 a null set, by the positivity stated beside it. No sampling-time bound is drawn. This file gets
-the existence of `h` only for near-constant weights (`EGF.IsEGFPolicy.nearConst_invariant`). Nothing
-is ported from GFNBounds.
+the existence of `h` only for near-constant weights (`EGF.IsEGFPolicy.nearConst_invariant`); a floor
+`a < 1/11` does not give a finite invariant `μ ≪ λ`, `μ ≠ 0`, at the minimal four moves with a
+common fixed point (`EGF.TorusSink.no_invariant`, `EGF/Alpha/TorusSink.lean`); at the floor `1/8` of
+`minimalMoves_eighth` the question is open here. Nothing is ported from GFNBounds.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-alpha-density-tails` (`papers/egf/programme/roadmap.toml`).

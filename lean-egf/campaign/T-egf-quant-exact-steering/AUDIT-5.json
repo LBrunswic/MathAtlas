@@ -1,0 +1,123 @@
+{
+ "target": "T-egf-quant-exact-steering",
+ "auditor_round": 5,
+ "auditor": "B, read-only check of the edits applied at graduation",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "scope": "git diff of lean-egf/EGF, lean-egf/kb, references/egf-spectral-gap, and kb entries 0090-0092. Sentences compared with the declarations by reading; no Lean run and no lake build (the gate was running).",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No Lean statement is touched by the diff; the edits are docstrings."
+  }
+ ],
+ "build": {
+  "ok": null,
+  "sorry": null,
+  "axioms": "not run this round; AUDIT-4 for ExactSteering.lean"
+ },
+ "checks": {
+  "conductance": "Proved with a <= c_i <= A and the loss a/A only, not for every conductance policy (first finding).",
+  "Alpha/DensityTails.lean": "True: TorusSink.no_invariant (0 < a < 1/11, finite nu << lambda); 1/8 > 1/11, so the floor of minimalMoves_eighth is not reached.",
+  "Alpha/Liouville.lean, Alpha/NotUniversal.lean, Alpha/Torus.lean": "True: torus_weights_bounded_below_not_universal, not_torusWeightFloorUniversal; common fixed point, measurable weights and the range of a are stated.",
+  "Quant/Exact.lean": "True: uniform weights, paired translations.",
+  "Quant/Families.lean, Quant/SharpConstants.lean, LowerBound.lean table": "True: minimalMoves_worked_clipped has the same data (every translation, F_init = lambda, any probability <= 10 lambda, epsilon = 1/100); square_side_by_side is for the uniform weights at zero translations.",
+  "kb 0075, 0090, 0092 and INDEX": "True. 0090: 1/4 - 1807/1132800 = 0.248404...; sum_four_le and norm_sub_add say what is written.",
+  "kb 0091": "The flux bound minus the visit bound is 1 - q at E = kappa, and larger for smaller E: right, equality at q = 1."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Universality.lean:65",
+   "what": "'unavoidable for conductance policies' is proved only for conductances in [a, A], with the loss a/A (EGF.factor_M_unavoidable, EGF.IsEGFPolicy.lintegral_stopTime_ge_conductance), and is false with no bound on A/a. By hand: on a 4-regular expander with n vertices, lambda uniform, B one vertex (M = n), moves the permutations of a 2-factorization and their inverses, conductance 8^(-d) on an edge whose nearer end is at distance d from B: a step goes towards B with probability >= 8/11, so the walk from lambda stopped on B samples lambda(.|B) in O(log M) steps. The lambda-preserving part is right, for F_init <= K lambda with K fixed.",
+   "fix": "State the bound on the conductances and the source.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Universality.lean",
+     "lines": "65",
+     "old": "unavoidable for `λ`-preserving or conductance policies, SYNTHESIS V5)",
+     "new": "unavoidable from `F_init = λ` for `λ`-preserving policies and, up to the factor `a/A`, for conductances in `[a, A]`: `EGF.factor_M_unavoidable`, SYNTHESIS V5)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/LowerBound.lean:60-72",
+   "what": "The merged paragraph is true, with three points to tighten. worstTime_isTheta is for one fixed policy and one fixed epsilon (its constants depend on both). 'the graduated upper bound is M log M' now describes only the HasQuantRate bound, since the bound of UniformCost.lean is graduated too. The factor 550 between the two sides is 413 with 2229.51. The norm gap, lambda pi = lambda and the paired translations are stated correctly.",
+   "fix": "Say so, and rewrap.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/LowerBound.lean",
+     "lines": "67-73",
+     "old": "so the graduated upper bound is `M log M` in `M`, not `M`. That\n`log M` is not needed on `𝕋^d` from `F_init = λ` when `λπ = λ` and the transfer has a norm gap on\n`L²₀(λ)` (`EGF.worstTime_isTheta`, `EGF/Quant/UniformCost.lean`); whether the gap or `log(1/ε)` is\nneeded is not settled here. Nor is it whether `a/A` is the best factor in\n(4). The order `log M` of (5) is attained for the minimal four moves of `𝕋²` at paired translations,\nwith another constant (`EGF.minimalMoves_three_lengths`, `EGF/Quant/ExactSteering.lean`). `ν_M` is one bad target: smaller times for\nother targets `≤ Mλ` are not excluded.",
+     "new": "so the upper bound of a rate is `M log M` in `M`, not `M`. That\n`log M` is not needed on `𝕋^d` from `F_init = λ`, for a fixed policy with `λπ = λ` and a norm gap of\nthe transfer on `L²₀(λ)`, and a fixed `ε` (`EGF.worstTime_isTheta`, `EGF/Quant/UniformCost.lean`);\nwhether the gap or `log(1/ε)` is needed is not settled here. Nor is it whether `a/A` is the best\nfactor in (4). The order `log M` of (5) is attained for the minimal four moves of `𝕋²` at paired\ntranslations, with another constant (`EGF.minimalMoves_three_lengths`,\n`EGF/Quant/ExactSteering.lean`). `ν_M` is one bad target: smaller times for other targets `≤ Mλ`\nare not excluded."
+    },
+    {
+     "file": "lean-egf/EGF/Quant/LowerBound.lean",
+     "lines": "62",
+     "old": "`≈ 550` at the sharper gap): the",
+     "new": "`≈ 550` at the sharper gap,\n`≈ 413` by the other outflow): the"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/ExactGeneric.lean:70-72",
+   "what": "'with all measurable softmax heads the family of main.tex:288 is universal as printed' omits the moves: proved for the minimal four moves (EGF.minimalMoves_free_softmax_isUniversalFamily), in general only under a gap and symmetry.",
+   "fix": "Name the moves and the theorem.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/ExactGeneric.lean",
+     "lines": "70-72",
+     "old": "covered here: with all measurable softmax heads the\nfamily of `main.tex:288` is universal as printed (`EGF/Quant/ExactSteering.lean`). No `f_init` is exhibited. Outflows are\nfinite measures.",
+     "new": "covered here: for the minimal four moves,\nwith all measurable softmax heads and all `f_out ≥ 0` in `L²`, the family of `main.tex:288` is\nuniversal as printed (`EGF.minimalMoves_free_softmax_isUniversalFamily`,\n`EGF/Quant/ExactSteering.lean`). No `f_init` is exhibited. Outflows are\nfinite measures."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0084-quant-lower-bound.md:7",
+   "what": "My AUDIT-2 sentence was too short: the conductance case needs conductances in [a, A] and loses a/A, and 'other weights attain the order log M' is proved for some weights on the minimal four moves only.",
+   "fix": "Qualify.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0084-quant-lower-bound.md",
+     "lines": "7",
+     "old": "The factor M is for lambda-preserving and conductance weights; other weights attain the order log M (EGF.minimalMoves_three_lengths, EGF/Quant/ExactSteering.lean).",
+     "new": "The factor M is for lambda-preserving weights and, up to a/A, for conductances in [a, A]; some other weights attain the order log M on the minimal four moves of T^2 at paired translations (EGF.minimalMoves_three_lengths, EGF/Quant/ExactSteering.lean)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0091-quant-uniform-cost.md",
+   "what": "r, s, m are not defined, so the bound int n <= |r|_2^2/(4s) cannot be read.",
+   "fix": "Define them.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0091-quant-uniform-cost.md",
+     "lines": "9",
+     "old": "n the clipped part, and int n <= |r|_2^2/(4s): no log M.",
+     "new": "n = (G phi + m)^- the clipped part; for phi >= -A, m = AT + s, s > 0, r = L^T G phi, int n <= |r|_2^2/(4s): no log M."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "references/egf-spectral-gap/SYNTHESIS.md",
+   "what": "'Continuous weights and S^2 stay open' is not the whole list: on T^2, measurable weights with a floor from 1/11 up to near 1/4, and translations without a common fixed point, stay open too (TorusSink.lean, SCOPE).",
+   "fix": "Complete the list.",
+   "edits": [
+    {
+     "file": "references/egf-spectral-gap/SYNTHESIS.md",
+     "lines": "792",
+     "old": "Continuous weights and S² stay open.",
+     "new": "Still open: continuous weights, floors from\n     1/11 to about 0.2484, translations without a common fixed point, and S²."
+    }
+   ]
+  }
+ ]
+}

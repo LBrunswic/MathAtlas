@@ -1,0 +1,230 @@
+{
+ "target": "T-egf-quant-exact-steering",
+ "auditor_round": 2,
+ "auditor": "B (adversarial), independent of AUDIT-1",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial. IsUniversalFamily is the printed exact definition with probabilities. The added hypotheses (probability lambda, symmetric family, gap) are disclosed; the choice of all measurable heads needs one more disclosure (first finding)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard: propext, Classical.choice, Quot.sound on all 91 declarations",
+  "how": "lake env lean -DwarningAsError=true on the file and a private probe outside the repository; no lake build, as dispatched"
+ },
+ "checks": {
+  "mathematics": [
+   "Inflow density at y is sum_i J_i(Phi_i^-1 y); flow matching iff div J = f_init - f_term; u - Pu = phi has u high at the source and the flow goes down u: signs right.",
+   "Symmetry is used to reindex the inflow (div J = u - Pu) and for total mass = half the gradient mass; the Cauchy-Schwarz bound itself needs only lambda-preserving moves.",
+   "E(u) = <phi,u>, (1-c)||u|| <= ||phi||, 2(gradMass)^2 <= E: F_out <= ||phi||/sqrt(2(1-c)), one-sided gap enough.",
+   "(k,l): partial sums are >= -k with mean 0, so gradMass <= ||s + k||_1 = k; remainder by the L2 bound: right.",
+   "No gap: cos(2 pi m_j x0) gives a_j/2 <= 4^-j F_out, a_j = delta' 2^-(j+1), so F_out >= delta' 2^j/4 for all j: contradiction, also for rational or non-inverse translations and singular outflows.",
+   "Numbers: 16.333, 111.65, 11.243, 490.545 recomputed."
+  ],
+  "numerics": {
+   "exact": "400 random connected symmetric families on 2-9 points in exact rationals (self-inverse and repeated moves, 90 with a zero weight, F_init and F_term of common mass not 1): flow matching, sampled law = F_term/F_term(S) and E tau = 1 + F_out/F_init exactly, by solving for the occupation of the paper's sampler; F_out/(bound) at most 1.0, attained (swap of two points, c = -1), so the constant is sharp in this generality; (k,l) bound never violated, k,l < 6; F_out <= least constant-weight mass always, strictly in 356. Softmax form eta = 1/3: exact too, and equality of E tau in all 400.",
+   "lattice": "(Z/N)^2, N = 61, 127, 199, four moves, zero translations (origin removed) and random paired ones, band / square / random target, M = 10: 18 cases, FM residual < 2e-12, TV < 1e-12, Monte Carlo of 200000 paths agrees; E tau = 2.77 to 4.63 (softmax eta = 1: exactly 1 more) against 16.34 on T^2 and against 17.09 at most from the lattice's own gap; uniform weights, exact: least 18.4 to 359.3; lambda-preserving lower bound 5.5. M = 990: 14.13 and 7.80 against 161.73 (M-1 form), lambda-preserving at least 495.5. max S_alpha = 3.3 to 4: the steering policy is not lambda-preserving. A lattice gap can be below the torus one (0.0174 at N = 127), so lattices check the algebra, not the constant."
+  },
+  "no_contradiction": {
+   "Quant.Exact, Quant.ExactGeneric": "One constant-weight policy, or countably many; here the weights depend on the state and the pair. Same u = G phi: constant weights need G phi bounded below, steering needs only u - u o Phi_i. Steering mass <= least constant-weight mass m* (gradMass_le_of_ge), checked.",
+   "exact_universality_fails": "Bool, one resampling policy, rational outflows. Same pair (nu{true} = sqrt2/2 to uniform): steering has F_out = 0.2071 (bound 0.2929), another policy and an irrational outflow, so outside that family.",
+   "Quant.LowerBound": "lambda-preserving bound (M+1)/2 = 5.5 at M = 10: violated by the measured 2.77-4.63, and its hypothesis fails (max S_alpha up to 4). Conductance bound: J_i is positive on one direction of an edge only, and J_i + eta/p is not edge-symmetric. Any-weights series: 2.4 at M = 10 (2.37 at error 1/100), respected.",
+   "Quant.LInfty": "No L-infinity inverse of I - L; the steering bound is in L2 and u is only in L2.",
+   "Alpha.Liouville, Alpha.NotUniversal": "They ask one policy to serve all pairs; here the policy changes with the pair, and no single steering policy is claimed universal.",
+   "not_isUniversalFamilyEps_of_constantHeads": "Hypothesis fails: the softmax model contains non-constant heads.",
+   "translations": "torus_translation_eps_universal_not_exact agrees with Liouville: eps-universal, not exact."
+  },
+  "literature": "Checked against SYNTHESIS Q12 and the four notes: Def. 3.1, Cor. 3.3, Thm 4.11, 4.17, Remark 9.8 cited as recorded. Two wordings and two missing sources: second finding.",
+  "v2": "dd23fb9, read only. No false sentence. l.263 'it contains flows from F_init to F_term with arbitrarily small errors'; l.279 'and every eps > 0 there is a flow ... with delta F_init(S) + delta F_term(S) < eps'; l.326 'a continuous family of generative flows ... parameterized by the translation part of each Phi_i together with a model having a softmax head and a scalar head'; l.280 comment 'not exact flow matching'; l.1607 (appendix) on the blocking pair. l.326's continuous family is the case where the exact form fails, so C-18's eps-form is the right definition for networks. C-18 in corrections.toml: no edit needed.",
+  "scope": "git status shows, for this target, only the dispatched file, the campaign directory and the master's edit of curation.toml."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:65-75, :1275, :1301-1304",
+   "what": "The exact universality of softmaxL2Family uses the whole infinite-dimensional class of measurable heads. The docstring says 'measurable, not shown continuous' but not what a referee will object: a model with finitely many real parameters, which is what main.tex:288's 'continuous family' and the MLPs are, is never universal as printed on an atomless lambda. By hand: if theta in R^N -> (alpha_i f_out) in L1(lambda) is continuous, the densities joined exactly to lambda form a sigma-compact subset of L1; {0 <= f <= 2, int f = 1} is complete in L1 and none of its non-empty relatively open sets is relatively compact (move towards 1, add small Rademacher-like perturbations), so Baire excludes a cover; a countable union of architectures fails too. Also not said: the logits are bounded below but not shown bounded above (u is only in L2). Conversely the epsilon-form is stable: replacing J_i by K_i gives errors at most 2 sum_i ||J_i - K_i||_1 (EGF.errors_eq_tvMass). The result is not a pure artefact of 'every measurable function': the same class fails for translations (torus_translation_eps_universal_not_exact), which the file already shows.",
+   "fix": "Disclose it in SCOPE and qualify two theorem docstrings.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "old": "vanish on some edges. No claim that training finds them. Four independent translations (inverses\nnot tied) are not covered: the inverse moves are used.",
+     "new": "vanish on some edges. The softmax logits are bounded below, not shown bounded above. No claim that\ntraining finds them. **Exactness here uses all measurable heads.** By hand, not proved here: if `λ`\nhas no atoms and finitely many real parameters give the edge flows `αᵢ f_out` continuously in\n`L¹(λ)` (a network on `𝕋^d`, moves fixed or translations free), the source densities joined exactly\nto `λ` form a countable union of compact subsets of `L¹(λ)`, which by Baire misses some density\n`≤ 2`; so no such family, nor a countable union of them, is universal as printed. The `ε`-form is\nstable: edge flows `Kᵢ` in place of `Jᵢ` give errors `≤ 2 ∑ᵢ ‖Jᵢ − Kᵢ‖₁`. Four independent\ntranslations (inverses not tied) are not covered: the inverse moves are used.",
+     "lines": "71-72"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "old": "/-- **State-dependent weights make the printed Definition 3.2 true; uniform weights do not.**",
+     "new": "/-- **All measurable state-dependent weights make the printed Definition 3.2 true; uniform weights do\nnot.**",
+     "lines": "1275"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "old": "of Definition 3.2 as printed. \"Measurable form\": the logits are measurable and `f_out ∈ L²(λ)`,\nneither claimed continuous. -/",
+     "new": "of Definition 3.2 as printed. \"Measurable form\": all measurable logits and all `f_out ≥ 0` in\n`L²(λ)`, none claimed continuous; not a model with finitely many parameters (SCOPE). -/",
+     "lines": "1303-1304"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:77-85",
+   "what": "Prior work: three attributions of SYNTHESIS Q12 are missing or too short. (i) adams2017joint Remark 9.8 is a statement on coboundaries; its reading for flows is a [D] item. (ii) 'mean length = total flow' (morozov2025revisiting Prop. 3.12) and the added circulation (campbell2024generative Prop. 3.3) are known and used here without a source. (iii) 'Not found: the bound' omits Q12's own judgement, an elementary combination of known steps. No novelty is claimed, and every other citation checked agrees with the notes.",
+   "fix": "Reword.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "old": "The failure for `T^{±1}`, `T` ergodic:\nadams2017joint (Remark 9.8).",
+     "new": "The failure for `T^{±1}`, `T` ergodic,\nis read off a statement on coboundaries: adams2017joint (Remark 9.8). Mean length as total flow:\nmorozov2025revisiting (Prop. 3.12). Adding a circulation: campbell2024generative (Prop. 3.3).",
+     "lines": "81-82"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "old": "`1 + ‖φ‖₂/√(2g)`, its form on measure-preserving families, exact universality on `𝕋²` with\nconstants.",
+     "new": "`1 + ‖φ‖₂/√(2g)` (an elementary combination of known steps), its form on measure-preserving\nfamilies, exact universality on `𝕋²` with constants.",
+     "lines": "84-85"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:1311-1316",
+   "what": "The closed logarithmic form is weaker than the square-root form until M = 3446 (145.7 against 16.34 at M = 10, 268.7 against 162.6 at M = 1000), and it goes below the lambda-preserving lower bound (M + 1)/2 of an exact flow only from M = 501. True as stated, but a reader of the table takes it for the good bound.",
+   "fix": "Say so.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "old": "`𝔼τ ≤ 3 + max(0, (47200/1807) log(47200(M − 1)/1807))`. -/\ntheorem minimalMoves_exact_steering ",
+     "new": "`𝔼τ ≤ 3 + max(0, (47200/1807) log(47200(M − 1)/1807))`. The last form is below the `k = 0` one only\nfrom `M ≈ 3446` on (at `M = 1000`: `268.7` against `162.6`, and `111.7` at `k = 59`). -/\ntheorem minimalMoves_exact_steering ",
+     "lines": "1316-1317"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json findings[0], findings[1]",
+   "what": "The first finding would tell the author that Definition 3.2 as printed is TRUE for the measurable form of his family; without the finite-parameter remark he may restore the exact form in v2 for networks, where it is false. 'Weaker than what holds here' has the same defect.",
+   "fix": "Qualify both.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json",
+     "old": "In the first theorem, uniform weights on the same moves are eps-universal and not universal as printed.",
+     "new": "In the first theorem, uniform weights on the same moves are eps-universal and not universal as printed. This is for ALL measurable heads: by hand (Baire, L1 compactness), a model with finitely many real parameters, continuous into L1, is never universal as printed on an atomless lambda, nor is a countable union of such models; the eps-form is the one for networks.",
+     "lines": "142"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-steering/REPORT.json",
+     "old": "its eps-form is true, untouched and weaker than what holds here.",
+     "new": "its eps-form is true and untouched; for all measurable heads the exact form holds here, for finitely many parameters it cannot (by hand).",
+     "lines": "143"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml (row def:universal_family, notes)",
+   "what": "'with state-dependent weights the printed, exact Definition 3.2 holds' is too broad: it holds for all measurable heads with L2 outflows, under a gap and symmetry; not for finite-parameter heads, nor for translations without a gap. The other sentences of the new passage agree with the Lean.",
+   "fix": "Qualify.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "not an anchor: with state-dependent weights the printed, exact Definition 3.2 holds.",
+     "new": "not an anchor: with all measurable state-dependent weights, a symmetric family of moves and a gap, the printed, exact Definition 3.2 holds.",
+     "lines": "35"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "The logits are measurable, not claimed continuous. C-18's refutations",
+     "new": "The logits are measurable, not claimed continuous; by hand, not in Lean, a model with finitely many real parameters, continuous into L1, is never exact on an atomless space, so the epsilon-form is the one for networks. C-18's refutations",
+     "lines": "35"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Exact.lean:59-61, :1106, :1138",
+   "what": "Graduation makes three sentences misleading: 'the exact form fails on 𝕋²' without 'constant weights', and l2ToroidalModelFree (uniform weights) presented as the family of main.tex:288, whose head is a softmax.",
+   "fix": "Restrict to uniform weights and point to the new file.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Exact.lean",
+     "old": "record (C-18, `ε`-universality), which this file confirms: the exact form fails on `𝕋²`, for bounded\ndensities, the uniform target and an explicit `L²` gap (`EGF.exact_universality_fails` is the witness\non `Bool`).",
+     "new": "record (C-18, `ε`-universality), which this file confirms: with uniform weights the exact form fails\non `𝕋²`, for bounded densities, the uniform target and an explicit `L²` gap\n(`EGF.exact_universality_fails` is the witness on `Bool`). With all measurable state-dependent\nweights it holds for these moves at paired translations (`EGF/Quant/ExactSteering.lean`).",
+     "lines": "60-62"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Exact.lean",
+     "old": "has the translations among its parameters (`EGF.l2ToroidalModelFree`); it is not refuted, but\nits restriction",
+     "new": "has the translations among its parameters, and a softmax head; its uniform-weight form\n(`EGF.l2ToroidalModelFree`) is not refuted, but its restriction",
+     "lines": "1106-1107"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Exact.lean",
+     "old": "`main.tex:288`, whose translations are free (`EGF.l2ToroidalModelFree`). -/",
+     "new": "`main.tex:288`, whose translations are free and whose weights depend on the state. -/",
+     "lines": "1138"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/ExactGeneric.lean:68-70, :1117-1120",
+   "what": "'whether the family with free translations (main.tex:288, EGF.l2ToroidalModelFree) is universal as printed stays open' holds for uniform weights only; the measurable softmax form of main.tex:288 is now proved universal as printed.",
+   "fix": "Say 'uniform weights'.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/ExactGeneric.lean",
+     "old": "so whether the family\nwith free translations (`main.tex:288`, `EGF.l2ToroidalModelFree`) is universal as printed stays\nopen. Weights that depend on the state are not covered.",
+     "new": "so whether the family\nwith free translations and uniform weights (`EGF.l2ToroidalModelFree`) is universal as printed stays\nopen. Weights that depend on the state are not covered here: with all measurable softmax heads the\nfamily of `main.tex:288` is universal as printed (`EGF/Quant/ExactSteering.lean`).",
+     "lines": "68-70"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/ExactGeneric.lean",
+     "old": "/-- **What is proved of the family with free translations** (`EGF.l2ToroidalModelFree`,\n`main.tex:288`): for",
+     "new": "/-- **What is proved of the family with free translations and uniform weights**\n(`EGF.l2ToroidalModelFree`): for",
+     "lines": "1117-1118"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/LowerBound.lean:67-68",
+   "what": "The open question 'whether log M is attained for large M in (5)' is answered by minimalMoves_three_lengths (order log M, other constants).",
+   "fix": "Point to it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/LowerBound.lean",
+     "old": "Nor is it whether `a/A` is the best factor in\n(4), or whether `log M` is attained for large `M` in (5).",
+     "new": "Nor is it whether `a/A` is the best factor in\n(4). The order `log M` of (5) is attained for the minimal four moves of `𝕋²` at paired translations,\nwith another constant (`EGF.minimalMoves_three_lengths`, `EGF/Quant/ExactSteering.lean`).",
+     "lines": "67-68"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0075-quant-exact.md:7, 0084-quant-lower-bound.md:7",
+   "what": "Entry 0075's title ('a bounded source with none on the torus') is about constant weights; entry 0084's 'the factor M is needed' is about lambda-preserving and conductance weights.",
+   "fix": "One sentence in each.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0075-quant-exact.md",
+     "old": "Found by T-egf-quant-exact (EGF/Quant/Exact.lean) and its audit (AUDIT-1 minor).",
+     "new": "Found by T-egf-quant-exact (EGF/Quant/Exact.lean) and its audit (AUDIT-1 minor). For uniform weights: with measurable state-dependent weights exact outflows exist under a gap and symmetry (EGF/Quant/ExactSteering.lean).",
+     "lines": "7"
+    },
+    {
+     "file": "lean-egf/kb/entries/0084-quant-lower-bound.md",
+     "old": "Found by T-egf-quant-lower-bound (EGF/Quant/LowerBound.lean) and its audits (AUDIT-1, AUDIT-2 minor, fixed; AUDIT-3 clean).",
+     "new": "Found by T-egf-quant-lower-bound (EGF/Quant/LowerBound.lean) and its audits (AUDIT-1, AUDIT-2 minor, fixed; AUDIT-3 clean). The factor M is for lambda-preserving and conductance weights; other weights attain the order log M (EGF.minimalMoves_three_lengths, EGF/Quant/ExactSteering.lean).",
+     "lines": "7"
+    }
+   ]
+  }
+ ]
+}

@@ -75,7 +75,10 @@ class (`exists_nonconstant_…_worked_sharp`), `F_init = λ`, any probability `F
 ## SCOPE (disclosed)
 
 `theo:universality_tori` is not marked; no corrections entry. The numbers are upper bounds from
-certified contractions, not the samplers' true lengths. `296` and `131` are the least `T + 1` that
+certified contractions, not the samplers' true lengths. Sharper since, in `EGF.Quant.UniformCost`:
+ST4 at uniform weights, same data, `𝔼τ ≤ 2229.51` (`EGF.minimalMoves_worked_clipped`); at zero
+translations, for the centred square in place of `ν₁₀`, also `𝔼τ ≥ 33.129`
+(`EGF.square_side_by_side`). `296` and `131` are the least `T + 1` that
 the bound `3cᵀ⁺¹ ≤ 1/100` certifies; the general formula gives `298` and `133` (`ceil_sharp`).
 `1/200` is half of `ε`. Class 3's budget, below `3805.9`, is rounded up to `3806`. The heads of the
 worked numbers are those of `EGF.Quant.Alpha`; that of class 3 was already in the old class. No

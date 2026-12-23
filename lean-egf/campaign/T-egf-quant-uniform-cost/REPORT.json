@@ -1,0 +1,143 @@
+{
+ "package": "T-egf-quant-uniform-cost",
+ "target": "T-egf-quant-uniform-cost",
+ "files": [
+  "scaffold/EGFScaffold/Quant/UniformCost.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "items": {
+  "(1) flux lower bound": [
+   "EGF.entryFlux",
+   "EGF.entryFlux_add",
+   "EGF.entryFlux_le",
+   "EGF.entryFlux_eq_escape",
+   "EGF.measure_sampled_le_of_entry",
+   "EGF.flux_le_lintegral",
+   "EGF.visit_bound_le_flux_bound",
+   "EGF.GenerativeFlow.pathLaw_entry_le",
+   "EGF.GenerativeFlow.lintegral_stopTime_ge_flux",
+   "EGF.GenerativeFlow.lintegral_stopTime_ge_flux_of_tvDist",
+   "EGF.GenerativeFlow.le_of_tvDist_truncatedSample_flux"
+  ],
+  "(2) the centred square": [
+   "EGF.torusSquare",
+   "EGF.squareTarget",
+   "EGF.volume_torusSquare",
+   "EGF.squareTarget_spec",
+   "EGF.volume_arc_shift_le",
+   "EGF.lintegral_norm_closedBall_le",
+   "EGF.volume_shear_entry_le",
+   "EGF.minimalMoves_zero_apply",
+   "EGF.entryFlux_torusSquare_le",
+   "EGF.square_lintegral_stopTime_ge",
+   "EGF.square_step_budget_ge"
+  ],
+  "(3) upper bound without log M": [
+   "EGF.neg_le_greenSol",
+   "EGF.greenSol_eq_sum_add",
+   "EGF.clippedGreenFlow",
+   "EGF.clippedGreenFlow_spec",
+   "EGF.isQuantSampler_clippedGreenFlow",
+   "EGF.hasQuantSampler_clipped",
+   "EGF.hasQuantSampler_clipped_bounded",
+   "EGF.hasQuantSampler_clipped_uniform",
+   "EGF.normGap_minimalMoves",
+   "EGF.worked_split",
+   "EGF.minimalMoves_worked_clipped",
+   "EGF.minimalMoves_worked_clipped_bounded",
+   "EGF.ceil_clipped",
+   "EGF.minimalMoves_linear"
+  ],
+  "(4) both sides and the order in M": [
+   "EGF.square_two_sided",
+   "EGF.square_side_by_side",
+   "EGF.leastTime",
+   "EGF.worstTime",
+   "EGF.worstTime_two_sided",
+   "EGF.worstTime_isTheta",
+   "EGF.minimalMoves_worstTime_isTheta"
+  ]
+ },
+ "labels": [
+  {
+   "label": "theo:sampling_theorem",
+   "tex_lines": [
+    179,
+    188
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.GenerativeFlow.lintegral_stopTime_ge_flux",
+    "EGF.square_side_by_side",
+    "EGF.hasQuantSampler_clipped_bounded",
+    "EGF.worstTime_isTheta"
+   ],
+   "hypotheses": [
+    {
+     "paper": "flow matching",
+     "here": "weakened",
+     "note": "dropped in the lower bounds: any outflow, any stopping density; up to eps in the upper bound, for a constructed outflow"
+    },
+    {
+     "paper": "(none)",
+     "here": "strengthened",
+     "note": "(1): lam pi <= lam and F_init/F_init(S) <= K lam, both named"
+    },
+    {
+     "paper": "(none)",
+     "here": "strengthened",
+     "note": "(2): minimal four moves, uniform weights 1/4, zero translations, F_init = lam, 1/M <= 1 - eps; M >= 1 (planned M >= 4)"
+    },
+    {
+     "paper": "(none)",
+     "here": "strengthened",
+     "note": "(3): lam a probability, lam pi = lam, norm gap 1 - g on L2_0, g > 0; F_term <= M lam, and F_init <= M lam or F_init << lam with phi in L2; (4) order in M: T^d, F_init = lam, lam pi = lam, a norm gap, fixed eps in (0, 1)"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "both_sides": {
+  "data": "minimal four moves, uniform weights 1/4, ZERO translations, F_init = lam, target lam(.|square) of density 10 on {|x|,|y| <= 1/(2 sqrt 10)}, TV <= 1/100",
+  "lower": "E tau >= 33.129, for every outflow and every stopping density with this policy and TV <= 1/100 (planned 31.68; graduated bound 5.3955)",
+  "upper": "E tau <= 2229.51, for one constructed flow (clipped Green outflow, T = 222, s = 230.5) (graduated 2961.005); this upper bound holds at every translation and for every probability F_term <= 10 lam"
+ },
+ "deviations": [
+  "(1) is sharper than planned: 1 + (q-k)^2/(2E) + (q-k)/2 instead of (q-k)^2/(2E); it is never below the graduated q^2/(2k) + q/2 (proved).",
+  "(2) holds for M >= 1, not only M >= 4: the arc estimate vol{|x| > r, |x+y| <= r} <= |y| needs no r <= 1/4. Only theta <= 1/8 is proved (enough for the bound), not equality.",
+  "(3) has TV <= eps and E tau <= 1 + eps + M(1/g + ceil), not TV <= 2 eps and 1 + 2 eps: the total defect is <= eps, and isQuantSampler_of_errors_le turns that into TV <= eps. eps g <= 1 and g < 1 are not needed.",
+  "The planned 2764 (closed form, M = 10, F_init <= 10 lam) is minimalMoves_linear at M = 10; the optimised split gives 2656.31 there, and 2229.51 from F_init = lam (planned 2230).",
+  "(4) 'exactly M' is stated through worstTime, the supremum over probabilities <= M lam of the infimum of E tau, on T^d for a fixed policy with a gap."
+ ],
+ "checks": [
+  "400 random symmetric chains of 5 to 13 states: defect of the clipped outflow <= eps, mass <= budget, least exact E tau / flux bound >= 1.06",
+  "lattice 1001^2: the flux through one shear is 0.02507 against 1/(4M) = 0.025",
+  "optimised split at M = 10 from lam: T = 222, s = 230.34"
+ ],
+ "extra_decls": [
+  "EGF.neg_le_transferOp₀",
+  "EGF.neg_le_transferOp₀_pow",
+  "EGF.lintegral_neg_sub_le",
+  "EGF.neg_le_densityDiff_self",
+  "EGF.eLpNorm_densityDiff_le_sqrt_two",
+  "EGF.one_le_of_le_smul",
+  "EGF.one_sub_pow_sq_le",
+  "EGF.IsQuantSampler.lintegral_stopTime_le",
+  "EGF.volume_arc_shift_le"
+ ],
+ "kb_proposals": [
+  "To be sampled in B the chain starts in B or enters it: count entries (entryFlux) instead of visits; 1 + (q-k)^2/(2E) + (q-k)/2 is never below the visit bound (equality at q = 1, E = k).",
+  "Clip the Green solution instead of truncating the series: (G phi + m)^+ has defect (I - L)n, n the clipped part, and int n <= |r|_2^2/(4s): no log M.",
+  "Defects by balance: prove F_init + F_out pi + N = F_term + F_out + N pi through densities, then sub_le_of_le_add gives both errors."
+ ],
+ "notes": "No corrections entry. On graduation, the SCOPE of EGF/Quant/LowerBound.lean ('whether that log M ... is needed is not settled here') can point to EGF.worstTime_isTheta: for a fixed policy with lam pi = lam and a norm gap, from F_init = lam, and a fixed eps it is not needed; the dependence on eps and on the gap stays open. No declaration name clashes with EGF/ or the scaffold as of this run."
+}

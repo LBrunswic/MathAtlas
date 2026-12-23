@@ -786,8 +786,11 @@ Confidence high. Neither identity needs reversibility.
 1. **Non-abelian Γ.**
    - Existence of λ̂ ~ λ for weights bounded below but far from constant, on EGF's 𝕋² affine and S²
      rotation families, is open: no source.
-   - No counterexample exists there either: every singular example read is for Γ = ℤ or ℤ^d
-     translations.
+   - No counterexample was found in the sources either: every singular example read is for Γ = ℤ or ℤ^d
+     translations. Since then, proved here (2026-12-23, `EGF.torus_weights_bounded_below_not_universal`):
+     measurable weights `≥ a`, any `a < 1/11`, on S^{±1}, T^{±1} of 𝕋² with a common fixed point, with no
+     finite non-zero invariant measure ≪ λ. Still open: continuous weights, floors from
+     1/11 to about 0.2484, translations without a common fixed point, and S².
 2. **L^∞ bounds on dλ̂/dλ** outside the reversible class and the Γ = ℤ drift case. The near-constant
    theorem gives only L². v2's λ̂-weighted γₙ needs L^∞.
 3. **An L² gap for P_α on L²₀(λ̂)** outside the three `[D]` classes. Even the reversible conductance

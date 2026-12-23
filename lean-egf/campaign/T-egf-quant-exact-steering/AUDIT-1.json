@@ -1,0 +1,189 @@
+{
+ "target": "T-egf-quant-exact-steering",
+ "auditor_round": 1,
+ "part": "A: the Lean, statement by statement",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, row partial: right. IsUniversalFamily (EGF/Defs.lean:328) is the library's: probabilities << lambda with a.e. bounded densities, exact F_init + F_out pi = F_term + F_out, a member of the family. The exact form is proved for softmax families of measurable logits on fixed symmetric moves with a one-sided gap; the added hypotheses are named in the file and in REPORT.json."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true clean; lake build EGFScaffold.Quant.ExactSteering succeeded; #print axioms on the 91 declarations beside `import EGF`: propext, Classical.choice, Quot.sound only; the 91 names of REPORT.json are the 91 of the source; no name clash in EGF/ or the scaffold. The word sorry occurs once, in the docstring."
+ },
+ "checks": {
+  "instance": "Compiled, standard axioms: minimal four moves at b = 0, F_init = lambda, F_term = torusTarget 2 10 satisfy all hypotheses of exact_steering jointly, with phi != 0, u not a.e. constant, F_out != 0 and exact flow matching.",
+  "self_inverse": "Compiled, standard axioms: one self-inverse move (the swap of Bool, sigma = id, c = 0): isUniversalFamily_softmaxL2Family applies.",
+  "degenerate": "By reading: phi = 0 gives u = 0, J = 0, the policy w and outflow 0; F_term = 0 forces F_init = 0 by equal mass, and the sampling clause asks F_term != 0; repeated moves and zero weights are allowed; p = 0 is excluded by sum w = 1; where sum J = 0 the policy is w and each J_i = 0 (edgeWeights_mul_sum); ofReal and toReal act on non-negative or finite quantities; (u - u o Phi_i)^+ is integrable because u is in L2(lambda) and the moves preserve lambda.",
+  "expected_length": "The equality is proved for the potential flow by strict descent of arctan u under the untraversed part; the softmax statement has only the upper bound, as SCOPE says.",
+  "conditional": "sphere_isUniversalFamily_of_gap takes the gap as a hypothesis, r6 takes BourgainGamburdTheorem1; both are marked as such.",
+  "edits": "The Lean edits below, applied together to a private copy, compile with warnings as errors and leave no line over 100 characters outside tables; the edited curation.toml parses.",
+  "scope": "git status shows no edit attributable to the closer outside its two paths; the change to curation.toml is the master's, the other untracked paths belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:43",
+   "what": "The table row says \"the same\" (as exact_steering: exact sampling, the equality for E tau, the bound by ||phi||_2) for exists_softmax_exact. That theorem states membership in the softmax family, F_out >= eta lambda, exact flow matching and F_out(S) = gradMass + eta: no sampling law and nothing on E tau.",
+   "fix": "Say what each of the two theorems proves.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "43",
+     "old": "| the same under (S), (G), `φ ∈ L²(λ)`, `F_init, F_term` finite of any equal mass (first), resp. (S), (N) and bounded densities (second), by the softmax of measurable logits, `F_out ≥ ηλ`, for any `η > 0`, at the cost `η` in `F_out(𝒮)` (first) and in the bound on `𝔼τ` (second) |",
+     "new": "| by the softmax of measurable logits, `F_out ≥ ηλ`, for any `η > 0`. First: (S), (G), `φ ∈ L²(λ)`, `F_init, F_term` finite of any equal mass: exactly flow matching, `F_out(𝒮)` exactly `η` more than in `exact_steering` (sampling and `𝔼τ` not stated). Second: (S), (N), probabilities of bounded density: exactly flow matching, exact sampling, the bound of `exact_steering_of_bounded` on `𝔼τ` plus `η` |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:45",
+   "what": "\"the same on T^d\" follows the universality row, but torus_exact_steering is not a universality statement: it is one exact flow from lambda with the length bounds.",
+   "fix": "Separate the two.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "45",
+     "old": "| the same on `𝕋^d`: moves `Aᵢx + bᵢ`, `det Aᵢ = ±1`, `A_{σ i}Aᵢ = 1`, `b` paired, uniform weights, (G), resp. (N) and source `λ` |",
+     "new": "| `𝕋^d`, moves `Aᵢx + bᵢ`, `det Aᵢ = ±1`, `A_{σ i}Aᵢ = 1`, `b` paired, the gap that of the uniform weights. First: (G), softmax universal as printed. Second: (N), source `λ`, a probability `ν ≤ Mλ`: exact flow, exact sampling, `𝔼τ ≤ 1 + k + rᵏ√(M−1)/√(2g)` for all `k`, and `≤ 3 + max(0, log((M−1)/(2g))/(2g))`, `g = 1 − r` |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:57-63",
+   "what": "The checklist compares with the roadmap only. What is assumed beyond the printed definition is not in it: distributions read as probabilities (C-19, DEC-141), moves closed under inversion, a gap. \"Universal as printed\" is used throughout without the C-19 reading being disclosed in the checklist or SCOPE (REPORT.json does disclose it). In the row (7), \"strengthened\" is used for a stronger conclusion, while kb 0006 reserves it for a stronger assumption.",
+   "fix": "Add two rows for the printed definition; write \"strengthened conclusion\", as EGF/Quant/Exact.lean:54 does.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "57-58",
+     "old": "| roadmap | here |\n|---|---|\n",
+     "new": "| printed, or roadmap | here |\n|---|---|\n| printed: \"any two distributions\" | read as probabilities (C-19, DEC-141); \"universal as printed\" means with this reading and exact flow matching |\n| printed: \"a family\" | ⚠ strengthened: softmax of measurable logits, `f_out ∈ L²(λ)`, on fixed moves with (S) and (G) |\n"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "63",
+     "old": "| ⚠ strengthened: the potential flow alone satisfies the bound |",
+     "new": "| ⚠ strengthened conclusion: the potential flow alone satisfies the bound |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:77-85",
+   "what": "Prior work omits two attributions that SYNTHESIS.md Q12 (\"What to cite\") asks for and that this file uses: E tau = 1 + total flow (morozov2025revisiting Prop. 3.12, schild2018localization section 1) and adding a circulation to make every weight positive (campbell2024generative Prop. 3.3).",
+   "fix": "Add them by key.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "83",
+     "old": "schild2018localization (Ex. 1.2). Not found in the literature round of 2026-12-23: the bound\n",
+     "new": "schild2018localization (Ex. 1.2). Mean length as total flow: morozov2025revisiting (Prop. 3.12),\nschild2018localization (§1). A circulation added to make all weights positive:\ncampbell2024generative (Prop. 3.3). Not found in the literature round of 2026-12-23: the bound\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:575-577",
+   "what": "The docstring of lintegral_stopTime_potentialFlow omits two hypotheses: the flow is flow matching from F_init to F_term, and F_term is not 0.",
+   "fix": "State them.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "576-577",
+     "old": "outflow is positive strictly decreases `u`; so its sampler has length exactly\n`𝔼τ = F_out(𝒮)/F_init(𝒮) + 1`, for every measurable `u` with `u − u∘Φᵢ` integrable. -/",
+     "new": "outflow is positive strictly decreases `u`; so, if it is flow matching from `F_init` to\n`F_term ≠ 0`, finite, its sampler has length exactly `𝔼τ = F_out(𝒮)/F_init(𝒮) + 1`, for every\nmeasurable `u` whose edges `wᵢ(u − u∘Φᵢ)⁺` are integrable. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean:480-488",
+   "what": "IsEGFPolicy.integral_eq_sum re-proves, statement and proof, the graduated EGF.IsEGFPolicy.integral_eq_sum_of_measurable (EGF/Quant/LInfty.lean:475).",
+   "fix": "Import EGF.Quant.LInfty, delete the lemma, use the graduated one at its two uses. The file then has 90 declarations: REPORT.json names the lemma twice (decls, extra_decls) and says 91, to update.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "2",
+     "old": "import EGF.Quant.LowerBound\n",
+     "new": "import EGF.Quant.LowerBound\nimport EGF.Quant.LInfty\n"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "480-488",
+     "old": "/-- `∫ f dπ(x) = ∑ᵢ αᵢ(x) f(Ψᵢ x)` for every `x`, `f` measurable, no singleton class. -/\ntheorem IsEGFPolicy.integral_eq_sum {π : Kernel X X} {Ψ : Fin p → X → X} {α : Fin p → X → ℝ}\n    (hπ : IsEGFPolicy π Ψ α) {f : X → ℝ} (hf : Measurable f) (x : X) :\n    ∫ y, f y ∂(π x) = ∑ i, α i x * f (Ψ i x) := by\n  rw [hπ.apply_eq x, integral_finsetSum_measure fun i _ =>\n    (integrable_dirac' hf.stronglyMeasurable enorm_lt_top).smul_measure ENNReal.ofReal_ne_top]\n  refine Finset.sum_congr rfl fun i _ => ?_\n  rw [integral_smul_measure, integral_dirac' _ _ hf.stronglyMeasurable,\n    ENNReal.toReal_ofReal (hπ.weight_nonneg i x), smul_eq_mul]\n\n",
+     "new": ""
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "546",
+     "old": "    have e : kernelIntegral F.policy h x = ∑ i, α i x * h (Ψ i x) := hπ.integral_eq_sum hhm x\n",
+     "new": "    have e : kernelIntegral F.policy h x = ∑ i, α i x * h (Ψ i x) :=\n      hπ.integral_eq_sum_of_measurable hhm x\n"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactSteering.lean",
+     "lines": "1599",
+     "old": "    have e2 : kernelIntegral F.policy ψ x = ∑ i, α i x * ψ (Ψ i x) := hπ.integral_eq_sum hψ x\n",
+     "new": "    have e2 : kernelIntegral F.policy ψ x = ∑ i, α i x * ψ (Ψ i x) :=\n      hπ.integral_eq_sum_of_measurable hψ x\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:35",
+   "what": "The note begins with the conclusion without its hypothesis (a gap) and without the reading of distributions as probabilities (C-19), then omits w_i >= 0 and sum w_i = 1, uses P without defining it, and calls J_i \"the flow\" without giving policy and outflow (nor the policy where the sum of the J_i is 0).",
+   "fix": "Four short insertions.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "35",
+     "old": "with state-dependent weights the printed, exact Definition 3.2 holds.",
+     "new": "under a gap, state-dependent weights make the printed, exact Definition 3.2 hold, its distributions read as probabilities (C-19)."
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "35",
+     "old": "finitely many invertible lambda-preserving moves with constant weights w that are symmetric",
+     "new": "finitely many measurable, invertible lambda-preserving moves with constant weights w_i >= 0 of sum 1, Pf = sum_i w_i f o Phi_i, that are symmetric"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "35",
+     "old": "the flow J_i = w_i (u - u o Phi_i)^+, u - Pu = phi, is exactly flow matching",
+     "new": "the flow with weights J_i/sum_j J_j (w_i where the sum is 0) and outflow (sum_j J_j) lambda, J_i = w_i (u - u o Phi_i)^+, u the mean-zero L2 solution of u - Pu = phi, is exactly flow matching"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:35",
+   "what": "The sentence on the band target does not say that it is for the minimal four moves at paired translations, that M >= 1, or that the upper bound is for one constructed flow.",
+   "fix": "Say it.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "35",
+     "old": "From lambda to the band target of density M: E tau <= 3 +",
+     "new": "For the same four moves at paired translations, from lambda to the band target of density M >= 1, one exact flow has E tau <= 3 +"
+    }
+   ]
+  }
+ ]
+}

@@ -61,8 +61,12 @@ determine `πg` a.e. `g` is bounded everywhere in `IsSuperharmonic` because, wit
 values on `λ`-null sets matter. Superharmonic cannot be replaced by harmonic, nor by ergodicity for
 `λ` (`absorbKernel_not_universal`). (4) treats two moves inverse to each other; three moves or more
 with general weights are not covered, and for five `λ`-preserving moves with continuous weights bounded
-below universality can fail (`EGF.weights_bounded_below_not_universal`, `EGF/Alpha/NotUniversal.lean`). Its positivity hypothesis (one of the two weights a.e.
-positive) is sufficient and cannot be dropped altogether (`stepMoves_weights_pos_needed`); it is not
+below universality can fail (`EGF.weights_bounded_below_not_universal`,
+`EGF/Alpha/NotUniversal.lean`), as for the minimal four moves of `𝕋²`, at translations with a common
+fixed point, with measurable weights `≥ a`, any `a < 1/11`
+(`EGF.torus_weights_bounded_below_not_universal`, `EGF/Alpha/TorusSink.lean`). The positivity
+hypothesis of (4) (one of the two weights a.e. positive) is sufficient and cannot be dropped
+altogether (`stepMoves_weights_pos_needed`); it is not
 claimed necessary. No rate: the outflow comes from Hahn–Banach. `λ` infinite is not treated. The
 truncation step of `isUniversalPolicy_of_finite_outflow` is copied from
 `EGF.universality_of_ergodic` (`EGF/UniversalityErgodic.lean`), where it is not a separate lemma.

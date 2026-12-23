@@ -42,7 +42,8 @@ On `𝕋²`, minimal four moves, `F_init = λ`, target `ν₁₀ = 10 · 1_band 
 | any | 2.37 | — |
 
 The upper column at the gap `1807/94400`: `2961.005`, `5941.005`, `12601.005`
-(`EGF.uniform_side_by_side_sharp`, `EGF.nonconstant_side_by_side_sharp`).
+(`EGF.uniform_side_by_side_sharp`, `EGF.nonconstant_side_by_side_sharp`); uniform weights,
+by another outflow: `2229.51` (`EGF.minimalMoves_worked_clipped`).
 
 ## Hypothesis checklist
 
@@ -58,15 +59,20 @@ The upper column at the gap `1807/94400`: `2961.005`, `5941.005`, `12601.005`
 
 `theo:sampling_theorem` is not marked: it is certified in `EGF/Sampling.lean`, and nothing here is
 printed in the paper. No printed statement is contradicted; no corrections entry. The two sides of
-the table are far apart (a factor `≈ 1.2·10³` for uniform weights, `≈ 550` at the sharper gap): the
+the table are far apart (a factor `≈ 1.2·10³` for uniform weights, `≈ 550` at the sharper gap,
+`≈ 413` by the other outflow): the
 left one holds for every flow
 of the class within `ε` of the target, the right one is for one constructed flow. The least `𝔼τ` over
 all outflows is not determined here. For a `λ`-preserving policy of rate `K`, `ε < 1` fixed and
 `M → ∞`, the ratio of the two sides at `ν_M` is of order
-`K log(√(M − 1)/ε)`, so the graduated upper bound is `M log M` in `M`, not `M`; whether that `log M`,
-the gap, or `log(1/ε)` is needed is not settled here. Nor is it whether `a/A` is the best factor in
-(4), or whether `log M` is attained for large `M` in (5). `ν_M` is one bad target: smaller times for
-other targets `≤ Mλ` are not excluded. Nothing is ported from GFNBounds.
+`K log(√(M − 1)/ε)`, so the upper bound of a rate is `M log M` in `M`, not `M`. That
+`log M` is not needed on `𝕋^d` from `F_init = λ`, for a fixed policy with `λπ = λ` and a norm gap of
+the transfer on `L²₀(λ)`, and a fixed `ε` (`EGF.worstTime_isTheta`, `EGF/Quant/UniformCost.lean`);
+whether the gap or `log(1/ε)` is needed is not settled here. Nor is it whether `a/A` is the best
+factor in (4). The order `log M` of (5) is attained for the minimal four moves of `𝕋²` at paired
+translations, with another constant (`EGF.minimalMoves_three_lengths`,
+`EGF/Quant/ExactSteering.lean`). `ν_M` is one bad target: smaller times for other targets `≤ Mλ`
+are not excluded. Nothing is ported from GFNBounds.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-quant-lower-bound` (`papers/egf/programme/roadmap.toml`).

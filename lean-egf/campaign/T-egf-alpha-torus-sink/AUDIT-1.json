@@ -1,0 +1,224 @@
+{
+ "target": "T-egf-alpha-torus-sink",
+ "package": "T-egf-alpha-torus-sink",
+ "auditor_round": 1,
+ "round": 1,
+ "file": "scaffold/EGFScaffold/Alpha/TorusSink.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial, as it should be: a counterexample bounding the hypotheses, nothing printed refuted. The l.240, l.292, l.904 quotes are verbatim at dd23fb9, line numbers right; l.330 is untouched."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "checks": {
+  "build": "lake env lean -DwarningAsError=true clean; lake build EGFScaffold.Alpha.TorusSink succeeds beside EGF; #print axioms on the 81 declarations of the file (all listed in the REPORT, none missing): propext, Classical.choice, Quot.sound only.",
+  "by_hand": "Energy V(N,n) = N^p + V(N-n,n). |x| >= |y|: relative to V(N-n,n), images cost (1+theta), (1+theta), (2^p+1), theta times N^p at most, against 1: (1-a)theta + (3+2^p)a <= 1. |x| < |y|: 0, 0, 2^p, theta against theta: 2^p a <= (1-a)theta. Both solvable iff (3+2*2^p)a <= 1, so a < 1/11 as p -> 2+. At a = 1/21, p = 3, theta = 1/2 the first is an equality (10/21 + 11/21 = 1), the second 8/21 <= 10/21. |x| = |y| is in the first sector; where max >= 1/4, g = 1 and the average is <= 1; inside the box |x| + |y| < 1/2, so no image crosses the seam before its norm is read. Infinite values: the inequalities are in [0, infinity], no subtraction.",
+  "numerics": "Independent script (80 digits, continued fractions, moves and weights on the torus with representatives in (-1/2, 1/2]^2): 3500 points per setting (box, whole torus, edge max = 1/4, near-diagonal, near-axis) for (a, p, theta) = (1/21, 3, 1/2), (1/19, 3, 4/9), (1/11.2, 2.0356, 0.402), (0.03, 3, 1/2): largest drift 0, about 1500 points with g < 1/2 in the first two; 3, 3, 502, 5 points skipped (slow sums). Special points (axes, both diagonals, 0, (1/2,1/2), max = 1/4, quadratic irrational slopes in every sign): drift <= 0. Simulated chain at a = 1/21 from uniform starts: 38 of 40 reach sup norm below 1e-15 within 3000 steps.",
+  "statements": "Weights: index order S, S^-1, T, T^-1 agrees with minimalMovesExplicit; T^-1 : (x-y, y) where xy >= 0, T where xy < 0. IsUniversalPolicy is the library's, refuted through universal_iff_superharmonic_const. The pairs have errors >= 2 - eta for every finite outflow. no_invariant covers every finite nu << lambda. Instance checked: a = 1/12, c = 0, and TorusWeightFloorUniversal (1/12) 0 false.",
+  "translations": "Checked in Lean by the auditor: shift c is a paired translation for every c, and c -> shift c is injective; so dimension 2 in (T^2)^4, inside the paired ones (dimension 4).",
+  "consistency": "Torus.lean: gaps 23/2640 and 1807/94400 make the not_inTorusAlphaClass clause non-vacuous. DensityTails: minimalMoves_eighth has floor 1/8 > 1/11 and assumes the invariant measure. NotUniversal, Liouville: no conflict.",
+  "positive_form": "TorusWeightFloorUniversal is the natural form: all measurable weights >= a everywhere, a and b fixed, the library's policy and universality. The moves give an EGF of record for every b (isGroupErgodic_minimalMoves), so no hypothesis is missing.",
+  "docstring": "Contract met; no line over 100 characters outside tables; no re-proof of a library lemma found by a name search (not exhaustive)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean:38, :1193",
+   "what": "Two sentences omit a hypothesis: 'in none of the three classes' holds in the statement only at a constant g with 0 < g <= 1/4 and HasUniformTorusGap isUnit_det_minimalMoves g. Without it the third class (sum of deviations < g) contains every weight for g large. The checklist (line 55) and not_inTorusAlphaClass have it right.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean",
+     "lines": "38",
+     "old": "weights in none of the three classes of `EGF/Alpha/Torus.lean`; uniform weights",
+     "new": "weights in none of the three classes of `EGF/Alpha/Torus.lean`, at any uniform gap `0 < g ≤ 1/4`; uniform weights"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean",
+     "lines": "1193-1195",
+     "old": "The weights lie in\nnone of the three classes of `EGF/Alpha/Torus.lean`. The same moves with uniform\nweights are universal. -/",
+     "new": "The weights lie in\nnone of the three classes of `EGF/Alpha/Torus.lean`, at any uniform gap `0 < g ≤ 1/4`\n(`HasUniformTorusGap`). The same moves with uniform weights are universal. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean:62-68",
+   "what": "SCOPE: (a) 'the paper's own four moves' without the restriction on the translations; how small the covered set is, is nowhere said: c -> shift c is injective (checked by the auditor in Lean), so it is a 2-dimensional subtorus of the 8-dimensional (T^2)^4, inside the 4-dimensional set of paired translations (moves_symm_mem). (b) the weights also jump across the edge of the box max(|x|, |y|) = 1/4, and the discontinuity is read off the formula, not a Lean statement. (c) 'other moves' do not all stay open: two inverse moves are settled in EGF/Alpha/Liouville.lean.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean",
+     "lines": "64-66",
+     "old": "« ergodic for `λ` », v2 l.292 would be false, for the paper's own four moves. The weights are\nmeasurable and piecewise constant, discontinuous at `c` and across the sectors. **Continuous**\n",
+     "new": "« ergodic for `λ` », v2 l.292 would be false, for the paper's own four moves at these translations.\nThey are few: `c ↦ (c − Aᵢc)ᵢ` is injective (by hand), a subtorus of dimension `2` of `(𝕋²)⁴`,\ninside the paired translations, of dimension `4` (`TorusSink.moves_symm_mem`). The weights are\nmeasurable and piecewise constant, discontinuous at `c`, across the sectors and at the edge of the\nbox `max(|x|, |y|) < 1/4` (read off `TorusSink.steer`, not a separate statement). **Continuous**\n"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean",
+     "lines": "68-70",
+     "old": "four moves have no common fixed point stay open, as do the sphere, other moves, and floors from\n`1/11` to `1/4 − 1807/1132800`: `1/11` is the limit of this construction, not claimed optimal.\n",
+     "new": "four moves have no common fixed point stay open, as do the sphere and floors from `1/11` to\n`1/4 − 1807/1132800`: `1/11` is the limit of this construction, not claimed optimal. Other moves are\nnot treated here (two inverse moves: `EGF/Alpha/Liouville.lean`).\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean:941, :1138",
+   "what": "Two titles do not say what they head: exists_tilt_iff bounds the floors, not the exponents; the universality statement was not planned (REPORT lists it under 'beyond the plan').",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean",
+     "lines": "941",
+     "old": "/-- **The exponents reached by this construction**: at the exponent `p`, a tilt",
+     "new": "/-- **The floors reached by this construction**: at the exponent `p`, a tilt"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/TorusSink.lean",
+     "lines": "1138",
+     "old": "/-! ## The planned universality statement, its refutation, and floors near `1/4` -/",
+     "new": "/-! ## The positive form, its refutation, and floors near `1/4` -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "report",
+   "where": "lean-egf/campaign/T-egf-alpha-torus-sink/REPORT.json",
+   "what": "(a) 'it does above 0.2484' is slightly more than is proved: 1/4 - 1807/1132800 = 0.248404...; (b) 'below 1/11 at a common fixed point' is right, but the finding on l.292 says 'at zero translations' while the theorem has every common fixed point (weaker, not false: no edit).",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-alpha-torus-sink/REPORT.json",
+     "lines": "224",
+     "old": "(EGF.not_torusWeightFloorUniversal); it does above 0.2484.",
+     "new": "(EGF.not_torusWeightFloorUniversal); it does above 1/4 - 1807/1132800 = 0.248404... (EGF.torusWeightFloorUniversal_of_near_quarter)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "stale-docstring",
+   "where": "lean-egf/EGF/Alpha/NotUniversal.lean:63-64",
+   "what": "Still literally true (it speaks of continuous weights), but it reads as if nothing were known on a connected manifold. Apply at graduation, with the file at EGF/Alpha/TorusSink.lean.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/NotUniversal.lean",
+     "lines": "63-64",
+     "old": "`𝕊ᵈ` with three moves or more, whether continuous weights bounded below suffice stays open here. The\nvalue `1/6` is the supremum of the lower bounds `(1 − q)/4` this example reaches; nothing is claimed",
+     "new": "`𝕊ᵈ` with three moves or more, whether continuous weights bounded below suffice stays open here.\nMeasurable ones do not suffice for the minimal four moves of `𝕋²` at translations with a common\nfixed point, for every floor `< 1/11` (`EGF.torus_weights_bounded_below_not_universal`,\n`EGF/Alpha/TorusSink.lean`). The value `1/6` is the supremum of the lower bounds `(1 − q)/4` this\nexample reaches; nothing is claimed"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "stale-docstring",
+   "where": "lean-egf/EGF/Alpha/Liouville.lean:64-65",
+   "what": "'for five moves ... universality can fail' is no longer the only case; and 'Its positivity hypothesis' has lost its antecedent, (4). Apply at graduation.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Liouville.lean",
+     "lines": "64-65",
+     "old": "below universality can fail (`EGF.weights_bounded_below_not_universal`, `EGF/Alpha/NotUniversal.lean`). Its positivity hypothesis (one of the two weights a.e.\npositive) is sufficient and cannot be dropped altogether (`stepMoves_weights_pos_needed`); it is not",
+     "new": "below universality can fail (`EGF.weights_bounded_below_not_universal`,\n`EGF/Alpha/NotUniversal.lean`), as for the minimal four moves of `𝕋²`, at translations with a common\nfixed point, with measurable weights `≥ a`, any `a < 1/11`\n(`EGF.torus_weights_bounded_below_not_universal`, `EGF/Alpha/TorusSink.lean`). The positivity\nhypothesis of (4) (one of the two weights a.e. positive) is sufficient and cannot be dropped\naltogether (`stepMoves_weights_pos_needed`); it is not"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "stale-docstring",
+   "where": "lean-egf/EGF/Alpha/Torus.lean:61-62",
+   "what": "True, but the reader should learn here that a floor alone does not replace the three classes. Apply at graduation.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Torus.lean",
+     "lines": "61-62",
+     "old": "model lies in one of the classes, and a general `α(x)` is in none. A strengthening for the new\niteration (DEC-303); it anchors no corrections entry. In class 3 summable `L²`-mixing is proved only",
+     "new": "model lies in one of the classes, and a general `α(x)` is in none; a floor alone does not suffice:\nat the minimal four moves with a common fixed point, some measurable weights `≥ a` give a policy\nwhich is not universal, for every `a < 1/11`\n(`EGF.not_torusWeightFloorUniversal`, `EGF/Alpha/TorusSink.lean`).\nA strengthening for the new\niteration (DEC-303); it anchors no corrections entry. In class 3 summable `L²`-mixing is proved only"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "stale-docstring",
+   "where": "lean-egf/EGF/Alpha/DensityTails.lean:70-71",
+   "what": "The file assumes an invariant density under a floor; it is now known that none need exist. minimalMoves_eighth is not contradicted: its floor 1/8 is above 1/11, and it assumes the measure. Apply at graduation.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/DensityTails.lean",
+     "lines": "70-71",
+     "old": "the existence of `h` only for near-constant weights (`EGF.IsEGFPolicy.nearConst_invariant`). Nothing\nis ported from GFNBounds.",
+     "new": "the existence of `h` only for near-constant weights (`EGF.IsEGFPolicy.nearConst_invariant`); a floor\n`a < 1/11` does not give a finite invariant `μ ≪ λ`, `μ ≠ 0`, at the minimal four moves with a\ncommon fixed point (`EGF.TorusSink.no_invariant`, `EGF/Alpha/TorusSink.lean`); at the floor `1/8` of\n`minimalMoves_eighth` the question is open here. Nothing is ported from GFNBounds."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "notes",
+   "where": "papers/egf/certificate/curation.toml: row theo:universality_true, notes, T-egf-alpha-torus-sink",
+   "what": "(a) 'larger floors are not covered' is false: above 1/4 - 1807/1132800 universality is proved (EGF.torusWeightFloorUniversal_of_near_quarter); only the floors from 1/11 to there are open. (b) 'discontinuous at c' sits among what the cited theorem is said to prove; it is read off the definition of the weights. (c) lambda is not named (the Haar probability), and the theorem that refutes the positive form is not cited.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "For the minimal four moves of T^2 at translations with a common fixed point c (zero translations: c = 0) and every floor a in (0, 1/11), some measurable weights, discontinuous at c and at least a everywhere, give an EGF of record",
+     "new": "For the minimal four moves of T^2, lambda the Haar probability, at translations with a common fixed point c (zero translations: c = 0) and every floor a in (0, 1/11), some measurable weights, at least a everywhere, give an EGF of record"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "at a = 1/21: EGF.torus_weights_one_div_twentyone). Continuous weights, translations without a common fixed point and larger floors are not covered.",
+     "new": "at a = 1/21: EGF.torus_weights_one_div_twentyone; the positive form refuted: EGF.not_torusWeightFloorUniversal). These weights are piecewise constant and, by their formula, discontinuous at c. For a > 1/4 - 1807/1132800 (about 0.2484), every translation, all measurable weights at least a give a universal policy (EGF.torusWeightFloorUniversal_of_near_quarter). Continuous weights, translations without a common fixed point and the floors from 1/11 to 1/4 - 1807/1132800 are not covered."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "notes",
+   "where": "papers/egf/certificate/curation.toml: row theo:universality_true, notes, T-egf-alpha-not-universal",
+   "what": "'homeomorphisms or diffeomorphisms of a connected manifold are not covered' remains true of that example, but reads as the state of the row, which the later note changes for measurable weights.",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "homeomorphisms or diffeomorphisms of a connected manifold are not covered.",
+     "new": "homeomorphisms or diffeomorphisms of a connected manifold are not covered by this example (T^2 with measurable weights: T-egf-alpha-torus-sink below)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "outside",
+   "where": "references/egf-spectral-gap/SYNTHESIS.md:786-790",
+   "what": "Outside the audited files, for the master: 'No counterexample exists there either' is no longer true for the T^2 affine family (existence of a finite invariant measure equivalent to lambda, weights bounded below).",
+   "fix": "apply the edits",
+   "edits": [
+    {
+     "file": "references/egf-spectral-gap/SYNTHESIS.md",
+     "lines": "789-791",
+     "old": "   - No counterexample exists there either: every singular example read is for Γ = ℤ or ℤ^d\n     translations.\n",
+     "new": "   - No counterexample was found in the sources either: every singular example read is for Γ = ℤ or ℤ^d\n     translations. Since then, proved here (2026-12-23, `EGF.torus_weights_bounded_below_not_universal`):\n     measurable weights `≥ a`, any `a < 1/11`, on S^{±1}, T^{±1} of 𝕋² with a common fixed point, with no\n     finite non-zero invariant measure ≪ λ. Continuous weights and S² stay open.\n"
+    }
+   ]
+  }
+ ]
+}

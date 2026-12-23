@@ -58,7 +58,11 @@ never below `1 − 23/2640 ≈ 0.991`. At the gap `1807/94400 ≈ 0.0191` (`EGF.
 ## SCOPE (disclosed)
 
 No `sorry`, no cited input. `theo:universality_tori` is not marked: nothing here says a trained
-model lies in one of the classes, and a general `α(x)` is in none. A strengthening for the new
+model lies in one of the classes, and a general `α(x)` is in none; a floor alone does not suffice:
+at the minimal four moves with a common fixed point, some measurable weights `≥ a` give a policy
+which is not universal, for every `a < 1/11`
+(`EGF.not_torusWeightFloorUniversal`, `EGF/Alpha/TorusSink.lean`).
+A strengthening for the new
 iteration (DEC-303); it anchors no corrections entry. In class 3 summable `L²`-mixing is proved only
 if `h` is bounded (last clause), which is neither proved nor refuted; the gap gives `h ∈ L^q(λ)` for
 some `q > 2` (`EGF.IsEGFPolicy.nearConst_moments`, `EGF/Alpha/DensityTails.lean`).

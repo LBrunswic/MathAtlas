@@ -1,0 +1,274 @@
+{
+ "target": "T-egf-quant-uniform-cost",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "notes_comment": "The note itself is exact; the one edit is to the sentence that precedes it in the same row.",
+ "labels": [
+  {
+   "label": "theo:sampling_theorem",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked, REPORT says partial: right. Nothing here is the printed theorem; the statements are supplements (lower and upper bounds on the expected sampling time) with named hypotheses. No finding about the paper is claimed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake build EGFScaffold.Quant.UniformCost; #print axioms on every theorem and def of the file"
+ },
+ "checks": {
+  "flux_bound": "By hand: 1 comes from P(sigma >= 0), the rest from P(sigma >= N+1) >= q - k - N E; at E = k the difference with the visit bound is 1 - q >= 0. Independent script: 11021 random stopped chains with exact solves (stochastic, invariant non-uniform lambda, reducible, rotations; 5129 with q < k, 2019 with E = 0): no violation, least ratio 1.000 (attained); 440840 truncated-sampler checks: no violation.",
+  "square": "S^{+-1} bring nothing, each T^{+-1} brings r^2 = 1/(4M): flux 1/(8M). Lattice 1501^2: theta = 0.1250 at M = 2.25, 4, 10, 50; 0.0873 at M = 1.5; 0 at M = 1, so <= 1/8 and not equality in general. 1 + 40(0.89)^2 + 0.445 = 33.129 exactly; 1 + 80(0.89) = 72.2, so t >= 73.",
+  "upper": "Random chains, exact: total defect <= eps, mass <= AT + s + eps/2, TV <= eps, E tau <= AT + s + 1 + eps, and E tau >= the flux bound: no violation. Rational arithmetic: both split inequalities hold (s >= 230.343 at T = 222, 255.261 at T = 240, the optimal T in both cases). 2229.51, 2656.31, 2763.51 <= 2764, and the step counts 224 and 206 (223.62, 205.51) confirmed. phi: L2 norm 3 from lambda, sqrt(20) from densities <= 10.",
+  "consistency": "The least exact E tau of EGF.Quant.Exact, 1 + ||(G phi)^-||_inf, is above the flux bound on the random chains (least ratio 1.02). 33.129 <= 2229.51 <= 2961.005 (minimalMoves_worked_sharp holds for the square too).",
+  "side_by_side": "Both halves have the policy torusUniformKernel minimalMoves 0; the left one is over every F and every F_term; the existential flow has both bounds.",
+  "worst_time": "Infimum over the empty set is infinity; finiteness for M >= 1 is proved and used before toReal_mono. Lower constant (1 - eps)^2/2 depends on eps only, upper constant on g and eps.",
+  "scope": "git status in lean-egf: only the dispatched file and campaign directory, and those of the two other closers.",
+  "not_checked": "The closer's own check counts (400 chains, ratio 1.06) were not reproduced; replaced by the ones above."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean:701-704",
+   "what": "clippedGreenFlow_spec: the docstring announces the balance F_init + F_out π + nλ = F_term + F_out + (nλ)π and F_out(S) = m + ∫n. The statement has neither: the balance is `hbal` inside the proof, and the conclusion is three inequalities in a number δ ≥ 0 that bounds ∫n.",
+   "fix": "Say what is concluded, and put the balance down as the proof.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "701-704",
+     "old": "/-- **The defect of the clipped Green flow**: with `n = (Gφ + m)⁻`, a one-sided gap and\n`φ = f_init − f_term`, flow matching holds up to `n`:\n`F_init + F_out π + nλ = F_term + F_out + (nλ)π`; so both errors have mass at most `∫n dλ`, and\n`F_out(𝒮) = m + ∫n dλ`. -/",
+     "new": "/-- **The defect of the clipped Green flow**: a one-sided gap, `F_init, F_term ≪ λ` finite,\n`φ = f_init − f_term`, `n = (Gφ + m)⁻`: if `∫n dλ ≤ δ`, `δ ≥ 0`, then both errors have mass at most\n`δ`, and `F_out(𝒮) ≤ m + δ`. In the proof, flow matching holds up to `n`:\n`F_init + F_out π + nλ = F_term + F_out + (nλ)π`. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean:620,638",
+   "what": "greenSol_eq_sum_add, neg_le_greenSol: the one-sided gap, a hypothesis of both, is not in the docstrings (without it greenSol may be the junk value of Ring.inverse).",
+   "fix": "Name it.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "620",
+     "old": "/-- **The splitting of the Green solution at time `T`**: `Gφ = ∑_{t<T} L₀ᵗφ + L₀ᵀ(Gφ)`. -/",
+     "new": "/-- **The splitting of the Green solution at time `T`**, under a one-sided gap:\n`Gφ = ∑_{t<T} L₀ᵗφ + L₀ᵀ(Gφ)`. -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "638",
+     "old": "/-- **`Gφ ≥ −AT + L₀ᵀ(Gφ)`** a.e. when `φ ≥ −A` a.e. -/",
+     "new": "/-- **`Gφ ≥ −AT + L₀ᵀ(Gφ)`** a.e. when `φ ≥ −A` a.e., under a one-sided gap. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean:196,202,207,228,281",
+   "what": "Hypotheses missing from docstrings: B measurable (entryFlux_add, entryFlux_le, entryFlux_eq_escape, pathLaw_entry_le, le_of_tvDist_truncatedSample_flux), π Markov (entryFlux_eq_escape), F_init ≠ 0 finite (pathLaw_entry_le, le_of_tvDist_truncatedSample_flux).",
+   "fix": "Name them.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "196",
+     "old": "/-- `∫_{Bᶜ} π(x, B) dλ + ∫_B π(x, B) dλ = (λπ)(B)`. -/",
+     "new": "/-- `∫_{Bᶜ} π(x, B) dλ + ∫_B π(x, B) dλ = (λπ)(B)`, `B` measurable. -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "202",
+     "old": "/-- The flux into `B` is at most `λ(B)` when `λπ ≤ λ`. -/",
+     "new": "/-- The flux into `B` is at most `λ(B)` when `λπ ≤ λ`, `B` measurable. -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "207-208",
+     "old": "/-- **For `λπ = λ` the flux into `B` is the flux out of `B`**, `λ(B) < ∞`: it is\n`∫_B π(x, Bᶜ) dλ = θ λ(B)`, `θ` the mean probability of leaving `B` in one step. -/",
+     "new": "/-- **For `λπ = λ` the flux into `B` is the flux out of `B`**, `π` Markov, `B` measurable,\n`λ(B) < ∞`: it is `∫_B π(x, Bᶜ) dλ = θ λ(B)`, `θ` the mean probability of leaving `B` in one\nstep. -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "228-229",
+     "old": "when `λπ ≤ λ` and\n`F_init/F_init(𝒮) ≤ Kλ`. -/",
+     "new": "when `λπ ≤ λ`,\n`F_init ≠ 0` is finite with `F_init/F_init(𝒮) ≤ Kλ`, and `B` is measurable. -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "281-282",
+     "old": "/-- **(1) A step budget**: `λπ ≤ λ`, `F_init/F_init(𝒮) ≤ Kλ`. If the sampler stopped at\n`min(τ, t)` is within",
+     "new": "/-- **(1) A step budget**: `λπ ≤ λ`, `F_init ≠ 0` finite with `F_init/F_init(𝒮) ≤ Kλ`, `B`\nmeasurable. If the sampler stopped at `min(τ, t)` is within"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean:1035-1038,1059-1061",
+   "what": "minimalMoves_worked_clipped, minimalMoves_worked_clipped_bounded: the docstrings speak of the clipped Green flow at the given split; the statements only give `∃ F`. The identity of F is in the proof.",
+   "fix": "Say 'some flow (in the proof, ...)', as in EGF.nonconstant_side_by_side_sharp.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "1036-1038",
+     "old": "`ε = 1/100`: the clipped Green flow at the split\n`T = 222`, `s = 230.5` has `TV(s_τ, F_term) ≤ 1/100` and **`𝔼τ ≤ 2229.51`** (`2961.005` in\n`EGF.minimalMoves_worked_sharp`, same data). -/",
+     "new": "`ε = 1/100`: some flow (in the proof, the\nclipped Green flow at the split `T = 222`, `s = 230.5`) has `TV(s_τ, F_term) ≤ 1/100` and\n**`𝔼τ ≤ 2229.51`** (`2961.005` in `EGF.minimalMoves_worked_sharp`, same data). -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "1060-1061",
+     "old": "`ε = 1/100`: the clipped Green flow at the split\n`T = 240`, `s = 255.3` has `TV(s_τ, F_term) ≤ 1/100` and **`𝔼τ ≤ 2656.31`**. -/",
+     "new": "`ε = 1/100`: some flow (in the proof, the\nclipped Green flow at the split `T = 240`, `s = 255.3`) has `TV(s_τ, F_term) ≤ 1/100` and\n**`𝔼τ ≤ 2656.31`**. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean:71-72,1253-1254",
+   "what": "'The order in M is settled for a fixed policy and a fixed ε', and 'answers for M the question left open in LowerBound.lean': the class is narrower. The theorem needs λπ = λ, a norm gap ‖L₀‖ < 1, 𝕋^d and F_init = λ, while LowerBound.lean asks for every λ-preserving policy with a rate K (HasQuantRate), which does not assume a one-step norm gap.",
+   "fix": "State the class.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "71-72",
+     "old": "The order in `M` is settled for a fixed policy\nand a fixed `ε`; the dependence",
+     "new": "The order in `M` is settled on `𝕋^d`, from\n`F_init = λ`, for a fixed policy with `λπ = λ` and a norm gap and a fixed `ε`, not for every policy\nwith a rate (`HasQuantRate`); the dependence"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "1253-1255",
+     "old": "This\nanswers for `M` the question left open in `EGF/Quant/LowerBound.lean`; the constants depend on `g`\nand `ε`. -/",
+     "new": "For\npolicies with a norm gap this answers for `M` the question left open in `EGF/Quant/LowerBound.lean`;\nthe constants depend on `g` and `ε`. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean:56-60",
+   "what": "The hypothesis checklist leaves out the density hypotheses of (3) (a strengthening of the paper's arbitrary F_init, F_term) and all of (4). The table and REPORT.json have those of (3).",
+   "fix": "Add two rows.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "60",
+     "old": "| (3) `λ` a probability, `λπ = λ`, `‖L₀‖ ≤ 1 − g` | ✓ ⚠ named; `g < 1`, `εg ≤ 1` not needed |",
+     "new": "| (3) `λ` a probability, `λπ = λ`, `‖L₀‖ ≤ 1 − g` | ✓ ⚠ named; `g < 1`, `εg ≤ 1` not needed |\n| (3) `F_init`, `F_term` unnormalized (`:180`) | ⚠ strengthened: probabilities, `F_term ≤ Mλ` and `F_init ≤ Mλ`, or `F_init ≪ λ` with `φ ∈ L²(λ)`; in the split form both `≪ λ`, `φ ∈ L²(λ)`, `φ ≥ −A` |\n| (4) order in `M` | ⚠ named: `𝕋^d`, `λπ = λ`, `‖L₀‖ ≤ 1 − g`, `g > 0`, `F_init = λ`, `ε ∈ (0, 1)` fixed |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean:1218-1228,1251-1255",
+   "what": "leastTime and worstTime: the conventions are not said. The infimum is ∞ when no flow with the policy comes within ε; the supremum is 0 for M < 1 (no probability ≤ Mλ); worstTime_isTheta is about `.toReal`, harmless because worstTime_two_sided proves worstTime < ∞ for M ≥ 1.",
+   "fix": "Say it.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "1219",
+     "old": "the infimum of `𝔼τ` over all outflows and all stopping densities. -/",
+     "new": "the infimum of `𝔼τ` over all outflows and all stopping densities (`∞` if none\ncomes within `ε`). -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "1225-1226",
+     "old": "the supremum of `leastTime` over the probabilities\n`ν ≤ Mλ`. -/",
+     "new": "the supremum of `leastTime` over the probabilities\n`ν ≤ Mλ` (`0` if there is none, i.e. for `M < 1` when `λ` is a probability). In `worstTime_isTheta`\nit is read in `ℝ`: it is finite for `M ≥ 1` by `worstTime_two_sided`. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean:1019-1020",
+   "what": "normGap_minimalMoves restates the graduated EGF.minimalMoves_normGap_transferOp₀_sharp (SharpConstants.lean:1104) with 1 − 1807/94400 for 92593/94400. Harmless one-liner; the only re-proof found.",
+   "fix": "Name the graduated form.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/UniformCost.lean",
+     "lines": "1020",
+     "old": "(`EGF.hasUniformTorusGap_minimalMoves_sharp`). -/",
+     "new": "(`EGF.hasUniformTorusGap_minimalMoves_sharp`;\n`EGF.minimalMoves_normGap_transferOp₀_sharp` with `1 − 1807/94400` for `92593/94400`). -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-uniform-cost/REPORT.json",
+   "what": "REPORT: 'beats the visit bound always' is false as an equality case exists (q = 1, E = κ gives equality): it is never below it. The hypotheses list has no entry for (4), and in (3) the parenthesis can be read as replacing F_term <= M lam too.",
+   "fix": "Three rewordings.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-cost/REPORT.json",
+     "lines": "138",
+     "old": "beats the visit bound always.",
+     "new": "is never below the visit bound (equality at q = 1, E = k)."
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-cost/REPORT.json",
+     "lines": "101",
+     "old": "F_init, F_term <= M lam (or F_init << lam with phi in L2)\"",
+     "new": "F_term <= M lam, and F_init <= M lam or F_init << lam with phi in L2; (4) order in M: T^d, F_init = lam, lam pi = lam, a norm gap, fixed eps in (0, 1)\""
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-uniform-cost/REPORT.json",
+     "lines": "142",
+     "old": "for a fixed policy with a gap and a fixed eps it is not needed",
+     "new": "for a fixed policy with lam pi = lam and a norm gap, from F_init = lam, and a fixed eps it is not needed"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/LowerBound.lean:66-68",
+   "what": "Stale on graduation: 'whether that log M, the gap, or log(1/ε) is needed is not settled here'.",
+   "fix": "Point to worstTime_isTheta, with its hypotheses.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/LowerBound.lean",
+     "lines": "66-67",
+     "old": "not `M`; whether that `log M`,\nthe gap, or `log(1/ε)` is needed is not settled here. Nor is it whether",
+     "new": "not `M`. That\n`log M` is not needed on `𝕋^d` from `F_init = λ` when `λπ = λ` and the transfer has a norm gap on\n`L²₀(λ)` (`EGF.worstTime_isTheta`, `EGF/Quant/UniformCost.lean`); whether the gap or `log(1/ε)` is\nneeded is not settled here. Nor is it whether"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/SharpConstants.lean:77-78; lean-egf/EGF/Quant/Families.lean:80; lean-egf/EGF/Quant/LowerBound.lean:44-45",
+   "what": "Not false, but no longer the best numbers: 2961.005 for ST4 at uniform weights is improved to 2229.51 on the same data, and for the centred square at zero translations the lower side is 33.129, not 5.3955.",
+   "fix": "Add pointers on graduation.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/SharpConstants.lean",
+     "lines": "77-78",
+     "old": "The numbers are upper bounds from\ncertified contractions, not the samplers' true lengths.",
+     "new": "The numbers are upper bounds from\ncertified contractions, not the samplers' true lengths. Sharper since, in `EGF.Quant.UniformCost`:\nST4 at uniform weights, same data, `𝔼τ ≤ 2229.51` (`EGF.minimalMoves_worked_clipped`); at zero\ntranslations, for the centred square in place of `ν₁₀`, also `𝔼τ ≥ 33.129`\n(`EGF.square_side_by_side`)."
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Families.lean",
+     "lines": "80",
+     "old": "296 terms, `𝔼τ ≤ 2961 + 1/200`;",
+     "new": "296 terms, `𝔼τ ≤ 2961 + 1/200`\n(and `𝔼τ ≤ 2229.51` by another outflow, `EGF.minimalMoves_worked_clipped`);"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/LowerBound.lean",
+     "lines": "45",
+     "old": "(`EGF.uniform_side_by_side_sharp`, `EGF.nonconstant_side_by_side_sharp`).",
+     "new": "(`EGF.uniform_side_by_side_sharp`, `EGF.nonconstant_side_by_side_sharp`); uniform weights,\nby another outflow: `2229.51` (`EGF.minimalMoves_worked_clipped`)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:103",
+   "what": "NOTE. Every sentence of the new note is what the cited declarations prove. But the sentence just before it, from the earlier note, now contradicts it: 'Whether their logarithmic and gap factors are needed is not settled.'",
+   "fix": "Restrict the earlier sentence.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "103",
+     "old": "Whether their logarithmic and gap factors are needed is not settled.",
+     "new": "Whether their log(1/epsilon) and gap factors are needed is not settled; for their log M see T-egf-quant-uniform-cost below."
+    }
+   ]
+  }
+ ]
+}

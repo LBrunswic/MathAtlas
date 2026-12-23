@@ -66,8 +66,11 @@ The label is not marked: its form of record is `ε`-universality (C-18,
 and `δ`; the `G_δ` depends on `f_init` (it is empty at `f_init = 1`, uniform target,
 `hasExactOutflow_self`). **Not proved**: one `f_init` for every translation, or for Haar-almost
 every one (a dense `G_δ` can be null, `exists_dense_Gδ_null_translations`); so whether the family
-with free translations (`main.tex:288`, `EGF.l2ToroidalModelFree`) is universal as printed stays
-open. Weights that depend on the state are not covered. No `f_init` is exhibited. Outflows are
+with free translations and uniform weights (`EGF.l2ToroidalModelFree`) is universal as printed stays
+open. Weights that depend on the state are not covered here: for the minimal four moves,
+with all measurable softmax heads and all `f_out ≥ 0` in `L²`, the family of `main.tex:288` is
+universal as printed (`EGF.minimalMoves_free_softmax_isUniversalFamily`,
+`EGF/Quant/ExactSteering.lean`). No `f_init` is exhibited. Outflows are
 finite measures. Nothing is ported from GFNBounds.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
@@ -1114,8 +1117,8 @@ theorem minimalMoves_rational_eps_universal_not_exact :
     ⟨fun i => ⟨1 / 4, by simp [uniformWeights]⟩, fun i j => ⟨0, by simp⟩⟩
   exact ⟨h, minimalMoves_countable_eps_universal_not_exact (countable_rationalParameters 2 4) h⟩
 
-/-- **What is proved of the family with free translations** (`EGF.l2ToroidalModelFree`,
-`main.tex:288`): for one source `f_init`, `|f_init − 1| ≤ δ`, the set of translations at which some
+/-- **What is proved of the family with free translations and uniform weights**
+(`EGF.l2ToroidalModelFree`): for one source `f_init`, `|f_init − 1| ≤ δ`, the set of translations at which some
 flow of the family is flow matching from `f_init λ` to `λ` is meagre, and misses the prescribed
 countable `C`. It is not proved empty: the exact form for this family is open. -/
 theorem minimalMoves_free_translations_meagre {C : Set (Fin 4 → UnitAddTorus (Fin 2))}

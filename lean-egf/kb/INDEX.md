@@ -96,3 +96,6 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0087](entries/0087-quant-exact-generic.md) | pattern | One source without exact outflow for countably many translations: Baire on the sources, a dense G_delta that may be null |
 | [0088](entries/0088-alpha-density-tails.md) | pattern | Moments of the invariant density for state-dependent weights: odds contraction and reverse Hoelder, informative near uniform |
 | [0089](entries/0089-quant-sharp-constants.md) | pattern | The worked constants on T^2 at the sharp gaps 1807/94400 and (3 - 2 sqrt 2)/4, old and new |
+| [0090](entries/0090-alpha-torus-sink.md) | pattern | A floor on the weights is not enough on T^2: the torus sink at a common fixed point, drift in [0, infinity] |
+| [0091](entries/0091-quant-uniform-cost.md) | pattern | The cost of lambda-preserving weights: entry flux below, the clipped Green solution above, no log M |
+| [0092](entries/0092-quant-exact-steering.md) | pattern | Exact flow matching with state-dependent weights: edge flows, stopping by descent, duality with characters |
