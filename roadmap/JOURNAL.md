@@ -2751,3 +2751,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - T-bbs-pospos-surgery is to be marked done after the counterexample and closed-leaves.
 - gates: roadmap ✓, registers ✓ (no Lean), atlas ✓; the full hub gate was not run
 - next: `wave --owner closer`: pospos-counterexample, ads-btz-line-chart, pospos-closed-leaves
+
+## 2026-12-23 02:11 · wave of 3 · T-bbs-pospos-counterexample, T-bbs-ads-btz-line-chart, T-bbs-pospos-closed-leaves
+- T-bbs-pospos-counterexample: closed (bbsprop:hyphyp, bbsrem:pospos stay partial); audit minor (round 1), fixed by the closer. FINDING: without positivity of record the conclusion of bbsprop:hyphyp fails on a closed connected causal surface, which is IsPositive. Its sense is OQ-179. Evidence read off the text (not formalized): the sign step of the printed proof (l.2131–2146), l.2167–2171, l.1286–1293 and l.1445–1447 agree with the convention of record; only the literal definition (l.896–901, l.915, l.919–921) goes the other way.
+- T-bbs-ads-btz-line-chart: closed; audit minor (round 1), fixed. One chart along each line of ℬ, both signs.
+- T-bbs-pospos-closed-leaves: closed (bbsrem:pospos stays partial); audit minor (round 1), fixed by the closer. Exactly 2, 1, 0 closed leaves.
+- The audit found bbsrem:pospos less complete than N62 § 2 says: new planned targets T-bbs-pospos-normalisation (an arbitrary photon x) and T-bbs-pospos-single-completed, for the next plan to refine.
+- Promoted: T-bbs-ads-btz-singular (dependency done, DEC-317).
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓; hub: papers-check red on barbot, ers-predictability, ett, sbierski-mghd, sbierski-schwarzschild only. Not this wave's: /ett-programme committed into lean-causal at 02:03 (1f06c884) during the gate and has not rebuilt those ledgers.
+- commits: ff1aebbc 94a3bf66 030538c3, ledgers 95018d44
+- wall time: 01:39–02:11; agents in parallel: 3
+- next: `wave --owner closer`: ads-btz-singular, region-frontier, photon-sides; then plan
