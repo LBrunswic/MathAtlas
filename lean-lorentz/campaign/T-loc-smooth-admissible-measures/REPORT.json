@@ -1,0 +1,101 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-smooth-admissible-measures",
+ "files": [
+  "scaffold/LorentzScaffold/AdmissibleMeasures.lean",
+  "scaffold/LorentzScaffold/AdmissibleMeasures/Causal.lean",
+  "scaffold/LorentzScaffold/AdmissibleMeasures/Null.lean",
+  "scaffold/LorentzScaffold/AdmissibleMeasures/Theorem.lean",
+  "scaffold/LorentzScaffold/AdmissibleMeasures/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-smooth-admissible-measures/Probe.lean",
+  "campaign/T-loc-smooth-admissible-measures/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (13 declarations, probe.log). The files compile with -DwarningAsError=true; `import Lorentz` with them elaborates.",
+ "theorem": {
+  "decl": "Lorentz.TimeOrientation.mesure_dieckmann_Lorentz",
+  "added_hypotheses": "none; the time orientation is the one ETT.tex:276 leaves implicit",
+  "against_the_print": [
+   [
+    "M a Lorentzian manifold",
+    "smooth, Hausdorff, second countable, finite-dimensional, metric of class C^∞, a time orientation"
+   ],
+   [
+    "strongly causal",
+    "Causal.Causality.StronglyCausal, of the causality of the metric"
+   ],
+   [
+    "a measure admissible both in the past and in the future",
+    "∃ μ, AdmissiblePast μ ∧ AdmissibleFuture μ, one measure; the definitions are lean-causal's, checked clause by clause in Probe.lean; condition 4 for every subset A, outer measure (rem:mesure_bord)"
+   ]
+  ]
+ },
+ "regularity": [
+  [
+   "the frontiers of open past and future sets are null (volume_frontier_past_future, exists_measure_frontier_null)",
+   "g continuous; no causality condition"
+  ],
+  [
+   "strong causality distinguishes the pasts and the futures (eq_of_stronglyCausal)",
+   "g continuous"
+  ],
+  [
+   "push-up and K^± = I^± (causality_pushUp, causality_K_eq_I)",
+   "g locally Lipschitz, M of class C²"
+  ],
+  [
+   "the theorem (mesure_dieckmann_Lorentz_of_isLocallyLipschitz)",
+   "g locally Lipschitz: no C², no convex neighbourhood"
+  ]
+ ],
+ "argument_by_hand": {
+  "null set": "F the part in the chart of the frontier of an open past set P. z ∈ F: a point x with z - x ∈ C⁺_{5/6} is ≪ z by the segment; I⁺(x) is a neighbourhood of z ∈ closure P, so it meets P and x ∈ P; P is open, so x is not in F. So F misses the ball of centre z - t e₀ and radius t/20 for all small t, and the part of F in the ball B(z, 21t/20) is at most 1 - 21^{-(d+1)} of it. By Lebesgue's density theorem almost every point of F has density one: F is null.",
+  "measure": "The sum over countably many charts of the images of the Lebesgue measure, then a finite measure with the same null sets (Measure.toFinite). Regular, as a finite Borel measure on a second countable, locally compact Hausdorff space.",
+  "condition 3": "If p < q and I⁻(q) \\ closure I⁻(p) = ∅, then I⁻(q) = I⁻(p), against strong causality. This open set is in J⁻(q) \\ J⁻(p), because J⁻(p) ⊆ closure I⁻(p). J⁻(p) need not be closed.",
+  "condition 4": "K⁻(A) = I⁻(A), and J⁻(A) \\ I⁻(A) is in the frontier of the open past set I⁻(A).",
+  "strong causality": "I⁻(p) = I⁻(q), p ≠ q. V a causally convex neighbourhood of p, away from a neighbourhood W of q. x ∈ V with x ≪ p; then x ≪ q; y ∈ W with x ≪ y ≪ q; then y ≪ p and y ∈ V, a contradiction."
+ },
+ "against_the_plan": "The plan of the roadmap goes through layer 1 (mesure_dieckmann_topo_past and _future) with convex normal neighbourhoods, for ≤ closed in condition 3. Neither is needed: the measure is global and condition 3 uses the distinction of the pasts. Layer 1's theorems are therefore not used; they stay for the singular case.",
+ "findings": [
+  {
+   "at": "ETT.tex:1059-1060",
+   "kind": "gap in the printed proof; the proposition is true",
+   "text": "« conditions 3. and 4. hold for a measure admissible in the sense of Dieckmann ». If Dieckmann's condition is that ∂I⁺(p) and ∂I⁻(p) are null for every point p (with μ finite and positive on the open sets), condition 4, which is for every subset A, does not follow. Instance, in Lean: Lorentz.exists_not_admissible_of_points, on Minkowski space ℝ × F, dim F ≥ 1: a Lebesgue-class measure plus one carried by S = {t = 0}; A = S gives J⁻(A) \\ K⁻(A) = S (J⁻(A) \\ K⁻(A) ⊇ S is what the Lean uses). A small repair: take the measure of the class of Lebesgue in the charts; the frontier of I^±(A) is then null for every A, by density points (exists_measure_frontier_null) or as an achronal boundary, a Lipschitz hypersurface. This makes more precise the finding already on the row, which has the condition for arbitrary A rest on that fact.",
+   "caution": "The definition of admissible in Sánchez, Mat. Contemp. 29 (2005), Section 3.1, is quoted from memory: the text is not in the hub. To be checked by the author. If it asks more than points, the finding falls."
+  },
+  {
+   "at": "ETT.tex:1057-1058",
+   "kind": "precision",
+   "text": "« diamonds always have non-empty interior »: true for J(p, q) with p ≪ q. For p < q on a light ray of Minkowski space J(p, q) is a segment, with empty interior (Lorentz.interior_diamond_lightlike). Nothing depends on it."
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.minkowskiTime_exists_admissible",
+   "says": "Minkowski space of any finite dimension, all hypotheses proved"
+  }
+ ],
+ "labels": [],
+ "mark_candidates": [
+  {
+   "label": "prop:mesure_dieckmann_Lorentz",
+   "decl": "Lorentz.TimeOrientation.mesure_dieckmann_Lorentz",
+   "waits_on": "OQ-198 (may papers/ett read lean-lorentz)"
+  }
+ ],
+ "open_questions": "No other.",
+ "not_proved": [
+  "that the frontier of a past set is a Lipschitz hypersurface: not needed",
+  "the proposition for a metric that is only continuous",
+  "that locally every strongly causal model has such measures through prop:mesure_dieckmann_topo: not needed here"
+ ],
+ "kb_proposals": [
+  "A null frontier by density points: measure_eq_zero_of_ball_disjoint (Besicovitch.ae_tendsto_measure_inter_div_of_measurableSet). It needs one ball of a cone missing at every small scale, and no graph.",
+  "A finite measure with the null sets of a countable sum of images of Lebesgue measures: Measure.sum, then Measure.toFinite; toFinite_apply_eq_zero_iff and Measure.sum_apply_eq_zero reduce to each chart. No weights.",
+  "Condition 3 of an admissible measure needs the distinction of the pasts and not the closedness of J⁻(p) (admissiblePast_of_frontier)."
+ ],
+ "notes": "No label marked in a file. Order: Causal (imports lean-causal only, and could go there), Null, Theorem, Examples."
+}

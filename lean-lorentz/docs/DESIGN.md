@@ -115,6 +115,8 @@ the equality of the two relations is not proved here.
 - **Riemannian lengths of a degenerate or only continuous metric** (`Lorentz/SpacelikeDiameter/`): `arcLength ℓ`, `pathEDist ℓ S`, `pathDiam ℓ S` for a speed `ℓ` on the
   tangent vectors, with values in `ℝ≥0∞`. The diameter of a set is by the curves in it, not `Metric.ediam`. `spacelikeDiam` is over the hypersurfaces of
   Definition 2.12.
+- **Measures** (`Lorentz/AdmissibleMeasures/`): no volume form of `g`. A null set is null in the charts, and `exists_measure_frontier_null` gives one finite measure of that class. The frontier of an open past or future set is
+  null for a continuous metric, by density points in a near-Minkowskian chart; that it is a Lipschitz graph is not proved.
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and
