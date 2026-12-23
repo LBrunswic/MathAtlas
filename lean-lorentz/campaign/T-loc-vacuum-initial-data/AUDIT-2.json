@@ -1,0 +1,161 @@
+{
+ "target": "T-loc-vacuum-initial-data",
+ "auditor_round": 2,
+ "part": "CommonDevelopments.lean, in full; the edits of AUDIT-1 to InitialData.lean; its graduation lists and mark blocks",
+ "verdict": "minor",
+ "summary": "CommonDevelopments.lean states Theorems 3.4, 3.6 and 3.13 as printed, for vacuum data (ḡ, k̄), under the single cited hypothesis VacuumCommonDevelopment. No major finding. The edits below add two missing things: an instance, and the proof that « contains » is « is an extension of ».",
+ "independence": "InitialData.lean was written by this auditor, so its audit is AUDIT-1 and not this file; here only the five edits made to it since are checked. CommonDevelopments.lean was written by the auditor of round 1. The three declarations that edits adds to it (le_of_isMor and the two on the half-space) are by this auditor: compiled, but their statements have been read by nobody else.",
+ "labels": [
+  {
+   "label": "mghddef:DefCGHD",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "IsCommonGHD: U ⊆ M₁ open, globally hyperbolic, ι₁(Sig) ⊆ U a Cauchy surface of U for the inextendible piecewise smooth timelike curves, ψ smooth, isometric, preserving the time orientation and injective on U, ψ ∘ ι₁ = ι₂. Vacuum and the data on U, and U connected, are proved (IsCommonGHD.isGHD), not asked. Unmarked."
+  },
+  {
+   "label": "mghddef:DefBound",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "p ∈ frontier U in M₁, q ∈ frontier (ψ(U)) in M₂, and Causal.CBG.Corresponds: every pair of neighbourhoods O, O' has x ∈ U with x ∈ O and ψ x ∈ O'. This is ψ⁻¹(V' ∩ ψ(U)) ∩ V ≠ ∅."
+  },
+  {
+   "label": "mghdthm:ExMCGHD",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Existence: V ≤ U and χ = ψ on V, stronger than « U is an extension of V ». Uniqueness: among the common developments U' that are an extension of every other, by any isometric embedding j over the data, as printed; the conclusion is the same open set and the same map."
+  },
+  {
+   "label": "mghdthm:NotMCGHD",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "U < U', the map of U' extends ψ, U' is a common development; so U is not the maximal one."
+  },
+  {
+   "label": "mghdthm:TNDVersion",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "« U is the MCGHD » is « U contains every common development », implied by the printed property: IsCommonGHD.le_of_isMor, in edits."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on InitialData.lean and CommonDevelopments.lean as they stand, and on CommonDevelopments.lean with edits. In a copy under /tmp, after all the lists: InitialData, CommonDevelopments and the nine edited modules of Lorentz/ compile under their strict names, warnings as errors. Lorentz.lean itself, tools/binder.py and the hub gate were not run. No lake build."
+ },
+ "checks": {
+  "hypotheses": "Complete: the two GHDs of the same D, connected and Hausdorff, Sig connected, and huniq. Nothing else is asked; IsLocalClass is not needed, and PassesToOpens is proved for Ric = 0. In Theorem 3.4 huniq is used only for the first common development, as in the paper.",
+  "proofs_read": "The union is a Cauchy inclusion through ETT's surfaces, which agree with the timelike ones for these hypersurfaces; ψ is well defined by Cor 3.2 (eqOn) and injective by Lemma 3.3. As in the paper.",
+  "not_vacuous": "For the flat data, U = {t < a}, a > 0, in Minkowski space, with ψ = id, is a common development with corresponding boundary points (a, x): every hypothesis of Theorem 3.6 except huniq is met, with nothing cited. For Theorem 3.13, U is the maximal one, whose frontier may be empty.",
+  "edits_of_round_1": "The five are in InitialData.lean, once each, and true. minkowski_not_isGHD is right: a development fixes k̄.",
+  "duplicates": "None in Lorentz/. IsCommonGHD is not TimeOrientation.IsCommonDevelopment, which asks neither smooth ι nor that U is globally hyperbolic; isCommonDevelopment gives the passage.",
+  "graduation": "36 of 36, then 13 of 13, apply in order, each old once; both TOML files parse; the declarations named exist. The new texts are true, but for the omissions in findings. kb 0035 is true.",
+  "marks": "The five statements are verbatim but for \\( \\) written as $; the lines 411-414, 417-420, 485-490, 537-540 and 708-711 are those of the environments, in orig and in labeled; the declarations and files are right. The condition on mghdthm:MGHD (the first half of Theorem 2.6 must be accepted too) is right. No correction. Not applied."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, graduation_with_extra",
+   "what": "The import of LorentzScaffold.InitialData in CommonDevelopments.lean is changed by no entry of the list, only mentioned in extra_lean. Without it the strict library imports the scaffold.",
+   "fix": "First entry of graduation. The file move is still to be made by hand."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean",
+   "what": "No instance of a common development with corresponding boundary points.",
+   "fix": "minkowski_halfSpace_isCommonGHD, minkowski_halfSpace_corresponds (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean, SCOPE",
+   "what": "« U contains every common development » replaces the printed « is an extension of »; that the two agree was not stated.",
+   "fix": "IsCommonGHD.le_of_isMor, also used in the proof of Theorem 3.4 in place of the same argument (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/certificate/curation.toml, three definition rows",
+   "what": "After the lists the rows of Defs 2.1, 2.2 and 2.4 name the smooth-vacuum definitions and still say « not the paper's smooth-vacuum definition »; the row of Theorem 3.4 still says that the smooth-vacuum lemmas are deferred.",
+   "fix": "graduation."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/SecondFundamentalForm/Natural.lean:9, docs/DESIGN.md",
+   "what": "« By hand there » is no longer true; the design does not mention common developments.",
+   "fix": "graduation."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean",
+   "old": "The union of all the common developments is the maximal one, as in the paper; no choice of a maximal element.\n",
+   "new": "* `IsCommonGHD.le_of_isMor`: `U` contains `V` as soon as it is an extension of `V`.\n* `minkowski_halfSpace_isCommonGHD`, `minkowski_halfSpace_corresponds`: an instance of the hypotheses of Theorem 3.6, the half-space\n  `{t < a}` of Minkowski space.\n\nThe union of all the common developments is the maximal one, as in the paper; no choice of a maximal element.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean",
+   "old": "* « `U` is the MCGHD » is, in Theorems 3.6 and 3.13, « `U` contains every common development ».\n",
+   "new": "* « `U` is the MCGHD » is, in Theorems 3.6 and 3.13, « `U` contains every common development ». It is the same as the printed « `U` is an\n  extension of every common development », by `IsCommonGHD.le_of_isMor`.\n* `M₁`, `M₂` and `Sig` are in the universe of `E`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean",
+   "old": "variable [ConnectedSpace M₁] [ConnectedSpace M₂] [ConnectedSpace Sig]\n",
+   "new": "omit [T2Space M₂] [IsManifold 𝓘(ℝ, K) 1 Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig] in\n/-- **A common development `U` that is an extension of `V` contains `V`**: an isometric embedding `j : V → U` over `Sig` is the inclusion\n(Cor 3.2). So « `U` contains every common development » is « `U` is an extension of every common development », the printed property of\nthe maximal one. -/\ntheorem IsCommonGHD.le_of_isMor (h₁ : IsPaperDev K s₁ ι₁) (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ) {j : M₁ → M₁}\n    (hj : (classPreGeometry P).IsMor s₁ s₁ V j) (hjU : MapsTo j V U) (hje : j ∘ ι₁ = ι₁) : V ≤ U := by\n  letI := s₁.1.cs; haveI := s₁.1.man1; haveI := s₁.1.man\n  haveI : IsManifold 𝓘(ℝ, E) 3 M₁ := .of_le (n := ∞) (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n  have h2i : (2 : ℕ∞ω) ≤ ∞ := show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top\n  have a₁ : s₁.1.τ.IsDevelopmentOf K ⊤ ι₁ := h₁\n  have hC := h.isDevelopmentOf.isTimelikeCauchyOn\n  have h3 : EqOn j id (V ⊓ V : Opens M₁) := TimeOrientation.eqOn_inf_of_eqOn_isTimelikeCauchyOn rfl (m := ⊤) (by simp) (n := ∞)\n    (k := ∞) (by rfl) (by rfl) s₁.1.isCk (s₁.1.isCk.of_le h2i) h2i\n    (Causal.Causality.globallyHyperbolicOn_top.1 a₁.globallyHyperbolicOn).1 a₁.isTimelikeCauchyOn hC hC hj\n    (.id s₁.1.τ ∞ V) (by rintro _ ⟨x, rfl⟩; exact congrFun hje x)\n  intro x hx\n  have h5 := hjU hx\n  rwa [h3 ⟨hx, hx⟩] at h5\n\nvariable [ConnectedSpace M₁] [ConnectedSpace M₂] [ConnectedSpace Sig]\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean",
+   "old": "  have h3 : EqOn j id (U ⊓ U : Opens M₁) := TimeOrientation.eqOn_inf_of_eqOn_isTimelikeCauchyOn rfl (m := ⊤) (by simp) (n := ∞)\n    (k := ∞) (by rfl) (by rfl) s₁.1.isCk (s₁.1.isCk.of_le h2i) h2i hG.1 a₁.isTimelikeCauchyOn hC hC hj\n    (.id s₁.1.τ ∞ U) (by rintro _ ⟨x, rfl⟩; exact congrFun hje x)\n  have h4 : U ≤ U' := fun x hx ↦ by\n    have h5 := hjU hx\n    rwa [h3 ⟨hx, hx⟩] at h5\n",
+   "new": "  have h4 : U ≤ U' := hU.le_of_isMor h₁.isPaperDev hj hjU hje\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean",
+   "old": "  have hG := Causal.Causality.globallyHyperbolicOn_top.1 a₁.globallyHyperbolicOn\n  let J",
+   "new": "  let J"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean",
+   "old": "end VacuumCommon\n",
+   "new": "end VacuumCommon\n\n/-! ### An instance -/\n\nsection Instance\n\nvariable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]\n\n/-- **An instance of the hypotheses of Theorem 3.6 on `U`**, with `minkowski_halfSpace_corresponds`, nothing being cited: the half-space `{t < a}`, `a > 0`, with the\nidentity, is a common development of Minkowski space and itself, for the flat data. -/\ntheorem minkowski_halfSpace_isCommonGHD {a : ℝ} (ha : 0 < a) :\n    IsCommonGHD F (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F)) (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F))\n      (halfSpace F a) id where\n  isDevelopmentOf := by\n    have h : (minkowskiTime F).IsDevelopmentOf F ⊤ (graphMap (0 : F)) := (minkowski_isGHD F).isPaperDev\n    refine isDevelopmentOf_of_isTimelikeCauchyOn (minkowski_isCkMetric F ∞) h ?_ ?_\n    · rw [range_graphMap_zero]; intro z hz; change z.1 < a; rw [show z.1 = 0 from hz]; exact ha\n    · rw [range_graphMap_zero]; exact isTimelikeCauchyOn_halfSpace (by simp) ha\n  isMor := TimeOrientation.IsMorOn.id (minkowskiTime F) ∞ (halfSpace F a)\n  injOn := injective_id.injOn\n  comp_eq := rfl\n\nomit [FiniteDimensional ℝ F] in\n/-- The boundary points `(a, x)` of this common development correspond to themselves. -/\ntheorem minkowski_halfSpace_corresponds (a : ℝ) (x : F) :\n    ((a, x) : ℝ × F) ∈ frontier (halfSpace F a : Set (ℝ × F)) ∧ ((a, x) : ℝ × F) ∈ frontier (id '' (halfSpace F a : Set (ℝ × F))) ∧\n      Corresponds (halfSpace F a : Set (ℝ × F)) id ((a, x) : ℝ × F) ((a, x) : ℝ × F) := by\n  have h1 : ((a, x) : ℝ × F) ∈ closure (halfSpace F a : Set (ℝ × F)) := by\n    have h2 : Filter.Tendsto (fun s : ℝ ↦ ((s, x) : ℝ × F)) (𝓝[<] a) (𝓝 (a, x)) :=\n      ((by fun_prop : Continuous fun s : ℝ ↦ ((s, x) : ℝ × F)).tendsto a).mono_left nhdsWithin_le_nhds\n    exact mem_closure_of_tendsto h2 (Filter.eventually_of_mem self_mem_nhdsWithin fun s hs ↦ hs)\n  have h3 : ((a, x) : ℝ × F) ∈ frontier (halfSpace F a : Set (ℝ × F)) := by\n    rw [(halfSpace F a).isOpen.frontier_eq]\n    exact ⟨h1, fun h ↦ lt_irrefl a h⟩\n  refine ⟨h3, by rwa [image_id], fun O hO O' hO' ↦ ?_⟩\n  obtain ⟨y, hy, hyU⟩ := mem_closure_iff_nhds.1 h1 (O ∩ O') (Filter.inter_mem hO hO')\n  exact ⟨y, hyU, hy.1, hy.2⟩\n\nend Instance\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+   "old": "import LorentzScaffold.InitialData\n",
+   "new": "import Lorentz.InitialData\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SecondFundamentalForm/Natural.lean",
+   "old": "`Lorentz/VacuumRestart/LocalUniqueness.lean`, by hand there.",
+   "new": "`Lorentz/VacuumRestart/LocalUniqueness.lean`."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "a theorem that needs a development takes one.\n",
+   "new": "a theorem that needs a development takes one.\n\nA common development of two developments of the same data is an open set of the first with its map, `IsCommonGHD`\n(`Lorentz/CommonDevelopments.lean`), Sbierski's Def 2.4; the maximal one is the one that contains the others.\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghddef:globally_hyperbolic_development_ghd\"\ndecls = [\"Lorentz.IsGHD\", \"Lorentz.InitialData\", \"Lorentz.TimeOrientation.IsDevelopmentOf\", \"Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm\", \"Causal.CBG.Dev\", \"Causal.IsCauchyEmbedding\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean\", \"../lean-lorentz/Lorentz/SecondFundamentalForm/Basic.lean\", \"Causal/CBG/Geometry.lean\", \"Causal/CauchyExtension.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): a Lean definition over Causal.CBG.Geometry or a causality, not the paper's smooth-vacuum definition, narrower than the row, so no anchor and no mark (Lean ≥ paper). The smooth-vacuum layer 3 is built in part (lean-lorentz; the binder says which properties). Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"",
+   "new": "label = \"mghddef:globally_hyperbolic_development_ghd\"\ndecls = [\"Lorentz.IsGHD\", \"Lorentz.InitialData\", \"Lorentz.TimeOrientation.IsDevelopmentOf\", \"Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm\", \"Causal.CBG.Dev\", \"Causal.IsCauchyEmbedding\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean\", \"../lean-lorentz/Lorentz/SecondFundamentalForm/Basic.lean\", \"Causal/CBG/Geometry.lean\", \"Causal/CauchyExtension.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): the Causal names are a definition over Causal.CBG.Geometry or a causality, narrower than the row. The smooth-vacuum definition is Lorentz.IsGHD, with P = IsRicciFlat, over Lorentz.InitialData: it leaves out Hausdorff and connected, which are arguments of the theorems, and the constraint equations. So no mark.\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghddef:extension\"\ndecls = [\"Lorentz.IsExtensionOf\", \"Causal.CBG.Dev.IsMorphism\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", \"Causal/CBG/Geometry.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): a Lean definition over Causal.CBG.Geometry or a causality, not the paper's smooth-vacuum definition, narrower than the row, so no anchor and no mark (Lean ≥ paper). The smooth-vacuum layer 3 is built in part (lean-lorentz; the binder says which properties). Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"",
+   "new": "label = \"mghddef:extension\"\ndecls = [\"Lorentz.IsExtensionOf\", \"Causal.CBG.Dev.IsMorphism\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", \"Causal/CBG/Geometry.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): the Causal names are a definition over Causal.CBG.Geometry or a causality, narrower than the row. The smooth-vacuum definition is Lorentz.IsExtensionOf, with P = IsRicciFlat, for two developments. No mark is proposed.\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghddef:DefCGHD\"\ndecls = [\"Lorentz.IsCommonGHD\", \"Lorentz.IsCommonGHD.isGHD\", \"Causal.CBG.IsCGHD\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/Pgcd.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): a Lean definition over Causal.CBG.Geometry or a causality, not the paper's smooth-vacuum definition, narrower than the row, so no anchor and no mark (Lean ≥ paper). The smooth-vacuum layer 3 is built in part (lean-lorentz; the binder says which properties). Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"",
+   "new": "label = \"mghddef:DefCGHD\"\ndecls = [\"Lorentz.IsCommonGHD\", \"Lorentz.IsCommonGHD.isGHD\", \"Causal.CBG.IsCGHD\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/Pgcd.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): the Causal names are a definition over Causal.CBG.Geometry or a causality, narrower than the row. The smooth-vacuum definition is Lorentz.IsCommonGHD, with P = IsRicciFlat; that U is then a connected development of the same data is Lorentz.IsCommonGHD.isGHD. No mark is proposed.\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz). Second countable forms (T-abs-c-ext-connexe-second-countable, 2026-11-22, DEC-190): hDext / hext discharged",
+   "new": "Second countable forms (T-abs-c-ext-connexe-second-countable, 2026-11-22, DEC-190): hDext / hext discharged"
+  }
+ ],
+ "marks_if_ruled": [],
+ "notes": [
+  "Order: edits; graduation of AUDIT-1 with its file move and kb 0035; move CommonDevelopments.lean to Lorentz/; graduation_with_extra; graduation here.",
+  "Entries 4 to 6 of graduation (from 1) replace whole rows of curation.toml: they need the two earlier lists applied exactly."
+ ]
+}

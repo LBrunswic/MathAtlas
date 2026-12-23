@@ -167,6 +167,15 @@ The second fundamental form is `Metric.IsSpacelikeHypersurface.secondFundamental
 `(ḡ, k̄)` of two hypersurfaces are compared by `SameDataAt`, which is `FirstJetAgree` up to a diffeomorphism
 (`sameData_iff_exists_firstJetAgree`).
 
+Initial data are `InitialData K Sig`, with no spacetime (`Lorentz/InitialData.lean`), and a development of them is `IsGHD D s ι`, on the
+manifold `M` itself; Hausdorff and connected stay instance arguments. The cited hypothesis of a vacuum theorem on data is
+`VacuumCommonDevelopment E K`, Theorem 2.6 of Sbierski, second half, as printed; it is equivalent to `VacuumLocalUniqueness`
+(`vacuumCommonDevelopment_iff`). The constraint equations are not defined, so the first half of Theorem 2.6 has no statement in the package:
+a theorem that needs a development takes one.
+
+A common development of two developments of the same data is an open set of the first with its map, `IsCommonGHD`
+(`Lorentz/CommonDevelopments.lean`), Sbierski's Def 2.4; the maximal one is the one that contains the others.
+
 ## 8. Imports and place
 
 Mathlib, and named strict `Causal.*` modules of the pinned lean-causal; never the root `Causal`,

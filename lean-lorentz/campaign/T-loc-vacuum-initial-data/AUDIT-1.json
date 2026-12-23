@@ -1,0 +1,453 @@
+{
+ "target": "T-loc-vacuum-initial-data",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Theorem 2.7 is the printed statement in vacuum for the data (ḡ, k̄), under one named hypothesis, the second half of Theorem 2.6 as printed. Theorem 2.8 is the printed statement for data that have a development: it takes the first half of Theorem 2.6 as a hypothesis on the given data. Both are disclosed and no label is marked. No major finding. The minor ones are in the text; the edits were applied to a copy, which compiles.",
+ "labels": [
+  {
+   "label": "mghdthm:CommonExtension",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Lorentz.vacuum_ghd_exists_common_extension. Differences: the hypothesis huniq (Theorem 2.6, second half, cited); constraints not asked, no gain since data with a vacuum development satisfy them (by hand); d = 0 not excluded; one universe. The conclusion adds second countability."
+  },
+  {
+   "label": "mghdthm:MGHD",
+   "faithful": "for data that have a development",
+   "marked_correctly": true,
+   "notes": "Lorentz.vacuum_ghd_exists_isMaximalGHD. Differences: huniq as above; h₁, one development of the given data, in place of « given initial data there exists »; « any other GHD » ranges over the universe of E. Uniqueness is stronger than printed: the isometry preserves the time orientation, commutes with the embeddings and is unique, among all maximal developments."
+  },
+  {
+   "label": "mghdthm:LocalTheory",
+   "faithful": "second half only, as a proposition",
+   "marked_correctly": true,
+   "notes": "Lorentz.VacuumCommonDevelopment. Cited, not proved. The first half has no statement in Lean."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/LorentzScaffold/InitialData.lean, rc 0; #print axioms on the 29 declarations of ORIGIN.json: propext, Classical.choice, Quot.sound only. No lake build."
+ },
+ "definitions": [
+  {
+   "paper": "Initial data (:353–358)",
+   "lean": "InitialData K Sig",
+   "reading": "ḡ a smooth positive definite section (mathlib's ContMDiffRiemannianMetric), k̄ a smooth symmetric 2-tensor. The constraint equations are left out and disclosed. Sig connected is an instance argument; Hausdorff and second countable follow from the embedding. dim K + 1 = dim E is in IsSpacelikeHypersurface."
+  },
+  {
+   "paper": "Def 2.1 (:360)",
+   "lean": "IsGHD (P := IsRicciFlat) over IsPaperDev, TimeOrientation.IsDevelopmentOf ⊤",
+   "reading": "M smooth (IsManifold ∞), g smooth of signature (-,+,…,+), time orientation a continuous timelike field; Ric = 0 for the trace of the curvature of the Levi-Civita Christoffel map; causal with compact diamonds; ι a smooth embedding; ι^*g = ḡ; ι^*k = k̄ with k(v, w) = g(∇_v N, w), N the future unit normal, orthogonal and with g(N, N) = -1; ι(Sig) met exactly once by every inextendible piecewise smooth timelike curve. Hausdorff and connected are instance arguments of every theorem and of every quantifier of CommonDevelopment and IsMaximalGHD: checked."
+  },
+  {
+   "paper": "Def 2.2 (:369)",
+   "lean": "IsExtensionOf s' ι' s ι",
+   "reading": "f : M → M' smooth, isometric, preserving the time orientation, injective, f ∘ ι = ι'. In equal finite dimension f is a diffeomorphism onto an open image. The direction is right at every use."
+  },
+  {
+   "paper": "Def 2.3 (:374)",
+   "lean": "the conclusion of CommonDevelopment",
+   "reading": "a development of the same D, connected and Hausdorff, of which both are extensions. As printed."
+  },
+  {
+   "paper": "Defs 2.4, 3.5",
+   "lean": "not in the file; IsCommonGHD in extra_lean"
+  },
+  {
+   "paper": "MGHD (:417)",
+   "lean": "IsMaximalGHD",
+   "reading": "a development that extends any other. As printed."
+  }
+ ],
+ "cited_hypothesis": {
+  "second_half": "CommonDevelopment is the printed sentence. It quantifies over all Sig, D, M₁, M₂ of the universe of E, for fixed E and K. No strengthening for d ≥ 1: two developments are given, so D satisfies the constraints (Gauss, Codazzi; by hand). commonDevelopment_iff_localUniqueness proves it equivalent to the form used by the restart.",
+  "first_half": "Not a proposition: h₁ : IsGHD D s₁ ι₁ for the given D. It is weaker than the printed first half and cannot contradict the second.",
+  "consistency": "dim E = 0: no Lorentzian metric on a non-empty M, so the hypothesis is vacuously true and the theorems say nothing. dim K + 1 ≠ dim E: no IsGHD, the same. d = 0: M is an interval, the common development is by proper time, so the hypothesis is true (by hand). d = 1, 2: Ricci-flat is flat, and local uniqueness is that of flat metrics (by hand). d ≥ 3: Choquet-Bruhat's theorem for smooth data, in the smooth class; no completeness or compactness of Sig is asked by the theorem. So for no E, K is the hypothesis known to be false.",
+  "instance": "minkowski_isGHD proves h₁ for the flat data with no hypothesis; commonDevelopment_flat proves the hypothesis for the class of the flat metrics, so ghd_exists_isMaximalGHD has an instance with nothing cited. minkowski_isMaximalGHD is under Theorem 2.6 for vacuum."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean:406-408",
+   "what": "The docstring of VacuumCommonDevelopment says that it is the only cited hypothesis of vacuum_ghd_exists_isMaximalGHD. That theorem also takes h₁, the first half of Theorem 2.6, as its own docstring says.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean:57",
+   "what": "The SCOPE refers Theorem 2.8 to OQ-186, but the text of OQ-186 asks about local uniqueness only. A ruling on it as written would not cover h₁.",
+   "fix": "edits; the register in graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean:173-175",
+   "what": "« As printed » does not say that the constraint equations and d ≥ 1 are not asked in the hypothesis itself.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean:453-497",
+   "what": "No example shows that the condition on k̄ excludes anything.",
+   "fix": "minkowski_not_isGHD, in edits; compiled"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz, papers/sbierski-mghd/certificate",
+   "what": "Texts that become false once the file is in the strict library: « by hand », « not proved here », « the data are missing ».",
+   "fix": "graduation"
+  }
+ ],
+ "scope": "The target's files are the scaffold file and its campaign directory. The modified lean-causal files and the untracked lean-gx files belong to other loops. No REPORT.json: ORIGIN.json takes its place.",
+ "marks_if_ruled": {
+  "applied": false,
+  "condition": "The author rules OQ-186 yes: vacuum is the class IsRicciFlat, and Theorem 2.6 (Choquet-Bruhat) is a named, cited hypothesis (DEC-162). OQ-184 is not needed: every Cauchy surface below is met once by every inextendible piecewise smooth timelike curve, the notion of the paper's proofs. Write the number of the ruling for DEC-NNN.",
+  "rows": [
+   {
+    "label": "mghdthm:CommonExtension",
+    "deserved": true,
+    "declaration": "Lorentz.vacuum_ghd_exists_common_extension",
+    "file": "lean-lorentz/Lorentz/InitialData.lean",
+    "missing": "nothing but the ruling",
+    "header": "* **`mghdthm:CommonExtension`** — Theorem 2.7, `Maximal_GHD2.tex:411–414`: `Lorentz.vacuum_ghd_exists_common_extension`, under\n  `VacuumCommonDevelopment`, Theorem 2.6, second half, cited (DEC-NNN).\n\n> Given two GHDs $M$ and $M'$ of the same initial data, there exists a GHD $\\tilde{M}$ that is an extension of $M$ and $M'$."
+   },
+   {
+    "label": "mghdthm:MGHD",
+    "deserved": "only if the ruling also accepts the first half of Theorem 2.6 as the hypothesis h₁ : IsGHD D s₁ ι₁ on the given data",
+    "declaration": "Lorentz.vacuum_ghd_exists_isMaximalGHD",
+    "file": "lean-lorentz/Lorentz/InitialData.lean",
+    "missing": "« Given initial data there exists » is « given initial data that have a GHD ». Theorem 2.6, first half, removes the difference for data satisfying the constraint equations; these are not defined in Lean, so that half is not even a named proposition. Either the author accepts h₁, or a new target defines the constraints and a proposition VacuumExistence E K; the corollary is then one line. Without either, the row stays partial.",
+    "header": "* **`mghdthm:MGHD`** — Theorem 2.8, `Maximal_GHD2.tex:417–420`: `Lorentz.vacuum_ghd_exists_isMaximalGHD`, under the two halves of\n  Theorem 2.6, cited (DEC-NNN): `VacuumCommonDevelopment`, and one development of the given data.\n\n> Given initial data there exists a GHD $\\tilde{M}$ that is an extension of any other GHD of the same initial data.  The GHD\n> $\\tilde{M}$ is unique up to isometry and is called the \\emph{maximal globally hyperbolic development (MGHD)} of the given\n> initial data."
+   },
+   {
+    "label": "mghdthm:ExMCGHD",
+    "deserved": true,
+    "declaration": "Lorentz.vacuum_exists_maximal_isCommonGHD",
+    "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+    "missing": "extra_lean, audited by someone else; then nothing but the ruling. No earlier declaration of the package can carry this mark.",
+    "header": "* **`mghdthm:ExMCGHD`** — Theorem 3.4, `Maximal_GHD2.tex:485–490`: `Lorentz.vacuum_exists_maximal_isCommonGHD`, under\n  `VacuumCommonDevelopment`, Theorem 2.6, second half, cited (DEC-NNN).\n\n> Given two GHDs $M$ and $M'$ of the same initial data, there exists a unique  CGHD $U$ of $M$ and $M'$ with the property that if\n> $V$ is another CGHD of $M$ and $M'$, then $U$ is an extension of $V$.\n>\n> We call $U$ the \\emph{maximal common globally hyperbolic development (MCGHD) of $M$ and $M'$}."
+   },
+   {
+    "label": "mghdthm:NotMCGHD",
+    "deserved": true,
+    "declaration": "Lorentz.vacuum_isCommonGHD_exists_larger",
+    "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+    "missing": "extra_lean, audited by someone else; then nothing but the ruling. Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6 is not the anchor: its hypothesis is LocalUniqueness for a class P, and it does not say that the larger set is a development of the data.",
+    "header": "* **`mghdthm:NotMCGHD`** — Theorem 3.6, `Maximal_GHD2.tex:537–540`: `Lorentz.vacuum_isCommonGHD_exists_larger`, under\n  `VacuumCommonDevelopment`, Theorem 2.6, second half, cited (DEC-NNN).\n\n> Let $M$ and $M'$ be GHDs of the same initial data, and say $U$ is a CGHD of $M$ and $M'$. If there are corresponding boundary\n> points of $U$ in $M$ and $M'$, then there exists a strictly larger extension of $U$ that is also a CGHD of $M$ and $M'$. In\n> particular, $U$ is not the MCGHD of $M$ and $M'$."
+   },
+   {
+    "label": "mghdthm:TNDVersion",
+    "deserved": true,
+    "declaration": "Lorentz.vacuum_isCommonGHD_not_corresponds",
+    "file": "lean-lorentz/Lorentz/CommonDevelopments.lean",
+    "missing": "extra_lean, audited by someone else; then nothing but the ruling.",
+    "header": "* **`mghdthm:TNDVersion`** — Theorem 3.13, `Maximal_GHD2.tex:708–711`: `Lorentz.vacuum_isCommonGHD_not_corresponds`, under\n  `VacuumCommonDevelopment`, Theorem 2.6, second half, cited (DEC-NNN).\n\n> Let $M$ and $M'$ be GHDs of the same initial data, and let $U$ be the MCGHD of $M$ and $M'$. Then $U$ does not have\n> corresponding boundary points in $M$ and $M'$."
+   }
+  ],
+  "other_partial_rows": "mghdthm:LocalTheory is cited: no mark, whatever the ruling. The definition rows need no ruling on OQ-186 and are not proposed: IsGHD leaves out Hausdorff and connected, and InitialData the constraint equations.",
+  "with_the_marks": "In each header replace « No label is marked. » and « Whether this is the form of record is OQ-186, open »; in the curation rows remove lean_proved_override, set the bucket, and replace « Unmarked, partial »."
+ },
+ "for_the_author": "OQ-186. A yes accepts Sbierski's theorems for « vacuum = Ricci-flat smooth metrics », with Theorem 2.6 (Choquet-Bruhat) cited as a hypothesis. In Lean this hypothesis is the second half as printed: two vacuum developments of the same (ḡ, k̄) have a common one. Everything else is proved. It would mark Theorem 2.7 now, and Theorems 3.4, 3.6 and 3.13 once a short file written by this audit is audited. Theorem 2.8 needs one more acceptance: Lean assumes that the given data have a development. That is the first half of Theorem 2.6, for data satisfying the constraint equations; these are not defined in Lean. Either accept this too, or have them defined first. Readings: a Cauchy surface is met once by each inextendible piecewise smooth timelike curve; the second fundamental form is g(∇_v N, w), since the paper gives no sign.",
+ "extra_lean": {
+  "file": "lean-lorentz/scaffold/LorentzScaffold/CommonDevelopments.lean",
+  "what": "Def 2.4 (IsCommonGHD) and, in vacuum for the data (ḡ, k̄), Theorems 3.4 (existence and uniqueness of the maximal CGHD), 3.6 and 3.13, under VacuumCommonDevelopment only; the same for a class P.",
+  "compiled": "against the scaffold file with the edits applied: -DwarningAsError=true, rc 0, no sorry, standard axioms on the main theorems.",
+  "needs_audit": "Written by this auditor: someone else must audit it before it graduates.",
+  "in_the_strict_library": "Lorentz/CommonDevelopments.lean, with the import LorentzScaffold.InitialData replaced by Lorentz.InitialData.",
+  "content": "import LorentzScaffold.InitialData\n\n/-!\n# The maximal common globally hyperbolic development, in vacuum: Sbierski's Theorems 3.4, 3.6 and 3.13\n\nTarget T-loc-vacuum-initial-data (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). No label is marked.\nSource: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309.7591),\n`papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`: Def 2.4 (`:383`), Theorems 3.4 (`:485`), 3.6 (`:537`), 3.13 (`:708`).\n\n> Given two GHDs $M$ and $M'$ of the same initial data, there exists a unique CGHD $U$ of $M$ and $M'$ with the property that if\n> $V$ is another CGHD of $M$ and $M'$, then $U$ is an extension of $V$. (Thm 3.4)\n\n> Let $M$ and $M'$ be GHDs of the same initial data, and say $U$ is a CGHD of $M$ and $M'$. If there are corresponding boundary\n> points of $U$ in $M$ and $M'$, then there exists a strictly larger extension of $U$ that is also a CGHD of $M$ and $M'$. In\n> particular, $U$ is not the MCGHD of $M$ and $M'$. (Thm 3.6)\n\n> Let $M$ and $M'$ be GHDs of the same initial data, and let $U$ be the MCGHD of $M$ and $M'$. Then $U$ does not have\n> corresponding boundary points in $M$ and $M'$. (Thm 3.13)\n\n* `IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ`: `U ⊆ M₁`, with `ψ : U → M₂`, is a CGHD, Def 2.4. `IsCommonGHD.isGHD`: `U` is then a connected\n  development of the same data, of which `M₁` and `M₂` are extensions (Def 2.3).\n* `CommonDevelopment.exists_isCommonGHD`: Theorem 2.6, second half, gives one.\n* `vacuum_exists_maximal_isCommonGHD`: **Theorem 3.4.** `vacuum_isCommonGHD_exists_larger`: **Theorem 3.6.**\n  `vacuum_isCommonGHD_not_corresponds`: **Theorem 3.13.** Without `vacuum_`: the same for a class `P` of metrics.\n\nThe union of all the common developments is the maximal one, as in the paper; no choice of a maximal element.\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| two GHDs of the same initial data | ✓ carried: `IsGHD D`, connected, Hausdorff; the checklist of `InitialData` applies |\n| `Ric(g) = 0` | ✓ carried: `IsRicciFlat` |\n| Theorem 2.6, second half (Choquet-Bruhat) | ⚠ `VacuumCommonDevelopment E K`, a named hypothesis, cited |\n| `U` a CGHD, a subset of `M` (Def 2.4) | ✓ carried, `IsCommonGHD` |\n| « `U` is an extension of `V` » | strengthened in the existence: `V ⊆ U`, and the map of `V` is the restriction of `ψ`; as printed in the uniqueness |\n| « unique » | ✓ the same open set, and the same map on it |\n| corresponding boundary points (Def 3.5) | ✓ `p ∈ ∂U`, `q ∈ ∂ψ(U)`, `Causal.CBG.Corresponds` |\n\n## SCOPE (disclosed)\n\n* The maps `ψ` are functions on `M₁`; only their values on `U` matter.\n* « `U` is the MCGHD » is, in Theorems 3.6 and 3.13, « `U` contains every common development ».\n* Whether this is the form of record is OQ-186, open.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Bundle Set Topology TopologicalSpace Function Module\nopen scoped Manifold ContDiff\n\nset_option maxSynthPendingDepth 3\n\nnoncomputable section\n\nnamespace Lorentz\n\nopen Causal.CBG\n\nuniverse u v w\n\n/-! ### Common developments inside `M₁`: Def 2.4, Theorems 3.4, 3.6 and 3.13 -/\n\nsection Common\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  {P : ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M], Metric E M → Prop}\n  {K : Type w} [NormedAddCommGroup K] [NormedSpace ℝ K]\n  {Sig : Type u} [TopologicalSpace Sig] [ChartedSpace K Sig]\n\nvariable (K) in\n/-- **`(U, g|_U, ι₁)`, with `ψ : U → M₂`, is a common globally hyperbolic development** of `(M₁, s₁, ι₁)` and `(M₂, s₂, ι₂)`\n(Sbierski's second definition of a CGHD, Def 2.4, `Maximal_GHD2.tex:383`): `U ⊆ M₁` is open and globally hyperbolic with the\nCauchy surface `ι₁(Sig)`, and `ψ` is a smooth isometric embedding of `U` in `M₂` that preserves the time orientation, with\n`ψ ∘ ι₁ = ι₂`. That `U` is then connected and a development of the same data is `IsCommonGHD.isGHD`. -/\nstructure IsCommonGHD {M₁ M₂ : Type u} [TopologicalSpace M₁] [TopologicalSpace M₂] (s₁ : (classPreGeometry P).Str M₁)\n    (ι₁ : Sig → M₁) (s₂ : (classPreGeometry P).Str M₂) (ι₂ : Sig → M₂) (U : Opens M₁) (ψ : M₁ → M₂) : Prop where\n  isDevelopmentOf : letI := s₁.1.cs; haveI := s₁.1.man1; s₁.1.τ.IsDevelopmentOf K U ι₁\n  isMor : (classPreGeometry P).IsMor s₁ s₂ U ψ\n  injOn : InjOn ψ U\n  comp_eq : ψ ∘ ι₁ = ι₂\n\nvariable [IsManifold 𝓘(ℝ, K) 1 Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig] {D : InitialData K Sig}\n  {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [TopologicalSpace M₂] [T2Space M₂]\n  {s₁ : (classPreGeometry P).Str M₁} {s₂ : (classPreGeometry P).Str M₂} {ι₁ : Sig → M₁} {ι₂ : Sig → M₂}\n  {U V : Opens M₁} {ψ χ : M₁ → M₂}\n\nomit [IsManifold 𝓘(ℝ, K) 1 Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig] in\n/-- An open set in which the Cauchy surface of a development is Cauchy is globally hyperbolic. -/\ntheorem isDevelopmentOf_of_isTimelikeCauchyOn {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace E M]\n    [IsManifold 𝓘(ℝ, E) 1 M] [IsManifold 𝓘(ℝ, E) ∞ M] {g : Metric E M} (hg : g.IsCkMetric ∞) {τ : TimeOrientation g}\n    {ι : Sig → M} (h : τ.IsDevelopmentOf K ⊤ ι) {A : Opens M} (hA : range ι ⊆ A)\n    (hS : τ.IsTimelikeCauchyOn ∞ A (range ι)) : τ.IsDevelopmentOf K A ι :=\n  ⟨h.contMDiff, h.isEmbedding, h.isSpacelikeHypersurface, hA,\n    Causal.Causality.GloballyHyperbolicOn.of_causallyConvexIn τ.causality_causallyArcConnected h.globallyHyperbolicOn\n      (h.isTimelikeCauchyOn.causallyConvexIn (m := ⊤) (by simp) (n := ∞) (k := ∞) (by rfl) (by rfl) hg hS\n        (Causal.Causality.globallyHyperbolicOn_top.1 h.globallyHyperbolicOn).1), hS⟩\n\nomit [T2Space M₂] in\n/-- **A common development is a development of the same data, connected, and `M₁`, `M₂` are extensions of it**: Def 2.4\ngives Def 2.3. -/\ntheorem IsCommonGHD.isGHD [ConnectedSpace Sig] (hopen : PassesToOpens.{u, u} ∞ ∞ P) (h₁ : IsGHD D s₁ ι₁)\n    (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ) :\n    ConnectedSpace U ∧ ∃ κ : Sig → U, IsGHD D (P := P) (M := U) ⟨s₁.1.restrict U, s₁.2.restrict hopen U⟩ κ ∧\n      IsExtensionOf s₁ ι₁ (P := P) (M := U) ⟨s₁.1.restrict U, s₁.2.restrict hopen U⟩ κ ∧\n      IsExtensionOf s₂ ι₂ (P := P) (M := U) ⟨s₁.1.restrict U, s₁.2.restrict hopen U⟩ κ := by\n  letI := s₁.1.cs; haveI := s₁.1.man1; haveI := s₁.1.man; letI := s₂.1.cs; haveI := s₂.1.man1; haveI := s₂.1.man\n  have a := isGHD_restrict (D := D) hopen s₁.1.isCk s₁.2 h.isDevelopmentOf h₁.induced_eq h₁.second_eq\n  have hi : (∞ : ℕ∞ω) ≠ 0 := by simp\n  have hm : s₁.1.τ.IsMorOn s₂.1.τ ∞ U ψ := h.isMor\n  refine ⟨TimeOrientation.IsTimelikeCauchyOn.connectedSpace (τ := s₁.1.τ.restrict U) (s₁.1.isCk.restrict U)\n    (TimeOrientation.IsDevelopmentOf.isTimelikeCauchyOn (τ := s₁.1.τ.restrict U) a.isPaperDev)\n    (isConnected_range (TimeOrientation.IsDevelopmentOf.isEmbedding (τ := s₁.1.τ.restrict U) a.isPaperDev).continuous),\n    _, a, ⟨Subtype.val, TimeOrientation.IsMorOn.val s₁.1.τ ∞ hi U ⊤, Subtype.val_injective, rfl⟩,\n    ⟨fun y ↦ ψ y, (TimeOrientation.IsMorOn.restrict_iff hi).1 hm, fun x y hxy ↦ Subtype.ext (h.injOn x.2 y.2 hxy), h.comp_eq⟩⟩\n\nomit [FiniteDimensional ℝ E] [T2Space M₁] [T2Space M₂] [IsManifold 𝓘(ℝ, K) 1 Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig] in\n/-- A common development in the sense of `TimeOrientation.IsCommonDevelopment`. -/\ntheorem IsCommonGHD.isCommonDevelopment (h₁ : IsPaperDev K s₁ ι₁) (h₂ : IsPaperDev K s₂ ι₂)\n    (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ) :\n    letI := s₁.1.cs; haveI := s₁.1.man1; letI := s₂.1.cs; haveI := s₂.1.man1\n    s₁.1.τ.IsCommonDevelopment s₂.1.τ ∞ ∞ U ψ (range ι₁) := by\n  letI := s₁.1.cs; haveI := s₁.1.man1; letI := s₂.1.cs; haveI := s₂.1.man1\n  have a₁ : s₁.1.τ.IsDevelopmentOf K ⊤ ι₁ := h₁\n  have a₂ : s₂.1.τ.IsDevelopmentOf K ⊤ ι₂ := h₂\n  have b := h.isDevelopmentOf\n  refine ⟨h.isMor, h.injOn, Causal.Causality.globallyHyperbolicOn_top.1 a₁.globallyHyperbolicOn,\n    Causal.Causality.globallyHyperbolicOn_top.1 a₂.globallyHyperbolicOn, b.range_subset, a₁.isTimelikeCauchyOn,\n    b.isTimelikeCauchyOn, ?_⟩\n  rw [← range_comp, h.comp_eq]\n  exact a₂.isTimelikeCauchyOn\n\nomit [IsManifold 𝓘(ℝ, K) 1 Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig] in\n/-- Two common developments agree on their intersection (Cor 3.2). -/\ntheorem IsCommonGHD.eqOn (h₁ : IsPaperDev K s₁ ι₁) (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ) (h' : IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ) :\n    EqOn ψ χ (U ⊓ V : Opens M₁) := by\n  letI := s₁.1.cs; haveI := s₁.1.man1; haveI := s₁.1.man; letI := s₂.1.cs; haveI := s₂.1.man1; haveI := s₂.1.man\n  haveI : IsManifold 𝓘(ℝ, E) 3 M₂ := .of_le (n := ∞) (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n  have h2i : (2 : ℕ∞ω) ≤ ∞ := show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top\n  have a₁ : s₁.1.τ.IsDevelopmentOf K ⊤ ι₁ := h₁\n  exact TimeOrientation.eqOn_inf_of_eqOn_isTimelikeCauchyOn rfl (m := ⊤) (by simp) (n := ∞) (k := ∞) (by rfl) (by rfl)\n    s₁.1.isCk (s₂.1.isCk.of_le h2i) h2i (Causal.Causality.globallyHyperbolicOn_top.1 a₁.globallyHyperbolicOn).1\n    a₁.isTimelikeCauchyOn h.isDevelopmentOf.isTimelikeCauchyOn h'.isDevelopmentOf.isTimelikeCauchyOn h.isMor h'.isMor\n    (by rintro _ ⟨x, rfl⟩; exact congrFun (h.comp_eq.trans h'.comp_eq.symm) x)\n\nvariable [ConnectedSpace M₁] [ConnectedSpace M₂] [ConnectedSpace Sig]\n\n/-- **Theorem 2.6, second half, gives a common development inside `M₁`** (Def 2.3 gives Def 2.4). -/\ntheorem CommonDevelopment.exists_isCommonGHD (huniq : CommonDevelopment.{u, w} E K P) (h₁ : IsGHD D s₁ ι₁)\n    (h₂ : IsGHD D s₂ ι₂) : ∃ (U : Opens M₁) (ψ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ := by\n  obtain ⟨W, _, _, _, t, κ, hW, ⟨f, hf, hfi, hfκ⟩, ⟨f', hf', hfi', hfκ'⟩⟩ := huniq D s₁ s₂ ι₁ ι₂ h₁ h₂\n  letI := s₁.1.cs; haveI := s₁.1.man1; haveI := s₁.1.man; letI := s₂.1.cs; haveI := s₂.1.man1; haveI := s₂.1.man\n  letI := t.1.cs; haveI := t.1.man1; haveI := t.1.man\n  have hi : (∞ : ℕ∞ω) ≠ 0 := by simp\n  have b : t.1.τ.IsMorOn s₁.1.τ ∞ ⊤ f := hf\n  have b' : t.1.τ.IsMorOn s₂.1.τ ∞ ⊤ f' := hf'\n  have c : t.1.τ.IsDevelopmentOf K ⊤ κ := hW.isPaperDev\n  have himg : f '' range κ = range ι₁ := by rw [← range_comp, hfκ]\n  let A := (b.isEMorphismOn rfl hi).imageOpens ⊤ le_rfl\n  have hl : ∀ y, invFunOn f ((⊤ : Opens W) : Set W) (f y) = y := fun y ↦\n    hfi.injOn.leftInvOn_invFunOn (show y ∈ ((⊤ : Opens W) : Set W) from trivial)\n  refine ⟨A, f' ∘ invFunOn f ((⊤ : Opens W) : Set W), isDevelopmentOf_of_isTimelikeCauchyOn s₁.1.isCk h₁.isPaperDev ?_ ?_,\n    b'.comp hi (b.inv rfl hi hfi.injOn) fun _ _ ↦ trivial, ?_, ?_⟩\n  · rw [← himg]; exact image_mono (subset_univ _)\n  · rw [← himg]; exact c.isTimelikeCauchyOn.image rfl hi b hfi.injOn rfl (subset_univ _)\n  · rintro _ ⟨x, -, rfl⟩ _ ⟨y, -, rfl⟩ hxy\n    rw [comp_apply, comp_apply, hl, hl] at hxy\n    rw [hfi' hxy]\n  · funext x\n    rw [comp_apply, ← hfκ, comp_apply, comp_apply, hl]\n    exact congrFun hfκ' x\n\n/-- **Theorem 3.4 for a class of metrics** (Sbierski, `Maximal_GHD2.tex:485`): two developments of the same initial data have a\nmaximal common globally hyperbolic development `(U, ψ)`: it contains every other one, whose map is the restriction of `ψ`. It is\nthe only common development that is an extension of every other. -/\ntheorem exists_maximal_isCommonGHD (huniq : CommonDevelopment.{u, w} E K P) (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂) :\n    ∃ (U : Opens M₁) (ψ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ ∧\n      (∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ → V ≤ U ∧ EqOn χ ψ V) ∧\n      ∀ (U' : Opens M₁) (ψ' : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ U' ψ' →\n        (∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ →\n          ∃ j : M₁ → M₁, (classPreGeometry P).IsMor s₁ s₁ V j ∧ InjOn j V ∧ MapsTo j V U' ∧ j ∘ ι₁ = ι₁) →\n        U' = U ∧ EqOn ψ' ψ U := by\n  classical\n  haveI := classPreGeometry_secondCountable s₁\n  letI := s₁.1.cs; haveI := s₁.1.man1; haveI := s₁.1.man; letI := s₂.1.cs; haveI := s₂.1.man1; haveI := s₂.1.man\n  haveI : IsManifold 𝓘(ℝ, E) 3 M₁ := .of_le (n := ∞) (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n  have h2i : (2 : ℕ∞ω) ≤ ∞ := show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top\n  have hi : (∞ : ℕ∞ω) ≠ 0 := by simp\n  have a₁ : s₁.1.τ.IsDevelopmentOf K ⊤ ι₁ := h₁.isPaperDev\n  have a₂ : s₂.1.τ.IsDevelopmentOf K ⊤ ι₂ := h₂.isPaperDev\n  have hG := Causal.Causality.globallyHyperbolicOn_top.1 a₁.globallyHyperbolicOn\n  let J := {p : Opens M₁ × (M₁ → M₂) // IsCommonGHD K s₁ ι₁ s₂ ι₂ p.1 p.2}\n  obtain ⟨U₀, ψ₀, h₀⟩ := huniq.exists_isCommonGHD h₁ h₂\n  let U : Opens M₁ := ⨆ p : J, p.1.1\n  let ψ : M₁ → M₂ := fun x ↦ if h : ∃ p : J, x ∈ p.1.1 then h.choose.1.2 x else ψ₀ x\n  have heq : ∀ p : J, EqOn p.1.2 ψ p.1.1 := fun p x hx ↦ by\n    have h : ∃ p : J, x ∈ p.1.1 := ⟨p, hx⟩\n    have h3 : ψ x = h.choose.1.2 x := dif_pos h\n    rw [h3]\n    exact p.2.eqOn h₁.isPaperDev h.choose.2 ⟨hx, h.choose_spec⟩\n  have hle : ∀ p : J, p.1.1 ≤ U := le_iSup fun p : J ↦ p.1.1\n  have hSU : range ι₁ ⊆ U := h₀.isDevelopmentOf.range_subset.trans (hle ⟨(U₀, ψ₀), h₀⟩)\n  have hC : s₁.1.τ.IsTimelikeCauchyOn ∞ U (range ι₁) := TimeOrientation.isTimelikeCauchyOn_of_isCauchySurfaceOn hi\n    (Causal.Causality.isCauchySurfaceOn_iSup_of_secondCountable (B := ⊤) a₁.globallyHyperbolicOn.1 (fun _ ↦ le_top)\n      (fun p : J ↦ p.2.isDevelopmentOf.isCauchySurfaceOn s₁.1.isCk) (a₁.isCauchySurfaceOn s₁.1.isCk))\n  have hm : s₁.1.τ.IsMorOn s₂.1.τ ∞ U ψ := by\n    refine .of_locally fun x hx ↦ ?_\n    obtain ⟨p, hp⟩ := Opens.mem_iSup.1 hx\n    have hpm : s₁.1.τ.IsMorOn s₂.1.τ ∞ p.1.1 p.1.2 := p.2.isMor\n    exact ⟨p.1.1, hle p, hp, hpm.congr fun y hy ↦ heq p hy⟩\n  have hc : ψ ∘ ι₁ = ι₂ := by\n    funext x\n    exact (heq ⟨(U₀, ψ₀), h₀⟩ (h₀.isDevelopmentOf.range_subset (mem_range_self x))).symm.trans (congrFun h₀.comp_eq x)\n  have hinj : InjOn ψ U := by\n    have h3 := TimeOrientation.injective_of_mapsTo_isTimelikeCauchyOn (m := ⊤) (S := (Subtype.val ⁻¹' range ι₁ : Set U))\n      (S' := range ι₂) rfl (by simp) (n := ∞) (k := ∞) (by simp) (by simp) (s₁.1.isCk.restrict U) s₂.1.isCk h2i\n      ((TimeOrientation.IsMorOn.restrict_iff hi).1 hm)\n      (Causal.Causality.globallyHyperbolicOn_top.1 a₂.globallyHyperbolicOn).1 (hC.restrict hi) a₂.isTimelikeCauchyOn\n      (by rintro ⟨_, hx⟩ ⟨y, rfl⟩; exact ⟨y, (congrFun hc y).symm⟩)\n      (by\n        rintro ⟨_, hx⟩ ⟨y, rfl⟩ ⟨_, hx'⟩ ⟨y', rfl⟩ hxy\n        have h4 : ι₂ y = ι₂ y' := (congrFun hc y).symm.trans (hxy.trans (congrFun hc y'))\n        exact Subtype.ext (congrArg ι₁ (a₂.isEmbedding.injective h4)))\n    exact fun x hx y hy hxy ↦ congrArg Subtype.val (@h3 ⟨x, hx⟩ ⟨y, hy⟩ hxy)\n  have hU : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ := ⟨isDevelopmentOf_of_isTimelikeCauchyOn s₁.1.isCk a₁ hSU hC, hm, hinj, hc⟩\n  refine ⟨U, ψ, hU, fun V χ h ↦ ⟨hle ⟨(V, χ), h⟩, heq ⟨(V, χ), h⟩⟩, fun U' ψ' h' hmax ↦ ?_⟩\n  obtain ⟨j, hj, -, hjU, hje⟩ := hmax U ψ hU\n  have h3 : EqOn j id (U ⊓ U : Opens M₁) := TimeOrientation.eqOn_inf_of_eqOn_isTimelikeCauchyOn rfl (m := ⊤) (by simp) (n := ∞)\n    (k := ∞) (by rfl) (by rfl) s₁.1.isCk (s₁.1.isCk.of_le h2i) h2i hG.1 a₁.isTimelikeCauchyOn hC hC hj\n    (.id s₁.1.τ ∞ U) (by rintro _ ⟨x, rfl⟩; exact congrFun hje x)\n  have h4 : U ≤ U' := fun x hx ↦ by\n    have h5 := hjU hx\n    rwa [h3 ⟨hx, hx⟩] at h5\n  have h6 : U' = U := le_antisymm (hle ⟨(U', ψ'), h'⟩) h4\n  exact ⟨h6, h6 ▸ heq ⟨(U', ψ'), h'⟩⟩\n\nsection Boundary\n\nvariable (hopen : PassesToOpens.{u, u} ∞ ∞ P) (huniq : CommonDevelopment.{u, w} E K P)\ninclude hopen huniq\n\nomit [IsManifold 𝓘(ℝ, K) ∞ Sig] in\n/-- **Theorem 3.6 for a class of metrics, on the data** (Sbierski, `Maximal_GHD2.tex:537`): a common development with corresponding\nboundary points is contained in a strictly larger one, whose map extends `ψ`; so it is not the maximal one. -/\ntheorem IsCommonGHD.exists_larger (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂) (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ)\n    (hc : ∃ p ∈ frontier (U : Set M₁), ∃ q ∈ frontier (ψ '' U), Corresponds (U : Set M₁) ψ p q) :\n    (∃ (U' : Opens M₁) (ψ' : M₁ → M₂), U < U' ∧ EqOn ψ' ψ U ∧ IsCommonGHD K s₁ ι₁ s₂ ι₂ U' ψ') ∧\n      ¬ ∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ → V ≤ U := by\n  letI := s₁.1.cs; haveI := s₁.1.man1; haveI := s₁.1.man; letI := s₂.1.cs; haveI := s₂.1.man1; haveI := s₂.1.man\n  have a₁ : s₁.1.τ.IsDevelopmentOf K ⊤ ι₁ := h₁.isPaperDev\n  haveI := a₁.isSpacelikeHypersurface.finiteDimensional_model\n  obtain ⟨⟨U', ψ', hlt, heq, -, h'⟩, -⟩ := TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6\n    (huniq.localUniqueness hopen) a₁.isSpacelikeHypersurface.finrank_add_one s₁.1.isCk s₂.1.isCk s₁.2 s₂.2\n    (h.isCommonDevelopment h₁.isPaperDev h₂.isPaperDev) hc\n  have key : IsCommonGHD K s₁ ι₁ s₂ ι₂ U' ψ' := ⟨isDevelopmentOf_of_isTimelikeCauchyOn s₁.1.isCk a₁ h'.subset h'.cauchyOn,\n    h'.isMorOn, h'.injOn, by\n      funext x\n      exact (heq (h.isDevelopmentOf.range_subset (mem_range_self x))).trans (congrFun h.comp_eq x)⟩\n  exact ⟨⟨U', ψ', hlt, heq, key⟩, fun hmax ↦ not_le_of_gt hlt (hmax U' ψ' key)⟩\n\nomit [IsManifold 𝓘(ℝ, K) ∞ Sig] in\n/-- **Theorem 3.13 for a class of metrics** (Sbierski, `Maximal_GHD2.tex:708`): the maximal common development has no corresponding\nboundary points. -/\ntheorem IsCommonGHD.not_corresponds (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂) (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ)\n    (hmax : ∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ → V ≤ U) :\n    ∀ p ∈ frontier (U : Set M₁), ∀ q ∈ frontier (ψ '' U), ¬ Corresponds (U : Set M₁) ψ p q :=\n  fun p hp q hq hpq ↦ (h.exists_larger hopen huniq h₁ h₂ ⟨p, hp, q, hq, hpq⟩).2 hmax\n\nend Boundary\n\nend Common\n\nsection VacuumCommon\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {K : Type w} [NormedAddCommGroup K]\n  [NormedSpace ℝ K] {Sig : Type u} [TopologicalSpace Sig] [ChartedSpace K Sig] [IsManifold 𝓘(ℝ, K) 1 Sig]\n  [IsManifold 𝓘(ℝ, K) ∞ Sig] [ConnectedSpace Sig] {D : InitialData K Sig}\n  {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [ConnectedSpace M₁] [TopologicalSpace M₂] [T2Space M₂] [ConnectedSpace M₂]\n  {s₁ : (vacuumPreGeometry E).Str M₁} {s₂ : (vacuumPreGeometry E).Str M₂} {ι₁ : Sig → M₁} {ι₂ : Sig → M₂}\n  {U : Opens M₁} {ψ : M₁ → M₂}\n\n/-- **Existence of the maximal common globally hyperbolic development** (Sbierski 1309.7591, Theorem 3.4,\n`Maximal_GHD2.tex:485`), in vacuum, for the data `D = (Sig, ḡ, k̄)`. The hypothesis `huniq` is Theorem 2.6, second half, cited. -/\ntheorem vacuum_exists_maximal_isCommonGHD (huniq : VacuumCommonDevelopment E K) (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂) :\n    ∃ (U : Opens M₁) (ψ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ ∧\n      (∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ → V ≤ U ∧ EqOn χ ψ V) ∧\n      ∀ (U' : Opens M₁) (ψ' : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ U' ψ' →\n        (∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ →\n          ∃ j : M₁ → M₁, (vacuumPreGeometry E).IsMor s₁ s₁ V j ∧ InjOn j V ∧ MapsTo j V U' ∧ j ∘ ι₁ = ι₁) →\n        U' = U ∧ EqOn ψ' ψ U :=\n  exists_maximal_isCommonGHD huniq h₁ h₂\n\nomit [IsManifold 𝓘(ℝ, K) ∞ Sig] in\n/-- **Theorem 3.6** (Sbierski 1309.7591, `Maximal_GHD2.tex:537`), in vacuum, for the data `D = (Sig, ḡ, k̄)`: a common development\nwith corresponding boundary points has a strictly larger one, so it is not the maximal one. `huniq` is Theorem 2.6, second half,\ncited. -/\ntheorem vacuum_isCommonGHD_exists_larger (huniq : VacuumCommonDevelopment E K) (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂)\n    (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ)\n    (hc : ∃ p ∈ frontier (U : Set M₁), ∃ q ∈ frontier (ψ '' U), Corresponds (U : Set M₁) ψ p q) :\n    (∃ (U' : Opens M₁) (ψ' : M₁ → M₂), U < U' ∧ EqOn ψ' ψ U ∧ IsCommonGHD K s₁ ι₁ s₂ ι₂ U' ψ') ∧\n      ¬ ∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ → V ≤ U :=\n  h.exists_larger (passesToOpens_isRicciFlat (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)) huniq h₁ h₂ hc\n\nomit [IsManifold 𝓘(ℝ, K) ∞ Sig] in\n/-- **Theorem 3.13** (Sbierski 1309.7591, `Maximal_GHD2.tex:708`), in vacuum, for the data `D = (Sig, ḡ, k̄)`: the maximal common\ndevelopment has no corresponding boundary points. `huniq` is Theorem 2.6, second half, cited. -/\ntheorem vacuum_isCommonGHD_not_corresponds (huniq : VacuumCommonDevelopment E K) (h₁ : IsGHD D s₁ ι₁) (h₂ : IsGHD D s₂ ι₂)\n    (h : IsCommonGHD K s₁ ι₁ s₂ ι₂ U ψ)\n    (hmax : ∀ (V : Opens M₁) (χ : M₁ → M₂), IsCommonGHD K s₁ ι₁ s₂ ι₂ V χ → V ≤ U) :\n    ∀ p ∈ frontier (U : Set M₁), ∀ q ∈ frontier (ψ '' U), ¬ Corresponds (U : Set M₁) ψ p q :=\n  h.not_corresponds (passesToOpens_isRicciFlat (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)) huniq h₁ h₂ hmax\n\nend VacuumCommon\n\nend Lorentz\n"
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean",
+   "old": "The only cited hypothesis of\n`vacuum_ghd_exists_common_extension` and `vacuum_ghd_exists_isMaximalGHD`. -/",
+   "new": "The only cited hypothesis of\n`vacuum_ghd_exists_common_extension`; `vacuum_ghd_exists_isMaximalGHD` has one more, a development of its data. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean",
+   "old": "second half, as printed** (`Maximal_GHD2.tex:403–408`; Choquet-Bruhat 1952), for a class `P` of\nmetrics: « for any two GHDs of the same initial data, there exists a CGHD », a development of which both are extensions. A\nproposition, not a theorem of this library. -/",
+   "new": "second half, as printed** (`Maximal_GHD2.tex:403–408`; Choquet-Bruhat 1952), for a class `P` of\nmetrics: « for any two GHDs of the same initial data, there exists a CGHD », a development of which both are extensions. The\nconstraint equations and `d ≥ 1` are not asked; for `Ric = 0` and `d ≥ 1` this adds nothing, since the data of a vacuum\ndevelopment satisfy the constraints (by hand). A proposition, not a theorem of this library. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean",
+   "old": "* Whether this is the form of record is OQ-186, open. OQ-183",
+   "new": "* Whether this is the form of record is OQ-186, open. As written on 2026-12-23 it asks about local uniqueness, the second half of\n  Theorem 2.6, and not about the first half, which Theorem 2.8 also takes as a hypothesis. OQ-183"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean",
+   "old": "* `minkowski_isGHD`, `minkowski_isMaximalGHD`: an instance, the flat data `(F, ⟨·, ·⟩, 0)`. ",
+   "new": "* `minkowski_isGHD`, `minkowski_isMaximalGHD`: an instance, the flat data `(F, ⟨·, ·⟩, 0)`. `minkowski_not_isGHD`: not of data with\n  `k̄ ≠ 0`. "
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean",
+   "old": "variable {F}\n\n/-- **Minkowski space is the maximal globally hyperbolic vacuum development of the flat data.** -/",
+   "new": "variable {F}\n\n/-- **The condition on `k̄` counts**: Minkowski space with the slice `{t = 0}` is not a development of data with `k̄ ≠ 0`. -/\ntheorem minkowski_not_isGHD {D : InitialData F F} {x v w : F} (hD : D.second x v w ≠ 0) :\n    ¬ IsGHD D (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F)) := fun h ↦\n  hD ((h.second_eq x v w).symm.trans ((minkowski_isGHD F).second_eq x v w))\n\n/-- **Minkowski space is the maximal globally hyperbolic vacuum development of the flat data, under Theorem 2.6.** -/"
+  }
+ ],
+ "graduation": {
+  "move": "lean-lorentz/scaffold/LorentzScaffold/InitialData.lean to lean-lorentz/Lorentz/InitialData.lean, unchanged: its imports are already Lorentz.*",
+  "edits": [
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.SecondFundamentalForm\n",
+    "new": "import Lorentz.SecondFundamentalForm\nimport Lorentz.InitialData\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+    "old": "cited, not proved. The argument from Theorem 2.6 is by hand, in `Lorentz/VacuumRestart/LocalUniqueness`.",
+    "new": "cited, not proved. The argument from Theorem 2.6 is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`); there are\nalso the theorems for data `(ḡ, k̄)`."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+    "old": "or by the first jet of a development `N₀` |",
+    "new": "or by the first jet of a development `N₀`; with them, `Lorentz/InitialData.lean` |"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+    "old": "**cited, not proved**; the argument, by hand, is in\n`Lorentz/VacuumRestart/LocalUniqueness`. -/",
+    "new": "**cited, not proved**; the argument is\n`vacuumCommonDevelopment_iff` (`Lorentz/InitialData.lean`). -/"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/Ricci/Class.lean",
+    "old": "The theorem is cited, not proved, and the argument from it is by hand, in\n`Lorentz/VacuumRestart/LocalUniqueness`.",
+    "new": "The theorem is cited, not proved; the argument from it is\n`CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`)."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+    "old": "cited here, not proved. The\nargument from Thm 2.6 as printed is:",
+    "new": "cited here, not proved. The\nargument from Thm 2.6 as printed is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`), but for the constraint\nequations, which are not defined in the package:"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+    "old": "is the argument above, by hand but for step 2, from Thm 2.6, cited.",
+    "new": "is the argument above, from Thm 2.6, cited."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SecondFundamentalForm/Uniqueness.lean",
+    "old": "pass to the manifold `A`. Not proved here.",
+    "new": "pass to the manifold `A`: `isGHD_restrict` and\n   `CommonDevelopment.localUniqueness`, in `Lorentz/InitialData.lean`."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SecondFundamentalForm/Uniqueness.lean",
+    "old": "* `(ḡ, k̄)` is not given by itself on `Sig`: two hypersurfaces are compared (`SameDataAt`).",
+    "new": "* `(ḡ, k̄)` is not given by itself on `Sig`: two hypersurfaces are compared (`SameDataAt`). It is in `Lorentz/InitialData.lean`."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+    "old": "the data `(ḡ, k̄)` and Theorem 2.6.\n",
+    "new": "the data `(ḡ, k̄)`, with which they are in\n`Lorentz/InitialData.lean`, and Theorem 2.6, cited.\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/VacuumGeometry/JetData.lean",
+    "old": "  statement for given `(ḡ, k̄)`. «",
+    "new": "  statement for given `(ḡ, k̄)`, which is in `Lorentz/InitialData.lean`. «"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/VacuumGeometry/TimelikeData.lean",
+    "old": "`(ḡ, k̄)` and Theorem 2.6 are not here.",
+    "new": "`(ḡ, k̄)` and Theorem 2.6 are not here, but in `Lorentz/InitialData.lean`."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean",
+    "old": "`VacuumGeometry/JetData` has a form with data on a hypersurface.",
+    "new": "`VacuumGeometry/JetData` has a form with a first jet on a hypersurface, `Lorentz/InitialData.lean` one with\n  `(ḡ, k̄)`."
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "| `Lorentz.QuasilinearNesting` |",
+    "new": "| `Lorentz.InitialData` | initial data `(ḡ, k̄)` on a manifold (without the constraint equations), their globally hyperbolic developments and extensions (Sbierski 1309.7591, Defs 2.1, 2.2); Theorem 2.7, and Theorem 2.8 for data that have a development, for `Ric = 0`; the hypothesis is the uniqueness half of Theorem 2.6 (Choquet-Bruhat), cited, as printed, and equivalent to `LocalUniqueness`; Minkowski space for the flat data |\n| `Lorentz.QuasilinearNesting` |"
+   },
+   {
+    "file": "lean-lorentz/docs/DESIGN.md",
+    "old": "(`sameData_iff_exists_firstJetAgree`).\n",
+    "new": "(`sameData_iff_exists_firstJetAgree`).\n\nInitial data are `InitialData K Sig`, with no spacetime (`Lorentz/InitialData.lean`), and a development of them is `IsGHD D s ι`, on the\nmanifold `M` itself; Hausdorff and connected stay instance arguments. The cited hypothesis of a vacuum theorem on data is\n`VacuumCommonDevelopment E K`, Theorem 2.6 of Sbierski, second half, as printed; it is equivalent to `VacuumLocalUniqueness`\n(`vacuumCommonDevelopment_iff`). The constraint equations are not defined, so the first half of Theorem 2.6 has no statement in the package:\na theorem that needs a development takes one.\n"
+   },
+   {
+    "file": "lean-lorentz/kb/INDEX.md",
+    "old": "| [0034](entries/0034-the-second-fundamental-form.md) | pattern | The second fundamental form, and the data `(ḡ, k̄)` |",
+    "new": "| [0034](entries/0034-the-second-fundamental-form.md) | pattern | The second fundamental form, and the data `(ḡ, k̄)` |\n| [0035](entries/0035-initial-data-and-their-developments.md) | pattern | Initial data and their developments |"
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "by = [\"Lorentz.dataLocalUniqueness_jetClass\", \"Lorentz.jetClass_eq_germClass\", \"T-loc-vacuum-initial-data\"]",
+    "new": "by = [\"Lorentz.dataLocalUniqueness_jetClass\", \"Lorentz.jetClass_eq_germClass\", \"Lorentz.commonDevelopment_iff_localUniqueness\", \"Lorentz.vacuumCommonDevelopment_iff\", \"Lorentz.dataClass_dataLocalUniqueness\"]"
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "\"Lorentz.flat_exists_common_extension\", \"T-loc-vacuum-initial-data\"",
+    "new": "\"Lorentz.flat_exists_common_extension\", \"Lorentz.vacuum_ghd_exists_common_extension\", \"Lorentz.ghd_exists_common_extension\""
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "\"Lorentz.flat_exists_isUniversal\", \"T-loc-vacuum-initial-data\"",
+    "new": "\"Lorentz.flat_exists_isUniversal\", \"Lorentz.vacuum_ghd_exists_isMaximalGHD\", \"Lorentz.ghd_exists_isMaximalGHD\", \"Lorentz.dataClass_closedUnderExtension\""
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "(Lorentz.localUniqueness_iff_ofData). The theorem itself stays cited.",
+    "new": "(Lorentz.localUniqueness_iff_ofData) and to the second half of the theorem as printed, for developments of given data (ḡ, k̄) (Lorentz.commonDevelopment_iff_localUniqueness; for Ric = 0 the proposition Lorentz.VacuumCommonDevelopment). The theorem itself stays cited; its first half has no statement in Lean, the constraint equations not being defined."
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "In Lean for smooth metrics over a spacetime M₀, not over data (partial, unmarked): Lorentz.classDev_exists_common_extension",
+    "new": "In Lean for the data (ḡ, k̄) in vacuum: Lorentz.vacuum_ghd_exists_common_extension, under Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited (unmarked, OQ-186). Also over a spacetime M₀: Lorentz.classDev_exists_common_extension"
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "In Lean for smooth metrics over a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's; OQ-184), not over data (partial, unmarked): Lorentz.classDev_exists_isUniversal",
+    "new": "In Lean for the data (ḡ, k̄) in vacuum: Lorentz.vacuum_ghd_exists_isMaximalGHD, for data that have a development, under Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited (partial, unmarked, OQ-186). Also over a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's; OQ-184): Lorentz.classDev_exists_isUniversal"
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "For P = Ricci-flat the hypothesis is Thm 2.6, cited, through an argument by hand; OQ-186",
+    "new": "For P = Ricci-flat the hypothesis is equivalent to Thm 2.6, second half, cited (Lorentz.vacuumCommonDevelopment_iff); OQ-186"
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Lorentz.dataLocalUniqueness_jetClass\", \"Lorentz.jetClass_eq_germClass\", \"Causal.CBG.Dev.self\"]\nextra_lean_files = [",
+    "new": "decls = [\"Lorentz.VacuumCommonDevelopment\", \"Lorentz.vacuumCommonDevelopment_iff\", \"Lorentz.commonDevelopment_iff_localUniqueness\", \"Lorentz.dataLocalUniqueness_jetClass\", \"Lorentz.jetClass_eq_germClass\", \"Causal.CBG.Dev.self\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "The first half, and the theorem for data (ḡ, k̄), stay cited.",
+    "new": "The second half as printed, for data (ḡ, k̄) in vacuum, is the proposition Lorentz.VacuumCommonDevelopment (T-loc-vacuum-initial-data), cited, not proved, and equivalent to Lorentz.VacuumLocalUniqueness (Lorentz.vacuumCommonDevelopment_iff). The first half is cited and not stated in Lean: the constraint equations are not defined."
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Lorentz.TimeOrientation.IsDevelopmentOf\", ",
+    "new": "decls = [\"Lorentz.IsGHD\", \"Lorentz.InitialData\", \"Lorentz.TimeOrientation.IsDevelopmentOf\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "extra_lean_files = [\"../lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean\", \"../lean-lorentz/Lorentz/SecondFundamentalForm/Basic.lean\"",
+    "new": "extra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean\", \"../lean-lorentz/Lorentz/SecondFundamentalForm/Basic.lean\""
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Causal.CBG.Dev.IsMorphism\"]\nextra_lean_files = [",
+    "new": "decls = [\"Lorentz.IsExtensionOf\", \"Causal.CBG.Dev.IsMorphism\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Lorentz.vacuum_paperDev_exists_common_extension\", ",
+    "new": "decls = [\"Lorentz.vacuum_ghd_exists_common_extension\", \"Lorentz.ghd_exists_common_extension\", \"Lorentz.vacuum_paperDev_exists_common_extension\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "extra_lean_files = [\"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/NoCorresponding.lean\"",
+    "new": "extra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/NoCorresponding.lean\""
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "Lorentz.vacuum_paperDev_exists_common_extension, the same with the Cauchy surfaces of the paper's proofs, by timelike curves; local uniqueness is the only hypothesis left on the class. Missing for the printed statement: the data (T-loc-vacuum-initial-data), and the rulings OQ-184, OQ-186.",
+    "new": "Lorentz.vacuum_paperDev_exists_common_extension, the same with the Cauchy surfaces of the paper's proofs, by timelike curves; local uniqueness is the only hypothesis left on the class. For the data (ḡ, k̄) (T-loc-vacuum-initial-data): Lorentz.vacuum_ghd_exists_common_extension is the printed statement under one named hypothesis, Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, as printed, cited. Its Cauchy surfaces are those of the inextendible timelike curves, so OQ-184 does not matter. Missing for a mark: the ruling OQ-186."
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Lorentz.vacuum_paperDev_exists_maximal\", ",
+    "new": "decls = [\"Lorentz.vacuum_ghd_exists_isMaximalGHD\", \"Lorentz.ghd_exists_isMaximalGHD\", \"Lorentz.minkowski_isMaximalGHD\", \"Lorentz.vacuum_paperDev_exists_maximal\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "extra_lean_files = [\"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/Bound.lean\"",
+    "new": "extra_lean_files = [\"../lean-lorentz/Lorentz/InitialData.lean\", \"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/Bound.lean\""
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "Lorentz.vacuum_paperDev_exists_maximal, the same with the Cauchy surfaces of the paper's proofs, by timelike curves; local uniqueness is the only hypothesis left on the class. Missing for the printed statement: the data (T-loc-vacuum-initial-data), and the rulings OQ-184, OQ-186.",
+    "new": "Lorentz.vacuum_paperDev_exists_maximal, the same with the Cauchy surfaces of the paper's proofs, by timelike curves; local uniqueness is the only hypothesis left on the class. For the data (ḡ, k̄) (T-loc-vacuum-initial-data): Lorentz.vacuum_ghd_exists_isMaximalGHD, under two hypotheses: Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited, and one development of the given data, which is Thm 2.6, first half, for data satisfying the constraint equations (not defined in Lean). Its Cauchy surfaces are those of the inextendible timelike curves, so OQ-184 does not matter. Missing for a mark: the ruling OQ-186, which would have to cover the second hypothesis too."
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "For the Ricci-flat metrics that hypothesis follows from Thm 2.6 (Choquet-Bruhat, cited) by an argument by hand, in the docstring.",
+    "new": "For the Ricci-flat metrics that hypothesis is equivalent to Thm 2.6, second half (Choquet-Bruhat, cited), as printed (Lorentz.vacuumCommonDevelopment_iff)."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "is equivalent to the same one on data (ḡ, k̄) (`Lorentz.localUniqueness_iff_ofData`). |",
+    "new": "is equivalent to the same one on data (ḡ, k̄) (`Lorentz.localUniqueness_iff_ofData`). Evidence of 2026-12-23 (T-loc-vacuum-initial-data), proved in Lean: it is equivalent to the second half of Thm 2.6 as printed, for the vacuum developments of given data (ḡ, k̄) (`Lorentz.vacuumCommonDevelopment_iff`), and Thm 2.7 as printed follows from it (`Lorentz.vacuum_ghd_exists_common_extension`). Thm 2.8 (`Lorentz.vacuum_ghd_exists_isMaximalGHD`) takes one more hypothesis, that the given data have a development: for data satisfying the constraint equations this is the first half of Thm 2.6. The constraint equations are not defined in Lean. A ruling should say whether that hypothesis is accepted too, for mghdthm:MGHD. |"
+   }
+  ]
+ },
+ "graduation_with_extra": {
+  "condition": "after CommonDevelopments.lean passes its own audit; applied after graduation",
+  "edits": [
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.InitialData\n",
+    "new": "import Lorentz.InitialData\nimport Lorentz.CommonDevelopments\n"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "| `Lorentz.QuasilinearNesting` |",
+    "new": "| `Lorentz.CommonDevelopments` | the maximal common globally hyperbolic development of two developments of the same data `(ḡ, k̄)`, and its absence of corresponding boundary points (Sbierski 1309.7591, Theorems 3.4, 3.6, 3.13), for `Ric = 0`, under the uniqueness half of Theorem 2.6, cited |\n| `Lorentz.QuasilinearNesting` |"
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "proves = [\"causally_arc_connected\", \"absolutely_minimal\", \"rigid\", \"time_function\"]\nby = [\"Lorentz.TimeOrientation.isRigidFor\", ",
+    "new": "proves = [\"causally_arc_connected\", \"absolutely_minimal\", \"rigid\", \"time_function\"]\nby = [\"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.vacuum_exists_maximal_isCommonGHD\", \"Lorentz.exists_maximal_isCommonGHD\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "\"Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6\", \"Lorentz.isLocalClass_isRicciFlat\",",
+    "new": "\"Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6\", \"Lorentz.vacuum_isCommonGHD_exists_larger\", \"Lorentz.isLocalClass_isRicciFlat\","
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/binder.toml",
+    "old": "\"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.isLocalClass_isRicciFlat\",",
+    "new": "\"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.vacuum_isCommonGHD_not_corresponds\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.isLocalClass_isRicciFlat\","
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Causal.CBG.correspondingSet_mcghd_eq_empty\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\"]\nextra_lean_files = [",
+    "new": "decls = [\"Lorentz.vacuum_isCommonGHD_not_corresponds\", \"Causal.CBG.correspondingSet_mcghd_eq_empty\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/CommonDevelopments.lean\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Causal.CBG.IsCGHD\"]\nextra_lean_files = [",
+    "new": "decls = [\"Lorentz.IsCommonGHD\", \"Lorentz.IsCommonGHD.isGHD\", \"Causal.CBG.IsCGHD\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/CommonDevelopments.lean\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Causal.CBG.exists_mcghd\", ",
+    "new": "decls = [\"Lorentz.vacuum_exists_maximal_isCommonGHD\", \"Lorentz.exists_maximal_isCommonGHD\", \"Causal.CBG.exists_mcghd\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "extra_lean_files = [\"Causal/CBG/CausalConvex.lean\", ",
+    "new": "extra_lean_files = [\"../lean-lorentz/Lorentz/CommonDevelopments.lean\", \"Causal/CBG/CausalConvex.lean\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "(Causal.CExtConnexeSecondCountable); still partial, the smooth-vacuum layer 3 not built.",
+    "new": "(Causal.CExtConnexeSecondCountable). In vacuum, for the data (ḡ, k̄): Lorentz.vacuum_exists_maximal_isCommonGHD, the printed statement under one named hypothesis, Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited, which gives the first common development. Missing for a mark: the ruling OQ-186."
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "decls = [\"Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6\", \"Lorentz.LocalUniqueness\", \"Lorentz.sbierski_theorem_3_6_flat\", \"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\"]\nextra_lean_files = [",
+    "new": "decls = [\"Lorentz.vacuum_isCommonGHD_exists_larger\", \"Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6\", \"Lorentz.LocalUniqueness\", \"Lorentz.sbierski_theorem_3_6_flat\", \"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/CommonDevelopments.lean\", "
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "(Lorentz.isLocalClass_isRicciFlat, T-lor-ricci). Missing for a mark:",
+    "new": "(Lorentz.isLocalClass_isRicciFlat, T-lor-ricci). For the data (ḡ, k̄) in vacuum: Lorentz.vacuum_isCommonGHD_exists_larger, under Lorentz.VacuumCommonDevelopment. Missing for a mark:"
+   },
+   {
+    "file": "papers/sbierski-mghd/certificate/curation.toml",
+    "old": "Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"\n\n# Layer 1 in Lean (T-cur-sbierski-layer1, 2026-11-21). The rows",
+    "new": "In vacuum, for the data (ḡ, k̄): Lorentz.vacuum_isCommonGHD_not_corresponds, the printed statement under one named hypothesis, Lorentz.VacuumCommonDevelopment, Thm 2.6, second half, cited. Missing for a mark: the ruling OQ-186.\"\n\n# Layer 1 in Lean (T-cur-sbierski-layer1, 2026-11-21). The rows"
+   }
+  ]
+ },
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0035-initial-data-and-their-developments.md",
+   "when": "graduation",
+   "content": "---\nid: 0035\ntitle: \"Initial data and their developments\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Initial data (ḡ, k̄) on Sig, with no spacetime: InitialData K Sig. Those of a hypersurface: Metric.IsSpacelikeHypersurface.initialData. A development: IsGHD D s ι; an extension: IsExtensionOf (the larger one first); the maximal one: IsMaximalGHD.\n- The cited hypothesis of a vacuum theorem on data is VacuumCommonDevelopment E K, Theorem 2.6 of Sbierski, second half, as printed. It is equivalent to VacuumLocalUniqueness (vacuumCommonDevelopment_iff), the form for proofs near a point.\n- From one development on, dataClass P D is the jetClass of that development (dataClass_eq_jetClass): prove a statement for a first jet, then carry it with IsGHD.sameJet and IsGHD.of_sameJet.\n- An open set of M that is a development, read as a manifold: isGHD_restrict. That it is connected: IsTimelikeCauchyOn.connectedSpace.\n- dim K + 1 = dim E is part of IsGHD: take it from isSpacelikeHypersurface.finrank_add_one, and the finite dimension of K from finiteDimensional_model; do not ask them.\n- The constraint equations are not defined. « Given initial data there exists a GHD » is not a statement of the package: a theorem that needs a development takes one as hypothesis and says so.\n"
+  }
+ ],
+ "edits_checked": "Applied in order (edits, graduation, graduation_with_extra) to a copy: every old string occurs exactly once at its turn, both TOML files parse, and every edited Lean module except the root Lorentz.lean compiles. tools/binder.py and the hub gate were not run: they need the files in place.",
+ "left_to_the_planner": [
+  "A target for the constraint equations of InitialData and a proposition for the first half of Theorem 2.6, if the author does not accept h₁ for Theorem 2.8.",
+  "The header of lean-causal/Causal/CBG/InitialData.lean lists what a vacuum model owes: it is now supplied (dataClass_closedUnderExtension, dataClass_dataLocalUniqueness, classDataDev_surfaceRigid). Not edited here: another loop holds lean-causal."
+ ]
+}

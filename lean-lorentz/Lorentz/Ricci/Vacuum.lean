@@ -12,7 +12,8 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 The theorems of `Lorentz/VacuumGeometry` for the class `Ric = 0`. Two of the three hypotheses on the class are proved
 (`isLocalClass_isRicciFlat`, `passesToOpens_isRicciFlat`). **The third, `VacuumLocalUniqueness E K`, is a hypothesis of every
 theorem below that needs it.** For `d ≥ 1` it is a consequence of Theorem 2.6, the local uniqueness theorem of Choquet-Bruhat (1952):
-cited, not proved. The argument from Theorem 2.6 is by hand, in `Lorentz/VacuumRestart/LocalUniqueness`.
+cited, not proved. The argument from Theorem 2.6 is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`); there are
+also the theorems for data `(ḡ, k̄)`.
 
 * `VacuumLocalUniqueness E K`: local uniqueness for the Ricci-flat metrics, a proposition.
 * `vacuumPreGeometry E`: the smooth time-oriented Ricci-flat spacetimes modelled on `E`; `vacuumGeometry`: their
@@ -32,7 +33,7 @@ cited, not proved. The argument from Theorem 2.6 is by hand, in `Lorentz/VacuumR
 | smooth, connected, time oriented | ✓ carried |
 | Theorem 2.6, local uniqueness | ⚠ `VacuumLocalUniqueness E K`, a named hypothesis |
 | Theorem 2.6, existence of a GHD | ⚠ not used: `M₀`, or `N₀`, is given |
-| initial data `(M̄, ḡ, k̄)` | ⚠ replaced by a vacuum spacetime `M₀`, or by the first jet of a development `N₀` |
+| initial data `(M̄, ḡ, k̄)` | ⚠ replaced by a vacuum spacetime `M₀`, or by the first jet of a development `N₀`; with them, `Lorentz/InitialData.lean` |
 | dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`; `d = 0` is not excluded, and Theorem 2.6 does not cover it: there local uniqueness is by proper time, by hand |
 | `ι(M̄)` a Cauchy surface | ✓ by timelike curves in `vacuum_paperDev_*`; ETT's in the others, the same for a spacelike hypersurface (`CauchyNotions`) |
 
@@ -65,8 +66,8 @@ theorem passesToOpens_isRicciFlat {E : Type u} [NormedAddCommGroup E] [NormedSpa
 
 /-- **Local uniqueness for the vacuum equation `Ric = 0`**, for spacetimes modelled on `E` and hypersurfaces modelled on `K`. This is a
 proposition, not a theorem of this library. For hypersurfaces of dimension at least 1 it is a consequence of Sbierski's Theorem 2.6,
-second half, the theorem of Choquet-Bruhat (1952), **cited, not proved**; the argument, by hand, is in
-`Lorentz/VacuumRestart/LocalUniqueness`. -/
+second half, the theorem of Choquet-Bruhat (1952), **cited, not proved**; the argument is
+`vacuumCommonDevelopment_iff` (`Lorentz/InitialData.lean`). -/
 def VacuumLocalUniqueness (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Type w) [NormedAddCommGroup K] [NormedSpace ℝ K] : Prop :=
   LocalUniqueness.{u, u, w} E K (fun M _ _ _ g ↦ IsRicciFlat M g)

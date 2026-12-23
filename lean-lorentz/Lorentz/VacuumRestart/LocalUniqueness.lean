@@ -25,7 +25,8 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 ## What supplies the hypothesis, and with which argument
 
 For the metrics with `Ric = 0` it follows from Thm 2.6, due to Choquet-Bruhat (1952) and cited here, not proved. The
-argument from Thm 2.6 as printed is:
+argument from Thm 2.6 as printed is in Lean, `CommonDevelopment.localUniqueness` (`Lorentz/InitialData.lean`), but for the constraint
+equations, which are not defined in the package:
 
 1. `A ⊆ M` and `B ⊆ N`, with the restricted metrics, are vacuum, globally hyperbolic, and have the Cauchy surface `Sig`;
    they are connected, since `Sig` is and every point is on a timelike curve that meets it, hence second countable
@@ -56,7 +57,7 @@ In every dimension it is a theorem for the flat ones (`localUniqueness_flat`, `V
 
 * `P` speaks of metrics on types of one universe, so `M` and `N` are in one universe.
 * The Ricci-flat metrics are a class `P` of the package, `IsRicciFlat` (`Lorentz/Ricci/Class.lean`). That they have local uniqueness
-  is the argument above, by hand but for step 2, from Thm 2.6, cited.
+  is the argument above, from Thm 2.6, cited.
 * The equivalent hypothesis on the data `(ḡ, k̄)`, with no `φ`, is `LocalUniquenessOfData` (`Lorentz/SecondFundamentalForm/Uniqueness.lean`).
 * `IsDevelopmentOf` asks the Cauchy surface for the piecewise smooth timelike curves and `GloballyHyperbolicOn` for the
   piecewise C¹ causal curves; for a smooth metric these are the paper's (`Lorentz.SmoothCausal.SmoothCurves`).

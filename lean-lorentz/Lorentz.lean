@@ -32,3 +32,5 @@ import Lorentz.CauchyNotions
 import Lorentz.VacuumGeometry
 import Lorentz.Ricci
 import Lorentz.SecondFundamentalForm
+import Lorentz.InitialData
+import Lorentz.CommonDevelopments

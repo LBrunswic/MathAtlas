@@ -34,7 +34,7 @@ spacelike hypersurface (`Lorentz.CauchyNotions`).
 
 ## SCOPE (disclosed)
 
-* The rest of the SCOPE of `VacuumGeometry/JetData` applies: `(ḡ, k̄)` and Theorem 2.6 are not here. For the Ricci-flat
+* The rest of the SCOPE of `VacuumGeometry/JetData` applies: `(ḡ, k̄)` and Theorem 2.6 are not here, but in `Lorentz/InitialData.lean`. For the Ricci-flat
   class see `Lorentz/Ricci/Vacuum.lean`.
 * The maps are smooth, isometric, preserve the time orientation and commute with the maps from `Sig`. They are injective, which is
   stated for the common extension; for the maximal development it is `Causal.CBG.DataDev.IsMorphism.injective`.

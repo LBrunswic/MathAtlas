@@ -6,7 +6,7 @@ import Lorentz.VacuumRestart
 
 Target T-lor-second-fundamental-form (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`), part 3. No label is
 marked. Served: `mghddef:globally_hyperbolic_development_ghd` (`Maximal_GHD2.tex:360`), and the argument « the first jets give
-the same `(ḡ, k̄)` » of `Lorentz/VacuumRestart/LocalUniqueness.lean`, by hand there.
+the same `(ḡ, k̄)` » of `Lorentz/VacuumRestart/LocalUniqueness.lean`.
 
 * `Metric.IsSpacelikeHypersurface.SameDataAt h τM h' τN x`: the hypersurfaces `ι : S → M` and `ι' : S → N` have the same
   induced metric and the same second fundamental form at `x`.

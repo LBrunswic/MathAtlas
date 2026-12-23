@@ -56,7 +56,8 @@ rigidity, since two such maps agree on the image of `M₀`.
 ## SCOPE (disclosed)
 
 * **These are not Theorems 2.7 and 2.8 as printed.** Two developments of the same `(ḡ, k̄)` are developments of one `M₀` only
-  after Theorem 2.6. `VacuumGeometry/JetData` has a form with data on a hypersurface.
+  after Theorem 2.6. `VacuumGeometry/JetData` has a form with a first jet on a hypersurface, `Lorentz/InitialData.lean` one with
+  `(ḡ, k̄)`.
 * « Cauchy surface » is ETT's: met exactly once by every inextensible causal curve. The paper gives no definition; its proofs
   use the inextendible timelike curves, which asks less of the surface (`nullStep_not_isCauchySurface`). For a
   spacelike hypersurface, as `ι(M̄)` is in Def 2.1, the two agree (`Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff`). Here

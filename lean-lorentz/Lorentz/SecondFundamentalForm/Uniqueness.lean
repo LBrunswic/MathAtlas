@@ -20,7 +20,8 @@ marked. Source: Sbierski 1309.7591, Thm 2.6 (`Maximal_GHD2.tex:403–408`):
 1. Nothing for the class: it is `IsRicciFlat`, and it passes to open subsets (`passesToOpens_isRicciFlat`, `Lorentz/Ricci/`).
 2. Def. 2.1 asks that `M` itself is the development, connected, and here it is the
    open subset `A` of `M`. So Thm 2.6 is applied to the manifold `A` with the restricted metric: the data are the
-   same (`sameDataAt_of_isMorOn` for the inclusion), and one needs that `A` is connected, and that `GloballyHyperbolicOn A` and `IsTimelikeCauchyOn A` pass to the manifold `A`. Not proved here.
+   same (`sameDataAt_of_isMorOn` for the inclusion), and one needs that `A` is connected, and that `GloballyHyperbolicOn A` and `IsTimelikeCauchyOn A` pass to the manifold `A`: `isGHD_restrict` and
+   `CommonDevelopment.localUniqueness`, in `Lorentz/InitialData.lean`.
 3. Initial data satisfy the constraint equations. For the data induced by a vacuum metric they follow from the equations of Gauss and
    Codazzi. Neither is in the package; a form of Thm 2.6 that does not ask the constraints does not need them.
 4. The conclusion here is weaker than a CGHD: a morphism near each point. Nothing is needed.
@@ -40,7 +41,7 @@ the converse.
 
 ## SCOPE (disclosed)
 
-* `(ḡ, k̄)` is not given by itself on `Sig`: two hypersurfaces are compared (`SameDataAt`).
+* `(ḡ, k̄)` is not given by itself on `Sig`: two hypersurfaces are compared (`SameDataAt`). It is in `Lorentz/InitialData.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
