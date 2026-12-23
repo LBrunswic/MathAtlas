@@ -1946,13 +1946,14 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:backward_policy"]
-status = "active"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-egf-alpha-conductance", "T-egf-quant-sharp-constants"]
 evidence = "Added by the second planning run of 2026-12-23. The question of LowerBound.lean's SCOPE, 'whether log M is attained by some weights', and a class between edge-symmetric and nothing that can be trained: the author's reversed parameterization (DEC-300 (2)) with its backward softmax frozen to uniform. New file lean-egf/scaffold/EGFScaffold/Quant/SourceHead.lean; imports EGF.Alpha.Conductance, EGF.Quant.SharpConstants, EGF.BackwardPolicy. Setting: lam a probability, moves lam-preserving and closed under inversion by bar, w_{bar i} = w_i > 0 of sum 1, P the constant-weight operator, ‖P‖ ≤ c = 1 − g on L²₀. (1) THE CLASS: V : X → (0, ∞) measurable and bounded, PV(x) = Σ_i w_i V(Φ_i x), α_i(x) = w_i V(Φ_i x)/PV(x), f_out = PV. Then the density of F_out π is V exactly (at y: Σ_i (α_i f_out)(Φ_i⁻¹ y) = Σ_i w_i V(y)), so f_in* = V, the backward weights are the constants w, and the flow-matching defect is f_init + V − PV − f_term, linear in V. (2) REVERSIBLE: c_i(x) = w_i V(x) V(Φ_i x) is edge-symmetric and gives these α (IsConductanceFamily, Conductance.lean:90), so λ̂ ∝ V · PV · lam is invariant, and for 0 < m ≤ V ≤ m' normGap_condKernel_of_weights (:610) gives a gap of at least g (m/m')², up to the way that lemma reads the weights (a w_i ≤ c_i ≤ A). For uniform w the policy is the softmax of the scores log V(Φ_i x) of the DESTINATIONS. (3) UNIVERSAL FROM F_init = lam: f = f_term bounded by M, u_t = P^t f, V = a + Σ_{t<T} u_t with a > 0. Then PV = a + Σ_{1≤t≤T} u_t and the defect is 1 − u_T, of L¹ norm ≤ c^T √(M − 1); F_out has mass a + T. With T = ⌈log(√(M − 1)/ε)/g⌉ (1 ≤ M, ε ≤ √(M − 1)) main_quantitative_sampling (Sampling.lean:1678) gives 𝔼τ ≤ 1 + 2ε + a + T and TV(s_τ, F_term) ≤ 2ε. Bounds: a ≤ V ≤ a + TM. V is continuous when f is. (4) NUMBERS, minimal four moves, every paired translation (IsPairedTranslation), g = 1807/94400, ε = 1/100: T = 298 at M = 10 and 421 at M = 1000 (2961 and 421001 for the uniform-weight construction). At M = 1000 this is below what ANY uniform-weight flow needs for the centred square at zero translations, 3912 (T-egf-quant-uniform-cost (2)); at M = 10 it is not, and T-egf-quant-exact-steering's 16.34 is the better bound. (5) COROLLARY: the family {(α_V, PV lam)}, V bounded, measurable and bounded below, is ε-universal for F_init = lam, the case of imitation learning; for a general F_init the defect F_init − u_T does not vanish, so do not claim it. CHECKED BY THE PLANNER on 500 random symmetric chains of 4 to 19 states: f_in* = V, the defect 1 − u_T, detailed balance for V · PV and the mass a + T, all to 2e−14. SCOPE to disclose: V depends on the target; no claim on training; the gap in (2) is tiny for concentrated targets (m/m' of order a/(TM)) and is not what (3) uses. No corrections entry."
 added = "2026-12-23"
 proposed_by = "egf-planner (planning run of 2026-12-23, second)"
+commit = "c023ab12"
 
 
 [[target]]
@@ -1962,13 +1963,14 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:sampling_theorem"]
-status = "active"
+status = "done"
 owner = "closer"
 priority = 9
 depends = ["T-egf-quant-uniform-cost", "T-egf-quant-exact-steering"]
 evidence = "Added by the second planning run of 2026-12-23. Settles 'is O(log(1/ε)/gap) the right order' (SYNTHESIS.md, V5) for a fixed policy: with T-egf-quant-uniform-cost (3) the order is M log(1/ε) on both sides. New file lean-egf/scaffold/EGFScaffold/Quant/UniformLog.lean. By hand, the planner's. (1) DUAL BOUND, any symmetric P (P = its transfer) with ‖P₀‖ ≤ c = 1 − g, F_init = lam: let δ be a bounded probability density, D' ≥ 1, 0 < β < 1, v = Σ_t β^t (P^t δ − 1), so v = δ − 1 + βPv, v ≥ −1/(1 − β) and ∫v = 0; put v̄ = min(v, D'). Then Pv̄ − v̄ ≤ 1 + (1 − β)D': where v < D', v ≥ −1 + βPv̄; where v ≥ D', Pv̄ ≤ D'. For ψ = −v̄, bounded, Dynkin's identity up to τ gives (1 + (1 − β)D')(𝔼τ − 1) ≥ ∫ψ dF_init − 𝔼ψ(s_τ) ≥ 𝔼v̄(s_τ) (as ∫v̄ ≤ 0) ≥ ∫v̄ dν − ε(D' + 1/(1 − β)) when TV(s_τ, ν) ≤ ε. Prove Dynkin at τ ∧ n and let n → ∞. (2) THE SQUARE: ν = M 1_B lam, B of half-side r, 4r² = 1/M; δ the normalized indicator of the square of half-side 2^{−k}r, so D := sup δ = 4^k M. S^{±1} keep the sup norm and T^{±1} at most double it, so the chain started in the small square is in B for its first k + 1 states. With D' = ND and 1 − β = 1/D': split v at N; the head is ≤ D' and its integral against ν is ≥ β^N M(k + 1) − N, β^N ≥ 1 − 1/D; the tail has L² norm ≤ c^N √D/g, and √M times it is ≤ 1 for N = ⌈log(2^k M/g)/g⌉. So 2(𝔼τ − 1) ≥ (1 − 1/D) M(k + 1) − N − 1 − 2εND. (3) CONCLUSION: N grows by (log 2)/g ≈ 36.3 per unit of k, so for M ≥ 37 the right side grows with k; with k the largest integer such that εND ≤ 1, k ~ ½ log₂(1/ε), and 𝔼τ ≥ c(M − 37) log(1/ε) − C(M) with explicit constants, the closer's. Corollary: for such M no flow with this policy is exact in finite mean time for this explicit pair (a constructive companion of Quant/Exact.lean's non-constructive (4)). Optional: the walk with weight η/2 on T^{±1} and (1 − η)/2 on S^{±1}: its gap is ≥ 2ηg by convexity and at least k/η states are spent in B on average, so the order is M log(1/ε)/gap uniformly in η ≤ ½. (4) THE TABLE, one theorem at the same data (minimal four moves, zero translations, the square, M = 10): uniform weights within 1/100 need ≥ 31.68; state-dependent weights are exact with ≤ 16.34. CHECKED BY THE PLANNER: the exact dual identity on random chains (equality attained to 1e−8); on (ℤ/331)², M ≈ 10, the dual bound with truncated Green functions of small squares gives 158, 288, 402, 529, 634 at ε = 0.1, 0.03, 0.01, 0.003, 0.001 against least-lift upper values 590, 692, 771, 821, 848 (the lattice saturates near its spacing); at M ≈ 100, 2375 to 6790 against 6430 to 7436. The threshold 37 comes from the crude count in (2), not from the truth: the lattice shows the growth at M = 10. Planned, not ready: it needs the two targets above for (4), and it is worth doing only if they graduate as stated."
 added = "2026-12-23"
 proposed_by = "egf-planner (planning run of 2026-12-23, second)"
+commit = "c023ab12"
 
 
 [[target]]
