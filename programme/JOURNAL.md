@@ -1838,3 +1838,17 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - binders: ers-predictability 28, 27, 6; sbierski-mghd 19, 19, 9; sbierski-schwarzschild 30, 30, 4
 - ladder: 474/474 pairs. gates: lean-causal ✓, lean-lorentz ✓ (2940 strict declarations), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
 - next: T-loc-vacuum-geometry; a planning run
+
+## 2026-12-23 · wave of 7 · T-loc-vacuum-geometry, T-lor-ricci, T-lor-second-fundamental-form, T-lor-cauchy-notions, T-loc-vacuum-initial-data, T-abs-gluing-pre-lines (and T-lor-constraints, active)
+- T-loc-vacuum-geometry (layer 3): Causal.CBG.Geometry for a class of smooth metrics that is local, passes to open subsets and has local uniqueness; the common extension and the maximal development, over a spacetime and for the first jet along the Cauchy surface. For flat metrics nothing is assumed on the class.
+- T-lor-ricci (layer 3): the Ricci tensor, a tensor, natural; Ricci-flat metrics are such a class; checked against warped metrics in dimension four; Kasner is Ricci-flat and not flat.
+- T-lor-second-fundamental-form (layer 3): k̄, natural; same (ḡ, k̄) if and only if same first jet up to a diffeomorphism near the hypersurface.
+- T-lor-cauchy-notions (layer 3): for an embedded spacelike hypersurface of a globally hyperbolic spacetime, the Cauchy surfaces of the timelike curves are ETT's. Evidence for OQ-184 and OQ-114.
+- T-loc-vacuum-initial-data (layer 3): Sbierski 1309.7591 Theorems 2.7, 2.8, 3.4, 3.6 and 3.13 for vacuum data (ḡ, k̄) given on the manifold. Cited: the second half of his Theorem 2.6, and for Theorem 2.8 also that the data have a development. Unmarked: OQ-186 is the author's.
+- T-abs-gluing-pre-lines (layer 1, exclusive): group 3 of 6, fifteen sites, no statement changed.
+- Four modules were written by auditors (the notions of Cauchy surface, the vacuum class, the initial data, the common developments), each then read by another agent.
+- A finding against the paper was withdrawn by the audit: Sbierski does say (l.501) that an open subset of a vacuum spacetime is one.
+- binders: ers-predictability 28, 27, 6; sbierski-mghd: see binder.py status; sbierski-schwarzschild 30, 30, 4
+- ladder: 474/474 pairs. gates: lean-causal ✓, lean-lorentz ✓ (3618 strict declarations), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
+- asked of the author: OQ-186 (vacuum as the Ricci-flat class, Theorem 2.6 cited)
+- next: T-lor-constraints; a planning run
