@@ -41,7 +41,7 @@ part of the construction of the tachyon of § 3.7; the singular lines `c`, `c₊
   **`GX.adsTachyon_printed`**.
 * **`Z = W`** (`GX.adsTachyonW`, `a = ζ`, `b = 0`, `2δ ≤ ζ`): `γ₀` below `P₁`, the identity
   above; the same clauses, **`GX.adsTachyonW_printed`** (the regular part of `ℬ`; its comparison
-  with `adsBTZ` is not asked).
+  with `adsBTZ` is `GX.BBS.AdSBTZRegularPart`).
 * **The bound `2δ ≤ ζ` for `W` is needed**: for `ζ < 2δ` the shift collides
   (`GX.adsTachyonShiftW_collide`), so `j₁` is not injective (N29 § 2 takes `0 < δ ≤ ζ`).
 * **Instance** (`GX.adsTachyon_instance`, `φ₁ = 0`, `ζ = 1`, `δ = 1`): the point `p` of

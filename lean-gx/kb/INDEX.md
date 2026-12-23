@@ -1019,3 +1019,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1014](entries/1014-read-a-chart-structure-embedding-as-an-h.md) | pattern | Read a chart-structure embedding as an HS one by naming the implicit structures |
 | [1015](entries/1015-place-a-band-point-relative-to-the-cut-l.md) | pattern | Place a band point relative to the cut leaf by comparing its fixed label with the exit arc |
 | [1016](entries/1016-posposleafcover-dsband-is-posposcausal-r.md) | pattern | PosposLeafCover.dsBand is PosposCausal.region for any u₀ and P |
+| [1017](entries/1017-a-map-out-of-a-glued-chart-structure-is.md) | pattern | A map out of a glued chart structure is an IsIso by isIso_of_eventually_eq |
+| [1018](entries/1018-adsbtzdomain-is-a-def-coe-rewrites-fail.md) | pattern | AdSBTZDomain ζ is a def: coe rewrites fail after a composition typed on adsGeodOpens |

@@ -1,0 +1,38 @@
+{
+  "target": "T-bbs-ads-btz-regular-part",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:open_domain_intersection_future",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, status partial: correct. Only l.1382-1383 (and l.1385-1386 as a corollary) audited. (a) adsTachyonW unfolds to Z = adsBTZW = E with rapidity in ]phi1, phi1+zeta[, glued along strip minus P1 by gamma0 below P1 and the identity above; its picture is a quotient map from W, P1, P2 identifying exactly p with gamma0 p (DEC-280 (a)). adsGeodDomain is by definition I+(c) inter I-(c+) at the geodesic of record (DEC-275 (b)). adsBTZ is the quotient of adsCoverStructure restricted to E by the lifts of gamma0^n. (b) IsIso at kappa = -1 reads in all charts as an element of kGroup (-1) 2: preserves kForm, kMetric on tangent vectors, det = 1, time orientation. It gives a local isometry of the AdS metrics in charts and, with the homeomorphism, the printed 'isometric' plus both orientations; the REPORT's 'stronger' and 'no metric tensor' wordings are fair. (c) Phi is a global Homeomorph with values on W, strip and closure as stated; adsTachyonW_closed_quotient is an iff and states the 'only identifications' claim. (d) Independence of phi1 and delta is at a fixed zeta, disclosed in SCOPE (d) and the REPORT. (e) Hypotheses satisfiable; the instance phi1 = 0, zeta = 1, delta = 1/2 is concrete, two distinct points on P1 and P2 with one orbit, and a third point in another orbit. (f) No name clash in GX, GXScaffold or lean-causal/Causal."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard"
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZRegularPart.lean:64 and :70-78",
+      "what": "The normalisation to the geodesic of record is marked with a check in the checklist, and SCOPE has no item for it. The strict neighbours mark it as normalised (AdSDomainGeodesic) or list it in SCOPE (AdSBTZQuotient (c), AdSBTZFundamental (c)); the reduction of a general c to adsInstLift is not in the library. It is disclosed in the row and in the REPORT, but not as a limit.",
+      "fix": "Mark the row as normalised (DEC-275 (b)) and add a SCOPE item: everything is at c = adsInstLift; no transport to an arbitrary space-like geodesic."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZRegularPart.lean:11-13",
+      "what": "'only the second sentence of that remark (l.1382-1383) is proved here' is inexact: the sentence at l.1382-1383 is the third of the remark ('Let E...', 'Observe that...', 'In other words...'), and the file also proves l.1385-1386 for the regular part (adsBTZRegularAnnulusHomeo).",
+      "fix": "Write: only the sentence 'In other words...' (l.1382-1383) and, as a corollary, l.1385-1386 are proved here. REPORT.json, findings[0], has the same 'second sentence'."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZRegularPart.lean:99-113",
+      "what": "SingularChartStructure.isIso_of_eventually_eq restates the locality of IsIso, which strict GX already has as isIso_of_locally_eqOn (GX/BBS/CommonSubExtension.lean:156, for SingularKStructure, with EqOn on the source of the local isomorphism). The new lemma has a slightly weaker hypothesis (eventual equality) and a general (G, X); the names differ, so there is no clash. REPORT.json lists it in extra_decls and kb_proposals without mentioning the existing one.",
+      "fix": "Name the existing lemma in the docstring; no change to the proof is needed."
+    }
+  ]
+}

@@ -62,10 +62,10 @@ standard axioms only; imports the strict `GX.BBS.KStructureQuotient`, `GX.BBS.Ad
 
 ## SCOPE (disclosed)
 
-* **(a) Not here** (roadmap « Not asked »): the fundamental domain `W̄ ∖ P₁` (`P₁`, `P₂`, `W` are
-  not built), the singular spacetime `ℬ` and the isometry of its regular part with `E/⟨γ₀⟩`, a
-  Causality on the quotient.
-* **(b) Optional, not done**: « homeomorphic to the product of the annulus by the real line »
+* **(a) Not here** (roadmap « Not asked »): the fundamental domain `W̄ ∖ P₁`
+  (`GX.BBS.AdSBTZFundamental`), the isometry of the regular part of `ℬ` with `E/⟨γ₀⟩`
+  (`GX.BBS.AdSBTZRegularPart`), the singular spacetime `ℬ`, a Causality on the quotient.
+* **(b) Not here** (`GX.BBS.AdSBTZTopology`): « homeomorphic to the product of the annulus by the real line »
   (l.1385–1386). The invariants `(x₀, y₁, φ)` identify `E` with `{x₀² − y₁² < 1} × ℝ` and the
   quotient with `{x₀² − y₁² < 1} × S¹`; the homeomorphism is not built.
 * **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).
