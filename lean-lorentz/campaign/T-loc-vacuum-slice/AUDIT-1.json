@@ -1,0 +1,104 @@
+{
+ "target": "T-loc-vacuum-slice",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on SliceLevel.lean and Probe.lean: exit 0, no warning. #print axioms on all 25 declarations named in REPORT.json: nothing beyond propext, Classical.choice, Quot.sound. No lake build, as dispatched. The edits below were applied to a scratch copy, which compiles; REPORT.json stays valid JSON."
+ },
+ "checks": {
+  "1_statement": "Matches the title and Maximal_GHD2.tex:662-693. J⁺(S), J⁻, (3.10), the causal convexity of W and the acausality of the level in W are read in M; ≪ and τ_q in the convex V. V is convex with closure in O and W ⊆ V is causally convex: the title's 'convex W' is V, disclosed. exists_regularLevel: class C^{m+1}, spacelike tangents, range exactly {r ∈ W ∩ I⁺(S) | τ_q(r) = c}; r₀ is in it by point_mem, point_mem_Iplus, point_eq. The past form gives a hypersurface too (audit probe).",
+  "2_abstract": "IsPastSeparation is inhabited (isPastSeparation) and has no metric. lt_of_lt is not redundant: ≪ is not known irreflexive. f ≤ 0 off I⁻_V(q) is all that is used. Part 1 compiles alone on Causal.CorrespondingSpacelike and Causal.ErsUniqueness. exists_level_of_subset_Iplus is the choice of Σ in ERS Step 4, with U₁ as M; its hypotheses were shown satisfiable together in Minkowski space (audit probe). The hypersurface half of Step 4 is elsewhere: finding.",
+  "3_hypotheses": "CompactSlabs ⊤ S is explicit. IsTimelikeCauchyOn follows from ETT's IsCauchySurfaceOn for every class m ≠ 0. exists_isSlice_of_causallyConvexIn asks U causally convex, S ⊆ U, hsep, CompactSlabs, all used. Not said: S Cauchy in M is an addition to the title; second countability is needed to discharge CompactSlabs. Findings.",
+  "4_findings_on_source": "Both true and fair, as steps left unsaid in a correct proof. l.682: the maximum is over J⁺(ι(M̄)), so the prolonged geodesic must stay there; r₀ ∉ U ⊇ S gives it, without circularity. l.664-674: (GivenByExp) needs q ∈ W; the argument given is right. The proof of Lemma 3.11 (l.653) does note γ((0,ε]) ⊆ U^c, so only the remark that q is in the set, hence in W, is missing.",
+  "5_instance": "minkowski_halfSpace_hypotheses proves every causal hypothesis; ∂U = {t = a} is nonempty (Probe). The Probe's C² case typechecks with ETT's Cauchy surfaces.",
+  "6_consumer": "exists_cauchy_slice_future (live scaffold), its statement copied as a hypothesis for the causality of a C² metric, applies at r₀ with point_mem_frontier, Iplus_subset_Jplus point_mem_Iplus and spacelike.1, for any neighbourhood of r₀ (audit probe, typechecked). The consumer needs besides: M second countable, ETT's IsCauchySurface for S in M and in U (stronger than IsTimelikeCauchyOn), and lean-lorentz's Causal pin moved past that theorem. The definitions it uses are the same files in the pin and live.",
+  "7_scope": "git status shows nothing of this target outside SliceLevel.lean and its campaign directory; the other changes belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SliceLevel.lean:38",
+   "what": "The row says only 'weakened'. That S is a Cauchy surface of M is not in the target's title: it is an addition, justified by both papers (M, resp. U1, is a GHD of the data on S), and has to be said.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SliceLevel.lean",
+   "old": "⚠ weakened: `S ⊆ U` is a Cauchy surface of `M` and of `U` for the inextendible",
+   "new": "⚠ added: `S` is a Cauchy surface of `M` too, as in both papers (`M` is a development of the same data). ⚠ weakened: Cauchy for the inextendible"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-loc-vacuum-slice/REPORT.json (hypotheses, second row)",
+   "what": "Same omission in the REPORT.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-vacuum-slice/REPORT.json",
+   "old": "\"here\": \"weakened\",\n   \"note\": \"S ⊆ U and S is IsTimelikeCauchyOn of M and of U; global hyperbolicity of U not used.",
+   "new": "\"here\": \"weakened, and S Cauchy in M added\",\n   \"note\": \"S ⊆ U and S is IsTimelikeCauchyOn of M and of U; that it is one of M is not in the title but is the setting of both papers (M is a development of the same data). Global hyperbolicity of U not used."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SliceLevel.lean:40",
+   "what": "T-abs-compact-slabs also asks M second countable, which is not a hypothesis here, and it does not cover a surface that is only IsTimelikeCauchyOn, the hypothesis of exists_isSlice; the REPORT says the second, the module neither. Also only one half of CompactSlabs is used.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SliceLevel.lean",
+   "old": "T-abs-compact-slabs proves it for ETT's Cauchy surfaces |",
+   "new": "T-abs-compact-slabs proves it for ETT's Cauchy surfaces, on a second countable `M`; for a surface that is only `IsTimelikeCauchyOn` it stays owed. Only the half `J⁻(x) ∩ J⁺(S)` is used (the other half in the past form) |"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-loc-vacuum-slice/REPORT.json (hypotheses, fourth row)",
+   "what": "Second countability missing.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-vacuum-slice/REPORT.json",
+   "old": "T-abs-compact-slabs proves it for ETT's IsCauchySurface; for",
+   "new": "T-abs-compact-slabs proves it for ETT's IsCauchySurface on a second countable M (not assumed here); for"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SliceLevel.lean:115",
+   "what": "The docstring reads as if the three listed facts were all the hypotheses. S ⊆ U, the neighbourhood hypothesis hsep and the chronal past neighbours are asked too, and hsep is the very point the source leaves unsaid.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SliceLevel.lean",
+   "old": "J⁺_A(S)` is compact, lies in `V`, and contains a point `p ≪_V q`. Then",
+   "new": "J⁺_A(S)` is compact, lies in `V`, and contains a point `p ≪_V q`; `S ⊆ U`; `J⁺_A(S)` is a neighbourhood of its points in\n`V ∖ S`; `C` has chronal past neighbours. Then"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SliceLevel.lean:167",
+   "what": "False as written: r ∈ J⁺_A(S) is a hypothesis too (hrS), needed for ERS's equality.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SliceLevel.lean",
+   "old": "set `U`. No other hypothesis; `spacelike_iff`",
+   "new": "set `U` that is in `J⁺_A(S)`. `U` is not asked to be causally convex; `spacelike_iff`"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SliceLevel.lean:215",
+   "what": "ERS's Step 4 also says that Σ is a smooth spacelike hypersurface. This theorem gives the choice of the level only; the module and the REPORT present it as Step 4 without saying so.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SliceLevel.lean",
+   "old": "and `S` is any subset of `U`. (`M` is their `U₁`.) -/",
+   "new": "and `S` is any subset of `U`. (`M` is their `U₁`.)\nThat the level is a spacelike hypersurface is not in this statement: it is `tauLevel_isSpacelikeHypersurface`. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-loc-vacuum-slice/REPORT.json (item 1 bis)",
+   "what": "Same in the REPORT.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-vacuum-slice/REPORT.json",
+   "old": "No causal convexity of U or V, no Cauchy surface. M is ERS's",
+   "new": "No causal convexity of U or V, no Cauchy surface. That the level is a spacelike hypersurface, also in Step 4, is not in this statement: Lorentz.tauLevel_isSpacelikeHypersurface gives it. M is ERS's"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-loc-vacuum-slice/REPORT.json (package)",
+   "what": "The package is lean-lorentz.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-vacuum-slice/REPORT.json",
+   "old": "\"package\": \"T-loc-vacuum-slice\"",
+   "new": "\"package\": \"lean-lorentz\""
+  }
+ ]
+}

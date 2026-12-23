@@ -35,6 +35,9 @@ protocol) before writing a file.
 | `Lorentz.TimeSeparation.*` | the time separation τ_q(r) in a convex set: C^{m+1} on the chronological past of q (C² for a C² metric), with gradient the unit initial velocity of the geodesic from r to q; 0 on the light cone; the greatest length of the causal C¹ arcs of the set from r to q; acausal level sets |
 | `Lorentz.ExtendIsometry.*` | Sbierski 1309.7591 Lemma 3.8: an isometric embedding of a common development extends smoothly to the corresponding boundary points; inextendible timelike curves and `IsTimelikeCauchyOn`; the maximal geodesic |
 | `Lorentz.Hypersurface.*` | spacelike hypersurfaces: unit normal, level sets, locally acausal; Sbierski Corollary 3.2: two time-orientation-preserving isometric immersions, of two open sets with the same Cauchy surface as the spacetime, that agree on it agree on the intersection |
+| `Lorentz.SecondCountable` | Geroch's theorem: a connected Hausdorff manifold of finite dimension with a C² Lorentzian metric is second countable; the field `secondCountable_of_cauchy` of `Causal.CBG.Geometry` |
+| `Lorentz.SliceLevel` | the spacelike slice at a boundary point with (3.10) (Sbierski 1309.7591, proof of Theorem 3.6; ERS 1802.03020, Theorem 4.64, Step 4): a level of the time separation in a convex set, in a globally hyperbolic spacetime with compact slabs |
+| `Lorentz.QuasilinearNesting` | the metric `g(u, du)` of a quasilinear wave equation: in the subluminal case its causal curves are causal for Minkowski's metric, and it is causal; the slope-δ cone of (4.87) inside its cones; ERS Lemma 4.86 as printed, and Lemma 4.72 for an m-acausal `S` |
 
 ## Conventions
 

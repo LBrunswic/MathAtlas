@@ -1,0 +1,357 @@
+{
+ "target": "T-loc-quasilinear-nesting",
+ "auditor_round": 4,
+ "verdict": "minor",
+ "recommendation": "keep the mark",
+ "audited_md5": "4becbc6ff06231aec6c18315dbfd9f1f",
+ "labels": [
+  {
+   "label": "erslem:PropertyTimelike",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The statement of ers_lemma_4_86_printed is word for word the one of AUDIT-2; only its proof changed (through MeetsTimelikeCurves). Hypotheses: (4.87) as printed, S in U1 and in {x0 = 0}, S met in exactly one point by every inextendible timelike curve. Conclusion: (4.83) clause by clause."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the graduated module, and on a scratch copy with the replacements: rc 0. Axioms of the four declarations: propext, Classical.choice, Quot.sound. No lake build."
+ },
+ "independence": "The proofs around ers_lemma_4_86_printed were first written by the auditor of round 2, who is also this auditor; AUDIT-3, by another auditor, is the independent check of that theorem. The three declarations of round 3 are checked here by someone who did not write them.",
+ "checks": {
+  "1_new_lean": "ers_lemma_4_86_timelike: MeetsTimelikeCurves asks that S meet the inextendible timelike curves that are C^n on the whole interval, so fewer curves than IsTimelikeCauchyOn and 'meets' for 'meets once'; IsTimelikeCauchyOn.meetsTimelikeCurves proves the implication, so the theorem is stronger than in round 2. TimeOrientation.isTimelikeCauchyOn_of_ambient: true, for n not 0; ETT's Cauchy surface of W for the ambient causality is one for the timelike curves of the manifold W. An auditor probe derives the conclusion of ers_lemma_4_86_printed from the Cauchy hypothesis of ers_lemma_4_86 with it. instance_ers_lemma_4_86_printed: every hypothesis is discharged for the slab with S = {t = 0}, every d, and (1, 0) is in the boundary of U1 minus the boundary of S, so the theorem is not vacuous. It uses n = 1, a stronger Cauchy property than n = infinity.",
+  "2_header": "Header, checklist and SCOPE are true. Three docstrings below are stale or unwrapped.",
+  "3_texts": "Curation row erslem:PropertyTimelike: true. l.1168: the TeX has '(x^0, f^+(x)) not in U_1 for x^0 >= f^+(x)', a typo for (x^0, x). l.1160: 'It thus follows that t_0 != 0' does need the vertical projection to S, so (4.87) and the Cauchy property; a precision, not an error. binder.toml: the row's edge_note and note, the comments on the models and on the nestings, and row 4.75's open_reason were stale. kb 0023 and 0024 are true; 0022 omits two hypotheses. README: two rows made precise; SecondCountable is right.",
+  "4_binder": "Nine rows cite the target id in `by`; replacements below, `proves` unchanged in each. All names resolve in Lean (#check with import Lorentz)."
+ },
+ "binder_rows": [
+  {
+   "label": "erslem:sep_lemma",
+   "proves": "proves = [\"curve_nested\"]",
+   "by": "by = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\"]",
+   "proves_stays_true": true,
+   "why": "proves (curve_nested) stays true through T-loc-born-infeld-ghds, which must stay: curveNestedOn_minkowski needs the Born-Infeld metric subluminal, not in Lean, and says nothing of the superluminal half."
+  },
+  {
+   "label": "ersthm:ThmNonUniqueness",
+   "proves": "proves = [\"curve_nested\"]",
+   "by": "by = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\"]",
+   "proves_stays_true": true,
+   "why": "As erslem:sep_lemma: proves stays true, T-loc-born-infeld-ghds stays."
+  },
+  {
+   "label": "ersrem:note_two_ghds_constructed",
+   "proves": "proves = [\"curve_nested\", \"causally_arc_connected\"]",
+   "by": "by = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"T-loc-quasilinear-reading\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "proves_stays_true": true,
+   "why": "proves stays true: curve_nested by the name once the Born-Infeld metric is shown subluminal (T-loc-born-infeld-ghds stays), causally_arc_connected still through T-loc-quasilinear-reading. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it."
+  },
+  {
+   "label": "erslem:two_ghds_subluminal_quasilinear",
+   "proves": "proves = [\"curve_nested\"]",
+   "by": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.curveNestedOn_minkowski_or_dual\", \"Lorentz.Quasilinear.ers_lemma_4_72\"]",
+   "proves_stays_true": true,
+   "why": "proves = [curve_nested] stays true and is now wholly in Lean, for any time orientation on a connected U. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it."
+  },
+  {
+   "label": "erscor:CorUniqueSub",
+   "proves": "proves = [\"curve_nested\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]",
+   "by": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]",
+   "proves_stays_true": true,
+   "why": "proves stays true: curve_nested by the name, the rest by the other targets. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it."
+  },
+  {
+   "label": "ersrem:us_remark_better_bounds",
+   "proves": "proves = [\"curve_nested\"]",
+   "by": "by = [\"Lorentz.TimeOrientation.ambientCausality_curveNestedOn_of_cones\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\"]",
+   "proves_stays_true": true,
+   "why": "proves = [curve_nested] stays true and is now wholly in Lean: C_g in C_b for a bound given by a metric on R^{d+1}, and C_g in C_m."
+  },
+  {
+   "label": "ersrem:RemMGHD",
+   "proves": "proves = [\"curve_nested\", \"causally_arc_connected\"]",
+   "by": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-reading\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "proves_stays_true": true,
+   "why": "proves stays true: curve_nested by the name, for solutions oriented by m (exists_timeOrientation gives that orientation). The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it."
+  },
+  {
+   "label": "ersthm:ThmMUGHD",
+   "proves": "proves = [\"curve_nested\", \"inextensible_nested\", \"causally_arc_connected\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]",
+   "by": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-inextensible\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]",
+   "proves_stays_true": true,
+   "why": "As ersrem:RemMGHD; inextensible_nested stays T-loc-quasilinear-inextensible's. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it."
+  },
+  {
+   "label": "ersthm:consider_subluminal_quasilinear_wave",
+   "proves": "proves = [\"curve_nested\", \"inextensible_nested\", \"causally_arc_connected\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]",
+   "by": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-inextensible\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]",
+   "proves_stays_true": true,
+   "why": "As ersthm:ThmMUGHD. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/QuasilinearNesting.lean:983 (exists_mem_of_affine)",
+   "what": "The hypothesis is now MeetsTimelikeCurves; S need not be a Cauchy surface.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/Lorentz/QuasilinearNesting.lean",
+   "old": "with future timelike velocity meets a timelike Cauchy surface. -/",
+   "new": "with future timelike velocity meets every `S` that `MeetsTimelikeCurves`. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/QuasilinearNesting.lean:1096 (SlopeTimelike.boundaryGraph)",
+   "what": "Same.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/Lorentz/QuasilinearNesting.lean",
+   "old": "/-- **ERS Lemma 4.86 for the timelike notion of a Cauchy surface**, any norm on the space. -/",
+   "new": "/-- **ERS Lemma 4.86 for an `S ⊆ {t = 0}` that meets the inextendible timelike curves**, any norm on the\nspace. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/QuasilinearNesting.lean:1301 (ers_lemma_4_86_timelike)",
+   "what": "Unwrapped line of 175 characters.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/Lorentz/QuasilinearNesting.lean",
+   "old": "is C^n on its whole interval, for any `n` (what the paper's proof uses, `ghd_02_19.tex:1162`). Neither the connectedness of `S` nor global hyperbolicity is used. -/",
+   "new": "is C^n on its whole interval, for any `n` (what the paper's proof uses, `ghd_02_19.tex:1162`). Neither the\nconnectedness of `S` nor global hyperbolicity is used. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json:109 (item 5)",
+   "what": "The two declarations of the instance of the marked theorem are not listed.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json",
+   "old": "    \"Lorentz.Quasilinear.exU_not_propertyTimelike_top\"\n   ],",
+   "new": "    \"Lorentz.Quasilinear.exU_not_propertyTimelike_top\",\n    \"Lorentz.Quasilinear.exTime_isTimelikeCauchyOn\",\n    \"Lorentz.Quasilinear.instance_ers_lemma_4_86_printed\"\n   ],"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json:145 (orientation note)",
+   "what": "False for ers_lemma_4_86_printed and _timelike, which ask no connectedness.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json",
+   "old": "In the two ERS lemmas preconnectedness of U is derived from S preconnected and Cauchy.",
+   "new": "In ers_lemma_4_72 and ers_lemma_4_86 preconnectedness of U is derived from S preconnected and Cauchy; ers_lemma_4_86_timelike and _printed take any orientation and ask no connectedness."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json:178 (notes)",
+   "what": "The module is graduated and both are done.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json",
+   "old": " At graduation: README row, Lorentz.lean import.",
+   "new": " Graduated to Lorentz/QuasilinearNesting.lean on 2026-12-23."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md:40 (QuasilinearNesting)",
+   "what": "Reads as an equality of the two classes of causal curves; the nesting is one way.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/README.md",
+   "old": "its causal curves are Minkowski's in the subluminal case;",
+   "new": "in the subluminal case its causal curves are causal for Minkowski's metric, and it is causal;"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md:39 (SliceLevel)",
+   "what": "The global hyperbolicity of the spacetime is assumed and not said.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/README.md",
+   "old": "a level of the time separation in a convex set, for compact slabs |",
+   "new": "a level of the time separation in a convex set, in a globally hyperbolic spacetime with compact slabs |"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/kb/entries/0022-second-countability-from-the-metric.md:7 (the lemma)",
+   "what": "The lemma also asks that the space be preconnected and locally second countable; as written the entry states a false criterion.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/kb/entries/0022-second-countability-from-the-metric.md",
+   "old": "for another structure, secondCountableTopology_of_isLindelof_reach needs only a Lindelof set F p per point with q in F p for all p near q.",
+   "new": "for another structure, secondCountableTopology_of_isLindelof_reach: in a preconnected space where every point has a second countable open neighbourhood, it needs only a Lindelof set F p per point with q in F p for all p near q."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/ledger/ledger.toml:4 (header)",
+   "what": "The ledger now has a second Lean root.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/ledger/ledger.toml",
+   "old": "# T-pkg-ers-predictability), as DEC-34 for Barbot. Its Lean home is `lean-causal/` (Causal /\n# CausalScaffold), shared",
+   "new": "# T-pkg-ers-predictability), as DEC-34 for Barbot. Its Lean homes are `lean-lorentz/` (Lorentz, layer 3:\n# the metric g(u, du); a [[lean.extra]] root) and `lean-causal/` (Causal / CausalScaffold), the latter shared"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/curation.toml:6 (header)",
+   "what": "Stale since erslem:PropertyTimelike is marked in lean-lorentz.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "rewritten. Its Lean home is lean-causal/ (Causal, CausalScaffold). At wave 0 no row has a Lean\n# anchor and none is marked.",
+   "new": "rewritten. Its Lean homes are lean-causal/ (Causal, CausalScaffold) and, for layer 3, lean-lorentz/\n# (Lorentz). At wave 0 no row had a Lean anchor; the first marked row is erslem:PropertyTimelike\n# (Lorentz.QuasilinearNesting, 2026-12-23)."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/curation.toml:141 (4.72 decls)",
+   "what": "The lemma for g(u_2, du_2) is in Lean and not cited.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"erslem:two_ghds_subluminal_quasilinear\"\ndecls = [\"Causal.Causality.ers_lemma_4_72\",",
+   "new": "label = \"erslem:two_ghds_subluminal_quasilinear\"\ndecls = [\"Lorentz.Quasilinear.ers_lemma_4_72\", \"Causal.Causality.ers_lemma_4_72\","
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/curation.toml:146 (4.72 notes)",
+   "what": "Layer 3 is built for this row, and OQ-41 is ruled. The row stays partial: S m-acausal for m-achronal, and ETT's Cauchy surfaces, by causal curves.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "Layer 3 for the row's model is not built. Readings open: OQ-41. Second",
+   "new": "Layer 3 is in Lean since 2026-12-23: Lorentz.Quasilinear.ers_lemma_4_72 (lean-lorentz, T-loc-quasilinear-nesting), for the metric g(u_2, du_2). Still partial: S acausal for m where the paper prints achronal (OQ-41 (c), accepted by DEC-161), and S a Cauchy surface in ETT's sense, by causal curves (OQ-184 asks the same question for another paper). Second"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/curation.toml:149 (4.74)",
+   "what": "Same: layer 3's nesting is in Lean.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersrem:us_remark_better_bounds\"\ndecls = [\"Causal.Causality.ers_lemma_4_72\", \"Causal.Causality.CurveNestedOn.trans\", \"Causal.Causality.LeNested.trans_curveNestedOn\", \"Causal.Causality.LeNested.trans\", \"Causal.Causality.ers_lemma_4_72_secondCountable\"]\nextra_lean_files = [\"Causal/ErsSecondCountable.lean\", \"Causal/NestedCausalities.lean\", \"Causal/NestedConverse.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 for the row's model is not built. Deferred: the layer-3 lemmas behind it (the quasilinear model, T-pkg-smooth-lorentz). ",
+   "new": "label = \"ersrem:us_remark_better_bounds\"\ndecls = [\"Lorentz.TimeOrientation.ambientCausality_curveNestedOn_of_cones\", \"Causal.Causality.ers_lemma_4_72\", \"Causal.Causality.CurveNestedOn.trans\", \"Causal.Causality.LeNested.trans_curveNestedOn\", \"Causal.Causality.LeNested.trans\", \"Causal.Causality.ers_lemma_4_72_secondCountable\"]\nextra_lean_files = [\"Causal/ErsSecondCountable.lean\", \"Causal/NestedCausalities.lean\", \"Causal/NestedConverse.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 has the nesting in Lean since 2026-12-23: Lorentz.TimeOrientation.ambientCausality_curveNestedOn_of_cones (lean-lorentz, T-loc-quasilinear-nesting), g(u, du) against any metric with wider cones. Still partial: the improved uniqueness is not stated for g(u, du). "
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:101 (comment on the models)",
+   "what": "Lemma 4.86's layer 3 is now in the package as well.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "but for Lemma 4.86's one-sidedness,\n# in Lean (Causal.Model.QuasilinearOneSided).",
+   "new": "and Lemma 4.86 is\n# closed there (Lorentz.QuasilinearNesting; its causal form is Causal.Model.QuasilinearOneSided)."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:118 (comment on the nestings)",
+   "what": "The target is done and its names are already read in the ambient space, so no reading target is needed for them.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "T-loc-quasilinear-nesting has the curve nestings (subluminal, (4.87)),",
+   "new": "T-loc-quasilinear-nesting (done: Lorentz.QuasilinearNesting) has the curve\n# nestings (subluminal, (4.87)). Its names are about the causality of g(u, du) read in ℝ^{d+1}\n# (Lorentz.TimeOrientation.ambientCausality), as `proves` means them, and C_m is there the causality of\n# Lorentz.minkowskiTime; that it is Causal.minkowski's is T-lor-minkowski-comparison. Then"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:506 (4.86 edge_note)",
+   "what": "Stale: the lemma is marked, and OneSidedBoundary is proved for g(u, du) without a nesting hypothesis.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "from curve_nested of the slope-δ cone and a Cauchy slice, readings disclosed (OQ-73, DEC-162), unmarked (T-loc-quasilinear-one-sided).\"",
+   "new": "from curve_nested of the slope-δ cone and a Cauchy slice, readings disclosed (OQ-73, DEC-162; T-loc-quasilinear-one-sided). Since 2026-12-23 for the metric g(u₁, du₁) itself, from (4.87) as printed (Lorentz.QuasilinearNesting, T-loc-quasilinear-nesting): Lorentz.Quasilinear.ers_lemma_4_86 (S Cauchy in ETT's sense), ers_lemma_4_86_timelike (S meets the inextendible timelike curves), and the marked ers_lemma_4_86_printed, whose conclusion is (4.83) with its chart.\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:507 (4.86 note)",
+   "what": "The proof of record no longer goes through the nesting.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "Its proof is causal once the narrow cone is a nested causality: T-loc-quasilinear-one-sided.\"",
+   "new": "Its proof is causal once the narrow cone is a nested causality: T-loc-quasilinear-one-sided. The nesting is Lorentz.Quasilinear.PropertyTimelike.exists_curveNestedOn; the lemma as printed, Lorentz.Quasilinear.ers_lemma_4_86_printed, uses straight timelike lines and no nesting.\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:511 (4.86 by)",
+   "what": "The form that gives one_sided_boundary (OneSidedBoundary) from the weakest hypothesis on S is ers_lemma_4_86_timelike; ers_lemma_4_86_printed concludes the chart form. `proves` stays true.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"Lorentz.Quasilinear.ers_lemma_4_86\", \"Lorentz.Quasilinear.ers_lemma_4_86_printed\", \"Causal.ers_lemma_4_86_oneSidedBoundary\"]",
+   "new": "\"Lorentz.Quasilinear.ers_lemma_4_86\", \"Lorentz.Quasilinear.ers_lemma_4_86_timelike\", \"Lorentz.Quasilinear.ers_lemma_4_86_printed\", \"Causal.ers_lemma_4_86_oneSidedBoundary\"]"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:428 (4.75 open_reason)",
+   "what": "Stale: the target is done, and its is_causal comes from subluminality, not from (4.62).",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "T-loc-quasilinear-nesting's is_causal needs (4.62).",
+   "new": "Lorentz.Quasilinear.ambientCausality_isCausal needs the equation subluminal."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:252 (erslem:sep_lemma)",
+   "what": "proves (curve_nested) stays true through T-loc-born-infeld-ghds, which must stay: curveNestedOn_minkowski needs the Born-Infeld metric subluminal, not in Lean, and says nothing of the superluminal half.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"T-loc-born-infeld-ghds\", \"T-loc-quasilinear-nesting\"]\n\n[[bind]]\nlabel = \"ersthm:global_theorem\"",
+   "new": "[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\"]\n\n[[bind]]\nlabel = \"ersthm:global_theorem\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:286 (ersthm:ThmNonUniqueness)",
+   "what": "As erslem:sep_lemma: proves stays true, T-loc-born-infeld-ghds stays.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"T-loc-born-infeld-ghds\", \"T-loc-quasilinear-nesting\"]\n\n[[bind]]\nlabel = \"ersrem:note_two_ghds_constructed\"",
+   "new": "[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\"]\n\n[[bind]]\nlabel = \"ersrem:note_two_ghds_constructed\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:296 (ersrem:note_two_ghds_constructed)",
+   "what": "proves stays true: curve_nested by the name once the Born-Infeld metric is shown subluminal (T-loc-born-infeld-ghds stays), causally_arc_connected still through T-loc-quasilinear-reading. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"causally_arc_connected\"]\nby = [\"T-loc-born-infeld-ghds\", \"T-loc-quasilinear-nesting\", \"T-loc-quasilinear-reading\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n\n[[bind]]\nlabel = \"ersprop:PropLocUniqueness\"",
+   "new": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\", \"Lorentz.Quasilinear.minkowskiTime_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"causally_arc_connected\"]\nby = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"T-loc-quasilinear-reading\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n\n[[bind]]\nlabel = \"ersprop:PropLocUniqueness\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:387 (erslem:two_ghds_subluminal_quasilinear)",
+   "what": "proves = [curve_nested] stays true and is now wholly in Lean, for any time orientation on a connected U. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"T-loc-quasilinear-nesting\"]\n\n[[bind]]\nlabel = \"erscor:CorUniqueSub\"",
+   "new": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\", \"Lorentz.Quasilinear.minkowskiTime_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.curveNestedOn_minkowski_or_dual\", \"Lorentz.Quasilinear.ers_lemma_4_72\"]\n\n[[bind]]\nlabel = \"erscor:CorUniqueSub\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:402 (erscor:CorUniqueSub)",
+   "what": "proves stays true: curve_nested by the name, the rest by the other targets. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"T-loc-quasilinear-nesting\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersrem:us_remark_better_bounds\"",
+   "new": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\", \"Lorentz.Quasilinear.minkowskiTime_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersrem:us_remark_better_bounds\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:416 (ersrem:us_remark_better_bounds)",
+   "what": "proves = [curve_nested] stays true and is now wholly in Lean: C_g in C_b for a bound given by a metric on R^{d+1}, and C_g in C_m.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"T-loc-quasilinear-nesting\"]\n\n# ------------------------------------------------------------------ §4.5–4.8 existence, MGHD, MUGHD, one-sided boundaries\n[[bind]]\nlabel = \"ersthm:ThmEx\"",
+   "new": "[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_curveNestedOn_of_cones\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\"]\n\n# ------------------------------------------------------------------ §4.5–4.8 existence, MGHD, MUGHD, one-sided boundaries\n[[bind]]\nlabel = \"ersthm:ThmEx\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:452 (ersrem:RemMGHD)",
+   "what": "proves stays true: curve_nested by the name, for solutions oriented by m (exists_timeOrientation gives that orientation). The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"causally_arc_connected\"]\nby = [\"T-loc-quasilinear-nesting\", \"T-loc-quasilinear-reading\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n\n[[bind]]\nlabel = \"ersthm:ThmMUGHD\"",
+   "new": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\", \"Lorentz.Quasilinear.minkowskiTime_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"causally_arc_connected\"]\nby = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-reading\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n\n[[bind]]\nlabel = \"ersthm:ThmMUGHD\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:467 (ersthm:ThmMUGHD)",
+   "what": "As ersrem:RemMGHD; inextensible_nested stays T-loc-quasilinear-inextensible's. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"inextensible_nested\", \"causally_arc_connected\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"T-loc-quasilinear-nesting\", \"T-loc-quasilinear-inextensible\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:consider_subluminal_quasilinear_wave\"",
+   "new": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\", \"Lorentz.Quasilinear.minkowskiTime_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"inextensible_nested\", \"causally_arc_connected\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-inextensible\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:consider_subluminal_quasilinear_wave\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ers-predictability/certificate/binder.toml:482 (ersthm:consider_subluminal_quasilinear_wave)",
+   "what": "As ersthm:ThmMUGHD. The Minkowski entry gains minkowskiTime_isCausal: is_causal must be of the same C_m as the nesting, and Causal.minkowski is not yet identified with it.",
+   "fix": "Replace old by new.",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"inextensible_nested\", \"causally_arc_connected\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"T-loc-quasilinear-nesting\", \"T-loc-quasilinear-inextensible\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:ThmNotBlocking\"",
+   "new": "[[bind.geometric]]\nmodel = \"minkowski\"\nproves = [\"is_causal\"]\nby = [\"Causal.minkowski_isCausal\", \"Lorentz.Quasilinear.minkowskiTime_isCausal\"]\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\", \"inextensible_nested\", \"causally_arc_connected\", \"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-inextensible\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:ThmNotBlocking\""
+  }
+ ],
+ "after_applying": "Run tools/binder.py check ers-predictability, tools/ledger_curate.py --paper papers/ers-predictability, then the ledger build: two curation rows gain a Lorentz declaration."
+}

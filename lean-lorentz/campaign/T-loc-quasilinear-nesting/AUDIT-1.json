@@ -1,0 +1,155 @@
+{
+ "target": "T-loc-quasilinear-nesting",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited_md5": "255fdae71015dd2b3ea372f1cd1b97b1",
+ "labels": [
+  {
+   "label": "erslem:two_ghds_subluminal_quasilinear",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Unmarked, rightly. Lorentz.Quasilinear.ers_lemma_4_72: subluminality only along u2 on U2 (weaker), S preconnected, S Cauchy in U2 for g(u2, du2) and in U1 for m; that U1 is a g(u1)-GHD, the common data and the equation are not used. One hypothesis is stronger than the print: S m-acausal for m-achronal. DEC-161 accepts that reading of OQ-41 (c) but says nothing of a mark, and lean-causal/docs/CAMPAIGN.md forbids a mark over an added hypothesis. Missing for a mark: a form with S achronal, or the author's word."
+  },
+  {
+   "label": "erslem:PropertyTimelike",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. Every hypothesis of Lorentz.Quasilinear.ers_lemma_4_86 is the paper's or weaker: (4.87) as printed, S in {x0 = 0} preconnected (openness not used), S Cauchy, any time orientation. The conclusion is (4.83) in the readings of OQ-73 (b), (c): identity chart (time-reversed below), a cylinder and not the cube (its image under a rescaling of space, not formalised), closure S for the boundary of S. DEC-162 accepts OQ-73 and lets rows be marked once their localisations are provided; the nesting, the localisation that was missing, is provided here. So the row is a candidate for a mark on this declaration at graduation. That is for the master to settle against DEC-162; not a finding."
+  },
+  {
+   "label": "ersrem:us_remark_better_bounds",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Unmarked, rightly: only the nesting behind the remark is here."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the module: exit 0, no message. Probe.lean: 110 constants, propext, Classical.choice, Quot.sound only. No lake build was run (dispatch)."
+ },
+ "checks": {
+  "1_definitions": "Right. IsSubluminal is :102 (whenever g is Lorentzian; covariant g_{mu nu}, signature (-,+,...,+)), and :973 follows. field/metric are g(u x, du x) in covariant components on U. exists_timeOrientation: g(T, w) = -w^0, i.e. T^mu = -g^{0 mu} (:108), with T^0 > 0. ambientCausality is the causality of the manifold U on open subsets of U, extended by the diagonal. PropertyTimelike is (4.87), strict l1 sum, strict timelike, one delta > 0. The reading 'every point of U_1, one delta' is the text's and is what the proof of 4.86 uses; no OQ row.",
+  "2_nestings": "True as stated. The orientation hypothesis (field^0 > 0) can be met in finite dimension. Preconnectedness is used only for an arbitrary orientation. sqrt(d) * delta2 <= delta is right for the Euclidean norm (sum |v_i| <= sqrt(d) |v|), d = 0 included. exists_curveNestedOn feeds hnest of Causal.ers_lemma_4_86_oneSidedBoundary with no conversion (auditor probe).",
+  "3_consumers": "See labels. The hypotheses are satisfiable: the auditor compiled both lemmas applied to g = Minkowski, u = 0, U = U1 = R^{d+1}, S = {t = 0}, any d (optional_lean). The frontier is empty there, so 4.86's conclusion is trivial for that witness; it shows consistency only.",
+  "4_instance": "Right. g(u, du) = -dt^2 + (1 + u^2 + (d_0 u)^2)|dx|^2 with u = t is -dt^2 + (2 + t^2)|dx|^2, Lorentzian, subluminal, not constant when F is nontrivial, analytic (n ranges over N-infinity-omega), and D^2 u = 0. exU_not_propertyTimelike_top is right for d + 1 >= 1 and false for d = 0. By hand, not in Lean: with eta' = (2 + t^2)^(-1/2) the metric is conformal to -d eta^2 + |dx|^2, so {t = 0} is a Cauchy surface of the slab. That is a possible route to the curved instance without T-loc-quasilinear-inextensible.",
+  "5_findings": "Finding 1 true: v at |v| = delta is a limit of timelike vectors, so d_0 + v is causal and stays in the future cone; its last sentence needs rewording. Finding 2 true, and rightly called no error of the paper.",
+  "6_names": "No clash with Lorentz, LorentzScaffold or Causal. minkowskiTime_isCausal holds for every F; the library has it only inside minkowskiTime_globallyHyperbolic, finite dimension. Optional: lines 226-228 redo Lorentz.velocity_segment (Lorentz/GloballyHyperbolic.lean:365).",
+  "7_scope": "The target's files are the module, REPORT.json and Probe.lean. Other entries of git status belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:28-30",
+   "what": "'this is the remark after Corollary 4.73' claims too much: the remark says that better bounds improve the uniqueness results. The Lean gives the nesting that such an improvement would use, not the improved uniqueness.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "   with a metric other than Minkowski's this is the remark after Corollary 4.73 (better bounds on the\n   light cones).",
+   "new": "   with a metric other than Minkowski's this is the nesting behind the remark after Corollary 4.73\n   (better bounds on the light cones); the improved uniqueness of that remark is not stated here."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:173",
+   "what": "Same overclaim in the declaration's docstring.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "set, `W` included. With `g` any metric of the ambient space: ERS's remark after Corollary 4.73. -/",
+   "new": "set, `W` included. `g` is any metric of the ambient space: this is the nesting behind ERS's remark\nafter Corollary 4.73. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:43-44",
+   "what": "False for d = 0, where (4.87) holds on the whole line (compiled by the auditor). The theorem has d + 1 and says d >= 1; the header does not.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "   `{|t| < 1}`. (4.87) holds there and fails for the same `u` on `ℝ^{d+1}`\n   (`exU_propertyTimelike_slab`, `exU_not_propertyTimelike_top`).",
+   "new": "   `{|t| < 1}`. (4.87) holds there and, for `d ≥ 1`, fails for the same `u` on `ℝ^{d+1}`\n   (`exU_propertyTimelike_slab`, `exU_not_propertyTimelike_top`)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:54",
+   "what": "ers_lemma_4_72 also restricts F: it asks for a second countable F. The REPORT says so, the checklist does not.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "of finite dimension only for `exists_timeOrientation`; (4.87) as printed",
+   "new": "of finite dimension only for `exists_timeOrientation`, second countable only for `ers_lemma_4_72`; (4.87) as printed"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:56",
+   "what": "The checklist has no row for the hypotheses on S and for the conclusion of the two ERS lemmas, although the module states both. In particular the m-GHD of 4.72 and the readings of (4.83) (identity chart, cylinder, closure S) appear nowhere in the file.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "| `∂₀` future-directed, \"without loss of generality\" (`:1160`) | ✓ `C_g` or its dual |\n",
+   "new": "| `∂₀` future-directed, \"without loss of generality\" (`:1160`) | ✓ `C_g` or its dual |\n| 4.72, 4.86: a GHD with Cauchy hypersurface `S` | ⚠ reading (DEC-14, DEC-162): `S` a Cauchy surface of `U` in ETT's sense, met once by every inextensible causal curve; global hyperbolicity is not asked |\n| 4.72: `u₁` an m-GHD, `S` connected and m-achronal | `S` Cauchy in `U₁` for `C_m`, same sense; `S` preconnected; ⚠ strengthened: `S` m-acausal. That `U₁` is a GHD for `g(u₁, du₁)` and that the data agree are not used |\n| 4.86: `S` open and connected in `{x⁰ = 0}` | ⚠ weakened: `S ⊆ {x⁰ = 0}` preconnected |\n| 4.86: (4.83) | ⚠ reading (OQ-73 (b), DEC-162): `Causal.BoundaryGraph`, the identity chart on a cylinder, `∂S` read as `closure S` |\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:62-64",
+   "what": "The curves of slopeCone are not the δ-Lipschitz graphs: a Causal.Causality.CausalCurveOn is a parametrised curve, and a constant curve is one (compiled by the auditor). What is defined by graphs, or by C¹ arcs, is the relation ≤.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "* The curves of `Causal.slopeCone` are `δ`-Lipschitz graphs and the arcs of `C_g` are C¹. The nesting is\n  between the causal curves of the two causalities, which may be Lipschitz; no equality of `≤` is\n  claimed.",
+   "new": "* `≤` is defined by `δ`-Lipschitz graphs for `Causal.slopeCone` and by chains of C¹ arcs for `C_g`. The\n  nesting is between the causal curves of the two causalities (`Causal.Causality.CausalCurveOn`), which\n  need not be C¹ for either; no equality of `≤` is claimed."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:245-246",
+   "what": "Same point in the declaration's docstring.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "`Causal.slopeCone` in the causality of the metric. The curves of `slopeCone` are the `δ`-Lipschitz\ngraphs, not C¹: near a point two of their points are joined by a segment. -/",
+   "new": "`Causal.slopeCone` in the causality of the metric. The curves of `slopeCone` need not be C¹ (the\n`δ`-Lipschitz graphs are among them): near a point two of their points are joined by a segment. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:65",
+   "what": "OQ-41 (c) is ruled; the SCOPE cites it as if open.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "where the paper prints achronal (OQ-41 (c)).",
+   "new": "where the paper prints achronal (OQ-41 (c),\n  accepted by DEC-161)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean:66-67",
+   "what": "ers_lemma_4_72 has the same Cauchy hypothesis and is not applied to the instance either.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearNesting.lean",
+   "old": "so\n  `Quasilinear.ers_lemma_4_86` is not applied to it.",
+   "new": "so\n  neither `Quasilinear.ers_lemma_4_72` nor `Quasilinear.ers_lemma_4_86` is applied to it."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json:122",
+   "what": "True of the nestings only: the two ERS lemmas ask that S be a Cauchy surface of U.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json",
+   "old": "\"note\": \"U open; no global hyperbolicity\"",
+   "new": "\"note\": \"U open; no global hyperbolicity. The two ERS lemmas ask that S be a Cauchy surface of U in ETT's sense (DEC-14, DEC-162)\""
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json:141",
+   "what": "'can say delta' needs care. That SCOPE says the closed cone of slope delta' < delta is g-timelike; at slope delta it is only g-causal, which is enough for the nesting. That SCOPE's 'not formalised' is also out of date, since this module formalises the step.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json",
+   "old": "The SCOPE of Causal.QuasilinearOneSided, which takes delta' < delta, can say delta.",
+   "new": "The SCOPE of Causal.Model.QuasilinearOneSided says that the closed cone of slope delta' < delta is g-timelike, not formalised; it can say that the closed cone of slope delta is g-causal, formalised here."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json:145",
+   "what": "Not a question for the author. 'Timelike with respect to g(u_1, du_1)' is said of a constant vector field against a metric given on U_1 only, and delta is quantified before the vectors, with no point named. The proof uses exactly this: it runs straight lines of slope up to delta from arbitrary points q of U_1 near the frontier (:1162), and from (t, x) with t arbitrarily large for the finiteness of f^+ (:1168), as timelike curves for as long as they stay in U_1. No OQ row is needed.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-nesting/REPORT.json",
+   "old": "(4.87) does not say at which points d_0 + sum delta_i d_i is timelike. Taken: at every point of U_1, with one delta.",
+   "new": "Settled, no OQ row: (4.87) names no point; it is read at every point of U_1 with one delta, g(u_1, du_1) being given on U_1 only. The proof of 4.86 uses this form: lines of slope up to delta from any point of U_1 near the frontier (:1162), and from arbitrarily high points for the finiteness of f^+ (:1168)."
+  }
+ ],
+ "optional_lean": {
+  "what": "The auditor's probe, compiled with standard axioms and then deleted from the campaign directory. Theorem inst applies both consumers to flat space.",
+  "code": "import LorentzScaffold.QuasilinearNesting\nopen Set Topology TopologicalSpace Lorentz Lorentz.Quasilinear\nopen scoped Manifold ContDiff\nnoncomputable section\nvariable (d : ℕ)\nabbrev X := EuclideanSpace ℝ (Fin d)\nabbrev g0 : ℝ → ((ℝ × X d) →L[ℝ] ℝ) → (ℝ × X d) →L[ℝ] (ℝ × X d) →L[ℝ] ℝ := fun _ _ ↦ minkowskiForm (X d)\n\ntheorem lor : IsLorentzForm (minkowskiForm (X d)) := (minkowski (X d)).isLorentzForm_form 0\ntheorem hyp : IsHyperbolicOn (g0 d) (fun _ ↦ 0) (⊤ : Opens (ℝ × X d)) :=\n  ⟨fun _ _ ↦ lor d, continuousOn_const⟩\ntheorem sub0 : IsSubluminal (g0 d) := fun _ _ _ _ _ h ↦ h\ntheorem tl : PropertyTimelike (g0 d) (fun _ ↦ 0) (⊤ : Opens (ℝ × X d)) := by\n  refine ⟨1, one_pos, fun x _ δ' hd ↦ ?_⟩\n  have h : ‖(WithLp.toLp 2 δ' : X d)‖ < 1 := by\n    refine lt_of_le_of_lt ?_ hd\n    rw [EuclideanSpace.norm_eq]\n    refine Real.sqrt_le_iff.2 ⟨Finset.sum_nonneg fun _ _ ↦ abs_nonneg _, ?_⟩\n    simpa using Finset.sum_sq_le_sq_sum_of_nonneg (s := Finset.univ) (f := fun i ↦ |δ' i|)\n      fun _ _ ↦ abs_nonneg _\n  change minkowskiForm (X d) _ _ < 0\n  rw [minkowskiForm_apply, real_inner_self_eq_norm_sq]\n  nlinarith [norm_nonneg (WithLp.toLp 2 δ' : X d)]\ntheorem exσ : ∃ σ : TimeOrientation (metric (hyp d)),\n    σ.ambientCausality = (minkowskiTime (X d)).causality := by\n  have e : metric (hyp d) = (minkowski (X d)).restrict ⊤ := by\n    ext x : 1\n    simp\n    rfl\n  rw [e]\n  refine ⟨(minkowskiTime (X d)).restrict ⊤, Causal.causality_eq_of_toPrecausality ?_⟩\n  ext U x y\n  · exact ((minkowskiTime (X d)).restrict_ambientCausality_iff (W := ⊤) le_top ⟨x, trivial⟩ ⟨y, trivial⟩).1\n  · exact ((minkowskiTime (X d)).restrict_ambientCausality_iff (W := ⊤) le_top ⟨x, trivial⟩ ⟨y, trivial⟩).2\ntheorem prec : IsPreconnected {z : ℝ × X d | z.1 = 0} := by\n  have : {z : ℝ × X d | z.1 = 0} = range fun x : X d ↦ ((0:ℝ), x) := by\n    ext ⟨t, x⟩; constructor\n    · rintro rfl; exact ⟨x, rfl⟩\n    · rintro ⟨y, h⟩; exact (congrArg Prod.fst h).symm\n  rw [this]; exact isPreconnected_range (by fun_prop)\n#check @minkowskiTime_isCauchySurface\n/-- all hypotheses of both consumers hold together -/\ntheorem inst : ∃ σ : TimeOrientation (metric (hyp d)),\n    IsPreconnected (((⊤ : Opens (ℝ × X d)) ⊓ ⊤ : Opens _) : Set (ℝ × X d)) ∧\n    Causal.BoundaryGraph ((⊤ : Opens (ℝ × X d)) : Set (ℝ × X d)) (closure {z | z.1 = 0}) := by\n  obtain ⟨σ, hσ⟩ := exσ d\n  have hC : σ.ambientCausality.IsCauchySurfaceOn ⊤ {z : ℝ × X d | z.1 = 0} := by\n    rw [hσ]; exact minkowskiTime_isCauchySurface\n  refine ⟨σ, ers_lemma_4_72 ((sub0 d).isSubluminalOn (hyp d)) σ (prec d) (fun _ _ ↦ trivial)\n    (fun _ _ ↦ trivial) ?_ minkowskiTime_isCauchySurface hC,\n    (ers_lemma_4_86 (tl d) σ (prec d) (fun _ _ ↦ trivial) (fun _ h ↦ h) hC).1⟩\n  intro x hx y hy h\n  have := minkowskiTime_le_iff.1 h\n  rw [show x.1 = 0 from hx, show y.1 = 0 from hy, sub_self, norm_le_zero_iff, sub_eq_zero] at this\n  exact Prod.ext (hx.trans hy.symm) this.symm\n#print axioms inst\nexample (U : Opens (ℝ × X d)) (g) (u) (h : IsHyperbolicOn g u U) (hp : PropertyTimelike g u U)\n    (hU : IsPreconnected (U : Set (ℝ × X d))) (σ : TimeOrientation (metric h)) {S}\n    (hC : σ.ambientCausality.IsCauchySurfaceOn U S) (hS0 : ∀ q ∈ S, q.1 = 0) :\n    Causal.Causality.OneSidedBoundary U (closure S) :=\n  let ⟨_, hδ, hn⟩ := hp.exists_curveNestedOn hU σ\n  Causal.ers_lemma_4_86_oneSidedBoundary hδ hn hC hS0\n-- the slope-delta curves include constant ones\nexample : (Causal.slopeCone (X d) 1 one_pos).CausalCurveOn ⊤ (fun _ ↦ 0) 0 1 := Causal.Causality.causalCurveOn_const trivial\n-- (4.87) with d = 0 holds for exU on top\nexample : PropertyTimelike (exG (X 0)) (exU (X 0)) ⊤ := by\n  refine ⟨1, one_pos, fun x _ δ' _ ↦ ?_⟩\n  change field (exG (X 0)) (exU (X 0)) x _ _ < 0\n  rw [field_exU, stretchForm_apply, Subsingleton.elim (WithLp.toLp 2 δ' : X 0) 0]; simp\n"
+ }
+}

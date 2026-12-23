@@ -18,3 +18,6 @@ import Lorentz.IsometryRigid
 import Lorentz.TimeSeparation
 import Lorentz.ExtendIsometry
 import Lorentz.Hypersurface
+import Lorentz.SecondCountable
+import Lorentz.SliceLevel
+import Lorentz.QuasilinearNesting

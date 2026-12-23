@@ -1,0 +1,104 @@
+{
+ "target": "T-lor-second-countable",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "items": [
+  {
+   "item": "Lorentz.Metric.secondCountableTopology",
+   "faithful": true,
+   "notes": "Instances as elaborated: NormedAddCommGroup E, NormedSpace R E, FiniteDimensional R E; TopologicalSpace, ChartedSpace E, IsManifold 1 and 3, T2Space, PreconnectedSpace on M; hypothesis g.IsCkMetric 2. IsStrong is omitted and found by instance. No countability of M: instance search finds neither SecondCountableTopology M nor LindelofSpace M from these. isLocalDiffeomorphAt_prod_exp, isOpen_expDomain, contMDiffOn_expAt and exp_zero elaborate with T2Space M, IsStrong and the regularity only. In Lorentz/, countability of M is asked only in Hypersurface/Cauchy and GloballyHyperbolic, neither used by the proof: the module without its Minkowski section compiles with the import of GloballyHyperbolic removed."
+  },
+  {
+   "item": "Lorentz.Metric.secondCountableTopology_of_isStrong",
+   "faithful": true,
+   "notes": "IsStrong: g_x : E -> E' is invertible as a continuous linear map at every x; it says nothing of countability. The countability asked is that of the model E. Not vacuous in infinite dimension: checked in Lean on R x L2(R), with IsStrong found by instance."
+  },
+  {
+   "item": "Lorentz.TimeOrientation.secondCountable_of_cauchy",
+   "faithful": true,
+   "notes": "Binders after the metric and the orientation are those of the field, in order. The field is the same in the pinned and the live Causal/CBG/Geometry.lean. Probe.Field is tied to it by projection from an arbitrary Geometry; Str and pre are those of T-loc-vacuum-rigid/Probe.lean; Probe.field proves it for E of finite dimension."
+  },
+  {
+   "item": "Minkowski instances",
+   "faithful": true,
+   "notes": "All hypotheses are met, the causal ones by minkowskiTime_globallyHyperbolic and minkowskiTime_isCauchySurface. The conclusion is already known there, as the REPORT says."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the module and on Probe.lean, exit 0, no output but the probe's. No lake build, as the dispatch asked. The text fixes below, applied together to a copy, compile with -DwarningAsError=true."
+ },
+ "scope": {
+  "ok": true,
+  "notes": "The closer's files are the three dispatched. Other modified or untracked files in the checkout (lean-causal, programme, roadmap, QuasilinearNesting.lean, SliceLevel.lean) are outside this target and were attributed to the other loops, not traced."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondCountable.lean:5",
+   "what": "The title omits finite dimension. In this package a manifold is modelled on any real normed space (Lorentz/Metric.lean, docs/DESIGN.md), and there the sentence is false: Minkowski space R x F, F a non-separable Hilbert space, is connected and Hausdorff with a smooth strong Lorentzian metric (checked in Lean by the auditor) and is not second countable.",
+   "fix": "replace `old` by `new`",
+   "old": "# A connected Hausdorff manifold with a C² Lorentzian metric is second countable (Geroch)",
+   "new": "# A connected Hausdorff manifold of finite dimension with a C² Lorentzian metric is second countable (Geroch)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondCountable.lean:7",
+   "what": "Attribution. The repository's only account of Geroch's statement (references/sbierski/text/sbierski2013existence.txt:1239, proof of Theorem 2.8, item 5) gives it for a smooth metric; the file credits him with the C² form. The rest is supported: title and year (chrusciel2012lorentzian.txt:2064), the frame bundle (lean-causal/Causal/Flat/SecondCountable.lean:74).",
+   "fix": "replace `old` by `new`",
+   "old": "The theorem is Geroch's\n(*Spinor structure of space-times in general relativity I*, 1968), the proof is not: it uses the\nexponential maps in place of the bundle of frames.",
+   "new": "The theorem is Geroch's\n(*Spinor structure of space-times in general relativity I*, 1968, appendix), for a smooth metric in the\ncitation of Sbierski (arXiv:1309.7591, proof of Theorem 2.8, item 5); here the metric is C². The proof is\nnot his: it uses the exponential maps in place of the bundle of frames."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondCountable.lean:17",
+   "what": "« strong metric » is not explained in the file, and « any dimension » reads as wider than it is without it.",
+   "fix": "replace `old` by `new`",
+   "old": "the same for `E` second countable of any dimension and a\n  strong metric.",
+   "new": "the same for `E` second countable, of finite or infinite\n  dimension, and a strong metric (`g.IsStrong`: at every point `v ↦ g(v, ·)` is an isomorphism of the\n  tangent space onto its dual; automatic in finite dimension)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondCountable.lean:20",
+   "what": "The third hypothesis of the field, that S is second countable, is topological, not causal.",
+   "fix": "replace `old` by `new`",
+   "old": "Its three causal hypotheses are\n  **not used**.",
+   "new": "Its three hypotheses\n  (globally hyperbolic, `S` a Cauchy surface, `S` second countable) are **not used**."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondCountable.lean:161",
+   "what": "Same attribution as the header: the C² form is not documented as Geroch's.",
+   "fix": "replace `old` by `new`",
+   "old": "/-- **Geroch's theorem** (1968): a connected Hausdorff manifold of finite dimension with a C² Lorentzian\nmetric is second countable. -/",
+   "new": "/-- **Geroch's theorem** (1968, there for a smooth metric): a connected Hausdorff manifold of finite\ndimension with a C² Lorentzian metric is second countable. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondCountable.lean:191",
+   "what": "Same as the header: one of the three hypotheses is not causal.",
+   "fix": "replace `old` by `new`",
+   "old": "its causal hypotheses included: Minkowski\nspace is globally hyperbolic and `{t = 0}` is a Cauchy surface. -/",
+   "new": "its three hypotheses included: Minkowski\nspace is globally hyperbolic and `{t = 0}` is a second countable Cauchy surface. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-lor-second-countable/REPORT.json:41",
+   "what": "The module has eight theorems and the probe prints six. The two others (isLindelof_image_expAt, eventually_mem_image_expAt) are standard too: the auditor printed them.",
+   "fix": "replace `old` by `new`",
+   "old": "for the six theorems of the module and for Probe.field (output of #print axioms, Probe.lean)",
+   "new": "for six of the eight theorems of the module and for Probe.field (output of #print axioms, Probe.lean); the two others, isLindelof_image_expAt and eventually_mem_image_expAt, are used by them, and AUDIT-1 printed the same three axioms for each"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-lor-second-countable/REPORT.json:3",
+   "what": "The package field holds the target id.",
+   "fix": "replace `old` by `new`",
+   "old": "\"package\": \"T-lor-second-countable\"",
+   "new": "\"package\": \"lean-lorentz\""
+  }
+ ]
+}

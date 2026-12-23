@@ -1,0 +1,62 @@
+{
+ "target": "T-lor-second-countable",
+ "package": "lean-lorentz",
+ "files": ["Lorentz/SecondCountable.lean", "campaign/T-lor-second-countable/Probe.lean"],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [],
+ "items": [
+  {
+   "item": "Geroch's theorem: finite-dimensional E, M preconnected Hausdorff, C^2 Lorentzian metric => M second countable",
+   "status": "closed",
+   "decls": ["Lorentz.Metric.secondCountableTopology"],
+   "hypotheses": [
+    {"target": "M connected", "here": "weakened", "note": "PreconnectedSpace M"},
+    {"target": "M Hausdorff", "here": "carried", "note": "uniqueness of the end point of a geodesic, in Exp and GaussLemma"},
+    {"target": "E finite-dimensional", "here": "carried", "note": "see the next item for the weakening"},
+    {"target": "C^2 Lorentzian metric", "here": "carried", "note": "on a C^3 manifold (IsManifold 3), the package's convention for IsCkMetric 2"},
+    {"target": "no time orientation, no causality, no countability", "here": "carried", "note": "none asked"}
+   ]
+  },
+  {
+   "item": "The same for E second countable of any dimension and g.IsStrong",
+   "status": "closed",
+   "decls": ["Lorentz.Metric.secondCountableTopology_of_isStrong"],
+   "hypotheses": []
+  },
+  {
+   "item": "The field secondCountable_of_cauchy of Causal.CBG.Geometry",
+   "status": "closed",
+   "decls": ["Lorentz.TimeOrientation.secondCountable_of_cauchy", "Probe.field"],
+   "hypotheses": [
+    {"target": "globally hyperbolic; S a Cauchy surface; S second countable", "here": "carried", "note": "not used by the proof, and the docstring says so"}
+   ],
+   "note": "The library theorem takes the metric and orientation as arguments. The probe has the exact type of the field, for the PreGeometry of campaign/T-loc-vacuum-rigid/Probe.lean, and checks by projection from an arbitrary Geometry that the copied type is the field's."
+  }
+ ],
+ "instance": {
+  "decls": ["Lorentz.minkowski_secondCountableTopology", "Lorentz.minkowski_secondCountable_of_cauchy"],
+  "note": "Minkowski space R x F: F a separable Hilbert space for the strong form; F finite-dimensional, with S = {t = 0}, for the field, its three causal hypotheses proved. The conclusion is already known there: this shows that the hypotheses can be met, nothing more."
+ },
+ "axioms": "propext, Classical.choice, Quot.sound for six of the eight theorems of the module and for Probe.field (output of #print axioms, Probe.lean); the two others, isLindelof_image_expAt and eventually_mem_image_expAt, are used by them, and AUDIT-1 printed the same three axioms for each",
+ "countability_check": "No occurrence of SecondCountable, SigmaCompact, Lindelof or Separable in Lorentz/Exp, Geodesic, GaussLemma, OdeDependence. The lemmas used (isLocalDiffeomorphAt_prod_exp, isOpen_expDomain, contMDiffOn_expAt, exp_zero) elaborate here with no countability instance on M.",
+ "extra_decls": [
+  "Lorentz.secondCountableTopology_of_isLindelof_reach",
+  "Lorentz.Metric.isLindelof_image_expAt",
+  "Lorentz.Metric.eventually_mem_image_expAt"
+ ],
+ "findings": [
+  "The sketch of the roadmap has no gap. The proof differs from it in two ways. (1) The uniform normal ball is replaced by a weaker fact, that q is in exp_p(dom) for every p near q, read off isLocalDiffeomorphAt_prod_exp. (2) The iteration V_n is replaced by the closure of one point under a countable operation on indices of charts, so no V_n has to be shown second countable.",
+  "sigma-compactness of dom_p is not needed: Lindelof is enough, and every subset of a second countable E is Lindelof. Hence the form without finite dimension, at no cost.",
+  "For T-lor-structure-glue: PreconnectedSpace and T2Space are the hypotheses there, and Metric.secondCountableTopology asks exactly these. The glued metric must be available before the glued time orientation; the theorem uses no orientation."
+ ],
+ "not_proved": [
+  "That connectedness or separation cannot be dropped (no counterexample formalized).",
+  "A metric that is only C^1 or Lipschitz; other signatures or connections: only geodesics are used, but the package has them for Lorentz.Metric only."
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "Second countability of a manifold is a conclusion, not a hypothesis: Metric.secondCountableTopology for a C^2 metric on a preconnected Hausdorff M of finite dimension; for another structure, secondCountableTopology_of_isLindelof_reach needs only a Lindelof set F p per point with q in F p for all p near q."
+ ],
+ "notes": "Graduation: move SecondCountable.lean to Lorentz/, no import to change in it; Probe.lean imports the scaffold name. It imports Lorentz.GloballyHyperbolic only for the Minkowski instance of the field. It compiles with -DwarningAsError=true. The README table, DESIGN and the comment on the field in Causal/CBG/Geometry.lean (which says the splitting M = S x R discharges it) are left to the loop."
+}

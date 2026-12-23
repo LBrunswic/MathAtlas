@@ -27,3 +27,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0019](entries/0019-cauchy-surfaces-by-timelike-curves.md) | pattern | Cauchy surfaces by timelike curves, and maps isometric on an open set |
 | [0020](entries/0020-spacelike-hypersurfaces-and-level-sets.md) | pattern | Spacelike hypersurfaces, level sets and their normals |
 | [0021](entries/0021-derivatives-of-real-functions-on-a-manifold.md) | pattern | Derivatives of a real function on a manifold, and limits at the light cone |
+| [0022](entries/0022-second-countability-from-the-metric.md) | pattern | Second countability of a manifold from its metric |
+| [0023](entries/0023-the-slice-at-a-boundary-point.md) | pattern | The spacelike slice at a boundary point |
+| [0024](entries/0024-a-metric-on-an-open-set-and-cone-comparisons.md) | pattern | A metric on an open set only, and cone comparisons |

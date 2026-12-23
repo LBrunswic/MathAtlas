@@ -1,0 +1,119 @@
+{
+ "target": "T-loc-vacuum-slice",
+ "package": "lean-lorentz",
+ "files": [
+  "Lorentz/SliceLevel.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-vacuum-slice/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only; #print axioms on the ten principal declarations, in Probe.lean",
+ "labels": [],
+ "items": [
+  {
+   "item": "1. the choice of the level, for a causality C, an ambient open A, an open V and a function f (no metric)",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.IsPastSeparation",
+    "Causal.Causality.slabOutside",
+    "Causal.Causality.mem_slabOutside",
+    "Causal.Causality.IsPastSeparation.mem_closure",
+    "Causal.Causality.IsPastSeparation.exists_level",
+    "Causal.Causality.IsPastSeparation.diff_subset",
+    "Causal.Causality.IsPastSeparation.isAcausalOn",
+    "Causal.Causality.isSpacelikeBoundaryPoint_of_diff_subset",
+    "Causal.Causality.Jplus_diff_subset_Iplus",
+    "Lorentz.Metric.IsConvexNormal.isPastSeparation"
+   ],
+   "statement": "K = J-_A(q) \\ U ∩ J+_A(S) compact, K ⊆ V, p in J+_A(S) \\ U with p <<_V q, S ⊆ U, J+_A(S) a neighbourhood of the points of V ∩ J+_A(S) \\ S, chronal past neighbours: f is maximal on K at some r0 in the frontier of U, f(r0) > 0; in J+_A(S), {f = f(r0)} ⊆ closure U and {f > f(r0)} ⊆ U. If <=_A is <=_V on a set W containing K, then J+_A(S) ∩ J-_A(r) \\ {r} ⊆ U at every r of W on the level."
+  },
+  {
+   "item": "1 bis. ERS Thm 4.64 Step 4, for T-loc-quasilinear-slice",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.IsConvexNormal.exists_level_of_subset_Iplus"
+   ],
+   "statement": "For a convex V ⊆ I+(S): the whole level set {tau_q = tau_q(r0)} is in closure U, r0 in the frontier of U. No causal convexity of U or V, no Cauchy surface. That the level is a spacelike hypersurface, also in Step 4, is not in this statement: Lorentz.tauLevel_isSpacelikeHypersurface gives it. M is ERS's spacetime U1, U their V0, V their W."
+  },
+  {
+   "item": "2. the slice, from causal facts",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.IsSlice",
+    "Lorentz.TimeOrientation.IsSlice.spacelike",
+    "Lorentz.TimeOrientation.IsSlice.exists_regularLevel",
+    "Lorentz.TimeOrientation.exists_isSlice_of_causallyConvexIn"
+   ],
+   "statement": "In every neighbourhood O of p: V convex with closure V ⊆ O, W causally convex in M with compact closure in V, q >> p in W, J-(q) \\ U ∩ J+(S) ⊆ W, c > 0, r0 in W ∩ ∂U ∩ I+(S) with tau_q(r0) = c; the level is in closure U inside J+(S) ∩ W, is acausal in M, has (3.10) in ETT's form at each of its points in J+(S) ∩ W. {tau_q = c} ∩ W ∩ I+(S) is the range of a RegularLevel of class C^{m+1} and a spacelike hypersurface."
+  },
+  {
+   "item": "3. the title's statement, from Cauchy surfaces, and its past form",
+   "status": "closed, with the named hypothesis CompactSlabs",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_isSlice",
+    "Lorentz.TimeOrientation.exists_isSlice_past",
+    "Lorentz.TimeOrientation.IsTimelikeCauchyOn.Jplus_diff_subset_Iplus",
+    "Lorentz.TimeOrientation.IsTimelikeCauchyOn.Jminus_diff_subset_Iminus"
+   ],
+   "statement": "As item 2, with (3.10) at r0 in the form Causal.Causality.spacelike_iff uses. The hypersurface is IsSlice.exists_regularLevel applied to the slice; Probe.lean assembles both for a C^2 metric on a C^3 manifold and ETT's Cauchy surfaces."
+  },
+  {
+   "item": "4. instance: Minkowski space R x F, U = {t < a}, a > 0, S = {t = 0}, p any point of ∂U = {t = a}",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowski_halfSpace_hypotheses",
+    "Lorentz.minkowski_exists_isSlice",
+    "Lorentz.minkowski_compactSlabs",
+    "Lorentz.frontier_halfSpace",
+    "Lorentz.minkowski_mem_Jplus_slice",
+    "Lorentz.minkowski_mem_Jminus_slice"
+   ],
+   "statement": "Every hypothesis of exists_isSlice holds, CompactSlabs included, proved here. The slice itself is existential: V, W, q, c are not computed."
+  }
+ ],
+ "hypotheses": [
+  {
+   "target": "M globally hyperbolic, C^2 metric",
+   "here": "carried",
+   "note": "ETT's GloballyHyperbolic; M Hausdorff, E finite-dimensional. Classes C^m, C^n, C^k with m+1 <= n, n+1 <= k, so that the slice is C^{m+1} for a better metric; C^2 is m=1, n=2, k=3."
+  },
+  {
+   "target": "U globally hyperbolic with Cauchy surface S",
+   "here": "weakened, and S Cauchy in M added",
+   "note": "S ⊆ U and S is IsTimelikeCauchyOn of M and of U; that it is one of M is not in the title but is the setting of both papers (M is a development of the same data). Global hyperbolicity of U not used. ETT's Cauchy surfaces satisfy it. exists_isSlice_of_causallyConvexIn has no Cauchy surface: U causally convex in M, and J+(S) a neighbourhood of the points of J+(S) \\ S (the field separates of KSide)."
+  },
+  {
+   "target": "p in ∂U ∩ J+(S) with (3.10)",
+   "here": "carried",
+   "note": "only the inclusion in {p}"
+  },
+  {
+   "target": "(not in the title)",
+   "here": "added",
+   "note": "CompactSlabs ⊤ S: the paper takes it from global hyperbolicity at l. 657 (O'Neill, Ch. 14). T-abs-compact-slabs proves it for ETT's IsCauchySurface on a second countable M (not assumed here); for a surface that is only IsTimelikeCauchyOn it stays owed."
+  },
+  {
+   "target": "level set in a convex W ⊆ O",
+   "here": "reading",
+   "note": "tau_q is that of the convex V, closure V ⊆ O; the level is cut by W ⊆ V, causally convex in M, as in the paper. W is not said to be convex."
+  }
+ ],
+ "findings": [
+  "Maximal_GHD2.tex:682: incomplete step. A maximum outside closure U is excluded by continuing the geodesic to the past 'staying in W ∩ U^c'; one must also stay in J+(iota(M)), where the maximum is taken. True, because the point is not on the surface and J+(S) \\ S ⊆ I+(S), which is open; this uses the Cauchy property. The same fact is needed at l. 685-688, where S is defined with I+ and the maximum taken over J+, for S to contain a point of ∂U. ERS avoid it by W ⊆ I+(S).",
+  "Maximal_GHD2.tex:664-674: incomplete step. Formula (GivenByExp) uses the causal convexity of W for a geodesic ending at q, hence q in W, which the choice of q by Lemma 3.11 does not state. It follows: q itself is in J-(q) ∩ U^c ∩ J+(S), as q in U would put p in U by the causal convexity of U."
+ ],
+ "questions": [],
+ "not_stated": [
+  "that tau_q computed in V is, on W, the supremum of lengths over the curves of M (l. 666-674)",
+  "the restart (T-loc-vacuum-restart) and the Cauchy surface of U ∪ N (T-abs-cauchy-slice-causal)",
+  "acausality for a second metric g(u2), needed by ERS Step 5"
+ ],
+ "kb_proposals": [
+  "The slice at a boundary point with (3.10): TimeOrientation.exists_isSlice gives the structure IsSlice; its fields are the facts the restart uses. For another function or relation, IsPastSeparation.exists_level needs no metric.",
+  "J+(S) is a neighbourhood of the points of J+(S) \\ S for a timelike Cauchy surface: IsTimelikeCauchyOn.Jplus_diff_subset_Iplus; it discharges hsep of exists_lt_Jminus_compl_subset and spacelike_iff.",
+  "Past forms: apply the theorem to τ.reverse and rewrite each hypothesis with reverse_causality; Jplus/Jminus of the dual are definitional."
+ ],
+ "notes": "Part 1 (namespace Causal.Causality) uses no metric: by DESIGN § 1 it belongs in lean-causal, when the pin moves. Lorentz.frontier_halfSpace has the short name of a mathlib theorem on Euclidean half-spaces: write it in full where both namespaces are open. The module imports Lorentz.ExtendIsometry.Examples for halfSpace; part 4 can be split off at graduation."
+}
