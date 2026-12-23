@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Seven breakages, each must make `ledger.py check` fail (exit non-zero only if all do):
+# Nine breakages, each must make `ledger.py check` fail (exit non-zero only if all do):
 #  1. removing one \label leaves an unlabeled statement;
 #  2. a curated decl carrying prose ("(related, …) Causal.foo") is not a Lean name
 #     (T-ett-curation-decls: such a decl was found by its last component and passed);
@@ -13,6 +13,10 @@
 #  6. a strict Lean file attached to a row that no declaration marks (extra_lean_files, no override):
 #     the build calls the row closed, and nothing proves it (bbsthm:thierry, 2026-12-23).
 #  7. a closed row whose blocked_on says what is missing.
+#  8. a curated decl that no listed file declares and two files of the Lean root do: the tool finds
+#     files by itself (T-tool-ledger-decl-files) and must not choose between them.
+#  9. a closed row whose decl is found, unlisted, only in the scaffold library. On the way: a row with
+#     no mark whose decl is found in a strict file must stay stated none, proved none.
 set -u
 T=$(mktemp -d); cp -r "$LEANARTICLES_HUB/papers/syracuse" "$T/paper"; chmod -R u+w "$T/paper"
 python3 - "$T/paper/legacy/labeled/syracuse.tex" <<'PY'
@@ -127,6 +131,55 @@ PY
 python3 "$LEANARTICLES_HUB/tools/ledger.py" -c "$T/paper/ledger/ledger.toml" build >/dev/null || { rm -rf "$T"; exit 0; }
 python3 "$LEANARTICLES_HUB/tools/ledger.py" -c "$T/paper/ledger/ledger.toml" check; s7=$?
 rm -rf "$T"
+# 8 and 9 add Lean files, so they read a copy of the sources of lean-syracuse.
+found_case() {  # $1: ambiguous | scaffold; exit status 1 only if check fails for the reason expected
+  local T want rc; T=$(mktemp -d); cp -r "$LEANARTICLES_HUB/papers/syracuse" "$T/paper"; chmod -R u+w "$T/paper"
+  mkdir -p "$T/lean/scaffold"
+  cp -r "$LEANARTICLES_HUB/lean-syracuse/Syracuse" "$T/lean/"
+  cp -r "$LEANARTICLES_HUB/lean-syracuse/scaffold/SyracuseScaffold" "$T/lean/scaffold/"
+  chmod -R u+w "$T/lean"
+  python3 - "$T/paper/ledger/ledger.toml" "$T/lean" <<'PY' || { rm -rf "$T"; return 0; }
+import os, re, sys
+p, root = sys.argv[1], sys.argv[2]; s = open(p, encoding="utf-8").read()
+t = re.sub(r'(\[lean\][^\[]*?\nroot = )"[^"]*"', lambda m: m.group(1) + '"' + root + '"', s, count=1, flags=re.S)
+assert t != s, "no [lean] root to repoint"; open(p, "w", encoding="utf-8").write(t)
+for f, names in (("Syracuse/FixtureOne.lean", ("once", "twice")), ("Syracuse/FixtureTwo.lean", ("twice",)),
+                 ("scaffold/SyracuseScaffold/FixtureS.lean", ("scaffolded",))):
+    open(os.path.join(root, f), "w", encoding="utf-8").write(
+        "namespace LedgerFixture\n%send LedgerFixture\n"
+        % "".join("theorem %s : True := trivial\n" % n for n in names))
+PY
+  python3 "$LEANARTICLES_HUB/tools/ledger.py" -c "$T/paper/ledger/ledger.toml" build >/dev/null || { rm -rf "$T"; return 0; }
+  python3 - "$T/paper/ledger/ledger.json" "$1" <<'PY' || { rm -rf "$T"; return 0; }
+import json, sys
+p = sys.argv[1]; L = json.load(open(p, encoding="utf-8")); S = L["statements"]
+bare = next(s for s in S if not s["lean_files"] and s["lean_proved"] == "none")
+if sys.argv[2] == "ambiguous":
+    bare["decls"] = ["LedgerFixture.twice"]
+else:
+    bare["decls"] = ["LedgerFixture.once"]
+    next(s for s in S if s["lean_proved"] == "closed")["decls"].append("LedgerFixture.scaffolded")
+json.dump(L, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PY
+  # Build after the edit, so that drift is not what makes check fail.
+  python3 "$LEANARTICLES_HUB/tools/ledger.py" -c "$T/paper/ledger/ledger.toml" build >/dev/null || { rm -rf "$T"; return 0; }
+  if [ "$1" = ambiguous ]; then want="LedgerFixture.twice is ambiguous"
+  else
+    want="closed, but its declaration LedgerFixture.scaffolded was found in the scaffold file"
+    python3 - "$T/paper/ledger/ledger.json" <<'PY' || { rm -rf "$T"; return 0; }
+import json, sys
+S = json.load(open(sys.argv[1], encoding="utf-8"))["statements"]
+s = next(s for s in S if s["decls"] == ["LedgerFixture.once"])
+assert s["lean_files"] == ["Syracuse/FixtureOne.lean"], s["lean_files"]
+assert (s["lean_stated"], s["lean_proved"]) == ("none", "none"), "a found file moved a status"
+PY
+  fi
+  python3 "$LEANARTICLES_HUB/tools/ledger.py" -c "$T/paper/ledger/ledger.toml" check > "$T/out"; rc=$?
+  cat "$T/out"; grep -qF "$want" "$T/out" || rc=0
+  rm -rf "$T"; return $rc
+}
+found_case ambiguous; s8=$?
+found_case scaffold; s9=$?
 [ "$s1" -ne 0 ] && [ "$s2" -ne 0 ] && [ "$s3" -ne 0 ] && [ "$s4" -ne 0 ] && [ "$s5" -ne 0 ] && [ "$s6" -ne 0 ] && \
-  [ "$s7" -ne 0 ] && exit 1
+  [ "$s7" -ne 0 ] && [ "$s8" -ne 0 ] && [ "$s9" -ne 0 ] && exit 1
 exit 0

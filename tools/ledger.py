@@ -68,6 +68,15 @@ once, from the first.  **`git_commit`**: one entry per root, in `ledger.toml` or
 first), each the last commit that touched that root's directory; the ledger's `lean` object keeps
 `root` and `git_commit` for the primary and adds `roots: [{root, git_commit, strict, scaffold}]`.
 A single-root ledger has no `roots` key and is byte for byte what it was before.
+
+**The file of a declaration (T-tool-ledger-decl-files).**  A curated `decls` name that no listed file
+(a mark, the paper map, `extra_lean_files`) declares is looked up by its full name in the libraries
+of the configured roots.  Declared in exactly one file, that file is appended to `lean_files` and
+recorded in the row's `decl_files_found` ({name: file}, present only when something was found), and
+`build` and `check` print it.  Declared nowhere, or in several files, it fails `check`; an
+`extra_lean_files` entry settles an ambiguity.  A file found this way never bears on a status:
+`lean_stated`, `lean_proved`, the scope and the scope notes are computed from the listed files
+alone, and a closed row whose declaration is found only in a scaffold library fails `check`.
 """
 import hashlib
 import json
@@ -591,6 +600,32 @@ def decl_line(src, files, decl):
     return None, None
 
 
+def find_decl(src, decl):
+    """Every file of the configured roots that declares `decl` under exactly that full name, with
+    its line, in path order."""
+    # Only a file whose text has the last component can declare it; an unnamed constructor `mk` is
+    # the one name a source declares without writing it.
+    parts = decl.split(".")
+    word = parts[-2] if parts[-1] == "mk" and len(parts) > 1 else parts[-1]
+    out = []
+    for f in sorted(src):
+        if word in src[f]:
+            ln = declared_names(src[f]).get(decl)
+            if ln:
+                out.append((f, ln))
+    return out
+
+
+def print_found(led):
+    """Say which file was used for each declaration that no listed file declares."""
+    for s in led["statements"]:
+        if s.get("lean_via_twin"):
+            continue          # the twin's own row says it
+        for d, f in s.get("decl_files_found", {}).items():
+            print("found: %s: %s in %s (no listed file declares it; no status rests on this)"
+                  % (s["label"], d, f))
+
+
 # ----------------------------------------------------------------- ledger --
 def load_ledger():
     if os.path.exists(CFG.ledger):
@@ -698,7 +733,17 @@ def build(write=True):
             if f not in files and os.path.exists(os.path.join(CFG.lean_root, f)):
                 files.append(f)
         decls = (pm.get("decls") if pm and pm.get("decls") else prev.get("decls")) or []
-        row["lean_files"] = files
+        # A decl no listed file declares brings in its defining file, when there is exactly one.
+        # `files` stays the listed ones: every status below is computed from them alone.
+        found = OrderedDict()
+        for d in decls:
+            if LEAN_NAME.match(d) and decl_line(src, files, d)[0] is None:
+                hits = find_decl(src, d)
+                if len(hits) == 1:
+                    found[d] = hits[0][0]
+        row["lean_files"] = files + list(OrderedDict.fromkeys(found.values()))
+        if found:
+            row["decl_files_found"] = found
         row["decls"] = decls
 
         if not files:
@@ -769,6 +814,9 @@ def build(write=True):
             r["lean_proved"] = "partial" if rest == "differs" else f["lean_proved"]
             r["lean_files"] = list(f["lean_files"])
             r["decls"] = list(f["decls"])
+            r.pop("decl_files_found", None)
+            if f.get("decl_files_found"):
+                r["decl_files_found"] = OrderedDict(f["decl_files_found"])
             r["lean_via_twin"] = True
             if not r.get("notes"):
                 r["notes"] = ("Certified through its full form `%s`; the body statement carries "
@@ -1303,7 +1351,7 @@ def coverage_gaps(unlabeled_only=False):
 def check():
     led = build(write=False)
     src = lean_sources()
-    fail, stale = [], []
+    fail, stale, idle = [], [], []
     for s in led["statements"]:
         if s.get("stale"):
             stale.append(s["label"])
@@ -1319,8 +1367,30 @@ def check():
                 continue
             f, ln = decl_line(src, s["lean_files"], d)
             if f is None:
-                fail.append("%s: declaration %s not found in its listed files"
-                            % (s["label"], d))
+                hits = find_decl(src, d)      # one hit would have been added by `build`
+                if hits:
+                    fail.append("%s: declaration %s is ambiguous, no listed file declares it and "
+                                "%d files do: %s (name the right one in extra_lean_files)"
+                                % (s["label"], d, len(hits),
+                                   ", ".join("%s:%d" % h for h in hits)))
+                else:
+                    fail.append("%s: declaration %s is defined in no file of the Lean roots read (%s)"
+                                % (s["label"], d, ", ".join(
+                                    os.path.normpath(os.path.join(r["prefix"], sub))
+                                    for r in CFG.lean_roots for sub in r["strict"] + r["scaffold"])))
+        # A closed row may not rest on a scaffold file that nobody listed.
+        if s["lean_proved"] == "closed" and not s.get("lean_via_twin"):
+            for d, f in s.get("decl_files_found", {}).items():
+                if not is_strict(f):
+                    fail.append("%s: closed, but its declaration %s was found in the scaffold file %s"
+                                % (s["label"], d, f))
+        # `build` drops an extra_lean_files entry that does not exist; an entry that declares none
+        # of the row's names is only counted: it may be there for its scope block or as context.
+        for f in s.get("extra_lean_files", []):
+            if not os.path.exists(os.path.join(CFG.lean_root or "", f)):
+                fail.append("%s: extra_lean_files names %s, which does not exist" % (s["label"], f))
+            elif f in src and not any(d in declared_names(src[f]) for d in s["decls"]):
+                idle.append("%s (%s)" % (f, s["label"]))
     # A proof whose title \ref's something that is no statement falls back to the most recent
     # statement without a proof, silently the wrong row (T-texgraph-proof-titles: five such proofs).
     g_titles, _aux = build_graph()
@@ -1373,6 +1443,10 @@ def check():
         fail.append("%s does not exist — run build" % os.path.basename(CFG.ledger))
     for lab in stale:
         print("STALE: %s — its LaTeX changed since the ledger was written." % lab)
+    print_found(led)
+    if idle:
+        print("note: %d extra_lean_files entries declare no name of their row's decls: %s%s"
+              % (len(idle), ", ".join(idle[:3]), ", …" if len(idle) > 3 else ""))
     for e in fail:
         print("FAIL: %s" % e)
     if fail or stale:
@@ -1567,6 +1641,7 @@ def main(argv=None):
     cmd = argv[0] if argv else "build"
     if cmd == "build":
         led = build()
+        print_found(led)
         print("wrote %s, %s and %s — %d statements"
               % (os.path.basename(CFG.ledger), os.path.basename(CFG.markdown),
                  os.path.basename(CFG.dot), len(led["statements"])))

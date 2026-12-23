@@ -160,12 +160,20 @@ class TwoRoots(unittest.TestCase):
         rc, out = self.run_ledger("check")
         self.assertEqual(rc, 0, out)
 
-    def test_check_bites_on_a_decl_of_the_other_root(self):
+    def test_a_decl_of_the_other_root_is_found_there(self):
         self.built()
         self.curate({"thm:a": ["A.main"], "lem:b": ["A.main"]})   # A.main is pa's, not in B.lean
         rc, out = self.run_ledger("check")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("found: lem:b: A.main in A/Main.lean", out)
+
+    def test_check_bites_on_a_decl_of_no_root(self):
+        self.built()
+        self.curate({"lem:b": ["C.main"]})      # A.main and B.main share its last component
+        rc, out = self.run_ledger("check")
         self.assertNotEqual(rc, 0)
-        self.assertIn("lem:b: declaration A.main not found in its listed files", out)
+        self.assertIn("lem:b: declaration C.main is defined in no file of the Lean roots read "
+                      "(A, S, ../pb/S, ../pb/T)", out)
 
     def test_paper_level_keys_refused_in_an_extra_root(self):
         open(self.cfg, "w", encoding="utf-8").write(PAPER % (EXTRA + 'scope = ["*"]\n'))
