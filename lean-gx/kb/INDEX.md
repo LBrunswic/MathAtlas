@@ -1044,3 +1044,4 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1039](entries/1039-treat-a-regular-and-a-singular-photon-at.md) | pattern | Treat a regular and a singular photon at once with LightChart |
 | [1040](entries/1040-all-of-s-near-x-lies-in-one-component-of.md) | pattern | « All of S near x lies in one component of S » is OneGerm S x |
 | [1041](entries/1041-to-fill-an-end-of-y-show-it-is-the-germ.md) | pattern | To fill an end of Y × ℝ show it is the germ of U at x (IsGermEnd) |
+| [1042](entries/1042-count-the-regions-of-an-hs-surface-with.md) | pattern | Count the regions of an HS-surface with a family closed under sides |

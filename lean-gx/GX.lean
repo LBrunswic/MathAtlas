@@ -239,6 +239,7 @@ import GX.BBS.HSPhotonSidesApex
 import GX.BBS.HSPhotonSides
 import GX.BBS.HSAnnulusSides
 import GX.BBS.HSAnnulusFill
+import GX.BBS.HSRegionGraph
 import GX.BBS.HSPosposLeafEnds
 import GX.BBS.HSPosposLeafPast
 import GX.BBS.HSPosposLeafCover

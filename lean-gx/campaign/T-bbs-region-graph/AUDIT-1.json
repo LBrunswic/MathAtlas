@@ -1,0 +1,104 @@
+{
+ "target": "T-bbs-region-graph",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none) counts of regions used by the printed proof of bbsthm:thierry",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "All parts of the roadmap block are proved, none narrower; no label is marked."
+  }
+ ],
+ "checks": {
+  "a": "OK. One member of 𝓕 must be a region; other members are arbitrary sets. No finiteness or compactness, explicit or hidden: PreconnectedSpace, IsSingularHSSurface and the degree hypothesis only. The empty family is excluded by hne; on the empty surface hne cannot hold. The component form assumes one condition per member of nonisolatedComponents and is reduced to the first.",
+  "b": "OK. ThierryBigBang is « no de Sitter region, none of the other sign, one of sign b » (l.2187–2189); the second conjunct is ∃! over both signs. The twin gives dsRegions = {D}; ThierryWhiteBlack does not contain that count and is not claimed.",
+  "c": "OK. hypRegion_unique_of_subsingleton is over both signs; the hypothesis is « closure T meets », as in the block; star_of_subsingleton gives every de Sitter region H as hyperbolic side.",
+  "d": "OK. T ≠ Hᵢ is ds_ne_hyp; H₁ = H₂ ↔ C₁ = C₂ is in the conclusion of regions_of_two_disks; the annulus form assumes C₁ ≠ C₂ and concludes H₁ ≠ H₂. regions_of_chain does not exclude H₁ = H₂ with C₁ ≠ C₂, and says so. C₁ = C₂ is disclosed as allowed, with no instance for the disc form and one (exists_extreme_star) for the chain.",
+  "e": "OK. Two components, one of each sign, of one de Sitter region; the docstring says that an annulus is not claimed.",
+  "f": "OK. All instances are closed statements about HS², doubles, suspensions, PEmpty and S̄₂. exists_two_disks_needed states compact, connected, causal, T and T' ≠ T de Sitter, both Hᵢ annuli. Its positivity is not stated: finding 1.",
+  "g": "Three of the four paper findings need rewording: findings 2, 3 and 4. Finding [1] of the REPORT (l.2215–2216, annulus not proved, needs l.2036) is fair.",
+  "other": "Line citations checked against the TeX: correct. REPORT: 13 + 9 + 18 names = the 40 theorems of the file. Checklist and SCOPE present and true. No strict namespace GX.RegionGraph; region_eq_of_mem, notMem_region_of_photon and region_nonempty exist in other GX namespaces, with different full names. A copy renamed to GX.RegionGraph typechecks with -DwarningAsError=true. The REPORT's account of its three lake builds was not checked."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/GXScaffold/BBS/HSRegionGraph.lean (no lake build, by dispatch); #print axioms on all 40 theorems"
+ },
+ "scope": "OK: the closer's file and campaign directory only; the other uncommitted paths belong to other loops or targets.",
+ "master_text": {
+  "verdict": "correct before use",
+  "sentences": [
+   {
+    "part": "« closed under adjacency across the photons »",
+    "ok": true,
+    "note": "True; the condition is at non-isolated photons."
+   },
+   {
+    "part": "« with no de Sitter region there is exactly one hyperbolic region (case (3)) »",
+    "ok": true,
+    "note": "Add « over both signs »."
+   },
+   {
+    "part": "« has at most one component of non-isolated photons in its closure »",
+    "ok": false,
+    "note": "The Lean asks that the closure meet at most one component; containing at most one is a weaker hypothesis, not proved sufficient by this statement."
+   },
+   {
+    "part": "« if two components bound a de Sitter region T with completed hyperbolic regions that are open discs, T and those are all the regions »",
+    "ok": false,
+    "note": "Compactness is missing, and « those » refers to the completions: the regions are H₁, H₂, not H̄₁, H̄₂."
+   },
+   {
+    "part": "« The uniqueness steps of the printed proof (l.2215–2227) use this without stating it. »",
+    "ok": false,
+    "note": "Vague range, and it can be read as a missing hypothesis; connectedness is assumed at l.1862 and l.2176."
+   },
+   {
+    "part": "« The theorem is not proved. »",
+    "ok": true,
+    "note": ""
+   }
+  ],
+  "corrected": "T-bbs-region-graph (2026-12-23): on a connected singular HS-surface no photon of which has degree ≥ 4, a non-empty family of regions that contains, at every non-isolated photon, both sides or neither contains every region (region_mem_of_closed_under_sides); hence, with no de Sitter region there is exactly one hyperbolic region over both signs (case (3), thierryBigBang_of_dsRegions_eq_empty); if the closure of each de Sitter region meets at most one component of the non-isolated photons, there is at most one hyperbolic region over both signs (hypRegion_unique_of_subsingleton); and if, the surface being compact, the frontier of a de Sitter region T is the union of two components of the photons whose hyperbolic sides H₁, H₂ have completions that are open discs, then T, H₁ and H₂ are all the regions (regions_of_two_disks; GX/BBS/HSRegionGraph.lean). The printed proof uses such counts at l.2222 (« only one past hyperbolic component ») and l.2226–2227 (case (3)) without giving the argument; the connectedness it rests on is assumed in the text (l.1862; a sphere, l.2176). The theorem is not proved."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSRegionGraph.lean:709-712",
+   "what": "The docstring of exists_two_disks_needed lists compact, connected, causal and says nothing of positivity, the one standing hypothesis of l.1862 it leaves out. The surface is IsPositive and not IsPositiveGlue (checked by a probe). OQ-179 requires both facts to be said and neither side taken.",
+   "fix": "/-- **The discs of (c) are not removable**: on some compact, connected and causal\nsingular HS-surface every hypothesis of `regions_of_two_disks` holds, except that `H̄₁`, `H̄₂` are not\nopen discs, and `T` is not the only de Sitter region. The proof takes the completed double `S̄₂` of\n`GX.BBS.HSPosposBothAssembly` at `ζ = 1`, `λ = -1`. Not in the statement: that surface is `IsPositive`\nand not `IsPositiveGlue` (`Assembled.isPositive_iff`, `Assembled.isPositiveGlue_iff`), and which of the\ntwo is « positive » (l.1862) is OQ-179, open; whether `T` is an annulus. Nothing is claimed about\n`bbsthm:thierry`, whose surface is a sphere (l.2176). -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-region-graph/REPORT.json labels[0].findings[0]",
+   "what": "« needs the connectedness of Sigma ..., which the text does not mention » is unfair: l.1862 assumes Σ connected for the whole section and l.2176 makes it a sphere. Only the argument is unwritten.",
+   "fix": "l.2221–2222, « It follows that there is only one past hyperbolic component »: true, and Σ is connected by hypothesis (l.1862; a sphere, l.2176), so nothing is missing from the statement. The step from « the closure of each de Sitter component is a closed disk » is not written out: it is the connectedness of Σ, read on the graph of the regions (star_of_subsingleton, hypRegion_unique_of_subsingleton). It is enough that the closure of each de Sitter region meets at most one component of the non-isolated photons. A suggestion of detail, not an error."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-region-graph/REPORT.json labels[0].findings[2]",
+   "what": "(i) Only « not positive of record » is said; the literal convention, in which the surface is positive, is omitted (OQ-179). (ii) It is not said that the surface is not a sphere, so a reader may take it for a counterexample to bbsthm:thierry. (iii) Uniqueness is credited to the discs alone; regions_of_two_disks also assumes frontier T = C₁ ∪ C₂, which the annulus supplies.",
+   "fix": "l.2215–2217 concludes case (1) without arguing that the de Sitter region is unique (l.2181). For a de Sitter annulus T between two circles of photons it is, because the completed hyperbolic regions are discs (regions_of_annulus_two_disks). A detail to add, not an error. The discs are used: exists_two_disks_needed gives a compact connected causal surface with two de Sitter regions, where both H_i are annuli. It is S̄₂ at ζ = 1, λ = −1, which is IsPositive and not IsPositiveGlue (GX.PosposBothAssembly.Assembled.isPositive_iff, .isPositiveGlue_iff; OQ-179, open: neither convention is chosen here). It is not a sphere (by reading, not in the Lean: a circle of photons does not separate it), so it is no counterexample to bbsthm:thierry in either convention."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-region-graph/REPORT.json labels[0].findings[3]",
+   "what": "« again uses connectedness » carries over the same suggestion of an omission.",
+   "fix": "l.2226–2227, « The former case corresponds obviously to the description (3) »: true; that there is only one hyperbolic region follows from the connectedness of Σ (l.1862, l.2176) and is proved in (a). Not an error."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSRegionGraph.lean:328-329",
+   "what": "« for case (4), l.2191–2192 »: neither the printed case (4) nor ThierryWhiteBlack counts the de Sitter regions.",
+   "fix": "/-- **The twin of (a): no hyperbolic region, exactly one de Sitter region** (the situation of case (4),\nl.2191–2192; the count is stated neither there nor in `ThierryWhiteBlack`). -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSRegionGraph.lean:51",
+   "what": "Cosmetic: the prose line has 129 characters.",
+   "fix": "Break it before `exists_empty_not_thierryBigBang`."
+  }
+ ]
+}
