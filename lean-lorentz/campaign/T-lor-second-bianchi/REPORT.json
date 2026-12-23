@@ -1,0 +1,210 @@
+{
+ "target": "T-lor-second-bianchi",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/SecondBianchi.lean",
+  "scaffold/LorentzScaffold/SecondBianchi/Tensor.lean",
+  "scaffold/LorentzScaffold/SecondBianchi/Contraction.lean",
+  "scaffold/LorentzScaffold/SecondBianchi/Frame.lean",
+  "scaffold/LorentzScaffold/SecondBianchi/Manifold.lean",
+  "scaffold/LorentzScaffold/SecondBianchi/Examples.lean",
+  "campaign/T-lor-second-bianchi/Probe.lean",
+  "campaign/T-lor-second-bianchi/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.SecondBianchi",
+ "sorry_count": 0,
+ "warnings": 0,
+ "labels": [],
+ "axioms": "probe.log: #print axioms of the 126 theorems and definitions of the module; each depends on propext, Classical.choice, Quot.sound only",
+ "conventions": {
+  "riemann": "that of Lorentz/Ricci/Curvature: R(u,v)w = D_uG(v,w) - D_vG(u,w) + G(u,G(v,w)) - G(v,G(u,w)); Ric(v,w) = tr(u -> R(u,v)w)",
+  "covariant_derivative": "the derivative is the first argument: covCurvature G y u a b c = (nabla_u R)(a,b)c = D_uR(a,b)c + G(u,R(a,b)c) - R(G(u,a),b)c - R(a,G(u,b))c - R(a,b)G(u,c)",
+  "trace": "metricTrace b S = b^{ij} S(e_i,e_j)",
+  "divergence": "divCurvature B y j c = B^{ik} (nabla_{e_i} R)(e_k, j)c",
+  "contracted": "B(divCurvature B y j c, d) = (nabla_d Ric)(c,j) - (nabla_c Ric)(d,j)",
+  "frame": "A y : F ->L E; omega(u)v = A^-1(d_{Au}(Av) + G(Au,Av)); RR(a,b)c = A^-1 R(Aa,Ab)Ac; D_u RR = d_{Au} RR + connAct RR (omega u)",
+  "evolution": "omega(e0)=0: d_{Ae0} RR(a,b) = (D_a RR)(e0,b) - (D_b RR)(e0,a); with Ric=0 near y, B(Ae0,Ae0)=-1, Ae0 orthogonal to the Ae_i: d_{Ae0} RR(e0,j) = sum_ik h^ik (D_{e_i} RR)(e_k,j)"
+ },
+ "items": [
+  {
+   "item": "covariant derivative of the End-valued curvature 2-form, in a chart",
+   "status": "closed",
+   "decls": [
+    "Lorentz.covDerivEnd",
+    "Lorentz.covCurvature",
+    "Lorentz.covDeriv_end_apply",
+    "Lorentz.contDiffAt_curvature",
+    "Lorentz.fderiv_curvature_apply"
+   ],
+   "hypotheses": [],
+   "note": "covDeriv_end_apply is the Leibniz rule for differentiable vector fields, which fixes the definition."
+  },
+  {
+   "item": "second Bianchi identity, exact",
+   "status": "closed",
+   "decls": [
+    "Lorentz.covCurvature_second_bianchi",
+    "Lorentz.christoffel_second_bianchi"
+   ],
+   "hypotheses": [
+    {
+     "target": "Gamma of class C2, metric C3",
+     "here": "carried, at the point only",
+     "note": "symmetry of Gamma at the point only; no finite dimension, no signature"
+    }
+   ],
+   "note": "For any symmetric connection of class C2, hence for every metric."
+  },
+  {
+   "item": "pair symmetry of R and of nabla R",
+   "status": "closed",
+   "decls": [
+    "Lorentz.pair_symm_of_symmetries",
+    "Lorentz.curvature_pair_symm",
+    "Lorentz.covCurvature_antisymm",
+    "Lorentz.covCurvature_first_bianchi",
+    "Lorentz.covCurvature_skew",
+    "Lorentz.covCurvature_pair_symm"
+   ],
+   "hypotheses": [
+    {
+     "target": "C3 metric",
+     "here": "weakened",
+     "note": "C2 for R"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item": "contracted identity; zero when Ric = 0 near the point",
+   "status": "closed",
+   "decls": [
+    "Lorentz.metricTrace",
+    "Lorentz.covDerivForm_ricciForm",
+    "Lorentz.trace_covCurvature",
+    "Lorentz.divCurvature",
+    "Lorentz.divCurvature_eq",
+    "Lorentz.divCurvature_eq_zero",
+    "Lorentz.metricTrace_eq_sum_gram",
+    "Lorentz.metricTrace_eq_split"
+   ],
+   "hypotheses": [
+    {
+     "target": "Ric = 0",
+     "here": "carried",
+     "note": "near the point, not at it only"
+    }
+   ],
+   "note": "trace_covCurvature is the form on the upper index and needs no metric."
+  },
+  {
+   "item": "the forms for the consumer, along any C1 frame field",
+   "status": "closed",
+   "decls": [
+    "Lorentz.frameConn",
+    "Lorentz.frameCurvature",
+    "Lorentz.frameCovCurvature",
+    "Lorentz.frame_covCurvature_spec",
+    "Lorentz.frameCovCurvature_second_bianchi",
+    "Lorentz.frame_div_spec",
+    "Lorentz.metricTrace_frameCovCurvature_eq_zero",
+    "Lorentz.fderiv_frameCurvature_eq",
+    "Lorentz.fderiv_frameCurvature_eq_div",
+    "Lorentz.frameElectric",
+    "Lorentz.frameMagnetic",
+    "Lorentz.fderiv_frameElectric_sub",
+    "Lorentz.fderiv_frameMagnetic_sub",
+    "Lorentz.contDiffAt_frameCurvature",
+    "Lorentz.contDiffAt_frameConn",
+    "Lorentz.connAct_sub",
+    "Lorentz.norm_connAct_apply_le",
+    "Lorentz.contDiffAt_frameElectric",
+    "Lorentz.contDiffAt_frameMagnetic",
+    "Lorentz.exists_norm_le_of_antisymm"
+   ],
+   "hypotheses": [
+    {
+     "target": "frame parallel along d_t",
+     "here": "weakened",
+     "note": "omega(e0) = 0 at the point; the frame C1 at the point and invertible near it"
+    }
+   ],
+   "note": "fderiv_frameElectric_sub and fderiv_frameMagnetic_sub have, on the left, the expressions in hypotheses e2 and e3 of SymmetricHyperbolic.exists_nhds_forall_eq_zero_maxwell, with Y = A e0, X i = A e_i, H = h, Z = F ->L F; on the right, products of omega and RR, no derivative. The last five declarations were added by AUDIT-1: the bounds and the regularity that the theorem asks of F and G."
+  },
+  {
+   "item": "on the manifold",
+   "status": "closed",
+   "decls": [
+    "Lorentz.covCurvature_pullback",
+    "Lorentz.Metric.covRiemann",
+    "Lorentz.Metric.dchart_covRiemann",
+    "Lorentz.Metric.IsIsometricOn.mfderiv_covRiemann",
+    "Lorentz.Metric.covRiemann_second_bianchi",
+    "Lorentz.Metric.riemann_pair_symm",
+    "Lorentz.Metric.covRiemann_pair_symm",
+    "Lorentz.Metric.covRicci",
+    "Lorentz.Metric.covRicci_eq_covDerivForm",
+    "Lorentz.Metric.divRiemann",
+    "Lorentz.Metric.divRiemann_eq",
+    "Lorentz.Metric.covRicci_eq_zero_of_isRicciFlat",
+    "Lorentz.Metric.divRiemann_eq_zero_of_isRicciFlat",
+    "Lorentz.Metric.coordIn_chart_data",
+    "Lorentz.Metric.ricciTrace_eq_zero_of_isRicciFlat"
+   ],
+   "hypotheses": [
+    {
+     "target": "g C3",
+     "here": "carried",
+     "note": "M of class C4"
+    }
+   ],
+   "note": "It was cheap: the change of chart and the change of frame are the same lemma, covDeriv_intertwine. The Leibniz rule for vector fields on M is not stated."
+  },
+  {
+   "item": "tests",
+   "status": "closed",
+   "decls": [
+    "Lorentz.kasner_divCurvature",
+    "Lorentz.kasner_covDerivForm_ricciForm",
+    "Lorentz.kasner_divCurvature_ne_zero",
+    "Lorentz.kasner_divRiemann",
+    "Lorentz.kasner_covCurvature_sxs",
+    "Lorentz.kasner_fderiv_frameCurvature",
+    "Lorentz.kasner_fderiv_frameCurvature_apply"
+   ],
+   "hypotheses": [],
+   "note": "Kasner, dimension 4, all exponents, j = c = d_x, d = d_s: both sides are p e^{2(p-1)s} (2(1-p) + q(p-q-1) + r(p-r-1)), the left from the definition of nabla R and of the divergence, the right from kasner_ricci, neither by a Bianchi identity; -56 e^{2s} for (2,3,5). Ricci-flat exponents: divergence 0, (nabla_s R)(d_s,d_x)d_s = -2p(p-1) d_x not 0 for p not in {0,1}. The orthonormal frame of Kasner satisfies every hypothesis of fderiv_frameCurvature_eq_div, and the left side has the component -2p(p-1) e^{-3s}."
+  }
+ ],
+ "extra_decls": [
+  "Lorentz.connAct",
+  "Lorentz.covDeriv_intertwine",
+  "Lorentz.metricTrace_pullback",
+  "Lorentz.metricTrace_eq_formTrace",
+  "Lorentz.ricciTrace_connAct",
+  "Lorentz.ricciForm",
+  "Lorentz.pullEnd",
+  "Lorentz.isInvertible_frameForm",
+  "Lorentz.Kasner.basis",
+  "Lorentz.kasner_metricTrace",
+  "Lorentz.Kasner.frame"
+ ],
+ "findings": [
+  "The derivation of the roadmap evidence and of the plan_review of T-lor-hyperbolic-system-uniqueness is confirmed, signs included. The residual found there, nabla_c Ric(j,d) - nabla_d Ric(j,c) with (a,j) the first pair and c, d the others, is divCurvature_eq up to the names and the sign of the arrangement: here g(div(j)c,d) = nabla_d Ric(c,j) - nabla_c Ric(d,j).",
+  "T-loc-vacuum-reduced-system: the positive form and the constraint equations are not needed for these two equations; Ric = 0 is used near the point and only in the equation for RR(e0, j)."
+ ],
+ "questions": [],
+ "not_done": [
+  "The twice contracted identity div Ric = 1/2 d scal: not asked, not stated.",
+  "Existence of a parallel frame, equations for A and omega: they belong to T-loc-vacuum-reduced-system."
+ ],
+ "kb_proposals": [
+  "The derivative of the curvature: covCurvature Gamma y u a b c = (nabla_u R)(a,b)c in a chart, Metric.covRiemann on T_xM (C4 manifold, C3 metric). Second Bianchi: covCurvature_second_bianchi, for any symmetric Gamma of class C2. From a manifold to the hypotheses in a chart: Metric.coordIn_chart_data, Metric.ricciTrace_eq_zero_of_isRicciFlat.",
+  "Contracted Bianchi: divCurvature_eq (first pair, with a metric), trace_covCurvature (upper index, no metric). metricTrace is b^{ij} S(e_i,e_j) for S with values in any normed space; compute it with metricTrace_eq_sum_gram or metricTrace_eq_split.",
+  "Along a frame field A : E -> (F ->L E): frameConn, frameCurvature, frameCovCurvature; the vacuum equations in the shape of exists_nhds_forall_eq_zero_maxwell are fderiv_frameElectric_sub and fderiv_frameMagnetic_sub.",
+  "Change of frame and change of chart are one computation: covDeriv_intertwine, for a field M of linear maps with D_xM v + gamma(Mv) = M(omega v).",
+  "To test an identity on Kasner's metric, compute both sides from the definitions (kasner_curvature_xx, kasner_metricTrace). When a general theorem is applied to a concrete frame on R x R x R x R and the unifier runs out of recursion, make the concrete definitions locally irreducible."
+ ],
+ "notes": "No label is marked. No existing file was edited. The five files import strict modules and each other only. Examples.lean has one `attribute [local irreducible]`. Metric.coordIn_chart_data is named so because Ricci/Tensor.lean has a private coordIn_data."
+}

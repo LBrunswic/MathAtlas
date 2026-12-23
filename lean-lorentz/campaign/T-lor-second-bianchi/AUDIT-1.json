@@ -1,0 +1,216 @@
+{
+ "target": "T-lor-second-bianchi",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Definitions, identities, signs and regularity are right, and the two equations of evolution are literally the left sides that exists_nhds_forall_eq_zero_maxwell bounds. The findings are in docstrings, one unused hypothesis, and lemmas missing for the consumer, supplied here.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the six files and on Probe.lean; its output is identical to probe.log (121 declarations). No package build."
+ },
+ "checks": {
+  "1_definitions": "With the signs of Lorentz/Ricci. covCurvature: the derivative of the tensor by the Leibniz rule, D_uR(a,b)c + Γ(u,R(a,b)c) - R(Γ(u,a),b)c - R(a,Γ(u,b))c - R(a,b)Γ(u,c); covDeriv_end_apply is that rule and determines it. metricTrace: b^{ij}S(e_i,e_j), any basis. divCurvature: B^{ik}(∇_iR)(e_k,j)c. frameCurvature: A⁻¹R(Aa,Ab)Ac; frameConn: A⁻¹(∂_{Au}(Av) + Γ(Au,Av)); frameCovCurvature is ∇R in the frame (frame_covCurvature_spec). covRiemann: the same in the preferred chart at x, whose derivative at x is the identity.",
+  "2_identities_by_hand": "Second Bianchi: ∇_aR(b,c) + ∇_bR(c,a) + ∇_cR(a,b) = 0, cyclic in the derivative and the pair. Upper index: (∇_uR)(a,b) = (∇_aR)(u,b) - (∇_bR)(u,a), and the trace over u gives (∇_aRic)(b,c) - (∇_bRic)(a,c), since Ric(v,w) = tr(u ↦ R(u,v)w). First pair: B((∇_iR)(e_k,j)c,d) = B((∇_iR)(c,d)e_k,j) = -B(e_k,(∇_iR)(c,d)j), so the contraction is -tr(u ↦ (∇_uR)(c,d)j) = (∇_dRic)(c,j) - (∇_cRic)(d,j). Both as in Lean.",
+  "3_evolution_by_hand": "ω(e₀) = 0. Bianchi on (e₀,a,b): ∂_{Ae₀}𝓡(a,b) = (D_a𝓡)(e₀,b) - (D_b𝓡)(e₀,a); with F_j = 𝓡(e₀,e_j), G_ij = 𝓡(e_i,e_j): ∂_Y G_ij = ∂_{X i}F_j - ∂_{X j}F_i + ω·𝓡. Contracted, with B(e₀,e₀) = -1 and e₀ orthogonal to the e_i: -(D_{e₀}𝓡)(e₀,j) + Σ h^{ik}(D_{e_i}𝓡)(e_k,j) = 0, so ∂_Y F_j = Σ h^{ik}∂_{X i}G_kj + h·ω·𝓡. These are the second and first equations of Lorentz/HyperbolicSystem/Maxwell, with its signs and the order of its indices.",
+  "4_shape": "Tested in Lean, end to end (independent_check, theorem shape; standard axioms): for a C³ metric Ricci-flat on an open O, a C² frame field with ω(e₀) = 0, e₀ unit timelike and orthogonal to the e_i, with bounded ω and h, exists_nhds_forall_eq_zero_maxwell applies with F = frameElectric, G = frameMagnetic: if the curvature vanishes on {φ = 0}, it vanishes near x₀. fderiv_frameElectric_sub and fderiv_frameMagnetic_sub rewrite its hypotheses with no rearrangement.",
+  "5_satisfiable": "Kasner's metric with p+q+r = p²+q²+r² = 1, for instance (2/3,2/3,-1/3), in its orthonormal frame, meets every hypothesis of fderiv_frameCurvature_eq_div (kasner_fderiv_frameCurvature); fderiv_frameElectric_sub has the same list of hypotheses and fderiv_frameMagnetic_sub a shorter one. The instance is not trivial (-2p(p-1)e^{-3s} ≠ 0), but its spatial derivatives are 0: finding 3. The values for (2,3,5) were checked by hand: -56e^{2s}.",
+  "6_regularity": "Metric C³, Γ C², R C¹, ∇R defined; frame C¹ for 𝓡 of class C¹, C² for ω of class C¹ (contDiffAt_frameConn), which the consumer needs for its transport unknowns. Pair symmetry of R: metric C², manifold C³. ∇R on the manifold: metric C³, manifold C⁴.",
+  "7_chart_independence": "dchart_covRiemann in every chart of the C⁴ maximal atlas; covRicci_eq_covDerivForm in every such chart; divRiemann is an algebraic trace of tensors on T_xM. So all the manifold statements are independent of the chart.",
+  "8_duplicates": "None with the strict library by name. metricTrace extends formTrace, with the comparison proved (metricTrace_eq_formTrace); ricciForm names the expression that scalarCurvIn has inline.",
+  "9_kb_number": "0049 is free: the index ends at 0048, and no scaffold or campaign file of lean-lorentz claims it.",
+  "10_simulation": "On a copy outside the repository: edits, graduation, move. Every old occurs once, in order. The six modules, the root Lorentz.lean and the Probe compile with -DwarningAsError=true; 126 declarations, standard axioms."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Contraction.lean, ricciTrace_connAct",
+   "what": "It asks FiniteDimensional ℝ E, which the proof does not use.",
+   "fix": "Hypothesis removed (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Frame.lean, checklist",
+   "what": "It omits Ric = 0, the conditions on e₀, and that the frame is invertible near the point.",
+   "fix": "Rows added (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Examples.lean, SCOPE",
+   "what": "Kasner's frame components depend on s only, so in the equation of evolution all spatial derivatives are 0. The instance does not test the terms of first order, and the file did not say so.",
+   "fix": "Said (edits). Those terms are covered by checks 3 and 4."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Manifold.lean, SCOPE",
+   "what": "covRicci is 0 in infinite dimension; divRiemann has no statement in another chart. Neither was said.",
+   "fix": "Said (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Frame.lean",
+   "what": "Missing for the consumer: that the right sides are O(|F| + |G|), and that F, G are C¹, as exists_nhds_forall_eq_zero_maxwell asks.",
+   "fix": "Five lemmas added (edits): connAct_sub, norm_connAct_apply_le, contDiffAt_frameElectric, contDiffAt_frameMagnetic, exists_norm_le_of_antisymm. They are written by the auditor: another reader should look at them."
+  }
+ ],
+ "consumer": {
+  "target": "T-loc-vacuum-reduced-system",
+  "has": "The symmetric hyperbolic part: both equations for the curvature, with bounds of the right sides, regularity, antisymmetry of G. For two metrics connAct_sub splits the difference of the right sides.",
+  "still_owed_there": [
+   "the metric is -dt² + h for t ≠ 0 too, in Gaussian coordinates",
+   "existence, regularity (C²) and invertibility of the frame parallel along ∂_t",
+   "the transport equations for A and ω",
+   "B(Ae_i,Ae_k) constant in t, hence h of class C¹, symmetric and positive definite",
+   "the curvature at t = 0 from the first jet and Ric = 0"
+  ],
+  "note": "The metrics are smooth there, so C³ for the metric and C² for the frame cost nothing."
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Contraction.lean",
+   "old": "omit [FiniteDimensional ℝ E] in\n/-- The Ricci contraction commutes with the action of an endomorphism: traces of commutators vanish. -/\ntheorem ricciTrace_connAct [FiniteDimensional ℝ E] (R",
+   "new": "omit [FiniteDimensional ℝ E] in\n/-- The Ricci contraction commutes with the action of an endomorphism: traces of commutators vanish. -/\ntheorem ricciTrace_connAct (R"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Frame.lean",
+   "old": "  `Z = F →L[ℝ] F`. The right sides are products of `ω` and `𝓡`.\n",
+   "new": "  `Z = F →L[ℝ] F`. The right sides are products of `ω` and `𝓡`, with the coefficients `h` in the first.\n* For the bounds that this theorem asks: `connAct_sub`, `norm_connAct_apply_le`; `exists_norm_le_of_antisymm`: `|𝓡| ≤ C (|F| + |G|)`;\n  `contDiffAt_frameElectric`, `contDiffAt_frameMagnetic`: `F` and `G` are C¹.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Frame.lean",
+   "old": "| the frame is of class C^∞ | ⚠ weakened: C¹ at the point |\n",
+   "new": "| the frame is of class C^∞ | ⚠ weakened: C¹ at the point, invertible near it |\n| `Ric = 0` | carried, near the point, for the equation of `𝓡(e₀, j)` only |\n| `∂_t` unit timelike, orthogonal to the slices | ⚠ weakened: `A e₀` unit timelike and orthogonal to the `A e_i` at the point, for the same equation only |\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Frame.lean",
+   "old": "end Components\n\nend Lorentz",
+   "new": "end Components\n\n/-! ### Estimates of the right sides -/\n\nsection Estimates\n\nvariable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]\n  {Γ : E → E →L[ℝ] E →L[ℝ] E} {A : E → F →L[ℝ] E} {y : E} {ι : Type*} [Fintype ι]\n\n/-- `connAct` is bilinear: the difference of two values. -/\ntheorem connAct_sub (T T' : F →L[ℝ] F →L[ℝ] F →L[ℝ] F) (L L' : F →L[ℝ] F) :\n    connAct T L - connAct T' L' = connAct (T - T') L + connAct T' (L - L') := by\n  ext a b c\n  simp only [sub_apply, add_apply, connAct_apply, map_sub]\n  abel\n\ntheorem norm_connAct_apply_le (T : F →L[ℝ] F →L[ℝ] F →L[ℝ] F) (L : F →L[ℝ] F) (a b : F) :\n    ‖connAct T L a b‖ ≤ 4 * ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ := by\n  have hT : ∀ a b c, ‖T a b c‖ ≤ ‖T‖ * ‖a‖ * ‖b‖ * ‖c‖ := fun a b c ↦\n    ((T a b).le_opNorm c).trans (mul_le_mul_of_nonneg_right (T.le_opNorm₂ a b) (norm_nonneg c))\n  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun c ↦ ?_\n  rw [connAct_apply]\n  have h1 : ‖L (T a b c)‖ ≤ ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ * ‖c‖ :=\n    (L.le_opNorm _).trans ((mul_le_mul_of_nonneg_left (hT a b c) (norm_nonneg L)).trans_eq (by ring))\n  have h2 : ‖T (L a) b c‖ ≤ ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ * ‖c‖ :=\n    (hT _ b c).trans ((by gcongr; exact L.le_opNorm a : _ ≤ ‖T‖ * (‖L‖ * ‖a‖) * ‖b‖ * ‖c‖).trans_eq (by ring))\n  have h3 : ‖T a (L b) c‖ ≤ ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ * ‖c‖ :=\n    (hT a _ c).trans ((by gcongr; exact L.le_opNorm b : _ ≤ ‖T‖ * ‖a‖ * (‖L‖ * ‖b‖) * ‖c‖).trans_eq (by ring))\n  have h4 : ‖T a b (L c)‖ ≤ ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ * ‖c‖ :=\n    (hT a b _).trans ((by gcongr; exact L.le_opNorm c : _ ≤ ‖T‖ * ‖a‖ * ‖b‖ * (‖L‖ * ‖c‖)).trans_eq (by ring))\n  have h5 := norm_sub_le (L (T a b c) - T (L a) b c - T a (L b) c) (T a b (L c))\n  have h6 := norm_sub_le (L (T a b c) - T (L a) b c) (T a (L b) c)\n  have h7 := norm_sub_le (L (T a b c)) (T (L a) b c)\n  linarith\n\n/-- `F_j` and `G_ij` are of class C¹ when `Γ` is C² and the frame C¹. -/\ntheorem contDiffAt_frameElectric [CompleteSpace E] (hΓ : ContDiffAt ℝ 2 Γ y) (hA : ContDiffAt ℝ 1 A y) (hi : (A y).IsInvertible) (e₀ : F)\n    (e : ι → F) : ContDiffAt ℝ 1 (frameElectric Γ A e₀ e) y :=\n  contDiffAt_pi.2 fun j ↦ ((contDiffAt_frameCurvature (m := 1) (by norm_num) hΓ hA hi).clm_apply contDiffAt_const).clm_apply contDiffAt_const\n\ntheorem contDiffAt_frameMagnetic [CompleteSpace E] (hΓ : ContDiffAt ℝ 2 Γ y) (hA : ContDiffAt ℝ 1 A y) (hi : (A y).IsInvertible)\n    (e : ι → F) : ContDiffAt ℝ 1 (frameMagnetic Γ A e) y :=\n  contDiffAt_pi.2 fun i ↦ contDiffAt_pi.2 fun j ↦\n    ((contDiffAt_frameCurvature (m := 1) (by norm_num) hΓ hA hi).clm_apply contDiffAt_const).clm_apply contDiffAt_const\n\n/-- **The components `T(e₀, e_j)`, `T(e_i, e_j)` bound a bilinear map `T` antisymmetric in its two arguments**, with a constant that depends on\nthe basis only. For `T = 𝓡`, or the difference of two of them, these are `frameElectric` and `frameMagnetic`. -/\ntheorem exists_norm_le_of_antisymm [FiniteDimensional ℝ F] {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]\n    (e : Module.Basis (Option ι) ℝ F) : ∃ C, 0 ≤ C ∧ ∀ T : F →L[ℝ] F →L[ℝ] Z, (∀ a b, T a b = -T b a) →\n      ‖T‖ ≤ C * (‖fun j ↦ T (e none) (e (some j))‖ + ‖fun i j ↦ T (e (some i)) (e (some j))‖) := by\n  let Φ : (F →L[ℝ] F →L[ℝ] Z) →ₗ[ℝ] (Option ι → Option ι → Z) :=\n    { toFun := fun T o o' ↦ T (e o) (e o'), map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl }\n  have hΦ : LinearMap.ker Φ = ⊥ := LinearMap.ker_eq_bot'.2 fun T hT ↦\n    ContinuousLinearMap.coe_injective (e.ext fun o ↦ ContinuousLinearMap.coe_injective (e.ext fun o' ↦ congrFun (congrFun hT o) o'))\n  obtain ⟨K, -, hK⟩ := Φ.exists_antilipschitzWith hΦ\n  refine ⟨K, K.2, fun T hT ↦ ?_⟩\n  have h1 : ‖T‖ ≤ K * ‖Φ T‖ := by simpa using hK.le_mul_dist T 0\n  refine h1.trans (mul_le_mul_of_nonneg_left ?_ K.2)\n  set f : ι → Z := fun j ↦ T (e none) (e (some j)) with hf\n  set g : ι → ι → Z := fun i j ↦ T (e (some i)) (e (some j)) with hg\n  have h2 : ∀ a, T a a = 0 := fun a ↦ by\n    have h : (2 : ℝ) • T a a = 0 := by rw [two_smul]; exact add_eq_zero_iff_eq_neg.2 (hT a a)\n    exact (smul_eq_zero.1 h).resolve_left two_ne_zero\n  have h3 := norm_nonneg f\n  have h4 := norm_nonneg g\n  refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun o ↦ (pi_norm_le_iff_of_nonneg (by positivity)).2 fun o' ↦ ?_\n  change ‖T (e o) (e o')‖ ≤ _\n  rcases o with _ | i <;> rcases o' with _ | j\n  · rw [h2, norm_zero]; positivity\n  · exact (norm_le_pi_norm f j).trans (by linarith)\n  · rw [hT, norm_neg]; exact (norm_le_pi_norm f i).trans (by linarith)\n  · exact ((norm_le_pi_norm (g i) j).trans (norm_le_pi_norm g i)).trans (by linarith)\n\nend Estimates\n\nend Lorentz"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Manifold.lean",
+   "old": "it is a junk value.\n",
+   "new": "it is a junk value. `covRicci` is `0` in infinite dimension, as\n  `LinearMap.trace` is.\n* `divRiemann` is built from tensors on `T_x M` and a trace that depends on no basis, so it does not depend on the chart; its value in another chart is\n  not stated.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Examples.lean",
+   "old": "* One component of the contracted identity is computed: `j = c = ∂_x`, `d = ∂_s`.\n",
+   "new": "* One component of the contracted identity is computed: `j = c = ∂_x`, `d = ∂_s`.\n* The components of `𝓡` in this frame depend on `s` only, so the derivatives along the `A e_i` in the equation of evolution are `0` on this instance: it tests\n  the hypotheses and the products of `ω` and `𝓡`, not the terms of first order.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi.lean",
+   "old": "| `SecondBianchi/Frame` | the same along a frame field; the equations of evolution of the curvature in a frame parallel along `e₀` |",
+   "new": "| `SecondBianchi/Frame` | the same along a frame field; the equations of evolution of the curvature in a frame parallel along `e₀`; bounds of their right sides |"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-second-bianchi/REPORT.json",
+   "old": "    \"Lorentz.contDiffAt_frameConn\"\n   ],",
+   "new": "    \"Lorentz.contDiffAt_frameConn\",\n    \"Lorentz.connAct_sub\",\n    \"Lorentz.norm_connAct_apply_le\",\n    \"Lorentz.contDiffAt_frameElectric\",\n    \"Lorentz.contDiffAt_frameMagnetic\",\n    \"Lorentz.exists_norm_le_of_antisymm\"\n   ],"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-second-bianchi/REPORT.json",
+   "old": "on the right, products of omega and RR, no derivative.\"",
+   "new": "on the right, products of omega and RR, no derivative. The last five declarations were added by AUDIT-1: the bounds and the regularity that the theorem asks of F and G.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-second-bianchi/REPORT.json",
+   "old": "\"probe.log: #print axioms of the 121 theorems and definitions of the module;",
+   "new": "\"probe.log: #print axioms of the 126 theorems and definitions of the module;"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-second-bianchi/Probe.lean",
+   "old": "#print axioms Lorentz.fderiv_frameElectric_sub",
+   "new": "#print axioms Lorentz.fderiv_frameElectric_sub\n#print axioms Lorentz.connAct_sub\n#print axioms Lorentz.norm_connAct_apply_le\n#print axioms Lorentz.contDiffAt_frameElectric\n#print axioms Lorentz.contDiffAt_frameMagnetic\n#print axioms Lorentz.exists_norm_le_of_antisymm"
+  }
+ ],
+ "graduation": {
+  "notes": "After the edits. Paths are those before the move of SecondBianchi.lean and SecondBianchi/ to Lorentz/. probe.log is to be made again: 126 declarations.",
+  "replacements": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Tensor\n",
+    "new": "import Lorentz.SecondBianchi.Tensor\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Contraction\n",
+    "new": "import Lorentz.SecondBianchi.Contraction\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Frame\n",
+    "new": "import Lorentz.SecondBianchi.Frame\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Manifold\n",
+    "new": "import Lorentz.SecondBianchi.Manifold\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Examples\n",
+    "new": "import Lorentz.SecondBianchi.Examples\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Contraction.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Tensor\n",
+    "new": "import Lorentz.SecondBianchi.Tensor\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Frame.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Contraction\n",
+    "new": "import Lorentz.SecondBianchi.Contraction\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Manifold.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Contraction\n",
+    "new": "import Lorentz.SecondBianchi.Contraction\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Examples.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Manifold\n",
+    "new": "import Lorentz.SecondBianchi.Manifold\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SecondBianchi/Examples.lean",
+    "old": "import LorentzScaffold.SecondBianchi.Frame\n",
+    "new": "import Lorentz.SecondBianchi.Frame\n"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-lor-second-bianchi/Probe.lean",
+    "old": "import LorentzScaffold.SecondBianchi\n",
+    "new": "import Lorentz.SecondBianchi\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.Constraints\n",
+    "new": "import Lorentz.Constraints\nimport Lorentz.SecondBianchi\n"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "; the hyperboloid, `R̄ = -d(d-1)`, and data that fail each equation |\n",
+    "new": "; the hyperboloid, `R̄ = -d(d-1)`, and data that fail each equation |\n| `Lorentz.SecondBianchi.*` | the covariant derivative `∇R` of the Riemann tensor of a C³ metric, on `T_x M` and in charts; the second Bianchi identity, for any symmetric connection of class C²; the pair symmetry of `R` and of `∇R`; the contracted identity, so the Riemann tensor of a Ricci-flat metric has no divergence; along a frame parallel in the direction `e₀`, the equations of evolution of the curvature of a Ricci-flat metric in the shape of `SymmetricHyperbolic.exists_nhds_forall_eq_zero_maxwell`, with the bounds of their right sides; Kasner's metrics as tests |\n"
+   },
+   {
+    "file": "lean-lorentz/docs/DESIGN.md",
+    "old": "infinite dimension; `Metric.dchart_riemann` and `Metric.ricci_eq_curvatureIn` give them in any chart.",
+    "new": "infinite dimension; `Metric.dchart_riemann` and `Metric.ricci_eq_curvatureIn` give them in any chart. `∇R` (`Lorentz/SecondBianchi/`) is\n`Metric.covRiemann`, `covCurvature` in a chart: the direction of derivation is the first argument, `(u, a, b, c) ↦ (∇_u R)(a, b)c`. No connection on tensor\nfields is defined in general; `covDeriv_intertwine` carries the formula through a change of chart or of frame."
+   },
+   {
+    "file": "lean-lorentz/kb/INDEX.md",
+    "old": "causality, and the causality of the Born–Infeld solutions |\n",
+    "new": "causality, and the causality of the Born–Infeld solutions |\n| [0049](entries/0049-the-second-bianchi-identity.md) | pattern | The second Bianchi identity, and the curvature in a frame |\n"
+   }
+  ]
+ },
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0049-the-second-bianchi-identity.md",
+   "content": "---\nid: 0049\ntitle: \"The second Bianchi identity, and the curvature in a frame\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `∇R`: `covCurvature Γ y u a b c` is `(∇_u R)(a, b)c` in a chart, `Metric.covRiemann` on `T_x M` (C³ metric, C⁴ manifold). `covCurvature_second_bianchi` asks a symmetric `Γ` of class C² and no metric. From the manifold to the hypotheses in a chart: `Metric.coordIn_chart_data`, `Metric.ricciTrace_eq_zero_of_isRicciFlat`.\n- Contracted: `divCurvature_eq` on the first pair, with a metric; `trace_covCurvature` on the upper index, with none. `metricTrace b S` is `b^{ij} S(e_i, e_j)` with values in any normed space; compute it with `metricTrace_eq_sum_gram` or, for a unit timelike `e₀`, `metricTrace_eq_split`.\n- In a frame field `A : E → (F →L E)`: `frameConn` (ω), `frameCurvature` (𝓡). If `ω(e₀) = 0` and `Ric = 0`, `fderiv_frameElectric_sub` and `fderiv_frameMagnetic_sub` rewrite the left sides that `SymmetricHyperbolic.exists_nhds_forall_eq_zero_maxwell` bounds, with `Y = A e₀`, `X i = A e_i`. The right sides: `connAct_sub`, `norm_connAct_apply_le`, then `exists_norm_le_of_antisymm`.\n- Change of frame and change of chart are one computation, `covDeriv_intertwine`, for a field `M` of linear maps with `D_x M v + γ(M v) = M(W v)`.\n- Kasner's metrics are homogeneous: in their frame the spatial derivatives vanish, so they do not test the terms of first order of an equation of evolution.\n- When a general theorem is applied to a concrete frame on `ℝ × ℝ × ℝ × ℝ` and the unifier runs out of recursion, make the concrete definitions locally irreducible.\n"
+  }
+ ],
+ "independent_check": {
+  "what": "The new lemmas and the end-to-end test of check 4, as run by the auditor; the test is not for the library.",
+  "content": "import LorentzScaffold.SecondBianchi\nimport Lorentz.HyperbolicSystem\nopen Set Topology Filter ContinuousLinearMap\nopen scoped ContDiff\nset_option maxSynthPendingDepth 3\nnoncomputable section\nnamespace Lorentz\nsection\nvariable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\ntheorem ricciTrace_connAct' (R : E →L[ℝ] E →L[ℝ] E →L[ℝ] E) (L : E →L[ℝ] E) (v w : E) :\n    ricciTrace (connAct R L) v w = -ricciTrace R (L v) w - ricciTrace R v (L w) := by\n  have h : ricciEndo (connAct R L) v w = (L : E →ₗ[ℝ] E) * ricciEndo R v w - ricciEndo R v w * (L : E →ₗ[ℝ] E) -\n      ricciEndo R (L v) w - ricciEndo R v (L w) := by\n    ext u; rfl\n  rw [ricciTrace_apply, h, map_sub, map_sub, map_sub, LinearMap.trace_mul_comm, sub_self, ricciTrace_apply, ricciTrace_apply]\n  ring\nend\n--BEGIN\n/-! ### Estimates of the right sides -/\n\nsection Estimates\n\nvariable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]\n  {Γ : E → E →L[ℝ] E →L[ℝ] E} {A : E → F →L[ℝ] E} {y : E} {ι : Type*} [Fintype ι]\n\n/-- `connAct` is bilinear: the difference of two values. -/\ntheorem connAct_sub (T T' : F →L[ℝ] F →L[ℝ] F →L[ℝ] F) (L L' : F →L[ℝ] F) :\n    connAct T L - connAct T' L' = connAct (T - T') L + connAct T' (L - L') := by\n  ext a b c\n  simp only [sub_apply, add_apply, connAct_apply, map_sub]\n  abel\n\ntheorem norm_connAct_apply_le (T : F →L[ℝ] F →L[ℝ] F →L[ℝ] F) (L : F →L[ℝ] F) (a b : F) :\n    ‖connAct T L a b‖ ≤ 4 * ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ := by\n  have hT : ∀ a b c, ‖T a b c‖ ≤ ‖T‖ * ‖a‖ * ‖b‖ * ‖c‖ := fun a b c ↦\n    ((T a b).le_opNorm c).trans (mul_le_mul_of_nonneg_right (T.le_opNorm₂ a b) (norm_nonneg c))\n  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun c ↦ ?_\n  rw [connAct_apply]\n  have h1 : ‖L (T a b c)‖ ≤ ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ * ‖c‖ :=\n    (L.le_opNorm _).trans ((mul_le_mul_of_nonneg_left (hT a b c) (norm_nonneg L)).trans_eq (by ring))\n  have h2 : ‖T (L a) b c‖ ≤ ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ * ‖c‖ :=\n    (hT _ b c).trans ((by gcongr; exact L.le_opNorm a : _ ≤ ‖T‖ * (‖L‖ * ‖a‖) * ‖b‖ * ‖c‖).trans_eq (by ring))\n  have h3 : ‖T a (L b) c‖ ≤ ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ * ‖c‖ :=\n    (hT a _ c).trans ((by gcongr; exact L.le_opNorm b : _ ≤ ‖T‖ * ‖a‖ * (‖L‖ * ‖b‖) * ‖c‖).trans_eq (by ring))\n  have h4 : ‖T a b (L c)‖ ≤ ‖T‖ * ‖L‖ * ‖a‖ * ‖b‖ * ‖c‖ :=\n    (hT a b _).trans ((by gcongr; exact L.le_opNorm c : _ ≤ ‖T‖ * ‖a‖ * ‖b‖ * (‖L‖ * ‖c‖)).trans_eq (by ring))\n  have h5 := norm_sub_le (L (T a b c) - T (L a) b c - T a (L b) c) (T a b (L c))\n  have h6 := norm_sub_le (L (T a b c) - T (L a) b c) (T a (L b) c)\n  have h7 := norm_sub_le (L (T a b c)) (T (L a) b c)\n  linarith\n\n/-- `F_j` and `G_ij` are of class C¹ when `Γ` is C² and the frame C¹. -/\ntheorem contDiffAt_frameElectric [CompleteSpace E] (hΓ : ContDiffAt ℝ 2 Γ y) (hA : ContDiffAt ℝ 1 A y) (hi : (A y).IsInvertible) (e₀ : F)\n    (e : ι → F) : ContDiffAt ℝ 1 (frameElectric Γ A e₀ e) y :=\n  contDiffAt_pi.2 fun j ↦ ((contDiffAt_frameCurvature (m := 1) (by norm_num) hΓ hA hi).clm_apply contDiffAt_const).clm_apply contDiffAt_const\n\ntheorem contDiffAt_frameMagnetic [CompleteSpace E] (hΓ : ContDiffAt ℝ 2 Γ y) (hA : ContDiffAt ℝ 1 A y) (hi : (A y).IsInvertible)\n    (e : ι → F) : ContDiffAt ℝ 1 (frameMagnetic Γ A e) y :=\n  contDiffAt_pi.2 fun i ↦ contDiffAt_pi.2 fun j ↦\n    ((contDiffAt_frameCurvature (m := 1) (by norm_num) hΓ hA hi).clm_apply contDiffAt_const).clm_apply contDiffAt_const\n\n/-- **The components `T(e₀, e_j)`, `T(e_i, e_j)` bound a bilinear map `T` antisymmetric in its two arguments**, with a constant that depends on\nthe basis only. For `T = 𝓡`, or the difference of two of them, these are `frameElectric` and `frameMagnetic`. -/\ntheorem exists_norm_le_of_antisymm [FiniteDimensional ℝ F] {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]\n    (e : Module.Basis (Option ι) ℝ F) : ∃ C, 0 ≤ C ∧ ∀ T : F →L[ℝ] F →L[ℝ] Z, (∀ a b, T a b = -T b a) →\n      ‖T‖ ≤ C * (‖fun j ↦ T (e none) (e (some j))‖ + ‖fun i j ↦ T (e (some i)) (e (some j))‖) := by\n  let Φ : (F →L[ℝ] F →L[ℝ] Z) →ₗ[ℝ] (Option ι → Option ι → Z) :=\n    { toFun := fun T o o' ↦ T (e o) (e o'), map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl }\n  have hΦ : LinearMap.ker Φ = ⊥ := LinearMap.ker_eq_bot'.2 fun T hT ↦\n    ContinuousLinearMap.coe_injective (e.ext fun o ↦ ContinuousLinearMap.coe_injective (e.ext fun o' ↦ congrFun (congrFun hT o) o'))\n  obtain ⟨K, -, hK⟩ := Φ.exists_antilipschitzWith hΦ\n  refine ⟨K, K.2, fun T hT ↦ ?_⟩\n  have h1 : ‖T‖ ≤ K * ‖Φ T‖ := by simpa using hK.le_mul_dist T 0\n  refine h1.trans (mul_le_mul_of_nonneg_left ?_ K.2)\n  set f : ι → Z := fun j ↦ T (e none) (e (some j)) with hf\n  set g : ι → ι → Z := fun i j ↦ T (e (some i)) (e (some j)) with hg\n  have h2 : ∀ a, T a a = 0 := fun a ↦ by\n    have h : (2 : ℝ) • T a a = 0 := by rw [two_smul]; exact add_eq_zero_iff_eq_neg.2 (hT a a)\n    exact (smul_eq_zero.1 h).resolve_left two_ne_zero\n  have h3 := norm_nonneg f\n  have h4 := norm_nonneg g\n  refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun o ↦ (pi_norm_le_iff_of_nonneg (by positivity)).2 fun o' ↦ ?_\n  change ‖T (e o) (e o')‖ ≤ _\n  rcases o with _ | i <;> rcases o' with _ | j\n  · rw [h2, norm_zero]; positivity\n  · exact (norm_le_pi_norm f j).trans (by linarith)\n  · rw [hT, norm_neg]; exact (norm_le_pi_norm f i).trans (by linarith)\n  · exact ((norm_le_pi_norm (g i) j).trans (norm_le_pi_norm g i)).trans (by linarith)\n\nend Estimates\n--END\n\n/-! shape test: the right sides, literally as hypotheses e2, e3 of exists_nhds_forall_eq_zero_maxwell -/\nsection Shape\nvariable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n  {ι : Type*} [Fintype ι] [DecidableEq ι]\ntheorem shape {B : E → E →L[ℝ] E →L[ℝ] ℝ} {A : E → F →L[ℝ] E} {x₀ : E} {O : Set E} (hO : O ∈ 𝓝 x₀) (hOo : IsOpen O) {φ : E → ℝ} {H : E → ι → ι → ℝ}\n    (hB : ∀ y ∈ O, ContDiffAt ℝ 3 B y) (hs : ∀ y ∈ O, ∀ v w, B y v w = B y w v) (hinv : ∀ y ∈ O, (B y).IsInvertible)\n    (hA : ∀ y ∈ O, ContDiffAt ℝ 2 A y) (hi : ∀ y ∈ O, (A y).IsInvertible) (hRic : ∀ y ∈ O, ricciTrace (curvature (christoffel B) y) = 0)\n    (e : Module.Basis (Option ι) ℝ F) (h0 : ∀ y ∈ O, frameConn (christoffel B) A y (e none) = 0)\n    (h1 : ∀ y ∈ O, B y (A y (e none)) (A y (e none)) = -1) (h2 : ∀ y ∈ O, ∀ i, B y (A y (e none)) (A y (e (some i))) = 0)\n    (hh : ∀ y ∈ O, ∀ i j, ∑ k, H y i k * B y (A y (e (some k))) (A y (e (some j))) = if i = j then 1 else 0)\n    (hH : ContDiffAt ℝ 1 H x₀) (hHs : ∀ᶠ x in 𝓝 x₀, ∀ i j, H x i j = H x j i)\n    (hHpos : ∀ ξ : ι → ℝ, ξ ≠ 0 → 0 < ∑ i, ∑ j, H x₀ i j * ξ i * ξ j) (hφ : ContDiffAt ℝ 1 φ x₀) (hφ0 : φ x₀ = 0)\n    (hYpos : 0 < fderiv ℝ φ x₀ (A x₀ (e none))) (hXtan : ∀ i, fderiv ℝ φ x₀ (A x₀ (e (some i))) = 0)\n    {K : ℝ} (hK : 0 ≤ K) (hω : ∀ y ∈ O, ‖frameConn (christoffel B) A y‖ ≤ K) (hHK : ∀ y ∈ O, ∀ i k, ‖H y i k‖ ≤ K)\n    (hflat : ∀ y ∈ O, φ y = 0 → frameCurvature (christoffel B) A y = 0) : ∀ᶠ y in 𝓝 x₀, frameCurvature (christoffel B) A y = 0 := by\n  have hx := mem_of_mem_nhds hO\n  obtain ⟨C, hC, hCT⟩ := exists_norm_le_of_antisymm (Z := F →L[ℝ] F) e\n  have ev : ∀ {p : E → Prop}, (∀ y ∈ O, p y) → ∀ y ∈ O, ∀ᶠ z in 𝓝 y, p z := fun h y hy ↦ by filter_upwards [hOo.mem_nhds hy] with z hz using h z hz\n  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E\n  have hΓ : ∀ y ∈ O, ContDiffAt ℝ 2 (christoffel B) y ∧ _ := fun y hy ↦ christoffel_data (hB y hy) (ev hs y hy) (hinv y hy)\n  have hA1 : ∀ y ∈ O, ContDiffAt ℝ 1 A y := fun y hy ↦ (hA y hy).of_le (by norm_num)\n  obtain ⟨N, hN, key⟩ := SymmetricHyperbolic.exists_nhds_forall_eq_zero_maxwell (W₁ := ℝ) (Z := F →L[ℝ] F) (X := fun i y ↦ A y (e (some i)))\n    (Y := fun y ↦ A y (e none)) ((hA1 _ hx).clm_apply contDiffAt_const) (fun i ↦ (hA1 _ hx).clm_apply contDiffAt_const) hH hHs hHpos hφ hφ0 hYpos hXtan hO\n  let f := frameElectric (christoffel B) A (e none) fun i ↦ e (some i)\n  let g := frameMagnetic (christoffel B) A fun i ↦ e (some i)\n  have hR : ∀ y, ‖frameCurvature (christoffel B) A y‖ ≤ C * (‖f y‖ + ‖g y‖) := fun y ↦ hCT _ frameCurvature_antisymm\n  let S := ∑ o, ‖e o‖\n  have hS : ∀ o, ‖e o‖ ≤ S := fun o ↦ Finset.single_le_sum (f := fun o ↦ ‖e o‖) (fun _ _ ↦ norm_nonneg _) (Finset.mem_univ o)\n  have hS0 : 0 ≤ S := Finset.sum_nonneg fun _ _ ↦ norm_nonneg _\n  have hc : ∀ y ∈ O, ∀ a b c, ‖connAct (frameCurvature (christoffel B) A y) (frameConn (christoffel B) A y (e a)) (e b) (e c)‖ ≤\n      4 * (C * (‖f y‖ + ‖g y‖)) * (K * S) * S * S := fun y hy a b c ↦ by\n    refine (norm_connAct_apply_le _ _ _ _).trans ?_\n    have := ((frameConn (christoffel B) A y).le_opNorm (e a)).trans (mul_le_mul (hω y hy) (hS a) (norm_nonneg _) hK)\n    gcongr\n    · exact hR y\n    · exact hS b\n    · exact hS c\n  set M := 4 * C * (K * S) * S * S with hM\n  have hM0 : 0 ≤ M := by positivity\n  have hc' : ∀ y ∈ O, ∀ a b c, ‖connAct (frameCurvature (christoffel B) A y) (frameConn (christoffel B) A y (e a)) (e b) (e c)‖ ≤ M * (‖f y‖ + ‖g y‖) :=\n    fun y hy a b c ↦ (hc y hy a b c).trans_eq (by rw [hM]; ring)\n  have res := key (fun _ ↦ 0) f g (2 * M + Fintype.card ι * (Fintype.card ι * (K * M))) (fun _ _ ↦ contDiffAt_const)\n    (fun y hy ↦ contDiffAt_frameElectric (hΓ y hy).1 (hA1 y hy) (hi y hy) _ _) (fun y hy ↦ contDiffAt_frameMagnetic (hΓ y hy).1 (hA1 y hy) (hi y hy) _)\n    (fun y _ i j ↦ frameMagnetic_antisymm _ i j) (fun y _ ↦ by simp; positivity)\n    (fun y hy j ↦ by\n      rw [fderiv_frameElectric_sub (hB y hy) (ev hs y hy) (ev hinv y hy) (hA1 y hy) (ev hi y hy) (ev hRic y hy) e (h0 y hy) (h1 y hy) (h2 y hy) (hh y hy) j]\n      have b1 : ∀ i k, ‖H y i k • connAct (frameCurvature (christoffel B) A y) (frameConn (christoffel B) A y (e (some i))) (e (some k)) (e (some j))‖ ≤\n          K * (M * (‖f y‖ + ‖g y‖)) := fun i k ↦ (norm_smul_le _ _).trans (mul_le_mul (hHK y hy i k) (hc' y hy _ _ _) (norm_nonneg _) hK)\n      refine (norm_sum_le_of_le _ fun i _ ↦ norm_sum_le_of_le _ fun k _ ↦ b1 i k).trans ?_\n      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, norm_zero, zero_add]\n      nlinarith [mul_nonneg hM0 (add_nonneg (norm_nonneg (f y)) (norm_nonneg (g y)))])\n    (fun y hy i j ↦ by\n      rw [fderiv_frameMagnetic_sub (hΓ y hy).1 (hA1 y hy) (ev hi y hy) (hΓ y hy).2.self_of_nhds (h0 y hy) _ i j]\n      refine (norm_sub_le _ _).trans ((add_le_add (hc' y hy _ _ _) (hc' y hy _ _ _)).trans ?_)\n      simp only [norm_zero, zero_add]\n      have : 0 ≤ Fintype.card ι * (Fintype.card ι * (K * M)) * (‖f y‖ + ‖g y‖) := by positivity\n      linarith)\n    (fun y hy h ↦ by\n      have := hflat y hy h\n      refine ⟨rfl, ?_, ?_⟩\n      · funext j; change frameCurvature _ _ _ _ _ = 0; rw [this]; rfl\n      · funext i j; change frameCurvature _ _ _ _ _ = 0; rw [this]; rfl)\n  filter_upwards [hN] with y hy\n  obtain ⟨-, r1, r2⟩ := res y hy\n  have := hR y\n  rw [r1, r2] at this\n  simpa using this\nend Shape\n#print axioms shape\n#print axioms exists_norm_le_of_antisymm\n#print axioms ricciTrace_connAct'\nend Lorentz\n"
+ }
+}

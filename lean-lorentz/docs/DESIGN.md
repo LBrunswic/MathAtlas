@@ -206,7 +206,9 @@ geometry appears in the proofs only.
 
 The vacuum class is `IsRicciFlat` (`Lorentz/Ricci/`): `g` of class C² and `Ric = 0`. `Metric.riemann` and `Metric.ricci` are defined on
 `T_x M` in the preferred chart at `x`, for every metric, with junk values below C², on a manifold that is not C³, and, for `ricci`, in
-infinite dimension; `Metric.dchart_riemann` and `Metric.ricci_eq_curvatureIn` give them in any chart. Signs:
+infinite dimension; `Metric.dchart_riemann` and `Metric.ricci_eq_curvatureIn` give them in any chart. `∇R` (`Lorentz/SecondBianchi/`) is
+`Metric.covRiemann`, `covCurvature` in a chart: the direction of derivation is the first argument, `(u, a, b, c) ↦ (∇_u R)(a, b)c`. No connection on tensor
+fields is defined in general; `covDeriv_intertwine` carries the formula through a change of chart or of frame. Signs:
 `R(u, v)w = ∇_u∇_v w - ∇_v∇_u w - ∇_[u,v] w`, `Ric(v, w) = tr (u ↦ R(u, v)w)`, signature `(-, +, …, +)`, so de Sitter space has
 `Ric = c g` with `c > 0`. `IsLocalClass` and `PassesToOpens` are proved for it; its `LocalUniqueness`,
 `VacuumLocalUniqueness` (`Lorentz/Ricci/Vacuum.lean`), is a hypothesis, cited.

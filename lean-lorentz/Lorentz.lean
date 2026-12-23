@@ -49,5 +49,6 @@ import Lorentz.SecondFundamentalForm
 import Lorentz.InitialData
 import Lorentz.CommonDevelopments
 import Lorentz.Constraints
+import Lorentz.SecondBianchi
 import Lorentz.PrintedDefinitions
 import Lorentz.C0Curves
