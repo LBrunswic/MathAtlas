@@ -66,7 +66,7 @@ Research target `T-bbs-ends-projective` (`roadmap/roadmap.toml`; `papers/bbs/NOT
 * **(c) The two foliations.** The statements are for `ε = 1` and `ε = −1`; which one is « left » is not fixed here, and whether the two `h` differ is not stated.
 * **(d) The structures.** For circles without singular point the structure of record is that of the charts of `A` (DEC-321 (b)); its developing pairs are the hyperbolic-side ones (`GX.HypDegreeZero.isDev_iff_isHypSidePair`) and the de Sitter-side ones (`GX.DeSitterSide.isDev_iff_isSidePair`). For the circles of (1) and of `projectiveEnds_of_regular`, which may contain light-like points, only the structure from the de Sitter side is concerned.
 * **(e) Hypotheses of (1)**: those of `GX.DeSitterSide.Hyps`, for both circles: `Σ` compact, no photon of degree `≥ 4`, no closed causal curve in `T`, every singular point of `T` BTZ-like (there is then none).
-* **(f)** `bbslem:surgery_key` (l.2950–3011) is not proved here. For the closed annulus as a quotient of a strip of the plane of labels see `GX.AnnulusNormalForm.exists_form`.
+* **(f)** `bbslem:surgery_key` (l.2950–3011) is not proved here. For the closed annulus as a quotient of a strip of the plane of labels see `GX.AnnulusNormalForm.exists_form`. Under the hypotheses of `projective_isomorphism`, if `C₊` has an elliptic or central lifted holonomy of real angle `θ`, the closed annulus is isomorphic to the one of the suspension of a circle of cone angle `θ` over a point of `ℍ²₊`: `GX.AnnulusIso.iso_suspension`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSThierryFull` and `GX.BBS.HSSideLocal` (and through them on `GX.BBS.HSDeSitterSide`, `GX.BBS.HSRegionAnnulus`).
 -/

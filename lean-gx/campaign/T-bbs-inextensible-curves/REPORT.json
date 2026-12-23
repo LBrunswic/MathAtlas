@@ -1,0 +1,172 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-inextensible-curves",
+ "files": [
+  "scaffold/GXScaffold/BBS/InextensibleCurves.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "checks": [
+  "lake env lean -DwarningAsError=true: exit 0",
+  "lake build GXScaffold.BBS.InextensibleCurves: done",
+  "a copy outside the repository, renamed by the rules of /tmp/atlas02f/grad30.py: exit 0, same flags"
+ ],
+ "verdict_on_the_planned_statement": "True as planned: κ ≤ 0, every singular κ-structure, interactions included, C.toPrecausality = A.precausality, every I. One precision: C.Inextensible also asks that c be a causal curve, so « iff no causal curve of record strictly extends c » is for c a causal curve of record over I (inextensible_iff_of_isCausalCurveOver); inextensible_iff has the clause in IsMaximalCausalCurve.",
+ "handled_with_care": {
+  "interval_I": "lean-causal's CausalCurveIn asks that I be non-empty and order-connected, nothing else: ℝ, open, half-open, closed, a point. IsCausalCurveOver asks the same. Over [0, 1] it is A.IsCurve (isCausalCurveOver_Icc_iff); over a point every map is a curve (isCausalCurveOver_singleton).",
+  "strictly_extends": "The clauses are those of lean-causal's StrictlyExtends: a strictly increasing φ from I onto a sub-interval of I′ with c′ ∘ φ = c on I, and a value of c′ on I′ that c does not take on I. Only the class of the curves changes (strictlyExtends_iff).",
+  "interactions": "No hypothesis is needed: A.IsCurve asks continuity only at an interaction, and A.precausality is made of these curves. So at an interaction the comparison is with IsCurve (DEC-255 (a)), not with the vertex clause IsCurveV of DEC-269 (c), which is not treated. « No interaction » enters only isCauchySurfaceFor_iff, where it is needed (onePoint_isCauchySurfaceOfCurves).",
+  "consequence": "IsCauchySurfaceOfCurves A S has no Causality in it; isCauchySurfacePrinted_iff, isCauchySurfaceFor_iff, isGloballyHyperbolic_iff_curves."
+ },
+ "changes_from_the_auditor_proof": [
+  "the two halves of the argument near a line (first end, last end on the line) are one lemma, RelIn.step, used for R and for the reversed relation",
+  "isCurve_iff_curveOn is an equivalence for every invariant, locally transitive, reflexive R and every κ; its continuity is derived",
+  "added: isCausalCurveOver_Icc_iff, isCausalCurveOver_singleton, IsCausalCurveOver.exists_maximal, isCauchySurfaceFor_iff, isGloballyHyperbolic_iff_curves, the instance, the one-point structure"
+ ],
+ "instances": [
+  {
+   "decl": "GXScaffold.InextensibleCurves.exists_isCauchySurfaceOfCurves_instance",
+   "what": "static particle domain, κ = −1, cone angle π: every hypothesis (particle structure, no interaction, C.toPrecausality = A.precausality) and the conclusion at once; a singular point x on the surface, and a maximal causal curve of record through x and a regular point, so the last clause is not empty"
+  },
+  {
+   "decl": "GXScaffold.InextensibleCurves.onePoint_isCauchySurfaceOfCurves",
+   "what": "κ ≤ 0, one point, an interaction: the hypotheses of isCauchySurfacePrinted_iff hold, and isCauchySurfaceFor_iff fails without « no interaction »"
+  }
+ ],
+ "labels": [
+  {
+   "label": "bbsdef:space_like_surface_cauchy_surface",
+   "tex_lines": [
+    2450,
+    2452
+   ],
+   "status": "closed",
+   "marked": false,
+   "status_note": "for κ ≤ 0 (κ = −1 and particle structures for the second row), in the reading of DEC-269 (a); the definition and its mark are in GX/BBS/CauchySurface.lean",
+   "decls": [
+    "GXScaffold.InextensibleCurves.isCauchySurfaceFor_iff",
+    "GXScaffold.InextensibleCurves.isCauchySurfacePrinted_iff",
+    "GXScaffold.InextensibleCurves.inextensible_iff",
+    "GXScaffold.InextensibleCurves.causalCurveIn_iff",
+    "GXScaffold.InextensibleCurves.isCurve_iff_curveOn",
+    "GXScaffold.InextensibleCurves.exists_isCauchySurfaceOfCurves_instance",
+    "GXScaffold.InextensibleCurves.onePoint_isCauchySurfaceOfCurves"
+   ],
+   "hypotheses": [
+    {
+     "paper": "AdS",
+     "here": "weakened",
+     "note": "κ ≤ 0"
+    },
+    {
+     "paper": "no interaction (l.2276–2277)",
+     "here": "carried",
+     "note": "in isCauchySurfaceFor_iff; not used in inextensible_iff and isCauchySurfacePrinted_iff"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "row_changes": [
+    {
+     "old": " Readings: the inextensible curves are those of lean-causal (DEC-269 (a)), not compared in the library with the maximal causal curves;",
+     "new": " For κ ≤ 0 the inextensible curves of lean-causal are the maximal causal curves of record (inextensible_iff, GX/BBS/InextensibleCurves.lean), so with no interaction a Cauchy surface is a space-like surface, acausal, meeting every maximal causal curve of record (isCauchySurfaceFor_iff). Readings: « inextendible » is « no causal curve strictly extends it », up to a reparametrisation and with a new value (DEC-269 (a));"
+    }
+   ],
+   "row_extra_lean_file": "GX/BBS/InextensibleCurves.lean",
+   "row_decls_to_add": [
+    "GX.InextensibleCurves.isCauchySurfaceFor_iff",
+    "GX.InextensibleCurves.isCauchySurfacePrinted_iff",
+    "GX.InextensibleCurves.inextensible_iff",
+    "GX.InextensibleCurves.causalCurveIn_iff",
+    "GX.InextensibleCurves.isCurve_iff_curveOn",
+    "GX.InextensibleCurves.exists_isCauchySurfaceOfCurves_instance",
+    "GX.InextensibleCurves.onePoint_isCauchySurfaceOfCurves"
+   ]
+  },
+  {
+   "label": "bbsdef:singular_ads_spacetime_globally",
+   "tex_lines": [
+    2464,
+    2466
+   ],
+   "status": "closed",
+   "marked": false,
+   "status_note": "for κ ≤ 0 (κ = −1 and particle structures for the second row), in the reading of DEC-269 (a); the definition and its mark are in GX/BBS/CauchySurface.lean",
+   "decls": [
+    "GXScaffold.InextensibleCurves.isGloballyHyperbolic_iff_curves",
+    "GXScaffold.InextensibleCurves.inextensible_iff",
+    "GXScaffold.InextensibleCurves.exists_isCauchySurfaceOfCurves_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "AdS",
+     "here": "carried",
+     "note": "κ = −1, as in the paper"
+    },
+    {
+     "paper": "no interaction (l.2276–2277)",
+     "here": "carried",
+     "note": "through A.IsParticleStructure, any cone angle"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "row_changes": [
+    {
+     "old": " Readings: the inextensible curves are those of lean-causal (DEC-269 (a)), not compared in the library with the maximal causal curves;",
+     "new": " In the causal curves of record alone: a space-like surface, acausal, that meets every maximal causal curve exists (isGloballyHyperbolic_iff_curves, GX/BBS/InextensibleCurves.lean). Readings: « inextendible » is « no causal curve strictly extends it », up to a reparametrisation and with a new value (DEC-269 (a));"
+    }
+   ],
+   "row_extra_lean_file": "GX/BBS/InextensibleCurves.lean",
+   "row_decls_to_add": [
+    "GX.InextensibleCurves.isGloballyHyperbolic_iff_curves",
+    "GX.InextensibleCurves.inextensible_iff",
+    "GX.InextensibleCurves.exists_isCauchySurfaceOfCurves_instance"
+   ]
+  }
+ ],
+ "extra_decls": [
+  "GXScaffold.InextensibleCurves.propagate",
+  "GXScaffold.InextensibleCurves.exists_parWin",
+  "GXScaffold.InextensibleCurves.exists_gammaP_of_isDevVal",
+  "GXScaffold.InextensibleCurves.exists_nhds_devRel_of_isCurve",
+  "GXScaffold.InextensibleCurves.exists_opens_rel_of_isCurve",
+  "GXScaffold.InextensibleCurves.IsCausalCurveOver.exists_maximal"
+ ],
+ "findings": [],
+ "questions": [],
+ "not_treated": [
+  "the curves with the vertex clause at an interaction (IsCurveV)",
+  "κ > 0: KLe κ transitive near the diagonal is in the library for κ ≤ 0 only",
+  "time-like curves (KLt is not reflexive)",
+  "an instance with a non-isolated interaction: whether a Causality extends the precausality there"
+ ],
+ "kb_proposals": [
+  {
+   "title": "lean-causal's inextensible curves on a singular κ-structure are the maximal causal curves of record: GX.InextensibleCurves.inextensible_iff",
+   "body": "For κ ≤ 0 and C.toPrecausality = A.precausality, no hypothesis on the singular points: causalCurveIn_iff (C.CausalCurveIn ⊤ I c iff c is A.IsCurve (KLe κ) on every segment of I), inextensible_iff, and isCauchySurfaceFor_iff (no interaction), which has no Causality on the right. To go from a lean-causal CurveOn over [0, 1] to A.IsCurve, use isCurve_iff_curveOn. The curves are IsCurve, not IsCurveV: at an interaction only continuity is asked."
+  },
+  {
+   "title": "To pass a relation along a curve when only the pairs with the parameter t are known near t, use InextensibleCurves.propagate",
+   "body": "lean-causal's CurveOn.rel_of_lt needs all the ordered pairs near t. The line clause gives only the pairs with a point on the singular line. propagate asks that P pass from s to t for s < t near t, and from t to s for t < s near t. For the last end, apply the same step to the reversed relation and to γ(1 − s)."
+  }
+ ],
+ "strict_docstrings_out_of_date": [
+  {
+   "file": "GX/BBS/CauchyPrinted.lean",
+   "where": "SCOPE (b)",
+   "old": "The Causality `C` of `M` and its inextensible\n  curves are lean-causal's, on both sides of (3); that they are the maximal curves of record of FutPast\n  is not stated. « Smooth » is `C¹` (`IsSpacelikeC1`, DEC-257).",
+   "new": "The Causality `C` of `M` and its inextensible\n  curves are lean-causal's, on both sides of (3). For `κ ≤ 0` and `C.toPrecausality = A.precausality`\n  they are the maximal causal curves of FutPast's `IsCurve` (`GX.InextensibleCurves.inextensible_iff`,\n  `GX.BBS.InextensibleCurves`). « Smooth » is `C¹` (`IsSpacelikeC1`, DEC-257)."
+  },
+  {
+   "file": "GX/BBS/CauchySurface.lean",
+   "where": "hypothesis checklist; optional, the present line is not false",
+   "old": "| « intersects every inextendible causal curve in `M` » | ✓ lean-causal's `C.Inextensible ⊤`; « exactly once » is equivalent (§ 3) |",
+   "new": "| « intersects every inextendible causal curve in `M` » | ✓ lean-causal's `C.Inextensible ⊤`, for κ ≤ 0 (`C.toPrecausality = A.precausality` being a clause) the maximal causal curves of FutPast's `IsCurve` (`GX.InextensibleCurves.inextensible_iff`); « exactly once » is equivalent (§ 3) |"
+  }
+ ],
+ "notes": "Nothing marked. The row sentences to apply are those of AUDIT-1.json (master_text), not row_changes: with row_changes the opening of the two rows passes the 600 characters which the atlas shows. The new file imports GX.BBS.CauchyPrinted, GX.BBS.GHNonGH, GX.Lorentz.LineStaticDevRel; none of the files of the two other closers."
+}

@@ -61,7 +61,7 @@ point, hence everywhere. On the leaf over `a` the branch of `GX.DeSitterSideFull
 
 ## SCOPE (disclosed)
 
-* **(a) What this is not.** `bbslem:surgery_key` is not proved. That two annuli with conjugate holonomies are isomorphic, that for the suspension of an elliptic circle of cone angle `θ` the holonomy `f` has the real angle `θ` (it is elliptic, or central if `θ ∈ 2πℤ`), and the suspension of `Ψ`, are not stated here.
+* **(a) What this is not.** `bbslem:surgery_key` is not proved. That two annuli with conjugate holonomies are isomorphic is `GX.AnnulusIso.exists_iso`; that for the suspension of a circle of cone angle `θ` over a time-like point `x ↦ x + θ/2π`, of real angle `θ` (elliptic, or central if `θ ∈ 2πℤ`), is a lifted holonomy of the circles of photons is `GX.AnnulusIso.hasSideHolonomy_susp`. The suspension of `Ψ` is not stated.
 * **(b) The labels.** `f` is not oriented: `D` may increase or decrease, and `holonomy_sign` gives `x < f x`, respectively `f x < x`. The labels of a point are those of the ends on `Z` in the developed coordinate; modulo `1` they are read by a chart up to one element of `SO₀(1,2)`.
 * **(c) The ends do not determine the point.** If `f y` is in the window `]x − 1, x[` with `y`, which happens (argued, not proved here) for the suspension of an elliptic circle of cone angle `< 2π`, then `Ψ (x, y)` and `Ψ (x, f y)` have the same two ends on `Z`; they are different points, by `eq_iff`, since `x` is not a fixed point of a non-zero power of `f`. Hence the branch `β`. The
   end of the second leaf on `Z'` is not stated.

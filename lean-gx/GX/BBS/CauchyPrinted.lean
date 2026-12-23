@@ -81,8 +81,9 @@ definitions of record and their marks are in `GX.BBS.CauchySurface`.
   printed one does not either when no point of `M` is isolated. On a one-point `M` whose point is
   singular (not a 3-manifold) the two definitions differ (`onePoint_printed_and_not_record`).
 * **(b) Readings kept from the definition of record.** The Causality `C` of `M` and its inextensible
-  curves are lean-causal's, on both sides of (3); that they are the maximal curves of record of FutPast
-  is not stated. « Smooth » is `C¹` (`IsSpacelikeC1`, DEC-257).
+  curves are lean-causal's, on both sides of (3). For `κ ≤ 0` and `C.toPrecausality = A.precausality`
+  they are the maximal causal curves of FutPast's `IsCurve` (`GX.InextensibleCurves.inextensible_iff`,
+  `GX.BBS.InextensibleCurves`). « Smooth » is `C¹` (`IsSpacelikeC1`, DEC-257).
 * **(c) `κ > 0`.** (1) and (2) hold for every relation transitive near the diagonal; that `KLe κ` and
   `KLt κ` are is in the library for `κ ≤ 0` only, so (3) and (4) are not stated for `κ > 0`.
 * **(d) Instances.** In `exists_printed_cauchyEmbedding_instance` neither structure has a singular point.

@@ -62,7 +62,7 @@ non-instance: the slice with the point `(1, 0)` added, `GX.sheetStructure_not_is
 |---|---|
 | « space-like surface » | ✓ `A.IsSpacelikeSurface` (§ 6.2, DEC-257) |
 | « acausal » | ✓ both forms, DEC-269 (a): `A.IsAcausal` and `C.IsAcausal`, `C.IsAchronal`; equal to the curve form alone in the regular case (§ 4), and for κ ≤ 0 without interaction (`GX.BBS.CauchyPrinted`) |
-| « intersects every inextendible causal curve in `M` » | ✓ lean-causal's `C.Inextensible ⊤`; « exactly once » is equivalent (§ 3) |
+| « intersects every inextendible causal curve in `M` » | ✓ lean-causal's `C.Inextensible ⊤`, for κ ≤ 0 the maximal causal curves of FutPast's `IsCurve` (`GX.InextensibleCurves.inextensible_iff`); « exactly once » is equivalent (§ 3) |
 | the Causality of `M` | ✓ any `C` with `C.toPrecausality = A.precausality`, a clause; unique (§ 1) |
 | « singular AdS spacetime » (l.2465) | ⚠ weakened: every κ, every singular κ-structure (DEC-214) |
 

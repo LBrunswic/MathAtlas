@@ -1,0 +1,239 @@
+{
+ "target": "T-bbs-inextensible-curves",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Every statement is true, faithful to the title and compiled; no hypothesis is hidden. The findings are wording: docstrings, one field of REPORT.json, and the closer's two row sentences, which would push the readings past the 600 characters shown on the atlas.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean statement or proof changes. lean_edits touch docstrings only; the edited file compiles before and after the renaming.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "labels": [
+  {
+   "label": "bbsdef:space_like_surface_cauchy_surface",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Nothing marked in the new file, as it says. isCauchySurfaceFor_iff: κ ≤ 0, no interaction, C.toPrecausality = A.precausality; the setting of § 6 (l.2275–2277). Bucket A unchanged. The caveat « not compared in the library » may go."
+  },
+  {
+   "label": "bbsdef:singular_ads_spacetime_globally",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "isGloballyHyperbolic_iff_curves: κ = −1, A.IsParticleStructure, and no Causality on either side of what is printed. Bucket A unchanged. The caveat may go."
+  }
+ ],
+ "checks": {
+  "a_statements": "isCurve_iff_curveOn, causalCurveIn_iff, strictlyExtends_iff, inextensible_iff, isCauchySurfacePrinted_iff, isCauchySurfaceFor_iff, isGloballyHyperbolic_iff_curves, exists_maximal: read against title and docstrings; the hypotheses are those said. The title's second equivalence needs « c is a causal curve of record over I » on the right: the file and REPORT.json say so, and the roadmap title is corrected.",
+  "a_definitions": "StrictlyExtends has the three fields of lean-causal's word for word, except the class of curves: φ strictly increasing on I, φ(I) an interval of I′, c′ ∘ φ = c on I, and a value of c′ not taken by c. I is any non-empty order-connected set: a point, open, half-open, closed, ℝ.",
+  "a_attempts_to_break": {
+   "last point": "compiled in a scratch file from inextensible_iff and extensible_of_isGreatest: C causal, I with a greatest element b, J⁺(c b) ≠ {c b} imply not maximal",
+   "limit at an open end": "compiled from extensible_of_tendsto for the first end (C causal, strongly causal, closed causal pasts, the limit with a past): not maximal. By hand, off § 6: near a space-like line whose link is one de Sitter annulus, a causal curve can wind for ever and tend to a point of the line with no causal relation to it; it has a limit and is maximal here, since adjoining the limit is not a causal curve. Not for massive particles. So « maximal » is not « without end point » in full generality; the reading of DEC-269 (a) is disclosed, and lean_edits[2] says it.",
+   "a stop": "a constant tail, on a bounded or an unbounded interval, does not make a curve maximal, since φ can squeeze it; lean-causal has the test timelikeLine_not_inextensible_min. That φ is asked and domain inclusion is not enough is right.",
+   "a point": "over {t} every map is a causal curve; it is maximal only if no causal curve through c(t) takes another value, which does not happen at a regular point or on a time-like line (by hand)",
+   "a closed curve": "a loop run once can be left at its end towards a new value, so it is not maximal near regular points (by hand); a loop run for ever is maximal, as in the usual sense. That « the image grows » is not parametrised maximality is disclosed in lean-causal's SCOPE"
+  },
+  "b_interactions": "True as stated: A.IsCurve asks only continuity at an interaction, and A.precausality is made of the same curves. It is not a statement about IsCurveV, which DEC-269 (c) makes the curve of record through an interaction. SCOPE (b) says it; two definition docstrings did not (lean_edits[4], [5]). With no interaction the two notions agree (isCurveV_iff_of_not_interaction), so the rows are not touched.",
+  "c_IsCauchySurfaceOfCurves": "The printed sentence l.2451: space-like surface, acausal, intersects every maximal causal curve; A.IsSpacelikeSurface, A.IsAcausal and IsMaximalCausalCurve use A.IsCurve only. No Causality, no hidden argument.",
+  "d_instances": "exists_isCauchySurfaceOfCurves_instance: all hypotheses at once (κ = −1, particle structure, no interaction, D.toPrecausality = precausality), a singular point on the surface and a maximal causal curve through it and through a regular point, so the last clause is not empty. onePoint_isCauchySurfaceOfCurves: a true counterexample to isCauchySurfaceFor_iff without « no interaction », on a space which is no 3-manifold (said).",
+  "e_what_stays": "(1) « inextendible » read as « no strict extension », with reparametrisation and a new value, DEC-269 (a); (2) « smooth » is C¹, DEC-257; (3) the acausality of the relation asked beside that of the curves, equal without interaction. The rows of § 6.5 have no sentence on inextensible curves to remove; their caveat « when there is no interaction » stays.",
+  "f_text": "Line citations exact (l.1032–1033, 2276–2277, 2450–2466). No bold label. Every declaration named exists. Six wording edits.",
+  "scope": "git status: only the dispatched file and the campaign directory for this target. BigBangFuture.lean, HSAnnulusIso.lean, the two binder.toml, programme/roadmap.toml and papers/zz-binder-test belong to others."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0 on the file, on the copy renamed by the rules of grad30.py, and on both after lean_edits; #print axioms on the 28 theorems, definitions and structures of the file: propext, Classical.choice, Quot.sound. CauchyPrinted.lean and CauchySurface.lean compile with the strict docstring pairs."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-inextensible-curves/REPORT.json, row_changes",
+   "what": "With the closer's sentences the text before « History » has 869 and 749 characters; the atlas shows 600 (reports/atlas/extract.py), so the readings would be cut. Their « old » string is also the same for the two rows, so it occurs twice in curation.toml and is not an exact pair.",
+   "fix": "master_text.curation[0], [1]; report_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean:420,539",
+   "what": "The docstrings of IsCausalCurveOver and IsCauchySurfaceOfCurves say « of record » without saying that at an interaction it is IsCurve and not the curve of DEC-269 (c).",
+   "fix": "lean_edits[4], [5]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean:74",
+   "what": "SCOPE (a) does not say that « no strict extension » is not compared with the usual « without end point ».",
+   "fix": "lean_edits[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean:6,55",
+   "what": "The title omits κ ≤ 0; the line on exists_maximal omits the non-decreasing reparametrisation.",
+   "fix": "lean_edits[0], [1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean:82",
+   "what": "One docstring line is far over the width of the others (layout only).",
+   "fix": "lean_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-inextensible-curves/REPORT.json, second label, hypotheses",
+   "what": "« AdS » is said « weakened » with the note « κ = −1, as in the paper »: it is carried.",
+   "fix": "report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml:10335",
+   "what": "The title's second equivalence omits « c is a causal curve of record over I ».",
+   "fix": "master_text.roadmap[0]"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean",
+   "old": "# BBS § 6.4, the word « inextendible »: lean-causal's",
+   "new": "# BBS § 6.4, the word « inextendible »: for κ ≤ 0, lean-causal's"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean",
+   "old": "  T1 and second countable): every causal curve of record over `I` is contained in a maximal one.",
+   "new": "  T1 and second countable): every causal curve of record over `I` is contained in a maximal one, up to\n  a non-decreasing reparametrisation."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean",
+   "old": "  causal curves of record. « Smooth » is `C¹` (`IsSpacelikeC1`, DEC-257).",
+   "new": "  causal curves of record. The usual wording « without end point in `M` » is not compared with it: under\n  causality hypotheses, and when the end point has a past (a future), lean-causal extends a curve with a\n  first point (`extensible_of_isLeast`), a last point (`extensible_of_isGreatest`) or a limit at an open\n  first end (`extensible_of_tendsto`). « Smooth » is `C¹` (`IsSpacelikeC1`, DEC-257)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean",
+   "old": "  (`GX.SingularChartStructure.isCurveV_iff_of_not_interaction`), so for every curve in § 6 of BBS. The only instance here with an interaction is the one-point\n  structure: whether some `C` extends the precausality of a structure with a non-isolated\n  interaction is not treated.",
+   "new": "  (`GX.SingularChartStructure.isCurveV_iff_of_not_interaction`), so for every curve in § 6 of BBS. The\n  only instance here with an interaction is the one-point structure: whether some `C` extends the\n  precausality of a structure with a non-isolated interaction is not treated."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean",
+   "old": "`[0, 1]`, is a causal curve of record. Only the values on `I` matter. -/",
+   "new": "`[0, 1]`, is a causal curve of record. Only the values on `I` matter. « Of record » is\n`A.IsCurve (KLe κ)`, which asks only continuity at an interaction (SCOPE (b)). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean",
+   "old": "acausal, which intersects every maximal causal curve of record. No Causality enters. -/",
+   "new": "acausal, which intersects every maximal causal curve of record. No Causality enters. The curves are those\nof `A.IsCurve`; with no interaction, the case of § 6, they are also those of DEC-269 (c). -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-inextensible-curves/REPORT.json",
+   "old": "     \"here\": \"weakened\",\n     \"note\": \"κ = −1, as in the paper\"",
+   "new": "     \"here\": \"carried\",\n     \"note\": \"κ = −1, as in the paper\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-inextensible-curves/REPORT.json",
+   "old": "\"notes\": \"Nothing marked. The row sentences are to be applied after the audit.",
+   "new": "\"notes\": \"Nothing marked. The row sentences to apply are those of AUDIT-1.json (master_text), not row_changes: with row_changes the opening of the two rows passes the 600 characters which the atlas shows."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/InextensibleCurves.lean": {
+   "before": "12c54c011672e9b0d45941819d37dd258e97d9b9e603aa08bb9f6f4bfb950350",
+   "after_lean_edits": "da5279b942323e51c97da8a38f7d4f37ee64a78d239b79af2cc3f8a23701a8ca"
+  },
+  "lean-gx/campaign/T-bbs-inextensible-curves/REPORT.json": {
+   "before": "7792230619cec0e85a8cf742f73d6b62ee9a88acbb7a14158fd6b0f3f551ef94",
+   "after_report_edits": "0fb852c90c69fb6fe75e6d27c635f15077a58031f706b81465125575147d6eac"
+  }
+ },
+ "master_text": {
+  "curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "meeting every inextensible causal curve. « Acausal » is asked in two forms, for the causal curves and for the causal relation; the printed definition has the first only. For κ ≤ 0 and no interaction, the case of § 6 with its particles, the two definitions are the same (isCauchySurfaceFor_iff_printed, GX/BBS/CauchyPrinted.lean). Readings: the inextensible curves are those of lean-causal (DEC-269 (a)), not compared in the library with the maximal causal curves; « smooth »",
+    "new": "meeting every inextensible causal curve; « acausal » is asked for the curves and for the causal relation. For κ ≤ 0 and no interaction, the case of § 6 with its particles, this is the printed definition, in the causal curves of record alone (isCauchySurfaceFor_iff, GX/BBS/InextensibleCurves.lean). Readings: « inextendible » is « no causal curve strictly extends it », up to a reparametrisation and with a new value (DEC-269 (a)); « smooth »"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "this is the printed definition: the structure has its Causality, and it is globally hyperbolic exactly when that one has a printed Cauchy surface (isGloballyHyperbolic_particle_iff, GX/BBS/CauchyPrinted.lean). Readings: the inextensible curves are those of lean-causal (DEC-269 (a)), not compared in the library with the maximal causal curves; « smooth »",
+    "new": "this is the printed definition, in the causal curves of record alone: some space-like surface is acausal and meets every maximal causal curve (isGloballyHyperbolic_iff_curves, GX/BBS/InextensibleCurves.lean). Readings: « inextendible » is « no causal curve strictly extends it », up to a reparametrisation and with a new value (DEC-269 (a)); « smooth »"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "(IsCurve) and not for those of DEC-269 (c) (IsCurveV).\"\nextra_lean_files = [\"GX/BBS/CauchySurface.lean\", \"GX/Lorentz/StaticParticleCauchy.lean\", \"GX/BBS/CauchyPrinted.lean\"]",
+    "new": "(IsCurve) and not for those of DEC-269 (c) (IsCurveV). T-bbs-inextensible-curves (2026-12-23), audit AUDIT-1 minor (docstrings, wording of the rows; fixed): for κ ≤ 0 the inextensible curves of lean-causal are the maximal causal curves of record (inextensible_iff; at an interaction, those of IsCurve), so the printed form needs no Causality (isCauchySurfacePrinted_iff); instance with a singular point on the surface and a maximal causal curve through it.\"\nextra_lean_files = [\"GX/BBS/CauchySurface.lean\", \"GX/Lorentz/StaticParticleCauchy.lean\", \"GX/BBS/CauchyPrinted.lean\", \"GX/BBS/InextensibleCurves.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "through the equality of the two notions of Cauchy surface.\"\nextra_lean_files = [\"GX/BBS/CauchySurface.lean\", \"GX/Lorentz/StaticParticleCauchy.lean\", \"GX/BBS/CauchyPrinted.lean\"]",
+    "new": "through the equality of the two notions of Cauchy surface. T-bbs-inextensible-curves (2026-12-23), audit AUDIT-1 minor (docstrings, wording of the rows; fixed): for κ ≤ 0 the inextensible curves of lean-causal are the maximal causal curves of record (inextensible_iff), so the printed form needs no Causality (isGloballyHyperbolic_iff_curves, κ = −1, a particle structure).\"\nextra_lean_files = [\"GX/BBS/CauchySurface.lean\", \"GX/Lorentz/StaticParticleCauchy.lean\", \"GX/BBS/CauchyPrinted.lean\", \"GX/BBS/InextensibleCurves.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.CauchyPrinted.precausality_iff_curveJoin\", \"GX.CauchyPrinted.exists_printed_particle_instance\"]",
+    "new": "\"GX.CauchyPrinted.precausality_iff_curveJoin\", \"GX.CauchyPrinted.exists_printed_particle_instance\", \"GX.InextensibleCurves.IsMaximalCausalCurve\", \"GX.InextensibleCurves.IsCauchySurfaceOfCurves\", \"GX.InextensibleCurves.isCauchySurfaceFor_iff\", \"GX.InextensibleCurves.isCauchySurfacePrinted_iff\", \"GX.InextensibleCurves.inextensible_iff\", \"GX.InextensibleCurves.causalCurveIn_iff\", \"GX.InextensibleCurves.isCurve_iff_curveOn\", \"GX.InextensibleCurves.exists_isCauchySurfaceOfCurves_instance\", \"GX.InextensibleCurves.onePoint_isCauchySurfaceOfCurves\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.CauchyPrinted.isGloballyHyperbolic_iff_printed\", \"GX.CauchyPrinted.exists_printed_particle_instance\"]",
+    "new": "\"GX.CauchyPrinted.isGloballyHyperbolic_iff_printed\", \"GX.CauchyPrinted.exists_printed_particle_instance\", \"GX.InextensibleCurves.isGloballyHyperbolic_iff_curves\", \"GX.InextensibleCurves.inextensible_iff\", \"GX.InextensibleCurves.exists_isCauchySurfaceOfCurves_instance\"]"
+   }
+  ],
+  "kb_entries": [
+   {
+    "title": "lean-causal's inextensible curves on a singular κ-structure are the maximal causal curves of record: GX.InextensibleCurves.inextensible_iff",
+    "kind": "pattern",
+    "body": "GX/BBS/InextensibleCurves.lean. For κ ≤ 0 and C.toPrecausality = A.precausality, with no hypothesis on the singular points: causalCurveIn_iff (C.CausalCurveIn ⊤ I c iff c, reparametrised by [0, 1], is A.IsCurve (KLe κ) on every segment of the interval I) and inextensible_iff. With no interaction, isCauchySurfaceFor_iff has no Causality on the right. To go from a lean-causal CurveOn over [0, 1] to A.IsCurve, use isCurve_iff_curveOn (every κ, R invariant, transitive near the diagonal, reflexive on X_κ). The curves are those of IsCurve, not of IsCurveV: at an interaction only continuity is asked."
+   },
+   {
+    "title": "To pass a relation along a curve when only the pairs with the parameter t are known near t, use GX.InextensibleCurves.propagate",
+    "kind": "pattern",
+    "body": "lean-causal's CurveOn.rel_of_lt needs all the ordered pairs near t. The line clause of IsCurve gives only the pairs with a point on the singular line. propagate asks that P hold at 0, pass from s to t for s < t near t, and from t to s for t < s near t; it gives P 1. For the last end, apply the same step to the reversed relation and to γ(1 − s)."
+   }
+  ],
+  "strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/CauchyPrinted.lean",
+    "old": "  curves are lean-causal's, on both sides of (3); that they are the maximal curves of record of FutPast\n  is not stated. « Smooth »",
+    "new": "  curves are lean-causal's, on both sides of (3). For `κ ≤ 0` and `C.toPrecausality = A.precausality`\n  they are the maximal causal curves of FutPast's `IsCurve` (`GX.InextensibleCurves.inextensible_iff`,\n  `GX.BBS.InextensibleCurves`). « Smooth »"
+   },
+   {
+    "file": "lean-gx/GX/BBS/CauchySurface.lean",
+    "old": "| ✓ lean-causal's `C.Inextensible ⊤`; « exactly once » is equivalent (§ 3) |",
+    "new": "| ✓ lean-causal's `C.Inextensible ⊤`, for κ ≤ 0 the maximal causal curves of FutPast's `IsCurve` (`GX.InextensibleCurves.inextensible_iff`); « exactly once » is equivalent (§ 3) |"
+   }
+  ],
+  "roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "C.Inextensible ⊤ I c if and only if no causal curve of record strictly extends c; hence",
+    "new": "C.Inextensible ⊤ I c if and only if c is a causal curve of record over I and no causal curve of record strictly extends it; hence"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Left: the library file with descriptive names, the instance, its own audit; then the sentence of the two rows saying that this comparison is not in the library goes. The two rows do not wait on it (DEC-269 (a)).",
+    "new": "The two rows did not wait on it (DEC-269 (a)). Result (2026-12-23; GX/BBS/InextensibleCurves.lean): the statements of the title are proved, causalCurveIn_iff, inextensible_iff and isCauchySurfacePrinted_iff, with no hypothesis on the singular points; at an interaction the curves are those of IsCurve, not of IsCurveV (DEC-269 (c)). Without interaction the Cauchy surfaces of record are the printed ones in the causal curves of record alone (isCauchySurfaceFor_iff), and so is « globally hyperbolic » for particle structures at κ = −1 (isGloballyHyperbolic_iff_curves). The sentence of the two rows saying that this comparison is not in the library is gone. What stays is the reading of « inextendible » as « no strict extension » (DEC-269 (a)); it is not compared with « without end point »."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Not stated: that the inextensible curves of lean-causal are the maximal curves of record (true for κ ≤ 0; proof in campaign/T-bbs-cauchy-printed/AUDIT-1.json, auditor_proof).",
+    "new": "That the inextensible curves of lean-causal are the maximal causal curves of record, for κ ≤ 0, is T-bbs-inextensible-curves (GX/BBS/InextensibleCurves.lean)."
+   }
+  ],
+  "decisions": "Nothing: no sentence needs a ruling.",
+  "note": "Status, bucket and mark of the two rows unchanged. The curation pairs name GX/BBS/InextensibleCurves.lean and GX.InextensibleCurves.*, so they come after the graduation. Openings before « History »: 552 and 567 characters.",
+  "sha256": {
+   "papers/bbs/certificate/curation.toml": {
+    "before": "c83d334471997b0d683fb869f9a4b4b435fca70d120cbcf691615c2094bf1d25",
+    "after": "21b742615685c9c60d1f547979e2ed4092f18580bfa0e47db2c2a636a7ea6262"
+   },
+   "lean-gx/GX/BBS/CauchyPrinted.lean": {
+    "before": "c05d9bf7c7935de13e7f34b2fdbc56b3082ef9426e6b41f26f99000bd204a4d6",
+    "after": "aba728badbe50a56234792f8df52c14b8a77b62bd3271287441e4edf1a61fc81"
+   },
+   "lean-gx/GX/BBS/CauchySurface.lean": {
+    "before": "8c8ef59fcdb2381c4d7974196f2313c45e0dd8f93a8bdc3a5a468e1b2233c10c",
+    "after": "275dab5315c3ed705ed2b6634ef30900850118e69a273aee8de469271711922a"
+   },
+   "roadmap/roadmap.toml": {
+    "before": "eed6a90caf6f2d2de45996af5b6fbb424248efe58806f01a7d5e49e9ddc88893",
+    "after": "e90efdeb764fcd96e57bbfdbd75f397bf66795a4b84e573e87737733d9e4f28e"
+   }
+  }
+ }
+}

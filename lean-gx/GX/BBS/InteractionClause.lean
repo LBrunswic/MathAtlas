@@ -73,7 +73,10 @@ l.1026–1042 and l.1066–1101. A research target (no ledger row is marked here
   interior parameter `1/2`, from `e(ℍ⁻)` to `e(ℍ⁺)`, the clause witnessed). Both are degenerate
   in paper terms: the vertex of `e(HS²)` is an interaction only because `kSuspStructure` declares
   it singular; for the paper it is regular (l.1028–1030). No instance at a vertex singular in the
-  paper is built (it needs a `Σ` whose vertex is not a line point with `𝒮 ≠ ∅`).
+  paper is built here (it needs a `Σ` whose vertex is not a line point with `𝒮 ≠ ∅`). For `Σ` a lifted singular
+  HS-surface that is a Big Bang or a Big Crunch the vertex is an interaction, `κ = −1`
+  (`GX.BigBangFuture.isInteraction_vertex`), and the curves of record from it reach every point of `e(Σ)` in a Big Bang
+  (`GX.BigBangFuture.exists_isCurveV`; an instance with three singular points: `GX.BigBangFuture.instance_hypDouble`).
 
 ## Hypothesis checklist
 
