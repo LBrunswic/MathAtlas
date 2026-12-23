@@ -1,0 +1,211 @@
+{
+ "target": "T-abs-compact-slabs",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-compact-slabs (no paper label)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "compactSlabs_of_isCauchySurface concludes Causal.Causality.CompactSlabs ⊤ S of Causal/ErsUniqueness.lean:184. Hypotheses: T2Space M, SecondCountableTopology M, GloballyHyperbolic (the ladder's: causal and compact full diamonds), CausallyArcConnected, PushUp, ChronalNeighbours, IsCauchySurface S (DEC-14); nothing else in instances. Tarentin comes from ChronalNeighbours.tarentin, which has no separation or countability hypothesis. isClosed_Jplus/Jminus_of_isCauchySurface: true as stated, proof read, no push-up and no flow. On W: every property is read on W, T2 and second countable on M, S ⊆ W not asked. ChronalNeighboursOn W is ChronalNeighbours of ↥W (chronalNeighboursOn_top); no duplicate in the ladder, Causal, the scaffold, lean-gx or lean-lorentz. closure_Jplus_Jminus_inter_subset_of_isCauchySurfaceOn is the relative closedness of J^±_W(S). IsCauchySurfaceOn.toSubtype is isCauchySurfaceOn_iff_restrict_toSubtype (Causal.ErsEtaleMghd) without S ⊆ W, one direction: not a duplicate."
+  }
+ ],
+ "layer": "model_path of tools/ladder.py is None on the transitive imports of CompactSlabs and CompactSlabs.Hoisted; Examples reaches Causal.Flat.CBG, as declared. No metric notion in a statement.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-11 lake env lean -DwarningAsError=true, on the three modules, Probe.lean and ProbeGraduated.lean"
+ },
+ "instances": "timelike line; Minkowski slices, no hypothesis left; the slab |t| < 1, a proper open subset; GH flat spacetimes. That the flat theorems use no causal flow was checked on the dependency closure of the constants: no flow declaration in it, against 78 for the original flat_isCompact_Jplus_inter_Jminus.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "CompactSlabs.lean:60",
+   "what": "'The implication is open in this generality' is false. Under the other hypotheses of the theorem a Cauchy surface gives neither global hyperbolicity nor compact slabs: chronological Minkowski space (n >= 1) is Hausdorff, second countable, causally arc-connected, with push-up (chronoMinkowski_robust) and chronal neighbours, has the Cauchy surface {t = 0} and is not GH (chronoMinkowski_counterexample). The failure of CompactSlabs ⊤ {t = 0} was checked in Lean for this audit (key counterexample_lean).",
+   "fix": "apply the replacements",
+   "replacements": [
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/CompactSlabs.lean",
+     "old": "* **A Cauchy surface is not shown to give global hyperbolicity**: it is a hypothesis, as in both\n  papers, whose developments are globally hyperbolic by definition. The implication is open in\n  this generality (`CausalScaffold.GerochCauchy`).\n",
+     "new": "* **Global hyperbolicity is a hypothesis**, as in both papers, whose developments are globally\n  hyperbolic by definition. Under the other hypotheses a Cauchy surface gives neither it nor the\n  compact slabs: chronological Minkowski space `ℝ^{1,n}`, `n ≥ 1`, satisfies them, has the Cauchy\n  surface `{t = 0}` and is not globally hyperbolic (`chronoMinkowski_counterexample`,\n  `chronoMinkowski_robust`, `CausalScaffold.GerochCauchy`). Its slab `J⁻(1, 0) ∩ J⁺({t = 0})` is\n  not closed: it contains `(0, s e)` for `‖e‖ = 1` and `0 < s < 1`, and not `(0, e)`. Sufficient\n  conditions without global hyperbolicity: `globallyHyperbolic_of_isCauchySurface_of_isOpen`\n  (`CausalScaffold.GerochEquiv`).\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "CompactSlabs.lean:10",
+   "what": "The citation says Sbierski's Lemma 3.9 uses this compactness and that both papers use O'Neill for it. The printed proof of Lemma 3.9 (Maximal_GHD2.tex:627-642) does not mention it; the proof of Lemma 3.11 does (l.657). Both papers derive it from global hyperbolicity with no reference at that place. ERS 4.82 uses it by 'Step 3 of the proof of Theorem 4.64 applies literally unchanged'.",
+   "fix": "apply the replacements",
+   "replacements": [
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/CompactSlabs.lean",
+     "old": "no model, no metric). **No label is marked.** Cited, unmarked: O'Neill Ch. 14 (Lemma 14.40 ff.),\nwhich Sbierski (arXiv 1309.7591, Lemmas 3.9 and 3.11) and Eperon–Reall–Sbierski (arXiv 1802.03020,\nThms 4.64 and 4.82) use for this compactness.\n",
+     "new": "no model, no metric). **No label is marked.** Cited, unmarked: O'Neill Ch. 14 (Lemma 14.40 ff.),\nthe classical form. Sbierski (arXiv 1309.7591, proof of Lemma 3.11) and Eperon–Reall–Sbierski\n(arXiv 1802.03020, proof of Thm 4.64, Step 3, used again for Thm 4.82) take this compactness from\nglobal hyperbolicity, without a reference at that place.\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "CompactSlabs.lean:63",
+   "what": "The comparison with lean-gx omits the hypothesis NonemptyChronalCones and the closest earlier result, GX.CauchySlabsLevin.causalInputs_of_levin, which already has no time function and no local compactness. What is new here is: no NoPastEndpoint, tarentin derived, and the form on W.",
+   "fix": "apply the replacements",
+   "replacements": [
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/CompactSlabs.lean",
+     "old": "* `GX.CauchySlabs.isCompact_slabs_of_pushUp` (`lean-gx`, `GX/Lorentz/CauchySlabs.lean`) has the\n  two slabs at `W = ⊤` with a time function, local compactness, `Z^± = M`, tarentin and\n  `NoPastEndpoint` as hypotheses; none of these is asked here beyond chronal neighbours.\n",
+     "new": "* `lean-gx` has the two slabs at `W = ⊤`: `GX.CauchySlabs.isCompact_slabs_of_pushUp`\n  (`GX/Lorentz/CauchySlabs.lean`), which asks a time function, local compactness, `Z^± = M`,\n  non-empty chronal cones, tarentin and `NoPastEndpoint`; and\n  `GX.CauchySlabsLevin.causalInputs_of_levin` (`GX/Lorentz/CauchySlabsLevin.lean`), which asks\n  neither the time function nor local compactness nor the cones. Here tarentin is derived and\n  `NoPastEndpoint` is not asked.\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "CompactSlabs.lean:34",
+   "what": "Text: a 121-character line. The mathematics of the paragraph is right: the one-point space with ≪ total was checked in Lean for this audit (every hypothesis of compactSlabs_of_isCauchySurface, not NoPastEndpoint), and chronological Minkowski space gives the other direction.",
+   "fix": "apply the replacements",
+   "replacements": [
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/CompactSlabs.lean",
+     "old": "without global hyperbolicity or tarentin. Neither statement contains the other. Then `J⁻(q) ∩ S` is compact by the Zorn argument on time\ngraphs of `CausalScaffold.CompactSlabs.Hoisted`, and finitely many diamonds `J(a, q)` cover the\nslab. The time function is Levin's, `S` is acausal by\n",
+     "new": "without global hyperbolicity or tarentin. Neither statement contains the other.\n\nThen `J⁻(q) ∩ S` is compact by the Zorn argument on time graphs of\n`CausalScaffold.CompactSlabs.Hoisted`, and finitely many diamonds `J(a, q)` cover the\nslab. The time function is Levin's, `S` is acausal by\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, graduation_edits 6",
+   "what": "Says that what stays open is the implication without global hyperbolicity. It is false in this generality (first finding).",
+   "fix": "apply the replacements",
+   "replacements": [
+    {
+     "file": "lean-causal/campaign/T-abs-compact-slabs/REPORT.json",
+     "old": "It is proved for a globally hyperbolic causality with the ladder hypotheses; what stays open is the implication without global hyperbolicity.",
+     "new": "It is proved for a globally hyperbolic causality with the ladder hypotheses. Without global hyperbolicity it is false under these hypotheses (chronological Minkowski space, CausalScaffold.GerochCauchy); what stays open is GerochCauchy's conjecture isCompact_Jminus_inter_Jplus_of_isCauchySurface, with the causal relation closed. Text: AUDIT-1.json, graduation_replacements."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, graduation_edits, last entry",
+   "what": "The list of dependents omits four direct importers of Causal.Flat.CBG. lean-gx is built against a pinned commit of lean-causal (lake-manifest.json), so it is affected only when the pin moves. The edits have now been tested (key hoist).",
+   "fix": "apply the replacements",
+   "replacements": [
+    {
+     "file": "lean-causal/campaign/T-abs-compact-slabs/REPORT.json",
+     "old": "Not tested: the edited CBGCompact.lean and CBG.lean themselves, and the rebuild of their dependents (Causal.LimitCurves, Causal.Remarks.SingularRowsDiamond, SingularRowsDiamondPast, lean-gx).",
+     "new": "Tested by the audit (AUDIT-1.json, hoist): the edited CBGCompact.lean and CBG.lean, and the direct importers in lean-causal (Causal.LimitCurves, Causal.Remarks.SingularRowsDiamond, SingularRowsDiamondPast, Causal.Model.FlatTimeCylinder, FlatSpaceCylinder, Causal.CBG.ETTSection4, Causal.GluingModels.ModelStatic). Also add the new modules to Causal.lean. lean-gx sees the change only when its pin of lean-causal moves."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, findings",
+   "what": "Same omission as in the SCOPE: causalInputs_of_levin is the closest earlier result.",
+   "fix": "apply the replacements",
+   "replacements": [
+    {
+     "file": "lean-causal/campaign/T-abs-compact-slabs/REPORT.json",
+     "old": "GX.CauchySlabs.isCompact_slabs_of_pushUp (GX/Lorentz/CauchySlabs.lean). It could cite this theorem after graduation. Not edited.",
+     "new": "GX.CauchySlabs.isCompact_slabs_of_pushUp (GX/Lorentz/CauchySlabs.lean) and, without time function or local compactness, GX.CauchySlabsLevin.causalInputs_of_levin (GX/Lorentz/CauchySlabsLevin.lean), which still asks tarentin and NoPastEndpoint. They could cite this theorem after graduation. Not edited."
+    },
+    {
+     "file": "lean-causal/campaign/T-abs-compact-slabs/REPORT.json",
+     "old": "The one-point space named in the SCOPE as having no NoPastEndpoint is argued, not formalized.",
+     "new": "The one-point space named in the docstring as failing NoPastEndpoint was checked in Lean by the audit, and is not in the files."
+    }
+   ]
+  }
+ ],
+ "graduation_replacements": {
+  "when": "with the hoist only; module names Causal.CompactSlabsBase and Causal.CompactSlabs assumed",
+  "replacements": [
+   {
+    "file": "lean-causal/Causal/ErsUniqueness.lean",
+    "old": "T-loc-quasilinear-causal-ladder. In\nETT the implication from a Cauchy surface is open (`CausalScaffold.GerochCauchy`,\n`isCompact_Jminus_inter_Jplus_of_isCauchySurface`). -/",
+    "new": "T-loc-quasilinear-causal-ladder. In\nETT, on a Hausdorff, second countable space: a theorem for a Cauchy surface `S` of a globally\nhyperbolic `W` which is causally arc-connected, with push-up and chronal neighbours\n(`compactSlabs_of_isCauchySurfaceOn`, `Causal.CompactSlabs`). Without global hyperbolicity it is\nfalse under these hypotheses: chronological Minkowski space with `S = {t = 0}`\n(`CausalScaffold.GerochCauchy`). With the causal relation closed in place of global hyperbolicity\nit is a conjecture there (`isCompact_Jminus_inter_Jplus_of_isCauchySurface`). -/"
+   },
+   {
+    "file": "lean-causal/Causal/Flat/CBGCompact.lean",
+    "old": "* **The general theorem** `Causality.isCompact_Jminus_inter_of_isCauchySurface` (model-free,\n  sorry-free): in",
+    "new": "* **The general theorem** `Causality.isCompact_Jminus_inter_of_isCauchySurface` (model-free,\n  sorry-free; in `Causal.CompactSlabsBase` since T-abs-compact-slabs, with its GH and past forms\n  and every lemma of the proof below): in"
+   },
+   {
+    "file": "lean-causal/Causal/Flat/CBG.lean",
+    "old": "  `J⁺(Σ) ∩ J⁻(p)` compact (`isCompact_Jplus_inter_Jminus_of_isCompact`, finitely many compact\n",
+    "new": "  `J⁺(Σ) ∩ J⁻(p)` compact (`isCompact_Jplus_inter_Jminus_of_isCompact`, in\n  `Causal.CompactSlabsBase` since T-abs-compact-slabs; finitely many compact\n"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+    "old": "its `exists_frontier_of_le`, restated because that module\n  imports models; this module is ETT layer",
+    "new": "its `exists_frontier_of_le`, restated because that module\n  imports models (both are in the ETT-layer `Causal.CompactSlabsBase` since T-abs-compact-slabs);\n  this module is ETT layer"
+   }
+  ]
+ },
+ "hoist": {
+  "complete": true,
+  "cycle": false,
+  "tested": "In a copy of the olean tree under /tmp: the base made of CBGCompact.lean:84-405 and CBG.lean:423-451 verbatim; CBGCompact.lean without lines 82-407 and importing the base; CBG.lean without its two theorems; CompactSlabs and Examples after edits 4 and 5; then the seven direct importers below. All compile with warningAsError.",
+  "moves": [
+   "Causal.Causality.PastNoncompactAt",
+   "Causal.Causality.pastNoncompactAt_of_mem_closure",
+   "Causal.Causality.PastNoncompactAt.of_le",
+   "Causal.Causality.exists_frontier_of_le",
+   "Causal.Causality.isClosed_Jminus_singleton_of_isClosed_le",
+   "Causal.Causality.exists_pastNoncompactAt_frontier",
+   "Causal.Causality.not_pastNoncompactAt_of_mem",
+   "Causal.Causality.isCompact_Jminus_inter_of_isCauchySurface",
+   "Causal.Causality.isCompact_Jplus_inter_of_isCauchySurface",
+   "Causal.Causality.GloballyHyperbolic.isCompact_Jminus_inter_of_isCauchySurface",
+   "Causal.Causality.GloballyHyperbolic.isCompact_Jplus_inter_of_isCauchySurface",
+   "Causal.CBG.isCompact_Jplus_inter_Jminus_of_isCompact",
+   "Causal.CBG.isCompact_Jminus_inter_Jplus_of_isCompact"
+  ],
+  "stays_in_CBGCompact": [
+   "Causal.flat_isOpen_Jminus_of_isOpen",
+   "Causal.flat_isOpen_Jplus_of_isOpen",
+   "Causal.flat_cbgCompact_inputs",
+   "Causal.flat_isCompact_Jminus_inter_cauchy",
+   "Causal.flat_isCompact_Jplus_inter_cauchy"
+  ],
+  "names": "every moved declaration keeps its full name, so no dependent changes",
+  "users_by_name": {
+   "lean-causal": [
+    "Causal/Flat/CBGCompact.lean",
+    "Causal/Flat/CBG.lean",
+    "Causal/LimitCurves.lean",
+    "Causal/Remarks/SingularRowsDiamond.lean",
+    "Causal/Remarks/SingularRowsDiamondPast.lean",
+    "scaffold/CausalScaffold/GerochCauchy.lean (through LimitCurves)"
+   ],
+   "lean-gx": [
+    "GX/BTZ/LocalModel.lean",
+    "GX/BTZ/Surgery.lean",
+    "GX/Lorentz/CauchySlabs.lean"
+   ]
+  },
+  "importers_lean_causal": [
+   "Causal.LimitCurves",
+   "Causal.Remarks.SingularRowsDiamond",
+   "Causal.Remarks.SingularRowsDiamondPast (through SingularRowsDiamond)",
+   "Causal.Model.FlatTimeCylinder",
+   "Causal.Model.FlatSpaceCylinder",
+   "Causal.CBG.ETTSection4",
+   "Causal.GluingModels.ModelStatic"
+  ],
+  "lean_gx": "Built against a pinned lean-causal. Against the hoisted tree Surgery.lean and CauchySlabs.lean compile; LocalModel.lean stops at l.3313 on `curvesExtend`, a field removed from LocalModel by T-abs-hoist-cbg-geometry, which the pin predates: not caused by the hoist.",
+  "to_do_beyond_REPORT": [
+   "add the new modules to Causal.lean (Examples under Causal.Model.*)",
+   "rename CausalScaffold.CompactSlabs.Hoisted and .Examples in the docstrings of the graduated files",
+   "the README module table"
+  ]
+ },
+ "corollaries_without_hK": {
+  "status": "typechecked with warningAsError against CausalScaffold.CauchySliceCausal and CausalScaffold.CompactSlabs; standard axioms",
+  "where": "in CauchySliceCausal.lean before `end Slice`, with the import of CompactSlabs added (no cycle: CompactSlabs does not import it)",
+  "lean": "/-- **The slice through a future boundary point, no compactness assumed**: the slabs are compact by\n`compactSlabs_of_isCauchySurface`. -/\ntheorem exists_cauchy_slice_future_of_isCauchySurface (hG : C.GloballyHyperbolic)\n    (hC : C.CausallyArcConnected) (hP : C.PushUp) (hN : C.ChronalNeighbours) (hSU : S ⊆ U)\n    (hS : C.IsCauchySurface S) (hSU' : C.IsCauchySurfaceOn U S) (hp : p ∈ frontier (U : Set M))\n    (hpS : p ∈ C.Jplus ⊤ S)\n    (h310 : C.Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ C.Jplus ⊤ S ⊆ {p}) {O : Set M}\n    (hO : O ∈ 𝓝 p) :\n    ∃ U' : Opens M, p ∈ U' ∧ U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧\n      C.CausallyConvexIn (U' : Set M) ⊤ ∧ C.GloballyHyperbolicOn U' ∧\n      C.IsCauchySurfaceOn U' S :=\n  exists_cauchy_slice_future hG hC hP hN hSU hS hSU'\n    (compactSlabs_of_isCauchySurface hG hC hP hN hS) hp hpS h310 hO\n\n/-- **The past form, no compactness assumed.** -/\ntheorem exists_cauchy_slice_past_of_isCauchySurface (hG : C.GloballyHyperbolic)\n    (hC : C.CausallyArcConnected) (hP : C.PushUp) (hN : C.ChronalNeighbours) (hSU : S ⊆ U)\n    (hS : C.IsCauchySurface S) (hSU' : C.IsCauchySurfaceOn U S) (hp : p ∈ frontier (U : Set M))\n    (hpS : p ∈ C.Jminus ⊤ S)\n    (h310 : C.Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ C.Jminus ⊤ S ⊆ {p}) {O : Set M}\n    (hO : O ∈ 𝓝 p) :\n    ∃ U' : Opens M, p ∈ U' ∧ U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧\n      C.CausallyConvexIn (U' : Set M) ⊤ ∧ C.GloballyHyperbolicOn U' ∧\n      C.IsCauchySurfaceOn U' S :=\n  exists_cauchy_slice_past hG hC hP hN hSU hS hSU'\n    (compactSlabs_of_isCauchySurface hG hC hP hN hS) hp hpS h310 hO"
+ },
+ "counterexample_lean": {
+  "what": "chrono_chronalNeighbours, not_slabs: the compact slabs fail without global hyperbolicity; pt_all: the one-point space. Compiled, standard axioms; optional, not needed for graduation.",
+  "lean": "import CausalScaffold.GerochCauchy\nimport CausalScaffold.CompactSlabs\nimport Causal.SubExtension\nopen Causal Causal.Causality Set Topology TopologicalSpace Filter\n\ntheorem chrono_chronalNeighbours (n : ℕ) : (chronoMinkowski n).ChronalNeighbours :=\n  (AbsolutelyMinimal.chronalNeighbours_iff_Z (chronoMinkowski_robust n).2.2.2.1).2\n    ⟨eq_univ_of_forall (chronoMinkowski_singularFlatAxioms n).mem_Zplus,\n     eq_univ_of_forall fun p => ((chronoMinkowski_singularFlatAxioms n).mem_Zminus_iff p).2 (notMem_empty p)⟩\n\n/-- every hypothesis of compactSlabs_of_isCauchySurface but GH holds, and the slabs are not compact -/\ntheorem not_slabs {n : ℕ} (hn : 0 < n) :\n    ¬ (chronoMinkowski n).CompactSlabs ⊤ {p | p.1 = 0} := by\n  intro h\n  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩\n  obtain ⟨e, he⟩ : ∃ e : EuclideanSpace ℝ (Fin n), ‖e‖ = 1 := exists_norm_eq _ zero_le_one\n  have hK := (h ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin n)))).1.isClosed\n  let c : ℝ → Minkowski n := fun s => (0, s • e)\n  have hc : Continuous c := by fun_prop\n  have hin : ∀ s ∈ Ioo (0:ℝ) 1, c s ∈ (chronoMinkowski n).Jminus ⊤ {((1 : ℝ), (0 : EuclideanSpace ℝ (Fin n)))} ∩ (chronoMinkowski n).Jplus ⊤ {p | p.1 = 0} := by\n    intro s hs\n    refine ⟨Precausality.mem_Jminus_singleton.2 (Or.inr (staticCausality.lt_top_iff.2 ?_)), ⟨c s, rfl, (chronoMinkowski n).le_refl trivial⟩⟩\n    simp [c, dist_eq_norm, norm_smul, he, abs_of_pos hs.1, hs.2]\n  have h1 : c 1 ∈ closure (c '' Ioo 0 1) := by\n    refine image_closure_subset_closure_image hc ⟨1, ?_, rfl⟩\n    rw [closure_Ioo (by norm_num)]; exact ⟨zero_le_one, le_rfl⟩\n  have h2 := (hK.closure_subset_iff.2 (by rintro _ ⟨s, hs, rfl⟩; exact hin s hs)) h1\n  rcases Precausality.mem_Jminus_singleton.1 h2.1 with ⟨h3, -⟩ | h3\n  · have := congrArg Prod.fst h3; simp [c] at this\n  · have := staticCausality.lt_top_iff.1 h3\n    simp [c, dist_eq_norm, he] at this\n\ndef ptTotal : Causality Unit :=\n  Causality.ofRelation (fun _ _ => True) (fun _ _ => True) (fun _ => trivial)\n    (fun _ _ _ _ _ => trivial) (fun _ _ _ _ _ => trivial) (fun _ _ _ => trivial)\n    (fun _ => by simp) (fun _ => by simp)\ntheorem pt_all : ptTotal.GloballyHyperbolic ∧ ptTotal.CausallyArcConnected ∧ ptTotal.PushUp ∧ ptTotal.ChronalNeighbours ∧ ptTotal.IsCauchySurface univ ∧ ¬ ptTotal.NoPastEndpoint := by\n  refine ⟨⟨fun x y _ _ => Subsingleton.elim x y, fun _ _ => (Set.toFinite _).isCompact⟩, ?_, ?_, ?_, ?_, ?_⟩\n  · have key : ∀ U : Opens Unit, () ∈ U → ∀ r : Opens Unit → Unit → Unit → Prop, (∀ V : Opens Unit, () ∈ V → r V () ()) → CurveOn r U (fun _ => ()) 0 1 := by\n      intro U hU r hr\n      exact ⟨fun _ _ => hU, fun t _ N _ hN => ⟨t-1, t+1, by linarith, by linarith, fun _ _ _ _ _ _ _ => hr N hN⟩⟩\n    refine fun U _ p q => ⟨⟨fun h => ⟨fun _ => (), key U (ptTotal.le_mem_left h) _ fun V hV => ptTotal.le_refl hV, rfl, rfl⟩, ?_⟩, ⟨fun h => ⟨fun _ => (), key U (ptTotal.lt_mem_left h) _ fun V hV => ⟨hV, hV, trivial⟩, rfl, rfl⟩, ?_⟩⟩\n    · rintro ⟨c, hc, h0, -⟩; exact ptTotal.le_refl (h0 ▸ hc.mem 0 ⟨le_rfl, zero_le_one⟩)\n    · rintro ⟨c, hc, h0, -⟩; have := hc.mem 0 ⟨le_rfl, zero_le_one⟩; exact ⟨this, this, trivial⟩\n  · refine pushUp_iff.2 fun U x y z => ⟨fun h _ => h, fun _ h => h⟩\n  · exact ⟨fun V v hv => ⟨v, hv, hv, hv, trivial⟩, fun V v hv => ⟨v, hv, hv, hv, trivial⟩⟩\n  · intro I c hc\n    obtain ⟨t, ht⟩ := hc.1.nonempty\n    exact ⟨c t, ⟨⟨t, ht, rfl⟩, trivial⟩, fun y _ => Subsingleton.elim _ _⟩\n  · intro h\n    apply h ()\n    ext x; exact ⟨fun _ => rfl, fun _ => ⟨(), rfl, trivial, trivial, trivial⟩⟩\n#print axioms not_slabs\n#print axioms chrono_chronalNeighbours\n#print axioms pt_all\n"
+ }
+}

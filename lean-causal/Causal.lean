@@ -413,6 +413,11 @@ import Causal.GluedPgcd
 import Causal.LongRayPgcd
 import Causal.PuncturedChronology
 import Causal.ChainsOrderCompact
+import Causal.CompactSlabsBase
+import Causal.CompactSlabs
+import Causal.CauchySliceCausal
+import Causal.Model.CompactSlabs
+import Causal.Model.CauchySliceCausal
 
 /-!
 # Causal — topological spacetimes

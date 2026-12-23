@@ -1,0 +1,55 @@
+{
+ "target": "T-abs-cauchy-slice-causal",
+ "package": "lean-causal",
+ "files": ["Causal/CauchySliceCausal.lean", "Causal/Model/CauchySliceCausal.lean"],
+ "probes": ["campaign/T-abs-cauchy-slice-causal/ProbeA4.lean", "campaign/T-abs-cauchy-slice-causal/ProbeAxioms.lean", "campaign/T-abs-cauchy-slice-causal/ProbeExamplesAxioms.lean"],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "T-abs-cauchy-slice-causal",
+   "tex_lines": [],
+   "status": "partial",
+   "status_reason": "The title's statement, future and past, with one hypothesis the title does not print and the target's evidence allows: the compactness of the slabs.",
+   "marked": false,
+   "decls": ["Causal.Causality.exists_cauchy_slice_future", "Causal.Causality.exists_cauchy_slice_past", "Causal.Causality.exists_cauchy_slice_future_of_stronglyTarentin", "Causal.Causality.exists_cauchy_slice_past_of_stronglyTarentin", "Causal.Causality.exists_sliceSup_future"],
+   "hypotheses": [
+    {"paper": "(not in the title) compact slabs", "here": "strengthened", "note": "CompactSlabs ⊤ S in exists_cauchy_slice_future/_past. Only one half is used: J⁻(x) ∩ J⁺(S) for the future form, J⁺(x) ∩ J⁻(S) for the past form; the _of_stronglyTarentin forms ask that half alone, in the shape of KSide.isCompact and of the Geometry fields. Reason: the compactness argument of Lemma 3.11 (Causality.exists_lt_Jminus_compl_subset), its only use. Owed to T-abs-compact-slabs."},
+    {"paper": "Hausdorff, second countable; C globally hyperbolic, causally arc-connected, push-up", "here": "carried", "note": ""},
+    {"paper": "chronal neighbours", "here": "weakened", "note": "carried in exists_cauchy_slice_*; the _of_stronglyTarentin forms ask only Z⁺(M) = M for C and C.dual"},
+    {"paper": "tarentin", "here": "weakened", "note": "not assumed: derived by causal_ladder from Z^±(M) = M"},
+    {"paper": "U globally hyperbolic", "here": "weakened", "note": "not assumed: only the causal convexity of U is used, and it follows from S being Cauchy in U and in M"},
+    {"paper": "S ⊆ U a Cauchy surface of M and of U", "here": "carried", "note": "DEC-14 reading"},
+    {"paper": "J⁻(p) ∩ ∂U ∩ J⁺(S) = {p}", "here": "weakened", "note": "⊆ {p}"},
+    {"paper": "O open, p ∈ O", "here": "weakened", "note": "O ∈ 𝓝 p"}
+   ],
+   "conclusion": "p ∈ U', U < U', U' ⊆ U ∪ O, U' causally convex in M (not in the title), GloballyHyperbolicOn U', IsCauchySurfaceOn U' S.",
+   "sorries": [],
+   "findings": [
+    "No step of the target's sketch was found false.",
+    "The Cauchy step of the sketch (past half of the curve kept in the compact J⁻(x) ∩ J⁺(S)) is replaced: a Cauchy surface of B contained in an open V causally convex in B is a Cauchy surface of V, with no compactness (IsCauchySurfaceOn.of_causallyConvexIn). So compactness enters through Lemma 3.11 only.",
+    "J⁺(S) ∖ S ⊆ I⁺(S) needs no compactness, and not the NoPastEndpoint that IsCauchySurface.sigma_separe_of_nonemptyChronalCones asks: for a causal, causally arc-connected C, push-up and I⁻(y) ≠ ∅ suffice (IsCauchySurface.mem_Iplus_of_mem_Jplus_diff)."
+   ],
+   "questions": []
+  }
+ ],
+ "a4_field": {
+  "probe": "campaign/T-abs-cauchy-slice-causal/ProbeA4.lean",
+  "content": "slice_future_of_A2 and slice_past_of_A2 have the types of the fields slice_future, slice_past of Causal.CBG.Geometry. They are derived from the A2 fields causallyArcConnected, pushUp, stronglyTarentinFuture, stronglyTarentinPast (with sing₀ = ∅) and the two compactness fields. The last example rebuilds a Geometry with sing₀ = ∅ from its other fields and these two, so Lean checks the types.",
+  "limit": "This is conditional on a PreGeometry or Geometry with those fields; no Geometry with sing₀ = ∅ is constructed here. Causal.CBG.flatGeometry (Causal/Flat/CBG.lean) is one, its singY being empty; its A4 fields were already proved."
+ },
+ "instances": {
+  "minkowski": "Causal.minkowski_cauchy_slice_hypotheses: ℝ^{1,n}, every n, U = M ∖ J⁺(0), S = {t = -1}, p = 0 ∈ ∂U; every hypothesis of exists_cauchy_slice_future is proved, compact slabs included. Applied in Causal.minkowski_cauchy_slice.",
+  "timelike_line": "Causal.timelikeLine_cauchy_slice_hypotheses: U = ]-∞,1[, S = {0}, p = 1. Applied in Causal.timelikeLine_cauchy_slice.",
+  "past_form": "No separate instance is written for the past form; it is the future form for C.dual."
+ },
+ "axioms": "propext, Classical.choice, Quot.sound for each theorem printed in ProbeAxioms.lean, ProbeExamplesAxioms.lean and ProbeA4.lean.",
+ "layer_check": "ProbeAxioms.lean walks the transitive imports of CausalScaffold.CauchySliceCausal: no module under Causal.Minkowski, Static, SingularFlat, Flat, Model, Port. Examples.lean imports Causal.Splitting and Causal.Model.StaticCauchy.",
+ "causal_ladder": "Used for tarentin and causal from globally_hyperbolic and strongly_tarentin_future of C and C.dual, and for strongly_tarentin_future of C and C.dual from chronal_neighbours.",
+ "extra_decls": ["Causal.Causality.IsCauchySurfaceOn.of_causallyConvexIn", "Causal.Causality.IsCauchySurface.mem_Iplus_of_mem_Jplus_diff", "Causal.Causality.Jplus_mem_nhds_of_mem_Iplus", "Causal.Causality.sliceSup", "Causal.Causality.mem_sliceSup", "Causal.Causality.causallyConvexIn_sliceSup", "Causal.Causality.Jminus_subset_closure_Kminus_of_stronglyTarentin", "Causal.minkowski_mem_Jplus_slice", "Causal.minkowski_mem_Jminus_slice", "Causal.minkowskiOffFuture_causallyConvexIn"],
+ "kb_proposals": [
+  "To show S Cauchy in an open V ⊇ S, show V causally convex in an open B where S is Cauchy: Causality.IsCauchySurfaceOn.of_causallyConvexIn (T1, second countable; no compactness, no arc-connectedness).",
+  "For a Cauchy surface S, J⁺(S) ∖ S ⊆ I⁺(S) at every y with I⁻(y) ≠ ∅, under push-up, causal, causally arc-connected (T2, second countable): Causality.IsCauchySurface.mem_Iplus_of_mem_Jplus_diff."
+ ],
+ "notes": "The theorem is stated at M; a form inside an open W is not given, Lemma 3.11 being stated at M. When T-abs-compact-slabs graduates, the hypothesis hK can be discharged in a corollary, if its theorem has no hypothesis beyond the ones here. The two modules are not imported by any scaffold root (kb/0025)."
+}

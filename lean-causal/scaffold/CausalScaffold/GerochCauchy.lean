@@ -785,7 +785,7 @@ theorem isCompact_Jminus_inter_Jplus_of_isCauchySurface (hT : C.Tarentin)
     (hJp : ∀ p : M, C.Jplus ⊤ {p} ≠ {p}) (hμp : C.AdmissibleFuture μp)
     (hμm : C.AdmissiblePast μm) (hle : IsClosed {z : M × M | C.le ⊤ z.1 z.2}) {S : Set M}
     (hS : C.IsCauchySurface S) (q : M) : IsCompact (C.Jminus ⊤ {q} ∩ C.Jplus ⊤ S) := by
-  sorry -- SORRY(theo:geroch): conjectural, truth open in this topological setting even with ≤ closed (more closedness may be needed); J⁻(q) ∩ J⁺(S) compact for a Cauchy surface S needs a limit of a sequence of causal curves (O'Neill Def. 7, Prop. 8, Thm 35) or a Zorn substitute; the library has neither in this generality: Causal.Flat.CBGCompact's substitute (PastNoncompactAt) proves only J⁻(q) ∩ S compact, and only when J⁻ of every open set is open (what makes the non-compact points a future set) and J^±(S) are closed, which the library does not derive from these hypotheses
+  sorry -- SORRY(theo:geroch): conjectural, truth open in this topological setting even with ≤ closed (more closedness may be needed); J⁻(q) ∩ J⁺(S) compact for a Cauchy surface S needs a limit of a sequence of causal curves (O'Neill Def. 7, Prop. 8, Thm 35) or a Zorn substitute; the library has neither in this generality: Causal.CompactSlabsBase's substitute (PastNoncompactAt) proves only J⁻(q) ∩ S compact, and only when J⁻ of every open set is open (what makes the non-compact points a future set) and J^±(S) are closed, which the library does not derive from these hypotheses
 
 /-- The past form, by time reversal (kb/0002). -/
 theorem isCompact_Jplus_inter_Jminus_of_isCauchySurface (hT : C.Tarentin)

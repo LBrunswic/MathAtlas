@@ -79,9 +79,9 @@ neighbourhood `U` with `≤_U` closed in `U × U`.
   (`Causal.not_gerochIIIImpIAsPrinted`, `Causal.not_geroch_tfae`); their `sorry` cannot be
   discharged. They are kept, statements unchanged, because `CausalScaffold.SingularGeroch` and the
   curation cite them.
-* **Twins**: `PastUnboundedAt` is `Causal.Flat.CBGCompact`'s `PastNoncompactAt`, and
-  `exists_mem_frontier_of_le_of_notMem` its `exists_frontier_of_le`, restated because that module
-  imports models; this module is ETT layer (`Causal.Geroch`, `Causal.CauchySeparation`).
+* **Twins**: `PastUnboundedAt` is `Causal.CompactSlabsBase`'s `PastNoncompactAt`, and
+  `exists_mem_frontier_of_le_of_notMem` its `exists_frontier_of_le`, restated because both were in
+  `Causal.Flat.CBGCompact`, which imports models, until T-abs-compact-slabs; this module is ETT layer (`Causal.Geroch`, `Causal.CauchySeparation`).
 * The witnesses `timelikeLine_engine_hypotheses` and
   `timelikeLine_geroch_of_locallyCausallyClosed_of_causallyOpen` show the hypotheses satisfiable.
 
@@ -249,7 +249,7 @@ theorem isClosed_inter_setOf_le {N : Set M} (hNc : IsClosed N)
 
 /-- **The step, relative to a closed future set `A`**: a past-unbounded `y` has a past-unbounded
 `z ≤ y` in `A` on the frontier of any compact `N`, `y ∈ int N`, on which `≤_M` is closed. With
-`A = J⁺(S)` this is `Causal.Flat.CBGCompact`'s step with its global closedness replaced by
+`A = J⁺(S)` this is `Causal.CompactSlabsBase`'s step with its global closedness replaced by
 closedness on `N × N`. -/
 theorem exists_pastUnboundedAt_frontier [T2Space M] (hC : C.CausallyArcConnected) {A : Set M}
     (hAc : IsClosed A) (hAf : ∀ x ∈ A, ∀ z, C.le ⊤ x z → z ∈ A) {y : M}

@@ -5,6 +5,7 @@ import CausalScaffold.SubExtension
 import CausalScaffold.CompactCauchy
 import CausalScaffold.LemmaKSCOpen
 import CausalScaffold.GerochCauchy
+import CausalScaffold.CompactSlabsCounterexample
 import CausalScaffold.SingularRowsGerochEquiv
 import CausalScaffold.GluingModels.ModelScaffold
 

@@ -179,8 +179,13 @@ def SplitBy (W : Opens M) (S : Set M) : Prop :=
 `J⁺_W(q) ∩ J⁻_W(S)` for every `q`. The `hKm`, `hKp` of `ers_theorem_4_82`. Supplier: O'Neill
 Ch. 14 (a GH spacetime with Cauchy hypersurface `S`), ERS Step 3 ("By the global hyperbolicity
 of `U₁` we know that `J⁻(q₀, U₁) ∩ J⁺(S, U₁)` is compact"); T-loc-quasilinear-causal-ladder. In
-ETT the implication from a Cauchy surface is open (`CausalScaffold.GerochCauchy`,
-`isCompact_Jminus_inter_Jplus_of_isCauchySurface`). -/
+ETT, on a Hausdorff, second countable space: a theorem for a Cauchy surface `S` of a globally
+hyperbolic `W` which is causally arc-connected, with push-up and chronal neighbours
+(`compactSlabs_of_isCauchySurfaceOn`, `Causal.CompactSlabs`). Without global hyperbolicity it is
+false under these hypotheses: chronological Minkowski space with `S = {t = 0}`
+(`chronoMinkowski_not_compactSlabs`, `CausalScaffold.CompactSlabsCounterexample`). With the causal
+relation closed in place of global hyperbolicity, and the hypotheses of `theo:geroch`, it is a
+conjecture (`isCompact_Jminus_inter_Jplus_of_isCauchySurface`, `CausalScaffold.GerochCauchy`). -/
 def CompactSlabs (W : Opens M) (S : Set M) : Prop :=
   ∀ q, IsCompact (C.Jminus W {q} ∩ C.Jplus W S) ∧ IsCompact (C.Jplus W {q} ∩ C.Jminus W S)
 

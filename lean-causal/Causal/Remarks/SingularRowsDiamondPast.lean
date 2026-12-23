@@ -65,7 +65,7 @@ of `Causal.CBG.Geometry` (« A2, time-reversed form (no duality) »).
   previous case applies at `u n`. The last case uses this sequence, not the BTZ line of the
   planner's route: no closed embedding, hence no causality. Openness « at `⊤` » only: DEC-8's
   causal openness asks it in every open `U` and is not attempted.
-* **The compactness** is `Causal.Flat.CBGCompact`'s Zorn on time graphs in its past form
+* **The compactness** is `Causal.CompactSlabsBase`'s Zorn on time graphs in its past form
   (`GloballyHyperbolic.isCompact_Jplus_inter_of_isCauchySurface`) with the openness above, `Σ`
   acausal, `J^±(Σ)` closed (`SingularFlatAxioms.sigma_separe`) and the Geroch time `τ`
   (`SingularRowsGeroch.geroch_sing_i_imp_ii`), then `CBG.isCompact_Jminus_inter_Jplus_of_isCompact`.

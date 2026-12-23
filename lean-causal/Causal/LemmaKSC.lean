@@ -29,7 +29,7 @@ give, and states the residue exactly, in local form.
   diamond). With second countability it is σ-compact and metrizable
   (`sigmaCompactSpace_of_globallyHyperbolic`, `metrizableSpace_of_globallyHyperbolic`). No
   second countability is needed for local compactness; it discharges the `LocallyCompactSpace`
-  hypotheses of `Causal.Flat.CBGCompact` for every GH spacetime of the library. Local and
+  hypotheses of `Causal.CompactSlabsBase` for every GH spacetime of the library. Local and
   σ-compactness are proved in the ETT-layer `Causal.LevinTimeFunction` since T-abs-hoist-levin
   (same full names), metrizability here.
 * **Second countability kills the long ray** (`countable_of_wellOrdered_chain`): in a second

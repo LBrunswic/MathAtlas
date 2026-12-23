@@ -71,7 +71,8 @@ rows stay partial until the singular instance discharges the model »). Cited, u
   minimal on every open set).
 * **R1, proved** (`flat_isCompact_Jplus_inter_Jminus`, `flat_isCompact_Jminus_inter_Jplus`,
   sorry-free): for any tarentin GH Hausdorff causality with `J⁺(Σ)` closed, `J⁻(p) ∩ Σ` compact ⇒
-  `J⁺(Σ) ∩ J⁻(p)` compact (`isCompact_Jplus_inter_Jminus_of_isCompact`, finitely many compact
+  `J⁺(Σ) ∩ J⁻(p)` compact (`isCompact_Jplus_inter_Jminus_of_isCompact`, in
+  `Causal.CompactSlabsBase` since T-abs-compact-slabs; finitely many compact
   diamonds; past form by `C.dual`); `J^±(Σ)` closed in a GH flat spacetime
   (`flat_isClosed_Jplus_Jminus_of_isCauchySurface`, the chronal-flow splitting); and the last input,
   `flat_isCompact_Jminus_inter_of_isCauchySurface` and its past form
@@ -419,36 +420,6 @@ theorem flat_hasTimeFunction [T2Space M] [ConnectedSpace M]
 end Global
 
 /-! ### §5 The compactness fields (R1): reduced to `J^∓(p) ∩ Σ` compact -/
-
-/-- **R1 from the compactness of `J⁻(p) ∩ Σ`** (any causality): in a tarentin GH Hausdorff spacetime
-with `J⁺(Σ)` closed, if `J⁻(p) ∩ Σ` is compact then so is `J⁺(Σ) ∩ J⁻(p)` — cover `J⁻(p) ∩ Σ` by
-finitely many open diamonds `I(a_i, b_i)`; a point `x` of `J⁺(Σ) ∩ J⁻(p)` lies above some `σ ∈ Σ`,
-which is in `J⁻(p) ∩ Σ`, so `x ∈ J(a_i, p)` for some `i`; the set is closed in the finite union of
-the compact diamonds `J(a_i, p)`. -/
-theorem isCompact_Jplus_inter_Jminus_of_isCompact {M : Type*} [TopologicalSpace M]
-    [T2Space M] {C : Causality M} (hT : C.Tarentin) (hG : C.GloballyHyperbolic) {S : Set M}
-    (hSc : IsClosed (C.Jplus ⊤ S)) {p : M} (hK : IsCompact (C.Jminus ⊤ {p} ∩ S)) :
-    IsCompact (C.Jplus ⊤ S ∩ C.Jminus ⊤ {p}) := by
-  choose a _ b _ hab using fun z => hT z univ univ_mem
-  obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun z => C.openDiamond ⊤ (a z) (b z))
-    (fun _ => Causality.isOpen_openDiamond) (fun z _ => mem_iUnion.2 ⟨z, hab z⟩)
-  refine (t.isCompact_biUnion fun i _ => hG.2 (a i) p).of_isClosed_subset
-    (hSc.inter (hG.isClosed_Jminus_singleton hT p)) ?_
-  rintro x ⟨⟨σ, hσS, hσx⟩, hxp⟩
-  rw [Precausality.mem_Jminus_singleton] at hxp
-  have hσ : σ ∈ C.Jminus ⊤ {p} ∩ S :=
-    ⟨Precausality.mem_Jminus_singleton.2 (C.le_trans hσx hxp), hσS⟩
-  obtain ⟨i, hi, hσi⟩ := mem_iUnion₂.1 (ht hσ)
-  exact mem_iUnion₂.2 ⟨i, hi, Causality.mem_diamond.2
-    ⟨C.le_trans (Causality.mem_diamond.1 (Causality.openDiamond_subset_diamond hσi)).1 hσx, hxp⟩⟩
-
-/-- **R1 from the compactness of `J⁺(p) ∩ Σ`, past form** (`C.dual`, kb/0002). -/
-theorem isCompact_Jminus_inter_Jplus_of_isCompact {M : Type*} [TopologicalSpace M]
-    [T2Space M] {C : Causality M} (hT : C.Tarentin) (hG : C.GloballyHyperbolic) {S : Set M}
-    (hSc : IsClosed (C.Jminus ⊤ S)) {p : M} (hK : IsCompact (C.Jplus ⊤ {p} ∩ S)) :
-    IsCompact (C.Jminus ⊤ S ∩ C.Jplus ⊤ {p}) :=
-  isCompact_Jplus_inter_Jminus_of_isCompact (C := C.dual) (Causality.dual_tarentin.2 hT)
-    (Causality.dual_globallyHyperbolic.2 hG) hSc hK
 
 /-- **`J^±(Σ)` are closed** in a GH flat spacetime (second countable) with Cauchy surface `Σ`: `Σ` is
 acausal (`IsCauchySurface.isAcausal`, `flat_curvesExtend`), the chronal causal flow splits `M` along

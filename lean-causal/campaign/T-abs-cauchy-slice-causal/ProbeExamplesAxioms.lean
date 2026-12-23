@@ -1,0 +1,5 @@
+import CausalScaffold.CauchySliceCausal.Examples
+#print axioms Causal.timelikeLine_cauchy_slice_hypotheses
+#print axioms Causal.timelikeLine_cauchy_slice
+#print axioms Causal.minkowski_cauchy_slice_hypotheses
+#print axioms Causal.minkowski_cauchy_slice

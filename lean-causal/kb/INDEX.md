@@ -361,3 +361,5 @@ rediscover. One fact per entry.
 | [0353](entries/0353-what-gluing-gives.md) | fact | What gluing gives: causal curves for ≤, and local, invertible morphisms |
 | [0354](entries/0354-moving-declarations-down.md) | pitfall | Moving a declaration to a module with fewer imports can change its type; rebuilding a constructor on its precausality does not |
 | [0355](entries/0355-glue-hausdorff-only.md) | fact | CBG's glue field is asked of Hausdorff, preconnected glued spaces only |
+| [0356](entries/0356-compact-slabs-under-a-cauchy-surface.md) | pattern | Compact slabs under a Cauchy surface, and passing from an open set to its space |
+| [0357](entries/0357-cauchy-surface-of-a-convex-open-set.md) | pattern | A Cauchy surface of B is one of any open set causally convex in B that contains it |

@@ -1,0 +1,102 @@
+{
+ "target": "T-abs-cauchy-slice-causal",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-cauchy-slice-causal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label, no mark. The Lean gives the title, future and past, with p ∈ U' and causal convexity in addition. One added hypothesis, CompactSlabs ⊤ S, allowed by the target's evidence and disclosed (REPORT row partial)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "lake env lean -DwarningAsError=true, exit 0, on the two modules and the three probes. No lake build, as dispatched. Axioms of the eight printed theorems of the main module, the four of Examples and the two of ProbeA4: propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "layer": "Transitive imports walked twice (from the source files, 66 modules of the package; ProbeAxioms on the environment): none under Causal.Minkowski, Static, Flat, Model, Port, SingularFlat. No metric notion in a statement.",
+  "dropped_hypotheses": "Tarentin follows from Z⁺ = Z⁻ = M alone (causal_ladder, checked without global hyperbolicity). U globally hyperbolic: U is causally convex in M by causallyConvexIn_of_isCauchySurfaceOn_of_secondCountable, S being Cauchy in U and in M, so its diamonds are those of M.",
+  "compact_slabs": "Used once, in exists_lt_Jminus_compl_subset, one half only. The scaffold theorem compactSlabs_of_isCauchySurface (T-abs-compact-slabs) proves CompactSlabs ⊤ S from hG, hC, hP, hN, hS, all hypotheses of exists_cauchy_slice_future/_past: once it graduates, hK can be dropped there.",
+  "independent_lemmas": "Both true as stated. No strict lemma states either: search of IsCauchySurfaceOn with CausallyConvexIn, and of I⁺(S) conclusions, in lean-causal/Causal, lean-lorentz and lean-gx. Nearest: isCauchySurfaceOn_inf_of_secondCountable and exists_isOpen_of_Iminus_nonempty.",
+  "instances": "Each conjunct of the two hypotheses theorems is proved and matches the theorem's hypotheses, which are then applied; p ∈ ∂U is proved in both.",
+  "probe_a4": "The two statements are the fields slice_future, slice_past of Geometry read at 𝔊.causality; the last example rebuilds a Geometry with them, so the types are checked by Lean. The condition sing₀ = ∅ is said.",
+  "scope": "The target's files are the two modules and the campaign directory. The other entries of git status (ladder, CompactSlabs, lean-lorentz) belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/CauchySliceCausal.lean:14-17",
+   "what": "« It is the end of the proof of Theorem 3.6 » says too much. Sbierski's set is U ∪ N and ERS's is V₀ ∪ O, with N, O given by local uniqueness around a slice (the level set of the time separation), and the paper proves that this very set is globally hyperbolic. Here the enlargement U' ⊆ U ∪ O is chosen by the theorem, with no slice, and it contains p itself. The difference is not disclosed.",
+   "fix": {
+    "replace": "`ETT.tex` behind it, so **no label is marked**. It is the end of the proof of Theorem 3.6 of\nSbierski, arXiv 1309.7591 (`papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex:690–700`), and Step 5\nof ERS 1802.03020, Theorem 4.64, for the causality only; and the fields A4 `slice_future`,\n`slice_past` of `Causal.CBG.Geometry` when `sing₀ = ∅`.",
+    "by": "`ETT.tex` behind it, so **no label is marked**. It replaces, for the causality only, the end of the\nproof of Theorem 3.6 of Sbierski, arXiv 1309.7591\n(`papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex:684–701`), and Step 5 of ERS 1802.03020,\nTheorem 4.64 (SCOPE, first item); and it gives the fields A4 `slice_future`, `slice_past` of\n`Causal.CBG.Geometry` when `sing₀ = ∅`.\n\n> Also note that `U ∪ N` is globally hyperbolic with Cauchy hypersurface `ι(M̄)`\n> (Sbierski, `Maximal_GHD2.tex:699`)"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/CauchySliceCausal.lean:52-56 (SCOPE)",
+   "what": "(a) The disclosure missing above. (b) « causal convexity of U' alone gives it » is false as said: IsCauchySurfaceOn.of_causallyConvexIn also uses that S is a Cauchy surface of M and S ⊆ U'. (c) The nearest strict lemma, Causality.isCauchySurfaceOn_inf_of_secondCountable (Causal.CExtConnexeCauchy.Basic), is not named.",
+   "fix": {
+    "replace": "* **The Cauchy step is not the target's sketch.** The sketch keeps the past half of an inextensible\n  curve of `U'` in the compact `J⁻(x) ∩ J⁺(S)`. Here causal convexity of `U'` alone gives it, by\n  extending the curve in `M`: no compactness and no limit of a curve.",
+    "by": "* **The enlargement is not the papers'.** Sbierski's is `U ∪ N` and ERS's `V₀ ∪ O`, with `N`, `O`\n  neighbourhoods of a slice given by local uniqueness. Here `O` is given and `U' ⊆ U ∪ O` is chosen;\n  that `U ∪ O` itself is globally hyperbolic is not claimed. No slice is used, and `p ∈ U'`.\n* **The Cauchy step is not the target's sketch.** The sketch keeps the past half of an inextensible\n  curve of `U'` in the compact `J⁻(x) ∩ J⁺(S)`. Here the causal convexity of `U'` gives it, `S ⊆ U'`\n  being a Cauchy surface of `M`, by extending the curve in `M`: no compactness.\n* **Related.** `Causality.isCauchySurfaceOn_inf_of_secondCountable` (`Causal.CExtConnexeCauchy.Basic`)\n  treats `V = A ⊓ B`, `S` being Cauchy in `M`, `A` and `B`, without causal arc-connectedness."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/CauchySliceCausal.lean:35-36",
+   "what": "The bullet omits hypotheses of the lemma, and the openness it refines is already in the strict library: IsCauchySurface.exists_isOpen_of_Iminus_nonempty (Causal/CauchySeparation.lean:169) has the same proof up to its last step. The new statement (I⁺(S), from push-up, without « S chronological at its points ») is not a duplicate, but the relation has to be said.",
+   "fix": {
+    "replace": "   `IsCauchySurface.mem_Iplus_of_mem_Jplus_diff` (`J⁺(S) ∖ S ⊆ I⁺(S)` where `I⁻(y) ≠ ∅`, with no\n   compactness and no endpoint hypothesis).",
+    "by": "   `IsCauchySurface.mem_Iplus_of_mem_Jplus_diff` (`J⁺(S) ∖ S ⊆ I⁺(S)` where `I⁻(y) ≠ ∅`; T2, second\n   countable, causal, causally arc-connected, push-up; no compactness, no endpoint hypothesis). Its\n   curve argument is that of `IsCauchySurface.exists_isOpen_of_Iminus_nonempty`\n   (`Causal.CauchySeparation`), which concludes that `J⁺(S) ∖ S` is open near `y`, asking `¬ x ≪ x`\n   on `S` in place of push-up."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/CauchySliceCausal.lean:267-268",
+   "what": "The parenthesis reads as the full list of A2 fields used; causallyArcConnected and pushUp are used too.",
+   "fix": {
+    "replace": "gives the field A4 of `Causal.CBG.Geometry` when `sing₀ = ∅` (its A2 fields `stronglyTarentinFuture`,\n`stronglyTarentinPast`, `isCompact_Jplus_inter_Jminus` are the hypotheses). Tarentin is a",
+    "by": "gives the field A4 of `Causal.CBG.Geometry` when `sing₀ = ∅` (its A2 fields `causallyArcConnected`,\n`pushUp`, `stronglyTarentinFuture`, `stronglyTarentinPast`, `isCompact_Jplus_inter_Jminus` are the\nhypotheses). Tarentin is a"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/CauchySliceCausal/Examples.lean:108, 171; lean-causal/campaign/T-abs-cauchy-slice-causal/REPORT.json extra_decls",
+   "what": "Causal.minkowski_compactSlabs_slice is declared, with the same type, in scaffold/CausalScaffold/CompactSlabs/Examples.lean:60 (T-abs-compact-slabs, in progress). Importing both files was tried and is accepted by Lean, two theorems of equal type being tolerated, but the library must hold one. Rename here; if T-abs-compact-slabs graduates first, delete this copy and use its theorem.",
+   "fix": {
+    "replace": "theorem minkowski_compactSlabs_slice (s : ℝ) :   [and, line 171]   minkowski_compactSlabs_slice _, zero_mem_frontier_minkowskiOffFuture,   [and, REPORT]   \"Causal.minkowski_compactSlabs_slice\"",
+    "by": "theorem minkowski_slice_compactSlabs (s : ℝ) :   [and, line 171]   minkowski_slice_compactSlabs _, zero_mem_frontier_minkowskiOffFuture,   [and, REPORT]   \"Causal.minkowski_slice_compactSlabs\""
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-cauchy-slice-causal/ProbeA4.lean (docstring of a2Regular_of_geometry)",
+   "what": "The sentence does not describe the theorem, which only turns the A2 fields into A2Regular; the check of the types is the last example.",
+   "fix": {
+    "replace": "/-- The two statements are the fields' own types: a `Geometry`'s fields fit the same `example`\ngoals, and `sing s 0 = ∅` turns its A2 fields into `A2Regular`. -/",
+    "by": "/-- The A2 fields of a `Geometry` with `sing s 0 = ∅` for every structure `s` give `A2Regular`. -/"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-cauchy-slice-causal/REPORT.json labels[0].findings[2]",
+   "what": "« which … asks » can be read as saying that sigma_separe_of_nonemptyChronalCones asks compactness; it asks NoPastEndpoint only.",
+   "fix": {
+    "replace": "J⁺(S) ∖ S ⊆ I⁺(S) needs neither compactness nor NoPastEndpoint, which IsCauchySurface.sigma_separe_of_nonemptyChronalCones asks: push-up and I⁻(y) ≠ ∅ suffice (IsCauchySurface.mem_Iplus_of_mem_Jplus_diff).",
+    "by": "J⁺(S) ∖ S ⊆ I⁺(S) needs no compactness, and not the NoPastEndpoint that IsCauchySurface.sigma_separe_of_nonemptyChronalCones asks: for a causal, causally arc-connected C, push-up and I⁻(y) ≠ ∅ suffice (IsCauchySurface.mem_Iplus_of_mem_Jplus_diff)."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-cauchy-slice-causal/REPORT.json a4_field.limit",
+   "what": "True, but it leaves open whether the hypothesis is ever met. It is: sing s 0 = ∅ was checked by a probe for Causal.CBG.flatGeometry d.",
+   "fix": {
+    "replace": "This is conditional on a PreGeometry or Geometry with those fields; no Geometry with sing₀ = ∅ is constructed here.",
+    "by": "This is conditional on a PreGeometry or Geometry with those fields; no Geometry with sing₀ = ∅ is constructed here. Causal.CBG.flatGeometry (Causal/Flat/CBG.lean) is one, its singY being empty; its A4 fields were already proved."
+   }
+  }
+ ]
+}

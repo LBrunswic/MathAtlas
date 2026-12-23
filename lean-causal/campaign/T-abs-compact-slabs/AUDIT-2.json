@@ -1,0 +1,202 @@
+{
+ "target": "T-abs-compact-slabs",
+ "also_covers": [
+  "T-abs-cauchy-slice-causal"
+ ],
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-compact-slabs",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "graduated; statements unchanged; no label marked"
+  },
+  {
+   "label": "T-abs-cauchy-slice-causal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "graduated; statements unchanged; no label marked"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true on the nine files; no lake build"
+ },
+ "hoist": {
+  "moved": 13,
+  "names": "all found in the environment under their former names, in Causal.CompactSlabsBase",
+  "text": "CBGCompact.lean:84-405 and CBG.lean:423-451 of 0898d1b0 are verbatim in CompactSlabsBase.lean, so the types are the same",
+  "rest": "the rest of the code of CBG.lean and CBGCompact.lean is verbatim in the edited files; nothing lost"
+ },
+ "counterexample_hypotheses": {
+  "T2Space, SecondCountableTopology": "instances of Minkowski n",
+  "CausallyArcConnected": "chronoMinkowski_counterexample",
+  "IsCauchySurface {t = 0}": "chronoMinkowski_counterexample",
+  "not GloballyHyperbolic": "chronoMinkowski_counterexample",
+  "PushUp": "chronoMinkowski_robust",
+  "ChronalNeighbours": "chronoMinkowski_chronalNeighbours"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "CompactSlabsCounterexample.lean:8",
+   "what": "chronoMinkowski_counterexample does not state push-up; chronoMinkowski_robust does. The theorem is also named by nothing.",
+   "replacements": [
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/CompactSlabsCounterexample.lean",
+     "old": "Chronological Minkowski space (`chronoMinkowski`, `n ≥ 1`) has chronal neighbours and the other hypotheses of\n`Causal.Causality.compactSlabs_of_isCauchySurface` except global hyperbolicity\n(`chronoMinkowski_counterexample`), and the slabs under its Cauchy surface `{t = 0}` are not compact.\n",
+     "new": "Chronological Minkowski space (`chronoMinkowski`, `n ≥ 1`) has every hypothesis of\n`Causal.Causality.compactSlabs_of_isCauchySurface` except global hyperbolicity, which fails: it is\nHausdorff and second countable, causally arc-connected with the Cauchy surface `{t = 0}` and not\nglobally hyperbolic (`chronoMinkowski_counterexample`), has push-up (`chronoMinkowski_robust`) and\nchronal neighbours (`chronoMinkowski_chronalNeighbours`, here). The slabs under `{t = 0}` are not all\ncompact (`chronoMinkowski_not_compactSlabs`): the one below `(1, 0)` is not closed.\n"
+    },
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/CompactSlabsCounterexample.lean",
+     "old": "import Causal.CompactSlabs\nimport Causal.SubExtension\n",
+     "new": "import Causal.CompactSlabs\n"
+    },
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/CompactSlabsCounterexample.lean",
+     "old": "/-- **The slabs under the Cauchy surface `{t = 0}` of chronological Minkowski space are not compact** (`n ≥ 1`). -/",
+     "new": "/-- **The slabs under the Cauchy surface `{t = 0}` of chronological Minkowski space are not all\ncompact** (`n ≥ 1`): `J⁻(1, 0) ∩ J⁺({t = 0})` is not closed. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "CompactSlabs.lean, SCOPE",
+   "what": "The two cited lemmas give neither chronal neighbours nor the failure of the slabs; the new scaffold module does. 'Each remaining hypothesis' is ambiguous now that global hyperbolicity is examined.",
+   "replacements": [
+    {
+     "file": "lean-causal/Causal/CompactSlabs.lean",
+     "old": "  `chronoMinkowski_robust`, `CausalScaffold.GerochCauchy`). Its slab `J⁻(1, 0) ∩ J⁺({t = 0})` is\n  not closed: it contains",
+     "new": "  `chronoMinkowski_robust`, `CausalScaffold.GerochCauchy`; `chronoMinkowski_chronalNeighbours`,\n  `chronoMinkowski_not_compactSlabs`, `CausalScaffold.CompactSlabsCounterexample`). Its slab\n  `J⁻(1, 0) ∩ J⁺({t = 0})` is not closed: it contains"
+    },
+    {
+     "file": "lean-causal/Causal/CompactSlabs.lean",
+     "old": "* Whether each remaining hypothesis is necessary is not examined.",
+     "new": "* Whether each of the other hypotheses is necessary is not examined."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "ErsUniqueness.lean, docstring of CompactSlabs",
+   "what": "The refutation is in CausalScaffold.CompactSlabsCounterexample; the conjecture in GerochCauchy has further hypotheses.",
+   "replacements": [
+    {
+     "file": "lean-causal/Causal/ErsUniqueness.lean",
+     "old": "false under these hypotheses: chronological Minkowski space with `S = {t = 0}`\n(`CausalScaffold.GerochCauchy`). With the causal relation closed in place of global hyperbolicity\nit is a conjecture there (`isCompact_Jminus_inter_Jplus_of_isCauchySurface`). -/",
+     "new": "false under these hypotheses: chronological Minkowski space with `S = {t = 0}`\n(`chronoMinkowski_not_compactSlabs`, `CausalScaffold.CompactSlabsCounterexample`). With the causal\nrelation closed in place of global hyperbolicity, and the hypotheses of `theo:geroch`, it is a\nconjecture (`isCompact_Jminus_inter_Jplus_of_isCauchySurface`, `CausalScaffold.GerochCauchy`). -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "CBGCompact.lean:22",
+   "what": "'every lemma of the proof below' is not exact: exists_prepend and the time graphs are in Causal.CurvesExtend. This was my text of round 1.",
+   "replacements": [
+    {
+     "file": "lean-causal/Causal/Flat/CBGCompact.lean",
+     "old": "  sorry-free; in `Causal.CompactSlabsBase` since T-abs-compact-slabs, with its GH and past forms\n  and every lemma of the proof below): in a T2 locally compact causality, causal (`IsCausal`), causally arc-connected,\n",
+     "new": "  sorry-free; in `Causal.CompactSlabsBase` since T-abs-compact-slabs, with its GH and past forms\n  and the lemmas of steps 1 and 2 below): in a T2 locally compact causality, causal (`IsCausal`),\n  causally arc-connected,\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "GerochEquiv.lean:82, 253; GerochCauchy.lean:788; SingularRowsDiamondPast.lean:68; LemmaKSC.lean:32",
+   "what": "Moved declarations still attributed to Causal.Flat.CBGCompact.",
+   "replacements": [
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+     "old": "* **Twins**: `PastUnboundedAt` is `Causal.Flat.CBGCompact`'s `PastNoncompactAt`, and\n  `exists_mem_frontier_of_le_of_notMem` its `exists_frontier_of_le`, restated because that module\n  imports models (both are in the ETT-layer `Causal.CompactSlabsBase` since T-abs-compact-slabs);\n  this module is ETT layer",
+     "new": "* **Twins**: `PastUnboundedAt` is `Causal.CompactSlabsBase`'s `PastNoncompactAt`, and\n  `exists_mem_frontier_of_le_of_notMem` its `exists_frontier_of_le`, restated because both were in\n  `Causal.Flat.CBGCompact`, which imports models, until T-abs-compact-slabs; this module is ETT layer"
+    },
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+     "old": "`A = J⁺(S)` this is `Causal.Flat.CBGCompact`'s step",
+     "new": "`A = J⁺(S)` this is `Causal.CompactSlabsBase`'s step"
+    },
+    {
+     "file": "lean-causal/scaffold/CausalScaffold/GerochCauchy.lean",
+     "old": "Causal.Flat.CBGCompact's substitute (PastNoncompactAt)",
+     "new": "Causal.CompactSlabsBase's substitute (PastNoncompactAt)"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/SingularRowsDiamondPast.lean",
+     "old": "* **The compactness** is `Causal.Flat.CBGCompact`'s Zorn",
+     "new": "* **The compactness** is `Causal.CompactSlabsBase`'s Zorn"
+    },
+    {
+     "file": "lean-causal/Causal/LemmaKSC.lean",
+     "old": "hypotheses of `Causal.Flat.CBGCompact` for every",
+     "new": "hypotheses of `Causal.CompactSlabsBase` for every"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "CauchySliceCausal.lean, What is proved",
+   "what": "The list still has compact slabs as a hypothesis throughout and does not name the two new theorems.",
+   "replacements": [
+    {
+     "file": "lean-causal/Causal/CauchySliceCausal.lean",
+     "old": "   Cauchy surface `S`. Past form by `C.dual` (`exists_cauchy_slice_past`).\n",
+     "new": "   Cauchy surface `S`. Past form by `C.dual` (`exists_cauchy_slice_past`). Without the hypothesis\n   on the slabs: `exists_cauchy_slice_future_of_isCauchySurface`, `…_past_of_isCauchySurface`.\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "Model/CauchySliceCausal.lean",
+   "what": "minkowski_slice_compactSlabs has the same type as Causal.minkowski_compactSlabs_slice (Causal/Model/CompactSlabs.lean). Both are now strict; T-abs-cauchy-slice-causal's AUDIT-1 asked to delete this copy in that case.",
+   "replacements": [
+    {
+     "file": "lean-causal/Causal/Model/CauchySliceCausal.lean",
+     "old": "/-- The slabs over a time slice of Minkowski space are compact. -/\ntheorem minkowski_slice_compactSlabs (s : ℝ) :\n    (minkowski n).CompactSlabs ⊤ (minkowskiSlice n s) := by\n  intro q\n  constructor\n  · refine ((isCompact_Icc (a := s) (b := q.1)).prod\n      (isCompact_closedBall q.2 (q.1 - s))).of_isClosed_subset ?_ ?_\n    · refine (minkowski_globallyHyperbolic.isClosed_Jminus_singleton minkowski_tarentin q).inter ?_\n      have : (minkowski n).Jplus ⊤ (minkowskiSlice n s) = {x | s ≤ x.1} := by\n        ext x; exact minkowski_mem_Jplus_slice\n      rw [this]; exact isClosed_le continuous_const continuous_fst\n    · rintro x ⟨hxq, hxS⟩\n      rw [Precausality.mem_Jminus_singleton] at hxq\n      have h1 := minkowski_mem_Jplus_slice.1 hxS\n      have h2 := minkowski_le_top_iff.1 hxq\n      refine ⟨⟨h1, minkowski_fst_le hxq⟩, ?_⟩\n      rw [Metric.mem_closedBall, dist_comm, dist_eq_norm]; linarith\n  · refine ((isCompact_Icc (a := q.1) (b := s)).prod\n      (isCompact_closedBall q.2 (s - q.1))).of_isClosed_subset ?_ ?_\n    · refine (minkowski_globallyHyperbolic.isClosed_Jplus_singleton minkowski_tarentin q).inter ?_\n      have : (minkowski n).Jminus ⊤ (minkowskiSlice n s) = {x | x.1 ≤ s} := by\n        ext x; exact minkowski_mem_Jminus_slice\n      rw [this]; exact isClosed_le continuous_fst continuous_const\n    · rintro x ⟨hxq, hxS⟩\n      rw [Precausality.mem_Jplus_singleton] at hxq\n      have h1 := minkowski_mem_Jminus_slice.1 hxS\n      have h2 := minkowski_le_top_iff.1 hxq\n      refine ⟨⟨minkowski_fst_le hxq, h1⟩, ?_⟩\n      rw [Metric.mem_closedBall, dist_eq_norm]; linarith\n\n",
+     "new": ""
+    },
+    {
+     "file": "lean-causal/Causal/Model/CauchySliceCausal.lean",
+     "old": "    minkowski_slice_compactSlabs _, zero_mem",
+     "new": "    minkowski_compactSlabs_slice _, zero_mem"
+    },
+    {
+     "file": "lean-causal/Causal/Model/CauchySliceCausal.lean",
+     "old": "import Causal.CauchySliceCausal\n",
+     "new": "import Causal.CauchySliceCausal\nimport Causal.Model.CompactSlabs\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "README.md, row of CauchySliceCausal",
+   "what": "The global hyperbolicity is that of M, S being Cauchy in M and in U; that of U is not assumed.",
+   "replacements": [
+    {
+     "file": "lean-causal/README.md",
+     "old": "a globally hyperbolic open `U` with Cauchy surface `S` enlarges past a spacelike boundary point `p`",
+     "new": "in a globally hyperbolic `M` with Cauchy surface `S`, an open `U` with the same Cauchy surface enlarges past a spacelike boundary point `p`"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "kb/0356",
+   "what": "The topological hypotheses are missing.",
+   "replacements": [
+    {
+     "file": "lean-causal/kb/entries/0356-compact-slabs-under-a-cauchy-surface.md",
+     "old": "compactSlabs_of_isCauchySurface (GH, arc-connected, push-up, chronal neighbours) and",
+     "new": "compactSlabs_of_isCauchySurface (Hausdorff, second countable; GH, arc-connected, push-up, chronal neighbours) and"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "No docstring names SlabsHoist, CompactSlabs.Hoisted, or the two scaffold Examples modules.",
+  "campaign/T-abs-compact-slabs/Probe.lean and the slice probes may import the former scaffold modules: records, not to be edited.",
+  "papers/sbierski-mghd/certificate/binder.toml:383 and :401 say the slab compactness is 'in Lean for the flat model only, Causal.Flat.CBGCompact': stale since the graduation, for the binder's keeper."
+ ]
+}
