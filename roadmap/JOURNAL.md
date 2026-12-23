@@ -2706,3 +2706,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: a95958d2 (citations) 64195f6f dfbfe5c9 6affa0a1, ledgers ac0d2d14
 - wall time: 23:23–23:54; agents in parallel: 3
 - next: `wave --owner closer`: both-complete, both-regions, then leaf-cover or ads-btz-regular-part
+
+## 2026-12-23 00:14 · wave of 3 · T-bbs-pospos-both-complete, T-bbs-pospos-both-regions, T-bbs-pospos-leaf-cover
+- T-bbs-pospos-both-complete: closed (bbsrem:pospos stays partial); audit clean (round 1). S̄₂ is compact with exactly four singular points, S₂ is its complement.
+- T-bbs-pospos-both-regions: closed (bbsrem:pospos stays partial); audit minor (round 1), fixed. Two de Sitter regions, one hyperbolic annulus of each sign, explicit common photons; « adjacent » is not claimed.
+- T-bbs-pospos-leaf-cover: closed (bbsrem:pospos stays partial); audit minor (round 1), fixed. Every leaf of the region meets the cut leaf, for every λ.
+- Promoted, dependencies done and scopes complete (N61): T-bbs-pospos-leaf-every, T-bbs-pospos-both-assembly, T-bbs-hcausal-pillow-sphere.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, hub: all green (make rc 0)
+- commits: 115a81fa 2bbc54d7 ab790747, ledgers eae36335
+- wall time: 23:56–00:14; agents in parallel: 3
+- next: `wave --owner closer`: pillow-sphere, ads-btz-regular-part, then leaf-every or both-assembly
