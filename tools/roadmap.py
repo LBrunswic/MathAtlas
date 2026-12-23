@@ -216,8 +216,12 @@ def next_target(data, owner=None):
 
 
 def package_of(t):
-    """The Lean package a target writes in; None for targets that write no Lean (builder, planner)."""
-    if t.get("owner") in ("builder", "planner", "author", "keeper", "publisher", "corrector", "experimenter"):
+    """The Lean package a target writes in; None for targets that write no Lean (builder, planner). A
+    keeper's target names its `package` when its ladder edit re-emits Lean (Causal/Ladder), so that it
+    does not run beside an exclusive target of that package."""
+    if t.get("owner") == "keeper":
+        return t.get("package")
+    if t.get("owner") in ("builder", "planner", "author", "publisher", "corrector", "experimenter"):
         return None
     return t.get("package") or PACKAGE_OF.get(t.get("paper", ""))
 

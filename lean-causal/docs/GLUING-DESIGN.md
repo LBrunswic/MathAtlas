@@ -200,6 +200,10 @@ non-gluing half is split, and the gluing half is stated on `Causality` (`deux_pu
 restated theorem says no less than the old one. Until step 3 an `example` proves
 `oldObject.toPrecausality = NoGluing.object`.
 
+**Before step 3**, T-abs-gluing-witnesses gives gluing witnesses to three claims that would otherwise rest on a
+precausality only: `Causal.hypothesis_a_needed`, the ⇒ half of Sbierski's Def 2.14, and the hypothesis
+`harc` of `StrongCausalityLiftsCurves`.
+
 **Step 3: the field (T-abs-gluing-field).** Atomic and exclusive, after steps 1 and 2 and after
 T-abs-hoist-cbg-geometry, which edits the CBG structures.
 
@@ -229,7 +233,8 @@ the ladder's comments (DEC-309). At 2026-12-23 there are 24: `jumpLine` 8, `gate
 `globalLine` 3, `densCausality` 2, `deux_pushup` 2, `deuxPushup` 1, Galileo 1. Of the three
 pairs they alone refuted, `globally_hyperbolic` → `causally_arc_connected` and `causally_compact` →
 `causally_arc_connected` keep a refutation, `Causal.puncturedChronology_separates`, which glues
-(`Causal/PuncturedChronology.lean`). Only `causally_plain` → `causally_arc_connected` reopens. Then T-bind-gluing.
+(`Causal/PuncturedChronology.lean`). Only `causally_plain` → `causally_arc_connected` reopens. The printed Galileo
+entry goes earlier, with T-lad-record-punctured-chronology, so 23 are left for this step. Then T-bind-gluing.
 
 ## 5. What it moves elsewhere
 

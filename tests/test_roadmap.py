@@ -24,6 +24,15 @@ class RoadmapRules(unittest.TestCase):
     def test_a_good_target_passes(self):
         self.assertEqual(self.errs(target()), [])
 
+    def test_a_keeper_that_re_emits_lean_waits_for_an_exclusive_target(self):
+        keeper = {"id": "T-k", "owner": "keeper", "status": "ready", "priority": 1}
+        excl = {"id": "T-x", "owner": "closer", "status": "active", "package": "lean-causal", "exclusive": True}
+        self.assertIsNone(rm.package_of(keeper))
+        self.assertEqual(rm.wave({"target": [excl, keeper]}), ["T-k"])
+        keeper["package"] = "lean-causal"
+        self.assertEqual(rm.package_of(keeper), "lean-causal")
+        self.assertEqual(rm.wave({"target": [excl, keeper]}), [])
+
     def test_the_shipped_roadmap_passes(self):
         self.assertEqual(rm.check(rm.load(), root=ROOT), [])
 
