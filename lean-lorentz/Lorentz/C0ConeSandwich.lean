@@ -20,7 +20,7 @@ Lemma 2.4, in `C0ConeSandwich.Chart`. The parts:
 
 ## SCOPE (disclosed)
 
-* No lengths: Step 1.3 and the timelike diameter are not here. Push-up is not used.
+* No lengths: Step 1.3 and the timelike diameter are in `Lorentz.ChartDiameter`. Push-up is not used.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

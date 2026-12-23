@@ -1,0 +1,371 @@
+{
+ "target": "T-loc-c0-chart-diameter",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Step 1.3 is proved as printed, for a continuous metric, every s₀ ∈ (0, ε), curves with corners, and no time orientation of M̃ where the paper has none. Nothing is marked, rightly. Minor: one docstring says more than its theorem, and the plan has two slips. The general form of Theorem 3.1 in the ROADMAP is false as stated: divergence of d from the one point γ(0) is not enough. Counterexample in Lean. With divergence from every point of γ it is true: proved in Lean, confinement included.",
+ "labels": [
+  {
+   "label": "schwthm:MinkInex",
+   "tex_lines": [
+    475,
+    624
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "no mark: partial, Step 1.3 (:535–558)",
+   "declaration": "Lorentz.TimeOrientation.step_1_3, Lorentz.Metric.exists_chart_step_1_3",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter/Chart.lean",
+   "notes": [
+    "step_1_3 has both displays: the diamond read in the chart is chartPast ∩ chartFuture of Step 1.2, its timelike diameter is d(p, q) in (U, g|_U), and d(p, q) ≤ √(39/32) s₀. The constant depends on s₀ only.",
+    "exists_chart_step_1_3 has the equality, the bound and the bound on every curve of M in U, not the identification of the diamond; the docstring is corrected.",
+    "σ smooth in the paper « to simplify notation »: here piecewise C^m, m ≠ 0. The reparametrisation by x₀ (:545) is not used; one-sided derivatives do the work."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the six files and Probe.lean: exit 0; 27 axiom lines, all [propext, Classical.choice, Quot.sound]. No sorry, axiom or native_decide. `import Lorentz` with the module: no name clash. The patched Lean files compile, with the scaffold import names."
+ },
+ "checks": {
+  "constant": "By hand. |g(X, X) − m(X, X)| ≤ a|X|², a = δ(d + 1) = 7/32; m(X, X) = |X|² − 2X₀². So −g(X, X) ≤ 2X₀² − (1 − a)|X|² ≤ (1 + a)X₀², from |X|² ≥ X₀² and a ≤ 1: 39/32. √(39/32) = 1.1040 < 21/19 = 1.1053. The slope bound √39/5 is not needed.",
+  "corners": "The integrand is 0 at a corner, the right derivative exists everywhere on (a, b), and x₀ ∘ σ is continuous: integral_le_sub_of_hasDeriv_right_of_le applies.",
+  "clearly": "≤: x ≪ p ≪ q ≪ y and the reverse triangle inequality twice; if p ≪ q fails, d(p, q) = 0. A curve of M between two points of the diamond stays in it, so its own distance is that of M, and the two readings of diam_t agree. ≥: σ restricted to [η, 1 − η] is in the diamond, and its length tends to L(σ). If d(x, y) = ∞ both sides are ∞; if x ≪ y fails both are 0.",
+  "isometry": "velocity of ι∘c is dι of that of c, on both sides of a corner; dι maps the timelike cone of c(s) into that of ι(c(s)) and is continuous, so the two one-sided velocities stay in one component. Only the source is oriented.",
+  "instance": "g = −(1 + √|x|)dt² + dx², x = 10⁻⁸: length √(1 + 10⁻⁴)(1/200 − 4·10⁻⁸) > 1.00004 · 0.00499996 > 1/200; slopes to the vertices 1/2, timelike. {t < 0}: √|1/400| = 1/20, length √(21/20)/400, and 21/20 < 39/32. Right.",
+  "precisions_on_the_paper": "Both true and fairly worded: they say « not an error ». For the second: the paper prints the bound on d((−s₀, 0), 0) on the same line, so nothing is missing there.",
+  "scope": "git status: this target's own files; the other untracked files belong to other targets.",
+  "docstrings": "Checklists and SCOPE present; true, after one edit."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter/Chart.lean, exists_chart_step_1_3",
+   "what": "The docstring says « the statement of Step 1.3 (step_1_3) »; the identification of the diamond with the paper's set is not in the conclusion.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-c0-chart-diameter/REPORT.json, plan",
+   "what": "« the change of starting point is a lemma to prove or to assume »: this lemma is false.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-c0-chart-diameter/REPORT.json, still_lacking_in_short",
+   "what": "The link to FutureInextendible, named in the table, is missing from the list.",
+   "fix": "edits."
+  },
+  {
+   "severity": "major for T-loc-minkowski-c0-inextendible, none for this target",
+   "where": "programme/roadmap.toml, title of T-loc-minkowski-c0-inextendible",
+   "what": "« any future one-connected (M, g) in which d(γ(0), γ(s)) → ∞ along a given timelike curve γ: no C⁰-extension of M in which γ extends » is false.",
+   "fix": "for_the_registers."
+  }
+ ],
+ "plan_review": {
+  "general_form": {
+   "as_stated": "False. M = {t < 3} in ℝ × ℝ with g = −e^{2y}dt² + dy², smooth. In the coordinates (t, u = e^{−y}) the timelike curves are those with |u'| < t', so convex combinations are timelike homotopies and M is future one-connected. γ(t) = (t, 0) from t = −2 to t = 3. A curve can go from y = 0 towards y = ∞ and back within Δt > 2, so d(γ(−2), γ(t)) = ∞ for t ≥ 2: d(γ(−2), γ(t)) → ∞. But γ extends as a timelike curve to (3, 0) in the smooth extension ℝ × ℝ. From a point near the end, d stays bounded: this is what the proof uses, and the reverse triangle inequality gives no bound in this direction. In Lean: Lorentz.funnelPast_counterexample.",
+   "corrected": "(M, g) future one-connected (Def 2.13), γ : [−1, 0) → M future-directed timelike, d(γ(r), γ(s)) → ∞ as s → 0 for EVERY r ∈ [−1, 0); ι : M → M̃ isometric and smooth, M̃ Hausdorff with a continuous metric, not time-oriented. Then ι ∘ γ has no extension to [−1, 0] as a timelike curve. In Lean: Lorentz.not_extends_of_tendsto_lorentzDist. Not used: ι injective, ι(M) ≠ M̃, γ̃(0) ∉ ι(M), γ inextendible, M connected.",
+   "consumers": "Step 2.2 gives every starting point (minkowski_tendsto_lorentzDist_of_futureInextendible). Prop 4.14 too, applied to the restrictions of γ, which still have v* → ∞. So Theorems 3.1 and 4.10 are served by the corrected form."
+  },
+  "confinement_by_hand": [
+   "Let Γ be the homotopy in M between γ|[−s₀, −s₁] (0 < s₁ < s₀ < ε, after the change of time by k) and the long curve, H = ι∘Γ. U is the domain of the chart, σ its orientation by ∂/∂x₀, p̂ = (−s₀, 0), q̂ = (−s₁, 0) in U. Put I = {t ∈ [0, 1] : H(t, ·) has its values in U}.",
+   "0 ∈ I: H(0, ·) is γ̃ on [−k s₀, −k s₁], on the axis of the chart.",
+   "I is open: U is open and [0, 1] is compact.",
+   "For t ∈ I the slice c = H(t, ·) is a timelike curve of M̃ (Def 2.1, no orientation) with values in U, so one of (U, g|_U); there it is future- or past-directed for σ. If it were past-directed, x₀ would decrease along it, by the outer cone; but it goes from x₀ = −s₀ to −s₁ > −s₀. So it is future-directed. Whether σ agrees with the orientation of M on ι(M) ∩ U, component by component, is never asked.",
+   "Hence c(u) = p̂ or c(u) − p̂ ∈ C⁺_{5/8}, and c(u) = q̂ or q̂ − c(u) ∈ C⁺_{5/8}; since 0 − q̂ ∈ C⁺_{5/8} and the cone is stable by sums, −c(u) ∈ C⁺_{5/8}. So c takes its values in the closed double cone K from (−s₀, 0) to 0, which is compact in the box (|y_i|² ≤ 39/100 s₀²).",
+   "φ⁻¹(K) is compact, so closed in M̃, which is Hausdorff. So I = {t : H(t, ·) ⊂ φ⁻¹(K)}, an intersection of closed sets: I is closed. Then I = [0, 1].",
+   "The paper's closure of the diamond gives the same; p̂ itself is not in the diamond, only in its closure, which K avoids to discuss. In Lean: Lorentz.confinement."
+  ],
+  "sentence_by_sentence": [
+   [
+    ":485, extension, no orientation of M̃",
+    "IsCkExtension; Hausdorff, same dimension, ι smooth and isometric are in it. There."
+   ],
+   [
+    ":485, γ̃ from Lemma 2.17",
+    "There, over [0, 1]. Missing: item 1, the affine change to [−1, 0] with no orientation. Restriction to a subinterval is needed only for [−1, 0) in item 2."
+   ],
+   [
+    ":485, γ = ι⁻¹∘γ̃ timelike in M",
+    "Missing: item 2."
+   ],
+   [
+    ":485, « otherwise reverse the time orientation »",
+    "Missing: item 3. Shorter: no theorem on τ.reverse is needed. With R(t, x) = (−t, x), an isometry of Minkowski space that exchanges the two orientations, replace (ι, γ) by (ι∘R, R∘γ): R∘γ is future-directed and (ι∘R)∘(R∘γ) = γ̃ on [−1, 0). To show: R isometric and smooth, R∘γ future-directed. The corrected general form asks nothing else of ι."
+   ],
+   [
+    ":485, γ future inextendible",
+    "Missing: the link from not_continuousExtension_preimage to FutureInextendible, two lines, in the table and not in the short list. Added."
+   ],
+   [
+    ":489–533, Steps 1.1, 1.2",
+    "There. The general form uses K instead of the closure of the diamond."
+   ],
+   [
+    ":535–558, Step 1.3",
+    "This target."
+   ],
+   [
+    ":561, :567–584, Step 2.1",
+    "The hypothesis IsFutureOneConnected, minkowski_isFutureOneConnected. The printed homotopy is not needed."
+   ],
+   [
+    ":586–603, Step 2.2",
+    "There, from every starting point."
+   ],
+   [
+    ":606, end of Step 2",
+    "exists_lt_lorentzLength, comp_affine: done in the Lean below."
+   ],
+   [
+    ":612–617, why homotopy is needed",
+    "A remark; nothing to prove."
+   ],
+   [
+    ":619, ι∘Γ",
+    "This target: isPiecewiseTimelikeCurve_comp, slice by slice."
+   ],
+   [
+    ":621, confinement",
+    "Item 4: done in the Lean below."
+   ],
+   [
+    ":623, contradiction",
+    "lorentzLength_le_chart: done in the Lean below."
+   ],
+   [
+    ":475–478, the statement",
+    "IsCkInextendible 0 for minkowskiTime (EuclideanSpace ℝ (Fin d)), d ≥ 1; the universe of M̃ by IsCkInextendible.not_isCkExtension."
+   ]
+  ],
+  "verdict": "The five items, with the link on inextendibility, cover everything. Items 4 and 5 are done below for the general form. Left for the target: items 1, 2, the link, R (item 3), and the last assembly for Minkowski space. OQ-115 is not involved. The causal skeleton of lean-causal is not needed."
+ },
+ "lean_for_the_plan": {
+  "status": "Written by the auditor. Compiled with lake env lean -DwarningAsError=true against the scaffold module of this target, standard axioms. Not part of this graduation: for the closer of T-loc-minkowski-c0-inextendible, who must read the statements and add the module docstrings (contract kb 0006). After the graduation of this target the import becomes `import Lorentz.ChartDiameter`.",
+  "files": [
+   {
+    "proposed": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiC0Inextendible/General.lean",
+    "decls": [
+     "Lorentz.mem_image_closedConeDiamond",
+     "Lorentz.confinement",
+     "Lorentz.not_extends_of_tendsto_lorentzDist"
+    ],
+    "content": "import LorentzScaffold.ChartDiameter\nopen Set Topology TopologicalSpace Filter Function\nopen scoped Manifold ContDiff ENNReal\nnoncomputable section\nnamespace Lorentz\nuniverse u u' v v'\nvariable {d : ℕ} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]\n  {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n  {g : Metric E M} {n m : ℕ∞ω} {ε : ℝ} {φ : OpenPartialHomeomorph M (CoordSpace d)}\n\n/-- A timelike curve of `U` from `(-s₀, 0)` to `(-s₁, 0)`, `0 < s₁ < s₀`, stays in the closed double cone. -/\ntheorem mem_image_closedConeDiamond (hn : n ≠ 0) (hm : m ≠ 0) (h : g.IsNearMinkowskiChart n (coneDelta d) ε φ)\n    {s₀ s₁ : ℝ} (h1 : 0 < s₁) (h2 : s₁ < s₀) {c : ℝ → M} (hc : g.IsPiecewiseTimelikeCurve m (Icc 0 1) c)\n    (hU : ∀ u ∈ Icc (0 : ℝ) 1, c u ∈ φ.source) (h3 : φ (c 0) = -s₀ • stdVec 0) (h4 : φ (c 1) = -s₁ • stdVec 0) :\n    ∀ u ∈ Icc (0 : ℝ) 1, c u ∈ φ.symm '' closedConeDiamond d s₀ := by\n  classical\n  obtain ⟨σ, hσ⟩ := TimeOrientation.exists_isChartOrientation hn h\n  let c' : ℝ → chartDomain φ := fun t ↦ if h : c t ∈ φ.source then ⟨c t, h⟩ else ⟨c 0, hU 0 (by simp)⟩\n  have hc' : EqOn (fun t ↦ (c' t).1) c (Icc 0 1) := fun t ht ↦ by simp only [c', dif_pos (hU t ht)]\n  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp\n  have h1' : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp\n  have key : ∀ x y : chartDomain φ, σ.causality.lt ⊤ x y → φ y - φ x ∈ conePlus d (5 / 8) := fun x y ↦ (hσ.cones hn h x y).2.1\n  have hv : ∀ t ∈ Icc (0 : ℝ) 1, φ (c' t) = φ (c t) := fun t ht ↦ congrArg φ (hc' ht)\n  have e0 : (stdVec 0 : CoordSpace d) 0 = 1 := by simp\n  have hfut : σ.IsPiecewiseTimelike m (Icc 0 1) c' := by\n    refine ((Metric.isPiecewiseTimelikeCurve_iff σ hm).1 (hc.lift_opens hc')).2.resolve_right fun h5 ↦ ?_\n    have h6 := h5.lt_of_lt hm (W := ⊤) (fun _ _ ↦ trivial) h0 h1' zero_lt_one\n    rw [TimeOrientation.reverse_lt_iff] at h6\n    have h7 := key _ _ h6\n    rw [hv 0 h0, hv 1 h1', h3, h4, mem_conePlus (by norm_num)] at h7\n    have h8 := (by positivity : (0 : ℝ) ≤ 5 / 8 * ‖(-s₀ • stdVec 0 - -s₁ • stdVec 0 : CoordSpace d)‖).trans_lt h7\n    simp only [PiLp.sub_apply, PiLp.smul_apply, e0, smul_eq_mul] at h8\n    linarith\n  intro u hu\n  refine ⟨φ (c u), ⟨?_, ?_⟩, φ.left_inv (hU u hu)⟩\n  · rcases hu.1.eq_or_lt with rfl | h5\n    · rw [h3]; simp\n    · have h7 := key _ _ (hfut.lt_of_lt hm (W := ⊤) (fun _ _ ↦ trivial) h0 hu h5)\n      rw [hv 0 h0, hv u hu, h3, mem_conePlus (by norm_num), neg_smul, sub_neg_eq_add] at h7\n      simpa using h7.le\n  · have h8 : 5 / 8 * ‖φ (c 1)‖ ≤ -φ (c 1) 0 := by\n      rw [h4, norm_smul]; simp [abs_of_pos h1]; linarith\n    rcases hu.2.eq_or_lt with rfl | h5\n    · exact h8\n    · have h7 := key _ _ (hfut.lt_of_lt hm (W := ⊤) (fun _ _ ↦ trivial) hu h1' h5)\n      rw [hv 1 h1', hv u hu, mem_conePlus (by norm_num), PiLp.sub_apply] at h7\n      have h9 : ‖φ (c u)‖ ≤ ‖φ (c 1)‖ + ‖φ (c 1) - φ (c u)‖ := by\n        have := norm_sub_le (φ (c 1)) (φ (c 1) - φ (c u)); rwa [sub_sub_cancel] at this\n      linarith\n\n/-- **The confinement of Step 3** (`:621`), with no time orientation of `M`. -/\ntheorem confinement [T2Space M] (hn : n ≠ 0) (hm : m ≠ 0) (h : g.IsNearMinkowskiChart n (coneDelta d) ε φ)\n    {s₀ s₁ : ℝ} (h1 : 0 < s₁) (h2 : s₁ < s₀) (h3 : s₀ < ε) {H : ℝ → ℝ → M}\n    (hH : ContinuousOn (uncurry H) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1))\n    (hc : ∀ t ∈ Icc (0 : ℝ) 1, g.IsPiecewiseTimelikeCurve m (Icc 0 1) (H t))\n    (h4 : ∀ t ∈ Icc (0 : ℝ) 1, H t 0 = φ.symm (-s₀ • stdVec 0)) (h5 : ∀ t ∈ Icc (0 : ℝ) 1, H t 1 = φ.symm (-s₁ • stdVec 0))\n    (h0 : ∀ u ∈ Icc (0 : ℝ) 1, H 0 u ∈ φ.source) : ∀ t ∈ Icc (0 : ℝ) 1, ∀ u ∈ Icc (0 : ℝ) 1, H t u ∈ φ.source := by\n  obtain ⟨hK, hKb⟩ := isCompact_closedConeDiamond (d := d) (s := s₀) (ε := ε) ⟨h1.trans h2, h3⟩\n  have hKt : closedConeDiamond d s₀ ⊆ φ.target := fun y hy ↦ h.mem_target.2 (hKb hy)\n  have hK' : IsClosed (φ.symm '' closedConeDiamond d s₀) :=\n    (hK.image_of_continuousOn (φ.continuousOn_symm.mono hKt)).isClosed\n  have hKs : φ.symm '' closedConeDiamond d s₀ ⊆ φ.source := by rintro _ ⟨y, hy, rfl⟩; exact φ.map_target (hKt hy)\n  have ht0 : -s₀ • stdVec 0 ∈ φ.target := h.mem_target.2 (neg_smul_mem_coordBox ⟨h1.trans h2, h3⟩)\n  have ht1 : -s₁ • stdVec 0 ∈ φ.target := h.mem_target.2 (neg_smul_mem_coordBox ⟨h1, h2.trans h3⟩)\n  let X := Icc (0 : ℝ) 1\n  let f : X × X → M := fun z ↦ H z.1 z.2\n  have hf : Continuous f := hH.comp_continuous (f := fun z : X × X ↦ ((z.1 : ℝ), (z.2 : ℝ))) (by fun_prop) fun z ↦ ⟨z.1.2, z.2.2⟩\n  let S : Set X := {t | ∀ u, f (t, u) ∈ φ.source}\n  have hS : S = {t | ∀ u, f (t, u) ∈ φ.symm '' closedConeDiamond d s₀} := by\n    refine Subset.antisymm (fun t ht u ↦ ?_) fun t ht u ↦ hKs (ht u)\n    exact mem_image_closedConeDiamond hn hm h h1 h2 (hc t t.2) (fun u hu ↦ ht ⟨u, hu⟩)\n      (by rw [h4 t t.2, φ.right_inv ht0]) (by rw [h5 t t.2, φ.right_inv ht1]) u u.2\n  have hcl : IsClosed S := by\n    rw [hS, setOf_forall]\n    exact isClosed_iInter fun u ↦ hK'.preimage (hf.comp (by fun_prop))\n  have hop : IsOpen S := by\n    have h6 : Sᶜ = Prod.fst '' (f ⁻¹' φ.sourceᶜ) := by\n      ext t; simp [S, f]\n    rw [← isClosed_compl_iff, h6]\n    exact isClosedMap_fst_of_compactSpace _ (φ.open_source.isClosed_compl.preimage hf)\n  haveI : PreconnectedSpace X := Subtype.preconnectedSpace isPreconnected_Icc\n  have h7 : S = univ := IsClopen.eq_univ ⟨hcl, hop⟩ ⟨⟨0, left_mem_Icc.2 zero_le_one⟩, fun u ↦ h0 u u.2⟩\n  intro t ht u hu\n  exact (h7 ▸ mem_univ (⟨t, ht⟩ : X) : (⟨t, ht⟩ : X) ∈ S) ⟨u, hu⟩\n\n/-- **The general form of Theorem 3.1**: `(N, gN)` future one-connected, `ι` isometric into a Hausdorff `M` with a continuous metric and\nno time orientation; `γ` over `[-1, 0)` future-directed, with `d(γ(r), γ(s)) → ∞` as `s → 0`, for every `r`. Then `ι ∘ γ` is not the\nrestriction of a timelike curve over `[-1, 0]`. -/\ntheorem not_extends_of_tendsto_lorentzDist {E₁ : Type u'} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E]\n    [T2Space M] (hd : Module.finrank ℝ E = d + 1) {k : ℕ∞} (hk : k ≠ 0) [IsManifold 𝓘(ℝ, E) k M]\n    {N : Type v'} [TopologicalSpace N] [ChartedSpace E₁ N] [IsManifold 𝓘(ℝ, E₁) 1 N] {gN : Metric E₁ N} {τ : TimeOrientation gN}\n    {ι : N → M} (hι : gN.IsIsometricMap g ι) (hιk : ContMDiff 𝓘(ℝ, E₁) 𝓘(ℝ, E) k ι) (hN : τ.IsFutureOneConnected k)\n    {γ : ℝ → N} (hγ : τ.IsFutureDirectedCurve k (Ico (-1) 0) γ)\n    (hdist : ∀ r ∈ Ico (-1 : ℝ) 0, Tendsto (fun s ↦ τ.lorentzDist k (γ r) (γ s)) (𝓝[<] 0) (𝓝 ⊤)) :\n    ¬ ∃ γ' : ℝ → M, g.IsPiecewiseTimelikeCurve k (Icc (-1) 0) γ' ∧ EqOn γ' (fun s ↦ ι (γ s)) (Ico (-1) 0) := by\n  rintro ⟨γ', h1, h2⟩\n  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk\n  obtain ⟨κ, hκ, h3⟩ := g.exists_chart_step_1_3 hd hk h1\n  obtain ⟨ε, φ, h4, -, h5, h6, h7, -, -⟩ := h3 univ univ_mem\n  have hε := h4.pos\n  set s₀ := ε / 2 with hs₀\n  have hs0 : 0 < s₀ := by positivity\n  obtain ⟨h8, h9, h10⟩ := h7 (-s₀) ⟨by linarith, by linarith⟩\n  have hr : κ * -s₀ ∈ Ico (-1 : ℝ) 0 := ⟨h8.1, by nlinarith⟩\n  -- `s₁`\n  obtain ⟨s, hs, hs'⟩ := (((hdist _ hr).eventually (lt_mem_nhds (ENNReal.ofReal_lt_top (r := √(39 / 32) * s₀)))).and\n    (Ioo_mem_nhdsLT hr.2)).exists\n  set s₁ := -s / κ with hs₁\n  have hs1 : κ * -s₁ = s := by rw [hs₁]; field_simp\n  have hs10 : 0 < s₁ := div_pos (by linarith [hs'.2]) hκ\n  have hs1s : s₁ < s₀ := by\n    have := hs'.1\n    rw [← hs1] at this\n    nlinarith [lt_of_mul_lt_mul_left this hκ.le]\n  obtain ⟨-, h11, h12⟩ := h7 (-s₁) ⟨by linarith, by linarith⟩\n  have hsI : s ∈ Ico (-1 : ℝ) 0 := ⟨hr.1.trans hs'.1.le, hs'.2⟩\n  -- the long curve and the homotopy\n  obtain ⟨σ, hσ, hσ0, hσ1, hσL⟩ := TimeOrientation.exists_lt_lorentzLength hs\n  have hγ1 := ((TimeOrientation.isFutureDirectedCurve_iff hk').1 hγ).2\n  have hsub : Icc (κ * -s₀) s ⊆ Ico (-1) 0 := fun t ht ↦ ⟨hr.1.trans ht.1, ht.2.trans_lt hs'.2⟩\n  obtain ⟨-, -, -, -, Γ, hΓ⟩ := hN (γ (κ * -s₀)) (γ s) (fun t ↦ γ ((s - κ * -s₀) * t + κ * -s₀)) σ (by\n      have h13 := (hγ1.mono hsub ordConnected_Icc).comp_affine hk' (sub_pos.2 hs'.1) (κ * -s₀)\n      refine (TimeOrientation.isFutureDirectedCurve_iff hk').2 ⟨⟨0, by simp, 1, by simp, zero_ne_one⟩, ?_⟩\n      convert h13 using 1\n      ext t\n      have := sub_pos.2 hs'.1\n      simp only [mem_preimage, mem_Icc]\n      constructor <;> rintro ⟨h5, h6⟩ <;> constructor <;> nlinarith) (by simp only [mul_zero, zero_add]) (by simp only [mul_one, sub_add_cancel])\n    hσ hσ0 hσ1\n  have hp : ∀ r ∈ Ico (-1 : ℝ) 0, γ' r = ι (γ r) := fun r hr ↦ h2 hr\n  have hP0 : φ (ι (γ (κ * -s₀))) = -s₀ • stdVec 0 := by rw [← hp _ hr]; exact h10\n  have hP1 : φ (ι (γ s)) = -s₁ • stdVec 0 := by rw [← hp _ hsI, ← hs1]; exact h12\n  have hU0 : ι (γ (κ * -s₀)) ∈ φ.source := by rw [← hp _ hr]; exact h9\n  have hU1 : ι (γ s) ∈ φ.source := by rw [← hp _ hsI, ← hs1]; exact h11\n  have hconf := confinement hk' hk' h4 hs10 hs1s (by linarith) (H := fun t u ↦ ι (Γ t u))\n    (hι.contMDiff.continuous.comp_continuousOn hΓ.continuousOn)\n    (fun t ht ↦ hι.isPiecewiseTimelikeCurve_comp τ hk' hιk (hΓ.futureDirected t ht).1)\n    (fun t ht ↦ by rw [hΓ.source t ht, ← hP0, φ.left_inv hU0]; simp only [mul_zero, zero_add])\n    (fun t ht ↦ by rw [hΓ.target t ht, ← hP1, φ.left_inv hU1]; simp only [mul_one, sub_add_cancel])\n    (fun u hu ↦ by\n      have hv : (s - κ * -s₀) * u + κ * -s₀ ∈ Icc (κ * -s₀) s := by\n        have := sub_pos.2 hs'.1\n        exact ⟨by nlinarith [hu.1], by nlinarith [hu.2]⟩\n      rw [hΓ.eqOn_zero hu, ← hp _ (hsub hv)]\n      set v := (s - κ * -s₀) * u + κ * -s₀\n      have h14 := (h7 (v / κ) ⟨by rw [lt_div_iff₀ hκ]; nlinarith [hv.1], div_nonpos_of_nonpos_of_nonneg (hsub hv).2.le hκ.le⟩).2.1\n      rwa [mul_div_cancel₀ _ hκ.ne'] at h14)\n  have hone : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp\n  have h15 := hι.lorentzLength_le_chart τ hιk h4 hk' hk' le_rfl zero_lt_one hσ.1 fun u hu ↦ by\n    have := hconf 1 hone u hu; rwa [hΓ.eqOn_one hu] at this\n  rw [hσ0, hσ1, hP0, hP1, chartSpeed_coneDelta] at h15\n  have h16 : |(-s₁ • stdVec 0 : CoordSpace d) 0 - (-s₀ • stdVec 0 : CoordSpace d) 0| ≤ s₀ := by\n    simp only [PiLp.smul_apply, smul_eq_mul, PiLp.single_apply, if_true, mul_one]\n    rw [abs_of_pos (by linarith)]; linarith\n  exact absurd hσL (not_lt.2 (ENNReal.ofReal_le_ofReal (h15.trans (mul_le_mul_of_nonneg_left h16 (Real.sqrt_nonneg _)))))\nend Lorentz\n#print axioms Lorentz.not_extends_of_tendsto_lorentzDist\n"
+   },
+   {
+    "proposed": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiC0Inextendible/OneStartingPoint.lean",
+    "decls": [
+     "Lorentz.funnelPast_isFutureOneConnected",
+     "Lorentz.funnelPast_counterexample"
+    ],
+    "content": "import LorentzScaffold.ChartDiameter\nimport Lorentz.C0Extension\nopen Set Topology TopologicalSpace Filter Function\nopen scoped Manifold ContDiff ENNReal\nset_option maxSynthPendingDepth 3\nnoncomputable section\nnamespace Lorentz\nvariable {n : ℕ∞ω} {a b : ℝ} {c : ℝ → ℝ × ℝ}\n\ntheorem funnel_isFutureTimelike_iff {p v : ℝ × ℝ} :\n    funnelTime.IsFutureTimelike (x := p) v ↔ |Real.exp (-p.2) * v.2| < v.1 := by\n  change funnelForm p v v < 0 ∧ funnelForm p (1, 0) v < 0 ↔ _\n  rw [funnelForm_apply, funnelForm_apply]\n  have h0 := Real.exp_pos (-p.2)\n  have h1 : Real.exp (2 * p.2) * Real.exp (-p.2) ^ 2 = 1 := by\n    rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num\n  have h2 := Real.exp_pos (2 * p.2)\n  set e := Real.exp (-p.2)\n  set f := Real.exp (2 * p.2)\n  constructor\n  · rintro ⟨h3, h4⟩\n    have h5 : 0 < v.1 := by\n      have : 0 < f * v.1 := by simpa using h4\n      exact (pos_iff_pos_of_mul_pos this).1 h2\n    refine abs_lt_of_sq_lt_sq ?_ h5.le\n    have h6 : e ^ 2 * (v.2 * v.2) < e ^ 2 * (f * (v.1 * v.1)) := mul_lt_mul_of_pos_left (by linarith) (by positivity)\n    nlinarith\n  · intro h3\n    have h5 : 0 < v.1 := (abs_nonneg _).trans_lt h3\n    have h6 := sq_lt_sq' (neg_lt_of_abs_lt h3) (lt_of_abs_lt h3)\n    refine ⟨?_, by simpa using mul_pos h2 h5⟩\n    have h7 : f * (e * v.2) ^ 2 < f * v.1 ^ 2 := by gcongr\n    nlinarith\n\ntheorem funnel_segment_iff : funnelTime.IsTimelikeSegment n c a b ↔\n    ContDiffOn ℝ n c (Icc a b) ∧ ∀ t ∈ Icc a b, |Real.exp (-(c t).2) * (derivWithin c (Icc a b) t).2| < (derivWithin c (Icc a b) t).1 := by\n  refine and_congr contMDiffOn_iff_contDiffOn (forall₂_congr fun t _ ↦ ?_)\n  refine Iff.trans (iff_of_eq (congrArg (fun v : ℝ × ℝ ↦ funnelTime.IsFutureTimelike (x := c t) v)\n    (velocityOn_eq_derivWithin c (Icc a b) t))) funnel_isFutureTimelike_iff\n\n/-- The combination of two curves, straight in the coordinates `(t, e^{-y})`. -/\ndef funnelMix (s : ℝ) (p q : ℝ × ℝ) : ℝ × ℝ :=\n  ((1 - s) * p.1 + s * q.1, -Real.log ((1 - s) * Real.exp (-p.2) + s * Real.exp (-q.2)))\n\ntheorem funnelMix_pos {s x y : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) : 0 < (1 - s) * Real.exp (-x) + s * Real.exp (-y) := by\n  have h1 := Real.exp_pos (-x); have h2 := Real.exp_pos (-y)\n  rcases hs.1.eq_or_lt with rfl | h\n  · simpa using h1\n  · nlinarith [mul_pos h h2, mul_nonneg (sub_nonneg.2 hs.2) h1.le]\n\ntheorem funnel_segment_mix (hn : n ≠ 0) {c₀ c₁ : ℝ → ℝ × ℝ} {s : ℝ} (hab : a < b) (hs : s ∈ Icc (0 : ℝ) 1)\n    (h0 : funnelTime.IsTimelikeSegment n c₀ a b) (h1 : funnelTime.IsTimelikeSegment n c₁ a b) :\n    funnelTime.IsTimelikeSegment n (fun t ↦ funnelMix s (c₀ t) (c₁ t)) a b := by\n  rw [funnel_segment_iff] at h0 h1 ⊢\n  have hpos : ∀ t, (1 - s) * Real.exp (-(c₀ t).2) + s * Real.exp (-(c₁ t).2) ≠ 0 := fun t ↦ (funnelMix_pos hs).ne'\n  obtain ⟨h0, h0'⟩ := h0\n  obtain ⟨h1, h1'⟩ := h1\n  refine ⟨?_, fun t ht ↦ ?_⟩\n  · exact ((contDiffOn_const.mul h0.fst).add (contDiffOn_const.mul h1.fst)).prodMk\n      ((((contDiffOn_const.mul h0.snd.neg.exp).add (contDiffOn_const.mul h1.snd.neg.exp)).log fun t _ ↦ hpos t).neg)\n  · have d0 := (h0.differentiableOn hn t ht).hasDerivWithinAt\n    have d1 := (h1.differentiableOn hn t ht).hasDerivWithinAt\n    have e0 := h0' t ht\n    have e1 := h1' t ht\n    set v := derivWithin c₀ (Icc a b) t\n    set w := derivWithin c₁ (Icc a b) t\n    have f0 : HasDerivWithinAt (fun t ↦ (c₀ t).1) v.1 (Icc a b) t := d0.fst\n    have f1 : HasDerivWithinAt (fun t ↦ (c₁ t).1) w.1 (Icc a b) t := d1.fst\n    have g0 : HasDerivWithinAt (fun t ↦ (c₀ t).2) v.2 (Icc a b) t := d0.snd\n    have g1 : HasDerivWithinAt (fun t ↦ (c₁ t).2) w.2 (Icc a b) t := d1.snd\n    have h2 := ((f0.const_mul (1 - s)).add (f1.const_mul s)).prodMk\n      (((g0.neg.exp.const_mul (1 - s)).add (g1.neg.exp.const_mul s)).log (hpos t)).neg\n    have h3 := h2.derivWithin (uniqueDiffOn_Icc hab t ht)\n    have h4 : derivWithin (fun t ↦ funnelMix s (c₀ t) (c₁ t)) (Icc a b) t = _ := h3\n    rw [h4]\n    have hp := funnelMix_pos (x := (c₀ t).2) (y := (c₁ t).2) hs\n    simp only [funnelMix, neg_neg, Pi.add_apply, Pi.neg_apply]\n    rw [Real.exp_log hp, mul_neg, abs_neg, mul_div_cancel₀ _ hp.ne']\n    have h5 : |(1 - s) * (Real.exp (-(c₀ t).2) * -v.2) + s * (Real.exp (-(c₁ t).2) * -w.2)| ≤\n        (1 - s) * |Real.exp (-(c₀ t).2) * v.2| + s * |Real.exp (-(c₁ t).2) * w.2| := by\n      refine (abs_add_le _ _).trans (le_of_eq ?_)\n      rw [abs_mul (1 - s), abs_mul s, mul_neg, mul_neg, abs_neg, abs_neg, abs_of_nonneg (sub_nonneg.2 hs.2), abs_of_nonneg hs.1]\n    refine h5.trans_lt ?_\n    rcases hs.1.eq_or_lt with rfl | h\n    · simpa using e0\n    · have := mul_lt_mul_of_pos_left e1 h\n      have := mul_le_mul_of_nonneg_left e0.le (sub_nonneg.2 hs.2)\n      linarith\n\n/-- The half plane `{t < 3}` with the metric `-e^{2y} dt² + dy²`. -/\ndef funnelPast : Opens (ℝ × ℝ) := ⟨{p | p.1 < 3}, isOpen_lt continuous_fst continuous_const⟩\n\ntheorem funnelPast_isFutureOneConnected (hn : n ≠ 0) : (funnelTime.restrict funnelPast).IsFutureOneConnected n := by\n  intro p q γ₀ γ₁ h0 h0p h0q h1 h1p h1q\n  have k0 := ((TimeOrientation.isFutureDirectedCurve_iff hn).1 ((TimeOrientation.restrict_isFutureDirectedCurve_iff hn).1 h0)).2\n  have k1 := ((TimeOrientation.isFutureDirectedCurve_iff hn).1 ((TimeOrientation.restrict_isFutureDirectedCurve_iff hn).1 h1)).2\n  classical\n  let G : ℝ → ℝ → funnelPast := fun s t ↦\n    if h : funnelMix s (γ₀ t).1 (γ₁ t).1 ∈ funnelPast then ⟨_, h⟩ else p\n  have hmem : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t, funnelMix s (γ₀ t).1 (γ₁ t).1 ∈ funnelPast := fun s hs t ↦ by\n    have a0 : (γ₀ t).1.1 < 3 := (γ₀ t).2\n    have a1 : (γ₁ t).1.1 < 3 := (γ₁ t).2\n    change (1 - s) * _ + s * _ < 3\n    rcases hs.1.eq_or_lt with rfl | h\n    · simpa using a0\n    · nlinarith [mul_lt_mul_of_pos_left a1 h, mul_le_mul_of_nonneg_left a0.le (sub_nonneg.2 hs.2)]\n  have hG : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t, (G s t).1 = funnelMix s (γ₀ t).1 (γ₁ t).1 := fun s hs t ↦ by\n    simp only [G, dif_pos (hmem s hs t)]\n  have hself : ∀ s, ∀ x : ℝ × ℝ, funnelMix s x x = x := fun s x ↦ by\n    refine Prod.ext (by simp only [funnelMix]; ring) ?_\n    simp only [funnelMix]\n    rw [← add_mul, sub_add_cancel, one_mul, Real.log_exp, neg_neg]\n  refine ⟨h0, h1, h0p.trans h1p.symm, h0q.trans h1q.symm, G, ?_, fun s hs ↦ ?_, fun s hs ↦ ?_, fun s hs ↦ ?_, fun t _ ↦ ?_, fun t _ ↦ ?_⟩\n  · rw [IsEmbedding.subtypeVal.continuousOn_iff]\n    have h2 : ContinuousOn (fun z : ℝ × ℝ ↦ (γ₀ z.2).1) (Icc 0 1 ×ˢ Icc 0 1) := (k0.continuousOn hn).comp continuousOn_snd fun z hz ↦ hz.2\n    have h3 : ContinuousOn (fun z : ℝ × ℝ ↦ (γ₁ z.2).1) (Icc 0 1 ×ˢ Icc 0 1) := (k1.continuousOn hn).comp continuousOn_snd fun z hz ↦ hz.2\n    have h4 : ContinuousOn (fun z : ℝ × ℝ ↦ funnelMix z.1 (γ₀ z.2).1 (γ₁ z.2).1) (Icc 0 1 ×ˢ Icc 0 1) := by\n      refine ((((continuousOn_const.sub continuousOn_fst).mul h2.fst).add (continuousOn_fst.mul h3.fst))).prodMk\n        (ContinuousOn.neg (ContinuousOn.log (((continuousOn_const.sub continuousOn_fst).mul h2.snd.neg.rexp).add\n          (continuousOn_fst.mul h3.snd.neg.rexp)) fun z hz ↦ (funnelMix_pos hz.1).ne'))\n    exact h4.congr fun z hz ↦ hG z.1 hz.1 z.2\n  · refine (TimeOrientation.restrict_isFutureDirectedCurve_iff hn).2 ?_\n    rw [show (fun t ↦ (G s t).1) = fun t ↦ funnelMix s (γ₀ t).1 (γ₁ t).1 from funext (hG s hs)]\n    refine (TimeOrientation.isFutureDirectedCurve_iff hn).2 ⟨⟨0, by simp, 1, by simp, zero_ne_one⟩, ordConnected_Icc,\n      fun t ht r hr hrt ↦ ?_, fun t ht r hr hrt ↦ ?_⟩\n    · obtain ⟨a, ha, h2⟩ := k0.left t ht r hr hrt\n      obtain ⟨b, hb, h3⟩ := k1.left t ht r hr hrt\n      have h4 : max a b < t := max_lt ha.2 hb.2\n      exact ⟨max a b, ⟨ha.1.trans (le_max_left _ _), h4⟩, funnel_segment_mix hn h4 hs (h2.mono hn (le_max_left _ _) h4 le_rfl)\n        (h3.mono hn (le_max_right _ _) h4 le_rfl)⟩\n    · obtain ⟨a, ha, h2⟩ := k0.right t ht r hr hrt\n      obtain ⟨b, hb, h3⟩ := k1.right t ht r hr hrt\n      have h4 : t < min a b := lt_min ha.1 hb.1\n      exact ⟨min a b, ⟨h4, (min_le_left _ _).trans ha.2⟩, funnel_segment_mix hn h4 hs (h2.mono hn le_rfl h4 (min_le_left _ _))\n        (h3.mono hn le_rfl h4 (min_le_right _ _))⟩\n  · refine Subtype.ext ((hG s hs 0).trans ?_); rw [h1p, h0p, hself]\n  · refine Subtype.ext ((hG s hs 1).trans ?_); rw [h1q, h0q, hself]\n  · refine Subtype.ext ((hG 0 (by simp) t).trans ?_)\n    refine Prod.ext (by simp [funnelMix]) (by simp [funnelMix])\n  · refine Subtype.ext ((hG 1 (by simp) t).trans ?_)\n    refine Prod.ext (by simp [funnelMix]) (by simp [funnelMix])\n\ntheorem funnel_vertical (hn : n ≠ 0) {k : ℝ} (hk : 0 < k) (l : ℝ) {I : Set ℝ} (hI : I.OrdConnected) (hI' : I.Nontrivial) :\n    funnelTime.IsFutureDirectedCurve n I fun s ↦ (k * s + l, 0) := by\n  have hd : ∀ t : ℝ, HasDerivAt (fun s : ℝ ↦ ((k * s + l, 0) : ℝ × ℝ)) (k, 0) t := fun t ↦\n    (by simpa using ((hasDerivAt_id t).const_mul k).add_const l : HasDerivAt (fun s : ℝ ↦ k * s + l) k t).prodMk (hasDerivAt_const t 0)\n  have hs : ∀ {a b : ℝ}, a < b → funnelTime.IsTimelikeSegment n (fun s ↦ (k * s + l, 0)) a b := fun hab ↦\n    funnel_segment_iff.2 ⟨by fun_prop, fun t ht ↦ by\n      rw [(hd t).hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc hab t ht)]; simpa using hk⟩\n  exact (TimeOrientation.isFutureDirectedCurve_iff hn).2 ⟨hI', hI, fun t _ r _ hrt ↦ ⟨r, ⟨le_rfl, hrt⟩, hs hrt⟩,\n    fun t _ r _ hrt ↦ ⟨r, ⟨hrt, le_rfl⟩, hs hrt⟩⟩\n\n/-- **One starting point is not enough.** `N = {t < 3}` is future one-connected, `γ` is a future-directed timelike curve of `N` over\n`[-1, 0)` with `d(γ(-1), γ(s)) → ∞` as `s → 0`, and `γ` extends as a timelike curve of the smooth extension `ℝ × ℝ`, with its end\noutside `N`. -/\ntheorem funnelPast_counterexample (hn : n ≠ 0) : (funnelTime.restrict funnelPast).IsFutureOneConnected n ∧\n    (funnelTime.restrict funnelPast).IsCkExtension funnelMetric ⊤ Subtype.val ∧\n    ∃ γ : ℝ → funnelPast, (funnelTime.restrict funnelPast).IsFutureDirectedCurve n (Ico (-1) 0) γ ∧\n      Tendsto (fun s ↦ (funnelTime.restrict funnelPast).lorentzDist n (γ (-1)) (γ s)) (𝓝[<] 0) (𝓝 ⊤) ∧\n      ∃ γ' : ℝ → ℝ × ℝ, funnelMetric.IsPiecewiseTimelikeCurve n (Icc (-1) 0) γ' ∧ EqOn γ' (fun s ↦ (γ s).1) (Ico (-1) 0) ∧\n        γ' 0 ∉ funnelPast := by\n  classical\n  let γ : ℝ → funnelPast := fun s ↦ if h : (5 * s + 3 : ℝ) < 3 then ⟨(5 * s + 3, 0), h⟩ else ⟨(0, 0), by change (0 : ℝ) < 3; norm_num⟩\n  have hγ : ∀ s < 0, (γ s).1 = (5 * s + 3, 0) := fun s hs ↦ by simp only [γ, dif_pos (show 5 * s + 3 < 3 by linarith)]\n  have hN : (Ico (-1 : ℝ) 0).Nontrivial := ⟨-1, by simp, -1 / 2, by norm_num, by norm_num⟩\n  have h1 : (funnelTime.restrict funnelPast).IsFutureDirectedCurve n (Ico (-1) 0) γ := by\n    refine (TimeOrientation.restrict_isFutureDirectedCurve_iff hn).2 ((TimeOrientation.isFutureDirectedCurve_iff hn).2 ⟨hN, ?_⟩)\n    exact ((TimeOrientation.isFutureDirectedCurve_iff hn).1 (funnel_vertical hn (by norm_num : (0 : ℝ) < 5) 3 ordConnected_Ico hN)).2.congr\n      fun s hs ↦ hγ s hs.2\n  haveI : ConnectedSpace funnelPast := by\n    refine Subtype.connectedSpace ⟨⟨(0, 0), by change (0 : ℝ) < 3; norm_num⟩, Convex.isPreconnected ?_⟩\n    exact (convex_Iio (3 : ℝ)).linear_preimage (LinearMap.fst ℝ ℝ ℝ)\n  refine ⟨funnelPast_isFutureOneConnected hn, Metric.isCkExtension_opens (isSettingManifold_minkowski ℝ) funnelMetric_isCkMetric\n    (funnelMetric_isCkMetric.restrict _) (fun h ↦ ?_) _, γ, h1, ?_, fun s ↦ (5 * s + 3, 0),\n    (funnel_vertical hn (by norm_num : (0 : ℝ) < 5) 3 ordConnected_Icc ⟨-1, by simp, 0, by simp, by norm_num⟩).1,\n    fun s hs ↦ (hγ s hs.2).symm, fun h ↦ ?_⟩\n  · have : ((3, 0) : ℝ × ℝ) ∈ (funnelPast : Set (ℝ × ℝ)) := h ▸ mem_univ _\n    exact lt_irrefl (3 : ℝ) this\n  · -- `d = ∞` from `t = 2` on\n    have hd : (funnelTime.restrict funnelPast).lorentzDist n (γ (-1)) (γ (-1 / 5)) = ⊤ := by\n      refine ENNReal.eq_top_of_forall_nnreal_le fun r ↦ ?_\n      have h0 : 0 < Real.exp (-(4 * r)) := Real.exp_pos _\n      have h1 : Real.exp (-(4 * r)) ≤ 1 := Real.exp_le_one_iff.2 (by simp)\n      have h2 := TimeOrientation.ofReal_lorentzLength_le_restrict (U := funnelPast) hn (show (-2 : ℝ) < 2 by norm_num)\n        ((TimeOrientation.isFutureDirectedCurve_iff hn).2 ⟨⟨-2, by simp, 2, by simp, by norm_num⟩,\n          funnelCurve_isPiecewiseTimelike h0 h1 hn⟩) (fun t ht ↦ by change t < 3; linarith [ht.2])\n      have e1 : (⟨funnelCurve (Real.exp (-(4 * r))) (-2), by change (-2 : ℝ) < 3; norm_num⟩ : funnelPast) = γ (-1) :=\n        Subtype.ext ((funnelCurve_two (-2) (by norm_num)).trans (by rw [hγ _ (by norm_num)]; norm_num))\n      have e2 : (⟨funnelCurve (Real.exp (-(4 * r))) 2, by change (2 : ℝ) < 3; norm_num⟩ : funnelPast) = γ (-1 / 5) :=\n        Subtype.ext ((funnelCurve_two 2 (by norm_num)).trans (by rw [hγ _ (by norm_num)]; norm_num))\n      rw [e1, e2] at h2\n      refine le_trans ?_ h2\n      rw [← ENNReal.ofReal_coe_nnreal]\n      refine ENNReal.ofReal_le_ofReal (le_trans ?_ (funnel_log_le_lorentzLength h0 h1))\n      rw [Real.log_div two_ne_zero h0.ne', Real.log_exp]\n      linarith [Real.log_pos one_lt_two]\n    refine tendsto_const_nhds.congr' ?_\n    filter_upwards [Ioo_mem_nhdsLT (show (-1 / 5 : ℝ) < 0 by norm_num)] with s hs\n    have hc := ((TimeOrientation.isFutureDirectedCurve_iff hn).1 h1).2\n    have hlt : ∀ x ∈ Ico (-1 : ℝ) 0, ∀ y ∈ Ico (-1 : ℝ) 0, x < y → (funnelTime.restrict funnelPast).CurveLt n (γ x) (γ y) :=\n      fun x hx y hy hxy ↦ (TimeOrientation.curveLt_iff hn).2 (hc.lt_of_lt hn (W := ⊤) (fun _ _ ↦ trivial) hx hy hxy)\n    have hm : (-1 / 5 : ℝ) ∈ Ico (-1 : ℝ) 0 := by norm_num\n    have h3 := TimeOrientation.lorentzDist_add_le hn (hlt (-1) (by simp) _ hm (by norm_num))\n      (hlt _ hm s ⟨by linarith [hs.1], hs.2⟩ hs.1)\n    rw [hd, top_add] at h3\n    exact (top_le_iff.1 h3).symm\n  · have h2 : (5 * 0 + 3 : ℝ) < 3 := h\n    norm_num at h2\nend Lorentz\n#print axioms Lorentz.funnelPast_counterexample\n"
+   }
+  ]
+ },
+ "for_the_registers": [
+  "programme/roadmap.toml, T-loc-minkowski-c0-inextendible, title: replace « in which d(γ(0), γ(s)) → ∞ along a given timelike curve γ » by « in which d(γ(r), γ(s)) → ∞ as s → 0, for every r, along a given timelike curve γ : [−1, 0) → M ». Evidence: the counterexample, and that the skeleton is not needed.",
+  "T-loc-schw-exterior-inextendible, which uses the general form: Prop 4.14 is to be applied to the restrictions of γ."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter/Chart.lean",
+   "old": "* for every `s₀ ∈ (0, ε)` and the time orientation of `U` by `∂/∂x₀`, the statement of Step 1.3 (`TimeOrientation.step_1_3`). -/",
+   "new": "* for every `s₀ ∈ (0, ε)` and the time orientation of `U` by `∂/∂x₀`: with `p = γ(-k s₀)` and `q = γ(0)`, the diamond\n  `I⁺(p, U) ∩ I⁻(q, U)` has timelike diameter `d_U(p, q)`, and `0 < d_U(p, q) ≤ √(39/32) s₀`. That this diamond, read in the chart,\n  is the set of the paper is in `TimeOrientation.step_1_3`, not repeated here. -/",
+   "why": "The conclusion does not contain the first display of step_1_3 (the image of the diamond); the docstring said « the statement of Step 1.3 »."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-chart-diameter/REPORT.json",
+   "old": "If it is assumed for one starting point only, the change of starting point is a lemma to prove or to assume",
+   "new": "It must be assumed for every starting point, or for starting points arbitrarily near the end: for one starting point only the general form is false (AUDIT-1, plan_review). Step 2.2 and Prop 4.14 give every starting point",
+   "why": "The « lemma to prove » is false: counterexample in Lean, plan_review."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-chart-diameter/REPORT.json",
+   "old": "  \"the confinement of the homotopy in U without orientation of M̃\",\n",
+   "new": "  \"the link from Causal.Causality.not_continuousExtension_preimage to FutureInextendible (Def 2.10) for the pulled back curve\",\n  \"the confinement of the homotopy in U without orientation of M̃\",\n",
+   "why": "The table names this link; the short list had lost it."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0058-lengths-in-a-near-minkowskian-chart.md",
+   "content": "---\nid: 0058\ntitle: \"Lengths in a near-Minkowskian chart, the diameter of a diamond, and curves through an isometric map\"\nkind: pattern\ncreated: 2026-12-23\n---\n- In the domain U of a near-Minkowskian chart a timelike curve has length at most `√(1 + δ(d+1))` times its increase of x₀, `√(39/32)` for `δ = coneDelta d`: `Metric.IsNearMinkowskiChart.lorentzLength_le`, no time orientation of M. For a curve of N sent into U by an isometric `ι : N → M`: `Metric.IsIsometricMap.lorentzLength_le_chart`. On U with `IsChartOrientation`: `lorentzDist_le_chart`, `step_1_3`.\n- `timelikeDiam_timelikeDiamond`: the timelike diameter of `I⁺(x) ∩ I⁻(y)` is `d(x, y)`, for any continuous metric. The vertices are not in the diamond of a chronological spacetime: a curve from x to y is shortened at both ends (`Metric.tendsto_lorentzLength_shorten`).\n- A curve of M with values in an open U is a timelike curve of `(U, g|_U)`: `Metric.IsPiecewiseTimelikeCurve.lift_opens`; the converse is `opens_val`. Neither needs a time orientation.\n- To bound d from below by hand: a level curve, joined to the two points by `CurveLt` and `lorentzDist_add_le` (`rootDiamond_diam`); no curve with corners has to be written.\n- `d(γ(r), γ(s)) → ∞` for one r says nothing for a later r: the reverse triangle inequality goes the other way. State such hypotheses for every r.\n",
+   "why": "kb 0058."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Length\n",
+   "new": "import Lorentz.ChartDiameter.Length\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Diamond\n",
+   "new": "import Lorentz.ChartDiameter.Diamond\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Isometry\n",
+   "new": "import Lorentz.ChartDiameter.Isometry\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Chart\n",
+   "new": "import Lorentz.ChartDiameter.Chart\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Examples\n",
+   "new": "import Lorentz.ChartDiameter.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter/Chart.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Length\n",
+   "new": "import Lorentz.ChartDiameter.Length\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter/Chart.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Diamond\n",
+   "new": "import Lorentz.ChartDiameter.Diamond\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter/Chart.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Isometry\n",
+   "new": "import Lorentz.ChartDiameter.Isometry\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartDiameter/Examples.lean",
+   "old": "import LorentzScaffold.ChartDiameter.Chart\n",
+   "new": "import Lorentz.ChartDiameter.Chart\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.TimelikeDiameter\n",
+   "new": "import Lorentz.TimelikeDiameter\nimport Lorentz.ChartDiameter\n",
+   "why": "Import."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/C0ConeSandwich/StronglyCausal.lean",
+   "old": "* The timelike diameter of Step 1.3 is not here (T-loc-c0-chart-diameter).",
+   "new": "* The timelike diameter of Step 1.3 is not here; it is in `Lorentz.ChartDiameter`.",
+   "why": "Stale."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/C0ConeSandwich.lean",
+   "old": "* No lengths: Step 1.3 and the timelike diameter are not here.",
+   "new": "* No lengths: Step 1.3 and the timelike diameter are in `Lorentz.ChartDiameter`.",
+   "why": "Stale."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/TimelikeDiameter.lean",
+   "old": "* Theorem 3.1 is not proved here; Step 2.1 (the homotopy) and Step 1.3 (the bound in the chart) are not here.",
+   "new": "* Theorem 3.1 is not proved here, nor its Step 2.1 (the homotopy). Step 1.3 (the bound in the chart) is in\n  `Lorentz.ChartDiameter`.",
+   "why": "Stale."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` | a function on",
+   "new": "| `Lorentz.ChartDiameter.*` | Sbierski 1507.00601, Theorem 3.1, Step 1.3, for a continuous metric: a timelike curve in a near-Minkowskian chart has length at most `√(39/32)` times its increase of `x₀`; the timelike diameter of `I⁺(x) ∩ I⁻(y)` is `d(x, y)`; isometric maps preserve timelike curves and lengths, with no time orientation of the target. Theorem 3.1 is not proved there |\n| `Lorentz.OpenFields` | a function on",
+   "why": "Module table."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "is proved for Minkowski space only (`Lorentz/TimelikeDiameter/`).\n",
+   "new": "is proved for Minkowski space only (`Lorentz/TimelikeDiameter/`).\n  In a near-Minkowskian chart the length of a timelike curve is bounded by its increase of `x₀` (`Lorentz/ChartDiameter/`). For a\n  C⁰-extension `M̃` with no time orientation, argue on `(U, g|_U)`: `Metric.IsPiecewiseTimelikeCurve.lift_opens` brings a curve of\n  `M̃` with values in `U` there, and `Metric.IsIsometricMap.isPiecewiseTimelikeCurve_comp` brings the curves of `M` to `M̃`.\n",
+   "why": "§ 4."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0057](entries/0057-warped-products.md) | pattern | Warped products `g_B + r² h`, the product manifold, and the round sphere |",
+   "new": "| [0057](entries/0057-warped-products.md) | pattern | Warped products `g_B + r² h`, the product manifold, and the round sphere |\n| [0058](entries/0058-lengths-in-a-near-minkowskian-chart.md) | pattern | Lengths in a near-Minkowskian chart, the diameter of a diamond, and curves through an isometric map |",
+   "why": "After the row 0057."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "Open: Step 1.3, the bound of the timelike diameter in the chart, and the assembly;",
+   "new": "Step 1.3 is in Lean (Lorentz.TimeOrientation.step_1_3, with C_td = √(39/32) s₀; for the curves of M through ι, Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart; T-loc-c0-chart-diameter). Open: the confinement of the homotopy with no time orientation of M̃, and the assembly;",
+   "why": "Row schwthm:MinkInex."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "with timelike diameter ≤ C_td (C0, T-loc-c0-chart-diameter). Step 2.1:",
+   "new": "with timelike diameter ≤ C_td = √(39/32) s₀ (Step 1.3 in Lean, for a continuous metric: Lorentz.TimeOrientation.step_1_3; « Clearly », :538: Lorentz.TimeOrientation.timelikeDiam_timelikeDiamond; the bound for a curve of M_Mink that ι sends into the chart, with no time orientation of M̃: Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart; T-loc-c0-chart-diameter). Step 2.1:",
+   "why": "Row schwthm:MinkInex, note."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "bounded on the chart diamond (T-loc-c0-chart-diameter)",
+   "new": "bounded on the chart diamond (Lorentz.TimeOrientation.step_1_3, T-loc-c0-chart-diameter)",
+   "why": "Row Def 2.9, note."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "every s₀ ∈ (0, ε) works, not only some (T-loc-c0-cone-sandwich).\"]",
+   "new": "every s₀ ∈ (0, ε) works, not only some (T-loc-c0-cone-sandwich).\", \"Precision, not an error: Step 1.3 (l.538), « Clearly »: ≤ is the reverse triangle inequality; for ≥ the ends (−s₀, 0) and 0 are not in the diamond, so a curve between them is shortened at both ends and its length is a limit (Lorentz.TimeOrientation.timelikeDiam_timelikeDiamond).\", \"Precision, not an error: Step 3 (l.612–623) uses curves that start at the vertex (−s₀, 0), which is not in the diamond: it is the bound on d((−s₀, 0), 0) of (BoundDiam) that applies, not the one on diam_t alone; both are on that line (T-loc-c0-chart-diameter).\"]",
+   "why": "Two precisions, row schwthm:MinkInex."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "every s₀ ∈ (0, ε) works, not only some (T-loc-c0-cone-sandwich).\"]",
+   "new": "every s₀ ∈ (0, ε) works, not only some (T-loc-c0-cone-sandwich).\", \"Precision, not an error: Step 1.3 (l.538), « Clearly »: ≤ is the reverse triangle inequality; for ≥ the ends (−s₀, 0) and 0 are not in the diamond, so a curve between them is shortened at both ends and its length is a limit (Lorentz.TimeOrientation.timelikeDiam_timelikeDiamond).\", \"Precision, not an error: Step 3 (l.612–623) uses curves that start at the vertex (−s₀, 0), which is not in the diamond: it is the bound on d((−s₀, 0), 0) of (BoundDiam) that applies, not the one on diam_t alone; both are on that line (T-loc-c0-chart-diameter).\"]",
+   "why": "The same in the binder."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "8, :621): opposite sign conventions for s₀, notational (same audit).\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "new": "8, :621): opposite sign conventions for s₀, notational (same audit).\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "why": "C0 list of label = \"schwthm:dimensional_maximal_analytic_schwarzschild\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "neighbourhood of γ 1), as Thm 3.1 Step 1.1 uses Lemma 2.4 only there.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.Metric.sbierski_lemma_2_4\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\"]",
+   "new": "neighbourhood of γ 1), as Thm 3.1 Step 1.1 uses Lemma 2.4 only there.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.Metric.sbierski_lemma_2_4\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\"]",
+   "why": "C0 list of label = \"schwlem:NormalForm\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "[\"Lorentz.minkowski_lorentzDist_eq\", \"Lorentz.minkowski_timelikeDiam\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.lorentzDist\", \"Lorentz.TimeOrientation.timelikeDiam\", \"T-loc-c0-chart-diameter\"]",
+   "new": "[\"Lorentz.minkowski_lorentzDist_eq\", \"Lorentz.minkowski_timelikeDiam\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.lorentzDist\", \"Lorentz.TimeOrientation.timelikeDiam\", \"Lorentz.TimeOrientation.timelikeDiam_timelikeDiamond\", \"Lorentz.TimeOrientation.step_1_3\"]",
+   "why": "C0 list of label = \"schwdef:lorentzian_distance_function\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "so the assembly needs no comparison of the two Minkowski causalities.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "new": "so the assembly needs no comparison of the two Minkowski causalities.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "why": "C0 list of label = \"schwthm:MinkInex\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "run after the wave of 7): the assembly is T-loc-schw-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "new": "run after the wave of 7): the assembly is T-loc-schw-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "why": "C0 list of label = \"schwthm:MainThm\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "inextendible, by the general form of T-loc-minkowski-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\"]",
+   "new": "inextendible, by the general form of T-loc-minkowski-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\"]",
+   "why": "C0 list of label = \"schwthm:Exterior\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "cally_strongly_causal is of M̃, at the exit point (Step 1.1's chart).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\"]",
+   "new": "cally_strongly_causal is of M̃, at the exit point (Step 1.1's chart).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\"]",
+   "why": "C0 list of label = \"schwthm:Inex\": the target is done."
+  }
+ ],
+ "lean_written_by_the_auditor": "None in this target. For the next one, the two files under lean_for_the_plan.",
+ "notes": "Apply edits, new_files, graduation in this order; each `old` occurs once at its turn (simulated), and the TOML files parse afterwards. The kb index entry is anchored on the last row now present. Not run: make check, the binder, ledger, curation and restate tools, a build after the move."
+}

@@ -33,7 +33,7 @@ marked. Source: Sbierski 1507.00601, end of Step 1.2 (`InexSchwarzschild2.tex:52
 * The strong causality uses the outer cone only: the traces of the open double cones are causally convex in `U`.
 * The box is not claimed globally hyperbolic. The statements on compact closures are for the diamonds from
   `(-s₀, 0, …, 0)` to `0`, and for the small ones near each point; nothing is said of the other diamonds of the box.
-* The timelike diameter of Step 1.3 is not here (T-loc-c0-chart-diameter).
+* The timelike diameter of Step 1.3 is not here; it is in `Lorentz.ChartDiameter`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

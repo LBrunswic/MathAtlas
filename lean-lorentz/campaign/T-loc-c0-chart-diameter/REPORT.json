@@ -1,0 +1,233 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-chart-diameter",
+ "files": [
+  "scaffold/LorentzScaffold/ChartDiameter.lean",
+  "scaffold/LorentzScaffold/ChartDiameter/Length.lean",
+  "scaffold/LorentzScaffold/ChartDiameter/Diamond.lean",
+  "scaffold/LorentzScaffold/ChartDiameter/Isometry.lean",
+  "scaffold/LorentzScaffold/ChartDiameter/Chart.lean",
+  "scaffold/LorentzScaffold/ChartDiameter/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-chart-diameter/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 27 declarations in Probe.lean. The five parts compile with -DwarningAsError=true.",
+ "source": "papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex",
+ "constants_checked_by_hand": {
+  "vector": "|g(X,X) - m(X,X)| <= δ(d+1)|X|², m(X,X) = |X|² - 2X_0², |X|² >= X_0², δ(d+1) <= 1: -g(X,X) <= 2X_0² - (1 - δ(d+1))|X|² <= (1 + δ(d+1)) X_0²",
+  "C_td": "δ = 7/(32(d+1)): length <= √(39/32) · (increase of x_0), so C_td = √(39/32) s_0 = 1.1040 s_0, in every dimension",
+  "verdict": "Step 1.3 is true as printed. No printed bound is wrong; :551 is a misprint and :545 a slip, both already in the binder"
+ },
+ "labels": [
+  {
+   "label": "schwthm:MinkInex",
+   "printed_name": "Theorem 3.1",
+   "tex_lines": [
+    475,
+    624
+   ],
+   "status": "partial",
+   "marked": false,
+   "candidate_for_mark": false,
+   "scope": "Step 1.3 of the proof only (:535-558). Theorem 3.1 is not proved.",
+   "decls": [
+    "Lorentz.TimeOrientation.step_1_3",
+    "Lorentz.Metric.exists_chart_step_1_3",
+    "Lorentz.Metric.IsNearMinkowskiChart.lorentzLength_le",
+    "Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart",
+    "Lorentz.TimeOrientation.lorentzDist_le_chart",
+    "Lorentz.TimeOrientation.timelikeDiam_timelikeDiamond"
+   ],
+   "clauses": [
+    [
+     ":535 the timelike diameter of I⁻(0, box) ∩ I⁺((-s_0,0), box) is bounded",
+     "step_1_3: <= √(39/32) s_0, for every s_0 ∈ (0, ε). The box is the spacetime (U, g|_U), U the domain of the chart; image_timelikeDiamond: the open set is the paper's chartPast ∩ chartFuture"
+    ],
+    [
+     ":538-542 « Clearly » diam_t(diamond) = d_box((-s_0,0), 0)",
+     "timelikeDiam_timelikeDiamond, in any time-oriented manifold with a continuous metric, any two points. The other reading, supremum of d_box over the points of the diamond, is the same number: iSup_lorentzDist_timelikeDiamond"
+    ],
+    [
+     ":543 σ future directed, smooth « to simplify notation »",
+     "piecewise C^m, m ≠ 0, corners allowed, over any [a,b], between any two points of the box"
+    ],
+    [
+     ":545 dx_0(σ') > 0, reparametrisation by x_0",
+     "dx_0 > 0 is pos_of_isFutureCausal (T-loc-c0-cone-sandwich). The reparametrisation is not used: ∫√(-g(σ',σ')) is compared with ∫ x_0' by right derivatives"
+    ],
+    [
+     ":549-553 slope < √39/5",
+     "conePlus_slope_iff: X ∈ C⁺_{5/8} iff |X̲| < (√39/5) X_0; slope_iff: 5/8 < 1/√(1+a²) iff a < √39/5; not needed for C_td"
+    ],
+    [
+     ":554-558 the length is bounded by C_td > 0 independent of σ",
+     "lorentzLength_le_chart, lorentzDist_le_chart, with C_td = √(39/32) s_0; for δ <= 7/(32(d+1)) the factor is √(1 + δ(d+1))"
+    ]
+   ],
+   "beyond_print": [
+    "for every curve of the box, length <= √(1+δ(d+1)) times the increase of x_0; so diam_t of the whole box is <= 2ε√(1+δ(d+1))",
+    "no time orientation of M̃ in lorentzLength_le, lorentzLength_le_chart (ι) and exists_chart_step_1_3",
+    "0 < d((-s_0,0), 0)"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M̃ smooth, d >= 1",
+     "here": "weakened",
+     "note": "class C^n, dimension d+1 >= 1; no separation axiom"
+    },
+    {
+     "paper": "s_0 chosen in Step 1.2",
+     "here": "weakened",
+     "note": "every s_0 ∈ (0, ε)"
+    },
+    {
+     "paper": "ι a smooth isometric embedding",
+     "here": "weakened",
+     "note": "an isometric map of class C^m for curves of class C^m; the source is time-oriented"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Step 1.3 is true as printed, for a continuous metric.",
+    ":551, 1/√(1+|σ̲'|) for 1/√(1+|σ̲'|²), and :545, « s ∈ [0,1] » for [-s_0,0]: already in the binder. Now in Lean: slope_misprint (a = 3/2 satisfies the display as printed and not a < √39/5), slope_iff (with the square, equivalent). Harmless.",
+    "Precision, not an error: :538 « Clearly ». ≤ is the reverse triangle inequality. ≥ needs a remark: the vertices are not in the diamond, so a curve from (-s_0,0) to 0 is shortened at both ends and its length is a limit; the supremum over the diamond need not be attained.",
+    "Precision, not an error: Step 3 (:610-617, :623) contradicts the bound with a curve from (-s_0,0) to (-s_1,0). The bound on diam_t does not cover it by itself, since (-s_0,0) is a vertex and not a point of the diamond; the bound on d((-s_0,0),0), printed on the same line, does, after adding γ from -s_1 to 0. Here the bound on lengths applies directly, with s_0 - s_1 in place of s_0."
+   ],
+   "questions": [
+    "« diam_t of the diamond » read as Definition 2.9 for the open submanifold with the restricted metric. The other reading gives the same number, so nothing depends on it."
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.rootDiamond_diam",
+   "what": "-(1+√|x|)dt² + dx² (continuous, not C¹, not locally Lipschitz), chart (t,x) on (-1/100,1/100)², s_0 = 1/200: diam_t(diamond) = d(p,q) and s_0 < d(p,q) <= √(39/32) s_0. So C_td = s_0 would be false here"
+  },
+  {
+   "decl": "Lorentz.rootLevel_length",
+   "what": "t ↦ (t,h) over [a,b] has length √(1+√|h|)(b-a)"
+  },
+  {
+   "decl": "Lorentz.rootHalf_length",
+   "what": "ι the inclusion of {t<0}, (0,0) in the chart and outside ι(N): a timelike curve of N, length √(21/20)/400, more than its increase 1/400 of t and <= √(39/32)/400 by lorentzLength_le_chart"
+  },
+  {
+   "decl": "Lorentz.rootCurve_step_1_3",
+   "what": "exists_chart_step_1_3 for s ↦ (s, s²/4) and the same metric"
+  },
+  {
+   "decl": "Probe.lean, first and last example",
+   "what": "the printed setting (M̃ modelled on ℝ^{d+1}, n = ∞); and the last sentence of Step 3 for a C⁰-extension in the sense of Definition 2.15 (IsCkExtension gM 0 ι): no timelike c of N from γ(-s_0) to γ(-s_1) with ι∘c in the chart is longer than C_td"
+  }
+ ],
+ "not_proved": [
+  "Theorem 3.1, Step 2.1, and the confinement of the homotopy in Step 3.",
+  "The value of d((-s_0,0),0); that √(39/32) is the best factor for δ = 7/(32(d+1)).",
+  "No instance has a curve with a corner; the theorems allow them.",
+  "The reparametrisation of σ by x_0 (:545) is not stated."
+ ],
+ "plan_for_theorem_3_1": [
+  {
+   "lines": ":485, contradiction hypothesis",
+   "needs": "C⁰-extension ι, no orientation of M̃",
+   "exists": "TimeOrientation.IsCkExtension, CkExtension, IsCkInextendible (C0Extension/Extension.lean)"
+  },
+  {
+   "lines": ":485, a timelike γ̃ leaving ι(M)",
+   "needs": "Lemma 2.17",
+   "exists": "IsCkExtension.exists_timelikeCurve_leaving, over [0,1]",
+   "lacks": "an affine change of time for IsPiecewiseTimelikeCurve without a time orientation, [0,1] → [-1,0]; comp_affine exists for IsPiecewiseTimelike only. Restriction to a subinterval likewise"
+  },
+  {
+   "lines": ":485, γ := ι⁻¹∘γ̃ is a timelike curve of M",
+   "needs": "timelike curves pulled back by ι",
+   "exists": "Metric.IsPiecewiseTimelikeCurve.lift_opens (new) puts γ̃ in ι(M); Metric.IsIsometricMap.isPiecewiseTimelikeCurve_comp (new) applies to ι⁻¹ : ι(M) → M",
+   "lacks": "that ι⁻¹ : ι(M) → M is isometric and smooth, with no orientation of M̃ (IsMorOn.inv is with orientations of both)"
+  },
+  {
+   "lines": ":485, WLOG γ future directed",
+   "needs": "γ is future- or past-directed; the statement for τ and for τ.reverse",
+   "exists": "isFutureDirectedCurve_or_isPastDirectedCurve, isPastDirectedCurve_iff_reverse",
+   "lacks": "IsFutureOneConnected and lorentzDist for τ.reverse; for Minkowski space the isometry (t,x) ↦ (-t,x), so that Step 2.2 applies to past-directed curves. The general form avoids it if it is stated for τ with γ future-directed, and Minkowski supplies both orientations"
+  },
+  {
+   "lines": ":485, γ future inextendible in M",
+   "needs": "Def 2.10 for ι⁻¹∘γ̃",
+   "exists": "Causal.Causality.not_continuousExtension_preimage (Hausdorff M̃); FutureInextendible",
+   "lacks": "the two-line link between them"
+  },
+  {
+   "lines": ":487-505, Step 1.1",
+   "exists": "Metric.exists_chart_step_1_3 or exists_chart_steps_1_1_1_2: k, ε, φ with φ(γ̃(ks)) = (s,0); the reparametrisation s ↦ ks is to be carried through Steps 2, 3; exists_isChartOrientation orients U"
+  },
+  {
+   "lines": ":507-533, Step 1.2",
+   "exists": "cone_sandwich; isCompact_closure_chartDiamond (closure in M̃ compact and in U, Hausdorff M̃), for the same φ"
+  },
+  {
+   "lines": ":535-558, Step 1.3",
+   "exists": "this target"
+  },
+  {
+   "lines": ":567-584, Step 2.1",
+   "needs": "every timelike curve of M between two points homotopic to the longest one",
+   "exists": "minkowski_isFutureOneConnected (C0Curves/Examples.lean), by convex combinations, not by the printed homotopy, whose slices t = 0, 1 are not timelike (binder). For the general form it is the hypothesis τ.IsFutureOneConnected ∞, and the geodesic is not needed: any curve longer than C will do",
+   "lacks": "nothing"
+  },
+  {
+   "lines": ":586-603, Step 2.2",
+   "exists": "minkowski_tendsto_lorentzDist_of_futureInextendible over [a,b), any starting point. In the general form it is the hypothesis d(γ(s_0'),γ(s)) → ∞ for every s_0'. It must be assumed for every starting point, or for starting points arbitrarily near the end: for one starting point only the general form is false (AUDIT-1, plan_review). Step 2.2 and Prop 4.14 give every starting point"
+  },
+  {
+   "lines": ":606, end of Step 2: for C a curve longer than C, homotopic to γ|[-s_0,-s_1]",
+   "exists": "exists_lt_lorentzLength (a curve over [0,1] longer than C from C < d); exists_unit_curve for γ|[-s_0,-s_1] over [0,1]; IsFutureOneConnected gives TimelikeHomotopic",
+   "lacks": "nothing but the assembly"
+  },
+  {
+   "lines": ":619, ι∘Γ is a timelike homotopy, lengths kept",
+   "exists": "isPiecewiseTimelikeCurve_comp and lorentzLength_comp (new), slice by slice; continuity of ι∘Γ is composition"
+  },
+  {
+   "lines": ":621, ι∘Γ stays in Ũ",
+   "needs": "the open-closed argument with no orientation of M̃",
+   "exists": "ChronalHomotopyOn.mapsTo_of_closure_subset_of_lt, for one causality on a space that contains the homotopy, so for an oriented M̃",
+   "lacks": "the version without orientation. The union ι(M) ∪ Ũ need not carry one that agrees with both: ι(M) ∩ Ũ may have several components. Way, checked by hand, not in Lean: prove it for I = {t | ι∘Γ(t,·) ⊆ U}. I is open by compactness of [0,1]. For t ∈ I the slice is a timelike curve of (U, g|_U) (lift_opens), future-directed since it goes from x_0 = -s_0 to x_0 = -s_1 > -s_0 (outer cone); so its interior points are in the chart diamond from (-s_0,0) to 0, because (-s_1,0) ≪ 0. The closure of the diamond in M̃ lies in U, so I is closed. This reaches the printed statement and does not need OQ-115"
+  },
+  {
+   "lines": ":623, contradiction with (BoundDiam)",
+   "exists": "Metric.IsIsometricMap.lorentzLength_le_chart; written out for IsCkExtension in the last example of Probe.lean"
+  }
+ ],
+ "still_lacking_in_short": [
+  "curves without orientation: affine change of time, restriction to a subinterval",
+  "ι⁻¹ : ι(M) → M isometric and smooth without orientation of M̃",
+  "the reversed orientation on Minkowski space (both directions of γ)",
+  "the link from Causal.Causality.not_continuousExtension_preimage to FutureInextendible (Def 2.10) for the pulled back curve",
+  "the confinement of the homotopy in U without orientation of M̃",
+  "the assembly"
+ ],
+ "extra_decls": [
+  "Lorentz.Metric.IsPiecewiseTimelikeCurve.lift_opens",
+  "Lorentz.Metric.IsIsometricMap.lorentzLength_comp",
+  "Lorentz.Metric.IsIsometricMap.isPiecewiseTimelikeCurve_comp",
+  "Lorentz.Metric.tendsto_lorentzLength_shorten",
+  "Lorentz.TimeOrientation.timelikeDiamond",
+  "Lorentz.TimeOrientation.restrict_timelikeDiamond_lorentzDist",
+  "Lorentz.TimeOrientation.timelikeDiam_timelikeDiamond",
+  "Lorentz.TimeOrientation.CurveLt.trans",
+  "Lorentz.velocityOn_map",
+  "Lorentz.exists_hasDerivWithinAt_chart",
+  "Lorentz.conePlus_slope_iff",
+  "Lorentz.mem_chartDomain_planeChart"
+ ],
+ "kb_proposals": [
+  "Lengths in a near-Minkowskian chart: Metric.IsNearMinkowskiChart.lorentzLength_le, length <= √(1+δ(d+1)) times the increase of x_0, no time orientation of M; through an isometric ι : N → M, Metric.IsIsometricMap.lorentzLength_le_chart. On U with IsChartOrientation: lorentzDist_le_chart, step_1_3.",
+  "diam_t(I⁺(x) ∩ I⁻(y)) = d(x,y) for any continuous metric: timelikeDiam_timelikeDiamond. The vertices are not in the diamond; shorten the curve at both ends (tendsto_lorentzLength_shorten).",
+  "A curve of M with values in an open U, as a timelike curve of (U, g|_U) with no orientation: Metric.IsPiecewiseTimelikeCurve.lift_opens; the converse is opens_val.",
+  "To bound d from below by hand: go by a level curve and join its ends to the vertices by the inner cone, with lorentzDist_add_le (rootDiamond_diam); no curve with corners has to be written."
+ ],
+ "notes": "No label to mark. At graduation the imports LorentzScaffold.ChartDiameter.* become Lorentz.ChartDiameter.*. The binder row schwthm:MinkInex names T-loc-c0-chart-diameter under model C0: suggested Lorentz.TimeOrientation.step_1_3, Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart."
+}

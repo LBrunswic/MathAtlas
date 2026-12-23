@@ -19,7 +19,8 @@ Target T-loc-minkowski-timelike-diameter (`programme/roadmap.toml`; layer 3). Ma
 
 ## SCOPE (disclosed)
 
-* Theorem 3.1 is not proved here; Step 2.1 (the homotopy) and Step 1.3 (the bound in the chart) are not here.
+* Theorem 3.1 is not proved here, nor its Step 2.1 (the homotopy). Step 1.3 (the bound in the chart) is in
+  `Lorentz.ChartDiameter`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

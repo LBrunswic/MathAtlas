@@ -63,3 +63,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0055](entries/0055-lengths-and-distance.md) | pattern | Lorentzian length, distance and timelike diameter of a continuous metric |
 | [0056](entries/0056-vacuum-metrics-in-normal-coordinates.md) | pattern | Vacuum metrics in normal coordinates: the reduced system and uniqueness |
 | [0057](entries/0057-warped-products.md) | pattern | Warped products `g_B + r² h`, the product manifold, and the round sphere |
+| [0058](entries/0058-lengths-in-a-near-minkowskian-chart.md) | pattern | Lengths in a near-Minkowskian chart, the diameter of a diamond, and curves through an isometric map |
