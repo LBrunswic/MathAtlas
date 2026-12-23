@@ -1,0 +1,42 @@
+{
+  "target": "T-bbs-ads-btz-line-chart",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:open_domain_intersection_future",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, status partial: correct. (a) lineHomeo : Susp (BiSusp L) ≃ₜ {z : AdSBTZSpace φ₁ ζ // -1 < η x₀ z}, subtype topology of the quotient topology of DEC-315, every φ₁, ζ > 0, every Δ with IsBTZLine; the image is {x₀ > -1} for η = 1 and {x₀ < 1} for η = -1. IsBTZLine has four fields (sign, C.pt = p, type, holonomy B_{±ζ}), none of which is a conclusion of the file; exists_isBTZLine inhabits it for both signs and every ζ > 0. (b) PairType .btzPast is developed image iPlus p, .btzFuture is iMinus p, as l.873-876. At -p₀ the chart is -Ξ; the time orientation there is t decreasing, so a past vector u (u_t < 0) goes to t > 0, i.e. into E, the past of c₊: i⁻ is the type seen from c₊ itself. The other apex does not matter: LinkType.antipode fixes btzPast and btzFuture. (c) lineHomeo_singLine, lineHomeo_mem_line_iff, lineHomeo_image_singLine, disjoint_adsBTZLine_neg say it. (d) The reversal b ↦ -b on c₊ is harmless: the paper's singular line (l.969-984) carries no orientation, l.1207 says the indexation does not depend on the orientation of c, -id is in G₋₁, and the consumer's classes are singletons (btzPast.antiClass = {btzPast}, btzFuture.antiClass = {btzFuture}, checked in Lean). (e) See the field consumer_check. (f) γ₀ p₀ = p₀, the tangent map B_ζ, the unique power (existsUnique_boost_rapidity) and injectivity (suspPt_eq_of_suspDev_eq through the strict DevData.d_injective) are proved. (g) The instance has explicit points for both signs."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true: no message. collectAxioms over all 157 constants of the module: only propext, Classical.choice, Quot.sound. The 126 public names were looked up in the environment of `import GX` (whole strict library): no clash. Every name in REPORT.json (decls, extra_decls) exists. No lake build was run."
+  },
+  "consumer_check": {
+    "proved_in_scratch": "From lineHomeo_reads_kConeChart and the strict exists_isIso_adsBTZ and maximalAtlas_adsCover alone: for every χ in Δ.liftedSusp.atlas, every z₀ in its κ-cone chart source and every chart e' of adsBTZ at the image, there is one g in kGroup (-1) 2 with e'(adsBTZSpaceOrbitsHomeo [lineHomeo z]) = g • χ.kConeChart (-1) z for z near z₀. This is the second clause of SingularChartStructure.IsIso; ContinuousAt of f at z₀ is enough. Compiled, standard axioms; the scratch file is not kept.",
+    "first_clause": "Matching of the singular sets follows from lineHomeo_mem_line_iff and disjoint_adsBTZLine_neg with GammaLinkCircle.DevData.kSuspStructure_sing_eq.",
+    "not_given": "The structure on AdSBTZSpace itself; the reading in the charts of the glued W (it needs isIso_adsBTZRegularHomeo in addition, the reading here being in E/⟨γ₀⟩); any IsIso statement; the value of g or of the power of γ₀; which of B_ζ, B_ζ⁻¹ is the holonomy (disclosed, SCOPE (d))."
+  },
+  "scope": {
+    "ok": true,
+    "notes": "git status shows no tracked file modified; the target's untracked files are the dispatched Lean file and this directory. The other untracked paths belong to other targets and loops."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZLineChart.lean:1794",
+      "what": "The docstring of adsBTZ_lineChart_both presents it as l.1376-1377 « read on the link », but the statement is purely topological (type of L, open embedding, image, image of the singular line) and does not tie the type to ℬ. It stays true with .btzPast and .btzFuture exchanged: the homeomorphism of ℬ ≃ₜ 𝕊² × ℝ given by h ↦ -h exchanges {x₀ > -1} with {x₀ < 1} and c with c₊. The past/future content is only in the reading clauses of adsBTZ_lineChart, lineHomeo_eq_mk_iff and lineHomeo_reads_kConeChart. (By hand, not compiled.)",
+      "fix": "Add to the docstring that this corollary keeps only the topological clauses and that the type is tied to ℬ by the reading clause of adsBTZ_lineChart; or add that reading clause to both halves of the statement."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZLineChart.lean:1504",
+      "what": "The docstring of lineHomeo_reads_kConeChart says « a continuous map f to E »; the statement gives only ContinuousAt f z₀. The module header (l.59) has it right.",
+      "fix": "Write « a map f to E, continuous at the point »."
+    }
+  ]
+}

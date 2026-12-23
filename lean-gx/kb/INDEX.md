@@ -1029,3 +1029,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1024](entries/1024-a-type-proved-at-one-apex-link-holds-at.md) | pattern | A type proved at one apex link holds at every link by IsApexLink.linkType_eq |
 | [1025](entries/1025-an-embedded-open-interval-plus-one-point.md) | pattern | An embedded open interval plus one point, compact, is a circle: circle_of_arc |
 | [1026](entries/1026-bdpiece-and-band-each-exist-twice-in-the.md) | pattern | bdPiece and band each exist twice in the pospos files: open the namespaces with hiding |
+| [1027](entries/1027-to-map-into-adsbtzspace-go-through-adsbt.md) | pattern | To map into AdSBTZSpace go through adsBTZClass, not a representative in W̄ |
+| [1028](entries/1028-a-map-from-a-a-1-0-is-a-quotient-map-by.md) | pattern | A map from [a, a+1] × [0, π] × ℝ₊ is a quotient map by composing with r • v(s, t), v ≠ 0 |
+| [1029](entries/1029-for-the-structure-on-combine-linehomeo-r.md) | pattern | For the structure on ℬ combine lineHomeo_reads_kConeChart, exists_isIso_adsBTZ and isIso_adsBTZRegularHomeo |
