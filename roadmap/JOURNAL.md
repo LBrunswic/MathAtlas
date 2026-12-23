@@ -2945,3 +2945,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 9ea5d0fe, ledgers 442d7cfb
 - wall time: 13:38–14:42; agents in parallel: 3
 - next: planning run: no ready closer target of bbs
+
+## 2026-12-23 15:00 · plan (fifty-ninth of bbs)
+- roadmap-planner: N66 of papers/bbs/NOTES-3+1.md; 9 new targets, seven planned ones corrected (T-bbs-cycle-return was true but useless to its consumer; T-bbs-ds-shapes-tachyon had a wrong route; T-bbs-leaf-ends-general an instance that depended on a later target).
+- bbsprop:hypdegree0: « BTZ-like » is used only by the route; the printed proposition with light-like points compiles in a probe (T-bbs-hypdegree0-lightlike).
+- bbsprop:hyphyp with tachyons: a direct proof along one leaf in the convention of record, by hand (N66 § 3), not in Lean.
+- promoted: T-bbs-cauchy-printed, T-bbs-misner-near, T-bbs-ads-photon-data, T-bbs-s7-particle-printed. T-bbs-ads-btz-metric waits for the archive of its source (arXiv hep-th/9204099v3).
+- rulings proposed in N66 § 8, to be recorded with the targets that need them.
+- next: wave of 3: T-bbs-hypdegree0-lightlike, T-bbs-tachyon-passage, T-bbs-leaf-ends-general (active)
