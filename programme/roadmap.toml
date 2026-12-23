@@ -3127,13 +3127,14 @@ kind = "localisation"
 model = "flrw"
 provides = ["globally_hyperbolic"]
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 6
 depends = ["T-abs-flrw-type", "T-lor-metric-causality", "T-lor-warped-product"]
 evidence = "Sources in references/sbierski/text/sbierski2023c.txt. Prop 3.1 (:477): 'Let d ≥ 2. Any (d + 1)-dimensional FLRW spacetime as defined in the introduction is future one-connected', proved through the conformal class. Prop 3.6 (:704–741): its first claim (:729–736) uses the absence of particle horizons and diam S^d = π; its second claim follows (:737–739); and it 'remains true if we replace the spatial geometry of constant positive curvature by any compact spatial geometry' (:742). KB note references/sbierski/notes/sbierski2023c.md (i)(d): 'a statement about the conformal/causal structure only'. FLRW is globally hyperbolic, and its slices {t₀} × S^d are Cauchy surfaces. Model 'flrw' is the smooth metric −dt² + a(t)² g_{S^d}, so the target sits in DEC-147's package (OQ-100), behind T-lor-metric-causality. It provides future_one_connected, a ladder node, together with (A) and (B), which are T-abs-flrw-type's named hypotheses and not nodes. With T-loc-c0-past-boundary-chart it closes Thm 1.5. Planned. 2026-12-23: the package exists (lean-lorentz, 763b1eea; DEC-307): OQ-100 no longer blocks, and lean-lorentz is the directory, not a placeholder. It waits on T-lor-metric-causality. 2026-12-23 (planning run after the wave of 6): the metric −dt² + a(t)² g_{S^d} is an instance of T-lor-warped-product (ready), on which it now depends. 2026-12-23 (planning run after the wave of 8): unchanged; its one-connectedness (Prop 3.1) is another case of T-lor-warped-sphere-homotopy, B = ]0, ∞[ with -dt². 2026-12-23 (planning run after the wave of 9): rescoped and ready: Prop 3.1 is now T-loc-flrw-one-connected. What stays: (1) every slice {t₀} × F, F compact, is a Cauchy surface and M is globally hyperbolic, for any positive scale factor, by Lorentz.HasBoundedFibres over the line of t, the displacement on F along ≤ being at most ∫dt/a, as in Lorentz/InteriorReach/Cauchy.lean; (2) Prop 3.6, both claims: if ∫₀ dt/a = ∞, any two points of S^d are joined by a curve of length π, run at speed below 1/a, so I⁻(x) contains a slice, and the chronological futures of the points of a past inextensible chronal curve cover M, t tending to 0 along it by (1). In the form (A), (B) that not_pastBoundaryChart_of_flrwType takes. For S^d; a compact connected Riemannian F if it costs nothing."
 added = "2026-11-28"
 proposed_by = "programme-planner (planning run after wave 49, 2026-11-28: the layer 3 of T-abs-flrw-type)"
+commit = "35714207"
 
 [[target]]
 id = "T-pkg-smooth-lorentz"
@@ -5712,12 +5713,13 @@ kind = "localisation"
 model = "flrw"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 6
 evidence = "2026-12-23: references/sbierski/text/sbierski2023c.txt:477. Two steps, both short. Lorentz.WarpedProduct.isFutureOneConnected_of_line reduces S^d, d ≥ 2, to (0, ∞) × ℝ with -dt² + a(t)² dθ². There a timelike curve, parametrised by t, is a function θ with a(t)|θ′| < 1, a convex condition, and the convex combinations of two such functions with the same ends are the homotopy; the change of parameter is a timelike homotopy (Lorentz.ExteriorOneConnected). The case K = +1 only; the paper's K = 0, -1 are not needed by Theorem 1.5. Printed notion of Def 2.13; the ladder's node follows with T-lor-chronal-polygons, so provides is empty."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 9)"
+commit = "a9b82cf1"
 
 [[target]]
 id = "T-abs-boundary-chart-two-causalities"
@@ -5735,6 +5737,21 @@ proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 
 commit = "5f571a18"
 
 [[target]]
+id = "T-abs-flrw-confined"
+title = "The FLRW-type obstruction with chronal homotopies of the chart's one curve in place of future one-connectedness, for two causalities; its time reversal"
+stream = "abstract"
+kind = "abstract"
+uses = ["causally_arc_connected"]
+package = "lean-causal"
+status = "dropped"
+owner = "closer"
+priority = 6
+depends = ["T-abs-boundary-chart-two-causalities"]
+evidence = "2026-12-23: added by the master from the audit of T-loc-flrw-causal (its plan_review and lean_for_the_plan). The abstract proof deforms only one curve, the vertical line of the chart, which is smooth; asked for that curve only, the hypothesis is given by future one-connectedness in Sbierski's sense (IsFutureOneConnected, piecewise C^k timelike curves; Lorentz.TimeOrientation.IsFutureOneConnected.exists_chronalHomotopy, written there for layer 3), so Theorem 1.5 of 2312.07443 does not need T-lor-chronal-polygons. The proof is written there (not_pastBoundaryChartData_of_isOpenEmbedding_of_confined, about 175 lines, compiled, read by nobody else); the time reversal is not. 2026-12-23: dropped the same hour: T-lor-chronal-polygons is proved, so closed FLRW spacetimes are future one-connected in ETT's sense and the present theorem applies as it is. The module written in the audit stays there as text."
+added = "2026-12-23"
+proposed_by = "master, from the audit of T-loc-flrw-causal"
+
+[[target]]
 id = "T-loc-c0-boundary-graph"
 title = "The past boundary of a globally hyperbolic spacetime in a C⁰-extension is locally a Lipschitz graph (Sbierski 1711.11380, Prop 2.2; 2312.07443, Prop 2.1), time reversed"
 stream = "localisation"
@@ -5742,7 +5759,7 @@ kind = "localisation"
 model = "C0"
 provides = []
 package = "lean-lorentz"
-status = "ready"
+status = "active"
 owner = "closer"
 priority = 7
 evidence = "2026-12-23: references/sbierski/text/sbierski2017proof.txt:114-265, with its proof. For p̃ in ∂⁻ι(M) and δ > 0: a chart onto a box with |g̃ - m| < δ, in which {x₀ > f(x)} lies in ι(I⁻(Σ)), the graph of f lies in the boundary, f is Lipschitz and the graph achronal. The chart along the timelike curve is Lorentz.Metric.exists_nearMinkowskiChart_of_curve. The rest is one argument used three times: f < ε₀, f Lipschitz, the graph achronal, each by a timelike segment that would give an inextendible timelike curve of M that stays in I⁻(Σ) and misses Σ; and the sweep by parallel segments of Figure 2, which keeps the segment inside ι(M). The cones of Lorentz.C0ConeSandwich.Cones (5/8, 5/6) replace the constants -1/2, -2. The past boundary of Def 1.3 is to be defined first, by a smooth timelike curve, for Lorentz.TimeOrientation.IsCkExtension, with no orientation of M̃; Lemma 2.17 is in Lean and gives ∂⁺ ∪ ∂⁻ ≠ ∅. Hardest step of the direction: the sweep, where the text says « see Figure 2 »."
@@ -5760,8 +5777,8 @@ package = "lean-lorentz"
 status = "planned"
 owner = "closer"
 priority = 7
-depends = ["T-abs-boundary-chart-two-causalities", "T-loc-flrw-one-connected", "T-loc-flrw-causal", "T-lor-chronal-polygons", "T-loc-c0-past-boundary-chart"]
-evidence = "2026-12-23: The assembly: an extension with a past boundary point gives a past boundary chart (T-loc-c0-past-boundary-chart); FLRW is future one-connected (T-loc-flrw-one-connected with T-lor-chronal-polygons) and has (A) and (B) (T-loc-flrw-causal); the abstract theorem excludes the chart (T-abs-boundary-chart-two-causalities). Scale factor of class C², a → 0 at 0 as printed (say if it is not used). Instances: a(t) = t, for which ∫₀ dt/a diverges; a(t) = t^(2/3) of Lorentz/WarpedProduct/Examples.lean has particle horizons and is not one. The paper is not ledgered (T-pkg-sbierski-flrw), so no row is marked."
+depends = ["T-lor-chronal-polygons", "T-abs-boundary-chart-two-causalities", "T-loc-flrw-one-connected", "T-loc-flrw-causal", "T-loc-c0-past-boundary-chart"]
+evidence = "2026-12-23: The assembly: an extension with a past boundary point gives a past boundary chart (T-loc-c0-past-boundary-chart); FLRW is future one-connected (T-loc-flrw-one-connected with T-lor-chronal-polygons) and has (A) and (B) (T-loc-flrw-causal); the abstract theorem excludes the chart (T-abs-boundary-chart-two-causalities). Scale factor of class C², a → 0 at 0 as printed (say if it is not used). Instances: a(t) = t, for which ∫₀ dt/a diverges; a(t) = t^(2/3) of Lorentz/WarpedProduct/Examples.lean has particle horizons and is not one. The paper is not ledgered (T-pkg-sbierski-flrw), so no row is marked. 2026-12-23 (audit of T-loc-flrw-causal, its plan_review): either T-lor-chronal-polygons or homotopies of the chart's one curve would do; the first is proved, and stays in depends. Also missing: extensions of a C² metric (IsCkExtension asks a smooth one on M: a new structure, the marks rest on the present one), the past boundary of Def 1.3 and « past C⁰-inextendible » of Def 1.4, the agreement of the chronologies of M and of the chart above the graph (agreeSet, exists_lift)."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 9)"
 
