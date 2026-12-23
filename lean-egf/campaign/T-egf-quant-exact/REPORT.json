@@ -1,0 +1,185 @@
+{
+  "package": "T-egf-quant-exact",
+  "target": "T-egf-quant-exact",
+  "files": [
+    "scaffold/EGFScaffold/Quant/Exact.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "build_checks": {
+    "warningAsError": "taskset -c 0-11 lake env lean -DwarningAsError=true scaffold/EGFScaffold/Quant/Exact.lean: clean",
+    "lake_build": "taskset -c 0-11 lake build EGFScaffold.Quant.Exact: succeeded, no EGF.* or Mathlib module rebuilt",
+    "axioms": "#print axioms on all 45 declarations, beside `import EGF`: [propext, Classical.choice, Quot.sound] only; no sorryAx, no native_decide, no named Prop",
+    "name_clashes": "imports beside `import EGF`; grep of the new names against EGF/** and scaffold/**: none"
+  },
+  "labels": [
+    {
+      "label": "def:universal_family",
+      "tex_lines": [
+        249,
+        252
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "EGF.isFlowMatching_ac_part",
+        "EGF.transfer_add_const",
+        "EGF.bind_restrict_of_invariant",
+        "EGF.isKernelErgodic_of_oneSidedGap",
+        "EGF.greenSol",
+        "EGF.greenSol_eq_iff",
+        "EGF.norm_greenSol_le",
+        "EGF.greenSol_sub_transfer",
+        "EGF.leastMass",
+        "EGF.greenSol_add_leastMass_nonneg",
+        "EGF.leastMass_le",
+        "EGF.leastMass_ne_top_iff",
+        "EGF.outflow_density_eq",
+        "EGF.isFlowMatching_greenSol_add",
+        "EGF.leastMass_le_outflow",
+        "EGF.integral_densityDiff",
+        "EGF.densityDiffL2",
+        "EGF.coeFn_densityDiffL2",
+        "EGF.ac_part_div_add_one_le_expectedTau",
+        "EGF.exists_lintegral_stopTime_eq_leastMass",
+        "EGF.iInf_lintegral_stopTime_eq",
+        "EGF.exact_outflow_theory",
+        "EGF.leastMass_restrict",
+        "EGF.ae_toReal_rnDeriv_le",
+        "EGF.memLp_densityDiff_of_le",
+        "EGF.topToTwo",
+        "EGF.coeFn_topToTwo",
+        "EGF.topToTwo_injective",
+        "EGF.topToL2Zero",
+        "EGF.coe_topToL2Zero",
+        "EGF.memLp_top_topToL2Zero",
+        "EGF.abs_transfer_le",
+        "EGF.exists_lower_bound_greenSol",
+        "EGF.exists_source_without_exact_outflow",
+        "EGF.not_isUniversalFamily_of_policy",
+        "EGF.egfKernelConst_exists_source_without_exact_outflow",
+        "EGF.minimalMoves_exists_source_without_exact_outflow",
+        "EGF.minimalMoves_iInf_stopTime_eq_top",
+        "EGF.hasSum_pow_apply_ringInverse",
+        "EGF.minimalMoves_series_not_liftable",
+        "EGF.minimalMoves_eps_universal_not_exact",
+        "EGF.MinimalMovesUniversalityExact",
+        "EGF.not_minimalMovesUniversalityExact",
+        "EGF.not_universalityExactCone_torus",
+        "EGF.minimalMoves_exact_instance"
+      ],
+      "hypotheses": [
+        {
+          "paper": "(no paper statement) lambda a probability, pi Markov, lambda pi = lambda, one-sided gap c < 1 of the transfer on L2_0",
+          "here": "carried",
+          "note": "used in (1)-(4); minimalMoves_l2_inverse discharges it on T^2"
+        },
+        {
+          "paper": "(no paper statement) F_init, F_term probabilities with densities in L2",
+          "here": "weakened",
+          "note": "finite, << lambda, equal mass (forced by flow matching), only the difference phi in L2"
+        },
+        {
+          "paper": "(no paper statement) outflows finite and << lambda",
+          "here": "weakened",
+          "note": "existence, the lower bound m*, the least E(tau) and (4) range over every finite outflow, singular part allowed (isFlowMatching_ac_part); only the density formula (2) needs F_out << lambda"
+        },
+        {
+          "paper": "(no paper statement) (4) f_init bounded, >= 0, integral 1, uniform target",
+          "here": "carried",
+          "note": "strengthened: |f_init - 1| <= delta everywhere, for any delta > 0"
+        },
+        {
+          "paper": "(no paper statement) (4) no bounded inverse of I - L on bounded mean-zero functions",
+          "here": "added",
+          "note": "explicit hypothesis hno of the general exists_source_without_exact_outflow only; discharged by the graduated not_exists_transfer_linfty_inverse for EGF kernels with constant weights and small sets, hence on T^2"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "C-18 is confirmed and its refutation is carried to EGF's own family on T^2: with the minimal four moves, uniform weights and any fixed translations b, the affine toroidal family of the L2 model is eps-universal and NOT universal in the sense of Definition 3.2 as printed (main.tex:250-251), for bounded densities and the uniform target, although the policy has the L2 gap 23/2640 (minimalMoves_eps_universal_not_exact; the exact statement is the Prop MinimalMovesUniversalityExact beside not_minimalMovesUniversalityExact). Non-constructive: no f_init is exhibited.",
+        "v2 (c48e1dd) l.279, Definition 3.2 in its eps form, is not touched. C-18's applied text needs no change.",
+        "v2 l.906 ('summable L2-mixing with lambda-hat = lambda gives the outflow as a convergent series') and l.805 ('under which ... the outflow is a convergent series', C-56's applied text) are false if 'the outflow' means an exact non-negative outflow: on T^2 the series of densities converges in L2 to G phi, but for some bounded densities no finite multiple of lambda makes the sum non-negative (minimalMoves_series_not_liftable). They hold if 'the outflow' means the eps-exact outflows made of lifted partial sums, which is what the remark l.921 constructs; l.921 itself ('its partial sums, lifted by a multiple of lambda, give the outflow directly') is right in that reading, the multiple depending on the partial sum and diverging for such pairs. AUDIT-1 reads both sentences as a wording matter, not a refutation; it goes to the planner.",
+        "v2 l.770 (C-39's applied text): its statements on partial sums and on the series' sum being a fixed point of the flow operator are not refuted; the sum is a signed fixed point. The future-work sentence 'Future work could develop a DEQ-EGF, where f_out* is implicitly obtained as a fixed point' is a proposal, not a claim, so it is not refuted, but its object need not exist: for the f_init of (4) no non-negative finite fixed point exists. A DEQ-EGF needs m* < infinity (then the lift by m*) or an eps-truncation.",
+        "v1 main.tex:664 ('f_out* can be obtained as a fixed point of a flow operator') is refuted for exact non-negative outflows in general, by the same theorem; C-39 already replaced it."
+      ],
+      "questions": [
+        "The paper's affine toroidal family is parameterized by the translations as well (main.tex:288). The refutation is for fixed translations, f_init depending on them; whether one f_init defeats all translations (or trainable weights) at once is not settled here."
+      ]
+    }
+  ],
+  "plan_map": {
+    "(1) ergodicity": [
+      "EGF.isKernelErgodic_of_oneSidedGap"
+    ],
+    "(2) density": [
+      "EGF.greenSol",
+      "EGF.greenSol_eq_iff",
+      "EGF.norm_greenSol_le",
+      "EGF.outflow_density_eq"
+    ],
+    "(3) existence and minimum": [
+      "EGF.isFlowMatching_ac_part",
+      "EGF.isFlowMatching_greenSol_add",
+      "EGF.leastMass",
+      "EGF.leastMass_ne_top_iff",
+      "EGF.leastMass_le_outflow",
+      "EGF.ac_part_div_add_one_le_expectedTau",
+      "EGF.exists_lintegral_stopTime_eq_leastMass",
+      "EGF.iInf_lintegral_stopTime_eq",
+      "EGF.exact_outflow_theory"
+    ],
+    "(4) closed graph": [
+      "EGF.exists_source_without_exact_outflow",
+      "EGF.egfKernelConst_exists_source_without_exact_outflow",
+      "EGF.minimalMoves_exists_source_without_exact_outflow",
+      "EGF.minimalMoves_iInf_stopTime_eq_top",
+      "EGF.minimalMoves_series_not_liftable"
+    ],
+    "(4) consequences": [
+      "EGF.not_isUniversalFamily_of_policy",
+      "EGF.minimalMoves_eps_universal_not_exact",
+      "EGF.MinimalMovesUniversalityExact",
+      "EGF.not_minimalMovesUniversalityExact",
+      "EGF.not_universalityExactCone_torus"
+    ],
+    "instance with an exact outflow and m* > 0": [
+      "EGF.leastMass_restrict",
+      "EGF.minimalMoves_exact_instance"
+    ]
+  },
+  "corrections": {
+    "C-18": "confirmed; EGF.minimalMoves_eps_universal_not_exact can join its refutations (one policy: uniform weights, fixed translations)",
+    "C-56": "wording of v2 l.805: with the planner (AUDIT-1)",
+    "C-29": "wording of v2 l.906: with the planner (AUDIT-1)",
+    "C-39": "applied text (v2 l.770) not refuted; caveat on the DEQ-EGF sentence"
+  },
+  "extra_decls": [
+    "EGF.isFlowMatching_ac_part",
+    "EGF.transfer_add_const",
+    "EGF.bind_restrict_of_invariant",
+    "EGF.abs_transfer_le",
+    "EGF.ae_toReal_rnDeriv_le",
+    "EGF.memLp_densityDiff_of_le",
+    "EGF.topToTwo",
+    "EGF.topToL2Zero",
+    "EGF.hasSum_pow_apply_ringInverse"
+  ],
+  "kb_proposals": [
+    "The singular part of a finite flow-matching outflow is an invariant measure and its part << lambda is already flow matching (isFlowMatching_ac_part): `F_out << lambda` can be dropped from existence and minimum statements.",
+    "Closed graph on L-infinity without the mean-zero subspace: precompose with u -> u - int u (topToL2Zero : Lp top ->L L2Zero) and use LinearMap.continuous_of_seq_closed_graph; test limits in L2 through the injective topToTwo.",
+    "Neumann series on L2Zero: state it for an abstract Banach space first; summable_geometric_of_norm_lt_one does not unify the operator norm on L2Zero -> L2Zero directly."
+  ],
+  "notes": "Not marked: the label is certified in EGF/UniversalFamily.lean in its corrected form of record. Imports only graduated modules (EGF.Quant.Stopping, EGF.Quant.LInfty, EGF.SpectralGap.Relations, EGF.SpectralGap.BurgerTorus, EGF.ToriMinimal, EGF.DefEGF, EGF.Alpha.Dirichlet). When graduating, EGF.lean needs `import EGF.Quant.Exact`. Nothing ported from GFNBounds.",
+  "round": 2,
+  "audit_response": {
+    "audit": "AUDIT-1.json (minor)",
+    "1": "added EGF.exists_lintegral_stopTime_eq_leastMass (attainment when m* < infinity); iInf_lintegral_stopTime_eq now uses it; four docstrings cite it",
+    "2": "Rost remark restricted to two laws << lambda of a chain ergodic for the invariant lambda, Satz 2 and 2a",
+    "3": "'No finite outflow is excluded, << lambda or not'; SCOPE states the infinite case (infinity * lambda trivial, main.tex:161 asks a finite outflow, sigma-finite case by hand only)",
+    "4": "'(not stated in Lean)' appended to the diverging-lifts remark",
+    "5": "'the L2 model at fixed translations b'; caveat on the free-translation family of main.tex:288 in both docstrings",
+    "cross_reference": "isFlowMatching_ac_part cites IsEGFPolicy.bind_lebesgue_parts",
+    "question_dropped": "v2 l.805 / l.906"
+  }
+}

@@ -80,3 +80,6 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0071](entries/0071-quant-linfty.md) | pattern | No L-infinity theory for EGF kernels: total variation 1 from every point at every step, no bounded inverse, beside an L2 gap |
 | [0072](entries/0072-sg-gabber-galil.md) | pattern | The exact norm sqrt(3)/2 on the torus for shears by m, m' with abs(m m') >= 4, by weighted AM-GM, sharp at zero translations |
 | [0073](entries/0073-sg-estimator-sphere.md) | pattern | The spectral-gap estimator on the sphere: density from traces, radius bounds from a two-term recurrence, kernel costs |
+| [0074](entries/0074-alpha-conductance.md) | pattern | Edge-symmetric conductances: an explicit reversible invariant measure and the gap 1 - (a/A)(1 - r), the softmax form |
+| [0075](entries/0075-quant-exact.md) | pattern | Exact outflows: the Green solution, the least mass, and by the closed graph a bounded source with none on the torus |
+| [0076](entries/0076-quant-families.md) | pattern | Quantitative universality family by family: one rate constant K per policy, the ablation's torus families, the sphere conditionally |

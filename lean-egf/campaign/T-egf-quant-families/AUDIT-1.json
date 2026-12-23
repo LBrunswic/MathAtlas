@@ -1,0 +1,28 @@
+{
+ "target": "T-egf-quant-families",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file": "scaffold/EGFScaffold/Quant/Families.lean",
+ "labels": [
+  {"label": "theo:universality_tori", "faithful": true, "marked_correctly": true, "notes": "Not marked, status partial: a quantitative form at listed families of T^2, constant weights 1/p, every translation. The outflow is an arbitrary finite measure << lambda, not one of the paper's scalar head: not disclosed (finding 2)."},
+  {"label": "theo:universality_sphere", "faithful": true, "marked_correctly": true, "notes": "Not marked, status partial. Every conclusion carries a NormGap/PowContraction or BourgainGamburdTheorem1/BourgainGamburdNorm as a visible hypothesis; the named Props give only an existential C. Same disclosure gap on the scalar head."}
+ ],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard", "notes": "lake env lean -DwarningAsError=true clean; lake build EGFScaffold.Quant.Families succeeds; #print axioms on the 57 theorem/def/instance declarations: exactly propext, Classical.choice, Quot.sound."},
+ "findings": [
+  {"severity": "minor", "where": "scaffold/EGFScaffold/Quant/Families.lean:804 (also :44-:53 with :34, and :635)", "what": "K = N0/(1 - c) is said of every family, ST2 included. For ST2 the theorems use 152192/51 = 2984.157, a strict upper bound of 2/(1 - sqrt(1 - 51/38048)) = 2983.157. So conjunct 8 of ablation_quantitative_universality is slightly weaker than the plan's ceiling form (at ||phi||_2/eps = 300: 17021 against 17016). REPORT.json deviations disclose it; the docstring of :801-805 says the opposite, and :635 announces a rate 2/(1 - sqrt ...) that ablST2_hasQuantRate does not state.", "fix": "State ST2's rate at 2/(1 - Real.sqrt (1 - 51/38048)) and derive 152192/51 by HasQuantRate.mono. The exact form was checked in a probe: TorusFamily.hasQuantRate ablST2_valid ... two_pos (lt_of_le_of_lt sqrt_ablST2_le (by norm_num)) (ablST2_paper b).1, then exact_mod_cast. Or only correct :804, :635 and the table: 'K = N0/(1 - c), for ST2 the rational upper bound 152192/51'."},
+  {"severity": "minor", "where": "scaffold/EGFScaffold/Quant/Families.lean:59-65", "what": "The checklist has no row for the scalar head f*_out. The paper's family parameterizes f*_out by a model (main.tex, after eq. forward_policy; Theorem 3.4 asks the set of f*_out dense in L2(lambda)); here the outflow is any finite measure << lambda, and no L2 density is claimed, while :65 marks universality as 'strengthened conclusion'. EGF/Quant/Universality.lean discloses the L2 point in its own checklist.", "fix": "Add a row: 'scalar head f*_out, f_out in L2(lambda) | changed: some finite F_out << lambda, not claimed in L2(lambda) nor in a given model class', and the same line in REPORT.json hypotheses for both labels."},
+  {"severity": "minor", "where": "scaffold/EGFScaffold/Quant/Families.lean:292-293", "what": "The docstring of interp_pow_le_exp says 'for 0 <= c, 0 <= w'; the theorem has no hypothesis on w and needs none.", "fix": "Write 'for 0 <= c and every real w'."}
+ ],
+ "checks": {
+  "table": "Recomputed at 30 digits, T + 1 = N0 ceil(log 300 / log(1/c)): 40, 264, 530, 652, 796, 1061, 1962, 17010, all least; K 7.464, 46.627, 93.255, 114.783, 139.882, 186.510, 344.348, 2984.157; E tau <= 10(T+1) + 1 + 1/200 on every row. 655 = ceil((2640/23) log 300). 6521.005/(t+1) <= 1/100 iff t >= 652099.5, so 652100 is the least integer. ||phi||_2 <= sqrt(10 - 1) = 3.",
+  "definitions": "IsQuantSampler and HasQuantRate say what their docstrings say. K is fixed before F_init, F_term, M, eps; the outflow may depend on them. ||phi||_2 = 0 or <= eps: budget 0, and the defect <= ||phi||_2 <= eps. M < 1 is vacuous for lambda a probability. Vacuous at lambda = 0 (probe), harmless: every use has lambda a probability. Not trivial: not_hasQuantRate_of_invariant_set (defect >= 1 - lambda(E)) and ablT2Zero_not_hasQuantRate are correct.",
+  "mixture": "Correct: the defect is convex in the outflow, and (1-w)c^m + w c^(m+1) <= exp(-(1-c)(m+w)). Not needed for N0 = 1; for N0 = 2 the bound for a truncated outflow of ceil(2x) terms can lose a step, so this proof needs it. HasQuantRate.ceil recovers the planned ceiling form, with eps/2 in place of eps.",
+  "side": "The constants are those of ablXX_bounds, ablST2_paper, burgerMoves_normGap_sqrt_three on the complex Markov operator, for every b, carried to the real transferOp0 by norm_markovOp0_pow_complex, transferOp0 = adjoint, norm_adjoint_pow. The kernel is torusUniformKernel, the paper's with weights 1/p.",
+  "sphere": "sphereProb = sphereVolume(univ)^-1 sphereVolume; the power contraction is invariant under rescaling (mixingCoeff_smul_le at unit-norm phi, then the square root). so3Pair and Haar2 use N0 = 2 (sphPair_bounds, sphHaar2_bounds).",
+  "consistency": "minimalMoves_quantitative_universality has the same constant 2640/23 for truncatedOutflow at every admissible T; the new file states budget, termination and truncation: consistent, not a duplicate. No docstring of EGF/Quant/Universality.lean or EGF/Quant/Stopping.lean becomes stale.",
+  "reproofs": "No library or Mathlib theorem re-proved beyond one-line numerics. Length 1104 lines against 450-650, disclosed in REPORT.json.",
+  "plan": "No planned form is claimed false. The deviations listed in REPORT.json match the plan's text. T-egf-sg-cited-kesten is 'ready', not graduated, as said.",
+  "quotes": "main.tex:291, :305, :496 verbatim or correctly located; :317-328 correct.",
+  "scope": "git status shows no path attributable to this closer outside its file and its campaign directory."
+ }
+}

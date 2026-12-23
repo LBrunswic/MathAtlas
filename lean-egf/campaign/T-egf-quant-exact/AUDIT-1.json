@@ -1,0 +1,92 @@
+{
+ "target": "T-egf-quant-exact",
+ "package": "T-egf-quant-exact",
+ "round": 1,
+ "auditor_round": 1,
+ "file": "scaffold/EGFScaffold/Quant/Exact.lean",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial, SCOPE says why. Quote of main.tex:250-251 verbatim, line numbers right. Planned statements (1)-(4) are all present and none is weakened; existence, the lower bound and (4) are stronger than planned (every finite outflow, not only << lambda)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true clean; lake build EGFScaffold.Quant.Exact ok; #print axioms on all 44 declarations beside `import EGF`: [propext, Classical.choice, Quot.sound]; no name clash. The only occurrence of 'sorry' is the docstring heading."
+ },
+ "checks": {
+  "direction": "greenSol inverts 1 - transferOp0, the action f -> d((f lam)pi)/dlam on L2_0; IsFlowMatching (F_init + F_out pi = F_term + F_out) gives f_out - L f_out = phi. Transfer, not Markov operator.",
+  "leastMass": "eLpNorm at top of max(-G phi, 0), the ess sup of the negative part. Finite iff G phi is a.e. bounded below; both directions proved.",
+  "existence": "The iff ranges over every finite outflow: isFlowMatching_ac_part splits off the singular part (pi-invariant) and only needs F_init, F_term << lam. Only the density formula (2) is restricted to F_out << lam, and says so.",
+  "least_tau": "The infimum over generative flows with policy pi that are flow matching; infinity over the empty set, equal to m*/F_init(S) + 1 with m* = infinity. Outflows with a singular part are handled (ac_part_div_add_one_le_expectedTau). Attainment is not in the statement: finding 1.",
+  "closed_graph": "Sources 1 + t psi, t = delta/(M+1), psi the truncated representative of a bounded mean-zero y: measurable, >= 0, within delta everywhere, integral 1. An exact outflow for each gives G y bounded below; applied to u and -u (centred), G is bounded on centred L-infinity functions. The operator u -> G(u - int u) on L-infinity has a closed graph (limits compared in L2 through the injective inclusion), hence is bounded; at u = f - Lf (bounded, by abs_transfer_le) it returns f, contradicting not_exists_transfer_linfty_inverse. Centring replaces the planned closed subspace.",
+  "quantifiers": "For all b and all delta > 0 there is f_init (depending on b and delta) such that no finite measure is an exact outflow to lambda. On T^2 no hypothesis is left. Dependence on b is disclosed.",
+  "definition": "IsFlowMatching and IsUniversalFamily are the library's (EGF/Defs.lean:139, :325), the ones exact_universality_fails refutes. GenerativeFlow requires a finite outflow, as main.tex:161 does ('a finite non-negative measure').",
+  "infinite_outflows": "By hand, not in Lean. (i) infinity * lambda solves the constraint for all F_init, F_term << lambda, so finiteness cannot simply be dropped. (ii) sigma-finite infinite outflows give nothing new here: let V >= 0, V < infinity a.e., V - LV = phi, and f = V - G phi. Then f- <= |G phi| is integrable and f- <= L f-, so f- is fixed and constant; f+ is then fixed, min(f+, k) >= L min(f+, k) with equal integrals, so each min(f+, k) is constant and V = G phi + const, which is integrable. On T^2 a singular part stays singular, the moves being lambda-preserving bijections. So the sources of (4) have no sigma-finite exact outflow either.",
+  "props": "not_isUniversalFamily_of_policy instantiates Definition 3.2 at F_term = lambda, F_init = f_init lambda, both probabilities with bounded density. MinimalMovesUniversalityExact quantifies over all families rich at b, hence is refuted by the fixed-translation L2 family; this does not refute the free-translation family of main.tex:288 (l2ToroidalModelFree), which SCOPE discloses. UniversalityExactCone is the graduated Prop, its hypotheses discharged on T^2.",
+  "instance": "Recomputed: F_init = lam + lam|B - lam|B pi >= 0 since lam|B pi <= lam; mass 1; <= 2 lam; the constraint holds with F_out = lam|B; G phi = 1_B - lam(B), and lam(B^c) > 0 gives m* = lam(B); inf E tau = 1 + lam(B). phi is not 0.",
+  "reproofs": "None found in EGF/ or Mathlib that should replace a lemma here. isFlowMatching_ac_part generalizes IsEGFPolicy.bind_lebesgue_parts (EGF/Alpha/Kozlov.lean:407) from invariant measures of EGF policies to flow-matching outflows of any kernel; a cross-reference would help."
+ },
+ "v2_sentences": [
+  {
+   "line": 805,
+   "quote": "the technical assumption of $L^2$-mixing summability, which universality does not need (...) but under which, for $\\lambda$ invariant and $\\widehat\\lambda=\\lambda$, the outflow is a convergent series (the remark after its proof), is more subtle",
+   "judgement": "ambiguous",
+   "why": "Exact reading: false (minimalMoves_series_not_liftable). Epsilon reading, the natural one since the outflow of Theorem B.1 is epsilon-exact and the sentence cites the remark: right in substance, loose in wording, the outflow being a lifted partial sum and not the series."
+  },
+  {
+   "line": 906,
+   "quote": "summable $L^2$-mixing with $\\widehat\\lambda=\\lambda$ (...) gives the outflow as a convergent series (see the remark after the proof)",
+   "judgement": "ambiguous",
+   "why": "Same as l.805; it directly follows Theorem B.1, which favours the epsilon reading."
+  },
+  {
+   "line": 921,
+   "quote": "the series ... then converges absolutely in $L^2(\\lambda)$, and its partial sums, lifted by a multiple of $\\lambda$, give the outflow directly",
+   "judgement": "true",
+   "why": "Bounded densities make each partial sum bounded, and the defect tends to 0. The multiple depends on the partial sum: a single one for all of them would make G phi bounded below."
+  }
+ ],
+ "recommendations": [
+  "l.805 and l.906: a wording entry in corrections.toml, not a refutation and not a question to the author. v2 l.770 already has wording true in both readings ('obtained from the partial sums of a series'). l.906: 'gives the outflow from the partial sums of a convergent series'; l.805: 'the outflow is obtained from the partial sums of a convergent series'. No edit at l.921 is needed.",
+  "C-18: add EGF.minimalMoves_eps_universal_not_exact to its refutations. It bears on Definition 3.2 and on l.238, which names affine maps on tori. The finding should say 'one policy: uniform weights, fixed translations'."
+ ],
+ "scope_check": "git status shows no tracked file modified; this closer's only paths are its Lean file and campaign directory. The other untracked paths belong to other targets.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/Exact.lean:530 (also :37, :566, :1128)",
+   "what": "'The least expected sampling time' is stated as an infimum only; the plan asks for the exact least value. It is attained when m* < infinity, but no statement says so.",
+   "fix": "Add a theorem: if leastMass != infinity there is F with F.policy = pi, F.IsFlowMatching Finit Fterm and int stopTime = leastMass / Finit univ + 1. The proof is the second branch of iInf_lintegral_stopTime_eq (lines 547-554); a probe of it compiled with standard axioms. Or write 'infimum' in the docstrings."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/Exact.lean:64-65",
+   "what": "The remark 'An exact stopping rule always exists between two laws of an ergodic chain' is false as written. For the atomic kernels of this file, a chain from a point mass stays in a countable set, so no stopping rule reaches lambda. Rost's Satz 2 is for laws << lambda (references/egf-spectral-gap/notes/rost1971markoff.md:35), and the stopping-time form is Satz 2a.",
+   "fix": "'between two laws << lambda of a chain ergodic for the invariant lambda (Rost's filling scheme, rost1971markoff Satz 2, 2a; ...)'."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/Exact.lean:981-982, SCOPE :57-71",
+   "what": "'No outflow is excluded from the quantifier: F_out is any finite measure' reads as covering infinite outflows, and SCOPE does not say what happens to them.",
+   "fix": "Replace by 'no finite outflow is excluded, << lambda or not'. Add to SCOPE: outflows are finite by definition (main.tex:161); infinity * lambda satisfies the constraint trivially; sigma-finite infinite outflows are not treated in Lean (checks.infinite_outflows shows by hand that they add none)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/Exact.lean:1023",
+   "what": "'Each partial sum is bounded, so the lifts it needs diverge' is true but is not part of the theorem.",
+   "fix": "Append '(not stated in Lean)', or prove it."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/Exact.lean:1076-1078",
+   "what": "'the minimal-move EGF family of record' overstates: the family of main.tex:288 has its translations as parameters (l2ToroidalModelFree), and this one fixes them.",
+   "fix": "'the minimal-move EGF family of the L2 model at fixed translations b'; in the docstring of MinimalMovesUniversalityExact (:1106) add that its refutation does not cover the free-translation family."
+  }
+ ]
+}
