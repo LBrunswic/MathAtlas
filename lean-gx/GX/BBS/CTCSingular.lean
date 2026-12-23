@@ -15,7 +15,9 @@ Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imports the stric
   « if » half for these, for every lifted singular HS-surface and every `κ`
   (`GX.LiftedSingularHSStructure.hasExtCCC_iff_offVertex`); the extended notion restricted to
   `Σ ∖ 𝒮` is HSCausal's `HasCCC` (`…hasExtRegCCC_iff_hasCCC`). The curves through the vertex are
-  not covered (target T-bbs-ctc-vertex).
+  not covered here; with the vertex clause read in `e(Σ)` no closed non-constant causal curve passes through
+  it (`GX.LiftedSingularHSStructure.isClosedOwnCurve_iff`, `GX.BBS.VertexOwnFutures`, `Σ` a lifted singular
+  HS-surface, every `κ`).
 
 > Let $\Sigma$ be a singular HS-surface. Then the singular AdS-manifold $e(\Sigma)$ contains closed
 > causal curves (CCC in short) if and only if the de Sitter region of $\Sigma$ contains CCC.
@@ -57,7 +59,7 @@ Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imports the stric
 |---|---|
 | `Σ` a singular HS-surface (l.1067) | ✓ a lifted singular HS-surface `IsLiftedSingularHSSurface S B` where a ray over `𝒮` is met (`not_isClosedCurve_ray` needs a local model at every `σ ∈ 𝒮`); the regular case for every lifted `B` |
 | every `κ` | ✓ (DEC-214); the paper's `κ = −1` included |
-| « `e(Σ)` contains CCC » (l.1067) | ⚠ reading: a closed causal curve of record (`IsClosedCurve (KLe κ)`) avoiding the vertex `Susp.O`; rays over `𝒮` allowed. The vertex: T-bbs-ctc-vertex |
+| « `e(Σ)` contains CCC » (l.1067) | ⚠ reading: a closed causal curve of record (`IsClosedCurve (KLe κ)`) avoiding the vertex `Susp.O`; rays over `𝒮` allowed. The vertex: `GX.BBS.VertexOwnFutures` |
 | « the de Sitter region of `Σ` contains CCC » (l.1068) | ⚠ reading DEC-272 (c) amended by DEC-275 (a): `HasExtCCC`, a closed non-constant `σ` with a closed continuous positive radius `r`, `[σ, r]` causal; on `Σ ∖ 𝒮` it is `HasCCC` (DEC-256 (b)), `hasExtRegCCC_iff_hasCCC` |
 | « projected along the radial directions » (l.1097) | ✓ `σ = dir ∘ Γ`, `r = Γ.r`, `Γ = [σ, r]` (`isExtCausalCurve_dir`) |
 
@@ -69,11 +71,13 @@ Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imports the stric
   through CTCOnlyIf's trapping, which reads the curve in regular cone charts along the whole
   curve). When `Γ` meets a ray over `𝒮`, nothing is shown about `σ = dir ∘ Γ` lying in the de
   Sitter region, at its singular or at its regular points: `HasExtCCC` does not mention the de
-  Sitter region, and no trapping through the rays over `𝒮` is stated.
+  Sitter region, and no trapping through the rays over `𝒮` is stated here. For `Σ` a lifted singular
+  HS-surface and every `κ`, `σ` lies in `dS²(Σ)`, singular points included:
+  `GX.LiftedSingularHSStructure.IsExtClosedCausalCurve.mem_dsPart` (`GX.BBS.VertexOwnFutures`).
 * **(b) The radius is closed** (DEC-275 (a)): with `r` free, a small loop `σ` in a hyperbolic disc
   and a fast increasing `r` would give an extended closed curve on every `Σ` with a regular point
   of `ℍ⁺` (N18 § 1), and the regular case would fail at a time-like line.
-* **(c) Not here.** The curves through the vertex (T-bbs-ctc-vertex); the « Moreover » (CTCVertex,
+* **(c) Not here.** The curves through the vertex (`GX.BBS.VertexOwnFutures`); the « Moreover » (CTCVertex,
   CTCOnlyIf); an instance of an extended *closed* causal curve through `𝒮` (none is built; the
   instance through `𝒮` is a non-closed extended causal curve). The singular branch of the « only
   if » (`isExtClosedCausalCurve_dir_of_meets_ray`, and that case of `hasExtCCC_of_isClosedCurve`)

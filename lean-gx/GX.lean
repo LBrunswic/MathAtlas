@@ -359,6 +359,9 @@ import GX.BBS.AdSPhotonLine
 import GX.BBS.HSPhotonCircles
 import GX.BBS.HSThierry
 import GX.BBS.HSThierryFull
+import GX.BBS.PhotonTurns
+import GX.BBS.HSEndsProjective
+import GX.BBS.VertexOwnFutures
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle

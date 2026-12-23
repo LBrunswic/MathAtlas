@@ -12,18 +12,17 @@ Target `T-bbs-degk` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx, DEC-192).
 `GX.Branched.Universality` (gx's branched coverings) and `GX.Spherical.TroyanovTriangle` (portly
 complements in `𝕊²`).
 
-* `bbsrem:degk` — `colI_v1.tex:1332` — partial (unmarked: the AdS sentence l.1335–1336 waits on
-  `T-bbs-q8`; « `k`-branched cover » and « constructed as » are readings, SCOPE (a)–(c)): the
-  assembly `GX.bbsrem_degk_link_hs`, from `GX.GammaLinkCircle.IsLiftedDev.exists_degree_two_cover`
+* `bbsrem:degk` — `colI_v1.tex:1332` — its first sentence (the label is marked in
+  `GX.BBS.PositiveDeflection`, which has the wedge sentence l.1335–1336, read on the link;
+  « `k`-branched cover » and « constructed as » are readings, SCOPE (a)–(c)): the assembly `GX.bbsrem_degk_link_hs`, from `GX.GammaLinkCircle.IsLiftedDev.exists_degree_two_cover`
   (every degree `2k` is a `k`-fold cover of a degree `2`), `…exists_kfold_cover_of_degree_two`
   (the `k`-fold cover of a degree `2` has degree `2k`), `…kfold_sign` and `GX.isHyperbolic_pow_iff`
   (type and sign kept), `GX.susp_kfold_branched_cover` (`𝔢` of the cover is a `k`-branched cover
   of `𝔢(L₁)`, branched exactly at the two apices for `k ≥ 2`), and the existence of both signs in
   every degree `GX.exists_spacelike_degree_two_mul`.
-* **`bbsrem:case_tachyons_see_remark`** (marked under DEC-227 (c)) — `colI_v1.tex:1466` — read, of
-  record under DEC-227 (c) (OQ-129 (c)), as the light-like case of `bbsrem:degk`'s link and HS
-  content (the printed wedge « turning `k` times around `c` » is AdS, not claimed here): the same
-  theorems at a light-like `p` (`0 ≤ Q(p)` covers both), and
+* `bbsrem:case_tachyons_see_remark` — `colI_v1.tex:1466` — the light-like case of `bbsrem:degk`'s
+  first sentence, on the link and in `HS²` (DEC-227 (c); the label is marked in `GX.BBS.PhotonTurns`,
+  which has the wedge « turning `k` times around `c` », read on the link, DEC-329): the same theorems at a light-like `p` (`0 ≤ Q(p)` covers both), and
   `GX.exists_lightlike_degree_two_mul` (positive and negative light-like singularities of every
   degree `2k`).
 
@@ -61,7 +60,7 @@ complements in `𝕊²`).
 | « `k`-branched cover » | ⚠ reading, SCOPE (a) |
 | « of a space-like singularity of degree `2` » | ✓ `L₁` at the same `p`, lifted holonomy `δ² g₁` |
 | `θ` oriented (the canonical orientation, l.729–731) | ✓ carried by the assembly (the sign needs it); the cover theorems take any `θ` |
-| « identifying `P₁` and `P₂` … a wedge turning `k` times around `c` » (l.1335–1336, l.1468) | ✗ not formalized: AdS, `T-bbs-q8` |
+| « identifying `P₁` and `P₂` … a wedge turning `k` times around `c` » (l.1335–1336, l.1468) | not here: read on the link in `GX.BBS.PositiveDeflection` (`GX.exists_tachyon_link_turns`) and `GX.BBS.PhotonTurns` (`GX.exists_photon_link_turns`) |
 
 ## SCOPE (disclosed)
 
@@ -87,8 +86,9 @@ complements in `𝕊²`).
   hyperbolic, resp. parabolic, element; a cyclic `Γ_p` would have no `k`-th root of its generator
   (argued). Proved: `Γ_p` is the image of the one-parameter group of boosts, resp. null rotations
   (OQ-122 (a)).
-* **(e) Not formalized:** the AdS sentences (l.1335–1336, l.1467–1469; `T-bbs-q8`, no AdS₃ at the
-  pin); the time-like case (not in the remark).
+* **(e) Not here:** the wedge sentences (l.1335–1336, l.1467–1469), read on the link in
+  `GX.BBS.PositiveDeflection` and `GX.BBS.PhotonTurns`; the AdS-spacetime glued from a wedge turning
+  `k` times is not built there either. The time-like case is not in the remark.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `ca2ad78`
 through `GX.BBS.IPm`.

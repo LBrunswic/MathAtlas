@@ -1,0 +1,373 @@
+{
+ "target": "T-bbs-vertex-own-futures",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The definition and the statements (1) to (4) are right, and the title is proved clause by clause. No printed causal curve is excluded and no curve against l.1040–1041 is admitted. The findings are on wordings, on a finding the ledger already has, and on the titles of the consumers.",
+ "further_round_needed": false,
+ "further_round_reason": "No declaration changes: every pair is on a docstring, the REPORT, the curation, the roadmap or a register.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "wording_note": "Yes, if applied exactly as written: lean_edits, report_edits, graduation (with the import in lean-gx/GX.lean), then master_text. The texts were written by this auditor and read by nobody else; a text that is changed needs a reader. DEC-331 occurs in lean_edits 1 and 2, report_edits 1 and 3, and master_text 1, 4 and 5. If the row is not recorded, leave out lean_edits 1 and 2 and report_edits 1 and 3 (the sha256 after is then another one) and replace the number elsewhere by « papers/bbs/NOTES-3+1.md N67 § 8 (b) ».",
+ "sha256": {
+  "file": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean",
+  "before": "bb11d9b2f3a52a7bdf38dfb1ad574fce1bc27f53a648f0e14239b22ef9c2692e",
+  "after_lean_edits": "2acedad119448c8a33535d888209296c72de400e701eb40776b07e8d72a5eb7e",
+  "graduated_note": "the rules of grad28.py change nothing in the text of this file: the graduated file has the same sha256",
+  "REPORT_before": "318b5cf313e21e7e366f81ccd60b183be7009d888b5181859c7de8032d82838f",
+  "REPORT_after": "99172890015ff69079e68330d525d7b953ab0b354930bb2c7fe9f32a605dc3d5"
+ },
+ "before_reading_the_file": {
+  "paper": "l.1026–1027: outside the singular points, a causal curve as usual. l.1029–1031: near a singular point x the model is e(Σ_x), and each point of Σ_x is the direction of a line from x. l.1032–1033: causal curves may cross an interaction or a space-like singular line, and may go for a while along a time-like or a light-like singular line. No condition is printed at the crossing. What the paper then says fixes it: l.1040–1041 (the future of x in e(Σ_x) is e(ℍ⁺), the past e(ℍ⁻)), l.1048 and l.1059 (no future at a future BTZ-like point; neither at a Misner point). So: along a time-like or light-like ray, monotone in the direction of time; never along a space-like ray; across it, yes; through the vertex, from the closed past cone to the closed future cone, along any two directions.",
+  "cases": [
+   [
+    "along a time-like ray from the vertex",
+    "admitted, time-like",
+    "exists_timelike_ray_from_vertex"
+   ],
+   [
+    "along the ray over a cuspidal point",
+    "admitted, causal, not in I⁺",
+    "exists_cuspidal_ray_from_vertex"
+   ],
+   [
+    "inside a space-like ray from the vertex",
+    "excluded, every κ",
+    "notMem_ownCausal_of_dsPart"
+   ],
+   [
+    "past ray to the vertex, then out along another ray",
+    "admitted: VClause compares no pair on the two sides of p₀, and none (vertex, ray point)",
+    "probe_concat, probe_through (compiled here)"
+   ],
+   [
+    "at the vertex for an interval, then out",
+    "admitted as causal (KLe is reflexive), excluded as time-like",
+    "isOwnCurve_const with probe_concat; isOwnCurve_klt_const_false"
+   ],
+   [
+    "light-like, over a photon, through the vertex, to the antipodal direction in HS²",
+    "admitted, causal; and to any other future direction, as in AdS, where the broken curve is causal",
+    "probe_through with ownCausalPast_vertex and ownCausalFuture_vertex"
+   ],
+   [
+    "past ray to the vertex, then out along a past ray",
+    "excluded",
+    "IsOwnCurve.mem_causHull_future at the vertex with the disjointness of the two cones"
+   ],
+   [
+    "massive particle of cone angle > 2π",
+    "admitted: the angle does not occur; at a parameter on the ray the pairs are read through lineVal, fixed by Γ_p. ownChronFuture_vertex holds for every link",
+    "isOwnCurve_rayCurve_klt; by hand for the curves that cross the ray"
+   ],
+   [
+    "a curve of e(dS²(Σ)) that tends to the vertex at a finite parameter, winding infinitely often over a closed time-like curve",
+    "excluded by VClause, continuous and causal off p₀. It is the one case the reading decides (N13 § 3). l.1040–1041 excludes it, so no printed causal curve is lost; to be said in the ruling, which does it",
+    "notMem_ownCausal_of_dsPart; existence under continuity alone by hand"
+   ],
+   [
+    "a singular point off the vertex that is not a singular-line point",
+    "no clause but continuity; no such point when Σ is a lifted singular HS-surface, which every theorem that needs it assumes",
+    "isSingLinePoint_of_notMem_O"
+   ]
+  ]
+ },
+ "labels": [
+  {
+   "label": "(no label: BBS § 3.6, l.1032–1041 at the vertex, l.1076–1087)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No bold label in the file. Research target, title proved."
+  }
+ ],
+ "checks": {
+  "a_definition": "IsOwnCurve unfolds to: continuity on [0, 1]; RegClause at regular points; LineClauseS at singular-line points off the vertex (some local model e(𝔢(L)), pairs with one end on the line); VClause at the vertex (pairs with one end at the vertex, p₀ = kBase, regular points through the cone charts, ray points without a value). isVCurve_iff_isOwnCurve: every B, κ, R, Γ, no hypothesis; IsVCurve = own with no point on a ray over 𝒮 off the vertex. isOwnCurve_iff_isCurve: every B, κ, R; hypothesis: Γ avoids the vertex on [0, 1]; so off the vertex the definition is FutPast's and nothing is new. IsOwnCurve.isCurveV: S : Type, IsLiftedSingularHSSurface S B, and no point of Susp.O is a singular-line point; every κ and R; one direction only, as the title asks, the converse disclosed in SCOPE (a). Compiled here besides: for Σ = 𝔢(L), FutPast's own curves of the model (DevData.IsCurve) are own curves (probe_devData), so at a vertex that is a singular-line point the definition is not stricter than FutPast's.",
+  "b_statements": "(1) ownChronFuture_vertex, ownChronPast_vertex; (2) ownCausalFuture_vertex, ownCausalPast_vertex; κ = −1, singular points included; the inclusions ⊆ for every κ. (3) mem_causHull_future, mem_causHull_past, notMem_causHull, every κ. (4) as in a. causPart is hypPart ∪ bdPart, and bdPart asks the piece ∂ℍ²± of the chart value or of the base point of a link, as the title says. IsLiftedSingularHSSurface S B asks that S is a topological surface, that 𝒮 is discrete, and that near every singular point the lifts of B are those of some developing data of a link. Every singular HS-surface A on a paracompact S has such a B with B.toSingular = A (exists_lifted), every compact one too. B.toSingular = A alone does not give it: multiply all the lifts by a positive continuous function on Σ ∖ 𝒮 that oscillates near a singular point; toSingular does not change, and no isomorphism onto the lifts of developing data is left there (by hand, as the REPORT says).",
+  "c_trapping": "ReadAt at s: Γ s has a value v₀, and every Γ u, u near s, has a value close to v₀, related to it in the order of s and u, whether Γ u is on the ray or not (𝒮 is discrete, so a ray point near s is on the same ray; off the ray some element of Γ_p, which fixes v₀, brings a value near v₀). The trap is a connectedness argument: from s to the right the relation with v₀ is used, at a limit from the left only that the cone is closed. Neither compares two neighbours of s, so a parameter that is a limit of ray and of off-ray parameters is not a special case. Values are unique up to SO₀(1,2), which keeps the cone. At the vertex the last passage m is taken: a regular point near m is in the cone by VClause; if there is none the curve is in one ray, on which the radius would have to not increase from 0 outside the cone. Right.",
+  "d_finding": "Fair in substance, in the wording corrected below. l.1077–1078 prints the trapping for « time-like » lines; l.1086 gives « avoid the future » and « they avoid the past »; neither covers the vertex and the light cone, and no other sentence does. l.1077, « Its boundary is ruled by future oriented lighlike lines, singular or not », is the ingredient, not the conclusion. What is left out is the closed causal curves that avoid both open cones and meet the light cone, not only those that stay in it. The conclusion is true. The ledger already has the finding for the light-like rays (bbslem:CTC, third entry): it is rewritten, not added a second time.",
+  "e_instances": "The four instances satisfy every hypothesis at once and are not degenerate for what they show: e(HS²) also has the hypothesis of isCurveV; the elliptic one has 𝒮 ≠ ∅ and a time-like curve in a ray; the cuspidal one separates J⁺ from I⁺; the Misner one has a closed own curve, so the theorems on closed curves are not vacuous. No instance has a closed curve that enters a singular ray, as disclosed (SCOPE (d)).",
+  "f_consumers": {
+   "T-bbs-ctc-own": "rehearsed and compiled for A: the equivalence and the corollary with HasCCC, every κ (probe_ctc_iff), and the continuity of Q along an own curve off the vertex (probe_valQ_continuous). Not rehearsed: the dilation, which is not short. By hand it keeps the condition −1 < ⟨a, b⟩ of KLe, a point the plan does not mention (computation in master_text 4).",
+   "T-bbs-big-bang-future": "rehearsed and compiled: causPart b = Σ and hypPart b = the complement of the cuspidal points, J⁺(p₀) = e(Σ), I⁺(p₀), and the iff of the title (probe_causPart_univ, probe_bigBang_future). Title corrected: a curve on [0, 1] does not run a whole ray.",
+   "T-bbs-s7-surgery-key": "compl_ownChron_vertex, on both sides of the embedding. Missing for the first clause: dsPart ∪ photonPart = closure T. The rest of the lemma does not use this file."
+  },
+  "g_docstrings": "Each cited declaration exists and says what is claimed, with the exceptions listed. The four replacements of the REPORT are exact; three more places are stale (master_text 3).",
+  "scope": "git status: for this target only the dispatched file and the campaign directory. The other changes are other targets' and other loops'."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "taskset -c 0-11 lake env lean -DwarningAsError=true: the delivered file, its renamed copy (the renaming changes nothing), the file after lean_edits, and InteractionClause.lean, CTCSingular.lean, CTCOnlyIf.lean after their pairs, all rc 0. The one occurrence of the word sorry is in the docstring. #print axioms on the 107 named definitions and theorems: nothing beyond propext, Classical.choice, Quot.sound. The renamed copies of the three files to be graduated are imported together with the whole of GX without a name clash. No public name starts with not_. No lake build, as dispatched."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-vertex-own-futures/REPORT.json, findings",
+   "what": "« the causal curves which stay in the light cone »: what the printed proof leaves out is the closed causal curves that avoid the future and the past and meet the light cone or the vertex; it is a gap and not an error; and the ledger already has it in part",
+   "fix": "report_edits 2, master_text 1 (the third paper_finding of bbslem:CTC)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean:59-71",
+   "what": "« The definition, tested » leaves out the passage from one ray to another through the vertex, and the one kind of curve on which the reading decides, a curve that tends to the vertex from the de Sitter part (N13 § 3)",
+   "fix": "lean_edits 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean:121-124",
+   "what": "the docstring of IsOwnCurve does not say that a singular point off the vertex that is not a singular-line point has no clause",
+   "fix": "lean_edits 6"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean:79, 96",
+   "what": "« l.1067 » is the \\label line, the sentence is l.1068; the « Moreover » is l.1069–1070",
+   "fix": "lean_edits 3 and 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean:488-490",
+   "what": "IsTrap: « Q decreasing » and « the radius decreases » are ≤ in the fields",
+   "fix": "lean_edits 7"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, titles of T-bbs-ctc-own, T-bbs-big-bang-future, T-bbs-s7-surgery-key",
+   "what": "« every lifted structure B of A » is more than the theorems give (IsLiftedSingularHSSurface S B is needed); in T-bbs-big-bang-future a ray is not run by one curve on [0, 1]",
+   "fix": "master_text 4"
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md",
+   "what": "no ruling covers the vertex clause read in e(Σ) itself (N67 § 8 (b)); needed before a mark on a consumer",
+   "fix": "DEC-331, master_text 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BBS/CTCSingular.lean:60, 76; lean-gx/GX/BBS/CTCOnlyIf.lean:17",
+   "what": "three more places send to T-bbs-ctc-vertex or T-bbs-ctc-singular for what is now proved",
+   "fix": "master_text 3"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean",
+   "old": "§ 5; DEC-213, DEC-214, DEC-269 (c)). Source",
+   "new": "§ 5; DEC-213, DEC-214, DEC-269 (c), DEC-331). Source"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean",
+   "old": "the vertex clause of DEC-269 (c) read in `e(Σ)` itself (N67 § 8 (b), to be ruled before a mark) |",
+   "new": "the vertex clause of DEC-269 (c) read in `e(Σ)` itself (DEC-331) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean",
+   "old": "| `Σ` a singular HS-surface (l.1067) |",
+   "new": "| `Σ` a singular HS-surface (l.1068) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean",
+   "old": "the « Moreover » of l.1070–1071;",
+   "new": "the « Moreover » of l.1069–1070;"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean",
+   "old": "* A curve which passes infinitely often from a ray",
+   "new": "* A curve may come to `p₀` along one ray, singular or not, light-like or not, and leave it along any other\n  one: `VClause` compares no two parameters on the two sides of `p₀`, and own curves concatenate at `p₀`\n  with no condition. It may also stay at `p₀` for an interval, as a causal curve. (Compiled in\n  `campaign/T-bbs-vertex-own-futures/AUDIT-1.json`, `probe_concat`, `probe_through`; not in this file.)\n* A curve of `e(dS²(Σ))` which tends to `p₀` at a finite parameter, for instance by winding infinitely often\n  over a closed time-like curve of `Σ` (NOTES-3+1 N13 § 3.2), is excluded by `VClause`, although it is\n  continuous, and causal off `p₀`. At an interaction FutPast's `IsCurve` (continuity only) admits it, and\n  then l.1040–1041 fails (N13 § 3.3, by hand).\n* A curve which passes infinitely often from a ray"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean",
+   "old": "coordinate). `R = KLe κ`: future causal; `R = KLt κ`: future time-like. -/",
+   "new": "coordinate). `R = KLe κ`: future causal; `R = KLt κ`: future time-like. At a singular point off the vertex\nwhich is not a singular-line point nothing but continuity is asked; there is none when `Σ` is a lifted\nsingular HS-surface (`isSingLinePoint_of_notMem_O`). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/VertexOwnFutures.lean",
+   "old": "near the diagonal kept by `R` with\n`Q` decreasing, containing what is `R`-related to `p₀`, and such that along a ray outside `K` the radius\ndecreases.",
+   "new": "near the diagonal kept by `R` with\n`Q` not increasing, containing what is `R`-related to `p₀`, and such that along a ray outside `K` the radius\ndoes not increase."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-own-futures/REPORT.json",
+   "old": "IsOwnCurve: the vertex clause read in e(Sigma) itself, N67 § 8 (b), to be ruled before a mark",
+   "new": "IsOwnCurve: the vertex clause read in e(Sigma) itself (DEC-331)"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-own-futures/REPORT.json",
+   "old": "traps the time-like curves which enter the future of the vertex and concludes that every closed causal curve is contained in e(dS^2). As printed (read in the text) this leaves out the causal curves which stay in the light cone, i.e. the vertex and the light-like rays e(dH^2_+-), singular or not.",
+   "new": "traps the time-like curves which enter the future of the vertex, says that closed causal curves avoid the future and the past, and concludes that every closed causal curve is contained in e(dS^2). As printed (read in the text) this leaves out the closed causal curves which avoid the future and the past but meet the light cone, i.e. the vertex or the light-like rays e(dH^2_+-), singular or not. It is a gap in the proof, not an error in the lemma. The ledger already has it for the light-like rays (third paper_finding of bbslem:CTC); audit round 1 rewrites that entry and adds none."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-own-futures/REPORT.json",
+   "old": "The reading taken is IsOwnCurve. It is needed before a mark on a consumer, not here.",
+   "new": "The reading taken is IsOwnCurve. It is needed before a mark on a consumer, not here. Proposed as DEC-331 (audit round 1)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-own-futures/REPORT.json",
+   "old": "\"pairs (vertex, ray point)\":",
+   "new": "\"from one ray to another through the vertex, at any two directions, light-like or not\": \"admitted: own curves concatenate at the vertex with no condition; every point of J-(p0) is joined to every point of J+(p0) through p0 [proved in AUDIT-1.json, probe_concat and probe_through; not in the library]\",\n  \"from the de Sitter part to the vertex at a finite parameter (winding infinitely often over a closed time-like curve, N13 § 3)\": \"excluded, every kappa: notMem_ownCausal_of_dsPart [proved]; that FutPast's continuity-only reading admits it at an interaction is [by hand]\",\n  \"pairs (vertex, ray point)\":"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-own-futures/REPORT.json",
+   "old": "All three titles say « every lifted structure B of A ». The theorems need",
+   "new": "All three titles speak of a lifted structure B of A and ask nothing more of it. The theorems need"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-own-futures/REPORT.json",
+   "old": "Left: that a cuspidal photon next to a region of H^2_+ is in bdPart true, and that causPart true is everything.",
+   "new": "That causPart true is everything in a Big Bang, and the clauses on J+ and I+, are compiled in AUDIT-1.json (probe_causPart_univ, probe_bigBang_future). Left: the rays as singular lines with their types, the dual, the instance."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-vertex-own-futures/REPORT.json",
+   "old": "\"strict_docstrings_out_of_date\": [",
+   "new": "\"strict_docstrings_superseded_by\": \"AUDIT-1.json, master_text/3_strict_docstrings\",\n \"strict_docstrings_out_of_date\": ["
+  }
+ ],
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once in the copy /tmp/atlas02f/chk28 (T-bbs-photon-turns applied, DEC-329 there), and the DECISIONS anchor also after DEC-330.",
+  "1_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "blocked_on = \"T-bbs-ctc-vertex (planned): the closed causal curves through the vertex; the de Sitter conclusion for curves through the rays over 𝒮 (CTCSingular SCOPE (a))\"",
+    "new": "blocked_on = \"T-bbs-ctc-own (planned): the lemma in one theorem for A and the curves of e(Σ) itself (DEC-331). The equivalence is proved for lifted Σ (GX.LiftedSingularHSStructure.exists_isClosedOwnCurve_iff); missing is the « Moreover » (l.1069–1070) when the closed curve of Σ passes through singular points\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/BBS/InteractionClause.lean\", \"GX/BBS/SingularLineCurves.lean\"]\ndecls = [\"GX.LiftedSingularHSStructure.bbslem_CTC_if\",",
+    "new": "\"GX/BBS/InteractionClause.lean\", \"GX/BBS/SingularLineCurves.lean\", \"GX/BBS/VertexOwnFutures.lean\"]\ndecls = [\"GX.LiftedSingularHSStructure.exists_isClosedOwnCurve_iff\", \"GX.LiftedSingularHSStructure.IsClosedOwnCurve.mem_suspCone_dsPart\", \"GX.LiftedSingularHSStructure.IsClosedOwnCurve.notMem_causHull\", \"GX.LiftedSingularHSStructure.isClosedOwnCurve_iff\", \"GX.LiftedSingularHSStructure.IsExtClosedCausalCurve.mem_dsPart\", \"GX.LiftedSingularHSStructure.IsOwnCurve\", \"GX.LiftedSingularHSStructure.IsClosedOwnCurve\", \"GX.exists_misner_own\", \"GX.LiftedSingularHSStructure.bbslem_CTC_if\","
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "and no closed curve of record singular only at the vertex. Partial: the closed causal curves through the vertex and the de Sitter conclusion for curves meeting a ray over 𝒮 remain.\"",
+    "new": "and no closed curve of record singular only at the vertex. Partial at that date: the closed causal curves through the vertex and the de Sitter conclusion for curves meeting a ray over 𝒮 remained. T-bbs-vertex-own-futures (atlas-team, 2026-12-23), audit AUDIT-1 minor (docstring wordings, fixed): both, for the curves of e(Σ) itself (IsOwnCurve, DEC-331), the vertex and the rays over 𝒮 allowed, Σ a lifted singular HS-surface, every κ: a closed non-constant causal curve meets neither the vertex nor its light cone, so it lies in e(dS²(Σ)), and there is one iff Σ has an extended closed causal curve, whose values are then in dS²(Σ). No closed causal curve that enters a singular ray is built. Still partial, unmarked.\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "l.1076–1084: a gap the proof fills: a closed causal curve may run on the light-like boundary of the future, where t ≡ 0; there the chords stay on one null ray and the radial parameter increases (eq_smul_of_kle).\"",
+    "new": "l.1077–1087: a gap the Lean proof fills: from « CCC in e(Σ) avoid the future of p̄ » and « they avoid the past » the text concludes that every CCC is contained in e(dS²). This leaves out the closed causal curves that avoid the future and the past and meet the light cone, that is the vertex or a light-like ray, singular or not, where t is 0. There is none: a causal curve that is in the closed cone at one parameter stays in it, Q of the developed value does not increase along it, and where Q is constant the curve stays on one ray and its radius does not decrease (GX.eventually_kle_future, GX.LiftedSingularHSStructure.IsClosedOwnCurve.notMem_causHull). The conclusion of l.1086–1087 is true.\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "blocked_on = \"an informal remark on bbsthm:thierry; its one mathematical sentence, that in a Big Bang the spacetime is entirely in the future of the singularity (l.2202–2203), is not stated in Lean. Near it: case (3) is GX.SingularHSStructure.ThierryBigBang (GX/BBS/HSThierryCases.lean), and the future of the vertex of e(Σ), for the curves that avoid the rays over the singular points, is GX/BBS/InteractionClause.lean. No target of its own: T-bbs-s45-hs-classification (planned) is the umbrella\"",
+    "new": "lean_proved_override = \"partial\"\nextra_lean_files = [\"GX/BBS/VertexOwnFutures.lean\", \"GX/BBS/HSThierry.lean\"]\ndecls = [\"GX.LiftedSingularHSStructure.ownCausalFuture_vertex\", \"GX.LiftedSingularHSStructure.ownChronFuture_vertex\", \"GX.LiftedSingularHSStructure.isOwnCurve_rayCurve_klt\", \"GX.LiftedSingularHSStructure.isOwnCurve_rayCurve_kle\", \"GX.Thierry.bigBang_picture\", \"GX.SingularHSStructure.IsBigBangCrunch\"]\nblocked_on = \"T-bbs-big-bang-future (planned): an informal remark on bbsthm:thierry, whose one mathematical sentence (l.2202–2204) is not stated in Lean. Its parts are: the futures of the vertex of e(Σ), the rays over the singular points included, are GX/BBS/VertexOwnFutures.lean, and the surface of a Big Bang is GX.Thierry.bigBang_picture (GX/BBS/HSThierry.lean). What part of the remark is a statement is to be ruled before a mark\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "notes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4.\"\n\n[[row]]\nlabel = \"bbsrem:easy_construct_singular_hyperbolic\"\n",
+    "new": "notes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4. T-bbs-vertex-own-futures (atlas-team, 2026-12-23), audit AUDIT-1 minor (docstring wordings, fixed), κ = −1, Σ a lifted singular HS-surface, for the curves of e(Σ) itself (DEC-331): J⁺ of the vertex is the vertex with the cone over ℍ²₊(Σ) ∪ ∂ℍ²₊(Σ), and I⁺ the cone over ℍ²₊(Σ), singular points included. So with a cuspidal point « the future of the singularity » is J⁺ and not I⁺: the light-like ray over such a point is not in I⁺ (GX.exists_cuspidal_ray_from_vertex). Partial, unmarked.\"\n\n[[row]]\nlabel = \"bbsrem:easy_construct_singular_hyperbolic\"\n"
+   }
+  ],
+  "1_note": "Neither blocked_on names T-bbs-vertex-own-futures. bbslem:CTC keeps lean_proved_override = \"partial\"; the remark gets it with its first Lean files. No finding is added: the third paper_finding of bbslem:CTC, which had the light-like rays, is rewritten (it now has the vertex and the singular rays and points to l.1086–1087). DEC-331 occurs in both rows; if it is not recorded, replace « DEC-331 » there by « papers/bbs/NOTES-3+1.md N67 § 8 (b) ».",
+  "2_kb": [
+   {
+    "title": "To trap a causal curve at a ray over 𝒮, compare the ray parameter with its neighbours only: ReadAt and IsReadCurve (VertexOwnFutures)",
+    "kind": "pattern",
+    "body": "GX/BBS/VertexOwnFutures.lean. One predicate, GX.LiftedSingularHSStructure.IsRad, gives the developed radial values of regular points and of ray points: g (r • w), g ∈ SO₀(1,2), w the value of a lifted chart or the direction ω σ of the ray. At a ray parameter s the value r • ω σ is fixed by Γ_p, and GX.CauchyPrinted.eventually_devVal_near_gammaP brings one value of each neighbour close to it (readAt_of_ray); at a regular parameter one chart does it (readAt_of_reg). The clause of record relates the pairs with one end at s, and Icc_subset_of_step needs no more: a parameter that is a limit of parameters on and off the ray is not a special case. For a monotone quantity use le_of_pointwise (pairs with one end at s) and not antitoneOn_of_local (all the pairs of a window). The cone enters through the structure IsTrap; isTrap_future and isTrap_past are its two instances."
+   },
+   {
+    "title": "VClause compares neither the pairs (vertex, ray point) nor the pairs on the two sides of the vertex; what is still true of an own curve of e(Σ)",
+    "kind": "pattern",
+    "body": "GX/BBS/VertexOwnFutures.lean. A curve that leaves the vertex inside a ray over 𝒮 is read by its radius: right after the vertex it is in one ray (𝒮 discrete), and outside the closed cone the radius does not increase, which contradicts its limit 0 at the vertex (IsReadCurve.exists_ray). So only a ray of the cone is possible, never a space-like one (notMem_ownCausal_of_dsPart), and the pairs (vertex, ray point) are related a posteriori, κ = −1 (IsOwnCurve.kle_kBase). Two own curves concatenate at the vertex with no condition on their directions, for every κ, every R and every lifted structure: compiled in lean-gx/campaign/T-bbs-vertex-own-futures/AUDIT-1.json (probe_concat), not in the library. The theorems need IsLiftedSingularHSSurface S B, not only B.toSingular = A."
+   },
+   {
+    "title": "The past half of a theorem on the causal curves of e(Σ): reverse the read curve, not the own curve",
+    "kind": "pattern",
+    "body": "GX/BBS/VertexOwnFutures.lean. GX.IsKInvariant asks that the first point be in the model, so fun x y => KLe κ y x is not formally invariant, and an own curve cannot be reversed as it is. GX.LiftedSingularHSStructure.IsReadCurve.rev reverses after the readings are extracted (IsOwnCurve.isReadCurve), and isTrap_past gives the cone. A closed curve needs both directions when it meets the vertex (IsReadCurve.eq_of_closed)."
+   }
+  ],
+  "3_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/InteractionClause.lean",
+    "old": "the curves through the rays `e(s)`,\n  `s ∈ 𝒮`, are target T-bbs-ctc-singular, and `ℍ^±` is taken regular accordingly.",
+    "new": "`ℍ^±` is taken\n  regular accordingly. With the rays `e(s)`, `s ∈ 𝒮`, allowed, for `Σ` a lifted singular HS-surface:\n  `GX.BBS.VertexOwnFutures` (`ownChronFuture_vertex`, `ownChronPast_vertex`, `κ = −1`;\n  `IsClosedOwnCurve.notMem_causHull`, every `κ`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCSingular.lean",
+    "old": "The curves through the vertex are\n  not covered (target T-bbs-ctc-vertex).",
+    "new": "The curves through the vertex are\n  not covered here; with the vertex clause read in `e(Σ)` no closed non-constant causal curve passes through\n  it (`GX.LiftedSingularHSStructure.isClosedOwnCurve_iff`, `GX.BBS.VertexOwnFutures`, `Σ` a lifted singular\n  HS-surface, every `κ`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCSingular.lean",
+    "old": "rays over `𝒮` allowed. The vertex: T-bbs-ctc-vertex |",
+    "new": "rays over `𝒮` allowed. The vertex: `GX.BBS.VertexOwnFutures` |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCSingular.lean",
+    "old": "`HasExtCCC` does not mention the de\n  Sitter region, and no trapping through the rays over `𝒮` is stated.",
+    "new": "`HasExtCCC` does not mention the de\n  Sitter region, and no trapping through the rays over `𝒮` is stated here. For `Σ` a lifted singular\n  HS-surface and every `κ`, `σ` lies in `dS²(Σ)`, singular points included:\n  `GX.LiftedSingularHSStructure.IsExtClosedCausalCurve.mem_dsPart` (`GX.BBS.VertexOwnFutures`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCSingular.lean",
+    "old": "The curves through the vertex (T-bbs-ctc-vertex);",
+    "new": "The curves through the vertex (`GX.BBS.VertexOwnFutures`);"
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCOnlyIf.lean",
+    "old": "causal curves of `e(Σ)` through its singular set are not covered (target T-bbs-ctc-singular).",
+    "new": "causal curves of `e(Σ)` through its singular set are not covered here (`GX.BBS.CTCSingular`,\n  `GX.BBS.VertexOwnFutures`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCOnlyIf.lean",
+    "old": "The curves through the singular set: target\n  T-bbs-ctc-singular.",
+    "new": "The curves through the singular set:\n  `GX.BBS.CTCSingular` (the rays over `𝒮`) and `GX.BBS.VertexOwnFutures` (the rays and the vertex)."
+   }
+  ],
+  "3_note": "They replace the four of REPORT.json (exact, each old string occurs once) and add three places that still send to T-bbs-ctc-vertex or T-bbs-ctc-singular. To be applied with the graduation: they name GX.BBS.VertexOwnFutures. CTCOnlyIf.lean is imported by the other two, lake rebuilds what follows.",
+  "4_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Prefer one lemma that puts the developed values of regular and ray points in one predicate.\"",
+    "new": "Prefer one lemma that puts the developed values of regular and ray points in one predicate. Result (2026-12-23; GX/BBS/VertexOwnFutures.lean): the title is proved, under IsLiftedSingularHSSurface S B; (3), (4) and the inclusions ⊆ of (1) and (2) for every κ. The curves are IsOwnCurve (DEC-331); a parameter that is a limit of ray and off-ray parameters is not a special case, the clause of record being used only for the pairs with one end at that parameter (ReadAt). Not proved: that a curve of record of e(Σ) in the sense of DEC-269 (c) is an own curve (T-bbs-vertex-germ-rigidity-general). Compiled in lean-gx/campaign/T-bbs-vertex-own-futures/AUDIT-1.json and not in the library: own curves concatenate at the vertex with no condition on the directions (probe_concat).\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "for A a singular HS-surface on a paracompact S and every lifted structure B of A, e(Σ) has a closed",
+    "new": "for A a singular HS-surface on a paracompact S and every lifted structure B of A which is a lifted singular HS-surface (IsLiftedSingularHSSurface S B, B.toSingular = A; one exists), e(Σ) has a closed"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: the continuity of ρ along a curve that crosses 𝒮 (the norm of the lift there is that of cos t p + sin t w(s) in the local model, positive near a space-like apex).\"",
+    "new": "Riskiest step: the continuity of ρ along a curve that crosses 𝒮 (the norm of the lift there is that of cos t p + sin t w(s) in the local model, positive near a space-like apex). After T-bbs-vertex-own-futures (GX/BBS/VertexOwnFutures.lean): the equivalence is GX.LiftedSingularHSStructure.exists_isClosedOwnCurve_iff, for every κ, and the corollary follows from hasExtRegCCC_iff_hasCCC and IsExtClosedCausalCurve.mem_dsPart; both are compiled for A in lean-gx/campaign/T-bbs-vertex-own-futures/AUDIT-1.json (probe_ctc_iff), with the continuity of Q of the developed value along an own curve off the vertex, the rays allowed (probe_valQ_continuous), which gives that of ρ. Missing: the dilation. By hand, it keeps the condition −1 < ⟨a, b⟩ of KLe too: with x = t₁ t₂ < 1, y = x ⟨û₁, û₂⟩ and z = c² the condition is 1 + z² x² > 2 z y, and from 1 + x² > 2 y one has 1 + z² x² − 2 z y > (1 − z)(1 − z x²) ≥ 0. The reading is DEC-331.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "and B a lifted structure of A: e(Σ) = J⁺(p₀) for the own causal curves",
+    "new": "and B a lifted structure of A which is a lifted singular HS-surface (IsLiftedSingularHSSurface S B, B.toSingular = A), κ = −1: e(Σ) = J⁺(p₀) for the own causal curves"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "time-like or, over a cuspidal point, light-like, and is run by one own future causal curve from p₀, time-like in the first case.",
+    "new": "time-like or, over a cuspidal point, light-like, and for every r > 0 its part from p₀ to its point of radius r is run by one own future causal curve, time-like in the first case."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: the ray over a cuspidal point, whose link has degree 0: that the light-like direction is future.\"",
+    "new": "Riskiest step: the ray over a cuspidal point, whose link has degree 0: that the light-like direction is future. After T-bbs-vertex-own-futures (GX/BBS/VertexOwnFutures.lean): ownCausalFuture_vertex and ownChronFuture_vertex (ownCausalPast_vertex, ownChronPast_vertex for the dual), and for the rays isOwnCurve_rayCurve_klt, isOwnCurve_rayCurve_kle with rayCurve_start and rayCurve_end; a curve on [0, 1] runs a bounded part of a ray, hence the title. The riskiest step is short: GX.PhotonSides.exists_nhds_disjoint_hypPart with GX.Thierry.bigBang_picture. That causPart true is Σ, that J⁺(p₀) = e(Σ), that I⁺(p₀) is the cone over the complement of the cuspidal points, and the iff of the title are compiled in lean-gx/campaign/T-bbs-vertex-own-futures/AUDIT-1.json (probe_causPart_univ, probe_bigBang_future), for A without photon of degree ≥ 4, which a causal A satisfies (not_highDegree_of_isCausal). Missing: the rays as singular lines with their types, the dual, the instance.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "For every lifted structure B of A, with p₀ the vertex of e(Σ) and I^± for the own curves of T-bbs-vertex-own-futures:",
+    "new": "For every lifted structure B of A which is a lifted singular HS-surface (IsLiftedSingularHSSurface S B, B.toSingular = A), κ = −1, with p₀ the vertex of e(Σ) and I^± for the own curves of T-bbs-vertex-own-futures:"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Third dispatch of the chain normal form, isomorphism, this. Riskiest step: the partial suspension, up to the light cone.\"",
+    "new": "Third dispatch of the chain normal form, isomorphism, this. Riskiest step: the partial suspension, up to the light cone. After T-bbs-vertex-own-futures (GX/BBS/VertexOwnFutures.lean): the complement of I⁺(p₀) ∪ I⁻(p₀) is the vertex with suspCone (dsPart ∪ photonPart), GX.LiftedSingularHSStructure.compl_ownChron_vertex, for Σ and for 𝔢(L_θ) alike. Missing for the first clause: dsPart ∪ photonPart = closure T for the surfaces of the lemma.\""
+   }
+  ],
+  "4_note": "Statuses are left to the master; roadmap.py set --evidence would replace the texts. T-bbs-ctc-vertex and T-bbs-ctc-vertex-curves keep their texts: they are without object for the lemma once T-bbs-ctc-own is done. The blocked_on of bbslem:surgery_key (d proper, T-3p1-theta-graduate) is older than N67 § 4 and is not touched here.",
+  "5_decisions": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "\n\n## Open questions\n",
+    "new": "\n| DEC-331 | 2026-12-23 | BBS § 3.6, the causal curves of the suspension e(Σ) at its vertex, after T-bbs-vertex-own-futures (GX/BBS/VertexOwnFutures.lean), extending DEC-255 (b) and DEC-269 (c); for curves in an arbitrary M, DEC-269 (c) is unchanged: (a) l.1032–1033 allow causal curves « to cross an interaction or a space-like singular line, or to go for a while along a time-like or a light-like singular line », and print no condition on the passage through an interaction; l.1040–1041, bbslem:CTC (l.1068–1070) and bbslem:surgery_key (l.2955–2956) speak of e(Σ) itself, whose vertex has its own coordinate p₀. These are facts, read in the texts. The choice is that, in a statement about e(Σ) itself, a causal curve, or a time-like curve, is of record GX.LiftedSingularHSStructure.IsOwnCurve, for KLe or for KLt: FutPast's clauses at every parameter off the vertex, the rays over the singular points of Σ included, and at the vertex the clause of DEC-269 (c) read with p₀ in e(Σ), not in some local model. The futures and pasts of the vertex, and the closed causal curves of e(Σ), are those of these curves; a closed one is not constant, a constant one is causal; (b) the choice leaves out the curves that are continuous, are causal off the vertex, and tend to the vertex from the de Sitter part, for instance by winding infinitely often over a closed time-like curve (papers/bbs/NOTES-3+1.md N13 § 3); under continuity alone (DEC-255 (a)) l.1040–1041 would fail for them, by hand (N13 § 3.3). The text does not mention such curves; (c) Σ carries lifts B with GX.IsLiftedSingularHSSurface: near each singular point the lifts are those of a lifted local model. B.toSingular = A alone is not enough for the statements of record. That every singular HS-surface on a paracompact space has such lifts is a theorem (GX.IsSingularHSSurface.exists_lifted) and not part of this ruling; (d) in bbslem:CTC, « the de Sitter region of Σ contains CCC » (l.1069) is read in the extended sense of DEC-272 (c) and DEC-275 (a), with values in dS²(Σ), singular points included. DEC-256 (b) is the case of the curves that avoid the singular points (GX.LiftedSingularHSStructure.hasExtRegCCC_iff_hasCCC). This does not say what « CCC » means at l.1116 or at l.2044 (DEC-231 (a), OQ-193); (e) that the future and the past of the vertex are e(ℍ²±(Σ)), that no closed causal curve meets the vertex or its light cone, that no causal curve joins the vertex to e(dS²(Σ)), and that an own curve is a curve of record in the sense of DEC-269 (c) when the vertex is not a singular-line point, are theorems and not part of this ruling; the converse of the last one is not proved (T-bbs-vertex-germ-rigidity-general) | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds and on a conceptual distinction, a space with a given vertex coordinate and a germ without one; the author may reverse it by a later DEC row (session 2026-12-23) |\n\n## Open questions\n"
+   }
+  ],
+  "5_note": "For the master to record or not. It is needed before a mark on bbslem:CTC, bbsrem:theorem_despite_terminology_inspired or bbslem:surgery_key, not for the graduation."
+ },
+ "probes": {
+  "p1": "import GX\nimport GX.BBS.VertexOwnFutures\nopen Set Filter Topology NNReal\nnamespace GX\nnamespace LiftedSingularHSStructure\nvariable {S : Type*} [TopologicalSpace S] {B : LiftedSingularHSStructure S}\n\n/-- FutPast's own curves of `e(𝔢(L))` are own curves. -/\ntheorem probe_devData {L : Type} [TopologicalSpace L] {C : GammaLinkCircle L} (Δ : C.DevData)\n    {κ : ℝ} {R : KAmb 2 → KAmb 2 → Prop} {Γ : ℝ → Susp (BiSusp L)} (h : Δ.IsCurve κ R Γ) :\n    Δ.liftedSusp.IsOwnCurve κ R Γ := by\n  refine ⟨h.1, fun s hs => ⟨h.2.1 s hs, fun _ hl => ?_, fun hO =>\n    Δ.vClause_of_lineClause (h.2.2 s hs (Δ.mem_sing_of_mem_O hO))⟩⟩\n  obtain ⟨ε, hε, hw⟩ := h.2.2 s hs hl.1\n  exact ⟨L, inferInstance, C, Δ, OpenPartialHomeomorph.refl _, (Δ.liftedSusp.kSuspStructure κ).isIso_refl,\n    ε, hε, fun _ _ => mem_univ _, hw⟩\n\n/-- Two own curves concatenate at the vertex with no condition on the directions. -/\ntheorem probe_concat {κ : ℝ} {R : KAmb 2 → KAmb 2 → Prop} {Γ₁ Γ₂ : ℝ → Susp S}\n    (h₁ : B.IsOwnCurve κ R Γ₁) (h₂ : B.IsOwnCurve κ R Γ₂) (hj : Γ₁ 1 = Γ₂ 0)\n    (hO : Γ₁ 1 ∈ (Susp.O : Set (Susp S))) : B.IsOwnCurve κ R (concatPath Γ₁ Γ₂) := by\n  have hm1 : ∀ u v : ℝ, u < v → 2 * u < 2 * v := fun u v h => by linarith\n  have hm2 : ∀ u v : ℝ, u < v → 2 * u - 1 < 2 * v - 1 := fun u v h => by linarith\n  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩\n  have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩\n  have vt : ∀ {γ c : ℝ → Susp S} {f : ℝ → ℝ} {s t : ℝ},\n      (∀ ε > 0, ∃ ε' > 0, ∀ u ∈ parWin s ε', f u ∈ parWin t ε ∧ c u = γ (f u)) →\n      (∀ u v, u < v → f u < f v) → B.VClause κ R γ t → B.VClause κ R c s := by\n    intro γ c f s t hf hm ⟨ε, hε, hw⟩\n    obtain ⟨ε', hε', hW⟩ := hf ε hε\n    refine ⟨ε', hε', fun s₁ k₁ s₂ k₂ h12 ho q₁ q₂ hq₁ hq₂ => ?_⟩\n    rw [(hW s₁ k₁).2, (hW s₂ k₂).2] at ho\n    rw [(hW s₁ k₁).2] at hq₁\n    rw [(hW s₂ k₂).2] at hq₂\n    exact hw _ (hW s₁ k₁).1 _ (hW s₂ k₂).1 (hm _ _ h12) ho _ _ hq₁ hq₂\n  refine ⟨continuousOn_concatPath h₁.1 h₂.1 hj, fun s hs => ?_⟩\n  rcases lt_trichotomy s (1 / 2) with hlt | heq | hgt\n  · have h2s : 2 * s ∈ Icc (0 : ℝ) 1 := ⟨by linarith [hs.1], by linarith⟩\n    obtain ⟨k1, k2, k3⟩ := h₁.2 _ h2s\n    rw [concatPath_of_le hlt.le]\n    exact ⟨fun h => SingularChartStructure.regClause_transfer (concat_window_left hlt) hm1 (k1 h),\n      fun h h' => SingularChartStructure.lineClauseS_transfer (concat_window_left hlt) hm1 (k2 h h'),\n      fun h => vt (concat_window_left hlt) hm1 (k3 h)⟩\n  · subst heq\n    rw [concatPath_half]\n    refine ⟨fun h => absurd (Or.inl hO) h, fun h => absurd hO h, fun _ => ?_⟩\n    obtain ⟨ε₁, hε₁, hw₁⟩ := (h₁.2 1 h1).2.2 hO\n    obtain ⟨ε₂, hε₂, hw₂⟩ := (h₂.2 0 h0).2.2 (hj ▸ hO)\n    have e1 : (1 : ℝ) ∈ parWin 1 ε₁ := ⟨⟨by linarith, by linarith⟩, h1⟩\n    have e0 : (0 : ℝ) ∈ parWin 0 ε₂ := ⟨⟨by linarith, by linarith⟩, h0⟩\n    have b1 : B.IsVDevVal κ (Γ₁ 1) (kBase 2) := Or.inr ⟨hO, rfl⟩\n    have b0 : B.IsVDevVal κ (Γ₂ 0) (kBase 2) := Or.inr ⟨hj ▸ hO, rfl⟩\n    have hb : ∀ {z : Susp S} {q}, z ∈ (Susp.O : Set (Susp S)) → B.IsVDevVal κ z q → q = kBase 2 := by\n      intro z q hz hq\n      rcases hq with ⟨h, -⟩ | ⟨-, h⟩\n      · exact absurd (Or.inl hz) h\n      · exact h\n    refine ⟨min (ε₁ / 2) (ε₂ / 2), lt_min (by linarith) (by linarith),\n      fun s₁ k₁ s₂ k₂ h12 ho q₁ q₂ hq₁ hq₂ => ?_⟩\n    have m1 := min_le_left (ε₁ / 2) (ε₂ / 2)\n    have m2 := min_le_right (ε₁ / 2) (ε₂ / 2)\n    have L : ∀ s ∈ parWin (1 / 2) (min (ε₁ / 2) (ε₂ / 2)), s ≤ 1 / 2 → 2 * s ∈ parWin 1 ε₁ :=\n      fun s h h' => ⟨⟨by linarith [h.1.1], by linarith⟩, by linarith [h.2.1], by linarith⟩\n    have T : ∀ s ∈ parWin (1 / 2) (min (ε₁ / 2) (ε₂ / 2)), 1 / 2 ≤ s → 2 * s - 1 ∈ parWin 0 ε₂ :=\n      fun s h h' => ⟨⟨by linarith, by linarith [h.1.2]⟩, by linarith, by linarith [h.2.2]⟩\n    rcases le_or_gt s₂ (1 / 2) with c2 | c2\n    · rw [concatPath_of_le (by linarith), concatPath_of_le c2] at ho\n      rw [concatPath_of_le (by linarith)] at hq₁\n      rw [concatPath_of_le c2] at hq₂\n      exact hw₁ _ (L _ k₁ (by linarith)) _ (L _ k₂ c2) (by linarith) ho _ _ hq₁ hq₂\n    rcases le_or_gt (1 / 2) s₁ with c1 | c1\n    · rw [concatPath_of_ge hj c1, concatPath_of_ge hj c2.le] at ho\n      rw [concatPath_of_ge hj c1] at hq₁\n      rw [concatPath_of_ge hj c2.le] at hq₂\n      exact hw₂ _ (T _ k₁ c1) _ (T _ k₂ c2.le) (by linarith) ho _ _ hq₁ hq₂\n    · rw [concatPath_of_le c1.le, concatPath_of_ge hj c2.le] at ho\n      rw [concatPath_of_le c1.le] at hq₁\n      rw [concatPath_of_ge hj c2.le] at hq₂\n      rcases ho with ho | ho\n      · rw [hb ho hq₁]\n        exact hw₂ _ e0 _ (T _ k₂ c2.le) (by linarith) (Or.inl (hj ▸ hO)) _ _ b0 hq₂\n      · rw [hb ho hq₂]\n        exact hw₁ _ (L _ k₁ c1.le) _ e1 (by linarith) (Or.inr hO) _ _ hq₁ b1\n  · have h2s : 2 * s - 1 ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith [hs.2]⟩\n    obtain ⟨k1, k2, k3⟩ := h₂.2 _ h2s\n    rw [concatPath_of_lt hgt]\n    exact ⟨fun h => SingularChartStructure.regClause_transfer (concat_window_right hgt) hm2 (k1 h),\n      fun h h' => SingularChartStructure.lineClauseS_transfer (concat_window_right hgt) hm2 (k2 h h'),\n      fun h => vt (concat_window_right hgt) hm2 (k3 h)⟩\n\n/-- Every point of `J⁻(p₀)` is joined to every point of `J⁺(p₀)` through the vertex: any two rays, singular or\nnot, light-like or not. -/\ntheorem probe_through {x y z : Susp S} (hx : x ∈ (Susp.O : Set (Susp S)))\n    (hy : y ∈ B.ownCausalPast (-1) x) (hz : z ∈ B.ownCausalFuture (-1) x) :\n    ∃ Γ, B.IsOwnCurve (-1) (KLe (-1)) Γ ∧ Γ 0 = y ∧ Γ 1 = z ∧ Γ (1 / 2) = x := by\n  obtain ⟨Γ₁, h₁, rfl, e₁⟩ := hy\n  obtain ⟨Γ₂, h₂, e₂, rfl⟩ := hz\n  exact ⟨_, probe_concat h₁ h₂ (e₁.trans e₂.symm) (e₁ ▸ hx), concatPath_zero _ _, concatPath_one _ _,\n    concatPath_half.trans e₁⟩\n\n/-- T-bbs-ctc-own, the equivalence and its corollary. -/\ntheorem probe_ctc_iff [ParacompactSpace S] {A : SingularHSStructure S} (hA : IsSingularHSSurface S A) (κ : ℝ) :\n    (∃ B : LiftedSingularHSStructure S, B.toSingular = A ∧ IsLiftedSingularHSSurface S B) ∧\n    ∀ B : LiftedSingularHSStructure S, IsLiftedSingularHSSurface S B → B.toSingular = A →\n      ((∃ Γ, B.IsClosedOwnCurve κ (KLe κ) Γ) ↔ ∃ σ, B.IsExtClosedCausalCurve κ σ ∧\n        ∀ s ∈ Icc (0 : ℝ) 1, σ s ∈ A.dsPart) ∧\n      ((∃ σ, B.IsExtClosedCausalCurve κ σ ∧ ∀ s ∈ Icc (0 : ℝ) 1, σ s ∈ A.dsPart \\ A.sing) ↔ A.HasCCC) := by\n  refine ⟨hA.exists_lifted, ?_⟩\n  rintro B hB rfl\n  refine ⟨exists_isClosedOwnCurve_iff hB κ, ?_⟩\n  rw [← B.hasExtRegCCC_iff_hasCCC κ]\n  exact ⟨fun ⟨σ, h, k⟩ => ⟨σ, h, fun s hs => (k s hs).2⟩,\n    fun ⟨σ, h, k⟩ => ⟨σ, h, fun s hs => ⟨h.mem_dsPart hB s hs, k s hs⟩⟩⟩\n\n/-- For the dilation: `Q` of the developed value is continuous along an own curve off the vertex, the rays\nover `𝒮` allowed. -/\ntheorem probe_valQ_continuous (hB : IsLiftedSingularHSSurface S B) {ω : S → Causal.Minkowski 2}\n    (hω : B.IsRayDir ω) {κ : ℝ} {Γ : ℝ → Susp S} (h : B.IsOwnCurve κ (KLe κ) Γ)\n    (hr : ∀ s ∈ Icc (0 : ℝ) 1, 0 < (Γ s).r) : ContinuousOn (fun s => B.valQ ω (Γ s)) (Icc 0 1) := by\n  intro s hs\n  obtain ⟨v₀, hv₀, hw⟩ := (h.isReadCurve hB hω (isKInvariant_kle κ)).read s hs (hr s hs)\n  intro W hW\n  change W ∈ 𝓝 (B.valQ ω (Γ s)) at hW\n  rw [valQ_eq hv₀] at hW\n  obtain ⟨δ, hδ, hw⟩ := hw _ (Causal.Flat.continuous_minkQ.continuousAt.preimage_mem_nhds hW)\n  refine mem_nhdsWithin.2 ⟨Ioo (s - δ) (s + δ), isOpen_Ioo, ⟨by linarith, by linarith⟩, fun u hu => ?_⟩\n  obtain ⟨v, hvW, hv, -⟩ := hw u hu\n  show B.valQ ω (Γ u) ∈ W\n  rw [valQ_eq hv]; exact hvW\n\n/-- T-bbs-big-bang-future, the first clause, once `causPart true` is everything. -/\ntheorem probe_bigBang (hB : IsLiftedSingularHSSurface S B) (h : B.causPart true = univ) {x : Susp S}\n    (hx : x ∈ (Susp.O : Set (Susp S))) : B.ownCausalFuture (-1) x = univ := by\n  rw [ownCausalFuture_vertex hB hx, h]\n  refine eq_univ_of_forall fun z => ?_\n  by_cases hz : z ∈ (Susp.O : Set (Susp S))\n  · exact Or.inl (Susp.eq_of_mem_O hz hx)\n  · exact Or.inr (mem_suspCone_iff.2 ⟨Susp.notMem_O_iff.1 hz, trivial⟩)\n\nend LiftedSingularHSStructure\nend GX\n#print axioms GX.LiftedSingularHSStructure.probe_through\n#print axioms GX.LiftedSingularHSStructure.probe_ctc_iff\n#print axioms GX.LiftedSingularHSStructure.probe_valQ_continuous\n#print axioms GX.LiftedSingularHSStructure.probe_devData\n#print axioms GX.LiftedSingularHSStructure.probe_bigBang\n",
+  "p2": "import GX\nimport GX.BBS.VertexOwnFutures\nopen Set Filter Topology NNReal\nnamespace GX\nopen HSAnnulusFill\nnamespace LiftedSingularHSStructure\nvariable {S : Type} [TopologicalSpace S] {B : LiftedSingularHSStructure S}\n\n/-- In a Big Bang every point of `Σ` is in `ℍ²₊(Σ) ∪ ∂ℍ²₊(Σ)`, and `ℍ²₊(Σ)` is the complement of the cuspidal points. -/\ntheorem probe_causPart_univ {A : SingularHSStructure S} (hB : IsLiftedSingularHSSurface S B)\n    (hA : B.toSingular = A) (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) {b : Bool}\n    (h : A.IsBigBangCrunch b) :\n    B.causPart b = univ ∧ A.hypPart b = {x | IsCuspidalAt A x}ᶜ := by\n  subst hA\n  have hs := hB.isSingularHSSurface\n  obtain ⟨hds, hnb, V, hV⟩ := id h\n  obtain ⟨h1, h2, -⟩ := Thierry.bigBang_picture hs hhd h hV\n  have hVb : V = B.toSingular.hypPart b := by\n    refine Subset.antisymm ?_ fun x hx => ?_\n    · obtain ⟨y, -, rfl⟩ := (show V ∈ B.toSingular.hypRegions b by rw [hV]; rfl)\n      exact connectedComponentIn_subset _ _\n    · have : connectedComponentIn (B.toSingular.hypPart b) x ∈ B.toSingular.hypRegions b := ⟨x, hx, rfl⟩\n      rw [hV] at this\n      rw [← show _ = V from this]; exact mem_connectedComponentIn hx\n  have hno : ∀ x, x ∉ B.toSingular.hypPart !b := fun x hx => by\n    have : connectedComponentIn (B.toSingular.hypPart !b) x ∈ B.toSingular.hypRegions (!b) := ⟨x, hx, rfl⟩\n    rw [hnb] at this; exact this\n  have hnd : ∀ x, x ∉ B.toSingular.dsPart := fun x hx => by\n    have : connectedComponentIn B.toSingular.dsPart x ∈ B.toSingular.dsRegions := ⟨x, hx, rfl⟩\n    rw [hds] at this; exact this\n  refine ⟨eq_univ_of_forall fun x => ?_, by rw [← hVb, ← h1, compl_compl]⟩\n  by_cases hx : x ∈ B.toSingular.hypPart b\n  · exact Or.inl hx\n  have hph : x ∈ B.toSingular.photonPart := by\n    rcases B.toSingular.mem_parts x with k | k | k | k\n    · cases b\n      · exact absurd k (hno x)\n      · exact absurd k hx\n    · cases b\n      · exact absurd k hx\n      · exact absurd k (hno x)\n    · exact absurd k (hnd x)\n    · exact k\n  obtain ⟨c, hc⟩ := PhotonSides.exists_mem_bdPart hs hph\n  by_cases hcb : c = b\n  · exact Or.inr (hcb ▸ hc)\n  exfalso\n  have hcl : x ∈ closure V := by\n    rcases mem_hypCompletion_iff.1 (h2 ▸ mem_univ x : x ∈ _) with k | k\n    · exact subset_closure k\n    · exact k.1\n  obtain ⟨W, hW, hd⟩ := PhotonSides.exists_nhds_disjoint_hypPart hc\n  obtain ⟨y, hyW, hyV⟩ := mem_closure_iff_nhds.1 hcl W hW\n  refine Set.disjoint_left.1 hd hyW ?_\n  rw [show (!c) = b by cases b <;> cases c <;> simp_all, ← hVb]; exact hyV\n\n/-- T-bbs-big-bang-future, the clauses on `J⁺` and `I⁺`. -/\ntheorem probe_bigBang_future {A : SingularHSStructure S} (hB : IsLiftedSingularHSSurface S B)\n    (hA : B.toSingular = A) (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x)\n    (h : A.IsBigBangCrunch true) {x : Susp S} (hx : x ∈ (Susp.O : Set (Susp S))) :\n    B.ownCausalFuture (-1) x = univ ∧\n      B.ownChronFuture (-1) x = suspCone {σ | IsCuspidalAt A σ}ᶜ ∧\n      (B.ownChronFuture (-1) x = {x}ᶜ ↔ ∀ σ, ¬ IsCuspidalAt A σ) := by\n  obtain ⟨h1, h2⟩ := probe_causPart_univ hB hA hhd h\n  have e : B.ownChronFuture (-1) x = suspCone {σ | IsCuspidalAt A σ}ᶜ := by\n    rw [ownChronFuture_vertex hB hx, hA, h2]\n  refine ⟨?_, e, ?_⟩\n  · rw [ownCausalFuture_vertex hB hx, h1]\n    refine eq_univ_of_forall fun z => ?_\n    by_cases hz : z ∈ (Susp.O : Set (Susp S))\n    · exact Or.inl (Susp.eq_of_mem_O hz hx)\n    · exact Or.inr (mem_suspCone_iff.2 ⟨Susp.notMem_O_iff.1 hz, trivial⟩)\n  · rw [e]\n    constructor\n    · intro k σ hσ\n      have hO : Susp.mk (σ, 1) ∉ (Susp.O : Set (Susp S)) := Susp.notMem_O_iff.2 (show (0 : ℝ≥0) < 1 from one_pos)\n      have : Susp.mk (σ, 1) ∈ suspCone {σ | IsCuspidalAt A σ}ᶜ := by\n        rw [k]; intro he; exact hO (he ▸ hx)\n      exact (mem_suspCone_iff.1 this).2 (by rw [Susp.dir_mk_of_pos (show (0 : ℝ≥0) < 1 from one_pos)]; exact hσ)\n    · intro k\n      ext z\n      rw [mem_suspCone_iff]\n      constructor\n      · rintro ⟨h1, -⟩ rfl\n        exact Susp.notMem_O_iff.2 h1 hx\n      · intro hz\n        exact ⟨Susp.notMem_O_iff.1 fun hO => hz (Susp.eq_of_mem_O hO hx), k _⟩\nend LiftedSingularHSStructure\nend GX\n#print axioms GX.LiftedSingularHSStructure.probe_bigBang_future\n"
+ },
+ "probes_note": "Compiled with lake env lean against the renamed copy of the file, standard axioms. Not in the library, and not to be added without an audit. probe_concat (own curves concatenate at the vertex) would be worth adding with a consumer.",
+ "rehearsal": "All pairs applied to copies of the files of /tmp/atlas02f/chk28: each old string occurs once, curation.toml and roadmap.toml parse, the four edited Lean files compile, every declaration named in the two rows exists, and registers.py check says only that DEC-330 is missing before DEC-331. ledger_curate and ledger.py build were not run."
+}

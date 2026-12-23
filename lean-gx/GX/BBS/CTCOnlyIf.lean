@@ -14,7 +14,8 @@ DEC-256 (b)). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imp
   causal curve » is proved for every lifted singular HS-structure and every `κ`
   (`GX.LiftedSingularHSStructure.bbslem_CTC_iff_reg`), and for every paracompact singular
   HS-surface (`GX.IsSingularHSSurface.bbslem_CTC_reg`), in the reading of SCOPE (a); the closed
-  causal curves of `e(Σ)` through its singular set are not covered (target T-bbs-ctc-singular).
+  causal curves of `e(Σ)` through its singular set are not covered here (`GX.BBS.CTCSingular`,
+  `GX.BBS.VertexOwnFutures`).
 
 > Let $\Sigma$ be a singular HS-surface. Then the singular AdS-manifold $e(\Sigma)$ contains closed
 > causal curves (CCC in short) if and only if the de Sitter region of $\Sigma$ contains CCC.
@@ -98,8 +99,8 @@ DEC-256 (b)). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imp
   trapping has no clause to run on (the former reading); under the curve of record through interactions,
   `IsCurveV` (DEC-269 (c)), no closed causal curve passes through the vertex:
   `GX.BBS.InteractionClause` (`not_isClosedVCurve_vertex`, `bbslem_CTC_onlyIf_vertex`); for `M`'s curves the
-  open half is scaffold `InteractionClauseOpen`. The curves through the singular set: target
-  T-bbs-ctc-singular.
+  open half is scaffold `InteractionClauseOpen`. The curves through the singular set:
+  `GX.BBS.CTCSingular` (the rays over `𝒮`) and `GX.BBS.VertexOwnFutures` (the rays and the vertex).
 * **(b) The metric of l.1080–1081.** In AdS the future of `p̄` is `ℍ⁺ × ]0, π[` with
   `−dt² + sin²(t) g_hyp`, `t` the proper time from `p̄`; the printed `]0, +∞[` and `cos²(t)`
   (which vanishes at `t = π/2`) are imprecise. Only the time function is used: here `Q(u)`, i.e.

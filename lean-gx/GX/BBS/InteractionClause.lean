@@ -97,8 +97,10 @@ l.1026–1042 and l.1066–1101. A research target (no ledger row is marked here
   reading, FutPast's `IsCurve` (continuity only at an interaction), is the more inclusive class
   and is kept: `IsCurveV.isCurve`. At a singular-line point the curve is FutPast's.
 * **(b) The rays over `𝒮`.** § 4 and § 5 are proved for the curves of `e(Σ)` meeting the singular
-  set at most at the vertex (all of them when `𝒮 = ∅`); the curves through the rays `e(s)`,
-  `s ∈ 𝒮`, are target T-bbs-ctc-singular, and `ℍ^±` is taken regular accordingly.
+  set at most at the vertex (all of them when `𝒮 = ∅`); `ℍ^±` is taken
+  regular accordingly. With the rays `e(s)`, `s ∈ 𝒮`, allowed, for `Σ` a lifted singular HS-surface:
+  `GX.BBS.VertexOwnFutures` (`ownChronFuture_vertex`, `ownChronPast_vertex`, `κ = −1`;
+  `IsClosedOwnCurve.notMem_causHull`, every `κ`).
 * **(c) Germ independence at an interaction.** § 4 is for the model's own clause (`IsVCurve`, the
   vertex read in `e(Σ)` itself), as FutPast's `chronFuture_vertex` was for `DevData.IsCurve`. The
   curve of record reads the vertex in *some* local model: `⊇` transports
