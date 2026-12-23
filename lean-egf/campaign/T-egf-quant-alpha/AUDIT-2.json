@@ -1,0 +1,76 @@
+{
+ "package": "T-egf-quant-alpha",
+ "target": "T-egf-quant-alpha",
+ "auditor_round": 2,
+ "round": 2,
+ "file": "scaffold/EGFScaffold/Quant/Alpha.lean",
+ "verdict": "minor",
+ "file_verdict": "clean",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, REPORT status partial: correct, as in round 1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true exits 0 with no output; lake build EGFScaffold.Quant.Alpha passes; the 32 declarations use only propext, Classical.choice, Quot.sound."
+ },
+ "previous_findings": [
+  {
+   "audit": 1,
+   "n": 1,
+   "target": "file",
+   "status": "fixed",
+   "note": "exists_nonconstant_edgeLogits_worked states q with torusAffine matS (c 0) q = q and s = edgeLogits (pairedTranslations c) (2 (log 2 / 2)||x - q||), i.e. (v, v o Phi_0^{-1}, 0, 0) with v = (log 2)||x - q||; exists_nonconstant_nearUniform_worked states TorusEdgeLogits minimalMoves (pairedTranslations c) burgerPairing (1/480) s. lambda <= 2 lambda-hat, h = condDensity and delta = e^{1/240} - 1 are said to belong to the proof. Every other clause of the docstrings is a conjunct."
+  },
+  {
+   "audit": 1,
+   "n": 2,
+   "target": "file",
+   "status": "fixed",
+   "note": "delta defined as the sum, with delta < 1 - rho (< 23/2640), in Notation and row (3)."
+  },
+  {
+   "audit": 1,
+   "n": 3,
+   "target": "file",
+   "status": "fixed",
+   "note": "cost <= 2/100 given in the three docstrings."
+  },
+  {
+   "audit": 1,
+   "n": 4,
+   "target": "notes",
+   "status": "fixed"
+  },
+  {
+   "audit": 1,
+   "n": 5,
+   "target": "notes",
+   "status": "fixed"
+  },
+  {
+   "audit": 1,
+   "n": 6,
+   "target": "notes",
+   "status": "fixed",
+   "note": "citation right; the wording of the rounding is the finding below"
+  }
+ ],
+ "summary": "The file and the REPORT are clean. One ambiguous phrase remains in the curation note.",
+ "findings": [
+  {
+   "severity": "minor",
+   "target": "notes",
+   "where": "papers/egf/certificate/curation.toml:11 (row theo:universality_true)",
+   "what": "'with the logarithmic factor rounded up to an integer' can be read as r M K ceil(log+(...)). EGF.affineToroidalFamily_minimalMoves_quant rounds the product: r M ceil(K log(D||phi||/epsilon)), and K is not an integer, so the two bounds differ.",
+   "fix": "Replace 'with the logarithmic factor rounded up to an integer, EGF.affineToroidalFamily_minimalMoves_quant' by 'with the product K log+(D ||phi||_2/epsilon) rounded up to an integer, EGF.affineToroidalFamily_minimalMoves_quant'."
+  }
+ ]
+}

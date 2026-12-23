@@ -1,0 +1,81 @@
+{
+ "package": "T-egf-quant-alpha",
+ "target": "T-egf-quant-alpha",
+ "auditor_round": 1,
+ "round": 1,
+ "file": "scaffold/EGFScaffold/Quant/Alpha.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, REPORT status partial: correct. Quantitative form at three classes; every strengthening (probability lambda, F_term <= M lambda, class membership, h >= m > 0) and the weaker outflow conclusion are disclosed in the checklist and the REPORT."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean and lake build EGFScaffold.Quant.Alpha pass; #print axioms on all 32 theorems/defs of the file: propext, Classical.choice, Quot.sound only."
+ },
+ "checked": [
+  "Change of measure: lambda <= r lambda-hat gives d lambda/d lambda-hat <= r a.e., phi-hat = phi u, so ||phi-hat||^2 = int phi^2 u d lambda <= r||phi||^2 and F_term <= rM lambda-hat; statements of eLpNorm_densityDiff_le_sqrt_mul, le_smul_of_le_smul and of_dominated say this.",
+  "HasQuantRateWith: r, D, K are outside the quantifiers over F_init, F_term, M, epsilon; at r = D = 1 it is HasQuantRate (iff). phi = 0 gives budget 0 (log 0 = 0), which is right. Not trivially satisfiable: for a policy with an invariant set of measure in (0,1) no finite outflow has small defect, whatever the budget (the argument of not_hasQuantRate_of_invariant_set). The parenthesis '0 if D||phi|| <= epsilon' presumes K >= 0, true in every use.",
+  "Constants recomputed: 1/(4a*23/2640) = 660/(23a); (A/a, sqrt(A/a), (A/a)/(1-rho)); A/a = e^{2B}; (1/m, 1, 1/(g-delta)).",
+  "Worked values recomputed with ||phi||_2 <= 3 (norm_densityDiff_le_three): 1307*10 + 1 = 13071; 1386*2*10 + 1 = 27721; 1257*10*240/239 = 12622.6 <= 12623, + 1 = 12624; each + epsilon/2 = 1/200. exp(-1/240) >= 239/240 and exp(1/240) - 1 <= 1/239 < 23/2640.",
+  "Class 3: h >= m > 0 is in the title, table, checklist, REPORT and each statement; the proof uses it to get lambda <= (1/m) lambda-hat, hence F_term <= (M/m) lambda-hat and F_init << lambda-hat. The variant F_term <= Mhat lambda-hat has no such hypothesis.",
+  "Family level: the three affineToroidalFamily_* theorems are for all theta, on (M.flow A theta).policy; no chosen theta. fixedHeadModel's parameter set is inhabited, so the worked instances are not vacuous.",
+  "Instances: IsNonconstantHead and every class hypothesis are conjuncts, class 3 with probability, invariance and 239/240 <= h.",
+  "Re-proofs: only hasQuantSampler_of_geometric (second half of hasQuantRate_of_powContraction) and IsQuantSampler.length_le (generalizes IsQuantSampler.worked); both disclosed. No name clash found in EGF/.",
+  "Docstring: quote verbatim, lines 775-776 and 778-804 right, SCOPE within the first 8000 characters, label within 4000.",
+  "Scope: nothing of the closer outside its file and campaign directory; other changes in git status belong to other loops or the master."
+ ],
+ "summary": "Statements, constants, builds and axioms are right. Three docstring points in the file and three wording points in the curation note; no major finding.",
+ "findings": [
+  {
+   "severity": "minor",
+   "target": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Alpha.lean:789-794 (exists_nonconstant_nearUniform_worked); also :716-721 (exists_nonconstant_edgeLogits_worked) and :45-46 (module docstring)",
+   "what": "The docstrings describe the witnesses by properties the theorems do not state. Class 3: 'the logits of class 2 at B = 1/480', 'h = condDensity' and the module's 'class 3 at logits <= 1/480' appear in no conjunct (no TorusEdgeLogits, no |s_i| <= 1/480, no equation for h). Class 2: 'the logits (v, v o Phi_0^{-1}, 0, 0), v = (log 2)||x - q||' and 'lambda <= 2 lambda-hat' are not conjuncts (the edgeLogits equation of exists_nonconstant_edgeLogits is discarded). All of it is true of the witness in the proof; every hypothesis of the rate theorems is a conjunct.",
+   "fix": "Class 3: add the conjunct `TorusEdgeLogits minimalMoves (pairedTranslations c) burgerPairing (1 / 480) s` (hcl is in scope) and, if wanted, `h = condDensity volume fun i x => Real.exp (s i x)`. Class 2: add the edgeLogits equation. Or write 'the witness of the proof is ...; not part of the statement'."
+  },
+  {
+   "severity": "minor",
+   "target": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Alpha.lean:34 (table row (3)) and :19-21 (Notation)",
+   "what": "delta is used in the module docstring, and in K = 1/(23/2640 - delta), without being defined, and the condition is not displayed: delta is the SUM of the four deviations delta_i, and the theorems need rho + delta < 1, i.e. delta < 23/2640. The declaration docstrings say it.",
+   "fix": "In Notation or row (3): 'delta = sum_i delta_i < 1 - rho (< 23/2640 at the minimal moves)'."
+  },
+  {
+   "severity": "minor",
+   "target": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/Alpha.lean:675, :721, :794",
+   "what": "'a sampler ... which may be stopped at any t >= ...' does not give the price: the theorem states TV <= 2/100 for the stopped sampler, not 1/100.",
+   "fix": "Add 'at total variation <= 2/100'."
+  },
+  {
+   "severity": "minor",
+   "target": "notes",
+   "where": "papers/egf/certificate/curation.toml:11 (row theo:universality_true)",
+   "what": "Class 3 is imprecise: 'weights within delta of uniform' reads as |alpha_i - 1/4| <= delta for each i, and the rate 1/(23/2640 - delta) is not proved under that reading (it would be 1/(23/2640 - 4 delta)). In Lean delta = sum_i delta_i with |alpha_i - 1/4| <= delta_i a.e., and delta < 23/2640 is a hypothesis (TorusNearUniform) the note omits.",
+   "fix": "'for weights with |alpha_i - 1/4| <= delta_i a.e., delta = sum_i delta_i < 23/2640, whose invariant probability has density at least m > 0 a.e., an added hypothesis'."
+  },
+  {
+   "severity": "minor",
+   "target": "notes",
+   "where": "papers/egf/certificate/curation.toml:11 (row theo:universality_true)",
+   "what": "The hypotheses on F_init, F_term are incomplete: F_init << lambda is a separate hypothesis of HasQuantRateWith (densityDiff takes rnDeriv, which ignores a singular part, so 'phi in L2' does not imply it), and both are probabilities.",
+   "fix": "'lambda a probability, F_init << lambda and F_term <= M lambda probabilities, phi = dF_init/d lambda - dF_term/d lambda in L2(lambda), epsilon > 0'."
+  },
+  {
+   "severity": "minor",
+   "target": "notes",
+   "where": "papers/egf/certificate/curation.toml:11 (row theo:universality_true)",
+   "what": "The declaration cited for 'every parameter' does not state the bound quoted. affineToroidalFamily_minimalMoves_quant has the integer form r M ceil(K log(D||phi||/epsilon)) (natural ceiling), which is weaker than r M K log+(...). The log+ form is minimalMoves_preserving_hasQuantRate, minimalMoves_edgeLogits_hasQuantRateWith and TorusNearUniform.hasQuantRateWith (per policy), or affineToroidalFamily_alpha_hasQuantRate (every parameter, general gap g, to be read at g = 23/2640).",
+   "fix": "Cite EGF.affineToroidalFamily_alpha_hasQuantRate at g = 23/2640 for the log+ form, and add 'with K log+ rounded up to an integer in EGF.affineToroidalFamily_minimalMoves_quant'."
+  }
+ ]
+}

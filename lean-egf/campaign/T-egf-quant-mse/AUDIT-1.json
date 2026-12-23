@@ -1,0 +1,94 @@
+{
+ "target": "T-egf-quant-mse",
+ "package": "T-egf-quant-mse",
+ "auditor_round": 1,
+ "round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "major",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial, which is right: the label is a definition certified in EGF/Defs.lean and the file proves consequences of a rate. Quotes verbatim, main.tex:262-269 and :271 correct; label within the first 4000 characters, SCOPE at character 3811. Planned statements (1)-(5) each have a proved declaration; (3) in the corrected form beta^{n0}."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake build EGFScaffold.Quant.PathAverage: 3275 jobs, no rebuild upstream. #print axioms on all 89 declarations (the REPORT's list equals the file's): propext, Classical.choice, Quot.sound. The only 'sorry' string is in the docstring. No name clash with EGF (joint import) or with Quant/Alpha.lean as it stood."
+ },
+ "checks": {
+  "(5) FanJiangSunHoeffding": "Read against arXiv v4 Thm 2.1, sections 1.2, 2, 3 and Def. 3.6: standard Borel (section 3, standing), no irreducibility or aperiodicity, stationary start (E_pi), time-homogeneous, lambda = operator norm of the Markov operator on L2_0(pi) = kernelOp0, lambda < 1, time-dependent f_i, exponent t^2/2 * alpha(lambda) * sum (b_i-a_i)^2/4. The Prop is the printed statement, no stronger. For fixed t the exponential moment is convex in (f_1..f_n), so its maximum over [0,1]-valued f_i is at {0,1}-valued ones; enumerated exhaustively for two-state chains (eigenvalue in [-0.999, 0.999], n <= 8), perturbed 3-cycles (n <= 5) and 1500 random non-reversible chains of 2-4 states (n <= 4), t from 0.05 to 8: the largest ratio log(MGF)/bound is 0.99990 (i.i.d. fair coin, t = 0.05), never above 1. Periodic chains (3-cycle, flip) have lambda = 1 and are excluded.",
+  "(5) derived": "chainPathLaw nu <= M chainPathLaw pi0, tail 2M exp(-2 eps^2/(alpha sum (b_i-a_i)^2)) = Thm 2.3 at p = infinity, q = 1; sample size alpha/2 = 5257/46 = 114.2826. The cited Prop is a visible hypothesis in every one.",
+  "(3) planned form": "MseBurnInPlanned is the planned text: X_0 ~ nu, sum over X_{j+n0}, 0 <= j < n, factor beta^{n0+1}, beta = ||L0||; quantifying over all G >= |g| a.e. is equivalent to G = ||g||_inf, the bound being monotone in G. Counterexample recomputed: g(true)^2 = (3/4)^2 = 9/16; bound = ||g||^2 = 1/4*9/16 + 3/4*1/16 = 3/16, the bias term being 0. The planned form is false.",
+  "(3) proved form": "sum_{m<n}(2m+1) beta^m <= (1+beta)/(1-beta)^2 gives beta^{n0}(1+beta)/(1-beta)^2. mse_burnIn_le_rudolf agrees with Thm 3.41, 'otherwise' branch, p in [4, inf] case at p = infinity, L2 norm of dnu/dpi - 1, exponent n0, same indexing (X_1 ~ nu, X_{j+n0}, 1 <= j <= n).",
+  "Rudolf off by one": "Confirmed. The monograph fixes nu(A) = Pr(X_1 in A) (sections 2 and 3.1); the proof of Lemma 3.25 displays K(x_{j-1}, dx_j)...K(x_1, dx_2) nu(dx_1), that is j-1 transitions, and writes P^j. The i.i.d. chain (reversible) contradicts (3.13), (2.9) and (3.17) with n = 1, n0 = 0: 9/16 against 3/16.",
+  "(1)-(2)": "Indices, factor n - k over 1 <= k <= n-1, and direction (L0 = transfer on the left factor, its adjoint the Markov operator) are right; 2 N0/(1-c) - 1 and alpha(beta) = 2/(1-beta) - 1 agree.",
+  "(4)": "Paulin (3.3), arXiv v5: gamma((P*)^k P^k) = 1 - ||P0^k||^2 also in the degenerate cases (1 a multiple eigenvalue or an accumulation point of the spectrum: both sides 0). Thm 3.7 (3.18) is 4 n V_f/gamma_ps; proved here without his Assumption 3.1. 2640^2/(23*5257) = 57.6424.",
+  "T2 numbers": "5257/23 = 228.565; 13878480/529 = 26235.31; 2*26235.31*c^476 = 814.7 <= 820; 5257/23 + 1 = 229.565 <= 229.6. Half torus: closed ball of radius 1/4 in a circle of length 1 has measure 1/2; nu = 2 vol|_H is a probability with density <= 2; the instance has no hypothesis but n >= 820.",
+  "scope": "git status shows nothing of this target outside the Quant directory and the campaign directory (Quant/Alpha.lean is the sibling's)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/PathAverage.lean:55-67",
+   "what": "The SCOPE section does not disclose the reading taken in (4): Paulin's gamma is a spectral quantity on complex L2(pi), pseudoSpectralGap uses 1 - ||L0^k||^2 on real L2_0, and the passage is not formalized. It is said only in the docstring of the definition (1171-1175) and in the REPORT's questions; row 38 of the table presents 'Paulin's Var <= 4n||g||^2/gamma_ps' without it. The reading itself is correct.",
+   "fix": "One sentence in SCOPE: 'gamma_ps is defined by the norm reading 1 - ||L0^k||^2 of Paulin's spectral gap; the passage is not formalized.'"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/PathAverage.lean:961-963 (and 36)",
+   "what": "'Theorem 3.41, at p = infinity, as printed': the printed constant is 64p/(p-2), undefined at p = infinity; 64 is its limit. Only the bound is proved, not the asymptotic statement (3.27) nor the reversible branch 2/(n(1-Lambda)).",
+   "fix": "Say 'the constant 64p/(p-2) read as its limit 64' and 'the bound only, not (3.27)'; replace 'as printed' and 'Rudolf's printed one'."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/PathAverage.lean:33 and 349-350",
+   "what": "The covariance identity is announced for 'any nu << lambda' without its two other hypotheses: g integrable for nu pi^i and h lambda-essentially bounded (visible only in the signature, 353-354).",
+   "fix": "Add them to the row and to the docstring."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/PathAverage.lean:418-425, 1185-1188, 1491-1500",
+   "what": "Re-proofs. norm_kernelOp₀_pow is `rw [← adjoint_transferOp₀, norm_adjoint_pow]` (EGF/Alpha/Dirichlet.lean:267, EGF/SpectralGap/Operators.lean:889; checked, it compiles). norm_transferOp₀_pow_le_one is Mathlib's norm_opPow_le with pow_le_one₀. The proof of minimalMoves_normGap_transferOp₀ repeats the inline step of minimalMoves_B_le (EGF/Quant/Universality.lean:1080-1091); there is no lemma to call there, so this one is legitimate.",
+   "fix": "Shorten the first two; optionally have Universality.lean use the third one day. The rest of the 1680 lines is proofs and the unplanned fanJiangSun_iid, variance_chain_sum_le and Paulin's bound; no block needs removal."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-egf-quant-mse/REPORT.json, findings[1]",
+   "what": "The remark on Rudolf's monograph is right but incomplete and slightly too wide. The same slip is in Lemma 2.10 (2.3), the source of (2.9), and in the exponents taken from it, e.g. (3.20). 'Theorem 3.41 is unaffected' is proved only at p = infinity.",
+   "fix": "Add Lemma 2.10 (2.3); write 'the bound of Theorem 3.41 at p = infinity is unaffected (proved)'. Keep it a remark on arXiv v2: the typeset Dissertationes version was not compared."
+  }
+ ],
+ "verdict_scope": "verdict = file_verdict (PathAverage.lean and REPORT.json); notes_verdict is the note 'T-egf-quant-mse (2026-12-23' in papers/egf/certificate/curation.toml, row def:summably_mixing, written by the coordinator.",
+ "notes_findings": [
+  {
+   "severity": "major",
+   "where": "papers/egf/certificate/curation.toml:19",
+   "what": "The mean-square-error clause omits two hypotheses of EGF.mse_burnIn_le: the norm gap ||L0|| <= beta < 1 and f - int f lambda-essentially bounded. After 'under a power contraction' it reads as holding under that weaker hypothesis and for f in L2; neither is proved.",
+   "fix": "State both; see replacement."
+  },
+  {
+   "severity": "major",
+   "where": "papers/egf/certificate/curation.toml:19",
+   "what": "The variance clause omits g measurable, in L2(lambda), of mean zero, the start X_0 ~ lambda, and N0 >= 1, c < 1. Without mean zero the bound is false (g = 1, n large).",
+   "fix": "See replacement."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:19",
+   "what": "'The exponential tails (EGF.minimalMoves_sample_size)' cites a sample-size statement on T^2 only. The tail is EGF.FanJiangSunHoeffding.pathAverage_tail, with nu <= M pi0, ||L0|| <= beta < 1, f into [a, b], standard Borel state space.",
+   "fix": "Cite both; see replacement."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:19",
+   "what": "'the pseudo-spectral gap' does not say what is proved, nor the norm reading; lambda a probability is not said; the audit is not named, unlike the row's other entries.",
+   "fix": "See replacement."
+  }
+ ],
+ "notes_replacement": "T-egf-quant-mse (2026-12-23, AUDIT-1 minor; EGF/Quant/PathAverage.lean), not an anchor: path averages along one chain of a Markov kernel with invariant probability lambda, L0 its transfer on L2_0(lambda). For g measurable in L2(lambda) of mean zero and X_0 ~ lambda, the exact second moment of sum_{j<n} g(X_j) (EGF.chain_variance_eq) and its bound n ||g||^2 (2 N0/(1 - c) - 1) when ||L0^N0|| <= c < 1, N0 >= 1 (EGF.chain_variance_le_of_powContraction). The mean square error after a burn-in, for f measurable with f - int f lambda-essentially bounded, a start nu << lambda with density in L2(lambda), and the norm gap ||L0|| <= beta < 1 (EGF.mse_burnIn_le). The pseudo-spectral gap, defined as sup_k (1 - ||L0^k||^2)/k (norm reading of Paulin's), is >= (1 - c^2)/N0 when ||L0^N0|| <= c, N0 >= 1 (EGF.le_pseudoSpectralGap_of_powContraction). For the minimal four moves on T^2 with uniform weights, at every translation, the stationary variance factor is <= 5257/23 (EGF.minimalMoves_chain_variance_le). Conditional on the named cited Prop FanJiangSunHoeffding: the exponential tail for f into [a, b], a start nu <= M lambda and ||L0|| <= beta < 1 on a standard Borel space (EGF.FanJiangSunHoeffding.pathAverage_tail), and the sample size on T^2 (EGF.minimalMoves_sample_size)."
+}
