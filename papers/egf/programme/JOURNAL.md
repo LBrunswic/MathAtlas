@@ -388,3 +388,19 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178; the v3 review
 - not dispatched: T-egf-ablation-loss-buffer, the GPU still held by a vLLM process
 - next: T-egf-alpha-torus, T-egf-alpha-limits, T-egf-sg-cited-kesten
+
+## 2026-12-23 01:45 · wave of 3 · T-egf-alpha-torus, T-egf-alpha-limits, T-egf-sg-cited-kesten; re-audit of eight graduated files
+- rulings since the last entry: DEC-317, DEC-318 concern BBS, not EGF
+- T-egf-alpha-torus (close): graduated as EGF.Alpha.Torus. AUDIT-1 major: the headline gave its conclusions for a parameter the theorem picks, not for every parameter whose head lies in a class; fixed; AUDIT-2 clean. Three classes at the minimal four moves: lambda-preserving (23a/660), edge-symmetric logits (exp(-2B) 23/2640), within 23/2640 of uniform; each with a non-constant instance; nothing places a trained head in a class
+- T-egf-alpha-limits (close): graduated as EGF.Alpha.Limits, AUDIT-1 minor, fixed, AUDIT-2 clean. An ergodic EGF on the circle with weights in {1/3, 2/3} and no finite equivalent invariant measure; the two planned cited Props are proved, so no hypothesis is left. Theorem B.1's hypothesis can fail; its conclusion for this policy is undecided; nothing printed is refuted
+- T-egf-sg-cited-kesten (close): graduated as EGF.SpectralGap.CitedKesten. AUDIT-1 major: pardo2018cone's Theorem B.3 (0.926762) is false as printed; checked independently by the master in exact arithmetic (at least 0.9617) and refuted in Lean (EGF.not_pardoTheoremB3Printed); the bound for {(ST)^±1, T^±1} withdrawn in SYNTHESIS, the note (erratum), the roadmap. AUDIT-2: the Lean file clean, wording points fixed as the auditor wrote them. Under BekkaTorusRegular and PardoPSL2Bound (T3): norm below 0.9824815 for the minimal moves; Pardo's Theorem 4.3 is not contradicted by the finite sections, and not proved
+- **process**: CAMPAIGN.md graduates only a file whose last audit is clean. Eight files of the last three waves had been graduated after a minor audit plus fixes, not re-audited. Re-audited today (AUDIT-2, AUDIT-3): no wrong statement; one false docstring sentence (EstimatorSphere: sqrt(5)/3 called a gap; the gap is 1 - sqrt(5)/3) and four curation notes missing hypotheses, all the master's text, corrected; five old names in the Kozlov note repaired. From now on every fix is re-audited before graduation, the master's notes included. Earlier waves' files graduated on minor audits (T-egf-quant-torus, -stopping, -sg-cited-cg and before) were not revisited
+- for the planner, with the two points of the previous entries: whether the older minor-audited files deserve a re-audit; Theorem B.6 of pardo2018cone, suspect for the same reason, unexamined
+- corrections: 0 found, 2 proved, 1 adopted, 77 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: c48e1dd, unchanged; repro: 1b68e58
+- gates: lean-egf ✓ (7068 declarations, 55 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, papers/egf ✓; hub: RED on the ledgers of ett, barbot, ers-predictability, sbierski-mghd, sbierski-schwarzschild (and gate-tests, which re-runs papers-check): stale against lean-causal/Causal/CBG and Causal/Flat, being edited under the live /ett-programme lease; its work in progress, not reverted
+- commits: 9ae550fb d568c0ed 188c5a80 4c2d9f28 be3f0d08 (hub)
+- asks: OQ-178; the v3 review; whether to tell pardo2018cone's author about Theorem B.3
+- not dispatched: T-egf-ablation-loss-buffer, the GPU still held by a vLLM process
+- next: T-egf-quant-alpha, T-egf-quant-mse; then a planning run
