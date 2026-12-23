@@ -467,3 +467,18 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178, OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
 - next: T-egf-quant-sharp-constants, T-egf-reaudit-constants; then a planning run
+
+## 2026-12-23 06:26 · wave of 2 · T-egf-quant-sharp-constants, T-egf-reaudit-constants; T-egf-alpha-head-pilot running
+- rulings since the last entry: none about EGF
+- T-egf-quant-sharp-constants (close): graduated as EGF.Quant.SharpConstants, AUDIT-3 clean. At F_init = lambda, F_term <= 10 lambda, epsilon = 1/100, each + 1/200: minimal four moves E tau <= 2961 (296 terms; 6521 before), unit shears 1311 (2641), the three classes 5941, 12601, 3807 (13071, 27721, 12624); the near-uniform class to sum delta < 1807/94400; path-average factor 186993/1807 (5257/23)
+- T-egf-reaudit-constants (master): sg-operators, sg-bridges, sg-torus-domination, sg-burger-torus, sg-relations, quant-torus, quant-stopping, alpha-preserving: no wrong theorem, no wrong constant, about ninety edits, every last audit clean. 15 packages left (T-egf-reaudit-rest)
+- registers: OQ-178 corrected and updated (1283bdcd): (b) had claimed the lazy policy's mixing for any lambda-preserving kernel, Lean proves it for constant weights and invertible lambda-preserving moves; (a) now gives 1807/94400 and the sentence confirmed by the audit
+- T-egf-alpha-head-pilot (repro, CPU): checkerboard seed 0, exact TV: free 0.166, edge-symmetric 0.149 (B = 0.5) and 0.183 (B = 2); one seed, no reading
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: a1c112b
+- gates: lean-egf ✓ (8244 declarations, 65 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: RED, see below
+- commits: 07d53ef7 1283bdcd f07452ea 0257b0d9 359870c7 (hub)
+- asks: OQ-178, OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
+- next: a planning run (no Lean target is ready), then T-egf-reaudit-rest
