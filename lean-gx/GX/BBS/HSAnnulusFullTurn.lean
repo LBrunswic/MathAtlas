@@ -71,7 +71,8 @@ photons through a regular photon `z₀ ∈ frontier T` of sign `b`. `ℝP̃¹ = 
   input of the hub (`CompactOneManifoldInput`, DEC-295); here it is a hypothesis, as in « the circle of photons ». It is proved in the instances, without the input.
 * **(c) Which structure.** The structure on `Z` is read in the charts of `A` at the points of `Z`. By `GX.BBS.PhotonCircles`, SCOPE (c), this is the reading of the hub for the structure
   « from the hyperbolic side » (l.1903–1905). The structure « from the de Sitter side » (l.1907–1922) is not defined here; `Fibred.exists_readsBoth` is stated along one leaf,
-  not as an equality of two structures. The paper asserts that the two coincide when `Z` has no light-like singularity (l.1923); that is not proved, and `full_turn` does not need it.
+  not as an equality of two structures. It is defined in `GX.BBS.HSDeSitterSide`, light-like points on `Z` allowed. The paper asserts that the two coincide when `Z` has no light-like singularity (l.1923);
+  for `Z` without singular point, and under the hypotheses of that file, they have the same developing pairs (`GX.DeSitterSide.isDev_iff_isSidePair`). `full_turn` does not need it.
   `CircleOfDegreeZero A Z` is for a `Z` without singular point: it is false for a circle through one (`not_circleOfDegreeZero_of_sing`), so it does not state
   `bbsprop:hypdegree0` for a circle `C` with light-like singularities, whose structure from the hyperbolic side is not defined in the hub.
 * **(d) Degree `0`.** `IsDegreeZero` covers the parabolic and the hyperbolic circles of degree `0` (l.710); `bbsprop:hypdegree0` says « hyperbolic of degree 0 », which implies it. That `L` is isomorphic to

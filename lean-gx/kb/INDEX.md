@@ -1115,3 +1115,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1110](entries/1110-a-hyperbolic-side-pair-is-unique-up-to-g.md) | pattern | A hyperbolic-side pair is unique up to G̃, light-like points allowed: ConeRecutCircle.exists_eq_comp |
 | [1111](entries/1111-the-angle-at-x-b-is-the-parameter-of-p-u.md) | pattern | The angle at X ∈ ℍ²_b is the parameter of ℝP̃¹ up to G̃, always increasing: ConeRecutCircle.exists_angle |
 | [1112](entries/1112-to-change-a-development-on-one-period-gi.md) | pattern | To change a development on one period, give it near [ω − 1, ω] and extend: ConeRecutCircle.exists_equivariant |
+| [1113](entries/1113-the-p-structure-of-a-circle-of-photons-f.md) | pattern | The ℝP¹-structure of a circle of photons from the de Sitter side, light-like points allowed: DeSitterSide.IsSidePair, sideChartedSpace |
+| [1114](entries/1114-read-the-de-sitter-side-of-a-light-like.md) | pattern | Read the de Sitter side of a light-like apex with one map: slit the cone along a direction with B(p, w) < 0, DeSitterSide.exists_isSideDev_apex |
+| [1115](entries/1115-the-component-of-the-photons-through-p-i.md) | pattern | The component of the photons through p̄ is a circle, for the suspension of a circle over a point of ∂ℍ²± of degree 2: DeSitterSide.isCircle_component_north |

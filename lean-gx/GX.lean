@@ -264,6 +264,7 @@ import GX.BBS.HSLeafExtended
 import GX.BBS.HSRegionAnnulus
 import GX.BBS.HSRegionShapes
 import GX.BBS.HSAnnulusFullTurn
+import GX.BBS.HSDeSitterSide
 import GX.BBS.HSHypExpDisc
 import GX.BBS.HSConeRecut
 import GX.BBS.HSHypFirstCone
