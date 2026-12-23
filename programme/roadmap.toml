@@ -3834,13 +3834,14 @@ kind = "localisation"
 model = "C0"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 5
 depends = ["T-loc-c0-metric-causality", "T-loc-minkowski-timelike-diameter", "T-loc-c0-cone-sandwich"]
 evidence = "Binder papers/sbierski-schwarzschild: the C0 entries of Lemma 2.4 (InexSchwarzschild2.tex:258–288), Def 2.9, Thms 3.1, 4.9–4.11. Thm 3.1 Step 1.1 (:488–505: δ chosen so that C⁺_{5/6} is future timelike and C^c_{5/8} spacelike), Step 1.2 (:507–533, (3.3): the inclusions, and the compact closure of the chart diamond), Step 1.3 (:535–559: the bound C_td on the Lorentzian length of chart curves); Thm 4.11 Step 1.1 repeats them (:1576–1600). The chart's strong causality: x⁰ increases strictly along causal curves of the chart, and chart diamonds lie in thin double cones. It provides locally_strongly_causal once that is a node (T-lad-c0-extension-nodes), hence `provides = []` now. Def 2.9's length and distance are T-loc-minkowski-timelike-diameter's. Planned behind the C0 ruling (T-loc-c0-metric-causality). Refined 2026-11-27 (planning run after wave 45, 2026-11-27 22:00): locally_strongly_causal is a node (T-lad-c0-extension-nodes, e9adc425; Causal.Causality.LocallyStronglyCausal, Causal/DiamondConfinement.lean:378), so `provides` names it: through every point of a C⁰ spacetime runs a timelike curve, along which Lemma 2.4's chart and the cone sandwich make a strongly causal open neighbourhood (StronglyCausalOn, :371). The binder papers/sbierski-schwarzschild cites it in `localisation` of Lemma 2.4, Thm 3.1, Thms 4.9–4.11 with this target as the C0 entry (T-bind-schw-c0-skeleton). Its layer-1 consumers are in Lean: Causal.Causality.exitDiamonds_of_stronglyCausalOn (the exit point only) and exitDiamonds_of_curve (Causal/C0ExtensionSkeleton.lean:132, :183). Still planned behind the C0 ruling (T-loc-c0-metric-causality). 2026-12-23: the C⁰ ruling is given (DEC-310); it waits on T-loc-c0-metric-causality and T-loc-minkowski-timelike-diameter. 2026-12-23 (planning run after the wave of 6): split. The chart, the cone sandwich and locally_strongly_causal are T-loc-c0-cone-sandwich's (ready); this target keeps the bound on lengths, and the id. 2026-12-23 (planning run after wave 4): unchanged: one closer's worth, behind T-loc-c0-cone-sandwich and T-loc-minkowski-timelike-diameter, both ready. 2026-12-23 (planning run after wave 5): unchanged; nearest of the planned C0 targets. 2026-12-23 (planning run after the wave of 7): priority 6: group (B) of the order in T-loc-c0-cone-sandwich's evidence; Thm 3.1's assembly is a target now, T-loc-minkowski-c0-inextendible. 2026-12-23 (planning run after the wave of 8): unchanged. After it only T-loc-minkowski-c0-inextendible is left of group (B)."
 added = "2026-11-23"
 proposed_by = "programme-planner (binder papers/sbierski-schwarzschild, T-bind-sbierski-schwarzschild, planning run after wave 31)"
+commit = "cd4663f6"
 
 [[target]]
 id = "T-loc-schwarzschild-plane"
@@ -4932,7 +4933,7 @@ kind = "localisation"
 model = "minkowski"
 provides = ["globally_hyperbolic"]
 package = "lean-lorentz"
-status = "ready"
+status = "active"
 owner = "closer"
 priority = 5
 depends = ["T-lor-hypersurfaces", "T-loc-c0-globally-hyperbolic", "T-abs-ers-mughd"]
@@ -5042,17 +5043,17 @@ commit = "1e82009f"
 
 [[target]]
 id = "T-loc-minkowski-c0-inextendible"
-title = "Sbierski 1507.00601 Thm 3.1: Minkowski space of dimension d + 1 ≥ 2 has no C⁰-extension. Stated first for any future one-connected (M, g) in which d(γ(0), γ(s)) → ∞ along a given timelike curve γ: no C⁰-extension of M in which γ extends as a timelike curve"
+title = "Sbierski 1507.00601 Thm 3.1: Minkowski space of dimension d + 1 ≥ 2 has no C⁰-extension. Stated first for any future one-connected (M, g) in which d(γ(r), γ(s)) → ∞ as s → 0, for every r, along a given timelike curve γ : [−1, 0) → M: no C⁰-extension of M in which γ extends as a timelike curve"
 stream = "localisation"
 kind = "localisation"
 model = "minkowski"
 provides = []
 package = "lean-lorentz"
-status = "planned"
+status = "active"
 owner = "closer"
 priority = 5
 depends = ["T-loc-c0-extension", "T-loc-c0-chart-diameter", "T-loc-minkowski-timelike-diameter", "T-loc-c0-timelike-curves"]
-evidence = "2026-12-23: The assembly, which no target owned. InexSchwarzschild2.tex:475–624. Lemma 2.17 (T-loc-c0-extension); the chart about γ̃(1), its cones and the bound C_td on lengths (T-loc-c0-cone-sandwich, T-loc-c0-chart-diameter); the causal skeleton, Causal.IsSpacetimeExtension.exists_c0_skeleton and exitDiamonds_of_curve (Causal/C0ExtensionSkeleton.lean), with the confinement of Causal.DiamondConfinement; Minkowski space future one-connected (Causal.minkowski_futureOneConnected, carried to the package by T-lor-minkowski-comparison) and d → ∞ (T-loc-minkowski-timelike-diameter). Then d(γ(s₀), γ(s)) ≤ C_td, a contradiction. The general form is the one Thm 4.10 needs (« analogous to the proof of Theorem 3.1 », :1077), with Props 4.12 and 4.14. Only a neighbourhood of γ̃(1) in M̃ must be time-oriented; the closer checks that the skeleton is applied to the open set ι(M) ∪ Ũ, or proves the confinement in Ũ, so that the printed statement, with no orientation on M̃, is reached; if it is not, the theorem is stated for oriented M̃ and the row waits on OQ-115. With its dependencies: rows schwlem:NormalForm, schwdef:lorentzian_distance_function, schwthm:MinkInex. 2026-12-23 (planning run after the wave of 8): correction: T-lor-minkowski-comparison leaves depends. That Minkowski space is future one-connected in Sbierski's sense is in the package, Lorentz.minkowski_isFutureOneConnected (Lorentz/C0Curves/Examples.lean), and the confinement takes a timelike homotopy as a chronal one (Lorentz.TimeOrientation.isTimelikeHomotopy_iff). So the general form is stated for (M, g) future one-connected in the sense of Def 2.13 (IsFutureOneConnected), and no later assembly needs T-lor-chronal-polygons. Rows: schwthm:MinkInex."
+evidence = "2026-12-23: The assembly, which no target owned. InexSchwarzschild2.tex:475–624. Lemma 2.17 (T-loc-c0-extension); the chart about γ̃(1), its cones and the bound C_td on lengths (T-loc-c0-cone-sandwich, T-loc-c0-chart-diameter); the causal skeleton, Causal.IsSpacetimeExtension.exists_c0_skeleton and exitDiamonds_of_curve (Causal/C0ExtensionSkeleton.lean), with the confinement of Causal.DiamondConfinement; Minkowski space future one-connected (Causal.minkowski_futureOneConnected, carried to the package by T-lor-minkowski-comparison) and d → ∞ (T-loc-minkowski-timelike-diameter). Then d(γ(s₀), γ(s)) ≤ C_td, a contradiction. The general form is the one Thm 4.10 needs (« analogous to the proof of Theorem 3.1 », :1077), with Props 4.12 and 4.14. Only a neighbourhood of γ̃(1) in M̃ must be time-oriented; the closer checks that the skeleton is applied to the open set ι(M) ∪ Ũ, or proves the confinement in Ũ, so that the printed statement, with no orientation on M̃, is reached; if it is not, the theorem is stated for oriented M̃ and the row waits on OQ-115. With its dependencies: rows schwlem:NormalForm, schwdef:lorentzian_distance_function, schwthm:MinkInex. 2026-12-23 (planning run after the wave of 8): correction: T-lor-minkowski-comparison leaves depends. That Minkowski space is future one-connected in Sbierski's sense is in the package, Lorentz.minkowski_isFutureOneConnected (Lorentz/C0Curves/Examples.lean), and the confinement takes a timelike homotopy as a chronal one (Lorentz.TimeOrientation.isTimelikeHomotopy_iff). So the general form is stated for (M, g) future one-connected in the sense of Def 2.13 (IsFutureOneConnected), and no later assembly needs T-lor-chronal-polygons. Rows: schwthm:MinkInex. 2026-12-23 (audit of T-loc-c0-chart-diameter): the title asked the divergence from one starting point only, and that form is false: in {t < 3} with -e^{2y}dt² + dy², future one-connected, d(γ(-2), γ(t)) = ∞ for t ≥ 2 on the vertical line γ, which extends to (3, 0). With every r it is true, and Step 2.2 and Prop 4.14 (applied to the restrictions of γ) give it, for T-loc-schw-exterior-inextendible too. The confinement runs inside (U, g|_U) with no time orientation on the extension: neither the skeleton nor OQ-115. Both are written in lean_for_the_plan of campaign/T-loc-c0-chart-diameter/AUDIT-1.json."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 7)"
 
