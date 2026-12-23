@@ -1079,3 +1079,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1074](entries/1074-the-ends-of-the-half-leaves-of-a-de-sitt.md) | pattern | The ends of the half-leaves of a de Sitter region: LeafEndsNoTachyon.leaf_ends, or futureEnd_of_leaf when only the singular points near that half-leaf are BTZ-like |
 | [1075](entries/1075-at-any-photon-in-the-closure-of-a-de-sit.md) | pattern | At any photon in the closure of a de Sitter region: LeafEndsNoTachyon.future_at_photon and past_at_photon, no case on the type of the link |
 | [1076](entries/1076-a-half-leaf-that-ends-at-a-space-like-ap.md) | pattern | A half-leaf that ends at a space-like apex of degree ≥ 1: go along the constant direction −n, LeafEndsNoTachyon.exists_futureEnd_of_degree |
+| [1077](entries/1077-an-oriented-foliation-by-lines-over-a-me.md) | pattern | An oriented foliation by lines over a metrizable leaf space is a product: GX.LineFoliation.exists_homeomorph, connected fibres required |
+| [1078](entries/1078-the-order-of-the-leaves-is-open-in-the-f.md) | pattern | The order of the leaves is open in the fibre product when the fibres are connected and Hausdorff: GX.LineFoliation.isOpenOrder_of_t2 |
+| [1079](entries/1079-ds-in-the-coordinates-end-of-the-future.md) | pattern | dS² in the coordinates (end of the future ε-leaf, time): GX.LineFoliation.DS.chart |

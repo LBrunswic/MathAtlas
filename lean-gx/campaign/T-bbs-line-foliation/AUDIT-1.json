@@ -1,0 +1,142 @@
+{
+ "target": "T-bbs-line-foliation",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited": {
+  "file": "lean-gx/scaffold/GXScaffold/Topology/LineFoliation.lean",
+  "sha256": "581743feaffb917fc88ba031767e635c65eb7929e9f1b3ba7cf92b18a040adc6",
+  "report_sha256": "cd42e565e2c5c03f4f502814cb78ae25b46032b9b48f296c5ad335ea41f14b6c"
+ },
+ "labels": [
+  {
+   "label": "bbscor:de_sitter_region_homeomorphic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked and nothing of it proved: a topological tool. Status partial in REPORT is a form of words; the ledger row does not move."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "commands": "taskset -c 0-11 lake env lean -DwarningAsError=true, from lean-gx: the file; its copy with GXScaffold renamed GX; the copy with the two edits of master_text.lean_edits followed by HSLineFoliation.lean. All exit 0 without output but the axioms. All 36 declarations named in REPORT.json (decls and extra_decls) use at most propext, Classical.choice, Quot.sound. The only « sorry » in the file is « 0 `sorry` » in the docstring. There is no `open GX` in the file to drop."
+ },
+ "checks": {
+  "a_scope_false": "Confirmed. The title was written out literally (B metrizable, W and U indexed by ℕ, h_j : W_j ≃ₜ U_j × ℝ) and its negation proved from TwoLines.not_product over Circle, standard axioms. not_product states every hypothesis but the metrizability of B (B is any non-empty space, so it is chosen) and that no homeomorphism onto B × ℝ is over B. isEmpty_homeomorph: for B connected there is no homeomorphism at all. « Foliation by lines with leaf space B » suggests that a fibre is one leaf; the hypotheses listed do not say it.",
+  "b_theorem": "exists_homeomorph_of_homeomorph has the title's hypotheses, the connected fibres and nothing else, and its conclusion in full; B is only pseudo-metrizable. LineBox is equivalent to the title's data: ofHomeomorph in one direction, and the converse (β.chart.source ≃ₜ β.base × ℝ with both clauses) was compiled in the audit. exists_homeomorph_of_local: Lindelöf E, a box around each point. exists_homeomorph_iff is an equivalence under PseudoMetrizableSpace B alone; its boxes are indexed by ℕ.",
+  "c_openness": "TwoOrigins.not_product: fibre order, continuity, surjectivity, connected fibre, two boxes that cover, base Unit (metrizable), no homeomorphism to Unit × ℝ, order not open. isOpenOrder_of_t2 asks only for Hausdorff fibres, and for connected ones.",
+  "d_annulus": "GX.IsOpenAnnulus U = (IsOpen U ∧ Nonempty (U ≃ₜ Circle × ℝ)) by rfl, and isOpen_and_nonempty_annulus_of_t2 closes a goal IsOpenAnnulus U as it is. Move nothing: the unfolded form is the precedent of GX/Topology/AnnulusDisk.lean, and moving the definition out of GX/BBS/HSThierryCases.lean would edit a strict file for no gain.",
+  "e_consumers": "Usable by both. What they must supply is in master_text.roadmap.",
+  "f_dS2": "The source of REPORT.json compiles against the file (inlined), standard axioms, and states what is claimed: q = isoField ε as a map to ∂ℍ²₊, R = the strict IsoFutLeafRel ε, all the hypotheses for both ε, IsOpenAnnulus dS². File it now, as GX/BBS/HSLineFoliation.lean: it is the instance the title names, and its chart is what T-bbs-ds-region-annulus needs to make boxes. The instance HS² of that target, where q is the past end in ∂ℍ²₋, is another statement. That dS² is an annulus was known (GX.HS.deSitterHomeomorphAnnulus).",
+  "g_mathlib": "mathlib fabf563a has IsHomeomorphicTrivialFiberBundle (definition, properties of the projection, products) and no triviality theorem for ordered or line fibres; no notion of topological foliation was found.",
+  "scope": "git status: the closer's files are the two dispatched places. HSApexFlowBox.lean, HSLeafEndsNoTachyon.lean, lean-egf and papers/egf/certificate/curation.toml belong to other targets and loops."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Topology/LineFoliation.lean:31",
+   "what": "The bold sentence « The openness of `R` is needed in general, and automatic for `E` Hausdorff » is false without connected fibres; the declaration it cites, isOpenOrder_of_t2, has that hypothesis and the next sentence of the bullet says it. Counterexample compiled in the audit: E = ℝ × ({0,1} × ℝ), first projection, the two lines of the fibre in one order over 0 and in the other elsewhere: IsFibreOrder and a box around each point hold, E is Hausdorff, IsOpenOrder fails.",
+   "fix": "master_text.lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-line-foliation/REPORT.json: kb_proposals[0].body",
+   "what": "The hypothesis IsOpenOrder is missing from the statement of the product theorem; as written it is refuted by TwoOrigins.not_product.",
+   "fix": "master_text.kb[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-line-foliation/REPORT.json: for_the_consumers[0]",
+   "what": "« a box that a leaf crosses twice is excluded, so the bijection leaves ↔ points of Z enters there »: the bijection gives that a fibre is one leaf (total order, connected fibre), not that a leaf crosses a small box once. That is a further thing to prove, by transport along the leaves to Z. The second countability of M is also to be proved: IsTopologicalSurface gives only Hausdorff and charts.",
+   "fix": "master_text.roadmap[1]; the lemma M compact ⟹ second countable compiles, see master_text.consumer_lemma"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-line-foliation/REPORT.json: findings_roadmap[1]",
+   "what": "« It is redundant for E Hausdorff (isOpenOrder_of_t2), hence on a surface » omits the connected fibres, as in the first finding.",
+   "fix": "use the wording of master_text.roadmap[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-line-foliation/REPORT.json: dS2_instance.status",
+   "what": "The import closures of GX.BBS.HSLabelPair and GX.BBS.HSThierryCases are 107 and 122 modules of GX and Causal (65 and 80 of GX, 42 of Causal), not 67 and 82.",
+   "fix": "none needed: the number is used nowhere else"
+  }
+ ],
+ "master_text": {
+  "lean_edits": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/LineFoliation.lean",
+    "old": "* **The openness of `R` is needed in general, and automatic for `E` Hausdorff.**\n",
+    "new": "* **The openness of `R` is needed in general, and automatic for `E` Hausdorff with connected fibres.**\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/LineFoliation.lean",
+    "condition": "only if GX/BBS/HSLineFoliation.lean is filed (recommended)",
+    "old": "* **(a)** The roadmap's instance `dS²` (`q` the end of the future `ε`-leaf) is not here: it needs\n  `GX.BBS.HSLabelPair`, hence the HS library.\n",
+    "new": "* **(a)** The roadmap's instance `dS²` (`q` the end of the future `ε`-leaf) is not here: it needs the HS\n  library, and is `GX.LineFoliation.DS.hypotheses` (`GX.BBS.HSLineFoliation`).\n"
+   }
+  ],
+  "new_file": {
+   "path": "lean-gx/GX/BBS/HSLineFoliation.lean",
+   "note": "Complete text, compiled in the audit after the renamed LineFoliation.lean; needs GX.Topology.LineFoliation built.",
+   "content": "import GX.BBS.HSLabelPair\nimport GX.BBS.HSThierryCases\nimport GX.Topology.LineFoliation\n\n/-!\n# `dS²` with its future isotropic leaves is a product: the instance of `GX.LineFoliation`\n\nTarget `T-bbs-line-foliation` (`roadmap/roadmap.toml`; research, `papers/bbs/NOTES-3+1.md` N64 § 3), its\ninstance `dS²`. **No label is marked.** A model case for `bbscor:de_sitter_region_homeomorphic`,\n`papers/bbs/legacy/labeled/colI_v1.tex`:\n\n> Future oriented isotropic directions defines two oriented line fields on the regular part of $T$,\n> defining two oriented foliations. (l.2026–2027)\n\n## Main declarations (all proved, 0 `sorry`)\n\nNames in `GX.LineFoliation.DS`; `ε ^ 2 = 1`, `dS² = HS.piece 2 .deSitter`.\n* `leafEnd`: `isoField ε` as a map `dS² → ∂ℍ²₊` (`coe_leafEnd`). `leafOrd ε σ τ`: `σ ≠ τ` and\n  `IsoFutLeafRel ε σ τ`, for the HS-structure of `HS²` without singular point.\n* `leafOrd_iff`: `leafOrd ε σ τ` if and only if `leafEnd σ = leafEnd τ` and the time coordinate of `σ` is\n  smaller than that of `τ`.\n* `chart`: the homeomorphism `dS² ≃ₜ ∂ℍ²₊ × ℝ`, `σ ↦ (leafEnd σ, t)`, `t` the time coordinate in `]−1, 1[`\n  rescaled to `ℝ`.\n* `hypotheses`: `leafEnd` and `leafOrd ε` satisfy all the hypotheses of `GX.LineFoliation.exists_homeomorph`.\n* `annulus`: `GX.IsOpenAnnulus dS²`, from `GX.LineFoliation.isOpen_and_nonempty_annulus`.\n\n## Hypothesis checklist\n\n| roadmap | here |\n|---|---|\n| « `q` the end of the future `ε`-leaf (`isoField ε`, on `∂ℍ²₊`) » | ✓ `leafEnd` |\n| « `R` the strict order of the leaf » | ✓ `leafOrd` |\n| « `dS²` » | ✓ both `ε` in `hypotheses`; `annulus` uses `ε = 1` |\n\n## SCOPE (disclosed)\n\n* **(a)** The hypotheses are deduced from `chart` by `GX.LineFoliation.exists_homeomorph_iff`, with one global\n  box: this shows that they hold together, not how to verify them on a region.\n* **(b)** That `dS²` is an open annulus was known (`GX.HS.deSitterHomeomorphAnnulus`).\n* **(c)** That the future `ε`-half-leaf of `σ` converges to `isoField ε σ`, which is `leafEnd σ`, is\n  `GX.LeafEndsRegular.tendsto_isoCurve_atTop`; it is not restated.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `GX.iotaChart`,\n`GX.dsLabel` (`GX.BBS.HSLabelPair`), `GX.IsOpenAnnulus` (`GX.BBS.HSThierryCases`).\n-/\n\nnoncomputable section\nopen Set Filter Topology\nnamespace GX.LineFoliation.DS\nlocal notation \"𝕄\" => Causal.Minkowski 2\nvariable {ε : ℝ}\n\n/-- The end of the future `ε`-leaf: `isoField ε` as a map to `∂ℍ²₊`. -/\ndef leafEnd (hε : ε ^ 2 = 1) (σ : HS.piece 2 .deSitter) : HS.piece 2 .bdPlus :=\n  dsLabel (-ε) (neg_sq_eq_one hε) σ\n\ntheorem coe_leafEnd (hε : ε ^ 2 = 1) (σ : HS.piece 2 .deSitter) :\n    (leafEnd hε σ : HS 2) = isoField ε σ :=\n  (coe_isoField_eq_iota hε ⟨σ, mem_closedDS_of_mem_deSitter σ.2⟩).symm\n\n/-- The strict order of the future `ε`-leaves of `dS²`. -/\ndef leafOrd (ε : ℝ) (σ τ : HS.piece 2 .deSitter) : Prop :=\n  (SingularHSStructure.ofHSSurface (HS 2)).IsoFutLeafRel ε σ τ ∧ σ ≠ τ\n\ntheorem leafOrd_iff (hε : ε ^ 2 = 1) (σ τ : HS.piece 2 .deSitter) :\n    leafOrd ε σ τ ↔ leafEnd hε σ = leafEnd hε τ ∧ ((σ : HS 2) : 𝕄).1 < ((τ : HS 2) : 𝕄).1 := by\n  have key : ∀ s, leafOrd ε σ (isoCurvePt hε σ s) ↔ 0 < s := fun s => by\n    have h0 : isoCurvePt hε σ 0 = σ := Subtype.ext (isoCurve_zero ε σ)\n    have h1 := dsLe_isoCurve_iff hε σ.2 (s := 0) (s' := s)\n    rw [isoCurve_zero] at h1\n    unfold leafOrd\n    rw [SingularHSStructure.isoFutLeafRel_ofHSSurface_hs2_iff hε]\n    constructor\n    · rintro ⟨⟨-, -, h⟩, hne⟩\n      exact (h1.1 h).lt_of_ne fun e => hne (by rw [← e, h0])\n    · intro h\n      refine ⟨⟨σ.2, isoCurve_mem_isoLeaf ε σ s, h1.2 h.le⟩, fun e => h.ne ?_⟩\n      refine isoCurve_injective hε σ.2 ?_\n      rw [isoCurve_zero]; exact congrArg Subtype.val e\n  have ht : ∀ s, ((σ : HS 2) : 𝕄).1 < ((isoCurvePt hε σ s : HS 2) : 𝕄).1 ↔ 0 < s := fun s => by\n    have := (strictMono_isoCurveTime hε σ).lt_iff_lt (a := 0) (b := s)\n    rw [isoCurveTime, isoCurve_zero] at this\n    exact this\n  by_cases hm : (τ : HS 2) ∈ isoLeaf ε σ\n  · obtain ⟨s, hs⟩ := hm\n    obtain rfl : isoCurvePt hε σ s = τ := Subtype.ext hs\n    rw [key, ht]\n    exact (and_iff_right (dsLabel_neg_isoCurvePt hε σ s).symm).symm\n  · refine ⟨fun h => absurd\n      ((SingularHSStructure.isoFutLeafRel_ofHSSurface_hs2_iff hε).1 h.1).2.1 hm,\n      fun h => absurd ((mem_isoLeaf_iff_dsLabel hε σ τ).2 h.1.symm) hm⟩\n\n/-- `dS² ≃ₜ ∂ℍ²₊ × ℝ`: the end of the leaf and the time `t ∈ ]−1, 1[`, rescaled. -/\ndef chart (hε : ε ^ 2 = 1) : HS.piece 2 .deSitter ≃ₜ HS.piece 2 .bdPlus × ℝ where\n  toFun σ := (leafEnd hε σ, (orderIsoIooNegOneOne ℝ).symm\n    ⟨((σ : HS 2) : 𝕄).1, abs_lt.1 (HS.mem_deSitter_iff.1 σ.2).1⟩)\n  invFun p := ⟨(leafPtHS (-ε) (neg_sq_eq_one hε) p.1\n    ⟨orderIsoIooNegOneOne ℝ p.2, Ioo_subset_Icc_self (Subtype.prop _)⟩ : HS.closedDS), by\n      refine HS.mem_deSitter_iff.2 ⟨?_, norm_snd_of_mem_closedDS (Subtype.prop _)⟩\n      exact abs_lt.2 (orderIsoIooNegOneOne ℝ p.2).2⟩\n  left_inv σ := by\n    refine Subtype.ext ?_\n    have h := (iotaChart (-ε) (neg_sq_eq_one hε)).symm_apply_apply\n      ⟨σ, mem_closedDS_of_mem_deSitter σ.2⟩\n    refine Eq.trans ?_ (congrArg (Subtype.val : HS.closedDS → HS 2) h)\n    simp only [OrderIso.apply_symm_apply]\n    rfl\n  right_inv p := by\n    refine Prod.ext (iota_leafPtHS (neg_sq_eq_one hε) p.1 _) ?_\n    exact (orderIsoIooNegOneOne ℝ).symm_apply_apply p.2\n  continuous_toFun := (continuous_dsLabel (neg_sq_eq_one hε)).prodMk\n    ((orderIsoIooNegOneOne ℝ).symm.continuous.comp\n      ((continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _))\n  continuous_invFun := by\n    refine Continuous.subtype_mk (continuous_subtype_val.comp\n      ((iotaChart (-ε) (neg_sq_eq_one hε)).symm.continuous.comp\n        (continuous_fst.prodMk (Continuous.subtype_mk (continuous_subtype_val.comp\n          ((orderIsoIooNegOneOne ℝ).continuous.comp continuous_snd)) _)))) _\n\ntheorem hypotheses (hε : ε ^ 2 = 1) :\n    IsFibreOrder (leafEnd hε) (leafOrd ε) ∧ IsOpenOrder (leafEnd hε) (leafOrd ε) ∧\n    Continuous (leafEnd hε) ∧ Function.Surjective (leafEnd hε) ∧\n    (∀ b, IsPreconnected (leafEnd hε ⁻¹' {b})) ∧\n    ∃ β : ℕ → LineBox (leafEnd hε) (leafOrd ε), ∀ x, ∃ j, x ∈ (β j).chart.source := by\n  haveI : TopologicalSpace.PseudoMetrizableSpace (HS.piece 2 .bdPlus) :=\n    HS.bdPlusHomeomorph.isInducing.pseudoMetrizableSpace\n  refine exists_homeomorph_iff.1 ⟨chart hε, fun _ => rfl, fun σ τ => ?_⟩\n  rw [leafOrd_iff hε]\n  exact and_congr_right fun _ => ((orderIsoIooNegOneOne ℝ).symm.lt_iff_lt (x := ⟨_, _⟩) (y := ⟨_, _⟩)).symm\n\ntheorem annulus : IsOpenAnnulus (HS.piece 2 .deSitter) := by\n  obtain ⟨h1, h2, h3, h4, h5, β, h6⟩ := hypotheses (ε := 1) (one_pow 2)\n  exact isOpen_and_nonempty_annulus (HS.isOpen_deSitter)\n    (HS.bdPlusHomeomorph.trans circleToPenrose.symm) h1 h2 h3 h4 h5 β h6\n\nend GX.LineFoliation.DS\n"
+  },
+  "roadmap": [
+   {
+    "target": "T-bbs-line-foliation",
+    "file": "roadmap/roadmap.toml",
+    "append": " Result (2026-12-23, AUDIT-1): the title omits a hypothesis, connected fibres, and without it is false: over the circle, B × ({0, 1} × ℝ) with the two lines of each fibre one after the other satisfies all the rest and is not homeomorphic to B × ℝ (LineFoliation.TwoLines). With connected fibres it is proved in full, for B pseudo-metrizable (LineFoliation.exists_homeomorph_of_homeomorph), and the hypotheses are then necessary (exists_homeomorph_iff). The openness of R follows from the others when E is Hausdorff (isOpenOrder_of_t2) and is needed otherwise (TwoOrigins.not_product). Files lean-gx/GX/Topology/LineFoliation.lean and, for the instance dS², lean-gx/GX/BBS/HSLineFoliation.lean.",
+    "old": "needed: name where it is used. Refuted by such an E over the circle that is not a product.\"",
+    "new": "needed: name where it is used. Refuted by such an E over the circle that is not a product. Result (2026-12-23, AUDIT-1): the title omits a hypothesis, connected fibres, and without it is false: over the circle, B × ({0, 1} × ℝ) with the two lines of each fibre one after the other satisfies all the rest and is not homeomorphic to B × ℝ (LineFoliation.TwoLines). With connected fibres it is proved in full, for B pseudo-metrizable (LineFoliation.exists_homeomorph_of_homeomorph), and the hypotheses are then necessary (exists_homeomorph_iff). The openness of R follows from the others when E is Hausdorff (isOpenOrder_of_t2) and is needed otherwise (TwoOrigins.not_product). Files lean-gx/GX/Topology/LineFoliation.lean and, for the instance dS², lean-gx/GX/BBS/HSLineFoliation.lean.\""
+   },
+   {
+    "target": "T-bbs-ds-region-annulus",
+    "file": "roadmap/roadmap.toml",
+    "append": " From T-bbs-line-foliation (2026-12-23): apply GX.LineFoliation.isOpen_and_nonempty_annulus_of_t2 with E = U = T minus its .btzFuture point, B = Z, q the past end, R the strict ε-leaf order; the openness of the order is not to be proved. To supply: M second countable (from compactness and the charts); Z ≃ₜ Circle; q continuous and onto; each fibre of q is one leaf, hence R total on it and the fibre connected; no closed leaf in U (R irreflexive); around each point an open partial homeomorphism to Z × ℝ, of any shape (exists_lineBox_of_chart), with first component q and second one increasing along R. For the last, read U in an HS-chart, then in GX.LineFoliation.DS.chart (label of the leaf, time); what remains is that q is an injective function of the label near each point, that is that nearby leaves do not cross a small box twice. This does not follow from « each point of Z is the end of exactly one leaf »: carry the box along the leaves by flow_near to a neighbourhood of Z and use the label there.",
+    "old": ". No index formula: with it DEC-215's Poincaré–Hopf input is not needed for these regions.\"",
+    "new": ". No index formula: with it DEC-215's Poincaré–Hopf input is not needed for these regions. From T-bbs-line-foliation (2026-12-23): apply GX.LineFoliation.isOpen_and_nonempty_annulus_of_t2 with E = U = T minus its .btzFuture point, B = Z, q the past end, R the strict ε-leaf order; the openness of the order is not to be proved. To supply: M second countable (from compactness and the charts); Z ≃ₜ Circle; q continuous and onto; each fibre of q is one leaf, hence R total on it and the fibre connected; no closed leaf in U (R irreflexive); around each point an open partial homeomorphism to Z × ℝ, of any shape (exists_lineBox_of_chart), with first component q and second one increasing along R. For the last, read U in an HS-chart, then in GX.LineFoliation.DS.chart (label of the leaf, time); what remains is that q is an injective function of the label near each point, that is that nearby leaves do not cross a small box twice. This does not follow from « each point of Z is the end of exactly one leaf »: carry the box along the leaves by flow_near to a neighbourhood of Z and use the label there.\""
+   },
+   {
+    "target": "T-bbs-ds-region-shapes",
+    "file": "roadmap/roadmap.toml",
+    "append": " From T-bbs-line-foliation (2026-12-23): the same lemmas with B the closed curve {gauge = c} and q the point where the leaf crosses it. To supply: B ≃ₜ Circle, q continuous and onto (each leaf crosses the curve exactly once), connected fibres, and the local charts with first component q, as in T-bbs-ds-region-annulus. To fill the ends use GX.LineFoliation.exists_homeomorph_of_local with isOpenOrder_of_t2, not the annulus corollary: it gives a homeomorphism Ψ to B × ℝ whose second component increases along the leaves, so that the past is the end −∞ and the future the end +∞ in nonempty_plane_of_isOpen_insert and nonempty_sphere_of_annulusEnd. These lemmas speak of the sets annulusEnd: that such a set is one point x does not follow at once from the convergence of each leaf to x, and is to be proved.",
+    "old": "n does for photons. Two .btzPast points are excluded by connectedness, as two circles are.\"",
+    "new": "n does for photons. Two .btzPast points are excluded by connectedness, as two circles are. From T-bbs-line-foliation (2026-12-23): the same lemmas with B the closed curve {gauge = c} and q the point where the leaf crosses it. To supply: B ≃ₜ Circle, q continuous and onto (each leaf crosses the curve exactly once), connected fibres, and the local charts with first component q, as in T-bbs-ds-region-annulus. To fill the ends use GX.LineFoliation.exists_homeomorph_of_local with isOpenOrder_of_t2, not the annulus corollary: it gives a homeomorphism Ψ to B × ℝ whose second component increases along the leaves, so that the past is the end −∞ and the future the end +∞ in nonempty_plane_of_isOpen_insert and nonempty_sphere_of_annulusEnd. These lemmas speak of the sets annulusEnd: that such a set is one point x does not follow at once from the convergence of each leaf to x, and is to be proved.\""
+   }
+  ],
+  "roadmap_title": {
+   "target": "T-bbs-line-foliation",
+   "file": "roadmap/roadmap.toml",
+   "field": "title",
+   "old": "q : E → B continuous and onto, R a strict total order on each fibre (",
+   "new": "q : E → B continuous and onto, with connected fibres, R a strict total order on each fibre (",
+   "why": "as printed the title is a false statement, and the atlas shows it"
+  },
+  "curation": {
+   "row": "bbscor:de_sitter_region_homeomorphic",
+   "edit": null,
+   "answer": "Nothing: no note and no extra_lean_files. No clause of the corollary is proved, and the row's blocked_on already names the two targets that depend on this one; extra_lean_files would show a Lean file on a row without Lean."
+  },
+  "kb": [
+   {
+    "title": "An oriented foliation by lines over a metrizable leaf space is a product: GX.LineFoliation.exists_homeomorph, connected fibres required",
+    "body": "Found by T-bbs-line-foliation. q : E → B continuous and onto with connected fibres, R a strict total order on each fibre (IsFibreOrder), open in the fibre product (IsOpenOrder), and countably many boxes covering E (LineBox: an open partial homeomorphism onto base × ℝ with first component q and second one increasing for R). If B is pseudo-metrizable, then E ≃ₜ B × ℝ over B, with R the order of the second component. Connected fibres cannot be dropped (TwoLines: two lines one after the other over each point), nor IsOpenOrder for a non-Hausdorff E (TwoOrigins). On a Hausdorff second countable surface with B ≃ₜ Circle use isOpen_and_nonempty_annulus_of_t2, which asks for a box around each point and not for IsOpenOrder; exists_lineBox_of_chart makes the box from a local chart of any shape. The condition on a box is for all its pairs in one fibre of q, so a leaf must not cross it twice."
+   },
+   {
+    "title": "The order of the leaves is open in the fibre product when the fibres are connected and Hausdorff: GX.LineFoliation.isOpenOrder_of_t2",
+    "body": "Found by T-bbs-line-foliation. q continuous, R a strict total order on each fibre, a box (LineBox) around every point, fibres connected and Hausdorff: then {(x, y) | R x y} is open in the fibre product. Two related points are joined by finitely many steps, each inside a box (transGen_step), and each step is stable when the end points move. Hausdorff is used to show that the points comparable to x by steps form a closed set of the fibre: a chain is carried by a compact set (exists_compact_chain). It fails for the line with two origins (TwoOrigins.not_product), and for a Hausdorff E with disconnected fibres."
+   },
+   {
+    "title": "dS² in the coordinates (end of the future ε-leaf, time): GX.LineFoliation.DS.chart",
+    "body": "Found by T-bbs-line-foliation. For ε² = 1, DS.chart is a homeomorphism dS² ≃ₜ ∂ℍ²₊ × ℝ: the first component is leafEnd σ = isoField ε σ, constant exactly on the ε-leaves, the second the time coordinate in ]−1, 1[ rescaled by orderIsoIooNegOneOne. DS.leafOrd_iff: σ is strictly before τ on a future ε-leaf iff they have the same leafEnd and σ has the smaller time coordinate. Composed with an HS-chart it straightens an isotropic foliation near a regular de Sitter point. It comes from GX.iotaChart with −ε, as isoField ε is iota (−ε) (coe_isoField_eq_iota)."
+   }
+  ],
+  "strict_docstrings": [],
+  "strict_docstrings_answer": "None is made out of date: no file of GX names T-bbs-line-foliation or LineFoliation.",
+  "consumer_lemma": {
+   "note": "Compiles with import GX.BBS.HSLeafEndsRegular, standard axioms; for T-bbs-ds-region-annulus, no edit now.",
+   "source": "theorem secondCountable_of_compact {M : Type*} [TopologicalSpace M] [CompactSpace M]\n    (h : GX.IsTopologicalSurface M) : SecondCountableTopology M := by\n  choose e he using h.exists_chart\n  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x => (e x).source)\n    (fun x => (e x).open_source) fun x _ => mem_iUnion.2 ⟨x, he x⟩\n  haveI : ∀ x : t, SecondCountableTopology (e x).source := fun x =>\n    (e x).toHomeomorphSourceTarget.secondCountableTopology\n  refine secondCountableTopology_of_countable_cover (U := fun x : t => (e x).source)\n    (fun x => (e x).open_source) ?_\n  refine eq_univ_of_forall fun x => ?_\n  obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.1 (ht (mem_univ x))\n  exact mem_iUnion.2 ⟨⟨y, hy⟩, hxy⟩"
+  }
+ }
+}

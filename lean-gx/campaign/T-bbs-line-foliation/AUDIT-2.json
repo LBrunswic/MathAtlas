@@ -1,0 +1,51 @@
+{
+ "target": "T-bbs-line-foliation",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "further_round_needed": false,
+ "audited": {
+  "lean-gx/scaffold/GXScaffold/Topology/LineFoliation.lean": "6058518e425dc758602e5843064edb2fb9fb35ed617a2c18bb3e8b0b7c5665a1",
+  "lean-gx/scaffold/GXScaffold/BBS/HSLineFoliation.lean": "9e6401110d5c0a5580b2eff8b052969a6b33c6aa213ca236637baf37525a3d69",
+  "lean-gx/campaign/T-bbs-line-foliation/REPORT.json": "22fb0aa24d78989d8ebacba40c42bda9e71dac279eabb4dbb656a10ec22e41d0"
+ },
+ "labels": [
+  {
+   "label": "bbscor:de_sitter_region_homeomorphic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked; nothing of it proved; no curation change, and the dry run makes none for this target."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "commands": "taskset -c 0-11 lake env lean -DwarningAsError=true: both scaffold files; the renamed LineFoliation.lean; the renamed LineFoliation.lean followed by the renamed HSLineFoliation.lean in one file, both renamed by the rules of grad14.py. All exit 0. The 43 declarations of REPORT.json use at most the three standard axioms. The graduated modules themselves are not built here (no lake build)."
+ },
+ "checks": {
+  "line_foliation": "Reverting the two edits of AUDIT-1 gives the sha256 audited in round 1: nothing else changed.",
+  "hs_line_foliation": "Equal to the AUDIT-1 text but for the scaffold names, the line « open GX » (dropped by grad14.py) and the two sentences. Both are right and more exact than mine: `hypotheses` states the six clauses with boxes indexed by ℕ, and the pseudo-metrizability of ∂ℍ²₊ is a haveI from HS.bdPlusHomeomorph inside the proof; SCOPE (a) says what the proof does. Every other sentence of the docstring agrees with its declaration.",
+  "report": "True. The three kb texts of AUDIT-1 are in it word for word, with a fourth proposal that is not to be filed.",
+  "kb": "1077, 1078, 1079 and their INDEX lines agree with the audited text and with the declarations. None cites `hypotheses`, so its new wording changes nothing there.",
+  "gx_lean": "The two imports come last in the BBS block, LineFoliation before HSLineFoliation. No other module has the namespace GX.LineFoliation.",
+  "roadmap": "The four edits match once and the TOML loads; one sentence is to be replaced, see findings.",
+  "scope": "The closer's files are the dispatched ones and the dS² file I asked for."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, evidence of T-bbs-line-foliation (text of AUDIT-1 master_text.roadmap[0]; /tmp/atlas02f/integ14.py road())",
+   "what": "My two edits of round 1 contradict each other once both are applied: the evidence says that the title omits « connected fibres » and is false, while the title edit has just put it there.",
+   "fix": {
+    "file": "roadmap/roadmap.toml",
+    "after": "road()",
+    "old": "the title omits a hypothesis, connected fibres, and without it is false: over the circle,",
+    "new": "the title as first written omitted a hypothesis, connected fibres, now added; without it the statement is false: over the circle,"
+   }
+  }
+ ],
+ "notes_for_the_master": [
+  "Apply the replacement after road(). It touches one sentence of the evidence, was tried on the dry copy (one match, valid TOML), and needs no further round.",
+  "/tmp/atlas02f/run14.sh does not call road(): it runs box, k_box, ends, k_ends, line and k_line, and commits no roadmap file. The roadmap edits must be run and committed separately."
+ ]
+}
