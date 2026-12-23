@@ -1,0 +1,373 @@
+{
+ "target": "T-loc-schw-interior-infinite-diameter",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Step 2 of the proof of Theorem 4.11 is in Lean as printed, for every d ≥ 3. No row and no mark, as proposed. No Lean statement or proof is wrong. To correct: one finding on the paper, withdrawn, and a missing hypothesis checklist in Profile.lean.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the four files; Probe.lean gives probe.log again; the edited and moved copies compile in a temporary directory with the same log, and import together with the other modules of the strict library without a clash of names"
+ },
+ "checks": {
+  "N": "The printed set, Iff.rfl in the probe. By hand: the first bracket is t - t₀ > ρ(r) - ρ(r₁) - λ and t - t₀ < ρ(r₁) - ρ(r) + λ with r ≤ r₁, the second the same with the sign of ρ(r) - ρ(r₁) changed, ρ = r^*_int; together r < r₀ and |t - t₀| < λ - |ρ(r) - ρ(r₁)|.",
+  "constants": "λ > 0, 0 < r₁ < r₀ < r₊, ρ(r₁) > -λ/2; ρ(r₁) < 0 is automatic. Satisfiable for every t₀, λ, r₀ (exists_stepData), because ρ(r) → 0 as r → 0. λ comes from (BlockContained), as printed.",
+  "connected_open_convex": "Checked by hand. Causal convexity: if ρ(y) ≥ ρ(r₁) compare y with the later point, otherwise with the earlier one.",
+  "Cauchy": "Definition 2.12 (isCauchyHypersurface_surface) and ETT's notion (isCauchySurface_region), for Σ and every Σ_n. By hand: ρ ∘ f has slope < 1, so ρ(r) - ρ(f(t)) increases along ≤; an inextensible curve meets {r = r'} for every r'; a point of the graph comparable to a point of N has |t - t₀| < λ.",
+  "f_n": "For d = 3, ρ(r) = r + 2m log(1 - r/2m), D = 1 - 2m/r: f_n = ρ⁻¹(ρ(r₁) + (ρ(1/n) - ρ(r₁)) χ), |χ'| ≤ 2/λ, and ρ(1/n) - ρ(r₁) < λ/2, so the slope is < 1 and |f_n'| < |D(f_n)|. Values in ]0, r₁], 1/n on |t - t₀| ≤ λ/4, r₁ from 7λ/8 on, as printed.",
+  "induced_metric": "(-D + D⁻¹ f'²) dt² + f² γ̊; at f = 1/n it is (2m n^{d-2} - 1) dt² + n⁻² γ̊, the printed one.",
+  "distance": "The curves are the piecewise smooth curves of Σ_n over [0, 1], those of Definition 5.1 in the package; no curve is asked to stay where f = 1/n. The equality has both halves: the crossing lemma for ≥, the printed curve for ≤.",
+  "diameter": "spacelikeDiam is the supremum over the hypersurfaces of Definition 2.12; ∞ since d ≥ 3. n ≥ 1/r₁ in place of n > 1/r₁.",
+  "BlockContained": "Checked: ≪ is open, and -∂_r is future directed. The ball of the sphere is for the angle.",
+  "instance": "d = 3, m = 1/2, t₀ = 0, λ = 1, r₀ = 1/2: the parameters exist, so the structure is inhabited.",
+  "duplicates": "None. radiusInt is the interior counterpart of radius. radGraph with f constant is radLevel of InteriorReach/Cauchy.lean, which has the case of one radius in M_int; the graphs and N are new. BornInfeldGHDs/PastSets.lean is about the Minkowski plane.",
+  "OQ_114": "The step holds for either answer: both notions are proved, and spacelikeDiam_eq_top_of_isCauchySurface has the supremum for ETT's.",
+  "docstrings": "No overclaim. Step 3 is disclosed as absent."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-interior-infinite-diameter/REPORT.json, findings",
+   "what": "« The text does not say so »: the paper states r^*_int(r₁) > -λ/2 where it chooses r₁. That it does not say what it is for is not a remark for the author.",
+   "fix": "edits: withdrawn"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter/Profile.lean",
+   "what": "No hypothesis checklist (docstring contract).",
+   "fix": "edits"
+  }
+ ],
+ "plan_review": {
+  "verdict": "The three targets are well cut, with one change of interface: the four properties of Step 1 (:1564–1572) are not enough for Step 3. The proof can be justified by hand throughout. What I found are steps left to the reader, one constant and some misprints; no gap.",
+  "interface_to_change": {
+   "where": ":1933 and :1982, used by T-loc-schw-interior-spacelike-diameter; produced by T-loc-schw-interior-chart",
+   "what": "Step 3.1 needs I⁺(γ(-μ)) ⊆ V_ρ, where V_ρ is defined by the vertical lines. Property 2 gives only that ψ̃ ∘ ι maps I⁺(γ(-μ)) into ]-ε, ε[ × B_ρ. The paper passes from one to the other by « D_{ρ+δ} is a connected component of ψ̃(ι(M_int) ∩ Ũ) » (:1933, « Clearly »). That is true, but its proof uses (PastPreserving), so S_aux, and I do not see it from properties 1–4 alone.",
+   "do": "T-loc-schw-interior-chart exports a fifth property: for p ∈ I⁺(γ(-μ)) with ψ̃(ι(p)) = (s, x), ψ̃⁻¹(s', x) ∈ ι(M_int) for every -ε < s' ≤ s. It is one application of (PastPreserving) to the vertical line through p. Then « connected component » is not needed: only that D_{ρ+δ} is open.",
+   "proof_of_component": "D is open and connected (the bottom slab is in it). It is closed in ψ̃(ι(M_int) ∩ Ũ): a limit point p of D that is in ι(M_int) is ≫ a point of D, so it is in the set where (PastPreserving) holds, and its vertical past stays in ι(M_int)."
+  },
+  "targets": [
+   {
+    "id": "T-loc-schw-interior-compact",
+    "lines": ":1576–1749",
+    "verdict": "well cut; one closer. State (PastPreserving) as a theorem of its own, since T-loc-schw-interior-chart uses it three times and Step 3 once.",
+    "steps": [
+     {
+      "printed": ":1560 γ, r → 0",
+      "in_lean": "isFutureDirectedCurve_of_vStar is the model for M_ext",
+      "missing": "that a timelike curve with r → 0 is future directed in M_int",
+      "by_hand": "One line, not said: r decreases along future curves."
+     },
+     {
+      "printed": ":1577 S_aux",
+      "in_lean": "int_abs_le_of_le, int_exists_reach_lt, int_isCauchySurface, int_exists_tendsto",
+      "missing": "the bounds t₀, t₁",
+      "by_hand": "Points of I⁻(γ) ∩ {r < r₀}, then their future, then the point on {r = r₀}: at each step t moves by at most |r^*_int(r₀)|. Good."
+     },
+     {
+      "printed": ":1578 γ̃(0) is not in the closure of ι(S_aux)",
+      "in_lean": "-",
+      "missing": "short",
+      "by_hand": "The closure of S_aux in M_int is compact, so its image is closed; and γ̃(0) ∉ ι(M_int), since otherwise γ would converge in M_int while r → 0."
+     },
+     {
+      "printed": ":1578–1583 the chart that avoids S_aux",
+      "in_lean": "Metric.sbierski_lemma_2_4, with the complement of the image as its neighbourhood N; cone_sandwich; coneDelta",
+      "missing": "nothing",
+      "by_hand": "This is not hard: the lemma has the neighbourhood as a parameter."
+     },
+     {
+      "printed": ":1592–1606 (PastPreserving)",
+      "in_lean": "Metric.IsIsometricMap.exists_lift, futureInextendible_of_leaving (for the reversed time), int_isCauchySurface",
+      "missing": "the lemma. The hard part is the comparison of the two time orientations. Do not use « connected component »: ask that ∂/∂x₀ is future directed in M_int at ι(q), and prove that this is kept along any curve of Õ ∩ ι(M_int)",
+      "by_hand": "Good. The part of σ in ι(M_int) up to the first exit is a past inextendible timelike curve of M_int through q, so it meets S_aux, which Õ avoids. « Can only leave if r → r₊ » is not needed."
+     },
+     {
+      "printed": ":1610–1631 (FuturePastPreserving), (FuturePastPreserving2)",
+      "in_lean": "timelikeHomotopy_mapsTo_chart, mem_closedConeDiamond_of_curve, isCompact_closedConeDiamond (Lorentz/MinkowskiInextendible/General.lean); interior_isFutureOneConnected; Causal.Causality.schw_prop_2_7",
+      "missing": "an application",
+      "by_hand": "Only « ⊇ » is used later (:1757), and it is what the two lemmas give; the union over s needs no Proposition 2.7 then. « ⊆ » can be left out."
+     },
+     {
+      "printed": ":1613 the choice of y₀⁻",
+      "in_lean": "-",
+      "missing": "a computation with cones",
+      "by_hand": "Every y₀⁻ in ]-ε/5, 0[ will do: the 5/8-diamond has radius at most 0.13 ε there, the 6/7-diamond at least 0.33 ε."
+     },
+     {
+      "printed": ":1646–1676 Step 1.3.1, K separates",
+      "in_lean": "intTime_globallyHyperbolic (closed J⁺), Metric.IsCkMetric.causality_pushUp, Causal.Causality.ChronallySeparatedOn",
+      "missing": "an application",
+      "by_hand": "Good: Δ₊ < Δ₋ because the closure of I⁺(γ(y₀⁺)) is in I⁺(γ(y₀⁻))."
+     },
+     {
+      "printed": ":1681–1727 Step 1.3.2, the tube",
+      "in_lean": "int_exists_tube (lean_for_the_plan)",
+      "missing": "nothing",
+      "by_hand": "The deformation λ, h of the paper is right, but not needed: ≪ is open and the isometries of M_int are transitive on t and the angle."
+     },
+     {
+      "printed": ":1729–1749 K in a compact set",
+      "in_lean": "int_exists_radius (lean_for_the_plan), int_abs_le_of_le",
+      "missing": "the compact box [t₀, t₁] × [r(s₁), r(y₀⁻)] × S^{d-1}",
+      "by_hand": "Good. For s ≤ s₁ the set is empty."
+     }
+    ]
+   },
+   {
+    "id": "T-loc-schw-interior-chart",
+    "lines": ":1751–1862",
+    "verdict": "well cut, one closer, with the fifth property added to its conclusion. The only use of coordinates is elementary geometry of two cones.",
+    "steps": [
+     {
+      "printed": ":1751–1770 Step 1.4, U is a neighbourhood of the closure of K",
+      "in_lean": "-",
+      "missing": "short",
+      "by_hand": "φ̃ ∘ ι is defined on ι⁻¹(Õ) only, and that the closure of K lies there is used and not said. It does: ι(K) is in the image of a compact set of the box, which is closed in M̃."
+     },
+     {
+      "printed": ":1773–1792 the δ-neighbourhood of the closure of K",
+      "in_lean": "IsCompact.exists_thickening_subset_open (mathlib)",
+      "missing": "an application",
+      "by_hand": "Good."
+     },
+     {
+      "printed": ":1796–1804 rotations",
+      "in_lean": "exists_rotation_sph, with the bound of the displacement",
+      "missing": "nothing",
+      "by_hand": "Good."
+     },
+     {
+      "printed": ":1808–1825 Step 1.5",
+      "in_lean": "int_exists_reach_lt, intIso_lt_iff, Step 1.3.1",
+      "missing": "an application",
+      "by_hand": "The constant: |Δt| < δ and the angle < δ give d < 2δ for the sum metric of :1777, not < δ. With δ/4 in place of δ/2 at :1811 all is right. In Lean the metric of a product is the maximum, and the printed constants work."
+     },
+     {
+      "printed": ":1827–1839 I⁺(w) goes into the 6/7-diamond",
+      "in_lean": "lt_of_sub_mem_conePlus, isArc_segment, cone_sandwich",
+      "missing": "the path τ on the boundary of the diamond, in two straight pieces with directions in C⁻_{5/6}. This is the longest computation",
+      "by_hand": "Good: 6/7 > 5/6. The end x⁻ itself cannot be the point (φ̃ ∘ ι ∘ σ)(s₀), by chronology. (PastPreserving) applies because σ joins ι(σ(s₀)) to γ̃(-μ) in Õ ∩ ι(M_int)."
+     },
+     {
+      "printed": ":1841–1847 ρ, δ, property 3",
+      "in_lean": "cone_sandwich",
+      "missing": "numbers",
+      "by_hand": "ρ = 0.451 ε, and the 5/6-cone from height -ε/5 has radius 0.497 ε at -19ε/20, so δ < 0.046 ε."
+     },
+     {
+      "printed": ":1849–1850 property 4",
+      "in_lean": "(PastPreserving)",
+      "missing": "an application",
+      "by_hand": "Good. (PastPreserving) asks that the point at height 3ε/4 is in the component and in I⁺(I⁻(γ) ∩ {r < r₀}); both follow from the vertical line down to the bottom slab, where r < r₀, since the chart does not meet S_aux."
+     }
+    ]
+   },
+   {
+    "id": "T-loc-schw-interior-spacelike-diameter",
+    "lines": ":1923–1993",
+    "verdict": "well cut, one closer, but the heaviest of the three: the general lemmas on regular flow charts are missing. If it is too long, split off those lemmas (first two items below); they do not mention Schwarzschild.",
+    "steps": [
+     {
+      "printed": "regular flow charts under restriction and isometry (:1967, :1987)",
+      "in_lean": "Metric.IsFlowLineChart, Metric.components, OpenPartialHomeomorph.restr, .trans",
+      "missing": "(a) the components of ψ̃ ∘ ι for g are those of ψ̃ for g̃; (b) a chart restricted to N, with values in the type of N; (c) composition with an isometry of N",
+      "by_hand": "Good. Condition 3 on N: an end of J_x is a point of M_int outside N, or an end of I_x, where ι ∘ σ_x has a limit outside ι(M_int); at the bottom r > r₀, so J_x does not reach it."
+     },
+     {
+      "printed": "finite cover (:1941–1960)",
+      "in_lean": "pathDiam_image_le, radLevel, isCompact_iff_finite_subcover",
+      "missing": "the cover",
+      "by_hand": "No manifold with boundary is needed. The part of the closure of Σ over the closed ball B_ρ is compact: it is the intersection of the compact closure of Σ with the image of the closed ball by x ↦ ψ⁻¹(f(x), x). Cover it by products of an interval of t and a round ball of a chart of the sphere, with closure in V_{ρ+δ}, and cut the interval at |t - t₀| < λ: it stays an interval, so the diameter by curves is finite by pathDiam_image_le."
+     },
+     {
+      "printed": ":1937 σ_x meets {r = r₁} once, f smooth",
+      "in_lean": "int_isCauchySurface; TimeOrientation.IsCauchyHypersurface.exists_section, Metric.IsFlowLineChart.exists_graph",
+      "missing": "an application",
+      "by_hand": "Good. σ_x starts where r > r₀ and is future inextendible."
+     },
+     {
+      "printed": ":1967 J_x is an interval",
+      "in_lean": "StepData.causallyConvexIn_region",
+      "missing": "nothing",
+      "by_hand": "Good."
+     },
+     {
+      "printed": "diam_e(B_ℓ) < ∞ (:1974)",
+      "in_lean": "pathDiam_image_le",
+      "missing": "an application",
+      "by_hand": "Good: the projection to x does not increase lengths."
+     },
+     {
+      "printed": "Step 3.1 (:1978–1985)",
+      "in_lean": "sbierski_theorem_4_11_step_2, isCauchyHypersurface_surface",
+      "missing": "the fifth property above",
+      "by_hand": "Good with it. The curve through p meets Σ because its part in N is inextendible in N and Σ is a Cauchy hypersurface of N."
+     },
+     {
+      "printed": "the rotations (:1987–1993)",
+      "in_lean": "StepData.mem_region_iff_of_angle, exists_rotation_sph, compactness of the sphere; sbierski_theorem_5_3, StepData.spacelikeDiam_region",
+      "missing": "an application",
+      "by_hand": "Good."
+     }
+    ]
+   }
+  ],
+  "what_is_hard": [
+   "the time orientation in (PastPreserving)",
+   "the path τ on the boundary of the 6/7-diamond",
+   "transfer of Metric.components and of IsFlowLineChart to a restriction and through an isometry"
+  ],
+  "what_is_easier_than_printed": [
+   "the chart that avoids S_aux",
+   "one inclusion only in (FuturePastPreserving)",
+   "the tube of Step 1.3.2, without deformation",
+   "the finite cover, without a manifold with boundary"
+  ],
+  "findings_for_schwthm_Inex_when_it_closes": [
+   "Precision, not an error: Step 1.5, l.1811–1824. With the sum metric of l.1777, |Δt| < δ and d(ω, ω') < δ give a distance < 2δ; δ/4 in place of δ/2 at l.1811, and h ∈ B_{δ/2}(id), repairs the constant.",
+   "Precision, not an error: Step 1.4, l.1751. φ̃ ∘ ι is defined on ι⁻¹(Õ), and the closure of K lies there because ι(K) is contained in the image of a compact subset of the box, which is closed in M̃.",
+   "Precision, not an error: Step 3, l.1933 and l.1982. That D_{ρ+δ} is a connected component, and with it I⁺(γ(−μ)) ⊆ V_ρ, follows from (PastPreserving), not from properties 1–4 alone.",
+   "Misprints: l.1675 and l.1824 (« By Step 1.4.1 »), Step 1.3.1 is meant; l.1760, the choice of y⁻ is in Step 1.2; l.1989, ψ_{ρ∘δ} for ψ_{ρ+δ}."
+  ],
+  "roadmap": "No new target is needed. T-loc-schw-interior-chart: add the fifth property to the title. T-loc-schw-interior-compact: name (PastPreserving) as a statement to export. It may take int_exists_block from Lorentz.InteriorDiameter (this target)."
+ },
+ "lean_for_the_plan": "import Lorentz.InteriorDiameter\n\nopen Set Topology TopologicalSpace InnerProductGeometry\nopen scoped Manifold ContDiff Lorentz.WarpedProduct\n\nnamespace Lorentz.Schwarzschild\n\nvariable {d : ℕ} {m : ℝ} [hd : Fact (3 ≤ d)] [hm : Fact (0 < m)]\n\n/-- **The tube of Step 1.3.2** (`:1674–1730`): if `y ≪ x` in `M_int` there is `δ > 0` such that `y ≪ p` for every `p` that has the radius of a point `x′ ≥ x` and is at a distance `< δ` from it in `t`\nand on the sphere. No deformation of a curve: `≪` is open, and a translation of `t` with a small rotation carries `x ≤ x′` to a point near `x` and to `p`. -/\ntheorem int_exists_tube {y x : Interior d m} (h : (intTime d m).causality.lt ⊤ y x) : ∃ δ > 0, ∀ x' p : Interior d m, (intTime d m).causality.le ⊤ x x' →\n    p.1.1.2 = x'.1.1.2 → |p.1.1.1 - x'.1.1.1| < δ → angle (x'.2 : EuclideanSpace ℝ (Fin d)) p.2 < δ → (intTime d m).causality.lt ⊤ y p := by\n  obtain ⟨lam, hl, κ, hκ, hb⟩ := int_exists_block h\n  refine ⟨min lam κ, lt_min hl hκ, fun x' p hx hr ht hθ ↦ ?_⟩\n  obtain ⟨A, -, hA, hA'⟩ := exists_rotation_sph x'.2 p.2\n  set G := intIso m 1 (p.1.1.1 - x'.1.1.1) A with hG\n  have h1 : G x' = p := by\n    refine Prod.ext (Subtype.ext (Prod.ext ?_ hr.symm)) hA\n    change (((1 : ℤˣ) : ℤ) : ℝ) * x'.1.1.1 + (p.1.1.1 - x'.1.1.1) = _\n    simp\n  have h2 : (intTime d m).causality.lt ⊤ y (G x) := by\n    refine hb _ ?_ (le_of_eq rfl) ?_\n    · change |((((1 : ℤˣ) : ℤ) : ℝ) * x.1.1.1 + (p.1.1.1 - x'.1.1.1)) - x.1.1.1| ≤ lam\n      simpa using (ht.trans_le (min_le_left _ _)).le\n    · rw [angle_comm]\n      exact ((hA' x.2).trans_lt hθ).trans_le (min_le_right _ _)\n  have h3 : (intTime d m).causality.le ⊤ (G x) (G x') := ((intIso_isIsometricMap 1 _ A).rel_iff rfl (intIso_preserves 1 _ A) (intIso m 1 _ A).injective (U := ⊤) (W := ⊤) (by simp)).1.1 hx\n  rw [h1] at h3\n  exact (Metric.IsCkMetric.causality_pushUp (intTime d m) le_rfl (intMetric_isCkMetric 1)).2.1.lt_of_lt_of_le h2 h3\n\n/-- **The core of Step 1.3.2** (`:1732–1742`): if `y ≪ x` there is `r₁ > 0` such that `y ≪ p` for every `p` with `r(p) ≤ r₁`, `p ≤ q`, where `q ≥ x′ ≥ x` and `x′` has the radius of `p`. For `x′`, `q` on the\ncurve `γ` it says that `I⁻(γ(s)) ∩ {r ≤ r₁} ⊆ I⁺(y)`. -/\ntheorem int_exists_radius {y x : Interior d m} (h : (intTime d m).causality.lt ⊤ y x) : ∃ r₁ ∈ Ioo 0 x.1.1.2, ∀ x' q p : Interior d m,\n    (intTime d m).causality.le ⊤ x x' → (intTime d m).causality.le ⊤ x' q → (intTime d m).causality.le ⊤ p q → p.1.1.2 = x'.1.1.2 → p.1.1.2 ≤ r₁ →\n      (intTime d m).causality.lt ⊤ y p := by\n  obtain ⟨δ, hδ, h1⟩ := int_exists_tube h\n  obtain ⟨r₁, hr₁, h2⟩ := int_exists_reach_lt (d := d) (m := m) (half_pos hδ) x.1.2.1 x.1.2.2\n  refine ⟨r₁, hr₁, fun x' q p hx hx'q hpq hr hr' ↦ h1 x' p hx hr ?_ ?_⟩\n  · have a1 := (h2 hpq hr').2\n    have a2 := (h2 hx'q (hr ▸ hr')).2\n    rw [abs_sub_comm] at a1\n    have := abs_sub_le p.1.1.1 q.1.1.1 x'.1.1.1\n    linarith\n  · have a1 := (h2 hpq hr').1\n    have a2 := (h2 hx'q (hr ▸ hr')).1\n    have := angle_le_angle_add_angle (x'.2 : EuclideanSpace ℝ (Fin d)) q.2 p.2\n    rw [angle_comm (q.2 : EuclideanSpace ℝ (Fin d)) p.2] at this\n    linarith\n\nend Lorentz.Schwarzschild\n#print axioms Lorentz.Schwarzschild.int_exists_radius\n",
+ "for_the_registers": [
+  "No new OQ row.",
+  "OQ-114, evidence to add if the coordinator agrees: Step 2 of Theorem 4.11 is proved for either answer, as Theorem 5.3 is; so Theorem 4.11 will not depend on it."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-infinite-diameter/REPORT.json",
+   "old": "\"Nothing is wrong in Step 2. Precision, not an error: the existence of f_n (:1881-1887), « such that {r = f_n(t)} is spacelike », is where r*_int(r₁) > -λ/2 (:1872) is used: in the coordinate r*_int the graph has to rise by less than λ/2 over a t-length 5λ/8. The text does not say so.\"",
+   "new": "\"Nothing is wrong in Step 2, and nothing is missing. (Withdrawn at the audit, as a finding: that the text does not say where r*_int(r₁) > -λ/2 (:1872) is used. It is used for the f_n of :1881-1887: in the coordinate r*_int the graph has to rise by less than λ/2 over a t-length 5λ/8.)\"",
+   "why": "The paper states the condition at the right place; not a remark for the author."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter/Profile.lean",
+   "old": "## SCOPE (disclosed)\n\n* The bound `2`",
+   "new": "## Hypothesis checklist\n\n| paper hypothesis | here |\n|---|---|\n| `d ≥ 3`, `m > 0` | ✓ carried, for `radiusInt`; `plateauFn` has no parameter |\n\n## SCOPE (disclosed)\n\n* The bound `2`",
+   "why": "Docstring contract: the checklist was missing."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0073-cauchy-surfaces-of-open-subsets-and-graphs.md",
+   "content": "---\nid: 0073\ntitle: \"Cauchy surfaces of an open subset, graphs in the Schwarzschild interior, lower bounds of lengths in a hypersurface\"\nkind: pattern\ncreated: 2026-12-23\n---\n- A Cauchy surface of an open N ⊆ M: show N causally convex, the surface Cauchy in M, and that a point of the surface comparable to a point of N is in N (`IsCauchySurfaceOn.of_causallyConvexIn_of_related`); then `toSubtype`, and `isCauchyHypersurface_of_isCauchySurface` for Definition 2.12. The surface need not lie in N.\n- Graphs {r = f(t)} of `M_int`: `StepData.IsProfile`, |f'| < |D(f)|. In the coordinate r*_int (inverse: `radiusInt`) spacelike is slope < 1; build f there with `plateauFn` (slope at most 2).\n- A length from below when the speed is bounded in a region only: `exists_segment_crossing` gives a segment of the curve inside the region, then `arcLength_comp_le` on a slightly smaller one, and a limit.\n- A hypersurface with an open set of parameters: take `Sig` an `Opens` of ℝ × S^{d-1}; `mfderiv_opens_val` gives the differential of the inclusion.\n- A tube about a curve inside I⁺(y): do not deform the curve. `≪` is open, so a small isometry keeps one point of the curve in I⁺(y), and carries the rest of the curve with it (`intIso`, `exists_rotation_sph`).\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter.lean",
+   "old": "import LorentzScaffold.InteriorDiameter.Profile\n",
+   "new": "import Lorentz.InteriorDiameter.Profile\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter.lean",
+   "old": "import LorentzScaffold.InteriorDiameter.Region\n",
+   "new": "import Lorentz.InteriorDiameter.Region\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter.lean",
+   "old": "import LorentzScaffold.InteriorDiameter.Diameter\n",
+   "new": "import Lorentz.InteriorDiameter.Diameter\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter/Region.lean",
+   "old": "import LorentzScaffold.InteriorDiameter.Profile\n",
+   "new": "import Lorentz.InteriorDiameter.Profile\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter/Diameter.lean",
+   "old": "import LorentzScaffold.InteriorDiameter.Region\n",
+   "new": "import Lorentz.InteriorDiameter.Region\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-infinite-diameter/Probe.lean",
+   "old": "import LorentzScaffold.InteriorDiameter\n",
+   "new": "import Lorentz.InteriorDiameter\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.SpacelikeDiameter\n",
+   "new": "import Lorentz.SpacelikeDiameter\nimport Lorentz.InteriorDiameter\n",
+   "why": "Import, away from the end."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.InteriorOneConnected` | Sbierski",
+   "new": "| `Lorentz.InteriorDiameter.*` | Sbierski 1507.00601, Step 2 of the proof of Theorem 4.11: a connected, globally hyperbolic open subset `N` of the Schwarzschild interior with infinite spacelike diameter; the graphs `{r = f(t)}`, spacelike, are Cauchy hypersurfaces, for Definition 2.12 and for ETT; their induced metric; the radius as a function of `r^*_int`. Not Steps 1 and 3 |\n| `Lorentz.InteriorOneConnected` | Sbierski",
+   "why": "Row."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.",
+   "new": "takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.\nIn the coordinates `(t, r^*_int)` the cones of the plane are those of Minkowski, so a graph `{r = f(t)}` is spacelike when the slope of `r^*_int ∘ f` is less than 1\n(`StepData.IsProfile`, `Lorentz/InteriorDiameter/`), and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.",
+   "why": "Design."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0072](entries/0072-extensions-of-a-spacetime-and-curves-through-the-horizon.md) | pattern | Extensions of a spacetime: to prove one, to exclude one, and the Schwarzschild exterior through its horizon |",
+   "new": "| [0072](entries/0072-extensions-of-a-spacetime-and-curves-through-the-horizon.md) | pattern | Extensions of a spacetime: to prove one, to exclude one, and the Schwarzschild exterior through its horizon |\n| [0073](entries/0073-cauchy-surfaces-of-open-subsets-and-graphs.md) | pattern | Cauchy surfaces of an open subset, graphs in the Schwarzschild interior, lower bounds of lengths in a hypersurface |",
+   "why": "kb index."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Step 2 T-loc-schw-interior-infinite-diameter, Step 3\n",
+   "new": "Step 2 T-loc-schw-interior-infinite-diameter (in Lean since\n# 2026-12-23: Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2), Step 3\n",
+   "why": "Header."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "a connected GH N ⊆ M_int with diam_s(N) = ∞ (Step 2, :1864), and",
+   "new": "a connected GH N ⊆ M_int with diam_s(N) = ∞ (Step 2, :1864; in Lean since 2026-12-23: Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2, for either answer to OQ-114), and",
+   "why": "Row Thm 4.11."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "new": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "why": "A list `by` that names the target."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "new": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "why": "A list `by` that names the target."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_isCauchyHypersurface\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwprop:ExtFutCon\"",
+   "new": "by = [\"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_isCauchyHypersurface\", \"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwprop:ExtFutCon\"",
+   "why": "A list `by` that names the target."
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter.lean",
+   "to": "lean-lorentz/Lorentz/InteriorDiameter.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter/Profile.lean",
+   "to": "lean-lorentz/Lorentz/InteriorDiameter/Profile.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter/Region.lean",
+   "to": "lean-lorentz/Lorentz/InteriorDiameter/Region.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorDiameter/Diameter.lean",
+   "to": "lean-lorentz/Lorentz/InteriorDiameter/Diameter.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "int_exists_tube and int_exists_radius (lean_for_the_plan), the core of Step 1.3.2, for T-loc-schw-interior-compact. They compile after the move, with standard axioms, and are not to be graduated with this target.",
+ "notes": "Order: edits, graduation (paths before the move), new_files, moves. Theorem 4.10 was not graduated yet: the lists were checked on a copy to which the graduation of its AUDIT-1.json was applied first; each old occurs once there, binder.py check passes. If that graduation changes the wording of the kb row 0072 or of the lists `by` of the binder, those olds must be taken again."
+}

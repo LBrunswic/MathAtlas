@@ -1,0 +1,117 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-interior-infinite-diameter",
+ "files": [
+  "scaffold/LorentzScaffold/InteriorDiameter.lean",
+  "scaffold/LorentzScaffold/InteriorDiameter/Profile.lean",
+  "scaffold/LorentzScaffold/InteriorDiameter/Region.lean",
+  "scaffold/LorentzScaffold/InteriorDiameter/Diameter.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-interior-infinite-diameter/Probe.lean",
+  "campaign/T-loc-schw-interior-infinite-diameter/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (18 declarations, probe.log). The files compile with -DwarningAsError=true; `import Lorentz` with them elaborates.",
+ "argument_by_hand": {
+  "notation": "ρ = r*_int, decreasing from 0 to -∞ on [0, r₊[, D < 0, ρ' = 1/D. x ≤ y in M_int gives r(y) < r(x) or x = y, and |t(y)-t(x)| ≤ ρ(y)-ρ(x). d enters only through D(1/n) = 1 - 2m n^{d-2} and S^{d-1} connected: d = 3 and d > 3 are the same proof.",
+  "N": "The two printed brackets are together r < r₀, |t-t₀| < λ - |ρ(r)-ρ(r₁)|. Along r, with t fixed, every point goes to Σ inside N: connected.",
+  "causally_convex": "x ≤ y ≤ z, x, z ∈ N: if ρ(y) ≥ ρ(r₁) compare y with z, otherwise with x. So N is globally hyperbolic, as M_int is.",
+  "graphs": "f with |f'| < |D(f)|: ρ∘f has slope < 1 in absolute value, so F = ρ(r) - ρ(f(t)) increases along ≤ (at most one point). An inextensible causal curve of M_int meets every {r = r'}, so F takes both signs on it (one point). If s in the graph is comparable to a point of N then |t(s)-t₀| < λ, since outside f = r₁; so the graph is a Cauchy surface of N, and its part in N is {|t-t₀| < λ}.",
+  "f_n": "f_n = ρ^{-1}(ρ(r₁) + (ρ(1/n)-ρ(r₁)) χ((t-t₀)/λ)), χ smooth, 1 on |s| ≤ 1/4, 0 for |s| ≥ 7/8, |χ'| ≤ 2. The slope is < 1 because ρ(1/n)-ρ(r₁) < -ρ(r₁) < λ/2.",
+  "length": "Where |t-t₀| < λ/4 the induced metric is |D(1/n)| dt² + n^{-2} γ̊. A curve from t₀-λ/4 to t₀+λ/4 has a segment on which t goes from one value to the other inside; its length is at least √|D(1/n)| λ/2 = L(γ_n)."
+ },
+ "labels": [],
+ "rows_served": "none by itself: a step of the proof of schwthm:Inex (Theorem 4.11)",
+ "steps": [
+  [
+   "(BlockContained), :1867-1871",
+   "Lorentz.Schwarzschild.int_exists_block",
+   "as printed; the ball of the sphere is for the angle"
+  ],
+  [
+   "the choice of r₁, :1872",
+   "Lorentz.Schwarzschild.exists_stepData",
+   "for every t₀, λ > 0, 0 < r₀ < r₊"
+  ],
+  [
+   "N, :1874-1878",
+   "Lorentz.Schwarzschild.StepData.region",
+   "the printed set; Iff.rfl in Probe.lean"
+  ],
+  [
+   "N connected, :1879",
+   "Lorentz.Schwarzschild.StepData.connectedSpace_region",
+   ""
+  ],
+  [
+   "N globally hyperbolic with Cauchy hypersurface Σ, :1879",
+   "Lorentz.Schwarzschild.StepData.hasCauchyHypersurface_region, StepData.IsProfile.isCauchyHypersurface_surface at the constant r₁",
+   "Def 2.12. ETT's notions: StepData.globallyHyperbolic_region, StepData.IsProfile.isCauchySurface_region"
+  ],
+  [
+   "f_n, :1881-1887",
+   "Lorentz.Schwarzschild.StepData.exists_isProfile",
+   "smooth, values in ]0,r₁], 1/n for |t-t₀| ≤ λ/4, r₁ for |t-t₀| ≥ 7λ/8, {r = f_n} spacelike (intMetric_graph_pos_iff)"
+  ],
+  [
+   "Σ_n a Cauchy hypersurface of N, :1887",
+   "Lorentz.Schwarzschild.StepData.IsProfile.isCauchyHypersurface_surface",
+   "Def 2.12; ETT's: isCauchySurface_region"
+  ],
+  [
+   "the metric of Σ_n, :1892-1895",
+   "Lorentz.Schwarzschild.intMetric_graph",
+   "for every f; the printed one where f is constant; for f = r₁ that of Σ"
+  ],
+  [
+   "d(p_n,q_n) = L(γ_n) = (λ/2)√(2m n^{d-2} - 1), :1897-1913",
+   "Lorentz.Schwarzschild.StepData.IsProfile.pathEDist_eq",
+   "equality, so γ_n is a shortest curve"
+  ],
+  [
+   "diam_s(N) = ∞, :1914-1920",
+   "Lorentz.Schwarzschild.StepData.spacelikeDiam_region",
+   ""
+  ],
+  [
+   "the whole step",
+   "Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2",
+   ""
+  ]
+ ],
+ "open_questions": "OQ-114: the step holds for either answer. Σ and the Σ_n are Cauchy hypersurfaces of N for Def 2.12 and Cauchy surfaces of N for ETT, and StepData.spacelikeDiam_eq_top_of_isCauchySurface says that the diameters over ETT's Cauchy surfaces, among the smooth embedded hypersurfaces, have no finite bound. N is globally hyperbolic in both senses.",
+ "findings": [
+  "Nothing is wrong in Step 2, and nothing is missing. (Withdrawn at the audit, as a finding: that the text does not say where r*_int(r₁) > -λ/2 (:1872) is used. It is used for the f_n of :1881-1887: in the coordinate r*_int the graph has to rise by less than λ/2 over a t-length 5λ/8.)"
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.Schwarzschild.step_2_instance_four",
+   "says": "d = 3, m = 1/2: t₀ = 0, λ = 1, r₀ = 1/2 (r₊ = 1), diam_s(N) = ∞"
+  }
+ ],
+ "not_proved": [
+  "a bound of diam(Σ_n) from above",
+  "anything of Step 3"
+ ],
+ "consumers": {
+  "T-loc-schw-interior-spacelike-diameter": "Has: sbierski_theorem_4_11_step_2 with y = γ(-μ), x = γ(-μ/2) (N over B_κ(ω₀) in I⁺(y), used at :1980); abs_lt_of_mem_region (N ⊆ [t₀-λ,t₀+λ] × ]0,r₀[ × S^{d-1}); causallyConvexIn_region (so the times at which a timelike curve is in N form an interval, J_x of :1967); mem_region_iff_of_angle (N is kept by the rotations). Needs: Step 1 (the chart ψ̃ and its properties); that the restriction to U_ℓ is a regular flow chart, with diam_e(B_ℓ) finite, from finitely many charts of the closure of Σ (:1941-1974); the cover (Step 3.1); that a regular flow chart composed with a rotation is one, and that finitely many rotations cover (:1987); then sbierski_theorem_5_3 against spacelikeDiam_region."
+ },
+ "extra_decls": [
+  "Lorentz.Schwarzschild.radiusInt",
+  "Lorentz.Schwarzschild.contDiffOn_radiusInt",
+  "Lorentz.Schwarzschild.surjOn_rStarInt",
+  "Lorentz.Schwarzschild.plateauFn",
+  "Lorentz.Schwarzschild.exists_segment_crossing",
+  "Lorentz.Schwarzschild.StepData.causallyConvexIn_region",
+  "Lorentz.Schwarzschild.StepData.IsProfile.isCauchySurface_graph"
+ ],
+ "kb_proposals": [
+  "A Cauchy surface of an open N ⊆ M: show N causally convex, the surface Cauchy in M, and that a point of the surface comparable to a point of N is in N: IsCauchySurfaceOn.of_causallyConvexIn_of_related; then toSubtype, and isCauchyHypersurface_of_isCauchySurface for Def 2.12. The surface need not lie in N.",
+  "Graphs {r = f(t)} in the Schwarzschild interior: StepData.IsProfile, |f'| < |D(f)|. In the coordinate r*_int (inverse: radiusInt) spacelike is slope < 1; build f there with plateauFn.",
+  "A length from below when the bound of the speed holds in a region only: exists_segment_crossing gives a segment of the curve inside the region, then arcLength_comp_le on a slightly smaller one and a limit.",
+  "The hypersurface of an open set of parameters: take Sig an Opens of ℝ × S^{d-1}; mfderiv_opens_val gives the differential of the inclusion."
+ ],
+ "notes": "No label, no mark. Files move together; they import Lorentz.QuasilinearSlice for of_causallyConvexIn_of_related."
+}
