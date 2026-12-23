@@ -1,0 +1,212 @@
+{
+ "target": "T-bbs-ds-region-annulus",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "sha256": {
+  "HSRegionAnnulus.lean": "3b7b2ad0a2dd54c94ae78d2a34c456c3d7064901fce5635e788ae2398cacd15b",
+  "REPORT.json": "ed88fc636294f01b95ab5dd52c90afca9099a5ff5f93840a22daee3f63bf3db1",
+  "HSRegionAnnulus.lean after file_edits": "0325d478f4e5511a7a2122c1472ae7aedf08b64e19db4be0fcb77a7bea3507e0"
+ },
+ "labels": [
+  {
+   "label": "bbscor:de_sitter_region_homeomorphic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, rightly. Added to the paper and disclosed: every point of T ∩ 𝒮 is BTZ-like; a component of the non-isolated photons meets closure T. The bound on degrees is the paper's (l.1116), asked of the photons only. Of the corollary: « annulus » for T ∩ 𝒮 = ∅ with a circle Z, and « at most two BTZ-like singularities » for every T of the class (subsingleton_btz)."
+  },
+  {
+   "label": "bbsthm:thierry",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not claimed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true, exit 0 and no output, on the file; on its copy with GXScaffold → GX and the bare `GX` dropped from the `open` line; and on both after file_edits. #print axioms on all 65 declarations: propext, Classical.choice, Quot.sound. No lake build; the build recorded in REPORT.json was not rerun."
+ },
+ "checks": {
+  "a_degree_needed": "True. For each b, c there is a circle of type .lightlike b c 4 whose suspension is compact, connected, without closed causal curve, with BTZ-like points only in dS²(Σ) (Hyps), with T ∈ dsRegions, Z ∈ nonisolatedComponents, p̄ ∈ Z, and two half-leaves of T that end at p̄, so the hypothesis half_leaf holds too. The degree hypothesis fails, at p̄ (compiled). The clause that fails is RegionOver.leaves. The paper has the hypothesis: bbsdef:Hcausal (l.1116) and, for positive surfaces, l.2022–2024. But the roadmap's title was not false without it: see the first finding.",
+  "b_regionOver": "No hidden hypothesis: CompactSpace, IsSingularHSSurface, no photon of degree ≥ 4, T ∈ dsRegions, no closed causal curve with range in T, T ∩ 𝒮 BTZ-like, Z ∈ nonisolatedComponents, and either Z ∩ closure T ∩ bdPart b ≠ ∅ or one half-leaf of sign b that ends on Z. Hausdorff and second countable are deduced. Fields against the title: ends (both ε), leaves (« the end of exactly one », as an equality of sets in Σ, so no leaf outside T ends there), no_btz, btz and subsingleton (« T minus its .btzFuture point, if any » is T ∖ 𝒮), product, annulus. Both signs. For two points of T ∖ 𝒮, being on one leaf is equivalent to having the same first component: compiled, so « the leaves are the lines » is exact.",
+  "c": "one_end_component: one K for both ε, for each sign. In its first alternative it gives x ∈ T, not the type of x. subsingleton_btz holds without Z; at most two BTZ-like points in all (compiled).",
+  "d_label_local": "It says what is claimed, for q, q' in a neighbourhood N of p and one order; the other order is the same statement with q, q' exchanged, and two points of one leaf are comparable. exists_lineBox then takes a product box contained in N, whose plaques are connected, and gets « same first component iff same end ». No circularity: neither exists_product, nor the bijection leaves ↔ Z, nor a chart of Z is used before it; the inputs are the sink property and eq_of_cycle, which follows from the convergence.",
+  "e_annulus": "RegionOver.annulus has Z ≃ₜ Circle as hypothesis. annulus_of_input gets it from photonPart_global, applied to the same surface, degree hypothesis and Z, in the universe of M. The other statements do not use the input.",
+  "f_DSShapes": "Known for one T under the hypotheses of regionOver_of_adjacent and with Z ≃ₜ Circle: the first alternative of DSShapes if T ∩ 𝒮 = ∅ (compiled). With a BTZ-like point the file has T minus the point only. The second alternative follows from the file and GX.AnnulusFill.nonempty_plane_of_isOpen_insert by topology alone (compiled: lean_addition). So for T-bbs-ds-region-shapes there remain, beside this step, the regions both of whose end components are isolated points: the product, then 0, 1 or 2 points to put back.",
+  "g_instances": "Hypotheses is one structure with all the hypotheses of regionOver_of_end. instance_hs2 (T = dS²), instance_btz (every BTZ-like circle, every Δ, both signs; T ∩ 𝒮 = {p̄}), with Z ≃ₜ Circle proved; instance_singular_photon (p̄ ∈ Z singular). A region with a BTZ-like point, one without, and one with a singular photon: not vacuous.",
+  "h_report": "Declaration names, scope items and hashes are right; the wrong or excessive statements are in findings, with exact replacements in report_edits. The strict docstrings quoted as old exist, each once. Line citations l.1116, l.1862, l.1910–1912, l.2035–2039 and the quotations were compared with the source: exact.",
+  "scope": "Of lean-gx, untracked: this file and this campaign directory, and the files of T-bbs-ads-tachyon-space and T-bbs-leaf-trapped-extended, which are other targets. No strict file is modified. The closer's own lake build, disclosed in REPORT.json, touched only .lake."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "HSRegionAnnulus.lean:64; REPORT.json findings_roadmap[0] and hypotheses[1].note; the master's text (6)",
+   "what": "« not in the roadmap's title: no photon of degree ≥ 4 » and « as written it is false » are not right. The title says « under the hypotheses of T-bbs-leaf-ends-no-tachyon », and the title of that target (roadmap.toml, l.9701) has « no singular point of degree ≥ 4 ». Only the theorem leaf_ends, which proved more, does without it. The hypothesis was there by reference and is weakened here to the photons. It concerns the roadmap, not the paper.",
+   "fix": "file_edits[0], report_edits[0], [1]; the title is written out in master_text.6_roadmap[0]."
+  },
+  {
+   "severity": "minor",
+   "where": "HSRegionAnnulus.lean:72-74 (SCOPE (a))",
+   "what": "Misner points of T, excluded by the hypothesis, are not listed; the relation with DSShapes is not said; and « at most two BTZ-like singularities » (l.2037), which subsingleton_btz proves for every T of the class, is not claimed although it is a sentence of the corollary.",
+   "fix": "file_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "HSRegionAnnulus.lean:51",
+   "what": "« on the suspensions of the types .lightlike b c 4 » reads as every circle of that type; degree_needed gives one circle for each b, c.",
+   "fix": "file_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "HSRegionAnnulus.lean:46 and :80-81",
+   "what": "« No closed causal curve […] is used » is ambiguous; and one_end_component does not say that the point x of T is BTZ-like.",
+   "fix": "file_edits[2], file_edits[4]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json left_for_T-bbs-ds-region-shapes[0], [1]; roadmap.toml, evidence of T-bbs-ds-region-shapes",
+   "what": "« to prove: the end of the product on that side is {x} » is already GX.AnnulusFill.annulusEnd_eq_singleton. With a circle Z, that T is a disc is a short topological step (lean_addition). Also the third alternative of DSShapes, T = univ, needs Σ connected, which is not among the hypotheses of leaf_ends.",
+   "fix": "report_edits[2], [3]; master_text.6_roadmap[2]-[5]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json outdated_strict_docstrings",
+   "what": "The replacement for HSThierryAssembly.lean omits that Σ is compact and calls Z « a component of the photons »; the one for LineFoliation.lean says that the leaf space is a circle, which regionOver_of_adjacent does not prove without Z ≃ₜ Circle.",
+   "fix": "master_text.5_strict_docstrings; report_edits[4], [5]"
+  },
+  {
+   "severity": "minor",
+   "where": "the master's text (1)",
+   "what": "It omits « at most two BTZ-like points », and « covers the regions » leaves out Misner points and trivial holonomy.",
+   "fix": "master_text.1_note"
+  }
+ ],
+ "file_edits": [
+  {
+   "old": "| not in the roadmap's title: no photon of degree `≥ 4` | ⚠ **added**; not droppable (`degree_needed`). In the paper it is part of « causal » (l.1116) |",
+   "new": "| « no singular point of degree `≥ 4` », in the title of T-bbs-leaf-ends-no-tachyon and in « causal » (l.1116), not a hypothesis of `leaf_ends` | ⚠ weakened: asked of the photons only. Not droppable (`degree_needed`) |"
+  },
+  {
+   "old": "* **The degrees** `degree_needed`: on the suspensions of the types `.lightlike b c 4` all the hypotheses hold but the one on degrees, and\n  for both `ε` two leaves of `T` end at `p̄ ∈ Z`; `RegionOver` fails.",
+   "new": "* **The degrees** `degree_needed`: for all `b`, `c`, on the suspension of some circle of type `.lightlike b c 4` all the hypotheses hold\n  but the one on degrees, and for both `ε` two leaves of `T` end at `p̄ ∈ Z`; `RegionOver` fails."
+  },
+  {
+   "old": "which comes back near `p` only at its beginning. No closed causal curve and no index is used.",
+   "new": "which comes back near `p` only at its beginning. That `T` has no closed causal curve is not a hypothesis; no index is used."
+  },
+  {
+   "old": "* **(a) What is missing from `bbscor:de_sitter_region_homeomorphic`.** The regions neither of whose two ends is on a circle of photons;\n  for the others, that `T` is a disc when it has a BTZ-like point: proved here is that `T` minus this point is an annulus; the regions with\n  space-like singular points of degree `2`, or a point of trivial holonomy, in `T`. If `T ∩ 𝒮 = ∅`, `T` itself is the annulus.",
+   "new": "* **(a) What is missing from `bbscor:de_sitter_region_homeomorphic`.** The shape of the regions neither of whose two ends is on a circle of\n  photons (for them only « at most two BTZ-like singularities » is proved, by `subsingleton_btz` for the two signs); for the others,\n  that `T` is a disc when it has a BTZ-like point: proved here is that `T` minus this point is an annulus; the regions with a singular point\n  in `T` that is not BTZ-like: space-like of degree `2`, of trivial holonomy, or a Misner point, which the paper excludes by causality\n  (l.1116–1125). If `T ∩ 𝒮 = ∅`, `T` itself is the annulus: with `Z ≃ₜ Circle` this is the first alternative of\n  `GX.ThierryAssembly.DSShapes`, the form (I1) has in `GX.BBS.HSThierryAssembly`. The two others are not proved here for any class."
+  },
+  {
+   "old": "  the end is a point of `T`.\n",
+   "new": "  the end is a point of `T`. That this point is then BTZ-like of sign `b` is not in the statement; it follows from\n  `GX.LeafEndsNoTachyon.leaf_ends`.\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "old": "for the photons only. It was not in the roadmap's title and had to be added; without it « each point of Z is the end of exactly one » is false (degree_needed)",
+   "new": "for the photons only. The roadmap's title has it by reference: it says « under the hypotheses of T-bbs-leaf-ends-no-tachyon », and that target's title has « no singular point of degree ≥ 4 ». The theorem leaf_ends does not have it. Without it « each point of Z is the end of exactly one » is false (degree_needed)"
+  },
+  {
+   "old": "The title of T-bbs-ds-region-annulus omits « no photon of degree >= 4 »; as written it is false (degree_needed).",
+   "new": "The title of T-bbs-ds-region-annulus takes « no singular point of degree >= 4 » from the title of T-bbs-leaf-ends-no-tachyon, and not from the theorem leaf_ends, which does without it. It is needed here, on the photons, and is to be written out: without it « each point of Z is the end of exactly one » is false (degree_needed)."
+  },
+  {
+   "old": "The case where Z is not a circle: with one_end_component (sign b), K = {x} with x ∈ T of type .btzFuture/.btzPast, or K the component of an extreme BTZ-like point. Exact statement: T ∖ 𝒮 ≃ₜ Circle × ℝ, the second component increasing along the leaves, when both K are of this kind.",
+   "new": "The case where neither end is on a circle: with one_end_component, for each sign b, K = {x} with x ∈ T (BTZ-like of sign b by leaf_ends; the statement of one_end_component gives x ∈ T only), or K the component of an extreme BTZ-like point. To prove: T ∖ 𝒮 ≃ₜ Circle × ℝ."
+  },
+  {
+   "old": "Putting back the BTZ-like point: from RegionOver A T Z b with T ∩ A.sing = {x}, IsOpenDisk T. RegionOver.product gives Ψ with (Ψ p).2 → −∞ (b = true) or +∞ (b = false) along the leaves towards x; to prove: the end of the product on that side is {x}.",
+   "new": "Putting back the BTZ-like point: from RegionOver A T Z b with Z ≃ₜ Circle and T ∩ A.sing = {x}, IsOpenDisk T. It is a matter of topology only: GX.AnnulusFill.nonempty_plane_of_isOpen_insert with U = T ∖ {x}; if x were in both ends, both would be {x} (annulusEnd_eq_singleton), and frontier T would be empty. Compiled in AUDIT-1."
+  },
+  {
+   "old": "(I1): the first sentence\\n  of l.2036 is a theorem on the instances, and for a region without singular point, without closed causal curve and with a\\n  component `Z ≃ₜ Circle` of the photons in its frontier, no photon having degree `≥ 4` (`GX.RegionAnnulus.regionOver_of_adjacent`);",
+   "new": "(I1): the first sentence\\n  of l.2036 is a theorem on the instances, and, on a compact surface no photon of which has degree `≥ 4`, for a\\n  region without singular point and without closed causal curve whose closure meets a component `Z ≃ₜ Circle` of\\n  the non-isolated photons (`GX.RegionAnnulus.regionOver_of_adjacent`);"
+  },
+  {
+   "old": "* **(d)** Nothing is said here of the foliations of a de Sitter region: that their leaf space is a circle,\\n  for a region with a circle of photons in its frontier, is `GX.RegionAnnulus.RegionOver`\\n  (`GX.BBS.HSRegionAnnulus`), under its hypotheses.",
+   "new": "* **(d)** Nothing is said here of the foliations of a de Sitter region. That their leaf space is a component of\\n  the non-isolated photons, for a region whose closure meets one, is\\n  `GX.RegionAnnulus.regionOver_of_adjacent` (`GX.BBS.HSRegionAnnulus`), under its hypotheses."
+  }
+ ],
+ "report_edits_note": "Matched against the raw text of REPORT.json. After file_edits its sha256 field is also to be replaced by the one given here.",
+ "lean_addition": {
+  "status": "optional; compiled at the end of the renamed copy, in namespace GX.RegionAnnulus, with `import GX.Topology.AnnulusFill`; axioms propext, Classical.choice, Quot.sound. M, A, T, Z as in section Main. It gives the clause of DSShapes at every region over a circle. If it is put in this file, SCOPE (a), the note, blocked_on and the roadmap texts below must say so; as written they describe the file without it. Otherwise it is the first step of T-bbs-ds-region-shapes.",
+  "source": "open EndsFrontier AnnulusFill in\n/-- put the BTZ-like point back: the region over a circle with one singular point is an open disc -/\ntheorem isOpenDisk_of_btz [CompactSpace M] (hA : IsSingularHSSurface M A) (hT : T ∈ A.dsRegions) {b : Bool}\n    (h : RegionOver A T Z b) (hc : Nonempty (Z ≃ₜ Circle)) {x : M} (hx : T ∩ A.sing = {x})\n    (hf : (frontier T).Nonempty) : IsOpenDisk T := by\n  haveI := hA.1.t2Space\n  have hTo := hA.isOpen_of_mem_dsRegions hT\n  have hxT : x ∈ T ∩ A.sing := hx ▸ mem_singleton x\n  have hU := h.annulus hc\n  have he : T \\ A.sing = T \\ {x} := by rw [← sdiff_inter_self_eq_sdiff, inter_comm, hx]\n  rw [he] at hU\n  obtain ⟨hUo, ⟨e⟩⟩ := hU\n  have hins : insert x (T \\ {x}) = T := by rw [insert_sdiff_singleton, insert_eq_of_mem hxT.1]\n  have hxU : x ∉ T \\ {x} := fun h => h.2 rfl\n  have hnotop : ¬ IsOpen ({x} : Set M) := fun ho => by\n    obtain ⟨z, hz⟩ := hf\n    have hcl : IsClosed ({x} : Set M) := isClosed_singleton\n    have hTc := (SingularHSStructure.isConnected_of_mem_dsRegions hT).isPreconnected\n    have := hTc.subset_left_of_subset_union ho hUo disjoint_sdiff_right\n      (fun w hw => (em (w = x)).imp id fun h => ⟨hw, h⟩) ⟨x, hxT.1, rfl⟩\n    exact absurd ((e.symm (Classical.choice inferInstance, 0)).2) (fun h => h.2 (this h.1))\n  have hxcl : x ∈ closure (T \\ {x}) := mem_closure_iff.2 fun O hO hxO => by\n    by_contra hn\n    refine hnotop ?_\n    have : O ∩ T = {x} := by\n      refine subset_antisymm (fun w hw => ?_) (by rintro _ rfl; exact ⟨hxO, hxT.1⟩)\n      by_contra hwx\n      exact hn ⟨w, hw.1, hw.2, hwx⟩\n    exact this ▸ hO.inter hTo\n  have ho : IsOpen (insert x (T \\ {x})) := by rw [hins]; exact hTo\n  have hcK : IsCompact (closure (T \\ {x})) := isClosed_closure.isCompact\n  have hW : insert x (T \\ {x}) ∩ frontier (T \\ {x}) ⊆ {x} := by\n    rw [hUo.frontier_eq]\n    rintro z ⟨hz | hz, hz'⟩\n    · exact hz\n    · exact (hz'.2 hz).elim\n  have hp := nonempty_plane_of_isOpen_insert hUo hcK hxU hxcl ho e fun ⟨h1, h2⟩ => by\n    obtain ⟨z, hz⟩ := hf\n    rw [hTo.frontier_eq] at hz\n    have hzx : z ≠ x := fun h => hz.2 (h ▸ hxT.1)\n    have hzc : z ∈ closure (T \\ {x}) := by\n      have : closure T = closure (T \\ {x}) := by\n        rw [← hins, insert_eq, closure_union, isClosed_singleton.closure_eq, ← insert_eq, insert_eq_of_mem]\n        · rw [← insert_eq, hins]\n        · exact hxcl\n      exact this ▸ hz.1\n    have hzf : z ∈ frontier (T \\ {x}) := by rw [hUo.frontier_eq]; exact ⟨hzc, fun h => hz.2 h.1⟩\n    rw [frontier_eq_union_annulusEnd hUo e, annulusEnd_eq_singleton hUo hcK e h1 ho (mem_insert _ _) hW,\n      annulusEnd_eq_singleton hUo hcK e h2 ho (mem_insert _ _) hW] at hzf\n    exact hzx (by simpa using hzf)\n  rw [hins] at hp\n  exact ⟨hTo, hp⟩\n\n/-- the clause of `DSShapes` at a region over a circle, under the hypotheses of `regionOver_of_adjacent` -/\ntheorem dsShape_of_adjacent [CompactSpace M] (hA : IsSingularHSSurface M A)\n    (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hT : T ∈ A.dsRegions)\n    (hc : ¬ ∃ γ : ℝ → M, A.IsClosedCausalCurve γ ∧ range γ ⊆ T)\n    (hs : ∀ x ∈ T ∩ A.sing, A.IsBTZLikeAt x) (hZ : Z ∈ nonisolatedComponents A.photonPart) {b : Bool}\n    (hz : (Z ∩ closure T ∩ PhotonSides.bdPart A b).Nonempty) (hC : Nonempty (Z ≃ₜ Circle)) :\n    (IsOpenAnnulus T ∧ ∀ x ∈ T, ¬ A.IsBTZLikeAt x) ∨ (IsOpenDisk T ∧ ∃! x, x ∈ T ∧ A.IsBTZLikeAt x) := by\n  haveI := hA.1.t2Space\n  have h := regionOver_of_adjacent hA hhd hT hc hs hZ hz\n  have hmem : ∀ x, x ∈ T ∧ A.IsBTZLikeAt x ↔ x ∈ T ∩ A.sing := fun x =>\n    ⟨fun ⟨h1, _, _, _, h2, _⟩ => ⟨h1, h2.mem_sing⟩, fun h1 => ⟨h1.1, hs x h1⟩⟩\n  rcases h.subsingleton.eq_empty_or_singleton with h0 | ⟨x, hx⟩\n  · refine Or.inl ⟨?_, fun x hx hb => ?_⟩\n    · have := h.annulus hC\n      rwa [← sdiff_inter_self_eq_sdiff, inter_comm, h0, sdiff_empty] at this\n    · have := (hmem x).1 ⟨hx, hb⟩\n      rw [h0] at this; exact this\n  · refine Or.inr ⟨isOpenDisk_of_btz hA hT h hC hx ?_, x, (hmem x).2 (hx ▸ mem_singleton x), fun y hy => ?_⟩\n    · obtain ⟨z, ⟨hz1, hz2⟩, -⟩ := hz\n      obtain ⟨w, -, hw⟩ := RegionGraph.component_of_mem_nonisolatedComponents hZ\n      exact ⟨z, mem_frontier hT hz2 (connectedComponentIn_subset _ _ (hw ▸ hz1))⟩\n    · have := (hmem y).1 hy\n      rw [hx] at this; exact this"
+ },
+ "master_text": {
+  "1_note": "T-bbs-ds-region-annulus (2026-12-23), partial, without the index formula: on a compact singular HS-surface no photon of which has degree ≥ 4, let T be a de Sitter region that contains no closed causal curve and all of whose singular points inside T are BTZ-like. Then T contains at most one past and at most one future BTZ-like point, so at most two, as l.2037 says (subsingleton_btz). Suppose moreover that a component Z of the non-isolated photons, contained in ∂ℍ²₋(Σ), meets the closure of T. Then, for either isotropic foliation, the past half-leaf of every regular point of T ends on Z, and each point of Z is the past end of exactly one leaf, which is contained in T; T contains no past BTZ-like point, so its only possible singular point is one future BTZ-like point; and T without that point is homeomorphic to Z × ℝ, the leaves of the foliation being the lines {z} × ℝ (regionOver_of_adjacent). It is an open annulus if Z is a circle, which the cited input CompactOneManifoldInput gives (annulus_of_input, DEC-295). The same with past and future exchanged. The bound on the degrees, which the paper has at l.1116, is used: with a photon of degree 4 on Z, two leaves of one foliation can end at the same point of Z (degree_needed). So for such a T without singular point the first sentence of the corollary is proved, given the cited input. Not proved in that file: that T is a disc when it contains a BTZ-like point; the shape of a region whose closure meets no component of the non-isolated photons; anything on a region with a singular point that is not BTZ-like, that is space-like of degree 2, of trivial holonomy, or Misner (GX/BBS/HSRegionAnnulus.lean).",
+  "2_row": {
+   "old": "[[row]]\nlabel = \"bbscor:de_sitter_region_homeomorphic\"\nnl_status_override = \"proved\"\nnl_reason = \"argued in the paragraph before it (l.2025-2033): the isotropic foliations of a de Sitter region and the Poincare-Hopf index formula\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4.\"\nbucket = \"D\"\nblocked_on = \"T-bbs-ds-region-annulus and T-bbs-ds-region-shapes (planned), for the regions without space-like singularity of degree 2, from the ends of the leaves and without the index formula (papers/bbs/NOTES-3+1.md N64 § 3); no target yet for a region with such a singularity. In Lean the shapes are a hypothesis (DSShapes, GX/BBS/HSThierryAssembly.lean), proved on instances only\"",
+   "new": "[[row]]\nlabel = \"bbscor:de_sitter_region_homeomorphic\"\nnl_status_override = \"proved\"\nnl_reason = \"argued in the paragraph before it (l.2025-2033): the isotropic foliations of a de Sitter region and the Poincare-Hopf index formula\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4. T-bbs-ds-region-annulus (2026-12-23), partial, without the index formula: on a compact singular HS-surface no photon of which has degree ≥ 4, let T be a de Sitter region that contains no closed causal curve and all of whose singular points inside T are BTZ-like. Then T contains at most one past and at most one future BTZ-like point, so at most two, as l.2037 says (subsingleton_btz). Suppose moreover that a component Z of the non-isolated photons, contained in ∂ℍ²₋(Σ), meets the closure of T. Then, for either isotropic foliation, the past half-leaf of every regular point of T ends on Z, and each point of Z is the past end of exactly one leaf, which is contained in T; T contains no past BTZ-like point, so its only possible singular point is one future BTZ-like point; and T without that point is homeomorphic to Z × ℝ, the leaves of the foliation being the lines {z} × ℝ (regionOver_of_adjacent). It is an open annulus if Z is a circle, which the cited input CompactOneManifoldInput gives (annulus_of_input, DEC-295). The same with past and future exchanged. The bound on the degrees, which the paper has at l.1116, is used: with a photon of degree 4 on Z, two leaves of one foliation can end at the same point of Z (degree_needed). So for such a T without singular point the first sentence of the corollary is proved, given the cited input. Not proved in that file: that T is a disc when it contains a BTZ-like point; the shape of a region whose closure meets no component of the non-isolated photons; anything on a region with a singular point that is not BTZ-like, that is space-like of degree 2, of trivial holonomy, or Misner (GX/BBS/HSRegionAnnulus.lean).\"\nbucket = \"D\"\nblocked_on = \"T-bbs-ds-region-shapes (planned), for the rest of the case where every singular point of T is BTZ-like: that T is a disc when it contains a BTZ-like point and has a circle of photons in its frontier, and the shape of the regions without such a circle (papers/bbs/NOTES-3+1.md N64 § 3). No target yet for the shape of a region with a space-like point of degree 2 (a point whose link is based at a point of dS², trivial holonomy included), nor for the exclusion of the Misner points by causality, which the library has for 𝔢(L) only (hasCCC_of_misner). That a component of the non-isolated photons is a circle rests on the cited input CompactOneManifoldInput (DEC-295). In GX/BBS/HSThierryAssembly.lean the shapes are a hypothesis (DSShapes)\"\nlean_proved_override = \"partial\"\nextra_lean_files = [\"GX/BBS/HSRegionAnnulus.lean\"]\ndecls = [\"GX.RegionAnnulus.RegionOver\", \"GX.RegionAnnulus.regionOver_of_adjacent\", \"GX.RegionAnnulus.regionOver_of_end\", \"GX.RegionAnnulus.annulus_of_input\", \"GX.RegionAnnulus.one_end_component\", \"GX.RegionAnnulus.subsingleton_btz\", \"GX.RegionAnnulus.degree_needed\"]",
+   "why": "As on the rows bbscor:Lclosed and bbsprop:hyphyp: lean_proved_override = partial, because ledger.py computes « closed » for a row whose strict files have no sorry; lean_stated is computed (strict) from extra_lean_files, no override; bucket stays D. blocked_on no longer names T-bbs-ds-region-annulus."
+  },
+  "3_thierry": {
+   "note_edit": {
+    "old": "(GX.LeafEndsNoTachyon.thierry_of_inputs; GX/BBS/HSLeafEndsNoTachyon.lean). The theorem is not proved.",
+    "new": "(GX.LeafEndsNoTachyon.thierry_of_inputs; GX/BBS/HSLeafEndsNoTachyon.lean). The theorem is not proved. T-bbs-ds-region-annulus (2026-12-23), on (I1): on a compact singular HS-surface no photon of which has degree ≥ 4, a de Sitter region without singular point and without closed causal curve whose closure meets a component of the non-isolated photons is an open annulus, given the cited input that this component is a circle (DEC-295); this is the clause (I1) asks for such a region, see bbscor:de_sitter_region_homeomorphic. For a region with a singular point, or whose closure meets no such component, (I1) is still a hypothesis. The theorem is not proved."
+   },
+   "blocked_on": "unchanged: its (I1) points to the row bbscor:de_sitter_region_homeomorphic, and « none proved in full » is still true.",
+   "files": "none to add; the sentence refers to the other row.",
+   "remark": "Not of this target: the row has no lean_proved_override, so the ledger shows lean_proved = closed for a theorem its own note says is not proved. lean_proved_override = \"partial\" would correct it. The same computed value is on bbsrem:pospos."
+  },
+  "4_kb": [
+   {
+    "title": "Nearby leaves do not cross a small box twice when the half-leaf ends at a sink: RegionAnnulus.label_local, then exists_lineBox_of_label",
+    "body": "Found by T-bbs-ds-region-annulus (GX/BBS/HSRegionAnnulus.lean). label_local: M Hausdorff, the future half-leaf of p ends at a point with the sink property (RegionAnnulus.Sink), e a chart at p; then for q, q' near p with q →⁺ q', e q' is on the leaf of dS² of e q. Proof by induction on the arcs from p to a point y after which the half-leaves stay away from p: before y the half-leaf of q is close to that of p, which does not come back near p after its beginning, by ConvergesTo.eq_of_cycle and compactness. No hypothesis on closed causal curves, no label near the end. For the past apply it to the antipodal structure A.neg and −ε. To get a LineBox of GX.LineFoliation from it: a chart E ⇀ K × ℝ whose first component is any local label with « same label iff same q », K and B locally homeomorphic to ℝ, is enough (exists_lineBox_of_label, by exists_localHomeo_of_injOn, invariance of domain in dimension 1). For a component of the non-isolated photons local homeomorphy to ℝ is in photonPart_global_topology, without CompactOneManifoldInput."
+   },
+   {
+    "title": "A de Sitter region whose closure meets a component Z of the non-isolated photons is Z × ℝ off its BTZ-like point: RegionAnnulus.regionOver_of_adjacent",
+    "body": "Found by T-bbs-ds-region-annulus (GX/BBS/HSRegionAnnulus.lean). Hypotheses: compact singular HS-surface, no photon of degree ≥ 4, no closed causal curve in T, every point of T ∩ A.sing BTZ-like, and a point of Z of sign b in closure T (regionOver_of_end: one half-leaf of sign b ends on Z). RegionOver A T Z b gives, for both foliations, the ends of all the half-leaves of sign b, exactly one leaf for each point of Z, at most one singular point in T, and T ∖ A.sing ≃ₜ Z × ℝ with the leaves as lines, the second component increasing to the future. Z ≃ₜ Circle is asked only by the field annulus. With a photon of degree 4 on Z the bijection fails (degree_needed). If the end is not known use one_end_component; it says x ∈ T, not that x is BTZ-like, which comes from LeafEndsNoTachyon.leaf_ends. To put the BTZ-like point back use AnnulusFill.nonempty_plane_of_isOpen_insert: frontier T ≠ ∅ excludes that both ends reach it."
+   },
+   {
+    "title": "How many leaves end at a light-like point: the direction of the leaf is fixed by Γ_p, so GammaLinkCircle.IsLiftedDev.ncard_chartFiber counts them",
+    "body": "Found by T-bbs-ds-region-annulus (GX/BBS/HSRegionAnnulus.lean). For p in ∂ℍ²₊ all the points of the ε-leaf of dS² that ends at p have the same direction at p, and Γ_p fixes this direction (dirOf_leaf_eq, smul_dirOf_leaf). In a link of degree 2k it is developed at exactly k points (ncard_chartFiber_of_degree). In degree 2, trivial holonomy included, two half-leaves that end at the apex are on one leaf (apex_unique); for k ≥ 2 there are two on different leaves (apex_two; both signs, apex_two_sign). Such a half-leaf is read over one half-line {[E s, u]} of 𝔢(L), at a continuous height (cone_path)."
+   }
+  ],
+  "5_strict_docstrings": [
+   {
+    "file": "GX/BBS/HSThierryAssembly.lean",
+    "old": "(I1): the first sentence\n  of l.2036 is a theorem on the instances only; where every singular point is in `ℍ²(Σ)`,",
+    "new": "(I1): the first sentence\n  of l.2036 is a theorem on the instances, and, on a compact surface no photon of which has degree `≥ 4`, for a\n  region without singular point and without closed causal curve whose closure meets a component `Z ≃ₜ Circle` of\n  the non-isolated photons (`GX.RegionAnnulus.regionOver_of_adjacent`); where every singular point is in `ℍ²(Σ)`,"
+   },
+   {
+    "file": "GX/Topology/LineFoliation.lean",
+    "old": "* **(d)** Nothing is said here of the foliations of a de Sitter region: that their leaf space is a circle\n  is the matter of T-bbs-ds-region-annulus.",
+    "new": "* **(d)** Nothing is said here of the foliations of a de Sitter region. That their leaf space is a component of\n  the non-isolated photons, for a region whose closure meets one, is\n  `GX.RegionAnnulus.regionOver_of_adjacent` (`GX.BBS.HSRegionAnnulus`), under its hypotheses."
+   },
+   {
+    "file": "GX/BBS/HSLeafEndsNoTachyon.lean",
+    "old": "* **(e) Which end.** Nothing is said here on how many half-leaves end at a given point, nor that the ends of\n  two half-leaves of `T` lie in one component.",
+    "new": "* **(e) Which end.** Nothing is said here on how many half-leaves end at a given point, nor that the ends of\n  two half-leaves of `T` lie in one component. With no photon of degree `≥ 4`, the second is\n  `GX.RegionAnnulus.one_end_component`, and the first, on a component of the non-isolated photons,\n  `GX.RegionAnnulus.regionOver_of_adjacent`."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "old": "first half: under the hypotheses of T-bbs-leaf-ends-no-tachyon, if one past half-leaf of T ends on a photon",
+    "new": "first half: A a compact singular HS-surface no photon of which has degree ≥ 4, T ∈ A.dsRegions containing no closed causal curve, every point of T ∩ A.sing BTZ-like; if one past half-leaf of T ends on a photon"
+   },
+   {
+    "old": "carry the box along the leaves by flow_near to a neighbourhood of Z and use the label there.",
+    "new": "carry the box along the leaves by flow_near to a neighbourhood of Z and use the label there. Result (2026-12-23, AUDIT-1): GX/BBS/HSRegionAnnulus.lean, all of the title, from one half-leaf that ends on Z (regionOver_of_end) or from Z meeting the closure of T (regionOver_of_adjacent); Z ≃ₜ Circle is used for the word annulus only, T minus its singular point being Z × ℝ without it. The bound on the degrees, which the first title took from T-bbs-leaf-ends-no-tachyon by reference and which leaf_ends does not need, is needed here: with a photon of type .lightlike b c 4 on Z two leaves end at one point (degree_needed). The last step was done otherwise than above: label_local uses only that the end of the half-leaf is a sink, not Z nor a label near it. Beyond the title: one end component for each sign (one_end_component) and at most one BTZ-like point of each sign (subsingleton_btz), without Z. bbscor:de_sitter_region_homeomorphic partial, unmarked."
+   },
+   {
+    "old": "second half: under the hypotheses of T-bbs-leaf-ends-no-tachyon, the clause of GX.ThierryAssembly.DSShapes for T: an open annulus with no BTZ-like point, an open disc with exactly one, or the whole surface with exactly two.",
+    "new": "second half: A a compact connected singular HS-surface no photon of which has degree ≥ 4, T ∈ A.dsRegions containing no closed causal curve, every point of T ∩ A.sing BTZ-like; the components of the non-isolated photons in frontier T are circles, through CompactOneManifoldInput (DEC-295) or as a hypothesis. Then the clause of GX.ThierryAssembly.DSShapes for T: an open annulus with no BTZ-like point, an open disc with exactly one, or the whole surface with exactly two."
+   },
+   {
+    "old": "After T-bbs-ds-region-annulus the case left is a past end at an isolated point x (.btzPast or .extremeBTZ false) and a future end at an isolated point:",
+    "new": "From T-bbs-ds-region-annulus (2026-12-23), GX/BBS/HSRegionAnnulus.lean: by one_end_component there is one end component for each sign, a point of T or a component of the photons; subsingleton_btz gives at most one BTZ-like point of each sign. If one of the two is a circle Z, what is left is a short topological step, compiled in AUDIT-1 of that target (dsShape_of_adjacent): for T ∩ A.sing = {x} apply GX.AnnulusFill.nonempty_plane_of_isOpen_insert to U = T minus x; x is not in both ends, for then both would be {x} by annulusEnd_eq_singleton and frontier T would be empty. The real case left is a past end at an isolated point x (.btzPast or .extremeBTZ false) and a future end at an isolated point:"
+   },
+   {
+    "old": "and the local charts with first component q, as in T-bbs-ds-region-annulus. To fill the ends",
+    "new": "and the local charts with first component q. For these charts use GX.RegionAnnulus.label_local (nearby leaves do not cross a small box twice, for an end which is any sink) and exists_lineBox_of_label (B locally homeomorphic to ℝ); exists_product is for a leaf space made of the ends, follow its proof. To fill the ends"
+   },
+   {
+    "old": "These lemmas speak of the sets annulusEnd: that such a set is one point x does not follow at once from the convergence of each leaf to x, and is to be proved.",
+    "new": "These lemmas speak of the sets annulusEnd. For a BTZ-like point x of T, with U = T minus A.sing, the end that contains x is {x} by GX.AnnulusFill.annulusEnd_eq_singleton, x being isolated in frontier U: the convergence of the leaves is not needed. With two BTZ-like points x ≠ y the ends are {x} and {y}, so T is closed, and T is the whole surface because the surface is connected, a hypothesis which leaf_ends does not have (l.1862)."
+   }
+  ]
+ }
+}

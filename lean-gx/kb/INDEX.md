@@ -1088,3 +1088,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1083](entries/1083-passing-beside-a-space-like-point-of-deg.md) | pattern | Passing beside a space-like point of degree 2: carry « J is a neighbourhood » backwards along the leaf, LeafExtended.mem_nhds_of_extRelOn |
 | [1084](entries/1084-a-regular-de-sitter-point-declared-singu.md) | pattern | A regular de Sitter point declared singular is in S₂: LeafExtended.declareAt; HasCCC depends on the declared points |
 | [1085](entries/1085-no-closed-causal-curve-on-a-quotient-who.md) | pattern | No closed causal curve on a quotient whose time function is multi-valued: lift locally, then monotone_of_local (LeafExtended.Parabolic) |
+| [1086](entries/1086-nearby-leaves-do-not-cross-a-small-box-t.md) | pattern | Nearby leaves do not cross a small box twice when the half-leaf ends at a sink: RegionAnnulus.label_local, then exists_lineBox_of_label |
+| [1087](entries/1087-a-de-sitter-region-whose-closure-meets-a.md) | pattern | A de Sitter region whose closure meets a component Z of the non-isolated photons is Z × ℝ off its BTZ-like point: RegionAnnulus.regionOver_of_adjacent |
+| [1088](entries/1088-how-many-leaves-end-at-a-light-like-poin.md) | pattern | How many leaves end at a light-like point: the direction of the leaf is fixed by Γ_p, so GammaLinkCircle.IsLiftedDev.ncard_chartFiber counts them |

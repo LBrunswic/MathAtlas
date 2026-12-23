@@ -90,7 +90,9 @@ past, half-leaf of `p` converges to `z`.
 * **(d) Limit sets.** `limitSet` is taken in `Σ` along the order of the half-leaf, then intersected with `T`;
   l.2042–2043 use sequences of parameters.
 * **(e) Which end.** Nothing is said here on how many half-leaves end at a given point, nor that the ends of
-  two half-leaves of `T` lie in one component.
+  two half-leaves of `T` lie in one component. With no photon of degree `≥ 4`, the second is
+  `GX.RegionAnnulus.one_end_component`, and the first, on a component of the non-isolated photons,
+  `GX.RegionAnnulus.regionOver_of_adjacent`.
 * **(f)** The convention of positivity (OQ-179) and the wording of case (4) (OQ-176) are not touched:
   positivity is not used, and `thierry_of_inputs` has the conclusion of the strict theorem.
 

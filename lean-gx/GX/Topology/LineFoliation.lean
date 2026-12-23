@@ -67,8 +67,9 @@ Instances of all the hypotheses together: `plane_instance`, `Slit.hypotheses`, `
   library, and is `GX.LineFoliation.DS.hypotheses` (`GX.BBS.HSLineFoliation`).
 * **(b)** That « countably many » or « pseudo-metrizable » cannot be dropped is not claimed.
 * **(c)** `Ψ` is not unique, and no regularity beyond continuity is claimed.
-* **(d)** Nothing is said here of the foliations of a de Sitter region: that their leaf space is a circle
-  is the matter of T-bbs-ds-region-annulus.
+* **(d)** Nothing is said here of the foliations of a de Sitter region. That their leaf space is a component of
+  the non-isolated photons, for a region whose closure meets one, is
+  `GX.RegionAnnulus.regionOver_of_adjacent` (`GX.BBS.HSRegionAnnulus`), under its hypotheses.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `Real.sigmoid`,
 `tendsto_tsum_of_dominated_convergence`, `continuous_tsum`.

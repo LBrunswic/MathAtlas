@@ -260,6 +260,7 @@ import GX.Topology.LineFoliation
 import GX.BBS.HSLineFoliation
 import GX.BBS.AdSTachyonSpace
 import GX.BBS.HSLeafExtended
+import GX.BBS.HSRegionAnnulus
 import GX.BBS.HSLeafNotTrapped
 import GX.BBS.HSLeafEndsRegular
 import GX.BBS.HSTorusSwap

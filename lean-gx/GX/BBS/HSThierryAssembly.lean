@@ -116,7 +116,9 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
 * **(d)** Which inputs are theorems, and where. (I3): `dsEnds_of_no_sing`,
   `dsEnds_of_conclusionFails` for the surface of (c), and `GX.LeafEndsNoTachyon.dsEnds` when every singular
   point in a de Sitter region is BTZ-like and no such region contains a closed causal curve. (I1): the first sentence
-  of l.2036 is a theorem on the instances only; where every singular point is in `ℍ²(Σ)`,
+  of l.2036 is a theorem on the instances, and, on a compact surface no photon of which has degree `≥ 4`, for a
+  region without singular point and without closed causal curve whose closure meets a component `Z ≃ₜ Circle` of
+  the non-isolated photons (`GX.RegionAnnulus.regionOver_of_adjacent`); where every singular point is in `ℍ²(Σ)`,
   `thierry_of_timelike_sing` needs no more of (I1) than that sentence. (I2): only on the
   instances, and where no de Sitter region is adjacent to a hyperbolic one.
 * **(e)** The instances cannot include `CompactOneManifoldInput`, which is not proved; their situation is

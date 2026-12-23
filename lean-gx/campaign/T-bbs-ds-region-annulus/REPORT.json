@@ -1,0 +1,169 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ds-region-annulus",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSRegionAnnulus.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": "0325d478f4e5511a7a2122c1472ae7aedf08b64e19db4be0fcb77a7bea3507e0",
+ "axioms": "propext, Classical.choice, Quot.sound at most, checked with #print axioms on all 65 declarations of the file",
+ "checks": {
+  "typecheck": "taskset -c 0-11 lake env lean -DwarningAsError=true, from lean-gx: exit 0, no output",
+  "renamed_copy": "GXScaffold replaced by GX and `open GX` dropped (« open Set Filter Topology GX.LeafNotTrapped GX.LeafEndsRegular GX.LeafSinkLight »): exit 0, no output",
+  "lake_build": "lake build GXScaffold.BBS.HSRegionAnnulus: completed, 8973 jobs, only this module built (9.9 s). My wait loop gave up after 400 s and the build then started while `lake build GXScaffold.BBS.HSLeafExtended` of the other closer was running in lean-gx, against the instruction. Afterwards `lake build --no-build` finds my target up to date; the other closer's build was not checked."
+ },
+ "labels": [
+  {
+   "label": "bbscor:de_sitter_region_homeomorphic",
+   "tex_lines": [
+    2035,
+    2039
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GXScaffold.RegionAnnulus.RegionOver",
+    "GXScaffold.RegionAnnulus.regionOver_of_end",
+    "GXScaffold.RegionAnnulus.regionOver_of_adjacent",
+    "GXScaffold.RegionAnnulus.annulus_of_input",
+    "GXScaffold.RegionAnnulus.one_end_component",
+    "GXScaffold.RegionAnnulus.subsingleton_btz",
+    "GXScaffold.RegionAnnulus.degree_needed"
+   ],
+   "hypotheses": [
+    {
+     "paper": "a de Sitter region of a compact causal positive HS-surface",
+     "here": "weakened",
+     "note": "compact singular HS-surface; no closed causal curve in T only; positivity and connectedness not used"
+    },
+    {
+     "paper": "no singularity of degree >= 4 (l.1116, part of « causal »)",
+     "here": "carried",
+     "note": "for the photons only. The roadmap's title has it by reference: it says « under the hypotheses of T-bbs-leaf-ends-no-tachyon », and that target's title has « no singular point of degree ≥ 4 ». The theorem leaf_ends does not have it. Without it « each point of Z is the end of exactly one » is false (degree_needed)"
+    },
+    {
+     "paper": "(none)",
+     "here": "added",
+     "note": "every singular point of T is BTZ-like: no space-like point of degree 2, no trivial holonomy over dS², no Misner point in T"
+    },
+    {
+     "paper": "(none)",
+     "here": "added",
+     "note": "one half-leaf of T ends on a component Z of the non-isolated photons (or: Z has a point of the sign b in closure T): the case treated by this target"
+    },
+    {
+     "paper": "circle of photons",
+     "here": "added",
+     "note": "Z homeomorphic to Circle, for the clause « annulus » only: as a hypothesis (RegionOver.annulus), or from CompactOneManifoldInput, DEC-295 (annulus_of_input). T minus its singular points is homeomorphic to Z × ℝ without it"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "scope_items": [
+  {
+   "title": "every half-leaf of sign b of T, for both ε, ends on Z",
+   "status": "proved",
+   "decl": "GXScaffold.RegionAnnulus.RegionOver.ends"
+  },
+  {
+   "title": "each point of Z is the end of exactly one",
+   "status": "proved with no photon of degree >= 4; false without",
+   "decl": "GXScaffold.RegionAnnulus.RegionOver.leaves, GXScaffold.RegionAnnulus.degree_needed",
+   "note": "proved in the form: the points of Σ whose half-leaf ends at z are exactly one ε-leaf, and it lies in T; also at a light-like point of degree 2 and at a photon with trivial holonomy declared singular (apex_unique)"
+  },
+  {
+   "title": "T has no BTZ-like point of sign b",
+   "status": "proved",
+   "decl": "GXScaffold.RegionAnnulus.RegionOver.no_btz"
+  },
+  {
+   "title": "T has at most one BTZ-like point of the other sign",
+   "status": "proved, also without Z: at most one of each sign",
+   "decl": "GXScaffold.RegionAnnulus.RegionOver.subsingleton, GXScaffold.RegionAnnulus.subsingleton_btz"
+  },
+  {
+   "title": "T minus that point is an open annulus",
+   "status": "proved, Z ≃ₜ Circle as said above",
+   "decl": "GXScaffold.RegionAnnulus.RegionOver.product, GXScaffold.RegionAnnulus.RegionOver.annulus, GXScaffold.RegionAnnulus.annulus_of_input"
+  },
+  {
+   "title": "past and future exchanged",
+   "status": "proved",
+   "note": "one statement with the sign b"
+  },
+  {
+   "title": "instances HS² and the suspension of a BTZ-like circle",
+   "status": "proved, Z ≃ₜ Circle included and without the cited input",
+   "decl": "GXScaffold.RegionAnnulus.instance_hs2, GXScaffold.RegionAnnulus.instance_btz",
+   "note": "in addition instance_singular_photon: the singular point p̄ on Z, types .lightlike b c 2 and .trivialHolonomy 2 (there Z ≃ₜ Circle is not proved)"
+  }
+ ],
+ "counterexample": {
+  "decl": "GXScaffold.RegionAnnulus.degree_needed",
+  "statement": "for both signs b, c, the suspension of a circle of type .lightlike b c 4 satisfies all the hypotheses but the one on the degrees; for both ε two half-leaves of its de Sitter region T end at p̄ ∈ Z and are not on one leaf",
+  "not_claimed": "that T minus its singular points is not an annulus there, nor that it is; that Z is not a circle there"
+ },
+ "left_for_T-bbs-ds-region-shapes": [
+  "The case where neither end is on a circle: with one_end_component, for each sign b, K = {x} with x ∈ T (BTZ-like of sign b by leaf_ends; the statement of one_end_component gives x ∈ T only), or K the component of an extreme BTZ-like point. To prove: T ∖ 𝒮 ≃ₜ Circle × ℝ.",
+  "Putting back the BTZ-like point: from RegionOver A T Z b with Z ≃ₜ Circle and T ∩ A.sing = {x}, IsOpenDisk T. It is a matter of topology only: GX.AnnulusFill.nonempty_plane_of_isOpen_insert with U = T ∖ {x}; if x were in both ends, both would be {x} (annulusEnd_eq_singleton), and frontier T would be empty. Compiled in AUDIT-1.",
+  "Reusable as they are: label_local, exists_lineBox_of_label (any base locally homeomorphic to ℝ), exists_localHomeo_of_injOn, region_diff, futureEnd_iff_of_rel, secondCountable_of_compact, endData_future, endData_past. exists_product is for a leaf space given by the ends; with the curve {gauge = c} use its proof with q the crossing point."
+ ],
+ "findings_roadmap": [
+  "The title of T-bbs-ds-region-annulus takes « no singular point of degree >= 4 » from the title of T-bbs-leaf-ends-no-tachyon, and not from the theorem leaf_ends, which does without it. It is needed here, on the photons, and is to be written out: without it « each point of Z is the end of exactly one » is false (degree_needed).",
+  "The evidence says that « nearby leaves do not cross a small box twice » needs a transport to a neighbourhood of Z and the label there. A shorter argument was found: no label near Z, no closed causal curve, only the sink property of the end, for an end of any kind (label_local). So it serves T-bbs-ds-region-shapes too."
+ ],
+ "extra_decls": [
+  "GXScaffold.RegionAnnulus.Sink",
+  "GXScaffold.RegionAnnulus.label_local",
+  "GXScaffold.RegionAnnulus.eventually_end",
+  "GXScaffold.RegionAnnulus.futureEnd_iff_of_rel",
+  "GXScaffold.RegionAnnulus.mem_arc_or",
+  "GXScaffold.RegionAnnulus.exists_localHomeo_of_injOn",
+  "GXScaffold.RegionAnnulus.exists_lineBox_of_label",
+  "GXScaffold.RegionAnnulus.exists_product",
+  "GXScaffold.RegionAnnulus.one_end",
+  "GXScaffold.RegionAnnulus.isPreconnected_diff_of_discrete",
+  "GXScaffold.RegionAnnulus.secondCountable_of_compact",
+  "GXScaffold.RegionAnnulus.ends_at_circle_point",
+  "GXScaffold.RegionAnnulus.ncard_chartFiber_of_degree",
+  "GXScaffold.RegionAnnulus.apex_unique",
+  "GXScaffold.RegionAnnulus.apex_two",
+  "GXScaffold.RegionAnnulus.isPreconnected_regDeSitter_susp"
+ ],
+ "kb_proposals": [
+  {
+   "title": "Nearby leaves do not cross a small box twice when the half-leaf ends at a sink: RegionAnnulus.label_local",
+   "body": "Found by T-bbs-ds-region-annulus. If the future half-leaf of p ends at a point with the sink property, then for q, q' near p with q →⁺ q', q' is on the plaque of q in a given chart at p. Proof by induction on the chain of arcs from p to a point y whose future stays away from p: for q near p the half-leaf of q is close to that of p up to a point near y, and an arc of the half-leaf of p after its beginning does not come back near p, by ConvergesTo.eq_of_cycle and compactness. It uses neither causality nor the bijection between leaves and ends. The past is the antipodal structure."
+  },
+  {
+   "title": "The region over a circle of photons: RegionAnnulus.regionOver_of_adjacent, from closure T meeting the component Z",
+   "body": "Found by T-bbs-ds-region-annulus. For a de Sitter region T without closed causal curve, with only BTZ-like singular points, and no photon of degree >= 4: if a component Z of the non-isolated photons has a point of sign b in closure T, RegionOver A T Z b gives the ends of all the half-leaves of sign b, one leaf for each point of Z, at most one singular point in T, and T minus it homeomorphic to Z × ℝ with the leaves as the second factor; Z ≃ₜ Circle is asked only for IsOpenAnnulus. one_end_component is the statement when the end is not known. With degree >= 4 the bijection fails (degree_needed)."
+  },
+  {
+   "title": "How many leaves end at a light-like point: the direction of the leaf is fixed by Γ_p, so GammaLinkCircle.IsLiftedDev.ncard_chartFiber counts them",
+   "body": "Found by T-bbs-ds-region-annulus. For p in ∂ℍ²₊ all the points of the ε-leaf of dS² that ends at p have the same direction at p, and this direction is fixed by Γ_p (dirOf_leaf_eq, smul_dirOf_leaf). In degree 2k it is developed at exactly k points of the link (ncard_chartFiber_of_degree), so the half-leaves that end at the apex are over k half-lines of 𝔢(L): one leaf in degree 2 (apex_unique), at least two for k ≥ 2 (apex_two). cone_path reads such a half-leaf over one half-line {[E s, u]}."
+  },
+  {
+   "title": "Invariance of domain in dimension 1 and boxes from a local label: exists_localHomeo_of_injOn, exists_lineBox_of_label",
+   "body": "Found by T-bbs-ds-region-annulus. A map between spaces locally homeomorphic to ℝ, continuous and injective on an open set, is a local homeomorphism there (exists_localHomeo_of_injOn). So for GX.LineFoliation a chart E ⇀ K × ℝ whose first component is any local label of the leaves, with « same label iff same q », gives a LineBox for q (exists_lineBox_of_label). For the components of the photons local homeomorphy to ℝ is in photonPart_global_topology, without CompactOneManifoldInput."
+  }
+ ],
+ "outdated_strict_docstrings": [
+  {
+   "file": "GX/BBS/HSThierryAssembly.lean",
+   "old": "(I1): the first sentence\n  of l.2036 is a theorem on the instances only;",
+   "new": "(I1): the first sentence\n  of l.2036 is a theorem on the instances, and, on a compact surface no photon of which has degree `≥ 4`, for a\n  region without singular point and without closed causal curve whose closure meets a component `Z ≃ₜ Circle` of\n  the non-isolated photons (`GX.RegionAnnulus.regionOver_of_adjacent`);",
+   "why": "SCOPE (d); the file is to be graduated as GX/BBS/HSRegionAnnulus.lean"
+  },
+  {
+   "file": "GX/Topology/LineFoliation.lean",
+   "old": "* **(d)** Nothing is said here of the foliations of a de Sitter region: that their leaf space is a circle\n  is the matter of T-bbs-ds-region-annulus.",
+   "new": "* **(d)** Nothing is said here of the foliations of a de Sitter region. That their leaf space is a component of\n  the non-isolated photons, for a region whose closure meets one, is\n  `GX.RegionAnnulus.regionOver_of_adjacent` (`GX.BBS.HSRegionAnnulus`), under its hypotheses."
+  }
+ ],
+ "notes": "Graduate to lean-gx/GX/BBS/HSRegionAnnulus.lean; no strict file has the namespace GX.RegionAnnulus. Nothing decided on OQ-176, OQ-179 or l.2168–2169. The curation row bbscor:de_sitter_region_homeomorphic has a blocked_on that names this target as planned: it will need the usual update."
+}
