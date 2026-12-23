@@ -1728,3 +1728,17 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓, hub: see the commit after this one if red
 - commits: 05691797 c5481424 1f06c884 a4af44f7 8991c919 909ae9ad
 - next: T-abs-gluing-retype, T-lor-geodesics, T-lor-open-fields, T-loc-c0-metric-causality, T-lor-minkowski-comparison, T-abs-cbg-initial-data
+
+## 2026-12-23 · wave of 6 · T-abs-gluing-retype, T-abs-cbg-initial-data, T-lor-geodesics, T-lor-open-fields, T-loc-c0-metric-causality, T-lad-strongly-tarentin-node
+- T-abs-gluing-retype (layer 1): the nine lines that do not glue are precausalities (Causal.NoGluing, 13 modules), no theorem lost; step 3's edits are listed in its REPORT and in GLUING-DESIGN. Audit: minor, fixed.
+- T-abs-cbg-initial-data (layer 1): the maximal development of initial data from local uniqueness; unique embeddings need SurfaceRigid (OQ-183). Audit: minor, fixed.
+- T-loc-c0-metric-causality (layer 3): any continuous metric has chronal neighbours, is tarentin, Z^± = M; isometric embeddings of equal dimension are causal isomorphisms onto their image. The first ladder properties proved for a class of Lorentzian models. OQ-115 narrows: for a connected spacetime only the time-orientability of the extension remains. Audit: minor, fixed.
+- T-lor-geodesics (layer 3): geodesics of a C² metric; Γ checked on two curved metrics. Audit: minor, fixed.
+- T-lor-open-fields (layer 3): functions as metrics, restriction, nested cones, the Schwarzschild (t, r) plane. Audit: minor, fixed; Causal.LocalCausality.ofOpens added to lean-causal for it.
+- T-lad-strongly-tarentin-node: 28 properties; 42 new pairs, 3 implied, 39 refuted.
+- lean-lorentz's pin moves to d127de88; its local glues_of_curves is dropped.
+- ladder: 474/474 pairs classified, 30 implications, 156 consequences, 6 open pairs (unchanged)
+- binders: not refreshed yet; the next planning run moves the new ladder ids and cites lean-lorentz in the C0 and smooth entries
+- gates: lean-causal ✓, lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓. d127de88 was pushed with tests.test_programme red (three counts of the dual plan); fixed in the next push.
+- commits: ce9ff158 d127de88 and the pin commit
+- next: a planning run (binders, the exp chain, the gluing parts now unblocked), then the wave
