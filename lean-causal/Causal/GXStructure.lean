@@ -15,10 +15,10 @@ under the same full names unless said: `GX_not_unique_without_minimality`, in
 `Causal.NoGluing.TopEnlarge`. Where the text below calls one of them a causality, read a
 precausality with an open chronology.
 
-`prop:GX_espace_temps_topo` — `ETT.tex:589` (proof `ETT.tex:597`). Not marked: existence and
-the chart condition over the maximal atlas (DEC-16) are proved; the uniqueness is proved
-among absolutely minimal causalities, that is among all (SCOPE (d); as printed,
-`existsUnique_gluedCausality_GX`, `Causal.GluingCausality`).
+`prop:GX_espace_temps_topo` — `ETT.tex:589` (proof `ETT.tex:597`). Marked in `Causal.GluingCausality`,
+not here: here existence and the chart condition over the maximal atlas (DEC-16) are proved, and the
+uniqueness among absolutely minimal causalities, that is among all (SCOPE (d)); as printed it is
+`existsUnique_gluedCausality_GX`, `Causal.GluingCausality`.
 
 > Let $(G,X)$ be an analytic structure and let $(M,\A)$ be a $(G,X)$-manifold.
 > If $X$ is a causally arc-connected Baire topological spacetime on which $G$ acts by morphisms

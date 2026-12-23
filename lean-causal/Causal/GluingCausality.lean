@@ -5,6 +5,11 @@ import Causal.DeuxPushup
 /-!
 # `defi:causalite` read with gluing (DEC-167): glued causalities, and four rows re-read
 
+**`prop:GX_espace_temps_topo`** — `ETT.tex:589` (proof `ETT.tex:597`): `existsUnique_gluedCausality_GX`.
+**`ex:open_subset`** — `ETT.tex:259`: first sentence in the reading of record (DEC-313),
+`GluedCausality.existsUnique_onOpen_localIsomorphism`; second sentence,
+`existsUnique_gluedCausality_localIsomorphism`.
+
 **Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
 glue are precausalities, and what is proved of them is stated on precausalities. From this module,
 under the same full names unless said: `deuxPushup_not_glues`, in `Causal.NoGluing.DeuxPushup`;
@@ -13,9 +18,8 @@ under the same full names unless said: `deuxPushup_not_glues`, in `Causal.NoGlui
 `Causal.NoGluing.TransparentLine`. Where the text below calls one of them a causality, read a
 precausality with an open chronology.
 
-No label is marked `**`: see SCOPE. Labels re-read here, in the reading of DEC-167:
-`prop:GX_espace_temps_topo` — `ETT.tex:589` (proof `ETT.tex:597`), `ex:open_subset` —
-`ETT.tex:259`, `rem:deux_pushup` — `ETT.tex:314`, `cexemple:point_transparent` — `ETT.tex:472`.
+Also re-read here in the reading of DEC-167, and not marked: `rem:deux_pushup` — `ETT.tex:314`,
+`cexemple:point_transparent` — `ETT.tex:472`.
 Cited: `defi:causalite` — `ETT.tex:237`, `def:topological_space_causality_absolutely` —
 `ETT.tex:397`.
 
@@ -96,11 +100,17 @@ ETT causality is absolutely minimal; precausality without gluing stays the under
 | prop:GX: `X` causally arc-connected | ✓ carried |
 | prop:GX: `X` Baire; `(G,X)` analytic | ⚠ weakened: not used (as in `Causal.GXStructure`, OQ-10) |
 | prop:GX: `G` acts by morphisms | ✓ carried, strong morphisms (DEC-12) |
-| ex:open_subset: `φ` a local homeomorphism | ✓ carried |
+| prop:GX: `(M,𝒜)` a `(G,X)`-manifold, « every chart of `𝒜` » | ✓ carried, `𝒜` the maximal atlas (DEC-16) |
+| prop:GX: « a topological spacetime structure » on `M` | the causality; that `M` is second countable and Hausdorff is a property of its topology, which is given |
+| ex:open_subset, first sentence: the inclusion a strong morphism | read (DEC-313): a local isomorphism. The restricted causality makes it a strong morphism too (`onOpen_strongMorphism`) |
+| ex:open_subset: `φ` a local homeomorphism | ✓ carried; ⚠ weakened: `φ` need not be onto, nothing is asked of `N` |
+| ex:open_subset: « local isomorphism » | ✓ `LocalIsomorphism` (`Causal.Morphism`, SCOPE (c)) |
 
 ## SCOPE (disclosed)
 
-* **Not marked.** The ledger rows are re-read by their curation, not here.
+* **Marked**: `prop:GX_espace_temps_topo` and `ex:open_subset`, in the readings of record DEC-12, DEC-16,
+  DEC-167, DEC-308, DEC-313. The first sentence of `ex:open_subset` with « strong morphism » taken literally
+  is false (`not_openSubset_unique`): the mark is on the reading of DEC-313.
 * **Form of the gluing field**: hereditary (DEC-308), which `glues_iff_coverGluing` shows to be the
   gluing axiom asked at every open set. The form on `M` only is not enough for `onOpen`: the
   transparent-point line has it, and its restriction to `ℝ ∖ {0}` does not (`Causal.NoGluing.TransparentLine`).

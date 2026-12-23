@@ -21,8 +21,9 @@ them a causality, read a precausality with an open chronology.
 **`defi:categorie_C`** — `ETT.tex:232`. **`def:category_topological_spacetimes`** — `ETT.tex:254`.
 `ex:open_subset` — `ETT.tex:259`. **`defi:fonction_temps`** — `ETT.tex:1028`.
 The readings (a), (b), (c) of SCOPE were ruled by the author on 2026-10-30 (DEC-12, which rules
-OQ-12) as taken here, so the first, second and fourth are certified. `ex:open_subset` is not
-marked: its uniqueness is false as written, in both sentences (OQ-13).
+OQ-12) as taken here, so the first, second and fourth are certified. `ex:open_subset` is marked
+in `Causal.GluingCausality`, not here: the uniqueness of its second sentence holds because a causality
+glues (DEC-167), that of the first when the inclusion is a local isomorphism (DEC-313).
 
 > Let $\mathbf{C}$ be the category whose objects are triples $(X,\leq, \tlleq)$ where $X$ is a
 > topological space, $\leq$ is a preorder, and $\tlleq$ is a transitive relation contained in
