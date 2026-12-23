@@ -10,5 +10,5 @@ created: 2026-12-23
   `firstOrderEqAt_iff`. The tangent bundle of a Hausdorff manifold is Hausdorff by `t2Space_tangentBundle`,
   absent from mathlib at the pin.
 - A lemma that asks `T2Space` of the source (`exp`) and has a local conclusion: apply it in a chart's domain.
-- A global `TimeOrientation` does not glue on a space that is not Hausdorff: `Causal.CBG.Geometry.glue` as
-  pinned is false for it.
+- A global `TimeOrientation` does not glue on a space that is not Hausdorff. On a Hausdorff preconnected one it
+  does: `LorentzStructure.glue`, the field `Causal.CBG.Geometry.glue` as pinned.

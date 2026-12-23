@@ -46,6 +46,14 @@ would state each causal lemma several times.
 - **Time orientation.** `TimeOrientation g` carries a continuous timelike field. Two orientations
   with the same future cones give the same relations; the equality of cones, not of fields, is
   what a comparison of two orientations should ask.
+- **Structures on a bare space.** `LorentzStructure E k n M` (`Lorentz/StructureGlue/`) bundles an atlas of class
+  C^k, a metric of class C^n and a time orientation: the `Str M` of `Causal.CBG.Geometry`. It is used only
+  where the atlas is not given, as in transport and gluing; other theorems keep the atlas as an instance. Smooth
+  is `k = n = ∞`, and the theorems ask `n + 1 ≤ k`. Nothing is asked of the topology of `M`, and no field
+  equation is in it (OQ-186). A property of metrics that is local and kept by isometries (`IsLocalClass`)
+  passes to transported and glued structures. Structures glue on a Hausdorff preconnected space for `n ≥ 2` in
+  finite dimension: the metric first, then second countability by Geroch's theorem, then the time orientation
+  by a partition of unity.
 - **Instance.** `Lorentz.minkowski F` on `ℝ × F`, analytic, oriented by `∂_t`, so none of the
   structures is empty.
 
@@ -72,13 +80,16 @@ continuous metric:
 
 ## 4. Which causal curves, below smooth regularity
 
-For a smooth metric, piecewise C¹ causal curves and locally Lipschitz ones give the same `≤`. For a
+For a smooth metric, piecewise C¹ causal curves and piecewise smooth ones give the same `≤` and the same `≪`
+(`Lorentz/SmoothCausal/SmoothCurves.lean`: piecewise C^m curves for a C^n metric, `m + 1 ≤ n`). That locally
+Lipschitz ones give the same `≤` too is cited, not proved. For a
 metric that is only continuous or Lipschitz, Chruściel and Grant use locally Lipschitz curves, and
 the equality of the two relations is not proved here.
 
 - `≪` is defined with piecewise C¹ timelike curves at every regularity. Sbierski's Definitions 2.1
   and 2.2 take piecewise smooth ones; he remarks that smoothing gives the same `≪`, and that the
-  argument fails for causal curves. The remark is cited, not proved.
+  argument fails for causal curves. For a continuous metric the remark is cited, not proved; for a smooth
+  one it is proved (`causality_lt_iff_ofClass`).
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and

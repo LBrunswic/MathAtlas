@@ -1,0 +1,97 @@
+{
+ "target": "T-lor-structure-glue",
+ "package": "lean-lorentz",
+ "files": [
+  "Lorentz/StructureGlue.lean",
+  "Lorentz/StructureGlue/Regularity.lean",
+  "Lorentz/StructureGlue/Atlas.lean",
+  "Lorentz/StructureGlue/Descent.lean",
+  "Lorentz/StructureGlue/Structure.lean",
+  "Lorentz/StructureGlue/LocalClass.lean",
+  "Lorentz/StructureGlue/Examples.lean",
+  "campaign/T-lor-structure-glue/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [],
+ "items": [
+  {
+   "item": "Fields transport and isMor_transport of Causal.CBG.Geometry (pin ea8876db)",
+   "status": "closed",
+   "decls": ["Lorentz.LorentzStructure.transport", "Lorentz.LorentzStructure.isMor_transport", "Probe.smoothTransport", "Probe.smooth_isMor_transport"],
+   "hypotheses": [
+    {"target": "smooth", "here": "weakened", "note": "atlas and morphisms C^k, metric C^n, n + 1 <= k"},
+    {"target": "E finite-dimensional", "here": "weakened", "note": "not used"}
+   ]
+  },
+  {
+   "item": "The glued atlas and the glued metric",
+   "status": "closed",
+   "decls": ["Lorentz.gluedChartedSpace_isManifold", "Lorentz.gluedChartedSpace_isLocalDiffeomorph", "Lorentz.exists_metric_of_metricsAgree", "Lorentz.LorentzStructure.exists_glued_metric"],
+   "hypotheses": [
+    {"target": "Z Hausdorff, preconnected; E finite-dimensional", "here": "weakened", "note": "not used; n = 0 allowed"}
+   ]
+  },
+  {
+   "item": "Field glue of Causal.CBG.Geometry, time orientation included",
+   "status": "closed",
+   "decls": ["Lorentz.LorentzStructure.glue", "Lorentz.LorentzStructure.glue_of_paracompact", "Lorentz.exists_timeOrientation_of_orientationsAgree", "Probe.smooth_glue"],
+   "hypotheses": [
+    {"target": "Z Hausdorff, preconnected, possibly empty", "here": "carried", "note": "glue; glue_of_paracompact asks Hausdorff and paracompact instead of preconnected"},
+    {"target": "E finite-dimensional", "here": "carried", "note": "in glue only, for Geroch's theorem"},
+    {"target": "smooth", "here": "weakened", "note": "2 <= n and n + 1 <= k in glue; any n with n + 1 <= k in glue_of_paracompact"}
+   ]
+  },
+  {
+   "item": "A local class of metrics, kept by isometries, passes to the glued and the transported metric",
+   "status": "closed",
+   "decls": ["Lorentz.IsLocalClass", "Lorentz.IsLocalClass.of_cover", "Lorentz.LorentzStructure.InClass.of_cover", "Lorentz.LorentzStructure.InClass.transport", "Lorentz.LorentzStructure.InClass.glue", "Lorentz.isLocalClass_isLocallyIsometricTo", "Probe.class_glue", "Probe.class_isMor_transport"],
+   "hypotheses": [
+    {"target": "E finite-dimensional", "here": "carried", "note": "of_cover, InClass.transport, InClass.glue"},
+    {"target": "smooth", "here": "weakened", "note": "of_cover: k <> 0; InClass.transport: n + 1 <= k; InClass.glue: 2 <= n and n + 1 <= k, Z Hausdorff and preconnected"}
+   ],
+   "note": "Abstract class P; OQ-186 is not decided. of_cover holds for every metric covered by the pieces, not only for the constructed one. The metrics locally isometric to a given one are proved to be such a class."
+  }
+ ],
+ "probe": "campaign/T-lor-structure-glue/Probe.lean copies the types of the three fields, checks by projection from an arbitrary Causal.CBG.Geometry that they are the fields' types, and proves them for: LorentzStructure E k n (any n + 1 <= k, and 2 <= n for glue), k = n = infinity, (k, n) = (3, 2), k = n = omega; the structure Str of campaign/T-loc-vacuum-rigid/Probe.lean, copied; the smooth structures whose metric is in a local class. It also glues the empty space from no piece.",
+ "instance": {
+  "decls": ["Lorentz.TwoPieces.exists_glued"],
+  "note": "Two pieces: the half planes t + x < 1 and -1 < t + x of the Minkowski plane, the first included, the second embedded by the boost of c = 5/4, s = 3/4. Neither embedding is onto, and the orienting fields of the two pieces have different images at 0. The glued metric is flat. The plane already has Minkowski's structure as a solution, so this shows that the hypotheses are met, not a new spacetime."
+ },
+ "axioms": "propext, Classical.choice, Quot.sound for each of the 15 declarations printed at the end of Probe.lean",
+ "design": [
+  "LorentzStructure E k n M is the Str of the probe with two classes: k for the atlas and the morphisms, n for the metric. Smooth is k = n = infinity. The other choices are in the header of Structure.lean.",
+  "The atlas of Z is built directly. Causal.CBG.gluedChartedSpace (FromModel.lean) asks nonempty pieces and LiftPropOn transitions, imports the singular flat models, and is not among the modules built for this package.",
+  "The transported atlas is the glued atlas of one piece."
+ ],
+ "extra_decls": [
+  "Lorentz.Metric.IsCkMetric.contMDiffAt_of_eventually_pullback",
+  "Lorentz.Metric.IsCkMetric.pullback",
+  "Lorentz.TimeOrientation.convex_isFutureTimelike",
+  "Lorentz.exists_continuous_field_forall_mem_convex_of_local",
+  "Lorentz.Metric.pushforward",
+  "Lorentz.TimeOrientation.pushforward",
+  "Lorentz.Metric.IsIsometricOn.exists_diffeomorph",
+  "Lorentz.isLocalDiffeomorphAt_of_le",
+  "Lorentz.minkowskiStructure"
+ ],
+ "findings": [
+  "The route of the roadmap has no gap. The partition of unity needs only Z Hausdorff and paracompact; connectedness enters through Geroch's theorem alone.",
+  "Mathlib's exists_contMDiffSection_forall_mem_convex_of_local asks a C^infinity manifold of finite dimension. The time orientation is only continuous, so a continuous partition of unity is used and the atlas may be C^k.",
+  "Metric.IsCkMetric.pullback fills a gap disclosed in the SCOPE of Lorentz/IsometricEmbedding.lean (« that it keeps C^n or Lipschitz regularity is not here »), for C^n."
+ ],
+ "not_proved": [
+  "The glue field for C^0, C^1 or Lipschitz metrics on a preconnected Hausdorff Z not known to be paracompact.",
+  "That the vacuum equation is a local class: the package has no Ricci tensor.",
+  "That a local class passes to open subsets. IsLocalClass does not ask it; the field restrict will need it for structures in a class.",
+  "The other fields of Geometry for LorentzStructure. campaign/T-loc-vacuum-rigid/Probe.lean proves, for the same data, the laws of IsMor, restrict, isEMorphismOn_of_isMor, absolutelyMinimalOn and rigid. The facts A2, secondCountable_of_cauchy, sing, germExt_* and slice_* are not in it."
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "To build a metric on a quotient or a glued space: exists_metric_of_metricsAgree, from local diffeomorphisms e i that cover, and the agreement of the forms on vectors with the same image; no injectivity, no separation.",
+  "To prove that a field of bilinear forms is C^n: IsCkMetric.contMDiffAt_of_eventually_pullback, if near the point it is the pull-back of a C^n metric by a C^{n+1} map.",
+  "To glue continuous vector fields in convex sets (cones): exists_continuous_field_forall_mem_convex_of_local, for a Hausdorff paracompact manifold of any class.",
+  "A structure s with a field s.cs : ChartedSpace: before a lemma on IsMorOn, give τN and τM explicitly, otherwise unification finds the instance s.cs and IsManifold is not synthesized."
+ ],
+ "notes": "Graduation: move StructureGlue.lean and StructureGlue/ to Lorentz/, and replace LorentzScaffold by Lorentz in their imports. All seven files compile with -DwarningAsError=true. Regularity.lean could be merged into the strict library's IsometricEmbedding. The README table, DESIGN, and the SCOPE and table of Lorentz/IsometryRigid/Morphism.lean (which say that transport and glue are not here, and that glue is false as pinned; the pin now asks a Hausdorff preconnected space) are left to the loop."
+}

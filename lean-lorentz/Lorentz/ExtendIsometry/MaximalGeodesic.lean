@@ -28,7 +28,7 @@ Target T-loc-vacuum-rigid-germ (`programme/roadmap.toml`; layer 3). No label is 
 
 ## SCOPE (disclosed)
 
-* No statement on null geodesics, nor on `≤` with piecewise smooth curves.
+* No statement on null geodesics, nor on `≤` with piecewise smooth curves (`Lorentz.SmoothCausal.SmoothCurves`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

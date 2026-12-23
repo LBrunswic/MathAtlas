@@ -31,7 +31,7 @@ isometric map of the manifold `W` with the metric `gN.restrict W` (`Metric.isIso
 | `rigid` | `TimeOrientation.isRigidFor` (`IsometryRigid/Rigid.lean`) | `n ≥ 2` |
 | `absolutelyMinimalOn` (not about `IsMor`) | `TimeOrientation.causality_absolutelyMinimalOn`, strict library | |
 | `isMor_sing` | nothing to prove: `sing = ∅` in this model | |
-| `transport`, `isMor_transport`, `glue` | **not here**, see SCOPE | |
+| `transport`, `isMor_transport`, `glue` | `LorentzStructure.transport`, `isMor_transport`, `glue` (`Lorentz/StructureGlue/`) | metric C^m, `m + 1 ≤ n`; for `glue`, `m ≥ 2` and finite dimension |
 
 `contMDiffAt_of_leftInvOn` is the regularity used by `inv`: a left inverse of a C^n map with invertible
 derivative is C^n (`n = ∞`, `ω` included).
@@ -47,17 +47,16 @@ derivative is C^n (`n = ∞`, `ω` included).
 
 ## SCOPE (disclosed)
 
-* `transport` and `glue` need a charted space, a metric and a time orientation built on a space that has
-  none: those of `M` carried by a homeomorphism, and those of pieces glued along morphisms. They are
-  T-loc-vacuum-geometry's.
-* **`glue` is false, not only unproved, for structures that carry a `TimeOrientation`**, as the pinned
-  `Causal.CBG.Geometry` asks it: for every glued space, Hausdorff or not. A `TimeOrientation` is one global
+* `transport` and `glue` build a charted space, a metric and a time orientation on a space that has none. They
+  are in `Lorentz/StructureGlue/`, not here.
+* **`glue` is false for structures that carry a `TimeOrientation` if the glued space is not Hausdorff.** The
+  pinned `Causal.CBG.Geometry` asks it of Hausdorff preconnected spaces only. A `TimeOrientation` is one global
   continuous field, and morphisms preserve only the cones. Two Minkowski planes glued along small discs
   whose centres tend to 0, by boosts of rapidity `k`, carry no continuous future field (argued by hand, the
-  last step checked in Lean by the audit). Either the field `glue` asks a Hausdorff connected space, which is
-  all its two consumers use, or the structure carries its cones locally.
-* The type of structures of `Causal.CBG.PreGeometry.Str` (a charted space, C^∞, a metric with the field
-  equation, a time orientation) is not defined here either: the statements take these as variables.
+  last step checked in Lean by the audit).
+* The type of structures of `Causal.CBG.PreGeometry.Str` is not defined here: the statements take the charted
+  space, the metric and the time orientation as variables. It is `LorentzStructure`
+  (`Lorentz/StructureGlue/Structure.lean`), without a field equation (OQ-186).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

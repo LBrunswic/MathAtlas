@@ -69,7 +69,8 @@ Minkowski space (`minkowskiSlab_isSpacetimeExtension`).
 * Lemma 2.17 is proved for a time-oriented `M̃` only; its proof orients a neighbourhood of a
   boundary point. The curve of `exists_leaving` is chronal in lean-causal's sense, not C¹.
 * `≤` and `≪` are those of piecewise C¹ curves (docs/DESIGN.md, § 4).
-* `Metric.pullback` is shown continuous only; that it keeps C^n or Lipschitz regularity is not here.
+* `Metric.pullback` is shown continuous only. That it is C^n for `gM` of class C^n and `ι` of class C^{n+1} is
+  `Metric.IsCkMetric.pullback` (`Lorentz/StructureGlue/Regularity.lean`); Lipschitz regularity is not treated.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

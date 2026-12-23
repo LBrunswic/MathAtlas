@@ -37,7 +37,7 @@ Thm 4.64, Step 4. Geometry only: no field equation, no morphism.
 | `g` of class C² | ✓ `m = 1`, `n = 2`, `k = 3`: C^n metric, C^k manifold, `m + 1 ≤ n`, `n + 1 ≤ k` |
 | `U` globally hyperbolic with Cauchy surface `S` | ⚠ added: `S` is a Cauchy surface of `M` too, as in both papers (`M` is a development of the same data). ⚠ weakened: Cauchy for the inextendible timelike curves piecewise C^m (`IsTimelikeCauchyOn`); ETT's Cauchy surfaces are (`isTimelikeCauchyOn_of_isCauchySurfaceOn`). `exists_isSlice_of_causallyConvexIn` names no Cauchy surface: `U` causally convex, `J⁺(S)` a neighbourhood of the points of `J⁺(S) ∖ S`. That `U` is globally hyperbolic is not used |
 | `p ∈ ∂U ∩ J⁺(S)` with (3.10) | ✓ carried, `⊆ {p}` |
-| (added) compact slabs | ⚠ added: `Causal.Causality.CompactSlabs ⊤ S`, O'Neill Ch. 14, used by the paper at l. 657; T-abs-compact-slabs proves it for ETT's Cauchy surfaces, on a second countable `M`; for a surface that is only `IsTimelikeCauchyOn` it stays owed. Only the half `J⁻(x) ∩ J⁺(S)` is used (the other half in the past form) |
+| (added) compact slabs | ⚠ added: `Causal.Causality.CompactSlabs ⊤ S`, O'Neill Ch. 14, used by the paper at l. 657; T-abs-compact-slabs proves it for ETT's Cauchy surfaces, on a second countable `M`; `IsTimelikeCauchyOn.compactSlabs` (`Lorentz.SmoothCausal.TimelikeSlabs`) for a surface that is only `IsTimelikeCauchyOn`; without the hypothesis, `exists_isSlice_of_isTimelikeCauchyOn`, for a connected `M`. Only the half `J⁻(x) ∩ J⁺(S)` is used (the other half in the past form) |
 
 ## SCOPE (disclosed)
 

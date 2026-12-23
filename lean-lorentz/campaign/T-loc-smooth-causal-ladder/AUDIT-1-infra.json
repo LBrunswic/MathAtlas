@@ -1,0 +1,276 @@
+{
+ "target": "T-loc-smooth-causal-ladder",
+ "auditor_round": 1,
+ "scope_of_audit": "infrastructure: TimelikeSlabs, Facts, SmoothCurves, TimelikeSlice, Examples, SmoothCausal, REPORT, Probe. Corresponding and Immersion were compiled only.",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "mghdprop:EquivCha",
+   "faithful": null,
+   "marked_correctly": true,
+   "notes": "Statement audited by the other auditor. Not marked in any file; axioms standard."
+  },
+  {
+   "label": "mghdlem:SpacelikePoint",
+   "faithful": null,
+   "marked_correctly": true,
+   "notes": "Statement audited by the other auditor. Not marked in any file; axioms standard."
+  },
+  {
+   "label": "mghdlem:FuturePoint",
+   "faithful": null,
+   "marked_correctly": true,
+   "notes": "Statement audited by the other auditor. Not marked in any file; axioms standard."
+  },
+  {
+   "label": "mghdlem:IsoDiffeo",
+   "faithful": null,
+   "marked_correctly": true,
+   "notes": "Statement audited by the other auditor. Not marked in any file; axioms standard."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the 7 modules, the root and Probe.lean: no message but the axiom lists. 30 declarations in Probe.lean and 7 more (nullStep_isTimelikeCauchyOn, nullStep_isCommonDevelopment, kSide_empty, of_causallyConvexIn, prop_3_7_tfae, contMDiffOn_exp_smul, boost_five_four): propext, Classical.choice, Quot.sound. No lake build."
+ },
+ "checks": {
+  "1_a2facts": "At the pin ea8876db the eleven field types of A2Facts equal those of Geometry for a second countable M, checked in Lean by with_reducible rfl, field by field, sing s 0 for sing0. The twelfth, secondCountable_of_cauchy, is left out and disclosed. causality_a2Facts asks finite dimension, a C2 manifold, Hausdorff, second countable, a locally Lipschitz metric, global hyperbolicity; connectedness, which Geometry gives, is not used. The restart edit in lean-causal does not touch A2.",
+  "2_slabs": "ETT's surfaces: lean-causal's compactSlabs theorems applied, locally Lipschitz. Timelike surfaces: C^n metric, C^k manifold, m+1<=n, n+1<=k, m!=0, Hausdorff, second countable, finite dimension, globally hyperbolic; all disclosed. Steps read: J+(S) is the complement of I-(S) (causal only); the past-noncompact step is lean-causal's, with J+(S) itself in the role of S; the sequence y leaves every compact set; the glued curve has no end point; it meets S to the future of some y i, and y i is in I+(S). No acausality of S. exists_isSlice_of_isTimelikeCauchyOn is exists_isSlice with the hypothesis hK replaced by PreconnectedSpace, same conclusion; past form too.",
+  "3_kside": "KSide C S empty and KSide C.dual S empty for both notions; the timelike ones need connected M in place of second countable.",
+  "4_a4": "causality_slice_future is the pinned field literally (Probe 2); causality_slice_past too, checked here, not in Probe. The timelike version gives more (p in U', causal convexity) and does not ask U globally hyperbolic.",
+  "5_smooth_curves": "Proved in full for a C^n metric on a Hausdorff C^{n+1} manifold of finite dimension and piecewise C^m curves, 1 <= m <= infinity, m+1 <= n: <= and << on every open set, global hyperbolicity on M. m = n = infinity is the smooth case (instantiated here). Not covered: metrics below C2, analytic curves, locally Lipschitz curves. Strict texts that change: Curves, GloballyHyperbolic (2), ExtendIsometry/Main, Hypersurface/TimelikeCauchy, DESIGN section 4 (2), SliceLevel (slabs), binder of sbierski-mghd (slabs, two rows), README (new row); MaximalGeodesic optional. kb and the curation files have no such sentence. The sbierski-schwarzschild binder (row of Def 2.1) is about continuous metrics: no change.",
+  "6_nullstep": "Both halves proved, the first for the plane and for t < a, a > 1. The surface has a null segment, so it does not bear on the spacelike case of OQ-184. Hypersurface/Examples kink_cauchy is an ETT Cauchy surface, not a duplicate.",
+  "7_duplicates": "causality_a2Facts contains 9 of the facts of the strict causality_geometryFacts; to disclose. No other duplicate found."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/TimelikeSlabs.lean:242",
+   "what": "False sentence: the proof finds the point of S in the FUTURE of some y i (hfar gives -i < s, h1 : y i << f s); the module docstring says it correctly.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/TimelikeSlabs.lean",
+   "old": "have no end point and would meet `S` to the past of some `y i`. -/",
+   "new": "have no end point and would meet `S` at a point to the future of some `y i`, hence of another point of `S`. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/Facts.lean:24",
+   "what": "Part 3 asks more than the target's C¹ metric; the row files it under weakened.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/Facts.lean",
+   "old": "| C¹ metric on a C² manifold | ⚠ weakened: locally Lipschitz, in part 2; C² on C³ in part 3 |",
+   "new": "| C¹ metric on a C² manifold | ⚠ weakened in part 2: locally Lipschitz; ⚠ strengthened in part 3: C² on a C³ manifold |"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/Facts.lean:37",
+   "what": "Two undisclosed facts: the overlap with the strict causality_geometryFacts (9 of the 11 facts), and that 'the field A4 of Geometry' is true at the pin only.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/Facts.lean",
+   "old": "* The fields of `Geometry` name `IsCauchySurface`, ETT's; so does part 2.\n",
+   "new": "* The fields of `Geometry` name `IsCauchySurface`, ETT's; so does part 2.\n* The nine facts of `A2Facts` that name no Cauchy surface are also in `causality_geometryFacts`\n  (`Lorentz.GloballyHyperbolic`), as a conjunction.\n* `slice_future` and `slice_past` are fields of `Causal.CBG.Geometry` at the pinned lean-causal, `ea8876db`.\n  T-abs-cbg-restart-field replaces them there by the restart; the fields A2 do not change.\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/TimelikeSlice.lean:12",
+   "what": "The field A4 leaves Geometry with T-abs-cbg-restart-field; the sentence must name the pin.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/TimelikeSlice.lean",
+   "old": "field A4 of `Causal.CBG.Geometry` (`causality_slice_future`, `Facts`). Here",
+   "new": "field A4 of `Causal.CBG.Geometry` at the pinned lean-causal (`causality_slice_future`, `Facts`). Here"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/SmoothCurves.lean:7",
+   "what": "Attribution: Maximal_GHD2.tex never contains the word 'piecewise'; l. 556-560 says 'timelike curve', 'causal curve' and refers to O'Neill.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/SmoothCurves.lean",
+   "old": "The package defines `≪` and `≤` by piecewise C¹ curves (docs/DESIGN.md, § 3); Sbierski (arXiv:1309.7591, l. 556)\nand O'Neill use piecewise smooth ones.",
+   "new": "The package defines `≪` and `≤` by piecewise C¹ curves (docs/DESIGN.md, § 3); O'Neill (Ch. 14), to whom Sbierski\nrefers (arXiv:1309.7591, l. 556), uses piecewise smooth ones."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-smooth-causal-ladder/Probe.lean:45",
+   "what": "REPORT item 4 says that the literal fields (plural) are in example 2; only slice_future is. The added example was compiled in this audit.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/campaign/T-loc-smooth-causal-ladder/Probe.lean",
+   "old": "/-! 3. Lemma 3.11 for smooth metrics, as printed. -/",
+   "new": "/-! 2'. The field `slice_past`, literally. -/\n\nexample [IsManifold 𝓘(ℝ, E) 2 M] [SecondCountableTopology M] (hg : g.IsCkMetric 1) :\n    ∀ (U : Opens M) (S : Set M), τ.causality.GloballyHyperbolic →\n    τ.causality.GloballyHyperbolicOn U → S ⊆ U → τ.causality.IsCauchySurface S →\n    τ.causality.IsCauchySurfaceOn U S → ∀ p : M, p ∈ frontier (U : Set M) →\n    p ∈ τ.causality.Jminus ⊤ S →\n    τ.causality.Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ τ.causality.Jminus ⊤ S = {p} →\n    ∀ O : Opens M, p ∈ O → ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧\n      τ.causality.GloballyHyperbolicOn U' ∧ τ.causality.IsCauchySurfaceOn U' S :=\n  fun U S hG _ hSU hS hS' ↦\n    τ.causality_slice_past (hg.isLocallyLipschitz_of_one_le le_rfl) U S hG hSU hS hS'\n\n/-! 3. Lemma 3.11 for smooth metrics, as printed. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-smooth-causal-ladder/REPORT.json:192",
+   "what": "Follows the Probe addition.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/campaign/T-loc-smooth-causal-ladder/REPORT.json",
+   "old": "(Probe.lean, example 2, C¹)",
+   "new": "(Probe.lean, examples 2 and 2', C¹)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-smooth-causal-ladder/REPORT.json:222",
+   "what": "The list misses Curves and Hypersurface.TimelikeCauchy, and DESIGN § 4 speaks of ≪ (Sbierski's smoothing remark, for continuous metrics), not of ≤.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/campaign/T-loc-smooth-causal-ladder/REPORT.json",
+   "old": "docs/DESIGN.md § 4, Lorentz.GloballyHyperbolic and Lorentz.ExtendIsometry.Main (SCOPE) say that piecewise smooth and piecewise C¹ causal curves giving the same ≤ for a smooth metric is cited, not proved. It is proved now (SmoothCurves); those sentences can be updated at graduation.",
+   "new": "Lorentz.Curves, Lorentz.GloballyHyperbolic, Lorentz.ExtendIsometry.Main and Lorentz.Hypersurface.TimelikeCauchy (SCOPE) say that piecewise smooth and piecewise C¹ causal curves giving the same ≤ for a smooth metric is cited, not proved; Lorentz.Curves and docs/DESIGN.md § 4 say the same of ≪. Both are proved now for a smooth metric (SmoothCurves); those sentences can be updated at graduation. For a continuous metric the remark on ≪ stays cited."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-smooth-causal-ladder/REPORT.json:262",
+   "what": "No README sentence is in the findings.",
+   "fix": "replace old by new",
+   "apply": "now",
+   "file": "lean-lorentz/campaign/T-loc-smooth-causal-ladder/REPORT.json",
+   "old": "Two README/DESIGN sentences to update are in findings.",
+   "new": "The strict sentences to update are in findings."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/Curves.lean:21",
+   "what": "'cited, not proved' is no longer true for smooth metrics; it stays true for continuous ones.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/Lorentz/Curves.lean",
+   "old": "  curves, and Sbierski defines only `≪`. He remarks after Definition 2.2 that lower regularity\n  gives the same `≪`, by smoothing, and that this argument fails for causal curves. That `≪` here is\n  his, and that `≤` here is O'Neill's for a smooth metric, are cited, not proved.\n",
+   "new": "  curves, and Sbierski defines only `≪`. For a smooth metric on a Hausdorff manifold of finite\n  dimension they give the same `≪` and the same `≤` as here: `TimeOrientation.causality_lt_iff_ofClass`,\n  `causality_le_iff_leOfClass` (`Lorentz.SmoothCausal.SmoothCurves`; piecewise C^m curves for a C^n\n  metric, `m + 1 ≤ n`). For a continuous metric Sbierski remarks after Definition 2.2 that lower\n  regularity gives the same `≪`, by smoothing, and that this argument fails for causal curves: cited,\n  not proved.\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/GloballyHyperbolic.lean:65",
+   "what": "'cited, not proved' becomes false.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/Lorentz/GloballyHyperbolic.lean",
+   "old": "That piecewise smooth and piecewise\n  C¹ causal curves give the same `≤` for a smooth metric is **cited** (docs/DESIGN.md, § 4), not proved.\n",
+   "new": "That piecewise smooth and piecewise\n  C¹ causal curves give the same `≤`, and the same global hyperbolicity, for a smooth metric is proved in\n  `Lorentz.SmoothCausal.SmoothCurves` (`causality_le_iff_leOfClass`, `globallyHyperbolic_iff_ofClass`).\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/GloballyHyperbolic.lean:69",
+   "what": "The three fields no longer 'remain'.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/Lorentz/GloballyHyperbolic.lean",
+   "old": "* Fields A2 of `Causal.CBG.Geometry` that remain, all about a Cauchy surface:\n  `isCompact_Jplus_inter_Jminus`, `isCompact_Jminus_inter_Jplus`, `secondCountable_of_cauchy`.\n",
+   "new": "* Fields A2 of `Causal.CBG.Geometry` that are not here, all about a Cauchy surface:\n  `isCompact_Jplus_inter_Jminus`, `isCompact_Jminus_inter_Jplus` (`Lorentz.SmoothCausal.Facts`,\n  `causality_a2Facts`) and `secondCountable_of_cauchy` (`Lorentz.SecondCountable`, for a C² metric).\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/ExtendIsometry/Main.lean:49",
+   "what": "'cited, not proved' becomes false.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/Lorentz/ExtendIsometry/Main.lean",
+   "old": "That the two\n  agree for a smooth metric is cited, not proved (`Lorentz.GloballyHyperbolic`).\n",
+   "new": "The two\n  agree for a smooth metric (`globallyHyperbolic_iff_ofClass`, `Lorentz.SmoothCausal.SmoothCurves`).\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/Hypersurface/TimelikeCauchy.lean:59",
+   "what": "'cited, not proved' becomes false.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/Lorentz/Hypersurface/TimelikeCauchy.lean",
+   "old": "That the two agree for a smooth metric is cited, not proved (`Lorentz.GloballyHyperbolic`). The\n  proof",
+   "new": "The two agree for a smooth metric (`globallyHyperbolic_iff_ofClass`,\n  `Lorentz.SmoothCausal.SmoothCurves`). The proof"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/docs/DESIGN.md:75",
+   "what": "The section states the Lipschitz comparison for smooth metrics as a fact, with no source and no proof, and lacks the comparison now proved.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "For a smooth metric, piecewise C¹ causal curves and locally Lipschitz ones give the same `≤`. For a\nmetric",
+   "new": "For a smooth metric, piecewise C¹ causal curves and piecewise smooth ones give the same `≤` and the same `≪`\n(`Lorentz/SmoothCausal/SmoothCurves.lean`: piecewise C^m curves for a C^n metric, `m + 1 ≤ n`). That locally\nLipschitz ones give the same `≤` too is cited, not proved. For a\nmetric"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/docs/DESIGN.md:81",
+   "what": "The remark is proved for smooth metrics.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "argument fails for causal curves. The remark is cited, not proved.",
+   "new": "argument fails for causal curves. For a continuous metric the remark is cited, not proved; for a smooth\n  one it is proved (`causality_lt_iff_ofClass`)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/ExtendIsometry/MaximalGeodesic.lean:31",
+   "what": "Still true of the file; a pointer only.",
+   "fix": "replace old by new",
+   "apply": "graduation (optional)",
+   "file": "lean-lorentz/Lorentz/ExtendIsometry/MaximalGeodesic.lean",
+   "old": "* No statement on null geodesics, nor on `≤` with piecewise smooth curves.",
+   "new": "* No statement on null geodesics, nor on `≤` with piecewise smooth curves (`Lorentz.SmoothCausal.SmoothCurves`)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/SliceLevel.lean:40",
+   "what": "'stays owed' becomes false.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/Lorentz/SliceLevel.lean",
+   "old": "for a surface that is only `IsTimelikeCauchyOn` it stays owed.",
+   "new": "`IsTimelikeCauchyOn.compactSlabs` (`Lorentz.SmoothCausal.TimelikeSlabs`) for a surface that is only `IsTimelikeCauchyOn`; without the hypothesis, `exists_isSlice_of_isTimelikeCauchyOn`, for a connected `M`."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md:40",
+   "what": "The module table needs the row at graduation.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.QuasilinearNesting` | ",
+   "new": "| `Lorentz.SmoothCausal.*` | the facts A2 of `Causal.CBG.Geometry` in one structure, with no singular point; compact slabs under a Cauchy surface, ETT's (locally Lipschitz metric) or of the timelike curves (C²); the enlargement across a boundary point with (3.10); Sbierski 1309.7591 Prop 3.7, Lemmas 3.3, 3.9, 3.11; piecewise C¹ and piecewise smooth curves give the same `≤`, `≪` for a smooth metric; a timelike Cauchy surface that is not one of ETT |\n| `Lorentz.QuasilinearNesting` | "
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/certificate/binder.toml:383",
+   "what": "Row of Lemma 3.9: 'does not have in Lean yet' becomes false. The same sentence is in two rows, so old and new include the lines that follow.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "no ladder property, which smooth-vacuum does not have in Lean yet; so T-loc-smooth-causal-ladder is back in its entry until T-abs-compact-slabs is applied to the package's metrics.\"\n[[bind.geometric]]\nmodel = \"smooth-vacuum\"\nproves = [\"causally_arc_connected\"",
+   "new": "no ladder property; T-loc-smooth-causal-ladder gives them for smooth-vacuum: Lorentz.TimeOrientation.causality_compactSlabs for ETT's Cauchy surfaces, IsTimelikeCauchyOn.compactSlabs for those of the timelike curves.\"\n[[bind.geometric]]\nmodel = \"smooth-vacuum\"\nproves = [\"causally_arc_connected\""
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/certificate/binder.toml:401",
+   "what": "Row of Lemma 3.11: 'does not have in Lean yet' becomes false. The same sentence is in two rows, so old and new include the lines that follow.",
+   "fix": "replace old by new",
+   "apply": "graduation",
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "no ladder property, which smooth-vacuum does not have in Lean yet; so T-loc-smooth-causal-ladder is back in its entry until T-abs-compact-slabs is applied to the package's metrics.\"\n[[bind.geometric]]\nmodel = \"smooth-vacuum\"\nproves = [\"tarentin\", \"push_up\"",
+   "new": "no ladder property; T-loc-smooth-causal-ladder gives them for smooth-vacuum: Lorentz.TimeOrientation.causality_compactSlabs for ETT's Cauchy surfaces, IsTimelikeCauchyOn.compactSlabs for those of the timelike curves.\"\n[[bind.geometric]]\nmodel = \"smooth-vacuum\"\nproves = [\"tarentin\", \"push_up\""
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md:520",
+   "what": "Proposed evidence for the OQ-184 row, no decision. It is the master's to apply.",
+   "fix": "replace old by new",
+   "apply": "master's choice",
+   "file": "registers/DECISIONS.md",
+   "old": "Proved in Lean: ETT's implies the timelike one (`Lorentz.TimeOrientation.IsTimelikeCauchyOn`).",
+   "new": "Proved in Lean: ETT's implies the timelike one (`Lorentz.TimeOrientation.IsTimelikeCauchyOn`). Evidence of 2026-12-23 (T-loc-smooth-causal-ladder), proved in Lean: the converse fails without « spacelike »: in the Minkowski plane the graph t = max(0, min(x, 1)), which contains a null segment, is a Cauchy surface for the inextendible timelike curves (`Lorentz.nullStep_isTimelikeCauchyOn`) and not one of ETT (`Lorentz.nullStep_not_isCauchySurface`); this says nothing on spacelike surfaces, whose case stays cited. For metrics of class C² the compact slabs (`IsTimelikeCauchyOn.compactSlabs`) and the enlargement of Thm 3.6 across a point with (3.10) (`IsTimelikeCauchyOn.slice_future`, `slice_past`) are proved for the timelike notion, so they do not wait on the answer."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCausal/Facts.lean, Causal.CBG.A2Facts, kSide_empty",
+   "what": "Both are model-free declarations in lean-causal's namespace Causal.CBG, declared in lean-lorentz. No lean-causal declaration duplicates them (Geometry.kSide_future/kSide_past are the same calculus for the structures of a whole Geometry). They belong in lean-causal beside Geometry. If lean-causal gets the same names, the pin bump fails on a double declaration.",
+   "fix": "No edit now, another agent holds Geometry. After T-abs-cbg-restart-field: hoist A2Facts, a theorem Geometry.a2Facts (Probe example 1) and kSide_empty, and delete the lean-lorentz copies in the commit that moves the pin.",
+   "apply": "after T-abs-cbg-restart-field"
+  }
+ ]
+}

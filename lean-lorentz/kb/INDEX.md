@@ -30,3 +30,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0022](entries/0022-second-countability-from-the-metric.md) | pattern | Second countability of a manifold from its metric |
 | [0023](entries/0023-the-slice-at-a-boundary-point.md) | pattern | The spacelike slice at a boundary point |
 | [0024](entries/0024-a-metric-on-an-open-set-and-cone-comparisons.md) | pattern | A metric on an open set only, and cone comparisons |
+| [0025](entries/0025-timelike-cauchy-surfaces-in-smooth-spacetimes.md) | pattern | Timelike Cauchy surfaces: slabs, past forms, a test surface |
+| [0026](entries/0026-gluing-metrics-and-orientations.md) | pattern | Gluing metrics and time orientations |
+| [0027](entries/0027-the-causality-of-a-vector-field.md) | pattern | The causality of a vector field, and extending a causal curve past a limit |

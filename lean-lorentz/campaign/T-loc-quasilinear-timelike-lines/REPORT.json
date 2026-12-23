@@ -1,0 +1,179 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-quasilinear-timelike-lines",
+ "files": [
+  "Lorentz/TimelikeLines.lean",
+  "Lorentz/TimelikeLines/Append.lean",
+  "Lorentz/TimelikeLines/IntegralCurves.lean",
+  "Lorentz/TimelikeLines/MaximalCurves.lean",
+  "Lorentz/TimelikeLines/Lemma470.lean",
+  "Lorentz/TimelikeLines/EndPoints.lean",
+  "Lorentz/TimelikeLines/Instance.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-quasilinear-timelike-lines/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "collectAxioms over all constants of the six modules, and #print axioms of the ten main theorems (Probe.lean): propext, Classical.choice, Quot.sound",
+ "labels": [
+  {
+   "label": "erslem:LemConnected",
+   "tex_lines": [
+    939,
+    955
+   ],
+   "status": "closed",
+   "marked": false,
+   "mark_candidate": "Lorentz.Quasilinear.ers_lemma_4_70_printed",
+   "at_least_the_printed_statement": "Yes for ers_lemma_4_70_printed, under the reading 'Cauchy hypersurface S of U = S is contained in U and met in exactly one point by every inextendible timelike curve of (U, g(u,du)), piecewise C^n' (IsTimelikeCauchyOn, n = infinity being the paper's smoothness; the reading of ers_lemma_4_86_printed). ers_lemma_4_70_timelike also covers curves without corners. No for ers_lemma_4_70: its S is a Cauchy surface in ETT's sense, a stronger hypothesis (isTimelikeCauchyOn_of_ambient); the two notions are not proved equivalent for a spacelike S (OQ-184).",
+   "decls": [
+    "Lorentz.Quasilinear.ers_lemma_4_70_printed",
+    "Lorentz.Quasilinear.ers_lemma_4_70_timelike",
+    "Lorentz.Quasilinear.ers_lemma_4_70"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(4.62), :825: 'there exists a vector field T on R^{d+1} such that T is timelike with respect to g^{mu nu}(u, du) for all u, du.'",
+     "here": "carried",
+     "note": "IsTimelikeField g T: for all values (a, p) at which g(a, p) is Lorentzian (all in the paper, :812; the footnote's hyperbolic setting is covered) and all points x, g(a,p)(T x, T x) < 0, covariant components. The nesting needs it only along u on U."
+    },
+    {
+     "paper": "T a (smooth) vector field",
+     "here": "weakened",
+     "note": "the paper states no regularity; read as smooth, n = infinity. Also class C^n, n >= 1; the same n is the class of the timelike curves counted"
+    },
+    {
+     "paper": "R^{d+1}",
+     "here": "weakened",
+     "note": "a real Banach space; second countable only in ers_lemma_4_70"
+    },
+    {
+     "paper": "g smooth Lorentz metric valued, u_i smooth solutions",
+     "here": "weakened",
+     "note": "IsHyperbolicOn: g(u_i, du_i) Lorentzian and continuous on U_i; the equation is not used"
+    },
+    {
+     "paper": "GHD with Cauchy hypersurface S",
+     "here": "carried, under the reading above",
+     "note": "global hyperbolicity not asked; any time orientation of each development"
+    },
+    {
+     "paper": "same initial data; S a spacelike hypersurface",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "S connected",
+     "here": "carried",
+     "note": "IsConnected S, S any set contained in U_1 and U_2"
+    },
+    {
+     "paper": "every maximal integral curve of T meets S at most once",
+     "here": "carried",
+     "note": "(gamma '' I ∩ S).Subsingleton for IsMaximalIntegralCurve T I gamma: one point"
+    },
+    {
+     "paper": "U_1 ∩ U_2 connected",
+     "here": "carried",
+     "note": "IsConnected, nonempty included"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "ghd_02_19.tex:950, a remark and not an error: 'gamma intersects S exactly once and the portion of gamma from x to gamma ∩ S is contained in U_1 as well as in U_2' uses that gamma is in S at one time. If 'at most once' in the statement is read by times, that is the hypothesis and nothing is missing. If it is read by points, one sentence is missing: T has no closed orbit, which follows from (4.62) as printed ('for all u, du'): g does not depend on x, so T is timelike everywhere for one constant metric and a linear form increases along its curves (IsTimelikeField.exists_pos, fieldLines_isCausal). The statement is correct in both readings, and the Lean has the reading by points, the weaker hypothesis. In the reading by points, T timelike along u_1 and u_2 only would not be enough (example in the SCOPE of Lemma470.lean, argued, not in Lean; its u_i solve g^{mu nu}(du) d_mu d_nu u = 0, for a g that is Lorentzian for du ≠ 0 only, the setting of the footnote of :812)."
+   ],
+   "questions": [
+    "'Cauchy hypersurface' is not defined in the paper. Reading taken: O'Neill's, by inextendible timelike curves (the paper refers to O'Neill for causality theory, footnote at :870, and its proof uses one timelike curve), as in ers_lemma_4_86_printed."
+   ]
+  }
+ ],
+ "statements": [
+  {
+   "item": "1. Ctau, the causality of the integral curves of a field",
+   "status": "closed",
+   "decls": [
+    "Lorentz.FlowsTo",
+    "Lorentz.fieldLinesPre",
+    "Lorentz.fieldLinesPre_glues",
+    "Lorentz.fieldLines",
+    "Lorentz.fieldLines_glues",
+    "Lorentz.fieldLines_neg",
+    "Lorentz.flowsTo_iff_flow"
+   ],
+   "note": "any field T, no regularity; << empty; gluing on the precausality by Causal.Precausality.glues_of_curves. For C^1 fields FlowsTo is the flow of Lorentz.OdeDependence."
+  },
+  {
+   "item": "2. Ctau is causal where C_g is",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.fieldLines_antisymm",
+    "Lorentz.Quasilinear.fieldLines_antisymm_of_isCausal",
+    "Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal"
+   ],
+   "note": "On U: antisymmetry of <=_U from sigma.causality.IsCausal. On the whole space: Causal.Causality.IsCausal from (4.62)."
+  },
+  {
+   "item": "3. InextensibleNestedOn Ctau C_g U",
+   "status": "closed",
+   "decls": [
+    "Lorentz.inextensibleNestedOn_fieldLines",
+    "Lorentz.TimeOrientation.inextensibleNestedOn_fieldLines",
+    "Lorentz.TimeOrientation.inextensibleNestedOn_fieldLines_of_isCausal",
+    "Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual"
+   ],
+   "note": "T of class C^1 on U; T future causal for the orientation, or T timelike with U preconnected and any orientation (C_g or its dual). Hypothesis: Ctau causal on U; it holds when (U, g) is causal or by (4.62). With a closed orbit in U the nesting can fail (argued in SCOPE, not in Lean)."
+  },
+  {
+   "item": "4. consumer: Lemma 4.70",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.ers_lemma_4_70",
+    "Lorentz.Quasilinear.ers_lemma_4_70_timelike",
+    "Lorentz.Quasilinear.ers_lemma_4_70_printed",
+    "Lorentz.isConnected_inter_of_timelike"
+   ],
+   "note": "ers_lemma_4_70 goes through the nesting and Causal.Causality.ers_lemma_4_70_isConnected_secondCountable. The printed form is the paper's direct proof and uses no nesting."
+  },
+  {
+   "item": "5. which causality 4.70 consumes",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal"
+   ],
+   "note": "Ctau causal on the whole space (hτ): T has no closed orbit in R^{d+1}. (4.62) gives it. Causality of C_g1, C_g2 on U_1, U_2 is not enough and is not used."
+  },
+  {
+   "item": "6. instance, u-dependent metric",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.exG_isTimelikeField",
+    "Lorentz.Quasilinear.instance_inextensibleNestedOn",
+    "Lorentz.Quasilinear.bandTime_isTimelikeCauchyOn",
+    "Lorentz.Quasilinear.bandTime_isCauchySurfaceOn",
+    "Lorentz.Quasilinear.instance_ers_lemma_4_70_printed",
+    "Lorentz.Quasilinear.instance_ers_lemma_4_70"
+   ],
+   "note": "g(u,du) = -dt^2 + (1 + u^2 + (d_0 u)^2)|dx|^2, u_1 = u_2 = t, T = (1+t^2) d_0, S = {t=0}, U_1 = {-1<t<1}, U_2 = {-2<t<1/2}, F finite-dimensional. All hypotheses of both forms are proved, S Cauchy in ETT's sense included. The solutions coincide and the conclusion is evident: it tests the hypotheses only."
+  }
+ ],
+ "extra_decls": [
+  "Causal.Causality.CausalCurveIn.insert_end, CausalCurveIn.append, futureExtensible_of_isCausalFutureEnd, exists_isFutureEnd_of_futureExtensible, CausalCurveIn.continuousOn (model-free)",
+  "Lorentz.exists_short_nhds, not_isFutureEnd_flow, not_isPastEnd_flow, add_mem_flowDomain, flow_neg",
+  "Lorentz.TimeOrientation.exists_flow_mem",
+  "Lorentz.TimeOrientation.ambient_isCausalFutureEnd, not_isFutureEnd_of_inextensible, not_isPastEnd_of_inextensible, inextensibleNestedOn_of_curveNestedOn (C^2 metric, finite dimension)"
+ ],
+ "kb_proposals": [
+  "The causality of a vector field: Lorentz.fieldLines T; nested in any causality that contains its curves (inextensibleNestedOn_fieldLines) when T has no closed orbit in the open set.",
+  "To extend a causal curve past a limit y, prove c(s) <=_N y for late s (Causal.Causality.IsCausalFutureEnd) and use futureExtensible_of_isCausalFutureEnd: no global closedness, strong causality or arc-connectedness is needed.",
+  "A maximal integral curve inside an open U: take ODE.flowDomain T U and ODE.flow T U directly, not the component of the global curve; not_isFutureEnd_flow says it has no end in U.",
+  "grep treats ghd_02_19.tex as binary: use grep -a, or it finds nothing without saying so."
+ ],
+ "notes": [
+  "TimeOrientation.inextensibleNestedOn_of_curveNestedOn (EndPoints.lean) is close to target T-loc-quasilinear-inextensible: with Lorentz.Quasilinear.curveNestedOn_minkowski it should give InextensibleNestedOn C_g C_m U for a causal C^2 g(u,du) with a C^1 future causal field on U, without waiting for the pin of T-abs-inextensible-nested-local. The composition is not written here.",
+  "Binder: erslem:LemConnected (is_causal, inextensible_nested), erscor:CorSupLum and ersthm:ThmUMGHD (inextensible_nested) can cite Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual and IsTimelikeField.fieldLines_isCausal. Corollary 4.71 and Theorem 4.77 are not stated for g(u,du) here.",
+  "TimeOrientation.MeetsTimelikeCurvesOn restates MeetsTimelikeCurves of Lorentz/QuasilinearNesting.lean on any normed space; at graduation the older one, stated on R x X, could become a case of it.",
+  "Append.lean imports Causal.Flat.Cosmological for CausalCurveIn.arctanReparam only.",
+  "CausalCurveIn.continuousOn (Append.lean) duplicates lean-causal's CausalCurveIn.continuousOn_interval (Causal/ExtensibleAlongCurve.lean); at graduation import that module and drop it."
+ ]
+}

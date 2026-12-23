@@ -21,3 +21,6 @@ import Lorentz.Hypersurface
 import Lorentz.SecondCountable
 import Lorentz.SliceLevel
 import Lorentz.QuasilinearNesting
+import Lorentz.TimelikeLines
+import Lorentz.StructureGlue
+import Lorentz.SmoothCausal

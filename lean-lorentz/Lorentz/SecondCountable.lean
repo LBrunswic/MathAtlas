@@ -47,7 +47,7 @@ with `x ∈ S`, and `F p` is in the union. So it is the whole space.
   C¹ connection, but the package has geodesics for these metrics only.
 * A metric that is only C¹ or Lipschitz is not treated.
 * That connectedness and separation cannot be dropped is not formalized.
-* `Causal.CBG.Geometry` asks a type `Str M` of structures, which T-loc-vacuum-geometry will fix; the field
+* `Causal.CBG.Geometry` asks a type `Str M` of structures, here `LorentzStructure` (`Lorentz/StructureGlue/`); the field
   for the one of `campaign/T-loc-vacuum-rigid/Probe.lean` is checked in
   `campaign/T-lor-second-countable/Probe.lean`.
 

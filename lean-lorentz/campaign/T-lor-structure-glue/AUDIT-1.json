@@ -1,0 +1,264 @@
+{
+ "target": "T-lor-structure-glue",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "items": [
+  {
+   "item": "LorentzStructure E k n M, IsMor, causality",
+   "faithful": true,
+   "notes": "Fields: an atlas (not maximal), IsManifold k and 1, a continuous Metric, IsCkMetric n, a TimeOrientation. Nothing about Hausdorff, countability, connectedness or finite dimension is bundled; no boundary. Geometry at the pin compares structures by IsMor only, never by equality, so the choice of atlas and of orienting field is harmless. IsMor is C^k, isometric and future-preserving on W; it is TimeOrientation.IsMorOn."
+  },
+  {
+   "item": "transport, isMor_transport",
+   "faithful": true,
+   "notes": "n + 1 <= k only. Types confirmed by projection from an arbitrary Causal.CBG.Geometry (Probe), and by filling the fields of a Geometry literal (auditor)."
+  },
+  {
+   "item": "glue",
+   "faithful": true,
+   "notes": "Hausdorff, preconnected, finite dimension, 2 <= n, n + 1 <= k: disclosed. Order of proof: atlas and metric without separation; second countable by Metric.secondCountableTopology; paracompact; orientation. The cone C z is defined by all the pieces and is read in any one piece by OrientationsAgree; it is convex (convex_isFutureTimelike and linearity of the derivative); a continuous PartitionOfUnity is used; the last step gives g(T_Z, d(e i) T_i) < 0 for every piece i. The field asks existence only; two solutions are isomorphic by the identity (auditor, in Lean, for any Geometry)."
+  },
+  {
+   "item": "IsLocalClass, InClass",
+   "faithful": true,
+   "notes": "P sees the atlas and the metric only, so time reversal plays no part. The of_locally and of_isometry clauses are the right ones for the vacuum equation, and OQ-186 is not decided. The field restrict needs one more property: for g C^n with P M g, P W (g.restrict W) for every open W. It does not follow from IsLocalClass. It is best added by T-loc-vacuum-geometry, as a third field or a separate hypothesis."
+  },
+  {
+   "item": "Instance TwoPieces.exists_glued",
+   "faithful": true,
+   "notes": "Hypotheses met by two pieces with proper images and orienting fields that differ at 0; dimensions equal, so the class is that of flat metrics. One docstring sentence is false, see findings."
+  }
+ ],
+ "geometry_fields": {
+  "method": "The auditor built, outside the repository, a term of Causal.CBG.Geometry at the pin ea8876db for Str M = {s : LorentzStructure E ∞ ∞ M // s.InClass P}, E finite-dimensional, P an IsLocalClass that passes to open subsets, with sing = ∅. All fields but two are proved.",
+  "without_a_proof": [
+   "germExt_future",
+   "germExt_past"
+  ],
+  "after_T-abs-cbg-restart-field": "these two and slice_future, slice_past are replaced by restart_future, restart_past, which are T-loc-vacuum-restart's",
+  "from": {
+   "T-loc-vacuum-rigid (strict)": [
+    "isMor_mono",
+    "isMor_of_locally",
+    "isMor_id",
+    "isMor_comp",
+    "isMor_congr",
+    "isEMorphismOn_of_isMor",
+    "isMor_inv",
+    "isMor_corestrict_iff",
+    "rigid",
+    "absolutelyMinimalOn"
+   ],
+   "this target": [
+    "transport",
+    "isMor_transport",
+    "glue"
+   ],
+   "T-lor-second-countable (strict)": [
+    "secondCountable_of_cauchy"
+   ],
+   "T-loc-smooth-causal-ladder (scaffold, not graduated)": [
+    "causallyArcConnected",
+    "tarentin",
+    "pushUp",
+    "stronglyTarentinFuture",
+    "stronglyTarentinPast",
+    "chronalPastEmpty",
+    "kPast",
+    "kPastDense",
+    "timeFunction",
+    "isCompact_Jplus_inter_Jminus",
+    "isCompact_Jminus_inter_Jplus",
+    "slice_future",
+    "slice_past"
+   ],
+   "immediate": [
+    "sing",
+    "isMor_sing"
+   ],
+   "needs P to pass to open subsets": [
+    "restrict"
+   ]
+  }
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the seven modules and the Probe: exit 0. The 15 declarations printed by the Probe depend on propext, Classical.choice, Quot.sound only. No lake build. The Lean files were compiled again with the replacements of `findings` applied to a copy."
+ },
+ "scope": {
+  "ok": true,
+  "notes": "In lean-lorentz the target's untracked files are the dispatched ones. The other modified or untracked files belong to other targets (SmoothCausal, TimelikeLines, lean-causal, lean-egf) and were not traced."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "Examples.lean, TwoPieces.exists_glued",
+   "what": "False sentence. The theorem says that some t exists; Minkowski's own structure, whose field ∂_t is the image of the first piece's field, satisfies it. What is true: no field restricts to both images, since they differ at 0.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/Examples.lean",
+   "old": "the two pieces have different images in the plane, so the glued time orientation is the field of neither. -/",
+   "new": "the two pieces have different images in the plane, so no field of the plane is the image of both. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "LocalClass.lean, Metric.IsLocallyIsometricTo",
+   "what": "The model E₀ of M₀ is any normed space, so f is an isometric immersion, a local isometry only when the dimensions are equal. With M₀ a Minkowski space of larger dimension the class contains curved metrics: the inclusion of the de Sitter hyperboloid -t² + x² + y² = 1 in ℝ^{1,2} (by hand). « the flat metrics » needs the same dimension. The instance TwoPieces has it.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/LocalClass.lean",
+   "old": "/-- Every point has a neighbourhood with a C^k isometric map to `(M₀, g₀)`. For Minkowski space: the flat\nmetrics. -/",
+   "new": "/-- Every point has a neighbourhood with a C^k isometric map to `(M₀, g₀)`. When `E₀` and `E` have the same\nfinite dimension the map is a local isometry, and for Minkowski space these are the flat metrics. The\ndimensions are not asked to be equal: into a larger Minkowski space there are curved examples. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "LocalClass.lean, isLocalClass_isLocallyIsometricTo",
+   "what": "Same as the previous finding.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/LocalClass.lean",
+   "old": "/-- **The metrics locally isometric to a given one are a local class.** With Minkowski space, the\nflat metrics. -/",
+   "new": "/-- **The metrics locally isometric to a given one are a local class.** With Minkowski space of the same\ndimension, the flat metrics. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "LocalClass.lean, header",
+   "what": "No hypothesis checklist (docstring contract); finite dimension, used by of_cover and all that follows, is not disclosed in the header. That IsLocalClass does not give the restriction is a fact, not only an unused hypothesis: « every point has a compact open neighbourhood » is an IsLocalClass (checked in Lean by the auditor), true of a flat Lorentzian torus and false of a ball in it.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/LocalClass.lean",
+   "old": "## SCOPE (disclosed)\n\n* `IsLocalClass` does not ask that `P` pass to an open subset: the proofs do not use it. The field `restrict` of\n  `Causal.CBG.Geometry` will need it for structures in a class.\n",
+   "new": "## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| `P` local, kept by isometries | `IsLocalClass`, asked of C^n metrics on C^k manifolds only |\n| `E` finite-dimensional | carried, in `of_cover` and the two fields: an isometric bijection is a diffeomorphism |\n| `k ≠ 0` | carried, in `of_cover` and the instance |\n| `Z` Hausdorff, preconnected; `n ≥ 2`, `n + 1 ≤ k` | in `InClass.glue` only; `InClass.transport` asks `n + 1 ≤ k` |\n\n## SCOPE (disclosed)\n\n* `IsLocalClass` does not ask that `P` pass to an open subset, the proofs do not use it, and it does not follow:\n  « every point has a compact open neighbourhood » is such a class, and a ball of a torus is not in it. The field\n  `restrict` of `Causal.CBG.Geometry` needs this third property for structures in a class.\n"
+  },
+  {
+   "severity": "minor",
+   "where": "Descent.lean, SCOPE",
+   "what": "True in general only: for a single piece, or pieces whose fields agree on Z, the glued field is theirs.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/Descent.lean",
+   "old": "* The glued field is not one of the fields of the pieces: only the cones descend.",
+   "new": "* The glued field does not in general restrict to the fields of the pieces: only the cones descend."
+  },
+  {
+   "severity": "minor",
+   "where": "Descent.lean, exists_timeOrientation_of_orientationsAgree",
+   "what": "Same.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/Descent.lean",
+   "old": "Then `Z` has a time orientation with these cones. The field is not that of the\npieces: only the cones are. -/",
+   "new": "Then `Z` has a time orientation with these cones. Its field need not be that\nof the pieces: only the cones are. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "Regularity.lean, header",
+   "what": "No hypothesis checklist, and the condition n + 1 ≤ k is missing from the second item.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/Regularity.lean",
+   "old": "  only, is of class C^n.\n",
+   "new": "  only, is of class C^n when `ι` is of class C^k, `n + 1 ≤ k`.\n"
+  },
+  {
+   "severity": "minor",
+   "where": "Regularity.lean, header",
+   "what": "No hypothesis checklist (docstring contract).",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/Regularity.lean",
+   "old": "## SCOPE (disclosed)\n\n* Lipschitz metrics are not treated.\n",
+   "new": "## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| `ι` smooth | weakened: C^k, `n + 1 ≤ k`; at the point only in the first item |\n| `ι` a local diffeomorphism | only in the second, where `Metric.pullback` asks it |\n| finite, equal dimensions; Hausdorff | not used |\n| the manifolds | of class C¹ and C^n |\n\n## SCOPE (disclosed)\n\n* Lipschitz metrics are not treated.\n"
+  },
+  {
+   "severity": "minor",
+   "where": "Regularity.lean, contDiff_bilinearComp",
+   "what": "The strict library has the case E = E' (contDiff_bilinearComp_self, Lorentz/MetricRegularity.lean:102). Not a duplicate, a generalization; it should say so. No other duplicate of a usable strict declaration: Metric.coordIn_bilinearComp_fderiv restates the private pull_coord_eq of IsometricEmbedding.lean for a map differentiable at one point.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/Regularity.lean",
+   "old": "/-- `B, L ↦ B(L ·, L ·)` is of every class. -/",
+   "new": "/-- `B, L ↦ B(L ·, L ·)` is of every class. For `E = E'`: `contDiff_bilinearComp_self`. -/"
+  },
+  {
+   "severity": "minor",
+   "where": "Structure.lean, Design",
+   "what": "« the identity is an isomorphism between them » holds for the same metric read in the two atlases, and the same maximal C^k atlas; as written two structures with different metrics are not excluded.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/Structure.lean",
+   "old": "* **The atlas is a field**, since a structure is put on a bare topological space. The structure is a `Type`\n  with data: two atlases with the same maximal atlas, or two orienting fields with the same cones, are\n  different structures. Morphisms do not see the difference: the identity is an isomorphism between them.",
+   "new": "* **The atlas is a field**, since a structure is put on a bare topological space. It is an atlas, not a maximal\n  one. The structure is a `Type` with data: for one metric, two atlases with the same maximal C^k atlas, or two\n  orienting fields with the same cones, are different structures. Morphisms do not see the difference: the\n  identity is an isomorphism between them. `Causal.CBG.Geometry` never asks two structures to be equal.\n* **Nothing is asked of the topology of `M`**: neither Hausdorff, nor second countable, nor connected, nor\n  nonempty. `Causal.CBG.Geometry` puts these on the spaces, field by field."
+  },
+  {
+   "severity": "minor",
+   "where": "Structure.lean, SCOPE",
+   "what": "The atlas is not determined either; and the useful statement, uniqueness up to the identity, is missing. The auditor proved it in Lean for an arbitrary Causal.CBG.Geometry, from isMor_inv, isMor_comp, isMor_congr, isMor_of_locally. The field asks existence only.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/StructureGlue/Structure.lean",
+   "old": "* The glued structure is asserted to exist, not unique: the field of the time orientation is not determined.",
+   "new": "* The glued structure is asserted to exist, as the field asks. The atlas and the orienting field are not\n  determined. In finite dimension the identity is an isomorphism between any two solutions, by the laws of\n  `IsMor`; this is not stated here."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, not_proved",
+   "what": "False. T-loc-vacuum-rigid/Probe.lean proves isMor_mono, isMor_of_locally, isMor_id, isMor_comp, isMor_congr, isEMorphismOn_of_isMor, absolutelyMinimalOn, isMor_inv, isMor_corestrict_iff (with restrict) and rigid, and no other field. The roadmap had already corrected this sentence (evidence of T-loc-vacuum-geometry).",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/campaign/T-lor-structure-glue/REPORT.json",
+   "old": "The other fields of Geometry for LorentzStructure; they are those of campaign/T-loc-vacuum-rigid/Probe.lean, for the same data.",
+   "new": "The other fields of Geometry for LorentzStructure. campaign/T-loc-vacuum-rigid/Probe.lean proves, for the same data, the laws of IsMor, restrict, isEMorphismOn_of_isMor, absolutelyMinimalOn and rigid. The facts A2, secondCountable_of_cauchy, sing, germExt_* and slice_* are not in it."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, item 4",
+   "what": "Undisclosed hypotheses.",
+   "fix": "replace `old` by `new`",
+   "file": "lean-lorentz/campaign/T-lor-structure-glue/REPORT.json",
+   "old": "   \"hypotheses\": [],\n   \"note\": \"Abstract class P;",
+   "new": "   \"hypotheses\": [\n    {\"target\": \"E finite-dimensional\", \"here\": \"carried\", \"note\": \"of_cover, InClass.transport, InClass.glue\"},\n    {\"target\": \"smooth\", \"here\": \"weakened\", \"note\": \"of_cover: k <> 0; InClass.transport: n + 1 <= k; InClass.glue: 2 <= n and n + 1 <= k, Z Hausdorff and preconnected\"}\n   ],\n   \"note\": \"Abstract class P;"
+  }
+ ],
+ "graduation": {
+  "notes": "Apply after `findings`. Move StructureGlue.lean and StructureGlue/ to lean-lorentz/Lorentz/ and replace LorentzScaffold by Lorentz in their imports (and in the Probe). Each old occurs once in its file at the time of the audit.",
+  "replacements": [
+   {
+    "file": "lean-lorentz/Lorentz/IsometryRigid/Morphism.lean",
+    "old": "| `transport`, `isMor_transport`, `glue` | **not here**, see SCOPE | |",
+    "new": "| `transport`, `isMor_transport`, `glue` | `LorentzStructure.transport`, `isMor_transport`, `glue` (`Lorentz/StructureGlue/`) | metric C^m, `m + 1 ≤ n`; for `glue`, `m ≥ 2` and finite dimension |"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/IsometryRigid/Morphism.lean",
+    "old": "* `transport` and `glue` need a charted space, a metric and a time orientation built on a space that has\n  none: those of `M` carried by a homeomorphism, and those of pieces glued along morphisms. They are\n  T-loc-vacuum-geometry's.\n* **`glue` is false, not only unproved, for structures that carry a `TimeOrientation`**, as the pinned\n  `Causal.CBG.Geometry` asks it: for every glued space, Hausdorff or not. A `TimeOrientation` is one global\n  continuous field, and morphisms preserve only the cones.",
+    "new": "* `transport` and `glue` build a charted space, a metric and a time orientation on a space that has none. They\n  are in `Lorentz/StructureGlue/`, not here.\n* **`glue` is false for structures that carry a `TimeOrientation` if the glued space is not Hausdorff.** The\n  pinned `Causal.CBG.Geometry` asks it of Hausdorff preconnected spaces only. A `TimeOrientation` is one global\n  continuous field, and morphisms preserve only the cones."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/IsometryRigid/Morphism.lean",
+    "old": "last step checked in Lean by the audit). Either the field `glue` asks a Hausdorff connected space, which is\n  all its two consumers use, or the structure carries its cones locally.\n* The type of structures of `Causal.CBG.PreGeometry.Str` (a charted space, C^∞, a metric with the field\n  equation, a time orientation) is not defined here either: the statements take these as variables.",
+    "new": "last step checked in Lean by the audit).\n* The type of structures of `Causal.CBG.PreGeometry.Str` is not defined here: the statements take the charted\n  space, the metric and the time orientation as variables. It is `LorentzStructure`\n  (`Lorentz/StructureGlue/Structure.lean`), without a field equation (OQ-186)."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/IsometricEmbedding.lean",
+    "old": "* `Metric.pullback` is shown continuous only; that it keeps C^n or Lipschitz regularity is not here.",
+    "new": "* `Metric.pullback` is shown continuous only. That it is C^n for `gM` of class C^n and `ι` of class C^{n+1} is\n  `Metric.IsCkMetric.pullback` (`Lorentz/StructureGlue/Regularity.lean`); Lipschitz regularity is not treated."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SecondCountable.lean",
+    "old": "* `Causal.CBG.Geometry` asks a type `Str M` of structures, which T-loc-vacuum-geometry will fix; the field",
+    "new": "* `Causal.CBG.Geometry` asks a type `Str M` of structures, here `LorentzStructure` (`Lorentz/StructureGlue/`); the field"
+   },
+   {
+    "file": "lean-lorentz/docs/DESIGN.md",
+    "old": "- **Instance.** `Lorentz.minkowski F` on `ℝ × F`, analytic,",
+    "new": "- **Structures on a bare space.** `LorentzStructure E k n M` (`Lorentz/StructureGlue/`) bundles an atlas of class\n  C^k, a metric of class C^n and a time orientation: the `Str M` of `Causal.CBG.Geometry`. It is used only\n  where the atlas is not given, as in transport and gluing; other theorems keep the atlas as an instance. Smooth\n  is `k = n = ∞`, and the theorems ask `n + 1 ≤ k`. Nothing is asked of the topology of `M`, and no field\n  equation is in it (OQ-186). A property of metrics that is local and kept by isometries (`IsLocalClass`)\n  passes to transported and glued structures. Structures glue on a Hausdorff preconnected space for `n ≥ 2` in\n  finite dimension: the metric first, then second countability by Geroch's theorem, then the time orientation\n  by a partition of unity.\n- **Instance.** `Lorentz.minkowski F` on `ℝ × F`, analytic,"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "| `Lorentz.SliceLevel` |",
+    "new": "| `Lorentz.StructureGlue.*` | `LorentzStructure E k n M`: an atlas, a metric and a time orientation on a bare topological space; the fields `transport`, `isMor_transport` and `glue` of `Causal.CBG.Geometry`; the pull-back of a C^n metric by a C^{n+1} map is C^n; local classes of metrics (`IsLocalClass`) pass to glued structures |\n| `Lorentz.SliceLevel` |"
+   },
+   {
+    "file": "lean-lorentz/kb/entries/0018-morphisms-and-first-order-agreement.md",
+    "old": "- A global `TimeOrientation` does not glue on a space that is not Hausdorff: `Causal.CBG.Geometry.glue` as\n  pinned is false for it.",
+    "new": "- A global `TimeOrientation` does not glue on a space that is not Hausdorff. On a Hausdorff preconnected one it\n  does: `LorentzStructure.glue`, the field `Causal.CBG.Geometry.glue` as pinned."
+   },
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.SliceLevel",
+    "new": "import Lorentz.StructureGlue\nimport Lorentz.SliceLevel"
+   }
+  ]
+ }
+}

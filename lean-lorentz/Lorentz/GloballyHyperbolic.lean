@@ -63,11 +63,13 @@ Minkowski plane without its origin is strongly causal and has a diamond that is 
   C¹ ones from `a` to `b` are the `z` with `a ≤ z ≤ b`, by the definition of `≤`, so
   `Causal.Causality.stronglyCausal_iff_diamond_subset` is the form for them, and
   `globallyHyperbolic_iff_oNeill` the form for ETT's causal curves. That piecewise smooth and piecewise
-  C¹ causal curves give the same `≤` for a smooth metric is **cited** (docs/DESIGN.md, § 4), not proved.
+  C¹ causal curves give the same `≤`, and the same global hyperbolicity, for a smooth metric is proved in
+  `Lorentz.SmoothCausal.SmoothCurves` (`causality_le_iff_leOfClass`, `globallyHyperbolic_iff_ofClass`).
 * `≤` is that of piecewise C¹ causal curves at every regularity (OQ-180, open). For a metric that is
   not smooth, compact diamonds are asked of that relation.
-* Fields A2 of `Causal.CBG.Geometry` that remain, all about a Cauchy surface:
-  `isCompact_Jplus_inter_Jminus`, `isCompact_Jminus_inter_Jplus`, `secondCountable_of_cauchy`.
+* Fields A2 of `Causal.CBG.Geometry` that are not here, all about a Cauchy surface:
+  `isCompact_Jplus_inter_Jminus`, `isCompact_Jminus_inter_Jplus` (`Lorentz.SmoothCausal.Facts`,
+  `causality_a2Facts`) and `secondCountable_of_cauchy` (`Lorentz.SecondCountable`, for a C² metric).
 * `minkowskiTime_le_iff` and `minkowskiTime_lt_iff` compute the relations of `Lorentz.minkowskiTime`
   on the whole space. They are not a comparison with lean-causal's `Causal.minkowski`.
 

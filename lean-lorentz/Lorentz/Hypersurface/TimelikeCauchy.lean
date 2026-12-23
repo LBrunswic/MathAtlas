@@ -56,8 +56,8 @@ of `x`. The connectedness of `U₁ ∩ U₂` is not used.
   piecewise smooth or ETT's, is in particular one for the timelike curves, so the theorem holds for those
   readings too (for ETT's: `isTimelikeCauchyOn_of_isCauchySurfaceOn`). OQ-184 does not matter here.
 * `M` causal is `IsCausal` for the piecewise C¹ causal curves; the paper's global hyperbolicity speaks of piecewise
-  smooth ones. That the two agree for a smooth metric is cited, not proved (`Lorentz.GloballyHyperbolic`). The
-  proof only uses that there is no closed timelike curve.
+  smooth ones. The two agree for a smooth metric (`globallyHyperbolic_iff_ofClass`,
+  `Lorentz.SmoothCausal.SmoothCurves`). The proof only uses that there is no closed timelike curve.
 * `exists_eqOn_of_eqOn_isTimelikeCauchyOn` is not stated as `DataDev.SurfaceRigid`, which needs a
   `Causal.CBG.PreGeometry` of smooth metrics (T-loc-vacuum-geometry);
   `campaign/T-lor-hypersurfaces/Probe.lean` deduces it for the structures of T-loc-vacuum-rigid's probe.

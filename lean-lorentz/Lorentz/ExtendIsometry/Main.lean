@@ -46,8 +46,8 @@ No compactness of slabs `J⁺(S) ∩ J⁻(x)` is assumed or used.
 * `φ` is shown isometric on `φ.source ∩ closure U` only; beyond, it need not be (not proved here).
 * The paper does not define a Cauchy surface; its proofs count inextendible timelike curves (l.473, 502, 699,
   767), as O'Neill does. The hypothesis here is implied by that notion with causal curves, and by ETT's.
-* `GloballyHyperbolic` is for the piecewise C¹ causal curves; the paper's is for piecewise smooth ones. That the two
-  agree for a smooth metric is cited, not proved (`Lorentz.GloballyHyperbolic`).
+* `GloballyHyperbolic` is for the piecewise C¹ causal curves; the paper's is for piecewise smooth ones. The two
+  agree for a smooth metric (`globallyHyperbolic_iff_ofClass`, `Lorentz.SmoothCausal.SmoothCurves`).
 * `C` may be empty: that is the case of the maximal common development, with no corresponding points.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

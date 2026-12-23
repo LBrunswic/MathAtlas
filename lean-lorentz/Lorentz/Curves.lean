@@ -18,9 +18,12 @@ resulting `Causal.Causality` are in `Lorentz.MetricCausality`.
 * An arc is parametrised by `[0, 1]`, C¹ on it with one-sided derivatives at the ends, its velocity
   future-directed at every point, the ends included.
 * O'Neill (Ch. 14) and Sbierski (arXiv 1507.00601, Definitions 2.1 and 2.2) take piecewise **smooth**
-  curves, and Sbierski defines only `≪`. He remarks after Definition 2.2 that lower regularity
-  gives the same `≪`, by smoothing, and that this argument fails for causal curves. That `≪` here is
-  his, and that `≤` here is O'Neill's for a smooth metric, are cited, not proved.
+  curves, and Sbierski defines only `≪`. For a smooth metric on a Hausdorff manifold of finite
+  dimension they give the same `≪` and the same `≤` as here: `TimeOrientation.causality_lt_iff_ofClass`,
+  `causality_le_iff_leOfClass` (`Lorentz.SmoothCausal.SmoothCurves`; piecewise C^m curves for a C^n
+  metric, `m + 1 ≤ n`). For a continuous metric Sbierski remarks after Definition 2.2 that lower
+  regularity gives the same `≪`, by smoothing, and that this argument fails for causal curves: cited,
+  not proved.
 * For a metric that is not smooth, Chruściel and Grant take causal curves locally Lipschitz. The
   `≤` here is the one of piecewise C¹ curves at every regularity (docs/DESIGN.md, § 4).
 
