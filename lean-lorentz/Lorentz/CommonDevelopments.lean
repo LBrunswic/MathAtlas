@@ -22,7 +22,6 @@ Source: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309
 * `CommonDevelopment.exists_isCommonGHD`: Theorem 2.6, second half, gives one.
 * `vacuum_exists_maximal_isCommonGHD`: **Theorem 3.4.** `vacuum_isCommonGHD_exists_larger`: **Theorem 3.6.**
   `vacuum_isCommonGHD_not_corresponds`: **Theorem 3.13.** Without `vacuum_`: the same for a class `P` of metrics.
-
 * `IsCommonGHD.le_of_isMor`: `U` contains `V` as soon as it is an extension of `V`.
 * `minkowski_halfSpace_isCommonGHD`, `minkowski_halfSpace_corresponds`: an instance of the hypotheses of Theorem 3.6, the half-space
   `{t < a}` of Minkowski space.
@@ -337,8 +336,9 @@ section Instance
 
 variable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **An instance of the hypotheses of Theorem 3.6 on `U`**, with `minkowski_halfSpace_corresponds`, nothing being cited: the half-space `{t < a}`, `a > 0`, with the
-identity, is a common development of Minkowski space and itself, for the flat data. -/
+/-- **An instance of the hypotheses of Theorem 3.6 on `U`**, with `minkowski_halfSpace_corresponds`: the half-space `{t < a}`, `a > 0`,
+with the identity, is a common development of Minkowski space and itself, for the flat data. Theorem 2.6 is not used here; the
+conclusion of Theorem 3.6 needs it. -/
 theorem minkowski_halfSpace_isCommonGHD {a : ℝ} (ha : 0 < a) :
     IsCommonGHD F (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F)) (flatToVacuum F (minkowskiStr F)) (graphMap (0 : F))
       (halfSpace F a) id where
