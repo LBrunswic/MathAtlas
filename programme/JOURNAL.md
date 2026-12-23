@@ -1747,3 +1747,17 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - 12 targets added, 7 promoted (282 in all); the three binders refreshed. T-bind-lorentz-names done by the master (af310c3d): binders cite lean-lorentz. OQ-184 opened (Cauchy surfaces, 1309.7591 against ETT).
 - binders: ers-predictability 28 rows, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19, 19, 0; sbierski-schwarzschild 30, 30, 4 (Defs 2.1, 2.2, 2.15, Prop 2.6)
 - wave of 6 started: the three other retype parts, T-lor-exp-local-diffeo, T-loc-lipschitz-plain, T-lad-development-nodes
+
+## 2026-12-23 · wave of 6 · the three other gluing parts, T-lor-exp-local-diffeo, T-loc-lipschitz-plain, T-lad-development-nodes
+- T-abs-gluing-retype-{chains,constructions,dens} (layer 1): step 2 of the gluing refactor is complete. Audits: minor, fixed.
+  - What gluing gives (Causal.GluedArcs, GluedPgcd): ≤ realised by causal curves in a globally hyperbolic open set; Cauchy inclusions causally convex (T-abs-cauchy-inclusion-convex answered, done); the abstract prop:Cauchy_pgcd, under a rigidity known for the point only.
+  - Causal.puncturedChronology glues, is GH and tarentin, and is not causally arc-connected: only causally_plain → causally_arc_connected will reopen at step 3.
+  - Causal completeness needs neither tarentin nor causal (OQ-185).
+- T-loc-lipschitz-plain (layer 3): push-up, plainness and causal openness for every locally Lipschitz metric in finite dimension, hence every C¹ one (DEC-168). Audit: minor, fixed.
+- T-lor-exp-local-diffeo (layer 3): the exponential map, local diffeomorphism at 0, uniform normal balls, naturality. Audit: minor, fixed.
+- T-lad-development-nodes: data_local_uniqueness as an edge hypothesis, four consequences.
+- lean-gx uses Causal.totalLine as a causality (GX/Lorentz/CauchyStrongStep.lean:265): at its bump past step 3, Causal.pathRelated ℝ is the replacement (/atlas-team's T-gx-causal-gluing-bump).
+- ladder: 474/474 pairs, 160 consequences; binders: layer 3 in Lean 4 rows (Schwarzschild)
+- gates: lean-causal ✓, lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓, tests ✓, hub: run before the push
+- commits: 98df92a9 72580564 af1a2fb5 9afc6f0a
+- next: a planning run (binders with push_up and plainness; the ladder's puncturedChronology entries; hypothesis_a_needed's gluing witness before step 3), then T-abs-gluing-pre-constructors with the Lorentz targets
