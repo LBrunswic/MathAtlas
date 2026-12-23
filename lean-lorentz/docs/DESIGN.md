@@ -235,7 +235,8 @@ achronal, so a negative statement on developments must say what its `S` is: for 
 
 The Schwarzschild exterior and interior (`Lorentz/Schwarzschild/`) are warped products over open sets of the plane `(t, r)`, for every
 `d ≥ 3`, with `d` and `m` explicit and their inequalities as `Fact`s; a point is `((t, r), θ)`. They are two separate manifolds: the maximal
-extension is not there. The interior is globally hyperbolic (`intTime_globallyHyperbolic`, `Lorentz/InteriorReach/`): it lies over the line of the time function `-r`, and
+extension is not there. The coordinates `(v^*, r)` give an extension of the exterior to `r > 0` (`eddMap`, `Lorentz/ExteriorInextendible/Eddington.lean`), not oriented in time
+and not compared with `M_int`. The interior is globally hyperbolic (`intTime_globallyHyperbolic`, `Lorentz/InteriorReach/`): it lies over the line of the time function `-r`, and
 `(t, θ)` moves along `≤` by at most a function of `r`, so `HasBoundedFibres` applies as for a product with a Euclidean space.
 Its future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.
 

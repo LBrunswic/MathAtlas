@@ -20,7 +20,7 @@ The parts:
 
 ## SCOPE (disclosed)
 
-* Theorems 4.9, 4.10 and 4.11 of the paper, on the Schwarzschild spacetime, are not here.
+* Theorem 4.10 of the paper, on the Schwarzschild exterior, is in `Lorentz.ExteriorInextendible`; Theorems 4.9 and 4.11 are not here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

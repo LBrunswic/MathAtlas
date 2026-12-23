@@ -7,7 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 Programme target T-loc-schw-exterior-one-connected (`programme/roadmap.toml`; layer 3, model `schwarzschild`), part 2: one real variable, every `d ≥ 3` and `m > 0`. **No label is marked.**
 
-* `radius d m : ℝ → ]r₊, ∞[`: the inverse of the tortoise coordinate `r^*` that vanishes at `r₊ + 1`; smooth, `r′ = D(r)` (`hasDerivAt_radius`, `contDiff_radius`).
+* `radius d m : ℝ → ]r₊, ∞[`: the inverse of the tortoise coordinate `r^*` that vanishes at `r₊ + 1`; smooth, `r′ = D(r)` (`hasDerivAt_radius`, `contDiff_radius`), with limits `r₊` and `∞`
+  (`tendsto_radius_atBot`, `tendsto_radius_atTop`).
 * `optRadius d m ρ = r / √D(r)` at `r = radius ρ`: the function `f` for which `D⁻¹ g_ext = -dt² + dρ² + f(ρ)² γ̊` (Sbierski 1507.00601, `InexSchwarzschild2.tex:848`).
 * **`convexOn_optRadius`**: `f` is convex on `ℝ`. With `s = √D`, `f′ = (d/2) s - (d/2 - 1)/s`, which increases with `s`, and `s` with `ρ`. No bound on `ρ` from below: it holds up to the horizon,
   `ρ → -∞`. It is the sign of the Gauss curvature `K_F = -f″/f` of the paper (`:977–980`).
@@ -92,6 +93,18 @@ theorem strictMono_radius : StrictMono (radius d m) := fun x y hxy ↦ by
 theorem continuous_radius : Continuous (radius d m) := continuous_iff_continuousAt.2 fun x ↦ by
   refine ((strictMono_radius (d := d) (m := m)).strictMonoOn univ).continuousAt_of_image_mem_nhds univ_mem ?_
   exact mem_of_superset (Ioi_mem_nhds (lt_radius (d := d) (m := m) x)) fun r hr ↦ ⟨tort d m r, mem_univ _, radius_tort hr⟩
+
+/-- `r → ∞` as `r^* → ∞`. -/
+theorem tendsto_radius_atTop : Tendsto (radius d m) atTop atTop :=
+  strictMono_radius.monotone.tendsto_atTop_atTop fun b ↦ ⟨tort d m (max b (rPlus d m + 1)), by
+    rw [radius_tort ((lt_add_one _).trans_le (le_max_right _ _))]; exact le_max_left _ _⟩
+
+/-- `r → r₊` as `r^* → -∞`. -/
+theorem tendsto_radius_atBot : Tendsto (radius d m) atBot (𝓝 (rPlus d m)) := by
+  refine tendsto_order.2 ⟨fun a ha ↦ Eventually.of_forall fun x ↦ ha.trans (lt_radius x), fun a ha ↦ ?_⟩
+  filter_upwards [eventually_lt_atBot (tort d m a)] with x hx
+  have := strictMono_radius (d := d) (m := m) hx
+  rwa [radius_tort ha] at this
 
 /-- **`dr/dr^* = D(r)`.** -/
 theorem hasDerivAt_radius (x : ℝ) : HasDerivAt (radius d m) (D d m (radius d m x)) x := by

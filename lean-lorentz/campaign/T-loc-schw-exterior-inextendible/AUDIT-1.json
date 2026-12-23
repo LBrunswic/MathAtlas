@@ -1,0 +1,256 @@
+{
+ "target": "T-loc-schw-exterior-inextendible",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Theorem 4.10 is in Lean as printed, with no hypothesis added, and can be marked. No Lean statement, proof or docstring of the three modules is wrong. Two texts of the REPORT are corrected, and two limits of `radius` go to the file of `radius`.",
+ "labels": [
+  {
+   "label": "schwthm:Exterior",
+   "tex_lines": [
+    785,
+    788
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.Schwarzschild.sbierski_theorem_4_10",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Theorem.lean",
+   "notes": [
+    "« There does not exist »: for every manifold M̃ (any universe, any normed model space) and every continuous metric g̃ on it, no pair (ι, γ).",
+    "ι: IsCkExtension with k = 0, Definition 2.15 clause by clause: both manifolds smooth, Hausdorff, second countable, of dimension ≥ 2, connected; ι smooth, an embedding, isometric, not onto; equal dimensions; g̃ continuous. No time orientation of M̃.",
+    "γ: Definition 2.1 over [-1, 0), piecewise smooth, no direction given; v^* → ∞ as s → 0 from the left.",
+    "« can be extended as a timelike curve to [-1, 0] »: some γ' timelike over [-1, 0] in the sense of Definition 2.1 that equals ι ∘ γ on [-1, 0). It may be any piecewise smooth curve, and its end may be anywhere, as printed.",
+    "v^*: at any c ≥ 0; for d = 3 also with the formula (RStar). Every d ≥ 3 is covered.",
+    "No open question: OQ-115 (time orientation of M̃) and OQ-154 (causal reading of Definition 2.15) do not occur; no Cauchy hypersurface, so no OQ-114."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "After the three graduations. Theorem and Eddington compile in place with warnings as errors. Examples, the umbrella and the probe do not load in place, because the scaffold oleans of this target are older than the graduations; no fault of the sources. Compiled in order in a temporary directory, after the edits and the move, all modules and Lorentz.lean pass and the probe gives probe.log again."
+ },
+ "checks": {
+  "ingredients": "isFutureDirectedCurve_of_vStar with first point -1 and v^* not bounded; tendsto_lorentzDist_exterior_Ico at class ∞, from every r in [-1, 0); exterior_isFutureOneConnected at class ∞ (Definition 2.13 for all pairs of future timelike curves); IsCkExtension.not_extends_of_tendsto_lorentzDist asks exactly these.",
+  "eddMap": "By hand: with dv^* = dt + dr/D, -D (dv^*)² + 2 dv^* dr = -D dt² + dr²/D. The matrix (-D, 1; 1, 0) has determinant -1 for every D, so the metric is Lorentzian across r = r₊; D is smooth on r > 0. (ℝ × ]0, ∞[) × S^{d-1} is connected for d ≥ 3. The map is injective, isometric, between equal dimensions, so an open embedding; r = r₊ is not reached, so it is not onto.",
+  "eddMap_extends": "By hand: velocity (1, -1), g = -D - 2 < 0 for r ≥ r₊; v^* = s → 0; the end is on r = r₊. So the hypothesis v^* → ∞ is needed.",
+  "slopeCurve_not_extends": "By hand: r^{*'} = κ t', so g = -D t'² (1 - κ²) < 0; v^* = (1 + κ) t → ∞. The hypotheses are proved, for every d, m, θ and -1 < κ < 1.",
+  "finding_on_the_direction": "True, and a precision. The binder has already, on Theorem 4.9, the similar remark on :798. The comparison with :485 is dropped.",
+  "analogous_to_Theorem_3_1": "The closer's reading of the steps is right: Lemma 2.17 is not used, the distance must diverge from γ(-s₀), and that is Proposition 4.14 for the restriction of γ.",
+  "theorem_4_9_needs": "The list is right and complete for the plan. The angle at :800–805 is not a gap: a step left to the reader, with a proof of one line (edits). It belongs to schwthm:MainThm, not to this row.",
+  "duplicates": "No other Eddington form or extension of M_ext in the package. nontrivial_Ico_neg_one and tendsto_neg_inv are small and local.",
+  "docstrings": "No overclaim: the missing time orientation of eddMap and the missing comparison with M_int are disclosed.",
+  "scope": "git status shows only the scaffold files and the campaign directory of this target."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-exterior-inextendible/REPORT.json, theorem_4_9_needs",
+   "what": "« compactness of the sphere gives only an accumulation point » reads as a gap in the proof of Theorem 4.9. The angular length is bounded by a constant times the change of u + v, so the angle converges.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-exterior-inextendible/REPORT.json, findings",
+   "what": "The precision on the direction of γ is true, but says more than is needed (:485, reversing the time) and names Proposition 4.12, where the direction plays no part of its own.",
+   "fix": "edits: shorter"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Examples.lean:71-79",
+   "what": "tendsto_radius_atTop and tendsto_radius_atBot are general facts on `radius`.",
+   "fix": "graduation: to Lorentz/ExteriorOneConnected/Radius.lean"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/MinkowskiInextendible.lean:23",
+   "what": "Says that Theorem 4.10 is not in the package, stale at graduation.",
+   "fix": "graduation"
+  }
+ ],
+ "for_the_registers": [
+  "No new OQ row.",
+  "T-loc-schw-c0-inextendible, evidence: the seven items of theorem_4_9_needs; for the angle, the bound |ω'| ≤ K (u' + v') near a point of H."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-inextendible/REPORT.json",
+   "old": "\"No error. Precision, not an error, :1077-1079: Theorem 4.10 gives no direction for gamma, and Propositions 4.12 and 4.14 are about future directed curves. In Theorem 3.1 the direction is « without loss of generality », by reversing the time (:485). Here it follows from v^* -> oo, since v^* decreases along past directed curves (isFutureDirectedCurve_of_vStar); reversing the time would not keep the hypothesis.\"",
+   "new": "\"No error. Precision, not an error, :1077-1079: Theorem 4.10 gives no direction for gamma, and Proposition 4.14 is for future directed curves; the proof does not say why gamma is one. A timelike curve with v^* -> oo is future directed, since v^* decreases along the past directed ones (isFutureDirectedCurve_of_vStar).\"",
+   "why": "One line left to the reader; the comparison with :485 is not needed."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-inextendible/REPORT.json",
+   "old": "When u and v both converge to a point of H the angle must converge too, for the curve to have an end point; the paper does not write this, and compactness of the sphere gives only an accumulation point.\"",
+   "new": "When u and v both converge, to a point of H, the curve must have an end point in M_max, so the angle must converge. The paper leaves this to the reader, and it is not a gap: gamma is timelike, so r^2 |omega'|^2 < 2 G u' v' with G = 2 r_+ / ((d-2) F-tilde'(r)), and G/r^2 is bounded near the limit; hence |omega'| <= K (u' + v'), the angular part has finite length, and the sphere is complete.\"",
+   "why": "A step left to the reader, with its proof."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0072-extensions-of-a-spacetime-and-curves-through-the-horizon.md",
+   "content": "---\nid: 0072\ntitle: \"Extensions of a spacetime: to prove one, to exclude one, and the Schwarzschild exterior through its horizon\"\nkind: pattern\ncreated: 2026-12-23\n---\n- To prove `IsCkExtension`: an isometric map (`Metric.IsIsometricMap`) that is injective between manifolds of equal dimension is an open embedding (`IsIsometricMap.isOpenEmbedding`). No inverse is needed.\n- To exclude that a curve γ extends: `TimeOrientation.IsCkExtension.not_extends_of_tendsto_lorentzDist`, for a future one-connected spacetime and d(γ(r), γ(s)) → ∞ from every r. If the direction of γ is not given, look for a function that increases along `≪` and is not bounded on γ (`Schwarzschild.isFutureDirectedCurve_of_vStar`).\n- A smooth extension of `M_ext`: `Schwarzschild.eddMap c`, (t, r, θ) ↦ (v^*, r, θ), into `Eddington d` = (ℝ × ]0, ∞[) × S^{d-1} with `eddMetric` (`eddMap_isCkExtension`). It has no time orientation yet and its part r < r₊ is not compared with `M_int`. Use it to test a statement on extensions of `M_ext`.\n- The differential of a map between open sets of ℝ², read in ℝ²: `mfderiv_eddPlaneMap`, `mfderiv_timeMap`.\n- A curve of `M_ext` with r^* prescribed: `radius d m` (`hasDerivAt_radius`, `contDiff_radius`, `tendsto_radius_atBot`, `tendsto_radius_atTop`), as in `slopeCurve`.\n- By hand, not in Lean: when u and v of a timelike curve of the maximal spacetime converge to a point of H, its angle converges too, since the angular length is at most a constant times the change of u + v, and the sphere is complete.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible.lean",
+   "old": "import LorentzScaffold.ExteriorInextendible.Theorem\n",
+   "new": "import Lorentz.ExteriorInextendible.Theorem\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible.lean",
+   "old": "import LorentzScaffold.ExteriorInextendible.Eddington\n",
+   "new": "import Lorentz.ExteriorInextendible.Eddington\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible.lean",
+   "old": "import LorentzScaffold.ExteriorInextendible.Examples\n",
+   "new": "import Lorentz.ExteriorInextendible.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Examples.lean",
+   "old": "import LorentzScaffold.ExteriorInextendible.Theorem\n",
+   "new": "import Lorentz.ExteriorInextendible.Theorem\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Examples.lean",
+   "old": "import LorentzScaffold.ExteriorInextendible.Eddington\n",
+   "new": "import Lorentz.ExteriorInextendible.Eddington\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-inextendible/Probe.lean",
+   "old": "import LorentzScaffold.ExteriorInextendible\n",
+   "new": "",
+   "why": "import Lorentz covers it after the move."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible.lean",
+   "old": "`:1077–1079`). In the scaffold the label is not marked.",
+   "new": "`:1077–1079`), marked in `ExteriorInextendible.Theorem`.",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Theorem.lean",
+   "old": "Source: `schwthm:Exterior`, Sbierski, arXiv 1507.00601, Theorem 4.10\n(`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:785–788`; proof `:1077–1079`). In the scaffold the label is not marked.\n",
+   "new": "Source: Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`. Certified:\n\n* **`schwthm:Exterior`** — Theorem 4.10, `:785–788`, proof `:1077–1079`: `Lorentz.Schwarzschild.sbierski_theorem_4_10`.\n\nThe statement:\n",
+   "why": "The mark."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Examples.lean",
+   "old": "theorem tendsto_radius_atTop : Tendsto (radius d m) atTop atTop :=\n  strictMono_radius.monotone.tendsto_atTop_atTop fun b ↦ ⟨tort d m (max b (rPlus d m + 1)), by\n    rw [radius_tort ((lt_add_one _).trans_le (le_max_right _ _))]; exact le_max_left _ _⟩\n\ntheorem tendsto_radius_atBot : Tendsto (radius d m) atBot (𝓝 (rPlus d m)) := by\n  refine tendsto_order.2 ⟨fun a ha ↦ Eventually.of_forall fun x ↦ ha.trans (lt_radius x), fun a ha ↦ ?_⟩\n  filter_upwards [eventually_lt_atBot (tort d m a)] with x hx\n  have := strictMono_radius (d := d) (m := m) hx\n  rwa [radius_tort ha] at this\n\n",
+   "new": "",
+   "why": "The two limits go to ExteriorOneConnected/Radius.lean, with radius."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExteriorOneConnected/Radius.lean",
+   "old": "/-- **`dr/dr^* = D(r)`.** -/",
+   "new": "/-- `r → ∞` as `r^* → ∞`. -/\ntheorem tendsto_radius_atTop : Tendsto (radius d m) atTop atTop :=\n  strictMono_radius.monotone.tendsto_atTop_atTop fun b ↦ ⟨tort d m (max b (rPlus d m + 1)), by\n    rw [radius_tort ((lt_add_one _).trans_le (le_max_right _ _))]; exact le_max_left _ _⟩\n\n/-- `r → r₊` as `r^* → -∞`. -/\ntheorem tendsto_radius_atBot : Tendsto (radius d m) atBot (𝓝 (rPlus d m)) := by\n  refine tendsto_order.2 ⟨fun a ha ↦ Eventually.of_forall fun x ↦ ha.trans (lt_radius x), fun a ha ↦ ?_⟩\n  filter_upwards [eventually_lt_atBot (tort d m a)] with x hx\n  have := strictMono_radius (d := d) (m := m) hx\n  rwa [radius_tort ha] at this\n\n/-- **`dr/dr^* = D(r)`.** -/",
+   "why": "The two limits, in their place."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExteriorOneConnected/Radius.lean",
+   "old": "smooth, `r′ = D(r)` (`hasDerivAt_radius`, `contDiff_radius`).",
+   "new": "smooth, `r′ = D(r)` (`hasDerivAt_radius`, `contDiff_radius`), with limits `r₊` and `∞`\n  (`tendsto_radius_atBot`, `tendsto_radius_atTop`).",
+   "why": "Docstring."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/MinkowskiInextendible.lean",
+   "old": "* Theorems 4.9, 4.10 and 4.11 of the paper, on the Schwarzschild spacetime, are not here.",
+   "new": "* Theorem 4.10 of the paper, on the Schwarzschild exterior, is in `Lorentz.ExteriorInextendible`; Theorems 4.9 and 4.11 are not here.",
+   "why": "Stale after the graduation."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.SchwarzschildDivergence\n",
+   "new": "import Lorentz.SchwarzschildDivergence\nimport Lorentz.ExteriorInextendible\n",
+   "why": "Import."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.SpacelikeDiameter.*` | Sbierski",
+   "new": "| `Lorentz.ExteriorInextendible.*` | Sbierski 1507.00601, Theorem 4.10 as printed: there are no C⁰-extension of the Schwarzschild exterior and timelike curve with `v^* → ∞` in it that extends as a timelike curve, every `d ≥ 3`, no time orientation asked of the extension; a smooth extension through the future horizon, by the coordinates `(v^*, r)`; without `v^* → ∞` a timelike curve can extend. Not Theorem 4.9, on the maximal spacetime |\n| `Lorentz.SpacelikeDiameter.*` | Sbierski",
+   "why": "Row."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "They are two separate manifolds: the maximal\nextension is not there. The interior",
+   "new": "They are two separate manifolds: the maximal\nextension is not there. The coordinates `(v^*, r)` give an extension of the exterior to `r > 0` (`eddMap`, `Lorentz/ExteriorInextendible/Eddington.lean`), not oriented in time\nand not compared with `M_int`. The interior",
+   "why": "Design."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0071](entries/0071-reach-of-causal-curves-and-the-angle.md) | pattern | The distance of the round sphere, the reach of causal curves, and global hyperbolicity over a line |",
+   "new": "| [0071](entries/0071-reach-of-causal-curves-and-the-angle.md) | pattern | The distance of the round sphere, the reach of causal curves, and global hyperbolicity over a line |\n| [0072](entries/0072-extensions-of-a-spacetime-and-curves-through-the-horizon.md) | pattern | Extensions of a spacetime: to prove one, to exclude one, and the Schwarzschild exterior through its horizon |",
+   "why": "kb index."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwthm:MainThm\"\n",
+   "new": "[[row]]\nlabel = \"schwthm:Exterior\"\ndecls = [\"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10_three\", \"Lorentz.Schwarzschild.exterior_not_extends\", \"Lorentz.Schwarzschild.eddMap_isCkExtension\", \"Lorentz.Schwarzschild.eddMap_extends\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-schw-exterior-inextendible, 2026-12-23; AUDIT-1): Lorentz.Schwarzschild.sbierski_theorem_4_10, for every d ≥ 3 and m > 0, in the sense of Def 2.15 with k = 0, for M̃ in every universe; no hypothesis added, no time orientation asked of M̃, so it does not wait on OQ-115. r^* is normalised at any c ≥ 0; for d = 3 the coordinate of (RStar) is in sbierski_theorem_4_10_three. From Props 4.12 and 4.14 and the general form of Thm 3.1. The exterior has smooth extensions (eddMap_isCkExtension), and without v^* → ∞ a timelike curve can extend in one (eddMap_extends).\"\npaper_findings = [\"Precision, not an error: Theorem 4.10 gives no direction for γ, and Prop 4.14 is for future directed curves; the proof, l.1077–1079, does not say why γ is one. A timelike curve with v^* → ∞ is future directed, since v^* decreases along the past directed ones (Lorentz.Schwarzschild.isFutureDirectedCurve_of_vStar).\"]\n\n[[row]]\nlabel = \"schwthm:MainThm\"\n",
+   "why": "A new row: marked, so closed and not partial."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwthm:Exterior\"\n",
+   "new": "label = \"schwthm:Exterior\"\nfindings = [\"Precision, not an error: Theorem 4.10 gives no direction for γ, and Prop 4.14 is for future directed curves; the proof, l.1077–1079, does not say why γ is one. A timelike curve with v^* → ∞ is future directed, since v^* decreases along the past directed ones (Lorentz.Schwarzschild.isFutureDirectedCurve_of_vStar).\"]\n",
+   "why": "Row Thm 4.10."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "from the first point alone it is not enough (Lorentz.funnelPast_counterexample).\"\n[[bind.geometric]]",
+   "new": "from the first point alone it is not enough (Lorentz.funnelPast_counterexample). In Lean as printed since 2026-12-23: Lorentz.Schwarzschild.sbierski_theorem_4_10; marked (T-loc-schw-exterior-inextendible).\"\n[[bind.geometric]]",
+   "why": "Row Thm 4.10."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\"]",
+   "new": "\"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\"]",
+   "why": "Row Thm 4.10."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Thm 4.10 is T-loc-schw-exterior-inextendible.",
+   "new": "Thm 4.10 is T-loc-schw-exterior-inextendible (in Lean since 2026-12-23: Lorentz.Schwarzschild.sbierski_theorem_4_10).",
+   "why": "Header."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "new": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "why": "Thm 4.9 and its twin."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "new": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "why": "Thm 4.9 and its twin."
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible.lean",
+   "to": "lean-lorentz/Lorentz/ExteriorInextendible.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/ExteriorInextendible/Theorem.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Eddington.lean",
+   "to": "lean-lorentz/Lorentz/ExteriorInextendible/Eddington.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ExteriorInextendible/Examples.lean",
+   "to": "lean-lorentz/Lorentz/ExteriorInextendible/Examples.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "None beyond two docstrings; the two limits of `radius` are the closer's proofs, moved.",
+ "notes": "Order: edits, graduation (paths before the move), new_files, moves. Each old occurs once when applied in order, against the tree at 03cc1126. binder.py check passes on the simulated tree and the TOML files parse. The change of ExteriorOneConnected/Radius.lean rebuilds the modules that import it. The mark is in the first 4000 characters of Theorem.lean."
+}

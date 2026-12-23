@@ -1,0 +1,123 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-exterior-inextendible",
+ "files": [
+  "scaffold/LorentzScaffold/ExteriorInextendible.lean",
+  "scaffold/LorentzScaffold/ExteriorInextendible/Theorem.lean",
+  "scaffold/LorentzScaffold/ExteriorInextendible/Eddington.lean",
+  "scaffold/LorentzScaffold/ExteriorInextendible/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-exterior-inextendible/Probe.lean",
+  "campaign/T-loc-schw-exterior-inextendible/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 34 declarations (Probe.lean, probe.log): propext, Classical.choice, Quot.sound",
+ "source": "papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:785-788 (Theorem 4.10), :1077-1079 (proof)",
+ "labels": [
+  {
+   "label": "schwthm:Exterior",
+   "tex_lines": [
+    785,
+    788
+   ],
+   "status": "closed",
+   "marked": false,
+   "mark_candidate": {
+    "decl": "Lorentz.Schwarzschild.sbierski_theorem_4_10",
+    "open_question": "none. OQ-115 (time orientation of the extension) does not occur: IsCkExtension asks for none, as for schwthm:MinkInex. OQ-154 is about the causal reading of Definition 2.15, not used here. The mark needs Propositions 4.12 and 4.14 graduated first."
+   },
+   "decls": [
+    "Lorentz.Schwarzschild.sbierski_theorem_4_10",
+    "Lorentz.Schwarzschild.sbierski_theorem_4_10_three",
+    "Lorentz.Schwarzschild.exterior_not_extends"
+   ],
+   "hypotheses": [
+    {
+     "paper": "d >= 3, m > 0",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "iota : M_ext -> M-tilde a C^0-extension (Definition 2.15)",
+     "here": "carried",
+     "note": "TimeOrientation.IsCkExtension with k = 0: M-tilde Hausdorff, second countable, connected, smooth, same dimension, continuous metric; iota a smooth isometric embedding onto a proper subset; no time orientation; any universe, any model space"
+    },
+    {
+     "paper": "gamma : [-1, 0) -> M_ext a timelike curve",
+     "here": "carried",
+     "note": "Metric.IsPiecewiseTimelikeCurve ∞, Definition 2.1; no direction, as printed"
+    },
+    {
+     "paper": "v^*(gamma(s)) -> oo as s -> 0",
+     "here": "carried",
+     "note": "r^* zero at c > r_+ (:732) or (RStar) (:683) in the paper, at any c >= 0 here; the formula of (RStar) in sbierski_theorem_4_10_three"
+    },
+    {
+     "paper": "iota o gamma can be extended as a timelike curve to [-1, 0]",
+     "here": "carried",
+     "note": "a piecewise smooth timelike curve over [-1, 0] equal to iota o gamma on [-1, 0)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No error. Precision, not an error, :1077-1079: Theorem 4.10 gives no direction for gamma, and Proposition 4.14 is for future directed curves; the proof does not say why gamma is one. A timelike curve with v^* -> oo is future directed, since v^* decreases along the past directed ones (isFutureDirectedCurve_of_vStar)."
+   ],
+   "questions": []
+  }
+ ],
+ "analogous_to_the_proof_of_Theorem_3_1": [
+  "Step 1 (:485) is not needed: the curve is given, Lemma 2.17 is not used. Only its choice of the direction has to be replaced, see the finding.",
+  "Steps 1.1-1.3 concern M-tilde and the extended curve only: literally the same, whether gamma-tilde(0) is in iota(M_ext) or not. Under v^* -> oo it is not, but no step uses it.",
+  "Step 2.2: the distance must diverge from gamma(-s_0), s_0 chosen in Step 1.2, and not from gamma(-1) only. Proposition 4.14 applied to the restriction of gamma to [-s_0, 0), with a change of parameter to [0, oo), gives it. In general the first point alone is not enough (Lorentz.funnelPast_counterexample).",
+  "Step 2.1: there is no longest geodesic to name. Definition 2.9 gives a curve longer than C from gamma(-s_0) to gamma(-s_1), and Proposition 4.12 a homotopy to it: all that Step 3 uses.",
+  "Step 3 is the same. All these steps are Lorentz.exists_lorentzDist_le_of_extends, for any future one-connected spacetime. Nothing is missing in the paper."
+ ],
+ "independent_reading_of_lean_for_the_plan": "exterior_not_extends of AUDIT-1.json (T-loc-schw-exterior-one-connected): the statement is the printed one with k >= 0 and one given extension; compared clause by clause with :785-788 and Definition 2.15, proof redone by hand. Right; placed with the same statement and proof. Added: the printed form (no iota and no gamma), the case (RStar), the instances. The proof of Proposition 6.5 in the same entry was not read.",
+ "instances": [
+  {
+   "decl": "Lorentz.Schwarzschild.slopeCurve_not_extends",
+   "what": "t = -1/s, r^* = kappa t over [-1, 0), -1 < kappa < 1: timelike, v^* = (1 + kappa) t -> oo; r -> r_+ for kappa < 0, r -> oo for kappa > 0, at rest for kappa = 0. In the extension eddMap they do not extend"
+  },
+  {
+   "decl": "Lorentz.Schwarzschild.eddMap_isCkExtension",
+   "what": "M_ext has a smooth extension, (t, r, theta) -> (v^*, r, theta) into r > 0 with (MetricEd): the theorem is not about an empty class of extensions"
+  },
+  {
+   "decl": "Lorentz.Schwarzschild.eddMap_extends",
+   "what": "v^* -> oo cannot be left out: v^* = s, r = r_+ - s over [-1, 0) is timelike in M_ext and its image extends to [-1, 0], ending on r = r_+"
+  }
+ ],
+ "not_proved": [
+  "other classes of curves than piecewise smooth",
+  "that eddMap has a time orientation, that its part r < r_+ is M_int, that it lies in the maximal extension"
+ ],
+ "theorem_4_9_needs": [
+  "Theorem 4.11 (r -> 0 in M_int): T-loc-schw-interior-spacelike-diameter and what it depends on.",
+  "The maximal spacetime H x S^{d-1} with its metric and time orientation, a smooth, connected, time-oriented manifold (T-loc-schwarzschild-plane, T-loc-schwarzschild-model).",
+  "The maps region I -> M_ext, region IV -> M_ext, region II -> M_int as isometries, and that an extension of M_max restricted to a region is an extension of the region: the composition of IsCkExtension with an isometric open embedding.",
+  "The case split (i)-(iii), :800-805, for a curve that is future inextendible in M_max. When u and v both converge, to a point of H, the curve must have an end point in M_max, so the angle must converge. The paper leaves this to the reader, and it is not a gap: gamma is timelike, so r^2 |omega'|^2 < 2 G u' v' with G = 2 r_+ / ((d-2) F-tilde'(r)), and G/r^2 is bounded near the limit; hence |omega'| <= K (u' + v'), the angular part has finite length, and the sphere is complete.",
+  "« Without loss of generality future directed » (:798): the isometry (u, v) -> (-u, -v) of M_max reverses the time.",
+  "The change of time from [s_0, 0) to [-1, 0) for the part of gamma that stays in one region: Metric.IsPiecewiseTimelikeCurve.mono, comp_affine exist.",
+  "There: Lemma 2.17 (IsCkExtension.exists_timelikeCurve_leaving, exists_leaving_lift), (VRel) (vStar_eq_log), and this theorem for cases (i), (ii)."
+ ],
+ "extra_decls": [
+  "Lorentz.Schwarzschild.eddMetric",
+  "Lorentz.Schwarzschild.eddMetric_form",
+  "Lorentz.Schwarzschild.eddMetric_isCkMetric",
+  "Lorentz.Schwarzschild.eddMap",
+  "Lorentz.Schwarzschild.eddMap_isIsometricMap",
+  "Lorentz.Schwarzschild.eddMap_isCkExtension",
+  "Lorentz.Schwarzschild.crossing_isPiecewiseTimelikeCurve",
+  "Lorentz.Schwarzschild.slopeCurve",
+  "Lorentz.Schwarzschild.tendsto_radius_atTop",
+  "Lorentz.Schwarzschild.tendsto_radius_atBot"
+ ],
+ "kb_proposals": [
+  "A smooth extension of the Schwarzschild exterior: Schwarzschild.eddMap c, (t, r, θ) ↦ (v^*, r, θ), into Eddington d = (ℝ × ]0, ∞[) × S^{d-1} with eddMetric; eddMap_isCkExtension.",
+  "To check IsCkExtension: IsIsometricMap.isOpenEmbedding gives the embedding from injectivity and equal dimensions; no inverse is needed. The differential of a map between open sets of ℝ²: mfderiv_eddPlaneMap, mfderiv_timeMap.",
+  "A curve of M_ext with r^* prescribed: radius d m, with hasDerivAt_radius (dr/dr^* = D) and contDiff_radius; slopeCurve."
+ ],
+ "notes": "No mark in the files. tendsto_radius_atTop and tendsto_radius_atBot belong with radius in ExteriorOneConnected/Radius.lean. Eddington.lean may serve T-loc-schwarzschild-model. Imports are LorentzScaffold.ExteriorOneConnected and LorentzScaffold.SchwarzschildDivergence until these graduate."
+}
