@@ -1909,3 +1909,12 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - ladder: 474/474 pairs, 166 consequences. gates: lean-causal ✓ (21141), lean-lorentz strict ✓ (6677; its scaffold holds work in progress), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
 - asked of the author: OQ-192 first; OQ-114, 186, 188, 189, 190, 191; the graduation of the Geroch engine
 - next: T-loc-quasilinear-glued-restart (its last reading), T-loc-c0-cone-sandwich, T-loc-vacuum-reduced-system, T-abs-gluing-witnesses, all active
+
+## 2026-12-23 · wave of 3 · T-loc-quasilinear-glued-restart, T-loc-c0-cone-sandwich, T-abs-gluing-witnesses
+- T-loc-quasilinear-glued-restart (layer 3): ERS Theorem 4.82, marked, nothing cited, with (4.83) as Lemma 4.86 concludes it.
+- T-loc-c0-cone-sandwich (layer 3): Sbierski 1507.00601 Lemma 2.4, marked; both inclusions of the cone sandwich of Step 1.2 with the printed constants; every manifold with a continuous metric is locally strongly causal. The audit withdrew one remark on the paper that was false: the closer had misread the macro \ed.
+- T-abs-gluing-witnesses (layer 1): witnesses that glue for hypothesis (a), the ⇒ half of Definition 2.14 and the lift of strong causality; three theorems restated on precausalities. T-abs-gluing-field (step 3 of DEC-167) has all it needs.
+- closed statements: sbierski-mghd 12 of 19, sbierski-schwarzschild 12 of 30, ers-predictability 22 of 32
+- gates: lean-causal ✓ (21211), lean-lorentz strict ✓ (6938), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
+- asked of the author: unchanged, OQ-192 first
+- next: T-abs-gluing-field alone in lean-causal, with T-lad-gluing-reading; active in lean-lorentz: T-loc-vacuum-reduced-system, T-loc-minkowski-timelike-diameter, T-lor-warped-product
