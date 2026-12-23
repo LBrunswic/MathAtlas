@@ -1975,3 +1975,4 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (21102), lean-lorentz ✓ (10467), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-198 and 202 (one row each, at once); 188 and 186, 114, 194; the wording of ETT, 195, 196, 197, 199, 200, 201, 203, 205, 206, 207; 204 (next paper); 115, 189, 190, 191
 - next: T-loc-c0-boundary-graph (under way), then T-loc-c0-past-boundary-chart and T-loc-flrw-c0-inextendible; T-abs-strongly-tarentin-conjoined, T-abs-cbg-corresponding-compact, T-lor-minkowski-comparison
+- hub gate after this entry: red on one cause, papers/bbs/ledger (gate-tests fails by running the same gate). Checked in a copy: the only difference is the scaffold file lean-gx/scaffold/GXScaffold/BBS/SurgeryKey.lean, uncommitted work held by /atlas-team. The rest of the gate is green. The verdict was read before the push.
