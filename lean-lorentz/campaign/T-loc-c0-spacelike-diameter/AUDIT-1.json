@@ -1,0 +1,322 @@
+{
+ "target": "T-loc-c0-spacelike-diameter",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Theorem 5.7 is proved as printed, with no hypothesis added, and can be marked. The argument that replaces cases 2, 3 of Step 2.1 and Step 2.3 is right. Minor: three docstrings say that Step 2.3 is proved in another way, where only the bound it serves for is; two slips of the paper were not recorded. The two lemmas in Examples modules are moved, compiled.",
+ "labels": [
+  {
+   "label": "schwthm:time_oriented_lorentzian_manifold",
+   "tex_lines": [
+    1241,
+    1245
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.sbierski_theorem_5_7",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Theorem.lean",
+   "notes": [
+    "(M, g): smooth, Hausdorff, second countable, dimension d + 1 ≥ 2, g continuous, τ a time orientation. Connected is not asked; the paper has it tacitly.",
+    "N ⊆ M open, closure of N in M compact.",
+    "« N globally hyperbolic »: Definition 2.12, N has a Cauchy hypersurface; here Σ is one, so a separate hypothesis would add nothing.",
+    "ψ : B_2(0) → M: smooth on the ball, homeomorphism onto its image, injective differentials. B_2(0) goes into M, and only B_1(0) into N. ψ is a function on ℝ^d and nothing is asked of it outside the ball.",
+    "κ is ψ on B_1(0) with values in N, and is determined by ψ. It is a Cauchy hypersurface of (N, g|_N): curves of N, inextendible in N, met exactly once.",
+    "Conclusion: diam_s(N) < ∞, the diameter of Definition 5.1 for N with its own metric. More than printed: N connected, which Definition 5.1 asks, and one regular flow chart (Definition 5.2) with source N."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the eight files, exit 0; Probe.lean gives the committed log, 14 declarations, all [propext, Classical.choice, Quot.sound]. After edits and graduation: the eight files under their final names, and the eight strict modules of SpacelikeDiameter and RegularFlowCharts that the move touches directly, compiled into /tmp over the present library, exit 0, same axioms, with `import Lorentz`."
+ },
+ "checks": {
+  "flow": "I p is the maximal interval: every integral curve on an open interval around 0 is a restriction. Joint smoothness by hand: near s₁ a flow chart centred at Φ_{s₁}(q(x₀)) makes the flow a translation, so « smooth at time s » is the same for all s near s₁; the set of such times is open and closed in I, and contains 0. Asks T without zeros, which a timelike field is. The domain is open by the same step.",
+  "step_1": "Onto: the flow line of p cut to N is inextendible in N and meets Σ. Injective: two hits on one line in N would give two points of Σ with ≪ in N; also for one point hit twice. Local diffeomorphism: T is not tangent to ψ since tangent vectors of a Cauchy hypersurface are not timelike; dΦ_s is injective.",
+  "transversality_on_the_sphere": "g(dψ v, dψ v) ≥ 0 on B_1(0), so on the closed ball by continuity: this is why ψ is on B_2(0).",
+  "replacement_argument": "Let a ∉ N, Φ_r(a) ∉ closure of Σ for 0 < r ≤ δ. Φ_δ(a) ∈ I⁺(Φ_{δ/2}(a), M ∖ closure of Σ), open, so it contains Φ_δ(q) for q near a. If Φ_δ(q) ∈ I⁺(Σ, N), the curve a → Φ_{δ/2}(a) → Φ_δ(q) misses Σ after time 0; after its last time outside N it is in N, without past end in N; prolonged to the future it is inextendible in N and must meet Σ, only later than Φ_δ(q), against Σ achronal in N. Right. δ exists for every a ∉ N: trivial off the closure of Σ; at a = ψ(y₀), |y₀| = 1, by injectivity of χ₂ near (0, y₀) and since ψ is an embedding.",
+  "leaves_N": "If the line of p₀ stayed in N for all its times s ≥ 0, cover the closure of N: near a ∉ N it never passes, by the argument above, since Φ_{s+δ}(p₀) would be in I⁺(Σ, N); near p ∈ N it does not pass late, by case 1. This treats an infinite interval and a finite one together, so Step 2.2 is included.",
+  "case_1": "In χ₁⁻¹ the line is {y} × [s, …[; near a point z it is absent after the time z₀ + η/2, or always if y differs. No circle: χ₁ is from Step 1.",
+  "step_2": "h_f ≤ s₀ + δ near y₀, a time of the line of ψ(y₀) in M; the same for −T. By compactness of the closed ball the closure of D_{ψ,1} is bounded, and over each y it is between two times of I, an interval: in D_{ψ,2}.",
+  "step_3": "Components bounded on a compact set, by polarisation; g₀₀ = g(T, T) has a negative maximum on the closure of N. B = B_1(0) is convex, so its diameter by curves is finite. Lines without end points in N. Then the bound of Theorem 5.3.",
+  "instance": "{‖x‖ + |t| < 1}, ψ(y) = (0, y), every d ≥ 1: Σ = B_1(0) exactly, closure in a compact box, all hypotheses proved. Right.",
+  "OQ_114": "No dependence. Hypothesis: an ETT Cauchy surface given by ψ is one of Definition 2.12 (sbierski_theorem_5_7_of_isCauchySurface). Conclusion: a supremum over fewer hypersurfaces is smaller.",
+  "misprints": "Both right. Two more, found on the page: l.1256, « ℝ × M ⊆ D »; l.1264, « D_{ψ,1} ⊆ ℝ × B_1(0) ⊆ D_{ψ,2} », whose second inclusion needs complete lines.",
+  "duplicates": "OdeDependence has the flow on a vector space, not on a manifold; mathlib has no maximal flow. exists_local_inverse and exists_chart_of_parametrisation (FlowChart) are two uses of the inverse function theorem with different data; a pointer is added. ConeInstance repeats the cone of HalfSpaceInstance in another ambient manifold: small, left.",
+  "scope": "This target's files only."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Bound.lean, header and two docstrings",
+   "what": "« Steps 2.1 to 2.3 in one », « the one argument behind … Step 2.3 »: the continuity of h_f, which is what Step 2.3 states, is not proved. The SCOPE says so.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-c0-spacelike-diameter/REPORT.json, findings",
+   "what": "The slips at l.1256 and l.1264 are missing.",
+   "fix": "edits, binder, curation."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Param.lean, Slice.lean",
+   "what": "Import two Examples modules for one lemma each.",
+   "fix": "graduation: timeSpaceEquiv goes to SpacelikeDiameter/Hypersurface.lean, IsEmbeddedHypersurface.codRestrict and comp_val to RegularFlowCharts/Restrict.lean."
+  }
+ ],
+ "remarks": [
+  "openUnitBall, used in the statement, is defined in Lorentz/HypersurfaceDevelopment/Examples.lean. It is the ball B_1(0) as an open set. It could move too; I did not, since many modules would change.",
+  "The move rebuilds the modules that import SpacelikeDiameter, the Schwarzschild ones among them. To avoid that, leave out the first 8 entries of `graduation` (the two moves and the two imports); nothing else depends on them."
+ ],
+ "for_the_registers": [
+  "The row was the last provable one of the binder; the comment in curation.toml that it is not curated is corrected."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Theorem.lean",
+   "old": "| `ψ` a smooth embedding of `B_2(0)`, `Σ",
+   "new": "| `ψ` a smooth embedding of `B_2(0)` in `M`; only `B_1(0)` goes into `N`; `Σ"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Param.lean",
+   "old": "* `exists_local_inverse`: the inverse function theorem for a map `ℝ^{d+1} → M`.",
+   "new": "* `exists_local_inverse`: the inverse function theorem for a map `ℝ^{d+1} → M`. (`exists_chart_of_parametrisation` in `Lorentz/FlowChart/` is the form for a map given in a chart of `M`, with a box as image.)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Bound.lean",
+   "old": "* **`IsMaximalFlow.eventually_not_lt`**: the one argument behind cases 2 and 3 of Step 2.1 and behind Step 2.3.",
+   "new": "* **`IsMaximalFlow.eventually_not_lt`**: one argument that serves in place of cases 2 and 3 of Step 2.1 and of the upper bound that Step 2.3 gives."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Bound.lean",
+   "old": "/-- **The one argument of Steps 2.1 and 2.3** (",
+   "new": "/-- **One argument for Steps 2.1 and 2.3** (after "
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Bound.lean",
+   "old": "/-- **Steps 2.1 to 2.3 in one** (`:1305–1396`): the flow",
+   "new": "/-- **What the proof keeps of Steps 2.1 to 2.3** (`:1305–1396`), without the continuity of `h_f`: the flow"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-spacelike-diameter/REPORT.json",
+   "old": "\"Misprint, :1334: φ(ψ(B_2(0) ∩ U)) for φ(ψ(B_2(0)) ∩ U); :1403: D_{ψ_1} for D_{ψ,1}.\"",
+   "new": "\"Misprints, :1334: φ(ψ(B_2(0) ∩ U)) for φ(ψ(B_2(0)) ∩ U); :1403: D_{ψ_1} for D_{ψ,1}; :1256: « ℝ × M ⊆ D » for D ⊆ ℝ × M. Slip, :1264: « D_{ψ,1} ⊆ ℝ × B_1(0) ⊆ D_{ψ,2} »: the second inclusion holds only if the flow lines from B_1(0) are complete; D_{ψ,1} ⊆ D_{ψ,2} is meant, and used.\""
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0080-maximal-flows-and-exit-times.md",
+   "content": "---\nid: 0080\ntitle: \"Maximal flows on a manifold, and how long a flow line stays in a globally hyperbolic open set\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `IsMaximalFlow T I Φ`: the maximal flow of a smooth field on a Hausdorff manifold with its domain, I p the interval of p (`exists_isMaximalFlow`). Group law with domains: `add`, `mem_of_mem`, `neg_apply`; the field -T: `neg`.\n- Joint smoothness, for a field without zeros: `IsMaximalFlow.contMDiffAt`, for x ↦ Φ_{t(x)}(q(x)) with t and q smooth, so no product manifold is needed. Proof: for a fixed start the times at which it holds are open and closed in I p, by flow charts.\n- To bound exit times from an open set over a compact set of starting points, an upper bound near each point is enough; the exit time need not be continuous.\n- Such a bound (`IsMaximalFlow.eventually_not_lt`): if a ∉ N and the flow leaves the closure of the Cauchy hypersurface S of N at once from a, then Φ_δ(q) ∉ I⁺(S, N) for q near a. Otherwise go from a along the flow, then by openness of ≪ in the complement of the closure of S to Φ_δ(q): the last part of that curve in N is past inextendible and misses S (`TimeOrientation.IsTimelikeCauchyOn.exists_mem_of_exit`).\n- `exists_local_inverse`: inverse function theorem for ℝ^{d+1} → M. `Metric.continuousOn_val_mfderiv`: y ↦ g(df_y v, df_y v) is continuous; for two vectors use polarisation.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/SpacelikeDiameter/Examples.lean",
+   "old": "/-- `ℝ × ℝ^d` and `ℝ^{d+1}`. -/\ndef timeSpaceEquiv (d : ℕ) : (ℝ × EuclideanSpace ℝ (Fin d)) ≃L[ℝ] CoordSpace d :=\n  LinearEquiv.toContinuousLinearEquiv\n    { toFun := fun z ↦ flowPoint z.1 z.2\n      invFun := fun x ↦ (x 0, spacePart d x)\n      map_add' := fun z z' ↦ by ext i; refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp\n      map_smul' := fun k z ↦ by ext i; refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp\n      left_inv := fun z ↦ by ext <;> simp\n      right_inv := fun x ↦ flowPoint_spacePart x }\n\n@[simp] theorem timeSpaceEquiv_apply (z : ℝ × EuclideanSpace ℝ (Fin d)) : timeSpaceEquiv d z = flowPoint z.1 z.2 := rfl\n\n@[simp] theorem timeSpaceEquiv_symm_apply (x : CoordSpace d) : (timeSpaceEquiv d).symm x = (x 0, spacePart d x) := rfl\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SpacelikeDiameter/Hypersurface.lean",
+   "old": "theorem spacePart_stdVec_zero {d : ℕ} : spacePart d (stdVec 0) = 0 := by ext i; simp\n\n",
+   "new": "theorem spacePart_stdVec_zero {d : ℕ} : spacePart d (stdVec 0) = 0 := by ext i; simp\n\n/-- `ℝ × ℝ^d` and `ℝ^{d+1}`. -/\ndef timeSpaceEquiv (d : ℕ) : (ℝ × EuclideanSpace ℝ (Fin d)) ≃L[ℝ] CoordSpace d :=\n  LinearEquiv.toContinuousLinearEquiv\n    { toFun := fun z ↦ flowPoint z.1 z.2\n      invFun := fun x ↦ (x 0, spacePart d x)\n      map_add' := fun z z' ↦ by ext i; refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp\n      map_smul' := fun k z ↦ by ext i; refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp\n      left_inv := fun z ↦ by ext <;> simp\n      right_inv := fun x ↦ flowPoint_spacePart x }\n\n@[simp] theorem timeSpaceEquiv_apply {d : ℕ} (z : ℝ × EuclideanSpace ℝ (Fin d)) : timeSpaceEquiv d z = flowPoint z.1 z.2 := rfl\n\n@[simp] theorem timeSpaceEquiv_symm_apply {d : ℕ} (x : CoordSpace d) : (timeSpaceEquiv d).symm x = (x 0, spacePart d x) := rfl\n\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/RegularFlowCharts/Examples.lean",
+   "old": "/-- An embedded hypersurface of `M` with values in an open set `W` is one of `W`. -/\ntheorem IsEmbeddedHypersurface.codRestrict {W : Opens M} {κ : Sig → W} (h : IsEmbeddedHypersurface E F fun x ↦ (κ x).1) : IsEmbeddedHypersurface E F κ := by\n  have hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ κ := fun x ↦ contMDiffAt_opens_val_comp_iff.1 (h.contMDiff x)\n  haveI := h.smooth\n  haveI : IsManifold 𝓘(ℝ, F) 1 Sig := .of_le (n := ∞) (by simp)\n  refine ⟨h.smooth, hs, .of_comp hs.continuous continuous_subtype_val h.isEmbedding, fun x v w hvw ↦ h.mfderiv_injective x ?_, h.finrank_add_one⟩\n  have h1 := mfderiv_opens_val_comp ((hs x).mdifferentiableAt (by simp))\n  exact (h1 v).trans (Eq.trans hvw (h1 w).symm)\n\nomit [IsManifold 𝓘(ℝ, E) 1 M] in\n/-- An open part of an embedded hypersurface. -/\ntheorem IsEmbeddedHypersurface.comp_val {κ : Sig → M} (h : IsEmbeddedHypersurface E F κ) (P : Opens Sig) : IsEmbeddedHypersurface E F fun x : P ↦ κ x := by\n  haveI := h.smooth\n  haveI : IsManifold 𝓘(ℝ, F) 1 Sig := .of_le (n := ∞) (by simp)\n  refine ⟨inferInstance, h.contMDiff.comp contMDiff_subtype_val, h.isEmbedding.comp IsEmbedding.subtypeVal, fun x v w hvw ↦ ?_, h.finrank_add_one⟩\n  have h3 := mfderiv_comp x ((h.contMDiff x.1).mdifferentiableAt (by simp))\n    (((contMDiff_subtype_val (I := 𝓘(ℝ, F)) (n := 1) (U := P))).mdifferentiable one_ne_zero x)\n  have h4 : ∀ v : F, (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) (fun x : P ↦ κ x) x v : E) = mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) κ x.1 v := fun v ↦ by\n    let A : F →L[ℝ] E := mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) κ x.1\n    exact (congrArg (fun L : F →L[ℝ] E ↦ L v) h3).trans (congrArg A (mfderiv_opens_val P x v))\n  exact h.mfderiv_injective x.1 ((h4 v).symm.trans (Eq.trans hvw (h4 w)))\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz/RegularFlowCharts/Examples.lean",
+   "old": "* `IsEmbeddedHypersurface.codRestrict`, `comp_val`: embedded hypersurfaces and open sets.\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz/RegularFlowCharts/Restrict.lean",
+   "old": "namespace IsPullChart\n",
+   "new": "/-! ### Embedded hypersurfaces and open sets -/\n\nsection Open\n\nvariable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {Sig : Type*} [TopologicalSpace Sig] [ChartedSpace F Sig]\n\n/-- An embedded hypersurface of `M` with values in an open set `W` is one of `W`. -/\ntheorem IsEmbeddedHypersurface.codRestrict {W : Opens M} {κ : Sig → W} (h : IsEmbeddedHypersurface E F fun x ↦ (κ x).1) : IsEmbeddedHypersurface E F κ := by\n  have hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ κ := fun x ↦ contMDiffAt_opens_val_comp_iff.1 (h.contMDiff x)\n  haveI := h.smooth\n  haveI : IsManifold 𝓘(ℝ, F) 1 Sig := .of_le (n := ∞) (by simp)\n  refine ⟨h.smooth, hs, .of_comp hs.continuous continuous_subtype_val h.isEmbedding, fun x v w hvw ↦ h.mfderiv_injective x ?_, h.finrank_add_one⟩\n  have h1 := mfderiv_opens_val_comp ((hs x).mdifferentiableAt (by simp))\n  exact (h1 v).trans (Eq.trans hvw (h1 w).symm)\n\nomit [IsManifold 𝓘(ℝ, E) 1 M] in\n/-- An open part of an embedded hypersurface. -/\ntheorem IsEmbeddedHypersurface.comp_val {κ : Sig → M} (h : IsEmbeddedHypersurface E F κ) (P : Opens Sig) : IsEmbeddedHypersurface E F fun x : P ↦ κ x := by\n  haveI := h.smooth\n  haveI : IsManifold 𝓘(ℝ, F) 1 Sig := .of_le (n := ∞) (by simp)\n  refine ⟨inferInstance, h.contMDiff.comp contMDiff_subtype_val, h.isEmbedding.comp IsEmbedding.subtypeVal, fun x v w hvw ↦ ?_, h.finrank_add_one⟩\n  have h3 := mfderiv_comp x ((h.contMDiff x.1).mdifferentiableAt (by simp))\n    (((contMDiff_subtype_val (I := 𝓘(ℝ, F)) (n := 1) (U := P))).mdifferentiable one_ne_zero x)\n  have h4 : ∀ v : F, (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) (fun x : P ↦ κ x) x v : E) = mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) κ x.1 v := fun v ↦ by\n    let A : F →L[ℝ] E := mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) κ x.1\n    exact (congrArg (fun L : F →L[ℝ] E ↦ L v) h3).trans (congrArg A (mfderiv_opens_val P x v))\n  exact h.mfderiv_injective x.1 ((h4 v).symm.trans (Eq.trans hvw (h4 w)))\n\nend Open\n\nnamespace IsPullChart\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/RegularFlowCharts/Restrict.lean",
+   "old": "\n## Hypothesis checklist\n",
+   "new": "* `IsEmbeddedHypersurface.codRestrict`, `comp_val`: embedded hypersurfaces and open sets.\n\n## Hypothesis checklist\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Param.lean",
+   "old": "import Lorentz.SpacelikeDiameter.Examples\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Slice.lean",
+   "old": "import Lorentz.RegularFlowCharts.Examples\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Flow\n",
+   "new": "import Lorentz.PrecompactDiameter.Flow\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Bound\n",
+   "new": "import Lorentz.PrecompactDiameter.Bound\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Param\n",
+   "new": "import Lorentz.PrecompactDiameter.Param\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Slice\n",
+   "new": "import Lorentz.PrecompactDiameter.Slice\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Chart\n",
+   "new": "import Lorentz.PrecompactDiameter.Chart\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Theorem\n",
+   "new": "import Lorentz.PrecompactDiameter.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Examples\n",
+   "new": "import Lorentz.PrecompactDiameter.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Bound.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Flow\n",
+   "new": "import Lorentz.PrecompactDiameter.Flow\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Param.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Flow\n",
+   "new": "import Lorentz.PrecompactDiameter.Flow\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Slice.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Param\n",
+   "new": "import Lorentz.PrecompactDiameter.Param\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Slice.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Bound\n",
+   "new": "import Lorentz.PrecompactDiameter.Bound\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Chart.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Slice\n",
+   "new": "import Lorentz.PrecompactDiameter.Slice\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Theorem.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Chart\n",
+   "new": "import Lorentz.PrecompactDiameter.Chart\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Examples.lean",
+   "old": "import LorentzScaffold.PrecompactDiameter.Theorem\n",
+   "new": "import Lorentz.PrecompactDiameter.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-spacelike-diameter/Probe.lean",
+   "old": "import Lorentz\nimport LorentzScaffold.PrecompactDiameter\n",
+   "new": "import Lorentz\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Theorem.lean",
+   "old": "Source: Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`, Theorem 5.7, `:1241–1245`, and its proof, `:1249–1421`. Line numbers refer to this file.\n**No label is marked.**\n",
+   "new": "Source: Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`; line numbers refer to it. Certified:\n\n* **`schwthm:time_oriented_lorentzian_manifold`** — Theorem 5.7, `:1241–1245`, proof `:1249–1421`: `Lorentz.sbierski_theorem_5_7`.\n\nThe statement:\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "old": "Line numbers refer to this file.\n",
+   "new": "Line numbers refer to this file.\nMarked in `PrecompactDiameter.Theorem`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.RegularFlowCharts\n",
+   "new": "import Lorentz.RegularFlowCharts\nimport Lorentz.PrecompactDiameter\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.RegularFlowCharts.*` |",
+   "new": "| `Lorentz.PrecompactDiameter.*` | Sbierski 1507.00601, Theorem 5.7 as printed, for a continuous metric: an open set with compact closure, whose Cauchy hypersurface is the image of `B_1(0)` by a smooth embedding of `B_2(0)`, has a finite spacelike diameter, by one global regular flow chart; the maximal flow of a smooth field without zeros on a manifold, smooth jointly in time and point; a bound for the time that its lines stay in such a set; an instance in Minkowski space |\n| `Lorentz.RegularFlowCharts.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "  no metric in it. The timelike curves between its orbits are asked inside its domain (`HasTimelikeConnectedOrbits`).\n",
+   "new": "  no metric in it. The timelike curves between its orbits are asked inside its domain (`HasTimelikeConnectedOrbits`).\n  The flow itself, on the whole manifold and with its domain, is `IsMaximalFlow T I Φ` (`Lorentz/PrecompactDiameter/Flow.lean`): `I p` is the interval of `p`, and `Φ s p` has no meaning for `s ∉ I p`.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0079](entries/0079-the-last-step-of-a-proof-by-contradiction.md) | pattern | The last step of a proof by contradiction cut into targets, and finitely many symmetries |",
+   "new": "| [0079](entries/0079-the-last-step-of-a-proof-by-contradiction.md) | pattern | The last step of a proof by contradiction cut into targets, and finitely many symmetries |\n| [0080](entries/0080-maximal-flows-and-exit-times.md) | pattern | Maximal flows on a manifold, and how long a flow line stays in a globally hyperbolic open set |"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23) are bucket A, two remarks among them. Binder and\n# curation are two copies of one mapping: a rebinding is mirrored here. Not curated: the remarks,\n# and Thm 5.7, whose binder `ett` names only the axioms its causal steps use.\n",
+   "new": "lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23) are bucket A, two remarks among them. Binder and\n# curation are two copies of one mapping: a rebinding is mirrored here. Not curated: the other remarks.\n"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwthm:Exterior\"\n",
+   "new": "[[row]]\nlabel = \"schwthm:time_oriented_lorentzian_manifold\"\ndecls = [\"Lorentz.sbierski_theorem_5_7\", \"Lorentz.sbierski_theorem_5_7_of_isCauchySurface\", \"Lorentz.ConeInstance.spacelikeDiam_cone_lt_top\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-spacelike-diameter, 2026-12-23; AUDIT-1): Lorentz.sbierski_theorem_5_7, for a continuous metric, every dimension d + 1 ≥ 2, no hypothesis added; « globally hyperbolic » is that Σ is a Cauchy hypersurface of Def 2.12. It gives also the global regular flow chart and that N is connected. It holds for either answer to OQ-114: an ETT Cauchy surface given by ψ is one of Def 2.12 (sbierski_theorem_5_7_of_isCauchySurface), and the bound is for all Cauchy hypersurfaces of Def 2.12. Steps 1 and 3 as printed; in Step 2 the boundary functions h_f, h_p are bounded near each point of the closed ball, and their continuity (Step 2.3) is not shown.\"\npaper_findings = [\"Misprints: l.1256, « ℝ × M ⊆ D » for D ⊆ ℝ × M; l.1334, φ(ψ(B_2(0) ∩ U)) for φ(ψ(B_2(0)) ∩ U); l.1403, D_{ψ_1} for D_{ψ,1}.\", \"Slip, harmless: l.1264, « D_{ψ,1} ⊆ ℝ × B_1(0) ⊆ D_{ψ,2} ». The second inclusion holds only if the integral curves from ψ(B_1(0)) are complete in M; D_{ψ,1} ⊆ D_{ψ,2} is meant, and is what the proof uses.\"]\n\n[[row]]\nlabel = \"schwthm:Exterior\"\n"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwthm:time_oriented_lorentzian_manifold\"\n",
+   "new": "label = \"schwthm:time_oriented_lorentzian_manifold\"\nfindings = [\"Misprints: l.1256, « ℝ × M ⊆ D » for D ⊆ ℝ × M; l.1334, φ(ψ(B_2(0) ∩ U)) for φ(ψ(B_2(0)) ∩ U); l.1403, D_{ψ_1} for D_{ψ,1}.\", \"Slip, harmless: l.1264, « D_{ψ,1} ⊆ ℝ × B_1(0) ⊆ D_{ψ,2} ». The second inclusion holds only if the integral curves from ψ(B_1(0)) are complete in M; D_{ψ,1} ⊆ D_{ψ,2} is meant, and is what the proof uses.\"]\n"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "the rest is metric (regular flow charts from precompactness, then Thm 5.3).\"",
+   "new": "the rest is metric (regular flow charts from precompactness, then Thm 5.3). In Lean as printed since 2026-12-23: Lorentz.sbierski_theorem_5_7; marked (T-loc-c0-spacelike-diameter).\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-c0-spacelike-diameter\", \"Lorentz.IsFlowChart",
+   "new": "by = [\"Lorentz.sbierski_theorem_5_7\", \"Lorentz.IsFlowChart"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter.lean",
+   "to": "lean-lorentz/Lorentz/PrecompactDiameter.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Flow.lean",
+   "to": "lean-lorentz/Lorentz/PrecompactDiameter/Flow.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Bound.lean",
+   "to": "lean-lorentz/Lorentz/PrecompactDiameter/Bound.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Param.lean",
+   "to": "lean-lorentz/Lorentz/PrecompactDiameter/Param.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Slice.lean",
+   "to": "lean-lorentz/Lorentz/PrecompactDiameter/Slice.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Chart.lean",
+   "to": "lean-lorentz/Lorentz/PrecompactDiameter/Chart.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/PrecompactDiameter/Theorem.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PrecompactDiameter/Examples.lean",
+   "to": "lean-lorentz/Lorentz/PrecompactDiameter/Examples.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "None. Two lemmas and a definition are moved, with the variables they need.",
+ "notes": "Order: edits, new_files, graduation (paths before the move), moves. Each old occurs once at its turn on the tree at 734852e4; the TOML and JSON files parse; the mark is at position 404. Not run: make check, the binder, ledger, curation and restate tools, a package build."
+}

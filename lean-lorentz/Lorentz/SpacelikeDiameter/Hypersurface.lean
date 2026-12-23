@@ -299,6 +299,20 @@ theorem flowPoint_spacePart {d : ℕ} (x : CoordSpace d) : flowPoint (x 0) (spac
 
 theorem spacePart_stdVec_zero {d : ℕ} : spacePart d (stdVec 0) = 0 := by ext i; simp
 
+/-- `ℝ × ℝ^d` and `ℝ^{d+1}`. -/
+def timeSpaceEquiv (d : ℕ) : (ℝ × EuclideanSpace ℝ (Fin d)) ≃L[ℝ] CoordSpace d :=
+  LinearEquiv.toContinuousLinearEquiv
+    { toFun := fun z ↦ flowPoint z.1 z.2
+      invFun := fun x ↦ (x 0, spacePart d x)
+      map_add' := fun z z' ↦ by ext i; refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
+      map_smul' := fun k z ↦ by ext i; refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
+      left_inv := fun z ↦ by ext <;> simp
+      right_inv := fun x ↦ flowPoint_spacePart x }
+
+@[simp] theorem timeSpaceEquiv_apply {d : ℕ} (z : ℝ × EuclideanSpace ℝ (Fin d)) : timeSpaceEquiv d z = flowPoint z.1 z.2 := rfl
+
+@[simp] theorem timeSpaceEquiv_symm_apply {d : ℕ} (x : CoordSpace d) : (timeSpaceEquiv d).symm x = (x 0, spacePart d x) := rfl
+
 /-- A vector with no space part is a multiple of `∂/∂x₀`. -/
 theorem eq_smul_stdVec_of_spacePart_eq_zero {d : ℕ} {x : CoordSpace d} (h : spacePart d x = 0) : x = x 0 • stdVec 0 := by
   ext i

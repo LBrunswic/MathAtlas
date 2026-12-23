@@ -79,6 +79,7 @@ import Lorentz.Kruskal
 import Lorentz.MaximalInextendible
 import Lorentz.SpacelikeDiameter
 import Lorentz.RegularFlowCharts
+import Lorentz.PrecompactDiameter
 import Lorentz.InteriorDiameter
 import Lorentz.InteriorCompact
 import Lorentz.InteriorChart

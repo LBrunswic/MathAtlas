@@ -111,6 +111,7 @@ the equality of the two relations is not proved here.
   function of `t` (`Schwarzschild.exists_stretch`, `Lorentz/SchwarzschildDivergence/`). No Riemannian distance is needed.
 - **Flow charts** (`Lorentz/FlowChart/`): `IsFlowChart T n Δ ε p φ` is a chart onto `(-Δ, Δ) × (-ε, ε)^d`, centred at `p`, with `T = ∂/∂x₀`;
   no metric in it. The timelike curves between its orbits are asked inside its domain (`HasTimelikeConnectedOrbits`).
+  The flow itself, on the whole manifold and with its domain, is `IsMaximalFlow T I Φ` (`Lorentz/PrecompactDiameter/Flow.lean`): `I p` is the interval of `p`, and `Φ s p` has no meaning for `s ∉ I p`.
 - **Riemannian lengths of a degenerate or only continuous metric** (`Lorentz/SpacelikeDiameter/`): `arcLength ℓ`, `pathEDist ℓ S`, `pathDiam ℓ S` for a speed `ℓ` on the
   tangent vectors, with values in `ℝ≥0∞`. The diameter of a set is by the curves in it, not `Metric.ediam`. `spacelikeDiam` is over the hypersurfaces of
   Definition 2.12.

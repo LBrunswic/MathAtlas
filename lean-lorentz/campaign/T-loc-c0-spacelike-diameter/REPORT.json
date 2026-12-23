@@ -1,0 +1,126 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-spacelike-diameter",
+ "files": [
+  "scaffold/LorentzScaffold/PrecompactDiameter.lean",
+  "scaffold/LorentzScaffold/PrecompactDiameter/Flow.lean",
+  "scaffold/LorentzScaffold/PrecompactDiameter/Bound.lean",
+  "scaffold/LorentzScaffold/PrecompactDiameter/Param.lean",
+  "scaffold/LorentzScaffold/PrecompactDiameter/Slice.lean",
+  "scaffold/LorentzScaffold/PrecompactDiameter/Chart.lean",
+  "scaffold/LorentzScaffold/PrecompactDiameter/Theorem.lean",
+  "scaffold/LorentzScaffold/PrecompactDiameter/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-spacelike-diameter/Probe.lean",
+  "campaign/T-loc-c0-spacelike-diameter/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (14 declarations, probe.log). The files compile with -DwarningAsError=true; `import Lorentz` with them elaborates. No scaffold module outside this target is imported.",
+ "theorem": {
+  "decl": "Lorentz.sbierski_theorem_5_7",
+  "added_hypotheses": "none",
+  "conclusion": "N is connected; one regular flow chart (Definition 5.2) covers N; diam_s(N) < ∞. The print states the last only; Definition 5.1 is for connected N, so the first is part of it.",
+  "against_the_print": [
+   [
+    "(M, g) time oriented, g of class C⁰",
+    "carried"
+   ],
+   [
+    "standing assumptions (:228): smooth, Hausdorff, second countable, dimension ≥ 2",
+    "carried (finrank E = d + 1, 1 ≤ d); connected: not asked"
+   ],
+   [
+    "N ⊆ M open, precompact",
+    "N : Opens M, IsCompact (closure N)"
+   ],
+   [
+    "N globally hyperbolic",
+    "it has the Cauchy hypersurface of the next line but one, Definition 2.12; no separate hypothesis"
+   ],
+   [
+    "ψ : B_2(0) → M a smooth embedding",
+    "IsSmoothBallEmbedding: smooth on the ball, a topological embedding of the ball, injective differentials. ψ is a function on ℝ^d; its values outside the ball are not used"
+   ],
+   [
+    "ψ|B_1(0) : B_1(0) → N a Cauchy hypersurface of (N, g)",
+    "κ : B_1(0) → N with κ = ψ there, IsCauchyHypersurface for (N, g|_N), Definition 2.12 verbatim"
+   ]
+  ]
+ },
+ "argument_by_hand": {
+  "Step 1": "As printed. The flow of T is not complete, so its domain is carried. Smoothness, jointly in time and point: for a fixed start the times at which Φ_s is smooth near the point form an open and closed subset of the interval, by flow charts. χ₁ onto: the flow line of a point of N, cut to N, is inextendible there and meets Σ. χ₁ injective: two points of Σ on one flow line in N contradict that Σ is achronal in N; this also excludes the closed line.",
+  "T not tangent to Σ": "Over the open ball by the footnote :1179; over the closed ball by continuity of g(dψ v, dψ v). So χ₂ is a local diffeomorphism at (0, y) for |y| = 1 too, and the flow leaves the closure of Σ at once from ψ(y).",
+  "Step 2, one argument for cases 2 and 3 of 2.1 and for 2.3": "Let a ∉ N, and δ > 0 with Φ_r(a) outside the closure of Σ for 0 < r ≤ δ. For q near a, Φ_δ(q) is not in I⁺(Σ, N): else go from a along the flow to Φ_{δ/2}(a), then by openness of I⁺ in the complement of the closure of Σ to Φ_δ(q); the last part of this curve in N has no past end in N and does not meet Σ.",
+  "Step 2.1, p ∈ N": "In the chart χ₁⁻¹ the line is {y} × [s, …[, which does not come back near a point of N. No closed timelike curve is built.",
+  "Step 2.2": "Contained: a cluster point p of the line outside N gives a time δ at which the flow is defined near p, so the line goes on, in the future of Σ.",
+  "Step 2.3": "Not needed as stated. For y₀ in the closed ball the line of ψ(y₀) leaves N at some a = Φ_{s₀}(ψ(y₀)) with s₀ ≥ 0; the argument gives h_f(y) ≤ s₀ + δ for y near y₀, a time of the line of ψ(y₀) in M. With the same for -T and the compact closed ball: the closure of D_{ψ,1} is compact and in D_{ψ,2}.",
+  "Step 3": "As printed: bounds of the components on a compact set, g₀₀ = g(T, T) ≤ c < 0 on the closure of N, B = B_1(0) convex; then Theorem 5.3."
+ },
+ "steps": [
+  [
+   "flow of T, :1256-1264",
+   "Lorentz.exists_isMaximalFlow, Lorentz.IsMaximalFlow.contMDiffAt"
+  ],
+  [
+   "dχ₁, :1275-1283",
+   "Lorentz.IsMaximalFlow.mfderiv_flowParam_zero, injective_mfderiv_flowParam"
+  ],
+  [
+   "χ₁ a diffeomorphism, :1264-1285",
+   "Lorentz.IsPrecompactSlice.exists_flowParam_eq, injOn_flowParam, exists_chart"
+  ],
+  [
+   "Step 2.1, :1305-1338",
+   "Lorentz.IsPrecompactSlice.no_return (p ∈ N), exists_leaves and Lorentz.IsMaximalFlow.eventually_not_lt (p ∉ N), Lorentz.IsMaximalFlow.exists_time"
+  ],
+  [
+   "Step 2.2, :1342-1345",
+   "in exists_time: the bound is a time of the flow line in M"
+  ],
+  [
+   "Step 2.3, :1349-1396",
+   "replaced by Lorentz.IsPrecompactSlice.exists_bounds: a local bound, not the continuity of h_f and h_p"
+  ],
+  [
+   "Step 2, :1290, :1399-1414",
+   "Lorentz.IsPrecompactSlice.isCompact_closure_innerDomain, exists_component_bounds"
+  ],
+  [
+   "Step 3, :1417-1420, and the theorem",
+   "Lorentz.sbierski_theorem_5_7"
+  ]
+ ],
+ "open_questions": "The row does not depend on OQ-114. Hypothesis: if Σ is a Cauchy surface of (N, g) for ETT, it is one for Definition 2.12 (sbierski_theorem_5_7_of_isCauchySurface). Conclusion: diam_s over ETT's surfaces is a supremum over fewer hypersurfaces.",
+ "findings": [
+  "Misprints, :1334: φ(ψ(B_2(0) ∩ U)) for φ(ψ(B_2(0)) ∩ U); :1403: D_{ψ_1} for D_{ψ,1}; :1256: « ℝ × M ⊆ D » for D ⊆ ℝ × M. Slip, :1264: « D_{ψ,1} ⊆ ℝ × B_1(0) ⊆ D_{ψ,2} »: the second inclusion holds only if the flow lines from B_1(0) are complete; D_{ψ,1} ⊆ D_{ψ,2} is meant, and used.",
+  "Nothing false, and no gap: every step of the print can be justified. That T is transversal to ψ at the boundary of B_1(0) is said at :1331 (the tangent space there has no timelike vector); its reason, a limit from inside, is left to the reader."
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.ConeInstance.spacelikeDiam_cone_lt_top",
+   "says": "N = {‖x‖ + |t| < 1} in Minkowski space of dimension d + 1 ≥ 2, ψ(y) = (0, y): all hypotheses proved"
+  }
+ ],
+ "labels": [],
+ "mark_candidates": [
+  {
+   "label": "schwthm:time_oriented_lorentzian_manifold",
+   "decl": "Lorentz.sbierski_theorem_5_7",
+   "depends_on_open_question": "none"
+  }
+ ],
+ "not_proved": [
+  "the continuity of h_f and h_p and their extension by 0 (:1349-1396): not needed for the theorem",
+  "the flow chart with a prescribed slice {x₀ = 0} (:1331-1334), as a chart: replaced by the local injectivity of χ₂ at (0, y)",
+  "more general Cauchy hypersurfaces (:1247, a remark)"
+ ],
+ "kb_proposals": [
+  "The maximal flow on a manifold, with its domain: IsMaximalFlow. Joint smoothness for a field without zeros is IsMaximalFlow.contMDiffAt, stated for x ↦ Φ_{t(x)}(q(x)), which avoids product manifolds. -T: IsMaximalFlow.neg.",
+  "To bound an exit time from a globally hyperbolic open set one needs no continuity of the boundary function: an upper bound near each point of a compact set is enough (IsMaximalFlow.eventually_not_lt).",
+  "Inverse function theorem for ℝ^{d+1} → M: exists_local_inverse. A bijective local diffeomorphism onto an open set as an OpenPartialHomeomorph: the proof of IsPrecompactSlice.exists_chart.",
+  "Metric.continuousOn_val_mfderiv: y ↦ g(df_y v, df_y v) is continuous; off the diagonal use polarisation."
+ ],
+ "notes": "No label marked in a file. Order: Flow, Bound, Param, Slice, Chart, Theorem, Examples. Slice imports Lorentz.RegularFlowCharts.Examples for IsEmbeddedHypersurface.codRestrict, and Param imports Lorentz.SpacelikeDiameter.Examples for timeSpaceEquiv: both could move to a module that is not one of examples."
+}

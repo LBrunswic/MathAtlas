@@ -8,7 +8,6 @@ import Lorentz.QuasilinearSlice
 Programme target T-lor-regular-flow-charts (`programme/roadmap.toml`; layer 3, model C0). **No label is marked**: the lemmas have no ledger row. Source: Sbierski, arXiv 1507.00601,
 `papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`, the proof of Theorem 4.11, Step 3, `:1922–1991`. Line numbers refer to this file.
 
-* `IsEmbeddedHypersurface.codRestrict`, `comp_val`: embedded hypersurfaces and open sets.
 * **`HalfSpaceInstance.spacelikeDiam_cone_lt_top`**: all the hypotheses of `spacelikeDiam_lt_top_of_boundaryChart` hold for `M = {t < 1}` in Minkowski space of any dimension `d + 1 ≥ 2`, with
   `N = {‖x‖ + |t| < 1}`.
 
@@ -42,28 +41,6 @@ section Open
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]
   {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F] {Sig : Type w'} [TopologicalSpace Sig] [ChartedSpace F Sig]
-
-/-- An embedded hypersurface of `M` with values in an open set `W` is one of `W`. -/
-theorem IsEmbeddedHypersurface.codRestrict {W : Opens M} {κ : Sig → W} (h : IsEmbeddedHypersurface E F fun x ↦ (κ x).1) : IsEmbeddedHypersurface E F κ := by
-  have hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ κ := fun x ↦ contMDiffAt_opens_val_comp_iff.1 (h.contMDiff x)
-  haveI := h.smooth
-  haveI : IsManifold 𝓘(ℝ, F) 1 Sig := .of_le (n := ∞) (by simp)
-  refine ⟨h.smooth, hs, .of_comp hs.continuous continuous_subtype_val h.isEmbedding, fun x v w hvw ↦ h.mfderiv_injective x ?_, h.finrank_add_one⟩
-  have h1 := mfderiv_opens_val_comp ((hs x).mdifferentiableAt (by simp))
-  exact (h1 v).trans (Eq.trans hvw (h1 w).symm)
-
-omit [IsManifold 𝓘(ℝ, E) 1 M] in
-/-- An open part of an embedded hypersurface. -/
-theorem IsEmbeddedHypersurface.comp_val {κ : Sig → M} (h : IsEmbeddedHypersurface E F κ) (P : Opens Sig) : IsEmbeddedHypersurface E F fun x : P ↦ κ x := by
-  haveI := h.smooth
-  haveI : IsManifold 𝓘(ℝ, F) 1 Sig := .of_le (n := ∞) (by simp)
-  refine ⟨inferInstance, h.contMDiff.comp contMDiff_subtype_val, h.isEmbedding.comp IsEmbedding.subtypeVal, fun x v w hvw ↦ ?_, h.finrank_add_one⟩
-  have h3 := mfderiv_comp x ((h.contMDiff x.1).mdifferentiableAt (by simp))
-    (((contMDiff_subtype_val (I := 𝓘(ℝ, F)) (n := 1) (U := P))).mdifferentiable one_ne_zero x)
-  have h4 : ∀ v : F, (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) (fun x : P ↦ κ x) x v : E) = mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) κ x.1 v := fun v ↦ by
-    let A : F →L[ℝ] E := mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) κ x.1
-    exact (congrArg (fun L : F →L[ℝ] E ↦ L v) h3).trans (congrArg A (mfderiv_opens_val P x v))
-  exact h.mfderiv_injective x.1 ((h4 v).symm.trans (Eq.trans hvw (h4 w)))
 
 /-- The identity is an isometric map. -/
 theorem Metric.isIsometricMap_id (g : Metric E M) : g.IsIsometricMap g id :=

@@ -85,3 +85,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0077](entries/0077-regular-flow-charts.md) | pattern | Regular flow charts from a chart of an extension: pull-backs, causally convex sets, finite covers, finite coordinate diameters |
 | [0078](entries/0078-cones-of-a-chart-by-their-slope.md) | pattern | Cones of a chart by their slope, a broken line on the boundary of a double cone, segments of a chart as curves of the spacetime |
 | [0079](entries/0079-the-last-step-of-a-proof-by-contradiction.md) | pattern | The last step of a proof by contradiction cut into targets, and finitely many symmetries |
+| [0080](entries/0080-maximal-flows-and-exit-times.md) | pattern | Maximal flows on a manifold, and how long a flow line stays in a globally hyperbolic open set |

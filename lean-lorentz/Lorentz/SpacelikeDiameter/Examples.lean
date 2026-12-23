@@ -101,20 +101,6 @@ section Development
 
 variable {d : ℕ}
 
-/-- `ℝ × ℝ^d` and `ℝ^{d+1}`. -/
-def timeSpaceEquiv (d : ℕ) : (ℝ × EuclideanSpace ℝ (Fin d)) ≃L[ℝ] CoordSpace d :=
-  LinearEquiv.toContinuousLinearEquiv
-    { toFun := fun z ↦ flowPoint z.1 z.2
-      invFun := fun x ↦ (x 0, spacePart d x)
-      map_add' := fun z z' ↦ by ext i; refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
-      map_smul' := fun k z ↦ by ext i; refine Fin.cases ?_ (fun j ↦ ?_) i <;> simp
-      left_inv := fun z ↦ by ext <;> simp
-      right_inv := fun x ↦ flowPoint_spacePart x }
-
-@[simp] theorem timeSpaceEquiv_apply (z : ℝ × EuclideanSpace ℝ (Fin d)) : timeSpaceEquiv d z = flowPoint z.1 z.2 := rfl
-
-@[simp] theorem timeSpaceEquiv_symm_apply (x : CoordSpace d) : (timeSpaceEquiv d).symm x = (x 0, spacePart d x) := rfl
-
 /-- The coordinates of `ℝ^{d+1}` on an open subset `W` of `ℝ × ℝ^d`. -/
 def devChart (W : Opens (ℝ × EuclideanSpace ℝ (Fin d))) (hW : Nonempty W) : OpenPartialHomeomorph W (CoordSpace d) :=
   (W.openPartialHomeomorphSubtypeCoe hW).trans (timeSpaceEquiv d).toHomeomorph.toOpenPartialHomeomorph

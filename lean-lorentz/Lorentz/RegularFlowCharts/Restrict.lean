@@ -9,6 +9,7 @@ Programme target T-lor-regular-flow-charts (`programme/roadmap.toml`; layer 3, m
 * **`IsPullChart.isFlowLineChart`**: composed with a surjective isometric map a chart of Definition 5.2 keeps its image, so its `B` and the coordinate diameter of `B` (`:1987–1989`).
 * `restrictMap`, `isIsometricMap_restrictMap`: an isometry of `M` that maps an open `W` into itself is an isometric map of `W`.
 * **`Metric.IsVerticalChart.exists_isFlowLineChart`**: the restriction to a causally convex open set, over an open base (`:1967–1973`).
+* `IsEmbeddedHypersurface.codRestrict`, `comp_val`: embedded hypersurfaces and open sets.
 
 ## Hypothesis checklist
 
@@ -36,6 +37,36 @@ universe u u' v v'
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]
   {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {N : Type v'} [TopologicalSpace N] [ChartedSpace E' N] [IsManifold 𝓘(ℝ, E') 1 N]
   {g : Metric E M} {gN : Metric E' N} {ι : N → M} {d : ℕ} {ψ : OpenPartialHomeomorph M (CoordSpace d)}
+
+/-! ### Embedded hypersurfaces and open sets -/
+
+section Open
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {Sig : Type*} [TopologicalSpace Sig] [ChartedSpace F Sig]
+
+/-- An embedded hypersurface of `M` with values in an open set `W` is one of `W`. -/
+theorem IsEmbeddedHypersurface.codRestrict {W : Opens M} {κ : Sig → W} (h : IsEmbeddedHypersurface E F fun x ↦ (κ x).1) : IsEmbeddedHypersurface E F κ := by
+  have hs : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ κ := fun x ↦ contMDiffAt_opens_val_comp_iff.1 (h.contMDiff x)
+  haveI := h.smooth
+  haveI : IsManifold 𝓘(ℝ, F) 1 Sig := .of_le (n := ∞) (by simp)
+  refine ⟨h.smooth, hs, .of_comp hs.continuous continuous_subtype_val h.isEmbedding, fun x v w hvw ↦ h.mfderiv_injective x ?_, h.finrank_add_one⟩
+  have h1 := mfderiv_opens_val_comp ((hs x).mdifferentiableAt (by simp))
+  exact (h1 v).trans (Eq.trans hvw (h1 w).symm)
+
+omit [IsManifold 𝓘(ℝ, E) 1 M] in
+/-- An open part of an embedded hypersurface. -/
+theorem IsEmbeddedHypersurface.comp_val {κ : Sig → M} (h : IsEmbeddedHypersurface E F κ) (P : Opens Sig) : IsEmbeddedHypersurface E F fun x : P ↦ κ x := by
+  haveI := h.smooth
+  haveI : IsManifold 𝓘(ℝ, F) 1 Sig := .of_le (n := ∞) (by simp)
+  refine ⟨inferInstance, h.contMDiff.comp contMDiff_subtype_val, h.isEmbedding.comp IsEmbedding.subtypeVal, fun x v w hvw ↦ ?_, h.finrank_add_one⟩
+  have h3 := mfderiv_comp x ((h.contMDiff x.1).mdifferentiableAt (by simp))
+    (((contMDiff_subtype_val (I := 𝓘(ℝ, F)) (n := 1) (U := P))).mdifferentiable one_ne_zero x)
+  have h4 : ∀ v : F, (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) (fun x : P ↦ κ x) x v : E) = mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) κ x.1 v := fun v ↦ by
+    let A : F →L[ℝ] E := mfderiv 𝓘(ℝ, F) 𝓘(ℝ, E) κ x.1
+    exact (congrArg (fun L : F →L[ℝ] E ↦ L v) h3).trans (congrArg A (mfderiv_opens_val P x v))
+  exact h.mfderiv_injective x.1 ((h4 v).symm.trans (Eq.trans hvw (h4 w)))
+
+end Open
 
 namespace IsPullChart
 
