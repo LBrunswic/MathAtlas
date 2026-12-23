@@ -1,0 +1,221 @@
+{
+ "target": "T-loc-c0-flow-chart",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Proposition 2.8 is stated and proved as printed, a little stronger (the curves stay in the chart), and can be marked. The two remarks on the proof at l.335 are kept, but reworded: with the letter E read as the one the proof starts from, the printed proof is complete for the printed statement; the other is a tacit « without loss of generality ». No question for the author.",
+ "labels": [
+  {
+   "label": "schwprop:FlowChart",
+   "tex_lines": [
+    322,
+    332
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.TimeOrientation.sbierski_proposition_2_8",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart/Orbits.lean",
+   "notes": [
+    "T: a C^∞ section of the tangent bundle, timelike at every point, of no given time direction, as printed.",
+    "Chart: in the maximal C^∞ atlas, from an open neighbourhood of p onto (−Δ, Δ) × (−E, E)^d. The second factor is a cube, |x_i| < E for each i, as printed, not a Euclidean ball. φ(p) = 0. Δ, E > 0 exist for each p, as printed.",
+    "(i): ∂/∂x₀ = T at every point of U, and dφ(T) = e₀.",
+    "(ii): for every ordered pair of lines (−Δ, Δ) × {y}, (−Δ, Δ) × {z}, a future directed timelike curve (Defs 2.1, 2.2, n = ∞) from a point of the first to a point of the second, and a past directed one. Ordered pairs give all readings of « connected ». The curves are in U: stronger than printed.",
+    "« Orbits of T in the chart » are these lines: l.1314 speaks of « different orbits of T when restricted to U ». Proved to be the integral curves of T in U."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the four files and Probe.lean: exit 0; 15 axiom lines, all [propext, Classical.choice, Quot.sound]. No sorry, axiom or native_decide. `import Lorentz` with the module: no name clash. The patched files compile, with the scaffold import names."
+ },
+ "checks": {
+  "straightening": "By hand. M of class C^{n+1}, T of class C^n: read in a chart e the field f is C^n, and its flow is C^n in (time, point). G(x) = Flow(x₀, e(p) + L(0, x̲)), L linear invertible with L e₀ = f(e(p)). DG(0) = L; ∂G/∂x₀ = f ∘ G. φ⁻¹ = e⁻¹ ∘ G is C^n with its inverse near 0. Class C^n and not C^{n+1}, as disclosed; ∞ + 1 = ∞. T is C^n on an open W ∋ p only.",
+  "order_of_choice": "Δ from the straightening; η ≤ Δ from the openness of the cone at (p, T(p)); ρ = η/2; then ε' ≤ min(ε, η, ηρ/2). For −ρ ≤ s, t ≤ ρ, t − s ≥ ρ the direction is e₀ + w with |w_i| < 2ε'/ρ ≤ η, and the segment stays in the box, convex. Δ is never changed. No circle.",
+  "theorem_5_7": "l.1323: U disjoint from Σ is `N` in exists_isFlowChart; a past directed curve from the orbit to p, in U, is exists_narrow_connected. l.1313 needs a chart inside N in the same way. l.1331–1334 needs a flow chart whose slice {x₀ = 0} is a given hypersurface: not here, now said in REPORT.json.",
+  "instances": "tiltField: x² < (1 + √|x|)(1 + x²)², timelike. (1, 0) at the origin, (2, 1) at (0, 1). For −tiltField: if (s, 0) ∈ I⁺(p) with s ≥ 0, then p ≪ p, since the line of T from p to (s, 0) is past directed; t increases along ≪, so no. Right.",
+  "remark_1_on_l335": "The words are « Thus, we can choose E > 0 smaller such that »: the author says that E changes, and keeps the letter in I^±(0, (−Δ, Δ) × (−E, E)^d). With the first E, openness gives everything the statement asks. It is a real ambiguity only for the place of the curves, which Theorem 5.7 uses. Reworded so.",
+  "remark_2_on_l335": "No convention elsewhere in the paper covers it: T is future directed at l.1256 only, for Theorem 5.7. The statement is symmetric, so it is a tacit « without loss of generality ». Reworded so.",
+  "duplicates": "OdeDependence is used, not repeated. SecondFundamentalForm.NormalExp straightens nothing: it is the normal exponential map; common to both is the inverse function theorem only. Hypersurface.LevelSet.exists_straightening is for a function. exists_chart_of_parametrisation is the general form of a step inside Metric.exists_nearMinkowskiChart_of_curve, and continuousOn_chartVector₂ of continuousOn_chartVector; both may be used there one day, no need now.",
+  "scope": "git status: this target's own files; the other untracked files belong to other targets.",
+  "docstrings": "Checklists and SCOPE present; no overclaim after the edits."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-c0-flow-chart/REPORT.json, first remark on :335",
+   "what": "Too severe: it suggests that openness does not prove the claim. With the E one starts from it does, and the statement does not place the curves.",
+   "fix": "edits; same words in the curation and the binder."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-c0-flow-chart/REPORT.json, second remark; lean-lorentz/scaffold/LorentzScaffold/FlowChart/Orbits.lean, SCOPE",
+   "what": "True, but it is a tacit « without loss of generality », to be said so.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-c0-flow-chart/REPORT.json, not_proved",
+   "what": "The flow chart adapted to a hypersurface (l.1331–1334) is a third form that Theorem 5.7 needs, and was not named.",
+   "fix": "edits."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart/Orbits.lean",
+   "old": "* `T` is not asked to be future-directed, as in the statement. The printed proof takes `x₀⁺ ∈ [0, Δ)` with `(x₀⁺, x) ∈ I⁺(0)`, which\n  is for a future-directed `T`; the other case is the same with the two directions exchanged.\n",
+   "new": "* `T` is not asked to be future-directed, as in the statement. The printed proof tacitly takes it so (`x₀⁺ ∈ [0, Δ)` with\n  `(x₀⁺, x) ∈ I⁺(0)`); the statement is symmetric under a change of the time orientation, so nothing is lost.\n",
+   "why": "Fairer wording."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart/Orbits.lean",
+   "old": "* The curves are in `U`, which the statement does not say. The printed proof goes through `p` by the openness of\n  `I^±(0)` in the chart before `E` is made smaller, which gives curves in the first box; here one segment stays in the last one.\n",
+   "new": "* The curves are in `U`, which the statement does not say. The printed proof gives them by the openness of `I^±(0)`, through `p`, in\n  the chart one starts from; that is enough for the statement. Here one segment stays in the last chart.\n",
+   "why": "The printed proof is complete for the printed statement; the docstring must not suggest a gap."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-flow-chart/REPORT.json",
+   "old": "\"Proof, :335 (precision). « Thus, we can choose E > 0 smaller such that ... (x_0^+, x) ∈ I^+(0, (-Δ,Δ) x (-E,E)^d) ». The openness of I^+(0, box), quoted for this, is for the box before E is made smaller: it gives curves in the first chart, not in the smaller one, while the same letter E is used for both. Openness alone does not say that the curves stay in the final chart. They do, by the continuity of g: with E small against Δ, straight segments are timelike and stay in the box. The statement does not say that the curves are in the chart. The proof of Theorem 5.7 uses it at :1323, where Σ is disjoint from U.\"",
+   "new": "\"Precision, not an error: proof, l.335. E is made smaller, as the text says, and the same letter stands in I^±(0, (−Δ, Δ) × (−E, E)^d). Read with the E one starts from, the openness of I^± gives the claim, and the proof is complete: the statement does not say where the curves lie, and they lie in the chart one starts from. Read with the new E the claim is true too, but openness alone does not give it: for E small against Δ straight segments are timelike and stay in the box. It matters only for Theorem 5.7, l.1313–1328, where the curves must stay in N, or avoid Σ: start from a chart contained in N, or disjoint from Σ.\"",
+   "why": "Too severe: the text says that E is made smaller, and with the first E in I^± the printed proof is complete for the printed statement, which does not place the curves."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-flow-chart/REPORT.json",
+   "old": "\"Proof, :335 (precision). The choices x_0^+ ∈ [0,Δ) with (x_0^+, x) ∈ I^+(0) and x_0^- ∈ (-Δ,0] are for a future directed T; the statement does not assume it. Instance: g = -(1+√|x|)dt² + dx², T = -((1+x²)∂_t + x ∂_x). In every flow chart of T centred at p no point (x_0, 0) with x_0 >= 0 is in I^+(p) (neg_tilt_instance). The remedy is to exchange the two directions. In Theorem 5.7 T is future directed (:1256).\"",
+   "new": "\"Precision, not an error: proof, l.335. x₀⁺ ∈ [0, Δ) and x₀⁻ ∈ (−Δ, 0] tacitly take T future directed, which the statement does not ask. For a past directed T exchange the two, or reverse the time orientation of M: the statement is symmetric. In Theorem 5.7 T is future directed (l.1256). Instance: neg_tilt_instance, for g = -(1+√|x|)dt² + dx² and T = -((1+x²)∂_t + x ∂_x).\"",
+   "why": "Kept, as what it is: a tacit « without loss of generality »."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-flow-chart/REPORT.json",
+   "old": "\"nothing about regular flow charts (Definition 5.2) or Theorem 5.7\"",
+   "new": "\"nothing about regular flow charts (Definition 5.2) or Theorem 5.7; in particular not the flow chart of :1331-1334, whose slice {x_0 = 0} is a given hypersurface transverse to T: exists_isFlowChart takes a slice that is linear in a chart, and exists_chart_of_parametrisation is the tool for the other one\"",
+   "why": "Theorem 5.7 needs three forms of flow charts, not two."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0065-flow-charts.md",
+   "content": "---\nid: 0065\ntitle: \"Flow charts of a vector field, and charts with a prescribed inverse\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Straightening, no metric: `exists_isFlowChart`, for a C^n field on a C^{n+1} manifold, 1 ≤ n ≤ ∞, `T p ≠ 0`, with the domain in a given neighbourhood. `IsFlowChart.narrow` makes ε smaller; `IsFlowChart.exists_eq_flowPoint`: an integral curve in the domain runs in one line of the chart.\n- With `T p` timelike for a continuous metric: `IsFlowChart.exists_narrow_connected` keeps Δ, works for every small ε, and joins the orbits to each other and to the centre, both ways, inside the chart. To start inside an open set, choose the first chart there.\n- A chart with a prescribed inverse: give `exists_chart_of_parametrisation` a C^n map G on an open set of ℝ^{d+1}, with `G 0 = chartAt E p p` and G′(0) invertible. It returns the box, both C^n clauses and the germ of `φ.symm`. Use it for a flow chart whose slice {x₀ = 0} is a given hypersurface.\n- Openness of the timelike cone in points and directions at once: `continuousOn_chartVector₂` with `TimeOrientation.isOpen_isFutureTimelike`, then `mem_nhds_prod_iff`.\n",
+   "why": "kb 0065."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart.lean",
+   "old": "import LorentzScaffold.FlowChart.Straighten\n",
+   "new": "import Lorentz.FlowChart.Straighten\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart.lean",
+   "old": "import LorentzScaffold.FlowChart.Orbits\n",
+   "new": "import Lorentz.FlowChart.Orbits\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart.lean",
+   "old": "import LorentzScaffold.FlowChart.Examples\n",
+   "new": "import Lorentz.FlowChart.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart/Orbits.lean",
+   "old": "import LorentzScaffold.FlowChart.Straighten\n",
+   "new": "import Lorentz.FlowChart.Straighten\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart/Examples.lean",
+   "old": "import LorentzScaffold.FlowChart.Orbits\n",
+   "new": "import Lorentz.FlowChart.Orbits\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart/Orbits.lean",
+   "old": "model C0). It states and proves, as printed,\n\n* `schwprop:FlowChart` — Proposition 2.8,",
+   "new": "model C0). Certified:\n\n* **`schwprop:FlowChart`** — Proposition 2.8,",
+   "why": "The mark."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart/Orbits.lean",
+   "old": "`Lorentz.TimeOrientation.sbierski_proposition_2_8`; not marked here, a candidate for the mark.",
+   "new": "`Lorentz.TimeOrientation.sbierski_proposition_2_8`.",
+   "why": "The mark."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlowChart.lean",
+   "old": "model C0). No label is marked here. The parts:",
+   "new": "model C0). Marked: Proposition 2.8, in `FlowChart.Orbits`. The parts:",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.C0ConeSandwich\n",
+   "new": "import Lorentz.C0ConeSandwich\nimport Lorentz.FlowChart\n",
+   "why": "Import; in the middle of the list, away from the end where other graduations add theirs."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/C0Curves.lean",
+   "old": "* Prop 2.8 is not here; Def 2.9",
+   "new": "* Prop 2.8 is in `Lorentz.FlowChart.Orbits`; Def 2.9",
+   "why": "Stale."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` | a function on",
+   "new": "| `Lorentz.FlowChart.*` | Sbierski 1507.00601, Proposition 2.8, for a continuous metric: a chart in which a smooth timelike vector field is `∂/∂x₀` and any two of its orbits are joined by a future and by a past directed timelike curve, inside the chart; the straightening of a non-zero C^n vector field on a manifold, with no metric |\n| `Lorentz.OpenFields` | a function on",
+   "why": "Module table."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "- `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`",
+   "new": "- **Flow charts** (`Lorentz/FlowChart/`): `IsFlowChart T n Δ ε p φ` is a chart onto `(-Δ, Δ) × (-ε, ε)^d`, centred at `p`, with `T = ∂/∂x₀`;\n  no metric in it. The timelike curves between its orbits are asked inside its domain (`HasTimelikeConnectedOrbits`).\n- `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`",
+   "why": "§ 4."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0062](entries/0062-maximal-developments-as-unions.md) | pattern | Maximal developments as unions, and what the existence hypothesis is |",
+   "new": "| [0062](entries/0062-maximal-developments-as-unions.md) | pattern | Maximal developments as unions, and what the existence hypothesis is |\n| [0065](entries/0065-flow-charts.md) | pattern | Flow charts of a vector field, and charts with a prescribed inverse |",
+   "why": "If the rows 0063 and 0064 are there, put this one after them."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "# Prop 2.8 and Thm 5.7, whose binder `ett` names only the axioms their causal steps use.",
+   "new": "# and Thm 5.7, whose binder `ett` names only the axioms its causal steps use.",
+   "why": "Prop 2.8 is curated now."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwdef:lorentzian_distance_function\"\n",
+   "new": "[[row]]\nlabel = \"schwprop:FlowChart\"\ndecls = [\"Lorentz.TimeOrientation.sbierski_proposition_2_8\", \"Lorentz.IsFlowChart\", \"Lorentz.TimeOrientation.HasTimelikeConnectedOrbits\", \"Lorentz.exists_isFlowChart\", \"Lorentz.IsFlowChart.exists_narrow_connected\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-flow-chart, 2026-12-23; AUDIT-1): Lorentz.TimeOrientation.sbierski_proposition_2_8, for a continuous metric and a smooth timelike T of either time direction; the straightening, cited from Lee in the paper, is proved (Lorentz.exists_isFlowChart). Stronger than printed: the curves stay in U. The orbits of T in the chart are the lines (−Δ, Δ) × {y}, as l.1314 uses them. For l.1323, each orbit is joined to p too: Lorentz.IsFlowChart.exists_narrow_connected.\"\npaper_findings = [\"Precision, not an error: proof, l.335. E is made smaller, as the text says, and the same letter stands in I^±(0, (−Δ, Δ) × (−E, E)^d). Read with the E one starts from, the openness of I^± gives the claim, and the proof is complete: the statement does not say where the curves lie, and they lie in the chart one starts from. Read with the new E the claim is true too, but openness alone does not give it: for E small against Δ straight segments are timelike and stay in the box. It matters only for Theorem 5.7, l.1313–1328, where the curves must stay in N, or avoid Σ: start from a chart contained in N, or disjoint from Σ.\", \"Precision, not an error: proof, l.335. x₀⁺ ∈ [0, Δ) and x₀⁻ ∈ (−Δ, 0] tacitly take T future directed, which the statement does not ask. For a past directed T exchange the two, or reverse the time orientation of M: the statement is symmetric. In Theorem 5.7 T is future directed (l.1256).\"]\n\n[[row]]\nlabel = \"schwdef:lorentzian_distance_function\"\n",
+   "why": "New row, marked."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Used only by Thm 5.7 (ledger deps), hence its entry.\"",
+   "new": "In Lean as printed since 2026-12-23, for a continuous metric: Lorentz.TimeOrientation.sbierski_proposition_2_8; marked (T-loc-c0-flow-chart). (i) is proved, Lorentz.exists_isFlowChart; (ii) is proved there by straight segments, by the openness of the timelike cone in the tangent bundle, which keeps the curves in the chart. Used only by Thm 5.7 (ledger deps), hence its entry.\"",
+   "why": "Row schwprop:FlowChart."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwprop:FlowChart\"\n",
+   "new": "label = \"schwprop:FlowChart\"\nfindings = [\"Precision, not an error: proof, l.335. E is made smaller, as the text says, and the same letter stands in I^±(0, (−Δ, Δ) × (−E, E)^d). Read with the E one starts from, the openness of I^± gives the claim, and the proof is complete: the statement does not say where the curves lie, and they lie in the chart one starts from. Read with the new E the claim is true too, but openness alone does not give it: for E small against Δ straight segments are timelike and stay in the box. It matters only for Theorem 5.7, l.1313–1328, where the curves must stay in N, or avoid Σ: start from a chart contained in N, or disjoint from Σ.\", \"Precision, not an error: proof, l.335. x₀⁺ ∈ [0, Δ) and x₀⁻ ∈ (−Δ, 0] tacitly take T future directed, which the statement does not ask. For a past directed T exchange the two, or reverse the time orientation of M: the statement is symmetric. In Theorem 5.7 T is future directed (l.1256).\"]\n",
+   "why": "Findings, as in the curation."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-c0-flow-chart\", \"Lorentz.TimeOrientation.isOpen",
+   "new": "by = [\"Lorentz.TimeOrientation.sbierski_proposition_2_8\", \"Lorentz.TimeOrientation.isOpen",
+   "why": "The target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-c0-spacelike-diameter\", \"T-loc-c0-flow-chart\", ",
+   "new": "by = [\"T-loc-c0-spacelike-diameter\", \"Lorentz.IsFlowChart.exists_narrow_connected\", ",
+   "why": "Row Thm 5.7."
+  }
+ ],
+ "lean_written_by_the_auditor": "None.",
+ "notes": "Apply edits, new_files, graduation in this order; each `old` occurs once at its turn (simulated), and the TOML files parse afterwards. Anchors: Lorentz.lean after C0ConeSandwich, README before OpenFields, so the ERS graduations do not touch them; the kb index is anchored on the row 0062, to be placed after 0063 and 0064 if they are there. Not run: make check, the binder, ledger, curation and restate tools, a build after the move."
+}

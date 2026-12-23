@@ -1,0 +1,157 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-flow-chart",
+ "files": [
+  "scaffold/LorentzScaffold/FlowChart.lean",
+  "scaffold/LorentzScaffold/FlowChart/Straighten.lean",
+  "scaffold/LorentzScaffold/FlowChart/Orbits.lean",
+  "scaffold/LorentzScaffold/FlowChart/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-flow-chart/Probe.lean",
+  "campaign/T-loc-c0-flow-chart/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 15 declarations (probe.log). `lake build LorentzScaffold.FlowChart` passes with no warning from these files.",
+ "argument_by_hand": {
+  "i": "Flow of T, read in the preferred chart at p, from a linear slice L({x_0=0}) with L e_0 = T(p): G(s,x) = Flow(s, p + L(0,x)). DG(0) = L is invertible, so G is the inverse of a chart on a small box; dG(e_0) = T along the flow.",
+  "ii": "By continuity of g and openness of the cone, choose eta <= Delta such that e_0 + w has the time direction of T(p) at every x, for |x_mu|, |w_mu| < eta. Set rho = eta/2. If eps' <= min(eps, eta, eta*rho/2), the segment from (s,y) to (t,z), with -rho <= s, t <= rho, t-s >= rho and y, z in (-eps',eps')^d, has direction (t-s)(e_0 + w) with |w_i| < 2 eps'/rho <= eta. The box is convex, so the segment stays in (-Delta,Delta) x (-eps',eps')^d.",
+  "order_of_choice": "Delta (from i), then eta and rho, then eps'. Delta is never changed; every smaller eps' works.",
+  "direction": "T(p) is future or past directed. In the past case the same segments, run backwards, give the future directed curves."
+ },
+ "labels": [
+  {
+   "label": "schwprop:FlowChart",
+   "printed_name": "Proposition 2.8",
+   "tex_lines": [
+    322,
+    332
+   ],
+   "proof_lines": [
+    334,
+    341
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.TimeOrientation.sbierski_proposition_2_8"
+   ],
+   "vocabulary": [
+    "Lorentz.IsFlowChart",
+    "Lorentz.flowBox",
+    "Lorentz.flowPoint",
+    "Lorentz.flowOrbit",
+    "Lorentz.chartVector",
+    "Lorentz.TimeOrientation.HasTimelikeConnectedOrbits",
+    "Lorentz.TimeOrientation.HasFutureCurveIn",
+    "Lorentz.TimeOrientation.HasPastCurveIn",
+    "Lorentz.TimeOrientation.IsFutureDirectedCurve (Def 2.2, marked)",
+    "Lorentz.TimeOrientation.IsPastDirectedCurve (Def 2.2, marked)"
+   ],
+   "depends_on_open_question": "none. M is time oriented in the print, so OQ-115 is not involved.",
+   "clauses": [
+    [
+     "(M,g) a time oriented Lorentzian manifold with a continuous metric",
+     "g : Metric (CoordSpace d) M (continuous, no more), τ : TimeOrientation g, IsManifold ∞"
+    ],
+    [
+     "T a smooth vector field on M",
+     "ContMDiff ∞ of the section x ↦ ⟨x, T x⟩ of the tangent bundle"
+    ],
+    [
+     "T globally timelike",
+     "∀ x, g.IsTimelike (T x); no time direction asked"
+    ],
+    [
+     "for every p in M there exists a chart φ : U -> (-Δ,Δ) x (-E,E)^d, U an open neighbourhood of p, Δ, E > 0",
+     "φ : OpenPartialHomeomorph M (ℝ^{d+1}) in the maximal C^∞ atlas, U = φ.source, p ∈ φ.source, φ.target = flowBox d Δ ε (onto), 0 < Δ, 0 < ε"
+    ],
+    [
+     "centred at p",
+     "φ p = 0"
+    ],
+    [
+     "i) T has the coordinate representation ∂/∂x_0",
+     "IsFlowChart.field: ∂/∂x_0 = T at every point of U; IsFlowChart.mfderiv_apply: dφ(T) = e_0"
+    ],
+    [
+     "ii) every two orbits of T in the chart can be connected by a future as well as a past directed timelike curve",
+     "HasTimelikeConnectedOrbits: for all y, z in (-ε,ε)^d (ordered pair, y = z allowed), a future directed timelike curve from a point of the orbit of y to a point of the orbit of z, and a past directed one; both inside U"
+    ],
+    [
+     "definitions « flow chart » and « flow chart with timelike connected orbits »",
+     "IsFlowChart (centred at p, onto a box); IsFlowChart with HasTimelikeConnectedOrbits"
+    ]
+   ],
+   "beyond_print": [
+    "the curves stay in U (every curve built is one straight segment of the chart, without a corner; the statement gives a curve of Definition 2.1)",
+    "U inside a given neighbourhood of p (used at :1323, U disjoint from Σ); class C^n, 1 <= n <= ∞, on a C^{n+1} manifold with any model space of dimension d+1; T given on a neighbourhood of p, timelike at p only: TimeOrientation.exists_flowChart_connected",
+    "for a given flow chart, Δ kept, every small enough E works, and each orbit is joined to p itself in both directions: IsFlowChart.exists_narrow_connected (the proof of Theorem 5.7, :1323, quotes this from the printed proof)"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M Hausdorff, second countable, dimension d+1 >= 2 (:228)",
+     "here": "weakened",
+     "note": "not used; d >= 0"
+    },
+    {
+     "paper": "M smooth",
+     "here": "carried in the anchor, weakened to C^{n+1} in the general form",
+     "note": ""
+    },
+    {
+     "paper": "T globally timelike, smooth",
+     "here": "carried in the anchor, weakened in the general form",
+     "note": ""
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The statement is true as printed; no correction is needed.",
+    "Precision, not an error: proof, l.335. E is made smaller, as the text says, and the same letter stands in I^±(0, (−Δ, Δ) × (−E, E)^d). Read with the E one starts from, the openness of I^± gives the claim, and the proof is complete: the statement does not say where the curves lie, and they lie in the chart one starts from. Read with the new E the claim is true too, but openness alone does not give it: for E small against Δ straight segments are timelike and stay in the box. It matters only for Theorem 5.7, l.1313–1328, where the curves must stay in N, or avoid Σ: start from a chart contained in N, or disjoint from Σ.",
+    "Precision, not an error: proof, l.335. x₀⁺ ∈ [0, Δ) and x₀⁻ ∈ (−Δ, 0] tacitly take T future directed, which the statement does not ask. For a past directed T exchange the two, or reverse the time orientation of M: the statement is symmetric. In Theorem 5.7 T is future directed (l.1256). Instance: neg_tilt_instance, for g = -(1+√|x|)dt² + dx² and T = -((1+x²)∂_t + x ∂_x)."
+   ],
+   "questions": [
+    "« Orbits of T in the chart »: read as the lines (-Δ,Δ) x {y}. It is proved that they are integral curves of T and that every integral curve of T in U runs in one of them (IsFlowChart.isMIntegralCurveOn, IsFlowChart.exists_eq_flowPoint). A maximal integral curve of T in M can meet U in several such lines; Theorem 5.7 (:1314, « lie on different orbits of T when restricted to U ») uses the reading taken here.",
+    "« Can be connected »: read with the curves in U, the stronger reading."
+   ]
+  }
+ ],
+ "lemma_on_its_own": {
+  "decl": "Lorentz.exists_isFlowChart",
+  "says": "the straightening of a field with T(p) ≠ 0, class C^n (1 <= n <= ∞) on an open set of a C^{n+1} manifold of dimension d+1, no metric; the print cites Lee, Theorem 17.13. Proved, not assumed."
+ },
+ "instance": {
+  "decls": [
+   "Lorentz.coord_instance",
+   "Lorentz.tilt_instance",
+   "Lorentz.neg_tilt_instance"
+  ],
+  "what": "g = -(1+√|x|)dt² + dx² on the plane, continuous, not C^1 (proved); T = (1+x²)∂_t + x ∂_x, smooth, timelike, equal to (1,0) at (0,0) and (2,1) at (0,1). coord_instance applies the printed statement itself on EuclideanSpace ℝ (Fin 2); tilt_instance is the general form on ℝ × ℝ; neg_tilt_instance is the past directed field."
+ },
+ "extra_decls": [
+  "Lorentz.exists_chart_of_parametrisation",
+  "Lorentz.IsFlowChart.narrow",
+  "Lorentz.IsFlowChart.exists_segments",
+  "Lorentz.IsFlowChart.closed_curve_of_past",
+  "Lorentz.continuousOn_chartVector₂",
+  "Lorentz.TimeOrientation.isFutureDirectedCurve_segment",
+  "Lorentz.TimeOrientation.hasPastCurveIn_iff",
+  "Lorentz.TimeOrientation.hasFutureCurveIn_iff",
+  "Lorentz.rootTime_fst_lt"
+ ],
+ "not_proved": [
+  "no explicit formula for the charts of the instance",
+  "nothing about regular flow charts (Definition 5.2) or Theorem 5.7; in particular not the flow chart of :1331-1334, whose slice {x_0 = 0} is a given hypersurface transverse to T: exists_isFlowChart takes a slice that is linear in a chart, and exists_chart_of_parametrisation is the tool for the other one",
+  "the straightening for an analytic field",
+  "no example of a flow chart whose orbits are not timelike connected"
+ ],
+ "kb_proposals": [
+  "Flow charts of a vector field: exists_isFlowChart (no metric), IsFlowChart.narrow, exists_eq_flowPoint for integral curves; with a timelike field, IsFlowChart.exists_narrow_connected keeps Δ and gives curves inside U and to the centre.",
+  "A chart with a prescribed inverse: give a C^n map G on an open set of ℝ^{d+1} with G 0 = chartAt E p p and G'(0) invertible to exists_chart_of_parametrisation; it returns the box, both C^n clauses and the germ of φ.symm.",
+  "Openness of the cone for all points and directions at once: continuousOn_chartVector₂ with TimeOrientation.isOpen_isFutureTimelike, then mem_nhds_prod_iff."
+ ],
+ "notes": "No mark is written in a file: Orbits.lean lists `schwprop:FlowChart` without bold. On graduation the import lines LorentzScaffold.FlowChart.* become Lorentz.FlowChart.*. The binder entry of the row names ett = isOpen_Iplus, isOpen_Iminus; the proof here uses the openness of the timelike cone in the tangent bundle, not the openness of I^±."
+}

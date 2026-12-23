@@ -63,6 +63,7 @@ import Lorentz.PrintedDefinitions
 import Lorentz.C0Curves
 import Lorentz.C0Extension
 import Lorentz.C0ConeSandwich
+import Lorentz.FlowChart
 import Lorentz.TimelikeDiameter
 import Lorentz.ChartDiameter
 import Lorentz.MinkowskiInextendible

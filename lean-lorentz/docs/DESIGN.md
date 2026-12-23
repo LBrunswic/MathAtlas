@@ -107,6 +107,8 @@ the equality of the two relations is not proved here.
   `M̃` with values in `U` there, and `Metric.IsIsometricMap.isPiecewiseTimelikeCurve_comp` brings the curves of `M` to `M̃`;
   `Metric.IsIsometricMap.exists_lift` brings back those of `M̃` in `ι(M)`. A C⁰-inextendibility by lengths starts from
   `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).
+- **Flow charts** (`Lorentz/FlowChart/`): `IsFlowChart T n Δ ε p φ` is a chart onto `(-Δ, Δ) × (-ε, ε)^d`, centred at `p`, with `T = ∂/∂x₀`;
+  no metric in it. The timelike curves between its orbits are asked inside its domain (`HasTimelikeConnectedOrbits`).
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and
