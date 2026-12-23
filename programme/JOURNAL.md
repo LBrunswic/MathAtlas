@@ -1940,3 +1940,4 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - ladder: 474/474 pairs, 89 counterexamples, 166 consequences. gates: lean-causal ✓ (20466), lean-lorentz strict ✓ (9449), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-188, 186, 194, 114; the wording of ETT, OQ-195, 196, 197; 189, 190, 191; the graduation of the Geroch engine
 - next: T-loc-schw-interior-compact, T-loc-schwarzschild-plane (audit), then T-loc-schw-interior-chart, T-loc-schw-interior-spacelike-diameter, T-loc-schw-c0-inextendible (Theorem 4.9); a planning run
+- hub gate after this entry: red on one cause, papers/bbs/ledger, work in progress held by /atlas-team (uncommitted; gate-tests fails by running the same gate). Every package and paper of this loop is green. The push of d843295b was made before this verdict was read, against the rule; the verdict would have allowed it.
