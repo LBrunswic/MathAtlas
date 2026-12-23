@@ -79,3 +79,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0071](entries/0071-reach-of-causal-curves-and-the-angle.md) | pattern | The distance of the round sphere, the reach of causal curves, and global hyperbolicity over a line |
 | [0072](entries/0072-extensions-of-a-spacetime-and-curves-through-the-horizon.md) | pattern | Extensions of a spacetime: to prove one, to exclude one, and the Schwarzschild exterior through its horizon |
 | [0073](entries/0073-cauchy-surfaces-of-open-subsets-and-graphs.md) | pattern | Cauchy surfaces of an open subset, graphs in the Schwarzschild interior, lower bounds of lengths in a hypersurface |
+| [0074](entries/0074-the-maximal-schwarzschild-spacetime.md) | pattern | The maximal Schwarzschild spacetime: its regions, its isometries, and the ends of its timelike curves |

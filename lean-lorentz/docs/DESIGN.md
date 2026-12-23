@@ -234,8 +234,9 @@ achronal, so a negative statement on developments must say what its `S` is: for 
 `Lorentz/NoUGHDFlat.lean` is its product with `ℝ^{d-1}`. A product with a Euclidean space is stated by its two projections (`TimeOrientation.IsProductWith`), not on `M × F`.
 
 The Schwarzschild exterior and interior (`Lorentz/Schwarzschild/`) are warped products over open sets of the plane `(t, r)`, for every
-`d ≥ 3`, with `d` and `m` explicit and their inequalities as `Fact`s; a point is `((t, r), θ)`. They are two separate manifolds: the maximal
-extension is not there. The coordinates `(v^*, r)` give an extension of the exterior to `r > 0` (`eddMap`, `Lorentz/ExteriorInextendible/Eddington.lean`), not oriented in time
+`d ≥ 3`, with `d` and `m` explicit and their inequalities as `Fact`s; a point is `((t, r), θ)`. They are two separate manifolds. The maximal
+extension (`Lorentz/Kruskal/`) is the warped product over the open set `H` of the plane `(u, v)`, with `r(u, v)` the inverse function of `F̃` at `-uv`; the regions are the images of
+`maxExt`, `maxInt` and of their composites with `(u, v) ↦ (v, u)` and `(-u, -v)`, not subsets with a metric of their own. The coordinates `(v^*, r)` give an extension of the exterior to `r > 0` (`eddMap`, `Lorentz/ExteriorInextendible/Eddington.lean`), not oriented in time
 and not compared with `M_int`. The interior is globally hyperbolic (`intTime_globallyHyperbolic`, `Lorentz/InteriorReach/`): it lies over the line of the time function `-r`, and
 `(t, θ)` moves along `≤` by at most a function of `r`, so `HasBoundedFibres` applies as for a product with a Euclidean space.
 Its future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.

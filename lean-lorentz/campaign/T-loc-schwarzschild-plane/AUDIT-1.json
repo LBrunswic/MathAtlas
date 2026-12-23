@@ -1,0 +1,331 @@
+{
+ "target": "T-loc-schwarzschild-plane",
+ "also": "T-loc-schwarzschild-model",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The definitions are the printed ones: H, r(u, v), g_max with its constants, the time orientation, for every d ≥ 3 and m > 0. No row and no mark: confirmed. The case split and the convergence of the angle are right. Minor: one precision withdrawn, wrong line numbers, a remark worded as a theorem, a lemma whose name does not say its conclusion, a missing checklist. Theorem 4.9 is deduced in Lean below from Theorem 4.11 as its only hypothesis.",
+ "labels": [],
+ "rows_and_marks": "§ 4.1 has no ledger row; no ``**`label`**`` in the eight files. Theorem 4.9 is not claimed.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the eight files, exit 0; Probe.lean gives the committed log, 160 lines, all [propext, Classical.choice, Quot.sound]. `import Lorentz` with LorentzScaffold.Kruskal: no name clash. The five edited files compile."
+ },
+ "checks": {
+  "H_and_r": "F̃(r) = (r − r₊)e^{W(r)/s}, s = r₊/(d−2), W regular on [0, ∞): the continuation of :741. F̃(0) = −r₊e^{W(0)/s}, F̃ → ∞, F̃′ > 0 on [0, ∞), the horizon included. H = {uv < −F̃(0)}, r = F̃⁻¹(−uv): as printed.",
+  "metric": "On region I, du/u = (dr/D − dt)/(2s), dv/v = (dr/D + dt)/(2s), so −q(du⊗dv + dv⊗du) = −(q uv/(2s²D))(−D dt² + dr²/D): the condition is q uv = −2s²D, which is kruskalCoef_mul, and q = 2r₊/((d−2)F̃′(r)) satisfies it.",
+  "d_3": "F̃ = (r/2m − 1)e^{r/2m}, F̃′ = (r/4m²)e^{r/2m}, q = 4m/F̃′ = (16m³/r)e^{−r/2m}, bound 1: :688, :693, :704, :671. At uv = 0, q = 8m²/e.",
+  "d_4": "1/D = 1 + (r₊/2)(1/(r − r₊) − 1/(r + r₊)); F̃ = C(r − r₊)e^{2r/r₊}/(r + r₊), F̃′ = (2C/r₊)r²e^{2r/r₊}/(r + r₊)², q = r₊/F̃′. At uv = 0, q = 2r₊²/(Ce²), the limit of −2s²D/(uv) from both sides.",
+  "across_the_horizon": "q is a smooth function of r > 0, and r is smooth on H: no case distinction in the definition, no division by uv.",
+  "normalisation": "c is the zero of r*. The paper: c > r₊ for d > 3, (RStar) for d = 3, whose zero is some c > 2m (exists_normalisation_three). Another c multiplies F̃ by a constant λ², an isometry (u, v) → (λu, λv); said, not in Lean.",
+  "time_orientation": "By (1, 1) = ∂_u + ∂_v; future timelike iff a, b > 0.",
+  "regions": "I to IV as at :673–676; smooth isometric bijections onto I and II, inverse to (TFunction) with 2m replaced by s, orientation kept: ∂_t ↦ (−u, v)/(2s), both > 0 on I; −∂_r ↦ −(u, v)/(2sD), both > 0 on II.",
+  "III_IV_and_721": "Fair. On IV u > 0 > v and both increase to the future, so −v/u decreases and t_IV with it; on III uv decreases and r increases. The printed maps are isometries and reverse the orientation. One record, in the binder on schwthm:MainThm; not to be repeated as a new finding.",
+  "isometry_lemma": "g_B + r²h pulled back by ψ × φ is ψ*g_B' + (r'∘ψ)²φ*h' = g_B + r²h. Any bases and fibres; no converse claimed.",
+  "extensions": "IsCkExtension (Definition 2.15) with k = ∞ for the four regions; proper, since (0, 0, θ) is in no region.",
+  "max_cases": "(i) u₀ ≤ 0, v → ∞, region I at the end; (ii) the same with IV; (iii) uv → the bound, region II, r → 0. If v → ∞, u < 0 throughout, else uv would exceed the bound; both infinite is excluded; both finite gives u₀v₀ ≤ bound, and < contradicts inextendibility; both negative in (iii) is excluded since uv would decrease. The paper's limits; its arrows ↗ are max_lt_of_lt, and in (iii) follow from u, v > 0.",
+  "angle": "r²|ω′|² < 2q u′v′ ≤ (q/2)(u′ + v′)², q/r² bounded on the compact image of [a, b]; |θ(t) − θ(s)| ≤ K(u + v)|_s^t, Cauchy in ℝ^d, the sphere closed. The hand argument of kb 0072.",
+  "instance": "d = 3, any m: uv = −1/4 and 1/2 at the ends, the segment stays in {uv < 1}; from I to II. Right, not vacuous.",
+  "duplicates": "None by name. isIsometricMap_prodMap (WarpedProduct) is the case of one base; mfderiv_eddPlaneMap and mfderiv_timeMap are cases of mfderiv_opensMap. No need to rewrite them now. planeForm_kruskal is used, not redone.",
+  "scope": "git status shows this target's files only, in lean-lorentz."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schwarzschild-plane/REPORT.json, on :801–802",
+   "what": "A step left to the reader is not a finding.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Plane.lean, Radius.lean, Regions.lean",
+   "what": "Line numbers: the metric is at :704, F at :688, F̃′ at :693, H at :671, (TFunction) at :712–720.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Regions.lean, docstring",
+   "what": "« For III there is none that keeps r » reads as a theorem; Lean has only the two facts on r it follows from.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Cases.lean",
+   "what": "futureExtendible_of_tendsto proves the continuity of an updated function, not FutureExtendible.",
+   "fix": "Renamed continuousOn_update_of_tendsto in edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Examples.lean",
+   "what": "No hypothesis checklist.",
+   "fix": "edits."
+  }
+ ],
+ "plan_review": {
+  "T-loc-schw-c0-inextendible": {
+   "rows": [
+    "schwthm:MainThm, Theorem 4.9, :778–781",
+    "schwthm:dimensional_maximal_analytic_schwarzschild, :96–98"
+   ],
+   "verdict": "Everything is there except Theorem 4.11. The deduction :797–813 is short and written below.",
+   "sentence_by_sentence": [
+    "Lemma 2.17, γ timelike and inextendible: IsCkExtension.exists_leaving_lift, over [−1, 0].",
+    "« Without loss of generality future directed »: (ι, γ) becomes (ι ∘ R, R ∘ γ), R = maxNeg, which reverses the time (maxNeg_reverses); IsCkExtension.comp_isometry. New small lemma: PreservesTimeOrientation.reverse_left.",
+    "Three cases: max_cases.",
+    "« Eventually contained in I », while Theorems 4.10 and 4.11 are for curves over [−1, 0): the end [−q, 0) is taken and the time multiplied by q. Not said in the paper, immediate. New: IsCkExtension.exists_lift_end.",
+    "v* → ∞: (VRel), vStar_maxExt. On IV, after the swap, v* = (2r₊/(d−2)) log u.",
+    "« Furnishes a C⁰-extension of M_ext »: new lemma IsCkExtension.trans.",
+    "Contradiction to Theorem 4.10: exterior_not_extends. Case (iii): r → 0, Theorem 4.11."
+   ],
+   "form_of_4_11": "As printed: no ι : M_int → M̃, a C⁰-extension, and timelike γ : [−1, 0) → M_int with r → 0 such that ι ∘ γ extends to [−1, 0]; piecewise smooth curves, k = 0. Used for one given M̃ at a time. The curves met here are future directed, so a version for future directed curves would be enough here; r → 0 forces that direction anyway, as r increases along past directed ones.",
+   "regions_III_and_IV": "III never occurs: a future directed curve can only leave M_max through I, IV or II, and a past directed one is first reversed. IV goes to M_ext by the swap, which keeps the orientation; Theorem 4.10 asks for no direction, so the printed map would do for the extension, but v* would then be (2r₊/(d−2)) log(−v), which does not tend to ∞.",
+   "open_questions": "None is touched: IsCkExtension asks no time orientation of M̃.",
+   "mark": "With Theorem 4.11, state it for every c ≥ 0 with the setting of Definition 2.15 beside it, as sbierski_theorem_3_1 does (maximal_setting, maximal_spacetime); the same declaration serves the twin. For d = 3 the printed H and metric are the case IsPrintedNormalisation."
+  },
+  "T-loc-schwarzschild-model": "Nothing is left that Theorem 4.9 needs: assembly, extensions, causal properties and case split are here; the coordinates (v*, r, ω) are eddMap in Lorentz.ExteriorInextendible. Region III in ETT's sense, with the orientation reversed, would be a corollary that nothing uses. The planner may set both targets done."
+ },
+ "lean_for_the_plan": {
+  "status": "Written by the auditor. Compiled with lake env lean -DwarningAsError=true, standard axioms, against Lorentz.ExteriorInextendible. Not part of this graduation. Somebody else must read the statements. To add: the module docstring, then Theorem 4.11 in place of the hypothesis InteriorNotExtends, and the mark. LorentzScaffold.Kruskal becomes Lorentz.Kruskal.",
+  "files": [
+   {
+    "proposed": "lean-lorentz/scaffold/LorentzScaffold/MaximalInextendible.lean",
+    "decls": [
+     "Lorentz.TimeOrientation.IsCkExtension.trans",
+     "Lorentz.TimeOrientation.IsCkExtension.exists_lift_end",
+     "Lorentz.TimeOrientation.PreservesTimeOrientation.reverse_left",
+     "Lorentz.Schwarzschild.InteriorNotExtends",
+     "Lorentz.Schwarzschild.max_not_extends_future",
+     "Lorentz.Schwarzschild.max_not_isCkExtension",
+     "Lorentz.Schwarzschild.max_isCkInextendible_zero"
+    ],
+    "content": "import Lorentz.MinkowskiInextendible\nimport LorentzScaffold.Kruskal\nimport Lorentz.ExteriorInextendible\n\nopen Set Filter Topology Function\nopen scoped Manifold ContDiff Lorentz.WarpedProduct Lorentz.Schwarzschild\n\nnoncomputable section\n\nnamespace Lorentz\n\nuniverse u u' u₀ v v' v₀\n\nsection General\n\nvariable {E₀ : Type u₀} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] {N : Type v₀} [TopologicalSpace N] [ChartedSpace E₀ N] [IsManifold 𝓘(ℝ, E₀) 1 N]\n  {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n  {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {M' : Type v'} [TopologicalSpace M'] [ChartedSpace E' M'] [IsManifold 𝓘(ℝ, E') 1 M']\n  {gN : Metric E₀ N} {gM : Metric E M} {g' : Metric E' M'} {τ : TimeOrientation gN} {σ : TimeOrientation gM} {k l : ℕ∞} {ψ : N → M} {ι : M → M'}\n\n/-- **An extension of an extension is an extension** (`:809`, « furnishes a `C^0`-extension of `\\Mext` »). -/\ntheorem TimeOrientation.IsCkExtension.trans (h : σ.IsCkExtension g' k ι) (h' : τ.IsCkExtension gM l ψ) : τ.IsCkExtension g' k (ι ∘ ψ) where\n  setting_source := h'.setting_source\n  connected_source := h'.connected_source\n  isCkMetric_source := h'.isCkMetric_source\n  setting := h.setting\n  connected := h.connected\n  contMDiff := h.contMDiff.comp h'.contMDiff\n  isEmbedding := h.isEmbedding.comp h'.isEmbedding\n  val_mfderiv := (h.isIsometricMap.comp h'.isIsometricMap).val_mfderiv\n  range_ne_univ h1 := h.range_ne_univ (univ_subset_iff.1 (h1 ▸ range_comp_subset_range ψ ι))\n  finrank_eq := h'.finrank_eq.trans h.finrank_eq\n  isCkMetric := h.isCkMetric\n\n/-- **The end of a timelike curve that is eventually in the image of `N`**, with the time changed by a factor to run over `[-1, 0)` again: a timelike curve `δ` of `N`, and `ι ∘ ψ ∘ δ` extends to `[-1, 0]` if `ι ∘ γ`\ndoes. -/\ntheorem TimeOrientation.IsCkExtension.exists_lift_end (h' : τ.IsCkExtension gM l ψ) {γ : ℝ → M} {γ' : ℝ → M'} (hγ : gM.IsPiecewiseTimelikeCurve ∞ (Ico (-1) 0) γ)\n    (hγ' : g'.IsPiecewiseTimelikeCurve ∞ (Icc (-1) 0) γ') (he : EqOn γ' (fun s ↦ ι (γ s)) (Ico (-1) 0)) (hr : ∀ᶠ s in 𝓝[<] (0 : ℝ), γ s ∈ range ψ) :\n    ∃ q > (0 : ℝ), ∃ δ : ℝ → N, gN.IsPiecewiseTimelikeCurve ∞ (Ico (-1) 0) δ ∧ (∀ s ∈ Ico (-1 : ℝ) 0, ψ (δ s) = γ (q * s)) ∧ Tendsto (fun s ↦ q * s) (𝓝[<] 0) (𝓝[<] 0) ∧\n      ∃ γ'' : ℝ → M', g'.IsPiecewiseTimelikeCurve ∞ (Icc (-1) 0) γ'' ∧ EqOn γ'' (fun s ↦ (ι ∘ ψ) (δ s)) (Ico (-1) 0) := by\n  haveI := h'.setting_source.finiteDimensional\n  haveI := h'.setting.finiteDimensional\n  haveI := h'.setting_source.smooth\n  haveI := h'.setting.smooth\n  have hinf : (∞ : ℕ∞ω) ≠ 0 := by simp\n  obtain ⟨a, ha, h1⟩ := mem_nhdsLT_iff_exists_Ioo_subset.1 hr\n  -- `s₀ = -q`\n  obtain ⟨q, hq, hq1, hqa⟩ : ∃ q > (0 : ℝ), q ≤ 1 ∧ a < -q :=\n    ⟨min 1 (-a / 2), lt_min one_pos (by linarith [mem_Iio.1 ha]), min_le_left _ _, by have := min_le_right 1 (-a / 2); linarith [mem_Iio.1 ha]⟩\n  have h2 : ∀ s ∈ Ico (-1 : ℝ) 0, q * s ∈ Ico (-q) 0 := fun s hs ↦ ⟨by nlinarith [hs.1], mul_neg_of_pos_of_neg hq hs.2⟩\n  have hsub : Ico (-q) 0 ⊆ Ico (-1) 0 := Ico_subset_Ico_left (by linarith)\n  have h3 : gM.IsPiecewiseTimelikeCurve ∞ (Ico (-1) 0) fun s ↦ γ (q * s) := by\n    have := (hγ.comp_affine hinf hq 0).mono hinf (J := Ico (-1) 0) (fun s hs ↦ by simpa using hsub (h2 s hs)) ordConnected_Ico ⟨-1, by simp, -1 / 2, by norm_num, by norm_num⟩\n    simpa using this\n  have h4 : g'.IsPiecewiseTimelikeCurve ∞ (Icc (-1) 0) fun s ↦ γ' (q * s) := by\n    have := (hγ'.comp_affine hinf hq 0).mono hinf (J := Icc (-1) 0) (fun s hs ↦ by\n      change q * s + 0 ∈ Icc (-1 : ℝ) 0\n      exact ⟨by nlinarith [hs.1], by nlinarith [hs.2]⟩) ordConnected_Icc ⟨-1, by simp, 0, by simp, by norm_num⟩\n    simpa using this\n  obtain ⟨δ, h5, h6⟩ := h'.isIsometricMap.exists_lift h'.finrank_eq h'.isEmbedding.injective hinf h'.contMDiff h3 fun s hs ↦ h1 ⟨hqa.trans_le (h2 s hs).1, (h2 s hs).2⟩\n  refine ⟨q, hq, δ, h5, fun s hs ↦ (h6 hs).symm, ?_, _, h4, fun s hs ↦ (he (hsub (h2 s hs))).trans (congrArg ι (h6 hs))⟩\n  refine tendsto_nhdsWithin_iff.2 ⟨?_, eventually_mem_nhdsWithin.mono fun s hs ↦ mul_neg_of_pos_of_neg hq hs⟩\n  have : Tendsto (fun s : ℝ ↦ q * s) (𝓝 0) (𝓝 (q * 0)) := (continuous_const.mul continuous_id).tendsto 0\n  rw [mul_zero] at this\n  exact this.mono_left nhdsWithin_le_nhds\n\nomit [IsManifold 𝓘(ℝ, E₀) 1 N] in\nprivate theorem neg_swap (B : E →L[ℝ] E →L[ℝ] ℝ) (L : E₀ →L[ℝ] E) (a : E) (b : E₀) (h : B (-a) (L b) < 0) : B a (L (-b)) < 0 := by\n  rwa [map_neg, map_neg, ← neg_apply, ← map_neg B]\n\n/-- A map that preserves the orientations `τ`, `-σ` preserves `-τ`, `σ`. -/\ntheorem TimeOrientation.PreservesTimeOrientation.reverse_left (h : τ.PreservesTimeOrientation σ.reverse ψ) : τ.reverse.PreservesTimeOrientation σ ψ :=\n  fun x ↦ neg_swap (E₀ := E₀) (E := E) (gM.form (ψ x)) (mfderiv 𝓘(ℝ, E₀) 𝓘(ℝ, E) ψ x) (σ.field (ψ x)) (τ.field x) (h x)\n\nend General\n\nnamespace Schwarzschild\n\nvariable {d : ℕ} {m c : ℝ} [hd : Fact (3 ≤ d)] [hm : Fact (0 < m)] {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type v} [TopologicalSpace M] [ChartedSpace E M]\n  [IsManifold 𝓘(ℝ, E) 1 M] {g : Metric E M}\n\nvariable (d m) in\n/-- The statement of Theorem 4.11 (`:790–792`) for the extensions with target `(M, g)`. -/\ndef InteriorNotExtends (g : Metric E M) : Prop := ¬ ∃ (ι : Interior d m → M) (γ : ℝ → Interior d m), (intTime d m).IsCkExtension g 0 ι ∧\n  (intMetric d m).IsPiecewiseTimelikeCurve ∞ (Ico (-1) 0) γ ∧ Tendsto (fun s ↦ (γ s).1.1.2) (𝓝[<] 0) (𝓝 0) ∧\n    ∃ γ' : ℝ → M, g.IsPiecewiseTimelikeCurve ∞ (Icc (-1) 0) γ' ∧ EqOn γ' (fun s ↦ ι (γ s)) (Ico (-1) 0)\n\n/-- The three cases (`:806–812`), for a future-directed curve. -/\ntheorem max_not_extends_future (hc : 0 ≤ c) (h11 : InteriorNotExtends d m g) {ι : Maximal d m c → M} (h : (maxTime hc).IsCkExtension g 0 ι) {γ : ℝ → Maximal d m c}\n    (hγ : (maxTime hc).IsFutureDirectedCurve ∞ (Ico (-1) 0) γ) (hi : FutureInextendible 0 (Ico (-1) 0) γ) {γ' : ℝ → M} (hγ' : g.IsPiecewiseTimelikeCurve ∞ (Icc (-1) 0) γ')\n    (he : EqOn γ' (fun s ↦ ι (γ s)) (Ico (-1) 0)) : False := by\n  have hI : ∀ᶠ s : ℝ in 𝓝[<] 0, s ∈ Ico (-1 : ℝ) 0 := Ico_mem_nhdsLT (by norm_num)\n  have hs : 0 < 2 * rPlus d m / ((d : ℝ) - 2) := div_pos (mul_pos two_pos rPlus_pos) sub_two_pos\n  rcases max_cases hc (by simp) (by norm_num) hγ hi with ⟨h1, -, h2⟩ | ⟨h1, h2, -⟩ | ⟨h1, -, h2⟩\n  · obtain ⟨q, -, δ, h3, h4, h5, h6⟩ := (maxExt_isCkExtension hc).exists_lift_end hγ.1 hγ' he (h1.mono fun s hs ↦ by rw [range_maxExt]; exact hs)\n    refine exterior_not_extends (h.trans (maxExt_isCkExtension hc)) hc h3 ?_ h6\n    refine ((Real.tendsto_log_atTop.comp (h2.comp h5)).const_mul_atTop hs).congr' (hI.mono fun s hs ↦ ?_)\n    refine Eq.trans ?_ (vStar_maxExt hc (δ s)).1.symm\n    exact congrArg (fun x : Maximal d m c ↦ 2 * rPlus d m / ((d : ℝ) - 2) * Real.log x.1.1.2) (h4 s hs).symm\n  · obtain ⟨q, -, δ, h3, h4, h5, h6⟩ := (swapExt_isCkExtension hc).exists_lift_end hγ.1 hγ' he (h1.mono fun s hs ↦ by rw [range_swapExt]; exact hs)\n    refine exterior_not_extends (h.trans (swapExt_isCkExtension hc)) hc h3 ?_ h6\n    refine ((Real.tendsto_log_atTop.comp (h2.comp h5)).const_mul_atTop hs).congr' (hI.mono fun s hs ↦ ?_)\n    refine Eq.trans ?_ (vStar_maxExt hc (δ s)).1.symm\n    exact congrArg (fun x : Maximal d m c ↦ 2 * rPlus d m / ((d : ℝ) - 2) * Real.log x.1.1.1) (h4 s hs).symm\n  · obtain ⟨q, -, δ, h3, h4, h5, h6⟩ := (maxInt_isCkExtension hc).exists_lift_end hγ.1 hγ' he (h1.mono fun s hs ↦ by rw [range_maxInt]; exact hs)\n    refine h11 ⟨_, δ, h.trans (maxInt_isCkExtension hc), h3, (h2.comp h5).congr' (hI.mono fun s hs ↦ ?_), h6⟩\n    change kruskalR d m c (γ (q * s)).1.1 = _\n    rw [← h4 s hs]\n    exact kruskalR_kruskalUV hc (δ s).1.2.1 (δ s).1.2.2.ne\n\n/-- **Theorem 4.9 from Theorem 4.11, for a given target** (`:797–813`): `(M, g)`, in any universe and with no time orientation, is not a C⁰-extension of `M_max`. -/\ntheorem max_not_isCkExtension (hc : 0 ≤ c) (h11 : InteriorNotExtends d m g) (ι : Maximal d m c → M) : ¬ (maxTime hc).IsCkExtension g 0 ι := fun h ↦ by\n  have hinf : (∞ : ℕ∞ω) ≠ 0 := by simp\n  obtain ⟨γ', γ, h1, h2, h3, -, h5⟩ := h.exists_leaving_lift\n  rcases TimeOrientation.isFutureDirectedCurve_or_isPastDirectedCurve (maxTime hc) hinf h2 with h6 | h6\n  · exact max_not_extends_future hc h11 h h6 h5 h1 h3\n  · -- « otherwise reverse the time orientation »: `(ι ∘ R, R ∘ γ)`, `R (u, v, θ) = (-u, -v, θ)`\n    have hR : ContMDiff 𝓘(ℝ, Model d) 𝓘(ℝ, Model d) ∞ (maxNeg d m c) :=\n      WarpedProduct.contMDiff_prodMk ((contMDiff_kruskalNeg ∞).comp WarpedProduct.contMDiff_fst) WarpedProduct.contMDiff_snd\n    have hRR : ∀ x : Maximal d m c, maxNeg d m c (maxNeg d m c x) = x := (maxNeg d m c).left_inv\n    have hRτ := (maxNeg_reverses (d := d) (m := m) hc).reverse_left\n    have h7 : (maxTime hc).IsFutureDirectedCurve ∞ (Ico (-1) 0) fun t ↦ maxNeg d m c (γ t) :=\n      TimeOrientation.IsFutureDirectedCurve.map_of_cones hinf hR (fun x v hv ↦ ((maxNeg_isIsometricMap hc).isFutureTimelike_iff hRτ).2 hv)\n        (TimeOrientation.isPastDirectedCurve_iff_reverse.1 h6)\n    refine max_not_extends_future hc h11 (h.comp_isometry (maxTime hc) h.setting_source h.isCkMetric_source rfl (maxNeg d m c) hR (maxNeg_isIsometricMap hc)) h7 ?_ h1 fun t ht ↦ ?_\n    · rintro ⟨δ, h12, h13⟩\n      exact h5 ⟨fun t ↦ maxNeg d m c (δ t), hR.continuous.comp_continuousOn h12, fun t ht ↦ (congrArg _ (h13 ht)).trans (hRR _)⟩\n    · rw [h3 ht]; exact congrArg ι (hRR (γ t)).symm\n\n/-- **Theorem 4.9 from Theorem 4.11**. -/\ntheorem max_isCkInextendible_zero (hc : 0 ≤ c)\n    (h11 : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (M : Type) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] (g : Metric E M), InteriorNotExtends d m g) :\n    (maxTime (d := d) (m := m) hc).IsCkInextendible 0 := fun ⟨X⟩ ↦ max_not_isCkExtension hc (h11 _ _ X.metric) X.emb X.isCkExtension\n\nend Schwarzschild\n\nend Lorentz\n\n"
+   }
+  ]
+ },
+ "for_the_registers": [
+  "T-loc-schwarzschild-plane and T-loc-schwarzschild-model: done after the graduation, the planner's call.",
+  "T-loc-schw-c0-inextendible: waits only on T-loc-schw-interior-spacelike-diameter."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Plane.lean",
+   "old": "on `{uv < 1}` (`:706`).",
+   "new": "on `{uv < 1}` (`:704`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Plane.lean",
+   "old": "(du ⊗ dv + dv ⊗ du)` (`:706`). -/",
+   "new": "(du ⊗ dv + dv ⊗ du)` (`:704`). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Radius.lean",
+   "old": "for `d = 3` (`:693`), with",
+   "new": "for `d = 3` (`:688`), with"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Radius.lean",
+   "old": "`H = {uv < 1}` (`:672`)",
+   "new": "`H = {uv < 1}` (`:671`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Radius.lean",
+   "old": "for `d = 3` (`:698`)",
+   "new": "for `d = 3` (`:693`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Regions.lean",
+   "old": "(`:710–718`, `:752`)",
+   "new": "(`:712–720`, `:752`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Regions.lean",
+   "old": "For III there is none that keeps `r`: `r` increases along `≪` between points of III\n  (`kruskalR_lt_of_lt_regionIII`), and decreases along `≪` in `M_int`.",
+   "new": "For III no isometry that keeps `r` preserves it, since `r` increases along `≪` between points of III\n  (`kruskalR_lt_of_lt_regionIII`) and decreases along `≪` in `M_int` (`int_lt_of_lt`); this last conclusion is not a theorem here."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Regions.lean",
+   "old": "* That no isometry whatever of III onto `M_int` preserves the time orientation is not claimed, only that none keeps `r`.",
+   "new": "* That no isometry whatever of III onto `M_int` preserves the time orientation is not claimed. That none that keeps `r` does is a remark, from two theorems on `r`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Cases.lean",
+   "old": "theorem futureExtendible_of_tendsto {X",
+   "new": "theorem continuousOn_update_of_tendsto {X"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Cases.lean",
+   "old": "have h1 := futureExtendible_of_tendsto hab",
+   "new": "have h1 := continuousOn_update_of_tendsto hab"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Cases.lean",
+   "old": "exact futureExtendible_of_tendsto hab",
+   "new": "exact continuousOn_update_of_tendsto hab"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Cases.lean",
+   "old": "* Theorem 4.9 is not here. Past-directed",
+   "new": "* Theorem 4.9 is not here. `max_cases` gives limits, without the arrows `↗` of the paper; that `u` and `v` increase is `max_lt_of_lt`. Past-directed"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Examples.lean",
+   "old": "## SCOPE (disclosed)\n",
+   "new": "## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| `kruskal_lt_of_segment`: `d ≥ 3`, `m > 0`, `c ≥ 0`, the segment in `H` | ✓ carried |\n| `maximal_three_instance`: `d = 3`, `m > 0` | ✓ carried; the zero `c` of `r^*` is that of (RStar) |\n\n## SCOPE (disclosed)\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schwarzschild-plane/REPORT.json",
+   "old": "Precision, not an error (:801-802): that one of (i)-(iii) holds uses that a timelike curve with (u,v) -> (u_0,v_0) in H also converges on the sphere, so is extendible. It is left to the reader; it follows from r^2|omega'|^2 < (4r+/((d-2)F~'(r))) u'v' (max_futureExtendible).",
+   "new": "No finding at :801-802: that a timelike curve with (u,v) -> (u_0,v_0) in H also converges on the sphere, so is extendible, is left to the reader; it follows from r^2|omega'|^2 < (4r+/((d-2)F~'(r))) u'v' (max_futureExtendible)."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0074-the-maximal-schwarzschild-spacetime.md",
+   "content": "---\nid: 0074\ntitle: \"The maximal Schwarzschild spacetime: its regions, its isometries, and the ends of its timelike curves\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The spacetime is `Schwarzschild.Maximal d m c`, points ((u, v), θ), with `maxMetric hc`, `maxTime hc`, `hc : 0 ≤ c`, c the zero of r^*. For the printed formulas in d = 3 take `IsPrintedNormalisation m c` (`exists_normalisation_three`): H = {uv < 1} (`kruskalBound_three`), coefficient (16m³/r) e^{-r/2m} (`kruskalCoef_three`).\n- Vectors of the plane: future timelike is a, b > 0 (`kruskalTime_isFutureTimelike_iff`). Along `≪`, u and v increase (`max_lt_of_lt`).\n- Regions: I is the image of `maxExt`, II of `maxInt`, IV of `maxSwap ∘ maxExt`, III of `maxNeg ∘ maxInt` (`range_maxExt`, …). Each is an extension of Definition 2.15 (`maxExt_isCkExtension`, …). For IV use the swap (u, v) ↦ (v, u), which keeps the time orientation, and not (-u, -v), which reverses it. `maxNeg` is the time reversal for « without loss of generality future directed ».\n- v^* on region I: `vStar_maxExt`.\n- The end of a future inextendible timelike curve: `max_cases`. If only u and v are known to converge in H: `max_futureExtendible`; the angle converges since |θ(t) - θ(s)| ≤ K((u + v)(t) - (u + v)(s)) (`norm_angle_sub_le`).\n- Maps between open sets of vector spaces: `contMDiff_opensMap`, `mfderiv_opensMap`, `isIsometricMap_opensMap`; give F and F' explicitly. Products over two bases: `WarpedProduct.isIsometricMap_prodMap_of_base`, `preserves_prodMap_of_base`; orientations compose by `PreservesTimeOrientation.comp`.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal.lean",
+   "old": "import LorentzScaffold.Kruskal.Examples\n",
+   "new": "import Lorentz.Kruskal.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Plane.lean",
+   "old": "import LorentzScaffold.Kruskal.Radius\n",
+   "new": "import Lorentz.Kruskal.Radius\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Plane.lean",
+   "old": "import LorentzScaffold.Kruskal.Maps\n",
+   "new": "import Lorentz.Kruskal.Maps\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Regions.lean",
+   "old": "import LorentzScaffold.Kruskal.Plane\n",
+   "new": "import Lorentz.Kruskal.Plane\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Model.lean",
+   "old": "import LorentzScaffold.Kruskal.Regions\n",
+   "new": "import Lorentz.Kruskal.Regions\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Cases.lean",
+   "old": "import LorentzScaffold.Kruskal.Model\n",
+   "new": "import Lorentz.Kruskal.Model\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Examples.lean",
+   "old": "import LorentzScaffold.Kruskal.Cases\n",
+   "new": "import Lorentz.Kruskal.Cases\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schwarzschild-plane/Probe.lean",
+   "old": "import LorentzScaffold.Kruskal\n",
+   "new": "import Lorentz.Kruskal\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.ExteriorInextendible\n",
+   "new": "import Lorentz.ExteriorInextendible\nimport Lorentz.Kruskal\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Not the maximal extension |",
+   "new": "The maximal extension is in `Lorentz.Kruskal.*` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.SchwarzschildDivergence.*` |",
+   "new": "| `Lorentz.Kruskal.*` | Sbierski 1507.00601, § 4.1: the maximal Schwarzschild spacetime `H × S^{d-1}`, every `d ≥ 3`, in the coordinates `(u, v)`, with `r(u, v)`, the printed metric, smooth across the horizon, and its time orientation; it is an extension of the exterior by the regions I and IV and of the interior by II and III; the three ends of a future inextendible timelike curve (proof of Theorem 4.9). Not Theorem 4.9; not that the metric is Ricci-flat |\n| `Lorentz.SchwarzschildDivergence.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "They are two separate manifolds: the maximal\nextension is not there. The coordinates",
+   "new": "They are two separate manifolds. The maximal\nextension (`Lorentz/Kruskal/`) is the warped product over the open set `H` of the plane `(u, v)`, with `r(u, v)` the inverse function of `F̃` at `-uv`; the regions are the images of\n`maxExt`, `maxInt` and of their composites with `(u, v) ↦ (v, u)` and `(-u, -v)`, not subsets with a metric of their own. The coordinates"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0072-extensions-of-a-spacetime-and-curves-through-the-horizon.md",
+   "old": "- By hand, not in Lean: when u and v",
+   "new": "- In Lean, `Schwarzschild.max_futureExtendible` (entry 0074): when u and v"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0073](entries/0073-cauchy-surfaces-of-open-subsets-and-graphs.md) | pattern | Cauchy surfaces of an open subset, graphs in the Schwarzschild interior, lower bounds of lengths in a hypersurface |",
+   "new": "| [0073](entries/0073-cauchy-surfaces-of-open-subsets-and-graphs.md) | pattern | Cauchy surfaces of an open subset, graphs in the Schwarzschild interior, lower bounds of lengths in a hypersurface |\n| [0074](entries/0074-the-maximal-schwarzschild-spacetime.md) | pattern | The maximal Schwarzschild spacetime: its regions, its isometries, and the ends of its timelike curves |"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "nothing of it is in Lean (T-loc-schwarzschild-model, behind\n# T-loc-schwarzschild-plane and T-lor-warped-product; the package Lorentz exists, 763b1eea, DEC-307).",
+   "new": "in Lean since 2026-12-23: the regions in Lorentz.Schwarzschild, the\n# maximal spacetime in Lorentz.Kruskal (Lorentz.Schwarzschild.maximal_spacetime)."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "and only Thm 4.9 needs the maximal spacetime (T-loc-schwarzschild-model);",
+   "new": "and only Thm 4.9 needs the maximal spacetime (in Lean since 2026-12-23: the module Lorentz.Kruskal);"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"Causal.",
+   "new": "by = [\"Lorentz.Schwarzschild.maximal_spacetime\", \"Causal."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "new": "by = [\"Lorentz.Schwarzschild.maximal_spacetime\", \"Lorentz.Schwarzschild.max_cases\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "new": "by = [\"Lorentz.Schwarzschild.maximal_spacetime\", \"Lorentz.Schwarzschild.max_cases\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "§4.1 has no ledger row; the model is T-loc-schwarzschild-model's (same audit).\"",
+   "new": "§4.1 has no ledger row; the model is T-loc-schwarzschild-model's (same audit). In Lean since 2026-12-23: Lorentz.Schwarzschild.negExt_reverses and negInt_reverses (the printed maps reverse), swapExt_preserves (the swap).\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "2026-12-23 (planning run after the wave of 7): the assembly is T-loc-schw-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\"",
+   "new": "2026-12-23 (planning run after the wave of 7): the assembly is T-loc-schw-c0-inextendible. In Lean since 2026-12-23: the maximal spacetime (Lorentz.Schwarzschild.maximal_spacetime) and the case split of :800–806 (Lorentz.Schwarzschild.max_cases).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\""
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/Kruskal.lean",
+   "to": "lean-lorentz/Lorentz/Kruskal.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Radius.lean",
+   "to": "lean-lorentz/Lorentz/Kruskal/Radius.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Maps.lean",
+   "to": "lean-lorentz/Lorentz/Kruskal/Maps.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Plane.lean",
+   "to": "lean-lorentz/Lorentz/Kruskal/Plane.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Regions.lean",
+   "to": "lean-lorentz/Lorentz/Kruskal/Regions.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Model.lean",
+   "to": "lean-lorentz/Lorentz/Kruskal/Model.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Cases.lean",
+   "to": "lean-lorentz/Lorentz/Kruskal/Cases.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/Kruskal/Examples.lean",
+   "to": "lean-lorentz/Lorentz/Kruskal/Examples.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "None in this target. The file under lean_for_the_plan: Theorem 4.9 from Theorem 4.11.",
+ "notes": "Order: edits, new_files, graduation (paths before the move), moves. Each old occurs once at its turn against the tree at e5c482a1, where Theorem 4.10 and InteriorDiameter have graduated; the TOML and JSON files parse. The curation rows of Theorem 4.9 and its twin are left as they are: no statement of theirs is proved yet. Radial.lean:29 and Coordinates.lean:27 still say, rightly, that the maximal extension is not in those files. Not run: make check, the binder, ledger, curation and restate tools, a build after the move."
+}

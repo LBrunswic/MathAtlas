@@ -1,0 +1,162 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schwarzschild-plane",
+ "also": "T-loc-schwarzschild-model, reached (see model_left)",
+ "files": [
+  "scaffold/LorentzScaffold/Kruskal.lean",
+  "scaffold/LorentzScaffold/Kruskal/Radius.lean",
+  "scaffold/LorentzScaffold/Kruskal/Maps.lean",
+  "scaffold/LorentzScaffold/Kruskal/Plane.lean",
+  "scaffold/LorentzScaffold/Kruskal/Regions.lean",
+  "scaffold/LorentzScaffold/Kruskal/Model.lean",
+  "scaffold/LorentzScaffold/Kruskal/Cases.lean",
+  "scaffold/LorentzScaffold/Kruskal/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schwarzschild-plane/Probe.lean",
+  "campaign/T-loc-schwarzschild-plane/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on the 160 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "hypotheses": "every d >= 3, m > 0; r^* normalised by r^*(c) = 0, any c >= 0 (paper: c > r+, or (RStar) for d = 3)",
+ "statements": [
+  {
+   "what": "F~ : ]0,oo[ -> ]-r+ e^{(d-2)W(0)/r+}, oo[ is a bijection with a C^oo inverse; for d = 3 and (RStar): F~ = (r/2m - 1)e^{r/2m}, bound 1",
+   "decls": [
+    "Lorentz.Schwarzschild.bijOn_tildeF",
+    "Lorentz.Schwarzschild.contDiffOn_invTildeF",
+    "Lorentz.Schwarzschild.tildeF_three",
+    "Lorentz.Schwarzschild.kruskalBound_three",
+    "Lorentz.Schwarzschild.exists_normalisation_three"
+   ]
+  },
+  {
+   "what": "H = {uv < r+ e^{(d-2)W(0)/r+}}, connected; r(u,v) smooth, positive, = r+ exactly on uv = 0",
+   "decls": [
+    "Lorentz.Schwarzschild.kruskalPlane",
+    "Lorentz.Schwarzschild.kruskalR",
+    "Lorentz.Schwarzschild.contDiffOn_kruskalR",
+    "Lorentz.Schwarzschild.kruskalR_eq_rPlus_iff"
+   ]
+  },
+  {
+   "what": "-(2r+/((d-2)F~'(r)))(du dv + dv du) is a smooth Lorentzian metric on all of H; the coefficient times uv is -2(r+/(d-2))^2 D(r); for d = 3 it is (16m^3/r)e^{-r/2m}",
+   "decls": [
+    "Lorentz.Schwarzschild.kruskalMetric",
+    "Lorentz.Schwarzschild.kruskalMetric_isCkMetric",
+    "Lorentz.Schwarzschild.kruskalCoef_mul",
+    "Lorentz.Schwarzschild.kruskalCoef_three"
+   ]
+  },
+  {
+   "what": "orientation by d_u + d_v; (a,b) future timelike iff a, b > 0; u, v increase strictly along <<, on H and on M_max",
+   "decls": [
+    "Lorentz.Schwarzschild.kruskalTime",
+    "Lorentz.Schwarzschild.kruskalTime_isFutureTimelike_iff",
+    "Lorentz.Schwarzschild.kruskal_lt_of_lt",
+    "Lorentz.Schwarzschild.kruskal_le_of_le",
+    "Lorentz.Schwarzschild.max_lt_of_lt"
+   ]
+  },
+  {
+   "what": "I ~ exterior plane, II ~ interior plane: smooth isometries onto the regions, orientation kept, inverse given by (TFunction)",
+   "decls": [
+    "Lorentz.Schwarzschild.extKruskal_isIsometricMap",
+    "Lorentz.Schwarzschild.intKruskal_isIsometricMap",
+    "Lorentz.Schwarzschild.extKruskal_preserves",
+    "Lorentz.Schwarzschild.intKruskal_preserves",
+    "Lorentz.Schwarzschild.range_extKruskal",
+    "Lorentz.Schwarzschild.range_intKruskal",
+    "Lorentz.Schwarzschild.extKruskal_inv",
+    "Lorentz.Schwarzschild.intKruskal_inv"
+   ]
+  },
+  {
+   "what": "(u,v) -> (-u,-v) is an isometry and reverses the orientation; (u,v) -> (v,u) is one and preserves it. The printed coordinates of IV and III are the inverses of the first after the maps of I and II, and reverse the orientation; the swap gives IV with its orientation. In III r increases along <<",
+   "decls": [
+    "Lorentz.Schwarzschild.kruskalNeg_reverses",
+    "Lorentz.Schwarzschild.kruskalSwap_preserves",
+    "Lorentz.Schwarzschild.kruskalNeg_extKruskal_inv",
+    "Lorentz.Schwarzschild.kruskalNeg_intKruskal_inv",
+    "Lorentz.Schwarzschild.negExtKruskal_reverses",
+    "Lorentz.Schwarzschild.negIntKruskal_reverses",
+    "Lorentz.Schwarzschild.swapExtKruskal_preserves",
+    "Lorentz.Schwarzschild.kruskalR_lt_of_lt_regionIII"
+   ]
+  },
+  {
+   "what": "General: psi x phi between warped products over two bases and two fibres is isometric, and preserves the orientations, if psi, phi are and r' o psi = r",
+   "decls": [
+    "Lorentz.WarpedProduct.isIsometricMap_prodMap_of_base",
+    "Lorentz.WarpedProduct.preserves_prodMap_of_base"
+   ]
+  },
+  {
+   "what": "M_max = H x S^{d-1}, g_max as printed: connected, Hausdorff, second countable, dimension d+1, smooth, causal, causally arc-connected, chronal neighbours, push-up",
+   "decls": [
+    "Lorentz.Schwarzschild.Maximal",
+    "Lorentz.Schwarzschild.maxMetric",
+    "Lorentz.Schwarzschild.maxMetric_form",
+    "Lorentz.Schwarzschild.maxTime",
+    "Lorentz.Schwarzschild.maximal_spacetime"
+   ]
+  },
+  {
+   "what": "M_max is a C^oo-extension (Def 2.15) of M_ext by I and by IV, of M_int by II and by III; in ETT's sense for I, II, IV",
+   "decls": [
+    "Lorentz.Schwarzschild.maxExt_isCkExtension",
+    "Lorentz.Schwarzschild.swapExt_isCkExtension",
+    "Lorentz.Schwarzschild.maxInt_isCkExtension",
+    "Lorentz.Schwarzschild.negInt_isCkExtension",
+    "Lorentz.Schwarzschild.max_isSpacetimeExtension",
+    "Lorentz.Schwarzschild.range_maxExt",
+    "Lorentz.Schwarzschild.range_swapExt",
+    "Lorentz.Schwarzschild.range_maxInt",
+    "Lorentz.Schwarzschild.range_negInt"
+   ]
+  },
+  {
+   "what": "The three cases of :802-806 for a future-directed, future inextendible timelike curve over [a,b), with the region at the end, and r -> 0 in (iii)",
+   "decls": [
+    "Lorentz.Schwarzschild.max_cases",
+    "Lorentz.Schwarzschild.max_futureExtendible"
+   ]
+  }
+ ],
+ "hand_check": {
+  "d=3": "F~' = (r/4m^2)e^{r/2m}, 2*2m/F~' = (16m^3/r)e^{-r/2m}; D/(uv) = -(2m/r)e^{-r/2m} -> -1/e, coefficient at r+: 8m^2/e",
+  "d=4": "1/D = 1 + (r+/2)/(r-r+) - (r+/2)/(r+r+), so F~ = C (r-r+)e^{2r/r+}/(r+r+), F~' = (2C/r+) r^2 e^{2r/r+}/(r+r+)^2; D/(uv) = -(r+r+)^2 e^{-2r/r+}/(C r^2) -> -4/(C e^2), coefficient at r+: 2r+^2/(C e^2)"
+ },
+ "findings": [
+  "Already in the binder, now in Lean: :721, the maps (t_A, r, omega) for A = III, IV reverse the time orientation (negInt_reverses, negExt_reverses). For IV the swap (u,v) -> (v,u) repairs it, t being then -t_IV; for III no map keeping r can preserve it.",
+  "Already in the binder: gamma_{d-2} for gamma_{d-1} at :750, :768.",
+  "No finding at :801-802: that a timelike curve with (u,v) -> (u_0,v_0) in H also converges on the sphere, so is extendible, is left to the reader; it follows from r^2|omega'|^2 < (4r+/((d-2)F~'(r))) u'v' (max_futureExtendible).",
+  "Checked and right: the normalisation of H, the metric, (TFunction) with 2m replaced by r+/(d-2), (VRel)."
+ ],
+ "questions": [],
+ "instances": [
+  {
+   "decl": "Lorentz.Schwarzschild.maximal_three_instance",
+   "what": "d = 3, (RStar): H = {uv < 1}; (-1/2,1/2) << (1/2,1), from I to II; nothing from II to I; r = 2m at the origin"
+  }
+ ],
+ "model_left": [
+  "Theorem 4.9 from 4.10 and 4.11 (T-loc-schw-c0-inextendible): max_cases, the composites of C^0-extensions with maxExt, swapExt, maxInt, and max reversal for past-directed curves by maxNeg_reverses",
+  "the roadmap's extension statement for region III in ETT's sense, with the reversed orientation of M_int",
+  "v^* for region I is vStar_maxExt; the chart (v^*, r, omega) of (MetricEd) as a chart is not here"
+ ],
+ "not_proved": [
+  "analyticity of r(u,v) and g_max: C^oo here",
+  "Ric = 0, maximality",
+  "that different c give isometric M_max",
+  "region III is not isometric to M_int with orientation by any map at all: only for maps that keep r"
+ ],
+ "kb_proposals": [
+  "The maximal Schwarzschild spacetime: Maximal d m c, points ((u,v),theta), an argument hc : 0 <= c in metric and maps. Read vectors by kruskalTime_isFutureTimelike_iff, regions by range_maxExt etc., ends of curves by max_cases.",
+  "A map between open sets of vector spaces: contMDiff_opensMap, mfderiv_opensMap, isIsometricMap_opensMap; give F and F' explicitly, else unification times out.",
+  "Products over two bases: isIsometricMap_prodMap_of_base, preserves_prodMap_of_base; compose with PreservesTimeOrientation.comp."
+ ],
+ "notes": "Lorentz/Schwarzschild/Coordinates.lean has u, v and planeForm_kruskal, used here. isIsometricMap_prodMap of WarpedProduct.Product is the case of one base."
+}

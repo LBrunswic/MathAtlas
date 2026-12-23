@@ -75,6 +75,7 @@ import Lorentz.TimelikeDiameter
 import Lorentz.ChartDiameter
 import Lorentz.SchwarzschildDivergence
 import Lorentz.ExteriorInextendible
+import Lorentz.Kruskal
 import Lorentz.SpacelikeDiameter
 import Lorentz.InteriorDiameter
 import Lorentz.MinkowskiInextendible
