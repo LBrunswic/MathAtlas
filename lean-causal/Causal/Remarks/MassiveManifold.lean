@@ -49,7 +49,9 @@ unmarked: `cor:massA_causalite` — `ETT.tex:1396`, `cor:massA_cac` — `ETT.tex
   `prop:GX_sing_espace_temps_topo`.
 * `cor:massA_causalite`: `massA_causalite`. `cor:massA_cac`: `massA_cac`. `cor:pushup_sing`:
   `pushup_sing`. Assembly: `massA_singular`. Model facts: `minkowski_model_facts`,
-  `massive_model_facts`; no BTZ model: `massA_positive`, witnessed in the regular case only
+  `massive_model_facts`; `massiveOf κ`, the causality of `E_κ`, has the precausality
+  `massiveOfPre κ`, which glues (`massiveOfPre_glues`); no BTZ model: `massA_positive`, witnessed in the regular case
+  only
   (`massA_positive_minkowski`: `E^{1,2}` with its identity chart; the charts into an `E_κ` are built
   in `Causal.Model.EAlphaSectors`).
 
@@ -289,9 +291,20 @@ theorem massive_model_facts (α : ℝ) [Fact (0 < α)] :
     (massive α).CausallyArcConnected ∧ (massive α).PushUp :=
   ⟨massive_causallyArcConnected, massive_pushUp⟩
 
+/-- The precausality of `E_κ` for `κ` in the type of positive reals. -/
+noncomputable def massiveOfPre (κ : {κ : ℝ // 0 < κ}) : Precausality (Massive κ.1) :=
+  @massivePre κ.1 ⟨κ.2⟩
+
+/-- **`E_κ` glues** (`massivePre_glues`). -/
+theorem massiveOfPre_glues (κ : {κ : ℝ // 0 < κ}) : (massiveOfPre κ).Glues :=
+  @massivePre_glues κ.1 ⟨κ.2⟩
+
 /-- `E_κ` for `κ` in the type of positive reals, with its instance. -/
 noncomputable def massiveOf (κ : {κ : ℝ // 0 < κ}) : Causality (Massive κ.1) :=
   @massive κ.1 ⟨κ.2⟩
+
+theorem massiveOf_toPrecausality (κ : {κ : ℝ // 0 < κ}) :
+    (massiveOf κ).toPrecausality = massiveOfPre κ := rfl
 
 /-- **No BTZ model: the three corollaries with `hreg` the only model hypothesis.** For a singular
 `(Isom(E^{1,2}), E^{1,2}, E_{>0})`-atlas — model spaces `E_κ`, `κ > 0`, abstracted as in

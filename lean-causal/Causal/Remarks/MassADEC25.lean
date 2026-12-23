@@ -48,7 +48,8 @@ uniqueness half of `cor:massA_causalite`. The existence half is stated with `hre
   models**; `IsAtlasCausalityDEC25.eq`. Existence: `massA_causalite_dec25` (`hreg`, (b′) named),
   and given `hreg` it is exactly (b′): `forall_exists_isAtlasCausalityDEC25_iff`; assembled:
   `massA_singular_dec25`.
-* The models of `E_{≥0}`: `MassAModel` (`E₀` at `none`, `E_κ` at `some κ`), `massAModelCausality`,
+* The models of `E_{≥0}`: `MassAModel` (`E₀` at `none`, `E_κ` at `some κ`), `massAModelCausality`
+  on `massAModelPrecausality`, which glues (`massAModelPrecausality_glues`),
   `massAModel_facts` (each causally arc-connected and push-up, `E₀` included). With their singular
   structures abstract: `massA_dec25_models_of_isoChartsCover`, `massA_dec25_models` (cac, push-up,
   uniqueness; no model hypothesis left), `massA_singular_dec25_models` (existence; `hreg`, (b′)),
@@ -333,10 +334,25 @@ noncomputable instance instTopologicalSpaceMassAModel : ∀ o, TopologicalSpace 
   | none => inferInstanceAs (TopologicalSpace E0)
   | some κ => inferInstanceAs (TopologicalSpace (Massive κ.1))
 
+/-- The precausalities of the model spaces. -/
+noncomputable def massAModelPrecausality : ∀ o, Precausality (MassAModel o)
+  | none => E0.precausality
+  | some κ => massiveOfPre κ
+
+/-- **Every model space of `E^{1,2}_{≥0}` glues** (`E0.precausality_glues`, `massiveOfPre_glues`). -/
+theorem massAModelPrecausality_glues : ∀ o, (massAModelPrecausality o).Glues
+  | none => E0.precausality_glues
+  | some κ => massiveOfPre_glues κ
+
 /-- The causalities of the model spaces (`defi:causal_Ealpha`, `defi:causal_E0`). -/
 noncomputable def massAModelCausality : ∀ o, Causality (MassAModel o)
   | none => E0.causality
   | some κ => massiveOf κ
+
+theorem massAModelCausality_toPrecausality :
+    ∀ o, (massAModelCausality o).toPrecausality = massAModelPrecausality o
+  | none => rfl
+  | some _ => rfl
 
 /-- **The model facts of `E^{1,2}_{≥0}`, every one discharged**: each model `E_κ`, `κ ≥ 0`, is
 causally arc-connected (`cor:model_minimal`'s premise) and has the push-up property

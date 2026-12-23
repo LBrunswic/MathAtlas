@@ -6,7 +6,8 @@ on one space or along one map (T-abs-gluing-pre-constructors; its Probe.lean fil
 second, the 11 gluings of causalities (T-abs-gluing-pre-pushouts; the same), its third, the 15 lines and
 small spaces (T-abs-gluing-pre-lines; the same), its fourth, the 12 planes, arcs and fans
 (T-abs-gluing-pre-planes; the same), its fifth, the 9 static spacetimes and metrics on ℝ^{1+n}
-(T-abs-gluing-pre-static; the same), and the whole of step 2
+(T-abs-gluing-pre-static; the same), its sixth and last, the 9 flat, singular and E₀ models
+(T-abs-gluing-pre-flat; the same), and the whole of step 2
 (`Causal.NoGluing.*`; T-abs-gluing-retype and its parts -chains, -constructions, -dens). Before step 3 read
 their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
 the two refutations of `CauchyPgcdAbstract`. New construction sites since the inventory:
@@ -177,8 +178,7 @@ This edits existing modules, so it is exclusive. It is done by groups of modules
 group, each ending on a green `make check`.
 
 The auditor compiled this for the timelike, lightlike and spacelike lines and for `staticCausality`,
-the lowest modules, with no import cycle. Groups 1 to 5 are done. In group 6 the curve lemmas of the E₀
-port are stated on its causality and must be restated on the precausality.
+the lowest modules, with no import cycle. The six groups are done: step 1 is complete.
 
 *Acceptance per group:* every site in it has a theorem `fooPre_glues` in the site's own module or in
 one it imports, no statement changes, and every full name resolves. Three kinds of site differ:
@@ -187,7 +187,10 @@ one it imports, no statement changes, and every full name resolves. Three kinds 
 - a conditional constructor (`arcCausality`, `spokesCausality`, `pullback` for an open
   map) gets a conditional lemma; its new hypothesis enters its signature in step 3. `generated` and
   `chartedCausality` keep their signatures: their pieces bring their own gluing;
-- a site obtained by choice (`flatCausality`) inherits gluing from its constructor.
+- a site obtained by choice inherits gluing from its constructor: `flatCausality`, `timeCylinder`,
+  `spaceCylinder` (both `flatCausality`) and `natCausality`. Their existence proofs build
+  `Causality.generated` on `Causality.chartTransport`s of `minkowski` and `E0.causality`, and nothing else
+  (`campaign/T-abs-gluing-pre-flat/Probe.lean`), so step 3 changes neither the sites nor those proofs.
 
 **Step 2: restate the 28 (T-abs-gluing-retype).** New modules `Causal/NoGluing/*.lean`, ETT layer, no
 existing file edited, so this step is not exclusive. It splits into four targets; 2 to 4 import 1:
@@ -233,7 +236,10 @@ T-abs-hoist-cbg-geometry, which edits the CBG structures.
    full names then resolve again, now to statements about precausalities. The four scaffold files
    `CausalScaffold/NoGluing/Agreement*.lean` go too: two private helpers there (`ofOpen`,
    `forall_precausality`) make a causality of any precausality with an open chronology, which the field
-   forbids.
+   forbids. Three theorems outside the tables of step 2 are restated on precausalities as well (DEC-309):
+   `timelikeLineTop_le_iff` and `timelikeLineTop_union_counterexample`
+   (`Causal/Model/UnionGloballyHyperbolic.lean`, later than step 2), and
+   `sierpinski_pullback_not_absolutelyMinimal` (`Causal/GluingGeneric/Pullback.lean`), whose map is not open.
 4. Add `Causality.absolutelyMinimal` and `Causality.absolutelyMinimalOn`. Theorems with an
    `AbsolutelyMinimal` hypothesis keep their statements; forms without it are later targets.
 5. Rewrite `Causal/GluingCausality.lean`: `GluedCausality` becomes an abbreviation of `Causality`.

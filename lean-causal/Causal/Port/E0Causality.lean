@@ -1,5 +1,6 @@
 import Causal.Port.E0Model
 import Causal.ArcConnected
+import Causal.GluingCurves
 
 /-!
 # The causality of `E₀` from causal curves: the local relations, the curve causality, its calculus
@@ -29,7 +30,8 @@ here, with gx's statement and proof character for character. The only changes: t
 `Causal.Port.E0Model` (the rest of gx's range) in place of gx's; the two `variable`
 lines gx declares earlier in its file are repeated; and two **new** theorems,
 `le_iff_btzPaperDev`, `lt_iff_btzPaperDev` (the local relations are those of `𝐌³` on the
-developments, through `E0Model`'s bridge).
+developments, through `E0Model`'s bridge). Since T-abs-gluing-pre-flat, `causality` is built on its
+precausality (`precausality`, the same formulas), and `curveOn_mono_rel` cites `CurveOn.imp`.
 
 ## Contents
 
@@ -39,7 +41,9 @@ developments, through `E0Model`'s bridge).
 * **The causality** `E0.causality : Causality E0`: `x ≤_U y` (`x ≪_U y`) iff a future causal
   (chronological) curve joins them in `U` (`CLe`, `CLt`, curves of `Causal.Curves` for the local
   relations); `I^±_U(x)` open in every `U` (`isOpen_CLt_right`, `isOpen_CLt_left`, BTZ points
-  included); globally `≤ = Le`, `≪ = Lt` (`le_top_iff`, `lt_top_iff`).
+  included); globally `≤ = Le`, `≪ = Lt` (`le_top_iff`, `lt_top_iff`). Its precausality is
+  `E0.precausality`, which glues (`precausality_glues`, `docs/GLUING-DESIGN.md`, § 4, step 1): a curve
+  for `Le` or `Lt` is one for `≤` or `≪` (`curveOn_cle`, `curveOn_clt`).
 * **The calculus** `0 ≤ Δr ≤ 2Δτ`, `τ, r, f, h` non-decreasing along `≤_U` (`calculus_le`),
   strictly along `≪_U` (`calculus_lt`).
 * **At a BTZ point `p`**: `J^+(p) = {f ≥ τ_p}` (`Jplus_axis`), `I^+(p) = {r > 0, f > τ_p}`
@@ -305,11 +309,8 @@ theorem curveOn_const (hx : x ∈ U) : Causal.CurveOn r U (fun _ => x) 0 0 where
     exact absurd this h.ne⟩
 
 theorem curveOn_mono_rel (h : ∀ N x y, r N x y → r' N x y) (hc : Causal.CurveOn r W c a b) :
-    Causal.CurveOn r' W c a b where
-  mem := hc.mem
-  rel t ht N hN htN := by
-    obtain ⟨l, u, hl, hu, h'⟩ := hc.rel t ht N hN htN
-    exact ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => h _ _ _ (h' s hs s' hs' h1 h2 h3)⟩
+    Causal.CurveOn r' W c a b :=
+  hc.imp h
 
 /-- Concatenation of two curves, the second translated to start where the first ends. -/
 theorem curve_append (hr : Causal.IsRelFamily r) (hc : Causal.CurveOn r U c a b) (hc' : Causal.CurveOn r U c' a' b')
@@ -651,11 +652,9 @@ section Calculus
 
 open TopologicalSpace
 
-/-- **The causality of `𝔼₀`** (`defi:causal_Ealpha` / `defi:causal_E0` read by DEC-33): `x ≤_U y`
-(resp. `x ≪_U y`) iff a future causal (resp. chronological) curve joins them in `U`
-(`CLe`, `CLe`); the relations are those of `Causal.Curves` for the local relations `Le`, `Lt` of
-developments in `𝐌³`. -/
-noncomputable def causality : Causal.Causality E0 where
+/-- The precausality of `𝔼₀`: `x ≤_U y` (resp. `x ≪_U y`) iff a future causal (resp. chronological)
+curve joins them in `U` (`CLe`, `CLt`). -/
+def precausality : Causal.Precausality E0 where
   le := CLe
   lt := CLt
   le_mem_left h := h.mem_left
@@ -667,9 +666,63 @@ noncomputable def causality : Causal.Causality E0 where
   lt_trans := CLt.trans
   le_mono hVU _ _ h := h.mono hVU
   lt_mono hVU _ _ h := h.mono hVU
-  le_of_lt h := h.cle
+
+section Gluing
+
+variable {W : Opens E0} {c : ℝ → E0} {a b : ℝ}
+
+/-- A curve for the local relation `Le` is a curve for `≤` (locally `≤_N`-increasing for every open
+`N`). -/
+theorem curveOn_cle (hc : Causal.CurveOn (relOn Le) W c a b) :
+    Causal.CurveOn precausality.le W c a b where
+  mem := hc.mem
+  rel t ht N hN htN := by
+    have hpre : c ⁻¹' N ∈ 𝓝[Icc a b] t :=
+      (hc.continuousOn isRelFamily_le) t ht (N.isOpen.mem_nhds htN)
+    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.1 hpre
+    refine ⟨t - ε, t + ε, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
+    have hmem : ∀ τ ∈ Icc s s', c τ ∈ N := fun τ hτ => hball
+      ⟨by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith [hτ.1, hτ.2],
+        ⟨hs.1.trans hτ.1, hτ.2.trans hs'.2⟩⟩
+    exact ⟨s, s', h2.le, c, hc.restrict hs.1 hs'.2 hN hmem, rfl, rfl⟩
+
+/-- A curve for the local relation `Lt` is a curve for `≪`. -/
+theorem curveOn_clt (hc : Causal.CurveOn (relOn Lt) W c a b) :
+    Causal.CurveOn precausality.lt W c a b where
+  mem := hc.mem
+  rel t ht N hN htN := by
+    have hpre : c ⁻¹' N ∈ 𝓝[Icc a b] t :=
+      (hc.continuousOn isRelFamily_lt) t ht (N.isOpen.mem_nhds htN)
+    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.1 hpre
+    refine ⟨t - ε, t + ε, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
+    have hmem : ∀ τ ∈ Icc s s', c τ ∈ N := fun τ hτ => hball
+      ⟨by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith [hτ.1, hτ.2],
+        ⟨hs.1.trans hτ.1, hτ.2.trans hs'.2⟩⟩
+    exact ⟨s, s', h2, c, hc.restrict hs.1 hs'.2 hN hmem, rfl, rfl⟩
+
+/-- **`𝔼₀` glues** (`Precausality.glues_of_curves`): it is absolutely minimal on every open set. -/
+theorem precausality_glues : precausality.Glues := by
+  refine precausality.glues_of_curves (fun U x y h => ?_) fun U x y h => ?_
+  · obtain ⟨a, b, hab, c, hc, rfl, rfl⟩ := h
+    rcases hab.lt_or_eq with hab | rfl
+    · exact (curveOn_cle hc).exists_unit hab
+    · exact Causal.CurveOn.exists_const (fun _ => precausality.le_refl) (hc.mem a ⟨le_rfl, le_rfl⟩)
+  · obtain ⟨a, b, hab, c, hc, rfl, rfl⟩ := h
+    exact (curveOn_clt hc).exists_unit hab
+
+end Gluing
+
+/-- **The causality of `𝔼₀`** (`defi:causal_Ealpha` / `defi:causal_E0` read by DEC-33): `x ≤_U y`
+(resp. `x ≪_U y`) iff a future causal (resp. chronological) curve joins them in `U`
+(`CLe`, `CLt`); the relations are those of `Causal.Curves` for the local relations `Le`, `Lt` of
+developments in `𝐌³`. -/
+noncomputable def causality : Causal.Causality E0 where
+  toPrecausality := precausality
+  le_of_lt h := CLt.cle h
   isOpen_lt_right := isOpen_CLt_right
   isOpen_lt_left := isOpen_CLt_left
+
+theorem causality_toPrecausality : causality.toPrecausality = precausality := rfl
 
 variable {U : Opens E0} {p : E0}
 

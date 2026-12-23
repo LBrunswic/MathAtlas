@@ -1,0 +1,180 @@
+{
+ "target": "T-abs-gluing-pre-flat",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-gluing-pre-flat/Flat.isomTransport",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.Flat.isomTransportPre_glues: above its site in Causal.Flat.IsomCausal, no hypothesis, depends on no causality."
+  },
+  {
+   "label": "T-abs-gluing-pre-flat/AESupportCounterexample.segCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.AESupportCounterexample.segPrecausality_glues: above its site in Causal.MaximalAEAtlasIso, no hypothesis, depends on no causality."
+  },
+  {
+   "label": "T-abs-gluing-pre-flat/E0.causality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.E0.precausality_glues: above its site in Causal.Port.E0Causality, no hypothesis, depends on no causality."
+  },
+  {
+   "label": "T-abs-gluing-pre-flat/massiveOf",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.massiveOfPre_glues: above its site in Causal.Remarks.MassiveManifold, no hypothesis, depends on no causality."
+  },
+  {
+   "label": "T-abs-gluing-pre-flat/massAModelCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.massAModelPrecausality_glues: above its site in Causal.Remarks.MassADEC25, no hypothesis, depends on no causality."
+  },
+  {
+   "label": "T-abs-gluing-pre-flat/Flat.flatCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exempt, obtained by choice: Causality.generated on the family (minkowski d).chartTransport e, e in the atlas"
+  },
+  {
+   "label": "T-abs-gluing-pre-flat/Flat.timeCylinder",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exempt, obtained by choice: that of flatCausality"
+  },
+  {
+   "label": "T-abs-gluing-pre-flat/Flat.spaceCylinder",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exempt, obtained by choice: that of flatCausality"
+  },
+  {
+   "label": "T-abs-gluing-pre-flat/CupCapBTZCounterexample.natCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exempt, obtained by choice: Causality.generated on the transports of minkowski 2 along the charts of the maximal a.e. atlas and of E0.causality along the charts into E₀"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The 8 modules, Probe.lean and scratch/Sites.lean pass `lake env lean -DwarningAsError=true`; the 8 oleans are newer than their sources. No lake build or make check was run here; check.log ends on 'all gates green'."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean:199, :216",
+   "what": "Not made by this target. timelikeLineTop_le_iff and timelikeLineTop_union_counterexample are about timelikeLineTop, which step 3 deletes. They were added in db306417, after step 2, so no retype table has them; only the module's own SCOPE says so, and it allows removal, which DEC-309 does not.",
+   "fix": "design edit. Restate them before step 3, in a new module, for instance beside T-abs-gluing-witnesses, or in step 3 itself"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/GluingGeneric/Pullback.lean:184",
+   "what": "Not made by this target. sierpinski_pullback_not_absolutelyMinimal speaks of Causality.pullback along a map that is not open, which has no meaning once pullback asks an open map. Only the REPORT of T-abs-gluing-pre-constructors says it must be restated.",
+   "fix": "design edit"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, edits_for_the_master 1",
+   "what": "'Models built by hand' does not fit isomTransport, massiveOf and massAModelCausality.",
+   "fix": "reworded, in edits"
+  }
+ ],
+ "checks": {
+  "1_sites_with_a_lemma": "The five sites equal their rebuilt forms by rfl (massAModelCausality after a case split). Each lemma is above its site, unconditional, and depends on no Causality (dependency walk rerun).",
+  "2_exempt_sites": "Rerun in the environment: the definitions with values in a causality under the four existence proofs are generated, chartTransport and LocalCausality.extend, and minkowski, staticCausality, isomTransport and E0.causality for the models. All have their lemma. The one theorem that applies Causality.mk is ext_toPrecausality, which builds nothing. Probe.flat_old and nat_old prove that the chosen causalities are the generated ones.",
+  "3_users_of_the_exempt_sites": "In lean-causal and lean-gx they are used through their characteristic lemmas (chartIso, absolutelyMinimal, eq_flatCausality, flatCausality_self) and by rfl on themselves; nothing unfolds the choice. Read by grep for the packages. lean-gx is pinned at 51cbb004 and lean-lorentz at 90ad9f2f, so step 3 does not touch them before their bump.",
+  "4_types_and_names": "The diff was read in full: no declared statement changed. dump-diff.txt, read and not regenerated, agrees: 10 removed and 2 changed types, all auxiliaries.",
+  "5_E0": "curveOn_cle and curveOn_clt are the two former proofs, on the precausality. causalCurveOn_of_curveOn and chronalCurveOn_of_curveOn keep their statements and cite them. curveOn_mono_rel cites CurveOn.imp.",
+  "6_docstrings": "True, the corrected CLe, CLt of E0.causality included.",
+  "7_recount": "Rerun: 123 definitions, the same names as sites.txt; 103 strict sites.",
+  "8_edits": "The four edits of the REPORT each occur once; one is reworded and one design edit is added. The two kb proposals are true.",
+  "9_other_texts": "ladder.py, binder.py and the five ledger checks pass. No open target cites a line that moved. papers/bbs/REVIEW.md:261 cites flatCausality by an old line; it is a dated review.",
+  "10_scope": "For this target git status shows the 8 modules and this directory."
+ },
+ "step3_readiness": {
+  "answer": "Yes: T-abs-gluing-field can start after T-abs-gluing-witnesses.",
+  "strict_sites_without_lemma_exemption_or_retirement": [],
+  "count": {
+   "strict": 103,
+   "with_a_gluing_lemma": 72,
+   "exempt_by_choice": 4,
+   "retired_by_step_2": 27
+  },
+  "how": "The lemmas of the groups were typechecked against their sites: groups 2 to 6 in their probes, the base, group 1 and the nine sites that came with step 2 in a probe of this audit. Every one of the 27 has its restated object. No site that stays, nor the two of the scaffold, depends on one of the 27, transitively.",
+  "conditional": [
+   "Causality.pullback: an open map",
+   "arcCausality: continuous arcs",
+   "spokesCausality: c • z ∈ A for z ∈ A, 0 < c ≤ 1",
+   "connectedLinearCausality, allRelatedCausality, galileoPoint, NoGluing.arcCausality and pathRelated already have the hypotheses they need in their signature"
+  ],
+  "theorems_to_restate_that_no_table_lists": [
+   "Causal.timelikeLineTop_le_iff",
+   "Causal.timelikeLineTop_union_counterexample",
+   "Causal.sierpinski_pullback_not_absolutelyMinimal"
+  ],
+  "how_they_were_found": "All constants of lean-causal were scanned for a use of a retired object or of a theorem the tables rename. Apart from these three, the users left are the modules built on arcCausality, which stays, and the survivors already named in the four REPORTs.",
+  "citations_of_the_union_counterexample": [
+   "programme/ladder.toml:5596 (comment)",
+   "lean-causal/kb/entries/0364",
+   "lean-causal/README.md, row of UnionGloballyHyperbolic",
+   "lean-causal/Causal/UnionGloballyHyperbolic.lean:61"
+  ],
+  "predicate": "Restating it needs ChronalNeighboursOn on Precausality; I found no copy in Causal/NoGluing. The other predicates it uses are there."
+ },
+ "scratch": {
+  "delete": [],
+  "keep": [
+   "Sites.lean",
+   "Dump.lean"
+  ],
+  "note": "Step 3 recounts first: use this Sites.lean, whose imports are the latest."
+ },
+ "edits_note": "Apply in order; each old occurs once. No edit touches a Lean file.",
+ "edits": [
+  {
+   "file": "lean-causal/README.md",
+   "old": "asks that `c • z ∈ A` for `z ∈ A`, `0 < c ≤ 1`; a cone will do); 2026-12-23 |",
+   "new": "asks that `c • z ∈ A` for `z ∈ A`, `0 < c ≤ 1`; a cone will do); since T-abs-gluing-pre-flat so have five flat and singular models: `Flat.isomTransportPre`, `AESupportCounterexample.segPrecausality`, `E0.precausality`, `massiveOfPre`, `massAModelPrecausality`; `flatCausality`, the two cylinders and `natCausality`, obtained by choice, inherit gluing from `generated`; 2026-12-23 |"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "(T-abs-gluing-pre-static; the same), and the whole of step 2",
+   "new": "(T-abs-gluing-pre-static; the same), its sixth and last, the 9 flat, singular and E₀ models\n(T-abs-gluing-pre-flat; the same), and the whole of step 2"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "the lowest modules, with no import cycle. Groups 1 to 5 are done. In group 6 the curve lemmas of the E₀\nport are stated on its causality and must be restated on the precausality.\n",
+   "new": "the lowest modules, with no import cycle. The six groups are done: step 1 is complete.\n"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "- a site obtained by choice (`flatCausality`) inherits gluing from its constructor.\n",
+   "new": "- a site obtained by choice inherits gluing from its constructor: `flatCausality`, `timeCylinder`,\n  `spaceCylinder` (both `flatCausality`) and `natCausality`. Their existence proofs build\n  `Causality.generated` on `Causality.chartTransport`s of `minkowski` and `E0.causality`, and nothing else\n  (`campaign/T-abs-gluing-pre-flat/Probe.lean`), so step 3 changes neither the sites nor those proofs.\n"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "`forall_precausality`) make a causality of any precausality with an open chronology, which the field\n   forbids.\n",
+   "new": "`forall_precausality`) make a causality of any precausality with an open chronology, which the field\n   forbids. Three theorems outside the tables of step 2 are restated on precausalities as well (DEC-309):\n   `timelikeLineTop_le_iff` and `timelikeLineTop_union_counterexample`\n   (`Causal/Model/UnionGloballyHyperbolic.lean`, later than step 2), and\n   `sierpinski_pullback_not_absolutelyMinimal` (`Causal/GluingGeneric/Pullback.lean`), whose map is not open.\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0373](entries/0373-spokes-glue-along-a-star-shaped-set.md) | fact | Spokes along A glue when A contains the shorter multiples of its points, not for every A |",
+   "new": "| [0373](entries/0373-spokes-glue-along-a-star-shaped-set.md) | fact | Spokes along A glue when A contains the shorter multiples of its points, not for every A |\n| [0374](entries/0374-gluing-of-a-causality-obtained-by-choice.md) | pattern | A causality obtained by choice needs no gluing lemma: read what its existence proof builds |\n| [0375](entries/0375-curves-for-a-local-relation.md) | pitfall | A curve for a local relation is not yet a curve for the relation it defines |"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0374-gluing-of-a-causality-obtained-by-choice.md",
+   "content": "---\nid: 0374\ntitle: \"A causality obtained by choice needs no gluing lemma: read what its existence proof builds\"\nkind: pattern\ncreated: 2026-12-23\n---\nFor `flatCausality` and `natCausality` the gluing field comes with the causality that the existence proof builds.\n\n- To find it, walk the dependencies of the existence theorem in the environment, and list the definitions with values\n  in `Causality` and the theorems that apply `Causality.mk` (`campaign/T-abs-gluing-pre-flat/Probe.lean`).\n- For these two it is `Causality.generated` on transports along the charts (`Precausality.generated_glues`,\n  `chartTransport_glues`).\n- An absolutely minimal causality equals the one generated by a cover of pieces it agrees with (`Probe.eq_generated`, there).\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0375-curves-for-a-local-relation.md",
+   "content": "---\nid: 0375\ntitle: \"A curve for a local relation is not yet a curve for the relation it defines\"\nkind: pitfall\ncreated: 2026-12-23\n---\nWhen `x ≤_U y` means that a curve for a relation `r` joins `x` to `y` in `U`, `Precausality.glues_of_curves` still asks\nthat such a curve be a `CurveOn` for `≤`.\n\n- Prove it by restricting the curve to a parameter interval that it spends in `N`: `Causal.E0.curveOn_cle` and\n  `curveOn_clt`, `Causal.curveOn_galileoCurveLt`.\n- Then `CurveOn.exists_unit` runs it over `[0, 1]` (kb/0372).\n"
+  }
+ ]
+}

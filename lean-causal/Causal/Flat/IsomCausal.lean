@@ -37,6 +37,10 @@ framework, i.e. `prop:GX_espace_temps_topo` of ETT (`Causal/GXStructure.lean`) f
   `flatCausality_self` is the non-vacuity witness (`𝐌ⁿ` itself gets back `minkowski d`);
   `eq_flatCausality_of_covering_chart` — with a chart of the maximal atlas defined on all of `M`,
   uniqueness holds outright, without absolute minimality.
+* `isomTransport g`, the transport of `minkowski d` along `g`, with its precausality
+  `isomTransportPre g`, which glues (`isomTransportPre_glues`). `flatCausality` is obtained by choice:
+  it has no precausality of its own, and the causality built in the existence proof is
+  `Causality.generated` on the transports along the charts (`Precausality.generated_glues`).
 * General, not about Minkowski space (namespace `Causal.Causality`): `imp_of_agree_on_basis`,
   `eq_of_agree_on_basis` — two causalities absolutely minimal on every open set and agreeing on
   the members of a basis are equal.
@@ -225,10 +229,21 @@ theorem chartImage_isomChart (g : isom d) (U : Opens (Minkowski d)) :
   simp only [coe_chartImage, isomChart_source, univ_inter, coe_isomImage]
   rfl
 
+/-- The precausality `minkowskiPre d` transported along the isometry `g`. -/
+noncomputable def isomTransportPre (g : isom d) : Precausality (Minkowski d) :=
+  (minkowskiPre d).chartTransport (isomChart g)
+
+/-- **The transport of Minkowski space by an isometry glues** (`Precausality.chartTransport_glues`). -/
+theorem isomTransportPre_glues (g : isom d) : (isomTransportPre g).Glues :=
+  Precausality.chartTransport_glues (minkowskiPre_glues d) _
+
 /-- The causality `minkowski d` transported along the isometry `g`: `p ≤_U q` iff
 `g p ≤_{g U} g q`. -/
 noncomputable def isomTransport (g : isom d) : Causality (Minkowski d) :=
   (minkowski d).chartTransport (isomChart g)
+
+theorem isomTransport_toPrecausality (g : isom d) :
+    (isomTransport g).toPrecausality = isomTransportPre g := rfl
 
 theorem isomTransport_chartIso (g : isom d) :
     ChartIso (isomTransport g) (minkowski d) (isomChart g) :=
@@ -237,8 +252,7 @@ theorem isomTransport_chartIso (g : isom d) :
 /-- The transported causality is absolutely minimal on every open set. -/
 theorem isomTransport_absolutelyMinimalOn (g : isom d) (W : Opens (Minkowski d)) :
     (isomTransport g).AbsolutelyMinimalOn W :=
-  (isomTransport_chartIso g).absolutelyMinimalOn (fun _ _ => trivial)
-    (minkowski_causallyArcConnected.absolutelyMinimalOn_all _)
+  isomTransportPre_glues g W
 
 /-- On a convex open set, the transported relation is the future cone. -/
 theorem isomTransport_le_iff_of_convex (g : isom d) {O : Opens (Minkowski d)}

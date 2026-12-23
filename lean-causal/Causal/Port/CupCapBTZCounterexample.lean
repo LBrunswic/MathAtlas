@@ -493,7 +493,9 @@ theorem not_globallyHyperbolic (hC : SFALocalE0.IsE0Natural C) : ¬ C.GloballyHy
 
 end Natural
 
-/-- **The natural causality of `E₀ ∖ {w}`** (unique, `SFALocalE0.existsUnique_isE0Natural`). -/
+/-- **The natural causality of `E₀ ∖ {w}`** (unique, `SFALocalE0.existsUnique_isE0Natural`). Obtained by
+choice: the causality built in the existence proof is `Causality.generated` on transports of
+`minkowski 2` and `E0.causality`, which glues (`Precausality.generated_glues`). -/
 noncomputable def natCausality : Causality puncture :=
   (SFALocalE0.existsUnique_isE0Natural e0Covered).exists.choose
 

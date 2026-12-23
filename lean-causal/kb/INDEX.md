@@ -379,3 +379,5 @@ rediscover. One fact per entry.
 | [0371](entries/0371-the-two-way-line.md) | fact | The two-way line relates points of ℝ both ways and glues; relating any two points of U does not |
 | [0372](entries/0372-paths-of-any-regularity-glue.md) | pattern | A causality given by paths of any regularity glues with no subdivision by hand |
 | [0373](entries/0373-spokes-glue-along-a-star-shaped-set.md) | fact | Spokes along A glue when A contains the shorter multiples of its points, not for every A |
+| [0374](entries/0374-gluing-of-a-causality-obtained-by-choice.md) | pattern | A causality obtained by choice needs no gluing lemma: read what its existence proof builds |
+| [0375](entries/0375-curves-for-a-local-relation.md) | pitfall | A curve for a local relation is not yet a curve for the relation it defines |

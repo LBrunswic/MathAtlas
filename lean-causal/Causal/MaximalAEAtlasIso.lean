@@ -1,5 +1,6 @@
 import Causal.GXSingularDEC25
 import Causal.Flat.SecondCountable
+import Causal.GluingCurves
 
 /-!
 # Chart isomorphisms over the maximal a.e. atlas, model-free
@@ -14,7 +15,8 @@ of the programme's hoists): no statement or proof term changes, and every full n
   is a chart isomorphism when it agrees with the generating atlas, or when its source stays in the
   generating support.
 * `Causal.AESupportCounterexample.counterexample`: without that condition the lemma fails (on `ℂ`
-  with the translations).
+  with the translations). Its `segCausality F` is built on `segPrecausality F`, which glues
+  (`segPrecausality_glues`).
 * `Causal.isPreconnected_ball_diff_zero`, `Causal.isPortly_ne_zero`: gx's
   `GX.isPreconnected_ball_diff_zero` and `GX.isPortly_ne_zero` (`lean-gx/GX/Singular/Quotient.lean`
   l.2260, l.2284), restated (lean-causal never imports gx, DEC-33); formerly `E0GX.*`, kept there as
@@ -200,8 +202,8 @@ def SegRel (F : Set ℂ) (U : Opens ℂ) (x y : ℂ) : Prop :=
   x ∈ U ∧ y ∈ U ∧
     (x = y ∨ (x.im = y.im ∧ x.re < y.re ∧ hseg x y ⊆ U ∧ Disjoint (hseg x y) F))
 
-/-- **Horizontal causality avoiding `F`**, with empty chronology. -/
-def segCausality (F : Set ℂ) : Causality ℂ where
+/-- The precausality of the horizontal segments avoiding `F`: `SegRel F`, and `≪` empty. -/
+def segPrecausality (F : Set ℂ) : Precausality ℂ where
   le := SegRel F
   lt _ _ _ := False
   le_mem_left h := h.1
@@ -232,20 +234,14 @@ def segCausality (F : Set ℂ) : Causality ℂ where
     exact ⟨hVU hx, hVU hy, h.imp id fun h' => ⟨h'.1, h'.2.1, fun z hz => hVU (h'.2.2.1 hz),
       h'.2.2.2⟩⟩
   lt_mono _ _ _ h := h
-  le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
 
-/-- `segCausality F` is absolutely minimal on every open set: a horizontal segment is a chain of
-short ones (Lebesgue number, `exists_subdivision_Icc`). -/
-theorem absolutelyMinimalOn_segCausality (F : Set ℂ) (W : Opens ℂ) :
-    (segCausality F).AbsolutelyMinimalOn W := by
-  intro S hS V hV x y
-  refine ⟨fun hxy => ?_, fun hxy => hxy.elim⟩
+/-- **The horizontal precausality glues** (`Precausality.glues_of_curves`): a horizontal segment, run
+by its abscissa, is a curve for `≤`. -/
+theorem segPrecausality_glues (F : Set ℂ) : (segPrecausality F).Glues := by
+  refine (segPrecausality F).glues_of_curves (fun V x y hxy => ?_) fun _ _ _ h => h.elim
   obtain ⟨hx, hy, h⟩ := hxy
   rcases h with rfl | ⟨hi, hr, hsV, hdF⟩
-  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-    exact Relation.TransGen.single ⟨O, hO, ⟨hx, hxO⟩, ⟨hx, hxO⟩, Or.inl rfl⟩
+  · exact CurveOn.exists_const (fun _ => (segPrecausality F).le_refl) hx
   set γ : ℝ → ℂ := fun t => (t : ℂ) + (x.im : ℂ) * Complex.I with hγdef
   have hγre : ∀ t, (γ t).re = t := fun t => by simp [hγdef]
   have hγim : ∀ t, (γ t).im = x.im := fun t => by simp [hγdef]
@@ -254,47 +250,39 @@ theorem absolutelyMinimalOn_segCausality (F : Set ℂ) (W : Opens ℂ) :
     Complex.ext (hγre _) (by rw [hγim, hw])
   have hγmem : ∀ t ∈ Icc x.re y.re, γ t ∈ hseg x y := fun t ht =>
     ⟨hγim t, by rw [hγre]; exact ht⟩
-  have hcov : Icc x.re y.re ⊆ ⋃ O : S, γ ⁻¹' ((O : Opens ℂ) : Set ℂ) := fun t ht => by
-    obtain ⟨O, hO, hO'⟩ := hS (γ t) (hV (hsV (hγmem t ht)))
-    exact mem_iUnion.2 ⟨⟨O, hO⟩, hO'⟩
-  obtain ⟨τ, hτ0, hτm, ⟨m, hm⟩, hτI, hτO⟩ :=
-    exists_subdivision_Icc hr.le (fun O : S => (O.1.isOpen.preimage hγ)) hcov
-  have hstep : ∀ n, ∃ O ∈ S, (segCausality F).le (V ⊓ O) (γ (τ n)) (γ (τ (n + 1))) := by
-    intro n
-    obtain ⟨⟨O, hO⟩, hsub⟩ := hτO n
-    refine ⟨O, hO, ?_⟩
-    have hn : τ n ≤ τ (n + 1) := hτm (Nat.le_succ n)
-    have hI : ∀ t ∈ Icc (τ n) (τ (n + 1)), t ∈ Icc x.re y.re := fun t ht =>
-      ⟨(hτI n).1.trans ht.1, ht.2.trans (hτI (n + 1)).2⟩
-    have hmem : ∀ t ∈ Icc (τ n) (τ (n + 1)), γ t ∈ V ⊓ O := fun t ht =>
-      ⟨hsV (hγmem t (hI t ht)), hsub ht⟩
-    refine ⟨hmem _ ⟨le_rfl, hn⟩, hmem _ ⟨hn, le_rfl⟩, ?_⟩
-    rcases hn.lt_or_eq with hlt | heq
-    · have hseg_sub : hseg (γ (τ n)) (γ (τ (n + 1))) ⊆ γ '' Icc (τ n) (τ (n + 1)) := by
-        rintro w ⟨hw1, hw2⟩
-        rw [hγim] at hw1
-        rw [hγre, hγre] at hw2
-        exact ⟨w.re, hw2, hγeq w hw1⟩
-      refine Or.inr ⟨by rw [hγim, hγim], by rw [hγre, hγre]; exact hlt, ?_, ?_⟩
-      · rintro _ hw
-        obtain ⟨t, ht, rfl⟩ := hseg_sub hw
-        exact hmem t ht
-      · refine Disjoint.mono_left (hseg_sub.trans ?_) hdF
-        rintro _ ⟨t, ht, rfl⟩
-        exact hγmem t (hI t ht)
-    · exact Or.inl (by rw [heq])
-  have hchain : ∀ n, Relation.ReflTransGen
-      (fun a b => ∃ O ∈ S, (segCausality F).le (V ⊓ O) a b) x (γ (τ n)) := by
-    intro n
-    induction n with
-    | zero => rw [hτ0, hγeq x rfl]
-    | succ n ih => exact ih.tail (hstep n)
-  have hym : γ (τ m) = y := by rw [hm m le_rfl, hγeq y hi.symm]
-  have hc := hchain m
-  rw [hym] at hc
-  rcases Relation.reflTransGen_iff_eq_or_transGen.1 hc with h | h
-  · exact absurd (congrArg Complex.re h) (ne_of_gt hr)
-  · exact h
+  have hc : CurveOn (segPrecausality F).le V γ x.re y.re := by
+    refine ⟨fun t ht => hsV (hγmem t ht), fun t _ N _ htN => ?_⟩
+    obtain ⟨l, u, ⟨hl, hu⟩, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.1
+      (hγ.continuousAt.preimage_mem_nhds (N.isOpen.mem_nhds htN))
+    refine ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => ?_⟩
+    have hsub : hseg (γ s) (γ s') ⊆ γ '' Icc s s' := by
+      rintro w ⟨hw1, hw2⟩
+      rw [hγim] at hw1
+      rw [hγre, hγre] at hw2
+      exact ⟨w.re, hw2, hγeq w hw1⟩
+    refine ⟨hlu ⟨h1, h2.trans h3⟩, hlu ⟨h1.trans h2, h3⟩, Or.inr ⟨by rw [hγim, hγim],
+      by rw [hγre, hγre]; exact h2, fun w hw => ?_, Disjoint.mono_left (fun w hw => ?_) hdF⟩⟩
+    · obtain ⟨σ, hσ, rfl⟩ := hsub hw
+      exact hlu ⟨h1.trans_le hσ.1, hσ.2.trans_lt h3⟩
+    · obtain ⟨σ, hσ, rfl⟩ := hsub hw
+      exact hγmem σ ⟨hs.1.trans hσ.1, hσ.2.trans hs'.2⟩
+  obtain ⟨c, hc', h0, h1⟩ := hc.exists_unit hr
+  exact ⟨c, hc', h0.trans (hγeq x rfl), h1.trans (hγeq y hi.symm)⟩
+
+/-- **Horizontal causality avoiding `F`**, with empty chronology. -/
+def segCausality (F : Set ℂ) : Causality ℂ where
+  toPrecausality := segPrecausality F
+  le_of_lt h := h.elim
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem segCausality_toPrecausality (F : Set ℂ) :
+    (segCausality F).toPrecausality = segPrecausality F := rfl
+
+/-- `segCausality F` is absolutely minimal on every open set (`segPrecausality_glues`). -/
+theorem absolutelyMinimalOn_segCausality (F : Set ℂ) (W : Opens ℂ) :
+    (segCausality F).AbsolutelyMinimalOn W :=
+  segPrecausality_glues F W
 
 theorem absolutelyMinimal_segCausality (F : Set ℂ) : (segCausality F).AbsolutelyMinimal :=
   Precausality.absolutelyMinimal_iff.2 (absolutelyMinimalOn_segCausality F ⊤)

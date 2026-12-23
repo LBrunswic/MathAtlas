@@ -24,7 +24,9 @@ Target `T-ett-port-e0` (DEC-134), the third of three modules. Cited, **unmarked*
 **Ported from `lean-gx/GX/BTZ/Causality.lean` at commit `c48aa45`** (gx package WP-41e): every
 declaration `GX.E0.x` of gx's l.1288–1645 (causal arc-connectedness and absolute minimality,
 strong tarentinity, the BTZ axioms, `Iplus_ne_Jplus_diff`, `J^±(V)` open) is `Causal.E0.x` here,
-with gx's statement and proof character for character; the only changes are the import of
+with gx's statement and proof character for character, except that the proofs of
+`causalCurveOn_of_curveOn` and `chronalCurveOn_of_curveOn` moved to `Causal.Port.E0Causality`, on the
+precausality (`curveOn_cle`, `curveOn_clt`); the other changes are the import of
 `Causal.Port.E0Causality` in place of gx's, the `variable` line repeated, and the
 docstring of `btzAxioms`, whose gx sentence "the first instance in the library with a non-empty
 BTZ locus" (gx l.1518–1519) is false — `Causal.lightlikeLine_btzAxioms`
@@ -111,30 +113,12 @@ variable {W : Opens E0} {c : ℝ → E0} {a b : ℝ}
 /-- A curve for the local relation `Le` is a future causal curve of `causality` in the sense of
 `Causal.Curves` (locally `≤_N`-increasing for every open `N`). -/
 theorem causalCurveOn_of_curveOn (hc : Causal.CurveOn (relOn Le) W c a b) :
-    causality.CausalCurveOn W c a b where
-  mem := hc.mem
-  rel t ht N hN htN := by
-    have hpre : c ⁻¹' N ∈ 𝓝[Icc a b] t :=
-      (hc.continuousOn isRelFamily_le) t ht (N.isOpen.mem_nhds htN)
-    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.1 hpre
-    refine ⟨t - ε, t + ε, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
-    have hmem : ∀ τ ∈ Icc s s', c τ ∈ N := fun τ hτ => hball
-      ⟨by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith [hτ.1, hτ.2],
-        ⟨hs.1.trans hτ.1, hτ.2.trans hs'.2⟩⟩
-    exact ⟨s, s', h2.le, c, hc.restrict hs.1 hs'.2 hN hmem, rfl, rfl⟩
+    causality.CausalCurveOn W c a b :=
+  curveOn_cle hc
 
 theorem chronalCurveOn_of_curveOn (hc : Causal.CurveOn (relOn Lt) W c a b) :
-    causality.ChronalCurveOn W c a b where
-  mem := hc.mem
-  rel t ht N hN htN := by
-    have hpre : c ⁻¹' N ∈ 𝓝[Icc a b] t :=
-      (hc.continuousOn isRelFamily_lt) t ht (N.isOpen.mem_nhds htN)
-    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhdsWithin_iff.1 hpre
-    refine ⟨t - ε, t + ε, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
-    have hmem : ∀ τ ∈ Icc s s', c τ ∈ N := fun τ hτ => hball
-      ⟨by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith [hτ.1, hτ.2],
-        ⟨hs.1.trans hτ.1, hτ.2.trans hs'.2⟩⟩
-    exact ⟨s, s', h2, c, hc.restrict hs.1 hs'.2 hN hmem, rfl, rfl⟩
+    causality.ChronalCurveOn W c a b :=
+  curveOn_clt hc
 
 /-- Reparametrisation of a curve over `[a, b]`, `a < b`, to `[0, 1]`. -/
 theorem curveOn_reparam {r : Opens E0 → E0 → E0 → Prop} (hc : Causal.CurveOn r W c a b) (hab : a < b) :
