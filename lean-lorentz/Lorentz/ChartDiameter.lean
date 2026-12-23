@@ -19,7 +19,7 @@ Target T-loc-c0-chart-diameter (`programme/roadmap.toml`; layer 3, model C0). No
 
 ## SCOPE (disclosed)
 
-* Theorem 3.1 is not proved here, nor its Step 2.1 and the confinement of the homotopy in Step 3.
+* Theorem 3.1 is not proved here, nor its Step 2.1 and the confinement of the homotopy in Step 3: see `Lorentz.MinkowskiInextendible`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

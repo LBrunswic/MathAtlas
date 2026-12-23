@@ -1,0 +1,202 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-minkowski-c0-inextendible",
+ "files": [
+  "scaffold/LorentzScaffold/MinkowskiInextendible.lean",
+  "scaffold/LorentzScaffold/MinkowskiInextendible/Curves.lean",
+  "scaffold/LorentzScaffold/MinkowskiInextendible/General.lean",
+  "scaffold/LorentzScaffold/MinkowskiInextendible/Theorem.lean",
+  "scaffold/LorentzScaffold/MinkowskiInextendible/OneStartingPoint.lean",
+  "scaffold/LorentzScaffold/MinkowskiInextendible/Coordinates.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-minkowski-c0-inextendible/Probe.lean",
+  "campaign/T-loc-minkowski-c0-inextendible/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 26 declarations, probe.log. The five parts compile with -DwarningAsError=true.",
+ "source": "papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex",
+ "labels": [
+  {
+   "label": "schwthm:MinkInex",
+   "printed_name": "Theorem 3.1",
+   "tex_lines": [
+    475,
+    624
+   ],
+   "status": "closed",
+   "marked": true,
+   "candidate_for_mark": true,
+   "depends_on_open_question": null,
+   "open_question_note": "None. OQ-115 (time orientation of the extension) is not involved: no TimeOrientation of the extension appears in the statement or the proof. OQ-114 (Cauchy hypersurfaces) is not involved.",
+   "decls": [
+    "Lorentz.sbierski_theorem_3_1_coord",
+    "Lorentz.sbierski_theorem_3_1",
+    "Lorentz.minkowski_isCkInextendible_zero",
+    "Lorentz.minkowski_not_isCkExtension",
+    "Lorentz.minkowski_isCkInextendible"
+   ],
+   "suggested_anchor": "Lorentz.sbierski_theorem_3_1_coord (R^{d+1}, m = diag(-1,1,...,1)); sbierski_theorem_3_1 is the same on R x R^d",
+   "statement_against_print": [
+    [
+     "for every d >= 1",
+     "the hypothesis 1 <= d of sbierski_theorem_3_1 and _coord. On R x F there is no hypothesis on F: for dim F = 0 or infinite the statement is empty, since Definition 2.15 asks a finite dimension >= 2"
+    ],
+    [
+     "the (d+1)-dimensional Minkowski spacetime (M_Mink, m)",
+     "coordMinkowski d on EuclideanSpace R (Fin (d+1)), with components minkowskiMatrix d = diag(-1,1,...,1) (coordMinkowski_apply_stdVec) and time orientation e_0 (coordMinkowskiTime_field); it is the pull-back of minkowski (R^d) on R x R^d by x -> (x_0, (x_1..x_d)). The theorem states these components and this time orientation, and that the space is smooth, Hausdorff, second countable, connected, of dimension >= 2, with a smooth metric, so Definition 2.15 applies to it"
+    ],
+    [
+     "is C^0-inextendible (Definition 2.15 (2))",
+     "TimeOrientation.IsCkInextendible 0, the package's certified definition"
+    ],
+    [
+     "extension: smooth, Hausdorff, second countable, connected, same dimension, continuous metric, smooth isometric embedding onto a proper subset",
+     "carried by IsCkExtension; no hypothesis added"
+    ],
+    [
+     "extension not asked to be time-orientable (:417)",
+     "not asked"
+    ],
+    [
+     "universes",
+     "IsCkInextendible quantifies over the universe of N; minkowski_not_isCkExtension excludes the extensions in every universe and over every model space (on R x F)"
+    ]
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "proof_sentence_by_sentence": [
+    [
+     ":485 extension, for contradiction",
+     "CkExtension, IsCkExtension"
+    ],
+    [
+     ":485 timelike curve [-1,0] -> M~ leaving iota(M); gamma = iota^{-1} o gamma~ timelike; future inextendible",
+     "TimeOrientation.IsCkExtension.exists_leaving_lift, for every C^k-extension; from Lemma 2.17, comp_affine, mono, Metric.IsIsometricMap.exists_lift, futureInextendible_of_leaving"
+    ],
+    [
+     ":485 without loss of generality future directed",
+     "isCkInextendible_zero_of_tendsto_lorentzDist: (iota, gamma) replaced by (iota o R, R o gamma), R = timeReflection, timeReflection_reverses"
+    ],
+    [
+     ":489-533 Steps 1.1, 1.2",
+     "Metric.exists_chart_step_1_3 (graduated); the closed double cone closedConeDiamond replaces the closure of the diamond"
+    ],
+    [
+     ":535-558 Step 1.3",
+     "Metric.IsIsometricMap.lorentzLength_le_chart (graduated)"
+    ],
+    [
+     ":561-584 Step 2.1",
+     "minkowski_isFutureOneConnected (graduated), by convex combinations; the printed homotopy is not used"
+    ],
+    [
+     ":586-603 Step 2.2",
+     "minkowski_tendsto_lorentzDist_of_futureInextendible (graduated), from every point of gamma"
+    ],
+    [
+     ":606 end of Step 2",
+     "not_extends_of_tendsto_lorentzDist"
+    ],
+    [
+     ":612-617 a remark",
+     "nothing to prove"
+    ],
+    [
+     ":619 iota o Gamma is a timelike homotopy, lengths kept",
+     "isPiecewiseTimelikeCurve_comp, lorentzLength_comp (graduated), in exists_lorentzDist_le_of_extends"
+    ],
+    [
+     ":621 iota o Gamma maps into U~",
+     "mem_closedConeDiamond_of_curve, timelikeHomotopy_mapsTo_chart"
+    ],
+    [
+     ":623 contradiction with the bound",
+     "exists_lorentzDist_le_of_extends"
+    ]
+   ],
+   "findings": [
+    "Theorem 3.1 is true as printed, d >= 1, with no time orientation of the extension.",
+    "Precision, not an error: Step 3 (:621), « it also follows that I is closed ». It uses that a slice of iota o Gamma in U~ is future-directed for the time orientation of U~ by d/dx_0, which is not said. It is immediate: all slices start at gamma~(-s_0), where the orientation carried by iota and d/dx_0 agree. The Lean reads it off the ends: x_0 increases from -s_0 to -s_1 (mem_closedConeDiamond_of_curve). The slice starts at the vertex (-s_0,0), in the closure of the diamond and not in it.",
+    "Precision, not an error: Step 2.2 (:586) is stated from the first point lambda(0) and used (:606) from gamma(-s_0), s_0 given by the extension: it is applied to the restriction of gamma to [-s_0, 0), which is correct, lambda being any curve. This matters for the « analogous » proof of Theorem 4.10: divergence from the first point of gamma alone does not suffice for a general future one-connected spacetime (funnelPast_counterexample). Prop 4.14 is for every curve, so it can be applied to the restrictions.",
+    "Already in the binder: « reverse the time orientation » (:485) uses (t,x) -> (-t,x); the printed homotopy of Step 2.1 has first and last slices that are not timelike."
+   ],
+   "questions": []
+  }
+ ],
+ "general_form": {
+  "decls": [
+   "Lorentz.exists_lorentzDist_le_of_extends",
+   "Lorentz.not_extends_of_forall_exists_lt_lorentzDist",
+   "Lorentz.not_extends_of_tendsto_lorentzDist",
+   "Lorentz.TimeOrientation.IsCkExtension.not_extends_of_tendsto_lorentzDist",
+   "Lorentz.isCkInextendible_zero_of_tendsto_lorentzDist"
+  ],
+  "bound": "(N,g) future one-connected (Def 2.13), gamma : [-1,0) -> N future-directed timelike, iota isometric into a Hausdorff manifold with a continuous metric, no time orientation. If iota o gamma extends to [-1,0] as a timelike curve then for some r_0 < 0 and C > 0, d(gamma(r), gamma(s)) <= C (s - r) for r_0 <= r < s < 0.",
+  "corollary": "If d(gamma(r), gamma(s)) -> infinity for every r, iota o gamma does not extend. A weaker hypothesis suffices: the distance between points of gamma arbitrarily near the end is unbounded.",
+  "not_used": "iota injective, iota(N) proper, equal dimension, connected, gamma~(0) not in iota(N), gamma inextendible",
+  "relation_to_the_auditor_file": "The confinement and the counterexample follow lean_for_the_plan of T-loc-c0-chart-diameter/AUDIT-1.json, checked by hand and documented; the general theorem was rewritten to give the linear bound first, and its hypothesis finrank E = d + 1 was removed (it follows from the signature). The files Curves, Theorem, Coordinates are new."
+ },
+ "counterexample": {
+  "decls": [
+   "Lorentz.funnelPast_counterexample",
+   "Lorentz.funnelPast_isFutureOneConnected",
+   "Lorentz.funnelPast_lorentzDist_le"
+  ],
+  "by_hand": "N = {t < 3}, g = -e^{2y}dt^2 + dy^2 = u^{-2}(-dt^2 + du^2) with u = e^{-y}. The cones are |u'| < t' and N is convex in (t,u), so convex combinations are timelike homotopies. d((-2,0),(t,0)) = infinity for 2 <= t < 3. gamma extends to (3,0) in R x R. Near the end the distance is at most C(s - r)."
+ },
+ "C_k": "minkowski_isCkInextendible: C^k-inextendible for k = 0, 1, ..., infinity, from k = 0 by IsCkInextendible.of_le; minkowski_not_isCkExtension in every universe.",
+ "theorem_4_10_still_needs": [
+  "the exterior (M_ext, g_ext) as a time-oriented Lorentzian manifold in the package, with v*",
+  "Prop 4.12: IsFutureOneConnected ∞ for it (T-loc-schw-exterior-one-connected)",
+  "Prop 4.14 from every point of the curve and over [-1,0): Tendsto (fun s ↦ lorentzDist ∞ (γ r) (γ s)) (𝓝[<] 0) (𝓝 ⊤) for every r in [-1,0). It is printed over [0,∞) from γ(0); the change of time from [0,∞) to [r,0) is not affine and is not in the package for curves, so it is best stated over any interval, as minkowski_exists_forall_lt_lorentzDist is",
+  "that v* does not increase along past-directed timelike curves: Theorem 4.10 does not say that γ is future-directed. With this v* → ∞ excludes the past-directed ones, and no time reversal is needed",
+  "then the theorem in a few lines: third example of Probe.lean, where these facts are hypotheses"
+ ],
+ "theorem_4_9": "exists_leaving_lift gives the sentence at :798 for any C^k-extension; the reversal of time on M_max is still needed.",
+ "instances": [
+  {
+   "decl": "Lorentz.sbierski_theorem_3_1",
+   "what": "the hypotheses of the general criterion hold for Minkowski space of every dimension d + 1 >= 2"
+  },
+  {
+   "decl": "Lorentz.funnelPast_lorentzDist_le",
+   "what": "the bound applied where an extension exists"
+  },
+  {
+   "decl": "Probe.lean, second example",
+   "what": "the slab 0 < t < 1 of Minkowski space is not C^0-inextendible, so the predicate can fail"
+  }
+ ],
+ "not_proved": [
+  "Theorems 4.9, 4.10, 4.11.",
+  "The statement in every universe is written for R x F, not repeated for coordMinkowski; there it is IsCkInextendible.not_isCkExtension.",
+  "Whether future one-connectedness can be dropped from the general form: no example.",
+  "The general form for a past-directed curve is not stated; it is the statement for the opposite orientation, whose future one-connectedness is not derived from that of the given one.",
+  "Changes of time other than affine, for curves without orientation."
+ ],
+ "extra_decls": [
+  "Lorentz.Metric.isPiecewiseTimelikeCurve_iff_oneSided",
+  "Lorentz.Metric.OneSidedTimelikeAt.map",
+  "Lorentz.Metric.IsPiecewiseTimelikeCurve.mono",
+  "Lorentz.Metric.IsPiecewiseTimelikeCurve.congr",
+  "Lorentz.Metric.IsPiecewiseTimelikeCurve.comp_affine",
+  "Lorentz.IsPiecewiseContMDiff.continuousOn",
+  "Lorentz.Metric.IsIsometricMap.comp",
+  "Lorentz.Metric.IsIsometricMap.contMDiffAt_invFun",
+  "Lorentz.Metric.IsIsometricMap.isPiecewiseTimelikeCurve_of_comp",
+  "Lorentz.Metric.IsIsometricMap.exists_lift",
+  "Lorentz.futureInextendible_of_leaving",
+  "Lorentz.TimeOrientation.IsCkExtension.exists_leaving_lift",
+  "Lorentz.TimeOrientation.IsCkExtension.comp_isometry",
+  "Lorentz.timeReflection_reverses"
+ ],
+ "kb_proposals": [
+  "Timelike curves without a time orientation: work with Metric.isPiecewiseTimelikeCurve_iff_oneSided and carry the one-sided conditions by a linear map with OneSidedTimelikeAt.map; mono, congr, comp_affine are done.",
+  "To pull a timelike curve back by an isometric embedding: Metric.IsIsometricMap.exists_lift; for an extension, IsCkExtension.exists_leaving_lift gives both curves and Definition 2.10.",
+  "C^0-inextendibility by the timelike diameter: a curve that extends has d(gamma(r), gamma(s)) <= C(s - r) near its end in a future one-connected spacetime (exists_lorentzDist_le_of_extends). Ask the divergence from points near the end; from the first point only it is not enough (funnelPast_counterexample).",
+  "Minkowski space on R^{d+1} with the matrix diag(-1,1,...,1): coordMinkowski; carry a statement on extensions with IsCkExtension.comp_isometry."
+ ],
+ "notes": "schwthm:MinkInex is marked in Coordinates.lean (AUDIT-1). At graduation the imports LorentzScaffold.MinkowskiInextendible.* become Lorentz.MinkowskiInextendible.*. The curation row schwthm:MinkInex says « Open: the confinement ... and the assembly »: both are here. Dependents to unblock: T-loc-schw-exterior-inextendible (with its other two dependencies)."
+}

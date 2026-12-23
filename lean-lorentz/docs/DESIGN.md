@@ -104,7 +104,9 @@ the equality of the two relations is not proved here.
   `n = ∞`. That they do not depend on `n ≠ 0` is proved for Minkowski space only (`Lorentz/TimelikeDiameter/`).
   In a near-Minkowskian chart the length of a timelike curve is bounded by its increase of `x₀` (`Lorentz/ChartDiameter/`). For a
   C⁰-extension `M̃` with no time orientation, argue on `(U, g|_U)`: `Metric.IsPiecewiseTimelikeCurve.lift_opens` brings a curve of
-  `M̃` with values in `U` there, and `Metric.IsIsometricMap.isPiecewiseTimelikeCurve_comp` brings the curves of `M` to `M̃`.
+  `M̃` with values in `U` there, and `Metric.IsIsometricMap.isPiecewiseTimelikeCurve_comp` brings the curves of `M` to `M̃`;
+  `Metric.IsIsometricMap.exists_lift` brings back those of `M̃` in `ι(M)`. A C⁰-inextendibility by lengths starts from
+  `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and
