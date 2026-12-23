@@ -1800,3 +1800,17 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-lorentz ✓ (2057 strict declarations), ladder ✓, binder ✓, roadmaps ✓, tests ✓, hub: no new red
 - commits: 7c1ac0b1 33fcf903 cb119a11
 - next: T-abs-compact-slabs, T-abs-cauchy-slice-causal, T-lad-record-punctured-chronology, T-loc-vacuum-slice, T-lor-second-countable, T-loc-quasilinear-nesting
+
+## 2026-12-23 · wave of 6 · T-abs-compact-slabs, T-abs-cauchy-slice-causal, T-lad-record-punctured-chronology, T-loc-vacuum-slice, T-lor-second-countable, T-loc-quasilinear-nesting
+- T-abs-compact-slabs (layer 1): under a Cauchy surface of a globally hyperbolic causality the slabs are compact; also on an open set. The models owe it no more. False without global hyperbolicity (chronological Minkowski space, scaffold). The general theorems leave the flat layer (Causal.CompactSlabsBase).
+- T-abs-cauchy-slice-causal (layer 1): a development enlarges past a spacelike boundary point, by a causal argument; the A4 fields of CBG's geometry where sing₀ = ∅.
+- T-lad-record-punctured-chronology: a witness that glues against causal arc-connectedness; Galileo's printed spacetime leaves the entries (DEC-309).
+- T-loc-vacuum-slice (layer 3): the spacelike slice of Sbierski's Theorem 3.6 and of ERS's Step 4. Two unstated steps of Sbierski's proof, l.682 and l.664–674, true and proved.
+- T-lor-second-countable (layer 3): Geroch's theorem, for a C² metric, by exponential maps.
+- T-loc-quasilinear-nesting (layer 3): the cones of g(u, du) against Minkowski's and against the slope-δ cone; ERS Lemma 4.86 marked in its printed form, the first closed row of papers/ers-predictability.
+- A mark corrected before any commit: the master had put it on the form with ETT's Cauchy surfaces, under DEC-162; the audit showed that the hypothesis is formally stronger than the one the paper's proof uses and that DEC-162 does not cover it. The marked theorem uses inextendible timelike curves; its author and its auditor are different agents.
+- audits: every target re-read after its fixes, the master's texts included.
+- closed statements: sbierski-mghd 3 of 19, ers-predictability 1 of 32. binders: ers-predictability 28, 27, 3; sbierski-mghd 19, 19, 6; sbierski-schwarzschild 30, 30, 4
+- ladder: 474/474 pairs, unchanged
+- gates: lean-causal ✓, lean-lorentz ✓ (2264 strict declarations), ladder ✓, binder ✓, roadmaps ✓, hub: run before the push
+- next: the pin of lean-lorentz to this lean-causal, then T-loc-smooth-causal-ladder, T-abs-cbg-restart-field, T-lor-structure-glue, T-loc-quasilinear-timelike-lines
