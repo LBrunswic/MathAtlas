@@ -1014,3 +1014,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1009](entries/1009-the-cone-point-of-a-quotient-by-an-ellip.md) | pattern | The cone point of a quotient by an elliptic element comes from isApexLink_of_fold |
 | [1010](entries/1010-declare-fixed-points-singular-before-a-q.md) | pattern | Declare fixed points singular before a quotient with declareSing |
 | [1011](entries/1011-a-local-name-equal-to-a-gx-one-can-time.md) | pattern | A local name equal to a GX one can time out isDefEq |
+| [1012](entries/1012-a-map-of-doubles-that-embeds-each-copy-i.md) | pattern | A map of τ-doubles that embeds each copy is an embedding: isIsoEmbedding_doubleMap |
+| [1013](entries/1013-separate-and-cover-a-double-with-one-ope.md) | pattern | Separate and cover a τ-double with one open U ⊇ K such that U ∩ τU = ∅ |
