@@ -1,0 +1,145 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-warped-sphere-homotopy",
+ "files": [
+  "scaffold/LorentzScaffold/SphereHomotopy.lean",
+  "scaffold/LorentzScaffold/SphereHomotopy/Circle.lean",
+  "scaffold/LorentzScaffold/SphereHomotopy/Curves.lean",
+  "scaffold/LorentzScaffold/SphereHomotopy/Clock.lean",
+  "scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+  "scaffold/LorentzScaffold/SphereHomotopy/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-lor-warped-sphere-homotopy/Probe.lean",
+  "campaign/T-lor-warped-sphere-homotopy/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on the 111 declarations (Probe.lean, probe.log): propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "statements": [
+  {
+   "what": "In B x S^n, n >= 2 (n = d-1, d >= 3), metric g_B + r^2 gamma: a future-directed timelike curve c over [0,1] is timelike homotopic, with fixed ends (Def 2.13), to t -> (pi(c(t)), cos th(t) p + sin th(t) e), th piecewise C^m, increasing from 0 to phi with th(t) - th(s) >= kappa phi (t-s), kappa > 0, for EVERY unit e orthogonal to p and phi in [0, pi] with q = cos phi p + sin phi e. Every curve of the homotopy has the projection of c to B. Non-antipodal ends: phi < pi, the shortest arc. Antipodal ends: phi = pi, e arbitrary, so the half great circle is prescribed.",
+   "decls": [
+    "Lorentz.WarpedProduct.timelikeHomotopic_circle",
+    "Lorentz.WarpedProduct.exists_timelikeHomotopic_circle"
+   ],
+   "hypotheses": "B any C^1 manifold with a continuous time-oriented Lorentzian metric; r : B -> R continuous, > 0; curves piecewise C^m, m != 0 (m = infinity in the paper); no hypothesis on the image of the curve"
+  },
+  {
+   "what": "Two future-directed timelike curves of B x S^n, n >= 2, with the same ends and the same projection to B are timelike homotopic, through curves with this projection",
+   "decls": [
+    "Lorentz.WarpedProduct.timelikeHomotopic_of_fst_eq"
+   ],
+   "hypotheses": "as above"
+  },
+  {
+   "what": "If (B x R, g_B + r^2 dtheta^2) is future one-connected, so is (B x S^n, g_B + r^2 gamma), n >= 2; and the pointwise form: for given ends it is enough to know the curves of B x R from (b,0) to (b',phi), phi in [0,pi] the angle of the ends, whose component in R increases by at least kappa phi (t-s)",
+   "decls": [
+    "Lorentz.WarpedProduct.isFutureOneConnected_of_line",
+    "Lorentz.WarpedProduct.timelikeHomotopic_of_line",
+    "Lorentz.WarpedProduct.timelikeHomotopic_greatCircleMap",
+    "Lorentz.WarpedProduct.isFutureDirectedCurve_circle_iff"
+   ],
+   "hypotheses": "as above"
+  },
+  {
+   "what": "General fibre (F, h): (beta, sigma) is a future timelike segment iff beta is one and r^2 h(sigma',sigma') < -g_B(beta',beta')",
+   "decls": [
+    "Lorentz.WarpedProduct.isTimelikeSegment_warped_iff",
+    "Lorentz.WarpedProduct.isTimelikeSegment_sphere_iff",
+    "Lorentz.WarpedProduct.isTimelikeSegment_line_iff"
+   ],
+   "hypotheses": "F any C^1 manifold, h any ContMDiffRiemannianMetric. The straightening itself is for the sphere only"
+  },
+  {
+   "what": "The same argument inside the unit sphere of a Euclidean space of dimension >= 3, with a bound on the speed given by an increasing function S",
+   "decls": [
+    "Lorentz.sphereHomotopic_arc",
+    "Lorentz.exists_homotopic_avoiding",
+    "Lorentz.sphereHomotopic_slerp",
+    "Lorentz.exists_avoid"
+   ],
+   "hypotheses": "room eps(t-s) in the bound of the given curve"
+  },
+  {
+   "what": "TimelikeHomotopic (Def 2.13) is symmetric and transitive",
+   "decls": [
+    "Lorentz.TimeOrientation.TimelikeHomotopic.symm",
+    "Lorentz.TimeOrientation.TimelikeHomotopic.trans"
+   ],
+   "hypotheses": "none"
+  }
+ ],
+ "argument": "beta is kept in the whole homotopy; only the spherical part W : [0,1] -> S^n in V moves. (0) Clock: on each smooth piece |W'| < q := sqrt(-g_B(beta',beta'))/r; by compactness and Weierstrass there is S, a polynomial on each piece, with |W'| + eps < S' < q. A curve with |W~(t)-W~(s)| <= S(t)-S(s) gives a timelike (beta, W~): the condition has no derivative, so corners, also those that move with the parameter of the homotopy, cost nothing. (1) If W(1) != -W(0): replace W by the projection to the sphere of W(t) + u t(1-t) w; the w for which the curve meets the line R W(0) at an interior time are in a finite union of C^1 images of 2-dimensional sets, of Hausdorff dimension <= 2 < dim V. (2) Then the shortest arcs from W(0) to W(c), run in the time S, followed by W, c from 0 to 1; angle(W(0),W(c)) <= S(c)-S(0). (3) If W(1) = -W(0): cut at c with W(c) orthogonal to W(0), apply (1),(2) to the two halves; the two quarter circles make the half great circle through W(c); then turn W(c) to e in the unit sphere of W(0)^perp, connected since dim V >= 3.",
+ "printed_steps": [
+  {
+   "step": "4.12, Step 2.1 (:892-905), pause at the start",
+   "here": "not needed: exists_homotopic_avoiding moves the interior times only. In the paper the pause stops r as well, so the projection to B changes; here it does not"
+  },
+  {
+   "step": "Step 2.2 (:907-930), Sard and the detour to omega_0",
+   "here": "Lorentz.exists_avoid, Lorentz.exists_homotopic_avoiding. The printed step is correct (up to two slips, see findings); mathlib has the case needed, dimH of C^1 images (dense_compl_of_dimH_lt_finrank); it does not have the measure of the sphere in this form, and it is not needed"
+  },
+  {
+   "step": "Step 2.3 (:932-956), contraction along exp_{omega_0}",
+   "here": "Lorentz.sphereHomotopic_slerp, slerp = exp_p(s exp_p^{-1} q), with S in place of the integral of |omega'|. The printed parameter is C^1 and not always piecewise smooth: Lorentz.exists_printed_slice_not_piecewise"
+  },
+  {
+   "step": "Step 2.4 (:958-970), base point omega(T), limit u -> T, rotations",
+   "here": "not needed for non-antipodal ends (the base point is W(0) from the start); antipodal: Lorentz.sphereHomotopic_arc, no limit; rotations: Lorentz.sphereHomotopic_rotation"
+  },
+  {
+   "step": "concatenation of homotopies (:879)",
+   "here": "TimelikeHomotopic.symm, .trans"
+  },
+  {
+   "step": "6.5 (:1519-1537), under (Asump)",
+   "here": "timelikeHomotopic_circle, with no assumption: the general case claimed at :1517 is proved for this half of the proof"
+  }
+ ],
+ "findings": [
+  "Precision, not an error (:941 Step 2.3, :965 Step 2.4, :1526 Prop 6.5). The parameter f = int |omega'| / int |omega'| is C^1 on each smooth piece, but need not be piecewise smooth: |omega'| has a corner where omega' vanishes and turns, and such times can accumulate. So the curves of these homotopies are piecewise C^1, where (i) at :869 and Definitions 2.1, 2.13 say piecewise smooth. Example, proved for the formula over [-1,1]: Lorentz.exists_printed_slice_not_piecewise. The propositions and the argument are not affected: allow piecewise C^1 curves, or replace |omega'| by sqrt(|omega'|^2 + eta^2) with eta small, which keeps the speed < 1 by compactness. The paper has no convention that covers it; the remark at :252 is on the relation <<, not on homotopies.",
+  "Same formulas: f reads 0/0 when omega is at rest near the base point (:965 for small u, :1526 for u near r_1). Harmless: f then multiplies the zero vector, so any value in [0,1] will do; and the replacement above removes it. At :941 it does not occur if omega_0 is chosen different from gamma_omega(0).",
+  ":930: gamma^(2)(eps delta/2) = omega_0 should be read for the spherical component; :924 the distance d of omega_0 and gamma_omega(0) is that of the sphere, not of the exterior. Slips only.",
+  ":1517, « the general case can be proven by a perturbation argument analogous »: true for the straightening of the spherical part; it is timelikeHomotopic_circle, antipodal ends included."
+ ],
+ "questions": [],
+ "instances": [
+  {
+   "decl": "Lorentz.WarpedProduct.schwSphere_orbits_homotopic",
+   "what": "exterior, d = 3, m = 1: two different half circles over t -> (100 t, r = 3) between the same antipodal points are future timelike and timelike homotopic; so the hypotheses of timelikeHomotopic_of_fst_eq hold in a non-trivial case with antipodal ends"
+  },
+  {
+   "decl": "Lorentz.exists_printed_slice_not_piecewise",
+   "what": "the printed parameter, see findings"
+  }
+ ],
+ "not_proved": [
+  "Propositions 4.12 and 6.5",
+  "that n >= 2 is needed (for n = 1 the winding number should be an obstruction)",
+  "the straightening for a fibre other than the sphere",
+  "future one-connectedness of B x R for any B: isFutureOneConnected_of_line is not yet instantiated"
+ ],
+ "consumers_need": {
+  "T-loc-schw-exterior-one-connected (Prop 4.12)": "Only Step 2.5, in dimension 2+1: that (plane (t,r) of the exterior) x R with g_B + r^2 dphi^2 is future one-connected (isFutureOneConnected_of_line), or, with timelikeHomotopic_of_line, the curves from phi = 0 to phi in [0,pi]. It is the shortening in the surface D^{-2} dr^2 + r^2 D^{-1} dphi^2, the universal cover F~ of the paper (:985), after the conformal change; no covering space is left to handle. Steps 2.1-2.4 are done and hold before or after the conformal change. The exterior of T-loc-schw-regions must be, or be isometric to, a warpedTime over roundMetric.",
+  "T-loc-schw-interior-one-connected (Prop 6.5)": "Only the end of the proof (:1537-1554) with phi in R: two curves of (t,r,phi), both parametrised by r, joined by convex combinations; plus the parametrisation of a timelike curve by r and its undoing up to timelike homotopy, which the paper takes for granted (the curves of Def 2.13 are over [0,1]). (Asump) is not needed, so the result is for the whole interior. The statements hold for any time orientation of the base; the curves of the paper are past-directed, i.e. future-directed for the reversed one.",
+  "T-loc-schw-exterior-optical": "nothing from here; its reduction to -dt^2 + h can be made on B x R, before or after isFutureOneConnected_of_line"
+ },
+ "extra_decls": [
+  "Lorentz.interval_induction",
+  "Lorentz.IsPiecewiseContMDiff.congr_of_ordConnected, .union, .map_contMDiffOn, .prodMk",
+  "Lorentz.WarpedProduct.contMDiffOn_sphere_iff (the ContMDiffOn form of mathlib's ContMDiff.codRestrict_sphere, for curves)",
+  "Lorentz.WarpedProduct.velocityOn_prodMk",
+  "Lorentz.angle_le_of_clocked",
+  "Lorentz.WarpedProduct.exists_clock",
+  "Lorentz.contDiff_flatWave"
+ ],
+ "kb_proposals": [
+  "Homotopies of timelike curves in g_B + r^2 h: keep beta, and bound the fibre part by a clock S, |W(t)-W(s)| <= S(t)-S(s) (exists_clock), not by its derivative: corners at moving times and concatenations are then free, and joint continuity follows from continuity in the parameter.",
+  "A property of [a,b] from its small one-sided intervals: Lorentz.interval_induction, in place of a finite subdivision.",
+  "S^n, n >= 2, in a warped product: isFutureOneConnected_of_line replaces it by the line; the great circle C(p,e,theta) and slerp are in SphereHomotopy.Circle, slerp written with sinc is continuous at q = p.",
+  "int |c'| is not a smooth parameter for a smooth curve; use a polynomial clock or sqrt(|c'|^2 + eta^2)."
+ ],
+ "notes": "scaffold/LorentzScaffold/SpacelikeDiameter/Length.lean (another agent, unfinished when read) has IsPiecewiseContMDiff.congr, .comp_contMDiffOn, .union_Icc, the same content as .congr_of_ordConnected, .map_contMDiffOn, .union here with other names, so nothing clashes; the master may merge them. `open ContDiff` makes the letter omega a token: the spherical part is called sigma in Clock and Theorem."
+}

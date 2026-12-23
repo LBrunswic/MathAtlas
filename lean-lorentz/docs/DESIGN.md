@@ -234,7 +234,8 @@ extension is not there.
 
 A warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives the product the charts of
 `E × E'`. Its causal facts are proved for `TimeOrientation.IsWarpedProductWith`, by the two projections; `IsProductWith` is its case `r = 1`, `F` Euclidean, and has the results on global
-hyperbolicity. For two vector spaces the product charts are not those of `E × E'` by definition: use the projections there.
+hyperbolicity. For two vector spaces the product charts are not those of `E × E'` by definition: use the projections there. A homotopy of timelike curves of `B × Sⁿ` keeps the curve of `B` and moves the other part under a clock
+(`Lorentz/SphereHomotopy/`, `IsClocked`, `exists_clock`): the bound is on differences, not on a derivative, so corners at moving times cost nothing.
 
 For first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on
 `{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product

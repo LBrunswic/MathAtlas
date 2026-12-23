@@ -1,0 +1,288 @@
+{
+ "target": "T-lor-warped-sphere-homotopy",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "marks": "No label is marked and none is proposed: confirmed.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true on the 5 files and on the edited Theorem.lean, Examples.lean; Probe.lean reproduces probe.log"
+ },
+ "checks": {
+  "definition": "TimelikeHomotopic is Definition 2.13 (1), certified: continuous on [0,1]^2, every slice a future-directed timelike curve, piecewise C^m, with the ends of gamma_0; Gamma(0,.) = gamma_0, Gamma(1,.) = gamma_1.",
+  "clock": "On a piece the speed w of the spherical part is < q = sqrt(-g_B(b',b'))/r, both continuous on a compact interval, so 4 eps = min(q - w) > 0; a polynomial p within eps of q - 2 eps gives w + eps <= p < q - eps. |W~(t)-W~(s)| <= S(t)-S(s) bounds the one-sided derivatives by S' < q. Two pieces glue by a constant. Right.",
+  "avoidance": "w is bad if W(t) + (t-a)(b-t) w = s p for some (s,t): w is in the image of a piecewise C^1 map of two variables, dimension <= 2 < dim V. The normalised curve keeps the clock: k = 1 - |w| L^2, and |w| (L^2 C + L) <= eps uses the room. It avoids -W(a) in the interior since it avoids the line, and at b by hypothesis. dim V >= 3 is used here and for the rotations.",
+  "contraction": "At the parameter c: the arc from W(a) to W(c) with speed angle/(S(c)-S(a)) <= 1 in the clock, then W. At c = a it is W; continuity there uses slerp(p,p,s) = p and slerp continuous at q = p, while the quotient of clocks is in [0,1] only for t <= c, handled by max(c,t). Right.",
+  "antipodal": "A time c with W(c) orthogonal to W(a) exists by the intermediate value theorem. Each half has ends at pi/2, not opposite. The two quarters are the half circle through W(c); the corner of the angle at c is allowed, the class being piecewise; then rotation in the unit sphere of W(a)^perp, connected as dim >= 2, and a convex combination of two clocked angles. Right.",
+  "corners": "Interval by interval, IsPiecewiseContMDiff.union and interval_induction. Finitely many corners in each curve, their times moving with the parameter.",
+  "isFutureOneConnected_of_line": "Its hypothesis is Definition 2.13 (2) for warpedTime flatLine. Applicable to the exterior and the interior of T-loc-schw-regions: extTime, intTime are warpedTime over roundMetric (EuclideanSpace R (Fin d)) (d-1) by definition, r = the coordinate, and 2 <= d-1. Compiled for both, with the hypothesis on the line left (temporary probe).",
+  "finding on the parameter": "True, and a precision only. For smooth omega, |omega'| is smooth where omega' is not 0; at a zero where omega' turns it has a corner; finitely many are harmless, infinitely many are not. exists_printed_slice_not_piecewise: zeros at t = 1/(k pi), the arc not piecewise C^2 on the right of 0. It shows the claim for the formula with [-1,1] in place of [eps delta/2, T]. After Steps 2.1, 2.2 the same happens when the bad time lies beyond them, but this is not in Lean, and the text says so. No footnote or convention of the paper covers it. « PROOF GAP » was too strong: withdrawn, reworded.",
+  "0/0": "Not excluded by an assumption, and harmless: where the denominator is 0, f multiplies exp^{-1}(base point) = 0. « \"is well-defined\" fails » is withdrawn as a separate finding.",
+  "slips": ":930 and :924 are right as slips.",
+  "instance": "m = 1, r = 3: D = 1/3, D 100^2 = 3333 > 9 pi^2 = 88.8. Two different half circles between (1,0,0) and (-1,0,0). Right.",
+  "duplicates": "Strict modules: none; IsPiecewiseContMDiff.mono, exists_finite, continuousOn, exists_left, exists_right exist and are used. SpacelikeDiameter/Length has the same as Circle under other names: congr = congr_of_ordConnected, comp_contMDiffOn (any interval) contains map_contMDiffOn, union_Icc = union, isPiecewiseContMDiff_of_contMDiffOn contains isPiecewiseContMDiff_Icc_of_contMDiffOn; and its continuousOn_Icc repeats IsPiecewiseContMDiff.continuousOn of MinkowskiInextendible.Curves. No name clashes. After both have graduated, put one copy in a new file Lorentz/C0Curves/Piecewise.lean, importing C0Curves.Definitions: mono, exists_finite, exists_left, exists_right, continuousOn, congr, union, prodMk, comp_contMDiffOn, comp_affine, isPiecewiseContMDiff_of_contMDiffOn, and interval_induction. Keep the forms for any interval. Not in these edits, since the other file is being written.",
+  "Schwarzschild.Curves": "ext_isTimelikeSegment_iff is the case of isTimelikeSegment_warped_iff with the form of the paper; both useful."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-lor-warped-sphere-homotopy/REPORT.json",
+   "what": "« PROOF GAP, repaired » overstates a question of the class of the curves; the 0/0 is harmless.",
+   "fix": "edits: N1, N2 reworded; binder wording in graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Examples.lean:6",
+   "what": "The heading and the text say that the printed curves leave the class, without saying that the argument stands, nor that the Lean is for the formula alone.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean:163",
+   "what": "theta was only monotone in the statement, though the proof gives a positive rate. Without it a consumer cannot take theta as parameter, which Step 2.5 needs.",
+   "fix": "edits: one more clause in timelikeHomotopic_circle and exists_timelikeHomotopic_circle, and a weaker hypothesis in timelikeHomotopic_of_line"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean:186",
+   "what": "« for phi < pi, phi not 0, the only one »: also for phi = 0, where the arc is a point.",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "The clause on the rate of theta in timelikeHomotopic_circle and exists_timelikeHomotopic_circle, and the weaker hypothesis of timelikeHomotopic_of_line (in edits)",
+  "For the plan: Lorentz.sqrt_cone_convex, Lorentz.Schwarzschild.antitoneOn_slope, Lorentz.Schwarzschild.convexOn_optical_radius (in plan_review.lean_for_the_plan)"
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "`e ⊥ p` and `φ ∈ [0, π]` with `q = cos φ p + sin φ e`; `θ` increases from `0` to `φ`.",
+   "new": "`e ⊥ p` and `φ ∈ [0, π]` with `q = cos φ p + sin φ e`; `θ` increases from `0` to `φ`, with `θ(t) - θ(s) ≥ κ φ (t - s)`, `κ > 0`, so for `φ > 0` it is a parameter."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "`cos θ(t) p + sin θ(t) e`, `θ` increasing from `0` to `φ`, and every",
+   "new": "`cos θ(t) p + sin θ(t) e`, `θ` increasing from `0` to `φ`, by at least `κ φ (t - s)` over `[s, t]`, `κ > 0`, and every"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "MonotoneOn θ (Icc 0 1) ∧ θ 0 = 0 ∧ θ 1 = φ ∧\n",
+   "new": "MonotoneOn θ (Icc 0 1) ∧\n      (∃ κ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → φ * (κ * (t - s)) ≤ θ t - θ s) ∧ θ 0 = 0 ∧ θ 1 = φ ∧\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "?_, fun s hs t ht hst ↦ ?_, by simp, by dsimp only; rw [div_self hS01.ne', mul_one], ⟨hc,",
+   "new": "?_, fun s hs t ht hst ↦ ?_, ⟨ε / (S 1 - S 0), div_pos hS.pos hS01, fun s hs t ht hst ↦ ?_⟩, by simp,\n    by dsimp only; rw [div_self hS01.ne', mul_one], ⟨hc,"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "    exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (by linarith) hS01.le) hφ.1\n",
+   "new": "    exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (by linarith) hS01.le) hφ.1\n  · have h2 := (norm_nonneg _).trans (hS.room_zero s hs t ht hst)\n    dsimp only\n    rw [← mul_sub, div_sub_div_same, div_mul_eq_mul_div]\n    exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right (by linarith) hS01.le) hφ.1\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "so the arc is a shortest one, and for `φ < π`, `φ ≠ 0`, the only one. -/",
+   "new": "so the arc is a shortest one, and for `φ < π` the only one. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "(θ : ℝ → ℝ), IsPiecewiseContMDiff ℝ m (Icc 0 1) θ ∧ MonotoneOn θ (Icc 0 1) ∧ θ 0 = 0 ∧\n",
+   "new": "(θ : ℝ → ℝ), IsPiecewiseContMDiff ℝ m (Icc 0 1) θ ∧ MonotoneOn θ (Icc 0 1) ∧\n      (∃ κ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → InnerProductGeometry.angle ((c 0).2 : V) (c 1).2 * (κ * (t - s)) ≤ θ t - θ s) ∧ θ 0 = 0 ∧\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "  obtain ⟨θ, h1, h2, h3, h4, h5, -⟩ := timelikeHomotopic_circle hn hm hc he hpe ⟨",
+   "new": "  obtain ⟨θ, h1, h2, h6, h3, h4, h5, -⟩ := timelikeHomotopic_circle hn hm hc he hpe ⟨"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "  exact ⟨e, he, hpe, θ, h1, h2, h3, h4, h5⟩",
+   "new": "  exact ⟨e, he, hpe, θ, h1, h2, h6, h3, h4, h5⟩"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "`φ ∈ [0, π]` the angle of `p` and `q`. -/",
+   "new": "`φ ∈ [0, π]` the angle of `p` and `q`. It is enough to know the curves `γ` whose component in `ℝ` increases with `γ(t) - γ(s) ≥ κ φ (t - s)`, for some `κ > 0`: for `φ > 0` they can be\nparametrised by it, for `φ = 0` it is `0`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "      γ₁ 1 = ((c₀ 1).1, InnerProductGeometry.angle ((c₀ 0).2 : V) (c₀ 1).2) → (warpedTime flatLine hr hr0 τ).TimelikeHomotopic m γ₀ γ₁) :",
+   "new": "      γ₁ 1 = ((c₀ 1).1, InnerProductGeometry.angle ((c₀ 0).2 : V) (c₀ 1).2) →\n      (∃ κ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → InnerProductGeometry.angle ((c₀ 0).2 : V) (c₀ 1).2 * (κ * (t - s)) ≤ (γ₀ t).2 - (γ₀ s).2) →\n      (∃ κ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → InnerProductGeometry.angle ((c₀ 0).2 : V) (c₀ 1).2 * (κ * (t - s)) ≤ (γ₁ t).2 - (γ₁ s).2) →\n      (warpedTime flatLine hr hr0 τ).TimelikeHomotopic m γ₀ γ₁) :"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "  obtain ⟨e, he, hpe, θ₀, k1, -, k3, k4, k5⟩",
+   "new": "  obtain ⟨e, he, hpe, θ₀, k1, -, k6, k3, k4, k5⟩"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "∃ θ : ℝ → ℝ, IsPiecewiseContMDiff ℝ m (Icc 0 1) θ ∧ θ 0 = 0 ∧ θ 1 = φ ∧\n        (",
+   "new": "∃ θ : ℝ → ℝ, IsPiecewiseContMDiff ℝ m (Icc 0 1) θ ∧\n        (∃ κ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → φ * (κ * (t - s)) ≤ θ t - θ s) ∧ θ 0 = 0 ∧ θ 1 = φ ∧\n        ("
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "    obtain ⟨θ, l1, -, l3, l4, l5, -⟩ := timelikeHomotopic_circle hn hm hc he hpe hφ hq\n    exact ⟨θ, l1, l3, l4, l5⟩\n  obtain ⟨θ₁, l1, l3, l4, l5⟩",
+   "new": "    obtain ⟨θ, l1, -, l6, l3, l4, l5, -⟩ := timelikeHomotopic_circle hn hm hc he hpe hφ hq\n    exact ⟨θ, l1, l6, l3, l4, l5⟩\n  obtain ⟨θ₁, l1, l6, l3, l4, l5⟩"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "(by rw [k3]) (by rw [l3, ha]) (by rw [k4]) (by rw [l4, hb])\n",
+   "new": "(by rw [k3]) (by rw [l3, ha]) (by rw [k4]) (by rw [l4, hb]) k6 l6\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "fun γ₀ γ₁ k0 k1 k2 k3 k4 k5 ↦ H _ _",
+   "new": "fun γ₀ γ₁ k0 k1 k2 k3 k4 k5 _ _ ↦ H _ _"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Examples.lean",
+   "old": "# Instances: Step 2.3 as printed leaves the piecewise smooth curves; two orbits of the Schwarzschild exterior",
+   "new": "# Instances: the parameter of Step 2.3 is not always piecewise smooth; two orbits of the Schwarzschild exterior"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Examples.lean",
+   "old": "So the last curve of the printed homotopy is piecewise C¹ only,\n  and is not a timelike curve in the sense of Definition 2.1, which asks for a piecewise smooth curve. The proofs of `SphereHomotopy/Theorem.lean` use a clock in place of `∫ |ω'|`.",
+   "new": "So the last curve of the printed homotopy is piecewise C¹ only,\n  where Definition 2.1 and (i), `:869`, say piecewise smooth. This is a matter of the class of the curves: with piecewise C¹ curves in the definitions, or with `√(|ω'|² + η²)`, `η` small, in place of `|ω'|`,\n  the printed argument stands. The proofs of `SphereHomotopy/Theorem.lean` use a clock. Shown for the formula alone, not after Steps 2.1 and 2.2."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy.lean",
+   "old": "the parameter `∫ \\|ω'\\| / ∫ \\|ω'\\|` of the paper leaves the piecewise smooth curves;",
+   "new": "the parameter `∫ \\|ω'\\| / ∫ \\|ω'\\|` of the paper is C¹ and not always piecewise smooth;"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-sphere-homotopy/REPORT.json",
+   "old": "\"PROOF GAP, repaired. 1507.00601 :941 (Step 2.3), :965 (Step 2.4), :1526 (proof of Prop 6.5): the arcs are run with f = int |omega'| / int |omega'|. For a smooth omega, |omega'| need not be piecewise smooth where omega' vanishes, so the curves of the homotopy are only piecewise C^1, while (i) at :869 and Definitions 2.1, 2.13 ask piecewise smooth. Instance, proved: Lorentz.exists_printed_slice_not_piecewise, a smooth curve W of a great circle over [-1,1], speed e^{-1/t} sin(1/t)/2 for t > 0, not meeting -W(-1), whose printed last slice is not piecewise C^2. It is proved for the formula on the sphere with [-1,1] for [eps delta/2, T], not for the whole construction with Steps 2.1, 2.2 before it. Smallest repair: replace |omega'| by sqrt(|omega'|^2 + eta^2) (smooth on each piece; timelike for small eta by compactness), or read all curves as piecewise C^1. The propositions are not affected.\"",
+   "new": "\"Precision, not an error (:941 Step 2.3, :965 Step 2.4, :1526 Prop 6.5). The parameter f = int |omega'| / int |omega'| is C^1 on each smooth piece, but need not be piecewise smooth: |omega'| has a corner where omega' vanishes and turns, and such times can accumulate. So the curves of these homotopies are piecewise C^1, where (i) at :869 and Definitions 2.1, 2.13 say piecewise smooth. Example, proved for the formula over [-1,1]: Lorentz.exists_printed_slice_not_piecewise. The propositions and the argument are not affected: allow piecewise C^1 curves, or replace |omega'| by sqrt(|omega'|^2 + eta^2) with eta small, which keeps the speed < 1 by compactness. The paper has no convention that covers it; the remark at :252 is on the relation <<, not on homotopies.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-sphere-homotopy/REPORT.json",
+   "old": "\"Same formulas: f is 0/0 when omega is at rest at the relevant end. Instance: omega constant (a radial curve). At :1526 the denominator is 0 for every u; at :965, after Steps 2.1-2.3, for all small u > 0, so « is well-defined » (:967) fails. Same repair. (By inspection, no Lean statement.)\"",
+   "new": "\"Same formulas: f reads 0/0 when omega is at rest near the base point (:965 for small u, :1526 for u near r_1). Harmless: f then multiplies the zero vector, so any value in [0,1] will do; and the replacement above removes it. At :941 it does not occur if omega_0 is chosen different from gamma_omega(0).\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-sphere-homotopy/REPORT.json",
+   "old": "The printed parameter leaves the piecewise smooth curves: Lorentz.exists_printed_slice_not_piecewise",
+   "new": "The printed parameter is C^1 and not always piecewise smooth: Lorentz.exists_printed_slice_not_piecewise"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-sphere-homotopy/REPORT.json",
+   "old": "th piecewise C^m, increasing from 0 to phi,",
+   "new": "th piecewise C^m, increasing from 0 to phi with th(t) - th(s) >= kappa phi (t-s), kappa > 0,"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-sphere-homotopy/REPORT.json",
+   "old": "for given ends it is enough to know the curves of B x R from (b,0) to (b',phi), phi in [0,pi] the angle of the ends",
+   "new": "for given ends it is enough to know the curves of B x R from (b,0) to (b',phi), phi in [0,pi] the angle of the ends, whose component in R increases by at least kappa phi (t-s)"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0067-timelike-homotopies-in-warped-products.md",
+   "content": "---\nid: 0067\ntitle: \"Timelike homotopies in warped products: clocks, great circles, and the line in place of the sphere\"\nkind: pattern\ncreated: 2026-12-23\n---\n- For homotopies of timelike curves in `g_B + r² h`, keep the curve `β` of `B` and bound the fibre part by a clock `S`: `|W(t) - W(s)| ≤ S(t) - S(s)` (`IsClocked`). `WarpedProduct.exists_clock` gives `S`; in its proof `S` is a polynomial on each piece, with `S'` between the speed of the curve and the greatest speed allowed over `β`. No derivative is in the condition: corners at moving times and concatenations need no work, and joint continuity follows from continuity in the parameter (`SphereHomotopic.exists_continuousOn`).\n- `B × S^n`, `n ≥ 2`: `WarpedProduct.isFutureOneConnected_of_line` replaces the sphere by the line; `timelikeHomotopic_of_line` for given ends asks it only for curves whose component `θ` in ℝ has `θ(t) - θ(s) ≥ κ φ (t - s)`, so that `θ` can be the parameter when `φ > 0`, and is `0` when `φ = 0`.\n- `t' > √(ρ'² + f(ρ)²)` is convex in `(t', ρ', ρ)` for `f ≥ 0` convex. So timelike curves of `-dt² + dρ² + f(ρ)² dφ²` parametrised by `φ` are joined by convex combinations; no geodesics.\n- `TimeOrientation.TimelikeHomotopic.symm`, `.trans`.\n- `∫ |c'|` need not be a piecewise smooth parameter for a smooth curve (`exists_printed_slice_not_piecewise`). Use a clock, or `√(|c'|² + η²)`.\n- A property of `[a, b]` from its small one-sided intervals: `interval_induction`, instead of a finite subdivision.\n- To avoid a point by a small change: `exists_avoid`, by `dimH` of C¹ images (`dense_compl_of_dimH_lt_finrank`); no measure on the sphere.\n- `slerp p q s` is `exp_p(s exp_p⁻¹ q)` on the unit sphere, written with `sinc`, continuous at `q = p`.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy.lean",
+   "old": "import LorentzScaffold.SphereHomotopy.Examples\n",
+   "new": "import Lorentz.SphereHomotopy.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Curves.lean",
+   "old": "import LorentzScaffold.SphereHomotopy.Circle\n",
+   "new": "import Lorentz.SphereHomotopy.Circle\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Clock.lean",
+   "old": "import LorentzScaffold.SphereHomotopy.Curves\n",
+   "new": "import Lorentz.SphereHomotopy.Curves\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Theorem.lean",
+   "old": "import LorentzScaffold.SphereHomotopy.Clock\n",
+   "new": "import Lorentz.SphereHomotopy.Clock\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SphereHomotopy/Examples.lean",
+   "old": "import LorentzScaffold.SphereHomotopy.Theorem\n",
+   "new": "import Lorentz.SphereHomotopy.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-warped-sphere-homotopy/Probe.lean",
+   "old": "import LorentzScaffold.SphereHomotopy\n",
+   "new": "import Lorentz.SphereHomotopy\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.WarpedProduct\n",
+   "new": "import Lorentz.WarpedProduct\nimport Lorentz.SphereHomotopy\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.WarpedProduct`, `.*` |",
+   "new": "| `Lorentz.SphereHomotopy.*` | in `B × Sⁿ`, `n ≥ 2`, with `g_B + r² γ`: a timelike curve is timelike homotopic, over the same curve of `B`, to one along a great circle, the half circle at will when the ends are antipodal (Sbierski 1507.00601, Steps 2.1–2.4 of Proposition 4.12, and the first half of the proof of Proposition 6.5, neither proved there); so `B × Sⁿ` is future one-connected if `B × ℝ` is; the timelike homotopies of Definition 2.13 are symmetric and transitive |\n| `Lorentz.WarpedProduct`, `.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "by definition: use the projections there.\n",
+   "new": "by definition: use the projections there. A homotopy of timelike curves of `B × Sⁿ` keeps the curve of `B` and moves the other part under a clock\n(`Lorentz/SphereHomotopy/`, `IsClocked`, `exists_clock`): the bound is on differences, not on a derivative, so corners at moving times cost nothing.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0066](entries/0066-schwarzschild-regions.md) | pattern | The Schwarzschild regions: points, vectors, curves, functions that increase |",
+   "new": "| [0066](entries/0066-schwarzschild-regions.md) | pattern | The Schwarzschild regions: points, vectors, curves, functions that increase |\n| [0067](entries/0067-timelike-homotopies-in-warped-products.md) | pattern | Timelike homotopies in warped products: clocks, great circles, and the line in place of the sphere |"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwprop:ExtFutCon\"\nfindings = [\":876 writes γ₀(0) = γ₁(0) and γ₀(1) = γ₁(1) for curves γᵢ over [t₀, t₁]: γᵢ(t₀), γᵢ(t₁) are meant, and the homotopy is over [0, 1] × [t₀, t₁] (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).\"]\nett = [\"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnected\", \"Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt\"]\nlocalisation = [\"future_one_connected\"]\nnote = \"Prop 4.12 (:830–997): M_ext is future one-connected. Layer 3: conformal reduction to the optical metric (:845, future one-connectedness depends only on the conformal class, automatic in ETT), Sard's theorem, exponential maps on S^{d−1}, Cartan–Hadamard on a negatively curved surface. Its ETT role: the localisation future_one_connected of the embedded spacetime (the node, T-lad-future-one-connected-node), consumed by the identification (1.2)'s '⊇', Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt (Causal.DiamondConfinement). Sbierski notes Minkowski's proof (Step 2.1) works whenever exp is a global chart, which fails here (:835). No causality condition replaces it: the flat cylinder ℤe₁\\\\𝐌^{1+1} is globally hyperbolic with every other causality node and is not future one-connected (Causal.Flat.spaceCylinder_separates, T-abs-not-future-one-connected), so the proposition is an irreducible layer-3 input. 2026-12-23 (planning run after the wave of 8): Steps 2.1 to 2.4 change the spherical part of the curve only, and are one lemma for every warped product B × S^{d-1} (T-lor-warped-sphere-homotopy), which serves Prop 6.5 too. The printed proposition is about Sbierski's curves; T-lor-chronal-polygons turns it into the node.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"T-lor-warped-sphere-homotopy\"]",
+   "new": "label = \"schwprop:ExtFutCon\"\nfindings = [\":876 writes γ₀(0) = γ₁(0) and γ₀(1) = γ₁(1) for curves γᵢ over [t₀, t₁]: γᵢ(t₀), γᵢ(t₁) are meant, and the homotopy is over [0, 1] × [t₀, t₁] (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).\", \"Precision, not an error: Steps 2.3 and 2.4 (l.941, l.965) take f = ∫|ω̇|/∫|ω̇| as parameter. It is C¹ on each smooth piece, but need not be piecewise smooth where ω̇ vanishes, so the curves of the homotopy are piecewise C¹, where (i), l.869, and Def 2.13 say piecewise smooth. The argument stands with piecewise C¹ curves, or with √(|ω̇|² + η²), η small, in place of |ω̇|; this also avoids the 0/0 at l.965 when the curve is at rest near T, where any value of f will do (Lorentz.exists_printed_slice_not_piecewise, T-lor-warped-sphere-homotopy).\", \"Slips: l.930, γ̄^(2)(εδ/2) = ω₀ is meant for the component on the sphere; l.924, the distance of ω₀ and γ̄_ω(0) is that of S^{d−1}, not of M̄_ext (T-lor-warped-sphere-homotopy).\"]\nett = [\"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnected\", \"Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt\"]\nlocalisation = [\"future_one_connected\"]\nnote = \"Prop 4.12 (:830–997): M_ext is future one-connected. Layer 3: conformal reduction to the optical metric (:845, future one-connectedness depends only on the conformal class, automatic in ETT), Sard's theorem, exponential maps on S^{d−1}, Cartan–Hadamard on a negatively curved surface. Its ETT role: the localisation future_one_connected of the embedded spacetime (the node, T-lad-future-one-connected-node), consumed by the identification (1.2)'s '⊇', Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt (Causal.DiamondConfinement). Sbierski notes Minkowski's proof (Step 2.1) works whenever exp is a global chart, which fails here (:835). No causality condition replaces it: the flat cylinder ℤe₁\\\\𝐌^{1+1} is globally hyperbolic with every other causality node and is not future one-connected (Causal.Flat.spaceCylinder_separates, T-abs-not-future-one-connected), so the proposition is an irreducible layer-3 input. 2026-12-23 (planning run after the wave of 8): Steps 2.1 to 2.4 change the spherical part of the curve only, and are one lemma for every warped product B × S^{d-1} (T-lor-warped-sphere-homotopy, done: Lorentz.WarpedProduct.timelikeHomotopic_circle, isFutureOneConnected_of_line), which serves Prop 6.5 too. What remains is Step 2.5, for the (t, r) plane times ℝ; the plan in campaign/T-lor-warped-sphere-homotopy/AUDIT-1.json does it by convex combinations, without Cartan–Hadamard. The printed proposition is about Sbierski's curves; T-lor-chronal-polygons turns it into the node.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwprop:IntFutCon\"\nfindings = [\"The statement prints (M_ext, g_ext) where M_int is meant (the proof and its use at :1623 are about M_int).\"]\nett = [\"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset\"]\nlocalisation = [\"future_one_connected\"]\nnote = \"Prop 6.5 (:1500–1555): the interior is future one-connected (the statement prints (M_ext, g_ext), a misprint for M_int; the proof and its use at :1623 are about M_int, and only M_int ∩ {r < r̃} for some r̃ > 0 is needed, :1517). Layer 3: exponential map on S^{d−1}, then a convex combination in a 2+1 submanifold. Its ETT role: the localisation future_one_connected of the embedded M_int ∩ {r < r̃} (the node read on that spacetime: FutureOneConnectedOn of the open set is the node of the open set as a spacetime), consumed by Thm 4.11's confinement at :1623 in its curve form, Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset (Causal.DiamondConfinement). 2026-12-23 (planning run after the wave of 8): the target states it for the whole interior, as printed; the case {r < r̃} alone would not be the row.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-interior-one-connected\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\"]",
+   "new": "label = \"schwprop:IntFutCon\"\nfindings = [\"The statement prints (M_ext, g_ext) where M_int is meant (the proof and its use at :1623 are about M_int).\", \"Precision, not an error: l.1526 has the parameter f = ∫|ω̇|/∫|ω̇| of Prop 4.12, Step 2.3: C¹ and not always piecewise smooth, 0/0 where ω is at rest near r₁; harmless, see schwprop:ExtFutCon (T-lor-warped-sphere-homotopy).\"]\nett = [\"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset\"]\nlocalisation = [\"future_one_connected\"]\nnote = \"Prop 6.5 (:1500–1555): the interior is future one-connected (the statement prints (M_ext, g_ext), a misprint for M_int; the proof and its use at :1623 are about M_int, and only M_int ∩ {r < r̃} for some r̃ > 0 is needed, :1517). Layer 3: exponential map on S^{d−1} (in Lean with no (Asump), antipodal ends included: Lorentz.WarpedProduct.timelikeHomotopic_circle), then a convex combination in a 2+1 submanifold. Its ETT role: the localisation future_one_connected of the embedded M_int ∩ {r < r̃} (the node read on that spacetime: FutureOneConnectedOn of the open set is the node of the open set as a spacetime), consumed by Thm 4.11's confinement at :1623 in its curve form, Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset (Causal.DiamondConfinement). 2026-12-23 (planning run after the wave of 8): the target states it for the whole interior, as printed; the case {r < r̃} alone would not be the row.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-interior-one-connected\", \"Lorentz.Schwarzschild.interior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]"
+  }
+ ],
+ "plan_review": {
+  "target": "T-loc-schw-exterior-one-connected (Prop 4.12), Step 2.5",
+  "verdict": "Cartan-Hadamard, geodesics and the optical metric are not needed. The step is an elementary convexity, in the parameter phi. The convexity of r D^{-1/2} in the tortoise coordinate is the sign of the curvature (K = -f''/f), used once.",
+  "argument": [
+   "0. V = EuclideanSpace R (Fin d), n = d-1 >= 2: extTime d m is warpedTime (roundMetric ..) over extPlaneTime by definition, so timelikeHomotopic_of_line applies. Given ends, phi in [0,pi] their angle, two curves c_i = (t_i, r_i, theta_i) of (plane x R, g_B + r^2 dtheta^2) from (b,0) to (b',phi) remain, with theta_i(t) - theta_i(s) >= kappa phi (t-s) (the new clause).",
+   "1. Coordinate rho = r^*(r), a bijection of ]r_+, oo[ onto R, d rho = dr/D. Future timelike, for -D t'^2 + r'^2/D + r^2 theta'^2 < 0 and t' > 0, reads t' > sqrt(rho'^2 + f(rho)^2 theta'^2), f = r D^{-1/2}.",
+   "2. f is convex in rho on R: f_rho = (1 - d u)/sqrt(1 - 2u), u = m/r^{d-2} in ]0,1/2[; it decreases in u, u decreases in r, r increases in rho.",
+   "3. phi > 0. theta_i is a piecewise C^m parameter with one-sided derivatives >= kappa phi > 0. Let h_i : [0,1] -> [0,1] be the inverse of theta_i/phi. c_i is timelike homotopic to c_i o h_i by c_i o ((1-u) id + u h_i): each change of time is increasing, piecewise C^m, with positive one-sided derivatives. Now theta = phi s for both curves.",
+   "4. phi > 0, end: Gamma(u,s) = ((1-u) t_0 + u t_1, (1-u) rho_0 + u rho_1, phi s). By (2) and sqrt_cone_convex, t' > sqrt(rho'^2 + f(rho)^2 phi^2) is kept. Ends fixed. It also keeps corners: work on common pieces.",
+   "5. phi = 0: theta_i increases from 0 to 0, so it is 0. The condition is t' > |rho'|, a fixed convex cone: convex combinations with the given parameter.",
+   "6. Back by r = R(rho), smooth. TimelikeHomotopic.trans, .symm."
+  ],
+  "lemmas_that_exist": [
+   "WarpedProduct.timelikeHomotopic_of_line, TimelikeHomotopic.symm, .trans (this target)",
+   "Schwarzschild.extTime, extPlaneTime, ext_isTimelikeSegment_iff, extPlaneTime_isFutureTimelike_iff, WarpedProduct.isTimelikeSegment_line_iff",
+   "Schwarzschild.rStar, hasDerivAt_rStar, strictMonoOn_rStar, bijOn_rStar, D_pos, hasDerivAt_D",
+   "mathlib: OpenPartialHomeomorph.contDiffAt_symm_deriv, for the smoothness of R and of the pieces of h_i",
+   "IsPiecewiseContMDiff.prodMk, .map_contMDiffOn; the scheme of minkowski_isFutureOneConnected and funnelPast_isFutureOneConnected (convex combinations on common pieces)"
+  ],
+  "lemmas_to_write": [
+   "R, the inverse of rStar on ]r_+, oo[: R' = D(R), C^m",
+   "A change of time is a timelike homotopy: c future-directed over [0,1], h : [0,1] -> [0,1] piecewise C^m, h(0) = 0, h(1) = 1, h(t) - h(s) >= k (t-s) with k > 0; then c ~ c o h. In any time-oriented Lorentzian manifold: it belongs beside TimelikeHomotopic.trans. Take pieces by monotonicity of (1-u) id + u h; only the affine case is in the package.",
+   "The inverse of a piecewise C^m function with that lower bound is one",
+   "The segment criterion in (t, rho, theta), and the convex combinations"
+  ],
+  "prop_6_5": "The same change of time serves the interior, with r as parameter: r' < 0 has a negative upper bound on [0,1] by compactness; then |D| t'^2 + r^2 phi'^2 < 1/|D| is convex in (t', phi') at fixed r (printed, :1540-1554). Convexity of f is not needed. isFutureOneConnected_of_line is enough.",
+  "corollaries": "T-loc-schw-exterior-optical is not needed for Prop 4.12 (its optical metric still serves Prop 4.14). The proof covers any -dt^2 + drho^2 + f(rho)^2 gamma on R x I x S^n, n >= 2, I an interval, f > 0 convex.",
+  "for_the_author": "An observation, not a correction: Step 2.5 has this shorter proof, with neither completeness nor Cartan-Hadamard.",
+  "size": "One closer. No missing tool of mathlib.",
+  "lean_for_the_plan": {
+   "status": "compiled by the auditor against Schwarzschild.Radial (then in the scaffold), no sorry, standard axioms",
+   "code": "import Lorentz.Schwarzschild.Radial\nimport Mathlib.Analysis.Convex.Deriv\nimport Mathlib.Analysis.SpecialFunctions.Sqrt\nopen Set Filter Topology\nnamespace Lorentz\n\n/-- The cone `t' > √(ρ'² + f(ρ)²)` is convex in `(t', ρ', ρ)` when `f ≥ 0` is convex. -/\ntheorem sqrt_cone_convex {I : Set ℝ} {f : ℝ → ℝ} (hf : ConvexOn ℝ I f) (h0 : ∀ x ∈ I, 0 ≤ f x) {x y v w s t a b : ℝ} (hx : x ∈ I) (hy : y ∈ I) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)\n    (h1 : √(v ^ 2 + f x ^ 2) < s) (h2 : √(w ^ 2 + f y ^ 2) < t) : √((a * v + b * w) ^ 2 + f (a * x + b * y) ^ 2) < a * s + b * t := by\n  have e : ∀ p q : ℝ, √(p ^ 2 + q ^ 2) = ‖(⟨p, q⟩ : ℂ)‖ := fun p q ↦ by rw [Complex.norm_eq_sqrt_sq_add_sq]\n  have h3 : f (a * x + b * y) ≤ a * f x + b * f y := hf.2 hx hy ha hb hab\n  have h4 : 0 ≤ f (a * x + b * y) := h0 _ (hf.1 hx hy ha hb hab)\n  have h5 : √((a * v + b * w) ^ 2 + f (a * x + b * y) ^ 2) ≤ √((a * v + b * w) ^ 2 + (a * f x + b * f y) ^ 2) := by gcongr\n  have h6 : √((a * v + b * w) ^ 2 + (a * f x + b * f y) ^ 2) ≤ a * √(v ^ 2 + f x ^ 2) + b * √(w ^ 2 + f y ^ 2) := by\n    rw [e, e, e]\n    have h7 : (⟨a * v + b * w, a * f x + b * f y⟩ : ℂ) = (a : ℂ) * ⟨v, f x⟩ + (b : ℂ) * ⟨w, f y⟩ := by\n      apply Complex.ext <;> simp\n    rw [h7]\n    refine (norm_add_le _ _).trans (le_of_eq ?_)\n    rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg ha, Real.norm_of_nonneg hb]\n  refine (h5.trans h6).trans_lt ?_\n  rcases ha.eq_or_lt with h | h\n  · subst h; have : b = 1 := by linarith\n    subst this; simpa using h2\n  · nlinarith [mul_lt_mul_of_pos_left h1 h, mul_le_mul_of_nonneg_left h2.le hb]\n\nnamespace Schwarzschild\nvariable {d : ℕ} {m : ℝ} [hd : Fact (3 ≤ d)] [hm : Fact (0 < m)]\n\nomit hd in\n/-- `(1 - d u) / √(1 - 2u)` decreases on `[0, 1/2[`, `d ≥ 2`. -/\ntheorem antitoneOn_slope (hd2 : (2 : ℝ) ≤ d) : AntitoneOn (fun u : ℝ ↦ (1 - d * u) / √(1 - 2 * u)) (Ico 0 (1 / 2)) := by\n  have hpos : ∀ u ∈ Ico (0 : ℝ) (1 / 2), 0 < 1 - 2 * u := fun u hu ↦ by linarith [hu.2]\n  have key : ∀ u ∈ Ico (0 : ℝ) (1 / 2), (1 - d * u) / √(1 - 2 * u) = d / 2 * √(1 - 2 * u) - (d / 2 - 1) * (√(1 - 2 * u))⁻¹ := fun u hu ↦ by\n    have h1 := Real.sqrt_pos.2 (hpos u hu)\n    have h2 := Real.sq_sqrt (hpos u hu).le\n    set s := √(1 - 2 * u)\n    have h3 : u = (1 - s ^ 2) / 2 := by linarith\n    rw [h3]\n    field_simp\n    ring\n  intro u hu v hv huv\n  dsimp only\n  rw [key u hu, key v hv]\n  have h1 := Real.sqrt_pos.2 (hpos v hv)\n  have h2 : √(1 - 2 * v) ≤ √(1 - 2 * u) := Real.sqrt_le_sqrt (by linarith)\n  have h3 := inv_anti₀ h1 h2\n  have h4 : 0 ≤ (d : ℝ) / 2 - 1 := by linarith\n  nlinarith [mul_le_mul_of_nonneg_left h3 h4, mul_le_mul_of_nonneg_left h2 (by linarith : (0 : ℝ) ≤ d / 2)]\n\n/-- **`r D^{-1/2}` is convex in the tortoise coordinate**: `R` is any inverse of it, `R' = D(R)`. -/\ntheorem convexOn_optical_radius {R : ℝ → ℝ} (hR : ∀ x, rPlus d m < R x) (hR' : ∀ x, HasDerivAt R (D d m (R x)) x) :\n    ConvexOn ℝ univ fun x ↦ R x / √(D d m (R x)) := by\n  have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast (by have := hd.out; omega : 2 ≤ d)\n  have hr0 : ∀ x, 0 < R x := fun x ↦ rPlus_pos.trans (hR x)\n  have hD : ∀ x, 0 < D d m (R x) := fun x ↦ D_pos (hR x)\n  have hder : ∀ x, HasDerivAt (fun x ↦ R x / √(D d m (R x))) ((1 - d * (m / R x ^ (d - 2))) / √(1 - 2 * (m / R x ^ (d - 2)))) x := fun x ↦ by\n    have h1 : HasDerivAt (fun x ↦ D d m (R x)) _ x := (hasDerivAt_D (d := d) (m := m) (hr0 x)).comp x (hR' x)\n    have h2 := (hR' x).div (h1.sqrt (hD x).ne') (Real.sqrt_pos.2 (hD x)).ne'\n    refine h2.congr_deriv ?_\n    have h3 : D d m (R x) = 1 - 2 * (m / R x ^ (d - 2)) := by unfold D; ring\n    have h4 := Real.sq_sqrt (hD x).le\n    have h5 := Real.sqrt_pos.2 (hD x)\n    have h6 : R x ^ (d - 1) = R x ^ (d - 2) * R x := by rw [← pow_succ]; congr 1; have := hd.out; omega\n    rw [← h3, h6]\n    have h7 := (pow_pos (hr0 x) (d - 2)).ne'\n    have h8 := (hr0 x).ne'\n    set s := √(D d m (R x)) with hs\n    have h9 : D d m (R x) = s ^ 2 := h4.symm\n    have h10 : s ^ 2 = 1 - 2 * (m / R x ^ (d - 2)) := by rw [h4, h3]\n    rw [h9]\n    have h11 : m / R x ^ (d - 2) = (1 - s ^ 2) / 2 := by linarith\n    have h12 : 2 * m * ((d : ℝ) - 2) / (R x ^ (d - 2) * R x) = 2 * (m / R x ^ (d - 2)) * ((d : ℝ) - 2) / R x := by field_simp\n    rw [h12, h11]\n    field_simp\n    ring\n  have hdiff : Differentiable ℝ fun x ↦ R x / √(D d m (R x)) := fun x ↦ (hder x).differentiableAt\n  refine MonotoneOn.convexOn_of_deriv convex_univ hdiff.continuous.continuousOn hdiff.differentiableOn (Monotone.monotoneOn ?_ _)\n  rw [show deriv (fun x ↦ R x / √(D d m (R x))) = _ from funext fun x ↦ (hder x).deriv]\n  have hRm : Monotone R := monotone_of_deriv_nonneg (fun x ↦ (hR' x).differentiableAt) fun x ↦ by rw [(hR' x).deriv]; exact (hD x).le\n  have hmem : ∀ x, m / R x ^ (d - 2) ∈ Ico (0 : ℝ) (1 / 2) := fun x ↦ by\n    have h1 := hD x\n    refine ⟨(div_pos hm.out (pow_pos (hr0 x) _)).le, ?_⟩\n    have h3 : D d m (R x) = 1 - 2 * (m / R x ^ (d - 2)) := by unfold D; ring\n    linarith\n  intro x y hxy\n  exact antitoneOn_slope hd2 (hmem y) (hmem x) (div_le_div_of_nonneg_left hm.out.le (pow_pos (hr0 x) _) (pow_le_pow_left₀ (hr0 x).le (hRm hxy) _))\nend Schwarzschild\nend Lorentz\n#print axioms Lorentz.Schwarzschild.convexOn_optical_radius\n#print axioms Lorentz.sqrt_cone_convex\n"
+  }
+ },
+ "notes": [
+  "Written for the tree after the graduation of T-loc-schw-regions, which is now in place; simulated on the tree as it is: each old occurs once, the binder parses. Then edits, new_files, graduation, in order.",
+  "Theorem.lean changes three statements: rebuild it and Examples before Probe.lean. The probe output does not change.",
+  "Other binder rows (Thms 4.9 to 4.11) keep the target id in `by`: their use goes through Props 4.12 and 6.5.",
+  "Roadmap: T-loc-schw-exterior-one-connected can drop T-loc-schw-exterior-optical from depends, and its title speaks of a surface and shortest curves that the plan does not use."
+ ]
+}
