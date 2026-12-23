@@ -65,12 +65,13 @@ removed, and the charts are changed in a sector.
 ## SCOPE (disclosed)
 
 * **(a) What is missing from `bbsprop:hypdegree0`.** This file says nothing of a circle of photons, nor of its `ℝP¹`-structure, and
-  does not produce `j`: `GX.HypFirstCone.first_cone` does, and `GX.HypFirstCone.IsFirstCone.exists_isConeRecut` applies the theorem to it; for the circle see T-bbs-cone-recut-circle. The printed proof (l.1946–2016) is not followed.
+  does not produce `j`: `GX.HypFirstCone.first_cone` does, and `GX.HypFirstCone.IsFirstCone.exists_isConeRecut` applies the theorem to it; for the circle see `GX.ConeRecutCircle.IsCircleRecut.exists_surjective`. The printed proof (l.1946–2016) is not followed.
 * **(b) `U` and `M`.** `A′` is a structure on the subtype `U`; every equality of sets is an equality of subsets of `U`, the sets of `M`
   being taken by their preimages. `isCompact_arc` and `isClosed_sector` are statements in `M`.
 * **(c) The sense of `h`.** `h` acts on the angles of `F`: it is the identity on `]a′, a]` and adds `2π − θ` on `[b, b′[`. For the other
   sense compose the chart of `inside` with the rotation `rot F (−(2π − θ))`, an element of `SO₀(1,2)`: argued, not stated.
-  Whether increasing angles are positive for the orientation of `ℍ²_b` is not stated.
+  Whether increasing angles are positive for the orientation of `ℍ²_b` is not stated here; on `∂ℍ²_b` they increase in `ℝP̃¹`, for both signs `b`:
+  `GX.ConeRecutCircle.exists_angle`.
 * **(d) `h` is a homeomorphism of `ℝ`**, the space of angles; on directions only its restriction to `I′` has a meaning. It is affine in each
   piece by construction (`exists_widen`), which `IsConeRecut` does not record.
 * **(e) `θ = 2π`** is included; `h_after` is then the identity. `θ ≤ 2π` is used in `exists_widen`; that it is necessary is not claimed.

@@ -267,6 +267,7 @@ import GX.BBS.HSAnnulusFullTurn
 import GX.BBS.HSHypExpDisc
 import GX.BBS.HSConeRecut
 import GX.BBS.HSHypFirstCone
+import GX.BBS.HSConeRecutCircle
 import GX.BBS.HSHypComplete
 import GX.BBS.HSLeafNotTrapped
 import GX.BBS.HSLeafEndsRegular

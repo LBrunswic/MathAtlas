@@ -54,13 +54,13 @@ Research target `T-bbs-hyp-exp-disc` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-
 ## SCOPE (disclosed)
 
 * **(a) What is missing from `bbsprop:hypdegree0`.** The existence of `j` is a hypothesis. For `closure H` compact and a regular photon on `Z`, `GX.HypFirstCone.first_cone` gives such a `j`, to be adjusted as in (h), or else a first cone point; the cone points have then to be re-charted, which has also to keep
-  « `D` onto » (T-bbs-cone-recut, T-bbs-cone-recut-circle); so nothing is said here of an `H` with a cone point, nor is the proposition stated. « Hyperbolic » (l.1943) is not touched.
+  « `D` onto » (`GX.ConeRecut.exists_isConeRecut`, `GX.ConeRecutCircle.IsCircleRecut.exists_surjective`); so nothing is said here of an `H` with a cone point, nor is the proposition stated. « Hyperbolic » (l.1943) is not touched.
 * **(b) Light-like points on `Z`.** `exp_disc` allows singular points on `Z`: `IsHypSidePair` does not ask that `E a` be regular. No instance with a singular point on `Z` is given, and it is not proved that
   such a pair exists for a circle through a light-like point, nor that it is the structure « from the hyperbolic side » of l.1898–1905. `isHypSidePair_of_isDev` is for `Z` without singular point.
 * **(c) The pair.** `IsHypSidePair` does not ask that `Z` be a component of the photons, nor a circle; neither is stated as a consequence.
 * **(d) The circle.** That a component of the photons without singular point is homeomorphic to `Circle` is a hypothesis of `isHypSidePair_of_isDev`, as in « a circle of photons »
   (`GX.BBS.HSAnnulusFullTurn`, SCOPE (b)).
-* **(e) The route.** The roadmap's route runs `s` over `]a, a⁺[`, `D a⁺ = D a + 1`, and uses that `D` is monotone. Here `s` runs over `ℝ`, and `D` is only shown to be open. The fixed point is found by
+* **(e) The route.** The roadmap's route runs `s` over `]a, a⁺[`, `D a⁺ = D a + 1`, and uses that `D` is monotone. Here `s` runs over `ℝ`, and `D` is only shown to be open (that it is strictly monotone is `GX.ConeRecutCircle.strictMono_or_strictAnti`). The fixed point is found by
   `Causal.Flat.lorentz.exists_null_eigen_or_fixed_timelike`, not by the classification in `PSL(2,ℝ)`.
 * **(f)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
 * **(g) The other ends.** `frontier H = Z` and `H̄ = H` leave no second circle of photons and no cuspidal point in `closure H`; an extreme BTZ-like point is not in the closure of a hyperbolic region

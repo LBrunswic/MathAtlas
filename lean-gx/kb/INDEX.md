@@ -1112,3 +1112,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1107](entries/1107-to-continue-a-chart-over-b-from-a-photon.md) | pattern | To continue a chart over ℍ²_b from a photon, take the largest star-shaped continuation: HypFirstCone.Continues, exists_maximal, exists_first, Continues.extend |
 | [1108](entries/1108-an-hs-map-injective-on-a-geodesic-from-a.md) | pattern | An HS-map injective on a geodesic from a cone point is injective on a thin sector: three ranges of height in polar parameters (HypFirstCone.exists_thin) |
 | [1109](entries/1109-after-gxscaffold-gx-a-name-brought-by-op.md) | pattern | After GXScaffold → GX a name brought by `open GX.Foo (bar)` loses against an existing GX.bar |
+| [1110](entries/1110-a-hyperbolic-side-pair-is-unique-up-to-g.md) | pattern | A hyperbolic-side pair is unique up to G̃, light-like points allowed: ConeRecutCircle.exists_eq_comp |
+| [1111](entries/1111-the-angle-at-x-b-is-the-parameter-of-p-u.md) | pattern | The angle at X ∈ ℍ²_b is the parameter of ℝP̃¹ up to G̃, always increasing: ConeRecutCircle.exists_angle |
+| [1112](entries/1112-to-change-a-development-on-one-period-gi.md) | pattern | To change a development on one period, give it near [ω − 1, ω] and extend: ConeRecutCircle.exists_equivariant |
