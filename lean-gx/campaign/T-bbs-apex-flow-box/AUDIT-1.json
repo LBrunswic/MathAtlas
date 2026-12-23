@@ -1,0 +1,178 @@
+{
+ "target": "T-bbs-apex-flow-box",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited": {
+  "file": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean",
+  "sha256": "f23b624e1bcbe01007c36451a82594e0eb2d7a3961f856ee25c79e829e8b8334"
+ },
+ "labels": [
+  {
+   "label": "BBS:l2027:apex-flow-box (pseudo-label; l.2026-2028 has no ledger label)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "apex_flowBox states every item of the roadmap block with no added hypothesis: (a), (b) with the condition « b ≠ 0 or a a′ > 0 »; (c) for all arcs contained in W; (c′) an equivalence for chains, beyond the block; (d) the corollaries as equivalences, for ε and −ε. Partial relative to the paper's sentence, and disclosed. The degree 2 is a hypothesis, not derived from causality."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true: exit 0; #print axioms on all 34 declarations: propext, Classical.choice, Quot.sound; the copy renamed GXScaffold -> GX with `GX` dropped from the `open` line: exit 0; the same with the docstring corrections below: exit 0. No lake build was run (dispatch)."
+ },
+ "checks": {
+  "a_statement": "No hidden hypothesis: IsApexLink, C.pt ∈ dS², degree 2, ε² = 1, V ∈ 𝓝 x. W open, W ⊆ V, h a homeomorphism onto the open square with the topology of ℝ², h x = (0,0), W ∖ {x} ⊆ regDeSitter. Both coordinates increase to the future (weakly along arcs, constant arcs being allowed; strictly between distinct points, by injectivity). y ≠ x in (a), (b) is implied by the condition, so (a) and (c′) agree.",
+  "b_corollaries": "Four equivalences, both signs. T2Space is an antecedent of (d) only; IsFlowBox.exists_of_futureEnd and exists_of_pastEnd do not use it.",
+  "c_consumer": "Compiled probe (not kept): from IsFlowBox alone, FutureEnd A ε p x and PastEnd A ε p′ x give z = (a′,0), a′ > 0, on the past half-leaf of p′, with a FutPathRel from p to every (a′,b) of the box, b > 0. This is the step « passing beside x » of N64 § 2. The hypotheses of pass_beside for a < 0 = b, a′, b′ > 0 are met in every box. A stable set with a point (a,b), b ≠ 0, in the box contains the points of that plaque to its right, which is what the closure argument at x needs.",
+  "c_duplicate": "IsFlowBox does not duplicate GX.LeafNotTrapped.exists_flowBox (regular point, a map w and a function q, no chart). The relation was not said: finding 2.",
+  "d_ends_unique": "Compatible with GX.LeafSink: there every half-leaf near a BTZ-like point ends at it; here, at a point of degree 2, any two that end at it meet. The types are disjoint. The file uses IsLeafRay with the same meaning of κ.",
+  "e_degree_two_types": "An equivalence. For the two space-like types C.pt ∈ dS² is derived; for trivialHolonomy 2 it is a conjunct, necessarily.",
+  "f_instance": "flowBox_instance has all hypotheses at once for each of the three types, both ε, every Δ with Nonempty DevData, and every V; it concludes the box and the existence of both kinds of ends in V.",
+  "g_citations": "Quoted TeX l.2026-2028 exact; l.1862, l.2022-2024, l.893-915 correct. The strict declarations cited exist. The four old texts of REPORT.json occur exactly once in their files; two of its new texts are wrong or imprecise (findings 5, 6).",
+  "scope": "The closer's files are the Lean file and REPORT.json. The other uncommitted paths belong to T-bbs-leaf-ends-no-tachyon, T-bbs-line-foliation and the EGF loop."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean:618",
+   "what": "The bold sentence of ends_unique, « One leaf arrives at x and one leaves from it », asserts existence; the declaration proves only that two half-leaves that end at x meet.",
+   "fix": "corrections.audited_file[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean:202",
+   "what": "The strict library already has a « flow box » (GX.LeafNotTrapped.exists_flowBox, in a namespace this file opens), with another content; the relation is not said.",
+   "fix": "corrections.audited_file[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean:35",
+   "what": "« inside W ∖ {x} » is said of pass_beside and futPathRel_beside; the second states only A.FutPathRel y y′, without W.",
+   "fix": "corrections.audited_file[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean:41",
+   "what": "flowBox_susp is described as an instance at isoBasePt; it is about any circle of degree 2 at any point of dS².",
+   "fix": "corrections.audited_file[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean:77",
+   "what": "SCOPE does not say that a half-leaf with x in its closure that does not end at x is not treated. At the BTZ-like, extreme and light-like points this is what the library proves (futureEnd_of_sink), so a reader can expect it here; the ledger row's blocked_on depends on it.",
+   "fix": "corrections.audited_file[4]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-apex-flow-box/REPORT.json: stale_strict_docstrings[1]",
+   "what": "The replacement for HSIsotropicApexChart SCOPE (d) deletes « the global foliation of a singular HS-surface » from the list « Not here », though the new file is local, and says that « the same lemma with −ε » is in the new file, which does not state that lemma.",
+   "fix": "master_text.strict_docstrings[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-apex-flow-box/REPORT.json: stale_strict_docstrings[0]",
+   "what": "It says that the same statements with −ε are in the new file and that the lifts are its coordinates; the file has the lifts only inside a proof, and the coordinates are ε(Θ₁−Θ₁p̄) and −ε(Θ₂−Θ₂p̄) up to a common factor.",
+   "fix": "master_text.strict_docstrings[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "the master's ledger text (dispatch)",
+   "what": "(i) It omits item (a), that the points of a plaque are joined, without which the foliation could be finer than the horizontals. (ii) « go to the right » / « go up »: arcs may be constant. (iii) The corollary is stated for one foliation. (iv) The hypothesis of degree 2 and the untreated accumulation are not said. (v) l.2027-2028 is indeed unlabelled, but the first statement after it is bbscor:de_sitter_region_homeomorphic (l.2035), not bbscor:Lclosed; the note still belongs to the row bbscor:Lclosed, the only one whose blocked_on names the target.",
+   "fix": "master_text.note"
+  }
+ ],
+ "corrections": {
+  "audited_file": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean",
+    "old": "/-- **One leaf arrives at `x` and one leaves from it**, for the `ε`-foliation: two future half-leaves\nthat end at `x` have a common point, and so do two past ones. -/",
+    "new": "/-- **At most one leaf arrives at `x` and at most one leaves from it**, for the `ε`-foliation: two future\nhalf-leaves that end at `x` have a common point, and so do two past ones. (For `M` Hausdorff there is one of\neach: `IsFlowBox.exists_axis` with `IsFlowBox.futureEnd` and `IsFlowBox.pastEnd`.) -/"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean",
+    "old": "source the first is constant and the second does not decrease. -/\nstructure IsFlowBox",
+    "new": "source the first is constant and the second does not decrease. (Not to be confused with\n`GX.LeafNotTrapped.exists_flowBox`, which is about a regular de Sitter point and gives a map along the\nleaves to a transversal, not a chart.) -/\nstructure IsFlowBox"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean",
+    "old": "  `(a′, b′)`, `a ≤ a′`, `b ≤ b′`, `a ≠ 0`, `b′ ≠ 0`, along `(−ε)` and then along `ε`, inside `W ∖ {x}`.",
+    "new": "  `(a′, b′)`, `a ≤ a′`, `b ≤ b′`, `a ≠ 0`, `b′ ≠ 0`, along `(−ε)` and then along `ε`: the first gives chains\n  of arcs inside `W`, which avoid `x`, the second only a future causal path of `A`."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean",
+    "old": "* **Instances** `flowBox_susp`, `flowBox_instance`: a circle of each of the three types at `isoBasePt`,\n  every developing data, `p̄` in its suspension, both `ε`: every hypothesis holds, the box exists in every\n  neighbourhood of `p̄`, which contains points whose future, resp. past, half-leaf ends at `p̄`.",
+    "new": "* **Instances.** `flowBox_susp`: any circle of degree `2` at a point of `dS²`, every developing data, `p̄` in\n  its suspension, both `ε`: every hypothesis holds, the box exists in every neighbourhood of `p̄`, which\n  contains points whose future, resp. past, half-leaf ends at `p̄`. `flowBox_instance`: the same for a circle\n  of each of the three types at `isoBasePt`."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/HSApexFlowBox.lean",
+    "old": "  `(a′, 0)` with `a < 0 < a′`.\n",
+    "new": "  `(a′, 0)` with `a < 0 < a′`. Nor is anything said about a half-leaf that has `x` in its closure without\n  ending at `x`, for instance one that comes back to `W` on plaques `b ≠ 0` that tend to `b = 0`.\n"
+   }
+  ]
+ },
+ "master_text": {
+  "row": "bbscor:Lclosed",
+  "note": "T-bbs-apex-flow-box (2026-12-23), partial, on l.2027–2028: let x be a point of a singular HS-structure whose link is based at a point of dS² and has degree 2 (space-like of either sign, or trivial holonomy). For either isotropic foliation, x has arbitrarily small open neighbourhoods W with a homeomorphism onto ]−1, 1[² sending x to (0, 0), such that W ∖ {x} is regular de Sitter; the future arcs inside W of this foliation are horizontal and do not go to the left, and those of the other one are vertical and do not go down. Conversely two points of a horizontal, not separated by x if it is the horizontal of x, are joined by such arcs from the left one to the right one, and likewise on the verticals (apex_flowBox). On a Hausdorff space, a future half-leaf of the first foliation ends at x iff it contains a point (a, 0) of W with a < 0, and a past one iff it contains one with a > 0; the same for the other foliation with (0, b). This is the continuity of l.2027–2028 at such a point, for the leaves of the regular part, which stop at x. The degree 2, which the paper gets from causality, is a hypothesis. The continued leaves are not defined, a half-leaf that accumulates at x without ending there is not treated, and nothing is said of differentiability (GX/BBS/HSApexFlowBox.lean).",
+  "note_placement": "append to `notes`, after one space",
+  "decls_add": [
+   "GX.ApexFlowBox.apex_flowBox",
+   "GX.ApexFlowBox.exists_isFlowBox",
+   "GX.ApexFlowBox.IsFlowBox.pass_beside"
+  ],
+  "extra_lean_files_add": [
+   "GX/BBS/HSApexFlowBox.lean"
+  ],
+  "blocked_on": {
+   "old": "the half-leaves with a space-like point of degree 2 in their closure (a point whose link is based at a point of dS², trivial holonomy included), and the passage of a leaf through such a point (N64 § 2; T-bbs-apex-flow-box, then T-bbs-leaf-trapped-extended);",
+   "new": "the half-leaves with a space-like point of degree 2 in their closure (a point whose link is based at a point of dS², trivial holonomy included): those that end at it are described (GX.ApexFlowBox.apex_flowBox), those that accumulate there without ending are not treated; and the passage of a leaf through such a point (N64 § 2; T-bbs-leaf-trapped-extended);",
+   "full_new_text": "the half-leaves with a space-like point of degree 2 in their closure (a point whose link is based at a point of dS², trivial holonomy included): those that end at it are described (GX.ApexFlowBox.apex_flowBox), those that accumulate there without ending are not treated; and the passage of a leaf through such a point (N64 § 2; T-bbs-leaf-trapped-extended); the assembly for a region whose singular points are of the other kinds, from the three local statements (T-bbs-leaf-ends-no-tachyon); that causality excludes the Misner points, which the library has for 𝔢(L) only (hasCCC_of_misner); and that the photon component through the limit point is a circle (IsSingularHSSurface.photonPart_global, under its hypotheses)",
+   "why": "T-bbs-apex-flow-box is removed; the rest of the field is unchanged. The first item stays: the target does not treat the half-leaves that accumulate at x without ending there."
+  },
+  "other_rows": "none: no other blocked_on of papers/bbs/certificate/curation.toml names the target; the row bbscor:de_sitter_region_homeomorphic is unchanged",
+  "kb_entries": [
+   {
+    "title": "The flow box at a space-like point of degree 2 is ApexFlowBox.exists_isFlowBox; work with the predicate IsFlowBox, not with apex_flowBox",
+    "body": "IsFlowBox A ε x H is about a chart H : OpenPartialHomeomorph M (ℝ × ℝ) with target ]-1,1[² and H x = (0,0). From it: chain (points of a plaque, on one side of x if it is the plaque of x, are joined by arcs inside the box), chain_iff, swap (the box for -ε, coordinates exchanged, so every lemma for ε gives the one for -ε), pass_beside and futPathRel_beside (from (a, 0), a < 0, to (a', b), a' > 0, b > 0, beside x), futureEnd_iff and pastEnd_iff (M Hausdorff). apex_flowBox is the same written with W and a homeomorphism h, for reading. LeafNotTrapped.exists_flowBox is something else: at a regular point, a map along the leaves to a transversal. Such an x is not a sink: the hypothesis of LeafSink.futureEnd_of_sink fails there (take V the box and a point with b ≠ 0), so accumulating at x does not give ending at x by that route."
+   },
+   {
+    "title": "Joining the points of a plaque by leaf arcs needs only that arcs keep one coordinate and move the other: IsFlowBox.exists_local",
+    "body": "If a chart H of the surface has its second coordinate constant and its first monotone along the future arcs inside its source, then near a regular point y the leaf arc of y fills the plaque of y: the first coordinate along the arc is continuous and injective, so the intermediate value theorem gives every nearby value, and H is injective. With rel_of_local_Icc (GX/BBS/HSIsotropicOrient.lean) the plaque is then a chain of arcs. No reading of the labels in the charts and no case analysis at the seam is needed."
+   },
+   {
+    "title": "A chain of arcs between two points of a convergent half-leaf stays in a set that contains the interval of the leaf: ApexFlowBox.chain_of_interval",
+    "body": "IsoFutArc and FutureEnd hide the curves. If x →⁺ y and every w with x →⁺ w →⁺ y is in S, then x and y are joined by a chain of IsoFutArcIn ε S. With ConvergesTo (the order of the parameter is the order of the leaf) the interval between c s and c s' is c '' [s, s'], so from some point on a convergent half-leaf is joined by chains inside any given neighbourhood of its limit; see the proof of IsFlowBox.exists_of_futureEnd."
+   }
+  ],
+  "strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/HSIsotropicApexOrient.lean",
+    "where": "SCOPE (b)",
+    "status": "needed",
+    "old": "the `(−ε)`-leaves (the same statements with\n  `−ε` and the second factor, not stated); the apex `−p̄`.",
+    "new": "the `(−ε)`-leaves and the second factor (in\n  `GX.BBS.HSApexFlowBox` the two lifts are, up to a sign and a common factor, the coordinates of a flow box\n  at `p̄`); the apex `−p̄`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSIsotropicApexChart.lean",
+    "where": "SCOPE (d)",
+    "status": "needed",
+    "old": "the `(−ε)`-leaves (the same lemma with `−ε`, not stated); the global foliation of a\n  singular HS-surface (the chart is in the model `𝔢(L)`, transported by an HS-isomorphism).",
+    "new": "the `(−ε)`-leaves (the same lemma with `−ε`, not stated); the global foliation of a\n  singular HS-surface (the chart is in the model `𝔢(L)`). A chart at a point of such a surface whose\n  coordinates straighten both foliations is `GX.ApexFlowBox.exists_isFlowBox` (`GX.BBS.HSApexFlowBox`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSLeafNotTrapped.lean",
+    "where": "SCOPE (b)",
+    "status": "optional, the text remains true",
+    "old": "  such a point is not treated: the singular point that the corollary finds may be a space-like one of\n  degree `2`, through which the paper continues the leaf.",
+    "new": "  such a point is not treated: the singular point that the corollary finds may be a space-like one of\n  degree `2`, through which the paper continues the leaf (which half-leaves end there:\n  `GX.ApexFlowBox.apex_flowBox`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSLeafEndsRegular.lean",
+    "where": "SCOPE (a)",
+    "status": "optional, the text remains true",
+    "old": "  included, through which the paper continues the leaf (l.2027–2028) while `A.IsoFutLeafRel` stops; the",
+    "new": "  included, through which the paper continues the leaf (l.2027–2028) while `A.IsoFutLeafRel` stops (which\n  half-leaves end there is `GX.ApexFlowBox.apex_flowBox`; those that accumulate there without ending are\n  not treated); the"
+   }
+  ],
+  "strict_docstrings_warning": "HSLeafEndsRegular SCOPE (a) may also be edited for T-bbs-leaf-ends-no-tachyon: apply whichever comes second by hand."
+ }
+}

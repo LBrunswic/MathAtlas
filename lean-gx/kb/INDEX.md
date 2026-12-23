@@ -1073,3 +1073,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1068](entries/1068-a-curve-read-in-the-charts-as-g-isocurve.md) | pattern | A curve read in the charts as g · isoCurve ε σ r is a whole future half-leaf: LeafSinkLight.ReadsLeaf.futureEnd |
 | [1069](entries/1069-at-a-light-like-p-the-direction-along-a.md) | pattern | At a light-like p the direction along a future half-leaf of dS² never becomes opposite to the initial one, so the half-leaf lifts to 𝔢(L) |
 | [1070](entries/1070-read-a-path-e-s-r-t-r-of-l-in-the-charts.md) | pattern | Read a path [E (S r), T r] of 𝔢(L) in the charts of M with LeafSinkLight.exists_chart_path |
+| [1071](entries/1071-the-flow-box-at-a-space-like-point-of-de.md) | pattern | The flow box at a space-like point of degree 2 is ApexFlowBox.exists_isFlowBox; work with the predicate IsFlowBox, not with apex_flowBox |
+| [1072](entries/1072-joining-the-points-of-a-plaque-by-leaf-a.md) | pattern | Joining the points of a plaque by leaf arcs needs only that arcs keep one coordinate and move the other: IsFlowBox.exists_local |
+| [1073](entries/1073-a-chain-of-arcs-between-two-points-of-a.md) | pattern | A chain of arcs between two points of a convergent half-leaf stays in a set that contains the interval of the leaf: ApexFlowBox.chain_of_interval |

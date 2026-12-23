@@ -69,8 +69,9 @@ factor (the `ε`-label read over the period from the seam `s₀`).
 * **(a) What is ordered.** `Θ` orders the `ε`-leaves inside `U′` only; it is one lift of the first
   factor of the chart (two lifts differ by an integer-valued function, not studied here). The global orientation of
   the foliation of a singular HS-surface is HSIsotropicOrient's (`IsoFutLeafRel`).
-* **(b) Not here.** « not differentially » (l.2028); the `(−ε)`-leaves (the same statements with
-  `−ε` and the second factor, not stated); the apex `−p̄`.
+* **(b) Not here.** « not differentially » (l.2028); the `(−ε)`-leaves and the second factor (in
+  `GX.BBS.HSApexFlowBox` the two lifts are, up to a sign and a common factor, the coordinates of a flow box
+  at `p̄`); the apex `−p̄`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict
 `GX.BBS.HSIsotropicApexChart` (no `Causal.*` import, DEC-33).

@@ -82,7 +82,8 @@ Throughout `C : GammaLinkCircle L`, `p = C.pt ∈ dS²`, `C.linkType.degree = 2`
   `GX.GammaLinkCircle.DevData.ApexChartData.apexOrientation` (`GX.BBS.HSIsotropicApexOrient`).
 * **(d) Not here.** The non-differentiability along the `ε`-leaf of `p` (« but not differentially »);
   the apex `−p̄`; the `(−ε)`-leaves (the same lemma with `−ε`, not stated); the global foliation of a
-  singular HS-surface (the chart is in the model `𝔢(L)`, transported by an HS-isomorphism).
+  singular HS-surface (the chart is in the model `𝔢(L)`). A chart at a point of such a surface whose
+  coordinates straighten both foliations is `GX.ApexFlowBox.exists_isFlowBox` (`GX.BBS.HSApexFlowBox`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict
 `GX.BBS.HSIsotropicApexLeaf`, `GX.BBS.HSLabelPair`, `GX.BBS.HSBTZGauge`, `GX.Lorentz.DSTriangleApex`
