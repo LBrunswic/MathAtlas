@@ -374,6 +374,7 @@ import Causal.FlrwTypeClosedAmbient
 import Causal.ExtensibleAlongCurve
 import Causal.MeetsCauchyAntisymmetrySharp
 import Causal.LocalOfOpens
+import Causal.NestedPushUp
 import Causal.NoGluing.Basic
 import Causal.NoGluing.Curves
 import Causal.NoGluing.DeuxPushup
