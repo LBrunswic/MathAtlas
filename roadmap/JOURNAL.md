@@ -2953,3 +2953,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - promoted: T-bbs-cauchy-printed, T-bbs-misner-near, T-bbs-ads-photon-data, T-bbs-s7-particle-printed. T-bbs-ads-btz-metric waits for the archive of its source (arXiv hep-th/9204099v3).
 - rulings proposed in N66 § 8, to be recorded with the targets that need them.
 - next: wave of 3: T-bbs-hypdegree0-lightlike, T-bbs-tachyon-passage, T-bbs-leaf-ends-general (active)
+
+## 2026-12-23 16:02 · wave of 3 · T-bbs-hypdegree0-lightlike, T-bbs-tachyon-passage, T-bbs-leaf-ends-general
+- T-bbs-hypdegree0-lightlike: closed; two independent audits, both « mark, bucket A » (minor, minor, exact pairs applied). bbsprop:hypdegree0 is marked: closure of bbs 30 of 68.
+- T-bbs-leaf-ends-general: closed; audit minor (round 1, five theorems added by the auditor), minor (round 2, crossed, exact pairs applied). « No closed extended leaf » is a hypothesis that is not printed: bbscor:Lclosed stays partial. N66 § 5 is wrong on one point: the double of a de Sitter triangle is an instance without T-bbs-tachyon-cycle-positive (hyps_dsDouble); to be said in the next planner's entry.
+- T-bbs-tachyon-passage: closed; audit minor (round 1, exact pairs applied); the sign recomputed by the auditor before reading the proofs.
+- ruling: DEC-322 (delegated): the hyperbolic region adjacent to C. OQ-179: one sentence of evidence, still open, the author's.
+- promoted: T-bbs-cycle-return, T-bbs-ext-leaf-product.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓; hub: all green (make rc 0)
+- commits: 957204dc, ledgers 8dc01aa1
+- wall time: 15:01–16:02; agents in parallel: 3
+- next: T-bbs-cycle-return, T-bbs-ext-leaf-product, T-bbs-cauchy-printed
