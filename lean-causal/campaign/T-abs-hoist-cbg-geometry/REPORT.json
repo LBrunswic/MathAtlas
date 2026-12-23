@@ -1,0 +1,332 @@
+{
+ "target": "T-abs-hoist-cbg-geometry",
+ "package": "T-abs-hoist-cbg-geometry",
+ "files": [
+  "Causal/CBG/SingularPast.lean",
+  "Causal/CBG/LocalModel.lean",
+  "Causal/CBG/Geometry.lean",
+  "Causal/CBG/Corresponding.lean",
+  "Causal/CBG/NoCorresponding.lean",
+  "Causal/CBG/Pgcd.lean",
+  "Causal/CBG/Ppcm.lean",
+  "Causal/CBG/ETTSection4.lean",
+  "Causal/CBG/ETTSubExtension.lean",
+  "Causal/CBG/FromModel.lean",
+  "Causal/Flat/CBG.lean",
+  "Causal/Flat/CBGGerm.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "snapshot": {
+  "head_before": "2ae2ec81bc0d566295b98fbeebc46891d9901e80",
+  "head_at_report": "be3f0d08c07bfefb61180ee2197d33ee4b955847 (moved by other loops; between the two only lean-causal/docs/GLUING-DESIGN.md changed under lean-causal)",
+  "lean_causal_clean_before": true,
+  "git_diff_stat": [
+   "Causal/CBG/Corresponding.lean 107",
+   "Causal/CBG/ETTSection4.lean 27",
+   "Causal/CBG/ETTSubExtension.lean 12",
+   "Causal/CBG/FromModel.lean 51",
+   "Causal/CBG/Geometry.lean 441",
+   "Causal/CBG/NoCorresponding.lean 42",
+   "Causal/CBG/Pgcd.lean 16",
+   "Causal/CBG/Ppcm.lean 17",
+   "Causal/Flat/CBG.lean 10",
+   "Causal/Flat/CBGGerm.lean 18",
+   "10 files changed, 235 insertions(+), 506 deletions(-)"
+  ],
+  "new_untracked": [
+   "Causal/CBG/SingularPast.lean (314 lines)",
+   "Causal/CBG/LocalModel.lean (382 lines)",
+   "campaign/T-abs-hoist-cbg-geometry/{REPORT.json,Probe.lean,dump-diff.txt}"
+  ]
+ },
+ "labels": [
+  {
+   "label": "T-abs-hoist-cbg-geometry/a2-fields",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CBG.Geometry",
+    "Causal.CBG.Geometry.causallyArcConnected",
+    "Causal.CBG.Geometry.tarentin",
+    "Causal.CBG.Geometry.pushUp",
+    "Causal.CBG.Geometry.stronglyTarentinFuture",
+    "Causal.CBG.Geometry.stronglyTarentinPast",
+    "Causal.CBG.Geometry.chronalPastEmpty",
+    "Causal.CBG.Geometry.kPast",
+    "Causal.CBG.Geometry.kPastDense"
+   ],
+   "hypotheses": [
+    {
+     "paper": "SingularFlatAxioms on every admissible M (former A2 field)",
+     "here": "weakened",
+     "note": "eight consequences, each on globally hyperbolic admissible M only; the bundle is not mentioned"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Either `tarentin` or `kPastDense` could be dropped given the other fields, not both: see `implied_fields`."
+   ],
+   "questions": [
+    "OQ-98 (c) (remove or default the curvesExtend fields) is still OPEN in registers/DECISIONS.md:430. The reading taken is the dispatch's: DEC-190 removes them. If the author answers 'defaulted', one field with a default value goes back into each structure."
+   ]
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/curves-extend-dropped",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CBG.Dev.causality_curvesExtend",
+    "Causal.Causality.curvesExtend_of_t1_secondCountable",
+    "Causal.CBG.flat_curvesExtend"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "Fields Geometry.curvesExtend (A2) and LocalModel.curvesExtend (B3) removed. Dev.causality_curvesExtend and flat_curvesExtend keep name and type."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/level-b-moved",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CBG.LocalModel",
+    "Causal.CBG.chartedCausality",
+    "Causal.CBG.chartedSing"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "Not foreseen by the scope: LocalModel lived in Geometry.lean and its field singularFlatAxioms names SingularFlatAxioms, so Geometry could not drop the import while keeping it. The section 'Level B: a local model' is moved verbatim (minus the curvesExtend field, plus the field docstring) to the new model-layer module Causal.CBG.LocalModel, imported by FromModel. Every full name is unchanged; 51 constants change module. Same treatment as T-abs-hoist-cbg-cores."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/k-calculus",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.StronglyTarentinFuture",
+    "Causal.Causality.StronglyTarentinPastOff",
+    "Causal.Causality.ChronalPastEmptyOn",
+    "Causal.Causality.KPastOn",
+    "Causal.Causality.KPastDenseOn",
+    "Causal.Causality.KPastDenseOn.Jminus_subset_closure_Kminus",
+    "Causal.Causality.StronglyTarentinFuture.Jplus_subset_closure_Kplus",
+    "Causal.Causality.KPastDenseOn.Kminus_subset_of_le",
+    "Causal.Causality.StronglyTarentinFuture.Kplus_subset_of_le",
+    "Causal.CBG.Geometry.K_dense",
+    "Causal.CBG.Geometry.K_monotone"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "Causal.CBG.SingularPast (ETT layer): the five named localisation properties, relative to a set S standing for sing0(M), and the K-calculus they give. The density of K+, the monotony of K+ and K-, and Iplus_of_lt were consumed through the bundle but are derived, so no field asks them."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/geroch-splitting",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CBG.Geometry.exists_isCauchySurface_of_modelMeasures",
+    "Causal.CBG.theo_CBG_of_modelMeasures"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "ETTSection4 consumed SingularFlatAxioms.geroch_sing_i_imp_iii. It is re-proved from the A2 fields, so no 'Geroch' field is needed; theo_CBG_of_modelMeasures keeps its statement. The bundle's noIsolated is replaced by a case split: on a one-point space the space is its own Cauchy surface."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/level-b-to-a",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CBG.LocalModel.singularFlatAxioms_str",
+    "Causal.CBG.Geometry.ofLocalModelOfGermSlice",
+    "Causal.CBG.flatModelOf",
+    "Causal.CBG.flatGeometry"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "FromModel derives the eight fields from LocalModel.singularFlatAxioms; the flat instance only loses its curvesExtend line (Flat/CBG) and the two destructuring patterns of Flat/CBGGerm lose one slot."
+  }
+ ],
+ "consumed_consequences": {
+  "scope": "asked of T2, connected, second countable, globally hyperbolic M (every consumer is on such an M)",
+  "table": [
+   {
+    "consequence": "causal arc-connectedness",
+    "consumers_HEAD": "Corresponding.lean:183, 192, 216, 223 (and the twins in N), 242, 267; NoCorresponding.lean:478, 501; Pgcd.lean:180 (then Pgcd, Ppcm, Maximal through Dev.causality_causallyArcConnected); ETTSubExtension.lean:124, 135; ETTSection4.lean:170 (Geroch)",
+    "new_field": "causallyArcConnected",
+    "property": "ladder node causally_arc_connected"
+   },
+   {
+    "consequence": "tarentin (closed J^± of points, closed ≤)",
+    "consumers_HEAD": "Corresponding.lean:248, 249, 273, 274; Ppcm.lean:567; ETTSection4.lean:170",
+    "new_field": "tarentin",
+    "property": "ladder node tarentin"
+   },
+   {
+    "consequence": "push-up",
+    "consumers_HEAD": "Corresponding.lean:246, 250, 271, 275",
+    "new_field": "pushUp",
+    "property": "ladder node push_up"
+   },
+   {
+    "consequence": "Z+ = M (bundle: mem_Zplus)",
+    "consumers_HEAD": "Corresponding.lean:275, 276; NoCorresponding.lean:479; inside K_densite_sing.1 and K_monotone.2",
+    "new_field": "stronglyTarentinFuture",
+    "property": "named: Causality.StronglyTarentinFuture"
+   },
+   {
+    "consequence": "Z- ⊇ M ∖ sing0 (bundle: half of mem_Zminus_iff)",
+    "consumers_HEAD": "Corresponding.lean:250, 251; NoCorresponding.lean:503",
+    "new_field": "stronglyTarentinPast",
+    "property": "named: Causality.StronglyTarentinPastOff"
+   },
+   {
+    "consequence": "I-(p) = ∅ on sing0 (bundle: Iminus_eq_empty)",
+    "consumers_HEAD": "Corresponding.lean:253",
+    "new_field": "chronalPastEmpty",
+    "property": "named: Causality.ChronalPastEmptyOn"
+   },
+   {
+    "consequence": "K-(p) = J-(p) ∖ {p} on sing0 (bundle: singularPastAt, M causal)",
+    "consumers_HEAD": "Corresponding.lean:252",
+    "new_field": "kPast",
+    "property": "named: Causality.KPastOn"
+   },
+   {
+    "consequence": "K- dense at singular points (bundle: K_densite_sing.2)",
+    "consumers_HEAD": "Corresponding.lean:243, 254; Ppcm.lean:558",
+    "new_field": "kPastDense",
+    "property": "named: Causality.KPastDenseOn"
+   },
+   {
+    "consequence": "K+ dense (K_densite_sing.1)",
+    "consumers_HEAD": "Corresponding.lean:268, 279; Ppcm.lean:562",
+    "new_field": "none",
+    "property": "derived: Geometry.K_dense, from stronglyTarentinFuture and pushUp"
+   },
+   {
+    "consequence": "K± monotone (K_monotone)",
+    "consumers_HEAD": "NoCorresponding.lean:248, 283; ETTSection4.lean:170",
+    "new_field": "none",
+    "property": "derived: Geometry.K_monotone, from the fields"
+   },
+   {
+    "consequence": "a Cauchy surface from the model measures (geroch_sing_i_imp_iii)",
+    "consumers_HEAD": "ETTSection4.lean:170",
+    "new_field": "none",
+    "property": "derived: Geometry.exists_isCauchySurface_of_modelMeasures"
+   },
+   {
+    "consequence": "curves extend (field curvesExtend)",
+    "consumers_HEAD": "Corresponding.lean:184, 193, 243, 268, 358; NoCorresponding.lean:302, 335, 372, 478, 501; Pgcd.lean:170; ETTSubExtension.lean:107, 122, 136",
+    "new_field": "none (removed)",
+    "property": "Causality.curvesExtend_of_t1_secondCountable (DEC-190)"
+   }
+  ]
+ },
+ "implied_fields": {
+  "implied": [
+   "tarentin follows from stronglyTarentinFuture, stronglyTarentinPast and kPastDense: Causal.Causality.tarentin_of_KPastDenseOn (strict library).",
+   "kPastDense follows from tarentin, global hyperbolicity (causality only), pushUp, causallyArcConnected, stronglyTarentinPast, chronalPastEmpty and kPast: Causal.Causality.KPastDenseOn.of_tarentin (strict library).",
+   "So one of the two could be dropped, not both on this evidence. Both are kept because the dispatch asks one field per consumed consequence, and both are consumed.",
+   "Old field, kept by the scope: timeFunction follows from tarentin (Causal.Causality.GloballyHyperbolic.hasTimeFunction, the ladder's [globally_hyperbolic, tarentin] → time_function)."
+  ],
+  "not_implied_by_the_other_seven_at_one_spacetime": {
+   "stronglyTarentinPast": "E0 with S = ∅ (Probe.lean, zm_not_implied)",
+   "stronglyTarentinFuture": "the time reversal of E0, S = ∅ (zp_not_implied)",
+   "chronalPastEmpty": "timelike line, S = {0} (im_not_implied)",
+   "causallyArcConnected": "densCausality, S = ∅ (cac_not_implied)"
+  },
+  "not_settled": [
+   "pushUp and kPast: no implication and no separating example found; not searched exhaustively.",
+   "The four separations are for one causality and one set S. They are not Geometry structures, and densCausality is not absolutely minimal, which the older field absolutelyMinimalOn asks."
+  ]
+ },
+ "inhabited": "Causal.CBG.flatGeometry d : Geometry.{0} elaborates for every d, and flat_cbg_minkowski runs cbg on it (Probe.lean, axioms propext, Classical.choice, Quot.sound). The flat instance has sing = ∅, so its three sing-relative fields are vacuous. Non-vacuity of the eight facts with S ≠ ∅: E0 with its BTZ line (Probe.lean, e0_eight). No Geometry with a non-empty singular locus is built in lean-causal; lean-gx has it.",
+ "layer": {
+  "check": "tools/ladder.py model_path over the import index of Causal/**",
+  "none (ETT layer)": [
+   "Causal.CBG.Geometry",
+   "Causal.CBG.SingularPast",
+   "Causal.CBG.Bound",
+   "Causal.CBG.Pgcd",
+   "Causal.CBG.Corresponding",
+   "Causal.CBG.NoCorresponding",
+   "Causal.CBG.Ppcm",
+   "Causal.CBG.Maximal"
+  ],
+  "model layer": {
+   "Causal.CBG.LocalModel": "through Causal.SingularFlat",
+   "Causal.CBG.FromModel": "through Causal.CBG.LocalModel",
+   "Causal.CBG.ETTSection4": "through Causal.Flat.CBG (its flat witness)"
+  },
+  "before": "all seven named modules reached Causal.SingularFlat through Geometry"
+ },
+ "extra_decls": [
+  "Causal.Causality.tarentin_of_KPastDenseOn",
+  "Causal.Causality.KPastDenseOn.of_tarentin",
+  "Causal.Causality.ChronalPastEmptyOn.isClosed",
+  "Causal.Causality.not_subset_singleton_of_isOpen",
+  "Causal.Causality.StronglyTarentinFuture.Jplus_ne_singleton",
+  "Causal.Causality.KPastDenseOn.Jminus_ne_singleton"
+ ],
+ "checks": {
+  "make check": "`taskset -c 0-11 make -C lean-causal check`: exit 0, 'all gates green'. Strict build with warningAsError; strict sorry 0 in 377 files; axiom sweep of 18948 strict declarations in 378 modules, standard axioms; 22 scaffold declarations rest on the scaffold's existing sorries. No scaffold file was edited.",
+  "declaration_diff": "dump_body.lean / dump_cmp.py of T-abs-hoist-dual-cover, from the up-to-date build of the HEAD snapshot and from the final build (dump-diff.txt): 19052 → 19082 constants. Removed by name: Geometry.curvesExtend, Geometry.singularFlatAxioms, LocalModel.curvesExtend, and the auxiliary flatModelOf._proof_17. Types changed only for the auto-generated declarations of the two structures (mk, rec, casesOn, noConfusion, …) and the auxiliary _proof_n of ofLocalModelOfGermSlice and flatModelOf. No other type, telescope, universe list or reducibility changed.",
+  "citations": "The three removed projections are cited by full name in no binder, curation, restatements, ladder or roadmap file; only in dated campaign reports and the generated atlas facts (reports/atlas/lean/facts-lean-causal.json, facts-lean-gx.json).",
+  "tools": "ladder.py check green; emit_lean and emit_test equal the committed Rules.lean and Test.lean; binder.py check green (3 binders); ledger.py check green for ett, sbierski-mghd, ers-predictability, barbot.",
+  "line_citations": "Geometry.lean:329 and :339 (cited by Remarks/SingularRowsDiamondPast and Remarks/SingularRowsSecondCountable) still point to the same fields."
+ },
+ "lean_gx_at_next_bump": [
+  "lean-gx is pinned at 51cbb004 and is not affected until it bumps.",
+  "GX/BTZ/CBG.lean:2099–2104 fills Geometry by name: replace singularFlatAxioms and curvesExtend by the eight fields. Copy the lines of Causal/CBG/FromModel.lean, ofLocalModelOfGermSlice, reading the bundle from TLocalModel.singularFlatAxioms.",
+  "GX/BTZ/LocalModel.lean:3313 fills Causal.CBG.LocalModel: delete the curvesExtend line; singularFlatAxioms (:3311) stays.",
+  "TLocalModel (GX/BTZ/CBG.lean:1773, 1783) is gx's own structure; its curvesExtend field may stay or go.",
+  "Causal.CBG.LocalModel is now also a module name. GX imports Causal.CBG.FromModel, which imports it; a file importing only Causal.CBG.Geometry and using LocalModel or chartedCausality needs the new import."
+ ],
+ "proposals": {
+  "master": [
+   "Causal.lean: add `import Causal.CBG.SingularPast` and `import Causal.CBG.LocalModel` (not edited, as dispatched; both are built by the glob and reached transitively).",
+   "lean-causal/README.md module table: two rows.",
+   "Regenerate the atlas facts.",
+   "OQ-98 (c): the dispatch's reading is now in the code; the register row is still OPEN."
+  ],
+  "stale_text_outside_my_files": [
+   "Causal/Remarks/SingularRowsSecondCountable.lean:14 and :361–362: 'LocalModel's at l.625' (now Causal/CBG/LocalModel.lean:264).",
+   "docs/CBG-DESIGN.md:51, 114, 129 describe A2 with SingularFlatAxioms and curvesExtend.",
+   "papers/sbierski-mghd/certificate/binder.toml:29–31, 36–48, 52–55, 106, 135–136 describe the A2 fields as before (T-bind-cbg-hoist); Causal/CBG/Geometry.lean:304–306 and Pgcd.lean:262–263 are cited by line.",
+   "programme/ladder.toml:1328–1329, 6376–6383 and the `under`s at 6390, 6398, 6416 name curves_extend as an A2 field.",
+   "lean-gx/GX/BTZ/CBG.lean:1596, 1599 cite Causal/CBG/Geometry.lean:660 and 432–738, now in Causal/CBG/LocalModel.lean (gx, at its bump)."
+  ],
+  "keeper": [
+   "Candidate nodes, all with a set parameter S except the first: StronglyTarentinFuture, StronglyTarentinPastOff, ChronalPastEmptyOn, KPastOn, KPastDenseOn. With S = ∅ the second is Z- = M and the last three are vacuous.",
+   "Two implications ready to record: tarentin_of_KPastDenseOn and KPastDenseOn.of_tarentin.",
+   "The consequences over Causal.CBG.Geometry (cbg, exists_common_extension, maxDev_isUniversal) now have ETT-layer witnesses."
+  ],
+  "planner": [
+   "T-abs-cbg-initial-data and the corresponding_compact target are unblocked on the Lean side once this graduates.",
+   "Optional: drop tarentin or kPastDense from Geometry, supplying it by the matching theorem. gx would then discharge one field fewer."
+  ]
+ },
+ "kb_proposals": [
+  "CBG's A2 fields are the consumed consequences (DEC-311): causal arc-connectedness, tarentin, push-up, and five sing0-relative facts of Causal.CBG.SingularPast; a model gets all eight from SingularFlatAxioms as in Geometry.ofLocalModelOfGermSlice.",
+  "K- monotony does not need Iplus_of_lt as an input: with K- dense at singular points, a point of K-(q) has J+ a neighbourhood of q, which meets I-(p) (KPastDenseOn.Kminus_subset_of_le).",
+  "Level B of the CBG interface is its own module, Causal.CBG.LocalModel (model layer); Causal.CBG.Geometry is Level A only and ETT layer.",
+  "Removing a structure field also breaks anonymous-constructor patterns (`obtain ⟨…⟩ := 𝔐` in Flat/CBGGerm), which a grep for the projection does not find."
+ ],
+ "notes": "No git write command was run. Files edited are all under the dispatch's write set. No theorem over Geometry or LocalModel changed its statement other than through the structures. Re-run the probe with `taskset -c 0-11 lake env lean campaign/T-abs-hoist-cbg-geometry/Probe.lean` from lean-causal."
+}

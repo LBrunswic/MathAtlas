@@ -54,7 +54,7 @@ Cited, unmarked: `prop:ppcm_Cauchy` — `ETT.tex:1994`, `defi:ppcm` — `ETT.tex
   byte for byte, with the same full names, by T-abs-two-piece-hoist.
 * **Level A** (namespace `Causal.CBG`): `Dev.cauchySide`, `pieceChart_of_isMor`; the gluing
   `PpcmSpace` along the MCGHD, its structure (`exists_ppcmStr`, `Geometry.glue`), `ppcm_twoPiece`,
-  `ppcm_globallyHyperbolic` (**GH proved directly**: no `curvesExtend`, no `isCompact_*` on `ppcm`),
+  `ppcm_globallyHyperbolic` (**GH proved directly**: no curve extension, no `isCompact_*` on `ppcm`),
   `ppcm_isCauchySurface`, `ppcm_connectedSpace`, `ppcm_secondCountable`, **`ppcmDev`** (a
   development; T2 by `t2Space_gluing_mcghd`, package 6), `ppcmDev_isMorphism₁/₂`,
   **`ppcmDev_desc`** (minimality, unique factorisation: rigidity A1 + `Gluing.desc`),
@@ -83,10 +83,10 @@ Cited, unmarked: `prop:ppcm_Cauchy` — `ETT.tex:1994`, `defi:ppcm` — `ETT.tex
 
 ## SCOPE (disclosed)
 
-* **No `Geometry` field beyond interface round 2 is needed.** The construction uses `glue`,
+* **No `Geometry` field is asked for this construction alone.** The construction uses `glue`,
   `isMor_*`, `isMor_inv`, `absolutelyMinimalOn`, `rigid`, and on `N₁`, `N₂` (developments, so GH)
-  A2's `singularFlatAxioms` (`K_densite_sing`, `tarentin`), `curvesExtend`, `isCompact_*`,
-  `timeFunction`. On `ppcm` itself none of `curvesExtend`, `isCompact_*`,
+  A2's `causallyArcConnected`, `tarentin`, the density of `K^±` (`Geometry.K_dense`), `isCompact_*`,
+  `timeFunction`. On `ppcm` itself none of the curve extension, `isCompact_*`,
   `secondCountable_of_cauchy` is used (only `timeFunction`, in `ppcmDev_desc_injective`, once
   `ppcm` is a `Dev`), so the package-10 risk (design §6) does not arise here.
 * **Interface round 2 (1), applied.** The two hypotheses this package carried before the field
@@ -545,26 +545,25 @@ section DevFacts
 variable {𝔊 : Geometry.{u}} {M₀ : Type u} [TopologicalSpace M₀] {s₀ : 𝔊.Str M₀}
 
 /-- **A Cauchy surface of a development gives a `CauchySide`** (A2: `isCompact_*`,
-`K_densite_sing`, `tarentin`; the development's causal arc-connectedness and curve extension). -/
+`tarentin`, and `Geometry.K_dense`; the development's causal arc-connectedness and curve extension). -/
 theorem Dev.cauchySide (N : Dev 𝔊.toPreGeometry s₀) {S : Set N.carrier}
     (hS : (𝔊.causality N.str).IsCauchySurface S) :
     Causality.CauchySide (𝔊.causality N.str) S := by
   have hG := N.causality_globallyHyperbolic
-  have hA := 𝔊.singularFlatAxioms N.str
   have hC := N.causality_causallyArcConnected
   have hext := N.causality_curvesExtend
   have hac := hS.isAcausal hC hext
   have hJm : IsClosed ((𝔊.causality N.str).Jminus ⊤ S) :=
-    Causality.isClosed_Jminus_of_dense (fun x => (hA.K_densite_sing x).2)
+    Causality.isClosed_Jminus_of_dense (fun x => (𝔊.K_dense N.str hG x).2)
       (𝔊.isCompact_Jminus_inter_Jplus N.str hG S hS)
   have hJp : IsClosed ((𝔊.causality N.str).Jplus ⊤ S) :=
     Causality.isClosed_Jminus_of_dense (C := (𝔊.causality N.str).dual)
-      (fun x => (hA.K_densite_sing x).1) (𝔊.isCompact_Jplus_inter_Jminus N.str hG S hS)
+      (fun x => (𝔊.K_dense N.str hG x).1) (𝔊.isCompact_Jplus_inter_Jminus N.str hG S hS)
   exact
     { cover := Causality.mem_Jplus_union_Jminus_of_isCauchySurface hext hS
       crossing := fun x y hx hy hxy =>
         Causality.exists_mem_cauchy_between hG.1 hC hext hS hac hx hy hxy
-      isClosed_le := hG.isClosed_le hA.tarentin
+      isClosed_le := hG.isClosed_le (𝔊.tarentin N.str hG)
       isClosed := by
         rw [← Causality.Jplus_inter_Jminus_eq hG.1 hac]; exact hJp.inter hJm
       isCompact_future := 𝔊.isCompact_Jplus_inter_Jminus N.str hG S hS
@@ -851,7 +850,7 @@ theorem ppcm_image_cauchy (S : Set M₀) :
   · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
     exact ⟨_, ⟨x, hx, rfl⟩, ppcm_ι₁_emb x⟩
 
-/-- **`ppcm` is globally hyperbolic** — directly, without `curvesExtend` or `isCompact_*` on `ppcm`
+/-- **`ppcm` is globally hyperbolic** — directly, without curve extension or `isCompact_*` on `ppcm`
 itself (design §6, the package-10 risk): `TwoPiece.globallyHyperbolic` with the charts `ι₁`, `ι₂`
 and the Cauchy sides of `ι_{N₁}(Σ)`, `ι_{N₂}(Σ)`, whose images agree. -/
 theorem ppcm_globallyHyperbolic (hinj : InjOn (mcghdMap N₁ N₂) (mcghdOpens N₁ N₂)) :

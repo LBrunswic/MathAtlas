@@ -11,7 +11,7 @@ For a singular `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25), Hausdorff and con
 massAModelCausality`; the natural causality is one), if some Cauchy surface `S` is second
 countable then `M` is second countable. No countability is asked of `M`; neither global
 hyperbolicity nor absolute minimality is used. This is the conclusion of the field
-`secondCountable_of_cauchy` of `Causal.CBG.Geometry` (l.339; `LocalModel`'s at l.625).
+`secondCountable_of_cauchy` of `Causal.CBG.Geometry` (`LocalModel`'s in `Causal.CBG.LocalModel`).
 
 > Let $M_0$ be a globally hyperbolic singular flat spacetime. Then $M_0$ admits a maximal Cauchy
 > extension, and that extension is unique up to isomorphism.
@@ -75,7 +75,7 @@ hyperbolicity nor absolute minimality is used. This is the conclusion of the fie
   `C.GloballyHyperbolic → ∀ S, C.IsCauchySurface S → SecondCountableTopology S →
   SecondCountableTopology M` under `[T2Space M] [ConnectedSpace M]`: the field's statement, with
   `C` for `causality s` and the structure `s : Str M` read as the DEC-25 structure with `hC`.
-  `LocalModel`'s field (l.625) has the same conclusion over a `ChartedSpace Y M`; it is not
+  `LocalModel`'s field has the same conclusion over a `ChartedSpace Y M`; it is not
   instantiated here.
 * **The route** is the planner's Lindelöf bookkeeping: no splitting, and gx's future-volume step
   (O4) is not needed. The only causal input is that each singular component is the range of an
@@ -358,8 +358,8 @@ theorem secondCountableTopology_of_isCauchySurface [T2Space M] [ConnectedSpace M
   obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.1 (hcov (mem_univ x))
   exact mem_iUnion.2 ⟨⟨i, hi⟩, hxi⟩
 
-/-- **A2's field `secondCountable_of_cauchy`** (`Causal/CBG/Geometry.lean:339`, `LocalModel`'s at
-`:625`) at every Hausdorff, connected `E_{≥0}`-manifold: its conclusion verbatim, with `C` for
+/-- **A2's field `secondCountable_of_cauchy`** (`Causal.CBG.Geometry`; `LocalModel`'s in
+`Causal.CBG.LocalModel`) at every Hausdorff, connected `E_{≥0}`-manifold: its conclusion verbatim, with `C` for
 `causality s`. Global hyperbolicity is taken and not used. -/
 theorem secondCountable_of_cauchy [T2Space M] [ConnectedSpace M]
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) :

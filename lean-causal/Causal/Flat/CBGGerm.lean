@@ -31,7 +31,7 @@ model). Cited, unmarked: `cor:ext_continue` — `ETT.tex:2144`; Sbierski 1309.75
   fields A3 of `CBG/FromModel`, read on `𝔐`, verbatim. For `flatModelOf d hJ₁ hJ₂` (`Flat/CBG`) the
   five hypotheses are `rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl`. Only `𝔐`'s own fields are used: B1
   `rigid`, B2 `localUnique_reg`, B3 `chartIso_mem`, `absolutelyMinimalOn_Y`, `singularFlatAxioms`,
-  `curvesExtend`, and one compactness field (`isCompact_Jminus_inter_Jplus` future side,
+  and one compactness field (`isCompact_Jminus_inter_Jplus` future side,
   `isCompact_Jplus_inter_Jminus` past side, for `lem:Sigma_separe` at `p` and `q`); second
   countability of `M`, `N` is a binder of the A3 field since interface round 3 (it was
   `flat_secondCountableTopology`, DEC-49, before).
@@ -802,7 +802,7 @@ whose data are those of the flat one — `Y = Minkowski d`, its topology, `G` th
 `causalityY = minkowski d`, `singY = ∅` (the five `HEq`s, each `HEq.rfl` for `flatModelOf`) —
 satisfies `LocalModel.GermExtFuture`. Only `𝔐`'s own fields are used (B1 `rigid`, B2
 `localUnique_reg`, B3 `chartIso_mem`, `absolutelyMinimalOn_Y`, `singularFlatAxioms`,
-`curvesExtend`, `isCompact_Jminus_inter_Jplus`); second countability of `M`, `N` is a binder of
+`isCompact_Jminus_inter_Jplus`; curves extend by `Causality.curvesExtend_of_t1_secondCountable`); second countability of `M`, `N` is a binder of
 the field since interface round 3 (it was `flat_secondCountableTopology` before). Integrator: `flat_germExtFuture (flatModelOf d hJ₁ hJ₂) rfl
 HEq.rfl HEq.rfl HEq.rfl HEq.rfl : (flatModelOf d hJ₁ hJ₂).GermExtFuture`. -/
 theorem flat_germExtFuture {d : ℕ} (𝔐 : LocalModel.{0}) (hY : 𝔐.Y = Minkowski d)
@@ -811,7 +811,7 @@ theorem flat_germExtFuture {d : ℕ} (𝔐 : LocalModel.{0}) (hY : 𝔐.Y = Mink
     (hC : HEq 𝔐.causalityY (minkowski d))
     (hsing : HEq 𝔐.singY (fun _ : ℝ => (∅ : Set (Minkowski d)))) : 𝔐.GermExtFuture := by
   revert hY htop hG hC hsing
-  obtain ⟨Y, G, causalityY, singY, rigid, -, -, lur, -, amY, cim, -, sfa, ce, -, -, ic2, -, -,
+  obtain ⟨Y, G, causalityY, singY, rigid, -, -, lur, -, amY, cim, -, sfa, -, -, ic2, -, -,
     -⟩ := 𝔐
   intro hY htop hG hC hsing
   dsimp only at hY htop hG hC hsing
@@ -823,8 +823,9 @@ theorem flat_germExtFuture {d : ℕ} (𝔐 : LocalModel.{0}) (hY : 𝔐.Y = Mink
   intro M N _ _ _ _ _ _ _ _ s t U ψ S h hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV p q hp hpS hcl
   obtain ⟨cs, hgs⟩ := s
   obtain ⟨ct, hgt⟩ := t
-  exact flat_germ_future rigid (germ_hreg_of_localUnique_reg lur) cim amY sfa sfa (ce hGM)
-    (ce hGN) (ic2 hGM) (ic2 hGN) U ψ S h hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV p q hp hpS hcl
+  exact flat_germ_future rigid (germ_hreg_of_localUnique_reg lur) cim amY sfa sfa
+    (Causality.curvesExtend_of_t1_secondCountable _) (Causality.curvesExtend_of_t1_secondCountable _)
+    (ic2 hGM) (ic2 hGN) U ψ S h hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV p q hp hpS hcl
 
 /-- **A3 past for the flat local model** (Sbierski Lemma 3.8, regular case, in the past of `Σ`):
 as `flat_germExtFuture`, with `isCompact_Jplus_inter_Jminus`. Integrator: `flat_germExtPast
@@ -835,7 +836,7 @@ theorem flat_germExtPast {d : ℕ} (𝔐 : LocalModel.{0}) (hY : 𝔐.Y = Minkow
     (hC : HEq 𝔐.causalityY (minkowski d))
     (hsing : HEq 𝔐.singY (fun _ : ℝ => (∅ : Set (Minkowski d)))) : 𝔐.GermExtPast := by
   revert hY htop hG hC hsing
-  obtain ⟨Y, G, causalityY, singY, rigid, -, -, lur, -, amY, cim, -, sfa, ce, -, ic1, -, -, -,
+  obtain ⟨Y, G, causalityY, singY, rigid, -, -, lur, -, amY, cim, -, sfa, -, ic1, -, -, -,
     -⟩ := 𝔐
   intro hY htop hG hC hsing
   dsimp only at hY htop hG hC hsing
@@ -847,8 +848,9 @@ theorem flat_germExtPast {d : ℕ} (𝔐 : LocalModel.{0}) (hY : 𝔐.Y = Minkow
   intro M N _ _ _ _ _ _ _ _ s t U ψ S h hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV p q hp hpS hcl
   obtain ⟨cs, hgs⟩ := s
   obtain ⟨ct, hgt⟩ := t
-  exact flat_germ_past rigid (germ_hreg_of_localUnique_reg lur) cim amY sfa sfa (ce hGM)
-    (ce hGN) (ic1 hGM) (ic1 hGN) U ψ S h hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV p q hp hpS hcl
+  exact flat_germ_past rigid (germ_hreg_of_localUnique_reg lur) cim amY sfa sfa
+    (Causality.curvesExtend_of_t1_secondCountable _) (Causality.curvesExtend_of_t1_secondCountable _)
+    (ic1 hGM) (ic1 hGN) U ψ S h hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV p q hp hpS hcl
 
 end Model
 

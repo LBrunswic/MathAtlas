@@ -96,7 +96,7 @@ it uses, among these three: item 1 only `≤` at `M` (or at `W`); item 2 inexten
   `not_futureExtensible_of_component_on` are the splicing steps of `Causal.CauchyExtension` in an
   open `W`.
 * `exists_spacelike_boundary_point` is the open-set form of Sbierski's Lemma 3.9 in
-  `Causal.CBG.NoCorresponding` (`W = ⊤`, `J⁻` closed in `M`), which imports a model; its
+  `Causal.CBG.NoCorresponding` (`W = ⊤`, `J⁻` closed in `M`); its
   minimal point is `Causality.exists_minimal_of_isCompact_on` (`Causal.CompactMinimal`), of which
   `Causality.exists_minimal_of_isCompact` is the case `W = ⊤`.
 

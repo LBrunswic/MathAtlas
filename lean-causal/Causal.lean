@@ -144,7 +144,9 @@ import Causal.GXSingularDEC25
 import Causal.MaximalAEAtlasIso
 import Causal.SingularGeroch
 import Causal.CBG.CausalConvex
+import Causal.CBG.SingularPast
 import Causal.CBG.Geometry
+import Causal.CBG.LocalModel
 import Causal.CBG.ETTSection4
 import Causal.CBG.Injective
 import Causal.CBG.FamilyGluing

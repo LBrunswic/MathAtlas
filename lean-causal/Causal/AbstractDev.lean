@@ -81,8 +81,8 @@ Users: `Causal.MaximalZorn` (the developments of `Causal.ErsMughd` as such a cla
 * **The size bound is a universe.** In type theory "the collection is a set" becomes: the chains
   `ChainsInherit.{v}` bounds have at most `v` members, and `SizeBound.{v}` gives `v`-small
   representatives (`Causal.CBG.SmallDev.exists_iso` is the CBG instance, `v = u`).
-* **Beside the Zorn-free CBG** (`Causal.CBG.Maximal.cbg`, not imported: `Causal.CBG.Geometry`
-  imports `Causal.SingularFlat`). `CBG.Dev 𝔊 s₀` with `Dev.IsMorphism` has this shape, rigidity A1
+* **Beside the Zorn-free CBG** (`Causal.CBG.cbg`, not imported; ETT-layer since
+  T-abs-hoist-cbg-geometry). `CBG.Dev 𝔊 s₀` with `Dev.IsMorphism` has this shape, rigidity A1
   makes morphisms unique, `Dev.IsETTMaximal` is `IsInextensible` read by bijectivity. `cbg` is
   stronger (a universal, hence unique, development) and Zorn-free, through the Hausdorff gluing of
   every pair (Sbierski's corresponding points); Zorn needs only the union of a chain and gives no

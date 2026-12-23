@@ -1,5 +1,6 @@
 import Causal.CBG.Geometry
 import Causal.CBG.CausalConvex
+import Causal.CurvesExtendSecondCountable
 import Causal.CorrespondingPoints
 
 /-!
@@ -51,6 +52,8 @@ model). Cited, unmarked: `lem:corresponding_K` — `ETT.tex:2100`, `cor:ext_cont
   (`lem:Sigma_separe`'s neighbourhood clause from compact diamonds and `K^∓` density, no
   splitting). Witnesses: `timelikeLine_corresponding_hypotheses` (`Sing = ∅`) and
   `lightlikeLine_corresponding_hypotheses` (`Sing = univ`, `p = q` BTZ).
+* **The `K`-calculus of a geometry** (GH admissible `M`, from the A2 fields and
+  `Causal.CBG.SingularPast`): `Geometry.K_dense`, `Geometry.K_monotone`, `kSide_future`, `kSide_past`.
 * **Level A** (`CGHDData`, A3's CGHD setting): `CGHDData.corresponding_K`/`_past` and
   `_bijOn`/`_past_bijOn` (the core, every hypothesis derived from A2 and causal convexity,
   `lem:Sigma_separe` included), `ext_continue` (`cor:ext_continue` via A3, both time directions),
@@ -66,16 +69,16 @@ model). Cited, unmarked: `lem:corresponding_K` — `ETT.tex:2100`, `cor:ext_cont
 | `(p,q) ∈ C`, "not separated" (`ETT.tex:2011–2014`) | ✓ carried | `Corresponds` (Sbierski Def 3.5) `= Gluing.C` of `x ~ ψ x` (`corresponds_iff_mem_gluingC`); no `Cdist` needed (OQ-14) |
 | `p ∈ ∂j₁(N) ∩ J⁺(Σ₁)`, `q ∈ ∂j₂(N) ∩ J⁺(Σ₂)` | ✓ carried | |
 | (ii) "`f` induces a bijection" | ✓ carried | `corresponding_K_bijOn`: `K⁻(p) ∩ J⁺(S) ⊆ U` and `BijOn ψ (K⁻(p) ∩ J⁺S) (K⁻(q) ∩ J⁺(ψ S))`; equivalently the image equality of `corresponding_K` |
-| `prop:K_calcul`, `prop:K_densite_sing`, `J^±(x)` closed, causal | ✓ carried | Level A: derived from A2 (`SingularFlatAxioms`, whose BTZ field is the corrected `Iplus_of_lt`, DEC-64; `kSide_future`/`kSide_past`); model-free core: the model facts as the named hypotheses `KSide` (kb/0012) |
-| `lem:Sigma_separe` (through `cor:K_ordre_Sigma`, and silently in "`I⁻(p)` empty iff `I⁻(q)` is") | ✓ carried | Level A: **derived from A2** (`Jplus_mem_nhds_of_isCauchySurface`/`Jminus_…`: `S` acausal by `curvesExtend` + `causallyArcConnected`, `J⁻(S)` closed by `K_densite_sing` + `isCompact_Jminus_inter_Jplus` + T2; past twin with `K⁺` and `isCompact_Jplus_inter_Jminus`), no splitting, no new field; model-free core: named field `KSide.separates` |
-| `cor:K_ordre_Sigma` / `cor:K_ordre`, `K_monotone` (`SingularFlatAxioms`) | ⚠ weakened | not assumed: replaced by the model-free `Causality.le_of_Kminus_inter_subset` (`Causal/PushUp.lean:301`) fed by `SingularFlatAxioms.K_densite_sing` (the corrected bundle; never `Iplus_eq`) |
+| `prop:K_calcul`, `prop:K_densite_sing`, `J^±(x)` closed, causal | ✓ carried | Level A: derived from the A2 fields (`tarentin`, `pushUp`, `stronglyTarentinFuture`, `stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense`; `kSide_future`/`kSide_past`); model-free core: the model facts as the named hypotheses `KSide` (kb/0012) |
+| `lem:Sigma_separe` (through `cor:K_ordre_Sigma`, and silently in "`I⁻(p)` empty iff `I⁻(q)` is") | ✓ carried | Level A: **derived from A2** (`Jplus_mem_nhds_of_isCauchySurface`/`Jminus_…`: `S` acausal by `causallyArcConnected` and `Causality.curvesExtend_of_t1_secondCountable`, `J⁻(S)` closed by `Geometry.K_dense` + `isCompact_Jminus_inter_Jplus` + T2; past twin with `K⁺` and `isCompact_Jplus_inter_Jminus`), no splitting, no new field; model-free core: named field `KSide.separates` |
+| `cor:K_ordre_Sigma` / `cor:K_ordre`, `prop:K_monotone` | ⚠ weakened | not assumed: replaced by the model-free `Causality.le_of_Kminus_inter_subset` (`Causal/PushUp.lean:301`) fed by `Geometry.K_dense`; `Geometry.K_monotone` (`prop:K_monotone` from the A2 fields) is proved here for `CBG/NoCorresponding` |
 | `M₂` GH: "increasing and bounded above, so it converges" | ⚠ weakened | not assumed: a cluster point in the compact `J⁺(Σ₂) ∩ J⁻(q)` (A2 `isCompact_Jplus_inter_Jminus`) |
 | `lem:passe_pgcd`, `lem:image_diamant` | ⚠ weakened | not assumed: replaced by causal convexity of `U` and `ψ(U)` (package 2, `IsCauchyInclusion.causallyConvexIn`), `Kminus_inter_Jplus_subset_of_causallyConvexIn` (the library form for a Cauchy embedding is `IsCauchyEmbedding.passe_pgcd`, `Causal/CauchyDiamond.lean:314`) |
 | `lem:cup_cap_sing`, `lem:cup_cap_BTZ` (model computations) | ⚠ weakened | not used: Sbierski's interpolation argument (`le_of_corresponds`/`lt_of_corresponds`) |
 | second countable | ⚠ weakened | model-free core: first countable; Level A: carried (`Dev`) |
 | `cor:ext_continue` for every `(p,q) ∈ C` | ✓ carried | `continuousWithinAt_update_of_corresponds`: graph pairs (`p ∈ j₁(N)`, `q = ψ p`) by `corresponds_iff_eq_of_mem`, no pair outside `closure U` (`mem_closure_of_corresponds`), boundary pairs below |
 | `cor:ext_continue`, `cor:model_corresponding`: the paper's proof via `lem:corresponding_K` | ✓ carried | the statements are proved via A3 (`germExt_future`/`germExt_past`), not via the editorial proof (see SCOPE); no `lem:Sigma_separe` needed |
-| past side (`K⁺`, `J⁻(Σ)`) | ✓ carried | `corresponding_K_past`: `K⁺ = I⁺` at every point (BTZ included) — the bundle is not time-symmetric (R4), the core is applied to `.dual` with `Sing = ∅` |
+| past side (`K⁺`, `J⁻(Σ)`) | ✓ carried | `corresponding_K_past`: `K⁺ = I⁺` at every point (BTZ included) — the A2 fields are not time-symmetric (R4), the core is applied to `.dual` with `Sing = ∅` |
 
 ## SCOPE (disclosed)
 
@@ -180,8 +183,8 @@ omit [T2Space N] [ConnectedSpace N] [SecondCountableTopology N] in
 theorem causallyConvexIn (h : CGHDData 𝔊 s t U ψ S) :
     (𝔊.causality s).CausallyConvexIn (U : Set M) ⊤ :=
   IsCauchyInclusion.causallyConvexIn ⟨le_top, h.ghOn, h.gh, S, h.subset, h.cauchyOn, h.cauchy⟩
-    (𝔊.singularFlatAxioms s).causallyArcConnected
-    (Causality.curvesExtendOn_top.2 (𝔊.curvesExtend s h.gh))
+    (𝔊.causallyArcConnected s h.gh)
+    (Causality.curvesExtendOn_top.2 (Causality.curvesExtend_of_t1_secondCountable _))
 
 omit [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] in
 /-- `ψ(U)` is causally convex in `N`. -/
@@ -189,8 +192,8 @@ theorem causallyConvexIn' (h : CGHDData 𝔊 s t U ψ S) :
     (𝔊.causality t).CausallyConvexIn (h.V : Set N) ⊤ :=
   IsCauchyInclusion.causallyConvexIn
     ⟨le_top, h.ghOn', h.gh', ψ '' S, image_mono h.subset, h.cauchyOn', h.cauchy'⟩
-    (𝔊.singularFlatAxioms t).causallyArcConnected
-    (Causality.curvesExtendOn_top.2 (𝔊.curvesExtend t h.gh'))
+    (𝔊.causallyArcConnected t h.gh')
+    (Causality.curvesExtendOn_top.2 (Causality.curvesExtend_of_t1_secondCountable _))
 
 /-- **The pair `ψ : U → ψ(U)` with its inverse** (`Geometry.isMor_inv`): relations of `M` between
 points of `U` are those of `N` between their images — by causal convexity of `U` and `ψ(U)`
@@ -199,8 +202,8 @@ theorem isCorrPair [Nonempty M] (h : CGHDData 𝔊 s t U ψ S) :
     IsCorrPair (𝔊.causality s) (𝔊.causality t) U h.V ψ (invFunOn ψ U) := by
   have hE := 𝔊.isEMorphismOn_of_isMor h.isMor
   have hE' := 𝔊.isEMorphismOn_of_isMor (𝔊.isMor_inv h.isMor h.injOn)
-  have hA := 𝔊.singularFlatAxioms s
-  have hA' := 𝔊.singularFlatAxioms t
+  have hA := 𝔊.causallyArcConnected s h.gh
+  have hA' := 𝔊.causallyArcConnected t h.gh'
   have hl := h.injOn.leftInvOn_invFunOn
   have hmaps : MapsTo ψ U h.V := fun z hz => ⟨z, hz, rfl⟩
   refine
@@ -213,15 +216,15 @@ theorem isCorrPair [Nonempty M] (h : CGHDData 𝔊 s t U ψ S) :
       le_iff := fun x hx y hy => ⟨fun hxy => ?_, fun hxy => ?_⟩
       lt_iff := fun x hx y hy => ⟨fun hxy => ?_, fun hxy => ?_⟩ }
   · exact (𝔊.causality t).le_mono le_top (hE.map_le U h.V le_rfl hmaps
-      (Causality.le_of_causallyConvexIn_of_le hA.causallyArcConnected h.causallyConvexIn
+      (Causality.le_of_causallyConvexIn_of_le hA h.causallyConvexIn
         subset_rfl le_top hx hy hxy))
-  · have hV' := Causality.le_of_causallyConvexIn_of_le hA'.causallyArcConnected
+  · have hV' := Causality.le_of_causallyConvexIn_of_le hA'
       h.causallyConvexIn' subset_rfl le_top (hmaps hx) (hmaps hy) hxy
     have := hE'.map_le h.V ⊤ le_rfl (fun _ _ => trivial) hV'
     rwa [hl hx, hl hy] at this
   · exact (𝔊.causality t).lt_mono le_top (hE.map_lt U h.V le_rfl hmaps
-      (Causality.lt_of_causallyConvexIn hA.causallyArcConnected h.causallyConvexIn hx hy hxy))
-  · have hV' := Causality.lt_of_causallyConvexIn hA'.causallyArcConnected
+      (Causality.lt_of_causallyConvexIn hA h.causallyConvexIn hx hy hxy))
+  · have hV' := Causality.lt_of_causallyConvexIn hA'
       h.causallyConvexIn' (hmaps hx) (hmaps hy) hxy
     have := hE'.map_lt h.V ⊤ le_rfl (fun _ _ => trivial) hV'
     rwa [hl hx, hl hy] at this
@@ -230,53 +233,73 @@ end CGHDData
 
 variable [T2Space M] [ConnectedSpace M] [SecondCountableTopology M]
 
-/-- **The future `K`-calculus of an admissible globally hyperbolic spacetime** (A2, the corrected
-bundle: `prop:K_calcul`, `prop:K_densite_sing`, `prop:GH_Jferme`), with `lem:Sigma_separe`'s
-neighbourhood clause derived from A2 (`Jplus_mem_nhds_of_isCauchySurface`: `curvesExtend`,
-`causallyArcConnected`, `K_densite_sing`, `isCompact_Jminus_inter_Jplus`). -/
+variable (𝔊) in
+/-- **`K^±(x)` is dense in `J^±(x)`** (`prop:K_densite_sing`) on an admissible globally hyperbolic
+spacetime, from the A2 fields (`Causal.CBG.SingularPast`). -/
+theorem Geometry.K_dense (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic) (x : M) :
+    (𝔊.causality s).Jplus ⊤ {x} ⊆ closure ((𝔊.causality s).Kplus ⊤ {x}) ∧
+      (𝔊.causality s).Jminus ⊤ {x} ⊆ closure ((𝔊.causality s).Kminus ⊤ {x}) :=
+  ⟨(𝔊.stronglyTarentinFuture s hG).Jplus_subset_closure_Kplus (𝔊.pushUp s hG) x,
+    (𝔊.kPastDense s hG).Jminus_subset_closure_Kminus (𝔊.pushUp s hG)
+      (𝔊.stronglyTarentinPast s hG) (𝔊.kPast s hG) x⟩
+
+variable (𝔊) in
+/-- **`K^±` is monotone** (`prop:K_monotone`) on an admissible globally hyperbolic spacetime, from
+the A2 fields (`Causal.CBG.SingularPast`). -/
+theorem Geometry.K_monotone (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic) {p q : M}
+    (hqp : (𝔊.causality s).le ⊤ q p) :
+    (𝔊.causality s).Kminus ⊤ {q} ⊆ (𝔊.causality s).Kminus ⊤ {p} ∧
+      (𝔊.causality s).Kplus ⊤ {p} ⊆ (𝔊.causality s).Kplus ⊤ {q} :=
+  ⟨(𝔊.kPastDense s hG).Kminus_subset_of_le hG.1 (𝔊.pushUp s hG) (𝔊.stronglyTarentinPast s hG)
+      (𝔊.chronalPastEmpty s hG) (𝔊.kPast s hG) hqp,
+    (𝔊.stronglyTarentinFuture s hG).Kplus_subset_of_le (𝔊.pushUp s hG) hqp⟩
+
+/-- **The future `K`-calculus of an admissible globally hyperbolic spacetime** (the A2 fields:
+`prop:K_calcul`, `prop:K_densite_sing`, `prop:GH_Jferme`), with `lem:Sigma_separe`'s
+neighbourhood clause derived from A2 (`Jplus_mem_nhds_of_isCauchySurface`:
+`causallyArcConnected`, `Geometry.K_dense`, `isCompact_Jminus_inter_Jplus`; curves extend by
+`Causality.curvesExtend_of_t1_secondCountable`). -/
 theorem kSide_future (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic) {S : Set M}
     (hS : (𝔊.causality s).IsCauchySurface S) :
     KSide (𝔊.causality s) S (𝔊.sing s 0) := by
-  have h := 𝔊.singularFlatAxioms s
   have hsep : ∀ y ∈ (𝔊.causality s).Jplus ⊤ S \ S, (𝔊.causality s).Jplus ⊤ S ∈ 𝓝 y :=
-    fun y hy => Causality.Jplus_mem_nhds_of_isCauchySurface hG.1 h.causallyArcConnected
-      (𝔊.curvesExtend s hG) hS (fun x => (h.K_densite_sing x).2)
+    fun y hy => Causality.Jplus_mem_nhds_of_isCauchySurface hG.1 (𝔊.causallyArcConnected s hG)
+      (Causality.curvesExtend_of_t1_secondCountable _) hS (fun x => (𝔊.K_dense s hG x).2)
       (𝔊.isCompact_Jminus_inter_Jplus s hG S hS) hy
   exact
-    { pushUp := h.pushUp
+    { pushUp := 𝔊.pushUp s hG
       causal := hG.1
-      isClosed_Jplus := hG.isClosed_Jplus_singleton h.tarentin
-      isClosed_Jminus := hG.isClosed_Jminus_singleton h.tarentin
-      Kminus_reg := fun x hx => h.pushUp.Kminus_eq_Iminus ((h.mem_Zminus_iff x).2 hx)
-      mem_Zminus := fun x hx => (h.mem_Zminus_iff x).2 hx
-      Kminus_sing := fun x hx => Causality.Kminus_eq_Jminus_diff hG.1 (h.singularPastAt x hx)
-      Iminus_sing := fun x hx => h.Iminus_eq_empty x hx
-      dense := fun x => (h.K_densite_sing x).2
+      isClosed_Jplus := hG.isClosed_Jplus_singleton (𝔊.tarentin s hG)
+      isClosed_Jminus := hG.isClosed_Jminus_singleton (𝔊.tarentin s hG)
+      Kminus_reg := fun x hx => (𝔊.pushUp s hG).Kminus_eq_Iminus (𝔊.stronglyTarentinPast s hG x hx)
+      mem_Zminus := 𝔊.stronglyTarentinPast s hG
+      Kminus_sing := 𝔊.kPast s hG
+      Iminus_sing := 𝔊.chronalPastEmpty s hG
+      dense := fun x => (𝔊.K_dense s hG x).2
       separates := hsep
       isCompact := 𝔊.isCompact_Jplus_inter_Jminus s hG S hS }
 
-/-- **The past `K`-calculus** (no time reversal of the bundle: at every point, BTZ included,
-`K⁺ = I⁺` and `p ∈ Z⁺`, `SingularFlatAxioms.mem_Zplus`), read as the future `K`-calculus of
+/-- **The past `K`-calculus** (no time reversal of the A2 fields: at every point, BTZ included,
+`K⁺ = I⁺` and `p ∈ Z⁺`, `Geometry.stronglyTarentinFuture`), read as the future `K`-calculus of
 the time-reversed causality with no singular point. `lem:Sigma_separe` for `J⁻` is derived
 from A2 (`Jminus_mem_nhds_of_isCauchySurface`, `isCompact_Jplus_inter_Jminus`, `K⁺` density). -/
 theorem kSide_past (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic) {S : Set M}
     (hS : (𝔊.causality s).IsCauchySurface S) :
     KSide (𝔊.causality s).dual S ∅ := by
-  have h := 𝔊.singularFlatAxioms s
   have hsep : ∀ y ∈ (𝔊.causality s).Jminus ⊤ S \ S, (𝔊.causality s).Jminus ⊤ S ∈ 𝓝 y :=
-    fun y hy => Causality.Jminus_mem_nhds_of_isCauchySurface hG.1 h.causallyArcConnected
-      (𝔊.curvesExtend s hG) hS (fun x => (h.K_densite_sing x).1)
+    fun y hy => Causality.Jminus_mem_nhds_of_isCauchySurface hG.1 (𝔊.causallyArcConnected s hG)
+      (Causality.curvesExtend_of_t1_secondCountable _) hS (fun x => (𝔊.K_dense s hG x).1)
       (𝔊.isCompact_Jplus_inter_Jminus s hG S hS) hy
   exact
-    { pushUp := Causality.dual_pushUp.2 h.pushUp
+    { pushUp := Causality.dual_pushUp.2 (𝔊.pushUp s hG)
       causal := Causality.dual_isCausal.2 hG.1
-      isClosed_Jplus := hG.isClosed_Jminus_singleton h.tarentin
-      isClosed_Jminus := hG.isClosed_Jplus_singleton h.tarentin
-      Kminus_reg := fun x _ => h.pushUp.Kplus_eq_Iplus (h.mem_Zplus x)
-      mem_Zminus := fun x _ => h.mem_Zplus x
+      isClosed_Jplus := hG.isClosed_Jminus_singleton (𝔊.tarentin s hG)
+      isClosed_Jminus := hG.isClosed_Jplus_singleton (𝔊.tarentin s hG)
+      Kminus_reg := fun x _ => (𝔊.pushUp s hG).Kplus_eq_Iplus (𝔊.stronglyTarentinFuture s hG x)
+      mem_Zminus := fun x _ => 𝔊.stronglyTarentinFuture s hG x
       Kminus_sing := fun x hx => absurd hx (notMem_empty x)
       Iminus_sing := fun x hx => absurd hx (notMem_empty x)
-      dense := fun x => (h.K_densite_sing x).1
+      dense := fun x => (𝔊.K_dense s hG x).1
       separates := hsep
       isCompact := 𝔊.isCompact_Jminus_inter_Jplus s hG S hS }
 
@@ -347,7 +370,7 @@ variable [SecondCountableTopology N]
 /-- `cor:ext_continue` (`ETT.tex:2144`) **via A3**: at a corresponding boundary point, `ψ`
 extends to a structure morphism `φ` near `p` with `φ p = q`, and `ψ(x) → q` as `x → p` in `U`.
 Both time directions: `p ∈ J⁺(S)` (`germExt_future`) or `p ∈ J⁻(S)` (`germExt_past`), one of
-which always holds (`mem_Jplus_union_Jminus_of_isCauchySurface`, curves extending, A2). -/
+which always holds (`mem_Jplus_union_Jminus_of_isCauchySurface`, curves extending). -/
 theorem ext_continue (h : CGHDData 𝔊 s t U ψ S) {p : M} {q : N} (hp : p ∈ frontier (U : Set M))
     (hc : Corresponds (U : Set M) ψ p q) :
     ∃ (O : Opens M) (φ : M → N), p ∈ O ∧ 𝔊.IsMor s t O φ ∧ φ p = q ∧
@@ -355,7 +378,7 @@ theorem ext_continue (h : CGHDData 𝔊 s t U ψ S) {p : M} {q : N} (hp : p ∈ 
   have hcl := corresponds_iff_mapClusterPt.1 hc
   obtain ⟨O, φ, hpO, hφ, hφp, heq⟩ : ∃ (O : Opens M) (φ : M → N), p ∈ O ∧ 𝔊.IsMor s t O φ ∧
       φ p = q ∧ EqOn φ ψ (O ⊓ U : Opens M) := by
-    rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (𝔊.curvesExtend s h.gh)
+    rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (Causality.curvesExtend_of_t1_secondCountable _)
       h.cauchy p with hpS | hpS
     · exact 𝔊.germExt_future s t U ψ S h.isMor h.injOn h.gh h.gh' h.ghOn h.ghOn' h.subset
         h.cauchy h.cauchyOn h.cauchy' h.cauchyOn' p q hp hpS hcl

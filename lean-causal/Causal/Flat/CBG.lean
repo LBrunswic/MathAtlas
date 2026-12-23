@@ -50,7 +50,8 @@ rows stay partial until the singular instance discharges the model »). Cited, u
     are those of `∅`, `mem_Zminus_iff` becomes `Z⁻ = M`; push-up, `Z^±`, tarentin, causal
     arc-connectedness from `Flat/Geroch/Reach`, `Flat/TheoremBInputs`, `Flat/CauchyComplete`;
     `noIsolated` and metrizability from the charts.
-  - B3 `curvesExtend` (`flat_curvesExtend`): **without** global hyperbolicity, from the chronal
+  - `flat_curvesExtend` (the former B3 field `curvesExtend`, removed by T-abs-hoist-cbg-geometry,
+    DEC-190; kept as a lemma): **without** global hyperbolicity, from the chronal
     causal flow (`flat_hasChronalCausalFlow`, `curvesExtend_of_isCausalFlow`).
   - B3 `secondCountable_of_cauchy`: outright, `flat_secondCountableTopology` (DEC-49).
   - B3 `timeFunction` (round 2 (1)): `flat_hasTimeFunction` — the Geroch time of the admissible
@@ -390,7 +391,8 @@ theorem flat_singularFlatAxioms [T2Space M] [ConnectedSpace M] [SecondCountableT
       interior_sing := fun α _ => by simp
       massive_line := fun α _ p hp => by simp at hp }
 
-/-- **B3, `curvesExtend`, without global hyperbolicity**: a flat spacetime (T2, second countable)
+/-- **Curves extend, without global hyperbolicity** (no field asks it any more, DEC-190; on every T1,
+second countable space it is `Causality.curvesExtend_of_t1_secondCountable`): a flat spacetime (T2, second countable)
 carries a chronal causal flow (`flat_hasChronalCausalFlow`), hence `CurvesExtend`
 (`curvesExtend_of_isCausalFlow`). -/
 theorem flat_curvesExtend [T2Space M] [SecondCountableTopology M] :
@@ -709,10 +711,6 @@ noncomputable def flatModelOf (hJ₁ : FlatCompactJplusJminus d) (hJ₂ : FlatCo
     intro M _ _ _ _ _ _
     rw [chartedCausality_eq_flatCausality]
     exact flat_singularFlatAxioms
-  curvesExtend := by
-    intro M _ _ _ _ _ _ _
-    rw [chartedCausality_eq_flatCausality]
-    exact flat_curvesExtend
   isCompact_Jplus_inter_Jminus := by
     intro M _ _ _ _ _ _ hGH S hS p
     rw [chartedCausality_eq_flatCausality] at hGH hS ⊢

@@ -157,9 +157,32 @@ theorem theo_CBG [T2Space M₀] [ConnectedSpace M₀] [SecondCountableTopology M
   exact ⟨Mbar, (Dev.isCEMaximal_iff _).2 hU.isETTMaximal, hU, fun M hM =>
     hU.existsUnique_iso (((Dev.isCEMaximal_iff _).1 hM).isUniversal hU)⟩
 
+/-- **`theo:geroch_sing` (i)⇒(iii) over a geometry**: a globally hyperbolic admissible spacetime with
+the model measures has a Cauchy surface. As `SingularFlatAxioms.geroch_sing_i_imp_iii`, from the A2
+fields alone (DEC-311): the measures glue by `Geometry.K_monotone`, `J^±(p) ≠ {p}` by
+`Causal.CBG.SingularPast`. A one-point space, which the bundle excludes (`noIsolated`), is its own
+Cauchy surface. -/
+theorem Geometry.exists_isCauchySurface_of_modelMeasures (𝔊 : Geometry.{u}) {M : Type u}
+    [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M]
+    [MeasurableSpace M] [BorelSpace M] (s : 𝔊.Str M) (hGH : (𝔊.causality s).GloballyHyperbolic)
+    (hM : (𝔊.causality s).ModelMeasures) : ∃ S : Set M, (𝔊.causality s).IsCauchySurface S := by
+  rcases subsingleton_or_nontrivial M with _ | _
+  · refine ⟨univ, fun I c hc => ?_⟩
+    obtain ⟨t, ht⟩ := hc.1.nonempty
+    exact ⟨c t, ⟨⟨t, ht, rfl⟩, trivial⟩, fun y _ => Subsingleton.elim _ _⟩
+  · have hC := 𝔊.causallyArcConnected s hGH
+    obtain ⟨μm, hμm⟩ := Causality.exists_admissiblePast_of_local hC hM.past
+      fun _ _ hqp => (𝔊.K_monotone s hGH hqp).1
+    obtain ⟨μp, hμp⟩ := Causality.exists_admissibleFuture_of_local hC hM.future
+      fun _ _ hpq => (𝔊.K_monotone s hGH hpq).2
+    exact ⟨_, Causality.geroch_i_imp_iii hμp hμm (𝔊.tarentin s hGH) hC
+      ((𝔊.kPastDense s hGH).Jminus_ne_singleton (𝔊.stronglyTarentinPast s hGH) (𝔊.kPast s hGH))
+      (𝔊.stronglyTarentinFuture s hGH).Jplus_ne_singleton hGH⟩
+
 /-- **`theo:CBG` from global hyperbolicity alone, given the model measures** (the named hypothesis
 `ModelMeasures` of `prop:mesure_admissible` / `theo:geroch_sing`, kb/0012): the Cauchy surface is
-produced by `theo:geroch_sing` (i)⇒(iii) (`geroch_sing_i_imp_iii`, from A2). -/
+produced by `theo:geroch_sing` (i)⇒(iii), from the A2 fields
+(`Geometry.exists_isCauchySurface_of_modelMeasures`). -/
 theorem theo_CBG_of_modelMeasures [T2Space M₀] [ConnectedSpace M₀] [SecondCountableTopology M₀]
     [MeasurableSpace M₀] [BorelSpace M₀] (s₀ : 𝔊.Str M₀)
     (hGH : (𝔊.causality s₀).GloballyHyperbolic) (hM : (𝔊.causality s₀).ModelMeasures) :
@@ -167,7 +190,7 @@ theorem theo_CBG_of_modelMeasures [T2Space M₀] [ConnectedSpace M₀] [SecondCo
       ∀ M : Dev 𝔊.toPreGeometry s₀, M.IsCEMaximal →
         ∃! f : Mbar.carrier → M.carrier, Mbar.IsMorphism M f ∧
           ∃ g : M.carrier → Mbar.carrier, M.IsMorphism Mbar g ∧ g ∘ f = id ∧ f ∘ g = id := by
-  obtain ⟨S, hS⟩ := (𝔊.singularFlatAxioms s₀).geroch_sing_i_imp_iii hM hGH
+  obtain ⟨S, hS⟩ := 𝔊.exists_isCauchySurface_of_modelMeasures s₀ hGH hM
   exact theo_CBG s₀ hGH hS
 
 end TheoCBG

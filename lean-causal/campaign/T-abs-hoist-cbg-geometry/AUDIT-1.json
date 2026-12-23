@@ -1,0 +1,100 @@
+{
+ "target": "T-abs-hoist-cbg-geometry",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-hoist-cbg-geometry/a2-fields",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Eight fields, each weaker than the old one: asked on globally hyperbolic M only. The auditor proved in a probe that SingularFlatAxioms C sing and GloballyHyperbolic give all eight for any C and sing, so nothing new is assumed. Zminus is asked one way only (off sing0); the lost converse follows from chronalPastEmpty. All eight are consumed through kSide_future/kSide_past. Readings agree with ETT.tex:1344-1361 and :1557-1562: the empty chronological past is at BTZ points, Z+ = M everywhere, K-(p) = J-(p) minus p on sing0 with M causal. The false l.1352-1355 (DEC-64) is not used."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/curves-extend-dropped",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Fields removed from A2 and B3. Consumers use curvesExtend_of_t1_secondCountable (T1, second countable, both bound at every use). Dev.causality_curvesExtend and flat_curvesExtend keep name and type."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/level-b-moved",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Diffed against HEAD: the Level B section is unchanged except for the removed field and the singularFlatAxioms docstring; the Developments and Witnesses part of Geometry is byte-identical. All full names kept. Every file in lean-causal using the moved names builds. lean-gx/GX/BTZ/LocalModel.lean imports Causal.CBG.Geometry but is pinned to an older commit; it needs the new import at its bump."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/k-calculus",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "K_dense and K_monotone derived from the fields; the statements match prop:K_densite_sing and prop:K_monotone on GH M."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/geroch-splitting",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Derived from the A2 fields; theo_CBG_of_modelMeasures keeps its statement. The one-point case is handled apart, so noIsolated is not needed."
+  },
+  {
+   "label": "T-abs-hoist-cbg-geometry/level-b-to-a",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The eight fields are derived from LocalModel.singularFlatAxioms; flat instance rebuilt."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "make -C lean-causal check: exit 0, all gates green (replayed from the closer's build). Strict sorry 0 in 377 files; the 7 scaffold sorries are in scaffold files this change does not touch. #print axioms on cbg, exists_common_extension, maxDev_isUniversal, flatGeometry, flat_cbg_minkowski, ofLocalModelOfGermSlice, theo_CBG_of_modelMeasures, exists_isCauchySurface_of_modelMeasures, K_dense, K_monotone, singularFlatAxioms_str, Dev.causality_curvesExtend, ChronalPastEmptyOn.isClosed, both redundancy theorems and the five probe theorems: propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "layer": "Own transitive walk of the import lines: Geometry, Bound, Pgcd, Corresponding, NoCorresponding, Ppcm, Maximal, SingularPast reach none of Minkowski, Static, Flat, Model, Port, SingularFlat. There is no module Causal.CBG.Dev: Dev is a structure in Geometry. LocalModel and FromModel reach SingularFlat; ETTSection4 and ETTSubExtension reach Flat.",
+  "statements": "cbg read after the change: M0 T2, connected, second countable, globally hyperbolic, with a Cauchy surface; no hypothesis added. The closer's dump-diff.txt lists type changes only for generated declarations; the auditor read it and the full source diff, and did not regenerate the dump.",
+  "instance": "The auditor proved separately, on E0 with S = singE0 0 (the axis): T2, connected, second countable, absolutely minimal, S non-empty with empty interior, globally hyperbolic, and all eight facts, together. Not vacuous. This is one spacetime, not a Geometry: no Geometry with non-empty sing0 exists in lean-causal, as the REPORT discloses.",
+  "independence": "Probe.lean compiles. The four separations and the two redundancies hold as stated; pushUp and kPast are honestly left unsettled. densCausality is indeed not absolutely minimal (Causal.CBG.not_absolutelyMinimalOn_witness, Causal/CBG/SubExtensionAbstract.lean:738).",
+  "scope": "Only dispatched files and the campaign directory changed under lean-causal. programme/roadmap.toml differs only in three status lines (ready to active), taken as the master's."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/AbstractDev.lean:84-85; Causal/TwoPiece.lean:13-14; Causal/NestedCausalities.lean:99; Causal/LadderLocal.lean:110",
+   "what": "Docstrings made false by this change: the first three say in the present tense that Causal.CBG.Geometry imports Causal.SingularFlat, that Ppcm reaches it through Geometry, and that NoCorresponding imports a model. LadderLocal, telling of a past move, still calls Pgcd model-importing. The REPORT's stale_text_outside_my_files omits all four.",
+   "fix": "At graduation, reword each in the past tense ('until T-abs-hoist-cbg-geometry') or drop the clause; add them to the REPORT list. The files are outside the closer's write set."
+  },
+  {
+   "severity": "minor",
+   "where": "programme/ladder.toml:6376-6383, 6390, 6398, 6416; papers/sbierski-mghd/certificate/binder.toml (A2 prose); lean-causal/docs/CBG-DESIGN.md:51, 114, 129; Causal/Remarks/SingularRowsSecondCountable.lean:14, 78, 361-362",
+   "what": "Text describing the old fields ('The structures still carry both' is now false). The REPORT lists these, except line 78 of SingularRowsSecondCountable (LocalModel's field 'l.625', now Causal/CBG/LocalModel.lean:264).",
+   "fix": "Keeper, binder and master updates with the graduation commit; include line 78."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/CBG/Geometry.lean:152-154",
+   "what": "The SCOPE list of consumers omits ETTSubExtension (causallyArcConnected) and ETTSection4 (the Geroch step: K_monotone, tarentin, causallyArcConnected, kPastDense, stronglyTarentinPast, kPast, stronglyTarentinFuture).",
+   "fix": "Add the two modules to the list."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/CBG/Ppcm.lean:86",
+   "what": "'No Geometry field beyond interface round 2 is needed' now sits above a list naming fields added after round 2 (causallyArcConnected, tarentin). NoCorresponding's same sentence was reworded, this one was not.",
+   "fix": "Reword as in NoCorresponding: 'No Geometry field is asked for this package alone.'"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/CBG/SingularPast.lean:4-15",
+   "what": "The docstring contract (kb/0006, item 3) asks for the paper's sentences in a quote block; the module names five properties after ETT.tex and quotes none.",
+   "fix": "Quote ETT.tex:1347-1350 (I-(p) empty, J-(p) the half-line), rem:btz_pas_tarentin (:1359-1360) and prop:K_calcul (c)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-hoist-cbg-geometry/REPORT.json, a2-fields findings",
+   "what": "'Two of the eight fields are redundant given the others' reads as if both could go. implied_fields says correctly that only one of tarentin and kPastDense can be dropped.",
+   "fix": "Write 'either one of tarentin and kPastDense is redundant given the other seven, not both'."
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md:432 (OQ-98 (c))",
+   "what": "The code takes the reading 'fields removed', as the roadmap scope and the dispatch direct, while the row is still OPEN. The REPORT discloses it. Not a closer fault.",
+   "fix": "Master: put (c) to the author, or record in the row that the code now carries this reading."
+  }
+ ]
+}

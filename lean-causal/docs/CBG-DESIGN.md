@@ -52,6 +52,12 @@ structure Geometry where
   germExt : …  -- A3, Sbierski Lemma 3.8 / cor:ext_continue, K⁻ AND K⁺ versions (no duality)
   slice : …    -- A4, local spacelike slice through a boundary point, both time directions
 ```
+**A2 since T-abs-hoist-cbg-geometry (2026-12-23; DEC-197, DEC-311, DEC-190).** The line `axioms`
+above, and every later mention of A2's `SingularFlatAxioms` or `curvesExtend`, is history. A2 is now
+the facts the proofs consume: `causallyArcConnected`, `tarentin`, `pushUp`, `stronglyTarentinFuture`,
+`stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense` (`Causal.CBG.SingularPast`), beside
+the older fields. A model derives them from `SingularFlatAxioms` (`Causal.CBG.FromModel`).
+
 Hausdorffness of the glued space is a THEOREM (Sbierski Thm 3.13, from A1–A4; topological half:
 `Gluing.t2Space_iff_Cdist_eq_empty`, `C_eq_closure`). **Level B (local model, gx discharges):**
 model Y (Minkowski ⊕ Σ_α E_α), `G : StructureGroupoid Y`, admissible = `ChartedSpace Y M`,

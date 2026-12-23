@@ -57,7 +57,7 @@ abstract `Geometry` (DEC-60) whose singular `E₀` instance is not in this packa
 ## SCOPE (disclosed)
 
 * **What stands in for `E₀`.** An abstract `Geometry` (DEC-60). For these two rows only the
-  fields A1 (`rigid`) and A2 (`singularFlatAxioms`, `curvesExtend`, `timeFunction`) and the
+  fields A1 (`rigid`) and A2 (`causallyArcConnected`, `timeFunction`) and the
   structure laws (`isMor_*`, `restrict`, `isMor_corestrict_iff`, `absolutelyMinimalOn`) are used;
   neither A3 (`germExt_*`) nor A4 (`slice_*`), hence none of gx's BTZ obligations of
   `Geometry.ofLocalModelOfBTZ`. The flat geometry (`flatGeometry d`) inhabits every hypothesis
@@ -104,7 +104,7 @@ theorem ett_c_ext_connexe [ConnectedSpace M] [T2Space N] [ConnectedSpace N]
     (hA : IsCauchyInclusion (𝔊.causality t) hφ.rangeOpens A)
     (hB : IsCauchyInclusion (𝔊.causality t) hφ.rangeOpens B) :
     IsConnected ((A ⊓ B : Opens N) : Set N) :=
-  hφ.c_ext_connexe_of_connectedSpace hA hB (𝔊.curvesExtend t hφ.globallyHyperbolic_target)
+  hφ.c_ext_connexe_of_connectedSpace hA hB (Causality.curvesExtend_of_t1_secondCountable _)
 
 /-- **`lem:C_ext_connexe`, the proof's last sentence** (`ETT.tex:1941–1942`): for every Cauchy
 surface `Σ` of `M`, every point of `A ∩ B` lies on an inextensible causal curve of `A ∩ B` which
@@ -119,9 +119,9 @@ theorem ett_c_ext_connexe_curves [T2Space N] [ConnectedSpace N] [SecondCountable
       x ∈ c '' I ∧ (c '' I ∩ φ '' S).Nonempty) ∧
     ∀ (W : Opens N) (I : Set ℝ) (c : ℝ → N), (𝔊.causality t).CausalCurveIn W I c →
       ∀ x ∈ c '' I ∩ φ '' S, ∀ y ∈ c '' I ∩ φ '' S, x = y := by
-  have hext := 𝔊.curvesExtend t hφ.globallyHyperbolic_target
+  have hext := Causality.curvesExtend_of_t1_secondCountable (𝔊.causality t)
   refine ⟨fun x hx => hφ.exists_inextensible_inf hA hB hS hext hx, fun W I c hc => ?_⟩
-  exact hφ.eq_of_mem_image_inter hS (𝔊.singularFlatAxioms t).causallyArcConnected hext hc
+  exact hφ.eq_of_mem_image_inter hS (𝔊.causallyArcConnected t hφ.globallyHyperbolic_target) hext hc
 
 /-- **`A ∩ B` is causally convex in `N` and globally hyperbolic**, in the setting of
 `lem:C_ext_connexe` (the part of "`M → A ∩ B` is a Cauchy embedding" which is proved). -/
@@ -132,8 +132,8 @@ theorem ett_c_ext_connexe_convex [T2Space N] [ConnectedSpace N] [SecondCountable
     (hB : IsCauchyInclusion (𝔊.causality t) hφ.rangeOpens B) :
     (𝔊.causality t).CausallyConvexIn ((A ⊓ B : Opens N) : Set N) ⊤ ∧
       (𝔊.causality t).GloballyHyperbolicOn (A ⊓ B) :=
-  hφ.inf_causallyConvexIn hA hB (𝔊.singularFlatAxioms t).causallyArcConnected
-    (𝔊.curvesExtend t hφ.globallyHyperbolic_target)
+  hφ.inf_causallyConvexIn hA hB (𝔊.causallyArcConnected t hφ.globallyHyperbolic_target)
+    (Causality.curvesExtend_of_t1_secondCountable _)
 
 end CExtConnexe
 

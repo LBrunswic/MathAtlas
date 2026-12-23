@@ -106,8 +106,8 @@ the named property, which is that hypothesis (definitionally, or up to `choose` 
   Witnesses on `ℝ`: `(0, ∞)` has it at `0` (`oneSidedBoundary_Ioi_zero`), `ℝ ∖ {0}` has not
   (`not_oneSidedBoundary_compl_zero`).
 * **`HasTimeFunction.isCausal` is not here**: it is in `Causal.CurvesExtend` since
-  T-abs-hoist-time-function, which moved `Causal.Causality.HasTimeFunction` there out of the
-  model-importing `Causal.CBG.Pgcd`.
+  T-abs-hoist-time-function, which moved `Causal.Causality.HasTimeFunction` there out of
+  `Causal.CBG.Pgcd`, which then imported a model.
 * **Not restated: the witnesses of the model-importing `Causal.ChainsCurves`** —
   `Inextensible.not_forall_le_of_causallyCompact`, whose `hJm`, `hJp` are `NoCausalEndpoint`.
 * **`causallyOpen_of_pushUp` is proved here, once.** It was re-proved here while Lemma K

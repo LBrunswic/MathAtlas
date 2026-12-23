@@ -354,3 +354,4 @@ rediscover. One fact per entry.
 | [0346](entries/0346-fixed-length-docstring-budget.md) | pitfall | A fixed-length docstring rewrite is a character budget; CurvesExtend rebuilds 160 modules |
 | [0347](entries/0347-emitter-docstring-only.md) | pattern | Showing an emitter change touches docstrings only; testing a tree-conditional text |
 | [0348](entries/0348-dual-rule-coverage-script.md) | pattern | dual_rule_coverage.py: each dual key's rules are what close its own DualTest examples |
+| [0349](entries/0349-cbg-a2-consumed-facts.md) | fact | CBG's A2 fields are the consumed facts (DEC-311); removing a structure field breaks obtain patterns |

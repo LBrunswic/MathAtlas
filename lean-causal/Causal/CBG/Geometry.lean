@@ -1,16 +1,16 @@
 import Causal.SubExtension
 import Causal.CompactCauchy
 import Causal.PushoutCausal
-import Causal.SingularFlat
+import Causal.CBG.SingularPast
 import Causal.GXStructure
-import Mathlib.Geometry.Manifold.LocalInvariantProperties
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 
 /-!
-# The geometry interface of the CBG campaign: Level A, Level B, developments
+# The geometry interface of the CBG campaign: Level A, developments
 
 Package WP-36a-CBGGeometry, design `docs/CBG-DESIGN.md` §1–§2 (the interface, **gated**: reviewed by
-the gx session before any package builds on it). No paper label is marked. Cited, unmarked:
+the gx session before any package builds on it). **ETT layer**: Level B, the `LocalModel`, is in
+`Causal.CBG.LocalModel` (T-abs-hoist-cbg-geometry). No paper label is marked. Cited, unmarked:
 `theo:CBG` — `ETT.tex:1884`, `rem:CBG_analytique` — `ETT.tex:1903`, `rem:CBG_manquant` —
 `ETT.tex:2343`, `def:common_sub_extension` — `ETT.tex:1914`; thesis `theo:Cauchy_ext`
 (`these.tex:6287`), `prop:GX_liouville` (`these.tex:1476`), `prop:isom` (`these.tex:4332`);
@@ -65,8 +65,8 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
 | Liouville on the regular part (`prop:GX_liouville`) | ⚠ added: `LocalModel.localUnique_reg` (B2 on a fully regular component, values in a fully regular component) + `regularChart` — not a thesis definition; true for gx's `𝕄 ⊕ Σ_α 𝔼_α` and for `Minkowski d` |
 | manifolds Hausdorff, connected (`these.tex:1357`, `5729`) | ✓ `Dev` carriers `T2Space`, `ConnectedSpace` |
 | second countable (`these.tex:1357`, `rem:CBG_manquant` (i)) | ✓ carried (gx review C2): `Dev` carriers `SecondCountableTopology`; the A2/B3 fields assume it, and since interface round 3 so do A3 (`germExt_*`: `M` and `N`) and A4 (`slice_*`: `M`); ⚠ added obligation `secondCountable_of_cauchy` (GH + SC Cauchy surface ⇒ SC), for `M̄` (package 10) |
-| `defi:causal_E0`: $I^+(p)=J^+(p)\setminus\sing_0$ (`ETT.tex:1352–1355`) | ✗ **false in `E₀`** (gx review C1, radial null ray): corrected in the strict library (DEC-64), `BTZAxioms.Iplus_of_lt`; A2/B3 ask the library's `SingularFlatAxioms`; `K_monotone`, `K_densite_sing`, `K_ordre` proved there from it — finding |
-| `CurvesExtend` | ⚠ restricted (gx review C3): on globally hyperbolic `M` only, the only use (§3.1 on developments) |
+| the causal facts of `𝔼≥0`-manifolds (`defi:causal_E0`, `ETT.tex:1344`; `prop:K_calcul`, `prop:K_densite_sing`) | ⚠ weakened (DEC-197, DEC-311): Level A asks **only the consequences the CBG proofs consume**, each its own A2 field (`causallyArcConnected`, `tarentin`, `pushUp`, `stronglyTarentinFuture`, `stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense`), on globally hyperbolic `M`; the bundle `SingularFlatAxioms` (corrected, DEC-64: `Iplus_of_lt`) is not a hypothesis of CBG, it is Level B's field B3, from which `CBG/FromModel` derives them |
+| curves extend | ✓ no field (DEC-190): a theorem on T1, second countable spaces, `Causality.curvesExtend_of_t1_secondCountable` (`Causal.CurvesExtendSecondCountable`), used directly by the CBG proofs; the A2 and B3 fields `curvesExtend` are removed |
 | `M₀` globally hyperbolic (`theo:CBG`, `ETT.tex:1885`; `theo:Cauchy_ext`, `these.tex:6288`) | ⚠ strengthened: `cbg` (stated and proved in `CBG/Maximal`) also assumes a Cauchy surface `S` (the library's `GloballyHyperbolic`, `Causal/Properties.lean:144`, is causal + compact diamonds and gives none; without one no `Dev` exists); recoverable at the singular flat instance via `theo:geroch_sing` (`ETT.tex:1771`, DEC-18), never for an abstract `Geometry` |
 | Sbierski Lemma 3.8 (extension at corresponding points, Def 3.5) | A3 `germExt_future`/`germExt_past`: `MapClusterPt q (𝓝[U] p) ψ` is Def 3.5 |
 | "maximal" | DEC-59: `Dev.IsUniversal` (Sbierski); `Dev.IsETTMaximal` the ETT form, equivalent given `cbg` (`CBG/Maximal`) |
@@ -145,18 +145,19 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
   embeddings, then `isEMorphismOn_of_isMor`, `absolutelyMinimalOn` and `LocalIsomorphism.unique` —
   is a **planned lemma** of package 4 (`Pgcd`, restrict) and package 7 (`Ppcm`, glue).
 * `Dev` carriers are types (open subsets as subtypes, `restrict`): a development is an object.
-* **gx review (`lean-gx/campaign/WP-28-scope/CBG-REVIEW.md`), changes applied.** C1: A2/B3 ask
-  the corrected bundle (the former `Iplus_eq` is false in `E₀`), since DEC-64 the strict library's
-  own `SingularFlatAxioms` (field `Iplus_of_lt`; the file's former copy `SingularFlatAxiomsCorr`
-  is deleted); C2: second countability a hypothesis (`Dev.sc`, binders on A2/B3) plus the field
-  `secondCountable_of_cauchy`; C3: `curvesExtend` on GH `M`; C4: `localUnique_sing` kept strong.
-  **Design §3 against C1**: the false implication reaches §3 only through the K± calculus —
-  step 4 (Prop 3.7 = `lem:corresponding_K`, via `K_ordre`/`K_monotone`; Lemma 3.9 via the Geroch
-  time, whose admissible measures `SingularGeroch.mesure_admissible` take `K_monotone`) and,
-  through the Geroch time, C3's `curvesExtend_of_timeFunction` (step 1). `Iplus_of_lt` suffices
-  for all three: `SingularFlatAxioms.K_monotone`, `.K_densite_sing`, `.K_ordre` are proved in
-  the strict library from it (DEC-64), and `SingularGeroch.mesure_admissible` takes the corrected
-  `K_monotone` as it stands. Steps 2, 3, 5, 6, 7 never used `Iplus_eq`.
+* **A2 since T-abs-hoist-cbg-geometry (DEC-197, DEC-311, DEC-190).** The former A2 fields
+  `singularFlatAxioms` and `curvesExtend` are gone; the module imports no model. gx review, applied:
+  C1 is Level B's (B3 asks the corrected bundle, DEC-64); C2: second countability a hypothesis, and
+  the field `secondCountable_of_cauchy`; C4: `localUnique_sing` kept strong.
+  Consumers: `CBG/Pgcd` (`causallyArcConnected`), `CBG/Corresponding` (all eight, through
+  `kSide_future`/`kSide_past`), `CBG/NoCorresponding` (the monotony of `K^±`, Lemma 3.11),
+  `CBG/Ppcm` (`tarentin`, density of `K^±`), `CBG/ETTSubExtension` (`causallyArcConnected`),
+  `CBG/ETTSection4` (Geroch's Cauchy surface). The monotony of `K^±` and the density of `K⁺` are
+  derived there (`Geometry.K_monotone`, `Geometry.K_dense`, `CBG/Corresponding`), not asked.
+  The A2 fields are **not independent** (`CBG/SingularPast`): each of `tarentin` and `kPastDense`
+  follows from the other and the remaining ones (`Causality.tarentin_of_KPastDenseOn`,
+  `KPastDenseOn.of_tarentin`), and `timeFunction` from `tarentin`
+  (`Causality.GloballyHyperbolic.hasTimeFunction`). They are kept, being what the proofs consume.
 * **Size bound (§3.6) consistency**: every `Dev` carrier is SC and T2, hence T0 and of cardinality
   `≤ 𝔠`, so it embeds in `Set ℕ` as the design's `SmallDev` needs; the glued `M̄` re-enters `Dev`
   by `secondCountable_of_cauchy` (its Cauchy surface is the image of `M₀`'s, SC as a subspace of
@@ -171,17 +172,6 @@ namespace Causal
 open Set Topology Filter Function TopologicalSpace
 
 universe u
-
-/-! ### The singular flat bundle (gx review C1, DEC-64)
-
-The corrected bundle this file used to carry (`BTZAxiomsCorr`, `SingularFlatAxiomsCorr`, the
-library's with `Iplus_eq` replaced by `Iplus_of_lt`) **graduated into the strict library** under
-DEC-64 (2026-11-02): `Causality.BTZAxioms` (`Causal/SingularFlat.lean`) now has the field
-`Iplus_of_lt` (`p < p′` on the BTZ line ⇒ `J⁺(p′) ∖ sing₀ ⊆ I⁺(p)`) in place of the false
-`Iplus_eq` (`I⁺(p) = J⁺(p) ∖ sing₀`, refuted in `E₀` by the radial null ray, see the library's
-SCOPE), and `SingularFlatAxioms.K_monotone`, `.K_densite_sing`, `.K_ordre` are proved there from it
-with their statements unchanged. A2/B3 ask the library bundle `SingularFlatAxioms` directly; the
-corrected structures, their bridges `toCorr` and their duplicated `K` lemmas are deleted. -/
 
 namespace CBG
 
@@ -288,34 +278,45 @@ structure Geometry extends PreGeometry.{u} where
   isMor_sing : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] {s : Str M}
     {t : Str N} {W : Opens M} {f : M → N}, IsMor s t W f → ∀ {x : M}, x ∈ W → ∀ {α : ℝ},
     0 ≤ α → (x ∈ sing s α ↔ f x ∈ sing t α)
-  /-- **A2**: the causal facts of `𝔼≥0`-manifolds, in the **corrected** bundle
-  `SingularFlatAxioms` (gx review C1, DEC-64: the former field `BTZAxioms.Iplus_eq` is false in
-  `E₀` and is replaced by `Iplus_of_lt` in the strict library). Second countability is a **hypothesis** (gx review
-  C2: it is part of the definition of a singular manifold, gx
-  `def:singular_manifold_locally_connected`, `these.tex:1357`, not a theorem; R2), so the
-  bundle's `secondCountable` field is free. §3.1–§3.6. -/
-  singularFlatAxioms : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M), (causality s).SingularFlatAxioms (sing s)
-  /-- **A2**: `CurvesExtend`, on **globally hyperbolic** `M` only (gx review C3: the proof consumes
-  it on developments, which are GH, and there `curvesExtend_of_timeFunction`,
-  `Causal/CurvesExtend.lean:423`, discharges it from a continuous time function strictly
-  increasing along `≤`, e.g. the Geroch time of `SingularGeroch`, whose `K_monotone` input survives
-  C1 by `SingularFlatAxioms.K_monotone`, DEC-64). §3.1 (re-routing around `exists_mem_image_inf`). -/
-  curvesExtend : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+  /-- **A2, causal arc-connectedness** (`cor:massA_cac`). Each A2 fact is asked of a **globally
+  hyperbolic** admissible `M` (T2, connected, second countable), its only use. §3.1–§3.6. -/
+  causallyArcConnected : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
-    (causality s).CurvesExtend
-  /-- **A2, a time function on every globally hyperbolic admissible spacetime** (design §6,
-  interface round 2 (1), ACCEPTED by gx 2026-11-01): a continuous `T : M → ℝ` strictly increasing
-  along `≤`. The conclusion is, verbatim, the body of `Causality.HasTimeFunction` (`Causal.CurvesExtend`,
-  defined there, downstream of this file; the two are definitionally equal, so
-  `𝔊.timeFunction s hGH : (𝔊.causality s).HasTimeFunction` and
-  `fun s hGH => 𝔊.timeFunction s hGH : 𝔊.HasTimeFunctions` (`CBG/Maximal`) typecheck as they are).
-  It is weaker than `Causality.IsTimeFunction` (`Causal/Morphism.lean`) and is the hypothesis form
-  of `curvesExtend_of_timeFunction` (`Causal/CurvesExtend.lean:423`). §3.2 (Sbierski
-  Lemma 3.3, `IsCGHD.injOn`: MCGHD morphisms injective), hence §3.3, §3.5, §3.7. Discharge: flat,
-  the Geroch time of admissible measures (`Flat/GerochFlat`); `E₀`, `SingularGeroch` (its
-  `K_monotone` input: `SingularFlatAxioms.K_monotone`, DEC-64). Gives `LocalModel.timeFunction` at
-  Level B. -/
+    (causality s).CausallyArcConnected
+  /-- **A2, tarentin** (`rem:sing_tarentin`): closed `≤` and `J^±(x)`. §3.4, §3.5. -/
+  tarentin : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
+    (causality s).Tarentin
+  /-- **A2, push-up** (`cor:pushup_sing`). §3.4 (the `K^±`-calculus). -/
+  pushUp : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
+    (causality s).PushUp
+  /-- **A2**, `Z⁺ = M` (`rem:btz_pas_tarentin`). §3.4 (`K⁺ = I⁺`; Lemma 3.11). -/
+  stronglyTarentinFuture : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
+    (causality s).StronglyTarentinFuture
+  /-- **A2**, `Z⁻ ⊇ M ∖ sing₀` (`rem:btz_pas_tarentin`). §3.4 (`K⁻ = I⁻` off `sing₀`). -/
+  stronglyTarentinPast : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
+    (causality s).StronglyTarentinPastOff (sing s 0)
+  /-- **A2**, `I⁻(p) = ∅` on `sing₀` (`defi:causal_E0`). §3.4 (`lem:corresponding_K`). -/
+  chronalPastEmpty : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
+    (causality s).ChronalPastEmptyOn (sing s 0)
+  /-- **A2**, `K⁻(p) = J⁻(p) ∖ {p}` on `sing₀` (`prop:K_calcul` (c)). §3.4. -/
+  kPast : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
+    (causality s).KPastOn (sing s 0)
+  /-- **A2**, `sing₀ ∩ J⁻(x) ⊆ closure K⁻(x)` (`prop:K_densite_sing`). §3.4, §3.5. -/
+  kPastDense : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
+    (causality s).KPastDenseOn (sing s 0)
+  /-- **A2, a time function on every globally hyperbolic admissible spacetime** (design §6, round 2
+  (1), gx 2026-11-01): a continuous `T : M → ℝ` strictly increasing along `≤`, the body of
+  `Causality.HasTimeFunction` (`Causal.CurvesExtend`), definitionally: `𝔊.timeFunction s hGH` is a
+  `(𝔊.causality s).HasTimeFunction`. Weaker than `Causality.IsTimeFunction`. §3.2 (Sbierski Lemma
+  3.3, `IsCGHD.injOn`), hence §3.3, §3.5, §3.7. Derived from `LocalModel.timeFunction` at Level B.
+  Implied by `tarentin` (`Causality.GloballyHyperbolic.hasTimeFunction`, `LevinTimeFunction`). -/
   timeFunction : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     [SecondCountableTopology M] (s : Str M), (causality s).GloballyHyperbolic →
     ∃ T : M → ℝ, Continuous T ∧ ∀ x y, (causality s).le ⊤ x y → x ≠ y → T x < T y
@@ -408,335 +409,6 @@ theorem IsMor.restrict {s : 𝔊.Str M} {t : 𝔊.Str N} {W : Opens M} {f : M �
   𝔊.isMor_comp hf (𝔊.isMor_val s W) (fun x _ => x.2)
 
 end Geometry
-
-/-! ### Level B: a local model -/
-
-section Charted
-
-variable {Y : Type u} [TopologicalSpace Y]
-
-/-- The causality generated by an atlas (`these.tex:5729`: « munie de la causalité engendrée par
-son $X_A$-atlas »): the generated causality (`theo:causalite_engendre`) of the transports of `D`
-along the preferred charts. -/
-noncomputable def chartedCausality (D : Causality Y) (M : Type u) [TopologicalSpace M]
-    [ChartedSpace Y M] : Causality M :=
-  Causality.generated (fun x : M => chartSource (chartAt Y x))
-    (fun x => ⟨x, mem_chart_source Y x⟩) (fun x => D.chartTransport (chartAt Y x))
-
-/-- `sing_α(M)` read through the preferred chart (`these.tex:3149–3152`). -/
-def chartedSing (singY : ℝ → Set Y) (M : Type u) [TopologicalSpace M] [ChartedSpace Y M]
-    (α : ℝ) : Set M :=
-  {x | chartAt Y x x ∈ singY α}
-
-end Charted
-
-/-- **Level B: a local model** (design §2; the thesis's `(G, X, X_A)`, `these.tex:3027–3070`).
-The model space `Y` (for gx: `𝕄 ⊕ Σ_α 𝔼_α`; flat: `Minkowski d`), the groupoid `G` of the
-`X_A`-morphisms between open subsets of `Y` — near a singular point the restrictions of the model
-automorphisms `G_α = Aut(X_α)` (`these.tex:3053`), on the regular part the `(G,X)`-morphisms (the
-atlas transitions of `these.tex:3048–3050`) — the causality and singular loci of `Y`; the admissible
-spacetimes are `ChartedSpace Y M`, `HasGroupoid M G`, Hausdorff, connected, second
-countable (`Dev`; gx review C2). Morphisms are
-`LiftPropOn G.IsLocalStructomorphWithinAt` (`LocalModel.IsMor`), the thesis's `X_A`-morphisms
-(`these.tex:3173`). -/
-structure LocalModel where
-  /-- The model space. -/
-  Y : Type u
-  [topY : TopologicalSpace Y]
-  /-- The groupoid of `X_A`-morphisms between open subsets of `Y` (the transitions of an
-  `X_A`-atlas, `these.tex:3048–3050`). -/
-  G : StructureGroupoid Y
-  /-- `G` is closed under restriction: open subsets inherit the structure (`restrict`), and
-  `IsLocalStructomorphWithinAt` is a local invariant property. §3.3. -/
-  [closedUnderRestriction : ClosedUnderRestriction G]
-  /-- The causality of the model (`defi:causal_Ealpha`, `defi:causal_E0`). -/
-  causalityY : Causality Y
-  /-- The singular loci of the model, `sing_α(Y)` (`these.tex:3149`). -/
-  singY : ℝ → Set Y
-  /-- `Y` is locally connected (Minkowski space, the `𝔼_α`). The open–closed argument deriving A1
-  from B1 needs connected chart neighbourhoods; so does A3 (one element of `G` on a connected
-  piece of `U` near `p`). §3.1, §3.4. -/
-  [locallyConnected : LocallyConnectedSpace Y]
-  /-- **Round 4 (1), gx-agreed 2026-11-02: the model is Hausdorff** (Minkowski space and gx's
-  `𝕄 ⊕ Σ_α 𝔼_α` are metric). Used by A3 (`CBG/FromModel`, `germ_ext_reg`, `germ_ext_nonBTZ`):
-  the element `e ∈ G` that B2 gives on a connected piece and the chart at `q` both carry `ψ`'s
-  germ to a limit at the chart image of `p`, so `e (κ p) = κ' q` is uniqueness of limits in `Y`;
-  and the extension of an agreement from the regular part of a piece to the whole piece. -/
-  [t2Y : T2Space Y]
-  /-- **B1, rigidity of `G`** (analyticity of `(G,X)`, `these.tex:1185–1192`: « deux éléments
-  $g_1,g_2$ de $G$ sont égaux si et seulement si les restrictions […] à $\U$ sont égales »):
-  elements of `G` agreeing on a non-empty open subset of a connected open set agree on it. Gives
-  A1 (`prop:GX_liouville`, `these.tex:1476`) with `locallyConnected`. -/
-  rigid : ∀ e ∈ G, ∀ e' ∈ G, ∀ U : Set Y, IsOpen U → IsPreconnected U → U ⊆ e.source →
-    U ⊆ e'.source → ∀ O ⊆ U, IsOpen O → O.Nonempty → EqOn e e' O → EqOn e e' U
-  /-- **B2 at a singular point: the model family is analytic** (`def:analytique`,
-  `these.tex:3335–3340`: « pour tout ouvert connexe $\U$ voisinage d'un point singulier, tout
-  $(G,X)$-morphisme $f:\reg(\U)\rightarrow\reg(Y)$ est la restriction d'un automorphisme de
-  $Y$ »; for `𝔼≥0`, `prop:isom`, `these.tex:4332`, with the injectivity « nécessaire »,
-  `these.tex:4426`). `U` is a connected open set meeting `sing_{α₀}` at `y₀`; `f` is an injective
-  local `G`-structomorphism on `reg(U)` **into the same model** — `MapsTo f reg(U)` the connected
-  component of `y₀`, the thesis's $\reg(Y)$ with $Y$ the model of `y₀` (in gx's
-  `Y = 𝕄 ⊕ Σ_α 𝔼_α`, the component `𝔼_{α₀}`). Conclusion: `f` is the restriction of one element of
-  `G` **defined on that whole component** (« un automorphisme de $Y$ », not a germ: A3 extends `ψ`
-  from `U ∩ O` to a neighbourhood of `p ∉ U`). The same-model hypothesis is what the thesis's
-  definition says; a map from `reg(U)` into a *different* model is excluded there by
-  `def:incompatibles` / famille analytique (b) (`these.tex:3328–3332`, `3346–3353`), here by the
-  hypothesis (package 11 derives it at a BTZ boundary point from `sing_mem` and the chart at `q`).
-  Gives A3 at singular points.
-
-  **Kept in this strong form** (gx review C4). For `E₀` it is B21 `prop:isom_strong` at
-  `α = β = 0` (arXiv 2108.12631, `papers/gx/sources/2108.12631/src/BTZ_1.tex:468–475`: « let
-  $\phi:\reg(\U)\rightarrow \E^{1,2}_\beta$ be a $\mass{}$-morphism. If $\phi$ is a injective
-  then $\alpha=\beta$ and $\phi$ is the restriction of an element of $\isom(\E^{1,2}_\alpha)$ »),
-  i.e. the thesis's `prop:isom` with the injectivity it calls necessary. The weaker form (`f`
-  defined on all of `U`, B21 `prop:isom`, `BTZ_1.tex:378`) does **not** suffice, by gx's past-side
-  example: `U = M ∖ (line below a)` is a CGHD, every `p < a` on the line is a corresponding point,
-  and `U ∩ O = reg(O)` contains no singular point; Sbierski's **Lemma 3.9** (1309.7591) walks
-  along such points with Lemma 3.8 (A3), which needs the extension from `reg(U)` alone. gx's
-  route avoids invariance of domain (absent from mathlib): lift to `E₀,∞`, `g ∘ D = D ∘ φ̃`, `g`
-  stabilises `Δ` and normalises `⟨P⟩`, the explicit list, injectivity forcing `ℓ = 1`. -/
-  localUnique_sing : ∀ U : Set Y, IsOpen U → IsConnected U → ∀ y₀ ∈ U, ∀ α₀ : ℝ, 0 ≤ α₀ →
-    y₀ ∈ singY α₀ → ∀ f : Y → Y,
-    (∀ y ∈ U ∩ {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α},
-      G.IsLocalStructomorphWithinAt f (U ∩ {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α}) y) →
-    InjOn f (U ∩ {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α}) →
-    MapsTo f (U ∩ {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α}) (connectedComponent y₀) →
-    ∃ e ∈ G, connectedComponent y₀ ⊆ e.source ∧
-      EqOn f e (U ∩ {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α})
-  /-- **B2 at a singular point, past side: a regular piece adherent to `y₀`** (design §6,
-  interface round 2 (2), gx 2026-11-01; **largeness clause amended in interface round 3**, gx
-  2026-11-02, the **diamond form with a regular tip**). `U` is a connected open set of **regular**
-  points (not a neighbourhood of `y₀`); the largeness clause: for some open `O ∋ y₀` and some
-  **regular** `r ∈ O` with `y₀ ≪_O r`, `U ⊇ reg ∩ I⁺_O(y₀) ∩ I⁻_O(r)` (the regular part of the
-  chronological diamond of `y₀` and `r` in `O`). `f` is an injective local `G`-structomorphism on
-  `U` into the component of `y₀` (the same model, as in `localUnique_sing`), converging along `U`
-  at `y₀` to a point `z₀` of the same singular locus `sing_{α₀}` (`MapClusterPt z₀ (𝓝[U] y₀) f`,
-  Sbierski Def 3.5). Conclusion: `f` is the restriction of one element of `G` defined on the whole
-  component of `y₀`. Needed by A3 in the past of `Σ` at a BTZ boundary point, where the connected
-  piece `U ∩ I⁻_W(r)` is regular and adherent to `p` but need not be `reg` of a neighbourhood of
-  `p` (gx `A3-B-INVESTIGATION.md`: (B) can fail on the past side); that piece contains the diamond
-  `I⁺_W(p) ∩ I⁻_W(r)` (`Causality.CausallyConvexIn.Iplus_inter_Iminus_subset`, `CBG/FromModel`),
-  which is exactly this clause read in a chart.
-
-  **gx's justification in `E₀`** (2026-11-02, by hand): `r ∈ I⁺_O(y₀)`, an open set, so there is
-  a point `q` of `y₀`'s line with `y₀ < q ≪ r`; `I⁻_O(r) ∋ q` contains a basic piece near `q`
-  holding every regular point of small radius, for every angle `θ`, and so does `I⁺_O(y₀)` (by
-  `Iplus_of_lt`, `q` lying strictly above `y₀` on the line); so the regular part of the diamond
-  contains a full `θ`-loop around `Δ`, whose holonomy is the parabolic `P`; `f` maps it to a loop
-  winding the same way, so the lift of `f` normalises `⟨P⟩`, and the normaliser is `Isom(E₀)`.
-
-  **The round-2 clause it replaces was vacuous** (finding, `CBG/FromModel`,
-  `Causality.BTZAxioms.exists_le_inter_Iminus_subset`): `∃ r ∈ O, y₀ ≤_O r ∧
-  reg ∩ I⁻_O(r) ⊆ U` holds for every `U` at a BTZ point (`r := y₀`: BTZ points have empty
-  chronological past, `Iminus_eq_empty`), so it was the point-contact form, which the cone
-  counterexample refutes in `E₀`. Here `r ∈ regY` excludes `r := y₀` and every `r` on the line,
-  and `y₀ ≪_O r` makes the diamond non-empty. Rejected (design §6): point contact and "the
-  closure of `U` contains a segment of the line" (a boost along `Δ` conjugates `P` to a
-  non-integral power). Vacuous for the flat instance (`singY = ∅`). -/
-  localUnique_sing_adherent : ∀ U : Set Y, IsOpen U → IsConnected U →
-    U ⊆ {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α} → ∀ y₀ : Y, ∀ α₀ : ℝ, 0 ≤ α₀ → y₀ ∈ singY α₀ →
-    (∃ O : Opens Y, y₀ ∈ O ∧ ∃ r ∈ O, r ∈ {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α} ∧
-      causalityY.lt O y₀ r ∧
-      {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α} ∩ causalityY.Iplus O {y₀} ∩ causalityY.Iminus O {r} ⊆ U) →
-    ∀ z₀ ∈ singY α₀, ∀ f : Y → Y, (∀ y ∈ U, G.IsLocalStructomorphWithinAt f U y) → InjOn f U →
-    MapsTo f U (connectedComponent y₀) → MapClusterPt z₀ (𝓝[U] y₀) f →
-    ∃ e ∈ G, connectedComponent y₀ ⊆ e.source ∧ EqOn f e U
-  /-- **B2 on a regular component** (Liouville for `(G,X)` analytic, `prop:GX_liouville`,
-  `these.tex:1476`; **not** the thesis's `def:analytique`, which only covers neighbourhoods of
-  singular points — this branch is this file's own, and its hypotheses are chosen so that it holds
-  for gx's model): an injective local `G`-structomorphism on a connected open `U` lying in a
-  component of `Y` without singular points, **with values in a component without singular points**
-  (`MapsTo`), is the restriction of one element of `G` defined on the whole component of `U`. The
-  `MapsTo` hypothesis is necessary: without it, `f := e₀.symm` for an `e₀ ∈ G` given by
-  `regularChart` at a regular point of `𝔼_α` would force an element of `G` sending all of `𝕄` into
-  `reg(𝔼_α)`, which the developing map rules out. Flat instance (`singY = ∅`): Liouville, the
-  affine extension. Gives A3 at regular points, with `regularChart` applied on both sides. -/
-  localUnique_reg : ∀ U : Set Y, IsOpen U → IsConnected U →
-    (∀ y ∈ U, ∀ z ∈ connectedComponent y, ∀ α : ℝ, 0 ≤ α → z ∉ singY α) →
-    ∀ f : Y → Y, (∀ y ∈ U, G.IsLocalStructomorphWithinAt f U y) → InjOn f U →
-    MapsTo f U {z | ∀ w ∈ connectedComponent z, ∀ α : ℝ, 0 ≤ α → w ∉ singY α} →
-    ∃ e ∈ G, (∀ y ∈ U, connectedComponent y ⊆ e.source) ∧ EqOn f e U
-  /-- **B2, regular charts** (`these.tex:3043`: $Y_i\in\{X_\alpha\}\cup\{X\}$; a regular point has
-  a chart in `X`): a regular point of `Y` is moved by an element of `G` into a component of `Y`
-  without singular points. A3 at a regular boundary point `p` (corresponding to `q`): compose the
-  charts of `M` at `p` and of `N` at `q` with the elements this field gives, so that both sides
-  land in fully regular components; the transported `ψ` then satisfies the `MapsTo` hypothesis of
-  `localUnique_reg`. For a model without singular locus, `e = refl`. -/
-  regularChart : ∀ y : Y, (∀ α : ℝ, 0 ≤ α → y ∉ singY α) → ∃ e ∈ G, y ∈ e.source ∧
-    ∀ z ∈ connectedComponent (e y), ∀ α : ℝ, 0 ≤ α → z ∉ singY α
-  /-- **B3**: the model causality is absolutely minimal on every open set (`cor:massA_causalite`).
-  Gives `Geometry.absolutelyMinimalOn`. -/
-  absolutelyMinimalOn_Y : ∀ W : Opens Y, causalityY.AbsolutelyMinimalOn W
-  /-- **B3**: elements of `G` are isomorphisms of the model causality on their source
-  (`ChartIso`, kb/0018). The chart transports then agree on overlaps. -/
-  chartIso_mem : ∀ e ∈ G, ChartIso causalityY causalityY e
-  /-- **B3**: elements of `G` preserve the type of a point (`prop:GX_sing_dec`). Gives
-  `Geometry.isMor_sing`, and makes `chartedSing` chart-independent. -/
-  sing_mem : ∀ e ∈ G, ∀ y ∈ e.source, ∀ α : ℝ, 0 ≤ α → (y ∈ singY α ↔ e y ∈ singY α)
-  /-- **B3, the global causal facts of `𝔼≥0`-manifolds** (gx §4 (i): the **corrected** bundle
-  `SingularFlatAxioms`, gx review C1, DEC-64 — the former `Iplus_eq` is false in `E₀`, radial null
-  ray; not local, so not derivable from `Y`). Second countability is a hypothesis (C2; gx §4 (vi)
-  is now `secondCountable_of_cauchy`). Gives A2. -/
-  singularFlatAxioms : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] [ChartedSpace Y M] [HasGroupoid M G],
-    (chartedCausality causalityY M).SingularFlatAxioms (chartedSing singY M)
-  /-- **B3**: `CurvesExtend` on **globally hyperbolic** `M` (gx review C3). For gx:
-  `curvesExtend_of_timeFunction` (`CurvesExtend.lean:423`) with the Geroch time of
-  `SingularGeroch` (its `K_monotone` input: `SingularFlatAxioms.K_monotone`, DEC-64), or
-  `GloballyHyperbolic.curvesExtend` (`CurvesExtend.lean:461`) from admissible measures. Flat
-  instance, existing proofs: `curvesExtend_of_isCausalFlow` (`Flat/CauchyComplete.lean:2467`,
-  from a causal flow, so for every GH flat `M` with one, DEC-49), and on opens
-  `curvesExtendOn_of_timeFunction` (`CBG/CausalConvex.lean:273`). Gives A2. -/
-  curvesExtend : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] [ChartedSpace Y M] [HasGroupoid M G],
-    (chartedCausality causalityY M).GloballyHyperbolic →
-    (chartedCausality causalityY M).CurvesExtend
-  /-- **B3, time functions** (design §6, interface round 2 (1), the counterpart of
-  `Geometry.timeFunction`, which `Geometry.ofLocalModelOfGermSlice` fills from it): every globally hyperbolic
-  admissible `M` carries a continuous `T : M → ℝ` strictly increasing along `≤` (the body of
-  `Causality.HasTimeFunction`, `Causal.CurvesExtend`, verbatim). Flat instance: the Geroch time of admissible
-  measures (`Flat/GerochFlat`; `Flat/CBG` already proves the statement for `flatCausality`); `E₀`:
-  `SingularGeroch` (gx). Gives A2 (`timeFunction`). -/
-  timeFunction : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] [ChartedSpace Y M] [HasGroupoid M G],
-    (chartedCausality causalityY M).GloballyHyperbolic →
-    ∃ T : M → ℝ, Continuous T ∧
-      ∀ x y, (chartedCausality causalityY M).le ⊤ x y → x ≠ y → T x < T y
-  /-- **B3**: `J⁺(Σ) ∩ J⁻(p)` compact (gx §4 (vii), R1). Gives A2. -/
-  isCompact_Jplus_inter_Jminus : ∀ {M : Type u} [TopologicalSpace M] [T2Space M]
-    [ConnectedSpace M] [SecondCountableTopology M] [ChartedSpace Y M] [HasGroupoid M G],
-    (chartedCausality causalityY M).GloballyHyperbolic → ∀ S : Set M,
-    (chartedCausality causalityY M).IsCauchySurface S → ∀ p : M,
-      IsCompact ((chartedCausality causalityY M).Jplus ⊤ S ∩
-        (chartedCausality causalityY M).Jminus ⊤ {p})
-  /-- **B3**, time-reversed (no duality). -/
-  isCompact_Jminus_inter_Jplus : ∀ {M : Type u} [TopologicalSpace M] [T2Space M]
-    [ConnectedSpace M] [SecondCountableTopology M] [ChartedSpace Y M] [HasGroupoid M G],
-    (chartedCausality causalityY M).GloballyHyperbolic → ∀ S : Set M,
-    (chartedCausality causalityY M).IsCauchySurface S → ∀ p : M,
-      IsCompact ((chartedCausality causalityY M).Jminus ⊤ S ∩
-        (chartedCausality causalityY M).Jplus ⊤ {p})
-  /-- **B3, second countability from a Cauchy surface** (gx review C2; gx §4 (vi)): a globally
-  hyperbolic admissible `M` with a second-countable Cauchy surface is second countable. gx
-  discharges it by the splitting `M ≅ S × ℝ` (`IsCausalFlow.exists_isCauchySplitting`,
-  `Splitting.lean:298`, or `geroch_sing_split`, `SingularGeroch.lean:277`; flat instance:
-  `flat_exists_isCauchySplitting`, `Splitting.lean:1934`). Gives A2 (`secondCountable_of_cauchy`),
-  used by package 10 for `M̄`. -/
-  secondCountable_of_cauchy : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [ChartedSpace Y M] [HasGroupoid M G], (chartedCausality causalityY M).GloballyHyperbolic →
-    ∀ S : Set M, (chartedCausality causalityY M).IsCauchySurface S →
-    SecondCountableTopology S → SecondCountableTopology M
-  /-- **Round 4 (4), gx-agreed 2026-11-02: the regular part of the model is open**, i.e. the
-  singular loci `⋃_{α ≥ 0} sing_α(Y)` form a closed set (in gx's `𝕄 ⊕ Σ_α 𝔼_α` each `sing_α` is a
-  line of `𝔼_α`; flat: `singY = ∅`). Consumed by `CBG/FromModel`'s `germ_ext_nonBTZ` (massive
-  case): the regular part `A ∩ κ⁻¹ reg(Y)` of A3's piece is open, so `ψ` restricts to a morphism
-  on it, where B2 at a singular point (`localUnique_sing`) is applied; the agreement is then
-  extended to `A` by `dense_regY` and `T2Space Y`. -/
-  isOpen_regY : IsOpen {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α}
-  /-- **Round 4, added by the round-4 author, accepted by gx (2026-11-02; every stratum closed with
-  empty interior, countably many strata): the regular part of the model is dense.** Needed by A3 at a massive boundary point (`α > 0`,
-  `CBG/FromModel`'s `germ_ext_nonBTZ`): B2 at a singular point (`localUnique_sing`) gives one
-  `e ∈ G` agreeing with `ψ` (read in charts) on the **regular** part of the connected piece `A`
-  only; to get `e (κ p) = κ' q` and agreement on `A` the regular part must accumulate at every
-  point of `A`. Neither `isOpen_regY` nor the B3 facts give it: `interior_sing` is per `α`, and an
-  open set can be covered by uncountably many loci `sing_α` (a foliation by timelike lines, each
-  of its own `α`), each closed with empty interior, with `⋃_α sing_α` closed. True in gx's model
-  (the singular loci are lines in 3-manifolds) and for the flat model (`singY = ∅`). -/
-  dense_regY : Dense {y | ∀ α : ℝ, 0 ≤ α → y ∉ singY α}
-  /-- **Round 4 (3), gx-agreed 2026-11-02 ("type agreement, stated on `Y`"): the type of a
-  corresponding point, and its component.** `U` is a connected open set of `Y` containing a
-  chronological diamond with tip `y₀` — below `y₀` (`r ≪_O y₀`, `I⁺_O(r) ∩ I⁻_O(y₀) ⊆ U`, the
-  future-side piece of A3) or above it (`y₀ ≪_O r`, `I⁺_O(y₀) ∩ I⁻_O(r) ⊆ U`, the past-side piece);
-  `y₀` is not a BTZ point; `f` is an injective local `G`-structomorphism on `U` (at its singular
-  points too) clustering at `z₀` along `U` at `y₀` (`MapClusterPt z₀ (𝓝[U] y₀) f`, Sbierski
-  Def 3.5 read in charts). Conclusion: `y₀` and `z₀` have the same type
-  (`cor:model_corresponding`, `ETT.tex:2158`, read on `Y`), and if `y₀` is singular, `z₀` lies in
-  the component of `y₀` (in gx's model each type `α > 0` lies in the one component `𝔼_α`). This
-  is exactly what `CBG/FromModel` consumes (`germ_ext_nonBTZ`): with `y₀ = κ p`, `z₀ = κ' q`,
-  `f = κ' ∘ ψ ∘ κ⁻¹` on the chart image of A3's piece; the type equality decides the case (both
-  regular: `localUnique_reg` via `regularChart`; both singular: `localUnique_sing`), the component
-  is `localUnique_sing`'s `MapsTo … (connectedComponent y₀)` hypothesis. Only `α ≥ 0` is asked
-  (`sing_α` is unconstrained for `α < 0`), and BTZ `y₀` are excluded (those cases are the
-  explicit hypotheses of `Geometry.ofLocalModelOfBTZ`). Vacuous for the flat model. -/
-  typeAgreement : ∀ U : Set Y, IsOpen U → IsConnected U → ∀ y₀ : Y, y₀ ∉ singY 0 →
-    (∃ O : Opens Y, y₀ ∈ O ∧ ∃ r ∈ O,
-      (causalityY.lt O r y₀ ∧ causalityY.Iplus O {r} ∩ causalityY.Iminus O {y₀} ⊆ U) ∨
-      (causalityY.lt O y₀ r ∧ causalityY.Iplus O {y₀} ∩ causalityY.Iminus O {r} ⊆ U)) →
-    ∀ z₀ : Y, ∀ f : Y → Y, (∀ y ∈ U, G.IsLocalStructomorphWithinAt f U y) → InjOn f U →
-    MapClusterPt z₀ (𝓝[U] y₀) f →
-    (∀ α : ℝ, 0 ≤ α → (y₀ ∈ singY α ↔ z₀ ∈ singY α)) ∧
-      ((∃ α : ℝ, 0 ≤ α ∧ y₀ ∈ singY α) → z₀ ∈ connectedComponent y₀)
-  /-- **B4, future side, in cone-slice form** (round 4 (2), gx-agreed 2026-11-02: replaces the
-  level-set B4 `slice_future` of rounds 1–3; statement verbatim `CBG/FromModel`'s round-3
-  `ConeSliceFuture`). At every point `y` off the BTZ locus and in every open `O ∋ y`, a set
-  `K ⊆ O` of points of the punctured causal past `J⁻_O(y) ∖ {y}`, off the BTZ locus, such that
-  **every open `V ⊇ K` contains a Cauchy surface `Γ` of some open `N ∋ y`, `N ⊆ O`** (`Γ ⊆ N`).
-  Flat (`Flat/CBGSlice`, `minkowski_coneSlice`): `K` the closed slice ball
-  `{t = t(y) − δ, ‖x − x(y)‖ ≤ δ}` on the past cone of `y`, `N` the diamond over a slightly larger
-  slice ball, which an open `V ⊇ K` contains by compactness. Gives A4 future at every boundary
-  point off the BTZ locus (`CBG/FromModel`, `slice_future_of_cone`). Asked only off the BTZ locus:
-  near a BTZ point the punctured past is a segment of the line (`past_local`), so no cone slice
-  exists there. -/
-  coneSliceFuture : ∀ y : Y, y ∉ singY 0 → ∀ O : Opens Y, y ∈ O → ∃ K : Set Y, K ⊆ O ∧
-    (∀ z ∈ K, z ∉ singY 0 ∧ z ≠ y ∧ causalityY.le O z y) ∧
-    ∀ V : Set Y, IsOpen V → K ⊆ V → ∃ (N : Opens Y) (Γ : Set Y), y ∈ N ∧ N ≤ O ∧
-      Γ ⊆ N ∧ Γ ⊆ V ∧ causalityY.IsCauchySurfaceOn N Γ
-  /-- **B4, past side, in cone-slice form** (round 4 (2), gx-agreed: replaces `slice_past`;
-  statement verbatim `CBG/FromModel`'s round-3 `ConeSlicePast`): as `coneSliceFuture` with `K` in
-  the punctured causal future `J⁺_O(y) ∖ {y}`, **at every point** (every point is in `Z⁺`,
-  `mem_Zplus`; at a BTZ `y` of `E₀` the future cone is large, `Iplus_of_lt`). No time reversal
-  (gx D-12(e)). Gives A4 past everywhere (`slice_past_of_cone`). -/
-  coneSlicePast : ∀ y : Y, ∀ O : Opens Y, y ∈ O → ∃ K : Set Y, K ⊆ O ∧
-    (∀ z ∈ K, z ≠ y ∧ causalityY.le O y z) ∧
-    ∀ V : Set Y, IsOpen V → K ⊆ V → ∃ (N : Opens Y) (Γ : Set Y), y ∈ N ∧ N ≤ O ∧
-      Γ ⊆ N ∧ Γ ⊆ V ∧ causalityY.IsCauchySurfaceOn N Γ
-
-namespace LocalModel
-
-variable (𝔐 : LocalModel.{u})
-
-attribute [instance] LocalModel.topY LocalModel.closedUnderRestriction LocalModel.locallyConnected
-  LocalModel.t2Y
-
-/-- The regular part of the model, `reg(Y)`. -/
-def regY : Set 𝔐.Y := {y | ∀ α : ℝ, 0 ≤ α → y ∉ 𝔐.singY α}
-
-/-- A point of `Y` that is not regular lies in some `sing_α`, `α ≥ 0`. -/
-theorem exists_mem_singY_of_not_mem_regY {y : 𝔐.Y} (h : y ∉ 𝔐.regY) :
-    ∃ α : ℝ, 0 ≤ α ∧ y ∈ 𝔐.singY α := by
-  by_contra hcon
-  exact h fun α hα hy => hcon ⟨α, hα, hy⟩
-
-/-- A Level-B structure on `M`: an atlas modelled on `Y` with transitions in `G`
-(`these.tex:3133`, read through `HasGroupoid`). -/
-def Str (M : Type u) [TopologicalSpace M] : Type u :=
-  Σ' cs : ChartedSpace 𝔐.Y M, @HasGroupoid 𝔐.Y _ M _ cs 𝔐.G
-
-variable {𝔐}
-
-/-- The causality generated by a Level-B structure. -/
-noncomputable def causality {M : Type u} [TopologicalSpace M] (s : 𝔐.Str M) : Causality M :=
-  letI := s.1; chartedCausality 𝔐.causalityY M
-
-/-- **Level-B morphisms** (`these.tex:3173`): `LiftPropOn G.IsLocalStructomorphWithinAt`. -/
-def IsMor {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] (s : 𝔐.Str M)
-    (t : 𝔐.Str N) (W : Opens M) (f : M → N) : Prop :=
-  letI := s.1; letI := t.1; ChartedSpace.LiftPropOn 𝔐.G.IsLocalStructomorphWithinAt f W
-
-/-- `sing_α` of a Level-B structure. -/
-def sing {M : Type u} [TopologicalSpace M] (s : 𝔐.Str M) (α : ℝ) : Set M :=
-  letI := s.1; chartedSing 𝔐.singY M α
-
-variable (𝔐)
-
-/-- The pre-geometry of a local model. `Geometry.ofLocalModelOfBTZ` (package 11, `CBG/FromModel`)
-completes it to Level A, the BTZ-point cases of A3/A4 as explicit hypotheses. -/
-noncomputable def toPreGeometry : PreGeometry.{u} where
-  Str := 𝔐.Str
-  causality := causality
-  IsMor := IsMor
-
-end LocalModel
 
 /-! ### Developments -/
 

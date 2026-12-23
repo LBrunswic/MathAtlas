@@ -2,6 +2,7 @@ import Causal.CurvesExtend
 import Causal.CBG.Geometry
 import Causal.CBG.CausalConvex
 import Causal.CBG.Injective
+import Causal.CurvesExtendSecondCountable
 
 /-!
 # The maximal common Cauchy development of two developments over a geometry (CBG, step 3)
@@ -72,7 +73,7 @@ Def 2.4, Cor 3.2, Lemma 3.3, **Thm 3.4**.
 | `ℰ` (b): a `𝕄≥0`-morphism | ✓ a structure morphism `𝔊.IsMor` (DEC-60); ⚠ the thesis's (b), `these.tex:6407`, asks no morphism at all (finding) |
 | `ℰ` (b) / Sbierski Def 2.4: `φ_M` injective | ⚠ weakened: not asked (as ETT prints); derived (`IsCGHD.injOn`) |
 | `φ` injective on `∧` (ETT gap 1) | ✓ proved (`IsCGHD.injOn`, Lemma 3.3 in the abstract setting, `CBG/Injective`) from the interface field `Geometry.timeFunction` (A2, interface round 2 (1): a time function on every GH admissible spacetime), via `Dev.causality_hasTimeFunction`; no hypothesis carried |
-| `i₁(M₀) → ∧` a Cauchy embedding (ETT gap 2) | ✓ proved from A2 (`curvesExtend`, `causallyArcConnected`) |
+| `i₁(M₀) → ∧` a Cauchy embedding (ETT gap 2) | ✓ proved from A2 (`causallyArcConnected`); curves extend by `Causality.curvesExtend_of_t1_secondCountable` |
 | common sub-extension: Cauchy embeddings `M → M₁, M₂` | ✓ `CommonSubDev`: a `Dev` with injective morphisms of developments (Cauchy images automatic) |
 | morphism of common sub-extensions: an `𝕄≥0`-morphism commuting with `b`, `c` (`ETT.tex:1926–1927`) | ✓ `CommonSubDev.IsMorphism` also asks `f ∘ ι_X = ι_Y`, redundant given `injective_b` (`CommonSubDev.isMorphism_iff`) |
 | carriers T2, connected, second countable (`ETT.tex:255`, `1502`) | ✓ `Dev` carriers; `mcghdDev` is one |
@@ -91,8 +92,8 @@ Def 2.4, Cor 3.2, Lemma 3.3, **Thm 3.4**.
   its maximality, `mcghd_unique` and `mcghdDev` never used a time function.
   `Causality.HasTimeFunction` is defined in `Causal.CurvesExtend` (moved there from this module,
   same full name, by T-abs-hoist-time-function; Geometry cannot name it, the field spells its
-  body out). `curvesExtend` stays a separate field (`curvesExtend_of_timeFunction`, or
-  `HasTimeFunction.curvesExtend`, would derive it; not done here).
+  body out). The former field `curvesExtend` is removed (DEC-190):
+  `Dev.causality_curvesExtend` is `Causality.curvesExtend_of_t1_secondCountable`.
 * `SubExtension.cauchy_pgcd` (causal `IsRigid`) is **untouched** and believed false (design §2,
   DEC-60), **not refuted here**: its rigidity is the wrong hypothesis (`timelikeLine_not_isRigid`,
   `not_exists_isUniversal_halfLineDev`, `causal_pgcd_not_unique` show what fails without it), and
@@ -165,9 +166,10 @@ variable (N : Dev 𝔊.toPreGeometry s₀)
 theorem causality_globallyHyperbolic : (𝔊.causality N.str).GloballyHyperbolic :=
   N.isCauchyEmbedding.globallyHyperbolic_target
 
-/-- Curves extend in a development (A2, `Geometry.curvesExtend`, on GH carriers). -/
+/-- Curves extend in a development: its carrier is T2 and second countable
+(`Causality.curvesExtend_of_t1_secondCountable`; no field of the geometry). -/
 theorem causality_curvesExtend : (𝔊.causality N.str).CurvesExtend :=
-  𝔊.curvesExtend N.str N.causality_globallyHyperbolic
+  Causality.curvesExtend_of_t1_secondCountable _
 
 /-- **A development has a time function** (A2, `Geometry.timeFunction`, interface round 2 (1), on
 GH carriers): a continuous `T` strictly increasing along `≤` — the input of Lemma 3.3
@@ -175,9 +177,9 @@ GH carriers): a continuous `T` strictly increasing along `≤` — the input of 
 theorem causality_hasTimeFunction : (𝔊.causality N.str).HasTimeFunction :=
   𝔊.timeFunction N.str N.causality_globallyHyperbolic
 
-/-- A development is causally arc-connected (A2, `SingularFlatAxioms`). -/
+/-- A development is causally arc-connected (A2, `Geometry.causallyArcConnected`). -/
 theorem causality_causallyArcConnected : (𝔊.causality N.str).CausallyArcConnected :=
-  (𝔊.singularFlatAxioms N.str).causallyArcConnected
+  𝔊.causallyArcConnected N.str N.causality_globallyHyperbolic
 
 /-- The image of a Cauchy surface of `M₀` is a Cauchy surface of the image of `M₀`. -/
 theorem isCauchySurfaceOn_range {S : Set M₀} (hS : (𝔊.causality s₀).IsCauchySurface S) :

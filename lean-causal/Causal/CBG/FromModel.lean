@@ -1,4 +1,4 @@
-import Causal.CBG.Geometry
+import Causal.CBG.LocalModel
 import Causal.GXSingular
 import Causal.CBG.FamilyGluing
 import Causal.CBG.Corresponding
@@ -116,7 +116,7 @@ Lemma 3.8, Thm 3.6.
 | `prop:GX_liouville` (`these.tex:1476–1480`): `M₁` connected, `f₁ = f₂` on a non-empty open set | ⚠ strengthened: model rigidity B1 (in place of analyticity), `LocallyConnectedSpace Y`, target `T2` (Level A asks it) |
 | design §2: sheaf laws, identity, composition, congruence, `inv`, `restrict`, `corestrict`, `transport` | ✓ carried (derived from Level B, `ClosedUnderRestriction G`) |
 | design §2: `glue` | ✓ carried; the construction glues the non-empty pieces (an empty piece embeds vacuously) |
-| design §2: `sing`, `isMor_sing`, A2 fields | ✓ carried (`LocalModel.sing`, B3 `sing_mem`; the B3 fields read through `s.1`, `s.2`) |
+| design §2: `sing`, `isMor_sing`, A2 fields | ✓ carried (`LocalModel.sing`, B3 `sing_mem`; the B3 fields read through `s.1`, `s.2`; the eight causal A2 fields of DEC-311 from B3's bundle, `LocalModel.singularFlatAxioms_str`) |
 | design §2: A3 (`germExt_*`) from B2 + `regularChart` | ⚠ partial (round 4): derived at every boundary point `p` off the BTZ locus, regular or massive (`germExtFuture_of`, `germExtPast_of`, via `germ_future_nonBTZ`, `germ_past_nonBTZ`), from `T2Space Y`, `typeAgreement`, `isOpen_regY` (agreed) and `dense_regY` (**⚠ added, not agreed**); at BTZ `p` taken as the hypotheses `GermExtFutureBTZ`, `GermExtPastBTZ`. No `sorry` |
 | design §2: A4 (`slice_*`) from B4 | ⚠ partial (round 4): derived from the cone-slice B4 fields (`slice_future_of_cone` off the BTZ locus, `slice_past_of_cone` everywhere); A4 past proved outright (`slicePast`), A4 future at BTZ `p` taken as the hypothesis `SliceFutureBTZ`. No `sorry` |
 
@@ -194,7 +194,7 @@ Lemma 3.8, Thm 3.6.
 * **(Resolved by interface round 3: the fields now carry it.) A3 and A4 carried no second
   countability, Level B's facts all do.** `germExt_*`/`slice_*` (and
   so `GermExtFuture`, …) quantify over `T2`, connected `M`, `N`; every B3 field the derivation
-  consumes (`singularFlatAxioms`, `curvesExtend`, `timeFunction`, `isCompact_*`) asks
+  consumes (`singularFlatAxioms`, `timeFunction`, `isCompact_*`) asks
   `[SecondCountableTopology M]`, and `secondCountable_of_cauchy` needs a second-countable Cauchy
   surface, which A3/A4 do not give. So A3/A4 as stated are not derivable from Level B by
   Sbierski's route, independently of the work; the repair is an interface change (add the
@@ -1101,6 +1101,15 @@ def SlicePast : Prop :=
     ∀ O : Opens M, p ∈ O → ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧
       (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S
 
+/-- **B3 read on a Level-B structure** `s`: `LocalModel.singularFlatAxioms` for the causality and the
+singular loci of `s`. The source of the eight A2 fields `causallyArcConnected`, …, `kPastDense`
+(DEC-311) in `Geometry.ofLocalModelOfGermSlice`. -/
+theorem singularFlatAxioms_str {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : 𝔐.Str M) :
+    (causality s).SingularFlatAxioms (sing s) := by
+  letI := s.1; haveI := s.2
+  exact 𝔐.singularFlatAxioms
+
 end LocalModel
 
 namespace Geometry
@@ -1179,12 +1188,16 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : LocalModel.{u}) (hA3f : 𝔐.G
   isMor_sing {M N} _ _ {s t W f} h {x} hx {α} hα := by
     letI := s.1; letI := t.1
     exact mem_chartedSing_iff_of_liftPropOn 𝔐.sing_mem W.isOpen h hx hα
-  singularFlatAxioms {M} _ _ _ _ s := by
-    letI := s.1; haveI := s.2
-    exact 𝔐.singularFlatAxioms
-  curvesExtend {M} _ _ _ _ s hGH := by
-    letI := s.1; haveI := s.2
-    exact 𝔐.curvesExtend hGH
+  causallyArcConnected s _ := (𝔐.singularFlatAxioms_str s).causallyArcConnected
+  tarentin s _ := (𝔐.singularFlatAxioms_str s).tarentin
+  pushUp s _ := (𝔐.singularFlatAxioms_str s).pushUp
+  stronglyTarentinFuture s _ := (𝔐.singularFlatAxioms_str s).mem_Zplus
+  stronglyTarentinPast s _ p hp := ((𝔐.singularFlatAxioms_str s).mem_Zminus_iff p).2 hp
+  chronalPastEmpty s _ := (𝔐.singularFlatAxioms_str s).Iminus_eq_empty
+  kPast s hGH p hp :=
+    Causality.Kminus_eq_Jminus_diff hGH.1 ((𝔐.singularFlatAxioms_str s).singularPastAt p hp)
+  kPastDense s _ _ _ x hpx :=
+    ((𝔐.singularFlatAxioms_str s).K_densite_sing x).2 (Precausality.mem_Jminus_singleton.2 hpx)
   timeFunction {M} _ _ _ _ s hGH := by
     letI := s.1; haveI := s.2
     exact 𝔐.timeFunction hGH
@@ -2126,8 +2139,8 @@ theorem germ_future_reg (U : Opens M) (ψ : M → N) (S : Set M)
   set D := chartedCausality 𝔐.causalityY N
   have hAxM : C.SingularFlatAxioms (chartedSing 𝔐.singY M) := 𝔐.singularFlatAxioms
   have hAxN : D.SingularFlatAxioms (chartedSing 𝔐.singY N) := 𝔐.singularFlatAxioms
-  have hextM : C.CurvesExtend := 𝔐.curvesExtend hGM
-  have hextN : D.CurvesExtend := 𝔐.curvesExtend hGN
+  have hextM : C.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
+  have hextN : D.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
   haveI : Nonempty M := ⟨p⟩
   obtain ⟨hcvU, hcvV, hcorr⟩ := isCorrPair_of_cghd hAxM.causallyArcConnected
     hAxN.causallyArcConnected hextM hextN U hψ hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV
@@ -2180,8 +2193,8 @@ theorem germ_past_reg (U : Opens M) (ψ : M → N) (S : Set M)
   set D := chartedCausality 𝔐.causalityY N
   have hAxM : C.SingularFlatAxioms (chartedSing 𝔐.singY M) := 𝔐.singularFlatAxioms
   have hAxN : D.SingularFlatAxioms (chartedSing 𝔐.singY N) := 𝔐.singularFlatAxioms
-  have hextM : C.CurvesExtend := 𝔐.curvesExtend hGM
-  have hextN : D.CurvesExtend := 𝔐.curvesExtend hGN
+  have hextM : C.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
+  have hextN : D.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
   haveI : Nonempty M := ⟨p⟩
   obtain ⟨hcvU, hcvV, hcorr⟩ := isCorrPair_of_cghd hAxM.causallyArcConnected
     hAxN.causallyArcConnected hextM hextN U hψ hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV
@@ -2518,7 +2531,7 @@ theorem slice_future_of_cone (U : Opens M) (S : Set M)
   set C := chartedCausality 𝔐.causalityY M
   have hAx : C.SingularFlatAxioms (chartedSing 𝔐.singY M) := 𝔐.singularFlatAxioms
   have harc := hAx.causallyArcConnected
-  have hext : C.CurvesExtend := 𝔐.curvesExtend hGH
+  have hext : C.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
   have hconv : C.CausallyConvexIn (U : Set M) ⊤ :=
     Causality.causallyConvexIn_of_isCauchySurfaceOn hGH.1 harc hext le_top hSU hSU' hS
   have hpU : p ∉ U := fun h => hp.2 (by rwa [U.isOpen.interior_eq])
@@ -2569,7 +2582,7 @@ theorem slice_past_of_cone (U : Opens M) (S : Set M)
   set C := chartedCausality 𝔐.causalityY M
   have hAx : C.SingularFlatAxioms (chartedSing 𝔐.singY M) := 𝔐.singularFlatAxioms
   have harc := hAx.causallyArcConnected
-  have hext : C.CurvesExtend := 𝔐.curvesExtend hGH
+  have hext : C.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
   have hconv : C.CausallyConvexIn (U : Set M) ⊤ :=
     Causality.causallyConvexIn_of_isCauchySurfaceOn hGH.1 harc hext le_top hSU hSU' hS
   have hpU : p ∉ U := fun h => hp.2 (by rwa [U.isOpen.interior_eq])
@@ -2643,8 +2656,8 @@ theorem germ_future_nonBTZ (U : Opens M) (ψ : M → N) (S : Set M)
   set D := chartedCausality 𝔐.causalityY N
   have hAxM : C.SingularFlatAxioms (chartedSing 𝔐.singY M) := 𝔐.singularFlatAxioms
   have hAxN : D.SingularFlatAxioms (chartedSing 𝔐.singY N) := 𝔐.singularFlatAxioms
-  have hextM : C.CurvesExtend := 𝔐.curvesExtend hGM
-  have hextN : D.CurvesExtend := 𝔐.curvesExtend hGN
+  have hextM : C.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
+  have hextN : D.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
   haveI : Nonempty M := ⟨p⟩
   obtain ⟨hcvU, hcvV, hcorr⟩ := isCorrPair_of_cghd hAxM.causallyArcConnected
     hAxN.causallyArcConnected hextM hextN U hψ hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV
@@ -2730,8 +2743,8 @@ theorem germ_past_nonBTZ (U : Opens M) (ψ : M → N) (S : Set M)
   set D := chartedCausality 𝔐.causalityY N
   have hAxM : C.SingularFlatAxioms (chartedSing 𝔐.singY M) := 𝔐.singularFlatAxioms
   have hAxN : D.SingularFlatAxioms (chartedSing 𝔐.singY N) := 𝔐.singularFlatAxioms
-  have hextM : C.CurvesExtend := 𝔐.curvesExtend hGM
-  have hextN : D.CurvesExtend := 𝔐.curvesExtend hGN
+  have hextM : C.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
+  have hextN : D.CurvesExtend := Causality.curvesExtend_of_t1_secondCountable _
   haveI : Nonempty M := ⟨p⟩
   obtain ⟨hcvU, hcvV, hcorr⟩ := isCorrPair_of_cghd hAxM.causallyArcConnected
     hAxN.causallyArcConnected hextM hextN U hψ hinj hGM hGN hGU hGV hSU hS hSU' hψS hψSV

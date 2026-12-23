@@ -80,8 +80,8 @@ and the Hausdorff step of the proof of Thm 2.7 (p. 20).
 
 | paper | here |
 |---|---|
-| Lemma 3.9: `U` a CGHD, `C ∩ J⁺(ι(M)) ≠ ∅` | ✓ `CGHDData` (package 5's A3 setting) + `p₀ ∈ C ∩ J⁺(S)`; past twin `_past` (`J⁻`, `K⁺`; R4, no duality of the bundle) |
-| Lemma 3.9's proof: null geodesics in `∂U`, `C` open and closed along them, Lemma 3.8's embedding | ⚠ replaced: a `≤`-minimal point of the compact `∂U ∩ J⁺(Σ) ∩ J⁻(p₀)` (A2 `isCompact_*`, Zorn) and the `K⁻` cluster argument of package 5 (`exists_corresponds_of_le`; `K_monotone` of the corrected bundle). No geodesic, no time function, no openness of `C` |
+| Lemma 3.9: `U` a CGHD, `C ∩ J⁺(ι(M)) ≠ ∅` | ✓ `CGHDData` (package 5's A3 setting) + `p₀ ∈ C ∩ J⁺(S)`; past twin `_past` (`J⁻`, `K⁺`; R4, no duality of A2) |
+| Lemma 3.9's proof: null geodesics in `∂U`, `C` open and closed along them, Lemma 3.8's embedding | ⚠ replaced: a `≤`-minimal point of the compact `∂U ∩ J⁺(Σ) ∩ J⁻(p₀)` (A2 `isCompact_*`, Zorn) and the `K⁻` cluster argument of package 5 (`exists_corresponds_of_le`; `Geometry.K_monotone`). No geodesic, no time function, no openness of `C` |
 | design §3 step 4: "Lemma 3.9 via a Geroch time minimised on `∂U ∩ J(Σ, p₀)`" | ⚠ replaced: `≤`-minimal point (Zorn; `J⁻(x)` closed, causal). A time function is now an interface field (`Geometry.timeFunction`, round 2), but minimality needs none |
 | Lemma 3.11: `U` a GHD, `M ⊇ U`, `p ∈ ∂U` with (3.10), `W` an open neighbourhood | ✓ `W ∈ 𝓝 p` (any neighbourhood, ⚠ weakened); model-free: `p ∈ Z⁺`, `J^±(x)` closed, `J⁻(p) ⊆ closure K⁻(p)`, `lem:Sigma_separe`'s clause, compact `J⁺(S) ∩ J⁻(x)`, `U` causally convex (all derived from A2 at Level A); only `⊆` of (3.10) used |
 | Lemma 3.11's proof: a timelike curve `γ` from `p`, "the relation `≤` is closed" | ⚠ replaced: the directed family `q ≫ p, q ≤ q₁` (`Z⁺`) and closed `J⁺(r)`; the final contradiction by `K⁻` density + `lem:passe_pgcd` instead of "contradicts the GH of `U`" |
@@ -102,9 +102,9 @@ and the Hausdorff step of the proof of Thm 2.7 (p. 20).
 
 ## SCOPE (disclosed)
 
-* **No `Geometry` field beyond interface round 2 is needed by this package, and no hypothesis is
-  carried.** Lemma 3.9 uses only A2 (`isCompact_*`, `K_monotone`/`K_densite_sing` of the corrected
-  bundle, `tarentin` via `kSide_*`) and A3 (through package 5's `CGHDData`, whose `isCorrPair` asks
+* **No `Geometry` field is asked for this package alone, and no hypothesis is carried.** Lemma 3.9
+  uses only A2 (`isCompact_*`, and the `K`-calculus of the A2 fields, `kSide_*` and
+  `Geometry.K_monotone`) and A3 (through package 5's `CGHDData`, whose `isCorrPair` asks
   `ψ` injective); Thm 3.6 adds A4. The injectivity of `f` (resp. of `mcghdMap`), carried as a
   hypothesis `InjOn` before interface round 2, is now derived (`IsCGHD.injOn`, Lemma 3.3, from
   the field `Geometry.timeFunction`); the `_of_timeFunction` variants of Thm 3.13 and of the
@@ -224,14 +224,13 @@ theorem exists_isMor_eqOn_correspondingExt (h : CGHDData 𝔊 s t U ψ S) {p : M
 /-- **Sbierski Lemma 3.9** (future side, `ETT.tex:2270` `prop:Cauchy_point_min`): if
 `p₀ ∈ C ∩ J⁺(S)`, some `p ∈ C` has `J⁻(p) ∩ ∂U ∩ J⁺(S) = {p}` (3.10). `p` is a `≤`-minimal
 point of the compact `J⁺(S) ∩ J⁻(p₀) ∩ ∂U` (A2, `exists_minimal_of_isCompact`); it corresponds
-to some point by `exists_corresponds_of_le` (`K⁻(p) ⊆ K⁻(p₀)`, the corrected `K_monotone`). -/
+to some point by `exists_corresponds_of_le` (`K⁻(p) ⊆ K⁻(p₀)`, `Geometry.K_monotone`). -/
 theorem exists_spacelike_corresponding (h : CGHDData 𝔊 s t U ψ S) {p₀ : M}
     (hp₀ : p₀ ∈ correspondingSet (U : Set M) ψ) (hp₀S : p₀ ∈ (𝔊.causality s).Jplus ⊤ S) :
     ∃ p ∈ correspondingSet (U : Set M) ψ,
       (𝔊.causality s).Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ (𝔊.causality s).Jplus ⊤ S = {p} := by
   haveI : Nonempty M := ⟨p₀⟩
   obtain ⟨hp₀f, q₀, hc₀⟩ := hp₀
-  have hA := 𝔊.singularFlatAxioms s
   have kM := kSide_future s h.gh h.cauchy
   have kN := kSide_future t h.gh' h.cauchy'
   have hK : IsCompact (((𝔊.causality s).Jplus ⊤ S ∩ (𝔊.causality s).Jminus ⊤ {p₀}) ∩
@@ -245,7 +244,7 @@ theorem exists_spacelike_corresponding (h : CGHDData 𝔊 s t U ψ S) {p₀ : M}
   obtain ⟨q', -, hc'⟩ := h.isCorrPair.exists_corresponds_of_le h.causallyConvexIn h.subset hpK.2
     (kM.separates p ⟨hpK.1.1, fun hm => hpnU (h.subset hm)⟩)
     (kM.dense p (by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := p) trivial))
-    (hA.K_monotone h.gh.1 hpp₀).1 kN.isClosed_Jplus (kN.isCompact q₀) hc₀
+    (𝔊.K_monotone s h.gh hpp₀).1 kN.isClosed_Jplus (kN.isCompact q₀) hc₀
   refine ⟨p, ⟨hpK.2, q', hc'⟩, ?_⟩
   ext x
   constructor
@@ -255,7 +254,7 @@ theorem exists_spacelike_corresponding (h : CGHDData 𝔊 s t U ψ S) {p₀ : M}
   · rintro rfl
     exact ⟨⟨by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := x) trivial, hpK.2⟩, hpK.1.1⟩
 
-/-- **Sbierski Lemma 3.9, past side** (no time reversal of the bundle, R4: the past `K`-calculus
+/-- **Sbierski Lemma 3.9, past side** (no time reversal of A2, R4: the past `K`-calculus
 is `K⁺ = I⁺` everywhere, `kSide_past`): if `p₀ ∈ C ∩ J⁻(S)`, some `p ∈ C` has
 `J⁺(p) ∩ ∂U ∩ J⁻(S) = {p}`. -/
 theorem exists_spacelike_corresponding_past (h : CGHDData 𝔊 s t U ψ S) {p₀ : M}
@@ -264,7 +263,6 @@ theorem exists_spacelike_corresponding_past (h : CGHDData 𝔊 s t U ψ S) {p₀
       (𝔊.causality s).Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ (𝔊.causality s).Jminus ⊤ S = {p} := by
   haveI : Nonempty M := ⟨p₀⟩
   obtain ⟨hp₀f, q₀, hc₀⟩ := hp₀
-  have hA := 𝔊.singularFlatAxioms s
   have kM := kSide_past s h.gh h.cauchy
   have kN := kSide_past t h.gh' h.cauchy'
   have hK : IsCompact (((𝔊.causality s).Jminus ⊤ S ∩ (𝔊.causality s).Jplus ⊤ {p₀}) ∩
@@ -280,7 +278,7 @@ theorem exists_spacelike_corresponding_past (h : CGHDData 𝔊 s t U ψ S) {p₀
     (Causality.dual_causallyConvexIn.2 h.causallyConvexIn) h.subset hpK.2
     (kM.separates p ⟨hpK.1.1, fun hm => hpnU (h.subset hm)⟩)
     (kM.dense p (by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := p) trivial))
-    (hA.K_monotone h.gh.1 hp₀p).2 kN.isClosed_Jplus (kN.isCompact q₀) hc₀
+    (𝔊.K_monotone s h.gh hp₀p).2 kN.isClosed_Jplus (kN.isCompact q₀) hc₀
   refine ⟨p, ⟨hpK.2, q', hc'⟩, ?_⟩
   ext x
   constructor
@@ -299,7 +297,7 @@ theorem exists_spacelike (h : CGHDData 𝔊 s t U ψ S)
       (𝔊.causality s).Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ (𝔊.causality s).Jplus ⊤ S = {p} ∨
       (𝔊.causality s).Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ (𝔊.causality s).Jminus ⊤ S = {p} := by
   obtain ⟨p₀, hp₀⟩ := hC
-  rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (𝔊.curvesExtend s h.gh)
+  rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (Causality.curvesExtend_of_t1_secondCountable _)
     h.cauchy p₀ with hp₀S | hp₀S
   · obtain ⟨p, hp, e⟩ := h.exists_spacelike_corresponding hp₀ hp₀S
     exact ⟨p, hp, Or.inl e⟩
@@ -332,7 +330,7 @@ theorem exists_diamond_subset_of_nonempty (h : CGHDData 𝔊 s t U ψ S)
     ∃ p ∈ correspondingSet (U : Set M) ψ,
       ((𝔊.causality s).Jplus ⊤ S ∩ (𝔊.causality s).Jminus ⊤ {p}) \ {p} ⊆ U := by
   obtain ⟨p₀, hp₀⟩ := hC
-  rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (𝔊.curvesExtend s h.gh)
+  rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (Causality.curvesExtend_of_t1_secondCountable _)
     h.cauchy p₀ with hp₀S | hp₀S
   · exact h.exists_diamond_subset hp₀ hp₀S
   · refine ⟨p₀, hp₀, ?_⟩
@@ -369,7 +367,7 @@ theorem exists_diamond_subset_symm (h : CGHDData 𝔊 s t U ψ S)
       (p ∈ (𝔊.causality s).Jminus ⊤ S ∧
         ((𝔊.causality s).Jminus ⊤ S ∩ (𝔊.causality s).Jplus ⊤ {p}) \ {p} ⊆ U) := by
   obtain ⟨p₀, hp₀⟩ := hC
-  rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (𝔊.curvesExtend s h.gh)
+  rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (Causality.curvesExtend_of_t1_secondCountable _)
     h.cauchy p₀ with hp₀S | hp₀S
   · obtain ⟨p, hp, e⟩ := h.exists_spacelike_corresponding hp₀ hp₀S
     have hpS : p ∈ (𝔊.causality s).Jplus ⊤ S := by
@@ -463,7 +461,7 @@ variable (s) in
 `U` a globally hyperbolic open set with `S` a Cauchy surface of `U` and of `M`, `p ∈ ∂U`
 satisfying (3.10): every neighbourhood `W` of `p` contains `J⁻(q) ∩ Uᶜ ∩ J⁺(S)` for some
 `q ≫ p`. Every hypothesis of the model-free lemma is derived from A2 (`kSide_future`,
-`mem_Zplus`, causal convexity of the Cauchy inclusion `U ⊆ M`). -/
+`stronglyTarentinFuture`, causal convexity of the Cauchy inclusion `U ⊆ M`). -/
 theorem exists_lt_Jminus_compl_subset_of_cauchy (U : Opens M) (S : Set M)
     (hG : (𝔊.causality s).GloballyHyperbolic) (hGU : (𝔊.causality s).GloballyHyperbolicOn U)
     (hSU : S ⊆ U) (hS : (𝔊.causality s).IsCauchySurface S)
@@ -472,17 +470,17 @@ theorem exists_lt_Jminus_compl_subset_of_cauchy (U : Opens M) (S : Set M)
       (𝔊.causality s).Jplus ⊤ S = {p}) {W : Set M} (hW : W ∈ 𝓝 p) :
     ∃ q, (𝔊.causality s).lt ⊤ p q ∧
       (𝔊.causality s).Jminus ⊤ {q} ∩ (U : Set M)ᶜ ∩ (𝔊.causality s).Jplus ⊤ S ⊆ W := by
-  have hA := 𝔊.singularFlatAxioms s
   have kM := kSide_future s hG hS
   have hcv := IsCauchyInclusion.causallyConvexIn ⟨le_top, hGU, hG, S, hSU, hSU', hS⟩
-    hA.causallyArcConnected (Causality.curvesExtendOn_top.2 (𝔊.curvesExtend s hG))
-  exact Causality.exists_lt_Jminus_compl_subset hcv hSU (hA.mem_Zplus p) kM.isClosed_Jplus
+    (𝔊.causallyArcConnected s hG)
+    (Causality.curvesExtendOn_top.2 (Causality.curvesExtend_of_t1_secondCountable _))
+  exact Causality.exists_lt_Jminus_compl_subset hcv hSU (𝔊.stronglyTarentinFuture s hG p) kM.isClosed_Jplus
     kM.isClosed_Jminus (kM.dense p) kM.separates kM.isCompact hp h310.subset hW
 
 variable (s) in
 /-- **Sbierski Lemma 3.11, past side**, at a **regular** `p` (`p ∉ sing₀`): every neighbourhood
 `W` of `p` contains `J⁺(q) ∩ Uᶜ ∩ J⁻(S)` for some `q ≪ p`. At a BTZ point `I⁻(p) = ∅`
-(`Iminus_eq_empty`, a field of the corrected bundle), so the conclusion `∃ q ≪ p` is
+(`Geometry.chronalPastEmpty`), so the conclusion `∃ q ≪ p` is
 **unsatisfiable** there: the past lemma without `p ∉ sing₀` would assert that no BTZ boundary
 point satisfies its hypotheses (past (3.10), `U` GH) — not settled here; no BTZ configuration
 satisfying them is exhibited (R4, finding). -/
@@ -495,12 +493,12 @@ theorem exists_lt_Jplus_compl_subset_past (U : Opens M) (S : Set M)
       (𝔊.causality s).Jminus ⊤ S = {p}) {W : Set M} (hW : W ∈ 𝓝 p) :
     ∃ q, (𝔊.causality s).lt ⊤ q p ∧
       (𝔊.causality s).Jplus ⊤ {q} ∩ (U : Set M)ᶜ ∩ (𝔊.causality s).Jminus ⊤ S ⊆ W := by
-  have hA := 𝔊.singularFlatAxioms s
   have kM := kSide_past s hG hS
   have hcv := IsCauchyInclusion.causallyConvexIn ⟨le_top, hGU, hG, S, hSU, hSU', hS⟩
-    hA.causallyArcConnected (Causality.curvesExtendOn_top.2 (𝔊.curvesExtend s hG))
+    (𝔊.causallyArcConnected s hG)
+    (Causality.curvesExtendOn_top.2 (Causality.curvesExtend_of_t1_secondCountable _))
   exact Causality.exists_lt_Jminus_compl_subset (C := (𝔊.causality s).dual)
-    (Causality.dual_causallyConvexIn.2 hcv) hSU ((hA.mem_Zminus_iff p).2 hreg)
+    (Causality.dual_causallyConvexIn.2 hcv) hSU (𝔊.stronglyTarentinPast s hG p hreg)
     kM.isClosed_Jplus kM.isClosed_Jminus (kM.dense p) kM.separates kM.isCompact hp h310.subset hW
 
 end LevelA

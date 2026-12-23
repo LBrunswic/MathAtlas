@@ -10,8 +10,8 @@ hyperbolicity of the gluing; Sbierski 1309.7591, **Thm 2.7** (`mghdthm:CommonExt
 
 Moved from `Causal.CBG.Ppcm` by T-abs-two-piece-hoist: the section `TwoPiece` and its witness
 `timelikeLine_twoPiece`, byte for byte, with the same full names and the same statements, so that
-a layer-1 module may use them (`Causal.CBG.Ppcm` reaches `Causal.SingularFlat` through
-`Causal.CBG.NoCorresponding` → `Causal.CBG.Pgcd` → `Causal.CBG.Geometry`). This module imports
+a layer-1 module may use them (`Causal.CBG.Ppcm` then reached `Causal.SingularFlat` through
+`Causal.CBG.Geometry`; since T-abs-hoist-cbg-geometry it reaches no model). This module imports
 `Causal.CurveComponents` only, which is ETT-layer (no model, transitively) and brings
 `IsCauchySurfaceOn` (`Causal.Cauchy`), `AbsolutelyMinimalOn` (`Causal.Generated`) and
 `timelikeLine` (`Causal.Lines`). `Causal.CBG.Ppcm` imports this module and keeps the rest of the
