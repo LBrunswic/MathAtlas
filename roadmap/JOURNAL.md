@@ -3074,3 +3074,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: ec138cc4, ledgers 4333cbc5
 - wall time: 22:46–23:38; agents in parallel: 2
 - next: a planning run, to check that nothing more can be certified without the author
+
+## 2026-12-23 23:51 · plan (sixty-first of bbs)
+- roadmap-planner: N68 of papers/bbs/NOTES-3+1.md. More can be certified without the author than N67 said: bbsprop:example (one dispatch, the surgery undone without cylindrical neighbourhoods) and the two definitions on metrics (one dispatch, on tangent vectors, in lean-gx); then a route by hand, about eleven dispatches, for bbsrem:itemize_spacelike_slice_through, bbscor:hs_sphere_lemma_surgery_key_spacetime and bbsrem:defined_cauchy_surfaces_smooth.
+- rulings proposed in N68 § 7, to be recorded with the targets that need them, after their audits.
+- questions for the author, new ones among them: may a row that rests on a cited theorem be certified with it as a named hypothesis (three rows); may the reports on the physics literature be set aside (two rows).
+- next: wave of 3: T-bbs-s7-example-surgery, T-bbs-metric-domination, T-bbs-s7-slice-push (active)
