@@ -193,6 +193,7 @@ import GX.BBS.AdSTachyonGlue
 import GX.BBS.AdSBTZRegularPart
 import GX.BBS.AdSBTZSpace
 import GX.BBS.AdSBTZLineChart
+import GX.BBS.AdSBTZSingular
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf

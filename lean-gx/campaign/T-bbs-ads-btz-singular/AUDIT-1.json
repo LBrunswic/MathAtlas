@@ -1,0 +1,54 @@
+{
+  "target": "T-bbs-ads-btz-singular",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:open_domain_intersection_future",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, status partial: correct. (a) adsBTZSpaceStructure is DEC-317's structure: on AdSBTZSpace (Quot of the closure of W, quotient topology, DEC-315), charts = charts of (adsTachyonW ..).glued read through the inverse of adsBTZSpaceRegularHomeo (carry), sing = pastLine ∪ futureLine by theorem; the identity is an isomorphism between any two δ. (b) IsSingularAdSSpacetime, centred and literal forms are the strict library's definitions, no hypothesis beyond ζ > 0; the literal form (φ.target = univ) is what l.958-960 print, the centred one is an addition. (c) isIso_lineChart is IsIso of kSuspStructure (-1) onto the structure of ℬ, source univ, target {-1 < η x₀}, for every Δ with IsBTZLine, inhabited for both signs. (d) Every point of c has class {btzPast}, every point of c₊ {btzFuture}, and every link in every local model has that type; uniqueness is the strict HasLineClass.unique. The three arguments do distinguish the lines: kGroup's fourth clause is preservation of the time orientation (so an isomorphism cannot exchange past and future, and -id is allowed); the antipode fixes both types and the classes are different singletons; I⁻(c) = ∅ while I⁻(c₊) = ℬ minus c₊. The first is prose resting on kGroup and exists_isIso_adsBTZClassOf, and is worded as such. (e) not_isInteraction_adsBTZSpace and isSingularLine_subset_adsBTZSpace, over every ℓ with IsSingularLine, say it. (f) See finding_check. (g) isIso_adsBTZSpaceChange is IsIso of the two structures, with the lines matched. (h) What is left of the remark is the metric of [BTZ], the normalisation of c and ζ > 0; the table says so. (i) The instance has explicit points (0, 2e₁), (π, 2e₁), (π/2, 0) at φ₁ = 0, ζ = 1."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0, no message. collectAxioms over the constants of the module: only propext, Classical.choice, Quot.sound. The file replayed under `import GX` compiles, so no name clash with the strict library; no full-name clash found by grep in the other scaffold files. Every name in REPORT.json (decls, extra_decls) exists. No lake build was run."
+  },
+  "finding_check": {
+    "tex": "l.1375-1376",
+    "verdict": "right, and rightly phrased as wording",
+    "notes": "With J^± the sentence holds for every point; with the chronological relation it fails exactly on the line itself. adsBTZSpace_futures is about chains of time-like curves (SingularChartStructure.precausality), while l.1035-1037 define I^± by one curve. The finding holds for the printed I^± too: proved in scratch, for all a, b of ℬ, a ≪ b (chain) implies b ∈ chronFuture a (one curve). Every junction of a chain is off c and c₊ by not_lt_of_mem_pastLine and not_lt_of_mem_futureLine, so IsCurve.concat_klt_of_neg (GX.BBS.AdSLocTrans) applies. Compiled, standard axioms; the scratch file is not kept. The same finding is already in paper_findings of the row in papers/bbs/certificate/curation.toml: it should be merged there, not added a second time."
+  },
+  "scope": {
+    "ok": true,
+    "notes": "The target's files are the dispatched Lean file and this directory. The other modified or untracked paths belong to other targets of the wave and to other loops."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZSingular.lean:88",
+      "what": "The checklist row on l.1375-1376 speaks of « the chronological I^± » without saying that it is the chain relation of the precausality, not the one-curve I^± of l.1035-1037. The header says « chains » only at l.71-72, and REPORT.json's finding attributes the result to « the chronological I^± of l.1035-1037 » directly. The attribution is true (see finding_check) but no declaration of the file states it.",
+      "fix": "Say « chains of time-like curves » in the row and in the finding; or add the lemma that a chain in ℬ is one curve (induction on TransGen, SingularChartStructure.IsCurve.concat_klt_of_neg, import GX.BBS.AdSLocTrans), after which the printed I^± is covered."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-ads-btz-singular/REPORT.json: clauses, l.1382-1383",
+      "what": "« here also for the regular part of the structure on ℬ itself (clause 2 of adsBTZSpace_singular) »: clause 2 gives the isomorphism with the glued W and that the class map E → ℬ is a local isomorphism. The isometry with E/⟨γ₀⟩ is not stated there; it follows by composing with the strict isIso_adsBTZRegularHomeo (composition checked in scratch).",
+      "fix": "Write « by clause 2 composed with GX.isIso_adsBTZRegularHomeo », or state the composed isomorphism adsBTZ → ℬ in the file."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZSingular.lean:6",
+      "what": "The title calls the regular part « the static BTZ black hole », which is the identification that SCOPE (b) says is not here. L.11-12 also gives only SCOPE (a), (b) as the reasons for not marking and omits (c), ζ > 0.",
+      "fix": "Title: « E/⟨γ₀⟩ (the paper's static BTZ black hole) with its two singular lines adjoined »; l.12: « SCOPE (a), (b), (c) »."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZSingular.lean:988",
+      "what": "The instance's docstring says « neither of them being z »; the statement gives only z ∉ A.sing and points of pastLine and futureLine, so this needs adsBTZSpaceStructureOf_sing in addition.",
+      "fix": "Drop the words, or write « (z is on neither line) » with a reference to adsBTZSpaceStructureOf_sing."
+    }
+  ]
+}

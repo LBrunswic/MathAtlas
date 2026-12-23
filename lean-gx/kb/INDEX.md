@@ -1038,3 +1038,4 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1033](entries/1033-to-show-a-set-is-a-whole-isotropic-leaf.md) | pattern | To show a set is a whole isotropic leaf prove it closed and stable under short plaque steps |
 | [1034](entries/1034-singularhsstructure-isiso-image-isofolle.md) | pattern | SingularHSStructure.IsIso.image_isoFolLeaf asks for target = univ |
 | [1035](entries/1035-the-largest-label-of-a-compact-leaf-on-a.md) | pattern | The largest label of a compact leaf on a section with an increasing return map is fixed |
+| [1036](entries/1036-put-a-singular-structure-on-a-completed.md) | pattern | Put a singular structure on a completed space with SingularChartStructure.carry |

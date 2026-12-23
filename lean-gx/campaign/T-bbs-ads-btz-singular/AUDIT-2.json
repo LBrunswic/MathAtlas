@@ -1,0 +1,62 @@
+{
+  "target": "T-bbs-ads-btz-singular",
+  "auditor_round": 2,
+  "verdict": "minor",
+  "verdict_notes": "The Lean file and REPORT.json are clean: AUDIT-1's four findings are fixed and nothing is left to change in them. The minor findings are all in the coordinator's proposed curation and commit text.",
+  "labels": [
+    {
+      "label": "bbsrem:open_domain_intersection_future",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Unmarked, partial: correct. adsBTZSpace_futures_printed is about SingularChartStructure.chronFuture, chronPast, causalFuture, causalPast, which are the ends of one IsCurve (KLt (-1)) resp. IsCurve (KLe (-1)) on [0, 1]: the I^±(x), J^±(x) of l.1035-1037, with the curves of record (DEC-255); ℬ has no interaction, so the vertex clause of DEC-269 (c) does not matter. The sets for a line are the unions over its points. adsBTZSpace_lt_iff_chronFuture is an equivalence for all a, b of ℬ, for every φ₁ and every δ with 0 < δ, 2δ ≤ ζ; no other hypothesis. On the line itself « J⁻(c₊) = ℬ = J⁺(c) » rests on the constant curve, i.e. on x ∈ J^±(x)."
+    }
+  ],
+  "audit_1_findings": [
+    {"n": 1, "fixed": true, "notes": "Lemma and printed form added; checklist row, header and REPORT finding say chains and one curve."},
+    {"n": 2, "fixed": true, "notes": "The REPORT clause credits the composition with isIso_adsBTZRegularHomeo and says it is not stated in the file."},
+    {"n": 3, "fixed": true, "notes": "Title: « E/⟨γ₀⟩ with its two singular lines adjoined »; SCOPE (c) named among the reasons for not marking."},
+    {"n": 4, "fixed": true, "notes": "« neither of them being z » dropped."}
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0, no message. Replayed under `import GX`: exit 0, no name clash; collectAxioms over every constant of the module gives only propext, Classical.choice, Quot.sound. The two new names occur in no other file of GX or the scaffold. No lake build was run."
+  },
+  "scope": {
+    "ok": true,
+    "notes": "Line-by-line diff against the text read in round 1: the new import GX.BBS.AdSLocTrans, the docstring lines of the four fixes, and the two new theorems. No earlier statement or proof changed. The target's files are the Lean file and this directory; the other changed paths belong to other targets and loops."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "coordinator's text (a), blocked_on",
+      "what": "« everything is at the geodesic of record and for ζ > 0 (DEC-275 (b)) »: DEC-275 (b) rules on the geodesic only, not on ζ; and ζ > 0 is not the range of everything, the quotient E/⟨γ₀⟩ being proved for every ζ ≠ 0 (GX.adsBTZ_printed).",
+      "fix": "the comparison with the metric of [BTZ] (l.1383–1384); a general space-like geodesic c: everything is at the geodesic of record (DEC-275 (b)), and ℬ and its singular structure are for ζ > 0; the singular structure is GX/BBS/AdSBTZSingular.lean, ℬ ≅ S² × ℝ GX/BBS/AdSBTZSpace.lean, the regular part GX/BBS/AdSBTZRegularPart.lean"
+    },
+    {
+      "severity": "minor",
+      "where": "coordinator's text (b), note",
+      "what": "It credits all of l.1386–1388 to adsBTZSpace_singular. « ℬ is homeomorphic to the product of a 2-sphere with the real line » (l.1387–1388) is not in that theorem; it is GX.adsBTZSpace_printed. That c and c₊ are singular lines (l.1373), which the theorem does prove, is not said.",
+      "fix": "T-bbs-ads-btz-singular (2026-12-23): ℬ with the structure of DEC-317 is a singular AdS spacetime, its singular set exactly c ∪ c₊; c and c₊ are singular lines and every singular line lies in one of them; every point of c is of class {btzPast} and every point of c₊ of class {btzFuture}; there is no interaction (adsBTZSpace_singular). This is l.1373–1377 and, in l.1386–1388, the two singular lines adjoined and their past and future sense (the homeomorphism with S² × ℝ is adsBTZSpace_printed), at the geodesic of record, for every φ₁ and ζ > 0."
+    },
+    {
+      "severity": "minor",
+      "where": "coordinator's text (c), finding on l.1375–1376",
+      "what": "True, with two imprecisions: « off the line itself » does not say that each half of the sentence has its own line, and on that line the causal form holds only because x ∈ J^±(x). The domain of the proof is not said.",
+      "fix": "l.1375–1376 « every point of ℬ lies in the past of the singular line corresponding to c₊ and in the future of the singular line corresponding to c »: true with the causal J^± of l.1035–1037, x ∈ J^±(x) included (J⁻(c₊) = ℬ = J⁺(c)); with the chronological I^± each half holds exactly off its own line (I⁻(c₊) = ℬ ∖ c₊, I⁺(c) = ℬ ∖ c). Proved at the geodesic of record, ζ > 0 (GX.adsBTZSpace_futures_printed). A wording matter."
+    },
+    {
+      "severity": "minor",
+      "where": "coordinator's text (d), commit summary",
+      "what": "The sentence read in ℬ's causal relations is l.1375–1376; l.1376–1377 is the one read on the links.",
+      "fix": "l.1376–1377 read on the links, l.1375–1376 in ℬ's own causal relations"
+    },
+    {
+      "severity": "minor",
+      "where": "papers/bbs/certificate/curation.toml:172-174",
+      "what": "The present notes end with « The singular AdS structure itself is not stated yet. », which the new note makes false. extra_lean_files and decls do not have the new file and theorems.",
+      "fix": "Delete that sentence; add GX/BBS/AdSBTZSingular.lean to extra_lean_files, and GX.adsBTZSpace_singular and GX.adsBTZSpace_futures_printed to decls."
+    }
+  ]
+}
