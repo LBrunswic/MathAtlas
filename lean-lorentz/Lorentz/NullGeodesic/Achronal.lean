@@ -38,7 +38,7 @@ by ERS 1802.03020, Theorem 4.64, Step 2 (`ghd_02_19.tex:880`). No label is marke
 ## SCOPE (disclosed)
 
 * That `∂V₀ ∩ J⁺(S)` is achronal, and that the curve from `r` to `q` stays in it, are the consumer's
-  (T-loc-quasilinear-frontier).
+  (`Lorentz.QuasilinearFrontier`).
 * Both metrics are on one manifold `M`: in the use, `M = U₁ ∩ U₂` and `Metric.restrict`. So the theorems apply to the
   part of the curve that is in `U₂`, over an interval `I` that may be half-open. That the curve does not leave `U₂`
   before `S` needs more, and is the consumer's: a curve without past end point in `U₂` meets the Cauchy surface `S`.

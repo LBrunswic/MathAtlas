@@ -22,8 +22,9 @@ resulting `Causal.Causality` are in `Lorentz.MetricCausality`.
   dimension they give the same `≪` and the same `≤` as here: `TimeOrientation.causality_lt_iff_ofClass`,
   `causality_le_iff_leOfClass` (`Lorentz.SmoothCausal.SmoothCurves`; piecewise C^m curves for a C^n
   metric, `m + 1 ≤ n`). For a continuous metric Sbierski remarks after Definition 2.2 that lower
-  regularity gives the same `≪`, by smoothing, and that this argument fails for causal curves: cited,
-  not proved.
+  regularity gives the same `≪`, by smoothing, and that this argument fails for causal curves. The first
+  is proved for the piecewise C¹ curves, which define `≪` here:
+  `TimeOrientation.causality_lt_iff_exists_curveOn_Icc` (`Lorentz.C0Curves.Smoothing`). The second is cited.
 * For a metric that is not smooth, Chruściel and Grant take causal curves locally Lipschitz. The
   `≤` here is the one of piecewise C¹ curves at every regularity (docs/DESIGN.md, § 4).
 

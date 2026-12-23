@@ -1,0 +1,610 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-timelike-curves",
+ "files": [
+  "scaffold/LorentzScaffold/C0Curves.lean",
+  "scaffold/LorentzScaffold/C0Curves/Smoothing.lean",
+  "scaffold/LorentzScaffold/C0Curves/Definitions.lean",
+  "scaffold/LorentzScaffold/C0Curves/Results.lean",
+  "scaffold/LorentzScaffold/C0Curves/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-timelike-curves/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 29 declarations, in Probe.lean. The module builds with no warning.",
+ "key_lemma": {
+  "decls": [
+   "Lorentz.TimeOrientation.IsArc.exists_chord",
+   "Lorentz.TimeOrientation.causality_lt_iff_exists_curveOn_Icc"
+  ],
+  "statement": "For a continuous metric, x <<_W y for the piecewise C^1 timelike curves iff a future directed timelike curve of W, piecewise C^n, goes from x to y, over any [a, b] given in advance; every open W, every n != 0 (infinity and omega included), a C^n manifold; no Hausdorff, no finite dimension.",
+  "proof": "near each of its times a C^1 timelike arc has timelike chords in the chart: mean value inequality for the derivative, and the openness of the future cone in the tangent bundle. No exponential map.",
+  "tex": ":252, « we can always smooth out a piecewise less regular timelike curve »: proved for piecewise C^1 curves, in the form that << is the same. Locally Lipschitz curves are not treated. docs/DESIGN.md § 4, and the SCOPE of Lorentz/Curves.lean, say « cited, not proved » and can be updated."
+ },
+ "labels": [
+  {
+   "label": "schwdef:timelike_curve",
+   "printed_name": "Definition 2.1",
+   "tex_lines": [
+    235,
+    237
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.Metric.IsPiecewiseTimelikeCurve"
+   ],
+   "package_relation": [
+    "Lorentz.Metric.isPiecewiseTimelikeCurve_iff",
+    "Lorentz.isPiecewiseContMDiff_Icc_iff",
+    "Lorentz.mem_connectedComponentIn_isTimelike_iff"
+   ],
+   "printed": "\\begin{definition}\nLet $(M,g)$ be a Lorentzian manifold with a continuous metric. A piecewise smooth curve $\\gamma : I \\to M$, where $I \\subseteq \\R$ is connected, is called a \\emph{timelike curve} if, and only if, for all $s \\in I$, where $\\gamma$ is differentiable, we have $\\dot{\\gamma}(s)$ is timelike, and at each point of $I$, where the right-sided and left-sided derivative do not coincide, they are still both timelike and lie in the same connectedness component of the timelike double cone in the tangent space. \n\\end{definition}",
+   "clauses": [
+    [
+     "I ⊆ R connected",
+     "I.OrdConnected and I.Nontrivial (question)"
+    ],
+    [
+     "gamma piecewise smooth",
+     "piecewise : IsPiecewiseContMDiff E n I c, n = ∞ (question)"
+    ],
+    [
+     "for all s in I where gamma is differentiable, the derivative is timelike",
+     "timelike: differentiability within I, so one-sided at an end of I that belongs to I"
+    ],
+    [
+     "where the right- and left-sided derivatives do not coincide, both are timelike and in the same component of the timelike double cone",
+     "corner: at the points of I with points of I on both sides; the component is mathlib's connectedComponentIn of {v | g(v,v) < 0} in T_{c(s)}M"
+    ],
+    [
+     "no time orientation in the setting",
+     "none asked"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": "Lorentz.Metric"
+    },
+    {
+     "paper": "manifolds smooth, Hausdorff, second countable, of dimension d+1 >= 2 (:228)",
+     "here": "weakened",
+     "note": "class C^n for curves piecewise C^n, n != 0; the paper's case is n = infinity on a smooth manifold (Probe.lean). The rest is not asked"
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no",
+   "questions": [
+    "« Piecewise smooth » (:236): read as smooth up to the ends on closed pieces, finitely many on each segment of I. Over [a, b] this is a finite subdivision (isPiecewiseContMDiff_Icc_iff). Over an open interval the breaks may accumulate at an end; the paper does not say. It matters only for curves over non-compact intervals, not for p << q.",
+    "I « connected » (:236): read with more than one point. Over one point there is no tangent; if such a curve were timelike, p << p would hold for every p."
+   ],
+   "findings": []
+  },
+  {
+   "label": "schwdef:future_past_directed",
+   "printed_name": "Definition 2.2",
+   "tex_lines": [
+    239,
+    246
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.TimeOrientation.IsFutureDirectedCurve",
+    "Lorentz.TimeOrientation.IsPastDirectedCurve",
+    "Lorentz.TimeOrientation.CurveLt",
+    "Lorentz.TimeOrientation.CurveGt",
+    "Lorentz.TimeOrientation.timelikeFuture",
+    "Lorentz.TimeOrientation.timelikePast"
+   ],
+   "package_relation": [
+    "Lorentz.TimeOrientation.isFutureDirectedCurve_iff_forall",
+    "Lorentz.TimeOrientation.isPastDirectedCurve_iff_forall",
+    "Lorentz.TimeOrientation.isFutureDirectedCurve_iff",
+    "Lorentz.TimeOrientation.isPastDirectedCurve_iff",
+    "Lorentz.TimeOrientation.isFutureDirectedCurve_or_isPastDirectedCurve",
+    "Lorentz.TimeOrientation.curveLt_iff",
+    "Lorentz.TimeOrientation.curveGt_iff",
+    "Lorentz.TimeOrientation.timelikeFuture_eq",
+    "Lorentz.TimeOrientation.timelikePast_eq",
+    "Lorentz.TimeOrientation.restrict_curveLt_iff",
+    "Lorentz.TimeOrientation.restrict_curveGt_iff",
+    "Lorentz.TimeOrientation.causality_lt_iff_exists_isFutureDirectedCurve"
+   ],
+   "printed": "\\begin{definition}\nLet $(M,g)$ be a time-oriented Lorentzian manifold with a continuous metric.\n\\begin{enumerate}\n\\item A timelike curve $\\gamma : I \\to M$ is called \\emph{future (past) directed} if, and only if, its (one-sided) tangent vector is future (past) directed at some point of $I$ (and hence at all points of $I$).\n\\item For two points $p,q \\in M$ we define $p \\ll q$ ($p \\gg q$) to mean that there exists a future (past) directed timelike curve from $p$ to $q$.\n\\item For a point $p \\in M$, we define the \\emph{timelike future $I^+(p, M)$ of $p$ in $M$} by $\\{ q \\in M \\; | \\; p \\ll q \\}$. The \\emph{timelike past $I^-(p, M)$ of $p$} is defined analogously.\n\\end{enumerate}\n\\end{definition}",
+   "clauses": [
+    [
+     "(1) a timelike curve is future (past) directed iff its (one-sided) tangent vector is, at some point",
+     "the two definitions, with « at some point » and one-sided tangents"
+    ],
+    [
+     "(1) « and hence at all points of I »",
+     "proved: isFutureDirectedCurve_iff_forall, isPastDirectedCurve_iff_forall"
+    ],
+    [
+     "(2) p << q (p >> q): a future (past) directed timelike curve from p to q",
+     "CurveLt, CurveGt: over a segment [a, b], a < b, c(a) = p, c(b) = q"
+    ],
+    [
+     "(3) I^+(p, M) = {q | p << q}, I^-(p, M) analogous",
+     "timelikeFuture, timelikePast = {q | p >> q}"
+    ],
+    [
+     "package",
+     "p << q is τ.causality.lt ⊤ p q, p >> q is τ.causality.lt ⊤ q p; for g|_U on the manifold U it is τ.causality.lt U, for every open U"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": "Lorentz.Metric"
+    },
+    {
+     "paper": "time-oriented",
+     "here": "carried",
+     "note": "any TimeOrientation"
+    },
+    {
+     "paper": "manifolds smooth, Hausdorff, second countable, of dimension d+1 >= 2 (:228)",
+     "here": "weakened",
+     "note": "class C^n for curves piecewise C^n, n != 0; the paper's case is n = infinity on a smooth manifold (Probe.lean). The rest is not asked"
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no",
+   "questions": [],
+   "findings": []
+  },
+  {
+   "label": "schwrem:setting_above_definition_time_oriented",
+   "printed_name": "Remark 2.3",
+   "tex_lines": [
+    248,
+    250
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.exists_curveGt_not_restrict"
+   ],
+   "package_relation": [
+    "Lorentz.TimeOrientation.restrict_curveLt_iff",
+    "Lorentz.TimeOrientation.restrict_curveGt_iff",
+    "Lorentz.isConnected_slitSpace"
+   ],
+   "printed": "\\begin{remark}\nIn the setting of the above definition, where $(M,g)$ is a time-oriented Lorentzian manifold with a continuous metric, consider an open subset $U \\subseteq M$. Note that $(U,g|_U)$ is a Lorentzian manifold in its own right, and in particular the future $I^+(p,U)$ of a point $p \\in U$ is defined with respect to the causality structure of the manifold $(U,g|_U)$, and \\emph{not} with respect to the causality structure of the ambient manifold $M$. Hence, there might be a point $q \\in U$ which can be connected to $p$ via a past directed timelike curve lying in $M$, which, however, cannot be connected to $p$ via a past directed timelike curve lying entirely in $U$.\n\\end{remark}",
+   "clauses": [
+    [
+     "(U, g|_U) is a Lorentzian manifold and I^+(p, U) is defined with respect to it",
+     "τ.restrict U on the manifold U (Lorentz.TimeOrientation.restrict, in the package); I^+(p, U) is (τ.restrict U).timelikeFuture"
+    ],
+    [
+     "there might be q in U connected to p by a past directed timelike curve in M",
+     "example in Minkowski space R × F, F != 0: CurveGt q p in M"
+    ],
+    [
+     "and not by one lying entirely in U",
+     "not CurveGt q p in the manifold U; also q in I^+(p, M), not in I^+(p, U)"
+    ],
+    [
+     "(more than printed)",
+     "U is connected"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "a time-oriented manifold with a continuous metric",
+     "here": "carried",
+     "note": "the remark says that something may happen; the example is Minkowski space, of any dimension >= 2"
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no",
+   "questions": [
+    "« q can be connected to p via a past directed curve »: read as a curve from q to p. For the other reading exchange the names of the two points; the theorem covers both, since p and q play no other part."
+   ],
+   "findings": []
+  },
+  {
+   "label": "schwprop:FutureOpen",
+   "printed_name": "Proposition 2.6",
+   "tex_lines": [
+    291,
+    294
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast"
+   ],
+   "package_relation": [
+    "Lorentz.TimeOrientation.timelikeFuture_eq",
+    "Lorentz.TimeOrientation.timelikePast_eq",
+    "Lorentz.TimeOrientation.causality_lt_iff_exists_curveOn_Icc"
+   ],
+   "printed": "\\begin{proposition}\n\\label{FutureOpen}\nLet $(M,g)$ be a Lorentzian manifold with a continuous metric $g$. For all $p \\in M$ the timelike future $I^+(p,M)$ and the timelike past $I^-(p,M)$ of $p$ are open in $M$.\n\\end{proposition}",
+   "clauses": [
+    [
+     "(M, g) with a continuous metric",
+     "carried"
+    ],
+    [
+     "for all p, I^+(p, M) and I^-(p, M) are open",
+     "the conjunction, for every p, with the sets of Def 2.2"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": "Lorentz.Metric"
+    },
+    {
+     "paper": "no time orientation named",
+     "here": "in the setting of Def 2.2",
+     "note": "I^± is defined there for a time-oriented (M, g); the theorem is for every time orientation"
+    },
+    {
+     "paper": "manifolds smooth, Hausdorff, second countable, of dimension d+1 >= 2 (:228)",
+     "here": "weakened",
+     "note": "class C^n for curves piecewise C^n, n != 0; the paper's case is n = infinity on a smooth manifold (Probe.lean). The rest is not asked"
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no",
+   "questions": [
+    "The proposition names no time orientation. Read in the setting of Def 2.2, the only one where I^± is defined."
+   ],
+   "findings": [
+    ":291–294 and :310–315: « Let (M, g) be a Lorentzian manifold with a continuous metric »; I^± and « future directed » (Def 2.2) need a time-oriented one. « time-oriented » could be added. A precision."
+   ]
+  },
+  {
+   "label": "schwprop:UnionPasts",
+   "printed_name": "Proposition 2.7",
+   "tex_lines": [
+    310,
+    316
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.TimeOrientation.timelikePast_eq_biUnion"
+   ],
+   "package_relation": [
+    "Causal.Causality.schw_prop_2_7"
+   ],
+   "printed": "\\begin{proposition}\n\\label{UnionPasts}\nLet $(M,g)$ be a Lorentzian manifold with a continuous metric $g$. Let $\\gamma : [0,1] \\to M$ be a future directed timelike curve. Then the following holds:\n\\begin{equation*}\nI^-\\big(\\gamma(1),M\\big) = \\bigcup_{0 \\leq s <1} I^-\\big(\\gamma(s),M\\big) \\;.\n\\end{equation*}\n\\end{proposition}",
+   "clauses": [
+    [
+     "gamma : [0,1] → M a future directed timelike curve",
+     "IsFutureDirectedCurve n (Icc 0 1) γ, Defs 2.1 and 2.2"
+    ],
+    [
+     "I^-(γ(1), M) = ∪_{0 ≤ s < 1} I^-(γ(s), M)",
+     "the same equality of sets"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": "Lorentz.Metric"
+    },
+    {
+     "paper": "no time orientation named",
+     "here": "in the setting of Def 2.2",
+     "note": "as for Prop 2.6"
+    },
+    {
+     "paper": "manifolds smooth, Hausdorff, second countable, of dimension d+1 >= 2 (:228)",
+     "here": "weakened",
+     "note": "class C^n for curves piecewise C^n, n != 0; the paper's case is n = infinity on a smooth manifold (Probe.lean). The rest is not asked"
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no",
+   "questions": [],
+   "findings": []
+  },
+  {
+   "label": "schwdef:future_past_extendible",
+   "printed_name": "Definition 2.10",
+   "tex_lines": [
+    361,
+    363
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.IsEndInterval",
+    "Lorentz.FutureExtendible",
+    "Lorentz.PastExtendible",
+    "Lorentz.FutureInextendible",
+    "Lorentz.PastInextendible",
+    "Lorentz.Inextendible"
+   ],
+   "package_relation": [
+    "Lorentz.futureExtendible_iff",
+    "Lorentz.pastExtendible_iff",
+    "Lorentz.TimeOrientation.isInextendibleTimelike_iff",
+    "Lorentz.TimeOrientation.inextensible_of_inextendible"
+   ],
+   "printed": "\\begin{definition}\nLet $(M,g)$ be a time-oriented Lorentzian manifold with a continuous metric, and let $I \\subseteq \\R$ be one of the following intervals $(a,b)$, $(a,b]$, $[a,b)$, or $[a,b]$, where $a <b$.  A future directed timelike curve $\\gamma : I \\to M$ is said to be \\emph{future (past) extendible} if, and only if, $\\gamma$ can be extended to $I \\cup \\{b\\}$ ($I \\cup \\{a\\}$) as a continuous curve. Otherwise, $\\gamma$ is called \\emph{future (past) inextendible}. Moreover, we call $\\gamma$ inextendible if, and only if, $\\gamma$ is future and past inextendible.\n\\end{definition}",
+   "clauses": [
+    [
+     "I one of (a,b), (a,b], [a,b), [a,b], a < b",
+     "IsEndInterval a b I"
+    ],
+    [
+     "gamma a future directed timelike curve",
+     "a hypothesis of the theorems, IsFutureDirectedCurve n I c; the four predicates are defined for any map"
+    ],
+    [
+     "future (past) extendible iff it extends to I ∪ {b} (I ∪ {a}) as a continuous curve",
+     "∃ c', ContinuousOn c' (I ∪ {b}) ∧ EqOn c' c I, and with a"
+    ],
+    [
+     "otherwise future (past) inextendible",
+     "the negations"
+    ],
+    [
+     "inextendible iff future and past inextendible",
+     "Inextendible, the conjunction"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": "Lorentz.Metric"
+    },
+    {
+     "paper": "time-oriented",
+     "here": "carried",
+     "note": "any TimeOrientation"
+    },
+    {
+     "paper": "manifolds smooth, Hausdorff, second countable, of dimension d+1 >= 2 (:228)",
+     "here": "weakened",
+     "note": "class C^n for curves piecewise C^n, n != 0; the paper's case is n = infinity on a smooth manifold (Probe.lean). The rest is not asked"
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no. OQ-114 is about Def 2.12, which uses this definition; nothing here is about Cauchy hypersurfaces",
+   "questions": [
+    "a and b are real numbers, as printed: see the finding on :586."
+   ],
+   "findings": [
+    ":362 allows the intervals with real ends a < b only, and I ∪ {b} has a meaning only then; :586 calls « future inextendible » a curve over [0, ∞). A precision: allow b = ∞, or say « after a reparametrisation ». The package's notion (no end point) has a meaning over every interval and is equivalent to Def 2.10 over the four."
+   ]
+  },
+  {
+   "label": "schwrem:note_notion_future_past",
+   "printed_name": "Remark 2.11",
+   "tex_lines": [
+    365,
+    367
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.exists_futureExtendible_not_timelike"
+   ],
+   "package_relation": [
+    "Lorentz.not_isPiecewiseTimelikeCurve_of_follows_nullBend",
+    "Lorentz.nullBend_futureExtensible"
+   ],
+   "printed": "\\begin{remark}\nNote that the notion of future (past) extendibility of timelike curves only requires the extendibility of the timelike curve as a \\emph{continuous} curve. It thus may well happen that a timelike curve is future extendible, but we can not extend it to the future as a \\emph{timelike} curve.\n\\end{remark}",
+   "clauses": [
+    [
+     "the notion only requires a continuous extension",
+     "Def 2.10 above"
+    ],
+    [
+     "a timelike curve may be future extendible",
+     "t ↦ (t, t² e/2), |e| = 1, over [0, 1) in Minkowski space; smooth, future directed, FutureExtendible 1"
+    ],
+    [
+     "and not extendible to the future as a timelike curve",
+     "no timelike curve over an interval that contains [0, 1] agrees with it on [0, 1); and, with any other parameter, no timelike curve over a segment follows it and leaves it. Both for curves piecewise C^n, every n != 0"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "a time-oriented manifold with a continuous metric",
+     "here": "carried",
+     "note": "an example, in Minkowski space of any dimension >= 2"
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no",
+   "questions": [],
+   "findings": [
+    "This is about our binder and curation, not the paper: they say that Rem 2.11 is the failure of « ETT inextensible implies inextendible in the sense of Def 2.10 ». The curve of the example is ETT-extensible (nullBend_futureExtensible), so it does not show that. ETT extends by causal curves, Rem 2.11 is about piecewise smooth timelike ones. Whether the converse holds is not settled here; for a C^2 metric on an open set of a finite-dimensional space, with ≤ antisymmetric and a C^1 causal field, it is proved: Lorentz.TimeOrientation.not_isFutureEnd_of_inextensible (Lorentz/TimelikeLines/EndPoints.lean). For a continuous metric it is not settled."
+   ]
+  },
+  {
+   "label": "schwdef:timelike_homotopic_fixed_endpoints",
+   "printed_name": "Definition 2.13",
+   "tex_lines": [
+    380,
+    386
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.TimeOrientation.IsTimelikeHomotopy",
+    "Lorentz.TimeOrientation.TimelikeHomotopic",
+    "Lorentz.TimeOrientation.IsFutureOneConnected"
+   ],
+   "package_relation": [
+    "Lorentz.TimeOrientation.isTimelikeHomotopy_iff",
+    "Lorentz.TimeOrientation.TimelikeHomotopic.chronallyHomotopicOn",
+    "Lorentz.minkowski_isFutureOneConnected"
+   ],
+   "printed": "\\begin{definition}\nLet $(M,g)$ be a time-oriented Lorentzian manifold with a continuous metric. \n\\begin{enumerate}\n\\item Two future directed timelike curves $\\gamma_i : [0,1] \\to M$, $i = 0,1$, with $\\gamma_0(0) = \\gamma_1(0)$ and $\\gamma_0(1) = \\gamma_1(1)$ are called \\emph{timelike homotopic with fixed endpoints} if, and only if, there exists a continuous map $\\Gamma : [0,1] \\times [0,1] \\to M$ such that $\\Gamma(t, \\cdot)$ is a future directed timelike curve from $\\gamma_0(0)$ to $\\gamma_0(1)$ for all $t \\in [0,1]$  and, moreover, $\\Gamma(0, \\cdot) = \\gamma_0(\\cdot)$ and $\\Gamma(1,\\cdot) = \\gamma_1(\\cdot)$. The map $\\Gamma$ is also called a \\emph{timelike homotopy with fixed endpoints between $\\gamma_0$ and $\\gamma_1$}.\n\\item We say that $(M,g)$ is \\emph{future one-connected} if, and only if, for all $p, q \\in M$, any two future directed timelike curves from $p$ to $q$ are timelike homotopic with fixed endpoints.\n\\end{enumerate}\n\\end{definition}",
+   "clauses": [
+    [
+     "(1) two future directed timelike curves over [0,1] with the same ends",
+     "the first four conditions of TimelikeHomotopic"
+    ],
+    [
+     "Γ : [0,1]² → M continuous",
+     "ContinuousOn (uncurry Γ) on [0,1]²"
+    ],
+    [
+     "Γ(t, ·) a future directed timelike curve from γ_0(0) to γ_0(1), for all t in [0,1]",
+     "futureDirected, source, target"
+    ],
+    [
+     "Γ(0, ·) = γ_0, Γ(1, ·) = γ_1",
+     "eqOn_zero, eqOn_one, on [0,1]"
+    ],
+    [
+     "(2) future one-connected: for all p, q any two future directed timelike curves from p to q are timelike homotopic",
+     "IsFutureOneConnected, curves over [0,1], as (1) asks"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": "Lorentz.Metric"
+    },
+    {
+     "paper": "time-oriented",
+     "here": "carried",
+     "note": "any TimeOrientation"
+    },
+    {
+     "paper": "manifolds smooth, Hausdorff, second countable, of dimension d+1 >= 2 (:228)",
+     "here": "weakened",
+     "note": "class C^n for curves piecewise C^n, n != 0; the paper's case is n = infinity on a smooth manifold (Probe.lean). The rest is not asked"
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no. That Sbierski's future one-connectedness is ETT's is not proved (T-lor-chronal-polygons); the definition does not need it",
+   "questions": [
+    "(2) says « any two future directed timelike curves from p to q »; (1) is for curves over [0,1], so (2) is read with curves over [0,1]."
+   ],
+   "findings": []
+  },
+  {
+   "label": "schwdef:timelike_separated_set",
+   "printed_name": "Definition 2.14 and the sentence after it",
+   "tex_lines": [
+    390,
+    393
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.Metric.TimelikeSeparated",
+    "Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed"
+   ],
+   "package_relation": [
+    "Lorentz.TimeOrientation.timelikeSeparated_iff_forall_not_lt",
+    "Lorentz.TimeOrientation.timelikeSeparated_iff_chronallySeparated",
+    "Lorentz.TimeOrientation.timelikeSeparated_of_chronallySeparated",
+    "Lorentz.minkowski_timelikeSeparated"
+   ],
+   "printed": "\\begin{definition}\nGiven two sets $A,B \\subseteq M$, we say that $A$ and $B$ are \\emph{timelike separated by a set $K \\subseteq M$} if, and only if, every timelike curve connecting $A$ and $B$ intersects $K$ - i.e., for any timelike curve $\\sigma : [0,1] \\to M$ with $\\sigma(0) \\in A$ and $\\sigma(1) \\in B$ there exists an $s_0 \\in [0,1]$ with $\\sigma(s_0) \\in K$.\n\\end{definition}\nIf $K$ is a closed set, then $M \\setminus K$ is again a Lorentzian manifold. In this case, we clearly have that $A$ and $B$ are timelike seperated by $K$ if, and only if, $I^+(A,M\\setminus K) \\cap B = \\emptyset$ and $I^-(A, M \\setminus K) \\cap B = \\emptyset$.",
+   "clauses": [
+    [
+     "A, B, K ⊆ M",
+     "sets, no condition"
+    ],
+    [
+     "every timelike curve σ : [0,1] → M with σ(0) in A, σ(1) in B has s_0 in [0,1] with σ(s_0) in K",
+     "the same, with Def 2.1: curves of either direction, no time orientation"
+    ],
+    [
+     "K closed: M ∖ K is again a Lorentzian manifold",
+     "the manifold Kᶜ with τ.restrict"
+    ],
+    [
+     "A, B separated by K iff I^+(A, M∖K) ∩ B = ∅ and I^-(A, M∖K) ∩ B = ∅",
+     "both directions; the futures and pasts are those of the manifold M ∖ K; I^±(A, ·) is the union over the points of A, here of A ∖ K"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": "Lorentz.Metric"
+    },
+    {
+     "paper": "manifolds smooth, Hausdorff, second countable, of dimension d+1 >= 2 (:228)",
+     "here": "weakened",
+     "note": "class C^n for curves piecewise C^n, n != 0; the paper's case is n = infinity on a smooth manifold (Probe.lean). The rest is not asked"
+    },
+    {
+     "paper": "K closed, for the sentence",
+     "here": "carried",
+     "note": ""
+    }
+   ],
+   "sorries": [],
+   "depends_on_open_question": "no",
+   "questions": [
+    "I^±(A, M ∖ K) for a set A is not defined in the paper, and A need not lie in M ∖ K. Read as the union of I^±(p, M ∖ K) over p in A ∖ K. The sentence needs a time orientation, any one."
+   ],
+   "findings": []
+  }
+ ],
+ "instances": [
+  "Minkowski space R × F, F any nonzero real inner product space: Remarks 2.3, 2.11",
+  "minkowski_isFutureOneConnected: Def 2.13 (2) holds for Minkowski space (convex combinations)",
+  "minkowski_corner_isPiecewiseTimelikeCurve: a timelike curve with a true corner; minkowski_zigzag_not_isPiecewiseTimelikeCurve: t ↦ (|t|, 0) is piecewise smooth with two timelike one-sided derivatives at 0 and is not a timelike curve, so the clause on components is used",
+  "minkowski_timelikeSeparated: {1} × {|x| ≤ 2} separates (0,0) from (2,0), and ∅ does not",
+  "Probe.lean: Prop 2.6 for kinkMetric, continuous and not C^1"
+ ],
+ "findings": [
+  "No statement of the nine rows is false as printed. The items below are precisions.",
+  ":291–294, :310–315 (Props 2.6, 2.7) and :393: a time orientation is used and not named.",
+  ":362 against :586: Def 2.10 is for intervals with real ends; a curve over [0, ∞) is called future inextendible.",
+  ":393: I^±(A, ·) for a set A is not defined.",
+  ":236: « I connected » includes a single point, where Def 2.1 has no meaning.",
+  "Our own binder (binder.toml, rows schwdef:future_past_extendible and schwrem:note_notion_future_past), the curation row of Def 2.10 and Causal/SchwCausalLemmas.lean:76 give Rem 2.11 as the failure of the converse « ETT inextensible implies inextendible ». The example of Rem 2.11 does not show it: the curve is ETT-extensible (nullBend_futureExtensible). To correct."
+ ],
+ "questions": [
+  "« Piecewise smooth » (:236): read as smooth up to the ends on closed pieces, finitely many on each segment of I. Over [a, b] this is a finite subdivision (isPiecewiseContMDiff_Icc_iff). Over an open interval the breaks may accumulate at an end; the paper does not say. It matters only for curves over non-compact intervals, not for p << q.",
+  "I « connected » (:236): read with more than one point. Over one point there is no tangent; if such a curve were timelike, p << p would hold for every p.",
+  "None of these readings changes p << q, I^± or the propositions. None depends on OQ-114 or OQ-115; both are left as they are, and Def 2.12 is not stated."
+ ],
+ "extra_decls": [
+  "Lorentz.Metric.velocityOn_subset",
+  "Lorentz.TimeOrientation.IsTimelikeSegment.mono",
+  "Lorentz.TimeOrientation.IsTimelikeSegment.isPiecewiseTimelike",
+  "Lorentz.leftVelocity_eq",
+  "Lorentz.rightVelocity_eq",
+  "Lorentz.TimeOrientation.IsPastTimelike",
+  "Lorentz.TimeOrientation.reverse_isFutureTimelike_iff_isPastTimelike",
+  "Lorentz.TimeOrientation.exists_timelikeCurve_iff",
+  "Lorentz.TimeOrientation.isPastDirectedCurve_neg_iff",
+  "Lorentz.velocityOn_eq_derivWithin",
+  "Lorentz.minkowskiTime_isFutureTimelike_iff",
+  "Lorentz.minkowski_isPiecewiseTimelike"
+ ],
+ "kb_proposals": [
+  "For a continuous metric, `≪_W` is given by timelike curves of any class: causality_lt_iff_exists_curveOn_Icc gives a piecewise C^n curve over a given [a, b]. Use it in place of exists_isPiecewiseTimelike_of_lt, which needs a C^2 metric.",
+  "Sbierski's printed definitions (1507.00601, § 2) are in C0Curves: to use one, convert with isFutureDirectedCurve_iff, curveLt_iff, restrict_curveLt_iff, then work with IsPiecewiseTimelike and τ.causality.",
+  "Inextendible (Def 2.10) and ETT's Inextensible: the first implies the second (inextensible_of_inextendible); Rem 2.11 is not a counterexample to the converse."
+ ],
+ "notes": "Not marked. At graduation the imports LorentzScaffold.C0Curves.* become Lorentz.C0Curves.*. Metric.IsTimelikeCurve (Lorentz/SmoothCausal/Corresponding.lean) is another notion, without corners; ours is Metric.IsPiecewiseTimelikeCurve. Lemma 2.4, Prop 2.8, Defs 2.9 and 2.12 are not in this target. Imports are heavier than the statements need (TimelikeSlabs for time reversal and affine changes, StructureGlue.Descent for the convexity of the cone)."
+}

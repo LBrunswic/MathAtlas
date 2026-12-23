@@ -18,7 +18,8 @@ spacetime `(U, g(u, du))` globally hyperbolic with Cauchy surface `S`.
   `CausallyArcConnectedOn`, `closure S ∩ U ⊆ S`,
   hence `IsAcausalOn`, `SplitBy`, `InextensibleThrough`; in 4.71 and 4.73 the connectedness of `U₁ ∩ U₂`, by
   `ers_lemma_4_70`, `ers_lemma_4_72` of the package; in 4.79, 4.80 `CurveNestedOn` and `IsCausal` of Minkowski.
-* **Kept**: `hlocal` (local uniqueness, Prop 4.63), `hstay` (`FrontierStaysIn`), `hstep` (`SliceRestart`), in 4.75 inside
+* **Kept**: `hlocal` (local uniqueness, Prop 4.63), `hstay` (`FrontierStaysIn`; proved in `Lorentz.QuasilinearFrontier.Ers`, whose
+  theorems `…_of_restart` do not ask it), `hstep` (`SliceRestart`), in 4.75 inside
   `RestartsIn`; in 4.67's second part `FollowsSolution`; in 4.79 and 4.80 also `hcau`, `hfollow`, `hinext`, `hloc`,
   `hglue`, `hG`, `hex` (Theorem 4.75) and `hDm` (the domain of dependence of `S` in `U` for Minkowski); in 4.82 `hcau`, `hloc`, `hglue`, `hres`, `hG` and the
   restart `GluedRestartAt`. The other hypotheses are the paper's, but for the classes of `g` and `u`, « Cauchy surface »

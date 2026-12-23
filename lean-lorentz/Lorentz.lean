@@ -29,9 +29,11 @@ import Lorentz.StructureGlue
 import Lorentz.SmoothCausal
 import Lorentz.VacuumRestart
 import Lorentz.CauchyNotions
+import Lorentz.QuasilinearFrontier
 import Lorentz.VacuumGeometry
 import Lorentz.Ricci
 import Lorentz.SecondFundamentalForm
 import Lorentz.InitialData
 import Lorentz.CommonDevelopments
 import Lorentz.Constraints
+import Lorentz.C0Curves

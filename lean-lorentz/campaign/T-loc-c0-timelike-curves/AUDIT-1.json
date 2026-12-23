@@ -1,0 +1,337 @@
+{
+ "target": "T-loc-c0-timelike-curves",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Mark the nine rows. The Lean statements are the printed ones, at n = ∞, for a continuous metric; no major finding. The findings are texts.",
+ "labels": [
+  {
+   "label": "schwdef:timelike_curve",
+   "tex_lines": "235–237",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.Metric.IsPiecewiseTimelikeCurve",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Definitions.lean",
+   "notes": "Every clause carried: I connected; piecewise smooth; the derivative timelike wherever the curve is differentiable, one-sided at an end of I; at a corner both one-sided derivatives timelike and in one component of {v | g(v,v) < 0}, mathlib's connectedComponentIn, with no time orientation. The zigzag shows that the component clause is used, the corner example that corners are allowed."
+  },
+  {
+   "label": "schwdef:future_past_directed",
+   "tex_lines": "239–246",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.TimeOrientation.IsFutureDirectedCurve, IsPastDirectedCurve, CurveLt, CurveGt, timelikeFuture, timelikePast",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Definitions.lean",
+   "notes": "« At some point » is the definition, « and hence at all points » a theorem. p ≫ q is a past directed curve from p to q, I^-(p, M) = {q | p ≫ q}. Equal to the package's ≪ and I^± on M and on every open U with g|_U."
+  },
+  {
+   "label": "schwrem:setting_above_definition_time_oriented",
+   "tex_lines": "248–250",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.exists_curveGt_not_restrict",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Examples.lean",
+   "notes": "An example, which is what « there might be » asks; q in I^+(p, M) and not in I^+(p, U), the point of the remark's « hence ». U connected, more than printed."
+  },
+  {
+   "label": "schwprop:FutureOpen",
+   "tex_lines": "291–294",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Results.lean",
+   "notes": "Both sets, every p, every time orientation, continuous metric. I^± is that of Def 2.2, not the package's."
+  },
+  {
+   "label": "schwprop:UnionPasts",
+   "tex_lines": "310–316",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.TimeOrientation.timelikePast_eq_biUnion",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Results.lean",
+   "notes": "The printed equality, 0 ≤ s < 1, for the curves of Def 2.2 over [0, 1]."
+  },
+  {
+   "label": "schwdef:future_past_extendible",
+   "tex_lines": "361–363",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.FutureExtendible, PastExtendible, FutureInextendible, PastInextendible, Inextendible",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Results.lean",
+   "notes": "The four intervals are IsEndInterval; extension as a continuous curve to I ∪ {b}, I ∪ {a}. Defined for any map, applied to timelike curves in the theorems."
+  },
+  {
+   "label": "schwrem:note_notion_future_past",
+   "tex_lines": "365–367",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.exists_futureExtendible_not_timelike",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Examples.lean",
+   "notes": "The example is a future directed smooth timelike curve over [0, 1), future extendible; no timelike curve extends it, with the same or with another parameter."
+  },
+  {
+   "label": "schwdef:timelike_homotopic_fixed_endpoints",
+   "tex_lines": "380–386",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.TimeOrientation.TimelikeHomotopic, IsTimelikeHomotopy, IsFutureOneConnected",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Results.lean",
+   "notes": "Γ continuous on [0,1]², each Γ(t, ·) a future directed timelike curve with the ends of γ₀, Γ(0, ·) = γ₀, Γ(1, ·) = γ₁. (2) for all p, q. Satisfied by Minkowski space."
+  },
+  {
+   "label": "schwdef:timelike_separated_set",
+   "tex_lines": "390–393",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.Metric.TimelikeSeparated; Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Results.lean",
+   "notes": "Curves of either direction. The sentence at :393 both ways, with I^± of the manifold M ∖ K for the restricted metric."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the four modules, the root and Probe.lean (29 axiom lists); the four Lean files changed by `edits` compile with them; no lake build"
+ },
+ "checks": {
+  "definition_rows": "A definition row is well served: the Lean definition follows the printed clauses and does not mention the package's notion; the equivalence with IsPiecewiseTimelike, ≪, IsInextendibleTimelike is a theorem beside it. A mark on the package's notion alone would not do.",
+  "smoothing_lemma": "causality_lt_iff_exists_curveOn_Icc: hypotheses n ≠ 0, a C^n manifold, a < b; continuous metric; any open W. exists_chord takes a C¹ timelike arc and gives, near each time, timelike chart segments inside a given neighbourhood; the open cone is in the tangent bundle over N, so a chord stays in N and is timelike at each of its points. The polygon follows by the relation-family lemma of lean-causal, then concatenation and an affine change of parameter. Nothing hidden. It proves the first half of :252 for piecewise C¹ curves.",
+  "open_questions": "None of the nine depends on OQ-114 (Def 2.12, not stated) or OQ-115 (extensions; no M̃ here). Checked.",
+  "readings": "No OQ row is needed. Piecewise smooth on each segment of I is the usual convention for a curve over any interval, and the one of the marked rows of 1309.7591. If only finitely many pieces were allowed over an open interval, ≪, I^±, Props 2.6 and 2.7, Defs 2.13 and 2.14 would not change, their curves being over segments. I with more than one point; « from p to q » over a segment; Def 2.13 (2) over [0, 1]; I^±(A) as a union: each is forced or changes nothing.",
+  "mark_files": "No split is needed. With the edits every mark is within the first 1100 characters of its file, before the quotations, and the SCOPE blocks end before character 8000: two marks in Definitions, five in Results, two in Examples.",
+  "paper_findings": "No error of the paper. To the author, as precisions: (1) Def 2.10 has real ends, :586 uses it over [0, ∞); (2) « time-oriented » is not said in Props 2.6, 2.7 and at :393. Not worth sending: I^±(A) for a set (usual), a one-point I. The four are graded so in the curation texts.",
+  "remark_2_11": "The correction is right: our texts gave Rem 2.11 as the failure of « ETT inextensible implies Def 2.10 inextendible ». The remark is about timelike extensions, ETT extends by causal curves, and the curve of the example is ETT-extensible. REPORT said that the converse is « not proved » for smooth metrics: it is in the strict library for a C² metric on an open set of a finite-dimensional space (not_isFutureEnd_of_inextensible).",
+  "duplicates": "None in the strict library for the definitions. Metric.IsTimelikeCurve is another notion (no corner); the header now says so."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Definitions.lean, Results.lean, Examples.lean, headers",
+   "what": "The rows can be marked; Defs 2.2, 2.10, 2.13, 2.14 and Remark 2.3 were not quoted, or not in full.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "the same, SCOPE",
+   "what": "Four readings were in the REPORT only: Def 2.13 (2) over [0, 1], I^± of a set and the orientation at :393, « connected to p via a past directed curve », Def 2.10 for any map.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, row schwrem:note_notion_future_past",
+   "what": "« not proved » for the converse is not true for C² metrics on an open set of a finite-dimensional space.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "binder.toml, curation.toml (sbierski-schwarzschild), lean-causal/Causal/SchwCausalLemmas.lean:76",
+   "what": "Rem 2.11 is given as the failure of a converse that it does not touch.",
+   "fix": "graduation"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Definitions.lean",
+   "old": "Target T-loc-c0-timelike-curves (`programme/roadmap.toml`; layer 3, model C0). Source: Sbierski, arXiv 1507.00601,\n§ 2.1, `InexSchwarzschild2.tex`. Candidates for a mark, which only the master session gives:\n`schwdef:timelike_curve` (:235–237), `schwdef:future_past_directed` (:239–246).\n\n> Let $(M,g)$ be a Lorentzian manifold with a continuous metric. A piecewise smooth curve $\\gamma : I \\to M$, where\n> $I \\subseteq \\R$ is connected, is called a \\emph{timelike curve} if, and only if, for all $s \\in I$, where $\\gamma$\n> is differentiable, we have $\\dot{\\gamma}(s)$ is timelike, and at each point of $I$, where the right-sided and\n> left-sided derivative do not coincide, they are still both timelike and lie in the same connectedness component of\n> the timelike double cone in the tangent space. (Def 2.1)\n\n",
+   "new": "Target T-loc-c0-timelike-curves (`programme/roadmap.toml`; layer 3, model C0). Certified (Sbierski, arXiv 1507.00601,\n§ 2.1, `papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`):\n\n* **`schwdef:timelike_curve`** — Definition 2.1, `:235–237`: `Lorentz.Metric.IsPiecewiseTimelikeCurve`, `n = ∞`.\n* **`schwdef:future_past_directed`** — Definition 2.2, `:239–246`: `Lorentz.TimeOrientation.IsFutureDirectedCurve`, `IsPastDirectedCurve`,\n  `CurveLt`, `CurveGt`, `timelikeFuture`, `timelikePast`, `n = ∞`.\n\nDefinition 2.1:\n\n> Let $(M,g)$ be a Lorentzian manifold with a continuous metric. A piecewise smooth curve $\\gamma : I \\to M$, where\n> $I \\subseteq \\R$ is connected, is called a \\emph{timelike curve} if, and only if, for all $s \\in I$, where\n> $\\gamma$ is differentiable, we have $\\dot{\\gamma}(s)$ is timelike, and at each point of $I$, where the right-sided\n> and left-sided derivative do not coincide, they are still both timelike and lie in the same connectedness\n> component of the timelike double cone in the tangent space.\n\nDefinition 2.2:\n\n> Let $(M,g)$ be a time-oriented Lorentzian manifold with a continuous metric. (1) A timelike curve $\\gamma : I \\to\n> M$ is called \\emph{future (past) directed} if, and only if, its (one-sided) tangent vector is future (past)\n> directed at some point of $I$ (and hence at all points of $I$). (2) For two points $p,q \\in M$ we define $p \\ll q$\n> ($p \\gg q$) to mean that there exists a future (past) directed timelike curve from $p$ to $q$. (3) For a point $p\n> \\in M$, we define the \\emph{timelike future $I^+(p, M)$ of $p$ in $M$} by $\\{ q \\in M \\; | \\; p \\ll q \\}$. The\n> \\emph{timelike past $I^-(p, M)$ of $p$} is defined analogously.\n\nThe declarations:\n\n",
+   "why": "marks, with both statements in full; Def 2.2 was not quoted"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Definitions.lean",
+   "old": "* `I` has more than one point.",
+   "new": "  This is the usual convention for a curve over any interval: piecewise smooth on each segment.\n* `Metric.IsTimelikeCurve` (`Lorentz.SmoothCausal.Corresponding`) is another notion, without corners.\n* `I` has more than one point.",
+   "why": "the convention named; two similar names told apart"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Results.lean",
+   "old": "Target T-loc-c0-timelike-curves (`programme/roadmap.toml`; layer 3, model C0). `InexSchwarzschild2.tex`. Candidates\nfor a mark, which only the master session gives: `schwprop:FutureOpen` (:291–306), `schwprop:UnionPasts` (:310–320),\n`schwdef:future_past_extendible` (:361–363), `schwdef:timelike_homotopic_fixed_endpoints` (:380–386),\n`schwdef:timelike_separated_set` (:390–393).\n\n> Prop 2.6. For all $p \\in M$ the timelike future $I^+(p,M)$ and the timelike past $I^-(p,M)$ of $p$ are open in $M$.\n\n> Prop 2.7. Let $\\gamma : [0,1] \\to M$ be a future directed timelike curve. Then\n> $I^-(\\gamma(1),M) = \\bigcup_{0 \\leq s <1} I^-(\\gamma(s),M)$.\n\n",
+   "new": "Target T-loc-c0-timelike-curves (`programme/roadmap.toml`; layer 3, model C0). Certified (Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`), all with `n = ∞`:\n\n* **`schwprop:FutureOpen`** — Proposition 2.6, `:291–294`: `Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast`.\n* **`schwprop:UnionPasts`** — Proposition 2.7, `:310–316`: `Lorentz.TimeOrientation.timelikePast_eq_biUnion`.\n* **`schwdef:future_past_extendible`** — Definition 2.10, `:361–363`: `Lorentz.FutureExtendible`, `PastExtendible`,\n  `FutureInextendible`, `PastInextendible`, `Inextendible`, over the intervals `IsEndInterval`.\n* **`schwdef:timelike_homotopic_fixed_endpoints`** — Definition 2.13, `:380–386`: `Lorentz.TimeOrientation.TimelikeHomotopic`,\n  `IsTimelikeHomotopy`, `IsFutureOneConnected`.\n* **`schwdef:timelike_separated_set`** — Definition 2.14 and the sentence after it, `:390–393`: `Lorentz.Metric.TimelikeSeparated`,\n  `Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed`.\n\nProposition 2.6:\n\n> Let $(M,g)$ be a Lorentzian manifold with a continuous metric $g$. For all $p \\in M$ the timelike future\n> $I^+(p,M)$ and the timelike past $I^-(p,M)$ of $p$ are open in $M$.\n\nProposition 2.7:\n\n> Let $(M,g)$ be a Lorentzian manifold with a continuous metric $g$. Let $\\gamma : [0,1] \\to M$ be a future directed\n> timelike curve. Then the following holds: $$I^-\\big(\\gamma(1),M\\big) = \\bigcup_{0 \\leq s <1}\n> I^-\\big(\\gamma(s),M\\big) \\;.$$\n\nDefinition 2.10:\n\n> Let $(M,g)$ be a time-oriented Lorentzian manifold with a continuous metric, and let $I \\subseteq \\R$ be one of\n> the following intervals $(a,b)$, $(a,b]$, $[a,b)$, or $[a,b]$, where $a <b$. A future directed timelike curve\n> $\\gamma : I \\to M$ is said to be \\emph{future (past) extendible} if, and only if, $\\gamma$ can be extended to $I\n> \\cup \\{b\\}$ ($I \\cup \\{a\\}$) as a continuous curve. Otherwise, $\\gamma$ is called \\emph{future (past)\n> inextendible}. Moreover, we call $\\gamma$ inextendible if, and only if, $\\gamma$ is future and past inextendible.\n\nDefinition 2.13:\n\n> Let $(M,g)$ be a time-oriented Lorentzian manifold with a continuous metric. (1) Two future directed timelike\n> curves $\\gamma_i : [0,1] \\to M$, $i = 0,1$, with $\\gamma_0(0) = \\gamma_1(0)$ and $\\gamma_0(1) = \\gamma_1(1)$ are\n> called \\emph{timelike homotopic with fixed endpoints} if, and only if, there exists a continuous map $\\Gamma :\n> [0,1] \\times [0,1] \\to M$ such that $\\Gamma(t, \\cdot)$ is a future directed timelike curve from $\\gamma_0(0)$ to\n> $\\gamma_0(1)$ for all $t \\in [0,1]$ and, moreover, $\\Gamma(0, \\cdot) = \\gamma_0(\\cdot)$ and $\\Gamma(1,\\cdot) =\n> \\gamma_1(\\cdot)$. The map $\\Gamma$ is also called a \\emph{timelike homotopy with fixed endpoints between\n> $\\gamma_0$ and $\\gamma_1$}. (2) We say that $(M,g)$ is \\emph{future one-connected} if, and only if, for all $p, q\n> \\in M$, any two future directed timelike curves from $p$ to $q$ are timelike homotopic with fixed endpoints.\n\nDefinition 2.14 and the sentence after it:\n\n> Given two sets $A,B \\subseteq M$, we say that $A$ and $B$ are \\emph{timelike separated by a set $K \\subseteq M$}\n> if, and only if, every timelike curve connecting $A$ and $B$ intersects $K$ - i.e., for any timelike curve $\\sigma\n> : [0,1] \\to M$ with $\\sigma(0) \\in A$ and $\\sigma(1) \\in B$ there exists an $s_0 \\in [0,1]$ with $\\sigma(s_0) \\in\n> K$. If $K$ is a closed set, then $M \\setminus K$ is again a Lorentzian manifold. In this case, we clearly have\n> that $A$ and $B$ are timelike seperated by $K$ if, and only if, $I^+(A,M\\setminus K) \\cap B = \\emptyset$ and\n> $I^-(A, M \\setminus K) \\cap B = \\emptyset$.\n\nThe declarations:\n\n",
+   "why": "marks, with the statements in full"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Results.lean",
+   "old": "* Def 2.10: the ends `a < b`",
+   "new": "* Def 2.10: the predicates are defined for any map; the curves of the definition are those with `IsFutureDirectedCurve`.\n* Def 2.13 (2): the curves from `p` to `q` are over `[0, 1]`, as (1) asks.\n* The sentence after Def 2.14: `I^±(A, M ∖ K)`, for a set `A`, is the union of the `I^±(p, M ∖ K)`, `p ∈ A ∖ K`; the time\n  orientation, which the paper does not name, is any one.\n* Def 2.10: the ends `a < b`",
+   "why": "three readings that were in the REPORT only"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Examples.lean",
+   "old": "Target T-loc-c0-timelike-curves (`programme/roadmap.toml`; layer 3, model C0). `InexSchwarzschild2.tex`. Candidates for\na mark, which only the master session gives: `schwrem:setting_above_definition_time_oriented` (:248–250),\n`schwrem:note_notion_future_past` (:365–367).\n\n> Hence, there might be a point $q \\in U$ which can be connected to $p$ via a past directed timelike curve lying in $M$,\n> which, however, cannot be connected to $p$ via a past directed timelike curve lying entirely in $U$. (Rem 2.3)\n\n> It thus may well happen that a timelike curve is future extendible, but we can not extend it to the future as a\n> \\emph{timelike} curve. (Rem 2.11)\n\n",
+   "new": "Target T-loc-c0-timelike-curves (`programme/roadmap.toml`; layer 3, model C0). Certified (Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`), each remark by an example:\n\n* **`schwrem:setting_above_definition_time_oriented`** — Remark 2.3, `:248–250`: `Lorentz.exists_curveGt_not_restrict`.\n* **`schwrem:note_notion_future_past`** — Remark 2.11, `:365–367`: `Lorentz.exists_futureExtendible_not_timelike`.\n\nRemark 2.3:\n\n> In the setting of the above definition, where $(M,g)$ is a time-oriented Lorentzian manifold with a continuous\n> metric, consider an open subset $U \\subseteq M$. Note that $(U,g|_U)$ is a Lorentzian manifold in its own right,\n> and in particular the future $I^+(p,U)$ of a point $p \\in U$ is defined with respect to the causality structure of\n> the manifold $(U,g|_U)$, and \\emph{not} with respect to the causality structure of the ambient manifold $M$.\n> Hence, there might be a point $q \\in U$ which can be connected to $p$ via a past directed timelike curve lying in\n> $M$, which, however, cannot be connected to $p$ via a past directed timelike curve lying entirely in $U$.\n\nRemark 2.11:\n\n> Note that the notion of future (past) extendibility of timelike curves only requires the extendibility of the\n> timelike curve as a \\emph{continuous} curve. It thus may well happen that a timelike curve is future extendible,\n> but we can not extend it to the future as a \\emph{timelike} curve.\n\n",
+   "why": "marks, with the statements in full"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Examples.lean",
+   "old": "* The two remarks say that something may happen; each is an example, with a smooth metric.",
+   "new": "* The two remarks say that something may happen; each is an example, with a smooth metric.\n* Remark 2.3: « `q` can be connected to `p` via a past directed curve » is read as a curve from `q` to `p`, so that `q` is in\n  `I⁺(p, M)` and not in `I⁺(p, U)`. That `(U, g|_U)` is a Lorentzian manifold with its own `I⁺` is `TimeOrientation.restrict`.",
+   "why": "the reading was in the REPORT only"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves.lean",
+   "old": "Target T-loc-c0-timelike-curves (`programme/roadmap.toml`; layer 3, model C0). The parts:\n",
+   "new": "Target T-loc-c0-timelike-curves (`programme/roadmap.toml`; layer 3, model C0). Marked: Definitions 2.1 and 2.2 in\n`Definitions`; Propositions 2.6 and 2.7, Definitions 2.10, 2.13 and 2.14 in `Results`; Remarks 2.3 and 2.11 in `Examples`.\nThe parts:\n",
+   "why": "says where the marks are"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-timelike-curves/REPORT.json",
+   "old": "for a smooth causal spacetime it is expected (≤ closed in a convex neighbourhood), not proved.",
+   "new": "for a C^2 metric on an open set of a finite-dimensional space, with ≤ antisymmetric and a C^1 causal field, it is proved: Lorentz.TimeOrientation.not_isFutureEnd_of_inextensible (Lorentz/TimelikeLines/EndPoints.lean). For a continuous metric it is not settled.",
+   "why": "the converse is in the library for C² metrics"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/Curves.lean",
+   "old": "  metric, `m + 1 ≤ n`). For a continuous metric Sbierski remarks after Definition 2.2 that lower\n  regularity gives the same `≪`, by smoothing, and that this argument fails for causal curves: cited,\n  not proved.\n",
+   "new": "  metric, `m + 1 ≤ n`). For a continuous metric Sbierski remarks after Definition 2.2 that lower\n  regularity gives the same `≪`, by smoothing, and that this argument fails for causal curves. The first\n  is proved for the piecewise C¹ curves, which define `≪` here:\n  `TimeOrientation.causality_lt_iff_exists_curveOn_Icc` (`Lorentz.C0Curves.Smoothing`). The second is cited.\n",
+   "why": "stale"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "For a continuous metric the remark is cited, not proved; for a smooth\n  one it is proved (`causality_lt_iff_ofClass`).",
+   "new": "The first is proved for a continuous metric and piecewise C¹ curves: `≪_W`\n  is given by the piecewise C^n timelike curves of `W`, every `n ≠ 0` (`Lorentz/C0Curves/Smoothing.lean`,\n  `causality_lt_iff_exists_curveOn_Icc`; chords in a chart, no exponential map). So `≪` is Sbierski's, and his\n  definitions are in `Lorentz/C0Curves/`. The second is cited. Locally Lipschitz timelike curves are not treated.",
+   "why": "stale"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` | a function on",
+   "new": "| `Lorentz.C0Curves.*` | Sbierski 1507.00601, § 2.1–2.2, for a continuous metric, with his piecewise smooth timelike curves: Definitions 2.1, 2.2, 2.10, 2.13, 2.14, Remarks 2.3, 2.11, Propositions 2.6, 2.7; `≪` of the package is his `≪` on every open set: a piecewise C¹ timelike curve can be replaced by a piecewise C^n one with the same ends |\n| `Lorentz.OpenFields` | a function on",
+   "why": "module table"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.Constraints",
+   "new": "import Lorentz.Constraints\nimport Lorentz.C0Curves",
+   "why": "new module"
+  },
+  {
+   "file": "lean-causal/Causal/SchwCausalLemmas.lean",
+   "old": "(`futureInextensible_of_not_continuousExtension`; the converse is Rem 2.11's failure).",
+   "new": "(`futureInextensible_of_not_continuousExtension`). The converse is not claimed: Rem 2.11, on extensions by\n  timelike curves, is no counterexample to it (its curve extends as a causal curve).",
+   "why": "wrong attribution; docstring only"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0036](entries/0036-the-constraint-equations.md) | pattern | The constraint equations, and the equations of Gauss and Codazzi |",
+   "new": "| [0036](entries/0036-the-constraint-equations.md) | pattern | The constraint equations, and the equations of Gauss and Codazzi |\n| [0037](entries/0037-timelike-curves-of-a-continuous-metric.md) | pattern | Timelike curves of a continuous metric, and Sbierski's definitions |",
+   "why": "kb"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwprop:FutureOpen\"\ndecls = [\"Causal.Causality.isOpen_Iplus\", \"Causal.Causality.isOpen_Iminus\"]\nextra_lean_files = [\"Causal/Causality.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Prop 2.6 (:291–306): in ETT the openness of I^± is an axiom of a causality (isOpen_Iplus/isOpen_Iminus), not a theorem; Sbierski's proof is what makes the curve relation of a C⁰ metric a causality. Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwprop:FutureOpen\"\ndecls = [\"Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast\", \"Causal.Causality.isOpen_Iplus\", \"Causal.Causality.isOpen_Iminus\"]\nextra_lean_files = [\"Causal/Causality.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): for a continuous metric, with the I^± of Def 2.2 and any time orientation. The Causal.* names are the layer-1 argument, the abstract use.\"\npaper_findings = [\"Precision, not an error: Props 2.6 and 2.7 (:293, :312) and the sentence at :393 use I^± or « future directed », which Def 2.2 defines for a time-oriented (M, g), and do not say « time-oriented ». They hold for every time orientation.\"]",
+   "why": "marked; bucket A"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:timelike_curve\"\ndecls = [\"Causal.Causality.ChronalCurveOn\", \"Causal.Causality.ChronalCurveOn.lt_of_lt\", \"Causal.CurveOn.restrict\"]\nextra_lean_files = [\"Causal/Curves.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.1 (:235–237): ETT's counterpart is a chronal curve of an open W (ChronalCurveOn); the two agree on a metric causality, which is causally arc-connected, proved per model. Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:timelike_curve\"\ndecls = [\"Lorentz.Metric.IsPiecewiseTimelikeCurve\", \"Lorentz.Metric.isPiecewiseTimelikeCurve_iff\", \"Lorentz.isPiecewiseContMDiff_Icc_iff\", \"Causal.Causality.ChronalCurveOn\", \"Causal.Causality.ChronalCurveOn.lt_of_lt\", \"Causal.CurveOn.restrict\"]\nextra_lean_files = [\"Causal/Curves.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): Lorentz.Metric.IsPiecewiseTimelikeCurve, clause by clause, for a continuous metric, no time orientation; it is the package's notion (isPiecewiseTimelikeCurve_iff). Piecewise smooth: finitely many closed smooth pieces on each segment of I; I has more than one point. The Causal.* names are the layer-1 argument, the abstract use.\"",
+   "why": "marked; bucket A"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:future_past_directed\"\ndecls = [\"Causal.Precausality.Iplus\", \"Causal.Precausality.Iminus\", \"Causal.Causality.dual\", \"Causal.Causality.CausallyArcConnected\"]\nextra_lean_files = [\"Causal/ArcConnected.lean\", \"Causal/Causality.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.2 (:239–246): ETT's ≪ is primitive, Sbierski's is defined by curves; they agree when the causality is causally arc-connected; 'past directed' is the time reversal C.dual. Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:future_past_directed\"\ndecls = [\"Lorentz.TimeOrientation.IsFutureDirectedCurve\", \"Lorentz.TimeOrientation.IsPastDirectedCurve\", \"Lorentz.TimeOrientation.CurveLt\", \"Lorentz.TimeOrientation.CurveGt\", \"Lorentz.TimeOrientation.timelikeFuture\", \"Lorentz.TimeOrientation.timelikePast\", \"Lorentz.TimeOrientation.isFutureDirectedCurve_iff_forall\", \"Lorentz.TimeOrientation.isPastDirectedCurve_iff_forall\", \"Lorentz.TimeOrientation.curveLt_iff\", \"Lorentz.TimeOrientation.curveGt_iff\", \"Causal.Precausality.Iplus\", \"Causal.Precausality.Iminus\", \"Causal.Causality.dual\", \"Causal.Causality.CausallyArcConnected\"]\nextra_lean_files = [\"Causal/ArcConnected.lean\", \"Causal/Causality.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): future and past directed curves, « at some point » with « and hence at all points » proved; p ≪ q, p ≫ q by curves over a segment; I^±(p, M). They are the package's ≪ and I^± (curveLt_iff, curveGt_iff), and those of g|_U for every open U (restrict_curveLt_iff). The Causal.* names are the layer-1 argument, the abstract use.\"\n\n[[row]]\nlabel = \"schwrem:setting_above_definition_time_oriented\"\ndecls = [\"Lorentz.exists_curveGt_not_restrict\", \"Lorentz.isConnected_slitSpace\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): an example in Minkowski space of any dimension at least two: U connected, q in I^+(p, M) and not in I^+(p, U).\"",
+   "why": "marked; bucket A; a row for the remark is added"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:future_past_extendible\"\ndecls = [\"Causal.Causality.FutureExtensible\", \"Causal.Causality.FutureInextensible\", \"Causal.Causality.PastInextensible\", \"Causal.Causality.Inextensible\"]\nextra_lean_files = [\"Causal/Inextensible.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.10 (:361–363): Sbierski's continuous inextendibility implies ETT's (DEC-11, DEC-13), the direction every use here needs; the converse fails (Rem 2.11). Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:future_past_extendible\"\ndecls = [\"Lorentz.FutureExtendible\", \"Lorentz.PastExtendible\", \"Lorentz.FutureInextendible\", \"Lorentz.PastInextendible\", \"Lorentz.Inextendible\", \"Lorentz.IsEndInterval\", \"Lorentz.TimeOrientation.isInextendibleTimelike_iff\", \"Lorentz.TimeOrientation.inextensible_of_inextendible\", \"Causal.Causality.FutureExtensible\", \"Causal.Causality.FutureInextensible\", \"Causal.Causality.PastInextensible\", \"Causal.Causality.Inextensible\"]\nextra_lean_files = [\"Causal/Inextensible.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): the four intervals, continuous extension to I ∪ {b}, I ∪ {a}. For timelike curves inextendible is the package's IsInextendibleTimelike, and implies ETT's inextensible (inextensible_of_inextendible), the direction every use here needs. The converse: proved for a C² metric on an open set of a finite-dimensional space, with ≤ antisymmetric and a C¹ causal field (not_isFutureEnd_of_inextensible), not settled for a continuous one; Rem 2.11 is no counterexample. Independent of OQ-114, which is about Def 2.12. The Causal.* names are the layer-1 argument, the abstract use.\"\npaper_findings = [\"Precision, not an error: Def 2.10 (:362) is for the intervals with real ends a < b; :586 calls future inextendible a curve over [0, ∞). Allow b = ∞ (no limit as s → ∞), or reparametrise.\"]\n\n[[row]]\nlabel = \"schwrem:note_notion_future_past\"\ndecls = [\"Lorentz.exists_futureExtendible_not_timelike\", \"Lorentz.nullBend_futureExtensible\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): an example in Minkowski space: t ↦ (t, t² e/2) over [0, 1), whose tangent becomes null at 1; no timelike curve extends it, whatever its parameter. For ETT, which extends by causal curves, it is extensible (nullBend_futureExtensible).\"",
+   "why": "marked; bucket A; a row for the remark is added"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwprop:UnionPasts\"\ndecls = [\"Causal.Causality.schw_prop_2_7\", \"Causal.Causality.Iminus_eq_biUnion_Ico\", \"Causal.Causality.Iplus_eq_biUnion_Ioc\"]\nextra_lean_files = [\"Causal/SchwCausalLemmas.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Prop 2.7 (:310–320) for any causality and any open W, timelike curves read as chronal curves (schw_prop_2_7; Iminus_eq_biUnion_Ico, Iplus_eq_biUnion_Ioc), with no ladder property. Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwprop:UnionPasts\"\ndecls = [\"Lorentz.TimeOrientation.timelikePast_eq_biUnion\", \"Causal.Causality.schw_prop_2_7\", \"Causal.Causality.Iminus_eq_biUnion_Ico\", \"Causal.Causality.Iplus_eq_biUnion_Ioc\"]\nextra_lean_files = [\"Causal/SchwCausalLemmas.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): for a continuous metric and a future directed timelike curve of Def 2.2 over [0, 1]. The Causal.* names are the layer-1 argument, the abstract use.\"",
+   "why": "marked; bucket A"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:timelike_separated_set\"\ndecls = [\"Causal.Causality.ChronallySeparatedOn\", \"Causal.Causality.ChronallySeparated\", \"Causal.Causality.schw_def_2_14_iff\", \"Causal.Causality.chronallySeparatedOn_iff_of_isClosed\", \"Causal.Causality.chronallySeparatedOn_of_Iplus_Iminus\", \"Causal.Causality.dual_chronallySeparatedOn\", \"Causal.Causality.ChronallySeparatedOn.symm\", \"Causal.Causality.ChronallySeparatedOn.mono\"]\nextra_lean_files = [\"Causal/SchwCausalLemmas.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.14 (:390–393): ChronallySeparatedOn (chronal curves of C or C.dual meeting K), its reformulation for K closed (schw_def_2_14_iff, causally arc-connected). Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:timelike_separated_set\"\ndecls = [\"Lorentz.Metric.TimelikeSeparated\", \"Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed\", \"Lorentz.TimeOrientation.timelikeSeparated_iff_chronallySeparated\", \"Causal.Causality.ChronallySeparatedOn\", \"Causal.Causality.ChronallySeparated\", \"Causal.Causality.schw_def_2_14_iff\", \"Causal.Causality.chronallySeparatedOn_iff_of_isClosed\", \"Causal.Causality.chronallySeparatedOn_of_Iplus_Iminus\", \"Causal.Causality.dual_chronallySeparatedOn\", \"Causal.Causality.ChronallySeparatedOn.symm\", \"Causal.Causality.ChronallySeparatedOn.mono\"]\nextra_lean_files = [\"Causal/SchwCausalLemmas.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): the definition, for timelike curves of either direction, and the sentence at :393 for K closed, both ways, with the futures and pasts of the manifold M ∖ K; for K closed it is ETT's separation. The Causal.* names are the layer-1 argument, the abstract use.\"",
+   "why": "marked; bucket A"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:timelike_homotopic_fixed_endpoints\"\ndecls = [\"Causal.Causality.ChronalHomotopyOn\", \"Causal.Causality.ChronallyHomotopicOn\", \"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnected\", \"Causal.Causality.chronallyHomotopicOn_equivalence\", \"Causal.Causality.dual_futureOneConnectedOn\", \"Causal.IsCausalIso.futureOneConnectedOn_iff\", \"Causal.ChartIso.futureOneConnectedOn_iff\", \"Causal.Causality.futureOneConnectedOn_congr_lt\"]\nextra_lean_files = [\"Causal/TimelikeHomotopy.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.13 (:380–386): ChronalHomotopyOn, ChronallyHomotopicOn, FutureOneConnectedOn/FutureOneConnected, timelike curves read as chronal curves; under C⁰ the ETT and Sbierski notions of future one-connectedness are incomparable without a layer-3 comparison (Causal.TimelikeHomotopy's SCOPE). Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:timelike_homotopic_fixed_endpoints\"\ndecls = [\"Lorentz.TimeOrientation.TimelikeHomotopic\", \"Lorentz.TimeOrientation.IsTimelikeHomotopy\", \"Lorentz.TimeOrientation.IsFutureOneConnected\", \"Lorentz.TimeOrientation.isTimelikeHomotopy_iff\", \"Causal.Causality.ChronalHomotopyOn\", \"Causal.Causality.ChronallyHomotopicOn\", \"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnected\", \"Causal.Causality.chronallyHomotopicOn_equivalence\", \"Causal.Causality.dual_futureOneConnectedOn\", \"Causal.IsCausalIso.futureOneConnectedOn_iff\", \"Causal.ChartIso.futureOneConnectedOn_iff\", \"Causal.Causality.futureOneConnectedOn_congr_lt\"]\nextra_lean_files = [\"Causal/TimelikeHomotopy.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): homotopies by future directed timelike curves with fixed ends over [0, 1], and future one-connected. A homotopy is one of ETT's by piecewise smooth timelike curves (isTimelikeHomotopy_iff). Whether his future one-connectedness is ETT's is not proved (T-lor-chronal-polygons); the definition does not need it. The Causal.* names are the layer-1 argument, the abstract use.\"",
+   "why": "marked; bucket A"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "open question names the reading and D where only the C0 layer 3 is missing, and a note.",
+   "new": "open question names the reading and D where only the C0 layer 3 is missing, and a note. The rows marked in\n# lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23) are bucket A, two remarks among them.",
+   "why": "header"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "curves are never used by the paper (:252: no smooth null curve may exist for a C⁰ metric). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [",
+   "new": "curves are never used by the paper (:252: no smooth null curve may exist for a C⁰ metric). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.Metric.IsPiecewiseTimelikeCurve; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [\"Lorentz.TimeOrientation.causality_lt_iff_exists_isFutureDirectedCurve\", ",
+   "why": "the row is served; `by`"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "(its second clause, Causal/ArcConnected.lean:127–130), the localisation, proved per model. 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [",
+   "new": "(its second clause, Causal/ArcConnected.lean:127–130), the localisation, proved per model. In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.TimeOrientation.IsFutureDirectedCurve; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [\"Lorentz.TimeOrientation.curveLt_iff\", \"Lorentz.TimeOrientation.curveGt_iff\", ",
+   "why": "the row is served; `by`"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "l.Causality.Iplus_inter_Iminus_eq_inf_of_futureOneConnectedOn, Causal.DiamondConfinement). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": "l.Causality.Iplus_inter_Iminus_eq_inf_of_futureOneConnectedOn, Causal.DiamondConfinement). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.exists_curveGt_not_restrict; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.restrict_curveLt_iff\"]",
+   "why": "the row is served; `by`"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "erski: 'the only result in causality theory for merely continuous metrics we need' (:254). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [",
+   "new": "erski: 'the only result in causality theory for merely continuous metrics we need' (:254). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast\", ",
+   "why": "the row is served; `by`"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "curves, T-loc-c0-metric-causality). Used in Thm 4.11 (:1628, with (FuturePastPreserving)). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": "curves, T-loc-c0-metric-causality). Used in Thm 4.11 (:1628, with (FuturePastPreserving)). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.TimeOrientation.timelikePast_eq_biUnion; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.timelikePast_eq_biUnion\"]",
+   "why": "the row is served; `by`"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": ", which is the direction every use here needs (the leaving curve, T-abs-schw-causal-lemmas; the flow lines of Def 5.2 (3)); the converse fails, which is Rem 2.11. 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": ", which is the direction every use here needs (the leaving curve, T-abs-schw-causal-lemmas; the flow lines of Def 5.2 (3)). The converse is proved for a C² metric on an open set of a finite-dimensional space, with ≤ antisymmetric and a C¹ causal field (Lorentz.TimeOrientation.not_isFutureEnd_of_inextensible), and is not settled for a continuous one; Rem 2.11 is no counterexample (corrected 2026-12-23). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.FutureExtendible; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.isInextendibleTimelike_iff\", \"Lorentz.TimeOrientation.inextensible_of_inextendible\"]",
+   "why": "the row is served; `by`; the text on Rem 2.11 corrected"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "That is the gap between Sbierski's notion and ETT's (DEC-11/13: extension by a causal curve, Causal.Causality.StrictlyExtends, Causal/Inextensible.lean:171): ETT's inextensibility is the weaker property. 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": "ETT extends by causal curves (DEC-11/13, Causal.Causality.StrictlyExtends, Causal/Inextensible.lean:171), and the curve of the Lean example is ETT-extensible (Lorentz.nullBend_futureExtensible); so the remark does not separate Def 2.10 from ETT's extensibility (corrected 2026-12-23). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.exists_futureExtendible_not_timelike; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.exists_futureExtendible_not_timelike\"]",
+   "why": "the row is served; `by`; the text on Rem 2.11 corrected"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "-one-connected, 3247324f), the Schwarzschild exterior (Prop 4.12) and interior (Prop 6.5). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": "-one-connected, 3247324f), the Schwarzschild exterior (Prop 4.12) and interior (Prop 6.5). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.TimeOrientation.TimelikeHomotopic; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.isTimelikeHomotopy_iff\"]",
+   "why": "the row is served; `by`"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": " Used in Thm 4.11 Steps 1.3.1, 1.5 on M_int (:1772, :1813), hence the schwarzschild entry. 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": " Used in Thm 4.11 Steps 1.3.1, 1.5 on M_int (:1772, :1813), hence the schwarzschild entry. In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.Metric.TimelikeSeparated; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [\"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed\"]",
+   "why": "the row is served; `by`"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0037-timelike-curves-of-a-continuous-metric.md",
+   "content": "---\nid: 0037\ntitle: \"Timelike curves of a continuous metric, and Sbierski's definitions\"\nkind: pattern\ncreated: 2026-12-23\n---\n- For a continuous metric `≪_W` is given by timelike curves of any class: `causality_lt_iff_exists_curveOn_Icc` gives a piecewise C^n curve of W over a given [a, b], n ≠ 0. Use it in place of `exists_isPiecewiseTimelike_of_lt`, which needs a C² metric.\n- Sbierski's printed definitions (1507.00601, § 2.1–2.2) are in `Lorentz/C0Curves/`. To use one, convert with `isFutureDirectedCurve_iff`, `curveLt_iff`, `restrict_curveLt_iff` and work with `IsPiecewiseTimelike` and `τ.causality`.\n- `Metric.IsPiecewiseTimelikeCurve` has corners and asks no time orientation; `Metric.IsTimelikeCurve` has no corner.\n- Inextendible (Def 2.10, no continuous extension) implies ETT's Inextensible (`inextensible_of_inextendible`). The converse is `not_isFutureEnd_of_inextensible`, for a C² metric with a C¹ causal field and ≤ antisymmetric; for a continuous metric it is open. Rem 2.11 is not a counterexample to it.\n- A timelike curve of Minkowski space with a null end tangent: `nullBend`. A connected open set where `≪_U` is smaller than `≪_M`: `slitSpace`.\n"
+  }
+ ],
+ "notes": "At graduation LorentzScaffold.C0Curves becomes Lorentz.C0Curves in the imports. The edit of SchwCausalLemmas.lean is a docstring of a strict file of lean-causal: check its lease. tools/binder.py was not run on the new texts: the Lorentz.C0Curves names resolve only after graduation; both toml files parse."
+}

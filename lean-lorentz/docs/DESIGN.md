@@ -88,8 +88,10 @@ the equality of the two relations is not proved here.
 
 - `≪` is defined with piecewise C¹ timelike curves at every regularity. Sbierski's Definitions 2.1
   and 2.2 take piecewise smooth ones; he remarks that smoothing gives the same `≪`, and that the
-  argument fails for causal curves. For a continuous metric the remark is cited, not proved; for a smooth
-  one it is proved (`causality_lt_iff_ofClass`).
+  argument fails for causal curves. The first is proved for a continuous metric and piecewise C¹ curves: `≪_W`
+  is given by the piecewise C^n timelike curves of `W`, every `n ≠ 0` (`Lorentz/C0Curves/Smoothing.lean`,
+  `causality_lt_iff_exists_curveOn_Icc`; chords in a chart, no exponential map). So `≪` is Sbierski's, and his
+  definitions are in `Lorentz/C0Curves/`. The second is cited. Locally Lipschitz timelike curves are not treated.
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and
@@ -114,6 +116,12 @@ A property of the development is proved on the manifold `U` and carried to `ℝ^
 `ℝ^{d+1}` are false for `U ≠ ℝ^{d+1}`, a point outside `U` being related to itself only. `IsCausalityOf g D u U` says
 that a causality `D` of `ℝ^{d+1}` is on `U` that of `g(u, du)`: what the theorems over all solutions (ERS 4.79, 4.80,
 4.82) ask of `cau u`.
+
+Two developments are two metrics, on two open sets of one `M`, that agree on an open `V` (`Metric.AgreeOn`,
+`TimeOrientation.SameFutureOn`, `Lorentz/QuasilinearFrontier/Metric.lean`). Their relations are compared by the arcs of
+`M` (`ambientCausality_le_of_cones`), or after restriction to `U₁ ∩ U₂` (`restrictOfLE`). On the closure of `V` only the
+metrics are compared, not their relations: a causal curve in `∂V` is causal for the second metric because it is a null
+geodesic, hence C¹. The time orientations are not a hypothesis when `S` is connected: they agree up to reversing one.
 
 ## 6. Geodesics and the exponential map
 
