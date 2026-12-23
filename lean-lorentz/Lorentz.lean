@@ -50,6 +50,7 @@ import Lorentz.QuasilinearExistence
 import Lorentz.UniqueMaximalGhd
 import Lorentz.BornInfeldGHDs
 import Lorentz.BornInfeldMghds
+import Lorentz.BornInfeldCompact
 import Lorentz.NoUGHD
 import Lorentz.NoUGHDLine
 import Lorentz.NoUGHDFlat

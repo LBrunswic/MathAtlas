@@ -1,0 +1,249 @@
+{
+ "target": "T-loc-born-infeld-compact-data",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The printed remark, for the paper's own data. The mark can be placed; `graduation` places it. The findings are texts.",
+ "labels": [
+  {
+   "label": "ersrem:initial_data_constructed_proof",
+   "statement": "Remark 3.57",
+   "tex_lines": [
+    734,
+    736
+   ],
+   "declaration": "Lorentz.Quasilinear.BornInfeld.ers_remark_compact",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommendation": "mark",
+   "notes": "Not marked in the files handed over.",
+   "clauses": {
+    "the initial data constructed in the proof": "D on {x⁰ = -T}, s ↦ (-T, s), whose GHDs are the paper's, on Ψ(V_a) and Ψ(V_b); every a > 1, c > 0, T large. A GHD determines D on the line.",
+    "are not compactly supported": "Neither D.val nor D.form is, which is more than the print.",
+    "one can cut off the initial data outside a large enough ball": "For every R₀ there are data D' equal to D, value and one-form, for |x¹| ≤ R₀, and zero outside a larger ball. T does not depend on R₀ (∀ T, ∃ D, ∀ R₀).",
+    "to produce compactly supported initial data": "D' is a WaveData (smooth, compatible, spacelike); HasCompactSupport for the value and for the one-form.",
+    "and two GHDs thereof which satisfy the statement of Theorem 3.45": "Two IsGHD of the same D', for the same equation, on connected domains (:100), different at a common point. On {x⁰ = 0}: ers_remark_compact_zero.",
+    "by a standard domain of dependence argument": "The method; another one is used, and said."
+   }
+  }
+ ],
+ "checks": {
+  "is_it_a_variant": "No. « Cut off » cannot mean the product with a cutoff function: (χ f₀, χ α₀) is not initial data where χ' ≠ 0, f₀ being positive (compatibility, :814). So the print leaves open what the data are between the two balls, and asks for one choice.",
+  "profile_by_hand": "h = χ g + ψ₁(-x) - ψ₂, g = a e^{-x²}, χ = 1 on [-R, R] and 0 beyond R + 1; ψ₁, ψ₂ supported beyond R + 1. Lost on the left: l₁ = ∫(1 - χ) g, l₂ = ∫(1 - χ²) g², given back by ψ₁(-x). On the right ψ₂ gives back r₂ and has the integral A = ∫χ g + l₁, so ∫h = 0. A bump with integrals d₁, d₂ has height at most κ d₂/d₁; l₂/l₁ ≤ 2 g(R), r₂/A ≤ g(R) G/A₀, both to 0 as R grows: the height b has a b < 1.",
+  "IsBump": "On [-r₀, r₀] nothing changes. Outside the disc |h(x) h(y)| is at most g(x) g(y) < 1, or a b < 1, or b² < 1 (b < 1/a < 1).",
+  "exactness": "φ̃ = φ on [-R, R] because the integral of h on (-∞, -R] is kept; the two tails of φ'² are kept there too. So Ψ, the solution and the point of contact are the same for |ρ|, |σ| ≤ R, and ∫φ̃'² = ∫φ'², so the condition on T is the same.",
+  "global_hyperbolicity": "isGHDRegion_regionA and isGHDRegion_regionB for the profile φ̃ with IsBump, strict; both notions of Cauchy surface are inside IsGHD as for Theorem 3.45.",
+  "where_total_0_is_used": "exists_eq_zero, for the value only: as x¹ → +∞ on the line, ρ and σ go to +∞ and f₀ tends to 2∫h. On the left it is 0 anyway; α₀ has compact support because h has.",
+  "the_point_stays": "The crossing p, q of the Gaussian is taken first, R after it: |ρ|, |σ| ≤ R for both, so they are in the new regions, with one image, and the two sums φ(ρ) + φ(σ) are the old ones. φ̃ is not increasing, so hodographSolution_ne is not applicable, and not used.",
+  "agreement_in_the_ball": "The preimage of (-T, s) has ρ in [s + T, s + T + C], σ in [s - T - C, s - T], C = ∫φ'²; so |ρ|, |σ| ≤ R₀ + T + C < R.",
+  "the_papers_argument": "A step left to the reader, not a finding. The existence of a GHD of the cut data is the paper's Theorem 4.75 (:1001), announced at :818; the REPORT had :817.",
+  "duplicates": "The comparison of the two values at a crossing was written twice in Theorems.lean; once after edits. hodographSolution_apply_of_injOn is inside the proofs of the strict hodographSolution_ne and IsGHDRegion.lt_of_lt (five lines each): leave them until one of these files is opened for another reason.",
+  "scope": "git status: the three files and the campaign directory; the rest is other targets'."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the three files, exit 0; Probe.lean gives probe.log, 8 declarations. After edits and graduation, in a private copy, the three files compile under their strict names, exit 0, with the same probe.log. tools/binder.py check passes; curation.toml parses. No package build."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean, SCOPE; REPORT.json",
+   "what": "They present « D multiplied by a cutoff function » as data for which the statement is left open. Such a product is not initial data (:814).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean, checklist",
+   "what": "« The value and the one-form vanish nowhere » is in the proof, not in the statement.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-born-infeld-compact-data/REPORT.json",
+   "what": "The paper's use of local existence, and the construction, are listed as findings; the line is :818, not :817.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Profile.lean",
+   "what": "No SCOPE; that the cut profile is not increasing was not said.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "what": "One comparison proved twice.",
+   "fix": "edits: crossing_values moved up and used"
+  }
+ ],
+ "lean_by_the_auditor": [
+  "No statement. In exists_isCompactTwin two steps now use the closer's crossing_values, which is moved up in the file."
+ ],
+ "order": "edits; graduation (in the order of the list, paths before the move); new_files; moves; Probe.lean again; tools/binder.py check; tools/ledger_curate.py --paper papers/ers-predictability. Set the target's status to done.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "* Between the two balls the new data are some data, given by the cut profile. They are not a product of `D` with a cutoff function. That such a product also has two developments that differ is not proved.\n",
+   "new": "* Between the two balls the new data are those of the cut profile; the print does not say what they are there. They are not `D` multiplied by a cutoff function `χ`: `(χ f₀, χ α₀)` is not initial data where\n  `χ' ≠ 0`, since `X(f₀) = α₀(X)` (`:814`) fails, `f₀` being positive. That other ways to cut `D` off also give two developments that differ is not proved.\n* The larger ball depends on `R₀` and is not estimated.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "| « are not compactly supported » | ✓ the value and the one-form vanish nowhere |",
+   "new": "| « are not compactly supported » | ✓ neither the value nor the one-form is; in the proof, they vanish nowhere |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "which cuts off the data and appeals to the domain of dependence; that needs the existence of a development of the cut data. Here",
+   "new": "which cuts off the data and appeals to the domain of dependence, and to the existence of a development of the cut data (Theorem 4.75, `:1001`, which rests on a cited local existence). Here"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "/-- A crossing of two regions, with the inequality of the values, for increasing profiles. -/\ntheorem crossing_values (h : IsProfile Φ₁ Φ₂) (m₁ : StrictMono Φ₁) (m₂ : StrictMono Φ₂) {Va Vb : Opens (ℝ × ℝ)}\n    (hx : ∃ p ∈ Va, ∃ q ∈ Vb, p ≠ q ∧ hodograph Φ₁ Φ₂ p = hodograph Φ₁ Φ₂ q) :\n    ∃ p ∈ Va, ∃ q ∈ Vb, hodograph Φ₁ Φ₂ p = hodograph Φ₁ Φ₂ q ∧ Φ₁ p.1 + Φ₂ p.2 ≠ Φ₁ q.1 + Φ₂ q.2 := by\n  obtain ⟨p, hp, q, hq, hpq, he⟩ := hx\n  refine ⟨p, hp, q, hq, he, ?_⟩\n  rcases mul_pos_iff.1 (h.delta_mul_pos hpq he) with ⟨h2, h3⟩ | ⟨h2, h3⟩\n  · exact (add_lt_add (m₁ (sub_pos.1 h2)) (m₂ (sub_pos.1 h3))).ne\n  · exact (add_lt_add (m₁ (sub_neg.1 h2)) (m₂ (sub_neg.1 h3))).ne'\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "/-! ### The cut profile -/\n\n",
+   "new": "/-! ### The cut profile -/\n\n/-- A crossing of two regions, with the inequality of the values, for increasing profiles. -/\ntheorem crossing_values (h : IsProfile Φ₁ Φ₂) (m₁ : StrictMono Φ₁) (m₂ : StrictMono Φ₂) {Va Vb : Opens (ℝ × ℝ)}\n    (hx : ∃ p ∈ Va, ∃ q ∈ Vb, p ≠ q ∧ hodograph Φ₁ Φ₂ p = hodograph Φ₁ Φ₂ q) :\n    ∃ p ∈ Va, ∃ q ∈ Vb, hodograph Φ₁ Φ₂ p = hodograph Φ₁ Φ₂ q ∧ Φ₁ p.1 + Φ₂ p.2 ≠ Φ₁ q.1 + Φ₂ q.2 := by\n  obtain ⟨p, hp, q, hq, hpq, he⟩ := hx\n  refine ⟨p, hp, q, hq, he, ?_⟩\n  rcases mul_pos_iff.1 (h.delta_mul_pos hpq he) with ⟨h2, h3⟩ | ⟨h2, h3⟩\n  · exact (add_lt_add (m₁ (sub_pos.1 h2)) (m₂ (sub_pos.1 h3))).ne\n  · exact (add_lt_add (m₁ (sub_neg.1 h2)) (m₂ (sub_neg.1 h3))).ne'\n\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "  have hcross := B.exists_crossing hp ρ₀\n  obtain ⟨x, hx, y, hy, hxy, he⟩ := hcross\n",
+   "new": "  obtain ⟨x, hx, y, hy, he, hne⟩ := crossing_values B.profile hm hm (Va := B.openA p ρ₀) (Vb := B.openB p) (B.exists_crossing hp ρ₀)\n  change x ∈ BornInfeld.regionA _ _ _ _ at hx\n  change y ∈ BornInfeld.regionB _ _ _ at hy\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "  · rw [H.profile_eq hx1, H.profile_eq hx2, H.profile_eq hy1, H.profile_eq hy2]\n    rcases mul_pos_iff.1 (B.profile.delta_mul_pos hxy he) with ⟨h4, h5⟩ | ⟨h4, h5⟩\n    · exact (add_lt_add (hm (sub_pos.1 h4)) (hm (sub_pos.1 h5))).ne\n    · exact (add_lt_add (hm (sub_neg.1 h4)) (hm (sub_neg.1 h5))).ne'\n",
+   "new": "  · rwa [H.profile_eq hx1, H.profile_eq hx2, H.profile_eq hy1, H.profile_eq hy2]\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Profile.lean",
+   "old": "* `IsCut.isBump`: the profile `φ̃` satisfies `IsBump` with the same radius `r₀`.\n",
+   "new": "* `IsCut.isBump`: the profile `φ̃` satisfies `IsBump` with the same radius `r₀`.\n\n## SCOPE (disclosed)\n\n* `φ̃` is not increasing: `φ̃' = h` is negative on the bump on the right. So `hodographSolution_ne` does not apply to it; the values are compared where `φ̃ = φ`, in `Theorems`.\n* `R` large, without an estimate.\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-compact-data/REPORT.json",
+   "old": "\"The proof here is not the paper's. A domain of dependence argument on cut data also needs that the cut data have a GHD near the whole line, which the remark does not say (local existence, :817, would give it).",
+   "new": "\"No finding, another proof. The paper's argument also needs a GHD of the cut data, which its Theorem 4.75 gives (:1001; announced at :818): a step left to the reader."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-compact-data/REPORT.json",
+   "old": "What is not claimed: that every cutoff of the data, for instance their product with a cutoff function, has two GHDs that differ.",
+   "new": "What is not claimed: that every way to cut the data off gives two GHDs that differ. The product (chi f_0, chi alpha_0) is not initial data where chi' is not 0: the compatibility of :814 fails."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-compact-data/REPORT.json",
+   "old": "\"The product of the data with an arbitrary cutoff function; the domain of dependence argument of the paper.\"",
+   "new": "\"Other ways to cut the data off; the domain of dependence argument of the paper.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-compact-data/REPORT.json",
+   "old": "\"Construction, by hand first:",
+   "new": "\"No finding, the construction, by hand first:"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`. The candidate for a mark is in the target's `REPORT.json`.\n",
+   "new": "Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`. Certified:\n\n* **`ersrem:initial_data_constructed_proof`** — Remark 3.57, `:734–736`: `Lorentz.Quasilinear.BornInfeld.ers_remark_compact`; with the data on `{x⁰ = 0}`, `ers_remark_compact_zero`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact.lean",
+   "old": "(`papers/ers-predictability/legacy/orig/ghd_02_19.tex:734–736`).\n",
+   "new": "(`papers/ers-predictability/legacy/orig/ghd_02_19.tex:734–736`), marked in `Theorems`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact.lean",
+   "old": "import LorentzScaffold.BornInfeldCompact.Profile\n",
+   "new": "import Lorentz.BornInfeldCompact.Profile\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact.lean",
+   "old": "import LorentzScaffold.BornInfeldCompact.Theorems\n",
+   "new": "import Lorentz.BornInfeldCompact.Theorems\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "old": "import LorentzScaffold.BornInfeldCompact.Profile\n",
+   "new": "import Lorentz.BornInfeldCompact.Profile\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-compact-data/Probe.lean",
+   "old": "import LorentzScaffold.BornInfeldCompact\n",
+   "new": "import Lorentz.BornInfeldCompact\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-compact-data/REPORT.json",
+   "old": "\"marked\": false",
+   "new": "\"marked\": true"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-compact-data/REPORT.json",
+   "old": "No label is marked in the files.",
+   "new": "The label is marked in Theorems.lean (AUDIT-1)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.BornInfeldMghds\n",
+   "new": "import Lorentz.BornInfeldMghds\nimport Lorentz.BornInfeldCompact\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "every globally hyperbolic development is contained in a maximal one (`WaveData.IsGHD.exists_isMaximalGHD`, Zorn's lemma) |\n",
+   "new": "every globally hyperbolic development is contained in a maximal one (`WaveData.IsGHD.exists_isMaximalGHD`, Zorn's lemma) |\n| `Lorentz.BornInfeldCompact.*` | ERS 1802.03020, Remark 3.57 as printed, nothing cited: the data of Theorem 3.45 are not of compact support; for every ball there are data of compact support, equal to them in the ball, with two globally hyperbolic developments that differ. The profile is cut off, not the data (`exists_isCut`: the Gaussian on `[-R, R]`, with the same tails and `∫ φ' = 0`); a smooth function of compact support with prescribed integral and integral of the square (`exists_box`) |\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "to tell two of them apart, find a point where two smaller developments already differ.\n",
+   "new": "to tell two of them apart, find a point where two smaller developments already differ.\nTo change the data far away and keep them in a ball, change the profile and keep its two tail integrals (`IsCut`, `Lorentz/BornInfeldCompact/`): `Ψ`, the regions near the disc and `T` stay.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0082](entries/0082-many-maximal-developments.md) | pattern | Many maximal developments of the same data, by Zorn's lemma and a crossing |\n",
+   "new": "| [0082](entries/0082-many-maximal-developments.md) | pattern | Many maximal developments of the same data, by Zorn's lemma and a crossing |\n| [0083](entries/0083-changing-a-hodograph-solution-far-away.md) | pattern | Changing a hodograph solution far away: a profile with the same tails, and data of compact support |\n"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"ersrem:RemCutOff\"\n",
+   "new": "[[row]]\nlabel = \"ersrem:initial_data_constructed_proof\"\ndecls = [\"Lorentz.Quasilinear.BornInfeld.ers_remark_compact\", \"Lorentz.Quasilinear.BornInfeld.ers_remark_compact_zero\", \"Lorentz.Quasilinear.BornInfeld.exists_compact_data\", \"Lorentz.Quasilinear.BornInfeld.exists_isCompactTwin\", \"Lorentz.Quasilinear.BornInfeld.exists_isCut\", \"Lorentz.Quasilinear.BornInfeld.IsCut.isBump\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz: ers_remark_compact, nothing cited, for the data D of the paper's construction on x^0 = -T, every a > 1, c > 0, T large (ers_remark_compact_zero: on x^0 = 0). Neither f_0 nor α_0 is of compact support. For every R_0 there are data equal to D for |x^1| ≤ R_0, f_0 and α_0 of compact support, with two GHDs on connected domains that differ at a common point. Another proof than the paper's, which cuts off the data and uses domains of dependence and local existence: here the profile φ is cut off, with the same tail integrals and ∫ φ' = 0, so both GHDs are explicit. Between the two balls the data are those of the cut profile. It depends on no open question. T-loc-born-infeld-compact-data, 2026-12-23; AUDIT-1.\"\n\n[[row]]\nlabel = \"ersrem:RemCutOff\"\n"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "Layer 3; T-loc-born-infeld-compact-data tries a hodograph solution with a cut-off profile, which cites nothing. Layer 1 as Thm 3.45.\"",
+   "new": "Layer 3, in Lean since 2026-12-23, marked, nothing cited: Lorentz.Quasilinear.BornInfeld.ers_remark_compact, a hodograph solution with a cut-off profile (T-loc-born-infeld-compact-data). Layer 1 as Thm 3.45.\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "by = [\"T-loc-born-infeld-compact-data\"]",
+   "new": "by = [\"Lorentz.Quasilinear.BornInfeld.ers_remark_compact\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "T-loc-born-infeld-mghds\n# (done: Lorentz.BornInfeldMghds) Remark 3.56, and -compact-data and -cutoff the remarks 3.57 and 3.58.",
+   "new": "T-loc-born-infeld-mghds\n# (done: Lorentz.BornInfeldMghds) Remark 3.56, T-loc-born-infeld-compact-data (done: Lorentz.BornInfeldCompact) Remark 3.57, and T-loc-born-infeld-cutoff\n# (done: Lorentz.BornInfeldCutoff) Remark 3.58."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0083-changing-a-hodograph-solution-far-away.md",
+   "content": "---\nid: 0083\ntitle: \"Changing a hodograph solution far away: a profile with the same tails, and data of compact support\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The Born–Infeld solution at a point depends on the profile `φ` through `φ`, `φ'` and the two tail integrals of `φ'²` only. A profile equal to the Gaussian on `[-R, R]` with the same tails (`IsCut`, `Lorentz/BornInfeldCompact/Profile.lean`) has there the same `Ψ`, the same solution, the same point of contact, and the same bound on `T`: the equalities are exact, no estimate is needed.\n- The data have compact support on `{x⁰ = -T}` when `φ'` has and `∫ φ' = 0`: far to the right `ρ` and `σ` are both large, and `f₀ = φ(ρ) + φ(σ)` tends to `2 ∫ φ'`.\n- A smooth function of compact support, far away, with prescribed integral `d₁` and integral of the square `d₂`: `exists_box`; its height is at most `κ d₂/d₁`.\n- `hodographSolution_ne` asks increasing profiles. For another profile, take the crossing for the increasing one, choose `R` after it, and compare the sums `Φ₁ + Φ₂` (`crossing_values`).\n- Initial data `(f₀, α₀)` cannot be cut off by a product `(χ f₀, χ α₀)`: the compatibility `X(f₀) = α₀(X)` fails where `χ' f₀ ≠ 0`.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldCompact.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Profile.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldCompact/Profile.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCompact/Theorems.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldCompact/Theorems.lean"
+  }
+ ]
+}

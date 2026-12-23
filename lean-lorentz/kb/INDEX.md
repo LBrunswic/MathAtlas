@@ -88,3 +88,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0080](entries/0080-maximal-flows-and-exit-times.md) | pattern | Maximal flows on a manifold, and how long a flow line stays in a globally hyperbolic open set |
 | [0081](entries/0081-cutting-off-the-symbol-of-a-quasilinear-equation.md) | pattern | Cutting off the symbol of a quasilinear equation, and equations with conformal metrics |
 | [0082](entries/0082-many-maximal-developments.md) | pattern | Many maximal developments of the same data, by Zorn's lemma and a crossing |
+| [0083](entries/0083-changing-a-hodograph-solution-far-away.md) | pattern | Changing a hodograph solution far away: a profile with the same tails, and data of compact support |
