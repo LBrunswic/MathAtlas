@@ -2909,3 +2909,16 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: fb019136 ac7351c0 15ddeec8, ledgers c57d1b07
 - wall time: 10:54–11:41; agents in parallel: 3
 - next: T-bbs-hypdegree0, T-bbs-ds-side-full-turn, T-bbs-lightlike-two-sides
+
+## 2026-12-23 12:58 · wave of 3 · T-bbs-hypdegree0, T-bbs-ds-side-full-turn, T-bbs-lightlike-two-sides
+- T-bbs-hypdegree0: closed; audit minor (rounds 1 and 2, exact pairs applied). « Of degree 0 » for a circle without singular point; hence bbsprop:hyphyp when the closure of T has no singular point. « Hyperbolic » (l.1943) is not proved: the row is partial.
+- T-bbs-ds-side-full-turn: closed; audit minor (rounds 1 and 2, exact pairs applied). Light-like points allowed on the two circles.
+- T-bbs-lightlike-two-sides: closed; audit minor (rounds 1 and 2, exact pairs applied; no Lean change in round 2). « Onto » passes to the hyperbolic side in the convention of record; for the literal reading only the converse is proved.
+- bbsprop:hyphyp and bbsthm:thierry are not proved: both rows stay partial.
+- ruling: DEC-321 (delegated). OQ-179: evidence added, still open, the author's.
+- one commit for the three targets: their edits of shared rows and docstrings were merged and audited together.
+- promoted: T-bbs-hyphyp-regular-circles, T-bbs-hypdegree0-hyperbolic.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓; hub: papers-check RED on papers/ers-predictability, papers/sbierski-mghd and papers/sbierski-schwarzschild (ledger.json not what build would write). The three are leased by /ett-programme, whose Lean work moved during the gate; none is of this wave, and all other hub gates pass.
+- commits: c1c571bd, ledgers ea23f5e1
+- wall time: 11:42–12:58, of which about 1 h waiting for the lease of registers/DECISIONS.md or gating; agents in parallel: 3
+- next: T-bbs-hyphyp-regular-circles, T-bbs-hypdegree0-hyperbolic, T-bbs-ads-general-btz
