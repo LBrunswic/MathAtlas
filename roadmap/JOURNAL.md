@@ -2716,3 +2716,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 115a81fa 2bbc54d7 ab790747, ledgers eae36335
 - wall time: 23:56–00:14; agents in parallel: 3
 - next: `wave --owner closer`: pillow-sphere, ads-btz-regular-part, then leaf-every or both-assembly
+
+## 2026-12-23 00:52 · wave of 3 · T-bbs-ads-btz-regular-part, T-bbs-hcausal-pillow-sphere, T-bbs-pospos-leaf-every
+- T-bbs-ads-btz-regular-part: closed (bbsrem:open_domain_intersection_future stays partial); audit minor (round 1), fixed. l.1382–1383 at the geodesic of record.
+- T-bbs-hcausal-pillow-sphere: closed; audit minor (round 1), fixed, one corollary added. FINDING: the « in other words » of bbsdef:Hcausal fails for positive HS-spheres, links of singular AdS spacetimes; under the restriction of l.1109–1112 to surfaces without CCC it is true but says nothing about CCCs. Orientation is argued, not formalized.
+- T-bbs-pospos-leaf-every: closed (bbsrem:pospos stays partial); audit minor (round 1), fixed. « Every leaf joins the two boundary components », in λ < −tanh(ζ/4), by DEC-316.
+- DEC-316 (delegated): the boundary components of l.2169–2171 contain x and y.
+- Promoted: T-bbs-ads-btz-space (dependency done, DEC-315). For the next plan: T-bbs-hcausal-sphere looks answered by T-bbs-hcausal-pillow-sphere.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, hub: all green (make rc 0)
+- commits: 361704a2 (DEC-316) e7d71595 46fc95f8 5adb8dd1, ledgers cd7e63f8
+- wall time: 00:17–00:52; agents in parallel: 3
+- next: `wave --owner closer`: both-assembly, ads-btz-space; then plan
