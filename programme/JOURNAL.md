@@ -1941,3 +1941,12 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - asked of the author: OQ-192 first; OQ-188, 186, 194, 114; the wording of ETT, OQ-195, 196, 197; 189, 190, 191; the graduation of the Geroch engine
 - next: T-loc-schw-interior-compact, T-loc-schwarzschild-plane (audit), then T-loc-schw-interior-chart, T-loc-schw-interior-spacelike-diameter, T-loc-schw-c0-inextendible (Theorem 4.9); a planning run
 - hub gate after this entry: red on one cause, papers/bbs/ledger, work in progress held by /atlas-team (uncommitted; gate-tests fails by running the same gate). Every package and paper of this loop is green. The push of d843295b was made before this verdict was read, against the rule; the verdict would have allowed it.
+
+## 2026-12-23 · wave of 9 · T-loc-schwarzschild-plane, -model, T-loc-schw-interior-compact, -chart, T-lor-regular-flow-charts, T-loc-schw-interior-spacelike-diameter, T-loc-schw-c0-inextendible, T-abs-minimal-not-arc-connected, T-cur-ett-ruled-rows
+- Sbierski 1507.00601 Theorems 4.11 and 4.9 and the introduction's theorem (layer 3), marked, nothing cited: the maximal Schwarzschild spacetime of dimension d + 1 ≥ 4 is C⁰-inextendible. Two readers of the assembly beside its author; the kernel re-checker passed on the 436 modules of the chain. The spacetime is given by the printed formulas and proved smooth; that it is analytic is not proved, and the texts say so.
+- T-abs-minimal-not-arc-connected (layer 1): a causally plain causality that glues need not be causally arc-connected. The pair that DEC-167 had reopened is refuted: 90 counterexamples, 474 of 474 pairs.
+- T-cur-ett-ruled-rows (papers/ett): 30 rows closed and marked, 28 after three audits, 2 before. New Lean: for every α > 0 the relations of E_α are those of the printed curves (Causal/Model/EAlphaCurves). Marked in the ruled form and false as printed: rem:non_separe_cas (DEC-153), lem:cup_cap_BTZ (DEC-19); the text of ETT must follow the rulings there and in theo:causalite_engendre (T1) and prop:GX_sing_espace_temps_topo (b′).
+- closed statements: ett 90 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 26 of 30, ers-predictability 22 of 32
+- gates: lean-causal ✓, lean-lorentz ✓ (10015), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-188 and 186 (five theorems), 114 (two rows), 194; the wording of ETT, OQ-195, 196, 197; 189, 190, 191, 115; the graduation of the Geroch engine
+- next: T-loc-c0-spacelike-diameter (Theorem 5.7), a planning run
