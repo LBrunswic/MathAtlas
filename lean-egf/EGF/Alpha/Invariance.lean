@@ -12,9 +12,10 @@ the label is certified in `EGF/DefEGF.lean` (`EGF.IsEGFErgodic`, kb 0031). This 
 `T-egf-alpha-invariance`, DEC-305 (1); SYNTHESIS "Q5–Q8", "For the α Lean plan" A1–A2, B1–B2,
 B10(d)) proves facts about the forward policy `π(s) = ∑ᵢ αⁱ(s) δ_{Φᵢ(s)}` with
 **state-dependent** weights and invertible `λ`-preserving moves. It proves no printed statement of
-the paper and corrects none: it strengthens v2, which takes a finite invariant `λ̂ ~ λ` as a
-hypothesis (v2 at `c48e1dd`, l.240, l.312, l.903) and, in C-30's criterion (v2 l.307), asks `λ`
-invariant, "if $\lambda$ is invariant, $\lambda\pi=\lambda$", which a trained `α` need not give.
+the paper and corrects none. It characterizes, and does not derive, two hypotheses of v2: a finite
+invariant `λ̂ ~ λ` (v2 at `c48e1dd`, l.240, l.312, l.903; row (4)) and, in C-30's criterion
+(v2 l.307), `λ` invariant, "if $\lambda$ is invariant, $\lambda\pi=\lambda$" (row (3)), which a
+trained `α` need not give.
 
 > Let $\Statespace$ be Riemannian manifold endowed with its volume measure $\lambda$ and let
 > $(\Phi_{i})_{i=1}^p$ be a family of diffeomorphisms $\Statespace\rightarrow \Statespace$. An
@@ -30,7 +31,9 @@ invariant, "if $\lambda$ is invariant, $\lambda\pi=\lambda$", which a trained `�
 > {\it spectral gap} \cite{conze2013ergodicity}. (`main.tex:273`)
 
 Notation (SYNTHESIS Q5–Q8): `P_α f = ∑ᵢ αᵢ f∘Φᵢ`, `L_α h = ∑ᵢ (αᵢ h)∘Φᵢ⁻¹` (`transferFun`, the
-paper's `φ ↦ d((φλ)π)/dλ`), `S_α = L_α 1 = ∑ᵢ αᵢ∘Φᵢ⁻¹` (`weightPushSum`).
+paper's `φ ↦ d((φλ)π)/dλ`), `S_α = L_α 1 = ∑ᵢ αᵢ∘Φᵢ⁻¹` (`weightPushSum`). Integrability: in (5),
+`φπⁿ⁺¹ = (φπⁿ)π` is for `φ ∈ L¹(λ)`, the other two for `φ` a.e.-measurable; in (7), `h, f ∈ L²(λ)`
+for the duality, `h ∈ L¹(λ)` for `∫ L_α h dλ = ∫ h dλ`.
 
 ## What is proved (no `sorry`)
 

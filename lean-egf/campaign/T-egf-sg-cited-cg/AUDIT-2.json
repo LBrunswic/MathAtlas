@@ -1,0 +1,173 @@
+{
+ "target": "T-egf-sg-cited-cg",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, as it should be: instances and consequences, not the printed statement."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard at AUDIT-1; not reprinted (only docstrings changed since, dispatch asks a typecheck only)",
+  "how": "node1, from lean-egf: taskset -c 6-11 lake env lean -DwarningAsError=true EGF/SpectralGap/CitedConzeGuivarch.lean, exit 0, no warning or error. No lake build. The file with this audit's edits applied, in a scratch copy, also typechecks with the same command (exit 0)."
+ },
+ "checks": {
+  "previous_findings": "Fixed: the Theorem 5 row reads 'carried as the named Prop (cited, not proved)'. The line references 320, 485 (TorusFamilies) and 205 (FamiliesOfRecord) are right.",
+  "statements": "No wrong theorem. spectralRadiusLt_iff, conzeGuivarchCor312 and the torus corollaries say what the docstrings say, apart from the findings.",
+  "instances": "HasSpectralGap with the character hypothesis: {S, T} on T^2 (conzeGuivarch_hypotheses_twoMoves). Character hypothesis needed: Cycle3. NoPeriodicVector: catMat. not (ii): {S, T} (the linear parts generate SL_2(Z), irreducible and not amenable), true but formalized nowhere (finding 2). bgConditionII_of_finite_orbit: the trivial group. BekkaGuivarchTheorem5 d is the cited theorem.",
+  "cited_results": "Corollary 3.12 compared with text/conze2013ergodicity.txt l.1478-1497 and l.1503-1508: the quotes match, and the Prop is its 'if' direction, for Type-0 probability spaces; the theorem is universe-general. It is proved, so nothing rests on the citation. The two clauses left out are disclosed.",
+  "computation": "Signed weights: on Z/3 x Z/2 with moves (1,0), (1,1) and weights 2, -1, the character w^x takes the same value on both moves, and w^x (-1)^y is an eigenvector of eigenvalue 3w: radius 3, not 1 (finding 1).",
+  "master_text": "Curation l.61: finding 5. kb 0065 title: finding 3. The roadmap title still says 'Named cited Prop'; the Prop has since been proved. It is the plan's title, no edit asked."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean:84, :130-131, :172-174",
+   "what": "The docstring of not_spectralRadiusLt_of_isEigencharacter says 'so the Gelfand radius of P0 is 1' and, in the next sentence, that the weights may have any sign. For signed weights the radius can exceed 1: on Z/3 x Z/2, moves (1,0) and (1,1), weights 2 and -1, it is 3. The theorem says only that the radius is not < 1, which is right. The title of not_spectralRadiusLt_one_of_apply_eq_smul ('gives Gelfand radius 1', for any operator) and the table row have the same slip.",
+   "fix": "Say 'at least 1'.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+     "lines": [
+      84,
+      84
+     ],
+     "old": "the obstruction: `P₀φ = cφ`, `|c| = 1`, so radius `1`",
+     "new": "the obstruction: `P₀φ = cφ`, `|c| = 1`, so the radius is not `< 1`"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+     "lines": [
+      130,
+      130
+     ],
+     "old": "/-- **An eigenvalue of modulus `1` gives Gelfand radius `1`**:",
+     "new": "/-- **An eigenvalue of modulus `1` gives Gelfand radius `≥ 1`**:"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+     "lines": [
+      173,
+      174
+     ],
+     "old": "moves gives `P₀ φ = c φ` with `|c| = 1`, so the Gelfand radius of `P₀` is `1`. The weights may\nhave any sign (only `∑ αᵢ = 1` is used), and no spectral gap is assumed. -/",
+     "new": "moves gives `P₀ φ = c φ` with `|c| = 1`, so the Gelfand radius of `P₀` is at least `1` (equal to `1`\nfor weights `≥ 0`). The weights may have any sign (only `∑ αᵢ = 1` is used), and no spectral gap is\nassumed. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean:50",
+   "what": "'(ii) false ...; for {S, T} proved via the cat map in the group' is false. No declaration of the library proves not BGConditionII for {S, T}; it needs the non-amenability of SL_2(Z). gaps_twoMoves bypasses (ii): the cat map gives trivial eigencharacters (eq_one_of_isEigencharacter_twoMoves) and hasSpectralGap_twoMoves gives the gap.",
+   "fix": "Say that (ii) is bypassed.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+     "lines": [
+      50,
+      50
+     ],
+     "old": "for `{S, T}` proved via the cat map in the group |",
+     "new": "for `{S, T}` not proved and not used: the gap is `hasSpectralGap_twoMoves`, and the cat map in the group makes every eigencharacter trivial |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean:7; lean-egf/kb/entries/0065-sg-cited-cg.md:3; lean-egf/kb/INDEX.md:74",
+   "what": "The titles say 'no eigencharacter constant on the moves'. The trivial character is an eigencharacter (the constants) and is constant on the moves, so the condition as written never holds. The statements have chi != 1.",
+   "fix": "Add 'non-trivial'.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+     "lines": [
+      7,
+      7
+     ],
+     "old": "a spectral gap and no eigencharacter constant on the moves give",
+     "new": "a spectral gap and no non-trivial eigencharacter constant on the moves give"
+    },
+    {
+     "file": "lean-egf/kb/entries/0065-sg-cited-cg.md",
+     "lines": [
+      3,
+      3
+     ],
+     "old": "title: Conze–Guivarc'h Cor. 3.12 proved: Gelfand radius < 1 iff no almost-invariant vectors and no eigencharacter",
+     "new": "title: Conze–Guivarc'h Cor. 3.12 proved: Gelfand radius < 1 iff no almost-invariant vectors and no non-trivial eigencharacter"
+    },
+    {
+     "file": "lean-egf/kb/INDEX.md",
+     "lines": [
+      74,
+      74
+     ],
+     "old": "no almost-invariant vectors and no eigencharacter constant on the moves",
+     "new": "no almost-invariant vectors and no non-trivial eigencharacter constant on the moves"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean:46, :63-64, :1183",
+   "what": "(a) 'both need [JoSc87]' is the source's route, not a need. Under the gap hypothesis both clauses are elementary: if Gamma*_X were infinite, distinct chi_j would accumulate in the compact group of characters of the finitely generated Gamma, and the eigenfunctions of chi_j / chi_k (unimodular, mean zero) would be almost invariant vectors; and if chi != 1 of finite order n were constant on supp mu, (supp mu)^n would generate a subgroup of ker chi. (Auditor's argument, not formalized.) (b) gaps_torus_of_noPeriodic is announced for 'a hyperbolic element'; its hypothesis is NoPeriodicVector, which is weaker for large d (an ergodic automorphism may have eigenvalues on the unit circle).",
+   "fix": "Attribute the route to the source; name the hypothesis.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+     "lines": [
+      46,
+      46
+     ],
+     "old": "not formalized (rests on Jones–Schmidt [JoSc87], not read)",
+     "new": "not formalized (the source derives it from Jones–Schmidt [JoSc87], not read)"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+     "lines": [
+      64,
+      65
+     ],
+     "old": "(both need [JoSc87]); the second route\n",
+     "new": "(source: via [JoSc87]); the second route\n"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedConzeGuivarch.lean",
+     "lines": [
+      1183,
+      1184
+     ],
+     "old": "/-- **Affine families of `𝕋^d` with a spectral gap and a hyperbolic element**: for every constant\npositive weights,",
+     "new": "/-- **Affine families of `𝕋^d` with a spectral gap and an element whose linear part has no periodic\ninteger vector**: for every constant\npositive weights,"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:61",
+   "what": "'l.818 holds ... for every group violating (ii) and every constant positive weight vector' drops two hypotheses of gaps_torus_of_bekkaGuivarch: finitely many affine moves, and weights of sum 1.",
+   "fix": "State them.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      61,
+      61
+     ],
+     "old": "for every group violating (ii) and every constant positive weight vector",
+     "new": "for finitely many affine moves whose group violates (ii) and all constant weights alpha_i > 0 of sum 1"
+    }
+   ]
+  }
+ ],
+ "shared_places": "curation.toml:61 holds the notes of both T-egf-sg-estimator-torus and T-egf-sg-cited-cg; each audit edits its own sentence only. INDEX.md:74 is edited in T-egf-sg-cited-cg only."
+}

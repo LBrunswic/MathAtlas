@@ -1,0 +1,102 @@
+{
+ "target": "T-egf-sg-cited-bg-norm",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/CitedBourgainGamburdNorm.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, as it should be: instances and consequences, not the printed statement."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard at AUDIT-1; not reprinted (only docstrings changed since, dispatch asks a typecheck only)",
+  "how": "node1, from lean-egf: taskset -c 6-11 lake env lean -DwarningAsError=true EGF/SpectralGap/CitedBourgainGamburdNorm.lean, exit 0, no warning or error. No lake build. The file with this audit's edits applied, in a scratch copy, also typechecks with the same command (exit 0)."
+ },
+ "checks": {
+  "previous_findings": "LPSVGates is now flagged [S], [D]. The other finding was only disclosed, not applied: the comparison of LPSFloorSphere with LPSFloor still lacks f -> f o inv, and norm_vGates_of_lps still speaks of 'the two [S] Props' (finding 2).",
+  "statements": "All theorem statements read against their docstrings; no wrong theorem. The reduction ||P0||^2 = ||P0* P0||, the density of the differences (connected group, symmetric family) and the equivalence of (10.2) with Theorem 1 at SU(2) are as described.",
+  "instances": "BourgainGamburdNorm's hypotheses: su2Witness. hasNormGap_sphere_three: so3Witness, w6, vGates, r6. hasNormGap_sphere_three_of_dense_differences without symmetry: r3 (EGF.r3_differences_dense). hconn of bourgainGamburdNorm_iff_theorem1 is the true fact that SU(d) is connected. LPSFloorSphere's hypotheses: vGates.",
+  "cited_results": "(10.1), (10.2), (10.19) and footnote 1 compared with text/bourgain2012spectral.txt l.3342-3359, l.3451-3469, l.63-66: faithful (norm form on L2_0(SU(d)), symmetric nu, right convolution). (10.2) has no assumption missing: a dense group needs k >= 1, and the two-sided form follows from Theorem 1 for connected SU(d). LPSVGates against gamburd1999spectra Remark 1.2 and LPSFloor against parzanchevski2017super section 5.1 (text l.2074-2079): faithful to the secondary quotes, tiers disclosed.",
+  "computation": "Floating point, spin blocks l < 60: the V-gates' largest block norm is 0.74140, below sqrt5/3 = 0.74536, consistent with LPSVGates. Six random families of 3, 4 or 5 half-turns, blocks l < 45: norms at least 0.978, 0.919, 0.826 against the floors 0.943, 0.866, 0.8. A family containing 1, or half-turns, does not break the floor (k = 1, 2 by hand; for k >= 3 with 1 added, 1 + 2 sqrt(k-2) >= 2 sqrt(k-1)). A consistency check, not a proof.",
+  "master_text": "No curation note names this file: the row theo:spectral_gap_sphere does not record the norm gap on S^2 for symmetric algebraic dense families; an omission, nothing false. The roadmap title is true. kb 0056: finding 3."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/CitedBourgainGamburdNorm.lean:90-92, :1006-1007, :1029-1030",
+   "what": "Out of date. 'Not formalized: ... the density of R6': proved in EGF.r6_dense (EGF/SpectralGap/R6Dense.lean). 'Used by no theorem but norm_vGates_of_lps' (LPSVGates, LPSFloorSphere): EGF/SpectralGap/EstimatorSphere.lean uses both (SphereFamily.isVGates_sound :860, estimateSphere_sound, sphVGates_bounds :1654), always as visible hypotheses.",
+   "fix": "Name the later files.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedBourgainGamburdNorm.lean",
+     "lines": [
+      90,
+      92
+     ],
+     "old": "Used by no theorem but `norm_vGates_of_lps`. **Not stated** (SYNTHESIS C10): a gap at scale, a\nπ/4-family Ramanujan `Prop`. **Not formalized**: Peter–Weyl; `d ≥ 4`; the density of R6;\nconnectedness of `SU(d)`, `d ≥ 3`.",
+     "new": "Used here by `norm_vGates_of_lps` alone; `EGF.SpectralGap.EstimatorSphere` reports its value under\nthe same two `Prop`s. **Not stated** (SYNTHESIS C10): a gap at scale, a π/4-family Ramanujan\n`Prop`. **Not formalized**: Peter–Weyl; `d ≥ 4`; connectedness of `SU(d)`, `d ≥ 3`. The density of\nR6 is `EGF.r6_dense` (`EGF.SpectralGap.R6Dense`)."
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedBourgainGamburdNorm.lean",
+     "lines": [
+      1000,
+      1007
+     ],
+     "old": "/-- **`[S]`, `[D]` LPS's Ramanujan bound for the V-gates, on `L²₀(S²)`**: `‖P₀‖ ≤ √5/3` for the uniform\naverage (constant weights `1/6`) of `vGates` on the real `L²₀(σ)` (N2, two-sided). The quoted source\n(`gamburd1999spectra` Remark 1.2, `[V]` quote of an `[S]` result) bounds every irreducible block\n`‖ẑ₅(π_N)‖ ≤ 2√5`, `N ≥ 1`, of the sum `z₅` of the six elements of `SU(2)`; normalized by `6` and\nrestricted to the integer spins `N = 2ℓ` (`L²₀(S²) = ⊕_{ℓ ≥ 1} H_ℓ`, `[D]`, Peter–Weyl, not\nformalized) this is the statement here, weaker than the source's. **Flagged `[S]` and `[D]`** (AUDIT-1: the S² form passes through the `[D]` decomposition): the LPS primary\ntexts are unread; do not use as a hypothesis of a published theorem (SYNTHESIS C9). Only\n`norm_vGates_of_lps` uses it. -/",
+     "new": "/-- **`[S]`, `[D]` LPS's Ramanujan bound for the V-gates, on `L²₀(S²)`**: `‖P₀‖ ≤ √5/3` for the\nuniform average (constant weights `1/6`) of `vGates` on the real `L²₀(σ)` (N2, two-sided). The\nquoted source (`gamburd1999spectra` Remark 1.2, `[V]` quote of an `[S]` result) bounds every\nirreducible block `‖ẑ₅(π_N)‖ ≤ 2√5`, `N ≥ 1`, of the sum `z₅` of the six elements of `SU(2)`;\nnormalized by `6` and restricted to the integer spins `N = 2ℓ` (`L²₀(S²) = ⊕_{ℓ ≥ 1} H_ℓ`, `[D]`,\nPeter–Weyl, not formalized) this is the statement here, weaker than the source's. **Flagged `[S]`\nand `[D]`** (the `S²` form passes through the `[D]` decomposition): the LPS primary texts are\nunread; do not use as a hypothesis of a published theorem (SYNTHESIS C9). Used by\n`norm_vGates_of_lps` and, through it, by `EGF.SpectralGap.EstimatorSphere`. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/CitedBourgainGamburdNorm.lean:1027-1030, :1047-1049",
+   "what": "AUDIT-1's first finding, not applied. (a) 'L2_0(S^2) is a smaller invariant subspace of L2_0(SO(3))' does not compare the two Props as written: LPSFloor's operator uses x -> x s^-1, while functions pulled back from S^2 carry x -> s x. The comparison goes through f -> f o inv, which turns one into the other. (b) norm_vGates_of_lps says 'the two [S] Props'; both are [S] and [D], so the equality also rests on the unformalized S^2 transfer.",
+   "fix": "State the intertwiner and the tiers.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedBourgainGamburdNorm.lean",
+     "lines": [
+      1027,
+      1030
+     ],
+     "old": "Stronger than `LPSFloor` (`L²₀(S²)` is a smaller invariant subspace of `L²₀(SO(3))`); the\nequality of the two norms is Peter–Weyl (`[D]`, SYNTHESIS D), not formalized. Its `k = 2` case holds\nunconditionally (`lpsFloorSphere_two`). **Flagged `[S]` and `[D]`**; used by no theorem but\n`norm_vGates_of_lps`. -/",
+     "new": "Stronger than `LPSFloor`: pulled back to `SO(3)` and composed with `x ↦ x⁻¹`,\n`L²₀(S²)` is a subspace of `L²₀(SO(3))` invariant under the translations `x ↦ xs⁻¹`. The equality\nof the two norms is Peter–Weyl (`[D]`, SYNTHESIS D), not formalized. Its `k = 2` case holds\nunconditionally (`lpsFloorSphere_two`). **Flagged `[S]` and `[D]`**; used by `norm_vGates_of_lps`\nand, through it, by `EGF.SpectralGap.EstimatorSphere`. -/"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedBourgainGamburdNorm.lean",
+     "lines": [
+      1047,
+      1049
+     ],
+     "old": "the two `[S]` `Prop`s give `‖P₀‖ = √5/3 ≈ 0.745` for the V-gates\n(constant weights `1/6`, N2 on the real `L²₀(σ)`): the Ramanujan bound meets the floor at `k = 6`.\nThis is",
+     "new": "`LPSVGates` and `LPSFloorSphere` give `‖P₀‖ = √5/3 ≈ 0.745` for the\nV-gates (constant weights `1/6`, N2 on the real `L²₀(σ)`): the Ramanujan bound meets the floor at\n`k = 6`. Both are `[S]` with an unformalized `[D]` transfer to `S²`.\nThis is"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0056-norm-gap-from-one-sided.md:8",
+   "what": "'symmetric dense families qualify' omits the algebraic entries that Theorem 1 and hasNormGap_sphere_three require.",
+   "fix": "Add the hypothesis.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0056-norm-gap-from-one-sided.md",
+     "lines": [
+      7,
+      7
+     ],
+     "old": "symmetric dense families qualify",
+     "new": "symmetric dense families with algebraic entries qualify"
+    }
+   ]
+  }
+ ]
+}

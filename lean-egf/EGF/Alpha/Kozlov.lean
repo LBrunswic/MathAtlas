@@ -22,7 +22,7 @@ v2 (`~/Dropbox/ErgodicGFN arXiv/source/main.tex` at `c48e1dd`, l.903, C-29 appli
 > equivalent to $\lambda$ for which it is ergodic.
 
 For the forward policy `π(s) = ∑ᵢ αⁱ(s) δ_{Φᵢ(s)}` of an EGF with `λ`-a.e. positive weights and
-`λ`-preserving moves with no common non-trivial a.e.-invariant set (`λ` finite), the hypothesis
+`λ`-preserving moves with no common non-trivial a.e.-invariant set (`λ ≠ 0` finite), the hypothesis
 "a finite invariant `λ̂` equivalent to `λ` for which `π` is ergodic" reduces to "a finite invariant
 `λ̂ ≪ λ`, `λ̂ ≠ 0`" (Kozlov's facts, dolgopyat2019invariant [V] §1.1; conze2000marches [V]
 Prop. 2.3 for `Γ = ℤ`; the general group of moves is [D], SYNTHESIS Q5, proved here).
@@ -51,7 +51,7 @@ Prop. 2.3 for `Γ = ℤ`; the general group of moves is [D], SYNTHESIS Q5, prove
 | a finite invariant `λ̂` **equivalent** to `λ` | ⚠ weakened: `λ̂ ≪ λ`, `λ̂ ≠ 0` (K1 gives `λ ≪ λ̂`); K1, K2 for any s-finite `λ̂` |
 | `π` ergodic for `λ̂` | ⚠ weakened: proved (K2) |
 | added for EGF policies (B.1 is for any kernel) | ⚠ strengthened: `∀ i, MeasurePreserving (Φ i) lam lam` (needed in K1: `KozlovConst.counterexample`); `∀ i, ∀ᵐ s ∂lam, 0 < α i s` (needed in K2, K4: `EGF.ZeroWeight`, C-50, has `λ̂ = λ` and is not universal); no common non-trivial a.e.-invariant set of the moves (`def:egf` of record, `isGroupErgodic_egfGroup_iff`) |
-| pure types | only `∀ i, lam.map (Φ i).symm ≪ lam` (`λ(A) = 0 ⇒ λ(Φᵢ A) = 0`, Barnsley's hypothesis), `λ` σ-finite, `ν` finite |
+| pure types | `Φᵢ : 𝒮 ≃ᵐ 𝒮` (K1–K5: any measurable maps), `∀ i, lam.map (Φ i).symm ≪ lam` (`λ(A) = 0 ⇒ λ(Φᵢ A) = 0`, Barnsley's hypothesis), `λ` σ-finite, `ν` finite |
 | `λ ≠ 0` | ⚠ strengthened, in `exists_equiv_ergodic_iff` and `summablyMixing_clause_iff` only (needed) |
 
 ## SCOPE (disclosed)
@@ -59,16 +59,19 @@ Prop. 2.3 for `Γ = ℤ`; the general group of moves is [D], SYNTHESIS Q5, prove
 No `sorry`. Not marked: `theo:universality_true` is certified in its printed form by
 `EGF.main_universality`; this file proves, for EGF policies with a.e.-positive weights and
 measure-preserving moves with no common non-trivial a.e.-invariant set, that C-29's corrected hypothesis (v2 l.903) is
-equivalent to the existence of a non-zero finite invariant `λ̂ ≪ λ`, a strengthening of v2 for the
+equivalent, for `λ ≠ 0`, to the existence of a non-zero finite invariant `λ̂ ≪ λ`, a strengthening
+of v2 for the
 new iteration (DEC-303), anchoring no corrections entry. The three added hypotheses are those of
 Kozlov's setting; measure preservation is used (with `λ` finite) to turn the a.e. inclusion
 `{h > 0} ⊆ Φᵢ⁻¹{h > 0}` into an a.e. equality. The planner's K5 is false for `λ = 0`
-(`summablyMixing_clause_iff_fails_of_zero`), hence `hlam : lam ≠ 0`. The pure types
-(barnsley1988invariant [P] Thm 1.2(b) with `m = λ`, a proof obligation, proved here) need only
-that the moves map `λ`-null sets to `λ`-null sets. The existence of an invariant probability with a
-non-zero a.c. part is not proved (no Krylov–Bogolyubov for kernels at the pin): it is a hypothesis
-of the corollaries, and it can fail for an ergodic EGF with weights bounded below
-(SYNTHESIS Q5, T-egf-alpha-limits).
+(`summablyMixing_clause_iff_fails_of_zero`), hence `hlam : lam ≠ 0`; it is stated for a finite `λ̂`,
+which `def:summably_mixing` does not ask. The pure types
+(barnsley1988invariant [P] Thm 1.2(b) with `m = λ`, a proof obligation, proved here) need of the
+moves only that they are measurable equivalences mapping `λ`-null sets to `λ`-null sets. The
+existence of an invariant probability with a
+non-zero a.c. part is a hypothesis of the corollaries. It can fail for an ergodic EGF with weights
+bounded below: `EGF.halfCircle_limits` (`EGF/Alpha/Limits.lean`), weights in `[1/3, 2/3]`, every
+finite invariant measure singular.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -888,7 +891,8 @@ theorem acPart_ne_zero : lam.withDensity (nu.rnDeriv lam) ≠ 0 := by
   rw [hN, nu_singleton] at h1
   exact (ENNReal.inv_pos.2 (by norm_num)).ne' (le_antisymm h1 (zero_le))
 
-/-- **Pure types on the instance**: both parts of `ν` are invariant, and both are non-zero. -/
+/-- **Pure types on the instance**: both parts of `ν` are invariant (both are non-zero:
+`singularPart_ne_zero`, `acPart_ne_zero`). -/
 theorem pure_types :
     (nu.singularPart lam).bind policy = nu.singularPart lam ∧
       (lam.withDensity (nu.rnDeriv lam)).bind policy = lam.withDensity (nu.rnDeriv lam) :=
@@ -923,8 +927,9 @@ theorem hpos_lam : ∀ (_ : Fin 2), ∀ᵐ _ ∂lam, (0 : ℝ) < 1 / ((2 : ℕ) 
 theorem bind_policy_lam : lam.bind policy = lam :=
   isEGFPolicy_policy.bind_eq_of_uniform measurePreserving_lam
 
-/-- **The decomposition on the instance**: `ν = c δ₀ + ν_s` with `ν_s ≠ 0` invariant, `c` the
-mass of the a.c. part (`δ₀` is the unique a.c. invariant probability). -/
+/-- **The decomposition on the instance**: `ν = c δ₀ + ν_s`, `c` the mass of the a.c. part
+(`ν_s ≠ 0` by `singularPart_ne_zero`, invariant by `pure_types`; `δ₀` is the unique a.c. invariant
+probability by `bind_policy_lam` and `existsUnique_ac_invariant_prob`). -/
 theorem nu_decomposition :
     nu = (lam.withDensity (nu.rnDeriv lam)) Set.univ • lam + nu.singularPart lam :=
   isEGFPolicy_policy.invariant_eq_smul_add_singularPart measurePreserving_lam hpos_lam ergodic_lam

@@ -1,0 +1,48 @@
+{
+ "target": "T-egf-sg-certificates",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/Certificates.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. Every declaration docstring and module sentence read against the elaborated signature. No wrong theorem, no misquoted cited theorem."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The file differs from the one AUDIT-1 read (fixes at graduation), so it was rerun: taskset -c 0-5 lake env lean -DwarningAsError=true, exit 0, no output. collectAxioms over all 130 constants of the module: nothing beyond propext, Classical.choice, Quot.sound. No lake build (dispatch). The file with this audit's edits applied, in /tmp, also typechecks with -DwarningAsError=true."
+ },
+ "checks": {
+  "previous_findings": "Both findings of AUDIT-1 fixed: the sides are stated per method in the table, SCOPE and the four docstrings; x != 0 tagged weakened; the renamed declarations are listed in kb 0055.",
+  "instances": "No vacuous hypothesis. Schur: K = identity, phi = 1, rho = 1; [Nonempty] shown necessary by not_norm_schurOp_le_of_isEmpty. Checker: ldltCheck_example, and hnn holds for decide (0 <= x) at Q. Test functions recomputed by counting: unit cross 3/4, eight neighbours 7/8. IsSelfAdjoint: the minimal four moves at b = 0.",
+  "cited_results": "No named Prop. pardo2018cone Lemma 4.1 is stated for Cayley graphs with L(g, s) = 1/L(gs, s^-1), conclusion rho(G, S) <= delta; the Lean form is its kernel version and concludes only on the quadratic form, which the docstring says. jeong2026formalizing's posSemidef_real_of_LDLt matches at Q. colbrook2021rigorous Lemma B.1 is an upper-bound statement on the injection modulus; the lower bound on the norm is the reader's [P], as tagged.",
+  "master_text": "No curation note names this file. kb 0055 and the roadmap title are true. The pointers to T-egf-sg-torus-domination (\"not proved here\") stay true; that lemma is in EGF/SpectralGap/TorusDomination.lean."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Certificates.lean:61-63",
+   "what": "Out of date: for {S, T}, \"r(P_0) < 1 (SYNTHESIS Q1, not formalized)\". It is proved, unconditionally, for every translation and all positive weights: EGF.spectralRadiusLt_twoMoves (EGF/SpectralGap/CitedConzeGuivarch.lean:1334), and at uniform weights by the power certificate EGF.ablST2_paper (EstimatorTorus.lean:1715). So {S, T} is itself a proved instance, not only the nilpotent witness.",
+   "fix": "Cite the theorem.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Certificates.lean",
+     "old": "`r(P₀) < 1` (SYNTHESIS Q1, not formalized); the nilpotent witness is a proved instance of the\nphenomenon. Translation-uniform",
+     "new": "`r(P₀) < 1` (`EGF.spectralRadiusLt_twoMoves`, `EGF/SpectralGap/CitedConzeGuivarch.lean`); the\nnilpotent witness is a finite-dimensional instance of the phenomenon.\nTranslation-uniform",
+     "lines": [
+      62,
+      63
+     ]
+    }
+   ]
+  }
+ ]
+}

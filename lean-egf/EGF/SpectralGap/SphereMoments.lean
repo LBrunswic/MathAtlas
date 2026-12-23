@@ -40,7 +40,7 @@ The formula formalized here is not printed in the paper; it is the review's
 | `rotPoly`, `eval_rotPoly`, `eval_map_rotPoly` | the rotation of polynomials, `bind₁`: `(rotPoly R p)(x) = p(Rx)`, compatible with `f : K →+* L` |
 | `orthLIE`, `integral_comp_orthLIE_sphereProb`, `sphereMean_rotPoly`, `sphereMean_rotPoly_of_mem_SO` | **invariance**: `sphereMean (rotPoly R p) = sphereMean p` whenever `R.map f ∈ O(3)` (so for `SO(3)`) |
 | `sphereMeanTerms`, `termsPoly`, `sphereMean_termsPoly` | the computable presentation (lists of terms), with its adequacy theorem |
-| `sphereMean_sum_sq`, `sphereMean_X_zero_pow_four`, `rot345`, `rot345_mem_SO`, `sphereMean_rotPoly_rot345`, the `example`s | checks: `E[x²+y²+z²] = 1`, `E[x⁴] = 1/5`, moments of degree `≤ 6` by `decide +kernel`, a rational rotation of `SO(3)` |
+| `sphereMean_sum_sq`, `sphereMean_X_zero_pow_four`, `rot345`, `rot345_mem_SO`, `sphereMean_rotPoly_rot345`, the `example`s | checks: `E[x²+y²+z²] = 1`, `E[x⁴] = 1/5`, moments of degree `≤ 7` by `decide +kernel`, a rational rotation of `SO(3)` |
 
 ## Hypothesis checklist
 
@@ -63,7 +63,8 @@ noncomputable (`AddMonoidAlgebra.semiring`), so no concrete polynomial can be bu
 joined to `sphereMean` by `sphereMean_termsPoly` (the reflection pattern of
 `jeong2026formalizing`, §4). On `ℚ`, `decide` gets stuck on `Rat.mul`; `decide +kernel` and
 `#guard` evaluate. `rotPoly` (`bind₁`) is noncomputable; a computable rotation of term lists is
-not provided here. Nothing ported from GFNBounds; `integral_volumeIoiPow` follows the last step of
+not provided here (`EGF.rotTerms`, `EGF/SpectralGap/SphereTests.lean`).
+Nothing ported from GFNBounds; `integral_volumeIoiPow` follows the last step of
 Mathlib's `integral_fun_norm_addHaar` (`HaarToSphere.lean`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target

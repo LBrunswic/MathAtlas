@@ -1,0 +1,112 @@
+{
+ "target": "T-egf-sg-estimator-torus",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, as it should be: instances and consequences, not the printed statement."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard at AUDIT-1; not reprinted (only docstrings changed since, dispatch asks a typecheck only)",
+  "how": "node1, from lean-egf: taskset -c 6-11 lake env lean -DwarningAsError=true EGF/SpectralGap/EstimatorTorus.lean, exit 0, no warning or error. No lake build. The file with this audit's edits applied, in a scratch copy, also typechecks with the same command (exit 0)."
+ },
+ "checks": {
+  "previous_findings": "The checklist row on the weights is fixed ('weakened', state-dependent weights in SCOPE). The curation row lists none of the file's declarations as decls. The two REPORT sentences do not recur in the file or the notes.",
+  "statements": "No wrong theorem. The table, the report theorems and families.csv agree family by family (N1, N2, N3, upper bounds, refutations).",
+  "instances": "Every checker accepts at least one family: minimal block ST4, Burger TU4, power words ST2, fixed frequency Tr4, window Cat2, cyclic ST2, invariant character Quarter4, test function ST4. uniformKernel_gaps: ST4 with c = 1 - 23/2640. paperFacing: both disjuncts (ST4; ST2 at m = 2).",
+  "cited_results": "No named Prop.",
+  "computation": "Exact rational recomputation of the test values from the lists in the file: ST4 321/8296, TU4 202/2367, Sanov4 218/1029, ST8 1055/10272, ST16 943/9724, STT 135/2852, m12 107/8296, ST2 321/8296; supports of 72 terms, 43 for Sanov4. ST2's block by hand: costs 58 and 26, 204/1189/(2*2*58) = 51/68962. All as stated.",
+  "master_text": "Curation l.61: finding 3. kb 0060: finding 3. The roadmap title is true."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean:42, :1072-1076",
+   "what": "False docstring sentence. TorusFamily.uniformKernel_gaps is said to give 'every notion of torusUniformKernel_gaps_of_normGap', listing the real norm gap, the Gelfand radius, the power contraction and the explicit Bourgain-Gamburd bound. The statement concludes seven of the eleven: these four are discarded in the proof (:1095). The table row repeats the claim. The four are true; TorusReport.Sound.paperFacing gives the radius.",
+   "fix": "List what is concluded.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean",
+     "lines": [
+      42,
+      42
+     ],
+     "old": "for uniform weights every notion of `EGF.torusUniformKernel_gaps_of_normGap` |",
+     "new": "for uniform weights the last seven items of `EGF.torusUniformKernel_gaps_of_normGap` |"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean",
+     "lines": [
+      1073,
+      1076
+     ],
+     "old": "uniform-weight family gives every notion of `EGF.torusUniformKernel_gaps_of_normGap` at every\ntranslation (real norm gap, Gelfand radius, power contraction, the Bourgain–Gamburd bound and\n`HasBGSpectralGap`, Bekka–Guivarc'h's `HasSpectralGap` of the generated group, the two-sided and\none-sided gaps of `main.tex:273`, `γₙ ≤ c^{2n}`, summable mixing, exponential decay). -/",
+     "new": "uniform-weight family gives, at every translation, `HasBGSpectralGap`, Bekka–Guivarc'h's\n`HasSpectralGap` of the generated group, the two-sided and one-sided gaps of `main.tex:273`,\n`γₙ ≤ c^{2n}`, summable mixing and exponential decay. The other items of\n`EGF.torusUniformKernel_gaps_of_normGap` (real norm gap, Gelfand radius, power contraction, the\nexplicit Bourgain–Gamburd bound) are not restated. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean:83, :1854",
+   "what": "(a) The rows of ST4 and TU4 point to their sharper theorems; Sanov4's does not, though its docstring does. (b) ablQuarter4_noGap is stated at quarterShifts only, while its docstring says '(every translation)'; that is ablTr4_noGap.",
+   "fix": "Add the pointers.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean",
+     "lines": [
+      83,
+      83
+     ],
+     "old": "`ablSanov4_bounds`, `ablSanov4_paper` |",
+     "new": "`ablSanov4_bounds`, `ablSanov4_paper`; exact at `b = 0`, `1 − √3/2`: `ablSanov4_sharp` |"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean",
+     "lines": [
+      1854,
+      1855
+     ],
+     "old": "`1/4`: **no gap in any notion, exact** (every translation), `‖P‖ = 1`, and at the frozen\ntranslations",
+     "new": "`1/4`: **no gap in any notion, exact** (at every translation: `ablTr4_noGap`), `‖P‖ = 1`, and\nat the frozen\ntranslations"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:61; lean-egf/kb/entries/0060-estimator-torus.md:8",
+   "what": "(a) 'the minimal four moves 23/2640 for every translation' gives neither the notion nor the uniform weights 1/4. (b) kb 0060 names the module by its scaffold path; it is EGF.SpectralGap.EstimatorTorus since graduation.",
+   "fix": "State the hypothesis; correct the path.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      61,
+      61
+     ],
+     "old": "the minimal four moves 23/2640 for every translation",
+     "new": "the minimal four moves with weights 1/4, norm gap at least 23/2640 for every translation"
+    },
+    {
+     "file": "lean-egf/kb/entries/0060-estimator-torus.md",
+     "lines": [
+      8,
+      8
+     ],
+     "old": "(EGFScaffold.SpectralGap.EstimatorTorus)",
+     "new": "(EGF.SpectralGap.EstimatorTorus)"
+    }
+   ]
+  }
+ ],
+ "shared_places": "curation.toml:61 holds the notes of both T-egf-sg-estimator-torus and T-egf-sg-cited-cg; each audit edits its own sentence only. INDEX.md:74 is edited in T-egf-sg-cited-cg only."
+}

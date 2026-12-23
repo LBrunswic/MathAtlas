@@ -30,6 +30,11 @@ Notation: `δf_init` is the negative part (C-1); `f = f_init`; a ray (`IsRay`) h
 
 ## What is proved (no `sorry`), by THEORY.md statement
 
+Where a row gives one loss formula it is Eq. (15)'s (in 2 also the squared form's; Algorithm 1's has
+`b` times the cross-entropy). In 1, `R = 0` takes `ν ≪ λ`. In 3, `hasDerivWithinAt_rayFlow_loss` has
+the further term `b ∫_Z (Tg − g)⁻ dν`, which is `0` when `f ≥ c` (`_of_le`). In 5(c), and for the
+bound in 9, `κ = F_init/F_init(𝒮)`; the zero flow is compared with the flows with `F_out, F_in ≪ λ`.
+
 | | |
 |---|---|
 | 1 | `zeroFlow_loss`: at `F_out = 0`, `δf_init = 0`, `f̂ = f`, `L = L₀ := −∫ log f dκ` (eq15, squared), `b L₀` (alg1), every `b`, `ν`; `zeroFlow_klwfmLoss`, `zeroFlow_outflowReg` (`R = 0`) |
@@ -51,7 +56,7 @@ Notation: `δf_init` is the negative part (C-1); `f = f_init`; a ray (`IsRay`) h
 | `g ≥ 0` bounded | ✓ measurable, `0 ≤ g ≤ G`; `g ∈ L¹(λ)` makes `F_ε` a generative flow (finite outflow) |
 | `f ≥ c > 0` (1–5) | ✓ `λ`-a.e. (1 needs nothing) |
 | `f` vanishing on `Z`, `κ(Z) = 0` (9) | ⚠ strengthened: `f = 0 ∨ c ≤ f` `λ`-a.e. (a convenience, not minimal); ✓ `f > 0` `κ`-a.e. |
-| "every `ν`" | ⚠ strengthened on rays: `ν ≪ λ`; `ν` finite in 3, 4, 5(a), 9 |
+| "every `ν`" | ⚠ strengthened on rays: `ν ≪ λ`; `ν` finite in 3, 4, 5(a)–(b), 9 |
 | `L₀` finite | ⚠ strengthened (presupposed): `log f ∈ L¹(κ)` |
 | 5(b): invariant `μ ~ λ`, `h ∈ L¹(μ)`, `μ`-ergodic | ✓ `μ.bind π = μ`, `μ ≪ λ ≪ μ`, `IsKernelErgodic π μ` |
 | 5(c): `b ≥ ‖dλ/dν‖_∞/F_init(𝒮)` | ✓ `λ ≤ Nν`, `N/F_init(𝒮) ≤ b`; ⚠ weakened to `0 ≤ b` when `f > 0` `λ`-a.e. |
@@ -99,7 +104,7 @@ noncomputable def klwfmLossAlg1Real (lam νtrain : Measure S) (b : ℝ) (F : Gen
 
 /-- **The regularizer** `R = ∫ f_out² dν`: `main.tex:443` (`equ:RL_reg`) defines `R` as the path
 expectation `E_s ∑ₜ (f_out)²(sₜ)`, used in IL at `main.tex:493`; here THEORY.md §0's form of it, the
-exact measure `ν` in place of the path expectation (v2 l.529). -/
+exact measure `ν` in place of the path expectation (v2 l.538 at `c48e1dd`). -/
 noncomputable def outflowReg (lam νtrain : Measure S) (F : GenerativeFlow S) : ℝ :=
   ∫ s, dens lam F.outflow s ^ 2 ∂νtrain
 
@@ -1868,8 +1873,9 @@ theorem exists_rayFlow_deriv_neg_of_ne (π : Kernel S S) [IsMarkovKernel π] (la
     exact pos_iff_ne_zero.2 hnot
   exact (exists_rayFlow_deriv_neg_iff π lam hC hν hκ hc hfc hL0 b).2 hpos
 
-/-- **THEORY.md statements 5(a)–(b), the conclusion**: if `κ ≠ F_init/F_init(𝒮)` the zero flow is not a
-local minimum along some forward ray: loss values below `L(F_0)` at arbitrarily small `ε > 0`. -/
+/-- **THEORY.md statements 5(a)–(b), the conclusion**: if `κ ≠ F_init/F_init(𝒮)` (with an invariant
+`μ ~ λ`, `π` `μ`-ergodic, `h ∈ L¹(μ)`, `f_init ≥ c`, `λπ ≤ Cλ`), the zero flow is not a local
+minimum along some forward ray: loss values below `L(F_0)` at arbitrarily small `ε > 0`. -/
 theorem zeroFlow_not_localMin_of_ne (π : Kernel S S) [IsMarkovKernel π] (lam : Measure S)
     [SigmaFinite lam] {C : ℝ≥0} (hC : lam.bind π ≤ (C : ℝ≥0∞) • lam)
     {νtrain Finit κ : Measure S} [IsFiniteMeasure νtrain] [IsFiniteMeasure Finit]

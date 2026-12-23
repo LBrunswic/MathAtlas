@@ -1,0 +1,117 @@
+{
+ "target": "T-egf-sg-refute-sphere-plane",
+ "auditor_round": 3,
+ "scope_of_round": "re-audit under T-egf-reaudit-rest of the graduated file, read-only: last findings, docstrings, hypotheses, cited Props, the master's text",
+ "file": "lean-egf/EGF/SpectralGap/RefuteSpherePlane.lean",
+ "file_sha256": "5d9f5ea44459f4745c3e2e4ce7ad462e11ab0fccf199dabcd1900891fe0c8f60",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. The refutations concern the ablation's families, not the printed statement, and the docstring says so."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The file has one commit, its graduation, and no local change, so it was not re-typechecked (dispatch). 'sorry' occurs in prose only. A scratch probe importing the graduated oleans (deleted) printed the axioms of the headline declarations named under checks: propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "last_findings": "AUDIT-2 (1), wording: fixed at :5, :173, :876, :903; :31 was reworded ('can exceed 1 there (up to √2)') but still does not say that this is not formalized (F1). AUDIT-2 (2), REPORT bookkeeping: not done (REPORT.json still says 1391 lines, the file has 1397; covered_by of Oct6 and AxisZ still omits the general theorems). It is a campaign record that nothing reads; no change needed.",
+  "what_is_refuted": "Read on the statements. ‖P₀‖ = 1 for two rotations: constant weights >= 0 of sum 1, n odd. noGap_axisZ, noGap_oct6: raw N1 of the uniform kernel, and N1-N5 of P₀ at weights 1/2, 1/6. Translations of ℝⁿ, n >= 1: raw N1 for every measurable position-dependent weight; N1-N5 and the supremum on L²(ℝⁿ) for constant weights. The docstrings claim these and no more; Bourgain-Gamburd's one-sided gap of so3Pair is not refuted, and the file says so.",
+  "instances": "Position-dependent weights: a probe applied not_hasBGSpectralGap_egfKernel_sphere_of_invariant to oct6 with arbitrary measurable weights and octPoly. Numerics (harmonic blocks of degree 1-40): AxisZ and Oct6 have block norm 1, so3Pair norm 1 in every degree and radius at most 0.8944. The √2: with f supported on a small cap C (mean subtracted) and the weights choosing a on a⁻¹C and b on b⁻¹C, ‖Pf‖² is near 2‖f‖²; and 2 is an upper bound, by convexity.",
+  "cited": "No named Prop. The boutonnet2018local quotation is verbatim in the notes, with the reader's correction. The ablation's order and the sign of rotY match the config and src/egf_repro/moves.py.",
+  "axioms_probed": [
+   "EGF.noGap_oct6"
+  ],
+  "kb": "0048, 0049 true; 0048 already carries the position-dependent caveat."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/RefuteSpherePlane.lean:48-50, :61-64, :940-941",
+   "what": "Two SCOPE sentences are overtaken. 'lean-egf has no operator-level N4 yet' is false: EGF.HasSingularValueGap (EGF/SpectralGap/Bridges.lean:468) is N4, and the inline form is its negation. For so3Pair 'r(P₀) < 1 is expected, not formalized': EGF.spectralRadiusLt_so3Pair proves it under BourgainGamburdTheorem1. Also '‖P‖ can exceed 1' is AUDIT-1's hand argument, and neither place says that it is not formalized.",
+   "fix": "Three docstring edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/RefuteSpherePlane.lean",
+     "lines": [
+      49,
+      50
+     ],
+     "old": "is stated inline, `∀ δ > 0, ∃ f ≠ 0, ‖f − Pf‖ < δ‖f‖`, because lean-egf has no operator-level N4\nyet (`T-egf-sg-relations`); N6",
+     "new": "is stated inline, `∀ δ > 0, ∃ f ≠ 0, ‖f − Pf‖ < δ‖f‖`, the negation of `EGF.HasSingularValueGap`\n(`EGF/SpectralGap/Bridges.lean`, not imported here);\nN6"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/RefuteSpherePlane.lean",
+     "lines": [
+      62,
+      64
+     ],
+     "old": "is proved, and `‖P‖` can exceed `1`); it does\nnot decide C-30's spectral radius (for `so3Pair`\n`r(P₀) < 1` is expected, `benoist2014spectral`, not formalized). `Haar2`:",
+     "new": "is proved; that `‖P‖`\ncan exceed `1` is AUDIT-1's, not formalized); it does not decide C-30's spectral radius (for\n`so3Pair`, `r(P₀) < 1` under `BourgainGamburdTheorem1`: `EGF.spectralRadiusLt_so3Pair`, proved\nlater; for `AxisZ` it is `1`). `Haar2`:"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/RefuteSpherePlane.lean",
+     "lines": [
+      941,
+      941
+     ],
+     "old": "(up to `√2`, AUDIT-1). -/",
+     "new": "(up to `√2`, AUDIT-1; not formalized). -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/corrections.toml C-79 (finding); references/egf-spectral-gap/SYNTHESIS.md:90",
+   "what": "A false sentence in the register, and its source. C-79's finding says that '{S, T} on 𝕋² and any two rotations of S² have ‖P₀‖ = 1 while their Gelfand radius is < 1'. The first half holds; the second is false for two rotations about one axis: EGF.noGap_axisZ gives AxisZ Gelfand radius 1. It holds for {S, T} (EGF.gaps_twoMoves) and, under BourgainGamburdTheorem1, for so3Pair. SYNTHESIS's table 'each has ‖P₀‖ = 1 and r(P₀) < 1' lists the same row. C-79's corrected text, applied in v2, does not use the sentence.",
+   "fix": "One edit in each file. The C-79 edit also covers T-egf-sg-refute-torus, which it cites; it is given here only.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": [
+      1309,
+      1309
+     ],
+     "old": "any two rotations of S² have ‖P₀‖ = 1 while their Gelfand radius is < 1: SYNTHESIS",
+     "new": "any two rotations of S² have ‖P₀‖ = 1, constant weights, while the Gelfand radius is < 1 for {S, T} (EGF.gaps_twoMoves) and, under Bourgain-Gamburd's Theorem 1, for so3Pair (EGF.spectralRadiusLt_so3Pair), not for every pair: AxisZ has radius 1 (EGF.noGap_axisZ). SYNTHESIS",
+     "note": "a table row or a one-line TOML string, already over 100 columns; a substring edit"
+    },
+    {
+     "file": "references/egf-spectral-gap/SYNTHESIS.md",
+     "lines": [
+      90,
+      90
+     ],
+     "old": "| any two rotations a, b of S² | f(x)",
+     "new": "| two rotations a, b of S² (‖P₀‖ = 1 for every pair; r(P₀) < 1 not for every pair, e.g. r = 1 about one axis) | f(x)",
+     "note": "a table row or a one-line TOML string, already over 100 columns; a substring edit"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/roadmap.toml title of T-egf-sg-refute-sphere-plane",
+   "what": "The title gives '||P_0|| = 1 for any two rotations' without 'constant weights', and 'no gap' without its notions. With position-dependent weights the norm can exceed 1, and only N1 is refuted for the controls.",
+   "fix": "One edit.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/roadmap.toml",
+     "lines": [
+      454,
+      454
+     ],
+     "old": "||P_0|| = 1 for any two rotations; no gap for the non-ergodic controls AxisZ and Oct6; no gap for translations of R^2\"",
+     "new": "||P_0|| = 1 for any two rotations with constant weights; no gap (N1-N5) for the non-ergodic controls AxisZ and Oct6; no gap (N1-N5) for translations of R^2\"",
+     "note": "a table row or a one-line TOML string, already over 100 columns; a substring edit"
+    }
+   ]
+  }
+ ]
+}

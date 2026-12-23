@@ -39,7 +39,7 @@ kernel. Every number is a gap `γ`; its notion and side are named.
 | `cyclicCheck` | `cyclicCheck_sound` | exact: `‖P_b‖ = 1`, every `b` |
 | `invCharCheck` | `invCharCheck_sound` | exact: eigenvalue `1` at frozen rational `b` |
 | `testFnValue` | `testFnValue_sound` | N1, N2 upper at `b = 0` (hence on the translation-uniform gap); Gelfand radius upper at `b = 0` if symmetric |
-| `estimateTorus` | `estimateTorus_sound`, `TorusReport.Sound.paperFacing`, `TorusFamily.uniformKernel_gaps` | the report; Gelfand radius `< 1`, summable `L²`-mixing, exponential decay (`main.tex:262`, `:273`); for uniform weights every notion of `EGF.torusUniformKernel_gaps_of_normGap` |
+| `estimateTorus` | `estimateTorus_sound`, `TorusReport.Sound.paperFacing`, `TorusFamily.uniformKernel_gaps` | the report; Gelfand radius `< 1`, summable `L²`-mixing, exponential decay (`main.tex:262`, `:273`); for uniform weights the last seven items of `EGF.torusUniformKernel_gaps_of_normGap` |
 
 Blocks: `η = 204/1189 ≤ 3 − 2√2` (`burgerEtaQ_le`) per Burger block, `η = 23/330` per minimal block
 (`EGF.minimalMoves_sum_sq_ge`); `γ = κ ∑η / 2`, `κ = minⱼ wⱼ/Cⱼ`, `Cⱼ = ∑ₖ |wordₖ| #{j ∈ wordₖ}`
@@ -80,7 +80,7 @@ the kernel re-checks every one (`_report` by `decide +kernel`). Nothing ported f
 | ST4-zero | | at `b = 0`: `23/2640 ≤ 1 − ‖P₀‖` | | `1 − ‖P₀‖ ≤ 321/8296` | | `ablST4Zero_bracket` |
 | ST2 | 51/68962 | none: `‖P_b‖ = 1` | `m = 2`, 51/38048 | 321/8296 (N1) | `‖P_b‖ = 1` | `ablST2_bounds`, `ablST2_paper`, `twoMoves_summablyMixing` |
 | TU4 | 51/2378 | 51/2378 | | 202/2367 | | `ablTU4_bounds`, `ablTU4_paper`; exact at `b = 0`, `(3 − 2√2)/4`: `ablTU4_sharp` |
-| Sanov4 | 51/2378 | 51/2378 | | 218/1029 | | `ablSanov4_bounds`, `ablSanov4_paper` |
+| Sanov4 | 51/2378 | 51/2378 | | 218/1029 | | `ablSanov4_bounds`, `ablSanov4_paper`; exact at `b = 0`, `1 − √3/2`: `ablSanov4_sharp` |
 | ST8 | 51/4756 | 51/4756 | | 1055/10272 | | `ablST8_bounds`, `ablST8_paper` |
 | ST16 | 51/9512 | 51/9512 | | 943/9724 | | `ablST16_bounds`, `ablST16_paper` |
 | m12 | 23/7920 | 23/7920 | | 107/8296 | | `ablM12_bounds`, `ablM12_paper`, `ablM12_A` |
@@ -1070,10 +1070,11 @@ theorem TorusReport.Sound.paperFacing {d p : ℕ} {F : TorusFamily d p} {hF : F.
     exact lt_of_le_of_lt h1 h2
 
 /-- **The uniform kernel of the paper** (`αⁱ = 1/p`, `main.tex:818`): a certified norm gap of a
-uniform-weight family gives every notion of `EGF.torusUniformKernel_gaps_of_normGap` at every
-translation (real norm gap, Gelfand radius, power contraction, the Bourgain–Gamburd bound and
-`HasBGSpectralGap`, Bekka–Guivarc'h's `HasSpectralGap` of the generated group, the two-sided and
-one-sided gaps of `main.tex:273`, `γₙ ≤ c^{2n}`, summable mixing, exponential decay). -/
+uniform-weight family gives, at every translation, `HasBGSpectralGap`, Bekka–Guivarc'h's
+`HasSpectralGap` of the generated group, the two-sided and one-sided gaps of `main.tex:273`,
+`γₙ ≤ c^{2n}`, summable mixing and exponential decay. The other items of
+`EGF.torusUniformKernel_gaps_of_normGap` (real norm gap, Gelfand radius, power contraction, the
+explicit Bourgain–Gamburd bound) are not restated. -/
 theorem TorusFamily.uniformKernel_gaps {d p : ℕ} [NeZero p] {F : TorusFamily d p}
     (hF : F.valid = true) (hu : ∀ i, F.w i = 1 / p) {c : ℝ} (hc1 : c < 1)
     (h : ∀ b, NormGap (F.op hF b) c) (b : Fin p → UnitAddTorus (Fin d)) :
@@ -1851,7 +1852,8 @@ theorem ablQuarter4_shifts :
   fin_cases i <;> fin_cases j <;> norm_num [InvCharCert.shifts, quarterShifts]
 
 /-- **Quarter4** (translations frozen at `(¼, ¼), (−¼, −¼), (½, 0), (0, ½)`), constant weights
-`1/4`: **no gap in any notion, exact** (every translation), `‖P‖ = 1`, and at the frozen
+`1/4`: **no gap in any notion, exact** (at every translation: `ablTr4_noGap`), `‖P‖ = 1`, and
+at the frozen
 translations `1` is an eigenvalue of `P` (`e_{(4,0)}` is invariant: not ergodic). No certified lower
 bound: there is no gap. -/
 theorem ablQuarter4_noGap :

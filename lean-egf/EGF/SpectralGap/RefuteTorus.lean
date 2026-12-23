@@ -58,8 +58,10 @@ No `sorry`. `theo:spectral_gap_tori` is not marked: Theorem 5 is not proved, onl
 of (ii) ⇒ (i). `P f = ∑ αᵢ f ∘ Φᵢ` on `L²₀(𝕋^d, volume)`, constant weights. The generic layer and
 the bridges are imported from `EGF.SpectralGap.RefuteSpherePlane` and `EGF.SpectralGap.Bridges`. `NormGapReadingL818`
 is a reading (the paper does not fix "spectral gap"); its refutation assumes that `⟨S, T⟩`
-violates (ii) (true, `SL₂(ℤ)` not amenable; not formalized); v2 makes no norm-based claim (C-30,
-C-79). ST2's one-sided gap and spectral radius `< 1` are not proved here. (5), docstring only: a
+violates (ii) (true, `SL₂(ℤ)` not amenable; not formalized, but it follows from
+`BekkaGuivarchTheorem5 2` with `EGF.hasSpectralGap_twoMoves`); v2 makes no norm-based claim (C-30,
+C-79). ST2's one-sided gap and spectral radius `< 1` are proved later, not here
+(`EGF.ablST2_bounds`, weights `1/2`; `EGF.gaps_twoMoves`, weights `> 0`). (5), docstring only: a
 single ergodic map of a non-atomic space has no gap (`schmidt1981amenability` `[V]`, "by
 Rokhlin's lemma", absent at the pin); no action of a countable amenable group on a non-atomic space
 has one (`bekka2015spectral` `[V]`, citing del Junco–Rosenblatt). (2)–(4) are proved without them.
@@ -358,7 +360,8 @@ theorem spectralRadius_markovOp₀_eq_one_of_torusFamilyNoGap {p : ℕ}
 
 /-- **Item (i) of Theorem 5 in its own form** (`main.tex:814`): a family without gap generates a
 group of affine maps whose action has no spectral gap in Bekka–Guivarc'h's sense,
-`¬ EGF.HasSpectralGap volume (torusAffineGroup A b hA)` (`EGF.hasSpectralGap_torusAffineGroup_iff`). -/
+`¬ EGF.HasSpectralGap volume (torusAffineGroup A b hA)` (`EGF.hasSpectralGap_torusAffineGroup_iff`).
+`hp` is implied by `h`: at `p = 0` the uniform kernel has a gap. -/
 theorem not_hasSpectralGap_of_torusFamilyNoGap {p : ℕ} (hp : 0 < p)
     {A : Fin p → Matrix (Fin d) (Fin d) ℤ} {hA : ∀ i, IsUnit (A i).det}
     {b : Fin p → UnitAddTorus (Fin d)} (h : TorusFamilyNoGap A hA b) :
@@ -887,7 +890,8 @@ def NormGapReadingL818 (d : ℕ) : Prop :=
         fun i => measurePreserving_torusAffine (hA i) (b i))
 
 /-- **The norm reading of `main.tex:818` is false as soon as `⟨S, T⟩` violates (ii)** (true:
-`SL₂(ℤ)` is not amenable; not proved here). -/
+`SL₂(ℤ)` is not amenable; not proved here, a consequence of `BekkaGuivarchTheorem5 2` with
+`EGF.hasSpectralGap_twoMoves`). -/
 theorem not_normGapReadingL818 (b : Fin 2 → UnitAddTorus (Fin 2))
     (hII : ¬ BGConditionII (linearParts (torusAffineGroup twoMoves b isUnit_det_twoMoves))) :
     ¬ NormGapReadingL818 2 := by

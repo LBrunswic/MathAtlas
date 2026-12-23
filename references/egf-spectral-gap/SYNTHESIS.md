@@ -87,7 +87,7 @@ action of Γ.
 | family | why ‖P₀‖ = 1 | source |
 |---|---|---|
 | {S, T} on T², uniform | TS⁻¹ has order 3, so f = e_{(1,0)} + e_{(−1,1)} + e_{(0,−1)} satisfies f∘S = f∘T | `[D bekka2015spectral note, checked by hand]` |
-| any two rotations a, b of S² | f(x) = ⟨x, axis(ab⁻¹)⟩ | `[D benoist2014spectral note]` |
+| two rotations a, b of S² (‖P₀‖ = 1 for every pair; r(P₀) < 1 not for every pair, e.g. r = 1 about one axis) | f(x) = ⟨x, axis(ab⁻¹)⟩ | `[D benoist2014spectral note]` |
 | uniform two-gate set in PU(d) | the adjoint-block witness | `[D oszmaniec2020epsilon note]` |
 | F₂ with μ uniform on {a, b} | — | `[V bekka2016spectral Rem. 3.21]` |
 | the non-normal operator of PS §5.1 on L²₀(PU(2)) | spectrum on |λ| = 1/√k, W_S = 1, ‖P^r‖ ~ r·k^{−r/2} | `[V parzanchevski2017super]` |

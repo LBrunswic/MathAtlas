@@ -1,0 +1,67 @@
+{
+ "target": "T-egf-sg-r6-dense",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/R6Dense.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "theo:universality_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, as it should be: instances and consequences, not the printed statement."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard at AUDIT-1; not reprinted (only docstrings changed since, dispatch asks a typecheck only)",
+  "how": "node1, from lean-egf: taskset -c 6-11 lake env lean -DwarningAsError=true EGF/SpectralGap/R6Dense.lean, exit 0, no warning or error. No lake build. The file with this audit's edits applied, in a scratch copy, also typechecks with the same command (exit 0)."
+ },
+ "checks": {
+  "previous_findings": "The checklist glyph is fixed. The orderOf sentence was reworded but still claims too much (finding 2). The SphereTests duplicate is resolved.",
+  "statements": "No wrong theorem. The density criterion, the traces and the axis of R_x(pi/4) R_y(pi/4)^-1 are as described.",
+  "instances": "IsRichSphericalModel r6: the L2 model (universality_sphere_r6_l2), and r3 likewise. Density criteria: M = R_x(pi/4) R_y(pi/4). eq_top_of_rotZ_mem: a quarter turn about the first axis. BourgainGamburdTheorem1's hypotheses: su2Witness.",
+  "cited_results": "Only BourgainGamburdTheorem1 and BourgainGamburdNorm, as hypotheses; read in the audit of T-egf-sg-cited-bg-norm.",
+  "computation": "By hand: tr = sqrt2 + 1/2, minimal polynomial x^2 + x - 7/4 of sqrt2 - 1/2, <u, g u> = (3 sqrt2 - 3)/(5 - 2 sqrt2) = 0.572, square 0.327. Floating point: R6's block norms for l < 40 reach 0.9406, below 1, consistent with a gap.",
+  "master_text": "No curation note names this file, so theo:universality_sphere and theo:spectral_gap_sphere do not record that the experiments' six rotations meet l.836; an omission, nothing false. kb 0057 and the roadmap title are true."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/R6Dense.lean:56-57",
+   "what": "Out of date: 'BenoistDeSaxceSO3 (no such Prop at this pin)'. EGF.BenoistDeSaxceSO3 exists (EGF/SpectralGap/CitedBenoistDeSaxce.lean:284), and spectralRadiusLt_r3_of_bds applies it to R3.",
+   "fix": "Point to it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/R6Dense.lean",
+     "lines": [
+      56,
+      57
+     ],
+     "old": "(`r3_differences_dense`). **Not formalized**: `BenoistDeSaxceSO3` (no such `Prop` at this pin);\nthe identification",
+     "new": "(`r3_differences_dense`). **Elsewhere**: R3 under Benoist–de Saxcé's theorem\n(`EGF.spectralRadiusLt_r3_of_bds`, `EGF.SpectralGap.CitedBenoistDeSaxce`). **Not formalized**:\nthe identification"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/R6Dense.lean:425-427",
+   "what": "'It follows ... that each factor has order 8 while the product has infinite order': the infinite order follows from the irrational angle; the order 8 of the factors does not follow from this theorem (it is a separate elementary fact). The line is also 148 columns long.",
+   "fix": "Separate the two facts.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/R6Dense.lean",
+     "lines": [
+      427,
+      427
+     ],
+     "old": "(It follows, though it is not stated here as an `orderOf` fact, that each factor has order `8` while the product has infinite order.) -/",
+     "new": "So the product has infinite order, although each factor is a rotation of order `8`;\nneither order is stated as an `orderOf` fact. -/"
+    }
+   ]
+  }
+ ]
+}

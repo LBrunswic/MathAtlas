@@ -53,7 +53,8 @@ of cosine `u₀²`, `u₁²`, one of them at most `1/2`, and `eq_top_of_rotZ_mem
 and the circle group into `SO(3)` (Euler angles, `so3_euler`). **Gaps**: constant weights `1/p`;
 existence only, no number (Bourgain–Gamburd is ineffective). R3 is outside `main.tex:832`'s
 hypotheses (`not_r3_inv`); its norm gap goes through the density of its differences `ΦᵢΦⱼ⁻¹`
-(`r3_differences_dense`). **Not formalized**: `BenoistDeSaxceSO3` (no such `Prop` at this pin);
+(`r3_differences_dense`). **Elsewhere**: R3 under Benoist–de Saxcé's theorem
+(`EGF.spectralRadiusLt_r3_of_bds`, `EGF.SpectralGap.CitedBenoistDeSaxce`). **Not formalized**:
 the identification of the group with the image of `U₂(ℤ[1/√2, i])` (`kliuchnikov2012fast`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
@@ -424,7 +425,8 @@ theorem trace_rotX_mul_rotY_pi_div_four :
 
 /-- **`R_x(π/4) R_y(π/4)` is an irrational rotation** (statement (1) of the target): it is
 `k R_z(θ) k⁻¹` with `cos θ = √2/2 − 1/4`, `2 cos θ` not an algebraic integer, and `θ/π`, `θ/2π`
-irrational. (It follows, though it is not stated here as an `orderOf` fact, that each factor has order `8` while the product has infinite order.) -/
+irrational. So the product has infinite order, although each factor is a rotation of order `8`;
+neither order is stated as an `orderOf` fact. -/
 theorem exists_irrational_rotX_mul_rotY : ∃ (k : SO 3) (θ : ℝ),
     rotX (Real.pi / 4) * rotY (Real.pi / 4) = k * rotZ θ * k⁻¹ ∧
       Real.cos θ = Real.sqrt 2 / 2 - 1 / 4 ∧ ¬ IsIntegral ℤ (2 * Real.cos θ) ∧

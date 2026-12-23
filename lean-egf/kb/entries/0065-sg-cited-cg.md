@@ -1,6 +1,6 @@
 ---
 id: 0065
-title: Conze–Guivarc'h Cor. 3.12 proved: Gelfand radius < 1 iff no almost-invariant vectors and no eigencharacter constant on the moves
+title: Conze–Guivarc'h Cor. 3.12 proved: Gelfand radius < 1 iff no almost-invariant vectors and no non-trivial eigencharacter constant on the moves
 kind: pattern
 created: 2026-12-22
 ---

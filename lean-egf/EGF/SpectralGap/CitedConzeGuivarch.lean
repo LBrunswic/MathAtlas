@@ -4,7 +4,7 @@ import EGF.SpectralGap.RefuteTorus
 import EGF.SpectralGap.EstimatorTorus
 
 /-!
-# Conze–Guivarc'h's Corollary 3.12 proved (the named `Prop` is a theorem): a spectral gap and no eigencharacter constant on the moves give Gelfand radius `< 1`; trivial eigencharacters on tori; C-30's notion for `{S, T}` with any translations and any positive weights
+# Conze–Guivarc'h's Corollary 3.12 proved (the named `Prop` is a theorem): a spectral gap and no non-trivial eigencharacter constant on the moves give Gelfand radius `< 1`; trivial eigencharacters on tori; C-30's notion for `{S, T}` with any translations and any positive weights
 
 `theo:spectral_gap_tori` — `main.tex:811` (the cited Theorem 5 of `bekka2015spectral`,
 `main.tex:810–817`, and its use `main.tex:818`). Not marked: Theorem 5 is not proved here; this
@@ -43,11 +43,11 @@ the extraction writes `L²₀` as `L20`):
 | `χ ∈ Γ*_X`, `χ ≠ 1` | ✓ `χ : movesGroup Φ →* Circle`, `IsEigencharacter`: `φ ∈ L²`, not a.e. `0`, `φ ∘ γ = χ(γ) φ` a.e. (the proof's convention; `Γ*_X` is closed under conjugation, so the other convention gives the same condition) |
 | `supp µ` in no coset of `ker χ` | ✓ `¬ ∃ c, ∀ i, χ(Φᵢ) = c` |
 | (SG): `r(Π₀) < 1`, `r(Π₀) = lim ‖Π₀ⁿ‖^{1/n}` | ✓ `SpectralRadiusLt (markovOp₀ ℂ α hΦ) 1` (Gelfand's radius on the complex `L²₀`; the same over `ℝ`, Bridges) |
-| "`Γ*_X` is a finite subgroup" | not formalized (rests on Jones–Schmidt [JoSc87], not read) |
+| "`Γ*_X` is a finite subgroup" | not formalized (the source derives it from Jones–Schmidt [JoSc87], not read) |
 
 | `main.tex:818` | `gaps_torus_of_bekkaGuivarch`, `gaps_twoMoves` |
 |---|---|
-| (ii) false for `⟨Φᵢ⟩` | ✓ `¬ BGConditionII (linearParts (torusAffineGroup A b hA))`; for `{S, T}` proved via the cat map in the group |
+| (ii) false for `⟨Φᵢ⟩` | ✓ `¬ BGConditionII (linearParts (torusAffineGroup A b hA))`; for `{S, T}` not proved and not used: the gap is `hasSpectralGap_twoMoves`, and the cat map in the group makes every eigencharacter trivial |
 | "has spectral gap" | in C-30's reading: Gelfand radius `< 1` of `P₀` (over `ℂ` and `ℝ`), summable `L²`-mixing, exponential decay |
 | `αⁱ = 1/p` | ⚠ weakened: any constant `αᵢ > 0`, `∑ αᵢ = 1` |
 | Theorem 5 (cited) | carried as the named Prop (cited, not proved): `hBG : BekkaGuivarchTheorem5 d` (the existing named `Prop`) in `gaps_torus_of_bekkaGuivarch`; none for `{S, T}` |
@@ -61,7 +61,7 @@ Jones–Schmidt and without Schmidt's closedness of coboundaries: an approximate
 unit circle (Gelfand, and the fixed points of a contraction and its adjoint), strict convexity,
 `|ϕₙ| → 1` from the Kazhdan pair, the phases `e^{i arg ϕₙ}`, and a phase-corrected Cauchy sequence
 whose limit is an exact eigenvector, then a character. Not formalized: the finiteness of `Γ*_X` and
-"if `(supp µ)^k` generates `Γ` for every `k`, (SG) holds" (both need [JoSc87]); the second route
+"if `(supp µ)^k` generates `Γ` for every `k`, (SG) holds" (source: via [JoSc87]); the second route
 `bekka2016spectral` Example 9.4 with Theorem 5.7. **Weights**: constant, positive (the obstruction
 needs only `∑ αᵢ = 1`). **Tori**: every eigencharacter is trivial when the group contains an affine
 map whose linear part has no periodic integer vector, or when it violates (ii)
@@ -81,7 +81,7 @@ the source's engine for `Γ*_X`) not read and not used; `bekka2016spectral` not 
 | | |
 |---|---|
 | `IsEigencharacter`, `ConzeGuivarchCor312`, `conzeGuivarchCor312` | the named `Prop` (the cited direction), proved |
-| `not_spectralRadiusLt_of_isEigencharacter`, `not_spectralRadiusLt_one_of_apply_eq_smul` | the obstruction: `P₀φ = cφ`, `|c| = 1`, so radius `1` |
+| `not_spectralRadiusLt_of_isEigencharacter`, `not_spectralRadiusLt_one_of_apply_eq_smul` | the obstruction: `P₀φ = cφ`, `|c| = 1`, so the radius is not `< 1` |
 | `spectralRadiusLt_of_hasSpectralGap`, `spectralRadiusLt_iff_of_hasSpectralGap`, `spectralRadiusLt_iff`, `spectralRadiusLt_markovOp₀_iff_of_weights`, `isSummablyL2Mixing_of_hasSpectralGap` | Corollary 3.12 as an equivalence; with the gap as a conjunct; (SG) depends only on the support; C-30's notion |
 | `apply_eq_smul_of_adjoint_apply_eq`, `exists_approx_eigen_of_not_spectralRadiusLt`, `sum_mul_norm_sub_smul_sq` | operators: approximate eigenvalue on the circle, strict convexity |
 | `absLp`, `phaseLp`, `norm_absLp_sub_one_le`, `exists_unimodular_of_approx`, `exists_phase_close`, `exists_eigenvector_of_approx`, `exists_eigencharacter_of_eigenvector` | `L²`: from approximate to exact eigenvectors, then a character |
@@ -127,7 +127,7 @@ def ConzeGuivarchCor312 : Prop :=
       ¬ ∃ c, ∀ i, χ ⟨(Φ i).toEquiv, mem_movesGroup_of_mem Φ i⟩ = c) →
     SpectralRadiusLt (markovOp₀ ℂ α hΦ) 1
 
-/-- **An eigenvalue of modulus `1` gives Gelfand radius `1`**: if `Tx = cx`, `x ≠ 0`, `‖c‖ = 1`,
+/-- **An eigenvalue of modulus `1` gives Gelfand radius `≥ 1`**: if `Tx = cx`, `x ≠ 0`, `‖c‖ = 1`,
 no power of `T` is a strict contraction. -/
 theorem not_spectralRadiusLt_one_of_apply_eq_smul {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {T : E →L[𝕜] E} {x : E} (hx : x ≠ 0) {c : 𝕜}
@@ -170,8 +170,9 @@ variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure 
 variable {ι : Type*} [Fintype ι]
 
 /-- **The obstruction of the proof of Corollary 3.12**: an eigencharacter `χ ≠ 1` constant on the
-moves gives `P₀ φ = c φ` with `|c| = 1`, so the Gelfand radius of `P₀` is `1`. The weights may
-have any sign (only `∑ αᵢ = 1` is used), and no spectral gap is assumed. -/
+moves gives `P₀ φ = c φ` with `|c| = 1`, so the Gelfand radius of `P₀` is at least `1` (equal to `1`
+for weights `≥ 0`). The weights may have any sign (only `∑ αᵢ = 1` is used), and no spectral gap is
+assumed. -/
 theorem not_spectralRadiusLt_of_isEigencharacter (Φ : ι → X ≃ᵐ X)
     (hΦ : ∀ i, MeasurePreserving (Φ i) μ μ) {α : ι → ℝ} (hα1 : ∑ i, α i = 1)
     {χ : movesGroup Φ →* Circle} (hχ : χ ≠ 1) (heig : IsEigencharacter μ (movesGroup Φ) χ)
@@ -1180,7 +1181,8 @@ theorem isTorusAffine_of_mem_movesGroup (A : Fin p → Matrix (Fin d) (Fin d) �
     (hh : h ∈ movesGroup fun i => torusAffineMEquiv (A i) (b i) (hA i)) : IsTorusAffine h :=
   isTorusAffine_of_mem_torusAffineGroup (A := A) (b := b) (hA := hA) hh
 
-/-- **Affine families of `𝕋^d` with a spectral gap and a hyperbolic element**: for every constant
+/-- **Affine families of `𝕋^d` with a spectral gap and an element whose linear part has no periodic
+integer vector**: for every constant
 positive weights, the Markov operator has Gelfand radius `< 1` on `L²₀` (over `ℂ` and `ℝ`) and the
 EGF kernel is summably `L²`-mixing with exponential decay (C-30's notion), whatever the norm. -/
 theorem gaps_torus_of_noPeriodic (A : Fin p → Matrix (Fin d) (Fin d) ℤ)

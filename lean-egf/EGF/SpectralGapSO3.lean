@@ -65,10 +65,11 @@ The spectral-gap reading. "Has a spectral gap" (`main.tex:833`) is read, as in
 particular "no stability under inverse is needed" and "`so3Pair` has a gap", holds in that sense
 only. It is not the operator-norm bound: for any two rotations `a`, `b`, with `u` the axis of
 `b a⁻¹` and `f(x) = ⟨x, u⟩`, `f` has mean zero and `Pf = f ∘ a`, so `‖P‖ = 1` on `L²₀(σ)` for
-every family with `p = 2` (AUDIT-1; not formalized). Nor is it C-30's condition, applied in v2:
-the exponential convergence of `main.tex:273–274` asks for spectral radius `< 1` on `L²₀`, the
-spectrum away from the whole unit circle. This file does not address that condition; `‖P‖ = 1`
-alone does not decide it.
+every family with `p = 2` (proved later: `EGF.norm_markovOp₀_two_rotations_eq_one`). Nor is it
+C-30's condition, applied in v2: the exponential convergence of `main.tex:273–274` asks for
+spectral radius `< 1` on `L²₀`, the spectrum away from the whole unit circle. This file does not
+address that condition; `‖P‖ = 1` alone does not decide it. For `so3Pair` it holds under the same
+`Prop` (`EGF.spectralRadiusLt_so3Pair`, `EGF/SpectralGap/CitedBenoistDeSaxce.lean`).
 
 Readings as in `EGF/SphereFamilies.lean`:
 `σ = volume.toSphere`; `SO(n)`, `SU(d)` with the subspace topologies and the named Borel
@@ -76,9 +77,10 @@ instances; "algebraic" is `IsAlgebraic ℤ` for the real entries of the `Φᵢ` 
 the complex entries of the lifts, as `BourgainGamburdTheorem1` asks; the paper's `SO(d)` acts on
 `S^{d−1}` (`SpectralGapSphereReformulation n`, here `n = 3`). Not formalized: the reformulation for
 `SO(d)`, `d ≥ 4` (Benoist–de Saxcé, `benoist2016spectral`, cited at `main.tex:307`, covers the
-simple `SO(d)`, `d ≥ 5`); density of the six `π/4` rotations of `main.tex:496`; a quaternion
+simple `SO(d)`, `d ≥ 5`); a quaternion
 reading of `quatRot` (Mathlib has no rotation by unit quaternions at the pin; the cover is written
-by explicit formulas in the real and imaginary parts of the first column of `U ∈ SU(2)`).
+by explicit formulas in the real and imaginary parts of the first column of `U ∈ SU(2)`). The
+density of the six `π/4` rotations of `main.tex:496` is proved later (`EGF.r6_dense`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-spectral-gap-so3` (`papers/egf/programme/roadmap.toml`). Nothing ported from GFNBounds.

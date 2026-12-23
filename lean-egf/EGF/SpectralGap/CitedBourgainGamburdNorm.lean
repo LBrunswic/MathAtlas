@@ -87,9 +87,10 @@ equality is `norm_vGates_of_lps`, from `LPSFloorSphere`. `LPSFloor` is the sourc
 `S²` form, stronger (a smaller subspace), `[D]`. "max Spec" read as the norm (the weaker
 reading). The V-gates are the six rotations by `±θ`, `cos θ = −3/5`, about the axes; their
 identification with LPS's quaternions `1 ± 2i, …` (through `su2ToSO3`) is `[P]`, not formalized.
-Used by no theorem but `norm_vGates_of_lps`. **Not stated** (SYNTHESIS C10): a gap at scale, a
-π/4-family Ramanujan `Prop`. **Not formalized**: Peter–Weyl; `d ≥ 4`; the density of R6;
-connectedness of `SU(d)`, `d ≥ 3`.
+Used here by `norm_vGates_of_lps` alone; `EGF.SpectralGap.EstimatorSphere` reports its value under
+the same two `Prop`s. **Not stated** (SYNTHESIS C10): a gap at scale, a π/4-family Ramanujan
+`Prop`. **Not formalized**: Peter–Weyl; `d ≥ 4`; connectedness of `SU(d)`, `d ≥ 3`. The density of
+R6 is `EGF.r6_dense` (`EGF.SpectralGap.R6Dense`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-sg-cited-bg-norm` (`papers/egf/programme/roadmap.toml`). Nothing ported from GFNBounds.
@@ -997,14 +998,15 @@ theorem hasNormGap_vGates (hBG : BourgainGamburdTheorem1) :
 
 /-! ## (3) The LPS values, flagged `[S]` -/
 
-/-- **`[S]`, `[D]` LPS's Ramanujan bound for the V-gates, on `L²₀(S²)`**: `‖P₀‖ ≤ √5/3` for the uniform
-average (constant weights `1/6`) of `vGates` on the real `L²₀(σ)` (N2, two-sided). The quoted source
-(`gamburd1999spectra` Remark 1.2, `[V]` quote of an `[S]` result) bounds every irreducible block
-`‖ẑ₅(π_N)‖ ≤ 2√5`, `N ≥ 1`, of the sum `z₅` of the six elements of `SU(2)`; normalized by `6` and
-restricted to the integer spins `N = 2ℓ` (`L²₀(S²) = ⊕_{ℓ ≥ 1} H_ℓ`, `[D]`, Peter–Weyl, not
-formalized) this is the statement here, weaker than the source's. **Flagged `[S]` and `[D]`** (AUDIT-1: the S² form passes through the `[D]` decomposition): the LPS primary
-texts are unread; do not use as a hypothesis of a published theorem (SYNTHESIS C9). Only
-`norm_vGates_of_lps` uses it. -/
+/-- **`[S]`, `[D]` LPS's Ramanujan bound for the V-gates, on `L²₀(S²)`**: `‖P₀‖ ≤ √5/3` for the
+uniform average (constant weights `1/6`) of `vGates` on the real `L²₀(σ)` (N2, two-sided). The
+quoted source (`gamburd1999spectra` Remark 1.2, `[V]` quote of an `[S]` result) bounds every
+irreducible block `‖ẑ₅(π_N)‖ ≤ 2√5`, `N ≥ 1`, of the sum `z₅` of the six elements of `SU(2)`;
+normalized by `6` and restricted to the integer spins `N = 2ℓ` (`L²₀(S²) = ⊕_{ℓ ≥ 1} H_ℓ`, `[D]`,
+Peter–Weyl, not formalized) this is the statement here, weaker than the source's. **Flagged `[S]`
+and `[D]`** (the `S²` form passes through the `[D]` decomposition): the LPS primary texts are
+unread; do not use as a hypothesis of a published theorem (SYNTHESIS C9). Used by
+`norm_vGates_of_lps` and, through it, by `EGF.SpectralGap.EstimatorSphere`. -/
 def LPSVGates : Prop :=
   NormGap (markovOp₀ ℝ (fun _ : Fin 6 => 1 / ((6 : ℕ) : ℝ))
     fun i => measurePreserving_rotSphere (vGates i)) (Real.sqrt 5 / 3)
@@ -1024,10 +1026,11 @@ def LPSFloor : Prop :=
 
 /-- **`[S]`, `[D]` The floor on `L²₀(S²)`** (the roadmap's form): for every symmetric set of `k`
 rotations, the uniform average (constant weights `1/k`) has `‖P₀‖ ≥ 2√(k − 1)/k` on the real
-`L²₀(σ)`. Stronger than `LPSFloor` (`L²₀(S²)` is a smaller invariant subspace of `L²₀(SO(3))`); the
-equality of the two norms is Peter–Weyl (`[D]`, SYNTHESIS D), not formalized. Its `k = 2` case holds
-unconditionally (`lpsFloorSphere_two`). **Flagged `[S]` and `[D]`**; used by no theorem but
-`norm_vGates_of_lps`. -/
+`L²₀(σ)`. Stronger than `LPSFloor`: pulled back to `SO(3)` and composed with `x ↦ x⁻¹`,
+`L²₀(S²)` is a subspace of `L²₀(SO(3))` invariant under the translations `x ↦ xs⁻¹`. The equality
+of the two norms is Peter–Weyl (`[D]`, SYNTHESIS D), not formalized. Its `k = 2` case holds
+unconditionally (`lpsFloorSphere_two`). **Flagged `[S]` and `[D]`**; used by `norm_vGates_of_lps`
+and, through it, by `EGF.SpectralGap.EstimatorSphere`. -/
 def LPSFloorSphere : Prop :=
   ∀ (k : ℕ) (Φ : Fin k → SO 3), Function.Injective Φ → (∀ i, ∃ j, Φ j = (Φ i)⁻¹) →
     2 * Real.sqrt ((k : ℝ) - 1) / k ≤
@@ -1044,8 +1047,9 @@ theorem lpsFloorSphere_two (Φ : Fin 2 → SO 3) :
   rw [norm_markovOp₀_two_rotations_eq_one Φ (fun _ => by norm_num) (by norm_num)]
   norm_num
 
-/-- **The docstring example**: the two `[S]` `Prop`s give `‖P₀‖ = √5/3 ≈ 0.745` for the V-gates
-(constant weights `1/6`, N2 on the real `L²₀(σ)`): the Ramanujan bound meets the floor at `k = 6`.
+/-- **The docstring example**: `LPSVGates` and `LPSFloorSphere` give `‖P₀‖ = √5/3 ≈ 0.745` for the
+V-gates (constant weights `1/6`, N2 on the real `L²₀(σ)`): the Ramanujan bound meets the floor at
+`k = 6`. Both are `[S]` with an unformalized `[D]` transfer to `S²`.
 This is the value the estimator reports as "cited, primary unread". -/
 theorem norm_vGates_of_lps (hV : LPSVGates) (hF : LPSFloorSphere) :
     ‖markovOp₀ ℝ (fun _ : Fin 6 => 1 / ((6 : ℕ) : ℝ))

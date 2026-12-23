@@ -1,0 +1,82 @@
+{
+ "target": "T-egf-sg-burger-cones",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/BurgerCones.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. Every declaration docstring and module sentence read against the elaborated signature. No wrong theorem, no misquoted cited theorem."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The file differs from the one AUDIT-1 read (fixes at graduation), so it was rerun: taskset -c 0-5 lake env lean -DwarningAsError=true, exit 0, no output. collectAxioms over all 136 constants of the module: nothing beyond propext, Classical.choice, Quot.sound. No lake build (dispatch). The file with this audit's edits applied, in /tmp, also typechecks with -DwarningAsError=true."
+ },
+ "checks": {
+  "previous_findings": "The 5 findings of AUDIT-1: the R^2 qualifiers, the \"cone-union form\" of the best constant and the checklist mark are in the file; REPORT status is not-attempted; the parameter swap (m', m) is in kb 0042 and BurgerTorus.lean uses it.",
+  "instances": "No vacuous hypothesis: burgerWitness and point masses meet the Z^2 sets, the point mass at (1, |m'|) the R^2 one. Constant (sqrt 3 - sqrt 2)/2 recomputed as the positive root of 4 e^2 + 4 sqrt 2 e = 1.",
+  "cited_results": "No named Prop. Shalom's Lemma 2.2 (finitely additive probability on Borel(R^2 minus 0), T^+-, S^+-, |nu(gY) - nu(Y)| >= 1/4) is what burger_lemma_real gives at m = m' = 1, with Y one of two cone unions. Kassabov's Lemma 4.4 bound (2 e sqrt mu(B) + e^2) is quoted as in its note. Extra test: at 5 pairs with |m m'| >= 1 > min (or = 1), 3410 point masses in exact rationals, the sum of the four losses is always >= 1, then proved in Lean (finding 1).",
+  "master_text": "No curation note names this file. kb 0042 true; its constants 1/128 and 1/512 are superseded in kb 0058. Roadmap title true (it says m, m' >= 1)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/BurgerCones.lean:69-72",
+   "what": "SCOPE says the cone-union form on R^2 \"is open for |m m'| >= 1 > min(|m|, |m'|)\". It is not open: it holds. Take m, m' > 0 (burgerShears_abs), Q = A u B, R = C u D. up m and lo m' map Q into Q, with disjoint images when m m' >= 1 (a common point would give a_1 >= m'(a_0 + m a_1) > a_1 up to sign); up(-m) and lo(-m') do the same on R. So the four losses add up to at least nu(Q) + nu(R) = 1 and one is >= 1/4. This audit proved it in a Lean probe against the file (finitely additive nu on Borel(R^2), standard axioms). With burger_real_fails_of_abs_mul_lt_one, the cone-union form holds on R^2 exactly when |m m'| >= 1. No theorem of the file is wrong; burger_lemma_real's hypothesis |m|, |m'| >= 1 is stronger than needed.",
+   "fix": "Correct the sentence. Optional, for a closer: add the lemma and the iff (the probe is about 100 lines).",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/BurgerCones.lean",
+     "old": "cone-union form only: it fails for `|m m'| < 1` and is open for `|m m'| ≥ 1 > min(|m|, |m'|)`;\n",
+     "new": "cone-union form only: it fails for `|m m'| < 1`. For `|m m'| ≥ 1 > min(|m|, |m'|)` it holds too, not\nproved here: for `m, m' > 0`, `up m` and `lo m'` map `A ∪ B` into itself with disjoint images, and\n`up(-m)`, `lo(-m')` do so on `C ∪ D`, so the four losses add up to at least `1`.\n",
+     "lines": [
+      70,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/BurgerCones.lean:42",
+   "what": "The title says \"for shears by any m, m' != 0\" and the row of burger_sum_defects gives no restriction, but the theorem takes 1 <= m and 1 <= m' (its signed pairing of shears and cone unions depends on the signs).",
+   "fix": "Add the hypothesis to the row.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/BurgerCones.lean",
+     "old": "**add up** to at least `ν(ℤ² ∖ 0)` |",
+     "new": "**add up** to at least `ν(ℤ² ∖ 0)`, `m, m' ≥ 1` |",
+     "lines": [
+      42,
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/BurgerCones.lean:62-64",
+   "what": "Out of date: Claim 2, Parseval, the Koopman action and the one-sided gap are \"left to T-egf-sg-burger-torus\". They are proved in EGF/SpectralGap/BurgerTorus.lean, which imports this file.",
+   "fix": "Point to the file.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/BurgerCones.lean",
+     "old": "Not here, and\nleft to `T-egf-sg-burger-torus`: Shalom's Claim 2 (`|ν_f(gB) − ν_f(B)| ≤ 2‖f∘Φ − f‖`), Parseval,\n",
+     "new": "Not here, but\nin `EGF/SpectralGap/BurgerTorus.lean`: Shalom's Claim 2 (`|ν_f(gB) − ν_f(B)| ≤ 2‖f∘Φ − f‖`),\nParseval,\n",
+     "lines": [
+      62,
+      63
+     ]
+    }
+   ]
+  }
+ ]
+}

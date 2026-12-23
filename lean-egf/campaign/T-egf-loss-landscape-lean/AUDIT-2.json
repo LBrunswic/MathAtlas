@@ -1,0 +1,116 @@
+{
+ "target": "T-egf-loss-landscape-lean",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/LossLandscape.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "cor:pinsker_negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. Every declaration docstring and module sentence read against the elaborated signature. No wrong theorem, no misquoted cited theorem."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The file differs from the one AUDIT-1 read (fixes at graduation), so it was rerun: taskset -c 0-5 lake env lean -DwarningAsError=true, exit 0, no output. collectAxioms over all 159 constants of the module: nothing beyond propext, Classical.choice, Quot.sound. No lake build (dispatch). The file with this audit's edits applied, in /tmp, also typechecks with -DwarningAsError=true."
+ },
+ "checks": {
+  "previous_findings": "The 5 findings of AUDIT-1: the \"not in main.tex\" claim corrected (but with a stale v2 line, finding 4); REPORT statuses 3, 5(a), 5(b) now partial; the supporting-line remark reworded; the non-minimal hypothesis f = 0 or f >= c disclosed in the checklist and SCOPE; [IsFiniteMeasure nu] dropped from loss_smulOutflow.",
+  "instances": "No vacuous hypothesis. Bool, count, swap policy, F_init uniform, kappa = delta_true (bool_exists_deriv_neg, bool_not_localMin: every hypothesis of zeroFlow_not_localMin_of_ne) and kappa = F_init (bool_zeroFlow_min). f = 0 or f >= c with Z non-empty: F_init = kappa = delta_true, Z = {false} (AUDIT-1's probe). lambda <= N nu: nu = lambda, N = 1.",
+  "cited_results": "No literature Prop. The specification is THEORY.md at egf-reproduction 409d109.",
+  "master_text": "No curation note names this file. The roadmap title omits the ergodicity hypothesis (an invariant mu ~ lambda, pi ergodic for it); left, as the title is the plan and the file states it. kb 0053 has a false sentence (finding 5)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/LossLandscape.lean:33-43",
+   "what": "The table drops hypotheses that change the meaning of its rows. 5(c): \"global minimizer for b >= N/F_init(S)\" and \"every b >= 0 if f > 0\" do not say kappa = F_init/F_init(S), without which row 5(b) says the opposite, nor that the competing flows have F_out, F_in << lambda; the checklist lists neither. 3: hasDerivWithinAt_rayFlow_loss is given the value -int g(Kh - h) dlambda, but its statement has the further term b int_Z (Tg - g)^- dnu (only the _of_le form has the value printed). 2: L + rR is given without saying that Algorithm 1's form has b times the cross-entropy. 1: R = 0 needs nu << lambda.",
+   "fix": "One paragraph above the table.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/LossLandscape.lean",
+     "old": "## What is proved (no `sorry`), by THEORY.md statement\n",
+     "new": "## What is proved (no `sorry`), by THEORY.md statement\n\nWhere a row gives one loss formula it is Eq. (15)'s (in 2 also the squared form's; Algorithm 1's has\n`b` times the cross-entropy). In 1, `R = 0` takes `ν ≪ λ`. In 3, `hasDerivWithinAt_rayFlow_loss` has\nthe further term `b ∫_Z (Tg − g)⁻ dν`, which is `0` when `f ≥ c` (`_of_le`). In 5(c), and for the\nbound in 9, `κ = F_init/F_init(𝒮)`; the zero flow is compared with the flows with `F_out, F_in ≪ λ`.\n",
+     "lines": [
+      31,
+      31
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/LossLandscape.lean:54",
+   "what": "The checklist says nu is finite in 3, 4, 5(a), 9. The descent conclusions of 5(b) (exists_rayFlow_deriv_neg_of_ne, zeroFlow_not_localMin_of_ne) take [IsFiniteMeasure nu] too.",
+   "fix": "Add 5(b).",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/LossLandscape.lean",
+     "old": "`ν` finite in 3, 4, 5(a), 9 |",
+     "new": "`ν` finite in 3, 4, 5(a)–(b), 9 |",
+     "lines": [
+      54,
+      54
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/LossLandscape.lean:1871-1872",
+   "what": "The docstring of zeroFlow_not_localMin_of_ne states the conclusion for every kappa != F_init/F_init(S) and names none of the added hypotheses; the theorem takes an invariant mu ~ lambda with pi ergodic for mu, h in L^1(mu), f_init >= c, lambda pi <= C lambda and nu << lambda finite. The docstring just above it names the first three.",
+   "fix": "Refer to the hypotheses.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/LossLandscape.lean",
+     "old": "/-- **THEORY.md statements 5(a)–(b), the conclusion**: if `κ ≠ F_init/F_init(𝒮)` the zero flow is not a\nlocal minimum along some forward ray: loss values below `L(F_0)` at arbitrarily small `ε > 0`. -/\n",
+     "new": "/-- **THEORY.md statements 5(a)–(b), the conclusion**: if `κ ≠ F_init/F_init(𝒮)` (with an invariant\n`μ ~ λ`, `π` `μ`-ergodic, `h ∈ L¹(μ)`, `f_init ≥ c`, `λπ ≤ Cλ`), the zero flow is not a local\nminimum along some forward ray: loss values below `L(F_0)` at arbitrarily small `ε > 0`. -/\n",
+     "lines": [
+      1871,
+      1872
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/LossLandscape.lean:102",
+   "what": "\"(v2 l.529)\" is unpinned and stale: l.529 of v2 at c48e1dd is a comment about C-36; the display labelled equ:RL_reg is at l.538 there (l.529 was right at edd6247, which THEORY.md read). The wrong reference came from this target's AUDIT-1, whose fix text proposed it.",
+   "fix": "Pin the reference.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/LossLandscape.lean",
+     "old": "exact measure `ν` in place of the path expectation (v2 l.529). -/",
+     "new": "exact measure `ν` in place of the path expectation (v2 l.538 at `c48e1dd`). -/",
+     "lines": [
+      102,
+      102
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0053-loss-landscape-rays.md:7",
+   "what": "The kb entry says \"when f_init > 0 lambda-a.e. the zero flow is a global minimizer for every b >= 0 (zeroFlow_le_loss_of_normalize_of_pos)\". Without kappa = F_init/F_init(S) this is false, and the file proves its negation on Bool (Landscape.bool_not_localMin: f_init = 1/2 everywhere, kappa = delta_true, not even a local minimum along a ray, for every b).",
+   "fix": "Restore the hypothesis. (kb entries are one line per item.)",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0053-loss-landscape-rays.md",
+     "old": "when f_init > 0 λ-a.e. the zero flow is a global minimizer for every b ≥ 0 (zeroFlow_le_loss_of_normalize_of_pos)",
+     "new": "at κ = F_init/F_init(𝒮), when f_init > 0 λ-a.e., the zero flow is a global minimizer among flows with F_out, F_in ≪ λ for every b ≥ 0 (zeroFlow_le_loss_of_normalize_of_pos; false for other κ, Landscape.bool_not_localMin)",
+     "lines": [
+      7,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

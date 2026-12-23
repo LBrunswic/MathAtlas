@@ -59,8 +59,9 @@ spectral radius only for self-adjoint `T`. The other implications fail in genera
 `EGF.oneSidedGap_neg_one` (`‖−1‖ = 1`, residual `0` at `z = −1`, yet `OneSidedGap (−1) (−1)`) and
 `nilpotentWitness` (Rayleigh value `2/5`, residual bound `1/4`, yet `T² = 0`: N3 at `m = 2` and a
 Gelfand radius `< r` for every `r > 0`). The roadmap's example: for `{S, T}`, `‖P₀‖ = 1` (`EGF.norm_markovOp₀_twoMoves_eq_one`) while
-`r(P₀) < 1` (SYNTHESIS Q1, not formalized); the nilpotent witness is a proved instance of the
-phenomenon. Translation-uniform bounds on `𝕋^d` need the domination lemma
+`r(P₀) < 1` (`EGF.spectralRadiusLt_twoMoves`, `EGF/SpectralGap/CitedConzeGuivarch.lean`); the
+nilpotent witness is a finite-dimensional instance of the phenomenon.
+Translation-uniform bounds on `𝕋^d` need the domination lemma
 (`T-egf-sg-torus-domination`), not used: the torus bounds are at `b = 0`. Nothing ported from
 GFNBounds.
 

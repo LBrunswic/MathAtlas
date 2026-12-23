@@ -46,8 +46,9 @@ one-sided reading (`so3Pair` has `HasBGSpectralGap` under `BourgainGamburdTheore
 pairs generate a cyclic or dihedral group, never dense; a remark, not formalized). The notions:
 N1 is `OneSidedGap` (operator) and `HasBGSpectralGap` (raw), N2 `NormGap`, N3 `PowContraction` and
 the Gelfand radius `SpectralRadiusLt`, N5 `HasKazhdanPair`; N4 (`inf ‖(I − P)f‖ = 0` on unit `f`)
-is stated inline, `∀ δ > 0, ∃ f ≠ 0, ‖f − Pf‖ < δ‖f‖`, because lean-egf has no operator-level N4
-yet (`T-egf-sg-relations`); N6 (strong ergodicity) is not formalized (the controls are not even
+is stated inline, `∀ δ > 0, ∃ f ≠ 0, ‖f − Pf‖ < δ‖f‖`, the negation of `EGF.HasSingularValueGap`
+(`EGF/SpectralGap/Bridges.lean`, not imported here);
+N6 (strong ergodicity) is not formalized (the controls are not even
 ergodic); for position-dependent weights only the raw N1 is proved. Weights: constant in every operator statement (`markovOp`, `markovOp₀`), measurable and
 position-dependent in every raw statement (`egfKernel`). `ℝⁿ`: `L2Zero` needs a finite measure,
 so the operator statements are on `L²(ℝⁿ)` itself, `bekka2016spectral` setting (A) ("`L²₀`" is the
@@ -59,9 +60,10 @@ property never holds", whose reason is wrong for `d = 2`, solvable, not nilpoten
 functions and no Fourier transform; the polynomial decay of `conze2013ergodicity` §3 is not
 formalized. Two rotations: `n` odd only (for `n` even `ab⁻¹` may fix no vector and the degree-one
 witness fails; not addressed); `‖P₀‖ = 1` is for constant weights (with position-dependent weights
-`σ` is not invariant: only `‖P‖ ≥ 1`, no norm gap, is proved, and `‖P‖` can exceed `1`); it does
-not decide C-30's spectral radius (for `so3Pair`
-`r(P₀) < 1` is expected, `benoist2014spectral`, not formalized). `Haar2`: the theorem holds for
+`σ` is not invariant: only `‖P‖ ≥ 1`, no norm gap, is proved; that `‖P‖`
+can exceed `1` is AUDIT-1's, not formalized); it does not decide C-30's spectral radius (for
+`so3Pair`, `r(P₀) < 1` under `BourgainGamburdTheorem1`: `EGF.spectralRadiusLt_so3Pair`, proved
+later; for `AxisZ` it is `1`). `Haar2`: the theorem holds for
 every pair of `SO(3)`, hence for the exact rotations the committed floating-point matrices round;
 nothing is claimed of the floats themselves. `Oct6`: the group of order 24 is not proved, only the
 invariance of `g = x₀² x₁² x₂²`; its mean `1/105` (`EGF.SpectralGap.SphereMoments`) is not needed.
@@ -938,7 +940,7 @@ with measurable weights `α₀(x), α₁(x) ≥ 0` summing to `1` at every point
 the paper's softmax head), the witness `f = ⟨·, u⟩` has mean zero, `∫ f² > 0`,
 `∫ f dπ(x) = f(ax)` at every `x`, and `∫ (Pf)² dσ = ∫ f² dσ`: `‖P‖ ≥ 1` on mean-zero functions, no
 norm gap. Not `‖P‖ = 1`: with position-dependent weights `σ` is not invariant and `‖P‖` on
-mean-zero functions can exceed `1` (up to `√2`, AUDIT-1). -/
+mean-zero functions can exceed `1` (up to `√2`, AUDIT-1; not formalized). -/
 theorem exists_isometric_testFn_egfKernel_two_rotations {n : ℕ} (hn : Odd n) (Φ : Fin 2 → SO n)
     (α : Fin 2 → RoundSphere n → ℝ) (hα : ∀ i, Measurable (α i)) (hα0 : ∀ i x, 0 ≤ α i x)
     (hα1 : ∀ x, ∑ i, α i x = 1) :

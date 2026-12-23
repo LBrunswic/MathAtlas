@@ -1,0 +1,152 @@
+{
+ "target": "T-egf-alpha-kozlov",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. Every declaration docstring and module sentence read against the elaborated signature. No wrong theorem, no misquoted cited theorem."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The file differs from the one AUDIT-1 read (fixes at graduation), so it was rerun: taskset -c 0-5 lake env lean -DwarningAsError=true, exit 0, no output. collectAxioms over all 125 constants of the module: nothing beyond propext, Classical.choice, Quot.sound. No lake build (dispatch). The file with this audit's edits applied, in /tmp, also typechecks with -DwarningAsError=true."
+ },
+ "checks": {
+  "previous_findings": "The 3 findings of AUDIT-1: checklist row and SCOPE wording fixed; REPORT finding reworded; the docstring of isKernelErgodic_of_ae_pos names UniversalityErgodic.lean:808. The optional reuse of Swap.notEquiv and Swap.eq_of_ae_eq was not taken, which is fine.",
+  "instances": "No vacuous hypothesis. KozlovCoin (Bool, id and not, weights (1/2, 1/2) and (3/4, 1/4), lambda-hat = (1/3, 2/3)) meets K1-K4 and K5's iff; its uniform weights meet isSummablyL2Mixing_of_invariant; PureTypes3 (Fin 3, lambda = delta_0) meets the pure types with both parts non-zero, and \"not singular to lambda\". Existence of an a.c. invariant measure is a real hypothesis: it fails for halfCircle_limits.",
+  "cited_results": "No named Prop. Kozlov's facts (dolgopyat2019invariant 1.1 (a)-(c)), conze2000marches Prop. 2.3 and Barnsley Thm 1.2(b) (m(A) = 0 => m(w_i(A)) = 0, m a probability in the source, sigma-finite here) agree with the notes. All proved here.",
+  "master_text": "Curation note (curation.toml:11) true, hypotheses included (lambda finite and nonzero, invertible moves). Roadmap title true for lambda finite. kb 0063 states the pure-types hypothesis in the wrong direction (finding 5)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/Kozlov.lean:891-892, :926-927",
+   "what": "Two witness docstrings assert more than their theorems. PureTypes3.pure_types: \"both parts of nu are invariant, and both are non-zero\"; the statement has only the two invariances (non-vanishing is singularPart_ne_zero and acPart_ne_zero). PureTypes3.nu_decomposition: \"nu_s != 0 invariant ... delta_0 is the unique a.c. invariant probability\"; the statement is the equality only.",
+   "fix": "Attribute each fact to the declaration that proves it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+     "old": "/-- **Pure types on the instance**: both parts of `ν` are invariant, and both are non-zero. -/\n",
+     "new": "/-- **Pure types on the instance**: both parts of `ν` are invariant (both are non-zero:\n`singularPart_ne_zero`, `acPart_ne_zero`). -/\n",
+     "lines": [
+      891,
+      891
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+     "old": "/-- **The decomposition on the instance**: `ν = c δ₀ + ν_s` with `ν_s ≠ 0` invariant, `c` the\nmass of the a.c. part (`δ₀` is the unique a.c. invariant probability). -/\n",
+     "new": "/-- **The decomposition on the instance**: `ν = c δ₀ + ν_s`, `c` the mass of the a.c. part\n(`ν_s ≠ 0` by `singularPart_ne_zero`, invariant by `pure_types`; `δ₀` is the unique a.c. invariant\nprobability by `bind_policy_lam` and `existsUnique_ac_invariant_prob`). -/\n",
+     "lines": [
+      926,
+      927
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/Kozlov.lean:54, :66-68",
+   "what": "The checklist says the pure types take \"only\" the null-set hypothesis, lambda sigma-finite and nu finite, and SCOPE that they \"need only that the moves map lambda-null sets to lambda-null sets\". The theorems also take the moves as measurable equivalences (Phi : Fin p -> S equiv^m S), where K1-K5 take any measurable maps. The curation note says \"(invertible)\"; the file does not.",
+   "fix": "Name the equivalences in both places. (The checklist row is one table line, already over 100 columns.)",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+     "old": "| pure types | only `∀ i, lam.map",
+     "new": "| pure types | `Φᵢ : 𝒮 ≃ᵐ 𝒮` (K1–K5: any measurable maps), `∀ i, lam.map",
+     "lines": [
+      54,
+      54
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+     "old": "(barnsley1988invariant [P] Thm 1.2(b) with `m = λ`, a proof obligation, proved here) need only\nthat the moves map `λ`-null sets to `λ`-null sets. The existence",
+     "new": "(barnsley1988invariant [P] Thm 1.2(b) with `m = λ`, a proof obligation, proved here) need of the\nmoves only that they are measurable equivalences mapping `λ`-null sets to `λ`-null sets. The\nexistence",
+     "lines": [
+      67,
+      68
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/Kozlov.lean:68-71",
+   "what": "Out of date. SCOPE refers the failure of existence to \"SYNTHESIS Q5, T-egf-alpha-limits\"; it is now proved: EGF.halfCircle_limits (EGF/Alpha/Limits.lean) gives, for every irrational theta, an EGF of record with weights in [1/3, 2/3] all of whose finite invariant measures are singular to lambda. The parenthesis \"no Krylov-Bogolyubov for kernels at the pin\" also misplaces the obstacle: that theorem would give an invariant probability, not one with a non-zero a.c. part.",
+   "fix": "Point to the theorem and drop the parenthesis.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+     "old": " of an invariant probability with a\nnon-zero a.c. part is not proved (no Krylov–Bogolyubov for kernels at the pin): it is a hypothesis\nof the corollaries, and it can fail for an ergodic EGF with weights bounded below\n(SYNTHESIS Q5, T-egf-alpha-limits).\n",
+     "new": " of an invariant probability with a\nnon-zero a.c. part is a hypothesis of the corollaries. It can fail for an ergodic EGF with weights\nbounded below: `EGF.halfCircle_limits` (`EGF/Alpha/Limits.lean`), weights in `[1/3, 2/3]`, every\nfinite invariant measure singular.\n",
+     "lines": [
+      68,
+      71
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/Kozlov.lean:24-28, :61-66",
+   "what": "The introduction and SCOPE say v2's hypothesis \"reduces to\" / \"is equivalent to\" a non-zero finite invariant lambda-hat << lambda with no mention of lambda != 0, which exists_equiv_ergodic_iff takes and needs (at lambda = 0 the left side holds with lambda-hat = 0, the right side fails). The checklist has it. K5's row and SCOPE also omit that lambda-hat is finite there, which def:summably_mixing does not ask.",
+   "fix": "Add lambda != 0 to both sentences and \"lambda-hat finite\" to the K5 sentence.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+     "old": "(`λ` finite), the hypothesis\n",
+     "new": "(`λ ≠ 0` finite), the hypothesis\n",
+     "lines": [
+      25,
+      25
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+     "old": "equivalent to the existence of a non-zero finite invariant `λ̂ ≪ λ`, a strengthening of v2 for the\nnew iteration",
+     "new": "equivalent, for `λ ≠ 0`, to the existence of a non-zero finite invariant `λ̂ ≪ λ`, a strengthening\nof v2 for the\nnew iteration",
+     "lines": [
+      62,
+      63
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/Kozlov.lean",
+     "old": "(`summablyMixing_clause_iff_fails_of_zero`), hence `hlam : lam ≠ 0`. The pure types\n",
+     "new": "(`summablyMixing_clause_iff_fails_of_zero`), hence `hlam : lam ≠ 0`; it is stated for a finite `λ̂`,\nwhich `def:summably_mixing` does not ask. The pure types\n",
+     "lines": [
+      66,
+      66
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0063-alpha-kozlov.md:7",
+   "what": "The kb entry writes the pure-types hypothesis as \"lambda o Phi_i^-1 << lambda\", which reads as the image of lambda under Phi_i, i.e. lambda(A) = 0 => lambda(Phi_i^-1 A) = 0. The Lean hypothesis is lam.map (Phi i).symm << lam, i.e. lambda(A) = 0 => lambda(Phi_i A) = 0, as the same entry says in its fourth bullet. It also drops \"finite\" from \"an invariant measure\".",
+   "fix": "Write the hypothesis as the theorem has it. (kb entries are one line per item.)",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0063-alpha-kozlov.md",
+     "old": "The Lebesgue parts of an invariant measure are invariant under Barnsley's one-sided hypothesis λ ∘ Φᵢ⁻¹ ≪ λ alone.",
+     "new": "The Lebesgue parts of a finite invariant measure are invariant (λ σ-finite, moves measurable equivalences) under Barnsley's one-sided hypothesis λ(A) = 0 ⇒ λ(Φᵢ A) = 0 alone, `lam.map (Φ i).symm ≪ lam`.",
+     "lines": [
+      7,
+      7
+     ]
+    }
+   ]
+  }
+ ]
+}

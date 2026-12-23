@@ -57,8 +57,9 @@ checks by `decide +kernel`, never `native_decide`). `theo:spectral_gap_sphere` i
 printed theorem concludes that a gap exists; every bound here is an upper bound on a gap (or, for
 blocks, a lower bound on the gap of a finite block), for explicit families, so no assertion of
 `main.tex:832–833` is proved or refuted. No certified lower bound on any gap on `L²₀` is given, by
-design: no effective tail bound exists for these families (SYNTHESIS, "What the literature does
-not settle" 1). Values reached (exact): R6 `(1 + √2)/3`, R3 `(1 + √2)/3` (Rayleigh) and
+design: SYNTHESIS ("What the literature does not settle" 1, 2) finds no effective tail bound for
+non-arithmetic families and no source bounding R6; the V-gates' value (LPS) is cited only.
+Values reached (exact): R6 `(1 + √2)/3`, R3 `(1 + √2)/3` (Rayleigh) and
 `‖P₀‖² ≥ 1/2 + 2√2/9` (norm test), W6 `11/15`, so3Witness `4/5`, so3Pair `4/5` (N1 only) and
 `‖P₀²‖² ≥ 356/625`, V-gates `43/75` (degree 3; LPS's `√5/3 ≈ 0.745` is `[S]`), AxisZ and Oct6 `1`.
 Not reproduced: the review's `[D]` bound `1 − 2√2/3` for R6 (no polynomial of degree `≤ 11` beats

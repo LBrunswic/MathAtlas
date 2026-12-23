@@ -1,0 +1,82 @@
+{
+ "target": "T-egf-alpha-invariance",
+ "round_target": "T-egf-reaudit-rest",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/Alpha/Invariance.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:egf",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. Every declaration docstring and module sentence read against the elaborated signature. No wrong theorem, no misquoted cited theorem."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The file differs from the one AUDIT-1 read (fixes at graduation), so it was rerun: taskset -c 0-5 lake env lean -DwarningAsError=true, exit 0, no output. collectAxioms over all 92 constants of the module: nothing beyond propext, Classical.choice, Quot.sound. No lake build (dispatch). The file with this audit's edits applied, in /tmp, also typechecks with -DwarningAsError=true."
+ },
+ "checks": {
+  "previous_findings": "All 3 findings of AUDIT-1 fixed: the (7) row now names hα0 and hα1 and the ergodicity row is tagged; the curation note says \"for lambda-preserving invertible moves\" and words the C-30 finding as asked; the provenance of densityAction_add_without_inv is in a comment and in SCOPE.",
+  "instances": "No vacuous hypothesis. AlphaCycle3 (ZMod 3, lambda uniform, moves +1 and -1, weights p and 1-p, p = (1/2, 1/2, 1/4)) meets every set except IsLambdaPreserving; recomputed in exact rationals: S = (3/4, 5/4, 1), L h = h for h = (5/6, 7/6, 1). IsLambdaPreserving is met by constant p (isLambdaPreserving_iff). lambda pi << lambda without invariance: the same policy.",
+  "cited_results": "No named Prop. bahsoun2005position Lemma 3.1(iii) (P_T f = f iff f lambda invariant) and conze2000marches (3.1.1) with beta = 1 (1 = p o T^-1 + q o T) are quoted as the notes have them, and are proved here in the EGF setting.",
+  "master_text": "Curation note (curation.toml:27) true, hypotheses included. kb 0061 true. Roadmap title lacks its hypotheses (finding 3)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/Invariance.lean:14-17",
+   "what": "The module docstring says the file \"strengthens v2\", which takes a finite invariant lambda-hat ~ lambda, or lambda itself invariant, as a hypothesis. It does not weaken either hypothesis: it characterizes them (lambda invariant iff S_alpha = 1 a.e.; h lambda invariant iff L_alpha h = h). The result that weakens v2's hypothesis is EGF/Alpha/Kozlov.lean.",
+   "fix": "Say that the file characterizes the two hypotheses and derives neither.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Invariance.lean",
+     "old": "the paper and corrects none: it strengthens v2, which takes a finite invariant `λ̂ ~ λ` as a\nhypothesis (v2 at `c48e1dd`, l.240, l.312, l.903) and, in C-30's criterion (v2 l.307), asks `λ`\ninvariant, \"if $\\lambda$ is invariant, $\\lambda\\pi=\\lambda$\", which a trained `α` need not give.\n",
+     "new": "the paper and corrects none. It characterizes, and does not derive, two hypotheses of v2: a finite\ninvariant `λ̂ ~ λ` (v2 at `c48e1dd`, l.240, l.312, l.903; row (4)) and, in C-30's criterion\n(v2 l.307), `λ` invariant, \"if $\\lambda$ is invariant, $\\lambda\\pi=\\lambda$\" (row (3)), which a\ntrained `α` need not give.\n",
+     "lines": [
+      15,
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/Invariance.lean:32-46",
+   "what": "The table states (5) (phi pi^(n+1) = (phi pi^n) pi) and (7) without the integrability the theorems take: transfer_succ_ae(_of_bind_ac) needs phi in L^1(lambda), integral_transferFun_mul needs h, f in L^2(lambda), integral_transferFun needs h in L^1(lambda). The checklist does not list them either. The declaration docstrings of (7) do.",
+   "fix": "State the integrability once, above the table.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Invariance.lean",
+     "old": "paper's `φ ↦ d((φλ)π)/dλ`), `S_α = L_α 1 = ∑ᵢ αᵢ∘Φᵢ⁻¹` (`weightPushSum`).\n",
+     "new": "paper's `φ ↦ d((φλ)π)/dλ`), `S_α = L_α 1 = ∑ᵢ αᵢ∘Φᵢ⁻¹` (`weightPushSum`). Integrability: in (5),\n`φπⁿ⁺¹ = (φπⁿ)π` is for `φ ∈ L¹(λ)`, the other two for `φ` a.e.-measurable; in (7), `h, f ∈ L²(λ)`\nfor the duality, `h ∈ L¹(λ)` for `∫ L_α h dλ = ∫ h dλ`.\n",
+     "lines": [
+      33,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/roadmap.toml (title of T-egf-alpha-invariance)",
+   "what": "The title states lambda pi_alpha = S_alpha lambda and \"lambda is invariant iff S_alpha = 1 a.e.\" with no hypothesis. Both need lambda-preserving invertible moves, and the converse needs lambda sigma-finite (EGF.AlphaCycle3.invariant_top_smul). The curation note has both.",
+   "fix": "Name the hypotheses in the title.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/roadmap.toml",
+     "old": "so λ is invariant iff S_α = 1 a.e.; the transfer of an EGF kernel",
+     "new": "so, for λ-preserving invertible moves and λ σ-finite, λ is invariant iff S_α = 1 a.e.; the transfer of an EGF kernel",
+     "lines": [
+      951,
+      951
+     ]
+    }
+   ]
+  }
+ ]
+}

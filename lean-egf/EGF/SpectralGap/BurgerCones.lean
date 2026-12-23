@@ -39,7 +39,7 @@ The cited lemma (`shalom1999bounded` Lemma 2.2, Burger; OCR of the Numdam scan, 
 | `burgerConeA`–`D`, `burgerCone_partition`, `burgerCone_union` | (1) the four half-open cone pairs by sign conditions, over any ordered ring; each `k ≠ 0` in exactly one |
 | `shearUp_image_burgerAB`, `shearLo_image_burgerAB`, `shearUp_neg_image_burgerCD`, `shearLo_neg_image_burgerCD` | (2) the four inclusions, for every `m, m' ≥ 1` |
 | `burger_lemma`, `burger_lemma_of_one_le`, `burger_lemma_loss` | (3) **the lemma on `ℤ²`** for every `m, m' ≠ 0`, constant `1/4`, and the moved mass is lost |
-| `burger_sum_defects` | the four defects (one per shear) **add up** to at least `ν(ℤ² ∖ 0)` |
+| `burger_sum_defects` | the four defects (one per shear) **add up** to at least `ν(ℤ² ∖ 0)`, `m, m' ≥ 1` |
 | `burger_lemma_mean`, `burger_lemma_real`, `burger_lemma_of_additive` | finitely additive versions: means on `ℤ²`; Shalom's printed Lemma 2.2 on `ℝ²` (Borel), real `|m|, |m'| ≥ 1` |
 | `burger_real_fails_of_abs_mul_lt_one` | on `ℝ²` the cone-union form (`Y ∈ {A ∪ B, C ∪ D}`) fails when `|m m'| < 1` (a point mass); Shalom's form with an arbitrary Borel `Y` is not refuted (the point mass is moved by `1` on `{p}`) |
 | `burger_isGreatest`, `burger_lemma_sharp`, `burgerConclusion_quarter_iff` | `1/4` is the best constant of the cone-union form (`Y ∈ {A ∪ B, C ∪ D}`), for every `m, m' ≠ 0` (not of the arbitrary-`Y` form); on `ℤ²` the lemma holds iff `m ≠ 0 ∧ m' ≠ 0` |
@@ -59,15 +59,18 @@ The cited lemma (`shalom1999bounded` Lemma 2.2, Burger; OCR of the Numdam scan, 
 
 ## SCOPE (disclosed)
 
-`theo:spectral_gap_tori` is unmarked: the file proves the cone half of B11 only. Not here, and
-left to `T-egf-sg-burger-torus`: Shalom's Claim 2 (`|ν_f(gB) − ν_f(B)| ≤ 2‖f∘Φ − f‖`), Parseval,
+`theo:spectral_gap_tori` is unmarked: the file proves the cone half of B11 only. Not here, but
+in `EGF/SpectralGap/BurgerTorus.lean`: Shalom's Claim 2 (`|ν_f(gB) − ν_f(B)| ≤ 2‖f∘Φ − f‖`),
+Parseval,
 the Koopman action on Fourier coefficients and the conversion to a one-sided gap; the inputs `2ε`
 and `2ε√ν(Y) + ε²` of (4) are hypotheses. Readings: "moved by" is `|ν(gY) − ν(Y)|` with `gY`
 the image `{g k | k ∈ Y}` (the four shears are closed under inverse, so the pushforward reading
 gives the same `∃`); the cones are the dispatch's sign conditions (the angles are in the
 docstrings, not proved); on `ℝ²`, a finitely additive probability on the Borel sets of `ℝ² ∖ {0}`
 is a set function on the Borel sets of `ℝ²` with `ν({0}ᶜ) = 1`. The `ℝ²` boundary concerns the
-cone-union form only: it fails for `|m m'| < 1` and is open for `|m m'| ≥ 1 > min(|m|, |m'|)`;
+cone-union form only: it fails for `|m m'| < 1`. For `|m m'| ≥ 1 > min(|m|, |m'|)` it holds too, not
+proved here: for `m, m' > 0`, `up m` and `lo m'` map `A ∪ B` into itself with disjoint images, and
+`up(-m)`, `lo(-m')` do so on `C ∪ D`, so the four losses add up to at least `1`.
 Shalom's arbitrary-`Y` form is not refuted for `|m m'| < 1` (at `m = m' = 1/2` it holds with a
 constant `≥ 1/8`, since `up(1/2)² = up 1`, `lo(1/2)² = lo 1`). No `sorry`, no named `Prop`.
 
