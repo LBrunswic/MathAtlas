@@ -530,6 +530,7 @@ def causality : Causal.Causality M where
   le_of_lt := precausality_le_of_lt
   isOpen_lt_right := τ.isOpen_lt_right
   isOpen_lt_left := τ.isOpen_lt_left
+  glues := τ.precausality_glues
 
 @[simp] theorem causality_toPrecausality : τ.causality.toPrecausality = τ.precausality := rfl
 

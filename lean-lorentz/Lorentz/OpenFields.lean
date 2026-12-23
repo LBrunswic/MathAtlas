@@ -618,11 +618,11 @@ theorem restrict_causality :
   ext V x y
   exacts [τ.restrict_precausality_le_iff V x y, τ.restrict_precausality_lt_iff V x y]
 
-/-- The same for glued causalities: `Causal.GluedCausality.onOpen`. -/
+/-- The same with lean-causal's restriction as a spacetime of its own, `Causal.GluedCausality.onOpen`. Every
+causality glues, so `Causal.GluedCausality` is `Causal.Causality`. -/
 theorem restrict_gluedCausality :
-    (⟨(τ.restrict W).causality, (τ.restrict W).precausality_glues⟩ : Causal.GluedCausality W) =
-      Causal.GluedCausality.onOpen ⟨τ.causality, τ.precausality_glues⟩ W :=
-  Causal.GluedCausality.ext (τ.restrict_causality W)
+    (τ.restrict W).causality = Causal.GluedCausality.onOpen τ.causality W :=
+  τ.restrict_causality W
 
 /-- For `U` open in `M`, contained in `W`: `≤_U` of `M` is that of the manifold `W`. -/
 theorem precausality_le_iff_restrict {U : Opens M} (hU : U ≤ W) (x y : W) :

@@ -1,0 +1,74 @@
+{
+ "target": "T-lor-gluing-bump",
+ "package": "lean-lorentz",
+ "builds": true,
+ "sorry_count": 0,
+ "files": [
+  "Lorentz/MetricCausality.lean",
+  "Lorentz/TimelikeLines/IntegralCurves.lean",
+  "Lorentz/OpenFields.lean",
+  "lakefile.toml",
+  "lake-manifest.json",
+  "docs/DESIGN.md",
+  "kb/INDEX.md",
+  "kb/entries/0084-moving-the-pin-of-causal.md"
+ ],
+ "labels": [],
+ "pin": {
+  "before": "90ad9f2f74b8d12cd8a24e98bbc8d21909d15582",
+  "after": "9a31365b094f83ca38fd9dd9e20ea5c309dfb9d3",
+  "choice": "The url of the lakefile is the local repository, so the newest commit of main that touches lean-causal was taken. It is not on origin/main: main was 39 commits ahead at the start. The newest pushed commit that touches lean-causal was 8e6f1be8.",
+  "other_pins": "The manifest differs by the two rev fields of Causal only. mathlib stays at fabf563a, 8176 oleans before and after; no cache was fetched (MATHLIB_NO_CACHE_ON_UPDATE=1)."
+ },
+ "sites": [
+  {
+   "decl": "Lorentz.TimeOrientation.causality",
+   "change": "glues := τ.precausality_glues"
+  },
+  {
+   "decl": "Lorentz.fieldLines",
+   "change": "glues := fieldLinesPre_glues"
+  },
+  {
+   "decl": "Lorentz.TimeOrientation.restrict_gluedCausality",
+   "change": "restated on Causal.Causality, proved by restrict_causality; the old statement follows (Check.lean)"
+  }
+ ],
+ "repaired": "Nothing else broke: the whole package compiled at the first build after the three edits.",
+ "names": {
+  "table": "names.json, from dumps of 10307 declarations before and 10308 after",
+  "disappeared": 0,
+  "changed_type": [
+   "Lorentz.TimeOrientation.restrict_gluedCausality"
+  ],
+  "changed_value_only": [
+   "Lorentz.TimeOrientation.causality (field glues)",
+   "Lorentz.fieldLines (field glues)"
+  ],
+  "added": [
+   "Causal.Precausality.mk.congr_simp (generated)"
+  ],
+  "moved_module": 0
+ },
+ "docstrings": {
+  "corrected": [
+   "docs/DESIGN.md § 3, item 2: it said the field was still to come",
+   "Lorentz/OpenFields.lean, restrict_gluedCausality"
+  ],
+  "left": "The others that say glues or absolutely minimal state a fact, or name a hypothesis that Causal.Causality.K_lorentzien or a field that Causal.CBG.Geometry still has. No Causal name cited in a docstring, docs/ or kb/ is one that disappeared (checked by script)."
+ },
+ "times": {
+  "full_build": "9 min 30 s for lake build Lorentz LorentzScaffold after the bump (taskset -c 0-11, machine shared, load about 22): the imported modules of Causal and all of Lorentz",
+  "make_check": "5 s on the final Lean text, everything already built; exit 0, all gates green (check.log)"
+ },
+ "findings": [
+  "87 declarations of lean-lorentz bind a causality in their type (names.json, same_text_narrower_range). Their text is unchanged and they now speak of causalities that glue: the effect of DEC-167, and no hypothesis was added here.",
+  "Definitions of lean-causal used in types here and whose value changed: Causality.dual, Causality.restrict, GluedCausality.onOpen, LipschitzMetric.causality, LocalCausality.extend, LocalCausality.ofOpens, LocalCausality.toSubtype (scratch/causal-defs.txt). Each constructs a causality, a local one included, and so has the new field."
+ ],
+ "questions": [],
+ "extra_decls": [],
+ "kb_proposals": [
+  "0084 added directly: moving the pin"
+ ],
+ "notes": "Push main before the lean-lorentz commit is relied on elsewhere: the pinned commit is local. The dumps are compressed in scratch/ (gunzip before dump_cmp.py); those of lean-causal, which causal_defs.py reads, were deleted, their comparison is causal-defs.txt. No git command that writes, except those of lake in .lake/packages/Causal."
+}

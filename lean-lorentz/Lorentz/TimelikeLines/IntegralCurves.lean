@@ -184,6 +184,7 @@ def fieldLines : Causal.Causality E where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := fieldLinesPre_glues
 
 theorem fieldLines_le_iff {U : Opens E} : (fieldLines T).le U x y ↔ FlowsTo T U x y := Iff.rfl
 
