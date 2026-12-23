@@ -1,5 +1,6 @@
 import Causal.Cauchy
 import Causal.Chains
+import Causal.GluingCurves
 import Causal.PushUp
 import Causal.StrongCausality
 import Mathlib.Analysis.Normed.Module.Basic
@@ -43,7 +44,10 @@ the max metric):
 * a **future chronological curve** is the same with `s < t` and `γ` `c`-Lipschitz for some
   `c < 1` (`StaticCurve c`);
 * `x ≤_U y` (resp. `x ≪_U y`) iff such a curve has its graph in `U` (`staticLe`, `staticLt`),
-  which is `staticCausality X`.
+  which is `staticCausality X`, built on its precausality `staticPre X`. The gluing of the latter,
+  `staticPre_glues`, is proved before the causality exists (`docs/GLUING-DESIGN.md`, § 4, step 1),
+  by the graphs themselves (`Precausality.glues_of_curves`), for every metric
+  space `X`, geodesic or not.
 
 ## What is proved
 
@@ -639,13 +643,12 @@ theorem staticLt_of_staticLe_of_staticLt (hU : IsOpen U) (h₁ : staticLe U p q)
   staticLt_flip_iff.1 (staticLt_of_staticLt_of_staticLe (hU.preimage continuous_flipT)
     h₂.flip h₁.flip)
 
-/-! ### The causality -/
+/-! ### The precausality and its gluing -/
 
 variable (X) in
-/-- **The causality of the static spacetime `ℝ × X`** (`defi:causal_Ealpha`'s construction):
-`x ≤_U y` (resp. `x ≪_U y`) iff there is a future causal (resp. chronological) curve from `x` to
-`y` in `U`. -/
-def staticCausality [GeodesicSpace X] : Causality (ℝ × X) where
+/-- The precausality of the static spacetime `ℝ × X`: `x ≤_U y` (resp. `x ≪_U y`) iff there is a
+future causal (resp. chronological) curve from `x` to `y` in `U`. -/
+def staticPre : Precausality (ℝ × X) where
   le U p q := staticLe (U : Set (ℝ × X)) p q
   lt U p q := staticLt (U : Set (ℝ × X)) p q
   le_mem_left h := h.mem_left
@@ -657,7 +660,76 @@ def staticCausality [GeodesicSpace X] : Causality (ℝ × X) where
   lt_trans h₁ h₂ := h₁.trans h₂
   le_mono hVU _ _ h := h.mono hVU
   lt_mono hVU _ _ h := h.mono hVU
-  le_of_lt h := h.staticLe
+
+section Curves
+
+variable {W N : Opens (ℝ × X)} {γ : ℝ → X} {a b : ℝ}
+
+/-- The graph of a 1-Lipschitz map in `W` is a curve for `≤`. -/
+theorem staticPre.curveOn_graph_le (hγ : StaticCurve 1 (W : Set (ℝ × X)) γ a b) :
+    CurveOn (staticPre X).le W (fun τ => (τ, γ τ)) a b := by
+  refine ⟨fun τ hτ => hγ.mem τ hτ, fun t ht N _ htN => ?_⟩
+  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 N.isOpen _ htN
+  refine ⟨t - ρ, t + ρ, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
+  refine ⟨h2.le, γ, rfl, rfl, hγ.lip.restrict hs.1 hs'.2, fun σ hσ => hball ?_⟩
+  have hσ' : σ ∈ Icc a b := ⟨hs.1.trans hσ.1, hσ.2.trans hs'.2⟩
+  rw [mem_ball]
+  refine (hγ.lip.dist_graph_le le_rfl hσ' ht).trans_lt ?_
+  rw [abs_lt]; constructor <;> linarith [hσ.1, hσ.2]
+
+/-- The graph of an `L`-Lipschitz map, `L < 1`, in `W` is a curve for `≪`. -/
+theorem staticPre.curveOn_graph_lt {L : ℝ} (hL : L < 1)
+    (hγ : StaticCurve L (W : Set (ℝ × X)) γ a b) :
+    CurveOn (staticPre X).lt W (fun τ => (τ, γ τ)) a b := by
+  refine ⟨fun τ hτ => hγ.mem τ hτ, fun t ht N _ htN => ?_⟩
+  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 N.isOpen _ htN
+  refine ⟨t - ρ, t + ρ, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
+  refine ⟨h2, L, hL, γ, rfl, rfl, hγ.lip.restrict hs.1 hs'.2, fun σ hσ => hball ?_⟩
+  have hσ' : σ ∈ Icc a b := ⟨hs.1.trans hσ.1, hσ.2.trans hs'.2⟩
+  rw [mem_ball]
+  refine (hγ.lip.dist_graph_le hL.le hσ' ht).trans_lt ?_
+  rw [abs_lt]; constructor <;> linarith [hσ.1, hσ.2]
+
+/-- The graph over `[p.1, q.1]`, run over `[0, 1]`. -/
+theorem staticCausality.curveOn_graph_unit {r : Opens (ℝ × X) → ℝ × X → ℝ × X → Prop}
+    (hpq : p.1 < q.1) (hγp : γ p.1 = p.2) (hγq : γ q.1 = q.2)
+    (hc : CurveOn r W (fun τ => (τ, γ τ)) p.1 q.1) :
+    ∃ c : ℝ → ℝ × X, CurveOn r W c 0 1 ∧ c 0 = p ∧ c 1 = q := by
+  obtain ⟨c, hc', h0, h1⟩ := hc.exists_unit hpq
+  exact ⟨c, hc', h0.trans (Prod.ext rfl hγp), h1.trans (Prod.ext rfl hγq)⟩
+
+/-- Every `p ≤_W q` is realised by a curve over `[0, 1]`: the graph, or a constant. -/
+theorem staticPre.exists_curveOn_le (h : (staticPre X).le W p q) :
+    ∃ c : ℝ → ℝ × X, CurveOn (staticPre X).le W c 0 1 ∧ c 0 = p ∧ c 1 = q := by
+  rcases h.1.eq_or_lt with he | hlt
+  · obtain rfl : p = q := staticLe.eq_of_fst_eq h he
+    exact CurveOn.exists_const (fun _ => (staticPre X).le_refl) ((staticPre X).le_mem_left h)
+  · obtain ⟨-, γ, hγp, hγq, hγ⟩ := h
+    exact staticCausality.curveOn_graph_unit hlt hγp hγq (staticPre.curveOn_graph_le hγ)
+
+/-- Every `p ≪_W q` is realised by a curve over `[0, 1]`: the graph. -/
+theorem staticPre.exists_curveOn_lt (h : (staticPre X).lt W p q) :
+    ∃ c : ℝ → ℝ × X, CurveOn (staticPre X).lt W c 0 1 ∧ c 0 = p ∧ c 1 = q := by
+  obtain ⟨hlt, L, hL, γ, hγp, hγq, hγ⟩ := h
+  exact staticCausality.curveOn_graph_unit hlt hγp hγq (staticPre.curveOn_graph_lt hL hγ)
+
+end Curves
+
+/-- **A static spacetime glues** (`Precausality.glues_of_curves`): absolutely minimal on every open
+set, for every metric space `X`. -/
+theorem staticPre_glues : (staticPre X).Glues :=
+  (staticPre X).glues_of_curves (fun _ _ _ h => staticPre.exists_curveOn_le h)
+    fun _ _ _ h => staticPre.exists_curveOn_lt h
+
+/-! ### The causality -/
+
+variable (X) in
+/-- **The causality of the static spacetime `ℝ × X`** (`defi:causal_Ealpha`'s construction):
+`x ≤_U y` (resp. `x ≪_U y`) iff there is a future causal (resp. chronological) curve from `x` to
+`y` in `U`. -/
+def staticCausality [GeodesicSpace X] : Causality (ℝ × X) where
+  toPrecausality := staticPre X
+  le_of_lt h := staticLt.staticLe h
   isOpen_lt_right U x := isOpen_setOf_staticLt U.isOpen x
   isOpen_lt_left U x := by
     have : {y | staticLt (U : Set (ℝ × X)) y x} =
@@ -665,9 +737,13 @@ def staticCausality [GeodesicSpace X] : Causality (ℝ × X) where
       ext y
       simp only [mem_setOf_eq, mem_preimage]
       exact staticLt_flip_iff.symm
+    change IsOpen {y | staticLt (U : Set (ℝ × X)) y x}
     rw [this]
     exact (isOpen_setOf_staticLt (U.isOpen.preimage continuous_flipT) _).preimage
       continuous_flipT
+
+theorem staticCausality_toPrecausality [GeodesicSpace X] :
+    (staticCausality X).toPrecausality = staticPre X := rfl
 
 namespace staticCausality
 
@@ -730,40 +806,13 @@ theorem isClosed_Jminus_top (p : ℝ × X) : IsClosed ((staticCausality X).Jminu
 
 /-- The graph of a 1-Lipschitz map in `W` is a future causal curve of `Causal.Curves`. -/
 theorem causalCurveOn_graph (hγ : StaticCurve 1 (W : Set (ℝ × X)) γ a b) :
-    (staticCausality X).CausalCurveOn W (fun τ => (τ, γ τ)) a b := by
-  refine ⟨fun τ hτ => hγ.mem τ hτ, fun t ht N _ htN => ?_⟩
-  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 N.isOpen _ htN
-  refine ⟨t - ρ, t + ρ, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
-  refine ⟨h2.le, γ, rfl, rfl, hγ.lip.restrict hs.1 hs'.2, fun σ hσ => hball ?_⟩
-  have hσ' : σ ∈ Icc a b := ⟨hs.1.trans hσ.1, hσ.2.trans hs'.2⟩
-  rw [mem_ball]
-  refine (hγ.lip.dist_graph_le le_rfl hσ' ht).trans_lt ?_
-  rw [abs_lt]; constructor <;> linarith [hσ.1, hσ.2]
+    (staticCausality X).CausalCurveOn W (fun τ => (τ, γ τ)) a b :=
+  staticPre.curveOn_graph_le hγ
 
 /-- The graph of a `L`-Lipschitz map, `L < 1`, in `W` is a future chronal curve. -/
 theorem chronalCurveOn_graph {L : ℝ} (hL : L < 1) (hγ : StaticCurve L (W : Set (ℝ × X)) γ a b) :
-    (staticCausality X).ChronalCurveOn W (fun τ => (τ, γ τ)) a b := by
-  refine ⟨fun τ hτ => hγ.mem τ hτ, fun t ht N _ htN => ?_⟩
-  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 N.isOpen _ htN
-  refine ⟨t - ρ, t + ρ, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
-  refine ⟨h2, L, hL, γ, rfl, rfl, hγ.lip.restrict hs.1 hs'.2, fun σ hσ => hball ?_⟩
-  have hσ' : σ ∈ Icc a b := ⟨hs.1.trans hσ.1, hσ.2.trans hs'.2⟩
-  rw [mem_ball]
-  refine (hγ.lip.dist_graph_le hL.le hσ' ht).trans_lt ?_
-  rw [abs_lt]; constructor <;> linarith [hσ.1, hσ.2]
-
-omit [GeodesicSpace X] in
-/-- The graph over `[p.1, q.1]`, run over `[0, 1]`. -/
-theorem curveOn_graph_unit {r : Opens (ℝ × X) → ℝ × X → ℝ × X → Prop} (hpq : p.1 < q.1)
-    (hγp : γ p.1 = p.2) (hγq : γ q.1 = q.2) (hc : CurveOn r W (fun τ => (τ, γ τ)) p.1 q.1) :
-    ∃ c : ℝ → ℝ × X, CurveOn r W c 0 1 ∧ c 0 = p ∧ c 1 = q := by
-  have hk : 0 < q.1 - p.1 := sub_pos.2 hpq
-  have h := CurveOn.comp_affine (k := q.1 - p.1) (m := p.1) (a' := 0) (b' := 1) hk
-    (by rw [show (q.1 - p.1) * 0 + p.1 = p.1 by ring, show (q.1 - p.1) * 1 + p.1 = q.1 by ring]
-        exact hc)
-  refine ⟨_, h, ?_, ?_⟩
-  · simp only [mul_zero, zero_add]; rw [hγp]
-  · simp only [mul_one, sub_add_cancel]; rw [hγq]
+    (staticCausality X).ChronalCurveOn W (fun τ => (τ, γ τ)) a b :=
+  staticPre.curveOn_graph_lt hL hγ
 
 /-- **Causally arc-connected** (`def:causal_arc_connectedness`): two points are related in an
 open set iff a causal (resp. chronal) curve of `Causal.Curves` joins them in it. -/
@@ -771,14 +820,8 @@ theorem causallyArcConnected : (staticCausality X).CausallyArcConnected := by
   intro U _ p q
   refine ⟨⟨fun h => ?_, fun ⟨c, hc, h0, h1⟩ => h0 ▸ h1 ▸ hc.le_of_le le_rfl zero_le_one le_rfl⟩,
     ⟨fun h => ?_, fun ⟨c, hc, h0, h1⟩ => h0 ▸ h1 ▸ hc.lt_of_lt le_rfl zero_lt_one le_rfl⟩⟩
-  · rcases h.1.eq_or_lt with he | hlt
-    · have hpq : p = q := h.eq_of_fst_eq he
-      subst hpq
-      exact ⟨fun _ => p, Causality.causalCurveOn_const h.mem_left, rfl, rfl⟩
-    · obtain ⟨-, γ, hγp, hγq, hγ⟩ := h
-      exact curveOn_graph_unit hlt hγp hγq (causalCurveOn_graph hγ)
-  · obtain ⟨hlt, L, hL, γ, hγp, hγq, hγ⟩ := h
-    exact curveOn_graph_unit hlt hγp hγq (chronalCurveOn_graph hL hγ)
+  · exact staticPre.exists_curveOn_le h
+  · exact staticPre.exists_curveOn_lt h
 
 /-- **Absolutely minimal**, by `cor:causalement_connexe_minimal`. -/
 theorem absolutelyMinimal : (staticCausality X).AbsolutelyMinimal :=

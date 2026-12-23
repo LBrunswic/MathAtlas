@@ -13,7 +13,8 @@ Programme target `T-loc-ealpha-cauchy` (`programme/roadmap.toml`; layer 3, local
 Each assertion is proved as well for Hörmann's and Vickers–Wilson's 3+1 conical spacetime
 `ℝ_t × C_α × ℝ_z` (`cosmicString α`), both as instances of statements about any static `ℝ × X`
 with the cylinder over a closed `A ⊆ X` reached by a ray removed (`staticCausality.IsRayTo`, in
-`Causal.Model.StaticCauchy`).
+`Causal.Model.StaticCauchy`). The precausality of `cosmicString α` is `cosmicStringPre α`, which glues
+(`cosmicStringPre_glues`, an instance of `staticPre_glues`).
 
 * **`T-loc-ealpha-cauchy/1-cauchy-axis-kept`** — `massive_globallyHyperbolic_isCauchySurface`:
   `E_α` is globally hyperbolic and `{t = 0}` is a Cauchy surface (DEC-14), as is every slice
@@ -334,10 +335,20 @@ abbrev StringSpace (α : ℝ) : Type := WithLp 2 (Cone α × ℝ)
 `−dt² + dr² + r² dθ² + dz²` (Hörmann's `lα` with total angle `α = 2π α_H`). -/
 abbrev CosmicString (α : ℝ) : Type := ℝ × StringSpace α
 
+/-- Its precausality. -/
+noncomputable abbrev cosmicStringPre (α : ℝ) [Fact (0 < α)] : Precausality (CosmicString α) :=
+  staticPre (StringSpace α)
+
+/-- **The cosmic string's spacetime glues** (`staticPre_glues`). -/
+theorem cosmicStringPre_glues (α : ℝ) [Fact (0 < α)] : (cosmicStringPre α).Glues := staticPre_glues
+
 /-- Its causality: the static causality over `StringSpace α` (`defi:causal_Ealpha`'s
 construction). -/
 noncomputable abbrev cosmicString (α : ℝ) [Fact (0 < α)] : Causality (CosmicString α) :=
   staticCausality (StringSpace α)
+
+theorem cosmicString_toPrecausality (α : ℝ) [Fact (0 < α)] :
+    (cosmicString α).toPrecausality = cosmicStringPre α := rfl
 
 /-- The axis `{r = 0}` of `StringSpace α`; the string's world-sheet is `ℝ × stringAxis α`. -/
 def stringAxis (α : ℝ) : Set (StringSpace α) := {w | w.fst = Cone.apex}

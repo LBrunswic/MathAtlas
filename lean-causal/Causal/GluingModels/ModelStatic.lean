@@ -26,8 +26,8 @@ glue **hereditarily** (`∀ W, C.AbsolutelyMinimalOn W`), hence on `M`:
 * the flat causality of a flat `(G,X)`-manifold and the transports by isometries:
   `Flat.flatCausality_absolutelyMinimalOn`, `Flat.isomTransport_absolutelyMinimalOn` (cited in the
   table, not restated);
-* Minkowski space with spokes along a cone `A` (`Causal.KBorelien`, `rem:K_borelien`): the proof of
-  `spokes_absolutelyMinimal` with the cover asked of `W` only.
+* Minkowski space with spokes along a cone `A` (`Causal.KBorelien`, `rem:K_borelien`):
+  `spokesPrecausality_glues`.
 
 ## Hypothesis checklist
 
@@ -107,67 +107,11 @@ section Spokes
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {A : Set E}
 
-/-- **Minkowski space with spokes along a cone glues hereditarily**: the proof of
-`spokes_absolutelyMinimal` (`Causal.KBorelien`), with the cover asked of `W` only — a chronological
-step is a chain of chronological steps by the hereditary gluing of the static causality, a spoke
-step a chain of spoke steps along a subdivision of its radial segment, which lies in `V ≤ W`. -/
+/-- **Minkowski space with spokes along a cone glues hereditarily**: `spokesPrecausality_glues`
+(`Causal.KBorelien`), proved there on the precausality. -/
 theorem spokes_hereditary (hA : ∀ z ∈ A, ∀ c : ℝ, 0 < c → c • z ∈ A) :
-    ∀ W : Opens (ℝ × E), (spokesCausality A).AbsolutelyMinimalOn W := by
-  intro W S hS V hV x y
-  have hst := staticCausality_hereditary (X := E) W
-  set R : ℝ × E → ℝ × E → Prop := fun a b => ∃ O ∈ S, (spokesCausality A).le (V ⊓ O) a b
-    with hR
-  -- a chronological step is a chain of chronological steps (Minkowski space)
-  have hbase : ∀ a b, Spokes.base (V : Set (ℝ × E)) a b → ReflTransGen R a b := by
-    rintro a b (⟨rfl, -⟩ | h)
-    · exact ReflTransGen.refl
-    · exact (TransGen.mono (fun c d ⟨O, hO, hcd⟩ => ⟨O, hO, Or.inl (Or.inr hcd)⟩)
-        ((hst S hS V hV a b).2 h)).to_reflTransGen
-  -- a spoke step is a chain of spoke steps (subdivision of the radial segment)
-  have hrel : ∀ a b, Spokes.rel A (V : Set (ℝ × E)) a b → ReflTransGen R a b := by
-    rintro a b ⟨ha, hb, hAa, c, hc, hbc, hseg⟩
-    let φ : ℝ → ℝ × E := fun s => ((0 : ℝ), s • a.2)
-    have hφ : Continuous φ := continuous_const.prodMk (continuous_id.smul continuous_const)
-    have hcover : Icc c 1 ⊆ ⋃ i : S, φ ⁻¹' ((V ⊓ i.1 : Opens (ℝ × E)) : Set (ℝ × E)) := by
-      intro s hs
-      obtain ⟨O, hO, hsO⟩ := hS (φ s) (hV (hseg s hs))
-      exact mem_iUnion.2 ⟨⟨O, hO⟩, ⟨hseg s hs, hsO⟩⟩
-    obtain ⟨t, ht0, hmono, ⟨m, hm⟩, htI, hsub⟩ := exists_subdivision_Icc hc.2
-      (fun i : S => (V ⊓ i.1).isOpen.preimage hφ) hcover
-    have key : ∀ n, ReflTransGen R (φ (t n)) b := by
-      intro n
-      induction n with
-      | zero =>
-        have : φ (t 0) = b := Prod.ext (by simp [φ, hb]) (by simp [φ, ht0, hbc])
-        rw [this]
-      | succ n ih =>
-        obtain ⟨i, hi⟩ := hsub n
-        have hle : t n ≤ t (n + 1) := hmono (Nat.le_succ n)
-        rcases hle.eq_or_lt with heq | hlt
-        · rwa [← heq]
-        have h0 : 0 ≤ t n := hc.1.trans (htI n).1
-        have hpos : 0 < t (n + 1) := h0.trans_lt hlt
-        refine ReflTransGen.head ⟨i.1, i.2, Or.inr ⟨φ (t (n + 1)), φ (t n),
-          Or.inl ⟨rfl, hi ⟨hle, le_rfl⟩⟩, ?_, Or.inl ⟨rfl, hi ⟨le_rfl, hle⟩⟩⟩⟩ ih
-        refine ⟨rfl, rfl, hA a.2 hAa _ hpos, t n / t (n + 1),
-          ⟨div_nonneg h0 hpos.le, (div_le_one hpos).2 hle⟩, ?_, fun σ hσ => ?_⟩
-        · simp only [φ]
-          rw [smul_smul, div_mul_cancel₀ _ hpos.ne']
-        · have hmem := hi (show σ * t (n + 1) ∈ Icc (t n) (t (n + 1)) from
-            ⟨(div_le_iff₀ hpos).1 hσ.1, mul_le_of_le_one_left hpos.le hσ.2⟩)
-          simp only [φ, mem_preimage] at hmem ⊢
-          rwa [smul_smul]
-    have hfin : φ (t m) = a := Prod.ext (by simp [φ, ha]) (by simp [φ, hm m le_rfl])
-    rw [← hfin]
-    exact key m
-  refine ⟨fun h => ?_, fun h => TransGen.mono (fun _ _ h => h) ((hst S hS V hV x y).2 h)⟩
-  have hx : x ∈ V := h.mem_left
-  obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-  have hrefl : R x x := ⟨O, hO, (spokesCausality A).le_refl ⟨hx, hxO⟩⟩
-  refine TransGen.head' hrefl ?_
-  rcases h with h | ⟨a, b, h₁, h₂, h₃⟩
-  · exact hbase x y h
-  · exact ((hbase x a h₁).trans (hrel a b h₂)).trans (hbase b y h₃)
+    ∀ W : Opens (ℝ × E), (spokesCausality A).AbsolutelyMinimalOn W :=
+  spokesPrecausality_glues fun z hz c hc _ => hA z hz c hc
 
 end Spokes
 

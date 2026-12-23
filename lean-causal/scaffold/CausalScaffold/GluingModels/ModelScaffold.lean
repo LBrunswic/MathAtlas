@@ -36,13 +36,8 @@ open Set TopologicalSpace Topology Relation
 
 /-- **The reflexive chronological causality glues on `W` when `C` does.** -/
 theorem reflChrono_absolutelyMinimalOn {M : Type*} [TopologicalSpace M] {C : Causality M}
-    {W : Opens M} (h : C.AbsolutelyMinimalOn W) : C.reflChrono.AbsolutelyMinimalOn W := by
-  intro S hS V hV x y
-  refine ⟨fun hxy => ?_, fun hxy => (h S hS V hV x y).2 hxy⟩
-  rcases hxy with ⟨rfl, hx⟩ | hlt
-  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-    exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
-  · exact TransGen.mono (fun a b ⟨O, hO, hab⟩ => ⟨O, hO, Or.inr hab⟩) ((h S hS V hV x y).2 hlt)
+    {W : Opens M} (h : C.AbsolutelyMinimalOn W) : C.reflChrono.AbsolutelyMinimalOn W :=
+  Precausality.reflChrono_absolutelyMinimalOn h
 
 theorem reflChrono_hereditary {M : Type*} [TopologicalSpace M] {C : Causality M}
     (h : ∀ W : Opens M, C.AbsolutelyMinimalOn W) :

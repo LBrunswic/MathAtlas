@@ -35,7 +35,7 @@ models, Lipschitz metrics included). Cited, **unmarked** (SCOPE): `cor:K_lorentz
   **`K^±(p) = I^±(p)` for every `p`** (`K_lorentzien`), through `Causality.K_lorentzien`, i.e.
   `prop:tarentin_fort_K` with causal plainness, the printed proof.
 * `LipschitzMetric.absolutelyMinimal`: the causality of every coordinate model is absolutely
-  minimal (paths subdivided along any open cover), so every model with the identity chart is a
+  minimal (`LipschitzMetric.precausality_glues`, on every open set), so every model with the identity chart is a
   Lipschitz Lorentzian manifold (`isLipschitzLorentzian_causality`; non-vacuity, kb/0011), e.g.
   Minkowski's constant metric `LipschitzMetric.minkowskiMetric n` (`minkB`, `T = (1, 0)`;
   `minkowskiMetric_K_lorentzien`). No `sorry` in this file.
@@ -182,92 +182,8 @@ noncomputable def minkowskiMetric (n : ℕ) : LipschitzMetric n where
   timelike _ := by simp [Flat.minkB]
 
 /-- **The causality of every locally Lipschitz Lorentzian metric is absolutely minimal.** -/
-theorem absolutelyMinimal (L : LipschitzMetric n) : L.causality.AbsolutelyMinimal := by
-  show L.causality.toPrecausality.AbsolutelyMinimal
-  rw [Precausality.absolutelyMinimal_iff]
-  intro S hS V _ x y
-  -- one path, subdivided along the cover
-  have hsub : ∀ {γ : ℝ → Minkowski n} {a b : ℝ}, a ≤ b → Continuous γ →
-      MapsTo γ (Icc a b) (V : Set (Minkowski n)) →
-      ∃ t : ℕ → ℝ, t 0 = a ∧ Monotone t ∧ (∃ m, ∀ k ≥ m, t k = b) ∧ (∀ k, t k ∈ Icc a b) ∧
-        ∀ k, ∃ O ∈ S, MapsTo γ (Icc (t k) (t (k + 1))) ((V ⊓ O : Opens (Minkowski n)) : Set _) := by
-    intro γ a b hab hγ hmaps
-    have hcover : Icc a b ⊆ ⋃ O : S, γ ⁻¹' ((O : Opens (Minkowski n)) : Set (Minkowski n)) := by
-      intro s hs
-      obtain ⟨O, hO, hsO⟩ := hS (γ s) trivial
-      exact mem_iUnion.2 ⟨⟨O, hO⟩, hsO⟩
-    obtain ⟨t, ht0, hmono, hm, htI, hpiece⟩ :=
-      exists_subdivision_Icc hab (fun O : S => (O.1.isOpen.preimage hγ)) hcover
-    refine ⟨t, ht0, hmono, hm, htI, fun k => ?_⟩
-    obtain ⟨⟨O, hO⟩, hk⟩ := hpiece k
-    refine ⟨O, hO, fun s hs => ⟨hmaps ⟨(htI k).1.trans hs.1, hs.2.trans (htI (k + 1)).2⟩, hk hs⟩⟩
-  constructor
-  · rintro ⟨hx, h⟩
-    have hstep : ∀ {u w : Minkowski n}, L.CausalStep V u w →
-        TransGen (fun a b => ∃ O ∈ S, L.causality.le (V ⊓ O) a b) u w := by
-      rintro u w ⟨γ, a, b, ⟨hab, ⟨K, hK⟩, hmaps, hae⟩, rfl, rfl⟩
-      obtain ⟨t, ht0, hmono, ⟨m, hm⟩, htI, hpiece⟩ := hsub hab hK.continuous hmaps
-      have hone : ∀ k, ∃ O ∈ S, L.causality.le (V ⊓ O) (γ (t k)) (γ (t (k + 1))) := by
-        intro k
-        obtain ⟨O, hO, hk⟩ := hpiece k
-        have hle := hmono (Nat.le_succ k)
-        refine ⟨O, hO, hk ⟨le_rfl, hle⟩, ReflTransGen.single ⟨γ, t k, t (k + 1),
-          ⟨hle, ⟨K, hK⟩, hk, ?_⟩, rfl, rfl⟩⟩
-        filter_upwards [hae] with s hs hs'
-        exact hs ⟨(htI k).1.trans_lt hs'.1, hs'.2.trans_le (htI (k + 1)).2⟩
-      have key : ∀ k, TransGen (fun a b => ∃ O ∈ S, L.causality.le (V ⊓ O) a b)
-          (γ (t 0)) (γ (t (k + 1))) := by
-        intro k
-        induction k with
-        | zero => exact TransGen.single (hone 0)
-        | succ k ih => exact ih.tail (hone (k + 1))
-      have := key m
-      rwa [ht0, hm (m + 1) (Nat.le_succ m)] at this
-    induction h with
-    | refl =>
-      obtain ⟨O, hO, hxO⟩ := hS x trivial
-      exact TransGen.single ⟨O, hO, L.causality.le_refl (U := V ⊓ O) ⟨hx, hxO⟩⟩
-    | tail _ hst ih => exact ih.trans (hstep hst)
-  · intro h
-    have hstep : ∀ {u w : Minkowski n}, L.TimeStep V u w →
-        TransGen (fun a b => ∃ O ∈ S, L.causality.lt (V ⊓ O) a b) u w := by
-      rintro u w ⟨γ, a, b, hγ, rfl, rfl⟩
-      obtain ⟨hab, γ', h1, h2, hmaps, h4⟩ := hγ
-      have hcont : Continuous (fun s => γ (projIcc a b hab.le s)) :=
-        (IsTimelikePath.continuousOn ⟨hab, γ', h1, h2, hmaps, h4⟩).comp_continuous
-          (continuous_subtype_val.comp continuous_projIcc) (fun s => (projIcc a b hab.le s).2)
-      have hmaps' : MapsTo (fun s => γ (projIcc a b hab.le s)) (Icc a b) (V : Set _) :=
-        fun s hs => by simp only [projIcc_of_mem hab.le hs]; exact hmaps hs
-      obtain ⟨t, ht0, hmono, ⟨m, hm⟩, htI, hpiece⟩ := hsub hab.le hcont hmaps'
-      have heq : ∀ s ∈ Icc a b, γ (projIcc a b hab.le s) = γ s := fun s hs => by
-        simp only [projIcc_of_mem hab.le hs]
-      have hone : ∀ k, t k < t (k + 1) →
-          ∃ O ∈ S, L.causality.lt (V ⊓ O) (γ (t k)) (γ (t (k + 1))) := by
-        intro k hlt
-        obtain ⟨O, hO, hk⟩ := hpiece k
-        have hsubI : Icc (t k) (t (k + 1)) ⊆ Icc a b :=
-          fun s hs => ⟨(htI k).1.trans hs.1, hs.2.trans (htI (k + 1)).2⟩
-        refine ⟨O, hO, TransGen.single ⟨γ, t k, t (k + 1), ⟨hlt, γ', h1.mono hsubI,
-          fun s hs => h2 s (hsubI hs), fun s hs => ?_, fun s hs => h4 s (hsubI hs)⟩, rfl, rfl⟩⟩
-        have : γ (projIcc a b hab.le s) ∈ ((V ⊓ O : Opens (Minkowski n)) : Set _) := hk hs
-        rwa [heq s (hsubI hs)] at this
-      have key : ∀ k, t 0 < t k → TransGen (fun a b => ∃ O ∈ S, L.causality.lt (V ⊓ O) a b)
-          (γ (t 0)) (γ (t k)) := by
-        intro k
-        induction k with
-        | zero => exact fun h => absurd h (lt_irrefl _)
-        | succ k ih =>
-          intro hk
-          rcases (hmono (Nat.le_succ k)).eq_or_lt with heq' | hlt
-          · rw [← heq'] at hk ⊢; exact ih hk
-          · rcases (hmono (Nat.zero_le k)).eq_or_lt with h0 | h0
-            · rw [h0]; exact TransGen.single (hone k hlt)
-            · exact (ih h0).tail (hone k hlt)
-      have := key m (by rw [ht0, hm m le_rfl]; exact hab)
-      rwa [ht0, hm m le_rfl] at this
-    induction h with
-    | single hst => exact hstep hst
-    | tail _ hst ih => exact ih.trans (hstep hst)
+theorem absolutelyMinimal (L : LipschitzMetric n) : L.causality.AbsolutelyMinimal :=
+  Precausality.absolutelyMinimal_iff.2 (L.precausality_glues ⊤)
 
 end LipschitzMetric
 

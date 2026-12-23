@@ -13,9 +13,10 @@ clause of `defi:causalite` (`ETT.tex:237`), read with gluing on every open set (
 `Precausality.glues_of_curves` is that corollary for a precausality, on every open set. The step
 along the Lebesgue number of the cover is `CurveOn.transGen_link`.
 
-The three lemmas before it build its curves: `CurveOn.exists_const` for the reflexive case,
-`CurveOn.imp` from a chronal curve to a causal one, and `CurveOn.exists_of_transGen` for a relation
-defined by chains of steps, once each step is realised.
+The four lemmas before it build its curves: `CurveOn.exists_const` for the reflexive case,
+`CurveOn.imp` from a chronal curve to a causal one, `CurveOn.exists_unit` from a curve over `[a, b]`
+to one over `[0, 1]`, and `CurveOn.exists_of_transGen` for a relation defined by chains of steps,
+once each step is realised.
 
 ## Hypothesis checklist
 
@@ -60,6 +61,15 @@ theorem imp (h : ∀ (N : Opens M) (x y : M), r N x y → r' N x y) (hc : CurveO
   rel t ht N hN htN := by
     obtain ⟨l, u, hl, hu, hrel⟩ := hc.rel t ht N hN htN
     exact ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => h N _ _ (hrel s hs s' hs' h1 h2 h3)⟩
+
+/-- A curve over `[a, b]`, `a < b`, run over `[0, 1]`, with the same end points. -/
+theorem exists_unit (hab : a < b) (hc : CurveOn r W c a b) :
+    ∃ c' : ℝ → M, CurveOn r W c' 0 1 ∧ c' 0 = c a ∧ c' 1 = c b := by
+  refine ⟨fun t => c ((b - a) * t + a), comp_affine (sub_pos.2 hab) ?_, ?_, ?_⟩
+  · rw [show (b - a) * 0 + a = a by ring, show (b - a) * 1 + a = b by ring]
+    exact hc
+  · simp only [mul_zero, zero_add]
+  · simp only [mul_one, sub_add_cancel]
 
 /-- If every step is realised by a curve over `[0, 1]`, so is every chain of steps: the curves are
 concatenated (`CurveOn.exists_concat`). -/

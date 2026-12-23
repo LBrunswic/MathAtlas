@@ -40,8 +40,9 @@ model `quasilinear`, uses `curve_nested`, `globally_hyperbolic`; provides nothin
 
 The cone `slopeCone E δ hδ` is the static causality of `Causal.Static` transported along
 `(t, x) ↦ (t, δ • x)` (`p ≤ q ⟺ ‖q.2 − p.2‖ ≤ δ (q.1 − p.1)`; its curves include the graphs of
-`δ`-Lipschitz maps). The causal step (`slopeLine_mem_of_curveNestedOn`): a line of slope `≤ δ`
-through `z ∈ U₁` stays in `U₁` down to `{t = 0}` and meets `S` there, else its maximal piece misses
+`δ`-Lipschitz maps). Its precausality is `slopeConePre E δ hδ`, which glues (`slopeConePre_glues`:
+`staticPre_glues` transported). The causal step (`slopeLine_mem_of_curveNestedOn`): a line of slope
+`≤ δ` through `z ∈ U₁` stays in `U₁` down to `{t = 0}` and meets `S` there, else its maximal piece misses
 `S`. The topology (`exists_lipschitz_graph_of_cone`): from that cone property alone, `∂U₁` is the
 graph of a `1/δ`-Lipschitz `f⁺`.
 
@@ -111,12 +112,24 @@ variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 noncomputable def slopeScale (δ : ℝ) (hδ : 0 < δ) : (ℝ × E) ≃ₜ (ℝ × E) :=
   (Homeomorph.refl ℝ).prodCongr (Homeomorph.smulOfNeZero δ hδ.ne')
 
+/-- The precausality of the static cone of slope `δ`: `staticPre E` transported along
+`(t, x) ↦ (t, δ • x)`. -/
+noncomputable def slopeConePre (δ : ℝ) (hδ : 0 < δ) : Precausality (ℝ × E) :=
+  (staticPre E).transport (slopeScale E δ hδ)
+
+/-- **The static cone of slope `δ` glues**: a transport of a static spacetime. -/
+theorem slopeConePre_glues (δ : ℝ) (hδ : 0 < δ) : (slopeConePre E δ hδ).Glues :=
+  Precausality.transport_glues staticPre_glues _
+
 /-- **The static cone of slope `δ` around `∂₀`** on `ℝ × E`: the static causality of `E`
 (`Causal.Static`, slope 1) transported along `(t, x) ↦ (t, δ • x)`. Its `≤_U` is joined by graphs
 of `δ`-Lipschitz maps in `U` (`slopeCone_causalCurveOn_graph`); globally
 `p ≤ q ⟺ ‖q.2 − p.2‖ ≤ δ (q.1 − p.1)` (`slopeCone_le_top_iff`). -/
 noncomputable def slopeCone (δ : ℝ) (hδ : 0 < δ) : Causality (ℝ × E) :=
   (staticCausality E).transport (slopeScale E δ hδ)
+
+theorem slopeCone_toPrecausality (δ : ℝ) (hδ : 0 < δ) :
+    (slopeCone E δ hδ).toPrecausality = slopeConePre E δ hδ := rfl
 
 variable {E}
 

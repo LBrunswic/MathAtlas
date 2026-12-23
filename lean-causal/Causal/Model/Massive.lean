@@ -39,7 +39,8 @@ convex open subsets).
 
 `E_α := ℝ × C_α` (`Massive`), the static spacetime over the flat cone of
 `Causal.Model.Cone`, with `massive α := staticCausality (Cone α)`: `x ≤_U y` iff a
-future causal curve (the graph of a 1-Lipschitz map into `C_α`) joins them in `U`. Every theorem
+future causal curve (the graph of a 1-Lipschitz map into `C_α`) joins them in `U`. Its precausality
+is `massivePre α`, which glues (`massivePre_glues`, an instance of `staticPre_glues`). Every theorem
 of `Causal.Static` applies (`C_α` is a proper geodesic space): causal, causally
 arc-connected, absolutely minimal, push-up in every open set, tarentin with `Z^± = E_α`, strongly
 causal, globally hyperbolic; `Int J^±(p) ∩ Z^∓ = I^±(p)`; `J^±(p) = closure I^±(p)`, also in
@@ -124,10 +125,20 @@ end Transport
 metric `−dt² + dr² + r² dθ²` (`ETT.tex:1327`). -/
 abbrev Massive (α : ℝ) : Type := ℝ × Cone α
 
+/-- The precausality of `E_α`. -/
+noncomputable abbrev massivePre (α : ℝ) [Fact (0 < α)] : Precausality (Massive α) :=
+  staticPre (Cone α)
+
+/-- **`E_α` glues** (`staticPre_glues`). -/
+theorem massivePre_glues (α : ℝ) [Fact (0 < α)] : (massivePre α).Glues := staticPre_glues
+
 /-- **The causality of `E_α`** (`defi:causal_Ealpha`): `x ≤_U y` (resp. `x ≪_U y`) iff a future
 causal (resp. chronological) curve joins them in `U`. -/
 noncomputable abbrev massive (α : ℝ) [Fact (0 < α)] : Causality (Massive α) :=
   staticCausality (Cone α)
+
+theorem massive_toPrecausality (α : ℝ) [Fact (0 < α)] :
+    (massive α).toPrecausality = massivePre α := rfl
 
 variable {α : ℝ} [Fact (0 < α)] {p q : Massive α}
 

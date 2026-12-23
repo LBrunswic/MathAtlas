@@ -67,6 +67,9 @@ causal closedness, `J^±(S)` closed) may be needed. What is proved: `J(p,q)` is 
 
 ## SCOPE (disclosed)
 
+* The precausality of `C.reflChrono` is `C.toPrecausality.reflChrono`, which glues when that of `C`
+  does (`Precausality.reflChrono_glues`); that of the counterexample is `chronoMinkowskiPre n`, which
+  glues (`chronoMinkowskiPre_glues`).
 * The counterexample is a **local** causality (absolutely minimal, kb/0014): not an artefact of
   the missing gluing axiom. It satisfies the paper's definition of a topological spacetime
   (`ETT.tex:254–255`) and every hypothesis of `theo:geroch` in both readings of local causal
@@ -88,6 +91,56 @@ open Set TopologicalSpace Topology Filter MeasureTheory
 
 /-! ### The reflexive chronological causality -/
 
+namespace Precausality
+
+variable {M : Type*} [TopologicalSpace M]
+
+/-- The **reflexive chronological precausality** of `P`: `x ≤_U y` iff `x = y ∈ U` or `x ≪_U y`;
+`≪_U` is that of `P`. -/
+def reflChrono (P : Precausality M) : Precausality M where
+  le U x y := (x = y ∧ x ∈ U) ∨ P.lt U x y
+  lt U x y := P.lt U x y
+  le_mem_left := by
+    rintro U x y (⟨rfl, h⟩ | h)
+    exacts [h, P.lt_mem_left h]
+  le_mem_right := by
+    rintro U x y (⟨rfl, h⟩ | h)
+    exacts [h, P.lt_mem_right h]
+  lt_mem_left h := P.lt_mem_left h
+  lt_mem_right h := P.lt_mem_right h
+  le_refl hx := Or.inl ⟨rfl, hx⟩
+  le_trans := by
+    rintro U x y z (⟨rfl, -⟩ | h₁) h₂
+    · exact h₂
+    · rcases h₂ with ⟨rfl, -⟩ | h₂
+      · exact Or.inr h₁
+      · exact Or.inr (P.lt_trans h₁ h₂)
+  lt_trans h₁ h₂ := P.lt_trans h₁ h₂
+  le_mono := by
+    rintro U V hVU x y (⟨rfl, h⟩ | h)
+    · exact Or.inl ⟨rfl, hVU h⟩
+    · exact Or.inr (P.lt_mono hVU h)
+  lt_mono hVU _ _ h := P.lt_mono hVU h
+
+variable {P : Precausality M} {W : Opens M}
+
+/-- The reflexive chronological precausality glues on `W` when `P` does. -/
+theorem reflChrono_absolutelyMinimalOn (h : P.AbsolutelyMinimalOn W) :
+    P.reflChrono.AbsolutelyMinimalOn W := by
+  intro S hS V hV x y
+  refine ⟨fun hxy => ?_, fun hxy => (h S hS V hV x y).2 hxy⟩
+  rcases hxy with ⟨rfl, hx⟩ | hlt
+  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
+    exact Relation.TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
+  · exact Relation.TransGen.mono (fun a b ⟨O, hO, hab⟩ => ⟨O, hO, Or.inr hab⟩)
+      ((h S hS V hV x y).2 hlt)
+
+/-- **The reflexive chronological precausality of a precausality that glues glues.** -/
+theorem reflChrono_glues (h : P.Glues) : P.reflChrono.Glues :=
+  fun W => reflChrono_absolutelyMinimalOn (h W)
+
+end Precausality
+
 namespace Causality
 
 variable {M : Type*} [TopologicalSpace M]
@@ -95,32 +148,13 @@ variable {M : Type*} [TopologicalSpace M]
 /-- The **reflexive chronological causality** of `C`: `x ≤_U y` iff `x = y ∈ U` or `x ≪_U y`;
 `≪_U` is that of `C`. -/
 def reflChrono (C : Causality M) : Causality M where
-  le U x y := (x = y ∧ x ∈ U) ∨ C.lt U x y
-  lt U x y := C.lt U x y
-  le_mem_left := by
-    rintro U x y (⟨rfl, h⟩ | h)
-    exacts [h, C.lt_mem_left h]
-  le_mem_right := by
-    rintro U x y (⟨rfl, h⟩ | h)
-    exacts [h, C.lt_mem_right h]
-  lt_mem_left h := C.lt_mem_left h
-  lt_mem_right h := C.lt_mem_right h
-  le_refl hx := Or.inl ⟨rfl, hx⟩
-  le_trans := by
-    rintro U x y z (⟨rfl, -⟩ | h₁) h₂
-    · exact h₂
-    · rcases h₂ with ⟨rfl, -⟩ | h₂
-      · exact Or.inr h₁
-      · exact Or.inr (C.lt_trans h₁ h₂)
-  lt_trans h₁ h₂ := C.lt_trans h₁ h₂
-  le_mono := by
-    rintro U V hVU x y (⟨rfl, h⟩ | h)
-    · exact Or.inl ⟨rfl, hVU h⟩
-    · exact Or.inr (C.lt_mono hVU h)
-  lt_mono hVU _ _ h := C.lt_mono hVU h
+  toPrecausality := C.toPrecausality.reflChrono
   le_of_lt h := Or.inr h
   isOpen_lt_right := C.isOpen_lt_right
   isOpen_lt_left := C.isOpen_lt_left
+
+theorem reflChrono_toPrecausality (C : Causality M) :
+    C.reflChrono.toPrecausality = C.toPrecausality.reflChrono := rfl
 
 variable {C : Causality M} {U W : Opens M} {A : Set M} {I : Set ℝ} {c : ℝ → M} {x y p q : M}
 
@@ -633,10 +667,21 @@ end staticCausality
 
 /-! ### Chronological Minkowski space -/
 
+/-- The precausality of chronological Minkowski space. -/
+noncomputable abbrev chronoMinkowskiPre (n : ℕ) : Precausality (Minkowski n) :=
+  (minkowskiPre n).reflChrono
+
+/-- **Chronological Minkowski space glues**, since Minkowski space does. -/
+theorem chronoMinkowskiPre_glues (n : ℕ) : (chronoMinkowskiPre n).Glues :=
+  Precausality.reflChrono_glues (minkowskiPre_glues n)
+
 /-- **Chronological Minkowski space** `ℝ^{1,n}`: the reflexive chronological causality of
 Minkowski space, `x ≤ y` iff `x = y` or `x ≪ y`. -/
 noncomputable abbrev chronoMinkowski (n : ℕ) : Causality (Minkowski n) :=
   (minkowski n).reflChrono
+
+theorem chronoMinkowski_toPrecausality (n : ℕ) :
+    (chronoMinkowski n).toPrecausality = chronoMinkowskiPre n := rfl
 
 /-- Chronological Minkowski space carries a measure admissible in the past and in the future. -/
 theorem chronoMinkowski_admissible (n : ℕ) :

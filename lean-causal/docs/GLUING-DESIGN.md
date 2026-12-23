@@ -5,7 +5,8 @@ T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of st
 on one space or along one map (T-abs-gluing-pre-constructors; its Probe.lean fills the future fields), its
 second, the 11 gluings of causalities (T-abs-gluing-pre-pushouts; the same), its third, the 15 lines and
 small spaces (T-abs-gluing-pre-lines; the same), its fourth, the 12 planes, arcs and fans
-(T-abs-gluing-pre-planes; the same), and the whole of step 2
+(T-abs-gluing-pre-planes; the same), its fifth, the 9 static spacetimes and metrics on ℝ^{1+n}
+(T-abs-gluing-pre-static; the same), and the whole of step 2
 (`Causal.NoGluing.*`; T-abs-gluing-retype and its parts -chains, -constructions, -dens). Before step 3 read
 their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
 the two refutations of `CauchyPgcdAbstract`. New construction sites since the inventory:
@@ -91,8 +92,8 @@ while this note was written.
 `b107106` (2026-11-22): 75 objects, 47 of which glue and 28 do not. Ten sites came later, none known
 not to glue: `symmRationalLine`, `scaledFan`, `rayCircle`, `galileoCurve`, `cau82`, `cauSep`,
 `InextensibleNestedBasics.diag`, `ErsEtaleMghd.gluedCausality`, `spaceCylinder` and
-`LipschitzMetric.causality`. The last has gluing proved on M only
-(`Causal/PlainnessModels/Lorentzian.lean:185`) and needs it on every open set. The 28, by module:
+`LipschitzMetric.causality`. The last had gluing proved on M only; it has it on every open set since
+T-abs-gluing-pre-static (`LipschitzMetric.precausality_glues`). The 28, by module:
 
 | module | objects |
 |---|---|
@@ -123,8 +124,10 @@ Constructors that do not always glue:
   are, above the site, under the name `arcPrecausality`, which some twelve restated theorems carry; the copy
   in `Causal/NoGluing/Arcs.lean` goes and those theorems stay there. `GHWithoutTarentin` then needs no import
   of the restated modules, contrary to `step3_moves` of T-abs-gluing-retype-constructions.
-- `spokesCausality A` (`Causal/KBorelien.lean`) takes any set A, and gluing is proved for a cone.
-  The definition takes the cone hypothesis, or its general form becomes a precausality.
+- `spokesCausality A` (`Causal/KBorelien.lean`) takes any set A; `spokesPrecausality A` glues when A contains
+  c • z for z ∈ A, 0 < c ≤ 1, so for a cone (`spokesPrecausality_glues`), and not for A = {1} ⊆ ℝ
+  (`Probe.spokes_singleton_not_glues`, `campaign/T-abs-gluing-pre-static/Probe.lean`). In step 3 the
+  definition takes that hypothesis; the general form stays as `spokesPrecausality`.
 - `Causality.pullback` glues for an open map only; its general form is conditional too.
 - `Causal/DiamondConfinement.lean` built inside a proof a causality that does not glue
   (`Probe.oldWitness_not_glues`, `campaign/T-abs-gluing-pre-planes/Probe.lean`). The theorem now rests on
@@ -174,7 +177,7 @@ This edits existing modules, so it is exclusive. It is done by groups of modules
 group, each ending on a green `make check`.
 
 The auditor compiled this for the timelike, lightlike and spacelike lines and for `staticCausality`,
-the lowest modules, with no import cycle. The other sites are untested; the curve lemmas of the E₀
+the lowest modules, with no import cycle. Groups 1 to 5 are done. In group 6 the curve lemmas of the E₀
 port are stated on its causality and must be restated on the precausality.
 
 *Acceptance per group:* every site in it has a theorem `fooPre_glues` in the site's own module or in

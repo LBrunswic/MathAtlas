@@ -29,7 +29,7 @@ J. Sbierski, *The C⁰-inextendibility of a class of FLRW spacetimes*,
 3. **The instance check** `GloballyHyperbolic.not_flrwTypeA_of_pastBoundaryChart`: on such a
    spacetime an open set with a past boundary chart fails (A). On `𝐌^{1+n}`, `n ≥ 1`, the
    ingredients are `minkowski_isCausal`, `minkowski_tarentin`, `minkowski_globallyHyperbolic`
-   (`Causal/Minkowski.lean:110, :121, :132`) and `minkowski_pastBoundaryChart`
+   (`Causal.Minkowski`) and `minkowski_pastBoundaryChart`
    (`Causal.Model.MinkowskiPastBoundaryChart`). This re-derives
    `minkowski_posHalfSpace_not_flrwTypeA` by another route. That module is layer 3, so it is cited
    here and not imported.
@@ -299,7 +299,7 @@ theorem not_pastBoundaryChart_of_flrwTypeA_of_isClosed_le [T2Space M]
 has a past boundary chart at no point. `≤` is closed by `GloballyHyperbolic.isClosed_le`, and
 `GloballyHyperbolic` includes `IsCausal`. Minkowski space is among these spacetimes
 (`minkowski_isCausal`, `minkowski_tarentin`, `minkowski_globallyHyperbolic`,
-`Causal/Minkowski.lean:110, :121, :132`), but that application is layer 3 and is not stated here.
+`Causal.Minkowski`), but that application is layer 3 and is not stated here.
 It covers every open set of `𝐌^{1+n}` with (A), not only the half-space. -/
 theorem GloballyHyperbolic.not_pastBoundaryChart_of_flrwTypeA [T2Space M] (hT : C.Tarentin)
     (hG : C.GloballyHyperbolic)

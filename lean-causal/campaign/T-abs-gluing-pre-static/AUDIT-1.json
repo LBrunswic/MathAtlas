@@ -1,0 +1,231 @@
+{
+ "target": "T-abs-gluing-pre-static",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-gluing-pre-static/staticCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.staticPre_glues: above its site in Causal.Static, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-static/minkowski",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.minkowskiPre_glues: above its site in Causal.Minkowski, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-static/massive",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.massivePre_glues: above its site in Causal.Model.Massive, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-static/cosmicString",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.cosmicStringPre_glues: above its site in Causal.Model.EAlphaCauchy, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-static/slopeCone",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.slopeConePre_glues: above its site in Causal.Model.QuasilinearOneSided, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-static/LipschitzMetric.causality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.LipschitzMetric.precausality_glues: above its site in Causal.PlainnessModels.LipschitzModel, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-static/spokesCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.spokesPrecausality_glues: above its site in Causal.KBorelien, depends on no causality; hypothesis: ∀ z ∈ A, ∀ c > 0, c • z ∈ A."
+  },
+  {
+   "label": "T-abs-gluing-pre-static/Causality.reflChrono",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.Precausality.reflChrono_glues: above its site in CausalScaffold.GerochCauchy, depends on no causality; hypothesis: the source glues."
+  },
+  {
+   "label": "T-abs-gluing-pre-static/chronoMinkowski",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.chronoMinkowskiPre_glues: above its site in CausalScaffold.GerochCauchy, depends on no causality; hypothesis: none."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The 14 files, Probe.lean and scratch/Sites.lean compile with `lake env lean`, with warnings as errors except scaffold/CausalScaffold/GerochCauchy.lean, which has the one sorry it had at HEAD. The 14 oleans are newer than their sources. No lake build or make check was run here; check.log ends on 'all gates green'."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/KBorelien.lean:284",
+   "what": "spokesPrecausality_glues asks c • z ∈ A for every c > 0. Its proof uses it for c ≤ 1 only, so a cone is more than is needed: a ball centred at 0 also glues. This matters because step 3 puts the hypothesis in the signature of spokesCausality.",
+   "fix": "weakened to 0 < c ≤ 1, in edits; spokes_absolutelyMinimal and spokes_hereditary keep their statements"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/KBorelien.lean:282",
+   "what": "The docstring says the hypothesis on A 'is needed'. What is proved is that it cannot be dropped, by A = {1}; the REPORT says that correctly.",
+   "fix": "in edits"
+  },
+  {
+   "severity": "minor",
+   "where": "audit of T-abs-gluing-pre-planes",
+   "what": "My audit there compared CurveOn.imp with Causal.E0.curveOn_mono_rel only and missed Causal.CurveOn.mono_rel (scaffold, GerochCauchy), which has the same statement up to the order of the implicit arguments, as this REPORT says.",
+   "fix": "mono_rel can cite CurveOn.imp or go when the module graduates; no edit"
+  }
+ ],
+ "checks": {
+  "1_relations": "Each of the nine sites equals its rebuilt form by rfl once the field is forgotten, and the diff keeps every formula.",
+  "2_lemmas": "Each gluing lemma is in its site's module, above it, and depends neither on it nor on Causality (dependency walk rerun). Hypotheses: spokesPrecausality_glues one on A, Precausality.reflChrono_glues that the source glues, the other seven none.",
+  "3_types_and_names": "The diff was read in full: no declared statement changed. staticCausality.curveOn_graph_unit moved up within its module under its name, still without GeodesicSpace. dump-diff.txt, read and not regenerated, agrees: 41 removed and 10 changed types, all auxiliaries.",
+  "4_lorentzian": "LipschitzMetric.absolutelyMinimal keeps its statement, for every L, and now follows from precausality_glues, which gives every open set. No other declaration was removed with the old proof.",
+  "5_spokes": "spokes_singleton_not_glues compiles and its argument is right. The weaker hypothesis was compiled, with the ball as an instance that is no cone.",
+  "6_compile_test": "Genuine; the clauses on the chronology are taken from the present sites. The hypothesis of reflChrono_glues is also shown not to be droppable.",
+  "7_recount": "Rerun: 123 definitions, the same names as sites.txt and as group 4; 103 strict sites. No theorem builds a new causality in its proof.",
+  "8_edits": "The 12 edits of the REPORT each occur once and are true; two are reworded for the weaker hypothesis. The three kb proposals are true and are written as two entries.",
+  "9_other_texts": "ladder.py and binder.py checks pass, and ledger.py check passes for ett, barbot, sbierski-mghd, ers-predictability and sbierski-schwarzschild. papers/bbs/REVIEW.md:214, :268 and :269 cite moved lines of Minkowski, Massive and Static; it is a dated review outside this programme, so no edit is given. Other old line numbers are in evidence of done targets.",
+  "10_scope": "git status shows only the 14 files and this directory for this target."
+ },
+ "for_group_6": [
+  "segCausality, E0.causality and isomTransport are direct sites. isomTransport is a chartTransport of minkowski: Precausality.chartTransport_glues and minkowskiPre_glues give it.",
+  "massiveOf is massivePre at κ. massAModelCausality is defined by cases, so its bridge needs a case split (kb/0370).",
+  "Four sites are obtained by choice from an existence theorem on Causality: flatCausality, timeCylinder and spaceCylinder (both flatCausality), and natCausality. No lemma about them can stand above the site without Causality. The design's exemption applies: they inherit gluing, so what must be ready is the causality built in the existence proofs (existsUnique_causality_GX_maximal, SFALocalE0.existsUnique_isE0Natural).",
+  "In Causal/Port/E0Axioms.lean, causalCurveOn_of_curveOn and chronalCurveOn_of_curveOn are the lemmas to restate on the precausality and to move above E0.causality, which is in E0Causality.lean. curveOn_reparam there is CurveOn.exists_unit without the end points."
+ ],
+ "scratch": {
+  "delete": [],
+  "keep": [
+   "Sites.lean",
+   "Dump.lean"
+  ],
+  "note": "Sites.lean writes to /tmp/static-dump, which must exist."
+ },
+ "edits_note": "Apply in order; each old occurs once at its turn. The first seven change two library modules (KBorelien, GluingModels/ModelStatic) and the eighth the probe. All three compile with them, and so does Causal.BubbleK against the new KBorelien, from copies in /tmp. A build and the gate are needed after them, and the lines of KBorelien move by one.",
+ "edits": [
+  {
+   "file": "lean-causal/Causal/KBorelien.lean",
+   "old": "`spokesPrecausality A`, which glues when `A` is a cone (`spokesPrecausality_glues`).",
+   "new": "`spokesPrecausality A`, which glues when `c • z ∈ A` for `z ∈ A`, `0 < c ≤ 1`, so for a cone (`spokesPrecausality_glues`)."
+  },
+  {
+   "file": "lean-causal/Causal/KBorelien.lean",
+   "old": "/-- **Minkowski space with spokes along a cone glues.** A chronological step",
+   "new": "/-- **Minkowski space with spokes along `A` glues** when `A` contains `c • z` for `z ∈ A`, `0 < c ≤ 1`:\na cone, or a ball centred at `0`. A chronological step"
+  },
+  {
+   "file": "lean-causal/Causal/KBorelien.lean",
+   "old": "steps along a subdivision of its radial segment. The hypothesis on `A` is needed: a point of a spoke\nwhich is not in `A` starts no spoke. -/",
+   "new": "steps along a subdivision of its radial segment. Not every `A` will do: a point of a spoke which is not\nin `A` starts no spoke, and `A = {1} ⊆ ℝ` does not glue. -/"
+  },
+  {
+   "file": "lean-causal/Causal/KBorelien.lean",
+   "old": "theorem spokesPrecausality_glues {A : Set E} (hA : ∀ z ∈ A, ∀ c : ℝ, 0 < c → c • z ∈ A) :",
+   "new": "theorem spokesPrecausality_glues {A : Set E} (hA : ∀ z ∈ A, ∀ c : ℝ, 0 < c → c ≤ 1 → c • z ∈ A) :"
+  },
+  {
+   "file": "lean-causal/Causal/KBorelien.lean",
+   "old": "refine ⟨rfl, rfl, hA a.2 hAa _ hpos, t n / t (n + 1),",
+   "new": "refine ⟨rfl, rfl, hA a.2 hAa _ hpos (htI (n + 1)).2, t n / t (n + 1),"
+  },
+  {
+   "file": "lean-causal/Causal/KBorelien.lean",
+   "old": "(spokesPrecausality_glues hA ⊤)",
+   "new": "(spokesPrecausality_glues (fun z hz c hc _ => hA z hz c hc) ⊤)"
+  },
+  {
+   "file": "lean-causal/Causal/GluingModels/ModelStatic.lean",
+   "old": "  spokesPrecausality_glues hA\n",
+   "new": "  spokesPrecausality_glues fun z hz c hc _ => hA z hz c hc\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-gluing-pre-static/Probe.lean",
+   "old": "glues := Causal.spokesPrecausality_glues hA",
+   "new": "glues := Causal.spokesPrecausality_glues fun z hz c hc _ => hA z hz c hc"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "`galileoCurvePre`, `twoWayLinePre`; 2026-12-23 |",
+   "new": "`galileoCurvePre`, `twoWayLinePre`; since T-abs-gluing-pre-static so have the static spacetimes and the metrics on ℝ^{1+n}: `staticPre`, `minkowskiPre`, `massivePre`, `cosmicStringPre`, `slopeConePre`, `LipschitzMetric.precausality`, `spokesPrecausality` (its lemma `spokesPrecausality_glues` asks that `c • z ∈ A` for `z ∈ A`, `0 < c ≤ 1`; a cone will do); 2026-12-23 |"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "`CurveOn.exists_const`, `CurveOn.imp`, `CurveOn.exists_of_transGen` (a chain of steps, once each step is realised).",
+   "new": "`CurveOn.exists_const`, `CurveOn.imp`, `CurveOn.exists_unit` (a curve over `[a, b]` run over `[0, 1]`), `CurveOn.exists_of_transGen` (a chain of steps, once each step is realised)."
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "with the curve-defined causality of `defi:causal_Ealpha`: absolutely minimal, push-up,",
+   "new": "with the curve-defined causality of `defi:causal_Ealpha`, built on `staticPre`, which glues (`staticPre_glues`): push-up,"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "(T-abs-gluing-pre-planes; the same), and the whole of step 2",
+   "new": "(T-abs-gluing-pre-planes; the same), its fifth, the 9 static spacetimes and metrics on ℝ^{1+n}\n(T-abs-gluing-pre-static; the same), and the whole of step 2"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "`LipschitzMetric.causality`. The last has gluing proved on M only\n(`Causal/PlainnessModels/Lorentzian.lean:185`) and needs it on every open set. The 28, by module:",
+   "new": "`LipschitzMetric.causality`. The last had gluing proved on M only; it has it on every open set since\nT-abs-gluing-pre-static (`LipschitzMetric.precausality_glues`). The 28, by module:"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "- `spokesCausality A` (`Causal/KBorelien.lean`) takes any set A, and gluing is proved for a cone.\n  The definition takes the cone hypothesis, or its general form becomes a precausality.\n",
+   "new": "- `spokesCausality A` (`Causal/KBorelien.lean`) takes any set A; `spokesPrecausality A` glues when A contains\n  c • z for z ∈ A, 0 < c ≤ 1, so for a cone (`spokesPrecausality_glues`), and not for A = {1} ⊆ ℝ\n  (`Probe.spokes_singleton_not_glues`, `campaign/T-abs-gluing-pre-static/Probe.lean`). In step 3 the\n  definition takes that hypothesis; the general form stays as `spokesPrecausality`.\n"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "the lowest modules, with no import cycle. The other sites are untested; the curve lemmas of the E₀\nport",
+   "new": "the lowest modules, with no import cycle. Groups 1 to 5 are done. In group 6 the curve lemmas of the E₀\nport"
+  },
+  {
+   "file": "lean-causal/docs/BARBOT.md",
+   "old": "(`Causal/Minkowski.lean:72`)",
+   "new": "(`Causal/Minkowski.lean`)"
+  },
+  {
+   "file": "lean-causal/docs/BARBOT-WAVE3.md",
+   "old": "`staticCausality.isTimeFunction_sub`, Static.lean:1189.",
+   "new": "`staticCausality.isTimeFunction_sub` (`Causal.Static`)."
+  },
+  {
+   "file": "lean-causal/docs/BARBOT-WAVE3.md",
+   "old": "(`CausalCurveIn.dist_le`, Static:1046).\n  Then use `tendsto_time_atTop/atBot` (:1069/:1094)",
+   "new": "(`CausalCurveIn.dist_le`, `Causal.Static`).\n  Then use `tendsto_time_atTop/atBot` (there too)"
+  },
+  {
+   "file": "lean-causal/docs/BARBOT-WAVE3.md",
+   "old": "(`inextensible_of_unbounded`, Static:1002)",
+   "new": "(`inextensible_of_unbounded`, `Causal.Static`)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "Causal/Model/EAlphaCauchy.lean:107–164,",
+   "new": "Causal/Model/EAlphaCauchy.lean:108–165,"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0371](entries/0371-the-two-way-line.md) | fact | The two-way line relates points of ℝ both ways and glues; relating any two points of U does not |",
+   "new": "| [0371](entries/0371-the-two-way-line.md) | fact | The two-way line relates points of ℝ both ways and glues; relating any two points of U does not |\n| [0372](entries/0372-paths-of-any-regularity-glue.md) | pattern | A causality given by paths of any regularity glues with no subdivision by hand |\n| [0373](entries/0373-spokes-glue-along-a-star-shaped-set.md) | fact | Spokes along A glue when A contains the shorter multiples of its points, not for every A |"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0372-paths-of-any-regularity-glue.md",
+   "content": "---\nid: 0372\ntitle: \"A causality given by paths of any regularity glues with no subdivision by hand\"\nkind: pattern\ncreated: 2026-12-23\n---\nModel: `LipschitzMetric.precausality_glues` (`Causal.PlainnessModels.LipschitzModel`), for Lipschitz and C¹ paths.\n\n- Show that a path is a `CurveOn fooPre.le`: continuity gives the parameter interval that stays in `N`, and the\n  restriction of the path gives the relation.\n- `CurveOn.exists_unit` runs it over `[0, 1]`; a degenerate path, `a = b`, goes through `CurveOn.exists_const`.\n- `CurveOn.exists_of_transGen` concatenates a chain; split a `ReflTransGen` with `reflTransGen_iff_eq_or_transGen`.\n- Then `Precausality.glues_of_curves`. See also kb/0369.\n- For ℝ × X no geodesic hypothesis is needed (`staticPre_glues`): `GeodesicSpace` serves the openness of `≪` only.\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0373-spokes-glue-along-a-star-shaped-set.md",
+   "content": "---\nid: 0373\ntitle: \"Spokes along A glue when A contains the shorter multiples of its points, not for every A\"\nkind: fact\ncreated: 2026-12-23\n---\n`spokesPrecausality_glues` (`Causal.KBorelien`) asks `c • z ∈ A` for `z ∈ A` and `0 < c ≤ 1`: a cone, or a ball centred at 0.\n\n- For `A = {1} ⊆ ℝ` it fails: only `(0, 1)` starts a spoke, so no chain passes from one member of a cover to the next\n  (`campaign/T-abs-gluing-pre-static/Probe.lean`).\n- That hypothesis is sufficient; it is not claimed to be necessary.\n"
+  }
+ ]
+}

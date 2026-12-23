@@ -20,7 +20,7 @@ generality gx needs: arbitrary dimension, no 2+1 specialisation.
 ## Conventions specific to this campaign
 
 - **Dimension.** Barbot's `𝐌ⁿ` has total dimension `n`. The library's `Minkowski d =
-  ℝ × EuclideanSpace ℝ (Fin d)` (`Causal/Minkowski.lean:72`) has `d` spatial dimensions: Barbot's
+  ℝ × EuclideanSpace ℝ (Fin d)` (`Causal/Minkowski.lean`) has `d` spatial dimensions: Barbot's
   `n` is `d + 1`. Every docstring says so once.
 - **Signature.** Barbot uses `(−,+,…,+)`; write `minkQ (t, x) = −t² + ‖x‖²`. Time orientation is the
   `t`-coordinate: `minkowski d` is `staticCausality`, so `le ⊤ p q ↔ ‖q.2 − p.2‖ ≤ q.1 − p.1`

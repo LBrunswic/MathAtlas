@@ -68,7 +68,7 @@ imports it.
 * **Timelike curves are future chronal curves**, timelike homotopies are
   `Causality.ChronalHomotopyOn`, future one-connectedness is `Causality.FutureOneConnected`
   (`Causal.TimelikeHomotopy`, Sbierski Def 2.13, `:380–386`): its reading, not a new one.
-* **`𝕄` is `Causal.minkowski n`** (`Causal/Minkowski.lean:76`), the static causality of
+* **`𝕄` is `Causal.minkowski n`** (`Causal.Minkowski`), the static causality of
   `ℝ × EuclideanSpace ℝ (Fin n)`, `≪` globally `‖Δx‖ < Δt` (`minkowski_lt_top_iff`).
 * **"The unique Lorentzian length maximising timelike geodesic" is the straight segment**
   `s ↦ λ(0) + s • (λ(1) − λ(0))`, as `:570` recalls; that it maximises the Lorentzian length is

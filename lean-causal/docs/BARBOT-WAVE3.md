@@ -71,7 +71,7 @@ theorem isAcausal_lgraph_iff  : (minkowski d).IsAcausal (lgraph f) ↔ IsStrictC
 theorem isTimeFunction_timeSub (hf : LipschitzWith 1 f) : (minkowski d).IsTimeFunction (timeSub f)
 ```
 
-`isTimeFunction_timeSub` is `staticCausality.isTimeFunction_sub`, Static.lean:1189.
+`isTimeFunction_timeSub` is `staticCausality.isTimeFunction_sub` (`Causal.Static`).
 
 ### B. Cauchy criteria in 𝐌ⁿ
 
@@ -87,10 +87,10 @@ theorem not_isCauchySurface_hyperboloid (hd : 0 < d) :
   ¬ (minkowski d).IsCauchySurface (lgraph fun x => √(1 + ‖x‖^2))     -- Rem 2.2
 ```
 
-- **The `c < 1` case.** Along a causal step `ΔT ≥ (1−c)Δt` (`CausalCurveIn.dist_le`, Static:1046).
-  Then use `tendsto_time_atTop/atBot` (:1069/:1094) after `Inextensible.reparam` (Cauchy:251), and
+- **The `c < 1` case.** Along a causal step `ΔT ≥ (1−c)Δt` (`CausalCurveIn.dist_le`, `Causal.Static`).
+  Then use `tendsto_time_atTop/atBot` (there too) after `Inextensible.reparam` (Cauchy:251), and
   conclude with `IsCauchyTimeFunction.isCauchySurface` (Geroch:227).
-- **Criterion, ⇒.** Null lines are inextensible (`inextensible_of_unbounded`, Static:1002).
+- **Criterion, ⇒.** Null lines are inextensible (`inextensible_of_unbounded`, `Causal.Static`).
 - **Criterion, ⇐.** Suppose `T∘c > 0` throughout. Then:
   1. `K := J⁻(c 0) ∩ {T ≥ 0}` is unbounded.
   2. Limits of the segments `[c(−n), c 0]` give a past causal ray inside `{T ≥ 0}`; compactness of

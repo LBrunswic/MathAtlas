@@ -27,7 +27,8 @@ theorems.
 
 * `minkowski n` is the causality of `ℝ × EuclideanSpace ℝ (Fin n)` by future causal and
   chronological curves in each open set; globally `p ≤ q ⟺ p.1 ≤ q.1 ∧ ‖q.2 − p.2‖² ≤ (q.1 − p.1)²`
-  (`minkowski_le_top_iff_sq`) and `p ≪ q ⟺ ‖q.2 − p.2‖ < q.1 − p.1`.
+  (`minkowski_le_top_iff_sq`) and `p ≪ q ⟺ ‖q.2 − p.2‖ < q.1 − p.1`. Its precausality is
+  `minkowskiPre n`, which glues (`minkowskiPre_glues`, an instance of `staticPre_glues`).
 * It is causal, causally arc-connected, absolutely minimal, has push-up in every open set, is
   tarentin with `Z^± = M`, strongly causal, globally hyperbolic; `Int J^±(p) = I^±(p)`
   (`lem:IJ_calc`'s identity, `Z^∓ = M`) and `J^±(p) = closure(I^±(p))` (`lem:densite_modele`
@@ -71,9 +72,18 @@ open Set TopologicalSpace Topology Filter Metric
 /-- Minkowski space `ℝ^{1,n}`: time and Euclidean space `ℝ^n`. -/
 abbrev Minkowski (n : ℕ) : Type := ℝ × EuclideanSpace ℝ (Fin n)
 
+/-- The precausality of Minkowski space `ℝ^{1,n}`. -/
+noncomputable abbrev minkowskiPre (n : ℕ) : Precausality (Minkowski n) :=
+  staticPre (EuclideanSpace ℝ (Fin n))
+
+/-- **Minkowski space glues** (`staticPre_glues`). -/
+theorem minkowskiPre_glues (n : ℕ) : (minkowskiPre n).Glues := staticPre_glues
+
 /-- **The causality of Minkowski space** `ℝ^{1,n}`: `x ≤_U y` (resp. `x ≪_U y`) iff a future
 causal (resp. chronological) curve joins them in `U` (`defi:causal_Ealpha`). -/
 noncomputable abbrev minkowski (n : ℕ) : Causality (Minkowski n) := staticCausality (EuclideanSpace ℝ (Fin n))
+
+theorem minkowski_toPrecausality (n : ℕ) : (minkowski n).toPrecausality = minkowskiPre n := rfl
 
 variable {n : ℕ} {p q : Minkowski n}
 

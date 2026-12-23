@@ -1,5 +1,6 @@
 import Causal.PlainnessModels.LorentzForm
 import Causal.CausallyPlainLocZ
+import Causal.GluingCurves
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.Thickening
 
@@ -25,7 +26,10 @@ No label is marked here: this is the coordinate model of « Lorentzian manifold 
   derivative future timelike at every point); `≤_U` is the reflexive-transitive closure of causal
   paths in `U`, `≪_U` the transitive closure of timelike paths in `U` (concatenation, as
   `ETT.tex:168` asks).
-* `LipschitzMetric.causality`: a library `Causality` (`≪_U` open in both variables, by
+* `LipschitzMetric.precausality`: these relations; it glues, i.e. is absolutely minimal on every open
+  set (`LipschitzMetric.precausality_glues`), since the paths are curves for them
+  (`IsCausalPath.curveOn`, `IsTimelikePath.curveOn`).
+* `LipschitzMetric.causality`, built on it: a library `Causality` (`≪_U` open in both variables, by
   perturbing the last or first timelike path, `IsTimelikePath.perturb`); local strong tarentinity
   in both directions (`locZplus`, `locZminus`), by segments along `T`.
 
@@ -202,13 +206,13 @@ theorem IsTimelikePath.perturb {O : Set (Minkowski n)} (hO : IsOpen O) {γ a b}
   · exact fun s hs => (key s hs).1
   · exact fun s hs => (key s hs).2
 
-/-! ### The causality -/
+/-! ### The precausality and its gluing -/
 
 variable (L)
 
-/-- **The causality of `L`**: `≤_U` by chains of causal paths in `U`, `≪_U` by chains of
-timelike paths in `U`. -/
-def causality : Causality (Minkowski n) where
+/-- The precausality of `L`: `≤_U` by chains of causal paths in `U`, `≪_U` by chains of timelike
+paths in `U`. -/
+def precausality : Precausality (Minkowski n) where
   le U x y := x ∈ U ∧ ReflTransGen (L.CausalStep U) x y
   lt U x y := TransGen (L.TimeStep U) x y
   le_mem_left h := h.1
@@ -234,6 +238,63 @@ def causality : Causality (Minkowski n) where
     refine h.mono fun a b hab => ?_
     obtain ⟨γ, s, t, hγ, h1, h2⟩ := hab
     exact ⟨γ, s, t, hγ.mono hVU, h1, h2⟩
+
+variable {L}
+
+/-- A causal path in `U` is a curve for `≤`. -/
+theorem IsCausalPath.curveOn {U : Opens (Minkowski n)} {γ : ℝ → Minkowski n} {a b : ℝ}
+    (hγ : L.IsCausalPath U γ a b) : CurveOn L.precausality.le U γ a b := by
+  obtain ⟨-, ⟨K, hK⟩, hmaps, hae⟩ := hγ
+  refine ⟨fun t ht => hmaps ht, fun t _ N _ htN => ?_⟩
+  obtain ⟨l, u, ⟨hl, hu⟩, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.1
+    (hK.continuous.continuousAt.preimage_mem_nhds (N.isOpen.mem_nhds htN))
+  refine ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => ?_⟩
+  have hN : MapsTo γ (Icc s s') (N : Set (Minkowski n)) := fun σ hσ =>
+    hlu ⟨h1.trans_le hσ.1, hσ.2.trans_lt h3⟩
+  refine ⟨hN ⟨le_rfl, h2.le⟩, ReflTransGen.single ⟨γ, s, s', ⟨h2.le, ⟨K, hK⟩, hN, ?_⟩, rfl, rfl⟩⟩
+  filter_upwards [hae] with σ hσ hσ'
+  exact hσ ⟨hs.1.trans_lt hσ'.1, hσ'.2.trans_le hs'.2⟩
+
+/-- A timelike path in `U` is a curve for `≪`. -/
+theorem IsTimelikePath.curveOn {U : Opens (Minkowski n)} {γ : ℝ → Minkowski n} {a b : ℝ}
+    (hγ : L.IsTimelikePath U γ a b) : CurveOn L.precausality.lt U γ a b := by
+  obtain ⟨-, γ', h1, h2, h3, h4⟩ := hγ
+  refine ⟨fun t ht => h3 ht, fun t ht N _ htN => ?_⟩
+  obtain ⟨l, u, ⟨hl, hu⟩, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.1
+    ((h2 t ht).continuousAt.preimage_mem_nhds (N.isOpen.mem_nhds htN))
+  refine ⟨l, u, hl, hu, fun s hs s' hs' hls hss hsu => ?_⟩
+  have hI : Icc s s' ⊆ Icc a b := Icc_subset_Icc hs.1 hs'.2
+  exact TransGen.single ⟨γ, s, s', ⟨hss, γ', h1.mono hI, fun σ hσ => h2 σ (hI hσ),
+    fun σ hσ => hlu ⟨hls.trans_le hσ.1, hσ.2.trans_lt hsu⟩, fun σ hσ => h4 σ (hI hσ)⟩, rfl, rfl⟩
+
+variable (L)
+
+/-- **The causality of a locally Lipschitz Lorentzian metric glues**
+(`Precausality.glues_of_curves`): it is absolutely minimal on every open set. The paths are the
+curves. -/
+theorem precausality_glues : L.precausality.Glues := by
+  refine L.precausality.glues_of_curves (fun U x y h => ?_) fun U x y h => ?_
+  · obtain ⟨hx, h⟩ := h
+    have hconst : ∀ z ∈ U, ∃ c : ℝ → Minkowski n,
+        CurveOn L.precausality.le U c 0 1 ∧ c 0 = z ∧ c 1 = z := fun z hz =>
+      CurveOn.exists_const (fun _ => L.precausality.le_refl) hz
+    rcases reflTransGen_iff_eq_or_transGen.1 h with rfl | h
+    · exact hconst _ hx
+    refine CurveOn.exists_of_transGen L.precausality.isRelFamily_le ?_ h
+    rintro _ _ ⟨γ, a, b, hγ, rfl, rfl⟩
+    rcases hγ.1.eq_or_lt with rfl | hab
+    · exact hconst _ (hγ.2.2.1 ⟨le_rfl, le_rfl⟩)
+    · exact hγ.curveOn.exists_unit hab
+  · refine CurveOn.exists_of_transGen L.precausality.isRelFamily_lt ?_ h
+    rintro _ _ ⟨γ, a, b, hγ, rfl, rfl⟩
+    exact hγ.curveOn.exists_unit hγ.1
+
+/-! ### The causality -/
+
+/-- **The causality of `L`**: `≤_U` by chains of causal paths in `U`, `≪_U` by chains of
+timelike paths in `U`. -/
+def causality : Causality (Minkowski n) where
+  toPrecausality := L.precausality
   le_of_lt {U x y} h := by
     refine ⟨?_, ?_⟩
     · obtain ⟨c, ⟨γ, a, b, hγ, rfl, -⟩, -⟩ := TransGen.head'_iff.1 h
@@ -285,6 +346,8 @@ def causality : Causality (Minkowski n) where
     · show γ b + (b / (b - a) + -1 / (b - a) * b) • (z - γ a) = γ b
       have : b / (b - a) + -1 / (b - a) * b = 0 := by field_simp; ring
       rw [this, zero_smul, add_zero]
+
+theorem causality_toPrecausality : L.causality.toPrecausality = L.precausality := rfl
 
 variable {L}
 
