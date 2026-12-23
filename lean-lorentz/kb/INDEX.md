@@ -50,3 +50,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0042](entries/0042-the-restart-for-a-quasilinear-equation.md) | pattern | The restart for a quasilinear equation, and a region that does not contain the Cauchy surface |
 | [0043](entries/0043-one-timelike-curve-and-achronal-surfaces.md) | pattern | Arguments with one timelike curve, and an achronal surface that is not acausal |
 | [0044](entries/0044-local-uniqueness-and-the-printed-uniqueness-theorems.md) | pattern | Local uniqueness in a region, the printed uniqueness theorems, and two developments that differ |
+| [0045](entries/0045-the-born-infeld-scalar.md) | pattern | The Born–Infeld scalar in 1+1 dimensions: the hodograph map and its solutions |
