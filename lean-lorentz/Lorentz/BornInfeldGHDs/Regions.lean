@@ -15,7 +15,7 @@ radius `r` and `< 1` outside, `φ'² > 0` on `(-r, r)` and nonincreasing on `[0,
   point; one through a point of `V_b`, to its right. So `ρ ↦ F(ρ; η)` is strictly increasing there and `Ψ` is injective.
 * Step 3. `regionA`, `regionB`: `V_a` and `V_b` as printed, `:659–661`, `:682–684`. `IsBump.isGHDRegion_regionA`, `isGHDRegion_regionB`: for all `T` large they are past
   sets that contain `x⁰ ∘ Ψ = -T`, with `Ψ` injective.
-* Step 4. `IsBump.exists_crossing`: `p ∈ V_a`, `q ∈ V_b`, `p ≠ q`, `Ψ(p) = Ψ(q)`.
+* Step 4. `IsBump.exists_crossing`: `p ∈ V_a`, `q ∈ V_b`, `p ≠ q`, `Ψ(p) = Ψ(q)`. `IsBump.exists_crossing_lt`: the same at a level as near to `η_min` as one likes.
 
 **The constant `ρ₀`** of `:645`: any `ρ₀ ≥ r + ∫ φ'²` is large enough, since `ρ - ∫ φ'² ≤ F(ρ; η) ≤ ρ`. No bound of `F'` is used.
 
@@ -439,15 +439,18 @@ theorem isGHDRegion_regionB (hT : r < T) (hT' : (∫ s, deriv φ s ^ 2) - eta φ
 
 /-! ### Step 4: a point with two preimages -/
 
-/-- **Step 4** (`ghd_02_19.tex:702–723`): a point of `V_a` and a point of `V_b`, distinct, with the same image by `Ψ`. They are on a level set `η = η_min + ε`, on
-the two sides of the circle. -/
-theorem exists_crossing (ρ₀ : ℝ) : ∃ p ∈ regionA φ r c ρ₀, ∃ q ∈ regionB φ r c, p ≠ q ∧ hodograph φ φ p = hodograph φ φ q := by
+/-- **Step 4 of the paper's proof, at a level `η < η_min + ε`** (`ghd_02_19.tex:702–723`): a point of `V_a` with `σ < σ_c` and a point of `V_b`, distinct, with the same image. They are on a level set of
+`η`, on the two sides of the circle. -/
+theorem exists_crossing_lt (ρ₀ : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ p ∈ regionA φ r c ρ₀, ∃ q ∈ regionB φ r c, p.2 < c.2 ∧ eta φ q < eta φ c + ε ∧ p ≠ q ∧
+    hodograph φ φ p = hodograph φ φ q := by
   obtain ⟨hc1, hc2, hc3, ha, hm⟩ := h.contact_facts hc
   have hr := h.pos
   -- the level `η`
   have e1 : etaArc φ r c.1 < etaArc φ r 0 := ha ⟨by linarith, hc1.1.le⟩ ⟨by linarith [hc1.1], le_rfl⟩ hc1.1
   have e2 : etaArc φ r c.1 < etaArc φ r r := hm ⟨le_rfl, hc1.2.le⟩ ⟨hc1.2.le, le_rfl⟩ hc1.2
-  obtain ⟨η, hη, hη'⟩ := exists_between (lt_min e1 e2)
+  have e3 : etaArc φ r c.1 < eta φ c + ε := by rw [h.etaArc_contact hc]; linarith
+  obtain ⟨η, hη, hη''⟩ := exists_between (lt_min (lt_min e1 e2) e3)
+  obtain ⟨hη', hηε⟩ := lt_min_iff.1 hη''
   obtain ⟨hη0, hηr⟩ := lt_min_iff.1 hη'
   -- where it enters and leaves the disc
   obtain ⟨ρe, hρe, hee⟩ := intermediate_value_Ioo' hc1.1.le h.continuous_etaArc.continuousOn (show η ∈ Ioo _ _ from ⟨hη, hη0⟩)
@@ -494,14 +497,14 @@ theorem exists_crossing (ρ₀ : ℝ) : ∃ p ∈ regionA φ r c ρ₀, ∃ q �
     refine ⟨x, lt_of_le_of_ne hx.1 fun h2 ↦ ?_, hx'⟩
     rw [← h2] at hx'; exact hF₁.ne hx'
   have hx₂ : ρl < x₂ := hx₂
-  refine ⟨(x₁, y x₁), .inl (.inr ⟨⟨⟨hx₁.1, hx₁.2.trans hρe.2⟩, ?_⟩, ?_⟩), (x₂, y x₂), ?_, ?_, ?_⟩
-  · refine hbelow x₁ ⟨hx₁.1, by linarith [hx₁.2, hρe.2, hc1.2]⟩ ?_
-    rw [← hee]
-    exact ha ⟨by linarith [hx₁.1], by linarith [hx₁.2, hρe.2]⟩ ⟨by linarith [hρe.1], hρe.2.le⟩ hx₁.2
-  · change y x₁ < c.2
+  have hyc : y x₁ < c.2 := by
     have h1 := harc ρe
     have h2 : √(r ^ 2 - c.1 ^ 2) < √(r ^ 2 - ρe ^ 2) := Real.sqrt_lt_sqrt (by nlinarith [hc1.1, hc1.2]) (by nlinarith [hρe.1, hρe.2])
     linarith [ymono hx₁.2.le]
+  refine ⟨(x₁, y x₁), .inl (.inr ⟨⟨⟨hx₁.1, hx₁.2.trans hρe.2⟩, ?_⟩, hyc⟩), (x₂, y x₂), ?_, hyc, by rwa [hyη], ?_, ?_⟩
+  · refine hbelow x₁ ⟨hx₁.1, by linarith [hx₁.2, hρe.2, hc1.2]⟩ ?_
+    rw [← hee]
+    exact ha ⟨by linarith [hx₁.1], by linarith [hx₁.2, hρe.2]⟩ ⟨by linarith [hρe.1], hρe.2.le⟩ hx₁.2
   · rcases lt_or_ge r x₂ with h1 | h1
     · exact .inl (.inr h1)
     · have h3 : c.1 < x₂ := hρl.1.trans hx₂
@@ -521,6 +524,12 @@ theorem exists_crossing (ρ₀ : ℝ) : ∃ p ∈ regionA φ r c ρ₀, ∃ q �
   · refine Prod.ext ?_ ?_
     · rw [hodograph_fst_eq, hodograph_fst_eq, hyη, hyη]; exact hF₂.symm
     · rw [hodograph_snd_eq, hodograph_snd_eq, hyη, hyη]
+
+/-- **Step 4** (`ghd_02_19.tex:702–723`): a point of `V_a` and a point of `V_b`, distinct, with the same image by `Ψ`. They are on a level set `η = η_min + ε`, on
+the two sides of the circle. -/
+theorem exists_crossing (ρ₀ : ℝ) : ∃ p ∈ regionA φ r c ρ₀, ∃ q ∈ regionB φ r c, p ≠ q ∧ hodograph φ φ p = hodograph φ φ q := by
+  obtain ⟨p, hp, q, hq, -, -, he⟩ := h.exists_crossing_lt hc ρ₀ one_pos
+  exact ⟨p, hp, q, hq, he⟩
 
 end IsBump
 

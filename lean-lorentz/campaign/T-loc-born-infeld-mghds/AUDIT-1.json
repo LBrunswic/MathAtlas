@@ -1,0 +1,267 @@
+{
+ "target": "T-loc-born-infeld-mghds",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Every sentence of the remark is in the statement, for the paper's own two developments. The mark can be placed; `graduation` places it. The findings are texts and two repeated proofs.",
+ "labels": [
+  {
+   "label": "ersrem:note_two_ghds_constructed",
+   "statement": "Remark 3.56",
+   "tex_lines": [
+    731,
+    733
+   ],
+   "declaration": "Lorentz.Quasilinear.BornInfeld.ers_remark_mghds",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean",
+   "faithful": true,
+   "marked_correctly": true,
+   "recommendation": "mark",
+   "notes": "Not marked in the files handed over.",
+   "clauses": {
+    "the two GHDs constructed in the proof": "U_a = Ψ(V_a), U_b = Ψ(V_b), V_a and V_b as printed, φ' = a e^{-x²}, data on {x⁰ = -T}, every a > 1, every c > 0, ρ₀ ≥ r₀ + ∫φ'², T large; one datum D. ers_remark_mghds_zero: on {x⁰ = 0}. The parameters are those of the construction, with an instance (Probe.lean).",
+    "are not maximal": "extendible_a, extendible_b: not IsMaximalGHD (:1094), and a GHD on a strictly larger connected domain, equal on the smaller one (:117).",
+    "an application of Zorn's Lemma … a MGHD which contains Φ_a": "exists_maximal_a: IsMaximalGHD, U_a ≤ W, the same function on U_a, W connected.",
+    "in the same way … Φ_b": "exists_maximal_b.",
+    "clearly distinct": "distinct: for every maximal one that contains Φ_a and every one that contains Φ_b, not for one choice only; different domains, and different values at a common point.",
+    "infinitely many distinct MGHDs of the constructed initial data": "infinitely_many: a sequence for the same D, two by two with different domains and different at a common point; MaximalFacts.infinite."
+   }
+  }
+ ],
+ "checks": {
+  "maximal": "WaveData.IsMaximalGHD is :1094, with the GHDs of the same data for the same equation. :117 is equivalent (isMaximalGHD_iff_not_extendible): a GHD on a larger domain is equal to the first on the smaller one, by Theorem 4.64.",
+  "zorn": "The order is inclusion with equality of the functions; the set is that of the GHDs that extend (U, u). A chain has compatible functions, and its union is a GHD by IsGHD.iSup. Only there are « subluminal » and « S acausal for m » used. For a chain less is enough, by hand: of two members one contains the other, so S is a Cauchy surface of the intersection. The maximal element of the set is maximal among all GHDs, by :117. Its global hyperbolicity is part of the statement.",
+  "family_by_hand": "V(τ, δ) = {points of V_a with σ < τ or ρ > ρ₀} ∪ {points of V_b with η < η_min + δ}. Past set: V_a, V_b are; to the past σ and η do not increase and ρ does not decrease. Injectivity of Ψ: two points with one image are on one level η. Below η_min, or with ρ > ρ₀, the left point is in V_b too, where Ψ is injective. Else the left point has σ < τ < σ_c, hence ρ ≤ ρ_c - (σ_c - τ)/M, M = sup φ'²; F(·; η_min) is strictly increasing, F does not increase with η and decreases at most by M(η - η_min); so F(left) < F(right) for η < η_min + δ, M δ the gap of F(·; η_min). Globally hyperbolic: IsGHDRegion, the curve x⁰ ∘ Ψ = -T being in {σ < -r₀} ∪ {ρ > ρ₀}, with one T for all n.",
+  "crossing_levels": "For (τ_n, δ_n) there is a crossing at a level in (η_min, η_min + δ_n): p on the left, before the disc, with σ(p) < σ_c, q on the right, after it. τ_{n+1} is between max(σ(p), τ_n) and σ_c. For m > n, p is in V(τ_m, δ_m) and q in V(τ_n, δ_n). φ increasing gives different values at Ψ(p).",
+  "maximal_extensions_differ": "An extension of the m-th member and one of the n-th keep these two values at Ψ(p), a common point. Were the domains equal, Theorem 4.64 would make the functions equal, the domain being connected.",
+  "connected_domains": "In every field: the given ones, the larger ones, the maximal ones (IsGHD.isPreconnected_domain, S connected).",
+  "existence_only": "The maximal developments and the sequence of them come from choice; nothing describes them, and SCOPE says it. The non-maximality and the family of GHDs are explicit regions, δ_n and τ_n being chosen.",
+  "factoring": "Now. exists_developments contains exists_two_developments, exists_crossing_lt contains exists_crossing. `graduation` moves the two general lemmas to Lorentz.BornInfeldGHDs and makes the strict ones three-line corollaries, same statements: about 100 lines fewer. The strict modules that depend on them compile unchanged.",
+  "duplicates": "No other. Causal.exists_isMaximalDevelopment is the abstract form, without global hyperbolicity: said in the docstring.",
+  "unsaid": "The infinite family and the union of a chain are steps left to the reader (« We leave the details to the reader »), not findings. The REPORT listed them among the findings; reworded. No paper_findings in the curation row.",
+  "scope": "git status: the four files and the campaign directory; the rest is other targets'."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the four files, exit 0; Probe.lean gives probe.log, 13 declarations. After edits and graduation, in a private copy of the present tree (T-loc-born-infeld-cutoff graduated): BornInfeldGHDs, BornInfeldCutoff and BornInfeldMghds, all files, under their strict names, exit 0, the same probe.log. tools/binder.py check passes, curation.toml parses. No package build."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean, SCOPE",
+   "what": "« The infinite family is not in the paper » is not right: the introduction (:258) names one, heuristically, the discontinuity placed at any point between A and B.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/{Zorn,Regions}.lean",
+   "what": "No checklist, no SCOPE; where « subluminal » and « acausal » enter is not said.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-born-infeld-mghds/REPORT.json",
+   "what": "Steps left to the reader are listed as findings.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/{Regions,Theorems}.lean",
+   "what": "Two strict proofs repeated (83 and 36 lines).",
+   "fix": "graduation"
+  }
+ ],
+ "lean_by_the_auditor": [
+  "The three-line proofs of IsBump.exists_crossing and IsGHDRegion.exists_two_developments from the closer's general lemmas, which are moved word for word. No statement is changed."
+ ],
+ "order": "edits; graduation (in the order of the list, paths before the move); new_files; moves; Probe.lean again; tools/binder.py check; tools/ledger_curate.py --paper papers/ers-predictability. The INDEX anchor is the line 0081, in the tree now. graduation edits two strict files of Lorentz/BornInfeldGHDs, so BornInfeldGHDs and BornInfeldCutoff are rebuilt. Set the target's status to done.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean",
+   "old": "* The infinite family is not in the paper. It is made of",
+   "new": "* The infinite family is not constructed in the paper. The remark leaves it to the reader; the introduction (`:258`) says that the discontinuity may be placed at any point between two\n  points `A` and `B`, which gives infinitely many solutions, without a construction. The family here is made of"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Zorn.lean",
+   "old": "globally\nhyperbolic, and maximal among those that are.\n",
+   "new": "globally\nhyperbolic, and maximal among those that are.\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| the Born–Infeld equation, `c = 1`, data on `{x⁰ = -T}` | ⚠ weakened: any subluminal (4.61), any connected `S` acausal for Minkowski's metric |\n| a GHD, a MGHD (`:115`, `:1094`) | ✓ `WaveData.IsGHD`, `WaveData.IsMaximalGHD` |\n\n## SCOPE (disclosed)\n\n* That the equation is subluminal and `S` acausal is used only for the union of a chain. By hand, less is enough for a chain: of two members one contains the other, so their intersection\n  has the Cauchy surface `S`. This is not here.\n* Existence only: no maximal development is described, and nothing is said on their number.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Regions.lean",
+   "old": "`τ_{n+1}` being chosen above the `σ` of its left point.\n",
+   "new": "`τ_{n+1}` being chosen above the `σ` of its left point.\n\n## SCOPE (disclosed)\n\n* For any profile with the properties `IsBump`, not for the Gaussian only. That the solutions differ at a crossing needs `φ` increasing (`hodographSolution_ne`) and is in `Theorems`.\n* The regions are not maximal, and no maximal region is described.\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-mghds/REPORT.json",
+   "old": "\"The paper leaves the infinite family to the reader. The one used:",
+   "new": "\"No finding, a construction: the paper leaves the infinite family to the reader. The one used:"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-mghds/REPORT.json",
+   "old": "\"Not maximal: V_a is enlarged",
+   "new": "\"No finding, a construction: V_a and V_b are not maximal; V_a is enlarged"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-mghds/REPORT.json",
+   "old": "\"Zorn's lemma: that the union of a chain of GHDs is a GHD (S Cauchy, and global hyperbolicity) is not argued in the paper. It is true here, WaveData.IsGHD.iSup:",
+   "new": "\"No finding, a step left to the reader: the union of a chain of GHDs is a GHD (S Cauchy, and global hyperbolicity). In Lean, WaveData.IsGHD.iSup:"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/BornInfeldGHDs/Development.lean",
+   "old": "/-- **Two regions give two globally hyperbolic developments of the same data**, for the subluminal equation, `c > 0`. The domains are `Ψ(V_a)` and `Ψ(V_b)`, in\nthe coordinates `(x⁰, x¹)`; the solutions are those of Theorem 3.22, (3.21). -/\ntheorem IsGHDRegion.exists_two_developments (h : IsProfile Φ₁ Φ₂) {Va Vb : Opens (ℝ × ℝ)} (ha : IsGHDRegion Φ₁ Φ₂ t Va)\n    (hb : IsGHDRegion Φ₁ Φ₂ t Vb) (hc : 0 < c) : ∃ (D : WaveData (biForm c) ℝ ℝ) (Ua Ub : Opens (ℝ × ℝ)),\n      D.surface = {x | x.1 = t} ∧ (Ua : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' Va ∧ (Ub : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' Vb ∧\n      D.IsGHD (fun _ _ ↦ 0) Ua (hodographSolution Φ₁ Φ₂ Va) ∧ D.IsGHD (fun _ _ ↦ 0) Ub (hodographSolution Φ₁ Φ₂ Vb) := by\n  have himg : ∀ {V U : Opens (ℝ × ℝ)}, IsDiffeoOn (hodograph Φ₁ Φ₂) V U → (inMink U : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' V := fun hd ↦ by\n    ext x\n    exact ⟨fun hx ↦ exists_hodographPt_eq hd hx, by rintro ⟨p, hp, rfl⟩; exact mem_inMink_hodographPt hd hp⟩\n  obtain ⟨Ua, hda, hUa⟩ := ha.exists_isDiffeoOn h\n  obtain ⟨Ub, hdb, hUb⟩ := hb.exists_isDiffeoOn h\n  have hsa := h.ers_theorem_3_22 hda hc.ne'\n  have hsb := h.ers_theorem_3_22 hdb hc.ne'\n  set D := sliceData hc t hsa hUa with hD\n  have hsurf : D.surface = {x | x.1 = t} := sliceData_surface hc t hsa hUa\n  -- a solution with the data on such a region is a development\n  have key : ∀ {V U : Opens (ℝ × ℝ)} (_ : IsGHDRegion Φ₁ Φ₂ t V) (hd : IsDiffeoOn (hodograph Φ₁ Φ₂) V U) (_ : {x : ℝ × ℝ | x.1 = t} ⊆ inMink U)\n      (_ : D.HasData (inMink U) (hodographSolution Φ₁ Φ₂ V)), D.IsGHD (fun _ _ ↦ 0) (inMink U) (hodographSolution Φ₁ Φ₂ V) := by\n    intro V U hV hd hU hdata\n    obtain ⟨τ, -⟩ := h.exists_isStandard hd hd.isHodographSolution hc.ne'\n    obtain ⟨g1, -, g3⟩ := hV.globallyHyperbolic h hd hd.isHodographSolution hc τ\n    exact ⟨⟨h.ers_theorem_3_22 hd hc.ne', hdata⟩, by rw [hsurf]; exact hU, h.isHyperbolicOn hd hd.isHodographSolution hc.ne', τ, g1, by\n      rw [hsurf]; exact g3⟩\n  refine ⟨D, inMink Ua, inMink Ub, hsurf, himg hda, himg hdb, key ha hda hUa fun _ _ ↦ ⟨rfl, rfl⟩, key hb hdb hUb fun s _ ↦ ?_⟩\n  -- the two solutions have the same data: one common preimage\n  obtain ⟨p, hp⟩ := h.surjective_hodograph (nullCoord (sliceEmb t s))\n  have h1 : hodographPt Φ₁ Φ₂ p = sliceEmb t s := by rw [hodographPt, hp, nullCoord.symm_apply_apply]\n  have h2 : (hodographPt Φ₁ Φ₂ p).1 = t := by rw [h1]; rfl\n  have hpa := ha.level p h2\n  have hpb := hb.level p h2\n  change hodographSolution Φ₁ Φ₂ Vb (sliceEmb t s) = hodographSolution Φ₁ Φ₂ Va (sliceEmb t s) ∧\n    fderiv ℝ (hodographSolution Φ₁ Φ₂ Vb) (sliceEmb t s) = fderiv ℝ (hodographSolution Φ₁ Φ₂ Va) (sliceEmb t s)\n  rw [← h1, hda.isHodographSolution p hpa, hdb.isHodographSolution p hpb, h.fderiv_solution hda hda.isHodographSolution hpa,\n    h.fderiv_solution hdb hdb.isHodographSolution hpb]\n  exact ⟨rfl, rfl⟩\n\n",
+   "new": "/-- **One datum for all the regions**: there is a datum on `{x⁰ = t}` of which every region gives a globally hyperbolic development, on a connected domain. -/\ntheorem IsGHDRegion.exists_developments (h : IsProfile Φ₁ Φ₂) (hc : 0 < c) {V₀ : Opens (ℝ × ℝ)} (h₀ : IsGHDRegion Φ₁ Φ₂ t V₀) :\n    ∃ D : WaveData (biForm c) ℝ ℝ, D.surface = {x | x.1 = t} ∧ ∀ V : Opens (ℝ × ℝ), IsGHDRegion Φ₁ Φ₂ t V → ∃ U : Opens (ℝ × ℝ),\n      (U : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' V ∧ IsConnected (U : Set (ℝ × ℝ)) ∧ D.IsGHD (fun _ _ ↦ 0) U (hodographSolution Φ₁ Φ₂ V) := by\n  obtain ⟨U₀, hd₀, hU₀⟩ := h₀.exists_isDiffeoOn h\n  have hs₀ := h.ers_theorem_3_22 hd₀ hc.ne'\n  set D := sliceData hc t hs₀ hU₀ with hD\n  have hsurf : D.surface = {x | x.1 = t} := sliceData_surface hc t hs₀ hU₀\n  refine ⟨D, hsurf, fun V hV ↦ ?_⟩\n  obtain ⟨U, hd, hU⟩ := hV.exists_isDiffeoOn h\n  have himg : (inMink U : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' V := by\n    ext x\n    exact ⟨fun hx ↦ exists_hodographPt_eq hd hx, by rintro ⟨p, hp, rfl⟩; exact mem_inMink_hodographPt hd hp⟩\n  have hdata : D.HasData (inMink U) (hodographSolution Φ₁ Φ₂ V) := fun s _ ↦ by\n    obtain ⟨p, hp⟩ := h.surjective_hodograph (nullCoord (sliceEmb t s))\n    have h1 : hodographPt Φ₁ Φ₂ p = sliceEmb t s := by rw [hodographPt, hp, nullCoord.symm_apply_apply]\n    have h2 : (hodographPt Φ₁ Φ₂ p).1 = t := by rw [h1]; rfl\n    have hp₀ := h₀.level p h2\n    have hpV := hV.level p h2\n    change hodographSolution Φ₁ Φ₂ V (sliceEmb t s) = hodographSolution Φ₁ Φ₂ V₀ (sliceEmb t s) ∧\n      fderiv ℝ (hodographSolution Φ₁ Φ₂ V) (sliceEmb t s) = fderiv ℝ (hodographSolution Φ₁ Φ₂ V₀) (sliceEmb t s)\n    rw [← h1, hd₀.isHodographSolution p hp₀, hd.isHodographSolution p hpV, h.fderiv_solution hd₀ hd₀.isHodographSolution hp₀,\n      h.fderiv_solution hd hd.isHodographSolution hpV]\n    exact ⟨rfl, rfl⟩\n  obtain ⟨τ, -⟩ := h.exists_isStandard hd hd.isHodographSolution hc.ne'\n  obtain ⟨g1, -, g3⟩ := hV.globallyHyperbolic h hd hd.isHodographSolution hc τ\n  refine ⟨inMink U, himg, ⟨⟨(t, 0), hU rfl⟩, ?_⟩, ⟨h.ers_theorem_3_22 hd hc.ne', hdata⟩, by rw [hsurf]; exact hU, h.isHyperbolicOn hd hd.isHodographSolution hc.ne', τ, g1, by\n    rw [hsurf]; exact g3⟩\n  rw [himg]\n  exact hV.past.isPreconnected.image _ h.contDiff_hodographPt.continuous.continuousOn\n\n/-- **Two regions give two globally hyperbolic developments of the same data**, for the subluminal equation, `c > 0`. The domains are `Ψ(V_a)` and `Ψ(V_b)`, in\nthe coordinates `(x⁰, x¹)`; the solutions are those of Theorem 3.22, (3.21). -/\ntheorem IsGHDRegion.exists_two_developments (h : IsProfile Φ₁ Φ₂) {Va Vb : Opens (ℝ × ℝ)} (ha : IsGHDRegion Φ₁ Φ₂ t Va)\n    (hb : IsGHDRegion Φ₁ Φ₂ t Vb) (hc : 0 < c) : ∃ (D : WaveData (biForm c) ℝ ℝ) (Ua Ub : Opens (ℝ × ℝ)),\n      D.surface = {x | x.1 = t} ∧ (Ua : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' Va ∧ (Ub : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' Vb ∧\n      D.IsGHD (fun _ _ ↦ 0) Ua (hodographSolution Φ₁ Φ₂ Va) ∧ D.IsGHD (fun _ _ ↦ 0) Ub (hodographSolution Φ₁ Φ₂ Vb) := by\n  obtain ⟨D, hS, H⟩ := ha.exists_developments h hc\n  obtain ⟨Ua, a1, -, a2⟩ := H Va ha\n  obtain ⟨Ub, b1, -, b2⟩ := H Vb hb\n  exact ⟨D, Ua, Ub, hS, a1, b1, a2, b2⟩\n\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/BornInfeldGHDs/Development.lean",
+   "old": "* `IsGHDRegion.exists_two_developments`: two such regions `V_a`, `V_b` give two",
+   "new": "* `IsGHDRegion.exists_developments`: one datum of which every such region gives a development, on a connected domain.\n* `IsGHDRegion.exists_two_developments`: two such regions `V_a`, `V_b` give two"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/BornInfeldGHDs/Regions.lean",
+   "old": "/-- **Step 4** (`ghd_02_19.tex:702–723`): a point of `V_a` and a point of `V_b`, distinct, with the same image by `Ψ`. They are on a level set `η = η_min + ε`, on\nthe two sides of the circle. -/\ntheorem exists_crossing (ρ₀ : ℝ) : ∃ p ∈ regionA φ r c ρ₀, ∃ q ∈ regionB φ r c, p ≠ q ∧ hodograph φ φ p = hodograph φ φ q := by\n  obtain ⟨hc1, hc2, hc3, ha, hm⟩ := h.contact_facts hc\n  have hr := h.pos\n  -- the level `η`\n  have e1 : etaArc φ r c.1 < etaArc φ r 0 := ha ⟨by linarith, hc1.1.le⟩ ⟨by linarith [hc1.1], le_rfl⟩ hc1.1\n  have e2 : etaArc φ r c.1 < etaArc φ r r := hm ⟨le_rfl, hc1.2.le⟩ ⟨hc1.2.le, le_rfl⟩ hc1.2\n  obtain ⟨η, hη, hη'⟩ := exists_between (lt_min e1 e2)\n  obtain ⟨hη0, hηr⟩ := lt_min_iff.1 hη'\n  -- where it enters and leaves the disc\n  obtain ⟨ρe, hρe, hee⟩ := intermediate_value_Ioo' hc1.1.le h.continuous_etaArc.continuousOn (show η ∈ Ioo _ _ from ⟨hη, hη0⟩)\n  obtain ⟨ρl, hρl, hel⟩ := intermediate_value_Ioo hc1.2.le h.continuous_etaArc.continuousOn (show η ∈ Ioo _ _ from ⟨hη, hηr⟩)\n  set y : ℝ → ℝ := fun x ↦ η - rightTail φ x with hy\n  have hyη : ∀ x, eta φ (x, y x) = η := fun x ↦ by simp [eta, hy]\n  have ymono : Monotone y := fun a b hab ↦ sub_le_sub_left (h.rightTail_anti hab) η\n  have yr : y r < 0 := by\n    have : etaArc φ r r = rightTail φ r := by simp [etaArc]\n    simp only [hy]; linarith\n  have harc : ∀ x, y x - -√(r ^ 2 - x ^ 2) = η - etaArc φ r x := fun x ↦ by simp only [hy, etaArc]; ring\n  have hsq : ∀ x ∈ Ioo 0 r, √(r ^ 2 - x ^ 2) ^ 2 = r ^ 2 - x ^ 2 := fun x hx ↦ Real.sq_sqrt (by nlinarith [hx.1, hx.2])\n  -- outside, below the lower half of the circle\n  have hbelow : ∀ x ∈ Ioo 0 r, η < etaArc φ r x → r ^ 2 < x ^ 2 + y x ^ 2 := fun x hx h1 ↦ by\n    have h2 := harc x\n    nlinarith [hsq x hx, Real.sqrt_nonneg (r ^ 2 - x ^ 2)]\n  -- `F` decreases between the two\n  have hdec : xiAlong φ η ρl < xiAlong φ η ρe := by\n    refine h.strictAntiOn_xiAlong (convex_Icc ρe ρl) (fun x hx ↦ ?_) (left_mem_Icc.2 (hρe.2.trans hρl.1).le) (right_mem_Icc.2 (hρe.2.trans hρl.1).le)\n      (hρe.2.trans hρl.1)\n    rw [interior_Icc] at hx\n    have hx' : x ∈ Ioo 0 r := ⟨hρe.1.trans hx.1, hx.2.trans hρl.2⟩\n    have h1 : etaArc φ r x < η := by\n      rcases le_total x c.1 with h2 | h2\n      · rw [← hee]; exact ha ⟨by linarith [hρe.1], hρe.2.le⟩ ⟨by linarith [hx'.1], h2⟩ hx.1\n      · rw [← hel]; exact hm ⟨h2, hx'.2.le⟩ ⟨hρl.1.le, hρl.2.le⟩ hx.2\n    have h2 := harc x\n    have h3 : y x < 0 := (ymono hx'.2.le).trans_lt yr\n    change x ^ 2 + y x ^ 2 < r ^ 2\n    nlinarith [hsq x hx', Real.sqrt_nonneg (r ^ 2 - x ^ 2)]\n  -- a point just before the entry\n  obtain ⟨x₁, hx₁, hF₁⟩ : ∃ x₁ ∈ Ioo 0 ρe, xiAlong φ η ρl < xiAlong φ η x₁ := by\n    have h1 : ∀ᶠ x in 𝓝[<] ρe, xiAlong φ η ρl < xiAlong φ η x :=\n      ((h.continuous_xiAlong η).continuousAt.eventually_const_lt hdec).filter_mono nhdsWithin_le_nhds\n    obtain ⟨x, hx, hx'⟩ := (h1.and (Ioo_mem_nhdsLT hρe.1)).exists\n    exact ⟨x, hx', hx⟩\n  -- the same value after the exit\n  obtain ⟨x₂, hx₂, hF₂⟩ : ∃ x₂ ∈ Ioi ρl, xiAlong φ η x₂ = xiAlong φ η x₁ := by\n    set B := max ρl (xiAlong φ η x₁ + ∫ s, deriv φ s ^ 2)\n    have h1 : xiAlong φ η x₁ ≤ xiAlong φ η B := by\n      have := (h.xiAlong_mem η B).1\n      linarith [le_max_right ρl (xiAlong φ η x₁ + ∫ s, deriv φ s ^ 2)]\n    obtain ⟨x, hx, hx'⟩ := intermediate_value_Icc (le_max_left _ _ : ρl ≤ B) (h.continuous_xiAlong η).continuousOn ⟨hF₁.le, h1⟩\n    refine ⟨x, lt_of_le_of_ne hx.1 fun h2 ↦ ?_, hx'⟩\n    rw [← h2] at hx'; exact hF₁.ne hx'\n  have hx₂ : ρl < x₂ := hx₂\n  refine ⟨(x₁, y x₁), .inl (.inr ⟨⟨⟨hx₁.1, hx₁.2.trans hρe.2⟩, ?_⟩, ?_⟩), (x₂, y x₂), ?_, ?_, ?_⟩\n  · refine hbelow x₁ ⟨hx₁.1, by linarith [hx₁.2, hρe.2, hc1.2]⟩ ?_\n    rw [← hee]\n    exact ha ⟨by linarith [hx₁.1], by linarith [hx₁.2, hρe.2]⟩ ⟨by linarith [hρe.1], hρe.2.le⟩ hx₁.2\n  · change y x₁ < c.2\n    have h1 := harc ρe\n    have h2 : √(r ^ 2 - c.1 ^ 2) < √(r ^ 2 - ρe ^ 2) := Real.sqrt_lt_sqrt (by nlinarith [hc1.1, hc1.2]) (by nlinarith [hρe.1, hρe.2])\n    linarith [ymono hx₁.2.le]\n  · rcases lt_or_ge r x₂ with h1 | h1\n    · exact .inl (.inr h1)\n    · have h3 : c.1 < x₂ := hρl.1.trans hx₂\n      refine .inr ⟨⟨⟨?_, (ymono h1).trans_lt yr⟩, ?_⟩, h3⟩\n      · change c.2 < y x₂\n        have h4 := harc ρl\n        have h5 : √(r ^ 2 - ρl ^ 2) < √(r ^ 2 - c.1 ^ 2) := Real.sqrt_lt_sqrt (by nlinarith [hρl.1, hρl.2, hc1.1]) (by nlinarith [hρl.1, hc1.1])\n        linarith [ymono hx₂.le]\n      · have h6 : η < etaArc φ r x₂ := by rw [← hel]; exact hm ⟨hρl.1.le, hρl.2.le⟩ ⟨h3.le, h1⟩ hx₂\n        change r ^ 2 < x₂ ^ 2 + y x₂ ^ 2\n        rcases h1.eq_or_lt with h7 | h7\n        · rw [h7]; nlinarith\n        · exact hbelow x₂ ⟨hc1.1.trans h3, h7⟩ h6\n  · intro h1\n    have h2 : x₁ = x₂ := congrArg Prod.fst h1\n    linarith [hx₁.2, hρe.2, hρl.1]\n  · refine Prod.ext ?_ ?_\n    · rw [hodograph_fst_eq, hodograph_fst_eq, hyη, hyη]; exact hF₂.symm\n    · rw [hodograph_snd_eq, hodograph_snd_eq, hyη, hyη]\n\n",
+   "new": "/-- **Step 4 of the paper's proof, at a level `η < η_min + ε`** (`ghd_02_19.tex:702–723`): a point of `V_a` with `σ < σ_c` and a point of `V_b`, distinct, with the same image. They are on a level set of\n`η`, on the two sides of the circle. -/\ntheorem exists_crossing_lt (ρ₀ : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ p ∈ regionA φ r c ρ₀, ∃ q ∈ regionB φ r c, p.2 < c.2 ∧ eta φ q < eta φ c + ε ∧ p ≠ q ∧\n    hodograph φ φ p = hodograph φ φ q := by\n  obtain ⟨hc1, hc2, hc3, ha, hm⟩ := h.contact_facts hc\n  have hr := h.pos\n  -- the level `η`\n  have e1 : etaArc φ r c.1 < etaArc φ r 0 := ha ⟨by linarith, hc1.1.le⟩ ⟨by linarith [hc1.1], le_rfl⟩ hc1.1\n  have e2 : etaArc φ r c.1 < etaArc φ r r := hm ⟨le_rfl, hc1.2.le⟩ ⟨hc1.2.le, le_rfl⟩ hc1.2\n  have e3 : etaArc φ r c.1 < eta φ c + ε := by rw [h.etaArc_contact hc]; linarith\n  obtain ⟨η, hη, hη''⟩ := exists_between (lt_min (lt_min e1 e2) e3)\n  obtain ⟨hη', hηε⟩ := lt_min_iff.1 hη''\n  obtain ⟨hη0, hηr⟩ := lt_min_iff.1 hη'\n  -- where it enters and leaves the disc\n  obtain ⟨ρe, hρe, hee⟩ := intermediate_value_Ioo' hc1.1.le h.continuous_etaArc.continuousOn (show η ∈ Ioo _ _ from ⟨hη, hη0⟩)\n  obtain ⟨ρl, hρl, hel⟩ := intermediate_value_Ioo hc1.2.le h.continuous_etaArc.continuousOn (show η ∈ Ioo _ _ from ⟨hη, hηr⟩)\n  set y : ℝ → ℝ := fun x ↦ η - rightTail φ x with hy\n  have hyη : ∀ x, eta φ (x, y x) = η := fun x ↦ by simp [eta, hy]\n  have ymono : Monotone y := fun a b hab ↦ sub_le_sub_left (h.rightTail_anti hab) η\n  have yr : y r < 0 := by\n    have : etaArc φ r r = rightTail φ r := by simp [etaArc]\n    simp only [hy]; linarith\n  have harc : ∀ x, y x - -√(r ^ 2 - x ^ 2) = η - etaArc φ r x := fun x ↦ by simp only [hy, etaArc]; ring\n  have hsq : ∀ x ∈ Ioo 0 r, √(r ^ 2 - x ^ 2) ^ 2 = r ^ 2 - x ^ 2 := fun x hx ↦ Real.sq_sqrt (by nlinarith [hx.1, hx.2])\n  -- outside, below the lower half of the circle\n  have hbelow : ∀ x ∈ Ioo 0 r, η < etaArc φ r x → r ^ 2 < x ^ 2 + y x ^ 2 := fun x hx h1 ↦ by\n    have h2 := harc x\n    nlinarith [hsq x hx, Real.sqrt_nonneg (r ^ 2 - x ^ 2)]\n  -- `F` decreases between the two\n  have hdec : xiAlong φ η ρl < xiAlong φ η ρe := by\n    refine h.strictAntiOn_xiAlong (convex_Icc ρe ρl) (fun x hx ↦ ?_) (left_mem_Icc.2 (hρe.2.trans hρl.1).le) (right_mem_Icc.2 (hρe.2.trans hρl.1).le)\n      (hρe.2.trans hρl.1)\n    rw [interior_Icc] at hx\n    have hx' : x ∈ Ioo 0 r := ⟨hρe.1.trans hx.1, hx.2.trans hρl.2⟩\n    have h1 : etaArc φ r x < η := by\n      rcases le_total x c.1 with h2 | h2\n      · rw [← hee]; exact ha ⟨by linarith [hρe.1], hρe.2.le⟩ ⟨by linarith [hx'.1], h2⟩ hx.1\n      · rw [← hel]; exact hm ⟨h2, hx'.2.le⟩ ⟨hρl.1.le, hρl.2.le⟩ hx.2\n    have h2 := harc x\n    have h3 : y x < 0 := (ymono hx'.2.le).trans_lt yr\n    change x ^ 2 + y x ^ 2 < r ^ 2\n    nlinarith [hsq x hx', Real.sqrt_nonneg (r ^ 2 - x ^ 2)]\n  -- a point just before the entry\n  obtain ⟨x₁, hx₁, hF₁⟩ : ∃ x₁ ∈ Ioo 0 ρe, xiAlong φ η ρl < xiAlong φ η x₁ := by\n    have h1 : ∀ᶠ x in 𝓝[<] ρe, xiAlong φ η ρl < xiAlong φ η x :=\n      ((h.continuous_xiAlong η).continuousAt.eventually_const_lt hdec).filter_mono nhdsWithin_le_nhds\n    obtain ⟨x, hx, hx'⟩ := (h1.and (Ioo_mem_nhdsLT hρe.1)).exists\n    exact ⟨x, hx', hx⟩\n  -- the same value after the exit\n  obtain ⟨x₂, hx₂, hF₂⟩ : ∃ x₂ ∈ Ioi ρl, xiAlong φ η x₂ = xiAlong φ η x₁ := by\n    set B := max ρl (xiAlong φ η x₁ + ∫ s, deriv φ s ^ 2)\n    have h1 : xiAlong φ η x₁ ≤ xiAlong φ η B := by\n      have := (h.xiAlong_mem η B).1\n      linarith [le_max_right ρl (xiAlong φ η x₁ + ∫ s, deriv φ s ^ 2)]\n    obtain ⟨x, hx, hx'⟩ := intermediate_value_Icc (le_max_left _ _ : ρl ≤ B) (h.continuous_xiAlong η).continuousOn ⟨hF₁.le, h1⟩\n    refine ⟨x, lt_of_le_of_ne hx.1 fun h2 ↦ ?_, hx'⟩\n    rw [← h2] at hx'; exact hF₁.ne hx'\n  have hx₂ : ρl < x₂ := hx₂\n  have hyc : y x₁ < c.2 := by\n    have h1 := harc ρe\n    have h2 : √(r ^ 2 - c.1 ^ 2) < √(r ^ 2 - ρe ^ 2) := Real.sqrt_lt_sqrt (by nlinarith [hc1.1, hc1.2]) (by nlinarith [hρe.1, hρe.2])\n    linarith [ymono hx₁.2.le]\n  refine ⟨(x₁, y x₁), .inl (.inr ⟨⟨⟨hx₁.1, hx₁.2.trans hρe.2⟩, ?_⟩, hyc⟩), (x₂, y x₂), ?_, hyc, by rwa [hyη], ?_, ?_⟩\n  · refine hbelow x₁ ⟨hx₁.1, by linarith [hx₁.2, hρe.2, hc1.2]⟩ ?_\n    rw [← hee]\n    exact ha ⟨by linarith [hx₁.1], by linarith [hx₁.2, hρe.2]⟩ ⟨by linarith [hρe.1], hρe.2.le⟩ hx₁.2\n  · rcases lt_or_ge r x₂ with h1 | h1\n    · exact .inl (.inr h1)\n    · have h3 : c.1 < x₂ := hρl.1.trans hx₂\n      refine .inr ⟨⟨⟨?_, (ymono h1).trans_lt yr⟩, ?_⟩, h3⟩\n      · change c.2 < y x₂\n        have h4 := harc ρl\n        have h5 : √(r ^ 2 - ρl ^ 2) < √(r ^ 2 - c.1 ^ 2) := Real.sqrt_lt_sqrt (by nlinarith [hρl.1, hρl.2, hc1.1]) (by nlinarith [hρl.1, hc1.1])\n        linarith [ymono hx₂.le]\n      · have h6 : η < etaArc φ r x₂ := by rw [← hel]; exact hm ⟨hρl.1.le, hρl.2.le⟩ ⟨h3.le, h1⟩ hx₂\n        change r ^ 2 < x₂ ^ 2 + y x₂ ^ 2\n        rcases h1.eq_or_lt with h7 | h7\n        · rw [h7]; nlinarith\n        · exact hbelow x₂ ⟨hc1.1.trans h3, h7⟩ h6\n  · intro h1\n    have h2 : x₁ = x₂ := congrArg Prod.fst h1\n    linarith [hx₁.2, hρe.2, hρl.1]\n  · refine Prod.ext ?_ ?_\n    · rw [hodograph_fst_eq, hodograph_fst_eq, hyη, hyη]; exact hF₂.symm\n    · rw [hodograph_snd_eq, hodograph_snd_eq, hyη, hyη]\n\n/-- **Step 4** (`ghd_02_19.tex:702–723`): a point of `V_a` and a point of `V_b`, distinct, with the same image by `Ψ`. They are on a level set `η = η_min + ε`, on\nthe two sides of the circle. -/\ntheorem exists_crossing (ρ₀ : ℝ) : ∃ p ∈ regionA φ r c ρ₀, ∃ q ∈ regionB φ r c, p ≠ q ∧ hodograph φ φ p = hodograph φ φ q := by\n  obtain ⟨p, hp, q, hq, -, -, he⟩ := h.exists_crossing_lt hc ρ₀ one_pos\n  exact ⟨p, hp, q, hq, he⟩\n\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/BornInfeldGHDs/Regions.lean",
+   "old": "* Step 4. `IsBump.exists_crossing`: `p ∈ V_a`, `q ∈ V_b`, `p ≠ q`, `Ψ(p) = Ψ(q)`.",
+   "new": "* Step 4. `IsBump.exists_crossing`: `p ∈ V_a`, `q ∈ V_b`, `p ≠ q`, `Ψ(p) = Ψ(q)`. `IsBump.exists_crossing_lt`: the same at a level as near to `η_min` as one likes."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean",
+   "old": "/-- **One datum for all the regions**: there is a datum on `{x⁰ = t}` of which every region gives a globally hyperbolic development, on a connected domain. -/\ntheorem IsGHDRegion.exists_developments (h : IsProfile Φ₁ Φ₂) (hc : 0 < c) {V₀ : Opens (ℝ × ℝ)} (h₀ : IsGHDRegion Φ₁ Φ₂ t V₀) :\n    ∃ D : WaveData (biForm c) ℝ ℝ, D.surface = {x | x.1 = t} ∧ ∀ V : Opens (ℝ × ℝ), IsGHDRegion Φ₁ Φ₂ t V → ∃ U : Opens (ℝ × ℝ),\n      (U : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' V ∧ IsConnected (U : Set (ℝ × ℝ)) ∧ D.IsGHD (fun _ _ ↦ 0) U (hodographSolution Φ₁ Φ₂ V) := by\n  obtain ⟨U₀, hd₀, hU₀⟩ := h₀.exists_isDiffeoOn h\n  have hs₀ := h.ers_theorem_3_22 hd₀ hc.ne'\n  set D := sliceData hc t hs₀ hU₀ with hD\n  have hsurf : D.surface = {x | x.1 = t} := sliceData_surface hc t hs₀ hU₀\n  refine ⟨D, hsurf, fun V hV ↦ ?_⟩\n  obtain ⟨U, hd, hU⟩ := hV.exists_isDiffeoOn h\n  have himg : (inMink U : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' V := by\n    ext x\n    exact ⟨fun hx ↦ exists_hodographPt_eq hd hx, by rintro ⟨p, hp, rfl⟩; exact mem_inMink_hodographPt hd hp⟩\n  have hdata : D.HasData (inMink U) (hodographSolution Φ₁ Φ₂ V) := fun s _ ↦ by\n    obtain ⟨p, hp⟩ := h.surjective_hodograph (nullCoord (sliceEmb t s))\n    have h1 : hodographPt Φ₁ Φ₂ p = sliceEmb t s := by rw [hodographPt, hp, nullCoord.symm_apply_apply]\n    have h2 : (hodographPt Φ₁ Φ₂ p).1 = t := by rw [h1]; rfl\n    have hp₀ := h₀.level p h2\n    have hpV := hV.level p h2\n    change hodographSolution Φ₁ Φ₂ V (sliceEmb t s) = hodographSolution Φ₁ Φ₂ V₀ (sliceEmb t s) ∧\n      fderiv ℝ (hodographSolution Φ₁ Φ₂ V) (sliceEmb t s) = fderiv ℝ (hodographSolution Φ₁ Φ₂ V₀) (sliceEmb t s)\n    rw [← h1, hd₀.isHodographSolution p hp₀, hd.isHodographSolution p hpV, h.fderiv_solution hd₀ hd₀.isHodographSolution hp₀,\n      h.fderiv_solution hd hd.isHodographSolution hpV]\n    exact ⟨rfl, rfl⟩\n  obtain ⟨τ, -⟩ := h.exists_isStandard hd hd.isHodographSolution hc.ne'\n  obtain ⟨g1, -, g3⟩ := hV.globallyHyperbolic h hd hd.isHodographSolution hc τ\n  refine ⟨inMink U, himg, ⟨⟨(t, 0), hU rfl⟩, ?_⟩, ⟨h.ers_theorem_3_22 hd hc.ne', hdata⟩, by rw [hsurf]; exact hU, h.isHyperbolicOn hd hd.isHodographSolution hc.ne', τ, g1, by\n    rw [hsurf]; exact g3⟩\n  rw [himg]\n  exact hV.past.isPreconnected.image _ h.contDiff_hodographPt.continuous.continuousOn\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean",
+   "old": "* `IsGHDRegion.exists_developments`: one datum for all the regions of the plane `(ρ, σ)`. `IsGHDRegion.lt_of_lt`: a larger region gives an extension.",
+   "new": "* `IsGHDRegion.lt_of_lt`: a larger region gives an extension. One datum for all the regions: `IsGHDRegion.exists_developments` (`Lorentz.BornInfeldGHDs.Development`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Regions.lean",
+   "old": "/-- **Step 4 of the paper's proof, at a level `η < η_min + ε`** (`ghd_02_19.tex:702–723`): a point of `V_a` with `σ < σ_c` and a point of `V_b`, distinct, with the same image. The proof is that of\n`IsBump.exists_crossing`. -/\ntheorem exists_crossing_lt (ρ₀ : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ p ∈ regionA φ r c ρ₀, ∃ q ∈ regionB φ r c, p.2 < c.2 ∧ eta φ q < eta φ c + ε ∧ p ≠ q ∧\n    hodograph φ φ p = hodograph φ φ q := by\n  obtain ⟨hc1, hc2, hc3, ha, hm⟩ := h.contact_facts hc\n  have hr := h.pos\n  -- the level `η`\n  have e1 : etaArc φ r c.1 < etaArc φ r 0 := ha ⟨by linarith, hc1.1.le⟩ ⟨by linarith [hc1.1], le_rfl⟩ hc1.1\n  have e2 : etaArc φ r c.1 < etaArc φ r r := hm ⟨le_rfl, hc1.2.le⟩ ⟨hc1.2.le, le_rfl⟩ hc1.2\n  have e3 : etaArc φ r c.1 < eta φ c + ε := by rw [h.etaArc_contact hc]; linarith\n  obtain ⟨η, hη, hη''⟩ := exists_between (lt_min (lt_min e1 e2) e3)\n  obtain ⟨hη', hηε⟩ := lt_min_iff.1 hη''\n  obtain ⟨hη0, hηr⟩ := lt_min_iff.1 hη'\n  -- where it enters and leaves the disc\n  obtain ⟨ρe, hρe, hee⟩ := intermediate_value_Ioo' hc1.1.le h.continuous_etaArc.continuousOn (show η ∈ Ioo _ _ from ⟨hη, hη0⟩)\n  obtain ⟨ρl, hρl, hel⟩ := intermediate_value_Ioo hc1.2.le h.continuous_etaArc.continuousOn (show η ∈ Ioo _ _ from ⟨hη, hηr⟩)\n  set y : ℝ → ℝ := fun x ↦ η - rightTail φ x with hy\n  have hyη : ∀ x, eta φ (x, y x) = η := fun x ↦ by simp [eta, hy]\n  have ymono : Monotone y := fun a b hab ↦ sub_le_sub_left (h.rightTail_anti hab) η\n  have yr : y r < 0 := by\n    have : etaArc φ r r = rightTail φ r := by simp [etaArc]\n    simp only [hy]; linarith\n  have harc : ∀ x, y x - -√(r ^ 2 - x ^ 2) = η - etaArc φ r x := fun x ↦ by simp only [hy, etaArc]; ring\n  have hsq : ∀ x ∈ Ioo 0 r, √(r ^ 2 - x ^ 2) ^ 2 = r ^ 2 - x ^ 2 := fun x hx ↦ Real.sq_sqrt (by nlinarith [hx.1, hx.2])\n  -- outside, below the lower half of the circle\n  have hbelow : ∀ x ∈ Ioo 0 r, η < etaArc φ r x → r ^ 2 < x ^ 2 + y x ^ 2 := fun x hx h1 ↦ by\n    have h2 := harc x\n    nlinarith [hsq x hx, Real.sqrt_nonneg (r ^ 2 - x ^ 2)]\n  -- `F` decreases between the two\n  have hdec : xiAlong φ η ρl < xiAlong φ η ρe := by\n    refine h.strictAntiOn_xiAlong (convex_Icc ρe ρl) (fun x hx ↦ ?_) (left_mem_Icc.2 (hρe.2.trans hρl.1).le) (right_mem_Icc.2 (hρe.2.trans hρl.1).le)\n      (hρe.2.trans hρl.1)\n    rw [interior_Icc] at hx\n    have hx' : x ∈ Ioo 0 r := ⟨hρe.1.trans hx.1, hx.2.trans hρl.2⟩\n    have h1 : etaArc φ r x < η := by\n      rcases le_total x c.1 with h2 | h2\n      · rw [← hee]; exact ha ⟨by linarith [hρe.1], hρe.2.le⟩ ⟨by linarith [hx'.1], h2⟩ hx.1\n      · rw [← hel]; exact hm ⟨h2, hx'.2.le⟩ ⟨hρl.1.le, hρl.2.le⟩ hx.2\n    have h2 := harc x\n    have h3 : y x < 0 := (ymono hx'.2.le).trans_lt yr\n    change x ^ 2 + y x ^ 2 < r ^ 2\n    nlinarith [hsq x hx', Real.sqrt_nonneg (r ^ 2 - x ^ 2)]\n  -- a point just before the entry\n  obtain ⟨x₁, hx₁, hF₁⟩ : ∃ x₁ ∈ Ioo 0 ρe, xiAlong φ η ρl < xiAlong φ η x₁ := by\n    have h1 : ∀ᶠ x in 𝓝[<] ρe, xiAlong φ η ρl < xiAlong φ η x :=\n      ((h.continuous_xiAlong η).continuousAt.eventually_const_lt hdec).filter_mono nhdsWithin_le_nhds\n    obtain ⟨x, hx, hx'⟩ := (h1.and (Ioo_mem_nhdsLT hρe.1)).exists\n    exact ⟨x, hx', hx⟩\n  -- the same value after the exit\n  obtain ⟨x₂, hx₂, hF₂⟩ : ∃ x₂ ∈ Ioi ρl, xiAlong φ η x₂ = xiAlong φ η x₁ := by\n    set B := max ρl (xiAlong φ η x₁ + ∫ s, deriv φ s ^ 2)\n    have h1 : xiAlong φ η x₁ ≤ xiAlong φ η B := by\n      have := (h.xiAlong_mem η B).1\n      linarith [le_max_right ρl (xiAlong φ η x₁ + ∫ s, deriv φ s ^ 2)]\n    obtain ⟨x, hx, hx'⟩ := intermediate_value_Icc (le_max_left _ _ : ρl ≤ B) (h.continuous_xiAlong η).continuousOn ⟨hF₁.le, h1⟩\n    refine ⟨x, lt_of_le_of_ne hx.1 fun h2 ↦ ?_, hx'⟩\n    rw [← h2] at hx'; exact hF₁.ne hx'\n  have hx₂ : ρl < x₂ := hx₂\n  have hyc : y x₁ < c.2 := by\n    have h1 := harc ρe\n    have h2 : √(r ^ 2 - c.1 ^ 2) < √(r ^ 2 - ρe ^ 2) := Real.sqrt_lt_sqrt (by nlinarith [hc1.1, hc1.2]) (by nlinarith [hρe.1, hρe.2])\n    linarith [ymono hx₁.2.le]\n  refine ⟨(x₁, y x₁), .inl (.inr ⟨⟨⟨hx₁.1, hx₁.2.trans hρe.2⟩, ?_⟩, hyc⟩), (x₂, y x₂), ?_, hyc, by rwa [hyη], ?_, ?_⟩\n  · refine hbelow x₁ ⟨hx₁.1, by linarith [hx₁.2, hρe.2, hc1.2]⟩ ?_\n    rw [← hee]\n    exact ha ⟨by linarith [hx₁.1], by linarith [hx₁.2, hρe.2]⟩ ⟨by linarith [hρe.1], hρe.2.le⟩ hx₁.2\n  · rcases lt_or_ge r x₂ with h1 | h1\n    · exact .inl (.inr h1)\n    · have h3 : c.1 < x₂ := hρl.1.trans hx₂\n      refine .inr ⟨⟨⟨?_, (ymono h1).trans_lt yr⟩, ?_⟩, h3⟩\n      · change c.2 < y x₂\n        have h4 := harc ρl\n        have h5 : √(r ^ 2 - ρl ^ 2) < √(r ^ 2 - c.1 ^ 2) := Real.sqrt_lt_sqrt (by nlinarith [hρl.1, hρl.2, hc1.1]) (by nlinarith [hρl.1, hc1.1])\n        linarith [ymono hx₂.le]\n      · have h6 : η < etaArc φ r x₂ := by rw [← hel]; exact hm ⟨hρl.1.le, hρl.2.le⟩ ⟨h3.le, h1⟩ hx₂\n        change r ^ 2 < x₂ ^ 2 + y x₂ ^ 2\n        rcases h1.eq_or_lt with h7 | h7\n        · rw [h7]; nlinarith\n        · exact hbelow x₂ ⟨hc1.1.trans h3, h7⟩ h6\n  · intro h1\n    have h2 : x₁ = x₂ := congrArg Prod.fst h1\n    linarith [hx₁.2, hρe.2, hρl.1]\n  · refine Prod.ext ?_ ?_\n    · rw [hodograph_fst_eq, hodograph_fst_eq, hyη, hyη]; exact hF₂.symm\n    · rw [hodograph_snd_eq, hodograph_snd_eq, hyη, hyη]\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Regions.lean",
+   "old": "another in `V_n`, on the right: a crossing at a level below `η_min + δ_n`,",
+   "new": "another in `V_n`, on the right: a crossing at a level below `η_min + δ_n` (`IsBump.exists_crossing_lt`, `Lorentz.BornInfeldGHDs.Regions`),"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean",
+   "old": "Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`. The candidate for a mark is in the target's `REPORT.json`.\n",
+   "new": "Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`. Certified:\n\n* **`ersrem:note_two_ghds_constructed`** — Remark 3.56, `:731–733`: `Lorentz.Quasilinear.BornInfeld.ers_remark_mghds`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds.lean",
+   "old": "(`papers/ers-predictability/legacy/orig/ghd_02_19.tex:731–733`).\n",
+   "new": "(`papers/ers-predictability/legacy/orig/ghd_02_19.tex:731–733`), marked in `Theorems`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds.lean",
+   "old": "import LorentzScaffold.BornInfeldMghds.Zorn\n",
+   "new": "import Lorentz.BornInfeldMghds.Zorn\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds.lean",
+   "old": "import LorentzScaffold.BornInfeldMghds.Regions\n",
+   "new": "import Lorentz.BornInfeldMghds.Regions\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds.lean",
+   "old": "import LorentzScaffold.BornInfeldMghds.Theorems\n",
+   "new": "import Lorentz.BornInfeldMghds.Theorems\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean",
+   "old": "import LorentzScaffold.BornInfeldMghds.Zorn\n",
+   "new": "import Lorentz.BornInfeldMghds.Zorn\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean",
+   "old": "import LorentzScaffold.BornInfeldMghds.Regions\n",
+   "new": "import Lorentz.BornInfeldMghds.Regions\n"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersrem:note_two_ghds_constructed\"\ndecls = [\"Causal.ers_remark_3_56\", \"Causal.exists_isMaximalDevelopment\", \"Causal.ers_remark_3_56_family\", \"Causal.ers_remark_3_56_of_curveNested\", \"Causal.isDevelopment_sSup_of_isChain\", \"Causal.Causality.isCauchySurfaceOn_sSup_of_directedOn\", \"Causal.AbstractDev.exists_isMaximal_of_chainsInherit\", \"Causal.ersMor_hypotheses\"]\nextra_lean_files = [\"Causal/MaximalZorn.lean\", \"Causal/AbstractDev.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1 mirrored at T-abs-maximal-zorn, 2026-11-21): the Zorn argument (layer 1) is in Lean with the equation abstract and ≤ antisymmetric on each solution's domain named (hanti; derived under subluminality), narrower than the row, so no anchor and no mark (Lean ≥ paper). The remark's first sentence (the two GHDs are not maximal) is the Born–Infeld construction's (layer 3); \\\"infinitely many\\\" only in its abstract half. Readings open: OQ-57, OQ-81.\"",
+   "new": "label = \"ersrem:note_two_ghds_constructed\"\ndecls = [\"Lorentz.Quasilinear.BornInfeld.ers_remark_mghds\", \"Lorentz.Quasilinear.BornInfeld.ers_remark_mghds_zero\", \"Lorentz.Quasilinear.BornInfeld.MaximalFacts\", \"Lorentz.Quasilinear.BornInfeld.MaximalFacts.infinite\", \"Lorentz.Quasilinear.BornInfeld.IsGHDRegion.exists_maximalFacts\", \"Lorentz.Quasilinear.BornInfeld.IsBump.exists_family\", \"Lorentz.Quasilinear.WaveData.IsGHD.exists_isMaximalGHD\", \"Causal.ers_remark_3_56\", \"Causal.exists_isMaximalDevelopment\", \"Causal.ers_remark_3_56_family\", \"Causal.ers_remark_3_56_of_curveNested\", \"Causal.isDevelopment_sSup_of_isChain\", \"Causal.Causality.isCauchySurfaceOn_sSup_of_directedOn\", \"Causal.AbstractDev.exists_isMaximal_of_chainsInherit\", \"Causal.ersMor_hypotheses\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz: ers_remark_mghds, nothing cited, for the two developments of the paper's construction, every a > 1, c > 0, ρ_0 and T large, data on x^0 = -T (ers_remark_mghds_zero: on x^0 = 0). The fields of MaximalFacts are the sentences of the remark: neither is maximal, by a GHD on a larger domain that extends it; each is contained in a maximal one, by Zorn's lemma; a maximal one that contains Φ_a and one that contains Φ_b have different domains and differ at a common point; a sequence of maximal ones, two by two so. Maximal is l.1094, equivalent to l.117 (isMaximalGHD_iff_not_extendible). The infinite family, which the paper leaves to the reader, is IsBump.exists_family. The Causal.* names are the layer-1 argument, not the anchor. It depends on no open question. T-loc-born-infeld-mghds, 2026-12-23; AUDIT-1.\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"T-loc-born-infeld-mghds\"]",
+   "new": "\"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.Quasilinear.BornInfeld.ers_remark_mghds\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "the whole remark, « infinitely many » included, is T-loc-born-infeld-mghds'.",
+   "new": "the whole remark, « infinitely many » included, is T-loc-born-infeld-mghds'. In Lean since 2026-12-23, marked: Lorentz.Quasilinear.BornInfeld.ers_remark_mghds, by Lorentz.Quasilinear.WaveData.IsGHD.exists_isMaximalGHD (Zorn, the developments globally hyperbolic) and Lorentz.Quasilinear.BornInfeld.IsBump.exists_family."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "the two developments of Thm 3.45, and T-loc-born-infeld-mghds,\n# -compact-data and -cutoff the remarks 3.56 to 3.58.",
+   "new": "the two developments of Thm 3.45, T-loc-born-infeld-mghds\n# (done: Lorentz.BornInfeldMghds) Remark 3.56, and -compact-data and -cutoff the remarks 3.57 and 3.58."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "past sets of the plane `(ρ, σ)` give developments (`IsGHDRegion`) |\n",
+   "new": "past sets of the plane `(ρ, σ)` give developments (`IsGHDRegion`) |\n| `Lorentz.BornInfeldMghds.*` | ERS 1802.03020, Remark 3.56 as printed: the two developments of Theorem 3.45 are not maximal, each is contained in a maximal globally hyperbolic development, any two such are distinct, and the same data have infinitely many, two by two different at a common point; the infinite family of regions, which the paper leaves to the reader. General: for a subluminal equation and `S` connected and acausal for Minkowski's metric, every globally hyperbolic development is contained in a maximal one (`WaveData.IsGHD.exists_isMaximalGHD`, Zorn's lemma) |\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "for any profile with the properties `IsBump`, not for the Gaussian only.\n",
+   "new": "for any profile with the properties `IsBump`, not for the Gaussian only.\nMaximal developments (`Lorentz/BornInfeldMghds/`) come from Zorn's lemma and are never described: to tell two of them apart, find a point where two smaller developments already differ.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.BornInfeldGHDs\n",
+   "new": "import Lorentz.BornInfeldGHDs\nimport Lorentz.BornInfeldMghds\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0081](entries/0081-cutting-off-the-symbol-of-a-quasilinear-equation.md) | pattern | Cutting off the symbol of a quasilinear equation, and equations with conformal metrics |\n",
+   "new": "| [0081](entries/0081-cutting-off-the-symbol-of-a-quasilinear-equation.md) | pattern | Cutting off the symbol of a quasilinear equation, and equations with conformal metrics |\n| [0082](entries/0082-many-maximal-developments.md) | pattern | Many maximal developments of the same data, by Zorn's lemma and a crossing |\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-mghds/Probe.lean",
+   "old": "import LorentzScaffold.BornInfeldMghds\n",
+   "new": "import Lorentz.BornInfeldMghds\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-mghds/REPORT.json",
+   "old": "\"marked\": false",
+   "new": "\"marked\": true"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-mghds/REPORT.json",
+   "old": "\"No label is marked in the files. IsBump.exists_crossing_lt repeats the strict proof of IsBump.exists_crossing with a bound on the level, which could not be got from its statement; IsGHDRegion.exists_developments generalises exists_two_developments, whose proof it repeats. The strict two could become corollaries when the files graduate.",
+   "new": "\"The label is marked in Theorems.lean (AUDIT-1). IsBump.exists_crossing_lt and IsGHDRegion.exists_developments are in Lorentz.BornInfeldGHDs since the graduation; IsBump.exists_crossing and IsGHDRegion.exists_two_developments are their corollaries."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0082-many-maximal-developments.md",
+   "content": "---\nid: 0082\ntitle: \"Many maximal developments of the same data, by Zorn's lemma and a crossing\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `WaveData.IsGHD.exists_isMaximalGHD` (`Lorentz/BornInfeldMghds/Zorn.lean`): for a subluminal equation and `S` connected and acausal for Minkowski's metric, a GHD is contained in a maximal one. Zorn's lemma: nothing is known of the maximal one but that it extends the given one.\n- To prove two maximal developments distinct, do not compare domains. Find two smaller GHDs that take different values at a common point: every extension of the first differs there from every extension of the second, and the domains are then different too, by Theorem 4.64 on the common domain.\n- An infinite family, two by two different: compare `n < m` only, and choose the parameter `n + 1` after the witness of step `n` (`IsBump.exists_family`).\n- New regions of the plane `(ρ, σ)`: a past set in `V_a` and one in `V_b`, separated, have a region as union (`IsBump.isGHDRegion_union`). Near the level `η_min` the separation holds off the point of contact, on one side is enough (`IsBump.exists_sep_left`, `exists_sep_right`).\n- One datum for all the regions: `IsGHDRegion.exists_developments`. A larger region gives an extension: `IsGHDRegion.lt_of_lt`.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldMghds.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Zorn.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldMghds/Zorn.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Regions.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldMghds/Regions.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldMghds/Theorems.lean"
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-born-infeld-mghds",
+ "files": [
+  "scaffold/LorentzScaffold/BornInfeldMghds.lean",
+  "scaffold/LorentzScaffold/BornInfeldMghds/Zorn.lean",
+  "scaffold/LorentzScaffold/BornInfeldMghds/Regions.lean",
+  "scaffold/LorentzScaffold/BornInfeldMghds/Theorems.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-born-infeld-mghds/Probe.lean",
+  "campaign/T-loc-born-infeld-mghds/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms of 13 declarations in Probe.lean, the candidate included: propext, Classical.choice, Quot.sound",
+ "labels": [
+  {
+   "label": "ersrem:note_two_ghds_constructed",
+   "tex_lines": [
+    731,
+    733
+   ],
+   "status": "closed",
+   "marked": true,
+   "mark_candidate": "Lorentz.Quasilinear.BornInfeld.ers_remark_mghds",
+   "printed": {
+    "ghd_02_19.tex:731-733": "\\begin{remark}\\label{ersrem:note_two_ghds_constructed}\nWe note that the two GHDs constructed in the proof of Theorem \\ref{ThmNonUniqueness} are not maximal. However, an application of  Zorn's Lemma (!) to the set of globally hyperbolic extensions of $\\Phi_a : U_a \\to \\R$ shows that there exists a MGHD which contains $\\Phi_a : U_a \\to \\R$. In the same way one shows the existence of a MGHD which contains $\\Phi_b : U_b \\to \\R$. These two MGHDs are clearly distinct. In fact one can even show that there are infinitely many distinct MGHDs of the constructed initial data. We leave the details to the reader. \n\\end{remark}"
+   },
+   "at_least_the_printed_statement": {
+    "the two GHDs constructed in the proof of Theorem 3.45": "the explicit ones of ers_theorem_3_45_construction: phi' = a e^{-x^2}, every a > 1, U_a = Psi(V_a), U_b = Psi(V_b), V_a and V_b as printed, data on {x0 = -T}, every T large. ers_remark_mghds_zero is the same with the data on {x0 = 0}",
+    "are not maximal": "MaximalFacts.extendible_a, extendible_b: not IsMaximalGHD (:1094), and a GHD on a strictly larger connected domain that is equal to Phi_a on U_a (:117)",
+    "an application of Zorn's Lemma shows that there exists a MGHD which contains Phi_a : U_a -> R": "MaximalFacts.exists_maximal_a: IsMaximalGHD W w, U_a <= W, w = Phi_a on U_a, W connected. Proved by Zorn's lemma, WaveData.IsGHD.exists_isMaximalGHD",
+    "In the same way ... Phi_b": "MaximalFacts.exists_maximal_b",
+    "These two MGHDs are clearly distinct": "MaximalFacts.distinct: for every MGHD that contains Phi_a and every one that contains Phi_b, the domains are different and the functions differ at a common point",
+    "there are infinitely many distinct MGHDs of the constructed initial data": "MaximalFacts.infinitely_many: a sequence of MGHDs of the same datum D, two by two with different domains and different at a common point; MaximalFacts.infinite: the set of the domains of the MGHDs is infinite"
+   },
+   "decls": [
+    "Lorentz.Quasilinear.BornInfeld.ers_remark_mghds",
+    "Lorentz.Quasilinear.BornInfeld.ers_remark_mghds_zero",
+    "Lorentz.Quasilinear.BornInfeld.MaximalFacts",
+    "Lorentz.Quasilinear.BornInfeld.MaximalFacts.infinite",
+    "Lorentz.Quasilinear.BornInfeld.IsGHDRegion.exists_maximalFacts",
+    "Lorentz.Quasilinear.WaveData.IsGHD.exists_isMaximalGHD"
+   ],
+   "hypotheses": [
+    {
+     "paper": "a > 1 constant",
+     "here": "carried",
+     "note": "every a > 1"
+    },
+    {
+     "paper": "c = 1",
+     "here": "weakened",
+     "note": "every c > 0"
+    },
+    {
+     "paper": "(rho_c, sigma_c) the point of contact",
+     "here": "carried",
+     "note": "IsContact; it exists and is unique"
+    },
+    {
+     "paper": "rho_0 > 2 r_0 large, T large",
+     "here": "weakened",
+     "note": "rho_0 >= r_0 + int phi'^2; every T > max(rho_0, r_0, int phi'^2 - eta_min), the bound of Theorem 3.45"
+    },
+    {
+     "paper": "MGHD (:117, :1094)",
+     "here": "carried",
+     "note": "IsMaximalGHD is :1094; equivalent to :117 by the strict isMaximalGHD_iff_not_extendible"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "True as printed.",
+    "No finding, a construction: the paper leaves the infinite family to the reader. The one used: V(tau, delta) is the part of V_a with sigma < tau or rho > rho_0, with the part of V_b where eta < eta_min + delta; tau < sigma_c and delta small depending on tau. On the level set of eta_min F(rho; eta_min) is strictly increasing; the left points have rho <= rho_c - kappa(tau), so F is smaller there than at rho_c by a fixed gap; F is nonincreasing in eta with slope at most sup phi'^2, so the inequality remains for eta < eta_min + delta, and Psi is injective. Given (tau_n, delta_n), a crossing at a level below eta_min + delta_n has its left point p at sigma < sigma_c; tau_{n+1} is taken above that sigma. For m > n, p is in V_m and the other preimage q in V_n, so the two solutions, and all their extensions, differ at Psi(p). The members have different maximal extensions for this reason, not because their domains differ.",
+    "No finding, a construction: V_a and V_b are not maximal; V_a is enlarged by {rho > r_0, eta < eta_min + delta}, V_b by the points of V_a with sigma < tau, eta < eta_min + delta.",
+    "No finding, a step left to the reader: the union of a chain of GHDs is a GHD (S Cauchy, and global hyperbolicity). In Lean, WaveData.IsGHD.iSup: the equation is subluminal and {x0 = t} is acausal for Minkowski's metric."
+   ],
+   "questions": [
+    "None new. 'Cauchy surface' is read in IsGHD by the inextendible timelike curves, piecewise smooth, as for Theorem 3.45; S being spacelike, ETT's notion is equivalent in a GHD (WaveData.isTimelikeCauchyOn_iff)."
+   ]
+  }
+ ],
+ "instances": [
+  "Probe.lean: a = 2, c = 1, data on {x0 = 0}, no hypothesis left: two GHDs that differ, MaximalFacts for them, and the set of the domains of the MGHDs is infinite."
+ ],
+ "ladder": {
+  "provides": "nothing (the target's provides is empty)"
+ },
+ "extra_decls": [
+  "Lorentz.Quasilinear.WaveData.IsGHD.exists_isMaximalGHD",
+  "Lorentz.Quasilinear.BornInfeld.IsGHDRegion.exists_developments",
+  "Lorentz.Quasilinear.BornInfeld.IsGHDRegion.lt_of_lt",
+  "Lorentz.Quasilinear.BornInfeld.isAcausal_slice",
+  "Lorentz.Quasilinear.BornInfeld.shiftRegion_lt",
+  "Lorentz.Quasilinear.BornInfeld.IsPastRegion.inter",
+  "Lorentz.Quasilinear.BornInfeld.IsPastRegion.union",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_bound",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.strictMono_xiAlong_contact",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_sep_left",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_sep_right",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.isGHDRegion_union",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_larger_regionA",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_larger_regionB",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_crossing_lt",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_isGHDRegion_regionCut",
+  "Lorentz.Quasilinear.BornInfeld.IsBump.exists_family"
+ ],
+ "not_proved": [
+  "No maximal development is described: they come from Zorn's lemma.",
+  "Nothing on uncountably many MGHDs, nor on the heuristic family of :258 (the discontinuity placed at any point between A and B).",
+  "exists_isMaximalGHD is for a subluminal equation and S acausal for Minkowski's metric; not for a general equation (4.61)."
+ ],
+ "findings": [],
+ "kb_proposals": [
+  "Maximal developments by Zorn: WaveData.IsGHD.exists_isMaximalGHD (subluminal equation, S connected and m-acausal); two GHDs that differ at a common point have maximal extensions with different domains (Theorem 4.64 on the common domain).",
+  "One datum for all the regions of the plane (rho, sigma): IsGHDRegion.exists_developments; a larger region is a strict extension: IsGHDRegion.lt_of_lt. New regions: IsBump.isGHDRegion_union, a past set in V_a and one in V_b, separated; the separation near eta_min is exists_sep_left, exists_sep_right.",
+  "An infinite family of objects two by two different: compare n < m only, choosing the next parameter after the witness of the present one (IsBump.exists_family)."
+ ],
+ "notes": "The label is marked in Theorems.lean (AUDIT-1). IsBump.exists_crossing_lt and IsGHDRegion.exists_developments are in Lorentz.BornInfeldGHDs since the graduation; IsBump.exists_crossing and IsGHDRegion.exists_two_developments are their corollaries. The curated row has lean_proved_override = partial and Causal.* decls, the layer-1 argument, and its note names OQ-57 and OQ-81."
+}

@@ -184,6 +184,7 @@ For an equation with `g` Lorentz metric valued for every `du`, take `cutG` (`Lor
 `F = 0`, `WaveData.IsGHD.conformal` carries developments to a metric function that is a positive multiple of the first along the solution.
 Its developments for `c > 0` (`Lorentz/BornInfeldGHDs/`) are images of open past sets of the plane `(ρ, σ)` on which `Ψ` is injective (`IsGHDRegion`): two regions that contain the
 curve `x⁰ ∘ Ψ = t` give two developments of the same data on `{x⁰ = t}`. The regions of Theorem 3.45 are built for any profile with the properties `IsBump`, not for the Gaussian only.
+Maximal developments (`Lorentz/BornInfeldMghds/`) come from Zorn's lemma and are never described: to tell two of them apart, find a point where two smaller developments already differ.
 
 ## 6. Geodesics and the exponential map
 

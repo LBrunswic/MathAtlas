@@ -13,6 +13,7 @@ injective on it with `Φ₁'²Φ₂'² ≠ 1`, and it contains the curve `x⁰ �
 
 * `IsGHDRegion.exists_isDiffeoOn`: `Ψ` is a diffeomorphism of `V` onto an open `U`, which contains the line `{x⁰ = t}`.
 * `IsGHDRegion.globallyHyperbolic`: `(U, g)` is globally hyperbolic with Cauchy surface `{x⁰ = t}`, for ETT's notion and for the inextendible timelike curves.
+* `IsGHDRegion.exists_developments`: one datum of which every such region gives a development, on a connected domain.
 * `IsGHDRegion.exists_two_developments`: two such regions `V_a`, `V_b` give two globally hyperbolic developments of the same data on `{x⁰ = t}`. That the
   data are the same is not proved in the paper: a point of `{x⁰ = t}` has one preimage in `V_a` and one in `V_b`; they are the same point, because the
   curve `x⁰ ∘ Ψ = t` is in both regions and `Ψ` is injective on each.
@@ -193,41 +194,47 @@ theorem sliceData_surface (hc : 0 < c) (t : ℝ) (hs : IsSolution (biForm c) (fu
 
 /-! ### Two developments -/
 
+/-- **One datum for all the regions**: there is a datum on `{x⁰ = t}` of which every region gives a globally hyperbolic development, on a connected domain. -/
+theorem IsGHDRegion.exists_developments (h : IsProfile Φ₁ Φ₂) (hc : 0 < c) {V₀ : Opens (ℝ × ℝ)} (h₀ : IsGHDRegion Φ₁ Φ₂ t V₀) :
+    ∃ D : WaveData (biForm c) ℝ ℝ, D.surface = {x | x.1 = t} ∧ ∀ V : Opens (ℝ × ℝ), IsGHDRegion Φ₁ Φ₂ t V → ∃ U : Opens (ℝ × ℝ),
+      (U : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' V ∧ IsConnected (U : Set (ℝ × ℝ)) ∧ D.IsGHD (fun _ _ ↦ 0) U (hodographSolution Φ₁ Φ₂ V) := by
+  obtain ⟨U₀, hd₀, hU₀⟩ := h₀.exists_isDiffeoOn h
+  have hs₀ := h.ers_theorem_3_22 hd₀ hc.ne'
+  set D := sliceData hc t hs₀ hU₀ with hD
+  have hsurf : D.surface = {x | x.1 = t} := sliceData_surface hc t hs₀ hU₀
+  refine ⟨D, hsurf, fun V hV ↦ ?_⟩
+  obtain ⟨U, hd, hU⟩ := hV.exists_isDiffeoOn h
+  have himg : (inMink U : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' V := by
+    ext x
+    exact ⟨fun hx ↦ exists_hodographPt_eq hd hx, by rintro ⟨p, hp, rfl⟩; exact mem_inMink_hodographPt hd hp⟩
+  have hdata : D.HasData (inMink U) (hodographSolution Φ₁ Φ₂ V) := fun s _ ↦ by
+    obtain ⟨p, hp⟩ := h.surjective_hodograph (nullCoord (sliceEmb t s))
+    have h1 : hodographPt Φ₁ Φ₂ p = sliceEmb t s := by rw [hodographPt, hp, nullCoord.symm_apply_apply]
+    have h2 : (hodographPt Φ₁ Φ₂ p).1 = t := by rw [h1]; rfl
+    have hp₀ := h₀.level p h2
+    have hpV := hV.level p h2
+    change hodographSolution Φ₁ Φ₂ V (sliceEmb t s) = hodographSolution Φ₁ Φ₂ V₀ (sliceEmb t s) ∧
+      fderiv ℝ (hodographSolution Φ₁ Φ₂ V) (sliceEmb t s) = fderiv ℝ (hodographSolution Φ₁ Φ₂ V₀) (sliceEmb t s)
+    rw [← h1, hd₀.isHodographSolution p hp₀, hd.isHodographSolution p hpV, h.fderiv_solution hd₀ hd₀.isHodographSolution hp₀,
+      h.fderiv_solution hd hd.isHodographSolution hpV]
+    exact ⟨rfl, rfl⟩
+  obtain ⟨τ, -⟩ := h.exists_isStandard hd hd.isHodographSolution hc.ne'
+  obtain ⟨g1, -, g3⟩ := hV.globallyHyperbolic h hd hd.isHodographSolution hc τ
+  refine ⟨inMink U, himg, ⟨⟨(t, 0), hU rfl⟩, ?_⟩, ⟨h.ers_theorem_3_22 hd hc.ne', hdata⟩, by rw [hsurf]; exact hU, h.isHyperbolicOn hd hd.isHodographSolution hc.ne', τ, g1, by
+    rw [hsurf]; exact g3⟩
+  rw [himg]
+  exact hV.past.isPreconnected.image _ h.contDiff_hodographPt.continuous.continuousOn
+
 /-- **Two regions give two globally hyperbolic developments of the same data**, for the subluminal equation, `c > 0`. The domains are `Ψ(V_a)` and `Ψ(V_b)`, in
 the coordinates `(x⁰, x¹)`; the solutions are those of Theorem 3.22, (3.21). -/
 theorem IsGHDRegion.exists_two_developments (h : IsProfile Φ₁ Φ₂) {Va Vb : Opens (ℝ × ℝ)} (ha : IsGHDRegion Φ₁ Φ₂ t Va)
     (hb : IsGHDRegion Φ₁ Φ₂ t Vb) (hc : 0 < c) : ∃ (D : WaveData (biForm c) ℝ ℝ) (Ua Ub : Opens (ℝ × ℝ)),
       D.surface = {x | x.1 = t} ∧ (Ua : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' Va ∧ (Ub : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' Vb ∧
       D.IsGHD (fun _ _ ↦ 0) Ua (hodographSolution Φ₁ Φ₂ Va) ∧ D.IsGHD (fun _ _ ↦ 0) Ub (hodographSolution Φ₁ Φ₂ Vb) := by
-  have himg : ∀ {V U : Opens (ℝ × ℝ)}, IsDiffeoOn (hodograph Φ₁ Φ₂) V U → (inMink U : Set (ℝ × ℝ)) = hodographPt Φ₁ Φ₂ '' V := fun hd ↦ by
-    ext x
-    exact ⟨fun hx ↦ exists_hodographPt_eq hd hx, by rintro ⟨p, hp, rfl⟩; exact mem_inMink_hodographPt hd hp⟩
-  obtain ⟨Ua, hda, hUa⟩ := ha.exists_isDiffeoOn h
-  obtain ⟨Ub, hdb, hUb⟩ := hb.exists_isDiffeoOn h
-  have hsa := h.ers_theorem_3_22 hda hc.ne'
-  have hsb := h.ers_theorem_3_22 hdb hc.ne'
-  set D := sliceData hc t hsa hUa with hD
-  have hsurf : D.surface = {x | x.1 = t} := sliceData_surface hc t hsa hUa
-  -- a solution with the data on such a region is a development
-  have key : ∀ {V U : Opens (ℝ × ℝ)} (_ : IsGHDRegion Φ₁ Φ₂ t V) (hd : IsDiffeoOn (hodograph Φ₁ Φ₂) V U) (_ : {x : ℝ × ℝ | x.1 = t} ⊆ inMink U)
-      (_ : D.HasData (inMink U) (hodographSolution Φ₁ Φ₂ V)), D.IsGHD (fun _ _ ↦ 0) (inMink U) (hodographSolution Φ₁ Φ₂ V) := by
-    intro V U hV hd hU hdata
-    obtain ⟨τ, -⟩ := h.exists_isStandard hd hd.isHodographSolution hc.ne'
-    obtain ⟨g1, -, g3⟩ := hV.globallyHyperbolic h hd hd.isHodographSolution hc τ
-    exact ⟨⟨h.ers_theorem_3_22 hd hc.ne', hdata⟩, by rw [hsurf]; exact hU, h.isHyperbolicOn hd hd.isHodographSolution hc.ne', τ, g1, by
-      rw [hsurf]; exact g3⟩
-  refine ⟨D, inMink Ua, inMink Ub, hsurf, himg hda, himg hdb, key ha hda hUa fun _ _ ↦ ⟨rfl, rfl⟩, key hb hdb hUb fun s _ ↦ ?_⟩
-  -- the two solutions have the same data: one common preimage
-  obtain ⟨p, hp⟩ := h.surjective_hodograph (nullCoord (sliceEmb t s))
-  have h1 : hodographPt Φ₁ Φ₂ p = sliceEmb t s := by rw [hodographPt, hp, nullCoord.symm_apply_apply]
-  have h2 : (hodographPt Φ₁ Φ₂ p).1 = t := by rw [h1]; rfl
-  have hpa := ha.level p h2
-  have hpb := hb.level p h2
-  change hodographSolution Φ₁ Φ₂ Vb (sliceEmb t s) = hodographSolution Φ₁ Φ₂ Va (sliceEmb t s) ∧
-    fderiv ℝ (hodographSolution Φ₁ Φ₂ Vb) (sliceEmb t s) = fderiv ℝ (hodographSolution Φ₁ Φ₂ Va) (sliceEmb t s)
-  rw [← h1, hda.isHodographSolution p hpa, hdb.isHodographSolution p hpb, h.fderiv_solution hda hda.isHodographSolution hpa,
-    h.fderiv_solution hdb hdb.isHodographSolution hpb]
-  exact ⟨rfl, rfl⟩
+  obtain ⟨D, hS, H⟩ := ha.exists_developments h hc
+  obtain ⟨Ua, a1, -, a2⟩ := H Va ha
+  obtain ⟨Ub, b1, -, b2⟩ := H Vb hb
+  exact ⟨D, Ua, Ub, hS, a1, b1, a2, b2⟩
 
 /-- **The two solutions at a point `x = Ψ(p) = Ψ(q)`, `p ∈ V_a`, `q ∈ V_b`, `p ≠ q`: they take different values there**, for increasing profiles. By (3.34) one of
 `p`, `q` has both coordinates larger, and `Φ = Φ₁(ρ) + Φ₂(σ)`. No gradient is used; the paper compares the gradients, `ghd_02_19.tex:723`. -/

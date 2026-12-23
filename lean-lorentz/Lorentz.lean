@@ -49,6 +49,7 @@ import Lorentz.SubluminalMughd
 import Lorentz.QuasilinearExistence
 import Lorentz.UniqueMaximalGhd
 import Lorentz.BornInfeldGHDs
+import Lorentz.BornInfeldMghds
 import Lorentz.NoUGHD
 import Lorentz.NoUGHDLine
 import Lorentz.NoUGHDFlat
