@@ -1,7 +1,7 @@
 # The gluing refactor of `Causal.Causality` (DEC-167)
 
 The design of T-abs-gluing-design (2026-12-23). It binds T-abs-gluing-retype, T-abs-gluing-field,
-T-lad-gluing-reading and T-bind-gluing. Nothing in the library has changed yet.
+T-lad-gluing-reading and T-bind-gluing. Done so far: the base of step 1 (T-abs-gluing-defs, 2026-12-23).
 
 ## 1. What is ruled
 

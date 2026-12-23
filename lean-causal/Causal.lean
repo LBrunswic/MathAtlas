@@ -11,6 +11,7 @@ import Causal.Lines
 import Causal.Measure
 import Causal.Curves
 import Causal.ArcConnected
+import Causal.GluingCurves
 import Causal.LinesCurves
 import Causal.TransparentLine
 import Causal.Galileo

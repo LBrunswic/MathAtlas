@@ -13,7 +13,7 @@ Moved from `Causal.CBG.Ppcm` by T-abs-two-piece-hoist: the section `TwoPiece` an
 a layer-1 module may use them (`Causal.CBG.Ppcm` then reached `Causal.SingularFlat` through
 `Causal.CBG.Geometry`; since T-abs-hoist-cbg-geometry it reaches no model). This module imports
 `Causal.CurveComponents` only, which is ETT-layer (no model, transitively) and brings
-`IsCauchySurfaceOn` (`Causal.Cauchy`), `AbsolutelyMinimalOn` (`Causal.Generated`) and
+`IsCauchySurfaceOn` (`Causal.Cauchy`), `AbsolutelyMinimalOn` (`Causal.Causality`) and
 `timelikeLine` (`Causal.Lines`). `Causal.CBG.Ppcm` imports this module and keeps the rest of the
 gluing.
 

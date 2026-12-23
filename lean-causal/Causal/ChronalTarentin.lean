@@ -53,7 +53,7 @@ tarentin, hence without chronal neighbours: the evidence's second way to
   `interior (J⁻_M(q) ∩ J⁺_M(p))` (`Causal/Properties.lean:77`, `:80`). For `N ∈ 𝓝 x` and
   `V = interior N`, chronal neighbours give `p, p' ∈ V ⊆ N` with `p ≪_V x ≪_V p'`; the set
   `I⁺_V(p) ∩ I⁻_V(p')` is open in `M` (the axioms `isOpen_lt_right`, `isOpen_lt_left` are stated in
-  `M`, `Causal/Causality.lean:81`, `:83`), contains `x`, and lies in `J_M(p, p')` by `le_of_lt` and
+  `M`, `Causality.isOpen_lt_right`, `_left`), contains `x`, and lies in `J_M(p, p')` by `le_of_lt` and
   `le_mono` (`V ≤ ⊤`). The argument is correct as stated and asks nothing more.
 * **Chronology in `V` is used only to put `p, p'` in `N`.** By `lt_mono` the chronological diamond
   of `V` lies in that of `M`, so `p ≪_M x ≪_M p'` with `p, p' ∈ N` is enough: that is `x ∈ Z⁺ ∩ Z⁻`

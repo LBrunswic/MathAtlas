@@ -1,0 +1,20 @@
+{
+ "target": "T-abs-gluing-defs",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {"label": "T-abs-gluing-defs/move", "faithful": true, "marked_correctly": true, "notes": "AbsolutelyMinimalOn, Glues, dual_absolutelyMinimalOn: source text identical to HEAD; the HEAD text recompiled under another root namespace gives the same pp.all types, binder order and universes as the built library. The text of structure Causality (docstring, @[ext], three fields) is identical to HEAD; no field added; it only moves down."},
+  {"label": "T-abs-gluing-defs/dual", "faithful": true, "marked_correctly": true, "notes": "A copy of the structure with the field glues : toPrecausality.Glues compiles; its dual fills the field with C.glues.dual, and dual_dual stays rfl."},
+  {"label": "T-abs-gluing-defs/curves", "faithful": true, "marked_correctly": true, "notes": "The signature is that of docs/GLUING-DESIGN.md § 4. Not vacuous: Probe.lean compiles (linePre glues, orderPre does not). Usable before any Causality: Causal/Static.lean:1-640 recompiled on Causal.GluingCurves, then staticPre, its curve lemmas and staticPre_glues, then a causality with the field filled by staticPre_glues; compiles on standard axioms."}
+ ],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard", "notes": "lake env lean on the four files: no error, no warning. No full build and no make check was run by the auditor (dispatch); the closer's green make check is not re-verified. ladder.py check and binder.py check pass."},
+ "layer": "The Causal modules reached by Causal.GluingCurves: ArcConnected, Causality, Curves, Generated, Properties, Reachable, Subdivision. No model.",
+ "findings": [
+  {"severity": "minor", "where": "lean-causal/Causal/TwoPiece.lean:16", "what": "The docstring says `AbsolutelyMinimalOn` is in `Causal.Generated`. The move makes this false, and REPORT.stale_line_citations does not list it.", "fix": "Outside the write set, for the master: replace `Causal.Generated` by `Causal.Causality` on that line, and add it to the REPORT's list."},
+  {"severity": "minor", "where": "lean-causal/campaign/T-abs-gluing-defs/REPORT.json, stale_line_citations", "what": "The list is incomplete. papers/sbierski-schwarzschild/certificate/binder.toml:288 also cites Causal.Causality.isOpen_Iplus at :254, now :293 (only its :81–83 is listed). Not listed either: roadmap/roadmap.toml:8086 (Iplus l.98, now :87) and papers/bbs/NOTES-3+1.md:3910 (l.74–77, now :257–260) and :4943 (Jplus l.92, now :81).", "fix": "Add them. In binder.toml: :111 and :288 to :264–266, :254 to :293; :272's :55–83 becomes Precausality :55 and Causality :260. ChronalTarentin.lean:56 to :264, :266. The done target's evidence and the dated NOTES quotes may stay as history."}
+ ],
+ "for_the_master": [
+  "Same commit: import Causal.GluingCurves in Causal.lean, and extra_lean_files = [\"Causal/Causality.lean\"] on the ett curation row def:topological_space_causality_absolutely, as the REPORT says.",
+  "docs/GLUING-DESIGN.md says 'Nothing in the library has changed yet' in its introduction: untrue once this is committed."
+ ]
+}

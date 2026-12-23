@@ -1,0 +1,93 @@
+{
+ "target": "T-abs-gluing-defs",
+ "package": "T-abs-gluing-defs",
+ "files": [
+  "Causal/Causality.lean",
+  "Causal/Generated.lean",
+  "Causal/GluingCausality.lean",
+  "Causal/GluingCurves.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "T-abs-gluing-defs/move",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Precausality.AbsolutelyMinimalOn",
+    "Causal.Precausality.Glues",
+    "Causal.Precausality.dual_absolutelyMinimalOn"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "Moved verbatim into Causal/Causality.lean, above the structure Causality. To put them above it, the structure itself (text unchanged) moves down, from before namespace Precausality to after it: dual_absolutelyMinimalOn needs Precausality.dual and dual_dual, which stood below the structure. The file gains `import Mathlib.Logic.Relation`. No field is added to Causality. The SCOPE bullet on gluing now points to Precausality.Glues."
+  },
+  {
+   "label": "T-abs-gluing-defs/dual",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Precausality.dual_glues",
+    "Causal.Precausality.Glues.dual"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "dual_glues : Q.dual.Glues ↔ Q.Glues; Glues.dual : Q.Glues → Q.dual.Glues, the form the field of Causality.dual will use. Causal.Precausality.dual_absolutelyMinimalOn_all (Causal/GluingGeneric/Basic.lean:180) is dual_glues with Glues unfolded; it is left in place."
+  },
+  {
+   "label": "T-abs-gluing-defs/curves",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Precausality.glues_of_curves"
+   ],
+   "hypotheses": [
+    {
+     "paper": "cor:causalement_connexe_minimal: a causally arc-connected causality",
+     "here": "weakened",
+     "note": "a precausality; only (i) ⇒ (ii) of arc-connectedness; no axiom (c), no openness"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "note": "New module Causal/GluingCurves.lean, importing Causal.ArcConnected only; the signature of docs/GLUING-DESIGN.md § 4. Nothing else in the library uses it yet."
+  }
+ ],
+ "instance": "campaign/T-abs-gluing-defs/Probe.lean (compiles, standard axioms). linePre, the timelike line built as a bare Precausality ℝ, glues by glues_of_curves with affine segments (0 ≤ 1 and 0 ≪ 1 hold; the conclusion cuts 0 ≪ 1 into steps shorter than 1/10); its dual glues by Glues.dual. orderPre (x ≤ y with x, y ∈ U, no interval asked) does not glue, so the hypotheses exclude something.",
+ "checks": {
+  "make check": "`taskset -c 0-11 make -C lean-causal check`: exit 0, 'all gates green'. Strict sorry 0 in 378 files; 18950 strict declarations in 378 modules on standard axioms. 22 scaffold declarations rest on the scaffold's existing sorries; no scaffold file was edited. No downstream module needed a repair.",
+  "constant dump": "dump-diff.txt, before (HEAD c20c7312, build up to date) and after: 19080 → 19083 constants; removed none; added the 3 above; 3 changed module (the moved ones); 0 differences in type hash, telescope, universes, value hash, reducibility, protection.",
+  "tools": "ladder.py check and binder.py check: exit 0, output identical to before the edit. emit_lean and emit_test on HEAD's ladder.toml equal the committed Rules.lean and Test.lean.",
+  "layer": "Causal.GluingCurves reaches ArcConnected, Causality, Curves, Generated, Properties, Reachable, Subdivision; ladder.model_path gives None (ETT layer)."
+ },
+ "for_the_master": [
+  "Causal.lean: add `import Causal.GluingCurves` (after line 13, `import Causal.ArcConnected`). It is built by the glob already.",
+  "papers/ett/certificate/curation.toml, row def:topological_space_causality_absolutely (:262–265): add `extra_lean_files = [\"Causal/Causality.lean\"]`. Without it `tools/ledger.py check` on ett fails: 'AbsolutelyMinimalOn not found in its listed files'. Tried on a copy outside the repository: with the line, curate and build give 'all links resolve', and the only rows that change are this one and scope_notes of def:precausality.",
+  "Ledgers to rebuild: ett, barbot, sbierski-mghd, ers-predictability, sbierski-schwarzschild. On the copy the last four change in their header fields only (paper, lean).",
+  "lean-causal/README.md: a row for Causal.GluingCurves; the row of Causal.Causality (:29) can name AbsolutelyMinimalOn and Glues."
+ ],
+ "stale_line_citations": {
+  "moved": "Causal/Causality.lean: structure Causality :77 → :260, isOpen_lt_right :81 → :264, isOpen_lt_left :83 → :266; structure Precausality stays at :55. Causal/Generated.lean: AbsolutelyMinimal :247 → :242; Precausality.generated stays at :109. AbsolutelyMinimalOn is now Causal/Causality.lean:230.",
+  "citing (not edited, outside the write set)": [
+   "Causal/ChronalTarentin.lean:56 (:81, :83)",
+   "papers/sbierski-schwarzschild/certificate/binder.toml:111, :272, :288 (:81–83, :55–83)",
+   "programme/roadmap.toml, evidence of older targets",
+   "kb/entries/0014 (:37, the SCOPE bullet: still about there, but its text now names Glues)"
+  ]
+ },
+ "extra_decls": [],
+ "kb_proposals": [
+  "Precausality.AbsolutelyMinimalOn, Glues, dual_glues and Glues.dual are in Causal.Causality, above the structure Causality; Precausality.glues_of_curves (Causal.GluingCurves) proves gluing for a precausality from curves over [0, 1], before any Causality is built. Worked instance: campaign/T-abs-gluing-defs/Probe.lean.",
+  "A definition moved to another module leaves its full name intact but can break a ledger row: ledger.py check looks for decls in the row's listed files, so add extra_lean_files."
+ ],
+ "notes": "No git write command was run. A temporary copy of the tree used for the ledger trial is left in /tmp/tagd."
+}

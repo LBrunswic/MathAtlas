@@ -39,6 +39,7 @@ merge into it eventually (DEC-158), so the library is grown here in the layout i
 | `Causal.Measure` | `defi:mesure_dieckmann`, `rem:mesure_bord`, `prop:cont_ext_cont` | |
 | `Causal.Curves` | `def:causal_chronological_curve` | causal and chronal curves, as ruled by DEC-6 (OQ-7) |
 | `Causal.ArcConnected` | `def:causal_arc_connectedness`, `def:local_causal_arc_connectedness`, `rem:cac_local`, `prop:cac_engendre`, `cor:causalement_connexe_minimal`, `lem:precausalite_restriction_minimale`, `lem:pushup_local`, `lem:restriction_convexe` | causal arc-connectedness |
+| `Causal.GluingCurves` | — | ETT programme, layer 1 (T-abs-gluing-defs, DEC-167, DEC-308): `Precausality.glues_of_curves`, a precausality whose relations are realised by curves glues on every open set; stated before any `Causality` exists, for the gluing field to come (`docs/GLUING-DESIGN.md`). `Precausality.AbsolutelyMinimalOn`, `Glues` and `dual_glues` are in `Causal.Causality` since; 2026-12-23 |
 | `Causal.LinesCurves` | — | the timelike line is causally arc-connected |
 | `Causal.TransparentLine` | `cexemple:point_transparent` | `rem:minimalite_non_hereditaire` partial (OQ-15) |
 | `Causal.Galileo` | — | `rem:galileo_spacetime_not_strongly` partial: needs n ≥ 1 |

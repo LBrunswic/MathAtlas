@@ -1,3 +1,4 @@
+import Mathlib.Logic.Relation
 import Mathlib.Topology.Sets.Opens
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Bases
@@ -31,11 +32,10 @@ import Mathlib.Topology.Bases
 
 ## SCOPE (disclosed)
 
-* The structure is the paper's **"equivalently"** form. The paper's first sentence says *sheaf
-  with values in `𝐂`*; no gluing axiom is stated there and none is carried here.
-* `defi:categorie_C` is carried on the side of objects only (a preorder and an open transitive
-  relation contained in it, which is what each `(U, ≤_U, ≪_U)` is); its morphisms are not defined
-  in this file, so that label is not claimed.
+* The structure is the paper's **"equivalently"** form. The paper's word *sheaf*, read with gluing
+  (DEC-167), is the property `Precausality.Glues` of this file; it is not a field of `Causality`.
+* `defi:categorie_C` is carried for objects only (each `(U, ≤_U, ≪_U)` is a preorder and an open
+  transitive relation contained in it); morphisms are not defined here: the label is not claimed.
 * `dual` (time reversal) is not in the paper: it is the device by which a statement about the
   past is the statement about the future of the reversed causality.
 
@@ -70,17 +70,6 @@ structure Precausality (M : Type u) [TopologicalSpace M] where
   le_mono : ∀ {U V : Opens M}, V ≤ U → ∀ {x y : M}, le V x y → le U x y
   /-- (b) for the chronological relation. -/
   lt_mono : ∀ {U V : Opens M}, V ≤ U → ∀ {x y : M}, lt V x y → lt U x y
-
-/-- A **causality** on `M` (`defi:causalite`): a precausality whose chronological relation is
-contained in the causal one, axiom (c), and is open. -/
-@[ext]
-structure Causality (M : Type u) [TopologicalSpace M] extends Precausality M where
-  /-- (c), in relational form. -/
-  le_of_lt : ∀ {U : Opens M} {x y : M}, lt U x y → le U x y
-  /-- `I^+_U(x)` is open. -/
-  isOpen_lt_right : ∀ (U : Opens M) (x : M), IsOpen {y | lt U x y}
-  /-- `I^-_U(x)` is open. -/
-  isOpen_lt_left : ∀ (U : Opens M) (x : M), IsOpen {y | lt U y x}
 
 variable {M : Type u} [TopologicalSpace M]
 
@@ -224,7 +213,57 @@ theorem Jminus_singleton_subset (h : P.le U x y) : P.Jminus U {x} ⊆ P.Jminus U
   rw [mem_Jminus_singleton] at hz ⊢
   exact P.le_trans hz h
 
+/-! ### Gluing
+
+The sheaf clause of `defi:causalite` read with gluing (DEC-167), as a property of a precausality. It
+stands above the structure `Causality` so that every construction of one can use it. -/
+
+section Gluing
+
+open Relation
+
+variable {W : Opens M} {Q : Precausality M}
+
+/-- Absolute minimality of the open subset `W`, seen as a spacetime: for every cover of `W` by
+open sets, every relation in an open subset `V` of `W` is a chain of relations localised in the
+members of the cover. -/
+def AbsolutelyMinimalOn (Q : Precausality M) (W : Opens M) : Prop :=
+  ∀ S : Set (Opens M), (∀ x ∈ W, ∃ O ∈ S, x ∈ O) → ∀ V : Opens M, V ≤ W → ∀ x y : M,
+    (Q.le V x y → TransGen (fun a b => ∃ O ∈ S, Q.le (V ⊓ O) a b) x y) ∧
+    (Q.lt V x y → TransGen (fun a b => ∃ O ∈ S, Q.lt (V ⊓ O) a b) x y)
+
+/-- The **hereditary form** of gluing: absolutely minimal on every open set. -/
+def Glues (P : Precausality M) : Prop := ∀ W : Opens M, P.AbsolutelyMinimalOn W
+
+theorem dual_absolutelyMinimalOn : Q.dual.AbsolutelyMinimalOn W ↔ Q.AbsolutelyMinimalOn W := by
+  have key : ∀ R : Precausality M, R.AbsolutelyMinimalOn W → R.dual.AbsolutelyMinimalOn W := by
+    intro R h S hS V hV x y
+    refine ⟨fun hxy => ?_, fun hxy => ?_⟩
+    · exact transGen_swap.2 ((h S hS V hV y x).1 hxy)
+    · exact transGen_swap.2 ((h S hS V hV y x).2 hxy)
+  exact ⟨fun h => by simpa using key _ h, key Q⟩
+
+/-- Time reversal preserves gluing, both ways. -/
+theorem dual_glues : Q.dual.Glues ↔ Q.Glues :=
+  forall_congr' fun _ => dual_absolutelyMinimalOn
+
+/-- The time reversal of a precausality that glues glues: the gluing of `Causality.dual`. -/
+theorem Glues.dual (h : Q.Glues) : Q.dual.Glues := dual_glues.2 h
+
+end Gluing
+
 end Precausality
+
+/-- A **causality** on `M` (`defi:causalite`): a precausality whose chronological relation is
+contained in the causal one, axiom (c), and is open. -/
+@[ext]
+structure Causality (M : Type u) [TopologicalSpace M] extends Precausality M where
+  /-- (c), in relational form. -/
+  le_of_lt : ∀ {U : Opens M} {x y : M}, lt U x y → le U x y
+  /-- `I^+_U(x)` is open. -/
+  isOpen_lt_right : ∀ (U : Opens M) (x : M), IsOpen {y | lt U x y}
+  /-- `I^-_U(x)` is open. -/
+  isOpen_lt_left : ∀ (U : Opens M) (x : M), IsOpen {y | lt U y x}
 
 namespace Causality
 
