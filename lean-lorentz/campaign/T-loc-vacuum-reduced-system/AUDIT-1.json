@@ -1,0 +1,217 @@
+{
+ "target": "T-loc-vacuum-reduced-system",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The end statement is true, has no hidden hypothesis, and does what its consumer needs: from it the auditor proved VacuumLocalUniqueness E K, for E of finite dimension, with standard axioms (consumer_lean). The findings are in docstrings: finite dimension not disclosed in four files, one inexact sentence on the components of R, one heartbeat limit twice what is needed.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "A build of the strict library by another agent was running; after it, the seven modules and VacuumReduced.lean were compiled in order into a directory outside the repository, with -DwarningAsError=true: no error, no warning. Probe.lean gives probe.log exactly (96 declarations, all of the target)."
+ },
+ "checks": {
+  "1_end_statement": "IsGaussianForm.eventuallyEq_of_slice. Hypotheses: both metrics of the form -dt² + h near (0,y₀), h positive definite at (0,y₀), C³ at (0,y₀) (hence near it), Ric = 0 near (0,y₀), equal and with equal ∂_t on the slice near y₀; K of finite dimension. Conclusion: equal on a neighbourhood of (0,y₀), both sides. The frames, the domain and the regularity of the unknowns are built in the proof from these; nothing is asked of a second frame or of a common domain. Satisfied by Kasner's metric (eventuallyEq_timeForm), and by the metric of any smooth vacuum spacetime in normal coordinates. Dimension K = 0 is included.",
+  "2_reduced_system": "Derived again by hand before reading the proof: ∂_t A u = [∂_t, A u] = -∇_{Au}∂_t = -A ω(u)∂_t; ∂_t ω(u)v = 𝓡(∂_t,u)v - ω(ω(u)∂_t)v; second Bianchi on (∂_t,k_i,k_j); its contraction with -1 on ∂_t. The four equations of the Lean are these, signs and index order included. The same four were checked in exact arithmetic in dimension 4 in the audit of T-lor-hyperbolic-system-uniqueness. Ric = 0 enters the third only, near the point.",
+  "3_frame": "∂_t(Av) = -Γ(∂_t,Av), A(0,y) = id. Γ of class C^m near the point, m ≥ 1, gives A of class C^m jointly in (t,y), by the flow of (p,L) ↦ (∂_t, -Γ_p(∂_t)L), whose first component is the line; B of class C^{m+1} gives Γ of class C^m. Invertible near (0,y₀) by continuity from A(0,y₀) = id. No loss of a derivative in y.",
+  "4_difference": "X_i = A₁k_i, H the same for both since B₁ = B₂ on the slice. For the second metric ∂_{A₂k_i} = ∂_{A₁k_i} - ∂_{(A₁-A₂)k_i}, and the last, applied to F₂ or G₂, is DF₂ or DG₂ on (A₁-A₂)k_i, O(|A₁-A₂|) since F₂, G₂ are C¹. In the Lean this is electricRhs, magneticRhs with DF₂, DG₂ and H as a parameter θ evaluated at the same point for both, so exists_lipschitz_along compares x₁ and x₂ only: right. The antisymmetry of G₁ - G₂, dt(X_i) = 0 at (0,y₀), dt(∂_t) = 1 and the positivity of H are proved.",
+  "5_data": "R₁ - R₂ = u_t M(v,w) - v_t M(u,w), M the difference of the ∂_tΓ. The trace over u for v tangent is M(v,w)_t = 0; the pair symmetry then gives M = 0. Right; the constraint equations are not used.",
+  "6_normal_coordinates": "pullField_time: ∂_t B(∂_tΦ,∂_tΦ) = 0 and ∂_t B(∂_tΦ,∂_vΦ) = B(∂_tΦ,∇_v∂_tΦ) = ½∂_v B(∂_tΦ,∂_tΦ) = 0, on both sides of the slice. isGaussianForm_normalExpIn: the geodesic equation of s ↦ exp(sN) in the chart for s ≠ 0, from the geodesic t ↦ exp(tsN) at t = 1, s of either sign; the time orientation fixes N. pullField_normalExpIn_eventuallyEq: any charts of the smooth atlases, SameDataAt near x only; no causality, no embedding.",
+  "7_kasner": "By hand: ω(∂_x)∂_t = p/(1+t) ∂_x; R(∂_t,∂_x)∂_t = (p² - p)/(1+t)² ∂_x; -p = p(p-1) - p². (1,0,0) and (2/3,2/3,-1/3) both satisfy the two Ricci-flat conditions; ∂_t h_yy at t = 0 is 0 and 4/3. As in the Lean. The terms ∂_{X_i} are 0 there, as disclosed.",
+  "8_dimension": "Finite dimension is needed by the traces, the divergence theorem and the inverse; it is in the statements, but the texts of Equations, Data, Gaussian and NormalCoordinates did not say so (finding 1).",
+  "9_heartbeats": "maxHeartbeats 800000 on eventuallyEq_of_slice: 200000 fails, 400000 passes. Reduced (edits). The strict lean-lorentz has no such option elsewhere; lean-causal has up to 1600000.",
+  "10_duplicates": "None with the strict library.",
+  "11_simulation": "On a copy outside the repository: edits, graduation, move. Each old occurs once, in order; the modules at their new places and the module of consumer_lean after them compile with -DwarningAsError=true."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Equations.lean, Data.lean, Gaussian.lean, NormalCoordinates.lean; Frame.lean, checklist",
+   "what": "Finite dimension of K, or of E, and Hausdorff, are hypotheses of most theorems and are not in the checklist or the SCOPE; in Frame.lean the first theorem that asks it is left out.",
+   "fix": "Said (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Data.lean, curvatureTensor_eq, curvature_eq_slice",
+   "what": "« The components of R other than R(∂_t,k)∂_t contain at most one time derivative of h »: R(∂_t,k)k' has the time component -B(R(∂_t,k)∂_t,k') up to sign, with two. True up to the symmetries of R.",
+   "fix": "Said (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Uniqueness.lean",
+   "what": "maxHeartbeats 800000, where 400000 is enough; the header calls « by hand » an argument that is the Lean proof.",
+   "fix": "Both changed (edits)."
+  }
+ ],
+ "plan_review": {
+  "target": "T-loc-vacuum-local-uniqueness",
+  "verdict": "Step (3) was all that was left for VacuumLocalUniqueness, and it is written: consumer_lean. Step (4), the four printed theorems, is a translation, also written there. No hypothesis is cited in any of them.",
+  "form": "LocalUniquenessOfData is the right form to prove: its hypotheses are SameDataAt at every point and two developments, of which only « smooth », « embedding » and « spacelike » are used. localUniqueness_iff_ofData gives LocalUniqueness, so VacuumLocalUniqueness; vacuumCommonDevelopment_iff gives VacuumCommonDevelopment, Theorem 2.6, second half, as printed, which is what the rows of Sbierski 1309.7591 cite.",
+  "how": "f = normalExp_N ∘ Ψ⁻¹, Ψ the local inverse of normalExp_M at (0,x) (isLocalDiffeomorphAt_normalExp). No metrizable neighbourhood and no exists_firstJetAgree_of_sameData are needed, contrary to REPORT's sketch: one point is enough. Isometric at exp_M(p) by the equality of the pull-backs and the surjectivity of DΦ_M; time orientation by firstJetAgree_of_normalExp at ι x and continuity; f ∘ ι = ι' on O since ι is inducing, O small enough that (0,y) is in the source of Ψ.",
+  "finite_dimension": "E of finite dimension is an instance argument of vacuumLocalUniqueness; the definition VacuumLocalUniqueness does not contain it, and the theorems of the rows all assume it. d = 0 is covered.",
+  "rows": "Theorems 2.7, 3.4, 3.6, 3.13 (mghdthm:CommonExtension, ExMCGHD, NotMCGHD, TNDVersion): GHD.exists_isExtension, GHD.existsUnique_isMCGHD, GHD.IsCGHDIn.exists_larger, GHD.IsMCGHD.not_corresponding have the printed hypotheses and conclusions on the printed definitions, so they no longer depend on OQ-186. Whether they are marked is the master's step, after another audit. Theorem 2.8 (mghdthm:MGHD) needs the first half of Theorem 2.6, existence, still cited: it stays under OQ-186. Theorem 2.6 (mghdthm:LocalTheory) is proved in its second half only: partial.",
+  "left_for_the_closer": [
+   "Audit of consumer_lean by someone who did not write it.",
+   "Texts that call VacuumLocalUniqueness, VacuumCommonDevelopment or Theorem 2.6's second half cited: Lorentz/Ricci/Vacuum.lean, InitialData.lean, CommonDevelopments.lean, VacuumRestart/LocalUniqueness.lean, SecondFundamentalForm/Uniqueness.lean, Constraints/Development.lean, PrintedDefinitions/Theorems.lean; README rows, DESIGN §7; the notes of the curation and the binder of papers/sbierski-mghd; the evidence of OQ-186.",
+   "The theorems of Ricci/Vacuum, over a spacetime M₀, and minkowski_vacuum_isUniversal without huniq.",
+   "An instance with two different manifolds: Minkowski space and an open part of it, for example."
+  ]
+ },
+ "consumer_lean": {
+  "for": "T-loc-vacuum-local-uniqueness",
+  "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumLocalUniqueness.lean",
+  "status": "Written by the auditor and read by nobody else; not part of this graduation. Compiles with -DwarningAsError=true, standard axioms, on the scaffold as it is and after the move (then with import Lorentz.VacuumReduced.NormalCoordinates).",
+  "content": "import LorentzScaffold.VacuumReduced.NormalCoordinates\nimport Lorentz.PrintedDefinitions.Theorems\n\n/-!\n# Local uniqueness for the vacuum Einstein equations\n\nTarget T-loc-vacuum-local-uniqueness (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). No label is marked.\nSource: Sbierski, arXiv:1309.7591, `papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`: Theorems 2.6, second half (`:403`), 2.7 (`:411`), 3.4 (`:485`),\n3.6 (`:537`), 3.13 (`:708`).\n\n* `Metric.IsSpacelikeHypersurface.exists_isMorOn_of_isRicciFlat`: two smooth Ricci-flat metrics with the same `(ḡ, k̄)` near a point are isometric near it.\n  The isometry is `exp(s N) ↦ exp(s N')`, isometric by `pullField_normalExpIn_eventuallyEq`.\n* **`vacuumLocalUniqueness`**: `VacuumLocalUniqueness E K`. **`vacuumCommonDevelopment`**: Theorem 2.6, second half.\n* `GHD.exists_isExtension`, `GHD.existsUnique_isMCGHD`, `GHD.IsCGHDIn.exists_larger`, `GHD.IsMCGHD.not_corresponding`: Theorems 2.7, 3.4, 3.6, 3.13 on\n  the printed definitions, with nothing cited.\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| two GHDs of the same data | ✓ carried in the printed theorems; ⚠ weakened for the isometry near a point: no causality, `ι` inducing |\n| the constraint equations | ⚠ weakened: not used |\n| dimension `d + 1`, `d ≥ 1` | ⚠ weakened: `d = 0` included in `vacuumLocalUniqueness`; `E` of finite dimension |\n\n## SCOPE (disclosed)\n\n* The first half of Theorem 2.6, existence, is not proved; Theorem 2.8 needs it.\n* No cosmological constant, no matter.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Bundle Set Topology Filter Module TopologicalSpace\nopen scoped Manifold ContDiff\n\nset_option maxSynthPendingDepth 3\n\nnoncomputable section\n\nnamespace Lorentz\n\nuniverse u v w w'\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F] {S : Type w'} [TopologicalSpace S] [ChartedSpace F S] [IsManifold 𝓘(ℝ, F) ∞ S]\n\n/-- **The isometry from the data.** `gM`, `gN` smooth and Ricci-flat, `ι`, `ι'` smooth spacelike hypersurfaces with the same `(ḡ, k̄)` near `x`, `ι` a\ntopological embedding: near `ι x` there is an isometry `f`, preserving the time orientation, with `f ∘ ι = ι'`. -/\ntheorem Metric.IsSpacelikeHypersurface.exists_isMorOn_of_isRicciFlat {M N : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n    [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) 1 N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]\n    {gM : Metric E M} {gN : Metric E N} {ι : S → M} {ι' : S → N} (h : gM.IsSpacelikeHypersurface F ι) (τM : TimeOrientation gM)\n    (h' : gN.IsSpacelikeHypersurface F ι') (τN : TimeOrientation gN) (hgM : gM.IsCkMetric ∞) (hgN : gN.IsCkMetric ∞)\n    (hRM : IsRicciFlat M gM) (hRN : IsRicciFlat N gN) (hι : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ ι) (hι' : ContMDiff 𝓘(ℝ, F) 𝓘(ℝ, E) ∞ ι')\n    (hιe : IsInducing ι) {x : S} (hdata : ∀ᶠ y in 𝓝 x, h.SameDataAt τM h' τN y) :\n    ∃ (O : Opens M) (f : M → N), ι x ∈ O ∧ τM.IsMorOn τN ∞ O f ∧ ∀ y : S, ι y ∈ O → f (ι y) = ι' y := by\n  have h1i : (1 : ℕ∞ω) ≤ ∞ := by simp\n  set c := chartAt F x with hcd\n  set e := chartAt E (ι x) with hed\n  set e' := chartAt E (ι' x) with hed'\n  have hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, F) ∞ S := IsManifold.chart_mem_maximalAtlas x\n  have he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M := IsManifold.chart_mem_maximalAtlas _\n  have he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ N := IsManifold.chart_mem_maximalAtlas _\n  have he1 := IsManifold.maximalAtlas_subset_of_le h1i he\n  have he1' := IsManifold.maximalAtlas_subset_of_le h1i he'\n  have hx : x ∈ c.source := mem_chart_source F x\n  have hxe : ι x ∈ e.source := mem_chart_source E _\n  have hxe' : ι' x ∈ e'.source := mem_chart_source E _\n  have hz : ∀ y, h.normalExp τM (0, y) = ι y := fun y ↦ (h.normalExp_zero τM hgM y).2\n  have hz' : ∀ y, h'.normalExp τN (0, y) = ι' y := fun y ↦ (h'.normalExp_zero τN hgN y).2\n  obtain ⟨Ψ, hxΨ, heq⟩ := h.isLocalDiffeomorphAt_normalExp τM hgM hι x\n  have hΨo : IsOpen Ψ.source := Ψ.open_source\n  have hinv : ∀ p ∈ Ψ.source, Ψ.symm (h.normalExp τM p) = p := fun p hp ↦ by\n    rw [heq hp]; exact Ψ.toOpenPartialHomeomorph.left_inv hp\n  let f : M → N := fun m ↦ h'.normalExp τN (Ψ.symm m)\n  have hf : ∀ p ∈ Ψ.source, f (h.normalExp τM p) = h'.normalExp τN p := fun p hp ↦ by simp only [f, hinv p hp]\n  have hιT : ι x ∈ Ψ.target := by rw [← hz, heq hxΨ]; exact Ψ.toOpenPartialHomeomorph.map_source hxΨ\n  have hsx : Ψ.symm (ι x) = (0, x) := by rw [← hz]; exact hinv _ hxΨ\n  have hsm : ∀ m ∈ Ψ.target, ContMDiffAt 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) ∞ Ψ.symm m := fun m hm ↦\n    (Ψ.symm.contMDiffOn m hm).contMDiffAt (Ψ.open_target.mem_nhds hm)\n  -- the good points `(s, y)`\n  have hcc : Tendsto (fun p : ℝ × S ↦ (p.1, c p.2)) (𝓝 (0, x)) (𝓝 (0, c x)) :=\n    (continuousAt_fst.prodMk (ContinuousAt.comp (g := c) (c.continuousAt hx) continuousAt_snd)).tendsto\n  have hpull := pullField_normalExpIn_eventuallyEq h τM h' τN hgM hgN hRM hRN hι hι' hdata hc he he' hx hxe hxe'\n  have good : ∀ᶠ p in 𝓝 ((0 : ℝ), x), p ∈ Ψ.source ∧ p.2 ∈ c.source ∧ ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) 𝓘(ℝ, E) ∞ (h'.normalExp τN) p ∧\n      h.normalExp τM p ∈ e.source ∧ h'.normalExp τN p ∈ e'.source ∧\n      ContDiffAt ℝ 4 (h.normalExpIn τM c e) (p.1, c p.2) ∧ (fderiv ℝ (h.normalExpIn τM c e) (p.1, c p.2)).IsInvertible ∧\n      pullField (gM.coordIn e) (h.normalExpIn τM c e) (p.1, c p.2) = pullField (gN.coordIn e') (h'.normalExpIn τN c e') (p.1, c p.2) := by\n    filter_upwards [hΨo.mem_nhds hxΨ, continuousAt_snd.eventually (c.open_source.mem_nhds hx), h'.eventually_normalExp τN hgN hι' x,\n      hcc.eventually (h.eventually_contDiffAt_normalExpIn τM hgM hι hc he hx hxe),\n      hcc.eventually (h'.eventually_contDiffAt_normalExpIn τN hgN hι' hc he' hx hxe'),\n      hcc.eventually (h.eventually_isInvertible_fderiv_normalExpIn τM hgM hι hc he hx hxe), hcc.eventually hpull] with p a1 a2 a3 a4 a5 a6 a7\n    have b1 := a4.2.2\n    have b2 := a5.2.2\n    simp only [c.left_inv a2] at b1 b2\n    exact ⟨a1, a2, a3.2, b1, b2, a4.1, a6, a7⟩\n  -- `f` is smooth and isometric near `ι x`\n  have hev : ∀ᶠ m in 𝓝 (ι x), ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f m ∧ ∀ v w : TangentSpace 𝓘(ℝ, E) m,\n      gN.val (f m) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f m v) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f m w) = gM.val m v w := by\n    have hcont : Tendsto Ψ.symm (𝓝 (ι x)) (𝓝 (0, x)) := by have := (hsm _ hιT).continuousAt.tendsto; rwa [hsx] at this\n    filter_upwards [hcont.eventually good.eventually_nhds, Ψ.open_target.mem_nhds hιT] with m hm hmT\n    obtain ⟨p, hpm⟩ : ∃ p, Ψ.symm m = p := ⟨_, rfl⟩\n    rw [hpm] at hm\n    obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩ := hm.self_of_nhds\n    have hmp : m = h.normalExp τM p := by\n      rw [heq a1, ← hpm]; exact (Ψ.toOpenPartialHomeomorph.right_inv hmT).symm\n    have hfm : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f m := ContMDiffAt.comp (g := h'.normalExp τN) m (by rw [hpm]; exact a3) (hsm m hmT)\n    refine ⟨hfm, ?_⟩\n    subst hmp\n    intro v w\n    have hfp := hf p a1\n    have hfe : f (h.normalExp τM p) ∈ e'.source := by rw [hfp]; exact a5\n    have hfd := hfm.mdifferentiableAt (by simp)\n    set q : ℝ × F := (p.1, c p.2) with hq\n    have hΦ : h.normalExpIn τM c e q = e (h.normalExp τM p) := by simp only [normalExpIn, hq, c.left_inv a2]\n    have hΦ' : h'.normalExpIn τN c e' q = e' (f (h.normalExp τM p)) := by simp only [normalExpIn, hq, c.left_inv a2, hfp]\n    -- `ψ ∘ Φ = Φ'` near `q`\n    have hcomp : (readIn e e' f ∘ h.normalExpIn τM c e) =ᶠ[𝓝 q] h'.normalExpIn τN c e' := by\n      have hq2 : Tendsto (fun q : ℝ × F ↦ (q.1, c.symm q.2)) (𝓝 q) (𝓝 p) := by\n        have hc0 : ContinuousAt (fun q : ℝ × F ↦ (q.1, c.symm q.2)) q :=\n          continuousAt_fst.prodMk (ContinuousAt.comp (g := c.symm) (c.continuousAt_symm (c.map_source a2)) continuousAt_snd)\n        have := hc0.tendsto\n        simp only [hq, c.left_inv a2] at this\n        exact this\n      filter_upwards [hq2.eventually hm] with r hr\n      change e' (f (e.symm (e (h.normalExp τM (r.1, c.symm r.2))))) = e' (h'.normalExp τN (r.1, c.symm r.2))\n      rw [e.left_inv hr.2.2.2.1, hf _ hr.1]\n    have hψ : DifferentiableAt ℝ (readIn e e' f) (h.normalExpIn τM c e q) := by\n      rw [hΦ]; exact (contDiffAt_readIn hfm he he' a4 hfe).differentiableAt (by simp)\n    have hD : fderiv ℝ (h'.normalExpIn τN c e') q = (fderiv ℝ (readIn e e' f) (e (h.normalExp τM p))) ∘L fderiv ℝ (h.normalExpIn τM c e) q := by\n      rw [← hcomp.fderiv_eq, fderiv_comp q hψ (a6.differentiableAt (by norm_num)), hΦ]\n    obtain ⟨a, ha⟩ := a7.surjective (Metric.dchart e (h.normalExp τM p) v)\n    obtain ⟨b, hb⟩ := a7.surjective (Metric.dchart e (h.normalExp τM p) w)\n    have k := congrArg (fun L : ℝ × F →L[ℝ] ℝ × F →L[ℝ] ℝ ↦ L a b) a8\n    simp only [pullField_apply, hD, ContinuousLinearMap.comp_apply, hΦ, hΦ', ha, hb] at k\n    rw [fderiv_readIn hfd he1 he1' a4 hfe, fderiv_readIn hfd he1 he1' a4 hfe] at k\n    exact (gN.val_eq_coordIn he1' hfe _ _).trans (k.symm.trans (gM.val_eq_coordIn he1 a4 v w).symm)\n  -- the time orientation\n  have hjet := firstJetAgree_of_normalExp h τM h' τN hgM hgN hι hι' hdata hev.self_of_nhds.1 (eventually_of_mem (hΨo.mem_nhds hxΨ) hf)\n  obtain ⟨W, hW, hWo, hxW⟩ := eventually_nhds_iff.1 hev\n  have hτ : ∀ᶠ m in 𝓝 (ι x), gN.val (f m) (τN.field (f m)) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f m (τM.field m)) < 0 :=\n    ((τM.continuousOn_val_field_mfderiv τN hWo fun m hm ↦ ((hW m hm).1.of_le h1i).contMDiffWithinAt).continuousAt\n      (hWo.mem_nhds hxW)).eventually_lt_const (hjet.isFutureTimelike _ rfl).2\n  -- `f ∘ ι = ι'`\n  obtain ⟨V, hVo, hV⟩ := hιe.isOpen_iff.1 (hΨo.preimage (by fun_prop : Continuous fun y : S ↦ ((0 : ℝ), y)))\n  obtain ⟨O, hO, hOo, hxO⟩ := eventually_nhds_iff.1 (hev.and (hτ.and (hVo.mem_nhds (show x ∈ ι ⁻¹' V by rw [hV]; exact hxΨ))))\n  refine ⟨⟨O, hOo⟩, f, hxO, ⟨⟨fun m hm ↦ (hO m hm).1.1.contMDiffWithinAt, fun m hm ↦ (hO m hm).1.2⟩, fun m hm ↦ (hO m hm).2.1⟩, fun y hy ↦ ?_⟩\n  have hy' : ((0 : ℝ), y) ∈ Ψ.source := by\n    have : y ∈ ι ⁻¹' V := (hO _ hy).2.2\n    rw [hV] at this; exact this\n  rw [← hz y, hf _ hy', hz']\n\nvariable {K : Type w} [NormedAddCommGroup K] [NormedSpace ℝ K]\n\n/-- **Local uniqueness for the vacuum equation is a theorem**, for `E` of finite dimension. -/\ntheorem vacuumLocalUniqueness : VacuumLocalUniqueness.{u, w} E K :=\n  localUniqueness_iff_ofData.2 fun {_ _ _} _ _ _ _ _ _ _ _ _ _ _ _ _ _ {_ _} hgM hgN hPM hPN τM τN _ _ _ _ h h' hdata _ ↦\n    h.isSpacelikeHypersurface.exists_isMorOn_of_isRicciFlat τM h'.isSpacelikeHypersurface τN hgM hgN hPM hPN h.contMDiff h'.contMDiff\n      h.isEmbedding.isInducing (.of_forall hdata)\n\n/-- Theorem 2.6 of Sbierski, second half. -/\ntheorem vacuumCommonDevelopment [FiniteDimensional ℝ K] (hK : finrank ℝ K + 1 = finrank ℝ E) : VacuumCommonDevelopment E K :=\n  (vacuumCommonDevelopment_iff hK).2 vacuumLocalUniqueness\n\n\n/-! ### The printed theorems, with no cited hypothesis -/\n\nnamespace GHD\n\nvariable [FiniteDimensional ℝ K] {D : VacuumData.{u} K}\n\n/-- **Global uniqueness** (Sbierski 1309.7591, Theorem 2.7, `Maximal_GHD2.tex:411`): two GHDs of the same initial data have a common extension. -/\ntheorem exists_isExtension (M M' : GHD E D) : ∃ N : GHD E D, N.IsExtension M ∧ N.IsExtension M' := by\n  obtain ⟨Q, _, _, _, -, t, κ, h1, h2, h3⟩ :=\n    vacuum_ghd_exists_common_extension (vacuumCommonDevelopment M.finrank_add_one) M.isGHD M'.isGHD\n  exact ⟨⟨Q, t, κ, h1⟩, isExtension_iff_isExtensionOf.2 h2, isExtension_iff_isExtensionOf.2 h3⟩\n\n/-- **Existence of the maximal common globally hyperbolic development** (Theorem 3.4, `Maximal_GHD2.tex:485`). -/\ntheorem existsUnique_isMCGHD (M M' : GHD E D) : ∃! U : Opens M.carrier, M.IsMCGHD M' U := by\n  obtain ⟨U, ψ, h1, h2, -⟩ := vacuum_exists_maximal_isCommonGHD (vacuumCommonDevelopment M.finrank_add_one) M.isGHD M'.isGHD\n  have h3 : M.IsMCGHD M' U := isMCGHD_iff.2 ⟨isCGHDIn_iff.2 ⟨ψ, h1⟩, fun V hV ↦\n    let ⟨χ, h4⟩ := isCGHDIn_iff.1 hV; (h2 V χ h4).1⟩\n  exact ⟨U, h3, fun U' h' ↦ le_antisymm ((isMCGHD_iff.1 h3).2 _ (isMCGHD_iff.1 h').1)\n    ((isMCGHD_iff.1 h').2 _ (isMCGHD_iff.1 h3).1)⟩\n\n/-- **Theorem 3.6** (`Maximal_GHD2.tex:537`). -/\ntheorem IsCGHDIn.exists_larger {M M' : GHD E D} {U : Opens M.carrier} (hU : M.IsCGHDIn M' U)\n    (hc : ∃ p p', M.IsCorrespondingBoundaryPoints M' U p p') :\n    (∃ (U' : Opens M.carrier) (h' : M.IsCGHDIn M' U'), U < U' ∧\n      (M.restrict U' h'.choose).IsExtension (M.restrict U hU.choose)) ∧ ¬ M.IsMCGHD M' U := by\n  obtain ⟨ψ, h1⟩ := isCGHDIn_iff.1 hU\n  obtain ⟨p, p', h2⟩ := hc\n  obtain ⟨h3, h4, h5⟩ := (isCorrespondingBoundaryPoints_iff_corresponds h1).1 h2\n  obtain ⟨⟨U', ψ', hlt, -, h6⟩, -⟩ := vacuum_isCommonGHD_exists_larger (vacuumCommonDevelopment M.finrank_add_one) M.isGHD M'.isGHD h1\n    ⟨p, h3, p', h4, h5⟩\n  have h7 : M.IsCGHDIn M' U' := isCGHDIn_iff.2 ⟨ψ', h6⟩\n  exact ⟨⟨U', h7, hlt, (isExtension_restrict_iff _ _).2 hlt.le⟩, fun hm ↦\n    not_le_of_gt hlt ((isMCGHD_iff.1 hm).2 U' h7)⟩\n\n/-- **Theorem 3.13** (`Maximal_GHD2.tex:708`). -/\ntheorem IsMCGHD.not_corresponding {M M' : GHD E D} {U : Opens M.carrier} (hU : M.IsMCGHD M' U) (p : M.carrier) (p' : M'.carrier) :\n    ¬ M.IsCorrespondingBoundaryPoints M' U p p' :=\n  fun hc ↦ (IsCGHDIn.exists_larger hU.choose ⟨p, p', hc⟩).2 hU\n\nend GHD\n\nend Lorentz\n"
+ },
+ "how_to_apply": "1. edits. 2. graduation, whose import renames are at the paths before the move. 3. Move VacuumReduced.lean and VacuumReduced/ to lean-lorentz/Lorentz/. 4. new_files. consumer_lean goes to its own target.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Frame.lean",
+   "old": "| `K` of finite dimension | ⚠ weakened to complete for the existence and the invertibility; carried from `apply_time` on |",
+   "new": "| `K` of finite dimension | ⚠ weakened to complete for the existence and the invertibility, not used on the slice; carried for `eventually_eq_zero_of_transport` and from `apply_time` on |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Equations.lean",
+   "old": "* Where `B(0, y)` is degenerate `gramInv` is a junk value.\n",
+   "new": "* Where `B(0, y)` is degenerate `gramInv` is a junk value.\n* `K` is of finite dimension, but for the structure equation, `sliceBasis`, `IsGaussianForm.split` and `IsGaussianForm.christoffel_time`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Data.lean",
+   "old": "* The components of `R` are not written in terms of `h` and `∂_t h`; two metrics are compared.\n",
+   "new": "* The components of `R` are not written in terms of `h` and `∂_t h`; two metrics are compared.\n* `K` is of finite dimension from `curvatureTensor_eq` on, `christoffel_eq_slice` excepted.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Data.lean",
+   "old": "/-- **The Ricci equation determines the curvature from its components without `R(∂_t, k)∂_t`**, by algebra.",
+   "new": "/-- **The Ricci equation determines the components `β(R(∂_t, k)∂_t, k')` of the curvature from the others**, by algebra."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Data.lean",
+   "old": "The components of `R` other than\n`R(∂_t, k)∂_t` contain at most one time derivative of `h`; `Ric = 0` gives these.",
+   "new": "The components of `R` other than\n`B(R(∂_t, k)∂_t, k')`, up to the symmetries of `R`, contain at most one time derivative of `h`; `Ric = 0` gives these."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Uniqueness.lean",
+   "old": "By hand, for the differences of the unknowns, `X_i = A₁ k_i`:",
+   "new": "For the differences of the unknowns the proof takes `X_i = A₁ k_i`:"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Uniqueness.lean",
+   "old": "set_option maxHeartbeats 800000 in\n",
+   "new": "set_option maxHeartbeats 400000 in\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Gaussian.lean",
+   "old": "* The derivative of `Φ` is assumed invertible in `IsNormalMap.pullField_eventuallyEq`. For the normal exponential map see `VacuumReduced/NormalCoordinates`.\n",
+   "new": "* The derivative of `Φ` is assumed invertible in `IsNormalMap.pullField_eventuallyEq`. For the normal exponential map see `VacuumReduced/NormalCoordinates`.\n* `K` is of finite dimension from `IsNormalMap.pullField_time` on. The forms `B` are symmetric everywhere, not only near the point.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/NormalCoordinates.lean",
+   "old": "| globally hyperbolic developments, `S` connected, `ι` an embedding | ⚠ weakened: not used |\n",
+   "new": "| globally hyperbolic developments, `S` connected, `ι` an embedding | ⚠ weakened: not used |\n| `M`, `N` Hausdorff, of finite dimension | ✓ carried, for the exponential map and the Ricci tensor; modelled on one space `E` |\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-reduced-system/REPORT.json",
+   "old": "has set_option maxHeartbeats 800000;",
+   "new": "has set_option maxHeartbeats 400000;"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Frame\n",
+   "new": "import Lorentz.VacuumReduced.Frame\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Equations\n",
+   "new": "import Lorentz.VacuumReduced.Equations\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Data\n",
+   "new": "import Lorentz.VacuumReduced.Data\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Uniqueness\n",
+   "new": "import Lorentz.VacuumReduced.Uniqueness\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Gaussian\n",
+   "new": "import Lorentz.VacuumReduced.Gaussian\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced.lean",
+   "old": "import LorentzScaffold.VacuumReduced.NormalCoordinates\n",
+   "new": "import Lorentz.VacuumReduced.NormalCoordinates\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Examples\n",
+   "new": "import Lorentz.VacuumReduced.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Equations.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Frame\n",
+   "new": "import Lorentz.VacuumReduced.Frame\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Data.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Equations\n",
+   "new": "import Lorentz.VacuumReduced.Equations\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Uniqueness.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Data\n",
+   "new": "import Lorentz.VacuumReduced.Data\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Gaussian.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Uniqueness\n",
+   "new": "import Lorentz.VacuumReduced.Uniqueness\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/NormalCoordinates.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Gaussian\n",
+   "new": "import Lorentz.VacuumReduced.Gaussian\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumReduced/Examples.lean",
+   "old": "import LorentzScaffold.VacuumReduced.Gaussian\n",
+   "new": "import Lorentz.VacuumReduced.Gaussian\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-reduced-system/Probe.lean",
+   "old": "import LorentzScaffold.VacuumReduced\n",
+   "new": "import Lorentz.VacuumReduced\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.SecondBianchi\n",
+   "new": "import Lorentz.SecondBianchi\nimport Lorentz.VacuumReduced\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "with the bounds of their right sides; Kasner's metrics as tests |\n",
+   "new": "with the bounds of their right sides; Kasner's metrics as tests |\n| `Lorentz.VacuumReduced.*` | the vacuum equation in a frame parallel along the normal geodesics of a spacelike hypersurface: a closed first order system for the frame, its connection and the curvature (`reduced_system`); two Ricci-flat C³ metrics `-dt² + h(t, y)` with the same `h` and `∂_t h` at `t = 0` are equal near the slice (`IsGaussianForm.eventuallyEq_of_slice`); the metric read by the normal exponential map is `-dt² + h`, for `t ≠ 0` too; two smooth Ricci-flat metrics with the same `(ḡ, k̄)` are equal in normal coordinates (`pullField_normalExpIn_eventuallyEq`); no isometry between manifolds yet; Kasner's metric in proper time as a test |\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "and no basis is fixed. It is meant for the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like\nsystem coupled with transport equations for the frame and its connection (`eventuallyEq_zero_maxwell`). Until that system is derived,\n`VacuumLocalUniqueness` stays cited.\n",
+   "new": "and no basis is fixed. It serves the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like\nsystem coupled with transport equations for the frame and its connection (`eventuallyEq_zero_maxwell`). That system is `reduced_system`\n(`Lorentz/VacuumReduced/`), for a metric `-dt² + h(t, y)`, `IsGaussianForm`; a smooth metric has this form in the coordinates of the normal exponential\nmap (`isGaussianForm_normalExpIn`), and there two Ricci-flat metrics with the same `(ḡ, k̄)` are equal (`pullField_normalExpIn_eventuallyEq`). No gauge\nis solved for and no constraint equation is used. `VacuumLocalUniqueness` stays cited until the isometry between the manifolds is written from it.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0055](entries/0055-lengths-and-distance.md) | pattern | Lorentzian length, distance and timelike diameter of a continuous metric |\n",
+   "new": "| [0055](entries/0055-lengths-and-distance.md) | pattern | Lorentzian length, distance and timelike diameter of a continuous metric |\n| [0056](entries/0056-vacuum-metrics-in-normal-coordinates.md) | pattern | Vacuum metrics in normal coordinates: the reduced system and uniqueness |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0056-vacuum-metrics-in-normal-coordinates.md",
+   "content": "---\nid: 0056\ntitle: \"Vacuum metrics in normal coordinates: the reduced system and uniqueness\"\nkind: pattern\ncreated: 2026-12-23\n---\n- A metric `-dt² + h(t, y)` on `ℝ × K` is `IsGaussianForm B y₀`. Two of them, C³ and Ricci-flat near `(0, y₀)`, with the same `h` and `∂_t h` at `t = 0`, are equal near `(0, y₀)`: `IsGaussianForm.eventuallyEq_of_slice`, `K` of finite dimension. The constraint equations are not needed.\n- For a hypersurface of a manifold: `normalExpIn τ c e` is the normal exponential map in charts, `isGaussianForm_normalExpIn` gives the form, for `t ≠ 0` too, and `pullField_normalExpIn_eventuallyEq` the equality of two vacuum metrics with the same `(ḡ, k̄)`.\n- The frame parallel along `∂_t`: `exists_isParallelFrame`, C^m for `Γ` C^m, from `ContDiffOn.exists_localFlow` for the field `(p, L) ↦ (∂_t, -Γ_p(∂_t) L)`. Its equations: `IsParallelFrame.fderiv_time`, `IsParallelFrame.fderiv_frameConn_time`, `reduced_system`.\n- A quantity constant along `∂_t`: `eventually_eq_zero_of_transport`; no uniqueness theorem for an ODE is needed.\n- Uniqueness for a quasilinear first order system: take the principal part of the first solution. The difference of the principal parts, applied to the derivative of the second solution, is of order zero in the unknowns. Put these derivatives in a parameter `θ` and use `exists_lipschitz_along` for a C¹ function `P(θ, x)`.\n- When the unifier unfolds `frameConn`, `frameCurvature`, `christoffel` and runs out of time, make them locally irreducible.\n"
+  }
+ ]
+}

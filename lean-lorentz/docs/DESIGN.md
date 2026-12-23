@@ -213,9 +213,11 @@ achronal, so a negative statement on developments must say what its `S` is: for 
 
 For first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on
 `{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product
-and no basis is fixed. It is meant for the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like
-system coupled with transport equations for the frame and its connection (`eventuallyEq_zero_maxwell`). Until that system is derived,
-`VacuumLocalUniqueness` stays cited.
+and no basis is fixed. It serves the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like
+system coupled with transport equations for the frame and its connection (`eventuallyEq_zero_maxwell`). That system is `reduced_system`
+(`Lorentz/VacuumReduced/`), for a metric `-dt² + h(t, y)`, `IsGaussianForm`; a smooth metric has this form in the coordinates of the normal exponential
+map (`isGaussianForm_normalExpIn`), and there two Ricci-flat metrics with the same `(ḡ, k̄)` are equal (`pullField_normalExpIn_eventuallyEq`). No gauge
+is solved for and no constraint equation is used. `VacuumLocalUniqueness` stays cited until the isometry between the manifolds is written from it.
 
 A class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has
 `LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8

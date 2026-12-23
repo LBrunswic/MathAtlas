@@ -1,0 +1,265 @@
+{
+ "target": "T-loc-vacuum-reduced-system",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/VacuumReduced.lean",
+  "scaffold/LorentzScaffold/VacuumReduced/Frame.lean",
+  "scaffold/LorentzScaffold/VacuumReduced/Equations.lean",
+  "scaffold/LorentzScaffold/VacuumReduced/Data.lean",
+  "scaffold/LorentzScaffold/VacuumReduced/Uniqueness.lean",
+  "scaffold/LorentzScaffold/VacuumReduced/Gaussian.lean",
+  "scaffold/LorentzScaffold/VacuumReduced/NormalCoordinates.lean",
+  "scaffold/LorentzScaffold/VacuumReduced/Examples.lean",
+  "campaign/T-loc-vacuum-reduced-system/Probe.lean",
+  "campaign/T-loc-vacuum-reduced-system/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.VacuumReduced",
+ "sorry_count": 0,
+ "warnings": 0,
+ "warnings_note": "each file also checked with lake env lean -DwarningAsError=true",
+ "labels": [],
+ "axioms": "probe.log: #print axioms of the 96 theorems and definitions; each depends on propext, Classical.choice, Quot.sound only",
+ "conventions": {
+  "space": "V = R x K, d_t = (1,0), slice t = 0; statements hold near (0,y0) (filter 'eventually'), on both sides of the slice",
+  "frame": "A(t,y) in End V, d_t(A v) = -Gamma(d_t, A v), A(0,y) = id; omega = frameConn, RR = frameCurvature (SecondBianchi/Frame)",
+  "transport_A": "d_t A u = -A omega(u) d_t",
+  "transport_omega": "d_t omega(u)v = RR(d_t,u)v - omega(omega(u)d_t)v",
+  "structure": "RR(a,b)c = d_{Aa} omega(b)c - d_{Ab} omega(a)c + omega(a)omega(b)c - omega(b)omega(a)c - omega(omega(a)b - omega(b)a)c",
+  "electric": "F_j = RR(d_t,k_j), G_ij = RR(k_i,k_j), X_i = A k_i, H = inverse of (B(0,y)(k_i,k_j)): d_t F_j - sum H^il d_{X_i} G_lj = sum H^il [omega(k_i).RR](k_l,k_j)",
+  "magnetic": "d_t G_ij - (d_{X_i}F_j - d_{X_j}F_i) = [omega(k_i).RR](d_t,k_j) - [omega(k_j).RR](d_t,k_i)",
+  "differences": "X_i = A_1 k_i in the uniqueness argument; d_{(A_1-A_2)k_i} of F_2, G_2 is O(|A_1-A_2|)"
+ },
+ "items": [
+  {
+   "item": "parallel frame: existence, joint regularity, invertibility",
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsParallelFrame",
+    "Lorentz.exists_isParallelFrame",
+    "Lorentz.IsGaussianForm.exists_isParallelFrame",
+    "Lorentz.IsParallelFrame.isInvertible"
+   ],
+   "regularity": "Gamma C^m near (0,y0) gives A C^m, m >= 1 natural or infinity; B C^{m+1} gives A C^m",
+   "hypotheses": [
+    {
+     "target": "K finite-dimensional",
+     "here": "weakened",
+     "note": "K complete for a general Gamma"
+    }
+   ],
+   "note": "From ContDiffOn.exists_localFlow, by the suspension (p, L) -> (d_t, -Gamma_p(d_t) L)."
+  },
+  {
+   "item": "omega(d_t) = 0, A d_t = d_t, transport equation of A",
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsParallelFrame.apply_time",
+    "Lorentz.IsParallelFrame.frameConn_time",
+    "Lorentz.IsParallelFrame.fderiv_time"
+   ],
+   "regularity": "A C^1, Gamma continuous at (0,y0)",
+   "hypotheses": [
+    {
+     "target": "B = -dt^2 + h",
+     "here": "weakened",
+     "note": "Gamma(d_t,d_t) = 0, and Gamma symmetric for the last"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item": "transport equation of omega; second structure equation",
+   "status": "closed",
+   "decls": [
+    "Lorentz.frameCurvature_eq_frameConn",
+    "Lorentz.IsParallelFrame.fderiv_frameConn_time"
+   ],
+   "regularity": "A C^2, Gamma C^1",
+   "hypotheses": [
+    {
+     "target": "Ric = 0",
+     "here": "weakened",
+     "note": "not used"
+    }
+   ],
+   "note": "The structure equation holds for any C^2 frame of a symmetric connection on a Banach space."
+  },
+  {
+   "item": "Gram matrix of the frame constant in t",
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsGaussianForm",
+    "Lorentz.IsGaussianForm.frame_gram"
+   ],
+   "regularity": "B C^1, A C^1",
+   "hypotheses": [],
+   "note": ""
+  },
+  {
+   "item": "evolution equations in the shape of exists_nhds_forall_eq_zero_maxwell; the whole reduced system",
+   "status": "closed",
+   "decls": [
+    "Lorentz.reduced_system",
+    "Lorentz.sliceBasis",
+    "Lorentz.gramInv",
+    "Lorentz.gramInv_mul",
+    "Lorentz.gramInv_symm",
+    "Lorentz.IsGaussianForm.gramInv_pos",
+    "Lorentz.contDiffAt_gramInv"
+   ],
+   "regularity": "B C^3 at (0,y0), A C^2",
+   "hypotheses": [
+    {
+     "target": "Ric = 0 near (0,y0)",
+     "here": "carried",
+     "note": "enters the equation of F only"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item": "data at t = 0",
+   "status": "closed",
+   "decls": [
+    "Lorentz.curvatureTensor_eq",
+    "Lorentz.christoffel_eq_slice",
+    "Lorentz.curvature_eq_slice",
+    "Lorentz.frame_data_eq_slice"
+   ],
+   "regularity": "B_1, B_2 C^3",
+   "hypotheses": [
+    {
+     "target": "same first jet at t = 0",
+     "here": "weakened",
+     "note": "B_1 = B_2 and d_t B_1 = d_t B_2 on the slice"
+    },
+    {
+     "target": "Ric = 0",
+     "here": "weakened",
+     "note": "on the slice"
+    }
+   ],
+   "note": "Stated as: two metrics with the same jet have the same (A, omega, RR). The constraint equations are not used."
+  },
+  {
+   "item": "uniqueness at chart level",
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsGaussianForm.eventuallyEq_of_slice"
+   ],
+   "regularity": "B_1, B_2 C^3 at (0,y0); then A C^2, omega C^1, RR C^1",
+   "hypotheses": [
+    {
+     "target": "smooth",
+     "here": "weakened",
+     "note": "C^3"
+    },
+    {
+     "target": "K finite-dimensional",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "target": "Ric = 0 near (0,y0)",
+     "here": "carried",
+     "note": "for both"
+    }
+   ],
+   "note": "End statement asked by the dispatch."
+  },
+  {
+   "item": "point (1): -dt^2 + h for t != 0 too in Gaussian coordinates, chart level",
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsNormalMap.pullField_time",
+    "Lorentz.IsNormalMap.isGaussianForm",
+    "Lorentz.ricciTrace_pullField_eq_zero",
+    "Lorentz.IsNormalMap.pullField_eventuallyEq"
+   ],
+   "regularity": "pullField_time: B C^1, Phi C^2; the uniqueness: B C^3, Phi C^4",
+   "hypotheses": [
+    {
+     "target": "lines are geodesics",
+     "here": "carried",
+     "note": "covHess B Phi (d_t,d_t) = 0 near (0,y0)"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "item": "point (1) for the normal exponential map, and uniqueness in normal coordinates from the data",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.IsSpacelikeHypersurface.normalExpIn",
+    "Lorentz.Metric.IsSpacelikeHypersurface.eventually_covHess_normalExpIn",
+    "Lorentz.Metric.IsSpacelikeHypersurface.isGaussianForm_normalExpIn",
+    "Lorentz.Metric.IsSpacelikeHypersurface.pullField_normalExpIn_eventuallyEq"
+   ],
+   "regularity": "smooth metrics and hypersurfaces",
+   "hypotheses": [
+    {
+     "target": "globally hyperbolic developments, Sig connected, iota an embedding",
+     "here": "weakened",
+     "note": "not used"
+    }
+   ],
+   "note": "Any charts c of S, e of M, e' of N. Hypothesis on the data: SameDataAt near x."
+  },
+  {
+   "item": "tests on Kasner's metric in proper time",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Kasner.timeForm",
+    "Lorentz.Kasner.timeForm_eq_pullField",
+    "Lorentz.Kasner.isGaussianForm_timeForm",
+    "Lorentz.Kasner.ricciTrace_timeForm",
+    "Lorentz.Kasner.isParallelFrame_timeFrame",
+    "Lorentz.Kasner.frameConn_timeFrame",
+    "Lorentz.Kasner.curvature_timeForm",
+    "Lorentz.Kasner.transport_frameConn_timeFrame",
+    "Lorentz.Kasner.eventuallyEq_timeForm",
+    "Lorentz.Kasner.timeForm_not_eventuallyEq"
+   ],
+   "regularity": "smooth for t > -1",
+   "hypotheses": [],
+   "note": "All hypotheses of the uniqueness theorem hold on it. Transport equation of omega on (d_x,d_t) at t = 0, sides computed apart: -p and p(p-1) - p^2. d_t h cannot be dropped from the data: exponents (1,0,0) and (2/3,2/3,-1/3)."
+  }
+ ],
+ "extra_decls": [
+  "Lorentz.eventually_eq_zero_of_transport",
+  "Lorentz.fderiv_sub_of_slice",
+  "Lorentz.fderiv_eq_of_slice",
+  "Lorentz.exists_lipschitz_along",
+  "Lorentz.isInvertible_pullField",
+  "Lorentz.eventually_ricciTrace_pullField_eq_zero",
+  "Lorentz.Metric.IsSpacelikeHypersurface.eventually_isInvertible_fderiv_normalExpIn"
+ ],
+ "findings": [
+  "The derivation in the roadmap evidence is confirmed, signs included. The positive form H + 2 e0 x e0 is not needed.",
+  "The data step needs no formula for R_0i0j: the difference of the curvatures is u_t M(v,w) - v_t M(u,w); its Ricci contraction on (v,w), v tangent to the slice, is the time component of M(v,w); the pair symmetry gives the rest."
+ ],
+ "questions": [],
+ "not_done": [
+  "The isometry f between open sets of the two manifolds (VacuumLocalUniqueness) is not constructed.",
+  "The components of R at t = 0 are not written in terms of h and d_t h.",
+  "No domain of dependence: the neighbourhood depends on both metrics.",
+  "On Kasner's metric the curvature components depend on t only, so the terms d_{X_i} of the two evolution equations are 0 there and are not tested by an instance. pullField_normalExpIn_eventuallyEq has no instance with two different manifolds."
+ ],
+ "for_T-loc-vacuum-local-uniqueness": [
+  "Steps (1) and (2) of its evidence are closed: pullField_normalExpIn_eventuallyEq. What is left is step (3), then step (4), the printed theorems.",
+  "Work with LocalUniquenessOfData (localUniqueness_iff_ofData): its hypothesis SameDataAt for all x is the one used here.",
+  "The map: the proof of exists_firstJetAgree_of_sameData (SecondFundamentalForm/Converse) builds a partial diffeomorphism L with L(normalExp_M p) = normalExp_N p on an open set containing {0} x S, but its statement does not export this relation. Restate it, or rebuild it from exists_isOpen_injOn_normalExp and exists_partialDiffeomorph_of_injOn.",
+  "Then L is isometric at normalExp_M p for p near (0,x): in charts e' L e^-1 o Phi_M = Phi_N, so the equality of the pull-backs reads g_N(dL dPhi v, dL dPhi w) = g_M(dPhi v, dPhi w), and dPhi_M is surjective (eventually_isInvertible_fderiv_normalExpIn). normalExp_M is open at (0,x) (isLocalDiffeomorphAt_normalExp), which gives the open set O.",
+  "Time orientation: firstJetAgree_of_normalExp gives it at iota x; continuity gives it near iota x; shrink O.",
+  "f(iota y) = iota' y on O: from the relation at s = 0 and L defined on a neighbourhood of iota(Sig), with iota injective.",
+  "FiniteDimensional R E is an assumption of the theorem, not a consequence of the definition VacuumLocalUniqueness E K; dim K + 1 = dim E comes from IsSpacelikeHypersurface.finrank_add_one."
+ ],
+ "kb_proposals": [
+  "Vacuum metrics -dt^2 + h(t,y) in a chart: IsGaussianForm B y0; uniqueness from (h, d_t h) at t = 0 is IsGaussianForm.eventuallyEq_of_slice, C^3, finite dimension. In normal coordinates of a hypersurface: pullField_normalExpIn_eventuallyEq.",
+  "Parallel transport along d_t: exists_isParallelFrame, by suspension of the field and ContDiffOn.exists_localFlow. Facts constant along d_t are proved with eventually_eq_zero_of_transport, not with an ODE uniqueness theorem.",
+  "Estimates |P(theta,x1) - P(theta,x2)| <= C|x1 - x2| for polynomial right sides: prove P is C^1 and use exists_lipschitz_along; put the derivatives of the second solution in the parameter theta.",
+  "When exact/refine on frameConn, frameCurvature, christoffel times out at whnf, make them locally irreducible."
+ ],
+ "notes": "No existing file was edited, no label marked. IsGaussianForm.eventuallyEq_of_slice has set_option maxHeartbeats 400000; Uniqueness.lean takes about 40 s. Two files have attribute [local irreducible]."
+}
