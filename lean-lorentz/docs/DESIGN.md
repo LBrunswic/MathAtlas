@@ -109,6 +109,12 @@ manifold structure on `U : TopologicalSpace.Opens E`. `Metric.ofFormOn` and
 function's regularity. ERS compares developments inside one ambient
 `ℝ^{d+1}`, so relations are read on open sets of one `M` wherever possible.
 
+A property of the development is proved on the manifold `U` and carried to `ℝ^{d+1}` by an equivalence
+(`Lorentz/AmbientReading/`). Use the forms on `U` (`TarentinOn U`, `ChronalNeighboursOn U`): the forms on all of
+`ℝ^{d+1}` are false for `U ≠ ℝ^{d+1}`, a point outside `U` being related to itself only. `IsCausalityOf g D u U` says
+that a causality `D` of `ℝ^{d+1}` is on `U` that of `g(u, du)`: what the theorems over all solutions (ERS 4.79, 4.80,
+4.82) ask of `cau u`.
+
 ## 6. Geodesics and the exponential map
 
 Geodesics are done (`Lorentz/Geodesic/`): integral curves of the spray **in a chart**, where
@@ -128,13 +134,19 @@ arbitrarily small neighbourhoods both convex and globally hyperbolic (a chart ba
 `TimeOrientation.IsMorOn n W f` is the morphism of the smooth geometries of `Causal.CBG`. The time
 separation of a convex set (`Lorentz/TimeSeparation/`): `τ.pastTimeSep V w q`. Lemma 3.8 (`Lorentz/ExtendIsometry/`)
 and Corollary 3.2 (`Lorentz/Hypersurface/`) are stated for `IsTimelikeCauchyOn`, Cauchy surfaces met once by
-the inextendible timelike curves, which ETT's satisfy. What remains: null geodesics (T-lor-null-geodesics).
+the inextendible timelike curves, which ETT's satisfy. Null geodesics
+(`Lorentz/NullGeodesic/`): a causal curve of ETT from `x` to `y`, not `x ≪_U y`, is constant or, up to its parameter, a
+null geodesic (`TimeOrientation.eqOn_or_isNullPregeodesicOn_of_not_lt`), and a corner between two causal geodesics
+gives `≪_U` (`lt_of_corner`), by the Gauss lemma and push-up. Conjugate points are not treated.
 
 ## 7. What stays cited
 
 Choquet-Bruhat's local well-posedness, energy estimates and the vacuum equations' analysis are named
 hypotheses, not proofs (DEC-162). A cited fact is a structure or a predicate whose docstring gives
-the source, and the module that uses it says so in its SCOPE.
+the source, and the module that uses it says so in its SCOPE. Local well-posedness enters the restart
+(`Lorentz/VacuumRestart/`) as `LocalUniqueness E K P`, on a class `P` of metrics: two metrics of the class with the same
+first jet along a spacelike hypersurface, through a diffeomorphism, are isometric near each of its points. It is a theorem for the flat
+metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.
 
 ## 8. Imports and place
 

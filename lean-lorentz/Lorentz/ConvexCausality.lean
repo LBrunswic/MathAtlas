@@ -22,7 +22,7 @@ Programme target `T-lor-exp-convex`. No label.
 
 ## SCOPE (disclosed)
 
-* The time separation is in `Lorentz.TimeSeparation`; the null geodesics are T-lor-null-geodesics'.
+* The time separation is in `Lorentz.TimeSeparation`; the null geodesics are in `Lorentz.NullGeodesic`.
 * Nothing is said of the causal convexity of `V` in `M`, which needs `M` strongly causal.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

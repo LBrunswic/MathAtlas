@@ -29,7 +29,8 @@ Target T-loc-smooth-causal-ladder (`programme/roadmap.toml`; layer 3, model `smo
 
 ## SCOPE (disclosed)
 
-* No `Causal.CBG.Geometry` is built: `glue`, `transport`, A3 are other targets'. `A2Facts` is not used by lean-causal;
+* No `Causal.CBG.Geometry` is built: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in
+  `Lorentz/VacuumRestart/`. `A2Facts` is not used by lean-causal;
   that a `Geometry` gives it for each of its structures is checked in
   `campaign/T-loc-smooth-causal-ladder/Probe.lean`.
 * The twelfth field A2, `secondCountable_of_cauchy`, is `Lorentz.TimeOrientation.secondCountable_of_cauchy`, for a C²
@@ -37,8 +38,8 @@ Target T-loc-smooth-causal-ladder (`programme/roadmap.toml`; layer 3, model `smo
 * The fields of `Geometry` name `IsCauchySurface`, ETT's; so does part 2.
 * The nine facts of `A2Facts` that name no Cauchy surface are also in `causality_geometryFacts`
   (`Lorentz.GloballyHyperbolic`), as a conjunction.
-* `slice_future` and `slice_past` are fields of `Causal.CBG.Geometry` at the pinned lean-causal, `ea8876db`.
-  T-abs-cbg-restart-field replaces them there by the restart; the fields A2 do not change.
+* `slice_future` and `slice_past` are fields of `Causal.CBG.GermGeometry` at the pinned lean-causal, no longer of
+  `Causal.CBG.Geometry`, which has the restart in their place.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -159,7 +160,7 @@ theorem causality_kSide_dual (hG : τ.causality.GloballyHyperbolic) {S : Set M}
   refine τ.reverse.causality_kSide hg ?_ ?_ <;> rw [reverse_causality]
   exacts [Causal.Causality.dual_globallyHyperbolic.2 hG, Causal.Causality.dual_isCauchySurfaceOn.2 hS]
 
-/-- **The field A4 `slice_future` of `Causal.CBG.Geometry`** for a locally Lipschitz metric. The global
+/-- **The field A4 `slice_future` of `Causal.CBG.GermGeometry`** for a locally Lipschitz metric. The global
 hyperbolicity of `U` is not used. -/
 theorem causality_slice_future (U : Opens M) (S : Set M) (hG : τ.causality.GloballyHyperbolic)
     (hSU : S ⊆ U) (hS : τ.causality.IsCauchySurface S) (hS' : τ.causality.IsCauchySurfaceOn U S)

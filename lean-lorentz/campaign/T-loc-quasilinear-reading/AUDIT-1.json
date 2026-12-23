@@ -1,0 +1,486 @@
+{
+ "target": "T-loc-quasilinear-reading",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the five files, Probe.lean and ProbeInextensible.lean: exit 0. 136 constants, axioms propext, Classical.choice, Quot.sound. No lake build. The files patched with `findings`, and the new module (against the scaffold), were compiled in the same way."
+ },
+ "checks": {
+  "1_abstract": "Every iff is true with the hypotheses stated; no metric; imports are layer 1 of the pinned lean-causal (transitively no Causal.Model.*, no Causal.Flat.*). Overlaps in `duplicates`.",
+  "2_metric": "Regularity right in each row. g C¹ and u C² on U make x ↦ g(u, du)(x) C¹, hence locally Lipschitz, which push-up asks; g C¹ and u C^{1,1} would do, not claimed. The finding on the forms on all of M is true: chronal neighbours false for every W ≠ M; tarentin false as soon as a point outside W is not isolated, always in ℝ^{d+1}.",
+  "3_consumers": "The ten theorems follow from their layer-1 originals with no hypothesis lost; table rows checked one by one; `remaining_hypotheses` sorts them. The Lean forms are narrower than the paper (named hypotheses), so no mark, as the REPORT says. 4.79 does not conclude global hyperbolicity (finding).",
+  "4_isDevelopment": "True: ghd_02_19.tex:814 puts global hyperbolicity in the GHD and Causal.IsDevelopment does not ask it (ErsMughd.lean:204, DEC-162, OQ-57 (c)). No strict theorem and no curation row is misdescribed: the docstrings of ErsMughd, ErsEtaleMghd, Ers482Solution and the ladder entries say « S Cauchy, GH not asked », and the rows are unmarked, partial. The last clause of the finding is false (findings).",
+  "5_inextensible": "ProbeInextensible proves the target's statement, for the orientation to increasing x⁰, with g C² and u C³. The audit adds the form for any orientation on a preconnected U, the form for cau u, and an instance; all compiled.",
+  "6_examples": "True. bandTime_le_iff is right: bandClock is a primitive of (2 + t²)^(-1/2). Two disclosures added.",
+  "7_binder": "13 rows; `proves` stays true in each. globally_hyperbolic is an equivalence, true for a GHD by definition. T-loc-quasilinear-causal-ladder stays in `by` until its fate is decided (targets).",
+  "8_docstrings": "See findings.",
+  "9_scope": "git status: in lean-lorentz the untracked files are this target's and those of T-lor-null-geodesics and T-loc-vacuum-restart; no tracked file of the package is changed."
+ },
+ "remaining_hypotheses": [
+  {
+   "hypothesis": "hcau (4.79, 4.80, 4.82)",
+   "kind": "bookkeeping",
+   "comment": "Dischargeable now for a subluminal g: exists_cau (evidence), one cau for all u. For 4.82 with a general g, Lorentzian for all values: the values (u, du) form a contractible space, so one continuous timelike T(u, du) orients every solution; argued, not in Lean. With (4.62) the field T does it directly."
+  },
+  {
+   "hypothesis": "hfollow: CausalityFollows cau; FollowsSolution (4.67, second part)",
+   "kind": "bookkeeping",
+   "comment": "The same construction gives it (exists_cau). It is the core of T-lor-metrics-overlap: two metrics with the same cones on O have the same relations there (ambient_transfer in the evidence)."
+  },
+  {
+   "hypothesis": "hinext",
+   "kind": "done",
+   "comment": "IsForwardCausalityOf.inextensibleNestedOn, g C², u C³ (graduation.new_files)."
+  },
+  {
+   "hypothesis": "hG in 4.79, 4.80",
+   "kind": "nearly bookkeeping",
+   "comment": "probe_gh (evidence) proves it for a subluminal g of class C², u of class C³. It uses the sorry-free part of CausalScaffold.GerochEquiv, which must first enter strict lean-causal."
+  },
+  {
+   "hypothesis": "hG in 4.82",
+   "kind": "real, classical",
+   "comment": "A spacetime with a Cauchy surface is globally hyperbolic. What the engine lacks for a general g is strong causality."
+  },
+  {
+   "hypothesis": "hloc, hglue, hres",
+   "kind": "bookkeeping",
+   "comment": "For the concrete predicate « u is C^n, g(u, du) Lorentzian, the equation on U, the data on S ∩ U » the three are locality of these conditions. sol has never been defined for the equation: define it."
+  },
+  {
+   "hypothesis": "harc, hT, hK, hsub, hm, hSclosed",
+   "kind": "done",
+   "comment": "Discharged here; compared with the layer-1 statements, none is missing."
+  },
+  {
+   "hypothesis": "hDm",
+   "kind": "real",
+   "comment": "The interior of D_m(S; U) is an open set with Cauchy surface S for Minkowski (O'Neill 14.38, 14.43 as cited by the paper); needs S an acausal topological hypersurface. Flat-space mathematics, no PDE."
+  },
+  {
+   "hypothesis": "hex",
+   "kind": "real, PDE",
+   "comment": "Theorem 4.75 with local existence (cited)."
+  },
+  {
+   "hypothesis": "hlocal; RestartsIn's local uniqueness",
+   "kind": "real, PDE",
+   "comment": "Prop 4.63, energy estimates (cited, DEC-162)."
+  },
+  {
+   "hypothesis": "hstay",
+   "kind": "real",
+   "comment": "Theorem 4.64, Step 2. T-loc-quasilinear-frontier; T-lor-null-geodesics supplies its geometry."
+  },
+  {
+   "hypothesis": "hstep, GluedRestartAt",
+   "kind": "real",
+   "comment": "Steps 3–5. T-loc-quasilinear-slice, T-loc-quasilinear-glued-restart; Lorentz.SliceLevel has the slice, the rest is local existence and uniqueness."
+  },
+  {
+   "hypothesis": "honesided",
+   "kind": "done under (4.87)",
+   "comment": "Lorentz.Quasilinear.ers_lemma_4_86; otherwise the paper's (4.83)."
+  },
+  {
+   "hypothesis": "hmacausal, hS, hconn, honce, hmax, S Cauchy for m",
+   "kind": "the paper's",
+   "comment": "hmacausal is the paper's in 4.79, 4.80 (acausal, :1053) and OQ-41 (c)'s reading in 4.73 (achronal)."
+  },
+  {
+   "hypothesis": "4.75: causality of the glued solution agrees with each, and is antisymmetric",
+   "kind": "bookkeeping, then real",
+   "comment": "The agreement is exists_cau's argument; the antisymmetry on the union is real for a general g, a consequence of the nesting for a subluminal one."
+  }
+ ],
+ "duplicates": {
+  "list": [
+   {
+    "here": "causallyArcConnectedOn_iff_toSubtype (.1), pushUpOn_…, chronalNeighboursOn_…",
+    "there": "Causal/CompactSlabs.lean: CausallyArcConnectedOn.toSubtype, PushUpOn.toSubtype, ChronalNeighboursOn.toSubtype",
+    "do": "used by the proofs, not repeated; keep both"
+   },
+   {
+    "here": "isCauchySurfaceOn_iff_toSubtype",
+    "there": "IsCauchySurfaceOn.toSubtype (CompactSlabs) and isCauchySurfaceOn_iff_restrict_toSubtype (ErsEtaleMghd, for S ⊆ U)",
+    "do": "at the move the ErsEtaleMghd form becomes a corollary"
+   },
+   {
+    "here": "compactSlabs_iff_toSubtype (.2)",
+    "there": "compactSlabs_of_toSubtype (CompactSlabs)",
+    "do": "used, not repeated"
+   },
+   {
+    "here": "globallyHyperbolicOn_iff_toSubtype (.1)",
+    "there": "globallyHyperbolic_toSubtype (CBG/Pgcd)",
+    "do": "used, not repeated"
+   },
+   {
+    "here": "restrict_toSubtype_le_top_iff, preimage_Jplus_eq, preimage_Jminus_eq, isCompact_iff_preimage (private)",
+    "there": "private toSubtype_le_top, preimage_Jplus, preimage_Jminus, isCompact_of_preimage (CompactSlabs)",
+    "do": "true duplicates; at the move delete the private ones"
+   },
+   {
+    "here": "extend_ofOpens_glues_iff, extend_ofOpens_absolutelyMinimalOn_of_causallyArcConnected",
+    "there": "LocalPrecausality.extend_glues_iff, ofOpens_glues_iff, LocalCausality.extend_absolutelyMinimalOn_all (GluingGeneric/Basic)",
+    "do": "compositions; keep"
+   },
+   {
+    "here": "extend_ofOpens_isCausal_iff, extend_ofOpens_dual",
+    "there": "Lorentz.TimeOrientation.causality_isCausal_of_ambient, reverse_ambientCausality (QuasilinearNesting)",
+    "do": "the latter are instances; leave, simplify when that file is next edited"
+   }
+  ],
+  "decision": "Graduate here now, in Lorentz/AmbientReading/Abstract.lean, and move later. The move needs edits in two strict lean-causal files, a bump of the pin, and another loop has uncommitted edits in lean-causal/Causal. Target for the move: « T-abs-open-set-dictionary: Abstract.lean to Causal/OpenSetDictionary.lean, the private duplicates of CompactSlabs removed, ErsEtaleMghd's form a corollary; the lean-lorentz copy deleted in the commit that bumps the pin; IsCommonDevelopment.edge (Examples.lean) with it ». Rename then preimage_Jplus_eq, preimage_diamond, diamond_subset to …_toSubtype forms: they are generic names in Causal.Causality."
+ },
+ "targets": {
+  "T-loc-quasilinear-reading": "done.",
+  "T-loc-quasilinear-inextensible": "done with this graduation. Text to append to its evidence (`roadmap.py set --evidence` replaces, so pass the old text too): « 2026-12-23: in Lean, Lorentz.QuasilinearInextensible (graduated with T-loc-quasilinear-reading, AUDIT-1): inextensibleNestedOn_minkowski for g C², u C³ on U, g subluminal along u, oriented to increasing x⁰; _or_dual for any orientation on a preconnected U; IsForwardCausalityOf.inextensibleNestedOn, the form of hinext. It goes through Lorentz.TimeOrientation.inextensibleNestedOn_of_curveNestedOn with the field T^μ = -g^{0μ}, not through T-abs-inextensible-nested-local, which this row no longer needs. »",
+  "T-loc-quasilinear-causal-ladder": "Everything in its title is in Lean here except FollowsSolution, and that is T-lor-metrics-overlap's. Its test (ers_theorem_4_64 with the three edge hypotheses left) is Lorentz.Quasilinear.ers_theorem_4_64. Rescope it to the solution family below, or close it with T-lor-metrics-overlap.",
+  "next, cheap": [
+   "Solution family of a subluminal g: define sol for the equation; hloc, hglue, hres; cau with hcau and hfollow (evidence.exists_cau); 4.79 and 4.80 without hcau, hfollow, hinext, hloc, hglue. T-lor-metrics-overlap first, its core is ambient_transfer.",
+   "Move the sorry-free part of CausalScaffold.GerochEquiv to strict lean-causal, then hG of 4.79, 4.80 (evidence.probe_gh)."
+  ],
+  "next, real": [
+   "hstay (T-loc-quasilinear-frontier), hstep and GluedRestartAt (T-loc-quasilinear-slice, -glued-restart), hDm (no target owns it), hG for a general g."
+  ]
+ },
+ "evidence": {
+  "note": "Lean files written and compiled by the audit against the scaffold, then deleted: no sorry; axioms propext, Classical.choice, Quot.sound. Drafts for the next closer, not modules.",
+  "exists_cau": "import LorentzScaffold.AmbientReading.Ers\nopen Set Topology TopologicalSpace Relation Manifold\nopen scoped ContDiff\nnoncomputable section\nnamespace Lorentz\nuniverse u v\nsection\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]\n  {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n  {W₁ W₂ O : Opens M} {k₁ : Metric E W₁} {k₂ : Metric E W₂} {σ₁ : TimeOrientation k₁} {σ₂ : TimeOrientation k₂}\n\ntheorem arc_transfer (h₁ : O ≤ W₁) (h₂ : O ≤ W₂)\n    {P₁ : ∀ {x : W₁}, TangentSpace 𝓘(ℝ, E) x → Prop} {P₂ : ∀ {x : W₂}, TangentSpace 𝓘(ℝ, E) x → Prop}\n    (h : ∀ x (hx : x ∈ O) (v : TangentSpace 𝓘(ℝ, E) x), P₁ (x := ⟨x, h₁ hx⟩) v → P₂ (x := ⟨x, h₂ hx⟩) v)\n    {γ : ℝ → W₁} {a b : W₁}\n    (hγ : TimeOrientation.IsArc P₁ (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₁))) O) γ a b) :\n    ∃ (ha : a.1 ∈ O) (hb : b.1 ∈ O) (δ : ℝ → W₂), TimeOrientation.IsArc P₂\n      (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₂))) O) δ ⟨a, h₂ ha⟩ ⟨b, h₂ hb⟩ := by\n  have ha : a.1 ∈ O := hγ.source ▸ hγ.mem 0 (by simp)\n  have hb : b.1 ∈ O := hγ.target ▸ hγ.mem 1 (by simp)\n  let Q : ∀ {z : M}, TangentSpace 𝓘(ℝ, E) z → Prop := fun {z} v ↦ ∃ hz : z ∈ W₁, P₁ (x := ⟨z, hz⟩) v\n  let R : ∀ {z : M}, TangentSpace 𝓘(ℝ, E) z → Prop := fun {z} v ↦ ∃ hz : z ∈ W₂, P₂ (x := ⟨z, hz⟩) v\n  have e1 : TimeOrientation.IsArc (M := W₁) (fun {z} v ↦ Q (z := z.1) v)\n      (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₁))) O) γ a b :=\n    ⟨hγ.contMDiffOn, hγ.mem, fun t ht ↦ ⟨(γ t).2, hγ.velocity t ht⟩, hγ.source, hγ.target⟩\n  have e2 := TimeOrientation.isArc_opens_iff.1 e1\n  have e3 : TimeOrientation.IsArc R (Causal.imageOpens\n      (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₂))) O)) (fun t ↦ (γ t).1) a.1 b.1 := by\n    refine ⟨e2.contMDiffOn, fun t ht ↦ ?_, fun t ht ↦ ?_, e2.source, e2.target⟩\n    · exact ⟨⟨(γ t).1, h₂ (hγ.mem t ht)⟩, hγ.mem t ht, rfl⟩\n    · obtain ⟨_, hv⟩ := e2.velocity t ht\n      exact ⟨h₂ (hγ.mem t ht), h _ (hγ.mem t ht) _ hv⟩\n  obtain ⟨δ, hδ⟩ := TimeOrientation.exists_isArc_opens (x := (⟨a, h₂ ha⟩ : W₂)) (y := ⟨b, h₂ hb⟩) e3\n  exact ⟨ha, hb, δ, hδ.contMDiffOn, hδ.mem, fun t ht ↦ (hδ.velocity t ht).2, hδ.source, hδ.target⟩\n\ntheorem ambient_transfer (h₁ : O ≤ W₁) (h₂ : O ≤ W₂)\n    (h : ∀ x (hx : x ∈ O) (v : TangentSpace 𝓘(ℝ, E) x),\n      σ₁.IsFutureCausal (x := ⟨x, h₁ hx⟩) v → σ₂.IsFutureCausal (x := ⟨x, h₂ hx⟩) v)\n    (h' : ∀ x (hx : x ∈ O) (v : TangentSpace 𝓘(ℝ, E) x),\n      σ₁.IsFutureTimelike (x := ⟨x, h₁ hx⟩) v → σ₂.IsFutureTimelike (x := ⟨x, h₂ hx⟩) v) (x y : M) :\n    (σ₁.ambientCausality.le O x y → σ₂.ambientCausality.le O x y) ∧\n      (σ₁.ambientCausality.lt O x y → σ₂.ambientCausality.lt O x y) := by\n  constructor\n  · rintro (⟨rfl, hx⟩ | ⟨hx, hy, H⟩)\n    · exact σ₂.ambientCausality.le_refl hx\n    rcases (σ₁.ambientCausality_le_iff h₁ ⟨x, hx⟩ ⟨y, hy⟩).1 (Or.inr ⟨hx, hy, H⟩) with ⟨e, hx'⟩ | H\n    · obtain rfl : x = y := congrArg Subtype.val e\n      exact σ₂.ambientCausality.le_refl hx'\n    have key : ∀ a b : W₁, σ₁.CausalStep (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₁))) O) a b →\n        σ₂.ambientCausality.le O a.1 b.1 := by\n      rintro a b ⟨γ, hγ⟩\n      obtain ⟨ha, hb, δ, hδ⟩ := arc_transfer h₁ h₂ (P₂ := fun v ↦ σ₂.IsFutureCausal v) h hγ\n      exact (σ₂.ambientCausality_le_iff h₂ ⟨a, h₂ ha⟩ ⟨b, h₂ hb⟩).2 (Or.inr (TransGen.single ⟨δ, hδ⟩))\n    have : ∀ a b : W₁, TransGen (σ₁.CausalStep (Causal.preimageOpens\n        (continuous_subtype_val (p := (· ∈ W₁))) O)) a b → σ₂.ambientCausality.le O a.1 b.1 := by\n      intro a b H\n      induction H with\n      | single h => exact key _ _ h\n      | tail _ h ih => exact σ₂.ambientCausality.le_trans ih (key _ _ h)\n    exact this _ _ H\n  · rintro ⟨hx, hy, H⟩\n    have H := (σ₁.ambientCausality_lt_iff h₁ ⟨x, hx⟩ ⟨y, hy⟩).1 ⟨hx, hy, H⟩\n    have key : ∀ a b : W₁, σ₁.TimelikeStep (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₁))) O) a b →\n        σ₂.ambientCausality.lt O a.1 b.1 := by\n      rintro a b ⟨γ, hγ⟩\n      obtain ⟨ha, hb, δ, hδ⟩ := arc_transfer h₁ h₂ (P₂ := fun v ↦ σ₂.IsFutureTimelike v) h' hγ\n      exact (σ₂.ambientCausality_lt_iff h₂ ⟨a, h₂ ha⟩ ⟨b, h₂ hb⟩).2 (TransGen.single ⟨δ, hδ⟩)\n    have : ∀ a b : W₁, TransGen (σ₁.TimelikeStep (Causal.preimageOpens\n        (continuous_subtype_val (p := (· ∈ W₁))) O)) a b → σ₂.ambientCausality.lt O a.1 b.1 := by\n      intro a b H\n      induction H with\n      | single h => exact key _ _ h\n      | tail _ h ih => exact σ₂.ambientCausality.lt_trans ih (key _ _ h)\n    exact this _ _ H\nend\n\nnamespace Quasilinear\nset_option maxSynthPendingDepth 3\nvariable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]\n  {g : ℝ → ((ℝ × F) →L[ℝ] ℝ) → (ℝ × F) →L[ℝ] (ℝ × F) →L[ℝ] ℝ} {u v : ℝ × F → ℝ} {U U' : Opens (ℝ × F)}\n\nomit [FiniteDimensional ℝ F] in\ntheorem isHyperbolicOn_sSup (g) (u : ℝ × F → ℝ) : IsHyperbolicOn g u (sSup {U | IsHyperbolicOn g u U}) := by\n  refine ⟨fun x hx ↦ ?_, fun x hx ↦ ?_⟩ <;> obtain ⟨U, hU, hxU⟩ := Opens.mem_sSup.1 hx\n  · exact hU.lorentz x hxU\n  · exact (hU.continuousOn.continuousAt (U.isOpen.mem_nhds hxU)).continuousWithinAt\n\nomit [FiniteDimensional ℝ F] in\ntheorem agree {h : IsHyperbolicOn g u U} {h' : IsHyperbolicOn g v U'} {σ : TimeOrientation (metric h)}\n    {σ' : TimeOrientation (metric h')}\n    (hσ : ∀ (x : U) (w : ℝ × F), field g u x (σ.field x : ℝ × F) w = -w.1)\n    (hσ' : ∀ (x : U') (w : ℝ × F), field g v x (σ'.field x : ℝ × F) w = -w.1)\n    {O : Opens (ℝ × F)} (h₁ : O ≤ U) (h₂ : O ≤ U') (he : EqOn (field g u) (field g v) O) (x y : ℝ × F) :\n    (σ.ambientCausality.le O x y → σ'.ambientCausality.le O x y) ∧\n      (σ.ambientCausality.lt O x y → σ'.ambientCausality.lt O x y) := by\n  refine ambient_transfer h₁ h₂ ?_ ?_ x y\n  · rintro z hz w ⟨⟨h0, h1⟩, h2⟩\n    change field g u z w w ≤ 0 at h1\n    change field g u z (σ.field ⟨z, h₁ hz⟩ : ℝ × F) w < 0 at h2\n    refine ⟨⟨h0, ?_⟩, ?_⟩\n    · change field g v z w w ≤ 0\n      rwa [← he hz]\n    · change field g v z (σ'.field ⟨z, h₂ hz⟩ : ℝ × F) w < 0\n      rw [hσ' ⟨z, h₂ hz⟩]; rwa [hσ ⟨z, h₁ hz⟩] at h2\n  · rintro z hz w ⟨h1, h2⟩\n    change field g u z w w < 0 at h1\n    change field g u z (σ.field ⟨z, h₁ hz⟩ : ℝ × F) w < 0 at h2\n    refine ⟨?_, ?_⟩\n    · change field g v z w w < 0\n      rwa [← he hz]\n    · change field g v z (σ'.field ⟨z, h₂ hz⟩ : ℝ × F) w < 0\n      rw [hσ' ⟨z, h₂ hz⟩]; rwa [hσ ⟨z, h₁ hz⟩] at h2\n\ntheorem exists_cau (hsub : IsSubluminal g) : ∃ cau : (ℝ × F → ℝ) → Causal.Causality (ℝ × F),\n    (∀ U u, IsHyperbolicOn g u U → IsForwardCausalityOf g (cau u) u U) ∧ Causal.CausalityFollows cau := by\n  have H := fun u : ℝ × F → ℝ ↦ exists_timeOrientation (isHyperbolicOn_sSup g u)\n    (hsub.isSubluminalOn (isHyperbolicOn_sSup g u))\n  choose σ hpos hσ using H\n  refine ⟨fun u ↦ (σ u).ambientCausality, fun U u h ↦ ?_, ?_⟩\n  · obtain ⟨σ', hpos', hσ'⟩ := exists_timeOrientation h (hsub.isSubluminalOn h)\n    refine ⟨h, σ', hpos', (Causal.LocalCausality.restrict_toSubtype_eq_iff_extend _).2 fun O hO x y ↦ ?_⟩\n    have hO' : O ≤ sSup {U | IsHyperbolicOn g u U} := hO.trans (le_sSup h)\n    have a1 := agree (hσ u) hσ' hO' hO (fun _ _ ↦ rfl) x y\n    have a2 := agree hσ' (hσ u) hO hO' (fun _ _ ↦ rfl) x y\n    exact ⟨⟨a1.1, a2.1⟩, ⟨a1.2, a2.2⟩⟩\n  · have key : ∀ ⦃u v : ℝ × F → ℝ⦄ ⦃W : Opens (ℝ × F)⦄, EqOn u v W → ∀ O ≤ W, ∀ x y,\n        (σ u).ambientCausality.le O x y → (σ v).ambientCausality.le O x y := by\n      intro u v W huv O hO x y hxy\n      rcases Causal.LocalCausality.extend_le_cases hxy with ⟨rfl, hx⟩ | hxy\n      · exact (σ v).ambientCausality.le_refl hx\n      set H := sSup {U | IsHyperbolicOn g u U}\n      have h1 : IsHyperbolicOn g u (O ⊓ H) :=\n        ⟨fun x hx ↦ (isHyperbolicOn_sSup g u).lorentz x hx.2,\n          (isHyperbolicOn_sSup g u).continuousOn.mono fun _ hx ↦ hx.2⟩\n      have huv' : EqOn u v (O ⊓ H : Opens (ℝ × F)) := fun x hx ↦ huv (hO hx.1)\n      exact (σ v).ambientCausality.le_mono inf_le_left\n        ((agree (hσ u) (hσ v) inf_le_right (le_sSup (h1.congr huv')) (field_eqOn huv') x y).1 hxy)\n    exact fun u v W huv O hO x y ↦ ⟨key huv O hO x y, key huv.symm O hO x y⟩\n#print axioms exists_cau\nend Quasilinear\nend Lorentz\n",
+  "probe_gh": "theorem Causal.Causality.gh_of_cauchy {M : Type*} [TopologicalSpace M] [MetrizableSpace M] [LocallyCompactSpace M]\n    [SecondCountableTopology M] {C : Causal.Causality M} (hC : C.CausallyArcConnected) (hSC : C.StronglyCausal)\n    (hJm : C.NoPastEndpoint) (hL : C.LocallyCausallyClosed) (hO : C.CausallyOpen)\n    (hI : C.NonemptyChronalCones) {S : Set M} (hS : C.IsCauchySurface S) : C.GloballyHyperbolic := by\n  obtain ⟨hSp, hSm, -⟩ := hS.sigma_separe_of_nonemptyChronalCones hSC.isCausal hC hJm hI\n  exact globallyHyperbolic_of_isCauchySurface_of_isOpen hC hSC hL\n    (fun W hW => hO.2 ⊤ ⟨W, hW⟩ le_top) (fun W hW => hO.1 ⊤ ⟨W, hW⟩ le_top) hS hSp hSm\n\nnoncomputable section\nnamespace Lorentz.Quasilinear\nuniverse u\nset_option maxSynthPendingDepth 3\nvariable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]\n  {g : ℝ → ((ℝ × F) →L[ℝ] ℝ) → (ℝ × F) →L[ℝ] (ℝ × F) →L[ℝ] ℝ} {u : ℝ × F → ℝ} {U : Opens (ℝ × F)}\n\ntheorem probe_gh {h : IsHyperbolicOn g u U} (hs : IsSubluminalOn g u U)\n    (hg : ContDiff ℝ 2 (fun p : ℝ × ((ℝ × F) →L[ℝ] ℝ) ↦ g p.1 p.2)) (hu : ContDiffOn ℝ 3 u U)\n    {σ : TimeOrientation (metric h)} (hσ : ∀ x : U, 0 < (σ.field x : ℝ × F).1) {S : Set U}\n    (hS : σ.causality.IsCauchySurface S) : σ.causality.GloballyHyperbolic := by\n  haveI := FiniteDimensional.proper ℝ F\n  haveI : LocallyCompactSpace U := U.isOpen.locallyCompactSpace\n  have hk : (metric h).IsCkMetric 2 := metric_isCkMetric h hg (by convert hu using 1; norm_num)\n  have hm : (minkowskiTime F).causality.StronglyCausal :=\n    minkowskiTime_globallyHyperbolic.stronglyCausal (minkowskiTime F).causality_tarentin\n  have hle : ∀ x y : U, σ.causality.le ⊤ x y → (minkowskiTime F).causality.le ⊤ x y := fun x y hxy ↦\n    (nested_minkowski hs hσ).1 (Causal.Precausality.le_mono _ le_top\n      ((Causal.Causality.restrict_toSubtype_le_top_iff (W := U) x y).1\n        (by rwa [σ.ambientCausality_restrict_toSubtype])))\n  have hSC : σ.causality.StronglyCausal := fun p N hN ↦ by\n    obtain ⟨V, hV, hVN, hVc⟩ := hm p _ (U.isOpen.isOpenMap_subtype_val.image_mem_nhds hN)\n    refine ⟨Subtype.val ⁻¹' V, continuous_subtype_val.continuousAt.preimage_mem_nhds hV, ?_, ?_⟩\n    · intro x hx\n      obtain ⟨y, hy, e⟩ := hVN hx\n      exact Subtype.ext e ▸ hy\n    · refine ⟨fun _ _ ↦ trivial, fun a ha b hb z hz ↦ ?_⟩\n      have hz := Causal.Causality.mem_diamond.1 hz\n      exact hVc.2 a ha b hb (Causal.Causality.mem_diamond.2 ⟨hle _ _ hz.1, hle _ _ hz.2⟩)\n  have hL : σ.causality.LocallyCausallyClosed := fun p ↦ by\n    obtain ⟨V, -, hp, -, w, hV⟩ := Metric.exists_isConvexNormal (m := 1) one_ne_zero (n := 2) (k := 3)\n      (by norm_num) (by norm_num) hk (x₀ := p) Filter.univ_mem\n    refine ⟨⟨V, hV.isOpen⟩, hp, ?_⟩\n    rintro ⟨x, y⟩ ⟨hcl, hx, hy⟩\n    exact Metric.IsConvexNormal.le_of_mem_closure (V := ⟨V, hV.isOpen⟩) (m := 1) one_ne_zero hV hk hx hy hcl\n  exact Causal.Causality.gh_of_cauchy σ.causality_causallyArcConnected hSC (Metric.causality_noCausalEndpoint hk σ).1\n    hL (σ.causality_causallyOpen (metric_isLocallyLipschitz h (hg.of_le (by norm_num)) (hu.of_le (by norm_num))))\n    σ.causality_nonemptyChronalCones hS\n#print axioms probe_gh\nend Lorentz.Quasilinear\n",
+  "probe_gh_note": "Preceded in the probe by lines `namespace Causal` to `end Engine` of lean-causal/scaffold/CausalScaffold/GerochEquiv.lean, copied, whose engine is globallyHyperbolic_of_isCauchySurface_of_isOpen; imports Causal.Geroch, Causal.CauchySeparation, Lorentz.ConvexCausality, LorentzScaffold.AmbientReading.Ers."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Abstract.lean:17",
+   "what": "'One direction of each' is not so: tarentin, acausality and causal openness have none, and two properties already have an equivalence.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Abstract.lean",
+   "old": "   an equivalence (`…On_iff_toSubtype`). `Causal.CompactSlabs`, `Causal.CBG.Pgcd` have one direction of each.\n",
+   "new": "   an equivalence (`…On_iff_toSubtype`). In lean-causal already: one direction for arc-connectedness, push-up,\n   chronal neighbours, Cauchy surfaces and compact slabs (`Causal.CompactSlabs`) and for global hyperbolicity\n   (`Causal.CBG.Pgcd`); the equivalence for Cauchy surfaces `S ⊆ W` (`Causal.ErsEtaleMghd`) and for absolute minimality\n   (`Causal.GluingGeneric.Basic`).\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Abstract.lean:35",
+   "what": "The docstring contract asks for a checklist; there was none.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Abstract.lean",
+   "old": "## SCOPE (disclosed)\n\n* No definition is made;",
+   "new": "## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| `M` a topological space, `W` open, `C` any causality | ✓ all that the equivalences on `W` ask |\n| `S ⊆ W` | ⚠ weakened: not asked |\n| `M` a T1 space | only for global hyperbolicity on all of `M` (`extend_ofOpens_globallyHyperbolic_iff`) |\n| `M` Hausdorff, second countable; `C` causally arc-connected, chronal neighbours | only in item 3; push-up too for the development |\n\n## SCOPE (disclosed)\n\n* No definition is made;"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Metric.lean:38",
+   "what": "For tarentin the Lean asks a non-isolated point outside W; the sentence was unconditional (W empty, E = 0 is a counterexample).",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Metric.lean",
+   "old": "* `Tarentin` and `ChronalNeighbours` on `M` are false for `W ≠ M` (`not_tarentin_of_notMem`,\n  `not_chronalNeighbours_of_notMem`): a point outside `W` is related to itself only.",
+   "new": "* `ChronalNeighbours` on `M` is false for `W ≠ M` (`not_chronalNeighbours_of_notMem`), and so is `Tarentin` when a\n  point outside `W` is not isolated in `M` (`not_tarentin_of_notMem`), always the case for `E ≠ 0`: a point outside `W`\n  is related to itself only."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Metric.lean:21",
+   "what": "Both compactness statements assume global hyperbolicity (hG); the table did not say so.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Metric.lean",
+   "old": "| `CompactSlabs W S`, `S` a Cauchy surface of `W` (ETT's) | locally Lipschitz |\n| `CompactSlabs W S`, `S` met once by the inextendible timelike curves, `W` connected | C² |",
+   "new": "| `CompactSlabs W S`, `W` globally hyperbolic, `S` a Cauchy surface of it (ETT's) | locally Lipschitz |\n| `CompactSlabs W S`, `W` globally hyperbolic and connected, `S` met once by the inextendible timelike curves | C² |"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Metric.lean:33",
+   "what": "The separation and countability hypotheses had no row.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Metric.lean",
+   "old": "| finite dimension | not used in the first three rows; ✓ carried in the others |\n",
+   "new": "| finite dimension | not used in the first three rows; ✓ carried in the others |\n| Hausdorff, second countable | asked of `M` for the compact slabs and for `IsCauchyLocalDevelopment`; with a C² metric second countability is derived. True in § 2 |\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean:12",
+   "what": "Remark 4.67's second part and the global hyperbolicity of the overlap come from Causal.Ers464SecondCountable.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean",
+   "old": "The second countable theorems of lean-causal (`Causal.Ers464WithoutArc`, `Causal.Ers475CauchyForm`,\n`Causal.ErsSecondCountable`, `Causal.Ers482Solution`)",
+   "new": "The second countable theorems of lean-causal (`Causal.Ers464SecondCountable`, `Causal.Ers464WithoutArc`,\n`Causal.Ers475CauchyForm`, `Causal.ErsSecondCountable`, `Causal.Ers482Solution`)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean:21",
+   "what": "A module names its remaining hypotheses itself; the reference to a campaign file is not a disclosure.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean",
+   "old": "* **Kept**: `hlocal` (local uniqueness, Prop 4.63), `hstay` (`FrontierStaysIn`), `hstep` (`SliceRestart`); in 4.67's\n  second part `FollowsSolution`; the others are listed in `campaign/T-loc-quasilinear-reading/REPORT.json`.\n",
+   "new": "* **Kept**: `hlocal` (local uniqueness, Prop 4.63), `hstay` (`FrontierStaysIn`), `hstep` (`SliceRestart`), in 4.75 inside\n  `RestartsIn`; in 4.67's second part `FollowsSolution`; in 4.79 and 4.80 also `hcau`, `hfollow`, `hinext`, `hloc`,\n  `hglue`, `hG`, `hex` (Theorem 4.75) and `hDm` (`D_m(S) ∩ U₁`); in 4.82 `hcau`, `hloc`, `hglue`, `hres`, `hG` and the\n  restart `GluedRestartAt`. The other hypotheses are the paper's.\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean:37",
+   "what": "The paper's proof of 4.64 does use u₂ (Steps 1, 2, 5); here that use is inside hlocal, hstay, hstep. The connectedness hypotheses had no row.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean",
+   "old": "| `u₂` a GHD | ⚠ weakened: used where the paper's proof of the statement does, `S` Cauchy only (4.69, 4.71, 4.73) |\n",
+   "new": "| `u₂` a GHD | ⚠ weakened: `S` a Cauchy surface of `(U₂, g(u₂, du₂))` in 4.69, 4.71, 4.73; in 4.64, 4.67, 4.68 nothing is asked of `u₂` but the edge hypotheses, where the paper's proof uses it |\n| `U₁ ∩ U₂` connected (4.64, 4.67); `S` connected, `S ⊆ Uᵢ` | ✓ carried where used; ⚠ weakened: preconnected, and `S` is not used in 4.64, 4.67, 4.68 |\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean:43",
+   "what": "The conclusion of 4.79 lacks the paper's global hyperbolicity, and the global C¹ hypothesis on g_{μν} narrows the setting of section 2.1; neither was disclosed.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean",
+   "old": "  `GluedRestartAt`): kept as hypotheses. No `cau` is constructed here.\n* Lean-causal's `IsDevelopment` does not contain global hyperbolicity, a part of the paper's GHD: 4.79, 4.80, 4.82 keep\n  it as the hypothesis `hG`.\n",
+   "new": "  `GluedRestartAt`): kept as hypotheses. No `cau` is constructed here.\n* Lean-causal's `IsDevelopment` does not contain global hyperbolicity, a part of the paper's GHD (DEC-162): 4.79, 4.80,\n  4.82 keep it as the hypothesis `hG`. So the conclusion of 4.79 does not say that the MUGHD is globally hyperbolic; in\n  4.80 it follows from `hG`.\n* `g` has covariant components and is C¹ for all values of `(u, du)`, as at `ghd_02_19.tex:812` (`g` Lorentz metric\n  valued). An equation that is Lorentzian for some values only (`:100`, and the footnote at `:812`) is covered only if\n  its `g_{μν}` extends to a C¹ function of all values.\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Examples.lean:25",
+   "what": "u₂ is not a solution on its domain, and the family of solutions is a toy one: a reader would take the instance for more.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Examples.lean",
+   "old": "* In 2 the domain of the smaller development is that of the overlap, so the restart is the band itself; the\n  « solutions » of 4.79, 4.80 are the functions equal to `t` on the band.\n",
+   "new": "* In the instance of 4.64 `u₂` is not a development: the clamp is not C¹ at `t = ±1`. The theorem asks nothing of `u₂`\n  but the edge hypotheses. The overlap is the domain of `u₁`, so the restart is the band itself.\n* In the instance of 4.79, 4.80 the « solutions » are the functions equal to `t` on the band, with the band as domain,\n  not all the solutions of the equation; `cau` is constant, so `CausalityFollows` says nothing.\n"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json:396",
+   "what": "FALSE as written: a Cauchy surface gives global hyperbolicity for a Lorentzian metric (Geroch; O'Neill Ch. 14, number to check). The audit proved it in Lean in the subluminal case, no sorry, standard axioms.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": "nothing in the metric supplies it.\"",
+   "new": "In the subluminal case (4.79, 4.80) it is a theorem for g of class C2 and u of class C3: strongly causal by the nesting in Minkowski, <= closed in convex neighbourhoods, then the sorry-free engine Causal.Causality.globallyHyperbolic_of_isCauchySurface_of_isOpen of CausalScaffold.GerochEquiv (checked by the audit, probe_gh). In general it is O'Neill Ch. 14 (a spacetime with a Cauchy surface is globally hyperbolic), cited, not in Lean.\""
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json:397",
+   "what": "FALSE as written: inextensibleNestedOn_of_curveNestedOn rests on ambient_isCausalFutureEnd, whose proof uses that ≤ is closed in a convex neighbourhood (Metric.exists_nestedLocal_nhds). What is not needed is the abstract local criterion.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": "T-loc-quasilinear-inextensible needs no convex neighbourhood for a subluminal g of class C2 and u of class C3: its statement follows",
+   "new": "T-loc-quasilinear-inextensible needs neither T-abs-inextensible-nested-local nor a new geometric lemma, for a subluminal g of class C2 and u of class C3: its statement follows"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json:398",
+   "what": "True, but it left open whether such a cau exists. It does in the subluminal case; the audit proved it (evidence.exists_cau).",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": "CausalityFollows on every open set, for all functions u, v, solutions or not.\"",
+   "new": "CausalityFollows on every open set, for all functions u, v, solutions or not. For a subluminal g one exists: the causality of g(u, du) on the greatest open set where it is Lorentzian and continuous, oriented by T^mu = -g^{0 mu}, extended by equality (proved by the audit, exists_cau).\""
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json:406",
+   "what": "Duplicate of lean-lorentz/kb/entries/0010.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": ",\n  \"ContDiff of (a, p) ↦ g a p on V = ℝ × F in a theorem statement needs set_option maxSynthPendingDepth 3 in the section.\"",
+   "new": ""
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json:331",
+   "what": "Row 4.79 of the table: bookkeeping, not an open construction.",
+   "fix": "Replace old by new.",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": "\"hcau: cau u is on U the causality of g(u, du) (to construct)\"",
+   "new": "\"hcau: cau u is on U the causality of g(u, du) (bookkeeping: exists_cau in AUDIT-1.json, with hfollow)\""
+  }
+ ],
+ "graduation": {
+  "notes": "Apply `findings` first, then `replacements` (each old occurs once in its file, before and after the findings), then move AmbientReading.lean and AmbientReading/ to lean-lorentz/Lorentz/, write new_files, and run tools/binder.py check. The binder names resolve only after the move. curation.toml row erscor:CorSupLum still lists inextensible_nested as open localisation: closed since T-loc-quasilinear-timelike-lines.",
+  "new_files": [
+   {
+    "file": "lean-lorentz/Lorentz/QuasilinearInextensible.lean",
+    "content": "import Lorentz.TimelikeLines\nimport Lorentz.AmbientReading.Examples\n\n/-!\n# Inextensible causal curves of a subluminal `g(u, du)` are inextensible for Minkowski\n\nProgramme target T-loc-quasilinear-inextensible (`programme/roadmap.toml`; layer 3, model `quasilinear`; provides\n`inextensible_nested`). **No label is marked.** Source: Eperon–Reall–Sbierski 1802.03020\n(`papers/ers-predictability`), Theorems 4.79 and 4.80, where `D_m(S) ∩ U₁` is said to be an m-GHD: `S` must be a Cauchy\nsurface of it for `g(u₁, du₁)` too. It is the hypothesis `hinext` of `Causal.ers_theorem_4_79_secondCountable` and\n`Causal.ers_theorem_4_80_secondCountable`.\n\n* `Quasilinear.inextensibleNestedOn_minkowski`: `InextensibleNestedOn C_g C_m U`, the time orientation of `g(u, du)`\n  pointing to increasing `x⁰`; `inextensibleNestedOn_minkowski_or_dual` for any time orientation, `U` preconnected.\n* `Quasilinear.IsForwardCausalityOf.inextensibleNestedOn`: the same for any causality of `ℝ × F` that is on `U` the one\n  of `g(u, du)`: the form of `hinext`.\n* Instance: `Quasilinear.band_inextensibleNestedOn`, `g(u, du) = -dt² + (1 + u² + (∂₀u)²) |dx|²`, `u = t`, on a band.\n\nThe proof is `TimeOrientation.inextensibleNestedOn_of_curveNestedOn` (`Lorentz.TimelikeLines.EndPoints`) with the field\n`T^μ = -g^{0μ}`. There the limit of a causal curve is its causal end point, because `≤` is closed in a convex\nneighbourhood, and the curve is then extended along `T`.\n\n## Hypothesis checklist\n\n| target | here |\n|---|---|\n| `g` smooth, `u` a smooth solution on `U` | ⚠ weakened: `g` of class C², `u` of class C³ on `U`; the equation is not used |\n| subluminal | ⚠ weakened: along `u` on `U` (`IsSubluminalOn`) |\n| `U` open in `ℝ^{d+1}` | ✓ in `ℝ × F`, `F` of finite dimension; preconnected only for an arbitrary time orientation |\n| `C_m` | ✓ the causality of `Lorentz.minkowskiTime` |\n\n## SCOPE (disclosed)\n\n* The classes C² and C³ come from the convex neighbourhoods of the package; that they are needed is not claimed.\n* It does not go through the local criterion of T-abs-inextensible-nested-local.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set Topology TopologicalSpace\nopen scoped ContDiff\n\nnamespace Lorentz\n\nnamespace Quasilinear\n\nuniverse u\n\nset_option maxSynthPendingDepth 3\n\nvariable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]\n  {g : ℝ → ((ℝ × F) →L[ℝ] ℝ) → (ℝ × F) →L[ℝ] (ℝ × F) →L[ℝ] ℝ} {u : ℝ × F → ℝ} {U : Opens (ℝ × F)}\n\n/-- **A `g(u, du)`-inextensible causal curve of `U` is inextensible in `U` for Minkowski**, `g(u, du)` subluminal and\ntime-oriented to increasing `x⁰`. -/\ntheorem inextensibleNestedOn_minkowski {h : IsHyperbolicOn g u U} (hs : IsSubluminalOn g u U)\n    (hg : ContDiff ℝ 2 (fun p : ℝ × ((ℝ × F) →L[ℝ] ℝ) ↦ g p.1 p.2)) (hu : ContDiffOn ℝ 3 u U)\n    {σ : TimeOrientation (metric h)} (hσ : ∀ x : U, 0 < (σ.field x : ℝ × F).1) :\n    Causal.Causality.InextensibleNestedOn σ.ambientCausality (minkowskiTime F).causality U := by\n  have hf : ContDiffOn ℝ 2 (field g u) U := contDiffOn_field hg (by convert hu using 1; norm_num)\n  set T : ℝ × F → ℝ × F := fun x ↦ (field g u x).inverse (-ContinuousLinearMap.fst ℝ ℝ F) with hT\n  have hTw : ∀ x ∈ U, ∀ w : ℝ × F, field g u x (T x) w = -w.1 := fun x hx w ↦\n    congrArg (fun L : (ℝ × F) →L[ℝ] ℝ ↦ L w)\n      ((h.lorentz x hx).isInvertible.self_apply_inverse (-ContinuousLinearMap.fst ℝ ℝ F))\n  have hTc : ContDiffOn ℝ 1 T U := fun x hx ↦\n    (((h.lorentz x hx).isInvertible.contDiffAt_map_inverse (n := 1)).comp_contDiffWithinAt x\n      ((hf x hx).of_le (by norm_num))).clm_apply contDiffWithinAt_const\n  obtain ⟨σ', hpos, hσ'⟩ := exists_timeOrientation h hs\n  have hTe : ∀ x : U, T x = (σ'.field x : ℝ × F) := fun x ↦ (h.lorentz x x.2).injective\n    (ContinuousLinearMap.ext fun w ↦ (hTw x x.2 w).trans (hσ' x w).symm)\n  have hF : ∀ x : U, σ.IsFutureCausal (x := x) (T x : ℝ × F) := fun x ↦ by\n    have hp : 0 < (T x).1 := hTe x ▸ hpos x\n    refine ⟨⟨fun h0 ↦ hp.ne' (congrArg Prod.fst (h0 : T x = 0)), ?_⟩, ?_⟩\n    · change field g u x (T x) (T x) ≤ 0\n      rw [hTw x x.2]; linarith\n    · change field g u x (σ.field x : ℝ × F) (T x) < 0\n      rw [(h.lorentz x x.2).symm, hTw x x.2]; linarith [hσ x]\n  have hcaus := ambientCausality_isCausal hs hσ\n  exact TimeOrientation.inextensibleNestedOn_of_curveNestedOn\n    ((Metric.ofFormOn_isCkMetric_iff _ _ _ 2).2 hf) hTc hF\n    (fun x y h h' ↦ hcaus (σ.ambientCausality.le_mono le_top h) (σ.ambientCausality.le_mono le_top h'))\n    (curveNestedOn_minkowski hs hσ)\n\n/-- **The same for any time orientation of `g(u, du)` on a preconnected `U`**: for `C_g` or for its dual, according to\nthe direction of `x⁰` taken as future. -/\ntheorem inextensibleNestedOn_minkowski_or_dual {h : IsHyperbolicOn g u U} (hs : IsSubluminalOn g u U)\n    (hg : ContDiff ℝ 2 (fun p : ℝ × ((ℝ × F) →L[ℝ] ℝ) ↦ g p.1 p.2)) (hu : ContDiffOn ℝ 3 u U)\n    (hU : IsPreconnected (U : Set (ℝ × F))) (σ : TimeOrientation (metric h)) :\n    Causal.Causality.InextensibleNestedOn σ.ambientCausality (minkowskiTime F).causality U ∨\n      Causal.Causality.InextensibleNestedOn σ.ambientCausality.dual (minkowskiTime F).causality U := by\n  rcases forall_field_fst_pos_or_neg hs hU σ with hσ | hσ\n  · exact Or.inl (inextensibleNestedOn_minkowski hs hg hu hσ)\n  · right\n    rw [← TimeOrientation.reverse_ambientCausality]\n    exact inextensibleNestedOn_minkowski hs hg hu hσ\n\n/-- **The hypothesis `hinext` of ERS Theorems 4.79 and 4.80**, for a causality `D` of `ℝ × F` that is on `U` the one of\n`g(u, du)`. -/\ntheorem IsForwardCausalityOf.inextensibleNestedOn {D : Causal.Causality (ℝ × F)}\n    (h : IsForwardCausalityOf g D u U) (hs : IsSubluminalOn g u U)\n    (hg : ContDiff ℝ 2 (fun p : ℝ × ((ℝ × F) →L[ℝ] ℝ) ↦ g p.1 p.2)) (hu : ContDiffOn ℝ 3 u U) :\n    Causal.Causality.InextensibleNestedOn D (minkowskiTime F).causality U := by\n  obtain ⟨h, σ, hσ, e⟩ := h\n  have e' := (Causal.LocalCausality.restrict_toSubtype_eq_iff_extend _).1 e\n  exact fun I c hc ↦ inextensibleNestedOn_minkowski hs hg hu hσ\n    (Causal.Causality.inextensible_of_agree (fun V hV x y ↦ (e' V hV x y).1) hc)\n\nvariable (F) in\n/-- **Instance**: `-dt² + (2 + t²) |dx|²` on the band `{a < t < b}`. -/\ntheorem band_inextensibleNestedOn (a b : ℝ) :\n    Causal.Causality.InextensibleNestedOn (bandTime F a b).ambientCausality (minkowskiTime F).causality (band F a b) :=\n  inextensibleNestedOn_minkowski ((exG_isSubluminal F).isSubluminalOn (exU_isHyperbolicOn F (band F a b)))\n    (contDiff_exG F 2) contDiff_fst.contDiffOn fun _ ↦ one_pos\n\nend Quasilinear\n\nend Lorentz\n"
+   },
+   {
+    "file": "lean-lorentz/kb/entries/0029-a-causality-on-an-open-set-read-in-the-ambient-space.md",
+    "content": "---\nid: 0029\ntitle: \"A causality on an open set, read in the ambient space\"\nkind: pattern\ncreated: 2026-12-23\n---\n- To have a property on an open W ⊆ M for the ambient reading of a causality of W, prove it on the space W and carry it by Causal.LocalCausality.extend_ofOpens_*_iff; for any causality C of M, Causal.Causality.*On_iff_toSubtype. For a metric on W: Lorentz.TimeOrientation.ambientCausality_*.\n- Use the forms on W (TarentinOn W, ChronalNeighboursOn W): ChronalNeighbours on M is false for W ≠ M, and Tarentin too if a point outside W is not isolated.\n- Two causalities of M agree on W iff their (·.restrict W).toSubtype are equal (restrict_toSubtype_eq_iff): rewriting with that equality transfers every property on W at once.\n- A development for the ERS theorems of lean-causal: Lorentz.Quasilinear.ambient_facts_of_contDiffOn, third part.\n"
+   }
+  ],
+  "replacements": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading.lean",
+    "old": "import LorentzScaffold.AmbientReading.Abstract\n",
+    "new": "import Lorentz.AmbientReading.Abstract\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading.lean",
+    "old": "import LorentzScaffold.AmbientReading.Metric\n",
+    "new": "import Lorentz.AmbientReading.Metric\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading.lean",
+    "old": "import LorentzScaffold.AmbientReading.Ers\n",
+    "new": "import Lorentz.AmbientReading.Ers\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading.lean",
+    "old": "import LorentzScaffold.AmbientReading.Examples\n",
+    "new": "import Lorentz.AmbientReading.Examples\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Metric.lean",
+    "old": "import LorentzScaffold.AmbientReading.Abstract",
+    "new": "import Lorentz.AmbientReading.Abstract"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Metric.lean",
+    "old": "The dictionary is `LorentzScaffold.AmbientReading.Abstract`;",
+    "new": "The dictionary is `Lorentz.AmbientReading.Abstract`;"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean",
+    "old": "import LorentzScaffold.AmbientReading.Metric",
+    "new": "import Lorentz.AmbientReading.Metric"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Examples.lean",
+    "old": "import LorentzScaffold.AmbientReading.Ers",
+    "new": "import Lorentz.AmbientReading.Ers"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/Probe.lean",
+    "old": "import LorentzScaffold.AmbientReading\n",
+    "new": "import Lorentz.AmbientReading\nimport Lorentz.QuasilinearInextensible\n"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/Probe.lean",
+    "old": "if (`LorentzScaffold.AmbientReading).isPrefixOf m then",
+    "new": "if (`Lorentz.AmbientReading).isPrefixOf m || m == `Lorentz.QuasilinearInextensible then"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/ProbeInextensible.lean",
+    "old": "import LorentzScaffold.AmbientReading\n",
+    "new": "import Lorentz.AmbientReading\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.StructureGlue\n",
+    "new": "import Lorentz.AmbientReading\nimport Lorentz.QuasilinearInextensible\nimport Lorentz.StructureGlue\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/TimelikeLines/EndPoints.lean",
+    "old": "(compare target T-loc-quasilinear-inextensible)",
+    "new": "(used in `Lorentz.QuasilinearInextensible`)"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/QuasilinearNesting.lean",
+    "old": "* Not here: `InextensibleNestedOn` (T-loc-quasilinear-inextensible),",
+    "new": "* Not here: `InextensibleNestedOn` (`Lorentz.QuasilinearInextensible`),"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "\n\n## Conventions",
+    "new": "\n| `Lorentz.AmbientReading.*` | the properties of an open `W ⊆ M`, read in `M` or on the space `W`: equivalences for any causality (`Causal` namespace, to move to lean-causal), then for a metric given on `W` only: causally arc-connected and tarentin on `W`, absolutely minimal, compact slabs under a Cauchy surface; the theorems 4.64–4.82 of ERS 1802.03020 for `g(u, du)`, with the hypotheses that remain |\n| `Lorentz.QuasilinearInextensible` | an inextensible causal curve of a subluminal `g(u, du)` (`g` C², `u` C³) is inextensible for Minkowski: the `hinext` of ERS Theorems 4.79 and 4.80 |\n\n## Conventions"
+   },
+   {
+    "file": "lean-lorentz/docs/DESIGN.md",
+    "old": "`ℝ^{d+1}`, so relations are read on open sets of one `M` wherever possible.",
+    "new": "`ℝ^{d+1}`, so relations are read on open sets of one `M` wherever possible.\n\nA property of the development is proved on the manifold `U` and carried to `ℝ^{d+1}` by an equivalence\n(`Lorentz/AmbientReading/`). Use the forms on `U` (`TarentinOn U`, `ChronalNeighboursOn U`): the forms on all of\n`ℝ^{d+1}` are false for `U ≠ ℝ^{d+1}`, a point outside `U` being related to itself only. `IsCausalityOf g D u U` says\nthat a causality `D` of `ℝ^{d+1}` is on `U` that of `g(u, du)`: what the theorems over all solutions (ERS 4.79, 4.80,\n4.82) ask of `cau u`."
+   },
+   {
+    "file": "lean-lorentz/kb/INDEX.md",
+    "old": "| [0027](entries/0027-the-causality-of-a-vector-field.md) | pattern | The causality of a vector field, and extending a causal curve past a limit |",
+    "new": "| [0027](entries/0027-the-causality-of-a-vector-field.md) | pattern | The causality of a vector field, and extending a causal curve past a limit |\n| [0029](entries/0029-a-causality-on-an-open-set-read-in-the-ambient-space.md) | pattern | A causality on an open set, read in the ambient space |",
+    "note": "0028 is taken by T-lor-null-geodesics (its AUDIT-2). Keep the numerical order when both are applied; if 0029 is taken, use the next free number."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"T-loc-quasilinear-reading\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+    "new": "by = [\"T-loc-born-infeld-ghds\", \"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]",
+    "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersrem:RemTime\"",
+    "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersrem:RemTime\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"erscor:CorDisCon\"",
+    "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"erscor:CorDisCon\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"erscor:globally_defined_globally_hyperbolic\"",
+    "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"erscor:globally_defined_globally_hyperbolic\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n# ------------------------------------------------------------------ §4.3 superluminal, §4.4 subluminal",
+    "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n# ------------------------------------------------------------------ §4.3 superluminal, §4.4 subluminal"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal\", \"Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]",
+    "new": "by = [\"Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal\", \"Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]",
+    "new": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersthm:ThmUMGHD\"",
+    "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersthm:ThmUMGHD\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-reading\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+    "new": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-inextensible\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:consider_subluminal_quasilinear_wave\"",
+    "new": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"Lorentz.Quasilinear.inextensibleNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:consider_subluminal_quasilinear_wave\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"T-loc-quasilinear-inextensible\", \"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:ThmNotBlocking\"",
+    "new": "by = [\"Lorentz.Quasilinear.curveNestedOn_minkowski\", \"Lorentz.Quasilinear.exists_timeOrientation\", \"Lorentz.Quasilinear.inextensibleNestedOn_minkowski\", \"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnectedOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:ThmNotBlocking\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"T-loc-quasilinear-reading\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-glued-restart\", \"T-loc-quasilinear-frontier\", \"Causal.ers_lemma_4_86_oneSidedBoundary\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]",
+    "new": "by = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-causal-ladder\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-glued-restart\", \"T-loc-quasilinear-frontier\", \"Causal.ers_lemma_4_86_oneSidedBoundary\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "# T-loc-quasilinear-reading reads them on U inside ℝ^{d+1}, as `proves` means them, so its id stays in `by`.",
+    "new": "# Lorentz.AmbientReading (T-loc-quasilinear-reading, done) reads them on U inside ℝ^{d+1}, as `proves` means them:\n# the names ambientCausality_*. globally_hyperbolic is there an equivalence with the global hyperbolicity of the\n# spacetime U, which a GHD has by definition."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "# them: they serve CompactSlabs, which is a layer-1 consequence (T-abs-compact-slabs) read on U by\n# T-loc-quasilinear-causal-ladder.",
+    "new": "# them: they serve CompactSlabs, which is a layer-1 consequence (T-abs-compact-slabs) read on U by\n# Lorentz.TimeOrientation.ambientCausality_compactSlabs (Lorentz.AmbientReading)."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "# T-loc-quasilinear-timelike-lines (done: Lorentz.TimelikeLines) has (4.62), and T-loc-quasilinear-inextensible owes\n# InextensibleNestedOn C_g C_m (4.79, 4.80).",
+    "new": "# T-loc-quasilinear-timelike-lines (done: Lorentz.TimelikeLines) has (4.62), and T-loc-quasilinear-inextensible (done:\n# Lorentz.QuasilinearInextensible) has InextensibleNestedOn C_g C_m (4.79, 4.80), for g of class C² and u of class C³."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "takes `hinext : InextensibleNestedOn (cau u) Cm U` on every development (",
+    "new": "takes `hinext : InextensibleNestedOn (cau u) Cm U` on every solution ("
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "its layer 3 is T-loc-quasilinear-inextensible (for smooth g(u) a g-inextensible causal curve of U has no endpoint in U, hence is m-inextensible once it is m-causal).",
+    "new": "its layer 3 is in Lean, Lorentz.Quasilinear.inextensibleNestedOn_minkowski and, for cau u, IsForwardCausalityOf.inextensibleNestedOn (for g C² and u C³ a g-inextensible causal curve of U has no endpoint in U, hence is m-inextensible once it is m-causal)."
+   }
+  ]
+ }
+}

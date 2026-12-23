@@ -22,5 +22,9 @@ import Lorentz.SecondCountable
 import Lorentz.SliceLevel
 import Lorentz.QuasilinearNesting
 import Lorentz.TimelikeLines
+import Lorentz.NullGeodesic
+import Lorentz.AmbientReading
+import Lorentz.QuasilinearInextensible
 import Lorentz.StructureGlue
 import Lorentz.SmoothCausal
+import Lorentz.VacuumRestart

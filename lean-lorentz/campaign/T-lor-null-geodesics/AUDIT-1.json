@@ -1,0 +1,331 @@
+{
+ "target": "T-lor-null-geodesics",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the five files: no message. Probe.lean: 53 declarations swept, 13 #print axioms, only propext, Classical.choice, Quot.sound. No lake build was run. The tree after `edits` (four modules) was compiled in order in /tmp with -DwarningAsError=true, without message; sweep of its 91 declarations: standard."
+ },
+ "checks": {
+  "item1": "Faithful to the target's title. CausalCurveOn is ETT's class (continuous, locally ≤-increasing). φ continuous, monotone, φ(a)=0, φ(b)=1, so onto [0,1]; γ a geodesic over [0,1] with null future velocity at every time, so γ(0)=c(a), γ(1)=c(b). The predicate is false for a=b, and the constant case is a separate alternative. Hypotheses: C² metric, C³ Hausdorff manifold, E finite-dimensional; all listed. Not vacuous: stopping_null_curve, lightCone_curve. Number and text from memory: said for the number, made explicit for the text.",
+  "item2": "Right. The velocities are only asked causal, so a timelike piece is allowed; timelike followed by null is never proportional, so always covered. exists_smul_eq_of_val_nonneg: 0 ≤ g(p,q) forces q = l p and p null. For two proportional timelike velocities ≪ holds too and is not claimed. The curves are asked in U on [0,1] and the conclusion is ≪_U; the convex V is taken inside U.",
+  "item3": "Yes for the metric step; see `consumer`.",
+  "item4": "Not fair as a finding on the paper; dropped, wording in `edits`.",
+  "item5": "stopping_null_curve, lightCone_curve, minkowski_corner right (coordinates (t,x)). boundary_instance: the metrics differ but are conformal; replaced.",
+  "item6": "One duplicate (IsFutureCausal.smul_pos). pushUp_iff, minkowski_le_iff are thin forms of strict results, kept. No label marked, none claimed.",
+  "item7": "Standard axioms, no sorry. Scope: nothing of this target outside its files and campaign directory; the other changes in the tree are other lanes'."
+ },
+ "consumer": {
+  "target": "T-loc-quasilinear-frontier",
+  "supplied": "On M = U₁ ∩ U₂ (Metric.restrict): the part of the curve that is in U₂ is causal for g(u₂), from u₁ = u₂ on the common development V, which is open, so g₁ = g₂ on V and, by continuity, on closure V. After `edits` g₂ is any continuous metric and the orientations are compared on V. exists_isNullGeodesicOn_of_achronal and IsNullGeodesicOn.of_mem_closure give the paper's own sentence, and are not needed for FrontierStaysIn.",
+  "missing": [
+   "∂V ∩ J⁺(S, U₁) is achronal in U₁, and the curve from r to q stays in it (layer 1: push-up, S a Cauchy surface of V). Achronal in U₁ gives achronal in U₁ ∩ U₂ by lt_mono.",
+   "The transfer of CausalCurveIn between the ambient reading and the manifold U₁ ∩ U₂ (ambientCausality_le_iff; T-loc-quasilinear-reading).",
+   "The part of the curve in U₂ is over a half-open interval ]t*, 1] whose limit c(t*) is in U₁ and not in U₂: it has no past end point in U₂. The theorems here accept such an interval.",
+   "q ∈ J⁺ of S for g(u₂) in U₂, not only for g(u₁) in U₁: q is a limit of points of V in the future of S for both metrics, and J⁺(S) is closed in U₂. Without it the inextensible curve could meet S after q.",
+   "The inextensible curve of U₂ through this part (Causal.Causality.exists_inextensible_of_t1_secondCountable, which gives an inclusion of images only) meets S; S acausal and S ⊆ V, with V ∩ ∂V = ∅, give the contradiction.",
+   "The orientations agree on V: both normals of S future-directed (Remark 4.67) and V connected.",
+   "For L a component of U₁ ∩ U₂: the curve is connected and contains q. The past half of FrontierStaysIn: the same with [0, t*[; no reversal needed in the theorems here."
+  ],
+  "note": "Argued by hand, not compiled."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean:32, 98, 221",
+   "what": "The checklist says g₂ is C⁰ for the curves, but causalCurveIn_of_mem_closure and val_eq_of_mem_closure ask C¹ of g₂ (and O open), and do not need it: two continuous metrics equal on any set are equal on its closure.",
+   "fix": "Hypotheses dropped; val_eq_of_mem_closure reproved in the tangent bundle. In `edits`, compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean:224",
+   "what": "The orientations are asked to agree along the curve, which lies in the boundary. The consumer knows it on the open side only (the common development).",
+   "fix": "New TimeOrientation.val_field_neg_of_mem_closure: g(T, T₂) < 0 on O gives it on closure O. In `edits`, compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean:216, 225",
+   "what": "boundary_instance: the two metrics do differ, but they are conformal, so they have the same causal curves everywhere: the clause on causal curves holds for every curve and tests nothing. Also « agree on an open half-plane O only » is false (they agree on t ≤ x).",
+   "fix": "sideMetric replaced by -dt² + (1 + f) dx², whose cones are strictly narrower for t > x; the clause (minkowski).val (1,0) ≠ … becomes: for every x with t > x, the null vector (1,1) is not causal for sideMetric. In `edits`, compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean:31",
+   "what": "SCOPE: « The metric is flat » is not true of the second metric of boundary_instance.",
+   "fix": "Reworded."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Corner.lean:74",
+   "what": "IsFutureCausal.smul_pos duplicates the strict TimeOrientation.IsFutureCausal.smul (Lorentz/MetricCausality.lean:127), same statement.",
+   "fix": "Deleted; IsFutureNull.smul_pos renamed smul, after the strict names."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json findings[1]",
+   "what": "Not a finding on ERS. ghd_02_19.tex does not define its causal curves and refers to O'Neill (:870); γ is there a parametrised map [0,1] → U₁ (γ⁻¹ is taken at :882), with O'Neill's piecewise smooth curves of nonzero velocity (from memory), for which « is a null geodesic » up to reparametrisation is the usual convention. stopping_null_curve is a causal curve of ETT, not of the paper. « hence differentiable » is the roadmap's phrase, not the paper's.",
+   "fix": "Dropped as a finding on the paper; kept as a note on ETT. Nothing to send to the authors."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json findings[2]; lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean:40",
+   "what": "« causalCurveIn_of_mem_closure is enough » for « cannot leave U₂ » overstates: it is the metric input only.",
+   "fix": "Reworded; the SCOPE says what the consumer still proves."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic.lean:16; Achronal.lean:13, 17; Curve.lean:7, 18; Corner.lean:12; Examples.lean:11; REPORT.json package",
+   "what": "Imprecise sentences: « achronal set, not open » reads as a hypothesis; « is a null geodesic of the set » omits the constant case and the parameter; « a closed one » suggests a smooth closed geodesic; z ≠ x, y omitted; « empty interior » not proved; the text of 10.46, not only its number, is from memory; the REPORT's package is the target id.",
+   "fix": "Reworded in `edits`."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Corner.lean",
+   "old": "theorem IsFutureCausal.smul_pos {x : M} {v : TangentSpace 𝓘(ℝ, E) x} (h : τ.IsFutureCausal v) {k : ℝ}\n    (hk : 0 < k) : τ.IsFutureCausal (k • v) := by\n  refine ⟨⟨smul_ne_zero hk.ne' h.1.1, ?_⟩, ?_⟩\n  · simp only [map_smul, smul_apply, smul_eq_mul]\n    nlinarith [h.1.2, mul_pos hk hk, mul_nonneg hk.le (mul_nonneg hk.le (neg_nonneg.2 h.1.2))]\n  · simp only [map_smul, smul_eq_mul]\n    exact mul_neg_of_pos_of_neg hk h.2\n\ntheorem IsFutureNull.smul_pos",
+   "new": "theorem IsFutureNull.smul"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Corner.lean",
+   "old": "  refine ⟨h.1.smul_pos hk, ?_⟩",
+   "new": "  refine ⟨h.1.smul hk, ?_⟩"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Curve.lean",
+   "old": "(hγ₁.2 1 h1m).smul_pos hl1",
+   "new": "(hγ₁.2 1 h1m).smul hl1"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "/-- The two metrics agree on the closure of `O`. -/\ntheorem val_eq_of_mem_closure [IsManifold 𝓘(ℝ, E) 2 M] (hg : g.IsCkMetric 1) (hg₂ : g₂.IsCkMetric 1)\n    (hO : IsOpen O) (h : ∀ x ∈ O, g.val x = g₂.val x) {x : M} (hx : x ∈ closure O) : g.val x = g₂.val x := by\n  have h1 := (coordIn_eq_of_mem_closure hg hg₂ hO h (IsManifold.chart_mem_maximalAtlas x) hx\n    (mem_chart_source E x)).1\n  ext a b\n  rw [g.val_eq_coordIn (IsManifold.chart_mem_maximalAtlas x) (mem_chart_source E x),\n    g₂.val_eq_coordIn (IsManifold.chart_mem_maximalAtlas x) (mem_chart_source E x), h1]\n",
+   "new": "/-- The two metrics agree on the closure of `O`, by continuity only; `O` is any set. -/\ntheorem val_eq_of_mem_closure (h : ∀ x ∈ O, g.val x = g₂.val x) {x : M} (hx : x ∈ closure O) :\n    g.val x = g₂.val x := by\n  have h1 : ∀ a : TangentSpace 𝓘(ℝ, E) x, g.val x a a = g₂.val x a a := fun a ↦ by\n    have h2 : (⟨x, a⟩ : TangentBundle 𝓘(ℝ, E) M) ∈\n        closure ((fun p : TangentBundle 𝓘(ℝ, E) M ↦ p.1) ⁻¹' O) :=\n      (FiberBundle.isOpenMap_proj E (TangentSpace 𝓘(ℝ, E) : M → Type u)).preimage_closure_subset_closure_preimage hx\n    have h3 := isClosed_eq g.continuous_val_self g₂.continuous_val_self\n    exact closure_minimal (fun p hp ↦ congrArg (fun B ↦ B p.2 p.2) (h p.1 hp)) h3 h2\n  ext a b\n  have h2 := h1 (a + b)\n  simp only [map_add, add_apply, h1 a, h1 b, g.symm x b a, g₂.symm x b a] at h2\n  linarith\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "/-- **A null geodesic of `g` contained in the closure",
+   "new": "/-- The time orientations agree at the points of the closure of `O` as soon as they agree on `O`. -/\ntheorem val_field_neg_of_mem_closure (h : ∀ x ∈ O, g.val x = g₂.val x)\n    (hτ : ∀ x ∈ O, g.val x (τ.field x) (τ₂.field x) < 0) {x : M} (hx : x ∈ closure O) :\n    g.val x (τ.field x) (τ₂.field x) < 0 := by\n  have h1 : g.IsTimelike (τ₂.field x) := by\n    change g.val x _ _ < 0\n    rw [Metric.val_eq_of_mem_closure h hx]; exact τ₂.timelike x\n  exact lt_of_le_of_ne (closure_minimal (fun y hy ↦ (hτ y hy).le)\n    (isClosed_le (τ.continuous_val_field.comp τ₂.continuous_field) continuous_const) hx)\n    (τ.val_field_ne_zero h1.isCausalVector)\n\n/-- **A null geodesic of `g` contained in the closure"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "(Metric.val_eq_of_mem_closure hg hg₂ hO h (hJ t ht))",
+   "new": "(Metric.val_eq_of_mem_closure h (hJ t ht))"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "is a causal curve for `g₂`, in every open `W` that contains it, if the two time orientations agree along it. -/\ntheorem causalCurveIn_of_mem_closure (hg : g.IsCkMetric 2) (hg₂ : g₂.IsCkMetric 1) (hO : IsOpen O)\n    (h :",
+   "new": "is a causal curve for `g₂`, in every open `W` that contains it, if the two time orientations agree along it; it is\nenough that they agree on `O` (`val_field_neg_of_mem_closure`). `g₂` is only continuous. -/\ntheorem causalCurveIn_of_mem_closure (hg : g.IsCkMetric 2)\n    (h :"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "  haveI : IsManifold 𝓘(ℝ, E) 2 M := .of_le (n := 3) (by norm_num)\n  exact causalCurveIn_of_achronal hg hA hc hcA hW fun t ht v hv ↦\n    (hv.of_val_eq (Metric.val_eq_of_mem_closure (hg.of_le (by norm_num)) hg₂ hO h (hAO (hcA ht))) (hτ t ht)).1",
+   "new": "  exact causalCurveIn_of_achronal hg hA hc hcA hW fun t ht v hv ↦\n    (hv.of_val_eq (Metric.val_eq_of_mem_closure h (hAO (hcA ht))) (hτ t ht)).1"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "/-- `0` for `t ≤ x`, positive for `t > x`, smooth. -/",
+   "new": "/-- The function of `(t, x)` that is `0` for `t ≤ x` and positive for `t > x`, smooth. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "/-- The metric `e^{2f} (-dt² + dx²)`, with `f = 0` exactly for `t ≤ x`. -/\ndef sideMetric : Metric (ℝ × ℝ) (ℝ × ℝ) := conformalMinkowski ℝ sideFun contDiff_sideFun.continuous\n\n/-- Its time orientation by `∂_t`. -/\ndef sideTime : TimeOrientation sideMetric := conformalTime ℝ sideFun contDiff_sideFun.continuous\n",
+   "new": "/-- The bilinear form `dx²` on `ℝ × ℝ`. -/\ndef dxSq : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) →L[ℝ] ℝ :=\n  (ContinuousLinearMap.mul ℝ ℝ).bilinearComp (.snd ℝ ℝ ℝ) (.snd ℝ ℝ ℝ)\n\n/-- The form `-dt² + (1 + f) dx²` at a point, `f = sideFun`. -/\ndef sideForm (p : ℝ × ℝ) : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) →L[ℝ] ℝ := minkowskiForm ℝ + sideFun p • dxSq\n\ntheorem sideForm_apply (p v w : ℝ × ℝ) :\n    sideForm p v w = -(v.1 * w.1) + (1 + sideFun p) * (v.2 * w.2) := by\n  simp [sideForm, dxSq]; ring\n\ntheorem contDiff_sideForm : ContDiff ℝ ((⊤ : ℕ∞) : ℕ∞ω) sideForm :=\n  contDiff_const.add (contDiff_sideFun.smul contDiff_const)\n\n/-- The metric `-dt² + (1 + f) dx²`, with `f = 0` for `t ≤ x` and `f > 0` for `t > x`: there its cones are strictly\ninside those of Minkowski's metric, so the two metrics are not conformal. -/\ndef sideMetric : Metric (ℝ × ℝ) (ℝ × ℝ) where\n  val x := sideForm x\n  symm x v w := by\n    change sideForm x v w = sideForm x w v\n    rw [sideForm_apply, sideForm_apply]; ring\n  signature x := by\n    refine ⟨((1, 0) : ℝ × ℝ), ?_, fun v hv hv0 ↦ ?_⟩\n    · change sideForm x (1, 0) (1, 0) < 0\n      rw [sideForm_apply]; norm_num\n    · change sideForm x (1, 0) v = 0 at hv\n      change 0 < sideForm x v v\n      rw [sideForm_apply] at hv ⊢\n      have h1 : v.1 = 0 := by simpa using hv\n      have h2 : v.2 ≠ 0 := fun h ↦ hv0 (Prod.ext h1 h)\n      have h3 : 0 ≤ sideFun x := expNegInvGlue.nonneg _\n      have h4 := mul_self_pos.2 h2\n      rw [h1]; nlinarith\n  contMDiff_zero := contMDiff_form (contDiff_sideForm.of_le (by simp))\n\ntheorem sideMetric_isCkMetric : sideMetric.IsCkMetric 1 :=\n  contMDiff_form (contDiff_sideForm.of_le (by exact_mod_cast le_top))\n\n/-- Its time orientation by `∂_t`. -/\ndef sideTime : TimeOrientation sideMetric where\n  field _ := ((1, 0) : ℝ × ℝ)\n  continuous_field := (minkowskiTime ℝ).continuous_field\n  timelike x := by\n    change sideForm x (1, 0) (1, 0) < 0\n    rw [sideForm_apply]; norm_num\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "with two different metrics: `sideMetric` is Minkowski's metric on\n`O = {t < x}`, not on `{t > x}`. The null line `A = {t = x}` is in the closure of `O` and does not meet `O`. The causal\ncurves of",
+   "new": "with two different metrics: `sideMetric` is Minkowski's metric on\n`O = {t < x}`; at every point of `{t > x}` the null vector `(1, 1)` of Minkowski's metric is not causal for it, so the\ntransfer fails for curves in general. The null line `A = {t = x}` is in the closure of `O` and does not meet `O`. The\ncausal curves of"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "sideMetric.val x) ∧ (minkowski ℝ).val (1, 0) ≠ sideMetric.val (1, 0) ∧\n",
+   "new": "sideMetric.val x) ∧\n      (∀ x : ℝ × ℝ, x.2 < x.1 → ¬ sideTime.IsFutureCausal (x := x) ((1, 1) : ℝ × ℝ)) ∧\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "    change minkowskiForm ℝ = Real.exp (2 * expNegInvGlue (x.1 - x.2)) • minkowskiForm ℝ\n    rw [expNegInvGlue.zero_of_nonpos (sub_nonpos.2 (le_of_lt hx)), mul_zero, Real.exp_zero, one_smul]",
+   "new": "    change minkowskiForm ℝ = minkowskiForm ℝ + expNegInvGlue (x.1 - x.2) • dxSq\n    rw [expNegInvGlue.zero_of_nonpos (sub_nonpos.2 (le_of_lt hx)), zero_smul, add_zero]"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "  have hg₂ : sideMetric.IsCkMetric 1 :=\n    conformalMinkowski_isCkMetric _ (contDiff_sideFun.of_le (by exact_mod_cast le_top))\n",
+   "new": "  have hg₂ := sideMetric_isCkMetric\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "fun h ↦ ?_, hAO, ?_, hA, fun I c hc hcA ↦ ?_, hnull, ?_⟩\n  · have h1 : minkowskiForm ℝ (1, 0) (1, 0) =\n        Real.exp (2 * expNegInvGlue (1 - 0)) * minkowskiForm ℝ (1, 0) (1, 0) :=\n      congrArg (fun B : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) →L[ℝ] ℝ ↦ B (1, 0) (1, 0)) h\n    have h2 : 0 < expNegInvGlue (1 - 0 : ℝ) := expNegInvGlue.pos_of_pos (by norm_num)\n    have h3 : 1 < Real.exp (2 * expNegInvGlue (1 - 0)) := Real.one_lt_exp_iff.2 (by linarith)\n    simp only [minkowskiForm_apply, inner_zero_left] at h1\n    linarith",
+   "new": "fun x hx h ↦ ?_, hAO, ?_, hA, fun I c hc hcA ↦ ?_, hnull, ?_⟩\n  · have h1 : sideForm x (1, 1) (1, 1) ≤ 0 := h.1.2\n    have h2 : 0 < sideFun x := expNegInvGlue.pos_of_pos (sub_pos.2 hx)\n    rw [sideForm_apply] at h1\n    linarith"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "causalCurveIn_of_mem_closure hg hg₂ hO hval hAO",
+   "new": "causalCurveIn_of_mem_closure hg hval hAO"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic.lean",
+   "old": "the constant curve and the\n  closed one, `eqOn",
+   "new": "the constant curve and the\n  one that comes back to its starting point, `eqOn"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic.lean",
+   "old": "* `NullGeodesic.Achronal`: a causal curve in an achronal set, not open, is a null geodesic of the set, and is causal\n  for any other metric with the same null directions along it (ERS 1802.03020, Theorem 4.64, Step 2).\n",
+   "new": "* `NullGeodesic.Achronal`: a causal curve in an achronal set `A` (any set; it is not open in the use) is constant or,\n  up to its parameter, a null geodesic contained in `A`. It is causal for every metric whose future cones contain, along\n  the curve, the null future-directed vectors of the first one (ERS 1802.03020, Theorem 4.64, Step 2).\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Corner.lean",
+   "old": "  `x ≪_V y`, the geodesics from `x` to `z` and from `z` to `y` have proportional velocities at `z`.\n",
+   "new": "  `x ≪_V y`, with `z` different from `x` and `y`, the geodesics from `x` to `z` and from `z` to `y` have positively\n  proportional velocities at `z`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Curve.lean",
+   "old": "O'Neill's *Semi-Riemannian Geometry*, from memory: the repository has no copy of the statement.\n",
+   "new": "O'Neill's *Semi-Riemannian Geometry*, from memory: the repository has no copy of the statement, which is taken here\nfrom the title of the target.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Curve.lean",
+   "old": "the curve is constant or a null geodesic (a closed one).",
+   "new": "the curve is constant or a null geodesic that comes back to its starting point."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "`A` is **any** set, not open: `A = ∂V₀ ∩ J⁺(S)`. It is achronal",
+   "new": "`A` is **any** set; in the use it is `∂V₀ ∩ J⁺(S, U₁)`, which is not open. It is achronal"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "  `A`, runs, between any two of its times where it is not constant, along",
+   "new": "  `A`, runs, between any two times between which it is not constant, along"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "* `TimeOrientation.causalCurveIn_of_mem_closure`: the two together, for `A` in the closure of `O`.\n",
+   "new": "* `TimeOrientation.causalCurveIn_of_mem_closure`: **the form of the use**, for `A` in the closure of an `O` where\n  `g = g₂`: the curve is causal for `g₂`, which is only continuous. The orientations are compared along the curve;\n  `TimeOrientation.val_field_neg_of_mem_closure`: it is enough to compare them on `O`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "* Both metrics are on one manifold `M`: in the use, `M = U₁ ∩ U₂` and `Metric.restrict`.\n",
+   "new": "* Both metrics are on one manifold `M`: in the use, `M = U₁ ∩ U₂` and `Metric.restrict`. So the theorems apply to the\n  part of the curve that is in `U₂`, over an interval `I` that may be half-open. That the curve does not leave `U₂`\n  before `S` needs more, and is the consumer's: a curve without past end point in `U₂` meets the Cauchy surface `S`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "  It is closed with empty interior, so not open.\n",
+   "new": "  It is not open (not proved here).\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "* `Lorentz.boundary_instance`: **two different metrics that agree on an open half-plane `O` only**, and a set `A` in\n  the boundary of `O`:",
+   "new": "* `Lorentz.boundary_instance`: **two metrics that agree on the half-plane `t ≤ x` only**, `-dt² + dx²` and\n  `-dt² + (1 + f) dx²`, with different cones for `t > x`; `O = {t < x}`, and `A = {t = x}` is in the closure of `O`:"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "* The metric is flat: the instances test the statements, not the curvature.\n",
+   "new": "* The metric is Minkowski's, except the second one of `boundary_instance`; there the curves are in `{t = x}`, where that\n  metric and its first derivatives are Minkowski's. So the instances test the statements, not the curvature.\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "\"package\": \"T-lor-null-geodesics\"",
+   "new": "\"package\": \"lean-lorentz\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "\"g2 of class C^0 in the first form, C^1 in the second\"",
+   "new": "\"g2 of class C^0 (any Metric), in both forms\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "\"second form: g(T, T2) < 0 along the curve, T and T2 the orienting fields\"",
+   "new": "\"second form: g(T, T2) < 0 along the curve, T and T2 the orienting fields; it follows from g(T, T2) < 0 on O (val_field_neg_of_mem_closure)\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "g2 = exp(2f) g with f = 0 exactly on {t <= x}; g != g2, A = {t = x}",
+   "new": "g2 = -dt^2 + (1+f) dx^2 with f = 0 on {t <= x}, f > 0 on {t > x}; at every point of {t > x} the null vector (1,1) of g is not causal for g2; A = {t = x}"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "a sweep of all 53 declarations of the modules",
+   "new": "a sweep of all the declarations of the modules"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "  \"« gamma is a null geodesic » (ERS ghd_02_19.tex:880) holds up to the parameter only. For ETT's curves the parameter may stop: stopping_null_curve is a causal curve in an achronal set, neither injective nor differentiable. So « hence differentiable » applies to the geodesic gamma, not to c.\",",
+   "new": "  \"On ETT only, not a finding on ERS: a causal curve of ETT may stop, so it is a null geodesic up to its parameter, and it need not be differentiable (stopping_null_curve). ERS ghd_02_19.tex:880 (« is a null geodesic ») is not concerned: the paper refers to O'Neill for causality theory (:870), where causal curves are piecewise smooth with nonzero velocity (from memory), and leaving the parameter implicit is the usual convention.\","
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "For « cannot leave U2 without crossing S » the weaker causalCurveIn_of_mem_closure is enough: gamma is causal for g(u2).",
+   "new": "For « cannot leave U2 without first crossing S » the weaker causalCurveIn_of_mem_closure is the metric input: the part of gamma in U2 is causal for g(u2). The rest (no past end point in U2, S a Cauchy surface of U2) is not here."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "  \"That the set boundary(V0) n J+(S) is achronal, and that the curve stays in it, is left to T-loc-quasilinear-frontier.\"",
+   "new": "  \"That the set boundary(V0) n J+(S) is achronal, that the curve stays in it, and that it does not leave U2 before S, is left to T-loc-quasilinear-frontier.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/REPORT.json",
+   "old": "  \"Lorentz.Metric.val_eq_of_mem_closure\",",
+   "new": "  \"Lorentz.Metric.val_eq_of_mem_closure\",\n  \"Lorentz.TimeOrientation.val_field_neg_of_mem_closure\","
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic.lean",
+   "old": "import LorentzScaffold.NullGeodesic.Examples",
+   "new": "import Lorentz.NullGeodesic.Examples"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Curve.lean",
+   "old": "import LorentzScaffold.NullGeodesic.Corner",
+   "new": "import Lorentz.NullGeodesic.Corner"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "import LorentzScaffold.NullGeodesic.Curve",
+   "new": "import Lorentz.NullGeodesic.Curve"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "import LorentzScaffold.NullGeodesic.Achronal",
+   "new": "import Lorentz.NullGeodesic.Achronal"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.TimelikeLines\n",
+   "new": "import Lorentz.TimelikeLines\nimport Lorentz.NullGeodesic\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "which ETT's satisfy. What remains: null geodesics (T-lor-null-geodesics).",
+   "new": "which ETT's satisfy. Null geodesics\n(`Lorentz/NullGeodesic/`): a causal curve of ETT from `x` to `y`, not `x ≪_U y`, is constant or, up to its parameter, a\nnull geodesic (`TimeOrientation.eqOn_or_isNullPregeodesicOn_of_not_lt`), and a corner between two causal geodesics\ngives `≪_U` (`lt_of_corner`), by the Gauss lemma and push-up. Conjugate points are not treated."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ConvexCausality.lean",
+   "old": "the null geodesics are T-lor-null-geodesics'.",
+   "new": "the null geodesics are in `Lorentz.NullGeodesic`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExtendIsometry/MaximalGeodesic.lean",
+   "old": "* No statement on null geodesics, nor on `≤` with piecewise smooth curves (`Lorentz.SmoothCausal.SmoothCurves`).",
+   "new": "* Not here: null geodesics (`Lorentz.NullGeodesic`), and `≤` with piecewise smooth curves\n  (`Lorentz.SmoothCausal.SmoothCurves`)."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "inextensible nesting from curve nesting for a causal C² metric with a C¹ causal field |",
+   "new": "inextensible nesting from curve nesting for a causal C² metric with a C¹ causal field |\n| `Lorentz.NullGeodesic.*` | null geodesics of a C² metric: a causal curve of ETT without `≪` between its ends is constant or, up to its parameter, a null geodesic (O'Neill 10.46, number from memory); a corner between two causal geodesics gives `≪`; causal curves in an achronal set, and their transfer to a second metric that agrees with the first on one side only (for ERS 1802.03020, Theorem 4.64, Step 2) |"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0027](entries/0027-the-causality-of-a-vector-field.md) | pattern | The causality of a vector field, and extending a causal curve past a limit |",
+   "new": "| [0027](entries/0027-the-causality-of-a-vector-field.md) | pattern | The causality of a vector field, and extending a causal curve past a limit |\n| [0028](entries/0028-null-geodesics-and-corners.md) | pattern | Null geodesics: causal curves without ≪, corners, joining two geodesic pieces |"
+  }
+ ],
+ "graduation_new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0028-null-geodesics-and-corners.md",
+   "content": "---\nid: 0028\ntitle: \"Null geodesics: causal curves without ≪, corners, joining two geodesic pieces\"\nkind: pattern\ncreated: 2026-12-23\n---\n- A causal curve without `≪_U` between its ends: `TimeOrientation.eqOn_or_isNullPregeodesicOn_of_not_lt` (constant, or a\n  null geodesic up to its parameter). The parameter is continuous and monotone only: the curves of ETT may stop.\n- In an achronal set: `exists_isNullGeodesicOn_of_achronal`. To pass to a metric equal to the first on one side:\n  `causalCurveIn_of_mem_closure`; the orientations need only be compared on the open side\n  (`val_field_neg_of_mem_closure`).\n- Equality of two continuous metrics passes to the closure of any set (`Metric.val_eq_of_mem_closure`): prove\n  `g(v, v) = g₂(v, v)` on a closed set of the tangent bundle, then polarise. No chart, no derivative.\n- To join two geodesic pieces with proportional velocities, write both by `exp` at the junction\n  (`IsGeodesicOn.exp_sub_smul`), then `isGeodesicOn_exp_join`: no function by cases. Join monotone parameters with `min`\n  and `max`, not with `if`.\n- A corner gives `≪` by the first derivative of `radialSq` (`IsNormalNbhd.hasMFDerivAt_radialSq`) and push-up: no second\n  variation.\n- Test a statement on two metrics with two that are not conformal: conformal metrics have the same causal curves.\n"
+  }
+ ],
+ "graduation_notes": "Apply `edits` first, then `graduation` (the import lines are given at the scaffold paths, before the move), then move the five files to Lorentz/. Entry number 0028 is free now; T-loc-quasilinear-reading is also open and may take it."
+}

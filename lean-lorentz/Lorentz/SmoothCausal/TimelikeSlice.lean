@@ -9,7 +9,7 @@ Source: Sbierski, arXiv:1309.7591, end of the proof of Thm 3.6 (`Maximal_GHD2.te
 > Also note that $U \cup N$ is globally hyperbolic with Cauchy hypersurface $\iota(\overline{M})$
 
 lean-causal has the enlargement for ETT's Cauchy surfaces (`Causal.Causality.exists_cauchy_slice_future`), which is the
-field A4 of `Causal.CBG.Geometry` at the pinned lean-causal (`causality_slice_future`, `Facts`). Here it is for `IsTimelikeCauchyOn`:
+field A4 of `Causal.CBG.GermGeometry` at the pinned lean-causal (`causality_slice_future`, `Facts`). Here it is for `IsTimelikeCauchyOn`:
 
 * `IsTimelikeCauchyOn.of_causallyConvexIn`: a Cauchy surface of `M` is one of every causally convex open `V ⊇ S`.
 * `IsTimelikeCauchyOn.slice_future`, `slice_past`: the enlargement `U' = U ∪ (I⁻(q) ∩ I⁺(S))`.
@@ -159,7 +159,7 @@ theorem IsTimelikeCauchyOn.of_causallyConvexIn (hS : τ.IsTimelikeCauchyOn m ⊤
   · exact absurd hsS (huniq t ht s hs h htS)
 
 /-- **The enlargement across a point with (3.10), for the Cauchy surfaces of the timelike curves**: the field A4
-`slice_future` of `Causal.CBG.Geometry` in the reading of Sbierski's proofs (`Maximal_GHD2.tex:699`, « `U ∪ N` is
+`slice_future` of `Causal.CBG.GermGeometry` in the reading of Sbierski's proofs (`Maximal_GHD2.tex:699`, « `U ∪ N` is
 globally hyperbolic with Cauchy hypersurface `ι(M̄)` », for an open `U'` in place of `U ∪ N`). `U'` is
 `U ∪ (I⁻(q) ∩ I⁺(S))`, `q` from Lemma 3.11. -/
 theorem IsTimelikeCauchyOn.slice_future [PreconnectedSpace M] (hG : τ.causality.GloballyHyperbolic)

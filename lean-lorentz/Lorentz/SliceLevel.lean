@@ -45,8 +45,8 @@ Thm 4.64, Step 4. Geometry only: no field equation, no morphism.
 * `τ_q` is the separation in `V`. That it is the supremum over the curves of `M` on `W` (l. 666–674) is not stated.
 * The hypersurface is the part of the level in `I⁺(S) ∩ W`, as in the paper. `mem_closure`, `mem_of_lt` and
   `diff_subset` hold on `J⁺(S) ∩ W`, which adds points of `S` only.
-* The restart on the slice, and that `U ∪ N` has the Cauchy surface `S`, are other targets (T-loc-vacuum-restart,
-  T-abs-cauchy-slice-causal).
+* The restart on the slice is in `Lorentz/VacuumRestart/`. The enlargement of `U` with the Cauchy surface `S` is
+  `causality_slice_future` and `IsTimelikeCauchyOn.slice_future` (`Lorentz/SmoothCausal/`).
 * Part 1 uses no metric. It is here because the pinned lean-causal does not move during this wave; it can move there
   unchanged.
 

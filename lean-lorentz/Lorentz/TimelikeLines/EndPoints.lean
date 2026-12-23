@@ -14,7 +14,7 @@ on an open `W` of a finite-dimensional space, read in the ambient space
   no end point in `W`, if `≤_W` is antisymmetric and some C¹ field is future causal on `W`.
 
 * `TimeOrientation.inextensibleNestedOn_of_curveNestedOn`: so `InextensibleNestedOn` follows from
-  `CurveNestedOn` for such a metric (compare target T-loc-quasilinear-inextensible).
+  `CurveNestedOn` for such a metric (used in `Lorentz.QuasilinearInextensible`).
 
 Used for the instance of ERS Lemma 4.70 with Cauchy surfaces in ETT's sense.
 

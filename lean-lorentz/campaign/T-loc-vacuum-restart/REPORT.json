@@ -1,0 +1,174 @@
+{
+ "target": "T-loc-vacuum-restart",
+ "package": "lean-lorentz",
+ "files": [
+  "Lorentz/VacuumRestart.lean",
+  "Lorentz/VacuumRestart/SmallDevelopment.lean",
+  "Lorentz/VacuumRestart/Foot.lean",
+  "Lorentz/VacuumRestart/LocalUniqueness.lean",
+  "Lorentz/VacuumRestart/Restart.lean",
+  "Lorentz/VacuumRestart/Structure.lean",
+  "Lorentz/VacuumRestart/Flat.lean",
+  "Lorentz/VacuumRestart/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-vacuum-restart/Probe.lean",
+  "campaign/T-loc-vacuum-restart/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock lake build Lorentz.VacuumRestart",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 16 declarations, in probe.log",
+ "labels": [
+  {
+   "label": "mghdthm:NotMCGHD",
+   "tex_lines": [
+    537,
+    540
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6"
+   ],
+   "why_partial": "The vacuum equation is replaced by a class P of metrics and Thm 2.6 by the named hypothesis LocalUniqueness E K P. OQ-186 is open; the file marks nothing.",
+   "at_least_the_printed_statement": "Yes for every class P with LocalUniqueness: no hypothesis is added beyond it, and the conclusion has every assertion of the printed one. For P = the vacuum metrics it is the printed statement, conditional on LocalUniqueness for P, that is on Thm 2.6 (cited) and the by-hand argument below.",
+   "between_P_and_vacuum": [
+    "The class of the metrics with Ric = 0 is not defined in Lean: the package has no Ricci tensor (T-lor-ricci).",
+    "LocalUniqueness for it is argued by hand from Thm 2.6 as printed: (1) A and B with the restricted metrics are connected vacuum developments; (2) the first jets give the same (g-bar, k-bar), through the Christoffel symbols along the slice; (3) the common development of Thm 2.6 is the O, f of the conclusion.",
+    "That U' is itself vacuum is not stated. It is immediate for a class that passes to open subsets; the restart does not need this."
+   ],
+   "hypotheses": [
+    {
+     "paper": "M, M' GHDs of the same data; U a CGHD",
+     "here": "carried",
+     "note": "IsCommonDevelopment with smooth metrics; S and psi(S) are the images of the data; U globally hyperbolic is not asked"
+    },
+    {
+     "paper": "Cauchy surfaces",
+     "here": "carried",
+     "note": "IsTimelikeCauchyOn, inextendible piecewise smooth timelike curves; implied by ETT's"
+    },
+    {
+     "paper": "Ric = 0",
+     "here": "replaced",
+     "note": "the class P, asked of the metrics of M and M'"
+    },
+    {
+     "paper": "Thm 2.6",
+     "here": "named hypothesis",
+     "note": "LocalUniqueness E K P"
+    },
+    {
+     "paper": "corresponding boundary points p in the frontier of U, p' in the frontier of psi(U)",
+     "here": "carried",
+     "note": "Causal.CBG.Corresponds"
+    },
+    {
+     "paper": "connected, Hausdorff, same dimension",
+     "here": "carried",
+     "note": "second countable not asked; dim K + 1 = dim E only names a model for the slices"
+    }
+   ],
+   "conclusion": "U < U', psi' = psi on U, U' globally hyperbolic, U' a common development with the same S; and U does not contain every common development with the values of psi on S",
+   "sorries": [],
+   "questions": [
+    "OQ-186 (open): is a class P with LocalUniqueness the form of record for the mark? No choice is made."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "item": "(1) LocalUniqueness",
+   "status": "closed (a definition), with its docstring",
+   "decls": [
+    "Lorentz.LocalUniqueness",
+    "Lorentz.TimeOrientation.IsDevelopmentOf",
+    "Lorentz.FirstJetAgree"
+   ],
+   "statement": "gM, gN smooth, in P, on Hausdorff M, N; iota : Sig -> M a smooth embedding of a connected Sig as a spacelike hypersurface; phi a diffeomorphism between open sets, range iota in its source, identifying values and first derivatives of the coefficients along iota(Sig) and preserving the time orientation there; A, B open, globally hyperbolic, with Cauchy surface iota(Sig), phi(iota(Sig)). Then near each point of iota(Sig) there is a morphism f with f = phi on iota(Sig).",
+   "difference_with_AUDIT_1": "It asks less than the form proposed there: the developments A, B are given, as in Thm 2.6, and the conclusion is f = phi on the slice instead of the first jet. Both differences are proved in Lean: LocalUniqueness.exists_isMorOn (through exists_doubleCone) and FirstJetAgree.firstOrderEqAt."
+  },
+  {
+   "item": "(1) false for all smooth metrics; true for flat ones",
+   "status": "closed",
+   "decls": [
+    "Lorentz.not_localUniqueness_all",
+    "Lorentz.localUniqueness_flat"
+   ],
+   "statement": "LocalUniqueness fails for P = all metrics, in dimension 2 (metric e^{2t^2}(-dt^2+dx^2) against Minkowski's along t = 0). It holds for the metrics locally isometric to Minkowski space R x F, F Euclidean of any finite dimension."
+  },
+  {
+   "item": "(2) the restart, in the shape of the fields",
+   "status": "closed",
+   "decls": [
+    "Lorentz.LorentzStructure.restart_future",
+    "Lorentz.LorentzStructure.restart_past",
+    "Lorentz.TimeOrientation.IsCommonDevelopment.restart_future",
+    "Lorentz.TimeOrientation.IsCommonDevelopment.restart_past"
+   ],
+   "statement": "The two fields of Causal.CBG.Geometry for Str M = {s : LorentzStructure E infinity infinity M // s.InClass P}. Probe.lean: for any Geometry over this PreGeometry, the types of its two fields are proved by these theorems (probe_future, probe_past; probe_flat with no hypothesis left). The fields' hypotheses that U and psi(U) are globally hyperbolic, that psi(S) is Cauchy in psi(U), and that N is connected and second countable, are not used."
+  },
+  {
+   "item": "(3) Theorem 3.6 for IsTimelikeCauchyOn",
+   "status": "closed, for a class P",
+   "decls": [
+    "Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_theorem_3_6",
+    "Lorentz.TimeOrientation.IsCommonDevelopment.exists_larger_future",
+    "Lorentz.TimeOrientation.IsCommonDevelopment.exists_larger_past"
+   ],
+   "statement": "see labels"
+  },
+  {
+   "item": "(4) the reversal of a LorentzStructure",
+   "status": "closed",
+   "decls": [
+    "Lorentz.LorentzStructure.reverse",
+    "Lorentz.LorentzStructure.causality_reverse",
+    "Lorentz.LorentzStructure.reverse_reverse",
+    "Lorentz.LorentzStructure.isMor_reverse_iff",
+    "Lorentz.LorentzStructure.inClass_reverse_iff"
+   ],
+   "statement": "same atlas and metric, opposite orientation; dual causality; same morphisms; same class"
+  },
+  {
+   "item": "non-vacuity",
+   "status": "closed",
+   "decls": [
+    "Lorentz.sbierski_theorem_3_6_flat",
+    "Lorentz.boost_halfSpace_theorem_3_6",
+    "Lorentz.boost_halfSpace_restart"
+   ],
+   "statement": "Thm 3.6 for flat metrics without hypothesis on local uniqueness. U = {t < a} in the Minkowski plane, psi a boost, S = {t = 0}: every hypothesis is proved, for Thm 3.6 and for the restart with ETT's Cauchy surfaces."
+  }
+ ],
+ "findings": [
+  "Precision, not an error. Maximal_GHD2.tex:695: that suitable neighbourhoods of S and psi(S) are GHDs of the data on S is used without argument. exists_doubleCone proves it near one point, which is enough for the restart. Thm 2.6 is for data on a connected manifold, and S is not shown to be connected: one may restrict to a connected piece through a point of the boundary of U.",
+  "Precision, not an error. Maximal_GHD2.tex:697: the continuity argument on N and closure U needs curves inside closure U from S to the points considered. IsSlice.eventually_exists_foot gives the radial geodesics of q, near one point; the step uses that U is causally convex. The first jets at the foot, on the boundary of U, are compared by continuity of exp (Metric.eq_of_firstOrderEqAt_foot)."
+ ],
+ "extra_decls": [
+  "Lorentz.exists_doubleCone",
+  "Lorentz.isTimelikeCauchyOn_doubleCone",
+  "Lorentz.TimeOrientation.exists_slope",
+  "Lorentz.TimeOrientation.norm_sub_le_of_le",
+  "Lorentz.TimeOrientation.globallyHyperbolicOn_of_restrict",
+  "Lorentz.exists_isPastEnd_of_slope",
+  "Lorentz.Metric.eq_of_firstOrderEqAt_foot",
+  "Lorentz.TimeOrientation.IsSlice.eventually_exists_foot",
+  "Lorentz.TimeOrientation.IsMorOn.exists_union",
+  "Lorentz.isFutureTimelike_mfderiv_of_mem_closure",
+  "Lorentz.TimeOrientation.continuousOn_val_field_mfderiv",
+  "Lorentz.mem_maximalAtlas_of_contMDiffOn",
+  "Lorentz.IsFlatMetric.exists_chart",
+  "Lorentz.eq_zero_of_symm_of_antisymm"
+ ],
+ "kb_proposals": [
+  "Small developments: exists_doubleCone gives, near a point of a spacelike level set, a globally hyperbolic open set with the level as Cauchy surface; start from a chart whose first coordinate is the function (exists_straightening).",
+  "The slope of causal vectors in any chart into R x K: TimeOrientation.exists_slope, then norm_sub_le_of_le along <=.",
+  "Two maps with the same first jet at a boundary point of the set where one is isometric: Metric.eq_of_firstOrderEqAt_foot, along a geodesic that enters the set.",
+  "Restart hypotheses: use LocalUniqueness.exists_isMorOn, which names no development; LocalUniqueness itself is the form close to Choquet-Bruhat's theorem.",
+  "A class with explicit local uniqueness, for instances: IsFlatMetric, localUniqueness_flat.",
+  "To fill a field of a pinned structure before the structure exists: compare types with type_of% (@Field G) for G over the given PreGeometry (Probe.lean)."
+ ],
+ "notes": "No Geometry is built. For T-loc-vacuum-geometry the class must also pass to open subsets (field restrict) and be an IsLocalClass (transport, glue). The binder row mghdthm:NotMCGHD, smooth-vacuum, can cite Lorentz.LorentzStructure.restart_future and restart_past for slice_restart, given a class with LocalUniqueness. M and N are in one universe, as in PreGeometry."
+}

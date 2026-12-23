@@ -14,7 +14,7 @@ Lemmas 3.9 and 3.11 of Sbierski 1309.7591 in `SmoothCausal.Corresponding`, Lemma
 | module | what |
 |---|---|
 | `TimelikeSlabs` | the slabs under a Cauchy surface of the timelike curves are compact |
-| `Facts` | the facts A2 and A4 of `Causal.CBG.Geometry` with an empty singular set; the `K`-calculus; the spacelike slice without `CompactSlabs` |
+| `Facts` | the facts A2 of `Causal.CBG.Geometry` and A4 of `Causal.CBG.GermGeometry` with an empty singular set; the `K`-calculus; the spacelike slice without `CompactSlabs` |
 | `Corresponding` | Sbierski's Prop 3.7, Lemmas 3.9 and 3.11 |
 | `Immersion` | Sbierski's Lemma 3.3 |
 | `SmoothCurves` | piecewise C¹ and piecewise smooth curves give the same `≤` and `≪` |

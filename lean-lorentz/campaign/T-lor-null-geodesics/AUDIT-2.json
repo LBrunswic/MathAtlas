@@ -1,0 +1,125 @@
+{
+ "target": "T-lor-null-geodesics",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the five files and the Probe: exit 0. 91 declarations swept, 13 #print axioms: propext, Classical.choice, Quot.sound only. No lake build."
+ },
+ "checks": {
+  "item1": "val_eq_of_mem_closure: only g = g₂ on O, O any set; both metrics continuous. val_field_neg_of_mem_closure: moreover g(T, T₂) < 0 on O. causalCurveIn_of_mem_closure: C² asked of g only, nothing of g₂ and O; A in closure O, A achronal in U for g, orientations compared along the curve, all stated in the docstring. boundary_instance: for t > x the vector (1,1) is null for Minkowski's metric and spacelike for the second; the auditor checked in Lean that at such a point no factor k makes the two forms proportional, and that val_field_neg_of_mem_closure applies to this pair. Not vacuous. Nothing refers to the deleted IsFutureCausal.smul_pos; the strict IsFutureCausal.smul is used.",
+  "item2": "isNullPregeodesicOn_of_not_lt, lt_of_corner, exists_isNullGeodesicOn_of_achronal unchanged and right: hypotheses C² metric, C³ Hausdorff manifold, finite dimension, listed.",
+  "item3": "Every sentence of the five docstrings read against the Lean; two edits, one of them layout. REPORT.json: true as it stands; its extra_decls exist.",
+  "item4": "The ten graduation replacements of AUDIT-1: each old occurs once now, each new is true. Entry 0028 is free. One name wrong in the new kb file, and the Probe missing."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean:18-21",
+   "what": "The header states the null geodesic clause for « a null geodesic of the first in A »; boundary_instance has it for the one geodesic t ↦ (t, t) (the general statement is IsNullGeodesicOn.of_mem_closure). A line of 210 bytes.",
+   "fix": "In `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean:13",
+   "what": "Layout only: a line of 128 bytes left by the replacement.",
+   "fix": "In `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json graduation_new_files, entry 0028",
+   "what": "IsNormalNbhd.hasMFDerivAt_radialSq is not a declaration. The theorem is IsExpDiffeo.hasMFDerivAt_radialSq (Lorentz/GaussLemma/Radial.lean:130), used through the parent of IsNormalNbhd.",
+   "fix": "Use graduation_new_files of this file."
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json graduation",
+   "what": "Probe.lean is not in the list: its import and its module prefix name the scaffold, and would break after the move.",
+   "fix": "Two entries added in graduation of this file, which is the complete list."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "  `-dt² + (1 + f) dx²`, with different cones for `t > x`; `O = {t < x}`, and `A = {t = x}` is in the closure of `O`: the causal curves of the first in `A` are causal curves of the second, and a null geodesic of\n  the first in `A` is one of the second.",
+   "new": "  `-dt² + (1 + f) dx²`, with different cones for `t > x`; `O = {t < x}`, and `A = {t = x}` is in the closure of\n  `O`: the causal curves of the first in `A` are causal curves of the second, and `t ↦ (t, t)` is a null geodesic\n  of both."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "`A` is **any** set; in the use it is `∂V₀ ∩ J⁺(S, U₁)`, which is not open. It is achronal in the open set `U`: no `x ≪_U y` with\n`x, y ∈ A`. For",
+   "new": "`A` is **any** set; in the use it is `∂V₀ ∩ J⁺(S, U₁)`, which is not open. It is achronal in the open set `U`: no\n`x ≪_U y` with `x, y ∈ A`. For"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic.lean",
+   "old": "import LorentzScaffold.NullGeodesic.Examples",
+   "new": "import Lorentz.NullGeodesic.Examples"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Curve.lean",
+   "old": "import LorentzScaffold.NullGeodesic.Corner",
+   "new": "import Lorentz.NullGeodesic.Corner"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Achronal.lean",
+   "old": "import LorentzScaffold.NullGeodesic.Curve",
+   "new": "import Lorentz.NullGeodesic.Curve"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NullGeodesic/Examples.lean",
+   "old": "import LorentzScaffold.NullGeodesic.Achronal",
+   "new": "import Lorentz.NullGeodesic.Achronal"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.TimelikeLines\n",
+   "new": "import Lorentz.TimelikeLines\nimport Lorentz.NullGeodesic\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "which ETT's satisfy. What remains: null geodesics (T-lor-null-geodesics).",
+   "new": "which ETT's satisfy. Null geodesics\n(`Lorentz/NullGeodesic/`): a causal curve of ETT from `x` to `y`, not `x ≪_U y`, is constant or, up to its parameter, a\nnull geodesic (`TimeOrientation.eqOn_or_isNullPregeodesicOn_of_not_lt`), and a corner between two causal geodesics\ngives `≪_U` (`lt_of_corner`), by the Gauss lemma and push-up. Conjugate points are not treated."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ConvexCausality.lean",
+   "old": "the null geodesics are T-lor-null-geodesics'.",
+   "new": "the null geodesics are in `Lorentz.NullGeodesic`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExtendIsometry/MaximalGeodesic.lean",
+   "old": "* No statement on null geodesics, nor on `≤` with piecewise smooth curves (`Lorentz.SmoothCausal.SmoothCurves`).",
+   "new": "* Not here: null geodesics (`Lorentz.NullGeodesic`), and `≤` with piecewise smooth curves\n  (`Lorentz.SmoothCausal.SmoothCurves`)."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "inextensible nesting from curve nesting for a causal C² metric with a C¹ causal field |",
+   "new": "inextensible nesting from curve nesting for a causal C² metric with a C¹ causal field |\n| `Lorentz.NullGeodesic.*` | null geodesics of a C² metric: a causal curve of ETT without `≪` between its ends is constant or, up to its parameter, a null geodesic (O'Neill 10.46, number from memory); a corner between two causal geodesics gives `≪`; causal curves in an achronal set, and their transfer to a second metric that agrees with the first on one side only (for ERS 1802.03020, Theorem 4.64, Step 2) |"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0027](entries/0027-the-causality-of-a-vector-field.md) | pattern | The causality of a vector field, and extending a causal curve past a limit |",
+   "new": "| [0027](entries/0027-the-causality-of-a-vector-field.md) | pattern | The causality of a vector field, and extending a causal curve past a limit |\n| [0028](entries/0028-null-geodesics-and-corners.md) | pattern | Null geodesics: causal curves without ≪, corners, joining two geodesic pieces |"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/Probe.lean",
+   "old": "import LorentzScaffold.NullGeodesic\n",
+   "new": "import Lorentz.NullGeodesic\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-null-geodesics/Probe.lean",
+   "old": "(`LorentzScaffold.NullGeodesic).isPrefixOf",
+   "new": "(`Lorentz.NullGeodesic).isPrefixOf"
+  }
+ ],
+ "graduation_new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0028-null-geodesics-and-corners.md",
+   "content": "---\nid: 0028\ntitle: \"Null geodesics: causal curves without ≪, corners, joining two geodesic pieces\"\nkind: pattern\ncreated: 2026-12-23\n---\n- A causal curve without `≪_U` between its ends: `TimeOrientation.eqOn_or_isNullPregeodesicOn_of_not_lt` (constant, or a\n  null geodesic up to its parameter). The parameter is continuous and monotone only: the curves of ETT may stop.\n- In an achronal set: `exists_isNullGeodesicOn_of_achronal`. To pass to a metric equal to the first on one side:\n  `causalCurveIn_of_mem_closure`; the orientations need only be compared on the open side\n  (`val_field_neg_of_mem_closure`).\n- Equality of two continuous metrics passes to the closure of any set (`Metric.val_eq_of_mem_closure`): prove\n  `g(v, v) = g₂(v, v)` on a closed set of the tangent bundle, then polarise. No chart, no derivative.\n- To join two geodesic pieces with proportional velocities, write both by `exp` at the junction\n  (`IsGeodesicOn.exp_sub_smul`), then `isGeodesicOn_exp_join`: no function by cases. Join monotone parameters with `min`\n  and `max`, not with `if`.\n- A corner gives `≪` by the first derivative of `radialSq` (`IsExpDiffeo.hasMFDerivAt_radialSq`) and push-up: no second\n  variation.\n- Test a statement on two metrics with two that are not conformal: conformal metrics have the same causal curves.\n"
+  }
+ ],
+ "graduation_notes": "graduation and graduation_new_files here replace those of AUDIT-1 (same entries, corrected and completed). Apply edits first, then graduation, then move the five files. Check that 0028 is still free."
+}

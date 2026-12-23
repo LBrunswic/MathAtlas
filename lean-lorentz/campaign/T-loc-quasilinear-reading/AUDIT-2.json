@@ -1,0 +1,142 @@
+{
+ "target": "T-loc-quasilinear-reading",
+ "also": "T-loc-quasilinear-inextensible",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on QuasilinearInextensible.lean and the four AmbientReading files: exit 0, no message. #print axioms on the four theorems of the module and a sweep of the 136 declarations of AmbientReading: propext, Classical.choice, Quot.sound. No lake build. `edits` change docstrings and REPORT.json only and were not recompiled."
+ },
+ "checks": {
+  "item1_module": "The file is AUDIT-1's text, import line apart. inextensibleNestedOn_minkowski is the title's statement, InextensibleNestedOn C_g C_m U, for g C², u C³ on U, g(u, du) Lorentzian and subluminal along u on U, oriented to increasing x⁰; the smooth case follows. The other orientation is covered by the dual form on a preconnected U. The proof does not follow the title's route (T-abs-inextensible-nested-local); the docstring says so. Use: hinext of ers_theorem_4_79_secondCountable and _4_80_ is ∀ U u, sol U u → InextensibleNestedOn (cau u) Cm U. Checked in a probe: it follows from IsForwardCausalityOf.inextensibleNestedOn for any sol whose solutions are C³ and any cau with IsForwardCausalityOf g (cau u) u U, g subluminal and C². The paper's solutions are smooth, so C³ costs nothing. Instance: band_inextensibleNestedOn, a metric that depends on t, nowhere proportional to Minkowski's; every hypothesis is discharged.",
+  "item1_close": "Yes: T-loc-quasilinear-inextensible may be closed at graduation. No sorry, no named hypothesis, `provides` inextensible_nested is met. The evidence text proposed in AUDIT-1 (targets) is true.",
+  "item2": "The 15 replacements are all applied: each `new` occurs once, and no replaced text is left. They are true except the points in `findings`. The two claims « proved by the audit » were re-run from AUDIT-1's evidence: exists_cau and probe_gh compile without sorry, standard axioms (probe_gh with the engine copied from CausalScaffold.GerochEquiv).",
+  "item3": "The 35 replacements: each `old` occurs once now, and still once in sequence after `edits`. binder.toml parses after them, with its 28 rows; no `proves`, `ett` or `localisation` changes; no T-loc-quasilinear-reading or -inextensible is left in a `by`. The five new names in `by` do not resolve before the move; all five are declared in the scaffold files under these full names. `proves` stays true: tarentin and causally_arc_connected by theorems, inextensible_nested by the module, globally_hyperbolic by an equivalence with the spacetime U, true for a GHD by definition, as the new comment says. The edge hypotheses keep their targets. « on every solution » is right (hinext quantifies over sol). README, DESIGN and kb 0029 are true.",
+  "scope": "Read-only but for this file; the probes were deleted."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearInextensible.lean:9; lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean:23; REPORT.json:335",
+   "what": "« D_m(S) ∩ U₁ » is not what the paper says (:1061: the domain of dependence of S in U₁ for Minkowski), and is a larger set in general: an m-inextensible curve of U₁ may leave U₁ before S. The hypothesis hDm itself is right.",
+   "fix": "In `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearInextensible.lean:28",
+   "what": "The checklist omits two hypotheses of the theorem: g(u, du) Lorentzian on U (IsHyperbolicOn) and the time orientation. Both are in the statement and the second is in the bullet above.",
+   "fix": "In `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean:24",
+   "what": "« The other hypotheses are the paper's » (text of AUDIT-1): not so for hacausal in 4.73. The paper prints achronal (:990); acausal is OQ-41 (c)'s reading.",
+   "fix": "In `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean:13",
+   "what": "Layout: a line left too long by AUDIT-1's replacement.",
+   "fix": "In `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Abstract.lean:19",
+   "what": "After AUDIT-1's replacement « It » has lost its antecedent.",
+   "fix": "In `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json:334, 396, 397",
+   "what": "The table and finding 4 still point to the probe; hG is asked of m-developments in 4.79 and 4.80, not of all developments; « ; In ».",
+   "fix": "In `edits`."
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json graduation.new_files[0]",
+   "what": "Superseded: its text is already in the scaffold. Writing it at graduation would undo `edits`.",
+   "fix": "Move scaffold/LorentzScaffold/QuasilinearInextensible.lean to Lorentz/ with the import replacement under `graduation`."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearInextensible.lean",
+   "old": "(`papers/ers-predictability`), Theorems 4.79 and 4.80, where `D_m(S) ∩ U₁` is said to be an m-GHD: `S` must be a Cauchy\nsurface of it for `g(u₁, du₁)` too. It is the hypothesis",
+   "new": "(`papers/ers-predictability`), Theorems 4.79 and 4.80, where the domain of dependence of `S` in `U₁` for Minkowski is\nsaid to give an m-GHD (`ghd_02_19.tex:1061`): `S` must be a Cauchy surface of it for `g(u₁, du₁)` too. It is the hypothesis"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearInextensible.lean",
+   "old": "| subluminal | ⚠ weakened: along `u` on `U` (`IsSubluminalOn`) |\n",
+   "new": "| `g` Lorentz metric valued | ⚠ weakened: `g(u, du)` Lorentzian on `U` (`IsHyperbolicOn`) |\n| subluminal | ⚠ weakened: along `u` on `U` (`IsSubluminalOn`) |\n| time orientation, implicit in the title | named: to increasing `x⁰`; for any other, `C_g` or its dual, `U` preconnected |\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean",
+   "old": "`Causal.Ers475CauchyForm`, `Causal.ErsSecondCountable`, `Causal.Ers482Solution`) are applied to the causality of `g(u, du)` read in `V`,\nfinite-dimensional, for",
+   "new": "`Causal.Ers475CauchyForm`, `Causal.ErsSecondCountable`, `Causal.Ers482Solution`) are applied to the causality of\n`g(u, du)` read in `V`, finite-dimensional, for"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean",
+   "old": "and `hDm` (`D_m(S) ∩ U₁`); in 4.82",
+   "new": "and `hDm` (the domain of dependence of `S` in `U` for Minkowski); in 4.82"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Ers.lean",
+   "old": "  restart `GluedRestartAt`. The other hypotheses are the paper's.\n",
+   "new": "  restart `GluedRestartAt`. The other hypotheses are the paper's, but for the classes of `g` and `u`, « Cauchy surface »\n  in ETT's sense, and `S` acausal for Minkowski in 4.73, where the paper prints achronal (OQ-41 (c), DEC-161).\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/AmbientReading/Abstract.lean",
+   "old": "   It depends on the relations of the open subsets of `W` only",
+   "new": "   The spacetime depends on the relations of the open subsets of `W` only"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": "for the causality of one solution proved in ProbeInextensible.lean, g of class C2, u of class C3\"",
+   "new": "proved in QuasilinearInextensible.lean (IsForwardCausalityOf.inextensibleNestedOn, for each solution, given hcau), g of class C2, u of class C3; still a hypothesis of ers_theorem_4_79\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": "Proved in campaign/T-loc-quasilinear-reading/ProbeInextensible.lean (no sorry, standard axioms).",
+   "new": "Proved in scaffold/LorentzScaffold/QuasilinearInextensible.lean (no sorry, standard axioms); first in ProbeInextensible.lean."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": "hDm (D_m(S) ∩ U)",
+   "new": "hDm (the domain of dependence of S in U for Minkowski)"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-reading/REPORT.json",
+   "old": "a remaining hypothesis hG on all developments; In the subluminal",
+   "new": "a remaining hypothesis hG, on all m-developments (4.79, 4.80) or on all developments (4.82). In the subluminal"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearInextensible.lean",
+   "old": "import LorentzScaffold.AmbientReading.Examples",
+   "new": "import Lorentz.AmbientReading.Examples"
+  }
+ ],
+ "graduation_notes": "Order: `edits`; AUDIT-1 graduation.replacements; `graduation` here; the moves. Of AUDIT-1 new_files write only kb 0029. kb/INDEX.md: this replacement and that of T-lor-null-geodesics both insert after the row 0027; apply this one first, then the other, and the order is 0027, 0028, 0029.",
+ "optional_curation": [
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "Open localisation: inextensible_nested, local_uniqueness, slice_restart, frontier_stays_in.",
+   "new": "Open localisation: local_uniqueness, slice_restart, frontier_stays_in."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "frontier_stays_in, inextensible_nested. Readings open: OQ-41, OQ-57, OQ-78.",
+   "new": "frontier_stays_in. Readings open: OQ-41, OQ-57, OQ-78."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "frontier_stays_in, inextensible_nested. Readings open: OQ-78.",
+   "new": "frontier_stays_in. Readings open: OQ-78."
+  }
+ ],
+ "optional_curation_note": "Open localisation in curation.toml after the graduation: inextensible_nested is closed for 4.71 (since T-loc-quasilinear-timelike-lines), 4.79 and 4.80. Rebuild the ledger afterwards. The row of 4.77 (ersthm:ThmUMGHD) also names it and is not touched here: its binder entry leaves is_causal open."
+}

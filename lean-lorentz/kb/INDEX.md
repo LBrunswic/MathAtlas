@@ -33,3 +33,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0025](entries/0025-timelike-cauchy-surfaces-in-smooth-spacetimes.md) | pattern | Timelike Cauchy surfaces: slabs, past forms, a test surface |
 | [0026](entries/0026-gluing-metrics-and-orientations.md) | pattern | Gluing metrics and time orientations |
 | [0027](entries/0027-the-causality-of-a-vector-field.md) | pattern | The causality of a vector field, and extending a causal curve past a limit |
+| [0028](entries/0028-null-geodesics-and-corners.md) | pattern | Null geodesics: causal curves without ≪, corners, joining two geodesic pieces |
+| [0029](entries/0029-a-causality-on-an-open-set-read-in-the-ambient-space.md) | pattern | A causality on an open set, read in the ambient space |
+| [0030](entries/0030-the-restart-and-local-uniqueness.md) | pattern | The restart, local uniqueness of a class, small developments |
