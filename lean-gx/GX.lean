@@ -252,6 +252,7 @@ import GX.BBS.AdSGeneralGeodesic
 import GX.BBS.HSPosposLeafClosure
 import GX.BBS.HSThierryAssembly
 import GX.BBS.HSLeafSink
+import GX.BBS.HSLeafSinkExtreme
 import GX.BBS.HSLeafNotTrapped
 import GX.BBS.HSLeafEndsRegular
 import GX.BBS.HSTorusSwap

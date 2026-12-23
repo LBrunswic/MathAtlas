@@ -1068,3 +1068,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1063](entries/1063-the-end-of-a-half-leaf-that-accumulates.md) | pattern | The end of a half-leaf that accumulates at x: prove the sink property at x, then LeafSink.futureEnd_of_sink |
 | [1064](entries/1064-a-leaf-ray-with-an-arbitrary-parameter-i.md) | pattern | A leaf ray with an arbitrary parameter is the half-leaf of its origin: LeafSink.IsLeafRay.futureEnd |
 | [1065](entries/1065-isofutarc-hides-its-curve-to-compute-a-h.md) | pattern | IsoFutArc hides its curve: to compute a half-leaf, keep the chart reading of the ray |
+| [1066](entries/1066-the-gauge-at-a-light-like-apex-is-leafsi.md) | pattern | The gauge at a light-like apex is LeafSinkExtreme.lightGauge p y = B(ŷ, p), not dsGauge |
+| [1067](entries/1067-injectivity-of-the-developing-map-of-a-l.md) | pattern | Injectivity of the developing map of a link from « no opposite direction is developed » |
