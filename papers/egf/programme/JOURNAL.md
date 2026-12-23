@@ -371,3 +371,20 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178; the v3 review; the two-spirals caption (previous entry)
 - not dispatched: T-egf-ablation-loss-buffer, the GPU still held by a vLLM process
 - next: T-egf-alpha-conductance, T-egf-quant-exact, T-egf-quant-families, and T-egf-ablation-generators-gaps (CPU) in the experimenter's slot
+
+## 2026-12-23 00:50 · wave of 4 · T-egf-alpha-conductance, T-egf-quant-exact, T-egf-quant-families, T-egf-ablation-generators-gaps
+- rulings since the last entry: DEC-316 concerns BBS, not EGF
+- T-egf-alpha-conductance (close): graduated as EGF.Alpha.Conductance, AUDIT-1 minor, fixed. Edge-symmetric conductances in [a, A]: an explicit reversible invariant measure, the gap 1 - (a/A)(1 - r), universality; for a softmax head with edge-symmetric logits bounded by B, a/A = exp(-2B). A generic softmax head is not in the class
+- T-egf-quant-exact (close): graduated as EGF.Quant.Exact, AUDIT-1 minor, fixed. Exact finite outflows through the Green solution, the least E tau, attained; for the minimal four moves on T^2 at every fixed translation, some bounded density arbitrarily close to 1 has no exact finite outflow to the uniform target (closed graph, not explicit). Added to C-18's refutations; the family with free translations is not refuted
+- T-egf-quant-families (close): graduated as EGF.Quant.Families, AUDIT-1 minor, fixed. Rates for the ablation's eight gapped T^2 families; at F_init = lambda, M = 10, epsilon = 1/100: E tau at most 401 (Sanov4), 6521 (minimal moves), 170101 (ST2), each + 1/200. S^2 conditionally. Kesten's constants left out
+- T-egf-ablation-generators-gaps (repro): done, LBrunswic/egf-reproduction 1b68e58 (pushed, CPU only). 132 certificates attached to the 25 families; no gap-against-metric correlation is supported: the families with and without a gap overlap on every metric, and the bounds are for constant weights
+- for the planner: (1) v2 l.805 (C-56's applied text) and l.906: « the outflow is a convergent series » / « gives the outflow as a convergent series » is false for an exact outflow (EGF.minimalMoves_series_not_liftable) and loosely worded for the epsilon-exact one the context means; AUDIT-1 of T-egf-quant-exact proposes « is obtained from the partial sums of a convergent series » / « gives the outflow from the partial sums of a convergent series », as l.770 already says. (2) the two-spirals caption (entry of 2026-12-22 23:30)
+- open mathematics, not planned: does one f_init defeat every translation, or trainable weights, at once?
+- corrections: 0 found, 2 proved, 1 adopted, 77 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: c48e1dd, unchanged; repro: 1b68e58
+- gates: lean-egf ✓ (6619 declarations, 52 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: make check green
+- commits: a1b1b1bb 429b6a79 32e48933 9a46f79b a9d8caaf 7636d23d (hub) · 24abf7f 1b68e58 (repro)
+- asks: OQ-178; the v3 review
+- not dispatched: T-egf-ablation-loss-buffer, the GPU still held by a vLLM process
+- next: T-egf-alpha-torus, T-egf-alpha-limits, T-egf-sg-cited-kesten
