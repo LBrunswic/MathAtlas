@@ -338,6 +338,8 @@ import GX.Lorentz.CauchyLocalRegular
 import GX.Lorentz.HypPlaneCone
 import GX.Lorentz.FuchsianChart
 import GX.BBS.EllipticAngle
+import GX.BBS.HSHyphypNoTachyon
+import GX.BBS.HSHypDegreeHyperbolic
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle

@@ -93,7 +93,7 @@ For `A : GX.SingularHSStructure M` (regions: `GX.SingularHSStructure.hypRegions`
   `bbsprop:hyphyp` and the classification of the de Sitter regions (N51 § 1).
 * **(b)** The instances of cases (2), (3), (4) are not here: the BTZ-like HS-sphere
   (`GX.BBS.HSBTZSphere`) and the double of a hyperbolic triangle are T-bbs-thierry-realised; the
-  white hole–black hole quadrilateral is T-bbs-wbh-kite.
+  white hole–black hole case is `GX.Lorentz.ThierryWhiteBlack` (the double of a de Sitter triangle).
 * **(c)** The regions inherit `GX.BBS.HSRegions` SCOPE (a) (a degree-`0` point with a de Sitter
   link is in `dS²(Σ)`).
 

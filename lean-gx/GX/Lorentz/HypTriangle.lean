@@ -58,8 +58,8 @@ T-bbs-hyp-triangle-double. **0 `sorry`**, standard axioms only.
 ## SCOPE (disclosed)
 
 * **(a) Not the double.** No `HypConeStructure` is built here; the double, its fold and its cone
-  charts are T-bbs-hyp-triangle-double. The row `bbsrem:easy_construct_singular_hyperbolic` is not
-  marked (its second sentence, the white hole–black hole interaction, has no route yet).
+  charts are T-bbs-hyp-triangle-double. The row `bbsrem:easy_construct_singular_hyperbolic` is
+  marked in `GX.Lorentz.ThierryWhiteBlack` (DEC-294), not here.
 * **(b) The orientation field** `orient : vol3 (n 0) (n 1) (n 2) < 0` fixes the orientation of the
   normals, so that the frames `(v_i, m_i, n_{i+2})` are positive and `R_i` has determinant `1`; the
   mirror triangle satisfies every other field (a definitional choice, as `det_pos` in

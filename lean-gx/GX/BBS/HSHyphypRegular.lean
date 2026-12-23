@@ -77,7 +77,8 @@ point. In the second case the other end of `T` is one extreme BTZ-like point, th
   An isolated photon, extreme BTZ-like or cuspidal, is allowed: it is on no circle (`instance_extreme`).
 * **(b) A regular photon or a regular de Sitter point declared singular** is a singular point here: on `C` it is excluded, and in `T` it is not BTZ-like. In `instance_declared` the singular point of `C′` is of this kind: its link is regular,
   of type `.trivialHolonomy 2`. It is not one of the light-like singularities of the paper, whose holonomy is not trivial; no instance of (1) with such a point on `C′` is given.
-* **(c) (1) is about one pair.** (2) is not widened to light-like points on some circles: in `HyphypHolds` every circle along which two regions are adjacent is a `C`.
+* **(c) (1) is about one pair.** (2) is not widened to light-like points on some circles: in `HyphypHolds` every circle along which two regions are adjacent is a `C`. With light-like points on the circles, the singular points of the de Sitter
+  regions still BTZ-like, in the convention of record: `GX.HyphypNoTachyon.disc_or_concl`, `hyphypHolds_of_isPositiveGlue`.
 * **(d) The theorem.** `CompactOneManifoldInput` is not proved in the hub, so no instance of all the hypotheses of `thierry_of_input` and `thierry_disc_of_input` is compiled; `thierry_of_circles` has the instances above, and so has `thierry_of_disc_or_concl`;
   no instance of the latter with a singular point on a circle is given here. Cases (2) and (3) are
   the readings of record `ThierryHoles`, `ThierryBigBang` (DEC-293). Case (4) does not occur in the class (`GX.RegionShapes.not_whiteBlack`); without the condition on the singular points in

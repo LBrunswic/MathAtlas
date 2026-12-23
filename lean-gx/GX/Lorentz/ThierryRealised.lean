@@ -20,7 +20,7 @@ homeomorphic to `Circle × ℝ`; case (2) is read with its proof's clause « and
 Sitter region » (l.2219) and with one hyperbolic region present (`ThierryHoles`).
 `bbsrem:easy_construct_singular_hyperbolic` is supported in its first sentence (the double is a
 Big Bang, now with « only one hyperbolic region » as one connected region, not pointwise); its
-white hole–black hole construction (l.2233–2253) is T-bbs-wbh-kite.
+white hole–black hole half (l.2233–2253) and the mark (DEC-294) are in `GX.Lorentz.ThierryWhiteBlack`.
 
 > (2) *Interaction of black holes or white holes:* There is no past or no future hyperbolic
 > region, and every de Sitter region is a either a disk containing a unique BTZ-like
@@ -103,9 +103,8 @@ white hole–black hole construction (l.2233–2253) is T-bbs-wbh-kite.
 * **(b)** The hyperbolic region of the BTZ-like `𝔢(L)` is shown connected (the band); that it is
   an annulus is not claimed (case (2) asks nothing of it).
 * **(c)** The second alternative of case (2) (a disc with an extreme BTZ-like point removed) is
-  not realised here: the extreme BTZ-like types are not shown to occur (`GX.BBS.HSBTZSphere`
-  SCOPE (c)). The Big Crunch side of case (3) (a double charted in `ℍ²₋`) is not built
-  (`GX.Lorentz.HypConeHSApex` SCOPE (d)). Case (4) is T-bbs-wbh-kite.
+  not realised here but in `GX.Lorentz.ThierryExtreme`. The Big Crunch side of case (3) is in `GX.Lorentz.ThierryCrunch`, case (4) in
+  `GX.Lorentz.ThierryWhiteBlack`; neither is in this file.
 * **(d)** The identification of `𝔢(L)` with the paper's `Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` is not
   formalized (`GX.BBS.HSBTZSphere` SCOPE (a)); the paper's `U` contains `ℍ²₋`, which is the sign
   `ε = false` (`.btzFuture`) here.

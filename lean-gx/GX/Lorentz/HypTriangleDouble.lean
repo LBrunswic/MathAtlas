@@ -66,9 +66,9 @@ surface instance is not built »). **0 `sorry`**, standard axioms only.
   Cauchy class of `M(D(t))` through `GX.Lorentz.FuchsianSpacetime` and the `M(S)` forms of
   `bbsrem:itemize_spacelike_slice_through` in `GX.Lorentz.CylindricalEvery`, is
   T-bbs-hyp-double-cone-metric.
-* **(b) The row is not marked.** Its second sentence (l.2233–2253, the interaction of a white hole
-  with a black hole on `Σ_m`) has no route here; the reading of « Big Bang or Big Crunch » as an
-  HS-surface (the bridge `S_n ⊃ ℍ²₊ → HS²`) is T-bbs-big-bang-sphere.
+* **(b) The row is not marked here** but in `GX.Lorentz.ThierryWhiteBlack` (DEC-294), which has its
+  second sentence (l.2233–2253, the interaction of a white hole with a black hole); « Big Bang or Big
+  Crunch » is read on HS-surfaces in `GX.Lorentz.ThierryRealised` and `GX.Lorentz.ThierryCrunch`.
 * **(c) `𝕊²`** is the library's round sphere `GX.Sph2` (the unit sphere of `ℝ ⊕ ℂ`), as for the
   spherical double `GX.SphTriangle.TriDouble`.
 * **(d) The atlas** is every sector chart of every cone chart, so the regular points are charted

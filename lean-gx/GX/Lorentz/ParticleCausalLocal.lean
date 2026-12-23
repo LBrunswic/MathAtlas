@@ -45,6 +45,8 @@ at every point (T-gx-particle-chart-dedup). **0 `sorry`**, standard axioms only.
   a space), **`…tarentin_particle`** (`C.Tarentin`), `…locallyPushUp_particle`,
   **`…pushUp_particle`** (`C.PushUp`), and `…causalInputs_restrict_particle` (the subtype of every
   open set is Tarentin and push-up).
+  With it `GX.SingularChartStructure.IsCauchyEmbeddingFor.bordgh_particle`: `bbscor:bordgh`
+  (marked in `GX.BBS.BordGH`) for every particle-structure target, no push-up hypothesis left.
 * § 5 **(K) reduced to global hyperbolicity**:
   `GX.SingularChartStructure.IsParticleStructure.causalInputs_of_globallyHyperbolic` (T2, second
   countable, `C` GH give the conclusion of (K)) and
@@ -180,6 +182,24 @@ theorem locallyPushUp_particle (hA : A.IsParticleStructure)
 theorem pushUp_particle (hA : A.IsParticleStructure)
     (hC : C.toPrecausality = A.precausality) : C.PushUp := by
   exact (causallyArcConnected hC).pushUp_of_locallyPushUp (locallyPushUp_particle hA hC)
+
+/-- **`bbscor:bordgh` for every particle-structure target at κ = −1** (DEC-276 (a), (b)):
+`IsCauchyEmbeddingFor.bordgh` with its push-up and chronal-neighbour hypotheses discharged
+(`locallyPushUp_particle`, `bordgh_of_isParticleStructure`). -/
+theorem IsCauchyEmbeddingFor.bordgh_particle {N : Type*} [TopologicalSpace N] [T2Space N]
+    [SecondCountableTopology N] {B : SingularKStructure (-1) N} {D : Causal.Causality N}
+    {i : M → N} {S : Set M} (h : A.IsCauchyEmbeddingFor B C D i S) (hB : B.IsParticleStructure)
+    (hD : D.IsCausal) :
+    frontier (range i) = bordPlus D (range i) ∪ bordMinus D (range i) ∧
+      Disjoint (bordPlus D (range i)) (bordMinus D (range i)) ∧
+      IsClosed (bordPlus D (range i)) ∧ IsClosed (bordMinus D (range i)) ∧
+      B.IsAchronal (bordPlus D (range i)) ∧ B.IsAchronal (bordMinus D (range i)) ∧
+      D.IsAchronal (bordPlus D (range i)) ∧ D.IsAchronal (bordMinus D (range i)) ∧
+      B.IsEdgeless (bordPlus D (range i)) ∧ B.IsEdgeless (bordMinus D (range i)) ∧
+      D.Iminus ⊤ (bordPlus D (range i)) ∩ D.Iplus ⊤ (bordMinus D (range i)) ⊆ range i ∧
+      range i ∩ D.Iminus ⊤ (range i)ᶜ ⊆ D.Iminus ⊤ (bordPlus D (range i)) ∧
+      range i ∩ D.Iplus ⊤ (range i)ᶜ ⊆ D.Iplus ⊤ (bordMinus D (range i)) :=
+  h.bordgh_of_isParticleStructure hB hD (locallyPushUp_particle hB h.2.2.1)
 
 /-- **Every open set of a particle structure, as a spacetime**, is Tarentin and has push-up. -/
 theorem causalInputs_restrict_particle (hA : A.IsParticleStructure)

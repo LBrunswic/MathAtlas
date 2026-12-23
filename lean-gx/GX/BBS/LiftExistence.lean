@@ -6,8 +6,8 @@ import Mathlib.Topology.PartitionOfUnity
 
 Target `T-bbs-lift-existence` (`roadmap/roadmap.toml`; DEC-252 (b), DEC-216, DEC-251, DEC-250 (c),
 DEC-213 widened). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.948–964. Imports the strict
-`GX.BBS.SingularAdS` and mathlib's partitions of unity. **Not marked** (the hypothesis « `Σ`
-paracompact », SCOPE (a)):
+`GX.BBS.SingularAdS` and mathlib's partitions of unity. Marked, in the reading of DEC-253 (a) (the
+local models over paracompact `Σ`, SCOPE (a)):
 
 * **`bbsdef:singular_ads_spacetime_manifold`** (marked under DEC-252 and DEC-253 (a)) — `colI_v1.tex:957` — its local models `e(Σ)` are
   defined (`GX.LiftedSingularHSStructure.kSuspStructure`) on *lifted* singular HS-surfaces

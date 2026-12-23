@@ -72,7 +72,8 @@ non-instance: the slice with the point `(1, 0)` added, `GX.sheetStructure_not_is
   two coincide when the structure is regular (`isCauchySurfaceFor_iff_printed_of_regular`).
   The relational form is what the sentence l.2454 uses.
 * **Not here**: `bbsrem:ghnongh` (T-bbs-s6-ghnongh) and `bbsrem:defined_cauchy_surfaces_smooth`;
-  a globally hyperbolic singular AdS spacetime with a particle (the library has none).
+  a globally hyperbolic singular AdS spacetime with a particle
+  (`GX.exists_staticParticleCauchy_instance`, `GX.Lorentz`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`.
 -/

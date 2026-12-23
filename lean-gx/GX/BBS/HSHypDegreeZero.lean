@@ -7,7 +7,7 @@ import GX.BBS.HSLeafExtended
 
 **What of `bbsprop:hypdegree0` is proved here, and what is not** (`papers/bbs/legacy/labeled/colI_v1.tex` l.1938–1944). Proved: for a circle of photons `C` **without singular point**, « `H̄` is not
 homeomorphic to the disk » implies that `C` is **of degree `0`** (`circleOfDegreeZero_of_isPositive`, under hypotheses which l.1862 contains). Not proved:
-* that `C` is « **hyperbolic** » (l.1943), and not parabolic, of degree `0`;
+* that `C` is « **hyperbolic** » (l.1943), and not parabolic, of degree `0`: for a `C` without singular point it is proved in `GX.BBS.HSHypDegreeHyperbolic` (`GX.HypDegreeHyperbolic.circleHyperbolicOfDegreeZero_of_isPositive`);
 * the statement for a `C` **with light-like points**, which the paper allows (l.1895–1896): there only `exists_fixed_of_pair`, about a development from the side of `H` that is supposed given; `GX.LightlikeSides.TwoSides.exists_isHypSidePair` gives one under hypotheses on the de Sitter side.
 
 **The proof is not the printed one** (l.1946–2016): no shortest loop, no closed geodesic, no annulus. **No error of the printed proof is claimed here.** **No label is marked.** 0 `sorry`, standard axioms
@@ -69,12 +69,12 @@ an HS-map with values in `H` inside, takes the point of `∂ℍ²_b` over `D a�
 | « not homeomorphic to the disk » | ✓ `¬ Nonempty (H̄ ≃ₜ EuclideanSpace ℝ (Fin 2))`; `H` not homeomorphic to the plane is enough |
 | « as a $\R\PP^1$-circle defined by the hyperbolic side » | ✓ (2): the structure read in the charts of `A` along `Z` (SCOPE (c)); (1): the pair |
 | « of degree 0 » | ✓ `CircleOfDegreeZero`: a lifted holonomy has a fixed point (`GX.AnnulusFullTurn.IsDegreeZero`), equivalently `D` is not onto |
-| « hyperbolic » | ✗ not proved (SCOPE (a)) |
+| « hyperbolic » | ✗ not proved here (SCOPE (a)) |
 
 ## SCOPE (disclosed)
 
-* **(a) « Hyperbolic » is not proved.** `CircleOfDegreeZero` covers the parabolic and the hyperbolic circles of degree `0` (l.710). That a parabolic one does not occur when `H̄` is not a disc is
-  T-bbs-hypdegree0-hyperbolic.
+* **(a) « Hyperbolic » is not proved here.** `CircleOfDegreeZero` covers the parabolic and the hyperbolic circles of degree `0` (l.710). That a parabolic one does not occur when `H̄` is not a disc is
+  `GX.HypDegreeHyperbolic.circleHyperbolicOfDegreeZero`; it can occur when only `H` is not a disc (`GX.HypDegreeHyperbolic.completion_needed`).
 * **(b) Light-like points on `C`.** In (2) `Z` has no singular point; `CircleOfDegreeZero` is false for a circle through one (`GX.AnnulusFullTurn.not_circleOfDegreeZero_of_sing`). So a regular photon declared singular is excluded
   too. (1) and `exists_fixed_of_pair` allow singular photons, but suppose the pair: that one exists for a circle through a light-like point is not proved here (see `GX.LightlikeSides.TwoSides.exists_isHypSidePair`), and no instance with a singular photon is given.
 * **(c) Which structure.** For `Z` without singular point the structure is the one of the charts of `A` at the points of `Z` (`GX.AnnulusFullTurn.IsDev`), and its developing pairs are exactly the hyperbolic-side pairs
@@ -87,7 +87,8 @@ an HS-map with values in `H` inside, takes the point of `∂ℍ²_b` over `D a�
   not a surface of l.1862; the one of `instance_btz` is, and has no singular point in `H`. « Oriented » (l.949) is not a clause of
   `GX.IsSingularHSSurface`: here as in `GX.BBS.HSHyphypNonPositive` (checklist) it is argued, not formalized. The instances of (1) and of the adjacent form have every cone angle `θ ∈ ]0, 2π]`.
 * **(h) `bbsprop:hyphyp`** is not proved: `isOpenDisk_of_adjacent` treats a `T` without singular point in its closure, `HyphypHolds` is not stated here. For a circle without singular point, and
-  `T` with BTZ-like points only: `GX.HyphypRegular.disc_or_concl`, `hyphypHolds_of_regular_circles`.
+  `T` with BTZ-like points only: `GX.HyphypRegular.disc_or_concl`, `hyphypHolds_of_regular_circles`; for the same `T` and a circle with light-like points, positive in the convention of record:
+  `GX.HyphypNoTachyon.disc_or_concl`.
 * **(i)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSConeRecutCircle` and `GX.BBS.HSHypFirstCone`, and on `GX.BBS.HSLeafExtended` for

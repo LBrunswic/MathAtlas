@@ -88,7 +88,8 @@ its case (3) is read on the double. **0 `sorry`**, standard axioms only.
   `ℍ²₊`), as in `GX.Lorentz.HypConeHS` SCOPE (b); the connectedness of `𝕊²` minus three points is
   not proved here.
 * **(d) Big Crunch.** The past side is the lower plane `hypPlaneLowerStructure` (no cone point);
-  a double charted on the lower sheet (the antipode of the double) is not built.
+  a double charted on the lower sheet (the antipode of the double) is not built here; the antipodal
+  HS-structure of the double is in `GX.Lorentz.ThierryCrunch`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's
 pin, through the strict imports `GX.Lorentz.HypConeHS`, `GX.BBS.EllipticAngle`,

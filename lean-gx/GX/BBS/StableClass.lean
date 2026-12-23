@@ -36,7 +36,7 @@ relationally (`GX.IsStablyCausal.restrict`) and in the class reading
   `dom g₀ g`, `dom g g′`); `GX.IsStablyCausalIn 𝒦 g`, `GX.BEE96StableTimeIn 𝒦`;
   `GX.IsStablyCausalIn.isStablyCausal`, `GX.IsStablyCausalIn.isChronological`.
 * **The transfer** (§ 2): `GX.isTimeFunction_of_rel_sub`, `GX.StableClass.isTimeFunction_of_dom`.
-* **`bbsrem:stablecausal`** (§ 3): `GX.bbsrem_stablecausal`.
+* `bbsrem:stablecausal` (§ 3; not marked): `GX.bbsrem_stablecausal`.
 * **Restriction to an open set** (§ 4): `GX.Dominates.restrict`, `GX.IsChronological.restrict`,
   `GX.IsStablyCausal.restrict`; `GX.StableClass.restrict` (the class of restrictions),
   `GX.StableClass.restrict_compat`, `GX.IsStablyCausalIn.restrict_of_compat`,

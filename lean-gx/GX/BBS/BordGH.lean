@@ -72,8 +72,9 @@ axioms only.
   empty and `i(M)` is not, which l.2642 allows: the onto case (`sheet_id_range_ne_Iminus_inter_Iplus`). The
   inclusion `I⁻(S⁺) ∩ I⁺(S⁻) ⊆ i(M)` holds always, and `i(M) ∩ I⁻(i(M)ᶜ) ⊆ I⁻(S⁺)` with its dual.
 * **The proof's « general property » fails** (§ 4, N18 § 3); the covering uses the Cauchy
-  surface `i(S)`, push-up and the chronal neighbours of `i(S)` (DEC-276 (a)). Whether the § 6 class
-  has local push-up is T-bbs-s6-pushup, not here.
+  surface `i(S)`, push-up and the chronal neighbours of `i(S)` (DEC-276 (a)). The § 6 class
+  has local push-up at κ = −1: `GX.SingularChartStructure.locallyPushUp_particle` and
+  `…IsCauchyEmbeddingFor.bordgh_particle` (`GX.Lorentz.ParticleCausalLocal`).
 * For an open causally convex `U` in any Causality `D`, with no Cauchy hypothesis: disjointness,
   closedness given the covering, achronality for `D`, and `I⁻(S⁺) ∩ I⁺(S⁻) ⊆ U`. The two one-sided
   inclusions `U ∩ I⁻(Uᶜ) ⊆ I⁻(S⁺)` and its dual further assume `D.CausallyArcConnected`;

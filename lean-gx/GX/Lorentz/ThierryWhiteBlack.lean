@@ -9,7 +9,16 @@ Target `T-bbs-wbh-realised` (`roadmap/roadmap.toml`; kind `research`, paper `bbs
 (`bbsrem:easy_construct_singular_hyperbolic`, second sentence on). Imports the strict
 `GX.Lorentz.DSTriangleApex` only (DEC-33). **0 `sorry`**, standard axioms only.
 
-**No label is marked** (the dispatch: research, nothing curated under `bbsthm:thierry`). The case
+**`bbsrem:easy_construct_singular_hyperbolic`** — `colI_v1.tex:2231` — marked under **DEC-294**,
+whose statement of record is the remark's two existence claims: (i) singular hyperbolic spheres, the
+double of a hyperbolic triangle, a Big Bang (`GX.HypTriangle.double_thierryBigBang`, strict
+`GX.Lorentz.ThierryRealised`) and, through the antipode, a Big Crunch
+(`GX.HypTriangle.double_thierryBigCrunch`, strict `GX.Lorentz.ThierryCrunch`); (ii) here, a white hole
+with a BTZ black hole and a tachyon of positive mass (`IsPositiveGlue`: a convention, OQ-179 is
+open), the double of a de Sitter triangle. The identification of that double with the printed
+quotient of `Σ_m` (l.2234–2250) is not claimed (SCOPE (b)).
+
+`bbsthm:thierry` is **not marked** (the classification is not proved). The case
 predicates are those of `GX.BBS.HSThierryCases`, read as ruled by **DEC-293**; case (4) is
 `GX.SingularHSStructure.ThierryWhiteBlack`, the inclusive reading « at least one of each »
 (OQ-176 is open and not decided here). Causality is the predicate of record
@@ -68,16 +77,20 @@ predicates are those of `GX.BBS.HSThierryCases`, read as ruled by **DEC-293**; c
 | « a BTZ black hole corresponding to `p̄` » (l.2250) | ✓ `IsFutureBTZLikeAt (dsKite.vertex 0)` |
 | « a white hole corresponding to `q̄′` » (l.2251) | ✓ `IsPastBTZLikeAt (dsKite.vertex 2)` |
 | « a tachyon of positive mass corresponding to `q̄` » (l.2251) | ✓ `.spacelike false 2`, `IsPositiveGlue`; ⚠ library-negative |
+| « singular hyperbolic spheres, i.e. Big Bang or Big Crunch: … the double of a hyperbolic triangle » (l.2232–2233) | ✓ not in this file: `GX.HypTriangle.double_thierryBigBang` (`ThierryRealised`), `GX.HypTriangle.double_thierryBigCrunch` (`ThierryCrunch`), every hyperbolic triangle |
+| the cut-and-glue in `Σ_m` (l.2234–2250) | ✗ put aside by DEC-294: the double is the construction of record (SCOPE (b)) |
 | the target: `dsRegions = {univ}`, the other cases excluded | ✓ `dsRegions_double`, `thierry_cases_pairwise_exclusive` |
 | the target: « no CCC: the time coordinate of `dsHat ∘ fold` strictly increases along future causal curves » | ✓ `fold_time_local`, `noCCC_double` |
 | the target: « no link of degree `≥ 4` » | ✓ `noHighDegreeAt_double` |
 
 ## SCOPE (disclosed)
 
-* **(a) « Exactly one » of each is not proved.** Over the kite every BTZ-like point is over `p`
-  or `q′` (the tachyon has degree `2`), but that `p̄` has no `.btzPast` / `.extremeBTZ false` link
-  and `q̄′` no `.btzFuture` / `.extremeBTZ true` link is a question about two degree-`0` links at
-  one point (N52 § 1, § 3; T-bbs-apex-degree-zero). This does not settle OQ-176.
+* **(a) « Exactly one » of each is not stated here.** Over the kite every BTZ-like point is over `p`
+  or `q′` (the tachyon has degree `2`). That `p̄` has no `.btzPast` / `.extremeBTZ false` link and `q̄′`
+  no `.btzFuture` / `.extremeBTZ true` link is not stated in the library for the kite; the general fact
+  it needs is there, two links at `p̄` of one point have the same type
+  (`GX.SingularHSStructure.IsApexLink.linkType_eq`, `GX.BBS.HSApexDegreeZero`, not imported). This does
+  not settle OQ-176.
 * **(b) The quadrilateral of the paper** (removing a component of `Σ_m ∖ (l′₁ ∪ l′₂)` and gluing)
   is not formalized; the double is its reading (N52 § 1 [r], `GX.Lorentz.DSTriangleDouble`
   SCOPE (b)).
