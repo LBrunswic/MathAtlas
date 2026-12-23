@@ -164,6 +164,7 @@ import GX.BBS.CauchyConvex
 import GX.BBS.CTCSingular
 import GX.BBS.RestrictOpen
 import GX.BBS.AdSDomainGeodesic
+import GX.BBS.AdSGeneralBTZ
 import GX.BBS.RegConnected
 import GX.BBS.SurfaceRigidity
 import GX.BBS.BordGH
@@ -234,6 +235,7 @@ import GX.BBS.HSPosposBothComplete
 import GX.BBS.HSPosposBothRegions
 import GX.BBS.HSPosposBothAssembly
 import GX.BBS.HSHyphypNonPositive
+import GX.BBS.HSHyphypRegular
 import GX.BBS.HSRegionFrontier
 import GX.BBS.HSPhotonSidesApex
 import GX.BBS.HSPhotonSides
@@ -260,6 +262,7 @@ import GX.Topology.LineFoliation
 import GX.BBS.HSLineFoliation
 import GX.BBS.AdSTachyonSpace
 import GX.BBS.AdSTachyonLine
+import GX.BBS.AdSTachyonSingular
 import GX.BBS.HSLeafExtended
 import GX.BBS.HSRegionAnnulus
 import GX.BBS.HSRegionShapes

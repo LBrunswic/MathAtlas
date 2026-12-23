@@ -109,10 +109,12 @@ and the loop meets the directions of `P₁ = P(φ₁)` before those of `P₂ = P
 ## SCOPE (disclosed)
 
 * **(a) Not here**: the singular κ-structure on `𝒯`, that `lineHomeo` is an isomorphism for it, and that the
-  points of the lines are singular-line points of it (`T-bbs-ads-tachyon-singular`).
+  points of the lines are singular-line points of it: `GX.BBS.AdSTachyonSingular`
+  (`GX.adsTachyonSpaceStructure`, `GX.GammaLinkCircle.DevData.IsTachyonLine.isIso_lineChart`).
   `…lineHomeo_reads_ι₁` and `…lineHomeo_reads_ι₂` are the local statements it needs, `ι₁` and `ι₂` being
   embeddings of structures (`GX.SingularChartStructure.isIsoEmbedding_glue_ι₁`, `…_ι₂`). The signs are those of
-  the links of these charts (DEC-320 (a)); that another chart of `𝒯` would give the same link is not proved.
+  the links of these charts (DEC-320 (a)); every link of a point of the lines, in any local model of that
+  structure, has the same type and the same signs (`GX.signs_adsTachyonLine`, `GX.BBS.AdSTachyonSingular`).
 * **(b) Normalisation.** Everything is at the geodesic of record.
 * **(c)** `ζ < 0` is not stated.
 * **(d)** The formula for `lineHomeo` is given for `s` in the period `[0, 1]`; for another `s` one uses

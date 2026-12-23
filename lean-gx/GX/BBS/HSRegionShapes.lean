@@ -78,7 +78,8 @@ sign `b` is a point with a link at `p̄` of type BTZ-like of sign `b` (`.btzFutu
   tachyons, and its example has one (l.2251). It says that a compact surface without closed causal curve in that case has a
   singular point in `dS²(Σ)` that is not BTZ-like, if no photon has degree `≥ 4`. The index formula (l.2031) allows a sphere
   with two BTZ-like points and no other singular point (`1 + 1 = 2`): what excludes it is the structure, not the topology.
-* **(c)** (I1) and (I3) are discharged for the class only. (I2) is not proved.
+* **(c)** (I1) and (I3) are discharged for the class only. (I2) is not proved here; if moreover the cone angles are `≤ 2π` and no component of the non-isolated photons has a singular
+  point, it is `GX.HyphypRegular.hyphypHolds_of_regular_circles`.
 * **(d)** `CompactOneManifoldInput` is not proved in the hub, so no instance of all the hypotheses of `dsShapes` or
   `thierry_of_hyphyp` is compiled; the others hold together on the surfaces of `GX.LeafEndsNoTachyon.thierry_instances`.
   The form with the circles, `dsShapes_of_circles`, has an instance without the input (`instance_hs2`).

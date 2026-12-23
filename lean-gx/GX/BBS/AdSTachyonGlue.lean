@@ -65,12 +65,14 @@ contains them is `GX.AdSTachyonSpace`, `GX.BBS.AdSTachyonSpace`).
 * **(a) Not here**: the lines `c`, `c₊` (the space `GX.AdSTachyonSpace` of `GX.BBS.AdSTachyonSpace` contains them,
   and the complement of the lines in it is homeomorphic to `(GX.adsTachyonD φ₁ hζ hδ).Space`,
   `GX.adsTachyonSpaceRegularHomeo`; the cone charts along the lines are `GX.adsTachyon_lineChart`,
-  `GX.BBS.AdSTachyonLine`); a `Causality` on the glued space.
+  `GX.BBS.AdSTachyonLine`, and the glued structure is carried to that space in `GX.BBS.AdSTachyonSingular`); a
+  `Causality` on the glued space.
 * **(b)** The faces of the picture are `P(φ₁ + a)`, `P(φ₁ + b)`; for `D` they are `P₁`, `P₂`
   (`adsTachyonD_closed`); the lines `c̃`, `c̃₊ ⊆ D̄` are not in the domain of the picture.
 * **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`,
   `D` of every space-like geodesic are carried to those of record by an isometry (`GX.adsGeneralData_printed`,
-  `GX.BBS.AdSGeneralGeodesic`); the glued spaces are not transported.
+  `GX.BBS.AdSGeneralGeodesic`); the glued `W` is mapped to the space `ℬ` of the general data in
+  `GX.AdSBTZData.regular_printed` (`GX.BBS.AdSGeneralBTZ`); the glued `D` is not transported.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `IsOpenEmbedding.of_continuous_injective_isOpenMap`, `isQuotientMap_iff`, `t2_separation`; lean-causal's

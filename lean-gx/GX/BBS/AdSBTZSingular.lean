@@ -10,7 +10,7 @@ Target `T-bbs-ads-btz-singular` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N62 § 3; DEC-254, DEC-275 (b), DEC-280 (a), DEC-315, DEC-317). Source
 `papers/bbs/legacy/labeled/colI_v1.tex`, l.1370–1377 and `bbsrem:open_domain_intersection_future`
 (l.1379–1391). No label is marked: a general geodesic `c`, the metric of [BTZ] (l.1383–1384) and
-`ζ < 0` are not here (SCOPE (a), (b), (c)). 0 `sorry`, standard axioms only.
+`ζ < 0` are not here (SCOPE (a), (b), (c); the first and the third are in `GX.BBS.AdSGeneralBTZ`). 0 `sorry`, standard axioms only.
 
 > The resulting space is a manifold $\mathcal{B}$ containing two singular lines, that we abusively
 > still denote $c$ and $c_+$, and is locally $\AdS_3$ outside $c$, $c_+$. (l.1373–1374)
@@ -97,10 +97,10 @@ on the links, and the futures are proved from them and from `E = I⁺(c̃) ∩ I
 * **(a) Normalisation.** Everything is at the space-like geodesic of record `c̃ = adsInstLift`
   (DEC-275 (b)). The space `ℬ` of a general space-like geodesic `c` is homeomorphic to that of record, the lines
   going to the lines (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the singular structure of this file
-  is not transported (`T-bbs-ads-general-btz`).
+  is transported in `GX.BBS.AdSGeneralBTZ` (`GX.adsGeneralBTZ_structure`, `GX.AdSBTZData.space_singular`).
 * **(b) Not here**: that `E/⟨γ₀⟩` is « precisely a static BTZ black-hole as first introduced by »
   [BTZ] (l.1383–1384), a comparison with the metric of that paper.
-* **(c)** `ζ < 0` is not stated here; its data are a case of (a).
+* **(c)** `ζ < 0` is not stated here; it is `GX.AdSBTZData.ofRecord_neg_printed` (`GX.BBS.AdSGeneralBTZ`).
 * **(d)** The causal relations of `ℬ` are a `Causal.Precausality`; that they form a
   `Causal.Causality` (open `I^±_U`) is not proved.
 * **(e)** The readings of « 3-manifold », « AdS-isomorphic », `e(Σ)` are those of

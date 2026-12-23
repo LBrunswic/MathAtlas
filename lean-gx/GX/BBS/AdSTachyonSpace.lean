@@ -70,15 +70,16 @@ Target `T-bbs-ads-tachyon-space` (`roadmap/roadmap.toml`, kind `research`, no le
 
 ## SCOPE (disclosed)
 
-* **(a) Not here**: a singular AdS structure on `𝒯`; charts at the points of `c` and `c₊`, the type and the
-  sign of the two lines (l.1228–1237), which are in `GX.BBS.AdSTachyonLine`; a causality on `𝒯`. The structure of
+* **(a) Not here**: the singular AdS structure of `𝒯` (`GX.adsTachyonSpaceStructure`, `GX.BBS.AdSTachyonSingular`);
+  charts at the points of `c` and `c₊`, the type and the sign of the two lines (l.1228–1237), which are in
+  `GX.BBS.AdSTachyonLine`; a causality on `𝒯`. The structure of
   `adsTachyonD` is not carried to `𝒯 ∖ (c ∪ c₊)` by a declaration of this file; only the homeomorphism it is carried by is given.
 * **(b) Normalisation.** Everything is at the geodesic of record. The data of a general space-like geodesic are
   carried to those of record by an isometry (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the
   space `𝒯` is not transported.
 * **(c)** `ζ < 0` is not stated. The independence of `φ₁` and `δ` is at a fixed `ζ`.
-* **(d)** That `𝒯` is a manifold near the points of the two lines is not proved. The paper's « resulting spacetime »
-  (l.1223) includes it, a singular AdS spacetime being a 3-manifold (l.958). The homeomorphism type of `𝒯` is not
+* **(d)** That `𝒯` is a 3-manifold, at the points of the two lines too, is not proved in this file: it is
+  `GX.isTopologicalManifold_adsTachyonSpace` (`GX.BBS.AdSTachyonSingular`). The homeomorphism type of `𝒯` is not
   determined; l.1216–1227 does not state one.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;

@@ -71,7 +71,8 @@ standard axioms only; imports the strict `GX.BBS.KStructureQuotient`, `GX.BBS.Ad
   quotient with `{x₀² − y₁² < 1} × S¹`; the homeomorphism is not built here.
 * **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). An isometry
   carries `c̃`, `E`, `γ₀` to every space-like geodesic `c`, its `E` and every isometry `≠ id` fixing `c` pointwise
-  (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the quotient is not transported.
+  (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the quotient for them is `GX.AdSBTZData.btz`
+  (`GX.BBS.AdSGeneralBTZ`).
 * **(d) The instance.** `AdSBTZDomain ζ` is a type synonym so that the `ℤ`-action, which depends on
   `ζ`, is an instance on a type of its own: it never meets `adsDeckMulAction` on `AdSCover d`.
 

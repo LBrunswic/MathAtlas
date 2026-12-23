@@ -1,0 +1,336 @@
+{
+ "target": "T-bbs-hyphyp-regular-circles",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "Every Lean statement is faithful to the title or stronger, and the two conditions that are not printed are disclosed. Four docstrings say more than their declaration, or something else; one repetition would have to be made again by the next target and is removed by one general theorem, given and compiled here.",
+ "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+ "sha256": "d201fd509d06a4066078e3dc25639e8dc441a49a054e59f8fbc8fa8b02a7b554",
+ "sha256_renamed": "64267eb465923479689258a20993b77cf0d631f4fe7a7ddc761b79cc4c45f382",
+ "sha256_after_lean_edits": "9d71d4c7acadf0c425f2c79ebabb03c38dd0f861a462571ecf88e35c84d10c3e",
+ "sha256_renamed_after_lean_edits": "62eae222795921600f0aa1be372398fba836d9ffc6396317f3c9e55f591da4b1",
+ "labels": [
+  {
+   "label": "bbsprop:hyphyp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked, partial. hyphypConcl_of_hyps carries HyphypHyps (closed, connected, causal, T, H, adjacent along C, H̄ not a disc), positive in either convention, and concludes the printed alternative; the two added conditions (C without singular point, T ∩ 𝒮 BTZ-like) are disclosed at the top, in the checklist and in SCOPE (a)."
+  },
+  {
+   "label": "bbsthm:thierry",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked, partial. The conclusion for a class, disclosed as such: at most one region of each sign, exactly one situation, not the fourth. Compact and connected in place of the sphere. Case (1) with the discs H as printed; cases (2) and (3) in the readings of DEC-293."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0 on the file, on the copy renamed by the rules of grad20.py (the script was not run), and on both after the edits below; #print axioms on the 33 declarations (34 after the edits): propext, Classical.choice, Quot.sound. The word sorry occurs once, in the docstring « 0 sorry ». No lake build was run, as instructed."
+ },
+ "checks": {
+  "a_statements": "HyphypConcl is « IsOpenDisk T with exactly one BTZ-like point » or « frontier T = insert x C, x ∉ C, x extreme BTZ-like », the text of l.2061–2062. HyphypHolds is, for all T, b, H, C with IsAdjacentAlong A T H C, IsOpenDisk (hypCompletion A H) ∨ HyphypConcl A T C. (1) and (2) of the title hold with fewer hypotheses. disc_or_concl implies the title's form. No hidden hypothesis: AnglesLe is the clause on cone angles, equivalent to « every link » by HypDegreeZero.anglesLe_iff; not_highDegree is at photons only.",
+  "b_dropped_hypotheses": "Right. IsAdjacentAlong (HSPosposBothAssembly.lean, l.848) has the field circle : Nonempty (Z ≃ₜ Circle), with Z a component of A.photonPart. Every C of HyphypHolds is in nonisolatedComponents A.photonPart (mem_nonisolatedComponents_of_sides, used in the proof of hyphypHolds_of_regular_circles), so the condition on these components covers it. The same is true for the first statement of T-bbs-hyphyp-no-tachyon: compiled (rehearsal). The circles or the input stay for the conclusion on the surface.",
+  "c_theorem": "thierry_of_input is thierry_of_hyphyp with (I2) discharged, so with H̄ in case (1). thierry_of_circles and thierry_disc_of_input have ThierryRegular, the discs H of l.2181–2182; situation_iff compares the two. ConnectedSpace is used, through the count of the regions, and only for these theorems. Case (4) is excluded by not_whiteBlack. The three remaining cases are ThierryRegular, ThierryHoles, ThierryBigBang of HSThierryCases.lean.",
+  "d_instances": "Example has every hypothesis at once and the circles are fields that are proved; no declaration of § 3 has CompactOneManifoldInput. instance_elliptic is for every θ with 0 < θ < 2π. Situation (3) has no instance in the file; compiled here for the double of every hyperbolic triangle, which is in RegularHyps and in situation 2 of Fin 4 (0 sorry, standard axioms). instance_declared: that the link is regular is said in its docstring and in SCOPE (b), and it is a clause of the statement.",
+  "e_needed": "ccc_needed: A.sing = ∅ is a clause, so the degrees, « BTZ-like » and « no singular point on C » hold trivially, and the others are stated: right. regular_needed: compact, causal, IsPositive, cone angles, BTZ-like are clauses, and the conclusion fails for every pair. « Cannot be dropped from disc_or_concl » is right. It is not « needed by the proposition »: with the sign of the convention of record at the singular points of C the condition can be dropped (rehearsal). One sentence is added in SCOPE (e).",
+  "f_repetition": "About 65 lines. The strict lemmas should not be changed now: their signatures have the cited input and H̄, and they have consumers. But as written T-bbs-hyphyp-no-tachyon would need a third copy. With « disc or conclusion for every adjacent pair » as the hypothesis, thierryRegular_of_two_circles and thierry_of_disc_or_concl serve both targets, and thierry_of_circles is a corollary with unchanged statement: lean_edits. What is left is a debt, recorded in the evidence.",
+  "g_remark": "Right, and only a remark: l.2216–2217 applies a proposition about H̄ and concludes for H. It is already in paper_findings of bbsthm:thierry; its sentence on what is proved in Lean is updated.",
+  "h_docstrings": "See findings. Line citations checked against colI_v1.tex. No bold label, no public name starting with not_.",
+  "scope": "git status --short: besides the file and its campaign directory, only files of the other targets of the wave (AdSGeneralBTZ, AdSTachyonSingular) and of other loops (lean-causal, lean-lorentz)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean:463",
+   "what": "« A component of the non-isolated photons is a component of the photons »: the theorem states Z ⊆ A.photonPart only.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean:439",
+   "what": "« The first alternative of disc_or_concl holds along both circles »: the declaration does not state it (no frontier, no H̄).",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean:576-577",
+   "what": "That −p̄ is cuspidal, that the apices are isolated photons and that H̄ = insert (−p̄) H are not in the statement of instance_extreme, which has H̄ ≠ H.",
+   "fix": "lean_edits: cite GX.HyphypNonPositive.extreme_hyphyp"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean:83",
+   "what": "SCOPE (e) does not say that regular_needed is about the form with cone angles only, and a reader may take the condition on C to be needed by the proposition.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean:80-82",
+   "what": "SCOPE (d) does not say that situation (3) has no instance in the file.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean:241-349",
+   "what": "thierryRegular_of_two_circles and thierry_of_circles repeat about 65 lines of HSThierryAssembly.lean, with hypotheses that the next target does not have.",
+   "fix": "lean_edits: the general theorem thierry_of_disc_or_concl"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-hyphyp-regular-circles/REPORT.json",
+   "what": "H-bar = H is attributed to thierryRegular_of_two_circles, which states ThierryRegular.",
+   "fix": "report_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "/-- **Case (1), with discs `H`** (l.2181–2182, l.2215–2217): two components `Z ≠ Z'` of the non-isolated photons, circles without singular point, meet the closure of one de Sitter region. -/",
+   "new": "/-- **Case (1), with discs `H`** (l.2181–2182, l.2215–2217): two components `Z ≠ Z'` of the non-isolated photons, circles, meet the closure of one de Sitter region. The hypothesis `h2` is the conclusion of\n`disc_or_concl` for every pair of adjacent regions; no condition is put on the singular points of the circles. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "    (hs : ∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x) (hang : ∀ b, ∀ H ∈ A.hypRegions b, AnglesLe A H)\n    (hT : T ∈ A.dsRegions) (hZ : Z",
+   "new": "    (hs : ∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x)\n    (h2 : ∀ T ∈ A.dsRegions, ∀ b, ∀ H ∈ A.hypRegions b, ∀ C, IsAdjacentAlong A T H C →\n      (IsOpenDisk H ∧ frontier H = C ∧ hypCompletion A H = H) ∨ HyphypConcl A T C)\n    (hT : T ∈ A.dsRegions) (hZ : Z"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": " (hns : ∀ z ∈ Z, z ∉ A.sing) (hns' : ∀ z ∈ Z', z ∉ A.sing) :\n    A.ThierryRegular",
+   "new": " :\n    A.ThierryRegular"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "K ∈ A.hypRegions c → (∀ z ∈ Y, z ∉ A.sing) →\n",
+   "new": "K ∈ A.hypRegions c →\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "intro Y Y' c K hY hK hnY hY' hYY hcl\n    rcases extreme_or_disc_of_annulus hA hhd hT hTs hR hcT hK hY hnY (hang c K hK) with ⟨x, -, hx, hf⟩ | ⟨h1, -, h2⟩\n",
+   "new": "intro Y Y' c K hY hK hY' hYY hcl\n    rcases h2 T hT c K hK Y hY with ⟨h1, -, h3⟩ | hd | ⟨x, -, hx, hf⟩\n    · exact ⟨h1, h3⟩\n    · exact absurd hd.1 (not_isOpenDisk_of_isOpenAnnulus hR)\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "(connectedComponentIn_eq hzY).symm)\n    · exact ⟨h1, h2⟩\n",
+   "new": "(connectedComponentIn_eq hzY).symm)\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "hS.mem_hyp hns hZ' hne",
+   "new": "hS.mem_hyp hZ' hne"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "hS'.mem_hyp hns' hZ hne.symm",
+   "new": "hS'.mem_hyp hZ hne.symm"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "/-- **The conclusion of the theorem for this class only, circles given** (l.2176–2193): under the hypotheses of `hyphypHolds_of_regular_circles`, `M` connected and the components of the non-isolated\nphotons homeomorphic to `Circle`. At most one hyperbolic region of each sign, and exactly one of the situations, not the fourth; case (1) with the discs `H` themselves. -/\ntheorem thierry_of_circles [",
+   "new": "/-- **An implication, not a proof of the theorem** (l.2176–2193): from the pairs to the surface. `M` compact and connected, no closed causal curve, no photon of degree `≥ 4`, the singular points in `dS²(Σ)` BTZ-like, the\ncomponents of the non-isolated photons homeomorphic to `Circle`, and, as a hypothesis (`h2`), the conclusion of `disc_or_concl` for every pair of adjacent regions. Then at most one hyperbolic region of\neach sign, and exactly one of the situations, not the fourth; case (1) with the discs `H` themselves. No condition is put on the singular points of the circles. -/\ntheorem thierry_of_disc_or_concl ["
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "    (hs : ∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x) (hang : ∀ b, ∀ H ∈ A.hypRegions b, AnglesLe A H)\n    (hns : ∀ Z ∈ nonisolatedComponents A.photonPart, ∀ z ∈ Z, z ∉ A.sing)\n    (hC : ∀ Z ∈ nonisolatedComponents A.photonPart, Nonempty (Z ≃ₜ Circle)) :\n    A.AtMostOneHypRegion ∧ (∃! i, discSituation A i) ∧ ¬ discSituation A 3 := by\n  have h1 :=",
+   "new": "    (hs : ∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x)\n    (h2 : ∀ T ∈ A.dsRegions, ∀ b, ∀ H ∈ A.hypRegions b, ∀ C, IsAdjacentAlong A T H C →\n      (IsOpenDisk H ∧ frontier H = C ∧ hypCompletion A H = H) ∨ HyphypConcl A T C)\n    (hC : ∀ Z ∈ nonisolatedComponents A.photonPart, Nonempty (Z ≃ₜ Circle)) :\n    A.AtMostOneHypRegion ∧ (∃! i, discSituation A i) ∧ ¬ discSituation A 3 := by\n  have h1 :="
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "thierryRegular_of_two_circles hA hhd hc hs hang hT hZ hZ' hne hm hm' (hC Z hZ) (hC Z' hZ') (hns Z hZ) (hns Z' hZ')",
+   "new": "thierryRegular_of_two_circles hA hhd hc hs h2 hT hZ hZ' hne hm hm' (hC Z hZ) (hC Z' hZ')"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "/-- **For the class the two forms of case (1) agree**",
+   "new": "/-- **The conclusion of the theorem for this class only, circles given** (l.2176–2193): under the hypotheses of `hyphypHolds_of_regular_circles`, `M` connected and the components of the non-isolated\nphotons homeomorphic to `Circle`. At most one hyperbolic region of each sign, and exactly one of the situations, not the fourth; case (1) with the discs `H` themselves. -/\ntheorem thierry_of_circles [CompactSpace M] [ConnectedSpace M] (hA : IsSingularHSSurface M A)\n    (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hc : ¬ A.HasCCC)\n    (hs : ∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x) (hang : ∀ b, ∀ H ∈ A.hypRegions b, AnglesLe A H)\n    (hns : ∀ Z ∈ nonisolatedComponents A.photonPart, ∀ z ∈ Z, z ∉ A.sing)\n    (hC : ∀ Z ∈ nonisolatedComponents A.photonPart, Nonempty (Z ≃ₜ Circle)) :\n    A.AtMostOneHypRegion ∧ (∃! i, discSituation A i) ∧ ¬ discSituation A 3 :=\n  thierry_of_disc_or_concl hA hhd hc hs (fun T hT b H hH C hadj =>\n    have h := RegionShapes.region_hyps hc hs T hT\n    disc_or_concl hA hhd hT h.1 h.2 hH (hang b H hH) hadj\n      (hns C (mem_nonisolatedComponents_of_sides hA hhd hadj.component (sides_of_isAdjacentAlong hA hhd hT hH hadj)))) hC\n\n/-- **For the class the two forms of case (1) agree**"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "  `thierry_of_circles`: the circles of photons as a hypothesis in place of the input.\n",
+   "new": "  `thierry_of_circles`: the circles of photons as a hypothesis in place of the input. `thierry_of_disc_or_concl` is the step from the pairs `(T, H)` to the surface alone, an implication: the conclusion of `disc_or_concl` for\n  every pair is its hypothesis, and light-like points on the circles are not excluded in it.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "  `dS²(Σ)` it does (`GX.ThierryAssembly.inputs_kite`), so this says nothing against the printed case (4).\n",
+   "new": "  `dS²(Σ)` it does (`GX.ThierryAssembly.inputs_kite`), so this says nothing against the printed case (4). Situation (3) has no instance in this file, `Example` asking for an\n  adjacent pair; it is realised by `GX.ThierryAssembly.inputs_hypDouble`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "`regular_needed` is not a counterexample in the convention `IsPositiveGlue`. That",
+   "new": "`regular_needed` is not a counterexample in the convention `IsPositiveGlue`: it says that the condition on `C` cannot be dropped\n  when only the cone angles are bounded, not that `bbsprop:hyphyp` needs it. That"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "the case split of `thierry_of_circles` and the signs in",
+   "new": "the case split of `thierry_of_disc_or_concl` and the signs in"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "/-- A component of the non-isolated photons is a component of the photons. -/",
+   "new": "/-- A component of the non-isolated photons consists of photons. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "/-- **Instance `HS²`**, situation (1). The first alternative of `disc_or_concl` holds along both circles. -/",
+   "new": "/-- **Instance `HS²`**, situation (1); `dS²` is adjacent to `ℍ²_b` along `∂ℍ²_b`, both signs `b`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHyphypRegular.lean",
+   "old": "situation (2). The apices are isolated photons, `p̄` extreme BTZ-like and `−p̄` cuspidal; `frontier T` is the disjoint\nunion of the one circle `Z` and `p̄`, the second printed alternative; `H̄ = insert (−p̄) H ≠ H`, so the first alternative of `disc_or_concl` fails. -/",
+   "new": "situation (2). `Z` is the one component of the non-isolated photons, `p̄` is extreme BTZ-like and `frontier T` is the\ndisjoint union of `Z` and `p̄`, the second printed alternative; `H̄ ≠ H`, so the first alternative of `disc_or_concl` fails (`H̄ = insert (−p̄) H` and `−p̄` is cuspidal: `GX.HyphypNonPositive.extreme_hyphyp`). -/"
+  }
+ ],
+ "lean_edits_note": "Apply all, in order, to the scaffold file before graduation. The result compiles with -DwarningAsError=true, also renamed. Every old occurs once. A re-audit of the edited file is due.",
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-hyphyp-regular-circles/REPORT.json",
+   "old": "for the class this is proved: H-bar = H (thierryRegular_of_two_circles).",
+   "new": "for the class this is proved: the H are discs (thierry_of_circles), and H-bar = H is in disc_or_concl."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-hyphyp-regular-circles/REPORT.json",
+   "old": "\"sha256\": \"d201fd509d06a4066078e3dc25639e8dc441a49a054e59f8fbc8fa8b02a7b554\"",
+   "new": "\"sha256\": \"9d71d4c7acadf0c425f2c79ebabb03c38dd0f861a462571ecf88e35c84d10c3e\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-hyphyp-regular-circles/REPORT.json",
+   "old": "on the 33 declarations of the copy renamed by the rules of grad20.py; the final copy (one theorem renamed, docstrings changed after the axiom check) compiles with -DwarningAsError=true",
+   "new": "on the 34 declarations of the copy renamed by the rules of grad20.py, after the edits of AUDIT-1; it compiles with -DwarningAsError=true"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-hyphyp-regular-circles/REPORT.json",
+   "old": "\"GXScaffold.HyphypRegular.thierry_of_input\",",
+   "new": "\"GXScaffold.HyphypRegular.thierry_of_disc_or_concl\",\n    \"GXScaffold.HyphypRegular.thierry_of_input\","
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-hyphyp-regular-circles/REPORT.json",
+   "old": "thierry_of_circles and thierryRegular_of_two_circles repeat about 70 lines",
+   "new": "thierry_of_disc_or_concl and thierryRegular_of_two_circles repeat about 65 lines"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-hyphyp-regular-circles/REPORT.json",
+   "old": "That replacement is argued, not compiled.",
+   "new": "That replacement is compiled in AUDIT-1.json (rehearsal)."
+  }
+ ],
+ "master_text": {
+  "1_curation": {
+   "pairs": [
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "for the proof: the case where the closure of T has no singular point is done, H̄ being then a disc (GX/BBS/HSHypDegreeZero.lean); the others are not. When the singular points of T are BTZ-like and C has no singular point, whatever C′ is, only the assembly is left (T-bbs-hyphyp-regular-circles, planned). bbscor:Lclosed",
+     "new": "for the proof: the case where every singular point of T is BTZ-like and C has no singular point is done, whatever the other end of T is (GX/BBS/HSHyphypRegular.lean); it is open when C has a light-like point, or T a singular point that is not BTZ-like. bbscor:Lclosed"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "\"GX/BBS/HSDeSitterSideFullTurn.lean\", \"GX/BBS/HSLightlikeSides.lean\"]\ndecls = [\"GX.HyphypNonPositive.HyphypHyps\"",
+     "new": "\"GX/BBS/HSDeSitterSideFullTurn.lean\", \"GX/BBS/HSLightlikeSides.lean\", \"GX/BBS/HSHyphypRegular.lean\"]\ndecls = [\"GX.HyphypNonPositive.HyphypHyps\""
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "\"GX.LightlikeSides.TwoSides.holonomy_le\", \"GX.LightlikeSides.TwoSides.surjective_of_positive\"]\npaper_findings = [\"l.2058–2062 without",
+     "new": "\"GX.LightlikeSides.TwoSides.holonomy_le\", \"GX.LightlikeSides.TwoSides.surjective_of_positive\", \"GX.HyphypRegular.disc_or_concl\", \"GX.HyphypRegular.hyphypConcl_of_hyps\", \"GX.HyphypRegular.hyphypHolds_of_regular_circles\", \"GX.HyphypRegular.ccc_needed\", \"GX.HyphypRegular.regular_needed\"]\npaper_findings = [\"l.2058–2062 without"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "this combination is compiled in an audit and is not in the library (T-bbs-hyphyp-regular-circles).",
+     "new": "this combination is stated in GX/BBS/HSHyphypRegular.lean, below."
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "That H is then a disc is not stated there (GX/BBS/HSLightlikeSides.lean).\"",
+     "new": "That H is then a disc is not stated there (GX/BBS/HSLightlikeSides.lean). T-bbs-hyphyp-regular-circles (2026-12-23), partial: the proposition under two conditions that are not printed, that the circle C has no singular point and that every singular point of T is BTZ-like. So the light-like points on C and the tachyons in T, both allowed by the paper, are excluded; light-like points on the other end of T are allowed. Under all the printed hypotheses, positive in either convention, and these two conditions, the printed conclusion holds (hyphypConcl_of_hyps). In the form for one pair (T, H), on a compact singular HS-surface no photon of which has degree ≥ 4, T containing no closed causal curve and the cone angles of H being at most 2π: either H is an open disc, its frontier is C and H̄ = H, or the printed conclusion holds (disc_or_concl). If on the whole surface there is no closed causal curve, every singular point in dS²(Σ) is BTZ-like and no component of the non-isolated photons has a singular point, this holds for every pair of adjacent regions (hyphypHolds_of_regular_circles); the cited classification of 1-manifolds is not used, « homeomorphic to the circle » being part of « adjacent along C » (DEC-314 (a)). Two hypotheses cannot be dropped from the form for one pair: the absence of closed causal curves in T (ccc_needed, on the regular HS-torus), and the condition on C (regular_needed, on the completed double S̄₂, which is IsPositive and not IsPositiveGlue). The second does not say that the proposition itself needs the condition: in the convention of record that surface is not positive, and OQ-179 is not decided. Instances with all the hypotheses: HS², and the suspensions of the elliptic circles of cone angle in ]0, 2π[, of the BTZ-like and of the extreme BTZ-like circles; for a singular point on the other end of T only, HS² with one photon declared singular, whose link is regular, so not a light-like singularity of the paper (instance_declared). The proposition is not proved (GX/BBS/HSHyphypRegular.lean).\""
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "(I2) bbsprop:hyphyp (its convention of positivity is OQ-179), (I3)",
+     "new": "(I2) bbsprop:hyphyp, done when no photon has degree ≥ 4, there is no closed causal curve, the cone angles of the hyperbolic regions are at most 2π, every singular point in dS²(Σ) is BTZ-like and no component of the non-isolated photons has a singular point (hyphypHolds_of_regular_circles, GX/BBS/HSHyphypRegular.lean) and open otherwise (its convention of positivity is OQ-179), (I3)"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "(l.2181–2182) when H̄ contains a cuspidal singularity. The assembly",
+     "new": "(l.2181–2182) when H̄ contains a cuspidal singularity, done for the same surfaces as (I2) (GX/BBS/HSHyphypRegular.lean). The assembly"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "\"GX/BBS/HSLeafEndsNoTachyon.lean\", \"GX/BBS/HSRegionShapes.lean\"]\npaper_findings = [\"l.2216–2217",
+     "new": "\"GX/BBS/HSLeafEndsNoTachyon.lean\", \"GX/BBS/HSRegionShapes.lean\", \"GX/BBS/HSHyphypRegular.lean\"]\npaper_findings = [\"l.2216–2217"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "this is proved in Lean when the closure of T has no singular point, H̄ = H being then a disc (GX.HypDegreeZero.isOpenDisk_of_adjacent, by another argument), and argued, not formalized, otherwise.",
+     "new": "this is proved in Lean, by another argument, when the singular points of T are BTZ-like and C has no singular point: H is then a disc and H̄ = H, or the conclusion of bbsprop:hyphyp holds (GX.HyphypRegular.disc_or_concl), and the latter does not occur when T is an annulus between two circles of photons; it is argued, not formalized, otherwise."
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "neither (I2) nor the cited input is used for this (not_whiteBlack; GX/BBS/HSRegionShapes.lean). The theorem is not proved.\"",
+     "new": "neither (I2) nor the cited input is used for this (not_whiteBlack; GX/BBS/HSRegionShapes.lean). The theorem is not proved. T-bbs-hyphyp-regular-circles (2026-12-23), on (I2): it is proved, without the cited input, on a compact singular HS-surface without closed causal curve, no photon of which has degree ≥ 4, whose hyperbolic regions have cone angles at most 2π, whose singular points in dS²(Σ) are BTZ-like and no component of whose non-isolated photons has a singular point (hyphypHolds_of_regular_circles). The last two conditions are not in the paper: they exclude the tachyons and the light-like points on the circles of photons. For such a surface, connected, the conclusion of the implication above, in the situations (1) to (3), is proved given the cited input (thierry_of_input), or given that these components are circles (thierry_of_circles); in case (1) the discs are then the hyperbolic regions H, as printed at l.2181–2182, and not only the completions H̄ (thierry_of_circles, thierry_disc_of_input, situation_iff). Realised without the input by HS² and the suspensions of the elliptic circles of cone angle in ]0, 2π[, situation (1), and by those of the BTZ-like and extreme BTZ-like circles, situation (2). The passage from the pairs of regions to the surface is one implication, whose hypothesis is the disc-or-conclusion form of bbsprop:hyphyp for every pair (thierry_of_disc_or_concl; GX/BBS/HSHyphypRegular.lean). The theorem is not proved.\""
+    }
+   ],
+   "notes": "Both rows keep lean_proved_override = \"partial\" and are not marked. bbsthm:thierry has no decls and gets none: the theorem is not proved and the new file is in extra_lean_files. In bbsprop:hyphyp the sentence that names T-bbs-hyphyp-no-tachyon stays true. No other row needs a change: « only the assembly is left » occurred in bbsprop:hyphyp only."
+  },
+  "2_kb": [
+   {
+    "title": "bbsprop:hyphyp for a circle C without singular point: HyphypRegular.disc_or_concl; do not ask that the other components of the photons be circles: HyphypRegular.shape_of_adjacent",
+    "body": "GX/BBS/HSHyphypRegular.lean. For one pair (T, H): M compact, no photon of degree ≥ 4, no closed causal curve in T, the points of T ∩ A.sing BTZ-like, AnglesLe A H, no singular point on C; then H is an open disc, frontier H = C and H̄ = H, or HyphypConcl A T C. Light-like points on the other end of T are allowed. IsAdjacentAlong contains Nonempty (C ≃ₜ Circle), and RegionAnnulus.regionOver_of_adjacent gives T ∖ A.sing ≃ₜ C × ℝ, so shape_of_adjacent has the annulus or the disc with one BTZ-like point without CompactOneManifoldInput; RegionShapes.dsShape asks for the circles because it starts from a component it has to find. That C has no singular point follows from the same condition on the components of the non-isolated photons by RegionGraph.mem_nonisolatedComponents_of_sides."
+   },
+   {
+    "title": "From the pairs (T, H) to the conclusion of bbsthm:thierry, with the discs H in case (1): HyphypRegular.thierry_of_disc_or_concl",
+    "body": "GX/BBS/HSHyphypRegular.lean. An implication: M compact and connected, no closed causal curve, no photon of degree ≥ 4, the singular points in dS²(Σ) BTZ-like, the components of the non-isolated photons homeomorphic to Circle, and for every adjacent pair « H is an open disc, frontier H = C and H̄ = H, or HyphypConcl A T C ». Nothing is asked of the singular points of the circles, so it serves with light-like points too. The conclusion is with discSituation, whose case (1) is ThierryRegular (discs H, as printed); ThierryAssembly.situation has the H̄. The older ThierryAssembly.thierry_of_inputs asks for the cited input and gives only the H̄."
+   },
+   {
+    "title": "To test a hypothesis on the circles of photons, use HyphypRegular.Example (HS², elliptic, BTZ-like, extreme suspensions), and HyphypRegular.instance_declared for a singular photon",
+    "body": "GX/BBS/HSHyphypRegular.lean. Example A i gathers RegularHyps A, the circles proved homeomorphic to Circle (circles_btz for a BTZ-like suspension), the printed hypotheses in both conventions of positive, an adjacent pair and the situation i. instance_declared is HS² with one point of ∂ℍ²_b declared singular: the link is regular, of type .trivialHolonomy 2, so it is not a light-like singularity of the paper, and this has to be said. parts_declareAt: on a surface without singular point, declaring a point singular changes none of hypPart, dsPart, photonPart."
+   }
+  ],
+  "3_strict_docstrings": {
+   "pairs": [
+    {
+     "file": "lean-gx/GX/BBS/HSRegionShapes.lean",
+     "old": "(I1) and (I3) are discharged for the class only. (I2) is not proved.",
+     "new": "(I1) and (I3) are discharged for the class only. (I2) is not proved here; if moreover the cone angles are `≤ 2π` and no component of the non-isolated photons has a singular\n  point, it is `GX.HyphypRegular.hyphypHolds_of_regular_circles`."
+    },
+    {
+     "file": "lean-gx/GX/BBS/HSThierryAssembly.lean",
+     "old": "(I2): only on the\n  instances, and where no de Sitter region is adjacent to a hyperbolic one.",
+     "new": "(I2): on the\n  instances, where no de Sitter region is adjacent to a hyperbolic one, and, on a compact surface without closed causal curve, no\n  photon of which has degree `≥ 4`, when every singular point in `dS²(Σ)` is BTZ-like, the cone angles are `≤ 2π` and no component of\n  the non-isolated photons has a singular point (`GX.HyphypRegular.hyphypHolds_of_regular_circles`)."
+    },
+    {
+     "file": "lean-gx/GX/BBS/HSHypDegreeZero.lean",
+     "old": "`HyphypHolds` is not stated.",
+     "new": "`HyphypHolds` is not stated here. For a circle without singular point, and\n  `T` with BTZ-like points only: `GX.HyphypRegular.disc_or_concl`, `hyphypHolds_of_regular_circles`."
+    }
+   ],
+   "notes": "The three replacements of REPORT.json are exact (each old occurs once) and true."
+  },
+  "4_roadmap": {
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "Left: the library file, the statement that the discs of case (1) of the theorem are the H if it is wanted, the instances, among them one of (1) with a singular point on C′ (for instance HS² with one point of ∂ℍ²₊ declared singular, by LeafExtended.declareAt, and C = ∂ℍ²₋), and its own audit.\"",
+     "new": "Result (2026-12-23; GX/BBS/HSHyphypRegular.lean): proved, with less than the title asks: neither the circles nor the cited input are used for (1) and for HyphypHolds, since IsAdjacentAlong contains Z ≃ₜ Circle and RegionAnnulus.regionOver_of_adjacent gives the shape of T from C alone (shape_of_adjacent). (1) in the stronger form: H is an open disc, frontier H = C and H̄ = H, or HyphypConcl (disc_or_concl; hyphypConcl_of_hyps with the printed hypotheses). (2): hyphypHolds_of_regular_circles; for M connected thierry_of_input, and thierry_of_circles with the circles in place of the input. In case (1) of the theorem the discs are the H themselves (discSituation, situation_iff). thierry_of_disc_or_concl: the passage from the pairs to the surface, with no condition on the singular points of the circles. Used: no closed causal curve in T (ccc_needed), no singular point on C when only the cone angles are bounded (regular_needed, on S̄₂). Instances: those of the title; the singular point of instance_declared has a regular link. Debt: thierry_of_disc_or_concl repeats about 65 lines of ThierryAssembly.thierry_of_inputs and thierryRegularBar_of_two_circles, which ask for the cited input and conclude for H̄.\""
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "every singular point in dS²(Σ) BTZ-like, A.IsPositiveGlue; given the cited input CompactOneManifoldInput (DEC-295): ThierryAssembly.HyphypHolds A; if moreover M is connected, the conclusion of GX.RegionShapes.thierry_of_hyphyp holds. File lean-gx/GX/BBS/HSHyphypNoTachyon.lean; instances the suspension",
+     "new": "every singular point in dS²(Σ) BTZ-like, A.IsPositiveGlue: ThierryAssembly.HyphypHolds A, without circles and without the cited input, and for one pair (T, H) the conclusion of GX.HyphypRegular.disc_or_concl, the sign being asked at the singular points of C only and the cone angles of H being ≤ 2π; if moreover M is connected and every component in nonisolatedComponents A.photonPart is homeomorphic to Circle, or given the cited input CompactOneManifoldInput (DEC-295): the conclusion of GX.HyphypRegular.thierry_of_circles, with the discs H in case (1). File lean-gx/GX/BBS/HSHyphypNoTachyon.lean; instances, the circles proved and not the input, the suspension"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "That IsPositiveGlue is used: fails_for_the_other_sign there, on S̄₂. Left: the library file, the instances and its own audit.\"",
+     "new": "That IsPositiveGlue is used: fails_for_the_other_sign there, on S̄₂. After T-bbs-hyphyp-regular-circles (2026-12-23): the circles hC of hyphyp_local and the input of hyphypHolds_of_input are not needed, GX.HyphypRegular.shape_of_adjacent replacing RegionShapes.dsShape; the circles or the input stay for the conclusion on the surface, which is GX.HyphypRegular.thierry_of_disc_or_concl applied to the form for one pair. Compiled without sorry, on standard axioms (rehearsal in lean-gx/campaign/T-bbs-hyphyp-regular-circles/AUDIT-1.json: audit_disc_or_concl_glue, audit_hyphypHolds_glue, audit_thierry_no_tachyon). GX.HyphypRegular.regular_needed is already the failure of the conclusion on S̄₂. Left: the library file, the instances (for the suspension of the light-like circle, the circles of photons to be proved homeomorphic to Circle) and its own audit.\""
+    }
+   ],
+   "notes": "Status, commit and the dates are the master's."
+  },
+  "5_decisions": "Nothing in registers/DECISIONS.md becomes untrue."
+ },
+ "rehearsal": {
+  "how": "For T-bbs-hyphyp-no-tachyon. Compiled with -DwarningAsError=true, exit 0, standard axioms, after the text of the edited file (the module is not built yet). The imports are those to use after graduation. Not part of the library.",
+  "source": "import GX.BBS.HSHyphypRegular\nimport GX.BBS.HSLightlikeSides\n\nopen Set Filter Topology GX\nopen GX.PosposBothAssembly GX.HyphypNonPositive GX.PhotonSides GX.RegionGraph GX.AnnulusSides GX.RegionFrontier GX.HyphypRegular\nopen GX.HypDegreeZero (AnglesLe)\nuniverse u\n\nsection AuditTachyon\nopen GX.DeSitterSide GX.LightlikeSides\nvariable {M : Type u} [TopologicalSpace M] {A : SingularHSStructure M} {T H Z : Set M} {b : Bool}\n\n/-- one pair, light-like points allowed on `Z`; no circle but `Z`, no input. -/\ntheorem audit_disc_or_concl_glue [CompactSpace M] (hA : IsSingularHSSurface M A)\n    (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hT : T ∈ A.dsRegions)\n    (hc : ¬ ∃ γ : ℝ → M, A.IsClosedCausalCurve γ ∧ range γ ⊆ T) (hs : ∀ x ∈ T ∩ A.sing, A.IsBTZLikeAt x)\n    (hH : H ∈ A.hypRegions b) (hang : AnglesLe A H) (hadj : IsAdjacentAlong A T H Z)\n    (hpos : ∀ z ∈ Z, z ∈ A.sing → A.IsPositiveGlueAt z) :\n    (IsOpenDisk H ∧ frontier H = Z ∧ hypCompletion A H = H) ∨ HyphypConcl A T Z := by\n  rcases shape_of_adjacent hA hhd hT hc hs hH hadj with ⟨hR, hTs⟩ | hd\n  swap\n  · exact Or.inr (Or.inl hd)\n  obtain ⟨C', -, -, -, hd, hf, h | h⟩ := AnnulusSides.dsRegion_other_boundary_component hA hhd hT hR hadj\n  · obtain ⟨x, rfl, -, hx⟩ := h\n    exact Or.inr (Or.inr ⟨x, fun h => disjoint_left.1 hd h rfl, hx, by rw [hf, union_singleton]⟩)\n  have hS := sides_of_isAdjacentAlong hA hhd hT hH hadj\n  have hCn := mem_nonisolatedComponents_of_sides hA hhd hadj.component hS\n  have key : ∀ Y ∈ nonisolatedComponents A.photonPart, ∀ z ∈ Y, ¬ IsIsolatedPt A.photonPart z := by\n    rintro _ ⟨x, hx, rfl⟩ z hz hi\n    exact (connectedComponentIn_subset _ _ hz).2 ⟨hi.mem, hi⟩\n  have hiso : ∀ z ∈ frontier T, ¬ IsIsolatedPt A.photonPart z := by\n    rw [hf]\n    rintro z (hz | hz)\n    · exact key Z hCn z hz\n    · exact key C' h z hz\n  have hm : (Z ∩ closure T ∩ bdPart A b).Nonempty := by\n    obtain ⟨z, hz, hz'⟩ := id hadj.component\n    have hzZ : z ∈ Z := hz' ▸ mem_connectedComponentIn hz\n    exact ⟨z, ⟨hzZ, hS.closure_ds hzZ⟩, hS.sign hzZ⟩\n  have hy := DeSitterSideFullTurn.hyps_of hA hhd hT hTs hc hCn hm hadj.circle\n  obtain ⟨⟨E, D, hP⟩, hon⟩ := DeSitterSideFullTurn.full_turn hA hhd hT hTs hc hiso hCn hm hadj.circle\n  obtain ⟨⟨E', D', h1⟩, h2⟩ := lightlike_two_sides ⟨hy, hH, fun z hz => (hadj.subset hz).2⟩ hpos\n  exact Or.inl (HypDegreeZero.isOpenDisk_of_surjective hA hH isClosed_closure.isCompact hang h1 (h2 E D hP (hon E D hP) E' D' h1))\n\n/-- the first statement of T-bbs-hyphyp-no-tachyon, without circles and without the input -/\ntheorem audit_hyphypHolds_glue [CompactSpace M] (hA : IsSingularHSSurface M A)\n    (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hc : ¬ A.HasCCC)\n    (hs : ∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x) (hpos : A.IsPositiveGlue) : ThierryAssembly.HyphypHolds A := by\n  intro T hT b H hH Z hZ\n  obtain ⟨h1, h2⟩ := RegionShapes.region_hyps hc hs T hT\n  exact (audit_disc_or_concl_glue hA hhd hT h1 h2 hH (HypDegreeZero.anglesLe_of_isPositive hH (Or.inr hpos)) hZ\n    fun z _ hz => hpos z hz).imp_left fun ⟨h, _, h'⟩ => h'.symm ▸ h\n\n\ntheorem audit_thierry_no_tachyon [CompactSpace M] [ConnectedSpace M] (hA : IsSingularHSSurface M A)\n    (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hc : ¬ A.HasCCC)\n    (hs : ∀ x ∈ A.sing, x ∈ A.dsPart → A.IsBTZLikeAt x) (hpos : A.IsPositiveGlue)\n    (hC : ∀ Z ∈ nonisolatedComponents A.photonPart, Nonempty (Z ≃ₜ Circle)) :\n    A.AtMostOneHypRegion ∧ (∃! i, discSituation A i) ∧ ¬ discSituation A 3 :=\n  thierry_of_disc_or_concl hA hhd hc hs (fun T hT b H hH Z hZ => by\n    obtain ⟨h1, h2⟩ := RegionShapes.region_hyps hc hs T hT\n    exact audit_disc_or_concl_glue hA hhd hT h1 h2 hH (HypDegreeZero.anglesLe_of_isPositive hH (Or.inr hpos)) hZ\n      fun z _ hz => hpos z hz) hC\nend AuditTachyon\n"
+ },
+ "instance_situation_3": {
+  "how": "compiled after the text of the renamed file, exit 0, standard axioms; optional, not among the lean_edits",
+  "source": "/-- situation (3) of the theorem is realised in the class -/\ntheorem audit_instance_hypDouble (t : HypTriangle) : RegularHyps t.coneStructure.toHS ∧\n    nonisolatedComponents t.coneStructure.toHS.photonPart = ∅ ∧ discSituation t.coneStructure.toHS 2 := by\n  obtain ⟨h, hb⟩ := ThierryAssembly.inputs_hypDouble t\n  obtain ⟨-, -, -, -, -, -, hbb, hc, hu, -⟩ := t.double_thierryBigBang\n  have hp : t.coneStructure.toHS.hypPart true = univ := by\n    rw [← SingularHSStructure.sUnion_hypRegions, hu, sUnion_singleton]\n  have hP : t.coneStructure.toHS.photonPart = ∅ := by\n    rw [SingularHSStructure.photonPart, hp]; simp\n  have hN : nonisolatedComponents t.coneStructure.toHS.photonPart = ∅ :=\n    eq_empty_iff_forall_notMem.2 fun Z hZ => by\n      obtain ⟨x, hx, -⟩ := hZ\n      rw [hP] at hx; exact hx.1\n  have hds : t.coneStructure.toHS.dsPart = ∅ := eq_empty_iff_forall_notMem.2 fun x hx => by\n    have hb' : t.coneStructure.toHS.dsRegions = ∅ := by obtain ⟨b, h1, -⟩ := (show t.coneStructure.toHS.ThierryBigBang from hb); exact h1\n    exact notMem_empty (connectedComponentIn t.coneStructure.toHS.dsPart x) (hb' ▸ ⟨x, hx, rfl⟩)\n  exact ⟨RegularHyps.of_isPositive h.surface (Or.inl t.double_thierryBigBang.2.2.2.1) (fun x _ hx => absurd (hds ▸ hx : x ∈ (∅ : Set _)) (notMem_empty x))\n    (fun Z hZ => absurd (hN ▸ hZ : Z ∈ (∅ : Set _)) (notMem_empty Z)), hN, hb⟩\n"
+ }
+}

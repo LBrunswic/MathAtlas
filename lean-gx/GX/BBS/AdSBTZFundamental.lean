@@ -80,7 +80,8 @@ imports the strict `GX.BBS.AdSBTZTopology` only.
   statements are the same up to `γ₀ ↦ γ₀⁻¹`, not written.
 * **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`
   of every space-like geodesic, and the case `ζ < 0`, are carried to those of record by an isometry
-  (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the fundamental domain is not transported.
+  (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the fundamental domain for them is
+  `GX.AdSBTZData.fundamental_printed` (`GX.BBS.AdSGeneralBTZ`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `existsUnique_add_zsmul_mem_Ioc`, `StarConvex.isPathConnected`,

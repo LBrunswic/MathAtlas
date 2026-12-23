@@ -98,8 +98,8 @@ developed image of `L` is `i⁺(ℓ(p))` (l.873) for `c`, `i⁻(ℓ(p))` (l.875)
   `…lineHomeo_reads_kConeChart` is the local statement in charts that such an isomorphism needs.
 * **(b) Normalisation.** Everything is at the space-like geodesic of record `c̃ = adsInstLift`
   (DEC-275 (b)). The space `ℬ` of a general space-like geodesic `c` is homeomorphic to that of record, the lines
-  going to the lines (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the charts of this file are not
-  transported.
+  going to the lines (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the charts of this file are
+  carried to it in `GX.AdSBTZData.space_singular` (`GX.BBS.AdSGeneralBTZ`).
 * **(c)** `ζ < 0` is not stated here; its data are a case of (b).
 * **(d) The sign of the holonomy.** Whether it is `B_ζ` or `B_ζ⁻¹` depends on the orientation of the
   period `s ↦ s + 1`; `IsBTZLine` allows both and the existence theorem does not say which occurs.

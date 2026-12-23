@@ -82,7 +82,7 @@ It lifts the normalisation of DEC-275 (b), « up to an isometry the library does
 ## SCOPE (disclosed)
 
 * **(a)** The statements on `ℬ` (its singular AdS structure, the types of its lines, its product
-  decomposition) are not transported here: `T-bbs-ads-general-btz`. This file gives the homeomorphism
+  decomposition) are not transported here: they are in `GX.BBS.AdSGeneralBTZ`. This file gives the homeomorphism
   `Normal.spaceHomeo` and the isomorphism `IsAdsLift.isIso` they are transported by.
 * **(b)** That every automorphism of the `(G₋₁, X₋₁)`-structure of `ũAdS₃` is an `IsAdsLift` is not proved (the
   converse is `IsAdsLift.isGXMorphism`).

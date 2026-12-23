@@ -78,7 +78,7 @@ l.1375–1376 before the gluing; and no point of `W̄` is in `I⁺(c̃₊)` or i
 * **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The space `ℬ` of a
   general space-like geodesic `c` and of every isometry `γ₀ ≠ id` fixing it pointwise is homeomorphic to some
   `AdSBTZSpace φ₁ ζ`, `ζ > 0`, the lines going to the lines (`GX.adsGeneralData_printed`,
-  `GX.BBS.AdSGeneralGeodesic`); `S² × ℝ` is not restated for it.
+  `GX.BBS.AdSGeneralGeodesic`); the statement for it is `GX.AdSBTZData.space_printed` (`GX.BBS.AdSGeneralBTZ`).
 * **(d)** `ζ < 0` is not stated here; it is a case of (c) (`GX.adsGeneralData_instance_neg` for `ζ = −1`).
 * **(e)** The independence of `φ₁` is at a fixed `ζ`.
 
