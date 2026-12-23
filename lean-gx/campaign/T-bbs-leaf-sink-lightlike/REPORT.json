@@ -1,0 +1,115 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-leaf-sink-lightlike",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSLeafSinkLight.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "tex_lines": [
+    2046,
+    2053
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GXScaffold.LeafSinkLight.future_sink",
+    "GXScaffold.LeafSinkLight.past_sink",
+    "GXScaffold.LeafSinkLight.future_both",
+    "GXScaffold.LeafSinkLight.past_both",
+    "GXScaffold.LeafSinkLight.exists_nhds_core",
+    "GXScaffold.LeafSinkLight.future_instance_lightlike",
+    "GXScaffold.LeafSinkLight.past_instance_lightlike",
+    "GXScaffold.LeafSinkLight.future_instance_regular",
+    "GXScaffold.LeafSinkLight.past_instance_regular"
+   ],
+   "hypotheses": [
+    {
+     "paper": "roadmap: A : SingularHSStructure M, M Hausdorff",
+     "here": "carried",
+     "note": "T2Space M. Compactness, connectedness and IsSingularHSSurface are not used"
+    },
+    {
+     "paper": "roadmap: x with a link C at p-bar",
+     "here": "carried",
+     "note": "A.IsApexLink x C, one link"
+    },
+    {
+     "paper": "roadmap: C.pt in bdPlus (bdMinus for the past)",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "roadmap: 1 <= C.linkType.degree",
+     "here": "carried",
+     "note": "no upper bound; both signs c. Over bdPlus / bdMinus the types are .lightlike b c k and .trivialHolonomy k, k even and >= 2. Degree 0 over these leaves out the cuspidal points (no de Sitter point near them) and the extreme BTZ-like points (T-bbs-leaf-sink-extreme)"
+    },
+    {
+     "paper": "roadmap: eps^2 = 1, every V in nhds x, eventually q in regDeSitter",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "l.1862: positive, causal",
+     "here": "weakened",
+     "note": "not used"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "'accumulates ... to a point' (l.2050-2052) is read as FutureEnd / PastEnd (convergence of a parametrisation of the half-leaf), the reading already taken by T-bbs-leaf-ends-regular. No new question."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "GXScaffold.LeafSinkLight.rel_of_local",
+  "GXScaffold.LeafSinkLight.ReadsLeaf.futureEnd",
+  "GXScaffold.LeafSinkLight.ReadsLeaf.exists_isoStdArc",
+  "GXScaffold.LeafSinkLight.tpMk_leaf_ne_zero",
+  "GXScaffold.LeafSinkLight.dirOf_leaf_ne_neg",
+  "GXScaffold.LeafSinkLight.exists_devHomeo",
+  "GXScaffold.LeafSinkLight.exists_bounds",
+  "GXScaffold.LeafSinkLight.exists_cone_lift_vec",
+  "GXScaffold.LeafSinkLight.eventually_height_lt",
+  "GXScaffold.LeafSinkLight.exists_height_of_nhds",
+  "GXScaffold.LeafSinkLight.conePt",
+  "GXScaffold.LeafSinkLight.exists_chart_path",
+  "GXScaffold.LeafSinkLight.mem_regPiece_conePt",
+  "GXScaffold.LeafSinkLight.tendsto_symm_conePt",
+  "GXScaffold.LeafSinkLight.exists_isoField_eq",
+  "GXScaffold.LeafSinkLight.exists_near_both",
+  "GXScaffold.LeafSinkLight.antipodal_eq_neg",
+  "GXScaffold.LeafSinkLight.lightlike_two_data"
+ ],
+ "kb_proposals": [
+  {
+   "title": "Show that a curve of a singular HS-surface is a whole future half-leaf with ReadsLeaf.futureEnd",
+   "body": "GX.LeafSinkLight.ReadsLeaf A eps sigma c: c is continuous on [0, oo[ and near every r >= 0 one chart reads c r' as g . isoCurve eps sigma r'. If c converges to a point outside A.regDeSitter and M is Hausdorff, then FutureEnd A eps (c 0) z and the half-leaf is c '' Ici 0. The element g may change with r, so no reparametrisation is needed; LeafEndsRegular.IsRay asks for isoCurve eps sigma (a + t) without g, which a cone path does not give."
+  },
+  {
+   "title": "At a light-like p the direction along a future half-leaf of dS2 never becomes opposite to the initial one",
+   "body": "GX.LeafSinkLight.dirOf_leaf_ne_neg: a sigma + b n (a, b >= 0) has no direction at p opposite to that of sigma, because otherwise (a + k) sigma + b n would lie on the line of p, and its quadratic form is (a + k)^2 Q(sigma) > 0. So a lift through linkCover moves by less than 1 (exists_cone_lift_vec, linkCover_add_one). This covers the case where the half-leaf ends at p, with no case distinction."
+  },
+  {
+   "title": "Read a path [E(S r), T r] of e(L) in the charts of M with exists_chart_path",
+   "body": "GX.LeafSinkLight.exists_chart_path: for an HS-isomorphism phi near x and continuous S, T with 0 < T < pi, near every r one chart of A reads phi.symm (conePt Delta (S r) (T r)) as g . arcPt p (w (S r)) (T r). mem_regPiece_conePt gives the regular piece of such a point."
+  },
+  {
+   "title": "LeafNotTrapped.antipodal A and SingularHSStructure.neg A are equal by rfl",
+   "body": "GX.LeafSinkLight.antipodal_eq_neg. So a statement on the future half-leaves at a point over bdPlus gives the past one over bdMinus: use IsApexLink.neg and GammaLinkCircle.linkType_degree_neg (Lorentz/ThierryCrunch) with isoFutLeafRel_antipodal, regDeSitter_antipodal and regPiece_bdPlus_antipodal."
+  }
+ ],
+ "docstrings_to_update": [
+  "GX/BBS/HSLeafEndsRegular.lean SCOPE (a) (« What is left of bbscor:Lclosed »): for the light-like points of degree 2 and the photons with trivial holonomy delta^k, k >= 1, the local statement near the point is now future_sink / past_sink. The passage from it to a half-leaf that accumulates at the point is futureEnd_of_sink and its three companions in HSLeafSink. What remains there is the space-like points of degree 2, the assembly for a region and the circle of SCOPE (d)."
+ ],
+ "notes": "Not imported: the files of the two other closers; the statement 'sink => end' is left to T-bbs-leaf-sink-btz, and the property is written in full in the form of the block, with the disjunction 'z = x or z in A.regPiece .bdPlus' as last conjunct. A copy with GXScaffold replaced by GX (and `open GX` dropped) compiles with -DwarningAsError=true. exists_nhds_core says which alternative holds (x iff isoField eps sigma = p). OQ-176, OQ-179 and the sign of l.2168-2169 are not touched. After audit round 1: the five file edits applied; the finding, the kb entry on degree 1 and the remark on N64 dropped. ReadsLeaf is kept beside LeafSink.IsLeafRay (one sentence added to its docstring): IsLeafRay asks for injectivity as a field, and here there is no gauge from which to read it; ReadsLeaf.injOn proves it from the convergence. HSLeafSink is therefore not imported, and the four consequences are not in the file."
+}

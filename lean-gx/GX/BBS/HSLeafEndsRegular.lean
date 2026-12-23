@@ -66,15 +66,19 @@ every de Sitter region (SCOPE (a)). 0 `sorry`, standard axioms only.
 
 ## SCOPE (disclosed)
 
-* **(a) What is left of `bbscor:Lclosed`**: the half-leaves with a singular point in their closure
-  (the others are done, `futureEnd_of_leaf`, `pastEnd_of_leaf`), and the circle of (d). For
-  `Σ` positive and causal (l.1862), by the paper's own lists (l.1866–1890, l.2027–2032), the singular
-  points in question are, in `T`:
-  the BTZ-like points (the first alternative of l.2048–2049, not reached here), and the space-like
-  points of degree `2`, through which the paper continues the leaf (l.2027–2028) while
-  `A.IsoFutLeafRel` stops. On the frontier: the extreme BTZ-like points (l.2052) and the light-like
-  points of degree `2` on the circles of photons. Also the points of `A.sing` whose link has trivial
-  holonomy, which `A.sing` allows.
+* **(a) What is left of `bbscor:Lclosed`.** The half-leaves with no singular point in their closure are
+  done here (`futureEnd_of_leaf`, `pastEnd_of_leaf`). For a half-leaf with a singular point `x` in its
+  closure, the local statement (it converges to `x`, or its direction is excluded) is proved in later files
+  at the BTZ-like points (the first alternative of l.2048–2049; `GX.BBS.HSLeafSink`), at the extreme
+  BTZ-like points (l.2052; `GX.BBS.HSLeafSinkExtreme`), and at the light-like points of degree `≥ 2` and the
+  points over `∂ℍ²±` whose link has trivial holonomy, which `A.sing` allows (`GX.BBS.HSLeafSinkLight`); the
+  passage to a half-leaf is `GX.LeafSink.futureEnd_of_sink`, `notMem_closure_past_of_sink` and their
+  duals, applied in the first two files and not in the third. A cuspidal point has no de Sitter point near it. Left, for
+  `Σ` positive and causal (l.1862): the space-like points of degree `2`, those with trivial holonomy
+  included, through which the paper continues the leaf (l.2027–2028) while `A.IsoFutLeafRel` stops; the
+  assembly for a region, that is, that each half-leaf does end at one of the points above; and the circle
+  of (d). That causality excludes a Misner point is proved in the
+  library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`).
 * **(b) Half-leaves.** The statements are about the two half-leaves of each point `p`, not about a
   parametrisation of the whole leaf by `ℝ`.
 * **(c) Limit sets.** `limitSet` is taken in `Σ` along the order of the half-leaf; l.2042–2043 use

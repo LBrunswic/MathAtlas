@@ -1070,3 +1070,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1065](entries/1065-isofutarc-hides-its-curve-to-compute-a-h.md) | pattern | IsoFutArc hides its curve: to compute a half-leaf, keep the chart reading of the ray |
 | [1066](entries/1066-the-gauge-at-a-light-like-apex-is-leafsi.md) | pattern | The gauge at a light-like apex is LeafSinkExtreme.lightGauge p y = B(ŷ, p), not dsGauge |
 | [1067](entries/1067-injectivity-of-the-developing-map-of-a-l.md) | pattern | Injectivity of the developing map of a link from « no opposite direction is developed » |
+| [1068](entries/1068-a-curve-read-in-the-charts-as-g-isocurve.md) | pattern | A curve read in the charts as g · isoCurve ε σ r is a whole future half-leaf: LeafSinkLight.ReadsLeaf.futureEnd |
+| [1069](entries/1069-at-a-light-like-p-the-direction-along-a.md) | pattern | At a light-like p the direction along a future half-leaf of dS² never becomes opposite to the initial one, so the half-leaf lifts to 𝔢(L) |
+| [1070](entries/1070-read-a-path-e-s-r-t-r-of-l-in-the-charts.md) | pattern | Read a path [E (S r), T r] of 𝔢(L) in the charts of M with LeafSinkLight.exists_chart_path |
