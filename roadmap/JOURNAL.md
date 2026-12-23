@@ -2964,3 +2964,16 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 957204dc, ledgers 8dc01aa1
 - wall time: 15:01–16:02; agents in parallel: 3
 - next: T-bbs-cycle-return, T-bbs-ext-leaf-product, T-bbs-cauchy-printed
+
+## 2026-12-23 17:10 · wave of 3 · T-bbs-cauchy-printed, T-bbs-cycle-return, T-bbs-ext-leaf-product
+- T-bbs-cauchy-printed: closed; two independent audits (minor, minor, exact pairs applied). bbsdef:space_like_surface_cauchy_surface and bbsdef:singular_ads_spacetime_globally go to bucket A: closure of bbs 32 of 68. The caveat on the eight rows of § 6.5 falls in the setting of § 6: the judgement noted for the author on 2026-12-23 (wave of T-bbs-curation-debts) has no object any more.
+- T-bbs-cycle-return: closed; audit minor (round 1, exact pairs applied). The auditor compiled T-bbs-tachyon-cycle-positive from it (probe_cycle_positive), and the clause it lacks for T-bbs-ds-turn-tachyon when several tachyons lie on one leaf (probe_spreads): both in its AUDIT-1.json, to be audited in the consumers' files.
+- T-bbs-ext-leaf-product: closed; audit minor (round 1, exact pairs applied). Two probes for its consumers in its AUDIT-1.json (probe_circle, probe_disc). bbscor:de_sitter_region_homeomorphic stays partial: « no closed continued leaf » is not printed.
+- one slip: the closer of T-bbs-cauchy-printed started its last lake build beside another; the lean-gx gate rebuilt everything and is green.
+- new target: T-bbs-inextensible-curves (a proof of an auditor, checked by a second one, to bring into the library).
+- archived: papers/bbs/references/btz1992 (arXiv:hep-th/9204099v3), so T-bbs-ads-btz-metric can go.
+- promoted: T-bbs-tachyon-cycle-positive, T-bbs-ds-side-tachyon, T-bbs-ads-btz-metric, T-bbs-inextensible-curves.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, papers-check ✓; hub: gate-tests RED: test_no_model_in_gates runs the whole gate and met the ledger of papers/ers-predictability out of date (leased by /ett-programme); the papers-check of the same run, later, passed.
+- commits: 503b0f86, ledgers b71d1a70
+- wall time: 16:05–17:10; agents in parallel: 3
+- next: T-bbs-tachyon-cycle-positive, T-bbs-ds-side-tachyon, T-bbs-ads-btz-metric
