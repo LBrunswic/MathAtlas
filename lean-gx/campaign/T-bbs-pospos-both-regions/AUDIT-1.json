@@ -1,0 +1,34 @@
+{
+  "target": "T-bbs-pospos-both-regions",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:pospos",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Partial and unmarked, as dispatched. (1)-(3) are the roadmap block's statements, for every ζ > 0 and every l, with no other hypothesis. (a) dsRegions and hypRegions are the sets of connectedComponentIn of dsPart and hypPart; dsRegions_eq is a set equality with DI ≠ DJ (probe: ncard = 2), and hypRegions_eq gives the singleton {H_b} for each b, H_b not empty, b = true being hypPlus (future). (b) DIHomeo and DJHomeo are homeomorphisms of regionOpens onto DIOpens and DJOpens, whose carriers are DI and DJ by rfl; source and target univ; SingularHSStructure.IsIso holds for them and, by IsIso.symm, for their inverses (probe). They are ι₁ and Tsym ∘ ι₁ = ι₂ by rfl. (c) HbAnnulus is a Homeomorph from the subtype of S₂Space, whose topology is that of Causal.Gluing, to Circle × ℝ; it transports to hypPart b (probe). (d) qPhoton b = ι₁ (k [photonPt b]) by rfl, photonPt = ±B_{ζ/2} u₀ = ±(1, 1/cosh(ζ/2), tanh(ζ/2)); read in bdPlus for true and bdMinus for false; both closures are proved for q±, and for T q± with DJ; S₂.sing = ∅, so they are regular, and mem_photonPart puts them in the photon part. (e) The instance is at the closed terms ζ = 1, l = -1, with explicit points of the four regions and explicit photon coordinates. « Adjacent » (l.2059) is not claimed and the sign of the « negative way » (l.2169) is left undecided. The TeX citations l.2059, l.2162-2164 and l.2169 are right."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0, no output. #print axioms on every theorem and def of the file: at most propext, Classical.choice, Quot.sound. A copy with the namespace renamed to GX.PosposBothRegions also typechecks. scripts/causal_import_gate.py: ok. lake build not run (dispatch)."
+  },
+  "scope": "The closer's two paths only. The other untracked lean-gx files (HSPosposBothComplete, HSPosposLeafCover and their campaign directories) are other targets of this wave; the untracked lean-egf files are another loop's.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposBothRegions.lean:68-70 (SCOPE (d)); lean-gx/campaign/T-bbs-pospos-both-regions/REPORT.json, first row of hypotheses",
+      "what": "The remark cuts in one de Sitter component (« one of these de Sitter components $T$ », l.2165), while S₂ is cut in both, by DEC-297. SCOPE (d) says only that the quoted surface is the torus before surgery and never states this difference; the REPORT enters « the surgery in each de Sitter component (DEC-297) » in its `paper` column as « carried », though the paper does not say it.",
+      "fix": "Add to SCOPE (d) that the printed surgery is in one component (l.2165-2167) and that S₂ has it in both by DEC-297; in the REPORT, attribute the row to DEC-297 as a reading instead of to the paper."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-pospos-both-regions/REPORT.json, notes",
+      "what": "The notes name DIOpens and DJOpens as the names shared with GX.PosposBothCausal, but nonempty_O is shared too (HSPosposBothCausal.lean:131, HSPosposBothRegions.lean:168). A file opening both namespaces, as T-bbs-pospos-both-assembly may, gets an ambiguity on it as well.",
+      "fix": "Add nonempty_O to the note, or make the lemma private at graduation."
+    }
+  ]
+}
