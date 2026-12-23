@@ -101,7 +101,7 @@ l.1075–1087. No label is marked here. 0 `sorry`, standard axioms only.
   singular point is not covered.
 * **(c) Not here.** l.1043–1045 (connectedness, light-like boundary); the time `t` of l.1080: what
   replaces it is `Q` of the developed value, which does not increase along a causal curve in the closed
-  cone (`IsReadCurve.valQ_step`); the « Moreover » of l.1069–1070; `⊇` in (1) and (2) for `κ ≠ −1`.
+  cone (`IsReadCurve.valQ_step`); the « Moreover » of l.1069–1070 (`GX.BBS.CTCOwn`); `⊇` in (1) and (2) for `κ ≠ −1`.
 * **(d) Instances.** In `exists_misner_own` the closed curve avoids the rays over `𝒮`. No closed own
   curve which meets such a ray is built, here or in `GX.BBS.CTCSingular`.
 

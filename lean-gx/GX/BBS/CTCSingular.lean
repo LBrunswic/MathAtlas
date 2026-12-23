@@ -78,7 +78,7 @@ Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imports the stric
   and a fast increasing `r` would give an extended closed curve on every `Σ` with a regular point
   of `ℍ⁺` (N18 § 1), and the regular case would fail at a time-like line.
 * **(c) Not here.** The curves through the vertex (`GX.BBS.VertexOwnFutures`); the « Moreover » (CTCVertex,
-  CTCOnlyIf); an instance of an extended *closed* causal curve through `𝒮` (none is built; the
+  CTCOnlyIf; through the rays over `𝒮`, `κ = −1`, `GX.BBS.CTCOwn`); an instance of an extended *closed* causal curve through `𝒮` (none is built; the
   instance through `𝒮` is a non-closed extended causal curve). The singular branch of the « only
   if » (`isExtClosedCausalCurve_dir_of_meets_ray`, and that case of `hasExtCCC_of_isClosedCurve`)
   has no witness: the library builds no closed causal curve of `e(Σ)` entering a ray over `𝒮`

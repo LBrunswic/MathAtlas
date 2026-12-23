@@ -135,7 +135,7 @@ the strict `GX.BBS.HSSuspension` (`𝔢(L)`, singular HS-structures) and the sca
   makes `𝔢(L)` non-causal.
 * **(f) Not in this file:** that the Misner curve is time-like (`GX.GammaLinkCircle.DevData.hasCTC_of_misner`); that every neighbourhood of a
   Misner point of a singular HS-structure contains a closed time-like curve (l.1059–1060; `GX.MisnerNear.exists_ctc_near`); the AdS side
-  (`bbslem:CTC`, `e(Σ)`, l.1066–1101; in part in `GX.BBS.CTCVertex` and `GX.BBS.CTCOnlyIf`).
+  (`bbslem:CTC`, `e(Σ)`, l.1066–1101; `GX.BBS.CTCOwn`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `ca2ad78`
 through `GX.BBS.IPm`.

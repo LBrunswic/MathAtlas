@@ -1,0 +1,147 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ds-annulus-normal-form",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "(none: research target; first step towards bbslem:surgery_key)",
+   "tex_lines": [
+    2964,
+    2976
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.AnnulusNormalForm.annulus_normal_form",
+    "GX.AnnulusNormalForm.hasNormalForm_of_hyps",
+    "GX.AnnulusNormalForm.HasNormalForm",
+    "GX.AnnulusNormalForm.IsAnnulusForm",
+    "GX.AnnulusNormalForm.exists_form",
+    "GX.AnnulusNormalForm.exists_other_circle",
+    "GX.AnnulusNormalForm.IsAnnulusForm.reads_open",
+    "GX.AnnulusNormalForm.IsAnnulusForm.closure_eq",
+    "GX.AnnulusNormalForm.labelPt",
+    "GX.AnnulusNormalForm.labelPt_spec",
+    "GX.AnnulusNormalForm.eq_labelPt",
+    "GX.AnnulusNormalForm.labelPt_sides",
+    "GX.AnnulusNormalForm.labelPt_apply",
+    "GX.AnnulusNormalForm.exists_param",
+    "GX.AnnulusNormalForm.holonomy_sign",
+    "GX.AnnulusNormalForm.instance_hs2",
+    "GX.AnnulusNormalForm.instance_elliptic",
+    "GX.AnnulusNormalForm.instance_lightlike"
+   ],
+   "clauses": [
+    {
+     "clause": "D is a homeomorphism of R",
+     "carried_by": "HasNormalForm: IsHomeomorph D, for every pair"
+    },
+    {
+     "clause": "f its holonomy",
+     "carried_by": "HasNormalForm: exactly one f in GTilde with D(a+1) = f(D a); the rest is for that f"
+    },
+    {
+     "clause": "a sign eps",
+     "carried_by": "leafSign b = 1 for b = true, -1 for b = false (= -turnSign b, leafSign_eq)"
+    },
+    {
+     "clause": "Psi from W onto T, continuous, a local homeomorphism",
+     "carried_by": "IsAnnulusForm.homeo (as a map strip -> T), surjOn"
+    },
+    {
+     "clause": "ends E(D^-1 x) and E(D^-1 y)",
+     "carried_by": "IsAnnulusForm.leaf, leaf_neg; leaf gives also the end of the eps-leaf on the other circle, E'(D^-1 x); order: y increases towards the end of sign b"
+    },
+    {
+     "clause": "Psi w = Psi w' iff w' = (f^n x, f^n y)",
+     "carried_by": "IsAnnulusForm.eq_iff, on the closed strip"
+    },
+    {
+     "clause": "e o Psi = G . pt",
+     "carried_by": "IsAnnulusForm.reads_open, for w' in a full neighbourhood; reads on the closed strip"
+    },
+    {
+     "clause": "the closed form",
+     "carried_by": "IsAnnulusForm.homeo_closed (local homeomorphism closedStrip -> closure T), surjOn_closed, side, side', eq_iff, reads; closure T = T u Z u Z' in HasNormalForm"
+    }
+   ],
+   "hypotheses": [
+    {
+     "paper": "compact singular HS-surface, no photon of degree >= 4, T a de Sitter region without singular point nor closed causal curve, no isolated photon in frontier T, Z a circle of photons of sign b beside T, every pair (E, D)",
+     "here": "carried",
+     "note": "exists_form asks instead DeSitterSide.Hyps for the two circles Z, b and Z', !b; the clause on isolated photons is then not needed. All satisfied at once in instance_hs2, instance_elliptic, instance_lightlike, both b"
+    },
+    {
+     "paper": "no singular point in closure T, for the closed form (roadmap)",
+     "here": "weakened",
+     "note": "not used. At a singular point of a circle A has no chart, so reads is empty there; continuity, local homeomorphism, equivalence and sides hold. instance_lightlike has a singular point on each circle"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "differences_from_the_target_title": [
+  "Stronger: the closed form holds with light-like points on the circles; Psi is a local homeomorphism of the closed strip onto closure T; the second circle is given with a pair (E', D) that has the same D, and is proved to exist.",
+  "instance_elliptic: the holonomy is not computed. By hand it is conjugate to x ↦ x + θ/2π, of real angle θ (GX.GTilde.angle) equal to the cone angle, elliptic, or central if θ ∈ 2πℤ; the real angle that is twice the cone angle is that of the link of the cone point. Left to T-bbs-ds-annulus-iso.",
+  "The sides y = x and y = x - 1 are covered by E o D^-1 and E' o D^-1, D a homeomorphism; stated as Psi(D a, D a) = E a, Psi(D a, D a - 1) = E' a."
+ ],
+ "tried_to_break": [
+  "By hand, HS2, b = true: pt(x, y) = (cos pi(x-y), cos pi(x+y), sin pi(x+y)), f = delta, pt(x+1, y+1) = pt(x, y); y -> x gives the future photon bdAngle x, y -> x-1 the past photon -bdAngle x. b = false: the opposite point. The formulas are compiled (labelPt_spec, labelPt_sides), and the pair with D = id and f = delta (instance_hs2).",
+  "By hand, f x < x + 1 (elliptic, cone angle < 2 pi): y and f y are both in the window ]x-1, x[ for some (x, y), so two different points of T have the same two ends on Z. The title is not refuted, because eq_iff is on the labels and not on the ends; but the ends do not determine the point, so the consumer must use Psi and not the ends. Argued, not compiled; SCOPE (c).",
+  "The continuity in the leaf parameter, announced as the riskiest step, is not a limit argument: one lift beta on the plane R^2 (simply connected), and the property « one element reads both labels » is locally constant there."
+ ],
+ "left": "Nothing of the title. Not stated: that Psi is a covering map; uniqueness of Psi; the end of the (-eps)-leaf on Z' (by hand E'(D^-1(y + 1)); for T-bbs-ds-annulus-iso it is not needed).",
+ "for_the_next_target": "T-bbs-ds-annulus-iso: from IsAnnulusForm for (A, T) and (A', T') and f' = g f g^-1, the map w -> (g x, g y) preserves the strips (apply_mem_strip) and carries eq_iff to eq_iff; phi exists because Psi restricted to closedStrip is a surjective local homeomorphism, hence a quotient map; in the charts labelPt_apply gives phi = G' lor(g) G^-1. The signs b must be the same on the two sides.",
+ "extra_decls": [
+  "GX.AnnulusNormalForm.apply_sub_one",
+  "GX.AnnulusNormalForm.apply_mem_strip",
+  "GX.AnnulusNormalForm.eq_of_isoField",
+  "GX.AnnulusNormalForm.eq_of_eventually_futPt",
+  "GX.AnnulusNormalForm.convex_strip",
+  "GX.AnnulusNormalForm.closedStrip_subset_closure",
+  "GX.AnnulusNormalForm.Param",
+  "GX.AnnulusNormalForm.Param.isOpenEmbedding_labels",
+  "GX.AnnulusNormalForm.Ends",
+  "GX.AnnulusNormalForm.exists_ends",
+  "GX.AnnulusNormalForm.near_top",
+  "GX.AnnulusNormalForm.near_bot",
+  "GX.AnnulusNormalForm.form_core",
+  "GX.AnnulusNormalForm.IsAnnulusForm.of_signed",
+  "GX.AnnulusNormalForm.nonisolated_of_closure",
+  "GX.AnnulusFullTurn.LeafPath.exists_reparam"
+ ],
+ "checks": [
+  "lake env lean -DwarningAsError=true: clean",
+  "copy renamed by the rules of grad29.py, compiled outside the repository: clean; #print axioms on the six main theorems: propext, Classical.choice, Quot.sound"
+ ],
+ "kb_proposals": [
+  {
+   "title": "A de Sitter annulus is the strip x − 1 < y < x modulo its holonomy: AnnulusNormalForm.annulus_normal_form, exists_form",
+   "body": "HasNormalForm A T Z b gives, for every de Sitter-side pair (E, D), a map Ψ from the closed strip onto closure T: a local homeomorphism, Ψ w = Ψ w' iff w' = (fⁿ x, fⁿ y), read in every chart as G • labelPt b. Light-like points on the circles are allowed. The two ends on Z do not determine the point when the cone angle is < 2π: use the labels (x, y), not the ends. labelPt_apply says that g ∈ G̃ acts on the labels as lor g on HS²."
+  },
+  {
+   "title": "To choose the end of the other leaf continuously for all the leaves at once, lift on the plane of parameters, then fix the branch by a locally constant property: AnnulusNormalForm.exists_param",
+   "body": "The plane (a, s) ↦ T is simply connected, so the end map lifts to one β. « One G reads both labels at (a, s) » is locally constant in (a, s), so D β − D a is never an integer and stays in one unit window; comparing limits on one leaf shows that the branch is the one that tends to a. No continuity in a has to be proved by limits."
+  },
+  {
+   "title": "To extend a reading by one element to the boundary of a set, take a convex neighbourhood in the parameters: AnnulusNormalForm.reads_closedStrip",
+   "body": "On ball ∩ strip, which is preconnected, the element G is locally constant (IsPreconnected.induction₂' with uniqueness of G), hence constant; then e ∘ Ψ = G • pt passes to the limit by continuity of Ψ within the closed strip. No development at the boundary photon is needed."
+  }
+ ],
+ "strict_docstrings_out_of_date": [
+  {
+   "file": "GX/BBS/HSDeSitterSideFullTurn.lean",
+   "where": "SCOPE (g)",
+   "old": "* **(g)** In `leaf_turn` the image of `D ∘ β` is found from its limits at the two ends. The developing map of the universal cover of `T` (l.2107) is not constructed, nor `W` (l.2110).",
+   "new": "* **(g)** In `leaf_turn` the image of `D ∘ β` is found from its limits at the two ends. The developing map of the universal cover of `T` (l.2107) is not constructed, nor `W` (l.2110). Under the hypotheses of `full_turn`, `T` is a quotient of the strip `{x − 1 < y < x}` of the labels: `GX.AnnulusNormalForm.annulus_normal_form`.",
+   "note": "optional pointer; the old sentence stays true of the file"
+  }
+ ],
+ "notes": "No strict file touched, no commit. The public names of the namespace are generic (strip, Param, Ends, labels, reads_strip) but live in GX.AnnulusNormalForm; one lemma is _root_.GX.AnnulusFullTurn.LeafPath.exists_reparam."
+}

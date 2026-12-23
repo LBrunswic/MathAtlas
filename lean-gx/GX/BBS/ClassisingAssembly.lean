@@ -21,11 +21,10 @@ record), DEC-255 (the curves of record)), on `T-bbs-futpast-converse`, `T-bbs-fu
   the counts (`GX.SingularChartStructure.chron_count_ball`), the clauses of
   `GX.GammaLinkCircle.DevData.bbsprop_classising_line` one by one, and the Misner CTC clause
   (`GX.SingularChartStructure.bbsprop_classising_ball`; the line-type form
-  `GX.SingularChartStructure.HasLineType.bbsprop_classising`). Until now they were stated in the
-  local model only. The row stays partial: the vertex half for `M`'s curves of record (scaffold
-  `GXScaffold.BBS.InteractionClauseOpen`, T-bbs-vertex-germ-rigidity-general), the link half
-  (`GXScaffold.BBS.HSClassification`'s curation, OQ-135, DEC-229), « bounded by light-like
-  geodesics » and the annulus × ℝ of l.1049–1052.
+  `GX.SingularChartStructure.HasLineType.bbsprop_classising`). The
+  proposition in one theorem, for a singular line, is
+  `GX.SingularChartStructure.IsSingularLine.bbsprop_classising_printed`
+  (`GX.BBS.ClassisingPrinted`, where the label is marked).
 
 > It is easy to see that the local future of $x$ in $e(\Sigma_{x})$, which is locally isometric to
 > $M$, is the open domain $e(\HH^+_{x}) \subset e(\Sigma_{x})$. (l.1040–1041)
@@ -75,9 +74,11 @@ record), DEC-255 (the curves of record)), on `T-bbs-futpast-converse`, `T-bbs-fu
 * **(a) The reading of « local future ».** The clauses are proved in the neighbourhoods `U_ε` of a
   local model, `ε ≤ ε₀` with `ε₀` given by the theorem, a basis at `x`; other neighbourhoods are
   not claimed (in a general `U` the local future can have more components).
-* **(b) Not here.** The vertex half of `bbsprop:classising` for `M`'s curves of record (scaffold
-  `InteractionClauseOpen`), the link half (OQ-135), « bounded by light-like geodesics » (l.1045),
-  the annulus × ℝ (l.1049–1052), the occurrence of each type (DEC-229 (c)).
+* **(b) Not here.** l.1040–1042 at an interaction, for `M`'s curves of record (scaffold
+  `InteractionClauseOpen`), « bounded by light-like geodesics » (l.1045) and the annulus × ℝ
+  (l.1049–1052), which are not in l.531–546. The types along a singular line, the
+  characterisations by « no future » and « no past », and the occurrence of each type are in
+  `GX.BBS.ClassisingPrinted`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through
 `GX.BBS.HSModel`.

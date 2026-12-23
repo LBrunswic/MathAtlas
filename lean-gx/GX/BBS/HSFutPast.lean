@@ -10,10 +10,10 @@ types `GX.LinkType`, `GX.LineType`, the classification `GX.GammaLinkCircle.HasTy
 a Misner `𝔢(L)`) and `GX.BBS.HSPositiveMass` (the charts of `𝔢(L)` on the covering,
 `GX.GammaLinkCircle.DevData.chart_eq`).
 
-* `bbsprop:classising` — `colI_v1.tex:531` — partial (unmarked: its link half is
-  HSClassification's, unmarked; here its causal clauses are proved at the HS level, the AdS
-  reduction « the local future of `x` is `e(ℍ⁺_x)` », l.1040–1042, being the reading of record of
-  the target and not formalized): the assembly
+* `bbsprop:classising` — `colI_v1.tex:531` — partial (the label is marked in
+  `GX.BBS.ClassisingPrinted`; its link half is in `GX.BBS.HSClassification`; here its causal clauses
+  are proved at the HS level; « the local future of `x` is `e(ℍ⁺_x)` », l.1040–1042, is in
+  `GX.BBS.FutPast` and `GX.BBS.FutPastConverseAll`): the assembly
   `GX.GammaLinkCircle.DevData.bbsprop_classising_futpast`; the counts
   `GX.GammaLinkCircle.DevData.hypPart_count` (`ℍ⁺(𝔢(L))` has `t.futureCount`, `ℍ⁻(𝔢(L))`
   `t.pastCount` components, `GX.LinkType.futureCount`, `GX.LineType.futureCount`); the
@@ -75,15 +75,15 @@ a Misner `𝔢(L)`) and `GX.BBS.HSPositiveMass` (the charts of `𝔢(L)` on the 
 | future BTZ-like, extreme or not: « no future, only one past component » (l.1048–1049) | ✓ (the past one is open, nonempty, connected); its AdS description (l.1049–1052): SCOPE (b) |
 | degree `k ≥ 4`: « `k/2` components », « the local past as well » (l.1053–1055) | ✓ exactly `k/2` (`Fin (k/2)`), so not connected; also for `trivialHolonomy k` (outside the printed list) |
 | Misner: « no future, and no past » (l.1059) | ✓; its CCC: `hasCCC_iff_misner` (HSCausal) |
-| « characterized by [...] space-like, but has no future » (l.538, l.539) | ✗ refuted as a characterization (an iff): Misner lines are space-like with no future too (`hypPart_true_eq_empty_iff`, `exists_spacelike_noFuture_misner`); corrected: space-like with no future but a past |
+| « characterized by [...] space-like, but has no future » (l.538, l.539) | ⚠ taken alone, as an iff, it does not hold: Misner lines are space-like with no future too (`hypPart_true_eq_empty_iff`, `exists_spacelike_noFuture_misner`); corrected, of record DEC-332 (b): space-like with no future but a past |
 | light-like `p`: `i^±` (l.828–833) | ⚠ the corrected arcs `i^± ∖ T` (DEC-218 (b)); the printed `i⁻` would put the tangent directions on the past side (`exists_mem_iMinus_segment_not_hypMinus`) |
 | time-like `i^±` (l.838) | ✓ DEC-218 (a); not used: at a time-like `p` the count uses the apex |
 
 ## SCOPE (disclosed)
 
 * **(a) The AdS level.** The proposition is about singular lines of AdS spacetimes; their local
-  future is `e(ℍ⁺_x)` by l.1040–1042 (« easy to see »), which needs the AdS suspension `e(Σ)`
-  (layer L3b, not built). Here the clauses are the components of `ℍ^±(𝔢(L))`, the reading of
+  future is `e(ℍ⁺_x)` by l.1040–1042 (« easy to see »), which is not in this file: `GX.BBS.FutPast`
+  and `GX.BBS.FutPastConverseAll`. Here the clauses are the components of `ℍ^±(𝔢(L))`, the reading of
   record of the target. The singular lines' types are those of HSClassification
   (`LinkType.toLine`, DEC-229 (a)–(d)).
 * **(b) Not formalized here:** that the time-like `ℍ^±(𝔢(L))` is open at the apex (it is open off

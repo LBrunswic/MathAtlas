@@ -1,0 +1,282 @@
+{
+ "target": "T-bbs-ctc-own",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The three printed clauses are in one theorem, with no hidden hypothesis, and the length is a real Lorentzian length. The findings are on wordings only.",
+ "row_verdict": "MARK, bucket A, under DEC-331 and the new row on « length » (DEC-333 here). The mark is not to be put before that row is recorded: DEC-256 (b) alone reads the word « length » away.",
+ "further_round_needed": false,
+ "further_round_reason": "No declaration changes: every pair is on a docstring, the REPORT, the curation, the roadmap or a register.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "wording_note": "Yes, if applied exactly as written: lean_edits, report_edits, graduation (with the import in lean-gx/GX.lean), then master_text. If the number DEC-333 changes, replace it everywhere (lean_edits 1, 4, 5; report_edits 2, 3, 4; master_text 1 to 6); the sha256 after are then others. A text changed otherwise needs a reader.",
+ "sha256": {
+  "file": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean",
+  "before": "4a2ee4b050c1299648487e734b9cf0a38cdb25eb65143046c109254cca7e8826",
+  "REPORT_before": "17b50b6dbd9b967352ae0b2d5f9748ba12779b8b2efc6f8e23b10f23707430da",
+  "after_lean_edits": "77efcf8987081857b1e30f46d948a2b06d1687998a054ba18142c4e6f75bca00",
+  "REPORT_after": "82a97cdd96f1c5e64c68234ec0d721c37927c61cf5f5987f38b5344102610c81"
+ },
+ "before_reading_the_file": {
+  "clauses": [
+   "H: Σ a singular HS-surface (l.1068); nothing on compactness, orientation or causality",
+   "C1: if e(Σ) contains a closed causal curve, the de Sitter region of Σ contains one (l.1068–1069)",
+   "C2: the converse",
+   "C3: if so, every neighbourhood of the vertex contains, for every ε > 0, a closed causal curve of length < ε (l.1069–1070). « Of arbitrarly small length » is printed beside « every neighborhood », hence it is a second condition"
+  ],
+  "curves": "l.1032–1033: a causal curve of e(Σ) may cross an interaction or a space-like singular line, or go along a time-like or light-like one. No causal curve of Σ itself is defined by the text; l.1097–1098 gets those of Σ by radial projection. « Closed » is not defined; a constant curve has to be excluded or the lemma is empty.",
+  "length": "not defined for causal curves in the whole text. l.1091–1092: the norms of tangent vectors of a Lorentzian surface are multiplied by λ(ε), λ(ε) → 0. So: the integral of √(−g), or any length which such a factor multiplies. The infimum over inscribed geodesic polygons is the usual form for continuous causal curves.",
+  "dilation": "Off the light cone, outside it, the metric of AdS₃ is dρ² + sinh² ρ g_dS; with s = tanh(ρ/2) it is 4/(1 − s²)² (ds² + s² g_dS), conformal to flat space. s ↦ c s is a homothety of the flat metric, so it is conformal, keeps the causal curves and the time orientation, and multiplies lengths by c (1 − s²)/(1 − c² s²) ≤ c for c ≤ 1. The global relation: t₁² + t₂² ≤ 2 t₁ t₂ ⟨û₁, û₂⟩ is homogeneous; the condition polar > −1 is kept for c ≤ 1 and not for c > 1. Over 𝒮 the map is radial and depends on Q only, so it commutes with Γ_p and with every chart change, and the ray of p goes to itself. At the vertex it extends by p₀ ↦ p₀, continuously; closed curves do not go there."
+ },
+ "labels": [
+  {
+   "label": "bbslem:CTC",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No bold label in the file as delivered. With lean_edits 2 the mark is right: every clause is proved in the readings of DEC-253 (a), DEC-331 and DEC-333."
+  }
+ ],
+ "checks": {
+  "a_statement": "IsSingularHSSurface.bbslem_CTC: hypotheses [TopologicalSpace S] [ParacompactSpace S], IsSingularHSSurface S A; gives a B, and for every B with B.toSingular = A and IsLiftedSingularHSSurface S B: C1 and C2 as one iff, C3 for every point of Susp.O, every U ∈ 𝓝 x, every ε > 0, and the iff with HasCCC. LiftedSingularHSStructure.bbslem_CTC: hB only, no paracompactness. Nothing empty: Susp.O is nonempty as soon as S is (exists_misner_ctc_own states it); for S empty all is trivially true, as in the paper.",
+  "b_equivalence": "Fair. In the paper itself a causal curve of Σ is what a causal curve of e(Σ) projects to (l.1097–1098). For curves through 𝒮 the « if » is the definition; disclosed, SCOPE (a). By hand: over dS²(Σ) the extended notion does not depend on the radius. From t₁² + t₂² ≤ 2 t₁ t₂ ⟨û₁, û₂⟩ one has ⟨û₁, û₂⟩ ≥ 1, so the same σ with ρ constant is locally causal, at the points of 𝒮 too, and valQ is continuous there (continuousAt_valQ), so this radius is continuous. This is the « fixed value of t » of l.1098, and it makes the closed radius of DEC-275 (a) no restriction inside dS²(Σ). Not compiled; it would give an intrinsic definition on Σ. The branch through 𝒮 has no instance, disclosed; it does not empty the theorem.",
+  "c_dilation": "kle_dil has the three conditions of kle_neg_one_iff in hypothesis and conclusion; the time sign is proved through w, w′, with X = Y apart. My own test: 40000 random related pairs with Q ≥ 0, no failure, and the length of a chord never increases. continuous_dil: no exception, vertex included, for a lifted singular HS-surface and a choice of ray directions, which exists. IsOwnCurve.dil and IsClosedOwnCurve.dil: own curves of e(dS²(Σ)) to own curves; a closed own curve is always there (mem_suspCone_dsPart).",
+  "d_length": "A Lorentzian length. Sides: KLe-related ends with polar in ]−1, 1], so a distance in [0, π[, 0 for light-like sides. Reverse triangle inequality tested on 20000 related triples, no failure. Refining shortens and the infimum is not trivially small: the whole arc is read in one chart with all pairs related, so it does not turn, and its length is at most arccos of the polar; in a local model with one end q on the line, the distance to q is a well defined function (Γ_p fixes q), of slope ≥ 1 along the causal curve, whatever number of times the arc winds round the line. So ownLength is at least the integral of √(−g) for a differentiable curve, and equal to it by refinement (by hand). The instance of length 1/2 is convincing: all its polygons have this sum. The value 0 of an empty infimum is not used: every closed own causal curve has a polygon (probe_exists_polygon, compiled here), and the statement gives one of length < ε besides. What the bound does not say: a broken light-like curve has length 0, so near a time-like closed curve there are closed causal curves of length 0; the printed clause has the same weakness, and exists_near_vertex, with the directions of the given curve, is what carries the content of l.1089–1095. DEC-256 (b) alone, « every neighbourhood of the vertex »: no longer enough for a bucket-A mark, since the word « length » would not be stated; a curve near the vertex may be long.",
+  "e_instances": "exists_misner_ctc_own: all hypotheses, a vertex, both sides, the conclusion for every ε. exists_elliptic_no_ctc_own: every θ > 0, 𝒮 and dS²(Σ) not empty, neither side. ownLength_poleCurve: not closed, disclosed as a causal curve. None has a closed curve through 𝒮.",
+  "f_disclosure": "The note says: paracompact, κ = −1, the three readings, the « if » through 𝒮, no witness through 𝒮, what is not proved of the length. OQ-193 and DEC-231 untouched.",
+  "g_docstrings": "Every declaration named in the header exists and states what is said of it, apart from the findings. The six replacements of the REPORT: each old string occurs once. No public name starting with not_.",
+  "scope": "git status: for this target only CTCOwn.lean and the campaign directory. HSAnnulusNormalForm.lean and ClassisingPrinted.lean belong to the other two targets, the lean-lorentz and lean-causal paths to other loops.",
+  "auditor_slip": "At 21:32 UTC a chain of commands meant for the copy ran once in the hub: ledger.py build and ledger_curate for papers/bbs with the unchanged sources, and registers/DECISIONS.md copied and moved back with the same content. Only papers/bbs/ledger/dag.pdf had changed; it was put back to the bytes of HEAD. registers and papers/bbs are identical to HEAD (git diff). None of the edits proposed here has been applied in the hub."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true from lean-gx on the scaffold file: no message. Renamed by the two substitutions and the open rules of grad29.py (script read, not run): no message (the rules change nothing in this file). Beside ClassisingPrinted.lean and import GX, as three modules: no name clash. The five strict files with their new docstrings, and the edited CTCOwn.lean: no message. The lake build said by the REPORT was not rerun, as the dispatch asks; its olean exists."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean:68-72",
+   "what": "SCOPE (b) does not say that a broken light-like curve has length 0, so that a small length alone is weak and exists_near_vertex carries the content; nor which curves have no inscribed polygon; nor that l.1091–1092 give the metric meaning of the word",
+   "fix": "lean_edits 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean:59",
+   "what": "the reading of « length » has no row of record: DEC-256 (b) reads the word away. To be recorded before the mark",
+   "fix": "lean_edits 1 and 4, master_text 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean:10-12",
+   "what": "« Not marked by this file » is out of date if the row is marked",
+   "fix": "lean_edits 2 and 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean:74",
+   "what": "f_ε begins at l.1089; l.1088 is empty",
+   "fix": "lean_edits 6"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ctc-own/REPORT.json, kb_proposals",
+   "what": "mul_fst_nonneg_of_causal asks ⟨w, w′⟩ < 0, not ≤ 0; the case of equal distances is done apart in kle_dil",
+   "fix": "report_edits 5, master_text 4"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, evidence of T-bbs-ctc-own",
+   "what": "the check by hand of the dilation leaves out the time sign, the third condition of KLe",
+   "fix": "master_text 6, first pair"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml, bbslem:CTC, first paper_finding",
+   "what": "« l.1088 For any real number ε »: the sentence is at l.1089. Kept word for word as the dispatch asks; the correction is offered apart",
+   "fix": "master_text 2, optional"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean",
+   "old": "DEC-275 (a), DEC-331; `papers",
+   "new": "DEC-275 (a), DEC-331, DEC-333; `papers"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean",
+   "old": "* `bbslem:CTC` — `colI_v1.tex:1066`",
+   "new": "* **`bbslem:CTC`** — `colI_v1.tex:1066`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean",
+   "old": "  lifted `B`). Not marked by this file.",
+   "new": "  lifted `B`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean",
+   "old": "⚠ reading: `ownLength`, SCOPE (b). DEC-256 (b) reads the words as « inside every neighbourhood of the vertex », which is proved too |",
+   "new": "⚠ reading DEC-333: `ownLength` as small as one likes, SCOPE (b), for curves inside the given neighbourhood of the vertex (DEC-256 (b)) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean",
+   "old": "* **(b) The length.** The paper defines no length for a causal curve of `e(Σ)`. Here it is the infimum of\n  the lengths of the inscribed polygons whose sides are causal geodesics of `AdS₃`, read in one chart, or in\n  one local model with one end on the singular line. For a curve without an inscribed polygon the value is\n  `0` by convention, so the theorem also gives the polygon. That a finer polygon is not longer, and that for a\n  differentiable curve the length is the integral of `√(−g)`, are not proved.",
+   "new": "* **(b) The length.** The paper defines no length for a causal curve of `e(Σ)`; its proof multiplies the norms\n  of tangent vectors by `λ(ε)` (l.1091–1092). Here (DEC-333) it is the infimum of the lengths of the inscribed\n  polygons whose sides are causal geodesics of `AdS₃`, read in one chart, or in one local model with one end\n  on the singular line. For a curve without an inscribed polygon the value is `0` by convention, so the theorem\n  also gives the polygon; a curve through the vertex need not have one, and a closed own causal curve always has\n  one (compiled in `campaign/T-bbs-ctc-own/AUDIT-1.json`, `probe_exists_polygon`; not in this file). As every\n  Lorentzian length, it is `0` on a broken light-like curve, so that a small length alone says little of the\n  shape of a curve: `IsClosedOwnCurve.exists_near_vertex` gives it for curves with the directions of a given one.\n  That a finer polygon is not longer, and that for a differentiable curve the length is the integral of\n  `√(−g)`, are not proved."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CTCOwn.lean",
+   "old": "(`f_ε`, l.1088–1095)",
+   "new": "(`f_ε`, l.1089–1095)"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ctc-own/REPORT.json",
+   "old": "\"marked\": false,",
+   "new": "\"marked\": true,"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ctc-own/REPORT.json",
+   "old": "DEC-275 (a), DEC-331). Not marked in the file, as the dispatch asks.\"",
+   "new": "DEC-275 (a), DEC-331, DEC-333). Marked after the audit AUDIT-1, under DEC-333.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ctc-own/REPORT.json",
+   "old": "\"note\": \"ownLength, infimum of the inscribed geodesic polygons; see questions\"",
+   "new": "\"note\": \"ownLength, infimum of the inscribed geodesic polygons (DEC-333); a broken light-like curve has length 0, as for every Lorentzian length\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ctc-own/REPORT.json",
+   "old": "Both forms are proved. The master may extend DEC-256 (b) with this reading.",
+   "new": "Both forms are proved. The reading of record is DEC-333."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ctc-own/REPORT.json",
+   "old": "it comes from two causal vectors w, w′ with ⟨w, w′⟩ ≤ 0 (GX.mul_fst_nonneg_of_causal).",
+   "new": "it comes from two causal vectors w, w′ with ⟨w, w′⟩ < 0 (GX.mul_fst_nonneg_of_causal), the case of equal distances apart."
+  }
+ ],
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once.",
+  "1_decisions": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "\n\n## Open questions\n",
+    "new": "\n| DEC-333 | 2026-12-23 | BBS § 3.6, bbslem:CTC (l.1066–1071), after T-bbs-ctc-own (GX/BBS/CTCOwn.lean); DEC-331 is kept, and DEC-256 (b) is extended: (a) l.1069–1070 print « every neighborhood of the vertex of e(Σ) contains a CCC of arbitrarly small length », and l.1094–1095 « a CCC of arbitrarily short length ». The text defines no length of a causal curve of e(Σ); l.1091–1092 speak of the norms of tangent vectors, multiplied by λ(ε), on a Lorentzian surface. These are facts, read in the text. The choice is that the length of a causal curve of e(Σ) is, of record, Lorentzian, and is GX.LiftedSingularHSStructure.ownLength, at κ = −1: the infimum of the lengths of the inscribed polygons, a side being an arc of the curve read in one cone chart, any two points of the arc related by KLe in the order of the parameters, or read in one local model with one end on the singular line and related to every other point of the arc, and its length being that of the causal geodesic of AdS₃ between its ends, arccos of their polar. For a curve without an inscribed polygon the value 0 is a convention, and the statement of record gives a polygon besides; (b) the clause of l.1069–1070 is, of record: if e(Σ) has a closed causal curve, then for every neighbourhood U of the vertex and every ε > 0 there is one with values in U that has an inscribed polygon of length < ε, so that its length is < ε. DEC-256 (b), « inside every neighbourhood of the vertex », is the part of it that uses no length; it stays the reading for κ ≠ −1; (c) the statement of record is GX.IsSingularHSSurface.bbslem_CTC: Σ a singular HS-surface on a paracompact space (DEC-253 (a)), every B over Σ with GX.IsLiftedSingularHSSurface, κ = −1, the closed causal curves of DEC-331 (a), the de Sitter region of DEC-331 (d); (d) that such a B exists, that for the curves that avoid the singular points of Σ the two sides are those of HasCCC, that the curve near the vertex may be taken with the directions of a given one, that a causal curve of length 1/2 exists, are theorems and not part of this ruling. That a finer polygon is not longer and that for a differentiable curve the length is the integral of √(−g) are not proved. As for any Lorentzian length, a broken light-like curve has length 0; (e) nothing is said of the word « CCC » at l.1116 or at l.2044: OQ-193 is untouched | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds: the text prints a length, and the metric of AdS₃ gives one; the author may reverse it by a later DEC row (session 2026-12-23) |\n\n## Open questions\n"
+   }
+  ],
+  "1_note": "registers.py check accepts the row when it follows DEC-331 as DEC-332 or DEC-332 as DEC-333. The anchor puts it last before « ## Open questions »; if DEC-332 is written with the same anchor, write DEC-332 first.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbslem:CTC\"\nlean_proved_override = \"partial\"\nextra_lean_files = [\"GX/BBS/CTCVertex.lean\",",
+    "new": "label = \"bbslem:CTC\"\nextra_lean_files = [\"GX/BBS/CTCOwn.lean\", \"GX/BBS/CTCVertex.lean\","
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "decls = [\"GX.LiftedSingularHSStructure.exists_isClosedOwnCurve_iff\", \"GX.LiftedSingularHSStructure.IsClosedOwnCurve.mem_suspCone_dsPart\",",
+    "new": "decls = [\"GX.IsSingularHSSurface.bbslem_CTC\", \"GX.LiftedSingularHSStructure.bbslem_CTC\", \"GX.LiftedSingularHSStructure.IsClosedOwnCurve.exists_near_vertex\", \"GX.LiftedSingularHSStructure.exists_isExtClosedCausalCurve_reg_iff\", \"GX.LiftedSingularHSStructure.ownLength\", \"GX.LiftedSingularHSStructure.IsPolygon\", \"GX.LiftedSingularHSStructure.IsChord\", \"GX.LiftedSingularHSStructure.dil\", \"GX.LiftedSingularHSStructure.IsClosedOwnCurve.dil\", \"GX.kle_dil\", \"GX.exists_misner_ctc_own\", \"GX.exists_elliptic_no_ctc_own\", \"GX.ownLength_poleCurve\", \"GX.LiftedSingularHSStructure.exists_isClosedOwnCurve_iff\", \"GX.LiftedSingularHSStructure.IsClosedOwnCurve.mem_suspCone_dsPart\","
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "bucket = \"D\"\nblocked_on = \"T-bbs-ctc-own (planned): the lemma in one theorem for A and the curves of e(Σ) itself (DEC-331). The equivalence is proved for lifted Σ (GX.LiftedSingularHSStructure.exists_isClosedOwnCurve_iff); missing is the « Moreover » (l.1069–1070) when the closed curve of Σ passes through singular points\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 21; flat, any dimension; layer L3b; wave W3. T-bbs-ctc-if (atlas-team, 2026-11-29), audit AUDIT-1 minor (a formalisation remark filed as a finding, a checklist tag; fixed): the « if » half and its « Moreover » for every κ and every lift (bbslem_CTC_if, bbslem_CTC_if_of_toSingular; the paracompact surface form through DEC-253 (a)), under DEC-256 (b); the time-like form (ctc_near_vertex) and the Misner instance of l.1059–1063 at the vertex (exists_misner_ctc_near_vertex). The « only if » half (l.1095–1099) is T-bbs-ctc; partial, unmarked. T-bbs-ctc (atlas-team, 2026-11-29), audits AUDIT-1 major (a false κ > 0 remark about the reflection and a stray bold mark; the Lean right) and AUDIT-2 clean after one fix round: the « only if » half for closed causal curves meeting no singular point (HasRegCCC; DEC-259 (a)), every κ and every lift (bbslem_CTC_onlyIf_reg), so with T-bbs-ctc-if the equivalence in the regular part (bbslem_CTC_iff_reg); instances: no regular CCC at a time-like line, regular CCCs near a Misner vertex. Curves through e(𝒮) and the vertex are T-bbs-ctc-singular; partial, unmarked. T-bbs-interaction-clause (atlas-team, 2026-11-29), audit AUDIT-1 minor (the degenerate instance disclosed, a crossing instance added, a checklist row; fixed): the causal curve of record through interactions, IsCurveV (FutPast's IsCurve plus the vertex clause, DEC-269 (c); IsCurve the former reading, equal off interactions); the vertex half of bbslem:CTC, no closed causal curve through the vertex of e(Σ), every κ (not_isClosedVCurve_vertex, bbslem_CTC_onlyIf_vertex); curves through the rays over 𝒮 stay T-bbs-ctc-singular; partial. T-bbs-ctc-singular (atlas-team, 2026-11-29), audit AUDIT-1 minor (the gap worded; fixed): curves through the singular rays, off the vertex, under DEC-272 (c) amended by DEC-275 (a) (a closed radius): e(Σ) has a closed causal curve avoiding the vertex iff Σ has an extended closed causal curve (hasExtCCC_iff_offVertex), every κ; the « lies in dS » conclusion is proved only for curves meeting no singular ray (hasExtRegCCC_iff_hasCCC); when the curve meets a ray over 𝒮 nothing is shown about dS, and no closed causal curve entering a singular ray is built. The vertex part is T-bbs-ctc-vertex; partial. Curated 2026-12-04 (atlas-team, thirteenth BBS plan): T-bbs-ctc-if (e9f2cb05), T-bbs-ctc (97b2c86c), T-bbs-ctc-line-curves (a73dc975), T-bbs-interaction-clause (fa8ffb34), T-bbs-ctc-singular (87e38f24), every κ (DEC-214), readings DEC-256 (b), DEC-269 (c), DEC-272 (c) amended by DEC-275 (a), DEC-274 (c): the « if » half with its « Moreover », the « only if » half for closed causal curves avoiding the vertex, and no closed curve of record singular only at the vertex. Partial at that date: the closed causal curves through the vertex and the de Sitter conclusion for curves meeting a ray over 𝒮 remained. T-bbs-vertex-own-futures (atlas-team, 2026-12-23), audit AUDIT-1 minor (docstring wordings, fixed): both, for the curves of e(Σ) itself (IsOwnCurve, DEC-331), the vertex and the rays over 𝒮 allowed, Σ a lifted singular HS-surface, every κ: a closed non-constant causal curve meets neither the vertex nor its light cone, so it lies in e(dS²(Σ)), and there is one iff Σ has an extended closed causal curve, whose values are then in dS²(Σ). No closed causal curve that enters a singular ray is built. Still partial, unmarked.\"",
+    "new": "bucket = \"A\"\nnotes = \"Closed, marked under DEC-331 and DEC-333 (GX/BBS/CTCOwn.lean, IsSingularHSSurface.bbslem_CTC): every printed clause, κ = −1, Σ a singular HS-surface on a paracompact space. Readings: a CCC of e(Σ) is not constant, may cross singular rays, and its clause at the vertex is read in e(Σ) itself; a CCC of the de Sitter region of Σ may pass through singular points, and is then a curve that some closed positive radius lifts to a causal curve of e(Σ); « length » is Lorentzian, the infimum over the inscribed polygons of causal geodesics. In full. For every lifted singular HS-surface B over Σ, and there is one: (1) e(Σ) has a closed causal curve iff dS²(Σ) has one. For the curves that avoid the singular points the notion on Σ is, for existence, the intrinsic one (HasCCC, third clause of the theorem); for the others the « if » is the definition, and the « only if » says that a closed causal curve avoids the vertex and its light cone, lies over dS²(Σ), and has a direction that is not constant. (2) If so, every neighbourhood of the vertex contains, for every ε > 0, a closed causal curve of length < ε, and the theorem gives an inscribed polygon of length < ε; from a given closed curve the new one has the same directions (IsClosedOwnCurve.exists_near_vertex). It is the image of the given one by the dilation tanh(ρ/2) ↦ c tanh(ρ/2), ρ the distance to the vertex, which keeps the causal curves, at the singular rays too (kle_dil, IsOwnCurve.dil); the paper goes through the level ρ = ε. Lorentzian lengths are 0 on broken light-like curves, so the bound alone would say little. Not proved: that a finer polygon is not longer, and that for a differentiable curve the length is the integral of √(−g). Instances: a Misner 𝔢(L), both sides hold; an elliptic 𝔢(L) of any cone angle, neither; a causal curve of length 1/2 in e(HS²). No closed causal curve that enters a singular ray is built in the library; the statement does not need one. This says nothing of l.1116 or l.2044 (OQ-193). History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 21; flat, any dimension; layer L3b; wave W3. T-bbs-ctc-if (2026-11-29, e9f2cb05), audit AUDIT-1 minor (a formalisation remark filed as a finding, a checklist tag; fixed): the « if » half and its « Moreover » for the curves of the regular part, every κ and every lift (bbslem_CTC_if, bbslem_CTC_if_of_toSingular; the paracompact form through DEC-253 (a)), under DEC-256 (b); the time-like form (ctc_near_vertex) and the Misner instance of l.1059–1063 at the vertex (exists_misner_ctc_near_vertex). T-bbs-ctc (2026-11-29, 97b2c86c), audits AUDIT-1 major (a false κ > 0 remark about the reflection and a stray bold mark; the Lean right) and AUDIT-2 clean: the « only if » half (l.1097–1100) for closed causal curves that meet no singular point (HasRegCCC; DEC-259 (a)), every κ and every lift (bbslem_CTC_onlyIf_reg), hence the equivalence in the regular part (bbslem_CTC_iff_reg); no regular CCC at a time-like line, regular CCCs near a Misner vertex. T-bbs-ctc-line-curves (2026-11-29, a73dc975; DEC-274 (c)): the curves inside one singular ray. T-bbs-interaction-clause (2026-11-29, fa8ffb34), audit AUDIT-1 minor (the degenerate instance disclosed, a crossing instance added, a checklist row; fixed): the causal curve of record through interactions, IsCurveV (FutPast's IsCurve, the former reading, plus the vertex clause, DEC-269 (c); equal off interactions); no closed curve of record singular only at the vertex passes through it, every κ (not_isClosedVCurve_vertex, bbslem_CTC_onlyIf_vertex). T-bbs-ctc-singular (2026-11-29, 87e38f24), audit AUDIT-1 minor (the gap worded; fixed): the curves through the singular rays, off the vertex, under DEC-272 (c) amended by DEC-275 (a) (a closed radius): e(Σ) has a closed causal curve avoiding the vertex iff Σ has an extended one (hasExtCCC_iff_offVertex), every κ; « lies in dS² » then only for the curves that meet no singular ray (hasExtRegCCC_iff_hasCCC). Curated 2026-12-04 (thirteenth BBS plan), every κ (DEC-214), partial at that date. T-bbs-vertex-own-futures (2026-12-23, efe77424), audit AUDIT-1 minor (docstring wordings, fixed): for the curves of e(Σ) itself (IsOwnCurve, DEC-331), Σ a lifted singular HS-surface, every κ: a closed non-constant causal curve meets neither the vertex nor its light cone, so it lies in e(dS²(Σ)), and there is one iff Σ has an extended closed causal curve, whose values are then in dS²(Σ). T-bbs-ctc-own (2026-12-23), audit AUDIT-1 minor (docstring and REPORT wordings, fixed): the « Moreover » through the singular rays, and the length.\""
+   }
+  ],
+  "2_optional": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "l.1088 « For any real number ε »",
+    "new": "l.1089 « For any real number ε »"
+   }
+  ],
+  "2_note": "Status after the build: strict, closed, bucket A, no blocker, no override. The three paper_findings are not touched by these pairs. The history has no « audit clean » claim for this target: it says AUDIT-1 minor, fixed.",
+  "3_mark": "lean_edits 2 is the mark: **`bbslem:CTC`** at character 580 of the module docstring, inside the 4000 characters that tools/ledger.py scans. There is no other mark to move: CTCVertex, CTCOnlyIf, CTCSingular, InteractionClause and SingularLineCurves have the label without bold and say what they prove; that stays true.",
+  "3_graduation": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.VertexOwnFutures\n",
+    "new": "import GX.BBS.VertexOwnFutures\nimport GX.BBS.CTCOwn\n"
+   }
+  ],
+  "4_kb": [
+   {
+    "title": "To move a causal curve of e(Σ) towards the vertex through the rays over 𝒮, dilate the curve (tanh(ρ/2) ↦ c tanh(ρ/2)): GX.kle_dil and GX.LiftedSingularHSStructure.dil (CTCOwn)",
+    "kind": "pattern",
+    "body": "GX/BBS/CTCOwn.lean. On {Q ≥ 0}, κ = −1, the map v ↦ dilFactor c (Q v) • v keeps KLe (−1) for 0 < c ≤ 1 (GX.kle_dil), and the polar moves to 1 uniformly: 1 − 2c² ≤ P′ (GX.one_sub_le_kPolar_dil). The factor depends on Q only, which SO₀(1,2) keeps, so it defines a map of e(Σ) through valQ, continuous on all of e(Σ) when Σ is a lifted singular HS-surface (continuous_dil), and the clause at a ray point transfers in one local model (exists_devVal_of_scaled after CauchyPrinted.lineClause_in_model). KLe has three conditions at κ = −1 (GX.kle_neg_one_iff). The third, the sign of time, comes from two causal vectors w, w′ with ⟨w, w′⟩ < 0 (GX.mul_fst_nonneg_of_causal); when the two distances are equal ⟨w, w′⟩ may be 0 and the case is done apart. CTCVertex's fEps pushes a curve to a level of ρ and is defined for the curves that avoid 𝒮; the dilation needs no level."
+   },
+   {
+    "title": "Q of the developed value is a continuous function on e(Σ) off the vertex, the rays over 𝒮 included: GX.LiftedSingularHSStructure.continuousAt_valQ",
+    "kind": "pattern",
+    "body": "GX/BBS/CTCOwn.lean. Along a curve ReadAt gives it; as a function on e(Σ), use CauchyPrinted.eventually_devVal_near_gammaP in the local model which defines the direction of the ray, with the neighbourhood kStraightInv ⁻¹' (Q ⁻¹' W): the element of Γ_p does not change Q. exists_devVal gives a developed value of each nearby point which is also an IsRad value."
+   },
+   {
+    "title": "A Lorentzian length for continuous causal curves of e(Σ), κ = −1: IsChord, IsPolygon, ownLength (CTCOwn)",
+    "kind": "pattern",
+    "body": "GX/BBS/CTCOwn.lean (DEC-333). AdS₃ has closed time-like curves, so the length arccos ⟨q s, q t⟩ of a chord bounds the length of the arc only if the arc does not turn: IsChord asks that the whole arc be read in one reading and that its points be KLe-related, all pairs in a chart, or to the end which is on the singular line in a local model. ownLength is an infimum, with the value 0 when there is no inscribed polygon: state IsPolygon with ℓ < ε beside it. A broken light-like curve has length 0, so give the short curve with a property that a zigzag does not have (exists_near_vertex: the directions of a given curve). To bound a length by a sum over a partition that depends on the parameter, use Icc_subset_of_step on « for every ε there is c₀ »; no finite subcover is needed (exists_dil_polygon)."
+   }
+  ],
+  "5_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/CTCVertex.lean",
+    "old": "the κ-layer carries no metric; read as « inside every neighbourhood of the vertex », SCOPE (b) |",
+    "new": "read here as « inside every neighbourhood of the vertex », SCOPE (b); with a Lorentzian length (DEC-333), for `Σ` a lifted singular HS-surface and `κ = −1`: `GX.BBS.CTCOwn` |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCVertex.lean",
+    "old": "A causal curve of\n  `Σ` through singular points of `𝒮` is not defined in the library and is not counted.",
+    "new": "A causal curve of\n  `Σ` through singular points of `𝒮` is not counted here; for these, `κ = −1`, `Σ` a lifted singular\n  HS-surface: `GX.LiftedSingularHSStructure.bbslem_CTC` (`GX.BBS.CTCOwn`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCOnlyIf.lean",
+    "old": "The length statement of the « Moreover » (CTCVertex's reading stands); the",
+    "new": "The length statement of the « Moreover » (`GX.BBS.CTCOwn`, `κ = −1`, `Σ` a lifted\n  singular HS-surface); the"
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCSingular.lean",
+    "old": "the « Moreover » (CTCVertex,\n  CTCOnlyIf);",
+    "new": "the « Moreover » (CTCVertex,\n  CTCOnlyIf; through the rays over `𝒮`, `κ = −1`, `GX.BBS.CTCOwn`);"
+   },
+   {
+    "file": "lean-gx/GX/BBS/VertexOwnFutures.lean",
+    "old": "the « Moreover » of l.1069–1070; `⊇`",
+    "new": "the « Moreover » of l.1069–1070 (`GX.BBS.CTCOwn`); `⊇`"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSCausal.lean",
+    "old": "(`bbslem:CTC`, `e(Σ)`, l.1066–1101; in part in `GX.BBS.CTCVertex` and `GX.BBS.CTCOnlyIf`).",
+    "new": "(`bbslem:CTC`, `e(Σ)`, l.1066–1101; `GX.BBS.CTCOwn`)."
+   }
+  ],
+  "5_note": "The six of the REPORT; the first names DEC-333, the fifth is shorter, so that the SCOPE of VertexOwnFutures.lean stays within the 8000 characters tools/ledger.py reads.",
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "with x = t₁ t₂ < 1, y = x ⟨û₁, û₂⟩ and z = c² the condition is 1 + z² x² > 2 z y, and from 1 + x² > 2 y one has 1 + z² x² − 2 z y > (1 − z)(1 − z x²) ≥ 0. The reading is DEC-331.\"",
+    "new": "with x = t₁ t₂ < 1, y = x ⟨û₁, û₂⟩ and z = c² the condition is 1 + z² x² > 2 z y, and from 1 + x² > 2 y one has 1 + z² x² − 2 z y > (1 − z)(1 − z x²) ≥ 0. The reading is DEC-331. Result (2026-12-23; GX/BBS/CTCOwn.lean): the title is proved (GX.IsSingularHSSurface.bbslem_CTC), and the printed « of arbitrarly small length » with it, for a Lorentzian length defined there (DEC-333, ownLength): in every neighbourhood of the vertex a closed curve with an inscribed polygon of length < ε, with the directions of a given closed curve (exists_near_vertex). KLe has a third condition at κ = −1, the sign of time, which the check by hand above leaves out; it is kept too (kle_dil). bbslem:CTC is marked. Not proved: that a finer polygon is not longer; the length as an integral. Not built: a closed causal curve that enters a singular ray.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "status = \"planned\"\nowner = \"closer\"\npriority = 11\ndepends = [\"T-bbs-ctc-vertex-curves\", \"T-bbs-ctc-singular\"]",
+    "new": "status = \"dropped\"\nowner = \"closer\"\npriority = 11\ndepends = [\"T-bbs-ctc-vertex-curves\", \"T-bbs-ctc-singular\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "without object once T-bbs-ctc-own is done under ruling N67 § 8 (b); to be dropped then.\"",
+    "new": "without object once T-bbs-ctc-own is done under ruling N67 § 8 (b); to be dropped then. Dropped 2026-12-23: T-bbs-ctc-own proves the lemma for every closed causal curve of e(Σ), the vertex and the singular rays allowed (GX.IsSingularHSSurface.bbslem_CTC; DEC-331, DEC-333); no closed causal curve passes through the vertex.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "What is left is a question on the former reading, continuity only; no row needs it.\"",
+    "new": "What is left is a question on the former reading, continuity only; no row needs it. 2026-12-23: bbslem:CTC is marked (T-bbs-ctc-own, DEC-333) and T-bbs-ctc-vertex is dropped, so no target and no row depends on this one; it stays planned as open mathematics only, to be dispatched for its own sake or not at all.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "\"T-bbs-futpast-converse\", \"T-bbs-ctc-vertex\", \"T-bbs-vertex-germ-rigidity-general\"]",
+    "new": "\"T-bbs-futpast-converse\", \"T-bbs-ctc-own\", \"T-bbs-vertex-germ-rigidity-general\"]"
+   }
+  ],
+  "6_note": "T-bbs-ctc-vertex: dropped. T-bbs-ctc-vertex-curves: kept planned, open mathematics on the former reading (continuity only), with no consumer. T-bbs-layer-home depended on T-bbs-ctc-vertex; it now depends on T-bbs-ctc-own. The status of T-bbs-ctc-own is left to the master, without --evidence, which would replace the text."
+ },
+ "probes": "/- every own causal curve off the vertex has an inscribed polygon: the convention `sInf ∅ = 0` is not used -/\nnamespace GX.LiftedSingularHSStructure\nopen Set\ntheorem probe_exists_polygon {S : Type*} [TopologicalSpace S] {B : LiftedSingularHSStructure S} {Γ : ℝ → Susp S}\n    (hB : IsLiftedSingularHSSurface S B) (hΓ : B.IsClosedOwnCurve (-1) (KLe (-1)) Γ) :\n    ∃ ℓ, B.IsPolygon Γ 0 1 ℓ := by\n  obtain ⟨ω, hω⟩ := exists_isRayDir hB\n  have hds := hΓ.mem_suspCone_dsPart hB\n  have h1 : ∀ s ∈ Icc (0:ℝ) 1, B.dil ω 1 (Γ s) = Γ s := fun s hs => by\n    have hr := (mem_suspCone_iff.1 (hds s hs)).1\n    refine Susp.eq_of_dir_eq_of_r_eq (dil_dir one_pos le_rfl hr) (NNReal.coe_injective ?_)\n    rw [coe_dil_r one_pos le_rfl, dilFactor_one, one_mul]\n  have tr : ∀ {t u ℓ : ℝ}, 0 ≤ t → u ≤ 1 → t ≤ u → B.IsChord (fun s => B.dil ω 1 (Γ s)) t u ℓ → B.IsChord Γ t u ℓ := by\n    rintro t u ℓ h0 hu htu ⟨q, e, h⟩\n    have k : ∀ v ∈ Icc t u, B.dil ω 1 (Γ v) = Γ v := fun v hv => h1 v ⟨h0.trans hv.1, hv.2.trans hu⟩\n    refine ⟨q, e, ?_⟩\n    rcases h with ⟨a, ha, h⟩ | ⟨L, i, C, Δ, φ, hi, h, h'⟩\n    · exact Or.inl ⟨a, ha, fun v hv => by simpa only [k v hv] using h v hv⟩\n    · refine Or.inr ⟨L, i, C, Δ, φ, hi, fun v hv => by simpa only [k v hv] using h v hv, ?_⟩\n      simpa only [k t ⟨le_rfl, htu⟩, k u ⟨htu, le_rfl⟩] using h'\n  have key := Icc_subset_of_step {t | ∃ ℓ, B.IsPolygon Γ 0 t ℓ} ?_ ?_ ?_\n  · exact key ⟨zero_le_one, le_rfl⟩\n  · exact ⟨0, .nil⟩\n  · intro s hs hT\n    obtain ⟨δ, hδ, hw⟩ := hΓ.1.exists_window hB hω hds hs\n    refine ⟨δ, hδ, fun u hu hsu huδ => ?_⟩\n    rcases hsu.eq_or_lt with rfl | hsu\n    · exact hT\n    obtain ⟨ℓ, hp⟩ := hT\n    obtain ⟨ℓ', -, hch⟩ := (hw 1 one_pos le_rfl).2.2 s (mem_parWin_self hs hδ) u ⟨⟨by linarith, huδ⟩, hu⟩ hsu (Or.inl rfl)\n    exact ⟨_, .snoc hp hsu (tr hs.1 hu.2 hsu.le hch)⟩\n  · intro s hs hT\n    obtain ⟨δ, hδ, hw⟩ := hΓ.1.exists_window hB hω hds ⟨hs.1.le, hs.2⟩\n    obtain ⟨u, hu1, hu2⟩ := exists_between (max_lt hs.1 (show s - δ < s by linarith))\n    have hu0 := (le_max_left _ _).trans_lt hu1\n    have huδ := (le_max_right _ _).trans_lt hu1\n    obtain ⟨ℓ, hp⟩ := hT u ⟨hu0.le, hu2⟩\n    obtain ⟨ℓ', -, hch⟩ := (hw 1 one_pos le_rfl).2.2 u ⟨⟨huδ, by linarith⟩, hu0.le, by linarith [hs.2]⟩ s (mem_parWin_self ⟨hs.1.le, hs.2⟩ hδ) hu2 (Or.inr rfl)\n    exact ⟨_, .snoc hp hu2 (tr hu0.le hs.2 hu2.le hch)⟩\nend GX.LiftedSingularHSStructure\n",
+ "probes_note": "Appended to the renamed file and compiled; standard axioms on the eleven declarations asked. Written in /tmp, not in the hub.",
+ "rehearsal": "All pairs applied to a copy of the hub (without .lake): each old string occurs once; both TOML files parse; ledger build, ledger_curate, build, ledger check and ledger_curate --check pass, and the row is strict, closed, bucket A, with CTCOwn.lean first; every declaration name of the row exists; registers.py passes with the row numbered in sequence; roadmap.py check reports nothing about these targets (the copy has no git history and no papers/egf, which gives violations before and after alike); restate.py check passes."
+}

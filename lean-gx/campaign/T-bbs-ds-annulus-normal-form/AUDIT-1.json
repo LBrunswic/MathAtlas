@@ -1,0 +1,203 @@
+{
+ "target": "T-bbs-ds-annulus-normal-form",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none; research, first step towards bbslem:surgery_key)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label is marked and none should be. annulus_normal_form has every clause of the roadmap title, for every de Sitter-side pair; the closed form is stronger than the title (no hypothesis on the singular points of closure T)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "-DwarningAsError=true clean for the scaffold file, for the copy renamed by the rules of grad29.py, for the edited file and its renamed copy; one file made of the renamed HSAnnulusNormalForm, ClassisingPrinted and CTCOwn compiles (no name clash). #print axioms on 15 declarations: propext, Classical.choice, Quot.sound."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ds-annulus-normal-form/REPORT.json, differences_from_the_target_title[1]",
+   "what": "False: the holonomy is said to have a real angle twice the cone angle. For HS² (cone angle 2π) instance_hs2 has f = δ, of real angle 2π. In general f is conjugate to x ↦ x + θ/2π, of real angle θ. The factor 2 is that of the link of the cone point (GX.GammaLinkCircle.coneAngle_eq_half). It would have sent T-bbs-ds-annulus-iso to L_{θ/2}.",
+   "fix": "report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean:27",
+   "what": "« exists_form: the same »: its conclusion is only E' and Ψ, for a given f; that D is a homeomorphism, that f is unique and closure T = T ∪ Z ∪ Z' are not in it. hasNormalForm_of_hyps asks also T ∩ A.sing = ∅ and no isolated photon, not said.",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean:34",
+   "what": "isOpenEmbedding_labels is an open embedding; that its range is the strip is Param.range_labels, not cited.",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean:36, 1242",
+   "what": "instance_lightlike is said to have a singular point on each circle. The statement has the second one in frontier T only; that a leaf ends there on the side !b is in GX.DeSitterSideFullTurn.instance_lightlike.",
+   "fix": "lean_edits[2], lean_edits[6]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean:64",
+   "what": "SCOPE (a): « an elliptic holonomy » is false for θ ∈ 2πℤ, where f is a power of δ (instance_hs2: δ). Give the real angle.",
+   "fix": "lean_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean:66",
+   "what": "« a power of f »: a non-zero power.",
+   "fix": "lean_edits[4]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean:942",
+   "what": "IsAnnulusForm's docstring lists data (region, pairs, holonomy) that are not fields.",
+   "fix": "lean_edits[5]"
+  }
+ ],
+ "by_hand": {
+  "psi": "Suspension of an elliptic circle of cone angle θ (HS² for θ = 2π): the de Sitter part is {(φ mod θ, u)}, developed on the ray of (sinh u, cosh u cos φ, cosh u sin φ). b = true: Ψ(x, y) = (φ = π(x + y), tanh u = cos π(x − y)); b = false: φ = π(x + y) + π and u changed to −u. x − 1 < y < x is u finite; y → x is u → +∞ (b = true), the photon bdAngle x; y → x − 1 the opposite photon. For b = true the leaves x = const are the 1-leaves; for b = false they are the (−1)-leaves, whence leafSign. f = (x ↦ x + θ/2π) is φ ↦ φ + θ. Same formula for θ < 2π and θ > 2π.",
+  "numerics": "2000 random (x, y): the two null directions of pt, both sides, the direction of the leaves; pt(g x, g y) = lor g pt(x, y) for 2000 random g; for θ = 1, 3, 2π, 9, 20 and both b, 400 points each: one G near each point in a random branch of the chart, equivalence under f; errors < 1e-12. 1115 pairs (x, y), (x, f y) in one window, all with different images.",
+  "equivalence": "Redone. c p = c p′ iff p′ = (a + n, s), and β(a + n, s) = β(a, s) + n, so the labels move by fⁿ on both coordinates. Ψ(x, y) = Ψ(x, f y) needs fⁿ x = x, so n = 0, so f y = y: impossible. For f x < x + 1 both are in the window as soon as y is near x − 1: the ends on Z do not determine the point, as SCOPE (c) says. On the sides: disjoint circles; E′ has the same fibres as E.",
+  "continuity": "Read. In the parameter a it comes from the homeomorphism T ≃ₜ Z × ℝ and from the lift β on the plane; the branch is fixed by a locally constant property and limits along one leaf. On the sides: Sink at E a₀ (near_top) and at E′ a₀ for the antipodal structure (near_bot).",
+  "boundary": "homeo_closed is for the subspace topologies of the closed strip and of closure T: homeomorphisms between relatively open sets, half-discs at the sides. Proof: compact fundamental domain, quotient map, saturation by the fⁿ open, injective where D⁻¹ x is in an interval of length 1. Nothing on singular points is used: true. At a singular point of a circle A has no chart (support atlas = singᶜ), so reads says nothing there; at the regular photons beside it, it does.",
+  "uniqueness_of_f": "∃! f is by GX.SideLocal.Hyps.existsUnique_holonomy; D onto and injective. Z′ has the same D because the two ends of a null line are opposite photons (GX.EndsProjective.readsEnds_neg_iff).",
+  "instances": "instance_hs2, instance_elliptic (every θ > 0), instance_lightlike: all the hypotheses (Hyps bundles nine of them, the two others beside), both b, and the conclusion.",
+  "not_stated": "Ψ a covering map; its uniqueness (by hand it is unique on the closed strip, given E, E′, D: two such maps differ by a power of f, locally constant, trivial at the side y = x); the end on Z′ of the (−ε)-leaf (by hand E′(D⁻¹(y + 1))): no consumer needs them. The real angle of f for the suspension of an elliptic circle: T-bbs-ds-annulus-iso needs it, and it was not found in the library.",
+  "scope_of_files": "git status: the Lean file and this directory only, for this target; the other untracked files belong to other targets."
+ },
+ "rehearsal": {
+  "what": "First step of T-bbs-ds-annulus-iso, compiled after the renamed file, standard axioms: from IsAnnulusForm for (A, T) and (A′, T′), the same b, and f′ = g f g⁻¹, a homeomorphism φ : closure T ≃ₜ closure T′ with φ (Ψ w) = Ψ′ (g x, g y), read near every point with charts at it and at its image by one element of SO₀(1,2). Nothing else is needed, neither compactness nor a hypothesis on singular points.",
+  "lean": "\n/-! REHEARSAL -/\nsection Rehearsal\nopen GX Set Filter Topology GX.AnnulusNormalForm\ntheorem R.conj_pow {f f' g : GTilde} (h : f' = g * f * g⁻¹) (n : ℤ) (x : ℝ) : (f' ^ n) (g x) = g ((f ^ n) x) := by\n  have : f' ^ n * g = g * f ^ n := by rw [h, conj_zpow]; group\n  have h2 := congrArg (fun k : GTilde => k x) this\n  exact h2\n\nvariable {M M' : Type*} [TopologicalSpace M] [TopologicalSpace M'] {A : SingularHSStructure M} {A' : SingularHSStructure M'}\n  {T Z Z₁ : Set M} {T' Z' Z₁' : Set M'} {b : Bool} {E : ℝ → Z} {E₁ : ℝ → Z₁} {E' : ℝ → Z'} {E₁' : ℝ → Z₁'} {D D' : ℝ → ℝ} {f f' g : GTilde} {Ψ : ℝ × ℝ → M} {Ψ' : ℝ × ℝ → M'}\n\ntheorem R.iso (h : IsAnnulusForm A T b E E₁ D f Ψ) (h' : IsAnnulusForm A' T' b E' E₁' D' f' Ψ') (hg : f' = g * f * g⁻¹) :\n    ∃ φ : closure T ≃ₜ closure T', (∀ (w : ℝ × ℝ) (hw : w ∈ closedStrip), (φ ⟨Ψ w, h.mapsTo_closed hw⟩ : M') = Ψ' (g w.1, g w.2)) ∧\n      ∀ p : closure T, ∀ e ∈ A.atlas, (p : M) ∈ e.source → ∀ e' ∈ A'.atlas, (φ p : M') ∈ e'.source →\n        ∃ G : Causal.Flat.lorentz 2, ∀ᶠ q in 𝓝 p, e' (φ q) = G • e q := by\n  have hgi : ∀ x, g (g⁻¹ x) = x := fun x => congrArg (fun k : GTilde => k x) (mul_inv_cancel g)\n  have hig : ∀ x, g⁻¹ (g x) = x := fun x => congrArg (fun k : GTilde => k x) (inv_mul_cancel g)\n  let r := h.mapsTo_closed.restrict Ψ closedStrip (closure T)\n  let r' := h'.mapsTo_closed.restrict Ψ' closedStrip (closure T')\n  have hr : Function.Surjective r := fun z => by obtain ⟨w, hw, h1⟩ := h.surjOn_closed z.2; exact ⟨⟨w, hw⟩, Subtype.ext h1⟩\n  have hr' : Function.Surjective r' := fun z => by obtain ⟨w, hw, h1⟩ := h'.surjOn_closed z.2; exact ⟨⟨w, hw⟩, Subtype.ext h1⟩\n  have hq : IsQuotientMap r := h.homeo_closed.isOpenMap.isQuotientMap h.homeo_closed.continuous hr\n  have hq' : IsQuotientMap r' := h'.homeo_closed.isOpenMap.isQuotientMap h'.homeo_closed.continuous hr'\n  let γ : closedStrip ≃ₜ closedStrip :=\n    { toFun := fun w => ⟨(g w.1.1, g w.1.2), (apply_mem_strip g).2 w.2⟩\n      invFun := fun w => ⟨(g⁻¹ w.1.1, g⁻¹ w.1.2), (apply_mem_strip g⁻¹).2 w.2⟩\n      left_inv := fun w => Subtype.ext (Prod.ext (hig _) (hig _))\n      right_inv := fun w => Subtype.ext (Prod.ext (hgi _) (hgi _))\n      continuous_toFun := by\n        have := GTilde.continuous g\n        exact Continuous.subtype_mk (by fun_prop) _\n      continuous_invFun := by\n        have := GTilde.continuous g⁻¹\n        exact Continuous.subtype_mk (by fun_prop) _ }\n  have key : ∀ w w', r w = r w' ↔ r' (γ w) = r' (γ w') := fun w w' => by\n    rw [Subtype.ext_iff, Subtype.ext_iff]\n    refine (h.eq_iff _ w.2 _ w'.2).trans (Iff.trans (exists_congr fun n => ?_) (h'.eq_iff _ (γ w).2 _ (γ w').2).symm)\n    show _ ↔ ((g w'.1.1, g w'.1.2) : ℝ × ℝ) = ((f' ^ n) (g w.1.1), (f' ^ n) (g w.1.2))\n    rw [R.conj_pow hg, R.conj_pow hg]\n    have hi := (GTilde.strictMono g).injective\n    simp only [Prod.ext_iff, hi.eq_iff]\n  let s := Function.surjInv hr\n  let s' := Function.surjInv hr'\n  have hs : ∀ z, r (s z) = z := Function.surjInv_eq hr\n  have hs' : ∀ z, r' (s' z) = z := Function.surjInv_eq hr'\n  have e1 : ∀ w, r' (γ (s (r w))) = r' (γ w) := fun w => (key _ _).1 (hs _)\n  have e2 : ∀ w, r (γ.symm (s' (r' w))) = r (γ.symm w) := fun w => (key _ _).2 (by simp only [Homeomorph.apply_symm_apply]; exact hs' _)\n  let φ : closure T ≃ₜ closure T' :=\n    { toFun := fun z => r' (γ (s z))\n      invFun := fun z => r (γ.symm (s' z))\n      left_inv := fun z => by show r (γ.symm (s' (r' _))) = z; rw [e2, γ.symm_apply_apply, hs]\n      right_inv := fun z => by show r' (γ (s (r _))) = z; rw [e1, γ.apply_symm_apply, hs']\n      continuous_toFun := hq.continuous_iff.2 ((h'.homeo_closed.continuous.comp γ.continuous).congr fun w => (e1 w).symm)\n      continuous_invFun := hq'.continuous_iff.2 ((h.homeo_closed.continuous.comp γ.symm.continuous).congr fun w => (e2 w).symm) }\n  have hφ : ∀ w, φ (r w) = r' (γ w) := e1\n  refine ⟨φ, fun w hw => congrArg Subtype.val (hφ ⟨w, hw⟩), fun p e he hp e' he' hp' => ?_⟩\n  obtain ⟨w, rfl⟩ := hr p\n  rw [hφ] at hp'\n  obtain ⟨G, hG⟩ := h.reads w w.2 e he hp\n  obtain ⟨G', hG'⟩ := h'.reads _ (γ w).2 e' he' hp'\n  refine ⟨G' * ConeRecutCircle.lor g * G⁻¹, ?_⟩\n  rw [← h.homeo_closed.map_nhds_eq, eventually_map]\n  have a1 : ∀ᶠ w' : closedStrip in 𝓝 w, e (Ψ w') = G • labelPt b w' := by\n    rw [nhds_subtype_eq_comap, ← comap_nhdsWithin_range, Subtype.range_coe]; exact hG.comap _\n  have a2 : ∀ᶠ w' : closedStrip in 𝓝 (γ w), e' (Ψ' w') = G' • labelPt b w' := by\n    rw [nhds_subtype_eq_comap, ← comap_nhdsWithin_range, Subtype.range_coe]; exact hG'.comap _\n  filter_upwards [a1, γ.continuous.continuousAt.eventually a2] with w' h1 h2\n  have h3 : e' (φ (r w')) = G' • labelPt b (γ w') := by rw [hφ]; exact h2\n  refine h3.trans ?_\n  show G' • labelPt b (g w'.1.1, g w'.1.2) = _ • e (Ψ w')\n  rw [h1, labelPt_apply b g w'.2, mul_smul, mul_smul, inv_smul_smul]\nend Rehearsal\n#print axioms R.iso\n"
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean",
+   "old": "`hasNormalForm_of_hyps`: the same from `GX.DeSitterSide.Hyps`. `exists_form`: the same for a given `Z'`, if `GX.DeSitterSide.Hyps` holds for `Z`, `b` and for `Z'`, `!b`; then nothing is asked on the singular points of `T`\n  but that they are BTZ-like (there is none), nor on isolated photons.",
+   "new": "`hasNormalForm_of_hyps`: the same from `GX.DeSitterSide.Hyps`, `T ∩ A.sing = ∅` and no isolated photon in `frontier T`. `exists_form`: for a given `Z'`, a given pair `(E, D)` of `Z` and a given `f` with `D (a + 1) = f (D a)`, only that `E'` and `Ψ` exist, if `GX.DeSitterSide.Hyps` holds for `Z`, `b` and for `Z'`, `!b`; then nothing is asked on the singular points of `T`\n  but that they are BTZ-like (there is none), nor on isolated photons."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean",
+   "old": "`(a, s) ↦ (D a, D (β (a, s)))` is a homeomorphism of the plane onto the strip; `Ψ` is",
+   "new": "`(a, s) ↦ (D a, D (β (a, s)))` is a homeomorphism of the plane onto the strip (its range is `Param.range_labels`); `Ψ` is"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean",
+   "old": "`instance_lightlike`: suspensions with a light-like\n  singular point, or a photon of trivial holonomy declared singular, on each of the two circles.",
+   "new": "`instance_lightlike`: suspensions with a light-like\n  singular point, or a photon of trivial holonomy declared singular, on `Z`, and another singular point in `frontier T`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean",
+   "old": "that the region of the suspension of an elliptic circle has an elliptic holonomy, and the suspension of `Ψ`, are not stated here.",
+   "new": "that for the suspension of an elliptic circle of cone angle `θ` the holonomy `f` has the real angle `θ` (it is elliptic, or central if `θ ∈ 2πℤ`), and the suspension of `Ψ`, are not stated here."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean",
+   "old": "since `x` is not a fixed point of a power of `f`. Hence",
+   "new": "since `x` is not a fixed point of a non-zero power of `f`. Hence"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean",
+   "old": "The map `Ψ` is given on the plane; what\nis said concerns the closed strip `{x − 1 ≤ y ≤ x}` only. -/",
+   "new": "The map `Ψ` is given on the plane; what\nis said concerns the closed strip `{x − 1 ≤ y ≤ x}` only. That `T` is a de Sitter region, that `(E, D)` and `(E', D)` are pairs and that `D (a + 1) = f (D a)` are not fields: the theorems have them beside. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean",
+   "old": "/-- **Instance with a light-like singular point on each of the two circles**, both signs: the suspensions of `GX.DeSitterSideFullTurn.instance_lightlike`. -/",
+   "new": "/-- **Instance with a light-like singular point on `Z`** and another singular point in `frontier T`, both signs: the suspensions of `GX.DeSitterSideFullTurn.instance_lightlike`, where leaves of `T` end at the second point on the side `!b`, so that it is on the other circle. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ds-annulus-normal-form/REPORT.json",
+   "old": "the holonomy is not computed (that it is elliptic, of real angle twice the cone angle in the normalisation of the evidence of T-bbs-ds-annulus-iso, is left to that target).",
+   "new": "the holonomy is not computed. By hand it is conjugate to x ↦ x + θ/2π, of real angle θ (GX.GTilde.angle) equal to the cone angle, elliptic, or central if θ ∈ 2πℤ; the real angle that is twice the cone angle is that of the link of the cone point. Left to T-bbs-ds-annulus-iso."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusNormalForm.lean": {
+   "before": "ada07f5f4e328a60d469d4e23c310002a1d20d76440a5734ec098c424abde85c",
+   "after": "13bb09a00b71cfabfc6acd5c78753b497053d2c4a71b00724d71fd869410a0b2"
+  },
+  "lean-gx/campaign/T-bbs-ds-annulus-normal-form/REPORT.json": {
+   "before": "b79ba2ab68f71570a9c1d1c11a56f7745246a363a1bd37b68f9054f04e00d090",
+   "after": "0efabd705618c584b9dedc7b35ea540ddd7d544c97211ba4e61f6d206f650822"
+  }
+ },
+ "master_text": {
+  "note": "The row bbslem:surgery_key has one clause, an embedding in 𝒫_θ; this file states no clause of it, so no decls, no extra_lean_files, no lean_proved_override and no note. Only the sentences of blocked_on that this file changes are replaced.",
+  "curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "blocked_on = \"T-bbs-s7-surgery-key (planned): that d is proper, hence a homeomorphism (l.3009–3010), and the embedding in 𝒫_θ are not in Lean; the route is the normal form of the closed de Sitter annulus of § 5 and its suspension, from the strict library, without GX.DSAnnulus (papers/bbs/NOTES-3+1.md N67 § 4).",
+    "new": "blocked_on = \"T-bbs-s7-surgery-key (planned): the embedding in 𝒫_θ, which is the statement, is not in Lean, nor is d or its properness (l.2971–3010). In Lean, in the place of « d is a homeomorphism », and without GX.DSAnnulus: for a compact singular HS-surface without photon of degree ≥ 4, a de Sitter region T without singular point nor closed causal curve and without isolated photon in its frontier, and a circle of photons beside it, the closure of T is the closed strip x − 1 ≤ y ≤ x of the plane of labels modulo the lifted holonomy f of the circle (GX.AnnulusNormalForm.annulus_normal_form, GX/BBS/HSAnnulusNormalForm.lean). Missing: that two such annuli with conjugate holonomies are isomorphic, that f has the real angle θ for the suspension of an elliptic circle of cone angle θ, and the suspension of the isomorphism up to the light cone (papers/bbs/NOTES-3+1.md N67 § 4)."
+   }
+  ],
+  "kb": [
+   {
+    "title": "A de Sitter annulus is the strip x − 1 < y < x modulo its holonomy: AnnulusNormalForm.annulus_normal_form, exists_form",
+    "body": "GX/BBS/HSAnnulusNormalForm.lean. Hypotheses: a compact singular HS-surface, no photon of degree ≥ 4, T a de Sitter region without singular point nor closed causal curve, no isolated photon in frontier T, Z a circle of photons of sign b beside T. For every de Sitter-side pair (E, D) of Z, D is a homeomorphism of ℝ, D (a + 1) = f (D a) for exactly one f ∈ G̃, and IsAnnulusForm gives Ψ from the closed strip x − 1 ≤ y ≤ x onto closure T, a local homeomorphism for the subspace topologies, with Ψ w = Ψ w′ iff w′ = (fⁿ x, fⁿ y), read in every chart as G • labelPt b. If both circles are given (DeSitterSide.Hyps for Z, b and Z′, !b) use exists_form, which asks nothing on isolated photons. Light-like points on the circles are allowed; at such a point there is no chart, so reads says nothing there. The two ends on Z do not determine the point when f y can be in the window with y (cone angle < 2π): use the labels (x, y). labelPt_apply: g ∈ G̃ acts on the labels as lor g on HS²; a map of annuli with holonomies f and g f g⁻¹ is (x, y) ↦ (g x, g y), and only fields of IsAnnulusForm are needed for it."
+   },
+   {
+    "title": "To choose the end of the other leaf continuously for all the leaves at once, lift on the plane of parameters, then fix the branch by a locally constant property: AnnulusNormalForm.exists_param",
+    "body": "GX/BBS/HSAnnulusNormalForm.lean. The plane of the parameters (a, s) is simply connected, so the map « end on Z of the other leaf through c (a, s) » lifts to one continuous β. « One G reads both labels at (a, s) » is locally constant in (a, s), hence true everywhere once it is at one point; so D β − D a is never an integer and stays in ]−1, 0[. On one leaf β differs by an integer from the branch that tends to a, and the limits at the two ends of that leaf give 0. No limit in a is taken."
+   },
+   {
+    "title": "To extend a reading by one element to the boundary of a set, take a convex neighbourhood in the parameters: AnnulusNormalForm.reads_closedStrip",
+    "body": "GX/BBS/HSAnnulusNormalForm.lean. On ball ∩ strip, which is convex, the element G of the reading is locally constant (IsPreconnected.induction₂′ with the uniqueness of G, eq_of_eventually_futPt), hence constant; then e ∘ Ψ = G • pt passes to the closed strip by the continuity of Ψ within it. No developing map at the photon on the boundary is needed."
+   }
+  ],
+  "strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/HSDeSitterSideFullTurn.lean",
+    "old": "* **(g)** In `leaf_turn` the image of `D ∘ β` is found from its limits at the two ends. The developing map of the universal cover of `T` (l.2107) is not constructed, nor `W` (l.2110).",
+    "new": "* **(g)** In `leaf_turn` the image of `D ∘ β` is found from its limits at the two ends. The developing map of the universal cover of `T` (l.2107) is not constructed, nor `W` (l.2110). Under the hypotheses of `full_turn`, `T` is the strip `{x − 1 < y < x}` of the plane of labels modulo the holonomy: `GX.AnnulusNormalForm.annulus_normal_form`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSEndsProjective.lean",
+    "old": "* **(f)** `bbslem:surgery_key` (l.2950–3011) is not proved here.",
+    "new": "* **(f)** `bbslem:surgery_key` (l.2950–3011) is not proved here. For the closed annulus as a quotient of a strip of the plane of labels see `GX.AnnulusNormalForm.exists_form`."
+   }
+  ],
+  "roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "if the dispatch runs long, the open part is the target and the closed part goes to T-bbs-ds-annulus-iso.\"",
+    "new": "if the dispatch runs long, the open part is the target and the closed part goes to T-bbs-ds-annulus-iso. Result (2026-12-23), GX/BBS/HSAnnulusNormalForm.lean: every clause of the title, open and closed, GX.AnnulusNormalForm.annulus_normal_form; the closed form without the hypothesis on the singular points of closure T (a light-like point on a circle has no chart, so the reading says nothing at it); beside it the second circle Z′, a pair (E′, D) with the same D, and Ψ(D a, D a − 1) = E′ a. For two circles given by GX.DeSitterSide.Hyps, exists_form, which asks nothing on isolated photons. ε = leafSign b = −turnSign b. Not stated: Ψ a covering map, its uniqueness, the end on Z′ of the (−ε)-leaf, the holonomy for the suspension of an elliptic circle; no consumer needs the first three.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "when there is no singular point in closure T and closure T′, φ extends to closure T ≃ₜ closure T′, circles to circles of the same sign, and near every point of closure T it is, in charts at the point and at its image, the restriction of one element of SO₀(1,2).",
+    "new": "φ extends to closure T ≃ₜ closure T′, circles to circles of the same sign, light-like points on the circles allowed, and near every regular point of closure T whose image is regular it is, in charts at the two points, the restriction of one element of SO₀(1,2)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(GX/BBS/RP1Circles.lean has HasRealAngle, HasRealAngle.unique and the forms δᵏ g; whether this conjugacy is stated is to be checked, else it is a lemma: conjugate to R̃(θ))",
+    "new": "(stated, θ ∈ 2πℤ included: GX.GTilde.exists_conj_of_angle_eq, isRotLift_angle, GX/BBS/PSL2NormalForms.lean)"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the cone angle is half the real angle of the link and the circle of photons of a cone of angle θ turns θ/2π times. Riskiest step: that conjugacy, for θ ∈ 2πℤ too, where f is central in G̃.\"",
+    "new": "the cone angle is half the real angle of the link, and the circle of photons of a cone of angle θ turns θ/2π times, so its real angle is θ: f is conjugate to GX.GTilde.rot θ, x ↦ x + θ/2π. After T-bbs-ds-annulus-normal-form (2026-12-23) the first two sentences are short: from GX.AnnulusNormalForm.IsAnnulusForm for the two annuli and f′ = g f g⁻¹, apply_mem_strip and eq_iff give φ on the quotients (homeo_closed and surjOn_closed make Ψ a quotient map), mapsTo and surjOn give φ T = T′, side and side′ the circles, leaf the leaves, reads and labelPt_apply the element G′ · lor g · G⁻¹; compiled in lean-gx/campaign/T-bbs-ds-annulus-normal-form/AUDIT-1.json, rehearsal, for closure T and the charts. If D or D′ decreases, take a ↦ (E (−a), D (−a)); the pairs of GX.HasLiftedHolonomy have D increasing. Riskiest step now: that the pairs of the suspension of an elliptic circle of cone angle θ have a holonomy of real angle θ; a search for HasRealAngle, HasAngle and IsRotLift finds no such statement for the circles of photons of a suspension.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Missing for the first clause: dsPart ∪ photonPart = closure T for the surfaces of the lemma.\"",
+    "new": "For the first clause, dsPart ∪ photonPart = closure T is in the library for the surfaces of the lemma: GX.EndsProjective.projective_isomorphism gives T ∪ C₋ ∪ C₊ = closure T with GX.Thierry.RegularPicture (ds, photons), and GX.EndsProjective.hypotheses_of_timelike its hypotheses for the suspension of an elliptic circle. After T-bbs-ds-annulus-normal-form (2026-12-23): GX.EndsProjective.projectiveEnds_of_regular gives GX.DeSitterSide.Hyps for both circles, hence GX.AnnulusNormalForm.exists_form on closure T, up to the light cone; no properness is used.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: S̄₂'s regions as explicit subsets (HSPosposBothAssembly states them), and that the open annulus H₋ ∪ C ∪ C′ ∪ T₁ ∪ T₂ ∪ two punctured discs is Circle × ℝ.\"",
+    "new": "Riskiest step: S̄₂'s regions as explicit subsets (HSPosposBothAssembly states them), and that the open annulus H₋ ∪ C ∪ C′ ∪ T₁ ∪ T₂ ∪ two punctured discs is Circle × ℝ. After T-bbs-ds-annulus-normal-form (2026-12-23): GX.AnnulusNormalForm.exists_form and annulus_normal_form allow light-like points on the two circles of T₁ and of T₂, and give the two circles pairs with the same D, so the holonomy computed on the past circle is the one of the future circle; the gluing uses φ on the open T only (IsAnnulusForm.mapsTo, surjOn, reads_open), so the light-like points of the circles that are removed do not matter.\""
+   }
+  ],
+  "decisions": "nothing"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "Every pair is wording: docstrings of the Lean file, one sentence of REPORT.json, docstrings of two strict files, curation and roadmap text. No statement or proof changes. They may be applied verbatim without another round, if the sha256 after are the ones given; any other change to the Lean file needs one. Checked on copies: each old string occurs once, the TOML and JSON parse, the edited Lean files compile with -DwarningAsError=true."
+}

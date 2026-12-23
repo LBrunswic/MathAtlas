@@ -362,6 +362,9 @@ import GX.BBS.HSThierryFull
 import GX.BBS.PhotonTurns
 import GX.BBS.HSEndsProjective
 import GX.BBS.VertexOwnFutures
+import GX.BBS.ClassisingPrinted
+import GX.BBS.CTCOwn
+import GX.BBS.HSAnnulusNormalForm
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle

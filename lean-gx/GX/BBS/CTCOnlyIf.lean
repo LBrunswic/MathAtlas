@@ -106,7 +106,8 @@ DEC-256 (b)). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imp
   (which vanishes at `t = π/2`) are imprecise. Only the time function is used: here `Q(u)`, i.e.
   `x₀ = cos t` at `κ = −1` (and `x₀` itself for `κ < 0`, `fst_le_of_kle_neg`), with no metric (the
   κ-layer carries charts, not a metric). Near the diagonal suffices, and is what the curves need.
-* **(c) Not here.** The length statement of the « Moreover » (CTCVertex's reading stands); the
+* **(c) Not here.** The length statement of the « Moreover » (`GX.BBS.CTCOwn`, `κ = −1`, `Σ` a lifted
+  singular HS-surface); the
   isometry `e(ℍ⁺) ≅ ℍ⁺ × ]0, π[` itself (only its causal consequences are proved).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through

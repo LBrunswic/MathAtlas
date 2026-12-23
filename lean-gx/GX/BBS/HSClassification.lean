@@ -64,19 +64,20 @@ apex `−p̄`), `GX.BBS.HSPositive` (the cone angle) and `GX.BBS.HSDegree`
 
 | BBS | here |
 |---|---|
-| « singular lines », « types » (l.533) | ⚠ reading: the line types are the types of the `(Γ_p, ℓ(p))`-circle at one apex (l.983–986), modulo the pairing of the two apices (`LinkType.toLine`); singular lines of AdS spacetimes themselves are not formalized |
+| « singular lines », « types » (l.533) | ⚠ reading: the line types are the types of the `(Γ_p, ℓ(p))`-circle at one apex (l.983–986), modulo the pairing of the two apices (`LinkType.toLine`); singular lines of AdS spacetimes are in `GX.BBS.SingularLines`, their type in `GX.BBS.SingularLinesTypeOpen` |
 | the list of types (l.855–922) | ⚠ completed: `trivialHolonomy k` (non-time-like `p`, trivial `Γ_p`-holonomy) is in no printed case (l.794–800 assume a hyperbolic/parabolic circle); at `k = 2` it is the regular link, at `k = 4` a singular circle (`exists_hasType_trivialHolonomy_four`) |
 | time-like « characterized by their cone angle and future/past quality » (l.862–864) | ⚠ one direction: angle and future/past are invariants (part of the type); that they determine the circle is not formalized |
 | Misner « I a component of ℓ(p) ∖ (i⁺ ∪ i⁻) » (l.877) | ⚠ the image is a space-like arc (HSSingularities' strongest true form, OQ-116 (a)) |
 | extreme BTZ-like « I = i^∓(ℓ(p)) » (l.887–888, l.889–891) | ⚠ `i^∓ ∖ T` (OQ-116 (b)) |
 | positive / negative (l.908–922) | ⚠ the l.915 form (OQ-120 (c)) |
 | « isomorphic » (l.785) | ⚠ the same `p`, `GX.GammaLinkCircle.IsIso` (OQ-120 (a)); moved-`p` isomorphisms are not treated |
-| « no future », « no past », CTCs, « non-connected future » (l.537–545) | ✗ not stated (the causal half, T-bbs-layer-home / T-bbs-q8) |
+| « no future », « no past », CTCs, « non-connected future » (l.537–545) | ✗ not here: `GX.BBS.ClassisingPrinted`, where the label is marked |
 
 ## SCOPE (disclosed)
 
-* **(a) Not formalized:** the causal clauses (local futures of `e(Σ)`, § 3.6); that the BTZ-like
-  and cuspidal / extreme BTZ-like types occur (Misner, space-like and light-like do:
+* **(a) Not here:** the causal clauses (local futures of `e(Σ)`, § 3.6), in
+  `GX.BBS.ClassisingPrinted`; that the BTZ-like and the cuspidal / extreme BTZ-like types occur
+  (`GX.exists_hasType_btz`, `GX.exists_hasType_cusp_extreme`; Misner, space-like and light-like:
   `exists_hasType_listed`); that time-like circles with equal angle and position are isomorphic.
 * **(b) Finding:** l.855–922 omit non-time-like circles with trivial `Γ_p`-holonomy (lifted
   holonomy `δᵏ`, `k ≥ 4` even); they are singular and have none of the printed types

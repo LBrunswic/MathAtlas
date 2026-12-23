@@ -11,9 +11,10 @@ l.531–546 and l.1019–1059. Imports the strict `GX.BBS.FutPast` only. 0 `sorr
   l.1043–1059) are proved here **at every point** `x = singLine L s` of the singular line of every
   local model `e(𝔢(L))`, `κ = −1`, not only at its vertex
   (`GX.GammaLinkCircle.DevData.bbsprop_classising_line`, `…chron_count_line`), from l.1040–1042
-  at every point (`GX.GammaLinkCircle.DevData.futIn_lineNbhd`). It stays partial: the converse
-  inclusion in an arbitrary singular AdS spacetime (T-bbs-futpast-converse), « bounded by
-  light-like geodesics », the annulus × ℝ of l.1049–1052 and the CTCs of l.1059 are not here.
+  at every point (`GX.GammaLinkCircle.DevData.futIn_lineNbhd`). Not here: the converse
+  inclusion in an arbitrary singular AdS spacetime (`GX.BBS.FutPastConverseAll`), « bounded by
+  light-like geodesics », the annulus × ℝ of l.1049–1052 and the CTCs of l.1059. The whole
+  proposition is in `GX.BBS.ClassisingPrinted`, where the label is marked.
 
 > It is easy to see that the local future of $x$ in $e(\Sigma_{x})$, which is locally isometric to
 > $M$, is the open domain $e(\HH^+_{x}) \subset e(\Sigma_{x})$. Similarly, the past of $x$ in

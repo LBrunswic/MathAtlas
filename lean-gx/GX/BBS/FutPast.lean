@@ -14,8 +14,9 @@ standard axioms only.
   local model `e(𝔢(L))`, `κ = −1`, for the causality of record of the model
   (`GX.GammaLinkCircle.DevData.bbsprop_classising_spacetime`, `…chron_count`), from l.1040–1042
   (`GX.GammaLinkCircle.DevData.chronFuture_vertex`, `…chronPast_vertex`); in an arbitrary singular AdS
-  spacetime only the inclusion `φ⁻¹(e(ℍ^±)) ⊆ I^±(x)` near `x` is proved
-  (`GX.SingularChartStructure.IsSingLinePointVia.image_subset`): SCOPE (b).
+  spacetime only the inclusion `φ⁻¹(e(ℍ^±)) ⊆ I^±(x)` near `x` is proved here
+  (`GX.SingularChartStructure.IsSingLinePointVia.image_subset`): SCOPE (b). The label is marked in
+  `GX.BBS.ClassisingPrinted`.
 
 > Hence, we can extend the notion of causal curves, allowing them to cross an interaction or a
 > space-like singular line, or to go for a while along a time-like or a light-like singular line.
@@ -83,11 +84,12 @@ standard axioms only.
 * **(b) Germ independence.** In an arbitrary spacetime the inclusion `φ⁻¹(e(ℍ^±)) ⊆ I^±(x)` (near
   `x`) is proved for every local model `φ`; the converse needs that two local models at `x` read the
   same developed relations near `x` (an isomorphism of `e(𝔢(L))` germs at the vertices fixes `p₀` in
-  the charts): not formalized (related to T-bbs-singular-lines-type).
+  the charts): not here, proved in `GX.BBS.FutPastConverseAll`.
 * **(c) The point `x`.** The theorems are at the vertex; another point of the line is centred by the
-  translation `centrePH` of SingularLines, whose invariance of the model's curves is not formalized.
-  The causal futures `J^±` are defined, not computed. No future BTZ-like circle is built in the
-  library (DEC-229 (c)): the BTZ clause is proved for every such circle; « no future » has the
+  translation `centrePH` of SingularLines; that the translations keep the model's curves is in
+  `GX.BBS.FutPastLine`.
+  The causal futures `J^±` are defined, not computed. No future BTZ-like circle is built
+  here (`GX.exists_hasType_btzFuture` gives one); the BTZ clause is proved for every such circle; « no future » has the
   Misner instance.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`

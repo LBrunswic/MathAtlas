@@ -18,8 +18,9 @@ declaration is removed from that file.
   here at every singular-line point with a local model whose `L` is not light-like or has trivial
   holonomy (`GX.SingularChartStructure.futIn_subset_of_vertex`, `…futIn_ball_eq`), and the Misner
   clause « no future and no past » (l.541, l.1059) for the curves of record in every singular AdS
-  spacetime (`GX.SingularChartStructure.IsSingLinePointVia.futIn_eq_empty_of_misner`). It stays
-  partial: light-like lines with non-trivial (parabolic) holonomy are excluded (SCOPE (a)).
+  spacetime (`GX.SingularChartStructure.IsSingLinePointVia.futIn_eq_empty_of_misner`). Light-like
+  lines with non-trivial (parabolic) holonomy are excluded here (SCOPE (a)); the label is marked in
+  `GX.BBS.ClassisingPrinted`.
 
 > It is easy to see that the local future of $x$ in $e(\Sigma_{x})$, which is locally isometric to
 > $M$, is the open domain $e(\HH^+_{x}) \subset e(\Sigma_{x})$. Similarly, the past of $x$ in
@@ -72,7 +73,7 @@ declaration is removed from that file.
 
 * **(a) Light-like lines with non-trivial holonomy** are excluded by the hypothesis
   `Q(p) ≠ 0 ∨ ρ = 1` (`vertex_germ_rigidity` needs it; T-bbs-vertex-germ-rigidity-lightlike,
-  T-bbs-futpast-converse). `bbsprop:classising` stays partial for them.
+  T-bbs-futpast-converse). They are in `GX.BBS.FutPastConverseAll`.
 * **(b) The reading of « germ independence ».** Two local models develop in two coordinates of
   `X_κ`; their line values agree up to the one element `diag(1, B)` of `G_κ` of
   `vertex_germ_rigidity`, not literally; the developed relations (what curves and futures use)

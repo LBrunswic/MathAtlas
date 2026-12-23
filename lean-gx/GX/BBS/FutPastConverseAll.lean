@@ -20,11 +20,10 @@ each such statement there is the corollary of its `_all` namesake here, which is
   `…futIn_ball_eq_all`), with germ independence of record for every pair of local models
   (`GX.SingularChartStructure.germ_independence_all`). In every `M` this gives
   `I^±_{U_ε}(x) = U_ε ∩ φ⁻¹(e(ℍ^±))` (with the Misner clauses of `GX.BBS.FutPastConverse`); the
-  per-type clauses (counts, connectedness) are stated in the model only
-  (`bbsprop_classising_spacetime`, `bbsprop_classising_line`), and no assembly theorem states them
-  in `M`: they reduce to the model ones through `futIn_ball_eq_all`. The row also stays partial for
-  its link half: its Lean (`GXScaffold.BBS.HSClassification`) awaits curation under DEC-229, and the
-  occurrence of the BTZ-like, cuspidal and extreme types is not formalized (DEC-229 (c)).
+  per-type clauses (counts, connectedness) are stated here in the model
+  only (`bbsprop_classising_spacetime`, `bbsprop_classising_line`); those in `M` reduce to them
+  through `futIn_ball_eq_all` and are in `GX.BBS.ClassisingAssembly`. The
+  proposition in one theorem is in `GX.BBS.ClassisingPrinted`, where the label is marked.
 
 > It is easy to see that the local future of $x$ in $e(\Sigma_{x})$, which is locally isometric to
 > $M$, is the open domain $e(\HH^+_{x}) \subset e(\Sigma_{x})$. Similarly, the past of $x$ in
@@ -69,7 +68,7 @@ each such statement there is the corollary of its `_all` namesake here, which is
   values agree up to one `diag(1, B) ∈ G_κ`, the developed relations literally; the line-value
   clause is stated at the vertex models, the other line points carried by the centring
   translations (`devTransfer_of_isIso_all`).
-* **(b) Not here.** The link half of `bbsprop:classising` (its Lean `GXScaffold.BBS.HSClassification` awaits curation under DEC-229; occurrence of types unformalized, DEC-229 (c)); an assembly theorem stating the per-type clauses in `M`; the openness of `I^±_U` at
+* **(b) Not here.** The per-type clauses of `bbsprop:classising` in `M` (`GX.BBS.ClassisingAssembly`) and the whole proposition (`GX.BBS.ClassisingPrinted`); the openness of `I^±_U` at
   time-like line points; the causal `J^±` are carried (every result is for every invariant `R`) but
   not computed. The Misner clause `IsSingLinePointVia.futIn_eq_empty_of_misner` needs no change
   (a Misner `p` has `Q(p) > 0`).

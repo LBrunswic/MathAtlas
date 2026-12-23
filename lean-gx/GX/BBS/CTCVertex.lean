@@ -66,7 +66,7 @@ Target `T-bbs-ctc-if` (`roadmap/roadmap.toml`; DEC-213, DEC-214, DEC-252, DEC-25
 | « the de Sitter region of `Σ` contains CCC » (l.1068) | ⚠ reading: `B.toSingular.HasCCC` (HSCausal's CCC, in `Σ ∖ 𝒮`, read in `dS²` by its charts), SCOPE (a) |
 | « contains CCC » (l.1067) | ✓ `(B.kSuspStructure κ).HasCCC`, FutPast's causal curves (`KLe κ`), closed on `[0, 1]` |
 | « every neighborhood of the vertex » (l.1069) | ✓ every `U ∈ 𝓝 x`, `x ∈ Susp.O`; the curve lies in `U` |
-| « of arbitrarly small length » (l.1070) | ⚠ reading (DEC-213): the κ-layer carries no metric; read as « inside every neighbourhood of the vertex », SCOPE (b) |
+| « of arbitrarly small length » (l.1070) | ⚠ reading (DEC-213): read here as « inside every neighbourhood of the vertex », SCOPE (b); with a Lorentzian length (DEC-333), for `Σ` a lifted singular HS-surface and `κ = −1`: `GX.BBS.CTCOwn` |
 | « for any real number `ε` » (l.1088) | ⚠ `ε > 0` (imprecise as printed: `ε = 0` is the vertex, `ε < 0` no point) |
 | CTCs near a Misner point (l.1059–1060) | ✓ at the vertex of `e(𝔢(L))`, every `κ`; ⚠ other points of the line not here, SCOPE (c) |
 
@@ -74,7 +74,8 @@ Target `T-bbs-ctc-if` (`roadmap/roadmap.toml`; DEC-213, DEC-214, DEC-252, DEC-25
 
 * **(a) CCCs of `Σ`.** The hypothesis is HSCausal's `HasCCC`: a CCC of the regular part, read in
   the charts as a future causal curve of `dS²` (so it lies in the de Sitter region). A causal curve of
-  `Σ` through singular points of `𝒮` is not defined in the library and is not counted.
+  `Σ` through singular points of `𝒮` is not counted here; for these, `κ = −1`, `Σ` a lifted singular
+  HS-surface: `GX.LiftedSingularHSStructure.bbslem_CTC` (`GX.BBS.CTCOwn`).
 * **(b) Length.** l.1090–1094 measure the length of `f_ε ∘ γ` by the conformal factor `λ(ε)`; the
   singular κ-structures carry charts, not a metric, so « arbitrarily small length » is read as
   « inside every neighbourhood of the vertex » (the reading the planner took, DEC-213); at `κ = −1`

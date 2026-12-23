@@ -21,11 +21,10 @@ axioms only.
   l.1059) at every point of the line of every Misner model, in every subset of the source of the
   centring translation (`GX.GammaLinkCircle.DevData.futIn_singLine_eq_empty_of_misner`), and in an
   arbitrary `M` for the curves read in the Misner local model
-  (`GX.GammaLinkCircle.DevData.comp_futPast_eq_empty_of_misner`). It stays
-  partial: « no future, no past » for the curves of `M` of record (DEC-255 (a), read in *some*
+  (`GX.GammaLinkCircle.DevData.comp_futPast_eq_empty_of_misner`). « No future, no past » for the curves of `M` of record (DEC-255 (a), read in *some*
   local model) is proved in `GX.BBS.FutPastConverse` (`IsSingLinePointVia.futIn_eq_empty_of_misner`,
-  T-bbs-futpast-converse-semisimple, by germ independence), and the other open items of the row (« bounded by
-  light-like geodesics », the annulus × ℝ of l.1049–1052) are not here.
+  T-bbs-futpast-converse-semisimple, by germ independence). The whole proposition is in
+  `GX.BBS.ClassisingPrinted`, where the label is marked.
 
 > Misner lines: they are space-like, but have no future and no past. Moreover, any neighborhood of
 > the singular lines contains closed time-like curves. (l.541–542)

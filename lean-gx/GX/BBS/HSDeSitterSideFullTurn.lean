@@ -62,7 +62,7 @@ Research target `T-bbs-ds-side-full-turn` (`roadmap/roadmap.toml`; `papers/bbs/N
   `GX.AnnulusFullTurn.no_ccc_needed_torus`.
 * **(e) The circle.** `Z` homeomorphic to the circle is a hypothesis, proved in the instances. For the photons at the other ends of the leaves no circle is a hypothesis, and none is claimed.
 * **(f) The structure** on `Z` is the reading of l.1907–1916 taken in `GX.BBS.HSDeSitterSide`, SCOPE (a) and (c).
-* **(g)** In `leaf_turn` the image of `D ∘ β` is found from its limits at the two ends. The developing map of the universal cover of `T` (l.2107) is not constructed, nor `W` (l.2110).
+* **(g)** In `leaf_turn` the image of `D ∘ β` is found from its limits at the two ends. The developing map of the universal cover of `T` (l.2107) is not constructed, nor `W` (l.2110). Under the hypotheses of `full_turn`, `T` is the strip `{x − 1 < y < x}` of the plane of labels modulo the holonomy: `GX.AnnulusNormalForm.annulus_normal_form`.
 * **(h)** Positivity is not used, so neither convention (OQ-179) matters.
 * **(i) Repeated proofs.** `Between.exists_leafPath`, `ne`, `strictMono`, `turn`, `surjective`, and much of `leaf_turn`, repeat proofs of `GX.BBS.HSAnnulusFullTurn`, which are stated for `Fibred`. `Fibred` implies `Between`; this is not
   stated here. One copy would do.
