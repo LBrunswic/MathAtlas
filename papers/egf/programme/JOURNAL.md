@@ -451,3 +451,19 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178, OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process; and the pilot holds the experimenter's slot); T-egf-v3-package (waits on OQ-178 and OQ-182)
 - next: T-egf-quant-exact-generic, T-egf-alpha-density-tails, T-egf-reaudit-anchors; then T-egf-quant-sharp-constants
+
+## 2026-12-23 05:35 · wave of 3 · T-egf-quant-exact-generic, T-egf-alpha-density-tails, T-egf-reaudit-anchors; T-egf-alpha-head-pilot running
+- rulings since the last entry: none about EGF
+- T-egf-quant-exact-generic (close): graduated as EGF.Quant.ExactGeneric, AUDIT-2 clean. Minimal four moves, uniform target: for every countable set of translations one bounded source arbitrarily close to 1 has no exact finite outflow at any of them, and none on a dense G_delta of translations, which may be null; rational weights and translations included. Added to C-18's refutations. Every translation at once, or almost every one: open
+- T-egf-alpha-density-tails (close): graduated as EGF.Alpha.DensityTails, AUDIT-2 clean. Moments of the invariant density: h and 1/h in L^15 within 1/1600 of uniform; 1/h in L^(1/18) for weights at least 1/8, qualitative only; the planned high tail is no gain over Markov, proved
+- T-egf-reaudit-anchors (master): inflow-nonsingular, mixing-criteria, universality-ergodic, correction-witnesses, families, families-sphere, tori-minimal, sphere-dense-ergodic: no wrong theorem, every correction applied in v2 supported by its anchor, about ninety edits, every last audit clean. 23 packages left in two passes. Line references drift with every docstring edit: a script (declaration, file:line) found six stale ones beyond the audits
+- T-egf-alpha-head-pilot (repro, CPU): gate passed (free head, exact TV 0.166, 0.170, 0.184 against 0.30); the paired blocks are running
+- for the planner: T-egf-quant-alpha's class 3 without h >= m > 0, through 1/h in L^15 and truncating F_term: plausible to the auditor, with a power of 1/epsilon instead of a constant
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: a1c112b
+- gates: lean-egf ✓ (8170 declarations, 64 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: make check green
+- commits: 0f625ef4 e42ddee8 ca051f9a 4343fd42 (hub)
+- asks: OQ-178, OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
+- next: T-egf-quant-sharp-constants, T-egf-reaudit-constants; then a planning run
