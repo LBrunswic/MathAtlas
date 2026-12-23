@@ -1,0 +1,93 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-causal",
+ "files": [
+  "scaffold/LorentzScaffold/FlrwCausal.lean",
+  "scaffold/LorentzScaffold/FlrwCausal/Curves.lean",
+  "scaffold/LorentzScaffold/FlrwCausal/Cauchy.lean",
+  "scaffold/LorentzScaffold/FlrwCausal/Sphere.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-flrw-causal/Probe.lean",
+  "campaign/T-loc-flrw-causal/probe.log",
+  "campaign/T-loc-flrw-causal/ProbeAbstract.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 20 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None: the paper has no ledger.",
+ "definitions": {
+  "flrwSphere V n ha ha0": "]0, ∞[ × S^n, S^n the unit sphere of V with dim V = n + 1, metric -dt² + a(t)² (round metric), time-oriented by ∂_t (sbierski2023c.txt:113-117, K = +1; the paper's d is n). It is flrwTime of the strict library on posLine.",
+  "NoParticleHorizons a": "∫⁻ over ]0, 1] of 1/a = ∞ (:119-123). hasNoHorizon_iff: the same as ∫_t^s dt'/a unbounded as t → 0, for every s > 0.",
+  "IsBoundedEmbedding h j K": "j : F → W a closed C¹ embedding in a Euclidean space, |dj(b)| ≤ K |b|_h. Proved for the spheres and for a Euclidean space.",
+  "JoinedWithSpeed h L": "any two points of F are joined by a C¹ curve over [0, 1] of h-speed at most L. Proved for S^n, n ≥ 1, L = π."
+ },
+ "statements": [
+  {
+   "what": "globally hyperbolic, every slice a Cauchy surface (:117-119), a > 0 of class C², with or without horizons",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwSphere_globallyHyperbolic",
+    "Lorentz.WarpedProduct.flrwSphere_isCauchySurface",
+    "Lorentz.WarpedProduct.flrwSphere_isCauchyHypersurface",
+    "Lorentz.WarpedProduct.flrwTime_globallyHyperbolic",
+    "Lorentz.WarpedProduct.flrwTime_isCauchySurface",
+    "Lorentz.WarpedProduct.flrwTime_isCauchyHypersurface",
+    "Lorentz.WarpedProduct.flrwTime_hasCauchyHypersurface",
+    "Lorentz.WarpedProduct.flrwFlat_globallyHyperbolic"
+   ]
+  },
+  {
+   "what": "Proposition 3.6 as printed (:704-712), n ≥ 1, a > 0 continuous",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwSphere_prop_3_6",
+    "Lorentz.WarpedProduct.flrwSphere_exists_slice_subset_past",
+    "Lorentz.WarpedProduct.flrwTime_lt_of_flrwConformalTime",
+    "Lorentz.WarpedProduct.joinedWithSpeed_sphere"
+   ]
+  },
+  {
+   "what": "(A) and (B) of Causal.Causality.not_pastBoundaryChart_of_flrwType, in the form for an extension",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwSphere_condA",
+    "Lorentz.WarpedProduct.flrwSphere_condB",
+    "Lorentz.WarpedProduct.flrwTime_iUnion_future",
+    "Lorentz.WarpedProduct.flrwTime_exists_isCauchySurface_subset_past",
+    "Lorentz.WarpedProduct.flrwTime_exists_mem_slice"
+   ]
+  },
+  {
+   "what": "with particle horizons the second statement of 3.6 fails",
+   "decls": [
+    "Lorentz.WarpedProduct.not_slice_subset_past_of_horizons"
+   ]
+  }
+ ],
+ "instances": [
+  "Lorentz.WarpedProduct.flrwSphere_instance: a(t) = t on ]0, ∞[ × S³ has all the hypotheses.",
+  "isBoundedEmbedding_sphere, isBoundedEmbedding_flat and joinedWithSpeed_sphere: the two hypotheses on F."
+ ],
+ "against_the_print": "a → 0 for t → 0 is not asked. That γ is timelike is not used in 3.6, only that it is parametrised by t. d ≥ 1 is needed: S⁰ has two points and no curve between them.",
+ "findings": [],
+ "findings_note": "Nothing wrong in :704-741.",
+ "questions": [],
+ "not_proved": [
+  "The remark :742-743, 3.6 for every compact spatial geometry: the general theorems take IsBoundedEmbedding and JoinedWithSpeed as hypotheses. For a compact connected Riemannian F they need Whitney's embedding with a compactness bound, and a finite diameter with C¹ curves.",
+  "The Cauchy surfaces for a scale factor that is only continuous: the library's closedness of ≤ in small open sets asks a C² metric. The paper has a of class C²."
+ ],
+ "consumers_need": {
+  "Theorem 1.5": [
+   "Here: causal, causally arc-connected (strict library), (A), (B). ProbeAbstract.lean feeds them to IsSpacetimeExtension.not_pastBoundaryChart_of_flrwType at the pin, with the one-connectedness as a hypothesis.",
+   "Future one-connectedness in ETT's sense, Causal.Causality.FutureOneConnected. T-loc-flrw-one-connected gives Sbierski's notion, IsFutureOneConnected, by piecewise C^k timelike curves; the passage to chronal curves is T-lor-chronal-polygons (ready, not done).",
+   "The past boundary chart at a point of ∂⁻ι(M) for a C⁰ extension, T-loc-c0-past-boundary-chart (planned): PastBoundaryChartData for a causality of the chart, with the agreement of the chronologies inside and the closedness condition of Causal.FlrwTwoCausalities.",
+   "A new pin of lean-causal in lean-lorentz: Causal.FlrwTwoCausalities is newer than the present one. Its extension forms take (A) and (B) with the text of flrwSphere_condA and flrwSphere_condB (compared by reading, not compiled).",
+   "Instances on the spacetime and on M̃: Nonempty M; M̃ Hausdorff and second countable.",
+   "Added by AUDIT-1: the extension of Definition 1.2 for a metric g of class C^2 (IsCkExtension asks a smooth one), the past boundary of Definition 1.3, and the agreement of the chronologies of N and of the chart. With the confinement in place of the one-connectedness, T-lor-chronal-polygons is not needed: plan_review."
+  ]
+ },
+ "kb_proposals": [
+  "How far a causal curve of -dt² + a² h goes: map (t, q) to (K ∫dt/a, j(q)) in Minkowski space, j an embedding with |dj| ≤ K. The map sends future causal vectors to future causal ones (le_map_of_cones), and minkowskiTime_norm_le_of_le gives the bound; no integral of speeds is written.",
+  "Along a past-inextensible curve t tends to its infimum: do not take limits, use PastInextensible.exists_mem_of_mem_Iplus with the slices as Cauchy surfaces."
+ ],
+ "notes": "No file outside the dispatch was changed. Causal.FlrwType is at the pin but not built in lean-lorentz (nothing imports it); ProbeAbstract.lean was compiled against a private .olean, since removed."
+}

@@ -1,0 +1,204 @@
+{
+ "target": "T-loc-flrw-causal",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Proposition 3.6 for K = +1 is proved as printed, and every slice is a Cauchy surface in both senses, for every positive C² scale factor. No statement or proof is wrong. No ledger row, no mark: confirmed. Minor: two checklists and one wording. For Theorem 1.5 two things are missing from the closer's list, and one thing on it can go: with a small change of the abstract theorem, written below, T-lor-chronal-polygons is not needed.",
+ "labels": [],
+ "rows_and_marks": "The paper has no ledger; no ``**`label`**`` in the four files.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the four files, exit 0; Probe.lean gives the committed log, 20 declarations, all [propext, Classical.choice, Quot.sound]. ProbeAbstract.lean needs Causal.FlrwType, which is at the pin and not built: with a private .olean of it in /tmp the probe compiles, so (A) and (B) have the form that the pinned abstract theorem takes. The two edited files compile."
+ },
+ "checks": {
+  "spacetime": "]0, ∞[ × S^n, −dt² + a(t)² γ, γ the metric of the unit sphere of a Euclidean V of dimension n + 1, time-oriented by ∂_t: the paper's (M, g) for K = +1 with d = n (:113–117). a is a function on ℝ of which only the values on ]0, ∞[ are used.",
+  "NoParticleHorizons": "∫⁻ over ]0, 1] of 1/a as a number of [0, ∞], equal to ∞. a > 0 and continuous on ]0, 1], so the integrand is positive and measurable and only 0 matters: the condition of :117–121. hasNoHorizon_iff is right in both directions.",
+  "how_far": "(t, q) ↦ (K∫dt/a, j(q)): a future causal (v, b) has a²|b|² ≤ v², so |dj b| ≤ K|b| ≤ Kv/a, the first component. Right. K = 1 and j the inclusion for the sphere: the chord is at most the arc.",
+  "slices": "HasBoundedFibres over the line of t, the bound continuous in t. The notions are IsCauchySurface (ETT, continuous causal curves) and IsCauchyHypersurface (Definition 2.12, smooth embedded and met once). n ≥ 1 for the second, since a hypersurface needs dimension d + 1 ≥ 2.",
+  "proposition_3_6": [
+   "γ : ]0, 1[ → M with t(γ(s)) = s; that it is timelike is not used, rightly: the proof only uses that γ passes through each slice.",
+   "First statement: the printed equality, and the stronger one of the proof, ⋃ I⁺(γ(s)) = M over 0 < s < s₀.",
+   "Second: some t₀ > 0 with {t₀} × S^d ⊆ I⁻(γ(s₀)).",
+   "I^± are Sbierski's, by piecewise smooth curves; 2312.07443, :311–325, has the same.",
+   "d ≥ 1, as printed: S⁰ has no curve between its two points."
+  ],
+  "lower_bound": "The great circle run at the conformal time has a|σ̇| = π/∫ < 1. Ends right. It asks ∫ > π strictly, as in the print.",
+  "conditions_A_B": "Compared with Causal/FlrwType.lean at the pin (compiled) and with not_pastBoundaryChartData_of_isOpenEmbedding of Causal/FlrwTwoCausalities.lean (read): the same text up to bound names, CN the causality of flrwSphere. (A) is proved for past-inextensible causal curves, more than asked.",
+  "with_horizons": "If ∫_t^{s'} dt/a ≤ 1 for all t < s', a causal curve that ends over q at the time s' stays within the chord distance 1 of q, and −q is at 2. Right, for every slice and every n, 0 included.",
+  "instance": "a(t) = t: ∫_t^s = log(s/t). d = 3. Right; a → 0 as in the print.",
+  "IsBoundedEmbedding_JoinedWithSpeed": "Hypotheses on the fibre, both satisfiable and both proved for the round spheres (n ≥ 1 for the second); the first for Euclidean spaces, where the second fails. The remark :742–743 for every compact geometry is not claimed.",
+  "duplicates": "None. HasBoundedFibres and the facts on the line of t come from NoUGHDFlat/Bounded.lean and InteriorReach/Cauchy.lean. The interior has another base (−r) and another bound.",
+  "scope": "This target's files only."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Curves.lean, Cauchy.lean",
+   "what": "No hypothesis checklist.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Cauchy.lean, HasNoHorizon",
+   "what": "The docstring says « → ∞ », the definition says « not bounded ». Equivalent, by monotony.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-flrw-causal/REPORT.json, consumers_need",
+   "what": "The list for Theorem 1.5 is not complete.",
+   "fix": "edits, and plan_review."
+  }
+ ],
+ "paper_findings": "None. Nothing is wrong at :704–741.",
+ "plan_review": {
+  "target": "T-loc-flrw-c0-inextendible, Theorem 1.5",
+  "missing_from_the_list": [
+   "The extension itself. IsCkExtension (Definition 2.15 of 1507.00601) asks a smooth metric on M, field isCkMetric_source : gN.IsCkMetric ∞. An FLRW metric is of class C² only (:115–117), and Definition 1.2 allows it. A notion for gN of class C² is needed: the same structure with that field weakened. Without it Theorem 1.5 could only be stated for smooth a.",
+   "The past boundary ∂⁻ι(M) of Definition 1.3, and « past C⁰-inextendible » of Definition 1.4: p̃ is the end of a smooth timelike curve. M̃ is not asked to be connected there; only ∂ι(M) ≠ ∅.",
+   "The agreement of the chronologies, hagree: ≪ of M in ι⁻¹(U) and ≪ of the chart in U, for U inside the graph. For the metrics it is the isometry; the time orientations agree on the region above the graph since it is connected: TimeOrientation.agreeSet, subset_agreeSet, lt_of_lt_agreeSet (Lorentz.InteriorCompact), and exists_lift for the converse. C' has to be a causality on M̃: that of the chart domain, extended.",
+   "T-loc-c0-past-boundary-chart owes the fields, and also the condition that the frontier of the inside misses ι(M), (2.3)."
+  ],
+  "on_the_list_and_right": [
+   "(A), (B), causal, causally arc-connected: here.",
+   "The new pin of lean-causal, for FlrwTwoCausalities.",
+   "M̃ Hausdorff and second countable: hypotheses of the definition."
+  ],
+  "one_connectedness": {
+   "question": "Can the abstract theorem be restated with Sbierski's notion, so that T-lor-chronal-polygons is not needed; which is shorter?",
+   "answer": "Yes, and it is much shorter: it is done, about 150 lines, below. The proof deforms one curve only, the piece of the vertical line γ̃ of the chart, and into a curve through a given point that one may choose. Both can be taken smooth. So the one-connectedness is replaced by: every point z of the diamond of N between γ(s) and γ(s₀) is on a chronal curve homotopic in N, with fixed ends, to that piece of γ. IsFutureOneConnected gives it in ten lines. The confinement argument is the one of Causal.DiamondConfinement, unchanged.",
+   "what_it_asks_of_the_chart": "That the piece of ι⁻¹ ∘ γ̃ from s to s₀ is a timelike curve of class C^k. It is a vertical line of a smooth chart, so T-loc-c0-past-boundary-chart should export it beside the data, whose field `curve` is only chronal.",
+   "chronal_polygons": "It keeps its own use: the ladder's node future_one_connected for Schwarzschild and FLRW. Theorem 1.5 need not wait for it; remove it from `depends` of T-loc-flrw-c0-inextendible."
+  },
+  "order": [
+   "lean-causal: the restated theorem (a small layer-1 target); then the pin.",
+   "T-loc-flrw-one-connected (audited).",
+   "T-loc-c0-past-boundary-chart, with the definitions for a C² metric, (2.3) and the smooth vertical line.",
+   "The assembly."
+  ],
+  "hardest": "T-loc-c0-past-boundary-chart: the Lipschitz graph and its position between ι(M) and the rest. The other pieces are short."
+ },
+ "lean_for_the_plan": {
+  "status": "Written by the auditor. Compiled with lake env lean -DwarningAsError=true, standard axioms: the first in lean-causal on the present tree, the second in lean-lorentz. Not part of this graduation. Somebody else must read the statements; module docstrings to be added. The time reversal is not written.",
+  "files": [
+   {
+    "proposed": "lean-causal/scaffold (layer 1), to become Causal/FlrwConfinement.lean",
+    "decls": [
+     "Causal.Causality.PastBoundaryChartData.IsConfined",
+     "Causal.Causality.PastBoundaryChartData.IsConfined.subset_diamond",
+     "Causal.Causality.PastBoundaryChartData.isConfined_of_homotopies",
+     "Causal.Causality.not_pastBoundaryChartData_of_isConfined",
+     "Causal.not_pastBoundaryChartData_of_isOpenEmbedding_of_confined"
+    ],
+    "content": "import Causal.FlrwTwoCausalities\n\nnamespace Causal\n\nopen Set Function TopologicalSpace Topology Filter Relation\n\nuniverse u v\n\nvariable {M : Type u} [TopologicalSpace M]\n\nnamespace Causality\n\nvariable {C C' : Causality M} {W Ũ : Opens M} {p : M}\n\n/-- **The confinement asked of `W`**, in place of its future one-connectedness: for `0 < s < s₀` the diamond of `C` in `W` from `γ̃ s` to `γ̃ s₀` lies in the chart. -/\ndef PastBoundaryChartData.IsConfined (d : C'.PastBoundaryChartData W Ũ p) (C : Causality M) : Prop :=\n  ∀ s ∈ Ioo 0 d.s₀, C.Iplus W {d.curve s} ∩ C.Iminus W {d.curve d.s₀} ⊆ Ũ\n\nnamespace PastBoundaryChartData\n\n/-- Step (b), (4.2)'s `⊆`, from the confinement. -/\ntheorem IsConfined.subset_diamond {d : C'.PastBoundaryChartData W Ũ p} (hconf : d.IsConfined C) (hcac : C.CausallyArcConnectedOn W)\n    (hagree : C.ChronologyAgreesOn C' d.inside) (hclosed : ∀ x ∈ d.inside, C.Iplus (W ⊓ Ũ) {x} ⊆ d.inside) {s : ℝ} (hs : s ∈ Ioo 0 d.s₀) :\n    C.Iplus W {d.curve s} ∩ C.Iminus W {d.curve d.s₀} ⊆ C'.Iplus Ũ {p} ∩ C'.Iminus Ũ {d.curve d.s₀} := by\n  have hs₀ := d.s₀_mem\n  have hVŨ : d.inside ≤ Ũ := d.inside_le.trans inf_le_right\n  have hxV : d.curve s ∈ d.inside := d.curve_mem s ⟨hs.1, (hs.2.trans hs₀.2).le⟩\n  have hyV : d.curve d.s₀ ∈ d.inside := d.curve_mem _ ⟨hs₀.1, hs₀.2.le⟩\n  have hps : C'.lt Ũ p (d.curve s) := by\n    have := d.chronalCurveOn.lt_of_lt le_rfl hs.1 (hs.2.trans hs₀.2).le\n    rwa [d.curve_zero] at this\n  rintro z ⟨h1, h2⟩\n  have h1 := Precausality.mem_Iplus_singleton.1 h1\n  have h2 := Precausality.mem_Iminus_singleton.1 h2\n  -- a chronal curve of `W` between two points of the closed diamond stays in the chart\n  have key : ∀ a b, C.lt W a b → (a = d.curve s ∨ C.lt W (d.curve s) a) → (b = d.curve d.s₀ ∨ C.lt W b (d.curve d.s₀)) → a ∈ Ũ → b ∈ Ũ →\n      C.lt (W ⊓ Ũ) a b := by\n    intro a b hab ha hb haU hbU\n    obtain ⟨c, hc, hc0, hc1⟩ := ((hcac W le_rfl a b).2).1 hab\n    have hmem : ∀ t ∈ Icc (0 : ℝ) 1, c t ∈ W ⊓ Ũ := by\n      intro t ht\n      refine ⟨hc.mem t ht, ?_⟩\n      rcases ht.1.eq_or_lt with h | h\n      · rw [← h, hc0]; exact haU\n      rcases ht.2.eq_or_lt with h' | h'\n      · rw [h', hc1]; exact hbU\n      have e1 : C.lt W a (c t) := by rw [← hc0]; exact hc.lt_of_lt le_rfl h ht.2\n      have e2 : C.lt W (c t) b := by rw [← hc1]; exact hc.lt_of_lt ht.1 h' le_rfl\n      refine hconf s hs ⟨Precausality.mem_Iplus_singleton.2 ?_, Precausality.mem_Iminus_singleton.2 ?_⟩\n      · rcases ha with ha | ha\n        exacts [ha ▸ e1, C.lt_trans ha e1]\n      · rcases hb with hb | hb\n        exacts [hb ▸ e2, C.lt_trans e2 hb]\n    rw [← hc0, ← hc1]\n    have hc' : C.ChronalCurveOn (W ⊓ Ũ) c 0 1 := CurveOn.restrict hc le_rfl le_rfl inf_le_left hmem\n    exact hc'.lt_of_lt le_rfl zero_lt_one le_rfl\n  have hzU : z ∈ Ũ := hconf s hs ⟨Precausality.mem_Iplus_singleton.2 h1, Precausality.mem_Iminus_singleton.2 h2⟩\n  have h1' := d.lt_inside_of_lt_inf hcac hagree hclosed hxV (key _ _ h1 (.inl rfl) (.inr h2) (hVŨ hxV) hzU)\n  have h2' := d.lt_inside_of_lt_inf hcac hagree hclosed (C'.lt_mem_right h1') (key _ _ h2 (.inr h1) (.inl rfl) hzU (hVŨ hyV))\n  exact ⟨Precausality.mem_Iplus_singleton.2 (C'.lt_trans hps (C'.lt_mono hVŨ h1')), Precausality.mem_Iminus_singleton.2 (C'.lt_mono hVŨ h2')⟩\n\n/-- **The confinement from homotopies**: it is enough that every point `z` of the diamond is on a chronal curve homotopic in `W` to the piece of `γ̃` from `s` to `s₀`. Only this curve and curves through `z` of one's\nchoice are used, so the homotopies of a class of smooth timelike curves serve (Sbierski 1507.00601, Definition 2.13). -/\ntheorem isConfined_of_homotopies [T2Space M] (d : C'.PastBoundaryChartData W Ũ p) (hcac : C.CausallyArcConnectedOn W) (hagree : C.ChronologyAgreesOn C' d.inside)\n    (hclosed : ∀ x ∈ d.inside, C.Iplus (W ⊓ Ũ) {x} ⊆ d.inside)\n    (hh : ∀ s ∈ Ioo 0 d.s₀, ∀ z, C.lt W (d.curve s) z → C.lt W z (d.curve d.s₀) →\n      ∃ Γ γ₁, C.ChronalHomotopyOn W Γ (fun t => d.curve ((d.s₀ - s) * t + s)) γ₁ ∧ ∃ u ∈ Icc (0 : ℝ) 1, γ₁ u = z) : d.IsConfined C := by\n  rintro s hs z ⟨hz1, hz2⟩\n  obtain ⟨Γ, γ₁, hΓ, u, hu, rfl⟩ := hh s hs z (Precausality.mem_Iplus_singleton.1 hz1) (Precausality.mem_Iminus_singleton.1 hz2)\n  have hs₀ := d.s₀_mem\n  have hVŨ : d.inside ≤ Ũ := d.inside_le.trans inf_le_right\n  have hxV : d.curve s ∈ d.inside := d.curve_mem s ⟨hs.1, (hs.2.trans hs₀.2).le⟩\n  have hps : C'.lt Ũ p (d.curve s) := by\n    have := d.chronalCurveOn.lt_of_lt le_rfl hs.1 (hs.2.trans hs₀.2).le\n    rwa [d.curve_zero] at this\n  have hD : (C.relativeTo W).ChronologyAgreesOn C W := fun U hU x y => LocalCausality.extend_lt_iff (L := C.restrict W) hU\n  have hΓ' : (C.relativeTo W).ChronalHomotopyOn W Γ (fun t => d.curve ((d.s₀ - s) * t + s)) γ₁ :=\n    ⟨hΓ.continuousOn, fun t ht => hD.symm.chronalCurveOn (hΓ.chronalCurveOn t ht), hΓ.fix_zero, hΓ.fix_one, hΓ.eqOn_zero, hΓ.eqOn_one⟩\n  have hcl : closure ((C.relativeTo W).Iplus Ũ {d.curve s} ∩ (C.relativeTo W).Iminus Ũ {d.curve d.s₀}) ⊆ Ũ := by\n    refine (closure_mono ?_).trans d.closure_subset\n    rintro w ⟨h1, h2⟩\n    have h1' : C.lt (Ũ ⊓ W) (d.curve s) w := Precausality.mem_Iplus_singleton.1 h1\n    have h2' : C.lt (Ũ ⊓ W) w (d.curve d.s₀) := Precausality.mem_Iminus_singleton.1 h2\n    rw [inf_comm] at h1' h2'\n    have h3 := d.lt_inside_of_lt_inf hcac hagree hclosed hxV h1'\n    have h4 := d.lt_inside_of_lt_inf hcac hagree hclosed (C'.lt_mem_right h3) h2'\n    exact ⟨Precausality.mem_Iplus_singleton.2 (C'.lt_trans hps (C'.lt_mono hVŨ h3)), Precausality.mem_Iminus_singleton.2 (C'.lt_mono hVŨ h4)⟩\n  have h5 := hΓ'.mapsTo_of_closure_subset (Ũ := Ũ) (x := d.curve s) (y := d.curve d.s₀) (by simp) (by simp)\n    (fun t ht => d.chronalCurveOn.mem _ ⟨by nlinarith [ht.1, hs.1, hs.2], by nlinarith [ht.2, hs₀.2, hs.2]⟩) hcl\n  have h6 : uncurry Γ (1, u) ∈ Ũ := h5 ⟨⟨zero_le_one, le_rfl⟩, hu⟩\n  rwa [uncurry_apply_pair, hΓ.eqOn_one hu] at h6\n\nend PastBoundaryChartData\n\n/-- **Sbierski 2312.07443 Thm 1.5, abstract, with the confinement in place of the future one-connectedness**: `not_pastBoundaryChartData_of_agreesOn` with `hfoc` replaced by `d.IsConfined C`. -/\ntheorem not_pastBoundaryChartData_of_isConfined [T2Space M] [SecondCountableTopology M]\n    (hcac : C.CausallyArcConnectedOn W)\n    (hcaus : ∀ ⦃x y : M⦄, C.le W x y → C.le W y x → x = y)\n    (hA : ∀ (I : Set ℝ) (γ : ℝ → M), C.PastInextensible W I γ →\n      (∀ a ∈ I, ∀ b ∈ I, C.ChronalCurveOn W γ a b) → ⋃ t ∈ I, C.Iplus W {γ t} = W)\n    (hB : ∀ x ∈ W, ∃ S : Set M, C.IsCauchySurfaceOn W S ∧ S ⊆ C.Iminus W {x})\n    (d : C'.PastBoundaryChartData W Ũ p) (hconf : d.IsConfined C) (hagree : C.ChronologyAgreesOn C' d.inside)\n    (hclosed : ∀ x ∈ d.inside, C.Iplus (W ⊓ Ũ) {x} ⊆ d.inside) : False := by\n  have hs₀ := d.s₀_mem\n  have hVW : d.inside ≤ W := d.inside_le.trans inf_le_left\n  have hyV : d.curve d.s₀ ∈ d.inside := d.curve_mem _ ⟨hs₀.1, hs₀.2.le⟩\n  have hdiam : C.Iminus W {d.curve d.s₀} ⊆ C'.Iplus Ũ {p} ∩ C'.Iminus Ũ {d.curve d.s₀} := by\n    intro x hx\n    have hhalf : d.s₀ / 2 ∈ Ioc (0 : ℝ) 1 := ⟨by linarith [hs₀.1], by linarith [hs₀.2]⟩\n    obtain ⟨hinex, hchr⟩ := d.pastInextensible_of_agreesOn hagree d.chronalCurveOn hhalf\n      (fun t ht => d.curve_mem t ⟨ht.1, ht.2.trans hhalf.2⟩)\n      (by rw [d.curve_zero]; exact d.not_mem)\n    have hxW : x ∈ (W : Set M) := Precausality.Iminus_subset_carrier hx\n    rw [← hA _ _ hinex hchr] at hxW\n    obtain ⟨t, ht, hxt⟩ := mem_iUnion₂.1 hxW\n    exact hconf.subset_diamond hcac hagree hclosed ⟨ht.1, by linarith [ht.2, hs₀.1]⟩ ⟨hxt, hx⟩\n  obtain ⟨S, hS, hSy⟩ := hB _ (hVW hyV)\n  have hSK : S ⊆ closure (C'.Iplus Ũ {p} ∩ C'.Iminus Ũ {d.curve d.s₀}) := (hSy.trans hdiam).trans subset_closure\n  obtain ⟨σ, hσ, hσ0, hσmem, hσ1⟩ := d.avoid _ d.isCompact_closure d.closure_subset\n  have hσinex : C.PastInextensible W (Ioc 0 1) σ :=\n    (d.pastInextensible_of_agreesOn hagree hσ ⟨zero_lt_one, le_rfl⟩ (fun t ht => (hσmem t ht).1) hσ0).1\n  obtain ⟨x₀, hx₀⟩ : S.Nonempty := by\n    obtain ⟨J, Z, hZ, -⟩ := exists_inextensible_of_t1_secondCountable hσinex.1\n    obtain ⟨x, ⟨-, hxS⟩, -⟩ := hS J Z hZ\n    exact ⟨x, hxS⟩\n  have hy1 : C.lt W (d.curve d.s₀) (σ 1) := by\n    have h1 : C'.lt Ũ (d.curve d.s₀) (σ 1) := C'.lt_trans (d.chronalCurveOn.lt_of_lt hs₀.1.le hs₀.2 le_rfl) hσ1\n    exact C.lt_mono hVW ((hagree _ le_rfl _ _).2 (Precausality.mem_Iplus_singleton.1 (d.futureClosed _ hyV (Precausality.mem_Iplus_singleton.2 h1))))\n  obtain ⟨t, ht, htS⟩ := hσinex.exists_mem_of_mem_Iplus hS hcac hcaus\n    ⟨1, ⟨zero_lt_one, le_rfl⟩, x₀, hx₀, C.lt_trans (Precausality.mem_Iminus_singleton.1 (hSy hx₀)) hy1⟩\n  exact (hσmem t ht).2 (hSK htS)\n\nend Causality\n\n/-- **The same for an open embedding `ι : N → M` that carries no causality**, with Sbierski's (2.3). In place of the future one-connectedness of `N`: every point `z` of the diamond of `N` between the points of `γ̃` at `s`\nand `s₀` is on a chronal curve homotopic in `N`, with fixed ends, to the piece of `γ̃`. For a Lorentzian `N` that is future one-connected in Sbierski's sense (1507.00601, Definition 2.13), and a smooth `γ̃`, it holds. -/\ntheorem not_pastBoundaryChartData_of_isOpenEmbedding_of_confined {N : Type v} [TopologicalSpace N] {CN : Causality N} {ι : N → M} [T2Space M] [SecondCountableTopology M]\n    (hι : IsOpenEmbedding ι) (hcac : CN.CausallyArcConnected) (hcaus : CN.IsCausal)\n    (hA : ∀ (I : Set ℝ) (δ : ℝ → N), CN.PastInextensible ⊤ I δ →\n      (∀ a ∈ I, ∀ b ∈ I, CN.ChronalCurveOn ⊤ δ a b) → ⋃ t ∈ I, CN.Iplus ⊤ {δ t} = univ)\n    (hB : ∀ x : N, ∃ S : Set N, CN.IsCauchySurface S ∧ S ⊆ CN.Iminus ⊤ {x})\n    {C' : Causality M} {Ũ : Opens M} {p : M} (d : C'.PastBoundaryChartData ⟨range ι, hι.isOpen_range⟩ Ũ p)\n    (hhom : ∀ s ∈ Ioo 0 d.s₀, ∀ x y z : N, ι x = d.curve s → ι y = d.curve d.s₀ → CN.lt ⊤ x z → CN.lt ⊤ z y →\n      ∃ (Γ : ℝ → ℝ → N) (γ₀ γ₁ : ℝ → N), CN.ChronalHomotopyOn ⊤ Γ γ₀ γ₁ ∧ (∀ t ∈ Icc (0 : ℝ) 1, ι (γ₀ t) = d.curve ((d.s₀ - s) * t + s)) ∧ ∃ u ∈ Icc (0 : ℝ) 1, γ₁ u = z)\n    (hagree : ∀ U : Opens M, U ≤ d.inside → ∀ x y : N,\n      CN.lt (preimageOpens hι.continuous U) x y ↔ C'.lt U (ι x) (ι y))\n    (hfr : ∀ x : N, ι x ∈ Ũ → ι x ∉ frontier (d.inside : Set M)) : False := by\n  have hne : range ι ≠ univ := fun h => d.not_mem (show p ∈ range ι from h ▸ mem_univ p)\n  haveI : Nonempty N :=\n    let ⟨x, _⟩ := (d.inside_le (d.curve_mem 1 ⟨zero_lt_one, le_rfl⟩)).1\n    ⟨x⟩\n  have hext := isSpacetimeExtension_pushLocal (CN := CN) hι hne\n  have hag := pushLocal_extend_chronologyAgreesOn hι (d.inside_le.trans inf_le_left) hagree\n  have hle : (⟨range ι, hι.isOpen_range⟩ : Opens M) ≤ ⟨range ι, hι.isOpen_range⟩ := le_rfl\n  have hcl : ∀ x ∈ d.inside, (CN.pushLocal hι).extend.Iplus (⟨range ι, hι.isOpen_range⟩ ⊓ Ũ) {x} ⊆ d.inside :=\n    hag.Iplus_subset_inside (hext.causallyArcConnectedOn hcac) (fun z hz => ?_) fun x hx => (d.futureClosed x hx).trans Precausality.Iplus_subset_carrier\n  · refine Causality.not_pastBoundaryChartData_of_isConfined (C := (CN.pushLocal hι).extend) (hext.causallyArcConnectedOn hcac) (hext.le_antisymm_rangeOpens hcaus)\n      (hext.iUnion_Iplus_eq_of_pastInextensible hA) (hext.exists_isCauchySurfaceOn_subset_Iminus hB) d\n      (d.isConfined_of_homotopies (hext.causallyArcConnectedOn hcac) hag hcl fun s hs w h1 h2 => ?_) hag hcl\n    obtain ⟨x, z, hx, hz, h1⟩ := (LocalCausality.extend_lt_iff (L := CN.pushLocal hι) hle).1 h1\n    obtain ⟨z', y, hz', hy, h2⟩ := (LocalCausality.extend_lt_iff (L := CN.pushLocal hι) hle).1 h2\n    obtain rfl : z' = z := hι.injective (hz'.trans hz.symm)\n    obtain ⟨Γ, γ₀, γ₁, hΓ, h0, u, hu, hu'⟩ := hhom s hs x y z' hx hy (CN.lt_mono le_top h1) (CN.lt_mono le_top h2)\n    have hcurve : ∀ c : ℝ → N, CN.ChronalCurveOn ⊤ c 0 1 → (CN.pushLocal hι).extend.ChronalCurveOn ⟨range ι, hι.isOpen_range⟩ (ι ∘ c) 0 1 := fun c hc =>\n      hext.isEMorphismOn.chronalCurveOn_comp le_rfl (fun x _ => mem_range_self x) hc\n    refine ⟨fun t v => ι (Γ t v), ι ∘ γ₁, ⟨hι.continuous.comp_continuousOn hΓ.continuousOn, fun t ht => hcurve _ (hΓ.chronalCurveOn t ht), fun t ht => ?_, fun t ht => ?_,\n      fun v hv => ?_, fun v hv => congrArg ι (hΓ.eqOn_one hv)⟩, u, hu, (congrArg ι hu').trans hz⟩\n    · exact (congrArg ι (hΓ.fix_zero t ht)).trans (h0 0 (by simp))\n    · exact (congrArg ι (hΓ.fix_one t ht)).trans (h0 1 (by simp))\n    · exact (congrArg ι (hΓ.eqOn_zero hv)).trans (h0 v hv)\n  · by_contra h\n    obtain ⟨x, hx⟩ := hz.1.2\n    exact hfr x (hx ▸ hz.2) (hx ▸ ⟨hz.1.1, by rwa [d.inside.isOpen.interior_eq]⟩)\n\nend Causal\n"
+   },
+   {
+    "proposed": "lean-lorentz, with the assembly of Theorem 1.5",
+    "decls": [
+     "Lorentz.TimeOrientation.IsFutureOneConnected.exists_chronalHomotopy"
+    ],
+    "content": "import Lorentz.C0Curves\n\nopen Set Topology TopologicalSpace Function\nopen scoped Manifold ContDiff\n\nnamespace Lorentz\n\nuniverse u v\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] {g : Metric E M} {τ : TimeOrientation g}\n\n/-- **What Theorem 1.5 of Sbierski 2312.07443 uses of Proposition 3.1**: in a spacetime that is future one-connected in the sense of Definition 2.13 (piecewise C^n timelike curves), a future-directed timelike curve `γ₀` over\n`[0, 1]` is chronally homotopic, with fixed ends, to a curve through any given point `z` between its ends. No ETT chronal curve is deformed. -/\ntheorem TimeOrientation.IsFutureOneConnected.exists_chronalHomotopy {n : ℕ∞ω} (hn : n ≠ 0) [IsManifold 𝓘(ℝ, E) n M] (h : τ.IsFutureOneConnected n) {γ₀ : ℝ → M} (hγ₀ : τ.IsFutureDirectedCurve n (Icc 0 1) γ₀)\n    {z : M} (h1 : τ.causality.lt ⊤ (γ₀ 0) z) (h2 : τ.causality.lt ⊤ z (γ₀ 1)) :\n    ∃ (Γ : ℝ → ℝ → M) (γ₁ : ℝ → M), τ.causality.ChronalHomotopyOn ⊤ Γ γ₀ γ₁ ∧ ∃ u ∈ Icc (0 : ℝ) 1, γ₁ u = z := by\n  have ha1 : (0 : ℝ) < 1 / 2 := by norm_num\n  have ha2 : (1 / 2 : ℝ) < 1 := by norm_num\n  obtain ⟨c₁, h3, -, h4, h5⟩ := (causality_lt_iff_exists_curveOn_Icc hn ha1).1 h1\n  obtain ⟨c₂, h6, -, h7, h8⟩ := (causality_lt_iff_exists_curveOn_Icc hn ha2).1 h2\n  let c : ℝ → M := fun u ↦ if u ≤ 1 / 2 then c₁ u else c₂ u\n  have e1 : EqOn c c₁ (Icc 0 (1 / 2)) := fun u hu ↦ if_pos hu.2\n  have e2 : EqOn c c₂ (Icc (1 / 2) 1) := fun u hu ↦ by\n    rcases hu.1.eq_or_lt with h | h\n    · rw [← h]; exact (if_pos le_rfl).trans (h5.trans h7.symm)\n    · exact if_neg (not_le.2 h)\n  have h9 := (h3.congr e1).union (h6.congr e2) (isGreatest_Icc ha1.le) (isLeast_Icc ha2.le)\n  rw [Icc_union_Icc_eq_Icc ha1.le ha2.le] at h9\n  have hc : τ.IsFutureDirectedCurve n (Icc 0 1) c := (isFutureDirectedCurve_iff hn).2 ⟨⟨0, by simp, 1, by simp, zero_ne_one⟩, h9⟩\n  obtain ⟨-, -, -, -, Γ, hΓ⟩ := h (γ₀ 0) (γ₀ 1) γ₀ c hγ₀ rfl rfl hc ((e1 (left_mem_Icc.2 ha1.le)).trans h4) ((e2 (right_mem_Icc.2 ha2.le)).trans h8)\n  exact ⟨Γ, c, ((isTimelikeHomotopy_iff hn).1 hΓ).1, 1 / 2, ⟨ha1.le, ha2.le⟩, (e1 (right_mem_Icc.2 ha1.le)).trans h5⟩\n\nend Lorentz\n"
+   }
+  ]
+ },
+ "for_the_registers": [
+  "A layer-1 target for the restated theorem; T-loc-flrw-c0-inextendible then does not depend on T-lor-chronal-polygons.",
+  "The definition of an extension for a C² metric: a new structure, not a change of IsCkExtension, on which marks rest."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Curves.lean",
+   "old": "## SCOPE (disclosed)\n",
+   "new": "## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| `J` an interval, `a > 0` continuous on `J` | ✓ carried; ⚠ weakened: the paper has `J = ]0, ∞[` and `a` of class C² |\n| `F = S^d` with the round metric | ⚠ weakened: any `F` with a map `j` as above, or with `JoinedWithSpeed h L` |\n\n## SCOPE (disclosed)\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Cauchy.lean",
+   "old": "## SCOPE (disclosed)\n",
+   "new": "## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| `M = ]0, ∞[ × S^d` (`:113–117`) | ⚠ weakened: `J × F`, `J` an interval, with `IsBoundedEmbedding` and, for the last two statements, `JoinedWithSpeed` |\n| `a` of class C², `a → 0` for `t → 0` (`:115–116`) | ✓ C²; the limit is not used |\n| no particle horizons | ✓ `HasNoHorizon`, for the last two statements only |\n\n## SCOPE (disclosed)\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Cauchy.lean",
+   "old": "for the interval `J`**: `∫_t^s dt'/a → ∞` as `t` decreases in `J`.",
+   "new": "for the interval `J`**: `∫_t^s dt'/a` is not bounded for `t < s` in `J`; it increases as `t` decreases, so it tends to `∞`."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-causal/REPORT.json",
+   "old": "\"Instances on the spacetime and on M̃: Nonempty M; M̃ Hausdorff and second countable.\"",
+   "new": "\"Instances on the spacetime and on M̃: Nonempty M; M̃ Hausdorff and second countable.\",\n   \"Added by AUDIT-1: the extension of Definition 1.2 for a metric g of class C^2 (IsCkExtension asks a smooth one), the past boundary of Definition 1.3, and the agreement of the chronologies of N and of the chart. With the confinement in place of the one-connectedness, T-lor-chronal-polygons is not needed: plan_review.\""
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0087-how-far-causal-curves-go-in-flrw.md",
+   "content": "---\nid: 0087\ntitle: \"How far causal curves of a warped product over the line go, and FLRW spacetimes without particle horizons\"\nkind: pattern\ncreated: 2026-12-23\n---\n- An upper bound for how far a causal curve of -dt² + a(t)² h goes: map (t, q) to (K∫dt/a, j(q)) in Minkowski space, j a map of the fibre to a Euclidean space with |dj| ≤ K. Future causal vectors go to future causal ones, so `le_map_of_cones` and `minkowskiTime_norm_le_of_le` give |j(q) - j(p)| ≤ K∫dt/a (`WarpedProduct.flrwTime_norm_sub_le`). No integral of speeds is written.\n- A lower bound: if two points of the fibre are joined at speed L (`JoinedWithSpeed`; for Sⁿ, n ≥ 1, L = π) and L < ∫_s^t dt/a, then (s, p) ≪ (t, q) (`flrwTime_lt_of_flrwConformalTime`): run the curve at the conformal time.\n- The slices are Cauchy surfaces for every positive C² scale factor, by `HasBoundedFibres` over the line (`flrwTime_isCauchySurface`). C² is for the closedness of ≤ in small open sets.\n- Do not take limits of t along a past-inextensible curve: use that the curve meets every earlier slice (`flrwTime_exists_mem_slice`).\n- « ∫_0^1 dt/a = ∞ » is a lower Lebesgue integral with values in [0, ∞] (`NoParticleHorizons`); `hasNoHorizon_iff` gives the form with ordinary integrals.\n- Future one-connectedness for a confinement: the abstract argument deforms one curve only, the vertical line of a chart, which is smooth. So Sbierski's notion, with piecewise smooth curves, is enough, and ETT's chronal curves need not be deformed.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal.lean",
+   "old": "import LorentzScaffold.FlrwCausal.Sphere\n",
+   "new": "import Lorentz.FlrwCausal.Sphere\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Cauchy.lean",
+   "old": "import LorentzScaffold.FlrwCausal.Curves\n",
+   "new": "import Lorentz.FlrwCausal.Curves\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Sphere.lean",
+   "old": "import LorentzScaffold.FlrwCausal.Cauchy\n",
+   "new": "import Lorentz.FlrwCausal.Cauchy\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-causal/Probe.lean",
+   "old": "import LorentzScaffold.FlrwCausal\n",
+   "new": "import Lorentz.FlrwCausal\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-causal/ProbeAbstract.lean",
+   "old": "import LorentzScaffold.FlrwCausal\n",
+   "new": "import Lorentz.FlrwCausal\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.InteriorReach\n",
+   "new": "import Lorentz.InteriorReach\nimport Lorentz.FlrwCausal\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.InteriorReach.*` |",
+   "new": "| `Lorentz.FlrwCausal.*` | FLRW spacetimes `-dt² + a(t)² h`: how far causal curves go; for `a` of class C² the slices are Cauchy surfaces, for ETT and in the sense of Definition 2.12 of 1507.00601, for the spheres and the Euclidean spaces; Sbierski 2312.07443, Proposition 3.6 (`K = +1`, no particle horizons): the past of every point contains a slice, and the futures along a past inextensible curve cover the spacetime; it fails with particle horizons. Not Theorem 1.5 |\n| `Lorentz.InteriorReach.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "so `HasBoundedFibres` applies as for a product with a Euclidean space.\n",
+   "new": "so `HasBoundedFibres` applies as for a product with a Euclidean space.\nSo does it for the FLRW spacetimes `-dt² + a(t)² h` (`Lorentz/FlrwCausal/`), where the bound comes from a map to Minkowski space in the conformal time and not from an integral of speeds.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0086](entries/0086-null-frontiers-by-density-points.md) | pattern | Null frontiers by density points, and a finite measure of the class of Lebesgue on a manifold |",
+   "new": "| [0086](entries/0086-null-frontiers-by-density-points.md) | pattern | Null frontiers by density points, and a finite measure of the class of Lebesgue on a manifold |\n| [0087](entries/0087-how-far-causal-curves-go-in-flrw.md) | pattern | How far causal curves of a warped product over the line go, and FLRW spacetimes without particle horizons |"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal.lean",
+   "to": "lean-lorentz/Lorentz/FlrwCausal.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Curves.lean",
+   "to": "lean-lorentz/Lorentz/FlrwCausal/Curves.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Cauchy.lean",
+   "to": "lean-lorentz/Lorentz/FlrwCausal/Cauchy.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwCausal/Sphere.lean",
+   "to": "lean-lorentz/Lorentz/FlrwCausal/Sphere.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "None in this target; the two files under lean_for_the_plan.",
+ "notes": "Order: edits, new_files, graduation (paths before the move), moves. Simulated on the present tree, and again after the edits and graduation of T-loc-flrw-one-connected: each old occurs once. The kb index is anchored on the row 0086]; rows are to be in order, 0085 before 0087. ProbeAbstract.lean runs only once Causal.FlrwType is built in the package. Not run: make check, the ledger and curation tools, a package build."
+}

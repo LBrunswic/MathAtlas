@@ -246,6 +246,7 @@ extension (`Lorentz/Kruskal/`) is the warped product over the open set `H` of th
 `maxExt`, `maxInt` and of their composites with `(u, v) ↦ (v, u)` and `(-u, -v)`, not subsets with a metric of their own. The coordinates `(v^*, r)` give an extension of the exterior to `r > 0` (`eddMap`, `Lorentz/ExteriorInextendible/Eddington.lean`), not oriented in time
 and not compared with `M_int`. The interior is globally hyperbolic (`intTime_globallyHyperbolic`, `Lorentz/InteriorReach/`): it lies over the line of the time function `-r`, and
 `(t, θ)` moves along `≤` by at most a function of `r`, so `HasBoundedFibres` applies as for a product with a Euclidean space.
+So does it for the FLRW spacetimes `-dt² + a(t)² h` (`Lorentz/FlrwCausal/`), where the bound comes from a map to Minkowski space in the conformal time and not from an integral of speeds.
 Its future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.
 In the coordinates `(t, r^*_int)` the cones of the plane are those of Minkowski, so a graph `{r = f(t)}` is spacelike when the slope of `r^*_int ∘ f` is less than 1
 (`StepData.IsProfile`, `Lorentz/InteriorDiameter/`), and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.
