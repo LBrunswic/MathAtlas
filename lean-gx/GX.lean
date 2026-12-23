@@ -190,6 +190,7 @@ import GX.BBS.HSIsotropicFoliation
 import GX.BBS.ExtensionSeq
 import GX.BBS.AdSTachyonGlue
 import GX.BBS.AdSBTZRegularPart
+import GX.BBS.AdSBTZSpace
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf

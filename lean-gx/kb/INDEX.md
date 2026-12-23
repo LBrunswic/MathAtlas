@@ -1025,3 +1025,4 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1020](entries/1020-on-the-pair-sqa-sqb-is-a-boost-invariant.md) | pattern | On Ω the pair (sqA, sqB) is a boost-invariant coordinate continuous across the photons |
 | [1021](entries/1021-on-region-h-l-with-l-tanh-4-the-1-leaf-r.md) | pattern | On region hζ l with l < −tanh(ζ/4) the 1-leaf relation is an order with compact intervals |
 | [1022](entries/1022-for-a-limit-at-an-apex-of-cutchart-space.md) | pattern | For a limit at an apex of CutChart.Space along one direction use tendsto_symm_of_dir |
+| [1023](entries/1023-identify-a-glued-space-with-a-model-by-a.md) | pattern | Identify a glued space with a model by a proper map with the fibres of the class map |

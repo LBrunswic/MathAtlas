@@ -1,0 +1,59 @@
+{
+  "target": "T-bbs-ads-btz-space",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "bbsrem:open_domain_intersection_future",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "Partial and unmarked, as dispatched. The clause of l.1386-1388 is proved for the space of DEC-315 at the geodesic of record, for every φ₁ and ζ > 0. The normalisation of c, the sign of ζ, and the absence of an AdS structure at c, c₊ and of a causality on ℬ are disclosed in SCOPE and in the REPORT."
+    }
+  ],
+  "checks": {
+    "a_space": "ok. AdSBTZSpace φ₁ ζ = Quot (adsBTZGlueRel φ₁ ζ) on closure (adsBTZW φ₁ ζ), a closure in AdSCover 2 = ũAdS₃; the relation is x ∈ P₁ and y = γ₀ x. The topology is the quotient topology (probe: U open iff its preimage under mk is open, by Iff.rfl). mk_eq_mk_iff: no other identification. The first clause of adsBTZSpace_printed gives closure W = c̃ ∪ c̃₊ ∪ W ∪ P₁ ∪ P₂, so both lines are contained entirely. adsBTZMap is the lift of γ₀ on E and the identity on the lines, so it is the right map on all of the closure.",
+    "b_homeomorphism": "ok. adsBTZSpaceHomeo : (φ₁ : ℝ) → {ζ : ℝ} → 0 < ζ → AdSBTZSpace φ₁ ζ ≃ₜ Sph2 × ℝ, no other hypothesis. Sph2 is Metric.sphere (0 : Euc3) 1 with Euc3 = WithLp 2 (ℝ × ℂ) (probe: rfl); northPole ≠ southPole.",
+    "c_lines": "ok. Set equalities onto {southPole} ×ˢ univ and {northPole} ×ˢ univ. c = adsInstLift (θ = 0) is past, c₊ = adsConjGeod adsInstLift (θ = π) is future, as printed.",
+    "d_complement": "ok. Homeomorphisms of the complement onto (adsTachyonW φ₁ hδ h2δ).Space with [p] ↦ picture p for every p of its closed domain, and onto Orbits ℤ (AdSBTZDomain ζ) with [p] ↦ orbit of p for every p of the closure lying in E.",
+    "e_independence": "ok. For every φ₁′ a homeomorphism ℬ(φ₁) ≃ₜ ℬ(φ₁′), [p] ↦ [q] iff q = γ₀ⁿ p for some n ∈ ℤ, at a fixed ζ, as documented.",
+    "f_instance": "ok. φ₁ = 0, ζ = 1: explicit points on c̃, on c̃₊, on P₁ with its distinct image on P₂, and in W, with explicit images in Sph2 × ℝ.",
+    "g_reading": "ok. Disclosed in a docstring section and under questions in the REPORT. Fair: the order is that of ũAdS₃ before the gluing. The last clauses of adsBTZSpace_printed state exactly it.",
+    "h_finding": "right. Both halves were derived in a probe from notMem_iplus_iminus_of_mem_closure_adsBTZW. It is worded as a wording matter only; see the finding on I± against J±.",
+    "i_clashes": "none in GX, GXScaffold (the other file of this wave included) or lean-causal's Causal: the only shared base names are mk and mk_eq_mk_iff, which live in the namespace GX.AdSBTZSpace.",
+    "scope": "ok. git status shows, in lean-gx, only AdSBTZSpace.lean, this campaign directory, and HSPosposBothAssembly.lean of the other target of the wave.",
+    "tex_lines": "The citations checked (l.1370-1377, 1379-1391, 1383-1384, 1386-1388) are right. § 3.7 is the right number for « Geometric description of HS-singularities and AdS singular lines »; DEC-315 and the roadmap title say § 3.6 or no section.",
+    "closer_remark_on_strict_file": "right: GX/BBS/AdSBTZRegularPart.lean l.80 says « a general time-like geodesic c »; c is space-like (l.1370)."
+  },
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard",
+    "how": "taskset -c 0-11 lake env lean -DwarningAsError=true on the file: exit 0, no output. #print axioms on all 68 named theorems and definitions of the file: propext, Classical.choice, Quot.sound. No lake build, as dispatched."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZSpace.lean:69 (and REPORT.json, hypotheses, the row on δ)",
+      "what": "« 0 < δ, 2δ ≤ ζ: only for the comparison with the glued W » is not true of the declarations: adsBTZSpaceOrbitsHomeo (l.778) and adsBTZSpaceOrbitsHomeo_mk (l.783) also take hδ and h2δ, though neither side of the homeomorphism onto E/⟨γ₀⟩ mentions δ. In adsBTZSpace_printed the clause on E/⟨γ₀⟩ is free of δ.",
+      "fix": "Say that adsBTZSpaceOrbitsHomeo carries δ too, because it is built through the glued W, and that adsBTZSpace_printed states the clause without δ."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZSpace.lean:41-42",
+      "what": "« a quotient map with the fibres of the class map » cites adsBTZSphereMap_eq_iff, which states that the images agree iff q = γ₀ⁿ p. The statement about the fibres of the class map is AdSBTZSpace.mk_eq_iff_sphereMap, which the docstring does not cite.",
+      "fix": "Cite GX.AdSBTZSpace.mk_eq_iff_sphereMap there."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZSpace.lean:598",
+      "what": "The docstring « The gluing relation of W̄ is closed » uses the name given at l.224 to adsBTZGlueRel, the one-sided relation x ∈ P₁, y = γ₀ x. What is proved closed is the equivalence relation it generates (equal, or glued one way or the other).",
+      "fix": "Write « the equivalence relation of ℬ (equality, or adsBTZGlueRel one way or the other) is closed »."
+    },
+    {
+      "severity": "minor",
+      "where": "lean-gx/campaign/T-bbs-ads-btz-space/REPORT.json, findings[1] (l.1375-1376)",
+      "what": "The finding is right for the time-like I±, the reading under which E is the open domain of l.1380. It does not say that with the causal J± the printed sentence holds on the lines too (every point of c̃ is in J⁺(c̃), every point of c̃₊ in J⁻(c̃₊)). It also says the two facts are « read off » a lemma that states something else (p ∉ I⁺(c̃₊), p ∉ I⁻(c̃)); a one-line exchange of the two points is needed.",
+      "fix": "When the finding is curated, add « for I±; with J± the sentence holds »."
+    }
+  ]
+}
