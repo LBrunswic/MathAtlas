@@ -1,13 +1,14 @@
 import Causal.LadderLocal
 import Causal.CurvesExtend
+import Causal.GluingCurves
 
 /-!
 # The one-way membrane: an absolutely minimal tarentin causality, causally open in the future and not in the past
 
 Programme target `T-abs-one-way-membrane` (`programme/roadmap.toml:906`; layer 1, no label of
 `ETT.tex`), OQ-69 (`registers/DECISIONS.md:225`). Imports: `Causal.LadderLocal`,
-`Causal.CurvesExtend` (ETT layer: no model, no CBG, Splitting, LemmaK* or LevinUtility module,
-transitively). On `ℝ^{1+1}` in null coordinates `(u, v) = (t + x¹, t − x¹)`, the Minkowski cone is
+`Causal.CurvesExtend`, `Causal.GluingCurves` (ETT layer: no model, no CBG, Splitting, LemmaK* or
+LevinUtility module, transitively). On `ℝ^{1+1}` in null coordinates `(u, v) = (t + x¹, t − x¹)`, the Minkowski cone is
 the product order of `ℝ × ℝ`; `R = {x¹ > 0} = {v < u}` (`membraneRight`), `L` its complement. The
 **one-way membrane** `oneWayMembrane` has `≪` empty and `x ≤_U y` iff a chain of future causal
 segments inside `U` runs from `x` to `y`, none passing from `R` into `L` (`membraneStep`). The
@@ -121,10 +122,9 @@ theorem membraneStep.mem_right {U : Opens (ℝ × ℝ)} {a b : ℝ × ℝ} (h : 
     b ∈ U :=
   h.2.1 (right_mem_segment ℝ a b)
 
-/-- **The one-way membrane** on `ℝ^{1+1}`: `x ≤_U y` iff a future causal polygonal curve of the
-Minkowski cone inside `U` runs from `x` to `y` and, once in `R = {x¹ > 0}`, stays in `R`; `≪`
-empty. -/
-def oneWayMembrane : Causality (ℝ × ℝ) where
+/-- The precausality of the one-way membrane: `x ≤_U y` iff a chain of steps inside `U` runs from `x`
+to `y`; `≪` empty. -/
+def oneWayMembranePre : Precausality (ℝ × ℝ) where
   le U := TransGen (membraneStep U)
   lt _ _ _ := False
   le_mem_left h := by
@@ -140,11 +140,74 @@ def oneWayMembrane : Causality (ℝ × ℝ) where
   lt_trans h _ := h
   le_mono h _ _ h' := h'.mono fun _ _ hab => ⟨hab.1, hab.2.1.trans h, hab.2.2⟩
   lt_mono _ _ _ h' := h'
-  le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
 
 variable {U V : Opens (ℝ × ℝ)} {x y : ℝ × ℝ}
+
+/-- Along a segment the coordinate `x¹` is affine: if `0 < d_a → 0 < d_b`, then on `[0, 1]` the
+affine function `d_a + r (d_b − d_a)`, once positive, stays positive. -/
+theorem pos_affine_of_pos {da db s s' : ℝ} (hab : 0 < da → 0 < db) (hs : 0 ≤ s) (hss' : s ≤ s')
+    (hs' : s' ≤ 1) (h : 0 < da + s * (db - da)) : 0 < da + s' * (db - da) := by
+  by_cases hdb : 0 < db
+  · by_cases hda : 0 < da
+    · rcases hs'.lt_or_eq with h1 | h1
+      · nlinarith [mul_pos (sub_pos.2 h1) hda, mul_nonneg (hs.trans hss') hdb.le]
+      · rw [h1]; linarith
+    · push Not at hda
+      nlinarith [mul_nonneg (sub_nonneg.2 hss') (sub_nonneg.2 (hda.trans hdb.le))]
+  · push Not at hdb
+    have hda : da ≤ 0 := not_lt.1 fun h' => absurd (hab h') (not_lt.2 hdb)
+    nlinarith [mul_nonneg hs (neg_nonneg.2 hdb),
+      mul_nonneg (sub_nonneg.2 (hss'.trans hs')) (neg_nonneg.2 hda)]
+
+/-- A step is realised by its affine parametrisation, a curve for the membrane's `≤`: near
+each parameter the curve stays in a small ball inside the given open set, convex, and a sub-segment
+of a step is a step. -/
+theorem membraneStep.curveOn {a b : ℝ × ℝ} (h : membraneStep U a b) :
+    CurveOn oneWayMembranePre.le U (fun r => a + r • (b - a)) 0 1 := by
+  have hseg : ∀ r ∈ Icc (0 : ℝ) 1, a + r • (b - a) ∈ segment ℝ a b := fun r hr =>
+    ⟨1 - r, r, by linarith [hr.2], hr.1, by ring, by ext <;> simp <;> ring⟩
+  have hcont : Continuous fun r : ℝ => a + r • (b - a) := by fun_prop
+  refine ⟨fun t ht => h.2.1 (hseg t ht), fun t _ N _ htN => ?_⟩
+  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 N.isOpen _ htN
+  obtain ⟨l, u, ⟨hl, hu⟩, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.1
+    (hcont.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds _ hρ))
+  refine ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => TransGen.single ⟨?_, ?_, ?_⟩⟩
+  · have hab := h.1
+    refine ⟨?_, ?_⟩ <;> simp <;> nlinarith [hab.1, hab.2]
+  · exact ((convex_ball _ _).segment_subset (hlu ⟨h1, h2.trans h3⟩)
+      (hlu ⟨h1.trans h2, h3⟩)).trans hball
+  · intro hR
+    have hab : 0 < a.1 - a.2 → 0 < b.1 - b.2 := fun ha => sub_pos.2 (h.2.2 (sub_pos.1 ha))
+    have e : ∀ r : ℝ, (a + r • (b - a)).1 - (a + r • (b - a)).2 =
+        (a.1 - a.2) + r * ((b.1 - b.2) - (a.1 - a.2)) := fun r => by simp; ring
+    have hR' : 0 < (a.1 - a.2) + s * ((b.1 - b.2) - (a.1 - a.2)) := by
+      rw [← e]; exact sub_pos.2 hR
+    have := pos_affine_of_pos hab hs.1 h2.le hs'.2 hR'
+    rw [← e] at this
+    exact sub_pos.1 this
+
+/-- The `≤` of the membrane is realised by curves: the affine curves of a chain of steps,
+concatenated. -/
+theorem oneWayMembranePre_exists_curveOn (h : oneWayMembranePre.le U x y) :
+    ∃ c : ℝ → ℝ × ℝ, CurveOn oneWayMembranePre.le U c 0 1 ∧ c 0 = x ∧ c 1 = y :=
+  CurveOn.exists_of_transGen oneWayMembranePre.isRelFamily_le
+    (fun _ _ h => ⟨_, h.curveOn, by simp, by simp⟩) h
+
+/-- **The one-way membrane glues** (`Precausality.glues_of_curves`). -/
+theorem oneWayMembranePre_glues : oneWayMembranePre.Glues :=
+  oneWayMembranePre.glues_of_curves (fun _ _ _ h => oneWayMembranePre_exists_curveOn h)
+    fun _ _ _ h => h.elim
+
+/-- **The one-way membrane** on `ℝ^{1+1}`: `x ≤_U y` iff a future causal polygonal curve of the
+Minkowski cone inside `U` runs from `x` to `y` and, once in `R = {x¹ > 0}`, stays in `R`; `≪`
+empty. -/
+def oneWayMembrane : Causality (ℝ × ℝ) where
+  toPrecausality := oneWayMembranePre
+  le_of_lt h := h.elim
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem oneWayMembrane_toPrecausality : oneWayMembrane.toPrecausality = oneWayMembranePre := rfl
 
 theorem oneWayMembrane_le : oneWayMembrane.le U x y ↔ TransGen (membraneStep U) x y := Iff.rfl
 
@@ -175,64 +238,18 @@ theorem oneWayMembrane_le_top_iff :
 
 /-! ## Causal arc-connectedness and absolute minimality -/
 
-/-- Along a segment the coordinate `x¹` is affine: if `0 < d_a → 0 < d_b`, then on `[0, 1]` the
-affine function `d_a + r (d_b − d_a)`, once positive, stays positive. -/
-theorem pos_affine_of_pos {da db s s' : ℝ} (hab : 0 < da → 0 < db) (hs : 0 ≤ s) (hss' : s ≤ s')
-    (hs' : s' ≤ 1) (h : 0 < da + s * (db - da)) : 0 < da + s' * (db - da) := by
-  by_cases hdb : 0 < db
-  · by_cases hda : 0 < da
-    · rcases hs'.lt_or_eq with h1 | h1
-      · nlinarith [mul_pos (sub_pos.2 h1) hda, mul_nonneg (hs.trans hss') hdb.le]
-      · rw [h1]; linarith
-    · push Not at hda
-      nlinarith [mul_nonneg (sub_nonneg.2 hss') (sub_nonneg.2 (hda.trans hdb.le))]
-  · push Not at hdb
-    have hda : da ≤ 0 := not_lt.1 fun h' => absurd (hab h') (not_lt.2 hdb)
-    nlinarith [mul_nonneg hs (neg_nonneg.2 hdb),
-      mul_nonneg (sub_nonneg.2 (hss'.trans hs')) (neg_nonneg.2 hda)]
-
-/-- A step is realised by its affine parametrisation, a future causal curve of the membrane: near
-each parameter the curve stays in a small ball inside the given open set, convex, and a sub-segment
-of a step is a step. -/
+/-- A step is realised by its affine parametrisation, a future causal curve of the membrane
+(`membraneStep.curveOn`). -/
 theorem membraneStep.causalCurveOn {a b : ℝ × ℝ} (h : membraneStep U a b) :
-    oneWayMembrane.CausalCurveOn U (fun r => a + r • (b - a)) 0 1 := by
-  have hseg : ∀ r ∈ Icc (0 : ℝ) 1, a + r • (b - a) ∈ segment ℝ a b := fun r hr =>
-    ⟨1 - r, r, by linarith [hr.2], hr.1, by ring, by ext <;> simp <;> ring⟩
-  have hcont : Continuous fun r : ℝ => a + r • (b - a) := by fun_prop
-  refine ⟨fun t ht => h.2.1 (hseg t ht), fun t _ N _ htN => ?_⟩
-  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 N.isOpen _ htN
-  obtain ⟨l, u, ⟨hl, hu⟩, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.1
-    (hcont.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds _ hρ))
-  refine ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => TransGen.single ⟨?_, ?_, ?_⟩⟩
-  · have hab := h.1
-    refine ⟨?_, ?_⟩ <;> simp <;> nlinarith [hab.1, hab.2]
-  · exact ((convex_ball _ _).segment_subset (hlu ⟨h1, h2.trans h3⟩)
-      (hlu ⟨h1.trans h2, h3⟩)).trans hball
-  · intro hR
-    have hab : 0 < a.1 - a.2 → 0 < b.1 - b.2 := fun ha => sub_pos.2 (h.2.2 (sub_pos.1 ha))
-    have e : ∀ r : ℝ, (a + r • (b - a)).1 - (a + r • (b - a)).2 =
-        (a.1 - a.2) + r * ((b.1 - b.2) - (a.1 - a.2)) := fun r => by simp; ring
-    have hR' : 0 < (a.1 - a.2) + s * ((b.1 - b.2) - (a.1 - a.2)) := by
-      rw [← e]; exact sub_pos.2 hR
-    have := pos_affine_of_pos hab hs.1 h2.le hs'.2 hR'
-    rw [← e] at this
-    exact sub_pos.1 this
+    oneWayMembrane.CausalCurveOn U (fun r => a + r • (b - a)) 0 1 :=
+  h.curveOn
 
 /-- **The one-way membrane is causally arc-connected** (`def:causal_arc_connectedness`): a chain of
 steps is realised by the concatenation of their affine curves (`CurveOn.exists_concat`). -/
 theorem oneWayMembrane_causallyArcConnected : oneWayMembrane.CausallyArcConnected := by
   rw [Causality.CausallyArcConnected, Causality.causallyArcConnectedOn_iff]
   intro U _ p q
-  refine ⟨fun hpq => ?_, fun h => False.elim h⟩
-  have hpq' : TransGen (membraneStep U) p q := hpq
-  clear hpq
-  induction hpq' with
-  | single h => exact ⟨_, h.causalCurveOn, by simp, by simp⟩
-  | tail _ h ih =>
-    obtain ⟨c₁, hc₁, h0, h1⟩ := ih
-    obtain ⟨c, hc, hc0, hc1⟩ := CurveOn.exists_concat oneWayMembrane.isRelFamily_le hc₁
-      h.causalCurveOn (by simp [h1])
-    exact ⟨c, hc, hc0.trans h0, by simpa using hc1⟩
+  exact ⟨oneWayMembranePre_exists_curveOn, fun h => False.elim h⟩
 
 theorem oneWayMembrane_causallyArcConnectedOn (W : Opens (ℝ × ℝ)) :
     oneWayMembrane.CausallyArcConnectedOn W :=
@@ -246,7 +263,7 @@ theorem oneWayMembrane_absolutelyMinimal : oneWayMembrane.AbsolutelyMinimal :=
 `defi:causalite`, OQ-18). -/
 theorem oneWayMembrane_absolutelyMinimalOn (W : Opens (ℝ × ℝ)) :
     oneWayMembrane.AbsolutelyMinimalOn W :=
-  (oneWayMembrane_causallyArcConnectedOn W).absolutelyMinimalOn
+  oneWayMembranePre_glues W
 
 /-! ## Tarentin -/
 

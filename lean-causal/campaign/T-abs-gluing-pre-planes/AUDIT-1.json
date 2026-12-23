@@ -1,0 +1,197 @@
+{
+ "target": "T-abs-gluing-pre-planes",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-gluing-pre-planes/arcCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.arcPre_glues: above its site in Causal.GHWithoutTarentin, depends on no causality; hypothesis: ∀ i, Continuous (γ i)."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/forkCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.forkPrecausality_glues: above its site in Causal.GHWithoutTarentin, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/loopFan",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.loopFanPre_glues: above its site in Causal.GHWithoutTarentin, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/scaledFan",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.scaledFanPre_glues: above its site in Causal.LoopFanEveryScale, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/rayCircle",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.rayCirclePre_glues: above its site in Causal.MeetsCauchyAntisymmetrySharp, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/rationalJumpPlane",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.rationalJumpPlanePre_glues: above its site in Causal.RationalJumpPlane, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/notchedCausality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.notchedPrecausality_glues: above its site in Causal.NotchedPlane, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/oneWayMembrane",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.oneWayMembranePre_glues: above its site in Causal.OneWayMembrane, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/chronalMembrane",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.chronalMembranePre_glues: above its site in Causal.OneWayMembraneChronal, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/Ers482Witness.cau82",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.Ers482Witness.cau82Pre_glues: above its site in Causal.Ers482Solution, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/Ers482Separation.cauSep",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.Ers482Separation.cauSepPre_glues: above its site in Causal.Ers482RestartSeparation, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/galileoCurve",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.galileoCurvePre_glues: above its site in Causal.GalileoCurveForm, depends on no causality; hypothesis: none."
+  },
+  {
+   "label": "T-abs-gluing-pre-planes/twoWayLine",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causal.twoWayLinePre_glues: above its site in Causal.DiamondConfinement, depends on no causality; hypothesis: none."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "The 12 modules, Probe.lean and scratch/Sites.lean pass `lake env lean -DwarningAsError=true`; the 12 oleans are newer than their sources. No lake build or make check was run here; check.log ends on 'all gates green'."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/GLUING-DESIGN.md, § 3",
+   "what": "The closer's edit leaves open which arc precausality step 3 keeps, and the recorded step3_moves would make GHWithoutTarentin import the restated modules, which arcPre_glues makes unnecessary.",
+   "fix": "one recommendation written, in edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/GluingCurves.lean:57",
+   "what": "CurveOn.imp is the general form of Causal.E0.curveOn_mono_rel (Causal/Port/E0Causality.lean:307), which is stated on E0 only. Not an exact duplicate, but the older lemma can now cite it.",
+   "fix": "for group 6, which edits that module"
+  },
+  {
+   "severity": "minor",
+   "where": "10 of the 12 modules (all but DiamondConfinement and GluingCurves)",
+   "what": "Their module docstrings do not name the precausality or its gluing lemma, as the modules of groups 1 to 3 do. Nothing in them is false.",
+   "fix": "optional, no edit given: it would force a rebuild for a line of text"
+  }
+ ],
+ "checks": {
+  "1_sites": "12 sites and the new witness: each lemma is in the site's module, above it, independent of Causality (dependency walk rerun). Only arcPre_glues has a hypothesis, the continuity of the arcs. Without it the statement is false: compiled with jumpArc. forkCausality, loopFan, scaledFan and rayCircle pass their continuity lemma, now above them.",
+  "2_types_and_names": "The diff was read in full: no declared statement changed. dump-diff.txt, read and not regenerated, agrees: 52 removed and 15 changed types, all auxiliaries; no declaration changed module.",
+  "3_arcPre": "arcPre equals NoGluing.arcPrecausality by rfl (compiled).",
+  "4_witness": "The statement of exists_confining_not_locallyStronglyCausal is word for word that of HEAD. twoWayLine glues, and twoWayLine_not_locallyStronglyCausal is proved. oldWitness has the relations of the old proof's causality, and oldWitness_not_glues compiles. The ≤ of twoWayLine is that of pathRelated on the real line (compiled); its chronology is empty, that of pathRelated is not.",
+  "5_gluing_curves": "The three lemmas hold for any topological space and any family of relations. Neither exists_const nor exists_of_transGen has a duplicate at that level: Causality.causalCurveOn_const and exists_causalCurveOn_of_transGen (Causal.ArcConnected) are about a Causality, the second about a chain through open sets.",
+  "6_compile_test": "Genuine. The clauses on the chronology are taken from the present sites. cauSep is compared after a case split, not by rfl, and the REPORT says so.",
+  "7_recount": "Rerun: 123 definitions, the same names as sites.txt; 103 strict sites. No theorem builds a new causality in its proof.",
+  "8_edits": "The nine edits of the REPORT each occur once, the two of programme/ladder.toml included, after 14a5d97b; those two change comments only (the parsed file is identical). Eight are kept as written, one is replaced.",
+  "9_other_texts": "Citations by line of the 12 modules: those in open targets point above the change and are still right. No ladder, binder, curation or kb citation is stale; GLUING-DESIGN.md:124 is in the edits. ladder.py and binder.py checks pass; ledger.py check passes for ett and barbot. sbierski-mghd, ers-predictability and sbierski-schwarzschild need a rebuild; their difference was not examined.",
+  "10_scope": "git status shows only the 12 modules and this directory for this target; the lean-lorentz files belong to other targets."
+ },
+ "for_groups_5_and_6": "Use glues_of_curves with the three CurveOn lemmas wherever a relation is given by curves or chains, and name the precausality and its lemma in the module docstring. Group 5: spokesCausality gets a conditional lemma (a cone) and reflChrono one that asks its source to glue; LipschitzMetric.causality has gluing on M only and needs every open set. Group 6: in Causal/Port/E0Causality.lean the relations CLe and CLt are already defined by curves for families of relations, before the causality, so E0.causality should follow the pattern of galileoCurvePre_glues, once the curves, given on [a, b], are reparametrised over [0, 1] (CurveOn.comp_affine); let curveOn_mono_rel cite CurveOn.imp there.",
+ "scratch": {
+  "delete": [
+   "scratch/dump_cmp.py"
+  ],
+  "why": "Identical to the one kept in T-abs-gluing-pre-lines/scratch. Sites.lean and Dump.lean have the current import list: keep these two."
+ },
+ "edits_note": "Apply in order; each old occurs once. No edit touches a Lean file, so no rebuild is needed for them.",
+ "edits": [
+  {
+   "file": "lean-causal/README.md",
+   "old": "`pointSpacePre`, `CoarsePoint.diagPre`; 2026-12-23 |",
+   "new": "`pointSpacePre`, `CoarsePoint.diagPre`; since T-abs-gluing-pre-planes so have the arcs, fans and planes that glue: `arcPre` (its lemma `arcPre_glues` asks continuous arcs), `forkPrecausality`, `loopFanPre`, `scaledFanPre`, `rayCirclePre`, `rationalJumpPlanePre`, `notchedPrecausality`, `oneWayMembranePre`, `chronalMembranePre`, `Ers482Witness.cau82Pre`, `Ers482Separation.cauSepPre`, `galileoCurvePre`, `twoWayLinePre`; 2026-12-23 |"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "for the gluing field to come (`docs/GLUING-DESIGN.md`). `Precausality.AbsolutelyMinimalOn`",
+   "new": "for the gluing field to come (`docs/GLUING-DESIGN.md`), with the lemmas that build the curves: `CurveOn.exists_const`, `CurveOn.imp`, `CurveOn.exists_of_transGen` (a chain of steps, once each step is realised). `Precausality.AbsolutelyMinimalOn`"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "the assembly `exists_diamond_identification`; witnesses on the timelike line; nothing marked;",
+   "new": "the assembly `exists_diamond_identification`; witnesses on the timelike line; `exists_confining_not_locallyStronglyCausal`, local strong causality is sufficient and not necessary, by the two-way line `twoWayLine`, which glues; nothing marked;"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "its third, the 15 lines and\nsmall spaces (T-abs-gluing-pre-lines; the same), and\nthe whole of step 2",
+   "new": "its third, the 15 lines and\nsmall spaces (T-abs-gluing-pre-lines; the same), its fourth, the 12 planes, arcs and fans\n(T-abs-gluing-pre-planes; the same), and the whole of step 2"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "`galileoPoint`, `longCausality`, `pointCausality`, `puncturedChronology`; each has",
+   "new": "`galileoPoint`, `longCausality`, `pointCausality`, `puncturedChronology`, `twoWayLine`; each has"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "- `arcCausality` takes `∀ i, Continuous (γ i)`; its precausality form takes any arc.\n",
+   "new": "- `arcCausality` takes `∀ i, Continuous (γ i)`; its precausality form takes any arc. Since\n  T-abs-gluing-pre-planes that form is `arcPre`, with `arcPre_glues`, in `Causal/GHWithoutTarentin.lean`; it\n  equals `NoGluing.arcPrecausality` by `rfl`. Step 3 keeps one: the definition and its gluing proof where they\n  are, above the site, under the name `arcPrecausality`, which some twelve restated theorems carry; the copy\n  in `Causal/NoGluing/Arcs.lean` goes and those theorems stay there. `GHWithoutTarentin` then needs no import\n  of the restated modules, contrary to `step3_moves` of T-abs-gluing-retype-constructions.\n"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "- `Causal/DiamondConfinement.lean:572–585` builds a causality inside a proof, and by the planner's\n  argument (not in Lean) it does not glue. T-abs-gluing-pre-planes gives the theorem another witness.\n",
+   "new": "- `Causal/DiamondConfinement.lean` built inside a proof a causality that does not glue\n  (`Probe.oldWitness_not_glues`, `campaign/T-abs-gluing-pre-planes/Probe.lean`). The theorem now rests on\n  `twoWayLine`, which glues (T-abs-gluing-pre-planes); its statement is unchanged.\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "is a causality on ℝ (≤_U = U × U, ≪ empty) whose\n#   chronological diamonds are empty, hence precompact, near every point, and which is not locally\n#   strongly causal (J_W(0, 0) = W). It is not absolutely minimal, so no causality under DEC-167's\n#   gluing, and it states no other node: a remark",
+   "new": "is the two-way line, Causal.twoWayLine (x ≤_U y iff\n#   the segment between x and y lies in U, ≪ empty), whose chronological diamonds are empty, hence\n#   precompact, near every point, and which is not locally strongly causal (J_W(0, 0) contains every\n#   segment of W from 0). It glues (Causal.twoWayLinePre_glues), so it is a causality under DEC-167; it\n#   states no other node: a remark"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# The notes' no-gluing remarks stay remarks, no entry: Causal.exists_confining_not_locallyStronglyCausal\n# (an existential on ℝ, not absolutely minimal, stating no other node; the node's comment) and\n# Causal.timelikeLineTop",
+   "new": "# The notes' remarks stay remarks, no entry: Causal.exists_confining_not_locallyStronglyCausal\n# (an existential on ℝ, whose witness Causal.twoWayLine glues, stating no other node; the node's comment)\n# and, in the no-gluing reading, Causal.timelikeLineTop"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0368](entries/0368-rehearsing-a-move-between-packages.md) | pattern | Rehearsing a hoist and the pin bump without touching .lake |",
+   "new": "| [0368](entries/0368-rehearsing-a-move-between-packages.md) | pattern | Rehearsing a hoist and the pin bump without touching .lake |\n| [0369](entries/0369-chains-of-steps-glue-by-curves.md) | pattern | A relation defined by chains of steps glues once each step is realised by a curve |\n| [0370](entries/0370-causality-chosen-by-if.md) | pattern | A causality chosen by `if` among causalities that glue inherits the field |\n| [0371](entries/0371-the-two-way-line.md) | fact | The two-way line relates points of ℝ both ways and glues; relating any two points of U does not |"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0369-chains-of-steps-glue-by-curves.md",
+   "content": "---\nid: 0369\ntitle: \"A relation defined by chains of steps glues once each step is realised by a curve\"\nkind: pattern\ncreated: 2026-12-23\n---\n`CurveOn.exists_of_transGen` then `Precausality.glues_of_curves` (`Causal.GluingCurves`): `arcPre_glues`,\n`oneWayMembranePre_glues`, `notchedPrecausality_glues`.\n\n- `CurveOn.exists_const` serves a reflexive clause; `CurveOn.imp` turns a curve for `≪` into one for `≤`.\n- State the lemma on one step with `CurveOn fooPre.le`. The form on `CausalCurveOn` of the causality is the same term.\n- It fails when a step is realised by no curve: subdivide each step instead (`rationalJumpPlanePre_glues`).\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0370-causality-chosen-by-if.md",
+   "content": "---\nid: 0370\ntitle: \"A causality chosen by `if` among causalities that glue inherits the field\"\nkind: pattern\ncreated: 2026-12-23\n---\n`cauSep u` (`Causal.Ers482RestartSeparation`) is `if … then timelikeLine else spacelikeLine`: the definition stays.\n\n- Its precausality is the same `if` on the precausalities. The two are equal after `split_ifs <;> rfl`, not by `rfl`.\n- Do not rebuild it with `toPrecausality :=`: its equations `cauSep u = timelikeLine` are `if_pos`.\n- For a family indexed by `Bool` see kb/0361.\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0371-the-two-way-line.md",
+   "content": "---\nid: 0371\ntitle: \"The two-way line relates points of ℝ both ways and glues; relating any two points of U does not\"\nkind: fact\ncreated: 2026-12-23\n---\n`Causal.twoWayLine` (`Causal.DiamondConfinement`): `x ≤_U y` iff `uIcc x y ⊆ U`, `≪` empty.\n\n- Its `≤` is that of `NoGluing.LineDevelopment.pathRelated ℝ`, whose `≪` is not empty.\n- With `x ≤_U y` iff `x, y ∈ U`, no chain joins 1/2 to 5/2 in `]0, 1[ ∪ ]2, 3[` covered by its two intervals\n  (`campaign/T-abs-gluing-pre-planes/Probe.lean`).\n- It shows that `LocallyStronglyCausal` is not necessary for the confinement hypothesis, among causalities that glue.\n"
+  }
+ ]
+}

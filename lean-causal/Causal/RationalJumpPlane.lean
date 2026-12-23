@@ -164,11 +164,8 @@ theorem rationalJumpChronalStep.eventually_left (h : rationalJumpChronalStep U a
   filter_upwards [h1, h2, h3] with a' h1 h2 h3
   exact ⟨⟨h1, h2⟩, h3⟩
 
-/-- **The rational-jump plane** on `ℝ^{1+1}`, coordinates `(t, x)`: `x ≪_U y` iff a chain of
-future timelike segments inside `U` runs from `x` to `y` (Minkowski's chronology), and `x ≤_U y`
-iff a chain runs from `x` to `y` whose steps are future causal segments inside `U` or rational jumps
-`(t, q) → (t, q')`, `q < q'` rational, with `{t} × [q, q'] ⊆ U`. -/
-def rationalJumpPlane : Causality (ℝ × ℝ) where
+/-- The precausality of the rational-jump plane: the chains of steps of each kind inside `U`. -/
+def rationalJumpPlanePre : Precausality (ℝ × ℝ) where
   le U := TransGen (rationalJumpStep U)
   lt U := TransGen (rationalJumpChronalStep U)
   le_mem_left h := by
@@ -189,67 +186,6 @@ def rationalJumpPlane : Causality (ℝ × ℝ) where
   lt_trans h₁ h₂ := h₁.trans h₂
   le_mono h _ _ h' := h'.mono fun _ _ hab => ⟨hab.1, hab.2.trans h⟩
   lt_mono h _ _ h' := h'.mono fun _ _ hab => ⟨hab.1, hab.2.trans h⟩
-  le_of_lt h := h.mono fun _ _ hab => ⟨Or.inl hab.1.causal, hab.2⟩
-  isOpen_lt_right U x := by
-    rw [isOpen_iff_mem_nhds]
-    intro y hy
-    obtain ⟨z, hxz, hzy⟩ := TransGen.tail'_iff.1 hy
-    filter_upwards [hzy.eventually_right] with y' hy'
-    exact TransGen.tail' hxz hy'
-  isOpen_lt_left U x := by
-    rw [isOpen_iff_mem_nhds]
-    intro y hy
-    obtain ⟨z, hyz, hzx⟩ := TransGen.head'_iff.1 hy
-    filter_upwards [hyz.eventually_left] with y' hy'
-    exact TransGen.head' hy' hzx
-
-/-- The causal relation, unfolded. -/
-theorem rationalJumpPlane_le : rationalJumpPlane.le U x y ↔ TransGen (rationalJumpStep U) x y :=
-  Iff.rfl
-
-/-- The chronology, unfolded. -/
-theorem rationalJumpPlane_lt :
-    rationalJumpPlane.lt U x y ↔ TransGen (rationalJumpChronalStep U) x y :=
-  Iff.rfl
-
-/-- Along `≪_U` the displacement is future timelike: `≪` lies in Minkowski's chronology. -/
-theorem rationalJumpPlane_lt_imp (h : rationalJumpPlane.lt U x y) : RationalJumpChronal x y := by
-  have h' : TransGen (rationalJumpChronalStep U) x y := h
-  clear h
-  induction h' with
-  | single h => exact h.1
-  | tail _ h ih => exact ih.trans h.1
-
-/-- Along a causal step, `t` and `t + x` do not decrease, and a step at constant `t` is trivial or
-a rational jump. -/
-theorem rationalJumpStep.imp (h : rationalJumpStep U a b) :
-    a.1 ≤ b.1 ∧ a.1 + a.2 ≤ b.1 + b.2 ∧ (a.1 = b.1 → a = b ∨ IsRationalJump a b) := by
-  rcases h.1 with ⟨h1, h2⟩ | h
-  · exact ⟨by linarith, by linarith, fun ht => Or.inl (Prod.ext ht (by linarith))⟩
-  · exact ⟨h.1.le, by linarith [h.1, h.2.1], fun _ => Or.inr h⟩
-
-/-- **`≤` in coordinates**: along `≤_U`, `t` and `t + x` do not decrease, and between two points
-at the same time `≤_U` is the rational line's relation: equal points, or a rational jump
-`q < q'`. -/
-theorem rationalJumpPlane_le_imp (h : rationalJumpPlane.le U x y) :
-    x.1 ≤ y.1 ∧ x.1 + x.2 ≤ y.1 + y.2 ∧ (x.1 = y.1 → x = y ∨ IsRationalJump x y) := by
-  have h' : TransGen (rationalJumpStep U) x y := h
-  clear h
-  induction h' with
-  | single h => exact h.imp
-  | @tail b c _ hbc ih =>
-    obtain ⟨i1, i2, i3⟩ := ih
-    obtain ⟨s1, s2, s3⟩ := hbc.imp
-    refine ⟨i1.trans s1, i2.trans s2, fun ht => ?_⟩
-    have hxb : x.1 = b.1 := le_antisymm i1 (s1.trans ht.ge)
-    have hbc' : b.1 = c.1 := le_antisymm s1 (ht.symm.le.trans i1)
-    rcases i3 hxb with rfl | hj1 <;> rcases s3 hbc' with rfl | hj2
-    · exact Or.inl rfl
-    · exact Or.inr hj2
-    · exact Or.inr hj1
-    · exact Or.inr (hj1.trans hj2)
-
-/-! ## Absolute minimality -/
 
 /-- A sub-segment of a causal segment is causal. -/
 theorem RationalJumpCausal.sub (h : RationalJumpCausal a b) {c₁ c₂ : ℝ} (hc : c₁ ≤ c₂) :
@@ -351,17 +287,15 @@ theorem transGen_of_segment_subdivision {R : ℝ × ℝ → ℝ × ℝ → Prop}
   rw [← hm, hN, h0] at this
   exact this
 
-/-- **The rational-jump plane is absolutely minimal on every open set, for every cover of it** (the
-gluing reading of `defi:causalite`, OQ-18): each step of a chain, causal segment, rational jump or
+/-- **The rational-jump plane glues**: each step of a chain, causal segment, rational jump or
 timelike segment, subdivides into steps of the same kind inside the members of the cover
 (`transGen_of_segment_subdivision`), as for the rational line. No arc-connectedness is used. -/
-theorem rationalJumpPlane_absolutelyMinimalOn (W : Opens (ℝ × ℝ)) :
-    rationalJumpPlane.AbsolutelyMinimalOn W := by
-  intro S hS V hV x y
+theorem rationalJumpPlanePre_glues : rationalJumpPlanePre.Glues := by
+  intro W S hS V hV x y
   have hS' : ∀ z ∈ V, ∃ O ∈ S, z ∈ O := fun z hz => hS z (hV hz)
   refine ⟨fun hxy => ?_, fun hxy => ?_⟩
   · have hstep : ∀ a b, rationalJumpStep V a b →
-        TransGen (fun a b => ∃ O ∈ S, rationalJumpPlane.le (V ⊓ O) a b) a b := by
+        TransGen (fun a b => ∃ O ∈ S, rationalJumpPlanePre.le (V ⊓ O) a b) a b := by
       intro a b hab
       refine (transGen_of_segment_subdivision
         (R := fun a b => RationalJumpCausal a b ∨ IsRationalJump a b) ?_ hS' hab.2).mono ?_
@@ -377,7 +311,7 @@ theorem rationalJumpPlane_absolutelyMinimalOn (W : Opens (ℝ × ℝ)) :
     | single h => exact hstep _ _ h
     | tail _ h ih => exact ih.trans (hstep _ _ h)
   · have hstep : ∀ a b, rationalJumpChronalStep V a b →
-        TransGen (fun a b => ∃ O ∈ S, rationalJumpPlane.lt (V ⊓ O) a b) a b := by
+        TransGen (fun a b => ∃ O ∈ S, rationalJumpPlanePre.lt (V ⊓ O) a b) a b := by
       intro a b hab
       refine (transGen_of_segment_subdivision (R := RationalJumpChronal) ?_ hS' hab.2).mono ?_
       · intro c₁ c₂ _ h12 _
@@ -389,6 +323,83 @@ theorem rationalJumpPlane_absolutelyMinimalOn (W : Opens (ℝ × ℝ)) :
     induction h' with
     | single h => exact hstep _ _ h
     | tail _ h ih => exact ih.trans (hstep _ _ h)
+
+/-- **The rational-jump plane** on `ℝ^{1+1}`, coordinates `(t, x)`: `x ≪_U y` iff a chain of
+future timelike segments inside `U` runs from `x` to `y` (Minkowski's chronology), and `x ≤_U y`
+iff a chain runs from `x` to `y` whose steps are future causal segments inside `U` or rational jumps
+`(t, q) → (t, q')`, `q < q'` rational, with `{t} × [q, q'] ⊆ U`. -/
+def rationalJumpPlane : Causality (ℝ × ℝ) where
+  toPrecausality := rationalJumpPlanePre
+  le_of_lt h := h.mono fun _ _ hab => ⟨Or.inl hab.1.causal, hab.2⟩
+  isOpen_lt_right U x := by
+    rw [isOpen_iff_mem_nhds]
+    intro y hy
+    obtain ⟨z, hxz, hzy⟩ := TransGen.tail'_iff.1 hy
+    filter_upwards [hzy.eventually_right] with y' hy'
+    exact TransGen.tail' hxz hy'
+  isOpen_lt_left U x := by
+    rw [isOpen_iff_mem_nhds]
+    intro y hy
+    obtain ⟨z, hyz, hzx⟩ := TransGen.head'_iff.1 hy
+    filter_upwards [hyz.eventually_left] with y' hy'
+    exact TransGen.head' hy' hzx
+
+theorem rationalJumpPlane_toPrecausality :
+    rationalJumpPlane.toPrecausality = rationalJumpPlanePre := rfl
+
+/-- The causal relation, unfolded. -/
+theorem rationalJumpPlane_le : rationalJumpPlane.le U x y ↔ TransGen (rationalJumpStep U) x y :=
+  Iff.rfl
+
+/-- The chronology, unfolded. -/
+theorem rationalJumpPlane_lt :
+    rationalJumpPlane.lt U x y ↔ TransGen (rationalJumpChronalStep U) x y :=
+  Iff.rfl
+
+/-- Along `≪_U` the displacement is future timelike: `≪` lies in Minkowski's chronology. -/
+theorem rationalJumpPlane_lt_imp (h : rationalJumpPlane.lt U x y) : RationalJumpChronal x y := by
+  have h' : TransGen (rationalJumpChronalStep U) x y := h
+  clear h
+  induction h' with
+  | single h => exact h.1
+  | tail _ h ih => exact ih.trans h.1
+
+/-- Along a causal step, `t` and `t + x` do not decrease, and a step at constant `t` is trivial or
+a rational jump. -/
+theorem rationalJumpStep.imp (h : rationalJumpStep U a b) :
+    a.1 ≤ b.1 ∧ a.1 + a.2 ≤ b.1 + b.2 ∧ (a.1 = b.1 → a = b ∨ IsRationalJump a b) := by
+  rcases h.1 with ⟨h1, h2⟩ | h
+  · exact ⟨by linarith, by linarith, fun ht => Or.inl (Prod.ext ht (by linarith))⟩
+  · exact ⟨h.1.le, by linarith [h.1, h.2.1], fun _ => Or.inr h⟩
+
+/-- **`≤` in coordinates**: along `≤_U`, `t` and `t + x` do not decrease, and between two points
+at the same time `≤_U` is the rational line's relation: equal points, or a rational jump
+`q < q'`. -/
+theorem rationalJumpPlane_le_imp (h : rationalJumpPlane.le U x y) :
+    x.1 ≤ y.1 ∧ x.1 + x.2 ≤ y.1 + y.2 ∧ (x.1 = y.1 → x = y ∨ IsRationalJump x y) := by
+  have h' : TransGen (rationalJumpStep U) x y := h
+  clear h
+  induction h' with
+  | single h => exact h.imp
+  | @tail b c _ hbc ih =>
+    obtain ⟨i1, i2, i3⟩ := ih
+    obtain ⟨s1, s2, s3⟩ := hbc.imp
+    refine ⟨i1.trans s1, i2.trans s2, fun ht => ?_⟩
+    have hxb : x.1 = b.1 := le_antisymm i1 (s1.trans ht.ge)
+    have hbc' : b.1 = c.1 := le_antisymm s1 (ht.symm.le.trans i1)
+    rcases i3 hxb with rfl | hj1 <;> rcases s3 hbc' with rfl | hj2
+    · exact Or.inl rfl
+    · exact Or.inr hj2
+    · exact Or.inr hj1
+    · exact Or.inr (hj1.trans hj2)
+
+/-! ## Absolute minimality -/
+
+/-- **The rational-jump plane is absolutely minimal on every open set, for every cover of it** (the
+gluing reading of `defi:causalite`, OQ-18; `rationalJumpPlanePre_glues`). -/
+theorem rationalJumpPlane_absolutelyMinimalOn (W : Opens (ℝ × ℝ)) :
+    rationalJumpPlane.AbsolutelyMinimalOn W :=
+  rationalJumpPlanePre_glues W
 
 /-- **The rational-jump plane is absolutely minimal**
 (`def:topological_space_causality_absolutely`). -/

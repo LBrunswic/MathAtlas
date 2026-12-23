@@ -374,3 +374,6 @@ rediscover. One fact per entry.
 | [0366](entries/0366-open-set-properties-on-the-space.md) | pattern | A property on an open set W is that property of the space ↥W, both ways |
 | [0367](entries/0367-closed-relation-strongly-causal.md) | fact | A closed causal relation gives strong causality, and no imprisoned inextensible curve |
 | [0368](entries/0368-rehearsing-a-move-between-packages.md) | pattern | Rehearsing a hoist and the pin bump without touching .lake |
+| [0369](entries/0369-chains-of-steps-glue-by-curves.md) | pattern | A relation defined by chains of steps glues once each step is realised by a curve |
+| [0370](entries/0370-causality-chosen-by-if.md) | pattern | A causality chosen by `if` among causalities that glue inherits the field |
+| [0371](entries/0371-the-two-way-line.md) | fact | The two-way line relates points of ℝ both ways and glues; relating any two points of U does not |

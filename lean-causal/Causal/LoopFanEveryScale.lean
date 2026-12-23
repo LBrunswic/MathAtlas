@@ -152,12 +152,20 @@ noncomputable def scaledFanγ (i : ℕ × ℕ) (t : ℝ) : scaledFanSet :=
 /-- The point `a = (0, 0, 0)`, on no arc. -/
 def scaledFanA : scaledFanSet := ⟨((0 : ℝ), (0 : ℝ), (0 : ℝ)), mem_insert _ _⟩
 
+theorem continuous_scaledFanγ (i : ℕ × ℕ) : Continuous (scaledFanγ i) :=
+  ((continuous_levelEmbed i.1).comp (continuous_loopArc i.2)).subtype_mk _
+
+/-- The precausality of the loop fan at every scale: that of its arcs. -/
+noncomputable def scaledFanPre : Precausality scaledFanSet := arcPre scaledFanγ
+
+/-- **The loop fan at every scale glues**: its arcs are continuous. -/
+theorem scaledFanPre_glues : scaledFanPre.Glues := arcPre_glues continuous_scaledFanγ
+
 /-- **The causality of the loop fan at every scale**: `≤_U` along the oriented arcs inside `U`,
 `≪` empty. -/
 noncomputable def scaledFan : Causality scaledFanSet := arcCausality scaledFanγ
 
-theorem continuous_scaledFanγ (i : ℕ × ℕ) : Continuous (scaledFanγ i) :=
-  ((continuous_levelEmbed i.1).comp (continuous_loopArc i.2)).subtype_mk _
+theorem scaledFan_toPrecausality : scaledFan.toPrecausality = scaledFanPre := rfl
 
 theorem scaledFanγ_val (i : ℕ × ℕ) (t : ℝ) :
     (scaledFanγ i t).val = levelEmbed i.1 (loopArc i.2 t) :=

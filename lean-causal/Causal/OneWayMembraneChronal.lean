@@ -155,27 +155,97 @@ theorem chronalMembraneStep.eventually_left (h : chronalMembraneStep U a b) :
     (isOpen_lt continuous_snd continuous_const).mem_nhds h.1.2, h3, h4] with a' h1 h2 h3 h4
   exact ⟨⟨h1, h2⟩, h4, h3⟩
 
-/-- **The one-way membrane with a chronology**: the causal relation of `oneWayMembrane` (chains of
-future causal segments in `U`, never passing from `R` into `L`), and `x ≪_U y` iff a chain of future
-timelike segments in `U` runs from `x` to `y`, none starting in `R̄ = {x¹ ≥ 0}` without ending in
-`R = {x¹ > 0}`: only left ≪ left, left ≪ membrane, left ≪ right, membrane ≪ right and
-right ≪ right. -/
-def chronalMembrane : Causality (ℝ × ℝ) where
+/-- The precausality of the one-way membrane with a chronology: the `≤` of `oneWayMembranePre`, and
+`x ≪_U y` iff a chain of chronal steps inside `U` runs from `x` to `y`. -/
+def chronalMembranePre : Precausality (ℝ × ℝ) where
   le U := TransGen (membraneStep U)
   lt U := TransGen (chronalMembraneStep U)
-  le_mem_left := oneWayMembrane.le_mem_left
-  le_mem_right := oneWayMembrane.le_mem_right
+  le_mem_left := oneWayMembranePre.le_mem_left
+  le_mem_right := oneWayMembranePre.le_mem_right
   lt_mem_left h := by
     obtain ⟨_, h, -⟩ := TransGen.head'_iff.1 h
     exact h.2.1 (left_mem_segment ℝ _ _)
   lt_mem_right h := by
     obtain ⟨_, -, h⟩ := TransGen.tail'_iff.1 h
     exact h.2.1 (right_mem_segment ℝ _ _)
-  le_refl := oneWayMembrane.le_refl
-  le_trans := oneWayMembrane.le_trans
+  le_refl := oneWayMembranePre.le_refl
+  le_trans := oneWayMembranePre.le_trans
   lt_trans h₁ h₂ := h₁.trans h₂
-  le_mono := oneWayMembrane.le_mono
+  le_mono := oneWayMembranePre.le_mono
   lt_mono h _ _ h' := h'.mono fun _ _ hab => ⟨hab.1, hab.2.1.trans h, hab.2.2⟩
+
+/-- Along a segment the coordinate `x¹` is affine: if `0 ≤ d_a → 0 < d_b`, then on `[0, 1]` the
+affine function `d_a + r (d_b − d_a)`, once non-negative, is positive at every later parameter. -/
+theorem pos_affine_of_nonneg {da db s s' : ℝ} (hab : 0 ≤ da → 0 < db) (hs : 0 ≤ s)
+    (hss' : s < s') (hs' : s' ≤ 1) (h : 0 ≤ da + s * (db - da)) : 0 < da + s' * (db - da) := by
+  by_cases hdb : 0 < db
+  · -- `(1 - s) d(s') = (1 - s') d(s) + (s' - s) d_b`
+    have h1s : 0 < 1 - s := by linarith
+    have e : (1 - s) * (da + s' * (db - da)) =
+        (1 - s') * (da + s * (db - da)) + (s' - s) * db := by ring
+    have hpos : 0 < (1 - s') * (da + s * (db - da)) + (s' - s) * db :=
+      add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) h) (mul_pos (by linarith) hdb)
+    rw [← e] at hpos
+    exact pos_of_mul_pos_right hpos h1s.le
+  · push Not at hdb
+    have hda : da < 0 := not_le.1 fun h' => absurd (hab h') (not_lt.2 hdb)
+    -- `d(s) = (1 - s) d_a + s d_b < 0` for `s < 1`
+    have : da + s * (db - da) < 0 := by
+      have e : da + s * (db - da) = (1 - s) * da + s * db := by ring
+      rw [e]
+      have : (1 - s) * da < 0 := mul_neg_of_pos_of_neg (by linarith) hda
+      nlinarith [mul_nonneg hs (neg_nonneg.2 hdb)]
+    linarith
+
+/-- A chronal step is realised by its affine parametrisation, a curve for the membrane's `≪`: near
+each parameter the curve stays in a small ball inside the given open set, convex, and a sub-segment
+of a chronal step is a chronal step (`pos_affine_of_nonneg` for the side condition). -/
+theorem chronalMembraneStep.curveOn (h : chronalMembraneStep U a b) :
+    CurveOn chronalMembranePre.lt U (fun r => a + r • (b - a)) 0 1 := by
+  have hseg : ∀ r ∈ Icc (0 : ℝ) 1, a + r • (b - a) ∈ segment ℝ a b := fun r hr =>
+    ⟨1 - r, r, by linarith [hr.2], hr.1, by ring, by ext <;> simp <;> ring⟩
+  have hcont : Continuous fun r : ℝ => a + r • (b - a) := by fun_prop
+  refine ⟨fun t ht => h.2.1 (hseg t ht), fun t _ N _ htN => ?_⟩
+  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 N.isOpen _ htN
+  obtain ⟨l, u, ⟨hl, hu⟩, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.1
+    (hcont.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds _ hρ))
+  refine ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => TransGen.single ⟨?_, ?_, ?_⟩⟩
+  · have e1 := mul_lt_mul_of_pos_right h2 (sub_pos.2 h.1.1)
+    have e2 := mul_lt_mul_of_pos_right h2 (sub_pos.2 h.1.2)
+    refine ⟨?_, ?_⟩ <;> simp <;> linarith
+  · exact ((convex_ball _ _).segment_subset (hlu ⟨h1, h2.trans h3⟩)
+      (hlu ⟨h1.trans h2, h3⟩)).trans hball
+  · intro hR
+    have hab : 0 ≤ a.1 - a.2 → 0 < b.1 - b.2 := fun ha =>
+      sub_pos.2 (h.2.2 (sub_nonneg.1 ha))
+    have e : ∀ r : ℝ, (a + r • (b - a)).1 - (a + r • (b - a)).2 =
+        (a.1 - a.2) + r * ((b.1 - b.2) - (a.1 - a.2)) := fun r => by simp; ring
+    have hR' : 0 ≤ (a.1 - a.2) + s * ((b.1 - b.2) - (a.1 - a.2)) := by
+      rw [← e]; exact sub_nonneg.2 hR
+    have := pos_affine_of_nonneg hab hs.1 h2 hs'.2 hR'
+    rw [← e] at this
+    exact sub_pos.1 this
+
+/-- The `≪` of the membrane is realised by curves: the affine curves of a chain of chronal steps,
+concatenated. -/
+theorem chronalMembranePre_exists_curveOn_lt (h : chronalMembranePre.lt U x y) :
+    ∃ c : ℝ → ℝ × ℝ, CurveOn chronalMembranePre.lt U c 0 1 ∧ c 0 = x ∧ c 1 = y :=
+  CurveOn.exists_of_transGen chronalMembranePre.isRelFamily_lt
+    (fun _ _ h => ⟨_, h.curveOn, by simp, by simp⟩) h
+
+/-- **The one-way membrane with a chronology glues** (`Precausality.glues_of_curves`): `≤` by the
+one-way membrane's curves, `≪` by its own. -/
+theorem chronalMembranePre_glues : chronalMembranePre.Glues :=
+  chronalMembranePre.glues_of_curves (fun _ _ _ h => oneWayMembranePre_exists_curveOn h)
+    fun _ _ _ h => chronalMembranePre_exists_curveOn_lt h
+
+/-- **The one-way membrane with a chronology**: the causal relation of `oneWayMembrane` (chains of
+future causal segments in `U`, never passing from `R` into `L`), and `x ≪_U y` iff a chain of future
+timelike segments in `U` runs from `x` to `y`, none starting in `R̄ = {x¹ ≥ 0}` without ending in
+`R = {x¹ > 0}`: only left ≪ left, left ≪ membrane, left ≪ right, membrane ≪ right and
+right ≪ right. -/
+def chronalMembrane : Causality (ℝ × ℝ) where
+  toPrecausality := chronalMembranePre
   le_of_lt h := h.mono fun _ _ hab => hab.membraneStep
   isOpen_lt_right U x := by
     rw [isOpen_iff_mem_nhds]
@@ -189,6 +259,8 @@ def chronalMembrane : Causality (ℝ × ℝ) where
     obtain ⟨z, hyz, hzx⟩ := TransGen.head'_iff.1 hy
     filter_upwards [hyz.eventually_left] with y' hy'
     exact TransGen.head' hy' hzx
+
+theorem chronalMembrane_toPrecausality : chronalMembrane.toPrecausality = chronalMembranePre := rfl
 
 /-- The same causal relation as the one-way membrane. -/
 theorem chronalMembrane_le : chronalMembrane.le U x y ↔ oneWayMembrane.le U x y := Iff.rfl
@@ -291,57 +363,11 @@ theorem chronalMembrane_chronalNeighbours : chronalMembrane.ChronalNeighbours :=
 
 /-! ## Causal arc-connectedness -/
 
-/-- Along a segment the coordinate `x¹` is affine: if `0 ≤ d_a → 0 < d_b`, then on `[0, 1]` the
-affine function `d_a + r (d_b − d_a)`, once non-negative, is positive at every later parameter. -/
-theorem pos_affine_of_nonneg {da db s s' : ℝ} (hab : 0 ≤ da → 0 < db) (hs : 0 ≤ s)
-    (hss' : s < s') (hs' : s' ≤ 1) (h : 0 ≤ da + s * (db - da)) : 0 < da + s' * (db - da) := by
-  by_cases hdb : 0 < db
-  · -- `(1 - s) d(s') = (1 - s') d(s) + (s' - s) d_b`
-    have h1s : 0 < 1 - s := by linarith
-    have e : (1 - s) * (da + s' * (db - da)) =
-        (1 - s') * (da + s * (db - da)) + (s' - s) * db := by ring
-    have hpos : 0 < (1 - s') * (da + s * (db - da)) + (s' - s) * db :=
-      add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) h) (mul_pos (by linarith) hdb)
-    rw [← e] at hpos
-    exact pos_of_mul_pos_right hpos h1s.le
-  · push Not at hdb
-    have hda : da < 0 := not_le.1 fun h' => absurd (hab h') (not_lt.2 hdb)
-    -- `d(s) = (1 - s) d_a + s d_b < 0` for `s < 1`
-    have : da + s * (db - da) < 0 := by
-      have e : da + s * (db - da) = (1 - s) * da + s * db := by ring
-      rw [e]
-      have : (1 - s) * da < 0 := mul_neg_of_pos_of_neg (by linarith) hda
-      nlinarith [mul_nonneg hs (neg_nonneg.2 hdb)]
-    linarith
-
-/-- A chronal step is realised by its affine parametrisation, a chronal curve of the membrane: near
-each parameter the curve stays in a small ball inside the given open set, convex, and a sub-segment
-of a chronal step is a chronal step (`pos_affine_of_nonneg` for the side condition). -/
+/-- A chronal step is realised by its affine parametrisation, a chronal curve of the membrane
+(`chronalMembraneStep.curveOn`). -/
 theorem chronalMembraneStep.chronalCurveOn (h : chronalMembraneStep U a b) :
-    chronalMembrane.ChronalCurveOn U (fun r => a + r • (b - a)) 0 1 := by
-  have hseg : ∀ r ∈ Icc (0 : ℝ) 1, a + r • (b - a) ∈ segment ℝ a b := fun r hr =>
-    ⟨1 - r, r, by linarith [hr.2], hr.1, by ring, by ext <;> simp <;> ring⟩
-  have hcont : Continuous fun r : ℝ => a + r • (b - a) := by fun_prop
-  refine ⟨fun t ht => h.2.1 (hseg t ht), fun t _ N _ htN => ?_⟩
-  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.1 N.isOpen _ htN
-  obtain ⟨l, u, ⟨hl, hu⟩, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.1
-    (hcont.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds _ hρ))
-  refine ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => TransGen.single ⟨?_, ?_, ?_⟩⟩
-  · have e1 := mul_lt_mul_of_pos_right h2 (sub_pos.2 h.1.1)
-    have e2 := mul_lt_mul_of_pos_right h2 (sub_pos.2 h.1.2)
-    refine ⟨?_, ?_⟩ <;> simp <;> linarith
-  · exact ((convex_ball _ _).segment_subset (hlu ⟨h1, h2.trans h3⟩)
-      (hlu ⟨h1.trans h2, h3⟩)).trans hball
-  · intro hR
-    have hab : 0 ≤ a.1 - a.2 → 0 < b.1 - b.2 := fun ha =>
-      sub_pos.2 (h.2.2 (sub_nonneg.1 ha))
-    have e : ∀ r : ℝ, (a + r • (b - a)).1 - (a + r • (b - a)).2 =
-        (a.1 - a.2) + r * ((b.1 - b.2) - (a.1 - a.2)) := fun r => by simp; ring
-    have hR' : 0 ≤ (a.1 - a.2) + s * ((b.1 - b.2) - (a.1 - a.2)) := by
-      rw [← e]; exact sub_nonneg.2 hR
-    have := pos_affine_of_nonneg hab hs.1 h2 hs'.2 hR'
-    rw [← e] at this
-    exact sub_pos.1 this
+    chronalMembrane.ChronalCurveOn U (fun r => a + r • (b - a)) 0 1 :=
+  h.curveOn
 
 /-- **The membrane with a chronology is causally arc-connected** (`def:causal_arc_connectedness`),
 for both relations: `≤` by the one-way membrane's causal curves (the same `≤`), `≪` by the
@@ -349,18 +375,7 @@ concatenation of the affine curves of a chain of chronal steps (`CurveOn.exists_
 theorem chronalMembrane_causallyArcConnected : chronalMembrane.CausallyArcConnected := by
   rw [Causality.CausallyArcConnected, Causality.causallyArcConnectedOn_iff]
   intro U _ p q
-  refine ⟨fun hpq => ?_, fun hpq => ?_⟩
-  · exact (Causality.causallyArcConnectedOn_iff.1 oneWayMembrane_causallyArcConnected
-      U le_top p q).1 hpq
-  · have hpq' : TransGen (chronalMembraneStep U) p q := hpq
-    clear hpq
-    induction hpq' with
-    | single h => exact ⟨_, h.chronalCurveOn, by simp, by simp⟩
-    | tail _ h ih =>
-      obtain ⟨c₁, hc₁, h0, h1⟩ := ih
-      obtain ⟨c, hc, hc0, hc1⟩ := CurveOn.exists_concat chronalMembrane.isRelFamily_lt hc₁
-        h.chronalCurveOn (by simp [h1])
-      exact ⟨c, hc, hc0.trans h0, by simpa using hc1⟩
+  exact ⟨oneWayMembranePre_exists_curveOn, chronalMembranePre_exists_curveOn_lt⟩
 
 /-- Causally arc-connected on every open set (`rem:cac_local`). -/
 theorem chronalMembrane_causallyArcConnectedOn (W : Opens (ℝ × ℝ)) :
@@ -375,7 +390,7 @@ theorem chronalMembrane_absolutelyMinimal : chronalMembrane.AbsolutelyMinimal :=
 `defi:causalite`, OQ-18). -/
 theorem chronalMembrane_absolutelyMinimalOn (W : Opens (ℝ × ℝ)) :
     chronalMembrane.AbsolutelyMinimalOn W :=
-  (chronalMembrane_causallyArcConnectedOn W).absolutelyMinimalOn
+  chronalMembranePre_glues W
 
 /-! ## Tarentin; causal openness in the future, not in the past -/
 

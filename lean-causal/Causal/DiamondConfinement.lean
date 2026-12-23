@@ -114,9 +114,9 @@ the binder's scheme for any causality (layer 1).
   the flat time cylinder of `Causal.Model.FlatTimeCylinder`) live in modules this one must not
   import (the first reaches `Causal.Ladder.Rules`, kb/0221; the second is a model).
 * `LocallyStronglyCausal` is a sufficient condition for the confinement hypothesis of (i), not a
-  necessary one: on `ℝ`, the causality with `≤_U` relating any two points of `U` and `≪` empty
-  has empty chronological diamonds and is not locally strongly causal
-  (`exists_confining_not_locallyStronglyCausal`; not absolutely minimal, so a remark on the
+  necessary one: on `ℝ`, the two-way line `twoWayLine` (`x ≤_U y` iff the segment between them lies
+  in `U`, `≪` empty), which glues (`twoWayLinePre_glues`), has empty chronological diamonds and is
+  not locally strongly causal (`exists_confining_not_locallyStronglyCausal`; a remark on the
   hypothesis, not a ladder separation). The weakest localisation for (i)–(ii) is the closure
   property itself, which `LocallyStronglyCausal.exists_isCompact_closure` states.
 * `CurveOn.exists_concat_mid` (the concatenation passes through the junction at `1 / 2`) belongs
@@ -558,50 +558,82 @@ theorem timelikeLine_exists_isCompact_closure :
 
 /-! ### The confinement hypothesis is weaker than local strong causality -/
 
+/-- The precausality of the line on which each segment is run both ways: `x ≤_U y` iff the segment
+between `x` and `y` lies in `U`; `≪` empty. -/
+def twoWayLinePre : Precausality ℝ where
+  le U x y := uIcc x y ⊆ (U : Set ℝ)
+  lt _ _ _ := False
+  le_mem_left h := h left_mem_uIcc
+  le_mem_right h := h right_mem_uIcc
+  lt_mem_left h := h.elim
+  lt_mem_right h := h.elim
+  le_refl hx := by simpa using hx
+  le_trans h₁ h₂ := uIcc_subset_uIcc_union_uIcc.trans (union_subset h₁ h₂)
+  lt_trans h _ := h
+  le_mono h _ _ h' := h'.trans h
+  lt_mono _ _ _ h' := h'
+
+/-- **The two-way line glues**: on a segment run upwards by the chains of the timelike line
+(`timelikeLinePre_glues`), on a segment run downwards by the same chains, reversed. -/
+theorem twoWayLinePre_glues : twoWayLinePre.Glues := by
+  intro W S hS V hV x y
+  refine ⟨fun h => ?_, fun h => h.elim⟩
+  have hsub : uIcc x y ⊆ (V : Set ℝ) := h
+  rcases le_total x y with hxy | hxy
+  · rw [uIcc_of_le hxy] at hsub
+    refine ((timelikeLinePre_glues W S hS V hV x y).1 ⟨hxy, hsub⟩).mono ?_
+    rintro a b ⟨O, hO, hab, habO⟩
+    exact ⟨O, hO, (uIcc_of_le hab).subset.trans habO⟩
+  · rw [uIcc_of_ge hxy] at hsub
+    refine (Relation.TransGen.swap
+      ((timelikeLinePre_glues W S hS V hV y x).1 ⟨hxy, hsub⟩)).mono ?_
+    rintro a b ⟨O, hO, hba, hbaO⟩
+    exact ⟨O, hO, (uIcc_of_ge hba).subset.trans hbaO⟩
+
+/-- **The two-way line**: `x ≤_U y` iff the segment between `x` and `y` lies in `U`; `≪` empty. -/
+def twoWayLine : Causality ℝ where
+  toPrecausality := twoWayLinePre
+  le_of_lt h := h.elim
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem twoWayLine_toPrecausality : twoWayLine.toPrecausality = twoWayLinePre := rfl
+
+/-- The two-way line is not locally strongly causal: `J_W(0, 0)` contains every segment of `W` from
+`0`, for every open `W ∋ 0`. -/
+theorem twoWayLine_not_locallyStronglyCausal : ¬ twoWayLine.LocallyStronglyCausal := by
+  intro h
+  obtain ⟨W, h0W, hW⟩ := h 0
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 W.isOpen 0 h0W
+  obtain ⟨V, hV, hVU, hVc⟩ := hW 0 h0W (Ioo (-(δ / 2)) (δ / 2))
+    (Ioo_mem_nhds (by linarith) (by linarith))
+  have hseg : uIcc 0 (3 * δ / 4) ⊆ (W : Set ℝ) := fun z hz => hball (by
+    rw [uIcc_of_le (by positivity)] at hz
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hz.1]
+    linarith [hz.2])
+  have h0V : (0 : ℝ) ∈ V := mem_of_mem_nhds hV
+  have hz : 3 * δ / 4 ∈ twoWayLine.diamond W 0 0 :=
+    Causality.mem_diamond.2 ⟨hseg, by rw [uIcc_comm] at hseg; exact hseg⟩
+  have := (hVU (hVc.2 0 h0V 0 h0V hz)).2
+  linarith
+
 /-- **Local strong causality is sufficient, not necessary, for the confinement hypothesis of
-(i)**: on `ℝ`, the causality relating any two points of `U` causally and none chronologically has
-compact chronological diamonds (empty ones) inside every open `Ũ`, near every point, and is not
-locally strongly causal (`J_W(0, 0) = W` for every open `W ∋ 0`). It is not absolutely minimal:
-a remark on the hypothesis, not a ladder separation. -/
+(i)**: on `ℝ`, the two-way line (`twoWayLine`: `x ≤_U y` iff the segment between `x` and `y` lies in
+`U`, none chronologically related) has compact chronological diamonds (empty ones) inside every open
+`Ũ`, near every point, and is not locally strongly causal (`twoWayLine_not_locallyStronglyCausal`).
+It glues (`twoWayLinePre_glues`). A remark on the hypothesis, not a ladder separation. -/
 theorem exists_confining_not_locallyStronglyCausal :
     ∃ C : Causality ℝ, (∀ p : ℝ, ∀ N ∈ 𝓝 p, ∃ Ũ : Opens ℝ, p ∈ Ũ ∧ (Ũ : Set ℝ) ⊆ N ∧
       ∃ V ∈ 𝓝 p, ∀ x ∈ V, ∀ y ∈ V, IsCompact (closure (C.Iplus Ũ {x} ∩ C.Iminus Ũ {y})) ∧
         closure (C.Iplus Ũ {x} ∩ C.Iminus Ũ {y}) ⊆ Ũ) ∧ ¬ C.LocallyStronglyCausal := by
-  let C : Causality ℝ :=
-    { le := fun U x y => x ∈ U ∧ y ∈ U
-      lt := fun _ _ _ => False
-      le_mem_left := fun h => h.1
-      le_mem_right := fun h => h.2
-      lt_mem_left := fun h => h.elim
-      lt_mem_right := fun h => h.elim
-      le_refl := fun hx => ⟨hx, hx⟩
-      le_trans := fun h₁ h₂ => ⟨h₁.1, h₂.2⟩
-      lt_trans := fun h _ => h
-      le_mono := fun h _ _ h' => ⟨h h'.1, h h'.2⟩
-      lt_mono := fun _ _ _ h' => h'
-      le_of_lt := fun h => h.elim
-      isOpen_lt_right := fun _ _ => by simp
-      isOpen_lt_left := fun _ _ => by simp }
-  have hI : ∀ (U : Opens ℝ) (x y : ℝ), C.Iplus U {x} ∩ C.Iminus U {y} = ∅ := by
+  have hI : ∀ (U : Opens ℝ) (x y : ℝ), twoWayLine.Iplus U {x} ∩ twoWayLine.Iminus U {y} = ∅ := by
     intro U x y
     ext z
     simp only [mem_inter_iff, Precausality.mem_Iplus_singleton, mem_empty_iff_false, iff_false]
     exact fun h => h.1
-  refine ⟨C, fun p N hN => ⟨⟨interior N, isOpen_interior⟩, mem_interior_iff_mem_nhds.2 hN,
-    interior_subset, univ, univ_mem, fun x _ y _ => ?_⟩, fun h => ?_⟩
-  · rw [hI, closure_empty]
-    exact ⟨isCompact_empty, empty_subset _⟩
-  · obtain ⟨W, h0W, hW⟩ := h 0
-    obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 W.isOpen 0 h0W
-    obtain ⟨V, hV, hVU, hVc⟩ := hW 0 h0W (Ioo (-(δ / 2)) (δ / 2))
-      (Ioo_mem_nhds (by linarith) (by linarith))
-    have hmem : 3 * δ / 4 ∈ W := hball (by
-      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (by positivity)]
-      linarith)
-    have h0V : (0 : ℝ) ∈ V := mem_of_mem_nhds hV
-    have hz : 3 * δ / 4 ∈ C.diamond W 0 0 :=
-      Causality.mem_diamond.2 ⟨⟨h0W, hmem⟩, ⟨hmem, h0W⟩⟩
-    have := (hVU (hVc.2 0 h0V 0 h0V hz)).2
-    linarith
+  refine ⟨twoWayLine, fun p N hN => ⟨⟨interior N, isOpen_interior⟩, mem_interior_iff_mem_nhds.2 hN,
+    interior_subset, univ, univ_mem, fun x _ y _ => ?_⟩, twoWayLine_not_locallyStronglyCausal⟩
+  rw [hI, closure_empty]
+  exact ⟨isCompact_empty, empty_subset _⟩
 
 end Causal

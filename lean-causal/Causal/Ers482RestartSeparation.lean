@@ -114,10 +114,27 @@ open Classical in
 noncomputable def mark (a : ℝ) : ℝ → ℝ := fun x => if x ∈ Ioo (-a) a then x else 7
 
 open Classical in
+/-- The solution-dependent precausality: the timelike line's at `id` and at the markers `mark a`,
+`a ∈ ]0, 1]`; the spacelike line's at every other function. -/
+noncomputable def cauSepPre : (ℝ → ℝ) → Precausality ℝ := fun u =>
+  if u = id ∨ ∃ a ∈ Ioc (0 : ℝ) 1, u = mark a then timelikeLinePre else spacelikeLinePre
+
+/-- **It glues at every function**: both lines glue. -/
+theorem cauSepPre_glues (u : ℝ → ℝ) : (cauSepPre u).Glues := by
+  unfold cauSepPre
+  split_ifs
+  · exact timelikeLinePre_glues
+  · exact spacelikeLinePre_glues
+
+open Classical in
 /-- **The solution-dependent causality**: the timelike line at `id` and at the markers
 `mark a`, `a ∈ ]0, 1]`; the spacelike line at every other function. -/
 noncomputable def cauSep : (ℝ → ℝ) → Causality ℝ := fun u =>
   if u = id ∨ ∃ a ∈ Ioc (0 : ℝ) 1, u = mark a then timelikeLine else spacelikeLine
+
+theorem cauSep_toPrecausality (u : ℝ → ℝ) : (cauSep u).toPrecausality = cauSepPre u := by
+  unfold cauSep cauSepPre
+  split_ifs <;> rfl
 
 /-- `U₀ = ]-1/2, 1/10[`. -/
 def dom₀ : Opens ℝ := ⟨Ioo (-(1 / 2)) (1 / 10), isOpen_Ioo⟩

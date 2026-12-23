@@ -1,3 +1,4 @@
+import Causal.GluingCurves
 import Causal.Ladder.Rules
 import Causal.Galileo
 import Causal.GluingModels.NonMinimal
@@ -65,7 +66,7 @@ its curve form (not in Lean)") argued the model's properties, among them:
 
 ## SCOPE (disclosed)
 
-* **Layer 1.** The imports are `Causal.Ladder.Rules`, `Causal.Galileo` and
+* **Layer 1.** The imports are `Causal.GluingCurves`, `Causal.Ladder.Rules`, `Causal.Galileo` and
   `Causal.GluingModels.NonMinimal`. `tools/ladder.py`'s `model_path` is `None` for each (checked
   one at a time, in memory; kb/0247). No statement mentions a metric: `segment` and `Convex` are
   affine notions. Balls of the sup norm are used inside proofs only.
@@ -259,12 +260,8 @@ theorem galileoCurveLt_iff_graphLt {U : Opens (ℝ × (Fin n → ℝ))} {p q : �
     · show p.1 + s * (q.1 - p.1) < p.1 + s' * (q.1 - p.1)
       nlinarith
 
-/-- **Galileo's spacetime in its curve form**, on `ℝ × ℝⁿ`: `p ≪_U q` iff a continuous curve of
-`U` with strictly increasing time runs from `p` to `q` (`galileoCurveLt`); `p ≤_U q` iff
-`p ≪_U q` or `p = q ∈ U`. A causality: `≪_U` is transitive (concatenation) and open
-(`isOpen_galileoGraphLt_right`, `_left`). Not the printed `Causal.galileo n`
-(`galileoCurve_ne_galileo`). -/
-def galileoCurve (n : ℕ) : Causality (ℝ × (Fin n → ℝ)) where
+/-- The precausality of Galileo's spacetime in its curve form. -/
+def galileoCurvePre (n : ℕ) : Precausality (ℝ × (Fin n → ℝ)) where
   le U p q := galileoCurveLt n U p q ∨ (p = q ∧ p ∈ U)
   lt := galileoCurveLt n
   le_mem_left h := h.elim (fun h => (galileoCurveLt_iff_graphLt.1 h).mem_left) fun h => h.2
@@ -287,17 +284,58 @@ def galileoCurve (n : ℕ) : Causality (ℝ × (Fin n → ℝ)) where
     fun h => Or.inr ⟨h.1, hVU h.2⟩
   lt_mono hVU _ _ := fun ⟨γ, hγc, h0, h1, hγU, hγm⟩ =>
     ⟨γ, hγc, h0, h1, fun _ hs => hVU (hγU hs), hγm⟩
+
+/-- A continuous map of `[a, b]` into `W` with strictly increasing time is a curve of `W` for the
+chronological relation. -/
+theorem curveOn_galileoCurveLt {W : Opens (ℝ × (Fin n → ℝ))} {c : ℝ → ℝ × (Fin n → ℝ)} {a b : ℝ}
+    (hcont : ContinuousOn c (Icc a b)) (hmaps : MapsTo c (Icc a b) W)
+    (hm : StrictMonoOn (fun s => (c s).1) (Icc a b)) : CurveOn (galileoCurveLt n) W c a b := by
+  refine ⟨fun t ht => hmaps ht, fun t ht N hN htN => ?_⟩
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 N.isOpen (c t) htN
+  obtain ⟨δ, hδ, hδc⟩ := Metric.continuousWithinAt_iff.1 (hcont t ht) ε hε
+  refine ⟨t - δ, t + δ, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
+  have hsub : Icc s s' ⊆ Icc a b := Icc_subset_Icc hs.1 hs'.2
+  refine galileoCurveLt_of_continuousOn h2 (hcont.mono hsub) (fun σ hσ => hball ?_)
+    (hm.mono hsub)
+  have hd : dist σ t < δ := by
+    rw [Real.dist_eq, abs_lt]; constructor <;> linarith [hσ.1, hσ.2]
+  exact hδc (hsub hσ) hd
+
+/-- **Galileo's spacetime in its curve form glues** (`Precausality.glues_of_curves`): the relations
+are defined by curves. -/
+theorem galileoCurvePre_glues (n : ℕ) : (galileoCurvePre n).Glues := by
+  have hlt : ∀ U p q, (galileoCurvePre n).lt U p q →
+      ∃ c : ℝ → ℝ × (Fin n → ℝ), CurveOn (galileoCurvePre n).lt U c 0 1 ∧ c 0 = p ∧ c 1 = q :=
+    fun U p q ⟨γ, hγc, hγ0, hγ1, hγU, hγm⟩ => ⟨γ, curveOn_galileoCurveLt hγc hγU hγm, hγ0, hγ1⟩
+  refine (galileoCurvePre n).glues_of_curves (fun U p q h => ?_) hlt
+  rcases h with h | ⟨rfl, hp⟩
+  · obtain ⟨c, hc, h0, h1⟩ := hlt U p q h
+    exact ⟨c, hc.imp fun _ _ _ h => Or.inl h, h0, h1⟩
+  · exact CurveOn.exists_const (fun _ => (galileoCurvePre n).le_refl) hp
+
+/-- **Galileo's spacetime in its curve form**, on `ℝ × ℝⁿ`: `p ≪_U q` iff a continuous curve of
+`U` with strictly increasing time runs from `p` to `q` (`galileoCurveLt`); `p ≤_U q` iff
+`p ≪_U q` or `p = q ∈ U`. A causality: `≪_U` is transitive (concatenation) and open
+(`isOpen_galileoGraphLt_right`, `_left`). Not the printed `Causal.galileo n`
+(`galileoCurve_ne_galileo`). -/
+def galileoCurve (n : ℕ) : Causality (ℝ × (Fin n → ℝ)) where
+  toPrecausality := galileoCurvePre n
   le_of_lt h := Or.inl h
   isOpen_lt_right U x := by
+    change IsOpen {y | galileoCurveLt n U x y}
     have : {y | galileoCurveLt n U x y} = {y | galileoGraphLt n U x y} :=
       Set.ext fun _ => galileoCurveLt_iff_graphLt
     rw [this]
     exact isOpen_galileoGraphLt_right U x
   isOpen_lt_left U y := by
+    change IsOpen {x | galileoCurveLt n U x y}
     have : {x | galileoCurveLt n U x y} = {x | galileoGraphLt n U x y} :=
       Set.ext fun _ => galileoCurveLt_iff_graphLt
     rw [this]
     exact isOpen_galileoGraphLt_left U y
+
+theorem galileoCurve_toPrecausality (n : ℕ) :
+    (galileoCurve n).toPrecausality = galileoCurvePre n := rfl
 
 variable {U W : Opens (ℝ × (Fin n → ℝ))} {p q r : ℝ × (Fin n → ℝ)}
 
@@ -341,16 +379,7 @@ theorem galileoCurve_chronalCurveOn_iff {c : ℝ → ℝ × (Fin n → ℝ)} {a 
     exact ⟨CurveOn.continuousOn (galileoCurve n).isRelFamily_lt hc, fun s hs => hc.mem s hs,
       fun s hs s' hs' h => galileoCurve_lt_fst (hc.lt_of_lt hs.1 h hs'.2)⟩
   · rintro ⟨hcont, hmaps, hm⟩
-    refine ⟨fun t ht => hmaps ht, fun t ht N hN htN => ?_⟩
-    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 N.isOpen (c t) htN
-    obtain ⟨δ, hδ, hδc⟩ := Metric.continuousWithinAt_iff.1 (hcont t ht) ε hε
-    refine ⟨t - δ, t + δ, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
-    have hsub : Icc s s' ⊆ Icc a b := Icc_subset_Icc hs.1 hs'.2
-    refine galileoCurveLt_of_continuousOn h2 (hcont.mono hsub) (fun σ hσ => hball ?_)
-      (hm.mono hsub)
-    have hd : dist σ t < δ := by
-      rw [Real.dist_eq, abs_lt]; constructor <;> linarith [hσ.1, hσ.2]
-    exact hδc (hsub hσ) hd
+    exact curveOn_galileoCurveLt hcont hmaps hm
 
 /-- **The curve form is causally arc-connected**: a curve with strictly increasing time is a
 chronal curve of every open set containing it. -/

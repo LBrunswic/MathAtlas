@@ -675,8 +675,16 @@ open Causality
 /-- **The witness problem**: `u` solves on `U` iff `U ⊆ ]-1, 1[` and `u = id` on `U`. -/
 def sol82 : Opens ℝ → (ℝ → ℝ) → Prop := fun U u => (U : Set ℝ) ⊆ Ioo (-1) 1 ∧ EqOn u id U
 
+/-- Its precausality: the timelike line's, whatever the function. -/
+def cau82Pre : (ℝ → ℝ) → Precausality ℝ := fun _ => timelikeLinePre
+
+/-- **It glues at every function** (`timelikeLinePre_glues`). -/
+theorem cau82Pre_glues (u : ℝ → ℝ) : (cau82Pre u).Glues := timelikeLinePre_glues
+
 /-- Its causality: the timelike line, whatever the function. -/
 def cau82 : (ℝ → ℝ) → Causality ℝ := fun _ => timelikeLine
+
+theorem cau82_toPrecausality (u : ℝ → ℝ) : (cau82 u).toPrecausality = cau82Pre u := rfl
 
 /-- A solution sees only its domain. -/
 theorem sol82_local : SolutionLocal sol82 := fun _ _ _ huv hu =>

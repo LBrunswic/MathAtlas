@@ -4,13 +4,13 @@ The design of T-abs-gluing-design (2026-12-23). It binds T-abs-gluing-retype, T-
 T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs), its first group, the 11 constructors
 on one space or along one map (T-abs-gluing-pre-constructors; its Probe.lean fills the future fields), its
 second, the 11 gluings of causalities (T-abs-gluing-pre-pushouts; the same), its third, the 15 lines and
-small spaces (T-abs-gluing-pre-lines; the same), and
-the whole of step 2
+small spaces (T-abs-gluing-pre-lines; the same), its fourth, the 12 planes, arcs and fans
+(T-abs-gluing-pre-planes; the same), and the whole of step 2
 (`Causal.NoGluing.*`; T-abs-gluing-retype and its parts -chains, -constructions, -dens). Before step 3 read
 their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
 the two refutations of `CauchyPgcdAbstract`. New construction sites since the inventory:
 `connectedLinearCausality`, `allRelatedCausality`, `twoWayFibres`, `pathRelated`, `arcCausality γ hγ`,
-`galileoPoint`, `longCausality`, `pointCausality`, `puncturedChronology`; each has its gluing proof on its
+`galileoPoint`, `longCausality`, `pointCausality`, `puncturedChronology`, `twoWayLine`; each has its gluing proof on its
 precausality. Two results changed what gluing means for the library: on a Hausdorff second countable space a
 globally hyperbolic open set that glues realises `≤` by causal curves (`Causal.GluedArcs`), and
 `CauchyPgcdAbstract` holds for causalities that glue, under second countability (`Causal.GluedPgcd`).
@@ -117,12 +117,18 @@ Constructors that do not always glue:
   Hausdorff space it glues only on the diagonal (`ofRelation_absolutelyMinimalOn_all_iff`). The
   closer reads each use; one that glues stays a `Causality` through its own gluing proof. The two uses
   that glue, `diagonalCausality` and `pointSpace`, no longer go through it (T-abs-gluing-pre-lines).
-- `arcCausality` takes `∀ i, Continuous (γ i)`; its precausality form takes any arc.
+- `arcCausality` takes `∀ i, Continuous (γ i)`; its precausality form takes any arc. Since
+  T-abs-gluing-pre-planes that form is `arcPre`, with `arcPre_glues`, in `Causal/GHWithoutTarentin.lean`; it
+  equals `NoGluing.arcPrecausality` by `rfl`. Step 3 keeps one: the definition and its gluing proof where they
+  are, above the site, under the name `arcPrecausality`, which some twelve restated theorems carry; the copy
+  in `Causal/NoGluing/Arcs.lean` goes and those theorems stay there. `GHWithoutTarentin` then needs no import
+  of the restated modules, contrary to `step3_moves` of T-abs-gluing-retype-constructions.
 - `spokesCausality A` (`Causal/KBorelien.lean`) takes any set A, and gluing is proved for a cone.
   The definition takes the cone hypothesis, or its general form becomes a precausality.
 - `Causality.pullback` glues for an open map only; its general form is conditional too.
-- `Causal/DiamondConfinement.lean:572–585` builds a causality inside a proof, and by the planner's
-  argument (not in Lean) it does not glue. T-abs-gluing-pre-planes gives the theorem another witness.
+- `Causal/DiamondConfinement.lean` built inside a proof a causality that does not glue
+  (`Probe.oldWitness_not_glues`, `campaign/T-abs-gluing-pre-planes/Probe.lean`). The theorem now rests on
+  `twoWayLine`, which glues (T-abs-gluing-pre-planes); its statement is unchanged.
 - `linearCausality X` becomes a precausality; it is a causality where a gluing proof is supplied.
 - `topEnlarge` and `topTotal` become precausality constructors.
 - `Causality.generated` asks for hereditary pieces, as lem:precausalite_engendre_minimale reads.

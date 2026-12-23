@@ -13,6 +13,10 @@ clause of `defi:causalite` (`ETT.tex:237`), read with gluing on every open set (
 `Precausality.glues_of_curves` is that corollary for a precausality, on every open set. The step
 along the Lebesgue number of the cover is `CurveOn.transGen_link`.
 
+The three lemmas before it build its curves: `CurveOn.exists_const` for the reflexive case,
+`CurveOn.imp` from a chronal curve to a causal one, and `CurveOn.exists_of_transGen` for a relation
+defined by chains of steps, once each step is realised.
+
 ## Hypothesis checklist
 
 | `cor:causalement_connexe_minimal` | here |
@@ -33,11 +37,44 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 
 namespace Causal
 
-open Set TopologicalSpace
+open Set TopologicalSpace Relation
 
 universe u
 
 variable {M : Type u} [TopologicalSpace M]
+
+namespace CurveOn
+
+variable {r r' : Opens M → M → M → Prop} {W : Opens M} {c : ℝ → M} {a b : ℝ} {p q : M}
+
+/-- For relations reflexive at `p`, the constant map at `p` is a curve from `p` to `p`. -/
+theorem exists_const (hr : ∀ N : Opens M, p ∈ N → r N p p) (hp : p ∈ W) :
+    ∃ c : ℝ → M, CurveOn r W c 0 1 ∧ c 0 = p ∧ c 1 = p :=
+  ⟨fun _ => p, ⟨fun _ _ => hp, fun t _ N _ htN =>
+    ⟨t - 1, t + 1, by linarith, by linarith, fun _ _ _ _ _ _ _ => hr N htN⟩⟩, rfl, rfl⟩
+
+/-- A curve for `r` is a curve for every weaker family of relations. -/
+theorem imp (h : ∀ (N : Opens M) (x y : M), r N x y → r' N x y) (hc : CurveOn r W c a b) :
+    CurveOn r' W c a b where
+  mem := hc.mem
+  rel t ht N hN htN := by
+    obtain ⟨l, u, hl, hu, hrel⟩ := hc.rel t ht N hN htN
+    exact ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => h N _ _ (hrel s hs s' hs' h1 h2 h3)⟩
+
+/-- If every step is realised by a curve over `[0, 1]`, so is every chain of steps: the curves are
+concatenated (`CurveOn.exists_concat`). -/
+theorem exists_of_transGen (hr : IsRelFamily r) {step : M → M → Prop}
+    (hstep : ∀ x y, step x y → ∃ c : ℝ → M, CurveOn r W c 0 1 ∧ c 0 = x ∧ c 1 = y)
+    (h : TransGen step p q) : ∃ c : ℝ → M, CurveOn r W c 0 1 ∧ c 0 = p ∧ c 1 = q := by
+  induction h with
+  | single h => exact hstep _ _ h
+  | tail _ h ih =>
+    obtain ⟨c₁, hc₁, h0, h1⟩ := ih
+    obtain ⟨c₂, hc₂, h2, h3⟩ := hstep _ _ h
+    obtain ⟨c, hc, hc0, hc1⟩ := exists_concat hr hc₁ hc₂ (h1.trans h2.symm)
+    exact ⟨c, hc, hc0.trans h0, hc1.trans h3⟩
+
+end CurveOn
 
 /-- If in every open set each causal and each chronological relation of a precausality is realised
 by a curve over `[0, 1]`, locally increasing for the same relations, then the precausality glues:

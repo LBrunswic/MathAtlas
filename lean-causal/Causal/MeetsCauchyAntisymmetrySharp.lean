@@ -144,22 +144,30 @@ theorem rayCircleArc_mem (i : RayCircleArc) (s : ℝ) : rayCircleArc i s ∈ ray
 noncomputable def rayCircleγ (i : RayCircleArc) (s : ℝ) : rayCircleSet :=
   ⟨rayCircleArc i s, rayCircleArc_mem i s⟩
 
-/-- **The causality of the ray glued to the circle**: `≤_U` along the arcs inside `U` (inward
-along the ray, counterclockwise round the circle), `≪` empty. -/
-noncomputable def rayCircle : Causality rayCircleSet := arcCausality rayCircleγ
-
-/-- The junction `q = (1, 0)`. -/
-def rayCircleQ : rayCircleSet := ⟨(1, 0), Or.inr ⟨le_rfl, rfl⟩⟩
-
-/-- The point `y = (-1, 0)`, opposite `q` on the circle. -/
-def rayCircleY : rayCircleSet := ⟨(-1, 0), Or.inl (by norm_num)⟩
-
 theorem continuous_rayCircleγ (i : RayCircleArc) : Continuous (rayCircleγ i) := by
   refine Continuous.subtype_mk ?_ _
   cases i with
   | up => exact (by fun_prop : Continuous fun s : ℝ => (cos (π * s), sin (π * s)))
   | low => exact (by fun_prop : Continuous fun s : ℝ => (-cos (π * s), -sin (π * s)))
   | ray n => exact (by fun_prop : Continuous fun s : ℝ => (1 + (n : ℝ) * max (1 - s) 0, (0 : ℝ)))
+
+/-- The precausality of the ray glued to the circle: that of its arcs. -/
+noncomputable def rayCirclePre : Precausality rayCircleSet := arcPre rayCircleγ
+
+/-- **The ray glued to the circle glues**, as a precausality: its arcs are continuous. -/
+theorem rayCirclePre_glues : rayCirclePre.Glues := arcPre_glues continuous_rayCircleγ
+
+/-- **The causality of the ray glued to the circle**: `≤_U` along the arcs inside `U` (inward
+along the ray, counterclockwise round the circle), `≪` empty. -/
+noncomputable def rayCircle : Causality rayCircleSet := arcCausality rayCircleγ
+
+theorem rayCircle_toPrecausality : rayCircle.toPrecausality = rayCirclePre := rfl
+
+/-- The junction `q = (1, 0)`. -/
+def rayCircleQ : rayCircleSet := ⟨(1, 0), Or.inr ⟨le_rfl, rfl⟩⟩
+
+/-- The point `y = (-1, 0)`, opposite `q` on the circle. -/
+def rayCircleY : rayCircleSet := ⟨(-1, 0), Or.inl (by norm_num)⟩
 
 theorem rayCircle_causallyArcConnected : rayCircle.CausallyArcConnected :=
   arcCausality_causallyArcConnected continuous_rayCircleγ

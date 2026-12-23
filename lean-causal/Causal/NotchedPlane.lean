@@ -206,9 +206,8 @@ theorem notchedChronalStep.eventually_left (h : notchedChronalStep U a b) :
   filter_upwards [(continuous_subtype_val.tendsto a).eventually h1] with a' ha'
   exact ⟨ha'.1, notchedPlane_segment_subset_image hOU ⟨ha'.1.1.le, ha'.1.2.le⟩ b.property ha'.2⟩
 
-/-- **Minkowski's polygonal causality on the notched plane**: `x ≤_U y` (resp. `x ≪_U y`) iff a
-chain of future causal (resp. timelike) segments inside `U` runs from `x` to `y`. -/
-def notchedCausality : Causality notchedPlane where
+/-- Minkowski's polygonal precausality on the notched plane: the chains of steps inside `U`. -/
+def notchedPrecausality : Precausality notchedPlane where
   le U := TransGen (notchedStep U)
   lt U := TransGen (notchedChronalStep U)
   le_mem_left h := by
@@ -228,56 +227,6 @@ def notchedCausality : Causality notchedPlane where
   lt_trans h₁ h₂ := h₁.trans h₂
   le_mono h _ _ h' := h'.mono fun _ _ hab => hab.mono h
   lt_mono h _ _ h' := h'.mono fun _ _ hab => hab.mono h
-  le_of_lt h := h.mono fun _ _ hab => hab.notchedStep
-  isOpen_lt_right U x := by
-    rw [isOpen_iff_mem_nhds]
-    intro y hy
-    obtain ⟨z, hxz, hzy⟩ := TransGen.tail'_iff.1 hy
-    filter_upwards [hzy.eventually_right] with y' hy'
-    exact TransGen.tail' hxz hy'
-  isOpen_lt_left U x := by
-    rw [isOpen_iff_mem_nhds]
-    intro y hy
-    obtain ⟨z, hyz, hzx⟩ := TransGen.head'_iff.1 hy
-    filter_upwards [hyz.eventually_left] with y' hy'
-    exact TransGen.head' hy' hzx
-
-theorem notchedCausality_le : notchedCausality.le U x y ↔ TransGen (notchedStep U) x y := Iff.rfl
-
-theorem notchedCausality_lt :
-    notchedCausality.lt U x y ↔ TransGen (notchedChronalStep U) x y := Iff.rfl
-
-/-- Along `≤` the product order of the null coordinates increases. -/
-theorem notchedCausality_le_prod (h : notchedCausality.le U x y) : (x : ℝ × ℝ) ≤ y := by
-  have h' : TransGen (notchedStep U) x y := h
-  clear h
-  induction h' with
-  | single h => exact h.1
-  | tail _ h ih => exact ih.trans h.1
-
-/-- Along `≪` both null coordinates increase strictly. -/
-theorem notchedCausality_lt_prod (h : notchedCausality.lt U x y) :
-    (x : ℝ × ℝ).1 < (y : ℝ × ℝ).1 ∧ (x : ℝ × ℝ).2 < (y : ℝ × ℝ).2 := by
-  have h' : TransGen (notchedChronalStep U) x y := h
-  clear h
-  induction h' with
-  | single h => exact h.1
-  | tail _ h ih => exact ⟨ih.1.trans h.1.1, ih.2.trans h.1.2⟩
-
-/-- **`≤_M` is the product order on `M`**: a future causal segment between points of `M` stays in
-`M`. -/
-theorem notchedCausality_le_top_iff : notchedCausality.le ⊤ x y ↔ (x : ℝ × ℝ) ≤ y :=
-  ⟨notchedCausality_le_prod, fun h => TransGen.single
-    ⟨h, fun w hw => ⟨⟨w, segment_subset_notchedPlane h y.property hw⟩, trivial, rfl⟩⟩⟩
-
-/-- **`≪_M` is the open Minkowski cone on `M`.** -/
-theorem notchedCausality_lt_top_iff :
-    notchedCausality.lt ⊤ x y ↔ (x : ℝ × ℝ).1 < (y : ℝ × ℝ).1 ∧ (x : ℝ × ℝ).2 < (y : ℝ × ℝ).2 :=
-  ⟨notchedCausality_lt_prod, fun h => TransGen.single
-    ⟨h, fun w hw => ⟨⟨w, segment_subset_notchedPlane ⟨h.1.le, h.2.le⟩ y.property hw⟩, trivial,
-      rfl⟩⟩⟩
-
-/-! ## Causal arc-connectedness and absolute minimality -/
 
 /-- The affine parametrisation of `[a, b]`, the parameter clamped to `[0, 1]`, lies on `[a, b]`. -/
 theorem notchedPath_clamp_mem_segment (p q : ℝ × ℝ) (r : ℝ) :
@@ -348,19 +297,20 @@ theorem notchedPath_local {hab : (a : ℝ × ℝ) ≤ b} (t : ℝ) (N : Opens no
     (notchedPath a b hab s').property (((convex_ball _ _).segment_subset
       (hlu ⟨h1, h2.trans h3⟩) (hlu ⟨h1.trans h2, h3⟩)).trans hball)
 
-/-- A causal step is realised by its affine parametrisation (clamped to `[0, 1]`), a causal curve
-of `U`. -/
-theorem notchedStep.exists_causalCurveOn (h : notchedStep U a b) :
-    ∃ c : ℝ → notchedPlane, notchedCausality.CausalCurveOn U c 0 1 ∧ c 0 = a ∧ c 1 = b := by
+/-- A causal step is realised by its affine parametrisation (clamped to `[0, 1]`), a curve of
+`U` for `≤`. -/
+theorem notchedStep.exists_curveOn (h : notchedStep U a b) :
+    ∃ c : ℝ → notchedPlane, CurveOn notchedPrecausality.le U c 0 1 ∧ c 0 = a ∧ c 1 = b := by
   refine ⟨notchedPath a b h.1, ⟨fun t _ => Subtype.val_injective.mem_set_image.1
     (h.2 (notchedPath_clamp_mem_segment _ _ t)), fun t _ N _ htN => ?_⟩, notchedPath_zero,
     notchedPath_one⟩
   obtain ⟨l, u, hl, hu, hrel⟩ := notchedPath_local t N htN
   exact ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => TransGen.single (hrel s hs s' hs' h1 h2 h3)⟩
 
-/-- A chronal step is realised by its affine parametrisation, a chronal curve of `U`. -/
-theorem notchedChronalStep.exists_chronalCurveOn (h : notchedChronalStep U a b) :
-    ∃ c : ℝ → notchedPlane, notchedCausality.ChronalCurveOn U c 0 1 ∧ c 0 = a ∧ c 1 = b := by
+/-- A chronal step is realised by its affine parametrisation, a curve of `U` for
+`≪`. -/
+theorem notchedChronalStep.exists_curveOn (h : notchedChronalStep U a b) :
+    ∃ c : ℝ → notchedPlane, CurveOn notchedPrecausality.lt U c 0 1 ∧ c 0 = a ∧ c 1 = b := by
   have hab : (a : ℝ × ℝ) ≤ b := h.notchedStep.1
   refine ⟨notchedPath a b hab, ⟨fun t _ => Subtype.val_injective.mem_set_image.1
     (h.2 (notchedPath_clamp_mem_segment _ _ t)), fun t _ N _ htN => ?_⟩, notchedPath_zero,
@@ -373,31 +323,96 @@ theorem notchedChronalStep.exists_chronalCurveOn (h : notchedChronalStep U a b) 
   have k2 := mul_pos (sub_pos.2 h2) (sub_pos.2 h.1.2)
   exact ⟨by linarith, by linarith⟩
 
+/-- The `≤` of the notched plane is realised by curves: the curves of a chain of steps,
+concatenated. -/
+theorem notchedPrecausality_exists_curveOn_le (h : notchedPrecausality.le U x y) :
+    ∃ c : ℝ → notchedPlane, CurveOn notchedPrecausality.le U c 0 1 ∧ c 0 = x ∧ c 1 = y :=
+  CurveOn.exists_of_transGen notchedPrecausality.isRelFamily_le (fun _ _ h => h.exists_curveOn) h
+
+/-- The `≪` of the notched plane is realised by curves. -/
+theorem notchedPrecausality_exists_curveOn_lt (h : notchedPrecausality.lt U x y) :
+    ∃ c : ℝ → notchedPlane, CurveOn notchedPrecausality.lt U c 0 1 ∧ c 0 = x ∧ c 1 = y :=
+  CurveOn.exists_of_transGen notchedPrecausality.isRelFamily_lt (fun _ _ h => h.exists_curveOn) h
+
+/-- **The notched plane glues** (`Precausality.glues_of_curves`). -/
+theorem notchedPrecausality_glues : notchedPrecausality.Glues :=
+  notchedPrecausality.glues_of_curves (fun _ _ _ h => notchedPrecausality_exists_curveOn_le h)
+    fun _ _ _ h => notchedPrecausality_exists_curveOn_lt h
+
+/-- **Minkowski's polygonal causality on the notched plane**: `x ≤_U y` (resp. `x ≪_U y`) iff a
+chain of future causal (resp. timelike) segments inside `U` runs from `x` to `y`. -/
+def notchedCausality : Causality notchedPlane where
+  toPrecausality := notchedPrecausality
+  le_of_lt h := h.mono fun _ _ hab => hab.notchedStep
+  isOpen_lt_right U x := by
+    rw [isOpen_iff_mem_nhds]
+    intro y hy
+    obtain ⟨z, hxz, hzy⟩ := TransGen.tail'_iff.1 hy
+    filter_upwards [hzy.eventually_right] with y' hy'
+    exact TransGen.tail' hxz hy'
+  isOpen_lt_left U x := by
+    rw [isOpen_iff_mem_nhds]
+    intro y hy
+    obtain ⟨z, hyz, hzx⟩ := TransGen.head'_iff.1 hy
+    filter_upwards [hyz.eventually_left] with y' hy'
+    exact TransGen.head' hy' hzx
+
+theorem notchedCausality_toPrecausality :
+    notchedCausality.toPrecausality = notchedPrecausality := rfl
+
+theorem notchedCausality_le : notchedCausality.le U x y ↔ TransGen (notchedStep U) x y := Iff.rfl
+
+theorem notchedCausality_lt :
+    notchedCausality.lt U x y ↔ TransGen (notchedChronalStep U) x y := Iff.rfl
+
+/-- Along `≤` the product order of the null coordinates increases. -/
+theorem notchedCausality_le_prod (h : notchedCausality.le U x y) : (x : ℝ × ℝ) ≤ y := by
+  have h' : TransGen (notchedStep U) x y := h
+  clear h
+  induction h' with
+  | single h => exact h.1
+  | tail _ h ih => exact ih.trans h.1
+
+/-- Along `≪` both null coordinates increase strictly. -/
+theorem notchedCausality_lt_prod (h : notchedCausality.lt U x y) :
+    (x : ℝ × ℝ).1 < (y : ℝ × ℝ).1 ∧ (x : ℝ × ℝ).2 < (y : ℝ × ℝ).2 := by
+  have h' : TransGen (notchedChronalStep U) x y := h
+  clear h
+  induction h' with
+  | single h => exact h.1
+  | tail _ h ih => exact ⟨ih.1.trans h.1.1, ih.2.trans h.1.2⟩
+
+/-- **`≤_M` is the product order on `M`**: a future causal segment between points of `M` stays in
+`M`. -/
+theorem notchedCausality_le_top_iff : notchedCausality.le ⊤ x y ↔ (x : ℝ × ℝ) ≤ y :=
+  ⟨notchedCausality_le_prod, fun h => TransGen.single
+    ⟨h, fun w hw => ⟨⟨w, segment_subset_notchedPlane h y.property hw⟩, trivial, rfl⟩⟩⟩
+
+/-- **`≪_M` is the open Minkowski cone on `M`.** -/
+theorem notchedCausality_lt_top_iff :
+    notchedCausality.lt ⊤ x y ↔ (x : ℝ × ℝ).1 < (y : ℝ × ℝ).1 ∧ (x : ℝ × ℝ).2 < (y : ℝ × ℝ).2 :=
+  ⟨notchedCausality_lt_prod, fun h => TransGen.single
+    ⟨h, fun w hw => ⟨⟨w, segment_subset_notchedPlane ⟨h.1.le, h.2.le⟩ y.property hw⟩, trivial,
+      rfl⟩⟩⟩
+
+/-! ## Causal arc-connectedness and absolute minimality -/
+
+/-- A causal step is realised by its affine parametrisation (clamped to `[0, 1]`), a causal curve
+of `U` (`notchedStep.exists_curveOn`). -/
+theorem notchedStep.exists_causalCurveOn (h : notchedStep U a b) :
+    ∃ c : ℝ → notchedPlane, notchedCausality.CausalCurveOn U c 0 1 ∧ c 0 = a ∧ c 1 = b :=
+  h.exists_curveOn
+
+/-- A chronal step is realised by its affine parametrisation, a chronal curve of `U`. -/
+theorem notchedChronalStep.exists_chronalCurveOn (h : notchedChronalStep U a b) :
+    ∃ c : ℝ → notchedPlane, notchedCausality.ChronalCurveOn U c 0 1 ∧ c 0 = a ∧ c 1 = b :=
+  h.exists_curveOn
+
 /-- **The notched plane is causally arc-connected** (`def:causal_arc_connectedness`). -/
 theorem notchedCausality_causallyArcConnected : notchedCausality.CausallyArcConnected := by
   rw [Causality.CausallyArcConnected, Causality.causallyArcConnectedOn_iff]
   intro U _ p q
-  refine ⟨fun hpq => ?_, fun hpq => ?_⟩
-  · have hpq' : TransGen (notchedStep U) p q := hpq
-    clear hpq
-    induction hpq' with
-    | single h => exact h.exists_causalCurveOn
-    | tail _ h ih =>
-      obtain ⟨c₁, hc₁, h0, h1⟩ := ih
-      obtain ⟨c₂, hc₂, h2, h3⟩ := h.exists_causalCurveOn
-      obtain ⟨c, hc, hc0, hc1⟩ := CurveOn.exists_concat notchedCausality.isRelFamily_le hc₁ hc₂
-        (h1.trans h2.symm)
-      exact ⟨c, hc, hc0.trans h0, hc1.trans h3⟩
-  · have hpq' : TransGen (notchedChronalStep U) p q := hpq
-    clear hpq
-    induction hpq' with
-    | single h => exact h.exists_chronalCurveOn
-    | tail _ h ih =>
-      obtain ⟨c₁, hc₁, h0, h1⟩ := ih
-      obtain ⟨c₂, hc₂, h2, h3⟩ := h.exists_chronalCurveOn
-      obtain ⟨c, hc, hc0, hc1⟩ := CurveOn.exists_concat notchedCausality.isRelFamily_lt hc₁ hc₂
-        (h1.trans h2.symm)
-      exact ⟨c, hc, hc0.trans h0, hc1.trans h3⟩
+  exact ⟨notchedPrecausality_exists_curveOn_le, notchedPrecausality_exists_curveOn_lt⟩
 
 theorem notchedCausality_causallyArcConnectedOn (W : Opens notchedPlane) :
     notchedCausality.CausallyArcConnectedOn W :=
@@ -411,7 +426,7 @@ theorem notchedCausality_absolutelyMinimal : notchedCausality.AbsolutelyMinimal 
 `defi:causalite`, OQ-18). -/
 theorem notchedCausality_absolutelyMinimalOn (W : Opens notchedPlane) :
     notchedCausality.AbsolutelyMinimalOn W :=
-  (notchedCausality_causallyArcConnectedOn W).absolutelyMinimalOn
+  notchedPrecausality_glues W
 
 /-! ## Push-up -/
 
