@@ -1,7 +1,9 @@
 # The gluing refactor of `Causal.Causality` (DEC-167)
 
 The design of T-abs-gluing-design (2026-12-23). It binds T-abs-gluing-retype, T-abs-gluing-field,
-T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs) and the whole of step 2
+T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs), its first group, the 11 constructors
+on one space or along one map (T-abs-gluing-pre-constructors; its Probe.lean fills the future fields), and
+the whole of step 2
 (`Causal.NoGluing.*`; T-abs-gluing-retype and its parts -chains, -constructions, -dens). Before step 3 read
 their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
 the two refutations of `CauchyPgcdAbstract`. New construction sites since the inventory:
@@ -121,7 +123,8 @@ Constructors that do not always glue:
 - `linearCausality X` becomes a precausality; it is a causality where a gluing proof is supplied.
 - `topEnlarge` and `topTotal` become precausality constructors.
 - `Causality.generated` asks for hereditary pieces, as lem:precausalite_engendre_minimale reads.
-- `LocalCausality W` gains `∀ W' ≤ W, extend.AbsolutelyMinimalOn W'` in step 3. Its sites are
+- `LocalCausality W` gains `glues : toLocalPrecausality.Glues`, that is
+  `∀ W' ≤ W, extend.AbsolutelyMinimalOn W'`, in step 3. Its sites are
   `Causality.restrict`, `LocalCausality.diagonal`, `pushLocal` and `chartLocal`; step 1 prepares them.
 
 ## 4. Four steps
@@ -169,8 +172,9 @@ port are stated on its causality and must be restated on the precausality.
 one it imports, no statement changes, and every full name resolves. Three kinds of site differ:
 
 - the 28 objects of § 3 are exempt (step 2 treats them);
-- a conditional constructor (`arcCausality`, `spokesCausality`, `generated`, `chartedCausality`) gets
-  a conditional lemma; its new hypothesis enters its signature in step 3;
+- a conditional constructor (`arcCausality`, `spokesCausality`, `chartedCausality`, `pullback` for an open
+  map) gets a conditional lemma; its new hypothesis enters its signature in step 3. `generated` keeps its
+  signature: its pieces bring their own gluing;
 - a site obtained by choice (`flatCausality`) inherits gluing from its constructor.
 
 **Step 2: restate the 28 (T-abs-gluing-retype).** New modules `Causal/NoGluing/*.lean`, ETT layer, no

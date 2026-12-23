@@ -1,0 +1,113 @@
+{
+ "target": "T-abs-gluing-pre-constructors",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-gluing-pre-constructors/Causality.generated",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "generated_glues asks each P i minimal on the opens of U i only, the weakest of the available forms. The claim holds: in step 3 (C i).glues supplies it, so the signature of Causality.generated does not change."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/LocalCausality.extend",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "extend_glues_iff is an equivalence, so no hypothesis is wasted."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/Causality.restrict",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "restrict_glues asks P.Glues on M; restrict_extend_absolutelyMinimalOn_iff gives the form on the opens of W."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/LocalCausality.diagonal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No hypothesis."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/LocalCausality.toSubtype",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Equivalence toSubtype_glues_iff."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/Causality.pullback",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "IsOpenMap cannot be dropped: compiled, sierpinskiCausality.toPrecausality glues and its Precausality.pullback along sierpinskiMap does not. The witness is not Hausdorff, as Pullback.lean discloses. Continuity is not asked by the lemma."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/Causality.transport",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Source glues; new Precausality.transport agrees with the old fields by rfl."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/chartLocal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "chartLocal_glues_of_image asks gluing on the chart images only."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/Causality.chartTransport",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "extend_glues of chartLocal_glues."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/Causality.relativeTo",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "extend_glues of restrict_glues."
+  },
+  {
+   "label": "T-abs-gluing-pre-constructors/LocalCausality.ofOpens",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Equivalence ofOpens_glues_iff."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "No full build, as dispatched. `lake build --no-build Causal CausalScaffold`: all targets up to date (8994 jobs). Probe.lean compiles without an error or a warning. #print axioms on ten of the eleven *_glues lemmas (all but chartLocal_glues) gives propext, Classical.choice, Quot.sound; the meta check of Probe.lean covers all eleven. The closer's log /tmp/pre/check2.log ends 'all gates green', with no warning in Causal/."
+ },
+ "checks": {
+  "1 types and names": "The current constants were dumped again: identical to the closer's after.tsv, and cmp.py reproduces dump-diff.txt. The baseline was sampled independently: the HEAD sources of the 44 modules in the closure of NoGluing.Restriction, GluingGeneric.Generated and LocalOfOpens were recompiled in /tmp; 2533 of 2536 constants equal the closer's before.tsv line for line, the other 3 are lazily generated auxiliaries (IsAcausal.eq_1, two mk.congr_simp) with equal type and value hashes, attributed to another module. A textual comparison of the declaration headers of the 12 files: none lost; six differ, all toPrecausality bridges whose section variables became explicit binders, with equal type hashes. The 68 removed constants are all _proof_n or match_n.",
+  "2 constructors": "Each of the 11 constructors has toPrecausality or toLocalPrecausality equal to the prepared form, by rfl. Each lemma is above its site and depends on neither Causality nor LocalCausality (Probe.lean's transitive check, whose code was read).",
+  "3 probe": "The two structures copy the present ones field by field, plus glues. The field glues of the 11 constructors uses the prepared lemmas only; the other clauses come from the present constructors, as stated.",
+  "4 local field": "LocalPrecausality.Glues is the design note's condition. Compiled: it depends only on the relations of the opens of W, it is equivalent to L.toSubtype.Glues, and it is not automatic (transparentLine restricted to ⊤ fails it).",
+  "5 layers": "Own import walk, HEAD against now: no module of Causal changes layer, the 12 modules are ETT layer, and the only modules added to any closure are Causal.GluingTools and Mathlib.Order.BourbakiWitt. No cycle.",
+  "6 scope": "In lean-causal, only the dispatched files, the root Causal.lean and the campaign directory changed. The other changes in the tree are in other packages, programme/ and papers/, and belong to other targets or loops."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-gluing-pre-constructors/REPORT.json for_step3[0]",
+   "what": "The alternative 'or be cited as Precausality.pullback_le_lt_iff_of_injective (NoGluing/Restriction.lean)' is an import cycle for the two modules that would need it: NoGluing.Restriction imports GluingGeneric.Pullback, which imports CBG.FamilyGluing. T-abs-gluing-pre-pushouts, which treats ofOpensCausality in FamilyGluing, meets it first. The bridge Causality.pullback_toPrecausality must also gain IsOpenMap (the roadmap says so, the REPORT does not).",
+   "fix": "Move Precausality.pullback_le_lt_iff_of_injective from NoGluing/Restriction.lean to Causal/Morphism.lean, after Precausality.pullback (its proof uses only PullLink lemmas and isRelFamily), now or as the first item of T-abs-gluing-pre-pushouts; correct the note."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/GluingGeneric/OfRelation.lean:25",
+   "what": "The docstring still places the jump lemma in Causal.GluingGeneric.Basic. It is now in Causal.GluingTools. The REPORT lists the same stale sentence in kb/0232 but not this one.",
+   "fix": "Write `Causal.GluingTools` there."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/GluingTools.lean:2",
+   "what": "Mathlib.Order.BourbakiWitt is imported for no lemma and so enters the closure of Causal.Local. It is disclosed and harmless. An explicit instance is not a cleaner fix: the old type names ChainCompletePartialOrder.toPartialOrder, which that import provides. Without the import, seven of the eight moved lemmas keep their type hash; only mem_of_le_sup_of_disjoint changes, to a type equal at instance transparency.",
+   "fix": "Preferred: put mem_of_le_sup_of_disjoint back in GluingGeneric/Basic.lean, whose importers are its only users (OfRelation, NoGluing.Basic), and delete the import. Leaving it as it is, disclosed, is acceptable."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-gluing-pre-constructors/REPORT.json stale_line_citations.regenerated",
+   "what": "edges-ett.json:439–443 are citations of Port/E0GXStructure.lean, which did not change. The citations of the edited modules are elsewhere in edges-ett.json (e.g. :150, :322, :487, :587) and in edges-ers-predictability.json (:33–38, :55). The to_edit list is complete and its new line numbers are right; the roadmap line it gives as 3347 has since moved to 3348.",
+   "fix": "Correct the entry. The atlas rebuild re-emits both files, so nothing is edited by hand."
+  }
+ ]
+}

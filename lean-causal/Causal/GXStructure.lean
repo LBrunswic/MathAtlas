@@ -52,6 +52,10 @@ in the library's gluing-free reading (SCOPE (d)), proved among absolutely minima
   timelike line, no chart of the maximal atlas covers the space, and enlarging `≤_M` to all pairs
   (`Causality.topEnlarge`, non-local by kb/0014) keeps every chart an isomorphism
   (`GX_maximal_not_unique`).
+* **Gluing** (`lean-causal/docs/GLUING-DESIGN.md`, § 4, step 1). `chartLocal` and
+  `Causality.chartTransport` are built on `Precausality.chartLocal` and `Precausality.chartTransport`,
+  which glue when the model does (`Precausality.chartLocal_glues`, `chartTransport_glues`); on the
+  source of the chart, gluing on the images suffices (`chartLocal_glues_of_image`).
 * (B) uses the minimality of the model on every open subset (`compatible_of_agree_locally`): a
   transition is an element of `G` only locally.
 * Sanity: `X` with its own atlas gets back its causality (`causality_GX_self`).
@@ -129,25 +133,158 @@ theorem coe_chartImage_of_le (hU : U ≤ chartSource e) : (chartImage e U : Set 
 
 end Charts
 
+/-! ### Transporting a precausality along a chart -/
+
+section PrecausalityCharts
+
+variable {M : Type u} [TopologicalSpace M] {X : Type w} [TopologicalSpace X]
+
+/-- The chart `e` is an **isomorphism of topological spacetimes** from its source, with the
+precausality `P`, onto its target, with `Q` (`Causal.ChartIso`, word for word): for every open `U` in
+the source and all `x, y ∈ U`, `x ≤_U y ↔ e x ≤_{e(U)} e y` and `x ≪_U y ↔ e x ≪_{e(U)} e y`. -/
+def Precausality.ChartIso (P : Precausality M) (Q : Precausality X)
+    (e : OpenPartialHomeomorph M X) : Prop :=
+  ∀ U : Opens M, U ≤ chartSource e → ∀ x ∈ U, ∀ y ∈ U,
+    (P.le U x y ↔ Q.le (chartImage e U) (e x) (e y)) ∧
+      (P.lt U x y ↔ Q.lt (chartImage e U) (e x) (e y))
+
+theorem Causality.chartIso_iff_toPrecausality (C : Causality M) (D : Causality X)
+    (e : OpenPartialHomeomorph M X) :
+    Causal.ChartIso C D e ↔ C.toPrecausality.ChartIso D.toPrecausality e := Iff.rfl
+
+namespace Precausality.ChartIso
+
+variable {P : Precausality M} {Q : Precausality X} {e : OpenPartialHomeomorph M X} {V W : Opens M}
+  {x y : M}
+
+/-- Through an isomorphism, a chain of the model is a chain of `M`: the step of
+`ChartIso.absolutelyMinimalOn`. -/
+theorem transGen_of_transGen (h : P.ChartIso Q e) (hV : V ≤ chartSource e) {S : Set (Opens M)}
+    {p q : X}
+    (hpq : TransGen (fun a b => ∃ O' ∈ chartImage e '' S, Q.le (chartImage e V ⊓ O') a b) p q) :
+    TransGen (fun a b => ∃ O ∈ S, P.le (V ⊓ O) a b) (e.symm p) (e.symm q) := by
+  have step : ∀ a b, (∃ O' ∈ chartImage e '' S, Q.le (chartImage e V ⊓ O') a b) →
+      ∃ O ∈ S, P.le (V ⊓ O) (e.symm a) (e.symm b) := by
+    rintro a b ⟨_, ⟨O, hO, rfl⟩, hab⟩
+    rw [← chartImage_inf] at hab
+    obtain ⟨a₀, ha₀, ha₀V, rfl, ha⟩ := exists_of_mem_chartImage (Q.le_mem_left hab)
+    obtain ⟨b₀, hb₀, hb₀V, rfl, hb⟩ := exists_of_mem_chartImage (Q.le_mem_right hab)
+    refine ⟨O, hO, ?_⟩
+    rw [ha, hb]
+    exact ((h (V ⊓ O) (inf_le_left.trans hV) a₀ ha₀V b₀ hb₀V).1).2 hab
+  induction hpq with
+  | single hl => exact TransGen.single (step _ _ hl)
+  | tail _ hl ih => exact ih.tail (step _ _ hl)
+
+theorem transGen_of_transGen_lt (h : P.ChartIso Q e) (hV : V ≤ chartSource e)
+    {S : Set (Opens M)} {p q : X}
+    (hpq : TransGen (fun a b => ∃ O' ∈ chartImage e '' S, Q.lt (chartImage e V ⊓ O') a b) p q) :
+    TransGen (fun a b => ∃ O ∈ S, P.lt (V ⊓ O) a b) (e.symm p) (e.symm q) := by
+  have step : ∀ a b, (∃ O' ∈ chartImage e '' S, Q.lt (chartImage e V ⊓ O') a b) →
+      ∃ O ∈ S, P.lt (V ⊓ O) (e.symm a) (e.symm b) := by
+    rintro a b ⟨_, ⟨O, hO, rfl⟩, hab⟩
+    rw [← chartImage_inf] at hab
+    obtain ⟨a₀, ha₀, ha₀V, rfl, ha⟩ := exists_of_mem_chartImage (Q.lt_mem_left hab)
+    obtain ⟨b₀, hb₀, hb₀V, rfl, hb⟩ := exists_of_mem_chartImage (Q.lt_mem_right hab)
+    refine ⟨O, hO, ?_⟩
+    rw [ha, hb]
+    exact ((h (V ⊓ O) (inf_le_left.trans hV) a₀ ha₀V b₀ hb₀V).2).2 hab
+  induction hpq with
+  | single hl => exact TransGen.single (step _ _ hl)
+  | tail _ hl ih => exact ih.tail (step _ _ hl)
+
+/-- (A) of `theo:causalite_engendre`, transported: an open subset of the source whose image is
+absolutely minimal is absolutely minimal. -/
+theorem absolutelyMinimalOn (h : P.ChartIso Q e) (hW : W ≤ chartSource e)
+    (hD : Q.AbsolutelyMinimalOn (chartImage e W)) : P.AbsolutelyMinimalOn W := by
+  intro S hS V hV x y
+  have hS' : ∀ p ∈ chartImage e W, ∃ O' ∈ chartImage e '' S, p ∈ O' := by
+    intro p hp
+    obtain ⟨z, hz, hzW, rfl, -⟩ := exists_of_mem_chartImage hp
+    obtain ⟨O, hO, hzO⟩ := hS z hzW
+    exact ⟨chartImage e O, mem_image_of_mem _ hO, mem_chartImage_of_mem hz hzO⟩
+  have hVs : V ≤ chartSource e := hV.trans hW
+  refine ⟨fun hxy => ?_, fun hxy => ?_⟩
+  · have hx := P.le_mem_left hxy
+    have hy := P.le_mem_right hxy
+    have h' := ((h V hVs x hx y hy).1).1 hxy
+    have hc := ((hD _ hS' (chartImage e V) (chartImage_mono hV) _ _).1 h')
+    have := transGen_of_transGen h hVs hc
+    rwa [e.left_inv (hVs hx), e.left_inv (hVs hy)] at this
+  · have hx := P.lt_mem_left hxy
+    have hy := P.lt_mem_right hxy
+    have h' := ((h V hVs x hx y hy).2).1 hxy
+    have hc := ((hD _ hS' (chartImage e V) (chartImage_mono hV) _ _).2 h')
+    have := transGen_of_transGen_lt h hVs hc
+    rwa [e.left_inv (hVs hx), e.left_inv (hVs hy)] at this
+
+end Precausality.ChartIso
+
+/-- The precausality `Q` of the model, transported to the source of the chart `e`: `x ≤_U y` if
+`x, y ∈ U` and `e x ≤_{e(U)} e y`. -/
+def Precausality.chartLocal (Q : Precausality X) (e : OpenPartialHomeomorph M X) :
+    LocalPrecausality (chartSource e) where
+  le U x y := x ∈ U ∧ y ∈ U ∧ Q.le (chartImage e U) (e x) (e y)
+  lt U x y := x ∈ U ∧ y ∈ U ∧ Q.lt (chartImage e U) (e x) (e y)
+  le_mem_left _ h := h.1
+  le_mem_right _ h := h.2.1
+  lt_mem_left _ h := h.1
+  lt_mem_right _ h := h.2.1
+  le_refl hU hx := ⟨hx, hx, Q.le_refl (mem_chartImage_of_mem (hU hx) hx)⟩
+  le_trans _ h₁ h₂ := ⟨h₁.1, h₂.2.1, Q.le_trans h₁.2.2 h₂.2.2⟩
+  lt_trans _ h₁ h₂ := ⟨h₁.1, h₂.2.1, Q.lt_trans h₁.2.2 h₂.2.2⟩
+  le_mono _ hVU _ _ h := ⟨hVU h.1, hVU h.2.1, Q.le_mono (chartImage_mono hVU) h.2.2⟩
+  lt_mono _ hVU _ _ h := ⟨hVU h.1, hVU h.2.1, Q.lt_mono (chartImage_mono hVU) h.2.2⟩
+
+namespace Precausality
+
+/-- The precausality `Q` transported along the chart `e`, extended to `M` (`Causal.Local`); only its
+restriction to the source of `e` is ever read. -/
+def chartTransport (Q : Precausality X) (e : OpenPartialHomeomorph M X) : Precausality M :=
+  (Q.chartLocal e).extend
+
+/-- The transported precausality makes the chart an isomorphism: existence, chart by chart. -/
+theorem chartTransport_chartIso (Q : Precausality X) (e : OpenPartialHomeomorph M X) :
+    Precausality.ChartIso (Q.chartTransport e) Q e := by
+  intro U hU x hx y hy
+  refine ⟨?_, ?_⟩
+  · rw [chartTransport, LocalPrecausality.extend_le_iff hU]
+    exact ⟨fun h => h.2.2, fun h => ⟨hx, hy, h⟩⟩
+  · rw [chartTransport, LocalPrecausality.extend_lt_iff hU]
+    exact ⟨fun h => h.2.2, fun h => ⟨hx, hy, h⟩⟩
+
+variable {Q : Precausality X}
+
+/-- The precausality transported to the source of a chart glues as soon as the model is absolutely
+minimal on the images of the open subsets of the source. -/
+theorem chartLocal_glues_of_image {e : OpenPartialHomeomorph M X}
+    (hQ : ∀ W : Opens M, W ≤ chartSource e → Q.AbsolutelyMinimalOn (chartImage e W)) :
+    (Q.chartLocal e).Glues :=
+  fun W hW => (Q.chartTransport_chartIso e).absolutelyMinimalOn hW (hQ W hW)
+
+/-- The gluing of `Causal.chartLocal`. -/
+theorem chartLocal_glues (h : Q.Glues) (e : OpenPartialHomeomorph M X) : (Q.chartLocal e).Glues :=
+  chartLocal_glues_of_image fun _ _ => h _
+
+/-- The gluing of `Causality.chartTransport`. -/
+theorem chartTransport_glues (h : Q.Glues) (e : OpenPartialHomeomorph M X) :
+    (Q.chartTransport e).Glues :=
+  (Q.chartLocal e).extend_glues (chartLocal_glues h e)
+
+end Precausality
+
+end PrecausalityCharts
+
 /-! ### Transporting a causality along a chart -/
 
 /-- The causality `D` of the model, transported to the source of the chart `e`: `x ≤_U y` if
 `x, y ∈ U` and `e x ≤_{e(U)} e y`. -/
 def chartLocal (D : Causality X) (e : OpenPartialHomeomorph M X) :
     LocalCausality (chartSource e) where
-  le U x y := x ∈ U ∧ y ∈ U ∧ D.le (chartImage e U) (e x) (e y)
-  lt U x y := x ∈ U ∧ y ∈ U ∧ D.lt (chartImage e U) (e x) (e y)
-  le_mem_left _ h := h.1
-  le_mem_right _ h := h.2.1
-  lt_mem_left _ h := h.1
-  lt_mem_right _ h := h.2.1
-  le_refl hU hx := ⟨hx, hx, D.le_refl (mem_chartImage_of_mem (hU hx) hx)⟩
-  le_trans _ h₁ h₂ := ⟨h₁.1, h₂.2.1, D.le_trans h₁.2.2 h₂.2.2⟩
-  lt_trans _ h₁ h₂ := ⟨h₁.1, h₂.2.1, D.lt_trans h₁.2.2 h₂.2.2⟩
-  le_mono _ hVU _ _ h := ⟨hVU h.1, hVU h.2.1, D.le_mono (chartImage_mono hVU) h.2.2⟩
-  lt_mono _ hVU _ _ h := ⟨hVU h.1, hVU h.2.1, D.lt_mono (chartImage_mono hVU) h.2.2⟩
+  toLocalPrecausality := D.toPrecausality.chartLocal e
   le_of_lt _ h := ⟨h.1, h.2.1, D.le_of_lt h.2.2⟩
   isOpen_lt_right U x hU := by
+    change IsOpen {y | x ∈ U ∧ y ∈ U ∧ D.lt (chartImage e U) (e x) (e y)}
     by_cases hx : x ∈ U
     · have heq : {y | x ∈ U ∧ y ∈ U ∧ D.lt (chartImage e U) (e x) (e y)} =
           (U : Set M) ∩ (e.source ∩ e ⁻¹' {q | D.lt (chartImage e U) (e x) q}) := by
@@ -160,6 +297,7 @@ def chartLocal (D : Causality X) (e : OpenPartialHomeomorph M X) :
       ext y
       simp [hx]
   isOpen_lt_left U x hU := by
+    change IsOpen {y | y ∈ U ∧ x ∈ U ∧ D.lt (chartImage e U) (e y) (e x)}
     by_cases hx : x ∈ U
     · have heq : {y | y ∈ U ∧ x ∈ U ∧ D.lt (chartImage e U) (e y) (e x)} =
           (U : Set M) ∩ (e.source ∩ e ⁻¹' {q | D.lt (chartImage e U) q (e x)}) := by
@@ -176,6 +314,10 @@ def chartLocal (D : Causality X) (e : OpenPartialHomeomorph M X) :
 restriction to the source of `e` is ever read. -/
 def Causality.chartTransport (D : Causality X) (e : OpenPartialHomeomorph M X) : Causality M :=
   (chartLocal D e).extend
+
+theorem Causality.chartTransport_toPrecausality {M : Type u} [TopologicalSpace M] {N : Type v}
+    [TopologicalSpace N] (C : Causality M) (e : OpenPartialHomeomorph N M) :
+    (C.chartTransport e).toPrecausality = C.toPrecausality.chartTransport e := rfl
 
 /-- The transported causality makes the chart an isomorphism: existence, chart by chart. -/
 theorem Causality.chartTransport_chartIso (D : Causality X) (e : OpenPartialHomeomorph M X) :
@@ -197,61 +339,22 @@ variable {C C' : Causality M} {D : Causality X} {e : OpenPartialHomeomorph M X}
 theorem transGen_of_transGen (h : ChartIso C D e) (hV : V ≤ chartSource e) {S : Set (Opens M)}
     {p q : X}
     (hpq : TransGen (fun a b => ∃ O' ∈ chartImage e '' S, D.le (chartImage e V ⊓ O') a b) p q) :
-    TransGen (fun a b => ∃ O ∈ S, C.le (V ⊓ O) a b) (e.symm p) (e.symm q) := by
-  have step : ∀ a b, (∃ O' ∈ chartImage e '' S, D.le (chartImage e V ⊓ O') a b) →
-      ∃ O ∈ S, C.le (V ⊓ O) (e.symm a) (e.symm b) := by
-    rintro a b ⟨_, ⟨O, hO, rfl⟩, hab⟩
-    rw [← chartImage_inf] at hab
-    obtain ⟨a₀, ha₀, ha₀V, rfl, ha⟩ := exists_of_mem_chartImage (D.le_mem_left hab)
-    obtain ⟨b₀, hb₀, hb₀V, rfl, hb⟩ := exists_of_mem_chartImage (D.le_mem_right hab)
-    refine ⟨O, hO, ?_⟩
-    rw [ha, hb]
-    exact ((h (V ⊓ O) (inf_le_left.trans hV) a₀ ha₀V b₀ hb₀V).1).2 hab
-  induction hpq with
-  | single hl => exact TransGen.single (step _ _ hl)
-  | tail _ hl ih => exact ih.tail (step _ _ hl)
+    TransGen (fun a b => ∃ O ∈ S, C.le (V ⊓ O) a b) (e.symm p) (e.symm q) :=
+  Precausality.ChartIso.transGen_of_transGen (P := C.toPrecausality) (Q := D.toPrecausality) h hV
+    hpq
 
 theorem transGen_of_transGen_lt (h : ChartIso C D e) (hV : V ≤ chartSource e)
     {S : Set (Opens M)} {p q : X}
     (hpq : TransGen (fun a b => ∃ O' ∈ chartImage e '' S, D.lt (chartImage e V ⊓ O') a b) p q) :
-    TransGen (fun a b => ∃ O ∈ S, C.lt (V ⊓ O) a b) (e.symm p) (e.symm q) := by
-  have step : ∀ a b, (∃ O' ∈ chartImage e '' S, D.lt (chartImage e V ⊓ O') a b) →
-      ∃ O ∈ S, C.lt (V ⊓ O) (e.symm a) (e.symm b) := by
-    rintro a b ⟨_, ⟨O, hO, rfl⟩, hab⟩
-    rw [← chartImage_inf] at hab
-    obtain ⟨a₀, ha₀, ha₀V, rfl, ha⟩ := exists_of_mem_chartImage (D.lt_mem_left hab)
-    obtain ⟨b₀, hb₀, hb₀V, rfl, hb⟩ := exists_of_mem_chartImage (D.lt_mem_right hab)
-    refine ⟨O, hO, ?_⟩
-    rw [ha, hb]
-    exact ((h (V ⊓ O) (inf_le_left.trans hV) a₀ ha₀V b₀ hb₀V).2).2 hab
-  induction hpq with
-  | single hl => exact TransGen.single (step _ _ hl)
-  | tail _ hl ih => exact ih.tail (step _ _ hl)
+    TransGen (fun a b => ∃ O ∈ S, C.lt (V ⊓ O) a b) (e.symm p) (e.symm q) :=
+  Precausality.ChartIso.transGen_of_transGen_lt (P := C.toPrecausality) (Q := D.toPrecausality) h hV
+    hpq
 
 /-- (A) of `theo:causalite_engendre`, transported: an open subset of the source whose image is
 absolutely minimal is absolutely minimal. -/
 theorem absolutelyMinimalOn (h : ChartIso C D e) (hW : W ≤ chartSource e)
-    (hD : D.AbsolutelyMinimalOn (chartImage e W)) : C.AbsolutelyMinimalOn W := by
-  intro S hS V hV x y
-  have hS' : ∀ p ∈ chartImage e W, ∃ O' ∈ chartImage e '' S, p ∈ O' := by
-    intro p hp
-    obtain ⟨z, hz, hzW, rfl, -⟩ := exists_of_mem_chartImage hp
-    obtain ⟨O, hO, hzO⟩ := hS z hzW
-    exact ⟨chartImage e O, mem_image_of_mem _ hO, mem_chartImage_of_mem hz hzO⟩
-  have hVs : V ≤ chartSource e := hV.trans hW
-  refine ⟨fun hxy => ?_, fun hxy => ?_⟩
-  · have hx := C.le_mem_left hxy
-    have hy := C.le_mem_right hxy
-    have h' := ((h V hVs x hx y hy).1).1 hxy
-    have hc := ((hD _ hS' (chartImage e V) (chartImage_mono hV) _ _).1 h')
-    have := transGen_of_transGen h hVs hc
-    rwa [e.left_inv (hVs hx), e.left_inv (hVs hy)] at this
-  · have hx := C.lt_mem_left hxy
-    have hy := C.lt_mem_right hxy
-    have h' := ((h V hVs x hx y hy).2).1 hxy
-    have hc := ((hD _ hS' (chartImage e V) (chartImage_mono hV) _ _).2 h')
-    have := transGen_of_transGen_lt h hVs hc
-    rwa [e.left_inv (hVs hx), e.left_inv (hVs hy)] at this
+    (hD : D.AbsolutelyMinimalOn (chartImage e W)) : C.AbsolutelyMinimalOn W :=
+  Precausality.ChartIso.absolutelyMinimalOn (P := C.toPrecausality) (Q := D.toPrecausality) h hW hD
 
 /-- Two causalities for which the same chart is an isomorphism agree on the open subsets of its
 source. -/

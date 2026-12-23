@@ -112,6 +112,8 @@ group; 3.29's causality is `Causality.isCausal_of_timeFunction` for `x⁰` on `(
   `Causal.Remarks.MassiveManifold`). 3.39's Cauchy surfaces "of constant
   `x⁰`" need a *Cauchy* time function (`IsCauchyTimeFunction.isCauchySurface`, `Causal.Geroch`);
   `isCauchyTimeFunction_comp_iff` carries one across `Ψ`.
+* **Gluing** (`lean-causal/docs/GLUING-DESIGN.md`, § 4, step 1). `Causality.transport` is
+  built on `Precausality.transport`, which glues when its source does (`Precausality.transport_glues`).
 * **Non-vacuity.** Translations of the timelike line are causal isomorphisms
   (`timelikeLine_isCausalIso_addRight`); the identity is one for every causality.
 
@@ -183,23 +185,70 @@ structure IsCausalIso (C : Causality M) (D : Causality N) (e : M ≃ₜ N) : Pro
   strong : StrongMorphism C D e
   strong_symm : StrongMorphism D C e.symm
 
+/-- The precausality `R` transported along the homeomorphism `e`: `a ≤_V b` iff
+`e⁻¹ a ≤_{e⁻¹(V)} e⁻¹ b`, and likewise for `≪`. -/
+def Precausality.transport (R : Precausality M) (e : M ≃ₜ N) : Precausality N where
+  le V a b := R.le (e.symm.opensCongr V) (e.symm a) (e.symm b)
+  lt V a b := R.lt (e.symm.opensCongr V) (e.symm a) (e.symm b)
+  le_mem_left h := (mem_opensCongr e.symm).1 (R.le_mem_left h)
+  le_mem_right h := (mem_opensCongr e.symm).1 (R.le_mem_right h)
+  lt_mem_left h := (mem_opensCongr e.symm).1 (R.lt_mem_left h)
+  lt_mem_right h := (mem_opensCongr e.symm).1 (R.lt_mem_right h)
+  le_refl hx := R.le_refl ((mem_opensCongr e.symm).2 hx)
+  le_trans h₁ h₂ := R.le_trans h₁ h₂
+  lt_trans h₁ h₂ := R.lt_trans h₁ h₂
+  le_mono h _ _ h' := R.le_mono (e.symm.opensCongr.monotone h) h'
+  lt_mono h _ _ h' := R.lt_mono (e.symm.opensCongr.monotone h) h'
+
+namespace Precausality
+
+/-- Absolute minimality is carried by the transport along a homeomorphism. -/
+theorem transport_absolutelyMinimalOn {R : Precausality M} {e : M ≃ₜ N} {W : Opens N}
+    (h : R.AbsolutelyMinimalOn (e.symm.opensCongr W)) : (R.transport e).AbsolutelyMinimalOn W := by
+  intro S hS V hV a b
+  have hS' : ∀ z ∈ e.symm.opensCongr W, ∃ O' ∈ e.symm.opensCongr '' S, z ∈ O' := by
+    intro z hz
+    have hz' : e z ∈ W := by
+      rw [← mem_opensCongr e.symm, e.symm_apply_apply]; exact hz
+    obtain ⟨O, hO, hzO⟩ := hS _ hz'
+    refine ⟨_, mem_image_of_mem _ hO, ?_⟩
+    rw [← e.symm_apply_apply z]
+    exact (mem_opensCongr e.symm).2 hzO
+  have hmin := h _ hS' _ (e.symm.opensCongr.monotone hV) (e.symm a) (e.symm b)
+  have hea : e (e.symm a) = a := e.apply_symm_apply a
+  have heb : e (e.symm b) = b := e.apply_symm_apply b
+  refine ⟨fun hab => ?_, fun hab => ?_⟩
+  · rw [← hea, ← heb]
+    refine TransGen.lift e (fun c d hcd => ?_) (hmin.1 hab)
+    obtain ⟨_, ⟨O, hO, rfl⟩, hcd⟩ := hcd
+    refine ⟨O, hO, ?_⟩
+    show R.le (e.symm.opensCongr (V ⊓ O)) (e.symm (e c)) (e.symm (e d))
+    rw [e.symm.opensCongr.map_inf, e.symm_apply_apply, e.symm_apply_apply]
+    exact hcd
+  · rw [← hea, ← heb]
+    refine TransGen.lift e (fun c d hcd => ?_) (hmin.2 hab)
+    obtain ⟨_, ⟨O, hO, rfl⟩, hcd⟩ := hcd
+    refine ⟨O, hO, ?_⟩
+    show R.lt (e.symm.opensCongr (V ⊓ O)) (e.symm (e c)) (e.symm (e d))
+    rw [e.symm.opensCongr.map_inf, e.symm_apply_apply, e.symm_apply_apply]
+    exact hcd
+
+/-- **The transport of a precausality that glues glues**: the gluing of `Causality.transport`. -/
+theorem transport_glues {R : Precausality M} (h : R.Glues) (e : M ≃ₜ N) : (R.transport e).Glues :=
+  fun _ => transport_absolutelyMinimalOn (h _)
+
+end Precausality
+
 /-- The causality `C` transported along the homeomorphism `e`: `a ≤_V b` iff
 `e⁻¹ a ≤_{e⁻¹(V)} e⁻¹ b`, and likewise for `≪`. -/
 def Causality.transport (C : Causality M) (e : M ≃ₜ N) : Causality N where
-  le V a b := C.le (e.symm.opensCongr V) (e.symm a) (e.symm b)
-  lt V a b := C.lt (e.symm.opensCongr V) (e.symm a) (e.symm b)
-  le_mem_left h := (mem_opensCongr e.symm).1 (C.le_mem_left h)
-  le_mem_right h := (mem_opensCongr e.symm).1 (C.le_mem_right h)
-  lt_mem_left h := (mem_opensCongr e.symm).1 (C.lt_mem_left h)
-  lt_mem_right h := (mem_opensCongr e.symm).1 (C.lt_mem_right h)
-  le_refl hx := C.le_refl ((mem_opensCongr e.symm).2 hx)
-  le_trans h₁ h₂ := C.le_trans h₁ h₂
-  lt_trans h₁ h₂ := C.lt_trans h₁ h₂
-  le_mono h _ _ h' := C.le_mono (e.symm.opensCongr.monotone h) h'
-  lt_mono h _ _ h' := C.lt_mono (e.symm.opensCongr.monotone h) h'
+  toPrecausality := C.toPrecausality.transport e
   le_of_lt h := C.le_of_lt h
   isOpen_lt_right _ a := (C.isOpen_lt_right _ (e.symm a)).preimage e.symm.continuous
   isOpen_lt_left _ a := (C.isOpen_lt_left _ (e.symm a)).preimage e.symm.continuous
+
+theorem Causality.transport_toPrecausality (C : Causality M) (e : M ≃ₜ N) :
+    (C.transport e).toPrecausality = C.toPrecausality.transport e := rfl
 
 variable {C : Causality M} {D : Causality N} {E : Causality P} {e : M ≃ₜ N}
 

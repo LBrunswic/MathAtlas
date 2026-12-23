@@ -1,4 +1,4 @@
-import Causal.Generated
+import Causal.GluingTools
 
 /-!
 # A causality given on an open subset extends to the whole space
@@ -11,6 +11,12 @@ minimality and causal plainness of `W` are read on the restriction. So nothing i
 quantifying over causalities on `M`.
 
 No paper label is certified by this file.
+
+**Gluing** (`lean-causal/docs/GLUING-DESIGN.md`, § 4, step 1).
+`LocalPrecausality.Glues` is the hereditary gluing of a precausality given on `W`. It is preserved
+by `extend` (`LocalPrecausality.extend_glues`), and the restriction of a precausality that glues glues
+(`Precausality.restrict_glues`). The two are stated above `LocalCausality`, whose constructors
+`LocalCausality.extend` and `Causality.restrict` are built on the precausality ones.
 
 ## SCOPE (disclosed)
 
@@ -42,12 +48,6 @@ structure LocalPrecausality (W : Opens M) where
   lt_trans : ∀ {U : Opens M} {x y z : M}, U ≤ W → lt U x y → lt U y z → lt U x z
   le_mono : ∀ {U V : Opens M}, U ≤ W → V ≤ U → ∀ {x y : M}, le V x y → le U x y
   lt_mono : ∀ {U V : Opens M}, U ≤ W → V ≤ U → ∀ {x y : M}, lt V x y → lt U x y
-
-/-- A causality on the open subset `W`. -/
-structure LocalCausality (W : Opens M) extends LocalPrecausality W where
-  le_of_lt : ∀ {U : Opens M} {x y : M}, U ≤ W → lt U x y → le U x y
-  isOpen_lt_right : ∀ (U : Opens M) (x : M), U ≤ W → IsOpen {y | lt U x y}
-  isOpen_lt_left : ∀ (U : Opens M) (x : M), U ≤ W → IsOpen {y | lt U y x}
 
 variable {W : Opens M}
 
@@ -109,6 +109,96 @@ theorem extend_lt_iff (hU : U ≤ W) : L.extend.lt U x y ↔ L.lt U x y := by
 
 end LocalPrecausality
 
+/-! ### Gluing of a precausality given on `W` -/
+
+namespace LocalPrecausality
+
+variable {W : Opens M} (L : LocalPrecausality W)
+
+/-- **Gluing of a precausality given on `W`**, in the hereditary form (DEC-308): its extension to
+`M` is absolutely minimal on every open subset of `W`. It reads the relations of the open subsets of
+`W` only (`extend_le_iff`, `extend_lt_iff`). -/
+def Glues : Prop := ∀ W' : Opens M, W' ≤ W → L.extend.AbsolutelyMinimalOn W'
+
+/-- The extension of a precausality on `W` is hereditarily minimal as soon as it is absolutely
+minimal on every open subset of `W`. -/
+theorem extend_absolutelyMinimalOn_all
+    (hL : ∀ W' : Opens M, W' ≤ W → L.extend.AbsolutelyMinimalOn W') (W' : Opens M) :
+    L.extend.AbsolutelyMinimalOn W' := by
+  refine Precausality.absolutelyMinimalOn_of_supported (W := W) (fun V x y h => ?_)
+    (fun V x y h => (extend_lt_iff (L := L) inf_le_right).2 h) hL W'
+  rcases h with ⟨rfl, -⟩ | h
+  · exact Or.inl rfl
+  · exact Or.inr ((extend_le_iff (L := L) inf_le_right).2 h)
+
+/-- The extension of a precausality absolutely minimal on `W` is absolutely minimal on every open
+`W' ⊇ W`. -/
+theorem extend_absolutelyMinimalOn_of_le (hL : L.extend.AbsolutelyMinimalOn W) {W' : Opens M}
+    (hWW' : W ≤ W') : L.extend.AbsolutelyMinimalOn W' := by
+  refine Precausality.absolutelyMinimalOn_of_supported_of_le (W := W) (fun V x y h => ?_)
+    (fun V x y h => (extend_lt_iff (L := L) inf_le_right).2 h) hL hWW'
+  rcases h with ⟨rfl, -⟩ | h
+  · exact Or.inl rfl
+  · exact Or.inr ((extend_le_iff (L := L) inf_le_right).2 h)
+
+/-- The extension of a precausality absolutely minimal on `W` is absolutely minimal. -/
+theorem extend_absolutelyMinimal (hL : L.extend.AbsolutelyMinimalOn W) :
+    L.extend.AbsolutelyMinimal := by
+  rw [Precausality.absolutelyMinimal_iff]
+  exact L.extend_absolutelyMinimalOn_of_le hL le_top
+
+/-- **The extension glues exactly when the precausality on `W` does.** -/
+theorem extend_glues_iff : L.extend.Glues ↔ L.Glues :=
+  ⟨fun h W' _ => h W', fun h => L.extend_absolutelyMinimalOn_all h⟩
+
+/-- The gluing of `LocalCausality.extend`. -/
+theorem extend_glues (h : L.Glues) : L.extend.Glues := L.extend_glues_iff.2 h
+
+end LocalPrecausality
+
+/-! ### Restriction of a precausality -/
+
+/-- The restriction of a precausality on `M` to an open subset. -/
+def Precausality.restrict (P : Precausality M) (W : Opens M) : LocalPrecausality W where
+  le := P.le
+  lt := P.lt
+  le_mem_left _ h := P.le_mem_left h
+  le_mem_right _ h := P.le_mem_right h
+  lt_mem_left _ h := P.lt_mem_left h
+  lt_mem_right _ h := P.lt_mem_right h
+  le_refl _ hx := P.le_refl hx
+  le_trans _ h₁ h₂ := P.le_trans h₁ h₂
+  lt_trans _ h₁ h₂ := P.lt_trans h₁ h₂
+  le_mono _ hVU _ _ h := P.le_mono hVU h
+  lt_mono _ hVU _ _ h := P.lt_mono hVU h
+
+namespace Precausality
+
+variable (P : Precausality M) {W W' : Opens M}
+
+/-- On the open subsets of `W`, the restriction to `W`, extended by the diagonal, is absolutely
+minimal exactly when `P` is. -/
+theorem restrict_extend_absolutelyMinimalOn_iff (hW' : W' ≤ W) :
+    (P.restrict W).extend.AbsolutelyMinimalOn W' ↔ P.AbsolutelyMinimalOn W' :=
+  absolutelyMinimalOn_congr fun _ hV _ _ =>
+    ⟨LocalPrecausality.extend_le_iff (hV.trans hW'), LocalPrecausality.extend_lt_iff (hV.trans hW')⟩
+
+variable {P}
+
+/-- **The restriction of a precausality that glues glues**: the gluing of `Causality.restrict`. -/
+theorem restrict_glues (h : P.Glues) (W : Opens M) : (P.restrict W).Glues :=
+  fun W' hW' => (P.restrict_extend_absolutelyMinimalOn_iff hW').2 (h W')
+
+end Precausality
+
+/-! ### Causalities on `W` -/
+
+/-- A causality on the open subset `W`. -/
+structure LocalCausality (W : Opens M) extends LocalPrecausality W where
+  le_of_lt : ∀ {U : Opens M} {x y : M}, U ≤ W → lt U x y → le U x y
+  isOpen_lt_right : ∀ (U : Opens M) (x : M), U ≤ W → IsOpen {y | lt U x y}
+  isOpen_lt_left : ∀ (U : Opens M) (x : M), U ≤ W → IsOpen {y | lt U y x}
+
 namespace LocalCausality
 
 variable (L : LocalCausality W)
@@ -132,20 +222,13 @@ end LocalCausality
 
 /-- The restriction of a causality on `M` to an open subset. -/
 def Causality.restrict (C : Causality M) (W : Opens M) : LocalCausality W where
-  le := C.le
-  lt := C.lt
-  le_mem_left _ h := C.le_mem_left h
-  le_mem_right _ h := C.le_mem_right h
-  lt_mem_left _ h := C.lt_mem_left h
-  lt_mem_right _ h := C.lt_mem_right h
-  le_refl _ hx := C.le_refl hx
-  le_trans _ h₁ h₂ := C.le_trans h₁ h₂
-  lt_trans _ h₁ h₂ := C.lt_trans h₁ h₂
-  le_mono _ hVU _ _ h := C.le_mono hVU h
-  lt_mono _ hVU _ _ h := C.lt_mono hVU h
+  toLocalPrecausality := C.toPrecausality.restrict W
   le_of_lt _ h := C.le_of_lt h
   isOpen_lt_right U x _ := C.isOpen_lt_right U x
   isOpen_lt_left U x _ := C.isOpen_lt_left U x
+
+theorem Causality.restrict_toLocalPrecausality (C : Causality M) (W : Opens M) :
+    (C.restrict W).toLocalPrecausality = C.toPrecausality.restrict W := rfl
 
 /-- Every causality on the open subset `W` is the restriction of a causality on `M`: the
 relations of the extension and the given ones agree on every open subset of `W`. -/

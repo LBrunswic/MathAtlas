@@ -25,6 +25,8 @@ its uses in the CBG work (`Causal.CBG.*`) and in ERS19 §4 (`Causal.NestedCausal
   on the opens of `U`), `relativeTo_le_top`, `relativeTo_isCausal` (causal when `≤_U` is
   antisymmetric), `relativeTo_mem`, `relativeTo_causalCurveIn`, `relativeTo_inextensible_top` (an
   inextensible curve of `U` is an inextensible curve of `M` for `relativeTo U`).
+* `Precausality.relativeTo U`, on which `Causality.relativeTo U` is built, and its gluing
+  `Precausality.relativeTo_glues` (`lean-causal/docs/GLUING-DESIGN.md`, § 4, step 1).
 * `Causality.inextensible_ordConnectedComponent_of_le`, **relative components**: the component, in
   an open `W ≤ U`, of an inextensible causal curve of `U`, through a parameter whose point lies in
   `W`, is an inextensible causal curve of `W` (`M` Hausdorff, `≤_U` antisymmetric). It is
@@ -40,7 +42,8 @@ its uses in the CBG work (`Causal.CBG.*`) and in ERS19 §4 (`Causal.NestedCausal
 ## SCOPE (disclosed)
 
 * Moved verbatim from `Causal.CBG.CausalConvex` (its section `Relative`): names, statements and
-  proofs unchanged. `Causal.CBG.CausalConvex` imports this module, so its users resolve as before.
+  proofs unchanged (the precausality forms came later, from `Causal.NoGluing.Restriction`).
+  `Causal.CBG.CausalConvex` imports this module, so its users resolve as before.
 * `Causal.NestedCausalities` proved the same proposition as
   `inextensible_ordConnectedComponent_of_le`, with the names of the two open sets exchanged, as
   `inextensible_ordConnectedComponent_on`, and a special case of `curveOn_of_rel_imp` (the
@@ -53,9 +56,63 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 
 namespace Causal
 
-open Set TopologicalSpace Topology Filter Function
+open Set TopologicalSpace Topology Filter Function Relation
 
 universe u
+
+section RelativePrecausality
+
+variable {M : Type u} [TopologicalSpace M]
+
+/-! ### The open set `U` read as a spacetime, on precausalities -/
+
+/-- `Causality.relativeTo`: the restriction to `U`, extended by the diagonal to `M`. -/
+def Precausality.relativeTo (P : Precausality M) (U : Opens M) : Precausality M :=
+  (P.restrict U).extend
+
+namespace Precausality
+
+variable {P : Precausality M} {U W : Opens M}
+
+/-- `relativeTo U` has the relations of `P` on the open subsets of `U`. -/
+theorem relativeTo_agree (hV : W ≤ U) (x y : M) :
+    ((P.relativeTo U).le W x y ↔ P.le W x y) ∧ ((P.relativeTo U).lt W x y ↔ P.lt W x y) :=
+  ⟨LocalPrecausality.extend_le_iff hV, LocalPrecausality.extend_lt_iff hV⟩
+
+theorem relativeTo_absolutelyMinimalOn_iff (hW : W ≤ U) :
+    (P.relativeTo U).AbsolutelyMinimalOn W ↔ P.AbsolutelyMinimalOn W :=
+  Precausality.absolutelyMinimalOn_congr fun _ hV x y => relativeTo_agree (hV.trans hW) x y
+
+/-- **Restriction carried by `M`, M-only form**: `P` absolutely minimal ⇒ `P.relativeTo U`
+absolutely minimal, for every open `U`. -/
+theorem relativeTo_absolutelyMinimal (h : P.AbsolutelyMinimal) (U : Opens M) :
+    (P.relativeTo U).AbsolutelyMinimal := by
+  rw [Precausality.absolutelyMinimal_iff] at h ⊢
+  intro S hS V _ x y
+  refine ⟨fun hxy => ?_, fun hxy => ?_⟩
+  · have hxy' : (x = y ∧ x ∈ V) ∨ P.le (V ⊓ U) x y := hxy
+    rcases hxy' with ⟨rfl, hx⟩ | hxy'
+    · obtain ⟨O, hO, hxO⟩ := hS x trivial
+      exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
+    · refine TransGen.mono ?_ ((h S hS (V ⊓ U) le_top x y).1 hxy')
+      rintro a b ⟨O, hO, hab⟩
+      refine ⟨O, hO, Or.inr ?_⟩
+      show P.le (V ⊓ O ⊓ U) a b
+      rwa [inf_right_comm]
+  · have hxy' : P.lt (V ⊓ U) x y := hxy
+    refine TransGen.mono ?_ ((h S hS (V ⊓ U) le_top x y).2 hxy')
+    rintro a b ⟨O, hO, hab⟩
+    refine ⟨O, hO, ?_⟩
+    show P.lt (V ⊓ O ⊓ U) a b
+    rwa [inf_right_comm]
+
+/-- **`P.relativeTo U` glues when `P` does**: the gluing of `Causality.relativeTo`. -/
+theorem relativeTo_glues (h : P.Glues) (U : Opens M) : (P.relativeTo U).Glues :=
+  (P.restrict U).extend_glues (restrict_glues h U)
+
+end Precausality
+
+end RelativePrecausality
 
 namespace Causality
 
@@ -106,6 +163,9 @@ subsets of `U` (`Causality.restrict`), extended to `M` by the diagonal (`LocalCa
 Its relations on the opens of `U` are those of `C`; on `M` it relates `x` to `y` iff `x = y` or
 `x ≤_U y`. -/
 def relativeTo (C : Causality M) (U : Opens M) : Causality M := (C.restrict U).extend
+
+theorem relativeTo_toPrecausality (C : Causality M) (U : Opens M) :
+    (C.relativeTo U).toPrecausality = C.toPrecausality.relativeTo U := rfl
 
 variable {C : Causality M} {U : Opens M}
 

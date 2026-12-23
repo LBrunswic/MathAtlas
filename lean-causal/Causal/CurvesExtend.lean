@@ -510,7 +510,7 @@ end Causality
 `time_function` (`programme/ladder.toml`). Over a CBG `Geometry` it is produced by the field
 `timeFunction` (interface round 2, `CBG.Dev.causality_hasTimeFunction`), whose conclusion is this
 body verbatim. It is neither the strict library's `Causality.IsTimeFunction`
-(`defi:fonction_temps`, `Causal/Morphism.lean:832`, a strong morphism to `timelikeLine`: open,
+(`defi:fonction_temps`, `Causality.IsTimeFunction`, a strong morphism to `timelikeLine`: open,
 non-decreasing, and it does not make `C` causal, `exists_isTimeFunction_not_isCausal`, kb/0058)
 nor `Causality.IsCauchyTimeFunction` (`Causal.Cauchy`), and must not be read as either: it is
 exactly the hypothesis form of `curvesExtend_of_timeFunction`. Defined in `Causal.CBG.Pgcd` until

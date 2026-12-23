@@ -22,7 +22,7 @@ no gluing (kb/0014). This file says exactly when it glues.
 * **Hereditary form** (`ofRelation_absolutelyMinimalOn_all_iff`, `M` Hausdorff): `ofRelation R S`
   is hereditarily minimal **iff** `R` and `S` are contained in the diagonal.
 * **M-only form** (`ofRelation_absolutelyMinimal_iff`, `M` a `T₂.₅` space, e.g. metrizable): the
-  same characterization. Both come from the jump lemma of `Causal.GluingGeneric.Basic`
+  same characterization. Both come from the jump lemma of `Causal.GluingTools`
   (`Precausality.AbsolutelyMinimalOn.mem_of_le_sup`).
 * The library's `ofRelation` sites, as corollaries (they may duplicate the concrete inventory of
   `T-abs-gluing-models`): **not** absolutely minimal: `totalLine`

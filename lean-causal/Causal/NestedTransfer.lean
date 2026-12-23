@@ -51,7 +51,7 @@ Beyond the target: tarentin passes the other way, to the wider causality
   neighbourhoods, and a diamond of `C` lies in the diamond of `C'` with the same vertices
   (`diamond_subset_of_le`); a time function asks strict increase along `≤_M`. `≪` is not read, so
   `LtNested` is not asked. ETT's own time function `IsTimeFunction` (`defi:fonction_temps`, a strong
-  morphism to the timelike line, `Causal/Morphism.lean:832`) carries `≪` and is not treated here;
+  morphism to the timelike line, `Causality.IsTimeFunction`) carries `≪` and is not treated here;
   it is incomparable with `HasTimeFunction` (kb/0065).
 * **Tarentin goes up, not down.** An open diamond of `C` lies in the open diamond of `C'`
   (`interior_mono`), so tarentin passes from the narrower to the wider causality

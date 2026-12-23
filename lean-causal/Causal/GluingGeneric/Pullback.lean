@@ -20,7 +20,8 @@ Cited, unmarked: `ex:open_subset` — `ETT.tex:259`, `prop:GX_espace_temps_topo`
   range, the pullback is hereditarily minimal (`pullback_absolutelyMinimalOn_all`); in particular
   along a local homeomorphism (`pullback_absolutelyMinimalOn_all_of_isLocalHomeomorph`) and an
   open embedding (`pullback_absolutelyMinimalOn_all_of_isOpenEmbedding`). The step is
-  `pullLink_refine`.
+  `pullLink_refine`; it and the precausality form `Precausality.pullback_absolutelyMinimalOn_all` are
+  in `Causal.Morphism`, where `Causality.pullback` is defined.
 * **The M-only form is not preserved, even along an open embedding**: the pullback along the
   inclusion of an open set `W` is the restriction to `W` as a spacetime
   (`pullback_val_absolutelyMinimalOn_iff`, `pullback_val_absolutelyMinimal_iff`), and the
@@ -69,45 +70,6 @@ variable {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
 
 /-! ### Pullback along an open map -/
 
-/-- **The refinement step.** A step of the pulled-back relation in `V` (a relation of `φ(W₀)` with
-`φ` injective on `W₀ ⊆ V`) is, when `r` is absolutely minimal on the open subsets of the range and
-`φ` is open, a chain of steps in the sets `V ⊓ O`, `O` in any cover `S` of an open `W ⊇ V`. -/
-theorem pullLink_refine {r : Opens M → M → M → Prop} {φ : N → M} (ho : IsOpenMap φ)
-    (hmem : ∀ {U : Opens M} {c d : M}, r U c d → c ∈ U ∧ d ∈ U)
-    (hmin : ∀ U : Opens M, (U : Set M) ⊆ range φ → ∀ T : Set (Opens M),
-      (∀ z ∈ U, ∃ O ∈ T, z ∈ O) → ∀ c d, r U c d →
-        TransGen (fun c d => ∃ O ∈ T, r (U ⊓ O) c d) c d)
-    {S : Set (Opens N)} {W V : Opens N} (hS : ∀ z ∈ W, ∃ O ∈ S, z ∈ O) (hV : V ≤ W) {a b : N}
-    (h : PullLink r φ V a b) : TransGen (fun c d => ∃ O ∈ S, PullLink r φ (V ⊓ O) c d) a b := by
-  obtain ⟨W₀, hW₀V, hinj, ha, hb, U, hU, hr⟩ := h
-  let img : Opens N → Opens M := fun O => ⟨φ '' ((W₀ ⊓ O : Opens N) : Set N), ho _ (W₀ ⊓ O).isOpen⟩
-  have hUr : (U : Set M) ⊆ range φ := by rw [hU]; exact image_subset_range _ _
-  have hT : ∀ z ∈ U, ∃ O' ∈ img '' S, z ∈ O' := by
-    intro z hz
-    rw [← SetLike.mem_coe, hU] at hz
-    obtain ⟨w, hw, rfl⟩ := hz
-    obtain ⟨O, hO, hwO⟩ := hS w (hV (hW₀V hw))
-    exact ⟨img O, mem_image_of_mem _ hO, ⟨w, ⟨hw, hwO⟩, rfl⟩⟩
-  refine transGen_of_image (f := φ) (s := (W₀ : Set N)) ?_ ?_ ha hb (hmin U hUr _ hT _ _ hr)
-  · rintro c d ⟨O', -, hcd⟩
-    have hc : c ∈ U := (inf_le_left : U ⊓ O' ≤ U) (hmem hcd).1
-    rw [← SetLike.mem_coe, hU] at hc
-    exact hc
-  · rintro x hx y hy ⟨_, ⟨O, hO, rfl⟩, hxy⟩
-    have lift : ∀ z ∈ (W₀ : Set N), φ z ∈ img O → z ∈ W₀ ⊓ O := by
-      intro z hz hzO
-      obtain ⟨z', hz', hzz'⟩ := hzO
-      have : z' = z := hinj hz'.1 hz hzz'
-      subst this
-      exact hz'
-    have hxO := lift x hx ((hmem hxy).1).2
-    have hyO := lift y hy ((hmem hxy).2).2
-    refine ⟨O, hO, W₀ ⊓ O, inf_le_inf_right O hW₀V, hinj.mono inf_le_left, hxO, hyO, U ⊓ img O,
-      ?_, hxy⟩
-    show (U : Set M) ∩ φ '' ((W₀ : Set N) ∩ O) = φ '' ((W₀ : Set N) ∩ O)
-    rw [hU]
-    exact inter_eq_right.2 (image_mono inter_subset_left)
-
 namespace Causality
 
 /-- **Pullback, hereditary form.** Along an open continuous map `φ`, the pullback of a causality
@@ -116,30 +78,8 @@ set. -/
 theorem pullback_absolutelyMinimalOn_all (D : Causality M) {φ : N → M} (hφ : Continuous φ)
     (ho : IsOpenMap φ)
     (hD : ∀ U : Opens M, (U : Set M) ⊆ range φ → D.AbsolutelyMinimalOn U) (W : Opens N) :
-    (D.pullback hφ).AbsolutelyMinimalOn W := by
-  intro S hS V hV x y
-  have hminle : ∀ U : Opens M, (U : Set M) ⊆ range φ → ∀ T : Set (Opens M),
-      (∀ z ∈ U, ∃ O ∈ T, z ∈ O) → ∀ c d, D.le U c d →
-        TransGen (fun c d => ∃ O ∈ T, D.le (U ⊓ O) c d) c d :=
-    fun U hU T hT c d => ((hD U hU) T hT U le_rfl c d).1
-  have hminlt : ∀ U : Opens M, (U : Set M) ⊆ range φ → ∀ T : Set (Opens M),
-      (∀ z ∈ U, ∃ O ∈ T, z ∈ O) → ∀ c d, D.lt U c d →
-        TransGen (fun c d => ∃ O ∈ T, D.lt (U ⊓ O) c d) c d :=
-    fun U hU T hT c d => ((hD U hU) T hT U le_rfl c d).2
-  refine ⟨fun hxy => ?_, fun hxy => ?_⟩
-  · rcases hxy with ⟨rfl, hx⟩ | hxy
-    · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-      exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
-    · refine transGen_flatten (fun a b hab => ?_) hxy
-      refine TransGen.mono (fun c d hcd => ?_)
-        (pullLink_refine ho (fun h => ⟨D.le_mem_left h, D.le_mem_right h⟩) hminle hS hV hab)
-      obtain ⟨O, hO, hcd⟩ := hcd
-      exact ⟨O, hO, Or.inr (TransGen.single hcd)⟩
-  · refine transGen_flatten (fun a b hab => ?_) hxy
-    refine TransGen.mono (fun c d hcd => ?_)
-      (pullLink_refine ho (fun h => ⟨D.lt_mem_left h, D.lt_mem_right h⟩) hminlt hS hV hab)
-    obtain ⟨O, hO, hcd⟩ := hcd
-    exact ⟨O, hO, TransGen.single hcd⟩
+    (D.pullback hφ).AbsolutelyMinimalOn W :=
+  D.toPrecausality.pullback_absolutelyMinimalOn_all ho hD W
 
 /-- `ex:open_subset`, second sentence, existence, hereditary form: along a local homeomorphism the
 pullback of a hereditarily minimal causality is hereditarily minimal. -/

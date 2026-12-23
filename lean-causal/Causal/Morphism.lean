@@ -68,6 +68,11 @@ marked: its uniqueness is false as written, in both sentences (OQ-13).
 * `ex:open_subset` is stated with `LocalCausality W` (kb/0001): `InclusionStrong` says the
   inclusion is a strong morphism, and `inclusionStrong_iff` proves it is `StrongMorphism` for the
   subspace `↥W` (the one bridge through a subtype, with `Causality.toCObj`, `toSubtype`).
+* **Gluing of the three constructors of `ex:open_subset`** (`lean-causal/docs/GLUING-DESIGN.md`, § 4, step 1),
+  each stated on the precausality the causality is built on: `LocalPrecausality.diagonal_glues`,
+  `LocalPrecausality.toSubtype_glues` (an equivalence, `toSubtype_glues_iff`) and
+  `Precausality.pullback_glues`, along an **open** map; without openness it fails
+  (`sierpinski_pullback_not_absolutelyMinimal`, `Causal.GluingGeneric.Pullback`).
 * Naturality of the sheaf morphism is automatic (its components are restrictions of `φ`) and is
   not stated.
 
@@ -404,8 +409,8 @@ theorem LocalCausality.InclusionStrong.eq_restrict {L : LocalCausality W}
     (L.le V x y ↔ (C.restrict W).le V x y) ∧ (L.lt V x y ↔ (C.restrict W).lt V x y) :=
   ⟨⟨(h.le_restrict hV).1, (hrefl V hV x y).1⟩, ⟨(h.le_restrict hV).2, (hrefl V hV x y).2⟩⟩
 
-/-- The diagonal causality on `W`: `≤_V` is equality on `V`, `≪_V` is empty. -/
-def LocalCausality.diagonal (W : Opens M) : LocalCausality W where
+/-- The diagonal precausality on `W`: `≤_V` is equality on `V`, `≪_V` is empty. -/
+def LocalPrecausality.diagonal (W : Opens M) : LocalPrecausality W where
   le U x y := x = y ∧ x ∈ U
   lt _ _ _ := False
   le_mem_left _ h := h.2
@@ -417,9 +422,34 @@ def LocalCausality.diagonal (W : Opens M) : LocalCausality W where
   lt_trans _ h _ := h
   le_mono _ hVU _ _ h := ⟨h.1, hVU h.2⟩
   lt_mono _ _ _ _ h := h
+
+/-- The diagonal precausality of `W` extends to a precausality absolutely minimal on every open
+set. -/
+theorem LocalPrecausality.diagonal_extend_absolutelyMinimalOn (W W' : Opens M) :
+    (LocalPrecausality.diagonal W).extend.AbsolutelyMinimalOn W' := by
+  intro S hS V hV x y
+  refine ⟨fun hxy => ?_, fun hxy => False.elim hxy⟩
+  have h' : x = y ∧ x ∈ V := by
+    rcases hxy with h | ⟨h, hx⟩
+    · exact h
+    · exact ⟨h, (inf_le_left : V ⊓ W ≤ V) hx⟩
+  obtain ⟨rfl, hx⟩ := h'
+  obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
+  exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
+
+/-- **The diagonal precausality glues**: the gluing of `LocalCausality.diagonal`. -/
+theorem LocalPrecausality.diagonal_glues (W : Opens M) : (LocalPrecausality.diagonal W).Glues :=
+  fun W' _ => LocalPrecausality.diagonal_extend_absolutelyMinimalOn W W'
+
+/-- The diagonal causality on `W`: `≤_V` is equality on `V`, `≪_V` is empty. -/
+def LocalCausality.diagonal (W : Opens M) : LocalCausality W where
+  toLocalPrecausality := LocalPrecausality.diagonal W
   le_of_lt _ h := h.elim
-  isOpen_lt_right _ _ _ := by simp
-  isOpen_lt_left _ _ _ := by simp
+  isOpen_lt_right _ _ _ := isOpen_empty
+  isOpen_lt_left _ _ _ := isOpen_empty
+
+theorem LocalCausality.diagonal_toLocalPrecausality (W : Opens M) :
+    (LocalCausality.diagonal W).toLocalPrecausality = LocalPrecausality.diagonal W := rfl
 
 /-- The inclusion is a strong morphism for the diagonal causality, whatever `C`. -/
 theorem LocalCausality.diagonal_inclusionStrong (C : Causality M) :
@@ -453,9 +483,42 @@ theorem imageOpens_mono {V V' : Opens W} (h : V ≤ V') : imageOpens V ≤ image
 theorem val_mem_imageOpens {V : Opens W} {x : W} : x.1 ∈ imageOpens V ↔ x ∈ V :=
   Subtype.val_injective.mem_set_image
 
-/-- The causality `L` on `W`, read on the subspace `↥W`: the bridge between the library's
-`LocalCausality W` and the paper's "`W` carries a topological spacetime structure". -/
-def LocalCausality.toSubtype (L : LocalCausality W) : Causality W where
+namespace GluingGeneric
+
+/-- The trace on `↥W` of an open set of `M`. -/
+def traceOpens (W : Opens M) (O : Opens M) : Opens W :=
+  ⟨Subtype.val ⁻¹' (O : Set M), O.isOpen.preimage continuous_subtype_val⟩
+
+theorem mem_traceOpens {W O : Opens M} {z : W} : z ∈ traceOpens W O ↔ (z : M) ∈ O := Iff.rfl
+
+theorem imageOpens_traceOpens {W O : Opens M} (hO : O ≤ W) : imageOpens (traceOpens W O) = O := by
+  apply SetLike.coe_injective
+  ext p
+  constructor
+  · rintro ⟨z, hz, rfl⟩
+    exact hz
+  · intro hp
+    exact ⟨⟨p, hO hp⟩, hp, rfl⟩
+
+theorem imageOpens_inf {W : Opens M} (V V' : Opens W) :
+    imageOpens (V ⊓ V') = imageOpens V ⊓ imageOpens V' := by
+  apply SetLike.coe_injective
+  exact Set.image_inter Subtype.val_injective
+
+theorem imageOpens_top (W : Opens M) : imageOpens (⊤ : Opens W) = W := by
+  apply SetLike.coe_injective
+  ext p
+  constructor
+  · rintro ⟨z, -, rfl⟩
+    exact z.2
+  · intro hp
+    exact ⟨⟨p, hp⟩, trivial, rfl⟩
+
+end GluingGeneric
+
+/-- The precausality `L` on `W`, read on the subspace `↥W`: the bridge between the library's
+`LocalPrecausality W` and the paper's "`W` carries a topological spacetime structure". -/
+def LocalPrecausality.toSubtype {W : Opens M} (L : LocalPrecausality W) : Precausality W where
   le V x y := L.le (imageOpens V) x y
   lt V x y := L.lt (imageOpens V) x y
   le_mem_left h := val_mem_imageOpens.1 (L.le_mem_left (imageOpens_le _) h)
@@ -467,11 +530,116 @@ def LocalCausality.toSubtype (L : LocalCausality W) : Causality W where
   lt_trans h₁ h₂ := L.lt_trans (imageOpens_le _) h₁ h₂
   le_mono h _ _ h' := L.le_mono (imageOpens_le _) (imageOpens_mono h) h'
   lt_mono h _ _ h' := L.lt_mono (imageOpens_le _) (imageOpens_mono h) h'
+
+namespace LocalPrecausality
+
+variable {W : Opens M} (L : LocalPrecausality W)
+
+open GluingGeneric
+
+/-- **Absolute minimality of the subspace is absolute minimality of the image**: the causality `L`
+of `W`, read on `↥W`, is absolutely minimal on `V'` iff its extension is absolutely minimal on the
+image of `V'` in `M`. -/
+theorem toSubtype_absolutelyMinimalOn_iff (V' : Opens W) :
+    L.toSubtype.AbsolutelyMinimalOn V' ↔ L.extend.AbsolutelyMinimalOn (imageOpens V') := by
+  constructor
+  · intro h S hS V hV x y
+    have hVW : V ≤ W := hV.trans (imageOpens_le V')
+    have hVs : imageOpens (traceOpens W V) = V := imageOpens_traceOpens hVW
+    have hVsV' : traceOpens W V ≤ V' := fun z hz => val_mem_imageOpens.1 (hV hz)
+    have hS' : ∀ z ∈ V', ∃ O' ∈ traceOpens W '' S, z ∈ O' := fun z hz => by
+      obtain ⟨O, hO, hzO⟩ := hS z.1 (val_mem_imageOpens.2 hz)
+      exact ⟨traceOpens W O, mem_image_of_mem _ hO, hzO⟩
+    have hstep : ∀ O : Opens M, imageOpens (traceOpens W V ⊓ traceOpens W O) = V ⊓ O := by
+      intro O
+      apply SetLike.coe_injective
+      ext p
+      constructor
+      · rintro ⟨z, ⟨hzV, hzO⟩, rfl⟩
+        exact ⟨hzV, hzO⟩
+      · rintro ⟨hpV, hpO⟩
+        exact ⟨⟨p, hVW hpV⟩, ⟨hpV, hpO⟩, rfl⟩
+    refine ⟨fun hxy => ?_, fun hxy => ?_⟩
+    · rw [LocalPrecausality.extend_le_iff hVW] at hxy
+      have hx : x ∈ W := hVW (L.le_mem_left hVW hxy)
+      have hy : y ∈ W := hVW (L.le_mem_right hVW hxy)
+      have hxy' : L.toSubtype.le (traceOpens W V) ⟨x, hx⟩ ⟨y, hy⟩ := by
+        show L.le (imageOpens (traceOpens W V)) x y
+        rw [hVs]; exact hxy
+      refine TransGen.lift Subtype.val (fun a b hab => ?_) ((h _ hS' _ hVsV' _ _).1 hxy')
+      obtain ⟨_, ⟨O, hO, rfl⟩, hab⟩ := hab
+      refine ⟨O, hO, (LocalPrecausality.extend_le_iff (inf_le_left.trans hVW)).2 ?_⟩
+      have hab' : L.le (imageOpens (traceOpens W V ⊓ traceOpens W O)) a b := hab
+      rwa [hstep] at hab'
+    · rw [LocalPrecausality.extend_lt_iff hVW] at hxy
+      have hx : x ∈ W := hVW (L.lt_mem_left hVW hxy)
+      have hy : y ∈ W := hVW (L.lt_mem_right hVW hxy)
+      have hxy' : L.toSubtype.lt (traceOpens W V) ⟨x, hx⟩ ⟨y, hy⟩ := by
+        show L.lt (imageOpens (traceOpens W V)) x y
+        rw [hVs]; exact hxy
+      refine TransGen.lift Subtype.val (fun a b hab => ?_) ((h _ hS' _ hVsV' _ _).2 hxy')
+      obtain ⟨_, ⟨O, hO, rfl⟩, hab⟩ := hab
+      refine ⟨O, hO, (LocalPrecausality.extend_lt_iff (inf_le_left.trans hVW)).2 ?_⟩
+      have hab' : L.lt (imageOpens (traceOpens W V ⊓ traceOpens W O)) a b := hab
+      rwa [hstep] at hab'
+  · intro h S' hS' Vs hVs a b
+    have hVV' : imageOpens Vs ≤ imageOpens V' := imageOpens_mono hVs
+    have hS : ∀ z ∈ imageOpens V', ∃ O ∈ imageOpens '' S', z ∈ O := by
+      intro z hz
+      obtain ⟨z, hz, rfl⟩ := hz
+      obtain ⟨O', hO', hzO'⟩ := hS' z hz
+      exact ⟨imageOpens O', mem_image_of_mem _ hO', val_mem_imageOpens.2 hzO'⟩
+    have hmem : ∀ {c : M} {O : Opens M}, c ∈ imageOpens Vs ⊓ O →
+        c ∈ Subtype.val '' (univ : Set W) :=
+      fun {c} {O} hc => ⟨⟨c, imageOpens_le Vs hc.1⟩, trivial, rfl⟩
+    refine ⟨fun hab => ?_, fun hab => ?_⟩
+    · have hab' : L.extend.le (imageOpens Vs) a b :=
+        (LocalPrecausality.extend_le_iff (imageOpens_le Vs)).2 hab
+      refine transGen_of_image (f := Subtype.val) (s := univ) ?_ ?_ trivial trivial
+        ((h _ hS _ hVV' a b).1 hab')
+      · rintro c d ⟨O, -, hcd⟩
+        exact hmem (L.extend.le_mem_left hcd)
+      · rintro p - q - ⟨_, ⟨O', hO', rfl⟩, hpq⟩
+        refine ⟨O', hO', ?_⟩
+        rw [← imageOpens_inf] at hpq
+        exact (LocalPrecausality.extend_le_iff (imageOpens_le _)).1 hpq
+    · have hab' : L.extend.lt (imageOpens Vs) a b :=
+        (LocalPrecausality.extend_lt_iff (imageOpens_le Vs)).2 hab
+      refine transGen_of_image (f := Subtype.val) (s := univ) ?_ ?_ trivial trivial
+        ((h _ hS _ hVV' a b).2 hab')
+      · rintro c d ⟨O, -, hcd⟩
+        exact hmem (L.extend.lt_mem_left hcd)
+      · rintro p - q - ⟨_, ⟨O', hO', rfl⟩, hpq⟩
+        refine ⟨O', hO', ?_⟩
+        rw [← imageOpens_inf] at hpq
+        exact (LocalPrecausality.extend_lt_iff (imageOpens_le _)).1 hpq
+
+/-- **The space `↥W` glues exactly when the precausality on `W` does.** -/
+theorem toSubtype_glues_iff : L.toSubtype.Glues ↔ L.Glues := by
+  constructor
+  · intro h W' hW'
+    have := (L.toSubtype_absolutelyMinimalOn_iff (traceOpens W W')).1 (h _)
+    rwa [imageOpens_traceOpens hW'] at this
+  · intro h V'
+    exact (L.toSubtype_absolutelyMinimalOn_iff V').2 (h _ (imageOpens_le V'))
+
+/-- The gluing of `LocalCausality.toSubtype`. -/
+theorem toSubtype_glues (h : L.Glues) : L.toSubtype.Glues := L.toSubtype_glues_iff.2 h
+
+end LocalPrecausality
+
+/-- The causality `L` on `W`, read on the subspace `↥W`: the bridge between the library's
+`LocalCausality W` and the paper's "`W` carries a topological spacetime structure". -/
+def LocalCausality.toSubtype (L : LocalCausality W) : Causality W where
+  toPrecausality := L.toLocalPrecausality.toSubtype
   le_of_lt h := L.le_of_lt (imageOpens_le _) h
   isOpen_lt_right V x :=
     (L.isOpen_lt_right (imageOpens V) x (imageOpens_le _)).preimage continuous_subtype_val
   isOpen_lt_left V x :=
     (L.isOpen_lt_left (imageOpens V) x (imageOpens_le _)).preimage continuous_subtype_val
+
+theorem Causality.toSubtype_toPrecausality {W : Opens M} (L : LocalCausality W) :
+    L.toSubtype.toPrecausality = L.toLocalPrecausality.toSubtype := rfl
 
 theorem imageOpens_eq_inf {U : Opens M} {V : Opens W}
     (hV : (V : Set W) = Subtype.val ⁻¹' (U : Set M)) : imageOpens V = U ⊓ W := by
@@ -600,11 +768,54 @@ theorem isOpen_transGen_left (hφ : Continuous φ)
 
 end PullLink
 
-/-- The causality pulled back along the continuous map `φ`: chains of relations read through `φ`
+/-- **The refinement step.** A step of the pulled-back relation in `V` (a relation of `φ(W₀)` with
+`φ` injective on `W₀ ⊆ V`) is, when `r` is absolutely minimal on the open subsets of the range and
+`φ` is open, a chain of steps in the sets `V ⊓ O`, `O` in any cover `S` of an open `W ⊇ V`. -/
+theorem pullLink_refine {r : Opens M → M → M → Prop} {φ : N → M} (ho : IsOpenMap φ)
+    (hmem : ∀ {U : Opens M} {c d : M}, r U c d → c ∈ U ∧ d ∈ U)
+    (hmin : ∀ U : Opens M, (U : Set M) ⊆ range φ → ∀ T : Set (Opens M),
+      (∀ z ∈ U, ∃ O ∈ T, z ∈ O) → ∀ c d, r U c d →
+        TransGen (fun c d => ∃ O ∈ T, r (U ⊓ O) c d) c d)
+    {S : Set (Opens N)} {W V : Opens N} (hS : ∀ z ∈ W, ∃ O ∈ S, z ∈ O) (hV : V ≤ W) {a b : N}
+    (h : PullLink r φ V a b) : TransGen (fun c d => ∃ O ∈ S, PullLink r φ (V ⊓ O) c d) a b := by
+  obtain ⟨W₀, hW₀V, hinj, ha, hb, U, hU, hr⟩ := h
+  let img : Opens N → Opens M := fun O => ⟨φ '' ((W₀ ⊓ O : Opens N) : Set N), ho _ (W₀ ⊓ O).isOpen⟩
+  have hUr : (U : Set M) ⊆ range φ := by rw [hU]; exact image_subset_range _ _
+  have hT : ∀ z ∈ U, ∃ O' ∈ img '' S, z ∈ O' := by
+    intro z hz
+    rw [← SetLike.mem_coe, hU] at hz
+    obtain ⟨w, hw, rfl⟩ := hz
+    obtain ⟨O, hO, hwO⟩ := hS w (hV (hW₀V hw))
+    exact ⟨img O, mem_image_of_mem _ hO, ⟨w, ⟨hw, hwO⟩, rfl⟩⟩
+  refine GluingGeneric.transGen_of_image (f := φ) (s := (W₀ : Set N)) ?_ ?_ ha hb (hmin U hUr _ hT _ _ hr)
+  · rintro c d ⟨O', -, hcd⟩
+    have hc : c ∈ U := (inf_le_left : U ⊓ O' ≤ U) (hmem hcd).1
+    rw [← SetLike.mem_coe, hU] at hc
+    exact hc
+  · rintro x hx y hy ⟨_, ⟨O, hO, rfl⟩, hxy⟩
+    have lift : ∀ z ∈ (W₀ : Set N), φ z ∈ img O → z ∈ W₀ ⊓ O := by
+      intro z hz hzO
+      obtain ⟨z', hz', hzz'⟩ := hzO
+      have : z' = z := hinj hz'.1 hz hzz'
+      subst this
+      exact hz'
+    have hxO := lift x hx ((hmem hxy).1).2
+    have hyO := lift y hy ((hmem hxy).2).2
+    refine ⟨O, hO, W₀ ⊓ O, inf_le_inf_right O hW₀V, hinj.mono inf_le_left, hxO, hyO, U ⊓ img O,
+      ?_, hxy⟩
+    show (U : Set M) ∩ φ '' ((W₀ : Set N) ∩ O) = φ '' ((W₀ : Set N) ∩ O)
+    rw [hU]
+    exact inter_eq_right.2 (image_mono inter_subset_left)
+
+section PrecausalityPullback
+
+variable {M : Type u} [TopologicalSpace M] {N : Type v} [TopologicalSpace N]
+
+/-- The precausality pulled back along the map `φ`: chains of relations read through `φ`
 in open sets on which `φ` is injective. -/
-def Causality.pullback (D : Causality M) (hφ : Continuous φ) : Causality N where
-  le V x y := (x = y ∧ x ∈ V) ∨ TransGen (PullLink D.le φ V) x y
-  lt V x y := TransGen (PullLink D.lt φ V) x y
+def Precausality.pullback (Q : Precausality M) (φ : N → M) : Precausality N where
+  le V x y := (x = y ∧ x ∈ V) ∨ TransGen (PullLink Q.le φ V) x y
+  lt V x y := TransGen (PullLink Q.lt φ V) x y
   le_mem_left := by
     rintro V x y (⟨-, hx⟩ | h)
     · exact hx
@@ -628,10 +839,64 @@ def Causality.pullback (D : Causality M) (hφ : Continuous φ) : Causality N whe
     · exact Or.inl ⟨rfl, hVU hx⟩
     · exact Or.inr (TransGen.mono (fun _ _ => PullLink.mono hVU) h)
   lt_mono hVU _ _ h := TransGen.mono (fun _ _ => PullLink.mono hVU) h
+
+namespace Precausality
+
+variable (Q : Precausality M) {φ : N → M}
+
+/-- **The pullback along an open map**, hereditary form: the pullback of a precausality absolutely
+minimal on every open subset of the range of `φ` is absolutely minimal on every open set. Openness
+cannot be dropped (`Causal.sierpinski_pullback_not_absolutelyMinimal`). -/
+theorem pullback_absolutelyMinimalOn_all (ho : IsOpenMap φ)
+    (hQ : ∀ U : Opens M, (U : Set M) ⊆ range φ → Q.AbsolutelyMinimalOn U) (W : Opens N) :
+    (Q.pullback φ).AbsolutelyMinimalOn W := by
+  intro S hS V hV x y
+  have hminle : ∀ U : Opens M, (U : Set M) ⊆ range φ → ∀ T : Set (Opens M),
+      (∀ z ∈ U, ∃ O ∈ T, z ∈ O) → ∀ c d, Q.le U c d →
+        TransGen (fun c d => ∃ O ∈ T, Q.le (U ⊓ O) c d) c d :=
+    fun U hU T hT c d => ((hQ U hU) T hT U le_rfl c d).1
+  have hminlt : ∀ U : Opens M, (U : Set M) ⊆ range φ → ∀ T : Set (Opens M),
+      (∀ z ∈ U, ∃ O ∈ T, z ∈ O) → ∀ c d, Q.lt U c d →
+        TransGen (fun c d => ∃ O ∈ T, Q.lt (U ⊓ O) c d) c d :=
+    fun U hU T hT c d => ((hQ U hU) T hT U le_rfl c d).2
+  refine ⟨fun hxy => ?_, fun hxy => ?_⟩
+  · rcases hxy with ⟨rfl, hx⟩ | hxy
+    · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
+      exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
+    · refine GluingGeneric.transGen_flatten (fun a b hab => ?_) hxy
+      refine TransGen.mono (fun c d hcd => ?_)
+        (pullLink_refine ho (fun h => ⟨Q.le_mem_left h, Q.le_mem_right h⟩) hminle hS hV hab)
+      obtain ⟨O, hO, hcd⟩ := hcd
+      exact ⟨O, hO, Or.inr (TransGen.single hcd)⟩
+  · refine GluingGeneric.transGen_flatten (fun a b hab => ?_) hxy
+    refine TransGen.mono (fun c d hcd => ?_)
+      (pullLink_refine ho (fun h => ⟨Q.lt_mem_left h, Q.lt_mem_right h⟩) hminlt hS hV hab)
+    obtain ⟨O, hO, hcd⟩ := hcd
+    exact ⟨O, hO, TransGen.single hcd⟩
+
+variable {Q}
+
+/-- **The pullback of a precausality that glues along an open map glues**: the gluing of
+`Causality.pullback`, a conditional constructor. -/
+theorem pullback_glues (ho : IsOpenMap φ) (h : Q.Glues) : (Q.pullback φ).Glues :=
+  Q.pullback_absolutelyMinimalOn_all ho fun U _ => h U
+
+end Precausality
+
+end PrecausalityPullback
+
+/-- The causality pulled back along the continuous map `φ`: chains of relations read through `φ`
+in open sets on which `φ` is injective. -/
+def Causality.pullback (D : Causality M) (hφ : Continuous φ) : Causality N where
+  toPrecausality := D.toPrecausality.pullback φ
   le_of_lt h := Or.inr (TransGen.mono (fun _ _ ⟨W, hW, hi, ha, hb, U, hU, hr⟩ =>
     ⟨W, hW, hi, ha, hb, U, hU, D.le_of_lt hr⟩) h)
   isOpen_lt_right _ x := PullLink.isOpen_transGen_right hφ D.isOpen_lt_right x
   isOpen_lt_left _ x := PullLink.isOpen_transGen_left hφ D.isOpen_lt_left x
+
+theorem Causality.pullback_toPrecausality {M : Type u} [TopologicalSpace M] {N : Type v}
+    [TopologicalSpace N] (C : Causality M) {φ : N → M} (hφ : Continuous φ) :
+    (C.pullback hφ).toPrecausality = C.toPrecausality.pullback φ := rfl
 
 /-- `ex:open_subset`, second sentence, existence: along a local homeomorphism, the pulled-back
 causality makes `φ` a local isomorphism. -/

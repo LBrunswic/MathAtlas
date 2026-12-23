@@ -132,7 +132,7 @@ give exactly one point on `S_t` (`isCauchySurfaceOn_cosmoLevel_of`).
   library's causal curves carry no proper time.
 * **"Time function"** is read as continuity on `Ω` (`continuousOn_cosmoTime`) plus strict
   monotonicity along `≤_⊤` and `≤_Ω` (`cosmoTime_lt_of_le`, `cosmoTime_lt_of_le_opens`): the
-  library's `IsTimeFunction` (`Causal/Morphism.lean:832`) is global and has no `On`-version for
+  library's `IsTimeFunction` (`Causal.Morphism`) is global and has no `On`-version for
   an open set.
 * **Barbot's typos, read here:** "`T(p) = −√(|p − π(p)|²)`" (l.1055) is `√(−|p − π(p)|²)`;
   `n(p)`'s denominator "`⟨p − π(p) | p − n(p)⟩`" (l.1064) is `⟨p − π(p) | p − π(p)⟩`;
