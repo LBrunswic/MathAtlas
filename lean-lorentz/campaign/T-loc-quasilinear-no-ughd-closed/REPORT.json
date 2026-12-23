@@ -1,0 +1,156 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-quasilinear-no-ughd-closed",
+ "files": [
+  "scaffold/LorentzScaffold/NoUGHDLine.lean",
+  "scaffold/LorentzScaffold/NoUGHDLine/Equation.lean",
+  "scaffold/LorentzScaffold/NoUGHDLine/Development.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-quasilinear-no-ughd-closed/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 8 declarations (Probe.lean): propext, Classical.choice, Quot.sound",
+ "change_of_example": "The equation and the data are NOT those of the roadmap title as it stood when the target was opened (since corrected). That title: F = 0, du = phi(x) dy with phi = 1/x on [e^-4, e^4]. Here: the same g(u)(v,w) = Re(e^{-2iu} v w), F(u,du) = -8 du(e^{iu}) du(i e^{iu}), du = x/(1+x^2) dy on S. S is unchanged: the closed line {y = 0}. Reason: the developments are explicit and global (the image by sinh of a region of the Minkowski plane), so a GHD exists with nothing cited, and neither Theorem 4.64, nor Theorem 4.75, nor a thin development of an arbitrary GHD is used. (4.61) allows F.",
+ "labels": [
+  {
+   "label": "ersconj:ConUni",
+   "tex_lines": [
+    1078,
+    1081
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.Quasilinear.ers_conjecture_4_81_line",
+    "Lorentz.Quasilinear.lineData_no_ughd",
+    "Lorentz.Quasilinear.line_family"
+   ],
+   "hypotheses": [
+    {
+     "paper": "quasilinear wave equations of the form (4.61), g smooth Lorentz metric valued, F smooth, F(0,0) = 0 (:808-812)",
+     "here": "same",
+     "note": "for all (u,du); F is not 0"
+    },
+    {
+     "paper": "on R^{d+1}",
+     "here": "d = 1 only",
+     "note": "the plane is C as a real normed space, x^0 = Im z"
+    },
+    {
+     "paper": "initial data on a connected hypersurface S (:814)",
+     "here": "same, and S is the closed straight line {y = 0}",
+     "note": "smooth data on all of S, S spacelike"
+    },
+    {
+     "paper": "there does not exist any UGHD (:1053)",
+     "here": "same",
+     "note": "WaveData.IsUniqueGHD of LorentzScaffold.NoUGHD.Plane; every open U, every u, every time orientation"
+    },
+    {
+     "paper": "not said: a GHD exists",
+     "here": "added to the conclusion and proved",
+     "note": "lineData_isGHD, for every delta in ]0, pi/2["
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "The printed conjecture does not name d. Does an example in R^{1+1} with a straight S suffice for the row, or is every d >= 1 with a closed S wanted? Reading taken: d = 1 proves the existential sentence literally; the row is reported partial because the choice is the author's."
+   ]
+  }
+ ],
+ "statements": [
+  {
+   "item": "the sentence of :1080 for d = 1 with S = {y = 0}, closed and connected; a GHD exists",
+   "decls": [
+    "Lorentz.Quasilinear.ers_conjecture_4_81_line"
+   ],
+   "status": "closed"
+  },
+  {
+   "item": "the same with equation and data written out; neither subluminal nor superluminal, for any flat Lorentzian metric",
+   "decls": [
+    "Lorentz.Quasilinear.lineData_no_ughd"
+   ],
+   "status": "closed"
+  },
+  {
+   "item": "no GHD of the data is a UGHD",
+   "decls": [
+    "Lorentz.Quasilinear.lineData_not_isUniqueGHD"
+   ],
+   "status": "closed"
+  },
+  {
+   "item": "a GHD exists, explicit: u = arg cosh(zeta), z = sinh(zeta), on the image of the region -pi/2 < theta < h_delta(s), h_delta(s) = pi/2 + s cut at delta and pi - delta",
+   "decls": [
+    "Lorentz.Quasilinear.lineData_isGHD",
+    "Lorentz.Quasilinear.lineData_exists_isGHD"
+   ],
+   "status": "closed"
+  },
+  {
+   "item": "the family that comes back: every GHD differs from one member at points above S arbitrarily near (x,0), for every x < -sinh(pi/2)",
+   "decls": [
+    "Lorentz.Quasilinear.line_family",
+    "Lorentz.Quasilinear.lineData_exists_ne"
+   ],
+   "status": "closed"
+  },
+  {
+   "item": "sharpness (:1082): in every open N containing S two GHDs differ at a point",
+   "decls": [
+    "Lorentz.Quasilinear.line_not_uniquely_defined"
+   ],
+   "status": "closed"
+  }
+ ],
+ "comparison_with_figure_16": "The scenario of :1082 with a straight S, and the left-to-right limit of the figure. The domain of delta leaves S over x > 0, passes over the point i, its cones turning by up to nearly half a turn, and comes down over x < 0 above the thin part that contains S, at a distance from S that tends to 0 with delta at each x < -sinh(pi/2). The solution there is near pi, the data are 0. The mechanism is the authors'; the equation, the data and the family are what is added. Not in the figure: here the gap is the complement of the region along the common boundary curve, so the strand and the thin part have a common boundary, one curve from the point i to infinity over x < 0, and the domain lies on both sides of it.",
+ "why_it_works": "u = Im H, H = log cosh(zeta) = (1/2) log(1+z^2) continued; H' = z/(1+z^2), H'' + 2H'^2 = 1/(1+z^2), and e^{2iu} = (1+z^2)/|1+z^2|: so Im((H'' + 2H'^2) e^{2iu}) = 0, which is the equation. g(u) is |cosh zeta|^2 (ds^2 - dtheta^2). h_delta is 1-Lipschitz, so the region is causally convex in the Minkowski plane; h_delta(s) + h_delta(-s) = pi, so sinh is injective on it.",
+ "hand_proof_check": {
+  "verdict": "No false step found in checks.closed_S_proof_by_hand of AUDIT-1. One step is short (4). Checked by hand only; not compiled, and not used.",
+  "1 solution and data": "holds: Im log z has Hessian -Im(dz^2/z^2), and times e^{2i theta} it is real; du = dy/x on the line; g(0) = dx^2 - dy^2. The data need phi smooth on R only.",
+  "2 strand": "holds: metric conformal to ds^2 - dtheta^2; theta and |s| + theta do not increase to the past; 4 - k - theta > 0 since theta < pi - delta < 4 - k. A past curve leaves only through the interval.",
+  "3 thin development": "holds given O'Neill 14.38-43 on U1: the strand is bounded, away from 0, and over x < 0 it is above |x| tan(delta).",
+  "4 connected overlap, Theorem 4.64": "holds, with a precision: the angle does not take the data on all of S, so Theorem 4.64 must be applied to the data restricted to the open interval, to the angle on (strand union a thin neighbourhood of the interval) and to u1 on the domain of dependence of the interval in U1. The strand itself does not contain S.",
+  "5 W globally hyperbolic, both directions": "holds: past curves from the strand reach the interval; the part {y < 0} of W is that of N, which the strand does not meet; so S is met once, and W is the interior of its domain of dependence.",
+  "6 the point": "holds: z = (-1, eps), theta(z) = pi - arctan(eps) > 1 > u1(z); |s| = ln(1+eps^2)/2 < 4 - k - theta for eps small."
+ },
+ "findings": [
+  "The sentence of Conjecture 4.81 holds for d = 1 with initial data on a closed straight line, by the scenario of :1082. In Lean, nothing cited.",
+  "BY HAND, NOT COMPILED: with u = arg f'(zeta), z = f(zeta), f real on R, the right side F can be 0 only if 1/f' solves w'' = c w, c real; with w > 0 on R the image f(R) is all of R only for w constant. If zeta runs over an interval only, up to affine changes there are two more cases with f onto R: w = s on ]0, oo[ (u = -y) and w = cos s on ]-pi/2, pi/2[ (u = -arg cos zeta); in the domain of dependence of the interval |u| < pi/4 and |u| < pi/2, so nothing bends back. So this explicit method gives no example with F = 0 and a closed S; the hand proof of AUDIT-1 does, with Theorem 4.75 for the existence of a GHD.",
+  "BY HAND, NOT COMPILED: for d > 1, S = {x^0 = 0}, the metric g(u) + |dw|^2 on C x R^{d-1} with the same F and u independent of w should give the same conclusion: the diamonds project into those of the plane, where |cosh zeta| is bounded. In Lean it needs closed diamonds for a metric that is not conformally flat; the conformally flat device of NoUGHD.Coil fails here, as (u, du) does not determine |cosh zeta| (on S the points x and 1/x have the same (u, du))."
+ ],
+ "not_proved": [
+  "d > 1 with a closed S",
+  "an example with F = 0 and a closed S (the equation and data of the first title)",
+  "points x > sinh(pi/2) in the statement on arbitrarily near points (by hand they follow from the symmetry u(x,y) -> -u(-x,y) of the equation and the data), and points |x| <= sinh(pi/2)",
+  "no literature search in this run"
+ ],
+ "extra_decls": [
+  "Lorentz.Quasilinear.lineG",
+  "Lorentz.Quasilinear.lineF",
+  "Lorentz.Quasilinear.formTrace_lineG",
+  "Lorentz.Quasilinear.lineF_im",
+  "Lorentz.Quasilinear.lineMap",
+  "Lorentz.Quasilinear.lineHeight",
+  "Lorentz.Quasilinear.lineBand",
+  "Lorentz.Quasilinear.injOn_lineMap",
+  "Lorentz.Quasilinear.lineInv",
+  "Lorentz.Quasilinear.lineU",
+  "Lorentz.Quasilinear.lineDom",
+  "Lorentz.Quasilinear.lineU_isSolution",
+  "Lorentz.Quasilinear.lineTime_facts",
+  "Lorentz.Quasilinear.lineData",
+  "Lorentz.Quasilinear.lineData_surface",
+  "Lorentz.Quasilinear.lineData_surface_isClosed"
+ ],
+ "kb_proposals": [
+  "pattern: explicit GHDs of a planar quasilinear equation. Take z = f(zeta) holomorphic, u = arg f'(zeta), g(u) = Re(e^{-2iu} dz^2), which is |f'|^2 times Minkowski. With L = log f', the equation's right side is F ~ Im(L'' - L'^2)/|f'|^2, and du = Im((L'/f') dz); so F is a quadratic form in du with coefficients in u when L'' = c L'^2 + c', c and c' real (Im c' = 0). For f = sinh, L'' = 1 - L'^2. A region {-k < t < h(s)}, h 1-Lipschitz and positive, is a GHD: lineBand_causallyConvexIn, linePullTime_isCauchySurface.",
+  "pattern: before gluing a thin local development to a strand, look for a global conformal map that gives both; it removes the local existence theorem and the uniqueness theorem from the proof.",
+  "pitfall: in a WaveData field the vector X : TangentSpace I(R,R) x cannot be coerced to C; rewrite with mfderiv_eq_fderiv and state the goal with Complex.ofRealCLM X."
+ ],
+ "notes": "No label is marked. NoUGHDLine imports LorentzScaffold.NoUGHD.Plane for IsUniqueGHD and for spiralG_not_subluminal, _not_superluminal: it graduates after or with it."
+}

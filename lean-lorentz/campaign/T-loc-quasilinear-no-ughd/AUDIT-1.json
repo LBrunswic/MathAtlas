@@ -1,0 +1,280 @@
+{
+ "target": "T-loc-quasilinear-no-ughd",
+ "auditor_round": 1,
+ "verdict": "major",
+ "verdict_summary": "The Lean is right and proves the printed sentence literally. The claim built on it is overstated: S winds round, and the paper itself (:930) gives a winding S as a cause of non-uniqueness, for the linear wave equation. The conjecture in the sense of Figure 16 is not settled in Lean. The findings are about wording; no Lean statement or proof has to change.",
+ "labels": [
+  {
+   "label": "ersconj:ConUni",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Faithful to the letter of :1080 with :808-814 and :1053; unmarked, and to stay so. Not faithful to the scenario of :1082. REPORT status « closed » must be « partial »."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the five files, exit 0 each; Probe.lean, 15 declarations: propext, Classical.choice, Quot.sound. No lake build, as ordered. The docstring edits below were applied to copies of NoUGHD.lean and Plane.lean and compiled: both exit 0, no warning."
+ },
+ "checks": {
+  "1_example": "Recomputed from the definitions, and numerically (3000 random points, errors below 1e-9). spiralG is covariant, -Re(e^{-2iu} v w); its matrix has determinant -1 for every u, so it is Lorentzian; smooth in u. The equation uses the inverse (isSolution_iff_coordinates). Hess(arg)(v,w) = -Im(vw/z^2) is trace-free for it. With z = exp((pi/6)((2t+x)+i(2x+t))): d/dt and d/dx are orthogonal, of squares -k and +k times |z|^2, k = 3(pi/6)^2. Equal images iff t changes by -4n and x by 8n, so the map is injective on an open band of width at most 4; its image is open (invertible derivative). The band is Minkowski up to a factor, so globally hyperbolic with {t = 0} Cauchy when a < 0 < b. The data of every band: value (pi/3)x, one-form Im(dz/z); one WaveData, same normal d/dt. spiralMap(4-eta, x-8) = spiralMap(-eta, x), values apart by 2 pi. The final contradiction uses of the arbitrary GHD only S inside U, u = f0 on S and continuity. Correct.",
+  "2_clauses": "g smooth and Lorentzian for all (u,du); F smooth, F(0,0) = 0; connected (so nonempty) embedded smooth spacelike S, by WaveData; a GHD exists; IsUniqueGHD is :1053 word for word, for any equation, all time orientations. No clause says that S is not closed: only the docstring can.",
+  "2_closedness_for_the_reading": [
+   ":814, :837, :859: « hypersurface », « connected hypersurface », nothing more",
+   ":843, :1012: S_p, an open piece of S with compact closure, has a globally hyperbolic neighbourhood « with Cauchy hypersurface S_p »",
+   ":909-911: Sigma_W is said to be closed in W when that is needed, and GHDs of the data on Sigma_W are considered",
+   ":930: « a spacelike but not achronal hypersurface that winds up around the x^0-axis in R x (B_2 minus B_1) », not closed in R^{d+1}, as an S with data and GHDs",
+   ":957: « S is a hypersurface that separates R^{d+1} into two components » as an extra assumption; a closed connected S would always separate"
+  ],
+  "2_closedness_against": [
+   ":930, the same passage: with that S « global uniqueness does not hold » already for the linear wave equation, and any result « will require some additional assumptions on the initial surface S analogous to the achronality assumption »",
+   ":1077: the conjecture strengthens « the analogue of Theorem 4.79 », whose S is acausal for Minkowski's metric; the stress is on the equation, neither subluminal nor superluminal, which is pointless if S may wind round",
+   ":1082 and Figure 16 (sources/1802.03020/eprint/Conjecture.png): S a straight line, the domain leaves it, bends round by half a turn and comes back from above",
+   ":974 « the well-behaved hypersurface {x^0 = 0} »; Section 3 has S = {x^0 = -T}"
+  ],
+  "2_conclusion": "No sentence says or presupposes that S is closed in R^{d+1}; « Cauchy hypersurface » gives closed in U only. The literal reading is the paper's own usage. The intended example is one where the equation, not S, is the cause.",
+  "3_status": "Proved in a reading the authors may find too weak. The non-closed S is not an illegitimate trick, since the paper uses such an S, but it is not a fair example of the scenario: a winding S suffices without any nonlinearity (by hand, linear_example). In d = 1 the turning cones are needed for the winding S to be spacelike, which is the example's own content.",
+  "3_closed_S_and_this_mechanism": "The hand argument is right: a closed connected embedded hypersurface separates R^{d+1}; a timelike curve of a development leaves S to the side of its normal and does not meet S again, so its future and past are on opposite sides; the spiral's z is past in one development and future in the other. It excludes only the return from the other side, not Figure 16.",
+  "3_closed_S_candidate": "More than plausible: this auditor completed the sketch to a proof by hand, below. The REPORT's worry about local existence disappears: a candidate UGHD is itself a GHD, and its thin part near S serves. Theorem 4.75 is needed only to say that a GHD exists. It is probably the first thing a referee would ask, and it matches the left half of Figure 16. Not compiled, not read by a second person.",
+  "closed_S_proof_by_hand": "S = {y = 0} in the plane C, z = x + iy; g(u)(v,w) = Re(e^{-2iu} v w) = -spiralG(u), F = 0; f0 = 0, alpha0 = phi(x) dy, phi smooth on R, phi = 1/x for e^{-4} <= x <= e^4. g(0) = dx^2 - dy^2, so S is spacelike for all x and the data are compatible. (1) The angle theta solves the equation with metric dr^2 - r^2 dtheta^2, conformal to ds^2 - dtheta^2, s = ln r (trace and frame recomputed, also numerically); it has the data on the interval. (2) Fix k with 0 < k < 4 - pi. Strand P_delta = {0 < theta < pi - delta, |s| < 4 - k - theta}; on it |s| + theta and theta do not increase along past causal curves, so these reach the interval and cannot leave P_delta otherwise. (3) Let u1 : U1 be ANY GHD. Take N inside U1, a globally hyperbolic neighbourhood of S with Cauchy surface S, so thin that d/dy is timelike on it, that its part over |s| < 4 - k lies in the domain of dependence of the interval in U1, and that N meets P_delta only at x > 0, theta small (possible: |y| < |x| tan delta at x < 0, and P_delta is away from 0 and bounded). (4) On the part of N in P_delta vertical segments go down to the interval inside both, so the overlap is connected through S and u1 = theta there by Theorem 4.64. (5) W = N union P_delta with u1 and theta is a solution; a past causal curve from P_delta stays in P_delta until it meets S, one from N stays in N or enters P_delta, and the past side of S in W is that of N; so S is a Cauchy hypersurface, met once, and W is a GHD (O'Neill 14.38 to 14.43 for the global hyperbolicity). (6) U1 is open, contains (-1, 0), and u1 = 0 there: take z = (-1, eps) in U1 with u1(z) < 1, and delta < arctan eps, N avoiding z. Then z is in P_delta, theta(z) = pi - arctan eps > 1. So u1 is not a UGHD.",
+  "linear_example_by_hand": "The LINEAR wave equation in R^{2+1}, u = theta (harmonic, multivalued), S = {t = theta/10, 1 < r < 3, theta in R}, embedded, connected, spacelike since 1/10 < 1 < r, not closed in R^3. On the universal cover of R x annulus, tau = t - theta/10 is a time function; D_delta = {-delta < tau < pi/5 - delta} within the domain of dependence of {tau = 0} is globally hyperbolic with that Cauchy surface and embeds in R^3, since one turn changes tau by pi/5. The angle on D_delta is a GHD of one and the same data. A point z = (t0 - eta, r = 2) just under S is, for delta < eta, in D_delta only on the sheet one turn below, at tau = pi/5 - eta; it is in the domain of dependence since tau falls at rate >= 9/10 along past causal curves, which need time < 0.7 < 1, the distance to the edge of the annulus. The value there is lower by 2 pi than the one continuity asks of any GHD. So no UGHD, for an equation that is both subluminal and superluminal. This is ERS's own configuration of :930, with explicit data; a product with R^{d-2} is expected to give d > 2. In d = 1 it has no analogue: for the flat metric a connected spacelike curve is a graph.",
+  "4_other_claims": "Neither subluminal nor superluminal, for every flat Lorentzian m: true, proved. Bounded coil: S is the image of a ball of radius 13, compact closure, data of a solution near the closure: true; « nor an end of S is the cause » is withdrawn. Sharpness (:1082): true for these data, near every point of S for the spiral and in every neighbourhood of S for the coil. Every d >= 1: true. Third development (:821): true, for any common development of two functions; the two need not even be asked to be GHDs.",
+  "5_scope": "git status shows, for this target, the new files under NoUGHD and the campaign directory; the other changes belong to other loops. Strict library untouched.",
+  "6_literature": "Not searched by this auditor. The roadmap records that arXiv 2609.08158 still states the conjecture as open; its definition B.10 was not compared here, the paper is not in references/."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean:11",
+   "what": "« the conjecture is true » without the reading. S winds round and is not closed; the disclosure comes only in SCOPE.",
+   "fix": "edits 1, 2, 8, 9"
+  },
+  {
+   "severity": "major",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean:19-20",
+   "what": "« The mechanism is that of :1082 » and « turn once round the origin ». It is S that turns; the bands turn by 120 degrees, and arrive from the past side of the next turn of S. This is the configuration of :930, not Figure 16.",
+   "fix": "edit 4"
+  },
+  {
+   "severity": "major",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean:13-14",
+   "what": "« neither an end of S nor a singularity of the data is the cause »: only the second half is supported.",
+   "fix": "edit 3"
+  },
+  {
+   "severity": "major",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd/REPORT.json",
+   "what": "The passage :930 is not mentioned, status « closed », finding « Conjecture 4.81 is true as printed » with no reading in the same sentence.",
+   "fix": "the REPORT edits"
+  },
+  {
+   "severity": "minor",
+   "where": "programme/roadmap.toml, title and evidence of the target",
+   "what": "« ERS Conjecture 4.81 is true » and « has exactly this mechanism ».",
+   "fix": "for the planner: « the printed sentence of ERS Conjecture 4.81 holds for a winding S ». And a new target, T-loc-quasilinear-no-ughd-closed: S = {y = 0}, statement « no UGHD » with nothing cited, existence of a GHD apart."
+  }
+ ],
+ "mark": "No mark. In the literal reading a mark could be defended, but the badge would tell the authors that their conjecture is settled. Mark after the closed case, or on the author's ruling.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "# ERS, Conjecture 4.81: initial data for which there is no unique globally hyperbolic development\n",
+   "new": "# ERS, Conjecture 4.81 read literally: data on a winding hypersurface with no unique globally hyperbolic development\n",
+   "severity": "major",
+   "what": "The title names the reading."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "* **`ers_conjecture_4_81`: the conjecture is true, on `ℝ^{d+1}` for every `d ≥ 1`.** The equation",
+   "new": "**The reading.** `S` is any connected embedded spacelike hypersurface, as `:814` says: not a closed subset, and nothing like achronal. In every example here `S` winds round\nand is not closed. That `S` winding round destroys uniqueness is the authors' own remark, for the linear wave equation (`:930`), and their Figure 16 draws a straight `S`. So this\nsettles the printed sentence and **not the scenario of `:1082`**: whether there is an example with a closed `S`, `{x⁰ = 0}` for instance, is not answered here.\n\n* **`ers_conjecture_4_81`: the printed sentence holds in this reading, on `ℝ^{d+1}` for every `d ≥ 1`.** The equation",
+   "severity": "major",
+   "what": "« The conjecture is true » without the reading claims more than the authors can be taken to mean."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "`S` is bounded, and the data are those of a solution on a neighbourhood of the closure\n  of `S`; so neither an end of `S` nor a singularity of the data is the cause. **In every",
+   "new": "`S` is bounded, and the data are those of a solution on a neighbourhood of the closure\n  of `S`; so no singularity of the data is the cause. The winding of `S` is, and `S` has an edge. **In every",
+   "severity": "major",
+   "what": "The edge cannot be dismissed: by the REPORT's own hand argument the mechanism is impossible for a closed connected S."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "The mechanism is that of `:1082`: the images of the bands `]-δ, 4 - δ[`, `δ → 0`, are an infinite family of GHDs that turn once round the origin (round a\ncodimension-two plane if `d > 1`) and come back to `S`, arbitrarily near.\n",
+   "new": "The mechanism. As in the authors' scenario (`:1082`), the images of the bands `]-δ, 4 - δ[`, `δ → 0`, are an infinite family of GHDs that come back arbitrarily near `S`. It differs\nfrom their Figure 16: there `S` is straight, and a domain bends round and comes back to `S` from the side it left. Here it is `S` that turns round the origin (round a codimension-two\nplane if `d > 1`): a development goes from one turn of `S` to the next, a third of a turn of angle, and arrives from the past side. That is the picture of `:930`.\n",
+   "severity": "major",
+   "what": "The bands do not turn once round the origin: along x = const the angle grows by 4π/6. S turns by 480 degrees between the two parameters. The mechanism is the one of :930, not of Figure 16."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "takes itself data on relatively compact open pieces `S_p` of a hypersurface (`:1012`). For a closed `S` nothing is proved here.",
+   "new": "takes itself data on relatively compact open pieces `S_p` of a hypersurface (`:843`, `:1012`), and on a hypersurface that winds round in `ℝ × (B_2 ∖ B_1)` (`:930`). Against the reading: `:930` calls\n  for assumptions on `S` like achronality, and Theorem 4.79, whose analogue the conjecture is about, has an m-acausal `S`. For a closed `S` nothing is proved here.",
+   "severity": "major",
+   "what": "The evidence both ways."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "/-- **Conjecture 4.81, in the plane, with the data of the logarithmic spiral**: `g` depends on `u` only. -/",
+   "new": "/-- **Conjecture 4.81 read literally, in the plane, with the data of the logarithmic spiral**, which is not closed: `g` depends on `u` only. -/",
+   "severity": "minor",
+   "what": "The reading."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "/-- **Conjecture 4.81 on `ℝ^{d+1}`, `d ≥ 1`, with the properties of the equation and of the data.** -/",
+   "new": "/-- **Conjecture 4.81 read literally, on `ℝ^{d+1}`, `d ≥ 1`, with the properties of the equation and of the data.** `S` winds round and is not closed. -/",
+   "severity": "minor",
+   "what": "The reading."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "/-- **ERS, Conjecture 4.81** (`ghd_02_19.tex:1077–1081`), on `ℝ^{d+1}` for every `d ≥ 1`: there are",
+   "new": "/-- **The printed sentence of ERS, Conjecture 4.81** (`ghd_02_19.tex:1077–1081`), on `ℝ^{d+1}` for every `d ≥ 1`, **a hypersurface not being asked to be closed** (in the proof it winds round\nand is not closed; the statement does not say so). There are",
+   "severity": "major",
+   "what": "A reader of the theorem alone must see the reading."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+   "old": "that have a\nglobally hyperbolic development and no unique globally hyperbolic development. -/",
+   "new": "that have a\nglobally hyperbolic development and no unique globally hyperbolic development. The scenario of the authors' Figure 16, with a straight `S`, is not settled by it. -/",
+   "severity": "major",
+   "what": "The same."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Plane.lean",
+   "old": "spiral `exp ((π/6) (1 + 2i) x)`; the angle on",
+   "new": "spiral `exp ((π/6) (1 + 2i) x)`, connected and embedded but **not closed in the plane**, a reading of « hypersurface » (`LorentzScaffold.NoUGHD`); the angle on",
+   "severity": "major",
+   "what": "The reading, at once."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Plane.lean",
+   "old": "/-- **Conjecture 4.81 for the spiral**: no globally",
+   "new": "/-- **The printed sentence of Conjecture 4.81 for the spiral**, an `S` that is not closed: no globally",
+   "severity": "minor",
+   "what": "The reading."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd/REPORT.json",
+   "old": "\"status\": \"closed\",\n   \"marked\": false,",
+   "new": "\"status\": \"partial\",\n   \"marked\": false,",
+   "severity": "major",
+   "what": "The row is not closed: the printed sentence is proved in a literal reading that the authors may find too weak (:930, Figure 16)."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd/REPORT.json",
+   "old": "In every example here S is not closed.",
+   "new": "In every example here S winds round and is not closed. Also in support: :930 takes itself a hypersurface that winds round in R x (B_2 minus B_1). Against: the same passage gives that example, for the linear wave equation, as the reason to ask an assumption like achronality; Figure 16 has a straight S; Theorem 4.79 has an m-acausal S.",
+   "severity": "major",
+   "what": "The decisive passage :930 was not found."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd/REPORT.json",
+   "old": "Conjecture 4.81 is true as printed (:1080), in every dimension d >= 1.",
+   "new": "The printed sentence of Conjecture 4.81 (:1080) holds in every dimension d >= 1, S being any connected embedded spacelike hypersurface. The authors' scenario (:1082, Figure 16), with a straight S, is not settled.",
+   "severity": "major",
+   "what": "Overstated."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd/REPORT.json",
+   "old": "This is not the cause: in exists_data_no_ughd S is bounded and the data are smooth up to and across its edge.",
+   "new": "The unbounded du is not the cause: in exists_data_no_ughd S is bounded and the data are smooth up to and across its edge. The winding of S is the cause, as in the authors' example of :930.",
+   "severity": "major",
+   "what": "« Not the cause » is true of the singularity, not of the shape of S."
+  }
+ ],
+ "graduation": {
+  "notes": "After the edits and a clean second audit. Replacements apply to the files before the move, in order, after the edits. The row stays unmarked. curation.toml: no decls, so that no badge changes; restate and ledger as usual. Move scaffold/LorentzScaffold/NoUGHD.lean and NoUGHD/ to Lorentz/. Whether the module goes on the public mirror is in the question.",
+  "replacements": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+    "old": "import LorentzScaffold.NoUGHD.Dimension",
+    "new": "import Lorentz.NoUGHD.Dimension"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD.lean",
+    "old": "(`LorentzScaffold.NoUGHD.Coil`)",
+    "new": "(`Lorentz.NoUGHD.Coil`)"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Plane.lean",
+    "old": "(`LorentzScaffold.NoUGHD`)",
+    "new": "(`Lorentz.NoUGHD`)"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Conformal.lean",
+    "old": "`LorentzScaffold.NoUGHD.Dimension`",
+    "new": "`Lorentz.NoUGHD.Dimension`"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Coil.lean",
+    "old": "import LorentzScaffold.NoUGHD.Conformal",
+    "new": "import Lorentz.NoUGHD.Conformal"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Coil.lean",
+    "old": "import LorentzScaffold.NoUGHD.Plane",
+    "new": "import Lorentz.NoUGHD.Plane"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Coil.lean",
+    "old": "`LorentzScaffold.NoUGHD.Dimension`",
+    "new": "`Lorentz.NoUGHD.Dimension`"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Dimension.lean",
+    "old": "import LorentzScaffold.NoUGHD.Coil",
+    "new": "import Lorentz.NoUGHD.Coil"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHD/Dimension.lean",
+    "old": "`LorentzScaffold.NoUGHD.Coil`",
+    "new": "`Lorentz.NoUGHD.Coil`"
+   },
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.QuasilinearUniqueness.Examples\n",
+    "new": "import Lorentz.QuasilinearUniqueness.Examples\nimport Lorentz.NoUGHD\n"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "that differ on their overlap |\n",
+    "new": "that differ on their overlap |\n| `Lorentz.NoUGHD`, `.*` | ERS 1802.03020, the printed sentence of Conjecture 4.81 for an `S` that winds round and is not closed (unmarked): a quasilinear wave equation and data on `ℝ^{d+1}`, `d ≥ 1`, with a globally hyperbolic development and no unique one (`WaveData.IsUniqueGHD`). The authors' scenario, a straight `S` (their Figure 16), is not settled by it; that a winding `S` destroys uniqueness is their remark (`:930`). A domain of dependence of Minkowski space with a conformal metric is globally hyperbolic (`confTime_depSlab`) |\n"
+   },
+   {
+    "file": "lean-lorentz/docs/DESIGN.md",
+    "old": "The theorem is for one real unknown, so it says nothing on the vacuum equations.\n",
+    "new": "The theorem is for one real unknown, so it says nothing on the vacuum equations.\n\nA UGHD of ERS (`ghd_02_19.tex:1053`) is `Quasilinear.WaveData.IsUniqueGHD`, for any equation; `IsUGHD` is its case on `ℝ × X`. `WaveData` does not ask `S` to be closed or\nachronal. A negative statement on developments must say what its `S` is: for an `S` that winds round, uniqueness already fails for the linear wave equation (ERS `:930`), and\n`Lorentz/NoUGHD.lean` (Conjecture 4.81 read literally) is of that kind.\n"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "The conjecture has an example in\n#   the package (argued, not compiled; T-loc-quasilinear-no-ughd).",
+    "new": "The conjecture has in\n#   the package an example with an S that winds round and is not closed (Lorentz.Quasilinear.ers_conjecture_4_81, unmarked; T-loc-quasilinear-no-ughd)."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "Layer 3, by hand and not compiled: the equation and data of Lorentz.Quasilinear.spiral_instance_corollary_4_68, whose GHDs on the bands ]-δ, 4 - δ[ come back to S from the other side as δ tends to 0, with another value of the angle; so every GHD disagrees with one of them near S. T-loc-quasilinear-no-ughd.",
+    "new": "Layer 3, in Lean and unmarked (T-loc-quasilinear-no-ughd): Lorentz.Quasilinear.ers_conjecture_4_81, the printed sentence for an S that winds round and is not closed; the GHDs on the bands ]-δ, 4 - δ[ come back to S from the past side as δ tends to 0, with another value of the angle. The paper gives such an S itself as a cause of non-uniqueness, for the linear wave equation (:930); its scenario (:1082, Figure 16) has a straight S and is not settled in Lean."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "notes = \"A conjecture of the authors (l.1078); open by nature, not a gap of the paper.\"",
+    "new": "notes = \"A conjecture of the authors (l.1078), not a gap of the paper. Unmarked: Lorentz.Quasilinear.ers_conjecture_4_81 (lean-lorentz, T-loc-quasilinear-no-ughd; AUDIT-1) proves the printed sentence for a connected embedded spacelike S that winds round and is not closed, a reading that l.814 allows and l.930 uses, but in which the failure comes from S, as the authors say there. Their scenario (l.1082, Figure 16), with a straight S, is not settled in Lean. The reading is a question for the author.\""
+   }
+  ],
+  "append": [
+   {
+    "file": "lean-lorentz/kb/INDEX.md",
+    "line": "| [0046](entries/0046-no-ughd-and-the-hypersurface.md) | pattern | No UGHD: what an example proves depends on its hypersurface |"
+   }
+  ]
+ },
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0046-no-ughd-and-the-hypersurface.md",
+   "content": "---\nid: 0046\ntitle: \"No UGHD: what an example proves depends on its hypersurface\"\nkind: pattern\ncreated: 2026-12-23\n---\n\nERS 1802.03020, Conjecture 4.81; `Lorentz/NoUGHD.lean`.\n\n\n- `WaveData.IsUniqueGHD` is the UGHD of ERS `:1053` for any equation; `IsUGHD` is its case on `ℝ × X`.\n- To refute every UGHD use little of it: `S ⊆ U`, `u = f₀` on `S`, continuity at one point of `S`. Then find GHDs that come back arbitrarily near that point with another value: `spiralData_exists_ne`.\n- A domain of dependence as a GHD: `depSlab O a b` with a metric conformal to Minkowski's, `confTime_depSlab`. To pass to `d + 1` dimensions choose `g(u, du)` so that the solution metric is conformally flat; for `F = 0` a conformal factor is free.\n- Pitfall, the hypersurface. Before saying that a conjecture is settled, ask whether the failure comes from the equation or from `S`. `WaveData` allows an `S` that winds round; for such an `S` uniqueness fails even for the linear wave equation, as the authors say (`:930`). The spiral is of that kind. Read the whole paper for the word « hypersurface », and look at the figure.\n- By hand, not compiled: for `d = 2`, `□u = 0`, `u = θ`, `S = {t = θ/10, 1 < r < 3}`: the angle on `{-δ < t - θ/10 < π/5 - δ}` in the domain of dependence (on the universal cover) gives GHDs that no UGHD survives.\n- By hand, not compiled: the straight `S = {y = 0}` in the plane, for `g(u)(v, w) = Re (e^{-2iu} v w)`. See `campaign/T-loc-quasilinear-no-ughd/AUDIT-1.json`. A candidate UGHD is itself a GHD of the data, so no local existence theorem is needed to refute it: take the thin piece near `S` from the candidate.\n- Elaboration: `contDiff_spiralG.comp` with a constant second argument times out, as `spiralG` ignores that argument; prove smoothness in the first variable alone (`contDiff_spiralG_zero`).\n"
+  }
+ ],
+ "proposed_question": "ERS 1802.03020, Conjecture 4.81 (`ersconj:ConUni`, ghd_02_19.tex:1078–1081): the paper asks of S only « a connected hypersurface » (l.814). In Lean (Lorentz.Quasilinear.ers_conjecture_4_81) the printed sentence is proved for every d ≥ 1 with an S that winds round and is not closed. For: l.843 and l.1012 take open pieces of S, l.930 an S that winds round in a shell. Against: l.930 gives that S, for the linear wave equation, as a reason to assume more on S, and Figure 16 has a straight S. (a) Does the row stay unmarked and partial until an example with a closed S, {y = 0} in the plane, is in Lean (recommended; a hand proof is in AUDIT-1 of T-loc-quasilinear-no-ughd)? (b) Or is the literal sentence the form of record? (c) Are the authors told now, or after the closed case; and does the public mirror carry the present module before that?",
+ "for_the_author": "Proved in Lean, nothing cited: the printed sentence of Conjecture 4.81, for every d ≥ 1, with an S that winds round and is not closed. Not proved: the scenario the authors draw (Figure 16), with a straight S. They say themselves (l.930) that a winding S breaks uniqueness, even for the linear wave equation; they would probably find this too weak. Do not announce the conjecture as settled. Better news: with S = {y = 0} in the plane there is a short proof by hand, matching Figure 16. I checked it; it is neither compiled nor read by anyone else. It needs no local existence theorem. To decide: (1) the row stays unmarked until that case is in Lean (I recommend it); (2) then write to the authors, before any publication; (3) keep this module off the public mirror, or publish it with the corrected wording only."
+}

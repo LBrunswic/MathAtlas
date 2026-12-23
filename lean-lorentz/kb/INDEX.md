@@ -51,4 +51,5 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0043](entries/0043-one-timelike-curve-and-achronal-surfaces.md) | pattern | Arguments with one timelike curve, and an achronal surface that is not acausal |
 | [0044](entries/0044-local-uniqueness-and-the-printed-uniqueness-theorems.md) | pattern | Local uniqueness in a region, the printed uniqueness theorems, and two developments that differ |
 | [0045](entries/0045-the-born-infeld-scalar.md) | pattern | The Born–Infeld scalar in 1+1 dimensions: the hodograph map and its solutions |
+| [0046](entries/0046-no-ughd-and-the-hypersurface.md) | pattern | No UGHD: explicit developments from a conformal map, and what an example proves |
 | [0047](entries/0047-uniqueness-for-first-order-systems.md) | pattern | Uniqueness for first order systems: symmetric hyperbolic, with transport equations, Maxwell-like |

@@ -40,6 +40,8 @@ import Lorentz.SubluminalUniqueness
 import Lorentz.QuasilinearLocal
 import Lorentz.QuasilinearUniqueness
 import Lorentz.QuasilinearUniqueness.Examples
+import Lorentz.NoUGHD
+import Lorentz.NoUGHDLine
 import Lorentz.VacuumGeometry
 import Lorentz.Ricci
 import Lorentz.SecondFundamentalForm

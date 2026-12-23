@@ -186,6 +186,10 @@ local equation of `S` (`exists_slice_function`), then their union; no domain of 
 `Causal.Causality.exists_cauchy_slice_future`; no domain of dependence. In a region `L` that does not contain `S`, first pass to the
 causally convex open set where `S ∩ L` is the Cauchy surface (`Causal.Causality.exists_regionOn`). The theorem is for one real unknown, so it says nothing on the vacuum equations.
 
+A UGHD of ERS (`ghd_02_19.tex:1053`) is `Quasilinear.WaveData.IsUniqueGHD`, for any equation; `IsUGHD` is its case on `ℝ × X`. `WaveData` does not ask `S` to be closed or
+achronal, so a negative statement on developments must say what its `S` is: for an `S` that winds round, uniqueness fails already for the linear wave equation (ERS `:930`).
+`Lorentz/NoUGHD.lean` is of that kind; `Lorentz/NoUGHDLine.lean`, with `S` a closed straight line in the plane, is the scenario of Conjecture 4.81.
+
 For first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on
 `{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product
 and no basis is fixed. It is meant for the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like

@@ -1,0 +1,136 @@
+{
+ "target": "T-loc-quasilinear-no-ughd-closed",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_summary": "No error found in the proof. The Lean statement is ERS's sentence for d = 1 with S = {y = 0}. The findings are docstring and REPORT wording, one gap in a side remark that is not compiled, and a roadmap title that describes another example.",
+ "labels": [
+  {
+   "label": "ersconj:ConUni",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial. Clause by clause equal to :808-814, :1053, :1080 with d = 1; a GHD exists is added. d is the only restriction."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on NoUGHDLine, NoUGHDLine/Equation, NoUGHDLine/Development, NoUGHD/Plane: exit 0, no output. Probe.lean, 8 declarations, and isSolution_iff_coordinates, isTimelikeCauchyOn_iff: propext, Classical.choice, Quot.sound. No lake build, as ordered; the oleans of the four modules are those of the closer's build. No local instance, macro, axiom or sorry in the four files; the final theorem has no hypothesis. The Lean edits below were compiled on copies: exit 0."
+ },
+ "checks": {
+  "1_equation": "In (x, y) the matrix of g(u) is [[cos 2u, sin 2u], [sin 2u, -cos 2u]] (checked in Lean by a probe, since deleted): symmetric, smooth, determinant -1 for every u, hence Lorentzian. It is its own inverse, so g_{μν} and g^{μν} have the same components here and no confusion between them can matter; formTrace uses the inverse (isSolution_iff_coordinates). The equation is cos 2u (u_xx - u_yy) + 2 sin 2u u_xy = 4 sin 2u (u_x² - u_y²) - 8 cos 2u u_x u_y. F is a smooth function of (u, du), quadratic in du, F(u, 0) = 0. (4.61) asks only that F be smooth with F(0,0) = 0 (:812; :98 the same without the second condition): allowed.",
+  "2_solution": "H = log cosh ζ as a function of z = sinh ζ: H' = z/(1+z²), H'' + 2H'² = 1/(1+z²), e^{2iu} = (1+z²)/|1+z²|, so Im((H'' + 2H'²)e^{2iu}) = 0; trace of Im(H'' v w) is 2 Im(H'' e^{2iu}) and F = -4 Im(H'² e^{2iu}). Recomputed by hand. cosh is in the slit plane: for θ < π/2 its real part is positive, for θ ≥ π/2 one has s > 0 and its imaginary part is positive; so the principal argument is smooth. sinh ζ = sinh ζ' iff ζ' = ζ + 2πik or ζ' = iπ - ζ + 2πik; the first is excluded by the width < 2π, the second by h(s) + h(-s) = π and strict inequality. On θ = 0: u = 0, H' real, du = x/(1+x²) dy for every δ, one WaveData. S is the image of θ = 0, all of the real line, embedded, closed, g(0) = dx² - dy² positive on it.",
+  "3_global_hyperbolicity": "g(u) pulls back to |cosh ζ|²(ds² - dθ²). -π/2 < θ < h(s), h 1-Lipschitz: on a causal diamond between two points of the region θ is above the lower point's, and h(s) - θ does not increase to the future; so the region is causally convex in the Minkowski plane, both edges. Causality and compact diamonds pass to it. {θ = 0} lies in the region and is Cauchy in the plane; an inextendible curve of the region meets it: to the past θ decreases to 0 before the edge -π/2, to the future from θ < 0 it reaches 0 < δ ≤ h. Once, as θ is strictly monotone. Both time directions are in the definition (no future and no past end point). The conformal factor is positive on the region (cosh ≠ 0). The transport to the plane domain is by an injective isometry onto it. isTimelikeCauchyOn_iff turns ETT's Cauchy surface into the printed one.",
+  "4_ughd_and_final_argument": "IsUniqueGHD is :1053 word for word, for every open U', every u'. Of an arbitrary GHD u₁ the proof uses S ⊆ U₁, u₁ = 0 on S, and continuity at (-sinh s, 0), s > π/2. The point z = sinh(s + i(π - η)) = (-sinh s cos η, cosh s sin η) tends to it as η → 0; δ = η/2; z is in the region's image since π - η < π - δ = h_δ(s), for s ≥ π/2 - δ. There u₁(z) < 1 and u(z) = arg(negative + i positive) > π/2. η is chosen after u₁, δ after η: right order of quantifiers. No circularity, no local uniqueness used.",
+  "4_consistency": "With the paper's theorems: Theorem 4.64 is respected, the intersection of two domains being disconnected; the unique MGHD theorem (:1031) does not apply, no vector being timelike for all g(u); the one-sided boundary criterion (:1100) does not apply, each domain lying on both sides of its boundary. No contradiction.",
+  "5_theorems": "line_family, line_not_uniquely_defined, lineData_no_ughd, ers_conjecture_4_81_line say what is claimed. The last one displays S = {Im z = 0}, closed, connected; F ≠ 0 is visible in lineData_no_ughd only and disclosed in SCOPE.",
+  "numerics": "70 digits. 150 random points of random regions (δ in ]0.001, 1.57[, |s| < 4), u computed from z by Newton inversion, derivatives by finite differences, matrix inverse explicit: relative residual of the equation about 1e-28; replacing F by 0 or by -F gives residuals of order 1, so the test sees F. det g = -1 to 1e-67; conformal formula to 1e-67; data at 60 points of [-50, 50] to 1e-37. Injectivity and the Lipschitz bound: no violation in 300000 samples. Return points, s = 1.58, 2, 5, η = 0.5, 0.01, 1e-6: u = 2.64 to 3.141592 against 0.",
+  "6_scope": "New files of this target only in the dispatched places; other changes of the tree belong to other loops or to T-loc-quasilinear-no-ughd. Strict library untouched.",
+  "7_hand_proof": "The six steps of the earlier hand proof (F = 0, φ = 1/x) hold, reread independently; the closer's precision of step 4 (Theorem 4.64 for the data restricted to the open interval) is right and needed. N is chosen after δ and z. That proof is not in Lean.",
+  "7_F_zero_by_the_explicit_method": "Right for ζ over all of R; intervals were not treated: see the finding and the edit. The conclusion stands.",
+  "7_d_greater_than_1": "Right by hand. The metric is |cosh ζ|²(ds² - dθ²) + |dw|²: causal curves project to causal curves of the plane, and |dw| ≤ |cosh ζ| dθ is bounded over a compact diamond, so diamonds are compact and {θ = 0} × R^{d-1} is Cauchy. F must be read as a function of du on R^{d+1} through du(e), du(ie). The final argument is unchanged. That the factor is not a function of (u, du) is right: x and 1/x have the same data, 1 + x² differs.",
+  "7_nonzero_F": "No weakness for the sentence as printed: the paper never restricts F beyond (4.61). It is not a cheat either: F is smooth, vanishes with du, and the return comes from the turning of the cones of g(u); for a fixed flat g and this S, any F gives global uniqueness (:959). F cannot be removed by u -> φ(u), which only adds multiples of g^{-1}(du, du), and F is not one. A referee may still ask for F = 0; the hand proof answers, with Theorem 4.75 for existence.",
+  "8_wording": "The scenario is credited to the authors (NoUGHDLine header, REPORT). Checklist and SCOPE are present and true in the main module; « Nothing is cited and nothing assumed » is true. Exceptions are the edits.",
+  "figure_16": "The picture (Conjecture.png) has a straight S, one strand that leaves it, turns by about half a turn and comes down over it, the cones turning with it. The example does this, with cones turning by up to almost π. Difference: in the figure there is an open hole; here the hole is a curve, the domain being the plane without the curve from i to infinity and without {iy : y <= -1}.",
+  "not_checked": "The literature: arXiv 2609.08158 is not in references/, nothing was fetched; its definition B.10 of a unique GHD was not compared."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDLine/Development.lean:16-17",
+   "what": "« the gap to S tends to 0 with δ » over x < 0. False for -sinh(π/2) < x < 0, where the edge θ = π/2 + s does not move for small δ.",
+   "fix": "edit 5; SCOPE in edit 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDLine.lean:19, 21-22, 85-86",
+   "what": "Two unclear sentences on line_family and on subluminal; the docstring of lineData_no_ughd omits one clause.",
+   "fix": "edits 1 to 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-closed/REPORT.json",
+   "what": "The remark that the explicit method gives nothing with F = 0 treats only ζ over all of R. Two interval cases were missed, w = s and w = cos s, both with f onto R. They do not bend back, so the conclusion is right, but the argument was incomplete.",
+   "fix": "edit 8"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-closed/REPORT.json",
+   "what": "The common boundary of strand and thin part is said to exist for |x| large; it is the whole curve from i. The gap sentence as in Development.lean.",
+   "fix": "edits 6, 7, 9"
+  },
+  {
+   "severity": "minor",
+   "where": "programme/roadmap.toml:5097, 5107",
+   "what": "Title and evidence describe F = 0, φ = 1/x and a glued proof, not what is proved. A reader of the roadmap would believe the F = 0 case is in Lean.",
+   "fix": "for the planner: « ERS Conjecture 4.81 for d = 1 with S = {y = 0}: g(u)(v, w) = Re(e^{-2iu} v w), F(u, du) = -8 du(e^{iu}) du(i e^{iu}), u = 0 and du = x/(1+x²) dy on S: a GHD exists and none is a UGHD »"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDLine.lean",
+   "old": "The equation is subluminal and superluminal for no flat Lorentzian metric.\n* `line_family`",
+   "new": "The equation is neither subluminal nor superluminal, for any flat Lorentzian metric.\n* `line_family`",
+   "severity": "minor",
+   "what": "Ambiguous wording."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDLine.lean",
+   "old": "one of them is in `U₁` arbitrarily near\n  that point, above `S`, with another value.",
+   "new": "one of them has, at a point of `U₁` and of its own domain,\n  above `S` and arbitrarily near `(x, 0)`, a value different from that of `u₁`.",
+   "severity": "minor",
+   "what": "The sentence did not say what the theorem says."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDLine.lean",
+   "old": "There is a GHD, and no GHD is a UGHD. -/\ntheorem lineData_no_ughd",
+   "new": "The equation is neither subluminal nor superluminal, for any flat Lorentzian metric.\nThere is a GHD, and no GHD is a UGHD. -/\ntheorem lineData_no_ughd",
+   "severity": "minor",
+   "what": "The fourth clause of the theorem was missing from its docstring."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDLine.lean",
+   "old": "an example with `F = 0` and a closed `S` is not here.",
+   "new": "an example with `F = 0` and a closed `S` is not here.\n* The family comes back near `(x, 0)` for `x < -sinh (π/2)` only: that is what is proved, and in these domains it does not come back near the points with `-sinh (π/2) < x < 0`.",
+   "severity": "minor",
+   "what": "Where the family returns belongs in SCOPE."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDLine/Development.lean",
+   "old": "contains `S`; the gap to `S` tends to 0 with `δ` (`lineData_exists_ne`).",
+   "new": "contains `S`. At each `x < -sinh (π/2)` the distance from `S` to the part that comes down tends to 0 with `δ` (`lineData_exists_ne`); for `-sinh (π/2) < x < 0` it does not.",
+   "severity": "minor",
+   "what": "As written the claim is for all x < 0. For -sinh(π/2) < x < 0 the common edge is the image of θ = π/2 + s for all small δ, at a fixed height."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-closed/REPORT.json",
+   "old": "with a gap that closes as delta tends to 0.",
+   "new": "at a distance from S that tends to 0 with delta at each x < -sinh(pi/2).",
+   "severity": "minor",
+   "what": "The same."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-closed/REPORT.json",
+   "old": "so the strand and the thin part have a common boundary for |x| large.",
+   "new": "so the strand and the thin part have a common boundary, one curve from the point i to infinity over x < 0, and the domain lies on both sides of it.",
+   "severity": "minor",
+   "what": "h(s) + h(-s) = π for every s, so the edge is common everywhere, not only for |x| large. The domain is the plane without this curve and without {iy : y <= -1}."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-closed/REPORT.json",
+   "old": "the image f(R) is all of R only for w constant. So this explicit method",
+   "new": "the image f(R) is all of R only for w constant. If zeta runs over an interval only, up to affine changes there are two more cases with f onto R: w = s on ]0, oo[ (u = -y) and w = cos s on ]-pi/2, pi/2[ (u = -arg cos zeta); in the domain of dependence of the interval |u| < pi/4 and |u| < pi/2, so nothing bends back. So this explicit method",
+   "severity": "minor",
+   "what": "The argument assumed w > 0 on all of R; intervals were not treated. The conclusion survives."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-closed/REPORT.json",
+   "old": "points x > sinh(pi/2) or |x| <= sinh(pi/2) in the statement on arbitrarily near points",
+   "new": "points x > sinh(pi/2) in the statement on arbitrarily near points (by hand they follow from the symmetry u(x,y) -> -u(-x,y) of the equation and the data), and points |x| <= sinh(pi/2)",
+   "severity": "minor",
+   "what": "The first half follows by a reflection."
+  }
+ ],
+ "assessment": "What is proved, in Lean and with nothing cited: there is an equation of the form (4.61) in R^{1+1}, g smooth and Lorentzian for all values, F smooth with F(0,0) = 0, and smooth data on the closed straight line S = {x⁰ = 0}, spacelike, such that a globally hyperbolic development exists and none is unique in the sense of :1053; moreover in every neighbourhood of S two developments differ. This is the printed sentence of Conjecture 4.81 for d = 1, and it realises the authors' scenario: an explicit infinite family of developments, straight S, bending round and approaching S. It removes the objection made to the spiral, that S and not the equation was at fault. I tried to refute it and could not; the example is elementary enough to be checked by hand on one page. What a referee could still ask: (a) d > 1, if the conjecture is read for every d; a product with R^{d-1} does it by hand, not in Lean; (b) F = 0, or an equation of physical or geometric origin; F here is built for the example, which the conjecture allows; (c) whether the effect is stable under perturbation of the data, or holds for data of compact support: not addressed, though a return point depends on a bounded piece of S only; (d) near which points of S uniqueness fails: here only |x| > sinh(π/2), the side x > 0 by reflection and by hand; (e) a domain with a true hole as in Figure 16. None of these touches the sentence as printed. « Conjecture 4.81 is proved » may be said only with « for d = 1, S = {x⁰ = 0} and an F ≠ 0 » in the same sentence, and priority may not be claimed: no literature search was made here.",
+ "recommendation_on_the_mark": "No mark now; the row stays partial. The statement would support one if the author rules that the existential sentence with d unspecified is settled by d = 1: Lean is then at least the paper. Before that: apply the edits, a clean second audit by another reader, and the author's ruling. The product with R^{d-1} in Lean would remove the question of d, and is the next step I recommend. Nothing is said outside before the author decides."
+}
