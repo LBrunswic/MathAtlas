@@ -11451,3 +11451,216 @@ decided:
   injective off the poles, that is, if two directions of one period differ by a power of `B_ζ`.
 - **§ 4:** `HSRegionFrontier.lean` and `HSPhotonSides.lean` compiled, with `HS²` as instance. The second
   is *refuted* by an apex of degree `2` with points of two de Sitter regions in every neighbourhood.
+
+## N63 (2026-12-23) — after `HSHyphypNonPositive`, `HSPosposClosedLeaves`, `AdSBTZSingular`, `HSRegionFrontier` and `HSPhotonSides`: the implication to `bbsthm:thierry` needs two lemmas, the connected graph of regions and the filled annulus, and gives case (4) with exactly one hole of each sign; `bbscor:Lclosed` does not need Poincaré–Bendixson, causality and the second isotropic foliation replace it; `bbsrem:pospos` read clause by clause; the tachyon's two lines have one sign, so l.1233 and l.1235 are not both true in either convention; a general `c` costs one isometry
+
+*The planner's entry (plan of 2026-12-23, BBS, fifty-sixth). Ready: the new targets
+T-bbs-region-graph, T-bbs-annulus-fill, T-bbs-leaf-not-trapped, T-bbs-pospos-leaf-closure, and
+T-bbs-pospos-normalisation, T-bbs-pospos-single-completed (refined). Planned: T-bbs-thierry-assembly
+and T-bbs-ads-tachyon-line (refined), and the new T-bbs-leaf-ends-regular, T-bbs-ads-tachyon-space,
+T-bbs-ads-tachyon-singular, T-bbs-ads-general-geodesic, T-bbs-ads-general-btz, T-bbs-ads-btz-metric.
+**[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex` (line breaks of the source dropped); **[l]**
+quotes or names a strict declaration of lean-gx at the hub's `HEAD` 1b58a0c4. **[r]** is the
+planner's reasoning; nothing here is compiled. OQ-175, OQ-176, OQ-179 and the sign of the « negative
+way » (l.2169) are untouched. No earlier entry is edited; § 1 completes N62 § 4, § 2 corrects N62 § 2,
+§ 4 corrects N62 § 4 and N25 § 3.*
+
+### Sources
+
+- [p] l.2215–2217: « If the future hyperbolic region and the past hyperbolic region is not empty,
+  there must be a de Sitter annulus connecting one past hyperbolic component to a future hyperbolic
+  component. By Proposition \ref{pro.hyphyp} these hyperbolic components are disks »
+- [p] l.2221–2222: « Hence, the closure of each de Sitter component is a closed disk. It follows that
+  there is only one past hyperbolic component »
+- [p] l.2044: « By assumption, $T$ contains no CCC. Hence, according to Poincar\'e-Bendixson Theorem: »
+- [p] l.2166: « Then $L$ accumulates in the future to a point $y$ in the future boundary component. »
+- [p] l.1221–1223: « glue $P_1$ to $P_2$ by a hyperbolic isometry of $\uAdS_3$ fixing every point in
+  $c$ and $c_+$. »
+- [p] l.1235: « On the other hand, a similar reasoning shows that the space-like singular line $c_+$
+  is \textit{negative}. »
+- [l] `GX/BBS/HSCheminsing.lean` l.414–416, docstring of `IsWedgeLink.spacelike`: « a wedge with no
+  direction fixed by `h` and a time-like end gives a space-like singularity of degree `2` which is
+  **negative** in the library's convention ».
+- [l] `GX/BBS/HSPosposLeafEvery.lean`, SCOPE (d): « Not here. That a leaf has no other accumulation
+  point ».
+- [l] `GX/BBS/HSTorusModel.lean`, checklist, row « isometric to the region `T′ = W/⟨γ₀⟩` »: « the
+  isometry with an abstract `T′` is not stated ».
+
+### Outcome
+
+**§ 1. `bbsthm:thierry` from its three inputs [r].** `A` is a compact connected singular HS-surface
+without photon of degree `≥ 4`. The inputs, as predicates on `A`:
+
+- `DSShapes` (I1): each de Sitter region is an open annulus with no BTZ-like point, an open disc with
+  exactly one, or the whole surface with exactly two.
+- `HyphypHolds` (I2): for `T`, `H` adjacent along `C`, `H̄` is an open disc or `HyphypConcl A T C`.
+- `DSEnds` (I3): each de Sitter region `T` contains a point of type `.btzPast` or has a frontier photon
+  in `bdPart A false`, and contains a point of type `.btzFuture` or has a frontier photon in
+  `bdPart A true`. An extreme BTZ-like point of sign `b` is in `bdPart A b` (`extremeBTZ_germ`), so it
+  is covered.
+
+*The argument, checked.*
+1. *Frontiers.* An annular `T` has frontier `C ⊔ C'`, two components of the photon part, each an
+   isolated extreme BTZ-like point or a component of the non-isolated photons (`annulus_frontier`,
+   `isolated_photon_sides`). A disc `T` has one such component (`IsRegion.disk`,
+   `component_subset_closure`). ✓
+2. *Two circles.* Let both ends of an annular `T` be non-isolated. `component_sides` gives signs
+   `b`, `b'` and hyperbolic sides `H`, `H'`. (I3), with no BTZ-like point in `T`, gives `b ≠ b'`. In
+   (I2) the second alternative is excluded, `C'` not being a point; the first by
+   `not_isOpenDisk_of_isOpenAnnulus`. So `H̄`, `H̄'` are discs with frontiers `C`, `C'`
+   (`frontier_hypCompletion_disk_eq`). ✓, but `IsAdjacentAlong` asks for `C ≃ₜ Circle`: this is
+   `photonPart_global`, under `CompactOneManifoldInput` (DEC-295). N62 did not list that hypothesis.
+3. *Nothing else.* `{T, H, H'}` is closed under adjacency, so it is every region: T-bbs-region-graph.
+   Case (1), for `H̄`. ✓
+4. *Otherwise* each de Sitter region has at most one circle in its frontier. If one has none, it is
+   `M` up to its BTZ-like ends: case (4). By (I1) it then has exactly two ends, BTZ-like points inside
+   or extreme ones in the frontier, and (I3) makes one past and one future. ✓
+5. *If each has exactly one circle*, the family `{H} ∪ {T : T adjacent to H}` is closed under
+   adjacency, so there is one hyperbolic region in all. Each `T` is a disc with one BTZ-like point, or
+   an annulus with one extreme end, `IsHoleRegion` by T-bbs-annulus-fill: case (2). With no de Sitter
+   region at all: case (3). ✓
+
+*What is used.* Not that `Σ` is a sphere, not the CCC clause of `bbsdef:Hcausal`, not positivity.
+Positivity is needed only to have (I2). In the convention of record (I2) is `bbsprop:hyphyp`. In the
+literal reading it does not follow from the printed hypotheses: the surface of
+`hyphyp_statement_of_record` is `IsPositive`, closed, connected and causal, and (I2) fails on it.
+
+*OQ-176.* Step 4 gives exactly one past and one future singularity, extreme or not. So the assembly
+can state the exact form and the inclusive one. Which is the printed one stays the author's.
+
+*Instances of the three predicates.*
+
+| surface | (I1) | (I2) | (I3) | case |
+|---|---|---|---|---|
+| `HS²` | `dS²` an annulus, no singular point | both `H̄` discs | `∂ℍ²₋`, `∂ℍ²₊` | (1) |
+| suspension of a BTZ-like circle | two discs, one BTZ-like point each | `H` an annulus; first alternative, for both discs | the point, and the circle, of the other sign | (2) |
+| suspension of an extreme circle | an annulus | `H̄` a disc | the extreme point, and the circle, of the other sign | (2) |
+| double of a hyperbolic triangle | no de Sitter region | the same | the same | (3) |
+
+`S̄₂` satisfies neither (I2) nor « each `H̄` a disc ». `btz_hyphyp` treats one pair `(T, H)`; the other
+disc is the same statement at the antipodal apex.
+
+**§ 2. `bbsrem:pospos`, clause by clause [r].** « Strict » is in the library's `λ`.
+
+| lines | clause | state |
+|---|---|---|
+| 2162 | positivity is necessary | strict on `S̄₂` (DEC-297); its wording is OQ-179 |
+| 2162–2163 | a regular HS-surface, one annular region of each sign | strict (`hsTorusQuotient_spec`, `hsTorusQuotient_regions_annuli`) |
+| 2163 | « connected to […] by two de Sitter regions » | regions strict; adjacency on the torus **missing** → single-completed (A) |
+| 2163–2164 | « isometric to the region $T' = W/\langle\gamma_{0}\rangle$ » | only by construction, **not stated** → (A) |
+| 2165 | « one of these de Sitter components » | strict (`swap_spec`) |
+| 2165 | a photon `x`, the leaf from it | only `u₀ = baseU` for the conclusions, **missing** → normalisation |
+| 2166 | `L` runs to `y` in the future boundary component | `closure_leafOver` in `HS²`; on the torus **missing** → (A) |
+| 2167 | a parabolic isometry fixing `x` and `y` | the gluing for every `P` fixing `u₀`; the conclusions for `parab λ` only, **missing** → normalisation |
+| 2168 | « positive tachyons » | light-like of degree 2 (finding); sign strict on `S̄₂`, on one surgery **missing** → (B) |
+| 2168–2169 | two CCC, leaves | strict, on the completed surface too |
+| 2169 | « the negative way » | the author's |
+| 2169–2170 | closed leaves destroyed | strict before completion (`compactLeaves_eq_empty`); after it **missing** → (B) |
+| 2170–2171 | « every leaf […] joins the two boundary components » | ends strict (DEC-316); the components as circles **missing** → (B); continuity and one limit point **missing** → leaf-closure |
+| 2171 | the region is causal | strict |
+
+The audit of T-bbs-pospos-closed-leaves had all of these but l.2163–2164's isometry and l.2166. After
+the three targets nothing mathematical is left in the row.
+
+*The normalisation.* `hsTorusF (B_a σ) = hsTorusF σ + 2a`, and on `∂ℍ²₊ ∩ {X > 0}` the function
+`hsTorusF` is injective and onto `ℝ`. So `u₀ = B_a baseU`, `a = hsTorusF u₀ / 2`. The stabiliser of the
+ray `u₀` in `SO₀(1,2)` is the affine group: it contains hyperbolic elements, and `PosposGlue` accepts
+them. The printed « parabolic » must therefore be a hypothesis; it gives
+`B_a⁻¹ P B_a = parab λ`, `λ ≠ 0`. `B_a` commutes with `B_ζ`, and the strips are defined by `hsTorusF`
+and `hsTorusX`, so it induces the isomorphism on both pieces of the gluing. The pair `(B_ζ u₀,
+B_ζ P B_ζ⁻¹)` has the same `λ`: the threshold is a function of the photon of the torus.
+
+**§ 3. The tachyon of l.1218–1237 [r].** The space first: closure `D` with `p ∼ γ₀ p` on `P₁`, which is
+l.1220–1223 as printed. Then one chart along each line, as for `ℬ`, with the other lune: a period of
+the link runs from rapidity `φ₁ + ζ` through the space-like and the opposite time-like directions back
+to rapidity `φ₁`. The singular structure last; it needs the analogue of DEC-317.
+
+*The sign.* Let `g` be the factor of the lifted holonomy `δ² g`. At `c` the removed lune is in the
+future directions, at `c₊` in the past ones. The chart at `c₊` is `−Ξ`, and `−id ∈ G₋₁` preserves both
+orientations. In both cases one period ends on `P₁` and the next begins on `P₂`, one lune further along
+the oriented circle, so `g` moves the time-like directions backwards. A boost moves the future and the
+past time-like directions in the same sense of the circle, hence `g x < x` on both arcs, for both lines.
+(Checked numerically at `φ₁ = 0.3`, `ζ = 1`; it is what `IsWedgeLink.spacelike` says, whose hypothesis
+is one end in `dsFutureDirs ∪ dsPastDirs`.) Thus:
+
+| | literal, `IsPositive` | of record, `IsPositiveGlue` |
+|---|---|---|
+| `c`, printed positive (l.1229, l.1233) | negative | positive |
+| `c₊`, printed negative (l.1235) | negative | positive |
+
+One of the two sentences fails in each convention: OQ-179 decides which, not whether. The reason given
+in print, that `L₁` becomes a right extremity at `c₊` (l.1236–1237), would need the glueing to act in
+the opposite sense at `c₊`, but the removed domain is also on the other side. Neither line is in a
+labelled statement.
+
+**§ 4. `bbscor:Lclosed` without Poincaré–Bendixson [r].** N25 § 3 and N62 § 4 take (I3) to wait on a
+theorem absent from the hub. For isotropic foliations causality does its work, because the leaves of
+the other foliation are transversals on which the time order is a causal order.
+
+*Lemma.* `ε² = 1`, `M` Hausdorff. If a non-empty compact set `K` of regular de Sitter points is stable
+under the future `ε`-leaves, `A` has a closed causal curve.
+*Proof.* Take `K₀ ⊆ K` minimal among the non-empty compact stable sets. For `w ∈ K₀` the closure of the
+future half-leaf of `w` is stable (short leaf arcs vary continuously in a chart), so it is `K₀`. Take
+`z ∈ K₀`, `z'` a little later on its `ε`-leaf, and the `(−ε)`-arc `τ` through `z'` in a chart. The
+future half-leaf of `z'` comes near `z`, at `y ≥ z'`, and from `y` meets `τ` at `w ≥ y`, near `z'`.
+- `w = z'`: then `z' ≤ y ≤ z'` along the leaf, `y ≠ z'`: a CCC.
+- `w` before `z'` on `τ`: `z' → y → w` along the `ε`-leaf, then `w → z'` along `τ`: a CCC.
+- `w` after `z'` on `τ`: the future half-leaf of `w` also comes near `z`, hence meets `τ` at `w₂` as
+  near `z'` as wished, so before `w`. Then `w → w₂ → w` is a CCC. ∎
+
+No planarity, no index, no return map. It is consistent with the torus of l.2162, whose closed leaves
+are such sets `K`, and with an irrational foliation, whose returns are on both sides of `z'`.
+
+*Consequence.* On a compact causal `Σ` a half-leaf cannot stay in a compact set of regular de Sitter
+points: its closure meets a photon or a singular point. What is left of `bbscor:Lclosed` is local.
+Near a regular photon of `∂ℍ²₊` the future arc of a point ends on the photon circle inside the chart.
+Near one of `∂ℍ²₋` the past arc does; a future half-leaf from `p` that comes back near such a photon
+at `q_n` would have `p` on the short past arc of `q_n`, for each `n`, which is impossible. That gives (I3) for
+a region whose closure has no singular point (T-bbs-leaf-ends-regular). The singular points of l.2050–2052
+need the same two statements at the light-like points of degree 2, the BTZ-like and extreme ones, and
+the passage through a space-like point of degree 2, which `HSIsotropicApexLeaf` describes.
+
+*The shapes (I1).* For `T` without BTZ-like or extreme point, once every leaf has a past end on a circle
+`C`, the map « past end » fibres `T` over `C` with the leaves as fibres. `T` is connected, so there is
+one `C`, and an oriented line bundle over a circle is an annulus. The index formula would not be
+needed there. The regions with a BTZ-like point are the true remainder, and so are the light-like
+points on `C`, where the two structures of l.1923–1926 differ. No target yet: the fibration needs (I3)
+at every singular type first. The regular annulus of the model, `D_I = W/⟨γ₀⟩`, is no test of (I3): it
+has closed leaves, so it is not causal.
+
+*Effect on DEC-215.* Its cited input Poincaré–Bendixson becomes unnecessary for `bbscor:Lclosed` if the
+lemma compiles. DEC-215 is not contradicted; it only names what may be cited.
+
+**§ 5. `bbsrem:open_domain_intersection_future`, a general `c` [r].** Cheap: one element of `G₋₁`.
+Transitivity on the points of `X₋₁`, then `SO₀(1,2)`, the stabiliser of `p₀`, on the unit space-like
+directions; then `exists_adsLift`. The library has no transitivity statement; it is a computation. The
+pointwise stabiliser of `c` is the one-parameter group of boosts of `P^⊥`: `−1` on `P^⊥` fails the
+fourth clause of `kGroup` (it sends future tangent vectors at `p₀` to past ones). The rotation by `π`
+of `(y₁, y₂)` maps `c` to itself and conjugates `B_ζ` to `B_{−ζ}`, which settles `ζ < 0`. After the
+transport the row lacks the metric of [BTZ]. In coordinates `r² = t² − y₂²` and `φ` the rapidity, the
+metric is `−(r² − 1)dτ² + dr²/(r² − 1) + r²dφ²` for `r > 1`, by hand; the comparison needs the source,
+which is not archived.
+
+**§ 6. What is ready, and why not more.** Six closer targets, pairwise independent, in new files.
+T-bbs-ads-tachyon-space and T-bbs-ads-general-geodesic lack no dependency and are written to be
+dispatched; they stay planned so that the wave stays on `bbsthm:thierry` and `bbsrem:pospos`.
+
+**§ 7. Choices for the master or the author.** None for the six ready targets.
+- T-bbs-ads-tachyon-singular: the analogue of DEC-317 for the tachyon spacetime.
+- T-bbs-ads-btz-metric: what « precisely » a static BTZ black hole is read as, `E` having two exteriors
+  and the region between the two singularities.
+- For the author, once § 3 is compiled: the signs of `c` and `c₊`. One of l.1233 and l.1235 is to be
+  corrected, in either answer to OQ-179.
+
+### What would settle this entry
+
+- **§ 1:** `HSRegionGraph.lean` and `AnnulusFill.lean` compiled, then the assembly. *Refuted* by a
+  connected singular HS-surface, no photon of degree `≥ 4`, with a proper family of regions closed
+  under adjacency.
+- **§ 2:** the three files compiled. The normalisation is *refuted* if `B_a` does not map
+  `VPlus ζ baseU (parab λ)` onto `VPlus ζ u₀ P`.
+- **§ 3:** `AdSTachyonLine.lean` compiled for both signs. *Refuted* if the wedge link at `c₊` is
+  `IsPositive`.
+- **§ 4:** `HSLeafNotTrapped.lean` compiled. *Refuted* by a Hausdorff singular HS-surface without CCC
+  that contains a compact set of regular de Sitter points stable under the future `1`-leaves.
+- **§ 5:** `AdSGeneralGeodesic.lean` compiled, with `adsBTZGamma (−1)` conjugate to `adsBTZGamma 1`.

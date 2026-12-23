@@ -2775,3 +2775,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 2ce7bc8d 305b7002 193c324d d8e881f3 (corrections) a2a19790 (OQ-179, DEC-319), ledgers 7d1fbea6
 - wall time: 02:13–03:01; agents in parallel: 3
 - next: plan (BBS, fifty-sixth): no closer target is ready. To refine: T-bbs-thierry-assembly (its dependencies are done), T-bbs-pospos-normalisation, T-bbs-pospos-single-completed, T-bbs-ads-tachyon-line, T-bbs-ads-btz-lines
+
+## 2026-12-23 03:13 · plan (BBS, fifty-sixth)
+- planner: N63. Ready, six closers in lean-gx, pairwise independent: T-bbs-region-graph, T-bbs-annulus-fill (the two lemmas T-bbs-thierry-assembly lacks), T-bbs-leaf-not-trapped (towards bbscor:Lclosed, without Poincaré–Bendixson), T-bbs-pospos-normalisation, T-bbs-pospos-single-completed, T-bbs-pospos-leaf-closure (what bbsrem:pospos lacks, clause table in N63 § 2).
+- Held: T-bbs-thierry-assembly (its two lemmas), T-bbs-leaf-ends-regular, the tachyon targets, T-bbs-ads-general-geodesic (promotable as they are), T-bbs-ads-btz-metric (a planner's).
+- N63 corrects N62: the assembly also needs CompactOneManifoldInput (DEC-295), and bbsrem:pospos lacked two more clauses (l.2163–2164, l.2166).
+- For the author once it is proved (numerical so far): c and c₊ of the tachyon spacetime have the same sign, so l.1233 and l.1235 cannot both hold.
+- gates: roadmap ✓ (no Lean), atlas ✓; the full hub gate was not run
+- next: `wave --owner closer`: region-graph, leaf-not-trapped, annulus-fill
