@@ -26,7 +26,7 @@
        odd part; and write the pushforward ½δ_r + ¼δ_u + ¼δ_ū = ¾ν₃ + ¼δ_r.
    - Result: ‖P|L²₀(T²)‖ ≤ ¾·0.976642 + ¼ = 0.98248, so the two-sided gap is ≥ 0.0175 and
      r(P) < 1.
-   - Variant {(ST)^{±1}, T^{±1}}: ≤ 0.926762 `[D]`.
+   - Variant {(ST)^{±1}, T^{±1}}: ≤ 0.926762 `[D]`. [Withdrawn 2026-12-23: the source's Theorem B.3 is false; see the erratum in notes/pardo2018cone.md.]
    - Floating-point box truncations give 0.9671 / 0.9711 / 0.9725 (lower bounds, uncertified).
 2. **An elementary explicit one-sided gap on T² with any translations.** Take Burger's four-cone lemma
    and Claim 2 from shalom1999bounded's proof of relative (T) for (SL₂(ℤ) ⋉ ℤ², ℤ²), applied on

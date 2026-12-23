@@ -121,7 +121,7 @@ Two changes to the SDP improve accuracy: capping λ ≤ (1−δ)λ₀ and adding
 
 ## Relevance to the questions
 - **(i) Notion.** λ(G,S) is the infimum over representations without invariant vectors of the first nonzero spectral value of π(Δ_S). For uniform symmetric S this is the one-sided bound ⟨Pf, f⟩ ≤ (1 − λ/|S|)‖f‖² on invariant-free representations: the `EGF.HasBGSpectralGap` shape, uniformly in π. The Kazhdan constant follows from it: κ ≥ √(2λ/|S|), one direction only (cited, BHV Rem. 5.4.7). The −1 end of spec(P), ‖P‖ on L²₀ and the spectral radius are not addressed, and only symmetric S is treated.
-- **(ii) Constants.** Certified, effective lower bounds (unnormalised λ; Kazhdan κ):
+- **(ii) Constants.** Effective lower bounds (unnormalised λ; Kazhdan κ). The λ values below are the printed (1−δ)λ₀; the certified bound is this minus prec + 2^m‖r‖₁ (caption of Table 1, quoted above); for SL(3,ℤ) at d = 2 it is 0.279899996 by kaluba2018property §5.1 and Definition 4.8 (corrected 2026-12-23):
   - SL(3,ℤ): λ ≥ 0.27990 (d = 2, κ 0.21599) and 0.54050 (d = 3, κ 0.30014).
   - SL(4,ℤ): λ ≥ 1.31500 (κ 0.33103).
   - SL(5,ℤ): λ ≥ 2.65000 (κ 0.36400).
