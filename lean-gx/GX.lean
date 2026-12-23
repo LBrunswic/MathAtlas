@@ -319,5 +319,6 @@ import GX.Lorentz.ThierryWhiteBlack
 import GX.Lorentz.StaticDomainCauchy
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
+import GX.Lorentz.HSTorusPillowSphere
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

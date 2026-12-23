@@ -1,0 +1,34 @@
+{
+ "target": "T-bbs-hcausal-pillow-sphere",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsdef:Hcausal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial, GX.SingularHSStructure.IsCausal and the strict library untouched. (1) Homeomorphism: pillowHomeo hζ : Pillow ζ ≃ₜ Sph2, for every ζ > 0 and no other hypothesis; Pillow ζ is the space that carries pillow hζ, Sph2 = Metric.sphere (0 : ℝ ⊕ ℂ with the L2 norm) 1. sqA, sqB are total definitions, continuous on Ω including the photons (continuousOn_sq, by gluing on closed sets; sq_I and sq_J cover minkQ = 0); the vector before normalisation is never 0 (vec3_ne_zero with vec_surface); toSphere_eq_iff is an iff with cls, and cls_eq_iff identifies cls with the orbits of ⟨B_ζ, R_π⟩; surjective_toSphere. Independent numerics (own code, not the Lean): invariance under B_ζ, R_π and B_{-ζ}R_π to 3e-10 on 40000 points at ζ = 0.3, 1, 2.7; norm before normalisation ≥ 1; the jump across the photon circles at transverse distance 1e-k is 1.4e-4, 1.4e-10, 1.4e-18 for k = 12, 24, 40; images of 2500 points meet all 144 cells of a grid of the sphere, and near images come only from near orbits. (2) « HS-sphere » is never defined in the paper. l.963-964, l.979-988, l.2176 ask for a singular HS-surface homeomorphic to S²; l.957-964 let every such surface be the link of a point of a singular AdS spacetime. No condition on regions or singular points is added. S has the shape of bbsthm:thierry (1) and satisfies its hypotheses, and those of bbsprop:hyphyp, except causality (regions argued in N61 § 6, not formalized). l.2951 (« causally regular », only elliptic singularities, C_+ elliptic) does not apply to S: C_+ has hyperbolic holonomy. l.565-567 agrees that S is not causal: by bbslem:CTC, e(S) has CCCs near its vertex. The finding is a true one. (3) pillow_sphere_spec states every clause for the single structure pillow hζ; not_forall_sphere_isCausal_of_not_isExcluded carries sphere, compact, connected, IsSingularHSSurface, nonempty sing, both positivities and the exclusion in every local model at either apex. (4) ζ = 1: the four images (1,1,0), (-1,1,0), (1,-1,0), (-1,-1,0) over √2 are concrete and distinct; confirmed numerically."
+  }
+ ],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard"},
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-hcausal-pillow-sphere/REPORT.json labels[0].findings[0]",
+   "what": "The finding meant for the author does not say that the orientation of S (l.949 « oriented surface ») is argued and not formalized; only the hypotheses row and the file's SCOPE (c) do. AUDIT-1 of T-bbs-hcausal-pillow raised the same omission. The mathematics is not in doubt: the atlas of S is SO_0(1,2)-valued, so l.621-623 orients it, and the orientation extends over four points.",
+   "fix": "Append to the finding: « The orientation of S (l.949) is argued, not formalized: its chart changes are in SO_0(1,2) (l.621-623), and it extends over the four points. »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-hcausal-pillow-sphere/REPORT.json labels[0].findings[0] and questions[0]; lean-gx/scaffold/GXScaffold/Lorentz/HSTorusPillowSphere.lean:55-57",
+   "what": "The charitable reading of the sentence is not put to the author. l.1109-1112, just before the definition, restrict attention to HS-surfaces without CCC; inside that restriction the « in other words » holds, trivially for the CCC clause. REPORT cites l.1109-1112 only to say that they do not require a sphere. The refutation is of l.1120 read as a criterion for « a singular HS-surface » to be causal, which is what it prints, so the finding is fair, but the author should see this reading beside it.",
+   "fix": "Add one sentence to the finding (and to SCOPE (a)): under the standing restriction of l.1109-1112 to surfaces without CCC the sentence is true but then says nothing about CCCs; as a criterion on singularity types it is false."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/HSTorusPillowSphere.lean:58-59 (SCOPE (b))",
+   "what": "« The space-time e(S) of l.957-961 is not built here » leaves open the one objection a sceptical author has left, that an HS-sphere should be the link of a point of a singular AdS spacetime (l.963-964). The strict library already answers it in one line: (isSingularHSSurface_pillow hζ).exists_isSingularAdSSpacetime (pillowHomeo hζ), from GX/BBS/LiftExistence.lean:591, gives a lift B of pillow hζ with IsSingularAdSSpacetime (Susp (Pillow ζ)) (B.kSuspStructure (-1)). Checked in a scratch file: it typechecks with standard axioms.",
+   "fix": "Import GX.BBS.LiftExistence, add this corollary and cite it in SCOPE (b) and in the finding; or say in SCOPE (b) that it follows from that theorem."
+  }
+ ]
+}

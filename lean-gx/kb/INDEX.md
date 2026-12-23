@@ -1021,3 +1021,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1016](entries/1016-posposleafcover-dsband-is-posposcausal-r.md) | pattern | PosposLeafCover.dsBand is PosposCausal.region for any u₀ and P |
 | [1017](entries/1017-a-map-out-of-a-glued-chart-structure-is.md) | pattern | A map out of a glued chart structure is an IsIso by isIso_of_eventually_eq |
 | [1018](entries/1018-adsbtzdomain-is-a-def-coe-rewrites-fail.md) | pattern | AdSBTZDomain ζ is a def: coe rewrites fail after a composition typed on adsGeodOpens |
+| [1019](entries/1019-identify-a-compact-quotient-by-one-map-u.md) | pattern | Identify a compact quotient by one map upstairs whose fibres are the orbits |
+| [1020](entries/1020-on-the-pair-sqa-sqb-is-a-boost-invariant.md) | pattern | On Ω the pair (sqA, sqB) is a boost-invariant coordinate continuous across the photons |

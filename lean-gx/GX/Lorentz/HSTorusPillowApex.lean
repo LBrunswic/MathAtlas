@@ -56,8 +56,8 @@ definition (l.1114–1118) and the statement of record, the singular-line form
   `…isSingularHSSurface_hsTorusQuotient` and `GX.hsTorusQuotient_spec`) already refutes it; here `𝒮`
   is not empty and every point of it is a genuine positive singularity. The reading for singular lines, the one of record (DEC-231 (e)),
   is true and proved.
-* **(b) HS-spheres.** That `S ≃ₜ 𝕊²` is T-bbs-hcausal-pillow-sphere; until then nothing is claimed
-  about HS-spheres, the links of points of a singular AdS manifold (l.963–964, l.1109–1112).
+* **(b) HS-spheres.** That `S ≃ₜ 𝕊²`, so that the sentence fails for HS-spheres (l.963–964) too, is
+  `GX.Lorentz.HSTorusPillowSphere`; it is not proved here.
 * **(c)** A closed causal curve is HSCausal's (HSCausal SCOPE (a), (b)); that the loop is
   light-like is not used.
 * **(d) Orientation** (« oriented surface », l.949) is argued, not formalized: every chart change of

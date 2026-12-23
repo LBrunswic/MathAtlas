@@ -48,7 +48,7 @@ singular-line form (DEC-231 (e)), are not touched. 0 `sorry`, standard axioms on
 ## SCOPE (disclosed)
 
 * **(a) The two-element group** is `ℤˣ = {±1}`, `−1` acting by `τ`; `Pillow ζ` is its orbit space.
-* **(b) Not here.** `S ≃ₜ 𝕊²` (T-bbs-hcausal-pillow-sphere); the regions of `S` (one hyperbolic
+* **(b) Not here.** `S ≃ₜ 𝕊²` (`GX.Lorentz.HSTorusPillowSphere`); the regions of `S` (one hyperbolic
   region of each sign and one de Sitter region, N61 § 6 [r]); that `S` is oriented (`l.949`; the
   strict `GX.IsSingularHSSurface` has no orientation field, though every chart change is in
   `SO₀(1,2)`).
