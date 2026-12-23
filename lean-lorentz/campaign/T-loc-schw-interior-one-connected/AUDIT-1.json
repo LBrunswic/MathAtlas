@@ -1,0 +1,140 @@
+{
+ "target": "T-loc-schw-interior-one-connected",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "schwprop:IntFutCon",
+   "faithful": true,
+   "marked_correctly": true,
+   "verdict": "mark",
+   "anchor": "Lorentz.Schwarzschild.interior_isFutureOneConnected",
+   "notes": "(M_int, g_int) for every d >= 3, m > 0, with its orientation by -d/dr (:643-666, T-loc-schw-regions); IsFutureOneConnected is the certified Definition 2.13 (2): any p, q, any two future-directed timelike curves over [0,1] from p to q, a continuous homotopy with fixed ends whose slices are such curves; k = infinity is the paper's piecewise smooth. No hypothesis added, no open question. The print has (M_ext, g_ext); the name « interior », the proof and :1623 leave one reading, already in the binder. The mark was not in the closer's file: edits."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true on the file and on its edited copy; Probe.lean reproduces probe.log"
+ },
+ "checks": {
+  "segments": "-D t'^2 + D^{-1} r'^2 + r^2 phi'^2 < 0 with D < 0 and r' < 0 is |D| t'^2 + r^2 phi'^2 < |D|^{-1} r'^2. Right.",
+  "rate": "On a closed C^1 piece -r' is continuous and positive, so at least some kappa > 0; finitely many pieces (interval_induction), the least kappa. Corners: each side has its own piece. Right.",
+  "clock": "(r(p) - r(s))/(r(p) - r(q)) is a change of time of [0,1]; r(p) > r(q) by the rate. Its inverse is piecewise C^k with a positive rate, since the first is Lipschitz. c is timelike homotopic to c after the change of time. Both curves then have r(s) = r(p) - (r(p) - r(q)) s, so equal r and equal r'.",
+  "convexity": "At equal r and r', the left side is a positive definite quadratic form in (t', phi'), the right side is common. Strict at u = 0 and for u > 0. On common pieces, so the corners of both curves are kept. phi and t run over all of R, so the combination stays in the space.",
+  "sphere": "isFutureOneConnected_of_line, n = d - 1 >= 2; antipodal ends need no care (and do not occur).",
+  "{r < r~}": "Right, and not asked by the Proposition. The paper says (:1517) that it needs no more than this for some r~ > 0; its use at :1623 is for curves of M_int. The restriction is the spacetime of the open subset; r decreases along each slice, so the homotopy stays below r(p) < r~. For r~ <= 0 the set is empty.",
+  "instance": "d = 3, m = 1: |D| = (1+s)/(3-s) in [1/3, 1], |t'| <= 1/4, r' = -1/2: |D| t'^2 <= 1/16 < 1/4 <= |D|^{-1} r'^2. Different at s = 1/2, same ends. Right.",
+  "(Asump)": "The observation of the REPORT is the one recorded with Lemma 6.2. One record is kept, the binder's, copied as it stands in the new curation row.",
+  "duplicates": "No declaration twice. timelikeHomotopic_of_radius_eq, timelikeHomotopic_of_snd_eq (ExteriorOneConnected), minkowski_isFutureOneConnected and funnelPast_isFutureOneConnected repeat one scheme: if G(u, .) is a timelike segment on every common piece of the two curves, G is a timelike homotopy. A lemma beside TimelikeHomotopic.trans would shorten all four; not done here. exists_rate_of_deriv_pos has no Schwarzschild in it and belongs in ExteriorOneConnected/Time.lean, whose SCOPE says that it is missing; it can move once that file has graduated."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorOneConnected.lean:17",
+   "what": "« :1517 asks it for some r~ > 0 »: the paper says that it needs only this, and the Proposition does not ask it.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorOneConnected.lean:8-13",
+   "what": "No mark block, and the quotation has backquotes for the dollar signs.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorOneConnected.lean:25",
+   "what": "Lines of the convex combinations: 1541-1554, not 1540-1553. And « smooth curves » in the checklist for piecewise smooth ones.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-interior-one-connected/REPORT.json",
+   "what": "The observation on (Asump) is given a second time as a finding.",
+   "fix": "edits: a reference"
+  }
+ ],
+ "lean_written_by_auditor": [],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorOneConnected.lean",
+   "old": "**No label is marked.** Source: Sbierski, arXiv 1507.00601, Proposition 6.5,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:1500–1555`:\n\n> The interior of the Schwarzschild spacetime `(\\Mext, \\gext)` is future one-connected.\n\n`(\\Mint, \\gint)` is meant: the proof is about it.\n",
+   "new": "Source: Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`.\n\n* **`schwprop:IntFutCon`** — Proposition 6.5, `:1500–1503`, proof `:1505–1555`: `Lorentz.Schwarzschild.interior_isFutureOneConnected`, `k = ∞`.\n\n> The interior of the Schwarzschild spacetime $(\\Mext, \\gext)$ is future one-connected.\n\n`(\\Mint, \\gint)`, that is `(M_int, g_int)`, is meant: the proof is about it, and so is its use at `:1623`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorOneConnected.lean",
+   "old": "every `r̃` (`:1517` asks it for some `r̃ > 0`): `r` decreases",
+   "new": "every `r̃`. The Proposition does not ask it; the paper says that it needs no more than this, for some `r̃ > 0`\n  (`:1517`). `r` decreases"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorOneConnected.lean",
+   "old": "(`:1540–1553`). Here",
+   "new": "(`:1541–1554`). Here"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorOneConnected.lean",
+   "old": "| smooth curves | ⚠ weakened: class C^k, `k : ℕ∞`, `k ≠ 0` |",
+   "new": "| piecewise smooth curves (Definition 2.1) | ⚠ weakened: piecewise of class C^k, `k : ℕ∞`, `k ≠ 0` |"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-one-connected/REPORT.json",
+   "old": "\"Observation, not an error (:1513-1517): (Asump) always holds in the interior, for every d >= 3 and every r_0 < r_+, so the detailed proof already covers the general case and no perturbation argument is needed. By (BoundAngVel) the angle of two related points is less than the integral of r^{d/2-2} (2m - r^{d-2})^{-1/2} over ]0, r_+[, which is pi/(d-2) <= pi. Checked by hand here; in Lean by another target, Lorentz.Schwarzschild.int_ne_neg (InteriorReach/Reach.lean), not used here.\"",
+   "new": "\"(Asump) always holds in the interior: recorded once, with Lemma 6.2 (T-loc-schw-interior-reach, AUDIT-1; Lorentz.Schwarzschild.int_ne_neg; binder row schwprop:IntFutCon). Nothing to add; it is not used here.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-one-connected/REPORT.json",
+   "old": "\"marked\": false,",
+   "new": "\"marked\": true,"
+  }
+ ],
+ "new_files": [],
+ "graduation": [
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-one-connected/Probe.lean",
+   "old": "import LorentzScaffold.InteriorOneConnected\n",
+   "new": "import Lorentz.InteriorOneConnected\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.InteriorReach\n",
+   "new": "import Lorentz.InteriorReach\nimport Lorentz.InteriorOneConnected\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` |",
+   "new": "| `Lorentz.InteriorOneConnected` | Sbierski 1507.00601, Proposition 6.5: the Schwarzschild interior is future one-connected (Definition 2.13), every `d ≥ 3`, and so is its part `{r < r̃}`; positive one-sided derivatives give a rate bounded below |\n| `Lorentz.OpenFields` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "so `HasBoundedFibres` applies as for a product with a Euclidean space.\n",
+   "new": "so `HasBoundedFibres` applies as for a product with a Euclidean space.\nIts future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0070-changes-of-time-and-convex-combinations.md",
+   "old": "`exists_inverse_time` on the normalised component.",
+   "new": "`exists_inverse_time` on the normalised component. If only the sign of its one-sided derivatives is known, `exists_rate_of_deriv_pos` (`Lorentz/InteriorOneConnected.lean`) gives the rate."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwlem:BoundsOnReach\"\n",
+   "new": "[[row]]\nlabel = \"schwprop:IntFutCon\"\ndecls = [\"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"Lorentz.Schwarzschild.intLine_isFutureOneConnected\", \"Lorentz.Schwarzschild.timelikeHomotopic_of_radius_eq\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.Schwarzschild.interior_below_isFutureOneConnected\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-schw-interior-one-connected, 2026-12-23; AUDIT-1): Lorentz.Schwarzschild.interior_isFutureOneConnected, every d ≥ 3 and m > 0, in the sense of Def 2.13; the paper's curves are k = ∞. The statement prints (M_ext, g_ext) for (M_int, g_int): the proof and the use at :1623 are about M_int, and M_ext is Prop 4.12. No hypothesis added; (Asump) and Lemma 6.2 are not used; no open question. The spherical part is Lorentz.WarpedProduct.isFutureOneConnected_of_line, the convex combinations are the printed ones.\"\npaper_findings = [\"The statement prints (M_ext, g_ext) where M_int is meant (the proof and its use at :1623 are about M_int).\", \"Precision, not an error: l.1526 has the parameter f = ∫|ω̇|/∫|ω̇| of Prop 4.12, Step 2.3: C¹ and not always piecewise smooth, 0/0 where ω is at rest near r₁; harmless, see schwprop:ExtFutCon (T-lor-warped-sphere-homotopy).\", \"Observation, nothing wrong in print: (Asump) (l.1513–1515) holds in the whole interior, for every d ≥ 3. The integral of (BoundAngVel) over ]0, r₊[ is π/(d−2) ≤ π and is not reached, since r < r₊. So the proof given under (Asump) covers the general case, and the perturbation argument of l.1517 is not needed (Lorentz.Schwarzschild.int_ne_neg, T-loc-schw-interior-reach).\"]\n\n[[row]]\nlabel = \"schwlem:BoundsOnReach\"\n"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwprop:IntFutCon\"\nfindings = [\"The statement prints (M_ext, g_ext) where M_int is meant (the proof and its use at :1623 are about M_int).\", \"Precision, not an error: l.1526 has the parameter f = ∫|ω̇|/∫|ω̇| of Prop 4.12, Step 2.3: C¹ and not always piecewise smooth, 0/0 where ω is at rest near r₁; harmless, see schwprop:ExtFutCon (T-lor-warped-sphere-homotopy).\", \"Observation, nothing wrong in print: (Asump) (l.1513–1515) holds in the whole interior, for every d ≥ 3. The integral of (BoundAngVel) over ]0, r₊[ is π/(d−2) ≤ π and is not reached, since r < r₊. So the proof given under (Asump) covers the general case, and the perturbation argument of l.1517 is not needed (Lorentz.Schwarzschild.int_ne_neg, T-loc-schw-interior-reach).\"]\nett = [\"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset\"]\nlocalisation = [\"future_one_connected\"]\nnote = \"Prop 6.5 (:1500–1555): the interior is future one-connected (the statement prints (M_ext, g_ext), a misprint for M_int; the proof and its use at :1623 are about M_int, and only M_int ∩ {r < r̃} for some r̃ > 0 is needed, :1517). Layer 3: exponential map on S^{d−1} (in Lean with no (Asump), antipodal ends included: Lorentz.WarpedProduct.timelikeHomotopic_circle), then a convex combination in a 2+1 submanifold. Its ETT role: the localisation future_one_connected of the embedded M_int ∩ {r < r̃} (the node read on that spacetime: FutureOneConnectedOn of the open set is the node of the open set as a spacetime), consumed by Thm 4.11's confinement at :1623 in its curve form, Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset (Causal.DiamondConfinement). 2026-12-23 (planning run after the wave of 8): the target states it for the whole interior, as printed; the case {r < r̃} alone would not be the row.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-interior-one-connected\", \"Lorentz.Schwarzschild.interior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]",
+   "new": "label = \"schwprop:IntFutCon\"\nfindings = [\"The statement prints (M_ext, g_ext) where M_int is meant (the proof and its use at :1623 are about M_int).\", \"Precision, not an error: l.1526 has the parameter f = ∫|ω̇|/∫|ω̇| of Prop 4.12, Step 2.3: C¹ and not always piecewise smooth, 0/0 where ω is at rest near r₁; harmless, see schwprop:ExtFutCon (T-lor-warped-sphere-homotopy).\", \"Observation, nothing wrong in print: (Asump) (l.1513–1515) holds in the whole interior, for every d ≥ 3. The integral of (BoundAngVel) over ]0, r₊[ is π/(d−2) ≤ π and is not reached, since r < r₊. So the proof given under (Asump) covers the general case, and the perturbation argument of l.1517 is not needed (Lorentz.Schwarzschild.int_ne_neg, T-loc-schw-interior-reach).\"]\nett = [\"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset\"]\nlocalisation = [\"future_one_connected\"]\nnote = \"Prop 6.5 (:1500–1555): the interior is future one-connected (the statement prints (M_ext, g_ext), a misprint for M_int; the proof and its use at :1623 are about M_int, and only M_int ∩ {r < r̃} for some r̃ > 0 is needed, :1517). Layer 3: exponential map on S^{d−1} (in Lean with no (Asump), antipodal ends included: Lorentz.WarpedProduct.timelikeHomotopic_circle), then a convex combination in a 2+1 submanifold. Its ETT role: the localisation future_one_connected of the embedded M_int ∩ {r < r̃} (the node read on that spacetime: FutureOneConnectedOn of the open set is the node of the open set as a spacetime), consumed by Thm 4.11's confinement at :1623 in its curve form, Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset (Causal.DiamondConfinement). 2026-12-23 (planning run after the wave of 8): the target states it for the whole interior, as printed; the case {r < r̃} alone would not be the row. In Lean, and the label is marked on it (T-loc-schw-interior-one-connected): Lorentz.Schwarzschild.interior_isFutureOneConnected; each {r < r̃} too, interior_below_isFutureOneConnected. For ETT's chronal curves T-lor-chronal-polygons is left.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"Lorentz.Schwarzschild.interior_below_isFutureOneConnected\", \"Lorentz.Schwarzschild.interior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\"",
+   "new": "by = [\"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\""
+  }
+ ],
+ "notes": [
+  "No new kb entry: 0070 already has the pattern for the interior; one sentence is added there, so the graduation of T-loc-schw-exterior-one-connected must be in place.",
+  "The line `import LorentzScaffold.ExteriorOneConnected.Time` of InteriorOneConnected.lean is not in the list: it is re-pointed to Lorentz.ExteriorOneConnected.Time with that graduation. If it was not, do it first.",
+  "Anchors, none of them touched by the two other lists: Lorentz.lean `import Lorentz.InteriorReach`, README the row of Lorentz.OpenFields, DESIGN the sentence on HasBoundedFibres, curation the row of schwlem:BoundsOnReach, binder the rows IntFutCon and Inex. Simulated after both lists, and, kb 0070 apart, on the tree as it is.",
+  "The rows schwthm:MainThm and its twin keep the target id in `by`."
+ ]
+}

@@ -1,0 +1,12 @@
+import Lorentz.InteriorOneConnected
+
+#print axioms Lorentz.exists_rate_of_deriv_pos
+#print axioms Lorentz.Schwarzschild.intLineTime
+#print axioms Lorentz.Schwarzschild.isTimelikeSegment_intLine_iff
+#print axioms Lorentz.Schwarzschild.exists_rate_intLine
+#print axioms Lorentz.Schwarzschild.timelikeHomotopic_of_radius_eq
+#print axioms Lorentz.Schwarzschild.intLine_isFutureOneConnected
+#print axioms Lorentz.Schwarzschild.interior_isFutureOneConnected
+#print axioms Lorentz.Schwarzschild.interiorBelow
+#print axioms Lorentz.Schwarzschild.interior_below_isFutureOneConnected
+#print axioms Lorentz.Schwarzschild.interior_two_curves_homotopic

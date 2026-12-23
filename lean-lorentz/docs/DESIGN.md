@@ -237,6 +237,7 @@ The Schwarzschild exterior and interior (`Lorentz/Schwarzschild/`) are warped pr
 `d ≥ 3`, with `d` and `m` explicit and their inequalities as `Fact`s; a point is `((t, r), θ)`. They are two separate manifolds: the maximal
 extension is not there. The interior is globally hyperbolic (`intTime_globallyHyperbolic`, `Lorentz/InteriorReach/`): it lies over the line of the time function `-r`, and
 `(t, θ)` moves along `≤` by at most a function of `r`, so `HasBoundedFibres` applies as for a product with a Euclidean space.
+Its future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.
 
 A warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives the product the charts of
 `E × E'`. Its causal facts are proved for `TimeOrientation.IsWarpedProductWith`, by the two projections; `IsProductWith` is its case `r = 1`, `F` Euclidean, and has the results on global

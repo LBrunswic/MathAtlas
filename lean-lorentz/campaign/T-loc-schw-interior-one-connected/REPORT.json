@@ -1,0 +1,129 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-interior-one-connected",
+ "files": [
+  "scaffold/LorentzScaffold/InteriorOneConnected.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-interior-one-connected/Probe.lean",
+  "campaign/T-loc-schw-interior-one-connected/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on the 10 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [
+  {
+   "label": "schwprop:IntFutCon",
+   "tex_lines": [
+    1500,
+    1503
+   ],
+   "status": "closed",
+   "marked": true,
+   "mark_candidate": true,
+   "decls": [
+    "Lorentz.Schwarzschild.interior_isFutureOneConnected"
+   ],
+   "hypotheses": [
+    {
+     "paper": "d >= 3, m > 0",
+     "here": "carried",
+     "note": "[Fact (3 <= d)], [Fact (0 < m)]"
+    },
+    {
+     "paper": "piecewise smooth curves",
+     "here": "weakened",
+     "note": "piecewise C^k, k : N-infinity, k != 0"
+    },
+    {
+     "paper": "(Asump), in the detailed proof",
+     "here": "not used",
+     "note": ""
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Printed (M_ext, g_ext) for (M_int, g_int) (already in the binder).",
+    "(Asump) always holds in the interior: recorded once, with Lemma 6.2 (T-loc-schw-interior-reach, AUDIT-1; Lorentz.Schwarzschild.int_ne_neg; binder row schwprop:IntFutCon). Nothing to add; it is not used here."
+   ],
+   "questions": [],
+   "open_question": "none known; the reading (M_int, g_int) is the only one the proof allows"
+  }
+ ],
+ "statements": [
+  {
+   "what": "Proposition 6.5 for (M_int, g_int), every d >= 3 and m > 0",
+   "decls": [
+    "Lorentz.Schwarzschild.interior_isFutureOneConnected"
+   ],
+   "hypotheses": "none beyond d >= 3, m > 0, k != 0"
+  },
+  {
+   "what": "the spacetime M_int with r < r~, every r~ (:1517, some r~ > 0)",
+   "decls": [
+    "Lorentz.Schwarzschild.interior_below_isFutureOneConnected"
+   ],
+   "hypotheses": "the same; restriction of g_int and of its orientation to the open subset interiorBelow"
+  },
+  {
+   "what": "(R x ]0, r+[) x R with -D dt^2 + D^{-1} dr^2 + r^2 dphi^2 is future one-connected, any ends",
+   "decls": [
+    "Lorentz.Schwarzschild.intLine_isFutureOneConnected"
+   ],
+   "hypotheses": "the same"
+  },
+  {
+   "what": "positive one-sided derivatives on closed pieces give a rate bounded below",
+   "decls": [
+    "Lorentz.exists_rate_of_deriv_pos"
+   ],
+   "hypotheses": "none"
+  }
+ ],
+ "printed_steps": [
+  {
+   "step": "parametrisation by r (:1506-1510)",
+   "here": "intLine_isFutureOneConnected: a change of time to r(s) = r(p) - (r(p) - r(q)) s, up to a timelike homotopy (exists_rate_intLine, exists_inverse_time, timelikeHomotopic_comp_time)"
+  },
+  {
+   "step": "(Asump), Lemma 6.2, straightening of the angle (:1512-1537)",
+   "here": "WarpedProduct.isFutureOneConnected_of_line"
+  },
+  {
+   "step": "convex combinations of t and phi (:1540-1554)",
+   "here": "timelikeHomotopic_of_radius_eq, the printed computation"
+  }
+ ],
+ "use_in_theorem_4_11": ":1623 applies the Proposition to curves of M_int, with homotopies in M_int: the whole interior is enough. The form {r < r~} is not needed there; it is here since the paper mentions it and the roadmap asks it.",
+ "auditor_text": {
+  "checked": "the proof of AUDIT-1.json (lean_for_the_plan, files[1]) was redone by hand and compiled: right, nothing false. (Asump) and Lemma 6.2 are indeed not used.",
+  "changed": [
+   "the rate is a general lemma on one function, exists_rate_of_deriv_pos",
+   "imports: only ExteriorOneConnected.Time is needed, not the whole module",
+   "added: {r < r~}, an instance, the docstrings"
+  ],
+  "taken_over": [
+   "isTimelikeSegment_intLine_iff",
+   "timelikeHomotopic_of_radius_eq",
+   "intLine_isFutureOneConnected"
+  ]
+ },
+ "instances": [
+  {
+   "decl": "Lorentz.Schwarzschild.interior_two_curves_homotopic",
+   "what": "d = 3, m = 1: the radial fall from r = 3/2 to r = 1 and a curve with t = s(1-s)/4, different, same ends, homotopic"
+  }
+ ],
+ "not_proved": [
+  "ETT's future one-connectedness, for chronal curves (T-lor-chronal-polygons)",
+  "the class k = omega"
+ ],
+ "extra_decls": [
+  "Lorentz.exists_rate_of_deriv_pos"
+ ],
+ "kb_proposals": [
+  "To take a component of a timelike curve as parameter: exists_rate_of_deriv_pos gives the rate from the signs on closed pieces, then exists_inverse_time and timelikeHomotopic_comp_time.",
+  "A homotopy in an open subset U: make it in M, show that it stays in U, lift with TimeOrientation.restrict_isFutureDirectedCurve_iff (interior_below_isFutureOneConnected)."
+ ],
+ "notes": "At the graduation of ExteriorOneConnected the import LorentzScaffold.ExteriorOneConnected.Time becomes Lorentz.ExteriorOneConnected.Time. The SCOPE line of ExteriorOneConnected/Time.lean, « that positive one-sided derivatives give such a lower bound is not stated », stays true of that file; the statement is exists_rate_of_deriv_pos here."
+}
