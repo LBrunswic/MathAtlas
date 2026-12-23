@@ -1,0 +1,91 @@
+{
+  "target": "T-loc-born-infeld-cutoff",
+  "package": "lean-lorentz",
+  "date": "2026-12-23",
+  "files": [
+    "scaffold/LorentzScaffold/BornInfeldCutoff.lean",
+    "scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean",
+    "scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+    "campaign/T-loc-born-infeld-cutoff/probe.lean",
+    "campaign/T-loc-born-infeld-cutoff/probe.out"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": "13 declarations, each [propext, Classical.choice, Quot.sound] (probe.out)",
+  "labels": [
+    {
+      "label": "ersrem:RemCutOff",
+      "tex_lines": [
+        738,
+        751
+      ],
+      "status": "closed",
+      "marked": false,
+      "mark_candidate": "Lorentz.Quasilinear.BornInfeld.ers_remark_3_58",
+      "decls": [
+        "Lorentz.Quasilinear.BornInfeld.ers_remark_3_58",
+        "Lorentz.Quasilinear.BornInfeld.ers_remark_3_58_construction",
+        "Lorentz.Quasilinear.BornInfeld.det_biSymbol_solution",
+        "Lorentz.Quasilinear.BornInfeld.biSymbol_eq",
+        "Lorentz.Quasilinear.BornInfeld.isSolution_cutG_iff"
+      ],
+      "hypotheses": [],
+      "note": "no hypothesis. The mark is proposed here only; no file carries it."
+    }
+  ],
+  "sentence_by_sentence": [
+    {
+      "paper": ":739, (3.40) is (3.7) multiplied by 1 + (d_1 Phi)^2 - (d_0 Phi)^2, and is not manifestly hyperbolic",
+      "lean": "biSymbol_eq; biForm_not_isLorentzForm (at dPhi = dx^0)"
+    },
+    {
+      "paper": ":740–745, the matrix and its determinant",
+      "lean": "biSymbol, det_biSymbol; the second form, -1 - 4 d_eta Phi d_xi Phi, is det_biSymbol_null (added at the audit)"
+    },
+    {
+      "paper": ":746–749, det = -1 - 4 phi'phi'/(1 - phi'phi')^2 < -1 along the two solutions",
+      "lean": "det_biSymbol_solution (every solution of Theorem 3.22), det_biSymbol_solution_lt (positive derivatives)"
+    },
+    {
+      "paper": ":750, the region, in two forms",
+      "lean": "det_biSymbol_ge_iff"
+    },
+    {
+      "paper": ":750, the symbol can be modified there to be Lorentz metric valued for all dPhi, and subluminal",
+      "lean": "cutSymbol, cutSymbol_eq, cutG_inv, contDiff_cutG, cutG_isLorentzForm, cutG_isSubluminal"
+    },
+    {
+      "paper": ":750, every solution is hyperbolic",
+      "lean": "isSolution_cutG_iff: hyperbolicity is not a condition"
+    },
+    {
+      "paper": ":750, still solved by our two GHDs of the same data, which differ at a point of both domains",
+      "lean": "ers_remark_3_58 (data on {x^0 = 0}), ers_remark_3_58_construction (the paper's regions V_a, V_b, every a > 1, data on {x^0 = -T})"
+    }
+  ],
+  "by_hand": {
+    "cut_off": "y = p0^2 - p1^2; psi smooth, 1 for y <= 1/2, 0 for y >= 3/4, in [0, 1]. The new symbol has psi p0^2, psi p1^2, psi p0 p1 for p0^2, p1^2, p0 p1. Its determinant is -(1 - psi(y) y) < 0, as psi(y) y <= 3/4. Simpler than the change of p0 in the roadmap.",
+    "metric": "its inverse is (1 - psi y)^{-1} (m + psi dPhi ⊗ dPhi), a positive multiple of m plus a square, so causal vectors are m-causal",
+    "where_the_solutions_are": "y = -4 phi'(rho) phi'(sigma)/(1 - phi'(rho) phi'(sigma))^2 < 0 on the whole of U_a and of U_b: no shrinking is needed. Along them the new metric is (3.9) divided by 1 - y, so the time orientations, the causal curves and the Cauchy surfaces are the same."
+  },
+  "extra": [
+    {
+      "decl": "Lorentz.Quasilinear.BornInfeld.cutG_consequences",
+      "what": "for these data: the two domains are connected and their overlap is not (Corollary 4.68), neither development is a UGHD, there is no unique maximal GHD, there is an MUGHD (Theorem 4.79), whose domain contains neither U_a nor U_b. No hypothesis. This is the failure of global uniqueness that :974 refers to."
+    },
+    {
+      "decl": "Lorentz.Quasilinear.WaveData.IsGHD.conformal, IsSolution.conformal, WaveData.conformal",
+      "what": "developments pass to a metric function that is a positive multiple along the solution, F = 0"
+    }
+  ],
+  "findings": [],
+  "questions": [],
+  "not_proved": [
+    "nothing of the remark"
+  ],
+  "kb_proposals": [
+    "To cut off m + c dPhi ⊗ dPhi, multiply the square by a weight psi(y) with psi(y) y < 1: smooth, Lorentzian for all dPhi, and subluminal because m plus a square is.",
+    "Multiplying an equation with F = 0 by a positive function of dPhi changes g to a conformal metric: WaveData.IsGHD.conformal carries the developments over."
+  ],
+  "notes": "Graduation: LorentzScaffold.BornInfeldCutoff.* becomes Lorentz.BornInfeldCutoff.*. Theorems imports Lorentz.UniqueMaximalGhd for IsUMGHD, used in cutG_consequences only. BornInfeldMghds* was not touched."
+}

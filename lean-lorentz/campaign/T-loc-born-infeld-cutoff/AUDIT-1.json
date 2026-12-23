@@ -1,0 +1,249 @@
+{
+ "target": "T-loc-born-infeld-cutoff",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Remark 3.58 is in Lean as printed, with no hypothesis and nothing cited, and can be marked. No Lean statement or proof is wrong. To correct: the second form of the determinant was in no declaration; cutG_consequences speaks of a disconnected overlap and did not say that the domains are connected; one ambiguous line and a missing SCOPE in Symbol.lean.",
+ "labels": [
+  {
+   "label": "ersrem:RemCutOff",
+   "tex_lines": [
+    738,
+    751
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark, after the edits",
+   "declaration": "Lorentz.Quasilinear.BornInfeld.ers_remark_3_58",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "notes": [
+    ":739, (3.40) is (3.7) times 1 + (∂₁Φ)² - (∂₀Φ)²: biSymbol_eq, the inverse matrix of (3.9) times this factor, where it is not 0. Not manifestly hyperbolic: biForm_not_isLorentzForm, at dΦ = dx⁰, where the determinant is 0.",
+    ":740–745, the matrix entry by entry, and the determinant in both forms: det_biSymbol; det_biSymbol_null, added at the audit.",
+    ":746–749, the formula along every solution of Theorem 3.22: det_biSymbol_solution. « < -1 » on the whole of U_a and U_b is a clause of ers_remark_3_58.",
+    ":750, the region in its two forms; the symbol is the printed one outside it; g smooth, a Lorentz form for every dΦ, subluminal in the sense of :102 and :973; its inverse matrix is the changed symbol; every solution is hyperbolic (isSolution_cutG_iff).",
+    ":750, the conclusion: one set of data (surface, value, differential) with two developments, for (3.40) and for the new equation; the same functions on the same connected domains U_a, U_b; a point of both domains where they differ. Data on {x⁰ = 0}, as Theorem 3.45; for the paper's construction, data on {x⁰ = -T}, ers_remark_3_58_construction, every a > 1."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the three files, in place; probe.lean gives probe.out again. The edited and moved copies and Lorentz.lean compile in a temporary directory, and the edited probe gives the edited log."
+ },
+ "checks": {
+  "signs": "By hand. With p₀ = ∂₀Φ, p₁ = ∂₁Φ, m = diag(-1, 1): m + ψ dΦ ⊗ dΦ has determinant -(1 - ψ y), y = p₀² - p₁², and its inverse is m⁻¹ - ψ q ⊗ q/(1 - ψ y), q = (-p₀, p₁). Times 1 - ψ y the entries are -(1 + ψ p₁²), ψ p₀ p₁, 1 - ψ p₀²: the printed matrix for ψ = 1.",
+  "cut_off": "ψ(y) = 1 for y ≤ 1/2, 0 for y ≥ 3/4, in [0, 1], smooth. ψ(y) y ≤ 3/4 for y ≤ 3/4 and 0 after, so 1 - ψ(y) y > 0. The change is where y > 1/2, inside the region det ≥ -1/2, that is y ≥ 1/2.",
+  "subluminal": "g(v, v) ≤ 0 gives m(v, v) + ψ (dΦ v)² ≤ 0, so m(v, v) ≤ 0. For every dΦ, not only for hyperbolic ones, as g is always Lorentzian.",
+  "the_two_solutions": "y = -4 φ'(ρ) φ'(σ)/(1 - φ'(ρ) φ'(σ))² < 0 on the whole domains, so ψ = 1 there and the new metric is (3.9) divided by 1 - y > 1: the same timelike vectors, curves and Cauchy surfaces; the equation is multiplied by 1 - y, F = 0.",
+  "conformal_lemmas": "IsGHD.conformal: each clause of IsGHD is carried: the solution, the data, S in U, hyperbolicity, one time orientation, global hyperbolicity, the Cauchy surface for the timelike curves. The factor is asked along the solution and at the data only.",
+  "cutG_consequences": "Corollary 4.68 (ers_corollary_4_68: g and F smooth, two GHDs of the same data that differ): right. Not UGHD: from the definition. No UMGHD: a development that contains both would have both values at the point; exists_isUMGHD_iff is not needed. MUGHD: ers_theorem_4_79_of_exists asks subluminal, g and F smooth, S connected and acausal for m, and one GHD; here S is {x⁰ = 0}, a line. Its domain contains neither U_a nor U_b, since it is a UGHD.",
+  "Cauchy_surface": "IsGHD has the timelike notion; for these it agrees with ETT's (isTimelikeCauchyOn_iff). No open question is touched, as for Theorem 3.45.",
+  "duplicates": "None: no conformal lemma for WaveData, and no positive multiple of a Lorentz form, in the strict library.",
+  "scope": "git status shows only the scaffold files and the campaign directory of this target, besides BornInfeldMghds."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean, det_biSymbol",
+   "what": "The sentence of :745 has a second equality, det = -1 - 4 ∂_ηΦ ∂_ξΦ. No declaration had it, and the REPORT says that nothing of the remark is missing.",
+   "fix": "edits: det_biSymbol_null"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean, cutG_consequences",
+   "what": "The overlap is said not to be connected, and the domains are not said to be connected.",
+   "fix": "edits: a clause; the proof has it already"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean:15",
+   "what": "« the metric (3.9) is not Lorentzian for every dΦ » can be read as « for no dΦ ».",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean",
+   "what": "No SCOPE in the docstring.",
+   "fix": "edits"
+  }
+ ],
+ "for_the_registers": [
+  "No new OQ row."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean",
+   "old": "its determinant, `-1 - p₁² + p₀²` (`:745`).",
+   "new": "its determinant, `-1 - p₁² + p₀²`; `det_biSymbol_null`: `-1 - 4 ∂_η Φ ∂_ξ Φ` (`:745`).",
+   "why": "The second form of the determinant in the sentence of :745 was in no declaration."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean",
+   "old": "* `biForm_not_isLorentzForm`: the metric (3.9) is not Lorentzian for every `dΦ` (`:739`).",
+   "new": "* `biForm_not_isLorentzForm`: there is a `dΦ` at which the metric (3.9) is not Lorentzian, so (3.40) is not manifestly hyperbolic (`:739`).",
+   "why": "« not Lorentzian for every dΦ » can be read as « for no dΦ »."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean",
+   "old": "  rw [biSymbol, Matrix.det_fin_two_of]; ring\n\n",
+   "new": "  rw [biSymbol, Matrix.det_fin_two_of]; ring\n\n/-- **`det g̃⁻¹ = -1 - 4 ∂_η Φ ∂_ξ Φ`** (`ghd_02_19.tex:745`), `ξ = x¹ - x⁰`, `η = x¹ + x⁰`, so `∂_η = (∂₀ + ∂₁)/2`, `∂_ξ = (∂₁ - ∂₀)/2`. -/\ntheorem det_biSymbol_null (p : Cov) : (biSymbol p).det = -1 - 4 * p (1 / 2, 1 / 2) * p (-(1 / 2), 1 / 2) := by\n  have h1 : p (1 / 2, 1 / 2) = 1 / 2 * p (1, 0) + 1 / 2 * p (0, 1) := by\n    rw [show ((1 / 2, 1 / 2) : ℝ × ℝ) = (1 / 2 : ℝ) • (1, 0) + (1 / 2 : ℝ) • (0, 1) by simp, map_add, map_smul, map_smul]; rfl\n  have h2 : p (-(1 / 2), 1 / 2) = -(1 / 2) * p (1, 0) + 1 / 2 * p (0, 1) := by\n    rw [show ((-(1 / 2), 1 / 2) : ℝ × ℝ) = (-(1 / 2) : ℝ) • (1, 0) + (1 / 2 : ℝ) • (0, 1) by simp, map_add, map_smul, map_smul]; rfl\n  rw [det_biSymbol, h1, h2]; ring\n\n",
+   "why": "The second form of the determinant in the sentence of :745 was in no declaration."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean",
+   "old": "| « Lorentz-metric valued for all `dΦ` », « subluminal » (`:102`) | ✓ |\n",
+   "new": "| « Lorentz-metric valued for all `dΦ` », « subluminal » (`:102`) | ✓ |\n\n## SCOPE (disclosed)\n\n* The remark says that the symbol can be changed; `cutSymbol` is one way. The change is made where `(∂₀Φ)² - (∂₁Φ)² > 1/2`, which is inside the region of the remark.\n* The coefficients depend on `dΦ` only, as those of (3.40).\n",
+   "why": "Docstring contract: no SCOPE."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "old": "* `cutG_consequences`: for these data `U_a ∩ U_b` is not connected;",
+   "new": "* `cutG_consequences`: for these data `U_a` and `U_b` are connected and `U_a ∩ U_b` is not;",
+   "why": "A disconnected overlap says something for connected domains only; the statement did not give them."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "old": "/-- **What follows for the changed equation**, a subluminal equation with `g` Lorentz metric valued and data on `{x⁰ = 0}`: the overlap of the two domains is not connected (Corollary 4.68);",
+   "new": "/-- **What follows for the changed equation**, a subluminal equation with `g` Lorentz metric valued and data on `{x⁰ = 0}`: the two domains are connected and their overlap is not (Corollary 4.68);",
+   "why": "A disconnected overlap says something for connected domains only; the statement did not give them."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "old": "(Φa Φb : ℝ × ℝ → ℝ), D.surface = {x | x.1 = 0} ∧\n    D.IsGHD (fun _ _ ↦ 0) Ua Φa ∧ D.IsGHD (fun _ _ ↦ 0) Ub Φb ∧ ¬ IsConnected",
+   "new": "(Φa Φb : ℝ × ℝ → ℝ), D.surface = {x | x.1 = 0} ∧\n    (IsConnected (Ua : Set (ℝ × ℝ)) ∧ IsConnected (Ub : Set (ℝ × ℝ))) ∧ D.IsGHD (fun _ _ ↦ 0) Ua Φa ∧ D.IsGHD (fun _ _ ↦ 0) Ub Φb ∧ ¬ IsConnected",
+   "why": "A disconnected overlap says something for connected domains only; the statement did not give them."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "old": "obtain ⟨-, D, Ua, Ub, Φa, Φb, hS, -, -, -, -, ha, hb, hx⟩",
+   "new": "obtain ⟨-, D, Ua, Ub, Φa, Φb, hS, -, hconn, -, -, ha, hb, hx⟩",
+   "why": "A disconnected overlap says something for connected domains only; the statement did not give them."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "old": "refine ⟨D, Ua, Ub, Φa, Φb, hS, ha, hb, WaveData",
+   "new": "refine ⟨D, Ua, Ub, Φa, Φb, hS, hconn, ha, hb, WaveData",
+   "why": "A disconnected overlap says something for connected domains only; the statement did not give them."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-cutoff/REPORT.json",
+   "old": "      \"lean\": \"biSymbol, det_biSymbol\"\n",
+   "new": "      \"lean\": \"biSymbol, det_biSymbol; the second form, -1 - 4 d_eta Phi d_xi Phi, is det_biSymbol_null (added at the audit)\"\n",
+   "why": "The second form of the determinant in the sentence of :745 was in no declaration."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-cutoff/REPORT.json",
+   "old": "\"what\": \"for these data: the overlap is not connected (Corollary 4.68),",
+   "new": "\"what\": \"for these data: the two domains are connected and their overlap is not (Corollary 4.68),",
+   "why": "A disconnected overlap says something for connected domains only; the statement did not give them."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-cutoff/probe.lean",
+   "old": "#print axioms biSymbol_eq\n",
+   "new": "#print axioms biSymbol_eq\n#print axioms det_biSymbol_null\n",
+   "why": "Follows."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-cutoff/probe.out",
+   "old": "'Lorentz.Quasilinear.BornInfeld.biSymbol_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "new": "'Lorentz.Quasilinear.BornInfeld.biSymbol_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Lorentz.Quasilinear.BornInfeld.det_biSymbol_null' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "why": "Follows."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0081-cutting-off-the-symbol-of-a-quasilinear-equation.md",
+   "content": "---\nid: 0081\ntitle: \"Cutting off the symbol of a quasilinear equation, and equations with conformal metrics\"\nkind: pattern\ncreated: 2026-12-23\n---\n- To make g(du) = m + du ⊗ du Lorentzian for every du: multiply the square by a smooth weight ψ(y), y = -m⁻¹(du, du), with ψ(y) y < 1 (`BornInfeld.cutWeight`, `cutG`). It stays subluminal, because m plus a non-negative square is: no estimate of cones is needed.\n- Normalise by the inverse: `cutG` is `m + ψ du ⊗ du` divided by minus its determinant, `1 - ψ(y) y > 0`, so that its inverse matrix is the printed symbol where nothing is changed (`cutG_inv`, `cutSymbol_eq`).\n- With F = 0, an equation multiplied by a positive function of du has a conformal metric and the same developments: `WaveData.conformal`, `WaveData.IsGHD.conformal`. The comparison is asked along the solution only.\n- Before a statement on a region of du, compute where the solutions are: here det g̃⁻¹ < -1 on their whole domains, so no domain has to be shrunk (`det_biSymbol_solution_lt`).\n- A disconnected overlap of two developments means something for connected domains: put the connectedness in the statement.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff.lean",
+   "old": "import LorentzScaffold.BornInfeldCutoff.Symbol\n",
+   "new": "import Lorentz.BornInfeldCutoff.Symbol\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff.lean",
+   "old": "import LorentzScaffold.BornInfeldCutoff.Theorems\n",
+   "new": "import Lorentz.BornInfeldCutoff.Theorems\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "old": "import LorentzScaffold.BornInfeldCutoff.Symbol\n",
+   "new": "import Lorentz.BornInfeldCutoff.Symbol\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-born-infeld-cutoff/probe.lean",
+   "old": "import LorentzScaffold.BornInfeldCutoff\n",
+   "new": "import Lorentz.BornInfeldCutoff\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff.lean",
+   "old": "layer 3, model `quasilinear`). **No label is marked.**",
+   "new": "layer 3, model `quasilinear`). Marked: Remark 3.58, in `BornInfeldCutoff.Theorems`.",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "old": "layer 3, model `quasilinear`). **No label is marked.** The row is `ersrem:RemCutOff`.\nSource: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`, `:738–751`.\n",
+   "new": "layer 3, model `quasilinear`).\nSource: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`. Certified:\n\n* **`ersrem:RemCutOff`** — Remark 3.58, `:738–751`: `Lorentz.Quasilinear.BornInfeld.ers_remark_3_58`; its sentences on (3.40), before the change, are `biSymbol_eq`, `biForm_not_isLorentzForm`,\n  `det_biSymbol`, `det_biSymbol_null` and `det_biSymbol_solution`.\n\nThe two sentences on the solutions and on the change:\n",
+   "why": "The mark."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.BornInfeldCausal\n",
+   "new": "import Lorentz.BornInfeldCausal\nimport Lorentz.BornInfeldCutoff\n",
+   "why": "Import, away from BornInfeldGHDs."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.BornInfeldCausal.*` | the causality",
+   "new": "| `Lorentz.BornInfeldCutoff.*` | ERS 1802.03020, Remark 3.58 as printed: the Born–Infeld symbol changed where `det g̃⁻¹ ≥ -1/2`, so that `g` is smooth, Lorentz metric valued for every `du` and subluminal; the two developments of Theorem 3.45 are developments of the same data for the new equation, and differ; it has no unique maximal development for these data. General, for `F = 0`: developments for a metric function that is a positive multiple along the solution |\n| `Lorentz.BornInfeldCausal.*` | the causality",
+   "why": "Row."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "metric of class C^n whose timelike cones contain the causal cones of `g` is causal.\n",
+   "new": "metric of class C^n whose timelike cones contain the causal cones of `g` is causal.\nFor an equation with `g` Lorentz metric valued for every `du`, take `cutG` (`Lorentz/BornInfeldCutoff/`): the Born–Infeld metric function cut off away from the values of `dΦ` on the two solutions of Theorem 3.45. With\n`F = 0`, `WaveData.IsGHD.conformal` carries developments to a metric function that is a positive multiple of the first along the solution.\n",
+   "why": "Design."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0080](entries/0080-maximal-flows-and-exit-times.md) | pattern | Maximal flows on a manifold, and how long a flow line stays in a globally hyperbolic open set |",
+   "new": "| [0080](entries/0080-maximal-flows-and-exit-times.md) | pattern | Maximal flows on a manifold, and how long a flow line stays in a globally hyperbolic open set |\n| [0081](entries/0081-cutting-off-the-symbol-of-a-quasilinear-equation.md) | pattern | Cutting off the symbol of a quasilinear equation, and equations with conformal metrics |",
+   "why": "kb index."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"ersthm:ThmNotBlocking\"\n",
+   "new": "[[row]]\nlabel = \"ersrem:RemCutOff\"\ndecls = [\"Lorentz.Quasilinear.BornInfeld.ers_remark_3_58\", \"Lorentz.Quasilinear.BornInfeld.ers_remark_3_58_construction\", \"Lorentz.Quasilinear.BornInfeld.biSymbol_eq\", \"Lorentz.Quasilinear.BornInfeld.biForm_not_isLorentzForm\", \"Lorentz.Quasilinear.BornInfeld.det_biSymbol\", \"Lorentz.Quasilinear.BornInfeld.det_biSymbol_null\", \"Lorentz.Quasilinear.BornInfeld.det_biSymbol_solution\", \"Lorentz.Quasilinear.BornInfeld.isSolution_cutG_iff\", \"Lorentz.Quasilinear.BornInfeld.cutG_consequences\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz: ers_remark_3_58, no hypothesis, nothing cited. One explicit change of the symbol: with y = (∂_0 Φ)^2 - (∂_1 Φ)^2 the products of derivatives are multiplied by a smooth ψ(y), 1 for y ≤ 1/2 and 0 for y ≥ 3/4, so the determinant is -(1 - ψ(y) y) < 0. The metric function is smooth, Lorentz metric valued for every dΦ and subluminal (l.102), and the symbol is the printed one outside det ≥ -1/2. The two functions of Thm 3.45, on their whole connected domains, are GHDs of the same data for both equations. For the paper's construction, data on x^0 = -T, every a > 1: ers_remark_3_58_construction. The sentences on (3.40) before the change: biSymbol_eq, biForm_not_isLorentzForm, det_biSymbol, det_biSymbol_null, det_biSymbol_solution. More than printed: cutG_consequences, the new equation has no unique maximal GHD for these data and has an MUGHD. It depends on no open question. T-loc-born-infeld-cutoff, 2026-12-23; AUDIT-1.\"\n\n[[row]]\nlabel = \"ersthm:ThmNotBlocking\"\n",
+   "why": "A new row: marked, so closed and not partial."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "Layer 3: one matrix and a cut-off function.\"\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"T-loc-born-infeld-cutoff\", ",
+   "new": "Layer 3: one matrix and a cut-off function. In Lean since 2026-12-23: Lorentz.Quasilinear.BornInfeld.ers_remark_3_58; marked (T-loc-born-infeld-cutoff).\"\n[[bind.geometric]]\nmodel = \"quasilinear\"\nproves = [\"curve_nested\"]\nby = [\"Lorentz.Quasilinear.BornInfeld.ers_remark_3_58\", ",
+   "why": "Row Remark 3.58."
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldCutoff.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Symbol.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldCutoff/Symbol.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BornInfeldCutoff/Theorems.lean",
+   "to": "lean-lorentz/Lorentz/BornInfeldCutoff/Theorems.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "det_biSymbol_null, four lines, and the clause on connected domains in cutG_consequences.",
+ "notes": "Order: edits, graduation (paths before the move), new_files, moves. Each old occurs once when applied in order, against the tree at 6ab3ded6. binder.py check passes on the simulated tree and the TOML files parse. The anchors are away from the BornInfeldGHDs lines, which BornInfeldMghds is likely to use; the kb index anchor is the last row, 0080. The header of the binder, l.131–133, names the three targets of Remarks 3.56 to 3.58 together and is left to the last of them."
+}

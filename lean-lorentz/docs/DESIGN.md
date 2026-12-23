@@ -180,6 +180,8 @@ The Born–Infeld scalar of ERS § 3 (`Lorentz/BornInfeld/`) is this equation fo
 Its causality (`Lorentz/BornInfeldCausal/`) is that of the flat `(V, m̂)`, by the conformal diffeomorphism `Ψ`. Conformal invariance is proved for any two
 continuous metrics (`Metric.IsConformalTo`, `Metric.IsConformalMap`): use it instead of comparing cones by hand. « Stably causal » is `Metric.IsStablyCausal n g`: a
 metric of class C^n whose timelike cones contain the causal cones of `g` is causal.
+For an equation with `g` Lorentz metric valued for every `du`, take `cutG` (`Lorentz/BornInfeldCutoff/`): the Born–Infeld metric function cut off away from the values of `dΦ` on the two solutions of Theorem 3.45. With
+`F = 0`, `WaveData.IsGHD.conformal` carries developments to a metric function that is a positive multiple of the first along the solution.
 Its developments for `c > 0` (`Lorentz/BornInfeldGHDs/`) are images of open past sets of the plane `(ρ, σ)` on which `Ψ` is injective (`IsGHDRegion`): two regions that contain the
 curve `x⁰ ∘ Ψ = t` give two developments of the same data on `{x⁰ = t}`. The regions of Theorem 3.45 are built for any profile with the properties `IsBump`, not for the Gaussian only.
 
