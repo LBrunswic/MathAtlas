@@ -35,8 +35,7 @@ the curve of Sbierski's Lemma 2.17. The instance is Minkowski space.
 
 ## SCOPE (disclosed)
 
-* Lemma 2.4's near-Minkowskian chart and its cone estimates are not here
-  (`T-loc-c0-chart-diameter`).
+* Lemma 2.4's near-Minkowskian chart and its cone estimates are not here: they are in `Lorentz.C0ConeSandwich`.
 * `exists_leaving_of_isOpen` gives a **chronal curve**, `Causal.Causality.ChronalCurveOn`:
   continuous and locally increasing for `≪`. `exists_timelikeArc_leaving_of_isOpen` gives a C¹ arc
   with timelike velocity.

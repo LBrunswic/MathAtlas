@@ -59,3 +59,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0051](entries/0051-products-with-a-euclidean-space.md) | pattern | Products with a Euclidean space: global hyperbolicity without limit curves |
 | [0052](entries/0052-manifolds-without-time-orientation.md) | pattern | Lorentzian manifolds without a time orientation, extensions, and Cauchy hypersurfaces as Sbierski defines them |
 | [0053](entries/0053-enlarging-a-development.md) | pattern | Enlarging a development, the union of two, and maximal developments |
+| [0054](entries/0054-near-minkowskian-charts.md) | pattern | Near-Minkowskian charts of a continuous metric, the cone sandwich, and extending a curve past its end |

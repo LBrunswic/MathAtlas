@@ -96,6 +96,9 @@ the equality of the two relations is not proved here.
   `Metric.IsPiecewiseTimelikeCurve`. It has no `Causality`: a causal argument is made on a neighbourhood with a time orientation
   (`Metric.exists_nhds_timeOrientation`) and its curves brought back (`Metric.IsPiecewiseTimelikeCurve.opens_val`). So the extensions of
   Sbierski's Definition 2.15 (`TimeOrientation.IsCkExtension`) ask none (`Lorentz/C0Extension/`).
+- **Charts of a continuous metric** are near-Minkowskian charts, `Metric.IsNearMinkowskiChart`: onto a box, components within
+  `δ` of Minkowski's, no exponential map (`Lorentz/C0ConeSandwich/`). With `δ = coneDelta d`, in the box, `x + C⁺_{5/6} ⊆ I⁺(x)`
+  and `J⁺(x) ⊆ {x} ∪ (x + C⁺_{5/8})`. For a metric with no time orientation the box is oriented by `∂/∂x₀` (`IsChartOrientation`).
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and

@@ -1,0 +1,226 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-cone-sandwich",
+ "files": [
+  "scaffold/LorentzScaffold/C0ConeSandwich.lean",
+  "scaffold/LorentzScaffold/C0ConeSandwich/Extension.lean",
+  "scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+  "scaffold/LorentzScaffold/C0ConeSandwich/Cones.lean",
+  "scaffold/LorentzScaffold/C0ConeSandwich/StronglyCausal.lean",
+  "scaffold/LorentzScaffold/C0ConeSandwich/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-cone-sandwich/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 25 declarations, in Probe.lean. The module builds with no warning.",
+ "constants_checked_by_hand": {
+  "outer": "|X_0| <= 5/8 |X|, X != 0: m(X,X) = |X|^2 - 2 X_0^2 >= (1 - 50/64)|X|^2 = 7/32 |X|^2",
+  "inner": "|X_0| > 5/6 |X|: m(X,X) < (1 - 50/36)|X|^2 = -7/18 |X|^2",
+  "perturbation": "|g(X,X) - m(X,X)| < delta (sum |X_mu|)^2 <= delta (d+1) |X|^2, so delta = 7/(32(d+1)) is enough for both cones (7/32 < 7/18); it depends on d only",
+  "diamond": "y in the diamond from (-s0,0) to 0: |y_i|^2 <= 39/25 min(|y_0|, y_0 + s0)^2 <= 39/100 s0^2 < s0^2, so every s0 in (0, eps) works",
+  "verdict": "the printed constants 5/6 and 5/8 are right"
+ },
+ "labels": [
+  {
+   "label": "schwlem:NormalForm",
+   "printed_name": "Lemma 2.4",
+   "tex_lines": [
+    258,
+    278
+   ],
+   "proof_lines": [
+    280,
+    288
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "decls": [
+    "Lorentz.Metric.sbierski_lemma_2_4"
+   ],
+   "vocabulary": [
+    "Lorentz.Metric.IsNearMinkowskiChart",
+    "Lorentz.Metric.components",
+    "Lorentz.minkowskiMatrix",
+    "Lorentz.coordBox",
+    "Lorentz.CoordSpace",
+    "Lorentz.Metric.IsPiecewiseTimelikeCurve (Def 2.1, marked)"
+   ],
+   "depends_on_open_question": "no OQ row. One reading, below. No time orientation is asked, so OQ-115 is not involved.",
+   "clauses": [
+    [
+     "g a continuous metric",
+     "g : Metric E M"
+    ],
+    [
+     "gamma : [-1,0] -> M a timelike curve",
+     "hγ : g.IsPiecewiseTimelikeCurve n (Icc (-1) 0) γ, corners allowed"
+    ],
+    [
+     "after a possible reparametrisation",
+     "s -> gamma(k s), one k > 0 before the quantifier on delta"
+    ],
+    [
+     "for every delta > 0 an open U containing gamma(0), eps > 0, a chart phi : U -> (-eps,eps)^{d+1}",
+     "φ : OpenPartialHomeomorph M (ℝ^{d+1}), U = φ.source, class C^n both ways, φ.target = (-ε,ε)^{d+1}; in the maximal atlas when M is modelled on ℝ^{d+1} (Metric.IsNearMinkowskiChart.mem_maximalAtlas; the printed case is the first example of Probe.lean)"
+    ],
+    [
+     "1. phi(gamma(0)) = 0",
+     "φ (γ 0) = 0"
+    ],
+    [
+     "2. phi(gamma(s)) = (s,0,...,0) for s in (-eps,0]",
+     "φ (γ (k s)) = s • e_0 for s ∈ Ioc (-ε) 0, with γ (k s) ∈ U and k s ∈ [-1,0]"
+    ],
+    [
+     "3. g_{mu nu}(0) = m_{mu nu}",
+     "g.components φ 0 μ ν = minkowskiMatrix d μ ν"
+    ],
+    [
+     "4. |g_{mu nu}(x) - m_{mu nu}| < delta on (-eps,eps)^{d+1}",
+     "IsNearMinkowskiChart.near"
+    ]
+   ],
+   "beyond_print": [
+    "U inside a given neighbourhood of gamma(0) (used at :1578)",
+    "∂/∂x_0 at the origin is the tangent of the reparametrised curve"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M smooth, dimension d+1 >= 2",
+     "here": "weakened",
+     "note": "class C^n for a curve piecewise C^n, n ≠ 0, n ≤ ∞; dimension d+1 >= 1; any model space of this dimension"
+    },
+    {
+     "paper": "M Hausdorff, second countable (:228)",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "gamma piecewise smooth",
+     "here": "carried",
+     "note": "smooth up to the ends of each piece, as in the marked Definition 2.1"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Footnote of :286. It sets F(x_0, x) = (gamma^{-1}(x_0), x - \\underline{gamma}[gamma_0^{-1}(x_0)]), « a diffeomorphism in a small enough neighbourhood of 0 »; the first gamma^{-1} is a misprint for gamma_0^{-1}. Precision, not an error: the curve ends at s = 0, so gamma_0^{-1} is given on one side of 0 only, and F needs a smooth extension of the last piece past its end. The paper does not define « smooth » on an interval that contains an end. If it means the restriction of a smooth curve, nothing is missing; if it means one-sided derivatives of every order, the extension is Borel's lemma. The statement is not affected. Proved here: exists_contDiff_iteratedDeriv_eq, exists_contDiffOn_extension."
+   ],
+   "questions": [
+    "« After a possible reparametrisation »: read as the linear change s -> gamma(k s), as in the proof (:281, « a linear change of parameter »). The new curve is over [-1/k, 0], not [-1, 0]."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "step": "Theorem 3.1, Step 1.1 (:488-505), a step of a proof and not a row",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.IsChartOrientation.vectors",
+    "Lorentz.TimeOrientation.isFutureTimelike_of_mem_conePlus",
+    "Lorentz.TimeOrientation.isPastTimelike_of_mem_coneMinus",
+    "Lorentz.Metric.IsNearMinkowskiChart.val_pos_of_mem_coneSpace",
+    "Lorentz.coneDelta"
+   ],
+   "note": "with the explicit delta = 7/(32(d+1))"
+  },
+  {
+   "step": "Step 1.2, (3.2) (:508-513), and both inclusions as printed at :1587-1588",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.cone_sandwich",
+    "Lorentz.TimeOrientation.lt_of_sub_mem_conePlus",
+    "Lorentz.TimeOrientation.sub_mem_conePlus_of_lt",
+    "Lorentz.TimeOrientation.eq_or_sub_mem_conePlus_of_le"
+   ],
+   "note": "future and past, constants 5/6 and 5/8 as printed, I^± those of Definition 2.2 on the spacetime (U, g|_U). The outer cone also holds for ≤. No time orientation of M is asked: U is oriented by ∂/∂x_0 (exists_isChartOrientation)."
+  },
+  {
+   "step": "Step 1.2, last sentence (:528-532)",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.isCompact_closure_chartDiamond",
+    "Lorentz.TimeOrientation.isCompact_closure_diamond"
+   ],
+   "note": "for every s_0 in (0, eps), not only some; closure in the box, and closure in M (Hausdorff), as Step 3 uses at :621; also for the causal diamond"
+  },
+  {
+   "step": "strong causality and small diamonds",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.stronglyCausalOn_chartDomain",
+    "Lorentz.TimeOrientation.stronglyCausal_restrict_chartDomain",
+    "Lorentz.TimeOrientation.IsChartOrientation.stronglyCausal",
+    "Lorentz.TimeOrientation.exists_small_diamonds"
+   ],
+   "note": "outer cone only; no push-up"
+  },
+  {
+   "step": "the assembly of Lemma 2.4 and Steps 1.1, 1.2 along a timelike curve",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.exists_chart_steps_1_1_1_2"
+   ],
+   "note": "M Hausdorff, not assumed time-oriented; if γ is future-directed for a time orientation of M, the orientation of U is its restriction"
+  }
+ ],
+ "ladder": {
+  "provides": [
+   "locally_strongly_causal"
+  ],
+  "decl": "Lorentz.TimeOrientation.causality_locallyStronglyCausal",
+  "definition": "Causal.Causality.LocallyStronglyCausal (Causal/DiamondConfinement.lean), used as it is",
+  "hypotheses": "continuous metric, time orientation, finite dimension; no separation axiom, no Lipschitz bound",
+  "consumer_tested": "Causal.Causality.LocallyStronglyCausal.exists_isCompact_closure, in Probe.lean",
+  "note": "Lorentz.Metric.causality_locallyStronglyCausal (ConvexCausality/Relations.lean) is the same for a C^2 metric; the new one needs continuity only"
+ },
+ "instances": [
+  {
+   "decl": "Lorentz.rootMetric_instance",
+   "what": "-(1 + √|x|) dt² + dx² on the plane: continuous, not locally Lipschitz, not C^1; the curve (s, s²/4) over [-1,0] is a future-directed timelike curve; the coordinates on (-1/100, 1/100)² satisfy IsNearMinkowskiChart with δ = 7/64, IsFutureChart, IsChartOrientation; strongly causal chart; ladder property"
+  },
+  {
+   "decl": "Lorentz.rootMetric_lemma_2_4",
+   "what": "Lemma 2.4 applied to the curved curve"
+  },
+  {
+   "decl": "Lorentz.rootTime_cones",
+   "what": "in this chart (1/200, 1/400) is in I⁺(0), by the inner cone, and (1/200, 1/160), slope 5/4 against √39/5 = 1.2489..., is not in J⁺(0), by the outer one"
+  }
+ ],
+ "findings": [
+  "See the finding of schwlem:NormalForm (the footnote of :286).",
+  ":500, C^c_a: the quotient <X,e_0>/|X| has no meaning at X = 0, and 0 is not spacelike. Read without 0.",
+  ":504, « we can now choose δ »: the choice depends on the dimension only; δ = 7/(32(d+1)) works.",
+  ":528, « we can choose s_0 ∈ (0, ε) »: every s_0 ∈ (0, ε) works.",
+  ":551, Step 1.3, outside this target: 1/√(1 + |σ̇|) is a misprint for 1/√(1 + |σ̇|²). The bound √39/5 of :553 is the one for the square. Checked by the auditor in Lean: 5/8 < 1/√(1 + a) does not give a < √39/5 (a = 3/2), and 5/8 < 1/√(1 + a²) is equivalent to it for a ≥ 0. Harmless: the bound of :553 is the right one."
+ ],
+ "questions": [
+  "I⁺(x, (-ε,ε)^{d+1}) is the image by the chart of I⁺ in the spacetime (U, g|_U). The box with the metric carried over by φ is not introduced as a second spacetime."
+ ],
+ "not_proved": [
+  "Step 1.3 and lengths (T-loc-c0-chart-diameter).",
+  "Global hyperbolicity of the box, and the compactness of the closure of its diamonds other than those of the statements.",
+  "Nothing on push-up.",
+  "exists_contDiffOn_extension is for n ≤ ∞; the analytic case of Lemma 2.4 is not treated. The chart at a point (exists_nearMinkowskiChart) is for every n ≠ 0."
+ ],
+ "extra_decls": [
+  "Lorentz.exists_contDiff_iteratedDeriv_eq (Borel's lemma on the line, absent from the pinned mathlib)",
+  "Lorentz.exists_contDiffOn_extension",
+  "Lorentz.IsLorentzForm.exists_frame",
+  "Lorentz.Metric.exists_nearMinkowskiChart",
+  "Lorentz.mem_maximalAtlas_of_contMDiffOn",
+  "Lorentz.chartOn, chartVector_chartOn, Metric.IsNearMinkowskiChart.chartOn (a chart of M on the manifold U, its domain)",
+  "Lorentz.TimeOrientation.IsFutureCausal.add_isFutureTimelike",
+  "Lorentz.sub_mem_conePlus_of_hasDerivWithinAt"
+ ],
+ "kb_proposals": [
+  "Near-Minkowskian chart of a continuous metric: Metric.exists_nearMinkowskiChart at a point with a given timelike direction, Metric.sbierski_lemma_2_4 along a curve; take δ = coneDelta d and use lt_of_sub_mem_conePlus and eq_or_sub_mem_conePlus_of_le.",
+  "Without a time orientation of M: work on the spacetime (U, g|_U) with IsChartOrientation; exists_isChartOrientation gives one, chartOn φ p is the chart on the manifold U.",
+  "A curve C^n up to the end of its interval extends beyond it, n ≤ ∞: exists_contDiffOn_extension.",
+  "A curve with derivatives in an open convex cone a|X| < X_0 has its chord in it: use the linear form z ↦ z_0 - a⟨w, z⟩, w the unit chord; strict, with no integral."
+ ],
+ "notes": "C0ConeSandwich.Cones imports Lorentz.ConvexCausality.Relations for restrict_stronglyCausal_iff only. During the work the strict library was rebuilt by the graduation of T-loc-c0-extension; the module was then rebuilt on it. Suggested for the binder row schwlem:NormalForm: by = [Lorentz.Metric.sbierski_lemma_2_4, Lorentz.TimeOrientation.causality_locallyStronglyCausal]."
+}

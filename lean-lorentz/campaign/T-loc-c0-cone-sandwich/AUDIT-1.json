@@ -1,0 +1,372 @@
+{
+ "target": "T-loc-c0-cone-sandwich",
+ "auditor_round": 1,
+ "verdict": "major",
+ "summary": "The Lean is right and Lemma 2.4 is proved as printed: schwlem:NormalForm can be marked once the edits are in. The verdict is major for one reason: the REPORT claims an error in the paper that is not there. It says that the lemma takes φ : U → ℝ^{d+1} and does not say that the box is in the image. The paper writes \\ed, its macro for (-ε, ε)^{d+1} (l.23). The finding, the « reading » made from it and the SCOPE line of Chart.lean that repeats it are withdrawn in `edits`. No question for the author.",
+ "labels": [
+  {
+   "label": "schwlem:NormalForm",
+   "tex_lines": [
+    258,
+    278
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark, after the edits",
+   "declaration": "Lorentz.Metric.sbierski_lemma_2_4",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+   "notes": [
+    "Metric: Metric E M, continuous, no more. Curve: IsPiecewiseTimelikeCurve over [-1, 0], the marked Def 2.1, corners allowed, no time orientation.",
+    "Reparametrisation: s ↦ γ(k s), k > 0, the linear one of the proof (l.281), and one k for every δ. The lemma puts « after a possible reparametrisation » before « for every δ », so this is the printed order. The new curve is over [-1/k, 0]; k s ∈ [-1, 0] is in the conclusion.",
+    "Chart: φ : U → (-ε, ε)^{d+1} as printed, onto the box, C^n with its inverse, in the maximal atlas when M is modelled on ℝ^{d+1} (first example of Probe.lean).",
+    "Last piece smooth up to its end 0: the only possible reading, since point 2 with a smooth chart makes the piece extend smoothly past 0. Proved, Metric.IsNearMinkowskiChart.exists_extension.",
+    "Points 1 to 4 are carried one by one. Point 3 is at x = 0, that is at γ(0). Dimension d + 1 ≥ 1, C^n for n ≠ 0, n ≤ ∞, no separation axiom: weaker hypotheses than printed.",
+    "None of these depends on the author."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the six files and on Probe.lean: exit 0, no output but the 25 axiom lines, all [propext, Classical.choice, Quot.sound]. No sorry, axiom or native_decide in the files. `import Lorentz` together with the module: no name clash. The patched files (edits and docstring graduation, scaffold import names) compile too."
+ },
+ "checks": {
+  "constants": "By hand. |X₀| ≤ 5/8|X|: m(X,X) = |X|² − 2X₀² ≥ (1 − 50/64)|X|² = 7/32|X|². |X₀| > 5/6|X|: m(X,X) < −7/18|X|². Error < δ(Σ|X_μ|)² ≤ δ(d+1)|X|² = 7/32|X|² for δ = 7/(32(d+1)). Both signs follow.",
+  "sandwich": "cone_sandwich has the two lines of :1587–1588, future and past, both inclusions, for every x of the box; I^± is timelikeFuture/timelikePast of Def 2.2 on the manifold U with g|_U (Remark 2.3), read in the chart. Inner cone by a segment (the box is convex), outer by a linear form on each arc.",
+  "diamond": "|y_i|² ≤ 39/25 min(|y₀|, y₀ + s₀)² ≤ 39/100 s₀² < ε²: every s₀ ∈ (0, ε), closure in the box and in M.",
+  "ladder": "causality_locallyStronglyCausal concludes Causal.Causality.LocallyStronglyCausal of the pinned lean-causal, unchanged, for a continuous metric, a time orientation and finite dimension. The definition asks neighbourhoods, not open ones (DEC-7).",
+  "instance": "-(1 + √|x|)dt² + dx²: √(1/100) = 1/10 < 7/64; curve (s, s²/4), speed |s/2| ≤ 1/2 < 1; (1/200, 1/400): 5/6·√(5/4) = 0.93 < 1, inside; (1/200, 1/160): slope 1.25 > √39/5 = 1.2489, outside. Continuous, not locally Lipschitz: right. The curve has no corner.",
+  "findings_on_the_paper": ":261-265: FALSE, withdrawn. Footnote of :286: true under one convention only, reworded; the paper defines smoothness at an end of an interval nowhere; the footnote was also misquoted. :500 (0 excluded), :504 (δ depends on d only), :528 (every s₀): true, precisions. :551: true, checked in Lean, not only read; :545 has a second slip, [0, 1] for [-s₀, 0].",
+  "duplicates": "Borel's lemma is not in the pinned mathlib nor in the package. Metric.causality_locallyStronglyCausal (C², convex normal neighbourhoods) becomes a special case: kept, with a pointer. No overlap with OpenFields, C0Curves or the Lipschitz plainness modules; exists_linearEquiv_euclidean is reused.",
+  "scope": "git status: only the files of this target are its own; the other untracked files belong to other targets.",
+  "docstrings": "Checklists and SCOPE present; true after the edits. The macro \\ed is written out in the three quotations."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-lorentz/campaign/T-loc-c0-cone-sandwich/REPORT.json",
+   "what": "False finding on the paper (:261-265): « the statement does not say that the box lies in φ(U) ». \\ed is (-ε, ε)^{d+1} (InexSchwarzschild2.tex:23). The clause « φ : U → ℝ^{d+1} » and the second question rest on the same mistake.",
+   "fix": "edits: withdrawn."
+  },
+  {
+   "severity": "major",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean, SCOPE",
+   "what": "« φ : U → ℝ^{d+1} is read with image exactly the box … The lemma does not say so »: false, same cause.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, footnote of :286",
+   "what": "The formula of F is misquoted, and the finding does not say that under a usual convention for smooth curves on closed intervals nothing is missing.",
+   "fix": "edits; same words in the curation and the binder."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean, quotation",
+   "what": "The matrix of m is left out without a sign.",
+   "fix": "edits."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+   "old": "> $\\gamma(0)$, an $\\varepsilon >0$, and a coordinate chart $\\varphi : U \\to \\ed$ such that\n",
+   "new": "> $\\gamma(0)$, an $\\varepsilon >0$, and a coordinate chart $\\varphi : U \\to (-\\varepsilon, \\varepsilon)^{d+1}$ such that\n",
+   "why": "\\ed is the author's macro for (-\\varepsilon, \\varepsilon)^{d+1} (InexSchwarzschild2.tex:23), not R^{d+1}. The quotation is expanded."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+   "old": "> are satisfied, where $m$ is the Minkowski metric on $\\R^{d+1}$.\n",
+   "new": "> are satisfied, where $m_{\\mu \\nu} = \\mathrm{diag}(-1, 1, \\ldots, 1)$ is the Minkowski metric on $\\R^{d+1}$.\n",
+   "why": "The displayed matrix of the statement had been left out of the quotation."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+   "old": "* `φ : U → ℝ^{d+1}` is read with image exactly the box `(-ε, ε)^{d+1}`, as in the proof (`:286`). The lemma does not say\n  so; its point 4 needs the box to be in the image.\n",
+   "new": "* `φ : U → (-ε, ε)^{d+1}` is printed; here it is onto the box (`φ.target = coordBox d ε`), since point 4 is about every point\n  of the box.\n",
+   "why": "False statement about the paper: the lemma does say that the chart takes its values in the box. \\ed is the author's macro for (-\\varepsilon, \\varepsilon)^{d+1} (InexSchwarzschild2.tex:23), not R^{d+1}."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+   "old": "  needs the curve for `s > 0`: it is extended by `exists_contDiffOn_extension`.\n",
+   "new": "  needs the curve for `s > 0`: it is extended by `exists_contDiffOn_extension`. No weaker reading is possible: point 2 with a\n  smooth `φ` makes the last piece extend smoothly past `0` (`Metric.IsNearMinkowskiChart.exists_extension`).\n",
+   "why": "The reading of « smooth » at the end of the curve is forced by the conclusion; proved, see the next edit."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+   "old": "  exact ⟨⟨ha.1.trans h10.1.1, h10.1.2⟩, h12, h13⟩\n\nend Lorentz",
+   "new": "  exact ⟨⟨ha.1.trans h10.1.1, h10.1.2⟩, h12, h13⟩\n\n/-- Point 2 of the lemma, with a chart of class C^n, needs the last piece of the curve to be the restriction of a curve of class\nC^n beyond `0`. So « smooth » on this piece must include its end. -/\ntheorem Metric.IsNearMinkowskiChart.exists_extension {d : ℕ} {g : Metric E M} {n : ℕ∞ω} {γ : ℝ → M} {δ ε : ℝ}\n    {φ : OpenPartialHomeomorph M (CoordSpace d)} (h : g.IsNearMinkowskiChart n δ ε φ)\n    (h2 : ∀ s ∈ Ioc (-ε) 0, γ s ∈ φ.source ∧ φ (γ s) = s • stdVec 0) :\n    ∃ c : ℝ → M, ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) n c (Ioo (-ε) ε) ∧ EqOn c γ (Ioc (-ε) 0) := by\n  refine ⟨fun s ↦ φ.symm (s • stdVec 0), h.contMDiffOn_symm.comp\n    (contMDiffOn_iff_contDiffOn.2 (by fun_prop)) fun s hs ↦ ?_, fun s hs ↦ ?_⟩\n  · rw [mem_preimage, h.target_eq]\n    intro μ\n    by_cases hμ : μ = 0\n    · subst hμ; simpa using hs\n    · simpa [hμ] using h.pos\n  · change φ.symm (s • stdVec 0) = γ s\n    rw [← (h2 s hs).2, φ.left_inv (h2 s hs).1]\n\nend Lorentz",
+   "why": "Written by the auditor; compiled. Shows that the regularity read at the end of the last piece is necessary."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Cones.lean",
+   "old": "> $\\big( x + C^+_{\\nicefrac{5}{6}}\\big) \\cap  \\ed \\subseteq I^+(x, (-\\varepsilon, \\varepsilon)^{d+1}) \\subseteq\n> \\big( x + C^+_{\\nicefrac{5}{8}}\\big) \\cap  \\ed$",
+   "new": "> $\\big( x + C^+_{\\nicefrac{5}{6}}\\big) \\cap (-\\varepsilon, \\varepsilon)^{d+1} \\subseteq I^+(x, (-\\varepsilon,\n> \\varepsilon)^{d+1}) \\subseteq \\big( x + C^+_{\\nicefrac{5}{8}}\\big) \\cap (-\\varepsilon, \\varepsilon)^{d+1}$",
+   "why": "\\ed is the author's macro for (-\\varepsilon, \\varepsilon)^{d+1} (InexSchwarzschild2.tex:23), not R^{d+1}. Expanded."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/StronglyCausal.lean",
+   "old": "> $I^-\\big(0, \\ed\\big) \\cap I^+\\big((-s_0, 0, \\ldots, 0), \\ed\\big)$ in $\\ed$ is compact.",
+   "new": "> $I^-\\big(0, (-\\varepsilon, \\varepsilon)^{d+1}\\big) \\cap I^+\\big((-s_0, 0, \\ldots, 0), (-\\varepsilon, \\varepsilon)^{d+1}\\big)$ in\n> $(-\\varepsilon, \\varepsilon)^{d+1}$ is compact.",
+   "why": "\\ed is the author's macro for (-\\varepsilon, \\varepsilon)^{d+1} (InexSchwarzschild2.tex:23), not R^{d+1}. Expanded."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-cone-sandwich/REPORT.json",
+   "old": "\"for every delta > 0 an open U containing gamma(0), eps > 0, a chart phi : U -> R^{d+1}\"",
+   "new": "\"for every delta > 0 an open U containing gamma(0), eps > 0, a chart phi : U -> (-eps,eps)^{d+1}\"",
+   "why": "\\ed is the author's macro for (-\\varepsilon, \\varepsilon)^{d+1} (InexSchwarzschild2.tex:23), not R^{d+1}."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-cone-sandwich/REPORT.json",
+   "old": ",\n    \":261-265. Point 4 is for all x in (-eps,eps)^{d+1}, but the statement does not say that the box lies in phi(U). The proof (:286) takes phi : U -> (-eps,eps)^{d+1}. Suggested: write phi : U -> (-eps,eps)^{d+1} in the lemma, onto.\"",
+   "new": "",
+   "why": "FALSE finding, to be withdrawn: the printed lemma has phi : U -> (-eps,eps)^{d+1}. \\ed is the author's macro for (-\\varepsilon, \\varepsilon)^{d+1} (InexSchwarzschild2.tex:23), not R^{d+1}."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-cone-sandwich/REPORT.json",
+   "old": "[-1/k, 0], not [-1, 0].\",\n    \"phi : U -> R^{d+1}: read with image exactly the box, as in the proof. This is stronger than an image that contains it.\"",
+   "new": "[-1/k, 0], not [-1, 0].\"",
+   "why": "Same mistake: there is no such reading."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-cone-sandwich/REPORT.json",
+   "old": "\"no OQ row. Two readings, below.",
+   "new": "\"no OQ row. One reading, below.",
+   "why": "Follows from the previous edit."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-cone-sandwich/REPORT.json",
+   "old": "\"See the two findings of schwlem:NormalForm (:261-265 and the footnote of :286).\"",
+   "new": "\"See the finding of schwlem:NormalForm (the footnote of :286).\"",
+   "why": "Follows from the withdrawal."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-cone-sandwich/REPORT.json",
+   "old": "It sets F(x_0, x) = (gamma_0^{-1}(x_0), x - gamma(gamma_0^{-1}(x_0))), « a diffeomorphism in a small enough neighbourhood of 0 ». The curve ends at s = 0, so gamma_0^{-1} is defined on one side only. A smooth extension of the last piece beyond its end is needed (Borel's lemma); the paper does not say so. The statement is not affected.",
+   "new": "It sets F(x_0, x) = (gamma^{-1}(x_0), x - gamma[gamma_0^{-1}(x_0)]), « a diffeomorphism in a small enough neighbourhood of 0 »; the first gamma^{-1} is a misprint for gamma_0^{-1}. Precision, not an error: the curve ends at s = 0, so gamma_0^{-1} is given on one side of 0 only, and F needs a smooth extension of the last piece past its end. The paper does not define « smooth » on an interval that contains an end. If it means the restriction of a smooth curve, nothing is missing; if it means one-sided derivatives of every order, the extension is Borel's lemma. The statement is not affected.",
+   "why": "The footnote is misquoted (it prints gamma^{-1}(x_0) in the first slot), and the finding must say that under a usual convention there is no gap."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-cone-sandwich/REPORT.json",
+   "old": "Read, not formalized.",
+   "new": "Checked by the auditor in Lean: 5/8 < 1/√(1 + a) does not give a < √39/5 (a = 3/2), and 5/8 < 1/√(1 + a²) is equivalent to it for a ≥ 0. Harmless: the bound of :553 is the right one.",
+   "why": "The finding is right; now checked."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0054-near-minkowskian-charts.md",
+   "content": "---\nid: 0054\ntitle: \"Near-Minkowskian charts of a continuous metric, the cone sandwich, and extending a curve past its end\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The chart: `Metric.exists_nearMinkowskiChart` at a point with a given timelike direction, `Metric.sbierski_lemma_2_4` along a timelike curve. Take `δ = coneDelta d` for the cones.\n- The cones, with a time orientation τ of M: `TimeOrientation.lt_of_sub_mem_conePlus` (5/6, inner) and `eq_or_sub_mem_conePlus_of_le` (5/8, outer, also for `≤`). The outer cone alone gives strong causality and compact closures; no push-up.\n- With no time orientation of M: work on the manifold U with `g.restrict U` and `IsChartOrientation`; `exists_isChartOrientation` gives one, `chartOn φ p` is the chart on U. All at once along a curve: `Metric.exists_chart_steps_1_1_1_2`.\n- `TimeOrientation.causality_locallyStronglyCausal` needs only a continuous metric in finite dimension.\n- A curve C^n up to the end of its interval extends past it, n ≤ ∞: `exists_contDiffOn_extension` (Borel's lemma on the line: `exists_contDiff_iteratedDeriv_eq`, absent from the pinned mathlib).\n- A curve with derivatives in the cone a|X| < X₀ has its chord in it: apply the linear form z ↦ z₀ − a⟨w, z⟩, w the unit chord, and its strict monotonicity. No integral, no arc length.\n- Read the macros of a TeX source before a finding on it: Sbierski's `\\ed` is the box, not ℝ^{d+1}.\n",
+   "why": "kb 0054."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.Extension\n",
+   "new": "import Lorentz.C0ConeSandwich.Extension\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.Chart\n",
+   "new": "import Lorentz.C0ConeSandwich.Chart\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.Cones\n",
+   "new": "import Lorentz.C0ConeSandwich.Cones\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.StronglyCausal\n",
+   "new": "import Lorentz.C0ConeSandwich.StronglyCausal\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.Examples\n",
+   "new": "import Lorentz.C0ConeSandwich.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.Extension\n",
+   "new": "import Lorentz.C0ConeSandwich.Extension\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Cones.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.Chart\n",
+   "new": "import Lorentz.C0ConeSandwich.Chart\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/StronglyCausal.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.Cones\n",
+   "new": "import Lorentz.C0ConeSandwich.Cones\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Examples.lean",
+   "old": "import LorentzScaffold.C0ConeSandwich.StronglyCausal\n",
+   "new": "import Lorentz.C0ConeSandwich.StronglyCausal\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich/Chart.lean",
+   "old": "layer 3, model C0). Cited, not marked: `schwlem:NormalForm` —\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:258–288`:\n",
+   "new": "layer 3, model C0). Certified:\n\n* **`schwlem:NormalForm`** — Lemma 2.4, `papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:258–278`:\n  `Lorentz.Metric.sbierski_lemma_2_4`.\n\nThe statement, with the macro `\\ed` written out:\n",
+   "why": "The mark."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0ConeSandwich.lean",
+   "old": "provides `locally_strongly_causal`). No label is\nmarked. The parts:",
+   "new": "provides `locally_strongly_causal`). Marked:\nLemma 2.4, in `C0ConeSandwich.Chart`. The parts:",
+   "why": "The umbrella repeats the mark without the label."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.C0Extension\n",
+   "new": "import Lorentz.C0Extension\nimport Lorentz.C0ConeSandwich\n",
+   "why": "Import."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/C0Curves.lean",
+   "old": "* Lemma 2.4, Prop 2.8 and Def 2.9 are not here;",
+   "new": "* Prop 2.8 and Def 2.9 are not here; Lemma 2.4 is in `Lorentz.C0ConeSandwich.Chart`;",
+   "why": "Stale."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ChronalNeighbours.lean",
+   "old": "* Lemma 2.4's near-Minkowskian chart and its cone estimates are not here\n  (`T-loc-c0-chart-diameter`).",
+   "new": "* Lemma 2.4's near-Minkowskian chart and its cone estimates are not here: they are in `Lorentz.C0ConeSandwich`.",
+   "why": "Stale."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ConvexCausality/Relations.lean",
+   "old": "(ladder `locally_strongly_causal`), and `M` need not be\nstrongly causal. -/",
+   "new": "(ladder `locally_strongly_causal`), and `M` need not be\nstrongly causal. Continuity is enough: `TimeOrientation.causality_locallyStronglyCausal` (`Lorentz.C0ConeSandwich`). -/",
+   "why": "The strict theorem is a special case of the new one, by another proof; a pointer avoids the duplicate being used."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` | a function on",
+   "new": "| `Lorentz.C0ConeSandwich.*` | Sbierski 1507.00601, Lemma 2.4: along a timelike curve, a chart onto a box with `\\|g_μν − m_μν\\| < δ`, for a continuous metric; Steps 1.1 and 1.2 of Theorem 3.1: `x + C⁺_{5/6} ⊆ I⁺(x) ⊆ x + C⁺_{5/8}` in the box; a continuous metric is locally strongly causal; a C^n curve extends past the end of its interval (Borel) |\n| `Lorentz.OpenFields` | a function on",
+   "why": "Module table."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "  Sbierski's Definition 2.15 (`TimeOrientation.IsCkExtension`) ask none (`Lorentz/C0Extension/`).\n",
+   "new": "  Sbierski's Definition 2.15 (`TimeOrientation.IsCkExtension`) ask none (`Lorentz/C0Extension/`).\n- **Charts of a continuous metric** are near-Minkowskian charts, `Metric.IsNearMinkowskiChart`: onto a box, components within\n  `δ` of Minkowski's, no exponential map (`Lorentz/C0ConeSandwich/`). With `δ = coneDelta d`, in the box, `x + C⁺_{5/6} ⊆ I⁺(x)`\n  and `J⁺(x) ⊆ {x} ∪ (x + C⁺_{5/8})`. For a metric with no time orientation the box is oriented by `∂/∂x₀` (`IsChartOrientation`).\n",
+   "why": "§ 4."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0053](entries/0053-enlarging-a-development.md) | pattern | Enlarging a development, the union of two, and maximal developments |",
+   "new": "| [0053](entries/0053-enlarging-a-development.md) | pattern | Enlarging a development, the union of two, and maximal developments |\n| [0054](entries/0054-near-minkowskian-charts.md) | pattern | Near-Minkowskian charts of a continuous metric, the cone sandwich, and extending a curve past its end |",
+   "why": "After the row 0053."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwlem:ExtensionLemma\"\n",
+   "new": "[[row]]\nlabel = \"schwlem:NormalForm\"\ndecls = [\"Lorentz.Metric.sbierski_lemma_2_4\", \"Lorentz.Metric.IsNearMinkowskiChart\", \"Lorentz.Metric.components\", \"Lorentz.minkowskiMatrix\", \"Lorentz.coordBox\", \"Lorentz.Metric.IsNearMinkowskiChart.mem_maximalAtlas\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-cone-sandwich, 2026-12-23; AUDIT-1): Lorentz.Metric.sbierski_lemma_2_4, for a continuous metric and a curve of Def 2.1 with corners, no time orientation. The reparametrisation is the linear one of the proof, s ↦ γ(k s), the same for every δ. The chart is onto the box and in the maximal atlas; its domain can be taken in a given neighbourhood of γ(0), as l.1578 uses.\"\npaper_findings = [\"Precision, not an error: footnote of the proof (l.286), F(x₀, x) uses γ₀⁻¹ on both sides of 0, but γ ends at s = 0. If « smooth » on an interval with an end means the restriction of a smooth curve, nothing is missing; if it means one-sided derivatives of every order, a smooth extension is needed (Borel's lemma; Lorentz.exists_contDiffOn_extension). The paper does not say which. In the same footnote the first component γ⁻¹(x₀) is a misprint for γ₀⁻¹(x₀).\"]\n\n[[row]]\nlabel = \"schwlem:ExtensionLemma\"\n",
+   "why": "New row, marked."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "Γ(0, ·) = λ (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).\"]\n\n[[row]]\nlabel = \"schwthm:MainThm\"",
+   "new": "Γ(0, ·) = λ (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).\", \"Step 1.3 (l.551): 1/√(1 + |σ̇|) is a misprint for 1/√(1 + |σ̇|²), σ̇ the spatial velocity; the bound √39/5 of l.553 is the right one, for the square. Also l.545, « for all s ∈ [0, 1] »: [−s₀, 0] is meant (audit of T-loc-c0-cone-sandwich).\", \"Precision, not an error: Step 1.1 (l.504), δ = 7/(32(d + 1)) works, and depends on the dimension only; Step 1.2 (l.528), every s₀ ∈ (0, ε) works, not only some (T-loc-c0-cone-sandwich).\"]\n\n[[row]]\nlabel = \"schwthm:MainThm\"",
+   "why": "Findings on the proof of Theorem 3.1."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "Open localisation: future_one_connected, locally_strongly_causal (not ladder nodes yet); the homotopy confinement is T-abs-diamond-confinement.",
+   "new": "Steps 1.1 and 1.2 are in Lean for a continuous metric (Lorentz.Metric.exists_chart_steps_1_1_1_2, T-loc-c0-cone-sandwich), with locally_strongly_causal (Lorentz.TimeOrientation.causality_locallyStronglyCausal); Minkowski is future one-connected (Causal.minkowski_futureOneConnected). Open: Step 1.3, the timelike diameter, and the assembly; the homotopy confinement is T-abs-diamond-confinement.",
+   "why": "Stale: both are ladder nodes, and both are proved for the models of this theorem."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "Open localisation: future_one_connected (Props 4.12, 6.5), locally_strongly_causal;",
+   "new": "Open localisation: future_one_connected (Props 4.12, 6.5); locally_strongly_causal is in Lean for a continuous metric (Lorentz.TimeOrientation.causality_locallyStronglyCausal, T-loc-c0-cone-sandwich);",
+   "why": "Stale."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "open localisation future_one_connected, locally_strongly_causal;",
+   "new": "open localisation future_one_connected; locally_strongly_causal is in Lean for a continuous metric (T-loc-c0-cone-sandwich);",
+   "why": "Stale."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "locally_strongly_causal by Lemma 2.4's cone\n#     sandwich, T-loc-c0-cone-sandwich)",
+   "new": "locally_strongly_causal by Lemma 2.4's cone\n#     sandwich, Lorentz.TimeOrientation.causality_locallyStronglyCausal, T-loc-c0-cone-sandwich)",
+   "why": "Header."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "a near-Minkowskian chart along a timelike curve. Metric: no layer-1 statement. Its ETT role",
+   "new": "a near-Minkowskian chart along a timelike curve. Metric: no layer-1 statement. In Lean as printed since 2026-12-23: Lorentz.Metric.sbierski_lemma_2_4, for a continuous metric with no time orientation; marked (T-loc-c0-cone-sandwich). The cone sandwich: Lorentz.TimeOrientation.cone_sandwich. Its ETT role",
+   "why": "Row schwlem:NormalForm."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwlem:NormalForm\"\n",
+   "new": "label = \"schwlem:NormalForm\"\nfindings = [\"Precision, not an error: footnote of the proof (l.286), F(x₀, x) uses γ₀⁻¹ on both sides of 0, but γ ends at s = 0. If « smooth » on an interval with an end means the restriction of a smooth curve, nothing is missing; if it means one-sided derivatives of every order, a smooth extension is needed (Borel's lemma; Lorentz.exists_contDiffOn_extension). The paper does not say which. In the same footnote the first component γ⁻¹(x₀) is a misprint for γ₀⁻¹(x₀).\"]\n",
+   "why": "Finding, as in the curation."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "the chart diamond precompact with timelike diameter ≤ C_td (C0, T-loc-c0-chart-diameter).",
+   "new": "the chart diamond precompact (Steps 1.1, 1.2 in Lean: Lorentz.Metric.exists_chart_steps_1_1_1_2) with timelike diameter ≤ C_td (C0, T-loc-c0-chart-diameter).",
+   "why": "Row schwthm:MinkInex."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": " \"Step 2.2 (:589) writes γ(1) = (Δ, 0, …, 0) where λ(1) is meant, the curve of that step being λ: a typo (same audit).\"]\nnote = \"Thm 3.1 (:475",
+   "new": " \"Step 2.2 (:589) writes γ(1) = (Δ, 0, …, 0) where λ(1) is meant, the curve of that step being λ: a typo (same audit).\", \"Step 1.3 (l.551): 1/√(1 + |σ̇|) is a misprint for 1/√(1 + |σ̇|²), σ̇ the spatial velocity; the bound √39/5 of l.553 is the right one, for the square. Also l.545, « for all s ∈ [0, 1] »: [−s₀, 0] is meant (audit of T-loc-c0-cone-sandwich).\", \"Precision, not an error: Step 1.1 (l.504), δ = 7/(32(d + 1)) works, and depends on the dimension only; Step 1.2 (l.528), every s₀ ∈ (0, ε) works, not only some (T-loc-c0-cone-sandwich).\"]\nnote = \"Thm 3.1 (:475",
+   "why": "Findings of the row schwthm:MinkInex."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "opposite sign conventions for s₀, notational (same audit).\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"T-loc-c0-cone-sandwich\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "new": "opposite sign conventions for s₀, notational (same audit).\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "why": "C0 list of label = \"schwthm:dimensional_maximal_analytic_schwarzschild\": the target is done, its Lean name replaces it."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "ood of γ 1), as Thm 3.1 Step 1.1 uses Lemma 2.4 only there.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"locally_strongly_causal\"]\nby = [\"T-loc-c0-cone-sandwich\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\"]",
+   "new": "ood of γ 1), as Thm 3.1 Step 1.1 uses Lemma 2.4 only there.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.Metric.sbierski_lemma_2_4\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\"]",
+   "why": "C0 list of label = \"schwlem:NormalForm\": the target is done, its Lean name replaces it."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "embly needs no comparison of the two Minkowski causalities.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"T-loc-c0-cone-sandwich\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "new": "embly needs no comparison of the two Minkowski causalities.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "why": "C0 list of label = \"schwthm:MinkInex\": the target is done, its Lean name replaces it."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "the wave of 7): the assembly is T-loc-schw-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"T-loc-c0-cone-sandwich\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "new": "the wave of 7): the assembly is T-loc-schw-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "why": "C0 list of label = \"schwthm:MainThm\": the target is done, its Lean name replaces it."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "le, by the general form of T-loc-minkowski-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"locally_strongly_causal\"]\nby = [\"T-loc-c0-cone-sandwich\", \"T-loc-c0-chart-diameter\"]",
+   "new": "le, by the general form of T-loc-minkowski-c0-inextendible.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\"]",
+   "why": "C0 list of label = \"schwthm:Exterior\": the target is done, its Lean name replaces it."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "ngly_causal is of M̃, at the exit point (Step 1.1's chart).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"locally_strongly_causal\"]\nby = [\"T-loc-c0-cone-sandwich\", \"T-loc-c0-chart-diameter\"]",
+   "new": "ngly_causal is of M̃, at the exit point (Step 1.1's chart).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"T-loc-c0-chart-diameter\"]",
+   "why": "C0 list of label = \"schwthm:Inex\": the target is done, its Lean name replaces it."
+  }
+ ],
+ "lean_written_by_the_auditor": "Metric.IsNearMinkowskiChart.exists_extension (in edits, Chart.lean; compiled in the patched file, standard axioms): point 2 forces the last piece to extend past 0. Not to be read by its author only: the closer or the coordinator should check its statement. Two unfiled checks on :551: 5/8 < 1/√(1 + 3/2) while √39/5 < 3/2; and for a ≥ 0, 5/8 < 1/√(1 + a²) ↔ a < √39/5.",
+ "notes": "Apply edits, then new_files, then graduation, in order; each `old` occurs once at its turn (simulated), and the TOML files parse afterwards. Not run: make check, tools/binder.py, tools/ledger_curate.py, tools/restate.py, and a build after the move."
+}

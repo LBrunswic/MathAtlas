@@ -423,7 +423,7 @@ section Existence
 variable [FiniteDimensional ℝ E] [T2Space M] [IsManifold 𝓘(ℝ, E) 3 M]
 
 /-- **A C² metric is locally strongly causal** (ladder `locally_strongly_causal`), and `M` need not be
-strongly causal. -/
+strongly causal. Continuity is enough: `TimeOrientation.causality_locallyStronglyCausal` (`Lorentz.C0ConeSandwich`). -/
 theorem causality_locallyStronglyCausal (hg : g.IsCkMetric 2) (τ : TimeOrientation g) :
     τ.causality.LocallyStronglyCausal := fun p ↦ by
   obtain ⟨V, -, hp, -, w, h⟩ := exists_isConvexNormal (m := 1) one_ne_zero (n := 2) (k := 3)
