@@ -1704,3 +1704,14 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - The two tamifying targets (BTZ, E_α) lose their open question; the next planning run rescopes and promotes them.
 - Still open for the programme: OQ-108 (Galileo), and T-abs-scaffold-c-ext-connexe (with OQ-94).
 - next: T-abs-gluing-design, T-pkg-smooth-lorentz (master), T-abs-hoist-cbg-geometry (closer)
+
+## 2026-12-23 · wave of 3 · T-pkg-smooth-lorentz, T-abs-gluing-design, T-abs-hoist-cbg-geometry
+- T-pkg-smooth-lorentz (package): lean-lorentz exists (763b1eea; DEC-147, DEC-307, DEC-310). One type of metric, continuous, regularity a hypothesis; time orientations; the precausality of piecewise C¹ causal curves with (a), (b), (c); Minkowski space. Audited twice: a Lipschitz metric asks for a C² manifold (major, fixed).
+- T-abs-gluing-design (abstract): lean-causal/docs/GLUING-DESIGN.md (554654d3; DEC-167, DEC-308, DEC-309). Audited twice: the field could not be filled as first written (blocker, fixed), so a precausality-level step comes before it. Four steps: gluing on precausalities; the 28 objects restated (four parts); the field; the records.
+- T-abs-hoist-cbg-geometry (abstract, layer 1): CBG imports no model (e8e0bdfd; DEC-197, DEC-311). A2 asks eight consumed facts. Audit: minor, fixed.
+  - The curvesExtend fields of A2 and B3 were removed on the scope's reading of DEC-190. OQ-98 (c), which asks exactly this, is still OPEN; the author has been asked to confirm.
+- ladder: 432/432 pairs classified, 27 properties, 28 implications, 149 consequences; its CBG comments and `under`s follow the new fields
+- binders: status lines unchanged; the sbierski-mghd header notes that T-bind-cbg-hoist rewrites what it says of A2
+- gates: lean-lorentz ✓, lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, hub: all gates green, no new red
+- commits: 763b1eea 554654d3 e8e0bdfd d227463d cc1808f7 f1fd4f27
+- next: `wave` is empty, so a planning run: the gluing step 1 by module groups and step 2 in four parts; T-lor-metric-causality; what the hoist unblocks (T-abs-cbg-initial-data, T-abs-cbg-corresponding-compact, T-bind-cbg-hoist); the tamifying targets after DEC-312
