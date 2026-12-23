@@ -66,7 +66,8 @@ future half-leaf of `p` is `{w | p →⁺ w}`, the past one `{w | w →⁺ p}`. 
 * **(a) Not the corollary.** The hypothesis of (3) is that `x` is in the closure of the half-leaf. Some
   half-leaf accumulates at every BTZ-like point (`exists_futureEnd_btzFuture`, `exists_pastEnd_btzPast`),
   but it is not proved that a half-leaf with a non-empty limit set accumulates at a BTZ-like point, nor
-  that one with an empty limit set accumulates at a photon. The light-like points and the extreme
+  that one with an empty limit set accumulates at a photon (both are in `GX.BBS.HSLeafEndsNoTachyon`, for a
+  region whose singular points are BTZ-like). The light-like points and the extreme
   BTZ-like points (l.2051–2052), and the space-like points of degree `2`, through which the paper
   continues the leaves (l.2027–2028) while `A.IsoFutLeafRel` stops, are not treated.
 * **(b) Links.** « BTZ-like » is the type of a link at `p̄` (`GX.SingularHSStructure.IsApexLink`,

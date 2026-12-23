@@ -1,0 +1,215 @@
+{
+ "target": "T-bbs-leaf-ends-no-tachyon",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "sha256": {
+  "HSLeafEndsNoTachyon.lean": "bbc6af3150109ede8a68d4b204ce2bb7f17b94e98ab17f1179be77282e3718d1",
+  "REPORT.json": "f701803eee9cfe480e3617b125d5dc53c4050f9fa28062d289fe3cac71f9b817"
+ },
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, rightly. For the class of regions the content of l.2048-2052 is there: at most one limit point in T, BTZ-like with the right sign; if none, convergence to a frontier photon of the right sign, whose component is one extreme BTZ-like point or a component of the non-isolated photons. Added relative to the paper and disclosed: every point of T ∩ 𝒮 is BTZ-like."
+  },
+  {
+   "label": "bbsthm:thierry",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not claimed; thierry_of_inputs is an implication whose docstring says so (DEC-318)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "HSLeafEndsNoTachyon.lean and its copy renamed to GX with « open GX » dropped: lake env lean -DwarningAsError=true, no output. #print axioms on all 32 declarations of the renamed copy: propext, Classical.choice, Quot.sound. The four text corrections applied to the renamed copy: exit 0, no output. No lake build."
+ },
+ "checks": {
+  "a_leaf_ends": "Hypotheses: CompactSpace M, IsSingularHSSurface M A, ε² = 1, T ∈ dsRegions, no closed causal curve with range in T, T ∩ 𝒮 BTZ-like, p ∈ T regular. Nothing hidden (Hausdorff and locally connected come from IsSingularHSSurface). Dropping the degrees is right: future_sink and past_sink need only degree ≥ 1, so at a photon of degree ≥ 4 a half-leaf that accumulates still converges, and the wrong direction does not accumulate. Checked by compiling: for a circle of type .lightlike true true 4 at a point of ∂ℍ²₊ the suspension satisfies Hyps and p̄ is an end of one of its regions. Uniqueness is among all z' with FutureEnd, not only among ends. Signs agree with l.2049 and l.2051.",
+  "a_types": "A single statement giving for the future end « BTZ-like in T, or a frontier photon that is regular, extreme BTZ-like, light-like or of trivial holonomy » was derived from leaf_ends, photon_types and mem_or_photon_of_closure, and compiles.",
+  "b": "boundary_component: Z ⊆ frontier T ∩ bdPart A b for every photon z of frontier T, given no photon of Σ of degree ≥ 4. Alternatives: Z = {z} with a link of type .extremeBTZ b, or Z a component of the non-isolated photons. Circle only as an implication from CompactOneManifoldInput. limitSets is faithful; the order limit set is intersected with T, as disclosed.",
+  "c": "dsEndsAt_iff is the definition of DSEndsAt regrouped, dsEnds is literally GX.ThierryAssembly.DSEnds. « No closed causal curve in any de Sitter region » and ¬ A.HasCCC are equivalent (compiled), so dsEnds and dsEnds_of_dsPart are about the same surfaces. thierry_of_inputs still assumes the degrees, (I1), (I2) and the cited input; the docstring says that it is not bbsthm:thierry and that situation 0 is for H̄.",
+  "d": "btz_needed shows what is said, for .trivialHolonomy 2 over dS² and .spacelike c 2, both c, both ε, on compact connected surfaces without closed causal curve. That it is no counterexample to the corollary is said rightly: l.2027-2028 continue the leaves.",
+  "e": "Proved, not argued: cuspidal excluded by photon_types, time-like points and trivial holonomy over ℍ²± by mem_or_photon_of_closure, trivial holonomy over ∂ℍ²± covered.",
+  "f": "Hyps holds on HS² and on the suspensions; every hypothesis at once. Singular ends: .btzPast, .btzFuture, .extremeBTZ b, .lightlike b c 2, .trivialHolonomy 2 over ∂ℍ²±, each reached by a half-leaf. Regular photon ends: HS², where 𝒮 = ∅. Both alternatives of boundary_component are realised.",
+  "g": "exists_futureEnd_of_degree, exists_pastEnd_of_degree against IsFlowBox.futureEnd_iff, pastEnd_iff: not a duplicate. Common part: existence in degree 2. Here every degree ≥ 1; there which half-leaves. Keep both.",
+  "h": "Line citations and quotes checked against colI_v1.tex. Every declaration the REPORT names exists. REPORT.json is true except for the overlap noted in the findings; its other two docstring replacements match their files exactly once.",
+  "scope": "git status: in lean-gx only the dispatched file, its campaign directory, and files of T-bbs-apex-flow-box and T-bbs-line-foliation; lean-egf and papers/egf belong to another loop."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafEndsNoTachyon.lean: SCOPE (a), l.75-77",
+   "what": "The list before it is: space-like points of degree 2, points with trivial holonomy, Misner points. « The second » is therefore the points with trivial holonomy, which the paper does not have; the ones it excludes by causality (l.1120-1125) are the Misner points. Read as it stands, the sentence is false.",
+   "fix": {
+    "old": "The paper excludes the second by causality (l.1116–1125); that a Misner point gives a\n  closed causal curve is in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`),\n  so it is a hypothesis here.",
+    "new": "The paper excludes the Misner points by causality (l.1116–1125); that a Misner point gives a\n  closed causal curve is in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`),\n  so that `T` has none is part of the hypothesis here."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafEndsNoTachyon.lean: SCOPE (b), l.82-84",
+   "what": "A point over dS² with trivial holonomy δᵏ is a regular point declared singular only for k = 2; the hypothesis also excludes k ≥ 4. The last sentence (over ℍ²±) names no declaration, although it is proved.",
+   "fix": {
+    "old": "the half-leaves stop\n  there although the point could be declared regular (`btz_needed`, first type). Over `∂ℍ²±`, in\n  `frontier T`: allowed, and covered (`photon_types`). Over `ℍ²±`: not in `closure T`.",
+    "new": "the half-leaves stop\n  there although the point, if its degree is `2`, could be declared regular (`btz_needed`, first type). Over\n  `∂ℍ²±`, in `frontier T`: allowed, and covered (`photon_types`). Over `ℍ²±`: not in `closure T`\n  (`mem_or_photon_of_closure`), and neither is a time-like point."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafEndsNoTachyon.lean: docstring of mem_or_photon_of_closure, l.212",
+   "what": "The statement has no hypothesis « singular »: it is about every point of closure T.",
+   "fix": {
+    "old": "/-- A singular point in the closure of a de Sitter region `T` is in `T` or is a photon. -/",
+    "new": "/-- A point in the closure of a de Sitter region `T` is in `T` or is a photon; in particular it is not in\n`ℍ²±(Σ)`, regular or singular. -/"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafEndsNoTachyon.lean: Main declarations, l.46-48",
+   "what": "The overlap with T-bbs-apex-flow-box is said in the REPORT only. It is an overlap and not a duplicate: these two theorems give existence in every degree ≥ 1, IsFlowBox.exists_axis with futureEnd_iff, pastEnd_iff gives it in degree 2 and says which half-leaves. Text for the state after both have graduated; if T-bbs-apex-flow-box has not, leave the sentence out.",
+   "fix": {
+    "old": "some half-leaf of each direction ends.\n",
+    "new": "some half-leaf of each direction ends.\n  In degree `2`, which ones is `GX.ApexFlowBox.IsFlowBox.futureEnd_iff`, `pastEnd_iff`\n  (`GX.BBS.HSApexFlowBox`, not used here).\n"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-leaf-ends-no-tachyon/REPORT.json: stale_strict_docstrings[0]",
+   "what": "Its old text overlaps that of the T-bbs-apex-flow-box REPORT on the same sentence of HSLeafEndsRegular.lean SCOPE (a): once one is applied the other finds nothing. The new text also no longer says that the assembly is left for a region with a space-like point of degree 2.",
+   "fix": "Use master_text.strict_docstrings[0] and [1] in place of both entries."
+  },
+  {
+   "severity": "minor",
+   "where": "dispatch, ledger text (1)",
+   "what": "(i) leaf_ends does not state the type of the photon: photon_types does, and its list has one more case, trivial holonomy declared singular. (ii) The condition on degrees in boundary_component is on all photons of Σ. (iii) « a region without space-like singular point »: BTZ-like points are themselves space-like (l.866-879), so the phrase contradicts the statement. (iv) The circle needs the cited input.",
+   "fix": "master_text.Lclosed.note_append"
+  },
+  {
+   "severity": "minor",
+   "where": "dispatch, ledger text (3)",
+   "what": "thierry_of_inputs also needs Σ compact and connected and no photon of degree ≥ 4, and its case (1) is for H̄: with (I1), (I2) and the input proved the printed theorem would still not follow.",
+   "fix": "master_text.thierry.note_append"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml, bbscor:Lclosed, notes",
+   "what": "Two sentences of earlier notes speak without « in that file » of what this target now proves.",
+   "fix": [
+    {
+     "old": "That a non-empty limit set contains a BTZ-like point, which the first alternative also asserts, is not proved.",
+     "new": "That a non-empty limit set contains a BTZ-like point, which the first alternative also asserts, is not proved in that file."
+    },
+    {
+     "old": "except that the component of the photons through the limit point is not stated to be a circle.",
+     "new": "except that the component of the photons through the limit point is not stated in that file to be a circle."
+    }
+   ]
+  }
+ ],
+ "master_text": {
+  "Lclosed": {
+   "note_append": "T-bbs-leaf-ends-no-tachyon (2026-12-23), partial, the corollary for a de Sitter region whose singular points are all BTZ-like: on a compact singular HS-surface, for a de Sitter region T that contains no closed causal curve and all of whose singular points inside T are BTZ-like, and for either isotropic foliation, the future half-leaf of every regular point of T converges to exactly one point, which is either a future BTZ-like point of T or a photon of ∂ℍ²₊(Σ) on the frontier of T, and the past half-leaf likewise with past and ∂ℍ²₋(Σ) (leaf_ends; with the limit sets, limitSets). Such a photon is regular, light-like, extreme BTZ-like, or a point with trivial holonomy declared singular (photon_types). If no photon of Σ has degree ≥ 4, the component of the photons through it lies in the frontier of T and has one sign; it is one extreme BTZ-like point or a component of the non-isolated photons, which is a circle by the cited input CompactOneManifoldInput (DEC-295) (boundary_component). Neither positivity nor, for leaf_ends, a bound on the degrees is used. A space-like point of degree 2 in T is excluded by the hypothesis: the half-leaves of the library stop there, and the paper continues them (l.2027–2028); so the failure of leaf_ends with such a point (btz_needed) is not a counterexample to the corollary (GX/BBS/HSLeafEndsNoTachyon.lean).",
+   "note_edits": [
+    {
+     "old": "That a non-empty limit set contains a BTZ-like point, which the first alternative also asserts, is not proved.",
+     "new": "That a non-empty limit set contains a BTZ-like point, which the first alternative also asserts, is not proved in that file."
+    },
+    {
+     "old": "except that the component of the photons through the limit point is not stated to be a circle.",
+     "new": "except that the component of the photons through the limit point is not stated in that file to be a circle."
+    }
+   ],
+   "blocked_on": "the de Sitter regions with a space-like point of degree 2 (a point whose link is based at a point of dS², trivial holonomy included): the half-leaves with such a point in their closure, and the passage of a leaf through it, as at l.2027–2028 (N64 § 2; T-bbs-leaf-trapped-extended, T-bbs-tachyon-cycle-positive, then T-bbs-leaf-ends-general, all planned; the local statement at the point is in GX/BBS/HSApexFlowBox.lean); and that causality excludes the Misner points, which the library has for 𝔢(L) only (hasCCC_of_misner; no target yet). For the other regions the ends of the half-leaves are done (GX/BBS/HSLeafEndsNoTachyon.lean); that the photon component through an end is a circle rests on the cited input CompactOneManifoldInput (DEC-295)",
+   "decls_add": [
+    "GX.LeafEndsNoTachyon.leaf_ends",
+    "GX.LeafEndsNoTachyon.limitSets",
+    "GX.LeafEndsNoTachyon.photon_types",
+    "GX.LeafEndsNoTachyon.boundary_component",
+    "GX.LeafEndsNoTachyon.futureEnd_of_leaf",
+    "GX.LeafEndsNoTachyon.pastEnd_of_leaf",
+    "GX.LeafEndsNoTachyon.dsEndsAt"
+   ],
+   "extra_lean_files_add": [
+    "GX/BBS/HSLeafEndsNoTachyon.lean"
+   ],
+   "paper_findings": "no change; the finding on l.2044 stays true"
+  },
+  "thierry": {
+   "note_append": "T-bbs-leaf-ends-no-tachyon (2026-12-23): (I3) is proved for a compact singular HS-surface no de Sitter region of which contains a closed causal curve or a singular point other than BTZ-like (dsEnds). For such a surface, connected and with no photon of degree ≥ 4, the implication above has only (I1), (I2) and the cited input left as unproved hypotheses, and its case (1) is still for the completions H̄ (GX.LeafEndsNoTachyon.thierry_of_inputs; GX/BBS/HSLeafEndsNoTachyon.lean). The theorem is not proved.",
+   "blocked_on_edit": {
+    "old": "(I3) bbscor:Lclosed, with the passage from its text to DSEnds;",
+    "new": "(I3) bbscor:Lclosed, with the passage from its text to DSEnds, both done when no de Sitter region contains a closed causal curve or a singular point other than BTZ-like (dsEnds, GX/BBS/HSLeafEndsNoTachyon.lean) and open when one contains a space-like point of degree 2 (T-bbs-leaf-ends-general, planned);"
+   },
+   "decls_add": [],
+   "extra_lean_files_add": [
+    "GX/BBS/HSLeafEndsNoTachyon.lean"
+   ]
+  },
+  "kb": [
+   {
+    "title": "The ends of the half-leaves of a de Sitter region: LeafEndsNoTachyon.leaf_ends, or futureEnd_of_leaf when only the singular points near that half-leaf are BTZ-like",
+    "body": "M compact, A a singular HS-surface, no closed causal curve in T. GX.LeafEndsNoTachyon.IsEnd A T b z: z ∈ T of type .btzFuture (b = true) or .btzPast (b = false), or z ∈ frontier T ∩ bdPart A b. leaf_ends gives exactly one end for each half-leaf of a regular point when every point of T ∩ A.sing is BTZ-like. With other singular points in T use futureEnd_of_leaf / pastEnd_of_leaf: their hypothesis is only on the points of T ∩ A.sing in the closure of the half-leaf. There is no hypothesis on degrees and none on the frontier points; the type of a frontier end is photon_types. (I3) is dsEnds or dsEnds_of_dsPart; dsEndsAt_iff restates DSEndsAt with IsEnd."
+   },
+   {
+    "title": "At any photon in the closure of a de Sitter region: LeafEndsNoTachyon.future_at_photon and past_at_photon, no case on the type of the link",
+    "body": "M Hausdorff, T a de Sitter region, z ∈ closure T ∩ bdPart A true: a future half-leaf that accumulates at z converges to it, and no past half-leaf accumulates there (future_at_photon); dual for bdPart A false (past_at_photon). Neither compactness nor causality is used. They hide the cases regular, extreme BTZ-like, light-like and trivial holonomy, of any degree. photon_types lists the cases (cuspidal is excluded, since z ∈ closure T); link_types does it for a link over a boundary circle. mem_or_photon_of_closure: a point of closure T is in T or a photon."
+   },
+   {
+    "title": "A half-leaf that ends at a space-like apex of degree ≥ 1: go along the constant direction −n, LeafEndsNoTachyon.exists_futureEnd_of_degree",
+    "body": "For a link over p ∈ dS² of degree ≥ 1 the developing map is onto (LeafSinkLight.exists_devHomeo), so some s₀ develops the direction of −n, n = isoDir ε p; then vlift s₀ = a p − b n with b > 0, and arcPt p (vlift s₀) (arctan (u/(b − a u))) = isoCurve ε p (−u) (arcPt_eq_isoCurve). The path with s₀ fixed and u ↓ 0 is a LeafSink.IsLeafRay by LeafSinkExtreme.isLeafRay_of_read, and IsLeafRay.futureEnd concludes. The past is the antipodal structure. In degree 2, ApexFlowBox.IsFlowBox.futureEnd_iff and pastEnd_iff say which half-leaves end there; use exists_futureEnd_of_degree for existence in every degree ≥ 1."
+   }
+  ],
+  "kb_dropped": "the fourth proposal of the REPORT (suspensions as test surfaces) is true; left out for the limit of three",
+  "strict_docstrings": [
+   {
+    "file": "GX/BBS/HSLeafEndsRegular.lean",
+    "where": "SCOPE (a)",
+    "note": "Replaces the REPORT entries of BOTH targets on this sentence: they overlap, so the second one applied would not find its old text.",
+    "old": "through which the paper continues the leaf (l.2027–2028) while `A.IsoFutLeafRel` stops; the\n  assembly for a region, that is, that each half-leaf does end at one of the points above; and the circle\n  of (d). That causality",
+    "new": "through which the paper continues the leaf (l.2027–2028) while `A.IsoFutLeafRel` stops (the local\n  statement there is `GX.ApexFlowBox.apex_flowBox`), and the assembly for a region with such a point. For a\n  region all of whose singular points are BTZ-like the assembly, that is, that each half-leaf does end at one\n  of the points above, is `GX.LeafEndsNoTachyon.leaf_ends`. The circle of (d) is\n  `GX.LeafEndsNoTachyon.boundary_component`, under its hypotheses. That causality"
+   },
+   {
+    "file": "GX/BBS/HSLeafEndsRegular.lean",
+    "where": "SCOPE (a), the sentence before",
+    "old": "duals, applied in the first two files and not in the third.",
+    "new": "duals, applied in the first two files and, to the third, in `GX.BBS.HSLeafEndsNoTachyon`."
+   },
+   {
+    "file": "GX/BBS/HSLeafSink.lean",
+    "where": "SCOPE (a)",
+    "old": "nor\n  that one with an empty limit set accumulates at a photon. The light-like points",
+    "new": "nor\n  that one with an empty limit set accumulates at a photon (both are in `GX.BBS.HSLeafEndsNoTachyon`, for a\n  region whose singular points are BTZ-like). The light-like points",
+    "note": "The REPORT's text, checked."
+   },
+   {
+    "file": "GX/BBS/HSThierryAssembly.lean",
+    "where": "SCOPE (d)",
+    "old": "(I3): `dsEnds_of_no_sing`, and\n  `dsEnds_of_conclusionFails` for the surface of (c).",
+    "new": "(I3): `dsEnds_of_no_sing`,\n  `dsEnds_of_conclusionFails` for the surface of (c), and `GX.LeafEndsNoTachyon.dsEnds` when every singular\n  point in a de Sitter region is BTZ-like and no such region contains a closed causal curve.",
+    "note": "The REPORT's text, checked."
+   }
+  ],
+  "strict_docstrings_of_apex_flow_box": "The entries of that REPORT on HSIsotropicApexOrient, HSIsotropicApexChart and HSLeafNotTrapped do not meet these; their old texts are found once each. Their wording belongs to that target's audit.",
+  "file_edits": [
+   {
+    "old": "The paper excludes the second by causality (l.1116–1125); that a Misner point gives a\n  closed causal curve is in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`),\n  so it is a hypothesis here.",
+    "new": "The paper excludes the Misner points by causality (l.1116–1125); that a Misner point gives a\n  closed causal curve is in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`),\n  so that `T` has none is part of the hypothesis here."
+   },
+   {
+    "old": "the half-leaves stop\n  there although the point could be declared regular (`btz_needed`, first type). Over `∂ℍ²±`, in\n  `frontier T`: allowed, and covered (`photon_types`). Over `ℍ²±`: not in `closure T`.",
+    "new": "the half-leaves stop\n  there although the point, if its degree is `2`, could be declared regular (`btz_needed`, first type). Over\n  `∂ℍ²±`, in `frontier T`: allowed, and covered (`photon_types`). Over `ℍ²±`: not in `closure T`\n  (`mem_or_photon_of_closure`), and neither is a time-like point."
+   },
+   {
+    "old": "/-- A singular point in the closure of a de Sitter region `T` is in `T` or is a photon. -/",
+    "new": "/-- A point in the closure of a de Sitter region `T` is in `T` or is a photon; in particular it is not in\n`ℍ²±(Σ)`, regular or singular. -/"
+   },
+   {
+    "old": "some half-leaf of each direction ends.\n",
+    "new": "some half-leaf of each direction ends.\n  In degree `2`, which ones is `GX.ApexFlowBox.IsFlowBox.futureEnd_iff`, `pastEnd_iff`\n  (`GX.BBS.HSApexFlowBox`, not used here).\n"
+   }
+  ]
+ }
+}

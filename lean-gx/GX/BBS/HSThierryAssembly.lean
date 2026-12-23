@@ -113,8 +113,9 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
   nothing is claimed about `bbsthm:thierry` in that reading. (I3) holds on it: each of its de Sitter
   regions is adjacent to a hyperbolic region of each sign (`dsEnds_of_conclusionFails`). Whether (I1)
   holds on it is not known.
-* **(d)** Which inputs are theorems, and where. (I3): `dsEnds_of_no_sing`, and
-  `dsEnds_of_conclusionFails` for the surface of (c). (I1): the first sentence
+* **(d)** Which inputs are theorems, and where. (I3): `dsEnds_of_no_sing`,
+  `dsEnds_of_conclusionFails` for the surface of (c), and `GX.LeafEndsNoTachyon.dsEnds` when every singular
+  point in a de Sitter region is BTZ-like and no such region contains a closed causal curve. (I1): the first sentence
   of l.2036 is a theorem on the instances only; where every singular point is in `ℍ²(Σ)`,
   `thierry_of_timelike_sing` needs no more of (I1) than that sentence. (I2): only on the
   instances, and where no de Sitter region is adjacent to a hyperbolic one.

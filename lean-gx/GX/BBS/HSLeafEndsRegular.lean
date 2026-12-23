@@ -73,12 +73,15 @@ every de Sitter region (SCOPE (a)). 0 `sorry`, standard axioms only.
   BTZ-like points (l.2052; `GX.BBS.HSLeafSinkExtreme`), and at the light-like points of degree `≥ 2` and the
   points over `∂ℍ²±` whose link has trivial holonomy, which `A.sing` allows (`GX.BBS.HSLeafSinkLight`); the
   passage to a half-leaf is `GX.LeafSink.futureEnd_of_sink`, `notMem_closure_past_of_sink` and their
-  duals, applied in the first two files and not in the third. A cuspidal point has no de Sitter point near it. Left, for
-  `Σ` positive and causal (l.1862): the space-like points of degree `2`, those with trivial holonomy
-  included, through which the paper continues the leaf (l.2027–2028) while `A.IsoFutLeafRel` stops; the
-  assembly for a region, that is, that each half-leaf does end at one of the points above; and the circle
-  of (d). That causality excludes a Misner point is proved in the
-  library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`).
+  duals, applied in the first two files and, to the third, in `GX.BBS.HSLeafEndsNoTachyon`. A cuspidal
+  point has no de Sitter point near it. Left, for `Σ` positive and causal (l.1862): the space-like
+  points of degree `2`, those with trivial holonomy included, through which the paper continues the leaf
+  (l.2027–2028) while `A.IsoFutLeafRel` stops (the local statement there is
+  `GX.ApexFlowBox.apex_flowBox`), and the assembly for a region with such a point. For a region all of
+  whose singular points are BTZ-like the assembly, that is, that each half-leaf does end at one of the
+  points above, is `GX.LeafEndsNoTachyon.leaf_ends`. The circle of (d) is
+  `GX.LeafEndsNoTachyon.boundary_component`, under its hypotheses. That causality excludes a Misner
+  point is proved in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`).
 * **(b) Half-leaves.** The statements are about the two half-leaves of each point `p`, not about a
   parametrisation of the whole leaf by `ℝ`.
 * **(c) Limit sets.** `limitSet` is taken in `Σ` along the order of the half-leaf; l.2042–2043 use
