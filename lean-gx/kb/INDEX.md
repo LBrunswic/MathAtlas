@@ -1100,3 +1100,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1095](entries/1095-the-cone-chart-of-ads-at-a-point-of-c-or.md) | pattern | The cone chart of ũAdS₃ at a point of c̃ or c̃₊, all directions: GX.adsConeHomeo |
 | [1096](entries/1096-the-two-edges-of-one-removed-wedge-have.md) | pattern | The two edges of one removed wedge have the same sign: rapidity decreases along the oriented circle at p = isoBasePt, in the future and in the past arc alike |
 | [1097](entries/1097-suspension-of-a-circle-onto-a-cut-and-gl.md) | pattern | Suspension of a circle onto a cut and glued cone: injectivity of the developing map on one period is enough |
+| [1098](entries/1098-a-hyperbolic-region-without-cone-point-w.md) | pattern | A hyperbolic region without cone point whose circle develops onto ℝP̃¹ is a disc: HypExpDisc.exp_disc |
+| [1099](entries/1099-two-hs-maps-from-a-connected-open-set-of.md) | pattern | Two HS-maps from a connected open set of HS² that agree near one point agree: HypExpDisc.IsHSMap.eqOn |
+| [1100](entries/1100-every-element-of-so-1-2-fixes-a-point-of.md) | pattern | Every element of SO₀(1,2) fixes a point of the closed disc: HypExpDisc.exists_fixed |

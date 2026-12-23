@@ -1,0 +1,151 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-hyp-exp-disc",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSHypExpDisc.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": "3816fd2ec0179b55ccb4c2dd7399d9335469d9f1a3b0d5f1a6991c1ec100bc55",
+ "axioms": "propext, Classical.choice, Quot.sound at most, checked with collectAxioms on every theorem, def and structure of the file",
+ "checks": {
+  "typecheck": "taskset -c 0-11 lake env lean -DwarningAsError=true, from lean-gx: exit 0, no output",
+  "renamed_copy": "GXScaffold replaced by GX and the bare GX dropped from the `open` line: exit 0; same axioms. With the bare GX kept, as the graduation script does, `open PosposBothRegions (photonPt)` was ambiguous; it is now GX.PosposBothRegions, and the copy renamed by the rules of grad16.py compiles, exit 0, no output",
+  "lake_build": "lake build GXScaffold.BBS.HSHypExpDisc completed; no other lake build was running",
+  "causal_import_gate": "ok"
+ },
+ "labels": [
+  {
+   "label": "bbsprop:hypdegree0",
+   "tex_lines": [
+    1938,
+    2016
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GXScaffold.HypExpDisc.exp_disc",
+    "GXScaffold.HypExpDisc.isHypSidePair_of_isDev",
+    "GXScaffold.HypExpDisc.IsHSMap",
+    "GXScaffold.HypExpDisc.IsSideMap",
+    "GXScaffold.HypExpDisc.IsHypSidePair",
+    "GXScaffold.HypExpDisc.onto_needed_torus"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(roadmap) j has its values in H minus A.sing",
+     "here": "weakened",
+     "note": "not a hypothesis of exp_disc: off A.sing by the definition of an HS-map, in H by mapsTo_of_side. instance_hs2 and onto_needed_torus state it all the same"
+    },
+    {
+     "paper": "(roadmap) D onto",
+     "here": "carried",
+     "note": "used: onto_needed_torus"
+    },
+    {
+     "paper": "(roadmap) all other hypotheses",
+     "here": "carried",
+     "note": "word for word"
+    },
+    {
+     "paper": "closed connected positive causal HS-surface (l.1862)",
+     "here": "weakened",
+     "note": "a singular HS-surface; no compactness, connectedness, positivity, causality, cone-angle bound"
+    },
+    {
+     "paper": "(none)",
+     "here": "added",
+     "note": "the HS-map j on all of ℍ²_b: the case without cone point of the route of N65 § 2, in the roadmap's title"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Nothing printed is refuted or asserted here. This is one step of another proof than that of l.1946–2016."
+   ],
+   "questions": []
+  }
+ ],
+ "scope_items": [
+  {
+   "title": "HS-map; hyperbolic-side pair",
+   "status": "defined as in the block; every point of S is « considered »",
+   "decl": "GXScaffold.HypExpDisc.IsHSMap, GXScaffold.HypExpDisc.IsSideMap, GXScaffold.HypExpDisc.IsHypSidePair"
+  },
+  {
+   "title": "j injective, j(ℍ²_b) = H, H ∩ A.sing = ∅, IsOpenDisk H, frontier H = Z, hypCompletion A H = H",
+   "status": "proved",
+   "decl": "GXScaffold.HypExpDisc.exp_disc"
+  },
+  {
+   "title": "every IsDev A Z E D is a hyperbolic-side pair",
+   "status": "proved; Z is written connectedComponentIn A.photonPart z₀, z₀ a photon; E is composed with the inclusion of regSet A Z in M",
+   "decl": "GXScaffold.HypExpDisc.isHypSidePair_of_isDev"
+  },
+  {
+   "title": "instance HS², both b",
+   "status": "proved, for exp_disc and for isHypSidePair_of_isDev, all hypotheses at once",
+   "decl": "GXScaffold.HypExpDisc.instance_hs2, GXScaffold.HypExpDisc.instance_hs2_dev"
+  },
+  {
+   "title": "the regular HS-torus: all but « D onto » holds and j is not injective",
+   "status": "proved for every ζ > 0 and both b; also H is not a disc, frontier H ≠ Z, and j agrees with a side map at every a",
+   "decl": "GXScaffold.HypExpDisc.onto_needed_torus"
+  },
+  {
+   "title": "the closing step: E a⁺ = E a",
+   "status": "proved in the form E s = E t whenever bdPt b (D s) = bdPt b (D t), without « D onto »",
+   "decl": "GXScaffold.HypExpDisc.IsHypSidePair.eq_of_bdPt_eq"
+  },
+  {
+   "title": "(more than asked, from audit round 1) matching j with the k of the pair",
+   "status": "proved: j an HS-map on ℍ²_b equal to e.symm near e (E a) on ℍ²_b, e a chart at E a (so E a regular); for some G ∈ SO₀(1,2), σ ↦ j (G • σ) is an HS-map on ℍ²_b equal to k on W ∩ ℍ²_b for a side map (W, k) at a",
+   "decl": "GXScaffold.HypExpDisc.IsSideMap.exists_smul_eqOn"
+  }
+ ],
+ "route_differences": [
+  "a⁺ is not introduced and D is not shown monotone: the set of the s ∈ ℝ where j agrees with the side maps is open and closed in ℝ, so it is ℝ; E a⁺ = E a is then uniqueness of the limit of j. D is shown to be an open map (IsHypSidePair.isOpenMap).",
+  "The evidence compares two HS-maps at a point of ∂ℍ²_b by an element fixing an arc. This needs a chart at E a, absent if E a is singular, which the pair allows. germ_eq treats this case through the regular E a′, a′ ≠ a near a.",
+  "The fixed point of g in the closed disc comes from Causal.Flat.lorentz.exists_null_eigen_or_fixed_timelike (already imported by the strict BBS files), not from the trichotomy in PSL(2,ℝ)."
+ ],
+ "for_the_consumers": [
+  "T-bbs-hypdegree0 (1): exp_disc needs j with the existential h₀ only, not that j has its values in H. h₀ asks that j be equal to the k of the pair; a j equal to e.symm near e (E a) has first to be composed with an element of SO₀(1,2): IsSideMap.exists_smul_eqOn (added after audit round 1).",
+  "exp_disc accepts singular points on Z, but no pair through a light-like point is constructed; the consumer has to provide it.",
+  "scaffold/GXScaffold/BBS/HSConeRecut.lean, being written, imports this file for IsHSMap: its import has to follow this file at graduation."
+ ],
+ "extra_decls": [
+  "GXScaffold.HypExpDisc.exists_fixed",
+  "GXScaffold.HypExpDisc.exists_nhds_isPreconnected",
+  "GXScaffold.HypExpDisc.IsHSMap.eqOn",
+  "GXScaffold.HypExpDisc.IsHSMap.exists_eqOn",
+  "GXScaffold.HypExpDisc.IsHSMap.image_mem_nhds",
+  "GXScaffold.HypExpDisc.IsHSMap.exists_injOn",
+  "GXScaffold.HypExpDisc.IsHSMap.comp_smul",
+  "GXScaffold.HypExpDisc.lorentz_eq_of_eventually",
+  "GXScaffold.HypExpDisc.lorentz_eq_of_arc",
+  "GXScaffold.HypExpDisc.IsSideMap.exists_chart_eq",
+  "GXScaffold.HypExpDisc.IsHypSidePair.isOpenMap",
+  "GXScaffold.HypExpDisc.IsHypSidePair.germ_all",
+  "GXScaffold.HypExpDisc.exists_extension",
+  "GXScaffold.HypExpDisc.mapsTo_of_side",
+  "GXScaffold.HypExpDisc.IsSideMap.mono",
+  "GXScaffold.HypExpDisc.IsSideMap.exists_smul_eqOn"
+ ],
+ "kb_proposals": [
+  {
+   "title": "A hyperbolic region without cone point whose circle develops onto ℝP̃¹ is a disc: HypExpDisc.exp_disc",
+   "body": "IsHSMap A S j: j continuous on S, regular values, read in every chart near each point as an element of SO₀(1,2). IsHypSidePair A Z H b E D: the developing pair of Z read from the side of H, singular points of Z allowed; from a developing pair of a circle without singular point by isHypSidePair_of_isDev. exp_disc asks a j on all of ℍ²_b equal to the k of one side map on N ∩ ℍ²_b; not that j has its values in H. If j is only equal to e.symm near e (E a), use IsSideMap.exists_smul_eqOn. « D onto » cannot be dropped (onto_needed_torus)."
+  },
+  {
+   "title": "Two HS-maps from a connected open set of HS² that agree near one point agree: HypExpDisc.IsHSMap.eqOn",
+   "body": "M Hausdorff, S open and connected. In one chart one element of SO₀(1,2) serves on all of S (exists_eqOn). At a point of ∂ℍ²_b use exists_nhds_isPreconnected: arbitrarily small open W with W ∩ ℍ²_b connected (cones over balls of ℝ^{1,2}); then germ_of_frequently: agreement near points of ∂ℍ²_b arbitrarily close gives agreement near the point. This passes a singular point of Z, where there is no chart. To close a developed loop, show that j agrees with the local map at every s ∈ ℝ (open and closed) and compare limits (IsHypSidePair.eq_of_bdPt_eq): no first return, no monotonicity."
+  },
+  {
+   "title": "Every element of SO₀(1,2) fixes a point of the closed disc: HypExpDisc.exists_fixed",
+   "body": "For g ∈ Causal.Flat.lorentz 2 and a sign b, some w ∈ closure (HS.piece 2 (hypPiece b)) has g • w = w. No Brouwer and no trichotomy in PSL(2,ℝ): Causal.Flat.lorentz.exists_null_eigen_or_fixed_timelike gives a null eigenvector or a fixed time-like vector, lorentz.eigen_pos_of_null the sign of the eigenvalue; apply rayNormalize, and replace w by −w for the sign."
+  }
+ ],
+ "outdated_strict_docstrings": [],
+ "notes": "No strict docstring becomes false: HSAnnulusFullTurn l.65–66 (« bbsprop:hypdegree0, which is not proved in the hub ») and l.75–76 stay true. No declaration name begins with not_.",
+ "sha256_graduated_by_grad16_rules": "6e2f50fb59a9079048bfd0c281abe5d6b74ac305af75baf647e1a999aadf74be",
+ "audit": "Round 1 (AUDIT-1.json), minor: the 6 file_edits and the lean_addition applied verbatim; no existing name or statement changed. Two report_edits completed, since they described the file without the addition and before pair 6."
+}
