@@ -1,0 +1,56 @@
+{
+ "target": "T-bbs-pospos-closed-leaves",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial: right. (a) isoFolLeaf 1 is the strict TransGen of IsoArc 1; its plaques keep the (-1)-label (label_eq_of_mem_isoLeaf), while the cut leaf leafOver 1 u0 is the fibre of iota_1, the leaf L of F_1 (l.2165-2166). So eps = 1 is F_2, as HSTorusModel SCOPE (a); l.2026-2031 itself does not say which foliation is which. isoFolLeaf 1 (l-pt v) = leafSet is an equality of sets, both inclusions proved. (b) exists_two_closed_leaves assumes only 0 < zeta and -tanh(zeta/4) < l: two disjoint leaves, in region, compact, each the range of a future causal, 1-periodic, non-constant curve injective on [0,1[. (c) compactLeaves is a Set (Set (Sp h l)), so encard counts leaves as sets: 2 / 1 / 0, every zeta > 0 and every l. (d) Completed surface: same isoFolLeaf 1, on the regular de Sitter part; l != 0; existence of one cut chart; the count is not transported (SCOPE (d)). (e) 'two CCC' read as two in the surgered component: disclosed (SCOPE (b), REPORT question 2), and fair: 'still' refers to the two compact leaves of T' (l.2127-2128) and l.2170 says 'in T'; on the whole surface the count would be larger. (f) closed_leaves_one_instance is concrete at zeta = 1, l = 1 and l = -1. The sign of l is not decided anywhere."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true on the file: no output, exit 0. #print axioms on the 13 decls and 19 extra_decls of the REPORT: propext, Classical.choice, Quot.sound. No lake build was run, as dispatched; an olean newer than the source is present."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposClosedLeaves.lean:1555-1569 (and :45); lean-gx/campaign/T-bbs-pospos-closed-leaves/REPORT.json instances[1]",
+   "what": "completed_one_instance is said to be at zeta = 1, lambda = 1, but lambda does not occur in its statement: it drops Phi, the singular set and Surf one_pos 1, and says only that some cut chart D gives a compact surface with two disjoint CCC leaves. A D coming from another surgery would satisfy it. completed_exists_two_closed_leaves itself keeps Phi and is not affected.",
+   "fix": "Keep in the statement the clauses IsSingularHSSurface, sing = {xBar, yBar} and the isomorphism Phi from Surf one_pos 1 (or state L1, L2 inside Phi '' region one_pos 1)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposClosedLeaves.lean:1571-1577; lean-gx/campaign/T-bbs-pospos-closed-leaves/REPORT.json instances[2]",
+   "what": "The docstring says 'the hypotheses of isoFolLeaf_of_returnFixed are met', but the statement gives only the conclusion isoFolLeaf 1 (cutPt v) = leafSet v for some v; that B^-1 P v = v and P v is off the exit arc is used in the proof and not stated.",
+   "fix": "Add the two hypotheses to the statement as conjuncts, or cite GX.PosposSurvival.returnFixed_one_instance, which states them."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-pospos-closed-leaves/REPORT.json findings[1]; lean-gx/scaffold/GXScaffold/BBS/HSPosposClosedLeaves.lean SCOPE (a)-(b)",
+   "what": "The REPORT concludes l.2170 'the closed leaves of F_2 in T are destroyed' from compactLeaves = empty. This reads 'closed leaf' as 'compact leaf'. The reading is right (l.2127-2128: two compact leaves, which are CCC) but is not disclosed, and the paper also uses 'closed' for closed subsets (l.2146: 'closed, and not compact').",
+   "fix": "One sentence in SCOPE (a) and in the REPORT: 'closed leaf' (l.2170) is read as compact leaf, by l.2127-2128; it is not 'closed subset'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposClosedLeaves.lean:1004-1008, 36-38, 72-73",
+   "what": "The docstring speaks of 'the compact completed surface of pospos_complete_iso'. The statement is existential in L and D and drops the clauses of pospos_complete_iso that identify the link (lifted holonomy of P_lambda, light-like type); only Phi ties D to lambda, off xBar and yBar. SCOPE (d) does not say so.",
+   "fix": "Say 'a compact completed surface, for one cut chart D, tied to lambda by Phi; the type of the link is in pospos_complete_iso and not restated', or export the two HasType clauses."
+  }
+ ],
+ "remaining_clauses": [
+  "l.2162 'the positivity hypothesis is necessary': only in the scaffold (T-bbs-pospos-counterexample, HSHyphypNonPositive.lean, not strict yet); its wording waits on OQ-179.",
+  "l.2162-2164 'one annular past hyperbolic region connected to one annular future hyperbolic region by two de Sitter regions': regions and annuli are strict (hsTorusQuotient_regions_annuli); the adjacency is stated only on the completed double, lambda != 0 (Assembled.adjacent). I found no adjacency statement on the regular torus itself.",
+  "l.2165 'Pick up a photon x': general u0 for the gluing and for isoFolLeaf_of_returnFixed, but the thresholds, the count, the causality and 'every leaf' are at u0 = baseU, P = parab lambda only. I found no lemma reducing any photon of the arc and any parabolic fixing it to that case (boosts B_a commute with B_zeta), nor DEC-296 recording it as a normalisation. The choice of T is covered by TorusSwap.swap_spec.",
+  "l.2168 'x and y become positive tachyons': the links are light-like of degree 2, never space-like (recorded paper finding); the types are strict, and IsPositiveGlue iff 0 < lambda is stated on the completed double, not on the singly surgered completed surface.",
+  "l.2168-2169 'still admits two CCC, leaves of F_2': closed by this file for lambda > -tanh(zeta/4), if lambda > 0 is the positive way. If lambda < 0 were the positive way it would fail for lambda < -tanh(zeta/4), so it depends on the sign question.",
+  "l.2169-2170 'closed leaves destroyed': closed by this file (compactLeaves_eq_empty), with compact for closed; on the completed surface no CCC meets the region (completed_ccc_avoids), the absence of compact leaves there is not stated.",
+  "l.2170-2171 'every leaf joins the two boundary components': region_leaf_every_completed under DEC-316. Not stated: continuity of the rays, uniqueness of the accumulation point, and the identification of the two boundary components as circles on the singly surgered surface (it is on the double, adjacent_spec).",
+  "l.2171 'which is therefore causal': strict (isCausal_region, completed_ccc_avoids)."
+ ],
+ "scope": "git status shows no path of this target outside the dispatched file and campaign directory; the other uncommitted paths belong to other targets or loops."
+}

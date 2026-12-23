@@ -1035,3 +1035,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1030](entries/1030-an-annulus-is-not-a-disc-by-lifting-thro.md) | pattern | An annulus is not a disc by lifting through Circle.exp: AnnulusDisk.no_circle_retraction |
 | [1031](entries/1031-bisusp-s-off-its-apices-is-the-open-embe.md) | pattern | BiSusp S off its apices is the open embedding regMap of S × ]0, π[ |
 | [1032](entries/1032-the-suspension-of-a-btz-like-circle-is-t.md) | pattern | The suspension of a BTZ-like circle is the cheapest positive test surface for bbsprop:hyphyp |
+| [1033](entries/1033-to-show-a-set-is-a-whole-isotropic-leaf.md) | pattern | To show a set is a whole isotropic leaf prove it closed and stable under short plaque steps |
+| [1034](entries/1034-singularhsstructure-isiso-image-isofolle.md) | pattern | SingularHSStructure.IsIso.image_isoFolLeaf asks for target = univ |
+| [1035](entries/1035-the-largest-label-of-a-compact-leaf-on-a.md) | pattern | The largest label of a compact leaf on a section with an increasing return map is fixed |

@@ -77,7 +77,7 @@ printed « positive way » is not decided here. 0 `sorry`, standard axioms only.
   foliation `𝓕₂` » is `GX.BBS.HSTorusModel` SCOPE (a)'s `1`-isotropic leaves. The CCCs built here run
   along future `1`-leaves (they are the loops of chains of future `1`-arcs, `IsoFutLeafRel 1`), but
   the statements record only « CCC with base point on the cut leaf »; that the CCC *is* a closed
-  leaf is not stated as a separate lemma.
+  leaf is `GX.BBS.HSPosposClosedLeaves`.
 * **(b) Not decided.** Which sign of `λ` is the printed « positive way » (l.2168). The regime proved
   is `λ ≥ −tanh(ζ/4)`, i.e. `(−λ) · 1 ≤ tanh(ζ/4)` for `GX.Pospos.R ζ 1 (−λ)`
   (`HSPosposLeafReturn` SCOPE (b)); it contains `λ = 0` (no surgery) and every `λ > 0`.
