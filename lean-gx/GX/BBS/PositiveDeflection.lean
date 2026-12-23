@@ -70,7 +70,9 @@ paper's holonomy is `g⁻¹` for the factor `g` of the library's lifted holonomy
 * **(b) The base of the cover.** The degree-`2` link covered by the `k`-turn wedge link is the wedge
   `[a₁, b] ⊆ [a, b]` turning once glued by `ρ₁`, `ρ₁ᵏ = h`, not by `h` itself (the `k`-fold cover of
   the wedge glued by `h` has holonomy `hᵏ`).
-* **(c) Not claimed.** `c₊`'s negativity (l.1235–1237) is outside the labels' spans.
+* **(c) Not claimed.** `c₊`'s negativity (l.1235–1237) is outside the labels' spans. In the space `𝒯` of
+  `GX.BBS.AdSTachyonSpace` the links of `c` and of `c₊` have the same sign in each convention: `IsPositiveGlue`, and
+  not `IsPositive` (`GX.adsTachyon_lines_signs`, `GX.BBS.AdSTachyonLine`).
   `bbsrem:degk`'s first sentence for an arbitrary degree-`2k` singularity is `GX.bbsrem_degk_link_hs`
   (strict `HSDegree`), whose trivial-holonomy degeneracy (`GX.exists_kfold_cover_regular`) stands. l.1335–1336 is read as a construction: a `k`-turn
   wedge link has degree `2k` and is a `k`-fold cover; it is not claimed that every degree-`2k`

@@ -70,9 +70,9 @@ Target `T-bbs-ads-tachyon-space` (`roadmap/roadmap.toml`, kind `research`, no le
 
 ## SCOPE (disclosed)
 
-* **(a) Not here**: a singular AdS structure on `𝒯`, charts at the points of `c` and `c₊`, the type and the
-  sign of the two lines (l.1228–1237), a causality on `𝒯`. The structure of `adsTachyonD` is not carried to
-  `𝒯 ∖ (c ∪ c₊)` by a declaration of this file; only the homeomorphism it is carried by is given.
+* **(a) Not here**: a singular AdS structure on `𝒯`; charts at the points of `c` and `c₊`, the type and the
+  sign of the two lines (l.1228–1237), which are in `GX.BBS.AdSTachyonLine`; a causality on `𝒯`. The structure of
+  `adsTachyonD` is not carried to `𝒯 ∖ (c ∪ c₊)` by a declaration of this file; only the homeomorphism it is carried by is given.
 * **(b) Normalisation.** Everything is at the geodesic of record. The data of a general space-like geodesic are
   carried to those of record by an isometry (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the
   space `𝒯` is not transported.

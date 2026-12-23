@@ -1097,3 +1097,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1092](entries/1092-of-degree-0-for-a-circle-of-photons-is-a.md) | pattern | « Of degree 0 » for a circle of photons is AnnulusFullTurn.CircleOfDegreeZero, for circles without singular point only |
 | [1093](entries/1093-a-developing-pair-of-a-circle-of-photons.md) | pattern | A developing pair of a circle of photons of a singular HS-surface is checked chart by chart: AnnulusFullTurn.isDev_iff |
 | [1094](entries/1094-to-develop-along-a-leaf-without-a-univer.md) | pattern | To develop along a leaf without a universal cover of T: one group element at each point, locally constant (AnnulusFullTurn.Reads) |
+| [1095](entries/1095-the-cone-chart-of-ads-at-a-point-of-c-or.md) | pattern | The cone chart of ũAdS₃ at a point of c̃ or c̃₊, all directions: GX.adsConeHomeo |
+| [1096](entries/1096-the-two-edges-of-one-removed-wedge-have.md) | pattern | The two edges of one removed wedge have the same sign: rapidity decreases along the oriented circle at p = isoBasePt, in the future and in the past arc alike |
+| [1097](entries/1097-suspension-of-a-circle-onto-a-cut-and-gl.md) | pattern | Suspension of a circle onto a cut and glued cone: injectivity of the developing map on one period is enough |

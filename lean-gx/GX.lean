@@ -259,6 +259,7 @@ import GX.BBS.HSLeafEndsNoTachyon
 import GX.Topology.LineFoliation
 import GX.BBS.HSLineFoliation
 import GX.BBS.AdSTachyonSpace
+import GX.BBS.AdSTachyonLine
 import GX.BBS.HSLeafExtended
 import GX.BBS.HSRegionAnnulus
 import GX.BBS.HSRegionShapes
