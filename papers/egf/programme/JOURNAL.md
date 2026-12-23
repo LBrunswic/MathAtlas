@@ -477,7 +477,7 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
 - ledger: 14/16 rows closed (bucket A), unchanged
 - v2: dd23fb9; repro: a1c112b
-- gates: lean-egf ✓ (8244 declarations, 65 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: RED, see below
+- gates: lean-egf ✓ (8244 declarations, 65 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: RED on papers/ett's ledger only (and gate-tests, which re-runs papers-check): stale against lean-causal and the ett curation, under work by the live /ett-programme loop; not reverted
 - commits: 07d53ef7 1283bdcd f07452ea 0257b0d9 359870c7 (hub)
 - asks: OQ-178, OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
