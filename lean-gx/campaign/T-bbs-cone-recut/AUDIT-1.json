@@ -1,0 +1,195 @@
+{
+ "target": "T-bbs-cone-recut",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The mathematics is right and complete: every clause of the block is a field of IsConeRecut, at the strength asked, with no hidden hypothesis. Only wording is to change: one checklist line and one REPORT entry still speak of the title before its correction, and four docstring sentences are loose or omit something. No statement or proof changes.",
+ "further_round_needed": "By the rule that the last audit is clean, yes, limited to the five docstring pairs, the REPORT pairs and the master's text. The auditor compiled the file with the five pairs applied (sha256 below).",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean": "59c7cebe405d474e70769efe37ebd2ed9869f483aae71d416c29f0bfcea329d5",
+  "audited, renamed by grad16 rules": "2a913ef8efa3cbf19416c4d682c103831d9961876504d07211ae37b707ddb415",
+  "after lean_edits": "ab1b1a63603c7c4c215b161adfe00e5de9065748c46a9b27a71b6ba9f6aa9943",
+  "after lean_edits, renamed by grad16 rules": "134751438d29268bfc5cd828d8db28e681f5d76f962d0437c804e6cbb4bfd11b"
+ },
+ "labels": [
+  {
+   "label": "bbsprop:hypdegree0",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked. One step of another proof; no clause of the proposition is stated or proved, so the row keeps status none and gets no Lean file. « partial » in REPORT.json is about the target's label, not a claim on the row."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean -DwarningAsError=true on the file: exit 0, no output, 25 s. Renamed copy: HSHypExpDisc renamed first (6e2f50fb…, the hash of its AUDIT-2) and compiled to a scratch olean, then HSConeRecut renamed and compiled against it by a real import: exit 0, no output, no ambiguity. #print axioms on 14 theorems in the renamed copy: propext, Classical.choice, Quot.sound. The one match of the word sorry is the line « 0 `sorry` ». No lake build; nothing written in the package."
+ },
+ "checks": {
+  "a_statement": "exists_isConeRecut has the hypotheses of the block and no other: IsSingularHSSurface M A, IsApexLink x C with C.pt ∈ ℍ²_b, C.coneAngle ≤ 2π, X ∈ ℍ²_b, any frame F at X, a′ < a < b < b′, b′ − a′ < θ, 0 < t₁ < t₂ < π, j an injective HS-map on S(I′, t₂), the limit x at X. x ∈ A.sing is a consequence. Fields: coe_U and isCompact_arc (K, compact in M); isSingularHSSurface; sing_eq; hypPart_eq for both signs; dsPart_eq; photonPart_eq; outside = (i), a partial homeomorphism U → M equal to the inclusion, of source the complement of j(S(I, t₁)) ∪ {x}, and an IsIso; inside = (ii); strictMono, h_before, h_after, h_image. No field is weaker than the block. h is a homeomorphism of ℝ (angles), more than asked on I′.",
+  "b_regular_at_x": "Really regular. sing_eq takes x out of A′.sing, and support_eq of a SingularHSStructure then gives a chart of the atlas at x, compatible with the others in SO₀(1,2) (compiled). The chart is built in exists_recut from Q (t, u) ↦ pol F (t, H (u − c)) with H (u + θ) = H u + 2π: it is injective and open because the total angle is exactly 2π. The other singular points have the same links: from outside and isApexLink_iff_of_isIso, for every z ∈ A′.sing and every C, A.IsApexLink z C ↔ A′.IsApexLink z C (compiled, « links » below). They all lie in U, since K is made of regular points (compiled, « sing_sub »).",
+  "c_radial": "Hypotheses: x in the source of a chart φ onto 𝔢(L) at height 0, C.pt and X in ℍ²_b, j an HS-map on an open S; then one δ for every connected W of polar parameters with 0 < t < δ and pol F v ∈ S, and one path of W, continuous on [0, 1[, with height → 0 and j → x. Conclusions: the reading G with G X = p for each point and each cone chart; the uniform limit on W; injectivity if the angles differ by less than the cone angle, which has no upper bound. It fits T-bbs-hyp-first-cone: T-bbs-hyp-complete gives the limit along one path, and W for B_c is {tan t (1 + cos²ψ) < 2 cos ψ, |ψ| < π/2} below height δ, connected (by hand).",
+  "d_no_widen": "It justifies the correction of the title: h continuous at a, the identity before a and + (2π − θ) after a is impossible for θ < 2π. It is stated for real angles. For directions modulo 2π the same argument holds because 0 < 2π − θ < 2π.",
+  "e_additions": "exists_isConeRecut_of_ray: only the limit along the geodesic of one direction φ₀ ∈ I′, which is what the first cone point gives when S(I′, t₂) leaves B_c. exists_isHSMap: (ii) as an injective HS-map k for A′ on the widened sector, with k (pol (t, h φ)) = j (pol (t, φ)); its hypothesis hreg follows from IsHSMap A.",
+  "f_sense_of_h": "h increases, is the identity on ]a′, a] and adds 2π − θ on [b, b′[; its image is the arc ]a′, b′ + 2π − θ[ of angle α′ + 2π − θ. Nothing is missing for f′ = ρ f ≥ f, but the comparison has to be written by the consumer. The polar angle at height π/4 lifts to a continuous injective r : ℝ → ℝ with bdPt b (r φ) = pol F (π/4, φ) and r (φ + 2π) = r φ + d, d = ±1 (compiled, « exists_angle_lift »). Let σ = r ∘ (· + 2π − θ) ∘ r⁻¹, a lift of rot F (2π − θ). If d = 1, σ y ≥ y; if Z crosses the sector by increasing angles, D′ = σ D after it and ρ = σ. If d = −1, σ y ≤ y; Z (D increasing) crosses by decreasing angles, D′ = σ D before the sector and D′ = D after it, so f′ = f σ⁻¹, conjugate to σ⁻¹ f, and ρ = σ⁻¹. In both cases ρ y ≥ y, and this is why the title of the consumer says « conjugate ». So the unknown orientation of F (SCOPE (c)) is harmless, and composing with rot F (−(2π − θ)) is not needed.",
+  "g_interfaces_for_hypdegree0": "Links in A′: ingredients provided, not stated; ten lines, below. H a region of A′: not stated; from hypPart_eq, below. closure H ⊆ U for π/4 < t₁ < 3π/4: not stated; below. Thinning I′: IsHSMap.mono, InjOn.mono and a one-line inclusion of sectors, below; that E covers an arc about z is left. From U back to M, IsOpenDisk, frontier and hypCompletion: left. j matched with the k of the pair: IsSideMap.exists_smul_eqOn, in HSHypExpDisc.lean.",
+  "h_instances": "instance_pi has all the hypotheses of exists_isConeRecut at once (θ = π, I′ = ]0, 2[, I = [1/2, 1], t₁ = 1 between π/4 and 3π/4, t₂ = 2 < 3π/4), and its conclusion; instance_radial the same for radial. That −p̄ ∈ U is not stated in instance_pi (𝒮′ is written as a preimage); it follows from « sing_sub ». exists_sectorMap gives a j at every cone point, for small radius.",
+  "i_docstring": "Quote of l.2074–2082, l.1938–1944, l.1946–2016, l.2074–2096: right. No bold label. Every declaration named exists. The exceptions are the findings.",
+  "scope": "The closer's files are the Lean file and the campaign directory. The rest of git status belongs to the other two targets, to the master (roadmap.toml, edits of N65-PROOF.json) or to other loops (lean-egf, lean-lorentz, references/egf-spectral-gap).",
+  "split": "Not worth it. The file compiles in 25 s and one import serves both consumers; T-bbs-hyp-first-cone also needs sector (§ 6). AdSTachyonLine, HSSingularities and IPm have similar or larger sizes. A split would mean new files to audit."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean:50 and REPORT.json, first entry of hypotheses",
+   "what": "The line quotes the title before its correction and reports « a < b » as a strengthening. The title now says « not reduced to a point ».",
+   "fix": "lean_edits 2, report_edits 1 and 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean:18",
+   "what": "« nothing is cut » does not say that a compact arc K is removed from M, which the table and SCOPE (b) do say.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean:2278",
+   "what": "The docstring of exists_isHSMap omits its hypothesis hreg (regular values of j) and the injectivity it proves.",
+   "fix": "lean_edits 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean:248 and :549",
+   "what": "The docstrings of eq_pol_of and minkQ_polVec do not say what the theorems state.",
+   "fix": "lean_edits 3 and 4"
+  }
+ ],
+ "lean_edits": [
+  {
+   "n": 1,
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean",
+   "old": "Here `x` is a cone point on the hyperbolic side and nothing is cut: the charts are changed in a sector.",
+   "new": "Here `x` is a cone point on the hyperbolic side, and the surface is not cut along a curve and glued again: a compact arc `K` is\nremoved, and the charts are changed in a sector."
+  },
+  {
+   "n": 2,
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean",
+   "old": "| « `I` a closed arc in the open arc `I′` of angle `α′ < θ` » | ⚠ `I = [a, b]` with `a < b`: not reduced to a point (`no_widen_of_point`) |",
+   "new": "| « `I` a closed arc not reduced to a point in the open arc `I′` of angle `α′ < θ` » | ✓ carried: `I = [a, b]`, `a < b`; for a point see `no_widen_of_point` |"
+  },
+  {
+   "n": 3,
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean",
+   "old": "/-- Two nonzero vectors, one a positive multiple of the other, have the same ray. -/",
+   "new": "/-- A vector with the components of `r • polVec F t φ`, `r > 0`, is on the ray `pol F (t, φ)`. -/"
+  },
+  {
+   "n": 4,
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean",
+   "old": "/-- The rotations of the angle do not move the height-`t` circle: `minkQ` of the polar vector. -/",
+   "new": "/-- `minkQ (cos t X̂ + sin t w) = −cos 2t`, whatever the direction `w`. -/"
+  },
+  {
+   "n": 5,
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSConeRecut.lean",
+   "old": "/-- **`j ∘ Σ_h⁻¹` is an HS-map for `A′`** on the widened sector, with `(j ∘ Σ_h⁻¹) (t, h φ) = j (t, φ)`:\nclause (ii) in the words of `IsHSMap`. -/",
+   "new": "/-- **`j ∘ Σ_h⁻¹` is an HS-map for `A′`** on the widened sector, injective, with `(j ∘ Σ_h⁻¹) (t, h φ) = j (t, φ)`:\nclause (ii) in the words of `IsHSMap`. Hypothesis: `j` has regular values on `S(I′, t₁)`, as every HS-map. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "n": 1,
+   "file": "lean-gx/campaign/T-bbs-cone-recut/REPORT.json",
+   "old": "\"here\": \"strengthened\",\n     \"note\": \"I = [a, b] with a < b. With I a point and θ < 2π, (ii) is impossible: no_widen_of_point\"",
+   "new": "\"here\": \"carried\",\n     \"note\": \"I = [a, b] with a < b; the title now says « not reduced to a point ». With I a point and θ < 2π, (ii) is impossible: no_widen_of_point\""
+  },
+  {
+   "n": 2,
+   "file": "lean-gx/campaign/T-bbs-cone-recut/REPORT.json",
+   "old": "\"paper\": \"(roadmap) I a closed arc in the open arc I′\"",
+   "new": "\"paper\": \"(roadmap) I a closed arc not reduced to a point in the open arc I′\""
+  },
+  {
+   "n": 3,
+   "file": "lean-gx/campaign/T-bbs-cone-recut/REPORT.json",
+   "old": "\"sha256\": \"59c7cebe405d474e70769efe37ebd2ed9869f483aae71d416c29f0bfcea329d5\"",
+   "new": "\"sha256\": \"ab1b1a63603c7c4c215b161adfe00e5de9065748c46a9b27a71b6ba9f6aa9943\""
+  },
+  {
+   "n": 4,
+   "file": "lean-gx/campaign/T-bbs-cone-recut/REPORT.json",
+   "old": "exit 0, no output (before a last change of one docstring, covered by the lake build)",
+   "new": "exit 0, no output (the docstring changes of AUDIT-1 included)"
+  },
+  {
+   "n": 5,
+   "file": "lean-gx/campaign/T-bbs-cone-recut/REPORT.json",
+   "old": "The file has 2496 lines;",
+   "new": "The file has 2497 lines;"
+  }
+ ],
+ "report_edits_note": "Text pairs on the raw JSON file; applied together they parse. The sha256 is that of the scaffold file after the five lean_edits.",
+ "master_text": {
+  "1_note": {
+   "file": "papers/bbs/certificate/curation.toml",
+   "row": "bbsprop:hypdegree0",
+   "field": "notes",
+   "draft_verdict": "To correct. « a chart of the hyperbolic plane » is a map j from a sector of HS² that may go beyond ℍ²_b, and its existence is a hypothesis; K is not explained; the links are not mentioned; « another setting » is vague.",
+   "append": "T-bbs-cone-recut (2026-12-23), another step of that proof: a cone point x of angle θ ≤ 2π on the hyperbolic side is made regular by changing the charts. The hypothesis is a map j from an open sector of HS² at a point X of ℍ²_b, of angle less than θ: j is injective, has regular values, is read in the charts near each point as an element of SO₀(1,2), and tends to x at X. Let K be the compact set j(arc), for a closed arc of directions inside the sector at one distance from X. Then the complement U of K has a structure of singular HS-surface for which x is regular, and which differs from the given one only at x and in the image of the smaller sector bounded by this arc. The hyperbolic, de Sitter and photon parts in U, the other singular points and their links are unchanged (exists_isConeRecut; GX/BBS/HSConeRecut.lean). The existence of j is a hypothesis, and the effect on the developing map of a circle of photons is not treated. The printed text regularizes other points, those of a de Sitter region and the light-like ones of C, by cutting along a light-like half-leaf and gluing again (l.2074–2082).",
+   "how": "Append after one space, at the end of the note as it stands after T-bbs-hyp-exp-disc."
+  },
+  "2_blocked_on": {
+   "verdict": "right as it stands, no correction",
+   "phrase": "the change of the charts that makes one cone point regular (GX/BBS/HSConeRecut.lean)",
+   "why": "The text already limits the route to cone angles ≤ 2π, and lists as left the first cone point (which produces j) and the effect on the developing map. The phrase on HSHypComplete.lean is not checked here."
+  },
+  "3_kb": [
+   {
+    "title": "Polar coordinates of HS² at a time-like point and of a singular HS-surface at a cone point: ConeRecut.pol, ConeRecut.ConePolar",
+    "body": "For F : GX.TFrame X, pol F (t, φ) = [cos t X̂ + sin t w] is a local homeomorphism for 0 < t < π (map_pol_nhds), unique modulo 2π (pol_eq_pol_iff); ∂ℍ²_b is the height π/4 (pol_mem_bdPiece_iff); rotations about X add to φ (rot_smul_pol). The height is invariant by Γ_X, which the parameter of GX.arcPt with an arbitrary lift is not. exists_conePolar gives Q (t, u), 0 < t < δ, u modulo the cone angle, at every x with a link at p̄ over a point of ℍ²_b; every chart reads Q near each point as g • pol F. Work with Q, without opening BiSusp or DevData."
+   },
+   {
+    "title": "An HS-map near a cone point is radial as soon as it tends to it along one path: ConeRecut.radial",
+    "body": "j an HS-map on an open set, W a connected set of polar parameters (t, φ) about X with t < δ. If j → x along one path of W whose height tends to 0, then j is read in the link as G • with G X = p, tends to x uniformly on W, and is injective on W if the angles of W differ by less than the cone angle. With polar coordinates Q at x: j (t, φ) = Q (t, φ + c), one c (ConePolar.radial). No bound on the cone angle."
+   },
+   {
+    "title": "To change the charts of a singular HS-surface on a set, put the arc to remove in the singular set, then restrict: ConeRecut.exists_recut",
+    "body": "exists_recut builds a SingularHSStructure on M whose singular set contains the compact arc K; restrictTo Kᶜ comes last, so chart changes are checked on M and not on a subtype. A chart defined by cases comes from exists_chart_of_map_nhds: injective on an open set, with map f (𝓝 m) = 𝓝 (f m) at each point; prove this through a parametrisation (map_nhds_of_param). Parts and links pass through an HS-isomorphism by regPiece_iff_of_isIso, singPiece_iff_of_isIso, isApexLink_iff_of_isIso."
+   }
+  ],
+  "4_strict_docstrings": "None. GX/BBS/HSAnnulusFullTurn.lean l.65–69 and GX/BBS/HSHyphypNonPositive.lean l.90, the two that cite l.2074, stay true: the printed regularization is not formalized. SCOPE (a) of HSHypExpDisc.lean stays true.",
+  "5_roadmap": {
+   "file": "roadmap/roadmap.toml",
+   "edits": [
+    {
+     "target": "T-bbs-cone-recut",
+     "field": "evidence",
+     "old": "Refuted by a chart change across a side of the sector outside SO₀(1,2).",
+     "new": "Refuted by a chart change across a side of the sector outside SO₀(1,2). Result (2026-12-23; GX/BBS/HSConeRecut.lean): proved as stated (GX.ConeRecut.exists_isConeRecut; the conclusion is the structure IsConeRecut). The limit of j at X along the geodesic of one direction of I′ is enough (exists_isConeRecut_of_ray). With I a point and θ < 2π no h as in (ii) exists (no_widen_of_point). h acts on the angles of a frame at X and increases. j composed with the inverse of Σ_h is an HS-map for A′ (IsConeRecut.exists_isHSMap). Also there: polar coordinates at a cone point (ConePolar, exists_conePolar) and the radial lemma (radial). Instance: cone angle π, x = p̄, t₁ = 1 > π/4, all hypotheses at once (instance_pi)."
+    },
+    {
+     "target": "T-bbs-cone-recut-circle",
+     "field": "evidence",
+     "old": "For θ = 2π, ρ = 1.",
+     "new": "For θ = 2π, ρ = 1. From GX/BBS/HSConeRecut.lean: « as produced by T-bbs-cone-recut » is GX.ConeRecut.IsConeRecut A x F θ a′ a b b′ t₁ j U A′ h. No field is missing (audit of T-bbs-cone-recut, with compiled proofs in its AUDIT-1.json): the side map in the sector is IsConeRecut.exists_isHSMap, elsewhere it is unchanged by the field outside; for π/4 < t₁ < 3π/4 the arc removed is in A.dsPart, so closure H ⊆ U, and H is a region of A′ by hypPart_eq. To prove here: a continuous injective r : ℝ → ℝ with bdPt b (r φ) = pol F (π/4, φ) and r(φ + 2π) = r φ + d, d = ±1; D′ is r ∘ h ∘ r⁻¹ ∘ D in the sector, after D is composed with one element of G̃. h adds 2π − θ ≥ 0 to the larger angles. If r increases with s along Z, ρ = r ∘ (· + 2π − θ) ∘ r⁻¹; if r decreases, D changes before the sector and not after it, and ρ is the inverse of that map. In both cases ρ y ≥ y: the orientation of the frame plays no part."
+    },
+    {
+     "target": "T-bbs-hyp-first-cone",
+     "field": "evidence",
+     "old": "come from the radial lemma of T-bbs-cone-recut: read in the link, j is G • with G X = p.",
+     "new": "come from the radial lemma (GX.ConeRecut.radial, GX/BBS/HSConeRecut.lean): it asks a connected set W of polar parameters (t, φ) about X, 0 < t < δ, with pol F (t, φ) in the open set where j is an HS-map, and the limit x along one path of W whose height tends to 0; it gives the reading G • with G X = p, the uniform limit on W, and the injectivity on W if its angles differ by less than the cone angle. To prove here: W for B_c. With ψ the angle from the direction of p, β < c is tan t · (1 + cos²ψ) < 2 cos ψ, |ψ| < π/2, so W is connected; the path is the geodesic from a point of B_c to X. The sector is GX.ConeRecut.sector F I′ t₂; for the re-cut, exists_isConeRecut_of_ray asks the limit only along the direction of p."
+    },
+    {
+     "target": "T-bbs-hypdegree0",
+     "field": "evidence",
+     "old": "the links and cone angles of the other points of H ∩ A.sing in A′, by (i);",
+     "new": "the links of the other points of H ∩ A.sing in A′, the same circles C and so the same cone angles, by GX.ConeRecut.isApexLink_iff_of_isIso applied to the field outside of IsConeRecut (compiled in the audit of T-bbs-cone-recut, about ten lines, like the passage of H from A.hypRegions b to A′.hypRegions b); the restriction of j to a thinner sector is IsHSMap.mono and Set.InjOn.mono;"
+    }
+   ],
+   "note": "Each old text occurs once in the hub's file and in dry17, and both parse after the four edits. If the audit of T-bbs-hyp-complete edits the same sentences, apply these first. Statuses by tools/roadmap.py set, without --evidence."
+  }
+ },
+ "lean_for_the_consumers": {
+  "note": "Compiled by the auditor against the renamed copy, standard axioms; not in the library and read by nobody else. Header: import GX.BBS.HSConeRecut, GX.BBS.HSRegionFrontier; open Set Filter Topology GX GX.ConeRecut; open GX.HypExpDisc (IsHSMap). links, region, closure_sub, sector_thin for T-bbs-hypdegree0; arc_ds, closure_sub, after, exists_angle_lift for T-bbs-cone-recut-circle.",
+  "lean": "noncomputable section\nvariable {M : Type*} [TopologicalSpace M] {X : HS 2} {A : SingularHSStructure M} {x : M}\n  {F : TFrame X} {θ a' a b b' t₁ : ℝ} {j : HS 2 → M}\n  {U : TopologicalSpace.Opens M} {A' : SingularHSStructure U} {h : ℝ ≃ₜ ℝ}\n\n/-- links -/\ntheorem links (hR : IsConeRecut A x F θ a' a b b' t₁ j U A' h) (ha : a' < a) (hb : b < b')\n    (hreg : ∀ σ ∈ sector F (Ioo a' b') t₁, j σ ∉ A.sing) {z : U} (hz : z ∈ A'.sing)\n    {L : Type} [TopologicalSpace L] (C : GammaLinkCircle L) :\n    A.IsApexLink (z : M) C ↔ A'.IsApexLink z C := by\n  obtain ⟨ψ, hs, he, hi⟩ := hR.outside\n  have hz' := hz\n  rw [hR.sing_eq] at hz'\n  have hzs : z ∈ ψ.source := by\n    rw [hs]\n    rintro (h1 | ⟨_, ⟨v, hv, rfl⟩, h1⟩)\n    · exact hz'.2 h1\n    · exact hreg _ ⟨v, ⟨hv.1, Icc_subset_Ioo ha hb hv.2⟩, rfl⟩ (h1 ▸ hz'.1)\n  have := isApexLink_iff_of_isIso hi hzs C\n  rwa [he] at this\n\n/-- singular points other than x lie in U -/\ntheorem sing_sub (hR : IsConeRecut A x F θ a' a b b' t₁ j U A' h) (ha : a' < a) (hb : b < b')\n    {t₂ : ℝ} (h0 : 0 < t₁) (h12 : t₁ < t₂)\n    (hj : IsHSMap A (sector F (Ioo a' b') t₂) j) : A.sing ⊆ U := by\n  intro m hm\n  rw [hR.coe_U]\n  rintro ⟨_, ⟨v, hv, rfl⟩, rfl⟩\n  refine (hj.2 _ ⟨v, ⟨?_, Icc_subset_Ioo ha hb hv.2⟩, rfl⟩).1 hm\n  rw [mem_singleton_iff.1 hv.1]; exact ⟨h0, h12⟩\n\ntheorem x_chart (hR : IsConeRecut A x F θ a' a b b' t₁ j U A' h) :\n    ∃ e ∈ A'.atlas, (⟨x, hR.mem_U⟩ : U) ∈ e.source :=\n  A'.exists_chart (by rw [hR.sing_eq]; exact fun h => h.2 rfl)\n\n/-- K in dS -/\ntheorem arc_ds (hR : IsConeRecut A x F θ a' a b b' t₁ j U A' h) (ha : a' < a) (hb : b < b')\n    {t₂ : ℝ} (h12 : t₁ < t₂) (hπ : t₂ < Real.pi)\n    (h4 : Real.pi / 4 < t₁) (h34 : t₁ < 3 * Real.pi / 4)\n    (hj : IsHSMap A (sector F (Ioo a' b') t₂) j) : (U : Set M)ᶜ ⊆ A.dsPart := by\n  rw [hR.coe_U, compl_compl]\n  rintro _ ⟨_, ⟨⟨t, φ⟩, hv, rfl⟩, rfl⟩\n  obtain rfl : t = t₁ := hv.1\n  have hS : pol F (t, φ) ∈ sector F (Ioo a' b') t₂ :=\n    ⟨(t, φ), ⟨⟨by linarith [Real.pi_pos], h12⟩, Icc_subset_Ioo ha hb hv.2⟩, rfl⟩\n  obtain ⟨e, he, hze⟩ := A.exists_chart (hj.2 _ hS).1\n  obtain ⟨g, hg⟩ := (hj.2 _ hS).2 e he hze\n  refine Or.inl ⟨e, he, hze, ?_⟩\n  have h1 : e (j (pol F (t, φ))) = g • pol F (t, φ) := hg.self_of_nhdsWithin hS\n  rw [h1, HS.smul_mem_piece_iff, HS.mem_piece_iff_region]\n  obtain ⟨k, hk, hQ⟩ := minkQ_pol F t φ\n  have : Real.cos (2 * t) < 0 := Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith) (by linarith)\n  unfold HS.region\n  rw [if_pos (by rw [hQ]; nlinarith)]\n\ntheorem closure_sub (hA : IsSingularHSSurface M A) {b₀ : Bool} {H : Set M} (hH : H ∈ A.hypRegions b₀)\n    (hU : (U : Set M)ᶜ ⊆ A.dsPart) : closure H ⊆ U := by\n  intro m hm\n  by_contra hc\n  have hd := hU hc\n  by_cases hmH : m ∈ H\n  · obtain ⟨y, hy, rfl⟩ := hH\n    exact disjoint_left.1 (A.disjoint_hypPart_dsPart b₀) (connectedComponentIn_subset _ _ hmH) hd\n  · have hp : m ∈ A.photonPart :=\n      GX.RegionFrontier.IsRegion.frontier_subset hA (Or.inr ⟨b₀, hH⟩) ⟨hm, fun hi => hmH (interior_subset hi)⟩\n    exact hp (Or.inr hd)\n\ntheorem region (hR : IsConeRecut A x F θ a' a b b' t₁ j U A' h) {b₀ : Bool} {H : Set M}\n    (hH : H ∈ A.hypRegions b₀) (hHU : H ⊆ U) :\n    (Subtype.val ⁻¹' H : Set U) ∈ A'.hypRegions b₀ := by\n  obtain ⟨y, hy, rfl⟩ := hH\n  have hyH := mem_connectedComponentIn hy\n  refine ⟨⟨y, hHU hyH⟩, by rw [hR.hypPart_eq]; exact hy, ?_⟩\n  apply Subset.antisymm\n  · refine IsPreconnected.subset_connectedComponentIn ?_ hyH ?_\n    · have h1 : IsPreconnected ((↑) '' ((↑) ⁻¹' connectedComponentIn (A.hypPart b₀) y : Set U) : Set M) := by\n        rw [show ((↑) '' ((↑) ⁻¹' connectedComponentIn (A.hypPart b₀) y : Set U) : Set M) =\n          connectedComponentIn (A.hypPart b₀) y from\n          Set.image_preimage_eq_of_subset fun m hm => ⟨⟨m, hHU hm⟩, rfl⟩]\n        exact isPreconnected_connectedComponentIn\n      exact IsInducing.subtypeVal.isPreconnected_image.1 h1\n    · rw [hR.hypPart_eq]; exact preimage_mono (connectedComponentIn_subset _ _)\n  · rw [← image_subset_iff]\n    refine IsPreconnected.subset_connectedComponentIn\n      (isPreconnected_connectedComponentIn.image _ continuous_subtype_val.continuousOn) ?_ ?_\n    · exact ⟨_, mem_connectedComponentIn (by rw [hR.hypPart_eq]; exact hy), rfl⟩\n    · rw [image_subset_iff, ← hR.hypPart_eq]; exact connectedComponentIn_subset _ _\n\n/-- thinning -/\ntheorem sector_thin {I I' : Set ℝ} (hI : I ⊆ I') {t t' : ℝ} (ht : t ≤ t') :\n    sector F I t ⊆ sector F I' t' := image_mono (prod_mono (Ioo_subset_Ioo_right ht) hI)\n\n/-- after the closed arc, the re-cut HS-map is j composed with a rotation about X; h θ=2π id -/\ntheorem after (hR : IsConeRecut A x F θ a' a b b' t₁ j U A' h)\n    (hreg : ∀ σ ∈ sector F (Ioo a' b') t₁, j σ ∉ A.sing) :\n    ∃ k : HS 2 → U, IsHSMap A' (sector F (Ioo a' (b' + (2 * Real.pi - θ))) t₁) k ∧\n      (∀ t ∈ Ioo 0 t₁, ∀ φ ∈ Ioc a' a, a < b' → (k (pol F (t, φ)) : M) = j (pol F (t, φ))) ∧\n      (∀ t ∈ Ioo 0 t₁, ∀ φ ∈ Ico b b', a' < b →\n        (k (rot F (2 * Real.pi - θ) • pol F (t, φ)) : M) = j (pol F (t, φ))) := by\n  obtain ⟨k, hk, -, hv⟩ := hR.exists_isHSMap hreg\n  refine ⟨k, hk, fun t ht φ hφ hh => ?_, fun t ht φ hφ hh => ?_⟩\n  · have := hv t ht φ ⟨hφ.1, hφ.2.trans_lt hh⟩\n    rwa [hR.h_before φ hφ] at this\n  · have := hv t ht φ ⟨hh.trans_le hφ.1, hφ.2⟩\n    rw [rot_smul_pol]\n    rwa [hR.h_after φ hφ] at this\nopen GX.HypExpDisc (bdPt)\n\n/-- the angle at X read on the universal cover of the circle at infinity -/\ntheorem exists_angle_lift (F : TFrame X) {b₀ : Bool} (hX : X ∈ HS.piece 2 (hypPiece b₀)) :\n    ∃ (r : ℝ → ℝ) (d : ℤ), Continuous r ∧ Function.Injective r ∧ (d = 1 ∨ d = -1) ∧\n      (∀ φ, r (φ + 2 * Real.pi) = r φ + d) ∧ ∀ φ, bdPt b₀ (r φ) = pol F (Real.pi / 4, φ) := by\n  have hπ := Real.pi_pos\n  have hmem : ∀ φ, pol F (Real.pi / 4, φ) ∈ HS.piece 2 (bdPiece b₀) := fun φ =>\n    (pol_mem_bdPiece_iff F hX (by positivity) (by linarith) φ).2 rfl\n  let q : C(ℝ, RP1) := ⟨fun φ => (rp1ToBd b₀).symm ⟨_, hmem φ⟩, (rp1ToBd b₀).symm.continuous.comp\n    (((continuous_pol F).comp (continuous_const.prodMk continuous_id)).subtype_mk _)⟩\n  obtain ⟨y0, hy0⟩ := RP1.proj_surjective (q 0)\n  obtain ⟨r, ⟨-, hr⟩, -⟩ := RP1.isCoveringMap_proj.existsUnique_continuousMap_lifts q 0 y0 hy0\n  have hrp : ∀ φ, RP1.proj (r φ) = q φ := fun φ => congrFun hr φ\n  have hb : ∀ φ, bdPt b₀ (r φ) = pol F (Real.pi / 4, φ) := fun φ => by\n    rw [bdPt, hrp]\n    show ((rp1ToBd b₀ ((rp1ToBd b₀).symm _) : HS.piece 2 (bdPiece b₀)) : HS 2) = _\n    rw [Homeomorph.apply_symm_apply]\n  have heq : ∀ {φ φ' : ℝ}, (∃ n : ℤ, r φ = r φ' + n) → ∃ n : ℤ, φ = φ' + n * (2 * Real.pi) := by\n    rintro φ φ' ⟨n, hn⟩\n    have h1 : pol F (Real.pi / 4, φ) = pol F (Real.pi / 4, φ') := by\n      rw [← hb, ← hb, bdPt, bdPt, hn, RP1.proj_add_int]\n    exact ((pol_eq_pol_iff F (v := (Real.pi / 4, φ)) (v' := (Real.pi / 4, φ'))\n      ⟨by positivity, by show Real.pi / 4 < Real.pi; linarith⟩\n      ⟨by positivity, by show Real.pi / 4 ≤ Real.pi; linarith⟩).1 h1).2\n  have hsh : ∀ φ, ∃ n : ℤ, r (φ + 2 * Real.pi) = r φ + n := fun φ => by\n    refine RP1.proj_eq_proj_iff.1 ((rp1ToBd b₀).injective (Subtype.ext ?_))\n    show bdPt b₀ _ = bdPt b₀ _\n    rw [hb, hb]; simpa using pol_add_int F (Real.pi / 4) φ 1\n  choose N hN using hsh\n  have hNc : Continuous N := by\n    refine Int.isClosedEmbedding_coe_real.isInducing.continuous_iff.2 ?_\n    have : ((↑) : ℤ → ℝ) ∘ N = fun φ => r (φ + 2 * Real.pi) - r φ := funext fun φ => by\n      show (N φ : ℝ) = _; rw [hN]; ring\n    rw [this]; fun_prop\n  have hNd : ∀ φ, N φ = N 0 := fun φ => PreconnectedSpace.constant inferInstance hNc\n  have hd : ∀ φ, r (φ + 2 * Real.pi) = r φ + N 0 := fun φ => by rw [hN, hNd]\n  -- injective on intervals shorter than 2π\n  have hloc : ∀ c e : ℝ, e - c < 2 * Real.pi → InjOn r (Icc c e) := fun c e hce φ hφ φ' hφ' h => by\n    obtain ⟨n, hn⟩ := heq (φ := φ) (φ' := φ') ⟨0, by simpa using h⟩\n    have : n = 0 := by\n      have : |(n : ℝ)| < 1 := by\n        rw [abs_lt]; constructor <;> nlinarith [hφ.1, hφ.2, hφ'.1, hφ'.2]\n      exact Int.abs_lt_one_iff.1 (by exact_mod_cast this)\n    rw [hn, this]; simp\n  have hne : r (2 * Real.pi) ≠ r 0 := by\n    have h1 := r.continuous.continuousOn.strictMonoOn_of_injOn_Icc' (a := 0) (b := 3 * Real.pi / 2)\n      (by positivity) (hloc _ _ (by linarith))\n    have h2 := r.continuous.continuousOn.strictMonoOn_of_injOn_Icc' (a := Real.pi) (b := 2 * Real.pi)\n      (by linarith) (hloc _ _ (by linarith))\n    have m0 : (0 : ℝ) ∈ Icc 0 (3 * Real.pi / 2) := ⟨le_rfl, by positivity⟩\n    have m1 : Real.pi ∈ Icc 0 (3 * Real.pi / 2) := ⟨hπ.le, by linarith⟩\n    have m2 : 3 * Real.pi / 2 ∈ Icc 0 (3 * Real.pi / 2) := ⟨by positivity, le_rfl⟩\n    have n1 : Real.pi ∈ Icc Real.pi (2 * Real.pi) := ⟨le_rfl, by linarith⟩\n    have n2 : 3 * Real.pi / 2 ∈ Icc Real.pi (2 * Real.pi) := ⟨by linarith, by linarith⟩\n    have n3 : 2 * Real.pi ∈ Icc Real.pi (2 * Real.pi) := ⟨by linarith, le_rfl⟩\n    have l1 : Real.pi < 3 * Real.pi / 2 := by linarith\n    have l2 : 3 * Real.pi / 2 < 2 * Real.pi := by linarith\n    rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2\n    · exact (((h1 m0 m1 hπ).trans (h2 n1 n2 l1)).trans (h2 n2 n3 l2)).ne'\n    · exact absurd (h1 m1 m2 l1) (h2 n1 n2 l1).le.not_gt\n    · exact absurd (h1 m1 m2 l1) (h2 n1 n2 l1).le.not_gt\n    · exact (((h2 n2 n3 l2).trans (h2 n1 n2 l1)).trans (h1 m0 m1 hπ)).ne\n  have hd0 := hd 0\n  rw [zero_add] at hd0\n  -- no value r 0 ± 1 strictly inside\n  have hno : ∀ s ∈ Ioo 0 (2 * Real.pi), ∀ n : ℤ, r s ≠ r 0 + n := fun s hs n h => by\n    obtain ⟨m, hm⟩ := heq ⟨n, h⟩\n    rw [zero_add] at hm\n    have h1 : (0 : ℝ) < m := by nlinarith [hs.1]\n    have h2 : (m : ℝ) < 1 := by nlinarith [hs.2]\n    have h1' : 0 < m := by exact_mod_cast h1\n    have h2' : m < 1 := by exact_mod_cast h2\n    omega\n  have hdd : N 0 = 1 ∨ N 0 = -1 := by\n    by_contra hc\n    push Not at hc\n    have h0 : N 0 ≠ 0 := fun h => hne (by rw [hd0, h]; simp)\n    rcases lt_or_gt_of_ne h0 with h | h\n    · have : (N 0 : ℝ) < -1 := by exact_mod_cast (show N 0 < -1 by omega)\n      obtain ⟨s, hs, hs'⟩ := intermediate_value_Ioo' (by positivity : (0 : ℝ) ≤ 2 * Real.pi)\n        r.continuous.continuousOn (show r 0 + ((-1 : ℤ) : ℝ) ∈ Ioo (r (2 * Real.pi)) (r 0) by\n          push_cast; rw [hd0]; constructor <;> linarith)\n      exact hno s hs _ hs'\n    · have : (1 : ℝ) < N 0 := by exact_mod_cast (show 1 < N 0 by omega)\n      obtain ⟨s, hs, hs'⟩ := intermediate_value_Ioo (by positivity : (0 : ℝ) ≤ 2 * Real.pi)\n        r.continuous.continuousOn (show r 0 + ((1 : ℤ) : ℝ) ∈ Ioo (r 0) (r (2 * Real.pi)) by\n          push_cast; rw [hd0]; constructor <;> linarith)\n      exact hno s hs _ hs'\n  have hdn : ∀ (n : ℤ) (φ : ℝ), r (φ + n * (2 * Real.pi)) = r φ + n * N 0 := by\n    intro n\n    induction n using Int.induction_on with\n    | zero => simp\n    | succ n ih => intro φ; rw [show φ + ((n : ℤ) + 1 : ℤ) * (2 * Real.pi) = (φ + (n : ℤ) * (2 * Real.pi)) + 2 * Real.pi by push_cast; ring, hd, ih]; push_cast; ring\n    | pred n ih => intro φ; have := hd (φ + (-(n : ℤ) - 1 : ℤ) * (2 * Real.pi)); rw [show φ + (-(n : ℤ) - 1 : ℤ) * (2 * Real.pi) + 2 * Real.pi = φ + (-(n : ℤ) : ℤ) * (2 * Real.pi) by push_cast; ring, ih] at this; push_cast at this ⊢; linarith\n  refine ⟨r, N 0, r.continuous, fun φ φ' h => ?_, hdd, hd, hb⟩\n  obtain ⟨n, hn⟩ := heq (φ := φ) (φ' := φ') ⟨0, by simpa using h⟩\n  replace h : r (φ' + n * (2 * Real.pi)) = r φ' := by rw [← hn]; exact h\n  rw [hdn] at h\n  have hz : (n : ℝ) * N 0 = 0 := by linarith\n  have : (n : ℝ) = 0 := (mul_eq_zero.1 hz).resolve_right (by\n    rcases hdd with h | h <;> rw [h] <;> norm_num)\n  rw [hn, this]; ring\nend"
+ }
+}

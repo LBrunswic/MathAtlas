@@ -1106,3 +1106,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1101](entries/1101-read-by-the-charts-as-g-c-near-every-t-d.md) | pattern | « Read by the charts as G • c near every t » does not determine a path where c stops: HypComplete.IsCoherentReading |
 | [1102](entries/1102-from-limits-along-paths-to-a-limit-withi.md) | pattern | From limits along paths to a limit within an open set, and at the points of a horocycle: HypComplete.exists_limit_within, exists_limit_horoball |
 | [1103](entries/1103-a-path-of-near-an-apex-without-metric-an.md) | pattern | A path of ℍ² near an apex, without metric and without link type: HypComplete.ConeChart.exists_lift, gaugeSq_le, photonB_cases |
+| [1104](entries/1104-polar-coordinates-of-hs-at-a-time-like-p.md) | pattern | Polar coordinates of HS² at a time-like point and of a singular HS-surface at a cone point: ConeRecut.pol, ConeRecut.ConePolar |
+| [1105](entries/1105-an-hs-map-near-a-cone-point-is-radial-as.md) | pattern | An HS-map near a cone point is radial as soon as it tends to it along one path: ConeRecut.radial |
+| [1106](entries/1106-to-change-the-charts-of-a-singular-hs-su.md) | pattern | To change the charts of a singular HS-surface on a set, put the arc to remove in the singular set, then restrict: ConeRecut.exists_recut |
