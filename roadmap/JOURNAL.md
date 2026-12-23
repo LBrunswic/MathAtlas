@@ -3042,3 +3042,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: efe77424, ledgers a75016bd
 - wall time: 20:21–21:09; agents in parallel: 3
 - next: T-bbs-classising-printed, T-bbs-ctc-own, T-bbs-ds-annulus-normal-form
+
+## 2026-12-23 22:03 · wave of 3 · T-bbs-classising-printed, T-bbs-ctc-own, T-bbs-ds-annulus-normal-form
+- T-bbs-classising-printed: closed; two independent audits (minor, minor, exact pairs applied). bbsprop:classising is marked, bucket A, one clause in a corrected form (a precision: read beside the Misner item, the printed sentence is right). The optional entry for the restatement register is not added, the finding being no refutation.
+- T-bbs-ctc-own: closed; two independent audits (minor, clean). bbslem:CTC is marked, bucket A. Closure of bbs 38 of 68. Slip of an auditor, reported by them and checked by the master: a ledger command run once in the hub on unchanged sources; nothing differs from HEAD.
+- T-bbs-ds-annulus-normal-form: closed; audit minor (round 1, exact pairs applied). First link of § 7; a false sentence of its REPORT on the angle of the holonomy is corrected (it is the cone angle, not twice it).
+- rulings (delegated): DEC-332, DEC-333.
+- promoted: T-bbs-ds-annulus-iso.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: all green (make rc 0)
+- commits: 08cd3865, ledgers 734852e4
+- wall time: 21:12–22:03; agents in parallel: 3
+- next: T-bbs-big-bang-future, T-bbs-ds-annulus-iso, T-bbs-inextensible-curves
