@@ -74,14 +74,14 @@ sign `+` for the antipodal structure. (7) The ends are filled by `GX.AnnulusFill
 
 ## SCOPE (disclosed)
 
-* **(a) Not `bbscor:de_sitter_region_homeomorphic`.** What separates `dsShapes_of_positive` from it: `CompactOneManifoldInput` is a hypothesis, a cited result not proved in the hub; « positive » is read in the
+* **(a) Not `bbscor:de_sitter_region_homeomorphic`.** What separates `dsShapes_of_positive` from it: `CompactOneManifoldInput` is a hypothesis, proved in `GX.CompactOneManifold.compactOneManifoldInput`; « positive » is read in the
   convention of record (`IsPositiveGlue`; OQ-179), and it is used only to exclude the closed extended leaves (whether the « CCC » of the text includes them is OQ-193: if it does, `dsShapes` needs no positivity). The points of `S₂` are of non-trivial
   holonomy, which is the statement of record by DEC-323 (b). The clause « every singular point in `dS²(Σ)` is BTZ-like or in `S₂` » is a hypothesis here; for a causal `Σ` it is `GX.MisnerNear.sing_of_isCausal`.
 * **(b) The index formula** (l.2031) is not used and not proved.
 * **(c) Closed extended leaves.** For one `ε` only. Without positivity of record it is a hypothesis: `dsShape` says nothing of a region with a closed extended leaf for both `ε`.
 * **(d) Regions with one isolated end** and the other on a component `Z` of the non-isolated photons: that `T` is a disc or an annulus is proved, not that `Z` is a circle.
 * **(e) Instances.** None has two extreme ends, nor one BTZ-like and one extreme: these clauses of `shapes_two_isolated` have no compiled instance; its hypotheses hold together on `instance_dsDouble`. No instance of the disc has a point of `S₂`. For the suspension of a space-like circle of
-  degree `2` the hypotheses (H) hold (`GX.ExtLeafProduct.instance_spacelike`), but that the components of its photons are circles is not proved here. No instance of `CompactOneManifoldInput` is compiled.
+  degree `2` the hypotheses (H) hold (`GX.ExtLeafProduct.instance_spacelike`), but that the components of its photons are circles is not proved in this file; it follows from `GX.CompactOneManifold.nonisolatedComponents_circle`. `CompactOneManifoldInput` is proved in `GX.CompactOneManifold.compactOneManifoldInput`.
 * **(f) `S₂`** contains the regular points declared singular, as in `instance_hsPt`, which is outside the statement of record (DEC-323).
 * **(g) `Ψ`** in `product_of_isolated` depends on `ε` and is not unique; its circle is a level of the gauge at the isolated end, not a set of ends.
 * **(h) `thierry_of_hyphyp`** does not prove `bbsthm:thierry`: it assumes `bbsprop:hyphyp` on the surface, `GX.ThierryAssembly.HyphypHolds A`, which is a theorem if the surface is closed, connected, causal, `IsPositiveGlue`, and every point of `S₂` has a link of non-trivial holonomy (`GX.HyphypTachyon.hyphypHolds`).

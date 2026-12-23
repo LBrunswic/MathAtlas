@@ -101,8 +101,9 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
 
 * **(a)** What separates this file from `bbsthm:thierry`: (I1)–(I3), the cited input, and in case (1) the
   passage from `H̄` to `H`. L.2217 makes that passage without argument. `H̄ ≠ H` needs a cuspidal point
-  in `closure H`; whether that occurs in case (1) is not decided here. For a positive
-  surface the argument of `bbsprop:hyphyp` seems to exclude it (N62 § 4; not formalized).
+  in `closure H`; whether that occurs in case (1) is not decided here. For `Σ` closed,
+  connected, causal and `IsPositiveGlue`, every point over `dS²` of degree `2` of which has a link of non-trivial holonomy, and whose
+  components of the non-isolated photons are circles, the situations hold with the discs `H` themselves (`GX.Thierry.thierry_of_circles`).
 * **(b)** OQ-176 is not decided: `thierry_of_inputs` concludes the stronger form.
 * **(c) OQ-179 is not decided.** « Positive » is used only to have (I2). In the convention of record,
   `IsPositiveGlue`, (I2) is what `bbsprop:hyphyp` asserts of a closed connected causal positive surface.
@@ -133,8 +134,8 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
   `dS²(Σ)` is BTZ-like and the surface is `IsPositiveGlue` (`GX.HyphypNoTachyon.hyphypHolds_of_isPositiveGlue`); and, tachyons allowed,
   on a closed connected causal singular HS-surface, `IsPositiveGlue`, every point over `dS²` of degree `2` of which has a link of non-trivial
   holonomy (`GX.HyphypTachyon.hyphypHolds`).
-* **(e)** The instances cannot include `CompactOneManifoldInput`, which is not proved; their situation is
-  proved without it.
+* **(e)** The instances do not include `CompactOneManifoldInput`, which is proved in
+  `GX.CompactOneManifold.compactOneManifoldInput`; their situation is proved without it.
 * **(f)** « The closure of each de Sitter component is a closed disk » (l.2221) is not proved; what is
   used is `IsHoleRegion`.
 

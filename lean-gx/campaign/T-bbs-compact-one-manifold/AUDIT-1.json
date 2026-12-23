@@ -1,0 +1,393 @@
+{
+ "target": "T-bbs-compact-one-manifold",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "scaffold file, its renamed copy (rules of /tmp/atlas02f/grad27.py, not run) and the two files of the split, in both forms: lean -DwarningAsError=true, no output, exit code 0. The only occurrence of « sorry » in the audited file is « 0 `sorry` » in the docstring. #print axioms on compactOneManifoldInput, nonempty_homeomorph_circle, circle_instance, nonisolatedComponents_circle, degree_needed, not_circle_of_three_arcs: propext, Classical.choice, Quot.sound."
+ },
+ "audited": {
+  "file": "lean-gx/scaffold/GXScaffold/Topology/CompactOneManifold.lean",
+  "sha256": "3505a86447b41d2777c22944018f66ef39c0f786249d4d7e944ce1b36ac61abb",
+  "report_sha256": "e571102ea03dca155b117eeac7aea7df9d7ca273fc5d6a7f088f54c35ac28f46"
+ },
+ "checks": {
+  "a": "`example : GX.CompactOneManifoldInput.{v} := GX.CompactOneManifold.compactOneManifoldInput` elaborates for a universe variable v; no hypothesis. The definition is the classical theorem: X : Type u, T2Space, CompactSpace, ConnectedSpace (so non-empty), every point in an open U with U homeomorphic to ℝ; conclusion Nonempty (X ≃ₜ Circle). Its antecedent holds for Circle (circle_instance).",
+  "b": [
+   "1. A continuous injective ℝ → X is open: read in a chart it is strictly monotone on a compact interval, and the intermediate value theorem gives a neighbourhood.",
+   "2. If a line f is on the line g at x and off it at a < x and b > x, the trace of f([a,b]) on g is that of f(]a,b[): closed by compactness and T2, open, not empty, so all of g. Hence g ⊆ f.",
+   "3. X compact: f(t) has a cluster point y at +∞. y is not on f, since f is an open embedding. For a small interval g(]-ε,ε[) around y, f avoids both ends g(±ε) after some T, so by connectedness f(]T,∞[) stays inside: f converges to y.",
+   "4. Finitely many lines cover X; f is a line that contains a maximal set of them; g is one of them through y, centred at y; y not on f gives that no line contains f and g. The end of f is on one side of g, made the left side by a reflection.",
+   "5. g(]-∞,0[) ⊆ f: otherwise g is off f at some a < 0 and at 0, on f between, so f ⊆ g by 2, against 4.",
+   "6. If g does not meet f on [0,∞[, f followed by g is continuous and injective, a line by 1, and contains f and g, against 4.",
+   "7. Otherwise d is the last parameter before a meeting point s with g d off f; by 2 again g([0,d]) is off f. f has a limit z at -∞ (3, reversed).",
+   "8. z = g d: if not, a neighbourhood of g d avoids the compact set {z} ∪ f(]-∞,T+1]); but g u, u just after d, is on f, and not at a parameter > T, where f is in g(]-∞,0[).",
+   "9. So f followed by g([0,d[) (f alone if d = 0) is injective, continuous, with the limit g d, not on it, at both ends: a continuous injective map from OnePoint ℝ, that is Circle, to X.",
+   "10. Its image is open by 1 applied to the arcs, compact, not empty; X is connected, so it is X, and the bijection is a homeomorphism (compact to T2).",
+   "Not circular: the whole argument compiles with `import Mathlib` alone (first file of the split); the definition of the input is used only in the statement of compactOneManifoldInput."
+  ],
+  "c": "nonisolatedComponents_circle: M compact, IsSingularHSSurface, no singular photon of degree ≥ 4, as in photonPart_global; Hausdorff is part of IsSingularHSSurface; connectedness is not used. degree_needed is not vacuous and has every other hypothesis (compact, singular HS-surface); the component contains three arcs from the apex that meet only there. So « without hypothesis » in the title of the target is false. The strict library and the ledger always carry the condition on the degrees or « causal » (l.1116, l.1862); nothing says otherwise, and the paper is not affected.",
+  "d": "Search of the environment (all 12 modules that name the input): 18 constants with it as a hypothesis, the closer's list exactly; 1 more type (boundary_component), and the definition LimitCase, with it inside. For each of the 18, the term with every binder of this type replaced by the theorem type-checks and its type no longer names the input. limitCase_circle, and the same for boundary_component, compiled. No cycle: the file imports HSPhotonGlobal only, which imports HSPhotonRegular and HSPhotonSingular; every other module may import it. Only the three declarations of HSPhotonGlobal itself cannot be restated in their file, unless the split is made.",
+  "e": "Every sentence of the docstring agrees with the declaration it names. Gale is given as the route proposed, with « the text was not at hand and nothing is quoted from it »: honest. REPORT.json is true; its 12 old strings occur once each, and the replacements are true (« it follows from nonisolatedComponents_circle » for the space-like circle of degree 2 was compiled). No bold label.",
+  "scope": "git status: this target has touched only its file and its campaign directory. HSThierry.lean and AdSPhotonLine.lean are of other targets."
+ },
+ "findings": [],
+ "recommendation": {
+  "choice": "split",
+  "why": "No module of GX/Topology imports GX/BBS. With the split the classification depends on mathlib only, and HSPhotonGlobal could import it, which the whole file does not allow. The cut is at the last section: definitions, statements and proofs are verbatim (checked by comparison); only the headers are new.",
+  "if_kept_whole": "Correct as well: no edit of the audited file; do not apply split nor report_edits, use the replacements of REPORT.json for GX/BBS/HSPhotonGlobal.lean, and in every other text below read GX/Topology/CompactOneManifold.lean for GX/BBS/HSPhotonCircles.lean (in the DEC row and the roadmap title, one file instead of two; in kb entry 1, drop « mathlib only » and the sentence on what HSPhotonGlobal can import)."
+ },
+ "split": {
+  "how": "Write the two contents (the first replaces the audited file), then graduate by the same rules, 'BBS/HSPhotonCircles' being added to the list; GX.lean needs both modules. The import of the second becomes GX.Topology.CompactOneManifold by the rule GXScaffold -> GX.",
+  "files": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CompactOneManifold.lean",
+    "sha256": "2a1a2a7d2d5dcb974b1ec4960cdc1ac10a056881d32682e82e7c9f044e54b5d6",
+    "graduated_as": "lean-gx/GX/Topology/CompactOneManifold.lean",
+    "graduated_sha256": "4b850037197af8c6c0b5b09a62633ba4c3a6d058495e1590f879f3ce0ed126f1",
+    "content": "import Mathlib\n\n/-!\n# A compact connected 1-manifold is a circle\n\nTarget `T-bbs-compact-one-manifold` (`roadmap/roadmap.toml`; research, stream bbs). No ledger label. This is the statement that DEC-295 names a\ncited input and that `GX.CompactOneManifoldInput` states (GX/BBS/HSPhotonGlobal.lean). This file imports mathlib only; the input in that form, and\nthe circles of photons, are in GX/BBS/HSPhotonCircles.lean.\n\n> a compact connected Hausdorff space every point of which has an open neighbourhood homeomorphic to `ℝ` is homeomorphic to `Circle`.\n\nIt is proved here in every universe (`nonempty_homeomorph_circle`, with `hasLines_of_charts`), without second countability among the hypotheses,\nwithout smooth structure and without triangulation.\n\n**Route.** D. Gale, *The classification of 1-manifolds: a take-home exam*, Amer. Math. Monthly 94 (1987) 39–44, is the route proposed by the\nroadmap; the text was not at hand and nothing is quoted from it. The proof here keeps the finite cover by open lines, and replaces the induction\non the number of charts by a maximal choice, and the study of the components of `U ∩ V` by `range_subset_of_mem_of_notMem`.\n\n## The proof\n\nA *line* is an open embedding `ℝ → X`; `HasLines X` says that every point is the value at `0` of a line.\n\n1. `isOpenEmbedding_of_injective`: a continuous injective map `ℝ → X` is a line (intermediate values in a chart).\n2. `range_subset_of_mem_of_notMem`: if `a < x < b`, `f x` is on the line `g` and `f a`, `f b` are not, then `g ⊆ f` (images are meant): the\n   trace of `f([a, b])` on `g` is that of `f(]a, b[)`, so it is closed and open.\n3. `exists_limit`: `X` being compact, a line `f` has a limit `y` at `+∞`, and `y ∉ f`: it passes at most once through each of the two ends of a\n   small interval around a cluster point.\n4. `exists_maximal_line`: cover `X` by finitely many lines, and take a line `f` for which the set of those contained in `f` is maximal. Let `y`\n   be the limit of `f` at `+∞` and `g` a line of the cover through `y`, with `g 0 = y` and, after reversing `g` if necessary, the end of `f`\n   in `g(]-∞, 0[)`.\n5. By 2 and maximality `g(]-∞, 0[) ⊆ f`. If `g([0, ∞[)` does not meet `f`, then `f ∪ g` is a line (`exists_glue`, and 1), against maximality.\n6. Otherwise there is `d ≥ 0` with `g([0, d])` outside `f` and `g(]d, s]) ⊆ f` for some `s > d`; then `f` tends to `g d` at `-∞`. So `f ∪ g([0, d[)`\n   is a line `φ` (`exists_glue`) that has the limit `g d` at both ends, `g d ∉ φ`.\n7. `circle_of_limits`: then `φ` and `g d` give a continuous injective map from `OnePoint ℝ`, that is from `Circle`\n   (`nonempty_onePoint_homeomorph_circle`), to `X`; its image is open by 1, compact, hence `X`.\n\n## Main declarations (all proved, 0 `sorry`, no axiom beyond the standard ones)\n\n* `nonempty_homeomorph_circle`: `X` Hausdorff, compact, connected, `HasLines X`; then `X ≃ₜ Circle`. `hasLines_of_charts`: the charts of the\n  statement give `HasLines X`.\n* `isOpenEmbedding_of_injective`: a continuous injective map from `ℝ` into a space with `HasLines` is an open embedding.\n\n## Hypothesis checklist\n\n| roadmap | here |\n|---|---|\n| compact, connected, Hausdorff | ✓ carried |\n| every point has an open neighbourhood homeomorphic to `ℝ` | ✓ carried; `HasLines X` in `nonempty_homeomorph_circle` |\n| for every universe `u` | ✓ `X : Type u` |\n| instance `Circle` | in GX/BBS/HSPhotonCircles.lean, `circle_instance` |\n\n## SCOPE (disclosed)\n\n* **(a)** The homeomorphism is topological: no orientation, no smooth or projective structure.\n* **(b)** Non-compact 1-manifolds are not classified. Steps 1 and 2 do not use compactness.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnoncomputable section\n\nopen Set Filter Topology Function\n\nuniverse u\n\nnamespace GXScaffold.CompactOneManifold\n\nvariable {X : Type u} [TopologicalSpace X]\n\n/-- Every point is the value at `0` of an open embedding of `ℝ`. -/\ndef HasLines (X : Type u) [TopologicalSpace X] : Prop :=\n  ∀ x : X, ∃ g : ℝ → X, IsOpenEmbedding g ∧ g 0 = x\n\ntheorem hasLines_of_charts\n    (h : ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ Nonempty (U ≃ₜ ℝ)) : HasLines X := by\n  intro x\n  obtain ⟨U, hU, hx, ⟨e⟩⟩ := h x\n  let a : ℝ ≃ₜ ℝ := Homeomorph.addRight (e ⟨x, hx⟩)\n  refine ⟨fun t => (e.symm (a t) : X), hU.isOpenEmbedding_subtypeVal.comp\n    (e.symm.isOpenEmbedding.comp a.isOpenEmbedding), ?_⟩\n  simp [a]\n\n/-- Invariance of domain in dimension one. -/\ntheorem isOpenEmbedding_of_injective (hX : HasLines X) {f : ℝ → X} (hf : Continuous f)\n    (hi : Injective f) : IsOpenEmbedding f := by\n  refine .of_continuous_injective_isOpenMap hf hi (isOpenMap_iff_nhds_le.2 fun t S hS => ?_)\n  obtain ⟨g, hg, h0⟩ := hX (f t)\n  have h1 : f ⁻¹' S ∩ f ⁻¹' (range g) ∈ 𝓝 t :=\n    inter_mem hS (hf.continuousAt.preimage_mem_nhds\n      (hg.isOpen_range.mem_nhds ⟨0, h0⟩))\n  obtain ⟨ε, hε, hb⟩ := Metric.nhds_basis_closedBall.mem_iff.1 h1\n  rw [Real.closedBall_eq_Icc] at hb\n  let e := hg.toOpenPartialHomeomorph g\n  let h : ℝ → ℝ := fun s => e.symm (f s)\n  have hgh : ∀ s ∈ Icc (t - ε) (t + ε), g (h s) = f s := fun s hs =>\n    e.right_inv (by simpa [e] using (hb hs).2)\n  have hc : ContinuousOn h (Icc (t - ε) (t + ε)) :=\n    e.continuousOn_symm.comp hf.continuousOn fun s hs => by simpa [e] using (hb hs).2\n  have hinj : InjOn h (Icc (t - ε) (t + ε)) := fun s hs s' hs' hss => hi <| by\n    rw [← hgh s hs, ← hgh s' hs', hss]\n  have hl : t - ε ∈ Icc (t - ε) (t + ε) := ⟨le_rfl, by linarith⟩\n  have hm : t ∈ Icc (t - ε) (t + ε) := ⟨by linarith, by linarith⟩\n  have hr : t + ε ∈ Icc (t - ε) (t + ε) := ⟨by linarith, le_rfl⟩\n  have key : h '' Icc (t - ε) (t + ε) ∈ 𝓝 (h t) := by\n    rcases hc.strictMonoOn_of_injOn_Icc' (by linarith) hinj with hmo | hmo\n    · exact mem_of_superset (Icc_mem_nhds (hmo hl hm (by linarith)) (hmo hm hr (by linarith)))\n        (intermediate_value_Icc (by linarith) hc)\n    · exact mem_of_superset (Icc_mem_nhds (hmo hm hr (by linarith)) (hmo hl hm (by linarith)))\n        (intermediate_value_Icc' (by linarith) hc)\n  have h2 := hg.isOpenMap.image_mem_nhds key\n  rw [hgh t hm] at h2\n  refine mem_of_superset h2 ?_\n  rintro _ ⟨_, ⟨s, hs, rfl⟩, rfl⟩\n  rw [hgh s hs]\n  exact (hb hs).1\n\n/-- If a line `f` enters and leaves the line `g`, it contains it. -/\ntheorem range_subset_of_mem_of_notMem [T2Space X] {f g : ℝ → X} (hf : IsOpenEmbedding f)\n    (hg : IsOpenEmbedding g) {a b x : ℝ} (hax : a < x) (hxb : x < b) (hx : f x ∈ range g)\n    (ha : f a ∉ range g) (hb : f b ∉ range g) : range g ⊆ range f := by\n  have h1 : g ⁻¹' (f '' Icc a b) = g ⁻¹' (f '' Ioo a b) := by\n    refine Subset.antisymm ?_ (preimage_mono (image_mono Ioo_subset_Icc_self))\n    rintro t ⟨s, hs, hst⟩\n    refine ⟨s, ⟨lt_of_le_of_ne hs.1 ?_, lt_of_le_of_ne hs.2 ?_⟩, hst⟩\n    · rintro rfl; exact ha ⟨t, hst.symm⟩\n    · rintro rfl; exact hb ⟨t, hst.symm⟩\n  have h2 : IsClopen (g ⁻¹' (f '' Icc a b)) :=\n    ⟨(isCompact_Icc.image hf.continuous).isClosed.preimage hg.continuous,\n      h1 ▸ (hf.isOpenMap _ isOpen_Ioo).preimage hg.continuous⟩\n  obtain ⟨t, ht⟩ := hx\n  have h3 := h2.eq_univ ⟨t, x, ⟨hax.le, hxb.le⟩, ht.symm⟩\n  rintro _ ⟨s, rfl⟩\n  obtain ⟨r, -, hr⟩ : s ∈ g ⁻¹' (f '' Icc a b) := h3 ▸ mem_univ s\n  exact ⟨r, hr⟩\n\n/-- In a compact space, a line converges at its end, to a point outside it. -/\ntheorem exists_limit [T2Space X] [CompactSpace X] (hX : HasLines X) {f : ℝ → X}\n    (hf : IsOpenEmbedding f) : ∃ y ∉ range f, Tendsto f atTop (𝓝 y) := by\n  obtain ⟨y, hy⟩ := exists_clusterPt_of_compactSpace (map f atTop)\n  have hfr : ∀ N ∈ 𝓝 y, ∀ T : ℝ, ∃ t > T, f t ∈ N := fun N hN T => by\n    obtain ⟨t, ht, h⟩ := ((mapClusterPt_iff_frequently.1 hy N hN).and_eventually\n      (eventually_gt_atTop T)).exists\n    exact ⟨t, h, ht⟩\n  refine ⟨y, ?_, fun N hN => ?_⟩\n  · rintro ⟨s, rfl⟩\n    obtain ⟨t, ht, r, hr, hrt⟩ := hfr _ ((hf.isOpenMap _ isOpen_Ioo).mem_nhds\n      ⟨s, ⟨sub_one_lt s, lt_add_one s⟩, rfl⟩) (s + 1)\n    have := hf.injective hrt\n    linarith [hr.2]\n  · obtain ⟨g, hg, rfl⟩ := hX y\n    obtain ⟨ε, hε, hb⟩ := Metric.nhds_basis_closedBall.mem_iff.1\n      (hg.continuous.continuousAt.preimage_mem_nhds hN)\n    rw [Real.closedBall_eq_Icc, zero_sub, zero_add] at hb\n    have hav : ∀ p : X, ∃ T : ℝ, ∀ t > T, f t ≠ p := fun p => by\n      by_cases hp : p ∈ range f\n      · obtain ⟨s, rfl⟩ := hp\n        exact ⟨s, fun t ht h => ht.ne' (hf.injective h)⟩\n      · exact ⟨0, fun t _ h => hp ⟨t, h⟩⟩\n    obtain ⟨T₁, h₁⟩ := hav (g (-ε))\n    obtain ⟨T₂, h₂⟩ := hav (g ε)\n    set T := max T₁ T₂\n    have hio : IsOpen (g '' Ioo (-ε) ε) := hg.isOpenMap _ isOpen_Ioo\n    have hcl : IsClosed (g '' Icc (-ε) ε) := (isCompact_Icc.image hg.continuous).isClosed\n    obtain ⟨t₀, ht₀, h₀⟩ := hfr _ (hio.mem_nhds ⟨0, ⟨by linarith, hε⟩, rfl⟩) T\n    have hsub : f '' Ioi T ⊆ g '' Ioo (-ε) ε := by\n      refine (isPreconnected_Ioi.image _ hf.continuous.continuousOn).subset_of_closure_inter_subset\n        hio ⟨_, ⟨t₀, ht₀, rfl⟩, h₀⟩ ?_\n      rintro _ ⟨hz, t, ht, rfl⟩\n      obtain ⟨s, hs, hst⟩ := closure_minimal (image_mono Ioo_subset_Icc_self) hcl hz\n      refine ⟨s, ⟨lt_of_le_of_ne hs.1 ?_, lt_of_le_of_ne hs.2 ?_⟩, hst⟩\n      · rintro rfl\n        exact h₁ t ((le_max_left _ _).trans_lt ht) hst.symm\n      · rintro rfl\n        exact h₂ t ((le_max_right _ _).trans_lt ht) hst.symm\n    refine mem_map.2 (mem_of_superset (Ioi_mem_atTop T) fun t ht => ?_)\n    obtain ⟨s, hs, hst⟩ := hsub ⟨t, ht, rfl⟩\n    show f t ∈ N\n    rw [← hst]\n    exact hb (Ioo_subset_Icc_self hs)\n\n/-- A line and a half-line starting at its limit make a line. -/\ntheorem exists_glue {f k : ℝ → X} (hf : Continuous f) (hfi : Injective f)\n    (hk : ContinuousOn k (Ici 0)) (hki : InjOn k (Ici 0)) (hlim : Tendsto f atTop (𝓝 (k 0)))\n    (hd : ∀ s ∈ Ici (0 : ℝ), k s ∉ range f) :\n    ∃ φ : ℝ → X, Continuous φ ∧ Injective φ ∧ range φ = range f ∪ k '' Ici 0 ∧\n      EqOn φ k (Ici 0) ∧ ∀ l, Tendsto f atBot l → Tendsto φ atBot l := by\n  let φ : ℝ → X := fun t => if t < 0 then f (-Real.log (-t)) else k t\n  have hn : ∀ t < 0, φ t = f (-Real.log (-t)) := fun t ht => if_pos ht\n  have hp : ∀ t, 0 ≤ t → φ t = k t := fun t ht => if_neg ht.not_gt\n  refine ⟨φ, continuous_iff_continuousAt.2 fun t => ?_, ?_, ?_, fun t ht => hp t ht, ?_⟩\n  · rcases lt_trichotomy t 0 with ht | rfl | ht\n    · have h1 : ContinuousAt (fun s : ℝ => f (-Real.log (-s))) t :=\n        hf.continuousAt.comp ((Real.continuousAt_log (by linarith : -t ≠ 0)).comp\n          continuous_neg.continuousAt).neg\n      exact h1.congr (by filter_upwards [Iio_mem_nhds ht] with s hs using (hn s hs).symm)\n    · refine continuousAt_iff_continuous_left'_right'.2 ⟨?_, ?_⟩\n      · have h1 : Tendsto (fun s : ℝ => -Real.log (-s)) (𝓝[<] 0) atTop := by\n          refine tendsto_neg_atBot_atTop.comp (Real.tendsto_log_nhdsNE_zero.comp ?_)\n          refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩\n          · simpa using (continuous_neg.tendsto (0 : ℝ)).mono_left nhdsWithin_le_nhds\n          · filter_upwards [self_mem_nhdsWithin] with s hs using neg_ne_zero.2 (ne_of_lt hs)\n        show Tendsto φ _ (𝓝 (φ 0))\n        rw [hp 0 le_rfl]\n        exact (hlim.comp h1).congr' (by\n          filter_upwards [self_mem_nhdsWithin] with s hs using (hn s hs).symm)\n      · exact ((hk 0 self_mem_Ici).congr (fun s hs => hp s hs) (hp 0 le_rfl)).mono Ioi_subset_Ici_self\n    · exact (hk.continuousAt (Ici_mem_nhds ht)).congr\n        (by filter_upwards [Ioi_mem_nhds ht] with s hs using (hp s (le_of_lt hs)).symm)\n  · intro s t hst\n    rcases lt_or_ge s 0 with hs | hs <;> rcases lt_or_ge t 0 with ht | ht\n    · rw [hn s hs, hn t ht] at hst\n      have := Real.log_injOn_pos (mem_Ioi.2 (neg_pos.2 hs)) (mem_Ioi.2 (neg_pos.2 ht))\n        (neg_injective (hfi hst))\n      linarith\n    · rw [hn s hs, hp t ht] at hst\n      exact (hd t ht ⟨_, hst⟩).elim\n    · rw [hp s hs, hn t ht] at hst\n      exact (hd s hs ⟨_, hst.symm⟩).elim\n    · rw [hp s hs, hp t ht] at hst\n      exact hki hs ht hst\n  · refine Subset.antisymm ?_ (union_subset ?_ ?_)\n    · rintro _ ⟨t, rfl⟩\n      rcases lt_or_ge t 0 with ht | ht\n      · exact Or.inl ⟨_, (hn t ht).symm⟩\n      · exact Or.inr ⟨t, ht, (hp t ht).symm⟩\n    · rintro _ ⟨u, rfl⟩\n      refine ⟨-Real.exp (-u), ?_⟩\n      rw [hn _ (neg_neg_of_pos (Real.exp_pos _)), neg_neg, Real.log_exp, neg_neg]\n    · rintro _ ⟨t, ht, rfl⟩\n      exact ⟨t, hp t ht⟩\n  · intro l hl\n    have h1 : Tendsto (fun s : ℝ => -Real.log (-s)) atBot atBot :=\n      tendsto_neg_atTop_atBot.comp (Real.tendsto_log_atTop.comp tendsto_neg_atBot_atTop)\n    exact (hl.comp h1).congr' (by\n      filter_upwards [Iio_mem_atBot 0] with s hs using (hn s hs).symm)\n\n/-- The one-point compactification of the line is the circle. -/\ntheorem nonempty_onePoint_homeomorph_circle : Nonempty (OnePoint ℝ ≃ₜ Circle) := by\n  have h : Module.finrank ℝ ℝ + 1 = Fintype.card (Fin 2) := by simp\n  let e₁ := onePointEquivSphereOfFinrankEq h\n  let i := Complex.orthonormalBasisOneI.repr\n  have hi : ∀ z : ℂ, z ∈ Submonoid.unitSphere ℂ ↔\n      i z ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 := fun z => by\n    simp [Submonoid.unitSphere]\n  exact ⟨e₁.trans (i.toHomeomorph.subtype hi).symm⟩\n\n/-- **A line with the same limit at both ends**: the space is the circle. -/\ntheorem circle_of_limits [T2Space X] [ConnectedSpace X] (hX : HasLines X) {φ : ℝ → X}\n    (hφ : Continuous φ) (hi : Injective φ) {y : X} (hy : y ∉ range φ)\n    (ht : Tendsto φ atTop (𝓝 y)) (hb : Tendsto φ atBot (𝓝 y)) : Nonempty (X ≃ₜ Circle) := by\n  obtain ⟨e⟩ := nonempty_onePoint_homeomorph_circle\n  have hco : Tendsto φ (coclosedCompact ℝ) (𝓝 y) := by\n    rw [coclosedCompact_eq_cocompact, cocompact_eq_atBot_atTop]\n    exact hb.sup ht\n  let ψ : C(OnePoint ℝ, X) := OnePoint.continuousMapMk ⟨φ, hφ⟩ y hco\n  have hψ : Injective ψ := by\n    intro a b\n    induction a using OnePoint.rec <;> induction b using OnePoint.rec\n    · intro _; rfl\n    · intro h; exact (hy ⟨_, h.symm⟩).elim\n    · intro h; exact (hy ⟨_, h⟩).elim\n    · intro h; exact congrArg _ (hi h)\n  let χ : Circle → X := ψ ∘ e.symm\n  have hχ : Continuous χ := ψ.continuous.comp e.symm.continuous\n  have hχi : Injective χ := hψ.comp e.symm.injective\n  have ho : IsOpen (range χ) := by\n    refine isOpen_iff_mem_nhds.2 ?_\n    rintro _ ⟨z, rfl⟩\n    obtain ⟨θ, rfl⟩ := Circle.exp_surjective z\n    let m : ℝ → X := fun s => χ (Circle.exp (θ + Real.arctan s))\n    have hm : IsOpenEmbedding m := isOpenEmbedding_of_injective hX (by fun_prop) (by\n      intro s t hst\n      have h1 := hχi hst\n      have h2 : ∀ r : ℝ, θ + Real.arctan r ∈ Icc (θ - Real.pi / 2) (θ + Real.pi / 2) := fun r =>\n        ⟨by linarith [Real.neg_pi_div_two_lt_arctan r], by linarith [Real.arctan_lt_pi_div_two r]⟩\n      exact Real.arctan_injective (add_left_cancel\n        (Circle.exp_injOn_Icc (by linarith [Real.pi_pos]) (h2 s) (h2 t) h1)))\n    refine mem_of_superset (hm.isOpen_range.mem_nhds ⟨0, by simp [m]⟩) ?_\n    rintro _ ⟨s, rfl⟩\n    exact mem_range_self _\n  have hs : range χ = univ :=\n    IsClopen.eq_univ ⟨(isCompact_range hχ).isClosed, ho⟩ (range_nonempty χ)\n  exact ⟨(hχ.homeoOfEquivCompactToT2\n    (f := Equiv.ofBijective χ ⟨hχi, range_eq_univ.1 hs⟩)).symm⟩\n\n/-- **A maximal line**: a line `f`, and through each point `y` a line `g`, such that a line that contains `f` and `g` exists only if `f`\ncontains `g`. -/\ntheorem exists_maximal_line [CompactSpace X] [Nonempty X] (hX : HasLines X) :\n    ∃ f : ℝ → X, IsOpenEmbedding f ∧ ∀ y : X, ∃ g : ℝ → X, IsOpenEmbedding g ∧ y ∈ range g ∧\n      ∀ φ : ℝ → X, IsOpenEmbedding φ → range f ⊆ range φ → range g ⊆ range φ →\n        range g ⊆ range f := by\n  choose g hg h0 using hX\n  obtain ⟨F, hF⟩ := isCompact_univ.elim_finite_subcover (fun x => range (g x))\n    (fun x => (hg x).isOpen_range) (fun x _ => mem_iUnion.2 ⟨x, 0, h0 x⟩)\n  let c : (ℝ → X) → Set F := fun f => {i | range (g i) ⊆ range f}\n  obtain ⟨_, ⟨f, hf, rfl⟩, hmax⟩ := (wellFounded_gt (α := Set F)).has_min\n    (c '' {f | IsOpenEmbedding f}) ⟨_, g (Classical.arbitrary X), hg _, rfl⟩\n  refine ⟨f, hf, fun y => ?_⟩\n  obtain ⟨x, hx, hy⟩ := mem_iUnion₂.1 (hF (mem_univ y))\n  refine ⟨g x, hg x, hy, fun φ hφ hfφ hgφ => ?_⟩\n  by_contra hn\n  exact hmax _ ⟨φ, hφ, rfl⟩ (ssubset_iff_exists.2\n    ⟨fun i hi => hi.trans hfφ, ⟨x, hx⟩, hgφ, hn⟩)\n\n/-- **The classification of compact connected 1-manifolds.** -/\ntheorem nonempty_homeomorph_circle [T2Space X] [CompactSpace X] [ConnectedSpace X]\n    (hX : HasLines X) : Nonempty (X ≃ₜ Circle) := by\n  obtain ⟨f, hf, hmax⟩ := exists_maximal_line hX\n  obtain ⟨y, hy, hlim⟩ := exists_limit hX hf\n  obtain ⟨g₀, hg₀, ⟨c, hc⟩, hm₀⟩ := hmax y\n  -- the chart, centred at `y`, oriented so that the end of `f` arrives from the left\n  obtain ⟨g, hg, hg0, hm, T, hT⟩ : ∃ g : ℝ → X, IsOpenEmbedding g ∧ g 0 = y ∧\n      (∀ φ : ℝ → X, IsOpenEmbedding φ → range f ⊆ range φ → range g ⊆ range φ → False) ∧\n      ∃ T : ℝ, ∀ t > T, f t ∈ g '' Iio 0 := by\n    have h1 : ∀ a : ℝ ≃ₜ ℝ, range (g₀ ∘ a) = range g₀ := fun a => a.surjective.range_comp g₀\n    let g₁ := g₀ ∘ Homeomorph.addRight c\n    have hg₁ : IsOpenEmbedding g₁ := hg₀.comp (Homeomorph.isOpenEmbedding _)\n    have h10 : g₁ 0 = y := by simp [g₁, hc]\n    obtain ⟨T, hT⟩ := eventually_atTop.1\n      (hlim.eventually (hg₁.isOpen_range.mem_nhds ⟨0, h10⟩))\n    have hm₁ : ∀ g : ℝ → X, range g = range g₀ → ∀ φ : ℝ → X, IsOpenEmbedding φ →\n        range f ⊆ range φ → range g ⊆ range φ → False := fun g h φ hφ h2 h3 =>\n      hy (hm₀ φ hφ h2 (h ▸ h3) ⟨c, hc⟩)\n    have hcon : IsPreconnected (f '' Ioi T) :=\n      isPreconnected_Ioi.image _ hf.continuous.continuousOn\n    have hsub : f '' Ioi T ⊆ g₁ '' Iio 0 ∪ g₁ '' Ioi 0 := by\n      rintro _ ⟨t, ht, rfl⟩\n      obtain ⟨s, hs⟩ := hT t (le_of_lt ht)\n      rcases lt_trichotomy s 0 with h | rfl | h\n      · exact Or.inl ⟨s, h, hs⟩\n      · exact (hy ⟨t, by rw [← hs, h10]⟩).elim\n      · exact Or.inr ⟨s, h, hs⟩\n    have hdis : Disjoint (g₁ '' Iio 0) (g₁ '' Ioi 0) :=\n      (disjoint_image_iff hg₁.injective).2 (disjoint_left.2 fun t (h : t < 0) (h' : 0 < t) => lt_asymm h h')\n    rcases hcon.subset_or_subset (hg₁.isOpenMap _ isOpen_Iio) (hg₁.isOpenMap _ isOpen_Ioi)\n      hdis hsub with h | h\n    · exact ⟨g₁, hg₁, h10, hm₁ g₁ (h1 _), T, fun t ht => h ⟨t, ht, rfl⟩⟩\n    · refine ⟨g₁ ∘ Homeomorph.neg ℝ, hg₁.comp (Homeomorph.isOpenEmbedding _), by simp [h10],\n        hm₁ _ (((Homeomorph.neg ℝ).surjective.range_comp g₁).trans (h1 _)), T, fun t ht => ?_⟩\n      obtain ⟨s, hs, hst⟩ := h ⟨t, ht, rfl⟩\n      exact ⟨-s, neg_lt_zero.2 (mem_Ioi.1 hs), by simpa using hst⟩\n  subst hg0\n  have hfg : ¬ range f ⊆ range g := fun h => hm g hg h Subset.rfl\n  -- the left half of the chart is contained in `f`\n  have hleft : ∀ a < 0, g a ∈ range f := by\n    intro a ha\n    by_contra hna\n    obtain ⟨t, ⟨r, hr, hrt⟩, ht⟩ := ((hlim.eventually ((hg.isOpenMap _\n      (isOpen_Ioo (a := a) (b := 1))).mem_nhds ⟨0, ⟨ha, one_pos⟩, rfl⟩)).and\n      (eventually_gt_atTop T)).exists\n    obtain ⟨r', hr', hrt'⟩ := hT t ht\n    obtain rfl := hg.injective (hrt.trans hrt'.symm)\n    exact hfg (range_subset_of_mem_of_notMem hg hf hr.1 hr' ⟨t, hrt.symm⟩ hna hy)\n  by_cases hmeet : ∃ s, 0 ≤ s ∧ g s ∈ range f\n  · obtain ⟨s, hs0, hs⟩ := hmeet\n    -- the last point `g d` before `s` outside `f`\n    let D : Set ℝ := Icc 0 s ∩ g ⁻¹' (range f)ᶜ\n    have hD : IsCompact D := isCompact_Icc.inter_right\n      (hf.isOpen_range.isClosed_compl.preimage hg.continuous)\n    obtain ⟨d, ⟨⟨hd0, hds⟩, hd⟩, hdmax⟩ := hD.exists_isGreatest ⟨0, ⟨le_rfl, hs0⟩, hy⟩\n    have hd : g d ∉ range f := hd\n    have hds' : d < s := lt_of_le_of_ne hds (by rintro rfl; exact hd hs)\n    have hin : ∀ u ∈ Ioc d s, g u ∈ range f := fun u hu => by\n      by_contra hn\n      exact hu.1.not_ge (hdmax ⟨⟨hd0.trans hu.1.le, hu.2⟩, hn⟩)\n    have hout : ∀ r, 0 ≤ r → r ≤ d → g r ∉ range f := fun r h0 h1 hr => by\n      rcases h0.eq_or_lt with rfl | h0\n      · exact hy hr\n      rcases h1.eq_or_lt with rfl | h1\n      · exact hd hr\n      exact hfg (range_subset_of_mem_of_notMem hg hf h0 h1 hr hy hd)\n    -- `f` tends to `g d` at `-∞`\n    obtain ⟨z, hz, hzl⟩ := exists_limit hX\n      (hf.comp (Homeomorph.neg ℝ).isOpenEmbedding)\n    have hbot : Tendsto f atBot (𝓝 z) := by\n      have := hzl.comp tendsto_neg_atBot_atTop\n      simpa [Function.comp_def] using this\n    have hzd : z = g d := by\n      by_contra hne\n      have hcp : IsClosed (insert z (f '' Iic (T + 1))) := by\n        refine IsCompact.isClosed ?_\n        have h1 : Tendsto (fun t : ℝ => f (min t (T + 1))) atBot (𝓝 z) :=\n          hbot.congr' (by\n            filter_upwards [Iic_mem_atBot (T + 1)] with t ht\n            rw [min_eq_left ht])\n        have h2 : IsCompact (insert z ((fun t : ℝ => f (T + 1 - |t|)) '' univ)) := by\n          rw [image_univ]\n          refine Tendsto.isCompact_insert_range_of_cocompact ?_\n            (hf.continuous.comp (by fun_prop))\n          refine hbot.comp ?_\n          have h3 : Tendsto (fun t : ℝ => |t|) (cocompact ℝ) atTop :=\n            tendsto_norm_cocompact_atTop\n          exact tendsto_atBot_add_const_left _ (T + 1) (tendsto_neg_atTop_atBot.comp h3)\n        convert h2 using 2\n        ext x\n        constructor\n        · rintro ⟨t, ht, rfl⟩\n          refine ⟨T + 1 - t, mem_univ _, ?_⟩\n          show f (T + 1 - |T + 1 - t|) = f t\n          rw [abs_of_nonneg (sub_nonneg.2 (mem_Iic.1 ht)), sub_sub_cancel]\n        · rintro ⟨t, -, rfl⟩\n          exact ⟨_, sub_le_self _ (abs_nonneg t), rfl⟩\n      have hnot : g d ∈ (insert z (f '' Iic (T + 1)))ᶜ := by\n        rintro (h | ⟨t, -, h⟩)\n        · exact hne h.symm\n        · exact hd ⟨t, h⟩\n      have hev : ∀ᶠ u in 𝓝[>] d, g u ∉ insert z (f '' Iic (T + 1)) ∧ u ∈ Ioc d s :=\n        ((hg.continuous.continuousAt.eventually\n          (hcp.isOpen_compl.mem_nhds hnot)).filter_mono nhdsWithin_le_nhds).and\n          (Ioc_mem_nhdsGT hds')\n      obtain ⟨u, hu, hus⟩ := hev.exists\n      obtain ⟨t, ht⟩ := hin u hus\n      have htT : T < t := by\n        by_contra hle\n        exact hu (Or.inr ⟨t, by rw [mem_Iic]; linarith, ht⟩)\n      obtain ⟨r, hr, hrt⟩ := hT t htT\n      have := hg.injective (hrt.trans ht)\n      have hr : r < 0 := hr\n      linarith [hus.1]\n    subst hzd\n    rcases hd0.eq_or_lt with rfl | hd0\n    · exact circle_of_limits hX hf.continuous hf.injective hy hlim hbot\n    · -- glue `g` on `[0, d[`\n      let k : ℝ → X := fun t => g (d * (t / (1 + t)))\n      have hkc : ContinuousOn k (Ici 0) := hg.continuous.comp_continuousOn\n        (continuousOn_const.mul (continuousOn_id.div (by fun_prop) fun t ht => by\n          have : (0 : ℝ) ≤ t := ht\n          positivity))\n      have hr : ∀ t ∈ Ici (0 : ℝ), 0 ≤ d * (t / (1 + t)) ∧ d * (t / (1 + t)) < d := by\n        intro t ht\n        have ht : (0 : ℝ) ≤ t := ht\n        refine ⟨by positivity, ?_⟩\n        have : t / (1 + t) < 1 := (div_lt_one (by positivity)).2 (by linarith)\n        nlinarith\n      have hki : InjOn k (Ici 0) := by\n        intro a ha b hb hab\n        have ha : (0 : ℝ) ≤ a := ha\n        have hb : (0 : ℝ) ≤ b := hb\n        have h1 := mul_left_cancel₀ hd0.ne' (hg.injective hab)\n        rw [div_eq_div_iff (by positivity) (by positivity)] at h1\n        linarith\n      obtain ⟨φ, hφc, hφi, hφr, hφk, hφb⟩ := exists_glue hf.continuous hf.injective hkc hki\n        (by simpa [k] using hlim) fun t ht => hout _ (hr t ht).1 (hr t ht).2.le\n      refine circle_of_limits hX hφc hφi (y := g d) ?_ ?_ (hφb _ hbot)\n      · rw [hφr]\n        rintro (h | ⟨t, ht, h⟩)\n        · exact hd h\n        · exact (hr t ht).2.ne (hg.injective h)\n      · have h1 : Tendsto (fun t : ℝ => d * (1 - (1 + t)⁻¹)) atTop (𝓝 (d * (1 - 0))) :=\n          tendsto_const_nhds.mul (tendsto_const_nhds.sub\n            (tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left _ 1 tendsto_id)))\n        rw [sub_zero, mul_one] at h1\n        refine ((hg.continuous.tendsto d).comp h1).congr' ?_\n        filter_upwards [Ici_mem_atTop 0] with t ht\n        rw [hφk ht]\n        have ht : (0 : ℝ) ≤ t := ht\n        have : 1 + t ≠ 0 := by positivity\n        simp only [k, comp_apply]\n        congr 2\n        field_simp\n        ring\n  · -- otherwise `f` and the chart make a larger line\n    push Not at hmeet\n    obtain ⟨φ, hφc, hφi, hφr, -, -⟩ := exists_glue hf.continuous hf.injective\n      hg.continuous.continuousOn hg.injective.injOn hlim hmeet\n    refine (hm φ (isOpenEmbedding_of_injective hX hφc hφi) (hφr ▸ subset_union_left) ?_).elim\n    rw [hφr]\n    rintro _ ⟨t, rfl⟩\n    rcases lt_or_ge t 0 with ht | ht\n    · exact Or.inl (hleft t ht)\n    · exact Or.inr ⟨t, ht, rfl⟩\n\nend GXScaffold.CompactOneManifold\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/HSPhotonCircles.lean",
+    "sha256": "7981a0c03faf6d01429f9903960b9472ed7c204a521120b10ffb1b8b42fd45dc",
+    "graduated_as": "lean-gx/GX/BBS/HSPhotonCircles.lean",
+    "graduated_sha256": "3e6525ad89dcefabcdd554fe48cd676e38697bf0cb65810e9ac61edc6a3977ab",
+    "content": "import GX.BBS.HSPhotonGlobal\nimport GXScaffold.Topology.CompactOneManifold\n\n/-!\n# The circles of photons are circles: the input of DEC-295 is a theorem\n\nTarget `T-bbs-compact-one-manifold` (`roadmap/roadmap.toml`; research, stream bbs). `papers/bbs/legacy/labeled/colI_v1.tex` l.1866–1873. No ledger\nlabel. GX/Topology/CompactOneManifold.lean proves that a compact connected Hausdorff space every point of which has an open neighbourhood\nhomeomorphic to `ℝ` is homeomorphic to `Circle`. This file puts it in the form of `GX.CompactOneManifoldInput` (GX/BBS/HSPhotonGlobal.lean), the\nnamed cited input of DEC-295, and applies it to the photons of a singular HS-surface.\n\n> The set of photons, denoted $\\mathcal{P}(\\Sigma)$, […] is the disjoint union of a finite number of isolated points […] and of a compact embedded\n> one dimensional manifold, *i.e.* a finite union of circles. (l.1869–1873)\n\n## Main declarations (all proved, 0 `sorry`, no axiom beyond the standard ones)\n\n* `compactOneManifoldInput : CompactOneManifoldInput.{u}`, for every universe `u`. A theorem with the hypothesis `hI : CompactOneManifoldInput.{u}`\n  is applied to it.\n* `circle_instance`: `Circle` satisfies the hypotheses of `nonempty_homeomorph_circle`.\n* `nonisolatedComponents_circle`: for a singular HS-surface on a compact space, no singular photon of which has degree `≥ 4`, every component\n  of the non-isolated photons is homeomorphic to `Circle`; no cited input.\n* `degree_needed`: that condition on the degrees cannot be dropped: for all `b`, `c`, the suspension of some circle of type `.lightlike b c 4`\n  has a component of the non-isolated photons, through `p̄`, not homeomorphic to `Circle`. By `not_circle_of_three_arcs`: a set that contains\n  three arcs from a point, any two of which have no other common point, is not homeomorphic to `Circle`.\n\n## Hypothesis checklist\n\n| roadmap | here |\n|---|---|\n| `GX.CompactOneManifoldInput.{u}` for every universe `u` | ✓ `compactOneManifoldInput.{u}` |\n| instance `Circle` | ✓ `circle_instance` |\n| a singular HS-surface on a compact space | ✓ carried |\n| « every component is homeomorphic to Circle » | ⚠ strengthened: no singular photon of degree `≥ 4`, as in `GX.IsSingularHSSurface.photonPart_global`; not droppable (`degree_needed`). The paper has it: « causal » (l.1116, l.1862) |\n\n## SCOPE (disclosed)\n\n* **(a)** The circles are topological: no regularity, no projective structure. That they are finitely many, and the isolated photons, are in\n  `GX.IsSingularHSSurface.photonPart_global_topology`.\n* **(b)** The theorems of the library that have `CompactOneManifoldInput` as a hypothesis are not restated here.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnoncomputable section\n\nopen Set Filter Topology Function\n\nopen GX\n\nuniverse u\n\nnamespace GXScaffold.CompactOneManifold\n\n/-! ## The input of DEC-295, and the circles of photons -/\n\n/-- **The classification, in the form of `GX.CompactOneManifoldInput`** (DEC-295), in every universe. -/\ntheorem compactOneManifoldInput : CompactOneManifoldInput.{u} := fun _ _ _ _ _ h =>\n  nonempty_homeomorph_circle (hasLines_of_charts h)\n\n/-- **Instance**: `Circle` satisfies the hypotheses of `nonempty_homeomorph_circle`. -/\ntheorem circle_instance : T2Space Circle ∧ CompactSpace Circle ∧ ConnectedSpace Circle ∧ HasLines Circle :=\n  ⟨inferInstance, inferInstance, inferInstance, hasLines_of_charts circle_locally_real.2.2.2⟩\n\n/-- **The circles of photons**: on a compact space, for a singular HS-surface without singular photon of degree `≥ 4`, every component of\nthe non-isolated photons is homeomorphic to `Circle`. -/\ntheorem nonisolatedComponents_circle {M : Type u} [TopologicalSpace M] [CompactSpace M] {A : SingularHSStructure M}\n    (hA : IsSingularHSSurface M A) (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) :\n    ∀ Z ∈ nonisolatedComponents A.photonPart, Nonempty (Z ≃ₜ Circle) := fun Z hZ =>\n  ((hA.photonPart_global hhd compactOneManifoldInput).2.2.2.2.2.2 Z hZ).2.2\n\n/-- A subset that contains three arcs from `p`, any two of which meet at `p` only, is not homeomorphic to `Circle`. -/\ntheorem not_circle_of_three_arcs {Y : Type*} [TopologicalSpace Y] {K : Set Y} {p : Y} {a : Fin 3 → Ico (0 : ℝ) 1 → Y}\n    (hc : ∀ i, Continuous (a i)) (hi : ∀ i, Injective (a i)) (h0 : ∀ i, a i ⟨0, le_rfl, one_pos⟩ = p) (hK : ∀ i v, a i v ∈ K)\n    (hd : ∀ i j v w, a i v = a j w → 0 < (v : ℝ) → 0 < (w : ℝ) → i = j) : ¬ Nonempty (K ≃ₜ Circle) := by\n  rintro ⟨e⟩\n  have hX : HasLines K := fun x => by\n    obtain ⟨g, hg, h⟩ := circle_instance.2.2.2 (e x)\n    exact ⟨e.symm ∘ g, e.symm.isOpenEmbedding.comp hg, by simp [h]⟩\n  let q : ℝ → Ico (0 : ℝ) 1 := fun t => ⟨|t| / (1 + |t|), by positivity, (div_lt_one (by positivity)).2 (by linarith)⟩\n  have hq : Continuous q := Continuous.subtype_mk\n    (continuous_abs.div (by fun_prop) fun t => by positivity) _\n  have hq0 : q 0 = ⟨0, le_rfl, one_pos⟩ := Subtype.ext (by simp [q])\n  have hqpos : ∀ t, t ≠ 0 → 0 < (q t : ℝ) := fun t ht => by\n    have := abs_pos.2 ht\n    show 0 < |t| / (1 + |t|)\n    positivity\n  have hqi : ∀ s t, q s = q t → |s| = |t| := fun s t h => by\n    have h : |s| / (1 + |s|) = |t| / (1 + |t|) := congrArg Subtype.val h\n    rw [div_eq_div_iff (by positivity) (by positivity)] at h\n    linarith\n  let b : Fin 3 → Ico (0 : ℝ) 1 → K := fun i v => ⟨a i v, hK i v⟩\n  have hb : ∀ i, Continuous (b i) := fun i => (hc i).subtype_mk _\n  let φ : ℝ → K := fun t => if t ≤ 0 then b 0 (q t) else b 1 (q t)\n  have hφ : Continuous φ := by\n    refine Continuous.if_le ((hb 0).comp hq) ((hb 1).comp hq) continuous_id continuous_const ?_\n    rintro t rfl\n    exact Subtype.ext (by show a 0 (q 0) = a 1 (q 0); rw [hq0, h0, h0])\n  have hφi : Injective φ := by\n    intro s t hst\n    simp only [φ] at hst\n    split_ifs at hst with h1 h2 h2\n    · have := hqi s t (hi 0 (congrArg Subtype.val hst))\n      rwa [abs_of_nonpos h1, abs_of_nonpos h2, neg_inj] at this\n    · have hs : a 0 (q s) = a 1 (q t) := congrArg Subtype.val hst\n      have ht := hqpos t (not_le.1 h2).ne'\n      rcases eq_or_ne s 0 with rfl | hs0\n      · rw [hq0, h0, ← h0 1] at hs\n        exact absurd (congrArg Subtype.val (hi 1 hs)) ht.ne\n      · exact absurd (hd 0 1 _ _ hs (hqpos s hs0) ht) (by decide)\n    · have hs : a 1 (q s) = a 0 (q t) := congrArg Subtype.val hst\n      have ht := hqpos s (not_le.1 h1).ne'\n      rcases eq_or_ne t 0 with rfl | hs0\n      · rw [hq0, h0, ← h0 1] at hs\n        exact absurd (congrArg Subtype.val (hi 1 hs)) ht.ne'\n      · exact absurd (hd 1 0 _ _ hs ht (hqpos t hs0)) (by decide)\n    · have := hqi s t (hi 1 (congrArg Subtype.val hst))\n      rwa [abs_of_pos (not_le.1 h1), abs_of_pos (not_le.1 h2)] at this\n  have ho := (isOpenEmbedding_of_injective hX hφ hφi).isOpen_range\n  have h2 : φ 0 = b 2 (q 0) := Subtype.ext (by\n    simp only [φ, le_refl, if_true]\n    show a 0 (q 0) = a 2 (q 0)\n    rw [hq0, h0, h0])\n  have hev : ∀ᶠ t in 𝓝[≠] (0 : ℝ), b 2 (q t) ∈ range φ ∧ t ≠ 0 :=\n    ((((hb 2).comp hq).continuousAt.eventually (ho.mem_nhds ⟨0, h2⟩)).filter_mono\n      nhdsWithin_le_nhds).and self_mem_nhdsWithin\n  obtain ⟨t, ⟨s, hs⟩, ht⟩ := hev.exists\n  have ht' := hqpos t ht\n  have key : ∀ i, i ≠ 2 → a i (q s) = a 2 (q t) → False := fun i hi2 h => by\n    rcases eq_or_ne s 0 with rfl | hs0\n    · rw [hq0, h0, ← h0 2] at h\n      exact ht'.ne (congrArg Subtype.val (hi 2 h))\n    · exact hi2 (hd i 2 _ _ h (hqpos s hs0) ht')\n  simp only [φ] at hs\n  split_ifs at hs with h1\n  · exact key 0 (by decide) (congrArg Subtype.val hs)\n  · exact key 1 (by decide) (congrArg Subtype.val hs)\n\n/-- **The hypothesis on the degrees of `nonisolatedComponents_circle` cannot be dropped**: for all `b`, `c`, the suspension of some circle\nof type `.lightlike b c 4` is a compact singular HS-surface with a component of the non-isolated photons, through `p̄`, that is not\nhomeomorphic to `Circle`. -/\ntheorem degree_needed (b c : Bool) :\n    ∃ (L : Type) (_ : TopologicalSpace L) (C : GammaLinkCircle L) (Δ : C.DevData),\n      C.HasType (.lightlike b c 4) ∧ CompactSpace (BiSusp L) ∧ IsSingularHSSurface (BiSusp L) Δ.suspStructure ∧\n      ∃ Z ∈ nonisolatedComponents Δ.suspStructure.photonPart, @BiSusp.north L C.nonempty ∈ Z ∧ ¬ Nonempty (Z ≃ₜ Circle) := by\n  obtain ⟨L, _, C, Δ, hC, hq, hn, hni⟩ := exists_lightlike_photon_arcs b c 2 (by norm_num)\n  replace hC : C.HasType (.lightlike b c 4) := by simpa using hC\n  haveI := C.nonempty\n  haveI : T2Space (BiSusp L) := C.t2Space_susp\n  haveI : CompactSpace L := (Classical.choice C.isCircle).symm.compactSpace\n  obtain ⟨δ, ε, σ, -, -, -, -, -, -, -, hA, hN, -, -, hF⟩ := Δ.photon_arcs hq\n  set P := Δ.suspStructure.photonPart\n  have hNi : BiSusp.north L ∈ P \\ isolatedPts P := ⟨hN, fun h => by\n    obtain ⟨U, hU, hU'⟩ := h.2\n    obtain ⟨y, hy, hne⟩ := hni U hU\n    rw [hU'] at hy\n    exact hne hy⟩\n  refine ⟨L, inferInstance, C, Δ, hC, ?_, Δ.isSingularHSSurface, _, ⟨_, hNi, rfl⟩, mem_connectedComponentIn hNi, ?_⟩\n  · infer_instance\n  obtain ⟨z, hz⟩ : ∃ z : Fin 3 → ℝ, Injective z ∧ ∀ i, z i ∈ {z ∈ Ico (0 : ℝ) 1 | Δ.photonB z = 0} := by\n    have hfin := Set.finite_of_ncard_ne_zero (s := {z ∈ Ico (0 : ℝ) 1 | Δ.photonB z = 0}) (by omega)\n    haveI := hfin.fintype\n    have hcard : Fintype.card (Fin 3) ≤ Fintype.card {z ∈ Ico (0 : ℝ) 1 | Δ.photonB z = 0} := by\n      rw [← Nat.card_eq_fintype_card (α := {z ∈ Ico (0 : ℝ) 1 | Δ.photonB z = 0}), Nat.card_coe_set_eq, hn]\n      simp\n    obtain ⟨f⟩ := Function.Embedding.nonempty_of_card_le hcard\n    exact ⟨fun i => f i, Subtype.val_injective.comp f.injective, fun i => (f i).2⟩\n  let a : Fin 3 → Ico (0 : ℝ) 1 → BiSusp L := fun i v => Δ.photonArc (z i) (σ (z i)) ε v\n  have ha : ∀ i, IsEmbedding (a i) := fun i => (hA _ (hz.2 i).2).2.1\n  have h0 : ∀ i, a i ⟨0, le_rfl, one_pos⟩ = BiSusp.north L := fun i => (hA _ (hz.2 i).2).2.2.1\n  have hP : ∀ i v, a i v ∈ P := fun i v => by\n    rcases v.2.1.eq_or_lt with h | h\n    · have : v = ⟨0, le_rfl, one_pos⟩ := Subtype.ext h.symm\n      rw [this, h0]; exact hN\n    · exact ((hA _ (hz.2 i).2).2.2.2 v ⟨h, v.2.2.le⟩).1\n  have hS : ∀ i, range (a i) ⊆ P \\ isolatedPts P := by\n    rintro i _ ⟨v, rfl⟩\n    refine ⟨hP i v, fun h => ?_⟩\n    obtain ⟨U, hU, hU'⟩ := h.2\n    have h1 : ∀ᶠ w in 𝓝 v, w = v := by\n      filter_upwards [(ha i).continuous.continuousAt.preimage_mem_nhds hU] with w hw\n      have : a i w ∈ U ∩ P := ⟨hw, hP i w⟩\n      rw [hU'] at this\n      exact (ha i).injective this\n    obtain ⟨s, hs, hsv⟩ := mem_nhds_subtype _ _ _ |>.1 h1\n    have h2 : s ∩ Iio 1 ∈ 𝓝 (v : ℝ) := inter_mem hs (Iio_mem_nhds v.2.2)\n    obtain ⟨w, hw, hvw⟩ := (𝓝[>] (v : ℝ)).nonempty_of_mem\n      (inter_mem (mem_nhdsWithin_of_mem_nhds h2) self_mem_nhdsWithin)\n    have := hsv (a := ⟨w, v.2.1.trans (le_of_lt hvw), hw.2⟩) hw.1\n    exact (ne_of_gt hvw) (congrArg Subtype.val this)\n  haveI : PreconnectedSpace (Ico (0 : ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Ico\n  refine not_circle_of_three_arcs (a := a) (fun i => (ha i).continuous) (fun i => (ha i).injective) h0\n    (fun i v => (isPreconnected_range (ha i).continuous).subset_connectedComponentIn\n      ⟨_, h0 i⟩ (hS i) (mem_range_self v)) fun i j v w h hv hw => hz.1 ?_\n  exact hF _ _ (hz.2 i).1 (hz.2 j).1 (hz.2 i).2 (hz.2 j).2 v ⟨hv, v.2.2.le⟩ w ⟨hw, w.2.2.le⟩ h\n\nend GXScaffold.CompactOneManifold\n"
+   }
+  ]
+ },
+ "lean_edits": [],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-compact-one-manifold/REPORT.json",
+   "old": "  \"scaffold/GXScaffold/Topology/CompactOneManifold.lean\"\n",
+   "new": "  \"scaffold/GXScaffold/Topology/CompactOneManifold.lean\",\n  \"scaffold/GXScaffold/BBS/HSPhotonCircles.lean\"\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-compact-one-manifold/REPORT.json",
+   "old": "The file GX/Topology/CompactOneManifold.lean imports GX.BBS.HSPhotonGlobal, so that file cannot use it.",
+   "new": "The file GX/BBS/HSPhotonCircles.lean imports GX.BBS.HSPhotonGlobal, so that file cannot use it."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-compact-one-manifold/REPORT.json",
+   "old": "`ℝ` is homeomorphic to `Circle`. Not in mathlib; a hypothesis in the theorems below, and a theorem in\\nevery universe: `GX.CompactOneManifold.compactOneManifoldInput` (GX/Topology/CompactOneManifold.lean, which\\nimports this file). -/",
+   "new": "`ℝ` is homeomorphic to `Circle`. Not in mathlib; a hypothesis in the theorems below, and a theorem in\\nevery universe: `GX.CompactOneManifold.compactOneManifoldInput` (GX/BBS/HSPhotonCircles.lean, which imports\\nthis file). -/"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-compact-one-manifold/REPORT.json",
+   "old": "  carried as an explicit hypothesis; (1), (1'), (2) and the instances do not. The input is proved in\\n  GX/Topology/CompactOneManifold.lean (`GX.CompactOneManifold.compactOneManifoldInput`); (3) without it:\\n  `GX.CompactOneManifold.nonisolatedComponents_circle`, for the circles.",
+   "new": "  carried as an explicit hypothesis; (1), (1'), (2) and the instances do not. The input is proved in\\n  GX/BBS/HSPhotonCircles.lean (`GX.CompactOneManifold.compactOneManifoldInput`); (3) without it:\\n  `GX.CompactOneManifold.nonisolatedComponents_circle`, for the circles."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-compact-one-manifold/REPORT.json",
+   "old": "\"notes\": \"The file imports GX.BBS.HSPhotonGlobal because the definition to be proved lives there; docs/CAMPAIGN.md has no rule against it, and only the last section uses it. If CompactOneManifoldInput is to be removed from HSPhotonGlobal, split the file: everything before the last section compiles with `import Mathlib` alone (compiled in that form).",
+   "new": "\"notes\": \"Split in the audit, round 1, statements and proofs unchanged: Topology/CompactOneManifold.lean imports Mathlib only; its last section, which needs the definition in GX.BBS.HSPhotonGlobal, is BBS/HSPhotonCircles.lean."
+  }
+ ],
+ "master_text": {
+  "registers": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "are theorems and not part of this ruling (papers/bbs/NOTES-3+1.md N66 § 8 (d), which names the additions of DEC-288 (a) only) | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on generalisation and definitional grounds; the author may reverse it by a later DEC row (session 2026-12-23) |",
+    "new": "are theorems and not part of this ruling (papers/bbs/NOTES-3+1.md N66 § 8 (d), which names the additions of DEC-288 (a) only) | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on generalisation and definitional grounds; the author may reverse it by a later DEC row (session 2026-12-23) |\n| DEC-327 | 2026-12-23 | The cited input of DEC-295, after T-bbs-compact-one-manifold (GX/Topology/CompactOneManifold.lean, GX/BBS/HSPhotonCircles.lean); DEC-295 is not edited: (a) the classification of compact connected 1-manifolds, as GX.CompactOneManifoldInput states it, is a theorem of the hub in every universe, GX.CompactOneManifold.compactOneManifoldInput; its proof uses mathlib only (GX.CompactOneManifold.nonempty_homeomorph_circle). This is a fact, not a reading. The input leaves DEC-215's list and is not to be moved into orbit-surface-topology; the other inputs of that list are untouched; (b) the declarations that have GX.CompactOneManifoldInput as a hypothesis (18 in the strict library when this was audited, before GX/BBS/HSThierry.lean, whose declarations of this kind are discharged in the same way) or inside their statement (GX.LeafEndsNoTachyon.boundary_component, GX.MisnerNear.LimitCase) may stay as they are. Each is discharged by applying it, or that clause, to GX.CompactOneManifold.compactOneManifoldInput; these twenty were compiled in this form in the audit (lean-gx/campaign/T-bbs-compact-one-manifold/AUDIT-1.json). A result obtained so is reported as proved, not as resting on a cited input, and this replaces the last clause of DEC-295 and the last clause of DEC-325; (c) a declaration written after this row does not take this hypothesis, and a declaration that is to carry the mark of a label is written without it; (d) for the photons of a singular HS-surface on a compact space, that each component of the non-isolated photons is a circle is GX.CompactOneManifold.nonisolatedComponents_circle, when no singular photon has degree ≥ 4, which « causal » implies (l.1116); without this condition it is false (GX.CompactOneManifold.degree_needed). Nothing is marked by this ruling, and OQ-176, OQ-179 and OQ-193 stay open | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on factorisation grounds; the author may reverse it by a later DEC row (session 2026-12-23) |"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "for a connected surface and given the cited input of DEC-295 (probe_wide in lean-gx/campaign/T-bbs-ds-shapes-tachyon/AUDIT-1.json, not in the library)",
+    "new": "for a connected surface (probe_wide in lean-gx/campaign/T-bbs-ds-shapes-tachyon/AUDIT-1.json, not in the library; its other hypothesis, the input of DEC-295, is now a theorem, DEC-327)"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "That « the boundary component is a circle » rests on the cited input of DEC-295 in both cases, and so do the shapes of the regions neither end of which is BTZ-like or extreme BTZ-like |",
+    "new": "That « the boundary component is a circle », and the shapes of the regions neither end of which is BTZ-like or extreme BTZ-like, use in both cases the classification of compact connected 1-manifolds, the input of DEC-295, which is proved (GX.CompactOneManifold.compactOneManifoldInput, DEC-327) |"
+   }
+  ],
+  "curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "are circles, which the cited input CompactOneManifoldInput gives (DEC-295), T is an open annulus",
+    "new": "are circles, which is a theorem when no photon has degree ≥ 4 (GX.CompactOneManifold.nonisolatedComponents_circle, GX/BBS/HSPhotonCircles.lean), T is an open annulus",
+    "label": "bbscor:de_sitter_region_homeomorphic"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Neither statement uses the degrees of the photons or the cited input. If T",
+    "new": "Neither statement uses the degrees of the photons or the classification of compact 1-manifolds. If T",
+    "label": "bbscor:de_sitter_region_homeomorphic"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "this is proved if moreover no photon has degree ≥ 4 and the components of the non-isolated photons in the frontier of T are circles (dsShape).",
+    "new": "this is proved if moreover no photon has degree ≥ 4, the components of the non-isolated photons in the frontier of T being then circles (dsShape, with nonisolatedComponents_circle).",
+    "label": "bbscor:de_sitter_region_homeomorphic"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the cited input then gives the text of l.2036–2038 (dsShapes).",
+    "new": "the text of l.2036–2038 is then proved (dsShapes, its hypothesis CompactOneManifoldInput being the theorem GX.CompactOneManifold.compactOneManifoldInput).",
+    "label": "bbscor:de_sitter_region_homeomorphic"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "everything at l.2036–2038 is proved, given a cited input: GX.RegionShapesTachyon.dsShapes_of_positive (GX/BBS/HSRegionShapesTachyon.lean), whose hypothesis on the singular points",
+    "new": "everything at l.2036–2038 is proved: GX.RegionShapesTachyon.dsShapes_of_positive (GX/BBS/HSRegionShapesTachyon.lean), whose hypothesis CompactOneManifoldInput is the theorem GX.CompactOneManifold.compactOneManifoldInput (GX/BBS/HSPhotonCircles.lean, DEC-327) and whose hypothesis on the singular points",
+    "label": "bbscor:de_sitter_region_homeomorphic"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Left: (1) the convention of positivity (OQ-179); the corollary inherits positivity from l.1862 and l.2022–2024. In the proof it serves",
+    "new": "Left: the convention of positivity only (OQ-179); the corollary inherits positivity from l.1862 and l.2022–2024. In the proof it serves",
+    "label": "bbscor:de_sitter_region_homeomorphic"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "and whether the shapes could then fail is not known. (2) The cited input CompactOneManifoldInput (DEC-295), which is a hypothesis and not a theorem of the library. It serves only for the regions neither end of which is a BTZ-like point, extreme or not, to know that the component of the photons at an end is a circle.\"",
+    "new": "and whether the shapes could then fail is not known.\"",
+    "label": "bbscor:de_sitter_region_homeomorphic"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "which is a circle by the cited input CompactOneManifoldInput (DEC-295) (boundary_component).",
+    "new": "which is a circle (boundary_component, its antecedent CompactOneManifoldInput being the theorem GX.CompactOneManifold.compactOneManifoldInput, GX/BBS/HSPhotonCircles.lean).",
+    "label": "bbscor:Lclosed"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "which is a circle by the cited input CompactOneManifoldInput (DEC-295). The past half-leaf likewise",
+    "new": "which is a circle by the same theorem. The past half-leaf likewise",
+    "label": "bbscor:Lclosed"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the leaves being continued through S₂, except that the circle of photons rests on a cited input (GX.MisnerNear.limitSets_of_isCausal, GX/BBS/HSMisnerNear.lean). Left: (1) the convention",
+    "new": "the leaves being continued through S₂ (GX.MisnerNear.limitSets_of_isCausal, GX/BBS/HSMisnerNear.lean; that the component of the photons is a circle, through GX.CompactOneManifold.compactOneManifoldInput, GX/BBS/HSPhotonCircles.lean, DEC-327). Left: the convention",
+    "label": "bbscor:Lclosed"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "T-bbs-lclosed-tachyon-cycle (planned). (2) That the component of the photons through a limit point is a circle, when that point is not extreme BTZ-like: it is proved from the cited input CompactOneManifoldInput (DEC-295), which is a hypothesis and not a theorem of the library. The limit sets",
+    "new": "T-bbs-lclosed-tachyon-cycle (planned). The limit sets",
+    "label": "bbscor:Lclosed"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "and the cited input that a compact connected 1-manifold is a circle (DEC-295), has at most one",
+    "new": "and the cited input that a compact connected 1-manifold is a circle (DEC-295; it is now the theorem GX.CompactOneManifold.compactOneManifoldInput, so « the cited input » is no condition here nor below), has at most one",
+    "label": "bbsthm:thierry"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "(I1) bbscor:de_sitter_region_homeomorphic, done, given the cited input, when Σ is connected",
+    "new": "(I1) bbscor:de_sitter_region_homeomorphic, done when Σ is connected",
+    "label": "bbsthm:thierry"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "it is open without this condition otherwise; the cited input CompactOneManifoldInput (DEC-295); and in case (1)",
+    "new": "it is open without this condition otherwise; and in case (1)",
+    "label": "bbsthm:thierry"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "are BTZ-like, given the cited input or that the components of the non-isolated photons are circles (GX/BBS/HSHyphypNoTachyon.lean); with tachyons",
+    "new": "are BTZ-like (GX/BBS/HSHyphypNoTachyon.lean, with GX.CompactOneManifold.compactOneManifoldInput); with tachyons",
+    "label": "bbsthm:thierry"
+   }
+  ],
+  "strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/HSPhotonGlobal.lean",
+    "old": "`ℝ` is homeomorphic to `Circle`. Not in mathlib; carried as a hypothesis, never an axiom (as\n`GX.BTZLine.CountableLinesInput`, GX/BTZ/RichardsSplit.lean). It is true: compactness gives second\ncountability from the line charts, and `ConnectedSpace` gives non-emptiness. -/",
+    "new": "`ℝ` is homeomorphic to `Circle`. Not in mathlib; a hypothesis in the theorems below, and a theorem in\nevery universe: `GX.CompactOneManifold.compactOneManifoldInput` (GX/BBS/HSPhotonCircles.lean, which imports\nthis file). -/"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSPhotonGlobal.lean",
+    "old": "  carried as an explicit hypothesis; (1), (1'), (2) and the instances do not.",
+    "new": "  carried as an explicit hypothesis; (1), (1'), (2) and the instances do not. The input is proved in\n  GX/BBS/HSPhotonCircles.lean (`GX.CompactOneManifold.compactOneManifoldInput`); (3) without it:\n  `GX.CompactOneManifold.nonisolatedComponents_circle`, for the circles."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSRegionShapesTachyon.lean",
+    "old": "`CompactOneManifoldInput` is a hypothesis, a cited result not proved in the hub;",
+    "new": "`CompactOneManifoldInput` is a hypothesis, proved in `GX.CompactOneManifold.compactOneManifoldInput`;"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSRegionShapesTachyon.lean",
+    "old": "is not proved here. No instance of `CompactOneManifoldInput` is compiled.",
+    "new": "is not proved in this file; it follows from `GX.CompactOneManifold.nonisolatedComponents_circle`. `CompactOneManifoldInput` is proved in `GX.CompactOneManifold.compactOneManifoldInput`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSHyphypNoTachyon.lean",
+    "old": "or the cited `GX.CompactOneManifoldInput` (DEC-295), which is not proved in the hub. The",
+    "new": "or `GX.CompactOneManifoldInput` (DEC-295), which is proved in `GX.CompactOneManifold.compactOneManifoldInput`. The"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSHyphypNoTachyon.lean",
+    "old": "`CompactOneManifoldInput` is not proved in the hub, so no instance of all the hypotheses of `thierry_of_input` is compiled; the others hold together on the instances above.",
+    "new": "`CompactOneManifoldInput` is proved in `GX.CompactOneManifold.compactOneManifoldInput`; the other hypotheses of `thierry_of_input` hold together on the instances above."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSThierryAssembly.lean",
+    "old": "* **(e)** The instances cannot include `CompactOneManifoldInput`, which is not proved; their situation is\n  proved without it.",
+    "new": "* **(e)** The instances do not include `CompactOneManifoldInput`, which is proved in\n  `GX.CompactOneManifold.compactOneManifoldInput`; their situation is proved without it."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSHyphypRegular.lean",
+    "old": "`CompactOneManifoldInput` is not proved in the hub, so no instance of all the hypotheses of `thierry_of_input` and `thierry_disc_of_input` is compiled; `thierry_of_circles` has",
+    "new": "`CompactOneManifoldInput`, a hypothesis of `thierry_of_input` and `thierry_disc_of_input`, is proved in `GX.CompactOneManifold.compactOneManifoldInput`; `thierry_of_circles` has"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSRegionAnnulus.lean",
+    "old": "`CompactOneManifoldInput` is not proved in the hub,\n  so no instance satisfies all the hypotheses of `annulus_of_input`; its other hypotheses hold on the instances.",
+    "new": "`CompactOneManifoldInput` is proved in\n  `GX.CompactOneManifold.compactOneManifoldInput`; the other hypotheses of `annulus_of_input` hold on the instances."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSRegionShapes.lean",
+    "old": "`CompactOneManifoldInput` is not proved in the hub, so no instance of all the hypotheses of `dsShapes` or\n  `thierry_of_hyphyp` is compiled; the others hold together on",
+    "new": "`CompactOneManifoldInput` is proved in `GX.CompactOneManifold.compactOneManifoldInput`; the other hypotheses of `dsShapes` and\n  `thierry_of_hyphyp` hold together on"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSAnnulusFullTurn.lean",
+    "old": "follows from the classification of compact connected 1-manifolds, a cited\n  input of the hub (`CompactOneManifoldInput`, DEC-295); here it is a hypothesis,",
+    "new": "follows from the classification of compact connected 1-manifolds\n  (`CompactOneManifoldInput`, DEC-295, proved in `GX.CompactOneManifold.compactOneManifoldInput`); here it is a hypothesis,"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSMisnerNear.lean",
+    "old": "rests on the cited `CompactOneManifoldInput` (DEC-295), a hypothesis inside `LimitCase`.",
+    "new": "rests on `CompactOneManifoldInput` (DEC-295), a hypothesis inside `LimitCase`, proved in `GX.CompactOneManifold.compactOneManifoldInput`."
+   }
+  ],
+  "kb_edits": [
+   {
+    "file": "lean-gx/kb/entries/0950-a-named-cited-input-over-all-types-gx-co.md",
+    "old": "so it applies to subtypes of M.",
+    "new": "so it applies to subtypes of M. This input is now a theorem, GX.CompactOneManifold.compactOneManifoldInput (GX/BBS/HSPhotonCircles.lean); the pattern stands for the other cited inputs."
+   }
+  ],
+  "roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "that is GX.CompactOneManifoldInput.{u} for every universe u. File lean-gx/GX/Topology/CompactOneManifold.lean; instance Circle itself, and the statement of the consequence for GX.nonisolatedComponents A.photonPart of a singular HS-surface on a compact space: every component is homeomorphic to Circle, without hypothesis\"",
+    "new": "that is GX.CompactOneManifoldInput.{u} for every universe u. Files lean-gx/GX/Topology/CompactOneManifold.lean and lean-gx/GX/BBS/HSPhotonCircles.lean; instance Circle itself, and the statement of the consequence for GX.nonisolatedComponents A.photonPart of a singular HS-surface on a compact space: if no singular photon has degree ≥ 4, every component is homeomorphic to Circle; this condition cannot be dropped\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "evidence = \"Added 2026-12-23 (master). The input is carried as a hypothesis by bbscor:de_sitter_region_homeomorphic, bbscor:Lclosed and bbsthm:thierry,",
+    "new": "evidence = \"Result (2026-12-23): GX.CompactOneManifoldInput.{u} is proved for every u, no hypothesis and nothing cited (GX.CompactOneManifold.compactOneManifoldInput; nonempty_homeomorph_circle, mathlib only), by a line that contains a maximal set of the lines of a finite cover; for the photons nonisolatedComponents_circle, when no singular photon has degree ≥ 4, and degree_needed, which shows that « without hypothesis », in the first title, was false; the 18 declarations with the input as a hypothesis, and the 2 with it inside their statement, are discharged by it, compiled in the audit (DEC-327). Added 2026-12-23 (master). The input was carried as a hypothesis by bbscor:de_sitter_region_homeomorphic, bbscor:Lclosed and bbsthm:thierry,"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "but « circles » needs the classification of compact 1-manifolds, also absent.",
+    "new": "but « circles » needs the classification of compact 1-manifolds, also absent then (proved since, T-bbs-compact-one-manifold)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "to be moved here when this package exists (DEC row text N56 § 6 (a)).",
+    "new": "to be moved here when this package exists (DEC row text N56 § 6 (a)); it is proved since 2026-12-23 (T-bbs-compact-one-manifold, DEC-327), so it is no longer an input and does not move here."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "on DEC-295's named cited input (GX/BBS/HSPhotonGlobal.lean, strict); audit clean\"",
+    "new": "on DEC-295's named cited input (GX/BBS/HSPhotonGlobal.lean, strict), proved since (T-bbs-compact-one-manifold); audit clean\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The row stays partial: CompactOneManifoldInput, and OQ-179 unless « CCC » includes the leaves closed through a tachyon (OQ-193).",
+    "new": "The row stays partial: OQ-179, unless « CCC » includes the leaves closed through a tachyon (OQ-193); CompactOneManifoldInput is proved since (T-bbs-compact-one-manifold)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the circle resting on CompactOneManifoldInput. The row stays partial (OQ-179, the cited input).\"",
+    "new": "the circle resting on CompactOneManifoldInput, proved since (T-bbs-compact-one-manifold). The row stays partial (OQ-179).\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "OQ-179 and N66 § 8 (b); the cited input stays named.",
+    "new": "OQ-179 and N66 § 8 (b); the cited input is proved (T-bbs-compact-one-manifold).",
+    "note": "T-bbs-thierry-tachyon, active: drop this pair if its own auditor has rewritten the sentence"
+   }
+  ],
+  "kb_new": [
+   {
+    "title": "CompactOneManifoldInput is a theorem: pass GX.CompactOneManifold.compactOneManifoldInput; for the circles of photons use nonisolatedComponents_circle",
+    "body": "A compact connected Hausdorff space every point of which has an open neighbourhood homeomorphic to ℝ is homeomorphic to Circle: CompactOneManifold.nonempty_homeomorph_circle, from HasLines X, which hasLines_of_charts gives (GX/Topology/CompactOneManifold.lean, mathlib only). In every universe compactOneManifoldInput : CompactOneManifoldInput.{u} (GX/BBS/HSPhotonCircles.lean): give it to the theorems that have hI, and to the antecedent inside LeafEndsNoTachyon.boundary_component and MisnerNear.LimitCase. Do not take the hypothesis in a new statement (DEC-327). The file imports HSPhotonGlobal, so HSPhotonGlobal cannot use it; it can import GX/Topology/CompactOneManifold.lean. For the photons on a compact space, no singular photon of degree ≥ 4: nonisolatedComponents_circle; without the condition on the degrees it is false, already for one circle of type .lightlike b c 4 (degree_needed)."
+   },
+   {
+    "title": "To glue lines in a 1-manifold, build a continuous injective map from ℝ: CompactOneManifold.isOpenEmbedding_of_injective makes it an open embedding",
+    "body": "Invariance of domain in dimension 1: X with HasLines X, not necessarily Hausdorff, f : ℝ → X continuous and injective, then f is an open embedding. exists_glue makes such a map from a line f and a half-line that starts at the limit of f at +∞ and does not meet f. In place of monotone transition maps use clopen sets of ℝ: range_subset_of_mem_of_notMem (X Hausdorff; a line that is on the line g at x and off it at a < x and at b > x contains g) and exists_limit (X compact Hausdorff; a line converges at +∞ to a point outside it). not_circle_of_three_arcs: a set with three arcs from one point that meet only there is not a circle. GX/Topology/CompactOneManifold.lean; the last one in GX/BBS/HSPhotonCircles.lean."
+   }
+  ],
+  "left": {
+   "de_sitter_region_homeomorphic": "the convention of positivity (OQ-179; not used if « CCC » includes the leaves closed through a tachyon, OQ-193), for the surfaces of DEC-323",
+   "Lclosed": "the same",
+   "thierry": "the convention of positivity (OQ-179), the wording of case (4) (OQ-176), and the assembly with tachyons, T-bbs-thierry-tachyon"
+  }
+ },
+ "sha256": {
+  "registers/DECISIONS.md": {
+   "before": "3c2b9cc24a7e9d35afdc4df343ff5214f2a926d57549e36ca97e7176323ec77e",
+   "after": "8bb9eb90f5e233019977d964040a7f31bb073a8c360f09e37f77a99148571c25"
+  },
+  "papers/bbs/certificate/curation.toml": {
+   "before": "a7f80fd10e1af10e23939ea06a80a5b31242a508eae7f0269ffbaac38c0d4533",
+   "after": "2ed02d107ea1f1a640b1bab42be9779da01fad40b6c1265e8d905025a65c0a29"
+  },
+  "lean-gx/GX/BBS/HSPhotonGlobal.lean": {
+   "before": "8a9fd5e0c96e0e6a3002cd66677805b0b93b41b4667e3ce5ecccd5629ff7eab3",
+   "after": "290659a6ab834d77da42f64f8a8a3cc980e4e0de9fde4d413f0b8f217aa4d261"
+  },
+  "lean-gx/GX/BBS/HSRegionShapesTachyon.lean": {
+   "before": "c53e397d9601a71324e3221218f8354a166b62872f4c3b097e0fa26df42f63af",
+   "after": "e65fc2e8eb80846ef76f7f3700e1eeeee479922819a8d1e7e707c665ef9e0829"
+  },
+  "lean-gx/GX/BBS/HSHyphypNoTachyon.lean": {
+   "before": "ff542030b32e1680a0e79debeb5c9a787f851591246e721c639b75c05860b863",
+   "after": "772c42073f570d14cb898c0addfe9ea036a0a349f437382eb912bcdf7bc5f455"
+  },
+  "lean-gx/GX/BBS/HSThierryAssembly.lean": {
+   "before": "11816f46fad95df45c09db71116553ea8ec48a98d605a1c942ae6054b660d4fc",
+   "after": "1958b016767188ca2a1c2c24374c35081bf5630fcbecb182e5d7f79bb42c972e"
+  },
+  "lean-gx/GX/BBS/HSHyphypRegular.lean": {
+   "before": "1864587c3433007d78171452435ca4ef711a344c71d35888a2f3eea36ea88408",
+   "after": "1f891f3bd0d3b883920595a650b98b0d5dec276ad2b30fa0d8658af968c4cc72"
+  },
+  "lean-gx/GX/BBS/HSRegionAnnulus.lean": {
+   "before": "e26f6f7fdf9a84b4c067383682e3e715aefa11e7c95921758a0bdfdd5226731b",
+   "after": "b8ddd49af5e27ad6dccfadf51d1838675a23725f8fe925c4aaaf67a11425b790"
+  },
+  "lean-gx/GX/BBS/HSRegionShapes.lean": {
+   "before": "320505bcf14f25fdacb01a5fa54c9680e293a1cc2bb7f10a72cfef3fa5513695",
+   "after": "4e1b11647fdddcf2affff4a2d3d41c035105090725cf8a3779818e920f07a114"
+  },
+  "lean-gx/GX/BBS/HSAnnulusFullTurn.lean": {
+   "before": "e707a8c14269e4b66a33f31045a47facc3f10d877e7d655fe533b3a55b679481",
+   "after": "e1c6cc8291f989e874047561b588336ccd5fea750d657fd1fb72dc37c8e589ca"
+  },
+  "lean-gx/GX/BBS/HSMisnerNear.lean": {
+   "before": "ce655f9891a78c74bc32325ce7851e439350491e8cd459b3590ae5ae7f5e09eb",
+   "after": "0adb363b086cc5b76a3803f0ab30ad956c5e6867bf970d73d9a64734b9b90e98"
+  },
+  "lean-gx/kb/entries/0950-a-named-cited-input-over-all-types-gx-co.md": {
+   "before": "985ecf24ec6000fee9dde7f1c91da14f6fe796dac96acd2e21d8b4ea5e6c49c3",
+   "after": "b8196c32ae22b559ec4a6f527fa9b398e8be03238b910b6b90d05dad6a54d1b4"
+  },
+  "roadmap/roadmap.toml": {
+   "before": "e46dc92383bb81fecb15f81c716fad3ed8958514535367fba7fe323570ec9e6e",
+   "after": "1927ddc663d8b1fbc7ec92d2fac8cfb947e773ff88a3027a263e41c30311763b"
+  },
+  "lean-gx/campaign/T-bbs-compact-one-manifold/REPORT.json": {
+   "before": "e571102ea03dca155b117eeac7aea7df9d7ca273fc5d6a7f088f54c35ac28f46",
+   "after": "c7669bea4425ec2b11a74a1c19983b84821fa45c3d62cab9d88677fa374c631d"
+  }
+ },
+ "pairs_checked": "On copies: every old string occurs once in the file on disk; curation.toml and roadmap.toml parse, REPORT.json parses; the nine edited strict files compile with -DwarningAsError=true. sha256 is for all the pairs of a file applied together, before = the file at the time of the audit. The rows OQ-193 and DEC keep their number of columns.",
+ "notes": [
+  "GX/BBS/HSThierry.lean (T-bbs-thierry-tachyon) says of the input « a hypothesis and no instance of it is given » (SCOPE (e)) and calls it cited: true of that file, but a sentence naming the theorem should be added by its own audit.",
+  "Rows of the papers gx and btz do not mention this input. papers/bbs/NOTES-3+1.md mentions it as cited in dated notes: left as history."
+ ],
+ "further_round_needed": false,
+ "further_round_reason": "No finding. The split changes no statement and no proof; its two headers are the auditor's, compiled, and pinned by sha256, with no second reader. Wording-only pairs may be applied verbatim without another round; so may the split, if the sha256 agree. If the pairs on bbsthm:thierry or T-bbs-thierry-tachyon no longer match because of the other auditor, drop them, keeping only that nothing is said to rest on a cited input."
+}

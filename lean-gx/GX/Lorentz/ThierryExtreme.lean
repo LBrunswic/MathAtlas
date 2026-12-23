@@ -70,7 +70,7 @@ BTZ-like, `insert x U` an open disc).
 
 ## SCOPE (disclosed)
 
-* **(a)** `bbsthm:thierry` itself (the classification) is not proved (`GX.BBS.HSThierryCases`
+* **(a)** `bbsthm:thierry` itself (the classification) is not proved here (`GX.BBS.HSThierryCases`
   SCOPE (a)); this file only realises the second alternative of case (2).
 * **(b)** The de Sitter region `U` is shown connected with `insert p̄ U` an open disc, which is
   what `IsHoleRegion` asks; the homeomorphism `U ≃ₜ Circle × ℝ` is not built, and the past

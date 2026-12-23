@@ -83,8 +83,8 @@ the input (I1) of `bbsthm:thierry`, a step towards `bbscor:de_sitter_region_home
 * **(b)** `leaves` is about the leaves of the regular de Sitter part. The homeomorphism of the leaf space onto `Z` (l.1910–1912, for an
   annulus next to `C`) is not stated separately; it is the first component of `product`.
 * **(c)** Whether `T ∖ 𝒮` is an annulus with photons of degree `≥ 4` is not decided; `degree_needed` refutes « exactly one leaf » only.
-* **(d)** On the instances of `instance_singular_photon`, `Z ≃ₜ Circle` is not proved here; it is in `GX.DeSitterSide.instance_singular_photon`. `CompactOneManifoldInput` is not proved in the hub,
-  so no instance satisfies all the hypotheses of `annulus_of_input`; its other hypotheses hold on the instances.
+* **(d)** On the instances of `instance_singular_photon`, `Z ≃ₜ Circle` is not proved here; it is in `GX.DeSitterSide.instance_singular_photon`. `CompactOneManifoldInput` is proved in
+  `GX.CompactOneManifold.compactOneManifoldInput`; the other hypotheses of `annulus_of_input` hold on the instances.
 * **(e)** In `one_end_component` the component of the photons may be one extreme BTZ-like point; no product is proved here in that case, nor when
   the end is a point of `T`; the end of the other sign is then on a component of the non-isolated photons, which gives the
   product (`GX.RegionShapes.exists_regionOver`). That an end which is a point of `T` is BTZ-like of sign `b` is not in the statement; it follows from

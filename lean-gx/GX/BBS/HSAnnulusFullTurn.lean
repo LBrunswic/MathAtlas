@@ -68,8 +68,8 @@ photons through a regular photon `z₀ ∈ frontier T` of sign `b`. `ℝP̃¹ = 
   alternatives of the conclusion, l.2061–2062, so both fail for the `T` of this file), nor those with a tachyon in `T` or a light-like point on a boundary circle, for which
   the paper uses its regularization (l.2074–2096) and positivity (l.2131–2148).
   For light-like points on the boundary circles, `T` itself without singular point, see `GX.BBS.HSDeSitterSideFullTurn` and, for the comparison with the side of `H`, `GX.BBS.HSLightlikeSides`.
-* **(b) The circle.** That a component of the photons without singular point is homeomorphic to `Circle` follows from the classification of compact connected 1-manifolds, a cited
-  input of the hub (`CompactOneManifoldInput`, DEC-295); here it is a hypothesis, as in « the circle of photons ». It is proved in the instances, without the input.
+* **(b) The circle.** That a component of the photons without singular point is homeomorphic to `Circle` follows from the classification of compact connected 1-manifolds
+  (`CompactOneManifoldInput`, DEC-295, proved in `GX.CompactOneManifold.compactOneManifoldInput`); here it is a hypothesis, as in « the circle of photons ». It is proved in the instances, without the input.
 * **(c) Which structure.** The structure on `Z` is read in the charts of `A` at the points of `Z`. By `GX.BBS.PhotonCircles`, SCOPE (c), this is the reading of the hub for the structure
   « from the hyperbolic side » (l.1903–1905). The structure « from the de Sitter side » (l.1907–1922) is not defined here; `Fibred.exists_readsBoth` is stated along one leaf,
   not as an equality of two structures. It is defined in `GX.BBS.HSDeSitterSide`, light-like points on `Z` allowed. The paper asserts that the two coincide when `Z` has no light-like singularity (l.1923);

@@ -4,13 +4,13 @@ import GX.BBS.HSLightlikeSides
 /-!
 # `bbsprop:hyphyp` and the conclusion of `bbsthm:thierry` for surfaces whose singular points in `dS²(Σ)` are BTZ-like, in the convention of record
 
-**What is proved, and what is not** (`papers/bbs/legacy/labeled/colI_v1.tex` l.2056–2062, l.2175–2193). Neither `bbsprop:hyphyp` nor `bbsthm:thierry` is proved, and no label is marked.
+**What is proved, and what is not** (`papers/bbs/legacy/labeled/colI_v1.tex` l.2056–2062, l.2175–2193). Neither `bbsprop:hyphyp` nor `bbsthm:thierry` is proved here, and no label is marked.
 * **The sign.** « Positive » is read in the convention of record, `GX.SingularHSStructure.IsPositiveGlue` (DEC-232, DEC-250 (b)): in l.906–921 `g` is the gluing map. In the literal reading of l.919–921,
   `GX.SingularHSStructure.IsPositive`, the sign of the light-like points of degree `2` and of non-trivial holonomy is the opposite one; with it in place of `IsPositiveGlue`, the statements below for all the pairs and
   for the surface fail on a surface that satisfies their other hypotheses (`isPositiveGlue_needed`). Which of the two is meant is the open question OQ-179; nothing is decided here.
 * **One condition that is not printed** is a hypothesis throughout: the singular points of the de Sitter regions are BTZ-like. So these are excluded: first of all the space-like points of degree `2` (tachyons), which the
   paper allows in `T` (l.2074, l.2142–2143); and the points of trivial holonomy declared singular.
-* **For the conclusion of the theorem, one hypothesis more**: the components of the non-isolated photons are homeomorphic to `Circle`, or the cited `GX.CompactOneManifoldInput` (DEC-295), which is not proved in the hub. The
+* **For the conclusion of the theorem, one hypothesis more**: the components of the non-isolated photons are homeomorphic to `Circle`, or `GX.CompactOneManifoldInput` (DEC-295), which is proved in `GX.CompactOneManifold.compactOneManifoldInput`. The
   paper asserts that they are circles (l.1871–1873).
 * The photons of degree `≥ 4` and the closed causal curves are excluded too, as in the paper (« causal », l.1116).
 
@@ -85,7 +85,7 @@ included (l.2074, and the caption l.2089); that is what it would add: a way to t
   `≤ 2π` are needed is not claimed; for the closed causal curves see `GX.HyphypRegular.ccc_needed`.
 * **(c) What the instances do not have.** On each circle of `instance_lightlike` there is one light-like point; none is given with two on one circle, nor with a cone point in `H` together with a light-like point on `C`. No instance of
   `hyphypConcl_of_hyps`, where `H̄` is not a disc, is given with a singular point on `C`. Every instance here is a suspension, `HS²`, or the double of a triangle.
-* **(d) The theorem.** What separates `thierry_of_circles` and `thierry_of_input` from `bbsthm:thierry`: the condition (a), on all of `dS²(Σ)`; the circles, or the input; and the readings, of « positive » (b) and of the cases. `CompactOneManifoldInput` is not proved in the hub, so no instance of all the hypotheses of `thierry_of_input` is compiled; the others hold together on the instances above. Cases (2) and (3) are the readings of record
+* **(d) The theorem.** What separates `thierry_of_circles` and `thierry_of_input` from `bbsthm:thierry`: the condition (a), on all of `dS²(Σ)`; the circles, or the input; and the readings, of « positive » (b) and of the cases. `CompactOneManifoldInput` is proved in `GX.CompactOneManifold.compactOneManifoldInput`; the other hypotheses of `thierry_of_input` hold together on the instances above. Cases (2) and (3) are the readings of record
   `ThierryHoles`, `ThierryBigBang` (DEC-293); case (4) is « exactly one past and exactly one future » (OQ-176). Case (4) does not occur in the class; without the condition on the singular points in `dS²(Σ)` it does (`GX.ThierryAssembly.inputs_kite`), so this says nothing against the printed case (4).
 * **(e) A photon declared singular** (trivial holonomy, degree `2`) is a singular point here. It satisfies both conventions (`GX.LightlikeSides.trivialHolonomy_positive`), so it is allowed on the circles; it is not one of the light-like
   singularities of the paper, whose holonomy is not trivial.

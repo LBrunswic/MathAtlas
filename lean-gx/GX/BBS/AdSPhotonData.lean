@@ -81,12 +81,14 @@ In `ũAdS₃`, `(θ, y)`, `r = √(1 + |y|²)`, `t = r sin θ`, and `α(y) = arc
   `cⁿ₊` is `adsConjGeod c` is not proved here. (Argued: `cⁿ₊ = ν(cⁿ)` for one homeomorphism `ν = adsNegLift` of `ũAdS₃`, so
   the limit is `ν(c)`.)
 * **(b) The gluing.** The spacetime obtained from `D`, its singular lines, their degree and their signs (l.1425–1429) are
-  not here.
+  not here. The links at `c` and at `c₊` of the wedge `W` removed and glued by `U_{a₂ − a₁}`, `a₁ < a₂`, with their degree and
+  their signs, are in `GX.BBS.AdSPhotonLine` (`GX.GammaLinkCircle.IsPhotonLineLink.signs`); the spacetime is not built there.
 * **(c) The group.** That `kGroup (−1) 2` is the identity component of the isometry group of `AdS₃` is not proved
   (KappaModel, SCOPE (a)), nor that every isometry of `ũAdS₃` in the connected group is an `IsAdsLift`. The
   elements of `kGroup (−1) 2` preserve orientation and time orientation, and « isometry » is used here for their lifts. Other
   isometries fix `c` pointwise (argued): over `y₂ ↦ −y₂` one fixes `c̃` and `c̃₊` pointwise and carries `P_a` onto `P_{−a}`;
-  composed with `U_{a₁ + a₂}` it exchanges `P_{a₁}` and `P_{a₂}`.
+  composed with `U_{a₁ + a₂}` it exchanges `P_{a₁}` and `P_{a₂}`. On `P_{a₁}` this composite is `U_{a₂ − a₁}`, since both keep
+  `x₀` and `n` (argued): the identification of `P₁` with `P₂` is the same.
 * **(d) The parameter.** `Q` and `U` are not unique (argued): `(Q_{a+b}, U_s)` and `(Q_{la}, U_{ls})`, `l ≠ 0`, have the same
   properties. The
   statement is for one choice; `IsAdsPhotonData.image` gives it from the choice of record and an isometry.

@@ -18,7 +18,7 @@ with a BTZ black hole and a tachyon of positive mass (`IsPositiveGlue`: a conven
 open), the double of a de Sitter triangle. The identification of that double with the printed
 quotient of `Σ_m` (l.2234–2250) is not claimed (SCOPE (b)).
 
-`bbsthm:thierry` is **not marked** (the classification is not proved). The case
+`bbsthm:thierry` is **not marked** (the classification is not proved here; `GX.BBS.HSThierryCases` SCOPE (a)). The case
 predicates are those of `GX.BBS.HSThierryCases`, read as ruled by **DEC-293**; case (4) is
 `GX.SingularHSStructure.ThierryWhiteBlack`, the inclusive reading « at least one of each »
 (OQ-176 is open and not decided here). Causality is the predicate of record

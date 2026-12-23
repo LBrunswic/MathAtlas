@@ -291,6 +291,7 @@ import GX.BBS.LineAtlas
 import GX.Lorentz.LineAtlasBridge
 import GX.BBS.ParticleComponents
 import GX.Topology.ComponentCount
+import GX.Topology.CompactOneManifold
 import GX.Lorentz.LineInextensible
 import GX.Lorentz.GerochLines
 import GX.Lorentz.CauchyComponents
@@ -354,6 +355,10 @@ import GX.BBS.HSRegionShapesTachyon
 import GX.BBS.HSTurnTachyon
 import GX.BBS.AdSPhotonData
 import GX.BBS.HSHyphypTachyon
+import GX.BBS.AdSPhotonLine
+import GX.BBS.HSPhotonCircles
+import GX.BBS.HSThierry
+import GX.BBS.HSThierryFull
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle

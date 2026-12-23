@@ -71,7 +71,7 @@ Names in `GX.RegionFrontier`; `𝒫 = A.photonPart`; « disc » and « annulus �
   frontier (`IsOpenAnnulus.ends_eq_pair`, `dsRegion_ends_eq_pair`).
 * **(c)** « *i.e.* its future boundary » (l.2068–2069) is not treated: no sign is attached to an
   end.
-* **(d)** `bbsprop:hyphyp` and `bbsthm:thierry` are not proved.
+* **(d)** `bbsprop:hyphyp` and `bbsthm:thierry` are not proved here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; the strict
 `GX.BBS.HSHyphypNonPositive` and `GX.BBS.HSPhotonGlobal`; lean-causal only through them (DEC-33).

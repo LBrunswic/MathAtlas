@@ -98,8 +98,8 @@ white hole–black hole half (l.2233–2253) and the mark (DEC-294) are in `GX.L
 
 ## SCOPE (disclosed)
 
-* **(a)** `bbsthm:thierry` itself (the classification) is not proved: it needs `bbsprop:hyphyp`
-  and the classification of the de Sitter regions (N51 § 1; `GX.BBS.HSThierryCases` SCOPE (a)).
+* **(a)** `bbsthm:thierry` itself (the classification) is not proved here; for what is proved of it, and under which
+  hypotheses, see `GX.BBS.HSThierryCases` SCOPE (a).
 * **(b)** The hyperbolic region of the BTZ-like `𝔢(L)` is shown connected (the band); that it is
   an annulus is not claimed (case (2) asks nothing of it).
 * **(c)** The second alternative of case (2) (a disc with an extreme BTZ-like point removed) is

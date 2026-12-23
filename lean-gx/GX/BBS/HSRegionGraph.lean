@@ -66,7 +66,7 @@ the de Sitter and the hyperbolic side of `Z ⊆ 𝒫`; « component » is a memb
 
 ## SCOPE (disclosed)
 
-* **(a)** `bbsthm:thierry` is not proved, and none of its cases is concluded except (3) in (a). That the
+* **(a)** `bbsthm:thierry` is not proved here, and none of its cases is concluded except (3) in (a). That the
   de Sitter region of `exists_dsRegion_between_signs` is an annulus, and that the hyperbolic regions
   or their completions are discs, are not proved.
 * **(b)** The hypothesis on degrees is not shown to be necessary, nor is compactness in (c).

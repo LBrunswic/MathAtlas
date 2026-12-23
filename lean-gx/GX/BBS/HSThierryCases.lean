@@ -9,8 +9,10 @@ Target `T-bbs-thierry-cases` (`roadmap/roadmap.toml`; research, `papers/bbs/NOTE
 `papers/bbs/legacy/labeled/colI_v1.tex` l.2175–2225. Imports strict `GX.BBS` modules only
 (`HSRegions`, `HSIsotropicOrient`, `HolonomyBridge`; no `Causal.*`, DEC-33).
 
-`bbsthm:thierry` is **not** marked and not claimed: its proof needs `bbsprop:hyphyp` and the
-classification of the de Sitter regions, which are not formalized. This file states the cases
+`bbsthm:thierry` is **not** marked and not claimed: the classification is not in
+this file. For `Σ` closed, connected, causal and `IsPositiveGlue`, every point over `dS²` of degree `2` of which has a
+link of non-trivial holonomy, and whose components of the non-isolated photons are circles, or given `GX.CompactOneManifoldInput`
+(a theorem, `GX.CompactOneManifold.compactOneManifoldInput`), it is `GX.Thierry.thierry_of_circles`, `thierry_of_input`. This file states the cases
 over the regions of `GX.BBS.HSRegions`, in the readings of record of DEC-293, proves them pairwise
 exclusive, and proves that `HS²` itself is in case (1).
 
@@ -89,8 +91,11 @@ For `A : GX.SingularHSStructure M` (regions: `GX.SingularHSStructure.hypRegions`
 ## SCOPE (disclosed)
 
 * **(a)** The theorem itself (that a singular causal positive HS-sphere is in one of the cases, and
-  has at most one hyperbolic region of each sign) is not stated as proved: it needs
-  `bbsprop:hyphyp` and the classification of the de Sitter regions (N51 § 1).
+  has at most one hyperbolic region of each sign) is not proved here. It is `GX.Thierry.thierry_of_circles` for `Σ`
+  closed, connected, causal and `IsPositiveGlue`, every point over `dS²` of degree `2` of which has a link of
+  non-trivial holonomy, the components of the non-isolated photons being given to be circles, and
+  `GX.Thierry.thierry_of_input` given `GX.CompactOneManifoldInput`, a
+  theorem (`GX.CompactOneManifold.compactOneManifoldInput`), instead.
 * **(b)** The instances of cases (2), (3), (4) are not here: the BTZ-like HS-sphere
   (`GX.BBS.HSBTZSphere`) and the double of a hyperbolic triangle are T-bbs-thierry-realised; the
   white hole–black hole case is `GX.Lorentz.ThierryWhiteBlack` (the double of a de Sitter triangle).

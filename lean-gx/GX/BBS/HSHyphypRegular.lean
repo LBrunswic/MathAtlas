@@ -4,7 +4,7 @@ import GX.BBS.HSDeSitterSideFullTurn
 /-!
 # `bbsprop:hyphyp` along a circle of photons without singular point
 
-**What is proved, and what is not** (`papers/bbs/legacy/labeled/colI_v1.tex` l.2056–2062, l.2175–2193). Neither `bbsprop:hyphyp` nor `bbsthm:thierry` is proved, and no label is marked.
+**What is proved, and what is not** (`papers/bbs/legacy/labeled/colI_v1.tex` l.2056–2062, l.2175–2193). Neither `bbsprop:hyphyp` nor `bbsthm:thierry` is proved here, and no label is marked.
 Two conditions that are not printed are hypotheses throughout: the circle `C` has no singular point, and the singular points of the de Sitter region are BTZ-like. So these are excluded:
 * a light-like point on `C`, which the paper allows (l.1895–1896, l.2074). It is allowed on the other end `C′` of `T` in (1), not in (2);
 * the points of `dS²(Σ)` with a link that is not BTZ-like, first of all the space-like points of degree `2` (tachyons), which the paper allows in `T` (l.2074).
@@ -79,7 +79,7 @@ point. In the second case the other end of `T` is one extreme BTZ-like point, th
   of type `.trivialHolonomy 2`. It is not one of the light-like singularities of the paper, whose holonomy is not trivial; no instance of (1) with such a point on `C′` is given.
 * **(c) (1) is about one pair.** (2) is not widened to light-like points on some circles: in `HyphypHolds` every circle along which two regions are adjacent is a `C`. With light-like points on the circles, the singular points of the de Sitter
   regions still BTZ-like, in the convention of record: `GX.HyphypNoTachyon.disc_or_concl`, `hyphypHolds_of_isPositiveGlue`.
-* **(d) The theorem.** `CompactOneManifoldInput` is not proved in the hub, so no instance of all the hypotheses of `thierry_of_input` and `thierry_disc_of_input` is compiled; `thierry_of_circles` has the instances above, and so has `thierry_of_disc_or_concl`;
+* **(d) The theorem.** `CompactOneManifoldInput`, a hypothesis of `thierry_of_input` and `thierry_disc_of_input`, is proved in `GX.CompactOneManifold.compactOneManifoldInput`; `thierry_of_circles` has the instances above, and so has `thierry_of_disc_or_concl`;
   no instance of the latter with a singular point on a circle is given here. Cases (2) and (3) are
   the readings of record `ThierryHoles`, `ThierryBigBang` (DEC-293). Case (4) does not occur in the class (`GX.RegionShapes.not_whiteBlack`); without the condition on the singular points in
   `dS²(Σ)` it does (`GX.ThierryAssembly.inputs_kite`), so this says nothing against the printed case (4). Situation (3) has no instance in this file, `Example` asking for an

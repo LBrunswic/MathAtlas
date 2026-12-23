@@ -72,7 +72,9 @@ opening carries no `\label`. Imports the strict `GX.BBS.HSPhotonRegular` and
 * **(b)** « embedded » is read topologically: each component is closed in `M` and homeomorphic to
   `Circle` as a subspace; no regularity of the circles is claimed.
 * **(c)** The theorems (3) rest on the named cited input `GX.CompactOneManifoldInput` (DEC-295),
-  carried as an explicit hypothesis; (1), (1'), (2) and the instances do not.
+  carried as an explicit hypothesis; (1), (1'), (2) and the instances do not. The input is proved in
+  GX/BBS/HSPhotonCircles.lean (`GX.CompactOneManifold.compactOneManifoldInput`); (3) without it:
+  `GX.CompactOneManifold.nonisolatedComponents_circle`, for the circles.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through
 the strict `GX.BBS` modules only (DEC-33).
@@ -88,9 +90,9 @@ namespace GX
 
 /-- **The named cited input of DEC-295: the classification of compact connected 1-manifolds.** A
 compact connected Hausdorff space every point of which has an open neighbourhood homeomorphic to
-`ℝ` is homeomorphic to `Circle`. Not in mathlib; carried as a hypothesis, never an axiom (as
-`GX.BTZLine.CountableLinesInput`, GX/BTZ/RichardsSplit.lean). It is true: compactness gives second
-countability from the line charts, and `ConnectedSpace` gives non-emptiness. -/
+`ℝ` is homeomorphic to `Circle`. Not in mathlib; a hypothesis in the theorems below, and a theorem in
+every universe: `GX.CompactOneManifold.compactOneManifoldInput` (GX/BBS/HSPhotonCircles.lean, which imports
+this file). -/
 def CompactOneManifoldInput : Prop :=
   ∀ (X : Type u) [TopologicalSpace X] [T2Space X] [CompactSpace X] [ConnectedSpace X],
     (∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ Nonempty (U ≃ₜ ℝ)) → Nonempty (X ≃ₜ Circle)
