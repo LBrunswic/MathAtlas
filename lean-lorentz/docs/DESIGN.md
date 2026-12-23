@@ -162,6 +162,9 @@ developments (`Lorentz/GluedRestart.lean`). To enlarge a development inside a la
 In Minkowski space, a development of an acausal `S` inside a given open `U` is `Minkowski.IsDevelopmentIn S U W` (`Lorentz/HypersurfaceDevelopment/`), with both notions
 of Cauchy surface. No domain of dependence is defined: `W` is the union of all the open subsets of `U` that have a Cauchy surface contained in `S`; small boxes show that it contains `S`, and it is globally hyperbolic because `S` is acausal in the whole space.
 
+The unique maximal development of any equation is `WaveData.IsUMGHD` (`Lorentz/UniqueMaximalGhd/`): it exists iff a GHD exists and the domains of any two GHDs have a connected intersection
+(`exists_isUMGHD_iff`). Agreement of the values on the overlaps is not enough, so a theorem on unions of GHDs asks that the intersections are GHDs (`IsGHD.iSup_of_inf`).
+
 The maximal developments of a subluminal equation (`Lorentz/SubluminalMughd.lean`) are unions, for `S` acausal for `m`: glue the functions, then `WaveData.IsGHD.iSup` or
 `WaveData.IsMGHD.iSup`. That the data have a GHD is the hypothesis `hex`, never a class or an axiom.
 
@@ -202,7 +205,8 @@ gives `≪_U` (`lt_of_corner`), by the Gauss lemma and push-up. Conjugate points
 ## 7. What stays cited
 
 The existence of a vacuum development of data that satisfy the constraints (Choquet-Bruhat) and local existence for (4.61) are named
-hypotheses, not proofs (DEC-162); uniqueness is proved for both equations. A cited fact is a structure or a predicate whose docstring gives
+hypotheses, not proofs (DEC-162); uniqueness is proved for both equations. For (4.61) the hypothesis is `Quasilinear.LocalExistence g F`
+(`Lorentz/QuasilinearExistence/`): a solution near each point of `S`, no global hyperbolicity; the patching to a development is proved. It is a theorem for the wave equation in the plane. A cited fact is a structure or a predicate whose docstring gives
 the source, and the module that uses it says so in its SCOPE. Local well-posedness enters the restart
 (`Lorentz/VacuumRestart/`) as `LocalUniqueness E K P`, on a class `P` of metrics: two metrics of the class with the same
 first jet along a spacelike hypersurface, through a diffeomorphism, are isometric near each of its points. It is a theorem for the flat

@@ -30,7 +30,7 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
 
 It is the conclusion of Theorem 4.75 (`:1001`) for the one data `D`; nothing is asked of other data. The paper uses 4.75 in the same place (`:1061`). It is
 not itself what the paper takes from the literature, except for data on `{t = 0}` (`:1007`, without a reference): for a general `S` that is local existence, a GHD of the
-data on a small piece of `S` (`:1012`, Sogge), from which 4.75 is proved by patching. The patching is not here (target T-loc-quasilinear-existence).
+data on a small piece of `S` (`:1012`, Sogge), from which 4.75 is proved by patching. The patching is in `Lorentz.QuasilinearExistence`.
 
 ## Hypothesis checklist
 

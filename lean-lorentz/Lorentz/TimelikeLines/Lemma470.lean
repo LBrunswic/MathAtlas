@@ -67,7 +67,7 @@ that `T` has no closed orbit. This is not a consequence of `C_{g(u₁, du₁)}` 
   `2 < θ < 2π - 2` in the other. (4.62) fails: `T` is spacelike for `p = dr`. The orbits that meet `S` do so at
   infinitely many times, so Lemma 4.70 with « at most once » read by times is not contradicted.
 * Not here: the variant where `S` separates `ℝ^{d+1}` (`:957`), left to the reader by the paper; Corollary 4.71
-  and Theorem 4.77, which add local uniqueness and the restart on a slice.
+  and Theorem 4.77, which add local uniqueness and the restart on a slice (`Lorentz.QuasilinearUniqueness`, `Lorentz.UniqueMaximalGhd`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

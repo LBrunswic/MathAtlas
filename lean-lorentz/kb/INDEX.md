@@ -68,4 +68,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0060](entries/0060-uniqueness-for-the-vacuum-equations.md) | pattern | Uniqueness for the vacuum equations: what replaces the cited Theorem 2.6 |
 | [0061](entries/0061-inextendibility-by-the-distance-along-a-curve.md) | pattern | C⁰-inextendibility by the distance along a curve, and timelike curves with no time orientation |
 | [0062](entries/0062-maximal-developments-as-unions.md) | pattern | Maximal developments as unions, and what the existence hypothesis is |
+| [0063](entries/0063-patching-local-solutions.md) | pattern | Patching local solutions, and time orientations of `g(u, du)` |
+| [0064](entries/0064-the-unique-maximal-development.md) | pattern | The unique maximal development: connected overlaps, and cones that turn |
 | [0065](entries/0065-flow-charts.md) | pattern | Flow charts of a vector field, and charts with a prescribed inverse |

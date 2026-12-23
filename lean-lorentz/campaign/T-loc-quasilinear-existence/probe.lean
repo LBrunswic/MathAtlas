@@ -1,0 +1,21 @@
+import Lorentz.QuasilinearExistence
+open Lorentz.Quasilinear WaveData
+#print LocalExistence
+#check @ers_theorem_4_75
+#print axioms Causal.Causality.surface_inter_component_nonempty
+#print axioms exists_isGHD_of_hasLocalSolutions
+#print axioms exists_isGHD_iff_hasLocalSolutions
+#print axioms exists_continuous_timelike
+#print axioms nonempty_timeOrientation_of_isLorentzForm
+#print axioms turnU_isSolution
+#print axioms turnG_one_not_timeOrientable
+#print axioms ers_theorem_4_75
+#print axioms exists_isGHD_of_isTimelikeField
+#print axioms exists_isGHD_of_isSubluminal
+#print axioms ers_theorem_4_79_of_localExistence
+#print axioms ers_theorem_4_80_of_localExistence
+#print axioms waveLine_hasLocalSolutions
+#print axioms waveLine_localExistence
+#print axioms waveLine_exists_isGHD
+#print axioms waveLine_ers_theorem_4_79
+#print axioms waveLine_ers_theorem_4_80

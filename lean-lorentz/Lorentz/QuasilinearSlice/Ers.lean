@@ -35,7 +35,7 @@ The theorems `…_of_restart` of `Lorentz.QuasilinearFrontier.Ers`, with `hstep`
 
 ## SCOPE (disclosed)
 
-* Theorem 4.75 is here the agreement of given local developments only, not the existence of a development.
+* Theorem 4.75 is here the agreement of given local developments only; the existence of a development, from local existence, is in `Lorentz.QuasilinearExistence`.
 * In 4.75 each `Dᵢ` has `S` as Cauchy surface: the trace of `S` on `Dᵢ`, the paper's `S_p`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

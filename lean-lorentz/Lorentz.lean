@@ -45,6 +45,8 @@ import Lorentz.GluedRestart
 import Lorentz.GluedRestart.Examples
 import Lorentz.HypersurfaceDevelopment
 import Lorentz.SubluminalMughd
+import Lorentz.QuasilinearExistence
+import Lorentz.UniqueMaximalGhd
 import Lorentz.BornInfeldGHDs
 import Lorentz.NoUGHD
 import Lorentz.NoUGHDLine

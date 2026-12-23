@@ -1,0 +1,139 @@
+{
+  "target": "T-loc-quasilinear-existence",
+  "package": "lean-lorentz",
+  "date": "2026-12-23",
+  "files": [
+    "scaffold/LorentzScaffold/QuasilinearExistence.lean",
+    "scaffold/LorentzScaffold/QuasilinearExistence/Patching.lean",
+    "scaffold/LorentzScaffold/QuasilinearExistence/Orientation.lean",
+    "scaffold/LorentzScaffold/QuasilinearExistence/Theorems.lean",
+    "scaffold/LorentzScaffold/QuasilinearExistence/WaveLine.lean",
+    "campaign/T-loc-quasilinear-existence/probe.lean",
+    "campaign/T-loc-quasilinear-existence/probe.out"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": "17 declarations, each [propext, Classical.choice, Quot.sound] (probe.out)",
+  "labels": [
+    {
+      "label": "ersthm:ThmEx",
+      "tex_lines": [
+        1001,
+        1022
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "Lorentz.Quasilinear.ers_theorem_4_75",
+        "Lorentz.Quasilinear.WaveData.exists_isGHD_iff_hasLocalSolutions"
+      ],
+      "hypotheses": [
+        {
+          "paper": "local existence cited at :1012 (Sogge)",
+          "here": "named",
+          "note": "LocalExistence g F"
+        }
+      ]
+    },
+    {
+      "label": "ersthm:ThmMUGHD",
+      "tex_lines": [
+        1055,
+        1064
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "Lorentz.Quasilinear.WaveData.ers_theorem_4_79_of_localExistence"
+      ]
+    },
+    {
+      "label": "ersthm:consider_subluminal_quasilinear_wave",
+      "tex_lines": [
+        1066,
+        1073
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "Lorentz.Quasilinear.WaveData.ers_theorem_4_80_of_localExistence"
+      ]
+    }
+  ],
+  "statements": [
+    {
+      "decl": "Lorentz.Quasilinear.ers_theorem_4_75",
+      "what": "g smooth, Lorentz metric valued; F smooth; LocalExistence g F. All data on a connected embedded hypersurface without boundary have a GHD"
+    },
+    {
+      "decl": "Lorentz.Quasilinear.WaveData.exists_isGHD_iff_hasLocalSolutions",
+      "what": "for given data, S connected or not: a GHD exists iff local solutions do; no cited hypothesis"
+    },
+    {
+      "decl": "Lorentz.Quasilinear.WaveData.exists_isGHD_of_isTimelikeField, exists_isGHD_of_isSubluminal",
+      "what": "the same under (4.62), or for a subluminal equation, g Lorentzian along the solutions only"
+    },
+    {
+      "decl": "Lorentz.Quasilinear.exists_continuous_timelike, nonempty_timeOrientation_of_isLorentzForm",
+      "what": "g(u, du) is time-orientable when g is Lorentz metric valued"
+    },
+    {
+      "decl": "Lorentz.Quasilinear.waveLine_localExistence",
+      "what": "LocalExistence (waveG R) 0: proved for the wave equation in the plane"
+    },
+    {
+      "decl": "Lorentz.Quasilinear.waveLine_exists_isGHD, waveLine_ers_theorem_4_79, waveLine_ers_theorem_4_80",
+      "what": "4.75, 4.79, 4.80 for that equation, no hypothesis added"
+    },
+    {
+      "decl": "Lorentz.Quasilinear.turnG_one_not_timeOrientable",
+      "what": "u = |z|^2/2 on C minus 0 solves an equation, with a Lorentzian g(du) that has no time orientation"
+    }
+  ],
+  "LocalExistence": {
+    "statement": "for every connected hypersurface S, all data D for g on S, and p in S: an open W containing p and a solution on W with the data on S ∩ W",
+    "against_the_citation": "Not stronger than :1012. There the literature gives a GHD u_p on DS_p of the data on a neighbourhood S_p of p in S. S is embedded, so S_p = S ∩ O with O open, and u_p on DS_p ∩ O is what LocalExistence asks. It is weaker in this: no global hyperbolicity, no Cauchy surface. :1007 cites the case of {t = 0} only; for a curved S the paper relies on :1012, and so does LocalExistence.",
+    "in_what_sense_not_weaker": "for given data it is equivalent to the conclusion of Theorem 4.75 (exists_isGHD_iff_hasLocalSolutions): what is proved is the patching",
+    "satisfiable": "yes, proved in Lean: waveLine_localExistence, a linear equation in dimension 1 + 1, any S and any data, by u = A(t + x) + B(t - x). For no nonlinear equation and no higher dimension is it proved here."
+  },
+  "as_printed": "Yes for every S the paper allows, S a connected hypersurface read as embedded, without boundary, not necessarily closed. g Lorentz metric valued, as at :812, is used, for the time orientation of the union.",
+  "against_the_papers_proof": "The paper patches local developments along a normal field N and a tubular neighbourhood, and compares u_p and u_q by Theorem 4.64 and domains of dependence (:1014–1021). Here the developments are made small first: if O_p and O_q meet and r_q ≤ r_p, O_q lies in the domain W_p of u_p, and uniqueness on O_q gives u_p = u_q on O_q. The integral curves of N are replaced by a causal curve of O_p between S and x, which stays in O_q. The paper does not argue at :1021 that the union is globally hyperbolic, nor mention its time orientation; both are proved here. Redone by hand; no error in the paper's proof is claimed.",
+  "moebius": {
+    "right": "yes, by hand. On S, g(T, T) < 0 is |T|^2 < 2<n, T>^2, so T is transverse to S, and a continuous T gives a continuous normal. The data are compatible and spacelike; x -> (|x|^2/2, x) is an embedding, so g exists. (There are local solutions with g extended suitably; the argument does not need them.)",
+    "in_lean": "not done. The cost is the Möbius band as a smooth manifold embedded in R^3: mathlib at the pin has no quotient manifold for it, and the package's level sets have two sides. My estimate is several hundred lines for the manifold alone. What is in Lean: turnG_one_not_timeOrientable, which shows that the time orientation can fail along a solution, but is no counterexample to 4.75 (in the plane S has two sides)."
+  },
+  "auditor_module": {
+    "wrong": "nothing found in the statements or proofs; it compiles as given. The proofs of the patching and of the time orientation are the auditor's, read step by step.",
+    "changed": [
+      "LocalExistence asks connected S only, as :814: a weaker hypothesis, and ers_theorem_4_75 is for connected S",
+      "split into Patching, Orientation, Theorems"
+    ],
+    "added": [
+      "the equivalence for given data",
+      "LocalExistence proved for one equation, and the three theorems for it",
+      "the example without time orientation",
+      "what the paper's proof does differently"
+    ]
+  },
+  "rows": {
+    "ersthm:ThmEx": "waits on OQ-188. On a yes: Lorentz.Quasilinear.ers_theorem_4_75, LocalExistence the one hypothesis not printed.",
+    "ersthm:ThmMUGHD": "waits on OQ-188. On a yes: WaveData.ers_theorem_4_79_of_localExistence.",
+    "ersthm:consider_subluminal_quasilinear_wave": "waits on OQ-188. On a yes: WaveData.ers_theorem_4_80_of_localExistence.",
+    "ersthm:ThmUMGHD": "waits on OQ-188. On a yes: WaveData.ers_theorem_4_77_of_localExistence.",
+    "ersrem:RemMGHD": "does not wait on OQ-188 alone. It needs a ruling on the reading of « the property of global uniqueness » (questions of the umghd report): read for the data at hand, agreement alone is not enough (coreData_no_isUMGHD). The form proved, WaveData.exists_isUMGHD_iff, has no cited hypothesis: the existence of a GHD is a clause of its statement."
+  },
+  "not_proved": [
+    "LocalExistence, except for the wave equation in the plane",
+    "the Möbius band example"
+  ],
+  "findings": [
+    "Footnote of :812, « generalise literally unchanged » to hyperbolic solutions: for Theorem 4.75 this needs the data to be time-orientable, if a globally hyperbolic spacetime is time-oriented (Möbius band, by hand). With g Lorentz metric valued, as printed, nothing is missing."
+  ],
+  "questions": [],
+  "kb_proposals": [
+    "To patch local solutions, compare radii: the smaller of two neighbourhoods that meet lies in the large domain of the other solution, so uniqueness on the smaller one is enough.",
+    "A continuous family of Lorentz forms on a vector space has a continuous timelike family (exists_continuous_timelike): g(u, du) is time-orientable for g Lorentz metric valued, because (u, du) has values in a vector space.",
+    "waveLine_localExistence gives a non-vacuous case for any theorem that takes LocalExistence."
+  ],
+  "notes": "Graduation: imports LorentzScaffold.* become Lorentz.*. WaveLine and Orientation import Lorentz.QuasilinearUniqueness.Examples directly or through Theorems; Orientation also imports Mathlib.Analysis.Complex.Polynomial.Basic."
+}
