@@ -3065,3 +3065,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: dd445748, ledgers e6adccb2
 - wall time: 22:05–22:44; agents in parallel: 3
 - next: T-bbs-s7-surgery-key, T-bbs-thierry-literal-sphere
+
+## 2026-12-23 23:38 · wave of 2 · T-bbs-s7-surgery-key, T-bbs-thierry-literal-sphere
+- T-bbs-s7-surgery-key: closed; two independent audits (minor, clean). bbslem:surgery_key is marked, bucket A. Closure of bbs 40 of 68. It builds 𝒫_θ itself, for every θ > 0.
+- T-bbs-thierry-literal-sphere: closed in one dispatch; audit minor (round 1, exact pairs applied), the sign recomputed from the printed inequality before the file was opened. With l.919–921 read literally bbsthm:thierry fails on a sphere; in the convention of record it is proved. OQ-179 now says what each answer does for the four statements of § 5; it stays the author's.
+- ruling (delegated): DEC-335.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: ec138cc4, ledgers 4333cbc5
+- wall time: 22:46–23:38; agents in parallel: 2
+- next: a planning run, to check that nothing more can be certified without the author
