@@ -2762,3 +2762,16 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: ff1aebbc 94a3bf66 030538c3, ledgers 95018d44
 - wall time: 01:39–02:11; agents in parallel: 3
 - next: `wave --owner closer`: ads-btz-singular, region-frontier, photon-sides; then plan
+
+## 2026-12-23 03:01 · wave of 3 · T-bbs-ads-btz-singular, T-bbs-region-frontier, T-bbs-photon-sides; re-audit of thirteen targets
+- T-bbs-ads-btz-singular: closed (bbsrem:open_domain_intersection_future stays partial); audit minor (round 1), clean (round 2). ℬ is a singular AdS spacetime, c past and c₊ future BTZ-like.
+- T-bbs-region-frontier: closed; audit minor (round 1), clean (round 2).
+- T-bbs-photon-sides: closed, with GX/BBS/HSAnnulusSides.lean added; audit minor (round 1 and 2; the last two points are wording, applied as the auditor wrote them). l.2068 is proved without positivity when no photon has degree ≥ 4.
+- PROCESS. Twelve targets of this session had been graduated on a minor audit plus fixes, without a second audit. Re-audited (AUDIT-2 of thirteen targets, T-bbs-ads-btz-line-chart included): no wrong Lean statement; eleven clean, two with wrong prose (a docstring of AdSBTZRegularPart, a REPORT line). The master's own text had errors: OQ-179 had l.1304–1305 on the wrong side, and some twenty loose or out-of-date sentences, line numbers and pointers in curation, kb and docstrings. Corrected in d8e881f3 and a2a19790. From now on: nothing graduates before a clean last audit, and the master's ledger text goes to the auditor first.
+- DEC-319: errata to DEC-297, DEC-314, DEC-315, no reading changed.
+- OQ-179 rewritten: it lists the evidence of both sides and what each answer entails (the literal reading reverses DEC-232 and DEC-250 (b)).
+- An agent ran a broad pkill that may have ended two waiting shells of another session; pkill and kill are now forbidden in every dispatch. The OQ-179 job pushed the wave's commits before the hub gate had ended; the gate is green.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, hub: all green (make rc 0)
+- commits: 2ce7bc8d 305b7002 193c324d d8e881f3 (corrections) a2a19790 (OQ-179, DEC-319), ledgers 7d1fbea6
+- wall time: 02:13–03:01; agents in parallel: 3
+- next: plan (BBS, fifty-sixth): no closer target is ready. To refine: T-bbs-thierry-assembly (its dependencies are done), T-bbs-pospos-normalisation, T-bbs-pospos-single-completed, T-bbs-ads-tachyon-line, T-bbs-ads-btz-lines
