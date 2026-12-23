@@ -517,3 +517,20 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
 - for the planner: the source head from a general F_init (source-head AUDIT-1, statement and constants); the finite-parameter theorem (exact-steering AUDIT-3)
 - next: a planning run (no closer target is ready), then T-egf-reaudit-rest
+
+## 2026-12-23 08:52 · planning run, then wave of 3 · T-egf-quant-two-heads, T-egf-quant-finite-parameters, T-egf-quant-source-head-general; T-egf-alpha-head-pilot running
+- rulings since the last entry: none about EGF
+- planning run (third of 2026-12-23): the three targets below; T-egf-alpha-source-head-pilot updated to the graduated numbers, with its prediction and what refutes it. The two ledger rows not closed (theo:spectral_gap_tori, theo:spectral_gap_sphere) are cited theorems kept as named Props by DEC-141: 14/16 is the end state unless the author exempts them
+- T-egf-quant-two-heads (close): graduated as EGF.Quant.TwoHeads, AUDIT-2 clean. Weights w_i (U(x) + V(Phi_i x)), U, V >= 0: exact flow matching between any two bounded densities once a power of P strictly contracts the mean-zero L2 functions, no inverse moves. Minimal four moves, every translation: E tau <= 147.5 from lambda at M = 10, 269.3 at M = 1000; {S, T} alone: 8441 at M = 10. Definition 3.2 as printed holds for measurable heads. No literature check, no novelty claimed
+- T-egf-quant-finite-parameters (close): graduated as EGF.Quant.FiniteParameters, AUDIT-2 clean. On T^d, sigma-compact parameters with translations and edge flows continuous in them (L1 norm): never exactly universal, a continuous source within any delta of 1 is missed; trigonometric heads on T^2 are epsilon-universal and not exact. For the paper's networks it is conditional: the output activation is not stated, and the runs parameterized the reversed flow (C-78), which is by hand only. Three declarations added to C-18's refutations, corrected text unchanged
+- T-egf-quant-source-head-general (close): graduated as EGF.Quant.SourceHeadGeneral, AUDIT-2 clean. One scalar function from any bounded source, outflow mass a + T M_0; the factor M_0 is needed for the outflow mass, not proved for E tau; not exactly universal for the minimal four moves, at any translation
+- T-egf-alpha-head-pilot (repro, CPU), exact TV, seeds 0, 1, 2: free 0.166, 0.170, 0.184; edge-symmetric B = 0.5: 0.149, 0.403, 0.163; B = 2: 0.183, 0.195, 0.132; B = 8: 0.145, 0.221, running; uniform 0.480, 0.472
+- an auditor removed its scratch files with the pattern /tmp/aud_*: plain files of other sessions with that prefix may be lost; it reported it, repository untouched
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: a1c112b
+- gates: lean-egf ✓ (9133 declarations, 73 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: RED on papers/ers-predictability only (and gate-tests, which re-runs papers-check), re-run at 27a351a6: two declarations of lean-lorentz/Lorentz/QuasilinearNesting.lean not found in the files their rows list; work of the live /ett-programme loop, not reverted. Pushed up to 8428db3e, without its commits
+- commits: 13ac1a07 fde3619b 9ab2bbdc 8428db3e (hub)
+- asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, whether to exempt the two cited rows from 'every ledger row closed'
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
+- next: T-egf-reaudit-rest; the pilot's report; a literature check of the two-head construction before any claim about it
