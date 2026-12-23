@@ -6,8 +6,9 @@ import Mathlib.Topology.Instances.Real.Lemmas
 /-!
 # The gluing of two spaces along a common open subspace, and when it is Hausdorff
 
-**`defi:ppcm`** — `ETT.tex:1987`. `rem:non_separe_cas` — `ETT.tex:2016` (not marked: its last
-sentence is false for the paper's `C` as defined, `ETT.tex:2011`; proved for the corrected `C`).
+**`defi:ppcm`** — `ETT.tex:1987`. **`rem:non_separe_cas`** — `ETT.tex:2016`, with
+`C` as ruled by DEC-153 (OQ-14): the pairs with distinct non-separated images, `Cdist`. For the
+literal `C` of `ETT.tex:2011` its last sentence is false (SCOPE).
 
 > With the notation above, let $\ppcm := \left(M_1\coprod M_2\right)/\!\sim,$ where $p\sim q$ if
 > there is $x\in \pgcd$ whose images in $M_1$ and $M_2$ are $p$ and $q$, in either order.
@@ -46,6 +47,7 @@ Both are stated for any spaces `X`, `Y`, `W` and maps `j₁ : W → X`, `j₂ : 
 | `M₁`, `M₂` singular flat spacetimes, `M₁ ∧ M₂` / `N` a common sub-extension | ⚠ weakened: any topological spaces `X`, `Y`, `W` |
 | `j₁`, `j₂` Cauchy embeddings (`φ` for `defi:ppcm`) | ⚠ weakened: open embeddings (the topological content of an injective `𝕄≥0`-morphism); no hypothesis at all for the definition |
 | `M₁`, `M₂` Hausdorff (spacetimes), `rem:non_separe_cas` | ✓ carried: `[T2Space X] [T2Space Y]`; unused by `t2Space_iff`, `C_eq_closure` |
+| `C` (`ETT.tex:2011`) | ✓ as ruled (DEC-153): `Cdist`; the literal `C` is `Gluing.C` |
 | `M₀` globally hyperbolic, Cauchy surfaces, second countability | ⚠ weakened: not used |
 
 ## SCOPE (disclosed)
@@ -59,7 +61,7 @@ Both are stated for any spaces `X`, `Y`, `W` and maps `j₁ : W → X`, `j₂ : 
   is Hausdorff (`t2Space_and_C_nonempty`), and the last sentence of `rem:non_separe_cas` is false as
   written. Every later use of `C` (`lem:corresponding_K`, `cor:model_corresponding`,
   `prop:Cauchy_point_min`, the proof of `prop:ppcm_Cauchy`) needs the pairs with **distinct**
-  non-separated images: `Cdist`. For Hausdorff `M₁`, `M₂`, `Cdist = closure(graph) ∖ graph ⊆
+  non-separated images: `Cdist`, the reading ruled by DEC-153. For Hausdorff `M₁`, `M₂`, `Cdist = closure(graph) ∖ graph ⊆
   ∂j₁(N) × ∂j₂(N)` (`Cdist_eq`, `Cdist_subset_frontier`), and the remark holds for it.
 * The remark gives a necessary condition only: a pair of `∂j₁(N) × ∂j₂(N)` need not be
   non-separated. Nothing beyond the paper is claimed there.

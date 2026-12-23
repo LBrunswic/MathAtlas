@@ -4,10 +4,11 @@ import Causal.Remarks.SingularRowsCauchy
 /-!
 # Diamonds and reachable pasts through a Cauchy extension, at every pair of `E_{≥0}`-manifolds
 
-Target `T-ett-diamant-rows`. Cited, all unmarked (SCOPE):
-`lem:image_diamant` — `ETT.tex:2024`, with no hypothesis left;
-`lem:passe_pgcd` — `ETT.tex:2042`, with no hypothesis left, both explicit forms with
+**`lem:image_diamant`** — `ETT.tex:2024`, with no hypothesis left.
+**`lem:passe_pgcd`** — `ETT.tex:2042`, with no hypothesis left, both explicit forms with
 `Sing = sing₀(N)`.
+
+Target `T-ett-diamant-rows`.
 
 For singular `(Isom(𝐌³), 𝐌³)`-manifolds `M`, `N` (DEC-25), Hausdorff and second countable, each
 with an absolutely minimal causality having an isomorphic chart at each point over the family
@@ -38,9 +39,9 @@ and `prop:K_calcul`'s two values of `K⁻` on `sing₀(N)`.
   `SingularFlatAxioms.isCompact_Jplus_inter_Jminus` (globally hyperbolic, `τ` a hypothesis),
   `…_of_modelMeasures`; at `M`, with no hypothesis left, `isCompact_Jplus_inter_Jminus` and
   `isCompact_Jplus_inter_Jminus_of_isAtlasCausalityDEC25`.
-* `lem:image_diamant` (unmarked): `image_diamant`, for `p ∈ J⁺(Σ)`; `diamond_subset_range`, at
+* `lem:image_diamant` (marked): `image_diamant`, for `p ∈ J⁺(Σ)`; `diamond_subset_range`, at
   every point of `M`.
-* `lem:passe_pgcd` (unmarked): `passe_pgcd_printed`, as printed (`p ∈ ∂ i(M) ∩ J⁺(i Σ)`, the
+* `lem:passe_pgcd` (marked): `passe_pgcd_printed`, as printed (`p ∈ ∂ i(M) ∩ J⁺(i Σ)`, the
   inclusion and both explicit forms); `passe_pgcd` and `passe_pgcd_explicit`, for every
   `p ∈ closure (range i)`, which contains `∂ i(M) ∩ J⁺(i Σ)`.
 * **The natural causalities** (`IsAtlasCausalityDEC25`): `rows_of_isAtlasCausalityDEC25`.
@@ -53,7 +54,7 @@ and `prop:K_calcul`'s two values of `K⁻` on `sing₀(N)`.
 
 | paper | here |
 |---|---|
-| singular flat spacetime, `E_{≥0}`-manifold (`M` and `N`) | ⚠ read (DEC-25, OQ-18): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) _]`, the causality absolutely minimal with `IsoChartsCoverDEC25` over `massAModelCausality`; the natural causality in `rows_of_isAtlasCausalityDEC25` |
+| singular flat spacetime, `E_{≥0}`-manifold (`M` and `N`) | ✓ as ruled (DEC-25, DEC-167): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) _]`, the causality absolutely minimal with `IsoChartsCoverDEC25` over `massAModelCausality`; the natural causality in `rows_of_isAtlasCausalityDEC25` |
 | — Hausdorff, second countable (« manifold », `ETT.tex:254`) | ✓ carried, for `M` and `N` |
 | — connected (l.1502) | ⚠ weakened: not used |
 | `M` globally hyperbolic, `Σ` a Cauchy surface of `M` | ✓ carried (`IsCauchyEmbedding.globallyHyperbolic_source`) |
@@ -63,12 +64,12 @@ and `prop:K_calcul`'s two values of `K⁻` on `sing₀(N)`.
 | `p ∈ J⁺_M(Σ)` (image_diamant) | ✓ carried |
 | `p ∈ ∂ i(M) ∩ J⁺(i Σ)` (passe_pgcd) | ✓ carried in `passe_pgcd_printed`; ⚠ weakened in `passe_pgcd`: `p ∈ closure (range i)` |
 | `prop:K_calcul` on `sing₀(N)` | ✓ proved (`SFABTZ.K_calcul`, `N` causal) |
-| `E₀`, `Isom(E^{1,2})` | ⚠ read: `Causal.E0` (OQ-34, OQ-35), `Flat.isom 2` (OQ-82) |
+| `E₀`, `Isom(E^{1,2})` | ✓ as ruled: `Causal.E0` (DEC-150, DEC-151), `Flat.isom 2` (DEC-152) |
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** Every row rests on DEC-25 and the readings OQ-18 (the causality of a
-  singular spacetime), OQ-34/OQ-35 (`E₀`) and OQ-82 (the group). No row is marked.
+* **The readings are ruled**: DEC-25 (the manifolds), DEC-167 (the causality of a singular
+  spacetime), DEC-150/DEC-151 (`E₀`), DEC-152 (the group), DEC-17 (the morphisms).
 * `J_M(Σ, p)` is read `J⁺(Σ) ∩ J⁻(p)`, as in `Causal.CauchyDiamond`; `∂ i(M)` is
   `frontier (range i)` in `N`; `i(M)` is `range i`.
 * **The compactness** of `J⁺(Σ) ∩ J⁻(p)` is not the paper's argument: `J⁻(W)` is open for every

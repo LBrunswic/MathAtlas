@@ -5,8 +5,9 @@ import Causal.Model.BPrimeEAlpha
 /-!
 # `SingularFlatAxioms`' chartwise fields at every `E_{≥0}`-manifold
 
-Target `T-ett-sfa-local`. Cited, **unmarked** (SCOPE): `rem:btz_pas_tarentin` — `ETT.tex:1358`,
-`rem:sing_tarentin` — `ETT.tex:1364`. For a singular `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25) and
+**`rem:btz_pas_tarentin`** — `ETT.tex:1358`. **`rem:sing_tarentin`** — `ETT.tex:1364`.
+
+Target `T-ett-sfa-local`. For a singular `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25) and
 **every absolutely minimal causality `C` with an isomorphic chart at each point** over the whole
 family `E_{≥0}` (`IsoChartsCoverDEC25 … massAModelCausality`: a chart of the maximal a.e. atlas
 onto `𝐌³`, or an `X_A`-chart onto `E₀` or onto an `E_κ`, `κ > 0`), the fields of
@@ -65,15 +66,17 @@ the `X_A`-charts. The instance at the family of the model-free transfer `Causal.
 | paper | here |
 |---|---|
 | `E_{≥0}`-manifold | ⚠ read (DEC-25): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, its singular points in `X_A`-charts into the family (`MassACovered M`, implied by the next row) |
-| its causality (`defi:causal_Ealpha`, l.1339–1340) | ⚠ read (OQ-18): any absolutely minimal `C` with an isomorphic chart at each point (`IsoChartsCoverDEC25`); the natural one is one (`of_isAtlasCausalityDEC25`) and, when it exists, the only one (`massA_causalite_unique_dec25`); minimality is used by the BTZ half only |
+| its causality (`defi:causal_Ealpha`, l.1339–1340) | ✓ as ruled (DEC-167; every `Causality` glues, hence is absolutely minimal): any absolutely minimal `C` with an isomorphic chart at each point (`IsoChartsCoverDEC25`); the natural one is one (`of_isAtlasCausalityDEC25`) and, when it exists, the only one (`massA_causalite_unique_dec25`); minimality is used by the BTZ half only |
 | « BTZ points », `sing_α(M)` | ⚠ read: `sing M α` through the `X_A`-charts (brunswic2021cauchy Cor. 1.5); `sing_{2π}(M) = ∅`, settled by DEC-25's computed `Sing` (`EAlphaGX.sing_eq_empty_two_pi`) and DEC-74 (`E_{2π}` is regular) |
 | « topological spacetime »: Hausdorff, second countable (`ETT.tex:254`) | ✓ carried by `metrizableSpace` and `singularFlatAxioms_iff` only, as part of « manifold » (`RamcovGX.tex:474`, the definition DEC-25 adopts); `tarentin`, `mem_Zplus`, `mem_Zminus_iff` take neither |
-| `E₀` (l.1330), `Isom(E^{1,2})` | ⚠ read: `Causal.E0` (OQ-34, OQ-35), `Flat.isom 2 = SO₀(1,2) ⋉ ℝ³` (OQ-82) |
+| `E₀` (l.1330), `Isom(E^{1,2})` | ✓ as ruled: `Causal.E0` (DEC-150, DEC-151 (OQ-34, OQ-35)), `Flat.isom 2 = SO₀(1,2) ⋉ ℝ³` (DEC-152, OQ-82) |
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** OQ-18 (« its causality », and the BTZ half uses absolute minimality),
-  OQ-34/OQ-35 (`E₀`), OQ-82 (the group); Hausdorff and second countable are carried.
+* **The readings are ruled**: DEC-167 (« its causality »; the BTZ half uses absolute minimality,
+  which every `Causality` has), DEC-150/DEC-151 (`E₀`), DEC-152 (the group), DEC-25 (the manifold).
+  The proof clause « immediate … read in a chart » of `rem:btz_pas_tarentin` is not claimed: `I⁻(p) = ∅`
+  at a BTZ point is not a chart fact (next item).
 * **What each half uses.** `Z⁺`, tarentin, `Z⁻` off `sing₀(M)` are chart facts; `past_local` takes no
   minimality but uses the cross-type invariance (`exists_chartIso_e0`).
   `I⁻(p) = ∅` at a BTZ point uses absolute minimality (kb/0135, `SFALocalE0.e0_topTotal_separates`)
@@ -420,7 +423,7 @@ theorem locZplus (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAMo
   exact IsoChartsCover.locZplus (SFALocalE0.isoChartsCover_of_dec25 hC)
     (SFALocalE0.minkowski_locZplus 2) massAModel_locZplus
 
-/-- `rem:btz_pas_tarentin`, first half (unmarked): every point is strongly tarentin in the
+/-- `rem:btz_pas_tarentin`, first half: every point is strongly tarentin in the
 future. -/
 theorem mem_Zplus (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)
     (p : M) : p ∈ C.Zplus := by
@@ -433,7 +436,7 @@ theorem locTarentin
   exact IsoChartsCover.locTarentin (SFALocalE0.isoChartsCover_of_dec25 hC)
     (SFALocalE0.minkowski_locTarentin 2) massAModel_locTarentin
 
-/-- `rem:sing_tarentin` (unmarked): tarentin. -/
+/-- **`rem:sing_tarentin`**: every `E_{≥0}`-manifold is tarentin. -/
 theorem tarentin (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) :
     C.Tarentin := by
   exact IsoChartsCover.tarentin (SFALocalE0.isoChartsCover_of_dec25 hC)
@@ -534,14 +537,14 @@ theorem isoChartsCoverDEC25_of_e0 (hcov : SFALocalE0.E0Covered M)
 
 end E0Chart
 
-/-- `rem:btz_pas_tarentin`, second half (unmarked). -/
+/-- `rem:btz_pas_tarentin`, second half. -/
 theorem mem_Zminus_iff (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) (p : M) :
     p ∈ C.Zminus ↔ p ∉ sing M 0 := by
   exact ⟨fun h hp => notMem_Zminus_of_Iminus_eq_empty (Iminus_eq_empty hmin hC p hp) h,
     mem_Zminus_of_notMem hC⟩
 
-/-- **`rem:btz_pas_tarentin` at every `E_{≥0}`-manifold** (unmarked, SCOPE): every point is
+/-- **`rem:btz_pas_tarentin` at every `E_{≥0}`-manifold**: every point is
 strongly tarentin in the future, and the points not strongly tarentin in the past are exactly the
 BTZ points `sing₀(M)`. The first half and `M ∖ sing₀(M) ⊆ Z⁻` are chart facts; `sing₀(M) ∩ Z⁻ = ∅`
 uses absolute minimality. -/

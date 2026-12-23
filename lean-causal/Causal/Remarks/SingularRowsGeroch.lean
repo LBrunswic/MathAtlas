@@ -9,8 +9,9 @@ import Causal.Model.MeasuresEAlpha
 /-!
 # The two senses of admissibility, and Geroch's theorem, at every `E_{≥0}`-manifold
 
-Target `T-ett-singular-rows-geroch`. Cited, unmarked (SCOPE): `rem:mesure_unilaterale` —
-`ETT.tex:1713`; `rem:mesure_unilaterale_ptr` — `ETT.tex:1045`; `theo:geroch_sing` —
+**`rem:mesure_unilaterale`** — `ETT.tex:1713`.
+
+Target `T-ett-singular-rows-geroch`. Cited, unmarked (SCOPE): `rem:mesure_unilaterale_ptr` — `ETT.tex:1045`; `theo:geroch_sing` —
 `ETT.tex:1771`. For a singular `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25) and every absolutely minimal
 causality `C` with an isomorphic chart at each point over the family `E_{≥0}`
 (`IsoChartsCoverDEC25 … massAModelCausality`; the natural causality is one), the three rows are
@@ -51,7 +52,7 @@ its (iii)⇒(i).
   `Causality.not_admissiblePast_and_admissibleFuture` holds with no added hypothesis
   (`not_admissible_both_of_chain`). A point has empty chronological past iff it is a
   BTZ point (`Iminus_eq_empty_iff`), so such a chain lies in `sing₀(M)` (`chain_subset_sing`).
-* `rem:mesure_unilaterale` (unmarked) **at every Hausdorff `E_{≥0}`-manifold**, the remark's
+* `rem:mesure_unilaterale` (marked) **at every Hausdorff `E_{≥0}`-manifold**, the remark's
   computation at `M`: for `q` BTZ and `p ≤ q`, `J⁻(q) ∖ J⁻(p)` is the segment `γ(]t₀, 0])` of the
   BTZ line through `q` (`Jminus_diff_eq_segment`, `M` causal), inside `(J⁺(p) ∖ K⁺(p)) ∩ sing₀(M)`
   (`segment_subset`); hence no measure is admissible both ways (`not_admissible_both_of_le`;
@@ -79,7 +80,7 @@ its (iii)⇒(i).
 
 | paper | here |
 |---|---|
-| « an `E_{≥0}`-manifold », « a singular flat spacetime » | ⚠ read (DEC-25, OQ-18): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25` (the natural causality: the `_of_isAtlasCausalityDEC25` forms) |
+| « an `E_{≥0}`-manifold », « a singular flat spacetime » | ✓ as ruled (DEC-25, DEC-167): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25` (the natural causality: the `_of_isAtlasCausalityDEC25` forms) |
 | Hausdorff, second countable (`ETT.tex:255`) | ✓ carried where used: `T2Space` (the BTZ line, `SFALine.line`); `SecondCountableTopology` for Geroch only; ⚠ weakened: neither in `not_admissible_both_of_chain`, no second countability in the measure rows |
 | `rem:mesure_unilaterale`: `M` causal | ⚠ weakened: not assumed by `not_admissible_both_of_le`, `mesure_unilaterale` (`isCausal_of_admissiblePast`); assumed by the segment computation |
 | — `p < q` two BTZ points of one singular line | ⚠ weakened: `q` BTZ, `p ≤ q`, `p ≠ q` (`p` is then BTZ, on the line of `q`: `SFABTZ.mem_sing_zero_of_le`, `Jminus_subset_component`); or `sing₀(M) ≠ ∅` |
@@ -91,11 +92,13 @@ its (iii)⇒(i).
 | — the measures, `ModelMeasures` | discharged (`MeasuresManifolds.massA_modelMeasures`); no `MeasurableSpace` in the statements (Borel inside the proofs) |
 | — (ii) a Cauchy time function; (iii) a Cauchy hypersurface | ⚠ reading: strictly increasing along `≤` (DEC-15); `IsCauchySurface` (DEC-14) |
 | — « homeomorphic to `Σ × ℝ` » | ⚠ strengthened: `VecteurFlow C` (`lem:vecteur`, kb/0022) |
-| `E₀` (l.1330), `Isom(𝔼^{1,2})` | ⚠ read: `Causal.E0` (OQ-34, OQ-35), `Flat.isom 2` (OQ-82) |
+| `E₀` (l.1330), `Isom(𝔼^{1,2})` | ✓ as ruled: `Causal.E0` (DEC-150, DEC-151), `Flat.isom 2` (DEC-152) |
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** The rows rest on the readings DEC-25, OQ-18, OQ-34/OQ-35 and OQ-82; the
+* **What is marked.** The readings are ruled (DEC-25, DEC-150, DEC-151, DEC-152, DEC-167), and
+  `rem:mesure_unilaterale` is marked. `rem:mesure_unilaterale_ptr` is false in the generality
+  printed (`Causal.MeasureRemarks`). `theo:geroch_sing` is not marked: the
   equivalence of `theo:geroch_sing` (scaffold remainder) rests on one `sorry` (OQ-32) and its splitting on
   `VecteurFlow`.
 * **The one `sorry`** (in the scaffold remainder `CausalScaffold.SingularRowsGerochEquiv`),
@@ -292,7 +295,7 @@ theorem segment_subset [T2Space M] (hmin : C.AbsolutelyMinimal)
   rw [SFALocal.Iminus_eq_empty hmin hC r hsing] at hpr'
   exact hpr'
 
-/-- `rem:mesure_unilaterale` (unmarked) **at every Hausdorff `E_{≥0}`-manifold, for `p ≤ q`,
+/-- `rem:mesure_unilaterale` **at every Hausdorff `E_{≥0}`-manifold, for `p ≤ q`,
 `p ≠ q`, `q` BTZ**: property 3. in the past forces `μ (J⁻(q) ∖ J⁻(p)) > 0`, property 4. in the
 future `μ (J⁺(p) ∖ K⁺(p)) = 0`. `M` causal is not assumed: otherwise no measure is admissible in the
 past (`isCausal_of_admissiblePast`). -/
@@ -305,7 +308,7 @@ theorem not_admissible_both_of_le [T2Space M] [MeasurableSpace M] (hmin : C.Abso
     (segment_subset hmin hC (isCausal_of_admissiblePast h1) hq hpq).trans inter_subset_left
   exact (h1.pos hpq hne).ne' (measure_mono_null hsub (h2.null {p}))
 
-/-- `rem:mesure_unilaterale` (unmarked) **at every Hausdorff `E_{≥0}`-manifold with a BTZ
+/-- `rem:mesure_unilaterale` **at every Hausdorff `E_{≥0}`-manifold with a BTZ
 point**: no measure is admissible in the past and in the future at once. -/
 theorem mesure_unilaterale [T2Space M] [MeasurableSpace M] (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)
@@ -316,7 +319,7 @@ theorem mesure_unilaterale [T2Space M] [MeasurableSpace M] (hmin : C.AbsolutelyM
   obtain ⟨q, hq, hpq, hne⟩ := exists_le_ne_of_mem_sing hC (isCausal_of_admissiblePast h1) hp
   exact not_admissible_both_of_le hmin hC hq hpq hne ⟨h1, h2⟩
 
-/-- `rem:mesure_unilaterale` (unmarked) **for the natural causality** of a Hausdorff
+/-- `rem:mesure_unilaterale` **for the natural causality** of a Hausdorff
 `E_{≥0}`-manifold with a BTZ point. -/
 theorem mesure_unilaterale_of_isAtlasCausalityDEC25 [T2Space M] [MeasurableSpace M]
     (hcov : SFALocal.MassACovered M)
@@ -326,7 +329,7 @@ theorem mesure_unilaterale_of_isAtlasCausalityDEC25 [T2Space M] [MeasurableSpace
   exact mesure_unilaterale (SFALocal.of_isAtlasCausalityDEC25 hcov hC).1
     (SFALocal.of_isAtlasCausalityDEC25 hcov hC).2 hS μ
 
-/-- `rem:mesure_unilaterale` (unmarked), **sharp**: at a strongly causal, Hausdorff, second
+/-- `rem:mesure_unilaterale`, **sharp**: at a strongly causal, Hausdorff, second
 countable `E_{≥0}`-manifold with a BTZ point, each one-sided notion is inhabited
 (`prop:mesure_admissible`, `SFAManifolds.mesure_admissible`) and no measure has both. -/
 theorem mesure_unilaterale_sharp [T2Space M] [SecondCountableTopology M] [MeasurableSpace M]

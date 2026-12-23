@@ -4,11 +4,12 @@ import Causal.GXSingular
 /-!
 # The causality of a singular `(G,X)`-manifold, on gx's almost-everywhere atlases (DEC-25)
 
-`prop:GX_sing_espace_temps_topo` — `ETT.tex:616` (proof `ETT.tex:626`).
-`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`.
-**Neither is marked.** The proposition is proved under one hypothesis the paper does not state,
-(b′) below, which is shown to be exactly what its conclusion needs; its uniqueness is among
-absolutely minimal causalities (OQ-18, open). The remark is proved for every a.e. morphism which
+**`prop:GX_sing_espace_temps_topo`** — `ETT.tex:616` (proof `ETT.tex:626`).
+`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`, not marked.
+The proposition carries (b′) below, which the paper does not print and which DEC-173 (OQ-64) rules
+to be part of the notion of an analytic singular structure; it is shown to be exactly what the
+conclusion needs. Its uniqueness is outright: every `Causality` glues (DEC-167), hence is absolutely
+minimal (`Causality.absolutelyMinimal`). The remark is proved for every a.e. morphism which
 is a local homeomorphism, singular points included; at branch points it is open.
 
 Target `T-ett-gxsingular-dec25`: the reconciliation of `Causal.GXSingular` (abstracted atlas)
@@ -73,9 +74,9 @@ the verbatim port of gx's a.e. atlases, `Causal.Port.SingularAtlas` (on
 | (a) `X` causally arc-connected, `G` acts by morphisms | ✓ carried (strong morphisms, DEC-12) |
 | (a) `X` Baire | **⚠ weakened: not used** (OQ-10) |
 | (b) `X_α` causally arc-connected | ✓ carried |
-| (b) extends the natural causality of `reg(X_α)` | ✓ carried as `hreg`: every chart of the maximal a.e. atlas of `X_α` is an isomorphism onto `X` — implied by (b) (the natural causality makes every chart of `reg(X_α)` an isomorphism, and these are the charts of the maximal a.e. atlas), equivalent to it under OQ-18's uniqueness |
-| (none) | **⚠ strengthened (b′)**: every a.e. isomorphism between open subsets of the model spaces is an isomorphism of topological spacetimes (`hiso`, local form as DEC-62); necessary (`forall_exists_causality_singularGX_iff`) |
-| uniqueness, as written | ⚠ strengthened: among absolutely minimal causalities (OQ-18) |
+| (b) extends the natural causality of `reg(X_α)` | ✓ carried as `hreg`: every chart of the maximal a.e. atlas of `X_α` is an isomorphism onto `X` — implied by (b) (the natural causality makes every chart of `reg(X_α)` an isomorphism, and these are the charts of the maximal a.e. atlas), equivalent to it by the uniqueness of the natural causality (DEC-167) |
+| (b′), not printed; part of « analytic singular structure » (DEC-173, OQ-64) | ✓ carried, as ruled: every a.e. isomorphism between open subsets of the model spaces is an isomorphism of topological spacetimes (`hiso`, local form as DEC-62); necessary (`forall_exists_causality_singularGX_iff`) |
+| uniqueness, as written | ✓ outright: the premise `C'.AbsolutelyMinimal` holds for every `Causality` (DEC-167, `Causality.absolutelyMinimal`), and one isomorphic chart at each point suffices |
 | topological spacetimes second countable, Hausdorff | ⚠ weakened: not used |
 | remark: "branched `(G,X)`-morphism" | ✓ read (DEC-25): an a.e. `(G,X)`-morphism (`IsAEMorphism`) |
 | remark: every branched morphism | ⚠ strengthened: `f` a local homeomorphism (unbranched; singular points allowed); branch points open |
@@ -91,23 +92,26 @@ the verbatim port of gx's a.e. atlases, `Causal.Port.SingularAtlas` (on
   (`ChartIso.agreeOn_of_isAEChart_of_isAEChart`); `forall_exists_causality_singularGX_iff` shows
   no weaker condition on the models suffices — for this file's class of manifolds and its
   maximal-atlas reading of the charts (under gx's definition of an `X_A`-manifold, `X_α` itself may
-  not qualify). The proof of the proposition was supplied editorially (`ETT.tex:625`).
+  not qualify). The proof of the proposition was supplied editorially (`ETT.tex:625`). DEC-173 makes
+  (b′) part of the notion of a model space; the printed statement does not state it.
 * **The atlas.** "Every chart `(U,Y,V,φ)` of `𝒜`" is read over the maximal atlas, as DEC-16 for
   `(G,X)`-manifolds: all charts of the maximal a.e. atlas and all a.e. isomorphisms of open
   subsets of `M` onto open subsets of models. gx's `X_A`-charts (connected image, centred at a
   point sent into `S_α`) are among them (`isAEChart_iff_isAEMorphism`), so the conclusion covers
   them; over fewer charts the conclusion is weaker.
 * **Uniqueness** is false among precausalities (no gluing) already for
-  `(G,X)`-manifolds (`GX_maximal_not_unique`, `Causal.NoGluing.TopEnlarge`); proved among absolutely
-  minimal causalities, for which one isomorphic chart at each point suffices.
+  `(G,X)`-manifolds (`GX_maximal_not_unique`, `Causal.NoGluing.TopEnlarge`); proved among causalities,
+  which glue and are therefore absolutely minimal (DEC-167); one isomorphic chart at each point
+  suffices.
 * **The remark.** Where `f` is a local homeomorphism it reads in `X_A`-charts as an `X_A`-chart,
   so the proposition's causalities make it a local isomorphism. At a branch point it is not, and
   nothing in (a), (b), (b′) constrains it there: (b′) is about isomorphisms. The printed remark
   (every a.e. morphism, branch points included) is neither proved nor refuted;
   `weakMorphism_iff_of_isAEMorphism` is the exact reduction to the points outside `Reg(f)`.
-* **Witness.** lean-causal has no singular `(G,X)`-structure with a singular point (gx's on its
-  BTZ models are not ported), so `singularGX_dec25_line` has `Sing = ∅`: it exercises the
-  hypotheses and the uniqueness, not (b′) at a singular point.
+* **Witness.** `singularGX_dec25_line` has `Sing = ∅`: it exercises the hypotheses and the
+  uniqueness, not (b′) at a singular point. With singular points, every hypothesis is discharged
+  for the family `E_κ`, `κ ≥ 0`, downstream: `Causal.EModelsBPrime.massA_singular_model`
+  (`E₀`: `massA_dec25_models_e0_sing`; `E_π`: `massA_dec25_models_epi`).
 * **Restated verbatim from gx** (hub commit `a6be352`): `IsPortly.preimage_val_of_isOpen`
   (`lean-gx/GX/Branched/Basic.lean` l.728–739) and gx's section `Opens` of
   `lean-gx/GX/SingularII/Tame.lean` l.145–182 (`isAELocalHomeomorph_opensSingular_val` …

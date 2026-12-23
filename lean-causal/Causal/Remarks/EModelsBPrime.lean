@@ -5,8 +5,9 @@ import Causal.Model.BPrimeEAlpha
 # (b′) between the models of `E^{1,2}_{≥0}`, and the three corollaries at every `E_{≥0}`-manifold
 
 Target `T-ett-e-models-bprime` (2026-11-21), with the scope of `T-ett-singular-instance` folded in.
-Cited, **unmarked** (SCOPE): `cor:massA_causalite` — `ETT.tex:1396`, `cor:massA_cac` —
-`ETT.tex:1408`, `cor:pushup_sing` — `ETT.tex:1419`, `defi:causal_Ealpha` — `ETT.tex:1335`.
+**`cor:massA_causalite`** — `ETT.tex:1396`. **`cor:massA_cac`** — `ETT.tex:1408`.
+**`cor:pushup_sing`** — `ETT.tex:1419`. Cited, unmarked: `defi:causal_Ealpha` — `ETT.tex:1335`
+(marked in `Causal.Remarks.CausalEAlpha`).
 An assembly: (b′) between every two models of `E_{≥0}` (`E₀ → E₀`: `Causal.Port.BPrimeE0`;
 `E₀ ↔ E_κ`: `Causal.Remarks.MassAModelsInstance`; `E_κ → E_κ'`: `BPrimeEAlpha.hiso_family`), fed
 with `hreg` (`MassAModelsInstance.hreg_massAModel`) into `massA_singular_dec25_models`: the three
@@ -53,10 +54,10 @@ corollaries at every `E_{≥0}`-manifold, no model hypothesis left.
 
 | paper | here |
 |---|---|
-| `E_{≥0}`-manifold | ⚠ reading (DEC-25): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, singular points in `X_A`-charts into the models (`hcov`); models' structures `massAModelSingularGX` (`E₀` read as in OQ-34/OQ-35) |
-| `Isom(E^{1,2})` (l.1333, 1401) | ⚠ reading (OQ-82): `Flat.isom 2` = SO₀(1,2) ⋉ ℝ³ |
-| « natural », « unique » (l.1396, 1339) | ⚠ reading (OQ-18): `IsAtlasCausalityDEC25`, unique among absolutely minimal causalities with an isomorphic chart at each point |
-| « isomorphisms of the model spaces » (l.631–632) | ⚠ reading (OQ-64): `IsAEChart`; (b′) proved, not assumed |
+| `E_{≥0}`-manifold | ⚠ reading (DEC-25): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, singular points in `X_A`-charts into the models (`hcov`); models' structures `massAModelSingularGX` (`E₀` as ruled by DEC-150, DEC-151) |
+| `Isom(E^{1,2})` (l.1333, 1401) | ✓ as ruled (DEC-152): `Flat.isom 2` = SO₀(1,2) ⋉ ℝ³ |
+| « natural », « unique » (l.1396, 1339) | ✓ as ruled (DEC-167; every `Causality` is absolutely minimal): `IsAtlasCausalityDEC25`, unique among absolutely minimal causalities with an isomorphic chart at each point |
+| « isomorphisms of the model spaces » (l.631–632) | ✓ as ruled (DEC-173): `IsAEChart`; (b′) proved, not assumed |
 | models cac, push-up, `hreg` | ✓ discharged (`massAModel_facts`, `hreg_massAModel`) |
 | (b′) at the models | ✓ discharged (`hiso_massAModel`) |
 | Baire, locally compact Hausdorff (l.1402) | ⚠ weakened: not used (OQ-10) |
@@ -64,10 +65,9 @@ corollaries at every `E_{≥0}`-manifold, no model hypothesis left.
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** OQ-18, OQ-82, OQ-34/OQ-35 are open readings, and OQ-64 as the reading of
-  « isomorphism ». No hypothesis is added: (b′), which the existence half needs and the proof
+* **The readings are ruled**: DEC-25, DEC-150, DEC-151, DEC-152, DEC-167, DEC-173. No hypothesis is added: (b′), which the existence half needs and the proof
   (l.1399–1406) does not check, is proved at every pair of models.
-* **Uniqueness** is among absolutely minimal causalities (OQ-18); outright at the models.
+* **Uniqueness** is outright: every `Causality` glues, hence is absolutely minimal (DEC-167).
 * **Not here.** (i) O↑(1,2) ⋉ ℝ³ (OQ-82's other reading): the reflections are chart isomorphisms
   (`BPrimeE0.chartIso_conjE0`, `BPrimeEAlpha.chartIso_conjE`), the theorem for that group is not
   stated. (ii) BTZ_1's `prop:isom` in global form. (iii) `SingularFlatAxioms` at every
@@ -167,7 +167,7 @@ theorem massA_singular_all
   massA_singular_models hiso_massAModel hcov
 
 /-- **`cor:massA_causalite` at every `E_{≥0}`-manifold**: « every `E_{≥0}`-manifold carries a
-natural absolutely minimal causality », natural read as in OQ-18 (`IsAtlasCausalityDEC25`, unique
+natural absolutely minimal causality », natural read as `IsAtlasCausalityDEC25` (DEC-167; unique
 among absolutely minimal causalities with an isomorphic chart at each point). -/
 theorem massA_causalite_models
     (hcov : ∀ x ∈ Sing (Flat.isom 2) (Minkowski 2) M, ∃ o,
@@ -218,7 +218,7 @@ theorem pushup_sing_models
 
 /-- **`defi:causal_Ealpha`'s `(G,X)` sentence (l.1339–1340) at every `E_{≥0}`-manifold**: « there
 is then a unique causal structure inducing that of `E_α` in every chart, and `I^±(x)` is always an
-open [...] subset of `M` », unique read as in OQ-18. -/
+open [...] subset of `M` », unique as ruled by DEC-167. -/
 theorem causal_Ealpha_manifolds
     (hcov : ∀ x ∈ Sing (Flat.isom 2) (Minkowski 2) M, ∃ o,
       ∃ e : OpenPartialHomeomorph M (MassAModel o), IsAEChart (Flat.isom 2) (Minkowski 2) e ∧

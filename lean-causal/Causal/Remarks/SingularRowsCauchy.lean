@@ -5,10 +5,11 @@ import Causal.Remarks.SingularRowsGeroch
 /-!
 # A Cauchy surface separates at every `E_{≥0}`-manifold; `K⁻ ∩ J⁺(Σ)` orders `J⁺(Σ) ∖ Σ`; Cauchy embeddings carry every Cauchy surface
 
-Target `T-ett-sigma-separe`, parts (b) and (c). Cited, all unmarked (SCOPE):
-`lem:Sigma_separe` — `ETT.tex:2062`, its « In particular » with no `ψ`;
-`cor:K_ordre_Sigma` — `ETT.tex:2082`, for every Cauchy surface, no hypothesis left;
-`lem:Cauchy_plongement_toutes` — `ETT.tex:1865`, with no hypothesis left.
+**`cor:K_ordre_Sigma`** — `ETT.tex:2082`, for every Cauchy surface, no hypothesis left.
+**`lem:Cauchy_plongement_toutes`** — `ETT.tex:1865`, no hypothesis left.
+
+Target `T-ett-sigma-separe`, parts (b) and (c). Cited, unmarked (SCOPE):
+`lem:Sigma_separe` — `ETT.tex:2062`, its « In particular » with no `ψ`.
 
 For a singular `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25), Hausdorff and second countable, and every
 absolutely minimal causality `C` with an isomorphic chart at each point over the family `E_{≥0}`
@@ -37,9 +38,9 @@ absolutely minimal causality `C` with an isomorphic chart at each point over the
   hyperbolic `M`, for every Cauchy surface; `sigma_separe_of_isCausal` at every causal `M`, with
   the time-reversed neighbourhood fact, `M = J⁺(Σ) ∪ J⁻(Σ)`, `J^±(Σ) ∖ Σ` open and `Σ` closed.
   A BTZ point in `J⁺(Σ) ∖ Σ` whenever `sing₀(M) ≠ ∅` (`exists_btz_Jplus_diff`).
-* `cor:K_ordre_Sigma` (unmarked): `K_ordre_Sigma`, `SingularRowsK.K_ordre_Sigma` with its
+* `cor:K_ordre_Sigma` (marked): `K_ordre_Sigma`, `SingularRowsK.K_ordre_Sigma` with its
   neighbourhood hypothesis `hS` discharged by `sigma_separe`, for every Cauchy surface.
-* `lem:Cauchy_plongement_toutes` (unmarked): `cauchy_plongement_toutes`, for an injective
+* `lem:Cauchy_plongement_toutes` (marked): `cauchy_plongement_toutes`, for an injective
   `IsEMorphism` (DEC-17) into any Hausdorff causal `N`, with `hex` of
   `IsEMorphism.cauchy_plongement_toutes` from `SingularRowsGeroch.geroch_sing_i_imp_iii`;
   `cauchy_plongement_toutes_manifolds`, between two such manifolds, as printed.
@@ -55,7 +56,7 @@ absolutely minimal causality `C` with an isomorphic chart at each point over the
 
 | paper | here |
 |---|---|
-| singular flat spacetime, `E_{≥0}`-manifold | ⚠ read (DEC-25, OQ-18): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25` over `massAModelCausality`; the natural causality in `rows_of_isAtlasCausalityDEC25` |
+| singular flat spacetime, `E_{≥0}`-manifold | ✓ as ruled (DEC-25, DEC-167): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25` over `massAModelCausality`; the natural causality in `rows_of_isAtlasCausalityDEC25` |
 | — Hausdorff, second countable (« manifold », `ETT.tex:254`) | ✓ carried |
 | — connected (l.1502) | ⚠ weakened: not used |
 | `lem:Sigma_separe`: `M` globally hyperbolic | ✓ carried by `sigma_separe`; ⚠ weakened: causal (`sigma_separe_of_isCausal`) |
@@ -64,14 +65,16 @@ absolutely minimal causality `C` with an isomorphic chart at each point over the
 | `lem:Cauchy_plongement_toutes`: `𝕄≥0`-morphism | ✓ as ruled (DEC-17): `IsEMorphism` |
 | — `φ` injective, `M` globally hyperbolic | ✓ carried |
 | — `N` a globally hyperbolic singular flat spacetime | ✓ carried by `cauchy_plongement_toutes_manifolds` (its `E_{≥0}` hypotheses unused); ⚠ weakened in `cauchy_plongement_toutes`: `N` Hausdorff, `D` causal |
-| `E₀`, `Isom(E^{1,2})` | ⚠ read: `Causal.E0` (OQ-34, OQ-35), `Flat.isom 2` (OQ-82) |
+| `E₀`, `Isom(E^{1,2})` | ✓ as ruled: `Causal.E0` (DEC-150, DEC-151 (OQ-34, OQ-35)), `Flat.isom 2` (DEC-152, OQ-82) |
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** Every row rests on DEC-25 and the readings OQ-18 (the causality of a
-  singular spacetime), OQ-34/OQ-35 (`E₀`) and OQ-82 (the group). `lem:Sigma_separe` is proved
-  in its « In particular » only: the equalities `J^±(Σ) = ψ(Σ × ℝ_±)` need the flow of
-  `lem:vecteur` (T-ett-geroch-split-flow). No row is marked.
+* **What is marked.** Every row rests on DEC-25 and on readings which are ruled: DEC-167 (the
+  causality of a singular spacetime), DEC-150/DEC-151 (`E₀`), DEC-152 (the group).
+  `cor:K_ordre_Sigma` is marked. `lem:Sigma_separe` is not: it is proved in its « In particular »
+  only, the equalities `J^±(Σ) = ψ(Σ × ℝ_±)` needing the flow of `lem:vecteur`
+  (T-ett-geroch-split-flow). `lem:Cauchy_plongement_toutes` is marked, in DEC-17's reading of the
+  morphisms.
 * On `cor:K_ordre_Sigma`. Its proof (l.2090) takes from `lem:Sigma_separe` only that `J⁺(Σ)` is a
   neighbourhood of `x`. That holds with no `ψ`, so the corollary does not depend on
   `theo:geroch_sing`'s splitting. `SingularRowsK.K_ordre_Sigma_of_splitting` stays as it is.
@@ -132,7 +135,7 @@ theorem exists_btz_Jplus_diff [T2Space M] [SecondCountableTopology M]
     ∃ p ∈ SFALocal.sing M 0, p ∈ C.Jplus ⊤ S \ S :=
   (SFAManifolds.singularFlatAxioms hmin hC).exists_mem_sing_zero_Jplus_diff hc hS hne
 
-/-- `cor:K_ordre_Sigma` for every Cauchy surface. -/
+/-- **`cor:K_ordre_Sigma`**, for every Cauchy surface. -/
 theorem K_ordre_Sigma [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)
     (hG : C.GloballyHyperbolic) {S : Set M} (hS : C.IsCauchySurface S) :

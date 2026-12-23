@@ -29,7 +29,7 @@ import Mathlib.Logic.Relation
 | — (B) | ✓ carried for the plainness clause; ⚠ weakened, not used, for "is an absolutely minimal causality" |
 | — (C) `M` is a Baire space | **⚠ weakened: not used** |
 | — `M` second countable ("we may assume `I` countable") | ⚠ weakened: not used, the index type is arbitrary |
-| — (none stated; `M` Hausdorff as a topological spacetime) | `T1Space M`, for the plainness clause only |
+| — (none stated; `M` Hausdorff as a topological spacetime) | ✓ as ruled (DEC-154, OQ-10: stated for T1 spaces, (C) and countability dropped): `T1Space M`, for the plainness clause only |
 
 ## SCOPE (disclosed)
 

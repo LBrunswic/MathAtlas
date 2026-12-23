@@ -65,7 +65,10 @@ isometry of space (`staticCausality.strongMorphism_of_isometryEquiv`).
   `Causal.Static`: the graph over the time axis of a 1-Lipschitz map into `C_α` for its
   metric; chronological curves are `c`-Lipschitz for one `c < 1` (Static's SCOPE: the same `≪_U`
   as "speed `< 1` at every point"). In the regular part this is the causal cone of
-  `−dt² + dr² + r²dθ²`.
+  `−dt² + dr² + r²dθ²`. The reading is no restriction: the relations are those of the continuous curves
+  that go up for Minkowski's `≤` (resp. `≪`) in the flat charts off the line, and whose time does not
+  decrease (resp. increases) (`massive_le_iff_exists_futureCausalCurve`,
+  `massive_lt_iff_exists_futureChronalCurve`, `Causal.Model.EAlphaCurves`).
 * `C_α` is defined by its distance formula, argued equal to the length metric of
   `dr² + r² dθ²` in `Causal.Model.Cone`'s SCOPE.
 * "On any `E_{≥0}`-manifold there is then a unique causal structure inducing that of `E_α` in

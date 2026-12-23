@@ -4,10 +4,11 @@ import Causal.Model.EAlphaCauchy
 /-!
 # The model-space rows at `κ = 0`, at the ported `E₀`, beside their `κ > 0` halves
 
-Target `T-ett-model-rows-e0` (no `sorry`). Cited, **unmarked** (SCOPE (a)):
-`cor:model_minimal` — `ETT.tex:1386`; `rem:pushup` — `ETT.tex:1374`; `lem:IJ_calc` —
-`ETT.tex:1441`; `lem:densite_modele` — `ETT.tex:1464`; the model sentence of
-`rem:galileo_spacetime_not_strongly` — `ETT.tex:672–673`. Each row is one conjunction for every
+**`cor:model_minimal`** — `ETT.tex:1386`. **`lem:IJ_calc`** — `ETT.tex:1441`.
+**`lem:densite_modele`** — `ETT.tex:1464`.
+
+Target `T-ett-model-rows-e0` (no `sorry`). Cited, **unmarked** (SCOPE (a)): `rem:pushup` —
+`ETT.tex:1374`; the model sentence of `rem:galileo_spacetime_not_strongly` — `ETT.tex:672–673`. Each row is one conjunction for every
 `κ ≥ 0`: the `κ > 0` half (strict `Causal.Model.Massive`, `Causal.Model.EAlphaCauchy`, reused)
 and the `κ = 0` half at the model of record `Causal.E0` (strict `Causal.Port.E0*`).
 
@@ -56,7 +57,7 @@ and the `κ = 0` half at the model of record `Causal.E0` (strict `Causal.Port.E0
   `J^±(p)` is closed (`E0.isClosed_Jplus`, `isClosed_Jminus`); `V` by
   `restriction_convexe_future`/`_past`. **The proof's cited fact (l.1481–1482) is false for `J⁻`
   at a BTZ point** (`e0_Jminus_axis_ne_closure_interior`: `Int J⁻(p) = ∅`); it contradicts the
-  paper's own l.1347 (`J⁻(p)` at a BTZ point is the half-line), so it stands whatever OQ-34 rules. It is true for `J⁺`
+  paper's own l.1347 (`J⁻(p)` at a BTZ point is the half-line). It is true for `J⁺`
   everywhere and for `J⁻` off the axis (`e0_Jplus_eq_closure_interior`,
   `e0_Jminus_eq_closure_interior`). (b) fails at every BTZ point
   (`e0_Jminus_axis_ne_closure_Iminus`), as the statement allows. The `V` clauses are not vacuous:
@@ -72,8 +73,8 @@ and the `κ = 0` half at the model of record `Causal.E0` (strict `Causal.Port.E0
 
 | paper | here |
 |---|---|
-| `E_κ`, `κ > 0` | ✓ `Massive α`, `massive α`, `[Fact (0 < α)]` |
-| `E₀`, the extreme BTZ model | ⚠ read: `Causal.E0`, `E0.causality` (OQ-34, OQ-35; SCOPE (a)) |
+| `E_κ`, `κ > 0` | ✓ `Massive α`, `massive α`, `[Fact (0 < α)]` (defined by curves: `Causal.massive_le_iff_exists_futureCausalCurve`, `Causal.Model.EAlphaCurves`, whatever a causal curve is asked at the singular line) |
+| `E₀`, the extreme BTZ model | ✓ as ruled: `Causal.E0`, `E0.causality` (DEC-150, DEC-151; SCOPE (a)) |
 | `sing(E₀)`, `reg(E₀)` | ✓ `E0.axis` (`= E0.singE0 0`) and its complement |
 | `I^±(p)`, `J^±(p)`, `Z^±(E_κ)` | ✓ global (`U = ⊤`), as printed |
 | causally convex open subset; `J^±`, `I^±` "taken in that subset" | ✓ `CausallyConvexIn V ⊤`, `V` open; `J^±_V`, `I^±_V`; ⚠ read: closure in `V` is `closure · ∩ V` (SCOPE (b)) |
@@ -83,10 +84,10 @@ and the `κ = 0` half at the model of record `Causal.E0` (strict `Causal.Port.E0
 
 ## SCOPE (disclosed)
 
-* **(a) Why no label is marked.** Every `κ = 0` clause is proved at `Causal.E0` under OQ-34
-  (gx's flat extreme-BTZ metric `−2dτdr + dr² + r²dθ²` through `D`, DEC-33's causal curves) and
-  OQ-35, both open; under the printed metric (l.1330) the singular line is timelike. The marks wait
-  on them. `rem:pushup`'s first sentence is false as printed. The `κ > 0` case is a recorded
+* **(a) The model `E₀`.** Every `κ = 0` clause is proved at `Causal.E0`: gx's flat extreme-BTZ
+  metric `−2dτdr + dr² + r²dθ²` through `D`, with DEC-33's causal curves, as ruled by DEC-150
+  (OQ-34; the printed metric of l.1330, under which the singular line is timelike, is a typo) and
+  DEC-151 (OQ-35). `rem:pushup` is unmarked: its first sentence is false as printed. The `κ > 0` case is a recorded
   finding that has no Lean witness here, since this file is scoped to `κ = 0`.
 * **(b) "Taken in that subset".** For `V` open, the closure in the subspace `V` of a set
   `A ⊂ V` is `closure A ∩ V`; this is the reading of the strict `massive_densite_of_causallyConvexIn`.

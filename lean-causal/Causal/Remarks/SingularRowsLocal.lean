@@ -6,8 +6,9 @@ import Causal.Remarks.Tarentin
 # The singular-flat rows at every `E_{≥0}`-manifold: `Int J^± ∩ Z^∓ = I^±`, the cup-cap formula,
 tarentin and strongly tarentin points, and the past of a BTZ point
 
-Target `T-ett-singular-rows-local`. Cited, **unmarked** (SCOPE): `lem:J_int` — `ETT.tex:1800`,
-`lem:cup_cap_sing` — `ETT.tex:1812`, `rem:tarentin_exemples` — `ETT.tex:688`,
+**`lem:J_int`** — `ETT.tex:1800`. **`lem:cup_cap_sing`** — `ETT.tex:1812`.
+
+Target `T-ett-singular-rows-local`. Cited, **unmarked** (SCOPE): `rem:tarentin_exemples` — `ETT.tex:688`,
 `rem:lorentz_tarentin` — `ETT.tex:783`, `rem:pas_plat` — `ETT.tex:289`. For a singular
 `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25) and every absolutely minimal causality `C` with an
 isomorphic chart at each point over the family `E_{≥0}` (`IsoChartsCoverDEC25 … massAModelCausality`,
@@ -42,10 +43,10 @@ no field `massive_line`, no second countability.
 
 * **`Z^±` at `M`** (`Zplus_eq`, `Zminus_eq`, `compl_Zminus_eq`): `Z⁺(M) = M` (chart fact) and
   `Z⁻(M) = M ∖ sing₀(M)` (absolute minimality for the BTZ half, kb/0135).
-* `lem:J_int` (unmarked): `J_int`, both signs as printed; `J_int_sing`, read at `M`:
+* `lem:J_int` (marked): `J_int`, both signs as printed; `J_int_sing`, read at `M`:
   `Int J⁺(p) ∖ sing₀(M) = I⁺(p)` and `Int J⁻(p) = I⁻(p)`; from `Causality.J_int` with T1
   (`SFABTZ.t1Space_of_isoChartsCover`) and push-up (`SFALocal.pushUp`).
-* `lem:cup_cap_sing` (unmarked): `cup_cap_sing`, `M` Hausdorff and globally hyperbolic, from
+* `lem:cup_cap_sing` (marked): `cup_cap_sing`, `M` Hausdorff and globally hyperbolic, from
   `Causality.cup_cap_sing` with tarentin (`SFALocal.tarentin`); each sign with `J^∓(x)` closed only
   (`Iminus_eq_interior_iUnion_iInter`, `Iplus_eq_interior_iUnion_iInter`), no T2, no GH.
 * `rem:tarentin_exemples` (unmarked), its `E_{≥0}` sentence: `tarentin` (no absolute minimality);
@@ -69,19 +70,19 @@ no field `massive_line`, no second countability.
 
 | paper | here |
 |---|---|
-| singular flat spacetime (`def:singular_spacetime`, l.1500–1505), `E_{≥0}`-manifold | ⚠ read (DEC-25, OQ-18): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25`; `tarentin`, `Zplus_eq` take no minimality |
+| singular flat spacetime (`def:singular_spacetime`, l.1500–1505), `E_{≥0}`-manifold | ✓ as ruled (DEC-25, DEC-167): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25`; `tarentin`, `Zplus_eq` take no minimality |
 | — connected (l.1502) | ⚠ weakened: not used |
 | — Hausdorff, second countable (`ETT.tex:254`) | ⚠ weakened: T1 from the charts; ✓ Hausdorff carried by `cup_cap_sing`, `btz_past`, `btz_past_bounds`, `pas_plat_ii` (DEC-25's « manifold ») |
 | `lem:J_int`: strongly causal | ⚠ weakened: not used |
 | `lem:cup_cap_sing`: globally hyperbolic | ✓ carried (`cup_cap_sing`); ⚠ weakened to `J^∓(x)` closed per sign |
 | « BTZ points », `sing₀(M)` | ⚠ read: `SFALocal.sing M 0` (`X_A`-charts into `E₀` sending the point to the axis) |
 | `rem:pas_plat` (ii): « `J⁻(p)` is the singular half-line below `p` » | ⚠ strengthened: `M` causal (`btz_past`); without it only `btz_past_bounds` (a finding, SCOPE) |
-| `E₀`, `Isom(E^{1,2})` | ⚠ read: `Causal.E0` (OQ-34, OQ-35), `Flat.isom 2` (OQ-82) |
+| `E₀`, `Isom(E^{1,2})` | ✓ as ruled: `Causal.E0` (DEC-150, DEC-151 (OQ-34, OQ-35)), `Flat.isom 2` (DEC-152, OQ-82) |
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** The readings OQ-18 (the causality), OQ-34/OQ-35 (`E₀`), OQ-82 (the group)
-  remain; `rem:tarentin_exemples` and `rem:lorentz_tarentin` also speak of Lorentzian manifolds,
+* **Why three labels are unmarked.** The readings used here are ruled (DEC-25, DEC-150, DEC-151,
+  DEC-152, DEC-167), but `rem:tarentin_exemples` and `rem:lorentz_tarentin` also speak of Lorentzian manifolds,
   which the library does not have (their Minkowski halves are the strict `Causal.tarentin_exemples`,
   `Causal.lorentz_tarentin`); `rem:pas_plat` (i) speaks of the `C⁰` causal bubbles of
   Chruściel–Grant and Sämann, not built.
@@ -132,7 +133,7 @@ theorem compl_Zminus_eq (hmin : C.AbsolutelyMinimal)
 
 /-! ### `lem:J_int` -/
 
-/-- **`lem:J_int` at every `E_{≥0}`-manifold** (unmarked), both signs as printed: from
+/-- **`lem:J_int` at every `E_{≥0}`-manifold**, both signs as printed: from
 `Causality.J_int`, with T1 from the charts and push-up. Strong causality is not used. -/
 theorem J_int (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) (p : M) :
@@ -155,7 +156,7 @@ theorem interior_Jminus_eq (hmin : C.AbsolutelyMinimal)
   have h := (J_int hmin hC p).2
   rwa [Zplus_eq hC, inter_univ] at h
 
-/-- **`lem:J_int` read at `M`** (unmarked): `Int J⁺(p) ∖ sing₀(M) = I⁺(p)` and
+/-- **`lem:J_int` read at `M`**: `Int J⁺(p) ∖ sing₀(M) = I⁺(p)` and
 `Int J⁻(p) = I⁻(p)`. -/
 theorem J_int_sing (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) (p : M) :
@@ -181,7 +182,7 @@ theorem Iplus_eq_interior_iUnion_iInter (hmin : C.AbsolutelyMinimal)
   haveI := SFABTZ.t1Space_of_isoChartsCover hC
   exact Causality.Iplus_eq_interior_iUnion_iInter hmin (SFALocal.pushUp hmin hC) hu hJ
 
-/-- **`lem:cup_cap_sing` at every Hausdorff, globally hyperbolic `E_{≥0}`-manifold** (unmarked),
+/-- **`lem:cup_cap_sing` at every Hausdorff, globally hyperbolic `E_{≥0}`-manifold**,
 both signs: from `Causality.cup_cap_sing`, with push-up and tarentin from the charts. -/
 theorem cup_cap_sing [T2Space M] (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)
@@ -320,8 +321,8 @@ theorem pas_plat_ii [T2Space M] (hmin : C.AbsolutelyMinimal)
 /-! ### The natural causality -/
 
 /-- **The five rows at every `E_{≥0}`-manifold with its natural causality** (`IsAtlasCausalityDEC25`,
-OQ-18's reading of « the causality generated by its `X_A`-atlas », through
-`SFALocal.of_isAtlasCausalityDEC25`; unmarked): `lem:J_int` as printed; `lem:cup_cap_sing` when
+« the causality generated by its `X_A`-atlas », DEC-167, through
+`SFALocal.of_isAtlasCausalityDEC25`): `lem:J_int` as printed; `lem:cup_cap_sing` when
 `M` is Hausdorff and globally hyperbolic; tarentin; `Z⁺ = M` and `Z⁻ᶜ = sing₀(M)`; `I⁻(p) = ∅` at
 the BTZ points, `J⁻(p)` the half-line below `p` when `M` is Hausdorff and causal; causal
 plainness. -/

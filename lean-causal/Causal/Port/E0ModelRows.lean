@@ -7,8 +7,10 @@ import Causal.LinesReachable
 /-!
 # The BTZ sentences of two remarks at the model `E₀`: `≪` is not reflexive, and `K⁻ ≠ I⁻`
 
-Target `T-ett-e0-model-rows` (scaffold, no `sorry`). Cited, **unmarked** (SCOPE (a)):
-`rem:relation_not_assumed_reflexive` — `ETT.tex:235`, `rem:K_neq_I` — `ETT.tex:871`.
+**`rem:relation_not_assumed_reflexive`** — `ETT.tex:235`.
+
+Target `T-ett-e0-model-rows` (no `sorry`). Cited, **unmarked** (SCOPE (a)): `rem:K_neq_I` —
+`ETT.tex:871`.
 
 > The relation $\tlleq$ is \emph{not} assumed reflexive: no point of Minkowski space lies in its
 > own chronological future, and a BTZ point has empty chronological past (Definition
@@ -49,19 +51,19 @@ Target `T-ett-e0-model-rows` (scaffold, no `sorry`). Cited, **unmarked** (SCOPE 
 | paper | here |
 |---|---|
 | Minkowski space (l.235) | ✓ `minkowski d`, every `d`, every open `U` |
-| a BTZ point (l.235, l.876; `defi:causal_E0`) | ⚠ read: a point of `axis`, the singular line of the ported `E₀` (OQ-34, OQ-35, SCOPE (a)); abstractly a point of `S₀` under `BTZAxioms` (⚠ strengthened, kb/0012) |
+| a BTZ point (l.235, l.876; `defi:causal_E0`) | ✓ as ruled: a point of `axis`, the singular line of the ported `E₀` (DEC-150, DEC-151, SCOPE (a)); abstractly a point of `S₀` under `BTZAxioms` (⚠ strengthened, kb/0012) |
 | `prop:K_calcul` (c): `M` causal (l.1561) | ✓ carried: `E₀` is causal (`isCausal`); abstractly `IsCausal` is asked for the equality only, the separation needs none (⚠ weakened) |
 
 ## SCOPE (disclosed)
 
-* **(a) Why neither label is marked.** Each BTZ clause is proved at the model of record,
-  `Causal.E0`, under the readings of OQ-34 (the flat extreme-BTZ metric `−2dτdr + dr² + r²dθ²`
-  through the developing map `D`, DEC-33's causal curves) and OQ-35, both open: under the printed
-  metric (l.1330) the singular line is timelike and `I⁻(p) = ∅` fails. `rem:K_neq_I`'s bubble
-  sentence (l.873–875) is not proved here; it is open under the hypotheses of
-  `prop:tarentin_fort_K` (`bubble_need_not_meet_Kplus` refutes it without them).
+* **(a) The model, and why `rem:K_neq_I` is not marked.** Each BTZ clause is proved at the model of
+  record, `Causal.E0`, as ruled by DEC-150 (the flat extreme-BTZ metric `−2dτdr + dr² + r²dθ²`
+  through the developing map `D`, DEC-33's causal curves) and DEC-151: under the printed
+  metric (l.1330), a typo, the singular line is timelike and `I⁻(p) = ∅` fails. `rem:K_neq_I`'s bubble
+  sentence (l.873–875) is false as printed (`Causal.not_bubbleKplusAsPrinted`, `Causal.BubbleK`).
 * **(b) "A BTZ point".** `defi:causal_E0` introduces it at `sing(E₀)` (l.1346–1347); elsewhere the
-  paper uses it in any `E_{≥0}`-manifold. The anchors are the model's; the other reading is the
+  paper uses it in any `E_{≥0}`-manifold, where `I⁻_U(p) = ∅` at every BTZ point too
+  (`Causal.SingularRowsLocal.Iminus_eq_empty`). The anchors are the model's; the other reading is the
   `BTZAxioms` form, which asks `M` causal for `K⁻(p) = J⁻(p) ∖ {p}` (`prop:K_calcul` (c) assumes
   it, and so does l.769; the remark does not say so) and nothing for `K⁻(p) ≠ I⁻(p)`.
 * **(c) Plainness.** The BTZ separation is the failure of `p ∈ Z⁻`, not of plainness: `E₀` is

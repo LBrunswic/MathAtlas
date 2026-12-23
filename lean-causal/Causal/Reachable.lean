@@ -6,7 +6,8 @@ import Mathlib.Order.Filter.CountablyGenerated
 /-!
 # The continuously reachable past and future `K^±`
 
-**`defi:futur_continue`** — `ETT.tex:759`. **`rem:K_ensemble`** — `ETT.tex:768`.
+**`defi:futur_continue`** — `ETT.tex:759`. `rem:K_ensemble` — `ETT.tex:768`,
+its three general assertions (marked, with its last sentence, in `Causal.Port.SFABTZ`).
 **`rem:suite_croissante`** — `ETT.tex:790`. **`lem:K_facile`** — `ETT.tex:798`.
 **`rem:equivalent_lemma_obviously_holds`** — `ETT.tex:827`.
 **`lem:passe_coherent`** — `ETT.tex:837`. **`prop:tarentin_fort_K`** — `ETT.tex:850`.
@@ -44,8 +45,9 @@ import Mathlib.Order.Filter.CountablyGenerated
   `p ∉ U` the definition here gives `K^±_U(p) = ∅`.
 * The relative interior `Int_A(S)` is `interiorWithin A S`, the set of the points of `A` at
   which `S` is a neighbourhood within `A`.
-* `rem:K_ensemble` is certified for its three general assertions. Its last sentence is about BTZ
-  points of `E^{1,2}_{≥0}`-manifolds and belongs to `prop:K_calcul`.
+* `rem:K_ensemble` is proved here for its three general assertions (`Causality.K_ensemble`). Its
+  last sentence, about the BTZ points of causal `E^{1,2}_{≥0}`-manifolds, is the last clause of
+  `Causal.SFABTZ.K_calcul`; the label is marked there.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

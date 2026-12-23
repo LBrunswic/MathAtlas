@@ -3,6 +3,9 @@ import Causal.Port.SFALocal
 /-!
 # `SingularFlatAxioms`' BTZ fields `singularPastAt` and `Iplus_of_lt` at every `E_{≥0}`-manifold
 
+**`prop:K_monotone`** — `ETT.tex:1608`. **`rem:K_ensemble`** — `ETT.tex:768` (its three general
+assertions are `Causal.Causality.K_ensemble`, its last sentence is the last clause of `K_calcul`).
+
 Target `T-ett-sfa-btz-e0`. Cited, **unmarked** (SCOPE): `defi:causal_E0` — `ETT.tex:1344`. For a
 singular `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25) and every absolutely minimal causality `C` with an
 isomorphic chart at each point over the family `E_{≥0}` (`IsoChartsCoverDEC25 … massAModelCausality`,
@@ -48,8 +51,9 @@ corollaries (`SFALocal.sing_eq_of_e0Covered`, `SFALocal.isoChartsCoverDEC25_of_e
   the field `line`), `singularFlatAxioms_iff_lines` (T2, second countable: `SingularFlatAxioms`
   iff `line` and `massive_line`). `E₀`-manifolds: `singularPastAt_e0`, `Iplus_of_lt_e0`,
   `singularFlatAxioms_iff_line_e0` (iff `line`).
-* **Corollaries beyond the target**, unmarked: `K_calcul` (`prop:K_calcul` at every
-  `E_{≥0}`-manifold) and `K_monotone` (`prop:K_monotone` at every causal one), from
+* **Corollaries beyond the target**: `K_calcul` (`prop:K_calcul` at every `E_{≥0}`-manifold, unmarked;
+  its last clause is the last sentence of `rem:K_ensemble`) and `K_monotone` (`prop:K_monotone` at
+  every causal one, marked), from
   `Causality.K_calcul`, `Causality.K_monotone`; neither needs `line`.
 * **Witness** (kb/0011): `nonvacuous_e0`, at `M = E₀` (`sing₀ = axis ≠ ∅`), the two fields coming
   out of this file's theorems.
@@ -59,18 +63,20 @@ corollaries (`SFALocal.sing_eq_of_e0Covered`, `SFALocal.isoChartsCoverDEC25_of_e
 | paper | here |
 |---|---|
 | a BTZ point of an `E_{≥0}`-manifold (the fields are used at `M`: `prop:K_calcul` l.1565–1573, `prop:K_densite_sing` l.1663–1669) | ⚠ read (DEC-25): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `p ∈ SFALocal.sing M 0` (an `X_A`-chart into `E₀` sends `p` to the axis) |
-| its causality (`defi:causal_Ealpha`, l.1339–1340) | ⚠ read (OQ-18): absolutely minimal with an isomorphic chart at each point (`IsoChartsCoverDEC25`); minimality enters through causal arc-connectedness and push-up |
+| its causality (`defi:causal_Ealpha`, l.1339–1340) | ✓ as ruled (DEC-167; every `Causality` glues, hence is absolutely minimal): absolutely minimal with an isomorphic chart at each point (`IsoChartsCoverDEC25`); minimality enters through causal arc-connectedness and push-up |
 | Hausdorff, second countable (`ETT.tex:254`) | ⚠ weakened: not used by the fields; T1 and first countability come from the charts; carried only by `singularFlatAxioms_iff_lines`, `singularFlatAxioms_iff_line_e0` |
 | `J⁻(p) = {r = 0, τ ≤ τ(p)}` (l.1347) | ⚠ read at `M`: `SingularPastAt p` (field `singularPastAt`), and `J⁻(p) ⊆` the component of `sing₀(M)` through `p` |
 | `I⁺(p) = J⁺(p) ∖ sing₀` (l.1353–1355) | ✗ false (DEC-64, `E0.not_btzIplusAsPrinted`); ⚠ re-scoped, DEC-64: `Iplus_of_lt` proved |
-| `E₀` (l.1330), `Isom(𝔼^{1,2})` | ⚠ read: `Causal.E0` (OQ-34, OQ-35), `Flat.isom 2` (OQ-82) |
+| `prop:K_monotone`: `M` a causal `E_{≥0}`-manifold, `q ≤ p` | ✓ carried; Hausdorff, second countable not used |
+| `rem:K_ensemble`, last sentence: `p` a BTZ point of a causal `E_{≥0}`-manifold | ✓ carried (`K_calcul`, last clause) |
+| `E₀` (l.1330), `Isom(𝔼^{1,2})` | ✓ as ruled: `Causal.E0` (DEC-150, DEC-151 (OQ-34, OQ-35)), `Flat.isom 2` (DEC-152, OQ-82) |
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** The label is a statement about the model `E₀`, whose readings are open
-  (OQ-34/OQ-35), its last sentence is false as printed (DEC-64), and at `M` the causality is
-  read (OQ-18) and the group too (OQ-82). This module proves the library's two global BTZ fields at
-  `M`, not the label; `Causal.E0.causal_E0` is the model form.
+* **Why `defi:causal_E0` is unmarked.** The label is a statement about the model `E₀`, and its last
+  sentence is false as printed (DEC-64). This module proves the library's two global BTZ fields at
+  `M`, not the label; `Causal.E0.causal_E0` is the model form. The readings used by the two marked
+  labels are ruled (DEC-25, DEC-150, DEC-151, DEC-152, DEC-167).
 * **One chart at a time.** No transition between two charts is used (in particular not
   `BPrimeE0.exists_eqOn_rotE0_tauShift`): each step reads one chart into `E₀`, at `x`, at `p` or at
   the last BTZ point `q` of a curve; past `q` only push-up in `M` is used.
@@ -663,7 +669,7 @@ theorem K_calcul (hmin : C.AbsolutelyMinimal)
   exact Causality.K_calcul (SFALocal.pushUp hmin hC) (SFALocal.mem_Zplus hC)
     (fun _ hp => SFALocal.mem_Zminus_of_notMem hC hp) (singularPastAt hmin hC)
 
-/-- **`prop:K_monotone` at every causal `E_{≥0}`-manifold** (unmarked), from
+/-- **`prop:K_monotone` at every causal `E_{≥0}`-manifold**, from
 `Causality.K_monotone` (`Causal.PushUp`): its BTZ hypotheses are `mem_sing_zero_of_le` and
 `Iplus_of_lt`. -/
 theorem K_monotone (hmin : C.AbsolutelyMinimal)

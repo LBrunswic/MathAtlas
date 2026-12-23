@@ -307,6 +307,7 @@ import Causal.Port.ModelRowsE0
 import Causal.Port.BPrimeE0
 import Causal.Model.EAlphaContinuation
 import Causal.Model.EAlphaGX
+import Causal.Model.EAlphaCurves
 import Causal.Model.EAlphaPlain
 import Causal.SFATransfer
 import Causal.Port.SFALocalE0
@@ -315,6 +316,7 @@ import Causal.Model.MeasuresEAlpha
 import Causal.Model.BPrimeEAlpha
 import Causal.Remarks.MassAModelsInstance
 import Causal.Remarks.EModelsBPrime
+import Causal.Remarks.CausalEAlpha
 import Causal.Port.SFALocal
 import Causal.MeasureTransfer
 import Causal.Remarks.MeasuresManifolds

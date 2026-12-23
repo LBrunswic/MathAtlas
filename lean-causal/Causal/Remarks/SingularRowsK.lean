@@ -7,12 +7,14 @@ import Causal.CurvesExtendSecondCountable
 # The `K^±` rows of Section 3.3 at every `E_{≥0}`-manifold: the past of a BTZ point, the
 injectivity, density and order of `K^±`, and the cup-cap formula at BTZ points (DEC-19)
 
-Target `T-ett-singular-rows`. Cited, all unmarked (SCOPE): `lem:past_BTZ` (unmarked) —
-`ETT.tex:1515`; `cor:K_injectif` (unmarked) — `ETT.tex:1575`; `prop:K_densite_sing` (unmarked) —
-`ETT.tex:1634`; `cor:K_ordre` (unmarked) — `ETT.tex:1692`; `lem:cup_cap_BTZ` (unmarked) —
-`ETT.tex:1825`, in DEC-19's globally hyperbolic form; `rem:K_plongement_hypotheses` (unmarked) —
-`ETT.tex:951`, its hypothesis (b) discharged; `cor:K_ordre_Sigma` (unmarked) — `ETT.tex:2082`,
-its hypothesis `hK` discharged.
+**`lem:past_BTZ`** — `ETT.tex:1515`. **`cor:K_injectif`** — `ETT.tex:1575`.
+**`prop:K_densite_sing`** — `ETT.tex:1634`. **`cor:K_ordre`** — `ETT.tex:1692`.
+**`lem:cup_cap_BTZ`** — `ETT.tex:1825`, for `M` globally hyperbolic as ruled by DEC-19; as printed,
+for `M` strongly causal, it is false (`Causal.Port.CupCapBTZCounterexample`).
+
+Target `T-ett-singular-rows`. Cited, unmarked (SCOPE): `rem:K_plongement_hypotheses` —
+`ETT.tex:951`, its hypothesis (b) discharged; `cor:K_ordre_Sigma` — `ETT.tex:2082`, its
+hypothesis `hK` discharged (marked in `Causal.Remarks.SingularRowsCauchy`).
 
 For a singular `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25), Hausdorff and second countable, and every
 absolutely minimal causality `C` with an isomorphic chart at each point over the family `E_{≥0}`
@@ -64,20 +66,20 @@ countability, and absolute minimality where the chart facts suffice.
 
 ## What is proved (no `sorry` in this file)
 
-* `lem:past_BTZ` (unmarked): (b) at every `E_{≥0}`-manifold, for every causality with an
+* `lem:past_BTZ` (marked): (b) at every `E_{≥0}`-manifold, for every causality with an
   isomorphic chart at each point (`past_BTZ_b_local`: no absolute minimality, no separation, no
   countability), through the model-free `past_BTZ_b_of` (the paper's argument, from `past_local`
   and the closedness of `sing₀(M)`); (b) through the assembly (`past_BTZ_b`); (a) and (b)
   together at every Hausdorff `E_{≥0}`-manifold (`past_BTZ`; (a) is `SFALine.line` and
   `SFAMassiveLine.massive_line`).
-* `cor:K_injectif` (unmarked): `K_injectif`, strong causality carried.
-* `prop:K_densite_sing` (unmarked): `K_densite_sing` (strong causality not used),
+* `cor:K_injectif` (marked): `K_injectif`, strong causality carried.
+* `prop:K_densite_sing` (marked): `K_densite_sing` (strong causality not used),
   `K_densite_sing_of_stronglyCausal` (carried, unused), and `K_densite_sing_local`, with neither
   Hausdorff nor second countability: the proof of `SingularFlatAxioms.K_densite_sing` run on the
   chartwise and BTZ layers (`SFALocal.pushUp`, `SFABTZ.singularPastAt`, `SFABTZ.Iplus_of_lt`).
-* `cor:K_ordre` (unmarked): `K_ordre`, global hyperbolicity carried; `K_ordre_of_t2`, without
+* `cor:K_ordre` (marked): `K_ordre`, global hyperbolicity carried; `K_ordre_of_t2`, without
   second countability (`K_densite_sing_local`, `SFABTZ.K_monotone`).
-* `lem:cup_cap_BTZ` (unmarked), DEC-19: `cup_cap_BTZ` at every globally hyperbolic `M`;
+* `lem:cup_cap_BTZ` (marked), DEC-19: `cup_cap_BTZ` at every globally hyperbolic `M`;
   `cup_cap_BTZ_of_isClosed`, the closedness of every `J⁺(z)` in place of global hyperbolicity,
   with neither Hausdorff nor second countability. The printed strongly causal form is refuted at
   `E₀ ∖ {w}` (`CupCapBTZCounterexample.not_cupCapBTZAsPrinted`), not here.
@@ -87,7 +89,7 @@ countability, and absolute minimality where the chart facts suffice.
   causally plain (`hypothesis_b_tarentin`); at a BTZ point, `I⁻(x) = ∅`, so `I⁻(x)` is not dense in
   `J⁻(x)`, while `K⁻(x)` is (`hypothesis_b_btz`); the conclusion of `prop:K_plongement_ordre` at
   every globally hyperbolic `M` (`K_order_embedding`); assembled in `K_plongement_hypotheses`.
-* `cor:K_ordre_Sigma` (unmarked): `K_ordre_Sigma`, `hK` discharged, `lem:Sigma_separe`'s
+* `cor:K_ordre_Sigma` (marked in `SingularRowsCauchy`, not here): `K_ordre_Sigma`, `hK` discharged, `lem:Sigma_separe`'s
   neighbourhood fact `hS` named; `K_ordre_Sigma_of_splitting`, `Σ` a Cauchy surface and `hS` from
   `Causality.sigma_separe` under the splitting `ψ` of `theo:geroch_sing` (named,
   `IsCauchySplitting`), `Σ` acausal by `IsCauchySurface.isAcausal_of_t1_secondCountable`. A
@@ -112,10 +114,10 @@ countability, and absolute minimality where the chart facts suffice.
 
 | paper | here |
 |---|---|
-| singular spacetime, `E_{≥0}`-manifold, singular flat spacetime | ⚠ read (DEC-25, OQ-18): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25` over `massAModelCausality`; the natural causality in `rows_of_isAtlasCausalityDEC25` |
+| singular spacetime, `E_{≥0}`-manifold, singular flat spacetime | ✓ as ruled (DEC-25, DEC-167): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25` over `massAModelCausality`; the natural causality in `rows_of_isAtlasCausalityDEC25` |
 | — Hausdorff, second countable (« manifold », `ETT.tex:254`) | ✓ carried by the assembly forms; ⚠ weakened: `past_BTZ_b_local`, `K_densite_sing_local`, `hypothesis_b_tarentin`, `hypothesis_b_btz`, `cup_cap_BTZ_of_isClosed` use neither; `past_BTZ`, `K_ordre_of_t2`, `hypothesis_a` use Hausdorff only |
 | — connected (l.1502) | ⚠ weakened: not used |
-| — absolute minimality (OQ-18's reading of the causality) | ⚠ weakened: `past_BTZ_b_local`, `past_BTZ`, `hypothesis_a` do not use it |
+| — absolute minimality (every `Causality` has it, DEC-167) | ⚠ weakened: `past_BTZ_b_local`, `past_BTZ`, `hypothesis_a` do not use it |
 | `lem:past_BTZ` (a): « an inextensible causal curve », chronal if `α > 0` | ✓ the component through `p` is the range of an inextensible causal curve `γ : ℝ → M`, `γ 0 = p`, chronal for `α > 0`; ✓ with a stronger conclusion: a closed embedding when `C` is causal |
 | `lem:past_BTZ` (b): « every causal curve `c` of `M` » | ⚠ weakened: causal curves of any open `W` over any interval `I`; « connected » read `IsPreconnected`, « closed » closed in `c(I)`, « in the past » `≤_W` |
 | `cor:K_injectif`: strongly causal | ✓ carried (DEC-7's `StronglyCausal`) |
@@ -125,15 +127,16 @@ countability, and absolute minimality where the chart facts suffice.
 | `rem:K_plongement_hypotheses`: « around which `M` is causally plain » | ✓ discharged: every `E_{≥0}`-manifold is causally plain (`SFALocal.causallyPlain`) |
 | `rem:K_plongement_hypotheses`: « strongly tarentin in the past » | ✓ carried, `x ∈ C.Zminus` |
 | `cor:K_ordre_Sigma`: `Σ` a Cauchy surface | ⚠ weakened in `K_ordre_Sigma`: any `S` with `hS` (named, `lem:Sigma_separe`); ✓ carried by `K_ordre_Sigma_of_splitting`, with the `ψ` of `theo:geroch_sing` named (⚠ strengthened: a named hypothesis) |
-| `E₀`, `Isom(E^{1,2})` | ⚠ read: `Causal.E0` (OQ-34, OQ-35), `Flat.isom 2` (OQ-82) |
+| `E₀`, `Isom(E^{1,2})` | ✓ as ruled: `Causal.E0` (DEC-150, DEC-151), `Flat.isom 2` (DEC-152) |
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** Every row rests on the readings DEC-25 (the manifolds), OQ-18 (the causality
-  of a singular spacetime), OQ-34/OQ-35 (`E₀`) and OQ-82 (the group). `lem:cup_cap_BTZ` is stated
-  in DEC-19's form. `cor:K_ordre_Sigma` keeps `lem:Sigma_separe`'s neighbourhood fact, or the
-  splitting `ψ` of `theo:geroch_sing`, as a named hypothesis: `theo:geroch_sing` is not proved at
-  `M`. The first sentence of `rem:K_plongement_hypotheses` (« neither hypothesis can be dispensed
+* **What is marked.** Every row rests on readings which are ruled: DEC-25 (the manifolds), DEC-167
+  (the causality of a singular spacetime), DEC-150/DEC-151 (`E₀`), DEC-152 (the group).
+  `lem:cup_cap_BTZ` is marked in DEC-19's form. Two labels are not marked here.
+  `cor:K_ordre_Sigma` keeps in this file `lem:Sigma_separe`'s neighbourhood fact, or the splitting
+  `ψ` of `theo:geroch_sing`, as a named hypothesis; `Causal.Remarks.SingularRowsCauchy` proves that
+  fact and marks the label. The first sentence of `rem:K_plongement_hypotheses` (« neither hypothesis can be dispensed
   with ») is certified by the counterexamples of `Causal.LinesReachable`, not at
   `E_{≥0}`-manifolds, and its « around which `M` is causally plain » by global plainness there.
 * **`sing_α(M)`** is `SFALocal.sing M α` (brunswic2021cauchy Cor. 1.5), as in `Causal.SFALocal`.
@@ -254,7 +257,7 @@ variable {M : Type u} [TopologicalSpace M] [SingularGXStructure (Flat.isom 2) (M
 
 /-! ### `lem:past_BTZ` -/
 
-/-- `lem:past_BTZ` (b) at every `E_{≥0}`-manifold (unmarked), for every causality with an isomorphic
+/-- `lem:past_BTZ` (b) at every `E_{≥0}`-manifold, for every causality with an isomorphic
 chart at each point: no absolute minimality, no separation axiom, no countability. `past_local`
 is `SFALocal.pastLocal`, the closedness of `sing₀(M)` is `SFALine.isClosed_sing_zero`. -/
 theorem past_BTZ_b_local
@@ -267,7 +270,7 @@ theorem past_BTZ_b_local
     ∀ x ∈ c '' I ∩ SFALocal.sing M 0, ∀ y ∈ c '' I \ SFALocal.sing M 0, C.le W x y :=
   past_BTZ_b_of (SFALine.isClosed_sing_zero hC) (SFALocal.pastLocal hC) hc
 
-/-- `lem:past_BTZ` (b) at every Hausdorff, second countable `E_{≥0}`-manifold (unmarked): the
+/-- `lem:past_BTZ` (b) at every Hausdorff, second countable `E_{≥0}`-manifold: the
 `SingularFlatAxioms` form `Causality.SingularFlatAxioms.past_BTZ_b` applied to
 `SFAManifolds.singularFlatAxioms`. -/
 theorem past_BTZ_b [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)
@@ -280,7 +283,7 @@ theorem past_BTZ_b [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyM
     ∀ x ∈ c '' I ∩ SFALocal.sing M 0, ∀ y ∈ c '' I \ SFALocal.sing M 0, C.le W x y :=
   (SFAManifolds.singularFlatAxioms hmin hC).past_BTZ_b hc
 
-/-- `lem:past_BTZ` at every Hausdorff `E_{≥0}`-manifold (unmarked), (a) and (b): through every
+/-- **`lem:past_BTZ`** at every Hausdorff `E_{≥0}`-manifold, (a) and (b): through every
 point of `sing₀(M)` an inextensible causal curve `γ : ℝ → M` onto its component, a closed embedding
 when `C` is causal (`SFALine.line`); through every point of `sing_α(M)`, `α > 0`, an inextensible
 causal curve, chronal over every segment, onto its component (`SFAMassiveLine.massive_line`); and
@@ -303,8 +306,8 @@ theorem past_BTZ [T2Space M]
 
 /-! ### `cor:K_injectif` -/
 
-/-- `cor:K_injectif` at every strongly causal, Hausdorff, second countable `E_{≥0}`-manifold
-(unmarked): `x ↦ K⁺(x)` and `x ↦ K⁻(x)` are injective. `Causality.SingularFlatAxioms.K_injectif`
+/-- **`cor:K_injectif`** at every strongly causal, Hausdorff, second countable `E_{≥0}`-manifold:
+`x ↦ K⁺(x)` and `x ↦ K⁻(x)` are injective. `Causality.SingularFlatAxioms.K_injectif`
 applied to `SFAManifolds.singularFlatAxioms`. -/
 theorem K_injectif [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)
@@ -314,7 +317,7 @@ theorem K_injectif [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyM
 
 /-! ### `prop:K_densite_sing` -/
 
-/-- `prop:K_densite_sing` at every Hausdorff, second countable `E_{≥0}`-manifold (unmarked):
+/-- **`prop:K_densite_sing`** at every Hausdorff, second countable `E_{≥0}`-manifold:
 `J^±(x) ⊆ cl K^±(x)` for every `x`. `Causality.SingularFlatAxioms.K_densite_sing` applied to
 `SFAManifolds.singularFlatAxioms`; strong causality is not used. -/
 theorem K_densite_sing [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)
@@ -330,7 +333,7 @@ theorem K_densite_sing_of_stronglyCausal [T2Space M] [SecondCountableTopology M]
     C.Jplus ⊤ {x} ⊆ closure (C.Kplus ⊤ {x}) ∧ C.Jminus ⊤ {x} ⊆ closure (C.Kminus ⊤ {x}) :=
   (SFAManifolds.singularFlatAxioms hmin hC).K_densite_sing_of_stronglyCausal hSC x
 
-/-- `prop:K_densite_sing` at every `E_{≥0}`-manifold (unmarked), with neither Hausdorff nor second
+/-- `prop:K_densite_sing` at every `E_{≥0}`-manifold, with neither Hausdorff nor second
 countability: the proof of `Causality.SingularFlatAxioms.K_densite_sing` on the chartwise and BTZ
 layers. First countability comes from the charts, push-up and `Z^±` from `SFALocal`; a BTZ
 `y ≤ x`, `x` regular, is the limit of the points `u_n < y` of its line (`SFABTZ.singularPastAt`),
@@ -374,8 +377,8 @@ theorem K_densite_sing_local (hmin : C.AbsolutelyMinimal)
 
 /-! ### `cor:K_ordre` -/
 
-/-- `cor:K_ordre` at every globally hyperbolic, Hausdorff, second countable `E_{≥0}`-manifold
-(unmarked): `x ≤ y ↔ K⁻(x) ⊆ K⁻(y) ↔ K⁺(y) ⊆ K⁺(x)`, and both maps injective.
+/-- **`cor:K_ordre`** at every globally hyperbolic, Hausdorff, second countable `E_{≥0}`-manifold:
+`x ≤ y ↔ K⁻(x) ⊆ K⁻(y) ↔ K⁺(y) ⊆ K⁺(x)`, and both maps injective.
 `Causality.SingularFlatAxioms.K_ordre` applied to `SFAManifolds.singularFlatAxioms`. -/
 theorem K_ordre [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)
@@ -402,8 +405,8 @@ theorem K_ordre_of_t2 [T2Space M] (hmin : C.AbsolutelyMinimal)
 
 /-! ### `lem:cup_cap_BTZ` (DEC-19) -/
 
-/-- `lem:cup_cap_BTZ` in DEC-19's form at every globally hyperbolic, Hausdorff, second countable
-`E_{≥0}`-manifold (unmarked): for a BTZ point `p` and `p_n → p` with `p ∉ J⁻(p_n)`,
+/-- **`lem:cup_cap_BTZ`** in DEC-19's form at every globally hyperbolic, Hausdorff, second countable
+`E_{≥0}`-manifold: for a BTZ point `p` and `p_n → p` with `p ∉ J⁻(p_n)`,
 `⋃_N ⋂_{n ≥ N} J⁻(p_n) = J⁻(p) ∖ {p}`. `Causality.SingularFlatAxioms.cup_cap_BTZ` applied to
 `SFAManifolds.singularFlatAxioms`. -/
 theorem cup_cap_BTZ [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)
@@ -508,7 +511,7 @@ theorem K_plongement_hypotheses [T2Space M] [SecondCountableTopology M]
 /-! ### `cor:K_ordre_Sigma` -/
 
 /-- `cor:K_ordre_Sigma` at every globally hyperbolic, Hausdorff, second countable
-`E_{≥0}`-manifold (unmarked), `hK` (`prop:K_densite_sing`) discharged; `lem:Sigma_separe`'s
+`E_{≥0}`-manifold, `hK` (`prop:K_densite_sing`) discharged; `lem:Sigma_separe`'s
 neighbourhood fact `hS` stays named. `Causality.K_ordre_Sigma` with tarentin from the charts. -/
 theorem K_ordre_Sigma [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)
@@ -553,8 +556,8 @@ theorem btz_cone_shell (hmin : C.AbsolutelyMinimal)
 /-! ### The natural causality -/
 
 /-- The rows at every Hausdorff, second countable `E_{≥0}`-manifold with its natural causality
-(`IsAtlasCausalityDEC25`, OQ-18's reading of « the causality generated by its `X_A`-atlas »,
-through `SFALocal.of_isAtlasCausalityDEC25`; unmarked): `lem:past_BTZ` (b); `cor:K_injectif`
+(`IsAtlasCausalityDEC25`, « the causality generated by its `X_A`-atlas »,
+through `SFALocal.of_isAtlasCausalityDEC25`): `lem:past_BTZ` (b); `cor:K_injectif`
 under strong causality; `prop:K_densite_sing`; `cor:K_ordre` and `lem:cup_cap_BTZ` (DEC-19) under
 global hyperbolicity; `cor:K_ordre_Sigma` under global hyperbolicity and `hS`. -/
 theorem rows_of_isAtlasCausalityDEC25 [T2Space M] [SecondCountableTopology M]
