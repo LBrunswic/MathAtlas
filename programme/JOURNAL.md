@@ -1859,3 +1859,15 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - error of the master: registers/DECISIONS.md was edited while /atlas-team held its lease (the refusal was not checked by the script); the edit was undone at once and is in no commit. Two OQ rows and the new evidence of OQ-186 wait for the lease.
 - binders: ers-predictability 28, 27, 6; sbierski-mghd 19, 19, 14; sbierski-schwarzschild 30, 30, 4
 - wave of 6 started: T-loc-quasilinear-equation, T-loc-quasilinear-frontier, T-loc-c0-timelike-curves, T-abs-ers-union-gh, T-abs-geroch-engine, T-abs-lorentz-modelfree-hoist
+
+## 2026-12-23 · wave of 6 · T-loc-c0-timelike-curves, T-loc-quasilinear-frontier, T-loc-quasilinear-equation, T-abs-ers-union-gh, T-abs-lorentz-modelfree-hoist, T-abs-geroch-engine
+- T-loc-c0-timelike-curves (layer 3): Sbierski 1507.00601 Defs 2.1, 2.2, 2.10, 2.13, 2.14, Remarks 2.3, 2.11, Props 2.6, 2.7, marked: the first closed rows of papers/sbierski-schwarzschild (9 of 30). For a continuous metric, piecewise C¹ and piecewise smooth timelike curves join the same points.
+- T-loc-quasilinear-frontier (layer 3): Step 2 of ERS Theorem 4.64 for g(u, du); 4.64 has two real inputs left, Proposition 4.63 and the slice restart.
+- T-loc-quasilinear-equation (layer 3): the equation (4.61), its data, its solutions, their causality; 4.79 and 4.80 with the printed notions, five named hypotheses left. The audit replaced a definition of GHD that was stricter than the paper's for equations that are not subluminal.
+- T-abs-ers-union-gh (layer 1): a union of globally hyperbolic developments with one Cauchy surface is globally hyperbolic, if the causality glues on it; 4.75 and 4.77 conclude global hyperbolicity without assuming the union causal.
+- T-abs-lorentz-modelfree-hoist (layer 1): four metric-free modules, to be deleted from lean-lorentz at the next pin.
+- T-abs-geroch-engine: written and audited, NOT graduated. /atlas-team's roadmap has the same move as needs-ruling (T-ett-geroch-engine-strict) and no DEC row answers it; needs-ruling here too, the author is asked.
+- OQ-188 (existence cited in ERS's rows) and OQ-189 (Theorem 2.6 as a terminal row) opened, once the lease of the registers was free.
+- closed statements: sbierski-mghd 7 of 19, sbierski-schwarzschild 9 of 30, ers-predictability 2 of 32
+- ladder: 474/474 pairs. gates: lean-causal ✓ (21032), lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
+- next: the pin of lean-lorentz; T-loc-quasilinear-slice, T-lor-linear-wave-uniqueness, T-loc-vacuum-definitions, T-abs-gluing-pre-planes, T-lad-record-cbg-restart
