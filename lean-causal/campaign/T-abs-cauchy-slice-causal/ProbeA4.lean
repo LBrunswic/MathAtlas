@@ -1,8 +1,7 @@
-import CausalScaffold.CauchySliceCausal
-import Causal.CBG.Geometry
+import Causal.CBG.GermGeometry
 open Causal Set TopologicalSpace Topology Lean
 
-/-! Probe: the A4 fields of `Causal.CBG.Geometry`, verbatim, from its A2 fields with `sing₀ = ∅`. -/
+/-! Probe: the A4 fields of `Causal.CBG.GermGeometry` (of `Geometry` until T-abs-cbg-restart-field), verbatim, from its A2 fields with `sing₀ = ∅`. -/
 
 universe u
 
@@ -80,10 +79,13 @@ theorem a2Regular_of_geometry (𝔊 : CBG.Geometry.{u})
   isCompact_Jplus_inter_Jminus s := 𝔊.isCompact_Jplus_inter_Jminus s
   isCompact_Jminus_inter_Jplus s := 𝔊.isCompact_Jminus_inter_Jplus s
 
-/-- The fields fit: replacing A4 in a geometry with `sing₀ = ∅` by the derived statements. -/
+/-- The fields fit: a geometry with `sing₀ = ∅` is a `GermGeometry`, with A3 from the restart and A4 the
+derived statements (as `Causal.CBG.Geometry.toGermGeometry`). -/
 noncomputable example (𝔊 : CBG.Geometry.{u})
-    (h0 : ∀ {M : Type u} [TopologicalSpace M] (s : 𝔊.Str M), 𝔊.sing s 0 = ∅) : CBG.Geometry.{u} :=
+    (h0 : ∀ {M : Type u} [TopologicalSpace M] (s : 𝔊.Str M), 𝔊.sing s 0 = ∅) : CBG.GermGeometry.{u} :=
   { 𝔊 with
+    germExt_future := 𝔊.germExt_future
+    germExt_past := 𝔊.germExt_past
     slice_future := slice_future_of_A2 (a2Regular_of_geometry 𝔊 h0)
     slice_past := slice_past_of_A2 (a2Regular_of_geometry 𝔊 h0) }
 

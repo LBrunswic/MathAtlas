@@ -57,10 +57,10 @@ in this package (DEC-134; the CBG geometry of `E₀` is `T-ett-cbg-e0`), so each
 ## SCOPE (disclosed)
 
 * Over the abstract geometry, `cor:ext_continue`, `cor:model_corresponding`, `prop:C_connexe`
-  (openness), `prop:Cauchy_non_max`, `prop:ppcm_Cauchy` and `theo:CBG` rest on the fields A3
-  (`germExt_*`, Sbierski Lemma 3.8) and A4 (`slice_*`), discharged off the BTZ locus by
-  `Geometry.ofLocalModelOfBTZ` and everywhere for the regular flat model (`flat_cbg`); at BTZ
-  points they are gx's open obligations. `lem:corresponding_K` uses A2 only.
+  (openness), `prop:Cauchy_non_max`, `prop:ppcm_Cauchy` and `theo:CBG` rest on the fields
+  `restart_*` (Sbierski Thm 3.6 at one point with (3.10); Lemma 3.8 for the morphisms follows, `CGHDData.exists_germ`),
+  derived from germs and slices off the BTZ locus by `Geometry.ofLocalModelOfBTZ` and everywhere for the regular flat
+  model (`flat_cbg`); at BTZ points these are gx's open obligations. `lem:corresponding_K` uses A2 only.
 * `prop:C_connexe`'s closedness is immediate for the literal `C` (the closure of the graph).
 * `prop:Cauchy_point_min` printed is true but empty (`ett_cauchy_point_min_literal`); the printed
   `prop:Cauchy_non_max` is false (`ett_cauchy_non_max_literal_false`, inhabited by `_flat`).
@@ -364,7 +364,7 @@ theorem ett_ext_continue [DecidableEq N₁.carrier] (X : CommonSubDev N₁ N₂)
   have := (X.cghdData hS).continuousWithinAt_update_of_corresponds (X.mem_C_iff.1 hpq)
   rwa [X.coe_U] at this
 
-/-- **`cor:ext_continue`, the germ form** (Sbierski Lemma 3.8, from A3): at `p ∈ ∂j₁(N)` with
+/-- **`cor:ext_continue`, the germ form** (Sbierski Lemma 3.8, from the restart): at `p ∈ ∂j₁(N)` with
 `(p, q) ∈ C`, `f` is the restriction of a structure morphism `φ` near `p` with `φ(p) = q`. -/
 theorem ett_ext_germ (X : CommonSubDev N₁ N₂) {p : N₁.carrier} {q : N₂.carrier}
     (hp : p ∈ frontier (range X.b)) (hpq : (p, q) ∈ Gluing.C X.b X.c) :

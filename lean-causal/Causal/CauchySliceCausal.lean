@@ -16,7 +16,7 @@ only, no model; no metric, curve length or geodesic in a statement). There is no
 proof of Theorem 3.6 of Sbierski, arXiv 1309.7591
 (`papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex:684–701`), and Step 5 of ERS 1802.03020,
 Theorem 4.64 (SCOPE, first item); and it gives the fields A4 `slice_future`, `slice_past` of
-`Causal.CBG.Geometry` when `sing₀ = ∅`.
+`Causal.CBG.GermGeometry` over a `Causal.CBG.Geometry` with `sing₀ = ∅`.
 
 > Also note that `U ∪ N` is globally hyperbolic with Cauchy hypersurface `ι(M̄)`
 > (Sbierski, `Maximal_GHD2.tex:699`)
@@ -32,8 +32,8 @@ with push-up and chronal neighbours; `S ⊆ U` a Cauchy surface of `M` and of th
    Cauchy surface `S`. Past form by `C.dual` (`exists_cauchy_slice_past`). Without the hypothesis
    on the slabs: `exists_cauchy_slice_future_of_isCauchySurface`, `…_past_of_isCauchySurface`.
 2. The same from `Z⁺(M) = M`, `Z⁻(M) = M` only (`…_of_stronglyTarentin`): this is what the A2 fields
-   of a `Geometry` with `sing₀ = ∅` give, and it yields its A4 fields
-   (`campaign/T-abs-cauchy-slice-causal/ProbeA4.lean`).
+   of a `Geometry` with `sing₀ = ∅` give, and it yields A4 there
+   (`Causal.CBG.Geometry.slice_future_of_sing_zero_eq_empty`, `Causal.CBG.GermGeometry`).
 3. The enlargement explicitly (`exists_sliceSup_future`): `U' = U ∪ (I⁻(q) ∩ I⁺(S))`, `q ≫ p` from
    Lemma 3.11 (`Causality.exists_lt_Jminus_compl_subset`).
 4. Two lemmas of independent use: `IsCauchySurfaceOn.of_causallyConvexIn` (T1, second countable: a
@@ -241,7 +241,7 @@ section Slice
 variable [T2Space M] [SecondCountableTopology M] {U : Opens M} {S : Set M} {p : M}
 
 /-- **The slice through a future boundary point, with the enlargement explicit** (Sbierski
-1309.7591, end of the proof of Thm 3.6; the field A4 `slice_future` of `Causal.CBG.Geometry`): the
+1309.7591, end of the proof of Thm 3.6; the field A4 `slice_future` of `Causal.CBG.GermGeometry`): the
 open set is `U ∪ (I⁻(q) ∩ I⁺(S))` for some `q ≫ p` given by Lemma 3.11
 (`exists_lt_Jminus_compl_subset`). It is causally convex in `M`, so it is globally hyperbolic and
 keeps the Cauchy surface `S` (`IsCauchySurfaceOn.of_causallyConvexIn`). -/
@@ -278,7 +278,7 @@ theorem exists_sliceSup_future (hG : C.GloballyHyperbolic) (hC : C.CausallyArcCo
     exact Or.inr (hq ⟨⟨by simpa using C.le_of_lt hxq, hxU⟩, Iplus_subset_Jplus hxS⟩)
 
 /-- **The slice through a future boundary point**, from `Z⁺(M) = M` and `Z⁻(M) = M`: the form that
-gives the field A4 of `Causal.CBG.Geometry` when `sing₀ = ∅` (its A2 fields `causallyArcConnected`,
+gives A4 over a `Causal.CBG.Geometry` with `sing₀ = ∅` (its A2 fields `causallyArcConnected`,
 `pushUp`, `stronglyTarentinFuture`, `stronglyTarentinPast`, `isCompact_Jplus_inter_Jminus` are the
 hypotheses). Tarentin is a
 consequence, and the global hyperbolicity of `U` is not needed. -/

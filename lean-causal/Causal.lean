@@ -155,6 +155,7 @@ import Causal.CBG.Injective
 import Causal.CBG.FamilyGluing
 import Causal.CBG.Bound
 import Causal.CBG.Corresponding
+import Causal.CBG.GermGeometry
 import Causal.CBG.Pgcd
 import Causal.CBG.NoCorresponding
 import Causal.CBG.Ppcm

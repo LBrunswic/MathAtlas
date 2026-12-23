@@ -71,8 +71,8 @@ property of the ladder. This file gives it a name and states the two forms again
   so the compact form's converse fails. The property is a hypothesis on the gluing datum, not on one
   causality; which ladder sort it takes is the keeper's (T-lad-gluing-nodes).
 * **Extension at corresponding points.** The evidence of T-lad-gluing-nodes
-  (`programme/roadmap.toml`) reads the property, in the CBG setting, as following from A3's
-  continuous extension. As topology it does not: on the exponential gluing `j₂ ∘ j₁⁻¹` extends
+  (`programme/roadmap.toml`) reads the property, in the CBG setting, as following from the
+  continuous extension of A3 (a theorem over every `Causal.CBG.Geometry`, `CGHDData.ext_continue`). As topology it does not: on the exponential gluing `j₂ ∘ j₁⁻¹` extends
   continuously across every point of `C` and the property fails at a point of `closure C \ C`
   (`expGluing_continuous_extension_witness`). What does give it is a continuous map near every
   point of `closure C` (`correspondingCompact_of_continuousOn`), so the closedness of `C` is again

@@ -9,8 +9,8 @@ ETT programme, layer 1 (`programme/roadmap.toml` T-abs-sbierski-prop-3-7). Cited
 (i) ⇒ (ii), the target, is proved in full (`sbierski_prop_3_7_i_imp_ii`); the label's
 (ii) ⇒ (iii), and the uniqueness through it, ask causal arc-connectedness (SCOPE). Imports
 `Causal.CorrespondingPoints` and `Causal.LocateExtension` only: no model, no `Causal.CBG.*`
-module, directly or transitively. **No A3**: nothing here uses `Causal.CBG.Geometry` or
-`germExt_*`, so these declarations may discharge A3 (Sbierski proves Lemma 3.8 = A3 from (ii)).
+module, directly or transitively. **No A3**: nothing here uses `Causal.CBG.Geometry`,
+so these declarations may discharge its restart, or A3 (Sbierski proves Lemma 3.8 from (ii), and Thm 3.6 from it).
 No `sorry`.
 
 > Let $U$ be a CGHD of $M$ and $M'$ with isometric embedding $\psi : U \subseteq M \to M'$.

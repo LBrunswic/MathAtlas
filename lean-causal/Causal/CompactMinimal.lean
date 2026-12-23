@@ -36,8 +36,8 @@ on `∂U ∩ J(Σ, p₀)`" of `docs/CBG-DESIGN.md` §3 step 4.
 ## SCOPE (disclosed)
 
 * Only the minimal-point step of Lemma 3.9 is here. The corresponding point and (3.10) are
-  `Causal.CBG.NoCorresponding`'s (`IsCorrPair.exists_corresponds_of_le`,
-  `CGHDData.exists_spacelike_corresponding`), and the open-set form of (3.10) on a closed set is
+  `IsCorrPair.exists_corresponds_of_le` (`Causal.CorrespondingSpacelike`) and
+  `CGHDData.exists_spacelike_corresponding` (`Causal.CBG.Corresponding`), and the open-set form of (3.10) on a closed set is
   `Causality.exists_spacelike_boundary_point` of `Causal.NestedCausalities` (ERS19 (4.85)).
 * Moved, not restated: both theorems keep their names and statements.
   `exists_minimal_of_isCompact_on` comes verbatim from `Causal.NestedCausalities`;

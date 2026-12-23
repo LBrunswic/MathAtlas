@@ -10,7 +10,7 @@ full names and statements, so that a layer-1 module may use it. This module impo
 `Causal.CauchyDiamond` and `Causal.Pushout` only: no model (`Causal.Minkowski`, `Causal.Static`,
 `Causal.SingularFlat`, `Causal.Flat.*`, `Causal.Model.*`, `Causal.Port.*`), directly or
 transitively, and no `Causal.CBG.*` module. `Causal.CBG.Corresponding` imports it and keeps the
-Level A (`CGHDData`, A2/A3 of a `CBG.Geometry`). **No label is marked** (DEC-60). Cited, unmarked:
+Level A (`CGHDData`, A2 and the restart of a `CBG.Geometry`). **No label is marked** (DEC-60). Cited, unmarked:
 `lem:corresponding_K` — `ETT.tex:2100`, `rem:non_separe_cas` — `ETT.tex:2016`, `lem:passe_pgcd` —
 `ETT.tex:2042`, `lem:Sigma_separe` — `ETT.tex:2062`, `cor:K_ordre_Sigma` — `ETT.tex:2082`,
 `prop:K_calcul` — `ETT.tex:1557`, `prop:K_densite_sing` — `ETT.tex:1634`; Sbierski 1309.7591
@@ -77,18 +77,18 @@ Def 3.5, Prop 3.7 (p. 15). No `sorry`.
 * **Moved, not rewritten** (T-abs-hoist-cbg-cores, 2026-11-21): the namespace `Causality` block
   and the sections `Core` and `Witness` of `Causal.CBG.Corresponding`, byte for byte. Nothing
   here uses `Causal.CBG.Geometry` or `Causal.CBG.CausalConvex`; every declaration here is A3-free
-  (Sbierski proves Lemma 3.8 = A3 from Prop 3.7 (ii), so these are the inputs that may be used to
-  discharge A3). `Causal.CBG.Corresponding` keeps the Level A: `CGHDData`, `kSide_future`/
+  (Sbierski proves Lemma 3.8 from Prop 3.7 (ii) and Thm 3.6 from it, so these are inputs that may be
+  used to discharge A3 or the restart). `Causal.CBG.Corresponding` keeps the Level A: `CGHDData`, `kSide_future`/
   `kSide_past` (the `KSide` fields from A2), `CGHDData.corresponding_K`, `ext_continue`,
-  `tendsto_comp` (Prop 3.7 i ⇒ ii, through A3), `correspondingSet`, `isOpen_correspondingSet`.
+  `tendsto_comp` (Prop 3.7 i ⇒ ii, through the restart), `correspondingSet`, `isOpen_correspondingSet`.
 * `Corresponds U ψ p q` is only the neighbourhood condition, so graph points `(p, ψ p)`,
   `p ∈ U`, satisfy it (`corresponds_iff_eq_of_mem`, `rem:non_separe_cas`); Sbierski's Def 3.5
   for two open embeddings, with both boundary memberships, is `Gluing.IsCorrespondingBoundaryPair`
   (`Causal.GluingHausdorff`, kb/0043). The theorems here ask `p ∈ ∂U`, `q ∈ ∂V` where they need
   them.
 * Prop 3.7's "timelike curves" are any filter (`corresponds_of_tendsto`), a strengthening of (iii).
-  Prop 3.7 (ii) is not here: Sbierski's own proof (timelike curves, strong causality) is not
-  formalized; the library's form is `Causal.CBG.CGHDData.tendsto_comp`, through A3.
+  Prop 3.7 (ii) is not here: Sbierski's own proof (timelike curves, strong causality) is in
+  `Causal.SbierskiProp37`; the form over a geometry is `Causal.CBG.CGHDData.tendsto_comp`, through the restart.
 * The paper's (ii) ⇒ (i) increasing sequence is replaced by a cluster point (no "an increasing
   bounded sequence converges" is needed); `rem:suite_croissante` is not used.
 * Joint satisfiability is witnessed twice: the timelike line (`Sing = ∅`, the regular fields) and

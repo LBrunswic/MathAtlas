@@ -363,3 +363,5 @@ rediscover. One fact per entry.
 | [0355](entries/0355-glue-hausdorff-only.md) | fact | CBG's glue field is asked of Hausdorff, preconnected glued spaces only |
 | [0356](entries/0356-compact-slabs-under-a-cauchy-surface.md) | pattern | Compact slabs under a Cauchy surface, and passing from an open set to its space |
 | [0357](entries/0357-cauchy-surface-of-a-convex-open-set.md) | pattern | A Cauchy surface of B is one of any open set causally convex in B that contains it |
+| [0358](entries/0358-the-restart-gives-the-germ-extension.md) | fact | CBG asks the restart; the germ extension A3 is a theorem, not usable to prove a model's restart |
+| [0359](entries/0359-weakening-a-structure-without-breaking-instances.md) | pattern | To weaken a structure's fields, keep the old ones in a structure extending it, the new ones as defaults |

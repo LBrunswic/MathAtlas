@@ -64,11 +64,11 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
 | famille analytique (b), `def:incompatibles` (`these.tex:3328–3332`, `3346–3353`) | ⚠ reading: carried as the `MapsTo` hypotheses of B2 (same model / fully regular target); derived at the instance (package 11) |
 | Liouville on the regular part (`prop:GX_liouville`) | ⚠ added: `LocalModel.localUnique_reg` (B2 on a fully regular component, values in a fully regular component) + `regularChart` — not a thesis definition; true for gx's `𝕄 ⊕ Σ_α 𝔼_α` and for `Minkowski d` |
 | manifolds Hausdorff, connected (`these.tex:1357`, `5729`) | ✓ `Dev` carriers `T2Space`, `ConnectedSpace`; ⚠ weakened: `glue` asks a structure on a glued space that is `T2Space` and `PreconnectedSpace`, not on every one. Time orientations do not glue on a non-Hausdorff space: with one global continuous timelike field in the structure, and morphisms that keep the cones only, two Minkowski planes glued along small discs `D_k → 0` by boosts of rapidity `k` carry no such field. A Hausdorff connected glued manifold of finite dimension with a C² Lorentzian metric is second countable (Geroch), and there a partition of unity gives the field. The field asking less, `cbg` covers more geometries |
-| second countable (`these.tex:1357`, `rem:CBG_manquant` (i)) | ✓ carried (gx review C2): `Dev` carriers `SecondCountableTopology`; the A2/B3 fields assume it, and since interface round 3 so do A3 (`germExt_*`: `M` and `N`) and A4 (`slice_*`: `M`); ⚠ added obligation `secondCountable_of_cauchy` (GH + SC Cauchy surface ⇒ SC), for `M̄` (package 10) |
+| second countable (`these.tex:1357`, `rem:CBG_manquant` (i)) | ✓ carried (gx review C2): `Dev` carriers `SecondCountableTopology`; the A2/B3 fields assume it, and so does the restart (`restart_*`: `M` and `N`); ⚠ added obligation `secondCountable_of_cauchy` (GH + SC Cauchy surface ⇒ SC), for `M̄` (package 10) |
 | the causal facts of `𝔼≥0`-manifolds (`defi:causal_E0`, `ETT.tex:1344`; `prop:K_calcul`, `prop:K_densite_sing`) | ⚠ weakened (DEC-197, DEC-311): Level A asks **only the consequences the CBG proofs consume**, each its own A2 field (`causallyArcConnected`, `tarentin`, `pushUp`, `stronglyTarentinFuture`, `stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense`), on globally hyperbolic `M`; the bundle `SingularFlatAxioms` (corrected, DEC-64: `Iplus_of_lt`) is not a hypothesis of CBG, it is Level B's field B3, from which `CBG/FromModel` derives them |
 | curves extend | ✓ no field (DEC-190): a theorem on T1, second countable spaces, `Causality.curvesExtend_of_t1_secondCountable` (`Causal.CurvesExtendSecondCountable`), used directly by the CBG proofs; the A2 and B3 fields `curvesExtend` are removed |
 | `M₀` globally hyperbolic (`theo:CBG`, `ETT.tex:1885`; `theo:Cauchy_ext`, `these.tex:6288`) | ⚠ strengthened: `cbg` (stated and proved in `CBG/Maximal`) also assumes a Cauchy surface `S` (the library's `GloballyHyperbolic`, `Causal/Properties.lean:144`, is causal + compact diamonds and gives none; without one no `Dev` exists); recoverable at the singular flat instance via `theo:geroch_sing` (`ETT.tex:1771`, DEC-18), never for an abstract `Geometry` |
-| Sbierski Lemma 3.8 (extension at corresponding points, Def 3.5) | A3 `germExt_future`/`germExt_past`: `MapClusterPt q (𝓝[U] p) ψ` is Def 3.5 |
+| Sbierski Thm 3.6 (a strictly larger CGHD, from a corresponding point with (3.10); `prop:Cauchy_non_max`, `ETT.tex:2178`) | ⚠ asked: the fields `restart_future`/`restart_past`, at one point with (3.10); `MapClusterPt q (𝓝[U] p) ψ` is Def 3.5. Lemma 3.8 (the former A3, `germExt_*`) and the slice (the former A4, `slice_*`) are not asked: Lemma 3.8 for the structure morphisms is a theorem (`CGHDData.exists_germ`, `CBG/Corresponding`), the slice is one where `sing₀ = ∅` (`CBG/GermGeometry`) |
 | "maximal" | DEC-59: `Dev.IsUniversal` (Sbierski); `Dev.IsETTMaximal` the ETT form, equivalent given `cbg` (`CBG/Maximal`) |
 | Sbierski Lemma 3.3 (`ψ` injective; « time function » on each GHD) | ✓ round 2 (1): `Geometry.timeFunction` (A2), `LocalModel.timeFunction` (B3): every GH admissible spacetime has a continuous function strictly increasing along `≤` (the body of `Causality.HasTimeFunction`, `Causal.CurvesExtend`); discharges the `hT` of `Pgcd`, `NoCorresponding`, `Ppcm` and `Geometry.HasTimeFunctions` of `Maximal` |
 | `cor:model_corresponding` (`ETT.tex:2158`), type of corresponding points | ⚠ added, read on `Y` (round 4 (3), gx-agreed): `LocalModel.typeAgreement`, at non-BTZ `y₀`, for pieces containing a chronological diamond with tip `y₀` |
@@ -103,15 +103,15 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
   of `localUnique_sing_adherent` is now the **diamond form with a regular tip**,
   `∃ O ∋ y₀, ∃ r ∈ O, r ∈ reg ∧ y₀ ≪_O r ∧ reg ∩ I⁺_O(y₀) ∩ I⁻_O(r) ⊆ U` (the vacuity above is
   gone: `r ∈ reg` excludes `r := y₀` and the line); the piece A3-past produces meets it
-  (`CBG/FromModel`, `diamond_clause_of_piece`). (B) `[SecondCountableTopology M]`
-  `[SecondCountableTopology N]` on `germExt_future`/`germExt_past`, `[SecondCountableTopology M]`
-  on `slice_future`/`slice_past` (and on `CBG/FromModel`'s `GermExtFuture`, … copies), so that A3/A4
-  are derivable from the B3 facts, which all assume it; consumers had it in scope
-  (`CGHDData.ext_continue` now asks it of `N`).
-  Level B → Level A (`Geometry.ofLocalModelOfBTZ`, `CBG/FromModel`) is package 11. A3 (`germExt_*`) and A4 (`slice_*`)
-  are stated in the CGHD setting of Sbierski Lemma 3.8 / Thm 3.6, in both time directions (no
-  duality, gx D-12(e)). The thesis extends only under `J(Σ,p) ∖ {p} ⊂ N`
-  (`prop:Cauchy_non_max`, `these.tex:6634–6640`); A3 asks it at every corresponding point.
+  (`CBG/FromModel`, `diamond_clause_of_piece`). (B) Second countability on A3 and A4.
+  Level B → Level A (`Geometry.ofLocalModelOfBTZ`, `CBG/FromModel`) is package 11.
+* **The restart in place of A3 and A4** (T-abs-cbg-restart-field, 2026-12-23). The four fields `germExt_*`, `slice_*` are
+  replaced by `restart_future`, `restart_past`, what the proof of `cbg` consumes (Sbierski Thm 3.6), in the CGHD setting,
+  in both time directions (no duality, gx D-12(e)). As the thesis, they ask an extension only under `J(Σ,p) ∖ {p} ⊂ N`
+  (`prop:Cauchy_non_max`, `these.tex:6634–6640`), which is (3.10) (`Causality.spacelike_iff`). `GermGeometry` has the
+  four old fields and derives the restart. The restart is not weaker than A3, which follows from it by a maximal
+  extension (`CGHDData.exists_germ`); what a model gains is the order of proof: local uniqueness on one slice, and no
+  germ at every corresponding point.
 * **Interface round 4 (design §6, gx-agreed 2026-11-02), applied to `LocalModel`.** (1)
   `[t2Y : T2Space Y]` (instance field). (2) The level-set B4 `slice_future`/`slice_past` of rounds
   1–3 is **deleted** and replaced by the cone-slice forms `coneSliceFuture` (off the BTZ locus) and
@@ -341,11 +341,12 @@ structure Geometry extends PreGeometry.{u} where
   secondCountable_of_cauchy : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
     (s : Str M), (causality s).GloballyHyperbolic → ∀ S : Set M, (causality s).IsCauchySurface S →
     SecondCountableTopology S → SecondCountableTopology M
-  /-- **A3, germ extension at a corresponding boundary point in the future of `Σ`** (Sbierski
-  Lemma 3.8; `cor:ext_continue`; the `K⁻` side at BTZ points). `U ⊆ M` is a common Cauchy
-  sub-development with injective morphism `ψ`, `q` corresponds to `p ∈ ∂U`. `M`, `N` second
-  countable (interface round 3: every B3 fact the derivation uses assumes it). §3.4. -/
-  germExt_future : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space M]
+  /-- **A3/A4, the restart at a future corresponding boundary point** (Sbierski Thm 3.6, `prop:Cauchy_non_max`):
+  `U ⊆ M` is a common Cauchy sub-development of `M` and `N` with injective morphism `ψ`, `q` corresponds
+  to `p ∈ ∂U`, and `J⁻(p) ∩ ∂U ∩ J⁺(Σ) = {p}` ((3.10), so `p ∈ J⁺(Σ)`). Then `ψ` extends to a morphism on
+  an open `U' > U`, globally hyperbolic with `Σ` still Cauchy. A model proves it by local uniqueness on a
+  slice inside `closure U`. `p ∈ U'` is not asked. §3.4 (`CGHDData.exists_extension`, its only use). -/
+  restart_future : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space M]
     [ConnectedSpace M] [SecondCountableTopology M] [T2Space N] [ConnectedSpace N]
     [SecondCountableTopology N] (s : Str M) (t : Str N) (U : Opens M)
     (ψ : M → N) (S : Set M) (h : IsMor s t U ψ), InjOn ψ U →
@@ -355,11 +356,14 @@ structure Geometry extends PreGeometry.{u} where
     S ⊆ U → (causality s).IsCauchySurface S → (causality s).IsCauchySurfaceOn U S →
     (causality t).IsCauchySurface (ψ '' S) →
     (causality t).IsCauchySurfaceOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) (ψ '' S) →
-    ∀ p : M, ∀ q : N, p ∈ frontier (U : Set M) → p ∈ (causality s).Jplus ⊤ S →
+    ∀ p : M, ∀ q : N, p ∈ frontier (U : Set M) →
+      (causality s).Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ (causality s).Jplus ⊤ S = {p} →
       MapClusterPt q (𝓝[(U : Set M)] p) ψ →
-      ∃ (O : Opens M) (φ : M → N), p ∈ O ∧ IsMor s t O φ ∧ φ p = q ∧ EqOn φ ψ (O ⊓ U : Opens M)
-  /-- **A3** in the past of `Σ` (the `K⁺` side; no time reversal). §3.4. -/
-  germExt_past : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space M]
+      ∃ (U' : Opens M) (ψ' : M → N), U < U' ∧ IsMor s t U' ψ' ∧ EqOn ψ' ψ U ∧
+        (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S
+  /-- **A3/A4, the restart** at a past corresponding boundary point, `J⁺(p) ∩ ∂U ∩ J⁻(Σ) = {p}` (no time
+  reversal). §3.4. -/
+  restart_past : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space M]
     [ConnectedSpace M] [SecondCountableTopology M] [T2Space N] [ConnectedSpace N]
     [SecondCountableTopology N] (s : Str M) (t : Str N) (U : Opens M)
     (ψ : M → N) (S : Set M) (h : IsMor s t U ψ), InjOn ψ U →
@@ -369,31 +373,34 @@ structure Geometry extends PreGeometry.{u} where
     S ⊆ U → (causality s).IsCauchySurface S → (causality s).IsCauchySurfaceOn U S →
     (causality t).IsCauchySurface (ψ '' S) →
     (causality t).IsCauchySurfaceOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) (ψ '' S) →
-    ∀ p : M, ∀ q : N, p ∈ frontier (U : Set M) → p ∈ (causality s).Jminus ⊤ S →
+    ∀ p : M, ∀ q : N, p ∈ frontier (U : Set M) →
+      (causality s).Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ (causality s).Jminus ⊤ S = {p} →
       MapClusterPt q (𝓝[(U : Set M)] p) ψ →
-      ∃ (O : Opens M) (φ : M → N), p ∈ O ∧ IsMor s t O φ ∧ φ p = q ∧ EqOn φ ψ (O ⊓ U : Opens M)
-  /-- **A4, a slice through a future boundary point** (Sbierski Thm 3.6: `τ_q`, Lemma 3.11):
-  if `J⁻(p) ∩ ∂U ∩ J⁺(Σ) = {p}` (Lemma 3.9), `U` enlarges inside any neighbourhood of `p` with
-  `Σ` still Cauchy. `M` second countable (interface round 3). §3.4 (Thm 3.6). -/
-  slice_future : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M) (U : Opens M) (S : Set M),
-    (causality s).GloballyHyperbolic →
-    (causality s).GloballyHyperbolicOn U → S ⊆ U → (causality s).IsCauchySurface S →
-    (causality s).IsCauchySurfaceOn U S → ∀ p : M, p ∈ frontier (U : Set M) →
-    p ∈ (causality s).Jplus ⊤ S →
-    (causality s).Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ (causality s).Jplus ⊤ S = {p} →
-    ∀ O : Opens M, p ∈ O → ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧
-      (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S
-  /-- **A4** through a past boundary point (no time reversal). §3.4. -/
-  slice_past : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
-    [SecondCountableTopology M] (s : Str M) (U : Opens M) (S : Set M),
-    (causality s).GloballyHyperbolic →
-    (causality s).GloballyHyperbolicOn U → S ⊆ U → (causality s).IsCauchySurface S →
-    (causality s).IsCauchySurfaceOn U S → ∀ p : M, p ∈ frontier (U : Set M) →
-    p ∈ (causality s).Jminus ⊤ S →
-    (causality s).Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ (causality s).Jminus ⊤ S = {p} →
-    ∀ O : Opens M, p ∈ O → ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧
-      (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S
+      ∃ (U' : Opens M) (ψ' : M → N), U < U' ∧ IsMor s t U' ψ' ∧ EqOn ψ' ψ U ∧
+        (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S
+
+/-- **Gluing a germ**, from the sheaf laws of the morphisms alone (restriction, locality, congruence;
+the form used before a `Geometry` exists, `CBG/GermGeometry`): a morphism `ψ` on `U` and a morphism `φ` on
+`O` agreeing on `O ∩ U` give, on any open `U' ⊆ U ∪ O`, the morphism `ψ` on `U`, `φ` off `U`. -/
+theorem PreGeometry.isMor_piecewise (𝔊 : PreGeometry.{u}) {M N : Type u} [TopologicalSpace M]
+    [TopologicalSpace N] {s : 𝔊.Str M} {t : 𝔊.Str N}
+    (hmono : ∀ {W W' : Opens M} {f : M → N}, 𝔊.IsMor s t W f → W' ≤ W → 𝔊.IsMor s t W' f)
+    (hloc : ∀ {W : Opens M} {f : M → N},
+      (∀ x ∈ W, ∃ V : Opens M, V ≤ W ∧ x ∈ V ∧ 𝔊.IsMor s t V f) → 𝔊.IsMor s t W f)
+    (hcongr : ∀ {W : Opens M} {f g : M → N}, 𝔊.IsMor s t W f → EqOn f g W → 𝔊.IsMor s t W g)
+    {U O U' : Opens M} {ψ φ : M → N} [DecidablePred (· ∈ (U : Set M))] (hψ : 𝔊.IsMor s t U ψ)
+    (hφ : 𝔊.IsMor s t O φ) (heq : EqOn φ ψ (O ⊓ U : Opens M)) (hU' : (U' : Set M) ⊆ U ∪ O) :
+    𝔊.IsMor s t U' ((U : Set M).piecewise ψ φ) := by
+  refine hloc fun x hx => ?_
+  by_cases hxU : x ∈ (U : Set M)
+  · exact ⟨U ⊓ U', inf_le_right, ⟨hxU, hx⟩, hcongr (hmono hψ inf_le_left)
+      fun y hy => (piecewise_eq_of_mem _ _ _ hy.1).symm⟩
+  · have hxO : x ∈ O := (hU' hx).resolve_left hxU
+    refine ⟨O ⊓ U', inf_le_right, ⟨hxO, hx⟩, hcongr (hmono hφ inf_le_left)
+      fun y hy => ?_⟩
+    by_cases hyU : y ∈ (U : Set M)
+    · rw [piecewise_eq_of_mem _ _ _ hyU]; exact heq ⟨hy.1, hyU⟩
+    · rw [piecewise_eq_of_notMem _ _ _ hyU]
 
 namespace Geometry
 

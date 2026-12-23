@@ -59,8 +59,10 @@ and the Hausdorff step of the proof of Thm 2.7 (p. 20).
   second half; `isClosed_setOf_corresponds_frontier` in ETT's `∂ × ∂`). Witnesses:
   `timelikeLine_spacelike_hypotheses` (Lemma 3.11), `timelikeLine_corrPair_hypotheses`
   (`exists_corresponds_of_le`, with a genuine corresponding pair).
-* **Level A** (`CGHDData`): `exists_spacelike_corresponding` / `_past` (**Lemma 3.9**, both time
-  directions), `exists_spacelike` (`prop:Cauchy_point_min`, unmarked; Sbierski's WLOG made explicit),
+* **Level A** (`CGHDData`): **in `CBG/Corresponding`** since T-abs-cbg-restart-field (same full names, `ext_continue`
+  being now derived from them), `exists_spacelike_corresponding` / `_past` (**Lemma 3.9**, both time
+  directions), `exists_spacelike` (`prop:Cauchy_point_min`, unmarked; Sbierski's WLOG made explicit), `exists_extension`
+  (**Thm 3.6**, local form: `U < U'`, `ψ'` a morphism on `U'` extending `ψ`, `S` Cauchy in the GH `U'`). Here:
   `exists_diamond_subset` (`prop:Cauchy_point_min` in ETT's words, from `C ∩ J⁺(S) ≠ ∅`),
   `exists_diamond_subset_of_nonempty` (**ETT's literal `prop:Cauchy_point_min`**, from `C ≠ ∅`,
   reading `J(Σ₁,p') = J⁺(Σ₁) ∩ J⁻(p')`), `exists_diamond_subset_past` / `exists_diamond_subset_symm`
@@ -68,8 +70,7 @@ and the Hausdorff step of the proof of Thm 2.7 (p. 20).
   `exists_lt_Jminus_compl_subset_of_cauchy` / `exists_lt_Jplus_compl_subset_past` (**Lemma 3.11**
   on admissible spacetimes),
   `correspondingExt` + `exists_isMor_eqOn_correspondingExt` (**Lemma 3.8, second half**: `ψ`
-  extends to `U ∪ C`, locally a structure morphism), `exists_extension` (**Thm 3.6**, local form:
-  `U < U'`, `ψ'` a morphism on `U'` extending `ψ`, `S` Cauchy in the GH `U'`),
+  extends to `U ∪ C`, locally a structure morphism),
   `t2Space_gluing_iff` (the gluing `(M ⊔ N)/U` is Hausdorff **iff** `C = ∅`).
 * **Developments** (`IsCGHD`, package 4): `IsCGHD.cghdData`, `IsCGHD.exists_lt` (**Thm 3.6**:
   a strictly larger common Cauchy development), `correspondingSet_mcghd_eq_empty` (**Thm 3.13**),
@@ -80,7 +81,7 @@ and the Hausdorff step of the proof of Thm 2.7 (p. 20).
 
 | paper | here |
 |---|---|
-| Lemma 3.9: `U` a CGHD, `C ∩ J⁺(ι(M)) ≠ ∅` | ✓ `CGHDData` (package 5's A3 setting) + `p₀ ∈ C ∩ J⁺(S)`; past twin `_past` (`J⁻`, `K⁺`; R4, no duality of A2) |
+| Lemma 3.9: `U` a CGHD, `C ∩ J⁺(ι(M)) ≠ ∅` | ✓ `CGHDData` (package 5's setting) + `p₀ ∈ C ∩ J⁺(S)`; past twin `_past` (`J⁻`, `K⁺`; R4, no duality of A2) |
 | Lemma 3.9's proof: null geodesics in `∂U`, `C` open and closed along them, Lemma 3.8's embedding | ⚠ replaced: a `≤`-minimal point of the compact `∂U ∩ J⁺(Σ) ∩ J⁻(p₀)` (A2 `isCompact_*`, Zorn) and the `K⁻` cluster argument of package 5 (`exists_corresponds_of_le`; `Geometry.K_monotone`). No geodesic, no time function, no openness of `C` |
 | design §3 step 4: "Lemma 3.9 via a Geroch time minimised on `∂U ∩ J(Σ, p₀)`" | ⚠ replaced: `≤`-minimal point (Zorn; `J⁻(x)` closed, causal). A time function is now an interface field (`Geometry.timeFunction`, round 2), but minimality needs none |
 | Lemma 3.11: `U` a GHD, `M ⊇ U`, `p ∈ ∂U` with (3.10), `W` an open neighbourhood | ✓ `W ∈ 𝓝 p` (any neighbourhood, ⚠ weakened); model-free: `p ∈ Z⁺`, `J^±(x)` closed, `J⁻(p) ⊆ closure K⁻(p)`, `lem:Sigma_separe`'s clause, compact `J⁺(S) ∩ J⁻(x)`, `U` causally convex (all derived from A2 at Level A); only `⊆` of (3.10) used |
@@ -88,7 +89,7 @@ and the Hausdorff step of the proof of Thm 2.7 (p. 20).
 | Lemma 3.11, past side | ⚠ strengthened: `p ∉ sing₀` (`exists_lt_Jplus_compl_subset_past`): at a BTZ point `I⁻(p) = ∅`, so the conclusion `q ∈ I⁻(p)` is unsatisfiable there; without `p ∉ sing₀` the lemma would say no BTZ point satisfies its hypotheses (not settled here); finding (R4) |
 | Thm 3.6: `M`, `M'` GHDs, `U` a CGHD, corresponding points exist | ✓ `IsCGHD N₁ N₂ W f`, `C ≠ ∅` (any time side: `mem_Jplus_union_Jminus_of_isCauchySurface`) |
 | Thm 3.6: `ψ` an isometric **embedding** | ✓ derived, not carried: Pgcd's `IsCGHD` asks a morphism only, and injectivity is Lemma 3.3 (`IsCGHD.injOn`, from the interface field `Geometry.timeFunction`, round 2), used inside `IsCGHD.cghdData` |
-| Thm 3.6's proof: `τ_q`, the hyperboloid `S`, Theorem 2.6 (local uniqueness), Lemma 3.1 continuity | ⚠ replaced by the interface: A4 (`slice_future` / `slice_past`, Sbierski (3.12) + Lemma 3.11) and A3 (`germExt_*`, Lemma 3.8, via `CGHDData.ext_continue`); Sbierski's "convex neighbourhood `V` with `V ∩ ∂U ⊆ C`" is not needed (one germ `φ` on `O ∋ p`, `U' ⊆ U ∪ O`) |
+| Thm 3.6's proof: `τ_q`, the hyperboloid `S`, Theorem 2.6 (local uniqueness), Lemma 3.1 continuity | ⚠ asked of the geometry: the fields `restart_future` / `restart_past` are the extension at one point with (3.10). A model proves them as Sbierski does, or from a germ and a slice (`PreGeometry.restart_future_of_germExt_of_slice`, `CBG/GermGeometry`) |
 | Thm 3.6: "strictly larger", "a CGHD" | ✓ `W < W'`, `IsCGHD N₁ N₂ W' f'`, `f' = f` on `W`; injectivity of `f'` (Sbierski's "isometric embedding") is not in the conclusion — package 4's `IsCGHD` does not ask it — but follows from it by `IsCGHD.injOn` (no hypothesis) |
 | Thm 3.13: `U` the MCGHD | ✓ `mcghdOpens`, `mcghdMap` (package 4); its injectivity derived (`IsCGHD.injOn`, `Geometry.timeFunction`), no hypothesis |
 | `prop:Cauchy_point_min`: `C ≠ ∅` | ✓ under either reading of `J_{M_1}(\Sigma_1,p')` (ETT defines `J_M(Σ,p)` only for `p ∈ J⁺(Σ)`; question reported): `J⁺(Σ₁) ∩ J⁻(p')` — `exists_diamond_subset_of_nonempty` (future case by Lemma 3.9 + `spacelike_iff`; past case vacuous under this reading: `J⁺(Σ₁) ∩ J⁻(p₀) ⊆ U` by causal convexity); time-symmetric `J⁻(Σ₁) ∩ J⁺(p')` at past points — `exists_diamond_subset_symm` / `_past` (not vacuous); `exists_spacelike` (the time-oriented (3.10), future or past — what `prop:Cauchy_non_max`'s past-side slice needs) |
@@ -102,17 +103,16 @@ and the Hausdorff step of the proof of Thm 2.7 (p. 20).
 
 ## SCOPE (disclosed)
 
-* **No `Geometry` field is asked for this package alone, and no hypothesis is carried.** Lemma 3.9
+* **No hypothesis is carried.** Lemma 3.9
   uses only A2 (`isCompact_*`, and the `K`-calculus of the A2 fields, `kSide_*` and
-  `Geometry.K_monotone`) and A3 (through package 5's `CGHDData`, whose `isCorrPair` asks
-  `ψ` injective); Thm 3.6 adds A4. The injectivity of `f` (resp. of `mcghdMap`), carried as a
+  `Geometry.K_monotone`; package 5's `isCorrPair` asks `ψ` injective); Thm 3.6 adds the fields `restart_*`. The injectivity of `f` (resp. of `mcghdMap`), carried as a
   hypothesis `InjOn` before interface round 2, is now derived (`IsCGHD.injOn`, Lemma 3.3, from
   the field `Geometry.timeFunction`); the `_of_timeFunction` variants of Thm 3.13 and of the
   Hausdorff gluing, which took a time function on `N₁` instead, are deleted as redundant (no user).
-* Thm 3.6 is proved **from A4**, which is Sbierski's slice step (`τ_q`, (3.12), Lemma 3.11, the
-  Gauss lemma, Theorem 2.6) taken as an axiom of the geometry (design §2); Lemma 3.11 is proved
-  here independently (model-free and Level A) so that whoever discharges A4 at the instance
-  (packages 11, 12) has it. It is not used by `exists_extension`, A4 consuming it internally.
+* Thm 3.6 is proved **from the restart**, which is Sbierski's slice step (`τ_q`, (3.12), Lemma 3.11, the
+  Gauss lemma, Theorem 2.6) at one point with (3.10), taken as a field of the geometry; the causal content is Lemma 3.9.
+  Lemma 3.11 is proved here independently (model-free and Level A) so that whoever discharges the restart at an
+  instance has it. It is not used by `exists_extension`.
 * Lemma 3.9's conclusion is Sbierski's (3.10). ETT's form (`prop:Cauchy_point_min`) depends on
   how `J_{M_1}(\Sigma_1,p')` (`ETT.tex:2272`) is read at a past point: ETT defines `J_M(Σ, p)` only
   for `p ∈ J⁺(Σ)` (`lem:image_diamant`, `ETT.tex:2024–2027`), so this is an **ambiguity, reported
@@ -159,17 +159,9 @@ the morphism `ψ` on `U`, `φ` off `U` (locality of morphisms). -/
 theorem isMor_piecewise {s : 𝔊.Str M} {t : 𝔊.Str N} {U O U' : Opens M} {ψ φ : M → N}
     [DecidablePred (· ∈ (U : Set M))] (hψ : 𝔊.IsMor s t U ψ) (hφ : 𝔊.IsMor s t O φ)
     (heq : EqOn φ ψ (O ⊓ U : Opens M)) (hU' : (U' : Set M) ⊆ U ∪ O) :
-    𝔊.IsMor s t U' ((U : Set M).piecewise ψ φ) := by
-  refine 𝔊.isMor_of_locally fun x hx => ?_
-  by_cases hxU : x ∈ (U : Set M)
-  · exact ⟨U ⊓ U', inf_le_right, ⟨hxU, hx⟩, 𝔊.isMor_congr (𝔊.isMor_mono hψ inf_le_left)
-      fun y hy => (piecewise_eq_of_mem _ _ _ hy.1).symm⟩
-  · have hxO : x ∈ O := (hU' hx).resolve_left hxU
-    refine ⟨O ⊓ U', inf_le_right, ⟨hxO, hx⟩, 𝔊.isMor_congr (𝔊.isMor_mono hφ inf_le_left)
-      fun y hy => ?_⟩
-    by_cases hyU : y ∈ (U : Set M)
-    · rw [piecewise_eq_of_mem _ _ _ hyU]; exact heq ⟨hy.1, hyU⟩
-    · rw [piecewise_eq_of_notMem _ _ _ hyU]
+    𝔊.IsMor s t U' ((U : Set M).piecewise ψ φ) :=
+  PreGeometry.isMor_piecewise 𝔊.toPreGeometry 𝔊.isMor_mono 𝔊.isMor_of_locally 𝔊.isMor_congr
+    hψ hφ heq hU'
 
 variable {𝔊} {s : 𝔊.Str M} {t : 𝔊.Str N} {U : Opens M} {ψ : M → N} {S : Set M}
 
@@ -199,7 +191,7 @@ namespace CGHDData
 
 /-- **Sbierski Lemma 3.8, second half** ("`ψ` extends smoothly to `ψ : U ∪ C → M′`"), local
 form: `ψ̂ = correspondingExt` is `ψ` on `U`, and near every `p ∈ C` it is the restriction to
-`U ∪ C` of a structure morphism `φ` (A3's germ: `φ` is continuous, so `φ p'` corresponds to every
+`U ∪ C` of a structure morphism `φ` (`exists_germ`: `φ` is continuous, so `φ p'` corresponds to every
 `p' ∈ O ∩ ∂U`, and corresponding points are unique). -/
 theorem exists_isMor_eqOn_correspondingExt (h : CGHDData 𝔊 s t U ψ S) {p : M}
     (hp : p ∈ correspondingSet (U : Set M) ψ) :
@@ -220,89 +212,6 @@ theorem exists_isMor_eqOn_correspondingExt (h : CGHDData 𝔊 s t U ψ S) {p : M
       exact heq ⟨hy.2, hy.1⟩
     exact h.eq_of_corresponds hxC.1 (corresponds_iff_mapClusterPt.2 ht.mapClusterPt)
       (corresponds_correspondingExt hxC)
-
-/-- **Sbierski Lemma 3.9** (future side, `ETT.tex:2270` `prop:Cauchy_point_min`): if
-`p₀ ∈ C ∩ J⁺(S)`, some `p ∈ C` has `J⁻(p) ∩ ∂U ∩ J⁺(S) = {p}` (3.10). `p` is a `≤`-minimal
-point of the compact `J⁺(S) ∩ J⁻(p₀) ∩ ∂U` (A2, `exists_minimal_of_isCompact`); it corresponds
-to some point by `exists_corresponds_of_le` (`K⁻(p) ⊆ K⁻(p₀)`, `Geometry.K_monotone`). -/
-theorem exists_spacelike_corresponding (h : CGHDData 𝔊 s t U ψ S) {p₀ : M}
-    (hp₀ : p₀ ∈ correspondingSet (U : Set M) ψ) (hp₀S : p₀ ∈ (𝔊.causality s).Jplus ⊤ S) :
-    ∃ p ∈ correspondingSet (U : Set M) ψ,
-      (𝔊.causality s).Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ (𝔊.causality s).Jplus ⊤ S = {p} := by
-  haveI : Nonempty M := ⟨p₀⟩
-  obtain ⟨hp₀f, q₀, hc₀⟩ := hp₀
-  have kM := kSide_future s h.gh h.cauchy
-  have kN := kSide_future t h.gh' h.cauchy'
-  have hK : IsCompact (((𝔊.causality s).Jplus ⊤ S ∩ (𝔊.causality s).Jminus ⊤ {p₀}) ∩
-      frontier (U : Set M)) :=
-    (𝔊.isCompact_Jplus_inter_Jminus s h.gh S h.cauchy p₀).inter_right isClosed_frontier
-  obtain ⟨p, hpK, hmin⟩ := Causality.exists_minimal_of_isCompact h.gh.1 kM.isClosed_Jminus hK
-    ⟨p₀, ⟨hp₀S, by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := p₀) trivial⟩, hp₀f⟩
-  have hpp₀ : (𝔊.causality s).le ⊤ p p₀ := by simpa using hpK.1.2
-  have hpnU : p ∉ (U : Set M) := by
-    have := hpK.2; rw [U.isOpen.frontier_eq] at this; exact this.2
-  obtain ⟨q', -, hc'⟩ := h.isCorrPair.exists_corresponds_of_le h.causallyConvexIn h.subset hpK.2
-    (kM.separates p ⟨hpK.1.1, fun hm => hpnU (h.subset hm)⟩)
-    (kM.dense p (by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := p) trivial))
-    (𝔊.K_monotone s h.gh hpp₀).1 kN.isClosed_Jplus (kN.isCompact q₀) hc₀
-  refine ⟨p, ⟨hpK.2, q', hc'⟩, ?_⟩
-  ext x
-  constructor
-  · rintro ⟨⟨hxp, hxf⟩, hxS⟩
-    have hxp' : (𝔊.causality s).le ⊤ x p := by simpa using hxp
-    exact hmin x ⟨⟨hxS, by simpa using (𝔊.causality s).le_trans hxp' hpp₀⟩, hxf⟩ hxp'
-  · rintro rfl
-    exact ⟨⟨by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := x) trivial, hpK.2⟩, hpK.1.1⟩
-
-/-- **Sbierski Lemma 3.9, past side** (no time reversal of A2, R4: the past `K`-calculus
-is `K⁺ = I⁺` everywhere, `kSide_past`): if `p₀ ∈ C ∩ J⁻(S)`, some `p ∈ C` has
-`J⁺(p) ∩ ∂U ∩ J⁻(S) = {p}`. -/
-theorem exists_spacelike_corresponding_past (h : CGHDData 𝔊 s t U ψ S) {p₀ : M}
-    (hp₀ : p₀ ∈ correspondingSet (U : Set M) ψ) (hp₀S : p₀ ∈ (𝔊.causality s).Jminus ⊤ S) :
-    ∃ p ∈ correspondingSet (U : Set M) ψ,
-      (𝔊.causality s).Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ (𝔊.causality s).Jminus ⊤ S = {p} := by
-  haveI : Nonempty M := ⟨p₀⟩
-  obtain ⟨hp₀f, q₀, hc₀⟩ := hp₀
-  have kM := kSide_past s h.gh h.cauchy
-  have kN := kSide_past t h.gh' h.cauchy'
-  have hK : IsCompact (((𝔊.causality s).Jminus ⊤ S ∩ (𝔊.causality s).Jplus ⊤ {p₀}) ∩
-      frontier (U : Set M)) :=
-    (𝔊.isCompact_Jminus_inter_Jplus s h.gh S h.cauchy p₀).inter_right isClosed_frontier
-  obtain ⟨p, hpK, hmin⟩ := Causality.exists_minimal_of_isCompact (C := (𝔊.causality s).dual)
-    (Causality.dual_isCausal.2 h.gh.1) kM.isClosed_Jminus hK
-    ⟨p₀, ⟨hp₀S, by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := p₀) trivial⟩, hp₀f⟩
-  have hp₀p : (𝔊.causality s).le ⊤ p₀ p := by simpa using hpK.1.2
-  have hpnU : p ∉ (U : Set M) := by
-    have := hpK.2; rw [U.isOpen.frontier_eq] at this; exact this.2
-  obtain ⟨q', -, hc'⟩ := h.isCorrPair.dual.exists_corresponds_of_le
-    (Causality.dual_causallyConvexIn.2 h.causallyConvexIn) h.subset hpK.2
-    (kM.separates p ⟨hpK.1.1, fun hm => hpnU (h.subset hm)⟩)
-    (kM.dense p (by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := p) trivial))
-    (𝔊.K_monotone s h.gh hp₀p).2 kN.isClosed_Jplus (kN.isCompact q₀) hc₀
-  refine ⟨p, ⟨hpK.2, q', hc'⟩, ?_⟩
-  ext x
-  constructor
-  · rintro ⟨⟨hxp, hxf⟩, hxS⟩
-    have hxp' : (𝔊.causality s).le ⊤ p x := by simpa using hxp
-    exact hmin x ⟨⟨hxS, by simpa using (𝔊.causality s).le_trans hp₀p hxp'⟩, hxf⟩
-      (by simpa using hxp')
-  · rintro rfl
-    exact ⟨⟨by simpa using (𝔊.causality s).le_refl (U := ⊤) (x := x) trivial, hpK.2⟩, hpK.1.1⟩
-
-/-- `prop:Cauchy_point_min` (`ETT.tex:2270`, unmarked) **= Sbierski Lemma 3.9 with its WLOG made
-explicit**: if `C ≠ ∅`, some `p ∈ C` satisfies (3.10) in the future or in the past of `S`. -/
-theorem exists_spacelike (h : CGHDData 𝔊 s t U ψ S)
-    (hC : (correspondingSet (U : Set M) ψ).Nonempty) :
-    ∃ p ∈ correspondingSet (U : Set M) ψ,
-      (𝔊.causality s).Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ (𝔊.causality s).Jplus ⊤ S = {p} ∨
-      (𝔊.causality s).Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ (𝔊.causality s).Jminus ⊤ S = {p} := by
-  obtain ⟨p₀, hp₀⟩ := hC
-  rcases Causality.mem_Jplus_union_Jminus_of_isCauchySurface (Causality.curvesExtend_of_t1_secondCountable _)
-    h.cauchy p₀ with hp₀S | hp₀S
-  · obtain ⟨p, hp, e⟩ := h.exists_spacelike_corresponding hp₀ hp₀S
-    exact ⟨p, hp, Or.inl e⟩
-  · obtain ⟨p, hp, e⟩ := h.exists_spacelike_corresponding_past hp₀ hp₀S
-    exact ⟨p, hp, Or.inr e⟩
 
 /-- `prop:Cauchy_point_min` **in ETT's words** (unmarked; future side, `ETT.tex:2270–2273`): if
 `C ∩ J⁺(S) ≠ ∅`, some `p ∈ C` has `J(S, p) ∖ {p} = J⁺(S) ∩ J⁻(p) ∖ {p} ⊆ U`
@@ -384,37 +293,6 @@ theorem exists_diamond_subset_symm (h : CGHDData 𝔊 s t U ψ S)
     exact ⟨p, hp, Or.inr ⟨hpS, (Causality.spacelike_iff (C := (𝔊.causality s).dual)
       (Causality.dual_causallyConvexIn.2 h.causallyConvexIn) h.subset (kM.dense p)
       kM.separates hp.1).1 e.subset⟩⟩
-
-/-- **Sbierski Theorem 3.6, local form** (`prop:Cauchy_non_max`, `ETT.tex:2178`): if `U` has a
-corresponding boundary point, then `U` enlarges to an open `U' > U` carrying a structure morphism
-`ψ'` that extends `ψ`, globally hyperbolic with `S` as Cauchy surface. Lemma 3.9 gives `p ∈ C`
-with (3.10) (future or past), A3 a germ `φ` of `ψ` at `p` (`ext_continue`), A4 the slice
-(`slice_future`/`slice_past`, Sbierski's `τ_q`) inside the germ's domain; `ψ'` is `ψ` on `U`, `φ`
-off `U` (`isMor_piecewise`). -/
-theorem exists_extension (h : CGHDData 𝔊 s t U ψ S)
-    (hC : (correspondingSet (U : Set M) ψ).Nonempty) :
-    ∃ (U' : Opens M) (ψ' : M → N), U < U' ∧ 𝔊.IsMor s t U' ψ' ∧ EqOn ψ' ψ U ∧
-      (𝔊.causality s).GloballyHyperbolicOn U' ∧ (𝔊.causality s).IsCauchySurfaceOn U' S := by
-  classical
-  obtain ⟨p, hp, e | e⟩ := h.exists_spacelike hC
-  · obtain ⟨q, hc⟩ := hp.2
-    obtain ⟨O, φ, hpO, hφ, -, heq, -⟩ := h.ext_continue hp.1 hc
-    have hpS : p ∈ (𝔊.causality s).Jplus ⊤ S := by
-      have : p ∈ ({p} : Set M) := rfl
-      rw [← e] at this; exact this.2
-    obtain ⟨U', hUU', hU'sub, hgh, hcy⟩ := 𝔊.slice_future s U S h.gh h.ghOn h.subset h.cauchy
-      h.cauchyOn p hp.1 hpS e O hpO
-    exact ⟨U', (U : Set M).piecewise ψ φ, hUU', isMor_piecewise 𝔊 h.isMor hφ heq hU'sub,
-      fun x hx => piecewise_eq_of_mem _ _ _ hx, hgh, hcy⟩
-  · obtain ⟨q, hc⟩ := hp.2
-    obtain ⟨O, φ, hpO, hφ, -, heq, -⟩ := h.ext_continue hp.1 hc
-    have hpS : p ∈ (𝔊.causality s).Jminus ⊤ S := by
-      have : p ∈ ({p} : Set M) := rfl
-      rw [← e] at this; exact this.2
-    obtain ⟨U', hUU', hU'sub, hgh, hcy⟩ := 𝔊.slice_past s U S h.gh h.ghOn h.subset h.cauchy
-      h.cauchyOn p hp.1 hpS e O hpO
-    exact ⟨U', (U : Set M).piecewise ψ φ, hUU', isMor_piecewise 𝔊 h.isMor hφ heq hU'sub,
-      fun x hx => piecewise_eq_of_mem _ _ _ hx, hgh, hcy⟩
 
 /-- **The gluing `(M ⊔ N)/U` is Hausdorff iff `U` has no corresponding boundary points**
 (`rem:non_separe_cas`, `ETT.tex:2016`; Sbierski, proof of Thm 2.7, p. 20): by

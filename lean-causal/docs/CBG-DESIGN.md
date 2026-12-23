@@ -49,22 +49,30 @@ structure Geometry where
   glue : FamilyGlueData → (compatible) → Str glued   -- Hausdorff, preconnected glued spaces only (2026-12-23)
   rigid : IsConnected V → IsMor s t V f → IsMor s t V g → O ≤ V → O.Nonempty → EqOn f g O → EqOn f g V   -- A1
   axioms : SingularFlatAxioms (causality s) (sing s); curvesExtend; sigmaCompact          -- A2
-  germExt : …  -- A3, Sbierski Lemma 3.8 / cor:ext_continue, K⁻ AND K⁺ versions (no duality)
-  slice : …    -- A4, local spacelike slice through a boundary point, both time directions
+  restart : …  -- Sbierski Thm 3.6 at a corresponding boundary point with (3.10), both time directions
+-- A3 (germExt, Lemma 3.8 / cor:ext_continue) and A4 (slice) are fields of GermGeometry, not of Geometry
 ```
+**The restart since T-abs-cbg-restart-field (2026-12-23).** `Geometry` asked A3 (`germExt_*`) and A4 (`slice_*`);
+it asks `restart_future` and `restart_past`: at `p ∈ ∂U` corresponding to some `q`, with `J⁻(p) ∩ ∂U ∩ J⁺(Σ) = {p}`
+(resp. the past form), `ψ` extends to a morphism on an open `U' > U`, globally hyperbolic with `Σ` Cauchy.
+`GermGeometry` extends `Geometry` with the four old fields and derives the restart, so a model with A3 and A4
+(flat, E₀) is written as before. Over every `Geometry` A3 is a theorem (`CGHDData.exists_germ`, by a maximal
+extension), and A4 is one where `sing₀ = ∅`. A smooth vacuum model proves the restart by local uniqueness on a
+slice, and may not use A3 for it. Later mentions of A3 and A4 as fields of `Geometry` are history.
+
 **A2 since T-abs-hoist-cbg-geometry (2026-12-23; DEC-197, DEC-311, DEC-190).** The line `axioms`
 above, and every later mention of A2's `SingularFlatAxioms` or `curvesExtend`, is history. A2 is now
 the facts the proofs consume: `causallyArcConnected`, `tarentin`, `pushUp`, `stronglyTarentinFuture`,
 `stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense` (`Causal.CBG.SingularPast`), beside
 the older fields. A model derives them from `SingularFlatAxioms` (`Causal.CBG.FromModel`).
 
-Hausdorffness of the glued space is a THEOREM (Sbierski Thm 3.13, from A1–A4; topological half:
+Hausdorffness of the glued space is a THEOREM (Sbierski Thm 3.13, from A1, A2 and the restart; topological half:
 `Gluing.t2Space_iff_Cdist_eq_empty`, `C_eq_closure`). **Level B (local model, gx discharges):**
 model Y (Minkowski ⊕ Σ_α E_α), `G : StructureGroupoid Y`, admissible = `ChartedSpace Y M`,
 `HasGroupoid M G`, T2, connected; `IsMor` = `LiftProp (G.IsLocalStructomorphWithinAt)`; (B1) G rigid on
 connected opens; (B2) local uniqueness (B21 `prop:isom` + `lem:liouville`); (B3) causal facts on Y;
 (B4) slices on Y (cone-slice form since round 4, §6). `Geometry.ofLocalModel : Level B → Level A` (round 4: `ofLocalModelOfBTZ`). **No time reversal:** the time
-reverse of an E₀-manifold is not one (gx D-12(e)): A3/A4 stated in both directions.
+reverse of an E₀-manifold is not one (gx D-12(e)): the restart, A3 and A4 are stated in both directions.
 
 ## 3. Sbierski's order on the API
 1. Rigidity + connectedness (Cor 3.2, `lem:C_ext_connexe`), re-routed via `CurvesExtend` +
@@ -73,8 +81,9 @@ reverse of an E₀-manifold is not one (gx D-12(e)): A3/A4 stated in both direct
 3. MCGHD as the union (Thm 3.4, `prop:Cauchy_pgcd`): reuse `IsPgcdCandidate`, `pgcdOpens`, `pgcdMap`,
    with `IsRigidFor IsMor`; new: a Cauchy inclusion into a causal T2 spacetime with CurvesExtend is
    causally convex; union of Cauchy inclusions is a Cauchy inclusion (closes ETT gap 2).
-4. No corresponding boundary points (Prop 3.7 = `lem:corresponding_K` with K⁻; Lemma 3.8 = A3;
-   Lemma 3.9 via a Geroch time minimised on ∂U ∩ J(Σ, p₀); Thm 3.6 = A4 + A3; T2 of the gluing).
+4. No corresponding boundary points (Prop 3.7 = `lem:corresponding_K` with K⁻; Lemma 3.9 by a `≤`-minimal
+   point of ∂U ∩ J(Σ, p₀); Thm 3.6 = Lemma 3.9 + the restart; Lemma 3.8 for the morphisms, A3, follows; T2 of
+   the gluing).
 5. Two developments embed in a common one (Thm 2.7, `prop:ppcm_Cauchy`): structure by `glue`,
    causality by `Gluing.causality`/`CompatibleAlong`, GH directly (causal convexity of each ιᵢ(Mᵢ)).
 6. Size bound: SC + T0 ↪ `Set ℕ`; `SmallDev M₀ : Type`.
@@ -198,3 +207,6 @@ points; R4 no duality; R5 the ruling on "maximal".
   τ + r, Cauchy in its domain of dependence N ∋ y). gx's BARBOT-INTERFACE note had the direction
   reversed and is corrected. gx's E₀ obligations: GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ of
   `Geometry.ofLocalModelOfBTZ`.
+- **The restart (T-abs-cbg-restart-field, 2026-12-23): APPLIED.** §2's note. `Geometry.ofLocalModel*` keep names and
+  types; `GermGeometry.ofLocalModel*` give the stronger structure. At the next bump lean-gx's
+  `TGeometry.ofLocalModelOfGermSlice` returns a `GermGeometry`.

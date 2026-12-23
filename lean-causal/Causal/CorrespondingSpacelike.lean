@@ -7,8 +7,8 @@ ETT layer (`programme/roadmap.toml` T-abs-hoist-cbg-cores; no paper label): the 
 `Causal.CBG.NoCorresponding` (package 6, `docs/CBG-DESIGN.md` §3 step 4), moved here verbatim,
 same full names and statements, so that a layer-1 module may use it. This module imports
 `Causal.CorrespondingPoints` only: no model, directly or transitively, and no `Causal.CBG.*`
-module. `Causal.CBG.NoCorresponding` imports it and keeps the Level A and the developments
-(`CGHDData`, `IsCGHD`: Lemma 3.9 itself, Lemma 3.8's second half, Thm 3.6, Thm 3.13, the
+module. The Level A and the developments are in `Causal.CBG.Corresponding` (`CGHDData`: Lemma 3.9 itself,
+Thm 3.6's local form) and `Causal.CBG.NoCorresponding` (`IsCGHD`: Lemma 3.8's second half, Thm 3.6, Thm 3.13, the
 gluing). **No label is marked** (DEC-60). Cited, unmarked: `prop:Cauchy_point_min` —
 `ETT.tex:2270`, `prop:C_connexe` — `ETT.tex:2240`, `lem:passe_pgcd` — `ETT.tex:2042`,
 `lem:Sigma_separe` — `ETT.tex:2062`, `prop:K_densite_sing` — `ETT.tex:1634`; Sbierski 1309.7591,
@@ -47,7 +47,7 @@ Lemma 3.9 (p. 17), Lemma 3.11 (p. 18).
 
 | paper | here |
 |---|---|
-| Lemma 3.9: `U` a CGHD, `C ∩ J⁺(ι(M)) ≠ ∅` | core only: `IsCorrPair`, `U` causally convex, `p₀` corresponding to `p₀'`, `q ∈ ∂U` with `K⁻(q) ⊆ K⁻(p₀)`, `J⁺(S)` a neighbourhood of `q`, `q ∈ closure K⁻(q)`, closed `J⁺(y)`, compact `J⁺(ψ S) ∩ J⁻(p₀')`. Lemma 3.9 itself (the minimal point, `CGHDData.exists_spacelike_corresponding`) stays in `Causal.CBG.NoCorresponding` |
+| Lemma 3.9: `U` a CGHD, `C ∩ J⁺(ι(M)) ≠ ∅` | core only: `IsCorrPair`, `U` causally convex, `p₀` corresponding to `p₀'`, `q ∈ ∂U` with `K⁻(q) ⊆ K⁻(p₀)`, `J⁺(S)` a neighbourhood of `q`, `q ∈ closure K⁻(q)`, closed `J⁺(y)`, compact `J⁺(ψ S) ∩ J⁻(p₀')`. Lemma 3.9 itself (the minimal point, `CGHDData.exists_spacelike_corresponding`) is in `Causal.CBG.Corresponding` |
 | Lemma 3.9's proof: null geodesics in `∂U`, `C` open and closed along them, Lemma 3.8's embedding | ⚠ replaced: the `K⁻` cluster argument of `Causal.CorrespondingPoints` (`le_of_corresponds`); no geodesic, no time function, no openness of `C` |
 | Lemma 3.11: `U` a GHD, `M ⊇ U`, `p ∈ ∂U` with (3.10), `W` an open neighbourhood | ✓ `W ∈ 𝓝 p` (any neighbourhood, ⚠ weakened); `p ∈ Z⁺`, `J^±(x)` closed, `J⁻(p) ⊆ closure K⁻(p)`, `lem:Sigma_separe`'s clause, compact `J⁺(S) ∩ J⁻(x)`, `U` causally convex; only `⊆` of (3.10) used |
 | Lemma 3.11's proof: a timelike curve `γ` from `p`, "the relation `≤` is closed" | ⚠ replaced: the directed family `q ≫ p, q ≤ q₁` (`Z⁺`) and closed `J⁺(r)`; the final contradiction by `K⁻` density + `lem:passe_pgcd` instead of "contradicts the GH of `U`" |
@@ -59,7 +59,7 @@ Lemma 3.9 (p. 17), Lemma 3.11 (p. 18).
 
 * **Moved, not rewritten** (T-abs-hoist-cbg-cores, 2026-11-21): the namespace `Causality` block
   and the sections `Core` and `Witness` of `Causal.CBG.NoCorresponding`, byte for byte. The Level
-  A forms stay there: `CGHDData.exists_spacelike_corresponding`/`_past` (Lemma 3.9),
+  A forms stay there, except `CGHDData.exists_spacelike_corresponding`/`_past` (Lemma 3.9), now in `Causal.CBG.Corresponding`:
   `exists_lt_Jminus_compl_subset_of_cauchy`/`exists_lt_Jplus_compl_subset_past` (Lemma 3.11 on
   admissible spacetimes, the past side with `p ∉ sing₀`), `correspondingExt`, Thm 3.6, Thm 3.13.
 * Lemma 3.11 is stated on the future side, with `p ∈ Z⁺`. The past side is the Level A

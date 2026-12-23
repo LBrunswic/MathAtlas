@@ -96,7 +96,7 @@ rows stay partial until the singular instance discharges the model »). Cited, u
   `Flat.GH N`), **sorry-free**: the same in `flatGeometry d` — `flatGeometryOf` at the proved R1
   and the proved A3/A4 of §7b, built from `Flat/CBGGerm`'s and `Flat/CBGSlice`'s A3/A4 (`CBG/FromModel`'s generic
   `Geometry.ofLocalModelOfBTZ` / `ofLocalModelNoBTZ`, sorry-free since round 4, would give the same
-  geometry up to proof irrelevance of the A3/A4 fields) — with **no hypothesis beyond the paper's**
+  geometry up to proof irrelevance of the restart fields) — with **no hypothesis beyond the paper's**
   (regular flat case). `#print axioms flat_cbg`: `[propext, Classical.choice, Quot.sound]`.
   Witness: `flat_cbg_minkowski` (`M₀ = Minkowski d`).
 * **The ETT/Barbot reading** `flat_cbg_ett_of` (sorry-free, same hypotheses as `flat_cbg_gh_of`)
@@ -143,9 +143,9 @@ rows stay partial until the singular instance discharges the model »). Cited, u
 * **A4 for the flat model** (`Flat/CBGSlice`): no slice through `p` and no hyperboloid — the corner
   condition puts the punctured past cone of `p` near `p` inside `U`, a closed slice ball below `p`
   (then a slightly larger open one) lies in `U`, and `U' = U ⊔ N` for the diamond `N` over it,
-  whose equatorial slice is a Cauchy surface of `N` inside `U`. `A4`'s type does not ask that
-  `U' ∖ U` be reached by A3's extension; whether `CBG/NoCorresponding` needs that is that
-  package's to check (it typechecks against the interface as stated).
+  whose equatorial slice is a Cauchy surface of `N` inside `U`. `A4`'s type gives `U' ⊆ U ∪ O`
+  for any open `O ∋ p`: with `O` the domain of A3's germ, the two give the restart
+  (`PreGeometry.restart_future_of_germExt_of_slice`, `CBG/GermGeometry`).
 * **B4 carries no localisation to `J⁻(q)`** (finding, for packages 6/11; **answered for the flat
   instance** by `Flat/CBGSlice`, which does not use B4's piece `N` — its slice ball lies strictly
   inside `U`). In 1+1 Minkowski take
@@ -777,6 +777,15 @@ theorem causality_flatStr (M : Type) [TopologicalSpace M] [ChartedSpace (Minkows
   exact chartedCausality_eq_flatCausality
 
 variable (d) in
+/-- **The flat geometry with A3 and A4** (`GermGeometry`): `GermGeometry.ofLocalModelOfGermSlice` of the flat
+model with its proved A3/A4. `flatGeometry d` is its `Geometry` (`flatGermGeometry_toGeometry`). -/
+noncomputable def flatGermGeometry : GermGeometry.{0} :=
+  GermGeometry.ofLocalModelOfGermSlice
+    (flatModelOf d flat_isCompact_Jplus_inter_Jminus flat_isCompact_Jminus_inter_Jplus)
+    flatModelOf_germExtFuture flatModelOf_germExtPast flatModelOf_sliceFuture
+    flatModelOf_slicePast
+
+variable (d) in
 /-- **The flat geometry, under R1 and A3/A4 for the flat model** (sorry-free). -/
 noncomputable def flatGeometryOf (hJ₁ : FlatCompactJplusJminus d) (hJ₂ : FlatCompactJminusJplus d)
     (hA3f : (flatModelOf d hJ₁ hJ₂).GermExtFuture) (hA3p : (flatModelOf d hJ₁ hJ₂).GermExtPast)
@@ -794,6 +803,9 @@ noncomputable def flatGeometry : Geometry.{0} :=
     flatModelOf_germExtFuture flatModelOf_germExtPast flatModelOf_sliceFuture
     flatModelOf_slicePast
 
+variable (d) in
+/-- The flat geometry is the `Geometry` of `flatGermGeometry d`. -/
+theorem flatGermGeometry_toGeometry : (flatGermGeometry d).toGeometry = flatGeometry d := rfl
 
 /-- **The time-function predicate** (`Geometry.HasTimeFunctions`) holds in every flat geometry: it
 is the geometry's own field `timeFunction` (interface round 2), discharged in the flat model by the

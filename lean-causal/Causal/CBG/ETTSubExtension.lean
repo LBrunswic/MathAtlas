@@ -59,7 +59,7 @@ abstract `Geometry` (DEC-60) whose singular `E₀` instance is not in this packa
 * **What stands in for `E₀`.** An abstract `Geometry` (DEC-60). For these two rows only the
   fields A1 (`rigid`) and A2 (`causallyArcConnected`, `timeFunction`) and the
   structure laws (`isMor_*`, `restrict`, `isMor_corestrict_iff`, `absolutelyMinimalOn`) are used;
-  neither A3 (`germExt_*`) nor A4 (`slice_*`), hence none of gx's BTZ obligations of
+  no restart (`restart_*`), hence none of gx's BTZ obligations of
   `Geometry.ofLocalModelOfBTZ`. The flat geometry (`flatGeometry d`) inhabits every hypothesis
   (`flat_c_ext_connexe_hypotheses`, `flat_cauchy_pgcd`); the rows stay partial until the `E₀`
   instance (`T-ett-cbg-e0`).

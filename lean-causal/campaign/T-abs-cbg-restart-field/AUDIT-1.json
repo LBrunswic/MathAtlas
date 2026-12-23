@@ -1,0 +1,597 @@
+{
+ "target": "T-abs-cbg-restart-field",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-cbg-restart-field/restart",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label is marked, none should be. The two fields are Sbierski's Thm 3.6 at one corresponding boundary point with (3.10), no stronger than what he proves."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on Geometry, Corresponding, GermGeometry, NoCorresponding, FromModel, ETTSection4, ETTSubExtension, Flat/CBG and Probe.lean: rc 0. #print axioms on 20 declarations (cbg, cbg_ett, cbg_isETTMaximal, exists_germ, exists_extension, of_extension, ext_continue, germExt_*, toGermGeometry, slice_*_of_sing_zero_eq_empty, restart_*_of_germExt_of_slice, GermGeometry.ofLocalModel*, flatGermGeometry; and by the probe exists_common_extension, exists_isMaximalIn): propext, Classical.choice, Quot.sound. No lake build was run; the oleans are those of the closer's make check."
+ },
+ "checks": {
+  "1_restart_fields": {
+   "verdict": "right, provable by a smooth vacuum model, not circular",
+   "what_is_asked": "M, N Hausdorff, connected, second countable, GH; U GH, ψ an injective morphism on U with ψ(U) GH; S ⊆ U Cauchy in M and in U, ψ(S) in N and in ψ(U); p ∈ ∂U, q a cluster point of ψ at p along U (Def 3.5); J⁻(p) ∩ ∂U ∩ J⁺(S) = {p}. Conclusion: U' > U open, ψ' a morphism on U', ψ' = ψ on U, U' GH with S Cauchy.",
+   "of_the_image": "Nothing is asked of ψ'(U'): neither injectivity, nor that it is GH, nor that ψ(S) is Cauchy in it. CGHDData.of_extension derives all three from A2 (Lemma 3.3 by the time function, then causal convexity in N), so (U', ψ') is a common development. The field is therefore weaker than Thm 3.6's conclusion as stated, and equivalent to it given A2.",
+   "against_the_paper": "The proof :662–702 takes any p ∈ C with (3.10): C open in ∂U (Lemma 3.8, first clause, proved from the metric), τ_q on a causally convex W, its level S' in closure U meeting ∂U, Thm 2.6 on S', agreement of φ and ψ on N ∩ closure U, U ∪ N GH with Cauchy surface ι(M̄). That is the field, point by point. It holds for every such p, not only the one of Lemma 3.9. p ∈ U' is rightly not asked: the slice need not contain p.",
+   "differences_checked": "Cauchy surfaces are ETT's (every inextensible causal curve once), stronger than Sbierski's as a hypothesis and as a conclusion; the conclusion is supplied by Causal.Causality.exists_cauchy_slice_future_of_isCauchySurface, in Lean for smooth metrics (Lorentz.TimeOrientation.causality_slice_future). S need not be smooth or spacelike: the argument uses only its causal properties. The past form is the future one for the reversed orientation, and the vacuum equation does not see the orientation.",
+   "not_circular": "The inputs of the model's proof (Lemma 3.8 smooth, the slice, Thm 2.6) are in Lean or cited without any Geometry. The warning against using exists_germ and its consequences is in the SCOPE of Corresponding and in GermGeometry."
+  },
+  "2_statements": "cbg read by #check: unchanged. InitialData.lean, Maximal.lean, Ppcm.lean, Pgcd.lean have no diff. dump-diff.txt: the only non-generated type changes are the fields of Geometry. No hypothesis is added; the hypothesis is the structure's.",
+  "3_exists_germ": "Sound. Zorn on the pairs (U', ψ') extending (U, ψ) with CGHDData: a chain's union is a Cauchy inclusion (isCauchyInclusion_iSup_of_common), the glued map is a morphism by locality, of_extension closes it; a maximal pair has no corresponding boundary point, by exists_extension (Lemma 3.9, A2 only, then the field). If p ∈ ∂U corresponds to q and p ∉ U', then p ∈ closure U ∖ U' ⊆ ∂U' and it corresponds to q for ψ', a contradiction; so p ∈ U' and ψ' is the germ, with ψ' p = q by continuity and Hausdorffness. No A3, no A4, no rigidity is read; the import order (Corresponding does not import GermGeometry) confirms it. It is the maximal common development argument, so its content is that of Thm 3.13. Consistent with the literature claim: for smooth metrics with no equation (M the Minkowski plane, U = M ∖ J⁺(0), M' the metric changed inside J⁺(0), flat to infinite order on its boundary) 0 corresponds to itself with (3.10), A3 fails at 0, and the restart fails there too: an open U' > U with S Cauchy holds a point of J⁺(0), so by causal convexity it holds 0, and ψ' would be an isometry of a flat neighbourhood of 0 onto one that is not flat (by hand, not in Lean). The Geometry of all smooth metrics therefore does not exist, as before.",
+  "4_germ_geometry": "GermGeometry = Geometry + the four old fields verbatim, restarts by default. flatGermGeometry d has flatGeometry d as Geometry by rfl. toGermGeometry is right: A3 from the restart, A4 from A2, for sing₀ = ∅. No ledger label is affected in its mark, and barbot, bbs, btz, gx check clean; but ett and sbierski-mghd fail tools/ledger.py check until four extra_lean_files are edited (finding 1). lean-gx is pinned at 51cbb004, nothing breaks before the bump; its edits are in at_next_bump.",
+  "5_replacements": "replacements: each old occurs once in the file as it is now, and still once when the list is applied in order. Applied to a scratch copy: ladder.py check, binder.py check, ledger_curate + ledger.py check for ett and sbierski-mghd, all green; emit-lean unchanged; the nine edited Lean files compile with -DwarningAsError=true. new_files are the two kb entries (0356 and 0357 are taken by other facts and need no edit).",
+  "7_docstrings": "True in Geometry, Corresponding, NoCorresponding, GermGeometry, ETTSection4, ETTSubExtension; two stale sentences in Flat/CBG and one in FromModel (finding 3).",
+  "scope": "git status: outside the files of the target, the changes in lean-lorentz, papers/ers-predictability, papers/sbierski-mghd, registers and reports/atlas belong to other targets of the same lease; REPORT.json says so of the binder. papers/sbierski-mghd/certificate/binder.toml was edited during this audit (09:44): re-check each old before applying."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-cbg-restart-field/REPORT.json:160",
+   "what": "The four declarations of Lemma 3.9 and Thm 3.6 moved from NoCorresponding.lean to Corresponding.lean break the ledger check of two papers. The report names ett's two rows and omits sbierski-mghd's: mghdthm:NotMCGHD (exists_extension) and mghdlem:SpacelikePoint (exists_spacelike_corresponding, a marked label). The marks stand, their Lean links do not resolve, and the hub gate is red until the edits.",
+   "fix": "The first two replacements in papers/ett and the first two in papers/sbierski-mghd, then ledger_curate.py and ledger.py build for both, in the same commit as the Lean."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-cauchy-slice-causal/ProbeA4.lean:82",
+   "what": "No longer typechecks (slice_future, slice_past are not fields of Geometry), and imports a scaffold module that has no source any more (CausalScaffold.CauchySliceCausal, a leftover olean).",
+   "fix": "Three replacements; the file then compiles."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/Flat/CBG.lean:99 and :146, lean-causal/Causal/CBG/FromModel.lean:61",
+   "what": "Docstrings of files in the target's write set that still read A3 and A4 as fields of Geometry, or leave open whether NoCorresponding needs the enlargement inside A3's domain.",
+   "fix": "Three replacements."
+  }
+ ],
+ "replacements": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "extra_lean_files = [\"Causal/CBG/ETTSection4.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Pgcd.lean\", \"Causal/Local.lean\"]",
+   "new": "extra_lean_files = [\"Causal/CBG/Corresponding.lean\", \"Causal/CBG/ETTSection4.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Pgcd.lean\", \"Causal/Local.lean\"]",
+   "why": "prop:Cauchy_non_max; required, ledger.py check fails without it"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "extra_lean_files = [\"Causal/CBG/ETTSection4.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CorrespondingSpacelike.lean\", \"Causal/GlobalHyperbolicity.lean\"]",
+   "new": "extra_lean_files = [\"Causal/CBG/Corresponding.lean\", \"Causal/CBG/ETTSection4.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CorrespondingSpacelike.lean\", \"Causal/GlobalHyperbolicity.lean\"]",
+   "why": "prop:Cauchy_point_min; required"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.theo_CBG\", \"Causal.CBG.theo_CBG_of_modelMeasures\", \"Causal.CBG.Dev.IsCEMaximal\", \"Causal.CBG.Dev.isCEMaximal_iff\", \"Causal.CBG.Dev.IsMorphism.injective\", \"Causal.CBG.cbg\", \"Causal.CBG.cbg_ett\", \"Causal.CBG.cbg_isETTMaximal\", \"Causal.CBG.isETTMaximal_iff_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.Dev.IsUniversal.unique\", \"Causal.CBG.Dev.IsUniversal.isETTMaximal\", \"Causal.CBG.Dev.IsETTMaximal.isUniversal\", \"Causal.CBG.Dev\", \"Causal.CBG.Dev.IsMorphism\", \"Causal.CBG.Dev.IsUniversal\", \"Causal.CBG.Dev.IsETTMaximal\", \"Causal.CBG.maxDev\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.SingularFlatAxioms.geroch_sing_i_imp_iii\", \"Causal.CBG.flat_cbg\", \"Causal.CBG.flat_cbg_ett\", \"Causal.SingularRowsDiamondPast.isCompact_Jminus_inter_Jplus\", \"Causal.SingularRowsDiamondPast.isCompact_Jminus_inter_Jplus_of_isAtlasCausalityDEC25\", \"Causal.SingularRowsSecondCountable.secondCountable_of_cauchy\", \"Causal.SingularRowsSecondCountable.secondCountable_of_cauchy_of_isAtlasCausalityDEC25\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using A3/A4 also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ.",
+   "new": "decls = [\"Causal.CBG.theo_CBG\", \"Causal.CBG.theo_CBG_of_modelMeasures\", \"Causal.CBG.Dev.IsCEMaximal\", \"Causal.CBG.Dev.isCEMaximal_iff\", \"Causal.CBG.Dev.IsMorphism.injective\", \"Causal.CBG.cbg\", \"Causal.CBG.cbg_ett\", \"Causal.CBG.cbg_isETTMaximal\", \"Causal.CBG.isETTMaximal_iff_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.Dev.IsUniversal.unique\", \"Causal.CBG.Dev.IsUniversal.isETTMaximal\", \"Causal.CBG.Dev.IsETTMaximal.isUniversal\", \"Causal.CBG.Dev\", \"Causal.CBG.Dev.IsMorphism\", \"Causal.CBG.Dev.IsUniversal\", \"Causal.CBG.Dev.IsETTMaximal\", \"Causal.CBG.maxDev\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.SingularFlatAxioms.geroch_sing_i_imp_iii\", \"Causal.CBG.flat_cbg\", \"Causal.CBG.flat_cbg_ett\", \"Causal.SingularRowsDiamondPast.isCompact_Jminus_inter_Jplus\", \"Causal.SingularRowsDiamondPast.isCompact_Jminus_inter_Jplus_of_isAtlasCausalityDEC25\", \"Causal.SingularRowsSecondCountable.secondCountable_of_cauchy\", \"Causal.SingularRowsSecondCountable.secondCountable_of_cauchy_of_isAtlasCausalityDEC25\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it.",
+   "why": "theo:CBG, notes"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.Geometry.rigid_univ\", \"Causal.CBG.IsRigidFor\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.not_isRigidFor_branchingLine\", \"Causal.timelikeLine_not_isRigid\", \"Causal.CBG.not_exists_isUniversal_halfLineDev\", \"Causal.CBG.causal_pgcd_not_unique\", \"Causal.CBG.IsCGHD.eqOn\", \"Causal.CBG.Dev.IsMorphism.eq_id\", \"Causal.CBG.ppcmDev_desc\", \"Causal.CBG.t2Space_gluing_mcghd\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using A3/A4 also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ.",
+   "new": "decls = [\"Causal.CBG.Geometry.rigid_univ\", \"Causal.CBG.IsRigidFor\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.not_isRigidFor_branchingLine\", \"Causal.timelikeLine_not_isRigid\", \"Causal.CBG.not_exists_isUniversal_halfLineDev\", \"Causal.CBG.causal_pgcd_not_unique\", \"Causal.CBG.IsCGHD.eqOn\", \"Causal.CBG.Dev.IsMorphism.eq_id\", \"Causal.CBG.ppcmDev_desc\", \"Causal.CBG.t2Space_gluing_mcghd\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it.",
+   "why": "rem:CBG_analytique, notes"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.ett_ext_continue\", \"Causal.CBG.ett_ext_germ\", \"Causal.CBG.CommonSubDev.mem_C_iff\", \"Causal.CBG.CommonSubDev.cghdData\", \"Causal.CBG.CGHDData.ext_continue\", \"Causal.CBG.CGHDData.continuousWithinAt_update\", \"Causal.CBG.CGHDData.continuousWithinAt_update_of_corresponds\", \"Causal.CBG.CGHDData.tendsto_comp\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0 (gx's CBG geometry of E₀-manifolds ported into lean-causal) and T-ett-cbg-typeagreement (LocalModel.typeAgreement in the convergence form E₀ satisfies)\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using A3/A4 also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ.",
+   "new": "decls = [\"Causal.CBG.ett_ext_continue\", \"Causal.CBG.ett_ext_germ\", \"Causal.CBG.CommonSubDev.mem_C_iff\", \"Causal.CBG.CommonSubDev.cghdData\", \"Causal.CBG.CGHDData.ext_continue\", \"Causal.CBG.CGHDData.continuousWithinAt_update\", \"Causal.CBG.CGHDData.continuousWithinAt_update_of_corresponds\", \"Causal.CBG.CGHDData.tendsto_comp\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0 (gx's CBG geometry of E₀-manifolds ported into lean-causal) and T-ett-cbg-typeagreement (LocalModel.typeAgreement in the convergence form E₀ satisfies)\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it.",
+   "why": "cor:ext_continue, notes"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.ett_model_corresponding\", \"Causal.CBG.CommonSubDev.mem_C_iff\", \"Causal.CBG.CGHDData.eq_of_corresponds\", \"Causal.CBG.CGHDData.mem_sing_iff\", \"Causal.CBG.IsCorrPair.eq_of_corresponds\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using A3/A4 also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ.",
+   "new": "decls = [\"Causal.CBG.ett_model_corresponding\", \"Causal.CBG.CommonSubDev.mem_C_iff\", \"Causal.CBG.CGHDData.eq_of_corresponds\", \"Causal.CBG.CGHDData.mem_sing_iff\", \"Causal.CBG.IsCorrPair.eq_of_corresponds\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it.",
+   "why": "cor:model_corresponding, notes"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.ett_cauchy_non_max\", \"Causal.CBG.ett_cauchy_non_max_literal_false\", \"Causal.CBG.ett_cauchy_non_max_literal_false_flat\", \"Causal.CBG.CommonSubDev.mem_correspondingSet_of_mem_Cdist\", \"Causal.CBG.CommonSubDev.mem_Cdist_iff\", \"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\", \"Causal.CBG.correspondingSet_mcghd_eq_empty\", \"Causal.CBG.mcghd_factor\", \"Causal.CBG.CommonSubDev.IsMaximal.bijective_toMcghd\", \"Causal.CBG.mcghdSubDev_isMaximal\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using A3/A4 also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ.",
+   "new": "decls = [\"Causal.CBG.ett_cauchy_non_max\", \"Causal.CBG.ett_cauchy_non_max_literal_false\", \"Causal.CBG.ett_cauchy_non_max_literal_false_flat\", \"Causal.CBG.CommonSubDev.mem_correspondingSet_of_mem_Cdist\", \"Causal.CBG.CommonSubDev.mem_Cdist_iff\", \"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\", \"Causal.CBG.correspondingSet_mcghd_eq_empty\", \"Causal.CBG.mcghd_factor\", \"Causal.CBG.CommonSubDev.IsMaximal.bijective_toMcghd\", \"Causal.CBG.mcghdSubDev_isMaximal\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it.",
+   "why": "prop:Cauchy_non_max, notes"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.ett_C_connexe\", \"Causal.CBG.CommonSubDev.mem_C_iff\", \"Causal.CBG.CGHDData.isOpen_correspondingSet\", \"Causal.CBG.CGHDData.exists_nhds_correspondingSet\", \"Causal.CBG.isClosed_setOf_corresponds_frontier\", \"Causal.CBG.isClosed_setOf_corresponds\", \"Causal.CBG.correspondingSet\", \"Causal.Gluing.C_eq_closure\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using A3/A4 also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ.",
+   "new": "decls = [\"Causal.CBG.ett_C_connexe\", \"Causal.CBG.CommonSubDev.mem_C_iff\", \"Causal.CBG.CGHDData.isOpen_correspondingSet\", \"Causal.CBG.CGHDData.exists_nhds_correspondingSet\", \"Causal.CBG.isClosed_setOf_corresponds_frontier\", \"Causal.CBG.isClosed_setOf_corresponds\", \"Causal.CBG.correspondingSet\", \"Causal.Gluing.C_eq_closure\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it.",
+   "why": "prop:C_connexe, notes"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.ett_ppcm_Cauchy\", \"Causal.CBG.CommonOverDev\", \"Causal.CBG.CommonOverDev.IsMorphism\", \"Causal.CBG.CommonOverDev.Equivalent\", \"Causal.CBG.CommonOverDev.IsMinimal\", \"Causal.CBG.CommonOverDev.IsMorphism.toDev\", \"Causal.CBG.CommonOverDev.IsMorphism.comp\", \"Causal.CBG.CommonOverDev.IsMinimal.equivalent\", \"Causal.CBG.ppcmOver\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.ppcmDev\", \"Causal.CBG.PpcmSpace\", \"Causal.CBG.ppcmDev_desc\", \"Causal.CBG.ppcmDev_desc_injective\", \"Causal.CBG.ppcmDev_unique\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.CBG.ppcm_globallyHyperbolic\", \"Causal.CBG.ppcm_isCauchySurface\", \"Causal.CBG.ppcm_secondCountable\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.cauchy_pgcd_geometry\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using A3/A4 also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ.",
+   "new": "decls = [\"Causal.CBG.ett_ppcm_Cauchy\", \"Causal.CBG.CommonOverDev\", \"Causal.CBG.CommonOverDev.IsMorphism\", \"Causal.CBG.CommonOverDev.Equivalent\", \"Causal.CBG.CommonOverDev.IsMinimal\", \"Causal.CBG.CommonOverDev.IsMorphism.toDev\", \"Causal.CBG.CommonOverDev.IsMorphism.comp\", \"Causal.CBG.CommonOverDev.IsMinimal.equivalent\", \"Causal.CBG.ppcmOver\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.ppcmDev\", \"Causal.CBG.PpcmSpace\", \"Causal.CBG.ppcmDev_desc\", \"Causal.CBG.ppcmDev_desc_injective\", \"Causal.CBG.ppcmDev_unique\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.CBG.ppcm_globallyHyperbolic\", \"Causal.CBG.ppcm_isCauchySurface\", \"Causal.CBG.ppcm_secondCountable\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.cauchy_pgcd_geometry\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it.",
+   "why": "prop:ppcm_Cauchy, notes"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.Dev.card_le_continuum\", \"Causal.CBG.ett_maximal_secondCountable\", \"Causal.CBG.maxSpace_secondCountable\", \"Causal.CBG.SmallDev\", \"Causal.CBG.SmallDev.ofDev\", \"Causal.CBG.SmallDev.exists_iso\", \"Causal.CBG.Dev.isUniversal_of_small\", \"Causal.CBG.exists_injective_setNat\", \"Causal.CBG.maxDev\", \"Causal.SingularRowsSecondCountable.secondCountableTopology_of_isCauchySurface\", \"Causal.SingularRowsSecondCountable.secondCountable_of_cauchy\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using A3/A4 also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ.",
+   "new": "decls = [\"Causal.CBG.Dev.card_le_continuum\", \"Causal.CBG.ett_maximal_secondCountable\", \"Causal.CBG.maxSpace_secondCountable\", \"Causal.CBG.SmallDev\", \"Causal.CBG.SmallDev.ofDev\", \"Causal.CBG.SmallDev.exists_iso\", \"Causal.CBG.Dev.isUniversal_of_small\", \"Causal.CBG.exists_injective_setNat\", \"Causal.CBG.maxDev\", \"Causal.SingularRowsSecondCountable.secondCountableTopology_of_isCauchySurface\", \"Causal.SingularRowsSecondCountable.secondCountable_of_cauchy\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it.",
+   "why": "rem:CBG_manquant, notes"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "needs, besides rigidity (A1), the germ extension at corresponding boundary points (A3, Sbierski Lemma 3.8, used by cor:ext_continue) and the slice (A4, Sbierski Thm 3.6, used by prop:Cauchy_non_max); ETT gets them from the chart argument of prop:Cauchy_non_max",
+   "new": "needs, besides rigidity (A1), the restart at a corresponding boundary point p with J⁻(p) ∩ ∂j₁(N) ∩ J⁺(Σ₁) = {p} (Sbierski Thm 3.6; the fields restart_future, restart_past of Causal.CBG.Geometry), used by prop:Cauchy_non_max and, through a maximal extension, by cor:ext_continue; ETT gets it from the chart argument of prop:Cauchy_non_max",
+   "why": "rem:CBG_analytique, paper_findings"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "the statement is proved by another route (A3).",
+   "new": "the statement is proved by another route: from the restart, a maximal common sub-extension has no corresponding boundary point, so p is inside it (Causal.CBG.CGHDData.exists_germ).",
+   "why": "cor:ext_continue, paper_findings"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\"]\nextra_lean_files = [\"Causal/CBG/NoCorresponding.lean\"]",
+   "new": "decls = [\"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\"]\nextra_lean_files = [\"Causal/CBG/Corresponding.lean\", \"Causal/CBG/NoCorresponding.lean\"]",
+   "why": "mghdthm:NotMCGHD; required, missing from REPORT.json"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "extra_lean_files = [\"Causal/CBG/NoCorresponding.lean\", \"Causal/CompactMinimal.lean\", \"Causal/CorrespondingSpacelike.lean\"]",
+   "new": "extra_lean_files = [\"Causal/CBG/Corresponding.lean\", \"Causal/CompactMinimal.lean\", \"Causal/CorrespondingSpacelike.lean\"]",
+   "why": "mghdlem:SpacelikePoint; required, missing from REPORT.json"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "a morphism on a neighbourhood, from the axiom A3, which smooth metrics without equation do not satisfy in general (argued, not in Lean)",
+   "new": "a morphism on a neighbourhood, from the restart (the fields restart_future, restart_past of Causal.CBG.Geometry, Thm 3.6 at one point with (3.10)), which smooth metrics without equation do not satisfy in general (argued, not in Lean)",
+   "why": "mghdlem:ExtendIso, notes"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "#   A3 `germ_extension` a morphism extends across a corresponding boundary point (Lemma 3.8)\n#   A4 `cauchy_slice`   a local Cauchy slice through a spacelike boundary point (Thm 3.6's τ_q level set,\n#                       restarted by local well-posedness, Thm 2.6)\n",
+   "new": "#   the restart `slice_restart` (the fields restart_future, restart_past since T-abs-cbg-restart-field, 2026-12-23): at\n#                       a corresponding boundary point with (3.10), U has a strictly larger extension (Thm 3.6, by\n#                       local well-posedness, Thm 2.6, on a slice). A3 `germ_extension` (a morphism extends near\n#                       every corresponding boundary point) and A4 `cauchy_slice` (U enlarges near a point with\n#                       (3.10)) were fields before; they are those of Causal.CBG.GermGeometry, which derives the\n#                       restart from them (flat-gx). Over every Geometry A3 is a theorem (Causal.CBG.CGHDData.exists_germ),\n#                       and A4 is one where sing₀ = ∅ (Causal.CBG.Geometry.slice_future_of_sing_zero_eq_empty)\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "openness of C in ∂U (Lemma 3.8) is derived from A3\n",
+   "new": "openness of C in ∂U (Lemma 3.8) is derived from the restart\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "Until then Lean derived it from A3 (CGHDData.tendsto_comp)",
+   "new": "Until then Lean derived it from A3, then a field (CGHDData.tendsto_comp)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "# * Lemma 3.9 (CGHDData.exists_spacelike_corresponding, Causal/CBG/NoCorresponding.lean:228) uses no A3:\n#   CGHDData is only the GH setting of A3's hypotheses;",
+   "new": "# * Lemma 3.9 (CGHDData.exists_spacelike_corresponding, Causal/CBG/Corresponding.lean) uses neither A3 nor the restart:\n#   CGHDData is only the GH setting of the restart's hypotheses;"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Causal.CBG.DataDev.hasCommonSubDev_iff_hasCommonExtension\"]\nlocalisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\",",
+   "new": "\"Causal.CBG.DataDev.hasCommonSubDev_iff_hasCommonExtension\"]\nlocalisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\","
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Causal.CBG.DataDev.IsMaximalIn.exists_iso\"]\nlocalisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\",",
+   "new": "\"Causal.CBG.DataDev.IsMaximalIn.exists_iso\"]\nlocalisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\","
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\"]\nlocalisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\",",
+   "new": "\"Causal.CBG.IsCGHD.exists_lt\", \"Causal.CBG.CGHDData.exists_extension\"]\nlocalisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"slice_restart\","
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\"]\nlocalisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\",",
+   "new": "\"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\"]\nlocalisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\","
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 2.7 (Maximal_GHD2.tex:411, proof 723–775). Gluing along the MCGHD (Thm 3.4) is Hausdorff because it has no corresponding boundary points (Thm 3.13 + the topological criterion of Causal.GluingHausdorff, T-abs-gluing-hausdorff); its GH is proved by chains (Causal.Causality.TwoPiece.globallyHyperbolic, in Causal.CBG.Ppcm with the Cauchy sides and piece charts, over the two-piece core Causal.Causality.TwoPiece, ETT-layer in Causal.TwoPiece since T-abs-two-piece-hoist), not Sbierski's timelike curves. For two GHDs of the same DATA, take the datum M₀ := their CGHD (Thm 2.6): Causal.CBG.exists_common_extension_data (Causal.CBG.InitialData, d127de88; partial, unmarked), under DataLocalUniqueness and ClosedUnderExtension. What a vacuum model owes is in that module's header. 2026-12-23 (planning run after wave 5): what the smooth argument has at the spacelike corresponding point is the restart (slice_restart read at R = U and L = the corresponding points), not the node germ_extension, which asks a morphism on a whole neighbourhood of p. That node is flat-gx's; for smooth metrics with no equation it is false, and for vacuum it follows only from Thm 2.7. The Lean forms in `ett` still take germ_extension; T-abs-cbg-restart-field states them from the restart. cauchy_slice at smooth-vacuum is a layer-1 theorem (T-abs-cauchy-slice-causal).\"",
+   "new": "note = \"Thm 2.7 (Maximal_GHD2.tex:411, proof 723–775). Gluing along the MCGHD (Thm 3.4) is Hausdorff because it has no corresponding boundary points (Thm 3.13 + the topological criterion of Causal.GluingHausdorff, T-abs-gluing-hausdorff); its GH is proved by chains (Causal.Causality.TwoPiece.globallyHyperbolic, in Causal.CBG.Ppcm with the Cauchy sides and piece charts, over the two-piece core Causal.Causality.TwoPiece, ETT-layer in Causal.TwoPiece since T-abs-two-piece-hoist), not Sbierski's timelike curves. For two GHDs of the same DATA, take the datum M₀ := their CGHD (Thm 2.6): Causal.CBG.exists_common_extension_data (Causal.CBG.InitialData, d127de88; partial, unmarked), under DataLocalUniqueness and ClosedUnderExtension. What a vacuum model owes is in that module's header. 2026-12-23 (planning run after wave 5): what the smooth argument has at the spacelike corresponding point is the restart (slice_restart read at R = U and L = the corresponding points), not the node germ_extension, which asks a morphism on a whole neighbourhood of p. That node is flat-gx's; for smooth metrics with no equation it is false, and for vacuum it follows only from Thm 2.7. The Lean forms in `ett` are over a Geometry whose fields are the restart (T-abs-cbg-restart-field, 2026-12-23): neither germ_extension nor cauchy_slice is asked. cauchy_slice at smooth-vacuum is a layer-1 theorem (T-abs-cauchy-slice-causal).\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 2.8 (Maximal_GHD2.tex:417, proof 780–840). Glue the small developments along their pairwise MCGHDs (FamilyGlueData; Hausdorff by the family criterion of Causal.GluingHausdorff), cocycle, T2 from the pairs, GH by chains BEFORE second countability (design §6), universality, uniqueness up to unique isomorphism. Sbierski's size bound (GHDs inside M̄ × ℝ, via a timelike flow) is replaced by SmallDev. Universality over all developments of the DATA, not of one M₀, is Causal.CBG.InitialData (d127de88; partial, unmarked): exists_isMaximalIn, unique up to isomorphism by DataDev.IsMaximalIn.exists_iso, under DataLocalUniqueness, ClosedUnderExtension and a member. With each embedding unique (exists_isUniversalIn) it also takes SurfaceRigid, the first-order step of Cor 3.2, which T-loc-vacuum-rigid supplies; which form is of record is OQ-183. What a vacuum model owes is in that module's header. 2026-12-23 (planning run after wave 5): what the smooth argument has at the spacelike corresponding point is the restart (slice_restart read at R = U and L = the corresponding points), not the node germ_extension, which asks a morphism on a whole neighbourhood of p. That node is flat-gx's; for smooth metrics with no equation it is false, and for vacuum it follows only from Thm 2.7. The Lean forms in `ett` still take germ_extension; T-abs-cbg-restart-field states them from the restart. cauchy_slice at smooth-vacuum is a layer-1 theorem (T-abs-cauchy-slice-causal).\"",
+   "new": "note = \"Thm 2.8 (Maximal_GHD2.tex:417, proof 780–840). Glue the small developments along their pairwise MCGHDs (FamilyGlueData; Hausdorff by the family criterion of Causal.GluingHausdorff), cocycle, T2 from the pairs, GH by chains BEFORE second countability (design §6), universality, uniqueness up to unique isomorphism. Sbierski's size bound (GHDs inside M̄ × ℝ, via a timelike flow) is replaced by SmallDev. Universality over all developments of the DATA, not of one M₀, is Causal.CBG.InitialData (d127de88; partial, unmarked): exists_isMaximalIn, unique up to isomorphism by DataDev.IsMaximalIn.exists_iso, under DataLocalUniqueness, ClosedUnderExtension and a member. With each embedding unique (exists_isUniversalIn) it also takes SurfaceRigid, the first-order step of Cor 3.2, which T-loc-vacuum-rigid supplies; which form is of record is OQ-183. What a vacuum model owes is in that module's header. 2026-12-23 (planning run after wave 5): what the smooth argument has at the spacelike corresponding point is the restart (slice_restart read at R = U and L = the corresponding points), not the node germ_extension, which asks a morphism on a whole neighbourhood of p. That node is flat-gx's; for smooth metrics with no equation it is false, and for vacuum it follows only from Thm 2.7. The Lean forms in `ett` are over a Geometry whose fields are the restart (T-abs-cbg-restart-field, 2026-12-23): neither germ_extension nor cauchy_slice is asked. cauchy_slice at smooth-vacuum is a layer-1 theorem (T-abs-cauchy-slice-causal).\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 3.6 (Maximal_GHD2.tex:537, proof 662–702). A strictly larger CGHD from Lemma 3.9's spacelike point, A3 (germ_extension) and A4 (cauchy_slice) — the ladder's consequence at cauchy_slice (CGHDData.exists_extension); Sbierski's convex neighbourhood with V ∩ ∂U ⊆ C is not needed (one germ on O ∋ p). The τ_q construction (time separation, Gauss lemma) gives the slice on which local uniqueness restarts the isometry (T-loc-vacuum-slice, T-loc-vacuum-restart), not part of the ETT argument; flat-gx uses cone slices (Causal.CBG.minkowski_coneSlice). 2026-12-23 (planning run after wave 5): what the smooth argument has at the spacelike corresponding point is the restart (slice_restart read at R = U and L = the corresponding points), not the node germ_extension, which asks a morphism on a whole neighbourhood of p. That node is flat-gx's; for smooth metrics with no equation it is false, and for vacuum it follows only from Thm 2.7. The Lean forms in `ett` still take germ_extension; T-abs-cbg-restart-field states them from the restart. cauchy_slice at smooth-vacuum is a layer-1 theorem (T-abs-cauchy-slice-causal).\"",
+   "new": "note = \"Thm 3.6 (Maximal_GHD2.tex:537, proof 662–702). A strictly larger CGHD from Lemma 3.9's spacelike point and the restart there (slice_restart) — the ladder's consequence CGHDData.exists_extension; in flat-gx the restart comes from one germ on O ∋ p (A3) and a slice in O (A4), and Sbierski's convex neighbourhood with V ∩ ∂U ⊆ C is not needed (PreGeometry.restart_future_of_germExt_of_slice). The τ_q construction (time separation, Gauss lemma) gives the slice on which local uniqueness restarts the isometry (T-loc-vacuum-slice, T-loc-vacuum-restart), not part of the ETT argument; flat-gx uses cone slices (Causal.CBG.minkowski_coneSlice). 2026-12-23 (planning run after wave 5): what the smooth argument has at the spacelike corresponding point is the restart (slice_restart read at R = U and L = the corresponding points), not the node germ_extension, which asks a morphism on a whole neighbourhood of p. That node is flat-gx's; for smooth metrics with no equation it is false, and for vacuum it follows only from Thm 2.7. The Lean forms in `ett` are over a Geometry whose fields are the restart (T-abs-cbg-restart-field, 2026-12-23): neither germ_extension nor cauchy_slice is asked. cauchy_slice at smooth-vacuum is a layer-1 theorem (T-abs-cauchy-slice-causal).\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 3.13 (Maximal_GHD2.tex:708): Thm 3.6 by tertium non datur on the MCGHD of Thm 3.4 (A1 for the MCGHD, A3 and A4 for the step); with the topological criterion of Causal.GluingHausdorff it is the Hausdorffness of the gluing. 2026-12-23 (planning run after wave 5): what the smooth argument has at the spacelike corresponding point is the restart (slice_restart read at R = U and L = the corresponding points), not the node germ_extension, which asks a morphism on a whole neighbourhood of p. That node is flat-gx's; for smooth metrics with no equation it is false, and for vacuum it follows only from Thm 2.7. The Lean forms in `ett` still take germ_extension; T-abs-cbg-restart-field states them from the restart. cauchy_slice at smooth-vacuum is a layer-1 theorem (T-abs-cauchy-slice-causal).\"",
+   "new": "note = \"Thm 3.13 (Maximal_GHD2.tex:708): Thm 3.6 by tertium non datur on the MCGHD of Thm 3.4 (A1 for the MCGHD, the restart for the step); with the topological criterion of Causal.GluingHausdorff it is the Hausdorffness of the gluing. 2026-12-23 (planning run after wave 5): what the smooth argument has at the spacelike corresponding point is the restart (slice_restart read at R = U and L = the corresponding points), not the node germ_extension, which asks a morphism on a whole neighbourhood of p. That node is flat-gx's; for smooth metrics with no equation it is false, and for vacuum it follows only from Thm 2.7. The Lean forms in `ett` are over a Geometry whose fields are the restart (T-abs-cbg-restart-field, 2026-12-23): neither germ_extension nor cauchy_slice is asked. cauchy_slice at smooth-vacuum is a layer-1 theorem (T-abs-cauchy-slice-causal).\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Lemma 3.8 (Maximal_GHD2.tex:585, proof 590–611). In the ETT layer the extension is A3, the ladder node germ_extension (Causal.CBG.LocalModel.GermExtFuture/Past), an axiom of the geometry, stronger than the lemma; 'C open in ∂U' is derived from it (isOpen_correspondingSet, the ladder's consequence at germ_extension) and false as topology (Causal.Gluing.shearGluing_not_isOpen_in_frontier, OQ-40). Sbierski's proof (exponential maps in convex neighbourhoods, after Prop 3.7 (ii)) is the smooth proof of the lemma as printed; flat-gx's proof of A3 is one group element on a connected chart. Prop 3.7 (ii) is in Lean without A3 since T-abs-sbierski-prop-3-7 (48d1cf0), Causal.CBG.sbierski_prop_3_7_i_imp_ii, so the smooth-vacuum discharge along Sbierski's route is not circular (rebound 2026-11-21; it was, while Lean had (ii) only through A3). The set C and the extension ψ̂ are the model-free definitions Causal.CBG.correspondingSet and correspondingExt, in Causal.CBG.Corresponding and NoCorresponding, ETT layer in place since T-abs-hoist-cbg-geometry (e8e0bdfd; DEC-197). Corrected 2026-12-23 (planning run after wave 5): the printed lemma extends ψ smoothly to U ∪ C by a diffeomorphism ψ̂ near p that is isometric at the points of the closure of U only; A3 asks a morphism on a neighbourhood, which holds for the analytic models and not for smooth metrics in general. So the smooth-vacuum entry proves no ladder property: Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_lemma_3_8 (T-loc-vacuum-rigid-germ) is the lemma as printed.\"",
+   "new": "note = \"Lemma 3.8 (Maximal_GHD2.tex:585, proof 590–611). In the ETT layer the extension is A3, the ladder node germ_extension (Causal.CBG.LocalModel.GermExtFuture/Past), stronger than the lemma; since T-abs-cbg-restart-field (2026-12-23) it is no axiom of the geometry but a theorem over every one, from the restart (Causal.CBG.CGHDData.exists_germ: p is inside a maximal extension), so Thm 3.6's step comes before the lemma there; 'C open in ∂U' is derived from it (isOpen_correspondingSet) and false as topology (Causal.Gluing.shearGluing_not_isOpen_in_frontier, OQ-40). Sbierski's proof (exponential maps in convex neighbourhoods, after Prop 3.7 (ii)) is the smooth proof of the lemma as printed; flat-gx's proof of A3 is one group element on a connected chart. Prop 3.7 (ii) is in Lean without A3 since T-abs-sbierski-prop-3-7 (48d1cf0), Causal.CBG.sbierski_prop_3_7_i_imp_ii, so the smooth-vacuum discharge along Sbierski's route is not circular (rebound 2026-11-21; it was, while Lean had (ii) only through A3). The set C and the extension ψ̂ are the model-free definitions Causal.CBG.correspondingSet and correspondingExt, in Causal.CBG.Corresponding and NoCorresponding, ETT layer in place since T-abs-hoist-cbg-geometry (e8e0bdfd; DEC-197). Corrected 2026-12-23 (planning run after wave 5): the printed lemma extends ψ smoothly to U ∪ C by a diffeomorphism ψ̂ near p that is isometric at the points of the closure of U only; A3 asks a morphism on a neighbourhood, which holds for the analytic models and not for smooth metrics in general. So the smooth-vacuum entry proves no ladder property: Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_lemma_3_8 (T-loc-vacuum-rigid-germ) is the lemma as printed.\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "localisation = [\"germ_extension\"]\n",
+   "new": "localisation = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"slice_restart\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "proves = [\"germ_extension\"]\nby = [\"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_germ_future\", \"Causal.CBG.flat_germ_past\"]",
+   "new": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_germ_future\", \"Causal.CBG.flat_germ_past\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\"]"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\"]",
+   "new": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\"]"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\", \"Causal.CBG.flat_cbg_ett\"]",
+   "new": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flatGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\", \"Causal.CBG.flat_cbg_ett\"]"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\"]",
+   "new": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\"]"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"germ_extension\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_germ_future\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.minkowski_coneSlice\", \"Causal.CBG.flat_hasTimeFunction\"]",
+   "new": "proves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_germ_future\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.minkowski_coneSlice\", \"Causal.CBG.flat_hasTimeFunction\"]"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Lemma 3.9 (Maximal_GHD2.tex:615, proof 627–642). Null geodesic generators replaced by a ≤-minimal point of the compact ∂U ∩ J⁺(Σ) ∩ J⁻(p₀) (Zorn; exists_minimal_of_isCompact, ETT-layer in Causal.CompactMinimal since T-abs-hoist-model-free, with its open-set form exists_minimal_of_isCompact_on, which ERS's Step 2 uses) and the K⁻ cluster argument: no geodesic, no time function, no A3 (CGHDData is A3's GH setting only; rebound 2026-11-21, the A3 entry dropped). The K⁻ calculus comes from the A2 fields (kSide_future: push-up, closed J± by tarentin, the five facts at the singular set, causal arc-connectedness for the acausality of S and the convexity of U, with curves extended by the ladder's fact), and K⁻ is monotone by Geometry.K_monotone. Rebound 2026-12-23 (T-bind-cbg-hoist): curves_extend leaves the row, causally_arc_connected joins it. (3.10) ⇔ ETT's J(Σ, p) ∖ {p} ⊆ U (spacelike_iff); spacelike_iff and IsCorrPair.exists_corresponds_of_le are ETT-layer in Causal.CorrespondingSpacelike since T-abs-hoist-cbg-cores, CGHDData.exists_spacelike_corresponding stays over the CBG geometry. The fixed-background form is ERS's (4.65), Causal.Causality.exists_spacelike_boundary_point. 2026-12-23: the compactness of J⁺(S) ∩ J⁻(x) is no listed property. It follows from global hyperbolicity, tarentin, causal arc-connectedness, push-up and chronal neighbours for S a Cauchy surface: Causal.Causality.compactSlabs_of_isCauchySurface (Causal.CompactSlabs, T-abs-compact-slabs), layer 1, in Lean since 2026-12-23. 2026-12-23 (planning run after wave 5): the argument also takes the compact slabs J^±(Σ) ∩ J^∓(q) (the field isCompact of KSide), no ladder property; T-loc-smooth-causal-ladder gives them for smooth-vacuum: Lorentz.TimeOrientation.causality_compactSlabs for ETT's Cauchy surfaces, IsTimelikeCauchyOn.compactSlabs for those of the timelike curves.\"",
+   "new": "note = \"Lemma 3.9 (Maximal_GHD2.tex:615, proof 627–642). Null geodesic generators replaced by a ≤-minimal point of the compact ∂U ∩ J⁺(Σ) ∩ J⁻(p₀) (Zorn; exists_minimal_of_isCompact, ETT-layer in Causal.CompactMinimal since T-abs-hoist-model-free, with its open-set form exists_minimal_of_isCompact_on, which ERS's Step 2 uses) and the K⁻ cluster argument: no geodesic, no time function, no A3 and no restart (CGHDData is the restart's GH setting only; rebound 2026-11-21, the A3 entry dropped). The K⁻ calculus comes from the A2 fields (kSide_future: push-up, closed J± by tarentin, the five facts at the singular set, causal arc-connectedness for the acausality of S and the convexity of U, with curves extended by the ladder's fact), and K⁻ is monotone by Geometry.K_monotone. Rebound 2026-12-23 (T-bind-cbg-hoist): curves_extend leaves the row, causally_arc_connected joins it. (3.10) ⇔ ETT's J(Σ, p) ∖ {p} ⊆ U (spacelike_iff); spacelike_iff and IsCorrPair.exists_corresponds_of_le are ETT-layer in Causal.CorrespondingSpacelike since T-abs-hoist-cbg-cores, CGHDData.exists_spacelike_corresponding stays over the CBG geometry. The fixed-background form is ERS's (4.65), Causal.Causality.exists_spacelike_boundary_point. 2026-12-23: the compactness of J⁺(S) ∩ J⁻(x) is no listed property. It follows from global hyperbolicity, tarentin, causal arc-connectedness, push-up and chronal neighbours for S a Cauchy surface: Causal.Causality.compactSlabs_of_isCauchySurface (Causal.CompactSlabs, T-abs-compact-slabs), layer 1, in Lean since 2026-12-23. 2026-12-23 (planning run after wave 5): the argument also takes the compact slabs J^±(Σ) ∩ J^∓(q) (the field isCompact of KSide), no ladder property; T-loc-smooth-causal-ladder gives them for smooth-vacuum: Lorentz.TimeOrientation.causality_compactSlabs for ETT's Cauchy surfaces, IsTimelikeCauchyOn.compactSlabs for those of the timelike curves.\""
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "#   IsRigidFor (𝔐.IsMor s t) for all structures s, t with Hausdorff target). At Level A all three\n#   are fields of Causal.CBG.Geometry and hold outright.\n# * A consequence at a geometry property is a theorem over a Causal.CBG.Geometry, whose fields carry\n#   all three (and the A2 causal facts); it is listed at the property whose field its proof consumes,\n#   and names in edge_hypotheses the A2 facts at the singular set that its proof consumes.\n",
+   "new": "#   IsRigidFor (𝔐.IsMor s t) for all structures s, t with Hausdorff target). At Level A `rigid` is a\n#   field of Causal.CBG.Geometry. Since T-abs-cbg-restart-field (2026-12-23) the two others are not: they are\n#   fields of Causal.CBG.GermGeometry, which extends it. Over every Geometry `germ_extension` is a theorem\n#   (Causal.CBG.Geometry.germExt_future, germExt_past) and `cauchy_slice` is one where sing₀ = ∅\n#   (Causal.CBG.Geometry.slice_future_of_sing_zero_eq_empty, slice_past_of_sing_zero_eq_empty).\n# * A consequence over a Causal.CBG.Geometry uses its fields: `rigid`, the A2 causal facts, and the restart\n#   (restart_future, restart_past), which is the edge hypothesis slice_restart at W = M, R = U, L = the\n#   corresponding boundary points. It is listed at `rigid` if its proof consumes that field, with no `at` if\n#   it consumes edge hypotheses only, and names in edge_hypotheses slice_restart and the A2 facts at the\n#   singular set that its proof consumes.\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# Sort `geometry` (header): Sbierski 1309.7591's A1, A3, A4 in lean-causal's CBG interface, the fields\n# `rigid`, `germExt_future`/`germExt_past`, `slice_future`/`slice_past` of Causal.CBG.Geometry\n# (Causal/CBG/Geometry.lean); their Level B forms in Causal/CBG/FromModel.lean.\n",
+   "new": "# Sort `geometry` (header): Sbierski 1309.7591's A1, A3, A4 in lean-causal's CBG interface, the field\n# `rigid` of Causal.CBG.Geometry (Causal/CBG/Geometry.lean) and the fields `germExt_future`/`germExt_past`,\n# `slice_future`/`slice_past` of Causal.CBG.GermGeometry (Causal/CBG/GermGeometry.lean); their Level B forms in\n# Causal/CBG/FromModel.lean.\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "note = \"ERS Thm 4.64 Steps 3–5 with Prop 4.63. DEC-162 (OQ-57 (b) as taken) keeps it apart from frontier_stays_in. It is taken as hstep with R",
+   "new": "note = \"ERS Thm 4.64 Steps 3–5 with Prop 4.63, and Sbierski 1309.7591 Thm 3.6. Over a geometry it is the two fields restart_future, restart_past of Causal.CBG.Geometry (T-abs-cbg-restart-field, 2026-12-23), at W = ⊤, R = U a common Cauchy sub-development, L = Causal.CBG.correspondingSet U ψ and Q 'an open U' > U, globally hyperbolic with S Cauchy, carries a morphism extending ψ'. DEC-162 (OQ-57 (b) as taken) keeps it apart from frontier_stays_in. It is taken as hstep with R"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# theo:CBG, universal reading (DEC-59), Sbierski Thm 2.8. Listed here once; it consumes every field.\n[[consequence]]\nat = \"rigid\"\nedge_hypotheses = [\"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]",
+   "new": "# theo:CBG, universal reading (DEC-59), Sbierski Thm 2.8. Listed here once; it consumes every field, A3 and A4\n# being none since T-abs-cbg-restart-field (2026-12-23): the restart, slice_restart, replaces them.\n[[consequence]]\nat = \"rigid\"\nedge_hypotheses = [\"slice_restart\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "witness = \"Causal.CBG.cbg\"\nunder = \"a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts",
+   "new": "witness = \"Causal.CBG.cbg\"\nunder = \"a Causal.CBG.Geometry: rigid (geometry ladder node: field A1), slice_restart (the fields restart_future, restart_past: Sbierski Thm 3.6 at a corresponding boundary point with (3.10)) and the A2 causal facts"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# model, so germ_extension and cauchy_slice are its only hypotheses. The witness is a definition. It\n",
+   "new": "# model, so germ_extension and cauchy_slice are its only hypotheses: together they give the restart\n# (Causal.CBG.PreGeometry.restart_future_of_germExt_of_slice), and the Geometry is that of the\n# Causal.CBG.GermGeometry they define. The witness is a definition. It\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# cor:ext_continue via A3 (Causal/CBG/Corresponding.lean), both time directions; curves_extend,\n# the [[fact]], places p in J⁺(Σ) or J⁻(Σ). The proof reads A3 and no A2 field (`under` said \"the A2\n# causal facts at the singular set\" until T-lad-singular-past-hypotheses), so it has no key; nor has the\n# next entry, which goes through it.\n[[consequence]]\nat = \"germ_extension\"\n",
+   "new": "# cor:ext_continue from the restart (Causal/CBG/Corresponding.lean, T-abs-cbg-restart-field, 2026-12-23), both\n# time directions. Its core Causal.CBG.CGHDData.exists_germ is germ_extension at every corresponding point: a\n# maximal extension of (U, ψ) has no corresponding boundary point, so p is inside it. The proof goes through\n# Sbierski Thm 3.6 (below), hence the A2 facts and the same key; so does the next entry. Neither has an `at`:\n# they consume no geometry-sort property.\n[[consequence]]\nedge_hypotheses = [\"slice_restart\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "under = \"a Causal.CBG.Geometry (germ_extension its field A3; no A2 field is read); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable\"",
+   "new": "under = \"a Causal.CBG.Geometry (slice_restart (the fields restart_future, restart_past: Sbierski Thm 3.6 at a corresponding boundary point with (3.10)); time_function and the A2 facts of Thm 3.6 below, on the globally hyperbolic M and N; not rigid); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable\""
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "[[consequence]]\nat = \"germ_extension\"\nstatement = \"Sbierski Lemma 3.8, first assertion",
+   "new": "[[consequence]]\nedge_hypotheses = [\"slice_restart\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"Sbierski Lemma 3.8, first assertion"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "under = \"a Causal.CBG.Geometry (germ_extension its field A3); M Hausdorff",
+   "new": "under = \"a Causal.CBG.Geometry (as for cor:ext_continue above, through which it goes); M Hausdorff"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# Lemma 3.9 picks p, A3 the germ (ext_continue), A4 the slice. The A2 facts enter through Lemma 3.9\n# (Causal.CBG.CGHDData.exists_spacelike: kSide_future, kSide_past, K_monotone), on M and on N.\n[[consequence]]\nat = \"cauchy_slice\"\nedge_hypotheses = [",
+   "new": "# Lemma 3.9 picks p, the restart gives the extension there. The A2 facts enter through Lemma 3.9\n# (Causal.CBG.CGHDData.exists_spacelike: kSide_future, kSide_past, K_monotone), on M and on N. No `at`: A3 and A4\n# are not consumed since T-abs-cbg-restart-field (2026-12-23).\n[[consequence]]\nedge_hypotheses = [\"slice_restart\", "
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "under = \"a Causal.CBG.Geometry (cauchy_slice its field A4, germ_extension its field A3; of A2,",
+   "new": "under = \"a Causal.CBG.Geometry (slice_restart (the fields restart_future, restart_past: Sbierski Thm 3.6 at a corresponding boundary point with (3.10)); of A2,"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "over the datum U (Causal.CBG.exists_common_extension) and Causal.CBG.cbg over a member N₀ apply. A3,\n# A4 and the K-calculus at sing₀ enter through these two, hence the `at` and the four edge hypotheses,\n",
+   "new": "over the datum U (Causal.CBG.exists_common_extension) and Causal.CBG.cbg over a member N₀ apply. The\n# restart and the K-calculus at sing₀ enter through these two, hence slice_restart and the four edge hypotheses,\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "at = [\"rigid\", \"germ_extension\", \"cauchy_slice\"]\nedge_hypotheses = [\"data_local_uniqueness\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"Sbierski Thm 2.7 for initial data",
+   "new": "at = \"rigid\"\nedge_hypotheses = [\"data_local_uniqueness\", \"slice_restart\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"Sbierski Thm 2.7 for initial data"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "witness = \"Causal.CBG.exists_common_extension_data\"\nunder = \"a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and",
+   "new": "witness = \"Causal.CBG.exists_common_extension_data\"\nunder = \"a Causal.CBG.Geometry: rigid (geometry ladder node: field A1), slice_restart (the fields restart_future, restart_past: Sbierski Thm 3.6 at a corresponding boundary point with (3.10)) and"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "at = [\"rigid\", \"germ_extension\", \"cauchy_slice\"]\nedge_hypotheses = [\"data_local_uniqueness\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"Sbierski Thm 2.8 for initial data, existence",
+   "new": "at = \"rigid\"\nedge_hypotheses = [\"data_local_uniqueness\", \"slice_restart\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"Sbierski Thm 2.8 for initial data, existence"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "witness = \"Causal.CBG.exists_isMaximalIn\"\nunder = \"a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and",
+   "new": "witness = \"Causal.CBG.exists_isMaximalIn\"\nunder = \"a Causal.CBG.Geometry: rigid (geometry ladder node: field A1), slice_restart (the fields restart_future, restart_past: Sbierski Thm 3.6 at a corresponding boundary point with (3.10)) and"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "at = [\"rigid\", \"germ_extension\", \"cauchy_slice\"]\nedge_hypotheses = [\"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"Sbierski Thm 2.8 for initial data, uniqueness",
+   "new": "at = \"rigid\"\nedge_hypotheses = [\"slice_restart\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"Sbierski Thm 2.8 for initial data, uniqueness"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "witness = \"Causal.CBG.DataDev.IsMaximalIn.exists_iso\"\nunder = \"a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and",
+   "new": "witness = \"Causal.CBG.DataDev.IsMaximalIn.exists_iso\"\nunder = \"a Causal.CBG.Geometry: rigid (geometry ladder node: field A1), slice_restart (the fields restart_future, restart_past: Sbierski Thm 3.6 at a corresponding boundary point with (3.10)) and"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "at = [\"rigid\", \"germ_extension\", \"cauchy_slice\"]\nedge_hypotheses = [\"data_local_uniqueness\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"local uniqueness for the data is necessary and sufficient for Thm 2.8",
+   "new": "at = \"rigid\"\nedge_hypotheses = [\"data_local_uniqueness\", \"slice_restart\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"local uniqueness for the data is necessary and sufficient for Thm 2.8"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "witness = \"Causal.CBG.dataLocalUniqueness_iff_exists_isMaximalIn\"\nunder = \"a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and",
+   "new": "witness = \"Causal.CBG.dataLocalUniqueness_iff_exists_isMaximalIn\"\nunder = \"a Causal.CBG.Geometry: rigid (geometry ladder node: field A1), slice_restart (the fields restart_future, restart_past: Sbierski Thm 3.6 at a corresponding boundary point with (3.10)) and"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "note = \"Geometry sort, Level B: A3 and A4 are independent fields of Causal.CBG.Geometry; every local model has both off the BTZ locus",
+   "new": "note = \"Geometry sort, Level B: A3 and A4 are separate fields of Causal.CBG.GermGeometry (over every Causal.CBG.Geometry A3 is a theorem, and A4 is one where sing₀ = ∅: T-abs-cbg-restart-field); every local model has both off the BTZ locus"
+  },
+  {
+   "file": "programme/roadmap.toml",
+   "old": "evidence = \"Source: the keeper's proposal at T-lad-gluing-nodes (journal 2026-11-28 11:58, 'For the planner'): 'CGHD data give CorrespondingCompact",
+   "new": "evidence = \"2026-12-23 (T-abs-cbg-restart-field): A3 is available over every Geometry as Causal.CBG.CGHDData.ext_continue, from the restart; and exists_extension_correspondingSet_eq_empty extends (U, ψ) to a pair with no corresponding boundary point. Source: the keeper's proposal at T-lad-gluing-nodes (journal 2026-11-28 11:58, 'For the planner'): 'CGHD data give CorrespondingCompact"
+  },
+  {
+   "file": "programme/roadmap.toml",
+   "old": "evidence = \"2026-12-23: Sbierski 1309.7591 (papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex; KB note references/sbierski/notes/sbierski2013existence.md), Thm 3.6, :662–702, and Thm 2.6",
+   "new": "evidence = \"2026-12-23: exact statement, checked to elaborate against lean-lorentz, with the steps and the pieces missing: lean-causal/campaign/T-abs-cbg-restart-field/AUDIT-1.json, key vacuum_restart. Sbierski 1309.7591 (papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex; KB note references/sbierski/notes/sbierski2013existence.md), Thm 3.6, :662–702, and Thm 2.6"
+  },
+  {
+   "file": "lean-causal/docs/CBG-DESIGN.md",
+   "old": "  germExt : …  -- A3, Sbierski Lemma 3.8 / cor:ext_continue, K⁻ AND K⁺ versions (no duality)\n  slice : …    -- A4, local spacelike slice through a boundary point, both time directions\n```\n",
+   "new": "  restart : …  -- Sbierski Thm 3.6 at a corresponding boundary point with (3.10), both time directions\n-- A3 (germExt, Lemma 3.8 / cor:ext_continue) and A4 (slice) are fields of GermGeometry, not of Geometry\n```\n**The restart since T-abs-cbg-restart-field (2026-12-23).** `Geometry` asked A3 (`germExt_*`) and A4 (`slice_*`);\nit asks `restart_future` and `restart_past`: at `p ∈ ∂U` corresponding to some `q`, with `J⁻(p) ∩ ∂U ∩ J⁺(Σ) = {p}`\n(resp. the past form), `ψ` extends to a morphism on an open `U' > U`, globally hyperbolic with `Σ` Cauchy.\n`GermGeometry` extends `Geometry` with the four old fields and derives the restart, so a model with A3 and A4\n(flat, E₀) is written as before. Over every `Geometry` A3 is a theorem (`CGHDData.exists_germ`, by a maximal\nextension), and A4 is one where `sing₀ = ∅`. A smooth vacuum model proves the restart by local uniqueness on a\nslice, and may not use A3 for it. Later mentions of A3 and A4 as fields of `Geometry` are history.\n\n"
+  },
+  {
+   "file": "lean-causal/docs/CBG-DESIGN.md",
+   "old": "(Sbierski Thm 3.13, from A1–A4; topological half:",
+   "new": "(Sbierski Thm 3.13, from A1, A2 and the restart; topological half:"
+  },
+  {
+   "file": "lean-causal/docs/CBG-DESIGN.md",
+   "old": "reverse of an E₀-manifold is not one (gx D-12(e)): A3/A4 stated in both directions.",
+   "new": "reverse of an E₀-manifold is not one (gx D-12(e)): the restart, A3 and A4 are stated in both directions."
+  },
+  {
+   "file": "lean-causal/docs/CBG-DESIGN.md",
+   "old": "4. No corresponding boundary points (Prop 3.7 = `lem:corresponding_K` with K⁻; Lemma 3.8 = A3;\n   Lemma 3.9 via a Geroch time minimised on ∂U ∩ J(Σ, p₀); Thm 3.6 = A4 + A3; T2 of the gluing).\n",
+   "new": "4. No corresponding boundary points (Prop 3.7 = `lem:corresponding_K` with K⁻; Lemma 3.9 by a `≤`-minimal\n   point of ∂U ∩ J(Σ, p₀); Thm 3.6 = Lemma 3.9 + the restart; Lemma 3.8 for the morphisms, A3, follows; T2 of\n   the gluing).\n"
+  },
+  {
+   "file": "lean-causal/docs/CBG-DESIGN.md",
+   "old": "  reversed and is corrected. gx's E₀ obligations: GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ of\n  `Geometry.ofLocalModelOfBTZ`.\n",
+   "new": "  reversed and is corrected. gx's E₀ obligations: GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ of\n  `Geometry.ofLocalModelOfBTZ`.\n- **The restart (T-abs-cbg-restart-field, 2026-12-23): APPLIED.** §2's note. `Geometry.ofLocalModel*` keep names and\n  types; `GermGeometry.ofLocalModel*` give the stronger structure. At the next bump lean-gx's\n  `TGeometry.ofLocalModelOfGermSlice` returns a `GermGeometry`.\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "the A4 fields of `Causal.CBG.Geometry` where `sing₀ = ∅`; a Cauchy surface",
+   "new": "the A4 fields of `Causal.CBG.GermGeometry`, over a `Geometry` with `sing₀ = ∅`; a Cauchy surface"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CBG.*` (11), `Causal.Flat.CBG`",
+   "new": "| `Causal.CBG.GermGeometry` | — | ETT programme, layer 1 (T-abs-cbg-restart-field): `Causal.CBG.Geometry` asks the restart (`restart_future`, `restart_past`: Sbierski 1309.7591 Thm 3.6 at a corresponding boundary point with (3.10)) in place of the germ extensions A3 and the slices A4; `GermGeometry` extends it with those four and derives the restart; conversely A3 holds in every `Geometry` (`CGHDData.exists_germ`), and A4 where `sing₀ = ∅`; 2026-12-23 |\n| `Causal.CBG.*` (11), `Causal.Flat.CBG`"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "A3/A4 at BTZ points are explicit hypotheses of `Geometry.ofLocalModelOfBTZ` (gx's, for `E₀`).",
+   "new": "The germ extensions A3 and slices A4 at BTZ points, from which the restart fields come there, are explicit hypotheses of `Geometry.ofLocalModelOfBTZ` (gx's, for `E₀`)."
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0357](entries/0357-cauchy-surface-of-a-convex-open-set.md) | pattern | A Cauchy surface of B is one of any open set causally convex in B that contains it |",
+   "new": "| [0357](entries/0357-cauchy-surface-of-a-convex-open-set.md) | pattern | A Cauchy surface of B is one of any open set causally convex in B that contains it |\n| [0358](entries/0358-the-restart-gives-the-germ-extension.md) | fact | CBG asks the restart; the germ extension A3 is a theorem, not usable to prove a model's restart |\n| [0359](entries/0359-weakening-a-structure-without-breaking-instances.md) | pattern | To weaken a structure's fields, keep the old ones in a structure extending it, the new ones as defaults |"
+  },
+  {
+   "file": "lean-causal/Causal/CauchySliceCausal.lean",
+   "old": "and it gives the fields A4 `slice_future`, `slice_past` of\n`Causal.CBG.Geometry` when `sing₀ = ∅`.",
+   "new": "and it gives the fields A4 `slice_future`, `slice_past` of\n`Causal.CBG.GermGeometry` over a `Causal.CBG.Geometry` with `sing₀ = ∅`."
+  },
+  {
+   "file": "lean-causal/Causal/CauchySliceCausal.lean",
+   "old": "of a `Geometry` with `sing₀ = ∅` give, and it yields its A4 fields\n   (`campaign/T-abs-cauchy-slice-causal/ProbeA4.lean`).",
+   "new": "of a `Geometry` with `sing₀ = ∅` give, and it yields A4 there\n   (`Causal.CBG.Geometry.slice_future_of_sing_zero_eq_empty`, `Causal.CBG.GermGeometry`)."
+  },
+  {
+   "file": "lean-causal/Causal/CauchySliceCausal.lean",
+   "old": "the field A4 `slice_future` of `Causal.CBG.Geometry`): the",
+   "new": "the field A4 `slice_future` of `Causal.CBG.GermGeometry`): the"
+  },
+  {
+   "file": "lean-causal/Causal/CauchySliceCausal.lean",
+   "old": "gives the field A4 of `Causal.CBG.Geometry` when `sing₀ = ∅` (its A2 fields",
+   "new": "gives A4 over a `Causal.CBG.Geometry` with `sing₀ = ∅` (its A2 fields"
+  },
+  {
+   "file": "lean-causal/Causal/CorrespondingPoints.lean",
+   "old": "Level A (`CGHDData`, A2/A3 of a `CBG.Geometry`).",
+   "new": "Level A (`CGHDData`, A2 and the restart of a `CBG.Geometry`)."
+  },
+  {
+   "file": "lean-causal/Causal/CorrespondingPoints.lean",
+   "old": "(Sbierski proves Lemma 3.8 = A3 from Prop 3.7 (ii), so these are the inputs that may be used to\n  discharge A3).",
+   "new": "(Sbierski proves Lemma 3.8 from Prop 3.7 (ii) and Thm 3.6 from it, so these are inputs that may be\n  used to discharge A3 or the restart)."
+  },
+  {
+   "file": "lean-causal/Causal/CorrespondingPoints.lean",
+   "old": "`tendsto_comp` (Prop 3.7 i ⇒ ii, through A3),",
+   "new": "`tendsto_comp` (Prop 3.7 i ⇒ ii, through the restart),"
+  },
+  {
+   "file": "lean-causal/Causal/CorrespondingPoints.lean",
+   "old": "Prop 3.7 (ii) is not here: Sbierski's own proof (timelike curves, strong causality) is not\n  formalized; the library's form is `Causal.CBG.CGHDData.tendsto_comp`, through A3.",
+   "new": "Prop 3.7 (ii) is not here: Sbierski's own proof (timelike curves, strong causality) is in\n  `Causal.SbierskiProp37`; the form over a geometry is `Causal.CBG.CGHDData.tendsto_comp`, through the restart."
+  },
+  {
+   "file": "lean-causal/Causal/CorrespondingSpacelike.lean",
+   "old": "module. `Causal.CBG.NoCorresponding` imports it and keeps the Level A and the developments\n(`CGHDData`, `IsCGHD`: Lemma 3.9 itself, Lemma 3.8's second half, Thm 3.6, Thm 3.13, the\ngluing).",
+   "new": "module. The Level A and the developments are in `Causal.CBG.Corresponding` (`CGHDData`: Lemma 3.9 itself,\nThm 3.6's local form) and `Causal.CBG.NoCorresponding` (`IsCGHD`: Lemma 3.8's second half, Thm 3.6, Thm 3.13, the\ngluing)."
+  },
+  {
+   "file": "lean-causal/Causal/CorrespondingSpacelike.lean",
+   "old": "`CGHDData.exists_spacelike_corresponding`) stays in `Causal.CBG.NoCorresponding` |",
+   "new": "`CGHDData.exists_spacelike_corresponding`) is in `Causal.CBG.Corresponding` |"
+  },
+  {
+   "file": "lean-causal/Causal/CorrespondingSpacelike.lean",
+   "old": "The Level\n  A forms stay there: `CGHDData.exists_spacelike_corresponding`/`_past` (Lemma 3.9),\n",
+   "new": "The Level\n  A forms stay there, except `CGHDData.exists_spacelike_corresponding`/`_past` (Lemma 3.9), now in `Causal.CBG.Corresponding`:\n"
+  },
+  {
+   "file": "lean-causal/Causal/CompactMinimal.lean",
+   "old": "The corresponding point and (3.10) are\n  `Causal.CBG.NoCorresponding`'s (`IsCorrPair.exists_corresponds_of_le`,\n  `CGHDData.exists_spacelike_corresponding`),",
+   "new": "The corresponding point and (3.10) are\n  `IsCorrPair.exists_corresponds_of_le` (`Causal.CorrespondingSpacelike`) and\n  `CGHDData.exists_spacelike_corresponding` (`Causal.CBG.Corresponding`),"
+  },
+  {
+   "file": "lean-causal/Causal/GluingCompact.lean",
+   "old": "as following from A3's\n  continuous extension.",
+   "new": "as following from the\n  continuous extension of A3 (a theorem over every `Causal.CBG.Geometry`, `CGHDData.ext_continue`)."
+  },
+  {
+   "file": "lean-causal/Causal/SbierskiProp37.lean",
+   "old": "nothing here uses `Causal.CBG.Geometry` or\n`germExt_*`, so these declarations may discharge A3 (Sbierski proves Lemma 3.8 = A3 from (ii)).",
+   "new": "nothing here uses `Causal.CBG.Geometry`,\nso these declarations may discharge its restart, or A3 (Sbierski proves Lemma 3.8 from (ii), and Thm 3.6 from it)."
+  },
+  {
+   "file": "lean-causal/Causal/CBG/FromModel.lean",
+   "old": "  sorry-free**: every field of Level A derived from Level B, A3 and A4 included, except their\n  **BTZ-point cases**,",
+   "new": "  sorry-free**: every field of Level A derived from Level B, the restart through A3 and A4, except the\n  **BTZ-point cases** of A3 and A4,"
+  },
+  {
+   "file": "lean-causal/Causal/Flat/CBG.lean",
+   "old": "  geometry up to proof irrelevance of the A3/A4 fields)",
+   "new": "  geometry up to proof irrelevance of the restart fields)"
+  },
+  {
+   "file": "lean-causal/Causal/Flat/CBG.lean",
+   "old": "`A4`'s type does not ask that\n  `U' ∖ U` be reached by A3's extension; whether `CBG/NoCorresponding` needs that is that\n  package's to check (it typechecks against the interface as stated).",
+   "new": "`A4`'s type gives `U' ⊆ U ∪ O`\n  for any open `O ∋ p`: with `O` the domain of A3's germ, the two give the restart\n  (`PreGeometry.restart_future_of_germExt_of_slice`, `CBG/GermGeometry`)."
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-cauchy-slice-causal/ProbeA4.lean",
+   "old": "import CausalScaffold.CauchySliceCausal\nimport Causal.CBG.Geometry\n",
+   "new": "import Causal.CBG.GermGeometry\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-cauchy-slice-causal/ProbeA4.lean",
+   "old": "/-! Probe: the A4 fields of `Causal.CBG.Geometry`, verbatim,",
+   "new": "/-! Probe: the A4 fields of `Causal.CBG.GermGeometry` (of `Geometry` until T-abs-cbg-restart-field), verbatim,"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-cauchy-slice-causal/ProbeA4.lean",
+   "old": "/-- The fields fit: replacing A4 in a geometry with `sing₀ = ∅` by the derived statements. -/\nnoncomputable example (𝔊 : CBG.Geometry.{u})\n    (h0 : ∀ {M : Type u} [TopologicalSpace M] (s : 𝔊.Str M), 𝔊.sing s 0 = ∅) : CBG.Geometry.{u} :=\n  { 𝔊 with\n",
+   "new": "/-- The fields fit: a geometry with `sing₀ = ∅` is a `GermGeometry`, with A3 from the restart and A4 the\nderived statements (as `Causal.CBG.Geometry.toGermGeometry`). -/\nnoncomputable example (𝔊 : CBG.Geometry.{u})\n    (h0 : ∀ {M : Type u} [TopologicalSpace M] (s : 𝔊.Str M), 𝔊.sing s 0 = ∅) : CBG.GermGeometry.{u} :=\n  { 𝔊 with\n    germExt_future := 𝔊.germExt_future\n    germExt_past := 𝔊.germExt_past\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0358-the-restart-gives-the-germ-extension.md",
+   "content": "---\nid: 0358\ntitle: \"CBG asks the restart; the germ extension A3 is a theorem, not usable to prove a model's restart\"\nkind: fact\ncreated: 2026-12-23\n---\n`Causal.CBG.Geometry` asks `restart_future`, `restart_past` (Sbierski 1309.7591 Thm 3.6 at one corresponding boundary\npoint with (3.10)), not a germ at every corresponding point (A3) nor a slice (A4).\n\n- A3 follows: `CGHDData.exists_extension_correspondingSet_eq_empty` (Zorn) extends `(U, ψ)` to a pair with no\n  corresponding boundary point, so every corresponding `p ∈ ∂U` is inside (`CGHDData.exists_germ`).\n- A model proves the restart, and may cite neither A3 nor what derives from it: that would be circular.\n- For smooth metrics with no field equation A3 fails, hence so does the restart (argued, not in Lean).\n- A model that has A3 and A4 builds a `GermGeometry`; the restart is then a default value.\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0359-weakening-a-structure-without-breaking-instances.md",
+   "content": "---\nid: 0359\ntitle: \"To weaken a structure's fields, keep the old ones in a structure extending it, the new ones as defaults\"\nkind: pattern\ncreated: 2026-12-23\n---\n`GermGeometry extends Geometry` has the four old fields and `restart_future := …` built from them: an instance\nwritten for the old `Geometry` compiles once its type is renamed, and `.toGeometry` gives the new one.\n\n- In the default value give the parent's data explicitly, `⟨Str, causality, IsMor⟩`: `_` does not unify.\n- State the derivation on the bare data with the laws as hypotheses (`PreGeometry.restart_future_of_germExt_of_slice`),\n  since no instance of the structure exists yet when the field is filled.\n"
+  }
+ ],
+ "after_applying": [
+  "python3 tools/ledger_curate.py --paper papers/ett ; --paper papers/sbierski-mghd (they rebuild the ledgers)",
+  "make -C lean-causal check (docstrings of strict modules)",
+  "python3 tools/ladder.py check ; python3 tools/binder.py check"
+ ],
+ "at_next_bump": {
+  "lean_gx": [
+   {
+    "file": "lean-gx/GX/BTZ/CBG.lean",
+    "old": "(hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Causal.CBG.Geometry.{u} where",
+    "new": "(hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Causal.CBG.GermGeometry.{u} where"
+   },
+   {
+    "file": "lean-gx/GX/BTZ/CBG.lean",
+    "old": "  ofLocalModelOfGermSlice 𝔐 (TLocalModel.germExtFuture_of hA3f) (TLocalModel.germExtPast_of hA3p)\n    (TLocalModel.sliceFuture_of hA4f) (TLocalModel.slicePast 𝔐)",
+    "new": "  (ofLocalModelOfGermSlice 𝔐 (TLocalModel.germExtFuture_of hA3f) (TLocalModel.germExtPast_of hA3p)\n    (TLocalModel.sliceFuture_of hA4f) (TLocalModel.slicePast 𝔐)).toGeometry"
+   },
+   {
+    "file": "lean-gx/GX/BTZ/CBG.lean",
+    "old": "import Causal.CBG.Maximal\n",
+    "new": "import Causal.CBG.Maximal\nimport Causal.CBG.GermGeometry\n"
+   }
+  ],
+  "lean_gx_note": "Not compiled here: it needs the new pin. The other edits of that bump are those listed by T-abs-cbg-glue-hausdorff and T-abs-hoist-cbg-geometry.",
+  "lean_lorentz": "Pinned at ea8876db, before this target. T-loc-vacuum-restart does not need the bump, T-loc-vacuum-geometry does. At the bump, the docstrings of SmoothCausal/Facts.lean and SmoothCausal/TimelikeSlice.lean that say « the field A4 of Causal.CBG.Geometry » must say Causal.CBG.GermGeometry."
+ },
+ "vacuum_restart": {
+  "target": "T-loc-vacuum-restart",
+  "elaborated": "The Lean below was elaborated against the lean-lorentz of 2026-12-23 (import Lorentz.SmoothCausal, Lorentz.StructureGlue; open Bundle Set Topology TopologicalSpace Filter Function Module; open scoped Manifold ContDiff; namespace Lorentz; universe u v w), rc 0. The names are proposals. Definitions only: nothing is proved here.",
+  "lean": "def LocalUniqueness (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (K : Type w) [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]\n    (P : ∀ (M : Type v) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M],\n      Metric E M → Prop) : Prop :=\n  ∀ {M N : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n    [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] [TopologicalSpace N] [ChartedSpace E N]\n    [IsManifold 𝓘(ℝ, E) 1 N] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space N]\n    (gM : Metric E M) (gN : Metric E N), gM.IsCkMetric ∞ → gN.IsCkMetric ∞ → P M gM → P N gN →\n    ∀ R : RegularLevel E M K ∞, gM.IsSpacelikeHypersurface K R.val →\n    ∀ φ : OpenPartialHomeomorph M N, range R.val ⊆ φ.source →\n      ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ φ φ.source → ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ φ.symm φ.target →\n      (∀ x ∈ range R.val, ∀ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, x ∈ e.source → ∀ i ≤ 1,\n        iteratedFDeriv ℝ i (gN.pullCoordIn φ e) (e x) = iteratedFDeriv ℝ i (gM.coordIn e) (e x)) →\n      ∀ r ∈ range R.val, ∃ (O : Opens M) (f : M → N), r ∈ O ∧ (O : Set M) ⊆ φ.source ∧\n        gM.IsIsometricOn gN ∞ O f ∧ ∀ x ∈ (O : Set M) ∩ range R.val, FirstOrderEqAt E E f φ x\n\ndef RestartFuture {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (P : ∀ (M : Type v) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M],\n      Metric E M → Prop) : Prop :=\n  ∀ {M N : Type v} [TopologicalSpace M] [TopologicalSpace N] [T2Space M] [ConnectedSpace M]\n    [SecondCountableTopology M] [T2Space N] [ConnectedSpace N] [SecondCountableTopology N]\n    (s : LorentzStructure E ∞ ∞ M) (t : LorentzStructure E ∞ ∞ N), s.InClass P → t.InClass P →\n    ∀ (U : Opens M) (ψ : M → N) (S : Set M), s.IsMor t U ψ → InjOn ψ U →\n    s.causality.GloballyHyperbolic → t.causality.GloballyHyperbolic →\n    S ⊆ U → s.causality.IsCauchySurface S → s.causality.IsCauchySurfaceOn U S →\n    t.causality.IsCauchySurface (ψ '' S) →\n    ∀ (p : M) (q : N), p ∈ frontier (U : Set M) →\n      s.causality.Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ s.causality.Jplus ⊤ S = {p} →\n      MapClusterPt q (𝓝[(U : Set M)] p) ψ →\n      ∃ (U' : Opens M) (ψ' : M → N), U < U' ∧ s.IsMor t U' ψ' ∧ EqOn ψ' ψ U ∧\n        s.causality.GloballyHyperbolicOn U' ∧ s.causality.IsCauchySurfaceOn U' S\n\n/-- target -/\ndef Target : Prop :=\n  ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    (K : Type w) [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K],\n    finrank ℝ K + 1 = finrank ℝ E →\n    ∀ P : (∀ (M : Type v) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M],\n      Metric E M → Prop), LocalUniqueness.{u, v, w} E K P → RestartFuture.{u, v} P",
+  "reading": "LocalUniqueness E K P is the named hypothesis (DEC-162's pattern): for two smooth metrics of the class P, a regular level that is a spacelike hypersurface, and a diffeomorphism φ of an open set containing it with φ^*gN = gM to first order (values and first derivatives of the coefficients) along it, there is near each of its points an isometry f with the 1-jet of φ along the hypersurface. For the vacuum metrics it follows from Thm 2.6 (Choquet-Bruhat): the 1-jets give the same (ḡ, k̄), and an isometry fixing the data sends unit normal to unit normal. For all smooth metrics it is false, as it must be. For flat metrics it is a theorem (argued). Target is the theorem to prove; RestartFuture with t.causality.GloballyHyperbolicOn (ψ(U)) dropped, unused, so it gives the field restart_future for Str = {s // s.InClass P} at once, E and M in one universe.",
+  "past_form": "RestartPast, with Jplus and Jminus exchanged, from RestartFuture for the reversed orientations.",
+  "steps": [
+   {
+    "step": "IsCommonDevelopment ∞ ∞ from the hypotheses",
+    "by": "Lorentz.TimeOrientation.IsCommonDevelopment.of_isCauchySurface"
+   },
+   {
+    "step": "φ near p: smooth diffeomorphism, φ = ψ on φ.source ∩ U, the coefficients of φ^*gN and gM with equal derivatives of every order at the points of closure U",
+    "by": "Lorentz.TimeOrientation.IsCommonDevelopment.sbierski_lemma_3_8 (part 2, 3), p ∈ correspondingSet by Causal.CBG.corresponds_iff_mapClusterPt"
+   },
+   {
+    "step": "a slice with closure V ⊆ φ.source, r₀ ∈ ∂U on it, (3.10) again at r₀",
+    "by": "Lorentz.TimeOrientation.exists_isSlice_of_isTimelikeCauchyOn (m = ⊤, n = k = ∞, O = φ.source); IsSlice.mem_closure puts the level in closure U, where the jets agree"
+   },
+   {
+    "step": "the level as a RegularLevel and a spacelike hypersurface",
+    "by": "Lorentz.TimeOrientation.IsSlice.exists_regularLevel; r₀ is in its range by point_mem, point_mem_Iplus, point_eq"
+   },
+   {
+    "step": "f near r₀, isometric, with the 1-jet of φ along the level",
+    "by": "the hypothesis LocalUniqueness"
+   },
+   {
+    "step": "f = ψ on O' ∩ U for a small O' ∋ r₀",
+    "by": "missing, see pieces 1 and 2. The radial geodesic from q through x ∈ O' ∩ U meets the level at a foot y(x) near r₀; between y(x) and x it stays in U (IsSlice.mem_of_lt before the level; causal convexity of U, IsCommonDevelopment.causallyConvexIn, after it); f and ψ send it to geodesics with the same initial 1-jet at y(x). No Cauchy property of the level in a neighbourhood is needed, unlike in Sbierski's proof"
+   },
+   {
+    "step": "U' inside U ∪ O', GH with S Cauchy",
+    "by": "Lorentz.TimeOrientation.causality_slice_future at r₀"
+   },
+   {
+    "step": "ψ' = ψ on U, f off U",
+    "by": "Lorentz.TimeOrientation.IsMorOn.of_locally, .mono, .congr (Causal.CBG.PreGeometry.isMor_piecewise does it, but is not at the pin)"
+   }
+  ],
+  "missing_pieces": [
+   "1. The foot map: for x near r₀, y(x) = exp_q((c / τ_q(x)) · exp_q⁻¹ x) is continuous with y(r₀) = r₀, is on the level, and the segment between x and y(x) is a timelike geodesic of V. From Lorentz.Metric.IsConvexNormal and Lorentz.Metric.IsConvexNormal.continuousOn_pastTimeSep; no named lemma.",
+   "2. The geodesic at the end point: γ a geodesic on [0, a] with γ(0) = y ∈ closure U and γ(]0, a]) ⊆ U; then φ ∘ γ is a geodesic of gN on [0, a], with velocity dφ(γ'(0)) at 0. IsIsometricOn.isGeodesicOn_comp covers ]0, a] only; 0 is by continuity of the geodesic equation, or of the flow. Then Metric.IsGeodesicOn.eqOn gives f(x) = ψ(x). This replaces the use of IsIsometricOn.eqOn_of_firstOrderEqAt named in the roadmap: that theorem asks both maps isometric on an open set containing the point, and ψ is not beyond ∂U.",
+   "3. f keeps the time orientation near r₀: df = dφ there, dφ is the limit of dψ along U, then an open condition. Small.",
+   "4. The time reversal of a structure: LorentzStructure.reverse with causality the dual, IsMor and InClass unchanged; the ingredients are TimeOrientation.reverse_causality, IsMorOn.reverse, IsCommonDevelopment.reverse, exists_isSlice_past_of_isTimelikeCauchyOn, causality_slice_past.",
+   "5. For the Geometry (not the restart): the class P must pass to open subsets, for the field restrict; Lorentz.IsLocalClass does not give it (its SCOPE says so).",
+   "6. For an instance on flat metrics, LocalUniqueness itself: the isometry with the 1-jet of φ at one point keeps it along the level, by transport along curves in it. Not in the package. SecondCountable.lean is not used by the restart; it serves secondCountable_of_cauchy and glue."
+  ]
+ }
+}

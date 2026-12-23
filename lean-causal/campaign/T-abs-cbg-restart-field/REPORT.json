@@ -1,0 +1,176 @@
+{
+ "target": "T-abs-cbg-restart-field",
+ "package": "T-abs-cbg-restart-field",
+ "files": [
+  "Causal/CBG/Geometry.lean",
+  "Causal/CBG/Corresponding.lean",
+  "Causal/CBG/NoCorresponding.lean",
+  "Causal/CBG/GermGeometry.lean (new)",
+  "Causal/CBG/FromModel.lean",
+  "Causal/Flat/CBG.lean",
+  "Causal/CBG/ETTSection4.lean (docstrings only)",
+  "Causal/CBG/ETTSubExtension.lean (one docstring line)",
+  "Causal.lean (one import)"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "T-abs-cbg-restart-field/restart",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CBG.Geometry.restart_future",
+    "Causal.CBG.Geometry.restart_past",
+    "Causal.CBG.GermGeometry",
+    "Causal.CBG.PreGeometry.restart_future_of_germExt_of_slice",
+    "Causal.CBG.PreGeometry.restart_past_of_germExt_of_slice",
+    "Causal.CBG.CGHDData.exists_germ",
+    "Causal.CBG.Geometry.germExt_future",
+    "Causal.CBG.Geometry.germExt_past",
+    "Causal.CBG.Geometry.toGermGeometry",
+    "Causal.CBG.flatGermGeometry"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Geometry's fields germExt_future/past (A3) and slice_future/past (A4)",
+     "here": "replaced",
+     "note": "by restart_future/past, implied by A3 and A4 together. A3 is implied by the restart; A4 is, where sing₀ = ∅ (from A2 alone)."
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "A3 IS A THEOREM OVER THE NEW GEOMETRY. Geometry.germExt_future and germExt_past keep their names and their types (same type hash in the dump), now theorems. Proof (CGHDData.exists_germ): Zorn gives an extension (U', ψ') of (U, ψ) with no corresponding boundary point (exists_extension_correspondingSet_eq_empty, from exists_extension); a boundary point p of U corresponding to q lies in U', else it would correspond to q for ψ'; ψ' is the germ. No connectedness of U or S and no rigidity are used.",
+    "Consequence for the design: the A3 consumers (ext_continue, continuousWithinAt_update*, tendsto_comp, eq_of_corresponds, mem_sing_iff, isOpen_correspondingSet, exists_isMor_eqOn_correspondingExt, and ett_ext_continue, ett_ext_germ, ett_model_corresponding, ett_C_connexe) stay over Geometry with unchanged types. They do not move to the stronger structure, contrary to the roadmap's sketch; no ETT statement changes.",
+    "STRICTLY WEAKER: NO, where sing₀ = ∅. There the restart is equivalent to the four old facts (Geometry.toGermGeometry, proved). In general it implies A3. Only A4 on a spacetime with BTZ points is not settled, and nothing consumes A4. The gain is what a model has to prove, and in which order: the restart at a point with (3.10), by local uniqueness on a slice, instead of a germ at every corresponding point.",
+    "The roadmap's point (1) (smooth metrics without equation) is consistent with this: A3 fails there, so the restart must fail too, as the evidence says.",
+    "Possible sharpening, not done: LocalModel.GermExtFutureBTZ, GermExtPastBTZ and SliceFutureBTZ, the BTZ residuals of ofLocalModelOfBTZ, could be replaced by the restart at BTZ points with (3.10) only."
+   ],
+   "questions": []
+  }
+ ],
+ "changed_types": [
+  {
+   "decl": "Causal.CBG.Geometry (structure; and its generated mk, rec, recOn, casesOn, mk.inj, mk.injEq, mk.noConfusion, mk.sizeOf_spec, mk._flat_ctor)",
+   "old": "last four fields germExt_future, germExt_past, slice_future, slice_past",
+   "new": "last two fields restart_future, restart_past"
+  },
+  {
+   "decl": "Causal.CBG.Geometry.restart_future",
+   "old": null,
+   "new": "restart_future : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] [T2Space N] [ConnectedSpace N] [SecondCountableTopology N] (s : Str M) (t : Str N) (U : Opens M) (ψ : M → N) (S : Set M) (h : IsMor s t U ψ), InjOn ψ U → (causality s).GloballyHyperbolic → (causality t).GloballyHyperbolic → (causality s).GloballyHyperbolicOn U → (causality t).GloballyHyperbolicOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) → S ⊆ U → (causality s).IsCauchySurface S → (causality s).IsCauchySurfaceOn U S → (causality t).IsCauchySurface (ψ '' S) → (causality t).IsCauchySurfaceOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) (ψ '' S) → ∀ p : M, ∀ q : N, p ∈ frontier (U : Set M) → (causality s).Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ (causality s).Jplus ⊤ S = {p} → MapClusterPt q (𝓝[(U : Set M)] p) ψ → ∃ (U' : Opens M) (ψ' : M → N), U < U' ∧ IsMor s t U' ψ' ∧ EqOn ψ' ψ U ∧ (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S"
+  },
+  {
+   "decl": "Causal.CBG.Geometry.restart_past",
+   "old": null,
+   "new": "restart_past : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] [T2Space N] [ConnectedSpace N] [SecondCountableTopology N] (s : Str M) (t : Str N) (U : Opens M) (ψ : M → N) (S : Set M) (h : IsMor s t U ψ), InjOn ψ U → (causality s).GloballyHyperbolic → (causality t).GloballyHyperbolic → (causality s).GloballyHyperbolicOn U → (causality t).GloballyHyperbolicOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) → S ⊆ U → (causality s).IsCauchySurface S → (causality s).IsCauchySurfaceOn U S → (causality t).IsCauchySurface (ψ '' S) → (causality t).IsCauchySurfaceOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) (ψ '' S) → ∀ p : M, ∀ q : N, p ∈ frontier (U : Set M) → (causality s).Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ (causality s).Jminus ⊤ S = {p} → MapClusterPt q (𝓝[(U : Set M)] p) ψ → ∃ (U' : Opens M) (ψ' : M → N), U < U' ∧ IsMor s t U' ψ' ∧ EqOn ψ' ψ U ∧ (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S"
+  },
+  {
+   "decl": "Causal.CBG.Geometry.germExt_future",
+   "old": "germExt_future : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] [T2Space N] [ConnectedSpace N] [SecondCountableTopology N] (s : Str M) (t : Str N) (U : Opens M) (ψ : M → N) (S : Set M) (h : IsMor s t U ψ), InjOn ψ U → (causality s).GloballyHyperbolic → (causality t).GloballyHyperbolic → (causality s).GloballyHyperbolicOn U → (causality t).GloballyHyperbolicOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) → S ⊆ U → (causality s).IsCauchySurface S → (causality s).IsCauchySurfaceOn U S → (causality t).IsCauchySurface (ψ '' S) → (causality t).IsCauchySurfaceOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) (ψ '' S) → ∀ p : M, ∀ q : N, p ∈ frontier (U : Set M) → p ∈ (causality s).Jplus ⊤ S → MapClusterPt q (𝓝[(U : Set M)] p) ψ → ∃ (O : Opens M) (φ : M → N), p ∈ O ∧ IsMor s t O φ ∧ φ p = q ∧ EqOn φ ψ (O ⊓ U : Opens M)",
+   "new": "same type (identical hash); a field before, a theorem now, in Causal.CBG.GermGeometry"
+  },
+  {
+   "decl": "Causal.CBG.Geometry.germExt_past",
+   "old": "germExt_past : ∀ {M N : Type u} [TopologicalSpace M] [TopologicalSpace N] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] [T2Space N] [ConnectedSpace N] [SecondCountableTopology N] (s : Str M) (t : Str N) (U : Opens M) (ψ : M → N) (S : Set M) (h : IsMor s t U ψ), InjOn ψ U → (causality s).GloballyHyperbolic → (causality t).GloballyHyperbolic → (causality s).GloballyHyperbolicOn U → (causality t).GloballyHyperbolicOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) → S ⊆ U → (causality s).IsCauchySurface S → (causality s).IsCauchySurfaceOn U S → (causality t).IsCauchySurface (ψ '' S) → (causality t).IsCauchySurfaceOn ((isEMorphismOn_of_isMor h).imageOpens U le_rfl) (ψ '' S) → ∀ p : M, ∀ q : N, p ∈ frontier (U : Set M) → p ∈ (causality s).Jminus ⊤ S → MapClusterPt q (𝓝[(U : Set M)] p) ψ → ∃ (O : Opens M) (φ : M → N), p ∈ O ∧ IsMor s t O φ ∧ φ p = q ∧ EqOn φ ψ (O ⊓ U : Opens M)",
+   "new": "same type (identical hash); a field before, a theorem now, in Causal.CBG.GermGeometry"
+  },
+  {
+   "decl": "Causal.CBG.Geometry.slice_future",
+   "old": "slice_future : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] (s : Str M) (U : Opens M) (S : Set M), (causality s).GloballyHyperbolic → (causality s).GloballyHyperbolicOn U → S ⊆ U → (causality s).IsCauchySurface S → (causality s).IsCauchySurfaceOn U S → ∀ p : M, p ∈ frontier (U : Set M) → p ∈ (causality s).Jplus ⊤ S → (causality s).Jminus ⊤ {p} ∩ frontier (U : Set M) ∩ (causality s).Jplus ⊤ S = {p} → ∀ O : Opens M, p ∈ O → ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧ (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S",
+   "new": "removed; Causal.CBG.GermGeometry.slice_future has this type, and Causal.CBG.Geometry.slice_future_of_sing_zero_eq_empty has it with the hypothesis 𝔊.sing s 0 = ∅"
+  },
+  {
+   "decl": "Causal.CBG.Geometry.slice_past",
+   "old": "slice_past : ∀ {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] (s : Str M) (U : Opens M) (S : Set M), (causality s).GloballyHyperbolic → (causality s).GloballyHyperbolicOn U → S ⊆ U → (causality s).IsCauchySurface S → (causality s).IsCauchySurfaceOn U S → ∀ p : M, p ∈ frontier (U : Set M) → p ∈ (causality s).Jminus ⊤ S → (causality s).Jplus ⊤ {p} ∩ frontier (U : Set M) ∩ (causality s).Jminus ⊤ S = {p} → ∀ O : Opens M, p ∈ O → ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧ (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S",
+   "new": "removed; as slice_future"
+  }
+ ],
+ "changed_proofs_or_values_only": [
+  "Causal.CBG.CGHDData.exists_extension",
+  "Causal.CBG.CGHDData.ext_continue",
+  "Causal.CBG.isMor_piecewise",
+  "Causal.CBG.Geometry.ofLocalModelOfGermSlice",
+  "Causal.CBG.Geometry.ofLocalModelOfBTZ",
+  "Causal.CBG.flatGeometry"
+ ],
+ "moved_module_same_name_and_type": {
+  "Causal.CBG.NoCorresponding -> Causal.CBG.Corresponding": [
+   "Causal.CBG.CGHDData.exists_spacelike_corresponding",
+   "Causal.CBG.CGHDData.exists_spacelike_corresponding_past",
+   "Causal.CBG.CGHDData.exists_spacelike",
+   "Causal.CBG.CGHDData.exists_extension"
+  ],
+  "reason": "ext_continue, in Corresponding, now rests on them"
+ },
+ "extra_decls": [
+  "Causal.CBG.PreGeometry.isMor_piecewise",
+  "Causal.CBG.CGHDData.of_extension",
+  "Causal.CBG.CGHDData.exists_extension_correspondingSet_eq_empty",
+  "Causal.CBG.CGHDData.exists_germ",
+  "Causal.CBG.Geometry.slice_future_of_sing_zero_eq_empty",
+  "Causal.CBG.Geometry.slice_past_of_sing_zero_eq_empty",
+  "Causal.CBG.Geometry.toGermGeometry_toGeometry",
+  "Causal.CBG.GermGeometry.ofLocalModelOfGermSlice",
+  "Causal.CBG.GermGeometry.ofLocalModelOfBTZ",
+  "Causal.CBG.flatGermGeometry_toGeometry"
+ ],
+ "design": [
+  "The stronger structure GermGeometry extends Geometry with the four old fields; its constructor is the default value of the two restarts, so an instance written for the old Geometry compiles once the type is renamed (checked on the body of ofLocalModelOfGermSlice).",
+  "Geometry.ofLocalModelOfGermSlice, ofLocalModelOfBTZ, ofLocalModelNoBTZ, flatGeometryOf, flatGeometry keep name and type; the first two are now the toGeometry of the GermGeometry versions.",
+  "The fields are written out rather than through Causal.Causality.SliceRestart: this would import Causal.ErsUniqueness into Geometry and merge the two time directions, which a BTZ model proves separately. That they are the ladder's slice_restart, at W = ⊤, R = U, L = correspondingSet U ψ, is Probe.lean's sliceRestart_of_geometry.",
+  "p ∈ J⁺(Σ) is not a hypothesis of the field, being a consequence of (3.10); p ∈ U' is not asked, Sbierski's slice need not contain p."
+ ],
+ "marks": "Unaffected. No label is marked in any changed module. No declaration cited by a ledger row changes its type: in the dump the only non-generated type change is the removal of Geometry.slice_future and slice_past, which no row cites.",
+ "axioms": "propext, Classical.choice, Quot.sound (cbg, exists_common_extension, exists_isMaximalIn, exists_germ, exists_extension, germExt_future/past, toGermGeometry, GermGeometry.ofLocalModelOfGermSlice, Geometry.ofLocalModelOfBTZ, flatGermGeometry, flat_cbg, flat_cbg_ett, ett_C_connexe, ett_ext_continue, and every theorem of the probe)",
+ "no_circularity": "exists_extension uses Lemma 3.9 (A2 only), then the restart fields; exists_germ uses exists_extension; ext_continue uses exists_germ. In FromModel the restarts come from the model's own A3 and A4, whose proofs do not mention a Geometry. A model may not use exists_germ, nor what derives from it, to prove its restart: said in the SCOPE of Corresponding and GermGeometry.",
+ "probe": {
+  "file": "campaign/T-abs-cbg-restart-field/Probe.lean",
+  "restart_future_of_slice, restart_past_of_slice": "with sing₀(M) = ∅, the conclusion of the field from three inputs, which are the steps of Sbierski's proof of Thm 3.6: C open in ∂U (Lemma 3.8, first clause), a slice in every neighbourhood of a point with (3.10) (IsRestartSlice: Cauchy in an open N, acausal, in closure U, meeting ∂U, maximal), local uniqueness on the slice. The enlargement is Causal.CauchySliceCausal at a point of Σ ∩ ∂U.",
+  "instances": "restartSlice_timelikeLine: IsRestartSlice holds on the timelike line, U = ]-∞, 1[, S = {0}, Σ = {1}. The other two inputs hold in every Geometry (sliceUniqueness_of_geometry, openCorresponding_of_geometry). The three together are not instantiated in dimension > 1; the hyperboloid slice is a model's to prove.",
+  "flat": "flatGermGeometry d has flatGeometry d as its Geometry (rfl), so the flat geometry satisfies the new fields; ett_ext_germ still applies to it."
+ },
+ "checks": {
+  "make check": "exit 0, all gates green (check.log); 22 scaffold sorries, none in a changed file",
+  "dump": "dump-diff.txt (dump_body.lean, dump_cmp.py of T-abs-hoist-dual-cover): 20693 to 20733 constants; removed Geometry.slice_future, slice_past and auxiliary _proof_ constants",
+  "tools": "ladder.py, binder.py, roadmap.py check: green",
+  "layer": "GermGeometry's import closure (82 modules) contains no model module, nor does that of Maximal"
+ },
+ "lean_gx_at_next_bump": {
+  "pinned_at": "51cbb004",
+  "not built here": true,
+  "geometry names it uses": [
+   "Causal.CBG.Geometry (GX/BTZ/CBG.lean: TGeometry.ofLocalModelOfGermSlice, built by hand; ofLocalModelOfBTZ; e0Geometry)",
+   "Causal.CBG.PreGeometry",
+   "Causal.CBG.Geometry.causality_restrict",
+   "Causal.CBG.Dev",
+   "Causal.CBG.cbg",
+   "Causal.CBG.cbg_ett",
+   "Causal.CBG.cbg_isETTMaximal",
+   "Causal.CBG.correspondingSet",
+   "Causal.CBG.LocalModel and FromModel's lemmas (chartedCausality, liftPropOn_*, germ_*, glued*, slice_assemble, extend_of_cauchy_nbhd, isCauchySurfaceOn_sup_of_slice)"
+  ],
+  "it does not use": "Geometry.ofLocalModel*, flatGeometry, CGHDData, ett_*: only in prose",
+  "survive": "every one of them, with the same type; only Geometry itself has new fields",
+  "edit": "GX/BTZ/CBG.lean:2030, TGeometry.ofLocalModelOfGermSlice: return Causal.CBG.GermGeometry.{u}, body unchanged (lines 2117-2120 fill the four fields, the restarts are defaults); then in ofLocalModelOfBTZ (:3352) append .toGeometry, so that e0Geometry keeps its type. Add `import Causal.CBG.GermGeometry` there (the file imports Causal.CBG.Maximal, which does not reach it).",
+  "also": "the glue binders listed by T-abs-cbg-glue-hausdorff and the edits listed by T-abs-hoist-cbg-geometry"
+ },
+ "lean_lorentz": "Pinned; it builds no Geometry. For T-loc-vacuum-geometry: prove restart_future and restart_past, not A3 or A4.",
+ "text_to_update_elsewhere": [
+  "docs/CBG-DESIGN.md §2 (the lines germExt, slice of Level A), §3 step 4, §6: A3 and A4 are GermGeometry's; Geometry asks restart_*; Lemma 3.8 for the morphisms follows from the restart.",
+  "README.md: a row for Causal.CBG.GermGeometry; the row Causal.CBG.* (11) and its sentence on A3/A4.",
+  "programme/ladder.toml: header of the geometry sort (:933, :1775, 'the fields ... germExt_*, slice_* of Causal.CBG.Geometry'); the entries at germ_extension and cauchy_slice whose witness is over Geometry (:6797-6886: cbg, ext_continue, isOpen_correspondingSet, exists_extension and the four data theorems) now rest on the restart, i.e. the edge hypothesis slice_restart. ofLocalModelOfGermSlice (:6805) keeps its two hypotheses. ext_continue's `under` ('no A2 field is read') is no longer true: it reads A2 through Lemma 3.9 and Lemma 3.3. The [[open]] notes (:7722-7734) call A3 and A4 independent fields of Geometry.",
+  "papers/sbierski-mghd/certificate/binder.toml: rows Thm 2.7, 2.8, 3.6, 3.13 (localisation: slice_restart in place of germ_extension and cauchy_slice), Lemma 3.8 (the layer-1 extension is derived, no longer an axiom), :127, :144 (Lemma 3.9 is now in Causal/CBG/Corresponding.lean).",
+  "papers/sbierski-mghd/certificate/curation.toml:167 (mghdlem:ExtendIso, notes): « from the axiom A3 » becomes « from the restart »; the rest stands.",
+  "papers/ett/certificate/curation.toml: the notes 'for rows using A3/A4', the findings :1147 and :1169 ('proved by another route (A3)'); extra_lean_files of prop:Cauchy_point_min and prop:Cauchy_non_max: add Causal/CBG/Corresponding.lean.",
+  "Causal/CauchySliceCausal.lean:18, :35, :244, :281 ('the fields A4 of Causal.CBG.Geometry'): now GermGeometry's fields, and Geometry.slice_*_of_sing_zero_eq_empty. Causal/CorrespondingPoints.lean:13, :79-91, Causal/CorrespondingSpacelike.lean:11, :61 and Causal/CompactMinimal.lean:39 (home of Lemma 3.9 and Thm 3.6), Causal/GluingCompact.lean:74, :349, :514. Outside my write set, docstrings only.",
+  "campaign/T-abs-cauchy-slice-causal/ProbeA4.lean: its last example overrides slice_future of a Geometry and no longer typechecks; superseded by Geometry.slice_*_of_sing_zero_eq_empty.",
+  "programme/roadmap.toml:2963 (CorrespondingCompact from A3): A3 is available over every Geometry as CGHDData.ext_continue."
+ ],
+ "kb_proposals": [
+  "Over Causal.CBG.Geometry the germ extension A3 (Sbierski Lemma 3.8 for the morphisms) is a theorem, CGHDData.exists_germ: extend (U, ψ) by Zorn to a pair without corresponding boundary points (exists_extension_correspondingSet_eq_empty); every corresponding p ∈ ∂U is inside. A model must prove the restart (restart_future, restart_past), never A3, and may not cite A3 for it.",
+  "To weaken a structure's fields without breaking instances: put the old fields in a structure extending it, with the new fields as default values (restart_future := ... in GermGeometry). Give the PreGeometry explicitly in the default, ⟨Str, causality, IsMor⟩: `_` does not unify."
+ ],
+ "notes": "No git write. Another loop's edit of papers/sbierski-mghd/certificate/binder.toml was in the tree during the run; not mine."
+}
