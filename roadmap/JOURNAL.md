@@ -2896,3 +2896,16 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: dc3c23a4 42c995dd 46b241dc, ledgers e421019b
 - wall time: 09:53–10:52; agents in parallel: 3 closers and a referee, then auditors
 - next: T-bbs-hyp-first-cone, T-bbs-cone-recut-circle, T-bbs-ds-side-structure
+
+## 2026-12-23 11:41 · wave of 3 · T-bbs-hyp-first-cone, T-bbs-cone-recut-circle, T-bbs-ds-side-structure
+- T-bbs-hyp-first-cone: closed, by a shorter route than N65 § 2; audit minor (round 1), minor (round 2, exact pairs).
+- T-bbs-cone-recut-circle: closed; audit minor (rounds 1 and 2, exact pairs). Its auditor wrote the whole assembly of T-bbs-hypdegree0 as a rehearsal: it compiles with 0 sorry; a second auditor compiled it and read it against the title (AUDIT-1.json, assembly_rehearsal; AUDIT-2.json, rehearsal). It is not in the library and proves nothing of record yet.
+- T-bbs-ds-side-structure: closed; audit minor (round 1, two lemmas added, read by the closer), Lean clean (round 2). The de Sitter-side structure, light-like points allowed.
+- the second rounds of the first two were crossed: each auditor read the texts of the other. Each corrected the same two overlapping sentences.
+- ruling proposed and not yet taken: DEC-321 (which ℝP¹-structure bbsprop:hypdegree0 is stated for; text in the AUDIT-1.json of T-bbs-ds-side-structure). Needed before a mark on that row, not before the assembly.
+- the row bbsprop:hypdegree0 still has no Lean file (status « none »).
+- promoted: T-bbs-hypdegree0, T-bbs-ds-side-full-turn, T-bbs-lightlike-two-sides.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, hub: all green (make rc 0)
+- commits: fb019136 ac7351c0 15ddeec8, ledgers c57d1b07
+- wall time: 10:54–11:41; agents in parallel: 3
+- next: T-bbs-hypdegree0, T-bbs-ds-side-full-turn, T-bbs-lightlike-two-sides
