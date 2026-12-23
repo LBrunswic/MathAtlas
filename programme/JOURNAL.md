@@ -1779,3 +1779,11 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, lean-lorentz ✓ (1551 strict declarations), ladder ✓, binder ✓, roadmaps ✓, tests ✓, hub: run before the push
 - commits: 0996c0b3 eac37cf6 96075b38
 - next: a planning run (the glue field; what the six targets unblock), then the wave
+
+## 2026-12-23 · planning run after wave 5
+- **Correction.** The last entry says 7 rows of sbierski-mghd have layer 3 in Lean. It is 5: Lemmas 3.9 and 3.11 also use the compactness of the slabs J⁺(Σ) ∩ J⁻(p), which smooth metrics do not have in Lean yet.
+- A second field of Causal.CBG.Geometry does not fit smooth metrics: germExt_future/past (A3) asks a morphism near every corresponding boundary point. It is not Sbierski's Lemma 3.8, it is false with no field equation, and circular for vacuum. cbg uses it at one kind of point only, so a weaker restart field is enough (T-abs-cbg-restart-field). The other fields are proved or have an owner; the table is in the planner's evidence of T-loc-vacuum-geometry and its neighbours.
+- 11 targets added, 7 promoted, 5 rescoped (305 in all). OQ-186 opened (the vacuum equation as a class of metrics).
+- sbierski-schwarzschild's ledger reads lean-lorentz as a second Lean root.
+- binders: ers-predictability 28, 27, 0; sbierski-mghd 19, 19, 5; sbierski-schwarzschild 30, 30, 4
+- wave of 4 started: T-abs-cbg-glue-hausdorff (exclusive, lean-causal), T-loc-vacuum-rigid-germ, T-lor-hypersurfaces, T-lor-time-separation
