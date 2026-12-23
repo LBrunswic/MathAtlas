@@ -1,0 +1,191 @@
+{
+ "target": "T-egf-mixing-criteria",
+ "dispatched_for": "T-egf-reaudit-anchors",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/MixingCriteria.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, correct. Statements reread; all as claimed."
+  }
+ ],
+ "previous_findings": [
+  "1 (two readings of 'spectral gap'): fixed in SCOPE, in the Props and in the ledger; NOT fixed in the section header and the two refutations' docstrings (finding 1).",
+  "2 (title): fixed.",
+  "3 (lambda pi = lambda sufficient, not necessary): fixed.",
+  "4 (H non-empty): fixed.",
+  "5 (OQ-47 variant): fixed."
+ ],
+ "corrections": [
+  {
+   "id": "C-21",
+   "supports_v2": true,
+   "notes": "v2 l.923: submultiplicativity, gamma_N < 1, geometric decay, for lambda invariant and lambda-hat = lambda."
+  },
+  {
+   "id": "C-29",
+   "supports_v2": true,
+   "notes": "The two non-mixing universal witnesses."
+  },
+  {
+   "id": "C-30",
+   "supports_v2": true,
+   "notes": "v2 l.307 as amended by C-79 (some power Q^N of norm < 1, lambda invariant) is EGF.isSummablyL2Mixing_of_pow_contraction; the reversible form is EGF.isSummablyL2Mixing_of_reversible. The paper's standing lambda is finite."
+  },
+  {
+   "id": "C-39",
+   "supports_v2": true,
+   "notes": "v2 l.770."
+  },
+  {
+   "id": "C-56",
+   "supports_v2": true,
+   "notes": "v2 l.805, with lambda-hat = lambda stated."
+  },
+  {
+   "id": "C-57",
+   "supports_v2": true,
+   "notes": "v2 l.815, ||Q^N|| < 1 for some N and lambda invariant."
+  }
+ ],
+ "instances": "The resampling kernel of Bool with the uniform measure: invariance, gamma_1 < 1 and HasTwoSidedSpectralGap (c = 1) proved in Lean, with unitMeanZero non-empty (probe, compiles).",
+ "notes_checked": "kb 0024 puts a hypothesis after the claim that needs it (finding 5); curation finding 1 of the label is stale on OQ-47; finding 0 true.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "No lake build (dispatch). Probe over the strict oleans: #print axioms on every declaration of the four files (264 names), rc 0, all within propext, Classical.choice, Quot.sound. The file with the edits below applied typechecks with warningAsError in a private temporary directory; the edits change comments only and the SCOPE block still ends inside the first 8000 characters the ledger reads."
+ },
+ "scope": "Read-only. No edit outside this AUDIT-2.json, no git write, no background job; probes in a private /tmp directory, removed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/MixingCriteria.lean:642, :1004, :1011",
+   "what": "'main.tex:274 as printed is false' is false as a sentence: in the spectral-radius reading (b) l.274 is true for lambda invariant, as the file's own SCOPE and the docstring of SpectralGapRemarkExponentialPrinted say. Same wording for l.273 and in the section header. Residue of AUDIT-1 finding 1.",
+   "fix": "Say 'in the gloss reading (a)'.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "642",
+     "old": "/-! ## The remark as printed: a one-sided spectral gap -/",
+     "new": "/-! ## The remark in the gloss reading (a): a one-sided spectral gap -/"
+    },
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "1004",
+     "old": "/-- **The remark of `main.tex:273` as printed is false** (C-30): the swap. -/",
+     "new": "/-- **The remark of `main.tex:273` is false in the gloss reading (a)** (C-30): the swap. -/"
+    },
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "1011",
+     "old": "/-- **`main.tex:274` as printed is false**: the swap's iterates do not decay. -/",
+     "new": "/-- **`main.tex:274` is false in the gloss reading (a)**: the swap's iterates do not decay. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/MixingCriteria.lean:72-77",
+   "what": "Stale SCOPE: conze2013ergodicity has since been consulted ((SG) is reading (b): C-79); the equivalence of the N-power form with the Gelfand radius is formalized (EGF.exists_mixingCoeff_lt_one_iff); 'not necessary' is formalized (EGF.DirichletZMod3.witness: lambda not invariant, summably mixing); DEC-145 ruled OQ-47.",
+   "fix": "Cite them. The edit keeps the line count, so the :127, :146, :254, :357, :393, :405 references elsewhere stay right.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "72-77",
+     "old": "`main.tex:818`, `:833` (C-28(a)). `conze2013ergodicity` was not consulted. `γ_N` is `‖Tᴺ‖²` by\ndefinition; Gelfand's formula (not formalized) turns spectral radius `< 1` into `∃ N, ‖Tᴺ‖ < 1`.\n`λπ = λ` is sufficient, not necessary (not formalized: a resampling kernel to a `λ̂ ~ λ`, `λ̂ ≠ λ`,\nwith bounded density is summably mixing). The criteria take `λ̂ = λ`, where both readings of OQ-47\nagree; the swap's non-mixing holds for every `λ̂` in `EGF.Defs`' reading. `IsSummablyL2MixingHat`\nis one variant",
+     "new": "`main.tex:818`, `:833` (C-28(a)). (b) is property (SG) of `conze2013ergodicity` (C-79). `γ_N` is\n`‖Tᴺ‖²` by definition; `∃ N, ‖Tᴺ‖ < 1` is Gelfand radius `< 1` (`EGF.exists_mixingCoeff_lt_one_iff`,\n`EGF/SpectralGap/Bridges.lean`). `λπ = λ` is sufficient, not necessary (`EGF.DirichletZMod3.witness`,\n`EGF/Alpha/Dirichlet.lean`). The criteria take `λ̂ = λ`, where both readings of OQ-47 agree; the\nswap's non-mixing holds for every `λ̂` in `EGF.Defs`' reading (of record: DEC-145). `IsSummablyL2MixingHat`\nis one variant"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/MixingCriteria.lean:37-41, :650-651, :684",
+   "what": "Omitted hypotheses: lambda finite (rows 1 and 3); lambda finite and lambda pi = lambda (row 5), whose declaration concludes gamma_1 < 1, the bound (1-c)/(1+c) living in the proof only and being negative for c > 1; lambda pi = lambda for reading the two Rayleigh conditions as spectra.",
+   "fix": "Add them.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "37",
+     "old": "| under `λπ = λ` the transfer `T : φ ↦ d((φλ)π)/dλ` composes, keeps the mean, contracts `L²(λ)` |",
+     "new": "| under `λπ = λ`, `λ` finite, the transfer `T : φ ↦ d((φλ)π)/dλ` composes, keeps the mean, contracts `L²(λ)` |"
+    },
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "39",
+     "old": "| **the corrected criterion** (C-30): `λπ = λ` and",
+     "new": "| **the corrected criterion** (C-30): `λ` finite, `λπ = λ` and"
+    },
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "41",
+     "old": "| reversible `π`, spectrum on mean-zero functions in `[−1 + c, 1 − c]` ⇒ `γ₁ ≤ (1 − c)/(1 + c)` |",
+     "new": "| `λ` finite, `λπ = λ`, `π` reversible, spectrum on mean-zero functions in `[−1 + c, 1 − c]` ⇒ `γ₁ < 1` (in the proof, `γ₁ ≤ max(0, (1 − c)/(1 + c))`), summable mixing, exponential decay |"
+    },
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "650-651",
+     "old": "For a\nreversible `π` this is exactly `sup σ(T|_{H₀}) ≤ 1 − c`. -/",
+     "new": "For a\nreversible `π` with `λπ = λ` this is exactly `sup σ(T|_{H₀}) ≤ 1 − c`. -/"
+    },
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "684",
+     "old": "`|⟨Tφ, φ⟩| ≤ (1 − c)‖φ‖²`. For a reversible `π` this is \"the spectrum",
+     "new": "`|⟨Tφ, φ⟩| ≤ (1 − c)‖φ‖²`. For a reversible `π` with `λπ = λ` this is \"the spectrum"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/MixingCriteria.lean:965",
+   "what": "'an EGF in the sense of def:egf': the theorem is about EGF.IsEGF, the printed sense, no longer of record (DEC-146).",
+   "fix": "Say 'printed sense'. (The swap is an EGF of record too: EGF.Swap.isEGFErgodic_flow.)",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/MixingCriteria.lean",
+     "lines": "965",
+     "old": "/-- **The swap is an EGF** in the sense of `def:egf`, with one move and the uniform weight",
+     "new": "/-- **The swap is an EGF** in the printed sense of `def:egf` (`EGF.IsEGF`), with one move and the uniform weight"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0024-mixing-under-invariance.md:12-15; papers/egf/certificate/curation.toml def:summably_mixing; papers/egf/programme/corrections.toml C-30; papers/egf/programme/roadmap.toml:176",
+   "what": "kb 0024 states the transfer formula before the hypothesis (e preserves lambda) it needs; the ledger's OQ-47 finding ignores DEC-145; C-30's finding still says the source was not consulted; the target's title says a spectral radius below 1 suffices, false without lambda invariant (EGF.not_spectralRadiusCriterionWithoutInvariance).",
+   "fix": "Four one-sentence edits.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0024-mixing-under-invariance.md",
+     "lines": "11-14",
+     "old": "The kernel\nof an automorphism `e` has `transfer … n φ =ᵐ φ ∘ e.symm^[n]` (`EGF.transfer_deterministic_ae`), so\n`γ_n = γ_0` (`EGF.mixingCoeff_deterministic`) and, when `e` preserves the σ-finite `λ` and\n`unitMeanZero λ` is non-empty (not for a Dirac mass), it is not summably mixing",
+     "new": "The kernel\nof an automorphism `e` preserving the σ-finite `λ` has `transfer … n φ =ᵐ φ ∘ e.symm^[n]`\n(`EGF.transfer_deterministic_ae`), so `γ_n = γ_0` for every invariant `λ̂ ≪ λ`\n(`EGF.mixingCoeff_deterministic`) and, when `unitMeanZero λ` is non-empty (not for a Dirac mass), it is not summably mixing"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "20",
+     "old": "that reading must take lambda-hat sigma-finite; the swap fails it for every finite lambda-hat (EGF.Swap.not_isSummablyL2MixingHat_of_finite).",
+     "new": "that reading must take lambda-hat sigma-finite; the swap fails it for every finite lambda-hat (EGF.Swap.not_isSummablyL2MixingHat_of_finite). DEC-145 rules OQ-47: the L2(lambda) reading of EGF.Defs is of record."
+    },
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": "543",
+     "old": "conze2013ergodicity was not consulted.",
+     "new": "conze2013ergodicity was consulted later: its property (SG) is the operator reading (C-79)."
+    },
+    {
+     "file": "papers/egf/programme/roadmap.toml",
+     "lines": "176",
+     "old": "a spectrum bounded away from 1 alone does not give summable L2-mixing (the swap of two points), a spectral radius below 1 does\"",
+     "new": "a spectrum bounded away from 1 alone does not give summable L2-mixing (the swap of two points), a spectral radius below 1 does when lambda is invariant\""
+    }
+   ]
+  }
+ ]
+}

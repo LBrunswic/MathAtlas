@@ -62,7 +62,9 @@ logits in `[−1/480, 1/480]`, `12624 + 1/200` (uniform weights: `6521 + 1/200`,
 
 No `sorry`, no cited input, no corrections entry. `theo:universality_true` is not marked. The
 numbers are upper bounds from certified contractions, not true lengths. Class 3 for targets
-`F_term ≤ Mλ` and no lower bound on `dλ̂/dλ` is **open**: the gap bounds only `‖dλ̂/dλ − 1‖₂`. In
+`F_term ≤ Mλ` and no lower bound on `h = dλ̂/dλ` is **open**: the gap bounds `‖h − 1‖₂` and gives
+`h ∈ L^q` for some `q > 2`, and `1/h ∈ L^q` for `ρ² < m^q` if `αᵢ ≥ m wᵢ`, `m > 0`, `w ≥ 0`
+(`EGF/Alpha/DensityTails.lean`), but no essential lower bound is proved. In
 class 2 `K` and `r` each carry `e^{2B}`, hence `e^{4B}·2640/23` in front of `M`. Nothing says
 a trained head lies in a class. Nothing is ported from GFNBounds; `hasQuantSampler_of_geometric`
 and `IsQuantSampler.length_le` repeat arguments of `EGF/Quant/Families.lean` in a more general form.

@@ -1,0 +1,119 @@
+{
+ "target": "T-egf-universality-ergodic",
+ "dispatched_for": "T-egf-reaudit-anchors",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/UniversalityErgodic.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, correct. The only change since AUDIT-1 is the SCOPE paragraph (b418bec8, 37fc5839); its two new citations were checked against the statements of EGF.not_universalityErgodicSigmaFinite and EGF.weights_bounded_below_not_universal and are right."
+  }
+ ],
+ "previous_findings": [
+  "1 (non-mixing of the witnesses): settled, proved in EGF/MixingCriteria.lean; one docstring still says otherwise (finding 2).",
+  "2 (which ergodicity): qualified in REPORT master_notes and in the ledger.",
+  "3 (four original Markov lemmas): fixed."
+ ],
+ "corrections": [
+  {
+   "id": "C-29",
+   "supports_v2": true,
+   "notes": "v2 l.904 is EGF.universality_of_ergodic with EGF.not_universal_of_not_ergodic (through isKernelErgodic_congr); added hypothesis 'finite' named and now known to be needed."
+  },
+  {
+   "id": "C-39",
+   "supports_v2": true,
+   "notes": "v2 l.913-919 follows the Lean proof."
+  },
+  {
+   "id": "C-50",
+   "supports_v2": true,
+   "notes": "v2 l.240 is EGF.IsKernelErgodic, its null-set remark isKernelErgodic_congr, the converse for positive weights IsEGFPolicy.isKernelErgodic."
+  },
+  {
+   "id": "C-68",
+   "supports_v2": true,
+   "notes": "v2's pointer to Theorems 3.4-3.6."
+  },
+  {
+   "id": "C-74",
+   "supports_v2": true,
+   "notes": "bounded densities and the family form, as in v2 l.904."
+  },
+  {
+   "id": "C-80",
+   "supports_v2": true,
+   "notes": "v2 l.312: any set of generative flows."
+  }
+ ],
+ "instances": "EGF.isUniversalPolicy_addCircle and the swap inhabit every hypothesis. The unqualified title is refuted by a two-point chain ergodic for lambda and not universal (probe on EGF.Sink.pol; in the library EGF.absorbKernel_not_universal).",
+ "notes_checked": "kb 0019, kb 0063 and the curation sentences: true. Line references to this file in kb 0063, corrections.toml (C-23, C-39, C-50, C-74, C-80), Alpha/Invariance, Alpha/Dirichlet and Alpha/Kozlov are all off by 2 since the SCOPE edits of 2026-12-23; finding 3's edit takes two lines out of the docstring and makes them right again, so none of them needs an edit.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "No lake build (dispatch). Probe over the strict oleans: #print axioms on every declaration of the four files (264 names), rc 0, all within propext, Classical.choice, Quot.sound. The file with the edits below applied typechecks with warningAsError in a private temporary directory; the edits change comments only and the SCOPE block still ends inside the first 8000 characters the ledger reads."
+ },
+ "scope": "Read-only. No edit outside this AUDIT-2.json, no git write, no background job; probes in a private /tmp directory, removed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/UniversalityErgodic.lean:9, :42",
+   "what": "The title 'a fixed policy is eps-universal iff it is ergodic' is false without a finite invariant measure equivalent to lambda (EGF.absorbKernel_not_universal: ergodic for lambda, not universal). The table row of universal_iff_ergodic omits it too. The theorems carry it.",
+   "fix": "Add the hypothesis.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/UniversalityErgodic.lean",
+     "lines": "9",
+     "old": "# Theorem B.1 without mixing: a fixed policy is ε-universal iff it is ergodic",
+     "new": "# Theorem B.1 without mixing: a fixed policy with a finite invariant `λ̂ ~ λ` is ε-universal iff it is ergodic"
+    },
+    {
+     "file": "lean-egf/EGF/UniversalityErgodic.lean",
+     "lines": "41",
+     "old": "| the equivalence for one policy, and for its family `{π} × L²₊(λ)` |",
+     "new": "| given a finite invariant `λ̂ ~ λ`: the equivalence for one policy, and for its family `{π} × L²₊(λ)` |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/UniversalityErgodic.lean:45, :1782",
+   "what": "Stale: 'that not IsSummablyL2Mixing is T-egf-mixing-criteria's, not proved here'; it is in the strict library. The row 'non-mixing universal policies' gives no source for the non-mixing.",
+   "fix": "Cite EGF/MixingCriteria.lean.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/UniversalityErgodic.lean",
+     "lines": "44",
+     "old": "| non-mixing universal policies: one translation of infinite order of the circle; the swap of two points |",
+     "new": "| non-mixing universal policies: one translation of infinite order of the circle; the swap of two points (universality here, non-mixing in `EGF/MixingCriteria.lean`) |"
+    },
+    {
+     "file": "lean-egf/EGF/UniversalityErgodic.lean",
+     "lines": "1782",
+     "old": "does not reach it; that `¬ IsSummablyL2Mixing` is T-egf-mixing-criteria's, not proved here. -/",
+     "new": "does not reach it (`EGF.Swap.not_isSummablyL2Mixing`, `EGF/MixingCriteria.lean`). -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/UniversalityErgodic.lean:65-80",
+   "what": "Stale: 'not the topological ergodicity of def:egf (OQ-48)': DEC-146 replaced it by measure ergodicity of the group, equivalent to the kernel's for positive weights; OQ-47 is ruled (DEC-145).",
+   "fix": "Rewrap with the rulings. Keep the new block at 14 lines: this restores the line references of other files.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/UniversalityErgodic.lean",
+     "lines": "65-81",
+     "old": "C-29 (mixing replaced by ergodicity, ergodicity necessary), adopted by DEC-144 and applied in v2. Reading\ntaken: \"ergodic\" is Walters' invariant sets for the kernel (`IsKernelErgodic`), relative to the\ninvariant `λ̂` of `def:summably_mixing`, which under `λ̂ ~ λ` is the same as relative to `λ`.\nNecessity needs no invariant measure; sufficiency assumes the invariant `λ̂ ~ λ` finite (an\ninfinite `λ̂` with summable mixing forces a trivial `λ`, `EGF.trivial_of_lamHat_univ_eq_top`, but\nunder ergodicity alone finiteness cannot be dropped, even for a σ-finite `λ̂`:\n`EGF.not_universalityErgodicSigmaFinite`, `EGF/Alpha/Liouville.lean`; nor for an EGF of record with\n`λ`-preserving moves and weights bounded below: `EGF.weights_bounded_below_not_universal`,\n`EGF/Alpha/NotUniversal.lean`). No theorem of this file assumes mixing except `isKernelErgodic_of_tendsto` and `isKernelErgodic_of_isSummablyL2Mixing`,\nwhich read `def:summably_mixing` as `EGF.Defs` does; the others do not depend on OQ-47. The\n`Markov.*` block ports GFNBounds' density action (wave 0: copied, not imported; each ported\ndeclaration names its source); four of its lemmas are original\n(`ae_apply_eq_indicator_of_withDensity_invariant`, `ae_eq_const_of_densityAction_eq`,\n`tendsto_birkhoffAverage_densityActionL2`, `densityAction_toReal_rnDeriv`). \"Ergodic\" here is\nergodicity for the finite invariant `λ̂ ~ λ`, not the topological ergodicity of `def:egf`\n(`main.tex:221`, OQ-48), which does not imply it in general.\n",
+     "new": "C-29 (mixing replaced by ergodicity, ergodicity necessary), adopted by DEC-144 and applied in v2.\nReading taken: \"ergodic\" is Walters' invariant sets for the kernel (`IsKernelErgodic`), relative to the\ninvariant `λ̂` of `def:summably_mixing`, which under `λ̂ ~ λ` is the same as relative to `λ`. Necessity\nneeds no invariant measure; sufficiency assumes the invariant `λ̂ ~ λ` finite (an infinite `λ̂` with summable\nmixing forces a trivial `λ`, `EGF.trivial_of_lamHat_univ_eq_top`, but under ergodicity alone finiteness\ncannot be dropped, even for a σ-finite `λ̂`: `EGF.not_universalityErgodicSigmaFinite`,\n`EGF/Alpha/Liouville.lean`; nor for an EGF of record with `λ`-preserving moves and weights bounded below:\n`EGF.weights_bounded_below_not_universal`, `EGF/Alpha/NotUniversal.lean`). No theorem of this file assumes\nmixing except `isKernelErgodic_of_tendsto` and `isKernelErgodic_of_isSummablyL2Mixing`, which read\n`def:summably_mixing` as `EGF.Defs` does (of record: DEC-145). The `Markov.*` block ports GFNBounds' density\naction (wave 0: copied, not imported; each ported declaration names its source); four of its lemmas are original\n(`ae_apply_eq_indicator_of_withDensity_invariant`, `ae_eq_const_of_densityAction_eq`,\n`tendsto_birkhoffAverage_densityActionL2`, `densityAction_toReal_rnDeriv`). \"Ergodic\" here is of the kernel; the\n`def:egf` of record (DEC-146) asks it of the group of the moves, equivalent for positive weights (`EGF.isEGFErgodic_iff_isKernelErgodic`).\n"
+    }
+   ]
+  }
+ ]
+}

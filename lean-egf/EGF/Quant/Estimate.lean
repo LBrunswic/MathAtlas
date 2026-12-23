@@ -1296,7 +1296,7 @@ variable (lam : Measure S) [SigmaFinite lam] (F : GenerativeFlow S) {Finit : Mea
   [IsProbabilityMeasure Finit]
 
 /-- `F_init + δF_init + F_in = κ̂ + F_out` (inline as `hV` in the proof of
-`reverse_isFlowMatching_iff`, `EGF/Loss.lean:1174–1180`). -/
+`reverse_isFlowMatching_iff`, `EGF/Loss.lean:1180–1185`). -/
 theorem finit_add_inferenceDefect_add_inflow (F : GenerativeFlow S) (Finit : Measure S)
     [IsProbabilityMeasure Finit] :
     Finit + inferenceDefect F.policy F.outflow Finit + F.outflow.bind F.policy

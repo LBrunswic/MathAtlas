@@ -8,9 +8,9 @@ import Mathlib.Dynamics.Ergodic.AddCircle
 `f_in = dF_in/dλ` of `main.tex:196`; correction C-6, and C-7/C-8 for measure-preserving moves).
 The label is marked in `EGF/BackwardPolicy.lean` in its corrected form of record
 (`EGF.backward_policy_rnDeriv`, DEC-141); this file adds no mark. It proves the author's sentence
-(2026-11-21): "the F_in domination in the context of the paper is a straightforward consequence of
-the diffeomorphism decomposition of the policy", in the form of record
-`F_out π = ∑ᵢ (Φᵢ)₊(αⁱ F_out) ≪ ∑ᵢ (Φᵢ)₊λ ≪ λ` as soon as `(Φᵢ)₊λ ≪ λ` for every `i`.
+(DEC-141): "The fin domination in the context of the paper is a straightforward consequence of
+the diffeomorphism decomposition of the policy" (`F_in ≪ λ`), in the form of record
+`F_out π = ∑ᵢ (Φᵢ)₊(αⁱ F_out) ≪ ∑ᵢ (Φᵢ)₊λ ≪ λ` as soon as `F_out ≪ λ` and `(Φᵢ)₊λ ≪ λ` for every `i`.
 
 > where $\finit = \frac{d\Finit}{d\lambda}$, $\fterm=\frac{d\Fterm}{d\lambda}$ and
 > $\finstar=\frac{d\Finstar}{d\lambda} = \frac{d(\Foutstar\ForwardPolicyStar)}{d\lambda}$.
@@ -41,13 +41,13 @@ the diffeomorphism decomposition of the policy", in the form of record
 | `inflow_ac_of_map_ac`, `bind_ac_of_map_ac` | `(Φᵢ)₊λ ≪ λ`, `F_out ≪ λ` ⟹ `F_in ≪ λ`, `λπ ≪ λ`; any measurable space, no σ-finiteness |
 | `inflow_ac_of_bind_ac`, `bind_withDensity_ac`, `inflow_ac_forall_iff` | any kernel: `λπ ≪ λ` ⟺ every `F_out ≪ λ` has `F_out π ≪ λ` |
 | `bind_ac_iff_map_ac` | positive weights: `λπ ≪ λ ⟺ ∀ i, (Φᵢ)₊λ ≪ λ` (the hypothesis is necessary) |
-| `inflow_eq_withDensity_sum_rnDeriv` | `f_in = ∑ᵢ d((Φᵢ)₊(αⁱ F_out))/dλ`, the inflow density with no inverse |
+| `inflow_eq_withDensity_sum_rnDeriv` | `λ` σ-finite, `F_out` finite, `F_in ≪ λ`: `f_in = ∑ᵢ d((Φᵢ)₊(αⁱ F_out))/dλ`, the inflow density with no inverse |
 | `InflowAC.of_map_ac`, `.of_bind_ac`, `.of_isEGF`, `.of_quasiMeasurePreserving`, `.of_measurePreserving` | `EGF.InflowAC` discharged |
 | `InflowAC.of_map_eq_withDensity` | the hypotheses of `EGF.inflowAC_of_isEGFPolicy` imply the nonsingular ones |
-| `map_ac_of_measurePreserving`, `map_ac_of_leftInverse`, `map_ac_of_differentiable`, `map_ac_of_diffeomorph`, `map_ac_diffeoEquiv` | the instances: measure-preserving maps; Haar measure and a differentiable (left) inverse; `Cⁿ` diffeomorphisms |
+| `map_ac_of_measurePreserving`, `map_ac_of_leftInverse`, `map_ac_of_differentiable`, `map_ac_of_diffeomorph`, `map_ac_diffeoEquiv` | the instances: measure-preserving maps; Haar measure and a differentiable (left) inverse; `Cⁿ` diffeomorphisms, `n ≥ 1` |
 | `InflowAC.of_diffeomorph`, `InflowAC.of_equiv_addHaar` | the Euclidean `InflowAC`, no Jacobian |
-| `backward_policy_measurePreserving`, `inflow_eq_withDensity_measurePreserving` | the four conclusions of `EGF.backward_policy` with `J ≡ 1`; `f_in = ∑ᵢ (αⁱ f_out)∘Φᵢ⁻¹` |
-| `rnDeriv_map_ae_eq_one`, `coordJac_ae_eq_one` | `|J| = 1` a.e.: the `λ`-Jacobian, and the coordinate one for Haar measure |
+| `backward_policy_measurePreserving`, `inflow_eq_withDensity_measurePreserving` | measure-preserving measurable bijections: the four conclusions of `EGF.backward_policy` with `J ≡ 1`; `f_in = ∑ᵢ (αⁱ f_out)∘Φᵢ⁻¹` |
+| `rnDeriv_map_ae_eq_one`, `coordJac_ae_eq_one` | measure-preserving moves: `|J| = 1` a.e., the `λ`-Jacobian (`λ` σ-finite), and the coordinate one (Haar measure, `Φᵢ⁻¹` differentiable) |
 | `not_map_ac_acMap`, `doubling_witness` | the strict counterexample violates exactly `(Φᵢ)₊λ ≪ λ`; a non-invertible move covered |
 
 ## Hypothesis checklist
@@ -56,7 +56,7 @@ the diffeomorphism decomposition of the policy", in the form of record
 |---|---|
 | `𝒮` a differential (Riemannian) manifold | ⚠ weakened: any measurable space |
 | `λ ≪` Lebesgue (`:731`) / the volume (`:217`) | corrected (C-6, C-7): `(Φᵢ)₊λ ≪ λ` (nonsingular moves), the form of record; necessary for positive weights (`bind_ac_iff_map_ac`) |
-| `Φᵢ` diffeomorphisms | ⚠ weakened: measurable maps, no inverse (`IsEGFPolicy`); homeomorphisms in `.of_isEGF` |
+| `Φᵢ` diffeomorphisms | ⚠ weakened: measurable maps, no inverse (`IsEGFPolicy`); homeomorphisms in `.of_isEGF`; measurable bijections where `Φᵢ⁻¹` is written (`backward_policy_measurePreserving`, `inflow_eq_withDensity_measurePreserving`) and in `.of_map_eq_withDensity` |
 | `F_out = f_out λ` | ⚠ weakened: `F_out ≪ λ` (any measure for the `≪` statements, finite for the density) |
 | `λ` σ-finite (target's (4)) | ⚠ weakened: not assumed in `backward_policy_measurePreserving` |
 | `|J_s Φᵢ⁻¹|` an arbitrary Jacobian | ⚠ strengthened: measure-preserving moves (`|J| = 1`) in `backward_policy_measurePreserving`, `inflow_eq_withDensity_measurePreserving`, `coordJac_ae_eq_one`, `rnDeriv_map_ae_eq_one`; the general case is `EGF.backward_policy_rnDeriv` |
@@ -66,7 +66,7 @@ the diffeomorphism decomposition of the policy", in the form of record
 ## SCOPE (disclosed)
 
 No `sorry`. No `**` mark: `theo:backward_policy` is certified in `EGF/BackwardPolicy.lean`; this
-file anchors C-6 (`inflow_ac_of_map_ac`, `InflowAC.of_map_ac`) and supports C-7/C-8 by the
+file anchors C-6 (`inflow_ac_of_map_ac`, `InflowAC.of_map_ac`; `IsEGFPolicy.inflow_eq_sum_map`; for the density `inflow_eq_withDensity_of_map_ac`; `map_ac_of_diffeomorph`) and supports C-7/C-8 by the
 measure-preserving form. Nothing about Corollary 3.10 (T-egf-loss). No torus or sphere is built
 (T-egf-families, T-egf-families-sphere): `map_ac_of_measurePreserving` is their entry point. The
 circle in `doubling_witness` is a non-vacuity witness for non-invertible moves, not a family.
@@ -194,7 +194,7 @@ theorem bind_ac_iff_map_ac (lam : Measure S) {π : Kernel S S} {Φ : Fin p → S
   exact (h2.map (hπ.measurable_map i)).trans h1
 
 -- ported from GFNBounds.Core.EGF.IsEGFPolicy.weight_le_one (lean/GFNBounds/Core/UniversalityBody.lean:233)
-/-- The weights are at most `1` (`main.tex:219`: `α : 𝒮 → [0,1]ᵖ`). -/
+/-- The weights are at most `1` (`main.tex:221`: `α : 𝒮 → [0,1]ᵖ`). -/
 theorem IsEGFPolicy.weight_le_one {π : Kernel S S} {Φ : Fin p → S → S} {α : Fin p → S → ℝ}
     (h : IsEGFPolicy π Φ α) (i : Fin p) (s : S) : α i s ≤ 1 := by
   have hle := Finset.single_le_sum (fun j _ => h.weight_nonneg j s) (Finset.mem_univ i)
@@ -262,8 +262,8 @@ theorem InflowAC.of_bind_ac (lam : Measure S) (F : GenerativeFlow S)
     (h : lam.bind F.policy ≪ lam) (hout : F.outflow ≪ lam) : InflowAC lam F :=
   inflow_ac_of_bind_ac lam F.policy h hout
 
-/-- **`InflowAC` for an EGF** (`EGF.IsEGF`, homeomorphic moves) with nonsingular moves. No Borel
-hypothesis: the measurability of the moves is part of `IsEGFPolicy`. -/
+/-- **`InflowAC` for an EGF as printed** (`EGF.IsEGF`, homeomorphic moves) with nonsingular moves;
+for the `def:egf` of record (DEC-146), whose moves are nonsingular by definition, it is `EGF.IsEGFErgodic.inflowAC` (`EGF/DefEGF.lean`). No Borel hypothesis: the measurability of the moves is part of `IsEGFPolicy`. -/
 theorem InflowAC.of_isEGF [TopologicalSpace S] (lam : Measure S) (F : GenerativeFlow S)
     {Φ : Fin p → S ≃ₜ S} {α : Fin p → S → ℝ} (hE : IsEGF F Φ α)
     (hΦ : ∀ i, lam.map (Φ i) ≪ lam) (hout : F.outflow ≪ lam) : InflowAC lam F :=

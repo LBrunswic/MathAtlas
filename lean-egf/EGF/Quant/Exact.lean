@@ -60,8 +60,10 @@ The label is not marked: it is certified in `EGF/UniversalFamily.lean` in its co
 record (C-18, `ε`-universality), which this file confirms: the exact form fails on `𝕋²`, for bounded
 densities, the uniform target and an explicit `L²` gap (`EGF.exact_universality_fails` is the witness
 on `Bool`). (4) is non-constructive: no `f_init` is exhibited. The refuted families use one policy
-(uniform weights, fixed translations); a family whose translations or weights also vary is not
-refuted here, since `f_init` depends on the policy. An exact stopping *rule* always exists between
+(uniform weights, fixed translations), since `f_init` depends on the policy. Families with countably
+many constant positive weights and translations are refuted, with one `f_init`, in
+`EGF/Quant/ExactGeneric.lean`; the family with free translations is not. An
+exact stopping *rule* always exists between
 two laws `≪ λ` of a chain ergodic for the invariant `λ` (Rost's filling scheme, rost1971markoff
 Satz 2, 2a, cited as a remark and not used); (4) says that none is the stopping rule of a finite
 outflow. Outflows are finite by definition ("a finite non-negative measure", `main.tex:161`):
@@ -1101,7 +1103,9 @@ theorem minimalMoves_series_not_liftable (b : Fin 4 → UnitAddTorus (Fin 2)) {�
 `ε`-universal and not universal in the exact sense of Definition 3.2 as printed**
 (`main.tex:249–252`; C-18): `EGF.l2ToroidalModel`, every `f_out ≥ 0` in `L²`. Its flows are EGFs, its
 policy has a spectral gap; the target of the failing pair is uniform. The family of `main.tex:288`
-has the translations among its parameters (`EGF.l2ToroidalModelFree`); it is not refuted here. -/
+has the translations among its parameters (`EGF.l2ToroidalModelFree`); it is not refuted, but
+its restriction to countably many translations is
+(`EGF.minimalMoves_countable_eps_universal_not_exact`). -/
 theorem minimalMoves_eps_universal_not_exact (b : Fin 4 → UnitAddTorus (Fin 2)) :
     IsUniversalFamilyEps volume
         (affineToroidalFamily minimalMoves (l2ToroidalModel (by norm_num) b)) ∧

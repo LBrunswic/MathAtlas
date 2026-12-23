@@ -1,0 +1,211 @@
+{
+ "target": "T-egf-tori-minimal",
+ "dispatched_by": "T-egf-reaudit-anchors",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/ToriMinimal.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file; statements reread against main.tex; partial or cited as disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Not rebuilt: the file has one commit, its graduation, and a clean working tree. A probe importing the compiled strict modules ran #print axioms on every top-level theorem, definition and named instance of the four files (389): only propext, Classical.choice, Quot.sound."
+ },
+ "previous_audit": "AUDIT-1: findings 1, 2, 4, 5 fixed (5 in the REPORT, not in the checklist row of the file: see findings); 3 fixed for the quotes of l.291, l.149, l.493 and the tags; 6 done in EGF.universality_tori_one_of_mem (EGF/FamiliesOfRecord.lean), an anchor of C-28.",
+ "corrections_checked": "C-28, C-29, C-53, C-55, C-56, C-67 against v2 dd23fb9 ll. 330-337, 805-806, 948, 1177: the anchors support the applied text.",
+ "cited_props": "No cited Prop is used in this file.",
+ "kb_and_notes": "kb entries 0020-0029 and the four curation rows read; every EGF.* name they use exists in the strict library, except module names and possessives.",
+ "edits_checked": "Each old string occurs exactly once in its file, no two edits overlap, the edited TOML parses, and the edited Lean files are identical to the present ones once comments are stripped. Line numbers are those of the present files.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/ToriMinimal.lean \"What is proved\", universality rows",
+   "what": "False as written: the row ending \"one random translation in every d: ε-universal for every choice of translations\" covers ae_universality_tori_translation, which holds for almost every translation only (at c = 0 with the identity move it fails: not_universality_tori_sl_one). The rows also omit the richness hypothesis (C-31), and \"such an element\" does not describe universality_tori_of_mem_translation, which takes a Kronecker translation.",
+   "fix": "Separate the two quantifiers and state the hypotheses.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "| the minimal four moves, the RL moves (both readings of C-34), one move in every `d ≥ 2`, one random translation in every `d`: ε-universal for every choice of translations |",
+     "new": "| with a rich model, ε-universal: the minimal four moves, the RL moves (both readings of C-34) and, for some `M ∈ SL_d(ℤ)` in every `d ≥ 2`, the one move `x ↦ Mx + b`, for every choice of translations; any moves including `x ↦ x + c`, for almost every `c`, in every `d` |",
+     "lines": [
+      55,
+      55
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "| such an element in the group of the moves, a rich model ⇒ ε-universal |",
+     "new": "| such an element, or a translation `x ↦ x + c` with `e_k(c) ≠ 1` for `k ≠ 0`, in the group of the moves, a rich model ⇒ ε-universal |",
+     "lines": [
+      54,
+      54
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "| l.293 for every `d ≥ 2`; the minimal moves meet it;",
+     "new": "| l.293 for every `d ≥ 2`, with a rich model; the minimal moves meet it;",
+     "lines": [
+      56,
+      56
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "| C-28 (b): on `𝕋¹` one translation of infinite order suffices |",
+     "new": "| C-28 (b): on `𝕋¹`, with a rich model, one translation of infinite order suffices |",
+     "lines": [
+      57,
+      57
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/ToriMinimal.lean header",
+   "what": "The parenthesis cites not_isUniversalFamilyEps_constOutflow for \"a model whose heads ignore the state is never ε-universal\". That declaration is about the constant model and needs d ≥ 1 (at d = 0 the claim fails).",
+   "fix": "Say what the cited declaration says.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "(C-31: a model whose heads ignore the state is never ε-universal,\n",
+     "new": "(C-31: for `d ≥ 1` the constant model is ε-universal for no choice of moves,\n",
+     "lines": [
+      14,
+      14
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/ToriMinimal.lean checklist rows (ii) and \"universal EGF family\"",
+   "what": "\"Weakened\" is wrong for the (ii) row: the two conditions are incomparable (the cyclic group of the cat map satisfies (ii) and has no periodic integer vector). AUDIT-1 finding 5 was fixed in the REPORT, not here. The ε-form row cites DEC-141 twice.",
+   "fix": "Tag \"replaced\"; one DEC-141.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "| ⚠ weakened: one element of the group whose linear part",
+     "new": "| ⚠ replaced: one element of the group whose linear part",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "| ⚠ weakened (DEC-141): the ε-form `IsUniversalFamilyEps volume 𝓕` (DEC-141) |",
+     "new": "| ⚠ weakened: the ε-form of record `IsUniversalFamilyEps volume 𝓕` (DEC-141) |",
+     "lines": [
+      69,
+      69
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/ToriMinimal.lean SCOPE, l.440",
+   "what": "Stale after DEC-303 and C-34 as applied: which elements of SL_2(Z), and which count, were run is not recorded; S, T come from the surviving harness.",
+   "fix": "Say so.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "\"2 elements of `SL_d(ℤ)`\" of l.440 are `S`, `T` (the harness, C-34), both counts (12, 20) proved.\n",
+     "new": "\"2 elements of `SL_d(ℤ)`\" of l.440 are read as `S`, `T` (the surviving harness; the elements and the\ncount run are not recorded, C-34, DEC-303), both counts (12, 20) proved.\n",
+     "lines": [
+      78,
+      78
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/ToriMinimal.lean universality_tori_of_mem_noPeriodic; lean-egf/kb/entries/0027-torus-ergodicity-without-gap.md",
+   "what": "\"Hyperbolic\" is narrower than the hypothesis NoPeriodicVector, which allows eigenvalues of modulus 1 that are not roots of unity (d ≥ 4).",
+   "fix": "Name the hypothesis.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "**Theorem 3.5 from one hyperbolic element** (C-28, C-29, C-31): if",
+     "new": "**Theorem 3.5 from one element without periodic integer vector** (C-28, C-29, C-31):\nif",
+     "lines": [
+      757,
+      757
+     ]
+    },
+    {
+     "file": "lean-egf/kb/entries/0027-torus-ergodicity-without-gap.md",
+     "old": "hyperbolic linear parts give\n",
+     "new": "linear parts without periodic integer vector give\n",
+     "lines": [
+      8,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/ToriMinimal.lean exists_universality_tori_single_move",
+   "what": "\"Against 'four simple transformations', main.tex:149\": l.149 says the criterion can be met with four, which is true, so nothing is contradicted. Only l.1022's \"theoretically minimal\" is (C-55).",
+   "fix": "Reword.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/ToriMinimal.lean",
+     "old": "(C-29; against \"four simple\ntransformations\", `main.tex:149`, and \"theoretically minimal … four\", `main.tex:1022`): some\n",
+     "new": "(C-29; fewer than the \"four\nsimple transformations\" of `main.tex:149`, against \"theoretically minimal\", `main.tex:1022`,\nC-55): some\n",
+     "lines": [
+      1025,
+      1026
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml theo:universality_tori notes",
+   "what": "The sentence on EGF/ToriMinimal.lean omits the richness (C-31) and reads \"one move or one random translation in every dimension\": the single linear move needs d ≥ 2 and the translation holds for almost every one.",
+   "fix": "State the hypotheses.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "universality of the minimal and RL moves (both readings of C-34), l.293 for every d ≥ 2 (every SL_d(ℤ) has an element without periodic vector) and its failure at d = 1, one move or one random translation in every dimension (C-29).",
+     "new": "with a rich model (C-31), universality of the minimal and RL moves (both readings of C-34) for every choice of translations, l.293 for every d ≥ 2 (every SL_d(ℤ) has an element without periodic vector) and its failure at d = 1, one move x -> Mx + b for some M in SL_d(ℤ) for every d ≥ 2 and every b, and one translation, for almost every one, in every dimension (C-29).",
+     "lines": [
+      51,
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/roadmap.toml title of T-egf-tori-minimal",
+   "what": "The title omits the model richness (C-31).",
+   "fix": "Add it.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/roadmap.toml",
+     "old": "so the minimal four moves and the RL moves give universal families for every choice of translations;",
+     "new": "so the minimal four moves and the RL moves give, with a rich model, universal families for every choice of translations;",
+     "lines": [
+      223,
+      223
+     ]
+    }
+   ]
+  }
+ ]
+}

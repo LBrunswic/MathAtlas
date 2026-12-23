@@ -11,7 +11,7 @@ import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 `theo:universality_tori` — `main.tex:291` (the minimal moves `main.tex:293`, the RL moves
 `main.tex:440`, the IL moves `main.tex:493`, the figure `main.tex:1022`, the limitations
 `main.tex:697–698`; Appendix B.2 `main.tex:808–821`). Not marked: the printed theorem is false
-(C-31: a model whose heads ignore the state is never ε-universal,
+(C-31: for `d ≥ 1` the constant model is ε-universal for no choice of moves,
 `EGF.not_isUniversalFamilyEps_constOutflow`); this file discharges the ergodicity hypothesis of its
 corrected form `EGF.universality_tori_of_ergodic` (C-28 tori half, C-29) for the paper's instances.
 
@@ -51,10 +51,10 @@ corrected form `EGF.universality_tori_of_ergodic` (C-28 tori half, C-29) for the
 | `isGroupErgodic_of_ergodic_mem` | one ergodic element makes the group ergodic (C-29) |
 | `catMat`, `matT_mul_matS_mul_inv`, `noPeriodicVector_catMat`, `mem_torusAffineGroup_commutator` | `[[2,1],[1,1]] = T S T⁻¹ S⁻¹` has no periodic vector; for any translations `Φ_T Φ_S Φ_T⁻¹ Φ_S⁻¹ = x ↦ catMat x + c` is in the group of the moves |
 | `plasticMat`, `exists_noPeriodicVector_det_one` | every `SL_d(ℤ)`, `d ≥ 2`, has an element without periodic vector (blocks of `catMat` and the companion of `x³ − x − 1`) |
-| `universality_tori_of_mem_noPeriodic`, `universality_tori_of_mem_translation` | such an element in the group of the moves, a rich model ⇒ ε-universal |
-| `universality_tori_minimal`, `universality_tori_rl`, `universality_tori_cat`, `exists_universality_tori_single_move`, `ae_universality_tori_translation` | the minimal four moves, the RL moves (both readings of C-34), one move in every `d ≥ 2`, one random translation in every `d`: ε-universal for every choice of translations |
-| `universality_tori_sl`, `minimalMoves_generate`, `not_universality_tori_sl_one` | l.293 for every `d ≥ 2`; the minimal moves meet it; it fails at `d = 1` |
-| `universality_tori_one`, `universality_tori_one_sqrt_two` | C-28 (b): on `𝕋¹` one translation of infinite order suffices |
+| `universality_tori_of_mem_noPeriodic`, `universality_tori_of_mem_translation` | such an element, or a translation `x ↦ x + c` with `e_k(c) ≠ 1` for `k ≠ 0`, in the group of the moves, a rich model ⇒ ε-universal |
+| `universality_tori_minimal`, `universality_tori_rl`, `universality_tori_cat`, `exists_universality_tori_single_move`, `ae_universality_tori_translation` | with a rich model, ε-universal: the minimal four moves, the RL moves (both readings of C-34) and, for some `M ∈ SL_d(ℤ)` in every `d ≥ 2`, the one move `x ↦ Mx + b`, for every choice of translations; any moves including `x ↦ x + c`, for almost every `c`, in every `d` |
+| `universality_tori_sl`, `minimalMoves_generate`, `not_universality_tori_sl_one` | l.293 for every `d ≥ 2`, with a rich model; the minimal moves meet it; it fails at `d = 1` |
+| `universality_tori_one`, `universality_tori_one_sqrt_two` | C-28 (b): on `𝕋¹`, with a rich model, one translation of infinite order suffices |
 
 ## Hypothesis checklist
 
@@ -62,11 +62,11 @@ corrected form `EGF.universality_tori_of_ergodic` (C-28 tori half, C-29) for the
 |---|---|
 | `Φᵢ ∈ Aff(𝕋^d)`, linear parts in `SL_d(ℤ)` | ⚠ weakened: `IsUnit (A i).det` (`GL_d(ℤ)`) |
 | the moves stable under inverse (l.820) | ⚠ weakened: dropped; the `S⁻¹`, `T⁻¹` moves have free translations |
-| the group violates (ii) of Theorem 5 (l.818–820) | ⚠ weakened: one element of the group whose linear part has no periodic integer vector, proved for the paper's moves; no named `Prop` |
+| the group violates (ii) of Theorem 5 (l.818–820) | ⚠ replaced: one element of the group whose linear part has no periodic integer vector, proved for the paper's moves; no named `Prop` |
 | linear parts generate `SL_d(ℤ)` (l.293) | ✓ for `d ≥ 2` ("contains" for "is"); false as a criterion at `d = 1` |
 | `SL_d(ℤ)` two-generated (`conder2025generating`) | ✓ not needed: not used (`S`, `T` at `d = 2`: Mathlib's `SL2Z_generators`) |
 | (unstated) model richness | ⚠ strengthened: `IsRichToroidalModel` (C-31), needed |
-| "universal EGF family" | ⚠ weakened (DEC-141): the ε-form `IsUniversalFamilyEps volume 𝓕` (DEC-141) |
+| "universal EGF family" | ⚠ weakened: the ε-form of record `IsUniversalFamilyEps volume 𝓕` (DEC-141) |
 | `d = 1` ("in any dimension") | ⚠ replaced: one translation of infinite order (C-28 (b)) |
 
 ## SCOPE (disclosed)
@@ -75,7 +75,8 @@ corrected form `EGF.universality_tori_of_ergodic` (C-28 tori half, C-29) for the
 l.293 and l.1022 are `S = [[0,-1],[1,0]]`, `T = [[1,1],[0,1]]` (any set of moves whose linear
 parts generate `SL_d(ℤ)` is covered by `universality_tori_sl`); "their inverse" are the moves with
 linear parts `S⁻¹`, `T⁻¹` and translations of their own (exact inverses are a special case); the
-"2 elements of `SL_d(ℤ)`" of l.440 are `S`, `T` (the harness, C-34), both counts (12, 20) proved.
+"2 elements of `SL_d(ℤ)`" of l.440 are read as `S`, `T` (the surviving harness; the elements and the
+count run are not recorded, C-34, DEC-303), both counts (12, 20) proved.
 Mathlib's Fourier lemmas use `haarAddCircle` through a local `MeasureSpace`; it is the global
 `volume` (`volume_unitAddTorus_eq_pi_haar`). Not proved: the two-generation of `SL_d(ℤ)`,
 `d ≥ 3`, and its free subgroups (l.821); neither is needed. Nothing ported from GFNBounds.
@@ -754,7 +755,8 @@ theorem coe_mem_linearParts_of_mem_closure {p : ℕ} (A : Fin p → Matrix (Fin 
 
 /-! ## Universality -/
 
-/-- **Theorem 3.5 from one hyperbolic element** (C-28, C-29, C-31): if the group generated by the
+/-- **Theorem 3.5 from one element without periodic integer vector** (C-28, C-29, C-31):
+if the group generated by the
 moves `x ↦ Aᵢx + bᵢ` (`det Aᵢ = ±1`) contains an affine map whose linear part has no periodic
 integer vector, and the model is rich, the family is ε-universal. -/
 theorem universality_tori_of_mem_noPeriodic {p : ℕ} (A : Fin p → Matrix (Fin d) (Fin d) ℤ)
@@ -1022,8 +1024,9 @@ theorem universality_tori_single_move {M : Matrix (Fin d) (Fin d) ℤ} (hM : IsU
   universality_tori_of_mem_noPeriodic _ (fun _ => hM) b
     ⟨torusAffineEquiv M (b 0) hM, Subgroup.subset_closure ⟨0, rfl⟩, b 0, rfl⟩ hper 𝓕 hrich
 
-/-- **One move suffices in every dimension `d ≥ 2`** (C-29; against "four simple
-transformations", `main.tex:149`, and "theoretically minimal … four", `main.tex:1022`): some
+/-- **One move suffices in every dimension `d ≥ 2`** (C-29; fewer than the "four
+simple transformations" of `main.tex:149`, against "theoretically minimal", `main.tex:1022`,
+C-55): some
 `M ∈ SL_d(ℤ)` makes the one-move family `x ↦ Mx + b` ε-universal, for every `b`, with a rich
 model. -/
 theorem exists_universality_tori_single_move (hd : 2 ≤ d) :

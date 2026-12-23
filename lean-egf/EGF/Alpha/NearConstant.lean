@@ -58,8 +58,9 @@ No `sorry`. Not marked: `theo:universality_true` is certified in its printed for
 `EGF.main_universality`; this file proves its hypothesis for the near-constant class, a
 strengthening of v2 for the new iteration (DEC-303) that anchors no corrections entry. The decay
 (7) is in `L²(λ)`, while `def:summably_mixing` (`main.tex:262`) weighs `γₙ` by `λ̂`: summable
-mixing is proved only under an `L^∞` bound on `h`, which the gap does not give, and positive
-weights. No spectral
+mixing is proved only under an `L^∞` bound on `h` and positive weights. Such a bound is neither
+proved nor refuted; the gap gives `h ∈ L^q(λ)` for some `q > 2`
+(`EGF.IsEGFPolicy.nearConst_moments`, `EGF/Alpha/DensityTails.lean`). No spectral
 gap of `P_α` itself on `L²(λ)` (Keller–Liverani) is stated, nor the 𝕋² constants
 (`T-egf-alpha-torus`).
 Uniqueness is among probabilities `≪ λ`. Nothing is ported from GFNBounds.

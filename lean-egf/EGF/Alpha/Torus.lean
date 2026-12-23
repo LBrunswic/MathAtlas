@@ -58,7 +58,9 @@ never below `1 − 23/2640 ≈ 0.991`.
 No `sorry`, no cited input. `theo:universality_tori` is not marked: nothing here says a trained
 model lies in one of the classes, and a general `α(x)` is in none. A strengthening for the new
 iteration (DEC-303); it anchors no corrections entry. In class 3 summable `L²`-mixing is proved only
-if `h` is bounded (last clause), which the gap does not give. Continuity of the family is not
+if `h` is bounded (last clause), which is neither proved nor refuted; the gap gives `h ∈ L^q(λ)` for
+some `q > 2` (`EGF.IsEGFPolicy.nearConst_moments`, `EGF/Alpha/DensityTails.lean`).
+Continuity of the family is not
 encoded (`AffineToroidalModel`). The constants are upper bounds on norms, not claimed sharp. The
 constants of SYNTHESIS are `[D]` items, proved here. Nothing is ported from GFNBounds.
 

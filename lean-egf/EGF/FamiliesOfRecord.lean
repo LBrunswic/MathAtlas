@@ -14,13 +14,13 @@ its e.g. `EGF.minimalMoves_example_of_record`.
 C-31 and C-49 as applied, v2 `main.tex:333` at v2 commit 49d6ed0; C-54's parameter clause, applied at v2 `main.tex:343` at v2 commit 01f6112):
 `EGF.universalitySphereOfRecord`, which proves `EGF.UniversalitySphereOfRecord d` for every `d`.
 
-As printed both are false (C-31): `EGF.UniversalityToriPrinted` (`EGF/TorusFamilies.lean:1154`) is
-refuted, for `d ≥ 1`, by `EGF.not_universalityToriPrinted` (`:1164`, wherever l.820 is satisfiable)
+As printed both are false (C-31): `EGF.UniversalityToriPrinted` (`EGF/TorusFamilies.lean:1158`) is
+refuted, for `d ≥ 1`, by `EGF.not_universalityToriPrinted` (`:1168`, wherever l.820 is satisfiable)
 and every model whose heads ignore the state fails (`EGF.not_isUniversalFamilyEps_of_constantHeads`;
 the constant model, `EGF.not_isUniversalFamilyEps_constOutflow`);
-`EGF.UniversalitySpherePrinted` (`EGF/SphereFamilies.lean:1206`) is refuted on `𝕊¹`
-(`EGF.not_universalitySpherePrinted_one`, `:1220`) and on `𝕊²`
-(`EGF.not_universalitySpherePrinted_two`, `EGF/SphereDense.lean:679`).
+`EGF.UniversalitySpherePrinted` (`EGF/SphereFamilies.lean:1209`) is refuted on `𝕊¹`
+(`EGF.not_universalitySpherePrinted_one`, `:1223`) and on `𝕊²`
+(`EGF.not_universalitySpherePrinted_two`, `EGF/SphereDense.lean:682`).
 
 > Any affine toroidal family is a universal EGF family provided mild technical assumptions on the
 > $(\Phi_i)_{i=1}^p$. (`main.tex:291`)

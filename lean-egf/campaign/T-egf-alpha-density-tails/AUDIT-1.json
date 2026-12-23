@@ -1,0 +1,187 @@
+{
+ "target": "T-egf-alpha-density-tails",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked; REPORT says partial, which is right: the file bounds the density of the measure C-29 takes as a hypothesis. Added hypotheses are disclosed. An instance exists: exists_nonconstant_densityTails, all claims conjuncts (continuous, not a.e. constant, within 1/1600 of 1/4, at least 1/8, lambda pi != lambda, every translation)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake build EGFScaffold.Alpha.DensityTails, 3236 jobs; #print axioms on all 71 theorems. All names in REPORT exist."
+ },
+ "checks": {
+  "by_hand": "Harnack, odds contraction (Cantelli at shift rho^2 lambda(B)), reverse Holder for h^(-q/2): (m^q - rho^2) int f^2 <= (1 - rho^2)(int f)^2, excess step for h. Near-constant: w' = (w -+ delta)/(1 -+ delta), rho' = (rho + delta)/(1 -+ delta), m = 1 - delta, M = 1 + delta give exactly (rho+delta)^2 < (1-delta)^(q+2) and (1+delta)^q (rho+delta)^2 < (1+delta)^2; all strict on the right side. delta_i <= w_i is needed only for w' >= 0 in the low tail; rho + 2 delta < 1 is the q -> 0 limit, and follows from the stated condition.",
+  "numerics": "Sanov's shears on (Z/n)^2 minus 0, n = 7, 11, 17, uniform measure, 60 random state-dependent weights: 4200 checks of the odds steps, the reverse Holder inequality and the excess step, no violation. The REPORT's own runs (n up to 101, adversarial weights) were not repeated.",
+  "exponents": "rho = 92593/94400: planned 0.018589 (1/53.79), improved 0.055767 (1/17.93); weights within 1/1600: thresholds 15.443 (1/h) and 15.481 (h); eta = 0.150223 <= 361/2400; int h^-4 <= 51.36 <= 52; Sanov 0.1383 (1/8 yes, 1/7 no) and 0.4150 (2/5 yes, 5/12 no).",
+  "integrability": "Integrable everywhere; h > 0 a.e. stands beside each statement on h^(-q), or is a hypothesis; probabilities with .real.",
+  "honesty_claims": "The planned high tail bringing no gain is proved for w >= 0, a > 0, pa <= 1 on spaces with small sets. No exponent is claimed optimal and no essential bound proved or refuted: true of the file.",
+  "plan": "Statements (1)-(6) of the plan are true and kept; the changes listed (rate rho^2 for kappa >= rho^2, 92593/94400 for 2617/2640) agree with the plan's text.",
+  "class3": "Plausible, not proved: apply the lambda-hat-dominated form to F_term restricted to {h >= t}, dominated by (M/t) lambda-hat, at a loss M lambda{h < t}; the factor 1/m becomes a power of 1/epsilon (1/15 from L^15, 1/4 with the explicit 52 t^4), so HasQuantRateWith with a constant r does not follow as it stands.",
+  "scope": "git status shows only the dispatched Lean file and the campaign directory for this target."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean:718-719",
+   "what": "The docstring says the high tail 'decays more slowly than Markov's inequality' for an integrable h. The theorem gives q < 1 for every admissible q, so an exponent at most 1: 'no faster'. Strictness is not proved (it needs rho^2 > a, while only rho^2 >= 1/p >= a is shown).",
+   "fix": "Say 'no faster'.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean",
+     "lines": "718-719",
+     "old": "For an *integrable* `h` the high tail of `harnack_high_tail` then decays more slowly than\nMarkov's inequality. -/",
+     "new": "For an *integrable* `h` the tail bound of `harnack_high_tail` then decays no faster than\nMarkov's. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean:32",
+   "what": "The table row on the planned high tail omits a > 0, a hypothesis of lt_one_of_sq_lt_rpow.",
+   "fix": "Add it.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean",
+     "lines": "32",
+     "old": "with `w ≥ 0`, `pa ≤ 1` and sets of arbitrarily small positive measure, `ρ² < a^q` forces",
+     "new": "with `w ≥ 0`, `a > 0`, `pa ≤ 1` and sets of arbitrarily small positive measure, `ρ² < a^q` forces"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean:56",
+   "what": "The checklist's row of added hypotheses omits w >= 0 (needed with alpha_i >= m w_i and alpha_i <= M w_i: fixed_rpow_neg, fixed_rpow) and delta_i <= w_i (needed for 1/h: nearConst_fixed_rpow_neg). Without w >= 0 the Jensen step fails.",
+   "fix": "Add both.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean",
+     "lines": "56",
+     "old": "and one of `αᵢ ≥ a`, `m wᵢ ≤ αᵢ`, `αᵢ ≤ M wᵢ`, `∣αᵢ − wᵢ∣ ≤ δᵢ`, a.e. |",
+     "new": "and one of `αᵢ ≥ a`; `m wᵢ ≤ αᵢ` with `w ≥ 0`; `αᵢ ≤ M wᵢ` with `w ≥ 0`; `∣αᵢ − wᵢ∣ ≤ δᵢ` (and `δᵢ ≤ wᵢ` for `1/h`), a.e. |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean:36",
+   "what": "The row lists HasUniformTorusGap.invariant_rpow_neg under T^2, alpha_i >= 1/8. That theorem is on T^d, for any uniform gap g > 0 and any a > 0, with (1 - g)^2 < (pa)^q.",
+   "fix": "State the general theorem, then the instances.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean",
+     "lines": "36",
+     "old": "| `𝕋²`, every translation, `αᵢ ≥ 1/8` a.e., `h = dμ/dλ` of a non-zero finite invariant `μ ≪ λ`: `1/h ∈ L^{1/18}`",
+     "new": "| `h = dμ/dλ` of a non-zero finite invariant `μ ≪ λ`, every translation. `𝕋^d`, uniform gap `g > 0`, `αᵢ ≥ a > 0` a.e.: `1/h ∈ L^q` for `q ≥ 0`, `(1 − g)² < (pa)^q`. `𝕋²`, `αᵢ ≥ 1/8` a.e.: `1/h ∈ L^{1/18}`"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean:1651-1653",
+   "what": "The docstring says the hypotheses of minimalMoves_eighth are met. The theorem does not give the invariant measure mu that minimalMoves_eighth takes; it comes from minimalMoves_nearUniform_moments (h lambda, mass 1).",
+   "fix": "Say where mu comes from.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean",
+     "lines": "1653",
+     "old": "not a.e. equal to constants, with `|αᵢ − 1/4| ≤ 1/1600` a.e. and `λπ ≠ λ`. -/",
+     "new": "not a.e. equal to constants, with `|αᵢ − 1/4| ≤ 1/1600`, `αᵢ ≥ 1/8` a.e. and `λπ ≠ λ`. The\ninvariant `μ ≪ λ` of `minimalMoves_eighth` is the `hλ` of `minimalMoves_nearUniform_moments`. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean:54",
+   "what": "'v2 l.903' names no commit. The line is right at c48e1dd (the convention of the sibling files); at the working copy's HEAD dd23fb9 the theorem is at l.904.",
+   "fix": "Pin the commit.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean",
+     "lines": "54",
+     "old": "| `(𝒮, λ)`, `λ` finite (v2 l.903) |",
+     "new": "| `(𝒮, λ)`, `λ` finite (v2 at `c48e1dd`, l.903) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean:957",
+   "what": "The docstring of super_integrable_rpow_neg omits its hypotheses on h and m.",
+   "fix": "Add them.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean",
+     "lines": "957",
+     "old": "/-- **`1/h ∈ L^q(λ)` for every `q ≥ 0` with `ρ² < m^q`**, and the reverse Hölder inequality. -/",
+     "new": "/-- **`1/h ∈ L^q(λ)` for every `q ≥ 0` with `ρ² < m^q`**, and the reverse Hölder inequality:\n`h ≥ 0`, `h > 0` a.e., `m ∑ᵢ wᵢ h∘Ψᵢ ≤ h` a.e., `0 < m ≤ 1`, `w ≥ 0` of sum `1` with a norm\ngap `ρ`. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/NearConstant.lean:60-62",
+   "what": "Stale at graduation: 'which the gap does not give'. An L^infinity bound is neither proved nor refuted; the gap now gives h in L^q for some q > 2.",
+   "fix": "Replace.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/NearConstant.lean",
+     "lines": "61-62",
+     "old": "mixing is proved only under an `L^∞` bound on `h`, which the gap does not give, and positive\nweights.",
+     "new": "mixing is proved only under an `L^∞` bound on `h` and positive weights. Such a bound is neither\nproved nor refuted; the gap gives `h ∈ L^q(λ)` for some `q > 2`\n(`EGF.IsEGFPolicy.nearConst_moments`, `EGF/Alpha/DensityTails.lean`)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/Torus.lean:60-61",
+   "what": "Stale at graduation, the same sentence.",
+   "fix": "Replace.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Torus.lean",
+     "lines": "61-62",
+     "old": "if `h` is bounded (last clause), which the gap does not give. Continuity of the family is not\nencoded",
+     "new": "if `h` is bounded (last clause), which is neither proved nor refuted; the gap gives `h ∈ L^q(λ)` for\nsome `q > 2` (`EGF.IsEGFPolicy.nearConst_moments`, `EGF/Alpha/DensityTails.lean`).\nContinuity of the family is not\nencoded"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Alpha.lean:64-65",
+   "what": "Stale at graduation: 'the gap bounds only ||h - 1||_2'. The gap also gives h in L^q for some q > 2 and, for alpha_i >= m w_i, 1/h in L^q for rho^2 < m^q. The point itself stays open. Lines 476 and 618 ('no lower bound') describe their own hypotheses and are not stale.",
+   "fix": "Replace.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Alpha.lean",
+     "lines": "65",
+     "old": "`F_term ≤ Mλ` and no lower bound on `dλ̂/dλ` is **open**: the gap bounds only `‖dλ̂/dλ − 1‖₂`. In\n",
+     "new": "`F_term ≤ Mλ` and no lower bound on `h = dλ̂/dλ` is **open**: the gap bounds `‖h − 1‖₂` and gives\n`h ∈ L^q` for some `q > 2`, and `1/h ∈ L^q` for `ρ² < m^q` if `αᵢ ≥ m wᵢ`, `m > 0`, `w ≥ 0`\n(`EGF/Alpha/DensityTails.lean`), but no essential lower bound is proved. In\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:11 (T-egf-alpha-density-tails)",
+   "what": "'an invariant density h has h in L^q for some q > 2 (nearConst_moments)' can be read as every invariant density. The cited theorem gives the existence of one probability h lambda; that it is the only one << lambda is EGF.IsEGFPolicy.nearConst_invariant.",
+   "fix": "State the existence and cite the uniqueness.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "an invariant density h has h in L^q for some q > 2 (EGF.IsEGFPolicy.nearConst_moments)",
+     "new": "there is an invariant probability h lambda (the only one << lambda, EGF.IsEGFPolicy.nearConst_invariant), and h is in L^q for some q > 2 (EGF.IsEGFPolicy.nearConst_moments)"
+    }
+   ]
+  }
+ ]
+}

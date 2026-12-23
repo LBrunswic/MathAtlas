@@ -1,0 +1,148 @@
+{
+ "target": "T-egf-correction-witnesses",
+ "dispatched_for": "T-egf-reaudit-anchors",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/CorrectionWitnesses.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:egf",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, correct; witnesses."
+  },
+  {
+   "label": "cor:pinsker_negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, correct; witnesses."
+  },
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, correct; witnesses."
+  }
+ ],
+ "previous_findings": [
+  "1 (what is refuted is C-29's text, not the printed theorems): fixed in REPORT, table and ledger.",
+  "2 (sense of 'topologically ergodic'): fixed in the file; the ledger's finding on def:egf still has the old words (finding 5).",
+  "3 (the squared path sum): fixed in the docstring of WeakFMControlPrinted, not in the checklist row the audit also named (finding 2)."
+ ],
+ "corrections": [
+  {
+   "id": "C-26",
+   "supports_v2": true,
+   "notes": "v2 l.235; the cat map meets the corrected clause and fails the printed one."
+  },
+  {
+   "id": "C-29",
+   "supports_v2": true,
+   "notes": "universal and non-mixing translations on T^d, d >= 1, a.e. c."
+  },
+  {
+   "id": "C-50",
+   "supports_v2": true,
+   "notes": "the refuted group reading, and its truth for positive weights, as v2 l.240 says."
+  },
+  {
+   "id": "C-56",
+   "supports_v2": true,
+   "notes": "v2 l.805-806."
+  },
+  {
+   "id": "C-58",
+   "supports_v2": true,
+   "notes": "v2 l.429 (lambda << nu_train, bounded density) and l.489: EGF.weakFM_controls_defect; the refutations use a probability nu_train, as v2 now asks."
+  }
+ ],
+ "instances": "theoremB1GroupReading_of_pos at the cat map, and weakFM_controls_defect at SwapM.flow 1 with nu_train = counting measure (probe, compile).",
+ "notes_checked": "No kb entry cites the file. Curation sentences true but one (finding 5).",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "No lake build (dispatch). Probe over the strict oleans: #print axioms on every declaration of the four files (264 names), rc 0, all within propext, Classical.choice, Quot.sound. The file with the edits below applied typechecks with warningAsError in a private temporary directory; the edits change comments only and the SCOPE block still ends inside the first 8000 characters the ledger reads."
+ },
+ "scope": "Read-only. No edit outside this AUDIT-2.json, no git write, no background job; probes in a private /tmp directory, removed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/CorrectionWitnesses.lean:52",
+   "what": "'below H(kappa) = 0' needs m > 0 (at m = 0 the loss is 0).",
+   "fix": "Add it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/CorrectionWitnesses.lean",
+     "lines": "52",
+     "old": "the loss is `−log(1 + m)` for every `b`, below `H(κ) = 0`, `→ −∞` while",
+     "new": "the loss is `−log(1 + m)` for every `b`, below `H(κ) = 0` for `m > 0`, `→ −∞` while"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/CorrectionWitnesses.lean:68",
+   "what": "The checklist does not disclose that the Prop has C-35's linear term for the printed squared path sum, nor that nu_train is arbitrary and not Algorithm 1's buffer (AUDIT-1 finding 3).",
+   "fix": "Add both.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/CorrectionWitnesses.lean",
+     "lines": "68",
+     "old": "| ? its weakest form: `E_{ν_train} δf_init = 0` forces `δ = 0` |",
+     "new": "| ? its weakest form: `E_{ν_train} δf_init = 0` forces `δ = 0`; ⚠ C-35's linear term for the printed `E ∑ₜ (δf_init)²` (they vanish together), any `ν_train` (l.366), not Algorithm 1's buffer |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/CorrectionWitnesses.lean:65",
+   "what": "Since C-80 v2's Theorem 3.4 is about families of generative flows. The refutation, on a family of EGFs, covers it.",
+   "fix": "Say so.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/CorrectionWitnesses.lean",
+     "lines": "65",
+     "old": "| ✓ every member an EGF in DEC-146's sense, for some moves |",
+     "new": "| ✓ every member an EGF in DEC-146's sense, for some moves (v2 now says \"of generative flows\", C-80: refuted a fortiori) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/CorrectionWitnesses.lean:80",
+   "what": "The table and a docstring say the cat map is topologically mixing; SCOPE does not say that this is not formalized.",
+   "fix": "Disclose it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/CorrectionWitnesses.lean",
+     "lines": "81",
+     "old": "setting; the fixed point is a null set. C-58:",
+     "new": "setting; the fixed point is a null set. That it is topologically mixing is classical, not formalized. C-58:"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml def:egf; papers/egf/programme/corrections.toml C-50",
+   "what": "The ledger says the cat map 'is topologically ergodic neither for its group nor with forward words', the wording AUDIT-1 finding 2 asked to qualify: it is topologically transitive and fails l.221's clause. C-50's finding still calls the formal witness an aim.",
+   "fix": "Two edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "28",
+     "old": "with weight 1 is an EGF in DEC-146's sense whose kernel is a universal policy, and it is topologically ergodic neither for its group nor with forward words, hence not an EGF in the printed sense",
+     "new": "with weight 1 is an EGF in DEC-146's sense whose kernel is a universal policy, and it fails l.221's 'That is' clause (every orbit dense) both for its group and with forward words, though it is topologically transitive (classical, not formalized), hence it is not an EGF in the printed sense"
+    },
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": "825",
+     "old": "the formal witness is aim (1) of T-egf-correction-witnesses",
+     "new": "the formal witness is EGF.ZeroWeight.isEGFErgodic_not_isKernelErgodic, EGF/CorrectionWitnesses.lean"
+    }
+   ]
+  }
+ ]
+}

@@ -65,8 +65,9 @@ Readings (as `EGF/SphereFamilies.lean`): `σ = volume.toSphere`; `SO(n)` is
 `d ≥ 1`: on `S⁰` the density form fails (`SO(1)` is trivial). Non-vacuity: dense families are
 given for `n = 2` (`so2Witness`) and `n = 3` (`so3Witness`); for `n ≥ 4` none is given (the
 paper cites `breuillard2003dense` for one; an induction through the stabilizer of `eₙ` is not
-formalized), so there `universality_sphere` is proved but not instantiated. Not proved: density
-of the six `π/4` rotations of `main.tex:496`; that density is necessary (it is not in general).
+formalized), so there `universality_sphere` is proved but not instantiated. The density of the
+six `π/4` rotations of `main.tex:496` is `EGF.r6_dense` (`EGF/SpectralGap/R6Dense.lean`), not here.
+Not proved: that density is necessary (it is not in general).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -347,7 +348,9 @@ theorem isGroupErgodic_sphereRotGroup_of_dense {n p : ℕ} (hn : 2 ≤ n) (Φ : 
 
 /-! ## Theorem 3.6 -/
 
-/-- **Theorem 3.6, corrected** (C-28, C-31, C-49). -/
+/-- **Theorem 3.6, corrected** (C-28, C-31, C-49): for `n ≥ 2`, if the rotations `Φᵢ` generate a
+dense subgroup of `SO(n)` and the family is rich at them (`IsRichSphericalModel`), it is ε-universal
+on `S^{n−1}`. No algebraic entries, no inverse-stability, no spectral gap. -/
 theorem universality_sphere {n p : ℕ} (hn : 2 ≤ n) (Φ : Fin p → SO n)
     (hdense : Dense ((Subgroup.closure (Set.range Φ) : Subgroup (SO n)) : Set (SO n)))
     (𝓕 : Set (GenerativeFlow (RoundSphere n))) (hrich : IsRichSphericalModel Φ 𝓕) :

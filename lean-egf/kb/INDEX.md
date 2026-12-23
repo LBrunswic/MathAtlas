@@ -93,3 +93,5 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0084](entries/0084-quant-lower-bound.md) | pattern | Lower bounds on the expected sampling time: the factor M is needed, log M for arbitrary weights |
 | [0085](entries/0085-alpha-not-universal.md) | pattern | Ergodic, positive continuous weights, lambda-preserving moves, and not universal: a drifting tower |
 | [0086](entries/0086-sg-torus-dim.md) | pattern | Gaps on T^d from planar blocks covering the coordinates: 1 - (1 - c)/ceil(d/2), no property (T) |
+| [0087](entries/0087-quant-exact-generic.md) | pattern | One source without exact outflow for countably many translations: Baire on the sources, a dense G_delta that may be null |
+| [0088](entries/0088-alpha-density-tails.md) | pattern | Moments of the invariant density for state-dependent weights: odds contraction and reverse Hoelder, informative near uniform |

@@ -1,0 +1,174 @@
+{
+ "package": "T-egf-quant-exact-generic",
+ "target": "T-egf-quant-exact-generic",
+ "files": [
+  "scaffold/EGFScaffold/Quant/ExactGeneric.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "build_checks": {
+  "warningAsError": "taskset -c 0-11 lake env lean -DwarningAsError=true on the file: clean",
+  "lake_build": "taskset -c 0-11 lake build EGFScaffold.Quant.ExactGeneric: succeeded",
+  "axioms": "#print axioms on all 58 declarations beside `import EGF`: [propext, Classical.choice, Quot.sound] only; no named Prop, no native_decide",
+  "name_clashes": "grep of the new names against EGF/** and scaffold/**: none; imports beside `import EGF`"
+ },
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "tex_lines": [
+    249,
+    252
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.HasExactOutflow",
+    "EGF.hasExactOutflow_self",
+    "EGF.hasExactOutflow_iff",
+    "EGF.isClosed_lowerBounded",
+    "EGF.continuous_greenSol",
+    "EGF.HasLocalSlowFunctions",
+    "EGF.exists_small_subset",
+    "EGF.hasLocalSlowFunctions_egfKernelConst",
+    "EGF.sourceDensities",
+    "EGF.sourceMeasure",
+    "EGF.integrable_coeFn_top",
+    "EGF.isProbabilityMeasure_sourceMeasure",
+    "EGF.integral_topToTwo",
+    "EGF.continuous_integral_top",
+    "EGF.isClosed_setOf_ae_le",
+    "EGF.isClosed_sourceDensities",
+    "EGF.completeSpace_sourceDensities",
+    "EGF.const_one_mem_sourceDensities",
+    "EGF.nonempty_sourceDensities",
+    "EGF.ae_abs_le_norm_top",
+    "EGF.exists_interior_source",
+    "EGF.exists_representative",
+    "EGF.coeFn_topToL2Zero",
+    "EGF.coeFn_topToL2Zero_sub",
+    "EGF.exists_centred_target",
+    "EGF.exists_perturbation",
+    "EGF.isMeagre_hasExactOutflow",
+    "EGF.continuous_greenSol_param",
+    "EGF.isGδ_not_hasExactOutflow",
+    "EGF.residual_sources_without_exact_outflow",
+    "EGF.exists_source_of_residual",
+    "EGF.oneSidedGap_avgOp_of_le",
+    "EGF.PosWeights",
+    "EGF.uniformWeights",
+    "EGF.torusWeightKernel",
+    "EGF.torusWeightKernel_uniformWeights",
+    "EGF.isMarkovKernel_torusWeightKernel",
+    "EGF.bind_torusWeightKernel",
+    "EGF.transferOp₀_torusWeightKernel",
+    "EGF.continuous_transferOp₀_torusWeightKernel",
+    "EGF.eventually_oneSidedGap_torusWeightKernel",
+    "EGF.torus_residual_sources",
+    "EGF.torus_residual_sources_uniform",
+    "EGF.minimalMoves_oneSidedGap_uniformWeights",
+    "EGF.minimalMoves_oneSidedGap_weights",
+    "EGF.memLp_rnDeriv_self",
+    "EGF.minimalMoves_isMeagre_sources",
+    "EGF.minimalMoves_one_source_countable_translations",
+    "EGF.minimalMoves_one_source_countable_weights",
+    "EGF.exists_dense_Gδ_null_translations",
+    "EGF.not_isUniversalFamily_of_source",
+    "EGF.minimalMoves_not_isUniversalFamily_of_countable",
+    "EGF.l2ToroidalModelOn",
+    "EGF.minimalMoves_countable_eps_universal_not_exact",
+    "EGF.rationalParameters",
+    "EGF.countable_rationalParameters",
+    "EGF.minimalMoves_rational_eps_universal_not_exact",
+    "EGF.minimalMoves_free_translations_meagre"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(no paper statement) (1)-(3) uniform target and weights on T^2",
+     "here": "weakened",
+     "note": "isMeagre_hasExactOutflow: any Markov policy with lambda invariant, a one-sided gap c < 1 of the transfer on L2_0, and HasLocalSlowFunctions (for every A of positive measure and n a bounded mean-zero f >= n on some B in A of positive measure with |f - Lf| <= 1); any probability target << lambda with L2 density"
+    },
+    {
+     "paper": "(no paper statement) local slow functions",
+     "here": "added",
+     "note": "named HasLocalSlowFunctions, discharged by hasLocalSlowFunctions_egfKernelConst for constant weights, invertible lambda-preserving moves, lambda without atoms, countably generated space with measurable singletons; hence on every torus of dimension >= 1"
+    },
+    {
+     "paper": "(no paper statement) (4) b -> L_b strongly continuous, uniform gap",
+     "here": "weakened",
+     "note": "abstract theorems ask strong continuity and a LOCALLY uniform gap; both discharged for the minimal four moves (constant positive weights, all translations). The general torus theorems keep one hypothesis, a gap of the uniform policy common to all translations"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "C-18 strengthened (its text needs no change): for the minimal four moves on T^2, the affine toroidal family whose (constant positive weights, translations) range over ANY countable set, all rational ones included, is not universal in the sense of Definition 3.2 as printed (main.tex:250-251), while the L2 family is eps-universal as soon as the set contains the uniform weights at some translations. A single bounded f_init, |f_init - 1| <= delta, defeats all the policies of the set at once (uniform target). Suggested addition to C-18's `refutation` list: EGF.minimalMoves_countable_eps_universal_not_exact.",
+    "The family with FREE translations (main.tex:288, v2 dd23fb9 l.326, EGF.l2ToroidalModelFree) is NOT refuted for the exact Definition 3.2. Proved: for every countable C and delta > 0 there is one f_init for which the translations at which some flow of the family is exact (uniform target) form a meagre set disjoint from C (minimalMoves_free_translations_meagre).",
+    "v2 dd23fb9 l.279 ('universal if for any two probability distributions mu, nu << lambda with bounded density and every eps > 0 there is a flow ... with delta F_init(S) + delta F_term(S) < eps') and l.263 ('it contains flows from F_init to F_term with arbitrarily small errors') are the eps forms: consistent with this file, nothing to change. v2 l.805 ('one randomly initialized non-trainable translation is sufficient to ensure ergodicity') concerns ergodicity and is not touched: nothing here speaks of a random translation. v2 l.770's DEQ-EGF proposal: as already reported by T-egf-quant-exact, the exact outflow it would compute need not exist; now one source has none for countably many policies at once.",
+    "A dense G_delta says nothing of almost every translation: exists_dense_Gδ_null_translations gives a Haar-null dense G_delta of (T^2)^4."
+   ],
+   "questions": [
+    "OPEN, not claimed: whether one f_init defeats every translation (an uncountable union of meagre sets), or Haar-almost every translation; state-dependent weights."
+   ]
+  }
+ ],
+ "plan_map": {
+  "(1) E(b,N) closed": [
+   "EGF.isClosed_lowerBounded",
+   "EGF.continuous_greenSol"
+  ],
+  "(2) empty interior": [
+   "EGF.exists_small_subset",
+   "EGF.hasLocalSlowFunctions_egfKernelConst",
+   "EGF.exists_interior_source",
+   "EGF.exists_perturbation"
+  ],
+  "(3) meagre, countable union, Baire": [
+   "EGF.isClosed_sourceDensities",
+   "EGF.isMeagre_hasExactOutflow",
+   "EGF.minimalMoves_isMeagre_sources",
+   "EGF.exists_source_of_residual"
+  ],
+  "(4) dense G_delta": [
+   "EGF.continuous_transferOp₀_torusWeightKernel",
+   "EGF.continuous_greenSol_param",
+   "EGF.isGδ_not_hasExactOutflow",
+   "EGF.torus_residual_sources_uniform",
+   "EGF.minimalMoves_one_source_countable_translations"
+  ],
+  "(4) corollary, families": [
+   "EGF.not_isUniversalFamily_of_source",
+   "EGF.minimalMoves_not_isUniversalFamily_of_countable",
+   "EGF.minimalMoves_countable_eps_universal_not_exact",
+   "EGF.minimalMoves_rational_eps_universal_not_exact",
+   "EGF.minimalMoves_free_translations_meagre"
+  ],
+  "(5) constant positive weights": [
+   "EGF.oneSidedGap_avgOp_of_le",
+   "EGF.minimalMoves_oneSidedGap_weights",
+   "EGF.eventually_oneSidedGap_torusWeightKernel",
+   "EGF.torus_residual_sources",
+   "EGF.minimalMoves_one_source_countable_weights"
+  ]
+ },
+ "headline_decls": [
+  "EGF.minimalMoves_one_source_countable_translations",
+  "EGF.minimalMoves_one_source_countable_weights",
+  "EGF.minimalMoves_isMeagre_sources",
+  "EGF.minimalMoves_countable_eps_universal_not_exact",
+  "EGF.minimalMoves_not_isUniversalFamily_of_countable"
+ ],
+ "extra_decls": [
+  "EGF.exists_small_subset",
+  "EGF.isClosed_lowerBounded",
+  "EGF.isClosed_setOf_ae_le",
+  "EGF.continuous_greenSol_param",
+  "EGF.oneSidedGap_avgOp_of_le",
+  "EGF.not_isUniversalFamily_of_source",
+  "EGF.exists_dense_Gδ_null_translations"
+ ],
+ "kb_proposals": [
+  "Baire on sources: work in the subtype {f in Lp top | f >= 0, |f - 1| <= delta, int f = 1} (closed, complete), perturb at an interior point obtained by moving towards 1; the bad event is a superlevel set of the Green solution, closed in L2.",
+  "Strong continuity of Koopman operators in the map: Continuous.compMeasurePreservingLp (import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving) with the maps bundled in C(X, Y) by ContinuousMap.continuous_of_continuous_uncurry.",
+  "IsDefEq between a set of torusUniformKernel and its preimage form times out in whnf: rewrite with torusWeightKernel_uniformWeights under ext instead of rfl."
+ ],
+ "notes": "Deviations from the plan: the space is the complete space of sources itself (sourceDensities, delta in (0, infinity]) rather than mean-zero L^infinity, so genericity is stated for sources; targets generalized to countably many L2 probability targets in the meagre/residual theorems; the G_delta statement holds for every pair, density only for generic sources. No planned form was false, so no refuted Prop is kept. The failure of norm continuity of b -> L_b is argued by hand in the docstring and not used. Mathlib import added: LpSpace.ContinuousCompMeasurePreserving. Nothing ported from GFNBounds."
+}

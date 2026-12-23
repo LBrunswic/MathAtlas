@@ -1,0 +1,227 @@
+{
+ "target": "T-egf-families-sphere",
+ "dispatched_by": "T-egf-reaudit-anchors",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SphereFamilies.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file; statements reread against main.tex; partial or cited as disclosed."
+  },
+  {
+   "label": "theo:spectral_gap_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file; statements reread against main.tex; partial or cited as disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Not rebuilt: the file has one commit, its graduation, and a clean working tree. A probe importing the compiled strict modules ran #print axioms on every top-level theorem, definition and named instance of the four files (389): only propext, Classical.choice, Quot.sound."
+ },
+ "previous_audit": "AUDIT-1: all four fixed (import sentence, named SU(d) instances, the d = 3 sentence dropped from C-32, l.307 quoted). The optional comment about dropping the instances when Mathlib has them is in kb 0023 only.",
+ "corrections_checked": "C-28, C-31, C-32, C-49, C-54 (sphere) against v2 dd23fb9 ll. 349-361, 957-970: the anchors support the applied text, including the SO(2) counterexample (so2Witness_eigen).",
+ "cited_props": "Theorem 1 read off references/egf-spectral-gap/pdf/bourgain2012spectral.pdf (arXiv:1108.6264v1, pp. 1-2, footnote 1): SU(d), d >= 2, entries in Q-bar, density, the Hecke operator and lambda_1 < 2k match; the Lean bound on Re<zf,f> over mean-zero L2 is the source conclusion (z is self-adjoint and a sum of finite-dimensional blocks); k is unrestricted, harmless since density forces k >= 2. In this file it is a hypothesis of bourgainGamburd_witness_gap only; SpectralGapSphereReformulation is an explicit hypothesis of universality_sphere_of_reformulation. Hypotheses satisfiable: su2Witness.",
+ "kb_and_notes": "kb entries 0020-0029 and the four curation rows read; every EGF.* name they use exists in the strict library, except module names and possessives.",
+ "edits_checked": "Each old string occurs exactly once in its file, no two edits overlap, the edited TOML parses, and the edited Lean files are identical to the present ones once comments are stripped. Line numbers are those of the present files.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SphereFamilies.lean SCOPE, \"Not proved\" and the Bourgain-Gamburd sentence",
+   "what": "Stale. The reformulation at n = 3 is proved under BourgainGamburdTheorem1 (EGF/SpectralGapSO3.lean), density ⇒ ergodicity for n ≥ 2 is in EGF/SphereDense.lean, and the six π/4 rotations of l.496 are dense (EGF.r6_dense, EGF/SpectralGap/R6Dense.lean). \"A hypothesis only of bourgainGamburd_witness_gap\" now holds of this file only.",
+   "fix": "Point to the later modules; scope the claim to this file.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "`BourgainGamburdTheorem1`, a hypothesis only of `bourgainGamburd_witness_gap`: `SU(d)` is\n",
+     "new": "`BourgainGamburdTheorem1`, in this file a hypothesis of `bourgainGamburd_witness_gap` only:\n`SU(d)` is\n",
+     "lines": [
+      81,
+      81
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "Not proved: the reformulation for `n = 3`\n(T-egf-spectral-gap-so3, planned); density ⇒ ergodicity for `n ≥ 3` (T-egf-sphere-dense-ergodic,\nplanned; `n = 2` is `universality_sphere_one_of_dense`), so for `n ≥ 3`\n`universality_sphere_of_ergodic` has no instance here; density of the six `π/4` rotations of\n`main.tex:496`. Imports",
+     "new": "Not here: the reformulation for `n = 3`,\nunder `BourgainGamburdTheorem1` (`EGF/SpectralGapSO3.lean`); density ⇒ ergodicity for `n ≥ 3`\n(`EGF/SphereDense.lean`; `n = 2` is `universality_sphere_one_of_dense`), so for `n ≥ 3`\n`universality_sphere_of_ergodic` has no instance here; density of the six `π/4` rotations of\n`main.tex:496` (`EGF.r6_dense`, `EGF/SpectralGap/R6Dense.lean`).\nImports",
+     "lines": [
+      91,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SphereFamilies.lean three places",
+   "what": "\"eigenvalues cos kθ → 1\" is false as a limit in k (θ/2π is irrational, so cos kθ does not converge). so2Witness_eigen proves that eigenvalues come within every ε of 1, which is what v2 says (\"arbitrarily close to 1\").",
+   "fix": "Say \"accumulating at 1\".",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "(eigenvalues `cos kθ → 1` on `L²₀`); no finite set of rotations of `𝕊¹` has a spectral gap (C-28 (b)) |",
+     "new": "(eigenvalues `cos kθ` accumulating at `1` on `L²₀`); no `p ≥ 1` rotations of `𝕊¹` have a spectral gap (C-28 (b)) |",
+     "lines": [
+      48,
+      48
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "has eigenfunctions in `L²₀(σ)` with eigenvalues `cos kθ → 1` (`so2Witness_eigen`), against the\n",
+     "new": "has eigenfunctions in `L²₀(σ)`, eigenvalues `cos kθ` accumulating at `1`\n(`so2Witness_eigen`), against the\n",
+     "lines": [
+      90,
+      90
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "**The witness kernel has eigenvalues `cos kθ → 1` on `L²₀(σ)`**: for",
+     "new": "**The witness kernel has eigenvalues `cos kθ` accumulating at `1` on `L²₀(σ)`**:\nfor",
+     "lines": [
+      1743,
+      1743
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SphereFamilies.lean title and 𝕊¹ row",
+   "what": "The richness hypothesis (C-31) is omitted from the title and from the row of universality_sphere_one, universality_sphere_one_of_dense.",
+   "fix": "Add it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "isometry spherical families universal from ergodicity\n",
+     "new": "rich isometry spherical families universal from ergodicity\n",
+     "lines": [
+      14,
+      14
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "| on `𝕊¹`, one irrational rotation suffices,",
+     "new": "| on `𝕊¹`, with a rich model, one irrational rotation suffices,",
+     "lines": [
+      52,
+      52
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SphereFamilies.lean line references",
+   "what": "Appendix B.3 starts at main.tex:826, not 823, and Section 3.1.3 ends at 308; \"algebraic\" is defined at main.tex:828, not 826; \"∀ i, αⁱ = 1/p\" is at main.tex:833, not 832.",
+   "fix": "Correct the numbers.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "(Section 3.1.3, `main.tex:295–310`; Appendix B.3,\n`main.tex:823–837`)",
+     "new": "(Section 3.1.3, `main.tex:295–308`; Appendix B.3,\n`main.tex:826–836`)",
+     "lines": [
+      16,
+      17
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "\"Algebraic\" is `IsAlgebraic ℤ` (`main.tex:826`)",
+     "new": "\"Algebraic\" is `IsAlgebraic ℤ` (`main.tex:828`)",
+     "lines": [
+      74,
+      74
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "(`main.tex:832`: \"`∀ i, αⁱ = 1/p`\"",
+     "new": "(`main.tex:833`: \"`∀ i, αⁱ = 1/p`\"",
+     "lines": [
+      403,
+      403
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SphereFamilies.lean two quotations",
+   "what": "Two passages in quotation marks are not verbatim: main.tex:273 has \"on the subspace {...}\", and Bourgain-Gamburd p. 1 does not contain the quoted phrase (theirs: \"the supremum of the eigenvalues of z on the orthogonal complement of the constant functions in L²(SU(d))\").",
+   "fix": "Restore the word; drop the quotation marks.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "bounded away from 1 on `{φ | ∫ φ dλ = 0}`\")",
+     "new": "bounded away from 1 on the subspace `{φ | ∫ φ dλ = 0}`\")",
+     "lines": [
+      422,
+      422
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "old": "\"`λ₁(z)`, the supremum of the eigenvalues of `z` on the orthogonal complement of\nthe constants, `< 2k`\" read as",
+     "new": "`λ₁(z) < 2k`, `λ₁(z)` the supremum of the eigenvalues of `z` on the\northogonal complement of the constants, read as",
+     "lines": [
+      84,
+      85
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml theo:spectral_gap_sphere",
+   "what": "Stale: C-32 is \"found\" in blocked_on, but it is applied (v2 a9c3b9d); and the finding says the positive form at n = 3 is not done, while EGF.spectralGapSphereReformulation_three is graduated and listed in the same row.",
+   "fix": "Update both.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "is false at SO(2) (C-32, found)",
+     "new": "is false at SO(2) (C-32, applied)",
+     "lines": [
+      78,
+      78
+     ]
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "The positive reformulation at n = 3 from it (through SO(3) = SU(2)/{±1}) is T-egf-spectral-gap-so3, not done here.",
+     "new": "The reformulation at n = 3 follows from it through SO(3) = SU(2)/{±1}, in the one-sided reading (EGF.spectralGapSphereReformulation_three, under BourgainGamburdTheorem1).",
+     "lines": [
+      80,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/roadmap.toml title of T-egf-families-sphere",
+   "what": "The title omits the model richness (C-31).",
+   "fix": "Add it.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/roadmap.toml",
+     "old": "and the isometry spherical family universal from ergodicity\"",
+     "new": "and a rich isometry spherical family universal from ergodicity\"",
+     "lines": [
+      207,
+      207
+     ]
+    }
+   ]
+  }
+ ]
+}

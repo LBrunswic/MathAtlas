@@ -45,7 +45,7 @@ forms (C-28, C-31), the second is a cited theorem stated as the named `Prop`
 | `universality_tori_of_ergodic` | **the strongest form** (C-28, C-29, C-31): the group of the moves ergodic, the model rich ⇒ ε-universal; no named `Prop` |
 | `universality_tori_iff`, `isKernelErgodic_torusUniformKernel_iff` | ergodicity of the group is also necessary, for the family of the `L²` model |
 | `universality_tori` | from `BekkaGuivarchTheorem5 d`: the group violates (ii), the model rich ⇒ ε-universal; no inverse-stability |
-| `not_isUniversalFamilyEps_of_constantHeads`, `not_isUniversalFamilyEps_constOutflow`, `UniversalityToriPrinted`, `not_universalityToriPrinted` | **C-31**: a model whose heads ignore the state (e.g. `constToroidalModel`, translations free) is never ε-universal; the printed theorem, over models, fails whenever its condition is met |
+| `not_isUniversalFamilyEps_of_constantHeads`, `not_isUniversalFamilyEps_constOutflow`, `UniversalityToriPrinted`, `not_universalityToriPrinted` | **C-31**: for `d ≥ 1`, a model whose heads ignore the state (e.g. `constToroidalModel`, translations free) is never ε-universal; the printed theorem, over models, fails whenever its condition is met |
 | `bgConditionII_dim_one`, `universalityToriPrinted_one` | **C-28 (b)**: on `𝕋¹` every group satisfies (ii); the printed theorem is vacuous there |
 
 ## Hypothesis checklist
@@ -63,8 +63,9 @@ forms (C-28, C-31), the second is a cited theorem stated as the named `Prop`
 ## SCOPE (disclosed)
 
 `theo:spectral_gap_tori` is cited: stated, as DEC-141 rules, as the named `Prop`
-`BekkaGuivarchTheorem5 d` (all three items), a hypothesis of `universality_tori` only, never an
-axiom. Its notions are local (Mathlib has none): almost invariant vectors of the Koopman
+`BekkaGuivarchTheorem5 d` (all three items), never an axiom; in this file it is a hypothesis of
+`spectral_gap_tori` and `universality_tori` only.
+Its notions are local (Mathlib has none): almost invariant vectors of the Koopman
 representation `U(h)ξ = ξ ∘ h⁻¹` on the complex `L²₀(𝕋^d)` (Bekka–Guivarc'h's sequence form);
 amenability of a discrete group (a left-invariant finitely additive probability on all subsets);
 an abelian subgroup of finite index; the factor torus `𝕋^d/(W/(W ∩ ℤ^d))` through a `ℚ`-subspace
@@ -81,7 +82,10 @@ forms, unmarked. Not proved: that some group violates (ii) (a free subgroup of `
 and non-amenability of free groups), so `universality_tori` and `not_universalityToriPrinted` have
 no instance for `d ≥ 1` (at `d = 0` `universality_tori` holds degenerately, through
 `bekkaGuivarchTheorem5_zero`, ℚ⁰ having no proper subspace); the ergodicity hypothesis of
-`universality_tori_of_ergodic` is not discharged here, to be by T-egf-tori-minimal (planned).
+`universality_tori_of_ergodic` is not discharged here: it is in `EGF/ToriMinimal.lean` (the minimal
+four moves among others) and, whenever (ii) fails, in `EGF/FamiliesOfRecord.lean`
+(`isGroupErgodic_of_not_bgConditionII`, no named `Prop`), so the hypothesis
+`BekkaGuivarchTheorem5 d` of `universality_tori` is redundant (C-73, DEC-301).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Bekka–Guivarc'h read
 off arXiv:1106.2623v1 (fetched 2026-11-21), §1 p. 1 (spectral gap) and §2 (Theorem 5).
@@ -477,7 +481,7 @@ def BGConditionIII (L : Set (Matrix (Fin d) (Fin d) ℤ)) : Prop :=
 /-- **Theorem 5 of Bekka–Guivarc'h** (arXiv:1106.2623v1, §2; `theo:spectral_gap_tori`,
 `main.tex:810`), the named external result of DEC-141: for every countable subgroup `H` of
 `Aff(𝕋^d)`, (i) the action of `H` on `𝕋^d` has no spectral gap ⟺ (ii) ⟺ (iii). A `Prop`, never an
-axiom: it is a hypothesis of `universality_tori` only. -/
+axiom: in this file it is a hypothesis of `spectral_gap_tori` and `universality_tori` only. -/
 def BekkaGuivarchTheorem5 (d : ℕ) : Prop :=
   ∀ H : Subgroup (Equiv.Perm (UnitAddTorus (Fin d))), Countable H → (∀ h ∈ H, IsTorusAffine h) →
     (¬ HasSpectralGap volume H ↔ BGConditionII (linearParts H)) ∧

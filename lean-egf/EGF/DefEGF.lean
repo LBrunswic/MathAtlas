@@ -109,7 +109,7 @@ structure IsEGFErgodic (lam : Measure S) (F : GenerativeFlow S) {p : ℕ} (Φ : 
 /-! ## From the generators to the group -/
 
 /-- **A set a.e.-invariant under nonsingular generators is a.e.-invariant under the group they
-generate**: `EGF.ae_invariant_of_mem_closure` (`EGF/TorusFamilies.lean:567`) with the generators
+generate**: `EGF.ae_invariant_of_mem_closure` (`EGF/TorusFamilies.lean:571`) with the generators
 and their inverses quasi-measure-preserving instead of measure-preserving. -/
 theorem ae_invariant_of_mem_closure_of_quasi {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {s : Set (Equiv.Perm X)}

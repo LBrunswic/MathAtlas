@@ -45,6 +45,7 @@ import EGF.Quant.Estimate
 import EGF.Quant.LInfty
 import EGF.Quant.Exact
 import EGF.Quant.Families
+import EGF.Quant.ExactGeneric
 import EGF.Quant.PathAverage
 import EGF.SpectralGap.CitedBenoistDeSaxce
 import EGF.Alpha.Invariance
@@ -58,4 +59,5 @@ import EGF.Alpha.Limits
 import EGF.Quant.Alpha
 import EGF.Alpha.Liouville
 import EGF.Alpha.NotUniversal
+import EGF.Alpha.DensityTails
 import EGF.Quant.LowerBound

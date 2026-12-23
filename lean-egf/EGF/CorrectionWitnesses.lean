@@ -49,7 +49,7 @@ non-negative cone of $L^2(\lambda)$.
 | `Theorem34GroupReading`, `not_theorem34GroupReading`, `theorem34GroupReading_of_pos` | C-29's corrected Theorem 3.4 (v2) with "ergodic" read as Definition 3.1's group ergodicity: false; true with positive weights (the printed Theorem 3.4 assumes summable mixing and stands) |
 | `TheoremB1GroupReading`, `not_theoremB1GroupReading`, `theoremB1GroupReading_of_pos` | the same for Theorem B.1's sufficiency (`main.tex:775`) |
 | `CatFixed.isEGFErgodic_not_isEGF`, `not_isTopologicallyErgodicGroup_of_fixed` | C-26: the cat map of `𝕋²` with Haar measure (full support): a universal EGF in DEC-146's sense, failing `main.tex:221`'s "That is" clause in both readings (it fixes `0`), though topologically transitive (the cat map is topologically mixing) |
-| `SwapM.loss_dirac_true`, `_lt_entropy`, `_tendsto_bot`, `SwapM.not_count_ac_dirac_true`, `SwapM.integral_ftermHat_eq` | C-58: `ν_train = δ_true`, `λ = count` not `≪ ν_train`: the loss is `−log(1 + m)` for every `b`, below `H(κ) = 0`, `→ −∞` while `δ = m → ∞` and `∫ f̂_term = 1 + m` |
+| `SwapM.loss_dirac_true`, `_lt_entropy`, `_tendsto_bot`, `SwapM.not_count_ac_dirac_true`, `SwapM.integral_ftermHat_eq` | C-58: `ν_train = δ_true`, `λ = count` not `≪ ν_train`: the loss is `−log(1 + m)` for every `b`, below `H(κ) = 0` for `m > 0`, `→ −∞` while `δ = m → ∞` and `∫ f̂_term = 1 + m` |
 | `WeakFMControlPrinted`, `not_weakFMControlPrinted`, `weakFM_controls_defect`, `weakFMControl_of_ac` | `main.tex:407` in its weakest form: false; true under `λ ≪ ν_train`, `‖dλ/dν_train‖_∞ < ∞` |
 | `LossFloorWithoutAC`, `not_lossFloorWithoutAC` | the floor `H(κ) ≤ L` of `EGF.loss_controls_sampling_essSup` without `λ ≪ ν_train`, all else kept: false |
 | `ae_isUniversalPolicy_not_isSummablyL2Mixing_tori`, `ae_universalFamily_not_summablyMixing_tori` | C-29, C-56: on `𝕋^d`, `d ≥ 1`, for a.e. `c` the translation by `c` is universal and not summably `L²`-mixing |
@@ -62,10 +62,10 @@ non-negative cone of $L^2(\lambda)$.
 | `Φᵢ` diffeomorphisms | ✓ a rotation, the identity, the cat map `x ↦ [[2,1],[1,1]]x`, translations |
 | `α : 𝒮 → [0,1]^p` (C-27: measurable, `∑ αⁱ = 1`) | ✓ `α = (0, 1)`, zero weights being allowed (C-27, C-50); `α = 1` |
 | "`π*` ergodic for a finite invariant `λ̂ ~ λ`" (C-29) | ? the refuted reading: `π*` the kernel of an EGF in DEC-146's sense, `λ̂ = λ` (`Theorem34GroupReading`) |
-| "a parameterized family of EGF" | ✓ every member an EGF in DEC-146's sense, for some moves |
+| "a parameterized family of EGF" | ✓ every member an EGF in DEC-146's sense, for some moves (v2 now says "of generative flows", C-80: refuted a fortiori) |
 | the set of `f_out` dense (C-20: the non-negative cone) | ✓ `IsDenseNonnegConeL2`; the witness's `D` is dense in all of `L²` |
 | `ν_train` "a training distribution of paths" (`main.tex:366`) | ⚠ read as in `EGF/Loss.lean`: a probability on states; `ν_train = δ_true` |
-| "controls" (`main.tex:407`, `:425`) | ? its weakest form: `E_{ν_train} δf_init = 0` forces `δ = 0` |
+| "controls" (`main.tex:407`, `:425`) | ? its weakest form: `E_{ν_train} δf_init = 0` forces `δ = 0`; ⚠ C-35's linear term for the printed `E ∑ₜ (δf_init)²` (they vanish together), any `ν_train` (l.366), not Algorithm 1's buffer |
 | "one randomly initialized … translation" (`main.tex:697`) | ✓ `c` drawn from Haar measure on `𝕋^d`: a.e. `c` |
 
 ## SCOPE (disclosed)
@@ -78,7 +78,7 @@ record are the kernel readings (`EGF.universality_of_ergodic_family`, `EGF.unive
 C-50's definition). C-26: the cat map is a diffeomorphism of
 the flat `𝕋²` and Haar measure is its Riemannian volume (`IsOpenPosMeasure`: full support), so
 unlike `EGF.isEGFErgodic_not_isEGF` (on `Bool`, `δ_true`) this witness lies in the paper's exact
-setting; the fixed point is a null set. C-58: `L` is `EGF.klwfmLoss` (the negative part, C-1, C-2);
+setting; the fixed point is a null set. That the cat map is topologically mixing is classical, not formalized. C-58: `L` is `EGF.klwfmLoss` (the negative part, C-1, C-2);
 `ν_train` is a measure on states; the witness satisfies every hypothesis of
 `EGF.loss_controls_sampling_essSup` but `hνT` (`F_init, F_out, F_in, κ ≪ λ`, finite entropy,
 `‖dλ/dν_train‖_∞ < ∞`, `b ≥ 1 + ‖dλ/dν_train‖_∞`, a finite loss), so `hνT` is necessary there;

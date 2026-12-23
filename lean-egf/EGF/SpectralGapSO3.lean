@@ -47,7 +47,7 @@ inverse; at `d = 2` the printed form is false (`EGF.not_spectralGapSphereReformu
 | the generated group dense in `SO(d, ℝ)` | ✓ carried: `Dense (Subgroup.closure (range Φ))` in `SO 3` |
 | stable under inverse | ⚠ weakened: dropped, for the one-sided gap only (`⟨f∘Φ, f⟩ = ⟨f∘Φ⁻¹, f⟩` by rotation invariance; `so3Pair` is an instance) |
 | `αⁱ = 1/p` | ✓ carried: `sphereUniformKernel Φ` |
-| "has a spectral gap" | ⚠ reading: Bourgain–Gamburd's one-sided `HasBGSpectralGap`, `⟨Pf, f⟩ ≤ c‖f‖²`, `c < 1`, on the real `L²₀(σ)` (`EGF/SphereFamilies.lean:426`); not C-30's spectral radius `< 1` (see SCOPE) |
+| "has a spectral gap" | ⚠ reading: Bourgain–Gamburd's one-sided `HasBGSpectralGap`, `⟨Pf, f⟩ ≤ c‖f‖²`, `c < 1`, on the real `L²₀(σ)` (`EGF/SphereFamilies.lean:429`); not C-30's spectral radius `< 1` (see SCOPE) |
 | Theorem 1 of `bourgain2012spectral` (the cited result) | ⚠ strengthened: `hBG : BourgainGamburdTheorem1` (DEC-187's named `Prop`), assumed; only its `d = 2` instance is used (`hasBGSpectralGap_sphere_three_of_su2`) |
 
 ## SCOPE (disclosed)

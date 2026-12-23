@@ -34,11 +34,11 @@ C-29, which refute `main.tex:697` and `:702` read as necessity claims. See SCOPE
 
 | | |
 |---|---|
-| `transfer_succ_ae`, `transfer_add_ae`, `integral_transfer`, `memLp_transfer`, `eLpNorm_transfer_le` | under `λπ = λ` the transfer `T : φ ↦ d((φλ)π)/dλ` composes, keeps the mean, contracts `L²(λ)` |
+| `transfer_succ_ae`, `transfer_add_ae`, `integral_transfer`, `memLp_transfer`, `eLpNorm_transfer_le` | under `λπ = λ`, `λ` finite, the transfer `T : φ ↦ d((φλ)π)/dλ` composes, keeps the mean, contracts `L²(λ)` |
 | `mixingCoeff_self_add_le`, `mixingCoeff_self_le_one` | with `λ̂ = λ`: `γ_{m+n} ≤ γ_m γ_n`, `γₙ ≤ 1` (`γₙ = ‖Tⁿ‖²` on mean-zero functions) |
-| `isSummablyL2Mixing_of_mixingCoeff_lt_one`, `isSummablyL2Mixing_of_pow_contraction` | **the corrected criterion** (C-30): `λπ = λ` and `‖Tᴺ‖ < 1` on mean-zero functions for one `N` ⇒ summably `L²`-mixing |
+| `isSummablyL2Mixing_of_mixingCoeff_lt_one`, `isSummablyL2Mixing_of_pow_contraction` | **the corrected criterion** (C-30): `λ` finite, `λπ = λ` and `‖Tᴺ‖ < 1` on mean-zero functions for one `N` ⇒ summably `L²`-mixing |
 | `hasExponentialL2Decay_of_mixingCoeff_lt_one`, `tsum_mixingCoeff_self_ne_top_iff`, `hasExponentialL2Decay_iff` | it also gives `γₙ ≤ C ρⁿ`; with `λ̂ = λ` the three are equivalent |
-| `HasTwoSidedSpectralGap`, `mixingCoeff_one_lt_one_of_reversible`, `isSummablyL2Mixing_of_reversible` | reversible `π`, spectrum on mean-zero functions in `[−1 + c, 1 − c]` ⇒ `γ₁ ≤ (1 − c)/(1 + c)` |
+| `HasTwoSidedSpectralGap`, `mixingCoeff_one_lt_one_of_reversible`, `isSummablyL2Mixing_of_reversible` | `λ` finite, `λπ = λ`, `π` reversible, spectrum on mean-zero functions in `[−1 + c, 1 − c]` ⇒ `γ₁ < 1` (in the proof, `γ₁ ≤ max(0, (1 − c)/(1 + c))`), summable mixing, exponential decay |
 | `SpectralGapRemarkPrinted`, `SpectralGapRemarkExponentialPrinted`, `not_spectralGapRemarkPrinted`, `not_spectralGapRemarkExponentialPrinted` | `main.tex:273–274` in the gloss reading (one-sided gap), refuted |
 | `SpectralRadiusCriterionWithoutInvariance`, `not_spectralRadiusCriterionWithoutInvariance`, `Sink.*` | an invariance hypothesis cannot be dropped: `π ≡ δ_true` on two points has `T` bounded, `γ₁ = 0`, no invariant `λ̂ ~ λ` |
 | `Swap.transfer_eq_neg`, `Swap.transfer_eq_pow_smul`, `Swap.integral_transfer_mul_self`, `Swap.mixingCoeff_eq`, `Swap.not_isSummablyL2Mixing`, `Swap.not_hasTwoSidedSpectralGap`, `Swap.isEGF_flow` | the swap of two points, an EGF with `α = 1/p`: `φπ = −φ` on mean-zero `φ` (spectrum `{−1}`), `γₙ = λ̂(𝒮)` for every `n`, `λ̂` |
@@ -69,11 +69,11 @@ Markov-chain literature cited at `main.tex:702`: sentence 1 is false only for la
 (the Sink) and true with `λπ = λ` (`isSummablyL2Mixing_of_mixingCoeff_lt_one`); sentence 2 is
 inaccurate (away from the unit circle; for a reversible `π`, from `1` and `−1`); `main.tex:274` is
 true (`hasExponentialL2Decay_of_mixingCoeff_lt_one`). In (b) the swap's lesson moves to
-`main.tex:818`, `:833` (C-28(a)). `conze2013ergodicity` was not consulted. `γ_N` is `‖Tᴺ‖²` by
-definition; Gelfand's formula (not formalized) turns spectral radius `< 1` into `∃ N, ‖Tᴺ‖ < 1`.
-`λπ = λ` is sufficient, not necessary (not formalized: a resampling kernel to a `λ̂ ~ λ`, `λ̂ ≠ λ`,
-with bounded density is summably mixing). The criteria take `λ̂ = λ`, where both readings of OQ-47
-agree; the swap's non-mixing holds for every `λ̂` in `EGF.Defs`' reading. `IsSummablyL2MixingHat`
+`main.tex:818`, `:833` (C-28(a)). (b) is property (SG) of `conze2013ergodicity` (C-79). `γ_N` is
+`‖Tᴺ‖²` by definition; `∃ N, ‖Tᴺ‖ < 1` is Gelfand radius `< 1` (`EGF.exists_mixingCoeff_lt_one_iff`,
+`EGF/SpectralGap/Bridges.lean`). `λπ = λ` is sufficient, not necessary (`EGF.DirichletZMod3.witness`,
+`EGF/Alpha/Dirichlet.lean`). The criteria take `λ̂ = λ`, where both readings of OQ-47 agree; the
+swap's non-mixing holds for every `λ̂` in `EGF.Defs`' reading (of record: DEC-145). `IsSummablyL2MixingHat`
 is one variant of OQ-47's other reading (`H` normalized in `L²(λ̂)`): it is vacuous only through the
 non-σ-finite `λ̂ = ∞ · λ`, so that reading must take `λ̂` σ-finite. On `Bool` every swap-invariant
 `λ̂` is a multiple of `λ` (not formalized), so the swap fails every variant for finite `λ̂`. No port:
@@ -639,7 +639,7 @@ theorem universalFamily_not_summablyMixing_addCircle {T : ℝ} [Fact (0 < T)] {a
   rw [hF]
   exact not_isSummablyL2Mixing_addCircle a
 
-/-! ## The remark as printed: a one-sided spectral gap -/
+/-! ## The remark in the gloss reading (a): a one-sided spectral gap -/
 
 /-- **Reversibility**: the Koopman operator `T = transfer π λ 1` is self-adjoint on `L²(λ)`. -/
 def IsReversibleL2 (π : Kernel S S) (lam : Measure S) : Prop :=
@@ -648,7 +648,7 @@ def IsReversibleL2 (π : Kernel S S) (lam : Measure S) : Prop :=
 
 /-- **"The spectrum of the Koopman operator is bounded away from 1 on `{∫ φ dλ = 0}`"**
 (`main.tex:273`), one-sided, in Rayleigh form: `⟨Tφ, φ⟩ ≤ (1 − c)‖φ‖²` on mean-zero `φ`. For a
-reversible `π` this is exactly `sup σ(T|_{H₀}) ≤ 1 − c`. -/
+reversible `π` with `λπ = λ` this is exactly `sup σ(T|_{H₀}) ≤ 1 − c`. -/
 def HasOneSidedSpectralGap (π : Kernel S S) (lam : Measure S) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ φ : S → ℝ, MemLp φ 2 lam → ∫ s, φ s ∂lam = 0 →
     ∫ s, transfer π lam 1 φ s * φ s ∂lam ≤ (1 - c) * ∫ s, φ s ^ 2 ∂lam
@@ -681,7 +681,7 @@ def SpectralGapRemarkExponentialPrinted : Prop :=
 /-! ## The corrected remark for a reversible policy: a two-sided gap -/
 
 /-- **A two-sided spectral gap** on mean-zero functions, in Rayleigh form:
-`|⟨Tφ, φ⟩| ≤ (1 − c)‖φ‖²`. For a reversible `π` this is "the spectrum of `T` on mean-zero
+`|⟨Tφ, φ⟩| ≤ (1 − c)‖φ‖²`. For a reversible `π` with `λπ = λ` this is "the spectrum of `T` on mean-zero
 functions lies in `[−1 + c, 1 − c]`" (C-30's corrected text). -/
 def HasTwoSidedSpectralGap (π : Kernel S S) (lam : Measure S) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∀ φ : S → ℝ, MemLp φ 2 lam → ∫ s, φ s ∂lam = 0 →
@@ -962,7 +962,7 @@ theorem universalFamily_not_summablyMixing :
   rw [hF]
   exact not_isSummablyL2Mixing
 
-/-- **The swap is an EGF** in the sense of `def:egf`, with one move and the uniform weight
+/-- **The swap is an EGF** in the printed sense of `def:egf` (`EGF.IsEGF`), with one move and the uniform weight
 `α = 1/p = 1`: the kernel of `equ:forward_policy` with `αⁱ = 1/p` for a group `{id, ¬}` whose action
 has no almost invariant vector (`Swap.hasNoAlmostInvariantVectors`), yet without a two-sided gap
 (`Swap.not_hasTwoSidedSpectralGap`) and not summably mixing. Its generating measure `δ_¬` sits on
@@ -1001,14 +1001,14 @@ theorem not_hasExponentialL2Decay : ¬ HasExponentialL2Decay flow.policy Coin.la
 
 end Swap
 
-/-- **The remark of `main.tex:273` as printed is false** (C-30): the swap. -/
+/-- **The remark of `main.tex:273` is false in the gloss reading (a)** (C-30): the swap. -/
 theorem not_spectralGapRemarkPrinted : ¬ SpectralGapRemarkPrinted := by
   intro h
   exact Swap.not_isSummablyL2Mixing (h Bool Coin.lam Swap.flow.policy inferInstance inferInstance
     Swap.bind_policy_lam Swap.isKernelErgodic_policy Swap.isReversibleL2
     Swap.hasOneSidedSpectralGap Swap.hasNoAlmostInvariantVectors)
 
-/-- **`main.tex:274` as printed is false**: the swap's iterates do not decay. -/
+/-- **`main.tex:274` is false in the gloss reading (a)**: the swap's iterates do not decay. -/
 theorem not_spectralGapRemarkExponentialPrinted : ¬ SpectralGapRemarkExponentialPrinted := by
   intro h
   exact Swap.not_hasExponentialL2Decay (h Bool Coin.lam Swap.flow.policy inferInstance

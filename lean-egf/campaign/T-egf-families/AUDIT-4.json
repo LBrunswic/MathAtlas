@@ -1,0 +1,181 @@
+{
+ "target": "T-egf-families",
+ "dispatched_by": "T-egf-reaudit-anchors",
+ "auditor_round": 4,
+ "file": "lean-egf/EGF/TorusFamilies.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file; statements reread against main.tex; partial or cited as disclosed."
+  },
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file; statements reread against main.tex; partial or cited as disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Not rebuilt: the file has one commit, its graduation, and a clean working tree. A probe importing the compiled strict modules ran #print axioms on every top-level theorem, definition and named instance of the four files (389): only propext, Classical.choice, Quot.sound."
+ },
+ "previous_audit": "AUDIT-3: all three findings fixed (REPORT spectral-gap step wording, translations as a function of the parameter, d >= 1 in SCOPE and the UniversalityToriPrinted docstring).",
+ "corrections_checked": "C-28, C-31, C-54, C-67, C-68, C-70 (tori) against v2 dd23fb9 ll. 326-339, 925-953: the anchors support the applied text.",
+ "cited_props": "Theorem 5 read off references/egf-spectral-gap/pdf/bekka2015spectral.pdf (arXiv:1106.2623v1, pp. 2 and 7): items (i)-(iii), countable H, p_a(H), factor tori, the sequence form of almost invariant vectors all match; BekkaGuivarchTheorem5 d is implied by the source for d >= 1 and proved for d = 0. It is an explicit hypothesis of spectral_gap_tori and universality_tori. Its hypotheses are met by the trivial group (bekkaGuivarch_witness_bot). No group violating (ii) is constructed in Lean for d >= 1, so universality_tori and not_universalityToriPrinted have no Lean instance there: disclosed in SCOPE. v2 no longer uses the cited route (C-73).",
+ "kb_and_notes": "kb entries 0020-0029 and the four curation rows read; every EGF.* name they use exists in the strict library, except module names and possessives.",
+ "edits_checked": "Each old string occurs exactly once in its file, no two edits overlap, the edited TOML parses, and the edited Lean files are identical to the present ones once comments are stripped. Line numbers are those of the present files.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/TorusFamilies.lean SCOPE and BekkaGuivarchTheorem5",
+   "what": "False sentence, twice: Theorem 5 is said to be a hypothesis of `universality_tori` only. In this file `spectral_gap_tori` takes it too, and later modules do (FamiliesOfRecord isGroupErgodic_torus_of_bekkaGuivarch, SpectralGap/CitedConzeGuivarch gaps_torus_of_bekkaGuivarch).",
+   "fix": "Name both, scoped to this file.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/TorusFamilies.lean",
+     "old": "`BekkaGuivarchTheorem5 d` (all three items), a hypothesis of `universality_tori` only, never an\naxiom. Its notions are local (Mathlib has none): almost invariant vectors of the Koopman\n",
+     "new": "`BekkaGuivarchTheorem5 d` (all three items), never an axiom; in this file it is a hypothesis of\n`spectral_gap_tori` and `universality_tori` only.\nIts notions are local (Mathlib has none): almost invariant vectors of the Koopman\n",
+     "lines": [
+      66,
+      67
+     ]
+    },
+    {
+     "file": "lean-egf/EGF/TorusFamilies.lean",
+     "old": "A `Prop`, never an\naxiom: it is a hypothesis of `universality_tori` only. -/",
+     "new": "A `Prop`, never an\naxiom: in this file it is a hypothesis of `spectral_gap_tori` and `universality_tori` only. -/",
+     "lines": [
+      479,
+      480
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/TorusFamilies.lean SCOPE, last clause",
+   "what": "Stale: T-egf-tori-minimal is called planned. EGF/ToriMinimal.lean discharges the ergodicity hypothesis, and EGF/FamiliesOfRecord.lean proves that a group violating (ii) is ergodic with no named Prop (C-73, DEC-301), which makes the hypothesis BekkaGuivarchTheorem5 d of universality_tori redundant.",
+   "fix": "Name the two modules and the redundancy.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/TorusFamilies.lean",
+     "old": "`universality_tori_of_ergodic` is not discharged here, to be by T-egf-tori-minimal (planned).",
+     "new": "`universality_tori_of_ergodic` is not discharged here: it is in `EGF/ToriMinimal.lean` (the minimal\nfour moves among others) and, whenever (ii) fails, in `EGF/FamiliesOfRecord.lean`\n(`isGroupErgodic_of_not_bgConditionII`, no named `Prop`), so the hypothesis\n`BekkaGuivarchTheorem5 d` of `universality_tori` is redundant (C-73, DEC-301).",
+     "lines": [
+      84,
+      84
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/TorusFamilies.lean \"What is proved\", C-31 row",
+   "what": "`d ≥ 1` omitted: at d = 0 the torus is a point and the claim fails; the declarations carry 0 < d.",
+   "fix": "Add d ≥ 1.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/TorusFamilies.lean",
+     "old": "**C-31**: a model whose heads ignore the state (e.g.",
+     "new": "**C-31**: for `d ≥ 1`, a model whose heads ignore the state (e.g.",
+     "lines": [
+      48,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/corrections.toml C-28 finding, clause (b)",
+   "what": "False in the setting the entry fixes (Aff(T^d) = GL_d(Z) ⋉ T^d): \"every subgroup of Aff(T^1) is abelian\". x -> -x and x -> x + 1/3 do not commute. What makes (ii) hold, and what EGF.bgConditionII_dim_one proves, is that the linear parts lie in {±1}. v2 does not carry the sentence.",
+   "fix": "State it for the linear parts.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "old": "every subgroup of Aff(T^1) is abelian, hence amenable, so (ii) always holds",
+     "new": "the linear parts of every subgroup of Aff(T^1) lie in {±1}, a finite, hence amenable, group, so (ii) always holds",
+     "lines": [
+      508,
+      508
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/corrections.toml C-31 finding",
+   "what": "EGF.not_universalityToriPrinted is conditional on moves meeting l.820; no such moves are exhibited in Lean and there are none at d = 1 (EGF.universalityToriPrinted_one). The entry says \"is refuted by a constant model\" without the condition, while its sphere half states it. The unconditional statement is EGF.not_isUniversalFamilyEps_constOutflow, which is already an anchor, so the applied text is supported.",
+   "fix": "State the condition.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "old": "the printed Theorem 3.5 over models (EGF.UniversalityToriPrinted) is refuted by a constant model;",
+     "new": "for d >= 1 the constant model is epsilon-universal for no choice of moves (EGF.not_isUniversalFamilyEps_constOutflow), so the printed Theorem 3.5 over models (EGF.UniversalityToriPrinted) is refuted wherever l.820 is satisfiable (EGF.not_universalityToriPrinted; no moves meeting l.820 are constructed in Lean, and none exist at d = 1);",
+     "lines": [
+      583,
+      583
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/corrections.toml C-28 summary",
+   "what": "\"one hyperbolic move\" is narrower than the condition proved and applied in v2 (no periodic integer vector): for d >= 4 a matrix can have eigenvalues of modulus 1 that are not roots of unity.",
+   "fix": "Use the condition of the anchor.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "old": "by Bekka-Guivarc'h's condition or by one hyperbolic move,",
+     "new": "by Bekka-Guivarc'h's condition or by one affine map whose linear part has no periodic integer vector,",
+     "lines": [
+      514,
+      514
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml theo:spectral_gap_tori notes",
+   "what": "Wrong declaration: the statement under hBG is EGF.gaps_torus_of_bekkaGuivarch. EGF.gaps_torus_of_noPeriodic has no hBG; it assumes a spectral gap of the group action and an element without periodic integer vector. The condition (the group violates (ii)) is omitted too.",
+   "fix": "Name the right declaration and the condition.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "for every constant positive weight vector under hBG (EGF.gaps_torus_of_noPeriodic)",
+     "new": "for every group violating (ii) and every constant positive weight vector, under hBG : BekkaGuivarchTheorem5 d (EGF.gaps_torus_of_bekkaGuivarch)",
+     "lines": [
+      61,
+      61
+     ]
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/roadmap.toml title of T-egf-families",
+   "what": "The title omits the model richness (C-31).",
+   "fix": "Add it.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/roadmap.toml",
+     "old": "and the affine toroidal family universal from it and, more strongly,",
+     "new": "and a rich affine toroidal family universal from it and, more strongly,",
+     "lines": [
+      191,
+      191
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "target": "T-egf-quant-exact-generic",
+ "package": "T-egf-quant-exact-generic",
+ "auditor_round": 1,
+ "round": 1,
+ "file": "scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, as it should be: the file refutes the exact printed form for countable parameter sets; the form of record is ε-universality (C-18). IsUniversalFamily is the printed definition with probability measures."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build EGFScaffold.Quant.ExactGeneric and lake env lean -DwarningAsError=true pass; #print axioms on all 58 declarations, which are exactly those of the REPORT. 'sorry' occurs once, in the heading 'What is proved (no `sorry`)'."
+ },
+ "scope": "The closer's paths hold only the dispatched Lean file and REPORT.json. The other entries of git status belong to other loops, or to the master (curation.toml).",
+ "checks": {
+  "baire": "Sound by hand. sourceDensities = {f ≥ 0, |f−1| ≤ δ, ∫f = 1} in Lp ⊤: closed (order intervals, ∫ continuous), complete, contains 1. T u = G(u − f_term) is continuous L^∞ → L²₀, and {g ≥ −N} is closed in L²₀, so each E_N is closed. Empty interior: u' = u + t(1−u) keeps every mean-zero v with ‖v‖ ≤ ts (s ≤ min(δ,1)) inside: u'+v ≥ t − ts ≥ 0, |u'+v−1| ≤ (1−t)|u−1| + ts ≤ max(|u−1|, s) ≤ δ, ∫ = 1. Then K with λ{w ≤ K} > 0, n > (K+N)/r and a slow f give w − rf ≤ K − rn < −N on B. Unions over N, then over C ∪ D and the targets, are countable.",
+  "dense_G_delta": "b ↦ L_b y is continuous for fixed y (composition with measure-preserving maps continuous in the compact-open topology); G_θφ − G_θ₀φ = G_θ(L_θ − L_θ₀)G_θ₀φ with ‖G_θ‖ ≤ 1/(1−c) locally. No exact outflow = ⋂_N of open sets. Density is that of the countable dense D added to C. HasExactOutflow quantifies over every finite measure; leastMass_le_outflow handles the singular part. At f_init = 1 the set is empty (hasExactOutflow_self), so the dependence on f_init is real.",
+  "quantifiers": "∀ C countable, ∀ δ > 0, ∃ f_init, (∀ b ∈ C, ∀ finite F_out, not exact) ∧ G_δ ∧ dense. The bounds on f_init hold everywhere (representative redefined to 1 off a null set). The ε-universality is that of affineToroidalFamily minimalMoves (l2ToroidalModelOn C), C containing (uniform weights, b₀). Rational translations are those with rational coordinates mod 1, with rational positive weights; 0 with uniform weights is one.",
+  "null_G_delta": "True and correctly used: open neighbourhoods of a countable dense set of measure < 1/(n+1), intersected. SCOPE claims nothing for every or almost every translation, and says the free family stays open.",
+  "weights_gap": "∑ αᵢ⟪Uᵢx,x⟫ ≤ ∑(αᵢ−m)‖x‖² + m∑⟪Uᵢx,x⟫ ≤ (1 − pm(1−c₀))‖x‖²; p = 4, 1−c₀ = 23/2640 gives a gap 4m·23/2640 for 0 ≤ m ≤ min αᵢ, at every translation since the uniform gap (minimalMoves_l2_inverse) is.",
+  "HasLocalSlowFunctions": "Discharged for constant weights of sum 1 without any gap, hence for the torus, d ≥ 1; satisfiable together with the gap (minimal four moves); an explicit hypothesis of isMeagre_hasExactOutflow and residual_sources_without_exact_outflow, shown in the table.",
+  "consistency": "Uses greenSol, leastMass, topToL2Zero, isFlowMatching_greenSol_add of Quant/Exact and wordRamp, hasSmallSets_of_noAtoms, minimalMoves_l2_inverse of Quant/LInfty. hasLocalSlowFunctions_egfKernelConst repeats the pattern of exists_slow_of_symmetric with B ⊆ A, and not_isUniversalFamily_of_source generalizes not_isUniversalFamily_of_policy: neither follows from the existing statement. No finding.",
+  "norm_discontinuity": "The √3/4 bound (by hand in the docstring) is right: ‖U_h − 1‖ on L²₀ is at least √3 for h ≠ 0, the least value being at order 3.",
+  "quotes": "main.tex:250-251 verbatim; main.tex:288 and v2 dd23fb9 l.263, 279, 277-283, 326, 770, 805 checked. No line over 100 characters outside tables. Label in the first 4000 characters, unmarked."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean:458",
+   "what": "exists_perturbation's docstring says 'for every w in L²(λ)'; the statement takes w : L2Zero ℝ lam, i.e. mean zero.",
+   "fix": "Write L²₀(λ).",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "`w ∈ L²(λ)`, `N` and `r > 0` some",
+     "new": "`w ∈ L²₀(λ)`, `N` and `r > 0` some",
+     "lines": "459"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean:59",
+   "what": "The checklist says strong continuity and the uniform gap are 'discharged on the torus'. torus_residual_sources and torus_residual_sources_uniform assume a gap of the uniform policy common to all translations (hgap); it is discharged only for the minimal four moves. Line 45 says it rightly.",
+   "fix": "Separate the two.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "| ✓ discharged on the torus; gap locally uniform in the weights |",
+     "new": "| ✓ discharged for the minimal four moves; on `𝕋^d` strong continuity is proved, and a gap of the uniform policy common to all translations is a hypothesis; the gap is then locally uniform in the weights |",
+     "lines": "59"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean:5",
+   "what": "The title names no target ('no exact outflow') and calls the parameters 'moves': the linear parts are fixed, the G_δ is one of translations (or of weights and translations).",
+   "fix": "Name the target and the translations.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "# Minimal four moves, constant weights: one source with no exact outflow at a dense `G_δ` of moves",
+     "new": "# Minimal four moves: one source with no exact outflow to `λ` at a dense `G_δ` of translations",
+     "lines": "5"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean:9",
+   "what": "'the question left open by Exact.lean' reads as answered: the part on countably many policies is, the part on all translations at once is not (SCOPE).",
+   "fix": "Say which part.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "Target `T-egf-quant-exact-generic`, the question left open by `EGF/Quant/Exact.lean`. The label is\nnot marked: see SCOPE.",
+     "new": "Target `T-egf-quant-exact-generic`: a question left open by `EGF/Quant/Exact.lean`, answered for\ncountably many policies, not for all translations at once. The label is not marked: see SCOPE.",
+     "lines": "9-10"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean:106,156,167,321,518,612,1012",
+   "what": "Seven docstrings omit hypotheses of their statements: finiteness and F ≪ λ (hasExactOutflow_iff); countably generated space with measurable singletons (exists_small_subset, hasLocalSlowFunctions_egfKernelConst); δ > 0 (exists_interior_source); the gap, the local slow functions and the L² probability target (isMeagre_hasExactOutflow); strong continuity and the locally uniform gap (isGδ_not_hasExactOutflow); |f_init − 1| ≤ 1 (not_isUniversalFamily_of_source). The module table has the first, third, fifth and sixth in full.",
+   "fix": "State them.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "/-- Under a one-sided gap, a finite exact outflow exists iff `Gφ ≥ −N` a.e. for some `N : ℕ`,\n`φ = f_init − f_term ∈ L²₀`. -/",
+     "new": "/-- Under a one-sided gap, for finite `F_init, F_term ≪ λ` with `φ = f_init − f_term ∈ L²₀`, a\nfinite exact outflow exists iff `Gφ ≥ −N` a.e. for some `N : ℕ`. -/",
+     "lines": "106-107"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "/-- Without atoms, every set of positive measure contains sets of positive measure as small as\nwanted. -/",
+     "new": "/-- For a finite measure without atoms on a countably generated space with measurable singletons,\nevery measurable set of positive measure contains sets of positive measure as small as wanted. -/",
+     "lines": "156-157"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "local slow functions** (no gap): the centred ramp (`wordRamp`) of `{Φᵢ, Φᵢ⁻¹}` on a small\n`B ⊆ A`. -/",
+     "new": "local slow functions** (no gap), on a countably generated space with measurable singletons: the\ncentred ramp (`wordRamp`) of `{Φᵢ, Φᵢ⁻¹}` on a small `B ⊆ A`. -/",
+     "lines": "168-169"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "/-- **Every source is approached by interior sources**: near every source is one at which a whole\nball of mean-zero perturbations stays in the space (move towards the uniform density). -/",
+     "new": "/-- **Every source is approached by interior sources** (`δ > 0`): near every source is one at which\na whole ball of mean-zero perturbations stays in the space (move towards the uniform density). -/",
+     "lines": "321-322"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "/-- **(1)–(3) One policy, one target: the sources with a finite exact outflow are meagre** in the\ncomplete metric space `sourceDensities λ δ`, `δ ∈ (0, ∞]`. -/",
+     "new": "/-- **(1)–(3) One policy, one target: the sources with a finite exact outflow are meagre** in the\ncomplete metric space `sourceDensities λ δ`, `δ ∈ (0, ∞]`. The policy has a one-sided gap and local\nslow functions; the target is a probability `≪ λ` with density in `L²`. -/",
+     "lines": "518-519"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "`G_δ`** (possibly empty). `F_init, F_term ≪ λ` finite of equal mass, `f_init − f_term ∈ L²`. -/",
+     "new": "`G_δ`** (possibly empty), when `θ ↦ L_θ` is strongly continuous with a locally uniform\none-sided gap. `F_init, F_term ≪ λ` finite of equal mass, `f_init − f_term ∈ L²`. -/",
+     "lines": "613"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "/-- **A family whose policies all lack an exact outflow from one bounded source to `λ` is not\nuniversal in the exact sense of Definition 3.2** (`main.tex:249–252`); the policies may differ\n",
+     "new": "/-- **A family whose policies all lack an exact outflow from one source `f_init λ` to `λ`,\n`|f_init − 1| ≤ 1`, is not universal in the exact sense of Definition 3.2** (`main.tex:249–252`);\nthe policies may differ\n",
+     "lines": "1012-1014"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean:1050",
+   "what": "l2ToroidalModelOn is called 'between' l2ToroidalModel and l2ToroidalModelFree; C may carry non-uniform weights, which neither has. Both are the cases C = {(1/p, b)} and C = {1/p} × (𝕋^d)^p, up to the shape of the parameter space.",
+   "fix": "Name the two cases.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean",
+     "old": "`C × {f ∈ L²(λ) | f ≥ 0}`. Between `EGF.l2ToroidalModel` (`C` a point) and\n`EGF.l2ToroidalModelFree` (all translations, uniform weights). -/",
+     "new": "`C × {f ∈ L²(λ) | f ≥ 0}`. At uniform weights, `C` a point gives the flows of `EGF.l2ToroidalModel`,\nand all translations those of `EGF.l2ToroidalModelFree`. -/",
+     "lines": "1050-1051"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-exact-generic/REPORT.json findings[1]",
+   "what": "'for one f_init the translations ... form a meagre set missing any prescribed countable set' can be read with f_init before the countable set; in minimalMoves_free_translations_meagre f_init is chosen after C and δ.",
+   "fix": "Put the quantifiers in order.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-exact-generic/REPORT.json",
+     "old": "Proved: for one f_init the translations at which some flow of the family is exact form a meagre set missing any prescribed countable set (minimalMoves_free_translations_meagre).",
+     "new": "Proved: for every countable C and delta > 0 there is one f_init for which the translations at which some flow of the family is exact (uniform target) form a meagre set disjoint from C (minimalMoves_free_translations_meagre).",
+     "lines": "104"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/corrections.toml:352",
+   "what": "C-18's refutations should include minimalMoves_countable_eps_universal_not_exact: it defeats countably many policies with one source, where minimalMoves_eps_universal_not_exact has one policy. Keep the latter (it also states richness, ergodicity and the gap). Only after graduation: the register accepts declarations of the strict library.",
+   "fix": "Add it at graduation; C-18's text stays.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "old": "refutation = [\"EGF.exact_universality_fails\", \"EGF.minimalMoves_eps_universal_not_exact\"]",
+     "new": "refutation = [\"EGF.exact_universality_fails\", \"EGF.minimalMoves_eps_universal_not_exact\", \"EGF.minimalMoves_countable_eps_universal_not_exact\"]",
+     "lines": "352"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Exact.lean:62-64, 1103-1104",
+   "what": "Stale at graduation, though still true of that file: 'a family whose translations or weights also vary is not refuted here' and 'it is not refuted here' should point to the countable case and say the free one stays open.",
+   "fix": "Edit at graduation. Optional: the same pointer at lean-egf/EGF/UniversalFamily.lean:40.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Exact.lean",
+     "old": "(uniform weights, fixed translations); a family whose translations or weights also vary is not\nrefuted here, since `f_init` depends on the policy. An exact stopping *rule* always exists between",
+     "new": "(uniform weights, fixed translations), since `f_init` depends on the policy. Families with countably\nmany constant positive weights and translations are refuted, with one `f_init`, in\n`EGF/Quant/ExactGeneric.lean`; the family with free translations is not. An\nexact stopping *rule* always exists between",
+     "lines": "63-64"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Exact.lean",
+     "old": "has the translations among its parameters (`EGF.l2ToroidalModelFree`); it is not refuted here. -/",
+     "new": "has the translations among its parameters (`EGF.l2ToroidalModelFree`); it is not refuted, but\nits restriction to countably many translations is\n(`EGF.minimalMoves_countable_eps_universal_not_exact`). -/",
+     "lines": "1104"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml row def:universal_family, notes",
+   "what": "Every sentence is true, but the citations do not carry the 'So a family ...' sentence exactly. That any family (any outflows) is not universal is minimalMoves_not_isUniversalFamily_of_countable, not cited. minimalMoves_rational_eps_universal_not_exact concerns rational weights and rational translations together, not uniform weights. ε-universality needs the set to contain the uniform weights at some translations. The nullity claim cites nothing.",
+   "fix": "Cite and state the hypotheses; add the audit and, if finding 8 is applied, the refutation.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "A dense G_delta can be null: nothing is claimed for every or almost every translation. So a family of these moves with uniform weights and translations in a countable set, the rational ones included, is not universal as printed, while the L2 model over it is epsilon-universal (EGF.minimalMoves_countable_eps_universal_not_exact, EGF.minimalMoves_rational_eps_universal_not_exact). The family with free translations is still not refuted. C-18 is confirmed, its text unchanged.",
+     "new": "A dense G_delta can be null (EGF.exists_dense_Gδ_null_translations): nothing is claimed for every or almost every translation. The same holds for countable sets of pairs (constant positive weights, translations) (EGF.minimalMoves_one_source_countable_weights). So no family of these moves whose policies lie in such a countable set is universal as printed, whatever its outflows (EGF.minimalMoves_not_isUniversalFamily_of_countable), while the L2 model over it is epsilon-universal when the set contains the uniform weights at some translations (EGF.minimalMoves_countable_eps_universal_not_exact); instance: all rational positive weights and rational translations (EGF.minimalMoves_rational_eps_universal_not_exact). The family with free translations is still not refuted. C-18 is confirmed, its text unchanged (EGF.minimalMoves_countable_eps_universal_not_exact added to its refutations).",
+     "lines": "35"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "old": "T-egf-quant-exact-generic (2026-12-23; EGF/Quant/ExactGeneric.lean)",
+     "new": "T-egf-quant-exact-generic (2026-12-23, AUDIT-1 minor; EGF/Quant/ExactGeneric.lean)",
+     "lines": "35"
+    }
+   ]
+  }
+ ]
+}

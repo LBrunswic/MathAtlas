@@ -5,7 +5,7 @@ kind: pattern
 created: 2026-11-22
 ---
 Found by T-egf-tori-minimal. An invariant `L²` function with no non-zero frequency is constant
-(`EGF.ergodic_of_mFourierCoeff`, applied to an invariant indicator); hyperbolic linear parts give
+(`EGF.ergodic_of_mFourierCoeff`, applied to an invariant indicator); linear parts without periodic integer vector give
 ergodicity for every translation (`EGF.ergodic_torusAffine_of_noPeriodic`), translations by
 Kronecker (`EGF.ergodic_torusAffine_one_of_mFourier_ne_one`; almost every translation: the image of
 `volume` under a surjective character is Haar, `isAddHaarMeasure_map_of_isFiniteMeasure` with

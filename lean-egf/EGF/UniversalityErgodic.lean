@@ -6,7 +6,7 @@ import Mathlib.Order.Filter.CountableSeparatingOn
 import Mathlib.Dynamics.Ergodic.AddCircleAdd
 
 /-!
-# Theorem B.1 without mixing: a fixed policy is ε-universal iff it is ergodic
+# Theorem B.1 without mixing: a fixed policy with a finite invariant `λ̂ ~ λ` is ε-universal iff it is ergodic
 
 `theo:universality_true` — `main.tex:775` (statement `main.tex:775–776`, proof `main.tex:778–804`).
 Not marked here: the label is marked in `EGF/Universality.lean` (`EGF.main_universality`); this
@@ -38,10 +38,10 @@ file is the strengthening C-29 (`papers/egf/programme/corrections.toml`), see SC
 | `isKernelErgodic_deterministic`, `IsEGFPolicy.isKernelErgodic`, `isKernelErgodic_egfKernel_uniform` | inhabitants: an ergodic map; an EGF policy with positive weights and no common a.e.-invariant set of its moves; uniform weights `1/p` and measure-preserving moves (then also `μπ = μ`) |
 | `universality_of_ergodic`, `isUniversalPolicy_of_ergodic` | **sufficiency**: `π` ergodic for a finite invariant `λ̂ ~ λ` ⇒ the conclusion of `main_universality`, verbatim, with no mixing |
 | `two_le_errors_of_invariant_set`, `not_universal_of_not_ergodic`, `isKernelErgodic_of_isUniversalPolicy` | **necessity**, any Markov `π`, finite `λ`: an invariant `A`, `0 < λ(A) < λ(𝒮)`, gives `F_init, F_term` with bounded densities and defect `≥ 2` for every outflow `≪ λ` |
-| `universal_iff_ergodic`, `isUniversalFamilyEps_fixedPolicyFamily_iff` | the equivalence for one policy, and for its family `{π} × L²₊(λ)` |
+| `universal_iff_ergodic`, `isUniversalFamilyEps_fixedPolicyFamily_iff` | given a finite invariant `λ̂ ~ λ`: the equivalence for one policy, and for its family `{π} × L²₊(λ)` |
 | `universality_of_ergodic_family`, `not_isUniversalFamilyEps_of_not_ergodic` | Theorem 3.4 with ergodicity for summable mixing (C-29, C-20), and its converse |
 | `isKernelErgodic_of_tendsto`, `isKernelErgodic_of_isSummablyL2Mixing` | `γ₀ < ∞`, `γₙ → 0` (a fortiori summable mixing) imply ergodicity |
-| `isUniversalPolicy_addCircle`, `Swap.isUniversalPolicy_policy` | non-mixing universal policies: one translation of infinite order of the circle; the swap of two points |
+| `isUniversalPolicy_addCircle`, `Swap.isUniversalPolicy_policy` | non-mixing universal policies: one translation of infinite order of the circle; the swap of two points (universality here, non-mixing in `EGF/MixingCriteria.lean`) |
 | `exists_tvMass_cesaro_lt_of_ergodic` | Cesàro mixing in total variation: `‖∑_{t<N}(μ₀ − μ₁)πᵗ‖_TV < Nη` (von Neumann) |
 | `cesaroOutflow`, `tvMass_construction_cesaro`, `tvMass_smul_le` | the Cesàro-weighted Neumann outflow and its defect |
 | `Markov.densityActionL2`, `Markov.norm_densityActionL2_le`, … | the density action `P h = d((hλ̂)π)/dλ̂` on `L²(λ̂)`, `‖P‖ ≤ 1` (ported from GFNBounds) |
@@ -62,22 +62,20 @@ file is the strengthening C-29 (`papers/egf/programme/corrections.toml`), see SC
 
 No `sorry`; nothing is assumed beyond Mathlib. The label is not marked: its printed statement is
 certified by `EGF.main_universality` (`EGF/Universality.lean`); this file proves the strengthening
-C-29 (mixing replaced by ergodicity, ergodicity necessary), adopted by DEC-144 and applied in v2. Reading
-taken: "ergodic" is Walters' invariant sets for the kernel (`IsKernelErgodic`), relative to the
-invariant `λ̂` of `def:summably_mixing`, which under `λ̂ ~ λ` is the same as relative to `λ`.
-Necessity needs no invariant measure; sufficiency assumes the invariant `λ̂ ~ λ` finite (an
-infinite `λ̂` with summable mixing forces a trivial `λ`, `EGF.trivial_of_lamHat_univ_eq_top`, but
-under ergodicity alone finiteness cannot be dropped, even for a σ-finite `λ̂`:
-`EGF.not_universalityErgodicSigmaFinite`, `EGF/Alpha/Liouville.lean`; nor for an EGF of record with
-`λ`-preserving moves and weights bounded below: `EGF.weights_bounded_below_not_universal`,
-`EGF/Alpha/NotUniversal.lean`). No theorem of this file assumes mixing except `isKernelErgodic_of_tendsto` and `isKernelErgodic_of_isSummablyL2Mixing`,
-which read `def:summably_mixing` as `EGF.Defs` does; the others do not depend on OQ-47. The
-`Markov.*` block ports GFNBounds' density action (wave 0: copied, not imported; each ported
-declaration names its source); four of its lemmas are original
+C-29 (mixing replaced by ergodicity, ergodicity necessary), adopted by DEC-144 and applied in v2.
+Reading taken: "ergodic" is Walters' invariant sets for the kernel (`IsKernelErgodic`), relative to the
+invariant `λ̂` of `def:summably_mixing`, which under `λ̂ ~ λ` is the same as relative to `λ`. Necessity
+needs no invariant measure; sufficiency assumes the invariant `λ̂ ~ λ` finite (an infinite `λ̂` with summable
+mixing forces a trivial `λ`, `EGF.trivial_of_lamHat_univ_eq_top`, but under ergodicity alone finiteness
+cannot be dropped, even for a σ-finite `λ̂`: `EGF.not_universalityErgodicSigmaFinite`,
+`EGF/Alpha/Liouville.lean`; nor for an EGF of record with `λ`-preserving moves and weights bounded below:
+`EGF.weights_bounded_below_not_universal`, `EGF/Alpha/NotUniversal.lean`). No theorem of this file assumes
+mixing except `isKernelErgodic_of_tendsto` and `isKernelErgodic_of_isSummablyL2Mixing`, which read
+`def:summably_mixing` as `EGF.Defs` does (of record: DEC-145). The `Markov.*` block ports GFNBounds' density
+action (wave 0: copied, not imported; each ported declaration names its source); four of its lemmas are original
 (`ae_apply_eq_indicator_of_withDensity_invariant`, `ae_eq_const_of_densityAction_eq`,
-`tendsto_birkhoffAverage_densityActionL2`, `densityAction_toReal_rnDeriv`). "Ergodic" here is
-ergodicity for the finite invariant `λ̂ ~ λ`, not the topological ergodicity of `def:egf`
-(`main.tex:221`, OQ-48), which does not imply it in general.
+`tendsto_birkhoffAverage_densityActionL2`, `densityAction_toReal_rnDeriv`). "Ergodic" here is of the kernel; the
+`def:egf` of record (DEC-146) asks it of the group of the moves, equivalent for positive weights (`EGF.isEGFErgodic_iff_isKernelErgodic`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -1779,7 +1777,7 @@ theorem isKernelErgodic_policy : IsKernelErgodic flow.policy Coin.lam := by
 
 /-- **The swap is a universal policy** on `(Bool, uniform)` (`universality_of_ergodic`). It is an
 involution (`φπ² = φ`), so its `L²`-mixing coefficients do not tend to `0` and `main_universality`
-does not reach it; that `¬ IsSummablyL2Mixing` is T-egf-mixing-criteria's, not proved here. -/
+does not reach it (`EGF.Swap.not_isSummablyL2Mixing`, `EGF/MixingCriteria.lean`). -/
 theorem isUniversalPolicy_policy : IsUniversalPolicy Coin.lam flow.policy :=
   isUniversalPolicy_of_ergodic Coin.lam flow.policy Coin.lam bind_policy_lam
     Measure.AbsolutelyContinuous.rfl Measure.AbsolutelyContinuous.rfl isKernelErgodic_policy

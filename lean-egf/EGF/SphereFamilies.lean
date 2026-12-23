@@ -11,10 +11,10 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 /-!
-# Theorem 3.6 (spheres): Bourgain–Gamburd's Theorem 1 as a named Prop, the printed reformulation refuted on `SO(2)`, isometry spherical families universal from ergodicity
+# Theorem 3.6 (spheres): Bourgain–Gamburd's Theorem 1 as a named Prop, the printed reformulation refuted on `SO(2)`, rich isometry spherical families universal from ergodicity
 
-`theo:universality_sphere` — `main.tex:305` (Section 3.1.3, `main.tex:295–310`; Appendix B.3,
-`main.tex:823–837`). `theo:spectral_gap_sphere` — `main.tex:830` ("Reformulation of Theorem 1 of
+`theo:universality_sphere` — `main.tex:305` (Section 3.1.3, `main.tex:295–308`; Appendix B.3,
+`main.tex:826–836`). `theo:spectral_gap_sphere` — `main.tex:830` ("Reformulation of Theorem 1 of
 `bourgain2012spectral`", arXiv:1108.6264v1). Neither is marked: the first holds only in corrected
 forms (C-28, C-31); the second is false as printed for `SO(2)` (C-32), and the theorem it cites
 is the named `Prop` `EGF.BourgainGamburdTheorem1` (DEC-141), see SCOPE.
@@ -45,11 +45,11 @@ is the named `Prop` `EGF.BourgainGamburdTheorem1` (DEC-141), see SCOPE.
 |---|---|
 | `measurePreserving_rotation_sphere`, `measurePreserving_rotSphere` | every linear isometry of `ℝⁿ` preserves `σ = volume.toSphere` on `S^{n−1}` |
 | `BourgainGamburdTheorem1`, `bourgainGamburd_hypotheses_witness`, `bourgainGamburd_fails_trivial` | Theorem 1, faithful, a named `Prop`; its hypotheses hold for a pair in `SU(2)` (`su2Witness`, Euler angles); its conclusion fails for trivial generators |
-| `SpectralGapSphereReformulation`, `not_spectralGapSphereReformulation_two`, `not_hasBGSpectralGap_sphere_two`, `so2Witness_eigen` | **C-32**: the printed reformulation, false for `SO(2)` (eigenvalues `cos kθ → 1` on `L²₀`); no finite set of rotations of `𝕊¹` has a spectral gap (C-28 (b)) |
+| `SpectralGapSphereReformulation`, `not_spectralGapSphereReformulation_two`, `not_hasBGSpectralGap_sphere_two`, `so2Witness_eigen` | **C-32**: the printed reformulation, false for `SO(2)` (eigenvalues `cos kθ` accumulating at `1` on `L²₀`); no `p ≥ 1` rotations of `𝕊¹` have a spectral gap (C-28 (b)) |
 | `ergodic_of_hasBGSpectralGap`, `universality_sphere_of_reformulation` | the route of `main.tex:836`, from the reformulation as a hypothesis |
 | `IsometrySphericalModel`, `isometrySphericalFamily`, `IsIsometrySphericalFamily`, `IsRichSphericalModel` | a family as the image of a model; C-31's richness |
 | `universality_sphere_of_ergodic`, `universality_sphere_iff` | **the strongest form** (C-28, C-29, C-31); ergodicity is also necessary |
-| `universality_sphere_one`, `universality_sphere_one_of_dense`, `universality_sphere_one_witness` | on `𝕊¹`, one irrational rotation suffices, and density in `SO(2)` forces one; an instance |
+| `universality_sphere_one`, `universality_sphere_one_of_dense`, `universality_sphere_one_witness` | on `𝕊¹`, with a rich model, one irrational rotation suffices, and density in `SO(2)` forces one; an instance |
 | `not_isUniversalFamilyEps_sphere_of_constantHeads`, `UniversalitySpherePrinted`, `not_universalitySpherePrinted_one` | **C-31**: the printed Theorem 3.6 fails whenever its condition is met, in particular on `𝕊¹` |
 | `not_universality_sphere_identity` | `main.tex:307`'s "algebraic and frozen" omits density: the identity refutes it |
 
@@ -71,28 +71,31 @@ is the named `Prop` `EGF.BourgainGamburdTheorem1` (DEC-141), see SCOPE.
 Readings. The "natural Riemannian volume" (`main.tex:297`) is `σ = volume.toSphere`
 (`σ(A) = n · vol((0, 1) • A)`), rotation-invariant (proved), not identified with a Riemannian
 volume (Mathlib has none). `SO(n)` is `Matrix.specialOrthogonalGroup (Fin n) ℝ`, subspace
-topology; `𝕊^d` is `RoundSphere (d + 1)`. "Algebraic" is `IsAlgebraic ℤ` (`main.tex:826`). The
+topology; `𝕊^d` is `RoundSphere (d + 1)`. "Algebraic" is `IsAlgebraic ℤ` (`main.tex:828`). The
 assumptions of `main.tex:305` are those of `:836` at every parameter, "dense in `SO(d, ℝ)`" read
 in the group the rotations live in (C-32's index slip). A family is the image of a model
 (non-empty parameters, rotations a function of the parameter, constant when frozen,
 `main.tex:307`); with all rotations free, `:836` fails at the parameter `Φ ≡ 1`, so the printed
 theorem is vacuous in that reading and the refutation uses frozen rotations; continuity is not
 encoded; the refuting models are continuous; a one-point model refutes as well.
-`BourgainGamburdTheorem1`, a hypothesis only of `bourgainGamburd_witness_gap`: `SU(d)` is
+`BourgainGamburdTheorem1`, in this file a hypothesis of `bourgainGamburd_witness_gap` only:
+`SU(d)` is
 `Matrix.specialUnitaryGroup (Fin d) ℂ`, Haar probability `haarMeasure ⊤`; entries
 `IsAlgebraic ℚ`; "Zariski dense in `SL_d(ℂ)`" replaced by "dense in `SU(d)`" (their footnote 1;
-not formalized); "`λ₁(z)`, the supremum of the eigenvalues of `z` on the orthogonal complement of
-the constants, `< 2k`" read as `∃ c < 2k, Re⟨zf, f⟩ ≤ c‖f‖²` on `L²₀`, which implies it and is
+not formalized); `λ₁(z) < 2k`, `λ₁(z)` the supremum of the eigenvalues of `z` on the
+orthogonal complement of the constants, read as `∃ c < 2k, Re⟨zf, f⟩ ≤ c‖f‖²` on `L²₀`, which implies it and is
 equivalent by Peter–Weyl (not formalized); any `k` (density forces `k ≥ 2`, not formalized). In
 `SpectralGapSphereReformulation n` (`SO(n)` on `S^{n−1}`, the printed index) the gap is
 Bourgain–Gamburd's one-sided notion for `Pf(x) = ∫ f dπ(x)` on the real `L²₀(σ)`; the Koopman
 operator of `main.tex:273` is its adjoint, same quadratic form (not formalized); the refuting pair
-has eigenfunctions in `L²₀(σ)` with eigenvalues `cos kθ → 1` (`so2Witness_eigen`), against the
-spectral and almost-invariant readings too. Not proved: the reformulation for `n = 3`
-(T-egf-spectral-gap-so3, planned); density ⇒ ergodicity for `n ≥ 3` (T-egf-sphere-dense-ergodic,
-planned; `n = 2` is `universality_sphere_one_of_dense`), so for `n ≥ 3`
+has eigenfunctions in `L²₀(σ)`, eigenvalues `cos kθ` accumulating at `1`
+(`so2Witness_eigen`), against the
+spectral and almost-invariant readings too. Not here: the reformulation for `n = 3`,
+under `BourgainGamburdTheorem1` (`EGF/SpectralGapSO3.lean`); density ⇒ ergodicity for `n ≥ 3`
+(`EGF/SphereDense.lean`; `n = 2` is `universality_sphere_one_of_dense`), so for `n ≥ 3`
 `universality_sphere_of_ergodic` has no instance here; density of the six `π/4` rotations of
-`main.tex:496`. Imports `EGF.TorusFamilies` (`IsGroupErgodic`).
+`main.tex:496` (`EGF.r6_dense`, `EGF/SpectralGap/R6Dense.lean`).
+Imports `EGF.TorusFamilies` (`IsGroupErgodic`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Bourgain–Gamburd read
 off arXiv:1108.6264v1 (fetched 2026-11-21), §0 pp. 1–2 (`z`, `λ₁(z)`, Theorem 1, footnote 1).
@@ -400,7 +403,7 @@ theorem integral_egfKernel {X : Type*} [MeasurableSpace X] [MeasurableSingletonC
   rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (hα0 i x), smul_eq_mul]
 
 /-- **The uniform EGF kernel of rotations** `π(x) = (1/p) ∑ᵢ δ_{Φᵢ x}` on `S^{n−1}`
-(`main.tex:832`: "`∀ i, αⁱ = 1/p`", the kernel of `equ:forward_policy`). -/
+(`main.tex:833`: "`∀ i, αⁱ = 1/p`", the kernel of `equ:forward_policy`). -/
 noncomputable def sphereUniformKernel {n p : ℕ} (Φ : Fin p → SO n) :
     Kernel (RoundSphere n) (RoundSphere n) :=
   egfKernel (fun i => rotSphere (Φ i)) (fun _ _ => 1 / (p : ℝ))
@@ -419,7 +422,7 @@ theorem integral_sphereUniformKernel {n p : ℕ} (Φ : Fin p → SO n) (f : Roun
 
 /-- **Bourgain–Gamburd's one-sided spectral gap** for a Markov kernel `π` on `(X, μ)`
 (arXiv:1108.6264v1, p. 1: `λ₁(z) < 2k`; `main.tex:273`: "the spectrum of the Koopman operator is
-bounded away from 1 on `{φ | ∫ φ dλ = 0}`"): the quadratic form of the Markov operator
+bounded away from 1 on the subspace `{φ | ∫ φ dλ = 0}`"): the quadratic form of the Markov operator
 `Pf(x) = ∫ f dπ(x)` on the real `L²₀(μ)` is bounded by `c‖f‖²` for some `c < 1`. It is the
 quadratic form of the paper's Koopman operator `φ ↦ d((φλ)π)/dλ` too, its `L²(μ)`-adjoint (not
 formalized). -/
@@ -1740,7 +1743,8 @@ theorem universality_sphere_one_of_dense {p : ℕ} (Φ : Fin p → SO 2)
 
 /-! ## The refutation is reading-free: eigenvalues of the witness accumulate at `1` -/
 
-/-- **The witness kernel has eigenvalues `cos kθ → 1` on `L²₀(σ)`**: for every `ε > 0` there are
+/-- **The witness kernel has eigenvalues `cos kθ` accumulating at `1` on `L²₀(σ)`**:
+for every `ε > 0` there are
 `k ≥ 1` and a real eigenvalue `μ ∈ (1 − ε, 1]` with `P fₖ = μ fₖ` pointwise, `fₖ = Re ζᵏ` bounded,
 of mean zero and positive norm. So 1 is a limit of eigenvalues of `P` on `L²₀(σ)`, and the
 refutation `not_spectralGapSphereReformulation_two` holds whether "spectral gap" is read on the
