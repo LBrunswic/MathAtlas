@@ -2840,3 +2840,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 011a5be8 (DEC-320, curation) 9dee5657 c20de3f3 5e89733a, ledgers a7fb47ba
 - wall time: 06:15–06:47; agents in parallel: 3 closers, 4 auditors
 - next: T-bbs-line-foliation, T-bbs-apex-flow-box, T-bbs-ads-tachyon-space
+
+## 2026-12-23 07:27 · wave of 3 · T-bbs-apex-flow-box, T-bbs-leaf-ends-no-tachyon, T-bbs-line-foliation
+- T-bbs-leaf-ends-no-tachyon: closed; audit minor (round 1), Lean clean (round 2). bbscor:Lclosed holds for a de Sitter region whose singular points are BTZ-like; hence (I3) of bbsthm:thierry for a surface all of whose regions are such. Neither positivity nor Poincaré–Bendixson. bbscor:Lclosed stays partial: the regions with a space-like point of degree 2.
+- T-bbs-apex-flow-box: closed; audit minor (round 1), clean (round 2). The half-leaves that accumulate at such a point without ending there are not treated.
+- T-bbs-line-foliation: closed with a corrected scope; audit minor (rounds 1 and 2). The planner's statement omitted « connected fibres » and was false (TwoLines); title and evidence corrected, and the two consumers told what is left to them. dS² is filed as its instance.
+- promoted: T-bbs-ds-region-annulus, T-bbs-leaf-trapped-extended.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓; hub red on papers/sbierski-schwarzschild only, where /ett-programme has an uncommitted ledger.toml. No commit of this wave touches it.
+- commits: c12ffad6 10c2773e 716ebb57, ledgers 9c64cdf6
+- wall time: 06:50–07:27; agents in parallel: 3
+- next: T-bbs-ds-region-annulus, T-bbs-leaf-trapped-extended, and one AdS target
