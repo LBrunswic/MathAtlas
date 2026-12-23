@@ -1884,3 +1884,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - ladder: 474/474 pairs, 166 consequences. gates: lean-causal ✓ (21096), lean-lorentz ✓ (4962), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
 - asked of the author: OQ-186, 188, 189, 190, 191, and the graduation of the Geroch engine
 - next: a planning run
+
+## 2026-12-23 · planning run after ERS's uniqueness theorems
+- 18 targets added, 39 changed (342 in all). Every row of the three papers has a target or waits on a ruling.
+- ERS Conjecture 4.81 (open in the paper) looks true by the spiral example already in Lean, through the mechanism the authors describe: T-loc-quasilinear-no-ughd. By hand so far. Before any mark or any word outside: Lean, a second auditor, a search of the literature, and the author's word.
+- Sbierski's Theorem 2.6, second half (local uniqueness for the vacuum equations), looks provable by the energy method of Lorentz.WaveUniqueness; Theorems 2.7, 3.4, 3.6, 3.13 would then cite nothing: four targets, the first started.
+- no row of the three papers waits on the Geroch engine any more.
+- wave of 5 started: T-loc-quasilinear-no-ughd, T-loc-born-infeld-solution, T-lor-hyperbolic-system-uniqueness, T-abs-gluing-pre-static (exclusive), T-tool-ledger-decl-files. lean-gx is /atlas-team's.

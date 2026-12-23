@@ -200,6 +200,10 @@
 # general for a metric that is only C⁰, as the extensions M̃ are (Chruściel–Grant, Th. 1.20 (i)).
 # Split 2026-12-23: T-loc-schw-exterior-optical is Step 1 of Prop 4.12, T-loc-schw-interior-chart Step 1 of Thm 4.11,
 # and T-lor-chronal-polygons the comparison of ETT's chronal curves with Sbierski's timelike ones up to homotopy.
+# Split again 2026-12-23, after the wave of 8: the two regions M_ext and M_int, warped products, are T-loc-schw-regions,
+# and only Thm 4.9 needs the maximal spacetime (T-loc-schwarzschild-model); Step 1 of Thm 4.11 is
+# T-loc-schw-interior-compact and T-loc-schw-interior-chart, Step 2 T-loc-schw-interior-infinite-diameter, Step 3
+# T-loc-schw-interior-spacelike-diameter; Thm 4.10 is T-loc-schw-exterior-inextendible.
 
 # ------------------------------------------------------------------ proposed localisation ids
 # None since 2026-11-27. future_one_connected and locally_strongly_causal, proposed here, are ladder
@@ -221,7 +225,7 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientat
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter", "T-loc-schw-c0-inextendible"]
+by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter", "T-loc-schw-c0-inextendible", "T-loc-schw-regions", "T-lor-warped-sphere-homotopy", "T-lor-chronal-polygons", "T-loc-schw-exterior-inextendible", "T-loc-schw-interior-reach", "T-loc-schw-interior-compact", "T-loc-schw-interior-infinite-diameter"]
 
 [[bind]]
 label = "schwthm:connected_globally_hyperbolic_lorentzian"
@@ -229,13 +233,9 @@ ett = ["Causal.Causality.IsCauchySurface", "Causal.Causality.FutureOneConnectedO
 localisation = []
 note = "The introduction's theorem* (:167–171), twin of Thm 5.3 (schwthm:DiamFinite, ledger twin); bound as it is: metric."
 [[bind.geometric]]
-model = "smooth-lorentz"
-proves = []
-by = ["T-loc-spacelike-diameter-finite"]
-[[bind.geometric]]
 model = "C0"
 proves = []
-by = ["T-loc-c0-spacelike-diameter"]
+by = ["T-loc-spacelike-diameter-finite"]
 
 # ------------------------------------------------------------------ §2.1 causality for continuous metrics
 [[bind]]
@@ -326,7 +326,7 @@ note = "Prop 2.8 (:322–341): (i) a flow chart for a smooth timelike vector fie
 [[bind.geometric]]
 model = "C0"
 proves = []
-by = ["T-loc-c0-spacelike-diameter"]
+by = ["T-loc-c0-flow-chart", "Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast"]
 
 # ------------------------------------------------------------------ §2.2 definitions
 [[bind]]
@@ -367,7 +367,11 @@ by = ["Lorentz.exists_futureExtendible_not_timelike"]
 label = "schwdef:cauchy_hypersurface"
 ett = ["Causal.Causality.IsCauchySurface", "Causal.Causality.IsCauchySurfaceOn", "Causal.Causality.GloballyHyperbolic"]
 localisation = []
-note = "Def 2.12 (:369–377): a smooth embedded hypersurface met exactly once by every inextendible TIMELIKE curve; GH := one exists. ETT: IsCauchySurface counts inextensible CAUSAL curves (DEC-14, Causal/Cauchy.lean:70–77) and GloballyHyperbolic is causal + compact diamonds (Causal/Properties.lean:144), linked by Geroch's theorem (Causal.Causality.geroch_ii_imp_iii, IsCauchyTimeFunction.isCauchySurface). Reading R2 (header), not taken: for a spacelike C¹ Σ every ETT Cauchy surface is a Sbierski one, so a sup over ETT's class (Def 5.1) is at most Sbierski's; the layer-3 targets (§5–6) use Sbierski's notion verbatim, and for smooth metrics the two agree on spacelike hypersurfaces of a globally hyperbolic N (ETT's sense), in Lean: Lorentz.Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff. Not covered: a metric below C², and a Σ with null tangents, which Def 2.12 allows. Sbierski's uses: the hypersurfaces {r = r₀} of M_int (§6, :1453) and the Cauchy hypersurfaces of Def 5.1."
+note = "Def 2.12 (:369–377): a smooth embedded hypersurface met exactly once by every inextendible TIMELIKE curve; GH := one exists. ETT: IsCauchySurface counts inextensible CAUSAL curves (DEC-14, Causal/Cauchy.lean:70–77) and GloballyHyperbolic is causal + compact diamonds (Causal/Properties.lean:144), linked by Geroch's theorem (Causal.Causality.geroch_ii_imp_iii, IsCauchyTimeFunction.isCauchySurface). Reading R2 (header), not taken: for a spacelike C¹ Σ every ETT Cauchy surface is a Sbierski one, so a sup over ETT's class (Def 5.1) is at most Sbierski's; the layer-3 targets (§5–6) use Sbierski's notion verbatim, and for smooth metrics the two agree on spacelike hypersurfaces of a globally hyperbolic N (ETT's sense), in Lean: Lorentz.Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff. Not covered: a metric below C², and a Σ with null tangents, which Def 2.12 allows. Sbierski's uses: the hypersurfaces {r = r₀} of M_int (§6, :1453) and the Cauchy hypersurfaces of Def 5.1. 2026-12-23 (planning run after the wave of 8): the definition is stated verbatim, null tangents allowed, in T-loc-c0-extension; OQ-114 is not presupposed."
+[[bind.geometric]]
+model = "C0"
+proves = []
+by = ["T-loc-c0-extension", "Lorentz.TimeOrientation.IsTimelikeCauchyOn"]
 
 [[bind]]
 label = "schwdef:timelike_homotopic_fixed_endpoints"
@@ -391,7 +395,7 @@ by = ["Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOri
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected"]
-by = ["T-loc-schwarzschild-model"]
+by = ["T-loc-schw-regions", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 
 # ------------------------------------------------------------------ §2.3 extensions
 [[bind]]
@@ -402,7 +406,7 @@ note = "Def 2.15 (:403–411): a C^k-extension is a smooth isometric embedding �
 [[bind.geometric]]
 model = "C0"
 proves = []
-by = ["Lorentz.Metric.IsIsometricMap.isSpacetimeExtension", "Lorentz.Metric.IsIsometricMap.isSpacetimeExtension_or_dual"]
+by = ["Lorentz.Metric.IsIsometricMap.isSpacetimeExtension", "Lorentz.Metric.IsIsometricMap.isSpacetimeExtension_or_dual", "T-loc-c0-extension"]
 
 [[bind]]
 label = "schwrem:course_question_extendibility_also"
@@ -418,7 +422,7 @@ note = "Lemma 2.17 (:425–440), locating the extension; DEC-159 (OQ-51). Layer 
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "chronal_neighbour_at_boundary", "causally_arc_connected"]
-by = ["Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.Metric.IsIsometricMap.exists_leaving", "Lorentz.Metric.IsIsometricMap.exists_timelikeArc_leaving"]
+by = ["Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.Metric.IsIsometricMap.exists_leaving", "Lorentz.Metric.IsIsometricMap.exists_timelikeArc_leaving", "T-loc-c0-extension"]
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["has_chronal_neighbour", "chronal_neighbour_at_boundary", "causally_arc_connected"]
@@ -450,7 +454,7 @@ label = "schwthm:MinkInex"
 ett = ["Causal.Causality.exists_leaving_of_isOpenEmbedding", "Causal.Causality.exists_leaving_futureInextensible_of_isOpenEmbedding", "Causal.Causality.futureInextensible_of_leaving", "Causal.Causality.not_continuousExtension_preimage", "Causal.Causality.ChronalHomotopyOn.mapsTo_of_closure_subset_of_lt", "Causal.Causality.ChronalHomotopyOn.mapsTo_of_closure_subset", "Causal.Causality.ChronalHomotopyOn.inf_of_closure_subset", "Causal.Causality.LocallyStronglyCausal.exists_isCompact_closure", "Causal.Causality.exists_c0_extension_skeleton", "Causal.IsSpacetimeExtension.exists_c0_skeleton", "Causal.IsSpacetimeExtension.exists_c0_skeleton_of_hasChronalNeighbourEverywhere", "Causal.IsSpacetimeExtension.preimage_curve"]
 localisation = ["has_chronal_neighbour", "causally_arc_connected", "future_one_connected", "locally_strongly_causal"]
 findings = ["Step 2.1 (:572–579): the printed homotopy Γ(t, s) = (σ_{λ(t)} * λ|[t,1])(s) splits at s = 1/2, so its slices at t = 0 and t = 1 are constant on half of [0, 1] and are not timelike (Defs 2.1, 2.13); the interior slices are. Fix: split at s = t, Γ(t, s) = σ_{λ(t)}(s/t) for s ≤ t and λ(s) for s ≥ t, Γ(0, ·) = λ (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).", "Step 1 (:485, 'otherwise reverse the time orientation') uses a time-orientation-reversing isometry of M_Mink, (t, x) ↦ (−t, x), which is not stated: an implicit step, harmless. In ETT the reversal is C.dual and every hypothesis of the skeleton is two-sided (dual_causallyArcConnectedOn, dual_futureOneConnectedOn, dual_locallyStronglyCausal), so layer 1 has no gap (audit of T-abs-c0-extension-skeleton, journal 2026-11-27 21:24; the same step at Thm 4.9 :798).", "Step 2.2 (:589) writes γ(1) = (Δ, 0, …, 0) where λ(1) is meant, the curve of that step being λ: a typo (same audit)."]
-note = "Thm 3.1 (:475–624). Step 1: Lemma 2.17 (exists_leaving_of_isOpenEmbedding, localisation of M̃) and γ future inextendible in M_Mink (:485), in Lean on a Hausdorff M̃ (Causal.SchwCausalLemmas, T-abs-schw-causal-lemmas: futureInextensible_of_leaving, exists_leaving_futureInextensible_of_isOpenEmbedding, the curve future-inextensible in ι(M), T2 needed, Causal.forkPoint_leaving_futureExtensible; Sbierski's own Def 2.10 in M, not_continuousExtension_preimage). Steps 1.1–1.3: Lemma 2.4's chart, the cone sandwich, the chart diamond precompact with timelike diameter ≤ C_td (C0, T-loc-c0-chart-diameter). Step 2.1: Minkowski future one-connected, in Lean: Causal.minkowski_futureOneConnected and Sbierski's 'every chronal curve is homotopic to the segment', Causal.minkowski_chronallyHomotopicOn_segment (Causal/Model/MinkowskiFutureOneConnected.lean:235, :252; T-loc-minkowski-future-one-connected, 3247324f; the printed homotopy degenerates at t = 0, 1, `findings`). Step 2.2: d(λ(0), λ(s)) → ∞ (T-loc-minkowski-timelike-diameter). Step 3: the homotopy cannot escape the chart diamond, the open–closed argument (:619–621), in Lean as printed: Causal.Causality.ChronalHomotopyOn.mapsTo_of_closure_subset_of_lt (homotopy from γ̃(−s₀) to γ̃(−s₁), closure hypothesis at γ̃(0); the step γ̃(−s₁) ≪_Ũ γ̃(0) is implicit in the paper, from :491), contradicting C_td; Step 1.2's precompact chart diamond is LocallyStronglyCausal.exists_isCompact_closure once the chart is strongly causal as a spacetime (C0 layer 3). The causal steps assemble in Lean (Causal.C0ExtensionSkeleton, T-abs-c0-extension-skeleton, 1faaa160; the KB note's (a) + (b)): Causal.Causality.exists_c0_extension_skeleton for W = ι(M_Mink), and for the extension itself Causal.IsSpacetimeExtension.exists_c0_skeleton (Step 1 in N by preimage_curve, Step 1.2's chart diamonds and Step 3's identification as ExitDiamonds; with the node has_chronal_neighbour, exists_c0_skeleton_of_hasChronalNeighbourEverywhere). The contradiction is metric. causally_arc_connected is asked of both spacetimes (M̃ for Lemma 2.17, Minkowski for the identification), locally_strongly_causal of M̃ (at the exit point only, exitDiamonds_of_stronglyCausalOn), future_one_connected of Minkowski. The timelike diameter is no localisation property: it is the metric obstruction (layer 3). 2026-12-23 (planning run after the wave of 7): the assembly is T-loc-minkowski-c0-inextendible."
+note = "Thm 3.1 (:475–624). Step 1: Lemma 2.17 (exists_leaving_of_isOpenEmbedding, localisation of M̃) and γ future inextendible in M_Mink (:485), in Lean on a Hausdorff M̃ (Causal.SchwCausalLemmas, T-abs-schw-causal-lemmas: futureInextensible_of_leaving, exists_leaving_futureInextensible_of_isOpenEmbedding, the curve future-inextensible in ι(M), T2 needed, Causal.forkPoint_leaving_futureExtensible; Sbierski's own Def 2.10 in M, not_continuousExtension_preimage). Steps 1.1–1.3: Lemma 2.4's chart, the cone sandwich, the chart diamond precompact with timelike diameter ≤ C_td (C0, T-loc-c0-chart-diameter). Step 2.1: Minkowski future one-connected, in Lean: Causal.minkowski_futureOneConnected and Sbierski's 'every chronal curve is homotopic to the segment', Causal.minkowski_chronallyHomotopicOn_segment (Causal/Model/MinkowskiFutureOneConnected.lean:235, :252; T-loc-minkowski-future-one-connected, 3247324f; the printed homotopy degenerates at t = 0, 1, `findings`). Step 2.2: d(λ(0), λ(s)) → ∞ (T-loc-minkowski-timelike-diameter). Step 3: the homotopy cannot escape the chart diamond, the open–closed argument (:619–621), in Lean as printed: Causal.Causality.ChronalHomotopyOn.mapsTo_of_closure_subset_of_lt (homotopy from γ̃(−s₀) to γ̃(−s₁), closure hypothesis at γ̃(0); the step γ̃(−s₁) ≪_Ũ γ̃(0) is implicit in the paper, from :491), contradicting C_td; Step 1.2's precompact chart diamond is LocallyStronglyCausal.exists_isCompact_closure once the chart is strongly causal as a spacetime (C0 layer 3). The causal steps assemble in Lean (Causal.C0ExtensionSkeleton, T-abs-c0-extension-skeleton, 1faaa160; the KB note's (a) + (b)): Causal.Causality.exists_c0_extension_skeleton for W = ι(M_Mink), and for the extension itself Causal.IsSpacetimeExtension.exists_c0_skeleton (Step 1 in N by preimage_curve, Step 1.2's chart diamonds and Step 3's identification as ExitDiamonds; with the node has_chronal_neighbour, exists_c0_skeleton_of_hasChronalNeighbourEverywhere). The contradiction is metric. causally_arc_connected is asked of both spacetimes (M̃ for Lemma 2.17, Minkowski for the identification), locally_strongly_causal of M̃ (at the exit point only, exitDiamonds_of_stronglyCausalOn), future_one_connected of Minkowski. The timelike diameter is no localisation property: it is the metric obstruction (layer 3). 2026-12-23 (planning run after the wave of 7): the assembly is T-loc-minkowski-c0-inextendible. 2026-12-23 (planning run after the wave of 8): Minkowski space is future one-connected in the sense of Def 2.13 in the package, Lorentz.minkowski_isFutureOneConnected, and a timelike homotopy is a chronal one (Lorentz.TimeOrientation.isTimelikeHomotopy_iff); so the assembly needs no comparison of the two Minkowski causalities."
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "causally_arc_connected", "locally_strongly_causal"]
@@ -458,7 +462,7 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientat
 [[bind.geometric]]
 model = "minkowski"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["Causal.minkowski_causallyArcConnected", "Causal.minkowski_futureOneConnected", "Causal.minkowski_chronallyHomotopicOn_segment", "T-loc-minkowski-timelike-diameter", "T-lor-minkowski-comparison", "T-loc-minkowski-c0-inextendible"]
+by = ["Causal.minkowski_causallyArcConnected", "Causal.minkowski_futureOneConnected", "Causal.minkowski_chronallyHomotopicOn_segment", "T-loc-minkowski-timelike-diameter", "T-loc-minkowski-c0-inextendible", "Lorentz.minkowski_isFutureOneConnected"]
 
 # ------------------------------------------------------------------ §4 Schwarzschild
 [[bind]]
@@ -474,13 +478,13 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientat
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter", "T-loc-schw-c0-inextendible"]
+by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter", "T-loc-schw-c0-inextendible", "T-loc-schw-regions", "T-lor-warped-sphere-homotopy", "T-lor-chronal-polygons", "T-loc-schw-exterior-inextendible", "T-loc-schw-interior-reach", "T-loc-schw-interior-compact", "T-loc-schw-interior-infinite-diameter"]
 
 [[bind]]
 label = "schwthm:Exterior"
 ett = ["Causal.IsSpacetimeExtension.exitDiamonds_of_curve", "Causal.Causality.exitDiamonds_of_curve", "Causal.IsSpacetimeExtension.image_Iplus_inter_Iminus", "Causal.Causality.ChronalHomotopyOn.mapsTo_of_closure_subset_of_lt", "Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt"]
 localisation = ["causally_arc_connected", "future_one_connected", "locally_strongly_causal"]
-note = "Thm 4.10 (:785–788, proof :1077–1079 'analogous to the proof of Theorem 3.1'): no C⁰-extension of M_ext in which a timelike curve with v* → ∞ extends as a timelike curve. The leaving curve is GIVEN (no Lemma 2.17), so its ETT skeleton is the given-curve form, in Lean (Causal.C0ExtensionSkeleton, T-abs-c0-extension-skeleton, 1faaa160): Causal.IsSpacetimeExtension.exitDiamonds_of_curve for ι : M_ext → M̃ (Causal.Causality.exitDiamonds_of_curve on W = ι(M_ext)), the diamonds of M_ext read off by image_Iplus_inter_Iminus; its hypothesis is a chronal curve of M̃ over [0, 1] in ι(M_ext) on [0, 1), and neither v* → ∞ nor γ̃(0) ∉ ι(M_ext) is used (the latter follows from v* → ∞ anyway); Steps 1.1–1.3 verbatim (C0 chart), Step 2.1 replaced by Prop 4.12, Step 2.2 by Prop 4.14, Step 3 the confinement (Causal.Causality.ChronalHomotopyOn.mapsTo_of_closure_subset_of_lt) and (1.2)'s '⊇' for the future one-connected M_ext (Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt; Causal.DiamondConfinement, T-abs-diamond-confinement). Causal.SchwCausalLemmas is not used (rebound 2026-11-23, the audit of T-abs-schw-causal-lemmas): the curve is given and its divergence is Prop 4.14's (no inextensibility step), there is no timelike separation (Def 2.14 is used in Thm 4.11 only, :1772, :1813), and Prop 2.7 is used at :1628 only. The closer's proposal to cite the separation declarations here was not applied. 2026-12-23 (planning run after the wave of 7): the assembly is T-loc-schw-c0-inextendible, by the general form of T-loc-minkowski-c0-inextendible."
+note = "Thm 4.10 (:785–788, proof :1077–1079 'analogous to the proof of Theorem 3.1'): no C⁰-extension of M_ext in which a timelike curve with v* → ∞ extends as a timelike curve. The leaving curve is GIVEN (no Lemma 2.17), so its ETT skeleton is the given-curve form, in Lean (Causal.C0ExtensionSkeleton, T-abs-c0-extension-skeleton, 1faaa160): Causal.IsSpacetimeExtension.exitDiamonds_of_curve for ι : M_ext → M̃ (Causal.Causality.exitDiamonds_of_curve on W = ι(M_ext)), the diamonds of M_ext read off by image_Iplus_inter_Iminus; its hypothesis is a chronal curve of M̃ over [0, 1] in ι(M_ext) on [0, 1), and neither v* → ∞ nor γ̃(0) ∉ ι(M_ext) is used (the latter follows from v* → ∞ anyway); Steps 1.1–1.3 verbatim (C0 chart), Step 2.1 replaced by Prop 4.12, Step 2.2 by Prop 4.14, Step 3 the confinement (Causal.Causality.ChronalHomotopyOn.mapsTo_of_closure_subset_of_lt) and (1.2)'s '⊇' for the future one-connected M_ext (Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt; Causal.DiamondConfinement, T-abs-diamond-confinement). Causal.SchwCausalLemmas is not used (rebound 2026-11-23, the audit of T-abs-schw-causal-lemmas): the curve is given and its divergence is Prop 4.14's (no inextensibility step), there is no timelike separation (Def 2.14 is used in Thm 4.11 only, :1772, :1813), and Prop 2.7 is used at :1628 only. The closer's proposal to cite the separation declarations here was not applied. 2026-12-23 (planning run after the wave of 7): the assembly is T-loc-schw-exterior-inextendible, by the general form of T-loc-minkowski-c0-inextendible."
 [[bind.geometric]]
 model = "C0"
 proves = ["locally_strongly_causal"]
@@ -488,7 +492,7 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-c0-inextendible"]
+by = ["T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-regions", "T-lor-warped-sphere-homotopy", "T-lor-chronal-polygons", "T-loc-schw-exterior-inextendible"]
 
 [[bind]]
 label = "schwthm:Inex"
@@ -503,18 +507,18 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["T-loc-schwarzschild-model", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter", "T-loc-spacelike-diameter-finite"]
+by = ["T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter", "T-loc-spacelike-diameter-finite", "T-loc-schw-regions", "T-lor-warped-sphere-homotopy", "T-lor-chronal-polygons", "T-loc-schw-interior-reach", "T-loc-schw-interior-compact", "T-loc-schw-interior-infinite-diameter"]
 
 [[bind]]
 label = "schwprop:ExtFutCon"
 findings = [":876 writes γ₀(0) = γ₁(0) and γ₀(1) = γ₁(1) for curves γᵢ over [t₀, t₁]: γᵢ(t₀), γᵢ(t₁) are meant, and the homotopy is over [0, 1] × [t₀, t₁] (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01)."]
 ett = ["Causal.Causality.FutureOneConnectedOn", "Causal.Causality.FutureOneConnected", "Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt"]
 localisation = ["future_one_connected"]
-note = "Prop 4.12 (:830–997): M_ext is future one-connected. Layer 3: conformal reduction to the optical metric (:845, future one-connectedness depends only on the conformal class, automatic in ETT), Sard's theorem, exponential maps on S^{d−1}, Cartan–Hadamard on a negatively curved surface. Its ETT role: the localisation future_one_connected of the embedded spacetime (the node, T-lad-future-one-connected-node), consumed by the identification (1.2)'s '⊇', Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt (Causal.DiamondConfinement). Sbierski notes Minkowski's proof (Step 2.1) works whenever exp is a global chart, which fails here (:835). No causality condition replaces it: the flat cylinder ℤe₁\\𝐌^{1+1} is globally hyperbolic with every other causality node and is not future one-connected (Causal.Flat.spaceCylinder_separates, T-abs-not-future-one-connected), so the proposition is an irreducible layer-3 input."
+note = "Prop 4.12 (:830–997): M_ext is future one-connected. Layer 3: conformal reduction to the optical metric (:845, future one-connectedness depends only on the conformal class, automatic in ETT), Sard's theorem, exponential maps on S^{d−1}, Cartan–Hadamard on a negatively curved surface. Its ETT role: the localisation future_one_connected of the embedded spacetime (the node, T-lad-future-one-connected-node), consumed by the identification (1.2)'s '⊇', Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt (Causal.DiamondConfinement). Sbierski notes Minkowski's proof (Step 2.1) works whenever exp is a global chart, which fails here (:835). No causality condition replaces it: the flat cylinder ℤe₁\\𝐌^{1+1} is globally hyperbolic with every other causality node and is not future one-connected (Causal.Flat.spaceCylinder_separates, T-abs-not-future-one-connected), so the proposition is an irreducible layer-3 input. 2026-12-23 (planning run after the wave of 8): Steps 2.1 to 2.4 change the spherical part of the curve only, and are one lemma for every warped product B × S^{d-1} (T-lor-warped-sphere-homotopy), which serves Prop 6.5 too. The printed proposition is about Sbierski's curves; T-lor-chronal-polygons turns it into the node."
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["future_one_connected"]
-by = ["T-lor-chronal-polygons", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected"]
+by = ["T-lor-chronal-polygons", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-regions", "T-lor-warped-sphere-homotopy"]
 
 [[bind]]
 label = "schwprop:LengthToInfty"
@@ -524,7 +528,7 @@ note = "Prop 4.14 (:1000–1074): along a future timelike curve of M_ext with v*
 [[bind.geometric]]
 model = "schwarzschild"
 proves = []
-by = ["T-loc-schw-exterior-divergence"]
+by = ["T-loc-schw-exterior-divergence", "T-loc-schw-regions"]
 
 # ------------------------------------------------------------------ §5 the spacelike diameter
 [[bind]]
@@ -533,7 +537,7 @@ ett = ["Causal.Causality.IsCauchySurface", "Causal.Causality.FutureOneConnectedO
 localisation = []
 note = "Def 5.1 (:1114–1120): diam_s(N) = sup over Cauchy hypersurfaces of their intrinsic diameter. Metric (the induced Riemannian length), with no synthetic analogue known (KB note, open questions; shortest spacelike curves fail, :1122). Its ETT vocabulary is Cauchy surfaces (reading R2 in Def 2.12's row); its role: the interior obstruction, contradicting the regular flow charts that Thm 4.11's causal steps produce (their confinement, Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset; Thm 4.11's given-curve setting, Causal.IsSpacetimeExtension.exitDiamonds_of_curve, T-abs-c0-extension-skeleton: Thm 5.3 is consumed by Thm 4.11, not by the leaving assembly, Thm 4.11 not using Lemma 2.17)."
 [[bind.geometric]]
-model = "smooth-lorentz"
+model = "C0"
 proves = []
 by = ["T-loc-spacelike-diameter-finite"]
 
@@ -541,9 +545,9 @@ by = ["T-loc-spacelike-diameter-finite"]
 label = "schwdef:DefRegFlowChart"
 ett = ["Causal.Causality.Inextensible", "Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset", "Causal.IsSpacetimeExtension.exitDiamonds_of_curve"]
 localisation = []
-note = "Def 5.2 (:1124–1132): regular flow charts (|g_μν| ≤ C, g_00 ≤ c < 0, a domain fibred by open intervals over a base of finite coordinate diameter, flow lines inextendible in N). Metric but for (3), the inextensibility of the flow lines (Sbierski's continuous notion, Def 2.10, which gives ETT's). Role as Def 5.1."
+note = "Def 5.2 (:1124–1132): regular flow charts (|g_μν| ≤ C, g_00 ≤ c < 0, a domain fibred by open intervals over a base of finite coordinate diameter, flow lines inextendible in N). Metric but for (3), the inextensibility of the flow lines (Sbierski's continuous notion, Def 2.10, which gives ETT's). Role as Def 5.1. 2026-12-23 (planning run after the wave of 8): the coordinate diameter of B is that of the Euclidean metric on B, by curves in B, as Step 2 of Thm 5.3 uses it."
 [[bind.geometric]]
-model = "smooth-lorentz"
+model = "C0"
 proves = []
 by = ["T-loc-spacelike-diameter-finite"]
 
@@ -551,15 +555,11 @@ by = ["T-loc-spacelike-diameter-finite"]
 label = "schwthm:DiamFinite"
 ett = ["Causal.Causality.IsCauchySurface", "Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset", "Causal.IsSpacetimeExtension.exitDiamonds_of_curve"]
 localisation = []
-note = "Thm 5.3 (:1136–1235): N connected GH (C⁰ metric) covered by finitely many regular flow charts ⇒ diam_s(N) < ∞. Metric. Its one causal step: each flow line, inextendible, meets Σ exactly once (Step 2), the Cauchy property. Stated by Sbierski for C⁰ metrics; its use in Thm 4.11 is on N ⊆ M_int, which is smooth (the charts ψ̃ ∘ ι are smooth charts of N, :1926–1937), so the smooth case suffices for the main theorem (T-loc-spacelike-diameter-finite, model smooth-lorentz) and the C⁰ statement is T-loc-c0-spacelike-diameter's."
-[[bind.geometric]]
-model = "smooth-lorentz"
-proves = []
-by = ["T-loc-spacelike-diameter-finite"]
+note = "Thm 5.3 (:1136–1235): N connected GH (C⁰ metric) covered by finitely many regular flow charts ⇒ diam_s(N) < ∞. Metric. Its one causal step: each flow line, inextendible, meets Σ exactly once (Step 2), the Cauchy property. Stated by Sbierski for C⁰ metrics; its use in Thm 4.11 is on N ⊆ M_int, which is smooth (the charts ψ̃ ∘ ι are smooth charts of N, :1926–1937), so the smooth case suffices for the main theorem (T-loc-spacelike-diameter-finite, model smooth-lorentz) and the C⁰ statement is T-loc-c0-spacelike-diameter's. 2026-12-23 (planning run after the wave of 8): the target states the theorem for continuous metrics, as printed: the proof uses no derivative of g."
 [[bind.geometric]]
 model = "C0"
 proves = []
-by = ["T-loc-c0-spacelike-diameter"]
+by = ["T-loc-spacelike-diameter-finite"]
 
 [[bind]]
 label = "schwthm:time_oriented_lorentzian_manifold"
@@ -569,7 +569,7 @@ note = "Thm 5.7 (:1241–1421): N open, GH and precompact in a C⁰ spacetime M,
 [[bind.geometric]]
 model = "C0"
 proves = []
-by = ["T-loc-c0-spacelike-diameter"]
+by = ["T-loc-c0-spacelike-diameter", "T-loc-c0-flow-chart", "T-loc-spacelike-diameter-finite"]
 
 # ------------------------------------------------------------------ §6 the interior
 [[bind]]
@@ -580,15 +580,15 @@ note = "Lemma 6.2 (:1457–1496): near r = 0, a future timelike curve of M_int m
 [[bind.geometric]]
 model = "schwarzschild"
 proves = []
-by = ["T-loc-schw-interior-one-connected"]
+by = ["T-loc-schw-interior-reach"]
 
 [[bind]]
 label = "schwprop:IntFutCon"
 findings = ["The statement prints (M_ext, g_ext) where M_int is meant (the proof and its use at :1623 are about M_int)."]
 ett = ["Causal.Causality.FutureOneConnectedOn", "Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset"]
 localisation = ["future_one_connected"]
-note = "Prop 6.5 (:1500–1555): the interior is future one-connected (the statement prints (M_ext, g_ext), a misprint for M_int; the proof and its use at :1623 are about M_int, and only M_int ∩ {r < r̃} for some r̃ > 0 is needed, :1517). Layer 3: exponential map on S^{d−1}, then a convex combination in a 2+1 submanifold. Its ETT role: the localisation future_one_connected of the embedded M_int ∩ {r < r̃} (the node read on that spacetime: FutureOneConnectedOn of the open set is the node of the open set as a spacetime), consumed by Thm 4.11's confinement at :1623 in its curve form, Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset (Causal.DiamondConfinement)."
+note = "Prop 6.5 (:1500–1555): the interior is future one-connected (the statement prints (M_ext, g_ext), a misprint for M_int; the proof and its use at :1623 are about M_int, and only M_int ∩ {r < r̃} for some r̃ > 0 is needed, :1517). Layer 3: exponential map on S^{d−1}, then a convex combination in a 2+1 submanifold. Its ETT role: the localisation future_one_connected of the embedded M_int ∩ {r < r̃} (the node read on that spacetime: FutureOneConnectedOn of the open set is the node of the open set as a spacetime), consumed by Thm 4.11's confinement at :1623 in its curve form, Causal.Causality.FutureOneConnectedOn.chronalCurveOn_inf_of_closure_subset (Causal.DiamondConfinement). 2026-12-23 (planning run after the wave of 8): the target states it for the whole interior, as printed; the case {r < r̃} alone would not be the row."
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["future_one_connected"]
-by = ["T-lor-chronal-polygons", "T-loc-schw-interior-one-connected"]
+by = ["T-lor-chronal-polygons", "T-loc-schw-interior-one-connected", "T-loc-schw-regions", "T-lor-warped-sphere-homotopy"]
