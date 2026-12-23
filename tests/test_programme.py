@@ -2285,7 +2285,7 @@ class DualRuleCoverage(unittest.TestCase):
         self.assertEqual(([b[0] for b in base].count("probe"), len(base)), (91, 91))
         self.assertNotIn("erase_aesop_rules", runs[0][2])
         rules = drc.plan(self.keys, self.dt, per_rule=True, edges=self.edges)
-        self.assertEqual(len(rules), 1 + 46 + sum(2 * len(p) for _, p in drc.EXCEPTIONS.values()))
+        self.assertEqual(len(rules), 1 + 47 + sum(2 * len(p) for _, p in drc.EXCEPTIONS.values()))
         joint = [r for r in runs if r[3].get("joint")]
         self.assertEqual({(r[3]["key"], r[3]["joint"]) for r in joint},
                          {(k, p) for k, (_, ps) in drc.EXCEPTIONS.items() for p in ps})
