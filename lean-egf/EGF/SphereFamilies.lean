@@ -424,8 +424,8 @@ theorem integral_sphereUniformKernel {n p : ℕ} (Φ : Fin p → SO n) (f : Roun
 (arXiv:1108.6264v1, p. 1: `λ₁(z) < 2k`; `main.tex:273`: "the spectrum of the Koopman operator is
 bounded away from 1 on the subspace `{φ | ∫ φ dλ = 0}`"): the quadratic form of the Markov operator
 `Pf(x) = ∫ f dπ(x)` on the real `L²₀(μ)` is bounded by `c‖f‖²` for some `c < 1`. It is the
-quadratic form of the paper's Koopman operator `φ ↦ d((φλ)π)/dλ` too, its `L²(μ)`-adjoint (not
-formalized). -/
+quadratic form of the paper's Koopman operator `φ ↦ d((φλ)π)/dλ` too, its `L²(μ)`-adjoint (constant
+weights, invertible `μ`-preserving moves: `EGF.hasOneSidedSpectralGap_iff_hasBGSpectralGap`). -/
 def HasBGSpectralGap {X : Type*} [MeasurableSpace X] (π : Kernel X X) (μ : Measure X) : Prop :=
   ∃ c : ℝ, c < 1 ∧ ∀ f : X → ℝ, MemLp f 2 μ → ∫ x, f x ∂μ = 0 →
     ∫ x, (∫ y, f y ∂(π x)) * f x ∂μ ≤ c * ∫ x, f x ^ 2 ∂μ

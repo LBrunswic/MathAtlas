@@ -1,0 +1,141 @@
+{
+ "target": "T-egf-sg-bridges",
+ "dispatched_by": "T-egf-reaudit-constants",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/Bridges.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file, as disclosed; no declaration is claimed as its anchor."
+  }
+ ],
+ "build": {
+  "ok": null,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "No lake build, as dispatched. #print axioms on the principal theorems, in a temporary directory: propext, Classical.choice, Quot.sound only."
+ },
+ "previous_audit": "AUDIT-1's findings are fixed in the file: singleton class dropped (integral_egfKernelConst_ae), the need for Finite ι and for invertible moves disclosed in SCOPE, the attribution of SpectralGapSufficientPrinted reworded, N4 reused by Relations, RefuteTorus's duplicate lemma gone, line count 1712, C-79's lines refreshed. The invertibility wording is still short of (3) (finding 1).",
+ "statements": "γₙ = ‖Tⁿ‖², T = P₀*, the iffs with N1, Kazhdan, N2 (reversible), N4, the real/complex equalities and the three-point cycle (T² + T + 1 = 0, ⟪P₀f, f⟫ = −½‖f‖²) rederived by hand. No wrong theorem. Instances: Cycle3 (p = 1, invertible, λ-preserving, ergodic) meets every hypothesis; the minimal four moves meet the symmetric ones.",
+ "references": "Line references into the file from lean-egf/EGF and roadmap.toml checked; they land on the declarations cited, before and after the edits (no line count changes).",
+ "edits_checked": "Each old string occurs once; applied to a copy, the comment-stripped Lean is unchanged and the toml and json parse. The edited files were not compiled.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Bridges.lean:68-69",
+   "what": "SCOPE: \"N4 is stated for P₀* (the transfer); it is N4 of P₀ for symmetric families only.\" False. With αᵢ ≥ 0, ∑ αᵢ = 1, P₀ is a contraction, so N4 ⇔ N1 (EGF.hasOneSidedGap_iff_hasSingularValueGap) and N1 is adjoint-invariant: HasNoAlmostInvariantVectors ⇔ HasSingularValueGap P₀ for every family. Proved in a probe of this audit from the strict library, no symmetry. Also in SCOPE and in the checklist (l.50): \"invertible moves for (4)–(7)\" omits (3), whose hasSpectralGap_iff_hasKazhdanPair takes Φ : ι → X ≃ᵐ X.",
+   "fix": "Reword; same number of lines.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Bridges.lean",
+     "lines": [
+      57,
+      70
+     ],
+     "old": "No `sorry`. `def:summably_mixing` is not marked. The bridges take `λ̂ = λ`; summability for another\ninvariant `λ̂ ~ λ` is not related to the operator (`IsSummablyL2Mixing` is implied, not\ncharacterized; `Cycle3.not_isSummablyL2Mixing` covers every `λ̂`). The EGF kernel has constant\nweights (a Koopman average); `hasBGSpectralGap_iff` takes any measure-preserving moves and no\nsingleton class (`integral_egfKernelConst_ae`). (4)–(6) take invertible moves, which only the explicit\nformula `φπ = ∑ αᵢ φ ∘ Φᵢ⁻¹` needs: `T = P₀*` holds by duality for any `λ`-preserving moves\n(`∫ (φπ) g dλ = ∫ φ (∫ g dπ) dλ`), not formalized here; the paper's moves are diffeomorphisms.\nThe Kazhdan bridge takes `[Finite ι] [Nonempty ι]`. Finite: for `ι = ℤ` and the rotations\n`x ↦ x + nα` of the circle (`α` irrational) the group is amenable, so it has no spectral gap, yet\n`(ℤ, κ = 1)` is a Kazhdan pair (ergodicity and the `√2` lemma). Nonempty: with no move the trivial\ngroup has a gap on a zero `L²₀` and no Kazhdan pair. `SpectralRadiusRealCriterion` reads \"the spectral radius of the transfer on mean-zero\nfunctions\" as `spectralRadius ℝ (transferOp₀ π λ hinv)`; its refutation uses `Cycle3`. N4 is stated\nfor `P₀*` (the transfer); it is N4 of `P₀` for symmetric families only. Nothing ported from\nGFNBounds.",
+     "new": "No `sorry`. `def:summably_mixing` is not marked. The bridges take `λ̂ = λ`; summability for another invariant\n`λ̂ ~ λ` is not related to the operator (`IsSummablyL2Mixing` is implied, not characterized;\n`Cycle3.not_isSummablyL2Mixing` covers every `λ̂`). The EGF kernel has constant weights (a Koopman average);\n`hasBGSpectralGap_iff` takes any measure-preserving moves and no singleton class\n(`integral_egfKernelConst_ae`). (3) takes invertible moves (they generate a group), and so do (4)–(6), where\nonly the formula `φπ = ∑ αᵢ φ ∘ Φᵢ⁻¹` needs them: `T = P₀*` holds by duality for any `λ`-preserving moves (`∫\n(φπ) g dλ = ∫ φ (∫ g dπ) dλ`), not formalized here; the paper's moves are diffeomorphisms. The Kazhdan bridge\ntakes `[Finite ι] [Nonempty ι]`. Finite: for `ι = ℤ` and the rotations `x ↦ x + nα` of the circle (`α`\nirrational) the group is amenable, so it has no spectral gap, yet `(ℤ, κ = 1)` is a Kazhdan pair (ergodicity\nand the `√2` lemma). Nonempty: with no move the trivial group has a gap on a zero `L²₀` and no Kazhdan pair.\n`SpectralRadiusRealCriterion` reads \"the spectral radius of the transfer on mean-zero functions\" as\n`spectralRadius ℝ (transferOp₀ π λ hinv)`; its refutation uses `Cycle3`. N4 is stated for `P₀*` (the transfer),\nand for `P₀` when the family is symmetric; the two are qualitatively equivalent without symmetry too, `P₀`\nbeing a contraction (`EGF.hasOneSidedGap_iff_hasSingularValueGap`, Relations). Nothing ported from GFNBounds."
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Bridges.lean",
+     "lines": [
+      50,
+      50
+     ],
+     "old": "invertible moves (`X ≃ᵐ X`) for (4)–(7) |",
+     "new": "invertible moves (`X ≃ᵐ X`) for (3)–(7) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Bridges.lean:35",
+   "what": "The row says the transfer's notions are \"N2 of T\" with no hypothesis: hasTwoSidedSpectralGap_iff_hasNormGap_transferOp₀ needs π reversible; and the self-adjointness is that of the transfer on L²(λ), not of T.",
+   "fix": "Add both.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Bridges.lean",
+     "lines": [
+      35,
+      35
+     ],
+     "old": "the transfer's notions are N1, N4, self-adjointness, N2 of `T`; for reversible `π` the real reading of C-79 holds",
+     "new": "the transfer's one-sided notions are N1 and N4 of `T`; reversibility is self-adjointness of the transfer on `L²(λ)`; for reversible `π` the two-sided gap is N2 of `T`, and the real reading of C-79 holds"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Bridges.lean:1325, :1684",
+   "what": "v2 line references without their commit, and stale: v2 l.307 carries Gelfand's radius since C-79 was applied (746f0f7), so \"C-30's text (v2 l.307)\" is the text at 166f242; C-57's sentence is l.805 at 41372c8 (l.815 at dd23fb9, where l.805 is another paragraph).",
+   "fix": "Name the commits (as C-79 does).",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Bridges.lean",
+     "lines": [
+      1325,
+      1325
+     ],
+     "old": "/-- **The criterion of C-30's text (v2 l.307) read with the real spectrum, as a `Prop`** (C-79):",
+     "new": "/-- **C-30's criterion (v2 l.307 at 166f242) read with the real spectrum, as a `Prop`** (C-79):"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Bridges.lean",
+     "lines": [
+      1684,
+      1685
+     ],
+     "old": "three-point cycle). Extra hypotheses only strengthen the refutation. v2 (`l.805`) already restricts\n`:702` to the two-sided form; against",
+     "new": "three-point cycle). Extra hypotheses only strengthen the refutation. v2 (l.805 at 41372c8) restricts\n`:702` to the two-sided form; against"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SphereFamilies.lean:427; lean-egf/EGF/SpectralGap/Bridges.lean:1027",
+   "what": "HasBGSpectralGap's docstring still says its agreement with the transfer's quadratic form is \"not formalized\"; Bridges proves it for constant weights and invertible λ-preserving moves (hasOneSidedSpectralGap_iff_hasBGSpectralGap), and Bridges quotes the stale words.",
+   "fix": "Cite the theorem; reword the quotation. Line counts unchanged.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SphereFamilies.lean",
+     "lines": [
+      427,
+      428
+     ],
+     "old": "too, its `L²(μ)`-adjoint (not\nformalized). -/",
+     "new": "too, its `L²(μ)`-adjoint\n(`EGF.hasOneSidedSpectralGap_iff_hasBGSpectralGap`, constant weights, invertible moves). -/"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Bridges.lean",
+     "lines": [
+      1028,
+      1029
+     ],
+     "old": "(the statement the\ndocstring of `EGF.HasBGSpectralGap` leaves \"not formalized\"). -/",
+     "new": "(the statement the\ndocstring of `EGF.HasBGSpectralGap` refers to). -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0046-transfer-operator-bridges.md:7",
+   "what": "The lead line gives \"γₙ = ‖Tⁿ‖² with T = P₀* for EGF kernels\" with no hypothesis.",
+   "fix": "Add constant weights, invertible λ-preserving moves, λ̂ = λ.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0046-transfer-operator-bridges.md",
+     "lines": [
+      7,
+      7
+     ],
+     "old": "γₙ = ‖Tⁿ‖² with T = P₀* for EGF kernels.",
+     "new": "γₙ = ‖Tⁿ‖² (λ̂ = λ), with T = P₀* for EGF kernels with constant weights and invertible λ-preserving moves."
+    }
+   ]
+  }
+ ]
+}

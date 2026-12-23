@@ -2,7 +2,7 @@ import EGF.SpectralGap.TorusFourier
 import EGF.SpectralGap.Relations
 
 /-!
-# The domination lemma on `𝕋^d` (B9, second half): translations never increase `‖P₀ⁿ‖`; for a symmetric linear part a one-sided bound at zero translations is a norm bound for every translation
+# The domination lemma on `𝕋^d` (B9, second half), constant weights `αᵢ ≥ 0`: translations never increase `‖P₀ⁿ‖`; for a symmetric linear part a one-sided bound at zero translations is a norm bound for every translation
 
 `theo:spectral_gap_tori` — `main.tex:810` (the cited Theorem 5 of `bekka2015spectral`, lines
 `810–817`), with the passages `main.tex:818` and `:820`. Not marked: this file proves no printed
@@ -38,9 +38,9 @@ not covered); `αᵢ ≥ 0` where said, any real otherwise; `∑ αᵢ = 1` is n
 | `norm_mFourierCoeff_markovOp_pow_le_abs`, `norm_mFourierCoeff_markovOp_pow_le`, `ofReal_norm_mFourierCoeff_markovOp_pow_le` | **(1)** `‖(P_bⁿf)^(m)‖ ≤ ‖(P₀ⁿ|f|)^(m)‖` (`αᵢ ≥ 0`; any real `αᵢ` against `|α|`), and the roadmap's form in `ℂ`'s order |
 | `norm_markovOp_pow_torusAffine_le(_abs)`, `norm_pow_markovOp₀_le(_abs)`, `norm_markovOp₀_torusAffine_le` | **(2)** `‖(P_b|L²₀)ⁿ‖ ≤ ‖(P₀|L²₀)ⁿ‖` for every `n`, `b` (`αᵢ ≥ 0`; any real `αᵢ` against `|α|`); on `L²` too |
 | `norm_inner_markovOp_torusAffine_le`, `re_inner_markovOp_torusAffine_le`, `inner_markovOp_absLift_eq_ofReal`, `ofReal_norm_inner_markovOp_torusAffine_le`, `norm_inner_markovOp₀_torusAffine_le` | **(3)** `Re⟪P_b f, f⟫ ≤ ‖⟪P_b f, f⟫‖ ≤ ⟪P₀|f|, |f|⟫`, a non-negative real (`αᵢ ≥ 0`) |
-| `isSelfAdjoint_markovOp₀_torusAffine_zero`, `norm_markovOp₀_torusAffine_zero_eq_iSup`, `normGap_of_nonneg_test_zero`, `normGap_of_oneSidedGap_zero`, `powContraction_one_of_…`, `norm_pow_le_of_…`, `spectralRadiusLt_of_oneSidedGap_zero`, `hasNormGap_of_hasOneSidedGap_zero` | **(4)** symmetric linear part: `P₀` self-adjoint; `‖P₀|L²₀‖ = ⨆` of `Re⟪P₀g, g⟫` over unit `g ∈ L²₀` with non-negative coefficients; `OneSidedGap P₀ c ⇒ NormGap P_b (max c 0)`, `‖P_bⁿ‖ ≤ (max c 0)ⁿ`, Gelfand radius `< r` for `r > max c 0`, for every `b` |
+| `isSelfAdjoint_markovOp₀_torusAffine_zero`, `norm_markovOp₀_torusAffine_zero_eq_iSup`, `normGap_of_nonneg_test_zero`, `normGap_of_oneSidedGap_zero`, `powContraction_one_of_…`, `norm_pow_le_of_…`, `spectralRadiusLt_of_oneSidedGap_zero`, `hasNormGap_of_hasOneSidedGap_zero` | **(4)** symmetric linear part: `P₀` self-adjoint; if moreover `αᵢ ≥ 0`, `‖P₀|L²₀‖ = ⨆` of `Re⟪P₀g, g⟫` over unit `g ∈ L²₀` with non-negative coefficients; `OneSidedGap P₀ c ⇒ NormGap P_b (max c 0)`, `‖P_bⁿ‖ ≤ (max c 0)ⁿ`, Gelfand radius `< r` for `r > max c 0`, for every `b` |
 | `powContraction_of_powContraction_zero`, `spectralRadiusLt_of_spectralRadiusLt_zero` | **(5)** N3 and the Gelfand radius at `b = 0` hold for every `b` (`αᵢ ≥ 0`, no symmetry) |
-| `iSup_norm_pow_markovOp₀_torusAffine`, `iSup_norm_markovOp₀_torusAffine` | **(6)** `⨆_b ‖(P_b|L²₀)ⁿ‖ = ‖(P₀|L²₀)ⁿ‖`, attained at `b = 0` |
+| `iSup_norm_pow_markovOp₀_torusAffine`, `iSup_norm_markovOp₀_torusAffine` | **(6)** `αᵢ ≥ 0`: `⨆_b ‖(P_b|L²₀)ⁿ‖ = ‖(P₀|L²₀)ⁿ‖`, attained at `b = 0` |
 
 ## Hypothesis checklist
 

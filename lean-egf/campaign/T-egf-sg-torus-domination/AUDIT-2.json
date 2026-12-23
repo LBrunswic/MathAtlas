@@ -1,0 +1,107 @@
+{
+ "target": "T-egf-sg-torus-domination",
+ "dispatched_by": "T-egf-reaudit-constants",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/TorusDomination.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file, as disclosed; no declaration is claimed as its anchor."
+  }
+ ],
+ "build": {
+  "ok": null,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "No lake build, as dispatched. #print axioms on the principal theorems, in a temporary directory: propext, Classical.choice, Quot.sound only."
+ },
+ "previous_audit": "AUDIT-1 finding 1 (checklist row split) is fixed in the file. Finding 2 (REPORT notes: what SYNTHESIS says of {S, T}) was not applied (finding 3). Its second half, the label's offset, is left: the REPORT is a dated record.",
+ "statements": "Rederived on the Fourier side: |(P_bⁿf)^(m)| ≤ (P₀ⁿ|f|)^(m) for αᵢ ≥ 0 and every translation; hence (2), (3), (5), (6); (4) by Rayleigh for symmetric linear parts, max c 0 needed for c < 0. No wrong theorem; hα : 0 ≤ αᵢ is needed (Lean probe at d = 1, α = (1, −1)). Instance: minimalMoves with burgerPairing, α = 1/4, c = 1 − 23/2640.",
+ "references": "Line references into the file from lean-egf/EGF and roadmap.toml checked; they land on the declarations cited, before and after the edits (no line count changes).",
+ "edits_checked": "Each old string occurs once; applied to a copy, the comment-stripped Lean is unchanged and the toml and json parse. The edited files were not compiled.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/TorusDomination.lean:41, :43, :5",
+   "what": "Omitted hypothesis: rows (4) and (6) do not say αᵢ ≥ 0, and l.31 states \"αᵢ ≥ 0 where said, any real otherwise\", so they claim signed weights. False there: d = 1, A₁ = A₂ = 1, α = (1, −1) (σ = id): P₀ = 0, so OneSidedGap P₀ 0, while at b = (0, ½) P_b e₁ = 2e₁ (both checked in Lean by this audit). The theorems all take hα : ∀ i, 0 ≤ α i, except the self-adjointness of P₀. The title has the same omission.",
+   "fix": "Add αᵢ ≥ 0.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/TorusDomination.lean",
+     "lines": [
+      5,
+      5
+     ],
+     "old": "(B9, second half): translations never increase",
+     "new": "(B9, second half), constant weights `αᵢ ≥ 0`: translations never increase"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/TorusDomination.lean",
+     "lines": [
+      41,
+      41
+     ],
+     "old": "| **(4)** symmetric linear part: `P₀` self-adjoint; `‖P₀|L²₀‖ = ⨆`",
+     "new": "| **(4)** symmetric linear part: `P₀` self-adjoint; if moreover `αᵢ ≥ 0`, `‖P₀|L²₀‖ = ⨆`"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/TorusDomination.lean",
+     "lines": [
+      43,
+      43
+     ],
+     "old": "| **(6)** `⨆_b ‖(P_b|L²₀)ⁿ‖ = ‖(P₀|L²₀)ⁿ‖`, attained at `b = 0` |",
+     "new": "| **(6)** `αᵢ ≥ 0`: `⨆_b ‖(P_b|L²₀)ⁿ‖ = ‖(P₀|L²₀)ⁿ‖`, attained at `b = 0` |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0054-torus-domination.md:7; papers/egf/programme/roadmap.toml:488",
+   "what": "Same omission in the kb entry (\"Constant weights only\") and the roadmap title.",
+   "fix": "Add the sign.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0054-torus-domination.md",
+     "lines": [
+      7,
+      7
+     ],
+     "old": "Constant weights only.",
+     "new": "Constant weights `αᵢ ≥ 0` only (signed weights are compared with `|α|`; for signed weights the same-α forms are false)."
+    },
+    {
+     "file": "papers/egf/programme/roadmap.toml",
+     "lines": [
+      488,
+      488
+     ],
+     "old": "title = \"The domination lemma on T^d (B9, second half): translations never increase ||P_0^n||;",
+     "new": "title = \"The domination lemma on T^d (B9, second half), constant weights >= 0: translations never increase ||P_0^n||;"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-sg-torus-domination/REPORT.json, notes",
+   "what": "AUDIT-1 finding 2 was not applied: the REPORT still attributes to SYNTHESIS a one-sided gap of {S, T} it does not state.",
+   "fix": "Apply AUDIT-1's wording.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-sg-torus-domination/REPORT.json",
+     "lines": [
+      229,
+      229
+     ],
+     "old": "SYNTHESIS lists {S, T} on T^2 (‖P_0‖ = 1) as a family with a one-sided gap via Burger, which T-egf-sg-burger-torus would make a Lean counterexample.",
+     "new": "for {S, T} on T^2 with weights 1/2, ‖P_0‖ = 1 (f = e_(1,0) + e_(-1,1) + e_(0,-1), f∘S = f∘T), while Re⟪P_0 f, f⟫ is that of {S^±1, T^±1} with weights 1/4, which has a one-sided gap (EGF.minimalMoves_oneSidedGap), so OneSidedGap P_0 c with c < 1 holds and NormGap fails."
+    }
+   ]
+  }
+ ]
+}

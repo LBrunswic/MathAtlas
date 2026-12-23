@@ -1,0 +1,270 @@
+{
+ "target": "T-egf-quant-sharp-constants",
+ "auditor_round": 1,
+ "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "summary": "No wrong theorem, no wrong constant, no mark. Findings are docstring sentences, REPORT edits (one collision) and two omissions in the note.",
+ "labels": [
+  {
+   "label": "theo:universality_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and reported partial; the restrictions (d = 2, two families, uniform weights or three classes, F_term <= M lambda, phi in L2, outflow outside the model) are disclosed. No paper finding claimed. The quote is main.tex:291."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake build EGFScaffold.Quant.SharpConstants (replayed from cache) and a fresh lake env lean of the file, no message; #print axioms on all 59 declarations: propext, Classical.choice, Quot.sound. The word sorry occurs once, in the docstring."
+ },
+ "constants_recomputed": [
+  "Independently, 40 digits. ST4: K = 52.2413; least T + 1 = 296 (295 fails; old 652); 298 by the formula; mass 2960, E tau <= 2961.005, t >= 296100.",
+  "TU4: gap 0.042893, K = 23.3137; least T + 1 = 131 (130 fails; old 264); 133 by the formula; E tau <= 1311.005, t >= 131100.",
+  "Class 1, a = 1/8: least 594 (old 1307), 5941.005, t >= 594100. Class 2, e^{2B} = 2: least 630 (old 1386), 12601.005, t >= 1260100. Class 3: least 379 (old 1257), budget 3805.858 <= 3806, 3807.005, t >= 380700.",
+  "2^-k: log 2 * K = 36.211 <= 37 and 16.160 <= 17.",
+  "Logits: e^{2/107} - 1 = 0.018867 < 0.019142; the bound used, 1/(1 - 2/107) - 1 = 0.019048, passes at 107 and fails at 106.",
+  "Path averages: 186993/1807 = 103.4826; 23 + 16 sqrt 2 = 45.6274; (1 + c)/(1 - c)^2 = 17652139200/3265249 = 5406.06; at burn-in 216 the bias coefficient is 166.28 <= 169 (215 gives 169.53); 103.4826 + 1 <= 104.5; 1/gamma_ps = 26.3731 < 26.374; 186993/3614 = 51.7413.",
+  "Lower bounds 5.3955, 2.94525, 5.37512 >= 5.375. Every rounding goes the safe way."
+ ],
+ "statements_checked": [
+  "side_by_side: upper and lower bound are conjuncts about the same F and the same stopping density, in uniform_side_by_side_sharp, HasWorkedSampler.side_by_side, nonconstant_side_by_side_sharp and two_sided_sharp.",
+  "Class 3: 'in the old class for no delta' is proved for every dev (le_sum_of_tiltWeights), for t >= 23/2640.",
+  "Family-level theorems are quantified over every theta, on (M.flow A theta).policy.",
+  "HasWorkedSampler: the outflow is existential, the policy fixed; the budget, the three errors and the truncation concern one flow.",
+  "FanJiangSunHoeffding is a hypothesis of minimalMoves_sample_size_sharp only, named in the header, the table and the docstring.",
+  "No declaration name exists elsewhere in EGF or the scaffold; hasUniformTorusGap_minimalMoves_sharp is imported, not restated. The general-g hasWorkedSampler lemmas repeat arguments written inline at 23/2640 in Quant/Alpha.lean, where there is no lemma to reuse; REPORT.json discloses it."
+ ],
+ "instances": "Compiled: constant weights (1/4 + 1/200, 1/4 - 1/200, 1/4, 1/4) are in class 3 at 1807/94400 with delta = 1/100 >= 23/2640, satisfy S_alpha = 1, and with h = 1, m = 1 the added hypothesis holds and TorusNearUniform.hasQuantRateWith applies: the grown region is not vacuous for the density form.",
+ "report_edits": "16 edits: each old occurs once today at the stated line; after the pending edits of the eight AUDIT-2 files, 15 still do and edits[10] does not (finding below). Constants and declaration names are right. All lines cited in superseded name the declaration given.",
+ "scope": "Nothing of this closer outside its two paths. The curation.toml change is the master's insertion of the note.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean:42-47",
+   "what": "The class table gives the budget rM K log⁺(D‖φ‖/ε) for every parameter and cites affineToroidalFamily_minimalMoves_quant_sharp, which proves the larger budget rM⌈K log(D‖φ‖/ε)⌉₊. The unrounded form for every parameter is the graduated affineToroidalFamily_alpha_hasQuantRate at g = 1807/94400.",
+   "fix": "Cite each declaration for its own form.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+     "lines": [
+      43,
+      45
+     ],
+     "old": "for probabilities `F_init ≪ λ`, `F_term ≤ Mλ` with `φ ∈ L²(λ)`), for every\nparameter of an affine toroidal model whose head is in the class\n(`affineToroidalFamily_minimalMoves_quant_sharp`); the last two columns at ",
+     "new": "for probabilities `F_init ≪ λ`, `F_term ≤ Mλ` with `φ ∈ L²(λ)`), for every\nparameter of an affine toroidal model whose head is in the class\n(`affineToroidalFamily_alpha_hasQuantRate` at `g = 1807/94400`; with `K log(D‖φ‖/ε)` rounded up to\nan integer, `affineToroidalFamily_minimalMoves_quant_sharp`); the last two columns at\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean:170, :194, :212",
+   "what": "Three docstrings say that T + 1 steps suffice and omit the hypotheses F_init ≪ λ, F_term ≤ Mλ and φ ∈ L²(λ) (hinit, hM, hL2). The module table has them for the two rates; these docstrings do not.",
+   "fix": "Name them.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+     "lines": [
+      170,
+      171
+     ],
+     "old": "uniform weights, a uniform torus gap\n`g > 0`, every translation: `T + 1 ≥ (1/g) log(‖φ‖₂/ε)` gives",
+     "new": "uniform weights, a uniform torus gap\n`g > 0`, every translation, probabilities `F_init ≪ λ`, `F_term ≤ Mλ` with `φ ∈ L²(λ)`:\n`T + 1 ≥ (1/g) log(‖φ‖₂/ε)` gives"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+     "lines": [
+      194,
+      195
+     ],
+     "old": "/-- **(1) EGF's minimal four moves**, uniform weights, every translation:\n`T + 1 ≥",
+     "new": "/-- **(1) EGF's minimal four moves**, uniform weights, every translation, probabilities\n`F_init ≪ λ`, `F_term ≤ Mλ` with `φ ∈ L²(λ)`:\n`T + 1 ≥"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+     "lines": [
+      212,
+      213
+     ],
+     "old": "/-- **(2) The unit shears**, uniform weights, every translation: `T + 1 ≥ 4(3 + 2√2) log(‖φ‖₂/ε)`\nsteps suffice",
+     "new": "/-- **(2) The unit shears**, uniform weights, every translation, probabilities `F_init ≪ λ`,\n`F_term ≤ Mλ` with `φ ∈ L²(λ)`: `T + 1 ≥ 4(3 + 2√2) log(‖φ‖₂/ε)`\nsteps suffice"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean:62, :979, :1412",
+   "what": "\"The heads of the worked numbers\": nonconstant_side_by_side_sharp states only that some non-constant head of each class has the two bounds; that it is the head of the worked theorems is a fact of the proof. The same holds for class 3 at :979 (classes 1 and 2 pin the shape of the head in the statement). The table row also leaves out that classes 2 and 3 are at paired translations.",
+   "fix": "Say what is stated.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+     "lines": [
+      62,
+      62
+     ],
+     "old": "the heads of the worked numbers of classes 1, 2, 3 at ST4 `[5.3955,",
+     "new": "one non-constant head in each of the classes 1 (`a = 1/8`), 2 (`e^{2B} = 2`), 3 (logits in `[−1/480, 1/480]`) at ST4, the last two at paired translations, `[5.3955,"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+     "lines": [
+      979,
+      980
+     ],
+     "old": "/-- **Class 3, the non-constant head of `exists_nonconstant_nearUniform_worked`, at every choice of\nthe two free translations, the added hypothesis included**: edge-symmetric",
+     "new": "/-- **Class 3, a non-constant head (in the proof, that of `exists_nonconstant_nearUniform_worked`),\nat every choice of the two free translations, the added hypothesis included**:\nedge-symmetric"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+     "lines": [
+      1412,
+      1412
+     ],
+     "old": "/-- **The three non-constant heads of the worked theorems, both sides**, minimal four moves,",
+     "new": "/-- **A non-constant head in each class, both sides** (in the proof, the worked ones), ST4,"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean:69",
+   "what": "The checklist row on the head does not name class 3's added hypothesis (an invariant probability hλ with h ≥ m > 0 a.e.), which the table and REPORT.json name.",
+   "fix": "Name it in the checklist.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean",
+     "lines": [
+      69,
+      69
+     ],
+     "old": "or a head in one of the three classes |",
+     "new": "or a head in one of the three classes; ⚠ added in class 3 for the targets `F_term ≤ Mλ`: an invariant probability `hλ` with `h ≥ m > 0` a.e. |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json:622 (edits[10])",
+   "what": "COLLISION, the only one: T-egf-quant-torus/AUDIT-2 (applied first) rewrites the same sentence of curation.toml:11 to \"8/(3 - 2 sqrt 2) in place of 2640/23 for Burger shears; f_out in L^2(lambda) is proved only when …\", after which this old string occurs 0 times. The 15 other edits still occur once after all the pending edits (simulated).",
+   "fix": "Anchor on the part both versions share; it occurs once before and once after the pending edit. Apply the pending edit first.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json",
+     "lines": [
+      622,
+      622
+     ],
+     "old": "\"old\": \"and 8/(3 - 2 sqrt 2) for Burger shears; f_out in L^2 only when F_init <= K lambda.\",",
+     "new": "\"old\": \"for Burger shears; f_out in L^2\","
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json",
+     "lines": [
+      623,
+      623
+     ],
+     "old": "\"new\": \"and 8/(3 - 2 sqrt 2) for Burger shears (sharper since",
+     "new": "\"new\": \"for Burger shears (sharper since"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json",
+     "lines": [
+      623,
+      623
+     ],
+     "old": "EGF.unitShears_quantitative_universality_sharp); f_out in L^2 only when F_init <= K lambda.",
+     "new": "EGF.unitShears_quantitative_universality_sharp); f_out in L^2"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json:637 (edits[12])",
+   "what": "The inserted sentence stands just before \"Assembled for every parameter of an affine toroidal model whose head lies in a class (EGF.affineToroidalFamily_minimalMoves_alpha)\", so the assembled statement would read as holding at 1807/94400. It is proved at 23/2640, and REPORT.json itself says it is not restated.",
+   "fix": "Say that the sharper form is per policy and that the assembled one keeps 23/2640.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json",
+     "lines": [
+      637,
+      637
+     ],
+     "old": "and sum delta_i < 1807/94400 in the third (EGF.minimalMoves_alpha_gaps_sharp).",
+     "new": "and sum delta_i < 1807/94400 in the third (EGF.minimalMoves_alpha_gaps_sharp), policy by policy; the assembled statement that follows is at 23/2640."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json:630 (edits[11])",
+   "what": "Same rounding as in the first finding: K log+ is proved for every parameter by EGF.affineToroidalFamily_alpha_hasQuantRate at g = 1807/94400, and EGF.affineToroidalFamily_minimalMoves_quant_sharp has it rounded up. The note being edited makes this distinction for 23/2640.",
+   "fix": "Cite both.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json",
+     "lines": [
+      630,
+      630
+     ],
+     "old": "T-egf-quant-sharp-constants, EGF.affineToroidalFamily_minimalMoves_quant_sharp.",
+     "new": "T-egf-quant-sharp-constants, EGF.affineToroidalFamily_alpha_hasQuantRate at g = 1807/94400 and, rounded up to an integer, EGF.affineToroidalFamily_minimalMoves_quant_sharp."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:19; lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json superseded",
+   "what": "Missed superseded number: row def:summably_mixing gives the stationary variance factor <= 5257/23 with no pointer to 186993/1807. The superseded list also leaves out EGF.minimalMoves_oneSidedGap_uniformWeights (ExactGeneric.lean:885, 23/2640).",
+   "fix": "One curation edit, one list entry.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      19,
+      19
+     ],
+     "old": "the stationary variance factor is <= 5257/23 (EGF.minimalMoves_chain_variance_le).",
+     "new": "the stationary variance factor is <= 5257/23 (EGF.minimalMoves_chain_variance_le; <= 186993/1807 since, EGF.chain_variance_le_sharp, T-egf-quant-sharp-constants)."
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-quant-sharp-constants/REPORT.json",
+     "lines": [
+      493,
+      494
+     ],
+     "old": "  {\n   \"at\": \"lean-egf/EGF/Quant/ExactGeneric.lean:892\",",
+     "new": "  {\n   \"at\": \"lean-egf/EGF/Quant/ExactGeneric.lean:885\",\n   \"decl\": \"EGF.minimalMoves_oneSidedGap_uniformWeights\",\n   \"old\": \"23/2640\",\n   \"new\": \"1807/94400 (EGF.minimalMoves_normGap_transferOp₀_sharp, a norm gap)\"\n  },\n  {\n   \"at\": \"lean-egf/EGF/Quant/ExactGeneric.lean:892\","
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:51 (the note of T-egf-quant-sharp-constants)",
+   "what": "Two omissions. (a) \"At one non-constant head per class\" does not say at which translations: every translation in the first class, paired translations only in the other two (pairedTranslations c). (b) The last sentence names no moves: 186993/1807 is the minimal four moves' factor; the same theorem gives 23 + 16 sqrt 2 for the unit shears. Every other sentence is what the cited declarations prove.",
+   "fix": "Name the translations and the moves. The copy in REPORT.json (curation_note_proposed) may stay as proposed.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      51,
+      51
+     ],
+     "old": "At one non-constant head per class of state-dependent weights, minimal four moves, same F_init, F_term, epsilon: E tau <= 5941, 12601 and 3807, each + 1/200 (",
+     "new": "At one non-constant head per class of state-dependent weights (lambda-preserving, at every translation; edge-symmetric logits and near-uniform, at all paired translations), minimal four moves, same F_init, F_term, epsilon: E tau <= 5941, 12601 and 3807, each + 1/200 ("
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      51,
+      51
+     ],
+     "old": "Averages along the stationary chain, g in L2(lambda) of mean zero, uniform weights: variance factor 186993/1807 in place of 5257/23 (EGF.chain_variance_le_sharp).",
+     "new": "Averages along the stationary chain, g measurable in L2(lambda) of mean zero, uniform weights, every translation: variance factor 186993/1807 in place of 5257/23 for the minimal four moves, 23 + 16 sqrt 2 for the unit shears (EGF.chain_variance_le_sharp)."
+    }
+   ]
+  }
+ ]
+}

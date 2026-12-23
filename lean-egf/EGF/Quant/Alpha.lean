@@ -47,6 +47,10 @@ Worked at `F_init = λ`, `F_term ≤ 10λ`, `ε = 1/100`, non-constant weights: 
 `𝔼τ ≤ 13071 + 1/200`; class 2 at `e^{2B} = 2`, `27721 + 1/200`; class 3 at edge-symmetric
 logits in `[−1/480, 1/480]`, `12624 + 1/200` (uniform weights: `6521 + 1/200`, `minimalMoves_worked`).
 
+At the gap `1807/94400` in place of `23/2640` (`EGF.Quant.SharpConstants`), same heads and data:
+`5941`, `12601`, `3807` (uniform weights: `2961`), each `+ 1/200`; class 3 grows to
+`δ < 1807/94400`.
+
 ## Hypothesis checklist
 
 | paper | here |

@@ -49,7 +49,7 @@ Notation (SYNTHESIS Q5–Q8): `π_α` the EGF policy `x ↦ ∑ᵢ αᵢ(x) δ_{
 | `π` Markov on `(𝒮, λ)` (`:262`) | ⚠ strengthened: an EGF policy of `λ`-preserving moves (`IsEGFPolicy`, C-27) with `[IsMarkovKernel π]` (implied by it); `λ` finite, where the paper's volume may be infinite (`:225`, Lebesgue measure on ℝ^d) (σ-finite for (2), any measure for (1)) |
 | `λ̂` invariant, `λ̂ ~ λ` (`:262`) | ✓ produced with `λ̂ = λ`, from `λπ = λ` (or `S_α = 1` a.e., equivalent for σ-finite `λ`) |
 | `Φᵢ` diffeomorphisms (`:217`) | ⚠ strengthened: measurable equivalences preserving `λ` (the torus and sphere setting, `:284`, `:303`); (1) needs only measurable maps |
-| a spectral gap of `φ ↦ d((φλ)π)/dλ` (`:273`) | ⚠ weakened: derived, not assumed: (5) gives it for `T_α` from a gap of the constant-weight `P_w` (`OneSidedGap`, `NormGap`, `PowContraction`, Gelfand radius `< 1`) when `αᵢ ≥ c wᵢ`, `c ∈ [0, 1]`; (6)–(7) need `c > 0` and a power contraction (C-30), not a one-sided gap |
+| a spectral gap of `φ ↦ d((φλ)π)/dλ` (`:273`) | ⚠ weakened: derived, not assumed: (5) gives it for `T_α` from a gap of the constant-weight `P_w` (`OneSidedGap`, `NormGap`, `PowContraction`, Gelfand radius `< 1`) when `αᵢ ≥ c wᵢ`, `c ∈ [0, 1]` (`c > 0` for the Gelfand radius); the summable mixing of (6) and (7) need `c > 0` and a power contraction (C-30); a one-sided gap with `c > 0` gives only the Cesàro rate of (6) |
 
 ## SCOPE (disclosed)
 
@@ -122,7 +122,7 @@ theorem IsEGFPolicy.isEGFPolicy_residual {π : Kernel X X} {Φ : Fin p → X →
   isEGFPolicy_egfKernel _ _ _ _ (residualWeights_nonneg hc1 hc)
     (sum_residualWeights hc1.ne hπ.weight_sum hw1)
 
-/-- **F1, pointwise on measures**. -/
+/-- **F1, pointwise on measures**, for `w ≥ 0`, `0 ≤ c < 1`, `αᵢ ≥ c wᵢ`. -/
 theorem IsEGFPolicy.apply_eq_add_residual {π : Kernel X X} {Φ : Fin p → X → X}
     {α : Fin p → X → ℝ} (hπ : IsEGFPolicy π Φ α) {w : Fin p → ℝ} {c : ℝ} (hw0 : ∀ i, 0 ≤ w i)
     (hc0 : 0 ≤ c) (hc1 : c < 1) (hc : ∀ i x, c * w i ≤ α i x) (x : X) :
@@ -143,7 +143,7 @@ theorem IsEGFPolicy.apply_eq_add_residual {π : Kernel X X} {Φ : Fin p → X �
     ← ENNReal.ofReal_add (mul_nonneg hc0 (hw0 i)) (mul_nonneg (sub_nonneg.2 hc1.le) (hβ0 i x)),
     ← eq_add_residualWeights hc1.ne]
 
-/-- **F1 on the image measures**. -/
+/-- **F1 on the image measures**, same hypotheses, any `ν`. -/
 theorem IsEGFPolicy.bind_eq_add_residual {π : Kernel X X} {Φ : Fin p → X → X}
     {α : Fin p → X → ℝ} (hπ : IsEGFPolicy π Φ α) {w : Fin p → ℝ} {c : ℝ} (hw0 : ∀ i, 0 ≤ w i)
     (hc0 : 0 ≤ c) (hc1 : c < 1) (hc : ∀ i x, c * w i ≤ α i x) (ν : Measure X) :
@@ -336,7 +336,7 @@ theorem transferFun_eq_add_residual (hc1 : c ≠ 1) (φ : X → ℝ) (x : X) :
   rw [eq_add_residualWeights (α := α) (w := w) hc1 i ((Φ i).symm x)]
   ring
 
-/-- **(3) The transfer splits** on `L²₀(λ)`. -/
+/-- **(3) The transfer splits** on `L²₀(λ)`, for `λ` finite, `λπ_α = λ`, `w` a probability vector, `c < 1`, `αᵢ ≥ c wᵢ`. -/
 theorem IsEGFPolicy.transferOp₀_eq_add_residual (hπ : IsEGFPolicy π (fun i => ⇑(Φ i)) α)
     (hΦ : ∀ i, MeasurePreserving (Φ i) μ μ) (hinv : μ.bind π = μ) (hw0 : ∀ i, 0 ≤ w i)
     (hw1 : ∑ i, w i = 1) (hc1 : c < 1) (hc : ∀ i x, c * w i ≤ α i x) :
@@ -418,7 +418,7 @@ theorem IsEGFPolicy.transferOp₀_eq_adjoint_of_one (hπ : IsEGFPolicy π (fun i
   subst hπeq
   exact transferOp₀_egfKernelConst hΦ hw0 hw1
 
-/-! ## (5) The transfers -/
+/-! ## (5) The transfers: `λ` finite, `λπ_α = λ`, `w` a probability vector, `αᵢ ≥ c wᵢ`, `c ∈ [0, 1]` -/
 
 /-- **(5) one-sided**: `OneSidedGap P_w g ⇒ OneSidedGap T_α (c g + 1 − c)`. -/
 theorem IsEGFPolicy.oneSidedGap_transferOp₀_of_oneSidedGap
@@ -500,7 +500,7 @@ theorem IsEGFPolicy.hasOneSidedGap_transferOp₀_of_hasOneSidedGap
   have : 0 < c * (1 - g) := mul_pos hc0 (by linarith)
   linarith
 
-/-! ## (6) The paper-facing consequences -/
+/-! ## (6) The paper-facing consequences, under (5)'s hypotheses; for summable mixing `c > 0`, `m ≥ 1`, `θ < 1` -/
 
 /-- **(6) the rate**: `γₙ ≤ (1 − cᵐ(1 − θ))^{2⌊n/m⌋}`. -/
 theorem IsEGFPolicy.mixingCoeff_le_of_powContraction
@@ -529,7 +529,7 @@ theorem IsEGFPolicy.isSummablyL2Mixing_of_constPowContraction
     linarith
   exact isSummablyL2Mixing_of_spectralRadiusLt hinv (spectralRadiusLt_one_iff.2 ⟨m, _, hm, hr, hT⟩)
 
-/-- **(6) the Cesàro rate under the one-sided gap alone**. -/
+/-- **(6) the Cesàro rate under the one-sided gap alone** (`g < 1`, `c > 0`, no power contraction). -/
 theorem IsEGFPolicy.integral_cesaro_transfer_sq_le_of_oneSidedGap
     (hπ : IsEGFPolicy π (fun i => ⇑(Φ i)) α) (hΦ : ∀ i, MeasurePreserving (Φ i) μ μ)
     (hinv : μ.bind π = μ) (hw0 : ∀ i, 0 ≤ w i) (hw1 : ∑ i, w i = 1) (hc0 : 0 < c) (hc1 : c ≤ 1)
@@ -549,7 +549,7 @@ theorem IsEGFPolicy.integral_cesaro_transfer_sq_le_of_oneSidedGap
     exact h1
   exact integral_cesaro_transfer_sq_le hinv hγ h hφ hφ0 n
 
-/-! ## (7) Universality -/
+/-! ## (7) Universality, under (5)'s hypotheses, `c > 0` and `‖P_wᵐ‖ ≤ θ < 1` for some `m ≥ 1` -/
 
 /-- **(7) universality** (Theorem B.1 through `isUniversalPolicy_of_isSummablyL2Mixing`), and
 ergodicity. -/
@@ -573,8 +573,8 @@ section Preserving
 variable {X : Type*} [MeasurableSpace X] {p : ℕ} {μ : Measure X} [IsFiniteMeasure μ]
   {π : Kernel X X} {Φ : Fin p → X ≃ᵐ X} {α : Fin p → X → ℝ} {w : Fin p → ℝ} {c : ℝ}
 
-/-- **(6)–(7) in the doubly stochastic form**: `S_α = 1` a.e., `αᵢ ≥ c wᵢ` with `c > 0`, and a
-power contraction of the constant-weight operator give `λ` invariant, summable `L²`-mixing with
+/-- **(6)–(7) in the doubly stochastic form**: for `λ` finite and an EGF policy of invertible `λ`-preserving moves, `S_α = 1` a.e.,
+`αᵢ ≥ c wᵢ` with `w` a probability vector, `0 < c ≤ 1`, and `‖P_wᵐ‖ ≤ θ < 1` for some `m ≥ 1`, give `λ` invariant, summable `L²`-mixing with
 `λ̂ = λ`, exponential decay, ergodicity and universality. -/
 theorem IsEGFPolicy.mixing_universal_of_isLambdaPreserving
     (hπ : IsEGFPolicy π (fun i => ⇑(Φ i)) α) (hΦ : ∀ i, MeasurePreserving (Φ i) μ μ)

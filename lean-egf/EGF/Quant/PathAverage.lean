@@ -39,7 +39,7 @@ the Markov operator; `(X_n)_{n ≥ 0}` is the chain from `X₀ ∼ ν`; `α(l) =
 | `FanJiangSunHoeffding`, `fanJiangSun_iid` | (5) the cited Prop; proved for the i.i.d. chain (`λ = 0`) |
 | `chainPathLaw_le_smul` | (5) `ν ≤ Mπ₀ ⟹ P_ν ≤ M P_{π₀}` |
 | `FanJiangSunHoeffding.hasSubgaussianMGF`, `.tail_of_le_smul`, `.pathAverage_tail`, `.sample_size` | (5) **under the cited Prop**: `2M exp(−2nε²/(α(β)(b − a)²))` |
-| `minimalMoves_chain_variance_le`, `…_mse_burnIn_le`, `…_mse_two`, `…_mse_halfTorus`, `…_pseudoSpectralGap` | `𝕋²`: `5257/23`; `229.6/n`; `1/γ_ps ≤ 57.643`. `minimalMoves_sample_size`, **under the cited Prop**: `5257/46` |
+| `minimalMoves_chain_variance_le`, `…_mse_burnIn_le`, `…_mse_two`, `…_mse_halfTorus`, `…_pseudoSpectralGap` | `𝕋²`: `5257/23`; `229.6/n`; `1/γ_ps ≤ 57.643`. `minimalMoves_sample_size`, **under the cited Prop**: `5257/46`. Sharper in `EGF.Quant.SharpConstants`: `186993/1807`; `104.5/n` (burn-in 216, `n ≥ 169`); `1/γ_ps < 26.374`; `186993/3614` |
 
 ## Hypothesis checklist
 

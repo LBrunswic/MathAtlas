@@ -41,6 +41,9 @@ On `𝕋²`, minimal four moves, `F_init = λ`, target `ν₁₀ = 10 · 1_band 
 | a non-constant edge-symmetric head, `A/a = 2` | 2.94525 | 27721.005 |
 | any | 2.37 | — |
 
+The upper column at the gap `1807/94400`: `2961.005`, `5941.005`, `12601.005`
+(`EGF.uniform_side_by_side_sharp`, `EGF.nonconstant_side_by_side_sharp`).
+
 ## Hypothesis checklist
 
 | paper / roadmap | here |
@@ -55,7 +58,8 @@ On `𝕋²`, minimal four moves, `F_init = λ`, target `ν₁₀ = 10 · 1_band 
 
 `theo:sampling_theorem` is not marked: it is certified in `EGF/Sampling.lean`, and nothing here is
 printed in the paper. No printed statement is contradicted; no corrections entry. The two sides of
-the table are far apart (a factor `≈ 1.2·10³` for uniform weights): the left one holds for every flow
+the table are far apart (a factor `≈ 1.2·10³` for uniform weights, `≈ 550` at the sharper gap): the
+left one holds for every flow
 of the class within `ε` of the target, the right one is for one constructed flow. The least `𝔼τ` over
 all outflows is not determined here. For a `λ`-preserving policy of rate `K`, `ε < 1` fixed and
 `M → ∞`, the ratio of the two sides at `ν_M` is of order

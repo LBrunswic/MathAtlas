@@ -1,0 +1,194 @@
+{
+ "target": "T-egf-sg-operators",
+ "dispatched_by": "T-egf-reaudit-constants",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file, as disclosed; no declaration is claimed as its anchor."
+  }
+ ],
+ "build": {
+  "ok": null,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "No lake build, as dispatched. #print axioms on the principal theorems, in a temporary directory: propext, Classical.choice, Quot.sound only."
+ },
+ "previous_audit": "AUDIT-1's three findings are fixed: [Finite ι] dropped from IsKazhdanPair.of_words (:786), the table cites spectralRadiusLt_iff_spectralRadius_lt_of_isSelfAdjoint (:42), and the REPORT's departure (2) says a > 0 and E ≠ 0.",
+ "statements": "Definitions N1 (Re⟪Tx,x⟫ ≤ c‖x‖²), N2 (‖T‖ ≤ c), N3 (‖Tᵐ‖ ≤ c), N5, SpectralRadiusLt (0 < r and ‖Tᵐ‖ < rᵐ for some m ≥ 1) and gelfandRadius read and rederived: N2 ⇒ N1, N2 ⇒ N3, N3 with c < 1 ⇔ radius < 1 ⇔ ‖Tⁿ‖ ≤ Cρⁿ, ½(min α)κ² ≤ 1 − c ≤ ½κ², κ/L along words. No wrong theorem. Added hypotheses are satisfiable: the uniform weights 1/4 on the minimal four moves meet αᵢ > 0, ∑ = 1, invertible moves, the pairing σ; rotThird and −1 on ℝ meet the refutations'.",
+ "references": "Line references into the file from lean-egf/EGF and roadmap.toml checked; they land on the declarations cited, before and after the edits (no line count changes).",
+ "edits_checked": "Each old string occurs once; applied to a copy, the comment-stripped Lean is unchanged and the toml and json parse. The edited files were not compiled.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Operators.lean:458",
+   "what": "The docstring of `NormGap` says \"For the families of record ‖P₀‖ = 1 (SYNTHESIS Q1)\". False for EGF's minimal four moves {S^±1, T^±1}, a family of record in SYNTHESIS (Q1, Q2): EGF.minimalMoves_normGap proves ‖P_b‖ ≤ 1 − 23/2640 < 1 for every translation (sharper in FourMovesSharp). Q1's counterexamples are {S, T} and two rotations of S²; for {S, T} the norm is 1 (EGF.norm_markovOp₀_twoMoves_eq_one) and the Gelfand radius < 1 (EGF.spectralRadiusLt_twoMoves). Also bekka2015spectral §1 states the aperiodic equivalence, citing BHV G.4.2 without proof (the note, l.92).",
+   "fix": "Name the family.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      457,
+      459
+     ],
+     "old": "`roberts1997geometric` Theorem 2(ii) (a one-step norm bound); `bekka2015spectral` §1 shows it\nequivalent to a gap for aperiodic `μ`. For the families of record `‖P₀‖ = 1` (SYNTHESIS Q1), so\nit is not the notion the summable-mixing criterion needs (C-79). -/",
+     "new": "`roberts1997geometric` Theorem 2(ii) (a one-step norm bound); `bekka2015spectral` §1 states it\nequivalent to a gap for aperiodic `μ`. For the two moves `{S, T}` of `𝕋²`, `‖P₀‖ = 1` and the Gelfand\nradius is `< 1` (SYNTHESIS Q1), so the summable-mixing criterion does not need this notion (C-79). -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Operators.lean:42, :598-602, :649-651, :664, :472",
+   "what": "Omitted hypothesis: `spectralRadius_le_gelfandRadius` and `spectralRadius_lt_of_spectralRadiusLt` take [CompleteSpace E]. The prose says \"over any field\". Without completeness it is false: on finitely supported sequences with the ℓ² norm, T = ½·(right shift) has Gelfand radius ½ but 1 − T is not surjective, so 1 ∈ σ(T).",
+   "fix": "Say \"E complete\".",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      42,
+      42
+     ],
+     "old": "| over any field the spectral radius is at most the Gelfand radius; equal over `ℂ`, and",
+     "new": "| `E` complete: over any (nontrivially normed) field the spectral radius is at most the Gelfand radius; equal over `ℂ`, and"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      472,
+      473
+     ],
+     "old": "the notion of C-79. **Over `ℂ`** it is the spectral radius of the spectrum\n(",
+     "new": "the notion of C-79. For `E` complete: **over `ℂ`** it is the spectral radius of the spectrum\n("
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      600,
+      601
+     ],
+     "old": "the limit of Gelfand's formula). Over any field it bounds `spectralRadius 𝕜 T` from above\n(`spectralRadius_le_gelfandRadius`). Over",
+     "new": "the limit of Gelfand's formula). For `E` complete it bounds `spectralRadius 𝕜 T` from above over any\nfield (`spectralRadius_le_gelfandRadius`). Over"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      649,
+      650
+     ],
+     "old": "/-- **Over any normed field, the spectral radius of the spectrum is at most the Gelfand radius**\n(",
+     "new": "/-- **For `E` complete, over any field, the spectral radius is at most the Gelfand radius**\n("
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      664,
+      664
+     ],
+     "old": "/-- A Gelfand radius `< r` bounds the spectral radius over any field. -/",
+     "new": "/-- A Gelfand radius `< r` bounds the spectral radius over any field, for `E` complete. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Operators.lean:38, :41",
+   "what": "The table drops the hypotheses on the weights: \"fixes constants, contracts\" needs αᵢ ≥ 0 and ∑ αᵢ = 1; the identity needs ∑ αᵢ = 1 and isometries; N1 ⇔ N5 needs αᵢ > 0 (hasOneSidedGap_avgOp_iff). The declarations' docstrings have them.",
+   "fix": "Add them.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      38,
+      38
+     ],
+     "old": "B1–B2: `Pf = ∑ αᵢ f ∘ Φᵢ` fixes constants, contracts, preserves `L²₀`; self-adjoint for a symmetric family",
+     "new": "B1–B2: `Pf = ∑ αᵢ f ∘ Φᵢ` preserves `L²₀`; for `αᵢ ≥ 0`, `∑ αᵢ = 1` it fixes the constants and contracts; self-adjoint for a symmetric family"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      41,
+      41
+     ],
+     "old": "| B3: `Re⟨Px, x⟩ = ‖x‖² − ½∑αᵢ‖Uᵢx − x‖²`, so N1 ⇔ N5; word-length",
+     "new": "| B3, isometries `Uᵢ`, `∑ αᵢ = 1`: `Re⟨Px, x⟩ = ‖x‖² − ½∑αᵢ‖Uᵢx − x‖²`, so N1 ⇔ N5 when every `αᵢ > 0`; word-length"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Operators.lean:45, :51, :59-61",
+   "what": "\"every notion is the same for T and T*\" and \"Every gap notion lives on an operator T\": N5 is a property of a family (Uᵢ), not of T; the invariance is proved for N1, N2, N3 and the Gelfand radius (as l.881 says).",
+   "fix": "Name the four notions; say what N5 lives on.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      45,
+      45
+     ],
+     "old": "| every notion is the same for `T` and `T*` (",
+     "new": "| N1, N2, N3 and the Gelfand radius are the same for `T` and `T*` ("
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      51,
+      51
+     ],
+     "old": "and every notion is adjoint-invariant (`spectralRadiusLt_adjoint_iff`, …)",
+     "new": "and N1, N2, N3 and the Gelfand radius are adjoint-invariant (`spectralRadiusLt_adjoint_iff`, …)"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      59,
+      61
+     ],
+     "old": "No `sorry`. `def:summably_mixing` is not marked here. Every gap notion lives on an operator `T` of\nan inner product (N1, N5) or normed (N2, N3, radius) space over `𝕜`, and is applied to `markovOp₀`\non `L²₀`. Sides:",
+     "new": "No `sorry`. `def:summably_mixing` is not marked here. N1 (inner product space), N2, N3 and the\nradius (normed space) live on an operator `T`, applied to `markovOp₀` on `L²₀`; N5 lives on a family\n`Uᵢ`, applied to the moves' `koopman₀`. Sides:"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Operators.lean:63-64",
+   "what": "Stale after EGF.SpectralGap.Bridges: for the Markov operator the statement about the complexified operator is formalized (EGF.spectralRadius_complex_markovOp₀_eq_gelfandRadius).",
+   "fix": "Cite it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      64,
+      65
+     ],
+     "old": "complexified operator (not formalized: Mathlib has no complexification). Over `ℝ` it can exceed\nthe",
+     "new": "complexified operator (proved for `markovOp₀`: `EGF.spectralRadius_complex_markovOp₀_eq_gelfandRadius`,\nBridges; not formalized in general, Mathlib having no complexification). Over `ℝ` it can exceed the"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/Operators.lean:963",
+   "what": "\"A periodic operator has Gelfand radius 1\": the statement proved is that the radius is not < 1 (true as mathematics, but not what the theorem says).",
+   "fix": "Say what is proved.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/Operators.lean",
+     "lines": [
+      963,
+      963
+     ],
+     "old": "/-- **A periodic operator has Gelfand radius `1`**: if",
+     "new": "/-- **The Gelfand radius of a periodic operator is not `< 1`**: if"
+    }
+   ]
+  }
+ ]
+}

@@ -38,7 +38,7 @@ Notation: `Φ₁, …, Φ_p` measurable bijections preserving the probability `�
 | `wordDist`, `wordRamp`, `abs_wordRamp_apply_sub_le`, `integral_wordRamp_le`, `IsEGFPolicy.abs_wordRamp_sub_integral_le`, `abs_wordRamp_sub_transfer_le` | (b) the clipped ramp `(n − d_B)⁺` of a symmetric family, after `brunswic2026universality` Thm 72 (v1 as the knowledge base records it, tier T3); proved here, not a cited input |
 | `exists_slow` | (b) the witnesses with no symmetry: the ramp of `{Φᵢ, Φᵢ⁻¹}`, centred |
 | `IsEGFPolicy.not_exists_linfty_inverse(_centred)`, `not_exists_transfer_linfty_inverse(_centred)` | (b) `I − P` (any weights) and `I − L` (constant weights) have no bounded inverse on `L^∞₀` |
-| `torusUniformKernel_no_linfty_theory`, `minimalMoves_l2_inverse`, **`minimalMoves_l2_gap_no_linfty_theory`** | (c) every torus family with uniform weights, every translation; the minimal four moves on `𝕋²` with `γₙ ≤ (1 − 23/2640)^{2n}` and `‖(I − L₀)⁻¹‖ ≤ 2640/23` beside it |
+| `torusUniformKernel_no_linfty_theory`, `minimalMoves_l2_inverse`, **`minimalMoves_l2_gap_no_linfty_theory`** | (c) every torus family with uniform weights, every translation; the minimal four moves on `𝕋²` with `γₙ ≤ (1 − 23/2640)^{2n}` and `‖(I − L₀)⁻¹‖ ≤ 2640/23` beside it (sharper: `1807/94400`, `94400/1807`, by `EGF.minimalMoves_gaps_sharp`, `EGF.HasUniformTorusGap.green`) |
 | `LInftyCoin.smallSets_needed` | small sets cannot be dropped (`Bool`, the kernel `Coin.pol` of `EGF/UniversalFamily.lean`) |
 
 ## Hypothesis checklist

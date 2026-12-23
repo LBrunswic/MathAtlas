@@ -25,11 +25,11 @@ marked in `EGF/Universality.lean`; see SCOPE)
 
 > This property is in particular satisfied if the policy $\pi$ induces a Koopman operator
 > $\phi \mapsto \frac{d (\phi\lambda)\pi}{d\lambda}$ on $L^2(\Statespace)$, which has a so-called
-> spectral gap. […] In this case, the convergence of iterates by $\pi$ is exponential.
+> {\it spectral gap} […] In this case, the convergence of iterates by $\pi$ is exponential.
 > (`main.tex:273–274`)
 
 > EGFs suffer from limited proven applicability, further theory is needed to easily enforce
-> $L^2$-mixing summability in higher dimension (`main.tex:698`; v2 l.806)
+> $L^2$-mixing summability in higher dimension […] (`main.tex:698`; v2 l.806)
 
 v2 (`~/Dropbox/ErgodicGFN arXiv/source/main.tex` at `c48e1dd`, l.921, the remark after the proof
 of Theorem B.1): "$\gamma_n\leq C\rho^n$ for some $C<\infty$ and $\rho<1$ […] its partial sums,
@@ -38,7 +38,7 @@ lifted by a multiple of $\lambda$, give the outflow directly".
 ## What is proved
 
 For `λ` a probability, `π` a Markov kernel with `λπ = λ`, `F_init`, `F_term` probabilities,
-`F_init ≪ λ`, `F_term ≤ M λ`, and `φ = dF_init/dλ − dF_term/dλ`:
+`F_init ≪ λ`, `F_term ≤ M λ`, `φ = dF_init/dλ − dF_term/dλ`, in `L²(λ)` for the rates of (3)–(4), and `N₀ ≥ 1` (standing in the docstrings of (1)–(4) unless they say otherwise; (5) needs `λ` finite, `λπ = λ`). `‖μ − ν‖_TV` is `tvMass`, the whole mass; `TV` is `tvDist`, half of it:
 
 | | |
 |---|---|
@@ -48,19 +48,19 @@ For `λ` a probability, `π` a Markov kernel with `λπ = λ`, `F_init`, `F_term
 | `tvMass_pushIter_le_norm_transferOp₀_pow`, `tvMass_pushIter_le_of_powContraction`, `tvMass_pushIter_le_of_decay` | (3) V1 with `‖L₀ⁿ‖`, with `c^⌊n/N₀⌋` under `PowContraction N₀ c`, and with `√(Cρⁿ)` under `γₙ ≤ Cρⁿ` |
 | `quantitative_universality_of_tvMass_le` | (2) the end-to-end statement: defect `≤ ε`, the sampler from `F_init` stopped with `F̂_term` ends a.s., `𝔼τ ≤ 1 + ε/2 + (T+1)M`, `TV(s_τ, F_term) ≤ ε` |
 | `quantitative_universality_of_decay`, `quantitative_universality_of_powContraction` | (3) the same for `T + 1 ≥ log(√C‖φ‖₂/ε)/log(1/√ρ)`, resp. `T + 1 ≥ N₀ k`, `k ≥ log(‖φ‖₂/ε)/log(1/c)` |
-| `minimalMoves_quantitative_universality`, `burgerMoves_quantitative_universality` | (4) on `𝕋²`, every translation, no cited Prop: `T + 1 ≥ (2640/23) log(‖φ‖₂/ε)`, resp. `8/(3 − 2√2)` (`= 8(3+2√2)`); conjuncts kept as listed in each docstring |
-| `eLpNorm_densityDiff_self_le`, `minimalMoves_quantitative_uniform_two` | (4) uniform start: `‖φ‖₂ ≤ √(M − 1)`; explicit numbers: `M = 2`, `ε = 2⁻ᵏ`, `T + 1 = 80k`, `𝔼τ ≤ 1 + 2⁻ᵏ/2 + 160k` |
+| `minimalMoves_quantitative_universality`, `burgerMoves_quantitative_universality` | (4) on `𝕋²`, uniform weights, every translation, no cited Prop: `T + 1 ≥ (2640/23) log(‖φ‖₂/ε)`, resp. `8/(3 − 2√2)` (`= 8(3+2√2)`); conjuncts kept as listed in each docstring; sharper in `EGF.Quant.SharpConstants`: `94400/1807`, and `4(3 + 2√2)` for the unit shears |
+| `eLpNorm_densityDiff_self_le`, `minimalMoves_quantitative_uniform_two` | (4) uniform start: `‖φ‖₂ ≤ √(M − 1)`; explicit numbers for the minimal four moves, uniform weights, every translation: `M = 2`, `ε = 2⁻ᵏ`, `T + 1 = 80k`, `𝔼τ ≤ 1 + 2⁻ᵏ/2 + 160k` (`37k` steps in `EGF.quantitative_uniform_two_sharp`) |
 | `meanProj`, `Mixing.beta`, `Mixing.B` | (5) ported from GFNBounds (copied, never imported, OQ-1) on `Markov.densityActionL2` |
 | `beta_eq_norm_transferOp₀_pow`, `summable_beta_of_powContraction`, `B_le_of_powContraction` | (5) `β̂ₙ = ‖L₀ⁿ‖`, `B̂ ≤ N₀/(1 − c)` under `PowContraction N₀ c` |
 | `norm_sub_meanProj_le_B_mul`, `norm_sub_meanProj_le_of_oneSidedGap` | (5) the coercivity `‖h − Πh‖ ≤ B̂ ‖(I − L)h‖` (Neumann series), and `≤ ‖(I − L)h‖/(1 − c)` under a one-sided gap |
-| `minimalMoves_B_le` | (5) `B̂ ≤ 2640/23` on `𝕋²`, minimal four moves, every translation |
+| `minimalMoves_B_le` | (5) `B̂ ≤ 2640/23` on `𝕋²`, minimal four moves, uniform weights, every translation (`94400/1807` in `EGF.B_le_sharp`) |
 
 ## Hypothesis checklist
 
 | paper (`main.tex:775`) | here |
 |---|---|
 | `(𝒮, λ)` a measured Polish space | ⚠ changed: the Polish structure is dropped (any measurable space), and `λ` a probability is added (the normalisation of the mass `(T+1)M`) |
-| `π` Markov, ergodic on `(𝒮, λ)` | ⚠ changed: `λπ = λ` (Walters' ergodicity contains it, kb `Universality.lean` finding 2); ergodicity is not assumed, the rate replaces it |
+| `π` Markov, ergodic on `(𝒮, λ)` | ⚠ changed: `λπ = λ` (Walters' ergodicity contains it, `EGF/Universality.lean` finding 2); ergodicity is not assumed, the rate replaces it |
 | summable `L²`-mixing coefficients | ⚠ strengthened to an explicit rate, as `main.tex:274` announces: `γₙ ≤ Cρⁿ` (`0 < ρ < 1`) with `λ̂ = λ`, or `PowContraction N₀ c` of the paper's operator on `L²₀(λ)`; V1 itself assumes nothing on `γₙ` |
 | `F_init, F_term ≪ λ` probabilities with `L²(λ)` densities | ✓ `F_init ≪ λ`; ⚠ `F_term ≤ Mλ` (bounded density, `M` the price of the lift, unavoidable, SYNTHESIS V5); `φ ∈ L²(λ)` |
 | conclusion `δF_init(𝒮) + δF_term(𝒮) < ε` | ✓ `≤ ε` at an explicit `T` (the strict `< ε` at `ε/2`), plus the outflow's mass and the sampler's `𝔼τ` and `TV(s_τ, F_term)` |
@@ -70,7 +70,7 @@ For `λ` a probability, `π` a Markov kernel with `λπ = λ`, `F_init`, `F_term
 
 **Not marked.** `theo:universality_true` is certified in its printed form by
 `EGF.main_universality`. This file is the quantitative form planned by DEC-305 (2) for the new
-iteration (DEC-303): it anchors no corrections entry and does not go to v2. Every statement is
+iteration (DEC-303): its rates do not go to v2; `quantitative_universality_of_powContraction` is an anchor of C-81 (a wording, applied). Every statement is
 proved, no `sorry`, no named Prop. GFNBounds' `meanProj`, `Mixing.beta`, `Mixing.B` are copied
 with provenance comments (OQ-1); `meanProj` is the `p = 2` case, its mean functional the inner
 product with `1` (`inner_const_one_left`) in place of GFNBounds' Hölder-bounded `integralCLM`;

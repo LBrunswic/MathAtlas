@@ -1,0 +1,193 @@
+{
+ "target": "T-egf-quant-stopping",
+ "auditor_round": 2,
+ "dispatched_by": "T-egf-reaudit-constants",
+ "file": "lean-egf/EGF/Quant/Stopping.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "summary": "No wrong theorem and no wrong constant. The findings are docstring sentences and notes; every edit keeps the file's line count, so no line reference shifts.",
+ "labels": [
+  {
+   "label": "theo:sampling_theorem, theo:negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file, as its SCOPE says; certified elsewhere."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "No lake build (dispatch). Against the current oleans: collectAxioms over the 66 constants of the module, none beyond propext, Classical.choice, Quot.sound. A private copy with all the edits below applied elaborates under -DwarningAsError=true, exit 0."
+ },
+ "previous_findings": [
+  "AUDIT-1 finding 1 (two duplicate declarations): fixed, Quant.Universality is imported and used at :751, :756 and :776.",
+  "AUDIT-1 finding 2 (stale kb proposal): fixed, kb 0067 line 10. The REPORT keeps its old names_clashes text, as a dated record."
+ ],
+ "constants_checked_by_hand": [
+  "Q + D = (F_term + F_out)/F_init(𝒮); total masses with F_term(𝒮) = F_init(𝒮) give 𝔼τ + D(𝒮) = F_out(𝒮)/F_init(𝒮) + 1.",
+  "D is fixed by the step, so ∫stop dD = 0 and Dπ = D; under ergodicity D = cλ̂, and c ≠ 0 would make stop = 0 F_term-a.e., contradiction with F_term ≠ 0.",
+  "P(τ > t) = P(τ ≥ t + 1) ≤ 𝔼τ/(t + 1)."
+ ],
+ "instances": "StoppingTorus.lintegral_stopTime_eq_two (all of (4) and (6), 𝔼τ = 2 = 1/1 + 1); StoppingBool refutes each of the three hypotheses' removal (𝔼τ = 1, bound 2, D = δ_false).",
+ "line_references": "Every \"declaration, File.lean:N\" into the file found in lean-egf/EGF, lean-egf/kb, papers/egf/certificate, papers/egf/programme and registers gives the declaration's line now, and so do the references out of it, except those listed in findings.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Stopping.lean:256, :266 (also :223, :246, :302)",
+   "what": "Docstrings state the equality 𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1, Q = (F_term + F_out)/F_init(𝒮) and D = 0 with no hypothesis, or with ergodicity alone. Read alone they are false: the file's own StoppingBool flow has 𝔼(τ) = 1 < 2, and F_term ≪ λ̂, F_out ≪ λ̂ are each shown needed.",
+   "fix": "Put the hypotheses in the five docstrings and in the section heading.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "210",
+     "old": "/-! ## (4) The identity -/",
+     "new": "/-! ## (4) The identity; `D = 0` when `λ̂` is finite, invariant and ergodic with `F_term, F_out ≪ λ̂` -/"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "223",
+     "old": "/-- **(4)** Under ergodicity the untraversed part vanishes. -/",
+     "new": "/-- **(4)** For `λ̂` finite, invariant, ergodic and `F_term, F_out ≪ λ̂`, the untraversed part vanishes. -/"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "246",
+     "old": "/-- **(4) The expected visits are the flow**: `Q = (F_term + F_out)/F_init(𝒮)`. -/",
+     "new": "/-- **(4) The expected visits are the flow**, under the same hypotheses on `λ̂`: `Q = (F_term + F_out)/F_init(𝒮)`. -/"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "256",
+     "old": "/-- **(4) The identity**: `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1`, on the marginals. -/",
+     "new": "/-- **(4) The identity**, under the same hypotheses on `λ̂`: `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1`, on the marginals. -/"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "266",
+     "old": "/-- **(4) The identity on the path space**: `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1`. -/",
+     "new": "/-- **(4) The identity on the path space**, under the same hypotheses on `λ̂`: `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1`. -/"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "302",
+     "old": "/-- **(4) The expected visits on the path space are the flow**:",
+     "new": "/-- **(4) The expected visits on the path space are the flow**, under the same hypotheses on `λ̂`:"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Stopping.lean:9, :42, :63",
+   "what": "Title, table and SCOPE: \"the expected number of visits is the flow\" has no hypothesis; \"under ergodicity D = 0\" and \"an equality under ergodicity\" leave out F_term, F_out ≪ λ̂.",
+   "fix": "Complete the three sentences.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "9",
+     "old": "the expected number of visits is the flow, and truncating",
+     "new": "under ergodicity the expected number of visits is the flow over `F_init(𝒮)`, and truncating"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "42",
+     "old": "always; under ergodicity `D = 0`, so",
+     "new": "always; when `λ̂` is finite, invariant, ergodic and `F_term, F_out ≪ λ̂`, `D = 0`, so"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "63",
+     "old": "with an explicit defect `D`, an equality under ergodicity; (8)",
+     "new": "with an explicit defect `D`, an equality under (4)'s hypotheses on `λ̂`; (8)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Stopping.lean:24, :52, :322, :340, :880",
+   "what": "Line numbers: the quoted sentence \"If the flow-matching constraint …\" and the hypotheses (F_init, F_term unnormalized, F_term ≠ 0) are on main.tex:180, not 182. The quote also has \\quad for the source's \\quad \\quad.",
+   "fix": "180–188 and 180–185.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "23",
+     "old": "> $\\mathbb E(\\tau)\\leq \\frac{\\Foutstar(\\Statespace)}{\\Finit(\\Statespace)}+1,\\quad\n",
+     "new": "> $\\mathbb E(\\tau)\\leq \\frac{\\Foutstar(\\Statespace)}{\\Finit(\\Statespace)}+1,\\quad \\quad\n"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "24",
+     "old": "> \\underline s_\\tau \\sim \\Fterm.$ (`main.tex:182–188`)",
+     "new": "> \\underline s_\\tau \\sim \\Fterm.$ (`main.tex:180–188`)"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "52",
+     "old": "flow matching (`:182–186`)",
+     "new": "flow matching (`:180–185`)"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "322",
+     "old": "/-- **Theorem 2.1 with its exact defect** (`main.tex:182–188`",
+     "new": "/-- **Theorem 2.1 with its exact defect** (`main.tex:180–188`"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "340",
+     "old": "/-- **Theorem 2.1 as an identity under ergodicity** (`main.tex:182–188`",
+     "new": "/-- **Theorem 2.1 as an identity under ergodicity** (`main.tex:180–188`"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "880",
+     "old": "/-- **Theorem 2.1 for the truncated sampler** (`main.tex:182–188`",
+     "new": "/-- **Theorem 2.1 for the truncated sampler** (`main.tex:180–188`"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Stopping.lean:364",
+   "what": "\"Two flow-matching outflows for the same policy\" omits that F_init (finite) and F_term are the same; false otherwise.",
+   "fix": "Name them.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Stopping.lean",
+     "lines": "364",
+     "old": "/-- Two flow-matching outflows for the same policy satisfy `F_out π + F_out' = F_out' π + F_out`. -/",
+     "new": "/-- Two flow-matching outflows for the same policy, `F_init` (finite) and `F_term` satisfy `F_out π + F_out' = F_out' π + F_out`. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:103",
+   "what": "\"two exact outflows << lambda-hat differ by c lambda-hat\" omits \"for the same policy, F_init and F_term\"; \"one has the least mass\" is among those.",
+   "fix": "Add it.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "103",
+     "old": "for such a lambda-hat, non-zero, two exact outflows << lambda-hat differ by c lambda-hat, and one has the least mass iff",
+     "new": "for such a lambda-hat, non-zero, two exact outflows << lambda-hat for the same policy, F_init and F_term differ by c lambda-hat, and one has the least mass among them iff"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0067:7",
+   "what": "The entry is titled \"equality under ergodicity\" and never gives the other hypotheses, each of which the file shows is needed.",
+   "fix": "Add them.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0067-quant-stopping.md",
+     "lines": "7",
+     "old": "and its audit (AUDIT-1 minor).",
+     "new": "and its audit (AUDIT-1 minor). Equality, D = 0, needs λ̂ finite, invariant and ergodic with F_term ≪ λ̂ and F_out ≪ λ̂; ergodicity and the two ≪ are each needed (StoppingBool)."
+    }
+   ]
+  }
+ ]
+}

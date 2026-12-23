@@ -64,7 +64,7 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0055](entries/0055-certificates-sides.md) | pattern | Certificates and the side each bounds; the decidable LDLᵀ checkers; ‖P₀‖ ≥ 7/8 for the minimal four moves |
 | [0056](entries/0056-norm-gap-from-one-sided.md) | pattern | Norm gap on S² from one-sided BG at SU(2) via the difference family; cited Props, [S]/[D] tiers |
 | [0057](entries/0057-dense-rotations-niven.md) | pattern | Density in SO(3) from quarter turns and a non-integral trace; the R6 and R3 families |
-| [0058](entries/0058-burger-torus-constants.md) | pattern | Explicit T² gaps: (3−2√2)/8 for Burger families, 23/2640 for {S^±1, T^±1}, every translation |
+| [0058](entries/0058-burger-torus-constants.md) | pattern | Explicit T² gaps: (3−2√2)/8 for Burger families, 23/2640 for {S^±1, T^±1}, every translation (superseded: 1807/94400, entry 0082) |
 | [0059](entries/0059-sphere-tests-qsqrt2.md) | pattern | Exact ℚ(√2) arithmetic, rotations checked in SO(3), certified lower bounds on ‖P₀‖ on S² |
 | [0060](entries/0060-estimator-torus.md) | pattern | The executable torus estimator: decide +kernel certificates, Burger sum form, power words for {S, T}, rational shifts |
 | [0061](entries/0061-alpha-invariance.md) | pattern | State-dependent weights: S_α, L_α, F2 (λ invariant iff S_α = 1 a.e.), iterates without invariance, the AlphaCycle3 witness |
@@ -95,3 +95,4 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0086](entries/0086-sg-torus-dim.md) | pattern | Gaps on T^d from planar blocks covering the coordinates: 1 - (1 - c)/ceil(d/2), no property (T) |
 | [0087](entries/0087-quant-exact-generic.md) | pattern | One source without exact outflow for countably many translations: Baire on the sources, a dense G_delta that may be null |
 | [0088](entries/0088-alpha-density-tails.md) | pattern | Moments of the invariant density for state-dependent weights: odds contraction and reverse Hoelder, informative near uniform |
+| [0089](entries/0089-quant-sharp-constants.md) | pattern | The worked constants on T^2 at the sharp gaps 1807/94400 and (3 - 2 sqrt 2)/4, old and new |

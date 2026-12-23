@@ -6,7 +6,7 @@ import EGF.SpectralGap.BurgerTorus
 import EGF.Quant.Universality
 
 /-!
-# The sampler's length, exactly: flow matching is the conservation law of the stopping rule, the expected number of visits is the flow, and truncating at `t` costs at most `𝔼(τ)/(t + 1)`
+# The sampler's length, exactly: flow matching is the conservation law of the stopping rule, under ergodicity the expected number of visits is the flow over `F_init(𝒮)`, and truncating at `t` costs at most `𝔼(τ)/(t + 1)`
 
 `theo:sampling_theorem` — `main.tex:179` (`𝔼(τ)` at `main.tex:187`; v2 at `c48e1dd`, l.196)
 
@@ -20,8 +20,8 @@ SCOPE. The two assembly theorems `sampling_theorem_exact` and
 
 > If the flow-matching constraint $\Finit + \Foutstar\ForwardPolicyStar = \Fterm + \Foutstar$
 > is satisfied then $\Finit(\Statespace)=\Fterm(\Statespace)$ and:
-> $\mathbb E(\tau)\leq \frac{\Foutstar(\Statespace)}{\Finit(\Statespace)}+1,\quad
-> \underline s_\tau \sim \Fterm.$ (`main.tex:182–188`)
+> $\mathbb E(\tau)\leq \frac{\Foutstar(\Statespace)}{\Finit(\Statespace)}+1,\quad \quad
+> \underline s_\tau \sim \Fterm.$ (`main.tex:180–188`)
 
 > Assume that $\Finit\neq 0$ and consider the sample $s_\tau$ of the generative flow Markov chain
 > from $\Finit$ to $\Ftermhat$ then:
@@ -39,7 +39,7 @@ of the flow the sampler never traverses (`untraversed`), `λ̂` a finite invaria
 | `GenerativeFlow.step_sum`, `GenerativeFlow.occupation_eq_add_step` | (1) `Q = μ₀ + (cont · Q) π`, as measures |
 | `occupation_le_smul_stopBase`, `untraversed`, `occupation_add_untraversed`, `step_untraversed`, `ae_stop_untraversed`, `ae_cont_untraversed`, `bind_untraversed` | (2) `Q ≤ H`, `Q + D = H`, `D` is fixed by the step, never stops, and is `π`-invariant |
 | `exists_eq_smul_of_bind_eq_of_isKernelErgodic` | (3) a finite invariant `D ≪ λ̂` is `c λ̂` |
-| `expectedTau_add_untraversed`, `untraversed_eq_zero_of_isKernelErgodic`, `occupation_eq_of_isKernelErgodic`, `expectedTau_eq_of_isKernelErgodic`, `lintegral_stopTime_eq_of_isKernelErgodic`, `lintegral_visits`, `lintegral_visits_eq_of_isKernelErgodic`, `sampling_theorem_exact`, `sampling_theorem_ergodic` | (4) `𝔼(τ) + D(𝒮) = F_out(𝒮)/F_init(𝒮) + 1` always; under ergodicity `D = 0`, so `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1` and the expected visits are `(F_term + F_out)/F_init(𝒮)` |
+| `expectedTau_add_untraversed`, `untraversed_eq_zero_of_isKernelErgodic`, `occupation_eq_of_isKernelErgodic`, `expectedTau_eq_of_isKernelErgodic`, `lintegral_stopTime_eq_of_isKernelErgodic`, `lintegral_visits`, `lintegral_visits_eq_of_isKernelErgodic`, `sampling_theorem_exact`, `sampling_theorem_ergodic` | (4) `𝔼(τ) + D(𝒮) = F_out(𝒮)/F_init(𝒮) + 1` always; when `λ̂` is finite, invariant, ergodic and `F_term, F_out ≪ λ̂`, `D = 0`, so `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1` and the expected visits are `(F_term + F_out)/F_init(𝒮)` |
 | `StoppingBool.*` | (5) each of ergodicity, `F_out ≪ λ̂`, `F_term ≪ λ̂` is needed: one flow on `Bool` (`π = id`, `F_init = F_term = δ_true`, `F_out = δ_false`, `𝔼(τ) = 1 < 2`), three `λ̂` (`ergodicity_needed`, `outflow_ac_needed`, `fterm_ac_needed`) |
 | `IsEGFErgodic.lintegral_stopTime_eq`, `minimalMoves_lintegral_stopTime_eq`, `StoppingTorus.*` | (6) EGF instances: positive weights and a finite invariant `λ̂ ~ λ`; the minimal four moves on `𝕋²`, every translation, no cited Prop; a flow with `𝔼(τ) = 2` (`StoppingTorus.lintegral_stopTime_eq_two`) |
 | `bind_add_eq_of_isFlowMatching`, `outflow_eq_add_smul_of_isFlowMatching`, `outflow_univ_le_iff_essInf_eq_zero`, `div_add_one_le_div_add_one_iff`, `expectedTau_le_iff_essInf_eq_zero` | (7) two exact outflows differ by `c λ̂`, `c ∈ ℝ≥0`; least mass (least `𝔼(τ)`) iff `ess inf dF_out/dλ̂ = 0` |
@@ -49,7 +49,7 @@ of the flow the sampler never traverses (`untraversed`), `λ̂` a finite invaria
 
 | paper / roadmap | here |
 |---|---|
-| `F_init`, `F_term` unnormalized, `F_term ≠ 0`, flow matching (`:182–186`) | ✓ carried; finite measures on any measurable space |
+| `F_init`, `F_term` unnormalized, `F_term ≠ 0`, flow matching (`:180–185`) | ✓ carried; finite measures on any measurable space |
 | (4) the identity (no paper statement; SYNTHESIS `[D]`) | ⚠ added, each named: `λ̂` finite, `λ̂π = λ̂`, `IsKernelErgodic π λ̂`, `F_term ≪ λ̂`, `F_out ≪ λ̂`; each needed (`StoppingBool`) |
 | (7) (no paper statement) | ⚠ added: `λ̂` finite, invariant, ergodic, `λ̂ ≠ 0`, outflows `≪ λ̂` |
 | (6) EGF form (no paper statement) | ⚠ added: positive weights, `λ̂` finite, `λ̂π = λ̂`, `λ̂ ≪ λ ≪ λ̂`, `F_term, F_out ≪ λ`; on `𝕋²` only `F_term, F_out ≪ λ` |
@@ -60,7 +60,7 @@ of the flow the sampler never traverses (`untraversed`), `λ̂` a finite invaria
 
 Neither label is marked: both are certified in `EGF/Sampling.lean`. This file proves
 strengthenings: (4) the bound of `main.tex:187` is the identity `𝔼(τ) + D(𝒮) = F_out(𝒮)/F_init(𝒮) + 1`
-with an explicit defect `D`, an equality under ergodicity; (8) the printed theorems for the sampler
+with an explicit defect `D`, an equality under (4)'s hypotheses on `λ̂`; (8) the printed theorems for the sampler
 stopped at `min(τ, t)`. No printed statement is shown wrong (no corrections entry, DEC-303). No tail
 for `τ` beyond Markov's inequality (SYNTHESIS "What the literature does not settle" 3). Nothing is
 ported from GFNBounds.
@@ -207,7 +207,7 @@ theorem bind_untraversed (hterm : Fterm ≠ 0) (hFM : F.IsFlowMatching Finit Fte
   have hc : F.cont Fterm =ᵐ[F.untraversed Finit Fterm] 1 := F.ae_cont_untraversed Finit Fterm hterm hFM
   rwa [step, withDensity_congr_ae hc, withDensity_one] at h
 
-/-! ## (4) The identity -/
+/-! ## (4) The identity; `D = 0` when `λ̂` is finite, invariant and ergodic with `F_term, F_out ≪ λ̂` -/
 
 /-- **(4) Theorem 2.1's bound with its exact defect**: `𝔼(τ) + D(𝒮) = F_out(𝒮)/F_init(𝒮) + 1`. -/
 theorem expectedTau_add_untraversed (hterm : Fterm ≠ 0) (hFM : F.IsFlowMatching Finit Fterm) :
@@ -220,7 +220,7 @@ theorem expectedTau_add_untraversed (hterm : Fterm ≠ 0) (hFM : F.IsFlowMatchin
     Measure.smul_apply, smul_eq_mul, stopBase, Measure.add_apply, ← F.mass_eq Finit Fterm hFM,
     mul_add, ENNReal.inv_mul_cancel hZ hZt, div_eq_mul_inv, mul_comm, add_comm]
 
-/-- **(4)** Under ergodicity the untraversed part vanishes. -/
+/-- **(4)** For `λ̂` finite, invariant, ergodic and `F_term, F_out ≪ λ̂`, the untraversed part vanishes. -/
 theorem untraversed_eq_zero_of_isKernelErgodic (hterm : Fterm ≠ 0)
     (hFM : F.IsFlowMatching Finit Fterm) {lamHat : Measure S} [IsFiniteMeasure lamHat]
     (hinv : lamHat.bind F.policy = lamHat) (herg : IsKernelErgodic F.policy lamHat)
@@ -243,7 +243,7 @@ theorem untraversed_eq_zero_of_isKernelErgodic (hterm : Fterm ≠ 0)
   rw [withDensity_congr_ae hstopG, withDensity_zero] at this
   exact hterm this.symm
 
-/-- **(4) The expected visits are the flow**: `Q = (F_term + F_out)/F_init(𝒮)`. -/
+/-- **(4) The expected visits are the flow**, under the same hypotheses on `λ̂`: `Q = (F_term + F_out)/F_init(𝒮)`. -/
 theorem occupation_eq_of_isKernelErgodic (hterm : Fterm ≠ 0)
     (hFM : F.IsFlowMatching Finit Fterm) {lamHat : Measure S} [IsFiniteMeasure lamHat]
     (hinv : lamHat.bind F.policy = lamHat) (herg : IsKernelErgodic F.policy lamHat)
@@ -253,7 +253,7 @@ theorem occupation_eq_of_isKernelErgodic (hterm : Fterm ≠ 0)
   rwa [F.untraversed_eq_zero_of_isKernelErgodic Finit Fterm hterm hFM hinv herg hterm_ac hout_ac,
     add_zero] at h
 
-/-- **(4) The identity**: `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1`, on the marginals. -/
+/-- **(4) The identity**, under the same hypotheses on `λ̂`: `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1`, on the marginals. -/
 theorem expectedTau_eq_of_isKernelErgodic (hterm : Fterm ≠ 0)
     (hFM : F.IsFlowMatching Finit Fterm) {lamHat : Measure S} [IsFiniteMeasure lamHat]
     (hinv : lamHat.bind F.policy = lamHat) (herg : IsKernelErgodic F.policy lamHat)
@@ -263,7 +263,7 @@ theorem expectedTau_eq_of_isKernelErgodic (hterm : Fterm ≠ 0)
   rwa [F.untraversed_eq_zero_of_isKernelErgodic Finit Fterm hterm hFM hinv herg hterm_ac hout_ac,
     Measure.coe_zero, Pi.zero_apply, add_zero] at h
 
-/-- **(4) The identity on the path space**: `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1`. -/
+/-- **(4) The identity on the path space**, under the same hypotheses on `λ̂`: `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1`. -/
 theorem lintegral_stopTime_eq_of_isKernelErgodic [IsFiniteMeasure Finit] (hterm : Fterm ≠ 0)
     (hFM : F.IsFlowMatching Finit Fterm) {lamHat : Measure S} [IsFiniteMeasure lamHat]
     (hinv : lamHat.bind F.policy = lamHat) (herg : IsKernelErgodic F.policy lamHat)
@@ -299,7 +299,7 @@ theorem lintegral_visits [IsFiniteMeasure Finit] (hinit : Finit ≠ 0) {A : Set 
     rw [ENat.lt_add_one_iff' (ENat.coe_ne_top n)]
   rw [e, F.pathLaw_le_stopIndex Finit Fterm hinit n hA]
 
-/-- **(4) The expected visits on the path space are the flow**:
+/-- **(4) The expected visits on the path space are the flow**, under the same hypotheses on `λ̂`:
 `𝔼 #{1 ≤ t ≤ τ : s_t ∈ A} = (F_term(A) + F_out(A))/F_init(𝒮)`. -/
 theorem lintegral_visits_eq_of_isKernelErgodic [IsFiniteMeasure Finit] [IsFiniteMeasure Fterm]
     (hterm : Fterm ≠ 0) (hFM : F.IsFlowMatching Finit Fterm) {lamHat : Measure S}
@@ -319,7 +319,7 @@ end GenerativeFlow
 
 /-! ## (4) The assembly theorems -/
 
-/-- **Theorem 2.1 with its exact defect** (`main.tex:182–188`, verbatim through
+/-- **Theorem 2.1 with its exact defect** (`main.tex:180–188`, verbatim through
 `EGF.sampling_theorem`, no added hypothesis): besides the printed conclusions,
 `𝔼(τ) + D(𝒮) = F_out(𝒮)/F_init(𝒮) + 1` on the path space, `D` the untraversed part. -/
 theorem sampling_theorem_exact (F : GenerativeFlow S) {Finit Fterm : Measure S}
@@ -337,7 +337,7 @@ theorem sampling_theorem_exact (F : GenerativeFlow S) {Finit Fterm : Measure S}
   rw [F.lintegral_stopTime Finit Fterm hinit]
   exact F.expectedTau_add_untraversed Finit Fterm hterm hFM
 
-/-- **Theorem 2.1 as an identity under ergodicity** (`main.tex:182–188`, verbatim through
+/-- **Theorem 2.1 as an identity under ergodicity** (`main.tex:180–188`, verbatim through
 `EGF.sampling_theorem`, with the named hypotheses of (4)): `𝔼(τ) = F_out(𝒮)/F_init(𝒮) + 1` and the
 expected number of visits to every measurable `A` is `(F_term(A) + F_out(A))/F_init(𝒮)`. -/
 theorem sampling_theorem_ergodic (F : GenerativeFlow S) {Finit Fterm : Measure S}
@@ -361,7 +361,7 @@ theorem sampling_theorem_ergodic (F : GenerativeFlow S) {Finit Fterm : Measure S
 
 /-! ## (7) Exit frequencies: exact outflows are unique up to a multiple of `λ̂` -/
 
-/-- Two flow-matching outflows for the same policy satisfy `F_out π + F_out' = F_out' π + F_out`. -/
+/-- Two flow-matching outflows for the same policy, `F_init` (finite) and `F_term` satisfy `F_out π + F_out' = F_out' π + F_out`. -/
 theorem bind_add_eq_of_isFlowMatching (π : Kernel S S) [IsMarkovKernel π]
     {Fout Fout' Finit Fterm : Measure S} [IsFiniteMeasure Finit]
     (h : IsFlowMatching π Fout Finit Fterm) (h' : IsFlowMatching π Fout' Finit Fterm) :
@@ -877,7 +877,7 @@ theorem tvDist_truncatedSample_le (μ : Measure (ℕ → S × Bool)) [IsFiniteMe
     fun ω hω => truncatedSample_eq_sampledState ?_
   simpa using hω
 
-/-- **Theorem 2.1 for the truncated sampler** (`main.tex:182–188`, verbatim through
+/-- **Theorem 2.1 for the truncated sampler** (`main.tex:180–188`, verbatim through
 `EGF.sampling_theorem`): under flow matching, besides the printed conclusions, for every `t`
 `P(τ > t) ≤ (F_out(𝒮)/F_init(𝒮) + 1)/(t + 1)` and the sampler stopped at `min(τ, t)` returns a
 state whose law is within that much of `F_term/F_term(𝒮)` in total variation. -/

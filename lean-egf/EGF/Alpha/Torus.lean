@@ -42,7 +42,9 @@ Target `T-egf-alpha-torus` (DEC-305 (1); SYNTHESIS "Q5–Q8", "The 𝕋² instan
 
 **Class 3 is small**: `23/2640 ≈ 0.0087` bounds the *sum* of the four deviations; equal ones are
 below `0.0022`, i.e. each weight within `0.9 %` of `1/4`. In class 1, `a ≤ 1/4`: the norm bound is
-never below `1 − 23/2640 ≈ 0.991`.
+never below `1 − 23/2640 ≈ 0.991`. At the gap `1807/94400 ≈ 0.0191` (`EGF.Quant.SharpConstants`:
+`minimalMoves_alpha_gaps_sharp`, `exists_nonconstant_nearUniform_sharp`) class 3 is
+`δ < 1807/94400`, and logits `|sᵢ| ≤ 1/107` suffice.
 
 ## Hypothesis checklist
 

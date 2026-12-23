@@ -34,10 +34,10 @@ paper.
 | `normGap_iff_of_isSelfAdjoint`, `norm_pow_of_isSelfAdjoint`, `hasPowContraction_iff_hasNormGap_of_isSelfAdjoint`, `hasNormGap_iff_of_isSelfAdjoint`, `…_markovOp₀_…_of_symm` | (1) B4, self-adjoint `T` over `ℝ` or `ℂ`: N2 ⇔ N1 plus a bottom bound, `‖Tⁿ‖ = ‖T‖ⁿ`, N2 ⇔ N3 ⇔ Gelfand radius `< 1`; symmetric families |
 | `adjoint_markovOp_comp_self`, `normGap_markovOp₀_iff`, `norm_markovOp₀_sq`, `gap_markovOp₀_difference_bounds`, `normGap_markovOp₀_iff_differences` | (2) B5: `P*P` is the Markov operator of `{Φᵢ ∘ Φⱼ⁻¹}` with weights `αᵢαⱼ`; `‖P₀‖ ≤ c` ⇔ its one-sided gap `c²`; `g ≤ g' ≤ 2g` |
 | `markovOp_wordWeights`, `powContraction_markovOp₀_iff`, `isSummablyL2Mixing_of_oneSidedGap_differenceWord` | (2) B5: `Pᵐ` is the Markov operator of the words; N3 ⇔ N1 of their difference family, a certificate of summable mixing |
-| `OneSidedGap.singularValueGap`, `SingularValueGap.oneSidedGap`, `singularValueGap_of_additiveReversibilization` | (4) N1 ⇒ N4 with `γ ≥ 1 − c`; N4 ⇒ N1 for contractions; Chatterjee's `γ ≥ γ_A` |
+| `OneSidedGap.singularValueGap`, `SingularValueGap.oneSidedGap`, `singularValueGap_of_additiveReversibilization` | (4) N1 ⇒ N4 with `γ ≥ 1 − c`; N4 ⇒ N1 for contractions; `γ ≥ γ_A`, sharpening Chatterjee's `γ ≥ γ_A/2` |
 | `norm_cesaro_le`, `norm_cesaro_markovOp₀_le`, `norm_cesaro_markovOp_sub_const_le`, `OneSidedGap.exists_inverse_one_sub`, `OneSidedGap.existsUnique_poisson`, `isCoercive_one_sub` | (3) B7: N1 ⇒ `‖(1/n)∑_{k<n} Pᵏ‖ ≤ 2/(n(1 − c))`; `I − P` invertible, `‖(I − P)⁻¹‖ ≤ 1/(1 − c)` |
-| `integral_cesaro_transfer_sq_le`, `hasOneSidedSpectralGap_iff_hasNoAlmostInvariantVectors` | any Markov `π`, `λπ = λ`: `:271` with the rate `2/(nγ)` for `φπᵏ`; the two one-sided forms of `:273` agree |
-| `OneSidedGap.normGap_lazyOp`, `lazyOp_markovOp₀_fin`, `isSummablyL2Mixing_lazy_of_oneSidedGap`, `…_of_hasBGSpectralGap` | (3) the lazy chain `(I + P)/2` has N2 `√((1 + c)/2)`; it is the EGF kernel with the identity added, summably mixing |
+| `integral_cesaro_transfer_sq_le`, `hasOneSidedSpectralGap_iff_hasNoAlmostInvariantVectors` | any Markov `π`, `λ` finite, `λπ = λ`: under a one-sided gap `γ`, `:271` with the rate `2/(nγ)` for `φπᵏ`; the two one-sided forms of `:273` agree |
+| `OneSidedGap.normGap_lazyOp`, `lazyOp_markovOp₀_fin`, `isSummablyL2Mixing_lazy_of_oneSidedGap`, `…_of_hasBGSpectralGap` | (3) under N1 with constant `c < 1`, the lazy chain `(I + P)/2` has N2 `√((1 + c)/2)`; it is the EGF kernel with the identity added, summably mixing |
 
 ## Hypothesis checklist
 
@@ -55,9 +55,9 @@ paper.
 No `sorry`. `def:summably_mixing` is not marked. **Weights.** Every statement on `markovOp` or
 `markovOp₀` covers constant weights only (a Koopman average); position-dependent weights `αⁱ(s)`
 are covered only by the statements on Bridges' `transferOp₀` (any Markov kernel leaving the
-finite `λ` invariant): `norm_transferOp₀_le_one`, `integral_cesaro_transfer_sq_le`,
+finite `λ` invariant): `norm_transferOp₀_le_one`, `integral_cesaro_transfer_sq_le`, `…exists_cesaro_rate`,
 `hasOneSidedSpectralGap_iff_hasNoAlmostInvariantVectors`, `…hasNormGap_lazyOp_transferOp₀`,
-`exists_poisson_transferOp₀`. The abstract statements on an operator `T` hold for any `T`. The
+`exists_poisson_transferOp₀`. The abstract statements hold for any operator `T` meeting the hypotheses each one names. The
 difference family needs invertible moves (`P*` is a Markov operator of maps only then); the word
 family does not. The roadmap's B4 iff omits `0 ≤ c` and is false on the zero space
 (`RoadmapNormGapIff`, `not_roadmapNormGapIff`); both corrected forms are proved. The lazy kernel `(δ + π)/2` of a
@@ -670,7 +670,7 @@ theorem markovOp₀_wordEquiv (α : ι → ℝ) {e : ι → X ≃ᵐ X}
 
 /-- **B5, the certificate format of C-30's notion for non-symmetric families**: for `c ≥ 0`,
 `‖P₀ᵐ‖ ≤ c` iff the difference family of the words of length `m` has the one-sided gap `c²` on `L²₀`
-(`lubetzky2017random`, `[V]`: a radius bound alone gives no finite-`n` rate, hence N3 as the
+(`lubetzky2017random`, `[P]` in the note: a radius bound alone gives no finite-`n` rate, hence N3 as the
 certificate). Constant weights (any sign), invertible moves. -/
 theorem powContraction_markovOp₀_iff (α : ι → ℝ) {e : ι → X ≃ᵐ X}
     (he : ∀ i, MeasurePreserving (e i) μ μ) (m : ℕ) {c : ℝ} (hc : 0 ≤ c) :
@@ -714,7 +714,7 @@ section Cesaro
 
 variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **(4) N1 ⇒ N4**: `Re⟨Tx, x⟩ ≤ c‖x‖²` gives `‖Tx − x‖ ≥ (1 − c)‖x‖` (Chatterjee's `γ ≥ 1 − c`).
+/-- **(4) N1 ⇒ N4**: `Re⟨Tx, x⟩ ≤ c‖x‖²` gives `‖Tx − x‖ ≥ (1 − c)‖x‖` (`γ ≥ 1 − c` for Chatterjee's gap `γ`).
 Any operator; no contraction needed. -/
 theorem OneSidedGap.singularValueGap {T : E →L[𝕜] E} {c : ℝ} (h : OneSidedGap T c) :
     SingularValueGap T (1 - c) := by
@@ -800,7 +800,7 @@ theorem norm_sum_pow_le {T : E →L[𝕜] E} {c : ℝ} (h : OneSidedGap T c) (hc
 
 /-- **B7, the Cesàro rate under N1** (`chatterjee2025spectral` Lemma 3.1, `[V]`, in the EGF
 normalisation): `‖(1/n)∑_{k<n} Tᵏ‖ ≤ 2/(n(1 − c))` for a contraction with a one-sided gap `c < 1`
-(`n = 0` included, both sides `0`). Any operator. -/
+(`n = 0` included, both sides `0`). No self-adjointness. -/
 theorem norm_cesaro_le {T : E →L[𝕜] E} {c : ℝ} (h : OneSidedGap T c) (hc : c < 1)
     (hT : ‖T‖ ≤ 1) (n : ℕ) :
     ‖(n : 𝕜)⁻¹ • ∑ k ∈ Finset.range n, T ^ k‖ ≤ 2 / (n * (1 - c)) := by
@@ -816,7 +816,7 @@ theorem norm_cesaro_le {T : E →L[𝕜] E} {c : ℝ} (h : OneSidedGap T c) (hc 
 /-- **B7 in Mathlib's vocabulary**: `‖birkhoffAverage 𝕜 T id n x‖ ≤ 2‖x‖/(n(1 − c))`, the
 quantitative counterpart of `ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection`
 (Mathlib `MeanErgodic.lean`), which `EGF.Markov.tendsto_birkhoffAverage_densityActionL2` uses
-(C-39's route). Any operator. -/
+(C-39's route). `T` a contraction with a one-sided gap `c < 1`; no self-adjointness. -/
 theorem norm_birkhoffAverage_le {T : E →L[𝕜] E} {c : ℝ} (h : OneSidedGap T c) (hc : c < 1)
     (hT : ‖T‖ ≤ 1) (n : ℕ) (x : E) :
     ‖birkhoffAverage 𝕜 T _root_.id n x‖ ≤ 2 * ‖x‖ / (n * (1 - c)) := by
@@ -890,7 +890,7 @@ theorem sum_pow_eq_mul_inverse {T R : E →L[𝕜] E} (hR : (1 - T) * R = 1) (n 
     _ = (1 - T ^ n) * R := by rw [geom_sum_mul_neg]
 
 /-- **The Poisson equation** (`chatterjee2025spectral` Lemma 3.1's `Lf = g − µg`, `[V]`): under a
-one-sided gap `c < 1`, `f − Tf = g` has a unique solution, and `‖f‖ ≤ ‖g‖/(1 − c)`. Any operator. -/
+one-sided gap `c < 1`, `f − Tf = g` has exactly one solution with `‖f‖ ≤ ‖g‖/(1 − c)` (and no other: `R(I − T) = I` in `OneSidedGap.exists_inverse_one_sub`). Any operator. -/
 theorem OneSidedGap.existsUnique_poisson [CompleteSpace E] {T : E →L[𝕜] E} {c : ℝ}
     (h : OneSidedGap T c) (hc : c < 1) (g : E) :
     ∃! f : E, f - T f = g ∧ ‖f‖ ≤ ‖g‖ / (1 - c) := by

@@ -1,0 +1,114 @@
+{
+ "target": "T-egf-sg-burger-torus",
+ "dispatched_by": "T-egf-reaudit-constants",
+ "auditor_round": 2,
+ "file": "lean-egf/EGF/SpectralGap/BurgerTorus.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file, as disclosed; no declaration is claimed as its anchor."
+  }
+ ],
+ "build": {
+  "ok": null,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "No lake build, as dispatched. #print axioms on the principal theorems, in a temporary directory: propext, Classical.choice, Quot.sound only."
+ },
+ "previous_audit": "AUDIT-1's three findings are fixed (notions listed under Paper-facing, HasOneSidedSpectralGap, SpectralRadiusLt and HasPowContraction added; the αⁱ row qualified; the REPORT records instances_l818 and a decls_note).",
+ "statements": "Constants recomputed. Burger: s = 2 + √2 gives ∑εᵢ² ≥ (3 − 2√2)‖f‖², gap (3 − 2√2)/8, κ = (√2 − 1)/2. Minimal moves: F ≤ 2D_T + 2D_{T⁻¹} + E_S + E_{S⁻¹} with s = 55/13, 7 gives (161/385)F ≤ 6∑ε², i.e. 23/330, gap 23/2640, κ ≥ 1/8 (23/1320 > 1/64). Word route: 1/24. Words: w(3 − 2√2)/(8L²). No wrong theorem. Instance of the word certificate: minimalBurgerWord, L = 3, w = 1/4, burgerPairing (typechecked).",
+ "references": "Line references into the file from lean-egf/EGF and roadmap.toml checked: right again only after finding 1's edit, which removes one line.",
+ "edits_checked": "Each old string occurs once; applied to a copy, the comment-stripped Lean is unchanged and the toml and json parse. The edited files were not compiled.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/BurgerTorus.lean:67-77",
+   "what": "SCOPE is stale after GabberGalilTorus: it names sharper constants for the minimal moves and the unit shears only, while for |m m'| ≥ 4 (Sanov's shears by 2, the file's own example) the gap is 1 − √3/2 ≈ 0.134 against (3 − 2√2)/8 ≈ 0.021 (EGF.burgerMoves_normGap_sqrt_three); and it sends upper bounds to Certificates alone, while GabberGalilTorus and FourMovesSharp prove exact norms at b = 0. \"v2 l.785\" has no commit: it is l.785 at 166f242 (l.806 at dd23fb9). The passage is one line shorter in the edit ON PURPOSE: b418bec8 added one line here, and every reference \"BurgerTorus.lean:N\" of roadmap.toml is since off by one; the edit makes them right again. No Lean file cites a line of BurgerTorus.",
+   "fix": "Replace the passage; do not pad it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/BurgerTorus.lean",
+     "lines": [
+      67,
+      77
+     ],
+     "old": "The constants are what the method proves, not the gaps' values. Sharper for the minimal moves and the\nunit shears: `EGF.SpectralGap.FourMovesSharp` (`1807/94400`, `(3 − 2√2)/4`). The roadmap's `1/512`, `1/4608`\nand the addendum's `1/128`, `1/512` hold and are weaker (`_planned`); `3 − 2√2` (parameter\n`s = 2 + √2`) is the best the sum form with the quadratic Claim 2 gives (equality at\n`ν(A ∪ B) = ν(C ∪ D)`, `εᵢ = (√2 − 1)‖f‖/2`: a remark, not formalized); upper bounds on the gaps\nare B13's (`EGF.SpectralGap.Certificates`), not here. Readings: Shalom's \"moved by\" is the loss\n`ν(Y) − ν(gY)` (the sum form uses losses only); `ν_f(gY)` is the mass of the image\n`{g k | k ∈ Y}`. The word linear part follows\n`U_Φ U_Ψ = U_{Ψ∘Φ}`: `burgerWordLinear A [j₁, …, jₙ] = A_{jₙ} ⋯ A_{j₁}`. Nothing ported from\nGFNBounds. Summable `L²`-mixing with an explicit rate for every translation would strengthen v2\nl.785; not a corrections entry (DEC-141 covers corrections, not strengthenings): a question.",
+     "new": "The constants are what the method proves, not the gaps' values. Sharper, at every translation:\n`EGF.SpectralGap.FourMovesSharp` (minimal moves `1807/94400`, unit shears `(3 − 2√2)/4`) and\n`EGF.SpectralGap.GabberGalilTorus` (`|m m'| ≥ 4`: `1 − √3/2`). The roadmap's `1/512`, `1/4608` and the\naddendum's `1/128`, `1/512` hold and are weaker (`_planned`); `3 − 2√2` (`s = 2 + √2`) is the best the\nsum form with the quadratic Claim 2 gives (equality at `ν(A ∪ B) = ν(C ∪ D)`, `εᵢ = (√2 − 1)‖f‖/2`: a\nremark, not formalized); upper bounds on the gaps, at `b = 0`, are in those two modules and in\n`EGF.SpectralGap.Certificates` (B13). Readings: Shalom's \"moved by\" is the loss `ν(Y) − ν(gY)`;\n`ν_f(gY)` is the mass of `{g k | k ∈ Y}`; `burgerWordLinear A [j₁, …, jₙ] = A_{jₙ} ⋯ A_{j₁}`, as\n`U_Φ U_Ψ = U_{Ψ∘Φ}`. Nothing ported from GFNBounds. An explicit mixing rate at every translation would\nstrengthen v2 l.785 (at 166f242); not a correction (DEC-141), a question."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/BurgerTorus.lean:1031",
+   "what": "\"∑ⱼ εⱼ² ≥ 0.0697‖f‖²\": 23/330 = 0.069696…, so the decimal is rounded the wrong way for a lower bound.",
+   "fix": "0.0696.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/BurgerTorus.lean",
+     "lines": [
+      1031,
+      1031
+     ],
+     "old": "(`∑ⱼ εⱼ² ≥ 0.0697‖f‖²`)",
+     "new": "(`∑ⱼ εⱼ² ≥ 0.0696‖f‖²`)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SpectralGap/BurgerTorus.lean:49-50",
+   "what": "\"Not stated: HasNoAlmostInvariantVectors\" leaves it open; it follows in one step from the bundle.",
+   "fix": "Say so.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/BurgerTorus.lean",
+     "lines": [
+      49,
+      50
+     ],
+     "old": "Not stated:\n  `HasNoAlmostInvariantVectors`.",
+     "new": "Not stated:\n  `HasNoAlmostInvariantVectors`, equivalent to `HasOneSidedSpectralGap` here (Relations)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0058-burger-torus-constants.md:7",
+   "what": "Same staleness: the shears with |m m'| ≥ 4 are not marked superseded.",
+   "fix": "Add the bound.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0058-burger-torus-constants.md",
+     "lines": [
+      7,
+      7
+     ],
+     "old": "the unit shears have norm exactly (1 + 2√2)/4 at zero translations;",
+     "new": "the unit shears have norm exactly (1 + 2√2)/4 at zero translations; the shears with |m m'| ≥ 4 have norm ≤ √3/2 for every translation, EGF.burgerMoves_normGap_sqrt_three;"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:61",
+   "what": "No sentence of the curation names this file: 23/2640 is quoted \"before\" with no source.",
+   "fix": "Name the anchor.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      61,
+      61
+     ],
+     "old": "against 23/2640 before; at zero",
+     "new": "against 23/2640 before (EGF.minimalMoves_normGap, EGF/SpectralGap/BurgerTorus.lean); at zero"
+    }
+   ]
+  }
+ ]
+}

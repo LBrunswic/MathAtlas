@@ -76,7 +76,9 @@ ported from GFNBounds. **`𝕋²`**: no named `Prop`. The numbers are upper boun
 contractions, not the samplers' true lengths. `𝔼τ` is bounded by `6521 + 1/200`, not `6521`:
 the mass of `δF_init`, at most `ε/2`, adds to the length. `T + 1 = 652` is the least count the bound certifies
 (`worked_count_minimalMoves`); the formula through `log(1/c) ≥ 1 − c` gives `655`
-(`ceil_minimalMoves`); `t_max ≥ 652 100` suffices (planned: `≈ 6.53·10⁵`). **`S²`**: every
+(`ceil_minimalMoves`); `t_max ≥ 652 100` suffices (planned: `≈ 6.53·10⁵`). Sharper since, on the
+same data, in `EGF.Quant.SharpConstants`: ST4 `K = 94400/1807`, 296 terms, `𝔼τ ≤ 2961 + 1/200`;
+TU4 `K = 4(3 + 2√2)`, 131 terms, `𝔼τ ≤ 1311 + 1/200`. **`S²`**: every
 statement carries a gap or a named `Prop` as a hypothesis; the `Prop`s give `∃ C` with no number;
 the library proves no unconditional gap for any of these families. `λ = sphereProb n`, the uniform probability; the
 gap is stated for `sphereVolume n`, as in the library (`powContraction_transferOp₀_smul`). R6's

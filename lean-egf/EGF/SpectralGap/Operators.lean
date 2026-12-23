@@ -35,20 +35,20 @@ and C-79 on the sense of "spectral gap" and "spectral radius" in the remark.
 | `L2Zero`, `mem_L2Zero_iff`, `L2Zero_orthogonal` | `L²₀(μ; 𝕜)` (`𝕜 = ℝ` or `ℂ`), the orthogonal of the constants, is the mean-zero subspace; a Hilbert space |
 | `koopman`, `koopman_comp`, `koopman_pow`, `koopman₀` | `U_Φ f = f ∘ Φ`, an isometry, `U_Φ U_Ψ = U_{Ψ∘Φ}`; it preserves `L²₀` |
 | `adjoint_koopman`, `koopman_mem_unitary` | B2: for an invertible `Φ`, `U_Φ* = U_{Φ⁻¹}`; `U_Φ` is unitary |
-| `markovOp`, `markovOp₀`, `coeFn_markovOp`, `markovOp_const_of_sum_eq_one`, `norm_markovOp_le_one`, `isSelfAdjoint_markovOp₀` | B1–B2: `Pf = ∑ αᵢ f ∘ Φᵢ` fixes constants, contracts, preserves `L²₀`; self-adjoint for a symmetric family |
+| `markovOp`, `markovOp₀`, `coeFn_markovOp`, `markovOp_const_of_sum_eq_one`, `norm_markovOp_le_one`, `isSelfAdjoint_markovOp₀` | B1–B2: `Pf = ∑ αᵢ f ∘ Φᵢ` preserves `L²₀`; for `αᵢ ≥ 0`, `∑ αᵢ = 1` it fixes the constants and contracts; self-adjoint for a symmetric family |
 | `OneSidedGap`, `NormGap`, `PowContraction`, `SpectralRadiusLt`, `IsKazhdanPair`, `gelfandRadius` | N1, N2, N3, the Gelfand radius `< r`, N5 |
 | `NormGap.oneSidedGap`, `PowContraction.norm_pow_le`, `spectralRadiusLt_one_iff`, `spectralRadiusLt_one_iff_exists_norm_pow_le` | N2 ⇒ N1, N2 ⇒ N3; Gelfand radius `< 1` ⇔ some power contracts ⇔ `‖Tⁿ‖ ≤ Cρⁿ`, `ρ < 1` (B6) |
-| `re_inner_avgOp_eq`, `hasOneSidedGap_avgOp_iff`, `IsKazhdanPair.of_words` | B3: `Re⟨Px, x⟩ = ‖x‖² − ½∑αᵢ‖Uᵢx − x‖²`, so N1 ⇔ N5; word-length transfer `κ/L` |
-| `spectralRadius_le_gelfandRadius`, `spectralRadius_complex_eq_gelfandRadius`, `spectralRadiusLt_iff_spectralRadius_lt_of_isSelfAdjoint`, `spectralRadiusLt_iff_of_isSelfAdjoint` | over any field the spectral radius is at most the Gelfand radius; equal over `ℂ`, and for self-adjoint `T` over `ℝ` as over `ℂ` (where both are `‖T‖`) |
+| `re_inner_avgOp_eq`, `hasOneSidedGap_avgOp_iff`, `IsKazhdanPair.of_words` | B3, isometries `Uᵢ`, `∑ αᵢ = 1`: `Re⟨Px, x⟩ = ‖x‖² − ½∑αᵢ‖Uᵢx − x‖²`, so N1 ⇔ N5 when every `αᵢ > 0`; word-length transfer `κ/L` |
+| `spectralRadius_le_gelfandRadius`, `spectralRadius_complex_eq_gelfandRadius`, `spectralRadiusLt_iff_spectralRadius_lt_of_isSelfAdjoint`, `spectralRadiusLt_iff_of_isSelfAdjoint` | `E` complete: over any (nontrivially normed) field the spectral radius is at most the Gelfand radius; equal over `ℂ`, and for self-adjoint `T` over `ℝ` as over `ℂ` (where both are `‖T‖`) |
 | `spectralRadius_real_rotThird`, `gelfandRadius_rotThird`, `not_realSpectralRadiusCriterion` | C-79: real spectral radius `0`, Gelfand radius `1` |
 | `oneSidedGap_neg_one`, `not_oneSidedGapCriterion` | C-30 at operator level: a one-sided gap does not give a Gelfand radius `< 1` |
-| `oneSidedGap_adjoint_iff`, `normGap_adjoint_iff`, `powContraction_adjoint_iff`, `spectralRadiusLt_adjoint_iff` | every notion is the same for `T` and `T*` (the transfer operator of `:273` is the adjoint of `P`) |
+| `oneSidedGap_adjoint_iff`, `normGap_adjoint_iff`, `powContraction_adjoint_iff`, `spectralRadiusLt_adjoint_iff` | N1, N2, N3 and the Gelfand radius are the same for `T` and `T*` (the transfer operator of `:273` is the adjoint of `P`) |
 
 ## Hypothesis checklist
 
 | paper (`main.tex:273–274`, `:219`) | here |
 |---|---|
-| `π` "induces a Koopman operator `φ ↦ d((φλ)π)/dλ` on `L²`" | `markovOp`: `Pf(x) = ∑ αᵢ f(Φᵢ x) = ∫ f dπ(x)`, the Markov operator of `π(x) = ∑ αᵢ δ_{Φᵢ x}`; ⚠ restricted: constant weights (as `:818`, `:833`), `μ`-preserving `Φᵢ`; the paper's operator is its `L²`-adjoint (bridge: `T-egf-sg-bridges`), and every notion is adjoint-invariant (`spectralRadiusLt_adjoint_iff`, …) |
+| `π` "induces a Koopman operator `φ ↦ d((φλ)π)/dλ` on `L²`" | `markovOp`: `Pf(x) = ∑ αᵢ f(Φᵢ x) = ∫ f dπ(x)`, the Markov operator of `π(x) = ∑ αᵢ δ_{Φᵢ x}`; ⚠ restricted: constant weights (as `:818`, `:833`), `μ`-preserving `Φᵢ`; the paper's operator is its `L²`-adjoint (bridge: `T-egf-sg-bridges`), and N1, N2, N3 and the Gelfand radius are adjoint-invariant (`spectralRadiusLt_adjoint_iff`, …) |
 | "`L²(S)`", "`{φ ∣ ∫ φ dλ = 0}`" | ✓ `Lp 𝕜 2 μ`, `L2Zero 𝕜 μ`; `μ` finite (constants in `L²`), not a probability |
 | "a so-called spectral gap", "the spectrum … bounded away from 1" | the paper does not fix the notion: five are stated, each with its side; N1/N5 is the gloss (one-sided), N3 ⇔ `SpectralRadiusLt T 1` the criterion of C-30/C-79 |
 | "the spectrum" | Gelfand's radius `inf ‖Tᵐ‖^{1/m}`; = the spectral radius over `ℂ`; over `ℝ` the real spectrum can be empty (C-79) |
@@ -56,13 +56,13 @@ and C-79 on the sense of "spectral gap" and "spectral radius" in the remark.
 
 ## SCOPE (disclosed)
 
-No `sorry`. `def:summably_mixing` is not marked here. Every gap notion lives on an operator `T` of
-an inner product (N1, N5) or normed (N2, N3, radius) space over `𝕜`, and is applied to `markovOp₀`
-on `L²₀`. Sides: N1 (`OneSidedGap`) and N5 (`IsKazhdanPair`) are **one-sided** (they bound
+No `sorry`. `def:summably_mixing` is not marked here. N1 (inner product space), N2, N3 and the
+radius (normed space) live on an operator `T`, applied to `markovOp₀` on `L²₀`; N5 lives on a family
+`Uᵢ`, applied to the moves' `koopman₀`. Sides: N1 (`OneSidedGap`) and N5 (`IsKazhdanPair`) are **one-sided** (they bound
 `Re⟨Tx, x⟩` above); N2 and N3 are two-sided norm bounds; `SpectralRadiusLt` is Gelfand's radius,
 which over `ℂ` is the spectral radius of the spectrum and over `ℝ` the spectral radius of the
-complexified operator (not formalized: Mathlib has no complexification). Over `ℝ` it can exceed
-the real spectral radius (`rotThird`). The bridges to the raw-function notions
+complexified operator (proved for `markovOp₀`: `EGF.spectralRadius_complex_markovOp₀_eq_gelfandRadius`,
+Bridges; not formalized in general, Mathlib having no complexification). Over `ℝ` it can exceed the real spectral radius (`rotThird`). The bridges to the raw-function notions
 (`EGF.HasBGSpectralGap`, `EGF.HasSpectralGap`, `EGF.mixingCoeff`, `EGF.transfer`) are
 `T-egf-sg-bridges`, not here. Weights are constant (the EGF kernel with `αⁱ(s)` depending on `s`
 is not a Koopman average). The index set is any `Fintype ι` (the paper's `Fin p` is one). A
@@ -454,9 +454,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 /-- **N2, the norm gap with constant `c`**: `‖T‖ ≤ c`. Two-sided: it bounds `|⟨Tx, x⟩|`
 (`NormGap.oneSidedGap`) and every power. For a reversible chain on `L²₀` it is
-`roberts1997geometric` Theorem 2(ii) (a one-step norm bound); `bekka2015spectral` §1 shows it
-equivalent to a gap for aperiodic `μ`. For the families of record `‖P₀‖ = 1` (SYNTHESIS Q1), so
-it is not the notion the summable-mixing criterion needs (C-79). -/
+`roberts1997geometric` Theorem 2(ii) (a one-step norm bound); `bekka2015spectral` §1 states it
+equivalent to a gap for aperiodic `μ`. For the two moves `{S, T}` of `𝕋²`, positive weights,
+`‖P₀‖ = 1` and the Gelfand radius is `< 1` (SYNTHESIS Q1): the mixing criterion does not need N2 (C-79). -/
 def NormGap (T : E →L[𝕜] E) (c : ℝ) : Prop := ‖T‖ ≤ c
 
 /-- **N3 in certifiable form, with power `m` and constant `c`**: `‖Tᵐ‖ ≤ c`. Two-sided. With
@@ -469,7 +469,7 @@ def PowContraction (T : E →L[𝕜] E) (m : ℕ) (c : ℝ) : Prop := ‖T ^ m�
 `gelfandRadius T = inf_{m ≥ 1} ‖Tᵐ‖^{1/m} < r` (`spectralRadiusLt_iff_gelfandRadius_lt`). This is
 the spectral radius of `conze2013ergodicity` Definition 0.1 (`r(Π₀) = lim ‖Π₀ⁿ‖^{1/n}`) and of
 `roberts1997geometric`, Remark 1 to Proposition 1 (`r(T) = inf ‖Tⁿ‖^{1/n}`, no self-adjointness):
-the notion of C-79. **Over `ℂ`** it is the spectral radius of the spectrum
+the notion of C-79. For `E` complete: **over `ℂ`** it is the spectral radius of the spectrum
 (`spectralRadiusLt_iff_complex`, Gelfand's formula). **Over `ℝ`** it is not the spectral radius of
 the real spectrum, which is only a lower bound (`spectralRadius_le_gelfandRadius`) and can be `0`
 when this radius is `1` (`spectralRadius_real_rotThird`, `gelfandRadius_rotThird`); for a
@@ -597,9 +597,9 @@ theorem norm_pow_three_mul_eq_one [Nontrivial E] {T : E →L[𝕜] E} (h : T ^ 2
 
 /-- **The Gelfand radius** `inf_{k ≥ 0} ‖T^{k+1}‖^{1/(k+1)}`, in `ℝ≥0∞`. Over `ℂ` and `E`
 complete it equals `spectralRadius ℂ T` (`spectralRadius_complex_eq_gelfandRadius`: the infimum is
-the limit of Gelfand's formula). Over any field it bounds `spectralRadius 𝕜 T` from above
-(`spectralRadius_le_gelfandRadius`). Over `ℝ` it is the spectral radius of the complexified
-operator (not formalized). -/
+the limit of Gelfand's formula). For `E` complete it bounds `spectralRadius 𝕜 T` from above over any
+field (`spectralRadius_le_gelfandRadius`). Over `ℝ` it is the spectral radius of the complexified
+operator (proved for `markovOp₀`: `EGF.spectralRadius_complex_markovOp₀_eq_gelfandRadius`). -/
 def gelfandRadius (T : E →L[𝕜] E) : ℝ≥0∞ :=
   ⨅ k : ℕ, (‖T ^ (k + 1)‖₊ : ℝ≥0∞) ^ (((k + 1 : ℕ) : ℝ)⁻¹)
 
@@ -646,7 +646,7 @@ section GelfandBound
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
-/-- **Over any normed field, the spectral radius of the spectrum is at most the Gelfand radius**
+/-- **For `E` complete, over any field, the spectral radius is at most the Gelfand radius**
 (`spectrum.spectralRadius_le_pow_nnnorm_pow_one_div`, the easy half of Gelfand's formula, which
 holds over `ℝ`). -/
 theorem spectralRadius_le_gelfandRadius (T : E →L[𝕜] E) : spectralRadius 𝕜 T ≤ gelfandRadius T := by
@@ -661,7 +661,7 @@ theorem spectralRadius_le_gelfandRadius (T : E →L[𝕜] E) : spectralRadius �
     _ ≤ (‖T ^ (k + 1)‖₊ : ℝ≥0∞) ^ (((k + 1 : ℕ) : ℝ))⁻¹ * 1 := by gcongr
     _ = _ := mul_one _
 
-/-- A Gelfand radius `< r` bounds the spectral radius over any field. -/
+/-- A Gelfand radius `< r` bounds the spectral radius over any field, for `E` complete. -/
 theorem spectralRadius_lt_of_spectralRadiusLt {T : E →L[𝕜] E} {r : ℝ} (h : SpectralRadiusLt T r) :
     spectralRadius 𝕜 T < ENNReal.ofReal r :=
   (spectralRadius_le_gelfandRadius T).trans_lt ((spectralRadiusLt_iff_gelfandRadius_lt T r).1 h)
@@ -960,7 +960,7 @@ theorem spectralRadius_real_eq_zero_of_sq_add_self_add_one {A : Type*} [NormedRi
     [NormedAlgebra ℝ A] {a : A} (h : a ^ 2 + a + 1 = 0) : spectralRadius ℝ a = 0 := by
   simp [spectralRadius, spectrum_real_eq_empty_of_sq_add_self_add_one h]
 
-/-- **A periodic operator has Gelfand radius `1`**: if `Tᵏ = 1` (`k > 0`) on a nontrivial space,
+/-- **The Gelfand radius of a periodic operator is not `< 1`**: if `Tᵏ = 1` (`k > 0`) on a nontrivial space,
 no power of `T` is a strict contraction. -/
 theorem not_spectralRadiusLt_one_of_pow_eq_one {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Nontrivial E]

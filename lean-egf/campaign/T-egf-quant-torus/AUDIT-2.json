@@ -1,0 +1,143 @@
+{
+ "target": "T-egf-quant-torus",
+ "auditor_round": 2,
+ "dispatched_by": "T-egf-reaudit-constants",
+ "file": "lean-egf/EGF/Quant/Universality.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "summary": "No wrong theorem and no wrong constant. The findings are docstring sentences and notes; every edit keeps the file's line count, so no line reference shifts.",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file, as its SCOPE says; certified elsewhere."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "No lake build (dispatch). Against the current oleans: collectAxioms over the 71 constants of the module, none beyond propext, Classical.choice, Quot.sound. A private copy with all the edits below applied elaborates under -DwarningAsError=true, exit 0."
+ },
+ "previous_findings": [
+  "AUDIT-1 finding 1 (f_out ∈ L² marked ✓): fixed, row :67.",
+  "AUDIT-1 finding 2 (Polish row): fixed, \"changed\", :62.",
+  "AUDIT-1 finding 3 (dropped conjuncts): fixed in the docstrings, :569-573 and :614-619; the lists match the statements (five and three conjuncts)."
+ ],
+ "constants_checked_by_hand": [
+  "Mass: ∑_{t≤T} of F_init has mass T + 1, the lift (T + 1)M, minus T + 1, so (T + 1)M.",
+  "𝔼τ ≤ (F̂_term(𝒮) + F_out(𝒮))/F_init(𝒮) = 1 + δF_init(𝒮) + (T + 1)M, and δF_init(𝒮) = δF_term(𝒮) ≤ ε/2.",
+  "1/(1 − 2617/2640) = 2640/23 and 8/(3 − 2√2) = 8(3 + 2√2): compiled.",
+  "(2640/23) log 2 ≈ 79.56 ≤ 80.",
+  "M = 10, ε = 1/100: ‖φ‖₂ ≤ 3 and 3(2617/2640)^{T+1} ≤ 1/100 first at T + 1 = 652 (worked_count_minimalMoves); mass 6520, 𝔼τ ≤ 6521 + 1/200, not 6521.",
+  "β̂ₙ = ‖L₀ⁿ‖ also at n = 0; B̂ ≤ ∑ c^{⌊n/N₀⌋} = N₀/(1 − c)."
+ ],
+ "instances": "minimalMoves_quantitative_uniform_two at b = 0, F_term = λ, k = 1, T = 79: compiled.",
+ "line_references": "Every \"declaration, File.lean:N\" into the file found in lean-egf/EGF, lean-egf/kb, papers/egf/certificate, papers/egf/programme and registers gives the declaration's line now, and so do the references out of it, except those listed in findings.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Universality.lean:73",
+   "what": "SCOPE says the file \"anchors no corrections entry\". False since C-81 (applied, v2 dd23fb9): EGF.quantitative_universality_of_powContraction is one of its anchors (papers/egf/programme/corrections.toml:1332).",
+   "fix": "Name C-81.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Universality.lean",
+     "lines": "73",
+     "old": "iteration (DEC-303): it anchors no corrections entry and does not go to v2. Every statement is",
+     "new": "iteration (DEC-303): its rates do not go to v2; `quantitative_universality_of_powContraction` is an anchor of C-81 (a wording, applied). Every statement is"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Universality.lean:41",
+   "what": "The declarations' docstrings omit hypotheses that the module names only here or in the checklist, and φ ∈ L²(λ) is not in this list although it is needed: hL2 is an explicit hypothesis, and the threshold uses (‖φ‖₂).toReal, which is 0 when the norm is infinite. N₀ ≥ 1 is nowhere. The two notations ‖·‖_TV (tvMass, the full mass) and TV (tvDist, half of it) are never told apart.",
+   "fix": "Make the sentence the standing hypotheses of the docstrings, and define the two notations.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Universality.lean",
+     "lines": "41",
+     "old": "`F_init ≪ λ`, `F_term ≤ M λ`, and `φ = dF_init/dλ − dF_term/dλ`:",
+     "new": "`F_init ≪ λ`, `F_term ≤ M λ`, `φ = dF_init/dλ − dF_term/dλ`, in `L²(λ)` for the rates of (3)–(4), and `N₀ ≥ 1` (standing in the docstrings of (1)–(4) unless they say otherwise; (5) needs `λ` finite, `λπ = λ`). `‖μ − ν‖_TV` is `tvMass`, the whole mass; `TV` is `tvDist`, half of it:"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Universality.lean:28, :32",
+   "what": "Quotes not verbatim: the first drops the {\\it …} and the citation without a mark; the second stops mid-sentence without a mark.",
+   "fix": "Restore the source and mark the cuts.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Universality.lean",
+     "lines": "28",
+     "old": "> spectral gap. […] In this case, the convergence",
+     "new": "> {\\it spectral gap} […] In this case, the convergence"
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Universality.lean",
+     "lines": "32",
+     "old": "> $L^2$-mixing summability in higher dimension (`main.tex:698`; v2 l.806)",
+     "new": "> $L^2$-mixing summability in higher dimension […] (`main.tex:698`; v2 l.806)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Quant/Universality.lean:63",
+   "what": "\"kb `Universality.lean` finding 2\": the finding is in the module docstring of EGF/Universality.lean (finding 2), not in the knowledge base; in a file itself called Universality.lean the pointer is ambiguous.",
+   "fix": "Give the path.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Quant/Universality.lean",
+     "lines": "63",
+     "old": "(Walters' ergodicity contains it, kb `Universality.lean` finding 2)",
+     "new": "(Walters' ergodicity contains it, `EGF/Universality.lean` finding 2)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:11",
+   "what": "The note omits the condition on T (the statement assumes ‖F_init π^{T+1} − F_term π^{T+1}‖_TV ≤ ε, it does not hold at every T); \"f_out in L^2 only when\" states a necessity where only the proof is missing; \"not an anchor\" now needs \"of this label\" (C-81).",
+   "fix": "Three replacements in the line.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "T-egf-quant-torus (2026-12-22, AUDIT-1 minor; EGF/Quant/Universality.lean): a quantitative form, not an anchor (it replaces",
+     "new": "T-egf-quant-torus (2026-12-22, AUDIT-1 minor; EGF/Quant/Universality.lean): a quantitative form, not an anchor of this label (EGF.quantitative_universality_of_powContraction anchors C-81; it replaces"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "truncated outflows of mass (T+1)M with defect and TV(s_tau, F_term) at most epsilon and E tau <= 1 + epsilon/2 + (T+1)M (EGF.quantitative_universality_of_tvMass_le)",
+     "new": "for every T at which the total mass of |F_init pi^(T+1) - F_term pi^(T+1)| is at most epsilon, a truncated outflow of mass (T+1)M with defect and TV(s_tau, F_term) at most epsilon and E tau <= 1 + epsilon/2 + (T+1)M (EGF.quantitative_universality_of_tvMass_le)"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "8/(3 - 2 sqrt 2) for Burger shears; f_out in L^2 only when F_init <= K lambda.",
+     "new": "8/(3 - 2 sqrt 2) in place of 2640/23 for Burger shears; f_out in L^2(lambda) is proved only when F_init <= K lambda."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/roadmap.toml:919",
+   "what": "The title says E tau ≤ 6521. At F_init = λ, M = 10, ε = 1/100, T + 1 = 652 the theorem gives 1 + ε/2 + 6520 = 6521 + 1/200, as Families.lean:76 and minimalMoves_worked say; 6521 is not proved.",
+   "fix": "Give the proved bound.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/roadmap.toml",
+     "lines": "919",
+     "old": "(T + 1 = 652, E tau ≤ 6521, t_max ≈ 6.5·10⁵ at M = 10, ε = 1/100)",
+     "new": "(T + 1 = 652, E tau ≤ 6521 + 1/200, t_max ≈ 6.5·10⁵ at M = 10, ε = 1/100)"
+    }
+   ]
+  }
+ ]
+}

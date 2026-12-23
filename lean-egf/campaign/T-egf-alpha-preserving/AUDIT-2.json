@@ -1,0 +1,144 @@
+{
+ "target": "T-egf-alpha-preserving",
+ "auditor_round": 2,
+ "dispatched_by": "T-egf-reaudit-constants",
+ "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "summary": "No wrong theorem and no wrong constant. The findings are docstring sentences and notes; every edit keeps the file's line count, so no line reference shifts.",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in this file, as its SCOPE says; certified elsewhere."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "No lake build (dispatch). Against the current oleans: collectAxioms over the 87 constants of the module, none beyond propext, Classical.choice, Quot.sound. A private copy with all the edits below applied elaborates under -DwarningAsError=true, exit 0."
+ },
+ "previous_findings": [
+  "AUDIT-1 finding 1 (row without a mark): fixed, :52; but the text added there is false in part, see findings.",
+  "AUDIT-1 finding 2 (row 1): fixed, :49.",
+  "AUDIT-1 finding 3 (range of c): fixed, :40.",
+  "AUDIT-1 finding 4 (complex gaps): done, :60-62; the three Bridges lemmas exist."
+ ],
+ "constants_checked_by_hand": [
+  "β = (α − cw)/(1 − c): ∑β = 1, β ≥ 0, S_β = (S_α − c)/(1 − c) = 1 when S_α = 1.",
+  "Norm cρ + 1 − c and one-sided cg + 1 − c: convexity with ‖T_β‖ ≤ 1.",
+  "Power: ‖Tᵐ − cᵐAᵐ‖ ≤ 1 − cᵐ by induction, so 1 − cᵐ(1 − θ).",
+  "ZMod 3: P = [[.3,.4,.3],[.4,.4,.2],[.3,.2,.5]], rows and columns sum to 1, entries ≥ 1/5 = (3/5)(1/3), P_w = 0 on L²₀, so ‖T_α‖ ≤ 2/5."
+ ],
+ "instances": "LambdaPreservingZMod3.witness satisfies every hypothesis at m = 1.",
+ "line_references": "Every \"declaration, File.lean:N\" into the file found in lean-egf/EGF, lean-egf/kb, papers/egf/certificate, papers/egf/programme and registers gives the declaration's line now, and so do the references out of it, except those listed in findings.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/LambdaPreserving.lean:52",
+   "what": "The checklist row (the text of AUDIT-1's fix) ends \"(6)–(7) need c > 0 and a power contraction (C-30), not a one-sided gap\". False for two of (6)'s three theorems: the Cesàro rate needs a one-sided gap and no power contraction (integral_cesaro_transfer_sq_le_of_oneSidedGap), and mixingCoeff_le_of_powContraction holds for c ≥ 0. The row also gives the Gelfand transfer for c ∈ [0, 1], which needs c > 0 (:481), as line 40 says.",
+   "fix": "Say which part needs what.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "52",
+     "old": "Gelfand radius `< 1`) when `αᵢ ≥ c wᵢ`, `c ∈ [0, 1]`; (6)–(7) need `c > 0` and a power contraction (C-30), not a one-sided gap |",
+     "new": "Gelfand radius `< 1`) when `αᵢ ≥ c wᵢ`, `c ∈ [0, 1]` (`c > 0` for the Gelfand radius); the summable mixing of (6) and (7) need `c > 0` and a power contraction (C-30); a one-sided gap with `c > 0` gives only the Cesàro rate of (6) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Alpha/LambdaPreserving.lean:125, :146, :339, :421, :503, :532, :552, :576-578",
+   "what": "The docstrings of F1, of the splitting (3) and of the transfers (5)–(7) omit αᵢ ≥ c wᵢ, w a probability vector, λπ_α = λ, λ finite and the range of c. The headline mixing_universal_of_isLambdaPreserving omits the class of policies, λ finite, w and c ≤ 1.",
+   "fix": "Standing hypotheses in the three section headings; the others in place. No line is added.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "125",
+     "old": "/-- **F1, pointwise on measures**. -/",
+     "new": "/-- **F1, pointwise on measures**, for `w ≥ 0`, `0 ≤ c < 1`, `αᵢ ≥ c wᵢ`. -/"
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "146",
+     "old": "/-- **F1 on the image measures**. -/",
+     "new": "/-- **F1 on the image measures**, same hypotheses, any `ν`. -/"
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "339",
+     "old": "/-- **(3) The transfer splits** on `L²₀(λ)`. -/",
+     "new": "/-- **(3) The transfer splits** on `L²₀(λ)`, for `λ` finite, `λπ_α = λ`, `w` a probability vector, `c < 1`, `αᵢ ≥ c wᵢ`. -/"
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "421",
+     "old": "/-! ## (5) The transfers -/",
+     "new": "/-! ## (5) The transfers: `λ` finite, `λπ_α = λ`, `w` a probability vector, `αᵢ ≥ c wᵢ`, `c ∈ [0, 1]` -/"
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "503",
+     "old": "/-! ## (6) The paper-facing consequences -/",
+     "new": "/-! ## (6) The paper-facing consequences, under (5)'s hypotheses; for summable mixing `c > 0`, `m ≥ 1`, `θ < 1` -/"
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "532",
+     "old": "/-- **(6) the Cesàro rate under the one-sided gap alone**. -/",
+     "new": "/-- **(6) the Cesàro rate under the one-sided gap alone** (`g < 1`, `c > 0`, no power contraction). -/"
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "552",
+     "old": "/-! ## (7) Universality -/",
+     "new": "/-! ## (7) Universality, under (5)'s hypotheses, `c > 0` and `‖P_wᵐ‖ ≤ θ < 1` for some `m ≥ 1` -/"
+    },
+    {
+     "file": "lean-egf/EGF/Alpha/LambdaPreserving.lean",
+     "lines": "576-577",
+     "old": "/-- **(6)–(7) in the doubly stochastic form**: `S_α = 1` a.e., `αᵢ ≥ c wᵢ` with `c > 0`, and a\npower contraction of the constant-weight operator give `λ` invariant, summable `L²`-mixing with\n",
+     "new": "/-- **(6)–(7) in the doubly stochastic form**: for `λ` finite and an EGF policy of invertible `λ`-preserving moves, `S_α = 1` a.e.,\n`αᵢ ≥ c wᵢ` with `w` a probability vector, `0 < c ≤ 1`, and `‖P_wᵐ‖ ≤ θ < 1` for some `m ≥ 1`, give `λ` invariant, summable `L²`-mixing with\n"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0064:7, :8",
+   "what": "\"π_α is invariant\": it is λ that is invariant for π_α. \"after graduation\" is stale.",
+   "fix": "Two replacements.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0064-alpha-lambda-preserving.md",
+     "lines": "7",
+     "old": "‖P_wᵐ‖ ≤ θ < 1 on L²₀: π_α is invariant, summably L²-mixing",
+     "new": "‖P_wᵐ‖ ≤ θ < 1 on L²₀ for some m ≥ 1: λ is invariant for π_α, and π_α is summably L²-mixing"
+    },
+    {
+     "file": "lean-egf/kb/entries/0064-alpha-lambda-preserving.md",
+     "lines": "8",
+     "old": "(EGF.Alpha.LambdaPreserving after graduation)",
+     "new": "(EGF.Alpha.LambdaPreserving)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:19",
+   "what": "The three constants use g, rho and theta; only theta is defined.",
+   "fix": "Define them.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "19",
+     "old": "(EGF.IsEGFPolicy.mixing_universal_of_isLambdaPreserving); constants c g + 1 - c, c rho + 1 - c, 1 - c^m (1 - theta).",
+     "new": "(EGF.IsEGFPolicy.mixing_universal_of_isLambdaPreserving); from P_w to the transfer of the policy, a one-sided bound g becomes c g + 1 - c, a norm bound rho becomes c rho + 1 - c, a bound theta of the m-th power becomes 1 - c^m (1 - theta)."
+    }
+   ]
+  }
+ ]
+}

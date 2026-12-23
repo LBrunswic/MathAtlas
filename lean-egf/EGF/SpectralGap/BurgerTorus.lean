@@ -47,7 +47,7 @@ Constants below: uniform weights `1/4`, **every translation `b`**; one-sided gap
   Bourgain–Gamburd bound with `c` and `HasBGSpectralGap`, `HasSpectralGap` of `torusAffineGroup`,
   `HasTwoSidedSpectralGap`, `HasOneSidedSpectralGap` (`main.tex:273`), `γₙ ≤ c^{2n}`,
   `IsSummablyL2Mixing`, `HasExponentialL2Decay`; with N1, N2, N5 over `ℂ` above. Not stated:
-  `HasNoAlmostInvariantVectors`.
+  `HasNoAlmostInvariantVectors`, equivalent to `HasOneSidedSpectralGap` here (Relations).
 
 ## Hypothesis checklist
 
@@ -64,17 +64,16 @@ Constants below: uniform weights `1/4`, **every translation `b`**; one-sided gap
 
 `theo:spectral_gap_tori` is unmarked: Theorem 5 (both directions, any countable `H`, any `d`) is
 not proved; `:818`'s conclusion is proved for the named families only. Weights are constant.
-The constants are what the method proves, not the gaps' values. Sharper for the minimal moves and the
-unit shears: `EGF.SpectralGap.FourMovesSharp` (`1807/94400`, `(3 − 2√2)/4`). The roadmap's `1/512`, `1/4608`
-and the addendum's `1/128`, `1/512` hold and are weaker (`_planned`); `3 − 2√2` (parameter
-`s = 2 + √2`) is the best the sum form with the quadratic Claim 2 gives (equality at
-`ν(A ∪ B) = ν(C ∪ D)`, `εᵢ = (√2 − 1)‖f‖/2`: a remark, not formalized); upper bounds on the gaps
-are B13's (`EGF.SpectralGap.Certificates`), not here. Readings: Shalom's "moved by" is the loss
-`ν(Y) − ν(gY)` (the sum form uses losses only); `ν_f(gY)` is the mass of the image
-`{g k | k ∈ Y}`. The word linear part follows
-`U_Φ U_Ψ = U_{Ψ∘Φ}`: `burgerWordLinear A [j₁, …, jₙ] = A_{jₙ} ⋯ A_{j₁}`. Nothing ported from
-GFNBounds. Summable `L²`-mixing with an explicit rate for every translation would strengthen v2
-l.785; not a corrections entry (DEC-141 covers corrections, not strengthenings): a question.
+The constants are what the method proves, not the gaps' values. Sharper, at every translation:
+`EGF.SpectralGap.FourMovesSharp` (minimal moves `1807/94400`, unit shears `(3 − 2√2)/4`) and
+`EGF.SpectralGap.GabberGalilTorus` (`|m m'| ≥ 4`: `1 − √3/2`). The roadmap's `1/512`, `1/4608` and the
+addendum's `1/128`, `1/512` hold and are weaker (`_planned`); `3 − 2√2` (`s = 2 + √2`) is the best the
+sum form with the quadratic Claim 2 gives (equality at `ν(A ∪ B) = ν(C ∪ D)`, `εᵢ = (√2 − 1)‖f‖/2`: a
+remark, not formalized); upper bounds on the gaps, at `b = 0`, are in those two modules and in
+`EGF.SpectralGap.Certificates` (B13). Readings: Shalom's "moved by" is the loss `ν(Y) − ν(gY)`;
+`ν_f(gY)` is the mass of `{g k | k ∈ Y}`; `burgerWordLinear A [j₁, …, jₙ] = A_{jₙ} ⋯ A_{j₁}`, as
+`U_Φ U_Ψ = U_{Ψ∘Φ}`. Nothing ported from GFNBounds. An explicit mixing rate at every translation would
+strengthen v2 l.785 (at 166f242); not a correction (DEC-141), a question.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-sg-burger-torus` (`papers/egf/programme/roadmap.toml`). Literature: `shalom1999bounded`
@@ -1028,7 +1027,7 @@ theorem inv_transpose_matT_inv : ((matT⁻¹)⁻¹)ᵀ = shearLo 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
 
 /-- **EGF's minimal four moves move every `f ∈ L²₀(𝕋²)`, the rotation route**: `23‖f‖² ≤ 330 ∑ⱼ
-‖U_{Φⱼ} f − f‖²` (`∑ⱼ εⱼ² ≥ 0.0697‖f‖²`), for every translation. The cone lemma's sum form at `(1,
+‖U_{Φⱼ} f − f‖²` (`∑ⱼ εⱼ² ≥ 0.0696‖f‖²`), for every translation. The cone lemma's sum form at `(1,
 1)`, with `up (±1) = S^{∓1} lo(∓1) S^{±1}` and `S(A ∪ B) = C ∪ D`: the two conjugated defects
 telescope into the two `lo`-defects plus two rotation defects on `Z = lo(−1)(C ∪ D)` and `Z' = lo 1
 (A ∪ B)`, so `‖f‖² ≤ 2D_{T⁻¹} + 2D_T + E_{S⁻¹}(Z) + E_S(Z')`; each defect is bounded by the

@@ -32,7 +32,7 @@ proves C-30's criterion in operator form, and refutes C-79's real reading in the
 |---|---|
 | `transferOp₀`, `coeFn_transferOp₀_pow`, `mixingCoeff_eq_norm_transferOp₀_pow` | any Markov `π`, `λπ = λ`, `λ` finite: the paper's operator on `L²₀`, `φπⁿ = Tⁿφ`, **`γₙ = ‖Tⁿ‖²`** (`λ̂ = λ`) |
 | `isSummablyL2Mixing_of_spectralRadiusLt`, `tsum_mixingCoeff_ne_top_iff_spectralRadiusLt`, `hasExponentialL2Decay_iff_spectralRadiusLt` | C-79's corrected criterion for any kernel: Gelfand radius of `T` `< 1` ⇔ `∑ γₙ < ∞` ⇔ exponential decay |
-| `hasOneSidedSpectralGap_iff_transferOp₀`, `hasNoAlmostInvariantVectors_iff_transferOp₀`, `isReversibleL2_iff_isSelfAdjoint`, `hasTwoSidedSpectralGap_iff_hasNormGap_transferOp₀`, `isSummablyL2Mixing_of_spectralRadius_real_lt` | the transfer's notions are N1, N4, self-adjointness, N2 of `T`; for reversible `π` the real reading of C-79 holds |
+| `hasOneSidedSpectralGap_iff_transferOp₀`, `hasNoAlmostInvariantVectors_iff_transferOp₀`, `isReversibleL2_iff_isSelfAdjoint`, `hasTwoSidedSpectralGap_iff_hasNormGap_transferOp₀`, `isSummablyL2Mixing_of_spectralRadius_real_lt` | the transfer's one-sided notions are N1 and N4 of `T`; reversibility is self-adjointness of the transfer on `L²(λ)`; for reversible `π` the two-sided gap is N2 of `T`, and the real reading of C-79 holds |
 | `hasBGSpectralGap_iff`, `…_torusUniformKernel_iff`, `…_sphereUniformKernel_iff` | (2) `HasBGSpectralGap π μ ↔ ∃ c < 1, OneSidedGap (markovOp₀ ℝ α hΦ) c` |
 | `hasSpectralGap_iff_hasKazhdanPair`, `hasSpectralGap_torusAffineGroup_iff`, `isGroupErgodic_of_hasKazhdanPair` | (3) Bekka–Guivarc'h's `HasSpectralGap` of `⟨Φᵢ⟩` ⇔ a Kazhdan pair of the `U_{Φᵢ}` |
 | `adjoint_markovOp(₀)`, `transfer_one_egfKernelConst_ae`, `densityActionL2_egfKernelConst`, `transferOp₀_egfKernelConst`, `transfer_egfKernelConst_ae`, `mixingCoeff_egfKernelConst` | (4) invertible moves: `φπ = ∑ αᵢ φ ∘ Φᵢ⁻¹`, `T = P₀*`, **`γₙ = ‖P₀ⁿ‖²`** |
@@ -47,27 +47,27 @@ proves C-30's criterion in operator form, and refutes C-79's real reading in the
 | paper | here |
 |---|---|
 | `π` a Markov kernel, `λ̂ ~ λ` invariant (`:262`) | general part: any Markov `π`; ⚠ strengthened: `λπ = λ`, `λ` finite, `λ̂ = λ` (C-30) |
-| `π(s) = ∑ αⁱ(s) δ_{Φᵢ(s)}` (`:219`) | `egfKernelConst`: ⚠ restricted to constant weights `αᵢ ≥ 0`, `∑ αᵢ = 1`, `μ`-preserving moves; invertible moves (`X ≃ᵐ X`) for (4)–(7) |
+| `π(s) = ∑ αⁱ(s) δ_{Φᵢ(s)}` (`:219`) | `egfKernelConst`: ⚠ restricted to constant weights `αᵢ ≥ 0`, `∑ αᵢ = 1`, `μ`-preserving moves; invertible moves (`X ≃ᵐ X`) for (3)–(7) |
 | "Koopman operator `φ ↦ d((φλ)π)/dλ` on `L²`" (`:273`) | ✓ `transferOp₀` (on `L²₀`), `Markov.densityActionL2` (on `L²`); for EGF kernels the adjoint of `markovOp` |
 | "spectral gap", "spectrum bounded away from 1" (`:273`, `:702`) | each reading as its notion: N1 (`HasBGSpectralGap`, `HasOneSidedSpectralGap`), Kazhdan (`HasSpectralGap`), N4, N2; the criterion is Gelfand's radius `< 1` (C-79) |
 | `H`, `γₙ` (`:262–268`) | ✓ `unitMeanZero`, `mixingCoeff` of `EGF/Defs.lean`, with `λ̂ = λ` |
 
 ## SCOPE (disclosed)
 
-No `sorry`. `def:summably_mixing` is not marked. The bridges take `λ̂ = λ`; summability for another
-invariant `λ̂ ~ λ` is not related to the operator (`IsSummablyL2Mixing` is implied, not
-characterized; `Cycle3.not_isSummablyL2Mixing` covers every `λ̂`). The EGF kernel has constant
-weights (a Koopman average); `hasBGSpectralGap_iff` takes any measure-preserving moves and no
-singleton class (`integral_egfKernelConst_ae`). (4)–(6) take invertible moves, which only the explicit
-formula `φπ = ∑ αᵢ φ ∘ Φᵢ⁻¹` needs: `T = P₀*` holds by duality for any `λ`-preserving moves
-(`∫ (φπ) g dλ = ∫ φ (∫ g dπ) dλ`), not formalized here; the paper's moves are diffeomorphisms.
-The Kazhdan bridge takes `[Finite ι] [Nonempty ι]`. Finite: for `ι = ℤ` and the rotations
-`x ↦ x + nα` of the circle (`α` irrational) the group is amenable, so it has no spectral gap, yet
-`(ℤ, κ = 1)` is a Kazhdan pair (ergodicity and the `√2` lemma). Nonempty: with no move the trivial
-group has a gap on a zero `L²₀` and no Kazhdan pair. `SpectralRadiusRealCriterion` reads "the spectral radius of the transfer on mean-zero
-functions" as `spectralRadius ℝ (transferOp₀ π λ hinv)`; its refutation uses `Cycle3`. N4 is stated
-for `P₀*` (the transfer); it is N4 of `P₀` for symmetric families only. Nothing ported from
-GFNBounds.
+No `sorry`. `def:summably_mixing` is not marked. The bridges take `λ̂ = λ`; summability for another invariant
+`λ̂ ~ λ` is not related to the operator (`IsSummablyL2Mixing` is implied, not characterized;
+`Cycle3.not_isSummablyL2Mixing` covers every `λ̂`). The EGF kernel has constant weights (a Koopman average);
+`hasBGSpectralGap_iff` takes any measure-preserving moves and no singleton class
+(`integral_egfKernelConst_ae`). (3) takes invertible moves (they generate a group), and so do (4)–(6), where
+only the formula `φπ = ∑ αᵢ φ ∘ Φᵢ⁻¹` needs them: `T = P₀*` holds by duality for any `λ`-preserving moves (`∫
+(φπ) g dλ = ∫ φ (∫ g dπ) dλ`), not formalized here; the paper's moves are diffeomorphisms. The Kazhdan bridge
+takes `[Finite ι] [Nonempty ι]`. Finite: for `ι = ℤ` and the rotations `x ↦ x + nα` of the circle (`α`
+irrational) the group is amenable, so it has no spectral gap, yet `(ℤ, κ = 1)` is a Kazhdan pair (ergodicity
+and the `√2` lemma). Nonempty: with no move the trivial group has a gap on a zero `L²₀` and no Kazhdan pair.
+`SpectralRadiusRealCriterion` reads "the spectral radius of the transfer on mean-zero functions" as
+`spectralRadius ℝ (transferOp₀ π λ hinv)`; its refutation uses `Cycle3`. N4 is stated for `P₀*` (the transfer),
+and for `P₀` when the family is symmetric; the two are qualitatively equivalent without symmetry too, `P₀`
+being a contraction (`EGF.hasOneSidedGap_iff_hasSingularValueGap`, Relations). Nothing ported from GFNBounds.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-sg-bridges` (`papers/egf/programme/roadmap.toml`).
@@ -1026,7 +1026,7 @@ theorem hasOneSidedSpectralGap_iff_hasOneSidedGap (hα0 : ∀ i, 0 ≤ α i) (h�
 
 /-- **`HasOneSidedSpectralGap` is Bourgain–Gamburd's `HasBGSpectralGap`** for an EGF kernel of
 invertible moves: the transfer's quadratic form is the Markov operator's (the statement the
-docstring of `EGF.HasBGSpectralGap` leaves "not formalized"). -/
+docstring of `EGF.HasBGSpectralGap` refers to). -/
 theorem hasOneSidedSpectralGap_iff_hasBGSpectralGap
     (hα0 : ∀ i, 0 ≤ α i) (hα1 : ∑ i, α i = 1) :
     HasOneSidedSpectralGap (egfKernelConst α hΦ) μ ↔ HasBGSpectralGap (egfKernelConst α hΦ) μ := by
@@ -1322,7 +1322,7 @@ end Complex
 
 /-! ## (7) C-79 in the paper's setting: the three-point cycle -/
 
-/-- **The criterion of C-30's text (v2 l.307) read with the real spectrum, as a `Prop`** (C-79):
+/-- **C-30's criterion (v2 l.307 at 166f242) read with the real spectrum, as a `Prop`** (C-79):
 "`λ` a probability, `λπ = λ`, `π` ergodic, and the paper's operator `φ ↦ d((φλ)π)/dλ` has spectral
 radius `< 1` on `{φ | ∫ φ dλ = 0}` ⇒ `π` summably `L²`-mixing", with the spectral radius of the
 real operator (`spectralRadius ℝ`, Mathlib's, over the real spectrum). False:
@@ -1681,7 +1681,7 @@ group has no almost-invariant vectors (Bekka–Guivarc'h / Bekka–Francini, `EG
 whose kernel has Bourgain–Gamburd's `λ₁` bound (`EGF.HasBGSpectralGap`, the notion of
 `main.tex:307`/`:833`, not among `:702`'s citations), with the real spectral radius of the transfer
 on `L²₀` below `1`, is summably `L²`-mixing. False: `not_spectralGapSufficientPrinted` (the
-three-point cycle). Extra hypotheses only strengthen the refutation. v2 (`l.805`) already restricts
+three-point cycle). Extra hypotheses only strengthen the refutation. v2 (l.805 at 41372c8) restricts
 `:702` to the two-sided form; against v2 this is C-79 (the real-radius reading), not a new
 finding. -/
 def SpectralGapSufficientPrinted : Prop :=

@@ -60,4 +60,5 @@ import EGF.Quant.Alpha
 import EGF.Alpha.Liouville
 import EGF.Alpha.NotUniversal
 import EGF.Alpha.DensityTails
+import EGF.Quant.SharpConstants
 import EGF.Quant.LowerBound
