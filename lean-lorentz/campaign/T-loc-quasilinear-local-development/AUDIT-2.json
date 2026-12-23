@@ -1,0 +1,40 @@
+{
+ "target": "T-loc-quasilinear-local-development",
+ "auditor_round": 2,
+ "scope_of_round": "lean-lorentz/Lorentz/QuasilinearUniqueness/Examples.lean only",
+ "verdict": "minor",
+ "audited_md5": "2d88909bebd362b83e0899c948be956c",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the file, and on a scratch copy with the edits: rc 0; #print axioms of spiral_instance_corollary_4_68 and of the added lemma. No lake build."
+ },
+ "checks": {
+  "one_equation": "spiralG and F = 0 are the same for both; spiralG is smooth in (u, du) and Lorentzian for every value (spiralG_isLorentzForm), so g is Lorentz metric valued as at :812.",
+  "one_datum": "spiralData, on the spiral S = spiralMap({0} x R), the image of a smooth embedding of R, so connected. It is induced by the first solution; that the second takes the same values u and du on S is proved in spiralData_isGHD (spiralU_map, spiralU_fderiv_eventuallyEq). S is spacelike: 3 (π/6)² |z|² v² > 0.",
+  "two_GHDs": "spiralData_isGHD gives IsGHD for every band with a < 0 < b, b ≤ a + 4: the solution on an open set that contains S; globally hyperbolic and S a Cauchy surface by a conformal, injective map of the band of Minkowski space onto the domain (spiralIso_isMorOn), then the timelike notion by isTimelikeCauchyOn_iff. Width 4 is right: 2 π i in the logarithm is the translation by (-4, 8).",
+  "they_differ": "At z = e^{(π/6)(4 + 2i)} = spiralMap (2, 0) = spiralMap (-2, 8), in both domains, the angles are π/3 and 7π/3.",
+  "overlap": "Not connected, by Corollary 4.68; it is not empty, as it contains S and z.",
+  "consequence": "So « U₁ ∩ U₂ connected » cannot be dropped from Theorem 4.64: true, with every other hypothesis of the printed theorem satisfied.",
+  "other_instances": "Genuine: 4.64 and 4.67 on two bands with two functions, 4.69 for any solution of the wave equation and any second GHD, 4.71 on the same bands. That 4.64's instance has u₁ = u₂ by inspection is disclosed.",
+  "numbers_in_the_docstring": "Right: the metric -dr² + r² du² for a branch of the angle, the spiral, the angles."
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearUniqueness/Examples.lean",
+   "old": "* 1 is not the paper's example (Theorem 3.45, the subluminal Born–Infeld equation), which is not in Lean. The equation of 1 is not subluminal, and it has no field `T` as in\n  (4.62), by Corollary 4.71.\n",
+   "new": "* The paper says itself that `U₁ ∩ U₂` need not be connected and that uniqueness then fails (`:850`, `:974`). Its example is another one, which is not in Lean:\n  Theorem 3.45, the subluminal Born–Infeld equation, made Lorentz metric valued by a cut-off (`:738`), with data on `{x⁰ = 0}`. It shows more than 1: the failure occurs\n  for a subluminal equation and the simplest `S`. In 1 the equation is subluminal for no Minkowski metric, its cones turning with `u`, and `S` is a spiral.\n* The equation of 1 has no field `T` as in (4.62): `spiralG (a + π/2) = -spiralG a` (`spiralG_not_isTimelikeField`). So Corollary 4.71 does not apply to it.\n",
+   "severity": "minor",
+   "what": "The conclusion is true, the reason is not enough: Corollary 4.71 also asks that the integral curves of T meet S at most once, so its failure does not exclude T. The direct reason is one line, now in Lean. And the paper's own statements and stronger example deserve a mention."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearUniqueness/Examples.lean",
+   "old": "/-! ### The map -/\n\n/-- `(t, x) ↦",
+   "new": "/-- **No field is timelike for all values of `g`**, (4.62): a quarter turn of the time direction changes the sign of the metric. -/\ntheorem spiralG_not_isTimelikeField (T : ℂ → ℂ) : ¬ IsTimelikeField spiralG T := fun H ↦ by\n  have h1 := H 0 0 (spiralG_isLorentzForm _ _) 0\n  have h2 := H (Real.pi / 2) 0 (spiralG_isLorentzForm _ _) 0\n  have e : Complex.exp (-(2 * ((Real.pi / 2 : ℝ) : ℂ) * Complex.I)) = -1 := by\n    rw [show -(2 * ((Real.pi / 2 : ℝ) : ℂ) * Complex.I) = -(Real.pi * Complex.I) by push_cast; ring, Complex.exp_neg, Complex.exp_pi_mul_I]\n    norm_num\n  rw [spiralG_apply] at h1 h2\n  rw [e] at h2\n  simp at h1 h2\n  linarith\n\n/-! ### The map -/\n\n/-- `(t, x) ↦",
+   "severity": "minor",
+   "what": "the lemma behind the corrected sentence"
+  }
+ ]
+}

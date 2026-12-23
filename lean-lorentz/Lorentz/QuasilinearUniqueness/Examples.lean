@@ -34,8 +34,10 @@ developments. The point `e^{(π/6)(4 + 2i)}`, `t = 2` in the first and `t = -2` 
 
 ## SCOPE (disclosed)
 
-* 1 is not the paper's example (Theorem 3.45, the subluminal Born–Infeld equation), which is not in Lean. The equation of 1 is not subluminal, and it has no field `T` as in
-  (4.62), by Corollary 4.71.
+* The paper says itself that `U₁ ∩ U₂` need not be connected and that uniqueness then fails (`:850`, `:974`). Its example is another one, which is not in Lean:
+  Theorem 3.45, the subluminal Born–Infeld equation, made Lorentz metric valued by a cut-off (`:738`), with data on `{x⁰ = 0}`. It shows more than 1: the failure occurs
+  for a subluminal equation and the simplest `S`. In 1 the equation is subluminal for no Minkowski metric, its cones turning with `u`, and `S` is a spiral.
+* The equation of 1 has no field `T` as in (4.62): `spiralG (a + π/2) = -spiralG a` (`spiralG_not_isTimelikeField`). So Corollary 4.71 does not apply to it.
 * In 2 the solutions are explicit, and equal on the overlap by inspection: it is an instance of the hypotheses. `exU_eqOn_of_isGHD` and 3 are about an
   arbitrary second development.
 
@@ -90,6 +92,18 @@ theorem spiralG_isLorentzForm (a : ℝ) (p : ℂ →L[ℝ] ℝ) : IsLorentzForm 
       (mul_ne_zero (Complex.exp_ne_zero _) h0) (Complex.ext hv h)
     have := mul_self_pos.2 h1
     linarith
+
+/-- **No field is timelike for all values of `g`**, (4.62): a quarter turn of the time direction changes the sign of the metric. -/
+theorem spiralG_not_isTimelikeField (T : ℂ → ℂ) : ¬ IsTimelikeField spiralG T := fun H ↦ by
+  have h1 := H 0 0 (spiralG_isLorentzForm _ _) 0
+  have h2 := H (Real.pi / 2) 0 (spiralG_isLorentzForm _ _) 0
+  have e : Complex.exp (-(2 * ((Real.pi / 2 : ℝ) : ℂ) * Complex.I)) = -1 := by
+    rw [show -(2 * ((Real.pi / 2 : ℝ) : ℂ) * Complex.I) = -(Real.pi * Complex.I) by push_cast; ring, Complex.exp_neg, Complex.exp_pi_mul_I]
+    norm_num
+  rw [spiralG_apply] at h1 h2
+  rw [e] at h2
+  simp at h1 h2
+  linarith
 
 /-! ### The map -/
 
