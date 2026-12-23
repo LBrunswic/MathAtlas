@@ -1,0 +1,140 @@
+{
+ "target": "T-loc-quasilinear-achronal-overlap",
+ "auditor_round": 3,
+ "verdict": "major",
+ "audited": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean",
+ "labels": [
+  {
+   "label": "erscor:CorUniqueSub",
+   "faithful": true,
+   "marked_correctly": true,
+   "verdict": "mark",
+   "notes": "WaveData.ers_corollary_4_73 is the printed corollary clause by clause. Same data on S: one D : WaveData for both. GHD (:814), m-GHD (:974, GHD and globally hyperbolic for m with Cauchy hypersurface S), subluminal (:973), S connected and achronal for m in R^{d+1}, conclusion on U1 ∩ U2. Nothing added; weaker than the paper: g Lorentzian only along the solutions, F(0,0)=0 not asked. Disclosed: Cauchy hypersurface by inextendible piecewise smooth timelike curves, undefined in the paper. No open question is used. The mark rests on the audits of Prop 4.63 and Thm 4.64, assumed here. IsMGHD.isUGHD_of_isAchronal: the claim of :1053 with S achronal, where the paper's paragraph has S acausal, so it is stronger."
+  },
+  {
+   "label": "ersrem:us_remark_better_bounds",
+   "faithful": true,
+   "marked_correctly": false,
+   "verdict": "partial, unmarked",
+   "notes": "The theorem is true, not vacuous, disclosed, and the most natural reading of the last sentence. It is not forced: « a priori bound » can be on one solution (ers_remark_4_74_eqOn), on every GHD (hbound) or on the values (u, du) (this implies hbound); « improve » can mean at least as good (proved) or strictly better, which is not true of every better bound and is proved for one example only. The paper defines neither word. The rule of kb 0006 and CAMPAIGN.md leaves such a label unmarked, and a loop does not rule on a reading. The first sentence (« the uniqueness results ») is covered for Lemma 4.72 (AchronalOverlap) and Cor 4.73, the two results above it that use the bound."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true"
+ },
+ "checks": {
+  "instances": "rampData_eqOn_of_isGHD: S = {t = ramp x}, achronal and not acausal for m (rampData, audited in AUDIT-1), every hypothesis of 4.73 discharged. instance_ers_remark_4_74_isUGHD: g(u, du) = -dt² + (2 + u²) dx², m' = -dt² + (25/16) dx²; S = {t = (6/5) ramp x} contains (0,0) and (6/5,1), timelike related for m, so 4.73 does not apply; no hypothesis left. The bound holds for all values of u, not only for certain data, so the instance does not show a bound that depends on the data. hbetter for this m' is slowTime_isFutureCausal_minkowski, so ers_remark_4_74_improvement has an instance.",
+  "quotes": "both verbatim (compared by program, up to line breaks); lines 988–991 and 993–995 right; both label lines at characters 375 and 484, under 4000"
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean:11",
+   "what": "Remark 4.74 is marked in a reading the paper does not settle. A mark claims full certification (kb 0006, CAMPAIGN.md). The reading is disclosed in the header and the theorem is sound: only the mark is wrong.",
+   "fix": "edits[0], edits[1], edits[3]: no mark, reason in SCOPE"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean:57",
+   "what": "The checklist says hbetter is used in the first clause only. The first clause (ers_remark_4_74_isUGHD) does not use it; the two others do.",
+   "fix": "edits[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean:33",
+   "what": "« the two clauses »: the conclusion has three.",
+   "fix": "edits[1]"
+  }
+ ],
+ "proposed_question": "ERS 1802.03020, Remark 4.74 (`ersrem:us_remark_better_bounds`, ghd_02_19.tex:993–995): the remark defines neither « a priori bound » nor « improve ». Is Lorentz.Quasilinear.WaveData.ers_remark_4_74_improvement the form of record, so that the row may be marked? A bound is a metric m', with cones inside Minkowski's, whose cones contain those of g(u, du) for every GHD of the data; « improve » means that Corollary 4.73 holds with m' and covers every m-GHD it covered with m; that it covers strictly more is shown on one example. Or is the remark a comment, out of the closure target?",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean",
+   "old": "* **`ersrem:us_remark_better_bounds`** — Remark 4.74, `:993–995`: `Lorentz.Quasilinear.WaveData.ers_remark_4_74_improvement`, in the\n  reading stated under « What Remark 4.74 claims ».",
+   "new": "* `ersrem:us_remark_better_bounds` — Remark 4.74, `:993–995`: `Lorentz.Quasilinear.WaveData.ers_remark_4_74_improvement`, not marked: the\n  paper does not settle the reading, stated under « What Remark 4.74 claims »."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean",
+   "old": "  holds for `m'`. These are the two clauses of `ers_remark_4_74_improvement`.",
+   "new": "  holds for `m'`. The first half is the first clause of `ers_remark_4_74_improvement`, the second its two other clauses. The theorem does not say that more\n  GHDs are covered: that is not true of every better bound (`m' = m` is allowed)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean",
+   "old": "for a time orientation of `m'`; used in the first clause only |",
+   "new": "for a time orientation of `m'`; equality allowed; used in the second and third clauses, not in the first |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean",
+   "old": "* Remark 4.74 is about « the uniqueness results » above it.",
+   "new": "* Remark 4.74 is not marked: « a priori bound » and « improve » are read, not defined by the paper. Another reading of « improve » is strict: some GHD is\n  covered with `m'` and not with `m`; here that is proved for one equation and one set of data only.\n* Remark 4.74 is about « the uniqueness results » above it."
+  }
+ ],
+ "graduation": {
+  "notes": [
+   "Assumes the graduation lists of T-loc-quasilinear-slice/AUDIT-1 and T-loc-quasilinear-achronal-overlap/AUDIT-1 applied first, then `edits`, then these, in order. Simulated: each old occurs once, both TOML files parse.",
+   "SubluminalUniqueness.lean moves to lean-lorentz/Lorentz/ after these replacements; it needs QuasilinearUniqueness and QuasilinearLocal graduated first.",
+   "The mark of erscor:CorUniqueSub, its curation and its binder rows wait for clean audits of Prop 4.63 and Thm 4.64.",
+   "The nl_status_override and nl_reason of erscor:CorUniqueSub are kept."
+  ],
+  "replacements": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean",
+    "old": "import LorentzScaffold.QuasilinearUniqueness\n",
+    "new": "import Lorentz.QuasilinearUniqueness\n"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/SubluminalUniqueness.lean",
+    "old": "import LorentzScaffold.AchronalOverlap\n",
+    "new": "import Lorentz.AchronalOverlap\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.QuasilinearSlice\n",
+    "new": "import Lorentz.QuasilinearSlice\nimport Lorentz.SubluminalUniqueness\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/QuasilinearNesting.lean",
+    "old": "the improved uniqueness of that remark is not stated here.",
+    "new": "the improved uniqueness of that remark is in `Lorentz.SubluminalUniqueness`."
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "\n\n## Conventions",
+    "new": "\n| `Lorentz.SubluminalUniqueness` | ERS 1802.03020, Corollary 4.73 as printed, `S` achronal for Minkowski's metric `m`: an m-GHD and a GHD of the same data for a subluminal equation are equal on the overlap, so an m-GHD is a UGHD; Remark 4.74 in one reading (unmarked): the same with a metric `m'` that bounds the light cones of every GHD of the data in place of `m`, with an instance where `S` is not achronal for `m` |\n\n## Conventions"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "label = \"erscor:CorUniqueSub\"\nnl_status_override = \"proved\"\nnl_reason = \"ersthm:ThmUnique together with the lemma just before it, erslem:two_ghds_subluminal_quasilinear, as the sentence before it says (l.986); no proof environment\"\ndecls = [\"Lorentz.Quasilinear.WaveData.ers_corollary_4_73_of_prop_4_63\", \"Lorentz.Quasilinear.ers_corollary_4_73_of_restart\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.Causality.ers_lemma_4_72\", \"Causal.Causality.ers_theorem_4_64\", \"Causal.IsMDevelopment.isUniqueDevelopment\", \"Causal.Causality.ers_corollary_4_73_secondCountable\", \"Causal.Causality.ers_corollary_4_73_of_isCauchySurfaceOn_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\", \"Causal.Causality.splitBy_of_t1_secondCountable\", \"Causal.Causality.IsCauchySurfaceOn.isAcausalOn_of_t1_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearSlice/Smooth.lean\", \"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/NestedCausalities.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_corollary_4_73_of_restart keeps two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5. The restart is proved too (T-loc-quasilinear-slice, 2026-12-23), and the PDE fact it uses (Lorentz.Quasilinear.smoothUniqueNear). In the paper's notions, for smooth g and F: Lorentz.Quasilinear.WaveData.ers_corollary_4_73_of_prop_4_63, with one hypothesis more than the paper, Prop 4.63 as printed for the two developments. S is asked acausal for m where the paper prints achronal, and a Cauchy surface of U_1 for m in ETT's sense. With S achronal, as printed, the connectedness of U_1 ∩ U_2 is proved (Lorentz.Quasilinear.WaveData.ers_lemma_4_72_printed, T-loc-quasilinear-achronal-overlap, 2026-12-23); the corollary with it is T-loc-quasilinear-uniqueness'. Deferred: the layer-3 lemmas behind it (the quasilinear model, T-pkg-smooth-lorentz). Second countable forms (T-abs-ers-4-72-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T2, second countable background (Causal.ErsSecondCountable); still partial, the other localisation hypotheses named.\"",
+    "new": "label = \"erscor:CorUniqueSub\"\nnl_status_override = \"proved\"\nnl_reason = \"ersthm:ThmUnique together with the lemma just before it, erslem:two_ghds_subluminal_quasilinear, as the sentence before it says (l.986); no proof environment\"\ndecls = [\"Lorentz.Quasilinear.WaveData.ers_corollary_4_73\", \"Lorentz.Quasilinear.WaveData.IsMGHD.isUGHD_of_isAchronal\", \"Lorentz.Quasilinear.rampData_eqOn_of_isGHD\", \"Lorentz.Quasilinear.WaveData.ers_corollary_4_73_of_prop_4_63\", \"Lorentz.Quasilinear.ers_corollary_4_73_of_restart\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.Causality.ers_lemma_4_72\", \"Causal.Causality.ers_theorem_4_64\", \"Causal.IsMDevelopment.isUniqueDevelopment\", \"Causal.Causality.ers_corollary_4_73_secondCountable\", \"Causal.Causality.ers_corollary_4_73_of_isCauchySurfaceOn_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\", \"Causal.Causality.splitBy_of_t1_secondCountable\", \"Causal.Causality.IsCauchySurfaceOn.isAcausalOn_of_t1_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/SubluminalUniqueness.lean\", \"../lean-lorentz/Lorentz/QuasilinearSlice/Smooth.lean\", \"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/NestedCausalities.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-quasilinear-achronal-overlap, 2026-12-23; AUDIT-3): Lorentz.Quasilinear.WaveData.ers_corollary_4_73, for an m-GHD and a GHD of the same data of a subluminal equation with smooth g and F (l.812, l.814, l.974), S connected and achronal for Minkowski's metric, as printed, and met in exactly one point by every inextendible timelike curve, piecewise smooth (the paper gives no definition of a Cauchy hypersurface). It is Theorem 4.64 (Lorentz.Quasilinear.WaveData.ers_theorem_4_64) with Lemma 4.72 (Lorentz.Quasilinear.WaveData.ers_lemma_4_72_printed), as in the paper; no cited hypothesis, and it depends on none of OQ-41 (c), OQ-114, OQ-184. So an m-GHD is a UGHD (l.1053): Lorentz.Quasilinear.WaveData.IsMGHD.isUGHD_of_isAchronal. Instance: an S achronal and not acausal. Lorentz.Quasilinear.WaveData.ers_corollary_4_73_of_prop_4_63 and ers_corollary_4_73_of_restart ask S acausal for m: narrower, not the anchor. The Causal.* names are the layer-1 argument.\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "label = \"ersrem:us_remark_better_bounds\"\ndecls = [\"Lorentz.Quasilinear.WaveData.ers_remark_4_74\", \"Lorentz.Quasilinear.ers_remark_4_74_isConnected_inter\", \"Lorentz.Quasilinear.ers_remark_4_74_of_minkowski\", \"Lorentz.Quasilinear.instance_ers_remark_4_74\", \"Lorentz.TimeOrientation.ambientCausality_curveNestedOn_of_cones\", \"Causal.Causality.ers_lemma_4_72\", \"Causal.Causality.CurveNestedOn.trans\", \"Causal.Causality.LeNested.trans_curveNestedOn\", \"Causal.Causality.LeNested.trans\", \"Causal.Causality.ers_lemma_4_72_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/AchronalOverlap/Basic.lean\", \"../lean-lorentz/Lorentz/AchronalOverlap/Examples.lean\", \"../lean-lorentz/Lorentz/QuasilinearNesting.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/NestedCausalities.lean\", \"Causal/NestedConverse.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 has the nesting in Lean since 2026-12-23: Lorentz.TimeOrientation.ambientCausality_curveNestedOn_of_cones (lean-lorentz, T-loc-quasilinear-nesting), g(u, du) against any metric with wider cones. Lemma 4.72 with any continuous metric m' whose cones contain those of g(u_2, du_2) in place of m is in Lean (T-loc-quasilinear-achronal-overlap, 2026-12-23): Lorentz.Quasilinear.WaveData.ers_remark_4_74, with an instance where S is not achronal for m. Still partial: the improved uniqueness, Cor 4.73 with m', is not stated; it is Theorem 4.64 applied to that lemma (T-loc-quasilinear-uniqueness). Second countable forms (T-abs-ers-4-72-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T2, second countable background (Causal.ErsSecondCountable); still partial, the other localisation hypotheses named.\"",
+    "new": "label = \"ersrem:us_remark_better_bounds\"\ndecls = [\"Lorentz.Quasilinear.WaveData.ers_remark_4_74_improvement\", \"Lorentz.Quasilinear.WaveData.ers_remark_4_74_isUGHD\", \"Lorentz.Quasilinear.WaveData.ers_remark_4_74_eqOn\", \"Lorentz.Quasilinear.instance_ers_remark_4_74_isUGHD\", \"Lorentz.Quasilinear.WaveData.ers_remark_4_74\", \"Lorentz.Quasilinear.ers_remark_4_74_isConnected_inter\", \"Lorentz.Quasilinear.ers_remark_4_74_of_minkowski\", \"Lorentz.Quasilinear.instance_ers_remark_4_74\", \"Lorentz.TimeOrientation.ambientCausality_curveNestedOn_of_cones\", \"Causal.Causality.ers_lemma_4_72\", \"Causal.Causality.CurveNestedOn.trans\", \"Causal.Causality.LeNested.trans_curveNestedOn\", \"Causal.Causality.LeNested.trans\", \"Causal.Causality.ers_lemma_4_72_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/SubluminalUniqueness.lean\", \"../lean-lorentz/Lorentz/AchronalOverlap/Basic.lean\", \"../lean-lorentz/Lorentz/AchronalOverlap/Examples.lean\", \"../lean-lorentz/Lorentz/QuasilinearNesting.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/NestedCausalities.lean\", \"Causal/NestedConverse.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 has the nesting in Lean since 2026-12-23: Lorentz.TimeOrientation.ambientCausality_curveNestedOn_of_cones (lean-lorentz, T-loc-quasilinear-nesting), g(u, du) against any metric with wider cones. Lemma 4.72 with any continuous metric m' whose cones contain those of g(u_2, du_2) in place of m is in Lean (T-loc-quasilinear-achronal-overlap, 2026-12-23): Lorentz.Quasilinear.WaveData.ers_remark_4_74, with an instance where S is not achronal for m. The improved uniqueness is in Lean too (AUDIT-3): Lorentz.Quasilinear.WaveData.ers_remark_4_74_improvement: if the causal cones of g(u, du) are inside those of m' for every GHD of the data, Cor 4.73 holds with m' in place of m, and covers every m-GHD it covered with m; no cited hypothesis; an instance where S is not achronal for m. Still partial for one reason: the paper defines neither « a priori bound » nor « improve », so whether this is the form of record is the author's (question proposed in lean-lorentz/campaign/T-loc-quasilinear-achronal-overlap/AUDIT-3.json). Second countable forms (T-abs-ers-4-72-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T2, second countable background (Causal.ErsSecondCountable); still partial, the other localisation hypotheses named.\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "the connectedness is Lorentz.Quasilinear.WaveData.ers_lemma_4_72_printed (T-loc-quasilinear-achronal-overlap, done); the statement is T-loc-quasilinear-uniqueness'.",
+    "new": "the connectedness is Lorentz.Quasilinear.WaveData.ers_lemma_4_72_printed; the corollary as printed is Lorentz.Quasilinear.WaveData.ers_corollary_4_73 (T-loc-quasilinear-achronal-overlap, done), and the label is marked on it."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "\"Lorentz.Quasilinear.WaveData.ers_lemma_4_72_printed\", \"T-loc-quasilinear-uniqueness\"",
+    "new": "\"Lorentz.Quasilinear.WaveData.ers_lemma_4_72_printed\", \"Lorentz.Quasilinear.WaveData.ers_corollary_4_73\""
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "(T-loc-quasilinear-achronal-overlap, done), and T-loc-quasilinear-uniqueness Cor 4.73 with it.",
+    "new": "(T-loc-quasilinear-achronal-overlap, done), and Cor 4.73 with it, Lorentz.Quasilinear.WaveData.ers_remark_4_74_improvement; not marked, the reading of « a priori bound » and « improve » being the author's."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "\"Lorentz.Quasilinear.ers_remark_4_74_isConnected_inter\", \"Lorentz.Quasilinear.WaveData.ers_remark_4_74\"]",
+    "new": "\"Lorentz.Quasilinear.ers_remark_4_74_isConnected_inter\", \"Lorentz.Quasilinear.WaveData.ers_remark_4_74\", \"Lorentz.Quasilinear.WaveData.ers_remark_4_74_improvement\"]"
+   }
+  ]
+ }
+}

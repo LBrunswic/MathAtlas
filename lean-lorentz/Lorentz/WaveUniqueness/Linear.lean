@@ -31,7 +31,8 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
 ## SCOPE (disclosed)
 
 * The neighbourhood on which `w = 0` may depend on `w`, as in `UniqueNear`: no uniform one is stated. The paper cites one neighbourhood `DS_p`
-  for all solutions, globally hyperbolic with Cauchy surface `S_p`; neither is stated here. So this is not Prop. 4.63.
+  for all solutions, globally hyperbolic with Cauchy surface `S_p`; neither is stated here. So this is not Prop. 4.63,
+  which is `WaveData.ers_prop_4_63_exists_common` in `Lorentz.QuasilinearLocal`, with one neighbourhood for all solutions.
 * In `uniqueNear` the two solutions are C^∞, as in `IsSolution`.
 * `w` is a real function: one equation, not a system.
 * Finite dimension.

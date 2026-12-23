@@ -47,3 +47,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0039](entries/0039-the-quasilinear-equation.md) | pattern | The quasilinear equation, its data and its developments |
 | [0040](entries/0040-the-printed-definitions-of-developments.md) | pattern | Sbierski's printed definitions of developments, bundled |
 | [0041](entries/0041-uniqueness-for-wave-equations.md) | pattern | Uniqueness for wave equations, and energy estimates without slices |
+| [0042](entries/0042-the-restart-for-a-quasilinear-equation.md) | pattern | The restart for a quasilinear equation, and a region that does not contain the Cauchy surface |
+| [0043](entries/0043-one-timelike-curve-and-achronal-surfaces.md) | pattern | Arguments with one timelike curve, and an achronal surface that is not acausal |
+| [0044](entries/0044-local-uniqueness-and-the-printed-uniqueness-theorems.md) | pattern | Local uniqueness in a region, the printed uniqueness theorems, and two developments that differ |

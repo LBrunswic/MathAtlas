@@ -1,0 +1,381 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-quasilinear-local-development",
+ "files": [
+  "scaffold/LorentzScaffold/QuasilinearLocal.lean",
+  "scaffold/LorentzScaffold/QuasilinearLocal/SliceFunction.lean",
+  "scaffold/LorentzScaffold/QuasilinearLocal/LocalUniqueness.lean",
+  "scaffold/LorentzScaffold/QuasilinearLocal/Proposition.lean",
+  "scaffold/LorentzScaffold/QuasilinearLocal/Theorems.lean",
+  "scaffold/LorentzScaffold/QuasilinearLocal/Examples.lean",
+  "campaign/T-loc-quasilinear-local-development/Probe.lean",
+  "campaign/T-loc-quasilinear-local-development/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.QuasilinearLocal (no warning); the six files also pass lake env lean -DwarningAsError=true",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound for all 32 constants of the module, and all 143 of LorentzScaffold.QuasilinearUniqueness with its Examples (AUDIT-1); probe.log is of the 39 before the edits of AUDIT-1",
+ "labels": [
+  {
+   "label": "ersprop:PropLocUniqueness",
+   "tex_lines": [
+    836,
+    838
+   ],
+   "status": "closed",
+   "marked": true,
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_prop_4_63_printed",
+    "Lorentz.Quasilinear.WaveData.ers_prop_4_63_exists_common",
+    "Lorentz.Quasilinear.WaveData.ers_prop_4_63_of_uniqueNear",
+    "Lorentz.Quasilinear.WaveData.isCommonDevelopment_localDevelopmentUnion",
+    "Lorentz.Quasilinear.WaveData.ers_prop_4_63_of_isTimelikeCauchyOn_one",
+    "Lorentz.Quasilinear.WaveData.localUniqueness",
+    "Lorentz.Quasilinear.WaveData.localUniqueness_inf",
+    "Lorentz.Quasilinear.WaveData.exists_localDevelopment",
+    "Lorentz.Quasilinear.WaveData.exists_localDevelopment_forall"
+   ],
+   "printed": "\\begin{proposition}[Local uniqueness]\\label{PropLocUniqueness} Let $ u_1 : U_1 \\to \\R$ and $u_2 : U_2 \\to \\R$ be two globally hyperbolic developments for \\eqref{QuasilinearEq} of the same initial data prescribed on a hypersurface $S \\subseteq \\R^{d+1}$. Then there exists a common globally hyperbolic development $v : V \\to \\R$. \\end{proposition}",
+   "clause_by_clause": [
+    {
+     "clause": "\\eqref{QuasilinearEq} (:809-812): g smooth Lorentz metric valued, F smooth, F(0,0) = 0",
+     "lean": "hg, hF: ContDiff ℝ ∞ of (a, p) ↦ g a p, F a p; V any real normed space of finite dimension, for ℝ^{d+1}. Lorentzian only along the solutions (IsSolution.lorentz). F(0,0) = 0 not asked",
+     "verdict": "at least the paper's"
+    },
+    {
+     "clause": "u_1, u_2 globally hyperbolic developments (:814)",
+     "lean": "D.IsGHD F U₁ u₁, D.IsGHD F U₂ u₂ (Lorentz/QuasilinearEquation/Data.lean): smooth solution on U open, S ⊆ U, u|_S = f₀, du|_S = α₀, (U, g(u,du)) globally hyperbolic for some time orientation, S met in exactly one point by every inextendible timelike curve, piecewise smooth",
+     "verdict": "the paper's; « Cauchy hypersurface » is not defined in the paper, the reading is that of IsGHD"
+    },
+    {
+     "clause": "of the same initial data prescribed on a hypersurface S (:814)",
+     "lean": "one D : WaveData g K Sig for both; S = range D.emb, a smooth embedding, dim K + 1 = dim V; X(f₀) = α₀(X); S spacelike for g(f₀, α₀)",
+     "verdict": "the paper's, S embedded without boundary; connectedness of S (:814) is not asked, so more general"
+    },
+    {
+     "clause": "there exists a common globally hyperbolic development v : V → ℝ (:819: a GHD of the initial data with V ⊆ U_1 ∩ U_2 and v = u_1|_V = u_2|_V)",
+     "lean": "ers_prop_4_63_exists_common: ∃ O v, D.IsGHD F O v ∧ O ≤ U₁ ⊓ U₂ ∧ EqOn v u₁ O ∧ EqOn v u₂ O. ers_prop_4_63_printed is the same with v = u₁: ∃ O ≤ U₁ ⊓ U₂, D.IsGHD F O u₁ ∧ EqOn u₁ u₂ O, the hypothesis hlocal of the …_of_prop_4_63 theorems",
+     "verdict": "the paper's"
+    }
+   ],
+   "candidate_for_a_mark": "marked on ers_prop_4_63_exists_common (AUDIT-1)",
+   "hypotheses": [
+    {
+     "paper": "g smooth, Lorentz metric valued",
+     "here": "smooth; Lorentzian along the solutions only",
+     "note": "weakened, footnote of :812"
+    },
+    {
+     "paper": "F smooth, F(0,0) = 0",
+     "here": "smooth",
+     "note": "F(0,0) = 0 not asked"
+    },
+    {
+     "paper": "S connected (:814)",
+     "here": "not used",
+     "note": "weakened"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Precision, not an error, :843. The paper cites one neighbourhood DS_p on which any two solutions with the data agree; the proposition compares two given solutions, and its Lean proof uses a neighbourhood that depends on the two (UniqueNear). The paper's statement for all solutions is also proved, given one solution near p, which the paper has: exists_localDevelopment_forall, for g smooth, from UniqueNear and the restart of Thm 4.64.",
+    "Precision, :843. « DS_p is globally hyperbolic » does not say for which metric, and g(u, du) depends on the solution. Here it is g(u_1, du_1), equal to g(u_2, du_2) on DS_p; nothing is asked of g(v, dv) for a third solution v.",
+    "Precision, :843. « It is immediate that V is globally hyperbolic with Cauchy hypersurface S »: the union of the DS_p is not argued, and the argument in Lean uses that S is a Cauchy surface of the globally hyperbolic (U_1, g(u_1, du_1)) (Causal.Causality.ers_prop_4_63_globallyHyperbolicOn_secondCountable).",
+    "The second development is used only as a solution with the data on U_2 ⊇ S (ers_prop_4_63_of_uniqueNear). No error found."
+   ],
+   "questions": []
+  },
+  {
+   "label": "ersthm:ThmUnique",
+   "tex_lines": [
+    858,
+    860
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_64",
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_64_component_smooth"
+   ],
+   "hypotheses": [
+    {
+     "paper": "g smooth, Lorentz metric valued",
+     "here": "smooth; Lorentzian along the solutions only",
+     "note": "weakened, footnote of :812"
+    },
+    {
+     "paper": "F smooth, F(0,0) = 0",
+     "here": "smooth",
+     "note": "F(0,0) = 0 not asked"
+    },
+    {
+     "paper": "S a connected hypersurface",
+     "here": "the image of a smooth embedding of a manifold without boundary, [PreconnectedSpace Sig]",
+     "note": "S may be empty"
+    },
+    {
+     "paper": "U_1 ∩ U_2 connected",
+     "here": "carried; the component form does without it",
+     "note": ""
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "ersrem:RemTime",
+   "tex_lines": [
+    914,
+    916
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_remark_4_67"
+   ],
+   "hypotheses": [
+    {
+     "paper": "g smooth, Lorentz metric valued",
+     "here": "smooth; Lorentzian along the solutions only",
+     "note": "weakened, footnote of :812"
+    },
+    {
+     "paper": "F smooth, F(0,0) = 0",
+     "here": "smooth",
+     "note": "F(0,0) = 0 not asked"
+    },
+    {
+     "paper": "S a connected hypersurface",
+     "here": "the image of a smooth embedding of a manifold without boundary, [PreconnectedSpace Sig]",
+     "note": "S may be empty"
+    },
+    {
+     "paper": "one normal of S future-directed in U_1 and in U_2",
+     "here": "two time orientations that agree at the points of S",
+     "note": "the equivalence with the normal is not stated"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "erscor:CorDisCon",
+   "tex_lines": [
+    921,
+    923
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_corollary_4_68"
+   ],
+   "hypotheses": [
+    {
+     "paper": "g smooth, Lorentz metric valued",
+     "here": "smooth; Lorentzian along the solutions only",
+     "note": "weakened, footnote of :812"
+    },
+    {
+     "paper": "F smooth, F(0,0) = 0",
+     "here": "smooth",
+     "note": "F(0,0) = 0 not asked"
+    },
+    {
+     "paper": "S a connected hypersurface",
+     "here": "the image of a smooth embedding of a manifold without boundary, [PreconnectedSpace Sig]",
+     "note": "S may be empty"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "erscor:globally_defined_globally_hyperbolic",
+   "tex_lines": [
+    926,
+    928
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_corollary_4_69"
+   ],
+   "hypotheses": [
+    {
+     "paper": "g smooth, Lorentz metric valued",
+     "here": "smooth; Lorentzian along the solutions only",
+     "note": "weakened, footnote of :812"
+    },
+    {
+     "paper": "F smooth, F(0,0) = 0",
+     "here": "smooth",
+     "note": "F(0,0) = 0 not asked"
+    },
+    {
+     "paper": "S a connected hypersurface",
+     "here": "the image of a smooth embedding of a manifold without boundary, [PreconnectedSpace Sig]",
+     "note": "S may be empty"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "erscor:CorSupLum",
+   "tex_lines": [
+    959,
+    963
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_corollary_4_71"
+   ],
+   "hypotheses": [
+    {
+     "paper": "g smooth, Lorentz metric valued",
+     "here": "smooth; Lorentzian along the solutions only",
+     "note": "weakened, footnote of :812"
+    },
+    {
+     "paper": "F smooth, F(0,0) = 0",
+     "here": "smooth",
+     "note": "F(0,0) = 0 not asked"
+    },
+    {
+     "paper": "S a connected hypersurface",
+     "here": "the image of a smooth embedding of a manifold without boundary, [PreconnectedSpace Sig]",
+     "note": "S may be empty"
+    },
+    {
+     "paper": "a vector field T",
+     "here": "T of class C¹",
+     "note": "regularity not printed"
+    },
+    {
+     "paper": "S connected",
+     "here": "connected and non-empty",
+     "note": ""
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "erscor:CorUniqueSub",
+   "tex_lines": [
+    988,
+    991
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_corollary_4_73_of_prop_4_63"
+   ],
+   "hypotheses": [
+    {
+     "paper": "g smooth, Lorentz metric valued",
+     "here": "smooth; Lorentzian along the solutions only",
+     "note": "weakened, footnote of :812"
+    },
+    {
+     "paper": "F smooth, F(0,0) = 0",
+     "here": "smooth",
+     "note": "F(0,0) = 0 not asked"
+    },
+    {
+     "paper": "S a connected hypersurface",
+     "here": "the image of a smooth embedding of a manifold without boundary, [PreconnectedSpace Sig]",
+     "note": "S may be empty"
+    },
+    {
+     "paper": "S achronal for Minkowski",
+     "here": "acausal",
+     "note": "strengthened; T-loc-quasilinear-achronal-overlap"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "items": [
+  {
+   "item": "Causal.Causality.LocalUniqueness on U₁ ∩ U₂ and in a region L",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.localUniqueness_inf",
+    "Lorentz.Quasilinear.WaveData.localUniqueness"
+   ],
+   "note": "g C², F arbitrary with UniqueNear g F. localUniqueness has the type of the field RestartsIn.localUniq (checked in Probe.lean). S need not be in L; no global hyperbolicity is asked of U₁."
+  },
+  {
+   "item": "versions for g C²",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.isCommonDevelopment_localDevelopmentUnion",
+    "Lorentz.Quasilinear.WaveData.ers_prop_4_63_of_isTimelikeCauchyOn_one"
+   ],
+   "note": "S a Cauchy surface in ETT's sense, or met once by the piecewise C¹ timelike curves. IsGHD uses piecewise smooth curves, and its equivalence with ETT's notion asks g smooth; so the IsGHD form (ers_prop_4_63_of_uniqueNear) asks g smooth, F arbitrary."
+  },
+  {
+   "item": "Thm 4.64 with hlocal discharged",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_64"
+   ],
+   "note": "one line from ers_theorem_4_64_of_prop_4_63"
+  },
+  {
+   "item": "Thm 4.75, agreement of local developments of the same data",
+   "status": "localUniq discharged; left hmeet, hσ",
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_75_eqOn_of_data"
+   ]
+  },
+  {
+   "item": "Thms 4.79, 4.80",
+   "status": "hlocal discharged; left hex, hDm, hG; S acausal",
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_79_smooth",
+    "Lorentz.Quasilinear.WaveData.ers_theorem_4_80_smooth"
+   ]
+  },
+  {
+   "item": "not asked: one DS_p for all solutions",
+   "status": "closed, g smooth",
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.eqOn_of_solves",
+    "Lorentz.Quasilinear.WaveData.exists_localDevelopment_forall"
+   ]
+  }
+ ],
+ "instances": [
+  "Lorentz.Quasilinear.exData_common: g(u,du) = -dt² + (1 + u² + (∂₀u)²)|dx|², F = 0, S = {t = 0}; u₁ = t on {-1 < t < 2}, u₂ = cutU on {-2 < t < 1}; neither domain contains the other. On the overlap both are t, so the equality there is known beforehand: it is an instance of the hypotheses.",
+  "Lorentz.Quasilinear.exU_eqOn_of_isGHD (QuasilinearUniqueness): any GHD (U, u) of these data has u = t on {a < t < b} ∩ U. The conclusion is not known beforehand.",
+  "Lorentz.Quasilinear.spiral_instance_corollary_4_68 (QuasilinearUniqueness.Examples): two GHDs of the same data that differ on their overlap.",
+  "Lorentz.Quasilinear.exData_eqOn_of_solves: any solution on {a < t < b} with these data is t.",
+  "Lorentz.Quasilinear.exData_localUniqueness_cone: LocalUniqueness in L = {|t| + |x| < 2}, S not contained in L."
+ ],
+ "findings": [],
+ "questions": [],
+ "extra_decls": [
+  "Lorentz.exists_slice_function",
+  "Lorentz.Quasilinear.WaveData.exists_slice_gradient",
+  "Lorentz.Quasilinear.WaveData.IsGHD.congr",
+  "Lorentz.TimeOrientation.globallyHyperbolicOn_imageOpens"
+ ],
+ "kb_proposals": [
+  "Prop 4.63 is a theorem: WaveData.ers_prop_4_63_printed gives hlocal of every …_of_prop_4_63 theorem; the theorems of QuasilinearUniqueness have it discharged.",
+  "LocalUniqueness for (4.61) in any region L: WaveData.localUniqueness (g C², UniqueNear g F), the field RestartsIn.localUniq.",
+  "A solution on the domain of a connected development with the same data is that development, with nothing asked of its metric: WaveData.eqOn_of_solves.",
+  "A smooth local equation of an embedded hypersurface of a vector space, zero set exactly S, given transverse direction: exists_slice_function. exists_local_time is C¹ and vanishes on S only one way.",
+  "Global hyperbolicity of an open subset of the spacetime W read in M: TimeOrientation.globallyHyperbolicOn_imageOpens. Causal.IsEMorphismOn.globallyHyperbolicOn_image is in Causal.UnionGloballyHyperbolic, which this package does not import."
+ ],
+ "notes": "Theorems.lean and Examples.lean import LorentzScaffold.QuasilinearSlice.Smooth (its state after the audit); SliceFunction, LocalUniqueness and Proposition import nothing of the slice scaffold, so Prop 4.63 can graduate first. Theorem 4.64, Remark 4.67, Corollaries 4.68, 4.69, 4.71 are in LorentzScaffold.QuasilinearUniqueness (AUDIT-1: the …_smooth forms of them were duplicates). On graduation: LorentzScaffold.* to Lorentz.*, the README row, kb, and the SCOPE of QuasilinearSlice/Smooth.lean, which says that hlocal is not proved. Thm 4.82: hlocal in a component for a general cau is not discharged here."
+}

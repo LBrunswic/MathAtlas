@@ -132,6 +132,11 @@ embedded hypersurface with `f₀`, `α₀`; `D.Solves F` is the `sol` of the the
 orientation, globally hyperbolic, `S` met in exactly one point by every inextendible timelike curve. For a subluminal `g` the orientation can be
 taken to increasing `x⁰`, and `waveCausality hsub u` is the causality of `g(u, du)` for every function `u`, the `cau` of the theorems.
 
+That two developments have a connected intersection (ERS 4.70, 4.72) is proved with one timelike curve, the integral curve of a smooth timelike field,
+and Cauchy surfaces by timelike curves: no acausality of `S`, no ETT curve and no regularity of the metric beyond continuity
+(`Lorentz/TimelikeLines/`, `Lorentz/AchronalOverlap/`). A second metric that bounds the light cones is a `Metric E W` on an open `W` that contains
+both domains; the comparison of cones is asked on `U₂` only.
+
 ## 6. Geodesics and the exponential map
 
 Geodesics are done (`Lorentz/Geodesic/`): integral curves of the spray **in a chart**, where
@@ -170,7 +175,12 @@ For (4.61) local uniqueness is not cited: it is a theorem near one point (`Loren
 `F` locally Lipschitz, `Quasilinear.smoothUniqueNear V` for all smooth `g` and `F`. The estimate has the weight `e^{-λs}` and a cut-off, and
 integrates a divergence over the whole space: no slices, no Grönwall. A theorem on one equation may still take `Quasilinear.UniqueNear g F`,
 which is weaker than `SmoothUniqueNear V`; for `F` only continuous it can be false (`not_uniqueNear_sqrt`). The step from there to a common
-globally hyperbolic development, ERS Prop. 4.63, is geometry. The theorem is for one real unknown, so it says nothing on the vacuum equations.
+globally hyperbolic development, ERS Prop. 4.63, is geometry, `Lorentz/QuasilinearLocal/`: small double cones of a chart whose first coordinate is a smooth
+local equation of `S` (`exists_slice_function`), then their union; no domain of dependence. So ERS Prop. 4.63, Theorem 4.64, Remark 4.67 and Corollaries 4.68,
+4.69, 4.71 cite nothing (`Lorentz/QuasilinearUniqueness.lean`); what stays cited for (4.61) is local existence only. The step from there to a larger common development, Theorem 4.64, Steps 3 to 5, is
+`Lorentz/QuasilinearSlice/`: a level of the time separation (`exists_isSlice`), uniqueness near one of its points, and
+`Causal.Causality.exists_cauchy_slice_future`; no domain of dependence. In a region `L` that does not contain `S`, first pass to the
+causally convex open set where `S ∩ L` is the Cauchy surface (`Causal.Causality.exists_regionOn`). The theorem is for one real unknown, so it says nothing on the vacuum equations.
 
 A class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has
 `LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8

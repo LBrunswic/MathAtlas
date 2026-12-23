@@ -1,0 +1,20 @@
+import Lorentz.AchronalOverlap
+
+open Lorentz Lorentz.Quasilinear
+
+#check @WaveData.ers_lemma_4_72_printed
+#check @ers_lemma_4_72_of_isAchronal
+#check @ers_remark_4_74_isConnected_inter
+#print axioms TimeOrientation.IsTimelikeCauchyOn.mapsTo_of_isAchronal
+#print axioms TimeOrientation.exists_contDiffOn_isFutureTimelike
+#print axioms isPreconnected_inter_of_isAchronal
+#print axioms TimeOrientation.IsTimelikeCauchyOn.of_cones
+#print axioms TimeOrientation.isAchronal_of_cones
+#print axioms ers_lemma_4_72_of_isAchronal
+#print axioms WaveData.ers_lemma_4_72_printed
+#print axioms ers_remark_4_74_isConnected_inter
+#print axioms ers_remark_4_74_of_minkowski
+#print axioms WaveData.ers_remark_4_74
+#print axioms graph_isTimelikeCauchyOn
+#print axioms instance_ers_lemma_4_72_printed
+#print axioms instance_ers_remark_4_74

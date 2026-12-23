@@ -42,7 +42,7 @@ provides `curve_nested`, `is_causal`). Paper: Eperon–Reall–Sbierski 1802.030
    `Causal.Causality M`. Cones inside those of a metric of `M` give `LeNested`, `LtNested` and
    `CurveNestedOn` (`ambientCausality_nested_of_cones`, `ambientCausality_curveNestedOn_of_cones`);
    with a metric other than Minkowski's this is the nesting behind the remark after Corollary 4.73
-   (better bounds on the light cones); the improved uniqueness of that remark is not stated here.
+   (better bounds on the light cones); the improved uniqueness of that remark is in `Lorentz.SubluminalUniqueness`.
 2. **Subluminal.** `Quasilinear.curveNestedOn_minkowski`: `CurveNestedOn C_g C_m U` for the time
    orientation pointing to increasing `x⁰`, which exists (`Quasilinear.exists_timeOrientation`, the
    paper's `T^μ = -g^{0μ}`, `:108`); `curveNestedOn_minkowski_or_dual` for any time orientation, `U`
@@ -90,7 +90,7 @@ provides `curve_nested`, `is_causal`). Paper: Eperon–Reall–Sbierski 1802.030
   nesting is between the causal curves of the two causalities (`Causal.Causality.CausalCurveOn`), which
   need not be C¹ for either; no equality of `≤` is claimed.
 * `Quasilinear.ers_lemma_4_72` keeps `S` acausal for Minkowski, where the paper prints achronal (OQ-41 (c),
-  accepted by DEC-161).
+  accepted by DEC-161). The lemma as printed is `Quasilinear.WaveData.ers_lemma_4_72_printed` (`Lorentz.AchronalOverlap`).
 * `{t = 0}` is shown to be a Cauchy surface of the slab for the timelike curves of `g(u, du)` only, not in
   ETT's sense, so neither `Quasilinear.ers_lemma_4_72` nor `Quasilinear.ers_lemma_4_86` is applied to it.
 * Not here: `InextensibleNestedOn` (`Lorentz.QuasilinearInextensible`), the integral curves of (4.62)

@@ -31,7 +31,13 @@ import Lorentz.VacuumRestart
 import Lorentz.CauchyNotions
 import Lorentz.QuasilinearFrontier
 import Lorentz.QuasilinearEquation
+import Lorentz.AchronalOverlap
 import Lorentz.WaveUniqueness
+import Lorentz.QuasilinearSlice
+import Lorentz.SubluminalUniqueness
+import Lorentz.QuasilinearLocal
+import Lorentz.QuasilinearUniqueness
+import Lorentz.QuasilinearUniqueness.Examples
 import Lorentz.VacuumGeometry
 import Lorentz.Ricci
 import Lorentz.SecondFundamentalForm

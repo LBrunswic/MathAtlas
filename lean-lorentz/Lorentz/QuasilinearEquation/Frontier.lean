@@ -22,7 +22,7 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
 
 ## SCOPE (disclosed)
 
-* `hex`, `hDm`, `hG`, `hlocal`, `hstep` stay named. In `hlocal` and `hstep` the first development is an m-GHD.
+* `hex`, `hDm`, `hG`, `hlocal`, `hstep` stay named; `hstep` is proved in `Lorentz.QuasilinearSlice`. In `hlocal` and `hstep` the first development is an m-GHD.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
