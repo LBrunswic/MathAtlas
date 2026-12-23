@@ -19,7 +19,7 @@ neighbourhood of each of its points (O'Neill, *Semi-Riemannian Geometry*, Ch. 5,
 ## SCOPE (disclosed)
 
 * No positivity of the metric is used: the convexity is that of a Hilbert norm of the chart, not of a
-  distance of `g`. The causality of `V` is T-lor-exp-convex's.
+  distance of `g`. The causality of `V` is in `Lorentz.ConvexCausality`.
 * No uniformity over a compact set, and no countable cover by convex sets, is stated.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

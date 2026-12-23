@@ -25,7 +25,8 @@ For a time-oriented metric and `v ∈ T_x M` in the domain of `exp`:
 ## SCOPE (disclosed)
 
 * Only the implication from the vector to the relation. That every point near `x` in the chronological
-  future of `x` is reached by a timelike geodesic is T-lor-exp-convex's.
+  future of `x` is reached by a timelike geodesic is in
+  `Lorentz.ConvexCausality`.
 * The past is the future of `τ.reverse`; it is not restated.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

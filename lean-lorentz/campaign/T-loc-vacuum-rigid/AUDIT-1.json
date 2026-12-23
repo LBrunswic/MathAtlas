@@ -1,0 +1,55 @@
+{
+ "target": "T-loc-vacuum-rigid",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "mghdlem:IsoConnected",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Metric.IsIsometricMap.eq_of_firstOrderEqAt. Isometric immersion (footnote l.371: an immersion that preserves the metric): IsIsometricMap, C^1 with psi^* g' = g, immersion is a consequence; C^2 asked, the paper is smooth (l.341). M connected: PreconnectedSpace. Time orientation, d >= 1, second countability, Hausdorff M: not used. Hausdorff M': part of 'manifold'. Agreement at p: FirstOrderEqAt is psi1 p = psi2 p and equal differentials (firstOrderEqAt_iff). Equal dimension: finrank E = finrank E'. l.343 reads 'We moreover assume that all Lorentzian manifolds we consider are connected and time oriented. The dimension of the Lorentzian manifolds is denoted by \\(d+1\\), where \\(d \\geq 1\\).' It is a stipulation of the section, for all the Lorentzian manifolds of the paper, with one d (also the dimension of the initial data, l.353); the proof of the lemma (l.447) and that of Lemma 3.3 ('psi|_V a diffeomorphism') use it. So the hypothesis is carried, not added, and it is disclosed in the checklist, in SCOPE and in the REPORT: the mark stands. The auditor derived, in a scratch file, the printed lemma with everything C^infinity and the differentials written out (standard axioms)."
+  },
+  {
+   "label": "mghdcor:welldefined",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. Only the last step is here; what is missing (equal differentials on Sigma, U1 cap U2 connected) is disclosed."
+  }
+ ],
+ "items": [
+  {"item": "counterexample timeAxis_hyperbola", "ok": true, "notes": "-cosh^2 + sinh^2 = -1; at 0 both maps have value 0 and derivative (1, 0); the maps differ at t = 1. The source is a connected 1-dimensional Lorentzian manifold, which l.343 excludes twice (d >= 1, one d), so it refutes l.439 read without l.343 and nothing else, as the finding says."},
+  {"item": "rigid", "ok": true, "notes": "TimeOrientation.isRigidFor concludes Causal.CBG.IsRigidFor of the pin itself: V open and connected (non-empty), two maps, O open, non-empty, O <= V. The field asks T2Space N only; the source need not be Hausdorff here either."},
+  {"item": "fields of Causal.CBG.Geometry", "ok": true, "notes": "The auditor assembled a term of type Causal.CBG.Geometry from the Probe: isMor_mono, isMor_of_locally, isMor_id, isMor_comp, isMor_congr, isEMorphismOn_of_isMor, absolutelyMinimalOn, isMor_inv, restrict, isMor_corestrict_iff, rigid, and isMor_sing with sing empty typecheck in the pinned form, n = infinity; the other fields were left as sorry. Only `glue` is a problem: first finding."},
+  {"item": "IsMorOn", "ok": true, "notes": "C^n on the open W, isometric and future-preserving at the points of W, nothing off W; mfderiv at a point of the open W depends on the germ only, so congr holds. n in {1, ..., infinity, omega}."},
+  {"item": "isEMorphismOn", "ok": true, "notes": "Concludes Causal.IsEMorphismOn of the pin (Causal/CauchyExtension.lean:182), all five fields; continuous metrics, n != 0, equal finite dimensions, which cannot be dropped (isOpen_image)."},
+  {"item": "instances", "ok": true, "notes": "Boosts, translations and the reflection satisfy the hypotheses; the reflection example proves that its first-order agreement fails at 0 by applying Lemma 3.1 itself, which is a real instance of it."},
+  {"item": "overlap", "ok": true, "notes": "contMDiffAt_of_leftInvOn is the C^n, on-W form of contMDiffAt_leftInverse (Lorentz/IsometricEmbedding.lean:180, C^1, global): no duplicate. The rest builds on IsometricEmbedding and Exp/Isometry. No name collision found in lean-lorentz; the Hausdorff tangent bundle was not found in mathlib."}
+ ],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard", "notes": "lake env lean with -DwarningAsError=true on Morphism, Rigid, Examples, and lake env lean on the root file and Probe.lean; no output but the axioms. As dispatched, no lake build."},
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/IsometryRigid/Morphism.lean:48-55 (SCOPE); campaign/T-loc-vacuum-rigid/REPORT.json, items[1].note and notes",
+   "what": "The field Geometry.glue is not merely unproved for structures that carry a Lorentz.TimeOrientation: it is false. glue is asked on every topological space Z, Hausdorff or not, and TimeOrientation is one global continuous timelike field, while morphisms preserve only the cones. Take two copies of the Minkowski plane and glue them along disjoint small discs D_k with centres c_k tending to 0, by the isometry of D_k onto its image that sends c_k to c'_k, c'_k tending to 0, with linear part the boost of rapidity k (radii small enough that the images are disjoint). The transition is a smooth morphism (of_locally) and the inclusions are open embeddings. A glued orientation would give fields T1, T2, continuous on the two pieces, future timelike, with T2(c'_k) = B_k T1(c_k); but the sum of the two components of B_k T1(c_k) is exp(k) times a quantity with a positive limit, so T2 is not continuous at 0. The last step is checked in Lean by the auditor (standard axioms), the gluing is by hand. So the REPORT's 'T-loc-vacuum-geometry can start from' the Probe's Str is not true as it stands. IsMorOn and every theorem of the target are unaffected.",
+   "fix": "State it in the SCOPE of Morphism.lean and in the evidence of T-loc-vacuum-geometry, and choose there: (a) the pin's glue asks [T2Space Z] [ConnectedSpace Z], and the instance uses Geroch's theorem (a connected Hausdorff manifold with a Lorentzian metric is second countable) and a partition of unity; at Causal/CBG/Maximal.lean:896 both facts are in Lean (maxSpace_t2, maxSpace_connected), at Ppcm.lean:735 Hausdorffness is t2Space_gluing_mcghd's and connectedness ppcm_connectedSpace's; or (b) the structure carries a time orientation given locally (a continuous choice of cones), and IsMorOn and the causality are read through the cones."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/sbierski-mghd/ledger/ledger.toml ([lean] root = ../../../lean-causal); scaffold/LorentzScaffold/IsometryRigid/Rigid.lean:8",
+   "what": "The mark has no effect on the ledger: sbierski-mghd reads lean-causal only, and no paper's ledger.toml names lean-lorentz. The row mghdlem:IsoConnected stays partial after graduation, and its curation note ('The smooth-vacuum layer 3 is not built') becomes false.",
+   "fix": "At graduation, either add lean-lorentz as a [[lean.extra]] root of this ledger (tools/ledger.py supports it) and curate the row on Lorentz.Metric.IsIsometricMap.eq_of_firstOrderEqAt, or keep the row partial and rewrite its note. In both cases bind Lorentz.TimeOrientation.isRigidFor in binder.toml, rows IsoConnected and welldefined, model smooth-vacuum, in place of the target id."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-loc-vacuum-rigid/REPORT.json, labels[0].findings",
+   "what": "The finding is correct, but it is a remark on precision, not an error of the paper: l.343 supplies the hypothesis. Copied into the curation as 'false', it could be read as a refutation.",
+   "fix": "Word it for the author as: 'Lemma 3.1 uses the convention of l.343 that M and M' have the same dimension; it could be recalled in the statement, since the lemma fails without it.'"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/IsometryRigid/Morphism.lean:415, 421",
+   "what": "Trailing spaces, on lines longer than 100 characters.",
+   "fix": "Break the lines."
+  }
+ ]
+}

@@ -109,7 +109,13 @@ domain is open and `exp` is C^m on it (`Lorentz/GaussLemma/ExpDomain.lean`). Con
 (`Lorentz/ConvexNbhd/`): `Metric.IsConvexNormal g m V w` for a set, with `w x y` the initial velocity of the
 geodesic from `x` to `y`. The Gauss lemma (`Lorentz/GaussLemma/`): `Metric.IsNormalNbhd g x Φ` at one centre,
 where `≪` and `≤` from `x` are the timelike and causal vectors (`lt_iff`, `le_iff`; finite dimension for `≤`,
-through push-up). What remains is their use for the causality of a convex set (T-lor-exp-convex).
+through push-up). The causality of a
+convex set `V` (`Lorentz/ConvexCausality/`): `x ≪_V y` iff `w x y` is future timelike, `x ≤_V y` iff `y = x` or
+it is future causal; `≤_V` is closed, `V` is strongly causal, and lenses |t| < a − c|x|² in a chart give
+arbitrarily small neighbourhoods both convex and globally hyperbolic (a chart ball need not be). Rigidity
+(`Lorentz/IsometryRigid/`): C² isometric maps that agree to first order at a point agree, and
+`TimeOrientation.IsMorOn n W f` is the morphism of the smooth geometries of `Causal.CBG`. What remains: the
+time separation (T-lor-time-separation) and null geodesics (T-lor-null-geodesics).
 
 ## 7. What stays cited
 

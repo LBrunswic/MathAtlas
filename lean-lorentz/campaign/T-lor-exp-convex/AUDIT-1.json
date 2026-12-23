@@ -1,0 +1,90 @@
+{
+ "target": "T-lor-exp-convex",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "items": [
+  {
+   "item": "1. lt_iff, le_iff, past and restrict forms",
+   "faithful": true,
+   "notes": "x <<_V y iff w x y future timelike; x <=_V y iff y = x or w x y future causal. y = x is on its own side because w x x = 0 is not a causal vector; both relations are taken inside V, not in M. Hypotheses: C2 metric, C3 Hausdorff manifold, m != 0, g.IsStrong for <<, finite dimension for <= (push-up). The past forms use -w x y at the same base point x. The spacetime V is tau.restrict V, whose causality is (tau.causality.restrict V).toSubtype by TimeOrientation.restrict_causality."
+  },
+  {
+   "item": "2. isClosed_le, noCausalEndpoint, exists_notMem_of_isCompact",
+   "faithful": true,
+   "notes": "Closed in V x V with the subspace topology, not in M x M: right. No imprisonment: for each t0 of the interval there is a later t and an earlier t with c t outside K. That is not 'leaves for ever', as the SCOPE says. Neither consumer needs it: inextensibleNestedOn_top and T-abs-inextensible-nested-local ask closed J of points, J != {x}, causal, strongly causal, arc-connected, all delivered. The stronger form holds: finding 1."
+  },
+  {
+   "item": "3. isCausal, stronglyCausal, locallyStronglyCausal",
+   "faithful": true,
+   "notes": "These are Causal.Causality.IsCausal, StronglyCausal, StronglyCausalOn, LocallyStronglyCausal, the ladder's definitions. causality_locallyStronglyCausal claims nothing global on M."
+  },
+  {
+   "item": "4. exists_lens_basis, exists_isConvexNormal_globallyHyperbolic",
+   "faithful": true,
+   "notes": "The chart is chartAt E x0, in which the metric at x0 is an arbitrary Lorentzian form, not Minkowski's; exists_lensForm normalises it (S = -g(T,T) g + l^2, l = -g(T,.)), so no normal coordinates are needed. Order of the choices: c from the Christoffel bound, V0 with 16 c^2 S < 1 and the cones S <= 4 l^2, then a. f'' <= D f'^2 gives convexity with the w of V0. Along <=_{V0} a + l - cS increases and a - l - cS decreases, since |2cS(z,u)| <= l(u): this gives causal convexity in V0, and puts a diamond in a compact D contained in V, in which it is closed. One theorem gives compact closure in U, connected, convex and ETT-globally hyperbolic for the same V."
+  },
+  {
+   "item": "4b. the disc",
+   "faithful": true,
+   "notes": "By hand: (0,s), 3/5 <= s < 1, has |s - 3/5| < 3/5, hence is in the diamond of (-3/5,3/5) and (3/5,3/5); the limit (0,1) is outside the disc. Correct finding; by homothety it holds for a disc of any radius."
+  },
+  {
+   "item": "5. shapes for the consumers, instances",
+   "faithful": true,
+   "notes": "exists_nestedLocal_nhds was rewritten by restrict_causality to (tau.causality.restrict V).toSubtype with V <= W, and checked in a probe: it fits T-abs-inextensible-nested-local. isArc_of_lt, chronalCurveOn_of_lt and continuousOn_exp_smul fit T-lor-chronal-polygons. rindler_plane_le_iff: with A = e^{D(x+t)}, B = e^{D(x-t)}, (A-1)(B-1) <= 0 and B <= A iff |Dx| <= Dt; 200000 random pairs agree. The curved instance e^{2x^2}(-dt^2+dx^2) is not flat."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build LorentzScaffold.ConvexCausality; the five files under -DwarningAsError=true; #print axioms on every declaration the REPORT names (items and extra_decls); import gate ok."
+ },
+ "scope": "Nothing of this target outside its files and campaign directory; the other changes of the tree are other lanes'.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexCausality/Abstract.lean:74-128, Relations.lean:373",
+   "what": "The non-imprisonment theorem is weaker than what its own hypotheses give, and asks more than it needs. The curve is eventually outside K at both ends, with only J^+-(x) closed (not <= in X x X), and without T2. The proof is shorter: a cluster point P in K has d s <= P for all s, and a causally convex neighbourhood of P then holds the tail.",
+   "fix": "Replace the two theorems by those of the field `lean` (compiled in a probe, standard axioms) and restate IsConvexNormal.exists_notMem_of_isCompact as (exists t1 in I, for all t in I, t1 <= t -> c t not in K) and the past form; the present statement follows by taking max t0 t1. Update SCOPE line 19 of Abstract.lean. Optional for the consumers."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexCausality/Relations.lean:20",
+   "what": "The docstring names Metric.IsConvexNormal.locallyStronglyCausal, which does not exist.",
+   "fix": "Write `Metric.causality_locallyStronglyCausal`."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexCausality/Relations.lean:5, ConvexCausality.lean:8, programme/roadmap.toml (title of T-lor-exp-convex)",
+   "what": "The citation looks wrong. From memory (no copy of O'Neill in the hub), Ch. 5, Prop. 34 is the maximality of the radial geodesic in a normal neighbourhood; the statement on <=, << and the closedness in a convex open set is Ch. 14, Lemma 2.",
+   "fix": "Check in the book, then cite Ch. 14, Lemma 2 (with Ch. 5, Lemma 33 for the timecone)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexCausality/Abstract.lean:1; REPORT.json notes",
+   "what": "Abstract.lean 'could move to lean-causal' is true of its statements but not of the file as it stands: it imports Lorentz.GloballyHyperbolic for Causal.Causality.stronglyCausal_iff_diamond_subset. There is no duplicate in lean-causal; the nearest is Inextensible.not_tendsto_atTop_of_le (Causal/LimitCurves.lean:182). The import of Causal.Static is right: not_tendsto_atTop is there, and LimitCurves has no olean in the pin.",
+   "fix": "Graduate it in lean-lorentz now. Later move it to lean-causal together with stronglyCausal_iff_diamond_subset and stronglyCausal_iff_curve (Lorentz/GloballyHyperbolic.lean:92-125), and bump the pin."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexCausality/GloballyHyperbolic.lean:19-23",
+   "what": "'|t| < a - c|x|^2, t the time of g_{x0} along the orienting field' is exact only for a unit field: l and S carry the factors |T| and |T|^2. Line 19 has 179 characters.",
+   "fix": "Add 'up to the length of the orienting field at x0', and rewrap."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexCausality/Abstract.lean, Lens.lean, Examples.lean",
+   "what": "No hypothesis checklist (kb 0006); Examples.lean has no SCOPE either.",
+   "fix": "Add them: Abstract (locally compact, T2, arc-connected, causal, <= closed), Lens (finite dimension only in exists_lensForm and eventually_cone; continuous metric), Examples (rindler is flat, the curved instance is existential)."
+  },
+  {
+   "severity": "minor",
+   "where": "Lorentz/GaussLemma.lean:28, Lorentz/GaussLemma/Causal.lean:32, Lorentz/ConvexNbhd.lean:22, Lorentz/Exp/Causal.lean:28, docs/DESIGN.md:112",
+   "what": "They name T-lor-exp-convex as to come. The REPORT lists only three of the five.",
+   "fix": "At graduation: move the root file and the directory, replace LorentzScaffold.ConvexCausality by Lorentz.ConvexCausality, add `import Lorentz.ConvexCausality` to Lorentz.lean, and update these five places."
+  }
+ ],
+ "lean": "theorem Inextensible.eventually_notMem_of_isCompact_univ (hC : C.CausallyArcConnected)\n    (hcaus : C.IsCausal) (hSC : C.StronglyCausal) (hJ : ∀ x, IsClosed (C.Jplus ⊤ {x}))\n    (hJp : ∀ x, C.Jplus ⊤ {x} ≠ {x}) {d : ℝ → X} (hd : C.Inextensible ⊤ univ d) {K : Set X}\n    (hK : IsCompact K) : ∀ᶠ s in atTop, d s ∉ K := by\n  by_contra hn\n  have hf : ∃ᶠ s in atTop, d s ∈ K := by simpa [Filter.Frequently] using hn\n  obtain ⟨P, -, hP⟩ := hK.exists_mapClusterPt_of_frequently hf\n  have hle : ∀ s, C.le ⊤ (d s) P := fun s ↦ by\n    have h1 : P ∈ C.Jplus ⊤ {d s} := by\n      refine (hJ (d s)).mem_of_frequently_of_tendsto (?_ : ∃ᶠ y in 𝓝 P, _) tendsto_id\n      rw [frequently_iff]\n      intro N hN\n      obtain ⟨t, ht1, ht2⟩ := ((mapClusterPt_iff_frequently.1 hP N hN).and_eventually\n        (eventually_ge_atTop s)).exists\n      exact ⟨d t, ht1, Precausality.mem_Jplus_singleton.2 (hd.1.le_of_le trivial trivial ht2)⟩\n    exact Precausality.mem_Jplus_singleton.1 h1\n  refine Inextensible.not_tendsto_atTop hJ hSC hC hcaus hJp hd P fun U hU ↦ ?_\n  obtain ⟨V, hV, hVU, hc⟩ := hSC P U hU\n  obtain ⟨s₀, hs₀⟩ := (mapClusterPt_iff_frequently.1 hP V hV).exists\n  change ∀ᶠ t in atTop, d t ∈ U\n  filter_upwards [eventually_ge_atTop s₀] with t ht\n  exact hVU (hc.2 _ hs₀ _ (mem_of_mem_nhds hV)\n    (mem_diamond.2 ⟨hd.1.le_of_le trivial trivial ht, hle t⟩))\ntheorem Inextensible.forall_notMem_of_isCompact (hC : C.CausallyArcConnected)\n    (hcaus : C.IsCausal) (hSC : C.StronglyCausal) (hcp : ∀ x, IsClosed (C.Jplus ⊤ {x}))\n    (hcm : ∀ x, IsClosed (C.Jminus ⊤ {x}))\n    (hJm : ∀ x, C.Jminus ⊤ {x} ≠ {x}) (hJp : ∀ x, C.Jplus ⊤ {x} ≠ {x}) {I : Set ℝ} {c : ℝ → X}\n    (hc : C.Inextensible ⊤ I c) {K : Set X} (hK : IsCompact K) :\n    (∃ t₁ ∈ I, ∀ t ∈ I, t₁ ≤ t → c t ∉ K) ∧ ∃ t₁ ∈ I, ∀ t ∈ I, t ≤ t₁ → c t ∉ K := by\n  obtain ⟨ψ, hψ, -, hr, hd⟩ := hc.reparam hC hcaus hJm hJp\n  have hI : ∀ s, ψ s ∈ I := fun s ↦ hr ▸ mem_range_self s\n  constructor\n  · obtain ⟨s, hs⟩ := eventually_atTop.1\n      (hd.eventually_notMem_of_isCompact_univ hC hcaus hSC hcp hJp hK)\n    refine ⟨ψ s, hI s, fun t ht hst ↦ ?_⟩\n    obtain ⟨r, rfl⟩ : t ∈ range ψ := hr ▸ ht\n    exact hs r (hψ.le_iff_le.1 hst)\n  · have hd' := hd.dual_reverse\n    rw [Set.neg_univ] at hd'\n    obtain ⟨s, hs⟩ := eventually_atTop.1\n      (Inextensible.eventually_notMem_of_isCompact_univ (C := C.dual)\n        (dual_causallyArcConnectedOn.2 hC) (dual_isCausal.2 hcaus) (dual_stronglyCausal.2 hSC)\n        hcm hJm hd' hK)\n    refine ⟨ψ (-s), hI _, fun t ht hst ↦ ?_⟩\n    obtain ⟨r, rfl⟩ : t ∈ range ψ := hr ▸ ht\n    simpa using hs (-r) (by linarith [hψ.le_iff_le.1 hst])\n"
+}

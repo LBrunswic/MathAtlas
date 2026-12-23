@@ -13,3 +13,5 @@ import Lorentz.LipschitzPushUp
 import Lorentz.GloballyHyperbolic
 import Lorentz.ConvexNbhd
 import Lorentz.GaussLemma
+import Lorentz.ConvexCausality
+import Lorentz.IsometryRigid

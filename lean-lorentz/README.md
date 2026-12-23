@@ -30,6 +30,8 @@ protocol) before writing a file.
 | `Lorentz.GloballyHyperbolic` | O'Neill's global hyperbolicity is ETT's, for a continuous metric; closed `≤`, time function; `causality_geometryFacts`, the fields A2 of `Causal.CBG.Geometry` that name no Cauchy surface, for a locally Lipschitz metric; the light cones of Minkowski space |
 | `Lorentz.ConvexNbhd.*` | Whitehead's convex neighbourhoods (`Metric.IsConvexNormal`): exactly one geodesic inside, depending C^m on its end points |
 | `Lorentz.GaussLemma.*` | the Gauss lemma on the whole domain of `exp`, which is open; normal neighbourhoods (`Metric.IsNormalNbhd`), the radial function, and `≪`, `≤` from the centre |
+| `Lorentz.ConvexCausality.*` | `≪` and `≤` in a convex set read off the geodesic between two points; closed `≤`, strongly causal; arbitrarily small convex globally hyperbolic neighbourhoods |
+| `Lorentz.IsometryRigid.*` | Sbierski 1309.7591 Lemma 3.1: C² isometric maps of a connected manifold that agree to first order at a point agree; `TimeOrientation.IsMorOn`, the morphisms of `Causal.CBG.Geometry`, their laws and `rigid` |
 
 ## Conventions
 

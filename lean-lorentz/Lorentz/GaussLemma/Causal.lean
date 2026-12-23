@@ -29,7 +29,7 @@ import Lorentz.LipschitzPushUp
 ## SCOPE (disclosed)
 
 * **One point, the centre `x`, is fixed.** The relations between two arbitrary points of a convex
-  neighbourhood, closedness in `V × V` and strong causality are T-lor-exp-convex's.
+  neighbourhood, closedness in `V × V` and strong causality are in `Lorentz.ConvexCausality`.
 * A causal arc from `x` can leave along the cone, where `radialSq = 0`: the argument by the sign of its
   derivative does not start. The statement on `≤_V` is the limit of the one on `≪_V`, by push-up.
 
