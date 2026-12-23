@@ -256,11 +256,11 @@ example (W : TopologicalSpace.Opens M) (_h0 : Causal.Causality.InextensibleNeste
 
 /-! ## Not derived across time reversal: refuted pairs -/
 
--- is_causal(C) ⇏ strongly_causal(C.dual) (refuted: Causal.galileo_not_stronglyCausal)
+-- is_causal(C) ⇏ strongly_causal(C.dual) (refuted: Causal.galileoCurve_separates)
 example (_h0 : Causal.Causality.IsCausal C) : True := by
   fail_if_success have : Causal.Causality.StronglyCausal C.dual := by causal_ladder
   trivial
--- is_causal(C) ⇏ strongly_causal_open(C.dual) (refuted: Causal.galileo_not_stronglyCausal)
+-- is_causal(C) ⇏ strongly_causal_open(C.dual) (refuted: Causal.galileoCurve_separates)
 example (_h0 : Causal.Causality.IsCausal C) : True := by
   fail_if_success have : Causal.Causality.StronglyCausalOpen C.dual := by causal_ladder
   trivial
@@ -1464,11 +1464,11 @@ example (_h0 : Causal.Causality.HasTimeFunction C.dual) : True := by
 example (_h0 : Causal.Causality.CurvesExtend C) : True := by
   fail_if_success have : Causal.Causality.IsCausal C.dual := by causal_ladder
   trivial
--- curves_extend(C) ⇏ strongly_causal(C.dual) (refuted: Causal.galileo_not_stronglyCausal)
+-- curves_extend(C) ⇏ strongly_causal(C.dual) (refuted: Causal.galileoCurve_separates)
 example (_h0 : Causal.Causality.CurvesExtend C) : True := by
   fail_if_success have : Causal.Causality.StronglyCausal C.dual := by causal_ladder
   trivial
--- curves_extend(C) ⇏ strongly_causal_open(C.dual) (refuted: Causal.galileo_not_stronglyCausal)
+-- curves_extend(C) ⇏ strongly_causal_open(C.dual) (refuted: Causal.galileoCurve_separates)
 example (_h0 : Causal.Causality.CurvesExtend C) : True := by
   fail_if_success have : Causal.Causality.StronglyCausalOpen C.dual := by causal_ladder
   trivial
