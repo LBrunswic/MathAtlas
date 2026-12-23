@@ -1,0 +1,178 @@
+{
+ "target": "T-cur-ett-section4-definitions",
+ "auditor_round": 1,
+ "verdict": "none of the three passes today",
+ "verdicts": [
+  {
+   "label": "def:cauchy_embedding_cauchy_extension",
+   "where": "ETT.tex:1858",
+   "passes": false,
+   "theorem": [
+    "Causal.IsCauchyEmbedding"
+   ],
+   "as_printed": [
+    "M and N globally hyperbolic",
+    "φ injective",
+    "some Cauchy surface of M onto a Cauchy surface of N (one, not every one; DEC-14)",
+    "« Cauchy extension » is N with φ"
+   ],
+   "not_as_printed": [
+    "The morphisms. Printed: a map which reads as an element of Isom(𝔼) in the charts. Lean: DEC-17's strong morphism and local isomorphism, a wider class: the homothety q ↦ 2q of Minkowski space preserves ≤_U and ≪_U of every open set both ways (by hand). On the timelike line the library has such a map, Causal.CBG.isCauchyEmbedding_kinkIso."
+   ],
+   "generalisation": "Topological spacetimes in place of singular flat ones is harmless here: it is a predicate on (M, N, φ), and one restricts it.",
+   "instance": "Causal.SingularRowsCauchyExt.cauchyExtension: {T < a} in E₀, not onto.",
+   "mark": "none",
+   "would_pass": "with answer (a) of the question, as it stands"
+  },
+  {
+   "label": "def:common_sub_extension",
+   "where": "ETT.tex:1914",
+   "passes": false,
+   "theorem": [
+    "Causal.CommonSubExtension",
+    "Causal.CommonSubExtension.IsMorphism",
+    "Causal.CommonSubExtension.Equivalent",
+    "Causal.CommonSubExtension.IsMaximal"
+   ],
+   "as_printed": [
+    "three Cauchy embeddings and both triangles",
+    "a morphism commutes with the embeddings into M₁ and M₂",
+    "equivalent: a bijective morphism (directional; symmetric for injective structure morphisms)",
+    "maximal: every morphism out is bijective"
+   ],
+   "not_as_printed": [
+    "The morphisms, as above; here it changes the notion: Causal.CBG.causal_pgcd_not_unique has two maximal common sub-extensions which are not equivalent, where prop:Cauchy_pgcd says one.",
+    "The carrier is a topological space with a causality, not a singular flat spacetime."
+   ],
+   "generalisation": "Harmless for the carriers under DEC-17, by hand: b embeds the carrier as an open subset of M₁, so it is Hausdorff and second countable, and carries the structure pulled back by b; it is connected when M₀ is, every point being causally related to the Cauchy surface.",
+   "instance": "Causal.CommonSubExtension.base, timelikeLine_base_isMaximal.",
+   "mark": "none",
+   "would_pass": "with answer (a), the carrier being discussed in the docstring"
+  },
+  {
+   "label": "def:common_over_extension",
+   "where": "ETT.tex:1970",
+   "passes": false,
+   "theorem": [
+    "Causal.CommonOverExtension",
+    "Causal.CommonOverExtension.IsMorphism",
+    "Causal.CommonOverExtension.Equivalent",
+    "Causal.CommonOverExtension.IsMinimal"
+   ],
+   "as_printed": [
+    "two Cauchy embeddings and the square",
+    "morphisms and equivalence as for sub-extensions",
+    "minimal: a morphism to every common over-extension"
+   ],
+   "not_as_printed": [
+    "The class that « every » runs over. Over-extensions here need not be Hausdorff; the paper's are. A larger class makes « minimal » stronger. Two copies of the timelike line glued along the half-line are such an over-extension, and the line itself, which is the printed M₁ ∨ M₂ for the rigid structure, has no morphism to it.",
+    "The morphisms: with DEC-17's, the timelike line is not minimal among the over-extensions of itself and itself along the half-line, Hausdorff ones included (compiled, `scratch_lean`)."
+   ],
+   "generalisation": "Not harmless, for the reason above.",
+   "instance": "Causal.CommonOverExtension.self; no instance of IsMinimal is in the library but over a geometry (Causal.CBG.ett_ppcm_Cauchy).",
+   "mark": "none",
+   "would_pass": "with neither answer as it stands: under (a) the over-extensions have to be asked Hausdorff, and connected and second countable as the paper's spacetimes are"
+  }
+ ],
+ "what_was_to_decide": {
+  "singular_flat_to_topological": "allowed for the first definition, by hand for the second, not for the third",
+  "injectivity, Cauchy surfaces, triangles": "as printed in the three",
+  "maximal, minimal": "the words are kept; « minimal » changes its meaning with the class",
+  "DEC-17 and DEC-60": "they give different notions, and no row says which one defines"
+ },
+ "scratch_lean": {
+  "what": "compiled with import Causal, standard axioms; evidence only, not proposed for the library",
+  "source": "theorem not_self_isMinimal :\n    ¬ (CommonOverExtension.self (halfLineDev.isCauchyEmbedding : IsCauchyEmbedding timelikeLine timelikeLine halfLineEmb)).IsMinimal := by\n  intro h\n  obtain ⟨S, hS, hS'⟩ := (halfLineDev.isCauchyEmbedding : IsCauchyEmbedding timelikeLine timelikeLine halfLineEmb).exists_cauchy\n  let Y : CommonOverExtension timelikeLine timelikeLine halfLineEmb halfLineEmb :=\n    { carrier := ℝ, causality := timelikeLine, e₁ := id, e₂ := kinkIso\n      he₁ := timelikeLine_isCauchyEmbedding_id, he₂ := isCauchyEmbedding_kinkIso\n      comm := (funext kinkIso_halfLineEmb : kinkIso ∘ halfLineEmb = halfLineEmb).symm }\n  obtain ⟨f, -, h1, h2⟩ := h Y\n  have e1 : f (1 : ℝ) = (1 : ℝ) := congrFun h1 (1 : ℝ)\n  have e2 : f (1 : ℝ) = kinkIso (1 : ℝ) := congrFun h2 (1 : ℝ)\n  rw [e1, kinkIso_apply, if_neg (by norm_num)] at e2\n  norm_num at e2\n"
+ },
+ "next_lean": "For answer (b): one module with the three definitions on E≥0-manifolds (SingularGXStructure, connected, Hausdorff, second countable, IsAtlasCausalityDEC25; morphisms IsAEMorphism and local homeomorphism), the theorem that such a morphism is an IsEMorphism (Causal.strongMorphism_of_isAEMorphism_of_isLocalHomeomorph has the strong half), and cauchyExtension as an instance. The proofs of prop:Cauchy_pgcd and prop:ppcm_Cauchy are not needed for the definitions.",
+ "edits": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"def:cauchy_embedding_cauchy_extension\"\nextra_lean_files = [\"Causal/CauchyExtension.lean\", \"Causal/Remarks/SingularRowsCauchyExt.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.IsCauchyEmbedding\", \"Causal.IsCauchyInclusion\", \"Causal.IsEMorphismOn\", \"Causal.IsEMorphism\", \"Causal.isEMorphism_iff\", \"Causal.IsEMorphism.id\", \"Causal.not_isEMorphism_const\", \"Causal.IsCauchyEmbedding.rangeOpens\", \"Causal.IsCauchyEmbedding.coe_rangeOpens\", \"Causal.timelikeLine_isCauchyEmbedding_id\", \"Causal.not_isCauchyEmbedding_const\", \"Causal.timelikeLine_isCauchyInclusion_top\", \"Causal.not_timelikeLine_isCauchyInclusion_bot\", \"Causal.IsCauchyInclusion.isEMorphismOn_id\", \"Causal.SingularRowsCauchyExt.cauchyExtension\", \"Causal.SingularRowsCauchyExt.isEMorphism_val_of_chartIso\", \"Causal.SingularRowsCauchyExt.connectedSpace_sublevel\", \"Causal.SingularRowsCauchyExt.singularFlatSpacetime_sublevel\", \"Causal.SingularRowsCauchyExt.nonvacuous_e0\"]\nbucket = \"B\"\nsize = \"S\"\nblocked_on = \"the singular structure, abstracted: globally hyperbolic topological spacetimes and E≥0-morphisms read by DEC-17\"",
+   "new": "[[row]]\nlabel = \"def:cauchy_embedding_cauchy_extension\"\nextra_lean_files = [\"Causal/CauchyExtension.lean\", \"Causal/Remarks/SingularRowsCauchyExt.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.IsCauchyEmbedding\", \"Causal.IsCauchyInclusion\", \"Causal.IsEMorphismOn\", \"Causal.IsEMorphism\", \"Causal.isEMorphism_iff\", \"Causal.IsEMorphism.id\", \"Causal.not_isEMorphism_const\", \"Causal.IsCauchyEmbedding.rangeOpens\", \"Causal.IsCauchyEmbedding.coe_rangeOpens\", \"Causal.timelikeLine_isCauchyEmbedding_id\", \"Causal.not_isCauchyEmbedding_const\", \"Causal.timelikeLine_isCauchyInclusion_top\", \"Causal.not_timelikeLine_isCauchyInclusion_bot\", \"Causal.IsCauchyInclusion.isEMorphismOn_id\", \"Causal.SingularRowsCauchyExt.cauchyExtension\", \"Causal.SingularRowsCauchyExt.isEMorphism_val_of_chartIso\", \"Causal.SingularRowsCauchyExt.connectedSpace_sublevel\", \"Causal.SingularRowsCauchyExt.singularFlatSpacetime_sublevel\", \"Causal.SingularRowsCauchyExt.nonvacuous_e0\"]\nbucket = \"B\"\nsize = \"S\"\nblocked_on = \"the reading of record, which is the author's: DEC-17's abstract morphisms (strong, and a local isomorphism of the causalities) or the printed rigid ones, on singular flat spacetimes (l.1851-1855, DEC-60). Clause by clause the structure is as printed\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "notes = \"Defined for globally hyperbolic topological spacetimes with IsEMorphism (DEC-17). (WP-12, audited) T-ett-cauchy-ext-e0 (atlas-team, 2026-11-22), audit AUDIT-1 minor (docstring: which witness is at the frontier; the past set makes each conclusion immediate, disclosed), Causal/Remarks/SingularRowsCauchyExt.lean, sorry-free, unmarked: the first Cauchy extension between E≥0-manifolds that is not onto: {T < a} ⊂ E₀, for every Cauchy time function T of E₀ strictly increasing along ≤ (one exists) and every a, with the pulled-back structure and its natural causality (absolutely minimal, isomorphic charts, E₀'s relations at ⊤, globally hyperbolic, connected, a singular flat spacetime); the inclusion is an IsCauchyEmbedding (DEC-17; an IsEMorphism by isEMorphism_val_of_chartIso) and not onto (cauchyExtension). The model-free past-set lemma (Causality.isCauchySurfaceOn_of_isPast) and the time-graph curves are a verbatim port of lean-gx's GX/BTZ/Spear.lean:1183–1511 (8b15f9e), one token changed. Unmarked: readings DEC-17, DEC-25, OQ-18, OQ-34, OQ-35, OQ-82.\"",
+   "new": "notes = \"Defined for globally hyperbolic topological spacetimes with IsEMorphism (DEC-17). (WP-12, audited) T-ett-cauchy-ext-e0 (atlas-team, 2026-11-22), audit AUDIT-1 minor (docstring: which witness is at the frontier; the past set makes each conclusion immediate, disclosed), Causal/Remarks/SingularRowsCauchyExt.lean, sorry-free, unmarked: the first Cauchy extension between E≥0-manifolds that is not onto: {T < a} ⊂ E₀, for every Cauchy time function T of E₀ strictly increasing along ≤ (one exists) and every a, with the pulled-back structure and its natural causality (absolutely minimal, isomorphic charts, E₀'s relations at ⊤, globally hyperbolic, connected, a singular flat spacetime); the inclusion is an IsCauchyEmbedding (DEC-17; an IsEMorphism by isEMorphism_val_of_chartIso) and not onto (cauchyExtension). The model-free past-set lemma (Causality.isCauchySurfaceOn_of_isPast) and the time-graph curves are a verbatim port of lean-gx's GX/BTZ/Spear.lean:1183–1511 (8b15f9e), one token changed. Unmarked: readings DEC-17, DEC-25, OQ-18, OQ-34, OQ-35, OQ-82. T-cur-ett-section4-definitions (2026-12-23), AUDIT-1: not marked. Both spacetimes globally hyperbolic, injective, some Cauchy surface onto a Cauchy surface: as printed. DEC-17's class of morphisms is wider than the printed one: every printed morphism is in it, and so is the homothety q ↦ 2q of Minkowski space, which reads as no element of the isometry group (by hand); on the timelike line, Causal.CBG.isCauchyEmbedding_kinkIso.\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"def:common_sub_extension\"\nextra_lean_files = [\"Causal/SubExtension.lean\", \"scaffold/CausalScaffold/SubExtension.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.CommonSubExtension\", \"Causal.CommonSubExtension.IsMorphism\", \"Causal.CommonSubExtension.Equivalent\", \"Causal.CommonSubExtension.IsMaximal\", \"Causal.CommonSubExtension.isMorphism_id\", \"Causal.CommonSubExtension.equivalent_refl\", \"Causal.CommonSubExtension.base\", \"Causal.CommonSubExtension.base_isMaximal\", \"Causal.CommonSubExtension.timelikeLine_base_isMaximal\"]\nbucket = \"B\"\nsize = \"S\"\nblocked_on = \"the abstraction (DEC-17)\"",
+   "new": "[[row]]\nlabel = \"def:common_sub_extension\"\nextra_lean_files = [\"Causal/SubExtension.lean\", \"scaffold/CausalScaffold/SubExtension.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.CommonSubExtension\", \"Causal.CommonSubExtension.IsMorphism\", \"Causal.CommonSubExtension.Equivalent\", \"Causal.CommonSubExtension.IsMaximal\", \"Causal.CommonSubExtension.isMorphism_id\", \"Causal.CommonSubExtension.equivalent_refl\", \"Causal.CommonSubExtension.base\", \"Causal.CommonSubExtension.base_isMaximal\", \"Causal.CommonSubExtension.timelikeLine_base_isMaximal\"]\nbucket = \"B\"\nsize = \"S\"\nblocked_on = \"the reading of record, which is the author's: DEC-17's abstract morphisms (strong, and a local isomorphism of the causalities) or the printed rigid ones, on singular flat spacetimes (l.1851-1855, DEC-60); the carriers are topological spacetimes and not singular flat ones\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "notes = \"Defined, with morphisms, equivalence and maximality; carriers not asked connected or T2. (WP-12, audited)\"",
+   "new": "notes = \"Defined, with morphisms, equivalence and maximality; carriers not asked connected or T2. (WP-12, audited) T-cur-ett-section4-definitions (2026-12-23), AUDIT-1: not marked. Embeddings, triangles, morphisms, equivalence (a bijective morphism) and maximality (every morphism out is bijective) are as printed. With DEC-17's morphisms the notion is not the one of § 4: the half-line has two maximal common sub-extensions of the timelike line with itself which are not equivalent (Causal.CBG.causal_pgcd_not_unique), while prop:Cauchy_pgcd says that there is one. Over a geometry, with its structure morphisms, the notion is Causal.CBG.CommonSubDev.\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"def:common_over_extension\"\nextra_lean_files = [\"Causal/SubExtension.lean\", \"scaffold/CausalScaffold/SubExtension.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.CommonOverExtension\", \"Causal.CommonOverExtension.IsMorphism\", \"Causal.CommonOverExtension.Equivalent\", \"Causal.CommonOverExtension.IsMinimal\", \"Causal.CommonOverExtension.isMorphism_id\", \"Causal.CommonOverExtension.self\", \"Causal.CommonOverExtension.self_isMinimal\", \"Causal.CommonSubExtension.gluing_comm\", \"Causal.CommonSubExtension.exists_unique_desc\"]\nbucket = \"B\"\nsize = \"S\"\nblocked_on = \"the abstraction (DEC-17)\"",
+   "new": "[[row]]\nlabel = \"def:common_over_extension\"\nextra_lean_files = [\"Causal/SubExtension.lean\", \"scaffold/CausalScaffold/SubExtension.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.CommonOverExtension\", \"Causal.CommonOverExtension.IsMorphism\", \"Causal.CommonOverExtension.Equivalent\", \"Causal.CommonOverExtension.IsMinimal\", \"Causal.CommonOverExtension.isMorphism_id\", \"Causal.CommonOverExtension.self\", \"Causal.CommonOverExtension.self_isMinimal\", \"Causal.CommonSubExtension.gluing_comm\", \"Causal.CommonSubExtension.exists_unique_desc\"]\nbucket = \"B\"\nsize = \"S\"\nblocked_on = \"the definition of minimality: it quantifies over all topological spaces with a causality, where the paper quantifies over singular flat spacetimes, which are Hausdorff; and the reading of record, which is the author's: DEC-17's abstract morphisms (strong, and a local isomorphism of the causalities) or the printed rigid ones, on singular flat spacetimes (l.1851-1855, DEC-60)\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "notes = \"Defined; the gluing of defi:ppcm closes the square and, under rigidity, maps uniquely to every common over-extension. (WP-12, audited)\"",
+   "new": "notes = \"Defined; the gluing of defi:ppcm closes the square and, under rigidity, maps uniquely to every common over-extension. (WP-12, audited) T-cur-ett-section4-definitions (2026-12-23), AUDIT-1: not marked, whatever the reading of the morphisms. Embeddings, square, morphisms and equivalence are as printed. « Minimal » is a morphism to every common over-extension, so a larger class makes a stronger condition: among the over-extensions allowed here is the non-Hausdorff gluing of M₁ and M₂ along M₀, when it is globally hyperbolic (it is for two copies of the timelike line glued along a half-line), and the paper's M₁ ∨ M₂ has no morphism to it when the greatest common sub-extension is larger than M₀: the printed ppcm would then not be minimal (by hand). Over a geometry, among developments, the notion is Causal.CBG.CommonOverDev.IsMinimal.\""
+  },
+  {
+   "file": "lean-causal/Causal/CauchyExtension.lean",
+   "old": "`ETT.tex:1865`. Neither is marked: both are read in an abstraction of the singular flat setting\n(below) that the author has not ruled on, and the lemma's (ii)⇒(i) needs a Cauchy surface of `M`.",
+   "new": "`ETT.tex:1865`. Neither is marked here. The definition is read in an abstraction of the singular flat\nsetting (below), whose morphisms are those of DEC-17, a class wider than the printed one (SCOPE). The\nlemma is marked in `Causal.Remarks.SingularRowsCauchy`; here its (ii)⇒(i) needs a Cauchy surface of `M`."
+  },
+  {
+   "file": "lean-causal/Causal/CauchyExtension.lean",
+   "old": "  relations is added); rigidity (`rem:CBG_analytique`) is not part of it.\n",
+   "new": "  relations is added); rigidity (`rem:CBG_analytique`) is not part of it. Every map which reads as an\n  isometry of `𝐌³` in the charts is one, and the converse is false: the homothety `q ↦ 2q` of Minkowski\n  space is one, too (by hand). For a theorem on Cauchy embeddings this is a gain; as the definition of\n  `def:cauchy_embedding_cauchy_extension` it is a reading (DEC-17; DEC-60 for the rigid morphisms).\n"
+  },
+  {
+   "file": "lean-causal/Causal/SubExtension.lean",
+   "old": "  only over over-extensions in that universe, which are not bounded in size by `M₁` or `M₂`.\n",
+   "new": "  only over over-extensions in that universe, which are not bounded in size by `M₁` or `M₂`.\n* **`IsMinimal` is stronger than the printed notion.** It asks a morphism into every over-extension, and\n  more over-extensions are allowed here than in the paper, whose spacetimes are Hausdorff. The non-Hausdorff\n  gluing of `M₁` and `M₂` along `M₀` is one, when it is globally hyperbolic; a space in which a point of\n  `M₁` outside `i₁(M₀)` is glued to one of `M₂` has no morphism to it. `IsMaximal` does not suffer from\n  this: a carrier embeds as an open subset of `M₁`, so it is Hausdorff when `M₁` is. Over a geometry the two\n  notions are `Causal.CBG.CommonOverDev.IsMinimal` and `Causal.CBG.CommonSubDev.IsMaximal`.\n"
+  }
+ ],
+ "new_files": [],
+ "graduation": [],
+ "moves": [],
+ "restatements": [
+  {
+   "label": "def:cauchy_embedding_cauchy_extension",
+   "status": "found",
+   "action": "dismiss",
+   "reason": "Detector false positive. The three names (not_isEMorphism_const, not_isCauchyEmbedding_const, not_timelikeLine_isCauchyInclusion_bot) say that a constant map and an empty open set are no Cauchy embedding: checks that the definition is not trivial. The printed definition has no error; what is open is which Lean definition is of record."
+  },
+  {
+   "label": "def:common_sub_extension, def:common_over_extension",
+   "status": "no entry",
+   "action": "none",
+   "reason": "no error printed"
+  }
+ ],
+ "oq": {
+  "text": "ETT § 4, the definitions def:cauchy_embedding_cauchy_extension (ETT.tex:1858), def:common_sub_extension (l.1914) and def:common_over_extension (l.1970), between DEC-17 and DEC-60. The text takes singular flat spacetimes and « a map which reads as an element of Isom(𝔼) in the charts » (l.1852-1855). DEC-17 reads such a map as a strong morphism which is a local isomorphism of the causalities (`Causal.IsEMorphism`). That class is wider: the homothety q ↦ 2q of Minkowski space is in it. DEC-60, later, takes rigid morphisms of singular (G,X)-manifolds for the theorems of § 4, since with the causal ones they fail: on the timelike line two maximal common sub-extensions are not equivalent (`Causal.CBG.causal_pgcd_not_unique`). Which definitions are of record: (a) DEC-17's, on all topological spacetimes (`Causal.IsCauchyEmbedding`, `Causal.CommonSubExtension`; for `Causal.CommonOverExtension` the over-extensions have to be asked Hausdorff at least); (b) the printed ones, on E≥0-manifolds with their natural causality and the a.e. (G,X)-morphisms which are local homeomorphisms (DEC-25), DEC-17's notion being a consequence of them which the lemmas use? Recommended: (b). It is what the text says and what DEC-60 needs; the lemmas already proved with DEC-17's morphisms stay, being stronger.",
+  "blocks": "the marks of the three definitions; OQ-94 (b) asks the same of lem:C_ext_connexe, and OQ-203 asks which spacetimes § 4 is about",
+  "dec_check": "DEC-17 answers it for reading an E≥0-morphism, DEC-60 for the theorems of § 4; neither says which one defines the three notions, and they give different notions."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean, warnings as errors, on the two modules edited, comments only. No package build. Both are imported by many modules: apply their edits with another change of that layer; the curation edits do not wait."
+ },
+ "simulation": "On a copy: ledger_curate applies and --check passes, ledger check and restate check pass, no status changes.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "Causal/CauchyExtension.lean:12-14",
+   "what": "said that the author has not ruled on the abstraction (DEC-17 does) and that the lemma is not marked (it is, elsewhere)",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/SubExtension.lean, SCOPE",
+   "what": "disclosed that carriers are not asked Hausdorff, not that this changes « minimal »",
+   "fix": "edits"
+  }
+ ]
+}
