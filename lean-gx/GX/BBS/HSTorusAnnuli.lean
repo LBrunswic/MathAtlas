@@ -55,8 +55,8 @@ reading: an open region homeomorphic to `Circle × ℝ`. 0 `sorry`, standard axi
 ## SCOPE (disclosed)
 
 * **(a) Reading.** « annular » is DEC-293's « homeomorphic to `Circle × ℝ` ».
-* **(b) Not here** (the roadmap's « not asked »): that the quotient is homeomorphic to the torus;
-  an isometry `D_I ≅ T′` with the `T′` of an abstract `Σ`.
+* **(b) Not here** (the roadmap's « not asked »): that the quotient is homeomorphic to the torus. The
+  isometry of `D_I` and `D_J` with `T′ = W/⟨B_ζ⟩` is in `GX.BBS.HSTorusAdjacent`.
 * **(c) Nothing printed is asserted or refuted.**
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict

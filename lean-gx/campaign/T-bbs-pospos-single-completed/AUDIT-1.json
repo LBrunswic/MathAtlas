@@ -1,0 +1,220 @@
+{
+ "target": "T-bbs-pospos-single-completed",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial and unmarked, as dispatched; no declaration or docstring decides the sign of l.2168 or l.2169, or OQ-179. Every clause of parts (A) and (B) of the dispatch is stated and proved, and several go beyond it (frontier equalities, uniqueness of the leaf at x, D_J ≅ T′, the count 2/1/0). What remains of the row is under remaining_clauses."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean -DwarningAsError=true on both files, exit 0, no output; no lake build, as instructed. #print axioms on all declarations named in REPORT.json (decls and extra_decls): propext, Classical.choice, Quot.sound only. Both files also typecheck in a scratch directory with namespace GX and imports GX.BBS.*, as they will be after graduation."
+ },
+ "scope": "In lean-gx, git shows beyond this target only the files of T-bbs-leaf-ends-regular and T-bbs-pospos-normalisation. No strict file is touched. No name of the two files, moved to GX, exists in strict GX, and the namespaces GX.TorusAdjacent and GX.PosposSingleAssembly are unused.",
+ "checks": {
+  "a": "Four components: an equality of the set of components with the range of the four circles, and ncard = 4; each ≃ₜ Circle. adjacent covers the four pairs. W (domW) is defined by the text (first label in I through dsLabelHomeo) and proved equal to dS² ∩ {X > 0} and to a component of dS² minus the two γ₀-invariant leaves. I is the arc through [1 : 0]; the other arc is D_J, isomorphic to the same T′ by the involution. IsIso has charts related by lorentz 2 (minkQ, future cone and determinant 1 preserved), so it keeps both orientations. γ₀ = B_ζ is disclosed (SCOPE (a)). The leaf: for every x of the past circle of either region, y on the future circle of the same region, closure L = L ∪ {x, y}, unique among the leaves of 𝓕₁, run by a future curve. 𝓕₁ = isoFolLeaf (−1) = fibres of ι₁, and 𝓕₂ = isoFolLeaf 1, as in HSTorusModel SCOPE (a) and HSPosposClosedLeaves SCOPE (a).",
+  "b": "All fields of Single are about one D and one Φ; pospos_single_assembly assumes 0 < ζ and λ ≠ 0 only. dsRegions_eq and hypRegions_eq are set equalities. frontier_region is an equality with circS false ∪ circS true, disjoint, whose only singular points are x̄ and ȳ. IsPositiveGlue ↔ 0 < λ and IsPositive ↔ λ < 0. The count is transported by the image under the injective Φ, and agrees with GX.PosposClosedLeaves.encard_compactLeaves.",
+  "c": "torus_one_instance has explicit photons in both regions; single_one_instance has ζ = 1, λ = 1 and λ = −1 with the sign and the count stated for each. D and Φ are existential, tied to λ by isCopyIso and hasType."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-pospos-single-completed/REPORT.json: notes (« Still open in the row after this target »); lean-gx/scaffold/GXScaffold/BBS/HSPosposSingleAssembly.lean:77-80 (SCOPE (e))",
+   "what": "The list of what stays open is incomplete. « joins the two boundary components » (l.2170–2171) needs the ends of the leaves to be on the two circles of frontier_region. GX.PosposLeafEvery puts a regular end in regPiece .bdMinus or .bdPlus, which also contain the circles circJ of the other region; no declaration puts it in circS, and the title of T-bbs-pospos-leaf-closure does not ask for it. The other missing clauses are under remaining_clauses.",
+   "fix": "Add the lemma scratch_lemmas.end_mem_circS (it typechecks against the two files) to HSPosposSingleAssembly.lean, or put « q₋ ∈ circS false, q₊ ∈ circS true » in the title of T-bbs-pospos-leaf-closure. In SCOPE (e), after « has the ends of the leaves »: « ; that a regular end lies on circS false or circS true is not stated »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTorusAdjacent.lean:7-11, 68-81 (SCOPE); lean-gx/campaign/T-bbs-pospos-single-completed/REPORT.json labels[0].hypotheses[0], questions",
+   "what": "« the surface of the first sentences of bbsrem:pospos »: the text says « a regular HS-surface » (l.2162), and for a given γ₀ there are others. B_a commutes with B_ζ, so one of the four gluings along the circles of photons can be composed with B_a; for a not in ζℤ the holonomy group is ⟨B_ζ, B_a⟩ and the surface is not isomorphic to hsTorusQuotient hζ (auditor's argument, not formalized). The reading « one such surface » is enough for the remark, which needs an example, but it is not disclosed.",
+   "fix": "Line 8: « the surface of record for the first sentences ». Add to SCOPE (b): « « Consider a regular HS-surface » (l.2162) is read as the choice of one, `hsTorusQuotient hζ`. That every surface made of such regions is isomorphic to it is not claimed: composing one gluing along a circle of photons with a boost `B_a` should give others. »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTorusAdjacent.lean:70-74 (SCOPE (a))",
+   "what": "« That a hyperbolic element of SO₀(1,2) is conjugate to some B_ζ is not stated » is true, but the strict library has the PSL(2,ℝ) form (GX.PSL2.IsHyperbolic.exists_conj_slDiag, GX/BBS/PSL2NormalForms.lean:305), so what is missing is the transport.",
+   "fix": "« That a hyperbolic element of `SO₀(1,2)` is conjugate to some `B_ζ` is not stated; `GX.PSL2.IsHyperbolic.exists_conj_slDiag` is the normal form in `PSL(2,ℝ)`. »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTorusAdjacent.lean:111-113",
+   "what": "The docstring of frontier_eq says « The frontier of a de Sitter region T true »; the theorem is for T i, every i, and concludes frontier (T i) = Z i false ∪ Z i true, which the docstring does not say. It also writes one open set W where there are two, W i.",
+   "fix": "« **The frontier of a de Sitter region** `T i` is `Z i false ∪ Z i true`, when the de Sitter part is the disjoint union of two open sets `T true`, `T false`, the photon part is the union of the four sets `Z i b`, `Z i b ⊆ closure (T i) ∩ W i`, and `W i` is an open set disjoint from `T (!i)`. »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTorusAdjacent.lean:826",
+   "what": "The section title cites l.2098–2110 for the model W/⟨γ₀⟩. The interval I and γ₀ are on l.2099–2100, W and the isometry on l.2110–2112.",
+   "fix": "« the model `T′ = W/⟨γ₀⟩` of l.2099–2112 »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTorusAdjacent.lean (closure_leafT) and lean-gx/scaffold/GXScaffold/BBS/HSPosposSingleAssembly.lean:675-677 (photonCircle_inter_K)",
+   "what": "The surgery cuts along K ζ baseU, and part (A) describes the leaf L by leafT. No statement says that the cut K is closure (leafT ζ u₀), that is, L with x and y (« Cut along L », l.2167), so (A) and (B) are linked by the definitions only.",
+   "fix": "Add scratch_lemmas.closure_leafT_eq_K (it typechecks), or one sentence of SCOPE."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposSingleAssembly.lean:71-72 (SCOPE (c))",
+   "what": "« the reduction […] is not here (T-bbs-pospos-normalisation) »: once that target has graduated the pointer should be to the file, and it should say that the reduction there does not restate Single.",
+   "fix": "« `u₀ = [1 : 0]` and `P = parab λ`. The reduction of any photon `x` of the past boundary of `D_I` and any parabolic fixing it to this case is `GX.BBS.HSPosposNormalisation`, on the surgered surface; `Single` is not restated there. » (only after T-bbs-pospos-normalisation has graduated)"
+  }
+ ],
+ "remaining_clauses": [
+  {
+   "lines": "2170–2171",
+   "clause": "« every leaf […] joins the two boundary components »",
+   "state": "the closure of a leaf is the leaf and its two ends, and the rays are continuous: T-bbs-pospos-leaf-closure (planned). That the ends are on circS false and circS true: in no target; proved in scratch by the auditor."
+  },
+  {
+   "lines": "2165–2167, with 2168–2171",
+   "clause": "« Pick up a photon x », « a parabolic isometry fixing x and y », then the conclusions on the completed surface",
+   "state": "HSPosposNormalisation transports the regions, the CCC, the count, the causality and the ends of the leaves for any (u, P). It does not transport Single: connectedness, the circles through x̄ and ȳ, the frontier, both signs of positivity and the count after completion are stated at baseU, parab λ only. They hold for (u, P) through Φ ∘ Θ⁻¹; not stated."
+  },
+  {
+   "lines": "2165",
+   "clause": "« one of these de Sitter components »",
+   "state": "(A) covers both. The surgery in D_J is reached only by swap_spec, an automorphism of the torus; no statement about the surface surgered in D_J alone."
+  },
+  {
+   "lines": "2168–2170",
+   "clause": "« still admits two CCC, leaves », « the closed leaves of 𝓕₂ in T are destroyed »: T has closed leaves before the surgery",
+   "state": "on hsTorusQuotient there are two disjoint CCC in each region (HSTorusModel, whose SCOPE (b) says that they are not proved to be leaves). No declaration has a compact isoFolLeaf 1 of the torus or their number. encard_compactLeaves at λ = 0 gives two on Surf hζ 0, but that Surf hζ 0 is the torus minus x and y is not stated."
+  },
+  {
+   "lines": "2163–2164",
+   "clause": "« T′ = W/⟨γ₀⟩ », γ₀ a hyperbolic element",
+   "state": "γ₀ = B_ζ only; the reduction is one conjugation (GX.PSL2.IsHyperbolic.exists_conj_slDiag, to be transported)."
+  },
+  {
+   "lines": "2162–2163",
+   "clause": "« consider a regular HS-surface made of »",
+   "state": "one surface for each ζ, not every such surface (finding 2). Enough for an example."
+  },
+  {
+   "lines": "2167",
+   "clause": "« Cut along L »",
+   "state": "K ζ u₀ = closure (leafT ζ u₀) is not stated; proved in scratch."
+  },
+  {
+   "lines": "2170–2171",
+   "clause": "« every leaf of the new foliation 𝓕₂ in the new singular surface »",
+   "state": "a reading: the leaves of the surgered region. Taken literally on the whole surface it conflicts with GX.PosposSurvival.hasCCC_otherComponent; the strict files disclose that the region is meant and the row's finding on l.2167–2170 records it. That the other region's closed curves are leaves is not stated."
+  },
+  {
+   "lines": "2171",
+   "clause": "« which is therefore causal »",
+   "state": "proved (isCausal_region; on the completed surface as Single.ccc_avoids). The inference « therefore », from the leaves to the causality, is not formalized as an implication; the proof is another one."
+  },
+  {
+   "lines": "2162",
+   "clause": "« the positivity hypothesis is necessary »",
+   "state": "strict on DEC-297's double, not on the printed surface with one surgery, which is never causal; the wording is OQ-179."
+  }
+ ],
+ "report_check": "REPORT.json: files, sorry count, axioms, status partial, clauses A and B, and instances are true. Its note on what stays open is short (finding 1). It reports no finding on the paper, so there is no false one.",
+ "master_text": {
+  "1_note": {
+   "check": [
+    "« isomorphic to the model » has no clear subject: it is each de Sitter region.",
+    "« l.2104–2116 »: I and γ₀ are on l.2099–2100, W and the isometry on l.2110–2112; read l.2099–2112.",
+    "« one leaf »: true, and it is the only one accumulating at x. « the future boundary » must be that of the same region (l.2166).",
+    "(B) must say u₀ = baseU and P = parab λ, or the note claims the reduction of the other target.",
+    "All the rest is stated by the declarations: true."
+   ],
+   "should_read": "T-bbs-pospos-single-completed (2026-12-23, audit minor, wording and disclosures; fixed): (A) the regular torus (l.2162–2166), for every ζ > 0: the photon part is four circles, one for each de Sitter region and each sign; each de Sitter region is adjacent (DEC-314 (a)) to the hyperbolic region of each sign along one of them, its frontier is its past and its future circle, and it is HS-isomorphic to the model W/⟨γ₀⟩ of l.2099–2112 at γ₀ = B_ζ; from every photon x of the past circle of a de Sitter region starts one leaf of 𝓕₁, the only one that accumulates at x, and it runs to a photon y of the future circle of the same region (GX/BBS/HSTorusAdjacent.lean). (B) the surface with one surgery, at u₀ = baseU with P = parab λ, completed at x̄ and ȳ, for λ ≠ 0: connected, two de Sitter regions, one hyperbolic annulus of each sign; the boundary of the surgered region is two disjoint circles of photons, the past one with x̄ as its only singular point and the future one with ȳ; IsPositiveGlue iff 0 < λ and IsPositive iff λ < 0; exactly 2, 1 or 0 compact leaves of 𝓕₂ in the surgered region as λ is >, = or < −tanh(ζ/4) (pospos_single_assembly, GX/BBS/HSPosposSingleAssembly.lean)."
+  },
+  "2_blocked_on": {
+   "should_read": "the author: which sign of λ is the printed « positive way » (l.2168) and which the « negative way » (l.2169); which convention of positivity is meant in l.2162 (OQ-179). Lean: a leaf of 𝓕₂ with its two ends as a closed arc, and the ends placed on the two circles of the boundary (l.2170–2171), is T-bbs-pospos-leaf-closure. Not stated, with no target: the completed surface of HSPosposSingleAssembly at an arbitrary photon and parabolic (HSPosposNormalisation has the reduction for the surgered surface, and on a completion only the ends of the leaves); the surgery made in D_J; the closed leaves of 𝓕₂ on the torus before the surgery; a γ₀ other than B_ζ",
+   "note": "If the unstated clauses are given a target, replace the last sentence by its id. blocked_on must not say that only the author's questions remain. It supposes that T-bbs-pospos-normalisation graduates with its present statements; that file has its own audit."
+  },
+  "3_kb": [
+   {
+    "title": "The frontier of a region bounded by circles of photons needs no local connectedness: TorusAdjacent.frontier_eq",
+    "body": "Found by T-bbs-pospos-single-completed. GX.TorusAdjacent.frontier_eq gives frontier (T i) = Z i false ∪ Z i true from: dsPart = T i ∪ T (!i), T i open and disjoint; the photon part is the union of the four Z i b; Z i b ⊆ closure (T i); and Z i b ⊆ W i, W i open and disjoint from T (!i). The region need not be an annulus; when it is one, GX.RegionFrontier.dsRegion_ends_eq_pair gives the same from two adjacencies."
+   },
+   {
+    "title": "Read the completed pospos surface through the torus off the closed leaf: PosposSingleAssembly.tor",
+    "body": "Found by T-bbs-pospos-single-completed. tor D hζ S is the image under c₁ of the part of S ⊆ Tor ζ off K; c₁_mem_tor reads membership, isOpen_tor openness, tor_subset_closure passes S ⊆ closure T to the images, torHomeo gives tor S ≃ₜ S when S misses K. The points of tor are never the apices (c₁_ne_apex); the apices come back as limits (apex_mem_closure). A closed S that misses K has a compact, hence closed, image (isCompact_c₁_image)."
+   },
+   {
+    "title": "A whole leaf that is not closed: run the plaque-step argument on its closure, then remove the photons",
+    "body": "Found by T-bbs-pospos-single-completed. Entry 1033 needs a closed set. For a leaf with photon ends take S = the leaf with its ends (compact), show S stable under short plaque steps at its de Sitter points, and discard the ends because a leaf lies in regDeSitter (isoFolLeaf_subset_regDeSitter): GX.TorusAdjacent.leafT_eq_isoFolLeaf."
+   },
+   {
+    "title": "The four photon circles of hsTorusQuotient: circMap winds AddCircle (2ζ) by photonPt, the X < 0 ones come from TorusSwap.swap",
+    "body": "Found by T-bbs-pospos-single-completed. B_a • photonPt s b = photonPt (s + 2a) b (GX.TorusAdjacent.smul_photonPt), so s ↦ [photonPt s b] has period 2ζ; range_circMap gives photonCircle ζ true b, and swap_image_photonCircle the two circles over X < 0."
+   }
+  ],
+  "4_stale_docstrings": [
+   {
+    "where": "lean-gx/GX/BBS/HSTorusModel.lean:69 (checklist)",
+    "now": "⚠ `D_I = W_I/⟨B_ζ⟩` […] which is `W` of l.2117–2119 by construction; the isometry with an abstract `T′` is not stated (SCOPE (b))",
+    "replace_by": "⚠ here `D_I = W_I/⟨B_ζ⟩`, `W_I` the domain of `dS²` with `ι₁` in an arc `I` between the two fixed points of `γ₀ = B_ζ`; that `W_I` is the `W` of l.2110–2112 and that `D_I` and `D_J` are HS-isomorphic to `W/⟨B_ζ⟩` are `GX.TorusAdjacent.mem_domW`, `GX.TorusAdjacent.isIso_tPrimeHomeo` and `GX.TorusAdjacent.isIso_tPrimeHomeoJ` (`GX.BBS.HSTorusAdjacent`)"
+   },
+   {
+    "where": "lean-gx/GX/BBS/HSTorusModel.lean:76 (SCOPE (a))",
+    "now": "(`𝓕′₁`, l.2110–2112)",
+    "replace_by": "(`𝓕′₁`, l.2107–2108)"
+   },
+   {
+    "where": "lean-gx/GX/BBS/HSTorusModel.lean:80-84 (SCOPE (b))",
+    "now": "that the regions are homeomorphic to annuli […] are not described.",
+    "replace_by": "* **(b) Not here.** That the quotient is homeomorphic to the torus; that the closed curves are leaves of the quotient's foliation `isoFolLeaf` in full (only their images are constructed). In other files: the regions are annuli (`GX.BBS.HSTorusAnnuli`); `D_I` and `D_J` are HS-isomorphic to `T′ = W/⟨B_ζ⟩`, and the photons of the quotient are four circles, each de Sitter region being adjacent to each hyperbolic one along one of them (`GX.BBS.HSTorusAdjacent`)."
+   },
+   {
+    "where": "lean-gx/GX/BBS/HSTorusAnnuli.lean:58-59 (SCOPE (b))",
+    "now": "an isometry `D_I ≅ T′` with the `T′` of an abstract `Σ`.",
+    "replace_by": "* **(b) Not here** (the roadmap's « not asked »): that the quotient is homeomorphic to the torus. The isometry of `D_I` and `D_J` with `T′ = W/⟨B_ζ⟩` is in `GX.BBS.HSTorusAdjacent`."
+   },
+   {
+    "where": "lean-gx/GX/BBS/HSTorusSwap.lean:64-66 (SCOPE (a))",
+    "now": "and `W_I` is the `W` of l.2117–2119 by construction. The isometry with the `T′` of an abstract surface `Σ` is not stated (HSTorusModel SCOPE (b)).",
+    "replace_by": "* **(a) What is settled.** Half of HSTorusModel's ⚠ « isometric to the region `T′` »: `D_J` is HS-isomorphic to `D_I = W_I/⟨B_ζ⟩`. The other half, `W_I` as the `W` of l.2110–2112 and the isometry with `T′ = W/⟨B_ζ⟩`, is in `GX.BBS.HSTorusAdjacent`."
+   },
+   {
+    "where": "lean-gx/GX/BBS/HSPosposRegions.lean:66-67 (SCOPE (b))",
+    "now": "are not identified: the photon part of the surgered surface is not described here.",
+    "replace_by": "are not identified here; on the completed surface (`λ ≠ 0`) they are two disjoint circles of photons, one through `x̄` and one through `ȳ` (`GX.PosposSingleAssembly.Single.frontier_region`)."
+   },
+   {
+    "where": "lean-gx/GX/BBS/HSPosposLeafEvery.lean:88-89 (SCOPE (c))",
+    "now": "« The two boundary components » are not identified as circles; DEC-316 counts `x̄` and `ȳ` in them:",
+    "replace_by": "« The two boundary components » are identified as two circles, one through `x̄` and one through `ȳ`, in `GX.PosposSingleAssembly.Single.frontier_region`, not here; DEC-316 counts `x̄` and `ȳ` in them:"
+   },
+   {
+    "where": "lean-gx/GX/BBS/HSPosposClosedLeaves.lean, SCOPE (d), last sentence",
+    "now": "Only the existence of the two leaves is stated there; the count is on the surgered surface.",
+    "replace_by": "Only the existence of the two leaves is stated there; the count on the completed surface is `GX.PosposSingleAssembly.encard_compactLeavesC`."
+   },
+   {
+    "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposNormalisation.lean:92-94 (SCOPE (e)), at its graduation; another target's file",
+    "now": "The type of the links at `x̄`, `ȳ` for `λ > 0`, « positive tachyons » (l.2168); the accumulation of the cut leaf of the torus at `[−u]` and `[u]` only (l.2166; upstairs it is `GX.closure_leafOver`)",
+    "replace_by": "« Positive tachyons » (l.2168): the type of the links at `x̄`, `ȳ` and both signs of positivity are in `GX.PosposSingleAssembly.Single`, at `baseU` and `parab λ`; the accumulation of the leaf of the torus at `[−u]` and `[u]` only (l.2166) is `GX.TorusAdjacent.closure_leafT`"
+   }
+  ],
+  "curation": {
+   "extra_lean_files": [
+    "GX/BBS/HSTorusAdjacent.lean",
+    "GX/BBS/HSPosposSingleAssembly.lean"
+   ],
+   "decls": [
+    "GX.TorusAdjacent.regularTorus",
+    "GX.TorusAdjacent.isIso_tPrimeHomeo",
+    "GX.TorusAdjacent.isIso_tPrimeHomeoJ",
+    "GX.TorusAdjacent.leaf_from_past_photon",
+    "GX.PosposSingleAssembly.pospos_single_assembly"
+   ]
+  }
+ },
+ "scratch_lemmas": {
+  "end_mem_circS": "import GXScaffold.BBS.HSPosposSingleAssembly\nopen GX GXScaffold Set\nopen GX.PosposBothComplete GX.PosposCausal GXScaffold.PosposSingleAssembly\nexample {L : Type} [TopologicalSpace L] {C : GammaLinkCircle L} {D : PosposComplete.CutChart C PosposGlue.baseU}\n    {ζ : ℝ} {hζ : 0 < ζ} {l : ℝ} {Φ : OpenPartialHomeomorph (Sp hζ l) (CSpace D hζ)}\n    (S : Single D hζ l Φ) (b : Bool) {q : CSpace D hζ}\n    (hq : q ∈ (CSurf D hζ).regPiece (bdPiece b)) (hc : q ∈ closure (Φ '' region hζ l)) :\n    q ∈ circS D hζ b := by\n  have hne : ∀ P, q ∈ (CSurf D hζ).regPiece P → bdPiece b = P := fun P hP => by\n    by_contra h\n    exact Set.disjoint_left.1 (SingularHSStructure.disjoint_regPiece h) hq hP\n  have hnot : q ∉ Φ '' region hζ l := fun h => by\n    have hds : q ∈ (CSurf D hζ).dsPart := by\n      rw [dsPart_eq S.isCopyIso S.sing_subset]; exact Or.inl h\n    have hp := (TorusAdjacent.mem_photonPart_iff_regPiece\n      ((CSurf D hζ).regPiece_subset_compl_sing _ hq)).2 ⟨b, hq⟩\n    exact hp (Or.inr hds)\n  have ho : IsOpen (Φ '' region hζ l) := (isRegIso S.isCopyIso).isOpenEmbedding.isOpenMap _ (isOpen_region hζ l)\n  have hf : q ∈ frontier (Φ '' region hζ l) := by rw [ho.frontier_eq]; exact ⟨hc, hnot⟩\n  rw [S.frontier_region] at hf\n  have key : ∀ b', q ∈ circS D hζ b' → b' = b := by\n    rintro b' (rfl | h)\n    · exact ((CSurf D hζ).regPiece_subset_compl_sing _ hq (apex_mem_sing D hζ b')).elim\n    · have := hne _ (tor_photonCircle_subset_regPiece S.isCopyIso true b' h)\n      cases b <;> cases b' <;> first | rfl | exact absurd this (by decide)\n  rcases hf with h | h\n  · rw [← key _ h]; exact h\n  · rw [← key _ h]; exact h\n",
+  "closure_leafT_eq_K": "import GXScaffold.BBS.HSPosposSingleAssembly\nopen GX GXScaffold Set\nexample {ζ : ℝ} (hζ : 0 < ζ) {u₀ : HS.piece 2 .bdPlus} (hu : hsTorusX (u₀ : HS 2) ≠ 0) :\n    closure (TorusAdjacent.leafT ζ u₀) = PosposGlue.K ζ u₀ := by\n  haveI := t2Space_hsTorusOrbits hζ\n  rw [TorusAdjacent.closure_leafT hu hζ]\n  ext p\n  constructor\n  · rintro (⟨x, hx, rfl⟩ | rfl | rfl)\n    · exact ⟨x, subset_closure hx, rfl⟩\n    · refine ⟨_, ?_, rfl⟩\n      show -(u₀ : HS 2) ∈ closure (leafOver 1 (one_pow 2) u₀)\n      rw [closure_leafOver]; exact Or.inr (Or.inr rfl)\n    · refine ⟨_, ?_, rfl⟩\n      show (u₀ : HS 2) ∈ closure (leafOver 1 (one_pow 2) u₀)\n      rw [closure_leafOver]; exact Or.inr (Or.inl rfl)\n  · rintro ⟨x, hx, rfl⟩\n    have hx' : x.val ∈ closure (leafOver 1 (one_pow 2) u₀) := hx\n    rw [closure_leafOver] at hx'\n    rcases hx' with h | h | h\n    · exact Or.inl ⟨x, h, rfl⟩\n    · exact Or.inr (Or.inr (congrArg _ (Subtype.ext h)))\n    · exact Or.inr (Or.inl (congrArg _ (Subtype.ext h)))\n"
+ }
+}

@@ -64,24 +64,24 @@ quotient of record is DEC-281's (`SingularHSStructure.quotient`), as for `GX.dsM
 | l.2162–2164 / N53 § 5 | here |
 |---|---|
 | « a regular HS-surface » | ✓ `sing = ∅`, `T2Space`, `IsHSSurface` of the regular part (all of it), and compact |
-| « one annular past (future) hyperbolic region » | ⚠ exactly one hyperbolic region of each sign, the image of `ℍ²±`; « annular » not proved (SCOPE (b)) |
+| « one annular past (future) hyperbolic region » | ⚠ exactly one hyperbolic region of each sign, the image of `ℍ²±`; « annular » is `GX.hsTorusQuotient_regions_annuli` (`GX.BBS.HSTorusAnnuli`) |
 | « two de Sitter regions » | ✓ exactly two, `D_I ≠ D_J` |
-| « isometric to the region `T′ = W/⟨γ₀⟩` » | ⚠ `D_I = W_I/⟨B_ζ⟩` with `W_I` the domain of `dS²` with `ι₁` in an arc `I` between the two fixed points of `γ₀ = B_ζ`, which is `W` of l.2117–2119 by construction; the isometry with an abstract `T′` is not stated (SCOPE (b)) |
-| « two compact leaves » of `𝓕′₂` (l.2127) | ⚠ reading: two disjoint closed causal curves in each region, along the `1`-isotropic leaves of `±e₁`, transverse to the fibres of `ι₁` (SCOPE (a)); that they are leaves of the quotient's foliation is not proved (SCOPE (b)) |
+| « isometric to the region `T′ = W/⟨γ₀⟩` » | ⚠ here `D_I = W_I/⟨B_ζ⟩`, `W_I` the domain of `dS²` with `ι₁` in an arc `I` between the two fixed points of `γ₀ = B_ζ`; that `W_I` is the `W` of l.2110–2112 and that `D_I` and `D_J` are HS-isomorphic to `W/⟨B_ζ⟩` are `GX.TorusAdjacent.mem_domW`, `GX.TorusAdjacent.isIso_tPrimeHomeo` and `GX.TorusAdjacent.isIso_tPrimeHomeoJ` (`GX.BBS.HSTorusAdjacent`) |
+| « two compact leaves » of `𝓕′₂` (l.2127) | ⚠ reading: two disjoint closed causal curves in each region, along the `1`-isotropic leaves of `±e₁`, transverse to the fibres of `ι₁` (SCOPE (a)); that they are leaves of the quotient's foliation is `GX.TorusAdjacent.isoFolLeaf_loops` (`GX.BBS.HSTorusAdjacent`) |
 | `ζ` | ✓ every `ζ > 0`; the instance at `ζ = 1` |
 
 ## SCOPE (disclosed)
 
 * **(a) Readings.** `γ₀` is read as the boost `B_ζ = HS.boost 1 ζ` (hyperbolic, fixing `n±`); the
-  foliation whose leaves end on `I` (`𝓕′₁`, l.2110–2112) is read as the fibres of `ι₁`
+  foliation whose leaves end on `I` (`𝓕′₁`, l.2107–2108) is read as the fibres of `ι₁`
   (`GX.leafOver 1`), so the closed leaves of `𝓕′₂` are along `isoLeaf 1`, the library's other
   isotropic foliation (`X` varies along `[(s, 1, s)]`). A closed causal curve is HSCausal's
   (`1`-periodic, non-constant, future causal). `ζ < 0` is not treated (it gives the same group).
-* **(b) Not here** (the roadmap's « not asked »): that the regions are homeomorphic to annuli and
-  the quotient to the torus; an isometry `D_I ≅ T′` with the `T′` of an abstract `Σ`; that the
-  closed curves are leaves of the quotient's foliation `isoFolLeaf` in full (only their images
-  are constructed); the photons of the quotient (the images of the four arcs of `∂ℍ²± ∖ {±n±}`)
-  are not described.
+* **(b) Not here.** That the quotient is homeomorphic to the torus. In other files: the regions are
+  annuli (`GX.BBS.HSTorusAnnuli`); `D_I` and `D_J` are HS-isomorphic to `T′ = W/⟨B_ζ⟩`, the closed
+  curves are whole leaves of the quotient's foliation `isoFolLeaf` and the only compact ones of
+  `𝓕₂`, and the photons of the quotient are four circles, each de Sitter region being adjacent to
+  each hyperbolic one along one of them (`GX.BBS.HSTorusAdjacent`).
 * **(c) Nothing printed is asserted or refuted.** The surgery of l.2165–2171 is T-bbs-pospos-surgery.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict

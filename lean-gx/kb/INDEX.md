@@ -1054,3 +1054,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1049](entries/1049-a-leaf-ray-that-converges-to-a-photon-is.md) | pattern | A leaf ray that converges to a photon is injective without any causality hypothesis |
 | [1050](entries/1050-pass-from-baseu-parab-l-to-a-photon-u-an.md) | pattern | Pass from baseU, parab l to a photon u and a parabolic P fixing it with PosposNormalisation.Theta |
 | [1051](entries/1051-build-an-isomorphism-between-two-posposg.md) | pattern | Build an isomorphism between two PosposGlue.Space from homeomorphisms of the two pieces |
+| [1052](entries/1052-the-frontier-of-a-region-bounded-by-circ.md) | pattern | The frontier of a region bounded by circles of photons needs no local connectedness: TorusAdjacent.frontier_eq |
+| [1053](entries/1053-read-the-completed-pospos-surface-throug.md) | pattern | Read the completed pospos surface through the torus off the closed leaf: PosposSingleAssembly.tor |
+| [1054](entries/1054-a-whole-leaf-that-is-not-closed-run-the.md) | pattern | A whole leaf that is not closed: run the plaque-step argument on its closure, then remove the photons |
+| [1055](entries/1055-the-four-photon-circles-of-hstorusquotie.md) | pattern | The four photon circles of hsTorusQuotient: circMap winds AddCircle (2ζ) by photonPt, the X < 0 ones come from TorusSwap.swap |
+| [1056](entries/1056-a-compact-leaf-of-a-boost-quotient-maxim.md) | pattern | A compact leaf of a boost quotient: maximise the invariant function τ, affine along each leaf |

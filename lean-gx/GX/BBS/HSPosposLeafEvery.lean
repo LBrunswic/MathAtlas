@@ -85,8 +85,10 @@ leaf with fixed label `ι₋₁ = v ≠ u₀`; `→⁺` is `IsoFutLeafRel 1`; `b
   future case (after `p` in the past case). The ray of (3) starts from `p` in both cases.
 * **(c) The printed sentence.** On the surgered surface without `x̄`, `ȳ`, it holds for the leaves
   exceptional on neither side, and `exists_exceptional` gives leaves with no photon end on one side (one leaf
-  may be exceptional on both; whether it is for some `λ` is not stated); on the completed surface these end at the singular points `x̄`, `ȳ`. « The two boundary components » are not
-  identified as circles; DEC-316 counts `x̄` and `ȳ` in them: the ends are points of `regPiece .bdMinus`, `regPiece .bdPlus`, or an apex.
+  may be exceptional on both; whether it is for some `λ` is not stated); on the completed surface these end at the singular points `x̄`, `ȳ`. « The two boundary components » are
+  identified as two circles, one through `x̄` and one through `ȳ`, in
+  `GX.PosposSingleAssembly.Single.frontier_region`, and the ends of the leaves are placed on them in
+  `GX.PosposSingleAssembly.Single.leaf_joins_circles`, not here; DEC-316 counts `x̄` and `ȳ` in them: the ends are points of `regPiece .bdMinus`, `regPiece .bdPlus`, or an apex.
 * **(d) Not here.** That a leaf has no other accumulation point; the other de Sitter region; the doubly
   surgered surface; the causality (`GX.PosposCausal.isCausal_region`).
 * **(e) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169).

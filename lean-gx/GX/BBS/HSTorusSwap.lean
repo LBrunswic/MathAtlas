@@ -62,8 +62,8 @@ standard axioms only.
 ## SCOPE (disclosed)
 
 * **(a) What is settled.** Half of HSTorusModel's ⚠ « isometric to the region `T′` »: `D_J` is
-  HS-isomorphic to `D_I = W_I/⟨B_ζ⟩`, and `W_I` is the `W` of l.2117–2119 by construction. The
-  isometry with the `T′` of an abstract surface `Σ` is not stated (HSTorusModel SCOPE (b)).
+  HS-isomorphic to `D_I = W_I/⟨B_ζ⟩`. The other half, `W_I` as the `W` of l.2110–2112 and the isometry
+  with `T′ = W/⟨B_ζ⟩`, is in `GX.BBS.HSTorusAdjacent`.
 * **(b) Not here.** The surgeries (T-bbs-pospos-both); that `τ` conjugates the whole
   `1`-foliation of the torus to itself (N59 § 2 argues it from the equivariance of `ι₁`; only the
   closed leaves `K` are transported here).

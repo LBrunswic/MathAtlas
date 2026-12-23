@@ -1,0 +1,100 @@
+{
+ "target": "T-bbs-pospos-single-completed",
+ "auditor_round": 2,
+ "verdict": "clean",
+ "verdicts": {
+  "A": "clean",
+  "B": "major: one defect of the graduation step (HSPosposNormalisation.lean does not typecheck in namespace GX); the texts themselves are minor"
+ },
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial and unmarked. The sign of l.2168–2169 and OQ-179 stay undecided in every new statement."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on both files, exit 0; the same after GXScaffold → GX in a scratch directory; no lake build. #print axioms on the 192 declarations of REPORT.json, under their GX names: the three standard axioms only."
+ },
+ "findings": [],
+ "A": {
+  "audit1_findings": "1 to 7 are fixed. 1: end_mem_circS, leaf_joins_circles and still_open_in_the_row. 2, 3, 4, 5 and 7: the texts of AUDIT-1. 6: closure_leafT_eq_K, and the field cut_eq.",
+  "new_statements": {
+   "Single.end_mem_circS": "For any Single, a regular photon of sign b in the closure of the surgered region is on circS b. No hypothesis on λ.",
+   "JoinsCircles": "q₁ on circS false and q₂ on circS true; two families on non-empty intervals (a < b), in isoFolLeaf 1 p and in the region, ordered along 𝓕₂ before and after p, tending to q₁ and q₂. Not vacuous. Continuity is disclaimed in the docstring.",
+   "Single.leaf_joins_circles": "Every p of the region, for λ < −tanh(ζ/4), every D over a link at xPt and every Φ with Single. The added restriction (link at xPt) is in the docstring and is met by the headline.",
+   "pospos_single_assembly, single_one_instance": "The new conjunct is about the same D and Φ as Single; at λ = −1 the instance discharges the threshold.",
+   "closure_leafT_eq_K, cut_eq": "closure (leafT ζ u₀) = K ζ u₀ for X(u₀) ≠ 0; K is the set removed by the gluing of record.",
+   "isoFolLeaf_loops": "The leaf through each point of each of the four curves is the whole range, both regions.",
+   "compactLeaves_torus, encard_compactLeaves_torus, compactLeaves": "An equality of sets for each region, the two ranges disjoint, number 2. The curves are the ones of hsTorusQuotient_spec (loopE, loopE′ are definitional selections). « Compact leaf » for « closed leaf » is disclosed.",
+   "exists_fixed_dir": "On a compact leaf there is a point where isoDir 1 has x₁ component 0. True as its docstring says."
+  },
+  "report": "Statuses, clauses, instances and hypotheses are true. still_open_in_the_row is complete against AUDIT-1's list; the choice of one surface for each ζ is under hypotheses.",
+  "names_and_imports": "No declaration of the namespaces GX.TorusAdjacent and GX.PosposSingleAssembly comes from another module. No strict file imports or cites the two files, so the import of GX.BBS.HSPosposClosedLeaves makes no cycle.",
+  "scope": "In lean-gx only the files of this target and of the two others of the wave are new; no strict file is changed."
+ },
+ "master_text": {
+  "findings": [
+   {
+    "severity": "major",
+    "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposNormalisation.lean:512, 513, 622, 623, 629, 630, 680, 681, 1024 (integration step, /tmp/atlas02f/dry11.sh: sed GXScaffold → GX)",
+    "what": "HSPosposNormalisation.lean does not typecheck once GXScaffold is replaced by GX: inside namespace GX, « leafPt » is GX.leafPt (PhotonCircles.lean:939) and « exists_window » is the GX.exists_window of another file, not the opened ones. The scaffold file itself typechecks. This is a defect of the graduation, not of the mathematics; it would break the strict build. The two files of this target and HSLeafEndsRegular.lean typecheck after the same replacement.",
+    "fix": "Before graduating, on these lines write `PosposClosedLeaves.leafPt` for `leafPt` and `PosposLeaf.exists_window` for `exists_window` (not in the name theta_leafPt). With these nine lines changed and GXScaffold → GX, the file typechecks with -DwarningAsError=true."
+   },
+   {
+    "severity": "minor",
+    "where": "/tmp/atlas02f/review/T-bbs-pospos-general.txt, (2), (3) and the instances",
+    "what": "The mathematics is right: the surface is the image of one made in D_I, the parabolic changes side, and equality of the λ must not be assumed. But (2) does not say which gluing rule is meant in D_J, and the λ depends on it: −lam u Q for « P′ on the side F > F(u′) », lam u Q for DEC-297's (reparametrise the strip by Q; parab l ↦ l is additive). By hand, not in Lean. (3) W depends on the arc I. The instance u = B_{1/2} baseU has X(u) > 0, so in D_J it must be R_π u. The title says « the results […] for every hyperbolic γ₀ » where (3) treats only T′.",
+    "fix": "Title as in master_text.general."
+   },
+   {
+    "severity": "minor",
+    "where": "wave8-single.diff, HSTorusModel.lean checklist, row « one annular past (future) hyperbolic region » (left unchanged)",
+    "what": "The row says « annular » not proved (SCOPE (b)), and the new SCOPE (b) says that the regions are annuli in HSTorusAnnuli.",
+    "fix": "| « one annular past (future) hyperbolic region » | ⚠ exactly one hyperbolic region of each sign, the image of `ℍ²±`; « annular » is `GX.hsTorusQuotient_regions_annuli` (`GX.BBS.HSTorusAnnuli`) |"
+   },
+   {
+    "severity": "minor",
+    "where": "wave8-single.diff, HSPosposLeafEvery.lean SCOPE (c)",
+    "what": "True, but it stops at the frontier: that the ends of the leaves are on the two circles is now a theorem.",
+    "fix": "« The two boundary components » are identified as two circles, one through `x̄` and one through `ȳ`, in `GX.PosposSingleAssembly.Single.frontier_region`, and the ends of the leaves are placed on them in `GX.PosposSingleAssembly.Single.leaf_joins_circles`, not here; DEC-316 counts `x̄` and `ȳ` in them:"
+   },
+   {
+    "severity": "minor",
+    "where": "wave8-single.diff, HSPosposNormalisation.lean SCOPE (e), first sentence",
+    "what": "Single states the type of the link at x̄ (hasType) and that the link at ȳ is its antipode (isApexLink), not the type at ȳ.",
+    "fix": "« Positive tachyons » (l.2168): the type of the link at `x̄`, the link at `ȳ` as its antipode, and both signs of positivity are in `GX.PosposSingleAssembly.Single`, at `baseU` and `parab λ`;"
+   },
+   {
+    "severity": "minor",
+    "where": "REPORT.json kb_proposals[4]",
+    "what": "The mathematics is right. « Affine function » should be « affine along each leaf » (τ is not affine on dS²), and « no X component » can be read as hsTorusX, another function; it is the x₁ coordinate.",
+    "fix": "Title and body as in master_text.kb_fifth."
+   },
+   {
+    "severity": "minor",
+    "where": "wave8-single.diff, curation notes of bbsrem:pospos and bbscor:Lclosed",
+    "what": "The three new paragraphs give no audit result, as the others of the row do.",
+    "fix": "« T-bbs-pospos-normalisation (2026-12-23, audit minor, wording; fixed): », « T-bbs-pospos-single-completed (2026-12-23, audit minor, wording and disclosures; fixed): », and for T-bbs-leaf-ends-regular the result of its own audits."
+   }
+  ],
+  "checked_true": [
+   "HSPosposClosedLeaves SCOPE (d), (f)",
+   "HSPosposRegions SCOPE (b)",
+   "HSTorusAnnuli SCOPE (b)",
+   "HSTorusSwap SCOPE (a)",
+   "HSTorusModel: the two other rows, SCOPE (a) and (b)",
+   "bbsrem:pospos: blocked_on, the change to the torus-swap sentence, the paragraphs on normalisation and single-completed, extra_lean_files, decls, paper_findings",
+   "bbscor:Lclosed: notes, blocked_on, decls (names after graduation) and the finding on l.2044, against HSLeafEndsRegular.lean and l.1907–1912, l.2041–2052, l.2146–2148"
+  ],
+  "general": "BBS bbsrem:pospos (l.2162–2171), research, the results of GX.PosposSingleAssembly at every photon, in both de Sitter components, and the model T′ = W/⟨γ₀⟩ for every hyperbolic γ₀. (1) For u with X(u) > 0 and P a parabolic fixing u, λ = lam u P: a completed surface at (u, P) with every clause of Single, transported by GX.PosposNormalisation.Theta (Φ ∘ Θ⁻¹ in place of Φ, D = dsBand in place of region; off the cut it is [σ] ↦ c₁ [B_a⁻¹ σ], a = F(u)/2). (2) The surgery made in D_J at a photon −u′ of its past boundary, X(u′) < 0, with a parabolic P′ fixing u′: the surface is the image by the involution of the torus of one made in D_I at u = R_π u′ with Q = R_π P′ R_π⁻¹. As R_π negates F, the parabolic changes side: if P′ is glued on the side F < F(u′), as in DEC-297 (GX.PosposBoth.strip_two), the surgery in D_I is the one of record for (u, Q), and λ = lam u Q; if P′ is glued on the side F > F(u′), it is isomorphic to the one of record for (u, Q⁻¹), and λ = lam u Q⁻¹ = −lam u Q. State which rule is taken, and prove its formula. (3) γ₀ hyperbolic in SO₀(1,2) and I either of the two arcs of ∂ℍ²₊ between its fixed points (l.2099–2100, l.2163–2164): γ₀ is conjugate to B_ζ for exactly one ζ > 0 (from GX.PSL2.IsHyperbolic.exists_conj_slDiag), by an element that can be chosen to send I to arcI (compose with R_π, which exchanges the two arcs and conjugates B_ζ to B_ζ⁻¹), so W/⟨γ₀⟩ is HS-isomorphic to W/⟨B_ζ⟩. Files under lean-gx/GX/BBS/; instances ζ = 1: u = B_{1/2} baseU with λ = −1 in D_I, and its image u′ = R_π u in D_J, with the λ of the rule taken.",
+  "kb_fifth": {
+   "title": "A compact leaf of a boost quotient: maximise the invariant function τ, affine along each leaf",
+   "body": "Found by T-bbs-pospos-single-completed. hsTorusTau, the x₁ coordinate of dsHat on dS², is invariant under the boosts HS.boost 1 a and affine in the parameter of isoCurve (dsHat_isoCurve). At a point where it is maximal on a compact leaf of 𝓕₂ of the torus, isoDir 1 has no x₁ component, so its direction is fixed by the boosts (GX.TorusAdjacent.exists_fixed_dir), and the point is on the leaf of e₁ or of −e₁ (mem_isoLeaf_of_dir). This gives the compact leaves of 𝓕₂ on hsTorusQuotient without a return map (compactLeaves_torus)."
+  }
+ }
+}

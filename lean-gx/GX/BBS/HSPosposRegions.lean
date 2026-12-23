@@ -64,8 +64,9 @@ claims no printed sentence. 0 `sorry`, standard axioms only.
 * **(a) Not here** (roadmap block): that `D′` is itself an annulus (a mapping torus of `P_λ` on the
   cut leaf; N60 § 2 writes no route); the doubly surgered surface of DEC-297
   (T-bbs-pospos-both-regions); which sign of `λ` is the printed « negative way » (l.2169).
-* **(b) « The two boundary components of the de Sitter region »** (l.2170–2171) are not identified:
-  the photon part of the surgered surface is not described here.
+* **(b) « The two boundary components of the de Sitter region »** (l.2170–2171) are not identified
+  here; on the completed surface (`λ ≠ 0`) they are two disjoint circles of photons, one through `x̄`
+  and one through `ȳ` (`GX.PosposSingleAssembly.Single.frontier_region`).
 * **(c) Nothing printed is asserted or refuted.**
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;

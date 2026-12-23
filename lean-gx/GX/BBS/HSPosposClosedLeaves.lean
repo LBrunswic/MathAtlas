@@ -75,7 +75,8 @@ it is `GX.PosposLeafEvery.cutPt`), `B_ζ = HS.boost 1 ζ`, and the return map is
 * **(d) The completed surface** is existential: one circle `L` and one cut chart `D`. What ties it to
   `λ` is `Φ`, off `x̄` and `ȳ`, and the type of the link, which gives the sign of `λ`; the lifted
   holonomy of the link is in `GX.PosposIso.pospos_complete_iso` and is not restated. Only the
-  existence of the two leaves is stated there; the count is on the surgered surface.
+  existence of the two leaves is stated there; the count on the completed surface is
+  `GX.PosposSingleAssembly.encard_compactLeavesC`.
 * **(e) Not here.** The doubly surgered surface of DEC-297; l.2162 (« the positivity hypothesis is
   necessary »).
 * **(f) The photon.** The headline, the count, the completed surface and the instances are at the
