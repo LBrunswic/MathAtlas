@@ -1814,3 +1814,14 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - ladder: 474/474 pairs, unchanged
 - gates: lean-causal ✓, lean-lorentz ✓ (2264 strict declarations), ladder ✓, binder ✓, roadmaps ✓, hub: run before the push
 - next: the pin of lean-lorentz to this lean-causal, then T-loc-smooth-causal-ladder, T-abs-cbg-restart-field, T-lor-structure-glue, T-loc-quasilinear-timelike-lines
+
+## 2026-12-23 · wave of 4 · T-abs-cbg-restart-field, T-loc-smooth-causal-ladder, T-lor-structure-glue, T-loc-quasilinear-timelike-lines
+- T-abs-cbg-restart-field (layer 1, exclusive): Causal.CBG.Geometry asks one restart at a corresponding boundary point with (3.10), in place of the germ extension (A3) and the slice (A4). It is Sbierski's Theorem 3.6 at that point, provable from local uniqueness without a circle; A3 becomes a theorem over every geometry. cbg and its companions keep their statements.
+- T-loc-smooth-causal-ladder (layer 3): the A2 facts with no singular point; compact slabs for ETT's Cauchy surfaces and, by a new proof, for those of the timelike curves; so Sbierski's Prop 3.7 and Lemmas 3.3, 3.9, 3.11 are marked and none waits on OQ-184. Piecewise C¹ and piecewise smooth curves give the same relations for a C² metric (cited until now).
+- T-lor-structure-glue (layer 3): smooth time-oriented Lorentzian structures glue, orientation included.
+- T-loc-quasilinear-timelike-lines (layer 3): the integral curves of a timelike field are inextensible causal curves of g(u, du); ERS Lemma 4.70 marked as printed.
+- A surface with a null step is Cauchy for the timelike curves and not for ETT: evidence added to OQ-184, which stays open.
+- closed statements: sbierski-mghd 7 of 19 (3 before), ers-predictability 2 of 32 (1 before).
+- every field of Causal.CBG.Geometry for smooth structures of a local class is now in Lean or a short assembly, but the restart: T-loc-vacuum-restart, whose exact statement and missing pieces the last audit wrote.
+- ladder: 474/474 pairs. gates: lean-causal ✓, lean-lorentz ✓ (2630 strict declarations), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
+- next: T-loc-vacuum-restart, then T-loc-vacuum-geometry; a planning run
