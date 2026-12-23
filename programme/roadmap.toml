@@ -5084,13 +5084,14 @@ kind = "localisation"
 model = "quasilinear"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 1
 depends = ["T-loc-quasilinear-uniqueness"]
 evidence = "2026-12-23: Row ersconj:ConUni of papers/ers-predictability (ghd_02_19.tex:1077–1080): « There are quasilinear wave equations of the form (4.61) for which there exists initial data such that there does not exist any UGHD ». The paper leaves it open and describes a mechanism (:1082–1087, its Figure 16): an infinite family of GHDs whose domains bend round and come back arbitrarily near S. The example already in Lean has exactly this mechanism. Found by hand in this run, not compiled. Proof, all names in Lorentz/QuasilinearUniqueness/Examples.lean: let u₁ : U₁ → ℝ be any GHD of spiralData. The point spiralMap (0, 0) is in S, so in U₁, and u₁ is 0 there (spiralU_map). By continuity there is η in ]0, 1[ with z = spiralMap (-η, 0) ∈ U₁ and |u₁ z| < 1. Take δ in ]0, η[. The band ]-δ, 4 - δ[ has width 4, so spiralData_isGHD applies with a = -δ, b = 4 - δ. And z = spiralMap (4 - η, -8), because spiralLog (4 - η, -8) = spiralLog (-η, 0) - 2πi, with -δ < 4 - η < 4 - δ. On this band the solution has at z the value (π/6)(-16 + 4 - η) = -2π - πη/6 by spiralU_map, not u₁ z. So u₁ is not a UGHD. S is a connected embedded hypersurface, g is smooth and Lorentz metric valued for all (u, du) (contDiff_spiralG, spiralG_isLorentzForm), F = 0, and a GHD exists, so the statement is not empty. WaveData.IsUGHD is stated in the subluminal section, on ℝ × X; the definition of :1053 has no such restriction: restate it for any V, or write the conclusion out. State the theorem in the paper's words, existential over the equation and the data. Optional: any dimension d ≥ 1, by a product with a Euclidean factor. Before any mark or any word outside: a search of the literature for a published answer (references/sbierski has none, notes/eperon2018predictability.md calls it open), and the author is told, since the conjecture is the authors'. A second auditor recomputes the example from the definitions. 2026-12-23, literature: still stated as open in Abbrescia, Speck and Yu, arXiv 2609.08158 (September 2026), Appendix B.4.5, Conjecture B.24 (« There might not even be a single unique GHD », quoted from ERS Conjecture 4.81, with their Figure 16 as a potential mechanism). Two web searches found no answer; that is not a proof that none exists. Their Def. B.10 of a unique GHD is to be compared with ERS :1053. 2026-12-23, corrected after AUDIT-1: the title said that the conjecture is true, and this evidence that the example has exactly the paper's mechanism. Both are too strong. The printed sentence is proved, for every d ≥ 1; but S is not closed, and it is S that winds round, which the authors themselves say breaks uniqueness, even for the linear wave equation (:930). Their Figure 16 has a straight S. The row stays unmarked. The case S = {y = 0} is T-loc-quasilinear-no-ughd-closed."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 8)"
+commit = "8fb9227e"
 
 [[target]]
 id = "T-loc-quasilinear-no-ughd-closed"
@@ -5100,13 +5101,30 @@ kind = "localisation"
 model = "quasilinear"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 1
 depends = ["T-loc-quasilinear-no-ughd", "T-loc-quasilinear-uniqueness"]
 evidence = "2026-12-23: The scenario of ERS's Figure 16 (ghd_02_19.tex:1082-1087). A proof by hand in six steps is in lean-lorentz/campaign/T-loc-quasilinear-no-ughd/AUDIT-1.json, checks.closed_S_proof_by_hand, written by that audit and read by nobody else when this target was opened: the angle solves the equation on a strand that starts on the positive half line and bends round to the negative one; glued to a thin development it is a development that disagrees with any given one near (-1, 0). No local existence theorem is needed for « no GHD is a UGHD »; that a GHD exists is ERS's Theorem 4.75 (cited there), or an explicit one. Until it is in Lean and audited nothing is said outside, and the row ersconj:ConUni stays unmarked. 2026-12-23, in Lean (LorentzScaffold.NoUGHDLine): another equation and other data than first planned, with F ≠ 0, an explicit family and no cited result; the hand proof with F = 0 was checked and not formalized. Two independent audits found no error (AUDIT-1 here; AUDIT-2 of T-loc-quasilinear-no-ughd). Definition B.10 of arXiv 2609.08158 is ERS's notion. Left: d > 1 with a closed S (by hand: a product). The row stays unmarked until the author rules."
 added = "2026-12-23"
 proposed_by = "auditor"
+commit = "8fb9227e"
+
+[[target]]
+id = "T-loc-quasilinear-no-ughd-flat"
+title = "ERS Conjecture 4.81 in every dimension d ≥ 1 with the flat initial hypersurface S = {y = 0} × ℝ^{d-1}, by the product of the plane example with a Euclidean factor"
+stream = "localisation"
+kind = "localisation"
+model = "quasilinear"
+provides = []
+package = "lean-lorentz"
+status = "active"
+owner = "closer"
+priority = 1
+depends = ["T-loc-quasilinear-no-ughd-closed"]
+evidence = "2026-12-23: By hand in the REPORT of T-loc-quasilinear-no-ughd-closed and checked by hand in two audits: g(u) + |dw|² on ℝ² × ℝ^{d-1}, the solution not depending on w. The point is that (U_δ × ℝ^{d-1}, g(u) + |dw|²) is globally hyperbolic with Cauchy surface S: the product of a globally hyperbolic Lorentzian manifold with a complete Riemannian one, not conformally flat. What a referee would ask first; to be had before the authors are written to (OQ-192)."
+added = "2026-12-23"
+proposed_by = "master"
 
 [[target]]
 id = "T-loc-born-infeld-cutoff"
