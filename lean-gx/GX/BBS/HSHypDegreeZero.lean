@@ -86,9 +86,9 @@ an HS-map with values in `H` inside, takes the point of `∂ℍ²_b` over `D a�
   contains closed causal curves (`GX.AnnulusFullTurn.no_ccc_needed_torus`), so it is
   not a surface of l.1862; the one of `instance_btz` is, and has no singular point in `H`. « Oriented » (l.949) is not a clause of
   `GX.IsSingularHSSurface`: here as in `GX.BBS.HSHyphypNonPositive` (checklist) it is argued, not formalized. The instances of (1) and of the adjacent form have every cone angle `θ ∈ ]0, 2π]`.
-* **(h) `bbsprop:hyphyp`** is not proved: `isOpenDisk_of_adjacent` treats a `T` without singular point in its closure, `HyphypHolds` is not stated here. For a circle without singular point, and
+* **(h) `bbsprop:hyphyp`** is not proved here: `isOpenDisk_of_adjacent` treats a `T` without singular point in its closure, `HyphypHolds` is not stated here. For a circle without singular point, and
   `T` with BTZ-like points only: `GX.HyphypRegular.disc_or_concl`, `hyphypHolds_of_regular_circles`; for the same `T` and a circle with light-like points, positive in the convention of record:
-  `GX.HyphypNoTachyon.disc_or_concl`.
+  `GX.HyphypNoTachyon.disc_or_concl`; with tachyons in `T`, on a closed connected causal surface, `IsPositiveGlue`, the points of `T` over `dS²` of degree `2` of non-trivial holonomy: `GX.HyphypTachyon.hyphypConcl_of_hyps`.
 * **(i)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSConeRecutCircle` and `GX.BBS.HSHypFirstCone`, and on `GX.BBS.HSLeafExtended` for

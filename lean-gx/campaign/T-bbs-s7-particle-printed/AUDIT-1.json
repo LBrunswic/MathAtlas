@@ -1,0 +1,279 @@
+{
+ "target": "T-bbs-s7-particle-printed",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "Every printed clause is proved, with no added hypothesis, for every S that carries the structure of record. The findings are docstring wording and the place of the mark. No statement and no proof changes.",
+ "row_verdict": "RELEASE to bucket A, under a ruling (DEC-326 below), with the mark moved from GX/Lorentz/FuchsianSpacetime.lean to GX/Lorentz/FuchsianPrinted.lean. The reason given for holding it (T-bbs-curation-debts, AUDIT-2, rows/33: [CompleteSpace S] and [GeodesicSpace S], and a cited input) no longer applies: neither is a hypothesis of the new theorems. No printed clause is missing.",
+ "further_round_needed": false,
+ "further_round_reason": "All pairs are wording or ledger text; no Lean statement or proof is touched. They were applied together on a copy of the hub and the five Lean files compile there.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "wording_note": "Yes, if applied exactly as written, in this order: lean_edits, 3_mark, report_edits, graduation, then 1, 5, 2, 6 and the ledger rebuild. If a text is changed, other than the number of the ruling, the changed text needs a reader. DEC-326, the note and the kb bodies were written by this auditor and have been read by nobody else.",
+ "sha256": {
+  "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+  "before": "85696cce9e497792c79672078d8b04801d1335b640b691f4ec1619139e0e177f",
+  "after_lean_edits": "44518dfa74f5d496b06e233e850ee736ac407bf125ecd3794b5c2cf11e12ec26",
+  "after_lean_edits_and_mark": "8a13f934a30d3ba7c63e414db71f40827a9a1f63a5e958aadded2d4b44a8f661",
+  "graduated_file": "8a13f934a30d3ba7c63e414db71f40827a9a1f63a5e958aadded2d4b44a8f661",
+  "graduated_note": "equal to the previous one: the file contains neither « GXScaffold » nor a line « open GX », so the rules of grad26.py change nothing in its text",
+  "REPORT_before": "4388ab482cbab1523e1c0650e3f1eb030c4290a01ec6408a1aebd3da45f187ed",
+  "REPORT_after": "393cbedf2c952da3d03725b0b1c4999698df76b63de1e61b49ae137685337407"
+ },
+ "clauses_listed_before_reading_the_file": [
+  "Hypotheses (l.2791-2802): S a hyperbolic surface; one cone point p, of angle θ, with no bound printed (l.1157-1159 allows θ > 2π); μ its singular hyperbolic metric; h = -dt² + cos² t μ on S × (-π/2, π/2); M(S) that space with h. Not printed: complete, closed, connected. By the convention of l.497, spacetimes are oriented and time-oriented.",
+  "(1) M(S) is an AdS spacetime: h is locally the metric of AdS₃ off the line (l.2810-2820), the points of the line being singular in the sense of § 3.",
+  "(2) with a particle, that is a time-like singular line (l.535, l.1140–1160), corresponding to {p} × (-π/2, π/2).",
+  "(3) the cone angle of that line is θ.",
+  "(4) every level S × {t} is orthogonal to the singular locus. The singular locus is the line, so the clause is about the points (p, t), where h is not defined. My reading, from l.1149 and l.2822-2824: in the model 𝒫_θ, D glued along two half-planes bounded by c, the level, read in each sector of D, extends to c as a C¹ surface whose tangent plane there is c^⊥. In coordinates (τ, σ, φ) about c with metric (-dτ² + dσ² + sin² σ dφ²)/cos² σ, a level that is a graph τ = f(σ), one f for all directions φ, has this property if and only if f'(0) = 0."
+ ],
+ "labels": [
+  {
+   "label": "bbslem:spacetime_particle_corresponding_singular",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No bold label in the audited file, as dispatched. A mark exists in the strict GX/Lorentz/FuchsianSpacetime.lean, on a theorem that asks a complete geodesic S: narrower than the printed lemma, so it moves (3_mark and 5_strict_docstrings)."
+  }
+ ],
+ "checks": {
+  "a_structures": "UnorientedHypConeStructure is a singular (G_n, S_n)-structure with, at every singular point, an isomorphism of a neighbourhood onto an open set of HypPlaneCone α, α > 0, the point going to the apex. G_n is the stabiliser of n in kGroup (-1) 2 (form, determinant 1, time orientation). No metric, no completeness. fuchsK is the structure on ℝ × S whose singular set is ℝ × A.sing and whose charts are exactly F ∘ (id × e). IsParticleStructure and IsParticleOfAngle use the vertex reading of record IsSingLinePointVia; exists_isSingLinePointVia gives one, fuchsK_coneAngle the angle of each. The only hypothesis of spacetime_particle_printed is [T2Space S], used by the first clause, where it is necessary; those of _printed_one are A.sing = {p} and a cone chart of angle θ at p, both printed. Nothing is hidden in a class or a section variable.",
+  "b_metric": "By hand: n is time-like of square -1, x is in n^⊥ with x of square -1 and w tangent at x, so dF(τ, w) = τ(-sin t x + cos t n) + cos t w has square -τ²(sin² t + cos² t) + cos² t |w|². This is h. adsInner is the polarisation of kMetric (-1) = -v₀² - v_t² + |v_y|², and hypSnTangent is T_x S_n. Clause (2) holds for every chart e of the atlas and gives F at t = arctan (sinh s). Off the lines M(S) is therefore the printed spacetime, in charts. The composition with the differential of e is not written, and the docstring says so.",
+  "c_orthogonal": "A fair form. By hand, in the static coordinates x₀ = cos τ / cos σ, x_t = sin τ / cos σ, |y| = tan σ, the point F(x(r), t) with tan t = sinh s has tan τ = sinh s / cosh r and tan σ = sinh r / cosh s, so the level is τ = arctan (sinh s / √(1 + tan² σ cosh² s)), smooth and even in σ, f'(0) = 0: this is my own reading above. In Lean the level is exactly this graph inside the source of the chart, and the apex axis is exactly the singular line. The predicate cannot be satisfied by the default value (0, apex) of lineStaticChart outside its source: a regular point of Φ.source is sent into the source (probe_junk). Beside it, clause (3) at y = (1, 0, 0), the image of the apex, is the orthogonality in AdS₃ of the developed line and the developed level (probe_orth, probe_vertex); the link with a chart of S is argued, not proved. DEC-288 (c) covers the static chart and the rotations, not the derivative, and it contains a Cauchy clause that needs completeness. So a ruling is needed: DEC-326 (d).",
+  "d_levels": "isSpacelikeSurface_level_printed asks a topological space only. The strict fuchsK_isSpacelikeSurface_level asks a structure of record, IsConeMetric and [Causal.GeodesicSpace S]. The new proof goes through exists_time_monotone, near each point, and is not a restatement. The predicate of record is closed, edgeless, locally acausal, C¹ space-like off the lines.",
+  "e_angles": "θ > 0 only; θ ≥ 2π allowed; massive if and only if θ < 2π, so a marked point of angle 2π is not massive (SCOPE (e)). Orientation: determinant 1 and n fixed, so G_n preserves the orientation of S_n: the convention of l.497.",
+  "f_instances": "spacetime_particle_printed_punctured satisfies every hypothesis of _printed_one at once, for every θ > 0, with a compatible metric that is proved not complete. spacetime_particle_printed_double: compact, three cone points of angles 2α_i; HypTriangle is inhabited (GX.exists_hypTriangle).",
+  "g_docstring": "Every row of the clause table and of the checklist was compared with the declaration cited; the exceptions are in findings. No public name starts with not_ (GX.HypPlaneCone.punctured_not_complete contains it, and is left out of the decls of the row). REPORT.json is true but for a line citation; its five replacements each occur once in the strict files.",
+  "scope": "git status: the closer's files are FuchsianPrinted.lean and its campaign directory. HSHyphypTachyon.lean, AdSPhotonData.lean and T-bbs-hyphyp-tachyon belong to other targets."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0, no output, on the file and on the copy renamed by the rules of grad26.py. The one word « sorry » is « 0 `sorry` » in the docstring. #print axioms on twelve declarations, those named by the REPORT included: propext, Classical.choice, Quot.sound. No lake build (dispatch)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean:11",
+   "what": "« The Cauchy and causal clauses that DEC-288 (a) adds »: DEC-288 (a) adds completeness; the Cauchy clause is in (c) and the causality in (b).",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean:159",
+   "what": "The pull-back is at l.2819–2820 of colI_v1.tex, not l.2818–2819. Same slip in the strict GX/Lorentz/FuchsianParticle.lean and in REPORT.json.",
+   "fix": "lean_edits 2, report_edits 3, 5_strict_docstrings pair 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean:82",
+   "what": "SCOPE (a) does not say that clause (3) also holds at the image of the apex, which is what supports the reading, nor that the link with the line is only argued.",
+   "fix": "lean_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean:88",
+   "what": "Clause (2) says that the maps are charts of M(S), not that there are no others nor what their sources are; both hold by definition and the docstring does not say it.",
+   "fix": "lean_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean:95",
+   "what": "SCOPE (d) omits a hypothesis of the theorem it cites: a structure of record.",
+   "fix": "lean_edits 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean:12",
+   "what": "The mark is on a theorem with more hypotheses than the printed lemma. Not the closer's file.",
+   "fix": "3_mark and 5_strict_docstrings pairs 6–12"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/Lorentz/HypTriangleDouble.lean:14",
+   "what": "Quotes a SCOPE bullet of FuchsianSpacetime.lean that the closer's own second replacement removes.",
+   "fix": "5_strict_docstrings pair 13"
+  },
+  {
+   "severity": "minor",
+   "where": "tools/ledger.py, lean_scope_blocks",
+   "what": "Not a defect of the file: the ledger reads a SCOPE section only within the first 8000 characters of a module, and here it ends after that, so LEDGER.md will not show it. The readings are therefore stated in the first 600 characters of the note.",
+   "fix": "none needed for this target"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+   "old": "The Cauchy and causal clauses that DEC-288 (a) adds for a complete `S` are in\n`GX.Lorentz.FuchsianSpacetime`.",
+   "new": "The clauses on Cauchy surfaces, on the\nCausality of record and on global hyperbolicity, proved for a complete geodesic `S` with a compatible metric, are\nnot in the printed lemma; they are in `GX.Lorentz.FuchsianSpacetime`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+   "old": "is the printed metric** (l.2818–2819):",
+   "new": "is the printed metric** (l.2819–2820):"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+   "old": "  line and of derivative `0` there. That the slice `{τ = 0}` is orthogonal to the line in the static metric of\n  `ℝ × SphHemiCone α` is not a statement of this file.",
+   "new": "  line and of derivative `0` there. That the slice `{τ = 0}` is orthogonal to the line in the static metric of\n  `ℝ × SphHemiCone α` is not a statement of this file. Beside it, (3) holds at `y = (1, 0, 0)`, the image of the apex:\n  there `t ↦ F(y, t)` is orthogonal, for the metric of `AdS₃`, to the planes `cos t · T_y S_n`. That these are the line and the\n  tangent planes of the levels, read through the sectors of a cone chart, is argued and not stated in Lean."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+   "old": "The structure `A.fuchsK` carries charts and no tensor. (2) and (3)\n",
+   "new": "The structure `A.fuchsK` carries charts and no tensor. (2) says\n  that the maps `(s, x) ↦ F(e(x), t)` are charts of it; that it has no others, and that the source of each is `ℝ × e.source`, is\n  its definition (`GX.fuchsKStructure`, `GX.fuchsKChart_source`). (2) and (3)\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+   "old": "not clauses of the printed lemma; for `S` complete and geodesic with a compatible metric they are in\n",
+   "new": "not clauses of the printed lemma; for a structure of record on a complete geodesic `S` with a compatible metric they are in\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-particle-printed/REPORT.json",
+   "old": "closed under the readings DEC-288 (b), (c) (without the Cauchy clause) and the ruling proposed in N66 § 8 (d), which is not yet in registers/DECISIONS.md; not marked in the file, as asked",
+   "new": "closed under the readings DEC-288 (b), (c) (without the Cauchy clause) and DEC-326, written after the audit from N66 § 8 (d); not marked by the closer, as asked"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-particle-printed/REPORT.json",
+   "old": "Closed under DEC-284, DEC-288 (b)–(c), and the ruling of N66 § 8 (d) (to be numbered): GX/Lorentz",
+   "new": "Closed under DEC-284, DEC-288 (b) and DEC-326: GX/Lorentz"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-particle-printed/REPORT.json",
+   "old": "\"new\": \"  `h` (l.2818–2819; the κ-layer",
+   "new": "\"new\": \"  `h` (l.2819–2820; the κ-layer"
+  }
+ ],
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once in the hub file.",
+  "1_decisions": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "\n\n## Open questions\n",
+    "new": "\n| DEC-326 | 2026-12-23 | BBS § 7.1, bbslem:spacetime_particle_corresponding_singular (l.2791–2808), after T-bbs-s7-particle-printed (GX/Lorentz/FuchsianPrinted.lean); DEC-284, DEC-288 (b) and DEC-290 are kept: (a) l.2791–2808 print neither « complete » nor a clause on Cauchy surfaces, on causality or on global hyperbolicity: this is a fact, read in the text. The choice is that the statement of record has the printed clauses only. Completeness (DEC-288 (a)), « Cauchy surfaces of record » (DEC-288 (c)) and the clauses on the Causality of record and on global hyperbolicity are an addition to the lemma; they are kept, with the cited input of DEC-289, which concerns them only, in GX.HypConeStructure.spacetime_particle_corresponding_singular; (b) S is, of record, any Hausdorff space with a GX.UnorientedHypConeStructure: any set of cone points, any cone angles > 0, charts in either sheet of S_n, so that the time-oriented structures of DEC-290 are included, and no metric space structure is asked. An orientation of S is part of the structure, as l.497 asks spacetimes to be oriented. The printed case, one cone point of angle θ, is a corollary; (c) the metric h = −dt² + cos² t μ is given, of record, in the charts: a chart of M(S) is a chart e of S followed by the normal evolution (x, t) ↦ cos t x + sin t n, and μ is read in e as the metric of S_n. That the metric of AdS₃ pulled back by this evolution is −dt² + cos² t μ is a theorem (GX.adsInner_printedEvolDeriv) and not part of this ruling. No tensor is defined on S or on M(S); (d) « orthogonal to the singular locus » (l.2806–2807) is asked at the points of the singular lines, where h is not defined. It is read as GX.UnorientedHypConeStructure.IsLevelOrthogonalAt: in the static chart of the line the level is exactly the graph of a function of the distance to the line, invariant under the rotations about the line (DEC-288 (c)), and this function has derivative 0 at the line. The derivative is added because a graph with a conical point on the line is also invariant under the rotations. That every level has this property, and that off the lines ∂_t is orthogonal to the levels for h, are theorems and not part of this ruling; (e) the statements of record are GX.UnorientedHypConeStructure.spacetime_particle_printed and, for one cone point, GX.UnorientedHypConeStructure.spacetime_particle_printed_one. That a vertex reading exists at each point of a line and that each has the cone angle of the cone point, that M(S) is massive if and only if every cone angle is < 2π, and that every level is a space-like surface of record, are theorems and not part of this ruling (papers/bbs/NOTES-3+1.md N66 § 8 (d), which names the additions of DEC-288 (a) only) | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on generalisation and definitional grounds; the author may reverse it by a later DEC row (session 2026-12-23) |\n\n## Open questions\n"
+   }
+  ],
+  "1_decisions_note": "Needed: DEC-288 (a) and (c) contain clauses that are not printed, and the derivative at the line is not ruled. If the number changes, change DEC-326 also in 2, 3, 5, 6 and report_edits.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "[[row]]\nlabel = \"bbslem:spacetime_particle_corresponding_singular\"\nnotes = \"Not yet counted as done, for the reason given below. Marked under DEC-284, DEC-288 (a)–(c), DEC-289 and DEC-290 (GX/Lorentz/FuchsianSpacetime.lean), for S complete with a geodesic metric: completeness is not printed (DEC-288 (a)), and that a complete S is geodesic is the theorem of Hopf–Rinow–Cohn-Vossen, a named cited input (DEC-289). « Orthogonal » is read without a metric (DEC-288 (c)). History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 48 (§7); AdS global examples and surgery; layer §7 (AdS); wave none. REVIEW §A read §7 as out of the flat scope; DEC-284 puts it in the programme's scope. T-bbs-s7-fuchsian-spacetime (atlas-team, 2026-12-06), audit AUDIT-1 minor (docstring wordings fixed; mark supported): MARKED under DEC-284, DEC-288 (a)–(c), DEC-289, DEC-290: for every time-oriented hyperbolic cone surface S of record with a compatible complete geodesic metric, M(S) = ℝ × S (the normal evolution F(x,t) = cos t x + sin t n, tan t = sinh s) is a singular AdS spacetime, a particle structure singular exactly along the cone lines with the cone angle of each point, massive iff every angle < 2π, its Causality of record the static causality of ℝ × S, globally hyperbolic, every level a space-like Cauchy surface of record lying at a cone point on a rotation-invariant graph; Hopf–Rinow–Cohn-Vossen a named cited input (no axiom). Route: N44–N46 (HypPlaneCone, FuchsianChart, HypConeSurface, FuchsianStructure, FuchsianParticle, FuchsianCausality, FuchsianLevels).\"\nextra_lean_files = [\"GX/Lorentz/FuchsianSpacetime.lean\", \"GX/Lorentz/FuchsianLevels.lean\", \"GX/Lorentz/FuchsianCausality.lean\", \"GX/Lorentz/FuchsianParticle.lean\", \"GX/Lorentz/FuchsianStructure.lean\", \"GX/Lorentz/HypConeSurface.lean\", \"GX/Lorentz/FuchsianChart.lean\", \"GX/Lorentz/HypPlaneCone.lean\"]\ndecls = [\"GX.HypConeStructure.spacetime_particle_corresponding_singular\", \"GX.HypPlaneCone.spacetime_particle_corresponding_singular_self\", \"GX.HypConeStructure.eq_staticCausality\", \"GX.HypConeStructure.isCauchySurfaceFor_level\", \"GX.normalEvolPt_eq_printed\", \"GX.printedLevel_eq\"]\npaper_findings = [\"l.2833–2837 (in the proof, not the statement): the printed global map onto an open domain is used only locally, which the local statement needs.\"]",
+    "new": "[[row]]\nlabel = \"bbslem:spacetime_particle_corresponding_singular\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-326 (GX/Lorentz/FuchsianPrinted.lean, spacetime_particle_printed; for one cone point spacetime_particle_printed_one): every printed clause, for every oriented hyperbolic cone surface S, any set of cone points, any cone angles, not assumed complete. Readings: the time is s ∈ ℝ, tan t = sinh s; h is given in the charts of M(S); « orthogonal », at a point of the singular line, where h is not defined, is read in the static chart of the line: the level is a graph over the distance to the line, invariant under the rotations, of derivative 0 at the line. In full. S is Hausdorff with a hyperbolic cone structure, its charts in either sheet of S_n. M(S) = ℝ × S is a singular AdS spacetime; its charts are the normal evolution cos t x + sin t n after the charts of S, and the metric of AdS₃ pulled back by this evolution is −dt² + cos² t μ. It is a particle structure, singular exactly on ℝ × {cone points}. At each point (s, p), p of cone angle θ, a vertex reading exists and every one is time-like of cone angle θ. It is massive if and only if every cone angle is < 2π; θ ≥ 2π is allowed. Every level S × {t₀} is a space-like surface of record, proved with no metric on S, and ∂_t is orthogonal to it for h off the lines. No tensor is defined on S or on M(S). No cited input. Instances: the cone of angle θ minus a regular point, not complete, for every θ > 0; the double of a hyperbolic triangle, compact, three cone points. An addition to the lemma, not printed: for a time-oriented S, complete, with a compatible geodesic metric, the levels are Cauchy surfaces of record, the Causality of record is the static one and M(S) is globally hyperbolic (GX/Lorentz/FuchsianSpacetime.lean; DEC-288 (a)–(c), DEC-289, DEC-290); that a complete S is geodesic is the theorem of Hopf–Rinow–Cohn-Vossen, a named cited input (DEC-289), which concerns this addition only. History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 48 (§7); AdS global examples and surgery; layer §7 (AdS); wave none. REVIEW §A read §7 as out of the flat scope; DEC-284 puts it in the programme's scope. T-bbs-s7-fuchsian-spacetime (atlas-team, 2026-12-06), audit AUDIT-1 minor (docstring wordings fixed; mark supported): MARKED under DEC-284, DEC-288 (a)–(c), DEC-289, DEC-290: for every time-oriented hyperbolic cone surface S of record with a compatible complete geodesic metric, M(S) = ℝ × S (the normal evolution F(x,t) = cos t x + sin t n, tan t = sinh s) is a singular AdS spacetime, a particle structure singular exactly along the cone lines with the cone angle of each point, massive iff every angle < 2π, its Causality of record the static causality of ℝ × S, globally hyperbolic, every level a space-like Cauchy surface of record lying at a cone point on a rotation-invariant graph; Hopf–Rinow–Cohn-Vossen a named cited input (no axiom). Route: N44–N46 (HypPlaneCone, FuchsianChart, HypConeSurface, FuchsianStructure, FuchsianParticle, FuchsianCausality, FuchsianLevels). T-bbs-curation-debts (atlas-team, 2026-12-23), AUDIT-2: held out of the certified rows, the theorem then marked asking a complete geodesic S. T-bbs-s7-particle-printed (atlas-team, 2026-12-23), audit AUDIT-1 minor (docstring wordings): the printed clauses without completeness; the mark moves from FuchsianSpacetime.lean to FuchsianPrinted.lean.\"\nextra_lean_files = [\"GX/Lorentz/FuchsianPrinted.lean\", \"GX/Lorentz/FuchsianSpacetime.lean\", \"GX/Lorentz/FuchsianLevels.lean\", \"GX/Lorentz/FuchsianCausality.lean\", \"GX/Lorentz/FuchsianParticle.lean\", \"GX/Lorentz/FuchsianStructure.lean\", \"GX/Lorentz/HypConeSurface.lean\", \"GX/Lorentz/FuchsianChart.lean\", \"GX/Lorentz/HypPlaneCone.lean\", \"GX/Lorentz/HypTriangleDouble.lean\"]\ndecls = [\"GX.UnorientedHypConeStructure.spacetime_particle_printed\", \"GX.UnorientedHypConeStructure.spacetime_particle_printed_one\", \"GX.adsInner_printedEvolDeriv\", \"GX.adsInner_self_pos\", \"GX.SingularChartStructure.IsParticleOfAngle\", \"GX.UnorientedHypConeStructure.isParticleOfAngle\", \"GX.UnorientedHypConeStructure.isSpacelikeSurface_level_printed\", \"GX.UnorientedHypConeStructure.IsLevelOrthogonalAt\", \"GX.UnorientedHypConeStructure.isLevelOrthogonalAt\", \"GX.hasDerivAt_fuchsLevelTime_zero\", \"GX.HypPlaneCone.spacetime_particle_printed_punctured\", \"GX.HypTriangle.spacetime_particle_printed_double\", \"GX.UnorientedHypConeStructure.isSingularAdSSpacetime_fuchsK\", \"GX.UnorientedHypConeStructure.fuchsK_isParticleStructure\", \"GX.UnorientedHypConeStructure.fuchsK_sing\", \"GX.UnorientedHypConeStructure.exists_isSingLinePointVia\", \"GX.UnorientedHypConeStructure.fuchsK_coneAngle\", \"GX.UnorientedHypConeStructure.fuchsK_isMassiveParticleStructure_iff\", \"GX.UnorientedHypConeStructure.fuchsK_isSpacelikeC1_level\", \"GX.UnorientedHypConeStructure.exists_cone_level_graph\", \"GX.HypConeStructure.spacetime_particle_corresponding_singular\", \"GX.HypPlaneCone.spacetime_particle_corresponding_singular_self\", \"GX.HypConeStructure.eq_staticCausality\", \"GX.HypConeStructure.isCauchySurfaceFor_level\", \"GX.normalEvolPt_eq_printed\", \"GX.printedLevel_eq\"]\npaper_findings = [\"l.2833–2837 (in the proof, not the statement): the printed global map onto an open domain is used only locally, which the local statement needs.\"]"
+   }
+  ],
+  "2_curation_note": "The finding is kept word for word; the history from « Triage » on is kept word for word; the readings of the old opening are restated in the new one. The first 600 characters state the readings.",
+  "3_mark": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+    "old": " The row is not marked\nhere: its release needs the ruling N66 § 8 (d). **0 `sorry`**, standard axioms only, no named\nhypothesis, no cited input.",
+    "new": "\n\n**`bbslem:spacetime_particle_corresponding_singular`** — marked under DEC-326, with DEC-284 and DEC-288 (b). The statement of\nrecord is `GX.UnorientedHypConeStructure.spacetime_particle_printed`; for one cone point of angle `θ`, as printed,\n`GX.UnorientedHypConeStructure.spacetime_particle_printed_one`. **0 `sorry`**, standard axioms only, no named\nhypothesis, no cited input."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+    "old": "is a reading**: DEC-288 (c) without its Cauchy clause, which\n  needs completeness.",
+    "new": "is a reading**, DEC-326 (d): DEC-288 (c) without its Cauchy clause, which\n  needs completeness, and with the derivative `0` at the line."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Lorentz/FuchsianPrinted.lean",
+    "old": "is orthogonal to the singular line at `(s₀, p)`** (the reading DEC-288 (c),\nwith the tangency at the line)",
+    "new": "is orthogonal to the singular line at `(s₀, p)`** (the reading of record DEC-326 (d):\nDEC-288 (c) with the tangency at the line)"
+   }
+  ],
+  "3_mark_note": "On the scaffold file after lean_edits. The mark is within the first 4000 characters, where tools/ledger.py reads it.",
+  "4_kb": [
+   {
+    "title": "A local property of M(S) needs no metric on S: transport it to the model cones, HypConeStructure.fst_le_of_isCurve; for the time along a causal curve use UnorientedHypConeStructure.exists_time_monotone",
+    "kind": "pattern",
+    "body": "A chart φ of S that is an isomorphism onto an open set of a hyperbolic cone structure gives id × φ, an isomorphism of M(S) onto an open set of the M of the model (`GX.isIso_fuchsKStructure_prod`), and `GX.SingularChartStructure.IsIso.isCurve` carries the causal curves of record. The models `HypPlaneCone α` are geodesic with a compatible metric (`GX.HypPlaneCone.isConeMetric_self`), so `GX.HypConeStructure.staticLe_of_isCurve` applies there. At a cone point φ is the cone chart. At a regular point it is a chart e of S followed by the inverse of a chart of the model, an isomorphism by `GX.SingularChartStructure.isIso_trans_symm`: `hypPlaneOPH` on the upper sheet; on the lower one `hypPlaneOPH` followed by `hypSnNeg`, then `GX.isIso_timeFlip_lowerUpper`, which reverses the time. The result for the time is `GX.UnorientedHypConeStructure.exists_time_monotone`, with a sign ε = ±1 at each point. Limit: this gives local statements only; acausality of a whole level still uses a compatible geodesic metric (`GX.HypConeStructure.fuchsK_isAcausal_level`)."
+   },
+   {
+    "title": "Invariance under the rotations does not say that a surface is orthogonal to a singular line: ask also derivative 0 at the line, UnorientedHypConeStructure.IsLevelOrthogonalAt",
+    "kind": "pattern",
+    "body": "In the static chart (τ, q) of a time-like line, a graph τ = f(rad q) is invariant under the rotations for every f, a conical one included; it is tangent to the slice {τ = const} at the line only if f has derivative 0 at 0. `GX.UnorientedHypConeStructure.IsLevelOrthogonalAt` asks both, and that the level is exactly the graph in the source of the chart (`GX.hasDerivAt_fuchsLevelTime_zero` for the levels of M(S)). When a predicate reads a chart outside whose source the value is a default, here (0, apex), check that the default cannot satisfy the clauses: here a regular point sent outside the source would be read at the apex, against « q = apex if and only if the point is singular ». To test such a statement without completeness, restrict a structure to an open set: `GX.HypConeStructure.restrictOpens`, `GX.HypConeStructure.isConeMetric_restrictOpens`, and `GX.HypPlaneCone.punctured`, the cone minus a regular point."
+   }
+  ],
+  "5_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "* **The metric `h` and orthogonality proper** are not formalized: the κ-layer carries no metric\n  (DEC-262 (b)); « orthogonal » is DEC-288 (c)'s reading.",
+    "new": "* **The metric `h`** is not used here: the κ-layer carries no metric (DEC-262 (b)); « orthogonal » is\n  DEC-288 (c)'s reading. In `GX.Lorentz.FuchsianPrinted`, `h` is the pull-back of the metric of `AdS₃` by the\n  normal evolution at the points of `S_n` (`GX.adsInner_printedEvolDeriv`), and the printed clauses are proved for\n  every Hausdorff `S`, without completeness (`GX.UnorientedHypConeStructure.spacetime_particle_printed`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "* **A closed cone surface** instance is not built (N45 § 7: it needs a gluing or a cocompact group).",
+    "new": "* **A closed cone surface** instance is not in this file: the double of a hyperbolic triangle is in\n  `GX.Lorentz.HypTriangleDouble`, its cone metric in `GX.Lorentz.HypTriangleDoubleCone`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianLevels.lean",
+    "old": "* **The metric `h` and orthogonality proper** are not formalized: the κ-layer carries no metric\n  (DEC-262 (b)), and « orthogonal » is read as DEC-288 (c) rules.",
+    "new": "* **The metric `h`** is not used here: the κ-layer carries no metric (DEC-262 (b)), and « orthogonal » is\n  read as DEC-288 (c) rules. In `GX.Lorentz.FuchsianPrinted`: `h` as the pull-back of the metric of `AdS₃` by the\n  normal evolution at the points of `S_n`; every level a space-like surface of record for every\n  `UnorientedHypConeStructure`, with no metric on `S`; the zero derivative of `fuchsLevelTime s` at `0`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianLevels.lean",
+    "old": "  (inside the chart's source) in the shifted graph; the equality « window ∩ graph » is proved for\n  the model chart only (`image_fuchsLineChart_level`).",
+    "new": "  (inside the chart's source) in the shifted graph; the equality « window ∩ graph » is proved for\n  the model chart only (`image_fuchsLineChart_level`). That inside the source of such a chart the level\n  `s₀` is exactly the graph is in `GX.UnorientedHypConeStructure.isLevelOrthogonalAt`\n  (`GX.Lorentz.FuchsianPrinted`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianParticle.lean",
+    "old": "  `h` (l.2818–2819; the library has no Lorentzian metric, DEC-262 (b)).",
+    "new": "  `h` (l.2819–2820; the κ-layer carries no metric, DEC-262 (b); `h` as the pull-back of the metric of\n  `AdS₃` by the normal evolution at the points of `S_n` is `GX.adsInner_printedEvolDeriv`, in\n  `GX.Lorentz.FuchsianPrinted`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "**`bbslem:spacetime_particle_corresponding_singular`** — marked under DEC-284 (§ 7 in the\nprogramme's scope), DEC-288 (a)–(c), DEC-289 and DEC-290, the statement of record:\n`GX.HypConeStructure.spacetime_particle_corresponding_singular`.",
+    "new": "The label `bbslem:spacetime_particle_corresponding_singular` is certified in\n`GX.Lorentz.FuchsianPrinted` (DEC-326): its printed clauses, without completeness. It is not marked here. For a structure of\nrecord on a complete geodesic `S` with a compatible metric,\n`GX.HypConeStructure.spacetime_particle_corresponding_singular` adds what the lemma does not print: the Causality of record,\nthe Cauchy surfaces and global hyperbolicity (DEC-284, § 7 in the programme's scope; DEC-288 (a)–(c), DEC-289, DEC-290)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "* **The label**: **`GX.HypConeStructure",
+    "new": "* **The form for a complete `S`**: **`GX.HypConeStructure"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "forms only; the label's statement of record uses\n",
+    "new": "forms only; the theorem of § 3 uses\n"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "/-! ## 3. The label -/",
+    "new": "/-! ## 3. The form for a complete `S`, with the causal clauses -/"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "/-- **`bbslem:spacetime_particle_corresponding_singular`** (l.2803–2808), the statement of record\n(DEC-284, DEC-288 (a)–(c), DEC-289, DEC-290). For a hyperbolic",
+    "new": "/-- **The lemma `bbslem:spacetime_particle_corresponding_singular` (l.2803–2808) for a complete `S`, with the\ncausal clauses** (DEC-284, DEC-288 (a)–(c), DEC-289, DEC-290); the printed clauses alone, without completeness, are in\n`GX.Lorentz.FuchsianPrinted` (DEC-326). For a hyperbolic"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "`S` is geodesic (so the label applies)",
+    "new": "`S` is geodesic (so the theorem of § 3 applies)"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianSpacetime.lean",
+    "old": "angle `θ`): the label's hypotheses hold",
+    "new": "angle `θ`): the hypotheses of the theorem of § 3 hold"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/HypTriangleDouble.lean",
+    "old": "(`GX.Lorentz.FuchsianSpacetime` SCOPE: « A closed cone\nsurface instance is not built »)",
+    "new": "(`GX.Lorentz.FuchsianSpacetime` has no closed\none)"
+   }
+  ],
+  "5_note": "Pairs 1-5 are those of REPORT.json (strict_docstrings), checked: each old string occurs once and each new text is true of the audited file; the only change is l.2819–2820 for l.2818–2819 in the new text of pair 5. The others move the mark (pairs 6-12) and correct a quotation that pair 2 makes stale (pair 13). To be applied after the graduation of FuchsianPrinted.lean. If the mark moves, pairs 6-12 go together.",
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "then the instance is the double alone and the docstring says that completeness is not a hypothesis.\"",
+    "new": "then the instance is the double alone and the docstring says that completeness is not a hypothesis. Result (2026-12-23; GX/Lorentz/FuchsianPrinted.lean): the title, and more than an assembly: every level is a space-like surface of record with no metric on S (isSpacelikeSurface_level_printed; the strict form asked a compatible geodesic metric); the metric of AdS₃ pulled back by the normal evolution is −dt² + cos² t μ (adsInner_printedEvolDeriv); at a cone point the level is exactly a graph over the distance to the line, invariant under the rotations, of derivative 0 at the line (isLevelOrthogonalAt). Of record under DEC-326: spacetime_particle_printed and spacetime_particle_printed_one; the row is marked there.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "evidence = \"bbslem:spacetime_particle_corresponding_singular MARKED (FuchsianSpacetime.lean, strict); audit minor\"",
+    "new": "evidence = \"bbslem:spacetime_particle_corresponding_singular MARKED (FuchsianSpacetime.lean, strict); audit minor. Since 2026-12-23 the mark is in FuchsianPrinted.lean (T-bbs-s7-particle-printed, DEC-326), where completeness is not assumed\""
+   }
+  ],
+  "6_note": "The second pair is optional: it corrects where T-bbs-s7-fuchsian-spacetime says the mark is. The status of the target is left to the master."
+ },
+ "probes": "open GX Set Filter Topology Real NNReal in\n/-- no junk: a regular point of the source goes into the source of the static chart -/\ntheorem probe_junk {S : Type*} [TopologicalSpace S] (A : UnorientedHypConeStructure S)\n    {L : Type} [TopologicalSpace L] {C : GammaLinkCircle L} {Δ : C.DevData} (P : Δ.PushAngle) (ε : ℝ≥0)\n    (h : Topology.IsQuotientMap (P.lineCylMap ε)) (hT : ∀ x ∈ P.lineCylDom ε, |x.1| < 1)\n    (Φ : OpenPartialHomeomorph (ℝ × S) (Susp (BiSusp L)))\n    (H : ∀ x ∈ Φ.source, (P.lineStaticChart h hT (Φ x)).2 = SphHemiCone.apex ↔ x ∈ A.fuchsK.sing)\n    {x : ℝ × S} (hx : x ∈ Φ.source) (hr : x ∉ A.fuchsK.sing) :\n    Φ x ∈ (Susp.ball ε : Set (Susp (BiSusp L))) := by\n  by_contra hc\n  refine hr ((H x hx).1 ?_)\n  simp only [GammaLinkCircle.DevData.PushAngle.lineStaticChart]\n  simp [hc]\n\nopen GX Set Real in\n/-- literal orthogonality in the chart at every point of `S_n`, the vertex included -/\ntheorem probe_orth (t : ℝ) {x w : KAmb 2} (hx : x ∈ hypSnSet) (hw : w ∈ hypSnTangent x) :\n    adsInner (printedEvolDeriv t x (1, 0)) (printedEvolDeriv t x (0, w)) = 0 := by\n  have h0 : (0 : KAmb 2) ∈ hypSnTangent x := by simp [hypSnTangent, kPolar, Causal.Flat.minkB]\n  rw [adsInner_printedEvolDeriv t hx h0 hw]; simp [adsInner, kPolar, Causal.Flat.minkB]\n\nopen GX in\ntheorem probe_vertex : (GX.kBase 2) ∈ hypSnSet := by\n  rw [mem_hypSnSet_iff]; simp [kBase]\n",
+ "probes_note": "Appended to the graduated file, they compile. Not to be added to the library without their own audit.",
+ "rehearsal": "All pairs applied to a copy of the hub, the file graduated there. FuchsianPrinted, FuchsianSpacetime, FuchsianLevels, FuchsianParticle and HypTriangleDouble compile with -DwarningAsError=true. Every name in the decls, the ruling and the kb bodies resolves. ledger_curate, ledger.py build and check pass; the only row that changes is the row of this target, from no bucket to A. registers.py check passes; in the copy it could not test the append-only rule, which needs git. roadmap.py check reports only commits it cannot find without git. restate.py check reports nothing on bbs."
+}

@@ -70,7 +70,9 @@ and (b) (the time `s ∈ ℝ`, `tan t = sinh s`). Refactored by `T-bbs-s7-cone-u
   chart (`Susp.ball ε`), which is all the local statement uses. One global map is not built.
 * **Not here.** The levels « orthogonal to the singular locus » (DEC-288 (c);
   T-bbs-s7-fuchsian-levels), the Causality of record (T-bbs-s7-fuchsian-causality), the metric
-  `h` (l.2818–2819; the library has no Lorentzian metric, DEC-262 (b)).
+  `h` (l.2819–2820; the κ-layer carries no metric, DEC-262 (b); `h` as the pull-back of the metric of
+  `AdS₃` by the normal evolution at the points of `S_n` is `GX.adsInner_printedEvolDeriv`, in
+  `GX.Lorentz.FuchsianPrinted`).
 * The cone angle of a cone point of `S` is not part of `UnorientedHypConeStructure`; it is shown well defined
   here (`coneAngle_unique`) through the 3-dimensional invariant, not by a 2-dimensional argument.
 

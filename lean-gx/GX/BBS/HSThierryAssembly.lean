@@ -130,7 +130,9 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
   instances; where no de Sitter region is adjacent to a hyperbolic one; and, on a compact surface without closed causal curve, no
   photon of which has degree `≥ 4`, when every singular point in `dS²(Σ)` is BTZ-like, the cone angles are `≤ 2π` and no component of
   the non-isolated photons has a singular point (`GX.HyphypRegular.hyphypHolds_of_regular_circles`), or when every singular point in
-  `dS²(Σ)` is BTZ-like and the surface is `IsPositiveGlue` (`GX.HyphypNoTachyon.hyphypHolds_of_isPositiveGlue`).
+  `dS²(Σ)` is BTZ-like and the surface is `IsPositiveGlue` (`GX.HyphypNoTachyon.hyphypHolds_of_isPositiveGlue`); and, tachyons allowed,
+  on a closed connected causal singular HS-surface, `IsPositiveGlue`, every point over `dS²` of degree `2` of which has a link of non-trivial
+  holonomy (`GX.HyphypTachyon.hyphypHolds`).
 * **(e)** The instances cannot include `CompactOneManifoldInput`, which is not proved; their situation is
   proved without it.
 * **(f)** « The closure of each de Sitter component is a closed disk » (l.2221) is not proved; what is

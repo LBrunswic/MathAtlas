@@ -70,10 +70,14 @@ record. **0 `sorry`**, standard axioms only; imports strict modules only.
 
 * **(0) At a cone point of a general `Σ`** `exists_cone_level_graph` proves the inclusion of the level
   (inside the chart's source) in the shifted graph; the equality « window ∩ graph » is proved for
-  the model chart only (`image_fuchsLineChart_level`).
+  the model chart only (`image_fuchsLineChart_level`). That inside the source of such a chart the level
+  `s₀` is exactly the graph is in `GX.UnorientedHypConeStructure.isLevelOrthogonalAt`
+  (`GX.Lorentz.FuchsianPrinted`).
 
-* **The metric `h` and orthogonality proper** are not formalized: the κ-layer carries no metric
-  (DEC-262 (b)), and « orthogonal » is read as DEC-288 (c) rules.
+* **The metric `h`** is not used here: the κ-layer carries no metric (DEC-262 (b)), and « orthogonal » is
+  read as DEC-288 (c) rules. In `GX.Lorentz.FuchsianPrinted`: `h` as the pull-back of the metric of `AdS₃` by the
+  normal evolution at the points of `S_n`; every level a space-like surface of record for every
+  `UnorientedHypConeStructure`, with no metric on `S`; the zero derivative of `fuchsLevelTime s` at `0`.
 * **Rotation invariance** is proved for the graph in the whole `ℝ × SphHemiCone θ` (the image of the
   level by the global Fuchsian chart); the window `staticWin ε` of the line static chart is not
   shown rotation invariant, so the windowed image is stated as « shifted graph ∩ window ».

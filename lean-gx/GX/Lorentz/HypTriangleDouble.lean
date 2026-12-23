@@ -10,8 +10,8 @@ Target `T-bbs-hyp-triangle-double` (`roadmap/roadmap.toml`, kind `research`, pap
 `papers/bbs/NOTES-3+1.md` N49 § 1, N45 § 7; DEC-213, DEC-214, DEC-288, DEC-290). **No label is
 marked here.** This is research toward `bbsrem:easy_construct_singular_hyperbolic`
 (`colI_v1.tex` l.2231–2233), whose first sentence it builds in the hyperbolic cone surfaces of
-record, and the first closed instance of § 7 (`GX.Lorentz.FuchsianSpacetime` SCOPE: « A closed cone
-surface instance is not built »). **0 `sorry`**, standard axioms only.
+record, and the first closed instance of § 7 (`GX.Lorentz.FuchsianSpacetime` has no closed
+one). **0 `sorry`**, standard axioms only.
 
 > It is easy to construct singular hyperbolic spheres, \textit{i.e.} Big Bang or Big Crunch: take
 > for example the double of a hyperbolic triangle. (`colI_v1.tex` l.2232–2233)

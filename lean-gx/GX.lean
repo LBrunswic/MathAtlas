@@ -352,6 +352,8 @@ import GX.BBS.AdSBTZMetric
 import GX.BBS.HSMisnerNear
 import GX.BBS.HSRegionShapesTachyon
 import GX.BBS.HSTurnTachyon
+import GX.BBS.AdSPhotonData
+import GX.BBS.HSHyphypTachyon
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle
@@ -380,6 +382,7 @@ import GX.Lorentz.DSTriangleCircles
 import GX.Lorentz.DSTriangleApex
 import GX.Lorentz.ThierryWhiteBlack
 import GX.Lorentz.StaticDomainCauchy
+import GX.Lorentz.FuchsianPrinted
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

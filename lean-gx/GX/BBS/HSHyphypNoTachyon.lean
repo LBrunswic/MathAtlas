@@ -78,8 +78,8 @@ included (l.2074, and the caption l.2089); that is what it would add: a way to t
 
 ## SCOPE (disclosed)
 
-* **(a) The added condition** is not printed: the printed proof treats « every singularity $x$ in $T$, or every light-like singularity in $C$ » (l.2074). What is left of `bbsprop:hyphyp`, in the convention of record, is a `T` with a singular
-  point that is not BTZ-like.
+* **(a) The added condition** is not printed: the printed proof treats « every singularity $x$ in $T$, or every light-like singularity in $C$ » (l.2074). Without it, for all the printed
+  hypotheses, `A.IsPositiveGlue` and the points of `T` over `dS²` of degree `2` of non-trivial holonomy: `GX.HyphypTachyon.hyphypConcl_of_hyps`.
 * **(b) Positive (OQ-179)**: no choice is made. `isPositiveGlue_needed` is not a counterexample in the convention of record; it says that the sign cannot be dropped from
   `hyphypHolds_of_isPositiveGlue` and `thierry_of_circles`, nor replaced by the other one. Nor is it one to `bbsthm:thierry` in the literal reading, which is for a sphere (see (f)). That « BTZ-like », the bound on the degrees or
   `≤ 2π` are needed is not claimed; for the closed causal curves see `GX.HyphypRegular.ccc_needed`.

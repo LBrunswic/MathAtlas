@@ -9,9 +9,11 @@ Target `T-bbs-s7-fuchsian-spacetime` (`roadmap/roadmap.toml`, kind `close`, pape
 DEC-290). The assembly of the five strict steps `GX.Lorentz.{FuchsianStructure, FuchsianParticle,
 FuchsianCausality, FuchsianLevels}` and `GX.Lorentz.CauchyClass`.
 
-**`bbslem:spacetime_particle_corresponding_singular`** — marked under DEC-284 (§ 7 in the
-programme's scope), DEC-288 (a)–(c), DEC-289 and DEC-290, the statement of record:
-`GX.HypConeStructure.spacetime_particle_corresponding_singular`.
+The label `bbslem:spacetime_particle_corresponding_singular` is certified in
+`GX.Lorentz.FuchsianPrinted` (DEC-326): its printed clauses, without completeness. It is not marked here. For a structure of
+record on a complete geodesic `S` with a compatible metric,
+`GX.HypConeStructure.spacetime_particle_corresponding_singular` adds what the lemma does not print: the Causality of record,
+the Cauchy surfaces and global hyperbolicity (DEC-284, § 7 in the programme's scope; DEC-288 (a)–(c), DEC-289, DEC-290).
 
 > Let $S$ be a hyperbolic surface with one cone point $p$ of angle $\theta$. Denote by $\mu$ the
 > corresponding singular hyperbolic metric on $S$. Let us consider the Lorentzian metric on
@@ -54,7 +56,7 @@ The readings of record (`registers/DECISIONS.md`):
   `GX.HopfRinowCohnVossen` (a named `Prop`, never assumed globally: a complete locally compact metric
   space with approximate midpoints is proper and geodesic, BBI Thm 2.5.28); the hypotheses inhabited:
   `GX.hasApproxMidpoints_of_geodesicSpace`; the bridge `GX.properSpace_geodesicSpace_of_hrcv`.
-* **The label**: **`GX.HypConeStructure.spacetime_particle_corresponding_singular`**.
+* **The form for a complete `S`**: **`GX.HypConeStructure.spacetime_particle_corresponding_singular`**.
 * **The Cauchy class**: `GX.HypConeStructure.fuchsK_cauchyExtensionTargets`
   (`[SecondCountableTopology S]`), `…fuchsK_cauchyExtensionTargets_of_proper` (`[ProperSpace S]`,
   with lean-causal's global hyperbolicity), `…fuchsK_cauchyExtensionTargets_of_hrcv` (from the
@@ -80,15 +82,18 @@ The readings of record (`registers/DECISIONS.md`):
 
 ## SCOPE (disclosed)
 
-* **The metric `h` and orthogonality proper** are not formalized: the κ-layer carries no metric
-  (DEC-262 (b)); « orthogonal » is DEC-288 (c)'s reading.
+* **The metric `h`** is not used here: the κ-layer carries no metric (DEC-262 (b)); « orthogonal » is
+  DEC-288 (c)'s reading. In `GX.Lorentz.FuchsianPrinted`, `h` is the pull-back of the metric of `AdS₃` by the
+  normal evolution at the points of `S_n` (`GX.adsInner_printedEvolDeriv`), and the printed clauses are proved for
+  every Hausdorff `S`, without completeness (`GX.UnorientedHypConeStructure.spacetime_particle_printed`).
 * **Hopf–Rinow–Cohn-Vossen** is not built (DEC-289): `GX.HopfRinowCohnVossen` is a named `Prop`,
-  carried as a hypothesis by the `…_of_hrcv` forms only; the label's statement of record uses
+  carried as a hypothesis by the `…_of_hrcv` forms only; the theorem of § 3 uses
   `[CompleteSpace S] [Causal.GeodesicSpace S]` and does not depend on it.
 * **The level graph at a cone point** is the inclusion of the level (inside the chart's source) in
   the shifted graph (`exists_cone_level_graph`); the equality « window ∩ graph » is proved for the
   model chart (`GX.exists_fuchsLineChart_level`), as in `GX.Lorentz.FuchsianLevels`.
-* **A closed cone surface** instance is not built (N45 § 7: it needs a gluing or a cocompact group).
+* **A closed cone surface** instance is not in this file: the double of a hyperbolic triangle is in
+  `GX.Lorentz.HypTriangleDouble`, its cone metric in `GX.Lorentz.HypTriangleDoubleCone`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at
 lean-gx's pin, through the strict imports (DEC-33).
@@ -183,14 +188,15 @@ theorem properSpace_geodesicSpace_of_hrcv (hH : HopfRinowCohnVossen.{u}) (X : Ty
     ProperSpace X ∧ Causal.GeodesicSpace X :=
   hH X hL
 
-/-! ## 3. The label -/
+/-! ## 3. The form for a complete `S`, with the causal clauses -/
 
 namespace HypConeStructure
 
 variable {S : Type u} [MetricSpace S] (A : HypConeStructure S)
 
-/-- **`bbslem:spacetime_particle_corresponding_singular`** (l.2803–2808), the statement of record
-(DEC-284, DEC-288 (a)–(c), DEC-289, DEC-290). For a hyperbolic cone structure `A` of record on a
+/-- **The lemma `bbslem:spacetime_particle_corresponding_singular` (l.2803–2808) for a complete `S`, with the
+causal clauses** (DEC-284, DEC-288 (a)–(c), DEC-289, DEC-290); the printed clauses alone, without completeness, are in
+`GX.Lorentz.FuchsianPrinted` (DEC-326). For a hyperbolic cone structure `A` of record on a
 complete geodesic `S` with a compatible metric, `M(S) = (ℝ × S, A.fuchsK)`:
 1. is a singular AdS spacetime;
 2. is a particle structure, singular exactly along the lines `ℝ × {p}`, `p` a cone point;
@@ -273,7 +279,7 @@ theorem fuchsK_cauchyExtensionTargets_of_proper [ProperSpace S] [Causal.Geodesic
     A.globallyHyperbolic_of_record hM (A.toPrecausality_staticCausality hM)⟩
 
 /-- **From the printed « complete »**, through the cited input `HopfRinowCohnVossen` (DEC-289): for
-a complete locally compact `S` with approximate midpoints, `S` is geodesic (so the label applies)
+a complete locally compact `S` with approximate midpoints, `S` is geodesic (so the theorem of § 3 applies)
 and `M(S)` is in the Cauchy class, its Causality of record globally hyperbolic. -/
 theorem fuchsK_cauchyExtensionTargets_of_hrcv (hH : HopfRinowCohnVossen.{u}) [CompleteSpace S]
     [LocallyCompactSpace S] (hL : HasApproxMidpoints S) (hM : A.IsConeMetric) :
@@ -292,7 +298,7 @@ namespace HypPlaneCone
 variable (θ : ℝ) [Fact (0 < θ)]
 
 /-- **Instance: `M(HypPlaneCone θ)`, every `θ > 0`** (the printed surface with one cone point of
-angle `θ`): the label's hypotheses hold (proper, hence complete; geodesic; the compatible metric),
+angle `θ`): the hypotheses of the theorem of § 3 hold (proper, hence complete; geodesic; the compatible metric),
 it is singular exactly along the apex line, of cone angle `θ` there, and in the Cauchy class with
 the static causality; the cited input's hypotheses (complete, locally compact, approximate
 midpoints) hold too. -/

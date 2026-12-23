@@ -76,7 +76,9 @@ not said which convention is meant, and this file takes no side (evidence: SCOPE
 
 ## SCOPE (disclosed)
 
-* **(a)** `bbsprop:hyphyp` is not proved in any reading.
+* **(a)** `bbsprop:hyphyp` is not proved here in any reading. With `IsPositiveGlue` and the points of
+  `T` over `dS²` of degree `2` of non-trivial holonomy added to `HyphypHyps A T H C`, `HyphypConcl A T C`
+  is `GX.HyphypTachyon.hyphypConcl_of_hyps`.
 * **(b)** The remark's surface has the surgery in one de Sitter component (l.2165); `S̄₂` has it in both
   (DEC-297). Which sign of `λ` is the printed « negative way » (l.2169) is not decided.
 * **(c)** Causality is the library's: a causal curve stays off the singular set by definition
