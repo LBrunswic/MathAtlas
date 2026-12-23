@@ -20,7 +20,7 @@ The parts:
 
 ## SCOPE (disclosed)
 
-* Theorem 4.10 of the paper, on the Schwarzschild exterior, is in `Lorentz.ExteriorInextendible`. Theorem 4.9 is deduced from Theorem 4.11, a hypothesis there, in `Lorentz.MaximalInextendible`; Theorem 4.11 is not here.
+* Theorem 4.10 of the paper, on the Schwarzschild exterior, is in `Lorentz.ExteriorInextendible`. Theorem 4.11, on the interior, is in `Lorentz.InteriorInextendible`, and Theorem 4.9, on the maximal spacetime, in `Lorentz.MaximalInextendible`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

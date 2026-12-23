@@ -1,21 +1,31 @@
 import Lorentz.MaximalInextendible.Extensions
 import Lorentz.Kruskal
 import Lorentz.ExteriorInextendible
+import Lorentz.InteriorInextendible
 
 /-!
-# The maximal Schwarzschild spacetime is C⁰-inextendible, if Theorem 4.11 holds
+# The maximal Schwarzschild spacetime is C⁰-inextendible
 
-Programme target T-loc-schw-c0-inextendible (`programme/roadmap.toml`; layer 3, model `schwarzschild`), part 2. **No label is marked**: Theorem 4.11 is a hypothesis. Source: Sbierski, arXiv 1507.00601,
-Theorem 4.9, `InexSchwarzschild2.tex:778–781`, its proof from Theorems 4.10 and 4.11, `:797–813`, and its twin of the introduction, `:96–98`:
+Programme target T-loc-schw-c0-inextendible (`programme/roadmap.toml`; layer 3, model `schwarzschild`), part 2. Source: Sbierski, arXiv 1507.00601,
+`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`. Certified:
 
-> The maximal analytic extension `(\Mmax, \gmax)` of the Schwarzschild spacetime is `C^0`-inextendible.
+* **`schwthm:MainThm`** — Theorem 4.9, `:778–781`, proof `:797–813`: `Lorentz.Schwarzschild.sbierski_theorem_4_9`.
+* **`schwthm:dimensional_maximal_analytic_schwarzschild`** — the same theorem in the introduction, `:96–98`: `Lorentz.Schwarzschild.sbierski_theorem_4_9`.
+
+Theorem 4.9:
+
+> The maximal analytic extension $(\Mmax, \gmax)$ of the Schwarzschild spacetime is $C^0$-inextendible.
+
+The theorem of the introduction:
+
+> The $(d+1)$-dimensional maximal analytic Schwarzschild spacetime is $C^0$-inextendible for all $d \geq 3$.
 
 * **`InteriorNotExtends d m g`**: the statement of Theorem 4.11 (`:790–792`), for the extensions whose larger manifold is `(M, g)`.
 * `max_not_isCkExtension_of_interiorNotExtends`: for one `(M, g)`, Theorem 4.11 for `(M, g)` gives that `(M, g)` is not a C⁰-extension of `M_max`.
 * **`max_isCkInextendible_zero_of_interior`**: Theorem 4.11 gives that `M_max` is C⁰-inextendible (Definition 2.15). `max_not_isCkExtension_of_interior`: no C^k-extension, in any universe. Theorem 4.11 is only asked
   for manifolds and model spaces in `Type`.
-* **`sbierski_theorem_4_9_of_interior`**: the same with the setting of Definition 2.15 stated beside it. When Theorem 4.11 is a theorem `T` of the form of `sbierski_theorem_4_10`, Theorem 4.9 is
-  `sbierski_theorem_4_9_of_interior d m hc fun _ _ _ _ _ _ _ g ↦ T g`.
+* `sbierski_theorem_4_9_of_interior`: the same with the setting of Definition 2.15 stated beside it.
+* **`sbierski_theorem_4_9`**: Theorem 4.9, for every `d ≥ 3` and `m > 0`, by `sbierski_theorem_4_11`.
 
 ## The proof
 
@@ -29,13 +39,16 @@ theorems are over `[-1, 0)`: the end of `γ` is taken, with the time multiplied 
 | paper hypothesis | here |
 |---|---|
 | `d ≥ 3`, `m > 0` | ✓ carried, `[Fact (3 ≤ d)]`, `[Fact (0 < m)]` |
-| Theorem 4.11 | ⚠ **a hypothesis**, `h11`, as printed |
+| Theorem 4.11 | ✓ proved, `sbierski_theorem_4_11`; a hypothesis `h11`, as printed, of the lemmas |
 | Theorem 4.10 | ✓ proved, `sbierski_theorem_4_10` |
+| `(M_max, g_max)` (`:670–752`) | ✓ `H × S^{d-1}` with the printed `r(u, v)`, metric and time orientation (`maxMetric_form`, `maxTime`) |
 | `r^*` normalised by `c > r₊`, or by (RStar) for `d = 3` | ⚠ weakened: any `c ≥ 0` |
+| « maximal analytic » | the name of this spacetime in the paper; see SCOPE |
 
 ## SCOPE (disclosed)
 
-* `M_max` is that of `Kruskal`: its metric is of class C^∞ there; the paper says analytic. For `d = 3` and `IsPrintedNormalisation m c` it is the printed one (`kruskalBound_three`, `kruskalCoef_three`).
+* `M_max` is that of `Kruskal`, given by the printed formulas. The paper also says that it is analytic; here its metric is shown to be of class C^∞, which is what Definition 2.15 asks, and its
+  analyticity is not proved. Nor is it proved that it is maximal in any other sense than that of the theorem. For `d = 3` and `IsPrintedNormalisation m c` it is the printed one (`kruskalBound_three`, `kruskalCoef_three`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -128,6 +141,14 @@ theorem sbierski_theorem_4_9_of_interior (hc : 0 ≤ c)
     IsSettingManifold (Model d) (Maximal d m c) ∧ ConnectedSpace (Maximal d m c) ∧ finrank ℝ (Model d) = d + 1 ∧ (maxMetric (d := d) (m := m) hc).IsCkMetric ∞ ∧
       (maxTime (d := d) (m := m) hc).IsCkInextendible 0 :=
   ⟨maximal_setting, inferInstance, finrank_model d, maxMetric_isCkMetric hc, max_isCkInextendible_zero_of_interior hc h11⟩
+
+variable (d m) in
+/-- **Sbierski 1507.00601, Theorem 4.9**, and its twin of the introduction, `:96–98`: for every `d ≥ 3` and `m > 0`, the maximal Schwarzschild spacetime `(M_max, g_max)`, a connected manifold of dimension
+`d + 1` with a smooth metric, is C⁰-inextendible (Definition 2.15). The paper calls it analytic; that is not proved here. -/
+theorem sbierski_theorem_4_9 (hc : 0 ≤ c) :
+    IsSettingManifold (Model d) (Maximal d m c) ∧ ConnectedSpace (Maximal d m c) ∧ finrank ℝ (Model d) = d + 1 ∧ (maxMetric (d := d) (m := m) hc).IsCkMetric ∞ ∧
+      (maxTime (d := d) (m := m) hc).IsCkInextendible 0 :=
+  sbierski_theorem_4_9_of_interior d m hc fun _ _ _ _ _ _ _ g ↦ sbierski_theorem_4_11 d m g
 
 end Schwarzschild
 

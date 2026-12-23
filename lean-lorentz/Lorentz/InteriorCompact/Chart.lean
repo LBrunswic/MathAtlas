@@ -30,7 +30,7 @@ Steps 1.1 and 1.2, `:1576–1637`. `InteriorExit` is the set-up of the proof, wh
 
 ## SCOPE (disclosed)
 
-* **The set-up is to be refuted.** Once Theorem 4.11 is proved, no `InteriorExit` exists, and the statements that assume one hold of nothing. They have no instance, and none is claimed. Its fields are the
+* **The set-up is to be refuted.** By Theorem 4.11 (`Lorentz.InteriorInextendible`) no `InteriorExit` exists, and the statements that assume one hold of nothing. They have no instance, and none is claimed. Its fields are the
   hypotheses of Theorem 4.11 (`:790–792`) and nothing else.
 * Steps 1.4 and 1.5, and the four properties of the chart of Step 1, `:1564–1572`, are in `Lorentz.InteriorChart`.
 

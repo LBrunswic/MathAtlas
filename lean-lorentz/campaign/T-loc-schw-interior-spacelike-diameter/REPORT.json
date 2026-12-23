@@ -1,0 +1,182 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-interior-spacelike-diameter",
+ "files": [
+  "scaffold/LorentzScaffold/InteriorInextendible.lean",
+  "scaffold/LorentzScaffold/InteriorInextendible/Region.lean",
+  "scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-interior-spacelike-diameter/Probe.lean",
+  "campaign/T-loc-schw-interior-spacelike-diameter/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (14 declarations, probe.log), through the scaffold modules this imports. The files compile with -DwarningAsError=true; `import Lorentz` with them elaborates.",
+ "depends_on_scaffold": [
+  "LorentzScaffold.InteriorChart (T-loc-schw-interior-chart): InteriorExit.exists_stepOneChart, complete on disk without sorry and built here on 2026-12-23, its audit not seen by me",
+  "LorentzScaffold.RegularFlowCharts (T-lor-regular-flow-charts): spacelikeDiam_lt_top_of_boundaryChart, in audit"
+ ],
+ "theorem": {
+  "decl": "Lorentz.Schwarzschild.sbierski_theorem_4_11",
+  "conditional": "No: no hypothesis is left. It is a theorem of the scaffold until the two modules above graduate.",
+  "without_InteriorChart": "StepOneChart.exists_regular_cover (Step 3) and InteriorExit.not_stepOneChart (the chart of Step 1 is contradictory) use the structure StepOneChart only, not its existence. Region.lean does not import InteriorChart.",
+  "against_the_print": [
+   [
+    "d ≥ 3, m > 0",
+    "carried"
+   ],
+   [
+    "ι : M_int → M̃ a C⁰-extension, Def 2.15",
+    "IsCkExtension g 0 ι; M̃ in any universe, any model space, no time orientation of M̃"
+   ],
+   [
+    "γ : [-1,0) → M_int timelike, r(γ(s)) → 0 as s ↗ 0",
+    "IsPiecewiseTimelikeCurve ∞ on Ico (-1) 0, Def 2.1, either time direction; Tendsto at 𝓝[<] 0"
+   ],
+   [
+    "ι ∘ γ can be extended as a timelike curve to [-1,0]",
+    "∃ γ', timelike on Icc (-1) 0, equal to ι ∘ γ on Ico (-1) 0. Its end is not asked to be outside ι(M_int), as in the print"
+   ],
+   [
+    "does not exist",
+    "¬ ∃ ι γ, …; the shape of sbierski_theorem_4_10, and InteriorNotExtends d m g by definition (Iff.rfl in Probe.lean)"
+   ]
+  ]
+ },
+ "order_of_the_constants": [
+  {
+   "constant": "r₀ of S_aux, t₀, t₁",
+   "print": ":1577, r(γ(-1)) < r₀ < r₊",
+   "lean": "inside InteriorExit.exists_stepOneChart (exists_between); it does not occur in StepOneChart"
+  },
+  {
+   "constant": "ε, the chart φ̃",
+   "print": ":1577-1583, after S_aux",
+   "lean": "InteriorExit.exists_exitChart, inside Step 1"
+  },
+  {
+   "constant": "μ",
+   "print": ":1772, :1808 (Step 1.5), after ε; -μ ∈ ]y₀⁻, 0[",
+   "lean": "field mu_mem: -μ ∈ ]-1, 0[, in the time of γ. Here -ε/5 < … is read in the chart's time, -μ = k a"
+  },
+  {
+   "constant": "ρ, δ, ψ̃",
+   "print": ":1841-1850, after μ; δ needs -ε/5 < -μ",
+   "lean": "exists_stepOneChart: ρ = (√13/8)ε, δ = ε/25"
+  },
+  {
+   "constant": "(t₀, r₀, ω₀)",
+   "print": ":1867, the coordinates of γ(-μ/2)",
+   "lean": "InteriorExit.not_stepOneChart: x = γ(-(μ/2)) in sbierski_theorem_4_11_step_2; γ(-μ) ≪ γ(-μ/2) by InteriorExit.lt"
+  },
+  {
+   "constant": "λ, κ",
+   "print": ":1867, by the openness of I⁺(γ(-μ)), after (t₀, r₀, ω₀)",
+   "lean": "int_exists_block, inside Step 2"
+  },
+  {
+   "constant": "r₁",
+   "print": ":1872, r₁ < r₀ and r*_int(r₁) > -λ/2, after λ",
+   "lean": "exists_stepData, inside Step 2: the record R"
+  },
+  {
+   "constant": "N, Σ",
+   "print": ":1874-1879",
+   "lean": "R.region; Σ is {r = r₁} ∩ N"
+  },
+  {
+   "constant": "L (the pieces of Σ)",
+   "print": ":1941-1965, by compactness, after N and ρ, δ",
+   "lean": "Metric.IsVerticalChart.exists_regular_cover: compactness of the closed ball of radius ρ, which is in the ball of radius ρ + δ"
+  },
+  {
+   "constant": "R_1, …, R_K",
+   "print": ":1987, by κ",
+   "lean": "StepData.exists_finite_rotations, by κ and ω₀, in SO(d)"
+  },
+  {
+   "conclusion": "No circle: μ depends on ε, (ρ, δ) on ε and μ, Step 2 on μ only, Step 3 on all. Step 2 and Step 3 use the same N because sbierski_theorem_4_11_step_2 returns the record R with diam_s(N) = ∞ and with the inclusion over B_κ(ω₀)."
+  }
+ ],
+ "steps": [
+  [
+   "1. hconv: Σ is convex in the charts of {r = r₁}",
+   "Lorentz.Schwarzschild.StepData.exists_convex_trace",
+   ""
+  ],
+  [
+   "2. N does not meet I⁻(γ(-μ))",
+   "Lorentz.Schwarzschild.StepData.not_lt_of_mem_region",
+   "r decreases to the future; move the point over ω₀"
+  ],
+  [
+   "3. a point of {r = r₁} is in I⁺(γ(-μ))",
+   "Lorentz.Schwarzschild.StepData.exists_lt_radLevel",
+   "(t₀, r₁, ω₀)"
+  ],
+  [
+   "4. finitely many rotations, :1987",
+   "Lorentz.Schwarzschild.StepData.exists_finite_rotations",
+   "determinant 1, as printed"
+  ],
+  [
+   "5. the rotations act on N by smooth isometries, bijectively",
+   "Lorentz.Schwarzschild.StepData.rot, contMDiff_rot, isIsometricMap_rot, bijective_rot",
+   ""
+  ],
+  [
+   "6. dimensions",
+   "finrank_model, IsCkExtension.finrank_eq",
+   ""
+  ],
+  [
+   "Step 3, :1922-1991",
+   "Lorentz.Schwarzschild.StepOneChart.exists_regular_cover",
+   "finite cover by regular flow charts, and diam_s(N) < ∞ by Theorem 5.3 (sbierski_theorem_5_3's bound, through spacelikeDiam_lt_top_of_boundaryChart)"
+  ],
+  [
+   "the contradiction, :1991",
+   "Lorentz.Schwarzschild.InteriorExit.not_stepOneChart, not_interiorExit",
+   ""
+  ],
+  [
+   "Theorem 4.11, :790-792",
+   "Lorentz.Schwarzschild.sbierski_theorem_4_11",
+   "interior_not_extends: for one given C^k-extension. The statement is InteriorNotExtends by definition"
+  ]
+ ],
+ "labels": [],
+ "mark_candidates": [
+  {
+   "label": "schwthm:Inex",
+   "decl": "Lorentz.Schwarzschild.sbierski_theorem_4_11",
+   "depends_on_open_question": "none. OQ-114 (Def 2.12) is used in the proof only. OQ-115 is about the time orientation of M̃, which is not asked",
+   "condition": "graduation of InteriorChart and RegularFlowCharts first"
+  }
+ ],
+ "consumers": {
+  "T-loc-schw-c0-inextendible": "Theorem 4.9 with no hypothesis left is one line, compiled in Probe.lean (probe_theorem_4_9), standard axioms: sbierski_theorem_4_9_of_interior d m hc fun _ _ _ _ _ _ _ g ↦ sbierski_theorem_4_11 d m g. I give no library declaration: it is that target's. It serves schwthm:MainThm and its twin schwthm:dimensional_maximal_analytic_schwarzschild."
+ },
+ "findings": [
+  "No finding on the constants: t₀, r₀ (:1577 and :1867) and δ (:1583, :1811, :1842) are local names used again, and there is no circle in the choices."
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.Schwarzschild.exists_interior_extends",
+   "says": "M_int has the smooth extension M_max, and there a timelike curve of M_int over [-1,0) does extend to [-1,0]: every hypothesis but r → 0 holds together, and the conclusion fails without r → 0"
+  },
+  {
+   "note": "InteriorExit and StepOneChart have no instance: that is the theorem. Lorentz.HalfSpaceInstance.spacelikeDiam_cone_lt_top is an instance of the general form of Step 3."
+  }
+ ],
+ "not_proved": [
+  "that ι ∘ γ cannot be extended as a continuous curve: the theorem, as printed, is for timelike extensions",
+  "Theorem 4.9 as a library declaration (above)"
+ ],
+ "open_questions": "none met",
+ "kb_proposals": [
+  "To feed a general theorem with a compact group action, state the action on the open set as restrictMap of the global isometry (StepData.rot) and take the finite set of group elements as the index type; exists_finset_forall_mem on the sphere gives the finite set."
+ ],
+ "notes": "No label marked in a file. Region needs RegularFlowCharts; Theorem needs InteriorChart and Lorentz.MaximalInextendible as well. Graduate after both."
+}

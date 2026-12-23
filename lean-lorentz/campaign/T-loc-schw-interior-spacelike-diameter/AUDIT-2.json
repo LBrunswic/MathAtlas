@@ -1,0 +1,105 @@
+{
+ "target": "T-loc-schw-interior-spacelike-diameter",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "tree": "67c58544",
+ "summary": "The three marks may be placed, with the replacements below. They concern texts only: the analyticity of the maximal spacetime disclosed where the marks are, and the two quotations made verbatim.",
+ "labels": [
+  {
+   "label": "schwthm:Inex",
+   "verdict": "mark",
+   "anchor": "Lorentz.Schwarzschild.sbierski_theorem_4_11",
+   "notes": "The printed sentence, quantifier by quantifier, for every (M~, g~) in every universe. Read before AUDIT-1; same conclusion."
+  },
+  {
+   "label": "schwthm:MainThm",
+   "verdict": "mark",
+   "anchor": "Lorentz.Schwarzschild.sbierski_theorem_4_9",
+   "notes": "M_max = H x S^{d-1} with H = {uv < r_+ e^{(d-2)W(0)/r_+}}, r = F~^{-1}(-uv), g = -(2r_+/((d-2)F~'(r)))(du dv + dv du) + r^2 round, d_u + d_v future (:748-752), any normalisation c >= 0 of r^*, the paper's c > r_+ and (RStar) included; for d = 3 the formulas of :671-704. Checked against the isometries with M_ext and M_int: -2 s^2 D/(uv) with s = r_+/(d-2). Inextendible: no smooth isometric embedding onto a proper subset of a connected Lorentzian manifold of the same dimension with a continuous metric (Definition 2.15, certified). Other universes by IsCkInextendible.not_isCkExtension."
+  },
+  {
+   "label": "schwthm:dimensional_maximal_analytic_schwarzschild",
+   "verdict": "mark",
+   "anchor": "Lorentz.Schwarzschild.sbierski_theorem_4_9",
+   "notes": "The same theorem, « for all d >= 3 ». The definition at :94 says « isometrically embeds »; Definition 2.15 makes it a smooth embedding."
+  }
+ ],
+ "analytic": "« Maximal analytic Schwarzschild spacetime » is the name of an object that section 4.1 gives by formulas, and the Lean object has these formulas. The theorem claims its C^0-inextendibility, not its analyticity, and Definition 2.15 asks a smooth metric. So nothing of the claim is missing and the row is not weakened. But a reader sees the word in the title of the row: the docstring of the theorem and the two curation notes must say that analyticity is not proved. AUDIT-1's texts said « smooth » only.",
+ "kernel": {
+  "tool": "leanchecker of the toolchain, module by module, on the .olean files; mathlib trusted",
+  "modules": 436,
+  "seconds": 385,
+  "result": "passed",
+  "scope": "every Lorentz and Causal module that Lorentz.MaximalInextendible.Theorem imports, with InteriorInextendible and the final MaximalInextendible compiled into /tmp from the texts after all replacements",
+  "note": "The umbrella Lorentz.ConvexCausality fails when named, because the build directory still has the .olean of a module deleted from the sources, Lorentz.ConvexCausality.Abstract; it is imported by nothing. The umbrella has no declaration, and its four modules pass. Delete that file at the next build."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard for both theorems",
+  "how": "lean -DwarningAsError=true, into /tmp; no package build"
+ },
+ "checks": {
+  "lists": "edits: applied. graduation[1]: applied (the import of InteriorChart), skip it. The rest of graduation, new_files, moves, theorem_4_9, then replacements: each old occurs once at its turn, the TOML files parse.",
+  "findings on the paper": "l.1811-1824: right. The curve moved by |dt| < delta and a rotation in B_delta(id) is within 2 delta, not delta, for the sum metric of l.1777; delta/4 gives delta/2 twice. l.1933 and l.1982: right and fair; (PastPreserving) is l.1593. Misprints: l.1675 closes Step 1.3.1; l.1824 uses it; y^- is chosen in Step 1.2 (l.1607) and l.1760 says 1.3; l.1989. All right, and none is called an error.",
+  "marks": "At characters 434 and 549 of MaximalInextendible/Theorem.lean, and in the head of InteriorInextendible/Theorem.lean.",
+  "kb 0079, README, DESIGN, binder": "True, no overclaim."
+ },
+ "replacements_apply": "After theorem_4_9, in this order.",
+ "replacements": [
+  {
+   "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+   "old": "The statement:\n\n> The maximal analytic extension `(\\Mmax, \\gmax)` of the Schwarzschild spacetime is `C^0`-inextendible.\n",
+   "new": "Theorem 4.9:\n\n> The maximal analytic extension $(\\Mmax, \\gmax)$ of the Schwarzschild spacetime is $C^0$-inextendible.\n\nThe theorem of the introduction:\n\n> The $(d+1)$-dimensional maximal analytic Schwarzschild spacetime is $C^0$-inextendible for all $d \\geq 3$.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+   "old": "| `r^*` normalised by `c > r₊`, or by (RStar) for `d = 3` | ⚠ weakened: any `c ≥ 0` |\n",
+   "new": "| `(M_max, g_max)` (`:670–752`) | ✓ `H × S^{d-1}` with the printed `r(u, v)`, metric and time orientation (`maxMetric_form`, `maxTime`) |\n| `r^*` normalised by `c > r₊`, or by (RStar) for `d = 3` | ⚠ weakened: any `c ≥ 0` |\n| « maximal analytic » | the name of this spacetime in the paper; see SCOPE |\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+   "old": "* `M_max` is that of `Kruskal`: its metric is of class C^∞ there; the paper says analytic. For",
+   "new": "* `M_max` is that of `Kruskal`, given by the printed formulas. The paper also says that it is analytic; here its metric is shown to be of class C^∞, which is what Definition 2.15 asks, and its\n  analyticity is not proved. Nor is it proved that it is maximal in any other sense than that of the theorem. For"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+   "old": "a connected manifold of dimension\n`d + 1` with a smooth metric, is C⁰-inextendible (Definition 2.15). -/",
+   "new": "a connected manifold of dimension\n`d + 1` with a smooth metric, is C⁰-inextendible (Definition 2.15). The paper calls it analytic; that is not proved here. -/"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorInextendible/Theorem.lean",
+   "old": "that file is to import this one, not the reverse.",
+   "new": "that file imports this one, not the reverse."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorCompact/Chart.lean",
+   "old": "Once Theorem 4.11 is proved, no `InteriorExit` exists, and the statements",
+   "new": "By Theorem 4.11 (`Lorentz.InteriorInextendible`) no `InteriorExit` exists, and the statements"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "(proof of Theorem 4.9). Not Theorem 4.9; not that the metric is Ricci-flat |",
+   "new": "(proof of Theorem 4.9). Theorem 4.9 is in `Lorentz.MaximalInextendible.*`. Not shown: that the metric is analytic, or Ricci-flat |"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "notes = \"Closed and marked in lean-lorentz (T-loc-schw-c0-inextendible): Lorentz.Schwarzschild.sbierski_theorem_4_9, for every d ≥ 3 and m > 0, in the sense of Def 2.15 with k = 0; no hypothesis added, no time orientation asked of M̃; in every universe by Lorentz.TimeOrientation.IsCkInextendible.not_isCkExtension. The spacetime is that of Lorentz.Kruskal: H × S^{d−1} with r(u, v) and the printed metric, smooth, r^* normalised at any c ≥ 0.",
+   "new": "notes = \"Closed and marked in lean-lorentz (T-loc-schw-c0-inextendible): Lorentz.Schwarzschild.sbierski_theorem_4_9, for every d ≥ 3 and m > 0, in the sense of Def 2.15 with k = 0; no hypothesis added, no time orientation asked of M̃; in every universe by Lorentz.TimeOrientation.IsCkInextendible.not_isCkExtension. The spacetime is that of Lorentz.Kruskal: H × S^{d−1} with r(u, v) and the printed metric, r^* normalised at any c ≥ 0. The paper calls it analytic; in Lean it is shown to be C^∞, which is what Def 2.15 asks, and not analytic: a property of the spacetime, not a claim of the theorem."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "curated with its twin's Lean so that build and curation agree. Closed and marked in lean-lorentz (T-loc-schw-c0-inextendible): Lorentz.Schwarzschild.sbierski_theorem_4_9, for every d ≥ 3 and m > 0, in the sense of Def 2.15 with k = 0; no hypothesis added, no time orientation asked of M̃; in every universe by Lorentz.TimeOrientation.IsCkInextendible.not_isCkExtension. The spacetime is that of Lorentz.Kruskal: H × S^{d−1} with r(u, v) and the printed metric, smooth, r^* normalised at any c ≥ 0.",
+   "new": "curated with its twin's Lean so that build and curation agree. Closed and marked in lean-lorentz (T-loc-schw-c0-inextendible): Lorentz.Schwarzschild.sbierski_theorem_4_9, for every d ≥ 3 and m > 0, in the sense of Def 2.15 with k = 0; no hypothesis added, no time orientation asked of M̃; in every universe by Lorentz.TimeOrientation.IsCkInextendible.not_isCkExtension. The spacetime is that of Lorentz.Kruskal: H × S^{d−1} with r(u, v) and the printed metric, r^* normalised at any c ≥ 0. The paper calls it analytic; in Lean it is shown to be C^∞, which is what Def 2.15 asks, and not analytic: a property of the spacetime, not a claim of the theorem."
+  }
+ ],
+ "index_row": [
+  {
+   "instead_of": "graduation[10]",
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0078](entries/0078-cones-of-a-chart-by-their-slope.md) | pattern | Cones of a chart by their slope, a broken line on the boundary of a double cone, segments of a chart as curves of the spacetime |",
+   "new": "| [0078](entries/0078-cones-of-a-chart-by-their-slope.md) | pattern | Cones of a chart by their slope, a broken line on the boundary of a double cone, segments of a chart as curves of the spacetime |\n| [0079](entries/0079-the-last-step-of-a-proof-by-contradiction.md) | pattern | The last step of a proof by contradiction cut into targets, and finitely many symmetries |"
+  }
+ ],
+ "lean_written_by_auditor": []
+}

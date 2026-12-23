@@ -1,0 +1,348 @@
+{
+ "target": "T-loc-schw-interior-spacelike-diameter",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Theorem 4.11 is proved as printed, with no hypothesis left, and can be marked once InteriorChart has graduated. The contradiction is between two values of one term. Found: an import cycle that the graduation of Theorem 4.9 would have met, removed in edits; one precision withdrawn.",
+ "labels": [
+  {
+   "label": "schwthm:Inex",
+   "tex_lines": [
+    790,
+    792
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark, after the graduation of InteriorChart",
+   "declaration": "Lorentz.Schwarzschild.sbierski_theorem_4_11",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "notes": [
+    "d ≥ 3, m > 0: the two Facts, both satisfiable, nothing else in the context.",
+    "M_int: ℝ × ]0, r₊[ × S^{d−1}, the printed metric, −∂_r future (audited in T-loc-schw-regions). The orientation enters IsCkExtension as a parameter only; no clause uses it.",
+    "C⁰-extension: M̃ smooth, Hausdorff, second countable, connected, of the same dimension d + 1; g̃ continuous and Lorentzian; ι smooth, a topological embedding, ι*g̃ = g, not onto. This is Definition 2.15 with :228 and :401. M̃ in every universe and over every normed model space, no time orientation.",
+    "« Timelike curve »: Definition 2.1, clause by clause, one-sided derivatives at corners and at the ends; piecewise smooth; no direction. Over [−1, 0) corners may accumulate at 0: more curves than the paper, so the theorem is no weaker.",
+    "« Can be extended »: some γ' timelike over [−1, 0] and equal to ι ∘ γ on [−1, 0). γ'(0) is not asked to be outside ι(M_int), as in the print.",
+    "r → 0: the limit from the left at 0."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "All files of InteriorChart and InteriorInextendible compile with -DwarningAsError=true. The committed Probe.lean does not run on the present tree: the built files on disk are older than the move of RegularFlowCharts. I compiled the seven files again into /tmp against the present Lorentz (no package build) and ran the probe there: every line [propext, Classical.choice, Quot.sound], the probe of Theorem 4.9 included. The files after edits and graduation compile the same way, and so does MaximalInextendible/Theorem.lean with the final theorem."
+ },
+ "checks": {
+  "2_end_to_end": [
+   "StepOneChart is built from InteriorExit alone (exists_stepOneChart); InteriorExit has the hypotheses of the theorem and nothing else.",
+   "not_stepOneChart: x = γ(−μ/2), y = γ(−μ), y ≪ x. Step 2 returns one record R with ((intTime d m).restrict R.region).spacelikeDiam = ⊤ and with the inclusion over B_κ(ω₀); Step 3 is applied to the same R and proves that same term < ⊤. One definition of the diameter, one N with one metric, one notion of Cauchy hypersurface (Definition 2.12), the same universes (Type).",
+   "The bound of Theorem 5.3 is for every Cauchy hypersurface of N; the hypersurfaces Σ_n of Step 2 are among them.",
+   "So the contradiction does not depend on the reading of OQ-114: with ETT's Cauchy surfaces both halves are in Lean as well (spacelikeDiam_eq_top_of_isCauchySurface; those surfaces are Cauchy in the sense of Definition 2.12).",
+   "No circle in the constants: ε, μ, ρ, δ, then λ, κ, r₁, then the covers."
+  ],
+  "3_chain": "I walked through every constant on which the theorem depends: 62280, of which 2710 of Lorentz, LorentzScaffold and Causal. Axioms: the three standard ones. No opaque constant, no sorry, of the project. Two registered instances of the project occur, isStrong_of_finiteDimensional and connectedSpace_region, both theorems. Junk values: mfderiv is 0 where a map is not differentiable, but ι is smooth and the velocities are taken on smooth pieces; spacelikeDiam is 0 without a Cauchy hypersurface, and N has one; sSup in the last time of a line is of a bounded non-empty set.",
+  "3_not_vacuous": "All hypotheses but r → 0 hold together (exists_interior_extends), and all but « extends » (compiled, probe q1 below: M_int → M_max and a radial line with r → 0). So neither the definition of an extension nor that of a curve is empty.",
+  "4_exists_interior_extends": "Right: Lemma 2.17 for M_int → M_max gives a curve that leaves and extends; that r does not tend to 0 on it is the theorem. By hand: u = v → 0, r → r₊.",
+  "5_six_facts": [
+   "Σ in a chart of ℝ × S^{d−1} is the slab |t − t₀| < λ, convex.",
+   "A point of N in I⁻(w) would have r > r(w); moved over ω₀ it is still in N, so ≫ w, so r < r(w).",
+   "(t₀, r₁, ω₀) is in Σ and over the ball.",
+   "SO(d) is transitive on the sphere for d ≥ 2, the balls are open, the sphere compact; the rotation takes p to the ball, the inverse of the printed R_k.",
+   "Rotations keep |t − t₀| and r, are smooth, isometric, bijective on N.",
+   "d + 1 for the three models."
+  ],
+  "5_step_3": "The hypotheses of spacelikeDiam_lt_top_of_boundaryChart are met one by one; the ball of radius ρ is taken closed, inside that of radius ρ + δ; the chronology of M_int comes from its global hyperbolicity.",
+  "6_open_questions": "None in the statement. OQ-114 is in the proof, see 2; OQ-115 is about a time orientation of M̃, not asked.",
+  "7_duplicates": "None. rot is restrictMap of intIso; interiorNotExtends repeated the theorem and goes.",
+  "scope": "This target's files; InteriorChart is another target's."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean, import of Lorentz.MaximalInextendible",
+   "what": "when_4_11_is_proved makes MaximalInextendible/Theorem.lean import Lorentz.InteriorInextendible: a cycle, so Theorem 4.9 would not have compiled.",
+   "fix": "Import Lorentz.Kruskal and drop interiorNotExtends: edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-interior-spacelike-diameter/REPORT.json, finding on t₀, r₀, δ",
+   "what": "Local names used again are not a finding for the author.",
+   "fix": "Withdrawn: edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean, SCOPE",
+   "what": "Does not say which statements assume the set-up to be refuted, nor the class of the curves.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-interior-spacelike-diameter/probe.log",
+   "what": "Made before RegularFlowCharts moved.",
+   "fix": "Run the probe again after the graduation and a build."
+  }
+ ],
+ "paper_findings": "Two precisions and the misprints found in the audit of Step 2, held back until this row closed, now go to the binder and the curation. I checked each on the page. Left out: the domain of φ̃ ∘ ι at l.1751, a step left to the reader.",
+ "theorem_4_9": {
+  "what": "when_4_11_is_proved of T-loc-schw-c0-inextendible, checked. The names and the module are right; its texts fit; it failed only by the import cycle, which edits above remove. Added here: the two `by` lists of the binder.",
+  "apply": "After edits, graduation and moves of this target, in this order. Each old occurs once at its turn; the module compiles and sbierski_theorem_4_9 has the standard axioms; both marks are in the first 600 characters.",
+  "edits": [
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+    "old": "import Lorentz.ExteriorInextendible\n",
+    "new": "import Lorentz.ExteriorInextendible\nimport Lorentz.InteriorInextendible\n",
+    "why": "The module of Theorem 4.11; the name is a guess."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+    "old": "# The maximal Schwarzschild spacetime is C⁰-inextendible, if Theorem 4.11 holds",
+    "new": "# The maximal Schwarzschild spacetime is C⁰-inextendible",
+    "why": "Title."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+    "old": "part 2. **No label is marked**: Theorem 4.11 is a hypothesis. Source: Sbierski, arXiv 1507.00601,\nTheorem 4.9, `InexSchwarzschild2.tex:778–781`, its proof from Theorems 4.10 and 4.11, `:797–813`, and its twin of the introduction, `:96–98`:\n",
+    "new": "part 2. Source: Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`. Certified:\n\n* **`schwthm:MainThm`** — Theorem 4.9, `:778–781`, proof `:797–813`: `Lorentz.Schwarzschild.sbierski_theorem_4_9`.\n* **`schwthm:dimensional_maximal_analytic_schwarzschild`** — the same theorem in the introduction, `:96–98`: `Lorentz.Schwarzschild.sbierski_theorem_4_9`.\n\nThe statement:\n",
+    "why": "The two marks, one declaration."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+    "old": "* **`sbierski_theorem_4_9_of_interior`**: the same with the setting of Definition 2.15 stated beside it. When Theorem 4.11 is a theorem `T` of the form of `sbierski_theorem_4_10`, Theorem 4.9 is\n  `sbierski_theorem_4_9_of_interior d m hc fun _ _ _ _ _ _ _ g ↦ T g`.\n",
+    "new": "* `sbierski_theorem_4_9_of_interior`: the same with the setting of Definition 2.15 stated beside it.\n* **`sbierski_theorem_4_9`**: Theorem 4.9, for every `d ≥ 3` and `m > 0`, by `sbierski_theorem_4_11`.\n",
+    "why": "Docstring."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+    "old": "| Theorem 4.11 | ⚠ **a hypothesis**, `h11`, as printed |",
+    "new": "| Theorem 4.11 | ✓ proved, `sbierski_theorem_4_11`; a hypothesis `h11`, as printed, of the lemmas |",
+    "why": "Checklist."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean",
+    "old": "  ⟨maximal_setting, inferInstance, finrank_model d, maxMetric_isCkMetric hc, max_isCkInextendible_zero_of_interior hc h11⟩\n",
+    "new": "  ⟨maximal_setting, inferInstance, finrank_model d, maxMetric_isCkMetric hc, max_isCkInextendible_zero_of_interior hc h11⟩\n\nvariable (d m) in\n/-- **Sbierski 1507.00601, Theorem 4.9**, and its twin of the introduction, `:96–98`: for every `d ≥ 3` and `m > 0`, the maximal Schwarzschild spacetime `(M_max, g_max)`, a connected manifold of dimension\n`d + 1` with a smooth metric, is C⁰-inextendible (Definition 2.15). -/\ntheorem sbierski_theorem_4_9 (hc : 0 ≤ c) :\n    IsSettingManifold (Model d) (Maximal d m c) ∧ ConnectedSpace (Maximal d m c) ∧ finrank ℝ (Model d) = d + 1 ∧ (maxMetric (d := d) (m := m) hc).IsCkMetric ∞ ∧\n      (maxTime (d := d) (m := m) hc).IsCkInextendible 0 :=\n  sbierski_theorem_4_9_of_interior d m hc fun _ _ _ _ _ _ _ g ↦ sbierski_theorem_4_11 d m g\n",
+    "why": "The final theorem."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible.lean",
+    "old": "# Theorem 4.9 of Sbierski 1507.00601 from Theorem 4.11",
+    "new": "# Theorem 4.9 of Sbierski 1507.00601: the maximal Schwarzschild spacetime is C⁰-inextendible",
+    "why": "Title."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible.lean",
+    "old": "layer 3, model `schwarzschild`). **No label is marked.**",
+    "new": "layer 3, model `schwarzschild`). Marked: Theorem 4.9 and its twin of\nthe introduction, in `MaximalInextendible.Theorem`.",
+    "why": "Umbrella."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MaximalInextendible.lean",
+    "old": "if Theorem 4.11 holds, `M_max` is C⁰-inextendible; Theorem 4.11 is not proved here |",
+    "new": "Theorem 4.9, from Theorems 4.10 and 4.11 |",
+    "why": "Umbrella."
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "Theorem 4.9 **from Theorem 4.11, which is a hypothesis and is not proved**: if no C⁰-extension of the Schwarzschild interior has a timelike curve with `r → 0` that extends, the maximal Schwarzschild spacetime is C⁰-inextendible, every `d ≥ 3`;",
+    "new": "Theorem 4.9 as printed: the maximal Schwarzschild spacetime is C⁰-inextendible, every `d ≥ 3`, in every universe, no time orientation asked of the extension;",
+    "why": "Row."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/MinkowskiInextendible.lean",
+    "old": "Theorem 4.9 is deduced from Theorem 4.11, a hypothesis there, in `Lorentz.MaximalInextendible`; Theorem 4.11 is not here.",
+    "new": "Theorem 4.11, on the interior, is in `Lorentz.InteriorInextendible`, and Theorem 4.9, on the maximal spacetime, in `Lorentz.MaximalInextendible`.",
+    "why": "Pointer."
+   },
+   {
+    "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+    "old": "label = \"schwthm:MainThm\"\ndecls = [\"Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior\", \"Causal.Causality.exists_leaving_of_isOpenEmbedding\", \"Causal.Causality.exists_leaving_futureInextensible_of_isOpenEmbedding\", \"Causal.Causality.futureInextensible_of_leaving\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean\", \"Causal/LocateExtension.lean\", \"Causal/SchwCausalLemmas.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-loc-schw-c0-inextendible, 2026-12-23; AUDIT-1): Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior deduces the theorem from Thm 4.11, its one hypothesis (the printed statement, Lorentz.Schwarzschild.InteriorNotExtends), for every d ≥ 3 and m > 0, for the maximal spacetime of Lorentz.Kruskal, smooth. Thm 4.11 is not proved: Lean < paper, so no anchor and no mark. In Lean of it: Prop 6.5, Lemma 6.2, Thm 5.3 and Step 2 (Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2); its Steps 1 and 3 are T-loc-schw-interior-compact, T-loc-schw-interior-chart and T-loc-schw-interior-spacelike-diameter. Thm 4.10 is proved. No open question. The Causal.* names are layer 1: Lemma 2.17's locating step and the inextensibility of the leaving curve (:798; T-cur-schw-layer1, 2026-11-27).\"",
+    "new": "label = \"schwthm:MainThm\"\ndecls = [\"Lorentz.Schwarzschild.sbierski_theorem_4_9\", \"Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior\", \"Causal.Causality.exists_leaving_of_isOpenEmbedding\", \"Causal.Causality.exists_leaving_futureInextensible_of_isOpenEmbedding\", \"Causal.Causality.futureInextensible_of_leaving\"]\nextra_lean_files = [\"Causal/LocateExtension.lean\", \"Causal/SchwCausalLemmas.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-schw-c0-inextendible): Lorentz.Schwarzschild.sbierski_theorem_4_9, for every d ≥ 3 and m > 0, in the sense of Def 2.15 with k = 0; no hypothesis added, no time orientation asked of M̃; in every universe by Lorentz.TimeOrientation.IsCkInextendible.not_isCkExtension. The spacetime is that of Lorentz.Kruskal: H × S^{d−1} with r(u, v) and the printed metric, smooth, r^* normalised at any c ≥ 0. The proof is the printed one, from Thms 4.10 and 4.11. No open question. The Causal.* names are the layer-1 argument.\"",
+    "why": "The row closes, with its twin."
+   },
+   {
+    "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+    "old": "label = \"schwthm:dimensional_maximal_analytic_schwarzschild\"\ndecls = [\"Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior\", \"Causal.Causality.exists_leaving_of_isOpenEmbedding\", \"Causal.Causality.exists_leaving_futureInextensible_of_isOpenEmbedding\", \"Causal.Causality.futureInextensible_of_leaving\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/MaximalInextendible/Theorem.lean\", \"Causal/LocateExtension.lean\", \"Causal/SchwCausalLemmas.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"The introduction's theorem*, the body form of schwthm:MainThm (ledger.toml twins), curated with its twin's Lean so that build and curation agree. Unmarked, partial (T-loc-schw-c0-inextendible, 2026-12-23; AUDIT-1): Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior deduces the theorem from Thm 4.11, its one hypothesis (the printed statement, Lorentz.Schwarzschild.InteriorNotExtends), for every d ≥ 3 and m > 0, for the maximal spacetime of Lorentz.Kruskal, smooth. Thm 4.11 is not proved: Lean < paper, so no anchor and no mark. In Lean of it: Prop 6.5, Lemma 6.2, Thm 5.3 and Step 2 (Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2); its Steps 1 and 3 are T-loc-schw-interior-compact, T-loc-schw-interior-chart and T-loc-schw-interior-spacelike-diameter. Thm 4.10 is proved. No open question. The Causal.* names are layer 1: Lemma 2.17's locating step and the inextensibility of the leaving curve (:798; T-cur-schw-layer1, 2026-11-27).\"",
+    "new": "label = \"schwthm:dimensional_maximal_analytic_schwarzschild\"\ndecls = [\"Lorentz.Schwarzschild.sbierski_theorem_4_9\", \"Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior\", \"Causal.Causality.exists_leaving_of_isOpenEmbedding\", \"Causal.Causality.exists_leaving_futureInextensible_of_isOpenEmbedding\", \"Causal.Causality.futureInextensible_of_leaving\"]\nextra_lean_files = [\"Causal/LocateExtension.lean\", \"Causal/SchwCausalLemmas.lean\"]\nbucket = \"A\"\nnotes = \"The introduction's theorem*, the body form of schwthm:MainThm (ledger.toml twins), curated with its twin's Lean so that build and curation agree. Closed and marked in lean-lorentz (T-loc-schw-c0-inextendible): Lorentz.Schwarzschild.sbierski_theorem_4_9, for every d ≥ 3 and m > 0, in the sense of Def 2.15 with k = 0; no hypothesis added, no time orientation asked of M̃; in every universe by Lorentz.TimeOrientation.IsCkInextendible.not_isCkExtension. The spacetime is that of Lorentz.Kruskal: H × S^{d−1} with r(u, v) and the printed metric, smooth, r^* normalised at any c ≥ 0. The proof is the printed one, from Thms 4.10 and 4.11. No open question. The Causal.* names are the layer-1 argument.\"",
+    "why": "The row closes, with its twin."
+   },
+   {
+    "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+    "old": "and Thm 4.9 from Thm 4.11 as its one hypothesis (Lorentz.Schwarzschild.sbierski_theorem_4_9_of_interior).\"",
+    "new": "and Thm 4.9 as printed, Lorentz.Schwarzschild.sbierski_theorem_4_9, marked with its twin (T-loc-schw-c0-inextendible).\"",
+    "why": "Row Thm 4.9."
+   },
+   {
+    "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+    "old": "\"Lorentz.Schwarzschild.sbierski_theorem_4_11\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+    "new": "\"Lorentz.Schwarzschild.sbierski_theorem_4_11\", \"Lorentz.Schwarzschild.sbierski_theorem_4_9\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+    "why": "The by list of the row."
+   },
+   {
+    "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+    "old": "\"Lorentz.Schwarzschild.sbierski_theorem_4_11\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+    "new": "\"Lorentz.Schwarzschild.sbierski_theorem_4_11\", \"Lorentz.Schwarzschild.sbierski_theorem_4_9\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+    "why": "The by list of the row."
+   }
+  ],
+  "then": "#print axioms Lorentz.Schwarzschild.sbierski_theorem_4_9 after a build. The marks of Theorem 4.9 and its twin rest on this row and on InteriorChart."
+ },
+ "for_the_registers": [
+  "Order: InteriorChart audited and graduated, then this target, then Theorem 4.9."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "old": "import Lorentz.MaximalInextendible\n",
+   "new": "import Lorentz.Kruskal\n",
+   "why": "Import cycle: when_4_11_is_proved makes Lorentz.MaximalInextendible.Theorem import Lorentz.InteriorInextendible. Only maxInt and M_max are used here, both in Lorentz.Kruskal."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "old": "variable (d m) in\n/-- The same, as the hypothesis `h11` of `sbierski_theorem_4_9_of_interior`. -/\ntheorem interiorNotExtends (g : Metric E' M) : InteriorNotExtends d m g := sbierski_theorem_4_11 d m g\n\n",
+   "new": "",
+   "why": "The same cycle. Nothing is lost: the statement unfolds to InteriorNotExtends, and sbierski_theorem_4_9 takes sbierski_theorem_4_11 directly (compiled)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "old": "* `interiorNotExtends`: the same statement as `InteriorNotExtends`, the hypothesis of `sbierski_theorem_4_9_of_interior`.\n",
+   "new": "* The statement is by definition the hypothesis `InteriorNotExtends` of `Lorentz.MaximalInextendible.Theorem`; that file is to import this one, not the reverse.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "old": "## SCOPE (disclosed)\n\n",
+   "new": "## SCOPE (disclosed)\n\n* The curves are piecewise smooth, the paper's class. `ι ∘ γ` is only shown not to extend as a timelike curve; the paper claims no more.\n* Every statement here that assumes an `InteriorExit` or a `StepOneChart` with one is a step of the proof by contradiction, and holds of nothing in the end. `sbierski_theorem_4_11`, `interior_not_extends` and\n  `exists_interior_extends` assume neither.\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-spacelike-diameter/REPORT.json",
+   "old": "\"Precision, not an error: the names t₀, r₀ are used twice, for S_aux (:1577) and for γ(-μ/2) (:1867), with different values; and δ is the near-Minkowskian constant (:1583), a distance (:1811) and the margin of the chart (:1842). Each use is local and there is no circle in the choices.\"",
+   "new": "\"No finding on the constants: t₀, r₀ (:1577 and :1867) and δ (:1583, :1811, :1842) are local names used again, and there is no circle in the choices.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-spacelike-diameter/REPORT.json",
+   "old": "interior_not_extends: for one given C^k-extension; interiorNotExtends: as InteriorNotExtends",
+   "new": "interior_not_extends: for one given C^k-extension. The statement is InteriorNotExtends by definition"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-spacelike-diameter/Probe.lean",
+   "old": "#print axioms Lorentz.Schwarzschild.interiorNotExtends\n",
+   "new": ""
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0079-the-last-step-of-a-proof-by-contradiction.md",
+   "content": "---\nid: 0079\ntitle: \"The last step of a proof by contradiction cut into targets, and finitely many symmetries\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The final file imports the steps and never a consumer of the theorem. If a consumer already states the theorem as a hypothesis (`InteriorNotExtends`), prove the printed statement and let it unfold; a lemma with the consumer's name in the final file makes an import cycle as soon as the consumer uses the theorem.\n- The two halves of a contradiction must be about the same term. In `InteriorExit.not_stepOneChart` one record `R : StepData d m` comes with `diam_s = ⊤`, and Step 3 bounds `((intTime d m).restrict R.region).spacelikeDiam` for that `R`.\n- To check that the theorem is not empty, drop one hypothesis at a time and exhibit the rest: `exists_interior_extends` (all but r → 0).\n- A compact group that acts on an open set N: `restrictMap` of the global isometry (`StepData.rot`), then `exists_finset_forall_mem` on the orbit space, here the sphere, with the subtype of the group elements as index (`StepData.exists_finite_rotations`).\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "old": "import LorentzScaffold.InteriorInextendible.Region\n",
+   "new": "import Lorentz.InteriorInextendible.Region\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "old": "import LorentzScaffold.InteriorChart.Theorem\n",
+   "new": "import Lorentz.InteriorChart.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible.lean",
+   "old": "import LorentzScaffold.InteriorInextendible.Region\n",
+   "new": "import Lorentz.InteriorInextendible.Region\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible.lean",
+   "old": "import LorentzScaffold.InteriorInextendible.Theorem\n",
+   "new": "import Lorentz.InteriorInextendible.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-spacelike-diameter/Probe.lean",
+   "old": "import Lorentz\nimport LorentzScaffold.InteriorInextendible\n",
+   "new": "import Lorentz\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "old": "Source: Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`; line numbers refer to it.\n\n**No label is marked**: the mark is a candidate in the campaign's report.\n\n* **`sbierski_theorem_4_11`**: Theorem 4.11, `:790–792`, proof `:1559–1993`.\n",
+   "new": "Source: Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`; line numbers refer to it. Certified:\n\n* **`schwthm:Inex`** — Theorem 4.11, `:790–792`, proof `:1559–1993`: `Lorentz.Schwarzschild.sbierski_theorem_4_11`.\n\nThe statement:\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible.lean",
+   "old": "line numbers refer to it.\n",
+   "new": "line numbers refer to it. Marked in\n`InteriorInextendible.Theorem`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.MinkowskiInextendible\n",
+   "new": "import Lorentz.InteriorInextendible\nimport Lorentz.MinkowskiInextendible\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.InteriorOneConnected` |",
+   "new": "| `Lorentz.InteriorInextendible.*` | Sbierski 1507.00601, Theorem 4.11 as printed: there are no C⁰-extension of the Schwarzschild interior and timelike curve with `r → 0` in it that extends as a timelike curve, every `d ≥ 3`, every universe, no time orientation asked of the extension; without `r → 0` a timelike curve can extend; the finite cover of `N` by regular flow charts (Step 3) |\n| `Lorentz.InteriorOneConnected` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "A statement about an `InteriorExit` is a step of that proof only.",
+   "new": "A statement about an `InteriorExit` is a step of that proof only. The theorem is `sbierski_theorem_4_11` (`Lorentz/InteriorInextendible/`), and nothing else should use these steps."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0077](entries/0077-regular-flow-charts.md) | pattern | Regular flow charts from a chart of an extension: pull-backs, causally convex sets, finite covers, finite coordinate diameters |",
+   "new": "| [0077](entries/0077-regular-flow-charts.md) | pattern | Regular flow charts from a chart of an extension: pull-backs, causally convex sets, finite covers, finite coordinate diameters |\n| [0079](entries/0079-the-last-step-of-a-proof-by-contradiction.md) | pattern | The last step of a proof by contradiction cut into targets, and finitely many symmetries |"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": ":1623 writes γ(x₀⁻) where γ(y₀⁻) is meant (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).\"]",
+   "new": ":1623 writes γ(x₀⁻) where γ(y₀⁻) is meant (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).\", \"Precision, not an error: Step 1.5, l.1811–1824. With the sum metric of l.1777, |Δt| < δ and d(ω, ω′) < δ give a distance < 2δ, not < δ. With δ/4 in place of δ/2 at l.1811 the step is right.\", \"Precision, not an error: Step 3, l.1933 and l.1982. That D_{ρ+δ} is a connected component (« Clearly »), and with it I⁺(γ(−μ)) ⊆ V_ρ, follows from (PastPreserving), l.1593; the properties 1–4 of Step 1, which Step 3 is said to rest on, are not enough as stated. In Lean it is a fifth property of the chart (Lorentz.Schwarzschild.StepOneChart.below).\", \"Misprints: l.1675 and l.1824 (« Step 1.4.1 »), Step 1.3.1 is meant; l.1760, the choice of y⁻ is in Step 1.2; l.1989, ψ_{ρ∘δ} for ψ_{ρ+δ}.\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwthm:MainThm\"\n",
+   "new": "[[row]]\nlabel = \"schwthm:Inex\"\ndecls = [\"Lorentz.Schwarzschild.sbierski_theorem_4_11\", \"Lorentz.Schwarzschild.interior_not_extends\", \"Lorentz.Schwarzschild.exists_interior_extends\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-schw-interior-spacelike-diameter, 2026-12-23; AUDIT-1): Lorentz.Schwarzschild.sbierski_theorem_4_11, for every d ≥ 3 and m > 0, in the sense of Def 2.15 with k = 0, for M̃ in every universe; no hypothesis added, no time orientation asked of M̃, no direction asked of γ. The proof is the printed one: Step 1 (Lorentz.InteriorCompact, Lorentz.InteriorChart), Step 2 (Lorentz.InteriorDiameter), Step 3 (Lorentz.RegularFlowCharts) and Thm 5.3. OQ-114 bears on diam_s, which is in the proof and not in the statement. Without r → 0 a timelike curve can extend (exists_interior_extends).\"\npaper_findings = [\"Misprint: l.1623 writes γ(x₀⁻) where γ(y₀⁻) is meant.\", \"Precision, not an error: Step 1.5, l.1811–1824. With the sum metric of l.1777, |Δt| < δ and d(ω, ω′) < δ give a distance < 2δ, not < δ. With δ/4 in place of δ/2 at l.1811 the step is right.\", \"Precision, not an error: Step 3, l.1933 and l.1982. That D_{ρ+δ} is a connected component (« Clearly »), and with it I⁺(γ(−μ)) ⊆ V_ρ, follows from (PastPreserving), l.1593; the properties 1–4 of Step 1, which Step 3 is said to rest on, are not enough as stated. In Lean it is a fifth property of the chart (Lorentz.Schwarzschild.StepOneChart.below).\", \"Misprints: l.1675 and l.1824 (« Step 1.4.1 »), Step 1.3.1 is meant; l.1760, the choice of y⁻ is in Step 1.2; l.1989, ψ_{ρ∘δ} for ψ_{ρ+δ}.\"]\n\n[[row]]\nlabel = \"schwthm:MainThm\"\n"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "locally_strongly_causal is of M̃, at the exit point (Step 1.1's chart).\"",
+   "new": "locally_strongly_causal is of M̃, at the exit point (Step 1.1's chart). In Lean as printed since 2026-12-23: Lorentz.Schwarzschild.sbierski_theorem_4_11; marked (T-loc-schw-interior-spacelike-diameter).\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\"",
+   "new": "\"Lorentz.Schwarzschild.sbierski_theorem_4_11\", \"Lorentz.sbierski_theorem_5_3\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "# T-loc-schw-interior-spacelike-diameter; Thm 4.10",
+   "new": "# T-loc-schw-interior-spacelike-diameter (in Lean since 2026-12-23, with Thm 4.11: Lorentz.Schwarzschild.sbierski_theorem_4_11); Thm 4.10"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "new": "\"Lorentz.Schwarzschild.sbierski_theorem_4_11\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "new": "\"Lorentz.Schwarzschild.sbierski_theorem_4_11\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\""
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible.lean",
+   "to": "lean-lorentz/Lorentz/InteriorInextendible.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Region.lean",
+   "to": "lean-lorentz/Lorentz/InteriorInextendible/Region.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/InteriorInextendible/Theorem.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": {
+  "in_the_target": "None; edits only remove a lemma and change an import.",
+  "probe_q1": "import Lorentz.Kruskal\nimport LorentzScaffold.InteriorInextendible\nopen Set Filter Topology Lorentz Lorentz.Schwarzschild\nopen scoped Manifold ContDiff Lorentz.WarpedProduct Lorentz.Schwarzschild\n/-- All but « extends »: the other hypotheses hold together. -/\ntheorem q1 (d : ℕ) (m : ℝ) [Fact (3 ≤ d)] [Fact (0 < m)] : ∃ (ι : Interior d m → Maximal d m 0) (γ : ℝ → Interior d m), (intTime d m).IsCkExtension (maxMetric (d := d) (m := m) le_rfl) 0 ι ∧\n    (intMetric d m).IsPiecewiseTimelikeCurve ∞ (Ico (-1) 0) γ ∧ Tendsto (fun s ↦ (γ s).1.1.2) (𝓝[<] 0) (𝓝 0) := by\n  obtain ⟨θ⟩ := (inferInstance : Nonempty (Sph d))\n  obtain ⟨γ, h1, h2, -⟩ := sepSet_instance (d := d) (m := m) θ\n  exact ⟨_, γ, (maxInt_isCkExtension (d := d) (m := m) le_rfl).of_le zero_le, (Metric.isPiecewiseTimelikeCurve_iff (intTime d m) (by simp)).2 ⟨⟨-1, by simp, -1 / 2, by norm_num, by norm_num⟩, .inl h1⟩, h2⟩\n"
+ },
+ "notes": "Order: edits, new_files, graduation (paths before the move), moves, then theorem_4_9. Simulated on the tree at a2436b1b, alone and after InteriorChart: each old occurs once, the TOML files parse. The AUDIT-1 of InteriorChart, which appeared during this audit, was simulated first and these entries after it: see `with_interior_chart`. kb 0079 is anchored on the row 0077; 0078 goes before it. Not run: make check, the binder, ledger, curation and restate tools, a package build, an independent kernel checker.",
+ "with_interior_chart": "AUDIT-1 of T-loc-schw-interior-chart has the verdict minor and finds no fault in a statement or a proof; it leaves StepOneChart and exists_stepOneChart as they are. Its edits and graduation were applied first, then the edits, the graduation and theorem_4_9 of this file: each old occurs once, the TOML files parse. The findings given here for the binder are not in its graduation."
+}
