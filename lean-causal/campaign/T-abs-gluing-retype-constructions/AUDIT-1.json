@@ -1,0 +1,81 @@
+{
+ "target": "T-abs-gluing-retype-constructions",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "prop:GX_espace_temps_topo",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. The gluing half GX_maximal_twoLines is on Causality, with Glues, and with uniqueness among absolutely minimal causalities; the refutation is on a precausality with OpenChronology."
+  },
+  {
+   "label": "cor:massA_causalite",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. twoLines_dec25_natural carries the old natural half and adds Glues."
+  },
+  {
+   "label": "rem:btz_pas_tarentin",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. Every old conjunct is kept; OpenChronology and not Glues are added."
+  },
+  {
+   "label": "rem:K_plongement_hypotheses",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed: half (a) is about precausalities only."
+  },
+  {
+   "label": "rem:galileo_spacetime_not_strongly",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed: n >= 1, a precausality. OQ-108 and OQ-155 are not prejudged."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean on each of the 8 files: no error, no warning. collectAxioms over the 193 constants of the 7 modules. No lake build, as dispatched."
+ },
+ "checks": {
+  "predicates": "IsoChartsCover is the original word for word, with an Iff.rfl bridge. The nine K lemmas and causallyArcConnectedOn_iff have the original statements on precausalities, with OpenChronology where axiom (c) is used. No theorem repeats the type of one in Causal.NoGluing or Chains*, up to reducible unfolding, except the two names of one statement which the file discloses.",
+  "objects": "The six rfl equalities hold; so do those of forkCausality, loopFan, scaledFan, rayCircle and galileoPoint. topEnlarge_glues_iff (T1), topTotal_glues_iff (T1, two points) and galileo_glues_iff are true as stated. For arcs no exact criterion is claimed: continuity is given as sufficient only.",
+  "coverage": "Own walk of the environment. The 91 rows have 79 distinct old names. Every constant whose type or value mentions an old object is in the table, except the nine reported MISSING and auto-generated auxiliaries. twoLines_dec25_not_unique names none directly and is in the table. The nine are the four kept arc causalities and five theorems on them.",
+  "sample": "Read old against new: the seven galileoCurve comparisons, e0_topTotal_separates, GX_maximal_not_unique, twoLines_dec25_not_unique, hypothesis_a_needed, topEnlarge_agree, chartIso_topTotal, ArcCoherent.mem_diamond_on, galileoOn_not_minimal, galileoOn_diamond_top. None says less.",
+  "independence": "Own transitive walk from the 193 constants, Mathlib included (23312 reached): none of the six old objects, of the 22 of the other three parts, or of the table rows.",
+  "ladder": "galileoCurve_separates (1 <= n, standard axioms) has IsCausal, not StronglyCausal, not StronglyCausalOpen and absolute minimality on every open set. Its own [[fails]] entry follows the printed one, so the entry of l.2983 can go without a replacement.",
+  "hypothesis_a": "The candidate is good, by hand: monotone curves of R^2 minus 0 join p to q iff R p q (go round the corner of the rectangle that avoids 0; only a degenerate rectangle with 0 strictly inside is blocked), strictly monotone ones iff S p q, I^+- are open, and arc-connectedness gives gluing. All conjuncts but the open chronology read the relations of M only.",
+  "step3": "Compiled in scratch: Causal/GHWithoutTarentin.lean with its section Arcs replaced as step3_moves says (NoGluing dropped, jumping arc left out, forkCausality and loopFan after their continuity lemmas, h-gamma passed at the listed users). No error. No import cycle: the closure of Causal.NoGluing.Curves does not contain GHWithoutTarentin. The other modules were not compiled this way.",
+  "layer": "TopEnlarge, PuncturedPlane, Arcs, Galileo, GalileoCurveForm import no model. TopEnlargeE0 and TopEnlargeMassADEC25 do, disclosed.",
+  "docstrings": "Contract met; no bold label."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/Galileo.lean:54-55; REPORT.json findings[3]",
+   "what": "Gluing over the circle is called undecided. It is decided, negatively, by the proof already in the file: galileoOn_not_minimal uses f (g s) = s for s in [0, 2] only. In a scratch file the theorem compiles with (hfg : forall s in Icc 0 2, f (g s) = s), and gives not AbsolutelyMinimal for the unit circle of EuclideanSpace R (Fin 2), with f z = 2 z_1 and g s = (sqrt(1 - (s/2)^2), s/2), s clamped to [0, 2]; standard axioms. So retraction onto R is not needed: a retraction onto a compact interval is enough, which by hand every Tychonoff space with a non-constant path has.",
+   "fix": "Weaken hfg to Icc 0 2 in galileoOn_not_minimal and galileoOn_not_glues (simp with f (g 0) = 0 and f (g 2) = 2), and add the circle as an instance. In the SCOPE and in the REPORT, leave undecided only spaces with several points and no such f, g. GLUING-DESIGN section 3's row « when X retracts onto R » is to be updated by the master."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype-constructions/REPORT.json (citations_to_repoint)",
+   "what": "Missing: lean-causal/kb/entries 0113 (arcCausality for any arcs) and 0135 (topTotal as a causality witness); the docstring of Causal/GluingGeneric/OfRelation.lean l.28-30 (puncturedPlane); README.md l.95 and l.103; programme/ladder.toml l.392 and l.3709; Causal/Ladder/DualTest.lean l.259, 263, 1467, 1471, generated, which cites galileo_not_stronglyCausal and must be re-emitted when the ladder entry goes.",
+   "fix": "Add them. Say also that the l.2983 entry is covered by the galileoCurve_separates entry which follows it."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype-constructions/REPORT.json (step3_moves)",
+   "what": "The move of Arcs into Causal/GHWithoutTarentin.lean needs the imports Causal.NoGluing.Basic and Causal.NoGluing.Curves there, and that module's docstring says « Imports: Causal.Ladder.Rules only ». Neither is mentioned.",
+   "fix": "Add both to step3_moves."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype-constructions/check.lean:81",
+   "what": "The transitive walk follows names beginning with Causal only, so it would miss a private constant (_private.Causal...). The conclusion is right: the audit's unrestricted walk confirms it.",
+   "fix": "Walk every constant."
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "target": "T-abs-gluing-retype-chains",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:causal_chain",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. The chain maps keep a causality as target; the source is a precausality, which glues iff its closed intervals are preconnected."
+  },
+  {
+   "label": "def:causally_connected",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. The Q refutations are over a precausality."
+  },
+  {
+   "label": "def:causally_complete",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. The separation of the curve and order readings by Q is over precausalities."
+  },
+  {
+   "label": "rem:causal_completeness_slightly_weaker",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. Both refutations quantify over precausalities with OpenChronology and are true. What the records must say: findings 1 and 2."
+  },
+  {
+   "label": "defi:fonction_temps",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. exists_isTimeFunction_not_isCausal stays on a causality, over R x R instead of R x Bool, with Glues added."
+  },
+  {
+   "label": "cexemple:misner_tarentin",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed."
+  },
+  {
+   "label": "lem:past_BTZ",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. circle_line is over a precausality, pathRelated_circle_line over a causality which glues."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean on each of the 10 files: no error, no warning. collectAxioms over every constant of the 10 modules. No lake build, as dispatched."
+ },
+ "checks": {
+  "predicates": "The 15 copied definitions compared as text with their originals: identical up to P/C and NoGluing.linearCausality. Every one has a bridge: Iff.rfl, rfl, or through inextensible_iff_toPrecausality for the three that name Inextensible. IsCausalChainMap has only the private isCausalChainMap_iff_new, which suffices since the original is deleted. No new theorem repeats the type of a Causal.NoGluing one.",
+  "objects": "Eight rfl equalities, eight OpenChronology, not Glues for all: linearCausality on N, Z, Q; allRelated on a T2 space with two points; the other six outright.",
+  "coverage": "Own walk, closed under definitions: 83 constants mention an old object in their type. All are in the 98-row table, and so is every constant that uses one in its value only. Outside the table one constant uses a row: minkowski_curveChain_not_maximal, through isCausalChain_range, which is kept.",
+  "sample": "Read old against new: the two completeness refutations, no_past_not_enough, sourceLine_no_past, circle_line, allRelated_chronallySeparated_not_iff, timelikeLine_inextensibleNested_basics, exists_isTimeFunction_not_isCausal, isCausalChainMap_real_iff, rat_causallyCompleteCurves. None says less; the changes of class are disclosed.",
+  "independence": "Own transitive walk from the 294 constants, Mathlib included (21613 reached): none of the 8 old objects, of the 20 other non-gluing objects and constructors of the three parts, or of the table rows.",
+  "causalities": "The four gluing proofs are stated on precausalities, so usable for the field. linearCausality_glues_iff and allRelated_glues_iff are true as stated. not_inextensibleNestedOn_mono has the old type syntactically; forkPoint_leaving_futureExtensible has it definitionally.",
+  "dec21": "Settled on causalities: first half Causal.Causality.causallyCompleteOrder_of_causallyCompact (T2, tarentin, causal); strictness Causal.not_causallyCompleteOrder_imp_causallyCompact, whose witness, the static spacetime over C([0,1],R), is causally arc-connected, hence absolutely minimal on every open set (checked in a scratch file).",
+  "lean_gx": "pathRelated R relates any two points and is tarentin (scratch file): it can replace totalLine in CauchyStrongStep.lean.",
+  "layer": "Layer 1. Only AgreementChains imports a model, transitively.",
+  "step3": "No collision and no new use of a deleted row. The imports of ChainsLinear and ChainsRational contain neither ChainsCurves nor ChainsOrder, so the two repairs planned there make no cycle. The graduation order agrees with the imports. The files were not compiled with the namespace dropped."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "papers/ett/certificate/restatements.toml:58,59,69 and campaign/T-abs-gluing-retype-chains/REPORT.json (findings 1, citations_to_repoint)",
+   "what": "The row's note « without them the implication fails (the bowtie) » is false in the row's own reading (DEC-21), gluing apart: Hausdorff and causally compact already give CausallyCompleteOrder, so the bowtie satisfies it. Proved in a scratch file, standard axioms. For a non-empty chain A bounded above by u, the closures of A ∩ J+(a), a in A, are directed non-empty compact sets inside J(a,u); a point z of all of them satisfies a ≤ z ≤ v for every a in A and every upper bound v, so it is the supremum, and HasChainSups.causallyCompleteOrder concludes. The bowtie refutes only the reading by local chains (IsMaximalChain), and only for precausalities. The REPORT says the row must be re-read, but not this.",
+   "fix": "In the REPORT, and then in the ETT row: move the bowtie to history, as a refutation of the local-chain reading for precausalities; say that tarentin and causal (DEC-22) are sufficient, not needed; remove « without them the implication fails ». Whether the rewritten statement drops them is the author's. Add the stronger theorem to Causal.ChainsOrder as a small target. The same note is in RESTATED.md:84 (generated)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/ChainsOfRelation.lean:36-41; campaign/T-abs-gluing-retype-chains/REPORT.json (findings 1)",
+   "what": "They call the first half, in the local-chain reading, open for causalities. papers/ett/certificate/curation.toml:1123 has an argued witness that glues: the two null lines through o, whose only maximal chain is the complement of o. It is not in Lean, but the REPORT gives the argued witness of the second half and omits this one.",
+   "fix": "Write: not settled in Lean; a witness that glues is argued in the curation row."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype-chains/REPORT.json (citations_to_repoint)",
+   "what": "Missing: ett curation.toml def:causally_connected (l.1104, 1107), def:causally_complete (l.1112, 1115), rem:terminology_borrowed_archytas_tarentum is listed but its restatement note at restatements.toml:225 says « causality » for the radial line; programme/ladder.toml:3485 (the doubled line) and :7124-7125 (the timelike line nested in allRelated); lean-causal/kb 0058 (its witness is the doubled line), 0170, 0268, 0271; lean-gx/kb/entries/0722; papers/bbs/certificate/curation.toml:474 (totalLine).",
+   "fix": "Add them to the list."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/ChainsRational.lean:146,147,156,167,207",
+   "what": "The docstrings still speak of « ℚ with the causality of its order » and « the causality linearCausality ℚ », which is a precausality here.",
+   "fix": "Write precausality."
+  }
+ ]
+}

@@ -1,10 +1,15 @@
 # The gluing refactor of `Causal.Causality` (DEC-167)
 
 The design of T-abs-gluing-design (2026-12-23). It binds T-abs-gluing-retype, T-abs-gluing-field,
-T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs) and the first part of
-step 2, the lines (T-abs-gluing-retype, `Causal.NoGluing.*`). At step 3 read that target's REPORT
-(`step3_keep`, and the citations that change shape: `programme/ladder.toml`'s use of `Causal.deux_pushup` for its
-gluing half, the ett rows `ex:open_subset` and `prop:GX_espace_temps_topo`).
+T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs) and the whole of step 2
+(`Causal.NoGluing.*`; T-abs-gluing-retype and its parts -chains, -constructions, -dens). Before step 3 read
+their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
+the two refutations of `CauchyPgcdAbstract`. New construction sites since the inventory:
+`connectedLinearCausality`, `allRelatedCausality`, `twoWayFibres`, `pathRelated`, `arcCausality γ hγ`,
+`galileoPoint`, `longCausality`, `pointCausality`, `puncturedChronology`; each has its gluing proof on its
+precausality. Two results changed what gluing means for the library: on a Hausdorff second countable space a
+globally hyperbolic open set that glues realises `≤` by causal curves (`Causal.GluedArcs`), and
+`CauchyPgcdAbstract` holds for causalities that glue, under second countability (`Causal.GluedPgcd`).
 
 ## 1. What is ruled
 
@@ -94,7 +99,7 @@ not to glue: `symmRationalLine`, `scaledFan`, `rayCircle`, `galileoCurve`, `cau8
 | `Morphism` | `timelikeLineTop`, `orderLine` |
 | `TransparentLine` | `transparentLine` (glues on ℝ, not on ℝ ∖ {0}) |
 | `LinesReachable`, `MeasureRemarks` | `pointedLine`, `pointedLineMR`, `puncturedPlane` |
-| `Galileo` | `galileoOn X` when X retracts onto ℝ, `galileo n` for n ≥ 1 |
+| `Galileo` | `galileoOn X` when X retracts onto a compact interval (the circle included), `galileo n` for n ≥ 1 |
 | `Chains` | `linearCausality` of ℕ and ℚ, `totalLine`, `bowtie`, `fan` |
 | `CausalIsoInvariance`, `LineDevelopment` | `doubledLine`, `allRelated` |
 | `CBG/SubExtensionAbstract` | `DensWitness.{densCausality, bigCausality, wideCausality, far2Causality}` |
@@ -221,9 +226,10 @@ since a name that still resolves hides that change.
 becomes a premise-free fact. The `[[fails]]` entries witnessed only by objects that do not glue leave
 the causality sort, because they refute nothing about causalities; their names and findings stay in
 the ladder's comments (DEC-309). At 2026-12-23 there are 24: `jumpLine` 8, `gateLine` 7,
-`globalLine` 3, `densCausality` 2, `deux_pushup` 2, `deuxPushup` 1, Galileo 1. By the auditor's
-simulation exactly three pairs reopen as `[[open]]`: `causally_compact`, `causally_plain` and
-`globally_hyperbolic`, each → `causally_arc_connected`. Then T-bind-gluing.
+`globalLine` 3, `densCausality` 2, `deux_pushup` 2, `deuxPushup` 1, Galileo 1. Of the three
+pairs they alone refuted, `globally_hyperbolic` → `causally_arc_connected` and `causally_compact` →
+`causally_arc_connected` keep a refutation, `Causal.puncturedChronology_separates`, which glues
+(`Causal/PuncturedChronology.lean`). Only `causally_plain` → `causally_arc_connected` reopens. Then T-bind-gluing.
 
 ## 5. What it moves elsewhere
 

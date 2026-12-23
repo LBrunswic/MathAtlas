@@ -388,6 +388,30 @@ import Causal.NoGluing.PointedLine
 import Causal.NoGluing.Restriction
 import Causal.NoGluing.TimelikeLineTop
 import Causal.NoGluing.TransparentLine
+import Causal.NoGluing.Arcs
+import Causal.NoGluing.ChainsAllRelated
+import Causal.NoGluing.ChainsDoubledLine
+import Causal.NoGluing.ChainsInextensibleNested
+import Causal.NoGluing.ChainsLinear
+import Causal.NoGluing.ChainsLinearGluing
+import Causal.NoGluing.ChainsOfRelation
+import Causal.NoGluing.ChainsPathRelated
+import Causal.NoGluing.ChainsRational
+import Causal.NoGluing.Dens
+import Causal.NoGluing.DensPredicates
+import Causal.NoGluing.DensSeparates
+import Causal.NoGluing.Galileo
+import Causal.NoGluing.GalileoCurveForm
+import Causal.NoGluing.PuncturedPlane
+import Causal.NoGluing.TarentinLines
+import Causal.NoGluing.TopEnlarge
+import Causal.NoGluing.TopEnlargeE0
+import Causal.NoGluing.TopEnlargeMassADEC25
+import Causal.GluedArcs
+import Causal.GluedPgcd
+import Causal.LongRayPgcd
+import Causal.PuncturedChronology
+import Causal.ChainsOrderCompact
 
 /-!
 # Causal — topological spacetimes

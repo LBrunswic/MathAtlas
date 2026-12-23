@@ -1,0 +1,72 @@
+{
+ "target": "T-abs-gluing-retype-dens",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "prop:Cauchy_pgcd",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed, unmarked. The abstract statement is decided both ways: false for causalities that glue when second countability is not asked, a theorem when M1 and M2 are second countable and C1 glues. It is not the paper's statement (DEC-60); the anchor stays Causal.CBG.ett_cauchy_pgcd."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean on each of the 7 files: no error, no warning. collectAxioms over the 385 constants of the 7 modules. No lake build, as dispatched."
+ },
+ "checks": {
+  "predicates": "Read field by field against the originals: IsCauchyEmbedding, IsRigid, CommonSubExtension with IsMorphism, Equivalent, IsMaximal, base, IsCommonDevelopment, maxCommonDevelopment: the same up to the change of class. The one added field, openChronology, is right: the original has it inside its Causality, and without it IsMaximal would quantify over more carriers. AgreementDens proves CauchyPgcdAbstract iff CauchyPgcdOpenChronology.",
+  "coverage": "Own walk over the library, types and values, closed under use: the only constants outside the 71-row table are IsMid.mk, rec, recOn, casesOn (disclosed) and compiler auxiliaries.",
+  "sample": "Read old against new: not_cauchyPgcdAbstract, cauchyPgcdAbstract_counterexample_symm, densCausality_separates, the ERS theorem, bigCausality_isRigid, not_bigSub_equivalent_base, base_equivalent_bigSub, midSub_isMaximal, IsMid, not_isMorphism_wide_far2. None says less; each old statement is an example in AgreementDens.",
+  "independence": "Own transitive walk from the 371 constants (34848 reached): none of the four old objects. The only table row reached is Causal.CauchyPgcdAbstract, which is kept.",
+  "layer": "No model module is imported, transitively. No bold label.",
+  "curves_theorem": "GloballyHyperbolicOn.exists_causalCurveOn: M Hausdorff and second countable, P any precausality, W globally hyperbolic and AbsolutelyMinimalOn W; then p <=_W q gives CausalCurveOn W over [0,1]. The curve notion is the library's (CurveOn), not a new one. Correct as stated, and its SCOPE is true.",
+  "pgcd_theorem": "The hypotheses and conclusion are those of CauchyPgcdAbstract, plus T2 and second countable M1, M2 and C1.Glues; Equivalent is a bijective morphism, given in both directions. IsRigid is used once, in PgcdCandidate.eqOn, on injective morphisms.",
+  "long_ray": "Every hypothesis of CauchyPgcdAbstract and Glues hold for the witness, in every universe. The hypothesis of ETT it violates is second countability (ETT.tex:255).",
+  "convexity": "IsCauchyEmbedding.inf_causallyConvexIn_of_glues proves what the title of T-abs-cauchy-inclusion-convex asks, with AbsolutelyMinimal on N only.",
+  "step3": "The only collisions of stripped names are IsMid and not_absolutelyMinimalOn_of_le_gapSet, both deleted. The files were not compiled with the namespace dropped. See findings 2 and 4.",
+  "note": "Rerunning the closer's check.lean rewrote its check.txt, with the same size."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype-dens/REPORT.json (finding on T-abs-minimal-not-arc-connected; not_done 1); scaffold/CausalScaffold/NoGluing/DensSeparates.lean (SCOPE); scaffold/CausalScaffold/NoGluing/DensGluedArcs.lean:47-51",
+   "what": "The chronal half is left as not studied. It fails, and this settles the pair. Witness, proved in a scratch file with standard axioms: on R, le is that of timelikeLine, and x <<_U y iff timelikeLine.lt U x y and x != 0 and y != 0. It is a causality, glues on every open set, is globally hyperbolic, tarentin, strongly causal, with a time function, and is not causally arc-connected: -1 << 1, and a chronal curve from -1 to 1 would pass through 0. So under DEC-167, on Hausdorff second countable spaces, globally_hyperbolic, causally_compact and [globally_hyperbolic, tarentin] do not imply causally_arc_connected. Of the three pairs GLUING-DESIGN section 4 reopens, only causally_plain -> causally_arc_connected stays open: this witness is not causally plain (proved). ErsNoArcWitness.conclusions also applies to it, so it replaces densCausality in the ERS theorem the REPORT says loses its point.",
+   "fix": "Add the witness to Causal/ (its precausality first, with its gluing proof) and record it in the REPORT, T-abs-minimal-not-arc-connected and T-lad-gluing-reading: two [[fails]], not [[open]]. Reword the ERS item and the last sentence of the DensSeparates SCOPE. Gluing proof: a chain along [x,y] whose points avoid 0."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/DensLongLine.lean:262,320,619,635",
+   "what": "longCausality and pointCausality are built as causalities, and their gluing theorems are about them. At step 3 the field glues is an input of the constructor, so these proofs are circular (GLUING-DESIGN section 4, step 1). They are also two construction sites the recount does not have.",
+   "fix": "Define longPre and pointPre : Precausality first, prove longPre_glues and pointPre_glues, and build the two causalities on them. Do it before graduation."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/DensGluedPgcd.lean:44-62 (checklist, SCOPE), 748",
+   "what": "IsRigid is stronger than the proof needs. The theorem holds with rigidity asked of injective morphisms only (compiled in a scratch file: one changed line in eqOn). It cannot be dropped: for M0 = ]-1,1[ in M1 = M2 = R timelike, the identity and an order automorphism that is the identity on ]-1,1[ and not outside give two maximal sub-extensions that are not equivalent (argued, not in Lean). The only instance in Lean is the point, so the theorem is not shown to have content. Minkowski space of dimension at least 3 would be an instance by a local Alexandrov-Zeeman theorem, as the SCOPE says. For prop:Cauchy_pgcd it cannot serve as it stands: causal rigidity of the E0-manifolds is not known, and causal morphisms include homotheties, which are no M>=0-morphisms (DEC-60). The convexity and injectivity steps can serve.",
+   "fix": "State the theorem with rigidity on injective morphisms, or say in the SCOPE that it suffices; say there that the timelike line shows it is needed."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype-dens/REPORT.json (step 3 name); scaffold/CausalScaffold/NoGluing/Dens.lean, cauchyPgcdAbstract_counterexample_symm",
+   "what": "The proposed renaming of not_cauchyPgcdAbstract is right, but cauchyPgcdAbstract_counterexample_symm has the same defect: after step 3 its name speaks of CauchyPgcdAbstract and its statement of precausalities, beside cauchyPgcdAbstract_counterexample_of_glues, which is about causalities.",
+   "fix": "At step 3 rename both under Causal.Precausality (not_cauchyPgcdOpenChronology, cauchyPgcdOpenChronology_counterexample_symm), and edit the citations of the ett row and restatements.toml in the same commit."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype-dens/REPORT.json (findings, prop:Cauchy_pgcd 1)",
+   "what": "The sentence on the two open questions is unclear and says too much. Settled: absolute minimality suffices with second countability; the generated reading is refuted without it. Not settled: the generated reading for second countable precausalities that do not glue. Findings 2, 3 and 4 are true against ETT.tex:1951-1965; 3 omits that i1(Sigma) must also be a Cauchy surface of the union, which the Lean proves (isCauchySurfaceOn_iSup_of_secondCountable).",
+   "fix": "Rewrite finding 1 as three sentences, and add the Cauchy surface to finding 3."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype-dens/REPORT.json (finding on T-abs-cauchy-inclusion-convex)",
+   "what": "The answer covers the title. The value named in the roadmap block is Sbierski Thm 3.4's binder row, which cites IsCauchyInclusion.causallyConvexIn_of_secondCountable, relative to an open B with CausallyArcConnectedOn B. causallyConvexIn_of_glues is for the whole space only.",
+   "fix": "Add the relative form, AbsolutelyMinimalOn B in place of CausallyArcConnectedOn B (exists_causalCurveOn is already stated on an open W), or record it as what remains of the target."
+  }
+ ],
+ "graduation": "DensPredicates, Dens, DensSeparates to Causal/NoGluing. DensGluedArcs, DensGluedPgcd, DensLongLine to Causal/ under names without Dens or NoGluing, since they are about causalities; suggested GluedArcs, GluedPgcd, LongRayPgcd. AgreementDens stays in the scaffold until step 3. Rewrite the imports and the CausalScaffold.NoGluing citations in the prose; adapt the prefix in check.lean.",
+ "scope": "No path outside the dispatched files and the campaign directory is attributable to this target."
+}

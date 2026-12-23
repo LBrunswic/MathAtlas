@@ -357,3 +357,5 @@ rediscover. One fact per entry.
 | [0349](entries/0349-cbg-a2-consumed-facts.md) | fact | CBG's A2 fields are the consumed facts (DEC-311); removing a structure field breaks obtain patterns |
 | [0350](entries/0350-restating-on-precausalities.md) | pattern | Restating a theorem on precausalities, and checking it says no less |
 | [0351](entries/0351-developments-of-data.md) | fact | Developments of a datum: what is formal and what the model owes |
+| [0352](entries/0352-what-survives-gluing.md) | pattern | Before demoting an object to a precausality, check that it does not glue |
+| [0353](entries/0353-what-gluing-gives.md) | fact | What gluing gives: causal curves for ≤, and local, invertible morphisms |

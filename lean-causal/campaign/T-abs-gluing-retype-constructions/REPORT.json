@@ -1,0 +1,888 @@
+{
+ "package": "lean-causal",
+ "target": "T-abs-gluing-retype-constructions",
+ "files": [
+  "Causal/NoGluing/TopEnlarge.lean",
+  "Causal/NoGluing/TopEnlargeE0.lean",
+  "Causal/NoGluing/TopEnlargeMassADEC25.lean",
+  "Causal/NoGluing/PuncturedPlane.lean",
+  "Causal/NoGluing/Arcs.lean",
+  "Causal/NoGluing/Galileo.lean",
+  "Causal/NoGluing/GalileoCurveForm.lean",
+  "scaffold/CausalScaffold/NoGluing/AgreementConstructions.lean"
+ ],
+ "builds": true,
+ "build_command": "cd lean-causal && taskset -c 0-11 lake build Causal.NoGluing.TopEnlarge Causal.NoGluing.TopEnlargeE0 Causal.NoGluing.TopEnlargeMassADEC25 Causal.NoGluing.PuncturedPlane Causal.NoGluing.Arcs Causal.NoGluing.Galileo Causal.NoGluing.GalileoCurveForm CausalScaffold.NoGluing.AgreementConstructions",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound over the 195 constants of the 7 modules (check.lean)",
+ "dependence_check": "no constant of the 7 modules reaches topEnlarge, topTotal, arcCausality, galileoOn, galileo or puncturedPlane of the library, nor the old objects of the other three parts, transitively, private constants and Mathlib included (check.lean, part 2: 23401 constants reached). AgreementConstructions is the one module that names them; it holds examples only.",
+ "layer_check": "TopEnlarge, PuncturedPlane, Arcs, Galileo and GalileoCurveForm import no Causal.Port, Flat, Model, Minkowski or Static module, transitively (check.lean, part 5). TopEnlargeE0 needs the model E₀ (it restates SFALocalE0.e0_topTotal_separates); TopEnlargeMassADEC25 needs Causal.Remarks.MassADEC25 (DEC-25 atlases), which imports the port. Each is a module of its own and says why. Galileo names the unit circle of EuclideanSpace ℝ (Fin 2) in one instance.",
+ "objects": [
+  {
+   "old": "Causal.Causality.topEnlarge",
+   "new": "Causal.Precausality.topEnlarge",
+   "open_chronology": "Causal.Precausality.topEnlarge_openChronology (from P.OpenChronology)",
+   "not_glues": "Causal.Precausality.topEnlarge_not_glues: T1 space, P does not relate some pair in M",
+   "exact": "Causal.Precausality.topEnlarge_glues_iff: on a T1 space it glues iff P glues and relates every pair in M"
+  },
+  {
+   "old": "Causal.SFATransfer.topTotal",
+   "new": "Causal.NoGluing.SFATransfer.topTotal",
+   "open_chronology": "Causal.NoGluing.SFATransfer.topTotal_openChronology",
+   "not_glues": "Causal.NoGluing.SFATransfer.topTotal_not_glues: T1 space, P does not relate some pair causally in M",
+   "exact": "Causal.NoGluing.SFATransfer.topTotal_glues_iff: on a T1 space with two points it glues iff P glues and relates every pair in M causally and chronologically; with at most one point it glues (topTotal_glues_of_subsingleton)"
+  },
+  {
+   "old": "Causal.puncturedPlane",
+   "new": "Causal.NoGluing.puncturedPlane",
+   "open_chronology": "Causal.NoGluing.puncturedPlane_openChronology",
+   "not_glues": "Causal.NoGluing.puncturedPlane_not_glues"
+  },
+  {
+   "old": "Causal.arcCausality",
+   "new": "Causal.NoGluing.arcPrecausality (any arcs) and Causal.NoGluing.arcCausality (continuous arcs, a causality)",
+   "open_chronology": "Causal.NoGluing.arcPrecausality_openChronology",
+   "glues": "Causal.NoGluing.arcPrecausality_glues for continuous arcs",
+   "not_glues": "Causal.NoGluing.arcPrecausality_jumpArc_not_glues for the jumping arc"
+  },
+  {
+   "old": "Causal.galileoOn",
+   "new": "Causal.NoGluing.galileoOn",
+   "open_chronology": "Causal.NoGluing.galileoOn_openChronology (ℝ × X locally connected)",
+   "not_glues": "Causal.NoGluing.galileoOn_not_glues: a continuous f : X → ℝ and a continuous g : ℝ → X with f (g s) = s on [0, 2] (a retraction onto a compact interval); instance: the circle, Causal.NoGluing.galileoOn_circle_not_glues",
+   "glues": "Causal.NoGluing.galileoOn_glues_of_subsingleton; the causality is Causal.NoGluing.galileoPoint"
+  },
+  {
+   "old": "Causal.galileo",
+   "new": "Causal.NoGluing.galileo",
+   "open_chronology": "Causal.NoGluing.galileo_openChronology",
+   "not_glues": "Causal.NoGluing.galileo_not_glues (1 ≤ n)",
+   "exact": "Causal.NoGluing.galileo_glues_iff: (galileo n).Glues ↔ n = 0"
+  }
+ ],
+ "predicates_copied": {
+  "NoGluing/TopEnlargeE0": [
+   "Precausality.IsoChartsCover (of Causal.SFATransfer.IsoChartsCover), bridge Causality.isoChartsCover_iff_toPrecausality, Iff.rfl"
+  ],
+  "lemmas, not predicates, now on Precausality": {
+   "NoGluing/PuncturedPlane": [
+    "mem_Kminus_singleton",
+    "Kplus_subset_Jplus",
+    "Kminus_subset_Jminus",
+    "OpenChronology.Iminus_subset_Kminus",
+    "OpenChronology.Iplus_subset_Kplus",
+    "mem_closure_Jminus_of_Kminus_subset",
+    "mem_closure_Jplus_of_Kplus_subset",
+    "Jminus_subset_closure_Iminus_of_pushUp",
+    "Jplus_subset_closure_Iplus_of_pushUp"
+   ],
+   "NoGluing/Arcs": [
+    "causallyArcConnectedOn_iff"
+   ],
+   "NoGluing/TopEnlarge": [
+    "rel_top_of_chain_ne_top (generalises GluingModels.le_top_of_chain_ne_top)"
+   ]
+  },
+  "duplicates": "none with the sibling modules Chains* and Dens* on disk when this report was written, compared by declaration name"
+ },
+ "labels": [
+  {
+   "label": "prop:GX_espace_temps_topo",
+   "tex_lines": [
+    589,
+    595
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.NoGluing.GX_maximal_twoLines",
+    "Causal.NoGluing.GX_maximal_not_unique"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "uniqueness over the maximal atlas fails without gluing only; among causalities that glue it holds (existsUnique_causality_GX_absolutelyMinimalOn_all)"
+   ],
+   "questions": []
+  },
+  {
+   "label": "cor:massA_causalite",
+   "tex_lines": [
+    1396,
+    1397
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.NoGluing.twoLines_dec25_natural",
+    "Causal.NoGluing.twoLines_dec25_not_unique"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "rem:btz_pas_tarentin",
+   "tex_lines": [
+    1358,
+    1362
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.NoGluing.SFALocalE0.e0_topTotal_separates"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  },
+  {
+   "label": "rem:K_plongement_hypotheses",
+   "tex_lines": [
+    951,
+    959
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.NoGluing.hypothesis_a_needed"
+   ],
+   "hypotheses": [
+    {
+     "paper": "topological spacetimes",
+     "here": "restated",
+     "note": "a precausality with OpenChronology which does not glue"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "see findings[0]"
+   ],
+   "questions": []
+  },
+  {
+   "label": "rem:galileo_spacetime_not_strongly",
+   "tex_lines": [
+    670,
+    675
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.NoGluing.galileo_not_stronglyCausal",
+    "Causal.NoGluing.galileoOn_slab_subset",
+    "Causal.NoGluing.galileoOn_not_convex_basis",
+    "Causal.NoGluing.galileo_separates"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Galileo's spacetime, a topological spacetime",
+     "here": "restated",
+     "note": "a precausality with OpenChronology; n ≥ 1. OQ-108 and OQ-155 stay open"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "findings": [
+  "hypothesis_a_needed (rem:K_plongement_hypotheses, « neither hypothesis can be dispensed with », half (a)) keeps no witness that glues after step 3: the punctured null plane of Causal.LinesReachable is its only one. The causality of the monotone curves of ℝ² ∖ {0} should serve: by hand it has the same relations in M, which are all the statement reads. Not in Lean. A target for a gluing witness is worth adding before step 3, or the row's (a) half rests on a precausality.",
+  "topEnlarge and topTotal enlarge nothing exactly when they glue: on a T1 space topEnlarge P glues iff P glues and already relates every pair in M (topEnlarge_glues_iff; topTotal_glues_iff with both relations and two points). The hypothesis x ≠ y of the two refutations of GluingModels.Tools is redundant: ¬ x ≤ y gives it.",
+  "Galileo's precausality needs no local connectedness of ℝ × X; the open chronology alone does. The restated theorems drop that instance.",
+  "Galileo's spacetime over ℝ × X does not glue as soon as X retracts onto a compact interval (audit 1, finding 1): the proof reads f (g s) = s on [0, 2] only. The restated theorems carry the weaker hypothesis, and the circle, which does not retract onto ℝ, is an instance. Not decided: the spaces X with several points and no such pair f, g. GLUING-DESIGN § 3 says « when X retracts onto ℝ »: the row is the master's to update.",
+  "GX_maximal_not_unique is split: GX_maximal_twoLines is the gluing half, on Causality, with Glues and uniqueness among absolutely minimal causalities added. twoLines_dec25_not_unique has the same shape and is not in the design's list of theorems to split: it names no old object, but its second causality does not glue, so at step 3 it is false as stated. It is restated, with its gluing half twoLines_dec25_natural.",
+  "e0_topTotal_separates is proved without the transfer of Causal.SFATransfer: for topTotal P, Z⁺ = Z⁻ = M and tarentin hold for any P, because every pair is related in M. The cover by isomorphic charts stays a conjunct.",
+  "The separation theorems have OpenChronology as first conjunct (hypothesis_a_needed, e0_topTotal_separates, the new galileo_separates) or on the existential precausality (GX_maximal_not_unique, twoLines_dec25_not_unique)."
+ ],
+ "questions": [],
+ "not_done": [],
+ "kept_causalities": {
+  "names": [
+   "Causal.loopFan",
+   "Causal.fork_not_le_W_B",
+   "Causal.forkCausality",
+   "Causal.scaledFan_not_causallyOpenFutureOn",
+   "Causal.scaledFan",
+   "Causal.rayCircle",
+   "Causal.rayCircle_le_Q_Y",
+   "Causal.rayCircleAngle_le_of_le",
+   "Causal.rayCircle_le_Y_Q"
+  ],
+  "note": "check.lean prints them MISSING on purpose: they are not restated. forkCausality, loopFan, scaledFan and rayCircle have continuous arcs, glue, and equal NoGluing.arcCausality γ hγ by rfl (AgreementConstructions); the others are theorems on them whose proof names arcCausality."
+ },
+ "step3_keep": [
+  "Causal.arcStep.mem_right",
+  "Causal.twoLines_not_le",
+  "Causal.ArcCoherent.transGen_iff",
+  "Causal.galileoLt.mono",
+  "Causal.isOpen_galileoLt_left",
+  "Causal.IsAEChart.trans_chart_mem_aeAtlas",
+  "Causal.GluingModels.galileo_point_segment",
+  "Causal.GluingModels.galileoCupOpens",
+  "Causal.GluingModels.mem_connectedComponentIn_of_preconnected",
+  "Causal.arcStep.mono",
+  "Causal.twoLinesSingularGX",
+  "Causal.galileoLt.trans",
+  "Causal.PuncturedPlane.exists_shift",
+  "Causal.PuncturedPlane.S_R",
+  "Causal.PuncturedPlane.R_trans",
+  "Causal.PuncturedPlane.R_refl",
+  "Causal.isOpen_galileoLt_right",
+  "Causal.twoLines_source_ne_univ",
+  "Causal.arcStep.mem_left",
+  "Causal.GluingModels.pairCover",
+  "Causal.PuncturedPlane.tendsto_shift",
+  "Causal.PuncturedPlane.isOpen_S_left",
+  "Causal.PuncturedPlane.S_trans",
+  "Causal.PuncturedPlane.isOpen_S_right",
+  "Causal.arcStep, Causal.ArcCoherent, Causal.ArcCoherent.arcStep_trans",
+  "Causal.galileoLt, .mem_right; Causal.mem_connectedComponentIn_comm; Causal.exists_before_after_of_mem_nhds",
+  "Causal.GluingModels.galileoCup, .isClosed_galileoCup, .jumpArc, .not_absolutelyMinimal_of_le_of_ne, .not_forall_of_not_absolutelyMinimal",
+  "Causal.PuncturedPlane (abbrev), .R, .S, .not_both_zero, .isOpen_S, .xm, .xp",
+  "Causal.twoLinesAtlas, .twoLinesAtlas_hasGroupoid, .lineL, .lineR and their lemmas",
+  "Causal.SFATransfer.chartIso_restrOpen_refl",
+  "Causal.galileoCurve and every theorem on it alone, galileoCurve_separates included",
+  "Causal.aeAtlas_line, Causal.lineSingularGX (MassADEC25)"
+ ],
+ "step3_delete": [
+  "the six old constructors and objects and every row of the table with a new name",
+  "Causal.twoLines_dec25_not_unique",
+  "NoGluing/AgreementConstructions.lean",
+  "Causal.GluingModels.le_top_of_chain_ne_top (used by the two deleted refutations only)"
+ ],
+ "step3_moves": [
+  "Arcs: everything but the jumping arc (arcPrecausality, arcCausality γ hγ, ArcCoherent.*) must move into Causal/GHWithoutTarentin.lean in place of its section Arcs, since NoGluing/Arcs imports that module and the fork and the loop fan are built there on arcCausality. The jumping arc goes to Causal/GluingModels/NonMinimal.lean; mem_diamond_on and causallyConvexIn_on may stay in Causal/LscSeparations.lean.",
+  "With that move Causal/GHWithoutTarentin.lean must import Causal.NoGluing.Basic and Causal.NoGluing.Curves (no cycle: Curves does not import it), and its docstring line « Imports: `Causal.Ladder.Rules` only » (l.7) must be corrected. Audit 1 compiled the module so changed, without error.",
+  "forkCausality, loopFan, scaledFan and rayCircle become arcCausality γ (continuous_γ), so each continuity lemma must precede its definition (continuous_forkγ, continuous_loopγ, continuous_scaledFanγ, continuous_rayCircleγ).",
+  "Five arcCausality_ lemmas take hγ as a new explicit argument: _le, _not_lt, _le_arc, _pushUp, _not_chronalNeighbours. Their users: fork_separates, loopFan_separates, fork_not_hasTimeFunction, fork_not_isClosed_Jplus, loopFan_not_stronglyCausalAt, scaledFan_separates, rayCircle_le_Q_Y, rayCircle_le_Y_Q, rayCircleAngle_le_of_le, rayCircle_separates_pastInextensible_meets. The arcPrecausality_ forms take none and apply by definitional equality.",
+  "arcCausality and galileoPoint get glues := arcPrecausality_glues hγ and glues := galileoOn_glues_of_subsingleton; the unused _hγ is then used.",
+  "The design's names that do not survive (§ 4, step 3) include Causality.topEnlarge and Causality.topEnlarge_agree, which move to Precausality; Causal.GluingModels.arcCausality_jumpArc_not_minimal also changes name (arcPrecausality_jumpArc_not_minimal). The other names resolve once NoGluing is dropped."
+ ],
+ "citations_to_repoint": [
+  "programme/ladder.toml l.2983, the [[fails]] is_causal ⇏ strongly_causal, witness Causal.galileo_not_stronglyCausal: its witness does not glue. The entry can go without a replacement: the next one (l.3014, Causal.galileoCurve_separates) refutes the pair by a causality that glues. Comments l.126–163, 392, 2961–2992, 3674, 7807, 7969 name the printed Galileo; l.3709 and l.5928 name Causal.arcCausality.",
+  "papers/ett/certificate/curation.toml l.870 (rem:galileo_spacetime_not_strongly), eleven names on galileoOn and galileo; l.319 (ex:causalities_lines), galileoOn and galileo: now precausalities. For OQ-108 and OQ-155.",
+  "l.517 (rem:K_plongement_hypotheses), puncturedPlane and hypothesis_a_needed.",
+  "l.698 (prop:GX_espace_temps_topo), GX_maximal_not_unique: add GX_maximal_twoLines; its finding in paper_findings l.703 and in certificate/restatements.toml l.77 (« FALSE as stated ») holds without gluing only.",
+  "l.848 (rem:btz_pas_tarentin), SFALocalE0.e0_topTotal_separates; l.1326 (cor:massA_causalite), twoLines_dec25_not_unique: another shape.",
+  "Docstrings of surviving modules which call these objects causalities: Causal/GXStructure.lean (header, l.748), GXSingular.lean l.37, GXSingularDEC25.lean l.101, Flat/IsomCausal.lean l.64, Model/TimeCylinderLSC.lean l.87, Port/SFALocal.lean l.79, Port/SFALocalE0.lean l.46 and l.91, Remarks/MassADEC25.lean l.60–101, LinesReachable.lean (header), LemmaKBare.lean l.96, GalileoCurveForm.lean (header).",
+  "Causal/Ladder/DualTest.lean l.259, 263, 1467 and 1471, generated, cite Causal.galileo_not_stronglyCausal: re-emit the file when the ladder entry goes.",
+  "lean-causal/kb/entries/0113 (Causal.arcCausality γ for any arcs: now arcCausality γ hγ, or arcPrecausality γ) and 0135 (topTotal as a non-minimal causality: now a precausality).",
+  "lean-causal/README.md l.95 (arcCausality) and l.103 (the inventory: galileo n, puncturedPlane counted among causalities).",
+  "The docstring of Causal/GluingGeneric/OfRelation.lean l.28–30 (puncturedPlane)."
+ ],
+ "extra_decls": [
+  "Causal.NoGluing.arcCausality",
+  "Causal.NoGluing.arcCausality_toPrecausality",
+  "Causal.NoGluing.arcCausality_glues",
+  "Causal.Precausality.causallyArcConnectedOn_iff",
+  "Causal.NoGluing.arcPrecausality",
+  "Causal.NoGluing.arcPrecausality_glues",
+  "Causal.NoGluing.arcPrecausality_openChronology",
+  "Causal.NoGluing.arcPrecausality_jumpArc_not_glues",
+  "Causal.NoGluing.galileo_openChronology",
+  "Causal.NoGluing.galileoPoint",
+  "Causal.NoGluing.galileoOn_openChronology",
+  "Causal.NoGluing.galileoOn_glues_of_subsingleton",
+  "Causal.NoGluing.galileoPoint_toPrecausality",
+  "Causal.NoGluing.galileoOn_not_glues",
+  "Causal.NoGluing.galileoPoint_stronglyCausal",
+  "Causal.NoGluing.galileo_glues_iff",
+  "Causal.NoGluing.galileo_separates",
+  "Causal.NoGluing.galileoOn",
+  "Causal.NoGluing.galileo_not_glues",
+  "Causal.NoGluing.galileo_zero_glues",
+  "Causal.NoGluing.galileoCurve_glues",
+  "Causal.NoGluing.puncturedPlane",
+  "Causal.NoGluing.puncturedPlane_not_glues",
+  "Causal.Precausality.mem_closure_Jminus_of_Kminus_subset",
+  "Causal.Precausality.mem_Kminus_singleton",
+  "Causal.Precausality.Kminus_subset_Jminus",
+  "Causal.Precausality.OpenChronology.Iplus_subset_Kplus",
+  "Causal.Precausality.Jminus_subset_closure_Iminus_of_pushUp",
+  "Causal.Precausality.Kplus_subset_Jplus",
+  "Causal.Precausality.OpenChronology.Iminus_subset_Kminus",
+  "Causal.Precausality.Jplus_subset_closure_Iplus_of_pushUp",
+  "Causal.NoGluing.puncturedPlane_openChronology",
+  "Causal.Precausality.mem_closure_Jplus_of_Kplus_subset",
+  "Causal.Precausality.topEnlarge_eq_self",
+  "Causal.NoGluing.SFATransfer.topTotal_not_glues",
+  "Causal.NoGluing.SFATransfer.topTotal_glues_iff",
+  "Causal.Precausality.topEnlarge_glues_iff",
+  "Causal.NoGluing.SFATransfer.topTotal_mem_Zplus",
+  "Causal.NoGluing.SFATransfer.topTotal_glues_of_subsingleton",
+  "Causal.NoGluing.SFATransfer.topTotal_eq_self",
+  "Causal.NoGluing.SFATransfer.topTotal_not_absolutelyMinimal_of_not_lt",
+  "Causal.NoGluing.SFATransfer.topTotal",
+  "Causal.NoGluing.SFATransfer.topTotal_tarentin",
+  "Causal.Precausality.topEnlarge_not_glues",
+  "Causal.Precausality.topEnlarge",
+  "Causal.Precausality.topEnlarge_openChronology",
+  "Causal.NoGluing.SFATransfer.topTotal_not_absolutelyMinimal",
+  "Causal.Precausality.topEnlarge_not_absolutelyMinimal",
+  "Causal.Precausality.rel_top_of_chain_ne_top",
+  "Causal.NoGluing.SFATransfer.topTotal_openChronology",
+  "Causal.Causality.isoChartsCover_iff_toPrecausality",
+  "Causal.Precausality.IsoChartsCover",
+  "Causal.NoGluing.twoLines_dec25_natural",
+  "Causal.NoGluing.twoLines_dec25_atlas",
+  "Causal.NoGluing.galileoOn_circle_not_glues",
+  "Causal.NoGluing.GluingModels.galileoOn_circle_not_minimal"
+ ],
+ "kb_proposals": [
+  "A definition whose hypothesis is a proof it does not use drops the instance binders of the section: write [Subsingleton X] in the signature of the def, or the causality is defined where it does not glue (NoGluing.galileoPoint).",
+  "In namespace Causal.NoGluing, h.foo for h : Causal.arcStep … resolves to the old Causal.arcStep.foo: write arcStep.foo h. The transitive walk catches the mistake."
+ ],
+ "table": [
+  {
+   "old": "Causal.Causality.topEnlarge",
+   "new": "Causal.Precausality.topEnlarge",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "example (C) : C.topEnlarge.toPrecausality = C.toPrecausality.topEnlarge := rfl; defined on any precausality"
+  },
+  {
+   "old": "Causal.SFATransfer.topTotal",
+   "new": "Causal.NoGluing.SFATransfer.topTotal",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "example (C) : (topTotal C).toPrecausality = NoGluing.SFATransfer.topTotal C.toPrecausality := rfl; defined on any precausality"
+  },
+  {
+   "old": "Causal.puncturedPlane",
+   "new": "Causal.NoGluing.puncturedPlane",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "example : old.toPrecausality = new := rfl"
+  },
+  {
+   "old": "Causal.arcCausality",
+   "new": "Causal.NoGluing.arcPrecausality",
+   "module": "NoGluing/Arcs",
+   "relation": "example (γ) : (arcCausality γ).toPrecausality = NoGluing.arcPrecausality γ := rfl, any γ"
+  },
+  {
+   "old": "Causal.arcCausality",
+   "new": "Causal.NoGluing.arcCausality",
+   "module": "NoGluing/Arcs",
+   "relation": "example (γ hγ) : arcCausality γ = NoGluing.arcCausality γ hγ := rfl, the causality, for continuous arcs"
+  },
+  {
+   "old": "Causal.galileoOn",
+   "new": "Causal.NoGluing.galileoOn",
+   "module": "NoGluing/Galileo",
+   "relation": "example : (galileoOn X).toPrecausality = NoGluing.galileoOn X := rfl; the new one asks no local connectedness"
+  },
+  {
+   "old": "Causal.galileoOn",
+   "new": "Causal.NoGluing.galileoPoint",
+   "module": "NoGluing/Galileo",
+   "relation": "example : galileoOn X = NoGluing.galileoPoint X := rfl for X with at most one point: the causality"
+  },
+  {
+   "old": "Causal.galileo",
+   "new": "Causal.NoGluing.galileo",
+   "module": "NoGluing/Galileo",
+   "relation": "example : (galileo n).toPrecausality = NoGluing.galileo n := rfl"
+  },
+  {
+   "old": "Causal.galileoOn_isCausal",
+   "new": "Causal.NoGluing.galileoOn_isCausal",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileoOn_le",
+   "new": "Causal.NoGluing.galileoOn_le",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileoOn_not_convex_basis",
+   "new": "Causal.NoGluing.galileoOn_not_convex_basis",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileoOn_not_stronglyCausal",
+   "new": "Causal.NoGluing.galileoOn_not_stronglyCausal",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileoOn_lt",
+   "new": "Causal.NoGluing.galileoOn_lt",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileoOn_slab_subset",
+   "new": "Causal.NoGluing.galileoOn_slab_subset",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileoOn_diamond_top",
+   "new": "Causal.NoGluing.galileoOn_diamond_top",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileo_not_stronglyCausal",
+   "new": "Causal.NoGluing.galileo_not_stronglyCausal",
+   "module": "NoGluing/Galileo",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.galileoOn_stronglyCausal_of_subsingleton",
+   "new": "Causal.NoGluing.galileoOn_stronglyCausal_of_subsingleton",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileoOn_le_fst",
+   "new": "Causal.NoGluing.galileoOn_le_fst",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileo_zero_stronglyCausal",
+   "new": "Causal.NoGluing.galileo_zero_stronglyCausal",
+   "module": "NoGluing/Galileo",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.mem_Zminus",
+   "new": "Causal.NoGluing.PuncturedPlane.mem_Zminus",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.pushUp",
+   "new": "Causal.NoGluing.PuncturedPlane.pushUp",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.isOpen_lt",
+   "new": "Causal.NoGluing.PuncturedPlane.isOpen_lt",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.Kminus_xm_subset",
+   "new": "Causal.NoGluing.PuncturedPlane.Kminus_xm_subset",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.isCausal",
+   "new": "Causal.NoGluing.PuncturedPlane.isCausal",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.mem_Zplus",
+   "new": "Causal.NoGluing.PuncturedPlane.mem_Zplus",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.le_top_iff",
+   "new": "Causal.NoGluing.PuncturedPlane.le_top_iff",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.not_le_xm_xp",
+   "new": "Causal.NoGluing.PuncturedPlane.not_le_xm_xp",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.Kplus_xp_subset",
+   "new": "Causal.NoGluing.PuncturedPlane.Kplus_xp_subset",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.lt_top_iff",
+   "new": "Causal.NoGluing.PuncturedPlane.lt_top_iff",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.hypothesis_b_plus",
+   "new": "Causal.NoGluing.PuncturedPlane.hypothesis_b_plus",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.PuncturedPlane.hypothesis_b_minus",
+   "new": "Causal.NoGluing.PuncturedPlane.hypothesis_b_minus",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.hypothesis_a_needed",
+   "new": "Causal.NoGluing.hypothesis_a_needed",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.Causality.topEnlarge_agree",
+   "new": "Causal.Precausality.topEnlarge_agree",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.GX_maximal_not_unique",
+   "new": "Causal.NoGluing.GX_maximal_not_unique",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.GX_maximal_not_unique",
+   "new": "Causal.NoGluing.GX_maximal_twoLines",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "the gluing half, on Causality (with Glues and uniqueness added)"
+  },
+  {
+   "old": "Causal.arcCausality_not_chronalNeighbours",
+   "new": "Causal.NoGluing.arcPrecausality_not_chronalNeighbours",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_not_chronalNeighbours",
+   "new": "Causal.NoGluing.arcCausality_not_chronalNeighbours",
+   "module": "NoGluing/Arcs",
+   "relation": "the old statement for continuous arcs, on the kept causality (hγ is a new explicit argument); any arcs: the arcPrecausality_ row"
+  },
+  {
+   "old": "Causal.ArcCoherent.le_iff",
+   "new": "Causal.NoGluing.ArcCoherent.le_iff",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.ArcCoherent.causallyCompact",
+   "new": "Causal.NoGluing.ArcCoherent.causallyCompact",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_absolutelyMinimal",
+   "new": "Causal.NoGluing.arcPrecausality_absolutelyMinimal",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_absolutelyMinimal",
+   "new": "Causal.NoGluing.arcCausality_absolutelyMinimal",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_le_arc",
+   "new": "Causal.NoGluing.arcPrecausality_le_arc",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_le_arc",
+   "new": "Causal.NoGluing.arcCausality_le_arc",
+   "module": "NoGluing/Arcs",
+   "relation": "the old statement for continuous arcs, on the kept causality (hγ is a new explicit argument); any arcs: the arcPrecausality_ row"
+  },
+  {
+   "old": "Causal.ArcCoherent.le_top_iff",
+   "new": "Causal.NoGluing.ArcCoherent.le_top_iff",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcStep.le",
+   "new": "Causal.NoGluing.arcStep.le",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.ArcCoherent.mem_diamond",
+   "new": "Causal.NoGluing.ArcCoherent.mem_diamond",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.ArcCoherent.isCausal",
+   "new": "Causal.NoGluing.ArcCoherent.isCausal",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_pushUp",
+   "new": "Causal.NoGluing.arcPrecausality_pushUp",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_pushUp",
+   "new": "Causal.NoGluing.arcCausality_pushUp",
+   "module": "NoGluing/Arcs",
+   "relation": "the old statement for continuous arcs, on the kept causality (hγ is a new explicit argument); any arcs: the arcPrecausality_ row"
+  },
+  {
+   "old": "Causal.ArcCoherent.diamond_eq_image",
+   "new": "Causal.NoGluing.ArcCoherent.diamond_eq_image",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.ArcCoherent.hasTimeFunction",
+   "new": "Causal.NoGluing.ArcCoherent.hasTimeFunction",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.ArcCoherent.causallyConvexIn",
+   "new": "Causal.NoGluing.ArcCoherent.causallyConvexIn",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_causallyArcConnected",
+   "new": "Causal.NoGluing.arcPrecausality_causallyArcConnected",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_causallyArcConnected",
+   "new": "Causal.NoGluing.arcCausality_causallyArcConnected",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_le",
+   "new": "Causal.NoGluing.arcPrecausality_le",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_le",
+   "new": "Causal.NoGluing.arcCausality_le",
+   "module": "NoGluing/Arcs",
+   "relation": "the old statement for continuous arcs, on the kept causality (hγ is a new explicit argument); any arcs: the arcPrecausality_ row"
+  },
+  {
+   "old": "Causal.arcCausality_not_lt",
+   "new": "Causal.NoGluing.arcPrecausality_not_lt",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_not_lt",
+   "new": "Causal.NoGluing.arcCausality_not_lt",
+   "module": "NoGluing/Arcs",
+   "relation": "the old statement for continuous arcs, on the kept causality (hγ is a new explicit argument); any arcs: the arcPrecausality_ row"
+  },
+  {
+   "old": "Causal.arcCausality_absolutelyMinimalOn",
+   "new": "Causal.NoGluing.arcPrecausality_absolutelyMinimalOn",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_absolutelyMinimalOn",
+   "new": "Causal.NoGluing.arcCausality_absolutelyMinimalOn",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcStep.exists_causalCurveOn",
+   "new": "Causal.NoGluing.arcStep.exists_causalCurveOn",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.ArcCoherent.globallyHyperbolic",
+   "new": "Causal.NoGluing.ArcCoherent.globallyHyperbolic",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_causallyArcConnectedOn",
+   "new": "Causal.NoGluing.arcPrecausality_causallyArcConnectedOn",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.arcCausality_causallyArcConnectedOn",
+   "new": "Causal.NoGluing.arcCausality_causallyArcConnectedOn",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.SFATransfer.topTotal_le_iff",
+   "new": "Causal.NoGluing.SFATransfer.topTotal_le_iff",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.SFATransfer.topTotal_mem_Zminus",
+   "new": "Causal.NoGluing.SFATransfer.topTotal_mem_Zminus",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.SFATransfer.chartIso_topTotal",
+   "new": "Causal.NoGluing.SFATransfer.chartIso_topTotal",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.SFATransfer.topTotal_lt_iff",
+   "new": "Causal.NoGluing.SFATransfer.topTotal_lt_iff",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.GluingModels.topTotal_not_absolutelyMinimal",
+   "new": "Causal.NoGluing.GluingModels.topTotal_not_absolutelyMinimal",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.GluingModels.topEnlarge_not_absolutelyMinimal",
+   "new": "Causal.NoGluing.GluingModels.topEnlarge_not_absolutelyMinimal",
+   "module": "NoGluing/TopEnlarge",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.GluingModels.galileoOn_point_hereditary",
+   "new": "Causal.NoGluing.GluingModels.galileoOn_point_hereditary",
+   "module": "NoGluing/Galileo",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.GluingModels.galileo_zero_hereditary",
+   "new": "Causal.NoGluing.GluingModels.galileo_zero_hereditary",
+   "module": "NoGluing/Galileo",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.puncturedPlane_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.puncturedPlane_not_minimal",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.arcCausality_jumpArc_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.arcPrecausality_jumpArc_not_minimal",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.galileo_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.galileo_not_minimal",
+   "module": "NoGluing/Galileo",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.puncturedPlane_not_hereditary",
+   "new": "Causal.NoGluing.GluingModels.puncturedPlane_not_hereditary",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.galileoOn_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.galileoOn_not_minimal",
+   "module": "NoGluing/Galileo",
+   "relation": "restated with a weaker hypothesis (f (g s) = s on [0, 2]); the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.GluingModels.galileo_not_hereditary",
+   "new": "Causal.NoGluing.GluingModels.galileo_not_hereditary",
+   "module": "NoGluing/Galileo",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.galileoOn_real_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.galileoOn_real_not_minimal",
+   "module": "NoGluing/Galileo",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.SFALocalE0.e0_topTotal_separates",
+   "new": "Causal.NoGluing.SFALocalE0.e0_topTotal_separates",
+   "module": "NoGluing/TopEnlargeE0",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.puncturedPlane_not_absolutelyMinimal",
+   "new": "Causal.NoGluing.puncturedPlane_not_absolutelyMinimal",
+   "module": "NoGluing/PuncturedPlane",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.ArcCoherent.causallyConvexIn_on",
+   "new": "Causal.NoGluing.ArcCoherent.causallyConvexIn_on",
+   "module": "NoGluing/Arcs",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.ArcCoherent.mem_diamond_on",
+   "new": "Causal.NoGluing.ArcCoherent.mem_diamond_on",
+   "module": "NoGluing/Arcs",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.exists_galileo_lt_not_galileoCurve_lt",
+   "new": "Causal.NoGluing.exists_galileo_lt_not_galileoCurve_lt",
+   "module": "NoGluing/GalileoCurveForm",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.galileoCurve_le_imp_galileo",
+   "new": "Causal.NoGluing.galileoCurve_le_imp_galileo",
+   "module": "NoGluing/GalileoCurveForm",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.galileoCurve_lt_iff_transGen_convex",
+   "new": "Causal.NoGluing.galileoCurve_lt_iff_transGen_convex",
+   "module": "NoGluing/GalileoCurveForm",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.galileoCurve_ne_galileo",
+   "new": "Causal.NoGluing.galileoCurve_ne_galileo",
+   "module": "NoGluing/GalileoCurveForm",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  },
+  {
+   "old": "Causal.galileoCurve_lt_imp_galileo",
+   "new": "Causal.NoGluing.galileoCurve_lt_imp_galileo",
+   "module": "NoGluing/GalileoCurveForm",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.galileoCurve_lt_iff_galileo_of_convex",
+   "new": "Causal.NoGluing.galileoCurve_lt_iff_galileo_of_convex",
+   "module": "NoGluing/GalileoCurveForm",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.galileoCurve_le_iff_galileo_of_convex",
+   "new": "Causal.NoGluing.galileoCurve_le_iff_galileo_of_convex",
+   "module": "NoGluing/GalileoCurveForm",
+   "relation": "same statement up to the bridges, by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.twoLines_dec25_not_unique",
+   "new": "Causal.NoGluing.twoLines_dec25_not_unique",
+   "module": "NoGluing/TopEnlargeMassADEC25",
+   "relation": "restated; the old statement is proved from it in NoGluing/AgreementConstructions"
+  }
+ ],
+ "notes": "Graduate TopEnlarge, PuncturedPlane, Arcs and Galileo first, then TopEnlargeE0, TopEnlargeMassADEC25 and GalileoCurveForm; the last three and AgreementConstructions import CausalScaffold.NoGluing.*, to be rewritten Causal.NoGluing.*. check.lean filters modules by the prefix CausalScaffold.NoGluing and lists the expected layer exceptions. The part is several modules rather than one NoGluing/Constructions, as the dispatch asks. No new predicate is needed by the arcs or Galileo beyond Basic, Curves, Measures and Restriction.",
+ "audit_round_1": "findings 1–4 applied"
+}

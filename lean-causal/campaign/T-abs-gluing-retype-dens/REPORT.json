@@ -1,0 +1,613 @@
+{
+ "package": "lean-causal",
+ "target": "T-abs-gluing-retype-dens",
+ "files": [
+  "Causal/NoGluing/DensPredicates.lean",
+  "Causal/NoGluing/Dens.lean",
+  "Causal/NoGluing/DensSeparates.lean",
+  "scaffold/CausalScaffold/NoGluing/AgreementDens.lean",
+  "Causal/GluedArcs.lean",
+  "Causal/GluedPgcd.lean",
+  "Causal/LongRayPgcd.lean",
+  "Causal/PuncturedChronology.lean"
+ ],
+ "builds": true,
+ "build_command": "cd lean-causal && taskset -c 0-11 lake build Causal.NoGluing.DensPredicates Causal.NoGluing.Dens Causal.NoGluing.DensSeparates CausalScaffold.NoGluing.AgreementDens Causal.GluedArcs Causal.GluedPgcd Causal.LongRayPgcd Causal.PuncturedChronology",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound over the 415 constants of the seven modules (check.lean, 3)",
+ "dependence_check": "no constant of the seven modules (AgreementDens excluded) reaches one of the four old causalities, transitively (check.lean, 2: 1245 library constants reached). LongRayPgcd names Causal.CauchyPgcdAbstract, which stays (step3_keep).",
+ "layer_check": "no import of a model module (Causal.Minkowski, Static, Flat, Model, Port, SingularFlat, PlainnessModels, Remarks), transitively, for any of the eight modules",
+ "objects": [
+  {
+   "old": "Causal.DensWitness.densCausality",
+   "new": "Causal.NoGluing.DensWitness.densCausality",
+   "open_chronology": "Causal.NoGluing.DensWitness.densCausality_openChronology",
+   "not_glues": "Causal.NoGluing.DensWitness.densCausality_not_glues",
+   "equality": "rfl, in NoGluing/AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality",
+   "new": "Causal.NoGluing.DensWitness.bigCausality",
+   "open_chronology": "Causal.NoGluing.DensWitness.bigCausality_openChronology",
+   "not_glues": "Causal.NoGluing.DensWitness.bigCausality_not_glues",
+   "equality": "rfl, in NoGluing/AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.wideCausality",
+   "new": "Causal.NoGluing.DensWitness.wideCausality",
+   "open_chronology": "Causal.NoGluing.DensWitness.wideCausality_openChronology",
+   "not_glues": "Causal.NoGluing.DensWitness.wideCausality_not_glues",
+   "equality": "rfl, in NoGluing/AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.far2Causality",
+   "new": "Causal.NoGluing.DensWitness.far2Causality",
+   "open_chronology": "Causal.NoGluing.DensWitness.far2Causality_openChronology",
+   "not_glues": "Causal.NoGluing.DensWitness.far2Causality_not_glues",
+   "equality": "rfl, in NoGluing/AgreementDens"
+  }
+ ],
+ "predicates_copied": {
+  "NoGluing/DensPredicates": [
+   "IsCauchyEmbedding (structure)",
+   "IsRigid",
+   "CommonSubExtension (structure, with the extra field openChronology) and its IsMorphism, Equivalent, IsMaximal, base",
+   "IsCommonDevelopment (structure)",
+   "maxCommonDevelopment",
+   "IsEMorphismOn.imageOpens (a definition Curves lacks)",
+   "CauchyPgcdOpenChronology (new, not a copy)"
+  ],
+  "note": "At the time of writing no name of these is declared by the files of the two sibling closers."
+ },
+ "labels": [
+  {
+   "label": "prop:Cauchy_pgcd",
+   "tex_lines": [
+    1945,
+    1949
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.cauchyPgcd_of_glues_of_isInjRigid",
+    "Causal.cauchyPgcd_of_glues",
+    "Causal.exists_greatest_commonSubExtension",
+    "Causal.not_cauchyPgcdAbstract_of_glues",
+    "Causal.cauchyPgcdAbstract_counterexample_of_glues",
+    "Causal.not_cauchyPgcdAbstract_univ",
+    "Causal.NoGluing.not_cauchyPgcdAbstract",
+    "Causal.NoGluing.cauchyPgcdAbstract_counterexample_symm"
+   ],
+   "hypotheses": [
+    {
+     "paper": "singular flat spacetimes, 𝕄≥0-morphisms",
+     "here": "abstract reading",
+     "note": "any causality, abstract morphisms IsEMorphism, rigidity as the hypothesis IsInjRigid (IsRigid on injective morphisms); not the paper's setting (DEC-60), whose anchor stays Causal.CBG.ett_cauchy_pgcd"
+    },
+    {
+     "paper": "second countable Hausdorff (ETT.tex:255)",
+     "here": "carried on M₁ and M₂",
+     "note": "CauchyPgcdAbstract omits second countability, and it is then false"
+    },
+    {
+     "paper": "causalities glue (DEC-167)",
+     "here": "C₁.Glues only"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "see findings 1 to 4"
+   ],
+   "questions": []
+  }
+ ],
+ "gluing_answer": {
+  "question": "CauchyPgcdAbstract for causalities that glue on every open set: open, false, or provable?",
+  "answer": "Settled, both ways, in Lean. (a) As formalized it is FALSE for causalities that glue, in every universe (Causal.not_cauchyPgcdAbstract_of_glues), because it does not ask second countability. (b) With M₁ and M₂ second countable, which ETT asks of every topological spacetime (ETT.tex:255), it is a THEOREM (Causal.cauchyPgcd_of_glues); only C₁ need glue, rigidity is asked of injective morphisms only (Causal.cauchyPgcd_of_glues_of_isInjRigid), and the equivalence holds in both directions.",
+  "witness_of_a": "M₀ a point; M₁ = M₂ = (closed long ray × ℚ) ⊔ {⋆}; x ≤_U y iff the segment of one ray lies in U; no chronology. Causal curves are bounded in the long ray, so none in a ray is inextensible and {⋆} is a Cauchy surface; no non-empty connected open set meets ray × ℚ, so IsRigid holds. The sub-extensions (id, id) and (id, reflection of ℚ) are maximal, and no reading of 'equivalent' relates them, the generated one included.",
+  "proof_of_b": "New step: on a T2 second countable space, a globally hyperbolic open set on which the precausality is absolutely minimal realises each p ≤_W q by a causal curve (Precausality.GloballyHyperbolicOn.exists_causalCurveOn): a maximal chain of the compact diamond is dense by gluing and complete by compactness, hence an arc, and gluing localises its relations. This replaces the causal arc-connectedness of the library's convexity lemmas. The rest is the paper's proof, with the injectivity of the glued map argued.",
+  "limit": "Rigidity cannot be dropped (timelikeLine_not_isInjRigid, from Causal.CBG.causal_pgcd_not_unique), and no rich instance of it is in the library: only the point space (pointSpace_cauchyPgcd_of_glues). For the paper's proposition the theorem cannot serve as it stands: causal rigidity of the E₀-manifolds is not known, and causal morphisms include homotheties, which are no 𝕄≥0-morphisms (DEC-60). The convexity and injectivity steps can serve."
+ },
+ "findings": [
+  "prop:Cauchy_pgcd, 1. The row's fourth paper_finding ('abstract reading') is to be re-read: its witnesses do not glue, so they are no causalities (DEC-167). Settled: absolute minimality of C₁ on every open set suffices when M₁ and M₂ are second countable (cauchyPgcd_of_glues), and when second countability is not asked uniqueness fails in every reading of 'equivalent', the generated one included, even for causalities that glue (cauchyPgcdAbstract_counterexample_of_glues). Not settled: the generated reading for second countable precausalities that do not glue.",
+  "prop:Cauchy_pgcd, 2 (ETT.tex:1953-1960, φ is not shown injective). An argument in the abstract setting, usable in the text: for (M, φ_M), (M', φ_M') in ℰ with φ_M, φ_M' injective, the open set φ_M(M) ∩ φ_M'(M') of M₂ is connected by lem:C_ext_connexe, and the inverses agree on a subset which is open, closed and contains i₂(M₀); so they agree (PgcdCandidate.eq_of_map_eq). It uses no time function. It needs ℰ restricted to injective φ_M, which a common sub-extension provides (l.1963-1964).",
+  "prop:Cauchy_pgcd, 3 (ETT.tex:1960-1961, (∧, φ) ∈ ℰ is not argued). Two things are owed for the inclusion of i₁(M₀) in the union to be a Cauchy embedding, and both are proved in the abstract setting. i₁(Σ) is a Cauchy surface of the union (Causality.isCauchySurfaceOn_iSup_of_secondCountable). The union is globally hyperbolic, for it is causally convex, by curves which gluing supplies (Causality.causallyConvexIn_of_isCauchySurfaceOn_of_glues), with no causal arc-connectedness.",
+  "prop:Cauchy_pgcd, 4. The proof gives a greatest common sub-extension, with a unique morphism from each other one (exists_greatest_commonSubExtension), in the abstract setting as over the geometry.",
+  "ERS Theorem 4.64: the restated theorem on the density precausality is no instance of the …_noArc forms, which are about causalities. A causality that glues takes its place: Causal.puncturedChronology_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc, by ErsNoArcWitness.conclusions. At step 3 the docstring at Causal/Ers464WithoutArc.lean:103-105 and the ers-predictability binder note cite it instead.",
+  "T-abs-minimal-not-arc-connected (planned): two of its three pairs are settled, by the auditor's witness (Causal.puncturedChronology_separates). Under gluing, on ℝ, globally_hyperbolic, causally_compact and [globally_hyperbolic, tarentin] do not imply causally_arc_connected: they are [[fails]] for T-lad-gluing-reading, not [[open]]. The chronal half fails. The causal half cannot: under gluing, on a T2 second countable space, global hyperbolicity gives it on M and, with strong causality, on every open set (Precausality.GloballyHyperbolic.exists_causalCurveOn_of_stronglyCausal). Still open: causally_plain → causally_arc_connected, since the witness is not causally plain.",
+  "T-abs-cauchy-inclusion-convex (planned) is answered yes on T2 second countable spaces, also in the relative form its value names: AbsolutelyMinimalOn B in place of CausallyArcConnectedOn B in IsCauchyInclusion.causallyConvexIn_of_glues, Causality.causallyConvexIn_of_isCauchySurfaceOn_of_glues, isCauchyInclusion_iSup_of_glues and isCauchyInclusion_sSup_of_glues, the four ETT names of Sbierski Thm 3.4's binder row (mghdthm:ExMCGHD) which ask it, and IsCauchyInclusion.inf_causallyConvexIn_of_glues, IsCauchyEmbedding.inf_causallyConvexIn_of_glues for the intersection. The row's other names (Causal.CBG.exists_mcghd, …) are over a CBG geometry, whose field causallyArcConnected is not touched.",
+  "longCausality is globally hyperbolic and glues, on a Hausdorff space which is not second countable, and its curves do not extend (longCausality_not_curvesExtend): the second countability of Causality.curvesExtend_of_t1_secondCountable cannot be replaced by global hyperbolicity and gluing.",
+  "Coverage: check.lean closes the list under use (level 2 found IsMid.isCauchySurface_zero and IsMid.globallyHyperbolic, whose types name no object). The four IsMid recursors (mk, rec, recOn, casesOn) are not in the table; compiler auxiliaries neither.",
+  "puncturedChronology_separates decides the 22 causality-sort nodes. Hold (15): globally_hyperbolic, causally_compact, is_causal, tarentin, strongly_causal, strongly_causal_open, locally_strongly_causal, time_function, curves_extend, absolutely_minimal, causally_open, causally_open_future, locally_causally_open, locally_causally_open_future, future_one_connected. Fail (7): causally_arc_connected, causally_plain, push_up, locally_push_up, chronal_neighbours, has_chronal_neighbour, strongly_tarentin_future."
+ ],
+ "questions": [],
+ "not_done": [
+  "causally_plain → causally_arc_connected under gluing: no witness, no proof.",
+  "Whether cauchyPgcd_of_glues needs both M₁ and M₂ second countable: the witness drops both.",
+  "A rich instance of IsInjRigid with the other hypotheses."
+ ],
+ "step3_keep": [
+  "Causal.CauchyPgcdAbstract (a statement about causalities, which then glue; refuted by Causal.not_cauchyPgcdAbstract_univ)",
+  "Causal.DensWitness.dens and its lemmas (volume_inter_Ioc_ne_top, dens_nonneg, dens_le, dens_mono, dens_add, dens_of_subset, le_dens_of_subset, dens_le_of_subset_union)",
+  "Causal.DensWitness.isOpen_densLt_right, isOpen_densLt_left, isOpen_dens4Lt_right, isOpen_dens4Lt_left",
+  "Causal.DensWitness.eqOn_of_local_midpoint, gapSet, small_of_le_Ioo",
+  "Causal.DensWitness.causalCurveOn_iff_timelike, causalCurveIn_iff_timelike, inextensible_iff_timelike, isCauchySurfaceOn_iff_timelike (used by Causal.ErsNoArcWitness.data)",
+  "Causal.DensWitness.chronalNeighbours_of_timelike, chronalCurveOn_iff_timelike, futureOneConnectedOn_of_timelike (no other user; general lemmas on causalities of ℝ)",
+  "Causal.ErsNoArcWitness.* but the theorem on densCausality"
+ ],
+ "step3_delete": [
+  "the four old causalities and every row of the table with a new name under Causal.NoGluing, Causal.DensWitness.IsMid and not_absolutelyMinimalOn_of_le_gapSet included (they collide with the restated ones once NoGluing is dropped; no other stripped name collides)",
+  "NoGluing/AgreementDens.lean"
+ ],
+ "citations_to_repoint": [
+  "programme/ladder.toml, the two [[fails]] with witness Causal.densCausality_separates: the name survives, about a precausality; they leave the causality sort in T-lad-gluing-reading. The comments that name the density causality are found by grep 'densCausality'.",
+  "papers/ett/certificate/curation.toml, prop:Cauchy_pgcd (l.1073-1081): decls, extra_lean_files, notes and the fourth paper_finding; add Causal.cauchyPgcd_of_glues, exists_greatest_commonSubExtension, not_cauchyPgcdAbstract_of_glues and cauchyPgcdAbstract_counterexample_of_glues. /atlas-team's row.",
+  "papers/ett/certificate/restatements.toml, prop:Cauchy_pgcd (l.341-345): the six refutations are of precausalities, not of the paper's statement.",
+  "Docstrings: Causal/SubExtension.lean:21, 60 and 469; Causal/Ers464WithoutArc.lean:103; Causal/CBG/CausalConvex.lean:100 ('open for absolutely minimal ones'), Causal/CExtConnexeSecondCountable.lean SCOPE ('open under DEC-167's reading'); scaffold/CausalScaffold/SubExtension.lean:8, 118. Causal/Ladder/DualTest.lean's three comments are emitted.",
+  "Names to settle at step 3, in the commit which drops NoGluing: Causal.not_cauchyPgcdAbstract → Causal.Precausality.not_cauchyPgcdOpenChronology, and Causal.cauchyPgcdAbstract_counterexample_symm → Causal.Precausality.cauchyPgcdOpenChronology_counterexample_symm. Their statements are about precausalities, and the refutations of Causal.CauchyPgcdAbstract are not_cauchyPgcdAbstract_univ and cauchyPgcdAbstract_counterexample_of_glues. The citations of the ett row (curation.toml) and of restatements.toml are edited in the same commit."
+ ],
+ "table": [
+  {
+   "old": "Causal.DensWitness.densCausality",
+   "new": "Causal.NoGluing.DensWitness.densCausality",
+   "module": "NoGluing/Dens",
+   "relation": "example : Causal.DensWitness.densCausality.toPrecausality = NoGluing.DensWitness.densCausality := rfl"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality",
+   "new": "Causal.NoGluing.DensWitness.bigCausality",
+   "module": "NoGluing/Dens",
+   "relation": "example : Causal.DensWitness.bigCausality.toPrecausality = NoGluing.DensWitness.bigCausality := rfl"
+  },
+  {
+   "old": "Causal.DensWitness.wideCausality",
+   "new": "Causal.NoGluing.DensWitness.wideCausality",
+   "module": "NoGluing/Dens",
+   "relation": "example : Causal.DensWitness.wideCausality.toPrecausality = NoGluing.DensWitness.wideCausality := rfl"
+  },
+  {
+   "old": "Causal.DensWitness.far2Causality",
+   "new": "Causal.NoGluing.DensWitness.far2Causality",
+   "module": "NoGluing/Dens",
+   "relation": "example : Causal.DensWitness.far2Causality.toPrecausality = NoGluing.DensWitness.far2Causality := rfl"
+  },
+  {
+   "old": "Causal.CauchyPgcdAbstract",
+   "new": "Causal.Precausality.CauchyPgcdOpenChronology",
+   "module": "NoGluing/DensPredicates",
+   "relation": "a statement of its own, over precausalities with OpenChronology; equivalent to the old one today (AgreementDens). The old definition stays: see step3_keep"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid",
+   "new": "Causal.NoGluing.DensWitness.IsMid",
+   "module": "NoGluing/Dens",
+   "relation": "structure; the field openChronology is added (the original has it inside Causality); equivalent, AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_le_le",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_le_le",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.midSub",
+   "new": "Causal.NoGluing.DensWitness.midSub",
+   "module": "NoGluing/Dens",
+   "relation": "definition; toPre of the old one is the new one by rfl (AgreementDens)"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.lt_small",
+   "new": "Causal.NoGluing.DensWitness.IsMid.lt_small",
+   "module": "NoGluing/Dens",
+   "relation": "field of IsMid; see IsMid"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_lt",
+   "new": "Causal.NoGluing.DensWitness.densCausality_lt",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_le_gapSet",
+   "new": "Causal.NoGluing.DensWitness.densCausality_le_gapSet",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.not_bigSub_equivalent_base",
+   "new": "Causal.NoGluing.DensWitness.not_bigSub_equivalent_base",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_lt_iff_of_small",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_lt_iff_of_small",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_le",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_le",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_le_of_timelike",
+   "new": "Causal.NoGluing.DensWitness.densCausality_le_of_timelike",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_le_top",
+   "new": "Causal.NoGluing.DensWitness.densCausality_le_top",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_le",
+   "new": "Causal.NoGluing.DensWitness.densCausality_le",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_globallyHyperbolic",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_globallyHyperbolic",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.wideCausality_isMid",
+   "new": "Causal.NoGluing.DensWitness.wideCausality_isMid",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_globallyHyperbolic",
+   "new": "Causal.NoGluing.DensWitness.densCausality_globallyHyperbolic",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.isEMorphism_big",
+   "new": "Causal.NoGluing.DensWitness.IsMid.isEMorphism_big",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.le_of_dens",
+   "new": "Causal.NoGluing.DensWitness.IsMid.le_of_dens",
+   "module": "NoGluing/Dens",
+   "relation": "field of IsMid; see IsMid"
+  },
+  {
+   "old": "Causal.DensWitness.bigSub",
+   "new": "Causal.NoGluing.DensWitness.bigSub",
+   "module": "NoGluing/Dens",
+   "relation": "definition; toPre of the old one is the new one by rfl (AgreementDens)"
+  },
+  {
+   "old": "Causal.DensWitness.base_equivalent_bigSub",
+   "new": "Causal.NoGluing.DensWitness.base_equivalent_bigSub",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.not_isMorphism_far2_wide",
+   "new": "Causal.NoGluing.DensWitness.not_isMorphism_far2_wide",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.lt_big",
+   "new": "Causal.NoGluing.DensWitness.IsMid.lt_big",
+   "module": "NoGluing/Dens",
+   "relation": "field of IsMid; see IsMid"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_le_iff_of_small",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_le_iff_of_small",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_le_top",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_le_top",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.le_top_iff",
+   "new": "Causal.NoGluing.DensWitness.IsMid.le_top_iff",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.not_cauchyPgcdAbstract",
+   "new": "Causal.NoGluing.not_cauchyPgcdAbstract",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.isCauchyEmbedding_dens",
+   "new": "Causal.NoGluing.DensWitness.IsMid.isCauchyEmbedding_dens",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.le_big",
+   "new": "Causal.NoGluing.DensWitness.IsMid.le_big",
+   "module": "NoGluing/Dens",
+   "relation": "field of IsMid; see IsMid"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.isEMorphism_dens",
+   "new": "Causal.NoGluing.DensWitness.IsMid.isEMorphism_dens",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.bigSub_isMaximal",
+   "new": "Causal.NoGluing.DensWitness.bigSub_isMaximal",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_lt",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_lt",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.isCauchyEmbedding_dens_big",
+   "new": "Causal.NoGluing.DensWitness.isCauchyEmbedding_dens_big",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.le_small",
+   "new": "Causal.NoGluing.DensWitness.IsMid.le_small",
+   "module": "NoGluing/Dens",
+   "relation": "field of IsMid; see IsMid"
+  },
+  {
+   "old": "Causal.cauchyPgcdAbstract_counterexample_symm",
+   "new": "Causal.NoGluing.cauchyPgcdAbstract_counterexample_symm",
+   "module": "NoGluing/Dens",
+   "relation": "the two OpenChronology added as first conjuncts; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.isCauchyEmbedding_big_big",
+   "new": "Causal.NoGluing.DensWitness.isCauchyEmbedding_big_big",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_isRigid",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_isRigid",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_isCauchySurface_zero",
+   "new": "Causal.NoGluing.DensWitness.densCausality_isCauchySurface_zero",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.not_absolutelyMinimalOn_witness",
+   "new": "Causal.NoGluing.DensWitness.not_absolutelyMinimalOn_witness",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.midSub_isMaximal",
+   "new": "Causal.NoGluing.DensWitness.midSub_isMaximal",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.key_ineq",
+   "new": "Causal.NoGluing.DensWitness.key_ineq",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.lt_of_dens",
+   "new": "Causal.NoGluing.DensWitness.IsMid.lt_of_dens",
+   "module": "NoGluing/Dens",
+   "relation": "field of IsMid; see IsMid"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.isCauchySurface_zero",
+   "new": "Causal.NoGluing.DensWitness.IsMid.isCauchySurface_zero",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.not_isMorphism_wide_far2",
+   "new": "Causal.NoGluing.DensWitness.not_isMorphism_wide_far2",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_le_of_timelike",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_le_of_timelike",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.globallyHyperbolic",
+   "new": "Causal.NoGluing.DensWitness.IsMid.globallyHyperbolic",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.IsMid.isCauchyEmbedding_big",
+   "new": "Causal.NoGluing.DensWitness.IsMid.isCauchyEmbedding_big",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.isEMorphism_dens_big",
+   "new": "Causal.NoGluing.DensWitness.isEMorphism_dens_big",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.bigCausality_isCauchySurface_zero",
+   "new": "Causal.NoGluing.DensWitness.bigCausality_isCauchySurface_zero",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.isEMorphism_id_of_isMorphism",
+   "new": "Causal.NoGluing.DensWitness.isEMorphism_id_of_isMorphism",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.local_midpoint",
+   "new": "Causal.NoGluing.DensWitness.local_midpoint",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.far2Causality_isMid",
+   "new": "Causal.NoGluing.DensWitness.far2Causality_isMid",
+   "module": "NoGluing/Dens",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.GluingModels.wideCausality_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.wideCausality_not_minimal",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.far2Causality_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.far2Causality_not_minimal",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.bigCausality_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.bigCausality_not_minimal",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.GluingModels.densCausality_not_minimal",
+   "new": "Causal.NoGluing.GluingModels.densCausality_not_minimal",
+   "module": "NoGluing/Dens",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc",
+   "new": "Causal.NoGluing.densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc",
+   "module": "NoGluing/DensSeparates",
+   "relation": "restated on precausalities; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.densCausality_separates",
+   "new": "Causal.NoGluing.densCausality_separates",
+   "module": "NoGluing/DensSeparates",
+   "relation": "OpenChronology added as first conjunct; the old statement is proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_pushUp",
+   "new": "Causal.NoGluing.DensWitness.densCausality_pushUp",
+   "module": "NoGluing/DensSeparates",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.densCausality_lt_of_timelike",
+   "new": "Causal.NoGluing.DensWitness.densCausality_lt_of_timelike",
+   "module": "NoGluing/DensSeparates",
+   "relation": "same statement: the types agree by definitional equality (check.lean)"
+  },
+  {
+   "old": "Causal.DensWitness.causalCurveOn_iff_timelike",
+   "new": "Causal.Precausality.causalCurveOn_iff_timelike",
+   "module": "NoGluing/DensPredicates",
+   "relation": "names no old object: a lemma on every causality of ℝ, which stays; copied for precausalities, the old one proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.causalCurveIn_iff_timelike",
+   "new": "Causal.Precausality.causalCurveIn_iff_timelike",
+   "module": "NoGluing/DensPredicates",
+   "relation": "names no old object: a lemma on every causality of ℝ, which stays; copied for precausalities, the old one proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.inextensible_iff_timelike",
+   "new": "Causal.Precausality.inextensible_iff_timelike",
+   "module": "NoGluing/DensPredicates",
+   "relation": "names no old object: a lemma on every causality of ℝ, which stays; copied for precausalities, the old one proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.isCauchySurfaceOn_iff_timelike",
+   "new": "Causal.Precausality.isCauchySurfaceOn_iff_timelike",
+   "module": "NoGluing/DensPredicates",
+   "relation": "names no old object: a lemma on every causality of ℝ, which stays; copied for precausalities, the old one proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.chronalNeighbours_of_timelike",
+   "new": "Causal.Precausality.chronalNeighbours_of_timelike",
+   "module": "NoGluing/DensPredicates",
+   "relation": "names no old object: a lemma on every causality of ℝ, which stays; copied for precausalities, the old one proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.chronalCurveOn_iff_timelike",
+   "new": "Causal.Precausality.chronalCurveOn_iff_timelike",
+   "module": "NoGluing/DensPredicates",
+   "relation": "names no old object: a lemma on every causality of ℝ, which stays; copied for precausalities, the old one proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.futureOneConnectedOn_of_timelike",
+   "new": "Causal.Precausality.futureOneConnectedOn_of_timelike",
+   "module": "NoGluing/DensPredicates",
+   "relation": "names no old object: a lemma on every causality of ℝ, which stays; copied for precausalities, the old one proved from it in AgreementDens"
+  },
+  {
+   "old": "Causal.DensWitness.not_absolutelyMinimalOn_of_le_gapSet",
+   "new": "Causal.NoGluing.DensWitness.not_absolutelyMinimalOn_of_le_gapSet",
+   "module": "NoGluing/Dens",
+   "relation": "names no old object; restated on precausalities, agreement in AgreementDens; its hypothesis is false of causalities that glue, so the old one goes at step 3"
+  }
+ ],
+ "extra_decls": [
+  "Causal.Precausality.SaturatedChain and its lemmas",
+  "Causal.Precausality.le_of_diamond_subset",
+  "Causal.Precausality.GloballyHyperbolicOn.exists_causalCurveOn, .le_iff_exists_causalCurveOn",
+  "Causal.Precausality.GloballyHyperbolic.exists_causalCurveOn_of_stronglyCausal",
+  "Causal.Causality.GloballyHyperbolic.exists_causalCurveOn",
+  "Causal.IsCauchyEmbedding.inf_causallyConvexIn_of_glues",
+  "Causal.IsEMorphismOn.rel_of_glues (subsumes the causal content of Flat.LocalIso.rel_of_image and its two private copies in CBG)",
+  "Causal.IsEMorphismOn.inv_of_glues, .comp_mapsTo, .of_locally",
+  "Causal.isEMorphism_val_restrict, Causal.IsEMorphism.codRestrict",
+  "Causal.Precausality.PushUp.causallyOpen_of_chronalNeighbours, .causallyPlain_of_chronalNeighbours",
+  "Causal.LongWitness.LongRay (the closed long ray, a conditionally complete dense linear order with its order topology), longCausality",
+  "Causal.Causality.exists_causalCurveOn_of_glues, .GloballyHyperbolicOn.of_causallyConvexIn_of_glues, .causallyConvexIn_of_isCauchySurfaceOn_of_glues, .causallyConvexIn_of_glues",
+  "Causal.IsCauchyInclusion.causallyConvexIn_of_glues, .inf_causallyConvexIn_of_glues",
+  "Causal.isCauchyInclusion_iSup_of_glues, isCauchyInclusion_sSup_of_glues",
+  "Causal.IsInjRigid, IsRigid.isInjRigid, timelikeLine_not_isInjRigid",
+  "Causal.puncturedChronologyPre, puncturedChronology and their lemmas"
+ ],
+ "kb_proposals": [
+  "Under gluing, on a T2 second countable space, a globally hyperbolic open set realises its causal relation by curves (Precausality.GloballyHyperbolicOn.exists_causalCurveOn): do not ask causal arc-connectedness where only ≤_M is used.",
+  "The inverse of an injective abstract morphism into a causality that glues is a morphism, and being a morphism is local on a source that glues (IsEMorphismOn.inv_of_glues, of_locally): under gluing abstract morphisms have the fields isMor_inv and isMor_of_locally of CBG.Geometry.",
+  "A counterexample that drops second countability: a long ray makes every curve extensible, so any set is a Cauchy surface of that component; a factor ℚ makes IsRigid vacuous."
+ ],
+ "notes": "Graduation: DensPredicates, Dens, DensSeparates to Causal/NoGluing; GluedArcs, GluedPgcd, LongRayPgcd, PuncturedChronology to Causal/. AgreementDens stays in the scaffold until step 3. The prose cites modules as CausalScaffold.X, to be rewritten with the imports. check.lean filters on module names under CausalScaffold. New construction sites for step 3, each with its precausality and gluing proof first: longCausality (longPre_glues), pointCausality (pointPre_glues), puncturedChronology (puncturedChronologyPre_glues). uses_old.txt is the raw list of users of the old objects, closed under use.",
+ "round_2": {
+  "audit": "AUDIT-1.json (minor)",
+  "done": [
+   "1: Causal/PuncturedChronology.lean",
+   "2: DensGluedArcs, DensGluedPgcd, DensLongLine renamed GluedArcs, GluedPgcd, LongRayPgcd, outside NoGluing; declaration names unchanged",
+   "3: longPre, pointPre and their gluing proofs first, the causalities on them",
+   "4: IsInjRigid; cauchyPgcd_of_glues_of_isInjRigid is principal and cauchyPgcd_of_glues (IsRigid) its corollary; timelikeLine_not_isInjRigid shows in Lean that rigidity cannot be dropped",
+   "5: the relative forms close, the unions included",
+   "6: findings, the ERS item and the SCOPE of DensSeparates rewritten"
+  ],
+  "warnings_as_errors": "each of the eight files compiles with -DwarningAsError=true"
+ }
+}
