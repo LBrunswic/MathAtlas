@@ -103,6 +103,8 @@ not absolutely minimal, `timelikeLineTop_separates_lift`).
   comes from `causal_ladder`. The general form is witnessed off arc-connectedness by
   `rationalLine_strongCausalityLift_top`.
 * ETT layer: the imports reach no model module (`tools/ladder.py` `model_path`, kb/0247).
+* `symmRationalLine` is built on `symmRationalLinePre`, which glues (`symmRationalLinePre_glues`;
+  `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -509,9 +511,8 @@ theorem rationalLine_strongCausalityLift_top :
 
 /-! ### The printed form is false without curves realising `≤_N`, in either reading of gluing -/
 
-/-- **The symmetric rational line**: `x ≤_U y` iff `x = y ∈ U`, or `x`, `y` are rational and the
-segment between them lies in `U`; no chronology. -/
-def symmRationalLine : Causality ℝ where
+/-- The precausality of the symmetric rational line. -/
+def symmRationalLinePre : Precausality ℝ where
   le U x y := (x = y ∧ x ∈ U) ∨
     (x ∈ range ((↑) : ℚ → ℝ) ∧ y ∈ range ((↑) : ℚ → ℝ) ∧ uIcc x y ⊆ (U : Set ℝ))
   lt _ _ _ := False
@@ -530,9 +531,49 @@ def symmRationalLine : Causality ℝ where
   le_mono h _ _ h' := h'.elim (fun h' => Or.inl ⟨h'.1, h h'.2⟩)
     fun h' => Or.inr ⟨h'.1, h'.2.1, fun _ hz => h (h'.2.2 hz)⟩
   lt_mono _ _ _ h' := h'
+
+/-- **The symmetric rational line glues**: a chain of the rational line, or its reversal. -/
+theorem symmRationalLinePre_glues : symmRationalLinePre.Glues := by
+  intro W S hS V hVW x y
+  refine ⟨fun hxy => ?_, fun hxy => False.elim hxy⟩
+  -- a link of the rational line, either way round, is a link of the symmetric one
+  have hlink : ∀ a b, (∃ O ∈ S, rationalLinePre.le (V ⊓ O) a b) →
+      ∃ O ∈ S, symmRationalLinePre.le (V ⊓ O) a b := by
+    rintro a b ⟨O, hO, h⟩
+    refine ⟨O, hO, ?_⟩
+    rcases h with ⟨rfl, ha⟩ | ⟨hlt, ha, hb, hs⟩
+    · exact Or.inl ⟨rfl, ha⟩
+    · exact Or.inr ⟨ha, hb, by rwa [uIcc_of_le hlt.le]⟩
+  have hlink' : ∀ a b, Function.swap (fun a b => ∃ O ∈ S, rationalLinePre.le (V ⊓ O) a b) a b →
+      ∃ O ∈ S, symmRationalLinePre.le (V ⊓ O) a b := by
+    rintro a b ⟨O, hO, h⟩
+    refine ⟨O, hO, ?_⟩
+    rcases h with ⟨rfl, ha⟩ | ⟨hlt, hb, ha, hs⟩
+    · exact Or.inl ⟨rfl, ha⟩
+    · exact Or.inr ⟨ha, hb, by rwa [uIcc_of_ge hlt.le]⟩
+  rcases hxy with ⟨rfl, hx⟩ | ⟨hx, hy, hsub⟩
+  · obtain ⟨O, hO, hxO⟩ := hS x (hVW hx)
+    exact Relation.TransGen.single ⟨O, hO, symmRationalLinePre.le_refl ⟨hx, hxO⟩⟩
+  rcases lt_trichotomy x y with hlt | rfl | hgt
+  · have h := (rationalLinePre_glues W S hS V hVW x y).1
+      (Or.inr ⟨hlt, hx, hy, by rwa [uIcc_of_le hlt.le] at hsub⟩)
+    exact h.mono hlink
+  · have hxV : x ∈ V := hsub left_mem_uIcc
+    obtain ⟨O, hO, hxO⟩ := hS x (hVW hxV)
+    exact Relation.TransGen.single ⟨O, hO, symmRationalLinePre.le_refl ⟨hxV, hxO⟩⟩
+  · have h := (rationalLinePre_glues W S hS V hVW y x).1
+      (Or.inr ⟨hgt, hy, hx, by rwa [uIcc_of_ge hgt.le] at hsub⟩)
+    exact h.swap.mono hlink'
+
+/-- **The symmetric rational line**: `x ≤_U y` iff `x = y ∈ U`, or `x`, `y` are rational and the
+segment between them lies in `U`; no chronology. -/
+def symmRationalLine : Causality ℝ where
+  toPrecausality := symmRationalLinePre
   le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem symmRationalLine_toPrecausality : symmRationalLine.toPrecausality = symmRationalLinePre := rfl
 
 theorem symmRationalLine_le {U : Opens ℝ} {x y : ℝ} :
     symmRationalLine.le U x y ↔ (x = y ∧ x ∈ U) ∨
@@ -541,37 +582,8 @@ theorem symmRationalLine_le {U : Opens ℝ} {x y : ℝ} :
 
 /-- The symmetric rational line is absolutely minimal on every open set, for every cover. -/
 theorem symmRationalLine_absolutelyMinimalOn (W : Opens ℝ) :
-    symmRationalLine.AbsolutelyMinimalOn W := by
-  intro S hS V hVW x y
-  refine ⟨fun hxy => ?_, fun hxy => False.elim hxy⟩
-  -- a link of the rational line, either way round, is a link of the symmetric one
-  have hlink : ∀ a b, (∃ O ∈ S, rationalLine.le (V ⊓ O) a b) →
-      ∃ O ∈ S, symmRationalLine.le (V ⊓ O) a b := by
-    rintro a b ⟨O, hO, h⟩
-    refine ⟨O, hO, ?_⟩
-    rcases rationalLine_le.1 h with ⟨rfl, ha⟩ | ⟨hlt, ha, hb, hs⟩
-    · exact Or.inl ⟨rfl, ha⟩
-    · exact Or.inr ⟨ha, hb, by rwa [uIcc_of_le hlt.le]⟩
-  have hlink' : ∀ a b, Function.swap (fun a b => ∃ O ∈ S, rationalLine.le (V ⊓ O) a b) a b →
-      ∃ O ∈ S, symmRationalLine.le (V ⊓ O) a b := by
-    rintro a b ⟨O, hO, h⟩
-    refine ⟨O, hO, ?_⟩
-    rcases rationalLine_le.1 h with ⟨rfl, ha⟩ | ⟨hlt, hb, ha, hs⟩
-    · exact Or.inl ⟨rfl, ha⟩
-    · exact Or.inr ⟨ha, hb, by rwa [uIcc_of_ge hlt.le]⟩
-  rcases symmRationalLine_le.1 hxy with ⟨rfl, hx⟩ | ⟨hx, hy, hsub⟩
-  · obtain ⟨O, hO, hxO⟩ := hS x (hVW hx)
-    exact Relation.TransGen.single ⟨O, hO, symmRationalLine.le_refl ⟨hx, hxO⟩⟩
-  rcases lt_trichotomy x y with hlt | rfl | hgt
-  · have h := ((rationalLine_absolutelyMinimalOn W) S hS V hVW x y).1
-      (rationalLine_le.2 (Or.inr ⟨hlt, hx, hy, by rwa [uIcc_of_le hlt.le] at hsub⟩))
-    exact h.mono hlink
-  · have hxV : x ∈ V := hsub left_mem_uIcc
-    obtain ⟨O, hO, hxO⟩ := hS x (hVW hxV)
-    exact Relation.TransGen.single ⟨O, hO, symmRationalLine.le_refl ⟨hxV, hxO⟩⟩
-  · have h := ((rationalLine_absolutelyMinimalOn W) S hS V hVW y x).1
-      (rationalLine_le.2 (Or.inr ⟨hgt, hy, hx, by rwa [uIcc_of_ge hgt.le] at hsub⟩))
-    exact h.swap.mono hlink'
+    symmRationalLine.AbsolutelyMinimalOn W :=
+  symmRationalLinePre_glues W
 
 /-- A causal curve of the symmetric rational line is constant on its segment. -/
 theorem symmRationalLine_causalCurveOn_eq {W : Opens ℝ} {c : ℝ → ℝ} {a b : ℝ}

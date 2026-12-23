@@ -76,6 +76,8 @@ form `not_causallyOpen_of_causallyOpenFuture_of_absolutelyMinimalOn_bare`,
 * `ℝ` is Hausdorff and second countable (mathlib instances), so the line is one of ETT's spacetimes.
   No metric notion is used: the order and the topology of `ℝ` only.
 * Name: `halfLightLine`, new, checked unique against `Causal/` and the scaffold.
+* `halfLightLine` is built on `halfLightLinePre`, which glues by the timelike line's chains, with no
+  curve (`halfLightLinePre_glues`; `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -84,10 +86,8 @@ namespace Causal
 
 open Set TopologicalSpace Topology
 
-/-- **The half-lit line**: on `ℝ`, `x ≤_U y` iff `x = y ∈ U`, or `0 ≤ x ≤ y` and `[x, y] ⊆ U`;
-no chronology. The spacelike line below `0`, the lightlike line from `0` on; the half-line variant
-of `rationalLine` with every point of `[0, ∞)` in place of the rationals. -/
-def halfLightLine : Causality ℝ where
+/-- The precausality of the half-lit line. -/
+def halfLightLinePre : Precausality ℝ where
   le U x y := (x = y ∧ x ∈ U) ∨ (0 ≤ x ∧ x ≤ y ∧ Icc x y ⊆ (U : Set ℝ))
   lt _ _ _ := False
   le_mem_left h := h.elim (fun h => h.2) fun h => h.2.2 (left_mem_Icc.2 h.2.1)
@@ -105,9 +105,38 @@ def halfLightLine : Causality ℝ where
   le_mono h _ _ h' := h'.elim (fun h' => Or.inl ⟨h'.1, h h'.2⟩)
     fun h' => Or.inr ⟨h'.1, h'.2.1, fun _ hz => h (h'.2.2 hz)⟩
   lt_mono _ _ _ h' := h'
+
+/-- **The half-lit line glues**: a causal chain of the timelike line from `x ≥ 0` stays in
+`[0, ∞)`. -/
+theorem halfLightLinePre_glues : halfLightLinePre.Glues := by
+  intro W S hS V hV x y
+  refine ⟨fun hxy => ?_, fun hxy => hxy.elim⟩
+  rcases hxy with ⟨rfl, hx⟩ | ⟨h0, hle, hsub⟩
+  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
+    exact Relation.TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
+  have hc := (timelikeLinePre_glues W S hS V hV x y).1 ⟨hle, hsub⟩
+  have key : ∀ b, Relation.TransGen (fun a b => ∃ O ∈ S, timelikeLinePre.le (V ⊓ O) a b) x b →
+      Relation.TransGen (fun a b => ∃ O ∈ S, halfLightLinePre.le (V ⊓ O) a b) x b ∧ x ≤ b := by
+    intro b hb
+    induction hb with
+    | single hl =>
+      obtain ⟨O, hO, hl⟩ := hl
+      exact ⟨Relation.TransGen.single ⟨O, hO, Or.inr ⟨h0, hl⟩⟩, hl.1⟩
+    | tail _ hl ih =>
+      obtain ⟨O, hO, hl⟩ := hl
+      exact ⟨ih.1.tail ⟨O, hO, Or.inr ⟨h0.trans ih.2, hl⟩⟩, ih.2.trans hl.1⟩
+  exact (key y hc).1
+
+/-- **The half-lit line**: on `ℝ`, `x ≤_U y` iff `x = y ∈ U`, or `0 ≤ x ≤ y` and `[x, y] ⊆ U`;
+no chronology. The spacelike line below `0`, the lightlike line from `0` on; the half-line variant
+of `rationalLine` with every point of `[0, ∞)` in place of the rationals. -/
+def halfLightLine : Causality ℝ where
+  toPrecausality := halfLightLinePre
   le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem halfLightLine_toPrecausality : halfLightLine.toPrecausality = halfLightLinePre := rfl
 
 theorem halfLightLine_le {U : Opens ℝ} {x y : ℝ} :
     halfLightLine.le U x y ↔ (x = y ∧ x ∈ U) ∨ (0 ≤ x ∧ x ≤ y ∧ Icc x y ⊆ (U : Set ℝ)) :=

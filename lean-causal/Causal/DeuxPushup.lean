@@ -227,10 +227,8 @@ end Topological
 
 /-- The lightlike line is absolutely minimal in every open subset: its causal relation is the
 timelike line's, and it has no chronological relation. -/
-theorem lightlikeLine_absolutelyMinimalOn (W : Opens ℝ) : lightlikeLine.AbsolutelyMinimalOn W := by
-  intro S hS V hV x y
-  exact ⟨fun hxy => ((timelikeLine_absolutelyMinimalOn W) S hS V hV x y).1 hxy,
-    fun hxy => hxy.elim⟩
+theorem lightlikeLine_absolutelyMinimalOn (W : Opens ℝ) : lightlikeLine.AbsolutelyMinimalOn W :=
+  lightlikeLinePre_glues W
 
 theorem lightlikeLine_absolutelyMinimal : lightlikeLine.AbsolutelyMinimal :=
   Precausality.absolutelyMinimal_iff.2 (lightlikeLine_absolutelyMinimalOn ⊤)

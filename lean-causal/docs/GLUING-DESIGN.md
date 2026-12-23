@@ -3,7 +3,8 @@
 The design of T-abs-gluing-design (2026-12-23). It binds T-abs-gluing-retype, T-abs-gluing-field,
 T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs), its first group, the 11 constructors
 on one space or along one map (T-abs-gluing-pre-constructors; its Probe.lean fills the future fields), its
-second, the 11 gluings of causalities (T-abs-gluing-pre-pushouts; the same), and
+second, the 11 gluings of causalities (T-abs-gluing-pre-pushouts; the same), its third, the 15 lines and
+small spaces (T-abs-gluing-pre-lines; the same), and
 the whole of step 2
 (`Causal.NoGluing.*`; T-abs-gluing-retype and its parts -chains, -constructions, -dens). Before step 3 read
 their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
@@ -114,7 +115,8 @@ Constructors that do not always glue:
 
 - `Causality.ofRelation` becomes `Precausality.ofRelation`. On a
   Hausdorff space it glues only on the diagonal (`ofRelation_absolutelyMinimalOn_all_iff`). The
-  closer reads each use; one that glues stays a `Causality` through its own gluing proof.
+  closer reads each use; one that glues stays a `Causality` through its own gluing proof. The two uses
+  that glue, `diagonalCausality` and `pointSpace`, no longer go through it (T-abs-gluing-pre-lines).
 - `arcCausality` takes `∀ i, Continuous (γ i)`; its precausality form takes any arc.
 - `spokesCausality A` (`Causal/KBorelien.lean`) takes any set A, and gluing is proved for a cone.
   The definition takes the cone hypothesis, or its general form becomes a precausality.
@@ -219,7 +221,10 @@ T-abs-hoist-cbg-geometry, which edits the CBG structures.
    a user are deleted: `Causality.pullback_le_lt_iff_of_injective` (its precausality form stays) and
    `GluingModels.Gluing.causality_hereditary`.
 3. Delete the old non-gluing objects and their theorems, and drop the namespace `NoGluing`. Cited
-   full names then resolve again, now to statements about precausalities.
+   full names then resolve again, now to statements about precausalities. The four scaffold files
+   `CausalScaffold/NoGluing/Agreement*.lean` go too: two private helpers there (`ofOpen`,
+   `forall_precausality`) make a causality of any precausality with an open chronology, which the field
+   forbids.
 4. Add `Causality.absolutelyMinimal` and `Causality.absolutelyMinimalOn`. Theorems with an
    `AbsolutelyMinimal` hypothesis keep their statements; forms without it are later targets.
 5. Rewrite `Causal/GluingCausality.lean`: `GluedCausality` becomes an abbreviation of `Causality`.

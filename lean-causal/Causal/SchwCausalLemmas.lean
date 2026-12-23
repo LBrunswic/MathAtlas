@@ -94,7 +94,7 @@ causality (layer 1); the rows need the `C⁰` model's layer 3 to become the pape
 | reformulation: `≪` of `M ∖ K` realised by timelike curves (Def 2.2) | ✓ carried, `⇒` only: `C.CausallyArcConnectedOn (W ∖ K)`; `⇐` needs none |
 | Thm 3.1 Step 1: `M̃` a manifold (Hausdorff, `:228`), `ι` an isometric embedding, `ι(M)` proper | ✓ carried: `[T2Space M]`, used and needed (`forkPoint_leaving_futureExtensible`); ⚠ weakened: `ι` an open embedding (only `ι(N)` open is used, as in `exists_leaving_of_isOpenEmbedding`); `not_continuousExtension_preimage` asks `ι` continuous only |
 | Thm 3.1 Step 1: the curve future directed timelike | ⚠ weakened in `futureInextensible_of_leaving`: a future causal curve of any open `U ≥ W` |
-| Lemma 2.17's hypotheses (connected `M̃`, chronal neighbours at `∂ι(M)`) | ✓ carried as in `exists_leaving_of_isOpenEmbedding` (Causal/LocateExtension.lean:418); ⚠ strengthened: `C.CausallyArcConnected` and `[Nonempty N]`, which that theorem asks |
+| Lemma 2.17's hypotheses (connected `M̃`, chronal neighbours at `∂ι(M)`) | ✓ carried as in `exists_leaving_of_isOpenEmbedding` (Causal/LocateExtension.lean:420); ⚠ strengthened: `C.CausallyArcConnected` and `[Nonempty N]`, which that theorem asks |
 
 ## SCOPE (disclosed)
 

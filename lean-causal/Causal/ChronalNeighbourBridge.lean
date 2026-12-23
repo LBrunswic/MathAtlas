@@ -7,7 +7,7 @@ import Causal.LadderLocal
 Programme target `T-abs-chronal-neighbour-bridge` (`programme/roadmap.toml:571–583`; layer 1, no
 label of `ETT.tex`; ETT-layer imports only, no model, no metric notion). It joins
 `HasChronalNeighbour` of `Causal.LocateExtension` (one point, one side, chronology in `M`;
-`LocateExtension.lean:138`) and `ChronalNeighbours` of `Causal.LadderLocal` (every point, both
+`LocateExtension.lean:140`) and `ChronalNeighbours` of `Causal.LadderLocal` (every point, both
 sides, chronology in every open `V`; `Causality.ChronalNeighbours`), through two named forms of
 chronology in `M`: `HasChronalNeighbourEverywhere` (every point, one side) and
 `NonemptyChronalCones` (every point, both sides).
@@ -83,6 +83,8 @@ chronology in `M`: `HasChronalNeighbourEverywhere` (every point, one side) and
   every hypothesis of part 2. Ladder witnesses for the new names: `lightlikeLine_separates_hasChronalNeighbour`,
   `isolatedLine_separates_chronalNeighbours` (the latter also settles `causally_plain ⇏
   chronal_neighbours`). No `sorry`.
+* `sierpinskiCausality` is built on `sierpinskiPrecausality`, which glues
+  (`sierpinskiPrecausality_glues`; `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -497,10 +499,8 @@ theorem not_chronalNeighbours_of_t1_bare :
 
 /-! ### `T1` cannot be dropped: the Sierpiński space -/
 
-/-- **A causality on the Sierpiński space** `Prop` (`{True}` open): `x ≪_U y` iff `U = ⊤`, and
-`x ≤_U y` iff `x = y ∈ U` or `U = ⊤`. Every open containing `False` is `⊤`, so every cover
-contains `⊤` and the causality is absolutely minimal; the open `{True}` has no chronology. -/
-def sierpinskiCausality : Causality Prop where
+/-- The precausality of `sierpinskiCausality`. -/
+def sierpinskiPrecausality : Precausality Prop where
   le U x y := (x = y ∧ x ∈ U) ∨ U = ⊤
   lt U _ _ := U = ⊤
   le_mem_left h := by
@@ -526,24 +526,38 @@ def sierpinskiCausality : Causality Prop where
   lt_mono h _ _ h' := by
     subst h'
     exact top_le_iff.1 h
+
+/-- **It glues**: the only open containing `False` is `⊤` (`nhds_false`), so a cover of `⊤` contains
+`⊤`; in an open `V ≠ ⊤`, `≤_V` is the diagonal and `≪_V` is empty. -/
+theorem sierpinskiPrecausality_glues : sierpinskiPrecausality.Glues := by
+  intro W S hS V hV x y
+  have htop : V = ⊤ → ⊤ ∈ S := by
+    rintro rfl
+    obtain ⟨O, hOS, hFO⟩ := hS False (hV trivial)
+    have hmem : (O : Set Prop) ∈ 𝓝 False := O.isOpen.mem_nhds hFO
+    rw [nhds_false, Filter.mem_top] at hmem
+    rwa [show O = ⊤ from SetLike.coe_injective hmem] at hOS
+  refine ⟨?_, fun h => Relation.TransGen.single ⟨⊤, htop h, by rwa [inf_top_eq]⟩⟩
+  rintro (⟨rfl, hx⟩ | h)
+  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
+    exact Relation.TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
+  · exact Relation.TransGen.single ⟨⊤, htop h, Or.inr (by rwa [inf_top_eq])⟩
+
+/-- **A causality on the Sierpiński space** `Prop` (`{True}` open): `x ≪_U y` iff `U = ⊤`, and
+`x ≤_U y` iff `x = y ∈ U` or `U = ⊤`. Every open containing `False` is `⊤`, so every cover
+contains `⊤` and the causality is absolutely minimal; the open `{True}` has no chronology. -/
+def sierpinskiCausality : Causality Prop where
+  toPrecausality := sierpinskiPrecausality
   le_of_lt h := Or.inr h
-  isOpen_lt_right U _ := isOpen_const
-  isOpen_lt_left U _ := isOpen_const
+  isOpen_lt_right _ _ := isOpen_const
+  isOpen_lt_left _ _ := isOpen_const
+
+theorem sierpinskiCausality_toPrecausality : sierpinskiCausality.toPrecausality = sierpinskiPrecausality := rfl
 
 /-- Every causality of the Sierpiński space is absolutely minimal; this one in particular: the only
 open containing `False` is `⊤` (`nhds_false`), so every cover contains `⊤`. -/
-theorem sierpinskiCausality_absolutelyMinimal : sierpinskiCausality.AbsolutelyMinimal := by
-  refine Precausality.absolutelyMinimal_iff.2 fun S hS V _ x y => ?_
-  obtain ⟨O, hOS, hFO⟩ := hS False trivial
-  have hO : O = ⊤ := by
-    have hmem : (O : Set Prop) ∈ 𝓝 False := O.isOpen.mem_nhds hFO
-    rw [nhds_false, Filter.mem_top] at hmem
-    exact SetLike.coe_injective hmem
-  subst hO
-  refine ⟨fun h => Relation.TransGen.single ⟨⊤, hOS, ?_⟩,
-    fun h => Relation.TransGen.single ⟨⊤, hOS, ?_⟩⟩
-  · rw [inf_top_eq]; exact h
-  · rw [inf_top_eq]; exact h
+theorem sierpinskiCausality_absolutelyMinimal : sierpinskiCausality.AbsolutelyMinimal :=
+  Precausality.absolutelyMinimal_iff.2 (sierpinskiPrecausality_glues ⊤)
 
 theorem sierpinskiCausality_nonemptyChronalCones :
     sierpinskiCausality.NonemptyChronalCones := fun x =>

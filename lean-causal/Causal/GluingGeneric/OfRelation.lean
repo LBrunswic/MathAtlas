@@ -27,9 +27,10 @@ no gluing (kb/0014). This file says exactly when it glues.
 * The library's `ofRelation` sites, as corollaries (they may duplicate the concrete inventory of
   `T-abs-gluing-models`): **not** absolutely minimal: `totalLine`
   (`totalLine_not_absolutelyMinimal`), `fan`, `bowtie`, `puncturedPlane`
-  (`puncturedPlane_not_absolutelyMinimal`, the punctured null plane of `Causal.LinesReachable`);
-  hereditarily minimal: `diagonalCausality` (`diagonalCausality_absolutelyMinimalOn_all`) and
-  `pointSpace` (`pointSpace_absolutelyMinimalOn_all`, a subsingleton).
+  (`puncturedPlane_not_absolutelyMinimal`, the punctured null plane of `Causal.LinesReachable`).
+  Of the same shape but built on their own precausalities, `diagonalCausality` and `pointSpace` are
+  hereditarily minimal (`diagonalCausality_absolutelyMinimalOn_all`,
+  `pointSpace_absolutelyMinimalOn_all`).
 
 ## Hypothesis checklist
 
@@ -170,12 +171,11 @@ theorem puncturedPlane_not_absolutelyMinimal : ¬ puncturedPlane.AbsolutelyMinim
   norm_num [p, q] at this
 
 theorem diagonalCausality_absolutelyMinimalOn_all (M : Type u) [TopologicalSpace M]
-    [DiscreteTopology M] (W : Opens M) : (diagonalCausality M).AbsolutelyMinimalOn W := by
-  exact Causality.ofRelation_absolutelyMinimalOn_of_eq _ _ _ _ _ _ (fun _ _ h => h)
-    (fun _ _ h => h) W
+    [DiscreteTopology M] (W : Opens M) : (diagonalCausality M).AbsolutelyMinimalOn W :=
+  diagonalPrecausality_glues M W
 
 theorem pointSpace_absolutelyMinimalOn_all (W : Opens Unit) :
     pointSpace.AbsolutelyMinimalOn W :=
-  Precausality.absolutelyMinimalOn_of_subsingleton _ W
+  pointSpacePre_glues W
 
 end Causal

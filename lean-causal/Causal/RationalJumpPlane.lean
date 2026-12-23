@@ -82,7 +82,7 @@ bare forms `not_causallyArcConnected_of_chronalNeighbours_bare`,
   (`rationalJumpPlane_absolutelyMinimalOn`, the gluing reading of `defi:causalite`, OQ-18) and a
   library causality: every separation here holds in either reading.
 * (v) is proved by the rational line's argument (`rationalLine_causalCurveOn_eq`,
-  `Causal/NestedConverse.lean:279`: an irrational value between two values of `x` is taken by the
+  `Causal/NestedConverse.lean:335`: an irrational value between two values of `x` is taken by the
   intermediate value theorem), not by the evidence's last-parameter argument. Both work.
 * Its time reversal is, argued, the image of the plane under the point reflection
   `(t, x) ↦ (−t, −x)` (a reversed step, reflected, keeps its displacement; a reflected jump runs

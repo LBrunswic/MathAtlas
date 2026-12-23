@@ -99,6 +99,8 @@ it uses, among these three: item 1 only `≤` at `M` (or at `W`); item 2 inexten
   `Causal.CBG.NoCorresponding` (`W = ⊤`, `J⁻` closed in `M`); its
   minimal point is `Causality.exists_minimal_of_isCompact_on` (`Causal.CompactMinimal`), of which
   `Causality.exists_minimal_of_isCompact` is the case `W = ⊤`.
+* `cutLine a` is built on `cutLinePre a`, which glues (`cutLinePre_glues`; `docs/GLUING-DESIGN.md`, § 4,
+  step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -209,9 +211,8 @@ end Causality
 
 /-! ### The witness: a cut line -/
 
-/-- **The line cut at `a`**: the timelike line in which nothing lies causally before `a` but `a`
-itself. `x ≤_U y` iff `x = y ∈ U`, or `x < y`, `y ≠ a` and `[x, y] ⊆ U`. -/
-def cutLine (a : ℝ) : Causality ℝ where
+/-- The precausality of the line cut at `a`. -/
+def cutLinePre (a : ℝ) : Precausality ℝ where
   le U x y := (x = y ∧ x ∈ U) ∨ (x < y ∧ y ≠ a ∧ Icc x y ⊆ (U : Set ℝ))
   lt U x y := x < y ∧ y ≠ a ∧ Icc x y ⊆ (U : Set ℝ)
   le_mem_left h := by
@@ -238,14 +239,91 @@ def cutLine (a : ℝ) : Causality ℝ where
     · exact Or.inl ⟨h1, h h2⟩
     · exact Or.inr ⟨h1, h2, fun _ hz => h (h3 hz)⟩
   lt_mono h _ _ h' := ⟨h'.1, h'.2.1, fun _ hz => h (h'.2.2 hz)⟩
+
+section CutLine
+
+variable {a : ℝ} {S : Set (Opens ℝ)} {V : Opens ℝ}
+
+/-- A chain of timelike steps from `u` to `v` whose right ends avoid `a` is a chain of steps of
+the line cut at `a`. -/
+theorem cutLinePre_chain_of_timelike {u : ℝ} : ∀ v : ℝ,
+    Relation.TransGen (fun p q => ∃ O ∈ S, timelikeLinePre.lt (V ⊓ O) p q) u v → a ∉ Ioc u v →
+    Relation.TransGen (fun p q => ∃ O ∈ S, (cutLinePre a).lt (V ⊓ O) p q) u v := by
+  intro v h
+  induction h with
+  | single hl =>
+    intro ha
+    obtain ⟨O, hO, hlt, hsub⟩ := hl
+    exact Relation.TransGen.single ⟨O, hO, hlt, fun hb => ha (hb ▸ ⟨hlt, le_rfl⟩), hsub⟩
+  | @tail b c hc hl ih =>
+    intro ha
+    obtain ⟨O, hO, hlt, hsub⟩ := hl
+    have hub : u < b := (Precausality.lt_of_transGen hc).1
+    refine (ih fun h' => ha ⟨h'.1, h'.2.trans hlt.le⟩).tail ⟨O, hO, hlt, fun hb => ?_, hsub⟩
+    exact ha (hb ▸ ⟨hub.trans hlt, le_rfl⟩)
+
+/-- The chronological half of the cut line's gluing. -/
+theorem cutLinePre_lt_chain {W : Opens ℝ} (hS : ∀ x ∈ W, ∃ O ∈ S, x ∈ O) (hV : V ≤ W) {x y : ℝ}
+    (hxy : (cutLinePre a).lt V x y) :
+    Relation.TransGen (fun p q => ∃ O ∈ S, (cutLinePre a).lt (V ⊓ O) p q) x y := by
+  obtain ⟨hlt, hya, hsub⟩ := hxy
+  have htl : ∀ u v, u < v → Icc u v ⊆ (V : Set ℝ) →
+      Relation.TransGen (fun p q => ∃ O ∈ S, timelikeLinePre.lt (V ⊓ O) p q) u v := fun u v huv hs =>
+    ((timelikeLinePre_glues W) S hS V hV u v).2 ⟨huv, hs⟩
+  by_cases ha : a ∈ Ioc x y
+  · -- the step across `a`, inside one member of the cover
+    have hay : a < y := lt_of_le_of_ne ha.2 (Ne.symm hya)
+    have haV : a ∈ V := hsub ⟨ha.1.le, ha.2⟩
+    obtain ⟨O₀, hO₀, haO₀⟩ := hS a (hV haV)
+    obtain ⟨l, r, ⟨hl, hr⟩, hlr⟩ :=
+      mem_nhds_iff_exists_Ioo_subset.1 ((V ⊓ O₀).isOpen.mem_nhds ⟨haV, haO₀⟩)
+    set u := (max l x + a) / 2 with hu
+    set w := (a + min r y) / 2 with hw
+    have hlx : max l x < a := max_lt hl ha.1
+    have hry : a < min r y := lt_min hr hay
+    have hxu : x < u := by have := le_max_right l x; rw [hu]; linarith
+    have hua : u < a := by rw [hu]; linarith
+    have haw : a < w := by rw [hw]; linarith
+    have hwy : w < y := by have := min_le_right r y; rw [hw]; linarith
+    have hlu : l < u := by have := le_max_left l x; rw [hu]; linarith
+    have hwr : w < r := by have := min_le_left r y; rw [hw]; linarith
+    have h₁ := cutLinePre_chain_of_timelike (a := a) u
+      (htl x u hxu (fun z hz => hsub ⟨hz.1, hz.2.trans (hua.trans hay).le⟩))
+      (fun h => absurd (h.2.trans_lt hua) (lt_irrefl a))
+    have h₂ : ∃ O ∈ S, (cutLinePre a).lt (V ⊓ O) u w :=
+      ⟨O₀, hO₀, hua.trans haw, haw.ne', fun z hz => hlr ⟨hlu.trans_le hz.1, hz.2.trans_lt hwr⟩⟩
+    have h₃ := cutLinePre_chain_of_timelike (a := a) (u := w) y
+      (htl w y hwy (fun z hz => hsub ⟨(hxu.trans (hua.trans haw)).le.trans hz.1, hz.2⟩))
+      (fun h => absurd (haw.trans h.1) (lt_irrefl a))
+    exact (h₁.tail h₂).trans h₃
+  · exact cutLinePre_chain_of_timelike y (htl x y hlt hsub) ha
+
+/-- **The line cut at `a` glues**: a timelike chain whose right ends avoid `a`, the step across `a`
+taken in one member of the cover. -/
+theorem cutLinePre_glues (a : ℝ) : (cutLinePre a).Glues := by
+  intro W S hS V hV x y
+  refine ⟨fun hxy => ?_, fun hxy => cutLinePre_lt_chain hS hV hxy⟩
+  rcases hxy with ⟨rfl, hx⟩ | hlt
+  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
+    exact Relation.TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
+  · exact (cutLinePre_lt_chain hS hV hlt).mono fun _ _ ⟨O, hO, h⟩ => ⟨O, hO, Or.inr h⟩
+
+end CutLine
+
+/-- **The line cut at `a`**: the timelike line in which nothing lies causally before `a` but `a`
+itself. `x ≤_U y` iff `x = y ∈ U`, or `x < y`, `y ≠ a` and `[x, y] ⊆ U`. -/
+def cutLine (a : ℝ) : Causality ℝ where
+  toPrecausality := cutLinePre a
   le_of_lt h := Or.inr h
   isOpen_lt_right U x := by
+    change IsOpen {y : ℝ | x < y ∧ y ≠ a ∧ Icc x y ⊆ (U : Set ℝ)}
     have : {y : ℝ | x < y ∧ y ≠ a ∧ Icc x y ⊆ (U : Set ℝ)} =
         {y : ℝ | x < y ∧ Icc x y ⊆ (U : Set ℝ)} ∩ {a}ᶜ := by
       ext y; simp only [mem_setOf_eq, mem_inter_iff, mem_compl_iff, mem_singleton_iff]; tauto
     rw [this]
     exact (isOpen_setOf_lt_and_Icc_subset_right U x).inter isOpen_compl_singleton
   isOpen_lt_left U y := by
+    change IsOpen {x : ℝ | x < y ∧ y ≠ a ∧ Icc x y ⊆ (U : Set ℝ)}
     by_cases hy : y = a
     · have : {x : ℝ | x < y ∧ y ≠ a ∧ Icc x y ⊆ (U : Set ℝ)} = ∅ := by
         ext x; simp [hy]
@@ -255,6 +333,9 @@ def cutLine (a : ℝ) : Causality ℝ where
         ext x; simp only [mem_setOf_eq]; tauto
       rw [this]
       exact isOpen_setOf_lt_and_Icc_subset_left U y
+
+theorem cutLine_toPrecausality (a : ℝ) :
+    (cutLine a).toPrecausality = cutLinePre a := rfl
 
 theorem cutLine_leNested (a : ℝ) : (cutLine a).LeNested timelikeLine := by
   intro U x y h

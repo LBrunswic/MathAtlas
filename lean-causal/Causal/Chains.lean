@@ -60,6 +60,9 @@ refuted only for non-local causalities (`bowtie`) and is open for local ones.
   causally compact and complete (`AbsolutelyMinimalOn.causallyComplete_of_discrete`). A local
   witness — the two null lines through the origin of 1+1 Minkowski space — is described in the
   report and NOT formalized (not cheap).
+* `diagonalCausality` is built on `diagonalPrecausality`, which glues on every space
+  (`diagonalPrecausality_glues`; `docs/GLUING-DESIGN.md`, § 4, step 1), and no longer on
+  `Causality.ofRelation`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -633,20 +636,43 @@ theorem AbsolutelyMinimalOn.causallyComplete_of_discrete [DiscreteTopology M]
 
 end Discrete
 
+/-- The precausality of `diagonalCausality`. -/
+def diagonalPrecausality (M : Type u) [TopologicalSpace M] : Precausality M where
+  le U x y := x ∈ U ∧ y ∈ U ∧ x = y
+  lt U x y := x ∈ U ∧ y ∈ U ∧ x = y
+  le_mem_left h := h.1
+  le_mem_right h := h.2.1
+  lt_mem_left h := h.1
+  lt_mem_right h := h.2.1
+  le_refl hx := ⟨hx, hx, rfl⟩
+  le_trans h₁ h₂ := ⟨h₁.1, h₂.2.1, h₁.2.2.trans h₂.2.2⟩
+  lt_trans h₁ h₂ := ⟨h₁.1, h₂.2.1, h₁.2.2.trans h₂.2.2⟩
+  le_mono h _ _ h' := ⟨h h'.1, h h'.2.1, h'.2.2⟩
+  lt_mono h _ _ h' := ⟨h h'.1, h h'.2.1, h'.2.2⟩
+
+/-- **The diagonal glues**, on any space: the gluing of `diagonalCausality`. -/
+theorem diagonalPrecausality_glues (M : Type u) [TopologicalSpace M] :
+    (diagonalPrecausality M).Glues := by
+  intro W S hS V hV x y
+  refine ⟨fun hxy => ?_, fun hxy => ?_⟩ <;>
+  · obtain ⟨hx, -, rfl⟩ := hxy
+    obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
+    exact Relation.TransGen.single ⟨O, hO, ⟨hx, hxO⟩, ⟨hx, hxO⟩, rfl⟩
+
 /-- On a discrete space, the causality whose two relations are the diagonal. -/
-def diagonalCausality (M : Type u) [TopologicalSpace M] [DiscreteTopology M] : Causality M :=
-  Causality.ofRelation (· = ·) (· = ·) (fun _ => rfl) (fun _ _ _ h₁ h₂ => h₁.trans h₂)
-    (fun _ _ _ h₁ h₂ => h₁.trans h₂) (fun _ _ h => h) (fun _ => isOpen_discrete _)
-    (fun _ => isOpen_discrete _)
+def diagonalCausality (M : Type u) [TopologicalSpace M] [DiscreteTopology M] : Causality M where
+  toPrecausality := diagonalPrecausality M
+  le_of_lt h := h
+  isOpen_lt_right _ _ := isOpen_discrete _
+  isOpen_lt_left _ _ := isOpen_discrete _
+
+theorem diagonalCausality_toPrecausality (M : Type u) [TopologicalSpace M] [DiscreteTopology M] :
+    (diagonalCausality M).toPrecausality = diagonalPrecausality M := rfl
 
 /-- `diagonalCausality` is absolutely minimal. -/
 theorem diagonalCausality_absolutelyMinimalOn (M : Type u) [TopologicalSpace M]
-    [DiscreteTopology M] : (diagonalCausality M).AbsolutelyMinimalOn ⊤ := by
-  intro S hS V _ x y
-  refine ⟨fun hxy => ?_, fun hxy => ?_⟩ <;>
-  · obtain ⟨hx, -, rfl⟩ := hxy
-    obtain ⟨O, hO, hxO⟩ := hS x trivial
-    exact Relation.TransGen.single ⟨O, hO, ⟨hx, hxO⟩, ⟨hx, hxO⟩, rfl⟩
+    [DiscreteTopology M] : (diagonalCausality M).AbsolutelyMinimalOn ⊤ :=
+  diagonalPrecausality_glues M ⊤
 
 /-- In `diagonalCausality` every point is chronologically related to itself: on a discrete space
 an absolutely minimal `≪` is contained in the diagonal, not necessarily empty. -/

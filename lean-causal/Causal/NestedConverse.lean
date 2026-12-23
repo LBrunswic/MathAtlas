@@ -72,6 +72,8 @@ Programme target `T-abs-nested-converse` (`programme/roadmap.toml`; layer 1, no 
   (`rationalLine_not_causallyOpenFuture`).
 * `rationalLine` is a new causality of `ℝ`, defined here: `x ≤_U y` iff `x = y ∈ U` or `x < y`
   both rational with `[x, y] ⊆ U`; `≪` empty.
+* `rationalLine` is built on `rationalLinePre`, which glues (`rationalLinePre_glues`;
+  `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -244,10 +246,8 @@ theorem pointedLine_separates_curveNested :
 
 /-! ## 4. Absolute minimality of the narrower causality does not suffice: the rational line -/
 
-/-- **The rational line**: `x ≤_U y` iff `x = y ∈ U`, or `x < y` are both rational and
-`[x, y] ⊆ U`; no chronology. Absolutely minimal (a rational segment is cut into rational
-segments as short as wished), yet its causal curves are constant. -/
-def rationalLine : Causality ℝ where
+/-- The precausality of the rational line. -/
+def rationalLinePre : Precausality ℝ where
   le U x y := (x = y ∧ x ∈ U) ∨
     (x < y ∧ x ∈ range ((↑) : ℚ → ℝ) ∧ y ∈ range ((↑) : ℚ → ℝ) ∧ Icc x y ⊆ (U : Set ℝ))
   lt _ _ _ := False
@@ -266,9 +266,65 @@ def rationalLine : Causality ℝ where
   le_mono h _ _ h' := h'.elim (fun h' => Or.inl ⟨h'.1, h h'.2⟩)
     fun h' => Or.inr ⟨h'.1, h'.2.1, h'.2.2.1, fun _ hz => h (h'.2.2.2 hz)⟩
   lt_mono _ _ _ h' := h'
+
+/-- **The rational line glues**: equal rational steps below a Lebesgue number of the cover of the
+segment `[q, q'] ⊆ V`. -/
+theorem rationalLinePre_glues : rationalLinePre.Glues := by
+  intro W S hS V hVW x y
+  refine ⟨fun hxy => ?_, fun hxy => False.elim hxy⟩
+  rcases hxy with ⟨rfl, hx⟩ | ⟨hlt, ⟨q, rfl⟩, ⟨q', rfl⟩, hsub⟩
+  · obtain ⟨O, hO, hxO⟩ := hS x (hVW hx)
+    exact Relation.TransGen.single ⟨O, hO, rationalLinePre.le_refl ⟨hx, hxO⟩⟩
+  -- a Lebesgue number `δ` of the cover `V ⊓ O` of `[q, q']`, and `n` equal rational steps `< δ`
+  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_Icc (a := (q : ℝ)) (b := q'))
+    (c := fun O : S => ((V ⊓ (O : Opens ℝ) : Opens ℝ) : Set ℝ)) (fun _ => Opens.isOpen _)
+    (fun z hz => by
+      obtain ⟨O, hO, hzO⟩ := hS z (hVW (hsub hz))
+      exact mem_iUnion.2 ⟨⟨O, hO⟩, hsub hz, hzO⟩)
+  have hd0 : (0 : ℝ) < (q' : ℝ) - q := sub_pos.2 hlt
+  obtain ⟨n, hn⟩ := exists_nat_gt (((q' : ℝ) - q) / δ)
+  have hn0 : (0 : ℝ) < n := (div_pos hd0 hδ).trans hn
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := Nat.exists_eq_succ_of_ne_zero (by exact_mod_cast hn0.ne')
+  set d : ℝ := ((q' : ℝ) - q) / ((m + 1 : ℕ) : ℝ) with hd
+  have hdpos : 0 < d := div_pos hd0 hn0
+  have hdδ : d < δ := by
+    rw [hd, div_lt_iff₀ hn0]; rw [div_lt_iff₀ hδ] at hn; linarith
+  have hnd : ((m + 1 : ℕ) : ℝ) * d = (q' : ℝ) - q := by rw [hd]; field_simp
+  let p : ℕ → ℝ := fun k => (q : ℝ) + k * d
+  have hprat : ∀ k : ℕ, p k ∈ range ((↑) : ℚ → ℝ) := fun k =>
+    ⟨q + k * ((q' - q) / ((m + 1 : ℕ) : ℚ)), by simp only [p, hd]; push_cast; ring⟩
+  have hstep : ∀ k : ℕ, k < m + 1 → ∃ O ∈ S, rationalLinePre.le (V ⊓ O) (p k) (p (k + 1)) := by
+    intro k hk
+    have hkn : (k : ℝ) + 1 ≤ ((m + 1 : ℕ) : ℝ) := by exact_mod_cast hk
+    have hk0 : (0 : ℝ) ≤ k := k.cast_nonneg
+    have hpk : p k ∈ Icc (q : ℝ) q' := ⟨by simp only [p]; nlinarith, by simp only [p]; nlinarith⟩
+    obtain ⟨⟨O, hO⟩, hOb⟩ := hball (p k) hpk
+    refine ⟨O, hO, Or.inr ⟨by simp only [p]; push_cast; linarith, hprat k, hprat (k + 1),
+      fun z hz => hOb ?_⟩⟩
+    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+    simp only [p] at hz; push_cast at hz
+    constructor <;> linarith [hz.1, hz.2]
+  have hchain : ∀ k : ℕ, k < m + 1 →
+      Relation.TransGen (fun a b => ∃ O ∈ S, rationalLinePre.le (V ⊓ O) a b) (p 0) (p (k + 1)) := by
+    intro k
+    induction k with
+    | zero => intro h0; exact Relation.TransGen.single (hstep 0 h0)
+    | succ k ih => intro hk; exact (ih (Nat.lt_of_succ_lt hk)).tail (hstep (k + 1) hk)
+  have h0 : p 0 = q := by simp [p]
+  have hN : p (m + 1) = q' := by simp only [p]; rw [hnd]; ring
+  rw [← h0, ← hN]
+  exact hchain m (Nat.lt_succ_self m)
+
+/-- **The rational line**: `x ≤_U y` iff `x = y ∈ U`, or `x < y` are both rational and
+`[x, y] ⊆ U`; no chronology. Absolutely minimal (a rational segment is cut into rational
+segments as short as wished), yet its causal curves are constant. -/
+def rationalLine : Causality ℝ where
+  toPrecausality := rationalLinePre
   le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem rationalLine_toPrecausality : rationalLine.toPrecausality = rationalLinePre := rfl
 
 theorem rationalLine_le {U : Opens ℝ} {x y : ℝ} :
     rationalLine.le U x y ↔ (x = y ∧ x ∈ U) ∨
@@ -300,51 +356,8 @@ theorem rationalLine_curveNestedOn (C' : Causality ℝ) (W : Opens ℝ) :
     rationalLine_causalCurveOn_eq hc hs ht
 
 /-- **The rational line is absolutely minimal.** -/
-theorem rationalLine_absolutelyMinimal : rationalLine.AbsolutelyMinimal := by
-  refine Precausality.absolutelyMinimal_iff.2 fun S hS V _ x y =>
-    ⟨fun hxy => ?_, fun hxy => False.elim hxy⟩
-  rcases rationalLine_le.1 hxy with ⟨rfl, hx⟩ | ⟨hlt, ⟨q, rfl⟩, ⟨q', rfl⟩, hsub⟩
-  · obtain ⟨O, hO, hxO⟩ := hS x trivial
-    exact Relation.TransGen.single ⟨O, hO, rationalLine.le_refl ⟨hx, hxO⟩⟩
-  -- a Lebesgue number `δ` of the cover `V ⊓ O` of `[q, q']`, and `n` equal rational steps `< δ`
-  obtain ⟨δ, hδ, hball⟩ := lebesgue_number_lemma_of_metric (isCompact_Icc (a := (q : ℝ)) (b := q'))
-    (c := fun O : S => ((V ⊓ (O : Opens ℝ) : Opens ℝ) : Set ℝ)) (fun _ => Opens.isOpen _)
-    (fun z hz => by
-      obtain ⟨O, hO, hzO⟩ := hS z trivial
-      exact mem_iUnion.2 ⟨⟨O, hO⟩, hsub hz, hzO⟩)
-  have hd0 : (0 : ℝ) < (q' : ℝ) - q := sub_pos.2 hlt
-  obtain ⟨n, hn⟩ := exists_nat_gt (((q' : ℝ) - q) / δ)
-  have hn0 : (0 : ℝ) < n := (div_pos hd0 hδ).trans hn
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := Nat.exists_eq_succ_of_ne_zero (by exact_mod_cast hn0.ne')
-  set d : ℝ := ((q' : ℝ) - q) / ((m + 1 : ℕ) : ℝ) with hd
-  have hdpos : 0 < d := div_pos hd0 hn0
-  have hdδ : d < δ := by
-    rw [hd, div_lt_iff₀ hn0]; rw [div_lt_iff₀ hδ] at hn; linarith
-  have hnd : ((m + 1 : ℕ) : ℝ) * d = (q' : ℝ) - q := by rw [hd]; field_simp
-  let p : ℕ → ℝ := fun k => (q : ℝ) + k * d
-  have hprat : ∀ k : ℕ, p k ∈ range ((↑) : ℚ → ℝ) := fun k =>
-    ⟨q + k * ((q' - q) / ((m + 1 : ℕ) : ℚ)), by simp only [p, hd]; push_cast; ring⟩
-  have hstep : ∀ k : ℕ, k < m + 1 → ∃ O ∈ S, rationalLine.le (V ⊓ O) (p k) (p (k + 1)) := by
-    intro k hk
-    have hkn : (k : ℝ) + 1 ≤ ((m + 1 : ℕ) : ℝ) := by exact_mod_cast hk
-    have hk0 : (0 : ℝ) ≤ k := k.cast_nonneg
-    have hpk : p k ∈ Icc (q : ℝ) q' := ⟨by simp only [p]; nlinarith, by simp only [p]; nlinarith⟩
-    obtain ⟨⟨O, hO⟩, hOb⟩ := hball (p k) hpk
-    refine ⟨O, hO, Or.inr ⟨by simp only [p]; push_cast; linarith, hprat k, hprat (k + 1),
-      fun z hz => hOb ?_⟩⟩
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    simp only [p] at hz; push_cast at hz
-    constructor <;> linarith [hz.1, hz.2]
-  have hchain : ∀ k : ℕ, k < m + 1 →
-      Relation.TransGen (fun a b => ∃ O ∈ S, rationalLine.le (V ⊓ O) a b) (p 0) (p (k + 1)) := by
-    intro k
-    induction k with
-    | zero => intro h0; exact Relation.TransGen.single (hstep 0 h0)
-    | succ k ih => intro hk; exact (ih (Nat.lt_of_succ_lt hk)).tail (hstep (k + 1) hk)
-  have h0 : p 0 = q := by simp [p]
-  have hN : p (m + 1) = q' := by simp only [p]; rw [hnd]; ring
-  rw [← h0, ← hN]
-  exact hchain m (Nat.lt_succ_self m)
+theorem rationalLine_absolutelyMinimal : rationalLine.AbsolutelyMinimal :=
+  Precausality.absolutelyMinimal_iff.2 (rationalLinePre_glues ⊤)
 
 theorem rationalLine_not_leNested_spacelikeLine : ¬ rationalLine.LeNested spacelikeLine := fun h =>
   zero_ne_one (h (show rationalLine.le ⊤ 0 1 from

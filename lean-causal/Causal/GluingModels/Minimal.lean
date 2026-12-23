@@ -33,12 +33,13 @@ absolutely minimal, the inventory of `T-abs-gluing-models` needs both forms of g
 proves the forms the strict library lacks; the forms it has are cited in the inventory table
 (`lean-causal/campaign/T-abs-gluing-models/REPORT.json`).
 
+* From the gluing of their precausalities, proved where each is built (`docs/GLUING-DESIGN.md`, § 4,
+  step 1): `spacelikeLine`, `halfChronoLine`, `isolatedLine`, `closedHalfLine`, `cutLine a`,
+  `veeCausality`, `sierpinskiCausality`, `diagonalCausality`, `pointSpace`.
 * From causal arc-connectedness (`cor:causalement_connexe_minimal`, `ETT.tex:458`, on every open):
-  `spacelikeLine`, `halfChronoLine`, `isolatedLine`, `closedHalfLine`, the duals of the membranes.
-* By hand, without arc-connectedness: `cutLine a` (a timelike chain, the step across `a` taken in
-  one member of the cover), `veeCausality` and `sierpinskiCausality` (the opens of a finite
-  space), `diagonalCausality`, `pointSpace`, and Galileo's spacetime with a point as space
-  (`galileo 0`, `ex:causalities_lines` item 4 at `n = 0`; a subdivision of the time segment).
+  the duals of the membranes.
+* By hand: Galileo's spacetime with a point as space (`galileo 0`, `ex:causalities_lines` item 4 at
+  `n = 0`; a subdivision of the time segment).
 * The transparent-point line (`cexemple:point_transparent`, `ETT.tex:472`) is glued on `M`
   (`transparentLine_absolutelyMinimal`) and not hereditarily (`transparentLine_not_hereditary`):
   it is the object that separates the two forms of OQ-95.
@@ -65,17 +66,17 @@ open Set TopologicalSpace Topology Relation
 
 /-! ### Lines -/
 
-/-- The spacelike line glues hereditarily (it is causally arc-connected). -/
+/-- The spacelike line glues hereditarily. -/
 theorem spacelikeLine_hereditary : ∀ W : Opens ℝ, spacelikeLine.AbsolutelyMinimalOn W :=
-  forall_of_causallyArcConnected spacelikeLine_causallyArcConnected
+  spacelikeLinePre_glues
 
 /-- The half-chronological line glues hereditarily. -/
 theorem halfChronoLine_hereditary : ∀ W : Opens ℝ, halfChronoLine.AbsolutelyMinimalOn W :=
-  forall_of_causallyArcConnected halfChronoLine_causallyArcConnected
+  halfChronoLinePre_glues
 
 /-- The line with an isolated origin glues hereditarily. -/
 theorem isolatedLine_hereditary : ∀ W : Opens ℝ, isolatedLine.AbsolutelyMinimalOn W :=
-  forall_of_causallyArcConnected isolatedLine_causallyArcConnected
+  isolatedLinePre_glues
 
 theorem isolatedLine_minimal : isolatedLine.AbsolutelyMinimal :=
   absolutelyMinimal_of_forall isolatedLine_hereditary
@@ -83,7 +84,7 @@ theorem isolatedLine_minimal : isolatedLine.AbsolutelyMinimal :=
 /-- The closed half-line glues hereditarily. -/
 theorem closedHalfLine_hereditary :
     ∀ W : Opens ClosedHalfLine, closedHalfLine.AbsolutelyMinimalOn W :=
-  forall_of_causallyArcConnected closedHalfLine_causallyArcConnected
+  closedHalfLinePre_glues
 
 theorem closedHalfLine_minimal : closedHalfLine.AbsolutelyMinimal :=
   absolutelyMinimal_of_forall closedHalfLine_hereditary
@@ -113,67 +114,20 @@ variable {a : ℝ} {S : Set (Opens ℝ)} {V : Opens ℝ}
 the line cut at `a`. -/
 theorem cutLine_chain_of_timelike {u : ℝ} : ∀ v : ℝ,
     TransGen (fun p q => ∃ O ∈ S, timelikeLine.lt (V ⊓ O) p q) u v → a ∉ Ioc u v →
-    TransGen (fun p q => ∃ O ∈ S, (cutLine a).lt (V ⊓ O) p q) u v := by
-  intro v h
-  induction h with
-  | single hl =>
-    intro ha
-    obtain ⟨O, hO, hlt, hsub⟩ := hl
-    exact TransGen.single ⟨O, hO, hlt, fun hb => ha (hb ▸ ⟨hlt, le_rfl⟩), hsub⟩
-  | @tail b c hc hl ih =>
-    intro ha
-    obtain ⟨O, hO, hlt, hsub⟩ := hl
-    have hub : u < b := (Precausality.lt_of_transGen hc).1
-    refine (ih fun h' => ha ⟨h'.1, h'.2.trans hlt.le⟩).tail ⟨O, hO, hlt, fun hb => ?_, hsub⟩
-    exact ha (hb ▸ ⟨hub.trans hlt, le_rfl⟩)
+    TransGen (fun p q => ∃ O ∈ S, (cutLine a).lt (V ⊓ O) p q) u v :=
+  cutLinePre_chain_of_timelike
 
 /-- The chronological half of the cut line's hereditary gluing. -/
 theorem cutLine_lt_chain {W : Opens ℝ} (hS : ∀ x ∈ W, ∃ O ∈ S, x ∈ O) (hV : V ≤ W) {x y : ℝ}
     (hxy : (cutLine a).lt V x y) :
-    TransGen (fun p q => ∃ O ∈ S, (cutLine a).lt (V ⊓ O) p q) x y := by
-  obtain ⟨hlt, hya, hsub⟩ := hxy
-  have htl : ∀ u v, u < v → Icc u v ⊆ (V : Set ℝ) →
-      TransGen (fun p q => ∃ O ∈ S, timelikeLine.lt (V ⊓ O) p q) u v := fun u v huv hs =>
-    ((timelikeLine_absolutelyMinimalOn W) S hS V hV u v).2 ⟨huv, hs⟩
-  by_cases ha : a ∈ Ioc x y
-  · -- the step across `a`, inside one member of the cover
-    have hay : a < y := lt_of_le_of_ne ha.2 (Ne.symm hya)
-    have haV : a ∈ V := hsub ⟨ha.1.le, ha.2⟩
-    obtain ⟨O₀, hO₀, haO₀⟩ := hS a (hV haV)
-    obtain ⟨l, r, ⟨hl, hr⟩, hlr⟩ :=
-      mem_nhds_iff_exists_Ioo_subset.1 ((V ⊓ O₀).isOpen.mem_nhds ⟨haV, haO₀⟩)
-    set u := (max l x + a) / 2 with hu
-    set w := (a + min r y) / 2 with hw
-    have hlx : max l x < a := max_lt hl ha.1
-    have hry : a < min r y := lt_min hr hay
-    have hxu : x < u := by have := le_max_right l x; rw [hu]; linarith
-    have hua : u < a := by rw [hu]; linarith
-    have haw : a < w := by rw [hw]; linarith
-    have hwy : w < y := by have := min_le_right r y; rw [hw]; linarith
-    have hlu : l < u := by have := le_max_left l x; rw [hu]; linarith
-    have hwr : w < r := by have := min_le_left r y; rw [hw]; linarith
-    have h₁ := cutLine_chain_of_timelike (a := a) u
-      (htl x u hxu (fun z hz => hsub ⟨hz.1, hz.2.trans (hua.trans hay).le⟩))
-      (fun h => absurd (h.2.trans_lt hua) (lt_irrefl a))
-    have h₂ : ∃ O ∈ S, (cutLine a).lt (V ⊓ O) u w :=
-      ⟨O₀, hO₀, hua.trans haw, haw.ne', fun z hz => hlr ⟨hlu.trans_le hz.1, hz.2.trans_lt hwr⟩⟩
-    have h₃ := cutLine_chain_of_timelike (a := a) (u := w) y
-      (htl w y hwy (fun z hz => hsub ⟨(hxu.trans (hua.trans haw)).le.trans hz.1, hz.2⟩))
-      (fun h => absurd (haw.trans h.1) (lt_irrefl a))
-    exact (h₁.tail h₂).trans h₃
-  · exact cutLine_chain_of_timelike y (htl x y hlt hsub) ha
+    TransGen (fun p q => ∃ O ∈ S, (cutLine a).lt (V ⊓ O) p q) x y :=
+  cutLinePre_lt_chain hS hV hxy
 
 /-- **The line cut at `a` glues hereditarily**, by hand rather than from causal arc-connectedness
 (which is argued to fail, no causal curve crossing `a` upwards, but is not proved here): a timelike
 chain whose right ends avoid `a`, the step across `a` taken in one member of the cover. -/
-theorem cutLine_hereditary (a : ℝ) : ∀ W : Opens ℝ, (cutLine a).AbsolutelyMinimalOn W := by
-  intro W S hS V hV x y
-  refine ⟨fun hxy => ?_, fun hxy => cutLine_lt_chain hS hV hxy⟩
-  rcases hxy with ⟨rfl, hx⟩ | hlt
-  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-    exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
-  · exact TransGen.mono (fun p q ⟨O, hO, h⟩ => ⟨O, hO, (cutLine a).le_of_lt h⟩)
-      (cutLine_lt_chain hS hV hlt)
+theorem cutLine_hereditary (a : ℝ) : ∀ W : Opens ℝ, (cutLine a).AbsolutelyMinimalOn W :=
+  cutLinePre_glues a
 
 theorem cutLine_minimal (a : ℝ) : (cutLine a).AbsolutelyMinimal :=
   absolutelyMinimal_of_forall (cutLine_hereditary a)
@@ -198,71 +152,27 @@ theorem loopFan_minimal : loopFan.AbsolutelyMinimal :=
 
 /-- **The vee glues hereditarily**: in each open `W`, a cover of `W` has a member containing
 `left` (hence `mid`) when `left ∈ W`, and one containing `right` (hence `mid`) when `right ∈ W`. -/
-theorem veeCausality_hereditary : ∀ W : Opens Vee, veeCausality.AbsolutelyMinimalOn W := by
-  intro W S hS V hV x y
-  have step : ∀ {O : Opens Vee}, O ∈ S → ∀ {a b : Vee}, a ∈ V → b ∈ V → a ∈ O → b ∈ O →
-      a.rank ≤ b.rank →
-      TransGen (fun a b => ∃ O ∈ S, veeCausality.le (V ⊓ O) a b) a b :=
-    fun hO _ _ ha hb haO hbO hab => TransGen.single ⟨_, hO, ⟨ha, haO⟩, ⟨hb, hbO⟩, hab⟩
-  refine ⟨?_, ?_⟩
-  · rintro ⟨hx, hy, hxy⟩
-    cases x <;> cases y
-    · obtain ⟨O, hO, h⟩ := hS _ (hV hx); exact step hO hx hy h h le_rfl
-    · obtain ⟨O, hO, h⟩ := hS _ (hV hx)
-      exact step hO hx hy h (Vee.mid_mem_of_left_mem O h) (by decide)
-    · have hmV : Vee.mid ∈ V := Vee.mid_mem_of_left_mem V hx
-      obtain ⟨Ol, hOl, hl⟩ := hS _ (hV hx)
-      obtain ⟨Or, hOr, hr⟩ := hS _ (hV hy)
-      exact (step hOl hx hmV hl (Vee.mid_mem_of_left_mem Ol hl) (by decide)).trans
-        (step hOr hmV hy (Vee.mid_mem_of_right_mem Or hr) hr (by decide))
-    · exact absurd hxy (by decide)
-    · obtain ⟨O, hO, h⟩ := hS _ (hV hx); exact step hO hx hy h h le_rfl
-    · obtain ⟨O, hO, h⟩ := hS _ (hV hy)
-      exact step hO hx hy (Vee.mid_mem_of_right_mem O h) h (by decide)
-    · exact absurd hxy (by decide)
-    · exact absurd hxy (by decide)
-    · obtain ⟨O, hO, h⟩ := hS _ (hV hx); exact step hO hx hy h h le_rfl
-  · rintro ⟨hlV, hx, rfl⟩
-    obtain ⟨Ol, hOl, hl⟩ := hS _ (hV hlV)
-    exact TransGen.single ⟨Ol, hOl, ⟨hlV, hl⟩, hx, rfl⟩
+theorem veeCausality_hereditary : ∀ W : Opens Vee, veeCausality.AbsolutelyMinimalOn W :=
+  veePrecausality_glues
 
-/-- **The Sierpiński causality glues hereditarily**: on `M` by `sierpinskiCausality_absolutelyMinimal`;
-on an open `W ≠ ⊤` every open `V ≤ W` differs from `⊤`, so `≤_V` is the diagonal and `≪_V` empty. -/
+/-- **The Sierpiński causality glues hereditarily**: a cover of `⊤` contains `⊤`, and in an
+open `V ≠ ⊤` the relation `≤_V` is the diagonal and `≪_V` is empty (`sierpinskiPrecausality_glues`). -/
 theorem sierpinskiCausality_hereditary :
-    ∀ W : Opens Prop, sierpinskiCausality.AbsolutelyMinimalOn W := by
-  intro W
-  by_cases hW : W = ⊤
-  · subst hW
-    exact Precausality.absolutelyMinimal_iff.1 sierpinskiCausality_absolutelyMinimal
-  · intro S hS V hV x y
-    have hVt : V ≠ ⊤ := fun h => hW (top_le_iff.1 (h ▸ hV))
-    refine ⟨fun hxy => ?_, fun hxy => absurd hxy hVt⟩
-    rcases hxy with ⟨rfl, hx⟩ | h
-    · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-      exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
-    · exact absurd h hVt
+    ∀ W : Opens Prop, sierpinskiCausality.AbsolutelyMinimalOn W :=
+  sierpinskiPrecausality_glues
 
 /-- The diagonal causality of a discrete space glues hereditarily. -/
 theorem diagonalCausality_hereditary (M : Type*) [TopologicalSpace M] [DiscreteTopology M] :
-    ∀ W : Opens M, (diagonalCausality M).AbsolutelyMinimalOn W := by
-  intro W S hS V hV x y
-  refine ⟨fun hxy => ?_, fun hxy => ?_⟩ <;>
-  · obtain ⟨hx, -, rfl⟩ := hxy
-    obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-    exact TransGen.single ⟨O, hO, ⟨hx, hxO⟩, ⟨hx, hxO⟩, rfl⟩
+    ∀ W : Opens M, (diagonalCausality M).AbsolutelyMinimalOn W :=
+  diagonalPrecausality_glues M
 
 theorem diagonalCausality_minimal (M : Type*) [TopologicalSpace M] [DiscreteTopology M] :
     (diagonalCausality M).AbsolutelyMinimal :=
   absolutelyMinimal_of_forall (diagonalCausality_hereditary M)
 
 /-- The point space glues hereditarily. -/
-theorem pointSpace_hereditary : ∀ W : Opens Unit, pointSpace.AbsolutelyMinimalOn W := by
-  intro W S hS V hV x y
-  refine ⟨fun hxy => ?_, fun hxy => hxy.2.2.elim⟩
-  obtain ⟨hx, hy, -⟩ := hxy
-  obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-  have hyO : y ∈ O := Subsingleton.elim x y ▸ hxO
-  exact TransGen.single ⟨O, hO, ⟨hx, hxO⟩, ⟨hy, hyO⟩, trivial⟩
+theorem pointSpace_hereditary : ∀ W : Opens Unit, pointSpace.AbsolutelyMinimalOn W :=
+  pointSpacePre_glues
 
 theorem pointSpace_minimal : pointSpace.AbsolutelyMinimal :=
   absolutelyMinimal_of_forall pointSpace_hereditary

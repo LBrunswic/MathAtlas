@@ -367,3 +367,5 @@ rediscover. One fact per entry.
 | [0359](entries/0359-weakening-a-structure-without-breaking-instances.md) | pattern | To weaken a structure's fields, keep the old ones in a structure extending it, the new ones as defaults |
 | [0360](entries/0360-generated-glues-without-compatibility.md) | fact | A generated precausality glues when its pieces do, with no compatibility |
 | [0361](entries/0361-bool-families-of-causalities.md) | pitfall | A Bool-indexed family of causalities written with `cond` has no rfl bridge to its precausalities |
+| [0362](entries/0362-gluing-by-the-timelike-chains.md) | pattern | A causality cut out of the timelike line glues by the timelike line's chains, without curves |
+| [0363](entries/0363-openness-clauses-behind-a-precausality.md) | pitfall | Rebuilding a causality on a named precausality: what breaks in the openness clauses |

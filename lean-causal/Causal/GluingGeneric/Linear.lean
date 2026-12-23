@@ -36,8 +36,8 @@ lightlike line (`linearCausality_real`).
 
 ## SCOPE (disclosed)
 
-* The other `Causal.Chains` constructions (`bowtie`, `fan`, `totalLine`, `diagonalCausality`) are
-  `Causality.ofRelation` sites, treated in `Causal.GluingGeneric.OfRelation`.
+* The other `Causal.Chains` constructions (`bowtie`, `fan`, `totalLine`, `Causality.ofRelation`
+  sites, and `diagonalCausality`) are treated in `Causal.GluingGeneric.OfRelation`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

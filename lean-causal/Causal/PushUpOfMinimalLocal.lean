@@ -20,7 +20,7 @@ coincide: `AbsolutelyMinimal.pushUp_iff_locallyPushUp` (`T1`),
 points, `T0` and not `T1`, absolutely minimal, locally push-up, not push-up:
 `veeCausality_separates_pushUp`, `not_pushUp_of_absolutelyMinimal_of_locallyPushUp_T0`.
 **`T-abs-pushup-of-minimal-local/4-local-push-up-necessary`** — the half-chronological line
-`halfChronoLine` (`Causal/LinesReachable.lean:236`) is causally arc-connected, absolutely minimal,
+`halfChronoLine` (`Causal/LinesReachable.lean:272`) is causally arc-connected, absolutely minimal,
 globally hyperbolic, causal, strongly causal (both forms), causally open, tarentin, has a time
 function and extending causal curves, and is neither locally push-up nor push-up:
 `halfChronoLine_separates_pushUp`; also `halfChronoLine_causallyArcConnected`,
@@ -82,6 +82,8 @@ function and extending causal curves, and is neither locally push-up nor push-up
   line's one-line argument. It is not causally plain (`halfChronoLine_not_causallyPlain`), as it
   must not be (`pushUp_of_causallyPlain_of_absolutelyMinimal`), and has no chronal neighbours
   (`halfChronoLine_not_chronalNeighbours`: nothing is `≪ -1`).
+* `veeCausality` is built on `veePrecausality`, which glues (`veePrecausality_glues`;
+  `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -257,8 +259,8 @@ theorem t0Space : T0Space Vee := by
 
 end Vee
 
-/-- **The vee's causality.** -/
-def veeCausality : Causality Vee where
+/-- The vee's precausality. -/
+def veePrecausality : Precausality Vee where
   le U x y := x ∈ U ∧ y ∈ U ∧ x.rank ≤ y.rank
   lt U x y := Vee.left ∈ U ∧ x ≠ Vee.right ∧ y = Vee.mid
   le_mem_left h := h.1
@@ -277,6 +279,40 @@ def veeCausality : Causality Vee where
   lt_trans h₁ h₂ := ⟨h₁.1, h₁.2.1, h₂.2.2⟩
   le_mono h _ _ h' := ⟨h h'.1, h h'.2.1, h'.2.2⟩
   lt_mono h _ _ h' := ⟨h h'.1, h'.2⟩
+
+/-- **The vee glues**: in each open `W`, a cover of `W` has a member containing `left` (hence `mid`)
+when `left ∈ W`, and one containing `right` (hence `mid`) when `right ∈ W`. -/
+theorem veePrecausality_glues : veePrecausality.Glues := by
+  intro W S hS V hV x y
+  have step : ∀ {O : Opens Vee}, O ∈ S → ∀ {a b : Vee}, a ∈ V → b ∈ V → a ∈ O → b ∈ O →
+      a.rank ≤ b.rank →
+      TransGen (fun a b => ∃ O ∈ S, veePrecausality.le (V ⊓ O) a b) a b :=
+    fun hO _ _ ha hb haO hbO hab => TransGen.single ⟨_, hO, ⟨ha, haO⟩, ⟨hb, hbO⟩, hab⟩
+  refine ⟨?_, ?_⟩
+  · rintro ⟨hx, hy, hxy⟩
+    cases x <;> cases y
+    · obtain ⟨O, hO, h⟩ := hS _ (hV hx); exact step hO hx hy h h le_rfl
+    · obtain ⟨O, hO, h⟩ := hS _ (hV hx)
+      exact step hO hx hy h (Vee.mid_mem_of_left_mem O h) (by decide)
+    · have hmV : Vee.mid ∈ V := Vee.mid_mem_of_left_mem V hx
+      obtain ⟨Ol, hOl, hl⟩ := hS _ (hV hx)
+      obtain ⟨Or, hOr, hr⟩ := hS _ (hV hy)
+      exact (step hOl hx hmV hl (Vee.mid_mem_of_left_mem Ol hl) (by decide)).trans
+        (step hOr hmV hy (Vee.mid_mem_of_right_mem Or hr) hr (by decide))
+    · exact absurd hxy (by decide)
+    · obtain ⟨O, hO, h⟩ := hS _ (hV hx); exact step hO hx hy h h le_rfl
+    · obtain ⟨O, hO, h⟩ := hS _ (hV hy)
+      exact step hO hx hy (Vee.mid_mem_of_right_mem O h) h (by decide)
+    · exact absurd hxy (by decide)
+    · exact absurd hxy (by decide)
+    · obtain ⟨O, hO, h⟩ := hS _ (hV hx); exact step hO hx hy h h le_rfl
+  · rintro ⟨hlV, hx, rfl⟩
+    obtain ⟨Ol, hOl, hl⟩ := hS _ (hV hlV)
+    exact TransGen.single ⟨Ol, hOl, ⟨hlV, hl⟩, hx, rfl⟩
+
+/-- **The vee's causality.** -/
+def veeCausality : Causality Vee where
+  toPrecausality := veePrecausality
   le_of_lt := by
     rintro U x y ⟨hl, hx, rfl⟩
     refine ⟨?_, Vee.mid_mem_of_left_mem U hl, ?_⟩
@@ -295,6 +331,8 @@ def veeCausality : Causality Vee where
     rw [Vee.isOpen_iff]
     exact ⟨fun h => ⟨h.1, by decide, h.2.2⟩, fun h => absurd rfl h.2.1⟩
 
+theorem veeCausality_toPrecausality : veeCausality.toPrecausality = veePrecausality := rfl
+
 theorem veeCausality_le {U : Opens Vee} {x y : Vee} :
     veeCausality.le U x y ↔ x ∈ U ∧ y ∈ U ∧ x.rank ≤ y.rank := Iff.rfl
 
@@ -303,33 +341,8 @@ theorem veeCausality_lt {U : Opens Vee} {x y : Vee} :
 
 /-- The vee is absolutely minimal: a cover contains an open containing `left`, hence `{left, mid}`,
 and one containing `right`, hence `{mid, right}`. -/
-theorem veeCausality_absolutelyMinimal : veeCausality.AbsolutelyMinimal := by
-  rw [Precausality.absolutelyMinimal_iff]
-  intro S hS V _ x y
-  obtain ⟨Ol, hOl, hl⟩ := hS Vee.left trivial
-  obtain ⟨Or, hOr, hr⟩ := hS Vee.right trivial
-  obtain ⟨Om, hOm, hm⟩ := hS Vee.mid trivial
-  have hml : Vee.mid ∈ Ol := Vee.mid_mem_of_left_mem Ol hl
-  have hmr : Vee.mid ∈ Or := Vee.mid_mem_of_right_mem Or hr
-  have step : ∀ {O : Opens Vee}, O ∈ S → ∀ {a b : Vee}, a ∈ V → b ∈ V → a ∈ O → b ∈ O →
-      a.rank ≤ b.rank →
-      TransGen (fun a b => ∃ O ∈ S, veeCausality.le (V ⊓ O) a b) a b :=
-    fun hO _ _ ha hb haO hbO hab => TransGen.single ⟨_, hO, ⟨ha, haO⟩, ⟨hb, hbO⟩, hab⟩
-  refine ⟨?_, ?_⟩
-  · rintro ⟨hx, hy, hxy⟩
-    cases x <;> cases y
-    · exact step hOl hx hy hl hl le_rfl
-    · exact step hOl hx hy hl hml (by decide)
-    · have hmV : Vee.mid ∈ V := Vee.mid_mem_of_left_mem V hx
-      exact (step hOl hx hmV hl hml (by decide)).trans (step hOr hmV hy hmr hr (by decide))
-    · exact absurd hxy (by decide)
-    · exact step hOm hx hy hm hm le_rfl
-    · exact step hOr hx hy hmr hr (by decide)
-    · exact absurd hxy (by decide)
-    · exact absurd hxy (by decide)
-    · exact step hOr hx hy hr hr le_rfl
-  · rintro ⟨hlV, hx, rfl⟩
-    exact TransGen.single ⟨Ol, hOl, ⟨hlV, hl⟩, hx, rfl⟩
+theorem veeCausality_absolutelyMinimal : veeCausality.AbsolutelyMinimal :=
+  Precausality.absolutelyMinimal_iff.2 (veePrecausality_glues ⊤)
 
 /-- Push-up on `{left, mid}`. -/
 theorem veeCausality_pushUpOn_lower : veeCausality.PushUpOn Vee.lower := by

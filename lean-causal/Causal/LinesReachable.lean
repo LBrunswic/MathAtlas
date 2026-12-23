@@ -71,6 +71,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
   of Minkowski space minus a point seen as a Lorentzian manifold. Everything in
   `prop:K_plongement_ordre` reads the relations of `M` only, so the counterexample is one; the
   two causalities agree on `U = M`.
+* `halfChronoLine` is built on `halfChronoLinePre`, which glues (`halfChronoLinePre_glues`;
+  `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -231,9 +233,8 @@ theorem isOpen_halfChrono_left (U : Opens ℝ) (y : ℝ) :
   rw [this]
   exact isOpen_Ioi.inter (isOpen_setOf_lt_and_Icc_subset_left U y)
 
-/-- The **half-chronological line**: the causal relation of the timelike line, and the
-chronological relation of the timelike line restricted to the points after `-1`. -/
-def halfChronoLine : Causality ℝ where
+/-- The precausality of the half-chronological line. -/
+def halfChronoLinePre : Precausality ℝ where
   le U x y := x ≤ y ∧ Icc x y ⊆ (U : Set ℝ)
   lt U x y := -1 < x ∧ x < y ∧ Icc x y ⊆ (U : Set ℝ)
   le_mem_left h := h.2 (left_mem_Icc.2 h.1)
@@ -246,9 +247,35 @@ def halfChronoLine : Causality ℝ where
     Icc_subset_Icc_union_Icc.trans (union_subset h₁.2.2 h₂.2.2)⟩
   le_mono h _ _ h' := ⟨h'.1, fun _ hz => h (h'.2 hz)⟩
   lt_mono h _ _ h' := ⟨h'.1, h'.2.1, fun _ hz => h (h'.2.2 hz)⟩
+
+/-- **The half-chronological line glues**: every point of a chronological chain of the timelike line
+from `x` lies after `x`, hence after `-1`. -/
+theorem halfChronoLinePre_glues : halfChronoLinePre.Glues := by
+  intro W S hS V hV x y
+  refine ⟨(timelikeLinePre_glues W S hS V hV x y).1, ?_⟩
+  rintro ⟨hx, hxy, hsub⟩
+  have hc := (timelikeLinePre_glues W S hS V hV x y).2 ⟨hxy, hsub⟩
+  have key : ∀ b, TransGen (fun a b => ∃ O ∈ S, timelikeLinePre.lt (V ⊓ O) a b) x b →
+      TransGen (fun a b => ∃ O ∈ S, halfChronoLinePre.lt (V ⊓ O) a b) x b ∧ x < b := by
+    intro b hb
+    induction hb with
+    | single hl =>
+      obtain ⟨O, hO, hl⟩ := hl
+      exact ⟨TransGen.single ⟨O, hO, hx, hl⟩, hl.1⟩
+    | tail _ hl ih =>
+      obtain ⟨O, hO, hl⟩ := hl
+      exact ⟨ih.1.tail ⟨O, hO, hx.trans ih.2, hl⟩, ih.2.trans hl.1⟩
+  exact (key y hc).1
+
+/-- The **half-chronological line**: the causal relation of the timelike line, and the
+chronological relation of the timelike line restricted to the points after `-1`. -/
+def halfChronoLine : Causality ℝ where
+  toPrecausality := halfChronoLinePre
   le_of_lt h := ⟨h.2.1.le, h.2.2⟩
   isOpen_lt_right := isOpen_halfChrono_right
   isOpen_lt_left := isOpen_halfChrono_left
+
+theorem halfChronoLine_toPrecausality : halfChronoLine.toPrecausality = halfChronoLinePre := rfl
 
 section HalfChrono
 
@@ -264,24 +291,8 @@ theorem halfChronoLine_tarentin : halfChronoLine.Tarentin := timelikeLine_tarent
 
 theorem halfChronoLine_isCausal : halfChronoLine.IsCausal := timelikeLine_isCausal
 
-theorem halfChronoLine_absolutelyMinimal : halfChronoLine.AbsolutelyMinimal := by
-  rw [Precausality.absolutelyMinimal_iff]
-  intro S hS V hV x y
-  refine ⟨fun h => ((timelikeLine_absolutelyMinimalOn ⊤) S hS V hV x y).1 h, ?_⟩
-  rintro ⟨hx, hxy, hsub⟩
-  have hc := ((timelikeLine_absolutelyMinimalOn ⊤) S hS V hV x y).2 ⟨hxy, hsub⟩
-  -- every point of a chronological chain from `x` lies after `x`, hence after `-1`
-  have key : ∀ b, TransGen (fun a b => ∃ O ∈ S, timelikeLine.lt (V ⊓ O) a b) x b →
-      TransGen (fun a b => ∃ O ∈ S, halfChronoLine.lt (V ⊓ O) a b) x b ∧ x < b := by
-    intro b hb
-    induction hb with
-    | single hl =>
-      obtain ⟨O, hO, hl⟩ := hl
-      exact ⟨TransGen.single ⟨O, hO, hx, hl⟩, hl.1⟩
-    | tail _ hl ih =>
-      obtain ⟨O, hO, hl⟩ := hl
-      exact ⟨ih.1.tail ⟨O, hO, hx.trans ih.2, hl⟩, ih.2.trans hl.1⟩
-  exact (key y hc).1
+theorem halfChronoLine_absolutelyMinimal : halfChronoLine.AbsolutelyMinimal :=
+  Precausality.absolutelyMinimal_iff.2 (halfChronoLinePre_glues ⊤)
 
 theorem halfChronoLine_Jminus_zero : halfChronoLine.Jminus ⊤ {0} = Iic 0 := by
   ext z; simp

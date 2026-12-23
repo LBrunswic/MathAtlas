@@ -95,6 +95,8 @@ reached by a future, resp. past, chronal curve of `M` lying in `O` before its en
   `timelikeLine_pastBoundary_Ioi_nonempty`); the closed half-line `[0, ∞)` (`closedHalfLine`, a
   causally arc-connected causality on `Ici (0 : ℝ)`) has an endpoint with `I⁻ = ∅ ≠ I⁺`
   (`closedHalfLine_oneSided`). No `sorry`.
+* `isolatedLine` and `closedHalfLine` are built on their precausalities, which glue
+  (`isolatedLinePre_glues`, `closedHalfLinePre_glues`; `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -506,10 +508,11 @@ theorem timelikeLine_pastBoundary_Ioi_nonempty : (timelikeLine.pastBoundary (Ioi
     (fun p _ => timelikeLine_hasChronalNeighbour p)
   rwa [timelikeLine_futureBoundary_Ioi, empty_union] at h
 
-/-- **The line with a chronologically isolated origin**: the timelike line of `ℝ ∖ {0}`, with `0`
-related to itself only. `x ≤_U y` iff `x = y ∈ U`, or `x < y` and `[x, y] ⊆ U ∖ {0}`; `x ≪_U y`
-iff `x < y` and `[x, y] ⊆ U ∖ {0}`. -/
-def isolatedLine : Causality ℝ where
+/-- The open set `ℝ ∖ {0}`. -/
+def puncturedLine : Opens ℝ := ⟨{0}ᶜ, isOpen_compl_singleton⟩
+
+/-- The precausality of the line with a chronologically isolated origin. -/
+def isolatedLinePre : Precausality ℝ where
   le U x y := (x = y ∧ x ∈ U) ∨ (x < y ∧ Icc x y ⊆ (U : Set ℝ) ∩ {0}ᶜ)
   lt U x y := x < y ∧ Icc x y ⊆ (U : Set ℝ) ∩ {0}ᶜ
   le_mem_left h := by
@@ -535,14 +538,33 @@ def isolatedLine : Causality ℝ where
     · exact Or.inl ⟨h1, h h2⟩
     · exact Or.inr ⟨h1, fun _ hz => ⟨h (h2 hz).1, (h2 hz).2⟩⟩
   lt_mono h _ _ h' := ⟨h'.1, fun _ hz => ⟨h (h'.2 hz).1, (h'.2 hz).2⟩⟩
+
+/-- **The line with an isolated origin glues**: in `V` its chronology is that of the timelike line in
+`V ∖ {0}`. -/
+theorem isolatedLinePre_glues : isolatedLinePre.Glues := by
+  intro W S hS V hV x y
+  have key : isolatedLinePre.lt V x y →
+      Relation.TransGen (fun a b => ∃ O ∈ S, isolatedLinePre.lt (V ⊓ O) a b) x y := fun hxy =>
+    ((timelikeLinePre_glues W S hS (V ⊓ puncturedLine) (inf_le_left.trans hV) x y).2 hxy).mono
+      fun _ _ ⟨O, hO, h⟩ => ⟨O, hO, h.1, fun _ hz => ⟨⟨(h.2 hz).1.1, (h.2 hz).2⟩, (h.2 hz).1.2⟩⟩
+  refine ⟨fun hxy => ?_, key⟩
+  rcases hxy with ⟨rfl, hx⟩ | hxy
+  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
+    exact Relation.TransGen.single ⟨O, hO, Or.inl ⟨rfl, hx, hxO⟩⟩
+  · exact (key hxy).mono fun _ _ ⟨O, hO, h⟩ => ⟨O, hO, Or.inr h⟩
+
+/-- **The line with a chronologically isolated origin**: the timelike line of `ℝ ∖ {0}`, with `0`
+related to itself only. `x ≤_U y` iff `x = y ∈ U`, or `x < y` and `[x, y] ⊆ U ∖ {0}`; `x ≪_U y`
+iff `x < y` and `[x, y] ⊆ U ∖ {0}`. -/
+def isolatedLine : Causality ℝ where
+  toPrecausality := isolatedLinePre
   le_of_lt h := Or.inr h
   isOpen_lt_right U x :=
     isOpen_setOf_lt_and_Icc_subset_right (U ⊓ ⟨{0}ᶜ, isOpen_compl_singleton⟩) x
   isOpen_lt_left U y :=
     isOpen_setOf_lt_and_Icc_subset_left (U ⊓ ⟨{0}ᶜ, isOpen_compl_singleton⟩) y
 
-/-- The open set `ℝ ∖ {0}`. -/
-def puncturedLine : Opens ℝ := ⟨{0}ᶜ, isOpen_compl_singleton⟩
+theorem isolatedLine_toPrecausality : isolatedLine.toPrecausality = isolatedLinePre := rfl
 
 theorem isolatedLine_lt {U : Opens ℝ} {x y : ℝ} :
     isolatedLine.lt U x y ↔ timelikeLine.lt (U ⊓ puncturedLine) x y := Iff.rfl
@@ -752,10 +774,8 @@ theorem closedHalfLine_isOpen_left (U : Opens ClosedHalfLine) (y : ClosedHalfLin
   rw [this]
   exact (isOpen_setOf_lt_and_Icc_subset_left ⟨V, hVo⟩ y.1).preimage continuous_subtype_val
 
-/-- **The closed half-line** `[0, ∞)` with the causality of the timelike line: `x ≤_U y` iff
-`x ≤ y` and `[x, y] ⊆ U`, `x ≪_U y` iff `x < y` and `[x, y] ⊆ U`. Its endpoint has a chronological
-future and no chronological past. -/
-def closedHalfLine : Causality ClosedHalfLine where
+/-- The precausality of the closed half-line. -/
+def closedHalfLinePre : Precausality ClosedHalfLine where
   le U x y := x ≤ y ∧ ∀ z : ClosedHalfLine, x ≤ z → z ≤ y → z ∈ U
   lt U x y := x < y ∧ ∀ z : ClosedHalfLine, x ≤ z → z ≤ y → z ∈ U
   le_mem_left h := h.2 _ le_rfl h.1
@@ -769,9 +789,75 @@ def closedHalfLine : Causality ClosedHalfLine where
     (le_total z y).elim (fun h => h₁.2 z h1 h) (fun h => h₂.2 z h h2)⟩
   le_mono h _ _ h' := ⟨h'.1, fun z h1 h2 => h (h'.2 z h1 h2)⟩
   lt_mono h _ _ h' := ⟨h'.1, fun z h1 h2 => h (h'.2 z h1 h2)⟩
+
+/-- A chain of the timelike line from a point of `[0, ∞)`, each step in the trace `V'` of `V` and in
+a trace of a member of `S` or in `]-∞, 0[`, is a chain of the half-line: no step is in `]-∞, 0[`. -/
+private theorem closedHalfLinePre_chain {S : Set (Opens ClosedHalfLine)} {V : Opens ClosedHalfLine}
+    {V' : Opens ℝ} (hV : Subtype.val ⁻¹' (V' : Set ℝ) = (V : Set ClosedHalfLine))
+    {r : ℝ → ℝ → Prop} {R : Opens ClosedHalfLine → ClosedHalfLine → ClosedHalfLine → Prop}
+    (hr : ∀ a b, r a b → a ≤ b)
+    (hR : ∀ (O : Opens ClosedHalfLine) (a b : ClosedHalfLine), r a.1 b.1 →
+      (∀ z, a ≤ z → z ≤ b → z ∈ V ⊓ O) → R (V ⊓ O) a b) {x : ClosedHalfLine} {b : ℝ}
+    (h : Relation.TransGen (fun a b : ℝ => ∃ O' : Opens ℝ, ((∃ O ∈ S, Subtype.val ⁻¹' (O' : Set ℝ) =
+      (O : Set ClosedHalfLine)) ∨ O' = ⟨Iio 0, isOpen_Iio⟩) ∧
+        r a b ∧ Icc a b ⊆ ((V' ⊓ O' : Opens ℝ) : Set ℝ)) x.1 b) :
+    ∃ hb : 0 ≤ b, Relation.TransGen (fun a b => ∃ O ∈ S, R (V ⊓ O) a b) x ⟨b, hb⟩ := by
+  have step : ∀ (a : ClosedHalfLine) (b : ℝ), (∃ O' : Opens ℝ, ((∃ O ∈ S,
+      Subtype.val ⁻¹' (O' : Set ℝ) = (O : Set ClosedHalfLine)) ∨ O' = ⟨Iio 0, isOpen_Iio⟩) ∧
+        r a.1 b ∧ Icc a.1 b ⊆ ((V' ⊓ O' : Opens ℝ) : Set ℝ)) →
+      ∃ hb : 0 ≤ b, ∃ O ∈ S, R (V ⊓ O) a ⟨b, hb⟩ := by
+    rintro a b ⟨O', hO', hab, hsub⟩
+    have hle := hr _ _ hab
+    refine ⟨le_trans a.2 hle, ?_⟩
+    rcases hO' with ⟨O, hO, hOO'⟩ | rfl
+    · refine ⟨O, hO, hR O a ⟨b, _⟩ hab ((closedHalfLine_between_iff ?_).2 hsub)⟩
+      show Subtype.val ⁻¹' ((V' : Set ℝ) ∩ O') = (V : Set ClosedHalfLine) ∩ O
+      rw [preimage_inter, hV, hOO']
+    · exact absurd (hsub (left_mem_Icc.2 hle)).2 (show ¬ a.1 < 0 from not_lt.2 a.2)
+  induction h with
+  | single h =>
+    obtain ⟨hb, h⟩ := step x _ h
+    exact ⟨hb, .single h⟩
+  | tail _ h ih =>
+    obtain ⟨ha, ih⟩ := ih
+    obtain ⟨hb, h⟩ := step ⟨_, ha⟩ _ h
+    exact ⟨hb, ih.tail h⟩
+
+/-- **The closed half-line glues**: a chain of the timelike line for the traces on `ℝ` of the cover,
+completed by `]-∞, 0[`, from a point of `[0, ∞)` never enters `]-∞, 0[`. -/
+theorem closedHalfLinePre_glues : closedHalfLinePre.Glues := by
+  intro W S hS V hV x y
+  obtain ⟨V', hVo, hV'⟩ := isOpen_induced_iff.1 V.isOpen
+  let S' : Set (Opens ℝ) := {O' | (∃ O ∈ S, Subtype.val ⁻¹' (O' : Set ℝ) =
+    (O : Set ClosedHalfLine)) ∨ O' = ⟨Iio 0, isOpen_Iio⟩}
+  have hS' : ∀ z ∈ (⟨V', hVo⟩ : Opens ℝ), ∃ O' ∈ S', z ∈ O' := by
+    intro z hz
+    rcases lt_or_ge z 0 with h0 | h0
+    · exact ⟨⟨Iio 0, isOpen_Iio⟩, Or.inr rfl, h0⟩
+    · have hzV : (⟨z, h0⟩ : ClosedHalfLine) ∈ (V : Set ClosedHalfLine) := by rw [← hV']; exact hz
+      obtain ⟨O, hO, hzO⟩ := hS _ (hV hzV)
+      obtain ⟨O', hOo, hO'⟩ := isOpen_induced_iff.1 O.isOpen
+      refine ⟨⟨O', hOo⟩, Or.inl ⟨O, hO, hO'⟩, ?_⟩
+      have h : (⟨z, h0⟩ : ClosedHalfLine) ∈ (O : Set ClosedHalfLine) := hzO
+      rw [← hO'] at h
+      exact h
+  have hglue := timelikeLinePre_glues ⟨V', hVo⟩ S' hS' ⟨V', hVo⟩ le_rfl x.1 y.1
+  refine ⟨fun hxy => ?_, fun hxy => ?_⟩
+  · exact (closedHalfLinePre_chain (r := (· ≤ ·)) hV' (fun _ _ h => h)
+      (fun _ _ _ h h' => ⟨h, h'⟩) (hglue.1 ⟨hxy.1, (closedHalfLine_between_iff hV').1 hxy.2⟩)).2
+  · exact (closedHalfLinePre_chain (r := (· < ·)) hV' (fun _ _ h => le_of_lt h)
+      (fun _ _ _ h h' => ⟨h, h'⟩) (hglue.2 ⟨hxy.1, (closedHalfLine_between_iff hV').1 hxy.2⟩)).2
+
+/-- **The closed half-line** `[0, ∞)` with the causality of the timelike line: `x ≤_U y` iff
+`x ≤ y` and `[x, y] ⊆ U`, `x ≪_U y` iff `x < y` and `[x, y] ⊆ U`. Its endpoint has a chronological
+future and no chronological past. -/
+def closedHalfLine : Causality ClosedHalfLine where
+  toPrecausality := closedHalfLinePre
   le_of_lt h := ⟨h.1.le, h.2⟩
   isOpen_lt_right := closedHalfLine_isOpen_right
   isOpen_lt_left := closedHalfLine_isOpen_left
+
+theorem closedHalfLine_toPrecausality : closedHalfLine.toPrecausality = closedHalfLinePre := rfl
 
 /-- The half-line is causally arc-connected. -/
 theorem closedHalfLine_causallyArcConnected : closedHalfLine.CausallyArcConnected := by

@@ -7,7 +7,7 @@ import Causal.CurvesExtend
 
 Programme target `T-abs-nested-transfer` (`programme/roadmap.toml:552`; layer 1, no label of
 `ETT.tex`; ETT-layer imports only, no model, no metric notion). `C` is the narrower causality,
-`C'` the wider: `LeNested C C'` (`Causal/NestedCausalities.lean:121`).
+`C'` the wider: `LeNested C C'` (`Causal/NestedCausalities.lean:124`).
 
 **`T-abs-nested-transfer/1-strongly-causal`** — `LeNested.stronglyCausal`; principal form
 `stronglyCausal_of_le_top`, through `CausallyConvexIn.of_le`.
@@ -224,10 +224,8 @@ theorem spacelikeLine_hasTimeFunction : spacelikeLine.HasTimeFunction :=
 
 /-- The spacelike line is absolutely minimal: `x ≤_V x` is localised in any member of a cover
 containing `x`, and `≪` is empty. -/
-theorem spacelikeLine_absolutelyMinimal : spacelikeLine.AbsolutelyMinimal := by
-  refine Precausality.absolutelyMinimal_iff.2 fun S hS V _ x y => ⟨fun h => ?_, fun h => h.elim⟩
-  obtain ⟨O, hO, hxO⟩ := hS x trivial
-  exact Relation.TransGen.single ⟨O, hO, h.1, h.2, hxO⟩
+theorem spacelikeLine_absolutelyMinimal : spacelikeLine.AbsolutelyMinimal :=
+  Precausality.absolutelyMinimal_iff.2 (spacelikeLinePre_glues ⊤)
 
 /-- The timelike line is strongly causal in the open form (`StronglyCausal.stronglyCausalOpen`:
 tarentin and causally open). -/

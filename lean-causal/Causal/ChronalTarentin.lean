@@ -60,7 +60,7 @@ tarentin, hence without chronal neighbours: the evidence's second way to
   (`def:strongly_tarentin_point`), part 2. It is strictly weaker: `globalLine` (`≪` only in `ℝ`
   itself) has `Z⁺ = Z⁻ = ℝ` and no chronal neighbours. Under absolute minimality on a `T1` space the
   two hypotheses coincide (`AbsolutelyMinimal.chronalNeighbours_iff_Z`,
-  `Causal/ChronalNeighbourBridge.lean:196`), so `globalLine`, not absolutely minimal, separates them
+  `Causal/ChronalNeighbourBridge.lean:222`), so `globalLine`, not absolutely minimal, separates them
   in the reading without gluing only (kb/0014, OQ-18).
 * **Neither hypothesis is necessary.** The lightlike line is tarentin (its `≤` is the timelike
   line's) with empty chronology, so `Z⁺ = Z⁻ = ∅` and no chronal neighbours: the edge does not
@@ -72,7 +72,7 @@ tarentin, hence without chronal neighbours: the evidence's second way to
   the first claim of `rem:tarentin_exemples` (`ETT.tex:689`, Lorentzian manifolds are tarentin): the
   library has no Lorentzian manifold, so neither remark is touched; `tarentin_of_Zplus_Zminus` is
   the abstract step.
-* **The separations.** The isolated line (`Causal/LocateExtension.lean:512`) is causally
+* **The separations.** The isolated line (`Causal/LocateExtension.lean:559`) is causally
   arc-connected, hence absolutely minimal: its entry holds in either reading; the ladder already
   records `causally_plain ⇏ chronal_neighbours` through `isolatedLine_separates_chronalNeighbours`,
   so this is the second way the evidence names. `globalLine_separates_tarentin` is not absolutely

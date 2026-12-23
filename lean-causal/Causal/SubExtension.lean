@@ -69,6 +69,8 @@ declarations left in the scaffold remainder, which imports this module, are
   only over over-extensions in that universe, which are not bounded in size by `M₁` or `M₂`.
 * `defi:ppcm`'s gluing (`Causal.Pushout`) closes the square and receives a unique map to every
   common over-extension under rigidity (`gluing_comm`, `exists_unique_desc`).
+* `pointSpace` is built on `pointSpacePre`, which glues (`pointSpacePre_glues`;
+  `docs/GLUING-DESIGN.md`, § 4, step 1), and no longer on `Causality.ofRelation`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -443,12 +445,33 @@ theorem timelikeLine_c_ext_connexe_hypotheses :
 
 /-! ### Rigidity is jointly satisfiable with the hypotheses of `prop:Cauchy_pgcd` -/
 
+/-- The precausality of the point space. -/
+def pointSpacePre : Precausality Unit where
+  le U x y := x ∈ U ∧ y ∈ U ∧ True
+  lt U x y := x ∈ U ∧ y ∈ U ∧ False
+  le_mem_left h := h.1
+  le_mem_right h := h.2.1
+  lt_mem_left h := h.1
+  lt_mem_right h := h.2.1
+  le_refl hx := ⟨hx, hx, trivial⟩
+  le_trans h₁ h₂ := ⟨h₁.1, h₂.2.1, trivial⟩
+  lt_trans h₁ h₂ := ⟨h₁.1, h₂.2.1, h₂.2.2⟩
+  le_mono h _ _ h' := ⟨h h'.1, h h'.2.1, h'.2.2⟩
+  lt_mono h _ _ h' := ⟨h h'.1, h h'.2.1, h'.2.2⟩
+
+/-- **The point space glues**, as every precausality of a point does. -/
+theorem pointSpacePre_glues : pointSpacePre.Glues :=
+  Precausality.absolutelyMinimalOn_of_subsingleton _
+
 /-- The point space: `Unit` with the causality whose causal relation on an open `U` relates any
-two points of `U`, and whose chronological relation is empty (`Causality.ofRelation`). -/
-def pointSpace : Causality Unit :=
-  Causality.ofRelation (fun _ _ => True) (fun _ _ => False) (fun _ => trivial)
-    (fun _ _ _ _ _ => trivial) (fun _ _ _ h _ => h) (fun _ _ _ => trivial)
-    (fun _ => by simp) (fun _ => by simp)
+two points of `U`, and whose chronological relation is empty. -/
+def pointSpace : Causality Unit where
+  toPrecausality := pointSpacePre
+  le_of_lt h := h.2.2.elim
+  isOpen_lt_right _ _ := by simp [pointSpacePre]
+  isOpen_lt_left _ _ := by simp [pointSpacePre]
+
+theorem pointSpace_toPrecausality : pointSpace.toPrecausality = pointSpacePre := rfl
 
 theorem pointSpace_globallyHyperbolic : pointSpace.GloballyHyperbolic :=
   ⟨fun x y _ _ => Subsingleton.elim x y, fun _ _ => (Set.toFinite _).isCompact⟩

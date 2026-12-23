@@ -78,6 +78,8 @@ gives the ladder's pair node `inextensible_nested` (`Causal.Causality.Inextensib
   and nothing ties the `C'`-extensions inside `V` to the `C`-inextensible curves of `W`.
 * `arctan` and `π` enter one proof only (`CoarsePoint.allRelated_extensible`), to reparametrise a
   curve's real parameter into a bounded interval; no metric of a spacetime is used.
+* `CoarsePoint.diag` is built on `CoarsePoint.diagPre`, which glues (`CoarsePoint.diagPre_glues`;
+  `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -239,8 +241,39 @@ theorem nearSet_subset (U : Opens CoarsePoint) {b : Bool} (h : near b ∈ U) :
   · exact hU.2 h
   · exact h
 
-/-- The causality in which a point is related only to itself: its causal curves are constant. -/
-def diag : Causality CoarsePoint where
+/-! ### Gluing: every precausality of the coarse space is absolutely minimal on every open set -/
+
+/-- Every open cover of a nonempty open `W` has a member containing `W`, so **every precausality of the
+coarse space is absolutely minimal on every open set** (DEC-167, either form). -/
+theorem absolutelyMinimalOn (Q : Precausality CoarsePoint) (W : Opens CoarsePoint) :
+    Q.AbsolutelyMinimalOn W := by
+  intro S hS V hVW x y
+  have hcover : (∃ z, z ∈ V) → ∃ O ∈ S, V ≤ O := by
+    rintro ⟨z, hz⟩
+    by_cases hfar : ∃ S', far S' ∈ V
+    · obtain ⟨S', hS'⟩ := hfar
+      obtain ⟨O, hO, hzO⟩ := hS _ (hVW hS')
+      refine ⟨O, hO, fun w _ => ?_⟩
+      have := eq_univ_of_far_mem O hzO
+      show w ∈ (O : Set CoarsePoint)
+      rw [this]
+      trivial
+    · obtain ⟨O, hO, hzO⟩ := hS z (hVW hz)
+      refine ⟨O, hO, fun w hw => ?_⟩
+      cases w with
+      | far S' => exact absurd ⟨S', hw⟩ hfar
+      | near b' =>
+        cases z with
+        | far S' => exact absurd ⟨S', hz⟩ hfar
+        | near b => exact nearSet_subset O hzO ⟨b', rfl⟩
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · obtain ⟨O, hO, hVO⟩ := hcover ⟨x, Q.le_mem_left h⟩
+    exact Relation.TransGen.single ⟨O, hO, by rwa [inf_eq_left.2 hVO]⟩
+  · obtain ⟨O, hO, hVO⟩ := hcover ⟨x, Q.lt_mem_left h⟩
+    exact Relation.TransGen.single ⟨O, hO, by rwa [inf_eq_left.2 hVO]⟩
+
+/-- The precausality of `diag`. -/
+def diagPre : Precausality CoarsePoint where
   le U x y := x ∈ U ∧ x = y
   lt _ _ _ := False
   le_mem_left h := h.1
@@ -252,9 +285,18 @@ def diag : Causality CoarsePoint where
   lt_trans h₁ _ := h₁.elim
   le_mono h _ _ h' := ⟨h h'.1, h'.2⟩
   lt_mono _ _ _ h' := h'.elim
+
+/-- `diagPre` glues, as every precausality of the coarse space does (`absolutelyMinimalOn`). -/
+theorem diagPre_glues : diagPre.Glues := absolutelyMinimalOn diagPre
+
+/-- The causality in which a point is related only to itself: its causal curves are constant. -/
+def diag : Causality CoarsePoint where
+  toPrecausality := diagPre
   le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem diag_toPrecausality : diag.toPrecausality = diagPre := rfl
 
 /-! ### The near side: a step from one near point to the other -/
 
@@ -468,36 +510,7 @@ theorem allRelated_inextensibleNestedOn_top :
     (LineDevelopment.allRelated CoarsePoint).InextensibleNestedOn diag ⊤ := fun _ _ hc =>
   absurd (allRelated_extensible hc.1) hc.2
 
-/-! ### Gluing: every precausality of the coarse space is absolutely minimal on every open set -/
-
-/-- Every open cover of a nonempty open `W` has a member containing `W`, so **every precausality of the
-coarse space is absolutely minimal on every open set** (DEC-167, either form). -/
-theorem absolutelyMinimalOn (Q : Precausality CoarsePoint) (W : Opens CoarsePoint) :
-    Q.AbsolutelyMinimalOn W := by
-  intro S hS V hVW x y
-  have hcover : (∃ z, z ∈ V) → ∃ O ∈ S, V ≤ O := by
-    rintro ⟨z, hz⟩
-    by_cases hfar : ∃ S', far S' ∈ V
-    · obtain ⟨S', hS'⟩ := hfar
-      obtain ⟨O, hO, hzO⟩ := hS _ (hVW hS')
-      refine ⟨O, hO, fun w _ => ?_⟩
-      have := eq_univ_of_far_mem O hzO
-      show w ∈ (O : Set CoarsePoint)
-      rw [this]
-      trivial
-    · obtain ⟨O, hO, hzO⟩ := hS z (hVW hz)
-      refine ⟨O, hO, fun w hw => ?_⟩
-      cases w with
-      | far S' => exact absurd ⟨S', hw⟩ hfar
-      | near b' =>
-        cases z with
-        | far S' => exact absurd ⟨S', hz⟩ hfar
-        | near b => exact nearSet_subset O hzO ⟨b', rfl⟩
-  refine ⟨fun h => ?_, fun h => ?_⟩
-  · obtain ⟨O, hO, hVO⟩ := hcover ⟨x, Q.le_mem_left h⟩
-    exact Relation.TransGen.single ⟨O, hO, by rwa [inf_eq_left.2 hVO]⟩
-  · obtain ⟨O, hO, hVO⟩ := hcover ⟨x, Q.lt_mem_left h⟩
-    exact Relation.TransGen.single ⟨O, hO, by rwa [inf_eq_left.2 hVO]⟩
+/-! ### The witness, bundled -/
 
 /-- `diag` is causal. -/
 theorem diag_isCausal : diag.IsCausal := fun _ _ h _ => h.2

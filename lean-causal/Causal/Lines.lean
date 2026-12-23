@@ -17,6 +17,9 @@ The three lines of `ex:causalities_lines` (`ETT.tex:265`) are constructed here; 
 is not claimed. The first half of `rem:deux_pushup` (`ETT.tex:314`) is proved: the lightlike
 line has the push-up property and is not causally plain.
 
+Each line is built on its precausality (`timelikeLinePre`, `lightlikeLinePre`, `spacelikeLinePre`),
+which glues (`timelikeLinePre_glues` and the like; `docs/GLUING-DESIGN.md`, § 4, step 1).
+
 > **The timelike line** $(\RR,\leq,\leq)$ is $\RR$ endowed with the family of binary relations
 > $(\leq_\U,\ll_\U)_{\U}$ given by: $x\leq_\U y$ (resp. $x\ll_\U y$) if and only if $x\leq y$
 > (resp. $x< y$) and $x,y$ lie in the same connected component of $\U$.
@@ -74,8 +77,35 @@ theorem isOpen_setOf_lt_and_Icc_subset_left (U : Opens ℝ) (y : ℝ) :
 
 /-! ### The three lines -/
 
-/-- `ex:causalities_lines`, item 1: **the timelike line** `(ℝ, ≤, <)`. -/
-def timelikeLine : Causality ℝ where
+section Subdivision
+
+variable {x y : ℝ}
+
+/-- A segment contained in `V` is subdivided into segments each contained in `V` and in a member
+of a cover. -/
+theorem exists_subdivision {S : Set (Opens ℝ)} {W V : Opens ℝ}
+    (hS : ∀ x ∈ W, ∃ O ∈ S, x ∈ O) (hV : V ≤ W) (hxy : x ≤ y)
+    (hsub : Icc x y ⊆ (V : Set ℝ)) :
+    ∃ t : ℕ → ℝ, t 0 = x ∧ Monotone t ∧ (∃ m, ∀ n ≥ m, t n = y) ∧
+      ∀ n, ∃ O ∈ S, Icc (t n) (t (n + 1)) ⊆ ((V ⊓ O : Opens ℝ) : Set ℝ) := by
+  let c : S → Set (Icc x y) := fun O => Subtype.val ⁻¹' ((V ⊓ O.1 : Opens ℝ) : Set ℝ)
+  have hc₁ : ∀ O, IsOpen (c O) := fun O => (V ⊓ O.1).isOpen.preimage continuous_subtype_val
+  have hc₂ : univ ⊆ ⋃ O, c O := by
+    rintro ⟨z, hz⟩ -
+    obtain ⟨O, hO, hzO⟩ := hS z (hV (hsub hz))
+    exact mem_iUnion.2 ⟨⟨O, hO⟩, ⟨hsub hz, hzO⟩⟩
+  obtain ⟨t, ht0, hmono, ⟨m, hm⟩, ht⟩ := exists_monotone_Icc_subset_open_cover_Icc hxy hc₁ hc₂
+  refine ⟨fun n => (t n : ℝ), ht0, fun a b hab => hmono hab, ⟨m, hm⟩, fun n => ?_⟩
+  obtain ⟨O, hO⟩ := ht n
+  refine ⟨O.1, O.2, ?_⟩
+  rintro z ⟨hz1, hz2⟩
+  have hz : z ∈ Icc x y := ⟨(t n).2.1.trans hz1, hz2.trans (t (n + 1)).2.2⟩
+  exact hO (show (⟨z, hz⟩ : Icc x y) ∈ Icc (t n) (t (n + 1)) from ⟨hz1, hz2⟩)
+
+end Subdivision
+
+/-- The precausality of the timelike line. -/
+def timelikeLinePre : Precausality ℝ where
   le U x y := x ≤ y ∧ Icc x y ⊆ (U : Set ℝ)
   lt U x y := x < y ∧ Icc x y ⊆ (U : Set ℝ)
   le_mem_left h := h.2 (left_mem_Icc.2 h.1)
@@ -87,12 +117,56 @@ def timelikeLine : Causality ℝ where
   lt_trans h₁ h₂ := ⟨h₁.1.trans h₂.1, Icc_subset_Icc_union_Icc.trans (union_subset h₁.2 h₂.2)⟩
   le_mono h _ _ h' := ⟨h'.1, fun _ hz => h (h'.2 hz)⟩
   lt_mono h _ _ h' := ⟨h'.1, fun _ hz => h (h'.2 hz)⟩
+
+/-- **The timelike line glues**: the gluing of `timelikeLine`. -/
+theorem timelikeLinePre_glues : timelikeLinePre.Glues := by
+  intro W S hS V hV x y
+  constructor
+  · rintro ⟨hxy, hsub⟩
+    obtain ⟨t, ht0, hmono, ⟨m, hm⟩, ht⟩ := exists_subdivision hS hV hxy hsub
+    have hchain : ∀ n, ReflTransGen
+        (fun a b => ∃ O ∈ S, timelikeLinePre.le (V ⊓ O) a b) x (t n) := by
+      intro n
+      induction n with
+      | zero => rw [ht0]
+      | succ n ih =>
+        obtain ⟨O, hO, hsubO⟩ := ht n
+        exact ih.tail ⟨O, hO, hmono (Nat.le_succ n), hsubO⟩
+    have hy := hchain m
+    rw [hm m le_rfl] at hy
+    -- a last, reflexive, step
+    obtain ⟨O, hO, hyO⟩ := hS y (hV (hsub (right_mem_Icc.2 hxy)))
+    have hyV : y ∈ V := hsub (right_mem_Icc.2 hxy)
+    exact TransGen.tail' hy ⟨O, hO, timelikeLinePre.le_refl ⟨hyV, hyO⟩⟩
+  · rintro ⟨hxy, hsub⟩
+    obtain ⟨t, ht0, hmono, ⟨m, hm⟩, ht⟩ := exists_subdivision hS hV hxy.le hsub
+    have hchain : ∀ n, ReflTransGen
+        (fun a b => ∃ O ∈ S, timelikeLinePre.lt (V ⊓ O) a b) x (t n) := by
+      intro n
+      induction n with
+      | zero => rw [ht0]
+      | succ n ih =>
+        rcases (hmono (Nat.le_succ n)).eq_or_lt with h | h
+        · rw [← h]; exact ih
+        · obtain ⟨O, hO, hsubO⟩ := ht n
+          exact ih.tail ⟨O, hO, h, hsubO⟩
+    have hy := hchain m
+    rw [hm m le_rfl] at hy
+    rcases reflTransGen_iff_eq_or_transGen.1 hy with h | h
+    · exact absurd h hxy.ne'
+    · exact h
+
+/-- `ex:causalities_lines`, item 1: **the timelike line** `(ℝ, ≤, <)`. -/
+def timelikeLine : Causality ℝ where
+  toPrecausality := timelikeLinePre
   le_of_lt h := ⟨h.1.le, h.2⟩
   isOpen_lt_right := isOpen_setOf_lt_and_Icc_subset_right
   isOpen_lt_left := isOpen_setOf_lt_and_Icc_subset_left
 
-/-- `ex:causalities_lines`, item 2: **the lightlike line** `(ℝ, ≤, ∅)`. -/
-def lightlikeLine : Causality ℝ where
+theorem timelikeLine_toPrecausality : timelikeLine.toPrecausality = timelikeLinePre := rfl
+
+/-- The precausality of the lightlike line. -/
+def lightlikeLinePre : Precausality ℝ where
   le U x y := x ≤ y ∧ Icc x y ⊆ (U : Set ℝ)
   lt _ _ _ := False
   le_mem_left h := h.2 (left_mem_Icc.2 h.1)
@@ -104,13 +178,23 @@ def lightlikeLine : Causality ℝ where
   lt_trans h _ := h
   le_mono h _ _ h' := ⟨h'.1, fun _ hz => h (h'.2 hz)⟩
   lt_mono _ _ _ h' := h'
-  le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
 
-/-- `ex:causalities_lines`, item 3: **the spacelike line**, the causal relation being the
-diagonal. -/
-def spacelikeLine : Causality ℝ where
+/-- **The lightlike line glues**: its causal relation is the timelike line's, and it has no
+chronological relation. -/
+theorem lightlikeLinePre_glues : lightlikeLinePre.Glues := fun W S hS V hV x y =>
+  ⟨(timelikeLinePre_glues W S hS V hV x y).1, fun hxy => hxy.elim⟩
+
+/-- `ex:causalities_lines`, item 2: **the lightlike line** `(ℝ, ≤, ∅)`. -/
+def lightlikeLine : Causality ℝ where
+  toPrecausality := lightlikeLinePre
+  le_of_lt h := h.elim
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem lightlikeLine_toPrecausality : lightlikeLine.toPrecausality = lightlikeLinePre := rfl
+
+/-- The precausality of the spacelike line. -/
+def spacelikeLinePre : Precausality ℝ where
   le U x y := x = y ∧ x ∈ U
   lt _ _ _ := False
   le_mem_left h := h.2
@@ -122,9 +206,23 @@ def spacelikeLine : Causality ℝ where
   lt_trans h _ := h
   le_mono h _ _ h' := ⟨h'.1, h h'.2⟩
   lt_mono _ _ _ h' := h'
+
+/-- **The spacelike line glues**: `x ≤_V x` holds in any member of the cover containing `x`. -/
+theorem spacelikeLinePre_glues : spacelikeLinePre.Glues := by
+  intro W S hS V hV x y
+  refine ⟨fun h => ?_, fun h => h.elim⟩
+  obtain ⟨O, hO, hxO⟩ := hS x (hV h.2)
+  exact TransGen.single ⟨O, hO, h.1, h.2, hxO⟩
+
+/-- `ex:causalities_lines`, item 3: **the spacelike line**, the causal relation being the
+diagonal. -/
+def spacelikeLine : Causality ℝ where
+  toPrecausality := spacelikeLinePre
   le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem spacelikeLine_toPrecausality : spacelikeLine.toPrecausality = spacelikeLinePre := rfl
 
 variable {U : Opens ℝ} {x y : ℝ}
 
@@ -220,65 +318,10 @@ theorem timelikeLine_causallyPlain : timelikeLine.CausallyPlain := by
     · exact hsub ⟨hyz, hz2⟩
     · exact (hlu ⟨by linarith, (not_le.1 hyz).trans hu⟩).2
 
-/-- A segment contained in `V` is subdivided into segments each contained in `V` and in a member
-of a cover. -/
-theorem exists_subdivision {S : Set (Opens ℝ)} {W V : Opens ℝ}
-    (hS : ∀ x ∈ W, ∃ O ∈ S, x ∈ O) (hV : V ≤ W) (hxy : x ≤ y)
-    (hsub : Icc x y ⊆ (V : Set ℝ)) :
-    ∃ t : ℕ → ℝ, t 0 = x ∧ Monotone t ∧ (∃ m, ∀ n ≥ m, t n = y) ∧
-      ∀ n, ∃ O ∈ S, Icc (t n) (t (n + 1)) ⊆ ((V ⊓ O : Opens ℝ) : Set ℝ) := by
-  let c : S → Set (Icc x y) := fun O => Subtype.val ⁻¹' ((V ⊓ O.1 : Opens ℝ) : Set ℝ)
-  have hc₁ : ∀ O, IsOpen (c O) := fun O => (V ⊓ O.1).isOpen.preimage continuous_subtype_val
-  have hc₂ : univ ⊆ ⋃ O, c O := by
-    rintro ⟨z, hz⟩ -
-    obtain ⟨O, hO, hzO⟩ := hS z (hV (hsub hz))
-    exact mem_iUnion.2 ⟨⟨O, hO⟩, ⟨hsub hz, hzO⟩⟩
-  obtain ⟨t, ht0, hmono, ⟨m, hm⟩, ht⟩ := exists_monotone_Icc_subset_open_cover_Icc hxy hc₁ hc₂
-  refine ⟨fun n => (t n : ℝ), ht0, fun a b hab => hmono hab, ⟨m, hm⟩, fun n => ?_⟩
-  obtain ⟨O, hO⟩ := ht n
-  refine ⟨O.1, O.2, ?_⟩
-  rintro z ⟨hz1, hz2⟩
-  have hz : z ∈ Icc x y := ⟨(t n).2.1.trans hz1, hz2.trans (t (n + 1)).2.2⟩
-  exact hO (show (⟨z, hz⟩ : Icc x y) ∈ Icc (t n) (t (n + 1)) from ⟨hz1, hz2⟩)
-
 /-- The timelike line is absolutely minimal on each of its open subsets. -/
 theorem timelikeLine_absolutelyMinimalOn (W : Opens ℝ) :
-    timelikeLine.AbsolutelyMinimalOn W := by
-  intro S hS V hV x y
-  constructor
-  · rintro ⟨hxy, hsub⟩
-    obtain ⟨t, ht0, hmono, ⟨m, hm⟩, ht⟩ := exists_subdivision hS hV hxy hsub
-    have hchain : ∀ n, ReflTransGen
-        (fun a b => ∃ O ∈ S, timelikeLine.le (V ⊓ O) a b) x (t n) := by
-      intro n
-      induction n with
-      | zero => rw [ht0]
-      | succ n ih =>
-        obtain ⟨O, hO, hsubO⟩ := ht n
-        exact ih.tail ⟨O, hO, hmono (Nat.le_succ n), hsubO⟩
-    have hy := hchain m
-    rw [hm m le_rfl] at hy
-    -- a last, reflexive, step
-    obtain ⟨O, hO, hyO⟩ := hS y (hV (hsub (right_mem_Icc.2 hxy)))
-    have hyV : y ∈ V := hsub (right_mem_Icc.2 hxy)
-    exact TransGen.tail' hy ⟨O, hO, timelikeLine.le_refl ⟨hyV, hyO⟩⟩
-  · rintro ⟨hxy, hsub⟩
-    obtain ⟨t, ht0, hmono, ⟨m, hm⟩, ht⟩ := exists_subdivision hS hV hxy.le hsub
-    have hchain : ∀ n, ReflTransGen
-        (fun a b => ∃ O ∈ S, timelikeLine.lt (V ⊓ O) a b) x (t n) := by
-      intro n
-      induction n with
-      | zero => rw [ht0]
-      | succ n ih =>
-        rcases (hmono (Nat.le_succ n)).eq_or_lt with h | h
-        · rw [← h]; exact ih
-        · obtain ⟨O, hO, hsubO⟩ := ht n
-          exact ih.tail ⟨O, hO, h, hsubO⟩
-    have hy := hchain m
-    rw [hm m le_rfl] at hy
-    rcases reflTransGen_iff_eq_or_transGen.1 hy with h | h
-    · exact absurd h hxy.ne'
-    · exact h
+    timelikeLine.AbsolutelyMinimalOn W :=
+  timelikeLinePre_glues W
 
 theorem timelikeLine_absolutelyMinimal : timelikeLine.AbsolutelyMinimal :=
   Precausality.absolutelyMinimal_iff.2 (timelikeLine_absolutelyMinimalOn ⊤)
