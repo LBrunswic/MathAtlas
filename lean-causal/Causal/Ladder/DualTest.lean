@@ -2048,7 +2048,7 @@ example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C) : True := by
 example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C) : True := by
   fail_if_success have : Causal.Causality.LocallyStronglyCausal C.dual := by causal_ladder
   trivial
--- has_chronal_neighbour(C) ⇏ strongly_tarentin_future(C.dual) (refuted: Causal.notchedCausality_separates_hasChronalNeighbour, time-reversed)
+-- has_chronal_neighbour(C) ⇏ strongly_tarentin_future(C.dual) (refuted: Causal.notchedCausality_separates_stronglyTarentinFuture, time-reversed)
 example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C) : True := by
   fail_if_success have : Causal.Causality.StronglyTarentinFuture C.dual := by causal_ladder
   trivial
@@ -2060,7 +2060,7 @@ example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C.dual) : True := 
 example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C.dual) : True := by
   fail_if_success have : Causal.Causality.LocallyCausallyOpenFuture C := by causal_ladder
   trivial
--- has_chronal_neighbour(C.dual) ⇏ strongly_tarentin_future(C) (refuted: Causal.notchedCausality_separates_hasChronalNeighbour)
+-- has_chronal_neighbour(C.dual) ⇏ strongly_tarentin_future(C) (refuted: Causal.notchedCausality_separates_stronglyTarentinFuture)
 example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C.dual) : True := by
   fail_if_success have : Causal.Causality.StronglyTarentinFuture C := by causal_ladder
   trivial
@@ -2280,7 +2280,7 @@ example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
 example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
   fail_if_success have : Causal.Causality.CausallyPlain C.dual := by causal_ladder
   trivial
--- strongly_tarentin_future(C) ⇏ tarentin(C.dual) (refuted: Causal.notchedCausality_dual_separates_hasChronalNeighbour)
+-- strongly_tarentin_future(C) ⇏ tarentin(C.dual) (refuted: Causal.notchedCausality_dual_separates_stronglyTarentinFuture)
 example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
   fail_if_success have : Causal.Causality.Tarentin C.dual := by causal_ladder
   trivial
@@ -2300,7 +2300,7 @@ example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
 example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
   fail_if_success have : Causal.Causality.LocallyCausallyOpen C.dual := by causal_ladder
   trivial
--- strongly_tarentin_future(C) ⇏ chronal_neighbours(C.dual) (refuted: Causal.notchedCausality_dual_separates_hasChronalNeighbour)
+-- strongly_tarentin_future(C) ⇏ chronal_neighbours(C.dual) (refuted: Causal.notchedCausality_dual_separates_stronglyTarentinFuture)
 example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
   fail_if_success have : Causal.Causality.ChronalNeighbours C.dual := by causal_ladder
   trivial
@@ -2312,7 +2312,7 @@ example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
 example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
   fail_if_success have : Causal.Causality.LocallyStronglyCausal C.dual := by causal_ladder
   trivial
--- strongly_tarentin_future(C) ⇏ strongly_tarentin_future(C.dual) (refuted: Causal.notchedCausality_dual_separates_hasChronalNeighbour)
+-- strongly_tarentin_future(C) ⇏ strongly_tarentin_future(C.dual) (refuted: Causal.notchedCausality_dual_separates_stronglyTarentinFuture)
 example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
   fail_if_success have : Causal.Causality.StronglyTarentinFuture C.dual := by causal_ladder
   trivial
@@ -2356,7 +2356,7 @@ example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
 example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.CausallyPlain C := by causal_ladder
   trivial
--- strongly_tarentin_future(C.dual) ⇏ tarentin(C) (refuted: Causal.notchedCausality_dual_separates_hasChronalNeighbour, time-reversed)
+-- strongly_tarentin_future(C.dual) ⇏ tarentin(C) (refuted: Causal.notchedCausality_dual_separates_stronglyTarentinFuture, time-reversed)
 example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.Tarentin C := by causal_ladder
   trivial
@@ -2376,7 +2376,7 @@ example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
 example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.LocallyCausallyOpen C := by causal_ladder
   trivial
--- strongly_tarentin_future(C.dual) ⇏ chronal_neighbours(C) (refuted: Causal.notchedCausality_dual_separates_hasChronalNeighbour, time-reversed)
+-- strongly_tarentin_future(C.dual) ⇏ chronal_neighbours(C) (refuted: Causal.notchedCausality_dual_separates_stronglyTarentinFuture, time-reversed)
 example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.ChronalNeighbours C := by causal_ladder
   trivial
@@ -2388,7 +2388,7 @@ example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
 example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.LocallyStronglyCausal C := by causal_ladder
   trivial
--- strongly_tarentin_future(C.dual) ⇏ strongly_tarentin_future(C) (refuted: Causal.notchedCausality_dual_separates_hasChronalNeighbour, time-reversed)
+-- strongly_tarentin_future(C.dual) ⇏ strongly_tarentin_future(C) (refuted: Causal.notchedCausality_dual_separates_stronglyTarentinFuture, time-reversed)
 example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.StronglyTarentinFuture C := by causal_ladder
   trivial

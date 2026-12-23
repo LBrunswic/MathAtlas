@@ -76,7 +76,9 @@ property of the ladder. This file gives it a name and states the two forms again
   continuously across every point of `C` and the property fails at a point of `closure C \ C`
   (`expGluing_continuous_extension_witness`). What does give it is a continuous map near every
   point of `closure C` (`correspondingCompact_of_continuousOn`), so the closedness of `C` is again
-  what is at stake.
+  what is at stake. In the CBG setting too: for `CGHDData` the property holds iff `C` is closed
+  (`CBG.CGHDData.correspondingCompact_iff`, `Causal.CBG.CorrespondingCompact`), and it fails for some
+  data over the flat geometry (`Causal.Flat.CBGCorrespondingCompact`).
 * **The proper-map form** needs `X` weakly locally compact for `⇐`; `⇒` has no hypothesis. No
   metric notion is in a statement; boundedness in `ℝ` appears only inside the shear proof.
 
@@ -346,8 +348,9 @@ theorem correspondingCompact_of_compactSpace [CompactSpace Y] : CorrespondingCom
 /-- **The correspondence is locally a continuous map**: on a locally compact `X`, if near each
 point of the closure of Sbierski's `C` the corresponding points are the values of a map continuous
 there, the property holds (elsewhere on `∂ j₁(W)` a neighbourhood meets no point of `C`). This is
-the shape of the extension in Sbierski's Lemma 3.8 (the ladder's A3, `germ_extension`); that A3
-provides it is not proved here. -/
+the shape of the extension in Sbierski's Lemma 3.8 (the ladder's A3, `germ_extension`), but A3 gives
+it at the points of `C` only, and not on `closure C`
+(`CBG.exists_cghdData_not_correspondingCompact`). -/
 theorem correspondingCompact_of_continuousOn [LocallyCompactSpace X]
     (h : ∀ x ∈ closure (correspondingLeft j₁ j₂), ∃ V ∈ 𝓝 x, ∃ g : X → Y, ContinuousOn g V ∧
       ∀ x' ∈ V, ∀ y, IsCorrespondingBoundaryPair j₁ j₂ x' y → y = g x') :

@@ -2033,7 +2033,7 @@ id = "corresponding_compact"
 lean = "Causal.Gluing.CorrespondingCompact"
 reads = "a gluing datum, two maps j₁ : W → X and j₂ : W → Y into topological spaces X and Y (open embeddings in the theorems that read the gluing); no causality"
 what = "CorrespondingCompact j₁ j₂ is ∀ x ∈ frontier (range j₁), ∃ V ∈ 𝓝 x, ∃ K : Set Y, IsCompact K ∧ ∀ x' ∈ V, ∀ y, IsCorrespondingBoundaryPair j₁ j₂ x' y → y ∈ K: every boundary point x of j₁(W) in X has a neighbourhood V and a compact K ⊆ Y holding every point y of ∂ j₂(W) that corresponds to a point x' of V (Sbierski 1309.7591 Def 3.5, Causal.Gluing.IsCorrespondingBoundaryPair: x' ∈ ∂ j₁(W), y ∈ ∂ j₂(W), and all neighbourhoods V ∋ x', V' ∋ y have a w with j₁ w ∈ V and j₂ w ∈ V'). As the points of ∂ j₁(W) converge in X, their corresponding points cannot escape every compact set of Y. It is the X-side property (Chruściel's M₁); the Y side is CorrespondingCompact j₂ j₁. Pure topology"
-note = "DEC-160 (OQ-40) makes this compactness a ladder localisation property. Its Lean definition is a predicate on a gluing datum with no causality, so it fits none of the sorts causality, geometry and pair; it is an edge hypothesis, as one_sided_boundary is, and classifies no pair. Its consequences are [[consequence]] entries with no `at`, since this id belongs to no node, each naming it in edge_hypotheses (T-lad-record-edge-consequences; their block, before the transfers): the proper-map form, C closed, H closed, the non-Hausdorff points closed with the property on both sides, the two family forms and the connectedness step of prop:Cauchy_point_min; and, since T-lad-record-local-uniqueness-forms, its five sufficient conditions, which conclude it (the key records the link, not its direction). This note keeps the rest. Forms. It is Iff.rfl to the inline hypothesis of Causal.Gluing.isClosed_nonHausdorffLeft_of_isCompact (Causal.Gluing.correspondingCompact_iff). The restriction to boundary points is cosmetic: it holds at every point of X (Causal.Gluing.correspondingCompact_iff_forall). It is equivalent to the properness of the projection of the corresponding pairs onto X when X is weakly locally compact (Causal.Gluing.correspondingCompact_iff_isProperMap), the direction from the property, with no hypothesis, being an entry. The pair form beside it needs no hypothesis at all: the corresponding pairs are closed in X × Y for any spaces and maps (Causal.Gluing.isClosed_correspondingPairs, ETT prop:C_connexe's second half). The compact form is in the entries. C is closed through Causal.Gluing.CorrespondingCompact.isClosed_image_fst (a closed set of corresponding pairs projects to a closed set of X); DEC-160's two forms in one statement are Causal.Gluing.isClosed_correspondingPairs_and_nonHausdorffLeft; the both-sides form goes through the Y-side H (Causal.Gluing.preimage_ι₂_nonHausdorffPoints); the connectedness step is the one in ETT's proof of prop:Cauchy_point_min (ETT.tex:2303, through prop:C_connexe). Without the property the step fails as topology with both halves of prop:C_connexe holding (Causal.Gluing.expGluing_not_subset_correspondingLeft). That is the ETT ledger's finding at prop:C_connexe (papers/ett/ledger/LEDGER.md: the step needs the partners kept in a compact set), whose conclusion holds in the CBG setting by another route (Causal.CBG.IsCorrPair.exists_corresponds_of_le, with the compact J⁺(ψ S) ∩ J⁻(p₀')). Where it fails. On the exponential gluing (j₁ (a, c) = (a, eᶜ), j₂ (a, c) = (a, c) on (0, ∞) × ℝ, into two copies of ℝ²) the point corresponding to (0, b) is (0, log b), which escapes as b → 0⁺: the property fails (Causal.Gluing.not_correspondingCompact_expGluing), H is not closed (Causal.Gluing.not_isClosed_nonHausdorffLeft_expGluing), nor are the gluing's non-Hausdorff points (Causal.Gluing.not_isClosed_nonHausdorffPoints_expGluing), while the pairs are closed (all three in Causal.Gluing.expGluing_witness). There the Y-side property holds (Causal.Gluing.correspondingCompact_expGluing_swap), so neither side implies the other. On the shear gluing (j₁ (a, c) = (a, a c)) the origin corresponds to every point of {0} × ℝ: the property fails (Causal.Gluing.not_correspondingCompact_shearGluing) and H, the origin, is closed (Causal.Gluing.isClosed_nonHausdorffLeft_shearGluing; both in Causal.Gluing.shearGluing_witness). So the property is strictly stronger than the closedness of H, and the compact form's converse fails. It holds with a corresponding pair on the line with two origins (Causal.Gluing.correspondingCompact_lineTwoOrigins), whose non-Hausdorff points are therefore closed (Causal.Gluing.isClosed_nonHausdorffPoints_lineTwoOrigins). Sufficient conditions, each an entry: no corresponding pair (Causal.Gluing.correspondingCompact_of_forall_not); ∂ j₂(W) compact (Causal.Gluing.correspondingCompact_of_isCompact_frontier); Y compact (Causal.Gluing.correspondingCompact_of_compactSpace); on a locally compact X, near every point of the closure of C the corresponding points are the values of a map continuous there (Causal.Gluing.correspondingCompact_of_continuousOn); a Hausdorff gluing along open embeddings (Causal.Gluing.correspondingCompact_of_t2Space). A3 read as topology does not give it: on the exponential gluing the corresponding points are, near every point of C itself, the values of the continuous map (a, b) ↦ (a, log b), and the property fails at (0, 0), a point of closure C ∖ C (Causal.Gluing.expGluing_continuous_extension_witness). So an extension at corresponding points, the shape of Sbierski's Lemma 3.8 and of the geometry node germ_extension (A3, Causal.CBG.LocalModel.GermExtFuture), does not imply the property as topology; whether A3 gives it in the CBG setting is not in Lean (the docstring of correspondingCompact_of_continuousOn). The two other facts OQ-40 asked about stay out of the ladder under DEC-160: uniqueness of the corresponding point and openness of C in ∂U fail for a bare gluing (Causal.Gluing.shearGluing_not_unique, Causal.Gluing.shearGluing_not_isOpen_in_frontier), and in the CBG setting they are derived from causal properties and A3 (Causal.CBG.IsCorrPair.eq_of_corresponds, Causal.CBG.CGHDData.isOpen_correspondingSet), as papers/sbierski-mghd's binder records. No binder names this id: Sbierski's MGHD argument uses the pair criterion (Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair), not H closed. No label: ETT states no such property, prop:C_connexe is the pair form's row, and the step that needs the compactness is inside a proof. Layer 3: no model supplies it in Lean and no localisation target is planned for it."
+note = "DEC-160 (OQ-40) makes this compactness a ladder localisation property. Its Lean definition is a predicate on a gluing datum with no causality, so it fits none of the sorts causality, geometry and pair; it is an edge hypothesis, as one_sided_boundary is, and classifies no pair. Its consequences are [[consequence]] entries with no `at`, since this id belongs to no node, each naming it in edge_hypotheses (T-lad-record-edge-consequences; their block, before the transfers): the proper-map form, C closed, H closed, the non-Hausdorff points closed with the property on both sides, the two family forms and the connectedness step of prop:Cauchy_point_min; and, since T-lad-record-local-uniqueness-forms, its five sufficient conditions, which conclude it (the key records the link, not its direction). This note keeps the rest. Forms. It is Iff.rfl to the inline hypothesis of Causal.Gluing.isClosed_nonHausdorffLeft_of_isCompact (Causal.Gluing.correspondingCompact_iff). The restriction to boundary points is cosmetic: it holds at every point of X (Causal.Gluing.correspondingCompact_iff_forall). It is equivalent to the properness of the projection of the corresponding pairs onto X when X is weakly locally compact (Causal.Gluing.correspondingCompact_iff_isProperMap), the direction from the property, with no hypothesis, being an entry. The pair form beside it needs no hypothesis at all: the corresponding pairs are closed in X × Y for any spaces and maps (Causal.Gluing.isClosed_correspondingPairs, ETT prop:C_connexe's second half). The compact form is in the entries. C is closed through Causal.Gluing.CorrespondingCompact.isClosed_image_fst (a closed set of corresponding pairs projects to a closed set of X); DEC-160's two forms in one statement are Causal.Gluing.isClosed_correspondingPairs_and_nonHausdorffLeft; the both-sides form goes through the Y-side H (Causal.Gluing.preimage_ι₂_nonHausdorffPoints); the connectedness step is the one in ETT's proof of prop:Cauchy_point_min (ETT.tex:2303, through prop:C_connexe). Without the property the step fails as topology with both halves of prop:C_connexe holding (Causal.Gluing.expGluing_not_subset_correspondingLeft). That is the ETT ledger's finding at prop:C_connexe (papers/ett/ledger/LEDGER.md: the step needs the partners kept in a compact set), whose conclusion holds in the CBG setting by another route (Causal.CBG.IsCorrPair.exists_corresponds_of_le, with the compact J⁺(ψ S) ∩ J⁻(p₀')). Where it fails. On the exponential gluing (j₁ (a, c) = (a, eᶜ), j₂ (a, c) = (a, c) on (0, ∞) × ℝ, into two copies of ℝ²) the point corresponding to (0, b) is (0, log b), which escapes as b → 0⁺: the property fails (Causal.Gluing.not_correspondingCompact_expGluing), H is not closed (Causal.Gluing.not_isClosed_nonHausdorffLeft_expGluing), nor are the gluing's non-Hausdorff points (Causal.Gluing.not_isClosed_nonHausdorffPoints_expGluing), while the pairs are closed (all three in Causal.Gluing.expGluing_witness). There the Y-side property holds (Causal.Gluing.correspondingCompact_expGluing_swap), so neither side implies the other. On the shear gluing (j₁ (a, c) = (a, a c)) the origin corresponds to every point of {0} × ℝ: the property fails (Causal.Gluing.not_correspondingCompact_shearGluing) and H, the origin, is closed (Causal.Gluing.isClosed_nonHausdorffLeft_shearGluing; both in Causal.Gluing.shearGluing_witness). So the property is strictly stronger than the closedness of H, and the compact form's converse fails. It holds with a corresponding pair on the line with two origins (Causal.Gluing.correspondingCompact_lineTwoOrigins), whose non-Hausdorff points are therefore closed (Causal.Gluing.isClosed_nonHausdorffPoints_lineTwoOrigins). Sufficient conditions, each an entry: no corresponding pair (Causal.Gluing.correspondingCompact_of_forall_not); ∂ j₂(W) compact (Causal.Gluing.correspondingCompact_of_isCompact_frontier); Y compact (Causal.Gluing.correspondingCompact_of_compactSpace); on a locally compact X, near every point of the closure of C the corresponding points are the values of a map continuous there (Causal.Gluing.correspondingCompact_of_continuousOn); a Hausdorff gluing along open embeddings (Causal.Gluing.correspondingCompact_of_t2Space). A3 read as topology does not give it: on the exponential gluing the corresponding points are, near every point of C itself, the values of the continuous map (a, b) ↦ (a, log b), and the property fails at (0, 0), a point of closure C ∖ C (Causal.Gluing.expGluing_continuous_extension_witness). So an extension at corresponding points, the shape of Sbierski's Lemma 3.8 and of the geometry node germ_extension (A3, Causal.CBG.LocalModel.GermExtFuture), does not imply the property as topology. Nor does it in the CBG setting: for Causal.CBG.CGHDData, where A3 is a theorem, the property is equivalent to C closed (Causal.CBG.CGHDData.correspondingCompact_iff, an entry), and it fails over the flat geometry of every space dimension d ≥ 1, for M Minkowski space, N = M ∖ J⁺((1, 0)), U = {t < 1} and ψ the identity: the points (1, v), v ≠ 0, correspond to themselves and converge to (1, 0), which is not in N (Causal.CBG.not_correspondingCompact_offCone; closed form Causal.CBG.exists_cghdData_not_correspondingCompact). There the Y side holds (Causal.CBG.correspondingCompact_offCone_swap). Every CGHDData extends to one with no corresponding boundary point, which has the property vacuously (Causal.CBG.CGHDData.exists_extension_correspondingCompact). The two other facts OQ-40 asked about stay out of the ladder under DEC-160: uniqueness of the corresponding point and openness of C in ∂U fail for a bare gluing (Causal.Gluing.shearGluing_not_unique, Causal.Gluing.shearGluing_not_isOpen_in_frontier), and in the CBG setting they are derived from causal properties and A3 (Causal.CBG.IsCorrPair.eq_of_corresponds, Causal.CBG.CGHDData.isOpen_correspondingSet), as papers/sbierski-mghd's binder records. No binder names this id: Sbierski's MGHD argument uses the pair criterion (Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair), not H closed. No label: ETT states no such property, prop:C_connexe is the pair form's row, and the step that needs the compactness is inside a proof. Layer 3: no model can supply it from CGHD data alone, by the flat witness; what is to be proved is that C is closed."
 
 # The facts at a singular set (T-lad-singular-past-hypotheses, 2026-12-23; the table's comment). Read
 # from lean-causal/Causal/CBG/SingularPast.lean (T-abs-hoist-cbg-geometry, e8e0bdfd; ETT layer, no
@@ -4089,10 +4089,12 @@ status = "checked"
 # the sources, with no build. Of its 42 pairs 3 are implied (its two edges, and curves_extend, the
 # [[fact]]) and 39 were refuted, none open; → absolutely_minimal is implied since T-lad-gluing-reading.
 # Four entries: each model is causally arc-connected, hence absolutely minimal on every
-# open set. None of the
-# witnesses names StronglyTarentinFuture (it is younger): each states Z⁺ or the chronal future
-# neighbours, and its comment gives the step; the conjoined statements are the keeper's proposal
-# (T-abs-strongly-tarentin-conjoined).
+# open set. Each witness has StronglyTarentinFuture, or its negation, as a conjunct beside every id
+# of its `from` (T-abs-strongly-tarentin-conjoined, 2026-12-23: Causal.StronglyTarentinWitnesses, ETT
+# layer, and Causal.Model.StronglyTarentinWitnessE0). The older witnesses, cited before, stated Z⁺ or
+# the chronal future neighbours only. On a T1 space the node is equivalent to
+# Causal.Causality.ChronalFutureNeighbours
+# (Causal.Causality.stronglyTarentinFuture_iff_chronalFutureNeighbours).
 # Through the closure, with no entry of their own:
 # * causally_plain → it, by the isolated line (it has no chronal neighbour at the origin, so it lacks
 #   has_chronal_neighbour and the node; Causal.isolatedLine_separates);
@@ -4106,24 +4108,24 @@ status = "checked"
 # The global line has Z⁺ = Z⁻ = M without chronal neighbours (Causal.globalLine_separates_Z) and does not
 # glue: no entry.
 
-# The lightlike line once more, on the witness that states its Z⁺. Causal.lightlikeLine_separates_Z
-# (Causal/ChronalTarentin.lean) : GloballyHyperbolic ∧ PushUp ∧ CausallyOpen ∧ CausallyArcConnected ∧
-# Tarentin ∧ Zplus = ∅ ∧ Zminus = ∅ ∧ ¬ ChronalNeighbours of lightlikeLine. Zplus = ∅ on ℝ refutes the
-# node. Through the closure 18 of the 20 pairs X → it, all but causally_plain's (the isolated line) and
-# has_chronal_neighbour's (the next entry). They are refuted already, since the lightlike line lacks
+# The lightlike line once more. Causal.lightlikeLine_separates_stronglyTarentinFuture
+# (Causal/StronglyTarentinWitnesses.lean) conjoins the 17 ids of `from` with Zplus = ∅, Zminus = ∅,
+# ¬ HasChronalNeighbourEverywhere, ¬ ChronalNeighbours, ¬ CausallyPlain and ¬ StronglyTarentinFuture
+# for lightlikeLine, and with ¬ StronglyTarentinFuture for its time reversal. Through the closure 18 of
+# the 20 pairs X → it, all but causally_plain's (the isolated line) and has_chronal_neighbour's (the
+# next entry). They are refuted already, since the lightlike line lacks
 # has_chronal_neighbour; this entry is the direct one.
 # It glues (causally arc-connected).
 [[fails]]
-from = ["globally_hyperbolic", "push_up", "causally_open", "causally_arc_connected", "tarentin"]
+from = ["globally_hyperbolic", "push_up", "causally_open", "causally_arc_connected", "tarentin", "absolutely_minimal", "locally_push_up", "causally_open_future", "locally_causally_open", "locally_causally_open_future", "causally_compact", "is_causal", "strongly_causal", "strongly_causal_open", "time_function", "curves_extend", "future_one_connected"]
 to = "strongly_tarentin_future"
-witness = "Causal.lightlikeLine_separates_Z"
+witness = "Causal.lightlikeLine_separates_stronglyTarentinFuture"
 status = "checked"
 
-# The notched plane (above), on its corner. Causal.notchedCausality_separates_hasChronalNeighbour
-# conjoins every id of `from` with ¬ ChronalFutureNeighbours, and with AbsolutelyMinimal and T2Space;
-# there Z⁺ = M gives I⁺(x) ≠ ∅ at every x (Causal.Causality.Iplus_nonempty_of_mem_Zplus), hence
-# ChronalFutureNeighbours (Causal.Causality.AbsolutelyMinimal.chronalFutureNeighbours_iff, T1). So the
-# node fails, at the corner: nothing is ≫ a point of the notched edge
+# The notched plane (above), on its corner. Causal.notchedCausality_separates_stronglyTarentinFuture
+# (Causal/StronglyTarentinWitnesses.lean) conjoins every id of `from` with ¬ ChronalFutureNeighbours,
+# with the node for the time reversal, and with ¬ StronglyTarentinFuture. The node fails at the corner:
+# nothing is ≫ a point of the notched edge
 # (Causal.notchedCausality_not_lt_of_mem_edge). It settles has_chronal_neighbour → it: a chronal
 # neighbour at every point, on the past side here, does not make every point strongly tarentin in the
 # future, even with causal plainness, push-up and global hyperbolicity. E₀'s time reversal would do too
@@ -4132,26 +4134,28 @@ status = "checked"
 [[fails]]
 from = ["has_chronal_neighbour", "absolutely_minimal", "causally_arc_connected", "causally_plain", "push_up", "locally_push_up", "causally_open_future", "locally_causally_open_future", "is_causal", "causally_compact", "globally_hyperbolic", "strongly_causal_open", "strongly_causal", "time_function", "curves_extend"]
 to = "strongly_tarentin_future"
-witness = "Causal.notchedCausality_separates_hasChronalNeighbour"
+witness = "Causal.notchedCausality_separates_stronglyTarentinFuture"
 status = "checked"
 
-# Its time reversal. Causal.notchedCausality_dual_separates_hasChronalNeighbour conjoins every other
-# id of `from` with ChronalFutureNeighbours and ¬ Tarentin; ChronalFutureNeighbours gives the node
-# (Causal.Causality.ChronalFutureNeighbours.mem_Zplus). It settles it → tarentin: Z⁺ = M alone does not
+# Its time reversal. Causal.notchedCausality_dual_separates_stronglyTarentinFuture
+# (Causal/StronglyTarentinWitnesses.lean) conjoins every id of `from`, the node included, with
+# ChronalFutureNeighbours, the node's negation for the time reversal, and ¬ Tarentin.
+# It settles it → tarentin: Z⁺ = M alone does not
 # give tarentin, the dual key's introduction needs both sides. With the entry above, the node is
 # one-sided in a model-free pair C, C.dual.
 # It glues (absolutely minimal on every open set, a conjunct).
 [[fails]]
 from = ["strongly_tarentin_future", "has_chronal_neighbour", "absolutely_minimal", "causally_arc_connected", "causally_plain", "push_up", "locally_push_up", "is_causal", "causally_compact", "globally_hyperbolic", "strongly_causal_open", "strongly_causal", "time_function", "curves_extend"]
 to = "tarentin"
-witness = "Causal.notchedCausality_dual_separates_hasChronalNeighbour"
+witness = "Causal.notchedCausality_dual_separates_stronglyTarentinFuture"
 status = "checked"
 
-# E₀, the BTZ model (a model witness, layer 3). Causal.E0.separates_chronalNeighbours
-# (Causal/Model/E0ChronalNeighbour.lean) : T2Space ∧ SecondCountableTopology ∧ ConnectedSpace of E0 ∧
-# every other id of `from` ∧ ChronalFutureNeighbours ∧ ¬ NonemptyChronalCones ∧ ¬ ChronalPastNeighbours ∧
-# ¬ ChronalNeighbours, for Causal.E0.causality (no instance argument); ChronalFutureNeighbours gives the
-# node, which Causal.E0.mem_Zplus states directly. It gives it → chronal_neighbours with tarentin
+# E₀, the BTZ model (a model witness, layer 3). Causal.E0.separates_stronglyTarentinFuture
+# (Causal/Model/StronglyTarentinWitnessE0.lean) conjoins T2Space, SecondCountableTopology and
+# ConnectedSpace of E0, every id of `from`, the node included, ChronalFutureNeighbours,
+# ¬ NonemptyChronalCones, ¬ ChronalPastNeighbours, the node's negation for the time reversal, and
+# ¬ ChronalNeighbours, for Causal.E0.causality (no instance argument).
+# It gives it → chronal_neighbours with tarentin
 # (the entry above gives the pair too, through chronal_neighbours ⇒ tarentin): the node with tarentin,
 # push-up, plainness, strong causality and global hyperbolicity does not give chronal
 # neighbours, which is why the CBG over E_{≥0} asks the node and not chronal_neighbours.
@@ -4159,7 +4163,7 @@ status = "checked"
 [[fails]]
 from = ["strongly_tarentin_future", "has_chronal_neighbour", "tarentin", "absolutely_minimal", "causally_arc_connected", "is_causal", "push_up", "causally_plain", "globally_hyperbolic", "strongly_causal", "strongly_causal_open", "curves_extend"]
 to = "chronal_neighbours"
-witness = "Causal.E0.separates_chronalNeighbours"
+witness = "Causal.E0.separates_stronglyTarentinFuture"
 status = "checked"
 
 # ---- the timelike line without the chronology of 0 (Causal/PuncturedChronology.lean, 9afc6f0a; ETT
@@ -7424,15 +7428,15 @@ status = "checked"
 # ∃ V ∈ 𝓝 x, ∃ g : X → Y, ContinuousOn g V ∧ ∀ x' ∈ V, ∀ y, IsCorrespondingBoundaryPair j₁ j₂ x' y →
 # y = g x') ⊢ CorrespondingCompact j₁ j₂ (K = g(N) for a compact neighbourhood N ⊆ V; off the closure
 # of C a neighbourhood meets no point of C). Its docstring: the shape of the extension in Sbierski's
-# Lemma 3.8 (the geometry node germ_extension, A3, asks more); that A3 provides it is not proved. The closure of
-# C is needed: on the exponential gluing the corresponding points are, near every point of C itself,
+# Lemma 3.8 (the geometry node germ_extension, A3, asks more); A3 provides it at the points of C only
+# (T-abs-cbg-corresponding-compact, 2026-12-23: the entry on CGHD data below). The closure of C is needed: on the exponential gluing the corresponding points are, near every point of C itself,
 # the values of a continuous map, and the property fails (Causal.Gluing.expGluing_continuous_extension_witness;
 # the note).
 [[consequence]]
 edge_hypotheses = "corresponding_compact"
 statement = "corresponding_compact holds on a locally compact X when, near every point of the closure of Sbierski's C, the corresponding points are the values of a map continuous there"
 witness = "Causal.Gluing.correspondingCompact_of_continuousOn"
-under = "X locally compact ([LocallyCompactSpace X]: the standing locally_compact, on X only); for every x in the closure of C (Causal.Gluing.correspondingLeft j₁ j₂) a neighbourhood V of x and a map g : X → Y continuous on V such that y = g x' whenever x' ∈ V and (x', y) is a corresponding boundary pair (h; Causal.Gluing.IsCorrespondingBoundaryPair); corresponding_compact, the edge hypothesis, on the X side, is the conclusion: Causal.Gluing.CorrespondingCompact j₁ j₂; that A3 (germ_extension, a geometry node) supplies h is not in Lean"
+under = "X locally compact ([LocallyCompactSpace X]: the standing locally_compact, on X only); for every x in the closure of C (Causal.Gluing.correspondingLeft j₁ j₂) a neighbourhood V of x and a map g : X → Y continuous on V such that y = g x' whenever x' ∈ V and (x', y) is a corresponding boundary pair (h; Causal.Gluing.IsCorrespondingBoundaryPair); corresponding_compact, the edge hypothesis, on the X side, is the conclusion: Causal.Gluing.CorrespondingCompact j₁ j₂; A3 (germ_extension, a geometry node) supplies h at the points of C only, not on its closure (Causal.CBG.not_correspondingCompact_offCone)"
 standing = ["locally_compact"]
 status = "checked"
 
@@ -7447,6 +7451,19 @@ edge_hypotheses = "corresponding_compact"
 statement = "corresponding_compact holds for a Hausdorff gluing along open embeddings, which has no corresponding pair"
 witness = "Causal.Gluing.correspondingCompact_of_t2Space"
 under = "W a topological space and j₁ : W → X, j₂ : W → Y open embeddings (hj₁, hj₂); the gluing Causal.Gluing j₁ j₂ Hausdorff ([T2Space (Gluing j₁ j₂)], a class argument on the gluing, not on X or Y: no standing word); corresponding_compact, the edge hypothesis, on the X side, is the conclusion: Causal.Gluing.CorrespondingCompact j₁ j₂, through the absence of corresponding pairs (Causal.Gluing.t2Space_iff_t2Space_and_forall_not_isCorrespondingBoundaryPair and the first sufficient condition, Causal.Gluing.correspondingCompact_of_forall_not)"
+status = "checked"
+
+# The property for CGHD data (Causal/CBG/CorrespondingCompact.lean, T-abs-cbg-corresponding-compact, 2026-12-23):
+# (h : CGHDData 𝔊 s t U ψ S) ⊢ CorrespondingCompact (Subtype.val : U → M) (ψ ∘ Subtype.val) ↔
+# IsClosed (correspondingSet U ψ); [T2Space] [ConnectedSpace] [SecondCountableTopology] on M and on N. The
+# direction from the property is Causal.Gluing.isClosed_correspondingLeft_of_correspondingCompact, for every
+# gluing; the other uses the germ extension at the points of C (Causal.CBG.CGHDData.ext_continue, whose key it
+# takes) and the local compactness of N. The property is not a theorem for CGHD data: the note has the witness.
+[[consequence]]
+edge_hypotheses = ["corresponding_compact", "slice_restart", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+statement = "for a common Cauchy sub-development U of M and N, corresponding_compact holds on the M side iff the set of points of ∂U with a corresponding point is closed in M"
+witness = "Causal.CBG.CGHDData.correspondingCompact_iff"
+under = "a Causal.CBG.Geometry (as for cor:ext_continue, through which one direction goes: slice_restart and, at the singular set S = sing₀, strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; time_function; not rigid); globally_hyperbolic and tarentin of N, for its local compactness; M Hausdorff, connected, second countable; N Hausdorff, connected, second countable; corresponding_compact, the edge hypothesis, is one side of the equivalence, not a hypothesis: Causal.Gluing.CorrespondingCompact (Subtype.val : U → M) (ψ ∘ Subtype.val)"
 status = "checked"
 
 # ------------------------------------------------------------------ transfers along a nesting

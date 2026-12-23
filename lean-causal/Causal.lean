@@ -360,6 +360,8 @@ import Causal.Model.MinkowskiFutureOneConnected
 import Causal.IsolatedLineConjoined
 import Causal.C0ExtensionSkeleton
 import Causal.FutureOneConnectedVacuous
+import Causal.StronglyTarentinWitnesses
+import Causal.Model.StronglyTarentinWitnessE0
 import Causal.Model.FlatSpaceCylinder
 import Causal.StrongCausalityLiftsCurves
 import Causal.DensSeparates
@@ -440,6 +442,8 @@ import Causal.Model.UnionTimelikeLineTop
 import Causal.OpenSetDictionary
 import Causal.PastSeparation
 import Causal.CBG.A2Facts
+import Causal.CBG.CorrespondingCompact
+import Causal.Flat.CBGCorrespondingCompact
 import Causal.StrongCausalityCriteria
 
 /-!

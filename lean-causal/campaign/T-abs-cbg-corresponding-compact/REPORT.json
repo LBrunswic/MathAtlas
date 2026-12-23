@@ -1,0 +1,85 @@
+{
+ "package": "T-abs-cbg-corresponding-compact",
+ "target": "T-abs-cbg-corresponding-compact",
+ "files": [
+  "scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+  "scaffold/CausalScaffold/CbgCorrespondingCompactFlat.lean"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-causal.build.lock taskset -c 0-11 lake build CausalScaffold.CbgCorrespondingCompactFlat; both files also clean under -DwarningAsError=true",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound for every main theorem (campaign/T-abs-cbg-corresponding-compact/Probe.lean)",
+ "layer": "CbgCorrespondingCompact.lean is ETT layer: its transitive Causal imports (93 modules) contain no Causal.Minkowski, Static, Flat, Model, Port, SingularFlat. CbgCorrespondingCompactFlat.lean is model flat-gx.",
+ "labels": [
+  {
+   "label": "T-abs-cbg-corresponding-compact/question",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "verdict": "refuted",
+   "decls": [
+    "Causal.CBG.cghdData_offCone",
+    "Causal.CBG.not_correspondingCompact_offCone",
+    "Causal.CBG.exists_cghdData_not_correspondingCompact"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "CGHDData does not give CorrespondingCompact. Witness over flatGeometry d, every d >= 1: M = Minkowski, N = Minkowski minus J+((1,0)) with the restricted structure, U = {t < 1}, psi = id, S = {t = 0}. The points (1,v), v != 0, are in the frontier of U and in N and correspond to themselves; as v -> 0 they converge to (1,0) in the frontier of U and leave every compact of N."
+   ],
+   "questions": [
+    "The target quantifies over all CGHDData, so U is any common development, as Sbierski's CGHD. That is the reading taken. In the witness U is not maximal. For a pair with no corresponding boundary point, as a maximal one, the property holds vacuously (correspondingCompact_of_correspondingSet_eq_empty)."
+   ]
+  },
+  {
+   "label": "T-abs-cbg-corresponding-compact/criterion",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CBG.IsCorrPair.isCorrespondingBoundaryPair_iff",
+    "Causal.CBG.IsCorrPair.correspondingLeft_eq",
+    "Causal.CBG.CGHDData.exists_isCompact_of_mem_correspondingSet",
+    "Causal.CBG.CGHDData.correspondingCompact_iff",
+    "Causal.CBG.CGHDData.correspondingCompact_of_correspondingSet_eq_empty",
+    "Causal.CBG.CGHDData.exists_extension_correspondingCompact"
+   ],
+   "hypotheses": [
+    {
+     "paper": "none",
+     "here": "IsClosed (correspondingSet U psi)",
+     "note": "necessary and sufficient. Concrete instance with C non-empty: Causal.CBG.correspondingCompact_below, N = {t < 2}, U = {t < 1}, C = {t = 1}."
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "Causal.Causality.isCauchySurfaceOn_of_past",
+  "Causal.Causality.GloballyHyperbolic.weaklyLocallyCompactSpace",
+  "Causal.CBG.cghdData_restrict",
+  "Causal.CBG.correspondingSet_corestr",
+  "Causal.CBG.correspondingCompact_restrict_iff",
+  "Causal.CBG.correspondingCompact_restrict_swap",
+  "Causal.CBG.correspondingCompact_offCone_swap",
+  "Causal.CBG.correspondingCompact_below",
+  "Causal.CBG.coe_offCone",
+  "Causal.CBG.corestr"
+ ],
+ "uses": "CGHDData's own fields; Geometry.causallyArcConnected and the restart fields (through ext_continue), tarentin (local compactness of N). The route through exists_corresponds_of_le is not used.",
+ "not_done": [
+  "The N-side criterion (closedness of the corresponding set in the frontier of psi(U)) in general: the swapped CGHDData t s V psi^-1 (psi S) is not built. The N side is proved for restrictions only (correspondingCompact_restrict_swap)."
+ ],
+ "proposals": {
+  "ladder": "corresponding_compact's note, 'whether A3 gives it in the CBG setting is not in Lean': now decided. It does not; over CGHDData the property is equivalent to C closed. Candidates: an equivalence entry (CGHDData.correspondingCompact_iff) and the witness as a failure.",
+  "roadmap": "The keeper's supplier does not exist: no layer-3 supplier of corresponding_compact from CGHDData alone.",
+  "docstring": "Causal/GluingCompact.lean, SCOPE, 'Extension at corresponding points' (about line 73) may cite the criterion after graduation."
+ },
+ "kb_proposals": [
+  "0388: CGHD data give CorrespondingCompact exactly when C is closed; not in general"
+ ],
+ "kb_entry_0388": "---\nid: 0388\ntitle: CGHD data give CorrespondingCompact exactly when C is closed; not in general\nkind: fact\ncreated: 2026-12-23\n---\nFor `h : CGHDData 𝔊 s t U ψ S`, `Gluing.CorrespondingCompact val (ψ ∘ val)` holds iff `correspondingSet U ψ` is\nclosed (`CGHDData.correspondingCompact_iff`). It is not a theorem: over `flatGeometry d`, `d ≥ 1`, `M = 𝐌`,\n`N = 𝐌 ∖ J⁺((1, 0))`, `U = {t < 1}`, `ψ = id`, the points `(1, v)`, `v → 0`, converge in `∂U` and leave every compact\nof `N` (`not_correspondingCompact_offCone`).\n\n- At a point of `C` it is a theorem (germ extension, `N` weakly locally compact); it fails at `closure C ∖ C` only.\n- A pair without corresponding boundary points (a maximal one) has it vacuously.\n- To build CGHD data: past-closed open sets `S ⊆ U ⊆ W` of one GH `M`, `W` connected (`cghdData_restrict`,\n  `Causality.isCauchySurfaceOn_of_past`).\n- The bridge from `CBG.Corresponds` to `Gluing.IsCorrespondingBoundaryPair` is\n  `IsCorrPair.isCorrespondingBoundaryPair_iff` (add `p ∈ ∂U`).\n",
+ "notes": "causal_ladder was tried on the target and fails (Probe.lean, fail_if_success). No file has a sorry. After graduation the flat file's import CausalScaffold.CbgCorrespondingCompact must be renamed."
+}

@@ -1,0 +1,162 @@
+{
+ "target": "T-abs-strongly-tarentin-conjoined",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "No major finding; the Lean statements are right as delivered. Three docstring phrases go stale once the ladder is re-pointed; `edits` corrects them. No statement or proof changes.",
+ "labels": [],
+ "witnesses": [
+  {
+   "entry": "[globally_hyperbolic, push_up, causally_open, causally_arc_connected, tarentin] -> strongly_tarentin_future",
+   "declaration": "Causal.lightlikeLine_separates_stronglyTarentinFuture",
+   "passes": true,
+   "notes": "the 5 ids, the 12 optional ids and the negated `to` are conjuncts"
+  },
+  {
+   "entry": "[has_chronal_neighbour, ...] (15 ids) -> strongly_tarentin_future",
+   "declaration": "Causal.notchedCausality_separates_stronglyTarentinFuture",
+   "passes": true,
+   "notes": "all 15 ids and the negated `to` are conjuncts"
+  },
+  {
+   "entry": "[strongly_tarentin_future, ...] (14 ids) -> tarentin",
+   "declaration": "Causal.notchedCausality_dual_separates_stronglyTarentinFuture",
+   "passes": true,
+   "notes": "all 14 ids and the negated `to` are conjuncts, for notchedCausality.dual"
+  },
+  {
+   "entry": "[strongly_tarentin_future, ...] (12 ids) -> chronal_neighbours",
+   "declaration": "Causal.E0.separates_stronglyTarentinFuture",
+   "passes": true,
+   "notes": "all 12 ids and the negated `to` are conjuncts"
+  }
+ ],
+ "checks": {
+  "ids": "A probe generated from ladder.toml, with the fully qualified `lean` names of the ladder and not the closer's wording, derives each entry's `from` (with the 12 extra ids for the first) and negated `to` from the one new declaration.",
+  "iff": "[T1Space M] : C.StronglyTarentinFuture <-> C.ChronalFutureNeighbours, for every causality C. Both sides are the library's definitions. Not vacuous: both hold on notchedCausality.dual, both fail on lightlikeLine (compiled).",
+  "layer": "First file: no import path to a module of MODEL_LAYER; its statements name no metric, curve length or geodesic. Second file: a model module.",
+  "docstrings": "Contract followed; no label marked; rem:btz_pas_tarentin is quoted as printed at ETT.tex:1358-1361.",
+  "name_clashes": "none of the new names exists in Causal"
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake build of the two modules under the lock; lake env lean -DwarningAsError=true on both; #print axioms on the ten declarations. On a /tmp copy with every list applied: both files compile at their new paths with -DwarningAsError=true, ladder.py check passes, the matrix is identical, no contradiction."
+ },
+ "scope": "The two scaffold files and the campaign directory only. The untracked files under lean-lorentz belong to other targets.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "StronglyTarentinWitnesses.lean, module docstring and docstring of lightlikeLine_separates_stronglyTarentinFuture",
+   "what": "present-tense statements on the ladder (the entries cite older witnesses; the quoted comment; the five ids of the entry) that become false when the ladder is re-pointed",
+   "fix": "edits: dated"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, ladder_simulation",
+   "what": "not reported: re-pointing changes the generated Causal/Ladder/DualTest.lean, in eight comment lines that name the refuting witness",
+   "fix": "run `python3 tools/ladder.py emit-lean` after ladder_edits and commit DualTest.lean with them; Rules, Test and Dual come out identical"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyTarentinWitnesses.lean",
+   "old": "`T-abs-strongly-tarentin-conjoined` (layer 1, `programme/roadmap.toml`). The four `[[fails]]`\nentries of `programme/ladder.toml` at the node `strongly_tarentin_future`\n(`Causal.Causality.StronglyTarentinFuture`, `Z⁺(M) = M`) cite witnesses older than the node: each\nstates `Z⁺` or `ChronalFutureNeighbours`, and the last step to the node is in a comment only. Here\nthat step is a conjunct, for the three model-free entries; the fourth, `E₀`, is a model and has its\nown module,",
+   "new": "`T-abs-strongly-tarentin-conjoined` (layer 1, `programme/roadmap.toml`). When this module was\nwritten (2026-12-23), the four `[[fails]]` entries of `programme/ladder.toml` at the node\n`strongly_tarentin_future` (`Causal.Causality.StronglyTarentinFuture`, `Z⁺(M) = M`) cited witnesses\nolder than the node: each stated `Z⁺` or `ChronalFutureNeighbours`, and the last step to the node was\nin a comment only. Here that step is a conjunct, for the three model-free entries; the fourth, `E₀`,\nis a model and has its own module,"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyTarentinWitnesses.lean",
+   "old": "> (`programme/ladder.toml`, the comment on the node's separations)",
+   "new": "> (`programme/ladder.toml`, the comment on the node's separations, as it stood on 2026-12-23)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyTarentinWitnesses.lean",
+   "old": "hyperbolic, push-up, causally open, causally arc-connected and tarentin (the ids of the ladder's\nentry), and not",
+   "new": "hyperbolic, push-up, causally open, causally arc-connected and tarentin (the ids of the ladder's\nentry when this was written), and not"
+  }
+ ],
+ "new_files": [],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/StronglyTarentinWitnesses.lean",
+   "to": "lean-causal/Causal/StronglyTarentinWitnesses.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/StronglyTarentinWitnessE0.lean",
+   "to": "lean-causal/Causal/Model/StronglyTarentinWitnessE0.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyTarentinWitnesses.lean",
+   "old": " `StronglyTarentinWitnessE0`.",
+   "new": " `Causal.Model.StronglyTarentinWitnessE0`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyTarentinWitnessE0.lean",
+   "old": "\n`StronglyTarentinWitnesses`. Cited",
+   "new": "\n`Causal.StronglyTarentinWitnesses`. Cited"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.FutureOneConnectedVacuous\n",
+   "new": "import Causal.FutureOneConnectedVacuous\nimport Causal.StronglyTarentinWitnesses\nimport Causal.Model.StronglyTarentinWitnessE0\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.StronglyTarentin` | — | ETT programme (T-lad-strongly-tarentin-node): the ladder node Z⁺(M) = M, implied by chronal neighbours, implying a chronal neighbour everywhere, and tarentin with its dual; 2026-12-23 |\n",
+   "new": "| `Causal.StronglyTarentin` | — | ETT programme (T-lad-strongly-tarentin-node): the ladder node Z⁺(M) = M, implied by chronal neighbours, implying a chronal neighbour everywhere, and tarentin with its dual; 2026-12-23 |\n| `Causal.StronglyTarentinWitnesses` | — | ETT programme, layer 1 (T-abs-strongly-tarentin-conjoined): the ladder's model-free separations of `Z⁺(M) = M`, each in one declaration with the node or its negation as a conjunct (`lightlikeLine_separates_stronglyTarentinFuture`, `notchedCausality_separates_stronglyTarentinFuture`, `notchedCausality_dual_separates_stronglyTarentinFuture`); chronal future neighbours give the node, and on a T1 space they are equivalent to it (`stronglyTarentinFuture_iff_chronalFutureNeighbours`); 2026-12-23 |\n| `Causal.Model.StronglyTarentinWitnessE0` | — | ETT programme, layer 3, model E_0 (T-abs-strongly-tarentin-conjoined): `E₀` has `Z⁺(M) = M` and not `Z⁻(M) = M`, conjoined with every conjunct of `E0.separates_chronalNeighbours` (`E0.separates_stronglyTarentinFuture`); 2026-12-23 |\n"
+  }
+ ],
+ "ladder_edits": [
+  {
+   "file": "programme/ladder.toml",
+   "old": "# open set. None of the\n# witnesses names StronglyTarentinFuture (it is younger): each states Z⁺ or the chronal future\n# neighbours, and its comment gives the step; the conjoined statements are the keeper's proposal\n# (T-abs-strongly-tarentin-conjoined).\n",
+   "new": "# open set. Each witness has StronglyTarentinFuture, or its negation, as a conjunct beside every id\n# of its `from` (T-abs-strongly-tarentin-conjoined, 2026-12-23: Causal.StronglyTarentinWitnesses, ETT\n# layer, and Causal.Model.StronglyTarentinWitnessE0). The older witnesses, cited before, stated Z⁺ or\n# the chronal future neighbours only. On a T1 space the node is equivalent to\n# Causal.Causality.ChronalFutureNeighbours\n# (Causal.Causality.stronglyTarentinFuture_iff_chronalFutureNeighbours).\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# The lightlike line once more, on the witness that states its Z⁺. Causal.lightlikeLine_separates_Z\n# (Causal/ChronalTarentin.lean) : GloballyHyperbolic ∧ PushUp ∧ CausallyOpen ∧ CausallyArcConnected ∧\n# Tarentin ∧ Zplus = ∅ ∧ Zminus = ∅ ∧ ¬ ChronalNeighbours of lightlikeLine. Zplus = ∅ on ℝ refutes the\n# node. Through the closure 18 of the 20 pairs X → it, all but causally_plain's (the isolated line) and\n# has_chronal_neighbour's (the next entry). They",
+   "new": "# The lightlike line once more. Causal.lightlikeLine_separates_stronglyTarentinFuture\n# (Causal/StronglyTarentinWitnesses.lean) conjoins the 17 ids of `from` with Zplus = ∅, Zminus = ∅,\n# ¬ HasChronalNeighbourEverywhere, ¬ ChronalNeighbours, ¬ CausallyPlain and ¬ StronglyTarentinFuture\n# for lightlikeLine, and with ¬ StronglyTarentinFuture for its time reversal. Through the closure 18 of\n# the 20 pairs X → it, all but causally_plain's (the isolated line) and has_chronal_neighbour's (the\n# next entry). They"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "from = [\"globally_hyperbolic\", \"push_up\", \"causally_open\", \"causally_arc_connected\", \"tarentin\"]\nto = \"strongly_tarentin_future\"\nwitness = \"Causal.lightlikeLine_separates_Z\"\n",
+   "new": "from = [\"globally_hyperbolic\", \"push_up\", \"causally_open\", \"causally_arc_connected\", \"tarentin\", \"absolutely_minimal\", \"locally_push_up\", \"causally_open_future\", \"locally_causally_open\", \"locally_causally_open_future\", \"causally_compact\", \"is_causal\", \"strongly_causal\", \"strongly_causal_open\", \"time_function\", \"curves_extend\", \"future_one_connected\"]\nto = \"strongly_tarentin_future\"\nwitness = \"Causal.lightlikeLine_separates_stronglyTarentinFuture\"\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# The notched plane (above), on its corner. Causal.notchedCausality_separates_hasChronalNeighbour\n# conjoins every id of `from` with ¬ ChronalFutureNeighbours, and with AbsolutelyMinimal and T2Space;\n# there Z⁺ = M gives I⁺(x) ≠ ∅ at every x (Causal.Causality.Iplus_nonempty_of_mem_Zplus), hence\n# ChronalFutureNeighbours (Causal.Causality.AbsolutelyMinimal.chronalFutureNeighbours_iff, T1). So the\n# node fails, at the corner: nothing is ≫ a point of the notched edge\n",
+   "new": "# The notched plane (above), on its corner. Causal.notchedCausality_separates_stronglyTarentinFuture\n# (Causal/StronglyTarentinWitnesses.lean) conjoins every id of `from` with ¬ ChronalFutureNeighbours,\n# with the node for the time reversal, and with ¬ StronglyTarentinFuture. The node fails at the corner:\n# nothing is ≫ a point of the notched edge\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "to = \"strongly_tarentin_future\"\nwitness = \"Causal.notchedCausality_separates_hasChronalNeighbour\"\n",
+   "new": "to = \"strongly_tarentin_future\"\nwitness = \"Causal.notchedCausality_separates_stronglyTarentinFuture\"\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# Its time reversal. Causal.notchedCausality_dual_separates_hasChronalNeighbour conjoins every other\n# id of `from` with ChronalFutureNeighbours and ¬ Tarentin; ChronalFutureNeighbours gives the node\n# (Causal.Causality.ChronalFutureNeighbours.mem_Zplus). It settles it → tarentin: Z⁺ = M alone does not\n",
+   "new": "# Its time reversal. Causal.notchedCausality_dual_separates_stronglyTarentinFuture\n# (Causal/StronglyTarentinWitnesses.lean) conjoins every id of `from`, the node included, with\n# ChronalFutureNeighbours, the node's negation for the time reversal, and ¬ Tarentin.\n# It settles it → tarentin: Z⁺ = M alone does not\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "to = \"tarentin\"\nwitness = \"Causal.notchedCausality_dual_separates_hasChronalNeighbour\"\n",
+   "new": "to = \"tarentin\"\nwitness = \"Causal.notchedCausality_dual_separates_stronglyTarentinFuture\"\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# E₀, the BTZ model (a model witness, layer 3). Causal.E0.separates_chronalNeighbours\n# (Causal/Model/E0ChronalNeighbour.lean) : T2Space ∧ SecondCountableTopology ∧ ConnectedSpace of E0 ∧\n# every other id of `from` ∧ ChronalFutureNeighbours ∧ ¬ NonemptyChronalCones ∧ ¬ ChronalPastNeighbours ∧\n# ¬ ChronalNeighbours, for Causal.E0.causality (no instance argument); ChronalFutureNeighbours gives the\n# node, which Causal.E0.mem_Zplus states directly. It gives it → chronal_neighbours with tarentin\n",
+   "new": "# E₀, the BTZ model (a model witness, layer 3). Causal.E0.separates_stronglyTarentinFuture\n# (Causal/Model/StronglyTarentinWitnessE0.lean) conjoins T2Space, SecondCountableTopology and\n# ConnectedSpace of E0, every id of `from`, the node included, ChronalFutureNeighbours,\n# ¬ NonemptyChronalCones, ¬ ChronalPastNeighbours, the node's negation for the time reversal, and\n# ¬ ChronalNeighbours, for Causal.E0.causality (no instance argument).\n# It gives it → chronal_neighbours with tarentin\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "witness = \"Causal.E0.separates_chronalNeighbours\"\n",
+   "new": "witness = \"Causal.E0.separates_stronglyTarentinFuture\"\n"
+  }
+ ],
+ "order": "edits, graduation, moves, then ladder_edits (ladder.py resolves the new names in Causal/ only), then `python3 tools/ladder.py emit-lean`, which rewrites eight comment lines of Causal/Ladder/DualTest.lean. No namespace change. The two files do not import each other. No kb entry: kb/0276 covers the pattern.",
+ "not_run": [
+  "no build of the whole package, no make check"
+ ]
+}

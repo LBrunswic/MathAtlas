@@ -1,0 +1,272 @@
+{
+ "target": "T-abs-cbg-corresponding-compact",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The answer and the criterion are right and non-vacuous. Clean once `edits` are applied: they remove two lemmas the strict library already has. No major finding.",
+ "labels": [
+  {
+   "label": "T-abs-cbg-corresponding-compact/question",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Refuted, on the target's own statement: Gluing.CorrespondingCompact (Subtype.val : U → M) (ψ ∘ Subtype.val), the ladder's corresponding_compact on the M side. The witness is a term of CGHDData over the library's flatGeometry d, d ≥ 1, so every field is met; M and N are Hausdorff, connected, second countable; the causality of M is minkowski d (causality_mStr). By hand: (1, v), v ≠ 0, is in ∂U ∩ N and corresponds to itself; as v → 0 it tends to (1, 0), in ∂U and not in N, so a compact set of N, being closed in M, misses it near (1, 0). At d = 0 the witness gives nothing, and NeZero d says so."
+  },
+  {
+   "label": "T-abs-cbg-corresponding-compact/criterion",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Both directions proved. Closed means closed in M, the same as closed in ∂U since ∂U is closed. The direction from the property is topology; the other uses the germ extension at the points of C and the local compactness of N. Not vacuous: correspondingCompact_below has C = {t = 1}, closed and non-empty, with every CGHDData field."
+  }
+ ],
+ "checks": {
+  "layer": "CbgCorrespondingCompact.lean: its transitive Causal imports contain no Causal.Minkowski, Static, Flat, Model, Port or SingularFlat, as delivered and with the edited imports. No metric notion in a statement.",
+  "restart": "The criterion and exists_extension_correspondingCompact go through ext_continue, hence the restart fields: a model may not use them to prove the restart. The germ extension at every point of C does not give the property, which fails on closure C ∖ C.",
+  "extension": "exists_extension_correspondingCompact is true but vacuous in its conclusion: the extension has no corresponding boundary point. An edit says so in its docstring.",
+  "marks": "no label marked, none claimed",
+  "scope": "git status shows nothing of the closer's outside the two Lean files and the campaign directory"
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "as delivered: lake build CausalScaffold.CbgCorrespondingCompactFlat, lake env lean -DwarningAsError=true on both files, Probe.lean. As edited: both files at their final module names and the edited Causal/GluingCompact.lean, compiled under /tmp with -DwarningAsError=true, and #print axioms on seven declarations. All under the flock."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "CbgCorrespondingCompact.lean, Causality.isCauchySurfaceOn_of_past",
+   "what": "narrower duplicate of Causal.Causality.IsCauchySurfaceOn.of_causallyConvexIn (Causal/CauchySliceCausal.lean:98): a Cauchy surface of B inside an open set causally convex in B is one of that set, with no causality condition, no arc-connectedness and no neighbourhood hypothesis. A past-closed set is causally convex.",
+   "fix": "edits: removed, the library theorem used"
+  },
+  {
+   "severity": "minor",
+   "where": "CbgCorrespondingCompact.lean, Causality.GloballyHyperbolic.weaklyLocallyCompactSpace",
+   "what": "duplicate of Causal.Causality.weaklyLocallyCompactSpace_of_globallyHyperbolic (Causal/LevinTimeFunction.lean:477)",
+   "fix": "edits: removed, the library theorem used"
+  },
+  {
+   "severity": "minor",
+   "where": "CbgCorrespondingCompact.lean, cghdData_restrict, correspondingCompact_restrict_iff",
+   "what": "U and W asked past-closed where causally convex in M is enough",
+   "fix": "edits: stated with CausallyConvexIn; the flat file's below_past and offCone_past become below_causallyConvexIn and offCone_causallyConvexIn"
+  },
+  {
+   "severity": "minor",
+   "where": "CbgCorrespondingCompactFlat.lean, SCOPE",
+   "what": "'The past-closed form uses no time reversal' tells a reader nothing",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, kb_entry_0388",
+   "what": "cites the removed duplicate, and has the title unquoted with a semicolon",
+   "fix": "new_files has the corrected entry"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "imports the scaffold module and names isCauchySurfaceOn_of_past, so it no longer compiles after the edits and the moves",
+   "fix": "delete it at graduation; no gate builds it"
+  }
+ ],
+ "not_changed": [
+  "Causal.Flat.halfSpaceLtOne (Causal/Flat/Semicomplete.lean:317) is below d 1, and Causal.minkowskiOffFuture (Causal/Model/CauchySliceCausal.lean) is offCone up to a translation. Neither module is imported by Causal.Flat.CBG, and the witness needs both sets with one base point, so the definitions stay."
+ ],
+ "lean_written_by_the_auditor": "the generalised cghdData_restrict and correspondingCompact_restrict_iff (statements and the four lines of proof they change), below_causallyConvexIn, offCone_causallyConvexIn",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "import Causal.PastInextensibleMeetsCauchy\nimport Causal.OpenSetDictionary\n",
+   "new": "import Causal.CauchySliceCausal\nimport Causal.LevinTimeFunction\nimport Causal.OpenSetDictionary\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "(`GloballyHyperbolic.weaklyLocallyCompactSpace`: tarentin and compact diamonds).",
+   "new": "(`Causality.weaklyLocallyCompactSpace_of_globallyHyperbolic`: tarentin and compact diamonds)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "* **Two past-closed open sets** `S ⊆ U ⊆ W` of one globally hyperbolic `M`, `W` connected:\n  `Causality.isCauchySurfaceOn_of_past` (`S` is a Cauchy surface of each), `cghdData_restrict`\n  (`U` is CGHD data for `M` and the spacetime `W`, by the identity),",
+   "new": "* **Two causally convex open sets** `S ⊆ U ⊆ W` of one globally hyperbolic `M` with Cauchy surface `S`,\n  `W` connected (past-closed open sets are causally convex): `cghdData_restrict`\n  (`U` is CGHD data for `M` and the spacetime `W`, by the identity; `S` is a Cauchy surface of each by\n  `Causality.IsCauchySurfaceOn.of_causallyConvexIn`),"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "| `isCauchySurfaceOn_of_past`: causal, causally arc-connected, `J⁺(S)` a neighbourhood of each point of `J⁺(S) ∖ S` | the last is `KSide.separates`, derived from A2 (`kSide_future`) |",
+   "new": "| `cghdData_restrict`: `M` globally hyperbolic with Cauchy surface `S`; `U`, `W` causally convex in `M`; `W` connected | the first four give the Cauchy surfaces and the global hyperbolicity of `U` and `W`; the last makes `W` a spacetime of the setting |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "/-! ### 1. A past-closed open set containing a Cauchy surface -/\n\nnamespace Causality\n\nvariable {M : Type u} [TopologicalSpace M] {C : Causality M}\n\n/-- **A past-closed open set `W ⊇ S` has the Cauchy surface `S` of `M` as Cauchy surface.** `M` is T1,\nsecond countable, causal and causally arc-connected; `hsep` is `lem:Sigma_separe`'s clause\n(`KSide.separates`). An inextensible curve `c` of `W` with a point in `J⁺(S)` is past-inextensible in\n`M` (an extension at the past end stays in `W`), so it meets `S`. If all of `c` is in `J⁻(S) ∖ J⁺(S)`\nand misses `S`, it extends in `M` at the future end; the extension leaves `W` at a first point `x`,\nwhich is not in `J⁻(S) ⊆ W`, so `J⁺(S)` is a neighbourhood of `x` and meets `c`. -/\ntheorem isCauchySurfaceOn_of_past [T1Space M] [SecondCountableTopology M] (hcaus : C.IsCausal)\n    (hC : C.CausallyArcConnected) {S : Set M} (hS : C.IsCauchySurface S)\n    (hsep : ∀ y ∈ C.Jplus ⊤ S \\ S, C.Jplus ⊤ S ∈ 𝓝 y) {W : Opens M} (hSW : S ⊆ W)\n    (hW : ∀ x ∈ W, ∀ y, C.le ⊤ y x → y ∈ W) : C.IsCauchySurfaceOn W S := by\n  have hext := curvesExtend_of_t1_secondCountable C\n  have hac : C.IsAcausal S := hS.isAcausal hC hext\n  refine isCauchySurfaceOn_of_meets_of_isAcausalOn (fun I c hc => ?_)\n    fun x hx y hy hxy => hac x hx y hy (C.le_mono le_top hxy)\n  obtain ⟨hpast, hfut⟩ := inextensible_iff.1 hc\n  have hcT : C.CausalCurveIn ⊤ I c :=\n    ⟨hc.1.nonempty, hc.1.ordConnected, fun a ha b hb =>\n      CurveOn.mono_opens C.isRelFamily_le (hc.1.curve a ha b hb) le_top⟩\n  -- a point of the curve above `S`\n  have key : (∃ t ∈ I, c t ∈ C.Jplus ⊤ S) → (c '' I ∩ S).Nonempty := by\n    rintro ⟨t₀, ht₀, hJ⟩\n    have hp : C.PastInextensible ⊤ I c := by\n      refine ⟨hcT, ?_⟩\n      rintro ⟨I', c', hc', ⟨φ, hφ, hmaps, hoc, heq, hfin⟩, hgrow⟩\n      have hin : ∀ u ∈ I', c' u ∈ W := by\n        intro u hu\n        rcases le_total u (φ t₀) with h | h\n        · refine hW (c t₀) (hc.1.mem ht₀) _ ?_\n          rw [← heq t₀ ht₀]; exact hc'.le_of_le hu (hmaps ht₀) h\n        · obtain ⟨t, ht, rfl⟩ := hfin t₀ ht₀ u hu h\n          rw [heq t ht]; exact hc.1.mem ht\n      exact hpast.2 ⟨I', c', ⟨hc'.nonempty, hc'.ordConnected, fun a ha b hb =>\n        CurveOn.restrict (hc'.curve a ha b hb) le_rfl le_rfl le_top\n          fun t ht => hin t (hc'.ordConnected.out ha hb ht)⟩, ⟨φ, hφ, hmaps, hoc, heq, hfin⟩, hgrow⟩\n    obtain ⟨t, ht, htS⟩ := hp.exists_mem_of_mem_Jplus_of_isCausal hS hC hcaus ⟨t₀, ht₀, hJ⟩\n    exact ⟨c t, ⟨t, ht, rfl⟩, htS⟩\n  by_cases hJ : ∃ t ∈ I, c t ∈ C.Jplus ⊤ S\n  · exact key hJ\n  push Not at hJ\n  obtain ⟨t₀, ht₀⟩ := hc.1.nonempty\n  have hm : c t₀ ∈ C.Jminus ⊤ S :=\n    (mem_Jplus_union_Jminus_of_isCauchySurface hext hS (c t₀)).resolve_left (hJ t₀ ht₀)\n  have hf : C.FutureInextensible ⊤ I c := by\n    refine ⟨hcT, ?_⟩\n    rintro ⟨I', c', hc', ⟨φ, hφ, hmaps, hoc, heq, hini⟩, ⟨t', ht', hgrow⟩⟩\n    -- a point of the extension in `W` is a point of `c`\n    have hold : ∀ u ∈ I', c' u ∈ W → ∃ t ∈ I, c' u = c t := by\n      intro u hu huW\n      by_contra hne\n      push Not at hne\n      have habove : ∀ t ∈ I, φ t < u := fun t ht => lt_of_not_ge fun h => by\n        obtain ⟨r, hr, hru⟩ := hini t ht u hu h\n        exact hne r hr (by rw [← hru, heq r hr])\n      have hin : ∀ v ∈ I', v ≤ u → c' v ∈ W := fun v hv h =>\n        hW _ huW _ (hc'.le_of_le hv hu h)\n      exact hfut.2 ⟨I' ∩ Iic u, c', ⟨⟨u, hu, self_mem_Iic⟩, hc'.ordConnected.inter ordConnected_Iic,\n        fun a ha b hb => CurveOn.restrict (hc'.curve a ha.1 b hb.1) le_rfl le_rfl le_top\n          fun t ht => hin t (hc'.ordConnected.out ha.1 hb.1 ht) (ht.2.trans hb.2)⟩,\n        ⟨φ, hφ, fun t ht => ⟨hmaps ht, (habove t ht).le⟩, hoc, heq,\n          fun t ht v hv h => hini t ht v hv.1 h⟩, ⟨u, ⟨hu, self_mem_Iic⟩, hne⟩⟩\n    have ht'W : c' t' ∉ W := fun h => by\n      obtain ⟨t, ht, he⟩ := hold t' ht' h\n      exact hgrow t ht he\n    have h0t : φ t₀ ≤ t' := le_of_not_ge fun h => by\n      obtain ⟨r, hr, hrt⟩ := hini t₀ ht₀ t' ht' h\n      exact hgrow r hr (by rw [← hrt, heq r hr])\n    have hcont : ContinuousOn c' (Icc (φ t₀) t') :=\n      CurveOn.continuousOn C.isRelFamily_le (hc'.curve _ (hmaps ht₀) _ ht')\n    -- the first exit parameter `v` from `W`\n    let A : Set ℝ := Icc (φ t₀) t' ∩ c' ⁻¹' (W : Set M)ᶜ\n    have hA : IsCompact A :=\n      isCompact_Icc.of_isClosed_subset\n        (hcont.preimage_isClosed_of_isClosed isClosed_Icc W.isOpen.isClosed_compl) inter_subset_left\n    obtain ⟨v, ⟨hvI, hvW⟩, hvmin⟩ := hA.exists_isLeast ⟨t', ⟨h0t, le_rfl⟩, ht'W⟩\n    have h0v : φ t₀ < v := lt_of_le_of_ne hvI.1 fun h => hvW (by\n      rw [← h, heq t₀ ht₀]; exact hc.1.mem ht₀)\n    have hI' : Icc (φ t₀) t' ⊆ I' := hc'.ordConnected.out (hmaps ht₀) ht'\n    have hvm : c' v ∉ C.Jminus ⊤ S := by\n      rintro ⟨σ, hσ, hvσ⟩\n      exact hvW (hW σ (hSW hσ) _ hvσ)\n    have hvp : c' v ∈ C.Jplus ⊤ S :=\n      (mem_Jplus_union_Jminus_of_isCauchySurface hext hS (c' v)).resolve_right hvm\n    have hnh := hsep _ ⟨hvp, fun h => hvW (hSW h)⟩\n    have hev : ∀ᶠ r in 𝓝[<] v, c' r ∈ C.Jplus ⊤ S := by\n      have h1 : ∀ᶠ r in 𝓝[Icc (φ t₀) t'] v, c' r ∈ C.Jplus ⊤ S := (hcont v hvI) hnh\n      refine (nhdsWithin_le_of_mem ?_) h1\n      exact mem_of_superset (Ico_mem_nhdsLT h0v) fun r hr => ⟨hr.1, hr.2.le.trans hvI.2⟩\n    obtain ⟨r, hrJ, hr⟩ := (hev.and (Ico_mem_nhdsLT h0v)).exists\n    have hrI : r ∈ Icc (φ t₀) t' := ⟨hr.1, hr.2.le.trans hvI.2⟩\n    have hrW : c' r ∈ W := by\n      by_contra h\n      exact absurd (hvmin ⟨hrI, h⟩) (not_le.2 hr.2)\n    obtain ⟨t, ht, he⟩ := hold r (hI' hrI) hrW\n    exact hJ t ht (he ▸ hrJ)\n  obtain ⟨t, ht, htS⟩ := hf.exists_mem_of_mem_Jminus_of_isCausal hS hC hcaus ⟨t₀, ht₀, hm⟩\n  exact ⟨c t, ⟨t, ht, rfl⟩, htS⟩\n\n/-- A globally hyperbolic tarentin causality lives on a weakly locally compact space: a point is in the\ninterior of a compact diamond. -/\ntheorem GloballyHyperbolic.weaklyLocallyCompactSpace (hG : C.GloballyHyperbolic)\n    (hT : C.Tarentin) : WeaklyLocallyCompactSpace M := by\n  refine ⟨fun x => ?_⟩\n  obtain ⟨p, -, q, -, hx⟩ := hT x univ univ_mem\n  exact ⟨C.diamond ⊤ p q, hG.2 p q, mem_interior_iff_mem_nhds.1 hx⟩\n\nend Causality\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "/-! ### 2. The bridge",
+   "new": "/-! ### 1. The bridge"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "/-! ### 3. The property for",
+   "new": "/-! ### 2. The property for"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "/-! ### 4. Two past-closed open sets",
+   "new": "/-! ### 3. Two causally convex open sets"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "h.gh'.weaklyLocallyCompactSpace (𝔊.tarentin t h.gh')",
+   "new": "Causality.weaklyLocallyCompactSpace_of_globallyHyperbolic (𝔊.tarentin t h.gh') h.gh'"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "/-- Every common Cauchy sub-development extends to one with the property. -/",
+   "new": "/-- Every common Cauchy sub-development extends to one with the property, which holds there vacuously: the\nextension has no corresponding boundary point (`exists_extension_correspondingSet_eq_empty`). -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "/-- **CGHD data from two past-closed open sets.** `M` globally hyperbolic with Cauchy surface `S`,\n`S ⊆ U ⊆ W` open and past-closed, `W` connected:",
+   "new": "/-- **CGHD data from two causally convex open sets.** `M` globally hyperbolic with Cauchy surface `S`,\n`S ⊆ U ⊆ W` open and causally convex in `M`, `W` connected:"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "(hS : (𝔊.causality s).IsCauchySurface S) {U W : Opens M} (hSU : S ⊆ U) (hUW : U ≤ W)\n    (hU : ∀ x ∈ U, ∀ y, (𝔊.causality s).le ⊤ y x → y ∈ U)\n    (hW : ∀ x ∈ W, ∀ y, (𝔊.causality s).le ⊤ y x → y ∈ W) [ConnectedSpace W] (w₀ : W) :\n    CGHDData 𝔊 s (𝔊.restrict s W) U (corestr W w₀) S := by\n  have hA := 𝔊.causallyArcConnected s hG\n  have hsep := (kSide_future s hG hS).separates\n  have hconv : ∀ {V : Opens M}, (∀ x ∈ V, ∀ y, (𝔊.causality s).le ⊤ y x → y ∈ V) →\n      (𝔊.causality s).CausallyConvexIn (V : Set M) ⊤ := fun hV =>\n    ⟨fun _ _ => trivial, fun _ _ q hq r hr => hV q hq r (Precausality.mem_diamond.1 hr).2⟩\n",
+   "new": "(hS : (𝔊.causality s).IsCauchySurface S) {U W : Opens M} (hSU : S ⊆ U) (hUW : U ≤ W)\n    (hU : (𝔊.causality s).CausallyConvexIn (U : Set M) ⊤)\n    (hW : (𝔊.causality s).CausallyConvexIn (W : Set M) ⊤) [ConnectedSpace W] (w₀ : W) :\n    CGHDData 𝔊 s (𝔊.restrict s W) U (corestr W w₀) S := by\n  have hA := 𝔊.causallyArcConnected s hG\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "  have hcU := Causality.isCauchySurfaceOn_of_past hG.1 hA hS hsep hSU hU\n  have hcW := Causality.isCauchySurfaceOn_of_past hG.1 hA hS hsep hSW hW\n",
+   "new": "  have hcU := hS.of_causallyConvexIn hU hSU\n  have hcW := hS.of_causallyConvexIn hW hSW\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "(Causality.GloballyHyperbolicOn.of_causallyConvexIn hA hG (hconv hW))",
+   "new": "(Causality.GloballyHyperbolicOn.of_causallyConvexIn hA hG hW)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "Causality.GloballyHyperbolicOn.of_causallyConvexIn hA hG (hconv hU)",
+   "new": "Causality.GloballyHyperbolicOn.of_causallyConvexIn hA hG hU"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "/-- **The property for two past-closed open sets**: it holds iff `∂U ∩ W` is closed in `M`. -/\ntheorem correspondingCompact_restrict_iff (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic)\n    (hS : (𝔊.causality s).IsCauchySurface S) {U W : Opens M} (hSU : S ⊆ U) (hUW : U ≤ W)\n    (hU : ∀ x ∈ U, ∀ y, (𝔊.causality s).le ⊤ y x → y ∈ U)\n    (hW : ∀ x ∈ W, ∀ y, (𝔊.causality s).le ⊤ y x → y ∈ W) [ConnectedSpace W] (w₀ : W) :\n",
+   "new": "/-- **The property for two causally convex open sets**: it holds iff `∂U ∩ W` is closed in `M`. -/\ntheorem correspondingCompact_restrict_iff (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic)\n    (hS : (𝔊.causality s).IsCauchySurface S) {U W : Opens M} (hSU : S ⊆ U) (hUW : U ≤ W)\n    (hU : (𝔊.causality s).CausallyConvexIn (U : Set M) ⊤)\n    (hW : (𝔊.causality s).CausallyConvexIn (W : Set M) ⊤) [ConnectedSpace W] (w₀ : W) :\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompactFlat.lean",
+   "old": "`N` and `U` are past-closed open sets containing `S`, so `S` is a Cauchy\nsurface of both. Every",
+   "new": "`N` and `U` are open sets containing `S`, causally convex because\npast-closed, so `S` is a Cauchy surface of both.\nEvery"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "every `CGHDData` extends to such one\n",
+   "new": "every `CGHDData` extends to such data\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompactFlat.lean",
+   "old": "* The past-closed form uses no time reversal; nothing singular occurs (`sing = ∅`).",
+   "new": "* The flat geometry is regular: nothing singular occurs (`sing = ∅`)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompactFlat.lean",
+   "old": "theorem below_past {c : ℝ} : ∀ x ∈ below d c, ∀ y,\n    ((flatGeometry d).causality (mStr d)).le ⊤ y x → y ∈ below d c := by\n  intro x hx y hyx\n  rw [causality_mStr, minkowski_le_top_iff] at hyx\n  rw [mem_below] at hx ⊢\n  linarith [norm_nonneg (x.2 - y.2)]\n\ntheorem offCone_past : ∀ x ∈ offCone d, ∀ y,\n    ((flatGeometry d).causality (mStr d)).le ⊤ y x → y ∈ offCone d := by\n  intro x hx y hyx\n  rw [causality_mStr, minkowski_le_top_iff] at hyx\n  rw [mem_offCone] at hx ⊢\n  linarith [norm_sub_norm_le x.2 y.2]\n\n",
+   "new": "theorem below_causallyConvexIn {c : ℝ} :\n    ((flatGeometry d).causality (mStr d)).CausallyConvexIn (below d c : Set (Minkowski d)) ⊤ := by\n  refine ⟨fun _ _ => trivial, fun _ _ x hx y hy => ?_⟩\n  have hyx := (Precausality.mem_diamond.1 hy).2\n  rw [causality_mStr, minkowski_le_top_iff] at hyx\n  rw [SetLike.mem_coe, mem_below] at hx ⊢\n  linarith [norm_nonneg (x.2 - y.2)]\n\ntheorem offCone_causallyConvexIn :\n    ((flatGeometry d).causality (mStr d)).CausallyConvexIn (offCone d : Set (Minkowski d)) ⊤ := by\n  refine ⟨fun _ _ => trivial, fun _ _ x hx y hy => ?_⟩\n  have hyx := (Precausality.mem_diamond.1 hy).2\n  rw [causality_mStr, minkowski_le_top_iff] at hyx\n  rw [SetLike.mem_coe, mem_offCone] at hx ⊢\n  linarith [norm_sub_norm_le x.2 y.2]\n\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompactFlat.lean",
+   "old": "    below_past offCone_past _\n",
+   "new": "    below_causallyConvexIn offCone_causallyConvexIn _\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompactFlat.lean",
+   "old": "    below_past below_past (basePt",
+   "new": "    below_causallyConvexIn below_causallyConvexIn (basePt"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "old": "`CausalScaffold.CbgCorrespondingCompactFlat`",
+   "new": "`Causal.Flat.CBGCorrespondingCompact`"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompactFlat.lean",
+   "old": "import CausalScaffold.CbgCorrespondingCompact\n",
+   "new": "import Causal.CBG.CorrespondingCompact\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.CBG.A2Facts\n",
+   "new": "import Causal.CBG.A2Facts\nimport Causal.CBG.CorrespondingCompact\nimport Causal.Flat.CBGCorrespondingCompact\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CBG.InitialData` | — | ETT programme, layer 1 (T-abs-cbg-initial-data): developments of a datum Σ over a `CBG.Geometry`; from local uniqueness (Sbierski 1309.7591 Thm 2.6, a hypothesis) the common extension and the maximal development receiving every other (Thms 2.7, 2.8 for data), unique up to isomorphism; unique morphisms under `SurfaceRigid`; local uniqueness is necessary for classes closed both ways; nothing marked; 2026-12-23 |\n",
+   "new": "| `Causal.CBG.InitialData` | — | ETT programme, layer 1 (T-abs-cbg-initial-data): developments of a datum Σ over a `CBG.Geometry`; from local uniqueness (Sbierski 1309.7591 Thm 2.6, a hypothesis) the common extension and the maximal development receiving every other (Thms 2.7, 2.8 for data), unique up to isomorphism; unique morphisms under `SurfaceRigid`; local uniqueness is necessary for classes closed both ways; nothing marked; 2026-12-23 |\n| `Causal.CBG.CorrespondingCompact`, `Causal.Flat.CBGCorrespondingCompact` | — | ETT programme, layer 1 (T-abs-cbg-corresponding-compact), and its flat witness: for `CGHDData`, `Gluing.CorrespondingCompact` holds iff the set of boundary points of `U` with a corresponding point is closed (`CGHDData.correspondingCompact_iff`); it can fail: `M` Minkowski space of space dimension `d ≥ 1`, `N = M ∖ J⁺((1, 0))`, `U = {t < 1}`, `ψ = id` (`not_correspondingCompact_offCone`); CGHD data from two causally convex open sets (`cghdData_restrict`); 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0385](entries/0385-the-causality-generated-by-an-atlas.md) | pattern | The causality generated by an atlas is any causality that agrees with the charts |\n",
+   "new": "| [0385](entries/0385-the-causality-generated-by-an-atlas.md) | pattern | The causality generated by an atlas is any causality that agrees with the charts |\n| [0388](entries/0388-cghd-data-and-corresponding-compact.md) | fact | CGHD data give CorrespondingCompact exactly when the corresponding set is closed; not in general |\n"
+  },
+  {
+   "file": "lean-causal/Causal/GluingCompact.lean",
+   "old": "  point of `closure C` (`correspondingCompact_of_continuousOn`), so the closedness of `C` is again\n  what is at stake.\n",
+   "new": "  point of `closure C` (`correspondingCompact_of_continuousOn`), so the closedness of `C` is again\n  what is at stake. In the CBG setting too: for `CGHDData` the property holds iff `C` is closed\n  (`CBG.CGHDData.correspondingCompact_iff`, `Causal.CBG.CorrespondingCompact`), and it fails for some\n  data over the flat geometry (`Causal.Flat.CBGCorrespondingCompact`).\n"
+  },
+  {
+   "file": "lean-causal/Causal/GluingCompact.lean",
+   "old": "the shape of the extension in Sbierski's Lemma 3.8 (the ladder's A3, `germ_extension`); that A3\nprovides it is not proved here. -/",
+   "new": "the shape of the extension in Sbierski's Lemma 3.8 (the ladder's A3, `germ_extension`), but A3 gives\nit at the points of `C` only, and not on `closure C`\n(`CBG.exists_cghdData_not_correspondingCompact`). -/"
+  }
+ ],
+ "ladder_edits": [
+  {
+   "file": "programme/ladder.toml",
+   "old": "does not imply the property as topology; whether A3 gives it in the CBG setting is not in Lean (the docstring of correspondingCompact_of_continuousOn).",
+   "new": "does not imply the property as topology. Nor does it in the CBG setting: for Causal.CBG.CGHDData, where A3 is a theorem, the property is equivalent to C closed (Causal.CBG.CGHDData.correspondingCompact_iff, an entry), and it fails over the flat geometry of every space dimension d ≥ 1, for M Minkowski space, N = M ∖ J⁺((1, 0)), U = {t < 1} and ψ the identity: the points (1, v), v ≠ 0, correspond to themselves and converge to (1, 0), which is not in N (Causal.CBG.not_correspondingCompact_offCone; closed form Causal.CBG.exists_cghdData_not_correspondingCompact). There the Y side holds (Causal.CBG.correspondingCompact_offCone_swap). Every CGHDData extends to one with no corresponding boundary point, which has the property vacuously (Causal.CBG.CGHDData.exists_extension_correspondingCompact)."
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "Layer 3: no model supplies it in Lean and no localisation target is planned for it.\"",
+   "new": "Layer 3: no model can supply it from CGHD data alone, by the flat witness; what is to be proved is that C is closed.\""
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "Causal.Gluing.CorrespondingCompact j₁ j₂; that A3 (germ_extension, a geometry node) supplies h is not in Lean\"",
+   "new": "Causal.Gluing.CorrespondingCompact j₁ j₂; A3 (germ_extension, a geometry node) supplies h at the points of C only, not on its closure (Causal.CBG.not_correspondingCompact_offCone)\""
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# Lemma 3.8 (the geometry node germ_extension, A3, asks more); that A3 provides it is not proved. The closure of\n# C is needed:",
+   "new": "# Lemma 3.8 (the geometry node germ_extension, A3, asks more); A3 provides it at the points of C only\n# (T-abs-cbg-corresponding-compact, 2026-12-23: the entry on CGHD data below). The closure of C is needed:"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "under = \"W a topological space and j₁ : W → X, j₂ : W → Y open embeddings (hj₁, hj₂); the gluing Causal.Gluing j₁ j₂ Hausdorff ([T2Space (Gluing j₁ j₂)], a class argument on the gluing, not on X or Y: no standing word); corresponding_compact, the edge hypothesis, on the X side, is the conclusion: Causal.Gluing.CorrespondingCompact j₁ j₂, through the absence of corresponding pairs (Causal.Gluing.t2Space_iff_t2Space_and_forall_not_isCorrespondingBoundaryPair and the first sufficient condition, Causal.Gluing.correspondingCompact_of_forall_not)\"\nstatus = \"checked\"\n",
+   "new": "under = \"W a topological space and j₁ : W → X, j₂ : W → Y open embeddings (hj₁, hj₂); the gluing Causal.Gluing j₁ j₂ Hausdorff ([T2Space (Gluing j₁ j₂)], a class argument on the gluing, not on X or Y: no standing word); corresponding_compact, the edge hypothesis, on the X side, is the conclusion: Causal.Gluing.CorrespondingCompact j₁ j₂, through the absence of corresponding pairs (Causal.Gluing.t2Space_iff_t2Space_and_forall_not_isCorrespondingBoundaryPair and the first sufficient condition, Causal.Gluing.correspondingCompact_of_forall_not)\"\nstatus = \"checked\"\n\n# The property for CGHD data (Causal/CBG/CorrespondingCompact.lean, T-abs-cbg-corresponding-compact, 2026-12-23):\n# (h : CGHDData 𝔊 s t U ψ S) ⊢ CorrespondingCompact (Subtype.val : U → M) (ψ ∘ Subtype.val) ↔\n# IsClosed (correspondingSet U ψ); [T2Space] [ConnectedSpace] [SecondCountableTopology] on M and on N. The\n# direction from the property is Causal.Gluing.isClosed_correspondingLeft_of_correspondingCompact, for every\n# gluing; the other uses the germ extension at the points of C (Causal.CBG.CGHDData.ext_continue, whose key it\n# takes) and the local compactness of N. The property is not a theorem for CGHD data: the note has the witness.\n[[consequence]]\nedge_hypotheses = [\"corresponding_compact\", \"slice_restart\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nstatement = \"for a common Cauchy sub-development U of M and N, corresponding_compact holds on the M side iff the set of points of ∂U with a corresponding point is closed in M\"\nwitness = \"Causal.CBG.CGHDData.correspondingCompact_iff\"\nunder = \"a Causal.CBG.Geometry (as for cor:ext_continue, through which one direction goes: slice_restart and, at the singular set S = sing₀, strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; time_function; not rigid); globally_hyperbolic and tarentin of N, for its local compactness; M Hausdorff, connected, second countable; N Hausdorff, connected, second countable; corresponding_compact, the edge hypothesis, is one side of the equivalence, not a hypothesis: Causal.Gluing.CorrespondingCompact (Subtype.val : U → M) (ψ ∘ Subtype.val)\"\nstatus = \"checked\"\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0388-cghd-data-and-corresponding-compact.md",
+   "content": "---\nid: 0388\ntitle: \"CGHD data give CorrespondingCompact exactly when the corresponding set is closed; not in general\"\nkind: fact\ncreated: 2026-12-23\n---\n`Causal.CBG.CorrespondingCompact`, `Causal.Flat.CBGCorrespondingCompact`. For `h : CGHDData 𝔊 s t U ψ S`,\n`Gluing.CorrespondingCompact (Subtype.val : U → M) (ψ ∘ Subtype.val)` holds iff `C = correspondingSet U ψ` is closed in `M`\n(`CGHDData.correspondingCompact_iff`). It is not a theorem: over `flatGeometry d`, `d ≥ 1`, take `M = 𝐌`,\n`N = 𝐌 ∖ J⁺((1, 0))`, `U = {t < 1}`, `ψ = id`. The points `(1, v)`, `v → 0`, converge in `∂U` and leave every compact set of `N`\n(`not_correspondingCompact_offCone`).\n\n- At a point of `C` it always holds (germ extension, and `N` weakly locally compact); it fails exactly at the points of\n  `closure C ∖ C`.\n- Data without corresponding boundary points have it vacuously, and every `CGHDData` extends to such data.\n- To build CGHD data: causally convex open sets `S ⊆ U ⊆ W` of one globally hyperbolic `M`, `W` connected\n  (`cghdData_restrict`). `S` is a Cauchy surface of each by `Causality.IsCauchySurfaceOn.of_causallyConvexIn`\n  (`Causal.CauchySliceCausal`), which needs no time function.\n- From `CBG.Corresponds` to `Gluing.IsCorrespondingBoundaryPair`: `IsCorrPair.isCorrespondingBoundaryPair_iff` (add `p ∈ ∂U`).\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompact.lean",
+   "to": "lean-causal/Causal/CBG/CorrespondingCompact.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/CbgCorrespondingCompactFlat.lean",
+   "to": "lean-causal/Causal/Flat/CBGCorrespondingCompact.lean"
+  }
+ ],
+ "order": "edits, graduation, moves and new_files, then ladder_edits: tools/ladder.py resolves the new witnesses in lean-causal/Causal, so it fails before the moves",
+ "simulation": "On a /tmp copy with every list applied, tools/ladder.py check passes: 167 consequences (166 before), 474 of 474 pairs, and the matrix is byte-identical. The ladder edits touch the corresponding_compact note, the entry and comment of correspondingCompact_of_continuousOn, and one new entry after correspondingCompact_of_t2Space; none is near lines 4080-4300.",
+ "not_run": [
+  "lake build of the whole package, make check, tools/ladder.py emit-lean"
+ ]
+}
