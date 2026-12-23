@@ -56,7 +56,8 @@ type `.btzFuture` (`.btzPast` for `b = false`), or a photon of `∂ℍ²₊(Σ)`
   curve nor a closed extended `ε`-leaf; `exists_last`.
 * **Nearby points**, for the same `M` and `S`. `eventually_extRelOn`: if `p ⇝ q`, `q` regular, the points `p′` near `p` have some regular `v` near `q`
   with `p′ ⇝ v`, also for `p ∈ S`. `ExtFutureEndOn.eventually_near`: if `z` is the end after `p`, the extended future
-  half-leaves of the points near `p` come near `z`. Where they end is not stated.
+  half-leaves of the points near `p` come near `z`. Where they end is not stated here; if `z` has the sink property and a neighbourhood
+  without point of `S`, they end near `z`: `GX.ExtLeafProduct.eventually_extEnd`.
 * **Instances.** `Hyps A`: compact, singular HS-surface, no closed causal curve, `x ⇝ x` for no `x ∈ S₂` and
   neither `ε`, every point of `𝒮` in `dS²(Σ)` BTZ-like or in `S₂`. `Hyps.conclusion`: then (H) and the
   conclusion of `leaf_ends` at every `T` and for both `ε`, and (I3). `Hyps.passes`: some extended half-leaf
@@ -123,7 +124,7 @@ fold (`GX.DSTriangle.fold_time_local`) is continuous, the apices included, and i
   the conclusion of `leaf_ends` fails on any that satisfies the other hypotheses of (H).
 * **(d) Extended leaves.** `⇝` is a definition of the library after l.2027–2028. The statements are on the two
   extended half-leaves of a point, not on a parametrisation by `ℝ`: that the points after `p` form a half-line
-  is not stated. For `x ∈ S₂` in `T`, `x ⇝ x` fails under (H), so `comparable` has « or equal ».
+  is not stated. (Under (H), for a `T` beside a component of the non-isolated photons, if no photon has degree `≥ 4`, it follows from the product `GX.ExtLeafProduct.extRegionOver`.) For `x ∈ S₂` in `T`, `x ⇝ x` fails under (H), so `comparable` has « or equal ».
 * **(e) Limit sets** are taken in `Σ` along `⇝`; l.2042–2043 use sequences and points of `T`.
 * **(f) The boundary component** through an end in `frontier T`, when no photon of `Σ` has degree `≥ 4`, is
   `GX.LeafEndsNoTachyon.boundary_component`, whose hypotheses do not concern the points of `T ∩ 𝒮`; it is not restated.

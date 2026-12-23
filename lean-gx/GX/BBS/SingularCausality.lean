@@ -29,8 +29,9 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` 
   `Causal.CurveOn` of the precausality's relations).
 * **Concatenation** (§ 4): `IsCurve.concat` at the parameter `1/2`, every `κ`, every
   `G_κ`-invariant `R` transitive near the diagonal (`GX.IsLocTrans`), the junction a regular point
-  or an interaction (not a singular-line point); `transGen_curveJoin_iff`: with no singular-line
-  point, chains are single curves.
+  or an interaction (not a singular-line point; for every junction `GX.CauchyPrinted.isCurve_concat`,
+  `GX.BBS.CauchyPrinted`); `transGen_curveJoin_iff`: with no singular-line point, chains are single
+  curves (in every structure: `GX.CauchyPrinted.transGen_curveJoin_iff_all`).
 * **Openness** (§ 5–7): `isOpen_klt` (`KLt κ` open, every `κ`); `GX.HasChords κ` (small time-like
   chords of `X_κ`), proved for `κ = 0` (`hasChords_zero`, the straight chords `flatChord`) and
   `κ < 0` (`hasChords_neg`, the normalised secants `kChord`, Gram identity); in **every** singular
@@ -53,18 +54,19 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` 
 | BBS / roadmap | here |
 |---|---|
 | « causal curves » (l.2265), FutPast's `IsCurve` | ✓ carried, every `κ` |
-| `x ≤_U y` iff « a future causal curve inside `U` joins `x` to `y` » (roadmap row) | ⚠ definitional choice (DEC-213): a finite chain of such curves; equal to the printed one when no point is a singular-line point and `R` is transitive near the diagonal (`transGen_curveJoin_iff`), so in the flat instance (`flatCausality_le_iff`); in general the printed relation is contained in it (`futIn_subset_Jplus`) |
+| `x ≤_U y` iff « a future causal curve inside `U` joins `x` to `y` » (roadmap row) | ⚠ definitional choice (DEC-213): a finite chain of such curves; equal to the printed one when no point is a singular-line point and `R` is transitive near the diagonal (`transGen_curveJoin_iff`), so in the flat instance (`flatCausality_le_iff`); equal in every structure for such an `R` (`GX.CauchyPrinted.transGen_curveJoin_iff_all`, `GX.BBS.CauchyPrinted`), so for κ ≤ 0; for every κ the printed relation is contained in it (`futIn_subset_Jplus`) |
 | a `Causality` « for the singular κ-structures whose singular points all lie on time-like lines » (roadmap row) | ⚠ proved for the regular ones, `κ ≤ 0` (`regularCausality`) and pointwise at regular points of any structure; the singular points: stated, `SingularCausalityOpen.timelikeCausality` |
 | « affine reparametrisation » (roadmap row) | ✓ `IsCurve.comp_affine` (sub-arcs of `[0, 1]`) |
-| « concatenation » (roadmap row) | ⚠ at a junction which is not a singular-line point, `R` transitive near the diagonal; proved transitive at `κ = 0` here, at `κ < 0` in `GX.BBS.AdSLocTrans` (`isLocTrans_kle_neg`, `isLocTrans_klt_neg`) |
+| « concatenation » (roadmap row) | ⚠ at a junction which is not a singular-line point, `R` transitive near the diagonal; proved transitive at `κ = 0` here, at `κ < 0` in `GX.BBS.AdSLocTrans` (`isLocTrans_kle_neg`, `isLocTrans_klt_neg`); at every junction in `GX.BBS.CauchyPrinted` (`GX.CauchyPrinted.isCurve_concat`) |
 | « FutPast ⊆ ETT » (roadmap row) | ✓ `IsCurve.curveOn` |
 
 ## SCOPE (disclosed)
 
 * **(a) Chains** (DEC-213, definitional): concatenating two curves at a point of a singular line
   needs one local model reading both halves, i.e. the germ independence of the local models
-  (FutPast SCOPE (b)); the chain relation is transitive by construction and needs no such
-  comparison. The printed relation is contained in it, equal to it where concatenation holds.
+  (`GX.BBS.FutPastConverseAll`, which imports this file); the chain relation is transitive by
+  construction and needs no such comparison. For `R` invariant and transitive near the diagonal the
+  two relations are equal (`GX.CauchyPrinted.transGen_curveJoin_iff_all`, `GX.BBS.CauchyPrinted`).
 * **(b) Openness at singular points** is not proved (the time-like lines; HSFutPast SCOPE (b) at the
   apices): `SingularCausalityOpen`.
 * **(c) Not here**: transitivity of `KLe κ` near the diagonal for `κ < 0` (proved in

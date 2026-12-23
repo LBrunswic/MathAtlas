@@ -1,0 +1,152 @@
+{
+ "target": "T-bbs-cauchy-printed",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "verdict_reason": "No reason found to hold the two rows. The Lean statements are true, faithful and compiled. In two rows of § 6.5 the text says « for all singular AdS spacetimes », which is too wide when there are interactions; three other sentences are made more precise.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean": "d59372289c47221b244b1a8b45c5b17c62201c18607b0a97fd139a3dd414ec4b",
+  "lean-gx/campaign/T-bbs-cauchy-printed/AUDIT-1.json": "0a487d03661c665ec60fa68332d0fccd3ef1fe1827522244684fa3715b21090a"
+ },
+ "rows": {
+  "bbsdef:space_like_surface_cauchy_surface": {
+   "decision": "A"
+  },
+  "bbsdef:singular_ads_spacetime_globally": {
+   "decision": "A"
+  },
+  "bbsdef:isometric_embedding_cauchy_embedding": {
+   "decision": "caveat falls without interaction, the case of § 6; stays with interactions",
+   "by": "isCauchyEmbeddingFor_iff_printed",
+   "pair": 2
+  },
+  "bbsrem:cauchy_embedding_image_cauchy": {
+   "decision": "caveat falls",
+   "by": "particle target at κ = −1, the source is then a particle structure (isParticleStructure_of_isIsometricEmbedding); isCauchySurfaceFor_iff_printed for the other surface"
+  },
+  "bbslem:coincide": {
+   "decision": "caveat falls",
+   "by": "particle source at κ = −1, isCauchySurfaceFor_iff_printed for the marking surface"
+  },
+  "bbslem:causalconvex": {
+   "decision": "caveat falls without interaction, the case of § 6; stays with interactions",
+   "by": "isCauchyEmbeddingFor_iff_printed",
+   "pair": 3
+  },
+  "bbscor:bordgh": {
+   "decision": "caveat falls",
+   "by": "isCauchyEmbeddingFor_particle_iff"
+  },
+  "bbsdef:maximal_cauchy_embedding_singular": {
+   "decision": "caveat falls",
+   "by": "isCauchyEmbeddingFor_particle_iff, targets in particleTargets"
+  },
+  "bbsprop:extension1": {
+   "decision": "caveat falls",
+   "by": "isCauchyEmbeddingFor_particle_iff, targets in causalExtensionTargets"
+  },
+  "bbsrem:proof_above_sketchy_example": {
+   "decision": "caveat falls",
+   "by": "same class"
+  }
+ },
+ "printed_definitions": {
+  "cauchy_surface": "l.2451: a space-like surface, acausal, which intersects every inextendible causal curve in M",
+  "globally_hyperbolic": "l.2465: admits a Cauchy surface",
+  "acausal": "l.2321-2322: no non-trivial causal curve joins two points of S",
+  "space_like_surface": "l.2368-2369: closed, edgeless, locally acausal, S ∩ M* a smooth embedded space-like surface",
+  "causal_curve": "l.1026-1033: the usual notion off the singular points; may cross an interaction or a space-like line, or follow a time-like or light-like line for a while",
+  "setting": "l.2275-2277: massive particles only, no interaction",
+  "inextendible": "used and not defined in the text"
+ },
+ "is_Printed_the_printed_definition": {
+  "answer": "Yes for § 6, in ruled readings.",
+  "readings": [
+   "« smooth » is C¹: DEC-257 (d), said in both rows",
+   "« non-trivial » is not constant, ends allowed to coincide: DEC-257 (b)",
+   "« inextendible causal curve » is lean-causal's Inextensible ⊤: DEC-269 (a), said in both rows",
+   "« globally hyperbolic » asks for some Causality extending A.precausality: DEC-269 (a); it exists and is unique for particles, so isGloballyHyperbolic_particle_iff has no choice left"
+  ],
+  "note": "IsCauchySurfacePrinted does not itself ask C.toPrecausality = A.precausality; every theorem that uses it does, or takes the structure's own Causality. IsCurve is the curve of record off interactions only (IsCurveV, DEC-269 (c), at an interaction)."
+ },
+ "theorems": {
+  "isCurve_concat": "True as stated, every κ and every link. The clause at a line point is on pairs with one point on the line. Such a pair on the two sides of the junction is related through the value of the junction, which Γ_p fixes; one element of Γ_p brings the three values where R is transitive. The type of p is not used. I found no counterexample at a light-like or space-like line; along a space-like line no two points are related, so a curve can only cross it.",
+  "hypotheses": "κ ≤ 0, C.toPrecausality = A.precausality, no interaction: satisfied together in exists_printed_particle_instance (κ = −1, cone angle π, a singular point on S). The instance of the Cauchy embeddings has no singular point (disclosed). No instance with an interaction beyond the one-point space (disclosed)."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean: exit 0, no output, on the file; exit 0 on the copy renamed by the rules of grad23.py; #print axioms on its 27 declarations: propext, Classical.choice, Quot.sound"
+ },
+ "auditor_proof_of_AUDIT_1": {
+  "right": true,
+  "how": "Compiled again here inside a copy of the file: exit 0, 0 sorry, standard axioms for audit_curveIn_iff, audit_inextensible_iff, audit_printed_iff. RecCurveIn is « a curve of record on every segment of I » and RecInextensible has word for word the extension clause of lean-causal's StrictlyExtends: the statements say what AUDIT-1 says.",
+  "scope": "It identifies the class of curves. That « no strict extension » is « inextendible » stays the reading of DEC-269 (a).",
+  "do_the_rows_depend_on_it": "Not formally: the marks rest on DEC-269 (a). But it is the best evidence that this reading costs nothing.",
+  "should_the_rows_say_it": "Yes, pairs[0] and pairs[1]. Better: move the proof to the library as a small target, after which these words go."
+ },
+ "integrated_text": {
+  "kb": "1149, 1150 and the new 0391 are true.",
+  "docstrings": "The changes of AdSLocTrans, CauchySurface and SingularCausality are true.",
+  "roadmap": "True. Its sentence « (3) holds with interactions » is about IsCurve, as the module's SCOPE (a) says.",
+  "heads": "With the pairs the text before « History » has 585 and 570 characters in the two rows."
+ },
+ "compared_with_AUDIT_1": "Read after the definitions, the file and the compilation. Same decision on the two rows. I differ on isometric_embedding and causalconvex, where it lets the caveat fall « with or without interaction ».",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml, bbsdef:isometric_embedding_cauchy_embedding and bbslem:causalconvex, first sentence",
+   "what": "« so for all singular AdS spacetimes » includes those with interactions. There IsCauchySurfacePrinted uses IsCurve, which is only continuous at an interaction, and not the curve of record IsCurveV (DEC-269 (c)); and whether a Causality extends the precausality there is not treated (SCOPE (d) of the module). The printed notion is reached for spacetimes without interaction, which is all § 6 has.",
+   "fix": "pairs[2], pairs[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml, the two definitions, « Readings »",
+   "what": "The rows do not say that the library does not compare lean-causal's inextensible curves with the maximal causal curves.",
+   "fix": "pairs[0], pairs[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml, bbsdef:space_like_surface_cauchy_surface, last sentence",
+   "what": "« With interactions the same holds » does not say for which curves.",
+   "fix": "pairs[4]"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml, the seven other rows of § 6.5",
+   "what": "The notes cite GX/BBS/CauchyPrinted.lean, but extra_lean_files does not list it, unlike in the row of the isometric embedding.",
+   "fix": "Optional: add the file to the seven lists. No pair given."
+  }
+ ],
+ "pairs": [
+  {
+   "file": "papers/bbs/certificate/curation.toml",
+   "old": "(isCauchySurfaceFor_iff_printed, GX/BBS/CauchyPrinted.lean). Readings: the inextensible curves are those of lean-causal (DEC-269 (a));",
+   "new": "(isCauchySurfaceFor_iff_printed, GX/BBS/CauchyPrinted.lean). Readings: the inextensible curves are those of lean-causal (DEC-269 (a)), not compared in the library with the maximal causal curves;"
+  },
+  {
+   "file": "papers/bbs/certificate/curation.toml",
+   "old": "(isGloballyHyperbolic_particle_iff, GX/BBS/CauchyPrinted.lean). Readings: the inextensible curves are those of lean-causal (DEC-269 (a));",
+   "new": "(isGloballyHyperbolic_particle_iff, GX/BBS/CauchyPrinted.lean). Readings: the inextensible curves are those of lean-causal (DEC-269 (a)), not compared in the library with the maximal causal curves;"
+  },
+  {
+   "file": "papers/bbs/certificate/curation.toml",
+   "old": "when M and M′ have no isolated point, so for all singular AdS spacetimes (isCauchyEmbeddingFor_iff_printed,",
+   "new": "when M and M′ have no interaction, so for the singular AdS spacetimes of § 6 (isCauchyEmbeddingFor_iff_printed,"
+  },
+  {
+   "file": "papers/bbs/certificate/curation.toml",
+   "old": "when the two spaces have no isolated point, so for all singular AdS spacetimes (GX/BBS/CauchyPrinted.lean)",
+   "new": "when the two spaces have no interaction, so for the singular AdS spacetimes of § 6 (GX/BBS/CauchyPrinted.lean)"
+  },
+  {
+   "file": "papers/bbs/certificate/curation.toml",
+   "old": "With interactions the same holds when no point of M is isolated (isCauchySurfaceFor_iff_printed_of_no_isolated).",
+   "new": "With interactions the same holds when no point of M is isolated (isCauchySurfaceFor_iff_printed_of_no_isolated), for the curves which only pass continuously through an interaction (IsCurve) and not for those of DEC-269 (c) (IsCurveV)."
+  }
+ ],
+ "pairs_note": "Old strings as in /tmp/atlas02f/chk23, each once; the file parses after the five.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean change is asked. The pairs narrow or complete sentences and were checked against the statements.",
+ "wording_pairs_verbatim_without_another_round": true
+}

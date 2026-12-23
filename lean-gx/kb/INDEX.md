@@ -398,7 +398,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0388](entries/0388-on-0-1.md) | pattern | On [0, 1] |
 | [0389](entries/0389-the-lean-causal-precausality-of-a-singul.md) | pattern | The lean-causal Precausality of a singular kappa-structure is GX.SingularChartStructure.pr |
 | [0390](entries/0390-to-prove-i-u-x-open-from-curves.md) | pattern | To prove I^+_U(x) open from curves |
-| [0391](entries/0391-concatenating-futpast-curves-at-a-singul.md) | pattern | Concatenating FutPast curves at a singular-line point needs germ independence of local mod |
+| [0391](entries/0391-concatenating-futpast-curves-at-a-singul.md) | pattern | Two FutPast curves concatenate at any junction, singular lines included |
 | [0392](entries/0392-smallness-of-a-parametrised-family-over.md) | pattern | Smallness of a parametrised family over [0,1] near the diagonal |
 | [0393](entries/0393-closed-curves-of-a-singular-kappa-struct.md) | pattern | Closed curves of a singular kappa-structure move through isomorphisms by GX.SingularChartS |
 | [0394](entries/0394-devdata-futin-curves-read-in-one-model-a.md) | pattern | DevData.FutIn (curves read in one model) and SingularChartStructure.FutIn (curves read in  |
@@ -1151,3 +1151,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1146](entries/1146-the-side-of-an-leaf-is-the-sign-of-b-e-q.md) | pattern | The side of an ε-leaf is the sign of B(e q, isoField ε (e y)): 1 in the past, −1 in the future along the (−ε)-arcs; eventually_side_iff translates it into arcs |
 | [1147](entries/1147-an-arc-isofutarcin-u-with-u-e-source-can.md) | pattern | An arc IsoFutArcIn ε U with U ⊆ e.source can be read in the chart e, whatever chart it was given with: TachyonPassage.read_in_chart |
 | [1148](entries/1148-signs-between-the-two-null-lines-at-p-ds.md) | pattern | Signs between the two null lines at p ∈ dS² without choosing an orientation: TachyonPassage.exists_products, one constant K whose sign cancels |
+| [1149](entries/1149-near-a-line-point-the-developed-values-a.md) | pattern | Near a line point the developed values are near lineVal up to an element of Γ_p |
+| [1150](entries/1150-at-an-interaction-the-constant-curve-is.md) | pattern | At an interaction the constant curve is time-like for IsCurve |
+| [1151](entries/1151-transport-along-a-leaf-continued-through.md) | pattern | Transport along a leaf continued through several points of S₂: CycleReturn.exists_transport; the two elements belong to a Chain, which carries the list of the points met, and not to the pair (y, y′) |
+| [1152](entries/1152-a-return-along-a-closed-leaf-end-the-cha.md) | pattern | A return along a closed leaf: end the chain a little before its origin, then slide the returned point forward to the transversal; a return to the same point gives no closed causal curve |
+| [1153](entries/1153-to-find-an-element-of-so-1-2-known-only.md) | pattern | To find an element of SO₀(1,2) known only through its action up to an integer depending on the point: uncountably many labels, two with the same integer, then three null directions (CycleReturn.parabolic_factor) |
+| [1154](entries/1154-the-product-of-a-region-beside-a-circle.md) | pattern | The product of a region beside a circle of photons, with tachyons: ExtLeafProduct.extRegionOver; for both ε use Hypotheses.over |
+| [1155](entries/1155-to-show-that-nearby-leaves-do-not-cross.md) | pattern | To show that nearby leaves do not cross a box twice, carry « no return » along the leaf by rectangles: ExtLeafProduct.Rect.transport, Ordered.noReturn |
+| [1156](entries/1156-in-the-suspension-of-a-circle-of-degree.md) | pattern | In the suspension of a circle of degree 2 over a point of dS², both apices are in one de Sitter region T (ExtLeafProduct.apices_one_region), and the photons beside T form circles: develop the null vectors (±1, cos u, sin u) |

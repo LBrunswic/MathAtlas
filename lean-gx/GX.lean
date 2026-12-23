@@ -343,6 +343,9 @@ import GX.BBS.HSHypDegreeHyperbolic
 import GX.BBS.HSHypDegreeLightlike
 import GX.BBS.HSTachyonPassage
 import GX.BBS.HSLeafEndsGeneral
+import GX.BBS.CauchyPrinted
+import GX.BBS.HSCycleReturn
+import GX.BBS.HSExtLeafProduct
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle

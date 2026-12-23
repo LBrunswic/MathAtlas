@@ -1,0 +1,337 @@
+{
+ "target": "T-bbs-cauchy-printed",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Every statement is true, faithful and compiled. The findings are docstring precision and one duplicated lemma. No Lean statement changes.",
+ "further_round_needed": false,
+ "further_round_reason": "The lean_edits change docstrings, and replace one auxiliary lemma by the identical strict one (one proof term; compiled here with -DwarningAsError=true, before and after the renaming). The master text was built and checked on a scratch copy.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "order_of_reading": "The TeX (l.1015-1066, 2255-2480) was read first. The closer's file was opened in the same batch as the search for the library definitions, so before I had unfolded IsCauchySurfacePrinted, not after. The comparison below was made from the TeX and the definitions, not from his docstring.",
+ "printed_definitions": {
+  "causal_curves": "l.1026-1033: the usual notion off the singular set; at a singular point the curve may cross an interaction or a space-like line, or run for a while along a time-like or light-like line. In § 6 (l.2307-2311) at a massive line: |ζ′|/|ζ|^m ≤ 1/(1−m).",
+  "acausal": "l.2320-2321: no non-trivial causal curve joins two points of S.",
+  "space_like_surface": "l.2367-2370: closed, edgeless, locally acausal, S ∩ M* a smooth embedded space-like surface.",
+  "cauchy_surface": "l.2450-2452: a space-like surface which is acausal and intersects every inextendible causal curve in M.",
+  "globally_hyperbolic": "l.2464-2466: admits a Cauchy surface.",
+  "setting": "l.2275-2277: only massive particles, no interaction."
+ },
+ "is_IsCauchySurfacePrinted_the_printed_definition": {
+  "answer": "Yes, in the readings already ruled.",
+  "clauses": [
+   "A.IsSpacelikeSurface S: the four printed clauses, « smooth » read C¹ (DEC-257, row in bucket A)",
+   "A.IsAcausal S: every curve of record on [0,1] with both ends in S is constant (DEC-257)",
+   "C.Inextensible ⊤ I c → (c '' I ∩ S).Nonempty: « intersects », not « exactly once »; the curves are lean-causal's (DEC-269 (a))"
+  ],
+  "the_one_doubt": "Two notions of causal curve appear: the curves of record in « acausal », lean-causal's in « inextendible ». The library proves only that the first are the second (IsCurve.curveOn). If the second were a larger class, the printed definition would not be this one. I proved the converse in a scratch file, so the doubt is closed: see auditor_proof.",
+  "inextendible": "lean-causal: no causal curve contains a reparametrisation of c as a sub-arc and has a larger image (DEC-11, DEC-13). A curve without end point cannot be so extended; a curve with an end point can, argued and not formalized.",
+  "globally_hyperbolic": "IsGloballyHyperbolic: some Causality C with C.toPrecausality = A.precausality and some S. For particles C exists and is unique (adsParticleCausality, causality_eq_of_toPrecausality_eq), so the existential on C adds nothing: isGloballyHyperbolic_particle_iff has the structure's own Causality."
+ },
+ "checks": {
+  "a_isCurve_concat": "Redone by hand. In IsCurve the clause at a line point is on pairs s₁ < s₂ with γ s₁ ∈ A.sing or γ s₂ ∈ A.sing (FutPast.lean, LineClauseS): it asks nothing of two regular points on the two sides. Both halves are read in one model by devTransfer_of_isIso_all. For s₁ < 1/2 < s₂: R q₁ q₀ and R q₀ q₂. If q₁ is on the line, Γ_p fixes q₁ and q₀, one B ∈ Γ_p brings q₂ near q₀ (exists_kLin_chart_eq: every chart value is, up to Γ_p, Ξ(αp + βw(s)) with s in the compact [0,1] and β → 0), local transitivity applies, and R comes back by invariance. If both are on the line any B does. The type of p is not used, so light-like and space-like lines are covered; along a space-like line no two points are related, so the curves only cross. Attempts to break it (many turns of the holonomy near the junction, two model charts, a curve touching the line on a sequence accumulating at the junction) fail for these reasons. IsLocTrans is necessary to the argument and carried.",
+  "b_chains": "transGen_curveJoin_iff_all: correct, U any set.",
+  "c_equivalence": "κ ≤ 0 and C.toPrecausality = A.precausality are used in both directions. Record → printed needs neither. Printed → record: relational acausality by (2); achronality because a time-like curve with ends on S is constant and KLt is irreflexive at regular and line points; « exactly once » from relational acausality. « No isolated point » replaces « no interaction » correctly: x ≪ x and the openness of I^±(x) give y ≠ x with x ≪ y ≪ x, which contradicts the printed acausality. onePoint_printed_and_not_record is true but is not a case of the paper (no 3-manifold, no interaction in § 6): it is not a finding on the paper.",
+  "d_globally_hyperbolic": "Correct; IsParticleStructure has no condition on the cone angle, so it contains the massive case (IsMassiveParticleStructure.isParticleStructure).",
+  "e_cauchy_embeddings": "Correct; the source is a particle structure by composition of the models.",
+  "f_not_covered": "κ > 0: not AdS. IsCurveV: equals IsCurve off interactions (isCurveV_iff_of_not_interaction), so nothing in § 6. Maximal curves: a reading (DEC-269 (a)), said in SCOPE (b) and in both rows; proved harmless in auditor_proof. None of the three touches the rows.",
+  "g_instances": "exists_printed_particle_instance: κ = −1, cone angle π, a singular point on the surface, all hypotheses of (3) and (4) at once. (1): along a time-like line, and across a line of each of the three kinds (the hypotheses of exists_concat_across_line are met by exists_links_with_future_and_past at a vertex). Cauchy embedding: no particle (disclosed). With an interaction: no instance beyond the one-point space (now disclosed, lean_edits).",
+  "h_text": "Citations l.1032-1033, 2276-2277, 2450-2466 exact. No bold label. REPORT.json true; its eight replacements each occur once, are true, and the three edited strict files compile. Scope: only the dispatched file and the campaign directory; the other untracked files belong to other targets."
+ },
+ "labels": [
+  {
+   "label": "bbsdef:space_like_surface_cauchy_surface",
+   "faithful": true,
+   "marked_correctly": true,
+   "bucket": "A",
+   "notes": "The release condition of T-bbs-curation-debts/AUDIT-3.json is met: IsCauchySurfacePrinted → IsCauchySurfaceFor for particles at κ = −1, and more. The readings left are ruled (DEC-269 (a), DEC-257) and written in the row."
+  },
+  {
+   "label": "bbsdef:singular_ads_spacetime_globally",
+   "faithful": true,
+   "marked_correctly": true,
+   "bucket": "A",
+   "notes": "isGloballyHyperbolic_particle_iff, for the setting of § 6."
+  }
+ ],
+ "rows_of_section_6_5": [
+  {
+   "label": "bbsdef:isometric_embedding_cauchy_embedding",
+   "caveat": "falls for κ ≤ 0 when M and M′ have no isolated point, so for every singular AdS spacetime, with or without interaction; the row says so. Nothing is claimed for κ > 0, which is not in the paper",
+   "by": "isCauchyEmbeddingFor_iff_printed"
+  },
+  {
+   "label": "bbsrem:cauchy_embedding_image_cauchy",
+   "caveat": "falls entirely: κ = −1 and a particle target are hypotheses, the source is then a particle structure",
+   "by": "isCauchyEmbeddingFor_particle_iff, isCauchySurfaceFor_iff_printed for S₂ and i(S₂)"
+  },
+  {
+   "label": "bbslem:coincide",
+   "caveat": "falls entirely: only the Cauchy surface of the source is used, a particle structure at κ = −1",
+   "by": "isCauchySurfaceFor_iff_printed"
+  },
+  {
+   "label": "bbslem:causalconvex",
+   "caveat": "falls for κ ≤ 0 without isolated point, so for every singular AdS spacetime; the certified theorem holds for every κ in the notion of record",
+   "by": "isCauchyEmbeddingFor_iff_printed"
+  },
+  {
+   "label": "bbscor:bordgh",
+   "caveat": "falls entirely: κ = −1, particle target (bordgh_particle)",
+   "by": "isCauchyEmbeddingFor_particle_iff"
+  },
+  {
+   "label": "bbsdef:maximal_cauchy_embedding_singular",
+   "caveat": "falls entirely for the printed class particleTargets (κ = −1, particle structures); IsMaximalFor for another class is not concerned",
+   "by": "isCauchyEmbeddingFor_particle_iff; that D extends the precausality stays a clause"
+  },
+  {
+   "label": "bbsprop:extension1",
+   "caveat": "falls entirely: causalExtensionTargets is made of particle structures at κ = −1, for (M, S), the extension and « maximal »",
+   "by": "isCauchyEmbeddingFor_particle_iff"
+  },
+  {
+   "label": "bbsrem:proof_above_sketchy_example",
+   "caveat": "falls entirely, same class",
+   "by": "isCauchyEmbeddingFor_particle_iff"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the file, on the file renamed by the rules of grad23.py, and on both after lean_edits; #print axioms on the 28 declarations: propext, Classical.choice, Quot.sound"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean:666",
+   "what": "exists_mem_hypPart_notMem_poles is a copy of the strict GX.GammaLinkCircle.DevData.exists_mem_hypPart_notMem_poles (GX/BBS/GHNonGH.lean), already imported",
+   "fix": "lean_edits 5 and 6; report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean:51,56",
+   "what": "the module docstring omits hypotheses: « no interaction which is an isolated point » for isCauchyEmbeddingFor_iff_printed, κ ≤ 0 for exists_closed_curve_of_isInteraction",
+   "fix": "lean_edits 1 and 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean:635",
+   "what": "« meeting at the vertex » is not in the statement, which says only a singular-line point",
+   "fix": "lean_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean:87",
+   "what": "SCOPE (d) does not say that the forms with interactions have no instance with one",
+   "fix": "lean_edits 4"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean": {
+   "before": "1022989e078f72b1b070e37bb37410fff0d235f97f8bb911126a90207ad88399",
+   "after_lean_edits": "d59372289c47221b244b1a8b45c5b17c62201c18607b0a97fd139a3dd414ec4b"
+  },
+  "lean-gx/campaign/T-bbs-cauchy-printed/REPORT.json": {
+   "before": "67c84fe1448b07e6444b4e61574eb98df1a3970b7087fb3223fd098fe4db8272",
+   "after_report_edits": "5af953d66c637174a5a1fc6b286f2cf134d67287a875dcfc4a382e1d014df36d"
+  }
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean",
+   "old": "  relational achronality is « no interaction on `S` » (`isAchronal_precausality_iff`).\n  `exists_closed_curve_of_isInteraction`: if some `C` extends",
+   "new": "  relational achronality is « no interaction on `S` » (`isAchronal_precausality_iff`).\n  `exists_closed_curve_of_isInteraction` (`κ ≤ 0`): if some `C` extends"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean",
+   "old": "`S` and `i(S)` printed Cauchy surfaces »; `isCauchyEmbeddingFor_iff_printed` (`κ ≤ 0`);",
+   "new": "`S` and `i(S)` printed Cauchy surfaces »; `isCauchyEmbeddingFor_iff_printed` (`κ ≤ 0`, no interaction\n  which is an isolated point);"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean",
+   "old": "`e(𝔢(L))`, `κ = −1`, meeting at the vertex, a singular-line point; both are",
+   "new": "`e(𝔢(L))`, `κ = −1`, meeting at a singular-line point; both are"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean",
+   "old": "* **(d) Instances.** In `exists_printed_cauchyEmbedding_instance` neither structure has a singular point.",
+   "new": "* **(d) Instances.** In `exists_printed_cauchyEmbedding_instance` neither structure has a singular point.\n  `isCauchySurfaceFor_iff_printed_of_no_isolated` and `exists_closed_curve_of_isInteraction` have no\n  instance here with an interaction: whether some Causality extends the precausality of a structure\n  with a non-isolated interaction is not treated."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean",
+   "old": "/-- `ℍ^±(𝔢(L))`, when not empty, has a point which is not an apex. -/\ntheorem exists_mem_hypPart_notMem_poles (Δ : C.DevData) {b : Bool} (h : (Δ.hypPart b).Nonempty) :\n    ∃ x ∈ Δ.hypPart b, x ∉ BiSusp.poles L := by\n  obtain ⟨_, ⟨s, t⟩, hq, rfl⟩ := h\n  have hO : (fun u : Icc (0 : ℝ) Real.pi => (s, u)) ⁻¹' Δ.hypLift b ∈ 𝓝 t :=\n    (continuous_const.prodMk continuous_id).continuousAt.preimage_mem_nhds\n      ((Δ.isOpen_hypLift b).mem_nhds hq)\n  obtain ⟨W, hW, hWs⟩ := mem_nhds_subtype _ _ _ |>.1 hO\n  have hcl : (t : ℝ) ∈ closure (Ioo 0 Real.pi) := by\n    rw [closure_Ioo Real.pi_pos.ne]; exact t.2\n  obtain ⟨u, huW, hu⟩ := mem_closure_iff_nhds.1 hcl W hW\n  refine ⟨Δ.cov (s, ⟨u, hu.1.le, hu.2.le⟩), ⟨_, hWs (show u ∈ W from huW), rfl⟩, ?_⟩\n  show BiSusp.mk _ _ ∉ _\n  rw [BiSusp.notMem_poles_iff, BiSusp.ht_mk]\n  exact hu\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CauchyPrinted.lean",
+   "old": "obtain ⟨σ, hσ, hσp⟩ := exists_mem_hypPart_notMem_poles Δ h",
+   "new": "obtain ⟨σ, hσ, hσp⟩ := Δ.exists_mem_hypPart_notMem_poles h"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-cauchy-printed/REPORT.json",
+   "old": "(all 28 declarations)",
+   "new": "(all 27 declarations)"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-cauchy-printed/REPORT.json",
+   "old": "  \"GXScaffold.CauchyPrinted.exists_mem_hypPart_notMem_poles\",\n",
+   "new": ""
+  }
+ ],
+ "master_text": {
+  "curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsdef:space_like_surface_cauchy_surface\"\nnotes = \"Not yet counted as done, for the reason given below. Marked under DEC-269 (a) (GX/BBS/CauchySurface.lean): « acausal » is asked in two forms, for the curves and for the causal relation. This definition implies the printed one, which is in the library too (IsCauchySurfacePrinted), and equals it for the regular structures with κ ≤ 0; the equality is not proved when there are singular points, the case of § 6. History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 46; flat (ETT); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); what is missing is the singular-spacetime vocabulary of L3b. T-bbs-s6-cauchy-defs (atlas-team, 2026-11-29), audit AUDIT-1 clean: under DEC-269 (a), IsCauchySurfaceFor (compatible Causality, space-like surface, acausal in FutPast's curve form and the Causality's relational form, a lean-causal Cauchy surface) and IsGloballyHyperbolic(For); the definition of record implies the printed one (IsCauchySurfacePrinted) and equals it in regular κ ≤ 0 structures; instance the slice of the flat sheet, a non-instance; marked under DEC-269 (a). T-bbs-s6-gh-record-instances (atlas-team, 2026-12-05): the first κ = −1 instance with a particle: the static diamond domain about a time-like line point, with its slice a Cauchy surface of record and the vertex singular on it (GX.exists_staticParticleCauchy_instance).\"\nextra_lean_files = [\"GX/BBS/CauchySurface.lean\", \"GX/Lorentz/StaticParticleCauchy.lean\"]\ndecls = [\"GX.SingularChartStructure.IsCauchySurfaceFor\", \"GX.SingularChartStructure.IsCauchySurfacePrinted\", \"GX.SingularChartStructure.IsCauchySurfaceFor.isCauchySurfacePrinted\", \"GX.SingularChartStructure.isCauchySurfaceFor_iff_meets\", \"GX.SingularChartStructure.IsCauchySurfaceFor.disjoint_Iplus_Iminus\", \"GX.SingularChartStructure.isCauchySurfaceFor_iff_printed_of_regular\", \"GX.sheetStructure_isCauchySurfaceFor_slice\", \"GX.exists_staticParticleCauchy_instance\"]",
+    "new": "label = \"bbsdef:space_like_surface_cauchy_surface\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-269 (a) (GX/BBS/CauchySurface.lean): a space-like surface, acausal, meeting every inextensible causal curve. « Acausal » is asked in two forms, for the causal curves and for the causal relation; the printed definition has the first only. For κ ≤ 0 and no interaction, the case of § 6 with its particles, the two definitions are the same (isCauchySurfaceFor_iff_printed, GX/BBS/CauchyPrinted.lean). Readings: the inextensible curves are those of lean-causal (DEC-269 (a)); « smooth » is C¹ (DEC-257). History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 46; flat (ETT); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); what is missing is the singular-spacetime vocabulary of L3b. T-bbs-s6-cauchy-defs (atlas-team, 2026-11-29), audit AUDIT-1 clean: under DEC-269 (a), IsCauchySurfaceFor (compatible Causality, space-like surface, acausal in FutPast's curve form and the Causality's relational form, a lean-causal Cauchy surface) and IsGloballyHyperbolic(For); the definition of record implies the printed one (IsCauchySurfacePrinted) and equals it in regular κ ≤ 0 structures; instance the slice of the flat sheet, a non-instance; marked under DEC-269 (a). T-bbs-s6-gh-record-instances (atlas-team, 2026-12-05): the first κ = −1 instance with a particle: the static diamond domain about a time-like line point, with its slice a Cauchy surface of record and the vertex singular on it (GX.exists_staticParticleCauchy_instance). T-bbs-cauchy-printed (2026-12-23), audit AUDIT-1 minor (docstrings, a duplicate lemma; fixed): two causal curves of record which meet at a point of a singular line concatenate (isCurve_concat, every κ, every link), so chains are single curves (precausality_iff_curveJoin, κ ≤ 0) and the printed form is the one of record without interaction. With interactions the same holds when no point of M is isolated (isCauchySurfaceFor_iff_printed_of_no_isolated).\"\nextra_lean_files = [\"GX/BBS/CauchySurface.lean\", \"GX/Lorentz/StaticParticleCauchy.lean\", \"GX/BBS/CauchyPrinted.lean\"]\ndecls = [\"GX.SingularChartStructure.IsCauchySurfaceFor\", \"GX.SingularChartStructure.IsCauchySurfacePrinted\", \"GX.SingularChartStructure.IsCauchySurfaceFor.isCauchySurfacePrinted\", \"GX.SingularChartStructure.isCauchySurfaceFor_iff_meets\", \"GX.SingularChartStructure.IsCauchySurfaceFor.disjoint_Iplus_Iminus\", \"GX.SingularChartStructure.isCauchySurfaceFor_iff_printed_of_regular\", \"GX.sheetStructure_isCauchySurfaceFor_slice\", \"GX.exists_staticParticleCauchy_instance\", \"GX.CauchyPrinted.isCauchySurfaceFor_iff_printed\", \"GX.CauchyPrinted.isCauchySurfaceFor_particle_iff\", \"GX.CauchyPrinted.isCauchySurfaceFor_iff_printed_of_no_isolated\", \"GX.CauchyPrinted.isCurve_concat\", \"GX.CauchyPrinted.precausality_iff_curveJoin\", \"GX.CauchyPrinted.exists_printed_particle_instance\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsdef:singular_ads_spacetime_globally\"\nnotes = \"Not yet counted as done, for the reason given below. Marked under DEC-269 (a) (GX/BBS/CauchySurface.lean): a Cauchy surface of record exists, for some Causality of the structure. That notion of Cauchy surface implies the printed one, and equals it for the regular structures with κ ≤ 0; the equality is not proved when there are singular points, the case of § 6. History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 46; flat (ETT); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); what is missing is the singular-spacetime vocabulary of L3b. T-bbs-s6-cauchy-defs (atlas-team, 2026-11-29), audit AUDIT-1 clean: under DEC-269 (a), IsCauchySurfaceFor (compatible Causality, space-like surface, acausal in FutPast's curve form and the Causality's relational form, a lean-causal Cauchy surface) and IsGloballyHyperbolic(For); the definition of record implies the printed one (IsCauchySurfacePrinted) and equals it in regular κ ≤ 0 structures; instance the slice of the flat sheet, a non-instance; marked under DEC-269 (a). T-bbs-s6-gh-record-instances (atlas-team, 2026-12-05): the first κ = −1 instance with a particle: the static diamond domain about a time-like line point, with its slice a Cauchy surface of record and the vertex singular on it (GX.exists_staticParticleCauchy_instance).\"\nextra_lean_files = [\"GX/BBS/CauchySurface.lean\", \"GX/Lorentz/StaticParticleCauchy.lean\"]\ndecls = [\"GX.SingularChartStructure.IsGloballyHyperbolic\", \"GX.SingularChartStructure.IsGloballyHyperbolicFor\", \"GX.SingularChartStructure.IsGloballyHyperbolic.isGloballyHyperbolicFor\", \"GX.SingularChartStructure.isGloballyHyperbolic_iff\", \"GX.sheetStructure_isGloballyHyperbolic\", \"GX.sheetStructure_isGloballyHyperbolicFor\", \"GX.exists_staticParticleCauchy_instance\"]",
+    "new": "label = \"bbsdef:singular_ads_spacetime_globally\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-269 (a) (GX/BBS/CauchySurface.lean): a Cauchy surface exists, for some Causality of the structure. For κ = −1 and singular points all on time-like lines, of any cone angle, this is the printed definition: the structure has its Causality, and it is globally hyperbolic exactly when that one has a printed Cauchy surface (isGloballyHyperbolic_particle_iff, GX/BBS/CauchyPrinted.lean). Readings: the inextensible curves are those of lean-causal (DEC-269 (a)); « smooth » is C¹ (DEC-257). History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 46; flat (ETT); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); what is missing is the singular-spacetime vocabulary of L3b. T-bbs-s6-cauchy-defs (atlas-team, 2026-11-29), audit AUDIT-1 clean: under DEC-269 (a), IsCauchySurfaceFor (compatible Causality, space-like surface, acausal in FutPast's curve form and the Causality's relational form, a lean-causal Cauchy surface) and IsGloballyHyperbolic(For); the definition of record implies the printed one (IsCauchySurfacePrinted) and equals it in regular κ ≤ 0 structures; instance the slice of the flat sheet, a non-instance; marked under DEC-269 (a). T-bbs-s6-gh-record-instances (atlas-team, 2026-12-05): the first κ = −1 instance with a particle: the static diamond domain about a time-like line point, with its slice a Cauchy surface of record and the vertex singular on it (GX.exists_staticParticleCauchy_instance). T-bbs-cauchy-printed (2026-12-23), audit AUDIT-1 minor (docstrings, a duplicate lemma; fixed): the printed form, for a particle structure at κ = −1 (isGloballyHyperbolic_particle_iff) and for κ ≤ 0 without interaction (isGloballyHyperbolic_iff_printed), through the equality of the two notions of Cauchy surface.\"\nextra_lean_files = [\"GX/BBS/CauchySurface.lean\", \"GX/Lorentz/StaticParticleCauchy.lean\", \"GX/BBS/CauchyPrinted.lean\"]\ndecls = [\"GX.SingularChartStructure.IsGloballyHyperbolic\", \"GX.SingularChartStructure.IsGloballyHyperbolicFor\", \"GX.SingularChartStructure.IsGloballyHyperbolic.isGloballyHyperbolicFor\", \"GX.SingularChartStructure.isGloballyHyperbolic_iff\", \"GX.sheetStructure_isGloballyHyperbolic\", \"GX.sheetStructure_isGloballyHyperbolicFor\", \"GX.exists_staticParticleCauchy_instance\", \"GX.CauchyPrinted.isGloballyHyperbolic_particle_iff\", \"GX.CauchyPrinted.isGloballyHyperbolic_iff_printed\", \"GX.CauchyPrinted.exists_printed_particle_instance\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the structures are isomorphic, and the Cauchy surfaces are those of DEC-269 (a). History",
+    "new": "the structures are isomorphic, and the Cauchy surfaces are those of DEC-269 (a), which are the printed ones for κ ≤ 0 when M and M′ have no isolated point, so for all singular AdS spacetimes (isCauchyEmbeddingFor_iff_printed, GX/BBS/CauchyPrinted.lean). History"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the target a particle structure, Hausdorff, second countable and with a causal Causality, carried as hypotheses; the Cauchy surfaces are those of DEC-269 (a). History",
+    "new": "the target a particle structure, Hausdorff, second countable and with a causal Causality, carried as hypotheses; the Cauchy surfaces are those of DEC-269 (a), which are the printed ones here (GX/BBS/CauchyPrinted.lean). History"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the source a particle structure, T1 and second countable, the target Hausdorff, carried as hypotheses; the Cauchy surfaces are those of DEC-269 (a). History",
+    "new": "the source a particle structure, T1 and second countable, the target Hausdorff, carried as hypotheses; the Cauchy surfaces are those of DEC-269 (a), which are the printed ones here (GX/BBS/CauchyPrinted.lean). History"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "(GX/BBS/CauchyConvex.lean): the target Hausdorff, second countable and causal, carried as hypotheses; the Cauchy surfaces are those of DEC-269 (a). History",
+    "new": "(GX/BBS/CauchyConvex.lean): the target Hausdorff, second countable and causal, carried as hypotheses; the Cauchy surfaces are those of DEC-269 (a), which are the printed ones for κ ≤ 0 when the two spaces have no isolated point, so for all singular AdS spacetimes (GX/BBS/CauchyPrinted.lean). History"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Hausdorff, second countable, causal; the Cauchy surfaces are those of DEC-269 (a). The printed equality",
+    "new": "Hausdorff, second countable, causal; the Cauchy surfaces are those of DEC-269 (a), which are the printed ones here (GX/BBS/CauchyPrinted.lean). The printed equality"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the singular AdS spacetimes whose singular points are all on time-like lines, any cone angle. History",
+    "new": "the singular AdS spacetimes whose singular points are all on time-like lines, any cone angle. For this class the Cauchy embeddings of record are the printed ones (isCauchyEmbeddingFor_particle_iff, GX/BBS/CauchyPrinted.lean). History"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "particle structures at κ = −1 with a causal Causality; the Cauchy surfaces are those of DEC-269 (a). History",
+    "new": "particle structures at κ = −1 with a causal Causality; the Cauchy surfaces are those of DEC-269 (a), which are the printed ones here (GX/BBS/CauchyPrinted.lean). History"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "is a member of the class, and every non-empty chain of extensions is bounded ». History",
+    "new": "is a member of the class, and every non-empty chain of extensions is bounded ». The Cauchy surfaces of record are the printed ones in this class (GX/BBS/CauchyPrinted.lean). History"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/CauchyEmbedding.lean\"]\ndecls = [\"GX.SingularChartStructure.IsCauchyEmbeddingFor\", ",
+    "new": "extra_lean_files = [\"GX/BBS/CauchyEmbedding.lean\", \"GX/BBS/CauchyPrinted.lean\"]\ndecls = [\"GX.CauchyPrinted.isCauchyEmbeddingFor_iff_printed\", \"GX.CauchyPrinted.isCauchyEmbeddingFor_particle_iff\", \"GX.SingularChartStructure.IsCauchyEmbeddingFor\", "
+   }
+  ],
+  "decision_row": {
+   "needed": false,
+   "why": "No reading is added or changed: DEC-257, DEC-260 and DEC-269 (a) stay as recorded, and the equality of the two forms is a theorem."
+  },
+  "kb_entries": [
+   {
+    "title": "Near a line point the developed values are near lineVal up to an element of Γ_p",
+    "kind": "pattern",
+    "body": "GX.GammaLinkCircle.DevData.eventually_isDevVal_near gives a Lorentz B without B p = p, which cannot be used together with a value of the line. Use GX.CauchyPrinted.eventually_devVal_near_gammaP: B is in GammaP C.pt, so kLin_lineVal applies. Two charts at one point also differ by an element of Γ_p: GX.GammaLinkCircle.DevData.exists_gammaP_of_mem_atlas (GX/Lorentz/LineStaticDevRel.lean)."
+   },
+   {
+    "title": "At an interaction the constant curve is time-like for IsCurve",
+    "kind": "pattern",
+    "body": "GX.CauchyPrinted.isCurve_klt_const_iff: A.IsCurve (KLt κ) (fun _ => x) iff A.IsInteraction x. So x ≪ x there. With a Causality extending A.precausality, κ ≤ 0 and x not isolated, a non-constant closed causal curve passes through x (exists_closed_curve_of_isInteraction). Assume no interaction, or use IsCurveV, before any statement on achronality or causality."
+   }
+  ],
+  "kb_pairs": [
+   {
+    "file": "lean-gx/kb/entries/0391-concatenating-futpast-curves-at-a-singul.md",
+    "old": "title: Concatenating FutPast curves at a singular-line point needs germ independence of local mod",
+    "new": "title: Two FutPast curves concatenate at any junction, singular lines included"
+   },
+   {
+    "file": "lean-gx/kb/entries/0391-concatenating-futpast-curves-at-a-singul.md",
+    "old": "Found by T-bbs-s6-precausality. Concatenating FutPast curves at a singular-line point needs germ independence of local models; use chains (Relation.TransGen of GX.CurveJoin) for transitivity, and GX.SingularChartStructure.transGen_curveJoin_iff where no point is a line point.",
+    "new": "Found by T-bbs-s6-precausality; rewritten after T-bbs-cauchy-printed. Two FutPast curves with γ₁ 1 = γ₂ 0 concatenate at any junction, a point of a singular line included: GX.CauchyPrinted.isCurve_concat (GX/BBS/CauchyPrinted.lean), for R G_κ-invariant and transitive near the diagonal (IsLocTrans). Chains are then single curves in every structure: GX.CauchyPrinted.transGen_curveJoin_iff_all, and precausality_iff_curveJoin for κ ≤ 0. In a file which GX.BBS.CauchyPrinted imports, use chains (Relation.TransGen of GX.CurveJoin), or GX.SingularChartStructure.transGen_curveJoin_iff where no point is a line point."
+   },
+   {
+    "file": "lean-gx/kb/INDEX.md",
+    "old": "(entries/0391-concatenating-futpast-curves-at-a-singul.md) | pattern | Concatenating FutPast curves at a singular-line point needs germ independence of local mod |",
+    "new": "(entries/0391-concatenating-futpast-curves-at-a-singul.md) | pattern | Two FutPast curves concatenate at any junction, singular lines included |"
+   }
+  ],
+  "strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/CauchySurface.lean",
+    "old": "every regular structure, κ ≤ 0 (`…isCauchySurfaceFor_iff_printed_of_regular`). The sentence",
+    "new": "every regular structure, κ ≤ 0 (`…isCauchySurfaceFor_iff_printed_of_regular`), and for every\n  structure without interaction, κ ≤ 0, particles included\n  (`GX.CauchyPrinted.isCauchySurfaceFor_iff_printed`, `GX.BBS.CauchyPrinted`). The sentence"
+   },
+   {
+    "file": "lean-gx/GX/BBS/CauchySurface.lean",
+    "old": "equal to the curve form alone in the regular case (§ 4) |",
+    "new": "equal to the curve form alone in the regular case (§ 4), and for κ ≤ 0 without interaction (`GX.BBS.CauchyPrinted`) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/CauchySurface.lean",
+    "old": "* **Reading (DEC-269 (a))**: in a singular structure the relational clauses are not known to follow\n  from FutPast's acausality: `C.le` is a chain of curves (DEC-260), and concatenation at a\n  singular-line point (`IsCurve.concat`) is not available; the definition asks for both, and the\n  two coincide when the structure is regular (`isCauchySurfaceFor_iff_printed_of_regular`).\n",
+    "new": "* **Reading (DEC-269 (a))**: the definition asks for FutPast's acausality and for the relational\n  clauses. The two forms of the definition coincide when the structure is regular\n  (`isCauchySurfaceFor_iff_printed_of_regular`) and, in `GX.BBS.CauchyPrinted`, for every structure\n  without interaction, κ ≤ 0 (`GX.CauchyPrinted.isCauchySurfaceFor_iff_printed`): two curves meeting\n  on a singular line concatenate (`GX.CauchyPrinted.isCurve_concat`). At an interaction `x ≪ x`\n  (`GX.CauchyPrinted.isCurve_klt_const_iff`), so no Cauchy surface of record contains one.\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SingularCausality.lean",
+    "old": "  or an interaction (not a singular-line point); `transGen_curveJoin_iff`: with no singular-line\n  point, chains are single curves.",
+    "new": "  or an interaction (not a singular-line point; for every junction `GX.CauchyPrinted.isCurve_concat`,\n  `GX.BBS.CauchyPrinted`); `transGen_curveJoin_iff`: with no singular-line point, chains are single\n  curves (in every structure: `GX.CauchyPrinted.transGen_curveJoin_iff_all`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/SingularCausality.lean",
+    "old": "so in the flat instance (`flatCausality_le_iff`); in general the printed relation is contained in it (`futIn_subset_Jplus`) |",
+    "new": "so in the flat instance (`flatCausality_le_iff`); equal in every structure for such an `R` (`GX.CauchyPrinted.transGen_curveJoin_iff_all`, `GX.BBS.CauchyPrinted`), so for κ ≤ 0; for every κ the printed relation is contained in it (`futIn_subset_Jplus`) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SingularCausality.lean",
+    "old": "(`isLocTrans_kle_neg`, `isLocTrans_klt_neg`) |",
+    "new": "(`isLocTrans_kle_neg`, `isLocTrans_klt_neg`); at every junction in `GX.BBS.CauchyPrinted` (`GX.CauchyPrinted.isCurve_concat`) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SingularCausality.lean",
+    "old": "* **(a) Chains** (DEC-213, definitional): concatenating two curves at a point of a singular line\n  needs one local model reading both halves, i.e. the germ independence of the local models\n  (FutPast SCOPE (b)); the chain relation is transitive by construction and needs no such\n  comparison. The printed relation is contained in it, equal to it where concatenation holds.\n",
+    "new": "* **(a) Chains** (DEC-213, definitional): concatenating two curves at a point of a singular line\n  needs one local model reading both halves, i.e. the germ independence of the local models\n  (`GX.BBS.FutPastConverseAll`, which imports this file); the chain relation is transitive by\n  construction and needs no such comparison. For `R` invariant and transitive near the diagonal the\n  two relations are equal (`GX.CauchyPrinted.transGen_curveJoin_iff_all`, `GX.BBS.CauchyPrinted`).\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSLocTrans.lean",
+    "old": "half-turn). Singular-line junctions remain outside concatenation (`IsCurve.concat`, SCOPE (a) of\n  `SingularCausality`).",
+    "new": "half-turn). Junctions at a singular-line point are not treated here: `GX.BBS.CauchyPrinted`\n  (`GX.CauchyPrinted.isCurve_concat`)."
+   }
+  ],
+  "roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: one chart value near q₀, for a light-like or space-like line.\"",
+    "new": "Riskiest step: one chart value near q₀, for a light-like or space-like line. Result (2026-12-23; GX/BBS/CauchyPrinted.lean): the four statements of the title are proved, (1) isCurve_concat, (2) transGen_curveJoin_iff_all, (3) isCauchySurfaceFor_iff_printed, (4) isGloballyHyperbolic_particle_iff; the two rows are closed in bucket A under DEC-269 (a) and DEC-257, no new ruling. Beyond the title: (3) holds with interactions when no point of M is isolated, and fails on a one-point space; for a particle target at κ = −1 the Cauchy embeddings of § 6.5 are the printed ones (isCauchyEmbeddingFor_particle_iff), so the caveat on the eight rows of § 6.5 falls. Not stated: that the inextensible curves of lean-causal are the maximal curves of record (true for κ ≤ 0; proof in campaign/T-bbs-cauchy-printed/AUDIT-1.json, auditor_proof).\""
+   }
+  ],
+  "note": "Apply after the graduation of the file to GX/BBS/CauchyPrinted.lean, namespace GX.CauchyPrinted. strict_docstrings are the eight pairs of the closer, unchanged. kb_pairs change the title of entry 0391 and its line in INDEX.md; its file name is kept."
+ },
+ "public_numbers": {
+  "before": "30 of 68",
+  "after": "32 of 68; 58 stated, 42 closed, 16 partial",
+  "how": "scratch copy of the hub: ledger_curate, ledger build, ledger check (exit 0), restate detect and check (exit 0), roadmap.toml parses (its check needs the whole hub: in the scratch copy it reports only missing commits and missing papers), registers check. Not run: the full hub gate and the atlas build.",
+  "openings": "271 to 525 characters before « History », under the 600 shown"
+ },
+ "auditor_proof": {
+  "what": "For κ ≤ 0 and C.toPrecausality = A.precausality, every singular κ-structure: C.CausalCurveIn ⊤ I c iff c is a curve of record on every segment of I (audit_curveIn_iff); C.Inextensible ⊤ I c iff no causal curve of record strictly extends c (audit_inextensible_iff); so IsCauchySurfacePrinted is the printed definition with the curves of record alone (audit_printed_iff).",
+  "status": "Compiled in a scratch file, 0 sorry, standard axioms. Written by the auditor, so not independently audited, and not needed for the release, which rests on DEC-269 (a). Not part of lean_edits.",
+  "use": "A small follow-up target could adopt it after an independent audit; SCOPE (b) and the sentence on readings in the two rows could then be shortened. To compile: insert before « end GXScaffold.CauchyPrinted » and add « import GX.Lorentz.LineStaticDevRel ».",
+  "lean": "section AuditMaximal\nopen GX.GammaLinkCircle.DevData\n\ntheorem audit_induct {P : ℝ → Prop} (h0 : P 0)\n    (hs : ∀ t ∈ Icc (0:ℝ) 1, ∃ ε > 0, ∀ s ∈ parWin t ε, (s < t → P s → P t) ∧ (t < s → P t → P s)) :\n    P 1 := by\n  set S := {t : ℝ | t ∈ Icc (0:ℝ) 1 ∧ ∀ s ∈ Icc 0 t, P s}\n  have hS0 : (0:ℝ) ∈ S := ⟨⟨le_rfl, zero_le_one⟩, fun s hs => by\n    rwa [le_antisymm hs.2 hs.1]⟩\n  have hb : BddAbove S := ⟨1, fun t ht => ht.1.2⟩\n  set t := sSup S\n  have ht0 : 0 ≤ t := le_csSup hb hS0\n  have ht1 : t ≤ 1 := csSup_le ⟨0, hS0⟩ fun t ht => ht.1.2\n  obtain ⟨ε, hε, hw⟩ := hs t ⟨ht0, ht1⟩\n  obtain ⟨s, hsS, hst⟩ := exists_lt_of_lt_csSup ⟨0, hS0⟩ (show t - ε < sSup S by linarith)\n  have hst' : s ≤ t := le_csSup hb hsS\n  have hPs : P s := hsS.2 s ⟨hsS.1.1, le_rfl⟩\n  have hPt : P t := by\n    rcases hst'.eq_or_lt with h | h\n    · rwa [← h]\n    · exact (hw s ⟨⟨hst, by linarith⟩, hsS.1⟩).1 h hPs\n  have hall : ∀ r ∈ Icc 0 t, P r := fun r hr => by\n    rcases hr.2.eq_or_lt with h | h\n    · rwa [h]\n    · obtain ⟨s', hs', hrs⟩ := exists_lt_of_lt_csSup ⟨0, hS0⟩ h\n      exact hs'.2 r ⟨hr.1, hrs.le⟩\n  rcases ht1.eq_or_lt with h | h\n  · rwa [← h]\n  · exfalso\n    set u := min (t + ε / 2) 1\n    have hut : t < u := lt_min (by linarith) h\n    have hu1 : u ≤ 1 := min_le_right _ _\n    have hue : u ≤ t + ε / 2 := min_le_left _ _\n    have : u ∈ S := ⟨⟨by linarith, hu1⟩, fun r hr => by\n      rcases le_or_gt r t with h' | h'\n      · exact hall r ⟨hr.1, h'⟩\n      · exact (hw r ⟨⟨by linarith, by linarith [hr.2]⟩, hr.1, hr.2.trans hu1⟩).2 h' hPt⟩\n    exact absurd (le_csSup hb this) (not_le.2 hut)\n\nsection Mod\nvariable {κ : ℝ} {L : Type} [TopologicalSpace L] {C : GammaLinkCircle L}\n\ntheorem audit_dev_unique (Δ : C.DevData) {y : Susp (BiSusp L)} {q q' : KAmb 2}\n    (h : Δ.IsDevVal κ y q) (h' : Δ.IsDevVal κ y q') :\n    ∃ g : GammaP C.pt, q' = kLin ((g : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q := by\n  rcases h with ⟨hn, e, he, hy, rfl⟩ | ⟨hs, rfl⟩\n  · rcases h' with ⟨-, e', he', hy', rfl⟩ | ⟨hs, -⟩\n    · exact Δ.exists_gammaP_of_mem_atlas he he' hy hy'\n    · exact absurd hs hn\n  · rcases h' with ⟨hn, -⟩ | ⟨-, rfl⟩\n    · exact absurd hs hn\n    · exact ⟨1, (kLin_lineVal κ 1 y).symm⟩\n\n/-- adjacency: some developed values, `R`-related, brought into `N` by one `B ∈ Γ_p` -/\ndef AAdj (Δ : C.DevData) (κ : ℝ) (R : KAmb 2 → KAmb 2 → Prop) (N : Set (KAmb 2))\n    (y₁ y₂ : Susp (BiSusp L)) : Prop :=\n  ∃ q₁ q₂, Δ.IsDevVal κ y₁ q₁ ∧ Δ.IsDevVal κ y₂ q₂ ∧ R q₁ q₂ ∧ ∃ B : GammaP C.pt,\n    kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q₁ ∈ N ∧\n    kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q₂ ∈ N\n\ntheorem audit_step (Δ : C.DevData) {R : KAmb 2 → KAmb 2 → Prop} (hR : IsKInvariant κ R)\n    {N : Set (KAmb 2)} (hN : ∀ a ∈ N ∩ kModel κ 2, ∀ b ∈ N ∩ kModel κ 2,\n      ∀ c ∈ N ∩ kModel κ 2, R a b → R b c → R a c) {q₀ : KAmb 2} (h0m : q₀ ∈ kModel κ 2)\n    (h0N : q₀ ∈ N) (h0f : ∀ B : GammaP C.pt, kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q₀ = q₀)\n    {y₁ y₂ : Susp (BiSusp L)} (hadj : AAdj Δ κ R N y₁ y₂) :\n    (∀ q, Δ.IsDevVal κ y₁ q → R q₀ q) → ∀ q, Δ.IsDevVal κ y₂ q → R q₀ q := by\n  intro hP q hq\n  obtain ⟨q₁, q₂, h₁, h₂, h12, B, hB₁, hB₂⟩ := hadj\n  have m₁ := (IsDevVal.mem Δ h₁).1\n  have m₂ := (IsDevVal.mem Δ h₂).1\n  have hmem : ∀ {q}, q ∈ kModel κ 2 →\n      kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q ∈ kModel κ 2 := fun hq =>\n    kGroup_mem_kModel (kLinGroup κ 2 (B : Causal.Flat.lorentz 2)).2 hq\n  have k₁ := (hR (kLinGroup κ 2 (B : Causal.Flat.lorentz 2)) _ _ h0m).2 (hP q₁ h₁)\n  have k₂ := (hR (kLinGroup κ 2 (B : Causal.Flat.lorentz 2)) _ _ m₁).2 h12\n  have h02 : R q₀ q₂ := (hR (kLinGroup κ 2 (B : Causal.Flat.lorentz 2)) _ _ h0m).1\n    (hN _ ⟨by show kLin _ q₀ ∈ N; rw [h0f]; exact h0N, hmem h0m⟩ _ ⟨hB₁, hmem m₁⟩ _ ⟨hB₂, hmem m₂⟩ k₁ k₂)\n  obtain ⟨g, rfl⟩ := audit_dev_unique Δ h₂ hq\n  have := (hR (kLinGroup κ 2 (g : Causal.Flat.lorentz 2)) _ _ h0m).2 h02\n  have e : kLin ((g : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q₀ = q₀ := h0f g\n  have h3 : R (kLin ((g : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q₀)\n    (kLin ((g : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q₂) := this\n  rwa [e] at h3\n\n/-- a model curve with values where the values come near `N` has adjacent windows -/\ntheorem audit_windows (Δ : C.DevData) {R : KAmb 2 → KAmb 2 → Prop} {N : Set (KAmb 2)}\n    (hNo : IsOpen N) {γ : ℝ → Susp (BiSusp L)} (hγ : Δ.IsCurve κ R γ)\n    (hV : ∀ s ∈ Icc (0:ℝ) 1, ∀ q, Δ.IsDevVal κ (γ s) q → ∃ B : GammaP C.pt,\n      kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q ∈ N) :\n    ∀ t ∈ Icc (0:ℝ) 1, ∃ ε > 0, ∀ s ∈ parWin t ε,\n      (s < t → AAdj Δ κ R N (γ s) (γ t)) ∧ (t < s → AAdj Δ κ R N (γ t) (γ s)) := by\n  intro t ht\n  have ht0 : ∀ ε > 0, t ∈ parWin t ε := fun ε hε => ⟨⟨by linarith, by linarith⟩, ht⟩\n  by_cases hs : γ t ∈ (Δ.liftedSusp.kSuspStructure κ).sing\n  · obtain ⟨ε, hε, hw⟩ := hγ.2.2 t ht hs\n    have hdt : Δ.IsDevVal κ (γ t) (C.lineVal κ (γ t)) := Or.inr ⟨hs, rfl⟩\n    have hBt : ∀ B : GammaP C.pt, kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄)\n        (C.lineVal κ (γ t)) ∈ N := fun B => by\n      obtain ⟨B', hB'⟩ := hV t ht _ hdt\n      rw [kLin_lineVal] at hB' ⊢; exact hB'\n    refine ⟨ε, hε, fun s hs' => ?_⟩\n    obtain ⟨q, hq⟩ := Δ.exists_isDevVal κ (γ s)\n    obtain ⟨B, hB⟩ := hV s hs'.2 q hq\n    exact ⟨fun hst => ⟨q, _, hq, hdt, hw s hs' t (ht0 ε hε) hst (Or.inr hs) _ _ hq hdt, B, hB, hBt B⟩,\n      fun hst => ⟨_, q, hdt, hq, hw t (ht0 ε hε) s hs' hst (Or.inl hs) _ _ hdt hq, B, hBt B, hB⟩⟩\n  · obtain ⟨e, he, ε, hε, hw⟩ := hγ.2.1 t ht hs\n    have hdev : ∀ s ∈ parWin t ε, Δ.IsDevVal κ (γ s) (e (γ s) : KAmb 2) := fun s hs' =>\n      Or.inl ⟨(Δ.liftedSusp.kSuspStructure κ).notMem_sing_of_mem_source he (hw s hs').1, e, he, (hw s hs').1, rfl⟩\n    obtain ⟨B, hB⟩ := hV t ht _ (hdev t (ht0 ε hε))\n    have hcB : Continuous fun q : KAmb 2 => kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q :=\n      (kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄)).toLinearMap.continuous_of_finiteDimensional\n    have hc : ContinuousWithinAt (fun s => kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄)\n        (e (γ s) : KAmb 2)) (Icc 0 1) t :=\n      hcB.continuousAt.comp_continuousWithinAt (continuous_subtype_val.continuousAt.comp_continuousWithinAt\n        ((e.continuousAt (hw t (ht0 ε hε)).1).comp_continuousWithinAt (hγ.1 t ht)))\n    obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhdsWithin_iff.1\n      (hc.preimage_mem_nhdsWithin (hNo.mem_nhds hB))\n    refine ⟨min ε δ, lt_min hε hδ, fun s hs' => ?_⟩\n    have m1 := min_le_left ε δ\n    have m2 := min_le_right ε δ\n    have hsε : s ∈ parWin t ε := ⟨⟨by linarith [hs'.1.1], by linarith [hs'.1.2]⟩, hs'.2⟩\n    have hBs : kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (e (γ s) : KAmb 2) ∈ N := by\n      refine hball ⟨?_, hs'.2⟩\n      rw [Metric.mem_ball, Real.dist_eq, abs_lt]\n      exact ⟨by linarith [hs'.1.1], by linarith [hs'.1.2]⟩\n    exact ⟨fun hst => ⟨_, _, hdev s hsε, hdev t (ht0 ε hε), (hw s hsε).2 t (ht0 ε hε) hst, B, hBs, hB⟩,\n      fun hst => ⟨_, _, hdev t (ht0 ε hε), hdev s hsε, (hw t (ht0 ε hε)).2 s hsε hst, B, hB, hBs⟩⟩\n\ntheorem audit_line (Δ : C.DevData) {R : KAmb 2 → KAmb 2 → Prop} (hR : IsKInvariant κ R)\n    (hT : IsLocTrans κ R) (hrefl : ∀ a ∈ kModel κ 2, R a a) {z : Susp (BiSusp L)}\n    (hz : z ∈ (Δ.liftedSusp.kSuspStructure κ).sing) :\n    ∃ V ∈ 𝓝 z, ∀ γ, Δ.IsCurve κ R γ → (∀ s ∈ Icc (0:ℝ) 1, γ s ∈ V) →\n      (γ 0 ∈ (Δ.liftedSusp.kSuspStructure κ).sing ∨ γ 1 ∈ (Δ.liftedSusp.kSuspStructure κ).sing) →\n      ∀ q₁ q₂, Δ.IsDevVal κ (γ 0) q₁ → Δ.IsDevVal κ (γ 1) q₂ → R q₁ q₂ := by\n  have h0 : Δ.IsDevVal κ z (C.lineVal κ z) := Or.inr ⟨hz, rfl⟩\n  obtain ⟨N', hN', hNt'⟩ := hT _ (IsDevVal.mem Δ h0).1\n  obtain ⟨N, hNN, hNo, hzN⟩ := mem_nhds_iff.1 hN'\n  have hNt : ∀ a ∈ N ∩ kModel κ 2, ∀ b ∈ N ∩ kModel κ 2, ∀ c ∈ N ∩ kModel κ 2,\n      R a b → R b c → R a c := fun a ha b hb c hc =>\n    hNt' a ⟨hNN ha.1, ha.2⟩ b ⟨hNN hb.1, hb.2⟩ c ⟨hNN hc.1, hc.2⟩\n  refine ⟨_, eventually_devVal_near_gammaP Δ hz (hNo.mem_nhds hzN), fun γ hγ hV hor q₁ q₂ hq₁ hq₂ => ?_⟩\n  have hwin := audit_windows Δ hNo hγ hV\n  have i0 : (0:ℝ) ∈ Icc (0:ℝ) 1 := ⟨le_rfl, zero_le_one⟩\n  have i1 : (1:ℝ) ∈ Icc (0:ℝ) 1 := ⟨zero_le_one, le_rfl⟩\n  have base : ∀ s ∈ Icc (0:ℝ) 1, γ s ∈ (Δ.liftedSusp.kSuspStructure κ).sing → ∀ q, Δ.IsDevVal κ (γ s) q →\n      q ∈ kModel κ 2 ∧ q ∈ N ∧ (∀ B : GammaP C.pt, kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q = q)\n      ∧ ∀ q', Δ.IsDevVal κ (γ s) q' → q' = q := fun s hs hss q hq => by\n    have hu : ∀ q', Δ.IsDevVal κ (γ s) q' → q' = C.lineVal κ (γ s) := by\n      rintro q' (⟨h, -⟩ | ⟨-, h⟩)\n      · exact absurd hss h\n      · exact h\n    obtain ⟨B, hB⟩ := hV s hs q hq\n    have m := (IsDevVal.mem Δ hq).1\n    obtain rfl := hu q hq\n    rw [kLin_lineVal] at hB\n    exact ⟨m, hB, fun B => kLin_lineVal κ B _, hu⟩\n  rcases hor with h | h\n  · obtain ⟨m, n, f, u⟩ := base 0 i0 h q₁ hq₁\n    refine audit_induct (P := fun s => ∀ q, Δ.IsDevVal κ (γ s) q → R q₁ q)\n      (fun q hq => by rw [u q hq]; exact hrefl _ m) (fun t ht => ?_) q₂ hq₂\n    obtain ⟨ε, hε, hw⟩ := hwin t ht\n    exact ⟨ε, hε, fun s hs => ⟨fun h => audit_step Δ hR hNt m n f ((hw s hs).1 h),\n      fun h => audit_step Δ hR hNt m n f ((hw s hs).2 h)⟩⟩\n  · obtain ⟨m, n, f, u⟩ := base 1 i1 h q₂ hq₂\n    -- time reversal\n    have hR' : ∀ (g : kGroup κ 2) (a b : KAmb 2), a ∈ kModel κ 2 → b ∈ kModel κ 2 →\n      (R ((g : KAmb 2 ≃ₗ[ℝ] KAmb 2) b) ((g : KAmb 2 ≃ₗ[ℝ] KAmb 2) a) ↔ R b a) := fun g a b _ hb => hR g b a hb\n    have hstep : ∀ {y₁ y₂}, AAdj Δ κ R N y₁ y₂ → (∀ q, Δ.IsDevVal κ y₂ q → R q q₂) →\n        ∀ q, Δ.IsDevVal κ y₁ q → R q q₂ := by\n      intro y₁ y₂ hadj hP q hq\n      obtain ⟨a, b, ha, hb, hab, B, hB₁, hB₂⟩ := hadj\n      have m₁ := (IsDevVal.mem Δ ha).1\n      have m₂ := (IsDevVal.mem Δ hb).1\n      have hmem : ∀ {q}, q ∈ kModel κ 2 →\n          kLin ((B : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q ∈ kModel κ 2 := fun hq =>\n        kGroup_mem_kModel (kLinGroup κ 2 (B : Causal.Flat.lorentz 2)).2 hq\n      have k₁ := (hR (kLinGroup κ 2 (B : Causal.Flat.lorentz 2)) _ _ m₁).2 hab\n      have k₂ := (hR (kLinGroup κ 2 (B : Causal.Flat.lorentz 2)) _ _ m₂).2 (hP b hb)\n      have h02 : R a q₂ := (hR (kLinGroup κ 2 (B : Causal.Flat.lorentz 2)) _ _ m₁).1\n        (hNt _ ⟨hB₁, hmem m₁⟩ _ ⟨hB₂, hmem m₂⟩ _\n          ⟨by show kLin _ q₂ ∈ N; rw [f]; exact n, hmem m⟩ k₁ k₂)\n      obtain ⟨g, rfl⟩ := audit_dev_unique Δ ha hq\n      have h3 : R (kLin ((g : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) a)\n        (kLin ((g : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) q₂) :=\n        (hR (kLinGroup κ 2 (g : Causal.Flat.lorentz 2)) _ _ m₁).2 h02\n      rwa [f] at h3\n    have := audit_induct (P := fun s => ∀ q, Δ.IsDevVal κ (γ (1 - s)) q → R q q₂)\n      (fun q hq => by rw [sub_zero] at hq; rw [u q hq]; exact hrefl _ m) (fun t ht => ?_)\n    · exact this q₁ (by simpa using hq₁)\n    · obtain ⟨ε, hε, hw⟩ := hwin (1 - t) ⟨by linarith [ht.2], by linarith [ht.1]⟩\n      refine ⟨ε, hε, fun s hs => ?_⟩\n      have hs' : 1 - s ∈ parWin (1 - t) ε := ⟨⟨by linarith [hs.1.2], by linarith [hs.1.1]⟩,\n        by linarith [hs.2.2], by linarith [hs.2.1]⟩\n      exact ⟨fun h => hstep ((hw _ hs').2 (by linarith)), fun h => hstep ((hw _ hs').1 (by linarith))⟩\n\nend Mod\n\nsection Str\nvariable {κ : ℝ} {M : Type*} [TopologicalSpace M] {A : SingularKStructure κ M}\n\ntheorem audit_reg {R : KAmb 2 → KAmb 2 → Prop} (hR : IsKInvariant κ R)\n    (hT : IsLocTrans κ R) (hrefl : ∀ a ∈ kModel κ 2, R a a) {e} (he : e ∈ A.atlas) {x : M}\n    (hx : x ∈ e.source) : ∃ V : TopologicalSpace.Opens M, x ∈ V ∧ (V : Set M) ⊆ e.source ∧\n      ∀ γ, A.IsCurve R γ → (∀ s ∈ Icc (0:ℝ) 1, γ s ∈ V) → R (e (γ 0) : KAmb 2) (e (γ 1)) := by\n  obtain ⟨N, hN, hNt⟩ := hT _ (e x).2\n  have hW : e.source ∩ (fun z => (e z : KAmb 2)) ⁻¹' N ∈ 𝓝 x :=\n    inter_mem (e.open_source.mem_nhds hx)\n      ((continuous_subtype_val.continuousAt.comp (e.continuousAt hx)).preimage_mem_nhds hN)\n  obtain ⟨V, hVW, hVo, hxV⟩ := mem_nhds_iff.1 hW\n  refine ⟨⟨V, hVo⟩, hxV, fun y hy => (hVW hy).1, fun γ hγ hV => ?_⟩\n  have hin : ∀ s ∈ Icc (0:ℝ) 1, (e (γ s) : KAmb 2) ∈ N ∩ kModel κ 2 := fun s hs =>\n    ⟨(hVW (hV s hs)).2, (e (γ s)).2⟩\n  have i0 : (0:ℝ) ∈ Icc (0:ℝ) 1 := ⟨le_rfl, zero_le_one⟩\n  have key := audit_induct (P := fun s => s ∈ Icc (0:ℝ) 1 → R (e (γ 0) : KAmb 2) (e (γ s)))\n    (fun _ => hrefl _ (e (γ 0)).2) (fun t ht => ?_)\n  · exact key ⟨zero_le_one, le_rfl⟩\n  · have hte : γ t ∈ e.source := (hVW (hV t ht)).1\n    obtain ⟨e', he', ε, hε, hw⟩ := hγ.2.1 t ht (A.notMem_sing_of_mem_source he hte)\n    have ht0 : t ∈ parWin t ε := ⟨⟨by linarith, by linarith⟩, ht⟩\n    obtain ⟨g, hg⟩ := eventually_smul_eq_of_mem_gxGroupoid (A.compatible e he e' he') hte (hw t ht0).1\n    obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhdsWithin_iff.1 ((hγ.1 t ht).preimage_mem_nhdsWithin hg)\n    have hgt : e' (γ t) = g • e (γ t) := hg.self_of_nhds\n    refine ⟨min ε δ, lt_min hε hδ, fun s hs => ?_⟩\n    have m1 := min_le_left ε δ\n    have m2 := min_le_right ε δ\n    have hsε : s ∈ parWin t ε := ⟨⟨by linarith [hs.1.1], by linarith [hs.1.2]⟩, hs.2⟩\n    have hgs : e' (γ s) = g • e (γ s) := by\n      refine hball ⟨?_, hs.2⟩\n      rw [Metric.mem_ball, Real.dist_eq, abs_lt]\n      exact ⟨by linarith [hs.1.1], by linarith [hs.1.2]⟩\n    refine ⟨fun h hP _ => hNt _ (hin 0 i0) _ (hin s hs.2) _ (hin t ht) (hP hs.2) ?_,\n      fun h hP _ => hNt _ (hin 0 i0) _ (hin t ht) _ (hin s hs.2) (hP ht) ?_⟩\n    · have := (hw s hsε).2 t ht0 h\n      rw [hgs, hgt] at this\n      exact (hR g _ _ (e (γ s)).2).1 this\n    · have := (hw t ht0).2 s hsε h\n      rw [hgs, hgt] at this\n      exact (hR g _ _ (e (γ t)).2).1 this\n\n/-- **lean-causal's causal curves are the curves of record.** -/\ntheorem audit_isCurve_of_curveOn {R : KAmb 2 → KAmb 2 → Prop} (hR : IsKInvariant κ R)\n    (hT : IsLocTrans κ R) (hrefl : ∀ a ∈ kModel κ 2, R a a) {c : ℝ → M}\n    (hcont : ContinuousOn c (Icc 0 1))\n    (hc : Causal.CurveOn (fun U => TransGen (CurveJoin (A.IsCurve R) U)) ⊤ c 0 1) :\n    A.IsCurve R c := by\n  have win : ∀ t ∈ Icc (0:ℝ) 1, ∀ V : TopologicalSpace.Opens M, c t ∈ V → ∃ ε > 0,\n      ∀ s ∈ parWin t ε, c s ∈ V ∧ ∀ s' ∈ parWin t ε, s < s' → CurveJoin (A.IsCurve R) V (c s) (c s') := by\n    intro t ht V htV\n    obtain ⟨l, u, hl, hu, hrel⟩ := hc.rel t ht V le_top htV\n    obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhdsWithin_iff.1\n      ((hcont t ht).preimage_mem_nhdsWithin (V.isOpen.mem_nhds htV))\n    refine ⟨min δ (min (t - l) (u - t)), lt_min hδ (lt_min (by linarith) (by linarith)), fun s hs => ?_⟩\n    have m1 := min_le_left δ (min (t - l) (u - t))\n    have m2 := (min_le_right δ (min (t - l) (u - t))).trans (min_le_left _ _)\n    have m3 := (min_le_right δ (min (t - l) (u - t))).trans (min_le_right _ _)\n    refine ⟨hball ⟨?_, hs.2⟩, fun s' hs' h => (transGen_curveJoin_iff_all hR hT).1\n      (hrel s hs.2 s' hs'.2 (by linarith [hs.1.1]) h (by linarith [hs'.1.2]))⟩\n    rw [Metric.mem_ball, Real.dist_eq, abs_lt]\n    exact ⟨by linarith [hs.1.1], by linarith [hs.1.2]⟩\n  refine ⟨hcont, fun t ht hr => ?_, fun t ht hl => ?_⟩\n  · obtain ⟨e, he, hte⟩ := A.exists_chart hr\n    obtain ⟨V, hxV, hVs, hV⟩ := audit_reg hR hT hrefl he hte\n    obtain ⟨ε, hε, hw⟩ := win t ht V hxV\n    refine ⟨e, he, ε, hε, fun s hs => ⟨hVs (hw s hs).1, fun s' hs' h => ?_⟩⟩\n    obtain ⟨γ, hγ, hγV, h0, h1⟩ := (hw s hs).2 s' hs' h\n    rw [← h0, ← h1]\n    exact hV γ hγ hγV\n  · obtain ⟨hs, L, tL, C, Δ, φ, hxφ, -, hφ⟩ := hl\n    obtain ⟨V, hV, hVc⟩ := audit_line Δ hR hT hrefl ((hφ.1 _ hxφ).2 hs)\n    obtain ⟨W, hWs, hWo, hxW⟩ := mem_nhds_iff.1\n      (inter_mem (φ.open_source.mem_nhds hxφ) ((φ.continuousAt hxφ).preimage_mem_nhds hV))\n    obtain ⟨ε, hε, hw⟩ := win t ht ⟨W, hWo⟩ hxW\n    refine ⟨L, tL, C, Δ, φ, hφ, ε, hε, fun s hs => (hWs (hw s hs).1).1, ?_⟩\n    intro s hs s' hs' h hor q₁ q₂ hq₁ hq₂\n    obtain ⟨γ, hγ, hγV, h0, h1⟩ := (hw s hs).2 s' hs' h\n    have i0 : (0:ℝ) ∈ Icc (0:ℝ) 1 := ⟨le_rfl, zero_le_one⟩\n    have i1 : (1:ℝ) ∈ Icc (0:ℝ) 1 := ⟨zero_le_one, le_rfl⟩\n    refine hVc (φ ∘ γ) (hφ.isCurve_model_all hR hγ fun r hr => (hWs (hγV r hr)).1)\n      (fun r hr => (hWs (hγV r hr)).2) ?_ q₁ q₂ (by simpa [h0] using hq₁) (by simpa [h1] using hq₂)\n    refine hor.imp (fun h' => ?_) (fun h' => ?_)\n    · exact (hφ.1 _ (hWs (hγV 0 i0)).1).2 (h0 ▸ h')\n    · exact (hφ.1 _ (hWs (hγV 1 i1)).1).2 (h1 ▸ h')\n\n/-- A causal curve of record over an interval `I`: on every segment of `I`, reparametrised by\n`[0, 1]`, a curve of record. -/\ndef RecCurveIn (A : SingularKStructure κ M) (I : Set ℝ) (c : ℝ → M) : Prop :=\n  I.Nonempty ∧ I.OrdConnected ∧ ∀ a ∈ I, ∀ b ∈ I, a < b →\n    A.IsCurve (KLe κ) fun r => c (a + (b - a) * r)\n\n/-- An inextendible causal curve of record: no causal curve of record strictly extends it. -/\ndef RecInextensible (A : SingularKStructure κ M) (I : Set ℝ) (c : ℝ → M) : Prop :=\n  RecCurveIn A I c ∧ ¬ ∃ (I' : Set ℝ) (c' : ℝ → M), RecCurveIn A I' c' ∧\n    (∃ φ : ℝ → ℝ, StrictMonoOn φ I ∧ MapsTo φ I I' ∧ (φ '' I).OrdConnected ∧\n      ∀ t ∈ I, c' (φ t) = c t) ∧ ∃ t' ∈ I', ∀ t ∈ I, c' t' ≠ c t\n\ntheorem audit_curveIn_iff {C : Causal.Causality M} (hκ : κ ≤ 0)\n    (hC : C.toPrecausality = A.precausality) {I : Set ℝ} {c : ℝ → M} :\n    C.CausalCurveIn ⊤ I c ↔ RecCurveIn A I c := by\n  have hle : C.le = A.precausality.le := congrArg Causal.Precausality.le hC\n  constructor\n  · rintro ⟨h1, h2, h3⟩\n    refine ⟨h1, h2, fun a ha b hb hab => ?_⟩\n    have hk : 0 < b - a := sub_pos.2 hab\n    have h := h3 a ha b hb\n    have h' : Causal.CurveOn C.le ⊤ (fun r => c ((b - a) * r + a)) 0 1 :=\n      Causal.CurveOn.comp_affine hk (by\n        rw [show (b - a) * 0 + a = a by ring, show (b - a) * 1 + a = b by ring]; exact h)\n    have e : (fun r => c (a + (b - a) * r)) = fun r => c ((b - a) * r + a) := by\n      funext r; rw [add_comm]\n    rw [e]\n    have hcont := h'.continuousOn C.isRelFamily_le\n    rw [hle] at h'\n    exact audit_isCurve_of_curveOn (isKInvariant_kle κ) (isLocTrans_kle_of_nonpos hκ)\n      (fun _ h => kle_refl h) hcont h'\n  · rintro ⟨h1, h2, h3⟩\n    refine ⟨h1, h2, fun a ha b hb => ?_⟩\n    show Causal.CurveOn C.le ⊤ c a b\n    rw [hle]\n    rcases lt_trichotomy a b with hab | rfl | hab\n    · have hk : 0 < b - a := sub_pos.2 hab\n      have h := (h3 a ha b hb hab).curveOn_le (W := ⊤) fun _ _ => trivial\n      have hk' : 0 < (b - a)⁻¹ := inv_pos.2 hk\n      have h' := Causal.CurveOn.comp_affine (a' := a) (b' := b) (m := -(b - a)⁻¹ * a) hk' (by\n        rw [show (b - a)⁻¹ * a + -(b - a)⁻¹ * a = 0 by ring,\n          show (b - a)⁻¹ * b + -(b - a)⁻¹ * a = 1 by field_simp; ring]; exact h)\n      refine h'.congr fun t _ => ?_\n      show c (a + (b - a) * ((b - a)⁻¹ * t + -(b - a)⁻¹ * a)) = c t\n      congr 1; field_simp; ring\n    · refine ⟨fun _ _ => trivial, fun t ht N _ htN => ⟨t - 1, t + 1, by linarith, by linarith,\n        fun s hs s' hs' _ h _ => ?_⟩⟩\n      linarith [hs.1, hs'.2]\n    · exact Causal.CurveOn.of_lt hab\n\ntheorem audit_inextensible_iff {C : Causal.Causality M} (hκ : κ ≤ 0)\n    (hC : C.toPrecausality = A.precausality) {I : Set ℝ} {c : ℝ → M} :\n    C.Inextensible ⊤ I c ↔ RecInextensible A I c := by\n  unfold Causal.Causality.Inextensible RecInextensible Causal.Causality.Extensible\n  rw [audit_curveIn_iff hκ hC]\n  refine and_congr_right fun _ => not_congr ⟨?_, ?_⟩\n  · rintro ⟨I', c', h1, h2, h3⟩\n    exact ⟨I', c', (audit_curveIn_iff hκ hC).1 h1, h2, h3⟩\n  · rintro ⟨I', c', h1, h2, h3⟩\n    exact ⟨I', c', (audit_curveIn_iff hκ hC).2 h1, h2, h3⟩\n\n/-- **The printed definition in the curves of record alone**: no Causality in the statement. -/\ntheorem audit_printed_iff {C : Causal.Causality M} {S : Set M} (hκ : κ ≤ 0)\n    (hC : C.toPrecausality = A.precausality) :\n    A.IsCauchySurfacePrinted C S ↔ A.IsSpacelikeSurface S ∧ A.IsAcausal S ∧\n      ∀ I c, RecInextensible A I c → (c '' I ∩ S).Nonempty := by\n  unfold SingularChartStructure.IsCauchySurfacePrinted\n  simp only [audit_inextensible_iff hκ hC]\nend Str\nend AuditMaximal"
+ }
+}

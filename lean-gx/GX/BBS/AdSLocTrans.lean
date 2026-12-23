@@ -50,8 +50,8 @@ standard axioms only. No label: nothing is marked.
   along `b` and its tangent space directly, so it uses no transitivity of `G_κ` on `X_κ`.
 * The polar bound `⟨a, c⟩ ≤ 1` is global; closeness is needed only for `⟨a, c⟩ > −1` and for the
   time form `ω(a, c) ≥ 0` (two quarter-turns of the `(x₀, t)`-circle compose to at most a
-  half-turn). Singular-line junctions remain outside concatenation (`IsCurve.concat`, SCOPE (a) of
-  `SingularCausality`).
+  half-turn). Junctions at a singular-line point are not treated here: `GX.BBS.CauchyPrinted`
+  (`GX.CauchyPrinted.isCurve_concat`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
 through `GX.BBS.HSModel`.

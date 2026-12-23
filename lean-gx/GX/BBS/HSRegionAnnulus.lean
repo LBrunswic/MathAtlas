@@ -73,7 +73,9 @@ the input (I1) of `bbsthm:thierry`, a step towards `bbscor:de_sitter_region_home
   photons (for them only « at most two BTZ-like singularities » is proved, by `subsingleton_btz` for the two signs); for the others,
   that `T` is a disc when it has a BTZ-like point: proved here is that `T` minus this point is an annulus; the regions with a singular point
   in `T` that is not BTZ-like: space-like of degree `2`, of trivial holonomy, or a Misner point, which the paper excludes by causality
-  (l.1116–1125). If `T ∩ 𝒮 = ∅`, `T` itself is the annulus: with `Z ≃ₜ Circle` this is the first alternative of
+  (l.1116–1125). (For a `T` beside a component of the non-isolated photons, on a compact `Σ` no photon of which has degree `≥ 4`, every singular point of `T` being BTZ-like or over
+  `dS²` of degree `2` (space-like, or of trivial holonomy): if `T` contains neither a closed causal curve nor a closed extended `ε`-leaf, the product by the extended `ε`-leaves is
+  `GX.ExtLeafProduct.extRegionOver`.) If `T ∩ 𝒮 = ∅`, `T` itself is the annulus: with `Z ≃ₜ Circle` this is the first alternative of
   `GX.ThierryAssembly.DSShapes`, the form (I1) has in `GX.BBS.HSThierryAssembly`. The two others are not proved here for any class.
   In `GX.BBS.HSRegionShapes`, for the class of `one_end_component`: one end is always on a component of the non-isolated
   photons (`GX.RegionShapes.exists_regionOver`), and if these components are circles, `T` is an annulus without BTZ-like

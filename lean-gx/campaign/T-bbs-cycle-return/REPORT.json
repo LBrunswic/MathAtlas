@@ -1,0 +1,129 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-cycle-return",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSCycleReturn.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "tex_lines": [
+    2027,
+    2028,
+    2044,
+    2142,
+    2145
+   ],
+   "status": "partial",
+   "marked": false,
+   "status_note": "The roadmap title is proved in full, without added hypothesis, once the elements are indexed by a chain (which the title does by « for the chain used »). It is a step toward the exclusion of the closed extended leaves; no clause of bbscor:Lclosed is proved here.",
+   "decls": [
+    "GXScaffold.CycleReturn.cycle_return",
+    "GXScaffold.CycleReturn.closed_chain_return",
+    "GXScaffold.CycleReturn.exists_transport",
+    "GXScaffold.CycleReturn.Chain",
+    "GXScaffold.CycleReturn.exists_chain",
+    "GXScaffold.CycleReturn.exists_chain_through",
+    "GXScaffold.CycleReturn.Chain.mem",
+    "GXScaffold.CycleReturn.Chain.pairwise",
+    "GXScaffold.CycleReturn.Chain.mem_or_after",
+    "GXScaffold.CycleReturn.Chain.mem_iff",
+    "GXScaffold.CycleReturn.Chain.unique",
+    "GXScaffold.CycleReturn.Chain.mem_region",
+    "GXScaffold.CycleReturn.PassFactor",
+    "GXScaffold.CycleReturn.HasHolonomyAt",
+    "GXScaffold.CycleReturn.factor_mul",
+    "GXScaffold.CycleReturn.one_le_prod",
+    "GXScaffold.CycleReturn.prod_le_one",
+    "GXScaffold.CycleReturn.prod_eq_one",
+    "GXScaffold.CycleReturn.isPositiveAt_iff_not",
+    "GXScaffold.CycleReturn.tachyon_instance",
+    "GXScaffold.CycleReturn.parabolic_factor",
+    "GXScaffold.CycleReturn.closed_leaf_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "roadmap: M Hausdorff",
+     "here": "weakened",
+     "note": "not used in cycle_return, exists_transport, closed_chain_return; used in Chain.mem_or_after, mem_iff, unique"
+    },
+    {
+     "paper": "roadmap: every V in the neighbourhoods of y'",
+     "here": "same",
+     "note": "U and V inside the sources of the charts, no loss: shrink"
+    },
+    {
+     "paper": "roadmap: every point of S2 on the chain is positive of record",
+     "here": "same",
+     "note": "asked of the members of the list of the chain only"
+    },
+    {
+     "paper": "Sigma closed, connected, causal, positive (l.2022-2027)",
+     "here": "weakened",
+     "note": "only the signs of the points met; degree 2 is in the definition of S2"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "tests_before_proving": {
+  "two_tachyons": "By hand: G-' G- and G+' G+ give (G-' G-)^-1 (G+' G+) = G-^-1 (G-'^-1 G+') G- . G-^-1 G+, and G- N = a N', so the factor on N is the product. Same sign: >= 1 (resp. <= 1), strict with one non-trivial holonomy. Opposite signs: no inequality, the product can be 1 with G- G+ different at each point. So the hypothesis of sign is needed for all the points met.",
+  "closed_leaf": "On Parabolic.surf, y = y': the elements belong to a chain. Going round once or twice gives lists [x0] and [x0, x0] (closed_leaf_instance), and different powers of the parabolic (by hand). Every element that is a passage from y to y fixes the null vector (proved), so both factors are 1.",
+  "number_of_chains": "For M Hausdorff, if x ~> x for no x in S2 between y and y', the list is unique, order included (Chain.unique)."
+ },
+ "left_out": [
+  "It is not stated that q' is reached by following the chain: PassBy asserts one point q' on the future half-leaf of q. For a closed chain without non-trivial holonomy G- = G+ = 1, q' = q satisfies the statement too (by hand).",
+  "No surface with a closed chain through a point of non-trivial holonomy, nor with a chain through two such points, is given: the strict inequalities m < p, p < m of closed_chain_return have no instance here. In a region without closed causal curve the first is what T-bbs-tachyon-cycle-positive is to contradict.",
+  "That the factor depends only on the point is not stated; PassFactor gives its sign."
+ ],
+ "argued_not_proved": [
+  "That c > 1 is the deviation to the past of l.2142-2144 (as in HSTachyonPassage, SCOPE (a))."
+ ],
+ "notes_on_OQ_179": "Untouched. Both conventions are in the statement; at a point of S2 with non-trivial holonomy they are opposite (isPositiveAt_iff_not).",
+ "for_consumers": {
+  "T-bbs-tachyon-cycle-positive": "From HasClosedExtLeafIn A eps T: y, x with y ~> x ~> y. exists_chain_through gives l with x in l and Chain A eps y l y; Chain.mem_region puts every point of l in T, inter S2, so the hypotheses of positivity and holonomy on T apply; closed_chain_return gives G-, G+ with factors m < p on the null vector. Left: the order of the labels along the (-eps)-arc, and the closed causal curve, which a return strictly earlier on the arc gives. A weak inequality of the labels is enough, so q' = q does no harm. To slide q' forward to the arc, end the chain a little before y on its leaf (exists_transport with two ends) instead of at y.",
+  "T-bbs-ds-turn-tachyon": "For several tachyons on one (-eps)-leaf use exists_transport with -eps; Chain.unique applies when T has no closed extended leaf (LeafEndsGeneral.no_closed_iff and Chain.mem_region). The fixed point sigma of each factor is not carried along the chain: it is in TachyonPassage.tachyon_passage, for one point. For several tachyons on one leaf the factor c > 1 alone does not give the inequality of N66 section 3; a clause on the position is needed."
+ },
+ "extra_decls": [
+  "GXScaffold.CycleReturn.eq_self_of_three",
+  "GXScaffold.CycleReturn.isoCurve_label_ne",
+  "GXScaffold.CycleReturn.lift_label",
+  "GXScaffold.CycleReturn.parab_label",
+  "GXScaffold.CycleReturn.proj_image_nhds",
+  "GXScaffold.CycleReturn.notReg_of_mem_sTwo"
+ ],
+ "kb_proposals": [
+  {
+   "title": "Transport along a leaf continued through several points of S₂: CycleReturn.cycle_return; the elements belong to a Chain, which carries the list of the points met",
+   "body": "GX/BBS/HSCycleReturn.lean. Chain A ε y l y′: l is the list, in order, of the points of S₂ passed through. From y ⇝ y′ (regular ends) use exists_chain; from y ⇝ x ⇝ y′, x ∈ S₂, exists_chain_through gives x ∈ l; Chain.mem and Chain.mem_region put the points of l between y and y′ and in the region of y, which turns a hypothesis on T ∩ S₂ into one on l. exists_transport: G₋ for the past side, G₊ for the future one, in PassBy form, and G₋⁻¹G₊ multiplies the null vector at y by the product of one factor for each point of l. For y = y′ use closed_chain_return: two factors m, p on the null vector, m < p when all points met are positive of record and one has a link of non-trivial holonomy."
+  },
+  {
+   "title": "On a closed leaf y ⇝ y′ does not determine the passage: index by the list of the points met; the list is unique when nothing closes up (CycleReturn.Chain.unique)",
+   "body": "On Parabolic.surf the chains with lists [x₀] and [x₀, x₀] both go from y to y (closed_leaf_instance). M Hausdorff: a point x ∈ S₂ with y ⇝ x is on the chain or after y′ (Chain.mem_or_after); if x ⇝ x for no x ∈ S₂ with y ⇝ x ⇝ y′, the list is the set of these points in the order of ⇝, without repetition."
+  },
+  {
+   "title": "To find an element of SO₀(1,2) known only through its action up to an integer depending on the point: uncountably many labels, two with the same integer, then three null directions (CycleReturn.parabolic_factor)",
+   "body": "G sends each label ℓ_t to Pⁿ ℓ_t with n = n(t) ∈ ℤ. An interval of t is uncountable, so n is not injective on it (Cardinal.mk_Ioo_real, Set.MapsTo.countable_of_injOn): two distinct labels have the same n, and with the direction of the leaf this makes three null directions fixed by P⁻ⁿG. eq_self_of_three: an element that fixes three points of the sphere with pairwise B ≠ 0 fixes the vectors. isoCurve_label_ne gives B ≠ 0 between the labels of two points of one (−ε)-line. No continuity of n is needed."
+  },
+  {
+   "title": "open GX.TachyonPassage inside namespace GX: write TachyonPassage.FutureSide, GX.FutureSide being another declaration",
+   "body": "The scaffold copy compiles with the short names, because its namespace is GXScaffold; after graduation the namespace GX has priority over the opened one and FutureSide is GX.FutureSide. Compile a renamed copy before reporting."
+  }
+ ],
+ "strict_docstrings_out_of_date": [],
+ "kb_entries_to_complete": "Entry 1145 ends with « this lemma is not in the file (its proof is in lean-gx/campaign/T-bbs-tachyon-passage/AUDIT-1.json, probe_factor_mul) »: still true; one may add « since then GX.CycleReturn.factor_mul ». Its proof here is that probe, with the factors in the other order.",
+ "checks": {
+  "graduation_copy": "a copy outside the repository, renamed by the rules of grad23.py, compiles with -DwarningAsError=true; standard axioms on the main theorems",
+  "lake_build": "lake build GXScaffold.BBS.HSCycleReturn completed successfully, only this module built"
+ },
+ "notes": "No strict docstring becomes false: SCOPE (g) of HSTachyonPassage says « not stated here », still true."
+}

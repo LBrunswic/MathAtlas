@@ -20,7 +20,9 @@ the strict `GX.BBS.FlatSheet` (the sheet of `X_0` as a regular κ = 0 structure,
   `C.IsAcausal`, with `C.IsAchronal`), and meets every inextensible causal curve of `C` (lean-causal's
   `C.IsCauchySurface`, exactly once). The printed form is `…IsCauchySurfacePrinted`; the first
   implies the second (`…IsCauchySurfaceFor.isCauchySurfacePrinted`) and they are equivalent for
-  every regular structure, κ ≤ 0 (`…isCauchySurfaceFor_iff_printed_of_regular`). The sentence
+  every regular structure, κ ≤ 0 (`…isCauchySurfaceFor_iff_printed_of_regular`), and for every
+  structure without interaction, κ ≤ 0, particles included
+  (`GX.CauchyPrinted.isCauchySurfaceFor_iff_printed`, `GX.BBS.CauchyPrinted`). The sentence
   after the definition (l.2454): `…IsCauchySurfaceFor.disjoint_Iplus_Iminus`.
 * **`bbsdef:singular_ads_spacetime_globally`** — `colI_v1.tex:2464` — in the reading of DEC-269 (a):
   `GX.SingularChartStructure.IsGloballyHyperbolic A` (some Causality `C` extending
@@ -59,17 +61,19 @@ non-instance: the slice with the point `(1, 0)` added, `GX.sheetStructure_not_is
 | paper | here |
 |---|---|
 | « space-like surface » | ✓ `A.IsSpacelikeSurface` (§ 6.2, DEC-257) |
-| « acausal » | ✓ both forms, DEC-269 (a): `A.IsAcausal` and `C.IsAcausal`, `C.IsAchronal`; equal to the curve form alone in the regular case (§ 4) |
+| « acausal » | ✓ both forms, DEC-269 (a): `A.IsAcausal` and `C.IsAcausal`, `C.IsAchronal`; equal to the curve form alone in the regular case (§ 4), and for κ ≤ 0 without interaction (`GX.BBS.CauchyPrinted`) |
 | « intersects every inextendible causal curve in `M` » | ✓ lean-causal's `C.Inextensible ⊤`; « exactly once » is equivalent (§ 3) |
 | the Causality of `M` | ✓ any `C` with `C.toPrecausality = A.precausality`, a clause; unique (§ 1) |
 | « singular AdS spacetime » (l.2465) | ⚠ weakened: every κ, every singular κ-structure (DEC-214) |
 
 ## SCOPE (disclosed)
 
-* **Reading (DEC-269 (a))**: in a singular structure the relational clauses are not known to follow
-  from FutPast's acausality: `C.le` is a chain of curves (DEC-260), and concatenation at a
-  singular-line point (`IsCurve.concat`) is not available; the definition asks for both, and the
-  two coincide when the structure is regular (`isCauchySurfaceFor_iff_printed_of_regular`).
+* **Reading (DEC-269 (a))**: the definition asks for FutPast's acausality and for the relational
+  clauses. The two forms of the definition coincide when the structure is regular
+  (`isCauchySurfaceFor_iff_printed_of_regular`) and, in `GX.BBS.CauchyPrinted`, for every structure
+  without interaction, κ ≤ 0 (`GX.CauchyPrinted.isCauchySurfaceFor_iff_printed`): two curves meeting
+  on a singular line concatenate (`GX.CauchyPrinted.isCurve_concat`). At an interaction `x ≪ x`
+  (`GX.CauchyPrinted.isCurve_klt_const_iff`), so no Cauchy surface of record contains one.
   The relational form is what the sentence l.2454 uses.
 * **Not here**: `bbsrem:ghnongh` (T-bbs-s6-ghnongh) and `bbsrem:defined_cauchy_surfaces_smooth`;
   a globally hyperbolic singular AdS spacetime with a particle
