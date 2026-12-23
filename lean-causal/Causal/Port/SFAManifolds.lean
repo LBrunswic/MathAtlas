@@ -83,7 +83,8 @@ strongly causal such `M`, with no hypothesis left beyond the readings.
   `rem:singular_flat_spacetime_therefore` is marked in `Causal.Remarks.SingularSmooth`, which has its
   « differential manifold »; its strong causality is assumed (DEC-18). `def:singular_spacetime` is a definition: the library
   abstracts it as `SingularFlatSpacetime`, and this file proves the abstraction is implied by the
-  definition read through DEC-25 and OQ-18, for `A = ℝ₊` (and for `A = {0}`, `A = (0, ∞)`).
+  definition, for `A = ℝ₊` (and for `A = {0}`, `A = (0, ∞)`). The definition itself, for every `A`,
+  is `Causal.Remarks.SingularGeneral`.
 * **`sing_α(M)`** is `SFALocal.sing M α` (brunswic2021cauchy Cor. 1.5), as in `Causal.SFALocal`.
 * **Witnesses.** `E₀` has BTZ points only and `E_π` massive points only; no witness has points of
   both kinds (no disjoint union of singular structures in the library, `Causal.SFALocal` SCOPE).

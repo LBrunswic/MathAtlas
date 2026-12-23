@@ -1,0 +1,196 @@
+{
+ "target": "T-loc-singular-spacetime-general",
+ "auditor_round": 1,
+ "verdict": "The row passes now; there is no question for the author. Minor on the module and on two findings of REPORT.json, withdrawn or reworded",
+ "labels": [
+  {
+   "label": "def:singular_spacetime",
+   "faithful": true,
+   "passes": "now",
+   "notes": "On IsMassSpacetime, with isMassSpacetime_iff, existsUnique_isMassSpacetime and isMassSpacetime_Ici_iff."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lean with warnings as errors on the closer's file, then in a copy on the edited and moved file and on SFAManifolds.lean; 15 theorems printed. No package build."
+ },
+ "question_settled": {
+  "answer": "The source settles it: M may have no singular point, no type need occur, and A may be empty.",
+  "evidence": [
+   "BTZ_1.tex:273 (brunswic2021cauchy): « for A ⊂ ℝ₊, we define a E_A-manifolds as a singular 𝕄-manifold M such that for every p ∈ sing(M) has type in A ».",
+   "BTZ_1.tex:1078-1086: prop:abs_max takes A ⊂ ℝ₊ and A* = A∖{0}, and its corollary applies it to A = {0}, where A* = ∅ and reg(M) has no singular point.",
+   "BTZ_1.tex:261: a singular 𝕄-manifold is second countable and Hausdorff."
+  ],
+  "other_source": "RamcovGX.tex:1905-1911: X_A-charts are around singular points and an X_A-atlas covers M. Word for word it excludes the flat manifolds, and with charts of large domain it covers the regular points of the others. For the flat family that paper refers to brunswic2021cauchy (l.1927). The library reads it as covering sing(M), in every marked E≥0 row (SFALocal.MassACovered). ETT's definition uses the causality of X beside those of the X_α, which fits charts into X."
+ },
+ "checks": {
+  "clauses": "connected; Hausdorff and second countable (l.255); each singular point in an X_α-chart, α ∈ A, for DEC-25's maximal a.e. atlas; C equal to Causality.generated over the flat charts with the causality of E^{1,2} and the X_α-charts with that of E_α, each transported on its domain. chartTransport is read on the domain only. A : Set ℝ is a weakening: negative angles do not occur.",
+  "causality": "The natural causality (cor:massA_causalite) agrees with every member of the family on its domain, and two causalities that agree on an open cover are equal since they glue (DEC-167). So the generated causality is the natural one, exists and is unique. Taking all charts and not a given atlas changes nothing: one isomorphic chart at each point is enough (isMassSpacetime_iff_isoChartsCover).",
+  "A_Rplus": "isMassSpacetime_Ici_iff keeps IsoChartsCoverDEC25 beside SingularFlatSpacetime: right, since the latter is a bundle of consequences.",
+  "models": "E_α is an E_A-spacetime iff α ∈ A or α = 2π: right, sing(E_{2π}) = ∅.",
+  "quotient": "E^{1,2} modulo the group of a timelike translation: free, properly discontinuous, so a Hausdorff flat 3-manifold, connected and second countable; the image of the time axis is a closed timelike curve. It has no singular point and meets the definition of the source.",
+  "open_subsets": "Charts restrict, and so does an isomorphism of causalities.",
+  "duplicates": "secondCountableTopology_model repeated SingularRowsSecondCountable.secondCountableTopology_massAModel: replaced by it."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "REPORT.json, question",
+   "what": "« ETT is silent »: the paper which ETT cites for these manifolds defines them, and allows both cases",
+   "fix": "withdrawn; the source is quoted in the module"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, finding on l.1503-1504",
+   "what": "« α ∈ A is meant ». The sentence names the causalities of all the models; the atlas uses those it needs. Not a slip.",
+   "fix": "withdrawn; one line of the checklist"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, finding on l.1328 and 1500",
+   "what": "says itself that nothing is to be corrected: it is a remark on 2π, not a finding",
+   "fix": "withdrawn; it stays in the docstring"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, finding on l.690-691",
+   "what": "the words are used in a wider sense before they are defined; no statement is false",
+   "fix": "kept as a wording note, said to be one, with the author's own words of l.1368"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularGeneral.lean, checklist and SCOPE",
+   "what": "« not defined in ETT », « read », « in the reading above »: the notion is defined in the source",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularGeneral.lean",
+   "what": "a duplicate, see checks",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_the_auditor": [],
+ "lean_changed_by_the_auditor": "secondCountableTopology_model removed, its one use replaced by the library's theorem, one import added",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "old": "`def:singular_spacetime` — `ETT.tex:1500`. Cited, no label marked. `rem:singular_flat_spacetime_therefore`\n— `ETT.tex:1508`, for its need of strong causality (DEC-18).",
+   "new": "**`def:singular_spacetime`** — `ETT.tex:1500`.\n\nCited, not marked here: `rem:singular_flat_spacetime_therefore` — `ETT.tex:1508`, for its need of\nstrong causality (DEC-18)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "old": "## What is proved\n",
+   "new": "> Then for $A\\subset \\RR_+$, we define a $\\mass{A}$-manifolds as a singular $\\mass{}$-manifold $M$ such\n> that for every $p\\in \\sing(M)$ has type in $A$ (`papers/btz`, `BTZ_1.tex:273`; the notion ETT uses)\n\n## What is proved\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "old": "| `E^{1,2}_A`-manifold (not defined in ETT) | read by DEC-25: a maximal a.e. atlas, and each singular point in an `X_α`-chart, `α ∈ A` (`MassCovered`); the regular points in charts into `X` |",
+   "new": "| `E^{1,2}_A`-manifold (defined in `brunswic2021cauchy`, l.273) | ✓ `MassCovered`: each singular point has a type `α ∈ A`, i.e. lies in an `X_α`-chart; the singular `(G,X)`-structure is DEC-25's, a maximal a.e. atlas |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "old": "| « of the `(X_α)_{α ≥ 0}` » | the generating family has the `α ∈ A` only; the result is natural for all `α ≥ 0` |\n| `E₀`, `Isom(E^{1,2})` | read: DEC-150, DEC-151; DEC-152 |",
+   "new": "| « of the `(X_α)_{α ≥ 0}` » | ✓ those which the atlas uses, `α ∈ A`; the result is natural for all `α ≥ 0` (`isMassSpacetime_iff`) |\n| `E₀`, `Isom(E^{1,2})` | ✓ as ruled: DEC-150, DEC-151; DEC-152 |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "old": "* **`A = ∅`.** In the reading above an `E_∅`-spacetime is a flat spacetime with no singular point\n  (`massCovered_empty`). That charts into `X` are allowed is taken from the definition, which uses the\n  causality of `X`.\n* **No type is required to occur**: `A` is the set of the allowed angles.",
+   "new": "* **No type is required to occur**, and `M` may have no singular point: the source asks only that the\n  singular points have type in `A`. `A = ∅` gives the flat spacetimes (`massCovered_empty`); the source\n  uses it, `A∖{0}` for `A = {0}` (`BTZ_1.tex:1078–1086`). The `X_A`-atlas of `RamcovGX.tex:1905–1911`, whose\n  charts are around singular points and cover `M`, would exclude a manifold with no singular point; it is\n  read here, as everywhere in the library, as covering the singular points (`SFALocal.MassACovered`)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "old": "import Causal.GluingCausality\n",
+   "new": "import Causal.GluingCausality\nimport Causal.Remarks.SingularRowsSecondCountable\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "old": "theorem secondCountableTopology_model : ∀ o, SecondCountableTopology (MassAModel o)\n  | none => inferInstanceAs (SecondCountableTopology (ℝ × ℂ))\n  | some κ => haveI : Fact (0 < κ.1) := ⟨κ.2⟩\n    inferInstanceAs (SecondCountableTopology (ℝ × Cone κ.1))\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "old": "      secondCountableTopology_model o,\n",
+   "new": "      SingularRowsSecondCountable.secondCountableTopology_massAModel o,\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0385-the-causality-generated-by-an-atlas.md",
+   "content": "---\nid: 0385\ntitle: \"The causality generated by an atlas is any causality that agrees with the charts\"\nkind: pattern\ncreated: 2026-12-23\n---\n« The causality generated by the causalities of the charts » can be stated literally with `Causality.generated` and\n`Causality.chartTransport`, and then identified without unfolding a chain:\n`Causal.SingularGeneral.eq_generated_of_agreeOn`. A causality `C` with `AgreeOn C (Cl i) (U i)` for every member of an\nopen cover is `Causality.generated U hU Cl`; take for `C` the natural causality, whose existence is already known.\n\nA flat 3-manifold is a singular one with no singular point: `SingularGeneral.flatSingularGX`, introduced with `letI`;\n`isMassSpacetime_flat` gives its causality. `E^{1,2}` modulo a timelike translation (`timeCylinder_not_isCausal`) is\nthen a singular flat spacetime which is not causal: test on it any statement that forgets strong causality.\n\n« `E_A`-manifold » is defined in brunswic2021cauchy (`BTZ_1.tex:273`): the types of the singular points lie in `A`.\nNo type need occur, and `A` may be empty.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularGeneral.lean",
+   "to": "lean-causal/Causal/Remarks/SingularGeneral.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularRowsSecondCountable\n",
+   "new": "import Causal.Remarks.SingularRowsSecondCountable\nimport Causal.Remarks.SingularGeneral\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.SingularSmooth`, `.SingularSmooth.Coordinates` | `prop:GX_sing_dec`, `rem:singular_flat_spacetime_therefore` | ETT programme, layer 3 (T-loc-singular-smooth-structure): every `E_{≥0}`-manifold is a real-analytic 3-manifold in the coordinates of its models, those of `ℝ³` in brunswic2021cauchy, and `sing(M)`, `sing_α(M)` are closed 1-submanifolds (`exists_smooth_structure`; the only structure with these charts); the flat charts of `Reg M` alone do not determine it (`exists_two_smooth_structures`); the remark for strongly causal `M` (DEC-18); 2026-12-23 |\n",
+   "new": "| `Causal.Remarks.SingularSmooth`, `.SingularSmooth.Coordinates` | `prop:GX_sing_dec`, `rem:singular_flat_spacetime_therefore` | ETT programme, layer 3 (T-loc-singular-smooth-structure): every `E_{≥0}`-manifold is a real-analytic 3-manifold in the coordinates of its models, those of `ℝ³` in brunswic2021cauchy, and `sing(M)`, `sing_α(M)` are closed 1-submanifolds (`exists_smooth_structure`; the only structure with these charts); the flat charts of `Reg M` alone do not determine it (`exists_two_smooth_structures`); the remark for strongly causal `M` (DEC-18); 2026-12-23 |\n| `Causal.Remarks.SingularGeneral` | `def:singular_spacetime` | ETT programme, layer 3 (T-loc-singular-spacetime-general): the definition for every `A` (`IsMassSpacetime`), its causality clause literal and proved to be the natural causality (`isMassSpacetime_iff`), which exists and is unique (`existsUnique_isMassSpacetime`); `A = ℝ₊` is the library's notion (`isMassSpacetime_Ici_iff`); instances `E_α`, connected open subsets, every flat manifold, and one that is not causal, `E^{1,2}` modulo a timelike translation; 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Port/SFAManifolds.lean",
+   "old": "definition read through DEC-25 and OQ-18, for `A = ℝ₊` (and for `A = {0}`, `A = (0, ∞)`).",
+   "new": "definition, for `A = ℝ₊` (and for `A = {0}`, `A = (0, ∞)`). The definition itself, for every `A`,\n  is `Causal.Remarks.SingularGeneral`."
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0383](entries/0383-a-causality-known-on-an-open-set-only.md) | pattern | A causality known on an open set only: read it with relativeTo, or push it forward along the embedding |\n",
+   "new": "| [0383](entries/0383-a-causality-known-on-an-open-set-only.md) | pattern | A causality known on an open set only: read it with relativeTo, or push it forward along the embedding |\n| [0385](entries/0385-the-causality-generated-by-an-atlas.md) | pattern | The causality generated by an atlas is any causality that agrees with the charts |\n"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"def:singular_spacetime\"\nextra_lean_files = [\"Causal/SingularGeroch.lean\", \"Causal/SingularFlat.lean\", \"Causal/Port/E0SingularFlat.lean\", \"Causal/Port/E0GXStructure.lean\", \"Causal/MaximalAEAtlasIso.lean\", \"Causal/Port/SFAManifolds.lean\"]\ndecls = [\"Causal.Causality.SingularFlatSpacetime\", \"Causal.Causality.SingularFlatAxioms\", \"Causal.timelikeLine_singularFlatSpacetime\", \"Causal.E0.singularFlatAxioms\", \"Causal.E0.singularFlatSpacetime\", \"Causal.E0.singE0_zero_nonempty\", \"Causal.E0.exists_singularFlatSpacetime_sing_zero_nonempty\", \"Causal.E0.globallyHyperbolic\", \"Causal.E0GX.singularGX\", \"Causal.E0GX.sectorAtlas\", \"Causal.E0GX.isAEAtlas_sectorAtlas\", \"Causal.E0GX.isGXAtlas_sectorAtlas\", \"Causal.E0GX.support_sectorAtlas\", \"Causal.E0GX.isPortly_compl_axis\", \"Causal.E0GX.sectorChart_eventually_eq_zpow_smul\", \"Causal.E0GX.sectorChart_eq_zpow_smul_on_component\", \"Causal.E0GX.hol\", \"Causal.E0GX.chartMap_eq_hol_smul\", \"Causal.E0GX.isParabolic_holLin_two_pi\", \"Causal.E0GX.source_inter_axis_eq_empty\", \"Causal.E0GX.reg_eq\", \"Causal.E0GX.sing_eq\", \"Causal.E0GX.sing_eq_singE0_zero\", \"Causal.E0GX.sing_nonempty\", \"Causal.E0GX.chartIso_of_mem_aeAtlas\", \"Causal.E0GX.chartIso_of_isAEChart_of_subset_compl_axis\", \"Causal.E0GX.singularGX_nonvacuous\", \"Causal.chartIso_of_mem_maximalAEAtlas_of_agreeOn\", \"Causal.forall_chartIso_aeAtlas_of_reg_subset\", \"Causal.AESupportCounterexample.counterexample\", \"Causal.SFAManifolds.singularFlatAxioms\", \"Causal.SFAManifolds.singularFlatSpacetime\", \"Causal.SFAManifolds.singularFlatSpacetime_iff\", \"Causal.SFAManifolds.singularFlatAxioms_of_isAtlasCausalityDEC25\", \"Causal.SFAManifolds.singularFlatSpacetime_of_isAtlasCausalityDEC25\", \"Causal.SFAManifolds.exists_singularFlatAxioms\", \"Causal.SFAManifolds.exists_singularFlatSpacetime\", \"Causal.SFAManifolds.singularFlatSpacetime_e0\", \"Causal.SFAManifolds.singularFlatSpacetime_of_massive\", \"Causal.SFAManifolds.nonvacuous_e0\", \"Causal.SFAManifolds.nonvacuous_e0_natural\", \"Causal.SFAManifolds.nonvacuous_e0Manifold\", \"Causal.SFAManifolds.nonvacuous_epi\", \"Causal.SFAManifolds.nonvacuous_epi_massive\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"OQ-34, OQ-35 (the reading of E₀); OQ-18 (« the causality generated by its X_A-atlas »: the natural causality, IsAtlasCausalityDEC25; SFAManifolds.singularFlatSpacetime_of_isAtlasCausalityDEC25 at every connected, Hausdorff, second countable E≥0-manifold); OQ-82 (the group)\"\n",
+   "new": "[[row]]\nlabel = \"def:singular_spacetime\"\nextra_lean_files = [\"Causal/Remarks/SingularGeneral.lean\", \"Causal/SingularGeroch.lean\", \"Causal/SingularFlat.lean\", \"Causal/Port/E0SingularFlat.lean\", \"Causal/Port/E0GXStructure.lean\", \"Causal/MaximalAEAtlasIso.lean\", \"Causal/Port/SFAManifolds.lean\"]\ndecls = [\"Causal.SingularGeneral.IsMassSpacetime\", \"Causal.SingularGeneral.MassCovered\", \"Causal.SingularGeneral.atlasCausality\", \"Causal.SingularGeneral.isMassSpacetime_iff\", \"Causal.SingularGeneral.isMassSpacetime_iff_isoChartsCover\", \"Causal.SingularGeneral.existsUnique_isMassSpacetime\", \"Causal.SingularGeneral.isMassSpacetime_Ici_iff\", \"Causal.SingularGeneral.isMassSpacetime_iff_sing\", \"Causal.SingularGeneral.isMassSpacetime_model_iff\", \"Causal.SingularGeneral.isMassSpacetime_e0\", \"Causal.SingularGeneral.isMassSpacetime_epi\", \"Causal.SingularGeneral.isMassSpacetime_flat\", \"Causal.SingularGeneral.timeCylinder_not_isCausal\", \"Causal.Causality.SingularFlatSpacetime\", \"Causal.Causality.SingularFlatAxioms\", \"Causal.timelikeLine_singularFlatSpacetime\", \"Causal.E0.singularFlatAxioms\", \"Causal.E0.singularFlatSpacetime\", \"Causal.E0.singE0_zero_nonempty\", \"Causal.E0.exists_singularFlatSpacetime_sing_zero_nonempty\", \"Causal.E0.globallyHyperbolic\", \"Causal.E0GX.singularGX\", \"Causal.E0GX.sectorAtlas\", \"Causal.E0GX.isAEAtlas_sectorAtlas\", \"Causal.E0GX.isGXAtlas_sectorAtlas\", \"Causal.E0GX.support_sectorAtlas\", \"Causal.E0GX.isPortly_compl_axis\", \"Causal.E0GX.sectorChart_eventually_eq_zpow_smul\", \"Causal.E0GX.sectorChart_eq_zpow_smul_on_component\", \"Causal.E0GX.hol\", \"Causal.E0GX.chartMap_eq_hol_smul\", \"Causal.E0GX.isParabolic_holLin_two_pi\", \"Causal.E0GX.source_inter_axis_eq_empty\", \"Causal.E0GX.reg_eq\", \"Causal.E0GX.sing_eq\", \"Causal.E0GX.sing_eq_singE0_zero\", \"Causal.E0GX.sing_nonempty\", \"Causal.E0GX.chartIso_of_mem_aeAtlas\", \"Causal.E0GX.chartIso_of_isAEChart_of_subset_compl_axis\", \"Causal.E0GX.singularGX_nonvacuous\", \"Causal.chartIso_of_mem_maximalAEAtlas_of_agreeOn\", \"Causal.forall_chartIso_aeAtlas_of_reg_subset\", \"Causal.AESupportCounterexample.counterexample\", \"Causal.SFAManifolds.singularFlatAxioms\", \"Causal.SFAManifolds.singularFlatSpacetime\", \"Causal.SFAManifolds.singularFlatSpacetime_iff\", \"Causal.SFAManifolds.singularFlatAxioms_of_isAtlasCausalityDEC25\", \"Causal.SFAManifolds.singularFlatSpacetime_of_isAtlasCausalityDEC25\", \"Causal.SFAManifolds.exists_singularFlatAxioms\", \"Causal.SFAManifolds.exists_singularFlatSpacetime\", \"Causal.SFAManifolds.singularFlatSpacetime_e0\", \"Causal.SFAManifolds.singularFlatSpacetime_of_massive\", \"Causal.SFAManifolds.nonvacuous_e0\", \"Causal.SFAManifolds.nonvacuous_e0_natural\", \"Causal.SFAManifolds.nonvacuous_e0Manifold\", \"Causal.SFAManifolds.nonvacuous_epi\", \"Causal.SFAManifolds.nonvacuous_epi_massive\"]\nbucket = \"A\"\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "paper_findings = [\"ETT.tex:1331-1333 writes sing(E_alpha) for the singular line and reg(E_alpha) for its complement, an (Isom(E),E)-manifold. Read through DEC-25, sing(E_0) is the singular locus of the singular (G,X)-structure only if the (Isom(E),E)-structure does not extend across the line. That holds: the holonomy of a loop about the line is the parabolic isometry hol(2pi), which is not the identity (Causal.E0GX.source_inter_axis_eq_empty, reg_eq). ETT.tex:1331 asserts it (« its singular locus {r=0} is a lightlike line »), and l.1322–1324 give blanket sources, but without an argument or the precise reference l.1324 promises; one sentence would do.\", \"ETT.tex:1502, « connected »: nothing Section 3 derives for singular flat spacetimes uses it. Every field of SingularFlatAxioms holds at every Hausdorff, second countable E≥0-manifold with its natural causality, connected or not (Causal.SFAManifolds.singularFlatAxioms). The abstraction adds connectedness only (singularFlatSpacetime_iff), and no theorem of the library under SingularFlatSpacetime uses that field. The statements of Section 3.3 written for « a singular flat spacetime » therefore hold for every E≥0-manifold, as prop:K_calcul (l.1557) and prop:mesure_admissible (l.1726) are already stated. Section 4 states « connected » again where it wants it (l.1933). The definition may stay as it is.\"]\nsize = \"M\"",
+   "new": "paper_findings = [\"ETT.tex:1331-1333 writes sing(E_alpha) for the singular line and reg(E_alpha) for its complement, an (Isom(E),E)-manifold. Read through DEC-25, sing(E_0) is the singular locus of the singular (G,X)-structure only if the (Isom(E),E)-structure does not extend across the line. That holds: the holonomy of a loop about the line is the parabolic isometry hol(2pi), which is not the identity (Causal.E0GX.source_inter_axis_eq_empty, reg_eq). ETT.tex:1331 asserts it (« its singular locus {r=0} is a lightlike line »), and l.1322–1324 give blanket sources, but without an argument or the precise reference l.1324 promises; one sentence would do.\", \"ETT.tex:1502, « connected »: nothing Section 3 derives for singular flat spacetimes uses it. Every field of SingularFlatAxioms holds at every Hausdorff, second countable E≥0-manifold with its natural causality, connected or not (Causal.SFAManifolds.singularFlatAxioms). The abstraction adds connectedness only (singularFlatSpacetime_iff), and no theorem of the library under SingularFlatSpacetime uses that field. The statements of Section 3.3 written for « a singular flat spacetime » therefore hold for every E≥0-manifold, as prop:K_calcul (l.1557) and prop:mesure_admissible (l.1726) are already stated. Section 4 states « connected » again where it wants it (l.1933). The definition may stay as it is.\", \"ETT.tex:690-691 (rem:tarentin_exemples), a wording note: « a singular flat spacetime containing a Misner singularity » uses, before the definition of l.1500 and in a wider sense, words which there mean an E≥0-manifold, and those are tarentin (rem:sing_tarentin, stated one line above). « A singular 𝕄-manifold », as in l.1368, would avoid it.\"]"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "notes = \"Abstracted as SingularFlatSpacetime: SingularFlatAxioms (the causal facts the paper derives for E≥0-manifolds, each citing its line) plus connectedness; witnessed on the timelike line. (WP-11, audited) T-ett-port-e0-sfa (atlas-team, 2026-11-21), audit AUDIT-1 minor (a checklist row is a reading; the earlier witnesses also include every connected T2 second-countable flat manifold, sing = ∅; fixed at graduation): the first witness with sing₀ ≠ ∅, E₀ (Causal.E0.singularFlatAxioms, sing₀ = axis; Causal.E0.exists_singularFlatSpacetime_sing_zero_nonempty), a verbatim port of gx's BTZ causality (144 constants, elaborated types checked). It rests on the readings of E₀ (OQ-34, OQ-35) and on reading the definition as not requiring every model X_α. Also at E₀, unmarked: globallyHyperbolic, and the abstract lem:past_BTZ, cor:K_injectif, prop:K_densite_sing, cor:K_ordre, geroch_hypotheses_of_singularFlat. T-ett-e0-gx-structure (atlas-team, 2026-11-21), audit AUDIT-1 minor (two findings reworded, a redundant rigidity theorem dropped, the group reading added to the checklist; fixed at graduation): E₀ as a singular (Flat.isom 2, Minkowski 2)-manifold under DEC-25 (Causal/Port/E0GXStructure.lean, E0GX.singularGX): the sector atlas (isAEAtlas_sectorAtlas), holonomy hol(2π) parabolic (isParabolic_holLin_two_pi), single powers on overlap components, Reg = E₀ ∖ axis (reg_eq; no chart meets the axis, source_inter_axis_eq_empty), Sing = axis; the model-free lemma chartIso_of_mem_maximalAEAtlas_of_agreeOn and corollaries; hreg at κ = 0 (chartIso_of_mem_aeAtlas) and (b′) at regular sources. Roadmap (not the paper): the evidence of T-ett-e0-gx-structure, point (3), states as [r] a model-free lemma ('if every chart of an a.e. atlas A of Y is a ChartIso DY DX, G acts by strong morphisms and DY is absolutely minimal, then every chart of maximalAEAtlas A is a ChartIso'). It is false. Causal.AESupportCounterexample.counterexample, on C with the translations: DX = rightward horizontal segments, DY = the same segments avoiding 0, both absolutely minimal on every open set; the identity of C minus {0} is a chart isomorphism generating an a.e. atlas; the identity of C is in its maximal atlas but is not a chart isomorphism (-1 <= 1 in DX, not in DY). The true form needs the maximal atlas to have the generating support, or DY to agree with the model at the extra points. T-ett-ealpha-gx-structure plans to reuse this lemma. At alpha = 2pi the maximal atlas covers the line, so that target must use chartIso_of_mem_maximalAEAtlas_of_agreeOn and supply the agreement on the line. T-ett-maxatlas-hoist (master, 2026-11-21): the model-free section, the counterexample and the two restated gx lemmas are hoisted into Causal/MaximalAEAtlasIso.lean under their full names (the gx lemmas now Causal.isPreconnected_ball_diff_zero, Causal.isPortly_ne_zero; E0GX.* deprecated aliases). T-ett-singular-sfa (atlas-team, 2026-11-21), audit AUDIT-1 minor (a duplicated generic lemma disclosed, findings routed to notes, the empty-locus question recorded as a reading; fixed at graduation), Causal/Port/SFAManifolds.lean: the definition implies the library's abstraction. Setting: every Hausdorff, second countable E≥0-manifold (DEC-25: SingularGXStructure (Flat.isom 2) (Minkowski 2) M) and every absolutely minimal causality with an isomorphic chart at each point (IsoChartsCoverDEC25 over massAModelCausality). There C.SingularFlatAxioms (SFALocal.sing M) holds with no field left (singularFlatAxioms, one application of SFABTZ.singularFlatAxioms_iff_lines to SFALine.line and SFAMassiveLine.massive_line), mixed manifolds included. On a connected M it is a SingularFlatSpacetime, and only then (singularFlatSpacetime, singularFlatSpacetime_iff). The natural causality (OQ-18: IsAtlasCausalityDEC25 with MassACovered M) is one such causality (singularFlatAxioms_of_isAtlasCausalityDEC25, singularFlatSpacetime_of_isAtlasCausalityDEC25). It exists, and it is the only absolutely minimal causality with an isomorphic chart at each point (exists_singularFlatAxioms, exists_singularFlatSpacetime, through EModelsBPrime.massA_causalite_models). Sub-families: E₀-manifolds (singularFlatSpacetime_e0, A = {0}) and E_{>0}-manifolds (singularFlatSpacetime_of_massive, A = (0, ∞); a special case of singularFlatSpacetime). Witnesses with a singular point, each conclusion out of these theorems: E₀ (sing₀ = axis; nonvacuous_e0, nonvacuous_e0_natural, nonvacuous_e0Manifold) and E_π (sing_π = the line; nonvacuous_epi, nonvacuous_epi_massive; E_κ is connected, massive_connectedSpace). No witness has points of both kinds. Hypotheses: E^{1,2}_A-manifold with A = ℝ₊ → read (DEC-25: MassACovered, implied by the cover); a general A ⊆ ℝ₊ → not stated (special case A = ℝ₊, with A = {0} and A = (0, ∞)); connected → carried by the SingularFlatSpacetime forms only; Hausdorff, second countable → carried (RamcovGX.tex:474, DEC-25); the causality generated by the X_A-atlas → read (OQ-18), weakened in the main forms to any absolutely minimal causality with an isomorphic chart at each point; E₀ and Isom(E^{1,2}) → read (OQ-34, OQ-35; OQ-82). Empty singular locus: ETT is silent. gx's def:atlas (RamcovGX.tex:1905-1917, DEC-25) does not require every α ∈ A to occur (« an X_α-chart for some α ∈ A »). Its « X_A-atlas … covering M », read literally, forces sing(M) ≠ ∅ for M ≠ ∅; the library reads it as covering Sing(M) (MassACovered; GXSingularDEC25 checklist, ⚠ weakened). Every theorem here holds in either reading, and E₀ and E_π satisfy the literal one, so no OQ is opened. Roadmap (not the paper): the generic lemma preconnectedSpace_of_geodesicSpace duplicates staticCausality.preconnectedSpace_of_geodesic (Causal/Model/LemmaKModels.lean:87) for pseudometric spaces; it is a hoist candidate for Causal/Static.lean.\"",
+   "new": "notes = \"Abstracted as SingularFlatSpacetime: SingularFlatAxioms (the causal facts the paper derives for E≥0-manifolds, each citing its line) plus connectedness; witnessed on the timelike line. (WP-11, audited) T-ett-port-e0-sfa (atlas-team, 2026-11-21), audit AUDIT-1 minor (a checklist row is a reading; the earlier witnesses also include every connected T2 second-countable flat manifold, sing = ∅; fixed at graduation): the first witness with sing₀ ≠ ∅, E₀ (Causal.E0.singularFlatAxioms, sing₀ = axis; Causal.E0.exists_singularFlatSpacetime_sing_zero_nonempty), a verbatim port of gx's BTZ causality (144 constants, elaborated types checked). It rests on the readings of E₀ (OQ-34, OQ-35) and on reading the definition as not requiring every model X_α. Also at E₀, unmarked: globallyHyperbolic, and the abstract lem:past_BTZ, cor:K_injectif, prop:K_densite_sing, cor:K_ordre, geroch_hypotheses_of_singularFlat. T-ett-e0-gx-structure (atlas-team, 2026-11-21), audit AUDIT-1 minor (two findings reworded, a redundant rigidity theorem dropped, the group reading added to the checklist; fixed at graduation): E₀ as a singular (Flat.isom 2, Minkowski 2)-manifold under DEC-25 (Causal/Port/E0GXStructure.lean, E0GX.singularGX): the sector atlas (isAEAtlas_sectorAtlas), holonomy hol(2π) parabolic (isParabolic_holLin_two_pi), single powers on overlap components, Reg = E₀ ∖ axis (reg_eq; no chart meets the axis, source_inter_axis_eq_empty), Sing = axis; the model-free lemma chartIso_of_mem_maximalAEAtlas_of_agreeOn and corollaries; hreg at κ = 0 (chartIso_of_mem_aeAtlas) and (b′) at regular sources. Roadmap (not the paper): the evidence of T-ett-e0-gx-structure, point (3), states as [r] a model-free lemma ('if every chart of an a.e. atlas A of Y is a ChartIso DY DX, G acts by strong morphisms and DY is absolutely minimal, then every chart of maximalAEAtlas A is a ChartIso'). It is false. Causal.AESupportCounterexample.counterexample, on C with the translations: DX = rightward horizontal segments, DY = the same segments avoiding 0, both absolutely minimal on every open set; the identity of C minus {0} is a chart isomorphism generating an a.e. atlas; the identity of C is in its maximal atlas but is not a chart isomorphism (-1 <= 1 in DX, not in DY). The true form needs the maximal atlas to have the generating support, or DY to agree with the model at the extra points. T-ett-ealpha-gx-structure plans to reuse this lemma. At alpha = 2pi the maximal atlas covers the line, so that target must use chartIso_of_mem_maximalAEAtlas_of_agreeOn and supply the agreement on the line. T-ett-maxatlas-hoist (master, 2026-11-21): the model-free section, the counterexample and the two restated gx lemmas are hoisted into Causal/MaximalAEAtlasIso.lean under their full names (the gx lemmas now Causal.isPreconnected_ball_diff_zero, Causal.isPortly_ne_zero; E0GX.* deprecated aliases). T-ett-singular-sfa (atlas-team, 2026-11-21), audit AUDIT-1 minor (a duplicated generic lemma disclosed, findings routed to notes, the empty-locus question recorded as a reading; fixed at graduation), Causal/Port/SFAManifolds.lean: the definition implies the library's abstraction. Setting: every Hausdorff, second countable E≥0-manifold (DEC-25: SingularGXStructure (Flat.isom 2) (Minkowski 2) M) and every absolutely minimal causality with an isomorphic chart at each point (IsoChartsCoverDEC25 over massAModelCausality). There C.SingularFlatAxioms (SFALocal.sing M) holds with no field left (singularFlatAxioms, one application of SFABTZ.singularFlatAxioms_iff_lines to SFALine.line and SFAMassiveLine.massive_line), mixed manifolds included. On a connected M it is a SingularFlatSpacetime, and only then (singularFlatSpacetime, singularFlatSpacetime_iff). The natural causality (OQ-18: IsAtlasCausalityDEC25 with MassACovered M) is one such causality (singularFlatAxioms_of_isAtlasCausalityDEC25, singularFlatSpacetime_of_isAtlasCausalityDEC25). It exists, and it is the only absolutely minimal causality with an isomorphic chart at each point (exists_singularFlatAxioms, exists_singularFlatSpacetime, through EModelsBPrime.massA_causalite_models). Sub-families: E₀-manifolds (singularFlatSpacetime_e0, A = {0}) and E_{>0}-manifolds (singularFlatSpacetime_of_massive, A = (0, ∞); a special case of singularFlatSpacetime). Witnesses with a singular point, each conclusion out of these theorems: E₀ (sing₀ = axis; nonvacuous_e0, nonvacuous_e0_natural, nonvacuous_e0Manifold) and E_π (sing_π = the line; nonvacuous_epi, nonvacuous_epi_massive; E_κ is connected, massive_connectedSpace). No witness has points of both kinds. Hypotheses: E^{1,2}_A-manifold with A = ℝ₊ → read (DEC-25: MassACovered, implied by the cover); a general A ⊆ ℝ₊ → not stated there (below); connected → carried by the SingularFlatSpacetime forms only; Hausdorff, second countable → carried (RamcovGX.tex:474, DEC-25); the causality generated by the X_A-atlas → read (OQ-18), weakened in the main forms to any absolutely minimal causality with an isomorphic chart at each point; E₀ and Isom(E^{1,2}) → read (OQ-34, OQ-35; OQ-82). Empty singular locus, settled by the source: brunswic2021cauchy (BTZ_1.tex:273) defines an E_A-manifold, A ⊂ ℝ₊, by « every p ∈ sing(M) has type in A », and uses A∖{0} for A = {0} (l.1078-1086); so no type need occur, M may have no singular point, and A may be empty. gx's « X_A-atlas … covering M » (RamcovGX.tex:1905-1917) is read as covering Sing(M), as in the rest of the library. Roadmap (not the paper): the generic lemma preconnectedSpace_of_geodesicSpace duplicates staticCausality.preconnectedSpace_of_geodesic (Causal/Model/LemmaKModels.lean:87) for pseudometric spaces; it is a hoist candidate for Causal/Static.lean. T-loc-singular-spacetime-general (2026-12-23), audit AUDIT-1: the definition for every A (SingularGeneral.IsMassSpacetime), the causality clause literal (atlasCausality, Causality.generated on the charts) and proved to be the natural causality (isMassSpacetime_iff), which exists and is unique (existsUnique_isMassSpacetime); A = ℝ₊ is the library's notion (isMassSpacetime_Ici_iff). The readings are ruled: DEC-25, DEC-150, DEC-151, DEC-152, DEC-167. Marked in Causal/Remarks/SingularGeneral.lean.\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"rem:singular_flat_spacetime_therefore\"\nextra_lean_files = [\"Causal/SingularGeroch.lean\", \"Causal/Static.lean\", \"Causal/Port/MeasuresE0.lean\", \"Causal/Remarks/MeasuresManifolds.lean\", \"Causal/MeasureTransfer.lean\", \"Causal/Port/SFAManifolds.lean\", \"Causal/Remarks/SingularSmooth.lean\"]\ndecls = [\"Causal.SingularSmooth.singular_flat_spacetime_therefore\", \"Causal.Causality.SingularFlatAxioms.geroch_hypotheses\", \"Causal.Causality.SingularFlatAxioms.geroch_hypotheses_of_singularFlat\", \"Causal.Causality.SingularFlatAxioms.Jplus_ne_singleton\", \"Causal.Causality.SingularFlatAxioms.Jminus_ne_singleton\", \"Causal.Causality.SingularFlatAxioms.not_open_subset_singleton\", \"Causal.timelikeLine_geroch_hypotheses\", \"Causal.E0.geroch_hypotheses\", \"Causal.MeasuresManifolds.massA_geroch_hypotheses\", \"Causal.MeasuresManifolds.e0Manifold_geroch_hypotheses\", \"Causal.MeasuresManifolds.massA_modelMeasures\", \"Causal.MeasuresManifolds.e0Manifold_modelMeasures\", \"Causal.MeasuresManifolds.e0_nonvacuous\", \"Causal.MeasuresManifolds.e0Manifold_nonvacuous\", \"Causal.SFAManifolds.geroch_hypotheses\", \"Causal.SFAManifolds.geroch_hypotheses_of_isAtlasCausalityDEC25\", \"Causal.MeasuresManifolds.e0Manifold_geroch_hypotheses_natural\", \"Causal.SFAManifolds.nonvacuous_e0_geroch\", \"Causal.SFAManifolds.nonvacuous_epi_geroch\", \"Causal.SFAManifolds.nonvacuous_e0Manifold\"]\n",
+   "new": "[[row]]\nlabel = \"rem:singular_flat_spacetime_therefore\"\nextra_lean_files = [\"Causal/SingularGeroch.lean\", \"Causal/Static.lean\", \"Causal/Port/MeasuresE0.lean\", \"Causal/Remarks/MeasuresManifolds.lean\", \"Causal/MeasureTransfer.lean\", \"Causal/Port/SFAManifolds.lean\", \"Causal/Remarks/SingularSmooth.lean\", \"Causal/Remarks/SingularGeneral.lean\"]\ndecls = [\"Causal.SingularSmooth.singular_flat_spacetime_therefore\", \"Causal.Causality.SingularFlatAxioms.geroch_hypotheses\", \"Causal.Causality.SingularFlatAxioms.geroch_hypotheses_of_singularFlat\", \"Causal.Causality.SingularFlatAxioms.Jplus_ne_singleton\", \"Causal.Causality.SingularFlatAxioms.Jminus_ne_singleton\", \"Causal.Causality.SingularFlatAxioms.not_open_subset_singleton\", \"Causal.timelikeLine_geroch_hypotheses\", \"Causal.E0.geroch_hypotheses\", \"Causal.MeasuresManifolds.massA_geroch_hypotheses\", \"Causal.MeasuresManifolds.e0Manifold_geroch_hypotheses\", \"Causal.MeasuresManifolds.massA_modelMeasures\", \"Causal.MeasuresManifolds.e0Manifold_modelMeasures\", \"Causal.MeasuresManifolds.e0_nonvacuous\", \"Causal.MeasuresManifolds.e0Manifold_nonvacuous\", \"Causal.SFAManifolds.geroch_hypotheses\", \"Causal.SFAManifolds.geroch_hypotheses_of_isAtlasCausalityDEC25\", \"Causal.MeasuresManifolds.e0Manifold_geroch_hypotheses_natural\", \"Causal.SFAManifolds.nonvacuous_e0_geroch\", \"Causal.SFAManifolds.nonvacuous_epi_geroch\", \"Causal.SFAManifolds.nonvacuous_e0Manifold\", \"Causal.SingularGeneral.timeCylinder_not_isCausal\"]\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "E^{1,2} modulo a timelike translation is the same example if an empty singular locus is allowed.",
+   "new": "E^{1,2} modulo a timelike translation is a simpler example, now in Lean: it is a singular flat spacetime, the definition allowing an empty singular locus (BTZ_1.tex:273), and it is neither causal nor strongly causal (Causal.SingularGeneral.timeCylinder_not_isCausal)."
+  }
+ ],
+ "restatements": [
+  {
+   "label": "def:singular_spacetime",
+   "action": "stays dismissed",
+   "why": "holds as printed"
+  },
+  {
+   "label": "rem:singular_flat_spacetime_therefore",
+   "action": "stays; at its redraft, name a refutation",
+   "why": "its refutation is a note by hand; Causal.SingularGeneral.timeCylinder_not_isCausal is now a Lean one: a singular flat spacetime which is not strongly causal, hence not locally causally convex as theo:geroch asks"
+  }
+ ],
+ "oq": null,
+ "order": "edits; moves; new_files; graduation; ett_curation with ledger_curate. Paths are those before the move. kb 0385 goes after the 0383 line of the index.",
+ "simulation": "On a copy: ledger_curate applies, ledger check and restate check pass; exactly one row changes, def:singular_spacetime, to closed: 93 closed, 39 partial, 5 none.",
+ "not_run": "lake build, the axiom sweep, the kb check."
+}

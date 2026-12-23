@@ -341,6 +341,7 @@ import Causal.Remarks.SingularRowsSplitting
 import Causal.Remarks.SingularRowsDiamondPast
 import Causal.Remarks.SingularRowsCauchyExt
 import Causal.Remarks.SingularRowsSecondCountable
+import Causal.Remarks.SingularGeneral
 import Causal.Model.LemmaKModels
 import Causal.CauchySeparation
 import Causal.TimelikeHomotopy
