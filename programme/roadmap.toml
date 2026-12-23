@@ -3605,13 +3605,14 @@ kind = "localisation"
 model = "smooth-lorentz"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 5
 depends = ["T-lor-exp-local-diffeo"]
 evidence = "2026-12-23: part (iii) of T-lor-exp-convex, first half (O'Neill Ch. 5, Prop. 7). No positivity of the metric is used: the convexity function is the Euclidean one of a normal chart. 2026-12-23 (planning run after the wave of 6): the route in a chart. For x₀ and a small ball B(x₀, r) of the chart, (x, v) ↦ (x, exp_e(x, v)) is a diffeomorphism onto a neighbourhood of (x₀, x₀) (T-lor-exp-local-diffeo), so two points of the ball are joined by one short geodesic. It stays in the ball because t ↦ ‖c(t) − x₀‖² (a Euclidean norm of the chart) has positive second derivative along the spray for r small, Γ being bounded; a C² metric is enough. « Exactly one inside » must be read with care: the uniqueness is among the geodesics that stay in the neighbourhood, by the size of their initial vector. To be moved to ready by the master when T-lor-exp-local-diffeo is done. 2026-12-23 (audit of T-lor-exp-local-diffeo): Lorentz.Metric.exists_uniform_normal_ball is enough to start. Missing: a Euclidean norm on E, a bound on Γ near x₀ (contDiffOn_christoffelIn), strict convexity of |c − x₀|² along geodesics in W, the maximum principle keeping short geodesics in the ball. Choose W first, where the bound holds. That a geodesic of B(x₀, δ) over [0, 1] has initial velocity w(x, y) follows from its conclusions (sketch in campaign/T-lor-exp-local-diffeo/AUDIT-1.json). 2026-12-23 (planning run after wave 4): ready; T-lor-exp-local-diffeo is done (af1a2fb5). The title fixes the regularity (C² metric, C³ manifold) and the form of « exactly one inside »: by the auditor's scratch lemma, from the conclusions of Lorentz.Metric.exists_uniform_normal_ball a geodesic that stays in B(x₀, δ) over [0, 1] has initial velocity w(x, y), so uniqueness holds among all geodesics that stay in V; about 35 lines, to be added to Lorentz/Exp/Chart.lean or here. Order: choose W where the bound on Γ holds, then δ, then the Euclidean ball V. State the result on M through one chart, with the set V open in M, for the consumers T-lor-exp-convex and T-loc-vacuum-rigid-germ, and keep the chart form too. Instance: conformalMinkowski (Lorentz/Exp/Examples.lean), whose exponential map is explicit."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 2026-12-23)"
+commit = "0996c0b3"
 
 [[target]]
 id = "T-lor-exp-convex"
@@ -3685,13 +3686,14 @@ kind = "localisation"
 model = "smooth-lorentz"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 5
 depends = ["T-lor-exp-local-diffeo"]
 evidence = "Split off from T-lor-exp-convex (planning run of 2026-12-23), so that it can share a wave with T-lor-convex-nbhds, on which it does not depend. Sources: O'Neill Ch. 5, Lemma 1; used in Sbierski 1309.7591 Thm 3.6's proof (Maximal_GHD2.tex:662–702) and in ERS 1802.03020 Thm 4.64 Step 3 (ghd_02_19.tex:889). Proof in a chart, on γ(t, s) = exp_e(x, t(v + s w)): d/dt g(∂_tγ, ∂_sγ) = ½ d/ds g(∂_tγ, ∂_tγ) by the Koszul identity (Lorentz.Metric.christoffelIn_koszul) and the symmetry of the mixed derivatives, and g(∂_tγ, ∂_tγ) is constant in t (Lorentz.Metric.IsGeodesicOn.val_velocityOn_eq). ∂_tγ is the velocity component of the flow, C¹ in s for a C² metric, so the mixed derivative exists; the closer states the regularity used. A curved instance, conformalMinkowski (Lorentz/Geodesic/Conformal.lean), shows that the statement is not about Γ = 0. The master moves it to ready when T-lor-exp-local-diffeo is done. 2026-12-23 (planning run after wave 4): ready; T-lor-exp-local-diffeo is done (af1a2fb5). For a C² metric expIn is C¹ (contDiffOn_expIn with m = 1), and ∂_tγ is a component of the C¹ flow, so the mixed derivative exists though exp is not assumed C². State it in a chart on expDomainIn, for every v there, not only near 0, if the proof gives it; then on M with Metric.expAt. The second half is the derivative of a scalar function: no gradient operator is needed, d(q)(u) = 2 g(P, u) with P the radial field is enough. It shares a wave with T-lor-convex-nbhds and does not depend on it."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 6)"
+commit = "0996c0b3"
 
 [[target]]
 id = "T-loc-ealpha-plain"
@@ -3752,13 +3754,14 @@ kind = "localisation"
 model = "C0"
 provides = ["globally_hyperbolic", "strongly_causal", "time_function", "curves_extend", "strongly_tarentin_future"]
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 5
 depends = ["T-loc-c0-metric-causality", "T-lad-singular-past-hypotheses"]
 evidence = "Split off from T-loc-smooth-causal-ladder (planning run of 2026-12-23): the part that needs neither push-up nor geodesics. Sbierski 1309.7591 Def 2.1 (Maximal_GHD2.tex:360), binder papers/sbierski-mghd. Most of it is lean-causal applied to τ.causality: tarentin (Lorentz.TimeOrientation.causality_tarentin) with Causal.Causality.GloballyHyperbolic.stronglyCausal (Causal/GlobalHyperbolicity.lean:217), .isClosed_le, .hasTimeFunction (Causal/LevinTimeFunction.lean:535), curvesExtend_of_t1_secondCountable. The edge hypotheses with S = ∅: strongly_tarentin_past_off from causality_Zminus, and chronal_past_empty_on, k_past_on, k_past_dense_on, which are vacuous; strongly_tarentin_future from causality_chronalNeighbours by the ladder's edge. To report, not to decide: Def 2.1 also asks a Cauchy surface. Sbierski's counts inextendible piecewise smooth causal curves, ETT's IsCauchySurface the inextensible ETT ones (DEC-14), which are more. The implication ETT ⇒ Sbierski is expected easy; the converse is the comparison of the two classes of curves, as in OQ-114 for papers/sbierski-schwarzschild. For a metric that is not smooth, ≤ is the relation of piecewise C¹ curves (OQ-180), and compact diamonds are asked of that relation. Instance: Minkowski, whose diamonds are compact once T-lor-minkowski-comparison is done; before it, an instance by hand on ℝ × ℝ, or none, and the closer says so. 2026-12-23 (planning run after wave 4): unchanged, ready. O'Neill's global hyperbolicity (strongly causal, compact J⁺(p) ∩ J⁻(q)) is the form Sbierski and ERS cite; with this target it gives ETT's, which is all that the rows need, since both papers define a development as globally hyperbolic and having a Cauchy surface (Maximal_GHD2.tex:361, ghd_02_19.tex:814). « A Cauchy surface gives global hyperbolicity » is not asked. With it the smooth-vacuum entries of mghddef:globally_hyperbolic_development_ghd, mghdlem:IsoDiffeo, mghdlem:SpacelikePoint and mghdlem:FuturePoint have every listed property in Lean, so the edge hypotheses with S = ∅ are to be stated as theorems on τ.causality, by name."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 6)"
+commit = "0996c0b3"
 
 [[target]]
 id = "T-loc-e0-has-chronal-neighbour"
