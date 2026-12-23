@@ -1,0 +1,103 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-leaf-not-trapped",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSLeafNotTrapped.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "tex_lines": [
+    2041,
+    2053
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GXScaffold.LeafNotTrapped.hasCCC_of_isCompact_stable_future",
+    "GXScaffold.LeafNotTrapped.hasCCC_of_isCompact_stable_past",
+    "GXScaffold.LeafNotTrapped.closure_halfLeaf_meets",
+    "GXScaffold.LeafNotTrapped.closure_future_meets_of_isCompact",
+    "GXScaffold.LeafNotTrapped.closure_past_meets_of_isCompact",
+    "GXScaffold.LeafNotTrapped.exists_ccc_subset_of_stable_future",
+    "GXScaffold.LeafNotTrapped.exists_ccc_subset_of_stable_past",
+    "GXScaffold.LeafNotTrapped.closure_halfLeaf_meets_of_region",
+    "GXScaffold.LeafNotTrapped.compact_stable_one_instance",
+    "GXScaffold.LeafNotTrapped.compact_stable_neg_one_instance",
+    "GXScaffold.LeafNotTrapped.hasCCC_one_instance",
+    "GXScaffold.LeafNotTrapped.closure_halfLeaf_meets_hs2",
+    "GXScaffold.LeafNotTrapped.closure_halfLeaf_meets_hs2_instance",
+    "GXScaffold.LeafNotTrapped.closure_halfLeaf_meets_of_region_hs2_instance",
+    "GXScaffold.LeafNotTrapped.hypotheses_needed_hs2"
+   ],
+   "hypotheses": [
+    {
+     "paper": "roadmap: M Hausdorff",
+     "here": "weakened",
+     "note": "not assumed anywhere; the minimal set is taken among subsets closed in K"
+    },
+    {
+     "paper": "roadmap: ε² = 1; K compact, non-empty, in A.regDeSitter, stable under A.IsoFutLeafRel ε (or its reverse)",
+     "here": "carried",
+     "note": "two theorems, future and past"
+    },
+    {
+     "paper": "roadmap corollary: M compact",
+     "here": "carried",
+     "note": "closure_halfLeaf_meets; weakened to compactness of the closure of the half-leaf in closure_{future,past}_meets_of_isCompact"
+    },
+    {
+     "paper": "roadmap corollary: ¬ A.HasCCC",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "l.2044: 'T contains no CCC'",
+     "here": "carried",
+     "note": "closure_halfLeaf_meets_of_region: no CCC contained in the region T of x; M compact and locally connected (a closed surface is)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2044 cites Poincaré-Bendixson. For the step 'a half-leaf does not stay in a compact set of regular de Sitter points when there is no CCC' the theorem is not needed: the time order on the leaves of the other isotropic foliation closes a return into a CCC. This is a different argument from the paper's, not an error in the paper; the rest of bbscor:Lclosed is not addressed.",
+    "Omission at l.2042-2043: in the definition of the limit sets, (t_n) is 'a decreasing (respectively an increasing) sequence of real numbers'; that it tends to -∞ (respectively +∞) is not said. Read literally, a convergent sequence is allowed, every point of L is then a limit point and no limit set is empty. The intended meaning is clear. Not formalized; no Lean statement depends on it."
+   ],
+   "questions": [
+    "The half-leaves are those of the regular part (IsoFutLeafRel). The paper extends the foliations to the space-like singularities of degree 2 (l.2027-2028); a leaf through such a point is not treated, and the singular point found may be such a point."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "GXScaffold.LeafNotTrapped.exists_recurrent",
+  "GXScaffold.LeafNotTrapped.exists_loop",
+  "GXScaffold.LeafNotTrapped.continuous_isoCurve_uncurry",
+  "GXScaffold.LeafNotTrapped.continuous_isoParam_uncurry",
+  "GXScaffold.LeafNotTrapped.exists_meet",
+  "GXScaffold.LeafNotTrapped.isoFutArc_of_isoCurve",
+  "GXScaffold.LeafNotTrapped.flow_near",
+  "GXScaffold.LeafNotTrapped.mem_closure_of_isoFutLeafRel",
+  "GXScaffold.LeafNotTrapped.mem_closure_of_isoFutLeafRel_past",
+  "GXScaffold.LeafNotTrapped.exists_flowBox",
+  "GXScaffold.LeafNotTrapped.mem_regDeSitter_of_isIso",
+  "GXScaffold.LeafNotTrapped.connectedComponentIn_eq_of_isoFutLeafRel",
+  "GXScaffold.LeafNotTrapped.closure_subset_dsRegion",
+  "GXScaffold.LeafNotTrapped.antipodal",
+  "GXScaffold.LeafNotTrapped.isoFutLeafRel_antipodal_iff",
+  "GXScaffold.LeafNotTrapped.regDeSitter_antipodal",
+  "GXScaffold.LeafNotTrapped.closure_subset_regDeSitter",
+  "GXScaffold.LeafNotTrapped.mem_regDeSitter_of_isClosedCausalCurve"
+ ],
+ "kb_proposals": [
+  "Recurrence without Poincaré-Bendixson: exists_recurrent gives, for a transitive relation on a compact stable set whose stable sets have stable closures, a point z in the closure of the future of every point of its future; no separation axiom.",
+  "To get an ε = -1 example from an ε = 1 one on a singular HS-surface, use antipodal A (charts followed by σ ↦ -σ): it exchanges ε and -ε and reverses the leaf order (isoFutLeafRel_antipodal_iff).",
+  "To localise a CCC in an open U, apply the theorem to A.restrictTo U and push the curve back with PosposSurvival.isClosedCausalCurve_comp_of_isIso."
+ ],
+ "notes": "No label is marked. The route of N63 § 4 was checked and holds: (1) the minimal set exists by Zorn among the stable subsets closed in K, and closures of stable sets are stable (flow_near); (2) z' ≠ z since the leaf curve is injective, and the return y ≠ z' since N avoids z'; (3) with q the future parameter on the (-ε)-arc through z' (q z' = 0): q(w) = 0 gives z' → y → z', q(w) < 0 gives z' → w → z', q(w) > 0 gives a second return w2 with q(w2) < q(w) and w → w2 → w; for the past all orders are reversed; (4) the two points of the loop are distinct in each case and hasCCC_of_futPathRel gives the library's HasCCC. Only recurrence at one point z is needed, not minimality of the closure of every half-leaf. Beyond the target: the CCC lies in any given open neighbourhood of K, hence the corollary with l.2044's own hypothesis on T. lake build GXScaffold.BBS.HSLeafNotTrapped: success, rebuilt only this module. #print axioms on every theorem and def of the file: [propext, Classical.choice, Quot.sound], no other. CHANGES after AUDIT-1: compact_stable_neg_one_instance states that K is a compact 1-leaf of Surf one_pos 1; hypotheses_needed_hs2 states univ ⊄ regDeSitter, regDeSitter not compact, and also univ non-empty and stability to the past; module docstring: 'reflexive on K' for exists_recurrent, the descriptions of these two instances, SCOPE (a) (uniqueness, type and sign of the limit point; closure in Σ) and (b) (the point found may be space-like of degree 2); finding on l.2042-2043 added. No other statement changed."
+}

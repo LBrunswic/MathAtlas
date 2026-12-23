@@ -1045,3 +1045,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1040](entries/1040-all-of-s-near-x-lies-in-one-component-of.md) | pattern | « All of S near x lies in one component of S » is OneGerm S x |
 | [1041](entries/1041-to-fill-an-end-of-y-show-it-is-the-germ.md) | pattern | To fill an end of Y × ℝ show it is the germ of U at x (IsGermEnd) |
 | [1042](entries/1042-count-the-regions-of-an-hs-surface-with.md) | pattern | Count the regions of an HS-surface with a family closed under sides |
+| [1043](entries/1043-recurrence-without-poincar-bendixson-lea.md) | pattern | Recurrence without Poincaré–Bendixson: LeafNotTrapped.exists_recurrent |
+| [1044](entries/1044-get-an-1-example-from-an-1-one-with-the.md) | pattern | Get an ε = −1 example from an ε = 1 one with the antipodal structure |
+| [1045](entries/1045-localise-a-ccc-in-an-open-u-by-applying.md) | pattern | Localise a CCC in an open U by applying the theorem to A.restrictTo U |

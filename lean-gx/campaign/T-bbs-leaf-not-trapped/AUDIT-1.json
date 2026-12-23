@@ -1,0 +1,104 @@
+{
+ "target": "T-bbs-leaf-not-trapped",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial: right. The file proves one step towards the corollary and says so; no declaration is presented as the corollary."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true on the file: exit 0, no output. #print axioms on all 41 theorems and defs of the file: propext, Classical.choice, Quot.sound only. No lake build was run, as dispatched; an olean is present. A scratch copy with the namespace changed from GXScaffold to GX also typechecks with -DwarningAsError=true, and a grep of the 41 names finds none declared in strict GX."
+ },
+ "checks": {
+  "a_theorem": "M is any topological space: no Hausdorff, compactness, connectedness or surface hypothesis. HasCCC is GX.SingularHSStructure.HasCCC (HSCausal.lean l.240-244): continuous, locally future causal in charts, period 1, not constant; through hasCCC_of_futPathRel with two distinct points. ε² = 1 over ℝ is ε = ±1. K a single regular point: never stable without a CCC (checked in Lean as a consequence). K with empty interior is the instance (a compact leaf). Chart boundaries: each arc step lies in one chart, and the flow box is taken in one chart at z. Non-Hausdorff M: the minimal set is taken among subsets closed in K, and the finite intersection property is applied to closures, so compact sets need not be closed. The library's curve avoids the singular set, so ¬ HasCCC is implied by the paper's « no CCC ».",
+  "b_open_set": "exists_ccc_subset_of_stable_{future,past}: CCC of A with range in any open U ⊇ K, by restriction to U. As claimed; no claim that it lies in K.",
+  "c_corollary": "photonPart ∪ sing is exactly the complement of the regular hyperbolic and regular de Sitter points, and is disjoint from regDeSitter (checked), so the conclusion is not trivially met. Region form: T is a component of dsPart, the hypothesis is « no CCC with range in T », weaker than causality of Σ. In § 5 Σ is a closed connected surface (l.1862), so CompactSpace and LocallyConnectedSpace are harmless.",
+  "d_missing_for_the_label": [
+   "existence is given for one point of the closure; that it is the only limit point (convergence of the half-leaf) is not",
+   "the type of the point: BTZ-like if in T; otherwise a point of a circle of photons or an extreme BTZ-like singularity (l.2049-2052). As proved it may also be a space-like singularity of degree 2 or another light-like singularity",
+   "the sign: past for the α-limit set, future for the ω-limit set",
+   "the leaves of the extended foliations, continued through space-like singularities of degree 2 (l.2027-2028); IsoFutLeafRel stops there",
+   "the closure is that of the half-leaf in Σ, while the paper's limit sets are sets of points of T (l.2042); the link between the two is not stated",
+   "« a closed line joining the two boundary components of T » (l.2072-2073) is in the proof of bbsprop:hyphyp, not in the label; it needs all of the above and the shape of T"
+  ],
+  "d_scope_honest": "Yes: SCOPE (a) says that neither convergence nor the type nor the sign is proved, (b) that leaves through space-like points of degree 2 are not treated and that the point found may be that one.",
+  "e_antipodal": "Legitimate: −1 commutes with SO₀(1,2), so the changes of chart are unchanged; same singular set, same regular de Sitter part. σ ↦ −σ reverses the time order of dS² and exchanges the two foliations (isoFutLeafRel_antipodal_iff), and HasCCC of the new structure is read in the new charts. It is another HS-structure on the same space, so the ε = −1 instance is real, though it is the mirror of the ε = 1 one and not a (−1)-leaf of the surgered surface.",
+  "f_hypotheses_needed_hs2": "True. HS² has no CCC; univ is compact and trivially stable; dS² is non-empty and stable to the future. The two facts it leaves unstated (univ ⊄ regDeSitter, regDeSitter not compact) follow from it and the theorem; checked in scratch.",
+  "g_finding": "« Poincaré-Bendixson is not needed for this step » is correct and is not presented as an error of the paper. The paper's use is of the usual kind: T is planar by bbscor:de_sitter_region_homeomorphic (l.2036), itself resting on Poincaré-Hopf. Remark, not proved and not to be sent as an error: T is not compact, and l.2044 does not say why a non-empty limit set in T cannot consist of leaves that leave T at both ends; the behaviour of leaves near the photons would have to be used."
+ },
+ "observations": [
+  "The corollary's only instance is HS²: no singular point and no CCC anywhere. So neither the « singular point » alternative nor a surface with a CCC outside T is exhibited. The hypotheses are met; nothing false is claimed.",
+  "Extra declarations closure_subset_regDeSitter, mem_regDeSitter_of_isClosedCausalCurve and others are not listed in REPORT.json; harmless."
+ ],
+ "scope": "Under lean-gx, papers, roadmap and registers, git status shows only this target's file and campaign directory and those of T-bbs-annulus-fill and T-bbs-region-graph. Nothing else is attributable to this closer.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafNotTrapped.lean:47-48 and :868-869",
+   "what": "Both docstrings say that the ε = −1 instance is « the same set » as the ε = 1 one. compact_stable_neg_one_instance states only that some K exists; the identity with the compact leaf is in the proof, not in the statement.",
+   "fix": "Add to the statement the conjunct ∃ x, (Surf one_pos 1).isoFolLeaf 1 x = K (available from compact_stable_one_instance), or replace « the same set » by « a compact set »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafNotTrapped.lean:51-52 and :944-946",
+   "what": "The docstrings say that hypotheses_needed_hs2 shows that neither hypothesis can be dropped. The statement does not contain that univ ⊄ regDeSitter nor that regDeSitter is not compact, and treats stability to the future only.",
+   "fix": "Say « with the theorem, it follows that … (future form) », or add the two conjuncts; each is three lines from hasCCC_of_isCompact_stable_future."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafNotTrapped.lean:36-37",
+   "what": "« for any transitive relation whose stable sets have stable closures »: exists_recurrent also assumes the relation reflexive on K.",
+   "fix": "« for any transitive relation, reflexive on K, whose stable sets have stable closures »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-leaf-not-trapped/REPORT.json labels[0].findings; papers/bbs/legacy/labeled/colI_v1.tex:2042-2043",
+   "what": "An omission in the paper is not reported. The limit sets are defined with (t_n) any decreasing (increasing) sequence of reals; that t_n → −∞ (+∞) is not said. Read literally, a convergent sequence makes every point of L a limit point, so no limit set is empty and bbscor:Lclosed fails. The intended definition is clear; no Lean statement depends on it.",
+   "fix": "Report it as an omission: l.2043 should read « where (t_n) is a decreasing (respectively an increasing) sequence of real numbers tending to −∞ (respectively +∞) »."
+  }
+ ],
+ "master_text": {
+  "sentences": [
+   {
+    "text": "on a compact singular HS-surface … contains a photon or a singular point",
+    "verdict": "true",
+    "notes": "« either foliation » is ε = ±1. The Lean needs less: no surface hypothesis."
+   },
+   {
+    "text": "closure_halfLeaf_meets_of_region under l.2044's hypothesis on T",
+    "verdict": "true",
+    "notes": "also assumes M locally connected, automatic on a surface"
+   },
+   {
+    "text": "(GX/BBS/HSLeafNotTrapped.lean)",
+    "verdict": "true only after graduation",
+    "notes": "the file is in scaffold/GXScaffold/BBS now"
+   },
+   {
+    "text": "The proof uses causality and not the Poincaré–Bendixson theorem cited at l.2044",
+    "verdict": "ambiguous",
+    "notes": "« the proof » can be read as the proof of the corollary; say of which statements"
+   },
+   {
+    "text": "The corollary is not proved: that a half-leaf has one limit point, and which, is open",
+    "verdict": "incomplete",
+    "notes": "existence of one point in the closure is proved, uniqueness is not; the type, the sign and the leaves through space-like points of degree 2 are missing too; « open » suggests an open problem"
+   }
+  ],
+  "corrected_note": "T-bbs-leaf-not-trapped (2026-12-23), partial: on a compact singular HS-surface without closed causal curve, for either isotropic foliation, the closure of the future and of the past half-leaf of every regular de Sitter point contains a photon or a singular point (closure_halfLeaf_meets); the same for a point of a de Sitter region T when only T is assumed to contain no closed causal curve, as at l.2044 (closure_halfLeaf_meets_of_region) (GX/BBS/HSLeafNotTrapped.lean). The half-leaves are those of the regular part: they stop at the singular points, and the singular point found may be a space-like one of degree 2, through which the paper continues the leaf (l.2027–2028). The proof of these two statements uses causality and not the Poincaré–Bendixson theorem cited at l.2044. The corollary itself is not proved: that a half-leaf has only one limit point, that this point is a BTZ-like singularity, a photon on a circle or an extreme BTZ-like singularity, and that it is of the sign stated, are not in Lean.",
+  "blocked_on": {
+   "present": "wave W4 not built",
+   "verdict": "becomes wrong once this file graduates",
+   "corrected": "the ends of the half-leaves: T-bbs-leaf-ends-regular where the closure of T has no singular point; then the light-like points of degree 2, the BTZ-like and extreme BTZ-like points, and the passage of a leaf through a space-like point of degree 2 (N63 § 4), no target yet"
+  },
+  "other_fields": "nl_status_override and nl_reason describe the printed argument and stay right. The triage note is dated and stays. Add lean_proved_override = \"partial\", extra_lean_files and decls as on bbsprop:hyphyp. DEC-215 is not contradicted: it says what may be cited.",
+  "paper_finding_to_add": "l.2042–2043: the sequence (t_n) in the definition of the α- and ω-limit sets must tend to −∞, respectively +∞. As printed a convergent sequence is allowed, every point of L is then a limit point, and no limit set is empty. An omission; not formalized."
+ }
+}
