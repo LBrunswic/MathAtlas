@@ -122,6 +122,15 @@ Two developments are two metrics, on two open sets of one `M`, that agree on an 
 `M` (`ambientCausality_le_of_cones`), or after restriction to `U₁ ∩ U₂` (`restrictOfLE`). On the closure of `V` only the
 metrics are compared, not their relations: a causal curve in `∂V` is causal for the second metric because it is a null
 geodesic, hence C¹. The time orientations are not a hypothesis when `S` is connected: they agree up to reversing one.
+`Quasilinear.SameOrientationAt`, a common future timelike vector at a point, is a criterion for `SameFutureOn`
+(`sameFutureOn_of_sameOrientationAt`).
+
+The equation (4.61) is `Quasilinear.IsSolution g F U u` (`Lorentz/QuasilinearEquation/`): `u` smooth on `U`, `g(u, du)` Lorentzian there,
+`formTrace (g(u, du)) (D²u) = F(u, du)`. **`g` has the covariant components `g_{μν}`**, the inverse is taken in the equation; `V` has finite
+dimension wherever the equation is used. `g` and `F` carry no regularity in the definition: a theorem asks it. Data are `WaveData g K Sig`, an
+embedded hypersurface with `f₀`, `α₀`; `D.Solves F` is the `sol` of the theorems, and it is local. A GHD is `D.IsGHD F U u`, for any `g`: some time
+orientation, globally hyperbolic, `S` met in exactly one point by every inextendible timelike curve. For a subluminal `g` the orientation can be
+taken to increasing `x⁰`, and `waveCausality hsub u` is the causality of `g(u, du)` for every function `u`, the `cau` of the theorems.
 
 ## 6. Geodesics and the exponential map
 
@@ -156,6 +165,9 @@ the source, and the module that uses it says so in its SCOPE. Local well-posedne
 (`Lorentz/VacuumRestart/`) as `LocalUniqueness E K P`, on a class `P` of metrics: two metrics of the class with the same
 first jet along a spacelike hypersurface, through a diffeomorphism, are isometric near each of its points. It is a theorem for the flat
 metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.
+
+For (4.61) the cited fact is `Quasilinear.UniqueNear g F`, for the equation at hand, or `Quasilinear.SmoothUniqueNear V`, the same for all
+smooth `g` and `F`. A theorem takes the first, which is weaker; for `F` only continuous it can be false (`not_uniqueNear_sqrt`).
 
 A class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has
 `LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8

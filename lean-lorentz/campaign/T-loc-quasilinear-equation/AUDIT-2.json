@@ -1,0 +1,80 @@
+{
+ "target": "T-loc-quasilinear-equation",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "scope": "Short audit of what the auditor of round 1 wrote. The rest is AUDIT-1's.",
+ "labels": [
+  {
+   "label": "ersthm:ThmMUGHD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "unmarked, partial, rightly"
+  },
+  {
+   "label": "ersthm:consider_subluminal_quasilinear_wave",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "unmarked, partial, rightly"
+  },
+  {
+   "label": "ersrem:RemTime",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "unmarked, partial, rightly"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean -DwarningAsError=true on the eight files and Probe.lean: exit 0, every #print axioms standard. Equation.lean and Theorems.lean patched with `edits` compile too. No lake build."
+ },
+ "checks": {
+  "IsGHD": "Faithful to :814, clause by clause. u smooth and a solution on the open U (Solves.1); S ⊆ U; u|_S = f₀ and du|_S = α₀, on all of S since S ⊆ U; (U, g(u, du)) globally hyperbolic for some time orientation, none prescribed; S met in exactly one point by every inextendible timelike curve, piecewise C^∞: O'Neill's notion, a disclosed reading, the paper giving none. No subluminality. Connected: not a clause at :814 and not one here. For S connected and non-empty the domain is connected (used inside exists_forward); S empty gives U empty only, harmless. exists_forward is right: S connected makes U connected, so the orientation points to increasing x⁰ everywhere or nowhere, and reversing it changes neither global hyperbolicity nor the Cauchy property.",
+  "SmoothUniqueNear": "True as mathematics, hypotheses sufficient. A timelike gradient at x₀ is not 0, so {f = 0} is near x₀ a smooth hypersurface, spacelike for g(u₁, du₁) by continuity. There u₁ = u₂ and du₁ = du₂, so near x₀ the values (u₁, du₁), (u₂, du₂) are close and g stays invertible on the segment between them; u₁ - u₂ solves a linear equation with principal part g(u₁, du₁), smooth coefficients, no source and no data; it vanishes near x₀, on both sides. In dimension 0 there is no Lorentz form, in dimension 1 it is an ODE. g need not be symmetric or Lorentzian elsewhere. It implies UniqueNear g F for smooth g and F by definition: two applications. It is the cited theorem near one point only: :843 has one DS_p for all solutions (edits). Not asserted: no axiom, no instance, no theorem concludes it.",
+  "links": "sameOrientationAt_iff_sameFutureOn: right, at a point of U₁ ∩ U₂ where the metrics agree. The hypotheses x ∈ U₁, x ∈ U₂ are necessary: off U₁ ∩ U₂, SameFutureOn {x} holds for no reason and SameOrientationAt fails. sameFutureOn_of_sameOrientationAt: right, a restatement of field_neg_of_sameOrientationAt; one point for each component of W, the solutions equal on W.",
+  "Frontier": "Right. frontierStaysIn_of_isGHD adds nothing to the hypotheses of the two theorems: both developments are GHDs, and so is O. The five that remain are named and each is a true statement of the paper or a cited one: hex (Thm 4.75), hDm (:1061), hG (Geroch, for the developments with S Cauchy), hlocal (Prop 4.63, for an m-GHD and a GHD), hstep (Thm 4.64, Steps 3 to 5, the larger O' being a GHD). S connected and m-acausal, g smooth and subluminal are the paper's. Conclusions: the printed MUGHD and m-MGHD, global hyperbolicity included; uniqueness by IsMUGHD.unique, IsMaximalMGHD.unique. The hypotheses are satisfiable together: waveData_instance proves them in dimension 0 + 1.",
+  "graduation": "The 34 entries of merged_graduation with from = QuasilinearEquation apply to the files as they are now, each old occurring once at its turn, also after `edits`; binder.toml, curation.toml and REPORT.json parse afterwards and no LorentzScaffold is left in the moved files. No correction. The entries from C0Curves and QuasilinearFrontier are already applied: do not run them again, some would apply twice (README, Lorentz.lean, kb/INDEX, DESIGN). Of new_files only kb/entries/0039 is still to be written. after_frontier is already applied."
+ },
+ "edits": [
+  {
+   "severity": "minor",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Equation.lean",
+   "old": "`Quasilinear.SmoothUniqueNear V`: the theorem that the paper\n  cites, for all smooth `g` and `F`; asserted nowhere either.",
+   "new": "`Quasilinear.SmoothUniqueNear V`: the theorem that the paper\n  cites, near one point, for all smooth `g` and `F`; asserted nowhere either.",
+   "what": "The cited sentence (:843) is stronger than the proposition; see the docstring of SmoothUniqueNear."
+  },
+  {
+   "severity": "minor",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Equation.lean",
+   "old": "every `x₀ ∈ W` with `f(x₀) = 0` at which the gradient `w` of `f` for `g(u₁, du₁)` is timelike. For `g` and `F` smooth it is\nwhat the proof of ERS Prop. 4.63 cites (`ghd_02_19.tex:843`, Sogge).",
+   "new": "every `x₀ ∈ W` with `f(x₀) = 0` at which the gradient `w` of `f` for `g(u₁, du₁)` is timelike. For `g` and `F` smooth it is\nthe pointwise form of what the proof of ERS Prop. 4.63 cites (`ghd_02_19.tex:843`, Sogge).",
+   "what": "Same point."
+  },
+  {
+   "severity": "minor",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Equation.lean",
+   "old": "a closed\nproposition, not asserted here**: `UniqueNear g F` for every smooth `g` and `F`, `V` of finite dimension.",
+   "new": "in its form near one point, a closed\nproposition, not asserted here**: `UniqueNear g F` for every smooth `g` and `F`, `V` of finite dimension. The paper cites more: one\nneighbourhood `DS_p` of a piece of `S`, globally hyperbolic, on which any two solutions with the data agree. Here the neighbourhood of\n`x₀` may depend on the two solutions; for two given developments, as in Prop. 4.63, that is what is needed.",
+   "what": ":843 takes one DS_p for all solutions, and globally hyperbolic. UniqueNear gives a neighbourhood that depends on the two solutions and says nothing on its causality. The docstring presented the two as the same theorem."
+  },
+  {
+   "severity": "minor",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "* Six named hypotheses remain, so neither theorem is the printed one.",
+   "new": "* Six named hypotheses remain, so neither theorem is the printed one; `hstay` is proved in `Frontier`, which leaves five.",
+   "what": "The reader of this file is not told that one of the six is discharged next door."
+  },
+  {
+   "severity": "minor",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "the six files also pass lake env lean -DwarningAsError=true",
+   "new": "the seven files also pass lake env lean -DwarningAsError=true",
+   "what": "Frontier.lean was added."
+  }
+ ],
+ "graduation": {
+  "corrections": [],
+  "order": "edits; the 34 entries of AUDIT-1.json merged_graduation with from = QuasilinearEquation; move QuasilinearEquation.lean and QuasilinearEquation/ to lean-lorentz/Lorentz/; write kb/entries/0039 from AUDIT-1.json new_files; tools/binder.py check."
+ }
+}

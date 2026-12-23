@@ -30,6 +30,7 @@ import Lorentz.SmoothCausal
 import Lorentz.VacuumRestart
 import Lorentz.CauchyNotions
 import Lorentz.QuasilinearFrontier
+import Lorentz.QuasilinearEquation
 import Lorentz.VacuumGeometry
 import Lorentz.Ricci
 import Lorentz.SecondFundamentalForm

@@ -44,3 +44,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0036](entries/0036-the-constraint-equations.md) | pattern | The constraint equations, and the equations of Gauss and Codazzi |
 | [0037](entries/0037-timelike-curves-of-a-continuous-metric.md) | pattern | Timelike curves of a continuous metric, and Sbierski's definitions |
 | [0038](entries/0038-two-metrics-that-agree-on-an-open-set.md) | pattern | Two metrics that agree on an open set, and curves in its frontier |
+| [0039](entries/0039-the-quasilinear-equation.md) | pattern | The quasilinear equation, its data and its developments |

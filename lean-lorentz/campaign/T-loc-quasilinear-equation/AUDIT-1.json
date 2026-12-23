@@ -1,0 +1,1204 @@
+{
+ "target": "T-loc-quasilinear-equation",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited_md5": {
+  "Equation": "8c074355fb98ff570c2eb3648bcbdc18",
+  "Data": "0e8252a612bb90d2e2197337efe6e492",
+  "Overlap": "6eb33c5a4a29c137aff84b043a520166",
+  "Family": "afe1edb499d8b8c153082591a293ca88",
+  "Theorems": "9f92a2ae6ddeb0b6cfaea4a848ec0299",
+  "Examples": "4058a23303b749ae36a36b2efee39629",
+  "frontier Ers": "0393a0bf9b26abaa4a0db720c8dc0bad",
+  "frontier Metric": "0596ff4d2ebaa0309b782119cef1a900"
+ },
+ "summary": "The definitions are right and the theorems say what they claim. One design change is asked before other targets build on them: IsGHD was tied to a time orientation to increasing x^0, which :814 does not prescribe and which has no meaning for an equation that is not subluminal; it is now one definition for any g, in Data, with the forward form a theorem. The cited uniqueness theorem gets a closed, true statement, SmoothUniqueNear. hstay leaves the printed 4.79 and 4.80 with no new hypothesis.",
+ "labels": [
+  {
+   "label": "ersthm:ThmMUGHD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Unmarked, rightly: conditional on five named hypotheses once hstay is discharged. Notions and conclusion are the printed ones."
+  },
+  {
+   "label": "ersthm:consider_subluminal_quasilinear_wave",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "As 4.79. Uniqueness is IsMaximalMGHD.unique."
+  },
+  {
+   "label": "ersrem:RemTime",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Unmarked, rightly: the edge hypotheses stay."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the six files: rc 0. The 79 declarations of Probe.lean: propext, Classical.choice, Quot.sound only. The files after `edits`, after `after_frontier`, and after the import renames of `merged_graduation` were compiled with lean into a scratch directory, the frontier modules as Lorentz.QuasilinearFrontier: all pass with -DwarningAsError=true, 84 declarations, standard axioms. tools/binder.py check resolves on a scratch copy of the hub for ers-predictability and sbierski-schwarzschild. Not compiled: the C0Curves modules after their import renames. No lake build."
+ },
+ "checks": {
+  "1_IsSolution": "Right. formTrace (g(u,du)) (D^2 u) is g^{mu nu} d_mu d_nu u with g^{mu nu} the inverse matrix, proved in any basis (isSolution_iff_coordinates); signature (-,+,...,+); u smooth on the open U; Lorentzian along u, the hyperbolic solutions of :100. Two things were not said: in infinite dimension the trace is 0 and the equation reads 0 = F (checked in Lean); and g smooth is asked for all (a, p), also where g is not Lorentzian.",
+  "2_data": "Clause by clause: S embedded, without boundary, dimension d; injective differential from `spacelike`; f0, alpha0 smooth; X(f0) = alpha0(X); g(f0, alpha0) Lorentzian; S spacelike. Connected: [PreconnectedSpace Sig] in the theorems, not [ConnectedSpace Sig] as the docstring said; so S may be empty, and then the only development is empty: harmless. `Solves` asks the data on S cap U, `S subset U` is in IsGHD: right, as it makes the predicate local.",
+  "3_overlap_and_causality": "ambientCausality_iff_of_eqOn and followsSolution are true for any g, the orientations compared at one point of each component; not_followsSolution_reverse shows that the condition is used. waveCausality hsub u is the causality of g(u, du), oriented to increasing x^0, on every open set where g(u, du) is a continuous Lorentzian metric, so on the domain of every solution; the choice in its definition does not matter (isForwardCausalityOf_iff). For a function that solves nowhere it is the same on the largest such set, and a point outside is related to itself only. CausalityFollows holds for all functions.",
+  "4_theorems": "Nothing of the layer-1 originals is strengthened. hex is Thm 4.75 for the given data. hDm is what :1061 takes from O'Neill 14.38 and 14.43; it needs S to be an acausal topological hypersurface for m, which it is, and not m-spacelike. hG is Geroch's theorem. hlocal is weaker than Prop 4.63: the first development is an m-GHD. hstay and hstep are Steps 2 and 3-5 of Thm 4.64, asked of every common GHD; the paper runs them on the maximal one, but its Steps 3-5 use only that V is a common GHD. IsMGHD, IsUGHD, IsMUGHD, IsMaximalMGHD are the printed notions (:974, :1053, :1057, :1068).",
+  "4_consistency": "The six hypotheses are jointly true for the linear wave equation, every d >= 1, S spacelike and m-acausal. g = m, so every GHD is an m-GHD, and U cap U' is causally convex and has the Cauchy surface S, hence is an m-GHD. hex: classical existence. hDm: W = U. hG: Geroch. By uniqueness for the wave equation the solutions agree on U1 cap U2, so O = U1 cap U2 serves in hlocal and O' = U1 cap U2 in hstep; hstay holds by causal convexity. This rests on classical theorems that are not in Lean here; the SCOPE now says so.",
+  "5_uniqueness": "UniqueNear g F is what :843 needs, localised at a point: the hypersurface is a level set with timelike gradient, the first jets agree on it. It is a true statement for smooth g and F in finite dimension: the difference solves a linear wave equation for g(u1, du1) with smooth coefficients near x0, where the values are close, so g needs to be Lorentzian only near the value. Final form: keep UniqueNear g F as the hypothesis of the consumers, since it is the weaker one, and state the cited theorem as the closed proposition SmoothUniqueNear V, with g and F smooth inside and V of finite dimension. T-lor-linear-wave-uniqueness then proves SmoothUniqueNear.",
+  "6_instances": "Right: the signs of the wave operator, plane waves, t^4 against -12 sqrt|u|, u = t on bands as a GHD and an m-GHD in every dimension. instance_ers_remark_4_67 has u1 = u2, so it tests the hypotheses only. waveData_instance is the 0+1 case; that the MUGHD is the whole line is true and not stated in Lean, and the text now says that.",
+  "7_hstay": "ers_theorem_4_79_printed_of_restart and _4_80_: the _printed statements without hstay and nothing added (compiled). They use IsForwardCausalityOf.frontierStaysIn, which asks both developments to be globally hyperbolic: GHDs are. In the ETT forms ers_theorem_4_79, _4_80 it would need hG for all developments.",
+  "8_frontier_additions": "IsCausalityOf.frontierStaysIn_component: right, and the claim holds. Its conclusion is word for word the hstay of Lorentz.Quasilinear.ers_theorem_4_82 (and of Causal.ers_theorem_4_82_solution_secondCountable); an auditor probe derives that hypothesis from hmax, hG, S preconnected, and hcau with u of class C^3 and g of class C^2. Theorem 4.82's own hcau has C^2 and C^1, so the user must have the higher classes; smooth solutions do. s0 is any point, S being inside O. The docstring is true. ambientCausality_lt_of_cones: right, the twin of _le_ for timelike vectors; the cone inclusion is asked at the points of N only.",
+  "9_duplicates": "arc_transfer and ambient_transfer are ambientCausality_le_of_cones and _lt_of_cones: dropped in after_frontier. SameOrientationAt is kept as a criterion for SameFutureOn, with two linking lemmas. ers_remark_4_67_of_restart and ers_remark_4_67_orientation_of_sameOrientationAt differ: keep both."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "Theorems.lean, IsGHD",
+   "what": "The GHD of :814 is defined for every quasilinear equation and prescribes no time orientation. The definition asked an orienting field with positive x^0 component, on R x X only. For a subluminal g and connected S it is equivalent; for a general g it is stricter than the paper, and Thms 4.64, 4.75, 4.82 would have needed a second GHD. To be changed before other targets import it.",
+   "fix": "edits: IsGHD for any g in Data; IsGHD.exists_forward; isGHD_iff and isMGHD_iff take [PreconnectedSpace Sig]."
+  },
+  {
+   "severity": "minor",
+   "where": "Equation.lean, UniqueNear",
+   "what": "No declaration states the cited theorem in a form that is true as it stands.",
+   "fix": "edits: SmoothUniqueNear."
+  },
+  {
+   "severity": "minor",
+   "where": "Equation.lean, checklist and SCOPE",
+   "what": "Junk value of the trace in infinite dimension, and the reach of `g` smooth, not disclosed.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "Data.lean, WaveData",
+   "what": "The docstring names [ConnectedSpace Sig]; the theorems have [PreconnectedSpace Sig].",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "Theorems.lean",
+   "what": "The m-GHD is at :974, not :973. The consistency of the six hypotheses for d >= 1 was not discussed.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "Examples.lean, SCOPE",
+   "what": "« the MUGHD is the whole line » is not a Lean statement.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "graduation of the sibling targets",
+   "what": "Applied one after the other, the two lists put kb rows 0037 and 0038 in the wrong order, the C0Curves list omits its import renames, and the frontier's replacement of the curation row ersthm:ThmEx no longer applies since T-abs-ers-union-gh rewrote the row.",
+   "fix": "corrected in merged_graduation."
+  }
+ ],
+ "how_to_apply": "1. `edits`, on the scaffold as it is. 2. In `merged_graduation`, the entries from C0Curves, then those from QuasilinearFrontier; move those modules to lean-lorentz/Lorentz/. 3. `after_frontier`: its new_file, then its replacements. 4. The entries of merged_graduation from QuasilinearEquation; move QuasilinearEquation.lean and QuasilinearEquation/ to lean-lorentz/Lorentz/. 5. `new_files`. Each old occurs once in its file at its turn: simulated on a copy, in this order and also with after_frontier before step 2. merged_graduation replaces the graduation lists of the two other audits: do not apply those as well. SchwCausalLemmas.lean is in lean-causal: check the lease.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Equation.lean",
+   "old": "| `ℝ^{d+1}`, canonical coordinates | ⚠ weakened: a real normed space `V`, any basis |",
+   "new": "| `ℝ^{d+1}`, canonical coordinates | ⚠ weakened: a real normed space `V`, any basis. The definitions have a meaning for `V` of finite dimension only (SCOPE) |",
+   "why": "in infinite dimension the trace is a junk value"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Equation.lean",
+   "old": "* `UniqueNear` has no smoothness of `g` and `F` inside. For some `(g, F)` with `F` only continuous it is false\n  (`not_uniqueNear_sqrt`).\n",
+   "new": "* In infinite dimension `LinearMap.trace` is `0`, so the equation reads `0 = F(u, du)` there. Every theorem on developments\n  has `V` of finite dimension.\n* `g` is a function of all `(a, p)`. Where a theorem asks it smooth, it is smooth everywhere, also at the values where it is\n  not Lorentzian. For an equation given by `g^{μν}`, hyperbolic along its solutions only (footnote at `:812`), one takes a\n  smooth `g_{μν}` that is the inverse near the values of the solutions.\n* `UniqueNear g F` has no smoothness of `g` and `F` inside. For some `(g, F)` with `F` only continuous it is false\n  (`not_uniqueNear_sqrt`). The cited theorem is `SmoothUniqueNear V`: `UniqueNear g F` for all smooth `g`, `F`.\n",
+   "why": "regularity of g, and the cited theorem"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Equation.lean",
+   "old": "  `uniqueNear_iff_hasGradient`: with `Lorentz.Metric.HasGradient`.\n",
+   "new": "  `uniqueNear_iff_hasGradient`: with `Lorentz.Metric.HasGradient`. `Quasilinear.SmoothUniqueNear V`: the theorem that the paper\n  cites, for all smooth `g` and `F`; asserted nowhere either.\n",
+   "why": "header"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Equation.lean",
+   "old": "theorem metric_hasGradient_iff (h",
+   "new": "/-- **The local uniqueness theorem that the proof of ERS Prop. 4.63 cites** (`ghd_02_19.tex:843`, Sogge), **a closed\nproposition, not asserted here**: `UniqueNear g F` for every smooth `g` and `F`, `V` of finite dimension. The difference\n`w = u₁ - u₂` of two solutions solves near `x₀` a linear wave equation for the metric `g(u₁, du₁)`, with smooth coefficients and\nno source, and has no data on the spacelike `{f = 0}`. A theorem on one equation takes `UniqueNear g F`, which is weaker. -/\ndef SmoothUniqueNear (V : Type u) [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] : Prop :=\n  ∀ (g : ℝ → (V →L[ℝ] ℝ) → V →L[ℝ] V →L[ℝ] ℝ) (F : ℝ → (V →L[ℝ] ℝ) → ℝ),\n    ContDiff ℝ ∞ (fun p : ℝ × (V →L[ℝ] ℝ) ↦ g p.1 p.2) → ContDiff ℝ ∞ (fun p : ℝ × (V →L[ℝ] ℝ) ↦ F p.1 p.2) →\n      UniqueNear g F\n\ntheorem metric_hasGradient_iff (h",
+   "why": "a true statement for the cited theorem"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Data.lean",
+   "old": "* `WaveData.ofSolution`: the data induced by a solution on a spacelike hypersurface.\n",
+   "new": "* `WaveData.ofSolution`: the data induced by a solution on a spacelike hypersurface.\n* `WaveData.IsGHD F U u`: a globally hyperbolic development, for any `g`, subluminal or not.\n",
+   "why": "header"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Data.lean",
+   "old": "> the Lorentzian metric $g(f_0, \\alpha_0)$.\n\n",
+   "new": "> the Lorentzian metric $g(f_0, \\alpha_0)$.\n\n> A globally hyperbolic development (GHD) of initial data $(f_0, \\alpha_0)$ on a hypersurface $S$ for (4.61) consists of a smooth\n> solution $u : U \\to \\R$ of (4.61) ($U \\subseteq \\R^{d+1}$ being open) with $S \\subseteq U$ and $u|_S = f_0$, $du|_S = \\alpha_0$, and such\n> that $U$ is globally hyperbolic with respect to the Lorentzian metric $g(u, d u)$ with Cauchy hypersurface $S$.\n\n",
+   "why": "the definition is now in this file"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Data.lean",
+   "old": "| `S` connected | an instance on `Sig`, in the theorems that use it |",
+   "new": "| `S` connected | `[PreconnectedSpace Sig]`, in the theorems that use it: ⚠ weakened, `S` may be empty |\n| a GHD (`:814`) | ✓ `IsGHD`, for some time orientation, the paper prescribing none; « Cauchy hypersurface »: met in exactly one point by every inextendible timelike curve, piecewise smooth (O'Neill's; the paper gives no definition) |",
+   "why": "the instance is PreconnectedSpace; GHD row"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Data.lean",
+   "old": "That `S` is connected is asked in the theorems (`[ConnectedSpace Sig]`). -/",
+   "new": "That `S` is connected is asked in the theorems (`[PreconnectedSpace Sig]`, which allows the empty `S`). -/",
+   "why": "false instance name"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Data.lean",
+   "old": "/-- **The two notions of Cauchy hypersurface agree in a development**",
+   "new": "variable (F) in\n/-- **A globally hyperbolic development (GHD)** of the data `D` for (4.61) (`ghd_02_19.tex:814`), for any `g`: `u` solves on\n`U ⊇ S` and takes the data; for a time orientation, `(U, g(u, du))` is globally hyperbolic and every inextendible timelike\ncurve of it, piecewise smooth, meets `S` in exactly one point. No time orientation is prescribed, as in the paper; for a subluminal\n`g` it can be taken to increasing `x⁰` (`IsGHD.exists_forward`). -/\ndef IsGHD (U : Opens V) (u : V → ℝ) : Prop :=\n  D.Solves F U u ∧ D.surface ⊆ U ∧ ∃ (h : IsHyperbolicOn g u U) (σ : TimeOrientation (metric h)),\n    σ.causality.GloballyHyperbolic ∧ σ.IsTimelikeCauchyOn ∞ ⊤ (Subtype.val ⁻¹' D.surface)\n\n/-- **The two notions of Cauchy hypersurface agree in a development**",
+   "why": "one GHD for all the ERS theorems, superluminal and general equations included"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "* `WaveData.IsGHD`, `IsMGHD`, `IsUGHD`, `IsMUGHD`, `IsMaximalMGHD`: the paper's notions. `isGHD_iff`, `isMGHD_iff`: in terms of\n  `Causal.IsDevelopment`, `Causal.IsMDevelopment`.",
+   "new": "* `WaveData.IsMGHD`, `IsUGHD`, `IsMUGHD`, `IsMaximalMGHD`: the paper's notions, from `WaveData.IsGHD` of `Data`. `IsGHD.exists_forward`: for a\n  subluminal `g` a GHD can be time-oriented to increasing `x⁰`. `isGHD_iff`, `isMGHD_iff`: in terms of\n  `Causal.IsDevelopment`, `Causal.IsMDevelopment`.",
+   "why": "header"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "`:814`, `:973`, `:1053–1074`.",
+   "new": "`:814`, `:974`, `:1053–1074`.",
+   "why": "the m-GHD is at 974"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "| a GHD (`:814`) | ✓ `IsGHD`; « Cauchy hypersurface »: met exactly once by every inextendible timelike curve, piecewise smooth (O'Neill's; the paper gives no definition) |",
+   "new": "| a GHD (`:814`), an m-GHD (`:974`), a UGHD (`:1053`) | ✓ `IsGHD` (`Data`), `IsMGHD`, `IsUGHD` |",
+   "why": "moved"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "* Six named hypotheses remain, so neither theorem is the printed one.\n",
+   "new": "* Six named hypotheses remain, so neither theorem is the printed one. For `F` smooth each is a statement that the paper proves or\n  cites. No instance with all six is given here in dimension `1 + d`, `d ≥ 1`. For the linear wave equation and `S` spacelike and\n  acausal they hold together, by classical theorems not in Lean here: every development is an m-GHD, the overlap of two is one, and the\n  solutions agree on it by uniqueness for the wave equation, so `O = U₁ ∩ U₂` serves in `hlocal` and in `hstep`.\n",
+   "why": "joint consistency for d >= 1"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "variable (F) in\n/-- **A globally hyperbolic development (GHD)** of the data `D` for (4.61), as at `ghd_02_19.tex:814`, `g` subluminal:\n`u` solves on `U ⊇ S` and takes the data, `(U, g(u, du))`, time-oriented to increasing `x⁰`, is globally hyperbolic, and\nevery inextendible timelike curve of it, piecewise smooth, meets `S` exactly once. -/\ndef IsGHD (U : Opens (ℝ × X)) (u : ℝ × X → ℝ) : Prop :=\n  D.Solves F U u ∧ D.surface ⊆ U ∧ ∃ (h : IsHyperbolicOn g u U) (σ : TimeOrientation (metric h)),\n    (∀ x : U, 0 < (σ.field x : ℝ × X).1) ∧ σ.causality.GloballyHyperbolic ∧\n      σ.IsTimelikeCauchyOn ∞ ⊤ (Subtype.val ⁻¹' D.surface)\n\n",
+   "new": "",
+   "why": "moved to Data, without the orientation"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "/-- **An m-GHD** (`:973`)",
+   "new": "/-- **An m-GHD** (`:974`)",
+   "why": "line"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "/-- A GHD is a development of lean-causal's ERS theorems, for `D.Solves F` and `waveCausality`, that is globally\nhyperbolic. -/\ntheorem isGHD_iff : D",
+   "new": "include hsub in\n/-- **For a subluminal `g` a GHD can be time-oriented to increasing `x⁰`**, `S` connected: its domain is then connected, and the\ntime orientation or its reverse is the one asked. -/\ntheorem IsGHD.exists_forward [PreconnectedSpace Sig] {D : WaveData g K Sig} (hD : D.IsGHD F U u) :\n    ∃ (h : IsHyperbolicOn g u U) (σ : TimeOrientation (metric h)), (∀ x : U, 0 < (σ.field x : ℝ × X).1) ∧\n      σ.causality.GloballyHyperbolic ∧ σ.IsTimelikeCauchyOn ∞ ⊤ (Subtype.val ⁻¹' D.surface) := by\n  haveI := FiniteDimensional.proper ℝ X\n  obtain ⟨hsol, hS, h, σ, hG, hC⟩ := hD\n  have hC' := (D.isTimelikeCauchyOn_iff hg hsol hS σ hG).1 hC\n  have hU := Causal.Causality.isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable D.isPreconnected_surface hS hC'\n  rcases forall_field_fst_pos_or_neg (hsub.isSubluminalOn h) hU σ with hσ | hσ\n  · exact ⟨h, σ, hσ, hG, hC⟩\n  · have hG' : σ.reverse.causality.GloballyHyperbolic := by\n      rw [σ.reverse_causality]; exact Causal.Causality.dual_globallyHyperbolic.2 hG\n    refine ⟨h, σ.reverse, hσ, hG', (D.isTimelikeCauchyOn_iff hg hsol hS σ.reverse hG').2 ?_⟩\n    rw [σ.reverse_ambientCausality]\n    exact Causal.Causality.dual_isCauchySurfaceOn.2 hC'\n\n/-- A GHD is a development of lean-causal's ERS theorems, for `D.Solves F` and `waveCausality`, that is globally\nhyperbolic. -/\ntheorem isGHD_iff [PreconnectedSpace Sig] : D",
+   "why": "equivalence with the forward form"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "  · rintro ⟨hsol, hS, h, σ, hσ, H⟩\n    obtain",
+   "new": "  · intro hD\n    obtain ⟨h, σ, hσ, H⟩ := hD.exists_forward hsub hg\n    obtain ⟨hsol, hS, -⟩ := hD\n    obtain",
+   "why": "proof"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "exact ⟨hsol, hS, h, σ, hσ, (key hsol hS h σ hσ).2 ⟨a, b⟩⟩",
+   "new": "exact ⟨hsol, hS, h, σ, (key hsol hS h σ hσ).2 ⟨a, b⟩⟩",
+   "why": "proof"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "theorem isMGHD_iff (hmacausal",
+   "new": "theorem isMGHD_iff [PreconnectedSpace Sig] (hmacausal",
+   "why": "instance"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Examples.lean",
+   "old": "bandTime X a b, fun _ ↦ one_pos, bandTime_globallyHyperbolic X a b, by",
+   "new": "bandTime X a b, bandTime_globallyHyperbolic X a b, by",
+   "why": "proof"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Examples.lean",
+   "old": "there the hypotheses of the theorems hold for an elementary reason, and the MUGHD\n  is the whole line. In dimension `1 + d`, `d ≥ 1`, `hlocal` and `hstep` need uniqueness for the wave equation, which is not proved\n  here; of the hypotheses only `hex` is proved, for the data of 3.",
+   "new": "there the hypotheses of the theorems hold for an elementary reason. (The MUGHD is\n  the whole line, which is not stated.) In dimension `1 + d`, `d ≥ 1`, `hlocal` and `hstep` need uniqueness for the wave equation, which\n  is not proved here; of the hypotheses only `hex` is proved, for the data of 3. That they are consistent for the wave equation is argued in\n  the SCOPE of `Theorems`.",
+   "why": "claim not in Lean"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "local uniqueness across a spacelike hypersurface, `UniqueNear`, a proposition.",
+   "new": "local uniqueness across a spacelike hypersurface, `UniqueNear`, and the cited theorem,\n  `SmoothUniqueNear`: propositions.",
+   "why": "header"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "* `Data`: initial data on a hypersurface; the solution predicate",
+   "new": "* `Data`: initial data on a hypersurface; globally hyperbolic developments, for any `g`; the solution predicate",
+   "why": "header"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/Probe.lean",
+   "old": "#print axioms Lorentz.Quasilinear.metric_hasGradient_iff\n",
+   "new": "#print axioms Lorentz.Quasilinear.SmoothUniqueNear\n#print axioms Lorentz.Quasilinear.metric_hasGradient_iff\n",
+   "why": "new declaration"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/Probe.lean",
+   "old": "#print axioms Lorentz.Quasilinear.WaveData.isGHD_iff\n",
+   "new": "#print axioms Lorentz.Quasilinear.WaveData.IsGHD.exists_forward\n#print axioms Lorentz.Quasilinear.WaveData.isGHD_iff\n",
+   "why": "new declaration"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "for the 79 public declarations",
+   "new": "for the 81 public declarations",
+   "why": "two more"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "    \"Lorentz.Quasilinear.UniqueNear\",\n",
+   "new": "    \"Lorentz.Quasilinear.UniqueNear\",\n    \"Lorentz.Quasilinear.SmoothUniqueNear\",\n",
+   "why": "new declaration"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "So whoever proves it needs a regularity hypothesis on F, which the paper has (F smooth).",
+   "new": "SmoothUniqueNear V is the cited theorem, UniqueNear g F for all smooth g and F, V of finite dimension: true, not proved here.",
+   "why": "final form"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "    \"Lorentz.Quasilinear.WaveData.isGHD_iff\",\n",
+   "new": "    \"Lorentz.Quasilinear.WaveData.IsGHD.exists_forward\",\n    \"Lorentz.Quasilinear.WaveData.isGHD_iff\",\n",
+   "why": "new declaration"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "(GHD of :814, m-GHD of :973, UGHD of :1053)",
+   "new": "(GHD of :814, m-GHD of :974, UGHD of :1053)",
+   "why": "line"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"a GHD of a subluminal equation is time-oriented to increasing x^0, the paper's -g^{0 mu} (:108)\"",
+   "new": "\"a GHD has some time orientation, none prescribed (:814); for a subluminal equation it can be taken to increasing x^0, the paper's -g^{0 mu} (:108): IsGHD.exists_forward, S connected\"",
+   "why": "definition changed"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "If the frontier target graduates hstay, it applies to the hypothesis hstay of both forms after isMGHD_iff / isGHD_iff.",
+   "new": "hstay leaves the _printed forms by IsForwardCausalityOf.frontierStaysIn of T-loc-quasilinear-frontier, applied to two GHDs, with no new hypothesis (compiled in AUDIT-1: ers_theorem_4_79_printed_of_restart, _4_80_). In the ETT forms it would need hG for all developments, not only the m-developments.",
+   "why": "checked by the auditor"
+  }
+ ],
+ "after_frontier": {
+  "new_file": {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Frontier.lean",
+   "content": "import LorentzScaffold.QuasilinearEquation.Theorems\nimport Lorentz.QuasilinearFrontier.Ers\n\n/-!\n# ERS Theorems 4.79 and 4.80 without the hypothesis `hstay`\n\nProgramme targets T-loc-quasilinear-equation and T-loc-quasilinear-frontier (`programme/roadmap.toml`; layer 3, model\n`quasilinear`). **No label is marked.**\nSource: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/orig/ghd_02_19.tex`, `:880`, `:1055–1074`.\n\n> Moreover, $\\gamma([0,1]) \\subseteq U_2$, since $\\gamma(0) \\in U_2$ and by the smoothness of $u_2$, $\\gamma$ is also a past directed null\n> geodesic in the globally hyperbolic $U_2$ -- hence, it cannot leave $U_2$ without first crossing $S$. (`:880`)\n\n* `WaveData.frontierStaysIn_of_isGHD`: `FrontierStaysIn` for two GHDs of the same data and a common one (Theorem 4.64, Step 2).\n* `WaveData.ers_theorem_4_79_printed_of_restart`, `ers_theorem_4_80_printed_of_restart`: the `_printed` theorems with five hypotheses.\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| as in `Theorems` | the same, less `hstay` |\n\n## SCOPE (disclosed)\n\n* `hex`, `hDm`, `hG`, `hlocal`, `hstep` stay named. In `hlocal` and `hstep` the first development is an m-GHD.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set Topology TopologicalSpace Filter Module\nopen scoped Manifold ContDiff\nset_option maxSynthPendingDepth 3\nnoncomputable section\nnamespace Lorentz\nnamespace Quasilinear\nuniverse u v w\n\nnamespace WaveData\nvariable {X : Type u} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]\n  {g : ℝ → ((ℝ × X) →L[ℝ] ℝ) → (ℝ × X) →L[ℝ] (ℝ × X) →L[ℝ] ℝ} {F : ℝ → ((ℝ × X) →L[ℝ] ℝ) → ℝ}\n  {K : Type v} [NormedAddCommGroup K] [NormedSpace ℝ K] {Sig : Type w}\n  [TopologicalSpace Sig] [ChartedSpace K Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig] [PreconnectedSpace Sig] (D : WaveData g K Sig)\n  (hsub : IsSubluminal g) (hg : ContDiff ℝ ∞ (fun p : ℝ × ((ℝ × X) →L[ℝ] ℝ) ↦ g p.1 p.2))\ninclude hg\n\n/-- **The hypothesis `hstay` of `ers_theorem_4_79_printed` and `ers_theorem_4_80_printed`**, for two GHDs. -/\ntheorem frontierStaysIn_of_isGHD {U₁ U₂ O : Opens (ℝ × X)} {u₁ u₂ : ℝ × X → ℝ} (h₁ : D.IsGHD F U₁ u₁)\n    (h₂ : D.IsGHD F U₂ u₂) (hO : O ≤ U₁ ⊓ U₂) (hD : D.IsGHD F O u₁) (hu : EqOn u₁ u₂ O) :\n    (waveCausality hsub u₁).FrontierStaysIn U₁ D.surface O ((U₁ ⊓ U₂ : Opens (ℝ × X)) : Set (ℝ × X)) := by\n  have hn : ∀ n : ℕ, (n : ℕ∞ω) ≤ ∞ := fun n ↦ by exact_mod_cast le_top\n  obtain ⟨d₁, g₁⟩ := (D.isGHD_iff hsub hg).1 h₁\n  obtain ⟨d₂, g₂⟩ := (D.isGHD_iff hsub hg).1 h₂\n  exact IsForwardCausalityOf.frontierStaysIn hsub (D.solves_facts hsub hg U₁ u₁ h₁.1).1.2\n    (D.solves_facts hsub hg U₂ u₂ h₂.1).1.2 (hg.of_le (hn 2)) (h₁.1.1.contDiffOn.of_le (hn 3)) g₁ d₁.cauchy g₂ d₂.cauchy\n    ⟨hO, hD.2.1, hu, ((D.isGHD_iff hsub hg).1 hD).1.cauchy⟩\n\nvariable (hmacausal : (minkowskiTime X).causality.IsAcausal D.surface)\n  (hex : ∃ U u, D.IsGHD F U u)\n  (hDm : ∀ U u, D.IsGHD F U u → ∃ W : Opens (ℝ × X), W ≤ U ∧ D.surface ⊆ W ∧\n    (minkowskiTime X).causality.GloballyHyperbolicOn W ∧ (minkowskiTime X).IsTimelikeCauchyOn ∞ W D.surface)\n  (hG : ∀ U u, Causal.IsDevelopment (D.Solves F) (waveCausality hsub) D.surface U u →\n    (waveCausality hsub u).GloballyHyperbolicOn U)\n  (hlocal : ∀ U₁ u₁ U₂ u₂, D.IsMGHD F U₁ u₁ → D.IsGHD F U₂ u₂ → ∃ O ≤ U₁ ⊓ U₂, D.IsGHD F O u₁ ∧ EqOn u₁ u₂ O)\n  (hstep : ∀ U₁ u₁ U₂ u₂, D.IsMGHD F U₁ u₁ → D.IsGHD F U₂ u₂ → ∀ O ≤ U₁ ⊓ U₂, D.IsGHD F O u₁ → EqOn u₁ u₂ O →\n    (waveCausality hsub u₁).SliceRestart U₁ D.surface O ((U₁ ⊓ U₂ : Opens (ℝ × X)) : Set (ℝ × X)) (fun _ ↦\n      ∃ O' ≤ U₁ ⊓ U₂, D.IsGHD F O' u₁ ∧ EqOn u₁ u₂ O' ∧ O < O'))\ninclude hsub hmacausal hex hDm hG hlocal hstep\n\n/-- **ERS Theorem 4.79 in the paper's words, Step 2 of Theorem 4.64 proved.** -/\ntheorem ers_theorem_4_79_printed_of_restart : ∃ U u, D.IsMUGHD F U u :=\n  D.ers_theorem_4_79_printed hsub hg hmacausal hex hDm hG hlocal\n    (fun _ _ _ _ h₁ h₂ _ hO hD hu ↦ D.frontierStaysIn_of_isGHD hsub hg h₁.1 h₂ hO hD hu) hstep\n\n/-- **ERS Theorem 4.80 in the paper's words, Step 2 of Theorem 4.64 proved.** -/\ntheorem ers_theorem_4_80_printed_of_restart : ∃ U u, D.IsMaximalMGHD F U u :=\n  D.ers_theorem_4_80_printed hsub hg hmacausal hex hDm hG hlocal\n    (fun _ _ _ _ h₁ h₂ _ hO hD hu ↦ D.frontierStaysIn_of_isGHD hsub hg h₁.1 h₂ hO hD hu) hstep\n\nend WaveData\nend Quasilinear\nend Lorentz\n"
+  },
+  "replacements": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean",
+    "old": "import LorentzScaffold.QuasilinearEquation.Data\n",
+    "new": "import Lorentz.QuasilinearFrontier.Metric\nimport LorentzScaffold.QuasilinearEquation.Data\n",
+    "why": "the transfer of relations is there"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean",
+    "old": "* `ambient_transfer`: two metrics on two open sets of a manifold; if the future cones of the first are in those of the second on\n  `O`, the relations on `O` are nested.\n* `Quasilinear.SameOrientationAt`: a common future timelike vector at a point.\n",
+    "new": "* `Quasilinear.SameOrientationAt`: a common future timelike vector at a point. It is a criterion for\n  `Lorentz.TimeOrientation.SameFutureOn`, which compares the orienting fields on a set: `sameOrientationAt_iff_sameFutureOn` at one point,\n  `sameFutureOn_of_sameOrientationAt` on a whole `W`, from one point of each component.\n",
+    "why": "header"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean",
+    "old": "* `arc_transfer`, `ambient_transfer`: from the audit of T-loc-quasilinear-reading (`AUDIT-1.json`, `exists_cau`).\n",
+    "new": "* The relations of two metrics are compared by `Lorentz.TimeOrientation.ambientCausality_le_of_cones` and `_lt_of_cones`\n  (`Lorentz.QuasilinearFrontier.Metric`).\n",
+    "why": "header"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean",
+    "old": "/-! ### Metrics on two open sets with the same cones on an open `O` -/\n\nsection Transfer\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]\n  {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n  {W₁ W₂ O : Opens M} {k₁ : Metric E W₁} {k₂ : Metric E W₂} {σ₁ : TimeOrientation k₁} {σ₂ : TimeOrientation k₂}\n\nomit [IsManifold 𝓘(ℝ, E) 1 M] in\n/-- An arc of `W₁` in `O` is an arc of `W₂`, when the velocities allowed on `O` for the first are allowed for the\nsecond. -/\ntheorem arc_transfer (h₁ : O ≤ W₁) (h₂ : O ≤ W₂)\n    {P₁ : ∀ {x : W₁}, TangentSpace 𝓘(ℝ, E) x → Prop} {P₂ : ∀ {x : W₂}, TangentSpace 𝓘(ℝ, E) x → Prop}\n    (h : ∀ x (hx : x ∈ O) (v : TangentSpace 𝓘(ℝ, E) x), P₁ (x := ⟨x, h₁ hx⟩) v → P₂ (x := ⟨x, h₂ hx⟩) v)\n    {γ : ℝ → W₁} {a b : W₁}\n    (hγ : TimeOrientation.IsArc P₁ (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₁))) O) γ a b) :\n    ∃ (ha : a.1 ∈ O) (hb : b.1 ∈ O) (δ : ℝ → W₂), TimeOrientation.IsArc P₂\n      (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₂))) O) δ ⟨a, h₂ ha⟩ ⟨b, h₂ hb⟩ := by\n  have ha : a.1 ∈ O := hγ.source ▸ hγ.mem 0 (by simp)\n  have hb : b.1 ∈ O := hγ.target ▸ hγ.mem 1 (by simp)\n  let Q : ∀ {z : M}, TangentSpace 𝓘(ℝ, E) z → Prop := fun {z} v ↦ ∃ hz : z ∈ W₁, P₁ (x := ⟨z, hz⟩) v\n  let R : ∀ {z : M}, TangentSpace 𝓘(ℝ, E) z → Prop := fun {z} v ↦ ∃ hz : z ∈ W₂, P₂ (x := ⟨z, hz⟩) v\n  have e1 : TimeOrientation.IsArc (M := W₁) (fun {z} v ↦ Q (z := z.1) v)\n      (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₁))) O) γ a b :=\n    ⟨hγ.contMDiffOn, hγ.mem, fun t ht ↦ ⟨(γ t).2, hγ.velocity t ht⟩, hγ.source, hγ.target⟩\n  have e2 := TimeOrientation.isArc_opens_iff.1 e1\n  have e3 : TimeOrientation.IsArc R (Causal.imageOpens\n      (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₂))) O)) (fun t ↦ (γ t).1) a.1 b.1 := by\n    refine ⟨e2.contMDiffOn, fun t ht ↦ ?_, fun t ht ↦ ?_, e2.source, e2.target⟩\n    · exact ⟨⟨(γ t).1, h₂ (hγ.mem t ht)⟩, hγ.mem t ht, rfl⟩\n    · obtain ⟨_, hv⟩ := e2.velocity t ht\n      exact ⟨h₂ (hγ.mem t ht), h _ (hγ.mem t ht) _ hv⟩\n  obtain ⟨δ, hδ⟩ := TimeOrientation.exists_isArc_opens (x := (⟨a, h₂ ha⟩ : W₂)) (y := ⟨b, h₂ hb⟩) e3\n  exact ⟨ha, hb, δ, hδ.contMDiffOn, hδ.mem, fun t ht ↦ (hδ.velocity t ht).2, hδ.source, hδ.target⟩\n\ntheorem ambient_transfer (h₁ : O ≤ W₁) (h₂ : O ≤ W₂)\n    (h : ∀ x (hx : x ∈ O) (v : TangentSpace 𝓘(ℝ, E) x),\n      σ₁.IsFutureCausal (x := ⟨x, h₁ hx⟩) v → σ₂.IsFutureCausal (x := ⟨x, h₂ hx⟩) v)\n    (h' : ∀ x (hx : x ∈ O) (v : TangentSpace 𝓘(ℝ, E) x),\n      σ₁.IsFutureTimelike (x := ⟨x, h₁ hx⟩) v → σ₂.IsFutureTimelike (x := ⟨x, h₂ hx⟩) v) (x y : M) :\n    (σ₁.ambientCausality.le O x y → σ₂.ambientCausality.le O x y) ∧\n      (σ₁.ambientCausality.lt O x y → σ₂.ambientCausality.lt O x y) := by\n  constructor\n  · rintro (⟨rfl, hx⟩ | ⟨hx, hy, H⟩)\n    · exact σ₂.ambientCausality.le_refl hx\n    rcases (σ₁.ambientCausality_le_iff h₁ ⟨x, hx⟩ ⟨y, hy⟩).1 (Or.inr ⟨hx, hy, H⟩) with ⟨e, hx'⟩ | H\n    · obtain rfl : x = y := congrArg Subtype.val e\n      exact σ₂.ambientCausality.le_refl hx'\n    have key : ∀ a b : W₁, σ₁.CausalStep (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₁))) O) a b →\n        σ₂.ambientCausality.le O a.1 b.1 := by\n      rintro a b ⟨γ, hγ⟩\n      obtain ⟨ha, hb, δ, hδ⟩ := arc_transfer h₁ h₂ (P₂ := fun v ↦ σ₂.IsFutureCausal v) h hγ\n      exact (σ₂.ambientCausality_le_iff h₂ ⟨a, h₂ ha⟩ ⟨b, h₂ hb⟩).2 (Or.inr (TransGen.single ⟨δ, hδ⟩))\n    have : ∀ a b : W₁, TransGen (σ₁.CausalStep (Causal.preimageOpens\n        (continuous_subtype_val (p := (· ∈ W₁))) O)) a b → σ₂.ambientCausality.le O a.1 b.1 := by\n      intro a b H\n      induction H with\n      | single h => exact key _ _ h\n      | tail _ h ih => exact σ₂.ambientCausality.le_trans ih (key _ _ h)\n    exact this _ _ H\n  · rintro ⟨hx, hy, H⟩\n    have H := (σ₁.ambientCausality_lt_iff h₁ ⟨x, hx⟩ ⟨y, hy⟩).1 ⟨hx, hy, H⟩\n    have key : ∀ a b : W₁, σ₁.TimelikeStep (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W₁))) O) a b →\n        σ₂.ambientCausality.lt O a.1 b.1 := by\n      rintro a b ⟨γ, hγ⟩\n      obtain ⟨ha, hb, δ, hδ⟩ := arc_transfer h₁ h₂ (P₂ := fun v ↦ σ₂.IsFutureTimelike v) h' hγ\n      exact (σ₂.ambientCausality_lt_iff h₂ ⟨a, h₂ ha⟩ ⟨b, h₂ hb⟩).2 (TransGen.single ⟨δ, hδ⟩)\n    have : ∀ a b : W₁, TransGen (σ₁.TimelikeStep (Causal.preimageOpens\n        (continuous_subtype_val (p := (· ∈ W₁))) O)) a b → σ₂.ambientCausality.lt O a.1 b.1 := by\n      intro a b H\n      induction H with\n      | single h => exact key _ _ h\n      | tail _ h ih => exact σ₂.ambientCausality.lt_trans ih (key _ _ h)\n    exact this _ _ H\nend Transfer\n\n",
+    "new": "",
+    "why": "duplicates of ambientCausality_le_of_cones, _lt_of_cones"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean",
+    "old": "  have a := ambient_transfer (σ₁ := σ₁) (σ₂ := σ₂) (hO.trans hW₁) (hO.trans hW₂)\n    (fun z hz v h ↦ ⟨⟨h.1.1, by\n      change field g u₂ z v v ≤ 0; rw [← hf (hO hz)]; exact h.1.2⟩, (c₁ z (hO hz) v h.1.1 h.1.2).1 h.2⟩)\n    (fun z hz v h ↦ ⟨by change field g u₂ z v v < 0; rw [← hf (hO hz)]; exact h.1,\n      (c₁ z (hO hz) v (n0 z v h.1) (le_of_lt h.1)).1 h.2⟩) x y\n  have b := ambient_transfer (σ₁ := σ₂) (σ₂ := σ₁) (hO.trans hW₂) (hO.trans hW₁)\n    (fun z hz v h ↦ by\n      have e : field g u₁ z v v ≤ 0 := by rw [hf (hO hz)]; exact h.1.2\n      exact ⟨⟨h.1.1, e⟩, (c₁ z (hO hz) v h.1.1 e).2 h.2⟩)\n    (fun z hz v h ↦ by\n      have e : field g u₁ z v v < 0 := by rw [hf (hO hz)]; exact h.1\n      exact ⟨e, (c₁ z (hO hz) v (n0 z v e) e.le).2 h.2⟩) x y\n  exact ⟨⟨a.1, b.1⟩, ⟨a.2, b.2⟩⟩\n",
+    "new": "  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩\n  · exact TimeOrientation.ambientCausality_le_of_cones (hO.trans hW₁) (hO.trans hW₂) fun z _ _ hz v h ↦ ⟨⟨h.1.1, by\n      change field g u₂ z v v ≤ 0; rw [← hf (hO hz)]; exact h.1.2⟩, (c₁ z (hO hz) v h.1.1 h.1.2).1 h.2⟩\n  · refine TimeOrientation.ambientCausality_le_of_cones (hO.trans hW₂) (hO.trans hW₁) fun z _ _ hz v h ↦ ?_\n    have e : field g u₁ z v v ≤ 0 := by rw [hf (hO hz)]; exact h.1.2\n    exact ⟨⟨h.1.1, e⟩, (c₁ z (hO hz) v h.1.1 e).2 h.2⟩\n  · refine TimeOrientation.ambientCausality_lt_of_cones (hO.trans hW₁) (hO.trans hW₂) fun z _ _ hz v h ↦ ?_\n    have e : field g u₁ z v v < 0 := h.1\n    exact ⟨by change field g u₂ z v v < 0; rw [← hf (hO hz)]; exact e, (c₁ z (hO hz) v (n0 z v e) e.le).1 h.2⟩\n  · refine TimeOrientation.ambientCausality_lt_of_cones (hO.trans hW₂) (hO.trans hW₁) fun z _ _ hz v h ↦ ?_\n    have e : field g u₁ z v v < 0 := by rw [hf (hO hz)]; exact h.1\n    exact ⟨e, (c₁ z (hO hz) v (n0 z v e) e.le).2 h.2⟩\n",
+    "why": "use them"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean",
+    "old": "/-- `field σ₂` is in the future cone of `σ₁` on `W`",
+    "new": "/-- **The link with `TimeOrientation.SameFutureOn`**: at a point of `U₁ ∩ U₂` where the metrics are equal, one vector is timelike and\nfuture-directed for both iff the two orienting fields are in one cone. -/\ntheorem sameOrientationAt_iff_sameFutureOn {x : V} (hx₁ : x ∈ U₁) (hx₂ : x ∈ U₂) (he : field g u₁ x = field g u₂ x) :\n    SameOrientationAt σ₁ σ₂ x ↔ σ₁.SameFutureOn σ₂ {x} := by\n  have hB : IsLorentzForm (field g u₁ x) := h₁.lorentz x hx₁\n  have t₁ : field g u₁ x (σ₁.field ⟨x, hx₁⟩ : V) (σ₁.field ⟨x, hx₁⟩ : V) < 0 := σ₁.timelike ⟨x, hx₁⟩\n  have t₂ : field g u₁ x (σ₂.field ⟨x, hx₂⟩ : V) (σ₂.field ⟨x, hx₂⟩ : V) < 0 := by\n    rw [he]; exact σ₂.timelike ⟨x, hx₂⟩\n  constructor\n  · rintro ⟨_, _, n, hn₁, hn₂⟩ y _ _ rfl\n    have a1 : field g u₁ y n n < 0 := hn₁.1\n    have a2 : field g u₁ y (σ₁.field ⟨y, hx₁⟩ : V) n < 0 := hn₁.2\n    have a3 : field g u₂ y (σ₂.field ⟨y, hx₂⟩ : V) n < 0 := hn₂.2\n    rw [← he] at a3\n    exact hB.neg_of_same_cone a1 t₁ (by rwa [hB.symm]) (fun h ↦ by rw [h] at t₂; simp at t₂) t₂.le (by rwa [hB.symm])\n  · intro h\n    have h0 : field g u₁ x (σ₁.field ⟨x, hx₁⟩ : V) (σ₂.field ⟨x, hx₂⟩ : V) < 0 := h x hx₁ hx₂ rfl\n    refine ⟨hx₁, hx₂, σ₁.field ⟨x, hx₁⟩, σ₁.isFutureTimelike_field _, ?_, ?_⟩\n    · change field g u₂ x _ _ < 0\n      rw [← he]; exact t₁\n    · change field g u₂ x (σ₂.field ⟨x, hx₂⟩ : V) (σ₁.field ⟨x, hx₁⟩ : V) < 0\n      rw [← he, hB.symm]; exact h0\n\n/-- `field σ₂` is in the future cone of `σ₁` on `W`",
+    "why": "linking lemma"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean",
+    "old": "/-- **The metric follows the solution, for any `g`**",
+    "new": "/-- The same in the notion of `Lorentz.QuasilinearFrontier`: the time orientations agree on `W` when they agree at one point of each of its\ncomponents. -/\ntheorem sameFutureOn_of_sameOrientationAt (hW₁ : W ≤ U₁) (hW₂ : W ≤ U₂) (hu : EqOn u₁ u₂ W)\n    (ho : ∀ x ∈ W, ∃ y ∈ connectedComponentIn (W : Set V) x, SameOrientationAt σ₁ σ₂ y) : σ₁.SameFutureOn σ₂ W :=\n  fun x _ _ hx ↦ field_neg_of_sameOrientationAt σ₁ σ₂ hW₁ hW₂ hu ho x hx\n\n/-- **The metric follows the solution, for any `g`**",
+    "why": "linking lemma, on a set"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+    "old": "import LorentzScaffold.QuasilinearEquation.Theorems\n",
+    "new": "import LorentzScaffold.QuasilinearEquation.Theorems\nimport LorentzScaffold.QuasilinearEquation.Frontier\n",
+    "why": "new module"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+    "old": "* `Examples`: the wave equation",
+    "new": "* `Frontier`: the same theorems without `hstay`, by `Lorentz.QuasilinearFrontier`.\n* `Examples`: the wave equation",
+    "why": "new module"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/Probe.lean",
+    "old": "#print axioms Lorentz.arc_transfer\n#print axioms Lorentz.ambient_transfer\n",
+    "new": "",
+    "why": "dropped"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/Probe.lean",
+    "old": "#print axioms Lorentz.Quasilinear.field_neg_of_sameOrientationAt\n",
+    "new": "#print axioms Lorentz.Quasilinear.sameOrientationAt_iff_sameFutureOn\n#print axioms Lorentz.Quasilinear.field_neg_of_sameOrientationAt\n#print axioms Lorentz.Quasilinear.sameFutureOn_of_sameOrientationAt\n",
+    "why": "new"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/Probe.lean",
+    "old": "#print axioms Lorentz.Quasilinear.waveG\n",
+    "new": "#print axioms Lorentz.Quasilinear.WaveData.frontierStaysIn_of_isGHD\n#print axioms Lorentz.Quasilinear.WaveData.ers_theorem_4_79_printed_of_restart\n#print axioms Lorentz.Quasilinear.WaveData.ers_theorem_4_80_printed_of_restart\n#print axioms Lorentz.Quasilinear.waveG\n",
+    "why": "new"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+    "old": "for the 81 public declarations",
+    "new": "for the 84 public declarations",
+    "why": "count"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+    "old": "    \"Lorentz.ambient_transfer\",\n",
+    "new": "    \"Lorentz.Quasilinear.sameOrientationAt_iff_sameFutureOn\",\n    \"Lorentz.Quasilinear.sameFutureOn_of_sameOrientationAt\",\n",
+    "why": "dropped, new"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+    "old": "as in the dropped T-lor-metrics-overlap; ambient_transfer is on a manifold.",
+    "new": "as in the dropped T-lor-metrics-overlap; the comparison of relations, ambientCausality_le_of_cones and _lt_of_cones of Lorentz.QuasilinearFrontier.Metric, is on a manifold.",
+    "why": "dropped"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+    "old": "arc_transfer and ambient_transfer are AUDIT-1's code (evidence.exists_cau); exists_cau is replaced",
+    "new": "exists_cau of T-loc-quasilinear-reading's AUDIT-1 is replaced",
+    "why": "dropped"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+    "old": "hstay leaves the _printed forms by IsForwardCausalityOf.frontierStaysIn of T-loc-quasilinear-frontier, applied to two GHDs, with no new hypothesis (compiled in AUDIT-1: ers_theorem_4_79_printed_of_restart, _4_80_).",
+    "new": "hstay leaves the _printed forms with no new hypothesis: ers_theorem_4_79_printed_of_restart and _4_80_ (Frontier), by IsForwardCausalityOf.frontierStaysIn of Lorentz.QuasilinearFrontier.",
+    "why": "done"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+    "old": "  \"scaffold/LorentzScaffold/QuasilinearEquation/Examples.lean\",\n",
+    "new": "  \"scaffold/LorentzScaffold/QuasilinearEquation/Frontier.lean\",\n  \"scaffold/LorentzScaffold/QuasilinearEquation/Examples.lean\",\n",
+    "why": "new module"
+   },
+   {
+    "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+    "old": "    \"Lorentz.Quasilinear.WaveData.ers_theorem_4_80_printed\",\n    \"Lorentz.Quasilinear.WaveData.IsMUGHD.unique\",\n",
+    "new": "    \"Lorentz.Quasilinear.WaveData.ers_theorem_4_80_printed\",\n    \"Lorentz.Quasilinear.WaveData.ers_theorem_4_79_printed_of_restart\",\n    \"Lorentz.Quasilinear.WaveData.ers_theorem_4_80_printed_of_restart\",\n    \"Lorentz.Quasilinear.WaveData.IsMUGHD.unique\",\n",
+    "why": "new"
+   }
+  ]
+ },
+ "merged_graduation": [
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/Lorentz/Curves.lean",
+   "old": "  metric, `m + 1 ≤ n`). For a continuous metric Sbierski remarks after Definition 2.2 that lower\n  regularity gives the same `≪`, by smoothing, and that this argument fails for causal curves: cited,\n  not proved.\n",
+   "new": "  metric, `m + 1 ≤ n`). For a continuous metric Sbierski remarks after Definition 2.2 that lower\n  regularity gives the same `≪`, by smoothing, and that this argument fails for causal curves. The first\n  is proved for the piecewise C¹ curves, which define `≪` here:\n  `TimeOrientation.causality_lt_iff_exists_curveOn_Icc` (`Lorentz.C0Curves.Smoothing`). The second is cited.\n",
+   "why": "stale"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "For a continuous metric the remark is cited, not proved; for a smooth\n  one it is proved (`causality_lt_iff_ofClass`).",
+   "new": "The first is proved for a continuous metric and piecewise C¹ curves: `≪_W`\n  is given by the piecewise C^n timelike curves of `W`, every `n ≠ 0` (`Lorentz/C0Curves/Smoothing.lean`,\n  `causality_lt_iff_exists_curveOn_Icc`; chords in a chart, no exponential map). So `≪` is Sbierski's, and his\n  definitions are in `Lorentz/C0Curves/`. The second is cited. Locally Lipschitz timelike curves are not treated.",
+   "why": "stale"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` | a function on",
+   "new": "| `Lorentz.C0Curves.*` | Sbierski 1507.00601, § 2.1–2.2, for a continuous metric, with his piecewise smooth timelike curves: Definitions 2.1, 2.2, 2.10, 2.13, 2.14, Remarks 2.3, 2.11, Propositions 2.6, 2.7; `≪` of the package is his `≪` on every open set: a piecewise C¹ timelike curve can be replaced by a piecewise C^n one with the same ends |\n| `Lorentz.OpenFields` | a function on",
+   "why": "module table"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.Constraints",
+   "new": "import Lorentz.Constraints\nimport Lorentz.C0Curves",
+   "why": "new module"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-causal/Causal/SchwCausalLemmas.lean",
+   "old": "(`futureInextensible_of_not_continuousExtension`; the converse is Rem 2.11's failure).",
+   "new": "(`futureInextensible_of_not_continuousExtension`). The converse is not claimed: Rem 2.11, on extensions by\n  timelike curves, is no counterexample to it (its curve extends as a causal curve).",
+   "why": "wrong attribution; docstring only"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0036](entries/0036-the-constraint-equations.md) | pattern | The constraint equations, and the equations of Gauss and Codazzi |",
+   "new": "| [0036](entries/0036-the-constraint-equations.md) | pattern | The constraint equations, and the equations of Gauss and Codazzi |\n| [0037](entries/0037-timelike-curves-of-a-continuous-metric.md) | pattern | Timelike curves of a continuous metric, and Sbierski's definitions |",
+   "why": "kb"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwprop:FutureOpen\"\ndecls = [\"Causal.Causality.isOpen_Iplus\", \"Causal.Causality.isOpen_Iminus\"]\nextra_lean_files = [\"Causal/Causality.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Prop 2.6 (:291–306): in ETT the openness of I^± is an axiom of a causality (isOpen_Iplus/isOpen_Iminus), not a theorem; Sbierski's proof is what makes the curve relation of a C⁰ metric a causality. Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwprop:FutureOpen\"\ndecls = [\"Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast\", \"Causal.Causality.isOpen_Iplus\", \"Causal.Causality.isOpen_Iminus\"]\nextra_lean_files = [\"Causal/Causality.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): for a continuous metric, with the I^± of Def 2.2 and any time orientation. The Causal.* names are the layer-1 argument, the abstract use.\"\npaper_findings = [\"Precision, not an error: Props 2.6 and 2.7 (:293, :312) and the sentence at :393 use I^± or « future directed », which Def 2.2 defines for a time-oriented (M, g), and do not say « time-oriented ». They hold for every time orientation.\"]",
+   "why": "marked; bucket A"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:timelike_curve\"\ndecls = [\"Causal.Causality.ChronalCurveOn\", \"Causal.Causality.ChronalCurveOn.lt_of_lt\", \"Causal.CurveOn.restrict\"]\nextra_lean_files = [\"Causal/Curves.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.1 (:235–237): ETT's counterpart is a chronal curve of an open W (ChronalCurveOn); the two agree on a metric causality, which is causally arc-connected, proved per model. Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:timelike_curve\"\ndecls = [\"Lorentz.Metric.IsPiecewiseTimelikeCurve\", \"Lorentz.Metric.isPiecewiseTimelikeCurve_iff\", \"Lorentz.isPiecewiseContMDiff_Icc_iff\", \"Causal.Causality.ChronalCurveOn\", \"Causal.Causality.ChronalCurveOn.lt_of_lt\", \"Causal.CurveOn.restrict\"]\nextra_lean_files = [\"Causal/Curves.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): Lorentz.Metric.IsPiecewiseTimelikeCurve, clause by clause, for a continuous metric, no time orientation; it is the package's notion (isPiecewiseTimelikeCurve_iff). Piecewise smooth: finitely many closed smooth pieces on each segment of I; I has more than one point. The Causal.* names are the layer-1 argument, the abstract use.\"",
+   "why": "marked; bucket A"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:future_past_directed\"\ndecls = [\"Causal.Precausality.Iplus\", \"Causal.Precausality.Iminus\", \"Causal.Causality.dual\", \"Causal.Causality.CausallyArcConnected\"]\nextra_lean_files = [\"Causal/ArcConnected.lean\", \"Causal/Causality.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.2 (:239–246): ETT's ≪ is primitive, Sbierski's is defined by curves; they agree when the causality is causally arc-connected; 'past directed' is the time reversal C.dual. Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:future_past_directed\"\ndecls = [\"Lorentz.TimeOrientation.IsFutureDirectedCurve\", \"Lorentz.TimeOrientation.IsPastDirectedCurve\", \"Lorentz.TimeOrientation.CurveLt\", \"Lorentz.TimeOrientation.CurveGt\", \"Lorentz.TimeOrientation.timelikeFuture\", \"Lorentz.TimeOrientation.timelikePast\", \"Lorentz.TimeOrientation.isFutureDirectedCurve_iff_forall\", \"Lorentz.TimeOrientation.isPastDirectedCurve_iff_forall\", \"Lorentz.TimeOrientation.curveLt_iff\", \"Lorentz.TimeOrientation.curveGt_iff\", \"Causal.Precausality.Iplus\", \"Causal.Precausality.Iminus\", \"Causal.Causality.dual\", \"Causal.Causality.CausallyArcConnected\"]\nextra_lean_files = [\"Causal/ArcConnected.lean\", \"Causal/Causality.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): future and past directed curves, « at some point » with « and hence at all points » proved; p ≪ q, p ≫ q by curves over a segment; I^±(p, M). They are the package's ≪ and I^± (curveLt_iff, curveGt_iff), and those of g|_U for every open U (restrict_curveLt_iff). The Causal.* names are the layer-1 argument, the abstract use.\"\n\n[[row]]\nlabel = \"schwrem:setting_above_definition_time_oriented\"\ndecls = [\"Lorentz.exists_curveGt_not_restrict\", \"Lorentz.isConnected_slitSpace\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): an example in Minkowski space of any dimension at least two: U connected, q in I^+(p, M) and not in I^+(p, U).\"",
+   "why": "marked; bucket A; a row for the remark is added"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:future_past_extendible\"\ndecls = [\"Causal.Causality.FutureExtensible\", \"Causal.Causality.FutureInextensible\", \"Causal.Causality.PastInextensible\", \"Causal.Causality.Inextensible\"]\nextra_lean_files = [\"Causal/Inextensible.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.10 (:361–363): Sbierski's continuous inextendibility implies ETT's (DEC-11, DEC-13), the direction every use here needs; the converse fails (Rem 2.11). Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:future_past_extendible\"\ndecls = [\"Lorentz.FutureExtendible\", \"Lorentz.PastExtendible\", \"Lorentz.FutureInextendible\", \"Lorentz.PastInextendible\", \"Lorentz.Inextendible\", \"Lorentz.IsEndInterval\", \"Lorentz.TimeOrientation.isInextendibleTimelike_iff\", \"Lorentz.TimeOrientation.inextensible_of_inextendible\", \"Causal.Causality.FutureExtensible\", \"Causal.Causality.FutureInextensible\", \"Causal.Causality.PastInextensible\", \"Causal.Causality.Inextensible\"]\nextra_lean_files = [\"Causal/Inextensible.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): the four intervals, continuous extension to I ∪ {b}, I ∪ {a}. For timelike curves inextendible is the package's IsInextendibleTimelike, and implies ETT's inextensible (inextensible_of_inextendible), the direction every use here needs. The converse: proved for a C² metric on an open set of a finite-dimensional space, with ≤ antisymmetric and a C¹ causal field (not_isFutureEnd_of_inextensible), not settled for a continuous one; Rem 2.11 is no counterexample. Independent of OQ-114, which is about Def 2.12. The Causal.* names are the layer-1 argument, the abstract use.\"\npaper_findings = [\"Precision, not an error: Def 2.10 (:362) is for the intervals with real ends a < b; :586 calls future inextendible a curve over [0, ∞). Allow b = ∞ (no limit as s → ∞), or reparametrise.\"]\n\n[[row]]\nlabel = \"schwrem:note_notion_future_past\"\ndecls = [\"Lorentz.exists_futureExtendible_not_timelike\", \"Lorentz.nullBend_futureExtensible\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): an example in Minkowski space: t ↦ (t, t² e/2) over [0, 1), whose tangent becomes null at 1; no timelike curve extends it, whatever its parameter. For ETT, which extends by causal curves, it is extensible (nullBend_futureExtensible).\"",
+   "why": "marked; bucket A; a row for the remark is added"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwprop:UnionPasts\"\ndecls = [\"Causal.Causality.schw_prop_2_7\", \"Causal.Causality.Iminus_eq_biUnion_Ico\", \"Causal.Causality.Iplus_eq_biUnion_Ioc\"]\nextra_lean_files = [\"Causal/SchwCausalLemmas.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Prop 2.7 (:310–320) for any causality and any open W, timelike curves read as chronal curves (schw_prop_2_7; Iminus_eq_biUnion_Ico, Iplus_eq_biUnion_Ioc), with no ladder property. Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwprop:UnionPasts\"\ndecls = [\"Lorentz.TimeOrientation.timelikePast_eq_biUnion\", \"Causal.Causality.schw_prop_2_7\", \"Causal.Causality.Iminus_eq_biUnion_Ico\", \"Causal.Causality.Iplus_eq_biUnion_Ioc\"]\nextra_lean_files = [\"Causal/SchwCausalLemmas.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): for a continuous metric and a future directed timelike curve of Def 2.2 over [0, 1]. The Causal.* names are the layer-1 argument, the abstract use.\"",
+   "why": "marked; bucket A"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:timelike_separated_set\"\ndecls = [\"Causal.Causality.ChronallySeparatedOn\", \"Causal.Causality.ChronallySeparated\", \"Causal.Causality.schw_def_2_14_iff\", \"Causal.Causality.chronallySeparatedOn_iff_of_isClosed\", \"Causal.Causality.chronallySeparatedOn_of_Iplus_Iminus\", \"Causal.Causality.dual_chronallySeparatedOn\", \"Causal.Causality.ChronallySeparatedOn.symm\", \"Causal.Causality.ChronallySeparatedOn.mono\"]\nextra_lean_files = [\"Causal/SchwCausalLemmas.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.14 (:390–393): ChronallySeparatedOn (chronal curves of C or C.dual meeting K), its reformulation for K closed (schw_def_2_14_iff, causally arc-connected). Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:timelike_separated_set\"\ndecls = [\"Lorentz.Metric.TimelikeSeparated\", \"Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed\", \"Lorentz.TimeOrientation.timelikeSeparated_iff_chronallySeparated\", \"Causal.Causality.ChronallySeparatedOn\", \"Causal.Causality.ChronallySeparated\", \"Causal.Causality.schw_def_2_14_iff\", \"Causal.Causality.chronallySeparatedOn_iff_of_isClosed\", \"Causal.Causality.chronallySeparatedOn_of_Iplus_Iminus\", \"Causal.Causality.dual_chronallySeparatedOn\", \"Causal.Causality.ChronallySeparatedOn.symm\", \"Causal.Causality.ChronallySeparatedOn.mono\"]\nextra_lean_files = [\"Causal/SchwCausalLemmas.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): the definition, for timelike curves of either direction, and the sentence at :393 for K closed, both ways, with the futures and pasts of the manifold M ∖ K; for K closed it is ETT's separation. The Causal.* names are the layer-1 argument, the abstract use.\"",
+   "why": "marked; bucket A"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "label = \"schwdef:timelike_homotopic_fixed_endpoints\"\ndecls = [\"Causal.Causality.ChronalHomotopyOn\", \"Causal.Causality.ChronallyHomotopicOn\", \"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnected\", \"Causal.Causality.chronallyHomotopicOn_equivalence\", \"Causal.Causality.dual_futureOneConnectedOn\", \"Causal.IsCausalIso.futureOneConnectedOn_iff\", \"Causal.ChartIso.futureOneConnectedOn_iff\", \"Causal.Causality.futureOneConnectedOn_congr_lt\"]\nextra_lean_files = [\"Causal/TimelikeHomotopy.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-schw-layer1, 2026-11-27): Def 2.13 (:380–386): ChronalHomotopyOn, ChronallyHomotopicOn, FutureOneConnectedOn/FutureOneConnected, timelike curves read as chronal curves; under C⁰ the ETT and Sbierski notions of future one-connectedness are incomparable without a layer-3 comparison (Causal.TimelikeHomotopy's SCOPE). Lean < paper, so no anchor and no mark; the C0 model's layer 3 is in lean-lorentz in part (T-loc-c0-metric-causality, done; the binder says which properties).\"",
+   "new": "label = \"schwdef:timelike_homotopic_fixed_endpoints\"\ndecls = [\"Lorentz.TimeOrientation.TimelikeHomotopic\", \"Lorentz.TimeOrientation.IsTimelikeHomotopy\", \"Lorentz.TimeOrientation.IsFutureOneConnected\", \"Lorentz.TimeOrientation.isTimelikeHomotopy_iff\", \"Causal.Causality.ChronalHomotopyOn\", \"Causal.Causality.ChronallyHomotopicOn\", \"Causal.Causality.FutureOneConnectedOn\", \"Causal.Causality.FutureOneConnected\", \"Causal.Causality.chronallyHomotopicOn_equivalence\", \"Causal.Causality.dual_futureOneConnectedOn\", \"Causal.IsCausalIso.futureOneConnectedOn_iff\", \"Causal.ChartIso.futureOneConnectedOn_iff\", \"Causal.Causality.futureOneConnectedOn_congr_lt\"]\nextra_lean_files = [\"Causal/TimelikeHomotopy.lean\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23; AUDIT-1): homotopies by future directed timelike curves with fixed ends over [0, 1], and future one-connected. A homotopy is one of ETT's by piecewise smooth timelike curves (isTimelikeHomotopy_iff). Whether his future one-connectedness is ETT's is not proved (T-lor-chronal-polygons); the definition does not need it. The Causal.* names are the layer-1 argument, the abstract use.\"",
+   "why": "marked; bucket A"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "open question names the reading and D where only the C0 layer 3 is missing, and a note.",
+   "new": "open question names the reading and D where only the C0 layer 3 is missing, and a note. The rows marked in\n# lean-lorentz (T-loc-c0-timelike-curves, 2026-12-23) are bucket A, two remarks among them.",
+   "why": "header"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "curves are never used by the paper (:252: no smooth null curve may exist for a C⁰ metric). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [",
+   "new": "curves are never used by the paper (:252: no smooth null curve may exist for a C⁰ metric). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.Metric.IsPiecewiseTimelikeCurve; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [\"Lorentz.TimeOrientation.causality_lt_iff_exists_isFutureDirectedCurve\", ",
+   "why": "the row is served; `by`"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "(its second clause, Causal/ArcConnected.lean:127–130), the localisation, proved per model. 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [",
+   "new": "(its second clause, Causal/ArcConnected.lean:127–130), the localisation, proved per model. In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.TimeOrientation.IsFutureDirectedCurve; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [\"Lorentz.TimeOrientation.curveLt_iff\", \"Lorentz.TimeOrientation.curveGt_iff\", ",
+   "why": "the row is served; `by`"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "l.Causality.Iplus_inter_Iminus_eq_inf_of_futureOneConnectedOn, Causal.DiamondConfinement). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": "l.Causality.Iplus_inter_Iminus_eq_inf_of_futureOneConnectedOn, Causal.DiamondConfinement). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.exists_curveGt_not_restrict; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.restrict_curveLt_iff\"]",
+   "why": "the row is served; `by`"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "erski: 'the only result in causality theory for merely continuous metrics we need' (:254). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [",
+   "new": "erski: 'the only result in causality theory for merely continuous metrics we need' (:254). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.isOpen_timelikeFuture_and_timelikePast\", ",
+   "why": "the row is served; `by`"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "curves, T-loc-c0-metric-causality). Used in Thm 4.11 (:1628, with (FuturePastPreserving)). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": "curves, T-loc-c0-metric-causality). Used in Thm 4.11 (:1628, with (FuturePastPreserving)). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.TimeOrientation.timelikePast_eq_biUnion; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.timelikePast_eq_biUnion\"]",
+   "why": "the row is served; `by`"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": ", which is the direction every use here needs (the leaving curve, T-abs-schw-causal-lemmas; the flow lines of Def 5.2 (3)); the converse fails, which is Rem 2.11. 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": ", which is the direction every use here needs (the leaving curve, T-abs-schw-causal-lemmas; the flow lines of Def 5.2 (3)). The converse is proved for a C² metric on an open set of a finite-dimensional space, with ≤ antisymmetric and a C¹ causal field (Lorentz.TimeOrientation.not_isFutureEnd_of_inextensible), and is not settled for a continuous one; Rem 2.11 is no counterexample (corrected 2026-12-23). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.FutureExtendible; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.isInextendibleTimelike_iff\", \"Lorentz.TimeOrientation.inextensible_of_inextendible\"]",
+   "why": "the row is served; `by`; the text on Rem 2.11 corrected"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "That is the gap between Sbierski's notion and ETT's (DEC-11/13: extension by a causal curve, Causal.Causality.StrictlyExtends, Causal/Inextensible.lean:171): ETT's inextensibility is the weaker property. 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": "ETT extends by causal curves (DEC-11/13, Causal.Causality.StrictlyExtends, Causal/Inextensible.lean:171), and the curve of the Lean example is ETT-extensible (Lorentz.nullBend_futureExtensible); so the remark does not separate Def 2.10 from ETT's extensibility (corrected 2026-12-23). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.exists_futureExtendible_not_timelike; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.exists_futureExtendible_not_timelike\"]",
+   "why": "the row is served; `by`; the text on Rem 2.11 corrected"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "-one-connected, 3247324f), the Schwarzschild exterior (Prop 4.12) and interior (Prop 6.5). 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": "-one-connected, 3247324f), the Schwarzschild exterior (Prop 4.12) and interior (Prop 6.5). In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.TimeOrientation.TimelikeHomotopic; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.isTimelikeHomotopy_iff\"]",
+   "why": "the row is served; `by`"
+  },
+  {
+   "from": "C0Curves",
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": " Used in Thm 4.11 Steps 1.3.1, 1.5 on M_int (:1772, :1813), hence the schwarzschild entry. 2026-12-23 (planning run after the wave of 7): the printed statement, with piecewise smooth timelike curves of a continuous metric, is T-loc-c0-timelike-curves'.\"",
+   "new": " Used in Thm 4.11 Steps 1.3.1, 1.5 on M_int (:1772, :1813), hence the schwarzschild entry. In Lean as printed, for a continuous metric and piecewise smooth timelike curves, since 2026-12-23: Lorentz.Metric.TimelikeSeparated; marked (T-loc-c0-timelike-curves).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"causally_arc_connected\"]\nby = [\"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed\"]",
+   "why": "the row is served; `by`"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves.lean",
+   "old": "import LorentzScaffold.C0Curves.Smoothing\n",
+   "new": "import Lorentz.C0Curves.Smoothing\n",
+   "why": "import rename, missing from its list"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves.lean",
+   "old": "import LorentzScaffold.C0Curves.Definitions\n",
+   "new": "import Lorentz.C0Curves.Definitions\n",
+   "why": "import rename, missing from its list"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves.lean",
+   "old": "import LorentzScaffold.C0Curves.Results\n",
+   "new": "import Lorentz.C0Curves.Results\n",
+   "why": "import rename, missing from its list"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves.lean",
+   "old": "import LorentzScaffold.C0Curves.Examples\n",
+   "new": "import Lorentz.C0Curves.Examples\n",
+   "why": "import rename, missing from its list"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Definitions.lean",
+   "old": "import LorentzScaffold.C0Curves.Smoothing\n",
+   "new": "import Lorentz.C0Curves.Smoothing\n",
+   "why": "import rename, missing from its list"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Results.lean",
+   "old": "import LorentzScaffold.C0Curves.Definitions\n",
+   "new": "import Lorentz.C0Curves.Definitions\n",
+   "why": "import rename, missing from its list"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/C0Curves/Examples.lean",
+   "old": "import LorentzScaffold.C0Curves.Results\n",
+   "new": "import Lorentz.C0Curves.Results\n",
+   "why": "import rename, missing from its list"
+  },
+  {
+   "from": "C0Curves",
+   "file": "lean-lorentz/campaign/T-loc-c0-timelike-curves/Probe.lean",
+   "old": "import LorentzScaffold.C0Curves\n",
+   "new": "import Lorentz.C0Curves\n",
+   "why": "import rename, missing from its list"
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier.Abstract\n",
+   "new": "import Lorentz.QuasilinearFrontier.Abstract\n",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier.Metric\n",
+   "new": "import Lorentz.QuasilinearFrontier.Metric\n",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier.Ers\n",
+   "new": "import Lorentz.QuasilinearFrontier.Ers\n",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier.Examples\n",
+   "new": "import Lorentz.QuasilinearFrontier.Examples\n",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Metric.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier.Abstract",
+   "new": "import Lorentz.QuasilinearFrontier.Abstract",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Ers.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier.Metric",
+   "new": "import Lorentz.QuasilinearFrontier.Metric",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Examples.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier.Ers",
+   "new": "import Lorentz.QuasilinearFrontier.Ers",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-frontier/Probe.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier\n",
+   "new": "import Lorentz.QuasilinearFrontier\n",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-frontier/Probe.lean",
+   "old": "(`LorentzScaffold.QuasilinearFrontier).isPrefixOf",
+   "new": "(`Lorentz.QuasilinearFrontier).isPrefixOf",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.CauchyNotions\n",
+   "new": "import Lorentz.CauchyNotions\nimport Lorentz.QuasilinearFrontier\n",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/Lorentz/NullGeodesic/Achronal.lean",
+   "old": "are the consumer's\n  (T-loc-quasilinear-frontier).",
+   "new": "are the consumer's\n  (`Lorentz.QuasilinearFrontier`).",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/Lorentz/AmbientReading/Ers.lean",
+   "old": "`hstay` (`FrontierStaysIn`), `hstep` (`SliceRestart`), in 4.75 inside",
+   "new": "`hstay` (`FrontierStaysIn`; proved in `Lorentz.QuasilinearFrontier.Ers`, whose\n  theorems `…_of_restart` do not ask it), `hstep` (`SliceRestart`), in 4.75 inside",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/README.md",
+   "old": "\n\n## Conventions",
+   "new": "\n| `Lorentz.QuasilinearFrontier.*` | ERS 1802.03020, Theorem 4.64, Step 2: the frontier of a common development below a point of `U₁ ∩ U₂` stays in `U₂` (`Causal.Causality.FrontierStaysIn`), for two causalities, for two metrics that agree on `V`, and for `g(u, du)`, also in a component of `U₁ ∩ U₂`; Theorem 4.64, Remark 4.67, Corollaries 4.68, 4.69, 4.71, 4.73 and the agreement in Theorem 4.75 with two named hypotheses left, local uniqueness and the restart |\n\n## Conventions",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "4.82) ask of `cau u`.",
+   "new": "4.82) ask of `cau u`.\n\nTwo developments are two metrics, on two open sets of one `M`, that agree on an open `V` (`Metric.AgreeOn`,\n`TimeOrientation.SameFutureOn`, `Lorentz/QuasilinearFrontier/Metric.lean`). Their relations are compared by the arcs of\n`M` (`ambientCausality_le_of_cones`), or after restriction to `U₁ ∩ U₂` (`restrictOfLE`). On the closure of `V` only the\nmetrics are compared, not their relations: a causal curve in `∂V` is causal for the second metric because it is a null\ngeodesic, hence C¹. The time orientations are not a hypothesis when `S` is connected: they agree up to reversing one.",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0037](entries/0037-timelike-curves-of-a-continuous-metric.md) | pattern | Timelike curves of a continuous metric, and Sbierski's definitions |",
+   "new": "| [0037](entries/0037-timelike-curves-of-a-continuous-metric.md) | pattern | Timelike curves of a continuous metric, and Sbierski's definitions |\n| [0038](entries/0038-two-metrics-that-agree-on-an-open-set.md) | pattern | Two metrics that agree on an open set, and curves in its frontier |",
+   "why": "corrected: after 0037"
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersr",
+   "new": "\"Lorentz.Quasilinear.frontierStaysIn_of_isCommonDevelopment_of_isPreconnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersr",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and T-loc-quasilinear-frontier (frontier_stays_in), DEC-147's package. N",
+   "new": "and, in Lean, Lorentz.QuasilinearFrontier (frontier_stays_in; T-loc-quasilinear-frontier, done), DEC-147's package. N",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.c",
+   "new": "\"Lorentz.Quasilinear.frontierStaysIn_of_isCommonDevelopment\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.c",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and T-loc-quasilinear-frontier (frontier_stays_in), DEC-147's package. `",
+   "new": "and, in Lean, Lorentz.QuasilinearFrontier (frontier_stays_in; T-loc-quasilinear-frontier, done), DEC-147's package. `",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersc",
+   "new": "\"Lorentz.Quasilinear.frontierStaysIn_of_isCommonDevelopment_of_isPreconnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersc",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and T-loc-quasilinear-frontier (frontier_stays_in), DEC-147's package.\"\nnote = \"Cor 4.68",
+   "new": "and, in Lean, Lorentz.QuasilinearFrontier (frontier_stays_in; T-loc-quasilinear-frontier, done), DEC-147's package.\"\nnote = \"Cor 4.68",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n#",
+   "new": "\"Lorentz.Quasilinear.frontierStaysIn_of_isCommonDevelopment_of_isPreconnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n#",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and T-loc-quasilinear-frontier (frontier_stays_in), DEC-147's package.\"\nnote = \"Cor 4.6",
+   "new": "and, in Lean, Lorentz.QuasilinearFrontier (frontier_stays_in; T-loc-quasilinear-frontier, done), DEC-147's package.\"\nnote = \"Cor 4.6",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersl",
+   "new": "\"Lorentz.Quasilinear.frontierStaysIn_of_isCommonDevelopment_of_isPreconnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersl",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and T-loc-quasilinear-frontier (frontier_stays_in), DEC-147's package.\"\nnote = \"Cor 4.71",
+   "new": "and, in Lean, Lorentz.QuasilinearFrontier (frontier_stays_in; T-loc-quasilinear-frontier, done), DEC-147's package.\"\nnote = \"Cor 4.71",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersr",
+   "new": "\"Lorentz.Quasilinear.frontierStaysIn_of_isCommonDevelopment_of_isPreconnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\"]\n\n[[bind]]\nlabel = \"ersr",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and T-loc-quasilinear-frontier (frontier_stays_in), DEC-147's package.\"",
+   "new": "and, in Lean, Lorentz.QuasilinearFrontier (frontier_stays_in; T-loc-quasilinear-frontier, done), DEC-147's package.\"",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_t",
+   "new": "\"Lorentz.Quasilinear.frontierStaysIn_of_isDevelopmentIn\", \"Lorentz.TimeOrientation.causality_t",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "T-loc-quasilinear-frontier p",
+   "new": "Lorentz.QuasilinearFrontier p",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:c",
+   "new": "\"Lorentz.Quasilinear.IsForwardCausalityOf.frontierStaysIn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill\", \"Lorentz.Metric.IsConvexNormal.nestedLocal_facts\"]\n\n[[bind]]\nlabel = \"ersthm:c",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and T-loc-quasilinear-frontier (frontier_stays_in)",
+   "new": "and, in Lean, Lorentz.QuasilinearFrontier (frontier_stays_in; T-loc-quasilinear-frontier, done)",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\", \"L",
+   "new": "\"Lorentz.Quasilinear.IsForwardCausalityOf.frontierStaysIn\", \"L",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "\"T-loc-quasilinear-frontier\"",
+   "new": "\"Lorentz.Quasilinear.IsCausalityOf.frontierStaysIn_component\"",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "The quasilinear entry proves frontier_stays_in by T-loc-quasilinear-frontier;",
+   "new": "The quasilinear entry proves frontier_stays_in in Lean (Lorentz.Quasilinear.IsCausalityOf.frontierStaysIn_component, T-loc-quasilinear-frontier, done);",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "T-loc-quasilinear-frontier\n# (frontier_stays_in), and under the first two",
+   "new": "in Lean Lorentz.QuasilinearFrontier\n# (frontier_stays_in; T-loc-quasilinear-frontier, done), and under the first two",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "T-loc-quasilinear-frontier (frontier_stays_in) and, in Lean,\n",
+   "new": "and, in Lean, Lorentz.QuasilinearFrontier (frontier_stays_in) and\n",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersthm:ThmUnique\"\ndecls = [\"Causal.Causality.ers_theorem_4_64\", \"Causal.Causality.ers_theorem_4_64_maxCommonDevelopment\", \"Causal.Causality.isCommonDevelopment_maxCommonDevelopment\", \"Causal.Causality.exists_isSpacelikeBoundaryPoint\", \"Causal.Causality.exists_spacelike_boundary_point\", \"Causal.Causality.ers_theorem_4_64_of_localUniqueness\", \"Causal.Causality.IsCommonDevelopment.globallyHyperbolicOn\", \"Causal.Causality.ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_theorem_4_64_maxCommonDevelopment_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.IsCommonDevelopment.globallyHyperbolicOn_secondCountable\"]\nextra_lean_files = [\"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUnions.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/NestedCausalities.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in",
+   "new": "label = \"ersthm:ThmUnique\"\ndecls = [\"Lorentz.Quasilinear.ers_theorem_4_64_of_restart\", \"Lorentz.Quasilinear.ers_theorem_4_64_of_restart_timelike\", \"Causal.Causality.ers_theorem_4_64\", \"Causal.Causality.ers_theorem_4_64_maxCommonDevelopment\", \"Causal.Causality.isCommonDevelopment_maxCommonDevelopment\", \"Causal.Causality.exists_isSpacelikeBoundaryPoint\", \"Causal.Causality.exists_spacelike_boundary_point\", \"Causal.Causality.ers_theorem_4_64_of_localUniqueness\", \"Causal.Causality.IsCommonDevelopment.globallyHyperbolicOn\", \"Causal.Causality.ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_theorem_4_64_maxCommonDevelopment_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_theorem_4_64_of_localUniqueness_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.IsCommonDevelopment.globallyHyperbolicOn_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUnions.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/NestedCausalities.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_theorem_4_64_of_restart and Lorentz.Quasilinear.ers_theorem_4_64_of_restart_timelike keep two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5. At layer 1, one more is discharged",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersrem:RemTime\"\ndecls = [\"Causal.Causality.ers_remark_4_67\", \"Causal.Causality.ers_remark_4_67_future\", \"Causal.Causality.ers_remark_4_67_past\", \"Causal.Causality.ers_remark_4_67_globallyHyperbolicOn\", \"Causal.Causality.ers_remark_4_67_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_globallyHyperbolicOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_future_secondCountable\", \"Causal.Causality.ers_remark_4_67_past_secondCountable\", \"Causal.Causality.ers_remark_4_67_future_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_past_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.Jplus_inter_subset_of_isCauchySurfaceOn_of_t1_secondCountable\", \"Causal.Causality.Jminus_inter_subset_of_isCauchySurfaceOn_of_t1_secondCountable\"]\nextra_lean_files = [\"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUnions.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in",
+   "new": "label = \"ersrem:RemTime\"\ndecls = [\"Lorentz.Quasilinear.ers_theorem_4_64_of_restart\", \"Lorentz.Quasilinear.ers_remark_4_67_of_restart\", \"Causal.Causality.ers_remark_4_67\", \"Causal.Causality.ers_remark_4_67_future\", \"Causal.Causality.ers_remark_4_67_past\", \"Causal.Causality.ers_remark_4_67_globallyHyperbolicOn\", \"Causal.Causality.ers_remark_4_67_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_globallyHyperbolicOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_future_secondCountable\", \"Causal.Causality.ers_remark_4_67_past_secondCountable\", \"Causal.Causality.ers_remark_4_67_future_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_past_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.Jplus_inter_subset_of_isCauchySurfaceOn_of_t1_secondCountable\", \"Causal.Causality.Jminus_inter_subset_of_isCauchySurfaceOn_of_t1_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUnions.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_theorem_4_64_of_restart and Lorentz.Quasilinear.ers_remark_4_67_of_restart keep two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5. The two orientations agree at the points of S, as :915 stipulates; FollowsSolution is proved. At layer 1, one more is discharged",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"erscor:CorDisCon\"\nnl_status_override = \"proved\"\nnl_reason = \"an immediate consequence of the preceding theorem, ersthm:ThmUnique, as the sentence before it says (l.919); no proof environment\"\ndecls = [\"Causal.Causality.ers_corollary_4_68\", \"Causal.Causality.ers_corollary_4_68_eqOn\", \"Causal.Causality.ers_corollary_4_68_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_corollary_4_68_eqOn_of_isCauchySurfaceOn_secondCountable\", \"Causal.ers_corollary_4_68_etale\"]\nextra_lean_files = [\"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/ErsEtaleMghd.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in.",
+   "new": "label = \"erscor:CorDisCon\"\nnl_status_override = \"proved\"\nnl_reason = \"an immediate consequence of the preceding theorem, ersthm:ThmUnique, as the sentence before it says (l.919); no proof environment\"\ndecls = [\"Lorentz.Quasilinear.ers_corollary_4_68_of_restart\", \"Causal.Causality.ers_corollary_4_68\", \"Causal.Causality.ers_corollary_4_68_eqOn\", \"Causal.Causality.ers_corollary_4_68_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_corollary_4_68_eqOn_of_isCauchySurfaceOn_secondCountable\", \"Causal.ers_corollary_4_68_etale\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/ErsEtaleMghd.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_corollary_4_68_of_restart keeps two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5.",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"erscor:globally_defined_globally_hyperbolic\"\nnl_status_override = \"proved\"\nnl_reason = \"a special case of erscor:CorDisCon, introduced by 'In particular' (l.924): U1 = R^{d+1}, so U1 cap U2 = U2 is connected; no proof environment\"\ndecls = [\"Causal.Causality.ers_corollary_4_69\", \"Causal.Causality.isPreconnected_of_inextensibleThrough\", \"Causal.isConnected_of_curves\", \"Causal.Causality.ers_corollary_4_69_secondCountable\", \"Causal.Causality.ers_corollary_4_69_of_isCauchySurface_secondCountable\", \"Causal.Causality.isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable\"]\nextra_lean_files = [\"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/SubExtension.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in.",
+   "new": "label = \"erscor:globally_defined_globally_hyperbolic\"\nnl_status_override = \"proved\"\nnl_reason = \"a special case of erscor:CorDisCon, introduced by 'In particular' (l.924): U1 = R^{d+1}, so U1 cap U2 = U2 is connected; no proof environment\"\ndecls = [\"Lorentz.Quasilinear.ers_corollary_4_69_of_restart\", \"Causal.Causality.ers_corollary_4_69\", \"Causal.Causality.isPreconnected_of_inextensibleThrough\", \"Causal.isConnected_of_curves\", \"Causal.Causality.ers_corollary_4_69_secondCountable\", \"Causal.Causality.ers_corollary_4_69_of_isCauchySurface_secondCountable\", \"Causal.Causality.isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/SubExtension.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_corollary_4_69_of_restart keeps two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5.",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"erscor:CorSupLum\"\ndecls = [\"Causal.Causality.ers_corollary_4_71\", \"Causal.Causality.ers_lemma_4_70\", \"Causal.Causality.ers_theorem_4_64\", \"Causal.Causality.ers_corollary_4_71_secondCountable\", \"Causal.Causality.ers_corollary_4_71_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_lemma_4_70_secondCountable\"]\nextra_lean_files = [\"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/NestedCausalities.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in.",
+   "new": "label = \"erscor:CorSupLum\"\ndecls = [\"Lorentz.Quasilinear.ers_corollary_4_71_of_restart\", \"Causal.Causality.ers_corollary_4_71\", \"Causal.Causality.ers_lemma_4_70\", \"Causal.Causality.ers_theorem_4_64\", \"Causal.Causality.ers_corollary_4_71_secondCountable\", \"Causal.Causality.ers_corollary_4_71_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_lemma_4_70_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/NestedCausalities.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_corollary_4_71_of_restart keeps two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5.",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"erscor:CorUniqueSub\"\nnl_status_override = \"proved\"\nnl_reason = \"ersthm:ThmUnique together with the lemma just before it, erslem:two_ghds_subluminal_quasilinear, as the sentence before it says (l.986); no proof environment\"\ndecls = [\"Causal.Causality.ers_corollary_4_73\", \"Causal.Causality.ers_lemma_4_72\", \"Causal.Causality.ers_theorem_4_64\", \"Causal.IsMDevelopment.isUniqueDevelopment\", \"Causal.Causality.ers_corollary_4_73_secondCountable\", \"Causal.Causality.ers_corollary_4_73_of_isCauchySurfaceOn_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\", \"Causal.Causality.splitBy_of_t1_secondCountable\", \"Causal.Causality.IsCauchySurfaceOn.isAcausalOn_of_t1_secondCountable\"]\nextra_lean_files = [\"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/NestedCausalities.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in.",
+   "new": "label = \"erscor:CorUniqueSub\"\nnl_status_override = \"proved\"\nnl_reason = \"ersthm:ThmUnique together with the lemma just before it, erslem:two_ghds_subluminal_quasilinear, as the sentence before it says (l.986); no proof environment\"\ndecls = [\"Lorentz.Quasilinear.ers_corollary_4_73_of_restart\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.Causality.ers_lemma_4_72\", \"Causal.Causality.ers_theorem_4_64\", \"Causal.IsMDevelopment.isUniqueDevelopment\", \"Causal.Causality.ers_corollary_4_73_secondCountable\", \"Causal.Causality.ers_corollary_4_73_of_isCauchySurfaceOn_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\", \"Causal.Causality.splitBy_of_t1_secondCountable\", \"Causal.Causality.IsCauchySurfaceOn.isAcausalOn_of_t1_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\", \"Causal/NestedCausalities.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_corollary_4_73_of_restart keeps two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5. S is asked acausal for m where the paper prints achronal, and a Cauchy surface of U_1 for m in ETT's sense.",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersthm:ThmEx\"\ndecls = [\"Causal.Causality.ers_theorem_4_75_globallyHyperbolic\", \"Causal.Causality.ers_theorem_4_75\", \"Causal.Causality.ers_theorem_4_75_eqOn\", \"Causal.Causality.ers_theorem_4_64_in\", \"Causal.Causality.maxDevelopmentIn_eq\", \"Causal.Causality.isCauchySurfaceOn_iSup_of_inf\", \"Causal.Causality.isCauchySurfaceOn_of_componentOpens\"]\nextra_lean_files = [\"Causal/ErsUnions.lean\", \"Causal/UnionGloballyHyperbolic.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in. Since 2026-12-23 (T-abs-ers-union-gh) the union is concluded globally hyperbolic with Cauchy surface S, and its causality is not asked, only that the causalities glue (Causal.Causality.ers_theorem_4_75_globallyHyperbolic); still partial, local existence and the localisation hypotheses named. Readings OQ-57, OQ-77: ruled (DEC-162).\"",
+   "new": "label = \"ersthm:ThmEx\"\ndecls = [\"Lorentz.Quasilinear.ers_theorem_4_75_eqOn_of_restart\", \"Causal.Causality.ers_theorem_4_75_globallyHyperbolic\", \"Causal.Causality.ers_theorem_4_75\", \"Causal.Causality.ers_theorem_4_75_eqOn\", \"Causal.Causality.ers_theorem_4_64_in\", \"Causal.Causality.maxDevelopmentIn_eq\", \"Causal.Causality.isCauchySurfaceOn_iSup_of_inf\", \"Causal.Causality.isCauchySurfaceOn_of_componentOpens\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/ErsUnions.lean\", \"Causal/UnionGloballyHyperbolic.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_theorem_4_75_eqOn_of_restart keeps two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5. It asks also that each component of an overlap meet S, and that the time orientations agree on S. It is the agreement of the local developments only. Since 2026-12-23 (T-abs-ers-union-gh) the union is concluded globally hyperbolic with Cauchy surface S, and its causality is not asked, only that the causalities glue (Causal.Causality.ers_theorem_4_75_globallyHyperbolic); still partial, local existence and the localisation hypotheses named. Readings OQ-57, OQ-77: ruled (DEC-162).\"",
+   "why": "corrected: on the row as rewritten by T-abs-ers-union-gh"
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersthm:ThmMUGHD\"\ndecls = [\"Causal.ers_theorem_4_79\", \"Causal.ers_theorem_4_79_of_exists\", \"Causal.IsMDevelopment.isUniqueDevelopment\", \"Causal.IsDevelopment.exists_isMDevelopment_le\", \"Causal.ers_remark_4_78\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.ers_theorem_4_79_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\"]\nextra_lean_files = [\"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in.",
+   "new": "label = \"ersthm:ThmMUGHD\"\ndecls = [\"Causal.ers_theorem_4_79\", \"Causal.ers_theorem_4_79_of_exists\", \"Causal.IsMDevelopment.isUniqueDevelopment\", \"Causal.IsDevelopment.exists_isMDevelopment_le\", \"Causal.ers_remark_4_78\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.ers_theorem_4_79_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\"]\nextra_lean_files = [\"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in is proved at the quasilinear model since 2026-12-23 (Lorentz.Quasilinear.IsForwardCausalityOf.frontierStaysIn), if every development is globally hyperbolic, as the paper's are.",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearFrontier",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersthm:consider_subluminal_quasilinear_wave\"\ndecls = [\"Causal.ers_theorem_4_80\", \"Causal.ers_theorem_4_80_of_exists\", \"Causal.IsMaximalMDevelopment.unique\", \"Causal.IsMaximalMDevelopment.le_of_isMaximalUniqueDevelopment\", \"Causal.Causality.isCauchySurfaceOn_sSup_of_isCausal\", \"Causal.ers_remark_4_78\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.ers_theorem_4_80_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\"]\nextra_lean_files = [\"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart, frontier_stays_in.",
+   "new": "label = \"ersthm:consider_subluminal_quasilinear_wave\"\ndecls = [\"Causal.ers_theorem_4_80\", \"Causal.ers_theorem_4_80_of_exists\", \"Causal.IsMaximalMDevelopment.unique\", \"Causal.IsMaximalMDevelopment.le_of_isMaximalUniqueDevelopment\", \"Causal.Causality.isCauchySurfaceOn_sSup_of_isCausal\", \"Causal.ers_remark_4_78\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.ers_theorem_4_80_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\"]\nextra_lean_files = [\"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in is proved at the quasilinear model since 2026-12-23 (Lorentz.Quasilinear.IsForwardCausalityOf.frontierStaysIn), if every development is globally hyperbolic, as the paper's are.",
+   "why": ""
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Equation\n",
+   "new": "import Lorentz.QuasilinearEquation.Equation\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Data\n",
+   "new": "import Lorentz.QuasilinearEquation.Data\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Overlap\n",
+   "new": "import Lorentz.QuasilinearEquation.Overlap\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Family\n",
+   "new": "import Lorentz.QuasilinearEquation.Family\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Theorems\n",
+   "new": "import Lorentz.QuasilinearEquation.Theorems\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Frontier\n",
+   "new": "import Lorentz.QuasilinearEquation.Frontier\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Examples\n",
+   "new": "import Lorentz.QuasilinearEquation.Examples\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Data.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Equation\n",
+   "new": "import Lorentz.QuasilinearEquation.Equation\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Data\n",
+   "new": "import Lorentz.QuasilinearEquation.Data\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Family.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Overlap\n",
+   "new": "import Lorentz.QuasilinearEquation.Overlap\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Family\n",
+   "new": "import Lorentz.QuasilinearEquation.Family\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Frontier.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Theorems\n",
+   "new": "import Lorentz.QuasilinearEquation.Theorems\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearEquation/Examples.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation.Theorems\n",
+   "new": "import Lorentz.QuasilinearEquation.Theorems\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/Probe.lean",
+   "old": "import LorentzScaffold.QuasilinearEquation\n",
+   "new": "import Lorentz.QuasilinearEquation\n",
+   "why": "import rename"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"scaffold/LorentzScaffold/QuasilinearEquation.lean\"",
+   "new": "\"Lorentz/QuasilinearEquation.lean\"",
+   "why": "path"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"scaffold/LorentzScaffold/QuasilinearEquation/Equation.lean\"",
+   "new": "\"Lorentz/QuasilinearEquation/Equation.lean\"",
+   "why": "path"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"scaffold/LorentzScaffold/QuasilinearEquation/Data.lean\"",
+   "new": "\"Lorentz/QuasilinearEquation/Data.lean\"",
+   "why": "path"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"scaffold/LorentzScaffold/QuasilinearEquation/Overlap.lean\"",
+   "new": "\"Lorentz/QuasilinearEquation/Overlap.lean\"",
+   "why": "path"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"scaffold/LorentzScaffold/QuasilinearEquation/Family.lean\"",
+   "new": "\"Lorentz/QuasilinearEquation/Family.lean\"",
+   "why": "path"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"scaffold/LorentzScaffold/QuasilinearEquation/Theorems.lean\"",
+   "new": "\"Lorentz/QuasilinearEquation/Theorems.lean\"",
+   "why": "path"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"scaffold/LorentzScaffold/QuasilinearEquation/Frontier.lean\"",
+   "new": "\"Lorentz/QuasilinearEquation/Frontier.lean\"",
+   "why": "path"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-equation/REPORT.json",
+   "old": "\"scaffold/LorentzScaffold/QuasilinearEquation/Examples.lean\"",
+   "new": "\"Lorentz/QuasilinearEquation/Examples.lean\"",
+   "why": "path"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.QuasilinearFrontier\n",
+   "new": "import Lorentz.QuasilinearFrontier\nimport Lorentz.QuasilinearEquation\n",
+   "why": "root"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.QuasilinearFrontier.*` | ERS 1802.03020, Theorem 4.64, Step 2: the frontier of a common development below a point of `U₁ ∩ U₂` stays in `U₂` (`Causal.Causality.FrontierStaysIn`), for two causalities, for two metrics that agree on `V`, and for `g(u, du)`, also in a component of `U₁ ∩ U₂`; Theorem 4.64, Remark 4.67, Corollaries 4.68, 4.69, 4.71, 4.73 and the agreement in Theorem 4.75 with two named hypotheses left, local uniqueness and the restart |",
+   "new": "| `Lorentz.QuasilinearFrontier.*` | ERS 1802.03020, Theorem 4.64, Step 2: the frontier of a common development below a point of `U₁ ∩ U₂` stays in `U₂` (`Causal.Causality.FrontierStaysIn`), for two causalities, for two metrics that agree on `V`, and for `g(u, du)`, also in a component of `U₁ ∩ U₂`; Theorem 4.64, Remark 4.67, Corollaries 4.68, 4.69, 4.71, 4.73 and the agreement in Theorem 4.75 with two named hypotheses left, local uniqueness and the restart |\n| `Lorentz.QuasilinearEquation.*` | the quasilinear wave equation (4.61) of ERS 1802.03020, `IsSolution`; initial data on a hypersurface, `WaveData`, and their globally hyperbolic developments, `WaveData.IsGHD`; solutions that agree have the same causality; one causality for all functions, `waveCausality`, for a subluminal equation; ERS Theorems 4.79 and 4.80 in the paper's notions, with five named hypotheses; local uniqueness across a spacelike hypersurface, `UniqueNear`, `SmoothUniqueNear`, propositions |",
+   "why": "module row"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "geodesic, hence C¹. The time orientations are not a hypothesis when `S` is connected: they agree up to reversing one.\n",
+   "new": "geodesic, hence C¹. The time orientations are not a hypothesis when `S` is connected: they agree up to reversing one.\n`Quasilinear.SameOrientationAt`, a common future timelike vector at a point, is a criterion for `SameFutureOn`\n(`sameFutureOn_of_sameOrientationAt`).\n\nThe equation (4.61) is `Quasilinear.IsSolution g F U u` (`Lorentz/QuasilinearEquation/`): `u` smooth on `U`, `g(u, du)` Lorentzian there,\n`formTrace (g(u, du)) (D²u) = F(u, du)`. **`g` has the covariant components `g_{μν}`**, the inverse is taken in the equation; `V` has finite\ndimension wherever the equation is used. `g` and `F` carry no regularity in the definition: a theorem asks it. Data are `WaveData g K Sig`, an\nembedded hypersurface with `f₀`, `α₀`; `D.Solves F` is the `sol` of the theorems, and it is local. A GHD is `D.IsGHD F U u`, for any `g`: some time\norientation, globally hyperbolic, `S` met in exactly one point by every inextendible timelike curve. For a subluminal `g` the orientation can be\ntaken to increasing `x⁰`, and `waveCausality hsub u` is the causality of `g(u, du)` for every function `u`, the `cau` of the theorems.\n",
+   "why": "the representation of the equation"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.\n",
+   "new": "metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.\n\nFor (4.61) the cited fact is `Quasilinear.UniqueNear g F`, for the equation at hand, or `Quasilinear.SmoothUniqueNear V`, the same for all\nsmooth `g` and `F`. A theorem takes the first, which is weaker; for `F` only continuous it can be false (`not_uniqueNear_sqrt`).\n",
+   "why": "the cited fact of the quasilinear equation"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0038](entries/0038-two-metrics-that-agree-on-an-open-set.md) | pattern | Two metrics that agree on an open set, and curves in its frontier |",
+   "new": "| [0038](entries/0038-two-metrics-that-agree-on-an-open-set.md) | pattern | Two metrics that agree on an open set, and curves in its frontier |\n| [0039](entries/0039-the-quasilinear-equation.md) | pattern | The quasilinear equation, its data and its developments |",
+   "why": "after 0038"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "FollowsSolution is T-loc-quasilinear-equation's).",
+   "new": "FollowsSolution is\n#   Lorentz.Quasilinear.followsSolution, and CausalityFollows waveCausality_causalityFollows: T-loc-quasilinear-equation).",
+   "why": "done"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "is a named input of the quasilinear model (T-loc-quasilinear-equation), no ladder property.",
+   "new": "is no ladder property; it is proved at the quasilinear model, for any g and orientations equal at one point of each component of U₁ ∩ U₂: Lorentz.Quasilinear.followsSolution (T-loc-quasilinear-equation).",
+   "why": "done"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "note = \"Thm 4.79 (ghd_02_19.tex:1055), Causal.ErsMughd (T-abs-ers-mughd), unmarked. The MUGHD is the union of all UGHDs, glued by ers_remark_4_78 under subluminality (S acausal in the union for g(v)); non-empty by IsDevelopment.exists_isMDevelopment_le (D_m(S) ∩ U₁) and IsMDevelopment.isUniqueDevelopment (4.73). ers_theorem_4_77_greatest is not used: it is about one causality and all S-Cauchy opens, with no solution. ERS's appeal to Remark 4.67 for pairs of UGHDs (:1063) is valid (their overlap is connected, by Lemma 4.72's argument) but not checked in the paper; the Lean route bypasses it. Rebound 2026-11-23 (T-bind-curves-corollaries, DEC-190): ers_theorem_4_79_secondCountable (Causal.ErsSecondCountable) is ers_theorem_4_79 less `hmext` and `hthrough` on a Hausdorff, second countable background, with IsMDevelopment.isUniqueDevelopment_secondCountable for the non-emptiness, so curves_extend leaves the row and its Minkowski entry; ers_theorem_4_79_of_exists takes no curve hypothesis. 2026-12-23 (planning run after the wave of 7): hDm has a target, T-loc-minkowski-hypersurface-development (small pieces near each point of S; O'Neill 14.38 and 14.43 are not needed); hcau, hfollow, hloc, hglue go with T-loc-quasilinear-equation, hG with T-abs-geroch-engine; the printed theorem is T-loc-quasilinear-mughd.\"",
+   "new": "note = \"Thm 4.79 (ghd_02_19.tex:1055), Causal.ErsMughd (T-abs-ers-mughd), unmarked. The MUGHD is the union of all UGHDs, glued by ers_remark_4_78 under subluminality (S acausal in the union for g(v)); non-empty by IsDevelopment.exists_isMDevelopment_le (D_m(S) ∩ U₁) and IsMDevelopment.isUniqueDevelopment (4.73). ers_theorem_4_77_greatest is not used: it is about one causality and all S-Cauchy opens, with no solution. ERS's appeal to Remark 4.67 for pairs of UGHDs (:1063) is valid (their overlap is connected, by Lemma 4.72's argument) but not checked in the paper; the Lean route bypasses it. Rebound 2026-11-23 (T-bind-curves-corollaries, DEC-190): ers_theorem_4_79_secondCountable (Causal.ErsSecondCountable) is ers_theorem_4_79 less `hmext` and `hthrough` on a Hausdorff, second countable background, with IsMDevelopment.isUniqueDevelopment_secondCountable for the non-emptiness, so curves_extend leaves the row and its Minkowski entry; ers_theorem_4_79_of_exists takes no curve hypothesis. 2026-12-23 (planning run after the wave of 7): hDm has a target, T-loc-minkowski-hypersurface-development (small pieces near each point of S; O'Neill 14.38 and 14.43 are not needed); hcau, hfollow, hinext, hloc, hglue are discharged for the solutions of the equation, sol = WaveData.Solves F and cau = waveCausality (Lorentz.QuasilinearEquation, T-loc-quasilinear-equation): Lorentz.Quasilinear.WaveData.ers_theorem_4_79, and in the paper's notions, hstay discharged too, ers_theorem_4_79_printed_of_restart; hG with T-abs-geroch-engine; the printed theorem is T-loc-quasilinear-mughd.\"",
+   "why": "done"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "note = \"Thm 4.80 (ghd_02_19.tex:1066), Causal.ErsMughd (T-abs-ers-mughd), unmarked: the unique m-MGHD, the union of the m-GHDs (m-Cauchy by isCauchySurfaceOn_sSup_of_isCausal, implicit in the paper at :1072), contained in the MUGHD (IsMaximalMDevelopment.le_of_isMaximalUniqueDevelopment). The two example claims of :1075 are not formalised. Rebound 2026-11-23 (T-bind-curves-corollaries, DEC-190): ers_theorem_4_80_secondCountable (Causal.ErsSecondCountable) is ers_theorem_4_80 less `hmext` and `hthrough` on a Hausdorff, second countable background, so curves_extend leaves the row and its Minkowski entry. 2026-12-23 (planning run after the wave of 7): hDm has a target, T-loc-minkowski-hypersurface-development (small pieces near each point of S; O'Neill 14.38 and 14.43 are not needed); hcau, hfollow, hloc, hglue go with T-loc-quasilinear-equation, hG with T-abs-geroch-engine; the printed theorem is T-loc-quasilinear-mughd.\"",
+   "new": "note = \"Thm 4.80 (ghd_02_19.tex:1066), Causal.ErsMughd (T-abs-ers-mughd), unmarked: the unique m-MGHD, the union of the m-GHDs (m-Cauchy by isCauchySurfaceOn_sSup_of_isCausal, implicit in the paper at :1072), contained in the MUGHD (IsMaximalMDevelopment.le_of_isMaximalUniqueDevelopment). The two example claims of :1075 are not formalised. Rebound 2026-11-23 (T-bind-curves-corollaries, DEC-190): ers_theorem_4_80_secondCountable (Causal.ErsSecondCountable) is ers_theorem_4_80 less `hmext` and `hthrough` on a Hausdorff, second countable background, so curves_extend leaves the row and its Minkowski entry. 2026-12-23 (planning run after the wave of 7): hDm has a target, T-loc-minkowski-hypersurface-development (small pieces near each point of S; O'Neill 14.38 and 14.43 are not needed); hcau, hfollow, hinext, hloc, hglue are discharged for the solutions of the equation, sol = WaveData.Solves F and cau = waveCausality (Lorentz.QuasilinearEquation, T-loc-quasilinear-equation): Lorentz.Quasilinear.WaveData.ers_theorem_4_80, and in the paper's notions, hstay discharged too, ers_theorem_4_80_printed_of_restart; hG with T-abs-geroch-engine; the printed theorem is T-loc-quasilinear-mughd.\"",
+   "why": "done"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersrem:RemTime\"\ndecls = [\"Lorentz.Quasilinear.ers_theorem_4_64_of_restart\", \"Lorentz.Quasilinear.ers_remark_4_67_of_restart\", \"Causal.Causality.ers_remark_4_67\", \"Causal.Causality.ers_remark_4_67_future\", \"Causal.Causality.ers_remark_4_67_past\", \"Causal.Causality.ers_remark_4_67_globallyHyperbolicOn\", \"Causal.Causality.ers_remark_4_67_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_globallyHyperbolicOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_future_secondCountable\", \"Causal.Causality.ers_remark_4_67_past_secondCountable\", \"Causal.Causality.ers_remark_4_67_future_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_past_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.Jplus_inter_subset_of_isCauchySurfaceOn_of_t1_secondCountable\", \"Causal.Causality.Jminus_inter_subset_of_isCauchySurfaceOn_of_t1_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUnions.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_theorem_4_64_of_restart and Lorentz.Quasilinear.ers_remark_4_67_of_restart keep two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5. The two orientations agree at the points of S, as :915 stipulates; FollowsSolution is proved. At layer 1, one more is discharged (curves_extend discharged on ETT's spacetimes, Causal.Causality.curvesExtendOn_of_t1_secondCountable). Readings open: OQ-57. Second countable forms (T-abs-ers-4-64-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T1/T2, second countable background, hacausal/hsplit traded for S Cauchy in a causally arc-connected U₁ where not discharged (Causal.Ers464SecondCountable); still partial, the other localisation hypotheses named.\"",
+   "new": "label = \"ersrem:RemTime\"\ndecls = [\"Lorentz.Quasilinear.ers_remark_4_67_orientation_of_sameOrientationAt\", \"Lorentz.Quasilinear.followsSolution\", \"Lorentz.Quasilinear.ers_theorem_4_64_of_restart\", \"Lorentz.Quasilinear.ers_remark_4_67_of_restart\", \"Causal.Causality.ers_remark_4_67\", \"Causal.Causality.ers_remark_4_67_future\", \"Causal.Causality.ers_remark_4_67_past\", \"Causal.Causality.ers_remark_4_67_globallyHyperbolicOn\", \"Causal.Causality.ers_remark_4_67_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_globallyHyperbolicOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_future_secondCountable\", \"Causal.Causality.ers_remark_4_67_past_secondCountable\", \"Causal.Causality.ers_remark_4_67_future_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.ers_remark_4_67_past_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.Jplus_inter_subset_of_isCauchySurfaceOn_of_t1_secondCountable\", \"Causal.Causality.Jminus_inter_subset_of_isCauchySurfaceOn_of_t1_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearEquation/Overlap.lean\", \"../lean-lorentz/Lorentz/QuasilinearFrontier/Ers.lean\", \"Causal/Ers464SecondCountable.lean\", \"Causal/ErsUnions.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in (Theorem 4.64, Step 2) is proved at the quasilinear model since 2026-12-23 (T-loc-quasilinear-frontier): Lorentz.Quasilinear.ers_theorem_4_64_of_restart and Lorentz.Quasilinear.ers_remark_4_67_of_restart keep two named hypotheses, the local uniqueness of Prop 4.63 and the restart of Steps 3 to 5. The two orientations agree at the points of S, as :915 stipulates; FollowsSolution is proved. At layer 1, one more is discharged (curves_extend discharged on ETT's spacetimes, Causal.Causality.curvesExtendOn_of_t1_secondCountable). The second sentence with the orientations compared at one point only, and hstay kept: Lorentz.Quasilinear.ers_remark_4_67_orientation_of_sameOrientationAt (T-loc-quasilinear-equation). Readings: OQ-57, ruled by DEC-162. Second countable forms (T-abs-ers-4-64-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T1/T2, second countable background, hacausal/hsplit traded for S Cauchy in a causally arc-connected U₁ where not discharged (Causal.Ers464SecondCountable); still partial, the other localisation hypotheses named.\"",
+   "why": "the Lean over the solutions of the equation; the rulings"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersthm:ThmMUGHD\"\ndecls = [\"Causal.ers_theorem_4_79\", \"Causal.ers_theorem_4_79_of_exists\", \"Causal.IsMDevelopment.isUniqueDevelopment\", \"Causal.IsDevelopment.exists_isMDevelopment_le\", \"Causal.ers_remark_4_78\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.ers_theorem_4_79_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\"]\nextra_lean_files = [\"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in is proved at the quasilinear model since 2026-12-23 (Lorentz.Quasilinear.IsForwardCausalityOf.frontierStaysIn), if every development is globally hyperbolic, as the paper's are. Readings open: OQ-41, OQ-57, OQ-78. Second countable forms (T-abs-ers-4-72-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T2, second countable background (Causal.ErsSecondCountable); still partial, the other localisation hypotheses named.\"",
+   "new": "label = \"ersthm:ThmMUGHD\"\ndecls = [\"Lorentz.Quasilinear.WaveData.ers_theorem_4_79_printed_of_restart\", \"Lorentz.Quasilinear.WaveData.ers_theorem_4_79_printed\", \"Lorentz.Quasilinear.WaveData.ers_theorem_4_79\", \"Causal.ers_theorem_4_79\", \"Causal.ers_theorem_4_79_of_exists\", \"Causal.IsMDevelopment.isUniqueDevelopment\", \"Causal.IsDevelopment.exists_isMDevelopment_le\", \"Causal.ers_remark_4_78\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.ers_theorem_4_79_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearEquation/Frontier.lean\", \"../lean-lorentz/Lorentz/QuasilinearEquation/Theorems.lean\", \"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in is proved at the quasilinear model since 2026-12-23 (Lorentz.Quasilinear.IsForwardCausalityOf.frontierStaysIn), if every development is globally hyperbolic, as the paper's are. For the solutions of (4.61) with initial data, in the paper's notions of GHD and UGHD (2026-12-23, T-loc-quasilinear-equation): Lorentz.Quasilinear.WaveData.ers_theorem_4_79_printed_of_restart. Five named hypotheses stay: the existence of a GHD (Thm 4.75), the m-GHD inside a GHD (O'Neill 14.38, 14.43), global hyperbolicity from a Cauchy surface (Geroch), Prop 4.63, and Steps 3–5 of Thm 4.64. Readings: OQ-41, OQ-57, OQ-78, ruled by DEC-161 and DEC-162. Second countable forms (T-abs-ers-4-72-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T2, second countable background (Causal.ErsSecondCountable); still partial, the other localisation hypotheses named.\"",
+   "why": "the Lean over the solutions of the equation; the rulings"
+  },
+  {
+   "from": "QuasilinearEquation",
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "label = \"ersthm:consider_subluminal_quasilinear_wave\"\ndecls = [\"Causal.ers_theorem_4_80\", \"Causal.ers_theorem_4_80_of_exists\", \"Causal.IsMaximalMDevelopment.unique\", \"Causal.IsMaximalMDevelopment.le_of_isMaximalUniqueDevelopment\", \"Causal.Causality.isCauchySurfaceOn_sSup_of_isCausal\", \"Causal.ers_remark_4_78\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.ers_theorem_4_80_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\"]\nextra_lean_files = [\"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in is proved at the quasilinear model since 2026-12-23 (Lorentz.Quasilinear.IsForwardCausalityOf.frontierStaysIn), if every development is globally hyperbolic, as the paper's are. Readings open: OQ-78. Second countable forms (T-abs-ers-4-72-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T2, second countable background (Causal.ErsSecondCountable); still partial, the other localisation hypotheses named.\"",
+   "new": "label = \"ersthm:consider_subluminal_quasilinear_wave\"\ndecls = [\"Lorentz.Quasilinear.WaveData.ers_theorem_4_80_printed_of_restart\", \"Lorentz.Quasilinear.WaveData.IsMaximalMGHD.unique\", \"Lorentz.Quasilinear.WaveData.ers_theorem_4_80_printed\", \"Lorentz.Quasilinear.WaveData.ers_theorem_4_80\", \"Causal.ers_theorem_4_80\", \"Causal.ers_theorem_4_80_of_exists\", \"Causal.IsMaximalMDevelopment.unique\", \"Causal.IsMaximalMDevelopment.le_of_isMaximalUniqueDevelopment\", \"Causal.Causality.isCauchySurfaceOn_sSup_of_isCausal\", \"Causal.ers_remark_4_78\", \"Causal.Causality.ers_corollary_4_73\", \"Causal.ers_theorem_4_80_secondCountable\", \"Causal.IsMDevelopment.isUniqueDevelopment_secondCountable\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/QuasilinearEquation/Frontier.lean\", \"../lean-lorentz/Lorentz/QuasilinearEquation/Theorems.lean\", \"Causal/ErsMughd.lean\", \"Causal/ErsSecondCountable.lean\", \"Causal/ErsUniqueness.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nnotes = \"Unmarked, partial (T-cur-ers-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/ers-predictability/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness, slice_restart. frontier_stays_in is proved at the quasilinear model since 2026-12-23 (Lorentz.Quasilinear.IsForwardCausalityOf.frontierStaysIn), if every development is globally hyperbolic, as the paper's are. For the solutions of (4.61) with initial data, in the paper's notions (2026-12-23, T-loc-quasilinear-equation): Lorentz.Quasilinear.WaveData.ers_theorem_4_80_printed_of_restart, and IsMaximalMGHD.unique; the five named hypotheses are those of ersthm:ThmMUGHD. Readings: OQ-78, ruled by DEC-162. Second countable forms (T-abs-ers-4-72-second-countable, 2026-11-22, DEC-190): curves_extend and the through-hypotheses discharged on a T2, second countable background (Causal.ErsSecondCountable); still partial, the other localisation hypotheses named.\"",
+   "why": "the Lean over the solutions of the equation; the rulings"
+  }
+ ],
+ "graduation": "see merged_graduation, entries with from = QuasilinearEquation",
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0037-timelike-curves-of-a-continuous-metric.md",
+   "content": "---\nid: 0037\ntitle: \"Timelike curves of a continuous metric, and Sbierski's definitions\"\nkind: pattern\ncreated: 2026-12-23\n---\n- For a continuous metric `≪_W` is given by timelike curves of any class: `causality_lt_iff_exists_curveOn_Icc` gives a piecewise C^n curve of W over a given [a, b], n ≠ 0. Use it in place of `exists_isPiecewiseTimelike_of_lt`, which needs a C² metric.\n- Sbierski's printed definitions (1507.00601, § 2.1–2.2) are in `Lorentz/C0Curves/`. To use one, convert with `isFutureDirectedCurve_iff`, `curveLt_iff`, `restrict_curveLt_iff` and work with `IsPiecewiseTimelike` and `τ.causality`.\n- `Metric.IsPiecewiseTimelikeCurve` has corners and asks no time orientation; `Metric.IsTimelikeCurve` has no corner.\n- Inextendible (Def 2.10, no continuous extension) implies ETT's Inextensible (`inextensible_of_inextendible`). The converse is `not_isFutureEnd_of_inextensible`, for a C² metric with a C¹ causal field and ≤ antisymmetric; for a continuous metric it is open. Rem 2.11 is not a counterexample to it.\n- A timelike curve of Minkowski space with a null end tangent: `nullBend`. A connected open set where `≪_U` is smaller than `≪_M`: `slitSpace`.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0038-two-metrics-that-agree-on-an-open-set.md",
+   "content": "---\nid: 0038\ntitle: \"Two metrics that agree on an open set, and curves in its frontier\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Two metrics on two open sets U₁, U₂ of M: for the relations, compare the cones with ambientCausality_le_of_cones, ambientCausality_lt_of_cones. For curves, restrict both to U₁ ∩ U₂ with Metric.restrictOfLE and come back with restrictOfLE_ambientCausality_iff and ambientCausality_causalCurveIn_iff.\n- A causal curve that leaves an open W has no end point in W there: exists_first_exit, then futureInextensible_of_forall_not_tendsto. It meets a Cauchy surface of W by FutureInextensible.exists_mem_of_mem_Jminus. State it for the future and get the past by dual.\n- A causal curve in the frontier of V is causal for a second metric that agrees with the first on V only: it must be achronal, hence a null geodesic (causalCurveIn_of_mem_closure). A general causal curve in ∂V need not be.\n- Time orientations of two developments with a connected S need no hypothesis: sameFutureOn_or_reverse, and reversing σ₂ dualises its causality.\n- Test metrics for exG with u = f(t): profile_*. The causal relation of a band is explicit (profileTime_ambient_le_iff), so causal convexity of a region is an inequality, and a Cauchy surface passes to it by IsCauchySurfaceOn.of_causallyConvexIn. Two such u are not two solutions of one equation.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0039-the-quasilinear-equation.md",
+   "content": "---\nid: 0039\ntitle: \"The quasilinear equation, its data and its developments\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The solutions of (4.61): `Quasilinear.IsSolution g F U u`, `g` covariant. With data: `WaveData.Solves F`, the `sol` of the ERS theorems. A GHD of the paper: `WaveData.IsGHD F U u`, for any `g`. To pass to `Causal.IsDevelopment` for a subluminal `g`: `isGHD_iff`, `isMGHD_iff`, with `cau = waveCausality hsub`; both need `S` connected and m-GHDs also `S` m-acausal.\n- `g^{μν} T_{μν}` is `formTrace`; `formTrace_eq_sum` gives it in a basis, `formTrace_smulRight` on `c ℓ ⊗ ℓ`, `formTrace_minkowskiForm` for Minkowski. A function of one linear form is the cheap test of a wave operator (`formTrace_comp_phase`). In infinite dimension the trace is 0.\n- Two causalities of `g(u, du)` on an overlap: `ambientCausality_iff_of_eqOn`, from `SameOrientationAt` at one point of each component; for a subluminal `g` and forward orientations `sameOrientationAt_of_forward` gives it everywhere. In terms of `SameFutureOn` (entry 0038): `sameOrientationAt_iff_sameFutureOn`, `sameFutureOn_of_sameOrientationAt`.\n- Local uniqueness: a theorem takes `UniqueNear g F`; the cited theorem is `SmoothUniqueNear V`. Do not state `UniqueNear` without a regularity of `F` as true: `not_uniqueNear_sqrt`.\n"
+  }
+ ],
+ "base": "The lists were replayed on the files as on disk when this audit was written, with the uncommitted edits of T-abs-ers-union-gh to binder.toml and curation.toml. If those files change again, an old may no longer occur once.",
+ "independence": "SmoothUniqueNear, IsGHD.exists_forward, the linking lemmas and Frontier.lean are the auditor's own Lean and statements: they need a reader other than the auditor."
+}
