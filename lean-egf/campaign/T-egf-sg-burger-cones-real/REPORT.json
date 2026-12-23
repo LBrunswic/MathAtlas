@@ -1,0 +1,88 @@
+{
+ "target": "T-egf-sg-burger-cones-real",
+ "package": "T-egf-sg-burger-cones-real",
+ "files": [
+  "scaffold/EGFScaffold/SpectralGap/BurgerConesReal.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "build_checks": [
+  "taskset -c 0-5 lake env lean -DwarningAsError=true scaffold/EGFScaffold/SpectralGap/BurgerConesReal.lean: exit 0, no output. No lake build (dispatch).",
+  "#print axioms of the 7 declarations: each exactly [propext, Classical.choice, Quot.sound].",
+  "The same source elaborated with `import EGF` in place of its one import: exit 0, no name clash with EGF.",
+  "Instances in the same scratch file: the iff applied at (-2, 1/2) and (3, -1/3), where |m m'| = 1; its failure at (2, 1/3) and (0, 5); the loss form at (-2, 1/2) for every Borel probability measure mu with mu {0} = 0, so the hypotheses on nu are satisfiable."
+ ],
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "tex_lines": [
+    810,
+    818
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "decls": [
+    "EGF.burger_real_sum_defects",
+    "EGF.burger_real_coneUnion_loss",
+    "EGF.burger_real_coneUnion_iff_of_pos",
+    "EGF.burger_real_coneUnion_iff"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Shalom Lemma 2.2: nu a finitely additive probability on the Borel sets of R^2 minus {0}",
+     "here": "kept",
+     "note": "nu : Set (Fin 2 -> R) -> R, nonnegative and additive on disjoint Borel sets, nu({0}^c) = 1; nu({0}) free and unused"
+    },
+    {
+     "paper": "Shalom Lemma 2.2: m = m' = 1",
+     "here": "weakened",
+     "note": "any real m, m' with |m m'| >= 1, necessary for the cone-union form"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "EGF.burgerConeAB_iff",
+  "EGF.burgerConeCD_iff",
+  "EGF.burger_two_images"
+ ],
+ "changes_from_audit3_source": [
+  "names: mem_AB_iff, mem_CD_iff, two_losses -> burgerConeAB_iff, burgerConeCD_iff, burger_two_images; coneUnion_of_pos -> burger_real_sum_defects (its proof's sum form, without normalisation) and burger_real_coneUnion_loss (stated for |m m'| >= 1 and any signs, not only m, m' > 0)",
+  "added: burger_real_coneUnion_iff_of_pos, the iff for every constant 0 < c <= 1/4; the target's statement is its case c = 1/4"
+ ],
+ "docstring_edits": [
+  {
+   "file": "lean-egf/EGF/SpectralGap/BurgerCones.lean",
+   "old": "fails when `|m m'| < 1` (a point mass); Shalom's form with an arbitrary Borel `Y` is not refuted (the point",
+   "new": "fails when `|m m'| < 1` (a point mass), and only then (`EGF.burger_real_coneUnion_iff`, `EGF/SpectralGap/BurgerConesReal.lean`); Shalom's form with an arbitrary Borel `Y` is not refuted (the point"
+  },
+  {
+   "file": "lean-egf/EGF/SpectralGap/BurgerCones.lean",
+   "old": "any real `|m|, |m'| ≥ 1`; its cone-union form is false if `|m m'| < 1` (Shalom's",
+   "new": "any real `|m|, |m'| ≥ 1`; its cone-union form holds iff `|m m'| ≥ 1` (`EGF.burger_real_coneUnion_iff`, `EGF/SpectralGap/BurgerConesReal.lean`) (Shalom's"
+  },
+  {
+   "file": "lean-egf/EGF/SpectralGap/BurgerCones.lean",
+   "old": "cone-union form only: it fails for `|m m'| < 1`. For `|m m'| ≥ 1 > min(|m|, |m'|)` it holds too, not\nproved here: for `m, m' > 0`, `up m` and `lo m'` map `A ∪ B` into itself with disjoint images, and\n`up(-m)`, `lo(-m')` do so on `C ∪ D`, so the four losses add up to at least `1`.\n",
+   "new": "cone-union form only: it fails for `|m m'| < 1`. It holds iff `|m m'| ≥ 1`\n(`EGF.burger_real_coneUnion_iff`, in `EGF/SpectralGap/BurgerConesReal.lean`); this file\nproves the case `|m|, |m'| ≥ 1`.\n"
+  },
+  {
+   "file": "lean-egf/EGF/SpectralGap/BurgerCones.lean",
+   "old": "/-- On `ℝ²` the hypothesis of the cone-union form cannot be dropped: if `|m m'| < 1`, the point\nmass at `(1, |m'|)` (a finitely additive probability on the Borel sets of `ℝ² ∖ {0}`) is moved by\n`0` by each of the four shears on each of the two cone unions. Shalom's form with an arbitrary\nBorel `Y` is not refuted: the point mass is moved by `1` on `{(1, |m'|)}`. -/\n",
+   "new": "/-- On `ℝ²` the hypothesis of the cone-union form cannot be dropped: if `|m m'| < 1`, the point\nmass at `(1, |m'|)` (a finitely additive probability on the Borel sets of `ℝ² ∖ {0}`) is moved by\n`0` by each of the four shears on each of the two cone unions. The form holds iff `|m m'| ≥ 1`\n(`EGF.burger_real_coneUnion_iff`, `EGF/SpectralGap/BurgerConesReal.lean`). Shalom's form with\nan arbitrary Borel `Y` is not refuted: the point mass is moved by `1` on `{(1, |m'|)}`. -/\n"
+  }
+ ],
+ "kb_proposals": [
+  "Amend 0042: on R^2 the cone-union form of Burger's lemma holds iff |m m'| >= 1 (EGF.burger_real_coneUnion_iff); for |m m'| >= 1 with min(|m|, |m'|) < 1 use the sum form EGF.burger_real_sum_defects at (|m|, |m'|) (burgerShears_abs), since EGF.burger_sum_defects_of_additive needs both >= 1."
+ ],
+ "notes": "Completeness only: no constant in use changes; 1807/94400 does not come from this lemma. No curation row discusses the lemma, so no curation note. The docstring edits were applied to a scratch copy of BurgerCones.lean (see docstring_edits_check); the first two are inside table rows, which already exceed 100 columns, as elsewhere in that table.",
+ "docstring_edits_check": "All four old strings match once; the edited copy elaborates with -DwarningAsError=true (exit 0); no new line over 100 columns outside the table rows; SCOPE still starts within the first 8000 characters."
+}

@@ -1,0 +1,102 @@
+{
+ "target": "T-egf-quant-two-heads",
+ "auditor_round": 4,
+ "scope": "The passages of AUDIT-3 as applied in the four Lean files; SYNTHESIS.md Q13, round-7-summary.md and the six rewritten notes.",
+ "verdict": "minor",
+ "file_verdict": "clean",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not affected: comments only."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "not rerun",
+  "how": "Nothing built (a gate is running); the diff of the four files holds comment lines only."
+ },
+ "checks": {
+  "1_lean": "The five corrected texts of AUDIT-3 are present verbatim, each once, the replaced texts are gone, lines within 100 columns; the git diff of the four files shows nothing else.",
+  "2_findings": "F1 to F10 are carried into Q13: verdict table, sections (a) and (b), side-by-side table, table of claims; and into the summary: verdicts, deciding sources, novelty list. No statement of O(log n) without expanders, of Cayley graphs in takano2023self, of an equality with the routing of schapira2017oblivious, or of the Lovasz consequence without the standard Borel space or the hand proof remains.",
+  "3_summary": "The JSON texts at its end equal corrected_new_texts of AUDIT-3 exactly. The verdict table is right. No edit.",
+  "4_notes": "schapira2017oblivious, laroche2022non, christensen2026beyond, takano2023self, sherman2013nearly, nagasawa1964time read in full: consistent with the sources as read in AUDIT-3 and with Q13. For nagasawa1964time only consistency was checked, not its text.",
+  "5_agreement": "Q13 and the Lean passages agree, except for the four places G1 to G4, where Q13 is the looser of the two."
+ },
+ "findings": [
+  {
+   "id": "G1",
+   "severity": "minor",
+   "where": "references/egf-spectral-gap/SYNTHESIS.md: Q13, safe sentence, one head",
+   "what": "Three points. The visits are those of T steps only for a = 0. The horizon in Christensen et al. gives a resolvent, not a truncated potential ('itself such an h-transform'). The mean length is bounded by 1 + eps/2 + a + T, not by T, and for a sampler that is approximate: the error is not mentioned.",
+   "edits": [
+    {
+     "file": "references/egf-spectral-gap/SYNTHESIS.md",
+     "lines": "1729",
+     "old": "With V a truncated Green potential of the target, the expected moves are those\nof T steps of the inverse random walk from the target, read backwards; for a diffusion stopped at an exponential\ntime the reversal is itself such an h-transform (Christensen et al.). We bound the mean length of the\nmemoryless sampler by the usual L² bound on the mixing time of the walk. »",
+     "new": "With V a truncated Green potential of the target, plus a constant a ≥ 0, the\nexpected moves are, for a = 0, those of T steps of the inverse random walk from the target, read backwards; for a\ndiffusion stopped at an exponential time the reversal is itself an h-transform, by the resolvent of the target\n(Christensen et al.). From the uniform source, the memoryless sampler is within ε of the target in total variation\nand its mean length is at most 1 + ε/2 + a + T, T the usual L² bound on the mixing time of the walk. »"
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "severity": "minor",
+   "where": "references/egf-spectral-gap/SYNTHESIS.md: Q13, safe sentence, two heads",
+   "what": "The description by two walks from the source and the target fits the first round only, as the Lean text and the section above say; the later rounds start from the two parts of the residual.",
+   "edits": [
+    {
+     "file": "references/egf-spectral-gap/SYNTHESIS.md",
+     "lines": "1734",
+     "old": "« The two-head flow adds the expected moves of a random walk from the source and\nthose of an inverse random walk from the target, read backwards:",
+     "new": "« The first round of the two-head flow adds the expected moves of a random walk from\nthe source and those of an inverse random walk from the target, read backwards:"
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "severity": "minor",
+   "where": "references/egf-spectral-gap/SYNTHESIS.md: Q13 (a), Length",
+   "what": "The mean length is an upper bound, and the 1 is missing (EGF.isQuantSampler_sourceFlow: 1 + eps/2 + a + T).",
+   "edits": [
+    {
+     "file": "references/egf-spectral-gap/SYNTHESIS.md",
+     "lines": "1641",
+     "old": "The mean\nlength is then T, plus a, plus the cost of the error.",
+     "new": "The mean\nlength is then at most 1 + T + a + ε/2, ε the total defect."
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "severity": "minor",
+   "where": "references/egf-spectral-gap/SYNTHESIS.md: Q13 (b), {S, T}",
+   "what": "1 + 10*94400/1807 = 523.41, so 'approximately 523.5' is a rounded-up bound written as an approximation.",
+   "edits": [
+    {
+     "file": "references/egf-spectral-gap/SYNTHESIS.md",
+     "lines": "1684",
+     "old": "E τ ≤ 1 + 10·94400/1807 ≈ 523.5, against",
+     "new": "E τ ≤ 1 + 10·94400/1807 ≤ 523.5, against"
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml: row def:universal_family, end of the T-egf-quant-two-heads note",
+   "what": "'no literature check' is no longer true and contradicts the prior-work paragraph now in TwoHeads.lean.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "35",
+     "old": "no corrections entry; no literature check, no novelty claimed.\"",
+     "new": "no corrections entry; prior work in the module docstring (literature round 7, 2026-12-23), no novelty claimed.\""
+    }
+   ]
+  }
+ ],
+ "edits_checked": "Each old matches exactly once; applied together to copies, curation.toml parses. G5 changes a curated note, so the ledger must be recurated as usual."
+}

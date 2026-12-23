@@ -82,7 +82,23 @@ necessary; without any gap the statement on all bounded densities can fail
 (`EGF.translations_not_isUniversalFamily`). At paired translations the potential flow has smaller
 proved bounds. Only upper bounds on `𝔼τ` are compared: the least `𝔼τ` is not determined. The bound
 for `{S, T}` is large because its certified contraction is weak. The iteration is the usual
-successive approximation; no literature check was made for this file and no novelty is claimed.
+successive approximation.
+
+**Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q13). *Policy.* The edge flow of the
+first round of (4) adds two walks: `k` steps by the `Φᵢ` from `F_init`, and `l` steps by the `Φᵢ⁻¹`
+from `F_term`, read backwards. The ends of the two legs differ, which is the defect left to (3). On
+finite connected undirected graphs the oblivious routing of schapira2017oblivious (Algorithm 1) has
+the same two legs, with steps that depend on the time, and is exact between two points. That a
+process with a `σ`-finite visit measure has the visits of one memoryless policy is laroche2022non
+(Theorem 3, Markov decision processes). *Exactness.* Routing the residual again is a known device
+(sherman2013nearly, maximum flow on finite undirected graphs). By hand, not proved here: on a
+standard Borel space, a one-sided gap and lovasz2021flows (Theorem 4.11, a cut condition) give exact
+flows between any two bounded densities, without inverse moves, with an outflow mass linear in the
+bounds and no formula. *Length.* The routing of schapira2017oblivious has `2k` steps, `k` of the
+order of `log(2/π_min)` over the logarithm of the inverse second eigenvalue: `O(log n)` on regular
+expanders, not on every graph. Not found in the literature round of 2026-12-23: the memoryless
+policy given by two functions, and its exactness and logarithmic length on measure-preserving
+families. "Not found" is not a claim of novelty.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-quant-two-heads` (`papers/egf/programme/roadmap.toml`). `exists_softmax_of_edgeFlow` repeats

@@ -1,0 +1,38 @@
+{
+ "target": "T-egf-sg-burger-cones-real",
+ "auditor_round": 1,
+ "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/BurgerConesReal.lean",
+ "verdict": "clean",
+ "file_verdict": "clean",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, rightly: nothing of Bekka-Guivarc'h's Theorem 5 is proved. The four statements are the cone-union form of Shalom's Lemma 2.2 and its threshold, as the docstring says."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the file: exit 0, no output. #print axioms of all 7 declarations: exactly propext, Classical.choice, Quot.sound. With `import EGF` in place of its import: no error, no name clash. No lake build (dispatch)."
+ },
+ "checks": {
+  "statements": "Elaborated types read. nu ranges over all Set (Fin 2 -> R) -> R that are nonnegative and additive on disjoint Borel sets, with nu({0}^c) = 1; values on non-Borel sets are unconstrained and harmless, since the cone unions and their images are Borel. The iff is for all real m, m', zero included; the _of_pos form for every 0 < c <= 1/4. The sum form has no normalisation; the loss form is signed (nu Y - nu(gY)), stronger than the absolute value.",
+  "converse": "The witness of burger_real_fails_of_abs_mul_lt_one is the point mass at (1, |m'|), a member of the same class (same three hypotheses, literally); all eight moves are 0, so every c > 0 is refuted.",
+  "direct": "Rederived by hand. On A u B a common image point gives a1 = m' a0 + m m' a1 + b1 > a1, strict because m' a0 > 0, so m m' = 1 is allowed. On C u D (a0 <= 0, a1 > 0): b0 = a0 - m a1 < 0, so b1 > 0 is needed, but b1 = a1 + m' a0 - m m' a1 <= 0. Mixed-sign cases fail on the sign of b0. Four losses add up to at least 1, so one is at least 1/4. Signs: burgerShears_abs.",
+  "instances": "Compiled: the loss form at (-2, 1/2) for every Borel probability measure with no mass at 0 (hypotheses satisfiable); the iff at (3, -1/3); its failure at (2, 1/3) with c = 1/1000.",
+  "numerics": "Exact rational arithmetic, about 40000 random sums of 1 to 6 point masses, |m m'| >= 1, about 40 % or more at exactly 1, half of the points on critical positions, random signs for the loss form: no sum below the total mass, equality often reached; largest loss never below 1/4 of the mass, 1/4 reached. The point mass at (1, |m'|): all eight moves 0 in 7361 random cases with |m m'| < 1.",
+  "existing_file": "Consistent with burger_lemma_real, burger_real_fails_of_abs_mul_lt_one (used, not reproved) and burgerConclusion_quarter_iff (on Z^2, |m m'| >= 1 is m, m' nonzero). No declaration duplicated: burger_sum_defects_of_additive needs m, m' >= 1 and uses inclusions into single cones, which fail below 1.",
+  "docstring": "Contract kept: label at main.tex:811, theorem 810-817 and use 818 checked, quote as printed, checklist, SCOPE at character 3527, provenance. It says that no constant in use improves; checked: FourMovesSharp.lean imports GabberGalilTorus and does not use the cone lemma, BurgerTorus.lean calls burger_sum_defects on Z^2. The 1/8 remark at m = m' = 1/2 is true (two steps of up(1/2) make up 1). Only table rows exceed 100 columns.",
+  "held_edits": "The four docstring edits each match once (lines 44, 56, 71, 964). Applied to a scratch copy: elaborates with warnings as errors, SCOPE at character 4705, no new line over 100 columns outside the two table rows already longer; every new sentence true. They name EGF/SpectralGap/BurgerConesReal.lean, so apply them with the graduation, not before.",
+  "kb_proposal": "True as worded, and consistent with entry 0042.",
+  "scope": "In lean-egf only the dispatched file and the campaign directory are new; no tracked file of lean-egf or papers/egf is modified. The other changes in the checkout belong to other loops."
+ },
+ "findings": [],
+ "remarks": [
+  "No change needed: with `import Mathlib` added to its imports the file stops compiling (the four `simpa using congrFun hab _` at lines 156, 157, 184, 186: simp then takes another normal form). Neither its own import nor `import EGF` triggers it. If it ever breaks after a mathlib bump or a change of imports, rewrite with shearUp_mulVec and shearLo_mulVec first."
+ ]
+}

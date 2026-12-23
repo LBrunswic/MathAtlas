@@ -93,7 +93,10 @@ a gap, "for all bounded densities" fails for translations; some pairs still have
 **Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q12). The policy is the *electric walk*
 of finite graphs (kelner2010electric), used for generation by kolesov2026electric (Def. 3.1, Cor.
 3.3); shaul2025flow has the formula in continuous time. Flows on measure spaces: lovasz2021flows
-(Thm 4.11, 4.17). Least length as a transport cost, finite graphs: maksimov2026your (Thm 3.2),
+(Thm 4.11, 4.17); by hand, not proved here, on a standard Borel space and under a one-sided gap,
+Thm 4.11 gives exact flows between any two bounded densities, also without inverse moves, with an
+outflow mass linear in the bounds and no formula (SYNTHESIS.md, Q13).
+Least length as a transport cost, finite graphs: maksimov2026your (Thm 3.2),
 morozov2026learning. The failure for `T^{±1}`, `T` ergodic, is read off a statement on coboundaries:
 adams2017joint (Remark 9.8). Cutting the Neumann series, as in the logarithmic bound:
 schild2018localization (Ex. 1.2). Mean length as total flow: morozov2025revisiting (Prop. 3.12),

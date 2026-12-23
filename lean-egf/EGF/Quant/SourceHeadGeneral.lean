@@ -66,6 +66,10 @@ translations and `M₀ ≥ 9.06` for the explicit pair; at the other translation
 is not exhibited (source `λ`, a target of density in `[0, 2]`) and depends on `b`.
 Families whose translations or weights `w` vary are not excluded. `V` depends on the pair;
 nothing says that training finds it. `S²` is not treated: no unconditional gap is in the library.
+**Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q13): on a standard Borel space the
+approximation in (2) is a case of brunswic2026universality (preprint, v1, Theorems 8 and 20, at
+`p = 2`), which assumes a finite mixing sum, here at most `1/g` by (N), and states no length. What
+(1) adds is an explicit bounded `V`, the outflow mass and the bound on `𝔼τ`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-quant-source-head-general` (`papers/egf/programme/roadmap.toml`). Nothing from GFNBounds.

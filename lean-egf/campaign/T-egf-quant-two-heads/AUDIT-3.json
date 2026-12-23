@@ -1,0 +1,153 @@
+{
+ "target": "T-egf-quant-two-heads",
+ "auditor_round": 3,
+ "scope": "The five docstring edits proposed by literature round 7 (round-7-summary.md, SYNTHESIS.md Q13). The Lean statements are not re-audited; AUDIT-2 stands for them.",
+ "verdict": "major",
+ "file_verdict": "major",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not affected: comments only."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "not rerun",
+  "how": "Nothing was changed and nothing was built; the edits are to comments."
+ },
+ "checks": {
+  "1_attributions": "Read in references/egf-spectral-gap/text/. That levin2008markov has no L2 statement for a general initial law rests on the KB's note; its Theorem 12.4 and Lemma 12.18 were read and assume reversibility. Right as they stand: laroche2022non Theorem 3 (infinite spaces, no discount), lovasz2021flows Theorem 4.11, morozov2025revisiting Lemma 3.4 and Prop. 3.8, brunswic2026universality Theorems 8 and 20. The latter do contain the family: star backward policy frozen, free star inflow, the forward policy varying with the inflow. They are for a general Markov kernel preserving a finite measure; the formula alpha_i = w_i V(Phi_i x)/PV(x) is our special case and is not written there. Where the round goes further: F1, F2, F5, F6, F7.",
+  "2_lovasz": "Right. Capacity psi = c sum_i w_i (id, Phi_i)_* lambda. With f = 1_S - lambda(S), psi(S x S^c) = c(|f|^2 - <Pf, f>) >= c g lambda(S) lambda(S^c). For phi of mean 0, int_S phi = lambda(S^c) int_S phi - lambda(S) int_(S^c) phi <= (sup phi - inf phi) lambda(S) lambda(S^c). So c = (sup phi - inf phi)/g <= (M0 + M1)/g is enough, and a feasible flow has a density h <= 1 for psi, that is edges J_i = c w_i h_i, with mass at most c. The orientation is that of flow matching. Neither inverses nor reversibility are used; a contracting power implies the one-sided gap. Linear programming on random permutation families: no failure. Extension to any probability space: true by hand, not by the cited theorem (the divergence is weak*-weak continuous from L-infinity(psi) to L2(lambda), so the image of 0 <= h <= 1 is convex and weakly compact; separate by f in L2 and use the coarea formula). The corrected text claims standard Borel only.",
+  "3_own_theorems": "The norm gap implies the hypotheses of Theorem 20 at p = 2, see F9. Edit 2 is true as proposed.",
+  "4_dropped_text": "Two true statements were lost and are restored: the successive approximation (edit 1), and 'the flows' with the detailed-balance reading (edit 3). 'No literature check was made' is rightly removed.",
+  "5_format": "Each old, proposed or corrected, matches exactly once, also when applied in order; every new line has at most 100 columns."
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "where": "proposed edit 1, lean-egf/EGF/Quant/TwoHeads.lean",
+   "what": "'On finite undirected graphs, O(log n) for each pair of points' is false as an attribution. The routing has 2k steps, k = log(2/pi_min)/log(1/lambda_bar), which is O(log n) on regular expanders, not on every graph (a cycle needs order n^2 log n by this formula). The O(log n) that the paper states is a performance ratio, a congestion, again for expanders; the length 2k is read off Algorithm 1.",
+   "source": "schapira2017oblivious, Algorithm 1 line 8, Theorem 1.4 and the paragraph after it",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "where": "proposed edit 1, lean-egf/EGF/Quant/TwoHeads.lean",
+   "what": "'this is the oblivious routing' goes further than the source. Its second leg applies the reversal operators to the law actually reached by the first leg, which makes the routing exact between two points; ours adds the reversed walk itself, and its two legs do not meet. The operators coincide, the edge flows do not unless e_i A^k = e_j A^k. The published r_ij is moreover a net (antisymmetric) flow. Also 'One round is ... from F_init' describes the first round only: the later rounds start from e+ and e-, not from the two laws.",
+   "source": "schapira2017oblivious, Algorithm 1 lines 14-18, Lemmas 2.1-2.3",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "where": "proposed edit 1, lean-egf/EGF/Quant/TwoHeads.lean",
+   "what": "Theorem 3 is wider than 'finite visits': any Markov decision process, infinite state and action spaces, discount or not, a sigma-finite occupancy measure. sherman2013nearly iterates on the residual for approximate maximum flow on finite undirected graphs, with a last step by a spanning tree; the setting should be named.",
+   "source": "laroche2022non, Theorem 3 and section 1; sherman2013nearly, after Lemma 2.2",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "where": "proposed edit 1, lean-egf/EGF/Quant/TwoHeads.lean",
+   "what": "The reading of Theorem 4.11 is right, but the source is on a standard Borel space and the sentence does not say so, while the Lean theorems hold on any measurable space. 'Can be read off' hides a short proof (choice of the capacity, two inequalities): 'by hand, not proved here' is the accurate wording. The former true sentence 'The iteration is the usual successive approximation' was dropped; restored.",
+   "source": "lovasz2021flows, Theorem 4.11 and section 2",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "where": "proposed edit 3, lean-egf/EGF/Quant/SourceHead.lean",
+   "what": "'The policy is the time reversal of a random walk started at the target' is not true for a fixed horizon T: that reversal depends on the time, and only the visits agree, as Q13 itself says. The walk is the one of the inverse moves, and the constant a is extra. In christensen2026beyond the reversal is homogeneous because the horizon is exponential, and the potential is the resolvent G_r, not a truncated sum.",
+   "source": "christensen2026beyond, 3.3 and 3.4 Example 1; laroche2022non 1.1",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "where": "proposed edit 3, lean-egf/EGF/Quant/SourceHead.lean",
+   "what": "takano2023self does not speak of Cayley graphs (the word does not occur), and one of its three puzzles, the 15 puzzle, is not one: the legal moves depend on the state. It has one goal state, excludes redundant moves in the experiments, and uses the prediction for a search, not for sampling.",
+   "source": "takano2023self, sections 3, 4.4, 6",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "where": "proposed edit 3, lean-egf/EGF/Quant/SourceHead.lean",
+   "what": "'T is the classical L2 mixing time (levin2008markov, montenegro2006mathematical)': T is an upper bound, from a start of density <= M, not the mixing time. levin2008markov has the L2 statement for reversible chains and point starts only (Theorem 12.4, Lemma 12.18; no warm start), so it does not cover a non-symmetric P. montenegro2006mathematical covers it, on finite chains, for any initial density (Prop. 2.12, Cor. 2.14, (2.11)).",
+   "source": "notes and text of both; montenegro2006mathematical section 2.3",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "where": "proposed edit 3, lean-egf/EGF/Quant/SourceHead.lean",
+   "what": "Theorems 8 and 20 are cited without their setting: a preserved finite measure, L^p densities of equal mass with p < infinity, a density action bounded on L^p. The former text said that a positive backward policy determines 'the forward policy and the flows' and that '(1) is detailed balance with a frozen backward policy'; both are true (Lemma 3.4, Prop. 3.8) and were dropped. Restored.",
+   "source": "brunswic2026universality, Theorems 8, 20 and the reading after the proof; morozov2025revisiting",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F9",
+   "severity": "minor",
+   "where": "proposed edit 4, lean-egf/EGF/Quant/SourceHeadGeneral.lean",
+   "what": "'(2) is a case of brunswic2026universality' holds for the approximation, on a standard Borel space, at p = 2: the measure is preserved, the density action of sum_i w_i delta_(Phi_i^-1) is P, and (N) gives sum_n |P^n - Pi| <= sum_n (1 - g)^n = 1/g, the term n = 0 included. The source gives a free inflow f >= 0, whereas our family asks V bounded and bounded below by a positive constant; the hypotheses and that restriction should be visible. What (1) adds is also the explicit V and its bounds, not the length alone.",
+   "source": "brunswic2026universality, Theorem 20; EGF.sourceHeadFamily; EGF.isQuantSampler_sourceFlow_pair",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  },
+  {
+   "id": "F10",
+   "severity": "minor",
+   "where": "proposed edit 5, lean-egf/EGF/Quant/ExactSteering.lean",
+   "what": "The inference from Theorem 4.11 is stated without 'not proved here' and without the standard Borel hypothesis, in a file whose other claims are proved.",
+   "source": "lovasz2021flows, Theorem 4.11",
+   "fix": "Use the corrected new text of this edit, in corrected_new_texts."
+  }
+ ],
+ "corrected_new_texts": [
+  {
+   "edit": 1,
+   "file": "lean-egf/EGF/Quant/TwoHeads.lean",
+   "status": "corrected",
+   "old": "for `{S, T}` is large because its certified contraction is weak. The iteration is the usual\nsuccessive approximation; no literature check was made for this file and no novelty is claimed.\n",
+   "new": "for `{S, T}` is large because its certified contraction is weak. The iteration is the usual\nsuccessive approximation.\n\n**Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q13). *Policy.* The edge flow of the\nfirst round of (4) adds two walks: `k` steps by the `Φᵢ` from `F_init`, and `l` steps by the `Φᵢ⁻¹`\nfrom `F_term`, read backwards. The ends of the two legs differ, which is the defect left to (3). On\nfinite connected undirected graphs the oblivious routing of schapira2017oblivious (Algorithm 1) has\nthe same two legs, with steps that depend on the time, and is exact between two points. That a\nprocess with a `σ`-finite visit measure has the visits of one memoryless policy is laroche2022non\n(Theorem 3, Markov decision processes). *Exactness.* Routing the residual again is a known device\n(sherman2013nearly, maximum flow on finite undirected graphs). By hand, not proved here: on a\nstandard Borel space, a one-sided gap and lovasz2021flows (Theorem 4.11, a cut condition) give exact\nflows between any two bounded densities, without inverse moves, with an outflow mass linear in the\nbounds and no formula. *Length.* The routing of schapira2017oblivious has `2k` steps, `k` of the\norder of `log(2/π_min)` over the logarithm of the inverse second eigenvalue: `O(log n)` on regular\nexpanders, not on every graph. Not found in the literature round of 2026-12-23: the memoryless\npolicy given by two functions, and its exactness and logarithmic length on measure-preserving\nfamilies. \"Not found\" is not a claim of novelty.\n"
+  },
+  {
+   "edit": 2,
+   "file": "lean-egf/EGF/Quant/SourceHead.lean",
+   "status": "unchanged",
+   "old": "proved bound, and it too is given by one scalar function. What this file adds: the forward policy\nneeds no inverse move, so four independent translations are covered; the backward policy is fixed;\nfor `a > 0` the weights are bounded below, and they are continuous when `f` is.\n",
+   "new": "proved bound, and it too is given by one scalar function. The differences: here the forward policy\nneeds no inverse move, so four independent translations are covered; the backward policy is fixed;\nfor `a > 0` the weights are bounded below, and they are continuous when `f` is. The policy itself is\nknown (SCOPE, prior work).\n"
+  },
+  {
+   "edit": 3,
+   "file": "lean-egf/EGF/Quant/SourceHead.lean",
+   "status": "corrected",
+   "old": "unconditional gap is in the library. **Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`,\nQ12 (c)): on finite graphs a fixed positive backward policy determines the forward policy and the\nflows (morozov2025revisiting, Lemma 3.4, Prop. 3.8), so (1) is detailed balance with a frozen\nbackward policy. Not found there: (2), and the bound of (3).\n",
+   "new": "unconditional gap is in the library.\n\n**Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q12 (c) and Q13). *Policy: known.* The\nflows with a frozen backward policy that preserves a finite measure and with a free inflow, on a\nstandard Borel space, are those of brunswic2026universality (preprint, v1, Theorems 8 and 20): any\ntwo `Lᵖ` densities of equal mass, `1 ≤ p < ∞`, are joined up to an arbitrarily small residual if the\nmixing sum on `Lᵖ` is finite, by the truncated Neumann series. Here the backward policy is\n`∑ᵢ wᵢ δ_{Φᵢ⁻¹}`; under (N) the sum on `L²` is at most `1/g`. For `a = 0` the edge flow of (3) is\nthat of `T` steps by the `Φᵢ⁻¹` from the target, read backwards; only the visits agree, that\nreversal depending on the time. For diffusions stopped at an exponential time the reversal is\nitself an h-transform, by the Green potential of the target (christensen2026beyond, §3.4). For\nRubik's cube and two other puzzles, takano2023self learns the last move of a random scramble from\nthe state alone, and uses it for search. On finite graphs a positive backward policy determines the\nforward policy and the flows (morozov2025revisiting, Lemma 3.4, Prop. 3.8), so (1) is detailed\nbalance with a frozen backward policy. (2): under (I), `wᵢ V(x) V(Φᵢ x)` is symmetric, as for the\nwalk of a weighted graph. *Length:* `T` is the usual bound on the `L²` mixing time from a density\n`≤ M`, for a norm gap (montenegro2006mathematical, §2.3, finite chains). Not found in the literature\nround of 2026-12-23: the bound of (3) for a stopped policy, and the gap transfer of (2) in this\nform. \"Not found\" is not a claim of novelty.\n"
+  },
+  {
+   "edit": 4,
+   "file": "lean-egf/EGF/Quant/SourceHeadGeneral.lean",
+   "status": "corrected",
+   "old": "Families whose translations or weights `w` vary are not excluded. `V` depends on the pair;\nnothing says that training finds it. `S²` is not treated: no unconditional gap is in the library.\n",
+   "new": "Families whose translations or weights `w` vary are not excluded. `V` depends on the pair;\nnothing says that training finds it. `S²` is not treated: no unconditional gap is in the library.\n**Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q13): on a standard Borel space the\napproximation in (2) is a case of brunswic2026universality (preprint, v1, Theorems 8 and 20, at\n`p = 2`), which assumes a finite mixing sum, here at most `1/g` by (N), and states no length. What\n(1) adds is an explicit bounded `V`, the outflow mass and the bound on `𝔼τ`.\n"
+  },
+  {
+   "edit": 5,
+   "file": "lean-egf/EGF/Quant/ExactSteering.lean",
+   "status": "corrected",
+   "old": "(Thm 4.11, 4.17). Least length as a transport cost, finite graphs: maksimov2026your (Thm 3.2),\n",
+   "new": "(Thm 4.11, 4.17); by hand, not proved here, on a standard Borel space and under a one-sided gap,\nThm 4.11 gives exact flows between any two bounded densities, also without inverse moves, with an\noutflow mass linear in the bounds and no formula (SYNTHESIS.md, Q13).\nLeast length as a transport cost, finite graphs: maksimov2026your (Thm 3.2),\n"
+  }
+ ],
+ "remarks": [
+  "SYNTHESIS.md Q13 and round-7-summary.md repeat F1 in their verdict tables (O(log n) known on finite undirected graphs) and F6 (Cayley graphs); the body of Q13 gives the right k. Not edited.",
+  "brunswic2026universality: the KB records v1 as withdrawn in v2 for an administrative reason, second hand. The corrected texts say preprint, v1; whether to cite it is for the author.",
+  "Optional, by hand: for {S, T}, from lambda to nu <= 10 lambda, check 2 gives E tau <= 1 + 10*94400/1807 = 523.5 (rounded up), so the proved 8441 is not the cost of having no inverses."
+ ]
+}

@@ -62,9 +62,10 @@ At `M = 1000` the separation is proved: every `λ`-preserving policy needs `𝔼
 `torusTarget 2 1000`, and uniform forward weights at zero translations need `𝔼τ ≥ 3913.97` on the
 centred square. At `M = 10` it is not: the known lower bound for the square is `33.129`
 (`EGF.square_side_by_side`). At paired translations the potential flow is exact, with a smaller
-proved bound, and it too is given by one scalar function. What this file adds: the forward policy
+proved bound, and it too is given by one scalar function. The differences: here the forward policy
 needs no inverse move, so four independent translations are covered; the backward policy is fixed;
-for `a > 0` the weights are bounded below, and they are continuous when `f` is.
+for `a > 0` the weights are bounded below, and they are continuous when `f` is. The policy itself is
+known (SCOPE, prior work).
 
 ## Hypothesis checklist
 
@@ -96,10 +97,25 @@ The gap of (2) is tiny for concentrated targets
 (for `V` as in (3), `m/m' ≥ a/(a + TM)` is all that is proved) and is **not** what (3) uses. The
 lower bounds hold for the stated policies and targets only; the least `𝔼τ` is not determined, and
 the two logarithmic constants of `minimalMoves_sourceHead_two_sided` differ. `S²` is not treated: no
-unconditional gap is in the library. **Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`,
-Q12 (c)): on finite graphs a fixed positive backward policy determines the forward policy and the
-flows (morozov2025revisiting, Lemma 3.4, Prop. 3.8), so (1) is detailed balance with a frozen
-backward policy. Not found there: (2), and the bound of (3).
+unconditional gap is in the library.
+
+**Prior work** (`references/egf-spectral-gap/SYNTHESIS.md`, Q12 (c) and Q13). *Policy: known.* The
+flows with a frozen backward policy that preserves a finite measure and with a free inflow, on a
+standard Borel space, are those of brunswic2026universality (preprint, v1, Theorems 8 and 20): any
+two `Lᵖ` densities of equal mass, `1 ≤ p < ∞`, are joined up to an arbitrarily small residual if the
+mixing sum on `Lᵖ` is finite, by the truncated Neumann series. Here the backward policy is
+`∑ᵢ wᵢ δ_{Φᵢ⁻¹}`; under (N) the sum on `L²` is at most `1/g`. For `a = 0` the edge flow of (3) is
+that of `T` steps by the `Φᵢ⁻¹` from the target, read backwards; only the visits agree, that
+reversal depending on the time. For diffusions stopped at an exponential time the reversal is
+itself an h-transform, by the Green potential of the target (christensen2026beyond, §3.4). For
+Rubik's cube and two other puzzles, takano2023self learns the last move of a random scramble from
+the state alone, and uses it for search. On finite graphs a positive backward policy determines the
+forward policy and the flows (morozov2025revisiting, Lemma 3.4, Prop. 3.8), so (1) is detailed
+balance with a frozen backward policy. (2): under (I), `wᵢ V(x) V(Φᵢ x)` is symmetric, as for the
+walk of a weighted graph. *Length:* `T` is the usual bound on the `L²` mixing time from a density
+`≤ M`, for a norm gap (montenegro2006mathematical, §2.3, finite chains). Not found in the literature
+round of 2026-12-23: the bound of (3) for a stopped policy, and the gap transfer of (2) in this
+form. "Not found" is not a claim of novelty.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-quant-source-head` (`papers/egf/programme/roadmap.toml`). Nothing from GFNBounds.

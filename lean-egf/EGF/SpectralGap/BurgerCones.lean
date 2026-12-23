@@ -41,7 +41,7 @@ The cited lemma (`shalom1999bounded` Lemma 2.2, Burger; OCR of the Numdam scan, 
 | `burger_lemma`, `burger_lemma_of_one_le`, `burger_lemma_loss` | (3) **the lemma on `ℤ²`** for every `m, m' ≠ 0`, constant `1/4`, and the moved mass is lost |
 | `burger_sum_defects` | the four defects (one per shear) **add up** to at least `ν(ℤ² ∖ 0)`, `m, m' ≥ 1` |
 | `burger_lemma_mean`, `burger_lemma_real`, `burger_lemma_of_additive` | finitely additive versions: means on `ℤ²`; Shalom's printed Lemma 2.2 on `ℝ²` (Borel), real `|m|, |m'| ≥ 1` |
-| `burger_real_fails_of_abs_mul_lt_one` | on `ℝ²` the cone-union form (`Y ∈ {A ∪ B, C ∪ D}`) fails when `|m m'| < 1` (a point mass); Shalom's form with an arbitrary Borel `Y` is not refuted (the point mass is moved by `1` on `{p}`) |
+| `burger_real_fails_of_abs_mul_lt_one` | on `ℝ²` the cone-union form (`Y ∈ {A ∪ B, C ∪ D}`) fails when `|m m'| < 1` (a point mass), and only then (`EGF.burger_real_coneUnion_iff`, `EGF/SpectralGap/BurgerConesReal.lean`); Shalom's form with an arbitrary Borel `Y` is not refuted (the point mass is moved by `1` on `{p}`) |
 | `burger_isGreatest`, `burger_lemma_sharp`, `burgerConclusion_quarter_iff` | `1/4` is the best constant of the cone-union form (`Y ∈ {A ∪ B, C ∪ D}`), for every `m, m' ≠ 0` (not of the arbitrary-`Y` form); on `ℤ²` the lemma holds iff `m ≠ 0 ∧ m' ≠ 0` |
 | `burger_kazhdan_eighth`, `burger_kazhdan_kassabov`, `burger_kazhdan_kassabov_sharp` | (4) combinatorial halves: per-set bounds `2ε` force `ε ≥ 1/8`; `2ε√ν(Y) + ε²` force `ε ≥ (√3 − √2)/2`, sharp |
 | `tsum_indicator_image_SL` | reindexing a mass by `g ∈ SL₂(ℤ)` (the `Equiv` `toLin' g`) |
@@ -53,7 +53,7 @@ The cited lemma (`shalom1999bounded` Lemma 2.2, Burger; OCR of the Numdam scan, 
 | `ν ≥ 0`, `Summable ν`, `ν 0 = 0`, `∑' ν = 1` | ✓ carried (`burger_lemma`) |
 | `m, m' ≥ 1` (the plan's generalisation of `m = 1`) | ⚠ weakened: `m ≠ 0`, `m' ≠ 0`; necessary (`burger_fails_of_zero`) |
 | countable additivity (`Summable`) | ⚠ weakened: finite additivity suffices (`burger_lemma_mean`) |
-| Shalom: finitely additive probability on the Borel sets of `ℝ² ∖ {0}`, `g ∈ {T^±, S^±}` | ✓ carried at `m = m' = 1` (`burger_lemma_real`), any real `|m|, |m'| ≥ 1`; its cone-union form is false if `|m m'| < 1` (Shalom's arbitrary-`Y` form is not refuted) |
+| Shalom: finitely additive probability on the Borel sets of `ℝ² ∖ {0}`, `g ∈ {T^±, S^±}` | ✓ carried at `m = m' = 1` (`burger_lemma_real`), any real `|m|, |m'| ≥ 1`; its cone-union form holds iff `|m m'| ≥ 1` (`EGF.burger_real_coneUnion_iff`, `EGF/SpectralGap/BurgerConesReal.lean`) (Shalom's arbitrary-`Y` form is not refuted) |
 | "a Borel set `Y`" | ✓ carried; conclusion strengthened: `Y` is `A ∪ B` or `C ∪ D` |
 | Kassabov 4.4: `|μ(gB) − μ(B)| ≤ 2ε√μ(B) + ε²`, `ε` a norm | ✓ a hypothesis of the combinatorial half; `ε ≥ 0` named (`hε0`) |
 
@@ -68,9 +68,9 @@ the image `{g k | k ∈ Y}` (the four shears are closed under inverse, so the pu
 gives the same `∃`); the cones are the dispatch's sign conditions (the angles are in the
 docstrings, not proved); on `ℝ²`, a finitely additive probability on the Borel sets of `ℝ² ∖ {0}`
 is a set function on the Borel sets of `ℝ²` with `ν({0}ᶜ) = 1`. The `ℝ²` boundary concerns the
-cone-union form only: it fails for `|m m'| < 1`. For `|m m'| ≥ 1 > min(|m|, |m'|)` it holds too, not
-proved here: for `m, m' > 0`, `up m` and `lo m'` map `A ∪ B` into itself with disjoint images, and
-`up(-m)`, `lo(-m')` do so on `C ∪ D`, so the four losses add up to at least `1`.
+cone-union form only: it fails for `|m m'| < 1`. It holds iff `|m m'| ≥ 1`
+(`EGF.burger_real_coneUnion_iff`, in `EGF/SpectralGap/BurgerConesReal.lean`); this file
+proves the case `|m|, |m'| ≥ 1`.
 Shalom's arbitrary-`Y` form is not refuted for `|m m'| < 1` (at `m = m' = 1/2` it holds with a
 constant `≥ 1/8`, since `up(1/2)² = up 1`, `lo(1/2)² = lo 1`). No `sorry`, no named `Prop`.
 
@@ -963,8 +963,9 @@ theorem mem_burgerConeAB_of_pos {k : Fin 2 → ℝ} (h0 : 0 < k 0) (h1 : 0 ≤ k
 
 /-- On `ℝ²` the hypothesis of the cone-union form cannot be dropped: if `|m m'| < 1`, the point
 mass at `(1, |m'|)` (a finitely additive probability on the Borel sets of `ℝ² ∖ {0}`) is moved by
-`0` by each of the four shears on each of the two cone unions. Shalom's form with an arbitrary
-Borel `Y` is not refuted: the point mass is moved by `1` on `{(1, |m'|)}`. -/
+`0` by each of the four shears on each of the two cone unions. The form holds iff `|m m'| ≥ 1`
+(`EGF.burger_real_coneUnion_iff`, `EGF/SpectralGap/BurgerConesReal.lean`). Shalom's form with
+an arbitrary Borel `Y` is not refuted: the point mass is moved by `1` on `{(1, |m'|)}`. -/
 theorem burger_real_fails_of_abs_mul_lt_one {m m' : ℝ} (h : |m * m'| < 1) :
     ∃ ν : Set (Fin 2 → ℝ) → ℝ, (∀ S, MeasurableSet S → 0 ≤ ν S) ∧
       (∀ S T, MeasurableSet S → MeasurableSet T → Disjoint S T → ν (S ∪ T) = ν S + ν T) ∧
