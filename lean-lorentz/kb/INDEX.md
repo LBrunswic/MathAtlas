@@ -90,4 +90,5 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0082](entries/0082-many-maximal-developments.md) | pattern | Many maximal developments of the same data, by Zorn's lemma and a crossing |
 | [0083](entries/0083-changing-a-hodograph-solution-far-away.md) | pattern | Changing a hodograph solution far away: a profile with the same tails, and data of compact support |
 | [0084](entries/0084-moving-the-pin-of-causal.md) | pattern | Moving the pin of lean-causal |
+| [0085](entries/0085-future-one-connected-by-a-common-clock.md) | pattern | Future one-connected, by a common clock and common timelike segments |
 | [0086](entries/0086-null-frontiers-by-density-points.md) | pattern | Null frontiers by density points, and a finite measure of the class of Lebesgue on a manifold |

@@ -23,7 +23,7 @@ A change of time is a function `h`, piecewise of class C^n, with `h(t) - h(s) â‰
 
 ## SCOPE (disclosed)
 
-* Changes of time of `[0, 1]` onto itself only. That positive one-sided derivatives give such a lower bound is not stated.
+* Changes of time of `[0, 1]` onto itself only. That positive one-sided derivatives give such a lower bound is `exists_rate_of_deriv_pos` (`Lorentz.CommonClock`).
 * The inverse is not treated for the analytic class.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

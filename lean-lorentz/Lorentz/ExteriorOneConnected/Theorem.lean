@@ -1,4 +1,4 @@
-import Lorentz.ExteriorOneConnected.Time
+import Lorentz.CommonClock
 import Lorentz.ExteriorOneConnected.Radius
 
 /-!
@@ -30,7 +30,7 @@ convex, which is the sign of the curvature of the paper. Neither completeness no
 | paper hypothesis | here |
 |---|---|
 | `d ≥ 3`, `m > 0` | ✓ carried, `[Fact (3 ≤ d)]`, `[Fact (0 < m)]` |
-| smooth curves | ⚠ weakened: class C^k, `k : ℕ∞`, `k ≠ 0` |
+| piecewise smooth curves, and homotopies through such curves | ✓ `k = ∞`; besides, for each natural number `k ≠ 0`, curves and homotopies of class C^k |
 
 ## SCOPE (disclosed)
 
@@ -164,22 +164,10 @@ theorem timelikeHomotopic_of_snd_eq (hk : k ≠ 0) {c₀ c₁ : ℝ → extPlane
   have hseg : ∀ u ∈ Icc (0 : ℝ) 1, ∀ {x y : ℝ}, x < y → Icc x y ⊆ Icc 0 1 → (planeLineTime d m).IsTimelikeSegment k c₀ x y → (planeLineTime d m).IsTimelikeSegment k c₁ x y →
       (planeLineTime d m).IsTimelikeSegment k (G u) x y := fun u hu x y hxy hsub k0 k1 ↦
     isTimelikeSegment_ofTort_combo hk hxy (k0.congr fun s _ ↦ e0 s) (k1.congr fun s hs ↦ e1 s (hsub hs)) hu
-  have hcurve : ∀ u ∈ Icc (0 : ℝ) 1, (planeLineTime d m).IsFutureDirectedCurve k (Icc 0 1) (G u) := fun u hu ↦ by
-    refine (TimeOrientation.isFutureDirectedCurve_iff hk').2 ⟨h0'.1, ordConnected_Icc, fun t ht r hr hrt ↦ ?_, fun t ht r hr hrt ↦ ?_⟩
-    · obtain ⟨x, hx, k0⟩ := h0'.2.left t ht r hr hrt
-      obtain ⟨y, hy, k1⟩ := h1'.left t ht r hr hrt
-      have h3 : max x y < t := max_lt hx.2 hy.2
-      exact ⟨max x y, ⟨hx.1.trans (le_max_left _ _), h3⟩, hseg u hu h3 (Icc_subset_Icc (hr.1.trans (hx.1.trans (le_max_left _ _))) ht.2)
-        (k0.mono hk' (le_max_left _ _) h3 le_rfl) (k1.mono hk' (le_max_right _ _) h3 le_rfl)⟩
-    · obtain ⟨x, hx, k0⟩ := h0'.2.right t ht r hr hrt
-      obtain ⟨y, hy, k1⟩ := h1'.right t ht r hr hrt
-      have h3 : t < min x y := lt_min hx.1 hy.1
-      exact ⟨min x y, ⟨h3, (min_le_left _ _).trans hx.2⟩, hseg u hu h3 (Icc_subset_Icc ht.1 ((min_le_left _ _).trans (hx.2.trans hr.2)))
-        (k0.mono hk' le_rfl h3 (min_le_left _ _)) (k1.mono hk' le_rfl h3 (min_le_right _ _))⟩
   have hend : ∀ (u : ℝ) (s : ℝ), c₀ s = c₁ s → G u s = c₀ s := fun u s h ↦ by
     simp only [G, ← h]
     rw [← add_mul, ← add_mul, sub_add_cancel, one_mul, one_mul, e0]
-  refine ⟨h0, h1, ha, hb, G, ?_, hcurve, fun u _ ↦ hend u 0 ha, fun u _ ↦ hend u 1 hb, fun s _ ↦ ?_, fun s hs ↦ ?_⟩
+  refine TimeOrientation.timelikeHomotopic_of_segments hk' h0 h1 (G := G) ?_ hseg (fun u _ ↦ hend u 0 ha) (fun u _ ↦ hend u 1 hb) (fun s _ ↦ ?_) fun s hs ↦ ?_
   · have hc0 : ContinuousOn (fun z : ℝ × ℝ ↦ c₀ z.2) (Icc 0 1 ×ˢ Icc 0 1) := (h0'.2.continuousOn hk').comp continuousOn_snd fun z hz ↦ hz.2
     have hc1 : ContinuousOn (fun z : ℝ × ℝ ↦ c₁ z.2) (Icc 0 1 ×ˢ Icc 0 1) := (h1'.continuousOn hk').comp continuousOn_snd fun z hz ↦ hz.2
     have ct : Continuous fun x : extPlane d m × ℝ ↦ x.1.1.1 := continuous_fst.comp (continuous_subtype_val.comp continuous_fst)

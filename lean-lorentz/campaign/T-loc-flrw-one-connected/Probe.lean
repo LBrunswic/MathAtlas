@@ -1,0 +1,24 @@
+import Lorentz.FlrwOneConnected
+import Lorentz.InteriorOneConnected
+import Lorentz.ExteriorOneConnected
+
+#print axioms Lorentz.exists_rate_of_deriv_pos
+#print axioms Lorentz.Schwarzschild.intLine_clock
+#print axioms Lorentz.Schwarzschild.interior_isFutureOneConnected
+#print axioms Lorentz.Schwarzschild.exterior_isFutureOneConnected
+#print axioms Lorentz.TimeOrientation.IsPiecewiseTimelike.exists_rate
+#print axioms Lorentz.TimeOrientation.exists_timelikeHomotopic_clock
+#print axioms Lorentz.TimeOrientation.isFutureOneConnected_of_clock
+#print axioms Lorentz.TimeOrientation.timelikeHomotopic_of_segments
+#print axioms Lorentz.WarpedProduct.isTimelikeSegment_flat_iff
+#print axioms Lorentz.WarpedProduct.timelikeHomotopic_of_fst_eq_flat
+#print axioms Lorentz.WarpedProduct.flrw_clock
+#print axioms Lorentz.WarpedProduct.flrw_flat_isFutureOneConnected
+#print axioms Lorentz.WarpedProduct.flrw_sphere_isFutureOneConnected
+#print axioms Lorentz.WarpedProduct.fact_finrank_succ
+#print axioms Lorentz.WarpedProduct.sbierski_prop_3_1_sphere
+#print axioms Lorentz.WarpedProduct.sbierski_prop_3_1_flat
+#print axioms Lorentz.WarpedProduct.dustTime_isFutureOneConnected
+#print axioms Lorentz.WarpedProduct.expClock
+#print axioms Lorentz.WarpedProduct.isFutureDirectedCurve_expTurn
+#print axioms Lorentz.WarpedProduct.flrw_turn_homotopic_rest

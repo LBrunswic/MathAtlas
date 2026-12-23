@@ -73,7 +73,9 @@ import Lorentz.C0ConeSandwich
 import Lorentz.FlowChart
 import Lorentz.Schwarzschild
 import Lorentz.InteriorReach
+import Lorentz.CommonClock
 import Lorentz.InteriorOneConnected
+import Lorentz.FlrwOneConnected
 import Lorentz.TimelikeDiameter
 import Lorentz.ChartDiameter
 import Lorentz.SchwarzschildDivergence

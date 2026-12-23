@@ -1,4 +1,4 @@
-import Lorentz.ExteriorOneConnected.Time
+import Lorentz.CommonClock
 import Lorentz.Schwarzschild
 import Lorentz.TimelikeDiameter
 
@@ -19,14 +19,13 @@ Programme target T-loc-schw-interior-one-connected (`programme/roadmap.toml`; la
 * `interior_below_isFutureOneConnected`: the same for the spacetime `M_int ∩ {r < r̃}`, every `r̃`. The Proposition does not ask it; the paper says that it needs no more than this, for some `r̃ > 0`
   (`:1517`). `r` decreases along the curves of the homotopy.
 * `intLine_isFutureOneConnected`: `(ℝ × ]0, r₊[) × ℝ` with `-D dt² + D⁻¹ dr² + r² dφ²` is future one-connected.
-* `exists_rate_of_deriv_pos`: a function whose one-sided derivatives are positive, on closed pieces, increases at a rate bounded below.
 * `interior_two_curves_homotopic`: an instance.
 
 ## The proof, and the printed one
 
 The paper parametrises the curves by `r`, straightens their angular part under the assumption (Asump), `:1513–1515`, that they avoid the antipode of an end, and takes convex combinations of `t` and `φ`
-(`:1541–1554`). Here the angular part is `WarpedProduct.isFutureOneConnected_of_line`, which has no such assumption; so Lemma 6.2 is not used. The parametrisation by `r` is a change of time
-(`timelikeHomotopic_comp_time`), up to an affine map: `r′ < 0` has a negative upper bound by compactness. The convex combinations are the printed ones: at the same `r` and `r′`, the condition
+(`:1541–1554`). Here the angular part is `WarpedProduct.isFutureOneConnected_of_line`, which has no such assumption; so Lemma 6.2 is not used. The parametrisation by `r` is a change of time,
+up to an affine map: `-r` is a clock (`TimeOrientation.isFutureOneConnected_of_clock`). The convex combinations are the printed ones: at the same `r` and `r′`, the condition
 `|D| t′² + r² φ′² < |D|⁻¹ r′²` is convex in `(t′, φ′)`.
 
 ## Hypothesis checklist
@@ -35,7 +34,7 @@ The paper parametrises the curves by `r`, straightens their angular part under t
 |---|---|
 | `d ≥ 3`, `m > 0` | ✓ carried, `[Fact (3 ≤ d)]`, `[Fact (0 < m)]` |
 | (Asump), in the detailed proof | ✓ not used |
-| piecewise smooth curves (Definition 2.1) | ⚠ weakened: piecewise of class C^k, `k : ℕ∞`, `k ≠ 0` |
+| piecewise smooth curves (Definition 2.1), and homotopies through such curves | ✓ `k = ∞`; besides, for each natural number `k ≠ 0`, curves and homotopies of class C^k |
 
 ## SCOPE (disclosed)
 
@@ -53,35 +52,6 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 
 namespace Lorentz
-
-/-- **Positive one-sided derivatives give a rate**: if on each side of each time of `[a, b]` there is a closed piece on which `h` is of class C¹ with a positive derivative, then
-`h(t) - h(s) ≥ κ (t - s)` for `s ≤ t` in `[a, b]`, for some `κ > 0`. -/
-theorem exists_rate_of_deriv_pos {h : ℝ → ℝ} {a b : ℝ} (hab : a < b)
-    (hl : ∀ t ∈ Ioc a b, ∃ x ∈ Ico a t, ContDiffOn ℝ 1 h (Icc x t) ∧ ∀ s ∈ Icc x t, 0 < derivWithin h (Icc x t) s)
-    (hr : ∀ t ∈ Ico a b, ∃ x ∈ Ioc t b, ContDiffOn ℝ 1 h (Icc t x) ∧ ∀ s ∈ Icc t x, 0 < derivWithin h (Icc t x) s) :
-    ∃ κ > 0, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, s ≤ t → κ * (t - s) ≤ h t - h s := by
-  let Q : ℝ → ℝ → Prop := fun x y ↦ ∃ κ > 0, ∀ s ∈ Icc x y, ∀ t ∈ Icc x y, s ≤ t → κ * (t - s) ≤ h t - h s
-  have hsub : ∀ {x y x' y' : ℝ}, Icc x' y' ⊆ Icc x y → Q x y → Q x' y' := fun hs ⟨κ, h1, h2⟩ ↦ ⟨κ, h1, fun s hs' t ht ↦ h2 s (hs hs') t (hs ht)⟩
-  -- on a piece, the least value of the derivative
-  have key : ∀ x y, x < y → ContDiffOn ℝ 1 h (Icc x y) → (∀ s ∈ Icc x y, 0 < derivWithin h (Icc x y) s) → Q x y := fun x y hxy h1 h2 ↦ by
-    obtain ⟨z, hz, hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.2 hxy.le) (h1.continuousOn_derivWithin (uniqueDiffOn_Icc hxy) le_rfl)
-    refine ⟨derivWithin h (Icc x y) z, h2 z hz, (convex_Icc x y).mul_sub_le_image_sub_of_le_deriv h1.continuousOn ((h1.differentiableOn one_ne_zero).mono interior_subset) fun w hw ↦ ?_⟩
-    rw [← derivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.1 hw)]
-    exact hmin (interior_subset hw)
-  refine interval_induction (Q := Q) hab ?_ (fun t ht ↦ ?_) fun t ht ↦ ?_
-  · rintro x y z - hxy hyz - ⟨κ, h1, h2⟩ ⟨κ', h1', h2'⟩
-    refine ⟨min κ κ', lt_min h1 h1', fun s hs t ht hst ↦ ?_⟩
-    have e1 := fun {w : ℝ} (hw : 0 ≤ w) ↦ mul_le_mul_of_nonneg_right (min_le_left κ κ') hw
-    have e2 := fun {w : ℝ} (hw : 0 ≤ w) ↦ mul_le_mul_of_nonneg_right (min_le_right κ κ') hw
-    rcases le_total t y with h | h
-    · exact (e1 (sub_nonneg.2 hst)).trans (h2 s ⟨hs.1, hst.trans h⟩ t ⟨ht.1, h⟩ hst)
-    · rcases le_total y s with h' | h'
-      · exact (e2 (sub_nonneg.2 hst)).trans (h2' s ⟨h', hs.2⟩ t ⟨h, ht.2⟩ hst)
-      · linarith [h2 s ⟨hs.1, h'⟩ y ⟨hxy.le, le_rfl⟩ h', h2' y ⟨le_rfl, hyz.le⟩ t ⟨h, ht.2⟩ h, e1 (sub_nonneg.2 h'), e2 (sub_nonneg.2 h)]
-  · obtain ⟨x, hx, h1, h2⟩ := hl t ht
-    exact ⟨x, hx, fun y hy ↦ hsub (Icc_subset_Icc hy.1 le_rfl) (key x t hx.2 h1 h2)⟩
-  · obtain ⟨x, hx, h1, h2⟩ := hr t ht
-    exact ⟨x, hx, fun y hy ↦ hsub (Icc_subset_Icc le_rfl hy.2) (key t x hx.1 h1 h2)⟩
 
 namespace Schwarzschild
 
@@ -136,21 +106,19 @@ theorem isTimelikeSegment_intLine_iff (hk : k ≠ 0) (hab : a < b) {c : ℝ → 
   · rintro ⟨⟨h1, h2, h4⟩, h5⟩
     exact ⟨⟨⟨h1, h2⟩, fun s hs ↦ ((eq h1 h2 s hs).2 (h5 s hs)).1⟩, h4, fun s hs ↦ ((eq h1 h2 s hs).2 (h5 s hs)).2⟩
 
-/-- Along a future timelike curve over `[0, 1]`, `r` decreases at a rate bounded below. -/
-theorem exists_rate_intLine (hk : k ≠ 0) {c : ℝ → intPlane d m × ℝ} (hc : (intLineTime d m).IsPiecewiseTimelike k (Icc 0 1) c) :
-    ∃ κ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → κ * (t - s) ≤ (c s).1.1.2 - (c t).1.1.2 := by
-  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk
-  have key : ∀ {x y : ℝ}, x < y → (intLineTime d m).IsTimelikeSegment k c x y →
-      ContDiffOn ℝ 1 (fun s ↦ -(c s).1.1.2) (Icc x y) ∧ ∀ s ∈ Icc x y, 0 < derivWithin (fun s ↦ -(c s).1.1.2) (Icc x y) s := fun {x y} hxy h ↦ by
-    obtain ⟨⟨-, h2, -⟩, h4⟩ := (isTimelikeSegment_intLine_iff hk hxy).1 h
-    refine ⟨h2.neg.of_le (ENat.one_le_iff_ne_zero_withTop.2 hk'), fun s hs ↦ ?_⟩
-    have h5 : derivWithin (fun s ↦ -(c s).1.1.2) (Icc x y) s = -derivWithin (fun s ↦ (c s).1.1.2) (Icc x y) s := derivWithin.fun_neg
-    rw [h5]
-    exact neg_pos.2 (h4 s hs).1
-  obtain ⟨κ, h1, h2⟩ := exists_rate_of_deriv_pos (h := fun s ↦ -(c s).1.1.2) zero_lt_one
-    (fun t ht ↦ (hc.left t (Ioc_subset_Icc_self ht) 0 (by simp) ht.1).imp fun x hx ↦ ⟨hx.1, key hx.1.2 hx.2⟩)
-    fun t ht ↦ (hc.right t (Ico_subset_Icc_self ht) 1 (by simp) ht.2).imp fun x hx ↦ ⟨hx.1, key hx.1.1 hx.2⟩
-  exact ⟨κ, h1, fun s hs t ht hst ↦ by linarith [h2 s hs t ht hst]⟩
+/-- `-r` increases along the future timelike vectors of `-D dt² + D⁻¹ dr² + r² dφ²`. -/
+theorem intLine_clock : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) k (fun x : intPlane d m × ℝ ↦ -x.1.1.2) ∧
+    ∀ (x : intPlane d m × ℝ) (v : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) x), (intLineTime d m).IsFutureTimelike v →
+      (0 : ℝ) < mfderiv 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) (fun x : intPlane d m × ℝ ↦ -x.1.1.2) x v := by
+  refine ⟨(contMDiff_iff_contDiff.2 (by fun_prop : ContDiff ℝ k fun z : ℝ × ℝ ↦ -z.2)).comp (contMDiff_subtype_val.comp WarpedProduct.contMDiff_fst), fun x v hv ↦ ?_⟩
+  have h1 := ((contMDiff_subtype_val (I := 𝓘(ℝ, ℝ × ℝ)) (n := 1) (U := intPlane d m)).mdifferentiable one_ne_zero x.1).hasMFDerivAt.comp x
+    (WarpedProduct.hasMFDerivAt_fst (E := ℝ × ℝ) (E' := ℝ) x)
+  have h2 := (hasFDerivAt_snd (𝕜 := ℝ) (p := x.1.1)).neg.hasMFDerivAt.comp x h1
+  have h3 : (mfderiv 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) (fun x : intPlane d m × ℝ ↦ -x.1.1.2) x v : ℝ) = -(v : (ℝ × ℝ) × ℝ).1.2 :=
+    (congrArg (fun L : (ℝ × ℝ) × ℝ →L[ℝ] ℝ ↦ L v) h2.mfderiv).trans
+      (congrArg (fun z : ℝ × ℝ ↦ -z.2) (mfderiv_opens_val (intPlane d m) x.1 (v : (ℝ × ℝ) × ℝ).1))
+  rw [h3]
+  exact neg_pos.2 (intPlaneTime_isFutureTimelike_iff.1 (WarpedProduct.isFutureTimelike_iff.1 hv).1).1
 
 /-- Two future-directed timelike curves with the same ends and the same `r(s)` are timelike homotopic, by convex combinations of `t` and `φ`. -/
 theorem timelikeHomotopic_of_radius_eq (hk : k ≠ 0) {c₀ c₁ : ℝ → intPlane d m × ℝ} (h0 : (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) c₀)
@@ -186,21 +154,9 @@ theorem timelikeHomotopic_of_radius_eq (hk : k ≠ 0) {c₀ c₁ : ℝ → intPl
     rcases hu.1.eq_or_lt with rfl | hu0
     · simpa using c1
     · nlinarith [mul_lt_mul_of_pos_left c2 hu0, mul_le_mul_of_nonneg_left c1.le hv]
-  have hcurve : ∀ u ∈ Icc (0 : ℝ) 1, (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) (G u) := fun u hu ↦ by
-    refine (TimeOrientation.isFutureDirectedCurve_iff hk').2 ⟨h0'.1, ordConnected_Icc, fun t ht r hr hrt ↦ ?_, fun t ht r hr hrt ↦ ?_⟩
-    · obtain ⟨x, hx, k0⟩ := h0'.2.left t ht r hr hrt
-      obtain ⟨y, hy, k1⟩ := h1'.left t ht r hr hrt
-      have h3 : max x y < t := max_lt hx.2 hy.2
-      exact ⟨max x y, ⟨hx.1.trans (le_max_left _ _), h3⟩, hseg u hu h3 (Icc_subset_Icc (hr.1.trans (hx.1.trans (le_max_left _ _))) ht.2)
-        (k0.mono hk' (le_max_left _ _) h3 le_rfl) (k1.mono hk' (le_max_right _ _) h3 le_rfl)⟩
-    · obtain ⟨x, hx, k0⟩ := h0'.2.right t ht r hr hrt
-      obtain ⟨y, hy, k1⟩ := h1'.right t ht r hr hrt
-      have h3 : t < min x y := lt_min hx.1 hy.1
-      exact ⟨min x y, ⟨h3, (min_le_left _ _).trans hx.2⟩, hseg u hu h3 (Icc_subset_Icc ht.1 ((min_le_left _ _).trans (hx.2.trans hr.2)))
-        (k0.mono hk' le_rfl h3 (min_le_left _ _)) (k1.mono hk' le_rfl h3 (min_le_right _ _))⟩
   have hend : ∀ (u s : ℝ), c₀ s = c₁ s → G u s = c₀ s := fun u s h ↦
     Prod.ext (Subtype.ext (Prod.ext (by change (1 - u) * _ + u * _ = _; rw [← h]; ring) rfl)) (by change (1 - u) * _ + u * _ = _; rw [← h]; ring)
-  refine ⟨h0, h1, ha, hb, G, ?_, hcurve, fun u _ ↦ hend u 0 ha, fun u _ ↦ hend u 1 hb, fun s _ ↦ ?_, fun s hs ↦ ?_⟩
+  refine TimeOrientation.timelikeHomotopic_of_segments hk' h0 h1 (G := G) ?_ hseg (fun u _ ↦ hend u 0 ha) (fun u _ ↦ hend u 1 hb) (fun s _ ↦ ?_) fun s hs ↦ ?_
   · have hc0 : ContinuousOn (fun z : ℝ × ℝ ↦ c₀ z.2) (Icc 0 1 ×ˢ Icc 0 1) := (h0'.2.continuousOn hk').comp continuousOn_snd fun z hz ↦ hz.2
     have hc1 : ContinuousOn (fun z : ℝ × ℝ ↦ c₁ z.2) (Icc 0 1 ×ˢ Icc 0 1) := (h1'.continuousOn hk').comp continuousOn_snd fun z hz ↦ hz.2
     have ct : Continuous fun x : intPlane d m × ℝ ↦ x.1.1.1 := continuous_fst.comp (continuous_subtype_val.comp continuous_fst)
@@ -213,33 +169,9 @@ theorem timelikeHomotopic_of_radius_eq (hk : k ≠ 0) {c₀ c₁ : ℝ → intPl
   · exact Prod.ext (Subtype.ext (Prod.ext (by change (1 - 1) * _ + 1 * _ = _; ring) (hr s hs))) (by change (1 - 1) * _ + 1 * _ = _; ring)
 
 /-- `((ℝ × ]0, r₊[) × ℝ, -D dt² + D⁻¹ dr² + r² dφ²)` is future one-connected. -/
-theorem intLine_isFutureOneConnected (hk : k ≠ 0) : (intLineTime d m).IsFutureOneConnected k := by
-  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk
-  rintro p q c₀ c₁ h0 h0p h0q h1 h1p h1q
-  have i0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-  have i1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-  -- each curve can be given `r(s) = r(p) - (r(p) - r(q)) s`
-  have key : ∀ c : ℝ → intPlane d m × ℝ, (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) c → c 0 = p → c 1 = q →
-      ∃ c', (intLineTime d m).TimelikeHomotopic k c c' ∧ ∀ s ∈ Icc (0 : ℝ) 1, (c' s).1.1.2 = p.1.1.2 - (p.1.1.2 - q.1.1.2) * s := by
-    rintro c hc rfl rfl
-    obtain ⟨κ, hκ0, hκ⟩ := exists_rate_intLine hk ((TimeOrientation.isFutureDirectedCurve_iff hk').1 hc).2
-    have hL : 0 < (c 0).1.1.2 - (c 1).1.1.2 := by have := hκ 0 i0 1 i1 zero_le_one; linarith
-    set L := (c 0).1.1.2 - (c 1).1.1.2 with hLd
-    have hsm : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) k fun x : intPlane d m × ℝ ↦ ((c 0).1.1.2 - x.1.1.2) / L :=
-      (contMDiff_iff_contDiff.2 (by fun_prop : ContDiff ℝ k fun z : ℝ × ℝ ↦ ((c 0).1.1.2 - z.2) / L)).comp (contMDiff_subtype_val.comp WarpedProduct.contMDiff_fst)
-    have hpw : IsPiecewiseContMDiff ℝ k (Icc 0 1) fun s ↦ ((c 0).1.1.2 - (c s).1.1.2) / L :=
-      ((TimeOrientation.isFutureDirectedCurve_iff hk').1 hc).2.isPiecewiseContMDiff.map_contMDiffOn (U := univ) hsm.contMDiffOn (mapsTo_univ _ _)
-    obtain ⟨σ, s1, s2, s3, s4, κ', hκ', s5⟩ := exists_inverse_time hk hpw (div_pos hκ0 hL) (fun s hs t ht hst ↦ by
-      have := hκ s hs t ht hst
-      rw [← sub_div, div_mul_eq_mul_div, div_le_div_iff_of_pos_right hL]; linarith) (by simp) (div_self hL.ne')
-    refine ⟨fun s ↦ c (σ s), TimeOrientation.timelikeHomotopic_comp_time hk' hc s1 hκ' s5 s2 s3, fun s hs ↦ ?_⟩
-    have := (div_eq_iff hL.ne').1 (s4 s hs).2
-    linarith
-  obtain ⟨c₀', k0, l0⟩ := key c₀ h0 h0p h0q
-  obtain ⟨c₁', k1, l1⟩ := key c₁ h1 h1p h1q
-  have h2 := timelikeHomotopic_of_radius_eq hk k0.2.1 k1.2.1 (k0.2.2.1.symm.trans ((h0p.trans h1p.symm).trans k1.2.2.1))
-    (k0.2.2.2.1.symm.trans ((h0q.trans h1q.symm).trans k1.2.2.2.1)) fun s hs ↦ by rw [l0 s hs, l1 s hs]
-  exact (k0.trans h2).trans k1.symm
+theorem intLine_isFutureOneConnected (hk : k ≠ 0) : (intLineTime d m).IsFutureOneConnected k :=
+  TimeOrientation.isFutureOneConnected_of_clock hk intLine_clock.1 (intLine_clock (k := k)).2 fun _ _ h0 h1 ha hb hr ↦
+    timelikeHomotopic_of_radius_eq hk h0 h1 ha hb fun s hs ↦ neg_injective (hr s hs)
 
 /-! ### The interior -/
 

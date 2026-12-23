@@ -1,0 +1,349 @@
+{
+ "target": "T-loc-flrw-one-connected",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true on the four files; Probe.lean reproduces probe.log. The edited files were compiled at their final paths in /tmp, with the two dependants InteriorCompact/Separation and ExteriorInextendible/Theorem."
+ },
+ "checks": {
+  "statement": "Prop 3.1 (:477-478) with the class of :111-119. K = +1: flrw_sphere_isFutureOneConnected, d >= 2 carried, a continuous and positive (print: C^2, a -> 0), any open J (print: ]0, oo[), k = oo is the paper's class; sbierski_prop_3_1_sphere is it on ]0, oo[ x S^d. K = 0: flrw_flat_isFutureOneConnected. No hypothesis is added. K = -1 is not proved: the Proposition as printed is not closed, and the texts say so. Definition 2.7 (:436-463) has the content of Definition 2.13 of 1507.00601, certified as IsFutureOneConnected.",
+  "particle_horizons": "The paper says that the Proposition holds with them too (:479-480). No condition on the integral of 1/a here; dustTime has them, a(t) = t has not.",
+  "exists_rate": "f o c is C^1 on each closed piece with derivative df(c') > 0, one-sided at the corners; compactness gives the rate. Right.",
+  "clock": "(f(c s) - f(c 0))/L, L = f(c 1) - f(c 0) > 0 by the rate, is a change of time; its inverse sigma gives c o sigma, homotopic to c, with f(c(sigma s)) = f(c 0) + L s. Two curves with the same ends have the same L, so the same clock: H applies to them, and .trans, .symm finish. Hypotheses: k != 0, f of class C^k, df > 0 on future timelike vectors, H. All visible; satisfied by t on every J x F (flrw_clock) and by -r in the interior (intLine_clock).",
+  "segments": "On each side of each time both curves have a timelike piece; the shorter of the two is common, and G u is timelike on it by hseg. Continuity and ends are asked. Definition 2.13 asks no more. Satisfied in three proofs: the flat fibre, the interior, the exterior.",
+  "flat_fibre": "Same beta and beta'. r^2|x'|^2 < -g_B(beta', beta') for x0', x1' gives it for (1-u)x0' + u x1', since its norm is at most the larger one. The base point of r is the same. Right for any base and any inner product space.",
+  "sphere": "isFutureOneConnected_of_line, n >= 2, asks the same statement for J x R with the same r = a(t) and the same base: it is flrw_flat with V = R (flatLine is riemannianMetricVectorSpace R). No loss.",
+  "instance": "-dt^2 + t^2 gamma, t = e^{7s}, t' = 7t, angular speed 2 pi: t^2 (2 pi)^2 < 49 t^2. Ends (1, q) and (e^7, q); at s = 1/2 the point is -q, so the curves differ. K = +1, a -> 0: in the class of the paper, without particle horizons.",
+  "duplicates": "None in the package apart from the scheme itself (next key). flrw_clock is near flrwTime_eq_or_lt_of_le, which is about <= and not about the differential.",
+  "shortening": "It makes sense, and it is cheap. With the lemmas below both Schwarzschild modules, InteriorOneConnected goes from 346 to 278 lines and ExteriorOneConnected/Theorem from 250 to 238. All statements are unchanged, but the helper exists_rate_intLine, used nowhere else, is replaced by intLine_clock. minkowski_isFutureOneConnected and funnelPast_isFutureOneConnected are left as they are: the first is upstream of the changes of time; the second could use timelikeHomotopic_of_segments on the restricted spacetime, with less gain, and was not tried.",
+  "home": "Not beside TimelikeHomotopic.trans. exists_rate_of_deriv_pos and the clock lemmas need the changes of time (ExteriorOneConnected/Time.lean), so the three belong together in one general module, Lorentz/CommonClock.lean, which imports only that. It cannot stay under FlrwOneConnected: InteriorOneConnected would import a module on FLRW."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean:1",
+   "what": "The general module imports InteriorOneConnected, a module on Schwarzschild, for one lemma on real functions, so the interior cannot use it.",
+   "fix": "edits: import Time, exists_rate_of_deriv_pos moved here"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean:8",
+   "what": "\"The scheme of the proofs ... in ExteriorOneConnected and InteriorOneConnected, once and for all\": the clock step does not apply to the exterior (its own SCOPE), and the two modules did not use the lemmas.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean:16-21",
+   "what": "The checklist omits the hypothesis on f.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean:28",
+   "what": "K = -1 is said to be missing, but its row has no warning sign.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean:33",
+   "what": "\"weakened\" for the class C^k: for finite k the homotopies are of class C^k only, so it is another statement; the paper's is k = oo.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean:127",
+   "what": "\"K = 0 (and d = 1 with the fibre R)\": d = 1 is excluded by the Proposition; and there is no statement on ]0, oo[ x R^d as there is for the sphere.",
+   "fix": "edits: sbierski_prop_3_1_flat"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Examples.lean:67",
+   "what": "The docstring says that c1 makes one turn; the statement gives only its time, its ends and its point at s = 1/2.",
+   "fix": "edits: the great circle is in the statement"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.WarpedProduct.sbierski_prop_3_1_flat (instance of flrw_flat_isFutureOneConnected)",
+  "Lorentz.Schwarzschild.intLine_clock, and the shorter proofs of intLine_isFutureOneConnected, timelikeHomotopic_of_radius_eq, timelikeHomotopic_of_snd_eq",
+  "the conjunct on the great circle in flrw_turn_homotopic_rest"
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+   "old": "import Lorentz.InteriorOneConnected\n",
+   "new": "import Lorentz.ExteriorOneConnected.Time\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+   "old": "The scheme of the proofs that a spacetime is future one-connected in `Lorentz.ExteriorOneConnected` and `Lorentz.InteriorOneConnected`, once and for all.\n",
+   "new": "The common part of the proofs that a spacetime is future one-connected in `Lorentz.InteriorOneConnected` and `Lorentz.FlrwOneConnected`; `Lorentz.ExteriorOneConnected` uses the last statement only.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+   "old": "* **`TimeOrientation.exists_timelikeHomotopic_clock`**: let `f : M → ℝ`",
+   "new": "* `exists_rate_of_deriv_pos`: a function whose one-sided derivatives are positive, on closed pieces, increases at a rate bounded below.\n* **`TimeOrientation.exists_timelikeHomotopic_clock`**: let `f : M → ℝ`"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+   "old": "that sends common timelike segments to timelike segments. The corners need no\n  other care.\n",
+   "new": "that are timelike segments wherever\n  the two given ones are. The corners need no other care.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+   "old": "| curves piecewise of class C^k, `k ≠ 0` a natural number or `∞` | ✓ carried |\n",
+   "new": "| curves piecewise of class C^k, `k ≠ 0` a natural number or `∞` | ✓ carried; for `timelikeHomotopic_of_segments` the analytic class too |\n| `f` of class C^k on the whole manifold, `df(v) > 0` for every future timelike `v` | ✓ carried, by the two statements with a clock; `t` in `Lorentz.FlrwOneConnected`, `-r` in the Schwarzschild interior |\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+   "old": "`exists_timelikeHomotopic_clock` does not apply there.\n* The proofs of the two Schwarzschild modules are not rewritten.\n",
+   "new": "`exists_timelikeHomotopic_clock` does not apply there.\n* That curves with a common clock can be joined is a hypothesis of `isFutureOneConnected_of_clock`: it depends on the spacetime.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+   "old": "universe u v\n\nnamespace TimeOrientation\n",
+   "new": "universe u v\n\n/-- **Positive one-sided derivatives give a rate**: if on each side of each time of `[a, b]` there is a closed piece on which `h` is of class C¹ with a positive derivative, then\n`h(t) - h(s) ≥ κ (t - s)` for `s ≤ t` in `[a, b]`, for some `κ > 0`. -/\ntheorem exists_rate_of_deriv_pos {h : ℝ → ℝ} {a b : ℝ} (hab : a < b)\n    (hl : ∀ t ∈ Ioc a b, ∃ x ∈ Ico a t, ContDiffOn ℝ 1 h (Icc x t) ∧ ∀ s ∈ Icc x t, 0 < derivWithin h (Icc x t) s)\n    (hr : ∀ t ∈ Ico a b, ∃ x ∈ Ioc t b, ContDiffOn ℝ 1 h (Icc t x) ∧ ∀ s ∈ Icc t x, 0 < derivWithin h (Icc t x) s) :\n    ∃ κ > 0, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, s ≤ t → κ * (t - s) ≤ h t - h s := by\n  let Q : ℝ → ℝ → Prop := fun x y ↦ ∃ κ > 0, ∀ s ∈ Icc x y, ∀ t ∈ Icc x y, s ≤ t → κ * (t - s) ≤ h t - h s\n  have hsub : ∀ {x y x' y' : ℝ}, Icc x' y' ⊆ Icc x y → Q x y → Q x' y' := fun hs ⟨κ, h1, h2⟩ ↦ ⟨κ, h1, fun s hs' t ht ↦ h2 s (hs hs') t (hs ht)⟩\n  -- on a piece, the least value of the derivative\n  have key : ∀ x y, x < y → ContDiffOn ℝ 1 h (Icc x y) → (∀ s ∈ Icc x y, 0 < derivWithin h (Icc x y) s) → Q x y := fun x y hxy h1 h2 ↦ by\n    obtain ⟨z, hz, hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.2 hxy.le) (h1.continuousOn_derivWithin (uniqueDiffOn_Icc hxy) le_rfl)\n    refine ⟨derivWithin h (Icc x y) z, h2 z hz, (convex_Icc x y).mul_sub_le_image_sub_of_le_deriv h1.continuousOn ((h1.differentiableOn one_ne_zero).mono interior_subset) fun w hw ↦ ?_⟩\n    rw [← derivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.1 hw)]\n    exact hmin (interior_subset hw)\n  refine interval_induction (Q := Q) hab ?_ (fun t ht ↦ ?_) fun t ht ↦ ?_\n  · rintro x y z - hxy hyz - ⟨κ, h1, h2⟩ ⟨κ', h1', h2'⟩\n    refine ⟨min κ κ', lt_min h1 h1', fun s hs t ht hst ↦ ?_⟩\n    have e1 := fun {w : ℝ} (hw : 0 ≤ w) ↦ mul_le_mul_of_nonneg_right (min_le_left κ κ') hw\n    have e2 := fun {w : ℝ} (hw : 0 ≤ w) ↦ mul_le_mul_of_nonneg_right (min_le_right κ κ') hw\n    rcases le_total t y with h | h\n    · exact (e1 (sub_nonneg.2 hst)).trans (h2 s ⟨hs.1, hst.trans h⟩ t ⟨ht.1, h⟩ hst)\n    · rcases le_total y s with h' | h'\n      · exact (e2 (sub_nonneg.2 hst)).trans (h2' s ⟨h', hs.2⟩ t ⟨h, ht.2⟩ hst)\n      · linarith [h2 s ⟨hs.1, h'⟩ y ⟨hxy.le, le_rfl⟩ h', h2' y ⟨le_rfl, hyz.le⟩ t ⟨h, ht.2⟩ h, e1 (sub_nonneg.2 h'), e2 (sub_nonneg.2 h)]\n  · obtain ⟨x, hx, h1, h2⟩ := hl t ht\n    exact ⟨x, hx, fun y hy ↦ hsub (Icc_subset_Icc hy.1 le_rfl) (key x t hx.2 h1 h2)⟩\n  · obtain ⟨x, hx, h1, h2⟩ := hr t ht\n    exact ⟨x, hx, fun y hy ↦ hsub (Icc_subset_Icc le_rfl hy.2) (key t x hx.1 h1 h2)⟩\n\nnamespace TimeOrientation\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "import Lorentz.ExteriorOneConnected.Time\n",
+   "new": "import Lorentz.CommonClock\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "* `exists_rate_of_deriv_pos`: a function whose one-sided derivatives are positive, on closed pieces, increases at a rate bounded below.\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "The parametrisation by `r` is a change of time\n(`timelikeHomotopic_comp_time`), up to an affine map: `r′ < 0` has a negative upper bound by compactness.",
+   "new": "The parametrisation by `r` is a change of time,\nup to an affine map: `-r` is a clock (`TimeOrientation.isFutureOneConnected_of_clock`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "/-- **Positive one-sided derivatives give a rate**: if on each side of each time of `[a, b]` there is a closed piece on which `h` is of class C¹ with a positive derivative, then\n`h(t) - h(s) ≥ κ (t - s)` for `s ≤ t` in `[a, b]`, for some `κ > 0`. -/\ntheorem exists_rate_of_deriv_pos {h : ℝ → ℝ} {a b : ℝ} (hab : a < b)\n    (hl : ∀ t ∈ Ioc a b, ∃ x ∈ Ico a t, ContDiffOn ℝ 1 h (Icc x t) ∧ ∀ s ∈ Icc x t, 0 < derivWithin h (Icc x t) s)\n    (hr : ∀ t ∈ Ico a b, ∃ x ∈ Ioc t b, ContDiffOn ℝ 1 h (Icc t x) ∧ ∀ s ∈ Icc t x, 0 < derivWithin h (Icc t x) s) :\n    ∃ κ > 0, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, s ≤ t → κ * (t - s) ≤ h t - h s := by\n  let Q : ℝ → ℝ → Prop := fun x y ↦ ∃ κ > 0, ∀ s ∈ Icc x y, ∀ t ∈ Icc x y, s ≤ t → κ * (t - s) ≤ h t - h s\n  have hsub : ∀ {x y x' y' : ℝ}, Icc x' y' ⊆ Icc x y → Q x y → Q x' y' := fun hs ⟨κ, h1, h2⟩ ↦ ⟨κ, h1, fun s hs' t ht ↦ h2 s (hs hs') t (hs ht)⟩\n  -- on a piece, the least value of the derivative\n  have key : ∀ x y, x < y → ContDiffOn ℝ 1 h (Icc x y) → (∀ s ∈ Icc x y, 0 < derivWithin h (Icc x y) s) → Q x y := fun x y hxy h1 h2 ↦ by\n    obtain ⟨z, hz, hmin⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.2 hxy.le) (h1.continuousOn_derivWithin (uniqueDiffOn_Icc hxy) le_rfl)\n    refine ⟨derivWithin h (Icc x y) z, h2 z hz, (convex_Icc x y).mul_sub_le_image_sub_of_le_deriv h1.continuousOn ((h1.differentiableOn one_ne_zero).mono interior_subset) fun w hw ↦ ?_⟩\n    rw [← derivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.1 hw)]\n    exact hmin (interior_subset hw)\n  refine interval_induction (Q := Q) hab ?_ (fun t ht ↦ ?_) fun t ht ↦ ?_\n  · rintro x y z - hxy hyz - ⟨κ, h1, h2⟩ ⟨κ', h1', h2'⟩\n    refine ⟨min κ κ', lt_min h1 h1', fun s hs t ht hst ↦ ?_⟩\n    have e1 := fun {w : ℝ} (hw : 0 ≤ w) ↦ mul_le_mul_of_nonneg_right (min_le_left κ κ') hw\n    have e2 := fun {w : ℝ} (hw : 0 ≤ w) ↦ mul_le_mul_of_nonneg_right (min_le_right κ κ') hw\n    rcases le_total t y with h | h\n    · exact (e1 (sub_nonneg.2 hst)).trans (h2 s ⟨hs.1, hst.trans h⟩ t ⟨ht.1, h⟩ hst)\n    · rcases le_total y s with h' | h'\n      · exact (e2 (sub_nonneg.2 hst)).trans (h2' s ⟨h', hs.2⟩ t ⟨h, ht.2⟩ hst)\n      · linarith [h2 s ⟨hs.1, h'⟩ y ⟨hxy.le, le_rfl⟩ h', h2' y ⟨le_rfl, hyz.le⟩ t ⟨h, ht.2⟩ h, e1 (sub_nonneg.2 h'), e2 (sub_nonneg.2 h)]\n  · obtain ⟨x, hx, h1, h2⟩ := hl t ht\n    exact ⟨x, hx, fun y hy ↦ hsub (Icc_subset_Icc hy.1 le_rfl) (key x t hx.2 h1 h2)⟩\n  · obtain ⟨x, hx, h1, h2⟩ := hr t ht\n    exact ⟨x, hx, fun y hy ↦ hsub (Icc_subset_Icc le_rfl hy.2) (key t x hx.1 h1 h2)⟩\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "/-- Along a future timelike curve over `[0, 1]`, `r` decreases at a rate bounded below. -/\ntheorem exists_rate_intLine (hk : k ≠ 0) {c : ℝ → intPlane d m × ℝ} (hc : (intLineTime d m).IsPiecewiseTimelike k (Icc 0 1) c) :\n    ∃ κ > 0, ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → κ * (t - s) ≤ (c s).1.1.2 - (c t).1.1.2 := by\n  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk\n  have key : ∀ {x y : ℝ}, x < y → (intLineTime d m).IsTimelikeSegment k c x y →\n      ContDiffOn ℝ 1 (fun s ↦ -(c s).1.1.2) (Icc x y) ∧ ∀ s ∈ Icc x y, 0 < derivWithin (fun s ↦ -(c s).1.1.2) (Icc x y) s := fun {x y} hxy h ↦ by\n    obtain ⟨⟨-, h2, -⟩, h4⟩ := (isTimelikeSegment_intLine_iff hk hxy).1 h\n    refine ⟨h2.neg.of_le (ENat.one_le_iff_ne_zero_withTop.2 hk'), fun s hs ↦ ?_⟩\n    have h5 : derivWithin (fun s ↦ -(c s).1.1.2) (Icc x y) s = -derivWithin (fun s ↦ (c s).1.1.2) (Icc x y) s := derivWithin.fun_neg\n    rw [h5]\n    exact neg_pos.2 (h4 s hs).1\n  obtain ⟨κ, h1, h2⟩ := exists_rate_of_deriv_pos (h := fun s ↦ -(c s).1.1.2) zero_lt_one\n    (fun t ht ↦ (hc.left t (Ioc_subset_Icc_self ht) 0 (by simp) ht.1).imp fun x hx ↦ ⟨hx.1, key hx.1.2 hx.2⟩)\n    fun t ht ↦ (hc.right t (Ico_subset_Icc_self ht) 1 (by simp) ht.2).imp fun x hx ↦ ⟨hx.1, key hx.1.1 hx.2⟩\n  exact ⟨κ, h1, fun s hs t ht hst ↦ by linarith [h2 s hs t ht hst]⟩\n\n",
+   "new": "/-- `-r` increases along the future timelike vectors of `-D dt² + D⁻¹ dr² + r² dφ²`. -/\ntheorem intLine_clock : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) k (fun x : intPlane d m × ℝ ↦ -x.1.1.2) ∧\n    ∀ (x : intPlane d m × ℝ) (v : TangentSpace 𝓘(ℝ, (ℝ × ℝ) × ℝ) x), (intLineTime d m).IsFutureTimelike v →\n      (0 : ℝ) < mfderiv 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) (fun x : intPlane d m × ℝ ↦ -x.1.1.2) x v := by\n  refine ⟨(contMDiff_iff_contDiff.2 (by fun_prop : ContDiff ℝ k fun z : ℝ × ℝ ↦ -z.2)).comp (contMDiff_subtype_val.comp WarpedProduct.contMDiff_fst), fun x v hv ↦ ?_⟩\n  have h1 := ((contMDiff_subtype_val (I := 𝓘(ℝ, ℝ × ℝ)) (n := 1) (U := intPlane d m)).mdifferentiable one_ne_zero x.1).hasMFDerivAt.comp x\n    (WarpedProduct.hasMFDerivAt_fst (E := ℝ × ℝ) (E' := ℝ) x)\n  have h2 := (hasFDerivAt_snd (𝕜 := ℝ) (p := x.1.1)).neg.hasMFDerivAt.comp x h1\n  have h3 : (mfderiv 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) (fun x : intPlane d m × ℝ ↦ -x.1.1.2) x v : ℝ) = -(v : (ℝ × ℝ) × ℝ).1.2 :=\n    (congrArg (fun L : (ℝ × ℝ) × ℝ →L[ℝ] ℝ ↦ L v) h2.mfderiv).trans\n      (congrArg (fun z : ℝ × ℝ ↦ -z.2) (mfderiv_opens_val (intPlane d m) x.1 (v : (ℝ × ℝ) × ℝ).1))\n  rw [h3]\n  exact neg_pos.2 (intPlaneTime_isFutureTimelike_iff.1 (WarpedProduct.isFutureTimelike_iff.1 hv).1).1\n\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "  have hcurve : ∀ u ∈ Icc (0 : ℝ) 1, (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) (G u) := fun u hu ↦ by\n    refine (TimeOrientation.isFutureDirectedCurve_iff hk').2 ⟨h0'.1, ordConnected_Icc, fun t ht r hr hrt ↦ ?_, fun t ht r hr hrt ↦ ?_⟩\n    · obtain ⟨x, hx, k0⟩ := h0'.2.left t ht r hr hrt\n      obtain ⟨y, hy, k1⟩ := h1'.left t ht r hr hrt\n      have h3 : max x y < t := max_lt hx.2 hy.2\n      exact ⟨max x y, ⟨hx.1.trans (le_max_left _ _), h3⟩, hseg u hu h3 (Icc_subset_Icc (hr.1.trans (hx.1.trans (le_max_left _ _))) ht.2)\n        (k0.mono hk' (le_max_left _ _) h3 le_rfl) (k1.mono hk' (le_max_right _ _) h3 le_rfl)⟩\n    · obtain ⟨x, hx, k0⟩ := h0'.2.right t ht r hr hrt\n      obtain ⟨y, hy, k1⟩ := h1'.right t ht r hr hrt\n      have h3 : t < min x y := lt_min hx.1 hy.1\n      exact ⟨min x y, ⟨h3, (min_le_left _ _).trans hx.2⟩, hseg u hu h3 (Icc_subset_Icc ht.1 ((min_le_left _ _).trans (hx.2.trans hr.2)))\n        (k0.mono hk' le_rfl h3 (min_le_left _ _)) (k1.mono hk' le_rfl h3 (min_le_right _ _))⟩\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "  refine ⟨h0, h1, ha, hb, G, ?_, hcurve, fun u _ ↦ hend u 0 ha, fun u _ ↦ hend u 1 hb, fun s _ ↦ ?_, fun s hs ↦ ?_⟩\n",
+   "new": "  refine TimeOrientation.timelikeHomotopic_of_segments hk' h0 h1 (G := G) ?_ hseg (fun u _ ↦ hend u 0 ha) (fun u _ ↦ hend u 1 hb) (fun s _ ↦ ?_) fun s hs ↦ ?_\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "theorem intLine_isFutureOneConnected (hk : k ≠ 0) : (intLineTime d m).IsFutureOneConnected k := by\n  have hk' : (k : ℕ∞ω) ≠ 0 := by exact_mod_cast hk\n  rintro p q c₀ c₁ h0 h0p h0q h1 h1p h1q\n  have i0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp\n  have i1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp\n  -- each curve can be given `r(s) = r(p) - (r(p) - r(q)) s`\n  have key : ∀ c : ℝ → intPlane d m × ℝ, (intLineTime d m).IsFutureDirectedCurve k (Icc 0 1) c → c 0 = p → c 1 = q →\n      ∃ c', (intLineTime d m).TimelikeHomotopic k c c' ∧ ∀ s ∈ Icc (0 : ℝ) 1, (c' s).1.1.2 = p.1.1.2 - (p.1.1.2 - q.1.1.2) * s := by\n    rintro c hc rfl rfl\n    obtain ⟨κ, hκ0, hκ⟩ := exists_rate_intLine hk ((TimeOrientation.isFutureDirectedCurve_iff hk').1 hc).2\n    have hL : 0 < (c 0).1.1.2 - (c 1).1.1.2 := by have := hκ 0 i0 1 i1 zero_le_one; linarith\n    set L := (c 0).1.1.2 - (c 1).1.1.2 with hLd\n    have hsm : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × ℝ) 𝓘(ℝ, ℝ) k fun x : intPlane d m × ℝ ↦ ((c 0).1.1.2 - x.1.1.2) / L :=\n      (contMDiff_iff_contDiff.2 (by fun_prop : ContDiff ℝ k fun z : ℝ × ℝ ↦ ((c 0).1.1.2 - z.2) / L)).comp (contMDiff_subtype_val.comp WarpedProduct.contMDiff_fst)\n    have hpw : IsPiecewiseContMDiff ℝ k (Icc 0 1) fun s ↦ ((c 0).1.1.2 - (c s).1.1.2) / L :=\n      ((TimeOrientation.isFutureDirectedCurve_iff hk').1 hc).2.isPiecewiseContMDiff.map_contMDiffOn (U := univ) hsm.contMDiffOn (mapsTo_univ _ _)\n    obtain ⟨σ, s1, s2, s3, s4, κ', hκ', s5⟩ := exists_inverse_time hk hpw (div_pos hκ0 hL) (fun s hs t ht hst ↦ by\n      have := hκ s hs t ht hst\n      rw [← sub_div, div_mul_eq_mul_div, div_le_div_iff_of_pos_right hL]; linarith) (by simp) (div_self hL.ne')\n    refine ⟨fun s ↦ c (σ s), TimeOrientation.timelikeHomotopic_comp_time hk' hc s1 hκ' s5 s2 s3, fun s hs ↦ ?_⟩\n    have := (div_eq_iff hL.ne').1 (s4 s hs).2\n    linarith\n  obtain ⟨c₀', k0, l0⟩ := key c₀ h0 h0p h0q\n  obtain ⟨c₁', k1, l1⟩ := key c₁ h1 h1p h1q\n  have h2 := timelikeHomotopic_of_radius_eq hk k0.2.1 k1.2.1 (k0.2.2.1.symm.trans ((h0p.trans h1p.symm).trans k1.2.2.1))\n    (k0.2.2.2.1.symm.trans ((h0q.trans h1q.symm).trans k1.2.2.2.1)) fun s hs ↦ by rw [l0 s hs, l1 s hs]\n  exact (k0.trans h2).trans k1.symm\n\n",
+   "new": "theorem intLine_isFutureOneConnected (hk : k ≠ 0) : (intLineTime d m).IsFutureOneConnected k :=\n  TimeOrientation.isFutureOneConnected_of_clock hk intLine_clock.1 (intLine_clock (k := k)).2 fun _ _ h0 h1 ha hb hr ↦\n    timelikeHomotopic_of_radius_eq hk h0 h1 ha hb fun s hs ↦ neg_injective (hr s hs)\n\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExteriorOneConnected/Theorem.lean",
+   "old": "import Lorentz.ExteriorOneConnected.Time\n",
+   "new": "import Lorentz.CommonClock\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExteriorOneConnected/Theorem.lean",
+   "old": "  have hcurve : ∀ u ∈ Icc (0 : ℝ) 1, (planeLineTime d m).IsFutureDirectedCurve k (Icc 0 1) (G u) := fun u hu ↦ by\n    refine (TimeOrientation.isFutureDirectedCurve_iff hk').2 ⟨h0'.1, ordConnected_Icc, fun t ht r hr hrt ↦ ?_, fun t ht r hr hrt ↦ ?_⟩\n    · obtain ⟨x, hx, k0⟩ := h0'.2.left t ht r hr hrt\n      obtain ⟨y, hy, k1⟩ := h1'.left t ht r hr hrt\n      have h3 : max x y < t := max_lt hx.2 hy.2\n      exact ⟨max x y, ⟨hx.1.trans (le_max_left _ _), h3⟩, hseg u hu h3 (Icc_subset_Icc (hr.1.trans (hx.1.trans (le_max_left _ _))) ht.2)\n        (k0.mono hk' (le_max_left _ _) h3 le_rfl) (k1.mono hk' (le_max_right _ _) h3 le_rfl)⟩\n    · obtain ⟨x, hx, k0⟩ := h0'.2.right t ht r hr hrt\n      obtain ⟨y, hy, k1⟩ := h1'.right t ht r hr hrt\n      have h3 : t < min x y := lt_min hx.1 hy.1\n      exact ⟨min x y, ⟨h3, (min_le_left _ _).trans hx.2⟩, hseg u hu h3 (Icc_subset_Icc ht.1 ((min_le_left _ _).trans (hx.2.trans hr.2)))\n        (k0.mono hk' le_rfl h3 (min_le_left _ _)) (k1.mono hk' le_rfl h3 (min_le_right _ _))⟩\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExteriorOneConnected/Theorem.lean",
+   "old": "  refine ⟨h0, h1, ha, hb, G, ?_, hcurve, fun u _ ↦ hend u 0 ha, fun u _ ↦ hend u 1 hb, fun s _ ↦ ?_, fun s hs ↦ ?_⟩\n",
+   "new": "  refine TimeOrientation.timelikeHomotopic_of_segments hk' h0 h1 (G := G) ?_ hseg (fun u _ ↦ hend u 0 ha) (fun u _ ↦ hend u 1 hb) (fun s _ ↦ ?_) fun s hs ↦ ?_\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExteriorOneConnected/Time.lean",
+   "old": "That positive one-sided derivatives give such a lower bound is not stated.",
+   "new": "That positive one-sided derivatives give such a lower bound is `exists_rate_of_deriv_pos` (`Lorentz.CommonClock`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "import LorentzScaffold.FlrwOneConnected.Clock\n",
+   "new": "import Lorentz.CommonClock\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "layer 3, model `flrw`), part 2. Source",
+   "new": "layer 3, model `flrw`), part 1. Source"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "with `-dt² + a(t)² |dx|²`; `d = 1` included.\n",
+   "new": "with `-dt² + a(t)² |dx|²`; `d = 1`, which the Proposition excludes, included. `sbierski_prop_3_1_flat`: the same on\n  `]0, ∞[ × ℝ^d`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "* `dustTime_isFutureOneConnected`: the scale factor `t^{2/3}`.\n",
+   "new": "* `dustTime_isFutureOneConnected`: the scale factor `t^{2/3}`, on `]0, ∞[ × S^n`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "on the sphere it first perturbs the curve (`:540–543`)",
+   "new": "on the sphere it first perturbs the curve (`:540–543`, `:579`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "| `K = 1` and `K = 0`; `K = -1` is not here |",
+   "new": "| ⚠ `K = 1` and `K = 0` only; `K = -1` is missing |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "| `a(t) → 0` for `t → 0` | ⚠ weakened: not used |\n",
+   "new": "| `a(t) → 0` for `t → 0` | ⚠ weakened: not used |\n| with or without particle horizons (`:479–480`) | ✓ no condition on `∫ dt/a` |\n| `g_K` in polar normal coordinates (`:84–110`) | the round metric of the unit sphere, induced by the Euclidean space; the Euclidean metric |\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "| piecewise smooth curves | ⚠ weakened: class C^k, `k ≠ 0` a natural number or `∞` |",
+   "new": "| piecewise smooth curves, and homotopies through such curves | ✓ `k = ∞`; besides, for each natural number `k ≠ 0`, curves and homotopies of class C^k |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "* `K = -1`, hyperbolic space, is not here: the package has no hyperbolic space as a Riemannian manifold.\n",
+   "new": "* **The Proposition is not proved for `K = -1`**, hyperbolic space: the package has no hyperbolic space as a Riemannian manifold.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "/-- **`K = 0`** (and `d = 1` with the fibre ℝ): `J × V` with `-dt² + a(t)² |dx|²` is future one-connected, for every positive continuous `a`. -/",
+   "new": "/-- **Sbierski 2312.07443, Proposition 3.1, `K = 0`**: `J × V`, `V` a real inner product space, with `-dt² + a(t)² |dx|²` is future one-connected, for every positive continuous `a` on the open set `J` of\ntimes. `V` can have dimension 1, or infinite dimension. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "old": "/-- The scale factor `t^{2/3}`: `Lorentz.WarpedProduct.dustTime`. -/",
+   "new": "/-- **Proposition 3.1 for `K = 0`, on `(0, ∞) × ℝ^d`**, every `d`; the hypotheses on `a` are those of `sbierski_prop_3_1_sphere`. The curves are piecewise smooth. -/\ntheorem sbierski_prop_3_1_flat (d : ℕ) {a : ℝ → ℝ} (ha : ContinuousOn a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t) :\n    (flrwTime posLine (riemannianMetricVectorSpace (EuclideanSpace ℝ (Fin d))) (a := a) ha ha0).IsFutureOneConnected ∞ :=\n  flrw_flat_isFutureOneConnected (J := posLine) ha ha0 (k := ⊤) (by simp) _\n\n/-- The scale factor `t^{2/3}`, with particle horizons: `Lorentz.WarpedProduct.dustTime`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Examples.lean",
+   "old": "layer 3, model `flrw`), part 3.",
+   "new": "layer 3, model `flrw`), part 2."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Examples.lean",
+   "old": "import LorentzScaffold.FlrwOneConnected.Theorem\n",
+   "new": "import Lorentz.FlrwOneConnected.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Examples.lean",
+   "old": "/-- **A full turn around the sphere is timelike homotopic to rest**, for `a(t) = t` and `d ≥ 2`: `c₀` is at rest at `q`, `c₁` makes one turn and is at `-q` at `s = 1/2`; both have the time `e^{7s}`. -/",
+   "new": "/-- **A full turn around the sphere is timelike homotopic to rest**, for `a(t) = t` and `d ≥ 2`: `c₀` is at rest at `q`, `c₁` makes one turn of the great circle through `q` and a unit vector `e ⊥ q`, and is\nat `-q` at `s = 1/2`; both have the time `e^{7s}`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Examples.lean",
+   "old": "(∀ s, c₀ s = (expClock s, q)) ∧ (∀ s, (c₁ s).1 = expClock s) ∧\n",
+   "new": "(∀ s, c₀ s = (expClock s, q)) ∧ (∀ s, (c₁ s).1 = expClock s) ∧\n      (∃ e : EuclideanSpace ℝ (Fin (d + 1)), ‖e‖ = 1 ∧ inner ℝ (q : EuclideanSpace ℝ (Fin (d + 1))) e = 0 ∧\n        ∀ s, ((c₁ s).2 : EuclideanSpace ℝ (Fin (d + 1))) = Real.cos (2 * Real.pi * s) • (q : EuclideanSpace ℝ (Fin (d + 1))) + Real.sin (2 * Real.pi * s) • e) ∧\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Examples.lean",
+   "old": "refine ⟨_, _, fun _ ↦ rfl, fun _ ↦ rfl, ?_, flrw",
+   "new": "refine ⟨_, _, fun _ ↦ rfl, fun _ ↦ rfl, ⟨e, he, hqe, fun _ ↦ rfl⟩, ?_, flrw"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected.lean",
+   "old": "import LorentzScaffold.FlrwOneConnected.Examples\n",
+   "new": "import Lorentz.FlrwOneConnected.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected.lean",
+   "old": "arXiv 2312.07443, Proposition 3.1. **No label is marked.**",
+   "new": "arXiv 2312.07443, Proposition 3.1, whose case `K = -1` is not here. **No label is marked.**"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected.lean",
+   "old": "| `FlrwOneConnected.Clock` | any spacetime: curves with a common clock, homotopies by families that keep the timelike segments |\n",
+   "new": "| `Lorentz.CommonClock` | any spacetime: curves with a common clock, homotopies by families that keep the timelike segments |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0085-future-one-connected-by-a-common-clock.md",
+   "content": "---\nid: 0085\ntitle: \"Future one-connected, by a common clock and common timelike segments\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `TimeOrientation.isFutureOneConnected_of_clock` (`Lorentz/CommonClock.lean`): give a function `f` of class C^k with `df(v) > 0` for every future timelike `v` (`flrw_clock`: `t`; `intLine_clock`: `-r`). What is left is to join two curves with `f(c₀ s) = f(c₁ s)`.\n- `TimeOrientation.timelikeHomotopic_of_segments`: give the family `G`, its joint continuity, its ends, and that `G u` is a timelike segment on `[x, y]` when `c₀` and `c₁` are. Do not redo the common pieces with `max` and `min`.\n- If the clock increases along the two curves only (the angle, in the Schwarzschild exterior), the first lemma does not apply: use `exists_inverse_time`, then the second.\n- A fibre that is a vector space: `WarpedProduct.timelikeHomotopic_of_fst_eq_flat`, any base. A sphere `S^n`, `n ≥ 2`: `WarpedProduct.isFutureOneConnected_of_line` first; no conformal change of the metric is needed.\n- The derivative of a coordinate of `W × F`, `W` open in a vector space: compose `hasMFDerivAt_fst`, the inclusion, and conclude with `mfderiv_opens_val`.\n- `K = -1` is missing in `Lorentz.FlrwOneConnected`: there is no hyperbolic space as a Riemannian manifold in the package.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-one-connected/Probe.lean",
+   "old": "import LorentzScaffold.FlrwOneConnected\n",
+   "new": "import Lorentz.FlrwOneConnected\nimport Lorentz.InteriorOneConnected\nimport Lorentz.ExteriorOneConnected\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-one-connected/Probe.lean",
+   "old": "#print axioms Lorentz.WarpedProduct.dustTime_isFutureOneConnected\n",
+   "new": "#print axioms Lorentz.WarpedProduct.sbierski_prop_3_1_flat\n#print axioms Lorentz.WarpedProduct.dustTime_isFutureOneConnected\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-one-connected/Probe.lean",
+   "old": "#print axioms Lorentz.TimeOrientation.IsPiecewiseTimelike.exists_rate\n",
+   "new": "#print axioms Lorentz.exists_rate_of_deriv_pos\n#print axioms Lorentz.Schwarzschild.intLine_clock\n#print axioms Lorentz.Schwarzschild.interior_isFutureOneConnected\n#print axioms Lorentz.Schwarzschild.exterior_isFutureOneConnected\n#print axioms Lorentz.TimeOrientation.IsPiecewiseTimelike.exists_rate\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.InteriorOneConnected\n",
+   "new": "import Lorentz.CommonClock\nimport Lorentz.InteriorOneConnected\nimport Lorentz.FlrwOneConnected\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": ", and so is its part `{r < r̃}`; positive one-sided derivatives give a rate bounded below |",
+   "new": ", and so is its part `{r < r̃}` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` |",
+   "new": "| `Lorentz.CommonClock` | to prove that a spacetime is future one-connected (Definition 2.13 of Sbierski 1507.00601): a function increasing on the future timelike vectors can be made the time of both curves; a continuous family of curves that are timelike segments wherever the two given ones are is a timelike homotopy; positive one-sided derivatives give a rate bounded below |\n| `Lorentz.FlrwOneConnected.*` | Sbierski 2312.07443, Proposition 3.1 for `K = 1` and `K = 0`, not for `K = -1`: `-dt² + a(t)² h` on `]0, ∞[ × S^d`, `d ≥ 2`, and on `]0, ∞[ × ℝ^d` is future one-connected, for every positive continuous `a`; over any base, timelike curves of `g_B + r² \\|dx\\|²` with the same ends and the same projection are timelike homotopic |\n| `Lorentz.OpenFields` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "take convex combinations of the others in coordinates where the cone is convex (`Lorentz/ExteriorOneConnected/`). No geodesic, no curvature.",
+   "new": "take convex combinations of the others in coordinates where the cone is convex (`Lorentz/ExteriorOneConnected/`). No geodesic, no curvature.\n`Lorentz/CommonClock.lean` does the first step for a function that increases on all future timelike vectors, and reduces the second to common timelike segments; the FLRW spacetimes with `K = 1`, `0`\n(`Lorentz/FlrwOneConnected/`) and the Schwarzschild interior are instances."
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0070-changes-of-time-and-convex-combinations.md",
+   "old": "`exists_rate_of_deriv_pos` (`Lorentz/InteriorOneConnected.lean`)",
+   "new": "`exists_rate_of_deriv_pos` (`Lorentz/CommonClock.lean`)"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0070-changes-of-time-and-convex-combinations.md",
+   "old": "(scheme of `timelikeHomotopic_of_snd_eq`)",
+   "new": "(`Lorentz/CommonClock.lean`, entry 0085)"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0084](entries/0084-moving-the-pin-of-causal.md) | pattern | Moving the pin of lean-causal |\n",
+   "new": "| [0084](entries/0084-moving-the-pin-of-causal.md) | pattern | Moving the pin of lean-causal |\n| [0085](entries/0085-future-one-connected-by-a-common-clock.md) | pattern | Future one-connected, by a common clock and common timelike segments |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+   "to": "lean-lorentz/Lorentz/CommonClock.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/FlrwOneConnected/Theorem.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected/Examples.lean",
+   "to": "lean-lorentz/Lorentz/FlrwOneConnected/Examples.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwOneConnected.lean",
+   "to": "lean-lorentz/Lorentz/FlrwOneConnected.lean"
+  }
+ ],
+ "notes": [
+  "Order: edits, graduation, new_files, moves, then build. The edited files import modules at their final paths, so nothing compiles between the edits and the moves.",
+  "All paths are relative to the hub root and are those before the moves.",
+  "The build redoes the dependants of ExteriorOneConnected.Time. Probe.lean is re-pointed and longer: regenerate probe.log.",
+  "The mark of schwprop:IntFutCon and schwprop:ExtFutCon stay; the anchors and the declarations listed in curation.toml keep their names and statements.",
+  "K = -1 is not needed by Theorem 1.5, but it is by Theorem 1.6: a target of its own, if wanted."
+ ]
+}

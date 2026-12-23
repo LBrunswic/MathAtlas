@@ -1,0 +1,69 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-one-connected",
+ "files": [
+  "scaffold/LorentzScaffold/FlrwOneConnected.lean",
+  "scaffold/LorentzScaffold/FlrwOneConnected/Clock.lean",
+  "scaffold/LorentzScaffold/FlrwOneConnected/Theorem.lean",
+  "scaffold/LorentzScaffold/FlrwOneConnected/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-flrw-one-connected/Probe.lean",
+  "campaign/T-loc-flrw-one-connected/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on the 15 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "source": "references/sbierski/text/sbierski2023c.txt (text extraction): Prop 3.1 at :477-478, the class of spacetimes at :88-119, Def 2.7 at :436-463, the proof from :481",
+ "statements": [
+  {
+   "what": "Prop 3.1 for K = +1: J x S^n, n >= 2, -dt^2 + a(t)^2 gamma, future one-connected; J any open set of times, a any positive continuous function on J; curves piecewise C^k, k in N or infinity, k != 0",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_sphere_isFutureOneConnected",
+    "Lorentz.WarpedProduct.sbierski_prop_3_1_sphere",
+    "Lorentz.WarpedProduct.dustTime_isFutureOneConnected"
+   ]
+  },
+  {
+   "what": "K = 0: J x V, V any real inner product space, -dt^2 + a(t)^2 |dx|^2, d = 1 included",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_flat_isFutureOneConnected"
+   ]
+  },
+  {
+   "what": "any base B: two timelike curves of (B x V, g_B + r^2 |dx|^2) with the same ends and the same projection to B are timelike homotopic",
+   "decls": [
+    "Lorentz.WarpedProduct.timelikeHomotopic_of_fst_eq_flat"
+   ]
+  },
+  {
+   "what": "the common scheme, any spacetime: a C^k function increasing on future timelike vectors can be made the time of a curve by a timelike homotopy; it is then enough to join curves with a common clock; a continuous family that keeps the common timelike segments is a timelike homotopy",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_timelikeHomotopic_clock",
+    "Lorentz.TimeOrientation.isFutureOneConnected_of_clock",
+    "Lorentz.TimeOrientation.timelikeHomotopic_of_segments"
+   ]
+  }
+ ],
+ "regularity_of_a": "the paper: a in C^2, a -> 0 for t -> 0 (:115-117). Here: continuous and positive; no limit. Continuity is what makes the metric one of the package.",
+ "printed_proof": "Conformal change dtau = dt/a, curves parametrised by tau, contraction along geodesics, perturbation on the sphere (:481-543 and after). Here: no conformal change; the sphere replaced by a line (isFutureOneConnected_of_line); clock t; convex combinations.",
+ "findings": [],
+ "questions": [],
+ "instances": [
+  {
+   "decl": "Lorentz.WarpedProduct.flrw_turn_homotopic_rest",
+   "what": "a(t) = t, d >= 2: a full turn of a great circle, in the time from 1 to e^7, and the observer at rest: different curves, same ends, homotopic"
+  }
+ ],
+ "not_proved": [
+  "K = -1 (the proposition as printed has all three K): no hyperbolic space as a Riemannian manifold in the package. With the exponential chart its metric is dr^2 + sinh^2 r gamma",
+  "that d >= 2 is needed for K = +1",
+  "ETT's future one-connectedness (T-lor-chronal-polygons)"
+ ],
+ "reuse": "isFutureOneConnected_of_clock and timelikeHomotopic_of_segments give intLine_isFutureOneConnected (clock -r) and the common pieces of timelikeHomotopic_of_snd_eq in ExteriorOneConnected; those files are not changed. The exterior's clock, the angle, is not increasing on all timelike curves, so only the second lemma applies there.",
+ "kb_proposals": [
+  "Future one-connected: isFutureOneConnected_of_clock (a function increasing on future timelike vectors) and timelikeHomotopic_of_segments (a continuous family, checked on common segments). For a fibre that is a vector space, timelikeHomotopic_of_fst_eq_flat; for a sphere, isFutureOneConnected_of_line first."
+ ],
+ "notes": "No ledger for this paper, no mark."
+}

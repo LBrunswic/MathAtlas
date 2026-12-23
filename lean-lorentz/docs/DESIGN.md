@@ -262,6 +262,8 @@ hyperbolicity. For two vector spaces the product charts are not those of `E × E
 
 To compare two timelike curves up to homotopy, give them a common component by a change of time (`TimeOrientation.timelikeHomotopic_comp_time`, `exists_inverse_time`), then
 take convex combinations of the others in coordinates where the cone is convex (`Lorentz/ExteriorOneConnected/`). No geodesic, no curvature.
+`Lorentz/CommonClock.lean` does the first step for a function that increases on all future timelike vectors, and reduces the second to common timelike segments; the FLRW spacetimes with `K = 1`, `0`
+(`Lorentz/FlrwOneConnected/`) and the Schwarzschild interior are instances.
 
 For first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on
 `{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product
