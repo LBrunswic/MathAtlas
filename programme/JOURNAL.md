@@ -1950,3 +1950,17 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, lean-lorentz ✓ (10015), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-188 and 186 (five theorems), 114 (two rows), 194; the wording of ETT, OQ-195, 196, 197; 189, 190, 191, 115; the graduation of the Geroch engine
 - next: T-loc-c0-spacelike-diameter (Theorem 5.7), a planning run
+
+## 2026-12-23 · planning run, and a wave of 10 · T-loc-c0-spacelike-diameter, T-loc-born-infeld-cutoff, -mghds, -compact-data, T-loc-singular-locally-closed, T-abs-local-plainness, T-abs-minimality-subset, T-cur-ett-section4-definitions, T-pub-progress-december, T-bind-gluing
+- planning: 21 targets added, the 46 open rows of papers/ett classed one by one. Recommended order: ETT's singular flat spacetimes (smooth structure, lem:vecteur, Geroch), then Sbierski 2312.07443.
+- Sbierski 1507.00601 Theorem 5.7, marked. What is left of that paper (3 rows) waits on OQ-114 and OQ-115.
+- ERS Remarks 3.56, 3.57 and 3.58, marked. What is left of that paper (7 rows) waits on OQ-188, 190, 192 and 194.
+- T-abs-minimality-subset (layer 1): DEC-172's problem is decided. On a Hausdorff, locally path-connected space an open subset inherits absolute minimality from every precausality iff it is clopen; false on {0} ∪ {1/(n+1)}. The paper's sentence on covers is right for every Hausdorff space; a finding of ours that said otherwise was withdrawn.
+- T-abs-local-plainness (layer 1): ETT.tex:953-956 asks plainness near x where the cited proposition asks it of M; true on the paper's manifolds.
+- T-loc-singular-locally-closed (layer 3): every E≥0-manifold is locally causally closed, massive and BTZ lines included.
+- T-cur-ett-section4-definitions: none of the three rows closes; DEC-17 and DEC-60 give different notions, and the third needs a new definition. A question is written.
+- reports/programme/2026-12-23: a progress report of 6 pages for the author.
+- registers: seven questions added (OQ-198 to 204); three more are written and wait for the lease of /atlas-team.
+- closed statements: ett 90 of 136, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (20767), lean-lorentz ✓ (10312), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- next: T-lor-gluing-bump (exclusive in lean-lorentz), T-loc-singular-smooth-structure, T-abs-boundary-chart-two-causalities; then the FLRW targets and T-loc-smooth-admissible-measures
