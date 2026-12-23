@@ -123,7 +123,8 @@ SCOPE_END = re.compile(r"^\s*end\b(?:\s+(\S+))?\s*$")
 
 
 def module_file(mod):
-    return rel(os.path.join(LEAN_ROOT, *mod.split("."))) + ".lean"
+    root = bd.LORENTZ_ROOT if mod.split(".")[0] == "Lorentz" else LEAN_ROOT
+    return rel(os.path.join(root, *mod.split("."))) + ".lean"
 
 
 def decl_lines(path):
@@ -164,12 +165,13 @@ def decl_lines(path):
 
 
 class Lean:
-    """The names of lean-causal/Causal as tools/ladder.py resolves them, with a file:line for each."""
+    """The names a binder may cite (tools/binder.py: lean-causal/Causal, lean-lorentz/Lorentz), with a
+    file:line for each. The ladder's index stays lean-causal's."""
 
     def __init__(self):
         self.index = ld.lean_index()
-        self.decls = self.index["decls"]
-        self.names = ld.lean_names()
+        self.decls = {**ld.lean_index(bd.LORENTZ_ROOT, "Lorentz")["decls"], **self.index["decls"]}
+        self.names = set(self.decls)
         self._lines = {}
 
     def resolves(self, name):

@@ -1742,3 +1742,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓. d127de88 was pushed with tests.test_programme red (three counts of the dual plan); fixed in the next push.
 - commits: ce9ff158 d127de88 and the pin commit
 - next: a planning run (binders, the exp chain, the gluing parts now unblocked), then the wave
+
+## 2026-12-23 · planning run after the wave of 6
+- 12 targets added, 7 promoted (282 in all); the three binders refreshed. T-bind-lorentz-names done by the master (af310c3d): binders cite lean-lorentz. OQ-184 opened (Cauchy surfaces, 1309.7591 against ETT).
+- binders: ers-predictability 28 rows, layer 1 in Lean 27, layer 3 in Lean 0; sbierski-mghd 19, 19, 0; sbierski-schwarzschild 30, 30, 4 (Defs 2.1, 2.2, 2.15, Prop 2.6)
+- wave of 6 started: the three other retype parts, T-lor-exp-local-diffeo, T-loc-lipschitz-plain, T-lad-development-nodes
