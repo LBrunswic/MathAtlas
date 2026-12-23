@@ -245,7 +245,7 @@ rediscover. One fact per entry.
 | [0237](entries/0237-prod-membership-point.md) | pitfall | Give the point explicitly in ×ˢ membership proofs |
 | [0238](entries/0238-forward-rule-instance-cost.md) | pitfall | A forward rule with instance arguments pays a failing synthesis at every goal |
 | [0239](entries/0239-static-causally-plain.md) | pattern | Static spacetimes, hence E_α and Minkowski, are causally plain |
-| [0240](entries/0240-causally-plain-on-restrict.md) | pitfall | No lemma restricts CausallyPlain to CausallyPlainOn W |
+| [0240](entries/0240-causally-plain-on-restrict.md) | fact | CausallyPlain restricts to every open W by Causality.CausallyPlain.causallyPlainOn |
 | [0241](entries/0241-corresponding-compact.md) | pattern | DEC-160's gluing compactness is Gluing.CorrespondingCompact |
 | [0242](entries/0242-continuous-extension-not-compact.md) | pitfall | A continuous extension at corresponding points does not give CorrespondingCompact |
 | [0243](entries/0243-sub-arc-curves.md) | pattern | The sub-arc form of the curves theorem |
@@ -386,3 +386,4 @@ rediscover. One fact per entry.
 | [0378](entries/0378-removing-objects-by-declaration-ranges.md) | pattern | Removing objects from the library: read the users and the line ranges off the environment |
 | [0379](entries/0379-rational-jumps-along-leaves.md) | pattern | Relations without curves: rational jumps along leaves keep a causality gluing, plain and strongly causal |
 | [0380](entries/0380-local-causal-closedness-through-charts.md) | fact | Local causal closedness of E≥0-manifolds comes from the models, through charts, with no global hypothesis |
+| [0381](entries/0381-plainness-is-local-k-equals-i-is-not.md) | fact | Causal plainness is local, `K⁻(x) = I⁻(x)` is not: it depends on the whole past of `x` |

@@ -1,0 +1,225 @@
+{
+ "target": "T-abs-local-plainness",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "rem:K_plongement_hypotheses",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial, rightly. The refutation is of one reading of l.953-956, and is now named so."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean, warnings as errors, on the closer's file and the edited one. No package build."
+ },
+ "judgement": {
+  "reading": "The author most plausibly means what he cites: prop:tarentin_fort_K, at x, on a manifold whose bad points are elsewhere; the next sentence opposes such an x to a BTZ point. The words « around which » say that a neighbourhood of x is enough, and a reader takes them so. The slip is the localisation of a global hypothesis: a wrong word in a remark, not an error in the theory. On the manifolds of the paper it is harmless, since every E≥0-manifold is causally plain (Causal.SFALocal.causallyPlain).",
+  "counterexample": "Recomputed by hand. Half-chronological line: x ≤_U y iff x ≤ y and [x, y] in U; x ≪_U y iff also -1 < x < y. On ]-1, +∞[ both relations are the timelike line's, so that open set is causally plain. I⁻(0) = ]-1, 0[, and it meets every neighbourhood of 0: 0 is strongly tarentin in the past. For p_n → 0 the set J⁻(0) ∩ ⋂_{n ≥ N} J⁻(p_n) is ]-∞, min(0, inf p_n)], or the open half-line when nothing attains it; its interior in ]-∞, 0], united over N, contains ]-∞, 0[, and is that for p_n increasing. So K⁻(0) = ]-∞, 0[. Tarentin, Hausdorff, second countable, globally hyperbolic, causally arc-connected: a topological spacetime of the paper.",
+  "where_the_proof_breaks": "lem:passe_coherent takes q ≤ p' ≪ p and uses plainness for J⁺(q); q = -2 is outside the plain neighbourhood.",
+  "use_in_the_paper": "None. prop:K_plongement_ordre assumes (b); prop:K_densite_sing proves (b) without this sentence; cor:K_ordre uses those two. The introduction (l.140-141) and rem:pas_plat (l.297) say « where », « wherever push-up holds »: that is true if push-up is asked at x in the relational form q ≤ y ≪ x ⇒ q ≪ x, which fails at 0 on this line, so they are not touched by this finding.",
+  "table": [
+   "(1) a neighbourhood plain as a spacetime: false, both halves; the statements carry T2, second countable, tarentin.",
+   "(2) the inclusions in M for the subsets near x: K⁻ = I⁻ false in Lean. The second half, which the closer left, is false too by hand: the closed half plane with a causal edge (docstring); not formalized.",
+   "(3) K⁻_U = I⁻_U in the plain neighbourhood: true. It says nothing of (b).",
+   "(4) equality near x: true for M causally arc-connected and strongly causal with open neighbourhoods.",
+   "(5) plainness around every point of cl J⁻(x): true, both halves; J⁻(x) is enough when it is closed or M is causally arc-connected, and not in general (the gap line, which is not tarentin).",
+   "(6) M causally plain: true, and the same as plain around every point (T1)."
+  ],
+  "sufficiency": "Right. What was missing is the condition the proof uses, J⁻(I⁻(x)) = I⁻(x), which gives both halves with no plainness: added.",
+  "layer": "no model module in the import closure (tools/ladder.py model_path).",
+  "duplicates": "none; kb/0240 said that CausallyPlain.causallyPlainOn is missing: it is here now, and the entry is rewritten."
+ },
+ "finding_for_the_author": "ETT.tex:953-956: « causally plain » is a property of a spacetime (defi:causalement_plat), and prop:tarentin_fort_K, cited here, asks it of M. The words « around which M is causally plain » suggest that a neighbourhood of x is enough; in a general topological spacetime it is not. On ℝ with the causal relation of the timelike line and x ≪ y only for -1 < x < y (the half-chronological line, globally hyperbolic, tarentin and causally arc-connected), the neighbourhood ]-1, +∞[ of 0 is causally plain and 0 is strongly tarentin in the past, but K⁻(0) = ]-∞, 0[ and I⁻(0) = ]-1, 0[: (b) holds at 0 and J⁻(0) is not in the closure of I⁻(0). The reason: K⁻(x) and I⁻(x) are sets of the whole past of x, and the proof (lem:passe_coherent) uses plainness at a point q ≤ p' ≪ x that may be far from x. Nothing else depends on it: prop:K_plongement_ordre does not use the sentence, and every E≥0-manifold is causally plain, so there the sentence holds as written. Suggested wording: « when M is causally plain, at a point which is strongly tarentin in the past, K⁻(x) = I⁻(x) (Proposition prop:tarentin_fort_K) and (b) reads … ». Weaker sufficient conditions, proved: J⁻(I⁻(x)) = I⁻(x), the conclusion of lem:passe_coherent; or plainness around every point of J⁻(x), when (a) holds.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "LocalPlainness.lean, names",
+   "what": "KEqIAroundAsPrinted and DensityAroundAsPrinted call one reading the printed statement. The printed words have to be read, and the paper cites the global proposition.",
+   "fix": "renamed KEqIOfPlainNear, DensityOfPlainNear, not_kEqI_of_plainNear, not_density_of_plainNear"
+  },
+  {
+   "severity": "minor",
+   "where": "LocalPlainness.lean, module docstring",
+   "what": "It did not say that the sentence holds on every manifold of the paper, nor name the condition the proof uses.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "LocalPlainness.lean, SCOPE",
+   "what": "The second half in reading (2) « not examined »; it is false by hand.",
+   "fix": "edits: the argument, said not to be formalized"
+  },
+  {
+   "severity": "minor",
+   "where": "kb/0240",
+   "what": "Out of date once the module graduates.",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_the_auditor": [
+  "Causal.Causality.Jminus_density_iff_of_passe_coherent"
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "which » has to be read. The readings, and what is proved of each:",
+   "new": "which » has to be read. On the manifolds of the paper no reading matters: every `E_{≥0}`-manifold is\ncausally plain (`Causal.SFALocal.causallyPlain`, model layer). For a general `M`, the readings, and what\nis proved of each:"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "| (1) some open `O ∋ x` is causally plain as a spacetime (`CausallyPlainAround`) | **false**, both halves: `not_kEqIAroundAsPrinted`, `not_densityAroundAsPrinted` |",
+   "new": "| (1) some open `O ∋ x` is causally plain as a spacetime (`CausallyPlainAround`) | **false**, both halves: `not_kEqI_of_plainNear`, `not_density_of_plainNear` |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "| (6) `M` is causally plain | **true**:",
+   "new": "| (6) `M` is causally plain, the hypothesis of `prop:tarentin_fort_K` | **true**:"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "## Hypothesis checklist\n",
+   "new": "What the proof of `prop:tarentin_fort_K` uses at `x` is the conclusion of `lem:passe_coherent`,\n`J⁻(I⁻(x)) = I⁻(x)`, push-up at `x`. With it in place of plainness both halves of the sentence hold:\n`Jminus_density_iff_of_passe_coherent`. It is a condition on the whole past of `x`, which is why (1) is\nnot enough.\n\n## Hypothesis checklist\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "* Of (2), only `K⁻(x) = I⁻(x)` is refuted. Whether the second half of the sentence holds in reading (2)\n  is not examined.",
+   "new": "* Of (2), only `K⁻(x) = I⁻(x)` is refuted in Lean. By hand, not formalized, the second half fails too: in\n  the closed half plane `t ≥ 0` of `ℝ^{1+1}`, with Minkowski's chronology and causal curves which may also\n  run along the edge `t = 0` towards increasing `x`, a point `(t₀, x₀)`, `t₀ > 0`, has every `(0, y)`,\n  `y < x₀ - t₀`, in `K⁻` and none of them in the closure of `I⁻`; the inclusions hold for the subsets of\n  `t > 0`, and the spacetime is tarentin."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "def KEqIAroundAsPrinted : Prop :=",
+   "new": "def KEqIOfPlainNear : Prop :="
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "def DensityAroundAsPrinted : Prop :=",
+   "new": "def DensityOfPlainNear : Prop :="
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "theorem not_kEqIAroundAsPrinted : ¬ KEqIAroundAsPrinted := by",
+   "new": "theorem not_kEqI_of_plainNear : ¬ KEqIOfPlainNear := by"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "theorem not_densityAroundAsPrinted : ¬ DensityAroundAsPrinted := by",
+   "new": "theorem not_density_of_plainNear : ¬ DensityOfPlainNear := by"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "old": "/-- A point strongly tarentin in the past is so in every open set that contains it (`T1`). -/",
+   "new": "/-- **The sentence of `ETT.tex:953–956` with push-up at `x`**, `J⁻(I⁻(x)) ⊆ I⁻(x)` (the conclusion of\n`lem:passe_coherent`), in place of plainness: at a point strongly tarentin in the past, `K⁻(x) = I⁻(x)`,\nand (b) reads `J⁻(x) ⊆ cl I⁻(x)`. -/\ntheorem Jminus_density_iff_of_passe_coherent [FirstCountableTopology M] (hx : x ∈ C.Zminus)\n    (h : C.Jminus ⊤ (C.Iminus ⊤ {x}) ⊆ C.Iminus ⊤ {x}) :\n    C.Kminus ⊤ {x} = C.Iminus ⊤ {x} ∧\n      (C.Jminus ⊤ {x} ⊆ closure (C.Kminus ⊤ {x}) ↔ C.Jminus ⊤ {x} ⊆ closure (C.Iminus ⊤ {x})) := by\n  have h' : C.Kminus ⊤ {x} = C.Iminus ⊤ {x} := Kminus_eq_Iminus_of_pushUp_at hx fun q y hqy hyx =>\n    Precausality.mem_Iminus_singleton.1 (h ⟨y, Precausality.mem_Iminus_singleton.2 hyx, hqy⟩)\n  exact ⟨h', by rw [h']⟩\n\n/-- A point strongly tarentin in the past is so in every open set that contains it (`T1`). -/"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0381-plainness-is-local-k-equals-i-is-not.md",
+   "content": "---\nid: 0381\ntitle: \"Causal plainness is local, K⁻(x) = I⁻(x) is not: it depends on the whole past of x\"\nkind: fact\ncreated: 2026-12-23\n---\nOn a T1 space an open set is causally plain iff `M` is so around each of its points\n(`Causality.causallyPlainOn_iff_forall_plainAround`, `Causal.LocalPlainness`). But `K⁻(x)` and `I⁻(x)` are sets of the\nwhole past: at `0` on `halfChronoLine`, plain on `]-1, ∞[`, they are `]-∞, 0[` and `]-1, 0[`.\n\n- What suffices at `x ∈ Z⁻` is `J⁻(I⁻(x)) = I⁻(x)` (`Jminus_density_iff_of_passe_coherent`). Plainness around every point\n  of `cl J⁻(x)` gives it (`Kminus_eq_Iminus_of_plainAround_past`); the closure cannot be dropped in general\n  (`gapLine_closure_needed`, a line that is not tarentin); it can if `J⁻(x)` is closed or `M` is causally arc-connected.\n- A relation `q ≤ y` with `y ≤ x` is one of every open set containing `cl J⁻(x)`, by gluing with the cover\n  `{V, (cl J⁻(x))ᶜ}` (`le_of_closure_Jminus_subset`): no curve is needed.\n- `CausallyPlainOn.congr` carries plainness between two causalities with the same relations on the open subsets of `W`: a\n  line with a bad point inherits it from the timelike line away from that point.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/LocalPlainness.lean",
+   "to": "lean-causal/Causal/LocalPlainness.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.PlainNotArc\n",
+   "new": "import Causal.PlainNotArc\nimport Causal.LocalPlainness\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.PlainNotArc` | — | ETT programme, layer 1 (T-abs-minimal-not-arc-connected): causally plain does not give causally arc-connected, for causalities. `JumpLeaves.causality` adds to a causality rational jumps along leaves; it glues, has push-up, is causal, is not causally compact, and is causally arc-connected on no non-empty open set. Two instances, each deciding the 22 causality nodes of the ladder: `nullJumpPlane` on ℝ^{1+1} (`nullJumpPlane_separates`: causally plain, a time function, strongly causal in both forms, chronal neighbours, future one-connected), and `galileoJump` (`galileoJump_separates`: the same but for the time function and strong causality). In both only the causal half of arc-connectedness fails. Also `rationalJumpPlane_separates_futureOneConnected`; nothing marked; 2026-12-23 |\n",
+   "new": "| `Causal.PlainNotArc` | — | ETT programme, layer 1 (T-abs-minimal-not-arc-connected): causally plain does not give causally arc-connected, for causalities. `JumpLeaves.causality` adds to a causality rational jumps along leaves; it glues, has push-up, is causal, is not causally compact, and is causally arc-connected on no non-empty open set. Two instances, each deciding the 22 causality nodes of the ladder: `nullJumpPlane` on ℝ^{1+1} (`nullJumpPlane_separates`: causally plain, a time function, strongly causal in both forms, chronal neighbours, future one-connected), and `galileoJump` (`galileoJump_separates`: the same but for the time function and strong causality). In both only the causal half of arc-connectedness fails. Also `rationalJumpPlane_separates_futureOneConnected`; nothing marked; 2026-12-23 |\n| `Causal.LocalPlainness` | — | ETT programme, layer 1 (T-abs-local-plainness): « around which `M` is causally plain » (`rem:K_plongement_hypotheses`, ETT.tex:954; cited, unmarked). Plainness of a neighbourhood of `x ∈ Z⁻` does not give `K⁻(x) = I⁻(x)`, nor the reading of (b) as the density of `I⁻(x)` (`halfChronoLine_refutes_around`, at `0`, globally hyperbolic and causally arc-connected). True: with `J⁻(I⁻(x)) = I⁻(x)` (`Jminus_density_iff_of_passe_coherent`); with `M` plain around every point of the closure of `J⁻(x)` (`Jminus_density_iff_of_plainAround_past`, the closure cannot be dropped in general: `gapLine_closure_needed`, whose witness is not tarentin); inside the plain neighbourhood (`Kminus_eq_Iminus_of_causallyPlainOn`). Causal plainness is local on a T1 space (`causallyPlainOn_iff_forall_plainAround`); nothing marked; 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0380](entries/0380-local-causal-closedness-through-charts.md) | fact | Local causal closedness of E≥0-manifolds comes from the models, through charts, with no global hypothesis |\n",
+   "new": "| [0380](entries/0380-local-causal-closedness-through-charts.md) | fact | Local causal closedness of E≥0-manifolds comes from the models, through charts, with no global hypothesis |\n| [0381](entries/0381-plainness-is-local-k-equals-i-is-not.md) | fact | Causal plainness is local, `K⁻(x) = I⁻(x)` is not: it depends on the whole past of `x` |\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0240-causally-plain-on-restrict.md",
+   "old": "title: No lemma restricts CausallyPlain to CausallyPlainOn W",
+   "new": "title: CausallyPlain restricts to every open W by Causality.CausallyPlain.causallyPlainOn"
+  },
+  {
+   "file": "lean-causal/kb/entries/0240-causally-plain-on-restrict.md",
+   "old": "kind: pitfall",
+   "new": "kind: fact"
+  },
+  {
+   "file": "lean-causal/kb/entries/0240-causally-plain-on-restrict.md",
+   "old": "`Causal.Properties` has `causallyPlainOn_top` and `dual_causallyPlainOn`, but no `CausallyPlain.causallyPlainOn W`; it is a one-liner, inlined in `Causal.Model.EAlphaPlain` (`staticCausality.causallyPlainOn`), and a candidate for `Causal.Properties` (T-loc-ealpha-plain).\n",
+   "new": "`Causal.Causality.CausallyPlain.causallyPlainOn` and `CausallyPlainOn.mono` are in `Causal.LocalPlainness`; `Causal.Properties` has `causallyPlainOn_top` and `dual_causallyPlainOn`. The converse from a cover is `causallyPlainOn_iff_forall_plainAround` (T1). `Causal.Model.EAlphaPlain` had inlined the one-liner (`staticCausality.causallyPlainOn`).\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0240](entries/0240-causally-plain-on-restrict.md) | pitfall | No lemma restricts CausallyPlain to CausallyPlainOn W |",
+   "new": "| [0240](entries/0240-causally-plain-on-restrict.md) | fact | CausallyPlain restricts to every open W by Causality.CausallyPlain.causallyPlainOn |"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"rem:K_plongement_hypotheses\"\nextra_lean_files = [\"Causal/TransparentLine.lean\", \"Causal/Galileo.lean\", \"Causal/LinesReachable.lean\", \"Causal/PuncturedPlaneCurve.lean\", \"Causal/Remarks/SingularRowsK.lean\", \"Causal/NoGluing/PuncturedPlane.lean\"]\nlean_proved_override = \"partial\"",
+   "new": "[[row]]\nlabel = \"rem:K_plongement_hypotheses\"\nextra_lean_files = [\"Causal/TransparentLine.lean\", \"Causal/Galileo.lean\", \"Causal/LinesReachable.lean\", \"Causal/PuncturedPlaneCurve.lean\", \"Causal/Remarks/SingularRowsK.lean\", \"Causal/NoGluing/PuncturedPlane.lean\", \"Causal/LocalPlainness.lean\"]\nlean_proved_override = \"partial\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal.SingularRowsK.nonvacuous_e0_plongement\"]",
+   "new": "\"Causal.SingularRowsK.nonvacuous_e0_plongement\", \"Causal.Causality.CausallyPlainAround\", \"Causal.halfChronoLine_refutes_around\", \"Causal.not_kEqI_of_plainNear\", \"Causal.not_density_of_plainNear\", \"Causal.Causality.Jminus_density_iff_of_passe_coherent\", \"Causal.Causality.Jminus_density_iff_of_plainAround_past\", \"Causal.Causality.Jminus_density_iff_of_isClosed\"]"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "blocked_on = \"OQ-34, OQ-35 (the reading of E₀); OQ-82 (the M-level form). For a general M, l.954's « around which M is causally plain » is certified with global plainness (Causality.Jminus_subset_closure_Kminus_iff); a local form of prop:tarentin_fort_K is not proved. At E≥0-manifolds plainness holds globally, and hypothesis (b), the sentence of l.957–959 and the order embedding hold with no Lean hypothesis left (SingularRowsK.K_plongement_hypotheses).\"",
+   "new": "blocked_on = \"the wording of l.953-956, which is the author's: « around which M is causally plain », read as plainness of a neighbourhood of x, does not give K⁻(x) = I⁻(x) in a general M (Causal.halfChronoLine_refutes_around). Every other sentence is proved: l.952 by two counterexamples, (a) under global hyperbolicity, l.953-956 for M causally plain, l.957-959 at every E≥0-manifold (SingularRowsK.K_plongement_hypotheses), with the readings DEC-25, DEC-150, DEC-151, DEC-152, DEC-167.\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "For a general M, l.954 stays certified with global plainness, as above.",
+   "new": "For a general M, l.953-956 is certified for M causally plain (Jminus_subset_closure_Kminus_iff), the hypothesis of prop:tarentin_fort_K. T-abs-local-plainness (2026-12-23), audit AUDIT-1 minor, Causal/LocalPlainness.lean: with plainness near x only, both halves fail (halfChronoLine_refutes_around at 0, not_kEqI_of_plainNear, not_density_of_plainNear); they hold when J⁻(I⁻(x)) = I⁻(x) (Jminus_density_iff_of_passe_coherent), hence when M is plain around every point of the closure of J⁻(x), which is J⁻(x) under hypothesis (a) (Jminus_density_iff_of_plainAround_past, Jminus_density_iff_of_isClosed)."
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "ETT.tex:954 'around which M is causally plain': prop:tarentin_fort_K is for a causally plain M; a local version is not proved anywhere. Certified with global plainness.",
+   "new": "ETT.tex:953-956: « causally plain » is a property of a spacetime (defi:causalement_plat), and prop:tarentin_fort_K, cited here, asks it of M. The words « around which M is causally plain » suggest that a neighbourhood of x is enough; in a general topological spacetime it is not. On ℝ with the causal relation of the timelike line and x ≪ y only for -1 < x < y (the half-chronological line, globally hyperbolic, tarentin and causally arc-connected), the neighbourhood ]-1, +∞[ of 0 is causally plain and 0 is strongly tarentin in the past, but K⁻(0) = ]-∞, 0[ and I⁻(0) = ]-1, 0[: (b) holds at 0 and J⁻(0) is not in the closure of I⁻(0). The reason: K⁻(x) and I⁻(x) are sets of the whole past of x, and the proof (lem:passe_coherent) uses plainness at a point q ≤ p' ≪ x that may be far from x. Nothing else depends on it: prop:K_plongement_ordre does not use the sentence, and every E≥0-manifold is causally plain, so there the sentence holds as written. Suggested wording: « when M is causally plain, at a point which is strongly tarentin in the past, K⁻(x) = I⁻(x) (Proposition prop:tarentin_fort_K) and (b) reads … ». Weaker sufficient conditions, proved: J⁻(I⁻(x)) = I⁻(x), the conclusion of lem:passe_coherent; or plainness around every point of J⁻(x), when (a) holds."
+  }
+ ],
+ "oq": {
+  "text": "ETT rem:K_plongement_hypotheses (ETT.tex:953-956; T-abs-local-plainness): « at a point which is strongly tarentin in the past and around which M is causally plain, K⁻(x) = I⁻(x) (Proposition prop:tarentin_fort_K) and (b) reads J⁻(x) ⊂ cl I⁻(x) ». The proposition cited asks M to be causally plain. If « around which » means that a neighbourhood of x is causally plain, both halves fail in a general topological spacetime: the half-chronological line at 0 (`Causal.halfChronoLine_refutes_around`), where ]-1, +∞[ is causally plain, K⁻(0) = ]-∞, 0[ and I⁻(0) = ]-1, 0[. On E≥0-manifolds, which are causally plain, the sentence holds as written, and no other statement uses it. Which wording is of record: (a) « when M is causally plain, at a point which is strongly tarentin in the past, … », the hypothesis of the proposition (`Causal.Causality.Jminus_subset_closure_Kminus_iff`); (b) plainness of M around every point of the closure of J⁻(x), which is J⁻(x) under hypothesis (a) of prop:K_plongement_ordre (`Causal.Causality.Jminus_density_iff_of_plainAround_past`, `Jminus_density_iff_of_isClosed`); (c) push-up at x, « at which J⁻(I⁻(x)) = I⁻(x) », the conclusion of lem:passe_coherent (`Causal.Causality.Jminus_density_iff_of_passe_coherent`)? Recommended: (a), the shortest, and what the cited proposition says; the row then closes.",
+  "blocks": "rem:K_plongement_hypotheses: its mark and its restatement",
+  "dec_check": "None settles it. DEC-168 keeps causal plainness and asks it proved for the models; DEC-189 rules the bubble sentence of rem:K_neq_I; OQ-87 raises the introduction's « exactly where push-up holds » (l.140-141), not l.954."
+ },
+ "curated_row": "Stays partial, bucket D. It is blocked on the wording only: every other sentence is proved. With answer (a) or (b) it can be marked, by a row audit.",
+ "restatement": {
+  "needed_in_the_same_commit": "`python3 tools/restate.py seed ett`: the new names make the row a strong candidate, and the gate fails without an entry. Simulated: one entry added, then all rules hold.",
+  "entry": {
+   "label": "rem:K_plongement_hypotheses",
+   "kind": "imprecise",
+   "status": "found, until the author answers",
+   "finding": "« around which M is causally plain » (l.954) suggests a local hypothesis; prop:tarentin_fort_K, which is cited, asks M causally plain, and plainness near x is not enough (the half-chronological line at 0). On E≥0-manifolds the sentence holds as written.",
+   "refutation": [
+    "Causal.not_kEqI_of_plainNear",
+    "Causal.not_density_of_plainNear"
+   ],
+   "anchor": [
+    "Causal.Causality.Jminus_subset_closure_Kminus_iff",
+    "Causal.puncturedPlaneCurve_hypothesis_a_needed",
+    "Causal.hypothesis_b_needed",
+    "Causal.Causality.mem_closure_Jminus_of_Kminus_subset",
+    "Causal.Causality.GloballyHyperbolic.hypothesis_a",
+    "Causal.SingularRowsK.K_plongement_hypotheses"
+   ],
+   "rewritten_sentence": "Hypothesis $(b)$ is where push-up enters: when $M$ is causally plain, at a point which is strongly tarentin in the past, $K^-(x)=I^-(x)$ (Proposition \\ref{prop:tarentin_fort_K}) and $(b)$ reads $J^-(x)\\subset\\overline{I^-(x)}$, the classical density of the chronological past in the causal past.",
+   "note": "The seeded finding is the detector's, cut from the first paper finding: replace it by the one above."
+  }
+ },
+ "later": "Causal/LinesReachable.lean, checklist line on « around which M is causally plain »: point to Causal.LocalPlainness the next time that module changes. It is imported by many, so not for this alone.",
+ "simulation": "On a copy: ledger_curate applies and --check passes, ledger check passes, no status changes, restate check passes after the seed."
+}
