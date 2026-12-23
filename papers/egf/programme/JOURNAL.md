@@ -564,3 +564,17 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, whether to exempt the two cited rows, whether brunswic2026universality may be cited, whether the head results are meant for a follow-up
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
 - next: the report of T-egf-alpha-head-pilot; then only rulings and the GPU
+
+## 2026-12-23 17:41 · CPU experiments · T-egf-alpha-head-pilot, T-egf-alpha-policy-diagnostic; T-egf-alpha-source-head-pilot running
+- rulings since the last entry: none about EGF
+- T-egf-alpha-head-pilot (repro, 0f064b6): checkerboard, 3 seeds, by the committed rule: no difference beyond seed noise in exact TV and NLL between the edge-symmetric heads (B = 0.5, 2, 8) and the free head; E tau lower for B = 0.5, higher for B = 8; uniform weights worse. One seed of B = 0.5 stayed near the zero flow until about step 9000. Two spirals: one seed, no verdict. Not equivalence, and nothing at 4x128
+- T-egf-alpha-policy-diagnostic (repro, 39439d2, ad51224): 150 checkpoints, grid estimates. No run steers by the pre-registered (sufficient) test. S^2 flows take 8.6 to 96.5 steps where the source head for the same density needs 3.3 to 17.3; on T^2 the free heads are near the least length and nearly deterministic, their invariant density mostly unresolved. Its validation ran before its pre-registration commit, as its report states
+- planning run (fifth of 2026-12-23): T-egf-alpha-source-head-pilot moved to S^2 (six pi/4 rotations, a mixture of four von Mises-Fisher laws), one primary comparison; T-egf-alpha-head and T-egf-loss-landscape-measure amended
+- for v3, a suggestion: do not imply that trained T^2 policies visibly satisfy the ergodicity or gap assumptions
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: ad51224
+- gates: roadmaps ✓, corrections ✓; no Lean, ledger or v2 change since c98226ea, so no hub gate was run for this entry
+- commits: c43f06be 2dae19bf 824dff18 2abaf646 f99b67de (hub) · d9cb709 7f4d9ee 0f064b6 39439d2 ad51224 (repro)
+- asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, the two cited rows, whether brunswic2026universality may be cited, whether the head results are meant for a follow-up; the GPU
+- next: the report of T-egf-alpha-source-head-pilot; after it only rulings and the GPU
