@@ -11846,3 +11846,220 @@ normal form. The source for T-bbs-ads-btz-metric is Phys. Rev. Lett. 69 (1992) 1
   causal singular HS-surface, without tachyon, that is none of the three shapes.
 - **§ 4:** `HSAnnulusFullTurn.lean` compiled. *Refuted* by a region without singular point in its closure and
   without closed causal curve whose past circle has degree `0`.
+
+## N65 (2026-12-23) — after `HSAnnulusFullTurn`, `HSRegionShapes` and `AdSTachyonLine`: `bbsprop:hypdegree0` has a proof without shortest loops, without a metric on `H` and without a cited theorem, by the geodesics that end at one photon and by re-charting `H` at its cone points one at a time; it is split in five, three of them ready; the annulus without singularity on which the printed proof rests does not exist for some `H`, though the proposition holds there; `bbsthm:thierry` for a surface without tachyon then needs the circles through a light-like point, whose two `ℝP¹`-structures are planned; the two light-like lines of l.1429 should have one sign, like the space-like ones
+
+*The planner's entry (plan of 2026-12-23, BBS, fifty-eighth). Ready: T-bbs-hyp-complete, T-bbs-hyp-exp-disc,
+T-bbs-cone-recut, T-bbs-ds-side-structure (new), T-bbs-ads-general-btz, T-bbs-ads-tachyon-singular; for the
+master T-bbs-curation-debts. **[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex` (line breaks of the
+source dropped); **[l]** names a strict declaration of lean-gx at the hub's `HEAD` 410dd0fd. **[r]** is the
+planner's reasoning; nothing here is compiled. OQ-175, OQ-176, OQ-179, OQ-187 and the sign of l.2168–2169 are
+untouched. No earlier entry is edited; § 5 completes N64 § 4, § 6 corrects a remark made after N64 § 3.*
+
+### Sources
+
+- [p] l.1941–1943: « Let $\bar{H}$ be the open domain in $\Sigma$ comprising $H$ and all cuspidal singularities
+  contained in the closure of $H$. Assume that $\bar{H}$ is not homeomorphic to the disk. Then, as a
+  $\R\PP^1$-circle defined by the hyperbolic side, the circle $C$ is hyperbolic of degree 0. »
+- [p] l.1947–1949: « The proposition will be proved if we find an annulus in $H$ bounded by $C$ and a simple
+  closed geodesic in $H$ containing no singularity. »
+- [p] l.2005–2007: « On the other hand, there is $\alpha>0$ such that any essential loop in $A'(R+\epsilon)$
+  contained in the $\alpha$-neighborhood of $c(R+\epsilon)$ has length $\geq l(R+\epsilon) > l(R)$. It follows
+  that $c_\epsilon$ is disjoint from $c(R+\epsilon)$, and thus, is actually a geodesic loop. »
+- [p] l.1923–1926: « If $C$ contains no light-like singularity, the $\R\PP^1$-structures from the hyperbolic and
+  de Sitter sides coincide. But it is not necessarily true if $C$ contains light-like singularities. Actually,
+  the holonomy from one side is obtained by composing the holonomy from the other side by parabolic elements,
+  one for each light-like singularity in $C$. »
+- [p] l.2077–2079, of the de Sitter side: « we can glue the two copies of $L_{x}$ in the boundary of $T^\ast$ by
+  an isometry fixing their common point $x$. For the appropriate choice of this glueing map, we obtain a new
+  $\dS^2$-spacetime where $x$ has been replaced by a regular point »
+- [p] l.1425–1429: « Glue the boundaries $P_1$ and $P_2$ of the component $D$ of
+  $\uAdS_3 \setminus (P_1 \cup P_2)$ containing the future of $c$ by an isometry of $\uAdS_3$ fixing every point
+  in $c$ (and in $c_+$) […] The line $c$ is called \textit{positive,} and $c_+$ is \textit{negative.} »
+- [l] `GX.RegionShapes.thierry_of_hyphyp`, `GX.AnnulusFullTurn.not_degreeZero_of_adjacent`, `CircleOfDegreeZero`,
+  `circleOfDegreeZero_iff`, `isDev_iff`, `GX.AnnulusSides.dsRegion_other_boundary_component`,
+  `GX.GammaLinkCircle.IsWedgeLink.lightlike`.
+
+### Outcome
+
+**§ 1. What the printed proof uses, and a step of it that fails [r].** It uses: lengths of absolutely continuous
+loops; Ascoli and semi-continuity (l.1959); free homotopy classes; the annulus bounded by two disjoint simple
+closed curves (l.1966–1970); no closed hyperbolic annulus between two geodesics (Gauss–Bonnet, or the holonomy).
+No uniformization, no convex core. Mathlib and the hub have none of the first three for a surface with cone
+points.
+
+*The annulus of l.1947–1949 does not always exist.* Let `H` be the complete hyperbolic annulus with core geodesic
+`c₀` of length `l₀`, with one cone point `X` of angle `2π − ε` at distance `d > 0` from `c₀`, on the side of `C`.
+The geodesic loop at `X` has on the side of `c₀` the angle `α < π`, `cot(α/2) = sinh d · tanh(l₀/2)`. An annulus
+bounded by `C` and a closed geodesic `c` of `H`, without singularity, would make `c` enclose `c₀` and `X` (`c` cannot cross `c₀`:
+one of the two bigons would have no singularity). By
+Gauss–Bonnet the annulus between `c₀` and `c` has area `ε`; it contains the one between `c₀` and the loop at `X`,
+of area `π − α`. So `ε ≥ π − α`: for `0 < ε < π − α` there is none. Checked numerically at `l₀ = 2`, `d = 1`
+(`π − α = 83.66°`): the axis of the holonomy of `C` leaves `X` on the side of `C` for `ε = 10°, …, 83°` and on the
+other side from `84°` on. The trace stays `> 2` for all tested `ε`, up to `200°`: **the proposition is not
+contradicted**, only the step. The step that fails is l.2006–2007: `c_ε` can follow the obstacle `c(R + ε)` for a
+while and leave it near `X`; it is not contained in the `α`-neighbourhood and not disjoint from `c(R + ε)`.
+Not to be reported as a fact before T-bbs-hypdegree0-printed-step is compiled.
+
+**§ 2. A proof of « of degree 0 » [r].** Data: `A` a singular HS-surface on `M` (Hausdorff, not assumed compact),
+`H` a hyperbolic region of sign `b` **with compact closure**, every singular point of `H` of cone angle `≤ 2π`
+(both `IsPositive` and `IsPositiveGlue` give it: `< 2π`, or `= 2π` when the link is regular), `Z ⊆ closure H` a
+circle of photons. A *hyperbolic-side pair* `(E, D)` for `Z`: `E : ℝ → Z` a periodic covering, `D : ℝ → ℝ`
+continuous, and near each `a` a map `k` from a neighbourhood of `D(a) ∈ ∂ℍ²_b` in the closed disc `closure ℍ²_b`
+to `H ∪ Z`, injective, an HS-map inside, with `k(D(a′)) = E(a′)`. If `Z` has no singular point this is a
+developing pair (`isDev_iff`). It exists too at a light-like point, where it is the structure « from the hyperbolic
+side » of l.1898–1905. An *HS-map* `j` from an open set of `HS²` to `M` is a continuous map to the regular part that
+the charts of `A` read, near each point, as an element of `SO₀(1,2)`.
+
+> **Theorem.** If `D` is onto, `H` is an open disc, `frontier H = Z`, and `H̄ = H`.
+
+So if `H̄` is not a disc, or if `H` is not a disc, or if `closure H` contains a cusp or a second circle, `D` is not
+onto: `Z` is of degree `0`. The form for `H` and not only for `H̄` is what N64 § 4 wished for case (1).
+
+*Step 0, completeness* (T-bbs-hyp-complete). Let `c : [0,1] → ℍ²_b` be continuous and `ℓ : [0,1[ → H ∖ 𝒮` be read by
+the charts as `G • c`, `G ∈ SO₀(1,2)` locally constant. Then `ℓ` converges at `1`, to a point of `H`. *Proof.* `ℓ`
+accumulates at some `y ∈ closure H`. The hyperbolic oscillation of `c` on `[t, 1[` tends to `0`, and is bounded by
+`1` near `1`. If `y` is regular, or a cone point (the distance to the apex changes by at most the oscillation), `ℓ`
+converges to `y ∈ H`. If `y` is a photon: at distance `≤ 1` from a sequence of `ℍ²` that tends to `p ∈ ∂ℍ²` one still
+tends to `p`; at a cusp use instead the gauge `β_p(σ) = |B(σ, p)|/√(−Q(σ))`, invariant by `Γ_p`, which changes by a
+factor at most `e^{±1}` and bounds the height, the directions of a period being compact in the time-like side. So `ℓ`
+stays near `y`, converges to it, and there `G` is constant up to `Γ_p`: `G • c(t) → p`, although `c(1) ∈ ℍ²`.
+
+*Step 1, the first cone point* (T-bbs-hyp-first-cone). Fix a regular photon `z = E(a) ∈ Z` and a chart `e` at `z`,
+`p = e(z)`. For `c ∈ ]0, ∞]` let `B_c = {σ ∈ ℍ²_b : β_p(σ) < c}`. For small `c`, `e⁻¹` is defined near `p` and,
+continued along the geodesics ending at `p`, gives an HS-map `j : B_c → H ∖ 𝒮`: outside a neighbourhood of `p` the
+horocycle is compact. Take the largest `c`. By step 0 each boundary point `σ` of `B_c` has a limit `lim j` in `H`; if
+all are regular, `j` extends beyond, again by compactness away from `p`. So either `c = ∞`, or some `X` with
+`β_p(X) = c` has `lim_X j = x ∈ H ∩ 𝒮`.
+
+> In the second case `j` is injective on the geodesic `[X, p[`.
+
+If `j(P₁) = j(P₂)` with `β_p(P₁) < β_p(P₂)`, some `g ∈ SO₀(1,2)` has `g P₂ = P₁` and `j ∘ g = j` near `P₂`. The segment
+`[P₂, X]` has length `r = log(c/β_p(P₂))`, so on `g[P₂, X]`, `β_p ≤ e^r β_p(P₁) < c`: it lies in `B_c`, and `j ∘ g = j`
+along `[P₂, X[`. At `X`, `j(gX) = x`: but `j(B_c)` is regular. No surgery and no shortest path is used, only « first ».
+By compactness (`Set.InjOn.exists_mem_nhdsSet`) `j` is then injective on a thin closed sector at `X` around `[X, p]`,
+continued a little beyond `∂ℍ²_b`.
+
+*Step 2, no cone point* (T-bbs-hyp-exp-disc). Suppose `c = ∞`, and `D` onto. Let `u` run over `∂ℍ²_b ∖ {p}` from the
+side of `D(a)⁺`, `u = D(s)`. The set of the `s` for which `j ∪ (D(s) ↦ E(s))` is continuous at `D(s)` and agrees there with
+the map `k` at `s` is open; it is closed, because at a limit `s*` the map `k` at `s*` and `j` agree on an arc of
+the circle, so on a half-disc. As `D` is onto, `u` reaches `p` from the other side, at some `s = a′` with
+`|D(a′) − D(a)| = 1` and `E(a′) = E(a)`. So `j` extends to `J : closure ℍ²_b → H ∪ Z`, continuous, with
+`J(∂ℍ²_b) = Z`. Its image is compact, so `j(ℍ²_b) = J(closure ℍ²_b) ∩ H` is closed in `H`; it is open; so it is `H`, and
+`frontier H = Z`. *`J` is injective on `ℍ²_b`:* if `j(P₁) = j(P₂)`, some `g ∈ SO₀(1,2)` has `g P₁ = P₂`, `j ∘ g = j`
+near `P₁`, hence everywhere. `g` has a fixed point `w` in the closed disc, by the classification
+(`trichotomy`, `GX/BBS/RP1Circles.lean`); `J ∘ g = J` and `J` is injective near `w`; so `g = 1` near `w`, so `g = 1`. Hence
+`H ≃ ℍ²_b`. Completeness is not used here, nor covering theory, nor Brouwer.
+
+*Step 3, removing a cone point* (T-bbs-cone-recut, T-bbs-cone-recut-circle). Suppose step 1 stops at `x`, of angle
+`θ ≤ 2π`. This is l.2077–2079 on the hyperbolic side, but **without cutting the space**. Let `S` be the thin sector at `X`
+around `[X, p]`, of angle `α < θ`, seen in `Σ` by `j`. In polar coordinates at `X`, let `h` be a homeomorphism from the arc
+`[0, α]` onto `[0, α + 2π − θ]`, the identity near `0` and the translation by `2π − θ` near `α`. Keep the charts off
+`j(S)`; on `j(S)` replace `j⁻¹` by `(r, φ) ↦ (r, h(φ))`. Near the two sides nothing has changed but a rotation about
+`X`; around `x` the total angle is `θ + (2π − θ) = 2π`, so `x` is regular. The stretching preserves the distance to `X`, so
+also `ℍ²_±`, `∂ℍ²_±` and `dS²`: it is defined on the lune of `HS²`, a little beyond `∂ℍ²_b`. Where the sector is
+truncated, in `dS²(Σ)`, a compact arc `K` is removed from `M`. The result is a singular HS-surface on the open set
+`M ∖ K ⊇ closure H`, with the same `H`, the same photons there, and one cone point less.
+
+*The circle.* Take `D` increasing. The new pair is `(E, D′)`, with `D′ = D` on one side of the sector and `D′ = ρ ∘ D` on
+the other, `ρ ∈ G̃` the lift of the rotation of angle `2π − θ` about `X` with `ρ(y) ≥ y`. If `D(s + 1) = f(D(s))`,
+then `D′(s + 1) = f′(D′(s))` with **`f′ = ρ ∘ f ≥ f`**. So `D` onto (that is `f(y) > y` for all `y`) gives `D′` onto.
+
+*End.* `H ∩ 𝒮` is finite. After as many steps, step 1 finds no cone point and step 2 applies. `H`, `closure H` and
+`Z` have not changed as sets. ∎
+
+*Checks.* On `HS²`, trivial. On the regular HS-torus `D` is not onto. On the suspension of an elliptic circle one step
+gives `HS²`. On a disc with two cone points of angle `< π` far apart, `H` is a disc and `Z` can have degree `0`: the
+converse is false and not claimed. With one cone angle `> 2π`, `ρ(y) < y` and the proof stops, as it should. An independent
+check in `G̃`: with canonical lifts, `f_Z` is conjugate to `δ ∏ (c_j δ⁻¹) ∏ (f_i⁻¹ δ⁻¹) ∏ ([A, B]~ δ⁻²)`, and each other
+end or handle gives a point with `f_Z(y) ≤ y`; this needs a presentation of `π₁(H)`, which the hub does not have.
+
+**§ 3. « Hyperbolic » and not only « of degree 0 » [r].** Not needed by `bbsprop:hyphyp`. If `f` is parabolic with a fixed
+point, `f(y) ≥ y`. If `H` has a cone point of angle `< 2π`, one re-charting gives `f′(y) > y`, `D′` onto, and `H` is a disc.
+If not, `j` is defined on `ℍ²_b` and `H` is `ℍ²/⟨f⟩`, a disc with a cusp removed: `H̄` is a disc
+(T-bbs-hypdegree0-hyperbolic). This is the only place where `H̄` differs from `H`.
+
+**§ 4. The split.** « HS-map » and « hyperbolic-side pair » are defined in full in each title, so the three ready targets do
+not depend on one another; the master keeps one copy at graduation.
+
+| target | status | refuted by |
+|---|---|---|
+| T-bbs-hyp-complete (step 0) | ready | a photon in `closure H` reached along a curve of `ℍ²` of finite length |
+| T-bbs-hyp-exp-disc (step 2) | ready | `D` onto and `j` on all of `ℍ²_b`, with `H` not a disc |
+| T-bbs-cone-recut (step 3, the structure) | ready | a chart change across a side of the sector outside `SO₀(1,2)` |
+| T-bbs-hyp-first-cone (step 1) | planned | a first cone point whose geodesic to `z` crosses itself |
+| T-bbs-cone-recut-circle (step 3, `f′ ≥ f`) | planned | a sector with `f′(y) < f(y)` for some `y` |
+| T-bbs-hypdegree0 (the theorem) | planned | an `H` that is not a disc beside a circle with `D` onto |
+
+No classical theorem has to be cited, so no ruling is needed. For « `Z` homeomorphic to the circle » DEC-295 stays.
+
+**§ 5. What is left of (I2) [r].** `thierry_of_hyphyp` needs `HyphypHolds A`, for `Σ` compact, without closed causal curve,
+no photon of degree `≥ 4`, singular points in `dS²(Σ)` BTZ-like. Let `T` be adjacent to `H` along `C`. By
+`GX.RegionShapes.dsShapes`, `T` is a disc with one BTZ-like point, and the conclusion holds; or an annulus without
+singular point inside. By `dsRegion_other_boundary_component` its other end is one extreme BTZ-like point, and the conclusion
+holds; or a second circle `C′`. **Only the last case needs an argument**: neither a BTZ-like nor an extreme end does. There are
+two sub-cases.
+
+1. *No singular photon on `C ∪ C′`.* Then `closure T ∩ 𝒮 = ∅`; `not_degreeZero_of_adjacent` and § 2 make `H` a disc.
+   With no singular point on any circle of photons, this proves (I2) with cone angles `≤ 2π` as the only positivity
+   (T-bbs-hyphyp-regular-circles).
+2. *A light-like point on `C` or `C′`.* `not_degreeZero_of_adjacent` is not enough. On `C′` only, its proof needs one change:
+   the far end of the leaf is a light-like photon. On `C`, the two structures of l.1923–1926 differ. The positivity
+   needed is that of the convention of record.
+
+For case 2: the pair `(E, D_S)` from the de Sitter side (T-bbs-ds-side-structure, ready: l.1907–1922 and l.1923); its `D_S` is
+onto when `T` lies between two circles (T-bbs-ds-side-full-turn, no convention); and the comparison. At a light-like point the
+link has holonomy `δ² g`, `g` parabolic; read from the two sides, the arcs of `C` before the point differ by `g`. For
+`IsPositiveGlue`, `g y ≤ y` on the directions; then `g` moves the arc before the point *towards* it, and the turn seen from
+the de Sitter side is the smaller one: `f_S ≤ f_H`. So `D_S` onto gives `D_H` onto (T-bbs-lightlike-two-sides), and § 2,
+stated for hyperbolic-side pairs, gives a disc. This agrees with `S̄₂`, which is not `IsPositiveGlue` and where (I2) fails.
+After T-bbs-hyphyp-no-tachyon, `bbsthm:thierry` holds for every closed causal surface of the class that is `IsPositiveGlue`,
+given `CompactOneManifoldInput`. What is left after that is the tachyons.
+
+**§ 6. Regions with a space-like point of degree 2 [r].**
+- *T-bbs-tachyon-cycle-positive* is an assembly of two pieces. **T-bbs-cycle-return**: the return map `h` on a
+  `(−ε)`-arc through a regular point of the cycle, increasing, with `h(v) ≤ v` for some `v ≠ 0` giving a closed causal curve.
+  **T-bbs-tachyon-passage**: at one apex, the passages beside it on the two sides are the restrictions of two elements of
+  `SO₀(1,2)`, which differ by a hyperbolic element fixing the label of the leaf; its multiplier is `< 1` exactly for the
+  positive tachyons of record. Both have closer size.
+- *T-bbs-leaf-ends-general* is one dispatch. It does not need the previous one: its hypothesis is « no closed extended leaf ».
+  That dependency is removed.
+- *(I1).* The evidence of T-bbs-leaf-ends-general says that no target gives (I1) there, and that the route of
+  `HSRegionShapes` does not extend. The second is right for the gauge continued along the leaves. The route of N64 § 3
+  does apply: near an isolated end the leaves cross once a closed curve `{ht = const}`, so the leaf space is a circle at
+  every end, and the flow boxes at the apices replace the charts. It gives also the third shape, the sphere with two
+  BTZ-like points, which the double of the kite has. Planned: T-bbs-ds-shapes-tachyon.
+- *T-bbs-lclosed-tachyon-cycle* stays research: a closed causal surface has to be built, and nothing cheaper was found.
+
+**§ 7. AdS [r].** T-bbs-ads-general-btz and T-bbs-ads-tachyon-singular agree with the strict files; DEC-320 (b) asks one
+clause more of the first, and its title now has it.
+*The light-like lines.* Let `c = {p₀ + s v}`, `v` light-like. The isometries fixing `c` pointwise are the parabolics `U_s`.
+The time-like planes containing `c` are the `Q_a = (w + a v)^⊥`, `a ∈ ℝ`, and `U_s Q_a = Q_{a+s}` for a suitable sign. The
+future of `c` is, near `c`, the half-space `B(x, v) < 0`; it is the disjoint union of the half-planes `P_a ⊆ Q_a`. So `P₁`,
+`P₂` lie in the future of `c`, and **no component of the complement contains the future of `c`**; « containing the future of
+`c` » (l.1425–1426) may be meant for the future of `c₊`, as at l.1219–1220. The isometry over `−1` carries `c` to `c₊` and
+commutes with `U_s`: at `c₊` too a wedge is removed, in its past, and no direction of it is fixed by `U_s`. By
+`IsWedgeLink.lightlike` both links are `IsPositiveGlue` and not `IsPositive`. So l.1429 meets the finding of OQ-187. No
+question before the computation is compiled. Split: T-bbs-ads-photon-data (planes, `c₊`, components), then
+T-bbs-ads-photon-lines (the two links).
+
+**§ 8. Choices for the master or the author.** None for the six ready targets.
+- **(a)** Before any mark on `bbsprop:hypdegree0`, a delegated row: *the two `ℝP¹`-structures of a circle of photons (l.1895–1926)
+  are both defined, by developing pairs read on the hyperbolic side and on the de Sitter side; on a circle without singular
+  point both are the structure of `GX.IsPhotonCircle.rp1ChartedSpace`; `bbsprop:hypdegree0` is stated for the hyperbolic side
+  (l.1943), light-like points on `C` allowed, with cone angles `≤ 2π` as its only positivity.* Ground: a conceptual
+  distinction, and the most inclusive form.
+- **(b)** N64 § 6 (b) is still to be taken before `bbscor:Lclosed` is marked.
+- **For the author, once compiled:** the step of § 1 (l.1947–1949, l.2005–2007).
+
+### What would settle this entry
+
+- **§ 2:** the six files of § 4 compiled. *Refuted* by a hyperbolic region with compact closure and cone angles `≤ 2π`, not a
+  disc, one circle of which has a developing map onto `ℝP̃¹`.
+- **§ 1:** the annulus with one cone point, `l₀ = 2`, `d = 1`, `ε = 20°`. *Refuted* by a closed geodesic of it enclosing both
+  `c₀` and `X`.
+- **§ 5:** T-bbs-lightlike-two-sides compiled. *Refuted* by a light-like point, positive in the convention of record, for
+  which `f_H(y) < f_S(y)` for some `y`.
+- **§ 6:** *refuted* by a de Sitter region of a compact surface without closed causal curve and without closed extended
+  leaf, with BTZ-like points and space-like points of degree 2 only, that is none of the three shapes.
+- **§ 7:** the links of T-bbs-ads-photon-lines.

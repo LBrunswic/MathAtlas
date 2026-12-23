@@ -2874,3 +2874,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: a03e8ba1 143aa324 1e1aa3ae, ledgers 74275140
 - wall time: 08:24–09:33; agents in parallel: 3 closers, then auditors
 - next: plan (fifty-eighth, BBS): bbsprop:hypdegree0 and the tachyons in bbscor:Lclosed
+
+## 2026-12-23 09:53 · plan (BBS, fifty-eighth)
+- called because the main line had no ready target. Note N65 of papers/bbs/NOTES-3+1.md; 17 targets added, six closers ready, T-bbs-hypdegree0 now a closer assembly.
+- bbsprop:hypdegree0: a proof on paper (N65 § 2), for a circle of photons without singular point, by the exponential map from a photon and the re-cutting of the cone points; no shortest loop, no cited theorem. Not compiled. The master checked the statement, not the proof, by Gauss–Bonnet.
+- (I2) for the class of thierry_of_hyphyp: only the regions between two circles of photons need it; with light-like points on them the de Sitter-side structure is needed (planned).
+- rulings proposed, needed by no ready target: N65 § 8 (a) (the two ℝP¹-structures, hyperbolic side of record), N64 § 6 (b).
+- atlas: the Lean overlay of bbs, btz, gx refreshed at 1e1aa3ae.
+- gates: roadmap ✓, atlas ✓, papers-check red on papers/ers-predictability papers/ett papers/sbierski-mghd papers/sbierski-schwarzschild  (no Lean changed)
+- next: wave 14: T-bbs-hyp-complete, T-bbs-hyp-exp-disc, T-bbs-cone-recut
