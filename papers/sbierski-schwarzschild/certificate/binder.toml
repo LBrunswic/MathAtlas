@@ -193,11 +193,13 @@
 # * :589 (Thm 3.1 Step 2.2) writes γ(1) = (Δ, 0, …, 0) for λ(1), the curve of that step being λ: a typo.
 
 #
-# lean-lorentz, 2026-12-23. The key `lorentz` of a geometric entry lists declarations of the package
-# lean-lorentz (the library Lorentz) that prove part of its `proves` for every continuous time-oriented
-# metric. tools/binder.py resolves lean-causal's names only and ignores the key, so `by` names the
-# targets (T-lor-metric-causality, T-loc-c0-metric-causality, both done). T-bind-lorentz-names folds
-# the key into `by` when the tool reads the package.
+# lean-lorentz, 2026-12-23. The names Lorentz.* in `by` are declarations of the package lean-lorentz, which
+# tools/binder.py resolves (T-bind-lorentz-names); those cited here hold for every continuous metric. No row
+# lists push_up, causally_plain or causally_open, which are in Lean for locally Lipschitz metrics
+# (Lorentz.TimeOrientation.causality_pushUp, causality_causallyPlain, causality_causallyOpen). Plainness fails in
+# general for a metric that is only C⁰, as the extensions M̃ are (Chruściel–Grant, Th. 1.20 (i)).
+# Split 2026-12-23: T-loc-schw-exterior-optical is Step 1 of Prop 4.12, T-loc-schw-interior-chart Step 1 of Thm 4.11,
+# and T-lor-chronal-polygons the comparison of ETT's chronal curves with Sbierski's timelike ones up to homotopy.
 
 # ------------------------------------------------------------------ proposed localisation ids
 # None since 2026-11-27. future_one_connected and locally_strongly_causal, proposed here, are ladder
@@ -219,7 +221,7 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientat
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-spacelike-diameter"]
+by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter"]
 
 [[bind]]
 label = "schwthm:connected_globally_hyperbolic_lorentzian"
@@ -361,7 +363,7 @@ note = "Def 2.13 (:380–386): timelike homotopy with fixed endpoints; future on
 label = "schwdef:timelike_separated_set"
 ett = ["Causal.Causality.ChronallySeparatedOn", "Causal.Causality.ChronallySeparated", "Causal.Causality.schw_def_2_14_iff", "Causal.Causality.chronallySeparatedOn_iff_of_isClosed", "Causal.Causality.chronallySeparatedOn_of_Iplus_Iminus", "Causal.Causality.dual_chronallySeparatedOn", "Causal.Causality.ChronallySeparatedOn.symm", "Causal.Causality.ChronallySeparatedOn.mono"]
 localisation = ["causally_arc_connected"]
-note = "Def 2.14 (:390–392) and the sentence after it (:393): A and B are timelike separated by K iff every timelike curve from A to B meets K; for K closed, iff I^±(A, M ∖ K) ∩ B = ∅. In Lean, sorry-free, ETT layer (Causal.SchwCausalLemmas, T-abs-schw-causal-lemmas, 873469e): Causal.Causality.ChronallySeparatedOn W K A B (every chronal curve of C or of C.dual of the open W over [0, 1] from A to B meets K; 'timelike curve' read as future or past directed, which Defs 2.1–2.2 force), ChronallySeparated = On ⊤; the reformulation schw_def_2_14_iff (K closed, C causally arc-connected) and chronallySeparatedOn_iff_of_isClosed (any open W). The '⇐' needs nothing (chronallySeparatedOn_of_Iplus_Iminus: a curve avoiding K is a chronal curve of W ∖ K); the '⇒' needs causal arc-connectedness (the row's localisation) and fails without it (Causal.allRelated_chronallySeparated_not_iff). Invariant under time reversal, symmetric, monotone (Thm 4.11 Step 1.5 passes from K to U ⊇ closure K). Used in Thm 4.11 Steps 1.3.1, 1.5 on M_int (:1772, :1813), hence the schwarzschild entry."
+note = "Def 2.14 (:390–392) and the sentence after it (:393): A and B are timelike separated by K iff every timelike curve from A to B meets K; for K closed, iff I^±(A, M ∖ K) ∩ B = ∅. In Lean, sorry-free, ETT layer (Causal.SchwCausalLemmas, T-abs-schw-causal-lemmas, 873469e): Causal.Causality.ChronallySeparatedOn W K A B (every chronal curve of C or of C.dual of the open W over [0, 1] from A to B meets K; 'timelike curve' read as future or past directed, which Defs 2.1–2.2 force), ChronallySeparated = On ⊤; the reformulation schw_def_2_14_iff (K closed, C causally arc-connected) and chronallySeparatedOn_iff_of_isClosed (any open W). The '⇐' needs nothing (chronallySeparatedOn_of_Iplus_Iminus: a curve avoiding K is a chronal curve of W ∖ K); the '⇒' needs causal arc-connectedness (the row's localisation) and fails without it (Causal.allRelated_chronallySeparated_not_iff, on ℝ with every two points of an open set related, which does not glue, so a precausality under DEC-167: Causal.NoGluing.allRelated_chronallySeparated_not_iff; a witness that glues is T-abs-gluing-witnesses'). Invariant under time reversal, symmetric, monotone (Thm 4.11 Step 1.5 passes from K to U ⊇ closure K). Used in Thm 4.11 Steps 1.3.1, 1.5 on M_int (:1772, :1813), hence the schwarzschild entry."
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected"]
@@ -448,7 +450,7 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientat
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-spacelike-diameter"]
+by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter"]
 
 [[bind]]
 label = "schwthm:Exterior"
@@ -462,7 +464,7 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence"]
+by = ["T-loc-schwarzschild-model", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected", "T-loc-schw-exterior-divergence"]
 
 [[bind]]
 label = "schwthm:Inex"
@@ -477,7 +479,7 @@ by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
-by = ["T-loc-schwarzschild-model", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-spacelike-diameter", "T-loc-spacelike-diameter-finite"]
+by = ["T-loc-schwarzschild-model", "T-loc-schw-interior-one-connected", "T-loc-schw-interior-chart", "T-loc-schw-interior-spacelike-diameter", "T-loc-spacelike-diameter-finite"]
 
 [[bind]]
 label = "schwprop:ExtFutCon"
@@ -488,7 +490,7 @@ note = "Prop 4.12 (:830–997): M_ext is future one-connected. Layer 3: conforma
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["future_one_connected"]
-by = ["T-loc-schw-exterior-one-connected"]
+by = ["T-lor-chronal-polygons", "T-loc-schw-exterior-optical", "T-loc-schw-exterior-one-connected"]
 
 [[bind]]
 label = "schwprop:LengthToInfty"
@@ -565,4 +567,4 @@ note = "Prop 6.5 (:1500–1555): the interior is future one-connected (the state
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["future_one_connected"]
-by = ["T-loc-schw-interior-one-connected"]
+by = ["T-lor-chronal-polygons", "T-loc-schw-interior-one-connected"]

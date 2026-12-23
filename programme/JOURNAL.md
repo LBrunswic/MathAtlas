@@ -1761,3 +1761,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓, tests ✓, hub: run before the push
 - commits: 98df92a9 72580564 af1a2fb5 9afc6f0a
 - next: a planning run (binders with push_up and plainness; the ladder's puncturedChronology entries; hypothesis_a_needed's gluing witness before step 3), then T-abs-gluing-pre-constructors with the Lorentz targets
+
+## 2026-12-23 · planning run after wave 4
+- 12 targets added, 5 promoted (294 in all); binders refreshed: status unchanged (layer 3 in Lean 0, 0, 4). No new reading.
+- tools/roadmap.py: a keeper's target may name its package.
+- wave of 4 started: T-abs-gluing-pre-constructors (exclusive, lean-causal), T-lor-convex-nbhds, T-lor-gauss-lemma, T-loc-c0-globally-hyperbolic. T-loc-btz-tamifying-initial left out: /atlas-team holds lean-gx.
