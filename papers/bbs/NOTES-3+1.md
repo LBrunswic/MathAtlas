@@ -12246,3 +12246,193 @@ become the last obstacles to `bbsthm:thierry` once the table of § 5 is done: no
 - **§ 4:** T-bbs-tachyon-passage: the factor of `G₋⁻¹ G₊` on the null vector of the leaf. *Refuted* if it is `< 1` for `IsPositiveGlue`.
 - **§ 6:** *refuted* by two causal curves that meet on a singular line and whose join is not a curve of record.
 - **§ 7:** the metric compiled in the four regions.
+
+## N67 (2026-12-23) — after `HSThierryFull` and `HSPhotonCircles`: the rows of `bbs` that are not closed, one by one; seven of them need no answer of the author; two rows of § 7 no longer wait on the 3+1 scaffold, because § 5 now has the de Sitter annulus, its leaves and its developing pair in the strict library; `bbslem:CTC` closes for the curves of `e(Σ)` itself; `bbsprop:extension2` is one theorem away, whose route through a pin bump has become the expensive one; the sketch of a sphere for the literal reading of « positive » is right, with its window
+
+*The planner's entry (plan of 2026-12-23, BBS, sixtieth). No target is set `ready` here.
+**[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex`. **[l]** is in the strict library of lean-gx at the hub's `HEAD` 31e15219; **[s]** is in a scaffold;
+**[r]** is argued by hand; **[c]** is conjectured. « dispatch » is one closer and its audit. OQ-175, OQ-176, OQ-179, OQ-187 and OQ-193 are untouched. No earlier
+entry is edited; § 3 changes the recommendation of N41 § 7, § 4 replaces the route of N47 § 5, § 5 takes another road than N13 § 3 and N14 § 1.*
+
+### § 1. The rows
+
+Count: 71 rows, 3 set aside (bucket T), 34 of 68 certified (bucket A). The nine rows without a bucket have a Lean statement and are not counted.
+
+| row | what is missing | who holds it | now? |
+|---|---|---|---|
+| `bbsrem:case_tachyons_see_remark` | nothing but an instance and the row: the wedge turning `k` times is in the library at a light-like `p` too (§ 2) | — | yes, 1 small |
+| `bbsprop:classising` | one theorem with the printed list; the two gaps named in the row are not in the proposition (§ 2) | ruling (a) | yes, 1 |
+| `bbsrem:causally_regular_hs_sphere_containing` | that `ι′_L` carries one projective structure to the other (§ 4) | a proof | yes, 1 |
+| `bbslem:surgery_key` | the annulus `D ∪ C±` as a quotient of the developed strip; its suspension (§ 4) | a proof | yes, 3, after § 5's first target |
+| `bbslem:CTC` | curves through the rays over `𝒮` and the vertex; « de Sitter »; the « Moreover » for them (§ 5) | a proof, ruling (b) | yes, 1, after the same |
+| `bbsrem:theorem_despite_terminology_inspired` | the Big Bang sentence, l.2202–2204 (§ 5) | a proof, ruling (c) | yes, 1, after the same |
+| `bbsprop:extension2` | (K): a member of the Cauchy class is globally hyperbolic (§ 3) | a proof, ruling (d) | yes, 2 |
+| `bbsprop:ghtime` | the same, then levels: Geroch's are not space-like `C¹` | the author, T-bbs-s6-ghtime | 1 after (K), and his answer |
+| `bbsdef:two_lorentzian_metrics_same`, `bbsdef:lorentzian_metric_stably_causal` | the printed notions are on tangent vectors of metrics; the rows have relations | the package of the metrics is `lean-lorentz` | 1 for both, once a loop may write it there (§ 6) |
+| `bbsrem:cuttachyon2` | the clause on a past-oriented ray (l.1309–1310) is false under the printed gluing rule, true if the rule turns with the ray | the author: which one is corrected | no dispatch needed |
+| `bbsrem:masspositive` | the report on Gott and four papers, l.1171–1174 | the author: is it a statement to prove | no |
+| `bbsrem:kind_singularity_appears_several` | Matschull's spacetimes (l.1396–1402) | the same question; if yes, a gluing with two light-like and one BTZ-like line | no; 4 or more |
+| `bbsrem:positive_negative`, `bbsrem:positive_negative2`, `bbsrem:cheminsing`, `bbsdef:hs_surface_interaction_singular_line`, `bbsrem:easy_construct_singular_hyperbolic` | nothing | the author, OQ-179 | no dispatch needed |
+| `bbsprop:hyphyp`, `bbsthm:thierry` | nothing in the convention of record | the author, OQ-179 | no dispatch needed |
+| `bbscor:de_sitter_region_homeomorphic`, `bbscor:Lclosed` | nothing if OQ-193 is « yes », or in the convention of record | the author, OQ-179 or OQ-193 | no dispatch needed |
+| `bbsrem:pospos` | the sign of « the positive way »; any photon, any `γ₀` | the author, then 3 | no |
+| `bbsthm:converse` | Theorem 1.3 of [cpt] as a cited input; polyhedra of `HS³` and the structure on their boundary, none in the library; « positive » | a ruling, OQ-179 | no; 4 or more |
+| `bbsthm:stabletime` | a cited theorem; the converse half (a time function on a stably causal spacetime) is not in lean-lorentz either | another programme, or a rule on cited rows | no |
+| `bbsrem:stablecausal` | nothing for the half that is argued | the author, OQ-175 | no dispatch needed |
+| `bbslem:singstable` | « modifying `g″` » below a given `g′` near the lines: no uniform cone (N43 § 1); the « Therefore » is OQ-175 | no route | no |
+| `bbsrem:defined_cauchy_surfaces_smooth` | a smoothing of a Lipschitz Cauchy surface at a cone line | no route | no |
+| `bbscor:splitting` | a global causal flow tangent to the lines; lean-causal takes the flow as a hypothesis (`Causal.SingularSplitting`) | no route in the κ-layer | no |
+| `bbsrem:itemize_spacelike_slice_through` | two global push-offs of a slice (N48 § 2): after (K) and a splitting | no route | no |
+| `bbscor:hs_sphere_lemma_surgery_key_spacetime` | `bbslem:surgery_key`, and the row above for `M` | the row above | no |
+| `bbsprop:example` | the row above; « a subset of `M` » (l.3069) is to be made precise | the row above | no |
+| `bbsrem:uniqueness_maximal_globally_hyperbolic` | the surgered spacetimes, and that they are not isomorphic | after § 7 | no; 5 or more |
+| `bbsprop:pp` | the domain `Ω`, its face and rays (cited); the quotient by `π₁(S)`; the rays added | rulings on the inputs | no; 4 or more |
+
+**[r]** So OQ-179 alone, answered « the convention of record », certifies nine rows with no dispatch, OQ-176 being answered too for `bbsrem:easy_construct_singular_hyperbolic` and `bbsthm:thierry`.
+
+### § 2. Two rows whose missing half is already proved
+
+*`bbsrem:case_tachyons_see_remark`.* [p] l.1467–1469: « one can construct light-like singularities of any degree $2k$ by considering a wedge turning $k$ times around $c$ before glueing its
+boundaries ». The row says that this wedge « is not claimed ». It is: [l] `GX.exists_isWedgeLinkTurns`, `GX.GammaLinkCircle.IsWedgeLinkTurns.factor` and `….cover` ask `0 ≤ Q(p)`, so they hold on
+`∂ℍ²±`, and `….lightlike` is for `Q(p) = 0`. `bbsrem:degk`, whose sentence is the same for space-like lines, is certified on these declarations (DEC-258 (b)). What is not in the library is a wedge at a
+light-like `p`. The planner compiled it outside the repository, 0 `sorry`, standard axioms: at every `p` with `Q(p) = 0` and every `k ≥ 1` there are `θ`, `a < b`, `h ∈ Γ_p` that fixes no direction of
+`[a, b]`, and an `L` with `IsWedgeLinkTurns θ a b h k`, not regular, of lifted holonomy `δ^{2k} g`, `g` parabolic with a fixed point. Proof: `exists_lightlike_degree_two_mul` gives `g ≤ id` parabolic and
+the `ρ ∈ Γ_p` it lifts; take `b` with `g b ≠ b`, `a = g b`, `h = ρ`; a fixed direction in `[g b, b]` would be a fixed point of `g` (`g` moves each point by less than `1`), hence `g b`, hence `b`.
+
+*`bbsprop:classising`.* The row waits on « the vertex half for `M`'s curves of record », « bounded by light-like geodesics » (l.1045) and « the annulus × ℝ » (l.1049–1051). None of the three is in l.531–546: the first is
+about interactions and the proposition is about lines; the others are sentences of § 3.6. What the proposition says is in the library, for an arbitrary singular AdS spacetime:
+- the type of a singular line is one and constant along it ([l] `GX.SingularChartStructure.HasLineType.unique`, `GX.SingularChartStructure.IsSingularLine.hasLineType`);
+- the list, with trivial holonomy of degree `≥ 4` added (DEC-229 (a)) ([l] `GX.GammaLinkCircle.existsUnique_hasType`, `GX.LinkType.toLine`);
+- futures, pasts, the Misner curves, the number `k/2` ([l] `GX.SingularChartStructure.HasLineType.bbsprop_classising`);
+- the branched cover ([l] `GX.bbsrem_degk_link_hs`, DEC-227).
+
+One point is false if read as an equivalence, and is a finding already: « characterized by the property that it is space-like, but has no future » also holds of a Misner line. In the list the Misner lines come after, « no future and
+no past ». **[r]** With « no future, but a past » the characterization is true, and this is what the theorem should state: for a line whose links are based on `dS²`, future BTZ-like iff the local future is empty and the local past is not; past
+BTZ-like by symmetry; Misner iff both are empty. The three equivalences follow from the counts (`futureCount`, `pastCount`): `(0,1)`, `(1,0)`, `(0,0)` and `(n,n)` with `n ≥ 1` for a positive degree. *Refuted* by a space-like line of another type with
+an empty local future; the counts exclude it.
+
+### § 3. § 6: one theorem from `bbsprop:extension2`
+
+[l] `GX.SingularChartStructure.exists_isIso_of_isMax_of_cauchy`: given (K), `NoCorrCausal cauchyExtensionTargets`, two maximal extensions are isomorphic, the isomorphism commuting with the embeddings. This is `bbsprop:extension2` in DEC-279's class. And
+[l] `noCorrCausal_of_levin` gives (K) from global hyperbolicity, `tarentin_particle` and `pushUp_particle`. So the row needs *GH of a T2, second countable particle structure with a Cauchy surface of record*, and nothing else.
+
+*The route of N40 and N41, and what has changed.* N41 § 5 proves strong causality from the engine's chain; N41 § 7 advised against a second proof in lean-gx, because lean-causal has the engine **[s]**, to be graduated, then pinned. Three facts:
+1. The graduation is before the author (T-ett-geroch-engine-strict, T-abs-geroch-engine), asked in session on 2026-12-23, not answered.
+2. The bump is no longer cheap. Since the pin 51cbb004, seventy commits touch lean-causal, and T-abs-gluing-field, active, adds a field to `Causal.Causality`. lean-gx builds a `Causality` in about twenty places (`adsParticleCausality`, `causality` of `E₀`, `pairGlueCausality`,
+   `seqCausality`, …), and `GX.StableTime.fibreCausality` and `diagCausality` may not satisfy the new field. The bump is now a port.
+3. What lean-gx needs is not the engine but a stronger theorem, without « strongly causal » among the hypotheses.
+
+**[r]** *Theorem A (N41 § 5).* `M` T2, second countable, locally compact, metrizable; `C` causal, causally arc-connected, Tarentin; `J^±` of open sets open; every point in an open `W` with `≤_W` closed in `W × W` and `C` strongly causal on `W`; `S` an acausal Cauchy surface with `J^±(S)` closed.
+Then `C` is strongly causal. The steps §§ 2–4 of N41 are [l] (`GX.exists_escape_of_not_stronglyCausalAt_of_t2`, `GX/Lorentz/CauchyStrongStep.lean`, `GX/Lorentz/ParticleLocalSC.lean`). Two lemmas are left: a sequence without limit from a step that leaves every admissible ball, for a
+*hereditary predicate on balls* (metric spaces only, more general than the scaffold's); and an inextensible curve above a chain without limit, from [l] `Causal.Causality.exists_inextensible_of_t1_secondCountable`. *Tried on:* the loop fan (GH, not strongly causal) is not Tarentin;
+ũAdS₃ has no Cauchy surface; the flat time cylinder is not causal; chronological Minkowski space has no good `W`.
+
+**[r]** *Theorem B.* With `C` strongly causal in addition, `C` is globally hyperbolic. `S` closed is in `sigma_separe_of_nonemptyChronalCones`. The argument is the chain of Theorem A applied to « `J⁻(V) ∩ J⁺(S)` lies in no compact set, for every neighbourhood `V` ».
+
+This is a second proof of what the scaffold has, in another package: a duplicate of about 400 lines, to be removed when the packages merge (DEC-158). It neither imports nor graduates the scaffold, and says nothing on `theo:geroch`. Whether that is acceptable while the question to the author is open is the
+master's to judge (ruling (d)); if not, the two targets wait as before. On the author's « yes » to the graduation, the cost is the port of the pin instead.
+
+*After it.* `bbsprop:ghtime` is one dispatch and the author's answer. `bbscor:splitting` does not follow: the levels are there, not the flow. Shortest chain to a certified row: Theorem A, Theorem B, two dispatches.
+
+### § 4. § 7: the annulus of the lemma is the one of § 5
+
+N47 § 5 and T-bbs-s7-surgery-key start from `GX.DSAnnulus` **[s]**, whose graduation the author keeps for himself (T-3p1-theta-graduate), and from a properness that is not carried there. § 5 has since built the same object without it. For `Σ` compact, `T` a de Sitter region without singular point nor closed causal curve, no isolated
+photon in `frontier T`, `Z` a circle of photons on its side of sign `b`:
+- [l] both foliations are products `T ≃ₜ Z × ℝ` over the ends (`GX.RegionAnnulus.regionOver_of_adjacent`);
+- [l] a pair `(E, D)` reads the ends (`GX.DeSitterSide.IsSidePair`), one element of `SO₀(1,2)` serving both foliations at every point (`GX.DeSitterSideFullTurn.exists_one_element`);
+- [l] `D` is onto, the leaf over `a` develops onto a full turn (`full_turn`, `leaf_turn`), and `f x > x` for the holonomy (`holonomy_of_side`).
+
+**[r]** *The remark.* A leaf of `dS²` is a null line `σ + s v`; its two ends are the directions `v` and `−v`, so one point of `ℝP¹`. Let `h : Z₋ → Z₊` send the past end of an `ε`-leaf of `T` to its future end. It is a bijection, by the uniqueness of the leaf at each photon, and a homeomorphism, by the two products. If `(E, D)` is a pair of `Z₋`, then
+**`(h ∘ E, D)` is a pair of `Z₊`, with the same `D`**: near `p ∈ T` the element that reads the past ends reads the future ends, since `isoField (−ε) (−σ) = isoField ε σ`. One foliation is enough ([l] `isSidePair_iff_one`). So in the developed coordinate `ι′` is the identity, it commutes with the deck transformation, and `h` is projective. This is the printed remark, with « induces »,
+for every causally regular sphere and either foliation; light-like points on the circles do no harm. *Tried on* `HS²` (`h = −1`, `D₊ = D₋`) and on the suspension of an elliptic circle. *Would be refuted* by an `ε`-leaf whose two ends have different labels.
+
+**[r]** *Normal form.* Put `x = D(a)`, `y = D(β)`, the labels of the two leaves through a point, `y` in the unit interval below `x` (choice of `ε`). Then
+> `T ≅ {(x, y) : x − 1 < y < x} / ⟨(f, f)⟩`, and `closure T ≅ {x − 1 ≤ y ≤ x} / ⟨(f, f)⟩` when no singular point is on the circles,
+
+a point being read in a chart as `G · pt(x, y)`, `pt(x, y) ∈ dS²` the point with these labels. `D` is a homeomorphism of `ℝ`, being onto and locally injective. The parameter `β` along the leaf over `a` is a continuous branch, needed because `f x` may be less than `x + 1`, so that several lifts of one photon lie in the window. Injectivity modulo `f`: if `(a, s)` and `(a′, s′)` give one point then `a′ = a + n`, and
+the branches differ by an integer, constant along the leaf, equal to `n` near the end `E a`. *Consequence:* `T` is determined, with its two circles, by the conjugacy class of `f` in `G̃`. For `f` elliptic of angle `θ` it is the de Sitter part of `Σ_θ`, which is what l.2964–2970 asserts. No properness argument is used.
+
+*The lemma.* `e(T)` and `e(T_θ)` are then isomorphic with a change of radius, as in [l] `GX.LiftedSingularHSStructure.IsScaledLiftedIso.kSusp_isIso` (for a homeomorphism of the whole surfaces; here for an open part, and up to the boundary). Two precisions on the text. (i) l.2961–2963: `e(Σ) ∖ (I⁺(p₀) ∪ I⁻(p₀))` is not `e(D)`, `D` the de Sitter part, but
+`{p₀} ∪ e(closure D)`: the light cone and the vertex are in it. So the isometry is needed up to `C±`, and the radius must be bounded, which compactness gives. (ii) `𝒫_θ` may be replaced by the open neighbourhood `e(Σ_θ)` of `p` in it. No positivity is needed: `θ` may exceed `2π`.
+
+Chain: normal form, isomorphism, suspension; three dispatches to `bbslem:surgery_key`, besides § 5's first target. The corollary (l.3042) then waits only on the cylindrical neighbourhoods of a general `M`, which have no route.
+
+### § 5. `bbslem:CTC` and the Big Bang: the curves of `e(Σ)` itself
+
+DEC-269 (c) reads the clause of a curve at an interaction « in some local model ». For a statement about `e(Σ)` this brings in the germs of all other models at the vertex, hence T-bbs-vertex-germ-rigidity-general, open. The space is `e(Σ)`, with its own coordinate `p₀`. **[r]** *Proposed reading:* a causal curve of `e(Σ)` is one of record off the vertex, with
+the vertex clause read in `e(Σ)` itself ([l] `VClause`). It is what [l] `IsVCurve` does for the curves that avoid the rays over `𝒮`; what is new is to allow the rays.
+
+**[r]** *Theorem.* For `Σ` a lifted singular HS-surface, `κ = −1`: `I^±(p₀) = e(ℍ^±(Σ))` and `J^±(p₀) = {p₀} ∪ e(ℍ^±(Σ) ∪ P^±)`, singular points included, `P^±` the photons of sign `±`; and a causal curve that enters `J⁺(p₀)` stays in it, with `r` or the time from `p₀` strictly monotone along it when it is not constant. Proof: the trapping of [l] `trap_forward`; at a point of a ray over `σ ∈ 𝒮` the
+clause of record is read in the model of `σ` ([l] `kle_ray_of_isCurve` and the germ independence do this), where the ray develops to `Ξ(r · p)`, `p` the base point of the link. The case that needs care: a curve that leaves `p₀` *inside a ray*, where the vertex clause says nothing. There `r` is monotone with the sign of the ray ([l]
+`r_monotoneOn_or_antitoneOn_of_isCurve_ray`), and it grows from `0`, so the ray is future. *Would be refuted* by a curve from `p₀` along a ray over a tachyon; `r` is constant on it.
+
+*`bbslem:CTC`.* **[r]** A closed causal curve of `e(Σ)` then avoids `J^±(p₀)`, hence the vertex, and lies in `e(dS²(Σ))`, the rays over the singular points of `dS²(Σ)` included. Its direction is an extended closed causal curve of `Σ` (DEC-272 (c), DEC-275 (a)) with values in `dS²(Σ)`. The converse is [l]. « Moreover »: on `e(dS²(Σ))`
+write a point at distance `ρ` from `p₀` in the direction `û`, `Q(û) = 1`; two points are in causal relation iff `cosh ρ₁ cosh ρ₂ − sinh ρ₁ sinh ρ₂ ⟨û₁, û₂⟩ ≤ 1` with the sign of time, and with `t = tanh(ρ/2)` this is
+> `t₁² + t₂² ≤ 2 t₁ t₂ ⟨û₁, û₂⟩`,
+
+homogeneous in `t`. So `t ↦ c t`, `0 < c ≤ 1`, keeps the causal curves, whatever singular rays they cross, and brings a closed one into any neighbourhood of `p₀` (checked numerically on 200000 pairs: no sign change). The printed argument projects on a level of `t`; this is the same map for a curve not on a level.
+T-bbs-ctc-vertex-curves and T-bbs-ctc-vertex are then without object for this lemma. *What the mark says:* « the de Sitter region of `Σ` contains CCC » is in the extended sense. With regular curves only the lemma would fail on a surface such as the one T-bbs-lclosed-tachyon-cycle looks for: its closed leaf through a tachyon suspends to a closed causal curve.
+So the reading of DEC-272 (c) is the only one in which l.1068–1069 is not at the mercy of that example. It does not decide OQ-193, which is about l.2044.
+
+*The Big Bang.* [p] l.2201–2204: « in what is called a Big Bang, the spacetime is entirely contained in the future of the singularity, and the singularity lines can be seen as massive particles or ``photons'' emitted by the initial singularity ». **[r]** For `Σ` with [l] `IsBigBangCrunch true`: `e(Σ) = J⁺(p₀)`; `I⁺(p₀)` is `e(Σ)` without `p₀` and the rays over the
+cuspidal points; the rays over `𝒮` are time-like lines, or light-like for the cuspidal points, each run by a future causal curve from `p₀`. Every point of `Σ` is in `ℍ²₊(Σ)` or cuspidal ([l] `GX.Thierry.bigBang_picture`). The first sentence of the remark and its second paragraph are opinions.
+
+### § 6. What § 5 of the paper makes possible besides; the literal reading; the debts
+
+*The literal reading (OQ-179).* The sketch `hand_instance` is right. **[r]** On a circle of `H = ℍ²₋/⟨γ₀⟩`, `γ₀ = B_ζ`, put one light-like point: the holonomy from the de Sitter side is `κ γ₀`, `κ` parabolic. In `SL(2, ℝ)` its trace is affine in the parameter `λ` of N58,
+> `tr = 2 cosh(ζ/2) + 2 λ sinh(ζ/2)`, equal to `2` at `λ = −tanh(ζ/4)` and to `−2` at `λ = −coth(ζ/4)`.
+
+For `−coth(ζ/4) < λ < −tanh(ζ/4)` it is elliptic, with `f x > x`, and its angle takes every value in `]0, 2π[` (rotation numbers computed for two fixed photons and both signs of `κ`: the turn is `> 0` for one sign only, the one with `κ x ≥ x`). At `ζ = 1`, `λ = −1`: `tr/2 = e^{−1/2}`, angle `θ = 2 arccos(e^{−1/2}) ≈ 1.84`. This `λ` is in the range of
+the completed double `S̄₂`, whose light-like points are `IsPositive` and not `IsPositiveGlue` [l], so the sign is the one wanted. By the normal form of § 4 the region beside each past circle of `S̄₂` is the de Sitter part of `Σ_θ`; replace what lies beyond by the future disc of `Σ_θ`, with its cone point of angle `θ < 2π`. The result has one past hyperbolic annulus, two de Sitter annuli, **two future hyperbolic discs**;
+it is a sphere (two open discs and an annulus), closed, causal, `IsPositive`. The first sentence of `bbsthm:thierry` fails on it, and so does each of the four situations. Size: 2 or 3 dispatches after the normal form (the gluing with [l] `GX.SingularChartStructure.glue`, Hausdorff; the sphere; the sign). It certifies no row; it tells the author that in the literal reading his theorem is false as printed, on a sphere.
+
+*Orientation of `S̄₂`.* The row `bbsprop:hyphyp` says « orientation being argued ». By DEC-225 (a) « oriented » (l.949) is the orientation that the HS-structure induces off `𝒮`, `SO₀(1,2)` acting on the oriented `HS²`; every singular HS-surface has it, and there is nothing to argue. The words may go.
+
+*T-bbs-lclosed-tachyon-cycle.* Still 3 dispatches, a closed surface to build. If OQ-193 is answered « yes » it has no object. Not before the answer.
+
+*Two definitions of § 6.* The printed domination, « every causal tangent vector for $g$ is time-like for $g'$ » (l.2382), is written on metrics in lean-lorentz, inside `Lorentz.Metric.IsStablyCausal`, whose `g′` is asked to be causal where l.2390 says chronological. Two definitions and an instance would close two rows; but lean-gx does not depend on lean-lorentz, which is the package of /ett-programme.
+
+*The debts.* T-bbs-inextensible-curves: worth its dispatch, the proof is written. The hypothesis `CompactOneManifoldInput`: DEC-327 (b) lets it stay, no row says « cited » any more, and the new declarations do not take it; not worth a dispatch. The refactor of `HSLightlikeSides.lean` and `HSDeSitterSide.lean`: no row, and it moves files that §§ 4–5 are about to use; not before them.
+T-bbs-ads-photon-space: two or three dispatches for a text without a label; after the rows.
+
+### § 7. Order
+
+| target | row | after |
+|---|---|---|
+| T-bbs-photon-turns | `bbsrem:case_tachyons_see_remark` | — |
+| T-bbs-ends-projective | `bbsrem:causally_regular_hs_sphere_containing` | — |
+| T-bbs-vertex-own-futures | none; opens three | — |
+| T-bbs-classising-printed | `bbsprop:classising` | — |
+| T-bbs-big-bang-future | `bbsrem:theorem_despite_terminology_inspired` | T-bbs-vertex-own-futures |
+| T-bbs-ctc-own | `bbslem:CTC` | T-bbs-vertex-own-futures |
+| T-bbs-ds-annulus-normal-form | none; opens § 7 and the sphere | — |
+| T-bbs-ds-annulus-iso | none | the normal form |
+| T-bbs-s7-surgery-key | `bbslem:surgery_key` | the two lines above, T-bbs-vertex-own-futures |
+| T-bbs-s6-cauchy-sc-assembly (Theorem A) | none | ruling (d) |
+| T-bbs-s6-cbg-causal-inputs (Theorem B) | `bbsprop:extension2` | Theorem A |
+| T-bbs-thierry-literal-sphere | none; OQ-179 | the normal form, the isomorphism |
+
+Eleven dispatches for seven rows, 34 to 41 of 68. **[c]** Five of the seven look safe. The two that may cost more are `bbslem:surgery_key` (three files in a row) and `bbsprop:extension2` (Theorem B).
+
+### § 8. Choices
+
+Rulings proposed for the master (DEC-213), none needed before a dispatch but (d):
+- **(a)** *BBS `bbsprop:classising` (l.531–546): the statement is about singular lines; l.1040–1042 at an interaction, « bounded by light-like geodesics » (l.1045) and « the product of an annulus by the real line » (l.1049–1051) are sentences of § 3.6 and not part of it. « Characterized by the property that it is space-like, but has no future » (l.538–539) is read beside the
+  item on Misner lines, « no future and no past » (l.541): space-like, no future, and a past; past BTZ-like by symmetry. The finding that « space-like with no future » alone also holds of Misner lines is kept. The other readings are those of DEC-227, DEC-229 and DEC-254.* Ground: definitional; the reading under which the items of the list exclude each other.
+- **(b)** *BBS § 3.6: in a statement about the suspension `e(Σ)` (l.1040–1042 for `x` the vertex, `bbslem:CTC`, `bbslem:surgery_key`), the clause of DEC-269 (c) at the vertex is read in `e(Σ)` itself. For curves in an arbitrary `M`, DEC-269 (c) is unchanged. In `bbslem:CTC`, « the de Sitter region of `Σ` contains CCC » is read in the extended sense of DEC-272 (c) and DEC-275 (a), with values in
+  `dS²(Σ)`; this does not say what « CCC » means at l.1116 or l.2044 (OQ-139, OQ-193).* Ground: a conceptual distinction, a space with a given vertex coordinate and a germ without one.
+- **(c)** *BBS `bbsrem:theorem_despite_terminology_inspired`: its statement is l.2202–2204, « the future of the singularity » being `J⁺`, « massive particles or photons » the time-like and light-like singular rays; the rest is opinion.* Ground: definitional.
+- **(d)** *lean-gx may prove for itself that a particle structure with a Cauchy surface of record is strongly causal and globally hyperbolic, without importing or graduating the scaffold of lean-causal; the two general lemmas it repeats are named in the docstring and removed when the packages merge.* Ground: factorisation says the opposite, programme and the pin's cost say this; **the question of
+  T-ett-geroch-engine-strict stays the author's in any case**, and if the master sees (d) as answering it, the targets wait.
+- **(e)** *BBS `bbslem:surgery_key`: `𝒫_θ` is read through the open neighbourhood `e(Σ_θ)` of a point of its line; `e(Σ) ∖ (I⁺(p₀) ∪ I⁻(p₀))` is `{p₀} ∪ e(closure D)`; « embeds » is a topological embedding that is an isomorphism of structures at the regular points off the light cone, and up to the cone the restriction of an element of `G₋₁` in charts.* Ground: definitional.
+
+For the author, with what each answer releases: OQ-179 (nine rows), OQ-193 (two of them, by itself), OQ-176, OQ-175 (one row), T-bbs-s6-ghtime (one row, after Theorem B); which clause of l.1303–1310 is to be corrected (`bbsrem:cuttachyon2`); whether the reports on the physics literature of l.1171–1174 and l.1394–1402 are statements to prove, or are set aside
+as `bbsrem:photon` is (two rows); the sign of « the positive way », l.2168 (`bbsrem:pospos`).
+
+### What would settle this entry
+
+- **§ 2:** the two files. *Refuted* for `bbsprop:classising` by a clause of l.531–546 not in the theorem.
+- **§ 3:** Theorem A compiled. *Refuted* by a member of the Cauchy class that is not strongly causal.
+- **§ 4:** the normal form compiled. *Refuted* by two de Sitter annuli with conjugate holonomies that are not isomorphic.
+- **§ 5:** the theorem compiled. *Refuted* by a causal curve of `e(Σ)` from the vertex into `e(dS²(Σ))`.
+- **§ 6:** the sphere. *Refuted* by a light-like link of holonomy `δ² κ`, `κ x ≥ x`, that is not `IsPositive`.

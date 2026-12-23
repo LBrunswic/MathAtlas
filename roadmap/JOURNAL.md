@@ -3023,3 +3023,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 8cc18e10, ledgers 5320ae7e
 - wall time: 19:18–20:05; agents in parallel: 3
 - next: planning run
+
+## 2026-12-23 20:21 · plan (sixtieth of bbs)
+- roadmap-planner: N67 of papers/bbs/NOTES-3+1.md: every row not certified, one line each, with who holds it. 34 of 68 now; seven more are within reach without an answer of the author, in about 11 dispatches; nine wait on OQ-179 alone or with OQ-176 or OQ-193.
+- corrected: T-bbs-s7-surgery-key no longer waits on the 3+1 graduation; vertex rigidity is needed by no row.
+- the literal reading of OQ-179: by hand, a causal sphere positive in that reading has two future hyperbolic discs (T-bbs-thierry-literal-sphere, planned; not compiled, not a fact yet).
+- ruling (d) of N67 § 8 NOT taken: proving global hyperbolicity from a Cauchy surface inside lean-gx would go round the graduation of the Geroch engine, which is before the author (T-ett-geroch-engine-strict). T-bbs-s6-cauchy-sc-assembly and T-bbs-s6-cbg-causal-inputs wait, and with them bbsprop:extension2.
+- promoted: T-bbs-classising-printed, T-bbs-ds-annulus-normal-form.
+- next: wave of 3: T-bbs-photon-turns, T-bbs-ends-projective, T-bbs-vertex-own-futures (active)
