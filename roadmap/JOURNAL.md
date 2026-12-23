@@ -2795,3 +2795,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 95e651f8 2d6fc141 7a14a1c8, ledgers 1a5c19e8
 - wall time: 03:16–03:44; agents in parallel: 3
 - next: `wave --owner closer`
+
+## 2026-12-23 04:55 · wave of 3 · T-bbs-pospos-normalisation, T-bbs-leaf-ends-regular, T-bbs-pospos-single-completed
+- T-bbs-leaf-ends-regular: closed (bbscor:Lclosed stays partial); audit major (round 1, for one false remark on the paper: l.1907–1912 and l.2146–2148 have the local arguments said to be missing), wording only (round 2), applied. bbscor:Lclosed holds for a region without singular point in its closure, but for the circle.
+- T-bbs-pospos-normalisation: closed (bbsrem:pospos stays partial); audit minor (round 1), clean (round 2). Any photon of the past boundary of D_I, any parabolic, exactly one λ.
+- T-bbs-pospos-single-completed: closed (bbsrem:pospos stays partial); audit minor (round 1), clean (round 2), with three lemmas added: the ends on the two circles, the cut as the closure of L, the closed leaves before the surgery.
+- The round-2 audit of single-completed found that HSPosposNormalisation did not compile once renamed to GX (two names captured): fixed at graduation. The master's scaffold → strict rename has to be compiled before the gate.
+- Left of bbsrem:pospos: T-bbs-pospos-leaf-closure (ready), the new T-bbs-pospos-general (planned), the sign of l.2168–2169 and OQ-179 (the author's).
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, hub: all green (make rc 0)
+- commits: 0c71f031 b3b743bd b3d30e83, ledgers 25244f1c
+- wall time: 03:47–04:55; agents in parallel: 3
+- next: `wave --owner closer`: thierry-assembly, pospos-leaf-closure; then plan
