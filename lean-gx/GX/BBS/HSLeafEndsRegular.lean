@@ -77,9 +77,10 @@ every de Sitter region (SCOPE (a)). 0 `sorry`, standard axioms only.
   point has no de Sitter point near it. Left, for `Σ` positive and causal (l.1862): the space-like
   points of degree `2`, those with trivial holonomy included, through which the paper continues the leaf
   (l.2027–2028) while `A.IsoFutLeafRel` stops (the local statement there is
-  `GX.ApexFlowBox.apex_flowBox`), and the assembly for a region with such a point. For a region all of
-  whose singular points are BTZ-like the assembly, that is, that each half-leaf does end at one of the
-  points above, is `GX.LeafEndsNoTachyon.leaf_ends`. The circle of (d) is
+  `GX.ApexFlowBox.apex_flowBox`; a step for the continued leaves is
+  `GX.LeafExtended.closure_extHalfLeaf_meets`), and the assembly for a region with such a point. For a
+  region all of whose singular points are BTZ-like the assembly, that is, that each half-leaf does end at
+  one of the points above, is `GX.LeafEndsNoTachyon.leaf_ends`. The circle of (d) is
   `GX.LeafEndsNoTachyon.boundary_component`, under its hypotheses. That causality excludes a Misner
   point is proved in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`).
 * **(b) Half-leaves.** The statements are about the two half-leaves of each point `p`, not about a

@@ -1,0 +1,294 @@
+{
+ "target": "T-bbs-leaf-trapped-extended",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "sha256": {
+  "HSLeafExtended.lean": "13dde6a1961cde7feaaa4933ba6a68247271c5e673d613a602bfb1effc0a1b93",
+  "REPORT.json": "2cd92f38dc5cddbb6c1cb2d1a48be1311fa757a7015c8bcf749414c751252fae",
+  "HSLeafExtended.lean after lean_edits (scaffold)": "35fecc236e53798dd826ccc64dbc5cdc38f64189873b8f1e82448949725cd954",
+  "HSLeafExtended.lean after lean_edits, GXScaffold -> GX, `open GX` dropped": "0b965e73e9e1f1f4fd264bf17fd23e8021706fc7ca564b57fd08fdef7769ecd2"
+ },
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked; the roadmap scope is proved in full, future and past."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "taskset -c 0-11 lake env lean -DwarningAsError=true: the audited file, its copy renamed to GX with `open GX` dropped, and both again after lean_edits: exit 0, no output. The one occurrence of the word sorry is in the docstring. #print axioms on the 12 theorems and definitions of the REPORT that carry the claim, and on the four new theorems of lean_edits: propext, Classical.choice, Quot.sound. No lake build was run."
+ },
+ "checks": {
+  "a_definitions": "sTwo: a link at p̄ over a point of dS², of degree 2, hence .spacelike true 2, .spacelike false 2 or .trivialHolonomy 2 (degree_two_types); contained in A.sing (sTwo_subset_sing). ExtStep has the three steps of the block, ExtRel is their transitive closure. y ⇝ x ⇝ y is the right notion. Not degenerate: from a point of a regular closed leaf no enter step starts, because FutureEnd asks for an injective half-leaf (ConvergesTo.eq_of_cycle), so such a leaf does not satisfy it. No turning back: every step goes to the future along the ε-leaf, and in the flow box of x the ε-leaf has one side that ends at x and one that leaves it. HasClosedExtLeafIn asks only y ∈ K; for K stable the whole cycle is in K.",
+  "b_theorem": "Hypotheses: T2Space M, ε² = 1, K non-empty compact in regDeSitter ∪ S₂, stable under ExtRel (future or past). No hidden one. The two stronger forms give a closed causal curve with γ 0 ∈ K; it is not said that the curve stays in K, and the file does not say so.",
+  "c_region": "LocallyConnectedSpace is automatic for a singular HS-surface (IsTopologicalSurface.locallyConnectedSpace). Conclusion: one point of photonPart ∪ (sing \\ S₂) in each closure. The hypothesis ¬ HasClosedExtLeafIn A ε T can be used as it stands by T-bbs-leaf-ends-general; x ∈ T is then automatic (connectedComponentIn_eq_of_extRel). What is missing there is in the roadmap text.",
+  "d_second_alternative": "Correct as compiled. The action of ℤ on Ω is free and properly discontinuous, the quotient is Hausdorff (instance T2Space Ann), IsSingularHSSurface is proved, K = image of [0,1] is compact and stable both ways, and not_hasCCC_surf is for every curve of the surface, not only for those in K. Three facts were missing and are proved here: the surface is not compact, it is positive of record, and before x₀ is declared singular the closed leaf is a closed causal curve. The third limits what the instance shows. It does not touch l.2044 or OQ-139: in the sense of the paper x₀ is regular and the surface is not causal. It does show that HasCCC, as read by OQ-139 (a), depends on which points are declared singular.",
+  "e_other_instances": "first_alternative and closure_extHalfLeaf_meets_instance are as described: S₂ = ∅ in the first; S₂ = {q} in the second, with a half-leaf that ends at q, for both ε.",
+  "f_rulings": "OQ-139 (a) is kept: closed causal curves are those of the regular part. N64 § 6 (b) is decided nowhere.",
+  "g_report": "REPORT.json is true, except that « regular link, type trivialHolonomy 2 » was stated by no declaration; lean_edits adds it. Line citations l.1032–1033, l.2022–2028, l.2041–2053, l.893–915 are right.",
+  "scope": "Of the uncommitted lean-gx files only HSLeafExtended.lean and this campaign directory are the closer's. HSRegionAnnulus.lean, AdSTachyonSpace.lean and T-bbs-ads-tachyon-space belong to other targets; the lean-egf, lean-causal, lean-lorentz, papers/egf and programme files to other loops."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean:95-101 (SCOPE (d)), 19-20",
+   "what": "The docstring does not say that the closed leaf of the instance is itself a closed causal curve before x₀ is declared singular. A reader can take the instance for a leaf closed through a singularity of the paper. Non-compactness is left open, though it is easy.",
+   "fix": "lean_edits: hasCCC_ann, not_compactSpace_ann, isPositiveGlue_surf added, SCOPE (d) and the introduction rewritten."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean:47-49, 100, 904-906",
+   "what": "« has the regular link, of type .trivialHolonomy 2 » is proved inside mem_sTwo_declareAt but stated by no declaration.",
+   "fix": "lean_edits: exists_isApexLink_declareAt, from which mem_sTwo_declareAt follows."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean:79 (checklist)",
+   "what": "closure_extHalfLeaf_meets has a hypothesis that l.2044, read by OQ-139 (a), does not have: no closed extended leaf in T. It is in SCOPE (b) and in the REPORT, not in the checklist.",
+   "fix": "lean_edits: a row « strengthened »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean:35-36, 988",
+   "what": "« the same » for core_future and core_past, whose first alternative is a pair of causal paths, not a closed curve; the title of section 7 uses an undefined b and says annulus, which is not proved.",
+   "fix": "lean_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "master's note, bbscor:Lclosed",
+   "what": "The note says that a non-compact surface without closed causal curve realises the second alternative; non-compactness was not in the file, and the fact that the point is a regular one declared singular is missing. It also needs « from a regular point » and « trivial holonomy included ». Two older sentences of the row become imprecise.",
+   "fix": "master_text.1_note."
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-bbs-leaf-ends-general",
+   "what": "The title says that in the convention of record the hypothesis on closed extended leaves is dropped. T-bbs-tachyon-cycle-positive does not give this when all the points of S₂ on the leaf have trivial holonomy, and Parabolic.surf is positive of record with such a leaf and no closed causal curve. The title does not exclude Misner points either.",
+   "fix": "master_text.5_roadmap."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "/-- **A regular de Sitter point declared singular has the regular link `ℓ(p)` at a point `p` of `dS²`**,\nhence is in `S₂`. -/\ntheorem mem_sTwo_declareAt (hx : x ∈ A.regDeSitter) : x ∈ sTwo (declareAt A x) := by\n",
+   "new": "/-- **A regular de Sitter point declared singular has the regular link `ℓ(p)` at a point `p` of `dS²`**, of\ntype `.trivialHolonomy 2`. -/\ntheorem exists_isApexLink_declareAt (hx : x ∈ A.regDeSitter) :\n    ∃ p ∈ HS.piece 2 .deSitter, (declareAt A x).IsApexLink x (GammaLinkCircle.regular p) ∧\n      (GammaLinkCircle.regular p).HasType (.trivialHolonomy 2) := by\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "  refine ⟨Link p, inferInstance, GammaLinkCircle.regular p, ⟨Δ, φ.restrOpen O hOo, ?_, ⟨?_, ?_⟩, ?_⟩,\n    hd, by rw [GammaLinkCircle.hasType_iff.1 hC]; rfl⟩\n",
+   "new": "  refine ⟨p, hd, ⟨Δ, φ.restrOpen O hOo, ?_, ⟨?_, ?_⟩, ?_⟩, hC⟩\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "theorem regDeSitter_declareAt : (declareAt A x).regDeSitter = A.regDeSitter \\ {x} := by\n",
+   "new": "/-- **A regular de Sitter point declared singular is in `S₂`.** -/\ntheorem mem_sTwo_declareAt (hx : x ∈ A.regDeSitter) : x ∈ sTwo (declareAt A x) := by\n  obtain ⟨p, hp, hl, hC⟩ := exists_isApexLink_declareAt hx\n  exact ⟨Link p, inferInstance, _, hl, hp, by rw [GammaLinkCircle.hasType_iff.1 hC]; rfl⟩\n\ntheorem regDeSitter_declareAt : (declareAt A x).regDeSitter = A.regDeSitter \\ {x} := by\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "    rw [reg_surf]; exact proj_pt_ne half_mem\n\nend Parabolic\n",
+   "new": "    rw [reg_surf]; exact proj_pt_ne half_mem\n\n/-- **Before `x₀` is declared singular, the closed leaf is a closed causal curve** of `Ω/⟨P⟩`. -/\ntheorem hasCCC_ann : ann.HasCCC := by\n  refine ⟨fun t => proj (pt t), ⟨continuous_proj.comp continuous_pt, fun s => ?_⟩, fun s => ?_,\n    0, 1 / 2, fun h => proj_pt_ne half_mem h.symm⟩\n  · obtain ⟨e, he, hσ⟩ := ann.exists_chart (x := proj (pt s)) (by rw [ann_sing]; exact notMem_empty _)\n    obtain ⟨g, hg⟩ := ann_read he hσ\n    have h2 := (((continuous_proj.comp continuous_pt).continuousAt (x := s)).eventually\n      (e.open_source.mem_nhds hσ)).and (continuous_pt.continuousAt.eventually hg)\n    obtain ⟨δ, hδ, hb⟩ := Metric.eventually_nhds_iff.1 h2\n    have hin : ∀ a ∈ Ioo (s - δ) (s + δ), dist a s < δ := fun a ha => by\n      rw [Real.dist_eq, abs_lt]; constructor <;> linarith [ha.1, ha.2]\n    refine ⟨e, he, δ, hδ, fun a ha => ⟨(hb (hin a ha)).1, fun b hb' hab => ?_⟩⟩\n    show DSLe (e (proj (pt a))) (e (proj (pt b)))\n    rw [(hb (hin a ha)).2, (hb (hin b hb')).2, dsLe_smul_iff]\n    exact (dsLe_isoCurve_iff (one_pow 2) base_mem).2 hab\n  · exact (proj_pt_eq_iff.2 ⟨1, by norm_num⟩).symm\n\ntheorem dsHat_leaf_neg (s : ℝ) : dsHat (isoCurve (-1) base s) = mink3 s (-s) (-1) := by\n  have hQ : Causal.Flat.minkQ (base : 𝕄) = 1 := by rw [minkQ_coords]; simp [base]\n  have hn : ‖(base : 𝕄).2‖ = 1 := by\n    simp [base, mink3, EuclideanSpace.norm_eq, Fin.sum_univ_two]\n  have h : (base : 𝕄) + s • isoDir (-1) (base : 𝕄) = mink3 s (-s) (-1) := by\n    rw [isoDir_eq, hn, inv_one, one_smul]\n    apply mink3_ext <;> simp [base, nullDir]\n  rw [dsHat_isoCurve (by norm_num) base_mem, h, hQ, Real.sqrt_one, inv_one, one_smul]\n\n/-- **The surface of the instance is not compact**: the function `t − x` is not bounded on it. -/\ntheorem not_compactSpace_ann : ¬ CompactSpace Ann := by\n  intro hc\n  have hw : Continuous wbar := continuous_coinduced_dom.2\n    ((show wbar ∘ proj = Dom.w from funext wbar_proj) ▸ Dom.continuous_w)\n  obtain ⟨C, hC⟩ := (isCompact_univ (X := Ann)).exists_bound_of_continuousOn hw.continuousOn\n  have hm : isoCurve (-1) base (|C| + 1) ∈ dom :=\n    ⟨isoCurve_mem_deSitter (by norm_num) base_mem _, Or.inr (by rw [dsHat_leaf_neg]; simp)⟩\n  have h := hC (proj (Dom.mk _ hm)) trivial\n  have e : (Dom.mk _ hm).w = 2 * (|C| + 1) := by\n    show wN (dsHat (isoCurve (-1) base (|C| + 1))) = _\n    rw [dsHat_leaf_neg]; simp only [wN, mink3_fst, mink3_snd_zero]; ring\n  rw [wbar_proj, e, Real.norm_eq_abs, abs_of_pos (by positivity)] at h\n  linarith [le_abs_self C, abs_nonneg C]\n\n/-- **The surface of the instance is positive in the convention of record.** -/\ntheorem isPositiveGlue_surf : surf.IsPositiveGlue := by\n  intro y hy\n  have h : y ∈ ann.sing ∪ {x₀} := hy\n  rw [ann_sing, empty_union, mem_singleton_iff] at h\n  subst h\n  obtain ⟨p, -, hl, -⟩ := exists_isApexLink_declareAt (A := ann) (proj_mem_ann (pt 0))\n  exact ⟨_, _, _, hl, GammaLinkCircle.isPositiveGlue_regular p⟩\n\nend Parabolic\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "`2`, and there is a second alternative: a continued leaf that closes up through such a point. It cannot be\ndropped (`Parabolic.second_alternative`).\n",
+   "new": "`2`, and there is a second alternative: a continued leaf that closes up through such a point. It cannot be\ndropped from the theorem, whose `S₂` contains the regular points declared singular\n(`Parabolic.second_alternative`; what this shows and does not show: SCOPE (d)).\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "  `core_future`, `core_past`: the same for any set `S` of points that have a flow box\n  (`GX.ApexFlowBox.IsFlowBox`).\n",
+   "new": "  `core_future`, `core_past`: the same for any set `S` of points that have a flow box\n  (`GX.ApexFlowBox.IsFlowBox`), the first alternative being two distinct points, one of them in `K`, each\n  joined to the other by a future causal path.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "* **Declaring a point singular.** `declareAt A x`; `mem_sTwo_declareAt`: a regular de Sitter point declared\n  singular has the regular link, of type `.trivialHolonomy 2`, and is in `S₂`;\n  `isSingularHSSurface_declareAt`.\n",
+   "new": "* **Declaring a point singular.** `declareAt A x`; `exists_isApexLink_declareAt`: a regular de Sitter point\n  declared singular has the regular link, of type `.trivialHolonomy 2`; `mem_sTwo_declareAt`: it is in `S₂`;\n  `isSingularHSSurface_declareAt`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "* **Instances.** `Parabolic.second_alternative`: the second alternative holds and the first fails.\n",
+   "new": "* **Instances.** `Parabolic.second_alternative`: the second alternative holds and the first fails; about its\n  surface, `Parabolic.not_compactSpace_ann`, `Parabolic.isPositiveGlue_surf` and `Parabolic.hasCCC_ann`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "the absence of closed causal curves is a hypothesis of `closure_extHalfLeaf_meets` only |\n",
+   "new": "the absence of closed causal curves is a hypothesis of `closure_extHalfLeaf_meets` only |\n| not in l.2044 as read by OQ-139 (a): no closed extended `ε`-leaf through a point of `S₂` in `T` | ⚠ strengthened: a second hypothesis of `closure_extHalfLeaf_meets` (SCOPE (b)) |\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "  through `x₀`, and there is no closed causal curve. So the second alternative cannot be dropped from the\n  theorem. It does *not* show this for a compact surface (this one is not claimed to be compact), nor for a point\n  of `S₂` with non-trivial holonomy: the link of `x₀` is the regular one. In particular it says nothing on\n  `bbscor:Lclosed`, whose surfaces are closed. `first_alternative` is the compact leaf of\n",
+   "new": "  through `x₀`, and there is no closed causal curve. So the second alternative cannot be dropped from the\n  theorem, nor by adding positivity in the convention of record (`Parabolic.isPositiveGlue_surf`). It does\n  *not* show this for a compact surface (`Parabolic.not_compactSpace_ann`), nor when the points of `S₂` have\n  non-trivial holonomy: the link of `x₀` is the regular one, and before `x₀` is declared singular the closed\n  leaf is a closed causal curve (`Parabolic.hasCCC_ann`). In the sense of the paper `x₀` is a regular point\n  and the surface is not causal. So the instance says nothing on `bbscor:Lclosed`, nor on what « CCC » means\n  at l.2044. `first_alternative` is the compact leaf of\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "/-! ## 7. The de Sitter annulus `{b ≠ ∞}/⟨P⟩`, `P` parabolic -/",
+   "new": "/-! ## 7. The surface `Ω/⟨P⟩`: `dS²` minus one isotropic line, modulo a parabolic `P` -/"
+  }
+ ],
+ "lean_edits_note": "The 11 pairs, applied together to the audited file, give the sha256 above; each old text occurs once.",
+ "master_text": {
+  "condition": "The texts below cite the four theorems added by lean_edits. They are true only once these pairs are applied.",
+  "1_note": {
+   "row": "bbscor:Lclosed",
+   "sentence_to_append": "T-bbs-leaf-trapped-extended (2026-12-23), partial, toward the regions with a space-like point of degree 2. The half-leaves are continued through such points, that is, the points of S₂, whose link is based at a point of dS² and has degree 2, trivial holonomy included; this is a definition of the library (ExtRel), not a reading of l.2027–2028 or l.2044. Let K be a non-empty compact set of regular de Sitter points and of points of S₂ in a Hausdorff space with a singular HS-structure, stable under the continued future (or past) relation of one isotropic foliation. Then there is a closed causal curve of the regular part, or K contains a regular point of a continued leaf that closes up through a point of S₂ (hasCCC_or_closedExtLeaf). The second alternative cannot be dropped from this theorem: a non-compact surface, positive in the convention of record, realises it without closed causal curve (Parabolic.second_alternative, not_compactSpace_ann, isPositiveGlue_surf). There the point of S₂ is a regular point declared singular, and the leaf is a closed causal curve before that (hasCCC_ann); so the example says nothing of a space-like singularity in the sense of the paper, nor of the corollary. On a compact singular HS-surface, let T be a de Sitter region that contains no closed causal curve and, for the foliation considered, no such closed continued leaf. Then the closure of each of the two continued half-leaves of every regular point of T contains a photon or a singular point outside S₂ (closure_extHalfLeaf_meets). Which one it is, and that the half-leaf converges, are not proved in that file (GX/BBS/HSLeafExtended.lean).",
+   "edits": [
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "The continued leaves are not defined, a half-leaf that accumulates",
+     "new": "The continued leaves are not defined in that file, a half-leaf that accumulates"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "the half-leaves of the library stop there, and the paper continues them",
+     "new": "the half-leaves of that file stop there, and the paper continues them"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "so the failure of leaf_ends with such a point (btz_needed) is not a counterexample to the corollary (GX/BBS/HSLeafEndsNoTachyon.lean).",
+     "new": "so the failure of leaf_ends with such a point (btz_needed) is not a counterexample to the corollary (GX/BBS/HSLeafEndsNoTachyon.lean). T-bbs-leaf-trapped-extended (2026-12-23), partial, toward the regions with a space-like point of degree 2. The half-leaves are continued through such points, that is, the points of S₂, whose link is based at a point of dS² and has degree 2, trivial holonomy included; this is a definition of the library (ExtRel), not a reading of l.2027–2028 or l.2044. Let K be a non-empty compact set of regular de Sitter points and of points of S₂ in a Hausdorff space with a singular HS-structure, stable under the continued future (or past) relation of one isotropic foliation. Then there is a closed causal curve of the regular part, or K contains a regular point of a continued leaf that closes up through a point of S₂ (hasCCC_or_closedExtLeaf). The second alternative cannot be dropped from this theorem: a non-compact surface, positive in the convention of record, realises it without closed causal curve (Parabolic.second_alternative, not_compactSpace_ann, isPositiveGlue_surf). There the point of S₂ is a regular point declared singular, and the leaf is a closed causal curve before that (hasCCC_ann); so the example says nothing of a space-like singularity in the sense of the paper, nor of the corollary. On a compact singular HS-surface, let T be a de Sitter region that contains no closed causal curve and, for the foliation considered, no such closed continued leaf. Then the closure of each of the two continued half-leaves of every regular point of T contains a photon or a singular point outside S₂ (closure_extHalfLeaf_meets). Which one it is, and that the half-leaf converges, are not proved in that file (GX/BBS/HSLeafExtended.lean)."
+    }
+   ],
+   "full_new_notes": "Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 39–43 (§5); 2D (surface topology: Poincaré–Hopf, Poincaré–Bendixson); layer L2; wave W4. T-bbs-leaf-not-trapped (2026-12-23), partial: on a compact singular HS-surface without closed causal curve, for either isotropic foliation, the closure of the future and of the past half-leaf of every regular de Sitter point contains a photon or a singular point (closure_halfLeaf_meets); the same for a point of a de Sitter region T when only T is assumed to contain no closed causal curve, as at l.2044 (closure_halfLeaf_meets_of_region) (GX/BBS/HSLeafNotTrapped.lean). The half-leaves are those of the regular part: they stop at the singular points, and the singular point found may be a space-like one of degree 2, through which the paper continues the leaf (l.2027–2028). The proof of these two statements uses causality and not the Poincaré–Bendixson theorem cited at l.2044. In that file nothing is said of the number of limit points, of their type or of their sign. T-bbs-leaf-ends-regular (2026-12-23, audited in two rounds, one false remark on the text corrected), partial: on a compact singular HS-surface, for a de Sitter region T whose closure has no singular point and which contains no closed causal curve, and for either isotropic foliation, the future half-leaf of every point of T converges to exactly one point, a regular photon of ∂ℍ²₊(Σ) on the frontier of T, and the past one to exactly one point, a regular photon of ∂ℍ²₋(Σ) there (leaf_ends); no point of T is a limit point of either half-leaf (limitSets) (GX/BBS/HSLeafEndsRegular.lean). For such a T this is the corollary, except that the component of the photons through the limit point is not stated in that file to be a circle. If the closure of T has a singular point, the same is proved for each half-leaf whose own closure has none (futureEnd_of_leaf, pastEnd_of_leaf); the other half-leaves are not treated in that file. T-bbs-leaf-sink-btz (2026-12-23), partial: for a singular HS-structure on a Hausdorff space, at a point x whose link is of type future BTZ-like, and for either isotropic foliation, the future half-leaf of every regular de Sitter point near x converges to x (futureEnd_near_btzFuture); every future half-leaf of the regular de Sitter part that has x in its closure converges to x and has no other limit point (futureEnd_of_mem_closure_btzFuture, limitSet_eq_btzFuture); no past half-leaf has x in its closure (notMem_closure_past_btzFuture). The same holds with past and future exchanged at a past BTZ-like point. So a limit set that contains a BTZ-like point is that point, with the sign of l.2048–2049. That a non-empty limit set contains a BTZ-like point, which the first alternative also asserts, is not proved in that file. Every BTZ-like point is the end of some half-leaf (exists_futureEnd_btzFuture, exists_pastEnd_btzPast); which half-leaves end at one is not determined. The proof separates a local property at x from the general argument that deduces the end of the half-leaf from it (futureEnd_of_sink) (GX/BBS/HSLeafSink.lean). T-bbs-leaf-sink-extreme (2026-12-23), partial: let M be Hausdorff with a singular HS-structure, and x a point with a link of type future extreme BTZ-like. For either isotropic foliation and every neighbourhood V of x, the future half-leaf of every regular de Sitter point close enough to x is contained in V and converges to x (futureSink, futureEnd_near). Hence a future half-leaf that has x in its closure converges to x, and no past half-leaf has x in its closure (futureEnd_of_mem_closure_extremeBTZ, notMem_closure_past_extremeBTZ). The same with past and future exchanged at a past extreme BTZ-like point (pastSink, pastEnd_near, pastEnd_of_mem_closure_extremeBTZ, notMem_closure_future_extremeBTZ). This is the local part of the case « or a extreme BTZ-like singularity » of l.2052: it is not said that a given leaf comes near such a point (GX/BBS/HSLeafSinkExtreme.lean). T-bbs-leaf-sink-lightlike (2026-12-23), partial: let x be a point of a Hausdorff singular HS-surface whose link is based at a point of ∂ℍ²₊ and has degree ≥ 1; the degree is then even, so ≥ 2, and x is a light-like point of degree ≥ 2 or a photon with trivial holonomy declared singular. For either isotropic foliation and every neighbourhood V of x, the future half-leaf of every regular de Sitter point close enough to x stays in V and converges to a point of V, which is x or a regular photon of ∂ℍ²₊(Σ) (future_sink); the same for the past half-leaves when the link is based at a point of ∂ℍ²₋, with the regular photons of ∂ℍ²₋(Σ) (past_sink). Both cases occur in every neighbourhood of such an x (future_both, past_both). Neither the sign of the light-like point nor positivity is used (GX/BBS/HSLeafSinkLight.lean). With the general theorems of GX/BBS/HSLeafSink.lean (futureEnd_of_sink, notMem_closure_past_of_sink and their duals): over ∂ℍ²₊ a future half-leaf that has x in its closure converges to x, and no past half-leaf has x in its closure; over ∂ℍ²₋ the same with past and future exchanged. T-bbs-apex-flow-box (2026-12-23), partial, on l.2027–2028: let x be a point of a singular HS-structure whose link is based at a point of dS² and has degree 2 (space-like of either sign, or trivial holonomy). For either isotropic foliation, x has arbitrarily small open neighbourhoods W with a homeomorphism onto ]−1, 1[² sending x to (0, 0), such that W ∖ {x} is regular de Sitter; the future arcs inside W of this foliation are horizontal and do not go to the left, and those of the other one are vertical and do not go down. Conversely two points of a horizontal, not separated by x if it is the horizontal of x, are joined by such arcs from the left one to the right one, and likewise on the verticals (apex_flowBox). On a Hausdorff space, a future half-leaf of the first foliation ends at x iff it contains a point (a, 0) of W with a < 0, and a past one iff it contains one with a > 0; the same for the other foliation with (0, b). This is the continuity of l.2027–2028 at such a point, for the leaves of the regular part, which stop at x. The degree 2, which the paper gets from causality, is a hypothesis. The continued leaves are not defined in that file, a half-leaf that accumulates at x without ending there is not treated, and nothing is said of differentiability (GX/BBS/HSApexFlowBox.lean). T-bbs-leaf-ends-no-tachyon (2026-12-23), partial, the corollary for a de Sitter region whose singular points are all BTZ-like: on a compact singular HS-surface, for a de Sitter region T that contains no closed causal curve and all of whose singular points inside T are BTZ-like, and for either isotropic foliation, the future half-leaf of every regular point of T converges to exactly one point, which is either a future BTZ-like point of T or a photon of ∂ℍ²₊(Σ) on the frontier of T, and the past half-leaf likewise with past and ∂ℍ²₋(Σ) (leaf_ends; with the limit sets, limitSets). Such a photon is regular, light-like, extreme BTZ-like, or a point with trivial holonomy declared singular (photon_types). If no photon of Σ has degree ≥ 4, the component of the photons through it lies in the frontier of T and has one sign; it is one extreme BTZ-like point or a component of the non-isolated photons, which is a circle by the cited input CompactOneManifoldInput (DEC-295) (boundary_component). Neither positivity nor, for leaf_ends, a bound on the degrees is used. A space-like point of degree 2 in T is excluded by the hypothesis: the half-leaves of that file stop there, and the paper continues them (l.2027–2028); so the failure of leaf_ends with such a point (btz_needed) is not a counterexample to the corollary (GX/BBS/HSLeafEndsNoTachyon.lean). T-bbs-leaf-trapped-extended (2026-12-23), partial, toward the regions with a space-like point of degree 2. The half-leaves are continued through such points, that is, the points of S₂, whose link is based at a point of dS² and has degree 2, trivial holonomy included; this is a definition of the library (ExtRel), not a reading of l.2027–2028 or l.2044. Let K be a non-empty compact set of regular de Sitter points and of points of S₂ in a Hausdorff space with a singular HS-structure, stable under the continued future (or past) relation of one isotropic foliation. Then there is a closed causal curve of the regular part, or K contains a regular point of a continued leaf that closes up through a point of S₂ (hasCCC_or_closedExtLeaf). The second alternative cannot be dropped from this theorem: a non-compact surface, positive in the convention of record, realises it without closed causal curve (Parabolic.second_alternative, not_compactSpace_ann, isPositiveGlue_surf). There the point of S₂ is a regular point declared singular, and the leaf is a closed causal curve before that (hasCCC_ann); so the example says nothing of a space-like singularity in the sense of the paper, nor of the corollary. On a compact singular HS-surface, let T be a de Sitter region that contains no closed causal curve and, for the foliation considered, no such closed continued leaf. Then the closure of each of the two continued half-leaves of every regular point of T contains a photon or a singular point outside S₂ (closure_extHalfLeaf_meets). Which one it is, and that the half-leaf converges, are not proved in that file (GX/BBS/HSLeafExtended.lean)."
+  },
+  "2_fields": {
+   "decls_to_append": [
+    "GX.LeafExtended.hasCCC_or_closedExtLeaf",
+    "GX.LeafExtended.ccc_or_closedExtLeaf_of_stable_future",
+    "GX.LeafExtended.ccc_or_closedExtLeaf_of_stable_past",
+    "GX.LeafExtended.closure_extHalfLeaf_meets",
+    "GX.LeafExtended.Parabolic.second_alternative"
+   ],
+   "full_new_decls": [
+    "GX.LeafNotTrapped.closure_halfLeaf_meets",
+    "GX.LeafNotTrapped.closure_halfLeaf_meets_of_region",
+    "GX.LeafEndsRegular.leaf_ends",
+    "GX.LeafEndsRegular.limitSets",
+    "GX.LeafEndsRegular.futureEnd_of_leaf",
+    "GX.LeafEndsRegular.pastEnd_of_leaf",
+    "GX.LeafSink.futureEnd_near_btzFuture",
+    "GX.LeafSink.pastEnd_near_btzPast",
+    "GX.LeafSink.futureEnd_of_mem_closure_btzFuture",
+    "GX.LeafSink.notMem_closure_past_btzFuture",
+    "GX.LeafSink.pastEnd_of_mem_closure_btzPast",
+    "GX.LeafSink.notMem_closure_future_btzPast",
+    "GX.LeafSink.limitSet_eq_btzFuture",
+    "GX.LeafSink.limitSet_eq_btzPast",
+    "GX.LeafSinkExtreme.futureSink",
+    "GX.LeafSinkExtreme.pastSink",
+    "GX.LeafSinkExtreme.futureEnd_near",
+    "GX.LeafSinkExtreme.pastEnd_near",
+    "GX.LeafSinkExtreme.futureEnd_of_mem_closure_extremeBTZ",
+    "GX.LeafSinkExtreme.notMem_closure_past_extremeBTZ",
+    "GX.LeafSinkExtreme.pastEnd_of_mem_closure_extremeBTZ",
+    "GX.LeafSinkExtreme.notMem_closure_future_extremeBTZ",
+    "GX.LeafSinkLight.future_sink",
+    "GX.LeafSinkLight.past_sink",
+    "GX.LeafSinkLight.future_both",
+    "GX.LeafSinkLight.past_both",
+    "GX.ApexFlowBox.apex_flowBox",
+    "GX.ApexFlowBox.exists_isFlowBox",
+    "GX.ApexFlowBox.IsFlowBox.pass_beside",
+    "GX.LeafEndsNoTachyon.leaf_ends",
+    "GX.LeafEndsNoTachyon.limitSets",
+    "GX.LeafEndsNoTachyon.photon_types",
+    "GX.LeafEndsNoTachyon.boundary_component",
+    "GX.LeafEndsNoTachyon.futureEnd_of_leaf",
+    "GX.LeafEndsNoTachyon.pastEnd_of_leaf",
+    "GX.LeafEndsNoTachyon.dsEndsAt",
+    "GX.LeafExtended.hasCCC_or_closedExtLeaf",
+    "GX.LeafExtended.ccc_or_closedExtLeaf_of_stable_future",
+    "GX.LeafExtended.ccc_or_closedExtLeaf_of_stable_past",
+    "GX.LeafExtended.closure_extHalfLeaf_meets",
+    "GX.LeafExtended.Parabolic.second_alternative"
+   ],
+   "extra_lean_files_to_append": [
+    "GX/BBS/HSLeafExtended.lean"
+   ],
+   "full_new_extra_lean_files": [
+    "GX/BBS/HSLeafNotTrapped.lean",
+    "GX/BBS/HSLeafEndsRegular.lean",
+    "GX/BBS/HSLeafSink.lean",
+    "GX/BBS/HSLeafSinkExtreme.lean",
+    "GX/BBS/HSLeafSinkLight.lean",
+    "GX/BBS/HSApexFlowBox.lean",
+    "GX/BBS/HSLeafEndsNoTachyon.lean",
+    "GX/BBS/HSLeafExtended.lean"
+   ],
+   "blocked_on": {
+    "old": "the de Sitter regions with a space-like point of degree 2 (a point whose link is based at a point of dS², trivial holonomy included): the half-leaves with such a point in their closure, and the passage of a leaf through it, as at l.2027–2028 (N64 § 2; T-bbs-leaf-trapped-extended, T-bbs-tachyon-cycle-positive, then T-bbs-leaf-ends-general, all planned; the local statement at the point is in GX/BBS/HSApexFlowBox.lean); and that causality excludes the Misner points, which the library has for 𝔢(L) only (hasCCC_of_misner; no target yet). For a region all of whose singular points are BTZ-like the ends of the half-leaves are done (GX/BBS/HSLeafEndsNoTachyon.lean); that the photon component through an end is a circle rests on the cited input CompactOneManifoldInput (DEC-295)",
+    "new": "the de Sitter regions with a space-like point of degree 2 (a point whose link is based at a point of dS², trivial holonomy included): that a half-leaf continued through such points, as at l.2027–2028, converges to an end of the region, and, for positive surfaces, that a leaf closed through a space-like singularity gives a closed causal curve (N64 § 2; T-bbs-tachyon-cycle-positive, then T-bbs-leaf-ends-general, both planned; the local statement at the point is in GX/BBS/HSApexFlowBox.lean, the continued leaves and one point of the closure of a continued half-leaf are in GX/BBS/HSLeafExtended.lean); and that causality excludes the Misner points, which the library has for 𝔢(L) only (hasCCC_of_misner; no target yet). For a region all of whose singular points are BTZ-like the ends of the half-leaves are done (GX/BBS/HSLeafEndsNoTachyon.lean); that the photon component through an end is a circle rests on the cited input CompactOneManifoldInput (DEC-295)"
+   }
+  },
+  "3_kb": [
+   {
+    "title": "Passing beside a space-like point of degree 2: carry « J is a neighbourhood » backwards along the leaf, LeafExtended.mem_nhds_of_extRelOn",
+    "body": "Found by T-bbs-leaf-trapped-extended. To go by a causal curve of the regular part from u to near v when the ε-leaf from u to v crosses points of S₂, do not build a path: take a set J stable under going back along future causal paths (for instance {a | A.FutPathRel a b}) that is a neighbourhood of v. LeafExtended.mem_nhds_of_extRelOn: J is then a neighbourhood of u, punctured if u ∈ S₂. The induction has one step per kind of step (leaf, enter, leave), and no order between nearby leaves is written. For the return point use LeafExtended.exists_flowBox', whose q is continuous on the whole open N. State such results for a set S of points with an ApexFlowBox.IsFlowBox, not for S₂: the past form then follows from isFlowBox_antipodal and extRelOn_antipodal_iff, with no lemma on the links of the antipodal structure."
+   },
+   {
+    "title": "A regular de Sitter point declared singular is in S₂: LeafExtended.declareAt; HasCCC depends on the declared points",
+    "body": "Found by T-bbs-leaf-trapped-extended. declareAt A x is SingularChartStructure.declareSing at {x} through toChart and ofChart. For x ∈ A.regDeSitter its link is GammaLinkCircle.regular p, of type .trivialHolonomy 2 (exists_isApexLink_declareAt), so x ∈ sTwo (mem_sTwo_declareAt) and x has flow boxes (ApexFlowBox.exists_isFlowBox); regDeSitter_declareAt, sTwo_declareAt, isSingularHSSurface_declareAt give the rest. Closed causal curves avoid the singular points (OQ-139 (a)), so declaring a point can destroy one: Parabolic.ann has a closed causal curve (hasCCC_ann), and with one point of it declared singular it has none (not_hasCCC_surf). An example made in this way says nothing of the singularities of the paper, whose links have non-trivial holonomy."
+   },
+   {
+    "title": "No closed causal curve on a quotient whose time function is multi-valued: lift locally, then monotone_of_local (LeafExtended.Parabolic)",
+    "body": "Found by T-bbs-leaf-trapped-extended. not_hasCCC_of_lexTime asks the second function to be monotone over the whole source of each chart, which can fail on a quotient, where the source can be disconnected. Instead lift the causal curve near each parameter to a curve ordered by DSLe (Parabolic.exists_lift), and use monotone_of_local with eq_of_monotone_periodic. Example: Ω = dS² minus one isotropic line, P = parab (1/2). w = t − x is invariant and phi = (t + x)/(1 − y) = −(y + 1)/(t − x) is translated by 1. By Dom.step, along the causal order w does not decrease, and where it is constant the points are equal if w ≠ 0 and ordered by phi if w = 0. So a closed causal curve of Ω/⟨P⟩ lies in the closed leaf w = 0; with one point of that leaf declared singular there is none, the fractional part of phi being a time function on the rest."
+   }
+  ],
+  "4_strict_docstrings": {
+   "needed": "None: every sentence remains true of its file. The three replacements of the REPORT are correct and optional; the first two help the reader most.",
+   "optional": [
+    {
+     "file": "lean-gx/GX/BBS/HSApexFlowBox.lean",
+     "old": "no extended leaf\n  relation is defined, and no statement is made about a leaf continued through `x`.",
+     "new": "no extended leaf\n  relation is defined, and no statement is made about a leaf continued through `x` (both are in\n  `GX.BBS.HSLeafExtended`).",
+     "where": "SCOPE (a)",
+     "needed": false
+    },
+    {
+     "file": "lean-gx/GX/BBS/HSLeafNotTrapped.lean",
+     "old": "degree `2`, through which the paper continues the leaf (which half-leaves end there:\n  `GX.ApexFlowBox.apex_flowBox`).",
+     "new": "degree `2`, through which the paper continues the leaf (which half-leaves end there:\n  `GX.ApexFlowBox.apex_flowBox`; the theorem for the continued leaves:\n  `GX.LeafExtended.hasCCC_or_closedExtLeaf`).",
+     "where": "SCOPE (b)",
+     "needed": false
+    },
+    {
+     "file": "lean-gx/GX/BBS/HSLeafEndsRegular.lean",
+     "old": "`GX.ApexFlowBox.apex_flowBox`), and the assembly for a region with such a point.",
+     "new": "`GX.ApexFlowBox.apex_flowBox`; a step for the continued leaves is\n  `GX.LeafExtended.closure_extHalfLeaf_meets`), and the assembly for a region with such a point.",
+     "where": "SCOPE (a)",
+     "needed": false
+    }
+   ]
+  },
+  "5_roadmap": {
+   "T-bbs-tachyon-cycle-positive": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "To be sized after the two targets it depends on: the holonomy of a cycle is not in the library.",
+     "new": "To be sized after the two targets it depends on: the holonomy of a cycle is not in the library. Since T-bbs-leaf-trapped-extended (2026-12-23; GX/BBS/HSLeafExtended.lean): the closed extended leaf is to be stated with its point, « a regular y and x ∈ S₂ with ExtRel A ε y x and ExtRel A ε x y, and a link of x with non-trivial holonomy »; HasClosedExtLeafIn gives some x ∈ S₂, not that one. To use: exists_flowBox' (the flow box at y, its function q continuous on the whole neighbourhood) and mem_nhds_of_extRelOn (passing beside the points of S₂); the step key inside core_future, a return strictly before the origin on the transversal gives a closed causal curve, is to be extracted. The hypothesis on the holonomy cannot be dropped: Parabolic.surf has a closed extended leaf, is positive of record (isPositiveGlue_surf) and has no closed causal curve (second_alternative); its only point of S₂ has trivial holonomy, and it is not compact. Left: the return map on the two sides of y, its multipliers μ₋ and μ₊, and μ₊ < μ₋ from the sign."
+    }
+   ],
+   "T-bbs-lclosed-tachyon-cycle": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "Split after T-bbs-apex-flow-box.",
+     "new": "Split after T-bbs-apex-flow-box. Since T-bbs-leaf-trapped-extended (2026-12-23; GX/BBS/HSLeafExtended.lean): « closed extended leaf » is HasClosedExtLeafIn A ε T. Parabolic.second_alternative is not this target: its surface is not compact, and its point of S₂ is a regular point declared singular, without which the leaf is a closed causal curve (hasCCC_ann). For the absence of closed causal curve on a quotient, its method can be used (exists_lift, then monotone_of_local and eq_of_monotone_periodic). Left: all of the target, that is, the closed surface with a space-like singularity of non-trivial holonomy, no closed causal curve on it, and the leaves that spiral."
+    }
+   ],
+   "T-bbs-leaf-ends-general": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "In the convention of record the hypothesis on closed extended leaves is dropped (T-bbs-tachyon-cycle-positive).",
+     "new": "The points of T ∩ A.sing outside S₂ are assumed BTZ-like (no Misner point). In the convention of record the hypothesis on closed extended leaves is needed only for those all of whose points of S₂ have trivial holonomy (T-bbs-tachyon-cycle-positive)."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "The statement of record needs the ruling proposed in N64 § 6 (b).",
+     "new": "Since T-bbs-leaf-trapped-extended (2026-12-23; GX/BBS/HSLeafExtended.lean): « no closed extended leaf in T » is ¬ HasClosedExtLeafIn A ε T, for the ε considered, and closure_extHalfLeaf_meets gives, for p ∈ T regular, a photon or a singular point outside S₂ in the closure of the extended future half-leaf of p, and one in that of the past one. With a sink there (T-bbs-leaf-ends-no-tachyon), some regular w with p ⇝ w has a future half-leaf that converges. Left: the point found is not of the wrong sign (notMem_closure_past_of_sink and its dual are for IsoFutLeafRel, not for ExtRel); the points of S₂ met by the extended half-leaf are finitely many and in order, none twice (a point of S₂ met twice gives HasClosedExtLeafIn); the Misner points, excluded by hypothesis, since that one gives a closed causal curve is in the library for 𝔢(L) only. In the convention of record the hypothesis on closed extended leaves does not disappear: T-bbs-tachyon-cycle-positive says nothing of a closed extended leaf all of whose points of S₂ have trivial holonomy, and one exists on a positive non-compact surface without closed causal curve (Parabolic.second_alternative, isPositiveGlue_surf). No ruling is needed to state and prove the two versions, with their hypotheses written out and the row partial and unmarked. The ruling of N64 § 6 (b) is needed to say which of them is bbscor:Lclosed, and so before any mark."
+    }
+   ]
+  },
+  "6_ruling_for_leaf_ends_general": "No ruling is needed to state the target: both notions are defined, both versions carry their hypotheses, and the row stays partial and unmarked. A ruling is needed to call one of them bbscor:Lclosed. This audit decides nothing on that."
+ }
+}

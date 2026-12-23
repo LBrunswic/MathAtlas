@@ -75,7 +75,8 @@ curve.
   extends the foliations to the space-like singularities, of degree `2` (l.2027–2028). A leaf through
   such a point is not treated: the singular point that the corollary finds may be a space-like one of
   degree `2`, through which the paper continues the leaf (which half-leaves end there:
-  `GX.ApexFlowBox.apex_flowBox`).
+  `GX.ApexFlowBox.apex_flowBox`; the theorem for the continued leaves:
+  `GX.LeafExtended.hasCCC_or_closedExtLeaf`).
 * **(c) The CCC.** It is a CCC of `A` (`GX.SingularHSStructure.HasCCC`), hence lies in `A.regDeSitter`
   (`mem_regDeSitter_of_isClosedCausalCurve`). It may use arcs of both foliations; it is not claimed to
   be a leaf, nor to lie in `K`, only in a given neighbourhood of `K`.

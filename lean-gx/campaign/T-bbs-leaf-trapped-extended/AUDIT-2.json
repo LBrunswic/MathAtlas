@@ -1,0 +1,119 @@
+{
+ "target": "T-bbs-leaf-trapped-extended",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "further_round_needed": false,
+ "further_round_note": "Not needed if the pairs below are applied verbatim and the scaffold file then has the sha256 given: that text was typechecked here, and the one new statement is the one that finding 1 asks for. Any other wording needs a round.",
+ "sha256": {
+  "HSLeafExtended.lean": "35fecc236e53798dd826ccc64dbc5cdc38f64189873b8f1e82448949725cd954",
+  "REPORT.json": "7f0a00e82376ee1bc211c5ccd086ab7ca62d4cfd684263d32645f3b0dd863a40",
+  "HSLeafExtended.lean after lean_edits (scaffold)": "51338477581d3f6d207007001bd30bb087bd25aa85b75d6f40ad87ffab0fbaed",
+  "HSLeafExtended.lean after lean_edits, GXScaffold -> GX, `open GX` dropped": "b30ab0d9a25b3f3fd76028b5389a57c046c0f526b7a3547c1c674d42cc229076"
+ },
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "taskset -c 0-11 lake env lean -DwarningAsError=true on the file, its GX copy, and both after lean_edits: exit 0, no output. #print axioms on the four theorems of round 1, the new one, hasCCC_or_closedExtLeaf, closure_extHalfLeaf_meets and second_alternative: propext, Classical.choice, Quot.sound. No lake build: the import lines of GX.lean and the edited strict files were not compiled."
+ },
+ "new_theorems": {
+  "exists_isApexLink_declareAt": "True to its docstring; the only hypothesis is x regular de Sitter ([T1Space M] for declareAt).",
+  "not_compactSpace_ann": "True to its docstring. The space of surf is the same Ann.",
+  "isPositiveGlue_surf": "IsPositiveGlue, some link at p̄: the convention of record.",
+  "hasCCC_ann": "States ann.HasCCC only; its docstring says more (finding 1)."
+ },
+ "report_json": "True, and it discloses finding 1 itself. What the instance shows and does not show is said exactly. Its three kb proposals are the texts of round 1.",
+ "integration": {
+  "row_Lclosed": "Read as a whole: notes, decls, extra_lean_files and blocked_on are those of round 1. No older sentence misleads. One name to change (finding 1).",
+  "docstrings": "The three pointers are the only changes to the three strict files, and are true once the module is graduated. One line is too long (finding 2).",
+  "kb": "Entries 1083, 1084, 1085 and their INDEX lines are the texts of round 1; ids free in the hub, titles equal. Clean.",
+  "roadmap": "The sentences of the three consumers and the title of T-bbs-leaf-ends-general are those of round 1. One name to change (finding 1).",
+  "GX_lean": "import GX.BBS.HSLeafExtended is present, once. The import of AdSTachyonSpace beside it belongs to T-bbs-ads-tachyon-space and needs that module.",
+  "names": "Every declaration cited in these texts for this module exists after the renaming; the older ones checked exist too. monotone_of_local and eq_of_monotone_periodic are cited by short name, as they are used in the file.",
+  "registers": "The dry-run copy of registers/DECISIONS.md is older than the hub's: its OQ-184 row has the text from before the correction of 2026-12-23 (finding 3)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "HSLeafExtended.lean:1729-1730, SCOPE (d); note of bbscor:Lclosed; evidence of T-bbs-lclosed-tachyon-cycle",
+   "what": "« the closed leaf is a closed causal curve » is cited from hasCCC_ann, which states only that there is one. This was my text of round 1.",
+   "fix": "lean_edits (exists_ccc_range_eq_closedLeaf, from which hasCCC_ann follows), integration_edits, report_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "dry15 HSLeafEndsRegular.lean:81",
+   "what": "The inserted pointer leaves a line of 116 characters in running text.",
+   "fix": "integration_edits: the paragraph reflowed, no word changed."
+  },
+  {
+   "severity": "minor",
+   "where": "dry15 registers/DECISIONS.md, OQ-184",
+   "what": "Not a text of this target, but copying the file over the hub's would undo another loop's correction of OQ-184.",
+   "fix": "Do not copy registers/DECISIONS.md from dry15; make any row edit in the hub's present file."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "/-- **Before `x₀` is declared singular, the closed leaf is a closed causal curve** of `Ω/⟨P⟩`. -/\ntheorem hasCCC_ann : ann.HasCCC := by\n  refine ⟨fun t => proj (pt t), ⟨continuous_proj.comp continuous_pt, fun s => ?_⟩, fun s => ?_,\n    0, 1 / 2, fun h => proj_pt_ne half_mem h.symm⟩\n",
+   "new": "/-- **Before `x₀` is declared singular, the closed leaf is a closed causal curve** of `Ω/⟨P⟩`: one whose\nimage is `closedLeaf`. -/\ntheorem exists_ccc_range_eq_closedLeaf :\n    ∃ γ : ℝ → Ann, ann.IsClosedCausalCurve γ ∧ range γ = closedLeaf := by\n  refine ⟨fun t => proj (pt t), ⟨⟨continuous_proj.comp continuous_pt, fun s => ?_⟩, fun s => ?_,\n    0, 1 / 2, fun h => proj_pt_ne half_mem h.symm⟩, Subset.antisymm (range_subset_iff.2 fun t =>\n      ⟨Int.fract t, ⟨Int.fract_nonneg t, (Int.fract_lt_one t).le⟩,\n        proj_pt_eq_iff.2 ⟨⌊t⌋, (Int.fract_add_floor t).symm⟩⟩) (image_subset_range _ _)⟩\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "  · exact (proj_pt_eq_iff.2 ⟨1, by norm_num⟩).symm\n\ntheorem dsHat_leaf_neg",
+   "new": "  · exact (proj_pt_eq_iff.2 ⟨1, by norm_num⟩).symm\n\n/-- Before `x₀` is declared singular, the surface has a closed causal curve. -/\ntheorem hasCCC_ann : ann.HasCCC :=\n  exists_ccc_range_eq_closedLeaf.imp fun _ h => h.1\n\ntheorem dsHat_leaf_neg"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "`Parabolic.isPositiveGlue_surf` and `Parabolic.hasCCC_ann`.\n",
+   "new": "`Parabolic.isPositiveGlue_surf` and\n  `Parabolic.exists_ccc_range_eq_closedLeaf`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSLeafExtended.lean",
+   "old": "  leaf is a closed causal curve (`Parabolic.hasCCC_ann`). In the sense of the paper `x₀` is a regular point\n  and the surface is not causal. So the instance says nothing on `bbscor:Lclosed`, nor on what « CCC » means\n  at l.2044. `first_alternative` is the compact leaf of\n",
+   "new": "  leaf is a closed causal curve (`Parabolic.exists_ccc_range_eq_closedLeaf`). In the sense of the paper\n  `x₀` is a regular point and the surface is not causal. So the instance says nothing on `bbscor:Lclosed`,\n  nor on what « CCC » means at l.2044. `first_alternative` is the compact leaf of\n"
+  }
+ ],
+ "integration_edits": [
+  {
+   "file": "papers/bbs/certificate/curation.toml",
+   "old": "the leaf is a closed causal curve before that (hasCCC_ann)",
+   "new": "the leaf is a closed causal curve before that (exists_ccc_range_eq_closedLeaf)"
+  },
+  {
+   "file": "roadmap/roadmap.toml",
+   "old": "a regular point declared singular, without which the leaf is a closed causal curve (hasCCC_ann)",
+   "new": "a regular point declared singular; before that the leaf is a closed causal curve (exists_ccc_range_eq_closedLeaf)"
+  },
+  {
+   "file": "lean-gx/GX/BBS/HSLeafEndsRegular.lean",
+   "old": "  `GX.LeafExtended.closure_extHalfLeaf_meets`), and the assembly for a region with such a point. For a region all of\n  whose singular points are BTZ-like the assembly, that is, that each half-leaf does end at one of the\n  points above, is `GX.LeafEndsNoTachyon.leaf_ends`. The circle of (d) is\n",
+   "new": "  `GX.LeafExtended.closure_extHalfLeaf_meets`), and the assembly for a region with such a point. For a\n  region all of whose singular points are BTZ-like the assembly, that is, that each half-leaf does end at\n  one of the points above, is `GX.LeafEndsNoTachyon.leaf_ends`. The circle of (d) is\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-leaf-trapped-extended/REPORT.json",
+   "old": "(Parabolic.hasCCC_ann; the curve of its proof is the closed leaf)",
+   "new": "whose image is the closed leaf (Parabolic.exists_ccc_range_eq_closedLeaf)"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-leaf-trapped-extended/REPORT.json",
+   "old": "    \"GXScaffold.LeafExtended.Parabolic.hasCCC_ann\",\n",
+   "new": "    \"GXScaffold.LeafExtended.Parabolic.exists_ccc_range_eq_closedLeaf\",\n    \"GXScaffold.LeafExtended.Parabolic.hasCCC_ann\",\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-leaf-trapped-extended/REPORT.json",
+   "old": " Remark left to the auditor: hasCCC_ann states only ann.HasCCC, while its docstring, SCOPE (d) and the kb/curation texts say that the closed leaf is the closed causal curve; this is true (it is the curve of the proof) but not in the statement.",
+   "new": " Audit round 2 (minor): exists_ccc_range_eq_closedLeaf states that the closed leaf is the image of a closed causal curve of ann; hasCCC_ann follows from it."
+  }
+ ]
+}

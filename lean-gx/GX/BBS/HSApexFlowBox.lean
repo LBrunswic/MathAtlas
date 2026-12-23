@@ -74,7 +74,8 @@ convergent half-leaf is in `W` after some point, and there its coordinates are m
   `IsoFutLeafRel`, `IsoFutArcIn`, `FutureEnd`, `PastEnd` are about curves in `A.regDeSitter`, and a leaf
   stops at `x`. The paper continues it through `x` (l.2027–2028). Here the continued foliations appear only
   as the plaques `{b = const}` and `{a = const}` of `h`, those through `x` included; no extended leaf
-  relation is defined, and no statement is made about a leaf continued through `x`.
+  relation is defined, and no statement is made about a leaf continued through `x` (both are in
+  `GX.BBS.HSLeafExtended`).
 * **(b) « but not differentially »** (l.2028) is not treated.
 * **(c) Outside `W`.** (c′) is about chains of arcs inside `W`. Two points of `W` can a priori be on one
   leaf by a path that leaves `W`; nothing is said about that, in particular not for `(a, 0)` and
