@@ -1,0 +1,132 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-regular-flow-charts",
+ "files": [
+  "scaffold/LorentzScaffold/RegularFlowCharts.lean",
+  "scaffold/LorentzScaffold/RegularFlowCharts/Pull.lean",
+  "scaffold/LorentzScaffold/RegularFlowCharts/Restrict.lean",
+  "scaffold/LorentzScaffold/RegularFlowCharts/Cover.lean",
+  "scaffold/LorentzScaffold/RegularFlowCharts/Assembly.lean",
+  "scaffold/LorentzScaffold/RegularFlowCharts/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-lor-regular-flow-charts/Probe.lean",
+  "campaign/T-lor-regular-flow-charts/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (18 declarations, probe.log). The files compile with -DwarningAsError=true; `import Lorentz` with them elaborates.",
+ "labels": [],
+ "rows_served": "none by itself: a step of the proof of schwthm:Inex (Theorem 4.11)",
+ "argument_by_hand": {
+  "notation": "w = γ(-μ); D = the points (s, y) of ψ̃'s image such that ψ̃⁻¹(s', y) ∈ ι(M) for all s' ≤ s.",
+  "D_open": "[-ε side, b] is in the slab, which is in ι(M); [b, s] is compact and ι(M) is open: a tube. No connected component. D is connected (the slab is), so ∂/∂x₀ has one time direction on it. It is the future one: the line through a point q ≫ w starts at a point ≪ w (property 3), and M is chronological.",
+  "ends": "A line has no future end in M: such an end would be sent by ι to the first point of the line outside ι(M), which is in M̃ (property 4). It has no past end in N: near its beginning it is in the slab, so in I⁻(w), which N does not meet.",
+  "restriction": "N causally convex: the times spent in N are an interval J_y. An end of J_y inside the line is a point outside N. So the restriction to N over an open base B whose lines all meet N is a flow line chart.",
+  "B_l": "The space part of ψ̃ is injective and open on Σ̂ (a line meets it at most once; implicit function). Around each point of Σ̂ on a line over the closed ball of radius ρ take, in the chart of Σ̂, a small ball: its trace on Σ is convex and the map is Lipschitz there, so the image has a finite diameter for its curves. Finitely many cover, since the closed ball of ℝ^d is compact.",
+  "cover": "The line of a point p of N over P₀ meets Σ̂ (it starts in I⁻(w)), and the point is in N because Σ ⊆ Σ̂ is a Cauchy hypersurface of N.",
+  "translates": "A regular flow chart composed with an isometry of N keeps its image, so B and diam_e(B)."
+ },
+ "steps": [
+  [
+   "the chart ψ_{ρ+δ}, :1922-1937",
+   "Lorentz.IsBoundaryChart.exists_isVerticalChart",
+   "for any extension map ι, smooth, isometric, injective. The interval is that of the print up to its end point; D is open (isOpen_lowerSet), not shown to be a connected component"
+  ],
+  [
+   "the curves σ_x meet {r = r₁} exactly once, :1937",
+   "Lorentz.TimeOrientation.IsMetOnce.exists_mem_of_lt, Lorentz.Metric.IsVerticalChart.injOn_spacePart",
+   "at least once; at most once"
+  ],
+  [
+   "f and ω smooth, :1937",
+   "not stated; replaced by injOn_spacePart and isOpen_image_spacePart",
+   "the graph over the whole ball is not needed"
+  ],
+  [
+   "the charts φ_l, :1939-1965",
+   "Lorentz.exists_pathDiam_image_lt_top",
+   "no manifold with boundary; the hypothesis is that Σ is, in each preferred chart of Σ̂, the trace of a convex set"
+  ],
+  [
+   "U_l → D_l is a regular flow chart, :1967-1974",
+   "Lorentz.Metric.IsVerticalChart.exists_isFlowLineChart, exists_regular_cover",
+   "J_x is the set of all times in N, an interval; B_l and diam_e(B_l) < ∞ as in Definition 5.2 (curves in B_l)"
+  ],
+  [
+   "Step 3.1, :1977-1984",
+   "last conclusion of exists_regular_cover",
+   ""
+  ],
+  [
+   "composition with R_k⁻¹, :1987-1990",
+   "Lorentz.IsPullChart.isFlowLineChart, Metric.IsRegularFlowChart.exists_comp, exists_regular_translates",
+   "same B, so same coordinate diameter"
+  ],
+  [
+   "finitely many rotations, :1987",
+   "Lorentz.exists_finset_forall_mem",
+   "on any compact space"
+  ],
+  [
+   "the whole step, :1922-1991",
+   "Lorentz.spacelikeDiam_lt_top_of_boundaryChart",
+   "conclusion: a finite cover by regular flow charts and diam_s(N) < ∞, by Theorem 5.3"
+  ]
+ ],
+ "assembly_of_step_3": {
+  "one_application": "spacelikeDiam_lt_top_of_boundaryChart with M = M_int, τ = intTime d m, N = R.region, σ = radLevel at R.r₁, σN = R.isProfile_const.surface, w = γ(-μ), ε as in Step 1, b = -(19/20) ε, P = ball 0 (ρ+δ), P₀ = closedBall 0 ρ. Its conclusion diam_s(N) < ⊤ contradicts StepData.spacelikeDiam_region. Not checked in Lean: it is the next target's.",
+  "from_step_1": [
+   "ι : contMDiff, isometric (IsCkExtension.isIsometricMap), injective (isEmbedding); M̃ Hausdorff (setting.t2)",
+   "hψ : IsBoundaryChart: smoothness of ψ̃ and its inverse, the image ]-ε,ε[ × B_{ρ+δ}, property 1, and the slab in ι(M_int), a consequence of property 3",
+   "h3: property 3 (:1568), as ∃ p ≪ w with ι p = ψ̃⁻¹(x)",
+   "h4: property 4 (:1569), as: every line has a point outside ι(M_int)",
+   "h25: property 2 (:1567), and the fifth property: for p ∈ I⁺(w), ψ̃⁻¹(s', x) ∈ ι(M_int) for all s' ≤ s, (s,x) = ψ̃(ι p). Properties 1-4 as stated do not give it; (PastPreserving) does",
+   "The structure StepOneChart being written in scaffold/LorentzScaffold/InteriorChart/Theorem.lean has all of this: contMDiffOn, contMDiffOn_symm, mem_target, bounds, slab, leaves, and future + below for h25. Read on disk, not built against"
+  ],
+  "from_step_2": [
+   "ConnectedSpace N: StepData.connectedSpace_region",
+   "hN: StepData.causallyConvexIn_region",
+   "hσN: StepData.isProfile_const.isCauchyHypersurface_surface; hsub: rfl on the values",
+   "hAw, first half: the last clause of sbierski_theorem_4_11_step_2 with y = γ(-μ), x = γ(-μ/2): the part of N over B_κ(ω₀) is in I⁺(w)"
+  ],
+  "from_the_schwarzschild_files": [
+   "hσ: int_isCauchyHypersurface at r₁",
+   "hchron: TimeOrientation.not_lt_self_of_isCausal with intTime_globallyHyperbolic",
+   "hA, hAiso: restrictMap of intIso m 1 0 A_k; contMDiff_restrictMap, isIsometricMap_restrictMap with contMDiff_intIso, intIso_isIsometricMap; it keeps N by StepData.mem_region_iff_of_angle"
+  ],
+  "left_to_write": [
+   "hconv: chartAt of ℝ × S^{d-1} is a product, and radLevel (t, θ) ∈ N iff |t - t₀| < λ (mem_region_iff at the constant profile); C = ]t₀-λ, t₀+λ[ × whole space",
+   "hNw: r decreases along ≪: p ∈ N, p ≪ w would give r(p) > r(w), but a rotation of p is ≫ w and has the same r",
+   "hσw: a point (t₀, r₁, ω₀) of Σ is in N over B_κ(ω₀), so ≫ w",
+   "hAw, second half: exists_finset_forall_mem on S^{d-1} with exists_rotation_sph; the index type is a finite set of rotations",
+   "hAbij: the restriction of intIso is a bijection of N (its inverse keeps N too)",
+   "d+1 = dim: finrank_model; 1 ≤ d from 3 ≤ d"
+  ]
+ },
+ "open_questions": "OQ-114: the hypotheses hσ and hσN and the diameter diam_s are for Definition 2.12. An embedded hypersurface that is a Cauchy surface for ETT satisfies Definition 2.12 (isCauchyHypersurface_of_isCauchySurface), so the hypotheses can be given in either notion and the bound holds for ETT's surfaces too.",
+ "findings": [
+  "None new. That the vertical line below a point of I^+(gamma(-mu)) stays in iota(M_int) (:1933, :1982) is recorded in campaign/T-loc-schw-interior-infinite-diameter/AUDIT-1.json; here it is the hypothesis h25."
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.HalfSpaceInstance.spacelikeDiam_cone_lt_top",
+   "says": "all hypotheses of spacelikeDiam_lt_top_of_boundaryChart hold for M = {t < 1} in Minkowski space of dimension d+1 ≥ 2, ψ̃ the coordinates on ]-6,6[ × B_3, w = (-1,0), N = {‖x‖ + |t| < 1}, Σ̂ = {t = 0}, one isometry (the identity). The use of several isometries has no separate instance."
+  }
+ ],
+ "not_proved": [
+  "that D_{ρ+δ} is a connected component of ψ̃(ι(M) ∩ Ũ)",
+  "the smooth function f over the whole ball (:1937), the compactness of the closure of Σ: not needed",
+  "that Steps 1 and 2 satisfy the hypotheses, so Theorem 4.11 itself"
+ ],
+ "consumers": {
+  "T-loc-schw-interior-spacelike-diameter": "assembly_of_step_3 above."
+ },
+ "kb_proposals": [
+  "Step 3 of 1507.00601 Thm 4.11 for any spacetime: spacelikeDiam_lt_top_of_boundaryChart. A chart with timelike lines at a boundary point, a causally convex N and finitely many isometries give diam_s(N) < ∞.",
+  "A finite coordinate diameter for a piece of a hypersurface up to its boundary needs no manifold with boundary: in the chart of the larger hypersurface the piece is the trace of a convex set, and a ball ∩ a convex set is convex (exists_pathDiam_image_lt_top).",
+  "The set reached by the vertical lines from the bottom slab of a chart before they leave ι(M) is open by a tube argument (IsBoundaryChart.isOpen_lowerSet); its identification with a connected component is not needed.",
+  "`have h : <unfolded statement> := lemma.1 hp` can time out for spacetimes that are open subsets (Opens of ℝ × F); write `have h := lemma.1 hp` and then `change … at h`."
+ ],
+ "notes": "No label, no mark. Files move together, in the order Pull, Restrict, Cover, Assembly, Examples. Lorentz.Metric.isIsometricMap_id, IsEmbeddedHypersurface.codRestrict and comp_val (Examples) are general and could move to their own files."
+}

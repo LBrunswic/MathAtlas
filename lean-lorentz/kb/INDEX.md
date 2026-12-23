@@ -82,3 +82,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0074](entries/0074-the-maximal-schwarzschild-spacetime.md) | pattern | The maximal Schwarzschild spacetime: its regions, its isometries, and the ends of its timelike curves |
 | [0075](entries/0075-from-an-extension-to-a-region-of-the-spacetime.md) | pattern | From an extension of a spacetime to one of a region: composition, the end of a curve, the direction of time |
 | [0076](entries/0076-a-spacetime-inside-a-chart-of-its-extension.md) | pattern | A spacetime inside a chart of its extension: time orientations, pasts that stay inside, and a set-up to be refuted |
+| [0077](entries/0077-regular-flow-charts.md) | pattern | Regular flow charts from a chart of an extension: pull-backs, causally convex sets, finite covers, finite coordinate diameters |
