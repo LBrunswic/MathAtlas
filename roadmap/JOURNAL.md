@@ -2727,3 +2727,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 361704a2 (DEC-316) e7d71595 46fc95f8 5adb8dd1, ledgers cd7e63f8
 - wall time: 00:17–00:52; agents in parallel: 3
 - next: `wave --owner closer`: both-assembly, ads-btz-space; then plan
+
+## 2026-12-23 01:18 · wave of 2 · T-bbs-pospos-both-assembly, T-bbs-ads-btz-space; atlas overlay
+- T-bbs-pospos-both-assembly: closed (bbsrem:pospos stays partial); audit minor (round 1), fixed by the closer, connectedness added. One completed S̄₂ carries every fact the counterexample to bbsprop:hyphyp uses.
+- T-bbs-ads-btz-space: closed (bbsrem:open_domain_intersection_future stays partial); audit minor (round 1), fixed. ℬ ≅ S² × ℝ.
+- T-bbs-hcausal-sphere: done, answered by the two pillow targets.
+- OQ-179 (the author's, no proof waits): the sign of positivity at light-like singularities. It decides whether S̄₂ shows positivity necessary, or bbsprop:hyphyp false as printed.
+- T-atlas-overlay-refresh (standing, stays ready), by the master: lean-gx at e2b022ad (bbs 42 → 106 edges) and lean-benzecri; the page was built, its headless check was not run.
+- For the plan, from the audit, what T-bbs-pospos-counterexample still needs: H̄ (DEC-314 (b)) and H̄ = H on S̄₂; Circle × ℝ is not homeomorphic to ℝ² (new to the library); the restatement through IsBTZLikeAt and IsExtremeBTZLikeAt; the statement of record.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, hub: all green (make rc 0)
+- commits: 4bf22a3c (OQ-179) 54bec7c9 e2b022ad, ledgers 14bc359d
+- wall time: 00:54–01:18; agents in parallel: 2
+- next: plan (BBS, fifty-fifth): no closer target is ready
