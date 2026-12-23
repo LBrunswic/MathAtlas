@@ -34,6 +34,7 @@ import Lorentz.QuasilinearEquation
 import Lorentz.BornInfeld
 import Lorentz.AchronalOverlap
 import Lorentz.WaveUniqueness
+import Lorentz.HyperbolicSystem
 import Lorentz.QuasilinearSlice
 import Lorentz.SubluminalUniqueness
 import Lorentz.QuasilinearLocal

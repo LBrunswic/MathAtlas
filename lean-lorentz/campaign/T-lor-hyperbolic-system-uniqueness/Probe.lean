@@ -1,0 +1,31 @@
+import Lorentz.HyperbolicSystem
+open SymmetricHyperbolic
+#check @eventuallyEq_zero_of_norm_le
+#check @eventuallyEq_of_linear
+#check @exists_nhds_forall_eqOn_of_linear
+#check @exists_nhds_forall_eq_zero_transport
+#check @exists_nhds_forall_eq_zero_maxwell
+#print axioms SymmetricHyperbolic.traceL_fderiv_current
+#print axioms SymmetricHyperbolic.eq_zero_of_lt
+#print axioms SymmetricHyperbolic.contDiffOn_one_indicator_pos
+#print axioms SymmetricHyperbolic.fderiv_eq_zero_of_level
+#print axioms SymmetricHyperbolic.exists_nhds_forall_eq_zero
+#print axioms SymmetricHyperbolic.eventuallyEq_zero
+#print axioms SymmetricHyperbolic.SymmHypAt.prod
+#print axioms SymmetricHyperbolic.exists_nhds_forall_eq_zero_prod
+#print axioms SymmetricHyperbolic.symmHypAt_systemForm
+#print axioms SymmetricHyperbolic.exists_nhds_forall_eq_zero_of_symmetrizer
+#print axioms SymmetricHyperbolic.eventuallyEq_zero_of_symmetrizer
+#print axioms SymmetricHyperbolic.exists_nhds_forall_eqOn_of_linear
+#print axioms SymmetricHyperbolic.eventuallyEq_zero_of_norm_le
+#print axioms SymmetricHyperbolic.eventuallyEq_of_linear
+#print axioms SymmetricHyperbolic.exists_nhds_forall_eq_zero_transport
+#print axioms SymmetricHyperbolic.eventuallyEq_zero_transport
+#print axioms SymmetricHyperbolic.exists_nhds_forall_eq_zero_maxwell
+#print axioms SymmetricHyperbolic.eventuallyEq_zero_maxwell
+#print axioms SymmetricHyperbolic.maxwell_eventuallyEq
+#print axioms SymmetricHyperbolic.characteristic_smul
+#print axioms SymmetricHyperbolic.not_uniqueness_of_semidefinite
+#print axioms SymmetricHyperbolic.not_uniqueness_of_characteristic_transport
+#print axioms SymmetricHyperbolic.transport_eventuallyEq_zero
+#print axioms SymmetricHyperbolic.wave_firstOrder_eventuallyEq

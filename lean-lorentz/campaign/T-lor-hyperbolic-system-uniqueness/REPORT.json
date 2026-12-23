@@ -1,0 +1,157 @@
+{
+ "target": "T-lor-hyperbolic-system-uniqueness",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/HyperbolicSystem.lean",
+  "scaffold/LorentzScaffold/HyperbolicSystem/Energy.lean",
+  "scaffold/LorentzScaffold/HyperbolicSystem/Local.lean",
+  "scaffold/LorentzScaffold/HyperbolicSystem/System.lean",
+  "scaffold/LorentzScaffold/HyperbolicSystem/Maxwell.lean",
+  "scaffold/LorentzScaffold/HyperbolicSystem/Examples.lean",
+  "campaign/T-lor-hyperbolic-system-uniqueness/Probe.lean",
+  "campaign/T-lor-hyperbolic-system-uniqueness/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock lake build LorentzScaffold.HyperbolicSystem; every file also passes lake env lean -DwarningAsError=true",
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound for the 24 declarations of Probe.lean (probe.log)",
+ "labels": [],
+ "items": [
+  {
+   "item": "the theorem of the title, inequality form",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.eventuallyEq_zero_of_norm_le"
+   ],
+   "statement": "V real normed space of finite dimension, E inner product space of finite dimension, i in a finite type; X i C^1 vector fields near x0, A i C^1 fields of symmetric endomorphisms of E near x0; phi C^1 near x0, phi(x0)=0; for w != 0, 0 < sum_i dphi(X i)<A i w, w> at x0; U C^1 near x0 with |sum_i A i (d_{X i} U)| <= C|U| near x0 and U=0 on {phi=0} near x0. Then U=0 near x0, on both sides.",
+   "hypotheses": [
+    {
+     "paper": "coefficients A^i in a basis of V",
+     "here": "weakened",
+     "note": "any finite family of C^1 vector fields X i; a basis is the constant case"
+    },
+    {
+     "paper": "W a finite-dimensional inner product space",
+     "here": "carried",
+     "note": "any normed space with the uniform positivity in the energy form exists_nhds_forall_eq_zero"
+    }
+   ]
+  },
+  {
+   "item": "linear equation form",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.eventuallyEq_of_linear",
+    "SymmetricHyperbolic.exists_nhds_forall_eqOn_of_linear"
+   ],
+   "statement": "Two C^1 solutions of sum_i A i d_{X i} U + B U = f equal on {phi=0} are equal near x0. First: B continuous at x0. Second: with a symmetrizer, B bounded near x0, no hypothesis on f, and one neighbourhood N for all pairs of solutions on a given O."
+  },
+  {
+   "item": "one neighbourhood for all solutions; energy form",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.exists_nhds_forall_eq_zero",
+    "SymmetricHyperbolic.eventuallyEq_zero"
+   ],
+   "statement": "The principal part is given by A : V -> W ->L W ->L V, p(A x w w') = <A(p)w,w'>. For every neighbourhood O of x0 there is a neighbourhood N of x0, independent of U and of C, on which every U that is C^1 on O with the inequality and the data on O vanishes. W is any real normed space."
+  },
+  {
+   "item": "symmetrizer",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.exists_nhds_forall_eq_zero_of_symmetrizer",
+    "SymmetricHyperbolic.eventuallyEq_zero_of_symmetrizer"
+   ],
+   "statement": "The same for sum_i S i d_{X i} U on a normed W of finite dimension, with a field h of bilinear forms: h continuous at x0, h(S i ., .) C^1, sum_i p(X i) h(S i ., .) symmetric near x0 for every p, positive definite at x0 for p = dphi."
+  },
+  {
+   "item": "coupled transport and hyperbolic equations",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.exists_nhds_forall_eq_zero_transport",
+    "SymmetricHyperbolic.eventuallyEq_zero_transport",
+    "SymmetricHyperbolic.prodForm",
+    "SymmetricHyperbolic.SymmHypAt.prod",
+    "SymmetricHyperbolic.exists_nhds_forall_eq_zero_prod"
+   ],
+   "statement": "v : V -> W1, r : V -> W2, normed spaces of finite dimension; |d_Y v| <= C(|v|+|r|), dphi(Y)>0 at x0; |sum_i S i d_{X i} r| <= C(|v|+|r|) with a symmetrizer; v=0, r=0 on {phi=0}. Then v=0 and r=0 near x0. General block-diagonal form for two blocks, iterable.",
+   "shape": "(1) W1, W2 are normed, not inner product spaces: End V and products have no inner product instance, and the theorem supplies one for the transport block. (2) The symmetrizer h depends on x: the reduced vacuum system is symmetric for a form built from H_y. (3) The principal part is written with vector fields X i, since the reduced system differentiates along the frame E e_i. (4) One Y for the whole transport block, since E and omega are both transported by d_t."
+  },
+  {
+   "item": "instance: Maxwell-like system coupled with transport",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.exists_nhds_forall_eq_zero_maxwell",
+    "SymmetricHyperbolic.eventuallyEq_zero_maxwell",
+    "SymmetricHyperbolic.maxwell_eventuallyEq"
+   ],
+   "statement": "F_j, G_ij=-G_ji valued in a normed Z of finite dimension, d_Y F_j = sum H^{ik} d_{X i} G_kj + O(|v|+|F|+|G|), d_Y G_ij = d_{X i}F_j - d_{X j}F_i + O(..), d_Y v = O(..); H C^1 and symmetric near x0, positive definite at x0; dphi(Y)>0, dphi(X i)=0 at x0. With F_j = R(e0,e_j), G_ij = R(e_i,e_j), v=(E,omega) this is the system written in the evidence of T-loc-vacuum-reduced-system. Corollary: uniqueness for Maxwell's equations with a current in R x R^iota, divergence equations not used."
+  },
+  {
+   "item": "tests and applications",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.characteristic_smul",
+    "SymmetricHyperbolic.not_uniqueness_of_semidefinite",
+    "SymmetricHyperbolic.not_uniqueness_of_characteristic_transport",
+    "SymmetricHyperbolic.transport_eventuallyEq_zero",
+    "SymmetricHyperbolic.wave_firstOrder_eventuallyEq"
+   ],
+   "statement": "Constant coefficients, p != 0, A(p)w=0 with w != 0: U=p(.)w solves the system, vanishes on {p=0} and near no point of it. So the title's theorem is false with A(dphi) positive semidefinite and nonzero (2 x 2 system on R x R), and the coupled theorem is false with dphi(Y)=0, Y != 0. Positive applications: one transport equation; the 1+1 wave equation as a first order system."
+  }
+ ],
+ "findings": [
+  "Neither symmetry of each A i nor positivity of the symmetrizer h is used in the symmetrizer form: only symmetry of h(A(p).,.) for every p and positivity of h(A(dphi).,.) at x0.",
+  "The neighbourhood does not depend on the solution or on C. The same reading of the proof of Lorentz.WaveUniqueness.eventually_pos_imp_eq_zero suggests a uniform neighbourhood for the wave equation, which its SCOPE disclaims; checked by reading only, not proved.",
+  "The Maxwell-like system is symmetric on all (F,G) only after G_kj in the first equation is replaced by its antisymmetric part; so the consumer needs G i j = -G j i near x0, that is 𝓡(e_i,e_j) = -𝓡(e_j,e_i)."
+ ],
+ "questions": [],
+ "not_done": [
+  "dphi(X i) = 0 at x0 in the Maxwell-like theorem: a hypersurface with timelike dphi but X i not tangent is not stated",
+  "A(dphi) invertible and indefinite: neither uniqueness nor a counterexample",
+  "no explicit domain of dependence"
+ ],
+ "extra_decls": [
+  "SymmetricHyperbolic.contDiffOn_one_indicator_pos",
+  "SymmetricHyperbolic.fderiv_eq_zero_of_level",
+  "SymmetricHyperbolic.exists_coercive",
+  "SymmetricHyperbolic.exists_symm_posDef",
+  "SymmetricHyperbolic.exists_factor",
+  "SymmetricHyperbolic.sum_factor",
+  "SymmetricHyperbolic.energy",
+  "SymmetricHyperbolic.energy_pos",
+  "SymmetricHyperbolic.energy_symm",
+  "SymmetricHyperbolic.energy_coeff",
+  "SymmetricHyperbolic.coeff",
+  "SymmetricHyperbolic.systemForm",
+  "SymmetricHyperbolic.traceL_systemForm",
+  "SymmetricHyperbolic.symmHypAt_systemForm",
+  "SymmetricHyperbolic.current",
+  "SymmetricHyperbolic.traceL_fderiv_current",
+  "SymmetricHyperbolic.eq_zero_of_lt",
+  "SymmetricHyperbolic.SymmHypAt",
+  "SymmetricHyperbolic.SymmHypAt.neg",
+  "SymmetricHyperbolic.SymmHypAt.eventually_coercive",
+  "SymmetricHyperbolic.eventually_div_le",
+  "SymmetricHyperbolic.exists_nhds_forall_pos_imp_eq_zero",
+  "SymmetricHyperbolic.prodForm_apply",
+  "SymmetricHyperbolic.systemForm_apply",
+  "SymmetricHyperbolic.MaxwellSpace",
+  "SymmetricHyperbolic.fst₁",
+  "SymmetricHyperbolic.fst₁_apply",
+  "SymmetricHyperbolic.snd₂",
+  "SymmetricHyperbolic.snd₂_apply",
+  "SymmetricHyperbolic.energy_apply",
+  "SymmetricHyperbolic.coeffF",
+  "SymmetricHyperbolic.coeffG",
+  "SymmetricHyperbolic.coeff_fst",
+  "SymmetricHyperbolic.coeff_snd"
+ ],
+ "kb_proposals": [
+  "Uniqueness for first order systems: SymmetricHyperbolic.eventuallyEq_zero_of_norm_le (inner product space), _of_symmetrizer (any norm, x-dependent form), eventuallyEq_zero_transport (coupled with transport), eventuallyEq_zero_maxwell (F_j, G_ij); the exists_nhds_forall_ versions give one neighbourhood for all solutions on O.",
+  "Encode the principal part A^i d_i of a system by a form A : V -> W ->L W ->L V with p(A w w') = <A(p)w,w'>: the energy current is A(U,U), no inner product and no basis of V enter.",
+  "The vector-valued Lagrange multiplier step: compose with a dual vector and use SeparatingDual.eq_zero_iff_forall_dual_eq_zero; no finite dimension of the target.",
+  "positivity can time out on Finset sums of q a a for a bundled bilinear q: give add_nonneg / Finset.sum_nonneg by hand."
+ ],
+ "notes": "No existing file was edited. To graduate: move HyperbolicSystem.lean and HyperbolicSystem/ into Lorentz/ and rename the imports LorentzScaffold.HyperbolicSystem.*; Energy imports Lorentz.WaveUniqueness.Local, Maxwell adds Mathlib.Analysis.Matrix.Order."
+}

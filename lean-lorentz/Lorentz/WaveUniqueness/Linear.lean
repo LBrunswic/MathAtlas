@@ -34,7 +34,7 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
   for all solutions, globally hyperbolic with Cauchy surface `S_p`; neither is stated here. So this is not Prop. 4.63,
   which is `WaveData.ers_prop_4_63_exists_common` in `Lorentz.QuasilinearLocal`, with one neighbourhood for all solutions.
 * In `uniqueNear` the two solutions are C^∞, as in `IsSolution`.
-* `w` is a real function: one equation, not a system.
+* `w` is a real function: one equation, not a system. For first order systems: `Lorentz.HyperbolicSystem`.
 * Finite dimension.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

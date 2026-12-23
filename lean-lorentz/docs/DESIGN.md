@@ -186,6 +186,12 @@ local equation of `S` (`exists_slice_function`), then their union; no domain of 
 `Causal.Causality.exists_cauchy_slice_future`; no domain of dependence. In a region `L` that does not contain `S`, first pass to the
 causally convex open set where `S ∩ L` is the Cauchy surface (`Causal.Causality.exists_regionOn`). The theorem is for one real unknown, so it says nothing on the vacuum equations.
 
+For first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on
+`{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product
+and no basis is fixed. It is meant for the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like
+system coupled with transport equations for the frame and its connection (`eventuallyEq_zero_maxwell`). Until that system is derived,
+`VacuumLocalUniqueness` stays cited.
+
 A class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has
 `LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8
 over a globally hyperbolic spacetime. Statements are over `classPreGeometry P`, which asks nothing of `P`; the

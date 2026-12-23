@@ -1,0 +1,179 @@
+{
+ "target": "T-lor-hyperbolic-system-uniqueness",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The theorems are true as stated and the kernel accepts them with standard axioms. The reduced vacuum system, checked by hand and by an exact computation, has the form of the Maxwell-like theorem, signs included. The plan for Theorem 2.6's uniqueness half has no mathematical gap found; four steps that no target names are listed in plan_review. The findings are in docstrings and in REPORT.json.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the six files, exit 0; Probe.lean gives probe.log exactly (24 declarations). No lake build."
+ },
+ "checks": {
+  "1_theorem": "Re-derived. J = e^{-λs} A(U,U); div J = e^{-λs}[-λ ds(A(U,U)) + 2⟨A^i∂_iU, U⟩ + ⟨(∂_iA^i)U, U⟩], the factor 2 by the symmetry of A. With ds(A(w,w)) ≥ c|w|² on a ball Q, for λ ≥ (|M| + 2|C| + 1)/c: e^{λδ} div J ≤ |E| 1_supp - e^{λ(δ-s)}|U|². The integral of div J is 0, so the weighted integral is bounded, and U = 0 where s < δ. On {φ = 0}: dU = dφ⊗w and ⟨A(dφ)w, w⟩ = 0, so dU = 0 and the extension by zero is C¹ (dφ = 0 is possible only for W = 0, and is treated). Exactly the stated hypotheses are used: symmetry of h(A(p)·,·) for every p near x₀, C¹ of h(S_i·,·) and X_i, continuity of h at x₀ only to bound |h|, positivity of h(A(dφ)·,·) at x₀ only (it persists by continuity). h need not be positive: only its composition with the symbol enters the energy. Both sides: A is replaced by -A and φ by -φ.",
+  "1b_one_neighbourhood": "Right. N = {s < δ} ∩ B(x₀, R/3) for each side; R depends on A, φ and O, and δ on R. C enters only in the threshold for λ, and the solution only in E and in the size of its support, both before λ → ∞; neither moves {s < δ}. In exists_nhds_forall_eqOn_of_linear N depends also on B, through the set where |B| ≤ K.",
+  "2_coupled": "Right. The transport block is q ⊗ Y for a constant positive form q on W₁, symmetric for every covector and positive when dφ(Y) > 0; the forms add on W₁ × W₂. dφ(Y) must have the sign of the hyperbolic block, not only be nonzero; the hypothesis says so. One Y for all of v is what the consumer has: Y = ∂_t.",
+  "3_maxwell": "Signs right. Energy e = H^{jl}q(F_j,F_l) + ½H^{ik}H^{jl}q(G_ij,G_kl): ∂_Y e = 2H^{ik}H^{jl}[q(∂_iG_kj,F_l) + q(∂_iF_j,G_kl)] + lower, which is 2∂_i(H^{ik}H^{jl}q(G_kj,F_l)) + lower; with one of the two signs changed it would not be a divergence. The antisymmetry of G is needed, as REPORT says, and is a hypothesis on the solution. maxwell_eventuallyEq is Maxwell with E_j = F_0j, B_ij = F_ij. That dφ timelike suffices is right by hand (|p|_H < dφ(Y)).",
+  "4_counterexamples": "Right. characteristic_smul: U = p(·)w, principal part p(X_i)S_i w = 0. not_uniqueness_of_semidefinite: (∂_t + ∂_x)u₁ = 0, ∂_t u₂ = 0, φ = x, U = (0, x); A(dφ) = diag(1, 0). not_uniqueness_of_characteristic_transport: Y = ∂_t, X = ∂_x, φ = x, v = x, r = 0. The indefinite invertible case is disclosed as open.",
+  "5_wave_remark": "Right, by reading: in Lorentz.WaveUniqueness.eventually_pos_imp_eq_zero the ball depends on G, φ and the set where the hypotheses on w hold, δ on the ball, and C only on λ. With the hypotheses on a given O the neighbourhood is uniform in w and C for a fixed G. For two solutions of (4.61) G = g(u₁, du₁) depends on u₁, so this alone gives no neighbourhood for all pairs.",
+  "6_duplicates": "None in mathlib or in the strict library beyond the parallel of Lorentz.WaveUniqueness.Carleman and Local, which is a different current and one derivative less; the shared lemmas are imported. WaveUniqueness and SymmetricHyperbolic both have current, traceL_fderiv_current, eq_zero_of_lt: no clash unless a file opens both (kb entry). No label marked. The checklists and SCOPE are true, but for the findings.",
+  "7_scope": "Nothing of this target outside its files; the other untracked files of lean-lorentz belong to T-loc-born-infeld-solution and T-loc-quasilinear-no-ughd.",
+  "8_simulation": "On a copy outside the repository: edits, graduation, move. Each old occurs once, in order; the six modules at their new places and Lorentz/WaveUniqueness/Linear.lean compile with -DwarningAsError=true; REPORT.json parses."
+ },
+ "plan_review": {
+  "verdict": "The system in the evidence of T-loc-vacuum-reduced-system is right, closed, and is the Maxwell-like system of this target. No mathematical gap found on the path to VacuumLocalUniqueness; the Lean plan omits the steps under missing_steps.",
+  "derivation": [
+   "B = -dt² + h(t,y), e₀ = ∂_t geodesic, E parallel along ∂_t with E(0,y) = id. So E e₀ = e₀, E maps K to K, and B(Ev,Ew) = H_y(v,w).",
+   "[e₀, Eu] = ∇_{e₀}(Eu) - ∇_{Eu}e₀ gives ∂_t(Eu) = -E ω(u)e₀. ∇_{e₀}∇_{Eu}(Ev) = R(e₀,Eu)Ev + ∇_{[e₀,Eu]}Ev gives ∂_tω(u)v = 𝓡(e₀,u)v - ω(ω(u)e₀)v; ω(u)e₀ ∈ K.",
+   "Second Bianchi identity on (e₀,e_i,e_j), exact for every metric: ∂_t𝓡_ij = D_i𝓡_0j - D_j𝓡_0i, where D_i is ∂_{Ee_i} plus terms ω·𝓡.",
+   "Contraction on the first pair, H^{ac}(∇_cR)(a,j): ∂_t𝓡_0j - H^{ik}D_i𝓡_kj = the antisymmetrised ∇Ric, by the pair symmetry. This is where Ric = 0 enters, near the point and not only at it.",
+   "With F_j = 𝓡(e₀,e_j), G_ij = 𝓡(e_i,e_j), Z = End V, Y = ∂_t, X_i = Ee_i, H^{ik}(y) the inverse of h(0,y) in a basis of K, v = (E, ω|_K), this is the system of exists_nhds_forall_eq_zero_maxwell, with its signs."
+  ],
+  "equations_not_used": "The spatial Bianchi identity and H^{ik}D_i𝓡(e_k,e₀) = 0 are constraints; they are not needed. Rank: ∂_t is given for every component of (E, ω, F, G), so the system is closed. No derivative of Γ, h or ω appears.",
+  "computation": "Checked in exact rational arithmetic, outside the repository: dimension 4, a random cubic h(t,y), at a point of t = 0, E from its equation. The equations for E and ω and the first equation for 𝓡 hold exactly. The residual of the second is ∇_c Ric(j,d) - ∇_d Ric(j,c), non-zero for this h, so it vanishes for Ric = 0. The formula R_0i0j = -(the rest of Ric_ij) also holds.",
+  "tangency": "dφ(X_i) = 0 is harmless: φ = t and E K ⊆ K, so dt(Ee_i) = 0 everywhere, not only at x₀.",
+  "difference": "H is the same for the two metrics, since h₁(0,·) = h₂(0,·). X_i is not: δ(∂_{Ee_i}𝓡) = ∂_{E₁e_i}δ𝓡 + ∂_{(δE)e_i}𝓡₂, the second term O(|δE|), 𝓡₂ being C¹ (metric C³). The remaining terms are polynomial in (E, ω, 𝓡), with coefficients that depend on y only. So the hypotheses hold with X_i = E₁e_i.",
+  "data": "The first jets agree at every point of the slice near y₀, so their tangential derivatives agree: ω(u) = Γ(u,·) for u ∈ K; R_ijkl by Gauss, R_0ijk by Codazzi, R_0i0j from Ric_ij = 0. So (δE, δω, δ𝓡) = 0 at t = 0.",
+  "positive_form": "The form H + 2e₀⊗e₀ of the evidence is not needed: exists_nhds_forall_eq_zero_maxwell takes any norm on Z = End V and supplies a constant form.",
+  "missing_steps": [
+   "T-loc-vacuum-local-uniqueness, step (1): that the metric read by the normal exponential map is -dt² + h(t,y) for t ≠ 0 too. IsNormalMap and firstJetAgree_of_normalExp concern t = 0 only (Lorentz/SecondFundamentalForm/Calculus.lean:247, NormalExp.lean). The proof is short: Φ(·,y) is a unit geodesic, and ∂_t B(∂_t,∂_i) = ½∂_i B(∂_t,∂_t) = 0. No target owns it.",
+   "T-loc-vacuum-reduced-system: existence and smoothness in (t,y) of the parallel frame E near (0,y₀), its invertibility, and B(Ev,Ew) constant in t. ODE.contDiffOn_flow should give the first (kb/0007); nothing on parallel transport is in the library (grep).",
+   "T-loc-vacuum-local-uniqueness: VacuumLocalUniqueness E K is stated with no finite dimension of E, where Metric.ricci has junk values. The theorem has to assume FiniteDimensional ℝ E; dim K + 1 = dim E is to come from the developments or to be assumed. This is enough for the four rows.",
+   "T-loc-vacuum-local-uniqueness, step (3): f = φ on ι(Sig) ∩ O asks O small enough that ι(y) ∈ O only for y in the chart patch (ι is an embedding), and the time orientation is kept because ∂_t is the future normal on both sides."
+  ],
+  "dependence": "T-lor-second-bianchi gives the two identities and the pair symmetry; for a Ricci-flat smooth metric they hold near the point, as is needed. Only those are used."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/System.lean, exists_nhds_forall_eq_zero_transport; Maxwell.lean, exists_nhds_forall_eq_zero_maxwell",
+   "what": "« a neighbourhood of x₀ that depends on O only »: it depends also on the coefficients and on φ. What is uniform is the solution and C.",
+   "fix": "Rephrased (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/Energy.lean, header",
+   "what": "« this bounds λ ∫ e^{λ(δ-s)}|U|² »: true by hand, but the proof bounds the integral without the factor λ.",
+   "fix": "Rephrased (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/Maxwell.lean, SCOPE",
+   "what": "« dφ timelike » with no metric named.",
+   "fix": "The metric is given (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, extra_decls",
+   "what": "Twenty declarations are not listed.",
+   "fix": "Added (edits)."
+  }
+ ],
+ "how_to_apply": "1. edits. 2. graduation, whose import renames are at the paths before the move. 3. Move HyperbolicSystem.lean and HyperbolicSystem/ to lean-lorentz/Lorentz/. 4. new_files. The kb row is placed after 0044; if 0045 and 0046 are added first, put it after them. No binder or curation row changes: no paper's row uses this target yet.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/Energy.lean",
+   "old": "For `λ → ∞` this bounds\n`λ ∫ e^{λ (δ - s)} |U|²`.",
+   "new": "So\n`∫ e^{λ (δ - s)} |U|²` stays bounded for `λ → ∞`, and `U = 0` where `s < δ`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/System.lean",
+   "old": "then both vanish on a neighbourhood\nof `x₀` that depends on `O` only, on both sides of `{φ = 0}`.",
+   "new": "then both vanish on a neighbourhood\nof `x₀`, the same for all `(v, r)` and `C` with these properties on `O`, on both sides of `{φ = 0}`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/Maxwell.lean",
+   "old": "vanish on `O ∩ {φ = 0}`, then they vanish on a neighbourhood `N` of `x₀` that depends on `O` only, on both sides of `{φ = 0}`. -/",
+   "new": "vanish on `O ∩ {φ = 0}`, then they vanish on a neighbourhood `N` of `x₀`, the same for all `(v, F, G)` and `C` with these properties on `O`, on both\nsides of `{φ = 0}`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/Maxwell.lean",
+   "old": "By hand, `dφ` timelike suffices; that is not proved here.",
+   "new": "By hand, `dφ` timelike suffices, for the metric with\n  inverse `-Y ⊗ Y + ∑ H i k X i ⊗ X k`; that is not proved here."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-hyperbolic-system-uniqueness/REPORT.json",
+   "old": "  \"SymmetricHyperbolic.symmHypAt_systemForm\"\n ],",
+   "new": "  \"SymmetricHyperbolic.symmHypAt_systemForm\",\n  \"SymmetricHyperbolic.current\",\n  \"SymmetricHyperbolic.traceL_fderiv_current\",\n  \"SymmetricHyperbolic.eq_zero_of_lt\",\n  \"SymmetricHyperbolic.SymmHypAt\",\n  \"SymmetricHyperbolic.SymmHypAt.neg\",\n  \"SymmetricHyperbolic.SymmHypAt.eventually_coercive\",\n  \"SymmetricHyperbolic.eventually_div_le\",\n  \"SymmetricHyperbolic.exists_nhds_forall_pos_imp_eq_zero\",\n  \"SymmetricHyperbolic.prodForm_apply\",\n  \"SymmetricHyperbolic.systemForm_apply\",\n  \"SymmetricHyperbolic.MaxwellSpace\",\n  \"SymmetricHyperbolic.fst₁\",\n  \"SymmetricHyperbolic.fst₁_apply\",\n  \"SymmetricHyperbolic.snd₂\",\n  \"SymmetricHyperbolic.snd₂_apply\",\n  \"SymmetricHyperbolic.energy_apply\",\n  \"SymmetricHyperbolic.coeffF\",\n  \"SymmetricHyperbolic.coeffG\",\n  \"SymmetricHyperbolic.coeff_fst\",\n  \"SymmetricHyperbolic.coeff_snd\"\n ],"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.Energy\n",
+   "new": "import Lorentz.HyperbolicSystem.Energy\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.Local\n",
+   "new": "import Lorentz.HyperbolicSystem.Local\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.System\n",
+   "new": "import Lorentz.HyperbolicSystem.System\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.Maxwell\n",
+   "new": "import Lorentz.HyperbolicSystem.Maxwell\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.Examples\n",
+   "new": "import Lorentz.HyperbolicSystem.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/Local.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.Energy\n",
+   "new": "import Lorentz.HyperbolicSystem.Energy\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/System.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.Local\n",
+   "new": "import Lorentz.HyperbolicSystem.Local\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/Maxwell.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.System\n",
+   "new": "import Lorentz.HyperbolicSystem.System\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/HyperbolicSystem/Examples.lean",
+   "old": "import LorentzScaffold.HyperbolicSystem.System\n",
+   "new": "import Lorentz.HyperbolicSystem.System\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.WaveUniqueness\n",
+   "new": "import Lorentz.WaveUniqueness\nimport Lorentz.HyperbolicSystem\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/WaveUniqueness/Linear.lean",
+   "old": "* `w` is a real function: one equation, not a system.\n",
+   "new": "* `w` is a real function: one equation, not a system. For first order systems: `Lorentz.HyperbolicSystem`.\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Proposition 4.63 from it is in `Lorentz.QuasilinearLocal`; on a characteristic hypersurface it fails |\n",
+   "new": "Proposition 4.63 from it is in `Lorentz.QuasilinearLocal`; on a characteristic hypersurface it fails |\n| `Lorentz.HyperbolicSystem.*` | pure analysis, namespace `SymmetricHyperbolic`: uniqueness across a hypersurface `{φ = 0}` for C¹ solutions of symmetric hyperbolic first order systems, `A(dφ)` positive definite, `eventuallyEq_zero_of_norm_le`; with a symmetrizer that depends on the point; coupled with transport equations; for Maxwell-like systems, `eventuallyEq_zero_maxwell`, the shape of the vacuum equations in a parallel frame; one neighbourhood for all solutions, `exists_nhds_forall_…`; it fails where `A(dφ)` is degenerate |\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "The theorem is for one real unknown, so it says nothing on the vacuum equations.\n",
+   "new": "The theorem is for one real unknown, so it says nothing on the vacuum equations.\n\nFor first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on\n`{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product\nand no basis is fixed. It is meant for the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like\nsystem coupled with transport equations for the frame and its connection (`eventuallyEq_zero_maxwell`). Until that system is derived,\n`VacuumLocalUniqueness` stays cited.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0044](entries/0044-local-uniqueness-and-the-printed-uniqueness-theorems.md) | pattern | Local uniqueness in a region, the printed uniqueness theorems, and two developments that differ |\n",
+   "new": "| [0044](entries/0044-local-uniqueness-and-the-printed-uniqueness-theorems.md) | pattern | Local uniqueness in a region, the printed uniqueness theorems, and two developments that differ |\n| [0047](entries/0047-uniqueness-for-first-order-systems.md) | pattern | Uniqueness for first order systems: symmetric hyperbolic, with transport equations, Maxwell-like |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0047-uniqueness-for-first-order-systems.md",
+   "content": "---\nid: 0047\ntitle: \"Uniqueness for first order systems: symmetric hyperbolic, with transport equations, Maxwell-like\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `Lorentz/HyperbolicSystem/`, namespace `SymmetricHyperbolic`. `U` C¹, `|∑ A i ∂_{X i} U| ≤ C |U|`, `U = 0` on `{φ = 0}`, `∑ dφ(X i) A i` positive definite at `x₀`: `U = 0` near `x₀`. On an inner product space: `eventuallyEq_zero_of_norm_le`, `eventuallyEq_of_linear`. With any norm and a form `h` that depends on the point: `eventuallyEq_zero_of_symmetrizer`. Coupled with `∂_Y v = O(|v| + |r|)`: `eventuallyEq_zero_transport`. For `F_j`, `G_ij = -G_ji`: `eventuallyEq_zero_maxwell`.\n- The versions `exists_nhds_forall_…` give one neighbourhood for all solutions on a given `O`, whatever the constant `C`: `C` only says how large `λ` has to be.\n- For two solutions of a quasilinear system apply the inequality to the difference: a difference of coefficients times a derivative of the second solution is `O(|U|)`.\n- Give the principal part by `A : V → W →L W →L V` with `p (A w w') = ⟨A(p) w, w'⟩`: the energy current is `A(U, U)`, and no inner product, no basis of `V` enters. Blocks: `prodForm`, `SymmHypAt.prod`.\n- The antisymmetry `G_ij = -G_ji` is a hypothesis on the solution: the system is symmetric only after `G_kj` is replaced by its antisymmetric part.\n- Vector-valued Lagrange multipliers: compose with a dual vector, `SeparatingDual.eq_zero_iff_forall_dual_eq_zero`; the target may have infinite dimension.\n- `WaveUniqueness` and `SymmetricHyperbolic` both have `current`, `traceL_fderiv_current` and `eq_zero_of_lt`: do not open both.\n"
+  }
+ ]
+}
