@@ -1568,3 +1568,187 @@ The earlier sections are left as written. Three of their sentences are true for 
 kelner2010electric (§1, App. C–D), kolesov2026electric (§3.2), lovasz2021flows (§4.3),
 maksimov2026your (§3), schild2018localization (§1), adams2017joint (§8–§9), grabowski2022measurable
 (§1.2, Prop. 5.3).
+
+## Q13 — the one-head and the two-head policies (round 7)
+
+Round 7 (2026-12-23, T-egf-quant-heads-litreview) read 11 papers (T1 ×2, T2 ×4, T3 ×5, most of them in
+the sections named in each note) and reopened six archived ones. Grades are as above; `[D]` is the
+reader's own inference. "Not found" means not found by the 51 index searches, 22 web searches and one
+citation chain of the round. It is not a claim of novelty. Corrected on the same day after an audit
+(`lean-egf/campaign/T-egf-quant-two-heads/AUDIT-3.json`, F1–F10), each finding checked against `text/`.
+
+**The constructions.** Moves Φ_i preserving a probability λ, constants w_i, no inverse move,
+P u = Σ w_i u∘Φ_i. **Two heads**: J_i(x) = w_i(U(x) + V(Φ_i x)). **One head**: U = 0,
+α_i(x) = w_iV(Φ_i x)/PV(x), V = a + Σ_{t<T} Pᵗf₁.
+
+### Verdicts
+
+| | one head | two heads |
+|---|---|---|
+| **policy** | **known as a family**: frozen backward policy and free inflow, on a standard Borel space (brunswic2026universality Thm 8, 20); the formula α_i is our special case `[D]`. Same principle for diffusions stopped at an exponential time, with the resolvent G_r as potential (christensen2026beyond §3.4) | **the two legs are known on finite connected undirected graphs, with a clock** (schapira2017oblivious, Algorithm 1); its second leg starts from the law actually reached, so its edge flow is not ours. Memoryless form: **elementary combination** with laroche2022non Thm 3, **statement not found** |
+| **exactness** | approximate by design; the ε-statement is **known** on a standard Borel space, for L^p densities, p < ∞, under a finite mixing sum on L^p (brunswic2026universality Thm 20). Exact flows of this family under an L^∞ mixing sum: Thm 21 there | exact flows between bounded densities, without inverse moves, under a one-sided gap, on a standard Borel space: **follow by a short hand proof `[D]` from lovasz2021flows Thm 4.11**; the statement itself, and the two-head form, **not found** |
+| **length** | T = log(√(M−1)/ε)/g is the usual upper bound on the L² mixing time from a density ≤ M: **elementary**; the statement for a stopped policy **not found** | **known on finite connected undirected graphs**: 2k steps, k = log(2/π_min)/log(1/λ̄), which is O(log n) on regular expanders, **not on every graph** (schapira2017oblivious `[P]`); C + K log(M₀M₁) on a measure space: elementary combination, **not found** |
+
+### The planner's observation holds, and settles the principle of the policy
+
+`[D]`, checked on 200 random permutation families (error below 3·10⁻¹⁴).
+- V(Φ_i x)w_i is the expected number of crossings of Φ_i x → x by the inverse walk from f₁. Read backwards
+  it is the crossing x → Φ_i x. So J counts « T steps from f₀, then T steps of the inverse walk from f₁,
+  reversed », and its mass is 2T.
+- The ends of the two legs, P*ᵀf₀ and Pᵀf₁, differ. So J is a sum of two edge counts and not that of one
+  process; the difference is the defect left to the next round, which starts from its two parts, not from
+  f₀ and f₁.
+- Passing from processes that know their time to one memoryless policy is a theorem on Markov decision
+  processes. Any policy with a σ-finite occupancy measure has the visits of a Markovian
+  one, the Radon–Nikodym derivative, « including infinite state and action spaces and absence of
+  discounting » `[V laroche2022non Thm 3]`. On finite graphs it is morozov2025revisiting Prop. 3.7 `[P]`.
+- Only the visit counts agree. The number of steps is fixed for the process and random for the policy
+  `[V laroche2022non §1.1]`. By Nagasawa the reversal from a constant time is « in general, temporally
+  inhomogeneous » `[V nagasawa1964time]`.
+- With a geometric horizon, V_q = Σ qᵗPᵗf₁, the reversal is itself a homogeneous Markov chain, moves
+  q w_iV_q(Φ_i x)/V_q(x), stopping f₁/V_q, so no information is lost `[D from nagasawa1964time Thm 3.5]`.
+
+### (a) One head
+
+**The family and the principle are prior art.** Confidence high.
+- brunswic2026universality (the author's own preprint, v1; withdrawn in v2 for an administrative reason `[S]`) has the family on a standard Borel
+  space: « generative flows with star backward policy … and free star inflow f ≥ 0 », weakly L^p universal
+  under Σ‖Pⁿ − Π‖ < ∞, by « truncating the Neumann series of the Green operator and clipping » `[V Thm
+  20]`. The setting: a Markov kernel preserving a finite measure, its density action bounded on L^p, L^p
+  densities of equal mass, p < ∞. With the backward policy Σ w_i δ_{Φ_i⁻¹} this is `sourceFlow`, and V is
+  the truncated series `[D]`; the formula w_iV(Φ_i x)/PV(x) is not written there. Under a norm gap g the
+  mixing sum on L² is at most 1/g `[D]`.
+  **Round 6 did not use this theorem in Q12 (c); it should be the first citation.**
+- christensen2026beyond has the principle for diffusions on ℝ^d. The reversal is homogeneous **because the
+  horizon is an independent exponential time**: it is the h-transform by ∫G_r(x,y)α(dy), a resolvent and
+  not a truncated sum, killed on the target `[P §3.4, Example 1]`. For our fixed T the reversal depends on
+  the time and only the visits agree.
+- takano2023self, on three puzzles with one goal state each: a network predicts the last move of a random
+  scramble from the state alone, at all scramble lengths `[V]`. The minimiser of its loss, without its
+  exclusion of redundant moves, is α_i ∝ w V(Φ_i x) `[D]`, for moves available at every state. The paper
+  does not mention Cayley graphs, and its 15 puzzle is not one: the legal moves depend on the state. The
+  prediction is used for a search, not for sampling.
+- douglas2025diffusion keeps the time, on graphs of group actions, SL₂(ℤ_p) among them `[V]`.
+- morozov2025revisiting Prop. 3.8: on finite graphs a positive backward policy determines the forward
+  policy (Q12 (c)).
+- Reversibility: for symmetric w, w_iV(x)V(Φ_i x) is symmetric, so α is the walk on a weighted graph
+  (levin2008markov §9.1), reversible for V·PV `[D]`. A one-line remark, not a result to claim. The gap
+  transfer of `SourceHead.lean` (2) was not found in this form.
+
+**Length.** The reversal started from λ instead of Pᵀf₁ errs by ‖Pᵀf₁ − 1‖₁ ≤ (1−g)ᵀ√(M−1), the classical
+L² bound for a norm gap, without reversibility: montenegro2006mathematical §2.3, « kn = (P*)ⁿk0 », on finite
+chains `[V]`. levin2008markov has it for reversible chains and point starts only (Theorem 12.4, Lemma
+12.18), so it does not cover our P. T is an upper bound on the mixing time, not the mixing time. The mean
+length is then at most 1 + T + a + ε/2, ε the total defect. No source states it for a stopped policy.
+
+### (b) Two heads
+
+**Policy.** Confidence high for the principle, medium for « not found ».
+- schapira2017oblivious: k steps of the walk from the source, then operators that « "invert" each step of a
+  random walk that starts at the destination » `[V]`. The operator from x to y is proportional to
+  A(y,x)·m(y), m the law of the walk from the target `[P Algorithm 1]`.
+  - These operators act on the law v **actually reached** by the first leg, not on m. That is what makes the
+    routing exact between two points (Lemmas 2.2–2.3).
+  - The two-head flow adds the reversed walk itself. The operators coincide; the edge flows are equal only
+    if the two walks have the same law at time k `[D]`. The published r_ij is moreover a net flow.
+- The two-phase principle is older: Valiant's random intermediate destination `[S schapira2017oblivious]`,
+  sinclair1992improved Thm 8 (paths of length 2τ of the chain, conditioned on the end) `[P]`.
+  baral2026universal joins a forward and a « time-reversed » process, in particular h-step random walks on a
+  static network, on paths of length 2h `[V]`.
+- The sum U(x) + V(y) is **not** a Schrödinger bridge, whose kernel is a product of the two ends `[D]`.
+- The memoryless policy with two state functions was not found under any name, on finite graphs included.
+  With laroche2022non it is a short combination, leg by leg `[D]`.
+
+**Exactness.** Confidence high for the sources, `[D]` for the consequence.
+- On a finite irreducible chain, exact stopping between any two laws with finite mean is classical
+  (lovasz1995exact, beveridge2010exit). For one fixed process it needs a **non-negative** integrable
+  solution of the Poisson equation (doring2019skorokhod, for Lévy processes) `[V]`; that is V = 0. The
+  second head removes the sign condition `[D]`.
+- **What the literature already gives on a measure space, without inverse moves `[D]`.** Take the capacity
+  ψ = c Σ w_i λ⊗δ_{Φ_i x} in lovasz2021flows Theorem 4.11 (a feasible σ-τ flow exists iff
+  ψ(S × S^c) ≥ σ(S) − τ(S) for all S `[V]`).
+  - A one-sided gap gives ψ(S × S^c) = c(λ(S) − ⟨1_S, P1_S⟩) ≥ c g λ(S)λ(S^c).
+  - For φ = f₀ − f₁, ∫_S φ ≤ (ess sup φ − ess inf φ) λ(S)λ(S^c).
+  - So c = (ess sup φ − ess inf φ)/g works. By hand, not proved in Lean: **an exact flow with F_out(𝒮) ≤ (ess sup φ − ess inf φ)/g ≤
+    (M₀ + M₁)/g exists for every pair of bounded densities**. The source needs S standard Borel; the Lean theorems do
+    not.
+  - Neither inverses nor reversibility are used. Q12 (b) stated the bound; it did not say that inverses
+    are not needed. Feasibility was checked by linear programming on 200 random non-symmetric permutation
+    families: no failure.
+  - A contracting power ‖Pᵀ‖ < 1 implies a one-sided gap: if ⟨Pu_n, u_n⟩ → 1 then ‖Pu_n − u_n‖ → 0 and
+    ‖Pᵀu_n‖ → 1. So this covers the hypothesis (H') of `TwoHeads.lean`.
+- **Consequence.** « Two moves without inverses carry any bounded density to any other exactly, with finite
+  mean length » must not be presented as a new phenomenon. What the two heads add to it is an explicit
+  policy given by two scalar functions, a constructive series, and a logarithm of M in place of M.
+- The proved number can be far from the best. For {S, T} on 𝕋², from λ to ν ≤ 10λ, the flow above has
+  E τ ≤ 1 + 10·94400/1807 ≤ 523.5, against 8441 in `twoMoves_twoHead_number` `[D: {S,T} has the quadratic
+  form of the four paired moves, so their one-sided gap]`.
+- Iterating on the residual is a known device: « repeatedly invoke AlmostRoute on the remaining residual »
+  `[V sherman2013nearly §2]`, for approximate maximum flow on finite undirected graphs, with a last step
+  through a spanning tree; also marks2017borel §4 for sums of averaged flows.
+- grabowski2022measurable: exact, bounded length, for sets, by group actions with finite **symmetric** sets
+  of moves in the proof `[V]`. It uses the inverses and does not give densities.
+- Not found: the theorem « a contracting power of a one-way averaging operator gives exact flows between all
+  bounded densities ».
+
+**Length.** Confidence high on finite graphs.
+- On a finite connected undirected graph, 2k steps with k = log(2/π_min)/log(1/λ̄). This is O(log n) on
+  regular expanders and not in general: of order n² log n on a cycle `[D]`. The O(log n) stated in the paper
+  is a performance ratio, that is a congestion, for expanders (Theorem 1.4). The length is read off
+  Algorithm 1. Exact, for each pair of points `[P schapira2017oblivious]`, so
+  for each pair of laws by mixing over a coupling `[D]`. This is M = n.
+- Its proof bounds one law by three times the other entrywise. That is an L^∞ statement and fails for
+  atomic kernels on a non-atomic space; `exact_twoHead` replaces it by an L² iteration.
+
+### The two exact constructions side by side
+
+| | potential flow (`ExactSteering.lean`) | two heads (`TwoHeads.lean`) | Lovász flow `[D]` |
+|---|---|---|---|
+| moves | closed under inversion | one-way | one-way |
+| hypothesis | one-sided gap; two-sided for the log bound | a contracting power | one-sided gap, standard Borel space |
+| functions | one | two | none given |
+| E τ in M | O(√M), and O(log M) | O(log M₀M₁) | O(M₀ + M₁) |
+| on finite graphs | electric walk (kelner2010electric) | same two legs: dispersion and gathering (schapira2017oblivious) | supply-demand theorem |
+
+Both logarithms have the same source: T steps after which an L² density is flat.
+
+### What to cite, and what may be claimed
+
+| programme statement | status | cite |
+|---|---|---|
+| frozen backward policy, free inflow; α_i = w_iV∘Φ_i/PV as a case | family **known**; the formula is our case `[D]` | brunswic2026universality Thm 8, 20; morozov2025revisiting (finite graphs); principle: christensen2026beyond, takano2023self |
+| ε-universality of the source heads, any bounded source | approximation **known** for a finite mixing sum, standard Borel space, free inflow f ≥ 0; our V is moreover bounded, and bounded below by a positive constant | brunswic2026universality Thm 20 at p = 2 |
+| 𝔼τ ≤ 1 + ε/2 + a + T, T = ⌈log(√(M−1)/ε)/g⌉ | elementary; **statement not found** | ingredient: montenegro2006mathematical §2.3 (finite chains, no reversibility) |
+| J_i = w_i(U + V∘Φ_i) | the two legs **known** with a clock, finite connected undirected graphs; the memoryless form not found | schapira2017oblivious; laroche2022non |
+| iteration on the residual | **known** device, and the usual successive approximation | sherman2013nearly (approximate maximum flow, finite undirected graphs) |
+| exact flows between all bounded densities, one-way moves, a one-sided gap | by hand from a known theorem `[D]`, standard Borel space; **statement not found** | lovasz2021flows Thm 4.11 |
+| the same by two scalar functions, 𝔼τ ≤ C + K log(M₀M₁) | elementary combination; **statement not found** | all of the above |
+| constants on 𝕋² for the paper's moves | not found | — |
+
+**Safe sentence, one head.** « We freeze the backward policy to constant weights and leave the inflow V free,
+as in [Brunswic 2026, preprint]. With V a truncated Green potential of the target, plus a constant a ≥ 0, the
+expected moves are, for a = 0, those of T steps of the inverse random walk from the target, read backwards; for a
+diffusion stopped at an exponential time the reversal is itself an h-transform, by the resolvent of the target
+(Christensen et al.). From the uniform source, the memoryless sampler is within ε of the target in total variation
+and its mean length is at most 1 + ε/2 + a + T, T the usual L² bound on the mixing time of the walk. »
+
+**Safe sentence, two heads.** « The first round of the two-head flow adds the expected moves of a random walk from
+the source and those of an inverse random walk from the target, read backwards: the two legs of oblivious routing by random
+walks on finite undirected graphs (Schapira and Shahaf), written as one memoryless policy. The two legs do not
+meet exactly; on measure-preserving families with a contracting power we iterate on the residual and obtain an
+exact flow between bounded densities, with a mean length logarithmic in the bounds and without inverse moves. »
+
+Do not write « first », « new policy » or « surprisingly, inverses are not needed ».
+
+### What the literature does not settle (heads)
+
+1. The least 𝔼τ for one-way moves; the Lovász flow and the two-head flow are upper bounds, linear and
+   logarithmic in M.
+2. A memoryless version of dispersion and gathering on finite graphs, and its hitting time.
+3. Primary texts not opened: Valiant–Brebner 1981 (skimmed OCR only), Derman–Strauch 1966, Chung–Walsh 1969,
+   Lawler–Narayanan 2009, Harsha et al. 2008, Broder–Frieze–Upfal 1999.
+
+### Recommended reading order (heads)
+
+brunswic2026universality (Theorems 8, 20, 21), schapira2017oblivious (§1–§2), christensen2026beyond (§3),
+laroche2022non (§1.1, §2), lovasz2021flows (§4.3), sinclair1992improved (Theorem 8), takano2023self (§3).

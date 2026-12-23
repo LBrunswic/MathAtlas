@@ -24,3 +24,11 @@ concentration, and the formal assets for sample-complexity bounds. 15 more paper
 all) and 2311 quotes verified. SYNTHESIS.md's last section answers Q9–Q11 and ends with **"For the
 quantitative Lean plan"**. `rounds/round-5-plan.md`, `round-5-summary.md` and `reader-brief-r5.md`
 hold the round, and `rounds/mathlib-inventory.md` has a round-5 section.
+
+Round 6 (2026-12-23, T-egf-quant-flow-litreview) extends the KB to exact flows with a prescribed
+divergence: SYNTHESIS.md Q12, `rounds/round-6-plan.md`, `round-6-summary.md`.
+
+Round 7 (2026-12-23, T-egf-quant-heads-litreview) places the one-head and the two-head policies of
+`lean-egf/EGF/Quant/SourceHead.lean` and `TwoHeads.lean`: SYNTHESIS.md Q13 (verdicts, safe sentences,
+what to cite), `rounds/round-7-plan.md`, `round-7-summary.md` (with the sentences of the Lean files to
+amend). 11 more papers read, 99 in all.
